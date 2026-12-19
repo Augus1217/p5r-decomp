@@ -1,8 +1,17 @@
 #include "include_asm.h"
 #include "app/battle/btlScene.h"
+#include "target/core/src/graphics/gfdScene.h"
 
-INCLUDE_ASM(btlSceneSetFrequency); // __int64 btlSceneSetFrequency(gfw::Scene *, long double)
-INCLUDE_ASM(btlSceneGetFrequency); // float btlSceneGetFrequency(gfw::Scene *)
-INCLUDE_ASM(btlSceneStartTransition); // __int64 btlSceneStartTransition(gfw::Scene *, float, float)
-INCLUDE_ASM(btlSceneUpdate); // __int64 btlSceneUpdate(gfw::Scene *, long double)
-INCLUDE_ASM(btlSceneRestoreCamera); // void btlSceneRestoreCamera(btlCameraRestore *)
+INCLUDE_ASM(btlSceneSetFrequency);
+INCLUDE_ASM(btlSceneGetFrequency);
+INCLUDE_ASM(btlSceneStartTransition);
+INCLUDE_ASM(btlSceneUpdate);
+void btlSceneRestoreCamera(btlCameraRestore *a0)
+{
+    if (a0->pScene != 0) {
+        gfdCamera *camera = gfdSceneGetCamera((gfdScene *)a0->pScene);
+        if (camera != (gfdCamera *)a0->pCamera) {
+            gfdSceneSetCamera((gfdScene *)a0->pScene, (gfdCamera *)a0->pCamera);
+        }
+    }
+}

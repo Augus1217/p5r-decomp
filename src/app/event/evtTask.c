@@ -1,35 +1,51 @@
 #include "include_asm.h"
 #include "app/event/evtTask.h"
+#include "app/data/datGlobal.h"
+#include "target/core/src/kernel/gfdTask.h"
 
-INCLUDE_ASM(evtTaskCreate); // gfdTask *evtTaskCreate(gfdTask *a_ParentTaskID, int a_FileMajorNo, int a_FileMinorNo)
-INCLUDE_ASM(evtFileGetGameTaskEndFlag); // gfdTask *evtFileGetGameTaskEndFlag()
-INCLUDE_ASM(evtFileIsGameTaskReady); // __int64 evtFileIsGameTaskReady()
-INCLUDE_ASM(evtTaskGetEventIdOpt); // __int64 evtTaskGetEventIdOpt(_DWORD *a1, _DWORD *a2)
-INCLUDE_ASM(evtTaskIsReady); // bool evtTaskIsReady()
-INCLUDE_ASM(evtTaskSetFlag); // __int64 evtTaskSetFlag(bool on)
-INCLUDE_ASM(evtTaskSetPauseFlag); // gfdTask *evtTaskSetPauseFlag(bool on)
-INCLUDE_ASM(evtTaskCheckEplFlag); // __int64 evtTaskCheckEplFlag()
-INCLUDE_ASM(evtTaskSetEvtActive); // __int64 evtTaskSetEvtActive(__int64 a1)
-INCLUDE_ASM(checkEventViewer); // __int64 checkEventViewer()
-INCLUDE_ASM(evtTaskSetFastForward); // void evtTaskSetFastForward(char a1)
-INCLUDE_ASM(evtTaskSetEnableCtrlKey); // void evtTaskSetEnableCtrlKey(char a1)
-INCLUDE_ASM(evtTaskGetEventId); // __int64 evtTaskGetEventId(_DWORD *a1, _DWORD *a2)
-INCLUDE_ASM(evtTaskCallSequence); // void evtTaskCallSequence(int id, int arg)
-INCLUDE_ASM(evtTaskCallSequenceEx); // __int64 evtTaskCallSequenceEx(int id, int arg, bool flag)
-INCLUDE_ASM(evtTaskLocalCreateFromPath); // char evtTaskLocalCreateFromPath(gfdTask *a_ParentTaskID, char *a_pFilePath)
-INCLUDE_ASM(evtTaskGetTask); // gfdTask *evtTaskGetTask()
-INCLUDE_ASM(evtTaskSetExitFlag); // gfdTask *evtTaskSetExitFlag()
-INCLUDE_ASM(evtTaskNoopUpdate); // void evtTaskNoopUpdate(__int64)
-INCLUDE_ASM(evtTaskReturnZero); // __int64 evtTaskReturnZero()
-INCLUDE_ASM(evtTaskNoopRender); // void evtTaskNoopRender(__int64)
-INCLUDE_ASM(evtTaskCommand_CALL_EVENT); // int evtTaskCommand_CALL_EVENT()
-INCLUDE_ASM(cmmCommand_CALL_EVENT_TEST); // __int64 cmmCommand_CALL_EVENT_TEST()
-INCLUDE_ASM(cmmCommand_CALL_EVENT_PREPARE); // __int64 cmmCommand_CALL_EVENT_PREPARE()
-INCLUDE_ASM(evtTaskCheckEventInTable); // gfdTask *evtTaskCheckEventInTable()
-INCLUDE_ASM(evtTaskIsActive); // bool evtTaskIsActive()
-INCLUDE_ASM(evtTaskGetFlag); // bool evtTaskGetFlag()
-INCLUDE_ASM(evtTaskSetViewerIds); // gfdTask *evtTaskSetViewerIds(int eventId, int eventIndex)
-INCLUDE_ASM(evtTaskGetViewerIds); // gfdTask *evtTaskGetViewerIds(int *eventId, int *eventIndex)
-INCLUDE_ASM(evtTaskCheckHeaderType); // gfdTask *evtTaskCheckHeaderType()
-INCLUDE_ASM(evtTaskResetEventState); // __int64 evtTaskResetEventState()
-INCLUDE_ASM(evtCtrlSetPause); // void evtCtrlSetPause(evtCtrlPauseTargetContext *, char, char)
+INCLUDE_ASM(evtTaskCreate);
+INCLUDE_ASM(evtFileGetGameTaskEndFlag);
+INCLUDE_ASM(evtFileIsGameTaskReady);
+INCLUDE_ASM(evtTaskGetEventIdOpt);
+INCLUDE_ASM(evtTaskIsReady);
+INCLUDE_ASM(evtTaskSetFlag);
+INCLUDE_ASM(evtTaskSetPauseFlag);
+INCLUDE_ASM(evtTaskCheckEplFlag);
+INCLUDE_ASM(evtTaskSetEvtActive);
+INCLUDE_ASM(checkEventViewer);
+INCLUDE_ASM(evtTaskSetFastForward);
+INCLUDE_ASM(evtTaskSetEnableCtrlKey);
+INCLUDE_ASM(evtTaskGetEventId);
+INCLUDE_ASM(evtTaskCallSequence);
+INCLUDE_ASM(evtTaskCallSequenceEx);
+INCLUDE_ASM(evtTaskLocalCreateFromPath);
+INCLUDE_ASM(evtTaskGetTask);
+INCLUDE_ASM(evtTaskSetExitFlag);
+INCLUDE_ASM(evtTaskNoopUpdate);
+INCLUDE_ASM(evtTaskReturnZero);
+INCLUDE_ASM(evtTaskNoopRender);
+INCLUDE_ASM(evtTaskCommand_CALL_EVENT);
+s64 cmmCommand_CALL_EVENT_TEST()
+{
+    return 1;
+}
+
+INCLUDE_ASM(cmmCommand_CALL_EVENT_PREPARE);
+INCLUDE_ASM(evtTaskCheckEventInTable);
+INCLUDE_ASM(evtTaskIsActive);
+#ifdef NON_MATCHING
+// 9/9 words differ
+bool evtTaskGetFlag(void)
+{
+    return datGetFlag(0x5000010E);
+}
+
+#else
+INCLUDE_ASM(evtTaskGetFlag);
+#endif
+
+INCLUDE_ASM(evtTaskSetViewerIds);
+INCLUDE_ASM(evtTaskGetViewerIds);
+INCLUDE_ASM(evtTaskCheckHeaderType);
+INCLUDE_ASM(evtTaskResetEventState);
+INCLUDE_ASM(evtCtrlSetPause);

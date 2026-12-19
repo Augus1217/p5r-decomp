@@ -1,34 +1,93 @@
 #include "include_asm.h"
 #include "app/data/datSkill.h"
+#include "app/data/datTable.h"
 
-INCLUDE_ASM(datSkillClearConfiguration); // void datSkillClearConfiguration(datSkillConfiguration *pConfiguration)
-INCLUDE_ASM(datSkillClearEfficacy); // void datSkillClearEfficacy(btlEventCutsceneParam *)
-INCLUDE_ASM(datSkillClearMultipleConfiguration); // void datSkillClearMultipleConfiguration(datSkillMultipleConfiguration *pConfiguration)
-INCLUDE_ASM(datSkillIsValid); // char datSkillIsValid(datSkillEfficacy *pEfficacy)
-INCLUDE_ASM(datSkillCheckSupportEffectiveness); // unsigned int datSkillCheckSupportEffectiveness(datUnit *pUnit, unsigned int support)
-INCLUDE_ASM(datSkillCalcEfficacyMultiple); // __int64 datSkillCalcEfficacyMultiple(datSkillAttackContext *, datSkillAttackTarget *, unsigned int a3, unsigned int a4, datSkillConditionFlags *a5)
-INCLUDE_ASM(datSkillIsNormalAttack); // char datSkillIsNormalAttack(unsigned int skillID)
-INCLUDE_ASM(datSkillCanApplyBad); // __int64 datSkillCanApplyBad(__int64, datUnit *, datUnit *, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(datSkillIsDrain); // char datSkillIsDrain(unsigned __int16 skillID, unsigned __int8 type)
-INCLUDE_ASM(datSkillCheckEffectiveness); // unsigned int datSkillCheckEffectiveness(datUnit *pTarget, datSkillEfficacy *pEfficacy, char full)
-INCLUDE_ASM(datSkillAffect); // char datSkillAffect(datUnit *pTarget, datSkillEfficacy *pEfficacy, unsigned int index)
-INCLUDE_ASM(datSkillHasConditionFlagA); // __int64 datSkillHasConditionFlagA(__int64 skillId)
-INCLUDE_ASM(datSkillHasConditionFlagB); // __int64 datSkillHasConditionFlagB(__int64 skillId)
-INCLUDE_ASM(datSkillIsExtraEffectGroup); // __int64 datSkillIsExtraEffectGroup(__int64 skillId)
-INCLUDE_ASM(datSkillHasSupport); // __int64 datSkillHasSupport(__int64 skillId)
-INCLUDE_ASM(datSkillHasNoCondition); // bool datSkillHasNoCondition(unsigned __int16 skillId)
-INCLUDE_ASM(datSkillIsHealing); // __int64 datSkillIsHealing(__int64 a1, __int64 a2)
-INCLUDE_ASM(datSkillIsDamage); // char datSkillIsDamage(unsigned int skillID, unsigned __int8 type)
-INCLUDE_ASM(datSkillIsFixDamage); // char datSkillIsFixDamage(unsigned __int16 skillID, unsigned __int8 type)
-INCLUDE_ASM(datSkillIsBadStatus); // bool datSkillIsBadStatus(unsigned __int16 skillId)
-INCLUDE_ASM(datSkillIsCanUseCamp); // char datSkillIsCanUseCamp(unsigned int skillID)
-INCLUDE_ASM(datSkillIsPhysical); // char datSkillIsPhysical(datUnit *pUnit, unsigned int skillID)
-INCLUDE_ASM(datSkillGetDamageStat); // unsigned int datSkillGetDamageStat(unsigned __int16 skillId)
-INCLUDE_ASM(datSkillGetType); // unsigned __int8 datSkillGetType(unsigned int skillID)
-INCLUDE_ASM(datSkillGetTargetType); // unsigned __int8 datSkillGetTargetType(unsigned int skillID)
-INCLUDE_ASM(datSkillGetTargetArea); // unsigned __int8 datSkillGetTargetArea(unsigned int skillID)
-INCLUDE_ASM(datSkillGetTargetRule); // unsigned __int8 datSkillGetTargetRule(unsigned int skillID)
-INCLUDE_ASM(datSkillIsSupport); // bool datSkillIsSupport(unsigned __int16 skillId)
-INCLUDE_ASM(datUnitCanReceiveTechnical); // __int64 datUnitCanReceiveTechnical(datUnit *, _QWORD)
-INCLUDE_ASM(datSkillMatchArg); // bool datSkillMatchArg(datSkillMatchCondition *, unsigned __int16)
-INCLUDE_ASM(datUnitFindTechnicalAilment); // unsigned int *datUnitFindTechnicalAilment(datUnit *a1, unsigned int a2)
+INCLUDE_ASM(datSkillClearConfiguration);
+INCLUDE_ASM(datSkillClearEfficacy);
+void datSkillClearMultipleConfiguration(datSkillMultipleConfiguration *pConfiguration)
+{
+    pConfiguration->count = 0;
+}
+
+INCLUDE_ASM(datSkillIsValid);
+INCLUDE_ASM(datSkillCheckSupportEffectiveness);
+INCLUDE_ASM(datSkillCalcEfficacyMultiple);
+char datSkillIsNormalAttack(u32 skillID)
+{
+    return (datNormalSkillGetTable(skillID)->condition >> 1) & 1;
+}
+
+INCLUDE_ASM(datSkillCanApplyBad);
+INCLUDE_ASM(datSkillIsDrain);
+INCLUDE_ASM(datSkillCheckEffectiveness);
+INCLUDE_ASM(datSkillAffect);
+#ifdef NON_MATCHING
+// 2/7 words differ
+s64 datSkillHasConditionFlagA(s64 skillId)
+{
+    return (datNormalSkillGetTable(skillId)->condition & 0x10000) != 0;
+}
+#else
+INCLUDE_ASM(datSkillHasConditionFlagA);
+#endif
+
+#ifdef NON_MATCHING
+// 2/7 words differ
+s64 datSkillHasConditionFlagB(s64 skillId)
+{
+    return (datNormalSkillGetTable(skillId)->condition & 0x20000) != 0;
+}
+#else
+INCLUDE_ASM(datSkillHasConditionFlagB);
+#endif
+
+s32 datSkillIsExtraEffectGroup(s64 skillId)
+{
+    return (u32)(datNormalSkillGetTable(skillId)->extraEffect - 19) < 2;
+}
+
+s32 datSkillHasSupport(s64 skillId)
+{
+    return (datNormalSkillGetTable(skillId)->support & 0x300) != 0;
+}
+
+bool datSkillHasNoCondition(u16 skillId)
+{
+    return (~datNormalSkillGetTable(skillId)->condition & 0x40002) == 0;
+}
+
+INCLUDE_ASM(datSkillIsHealing);
+INCLUDE_ASM(datSkillIsDamage);
+INCLUDE_ASM(datSkillIsFixDamage);
+INCLUDE_ASM(datSkillIsBadStatus);
+INCLUDE_ASM(datSkillIsCanUseCamp);
+INCLUDE_ASM(datSkillIsPhysical);
+u32 datSkillGetDamageStat(u16 skillId)
+{
+    return datNormalSkillGetTable(skillId)->damageStat;
+}
+
+u8 datSkillGetType(u32 skillID)
+{
+    return datSkillGetTable(skillID)->type;
+}
+
+u8 datSkillGetTargetType(u32 skillID)
+{
+    return datNormalSkillGetTable(skillID)->targetType;
+}
+
+u8 datSkillGetTargetArea(u32 skillID)
+{
+    return datNormalSkillGetTable(skillID)->validTargets;
+}
+
+u8 datSkillGetTargetRule(u32 skillID)
+{
+    return datSkillGetTable(skillID)->inheritableSkill;
+}
+
+INCLUDE_ASM(datSkillIsSupport);
+INCLUDE_ASM(datUnitCanReceiveTechnical);
+INCLUDE_ASM(datSkillMatchArg);
+INCLUDE_ASM(datUnitFindTechnicalAilment);

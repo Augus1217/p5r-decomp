@@ -1,54 +1,106 @@
 #include "include_asm.h"
 #include "app/field/fldEnemyLocal.h"
+#include "app/field/fldUnit.h"
+#include "app/field/fldLocal_3.h"
+#include "app/shared/shdPersona.h"
+#include "app/field/enemy/fldEnemyEncount.h"
 
-INCLUDE_ASM(fldEnemyCheckEncount); // __int64 fldEnemyCheckEncount(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldEnemyGetEncountTarget); // __int64 fldEnemyGetEncountTarget(gfdTask *)
-INCLUDE_ASM(fldEnemyEncountStart); // __int64 fldEnemyEncountStart(gfdTask *, _QWORD)
-INCLUDE_ASM(fldEnemyEncountCommandStart); // gfdTask *fldEnemyEncountCommandStart(gfdTask *id, void *pEmyInfo)
-INCLUDE_ASM(fldEnemyClearEncountDisable); // __int64 fldEnemyClearEncountDisable(gfdTask *result)
-INCLUDE_ASM(fldEnemyClearEncountCheck); // __int64 fldEnemyClearEncountCheck(gfdTask *result)
-INCLUDE_ASM(fldLocalCheckSkipFlag); // __int64 fldLocalCheckSkipFlag(gfdTask *a1)
-INCLUDE_ASM(fldLocalSetSkipFlag); // __int64 fldLocalSetSkipFlag(gfdTask *result, char a2)
-INCLUDE_ASM(fldEnemyCheckLostFlag); // __int64 fldEnemyCheckLostFlag(fldEnemyLostStatus *)
-INCLUDE_ASM(fldEnemyCheckAwareState); // bool fldEnemyCheckAwareState(fldEnemyAwareState *)
-INCLUDE_ASM(fldEnemyCheckLockFlag); // __int64 fldEnemyCheckLockFlag(fldPCEnemyUnit *)
-INCLUDE_ASM(fldEnemyCheckMoveHold); // __int64 fldEnemyCheckMoveHold(fldEnemyMoveEntry *)
-INCLUDE_ASM(fldEnemyCheckFindHold); // __int64 fldEnemyCheckFindHold(fldEnemyEntryInfo *)
-INCLUDE_ASM(fldEnemyCheckFindTarget); // __int64 fldEnemyCheckFindTarget(gfdTask *, fldEnemyFindUnit *, _VmathVector3 *)
-INCLUDE_ASM(fldEnemyCheckInFindCone); // bool fldEnemyCheckInFindCone(__int16 *, fldEnemyInActor *, _VmathVector3 *, float)
-INCLUDE_ASM(fldAnyUnitFlagSet); // bool fldAnyUnitFlagSet(gfdTask *a1)
-INCLUDE_ASM(fldAnyUnitFlagPairSet); // bool fldAnyUnitFlagPairSet(gfdTask *a1)
-INCLUDE_ASM(fldEnemyCheckPCAttackActionArea); // char fldEnemyCheckPCAttackActionArea(gfdTask *id)
-INCLUDE_ASM(fldEnemyCollectNear); // void fldEnemyCollectNear(fldNearEnemyOwner *)
-INCLUDE_ASM(fldEnemyEncountSet); // __int64 fldEnemyEncountSet(_QWORD, fldEmyLayout_t *, _QWORD)
-INCLUDE_ASM(fldLocalEnemyCullingCallback); // void fldLocalEnemyCullingCallback(__int64 a1, fldEnemyUnit *, char a3)
-INCLUDE_ASM(fldEnemyCheckActionEnable); // bool fldEnemyCheckActionEnable(gfdTask *a1, fldEnemyUnit *, __int16 a3)
-INCLUDE_ASM(fldEnemyStartAlertEffect); // __int64 fldEnemyStartAlertEffect(gfdTask *a1, fldEnemyUnit *, unsigned int a3)
-INCLUDE_ASM(fldSurpriseStartEffect); // __int64 fldSurpriseStartEffect(gfdTask *a1)
-INCLUDE_ASM(fldLocalClearSearchFlags); // __int64 fldLocalClearSearchFlags(gfdTask *a1)
-INCLUDE_ASM(fldEnemyRollNoticeFlag); // __int64 fldEnemyRollNoticeFlag(fldEnemyAlertMapTask *, fldEmyState *)
-INCLUDE_ASM(fldLocalCheckAnyEnemyFlag); // __int64 fldLocalCheckAnyEnemyFlag(fldEnemyTable *table)
-INCLUDE_ASM(fldEnemyCheckSearchFlag); // __int64 fldEnemyCheckSearchFlag(fldEnemyStatus *)
-INCLUDE_ASM(fldEnemyResetFlags); // void fldEnemyResetFlags(fldEnemyFlags *)
-INCLUDE_ASM(fldLocalUpdateAlert); // __int64 fldLocalUpdateAlert(gfdTask *a1)
-INCLUDE_ASM(fldLocalAlertEffUpdateColor); // void fldLocalAlertEffUpdateColor(gfdTask *a1)
-INCLUDE_ASM(fldEmyMiscCheckSurprise); // __int64 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *)
-INCLUDE_ASM(fldEmyClearStateFlag); // void fldEmyClearStateFlag(__int64, fldEmyState *)
-INCLUDE_ASM(fldEnemyCheckAlertFlag); // __int64 fldEnemyCheckAlertFlag(fldEnemyStatus *)
-INCLUDE_ASM(fldEnemySetPauseAll); // __int64 fldEnemySetPauseAll(gfdTask *a1, char a2)
-INCLUDE_ASM(fldEmySetEffectTarget); // void fldEmySetEffectTarget(fldEmyEffectTarget *, char)
-INCLUDE_ASM(fldEmyBaseShutdownDebugViewer); // void fldEmyBaseShutdownDebugViewer(fldEmyBaseOwner *)
-INCLUDE_ASM(fldLocalGetLookupValue); // __int64 fldLocalGetLookupValue(fldLocalEnemyInfo *)
-INCLUDE_ASM(j_fldEmyFootStepCreate); // gfdTask *j_fldEmyFootStepCreate(gfdTask *)
-INCLUDE_ASM(fldTaskSetUnitSnd); // __int64 fldTaskSetUnitSnd(gfdTask *, _QWORD)
-INCLUDE_ASM(j_fldEmyDeathSeStart); // __int64 j_fldEmyDeathSeStart(gfdTask *)
-INCLUDE_ASM(fldLocalFlagPositionUpdate); // __int64 fldLocalFlagPositionUpdate(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldLocalCheckDngEnterReady); // __int64 fldLocalCheckDngEnterReady(gfdTask *)
-INCLUDE_ASM(fldPcColorSet); // void fldPcColorSet(fldPcColor *color, float fade)
-INCLUDE_ASM(fldMainResrcSetAnimTrack); // __int64 fldMainResrcSetAnimTrack(appResrcUnit *, float)
-INCLUDE_ASM(fldLocalSetUnitScale); // float fldLocalSetUnitScale(fldListLocalNode *, __int64 a2)
-INCLUDE_ASM(fldAreaKindGet); // __int64 fldAreaKindGet(__int64 areaId)
-INCLUDE_ASM(fldEnemyResumeAllTask); // __int64 fldEnemyResumeAllTask(gfdTask *a1)
-INCLUDE_ASM(fldEnemyResumeAll); // __int64 fldEnemyResumeAll(__int64 a1)
-INCLUDE_ASM(fldBgLightSetup); // __int64 fldBgLightSetup(gfdTask *, fldBgLightRes *res)
-INCLUDE_ASM(fldBgLightCopy); // __n128 fldBgLightCopy(__int64, fldBgLightRes *)
+INCLUDE_ASM(fldEnemyCheckEncount);
+INCLUDE_ASM(fldEnemyGetEncountTarget);
+INCLUDE_ASM(fldEnemyEncountStart);
+INCLUDE_ASM(fldEnemyEncountCommandStart);
+INCLUDE_ASM(fldEnemyClearEncountDisable);
+INCLUDE_ASM(fldEnemyClearEncountCheck);
+#ifdef NON_MATCHING
+// 1/5 words differ
+s32 fldLocalCheckSkipFlag(gfdTask *a1)
+{
+    return (a1->workData[1].field_7cc0 >> 3) & 1;
+}
+#else
+INCLUDE_ASM(fldLocalCheckSkipFlag);
+#endif
+
+INCLUDE_ASM(fldLocalSetSkipFlag);
+#ifdef NON_MATCHING
+// 7/15 words differ
+s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
+{
+    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) && ((a0->flags >> 4) & 1);
+}
+#else
+INCLUDE_ASM(fldEnemyCheckLostFlag);
+#endif
+
+INCLUDE_ASM(fldEnemyCheckAwareState);
+INCLUDE_ASM(fldEnemyCheckLockFlag);
+INCLUDE_ASM(fldEnemyCheckMoveHold);
+INCLUDE_ASM(fldEnemyCheckFindHold);
+INCLUDE_ASM(fldEnemyCheckFindTarget);
+INCLUDE_ASM(fldEnemyCheckInFindCone);
+INCLUDE_ASM(fldAnyUnitFlagSet);
+INCLUDE_ASM(fldAnyUnitFlagPairSet);
+INCLUDE_ASM(fldEnemyCheckPCAttackActionArea);
+INCLUDE_ASM(fldEnemyCollectNear);
+INCLUDE_ASM(fldEnemyEncountSet);
+INCLUDE_ASM(fldLocalEnemyCullingCallback);
+INCLUDE_ASM(fldEnemyCheckActionEnable);
+INCLUDE_ASM(fldEnemyStartAlertEffect);
+INCLUDE_ASM(fldSurpriseStartEffect);
+INCLUDE_ASM(fldLocalClearSearchFlags);
+INCLUDE_ASM(fldEnemyRollNoticeFlag);
+INCLUDE_ASM(fldLocalCheckAnyEnemyFlag);
+#ifdef NON_MATCHING
+// 7/15 words differ
+s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
+{
+    if (fldLocalCheckEnemyEnabled() & 1)
+    {
+        return (a0->flags >> 2) & 1;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM(fldEnemyCheckSearchFlag);
+#endif
+
+INCLUDE_ASM(fldEnemyResetFlags);
+INCLUDE_ASM(fldLocalUpdateAlert);
+INCLUDE_ASM(fldLocalAlertEffUpdateColor);
+INCLUDE_ASM(fldEmyMiscCheckSurprise);
+void fldEmyClearStateFlag(s64 a0, fldEmyState *a1)
+{
+    a1->flags &= ~8;
+}
+
+#ifdef NON_MATCHING
+// 7/15 words differ
+s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
+{
+    if (fldLocalCheckEnemyEnabled() & 1)
+    {
+        return (a0->flags >> 3) & 1;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM(fldEnemyCheckAlertFlag);
+#endif
+
+INCLUDE_ASM(fldEnemySetPauseAll);
+INCLUDE_ASM(fldEmySetEffectTarget);
+INCLUDE_ASM(fldEmyBaseShutdownDebugViewer);
+INCLUDE_ASM(fldLocalGetLookupValue);
+INCLUDE_ASM(j_fldEmyFootStepCreate);
+INCLUDE_ASM(fldTaskSetUnitSnd);
+INCLUDE_ASM(j_fldEmyDeathSeStart);
+INCLUDE_ASM(fldLocalFlagPositionUpdate);
+INCLUDE_ASM(fldLocalCheckDngEnterReady);
+INCLUDE_ASM(fldPcColorSet);
+INCLUDE_ASM(fldMainResrcSetAnimTrack);
+INCLUDE_ASM(fldLocalSetUnitScale);
+INCLUDE_ASM(fldAreaKindGet);
+INCLUDE_ASM(fldEnemyResumeAllTask);
+INCLUDE_ASM(fldEnemyResumeAll);
+INCLUDE_ASM(fldBgLightSetup);
+INCLUDE_ASM(fldBgLightCopy);

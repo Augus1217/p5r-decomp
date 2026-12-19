@@ -1,56 +1,65 @@
 #include "include_asm.h"
 #include "app/battle/animation/btlAnimation.h"
 
-INCLUDE_ASM(_ZN3btl9AnimationC1EPN3gfw12SmartPointerE); // __int64 btl::Animation::Animation(btlAnimationBody *, gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4UnitEEaSIS2_EERS3_RNS0_IT_EE); // __int64 gfw::SmartPointer<btl::Unit>& gfw::SmartPointer<btl::Unit>::operator=<btl::Unit>(gfw::SmartPointer *, gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3btl9AnimationD1Ev); // void btl::Animation::~Animation(btlAnimationBody *)
-INCLUDE_ASM(_ZN20btlAnimationNodeListD1Ev); // void btlAnimationNodeList::~btlAnimationNodeList(btlAnimationNodeListData *)
-INCLUDE_ASM(_ZN3btl9AnimationD0Ev); // __int64 btl::Animation::~Animation(btl::Animation *this, __int64 a2, __int64 a3, long double a4, long double a5)
-INCLUDE_ASM(_ZN3btl9Animation4WaitEfcfc); // void btl::Animation::Wait(btl::Animation *this, long double blend, char override, long double startTime, char blendTrans)
-INCLUDE_ASM(_ZN3btl9Animation3SetEjffcccRKN3gfw4Vec3Eccfc); // __int64 btl::Animation::Set(btl::Animation *, int, char, char, char, gfw::Vec3 *, char, char, float, float, float, char, char)
-INCLUDE_ASM(_ZN3btl9Animation10AdditionalEtjffccff); // void btl::Animation::Additional(btl::Animation *this, unsigned __int16 track, unsigned int no, float blend, float speed, char loop, char override, float startTime, float weight)
-INCLUDE_ASM(btlAnimationAddEntry); // __int64 btlAnimationAddEntry(btlAnimationEntryList *, char, float)
-INCLUDE_ASM(_ZN3btl9Animation11GetDistanceEj); // float btl::Animation::GetDistance(btl::Animation *this, unsigned int no)
-INCLUDE_ASM(btlAnimationUpdateActor); // long double btlAnimationUpdateActor(btlAnimationActorHolder *, unsigned int)
-INCLUDE_ASM(btlAnimationGetFirstValue); // __int64 btlAnimationGetFirstValue(btlAnimationValueList *)
-INCLUDE_ASM(btlAnimationGetNo); // __int64 btlAnimationGetNo(btlAnimationNoList *)
-INCLUDE_ASM(_ZN3btl9Animation15GetAdditionalNoEt); // __int64 btl::Animation::GetAdditionalNo(btl::Animation *this, unsigned __int16)
-INCLUDE_ASM(_ZN3btl9Animation14GetCurrentTimeEv); // float btl::Animation::GetCurrentTime(btl::Animation *this)
-INCLUDE_ASM(_ZN3btl9Animation11GetDurationEv); // float btl::Animation::GetDuration(btl::Animation *this)
-INCLUDE_ASM(_ZN3btl9Animation33GetAdditionalAnimationCurrentTimeEv); // long double btl::Animation::GetAdditionalAnimationCurrentTime(btl::Animation *this)
-INCLUDE_ASM(btlAnimationGetAdditionalDuration); // long double btlAnimationGetAdditionalDuration(btlAnimationDurationHolder *, unsigned __int16)
-INCLUDE_ASM(btlAnimationGetAdditionalSpeed); // long double btlAnimationGetAdditionalSpeed(btlAnimationSpeedHolder *, unsigned __int16)
-INCLUDE_ASM(_ZN3btl9Animation10IsBlendingEv); // char btl::Animation::IsBlending(btl::Animation *this)
-INCLUDE_ASM(_ZN3btl9Animation5IsEndEv); // char btl::Animation::IsEnd(btl::Animation *this)
-INCLUDE_ASM(_ZN3btl9Animation6IsLoopEv); // char btl::Animation::IsLoop(btl::Animation *this)
-INCLUDE_ASM(_ZN3btl9Animation7SetLoopEc); // void btl::Animation::SetLoop(btl::Animation *this, char b)
-INCLUDE_ASM(btlAnimationDisableEntries); // __int64 btlAnimationDisableEntries(btlAnimationDisableList *)
-INCLUDE_ASM(btlAnimationDisableExtraEntries); // __int64 btlAnimationDisableExtraEntries(btlAnimationDisableExtraList *)
-INCLUDE_ASM(btlAnimationGetFlag); // unsigned __int8 btlAnimationGetFlag(__int64 a1, unsigned int a2)
-INCLUDE_ASM(btlAnimationSetFlag); // __int64 btlAnimationSetFlag(__int64 a1, unsigned int a2, unsigned __int8 a3)
-INCLUDE_ASM(btlAnimationGetScaledValue); // float btlAnimationGetScaledValue(btlAnimationValueTable *, unsigned int, unsigned __int8)
-INCLUDE_ASM(btlAnimationSetValue); // __int64 btlAnimationSetValue(__int64 a1, unsigned int a2, unsigned __int8 a3, float a4)
-INCLUDE_ASM(btlAnimationGetTime); // double btlAnimationGetTime(__int64 a1, unsigned int a2)
-INCLUDE_ASM(btlAnimationSetTime); // __int64 btlAnimationSetTime(__int64 a1, unsigned int a2, float a3)
-INCLUDE_ASM(btlAnimationGetScaledTime); // float btlAnimationGetScaledTime(btlAnimationTimeTable *, unsigned int)
-INCLUDE_ASM(btlAnimationSetScaledTime); // __int64 btlAnimationSetScaledTime(__int64 a1, unsigned int a2, float a3)
-INCLUDE_ASM(_ZN3btl9Animation8SetSpeedEf); // void btl::Animation::SetSpeed(btl::Animation *this, float speed)
-INCLUDE_ASM(btlAnimationGetSpeed); // float btlAnimationGetSpeed(btlAnimationSpeedObj *)
-INCLUDE_ASM(_ZNK3btl9Animation15ExistsAnimationEj); // char btl::Animation::ExistsAnimation(btl::Animation *this, unsigned int no)
-INCLUDE_ASM(btlAnimationGetCount); // __int64 btlAnimationGetCount(btlAnimationCountObj *)
-INCLUDE_ASM(btlAnimationHasEntry); // __int64 btlAnimationHasEntry(__int64 a1, unsigned int a2)
-INCLUDE_ASM(btlAnimationClampMove); // _QWORD *btlAnimationClampMove(_QWORD *, _QWORD, gfw::Vec3 *, gfw::Vec3 *)
-INCLUDE_ASM(btlAnimationPlayRandom); // unsigned int *btlAnimationPlayRandom(btlAnimationTarget *, btlAnimPlayback *, long double)
-INCLUDE_ASM(btlAnimationPlayPathMove); // unsigned int *btlAnimationPlayPathMove(btlAnimRequest *, btlAnimPlayback *, long double)
-INCLUDE_ASM(_ZN3btl9Animation6UpdateEPNS_7PackageEf); // void btl::Animation::Update(btl::Animation *this, btl::Package *pkg, long double deltaTime)
-INCLUDE_ASM(_ZN3btl9Animation4JumpEv); // void btl::Animation::Jump(btl::Animation *this)
-INCLUDE_ASM(_ZN3btl9Animation4StunEv); // void btl::Animation::Stun(btl::Animation *this)
-INCLUDE_ASM(_ZNK3btl9Animation7IsValidEv); // __int64 btl::Animation::IsValid(btl::Animation *this)
-INCLUDE_ASM(_ZN3btl9Animation8SetValidEc); // __int64 btl::Animation::SetValid(btl::Animation *this, char)
-INCLUDE_ASM(_ZN3btl9Animation19SwitchExtensionWaitEv); // __int64 btl::Animation::SwitchExtensionWait(btl::Animation *this)
-INCLUDE_ASM(_ZN3btl9Animation21IsSwitchExtensionWaitEv); // __int64 btl::Animation::IsSwitchExtensionWait(btl::Animation *this)
-INCLUDE_ASM(_ZN3btl9Animation23SwitchExtensionDownWaitEv); // __int64 btl::Animation::SwitchExtensionDownWait(btl::Animation *this)
-INCLUDE_ASM(_ZN3btl9Animation25IsSwitchExtensionDownWaitEv); // __int64 btl::Animation::IsSwitchExtensionDownWait(btl::Animation *this)
-INCLUDE_ASM(_ZN20btlAnimationNodeListD0Ev); // void btlAnimationNodeList::~btlAnimationNodeList(btlAnimationNodeListData *)
-INCLUDE_ASM(_ZN20btlAnimationNodeList10CreateNodeElll); // __int64 btlAnimationNodeList::CreateNode(btlAnimationNodeList *this, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN20btlAnimationNodeList11DestroyNodeEPv); // void btlAnimationNodeList::DestroyNode(btlAnimationNodeList *this, __int64 a2)
+INCLUDE_ASM(_ZN3btl9AnimationC1EPN3gfw12SmartPointerE);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4UnitEEaSIS2_EERS3_RNS0_IT_EE);
+INCLUDE_ASM(_ZN3btl9AnimationD1Ev);
+INCLUDE_ASM(_ZN20btlAnimationNodeListD1Ev);
+INCLUDE_ASM(_ZN3btl9AnimationD0Ev);
+INCLUDE_ASM(_ZN3btl9Animation4WaitEfcfc);
+INCLUDE_ASM(_ZN3btl9Animation3SetEjffcccRKN3gfw4Vec3Eccfc);
+INCLUDE_ASM(_ZN3btl9Animation10AdditionalEtjffccff);
+INCLUDE_ASM(btlAnimationAddEntry);
+INCLUDE_ASM(_ZN3btl9Animation11GetDistanceEj);
+INCLUDE_ASM(btlAnimationUpdateActor);
+INCLUDE_ASM(btlAnimationGetFirstValue);
+INCLUDE_ASM(btlAnimationGetNo);
+INCLUDE_ASM(_ZN3btl9Animation15GetAdditionalNoEt);
+INCLUDE_ASM(_ZN3btl9Animation14GetCurrentTimeEv);
+INCLUDE_ASM(_ZN3btl9Animation11GetDurationEv);
+INCLUDE_ASM(_ZN3btl9Animation33GetAdditionalAnimationCurrentTimeEv);
+INCLUDE_ASM(btlAnimationGetAdditionalDuration);
+INCLUDE_ASM(btlAnimationGetAdditionalSpeed);
+INCLUDE_ASM(_ZN3btl9Animation10IsBlendingEv);
+INCLUDE_ASM(_ZN3btl9Animation5IsEndEv);
+INCLUDE_ASM(_ZN3btl9Animation6IsLoopEv);
+INCLUDE_ASM(_ZN3btl9Animation7SetLoopEc);
+INCLUDE_ASM(btlAnimationDisableEntries);
+INCLUDE_ASM(btlAnimationDisableExtraEntries);
+INCLUDE_ASM(btlAnimationGetFlag);
+INCLUDE_ASM(btlAnimationSetFlag);
+INCLUDE_ASM(btlAnimationGetScaledValue);
+INCLUDE_ASM(btlAnimationSetValue);
+INCLUDE_ASM(btlAnimationGetTime);
+INCLUDE_ASM(btlAnimationSetTime);
+INCLUDE_ASM(btlAnimationGetScaledTime);
+INCLUDE_ASM(btlAnimationSetScaledTime);
+INCLUDE_ASM(_ZN3btl9Animation8SetSpeedEf);
+INCLUDE_ASM(btlAnimationGetSpeed);
+INCLUDE_ASM(_ZNK3btl9Animation15ExistsAnimationEj);
+INCLUDE_ASM(btlAnimationGetCount);
+INCLUDE_ASM(btlAnimationHasEntry);
+INCLUDE_ASM(btlAnimationClampMove);
+INCLUDE_ASM(btlAnimationPlayRandom);
+INCLUDE_ASM(btlAnimationPlayPathMove);
+INCLUDE_ASM(_ZN3btl9Animation6UpdateEPNS_7PackageEf);
+INCLUDE_ASM(_ZN3btl9Animation4JumpEv);
+INCLUDE_ASM(_ZN3btl9Animation4StunEv);
+s64 btl::Animation::IsValid() const
+{
+    return m_Valid;
+}
+
+s64 btl::Animation::SetValid(char a0)
+{
+    m_Valid = a0 & 1;
+    return (s64)this;
+}
+
+INCLUDE_ASM(_ZN3btl9Animation19SwitchExtensionWaitEv);
+INCLUDE_ASM(_ZN3btl9Animation21IsSwitchExtensionWaitEv);
+INCLUDE_ASM(_ZN3btl9Animation23SwitchExtensionDownWaitEv);
+INCLUDE_ASM(_ZN3btl9Animation25IsSwitchExtensionDownWaitEv);
+INCLUDE_ASM(_ZN20btlAnimationNodeListD0Ev);
+INCLUDE_ASM(_ZN20btlAnimationNodeList10CreateNodeElll);
+INCLUDE_ASM(_ZN20btlAnimationNodeList11DestroyNodeEPv);

@@ -1,20 +1,28 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDeviceFile.h"
+#include "app/kernel/fldInput_2.h"
 
-INCLUDE_ASM(gfdDevFileDefaultReleaseAll); // void gfdDevFileDefaultReleaseAll(char sync)
-INCLUDE_ASM(gfdDevFileNop); // void gfdDevFileNop(__int64)
-INCLUDE_ASM(gfdDevFileSetFunc); // void gfdDevFileSetFunc(void *pfnReadAsync, void *pfnRelease, void *pfnCheckEnd, void *pfnGetData, void *pfnSync, void *pfnCancel, void *pfnExist)
-INCLUDE_ASM(gfdDevFileReadAsyncCore); // void *gfdDevFileReadAsyncCore(char *pFilename, void *pBuff, int size, unsigned int hint)
-INCLUDE_ASM(gfdDevFileCheckEnd); // char gfdDevFileCheckEnd(void *pFile)
-INCLUDE_ASM(gfdDevFileRelease); // void gfdDevFileRelease(void *pFile)
-INCLUDE_ASM(gfdDevFileGetData); // void *gfdDevFileGetData(void *pFile, int *pSize)
-INCLUDE_ASM(gfdDevFileSync); // void gfdDevFileSync(void *pFile)
-INCLUDE_ASM(gfdDevFileCancel); // void gfdDevFileCancel(void *pFile)
-INCLUDE_ASM(gfdDevFileExist); // __int64 gfdDevFileExist()
-INCLUDE_ASM(gfdDevFileUpdate); // void gfdDevFileUpdate()
-INCLUDE_ASM(gfdFiberSchedulerInitialize); // void gfdFiberSchedulerInitialize()
-INCLUDE_ASM(gfdDevFileSystemRelease); // __int64 gfdDevFileSystemRelease()
-INCLUDE_ASM(gfdDevFileDefaultRelease); // gfdDevFileEntry *gfdDevFileDefaultRelease(unsigned __int8 *a1, __int64 a2, int a3, int a4)
-INCLUDE_ASM(gfdDevFileReleaseDefault); // void gfdDevFileReleaseDefault(gfdDevFileReleaseReq *)
-INCLUDE_ASM(gfdDevFileGetDataDefault); // __int64 gfdDevFileGetDataDefault(gfdOptionalRef *, _DWORD *)
-INCLUDE_ASM(gfdDevFileDefaultSync); // void gfdDevFileDefaultSync(gfdDevFileDef *pFile)
+INCLUDE_ASM(gfdDevFileDefaultReleaseAll);
+INCLUDE_ASM(gfdDevFileNop);
+INCLUDE_ASM(gfdDevFileSetFunc);
+INCLUDE_ASM(gfdDevFileReadAsyncCore);
+INCLUDE_ASM(gfdDevFileCheckEnd);
+INCLUDE_ASM(gfdDevFileRelease);
+INCLUDE_ASM(gfdDevFileGetData);
+INCLUDE_ASM(gfdDevFileSync);
+INCLUDE_ASM(gfdDevFileCancel);
+INCLUDE_ASM(gfdDevFileExist);
+INCLUDE_ASM(gfdDevFileUpdate);
+INCLUDE_ASM(gfdFiberSchedulerInitialize);
+INCLUDE_ASM(gfdDevFileSystemRelease);
+INCLUDE_ASM(gfdDevFileDefaultRelease);
+INCLUDE_ASM(gfdDevFileReleaseDefault);
+s64 gfdDevFileGetDataDefault(gfdOptionalRef *a0, u32 *a1)
+{
+    if (a1) {
+        *a1 = a0->hasValue;
+    }
+    return a0->pValue;
+}
+
+INCLUDE_ASM(gfdDevFileDefaultSync);

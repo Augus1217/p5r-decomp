@@ -1,518 +1,523 @@
 #include "include_asm.h"
 #include "app/resource/resrcApp.h"
 
-INCLUDE_ASM(appResrcEplLoadAsync); // __int64 appResrcEplLoadAsync()
-INCLUDE_ASM(appResrcLipsTableLoadUpdate); // __int64 appResrcLipsTableLoadUpdate()
-INCLUDE_ASM(appResrcGetLipsTableEntry); // __int64 appResrcGetLipsTableEntry(__int64 a1)
-INCLUDE_ASM(appResrcAnimGetTrack_addId); // unsigned int appResrcAnimGetTrack_addId(unsigned int anim)
-INCLUDE_ASM(appResrcModelEmoteAnimSet); // __int64 appResrcModelEmoteAnimSet(appResrcUnit *, unsigned int, long double, long double)
-INCLUDE_ASM(appResrcUnitInitSoundPlayers); // void appResrcUnitInitSoundPlayers(appResrcUnit *result)
-INCLUDE_ASM(appResrcUnitSetSoundBank); // void appResrcUnitSetSoundBank(appResrcUnit *result, int a2)
-INCLUDE_ASM(appResrcUnitCreateFootstepPlayers); // void appResrcUnitCreateFootstepPlayers(appResrcUnit *result)
-INCLUDE_ASM(appResrcUnitSetFootstepSeEnable); // void appResrcUnitSetFootstepSeEnable(appResrcUnit *, char)
-INCLUDE_ASM(appResrcUnitSetFootstepEffectEnable); // void appResrcUnitSetFootstepEffectEnable(appResrcUnit *, char)
-INCLUDE_ASM(fldResrcSetScale); // void fldResrcSetScale(appResrcUnit *, float)
-INCLUDE_ASM(fldResrcResetScale); // appResrcUnit *fldResrcResetScale(appResrcUnit *)
-INCLUDE_ASM(appResrcUnitSetFootstepEffect2Enable); // void appResrcUnitSetFootstepEffect2Enable(appResrcUnit *, char)
-INCLUDE_ASM(fldResrcIsReady); // bool fldResrcIsReady(appResrcUnit *)
-INCLUDE_ASM(fldResrcGetSlot); // __int64 fldResrcGetSlot(appResrcUnit *)
-INCLUDE_ASM(appResrcModelFootstepSetup); // bool appResrcModelFootstepSetup(appResrcUnit *)
-INCLUDE_ASM(appResrcAnimResetTrack); // __int64 appResrcAnimResetTrack(appResrcFieldObjectTrack *, int)
-INCLUDE_ASM(appResrcModelFootstepUpdate); // __int64 appResrcModelFootstepUpdate(appResrcFootstep *)
-INCLUDE_ASM(frFontResrcStartLipSync); // __int64 frFontResrcStartLipSync(frFontResrc_t *, char, long double)
-INCLUDE_ASM(appResrcModelLipSyncStop); // __int64 appResrcModelLipSyncStop(appResrcUnit *)
-INCLUDE_ASM(appResrcModelLipSyncCheckActive); // bool appResrcModelLipSyncCheckActive(appResrcUnit *)
-INCLUDE_ASM(appResrcModelLipSyncUpdate); // __int64 appResrcModelLipSyncUpdate(appResrcUnit *, long double)
-INCLUDE_ASM(appResrcFieldSetPartsSync); // void appResrcFieldSetPartsSync(__int64)
-INCLUDE_ASM(appResrcFieldSetPartsFlag); // _QWORD *appResrcFieldSetPartsFlag(appResrcUnit *, int, char)
-INCLUDE_ASM(appResrcFieldGetPartsFlag); // bool appResrcFieldGetPartsFlag(appResrcUnit *, int)
-INCLUDE_ASM(appResrcFieldCheckPartsMissing); // __int64 appResrcFieldCheckPartsMissing(appResrcField *)
-INCLUDE_ASM(appResrcFieldGetPartsMesh); // gfdMesh *appResrcFieldGetPartsMesh(appResrcField *, int)
-INCLUDE_ASM(appResrcFieldSetReadRange); // __int64 appResrcFieldSetReadRange(appResrcUnit *, unsigned __int16, unsigned __int16)
-INCLUDE_ASM(appResrcFieldClearReadRange); // __int64 appResrcFieldClearReadRange(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldSetReadSize); // __int64 appResrcFieldSetReadSize(appResrcUnit *, int, int)
-INCLUDE_ASM(appResrcInitialze); // void appResrcInitialze()
-INCLUDE_ASM(appResrcUpdate); // void appResrcUpdate(long double deltaTime)
-INCLUDE_ASM(appResrcAnimationCheckEnd); // bool appResrcAnimationCheckEnd(appResrcUnit *, unsigned int)
-INCLUDE_ASM(appResrcAnimationSet); // __int64 appResrcAnimationSet(appResrcUnit *result, unsigned int, unsigned int, unsigned int, float, float)
-INCLUDE_ASM(appResrcAdditionalAnimationSetTrack); // gfdAnimController *appResrcAdditionalAnimationSetTrack(appResrcUnit *, unsigned int, unsigned int, unsigned int, float, float)
-INCLUDE_ASM(appResrcAnimationSetSpeed); // gfdAnimController *appResrcAnimationSetSpeed(appResrcUnit *, unsigned int, float)
-INCLUDE_ASM(appResrcGetMesh); // appResrcMesh2 *appResrcGetMesh(appResrcUnit *)
-INCLUDE_ASM(appResrcRemove); // __int64 appResrcRemove(appResrcUnit *result)
-INCLUDE_ASM(appResrcGetFirstByType); // appResrcHandle *appResrcGetFirstByType(__int64 type)
-INCLUDE_ASM(appResrcGetFirst); // __int64 appResrcGetFirst(__int64 a1)
-INCLUDE_ASM(appResrcSearchCustom); // appResrcUnit *appResrcSearchCustom(int, int, int, int, int, int)
-INCLUDE_ASM(appResrcGetLast); // appResrcName *appResrcGetLast(__int64 a1)
-INCLUDE_ASM(appResrcGetHighFlag); // __int64 appResrcGetHighFlag(appResrcHandleA *)
-INCLUDE_ASM(appResrcCheckFieldTexFlagA); // __int64 appResrcCheckFieldTexFlagA(appResrcHandleB *)
-INCLUDE_ASM(appResrcSearchCustomEnabled); // appResrcUnit *appResrcSearchCustomEnabled(int a1, int a2, int a3, int a4, int a5, int a6)
-INCLUDE_ASM(appResrcCountNotReady); // __int64 appResrcCountNotReady(__int64 a1)
-INCLUDE_ASM(appResrcSearchSH); // appResrcUnit *appResrcSearchSH(unsigned int sh)
-INCLUDE_ASM(appResrcCheckAnyStat10); // __int64 appResrcCheckAnyStat10()
-INCLUDE_ASM(appResrcGetUID); // __int64 appResrcGetUID(void *a1, __int64 a2, void *a3, __int64 a4)
-INCLUDE_ASM(appResrcModelReplace); // appResrc_DF2770_ret_t *appResrcModelReplace(appResrcUnit *, unsigned __int8)
-INCLUDE_ASM(appResrcGetTranslateNode); // appResrcVec32 *appResrcGetTranslateNode(appResrcUnit *)
-INCLUDE_ASM(appResrcGetRotateNode); // appResrcVec4 *appResrcGetRotateNode(appResrcUnit *)
-INCLUDE_ASM(appResrcUpdate_modelNpc); // void appResrcUpdate_modelNpc(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcUpdate_modelParty); // void appResrcUpdate_modelParty(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcSetTranslateNode); // void appResrcSetTranslateNode(appResrcUnit *pRes, _VmathVector3 *pTranslate)
-INCLUDE_ASM(appResrcSetRotateNode); // __int64 appResrcSetRotateNode(appResrcUnit *, _VmathQuat *)
-INCLUDE_ASM(appResrcFieldMngGet); // appResrcFieldMng *appResrcFieldMngGet()
-INCLUDE_ASM(appResrcObjectRelease); // void appResrcObjectRelease(appResrcUnit *result, char a2)
-INCLUDE_ASM(appResrcModelKillTasks); // __int64 appResrcModelKillTasks(appResrcModelWork *)
-INCLUDE_ASM(appResrcDetachMesh); // __int64 appResrcDetachMesh(appResrcUnit *result)
-INCLUDE_ASM(appResrcObjectSetVisible); // _QWORD *appResrcObjectSetVisible(appResrcUnit *, unsigned __int8)
-INCLUDE_ASM(appResrcObjectResetColor); // _QWORD *appResrcObjectResetColor(appResrcUnit *)
-INCLUDE_ASM(appResrcModelSetColor); // void appResrcModelSetColor(appResrcModelWorkColor *pResrc, float r, float g, float b, float a)
-INCLUDE_ASM(appResrcSetFieldSoundPause); // void appResrcSetFieldSoundPause(appResrcUnit *result, char a2)
-INCLUDE_ASM(appResrcObjectResetSpawn); // _QWORD *appResrcObjectResetSpawn(appResrcUnit *)
-INCLUDE_ASM(appResrcModelSetFlag); // void appResrcModelSetFlag(appResrcModelWorkFlag *, char)
-INCLUDE_ASM(appResrcDetachNode); // __int64 appResrcDetachNode(appResrcUnit *result)
-INCLUDE_ASM(appResrcRemoveAsync); // __int64 appResrcRemoveAsync(appResrcUnit *result)
-INCLUDE_ASM(appResrcMarkRemove); // __int64 appResrcMarkRemove(appResrcUnit *)
-INCLUDE_ASM(appResrcModelFlushPending); // void appResrcModelFlushPending()
-INCLUDE_ASM(GetFadeState); // unsigned int GetFadeState()
-INCLUDE_ASM(appResrcRemovePending); // __int64 appResrcRemovePending()
-INCLUDE_ASM(appResrcInitWork); // gfdItemArray *appResrcInitWork(appResrcUnit *result, char)
-INCLUDE_ASM(appResrcRequest); // appResrcUnit *appResrcRequest(unsigned __int16 type, unsigned __int16 category, unsigned __int16 uid, unsigned __int16 major, unsigned __int16 minor)
-INCLUDE_ASM(appResrcRequestBase); // appResrcUnit *appResrcRequestBase(unsigned int, char, unsigned __int16, __int64, unsigned int, unsigned int, unsigned __int16, appResrcAnimSet *, unsigned __int16, unsigned __int16)
-INCLUDE_ASM(appResrcRequestForm); // appResrcUnit *appResrcRequestForm(unsigned __int16 type, unsigned __int16 category, unsigned __int16 uid, unsigned __int16 major, unsigned __int8 minor, unsigned __int8 sub)
-INCLUDE_ASM(appResrcRequestForm2); // __int64 appResrcRequestForm2(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8)
-INCLUDE_ASM(appResrcRequestFormDirect); // __int64 appResrcRequestFormDirect(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8)
-INCLUDE_ASM(appResrcRequestFormDirect2); // __int64 appResrcRequestFormDirect2(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, __int64 a9)
-INCLUDE_ASM(appResrcRequestAwait); // __int64 appResrcRequestAwait(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(appResrcAwait); // __int64 appResrcAwait(appResrcUnit *result)
-INCLUDE_ASM(appResrcNpcListRequest2); // appResrcUnit *appResrcNpcListRequest2(unsigned int, char, unsigned __int16, unsigned int, unsigned int)
-INCLUDE_ASM(appResrcNpcListRequest); // __int64 appResrcNpcListRequest(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(gfdWidgetComponentListSearchByID); // __int64 gfdWidgetComponentListSearchByID(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(appResrcNpcListRequestDefault); // __int64 appResrcNpcListRequestDefault()
-INCLUDE_ASM(appResrcNpcListRequestEvent); // __int64 appResrcNpcListRequestEvent()
-INCLUDE_ASM(appResrcSetFlag4); // __int64 appResrcSetFlag4(appResrcUnit *)
-INCLUDE_ASM(appResrcRequestFormNpcModel); // __int64 appResrcRequestFormNpcModel(int resType, char arg2, unsigned __int16 arg3, unsigned int arg4, unsigned int arg5, unsigned int arg6)
-INCLUDE_ASM(appResrcRequestFormDirectAsync); // __int64 appResrcRequestFormDirectAsync(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8)
-INCLUDE_ASM(appResrcRequestFormActorModel); // __int64 appResrcRequestFormActorModel(int resType, char arg2, unsigned __int16 arg3, unsigned int arg4, unsigned int arg5, unsigned int arg6)
-INCLUDE_ASM(appResrcRequestFormDirectResrc); // __int64 appResrcRequestFormDirectResrc(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8)
-INCLUDE_ASM(appResrcRequestFormResrc); // __int64 appResrcRequestFormResrc(int resType, char arg2, unsigned __int16 arg3, unsigned int arg4, unsigned int arg5, unsigned int arg6)
-INCLUDE_ASM(appResrcRequestFormDirectObj); // __int64 appResrcRequestFormDirectObj(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8)
-INCLUDE_ASM(appResrcRequestFormDirectObjEx); // __int64 appResrcRequestFormDirectObjEx(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, __int64 a9)
-INCLUDE_ASM(appResrcRequestFormCrowdObject); // __int64 appResrcRequestFormCrowdObject(int resType, char arg2, unsigned __int16 arg3, unsigned int arg4, unsigned int arg5, unsigned int arg6)
-INCLUDE_ASM(appResrcRequestFormCrowdObjectEx); // __int64 appResrcRequestFormCrowdObjectEx(int resType, char arg2, unsigned __int16 arg3, unsigned int arg4, unsigned int arg5, unsigned int arg6, struct appResrcAnimSet *pForm)
-INCLUDE_ASM(appResrcIncRefCount); // __int64 appResrcIncRefCount(appResrcUnit *)
-INCLUDE_ASM(appResrcAttachMeshDefault); // __int64 appResrcAttachMeshDefault(int, appResrcUnit *, char)
-INCLUDE_ASM(appResrcAttachMesh); // __int64 appResrcAttachMesh(unsigned int, appResrcUnit *, int, char)
-INCLUDE_ASM(appResrcFieldSetWeatherVisible); // _QWORD *appResrcFieldSetWeatherVisible(appResrcUnit *, char)
-INCLUDE_ASM(appResrcAttachNode); // char appResrcAttachNode(int sceneId, appResrcUnit *pRes)
-INCLUDE_ASM(appResrcSetRotate); // __int64 appResrcSetRotate(appResrcUnit *, float)
-INCLUDE_ASM(appResrcGetNode); // __int64 appResrcGetNode(appResrcUnit *)
-INCLUDE_ASM(appResrcSetMeshNode); // __int64 appResrcSetMeshNode(__int64 a1, __int64 a2)
-INCLUDE_ASM(appResrcUpdateMeshNode); // __int64 appResrcUpdateMeshNode(appResrcUnit *, char, float)
-INCLUDE_ASM(appResrcSetVisible); // __int64 appResrcSetVisible(appResrcUnit *result, char)
-INCLUDE_ASM(appResrcGetVisible_1); // __int64 appResrcGetVisible_1(appResrcUnit *)
-INCLUDE_ASM(appResrcLightSetEnable); // void appResrcLightSetEnable(appResrcLightOwner *, char)
-INCLUDE_ASM(appResrcGetPhysicsSystem); // __int64 appResrcGetPhysicsSystem(appResrcUnit *)
-INCLUDE_ASM(appResrcGetPhysicsCollision); // __int64 appResrcGetPhysicsCollision(appResrcUnit *, __int64)
-INCLUDE_ASM(appResrcGetPhysicsObject); // __int64 appResrcGetPhysicsObject(appResrcUnit *, __int64)
-INCLUDE_ASM(appResrcGetBulletSystemAdd); // __int64 appResrcGetBulletSystemAdd(appResrcUnit *)
-INCLUDE_ASM(appResrcSetBulletDataObj); // __int64 appResrcSetBulletDataObj(appResrcUnit *, __int64)
-INCLUDE_ASM(appResrcFindHelperID); // gfdNode *appResrcFindHelperID(appResrcUnit *pRes, int helperID)
-INCLUDE_ASM(appResrcMaterialFlagArrayCreate); // void appResrcMaterialFlagArrayCreate(appResrcMesh *)
-INCLUDE_ASM(appResrcMaterialFlagClear); // void appResrcMaterialFlagClear(appResrcUnit *)
-INCLUDE_ASM(appResrcClearMaterialFlag); // void appResrcClearMaterialFlag(appResrcModelWorkColor *pResrc)
-INCLUDE_ASM(appResrcQueuePause); // __int64 appResrcQueuePause(appResrcUnit *)
-INCLUDE_ASM(appResrcMaterialUpdateFlags); // void appResrcMaterialUpdateFlags(appResrcPauseArgs *, unsigned __int8, char)
-INCLUDE_ASM(appResrcQueueRequest); // __int64 appResrcQueueRequest(appResrcUnit *)
-INCLUDE_ASM(appResrcGetVisible); // __int64 appResrcGetVisible(appResrcUnit *)
-INCLUDE_ASM(appResrcGetAnimInfoCurrent); // appResrcAnimInfo *appResrcGetAnimInfoCurrent(appResrcUnit *)
-INCLUDE_ASM(appResrcGetAnimCtrl); // gfdAnimController *appResrcGetAnimCtrl(appResrcUnit *)
-INCLUDE_ASM(appResrcGetBaseAnimationCount); // __int64 appResrcGetBaseAnimationCount(appResrcUnit *)
-INCLUDE_ASM(appResrcAnimationSetWeight); // void appResrcAnimationSetWeight(appResrcUnit *pRes, unsigned int track, float weight)
-INCLUDE_ASM(appResrcAnimationSetNext); // void appResrcAnimationSetNext(appResrcUnit *pRes, unsigned int track, unsigned int anim, float blend, float weight, unsigned int flags)
-INCLUDE_ASM(appResrcModelAnimNext); // __int64 appResrcModelAnimNext(appResrcUnit *, unsigned int, int, int, float, float)
-INCLUDE_ASM(appResrcModelAnimSetBlendRate); // void appResrcModelAnimSetBlendRate(__int64 pResrc, unsigned int, float)
-INCLUDE_ASM(appResrcWeaponAnimationLink); // __int64 appResrcWeaponAnimationLink(appResrcUnit *result, int)
-INCLUDE_ASM(appResrcAdditionalAnimationSet); // gfdAnimController *appResrcAdditionalAnimationSet(appResrcUnit *, unsigned int, unsigned int, float, float)
-INCLUDE_ASM(appResrcAdditionalAnimationSetTrackNext); // void appResrcAdditionalAnimationSetTrackNext(appResrcUnit *pRes, unsigned int track, unsigned int anim, float blend, float weight, unsigned int flags)
-INCLUDE_ASM(appResrcAnimationClear); // gfdAnimController *appResrcAnimationClear(appResrcUnit *, unsigned int, long double)
-INCLUDE_ASM(appResrcAnimClearAll); // void appResrcAnimClearAll(appResrcUnit *result)
-INCLUDE_ASM(appResrcAnimationGetTranslation); // __int64 appResrcAnimationGetTranslation(appResrcUnit *, _VmathVector3 *, _VmathQuat *, float)
-INCLUDE_ASM(appResrcAnimationGetCurrentTranslationDelta); // appResrcTranslationDelta *appResrcAnimationGetCurrentTranslationDelta(appResrcUnit *)
-INCLUDE_ASM(appResrcAnimationGetNumber); // __int64 appResrcAnimationGetNumber(appResrcUnit *, unsigned int)
-INCLUDE_ASM(appResrcAnimationGetType); // __int64 appResrcAnimationGetType(appResrcUnit *, unsigned int)
-INCLUDE_ASM(appResrcAnimationGetSpeed); // float appResrcAnimationGetSpeed(appResrcUnit *, unsigned int)
-INCLUDE_ASM(appResrcGetBaseAdditionalAnimationCount); // void appResrcGetBaseAdditionalAnimationCount(appResrcUnit *a1, unsigned int a2, float a3)
-INCLUDE_ASM(appResrcAnimationGetWeight); // float appResrcAnimationGetWeight(appResrcUnit *, unsigned int)
-INCLUDE_ASM(appResrcAnimationSetCurrentTime); // void appResrcAnimationSetCurrentTime(appResrcUnit *result, unsigned int a2, float a3)
-INCLUDE_ASM(appResrcAnimationGetCurrentTime); // float appResrcAnimationGetCurrentTime(appResrcUnit *, unsigned int)
-INCLUDE_ASM(appResrcAnimationGetDuration); // float appResrcAnimationGetDuration(appResrcUnit *, unsigned int)
-INCLUDE_ASM(appResrcAnimationSetLoop); // void appResrcAnimationSetLoop(appResrcUnit *, unsigned int, char)
-INCLUDE_ASM(appResrcAnimationCheckLoop); // __int64 appResrcAnimationCheckLoop(appResrcUnit *, unsigned int)
-INCLUDE_ASM(appResrcAnimationPause); // void appResrcAnimationPause(__int64 a1, __int64 a2)
-INCLUDE_ASM(appResrcAnimationCheckPause); // __int64 appResrcAnimationCheckPause(appResrcUnit *)
-INCLUDE_ASM(appResrcAnimationCheckBlend); // __int64 appResrcAnimationCheckBlend(appResrcUnit *, unsigned int)
-INCLUDE_ASM(appResrcAnimationCheckSame); // __int64 appResrcAnimationCheckSame(__int64 pResrc, unsigned int animId, __int64 id, float frame)
-INCLUDE_ASM(appResrcSetNpcMovePoints); // void appResrcSetNpcMovePoints(appResrcNpcMoveArgs *, _DWORD *)
-INCLUDE_ASM(appResrcSetNpcResId); // void appResrcSetNpcResId(appResrcNpcIdArgs *, int)
-INCLUDE_ASM(appResrcNpcIsStale); // bool appResrcNpcIsStale(appResrcNpcStateArgs *)
-INCLUDE_ASM(appResrcNpcUpdate); // __int64 appResrcNpcUpdate(appResrcNpcArgs *pResrc)
-INCLUDE_ASM(appResrcFieldMngSyncNpcMesh); // __int64 appResrcFieldMngSyncNpcMesh(appResrcUnit *)
-INCLUDE_ASM(appResrcNpcSetParam); // __int64 appResrcNpcSetParam(appResrcNpcArgs *pResrc, int value)
-INCLUDE_ASM(appResrcNpcSetTimeScale); // void appResrcNpcSetTimeScale(appResrcNpcTimeArgs *, float)
-INCLUDE_ASM(appResrcFieldMngSetNpcRiskFlower); // _QWORD *appResrcFieldMngSetNpcRiskFlower(appResrcUnit *result, char)
-INCLUDE_ASM(appResrcFieldSetTimeScale); // void appResrcFieldSetTimeScale(appResrcFieldObjArgs *pResrc, float timeScale)
-INCLUDE_ASM(appResrcNpcPause); // __int64 appResrcNpcPause(appResrcUnit *, char)
-INCLUDE_ASM(appResrcNpcSetVisible); // void appResrcNpcSetVisible(appResrcNpcArgs *, char)
-INCLUDE_ASM(appResrcSetPauseFlag); // void appResrcSetPauseFlag(appResrcModelWorkFlag *, char)
-INCLUDE_ASM(appResrcCrowdPause); // _QWORD *appResrcCrowdPause(appResrcUnit *, char)
-INCLUDE_ASM(appResrcSetInterceptFlag); // __int64 appResrcSetInterceptFlag(appResrcUnit *, char)
-INCLUDE_ASM(appResrcSyncCtrlPosition); // _QWORD *appResrcSyncCtrlPosition(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldUnitSetState); // _QWORD *appResrcFieldUnitSetState(appResrcUnit *, __int64, char)
-INCLUDE_ASM(appResrcFieldSetCarIntercept); // __int64 appResrcFieldSetCarIntercept(appResrcField_t *a1)
-INCLUDE_ASM(appResrcFieldEnableMove); // __int64 appResrcFieldEnableMove(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldSetDispRange); // float appResrcFieldSetDispRange(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldGetDispRange); // __int64 appResrcFieldGetDispRange(appResrcFieldObjArgs *a1)
-INCLUDE_ASM(appResrcFieldSetLookAtRate); // _QWORD *appResrcFieldSetLookAtRate(appResrcUnit *, int)
-INCLUDE_ASM(appResrcFieldCheckLookAtRate); // bool appResrcFieldCheckLookAtRate(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldSetResrcMan); // _QWORD *appResrcFieldSetResrcMan(appResrcUnit *, char)
-INCLUDE_ASM(appResrcSetCarIntercept); // __int64 appResrcSetCarIntercept(appResrcUnit *, char)
-INCLUDE_ASM(appResrcModelNpcGetResrcFromFbnIdx); // appResrcUnit *appResrcModelNpcGetResrcFromFbnIdx(int fbnIndex)
-INCLUDE_ASM(appResrcSearchFieldNpc); // appResrcUnit *appResrcSearchFieldNpc(int a1)
-INCLUDE_ASM(appResrcFieldSetDataDivIndex); // void appResrcFieldSetDataDivIndex(int div_idx)
-INCLUDE_ASM(appResrcFieldUpdateDataDivIndex); // __int64 appResrcFieldUpdateDataDivIndex(appResrcUnit *result, char)
-INCLUDE_ASM(appResrcFieldGetDataDivIndex); // int appResrcFieldGetDataDivIndex()
-INCLUDE_ASM(appResrcFieldMngDivReadEnable); // void appResrcFieldMngDivReadEnable(appResrcField_t *, char)
-INCLUDE_ASM(appResrcFieldMngRequestEditObject); // __int64 appResrcFieldMngRequestEditObject(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldEnclosePnt); // appResrcUnit *appResrcFieldEnclosePnt(appResrcUnit *pRes, _VmathVector3 *pPnt, int *pIndex, int *pMapIndex)
-INCLUDE_ASM(appResrcFieldMngSyncEditObject); // __int64 appResrcFieldMngSyncEditObject(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldMngRequestStealsObject); // __int64 appResrcFieldMngRequestStealsObject(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldMngSyncStealsObject); // __int64 appResrcFieldMngSyncStealsObject(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldObjAdjust); // __int64 appResrcFieldObjAdjust(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldMngRequestGimmickObject); // __int64 appResrcFieldMngRequestGimmickObject(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldMngSyncGimmickObject); // __int64 appResrcFieldMngSyncGimmickObject(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldMngRequestCoverObject); // __int64 appResrcFieldMngRequestCoverObject(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldMngSyncCoverObject); // __int64 appResrcFieldMngSyncCoverObject(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldMngSeparateCoverpos); // _QWORD *appResrcFieldMngSeparateCoverpos(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldMngSeparateSteals); // _QWORD *appResrcFieldMngSeparateSteals(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldMngRequestATDngTboxObject); // __int64 appResrcFieldMngRequestATDngTboxObject(appResrcUnit *result)
-INCLUDE_ASM(request_tboxobj_init); // void request_tboxobj_init(appResrcQueueEntry *pQueue)
-INCLUDE_ASM(request_tboxobj_check); // __int64 request_tboxobj_check(__int64, appResrcReqSlot *)
-INCLUDE_ASM(appResrcFieldMngTboxObjectExit); // __int64 appResrcFieldMngTboxObjectExit(appResrcFieldAsmMapObject_t *)
-INCLUDE_ASM(appResrcFieldMngCollectEnemyPath); // __int64 appResrcFieldMngCollectEnemyPath(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldMngCollectEnemySpawn); // void appResrcFieldMngCollectEnemySpawn(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldMngCollectLightPath); // __int64 appResrcFieldMngCollectLightPath(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldUpdateHit); // void appResrcFieldUpdateHit(appResrcFieldHitObject_t *a1)
-INCLUDE_ASM(appResrcFieldSaveNpc); // fldNpc_t *appResrcFieldSaveNpc(fldNpc_t *a1)
-INCLUDE_ASM(appResrcDungeonCreateCoverMesh); // __int64 appResrcDungeonCreateCoverMesh(appResrcDungeonObject_t *)
-INCLUDE_ASM(appResrcBltModelSetup); // __int64 appResrcBltModelSetup(appResrcBltModel *)
-INCLUDE_ASM(appResrcDungeonRemoveCoverMesh); // unsigned __int64 *appResrcDungeonRemoveCoverMesh(appResrcDungeonCoverObject_t *a1)
-INCLUDE_ASM(appResrcFieldCreateBulletSystem); // __int64 appResrcFieldCreateBulletSystem(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldRemoveBulletSystem); // void appResrcFieldRemoveBulletSystem(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldObjectCreateBulletObject); // __int64 appResrcFieldObjectCreateBulletObject(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldObjectRemoveBulletObject); // void appResrcFieldObjectRemoveBulletObject(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldCreateCoverMesh); // __int64 appResrcFieldCreateCoverMesh(appResrcFieldCoverObject_t *)
-INCLUDE_ASM(appResrcBltPropSetup); // __int64 appResrcBltPropSetup(appResrcBltProp *)
-INCLUDE_ASM(appResrcFieldRemoveCoverMesh); // __int64 appResrcFieldRemoveCoverMesh(appResrcFieldCoverRemove_t *)
-INCLUDE_ASM(appResrcFieldSetupBulletObject); // __int64 appResrcFieldSetupBulletObject(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldRemoveBulletObject); // __int64 appResrcFieldRemoveBulletObject(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldSetGrassFunc); // char appResrcFieldSetGrassFunc(appResrcUnit *pRes, gfdNode *pNode)
-INCLUDE_ASM(appResrcFieldSetCollideNode); // char appResrcFieldSetCollideNode(appResrcUnit *pRes, gfdNode *pNode)
-INCLUDE_ASM(appResrcFieldEraseCollideNode); // char appResrcFieldEraseCollideNode(appResrcUnit *pRes, gfdNode *pNode)
-INCLUDE_ASM(appResrcFieldMngCreateBulletSystem); // _QWORD *appResrcFieldMngCreateBulletSystem(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldMngRemoveBulletSystem); // void appResrcFieldMngRemoveBulletSystem(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldMngCheckRayHit); // char appResrcFieldMngCheckRayHit(appResrcUnit *pRes, _VmathVector3 *pSPos, _VmathVector3 *pEPos, _VmathVector3 *pClsPos, _VmathVector3 *pNorm)
-INCLUDE_ASM(appResrcPartyCreateBulletSystem); // _QWORD *appResrcPartyCreateBulletSystem(appResrcUnit *result, long double, long double)
-INCLUDE_ASM(appResrcPartyRemoveBulletSystem); // void appResrcPartyRemoveBulletSystem(appResrcUnit *)
-INCLUDE_ASM(appResrcSymbolCreateBulletSystem); // appResrcBulletSystemWork *appResrcSymbolCreateBulletSystem(appResrcBulletSystemWork *result, long double a2, long double a3)
-INCLUDE_ASM(appResrcSymbolRemoveBulletSystem); // void appResrcSymbolRemoveBulletSystem(appResrcUnit *)
-INCLUDE_ASM(appResrcModelSetupMotionSE); // int appResrcModelSetupMotionSE(appResrcUnit *pRes, int type)
-INCLUDE_ASM(appResrcSetModelMotionSE); // __int64 appResrcSetModelMotionSE(appResrcUnit *, char)
-INCLUDE_ASM(appResrcSetLightContainer); // void appResrcSetLightContainer(gfdMeshLightContainer_t *a1)
-INCLUDE_ASM(appResrcModelGetEquipWeaponID); // __int64 appResrcModelGetEquipWeaponID(appResrcModelRecord_t *)
-INCLUDE_ASM(appResrcModelSetupWeapon); // void appResrcModelSetupWeapon(appResrcUnit *pRes, int weapon)
-INCLUDE_ASM(appResrcModelSetupWeapon_modelID); // __int64 appResrcModelSetupWeapon_modelID(appResrcUnit *result, unsigned int)
-INCLUDE_ASM(appResrcModelRemoveWeapon); // __int64 appResrcModelRemoveWeapon(appResrcUnit *result)
-INCLUDE_ASM(appResrcCheckFieldTexFlagB); // __int64 appResrcCheckFieldTexFlagB(appResrcHandleC *)
-INCLUDE_ASM(appResrcModelWeaponVisible); // _QWORD *appResrcModelWeaponVisible(appResrcUnit *result, char)
-INCLUDE_ASM(appResrcModelGetWeaponVisible); // __int64 appResrcModelGetWeaponVisible(appResrcUnit *)
-INCLUDE_ASM(appResrcModelGetGunMesh_0); // appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *, int)
-INCLUDE_ASM(appResrcModelGetItemId); // __int64 appResrcModelGetItemId(appResrcModelId *)
-INCLUDE_ASM(appResrcModelSetupGun); // void appResrcModelSetupGun(appResrcUnit *pRes, int weapon)
-INCLUDE_ASM(appResrcModelSetupGun_modelID); // __int64 appResrcModelSetupGun_modelID(appResrcUnit *result, unsigned int)
-INCLUDE_ASM(appResrcModelRemoveGun); // __int64 appResrcModelRemoveGun(appResrcUnit *result)
-INCLUDE_ASM(appResrcModelGunVisible); // _QWORD *appResrcModelGunVisible(appResrcUnit *result, char)
-INCLUDE_ASM(appResrcModelGetGunVisible); // __int64 appResrcModelGetGunVisible(appResrcUnit *)
-INCLUDE_ASM(appResrcModelGetWeaponMesh); // appResrcBlockB *appResrcModelGetWeaponMesh(appResrcUnit *, int)
-INCLUDE_ASM(appResrcModelSetupItem); // void appResrcModelSetupItem(appResrcUnit *pRes, int item, int item_minor)
-INCLUDE_ASM(appResrcModelSetupItemSlot); // void appResrcModelSetupItemSlot(appResrcUnit *pRes, int item, int item_minor, unsigned __int8 left_right)
-INCLUDE_ASM(appResrcNop); // void appResrcNop()
-INCLUDE_ASM(appResrcModelGetItemSlot); // appResrcUnit *appResrcModelGetItemSlot(appResrcUnit *, unsigned __int8)
-INCLUDE_ASM(appResrcModelGetItemModelID); // __int64 appResrcModelGetItemModelID(appResrcUnit *, unsigned __int8)
-INCLUDE_ASM(appResrcModelGetItemVisible); // __int64 appResrcModelGetItemVisible(appResrcUnit *, unsigned __int8)
-INCLUDE_ASM(appResrcModelItemVisible); // void appResrcModelItemVisible(appResrcUnit *pRes, int item, char visible)
-INCLUDE_ASM(appResrcModelDetachHelperObject); // __int64 appResrcModelDetachHelperObject(appResrcUnit *, unsigned __int8)
-INCLUDE_ASM(appResrcModelReplaceHelperObject); // __int64 appResrcModelReplaceHelperObject(appResrcUnit *, appResrcUnit *)
-INCLUDE_ASM(appResrcModelAttachHelperObject); // __int64 appResrcModelAttachHelperObject(appResrcModelSlots *, appResrcUnit *)
-INCLUDE_ASM(appResrcModelRemoveItemLR); // _QWORD *appResrcModelRemoveItemLR(appResrcUnit *result, unsigned __int8)
-INCLUDE_ASM(appResrcModelRemoveItem); // _QWORD *appResrcModelRemoveItem(appResrcUnit *result)
-INCLUDE_ASM(appResrcModelSetLoadedFlag); // __int64 appResrcModelSetLoadedFlag(appResrcUnit *)
-INCLUDE_ASM(appResrcModelSetupAnimation); // void appResrcModelSetupAnimation(appResrcUnit *pRes, int base, int add, int addadd)
-INCLUDE_ASM(appResrcModelSetupBaseAnimation); // __int64 appResrcModelSetupBaseAnimation(appResrcUnit *result, int)
-INCLUDE_ASM(appResrcModelSetupEmoteAnimation); // __int64 appResrcModelSetupEmoteAnimation(appResrcUnit *result, char)
-INCLUDE_ASM(appResrcModelSetupAdditionalAnimation); // __int64 appResrcModelSetupAdditionalAnimation(appResrcUnit *result, int)
-INCLUDE_ASM(appResrcModelSetupAdditionalAddAnimation); // __int64 appResrcModelSetupAdditionalAddAnimation(appResrcUnit *result, int)
-INCLUDE_ASM(appResrcModelChangeAnimation); // __int64 appResrcModelChangeAnimation(appResrcUnit *, int, int, int, int)
-INCLUDE_ASM(appResrcModelSetBaseAnimType); // __int64 appResrcModelSetBaseAnimType(appResrcUnit *, char)
-INCLUDE_ASM(appResrcModelSetAddAnimType); // __int64 appResrcModelSetAddAnimType(appResrcUnit *, char)
-INCLUDE_ASM(appResrcModelSetupAnimation_overRideType2); // void appResrcModelSetupAnimation_overRideType2(appResrcUnit *pRes, int base_type, int base, int add_type, int add, int addadd_type, int addadd)
-INCLUDE_ASM(appResrcModelSetupAnimation_commonFile); // __int64 appResrcModelSetupAnimation_commonFile(appResrcUnit *result, int, int, int)
-INCLUDE_ASM(appResrcModelCheckCurrentAnimation); // bool appResrcModelCheckCurrentAnimation(appResrcUnit *, int, __int16, __int16, __int16)
-INCLUDE_ASM(appResrcModelSetupAnimation_overRideType); // void appResrcModelSetupAnimation_overRideType(appResrcUnit *pRes, int type, int base, int add, int addadd)
-INCLUDE_ASM(appResrcModelGetBaseAnimationFileName); // char appResrcModelGetBaseAnimationFileName(u64 resId, int id, char *filename, int overrideType)
-INCLUDE_ASM(appResrcModelGetAdditionalAnimationFileName); // char appResrcModelGetAdditionalAnimationFileName(u64 resId, int id, char *filename, int overrideType)
-INCLUDE_ASM(appResrcModelGetAdditionalAddAnimationFileName); // char appResrcModelGetAdditionalAddAnimationFileName(u64 resId, int id, char *filename, int overrideType)
-INCLUDE_ASM(appResrcModelResetCurrentBaseType); // __int64 appResrcModelResetCurrentBaseType(appResrcUnit *)
-INCLUDE_ASM(appResrcModelCheckEmotion); // bool appResrcModelCheckEmotion(appResrcUnit *)
-INCLUDE_ASM(appResrcModelGetEmoteAnimationFileName); // void appResrcModelGetEmoteAnimationFileName(appResrcUnit *pRes, char *filename)
-INCLUDE_ASM(appResrcModelGetCurrentBaseType); // __int64 appResrcModelGetCurrentBaseType(appResrcUnit *)
-INCLUDE_ASM(appResrcModelGetCurrentBaseAnim); // __int64 appResrcModelGetCurrentBaseAnim(appResrcUnit *)
-INCLUDE_ASM(appResrcModelSetSwordTrack); // _QWORD *appResrcModelSetSwordTrack(appResrcUnit *, char)
-INCLUDE_ASM(appResrcModelRemoveAdditionalAnimationAll); // __int64 appResrcModelRemoveAdditionalAnimationAll(appResrcUnit *result, char)
-INCLUDE_ASM(appResrcModelRemoveBaseAnimation); // void appResrcModelRemoveBaseAnimation(appResrcUnit *pRes, int start, char Async)
-INCLUDE_ASM(appResrcModelRemoveAdditionalAnimation); // void appResrcModelRemoveAdditionalAnimation(appResrcUnit *pRes, int start, char Async)
-INCLUDE_ASM(appResrcModelGetLookAtHandle); // mdlLookAtWork_s *appResrcModelGetLookAtHandle(appResrcUnit *pRes)
-INCLUDE_ASM(appResrcModelStartLookAt); // __int64 appResrcModelStartLookAt(appResrcUnit *, mdlLookAtParam_t *)
-INCLUDE_ASM(appResrcModelStartLookAtAngle); // void appResrcModelStartLookAtAngle(appResrcUnit *pRes, unsigned int a_Flags, unsigned int a_SpeedType, float a_UpDownAngleDeg, float a_LeftRightAngleDeg)
-INCLUDE_ASM(appResrcModelResetLookAt); // appResrcSmallHeader *appResrcModelResetLookAt(appResrcUnit *result, int)
-INCLUDE_ASM(appResrcModelResetLookAtEx); // __int64 appResrcModelResetLookAtEx(appResrcLookAtState *, int, int)
-INCLUDE_ASM(appResrcModelResetLookAtDirectEx); // __int64 appResrcModelResetLookAtDirectEx(appResrcLookAtState *, char, unsigned int)
-INCLUDE_ASM(appResrcModelSetLookAtPos); // void appResrcModelSetLookAtPos(appResrcUnit *pRes, float x, float y, float z)
-INCLUDE_ASM(appResrcModelClearLookAt); // _QWORD *appResrcModelClearLookAt(appResrcUnit *result)
-INCLUDE_ASM(appResrcModelSetLookAtFlag); // _QWORD *appResrcModelSetLookAtFlag(appResrcUnit *, char)
-INCLUDE_ASM(appResrcModelSetLookAtParentMatrix); // __int64 appResrcModelSetLookAtParentMatrix(appResrcUnit *)
-INCLUDE_ASM(appResrcModelSetLookAtMotion); // __int64 appResrcModelSetLookAtMotion(appResrcUnit *result, int, int, char)
-INCLUDE_ASM(appResrcSetVisibleFlag); // __int64 appResrcSetVisibleFlag(appResrcUnit *, char)
-INCLUDE_ASM(appResrcBgEnvLinkAdd); // __int64 appResrcBgEnvLinkAdd(appResrcUnit *, int, int)
-INCLUDE_ASM(appResrcBgEnvAddLinkAnim); // void appResrcBgEnvAddLinkAnim(appResrcBgEnv *, int, int, int)
-INCLUDE_ASM(appResrcBgEnvLinkClear); // __int64 appResrcBgEnvLinkClear(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldObjSetGimmickCameraEnable); // void appResrcFieldObjSetGimmickCameraEnable(appResrcFieldObj3 *, char)
-INCLUDE_ASM(appResrcFieldObjCheckGimmickCameraEnable); // bool appResrcFieldObjCheckGimmickCameraEnable(fldBGObj *)
-INCLUDE_ASM(appResrcFieldObjUpdateNodeVisible); // void appResrcFieldObjUpdateNodeVisible(appResrcFieldObjFull *)
-INCLUDE_ASM(appResrcFieldObjUpdateMissionNodeVisible); // void appResrcFieldObjUpdateMissionNodeVisible(gfdNode *result)
-INCLUDE_ASM(appResrcModelSetAttachModel); // _QWORD *appResrcModelSetAttachModel(appResrcUnit *, appResrcUnit *)
-INCLUDE_ASM(appResrcFieldRequestChildObj); // _QWORD *appResrcFieldRequestChildObj(appResrcUnit *, int)
-INCLUDE_ASM(appResrcFieldSetEnable); // __int64 *appResrcFieldSetEnable(appResrcUnit *, char)
-INCLUDE_ASM(appResrcFieldObjectAnimResetAll); // __int64 *appResrcFieldObjectAnimResetAll(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldRemoveAllConnectObj); // _QWORD *appResrcFieldRemoveAllConnectObj(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldMngSetUseFlag); // __int64 appResrcFieldMngSetUseFlag(appResrcUnit *, char)
-INCLUDE_ASM(appResrcSetEnable); // void appResrcSetEnable(__int64)
-INCLUDE_ASM(appResrcIsFieldReady); // __int64 appResrcIsFieldReady()
-INCLUDE_ASM(appResrcFieldMngUpdateDngFilter); // void appResrcFieldMngUpdateDngFilter(appResrcFieldMngDng *)
-INCLUDE_ASM(appResrcFieldMngGetResrcListByType); // gfdItemArray *appResrcFieldMngGetResrcListByType(appResrcFieldMngObjs *, int)
-INCLUDE_ASM(appResrcFieldMngRequestObj); // appResrc_E081F0_ret_t *appResrcFieldMngRequestObj(appResrcUnit *, unsigned __int16)
-INCLUDE_ASM(appResrcNpcEntrySet); // __int64 *appResrcNpcEntrySet(appResrcUnit *, unsigned __int16, appResrcUnit *)
-INCLUDE_ASM(appResrcFieldConnectObj); // __int64 appResrcFieldConnectObj(appResrcUnit *, appResrcUnit *)
-INCLUDE_ASM(appResrcNpcResetObjs); // _QWORD *appResrcNpcResetObjs(appResrcUnit *)
-INCLUDE_ASM(appResrcNpcEntryFree); // __int64 *appResrcNpcEntryFree(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldNpcCreate); // __int64 appResrcFieldNpcCreate(appResrcUnit *)
-INCLUDE_ASM(appResrcNpcEntrySetup); // __int64 appResrcNpcEntrySetup(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldNpcLoadData); // unsigned int *appResrcFieldNpcLoadData(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldMngCheckUidReserved); // bool appResrcFieldMngCheckUidReserved(appResrcFieldMngFlags *)
-INCLUDE_ASM(appResrcFieldTransformFBN); // __int64 appResrcFieldTransformFBN(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldObjAdjustPosition); // void appResrcFieldObjAdjustPosition(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldObjGetConnectIndex); // __int64 appResrcFieldObjGetConnectIndex(appResrcFieldObjRef *)
-INCLUDE_ASM(appResrcFieldUpdateObb); // void appResrcFieldUpdateObb(appResrcObbNode *)
-INCLUDE_ASM(appResrcFieldObj_arrayRemove); // __int64 appResrcFieldObj_arrayRemove(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldMngCollectConnectObjs); // __int64 appResrcFieldMngCollectConnectObjs(appResrcFieldMngConnect *)
-INCLUDE_ASM(appResrcFieldObjDisconnect); // __int64 appResrcFieldObjDisconnect(__int64 a1)
-INCLUDE_ASM(appResrcFieldConnectNpc); // __int64 appResrcFieldConnectNpc(appResrcUnit *, appResrcUnit *)
-INCLUDE_ASM(appResrcFieldMngDisconnectObj); // __int64 appResrcFieldMngDisconnectObj(appResrcUnit *, __int64)
-INCLUDE_ASM(appResrcLinkProcSetInput); // _QWORD *appResrcLinkProcSetInput(appResrcUnit *, int, int, int, int, int, float)
-INCLUDE_ASM(appResrcFieldObjectReload); // __int64 appResrcFieldObjectReload(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldObjectRemove); // __int64 appResrcFieldObjectRemove(appResrcUnit *)
-INCLUDE_ASM(readModel); // __int64 readModel(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldObjectAttach); // __int64 appResrcFieldObjectAttach(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldObjectSetup); // __int64 appResrcFieldObjectSetup(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldObjectCreateBulletObjectArray); // void appResrcFieldObjectCreateBulletObjectArray(appResrcFieldMng2 *)
-INCLUDE_ASM(appResrcFieldMngDebugRenderAtDngBox); // void appResrcFieldMngDebugRenderAtDngBox(appResrcUnit *pRes)
-INCLUDE_ASM(appResrcFieldSearchResHandle); // appResrc_E0B1B0_ret_t *appResrcFieldSearchResHandle(appResrcUnit *, unsigned __int16)
-INCLUDE_ASM(appResrcLinkProcSetAnimStartTime); // void appResrcLinkProcSetAnimStartTime(appResrcLinkProc *, __int64)
-INCLUDE_ASM(appResrcLinkProcSetAnimEndTime); // void appResrcLinkProcSetAnimEndTime(appResrcLinkAnimEndUnit *, __int64)
-INCLUDE_ASM(appResrcFieldGetBoxDataNum); // int appResrcFieldGetBoxDataNum(appResrcUnit *pFld)
-INCLUDE_ASM(appResrcFieldMngEnableSndEnv); // _QWORD *appResrcFieldMngEnableSndEnv(resrcFieldWork *a1, char enable)
-INCLUDE_ASM(appResrcFieldSetVoiceBgmDisable); // _QWORD *appResrcFieldSetVoiceBgmDisable(resrcFieldWork *a1, char disable)
-INCLUDE_ASM(appResrcFieldSoundSetup); // gfdTask *appResrcFieldSoundSetup(gfdTask *pTask)
-INCLUDE_ASM(appResrcFieldSetTaskObj); // __int64 appResrcFieldSetTaskObj(appResrcUnit *, __int64)
-INCLUDE_ASM(appResrcFieldSetObjAlpha); // void appResrcFieldSetObjAlpha(appResrcUnit *, __int64, int)
-INCLUDE_ASM(appResrcFieldGetObjAlpha); // __int64 appResrcFieldGetObjAlpha(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldObjGetDoorType); // __int64 appResrcFieldObjGetDoorType(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldSetMaterialColor); // _QWORD *appResrcFieldSetMaterialColor(appResrcUnit *result, unsigned int)
-INCLUDE_ASM(appResrcFieldVisibleSetting); // void appResrcFieldVisibleSetting(appResrcUnit *pRes, unsigned __int8 mode, char param)
-INCLUDE_ASM(appResrcFieldObjUpdateVisible); // void appResrcFieldObjUpdateVisible(appResrcUnit *result, char a2)
-INCLUDE_ASM(appResrcFieldGetDngFilterTaskID); // _QWORD *appResrcFieldGetDngFilterTaskID(appResrcUnit *result)
-INCLUDE_ASM(appResrcFieldGetAttachedNode); // _QWORD *appResrcFieldGetAttachedNode(appResrcUnit *)
-s64 appResrcFieldCheckExitTimeDisp()
+INCLUDE_ASM(appResrcEplLoadAsync);
+INCLUDE_ASM(appResrcLipsTableLoadUpdate);
+INCLUDE_ASM(appResrcGetLipsTableEntry);
+INCLUDE_ASM(appResrcAnimGetTrack_addId);
+INCLUDE_ASM(appResrcModelEmoteAnimSet);
+INCLUDE_ASM(appResrcUnitInitSoundPlayers);
+INCLUDE_ASM(appResrcUnitSetSoundBank);
+INCLUDE_ASM(appResrcUnitCreateFootstepPlayers);
+INCLUDE_ASM(appResrcUnitSetFootstepSeEnable);
+INCLUDE_ASM(appResrcUnitSetFootstepEffectEnable);
+INCLUDE_ASM(fldResrcSetScale);
+INCLUDE_ASM(fldResrcResetScale);
+INCLUDE_ASM(appResrcUnitSetFootstepEffect2Enable);
+INCLUDE_ASM(fldResrcIsReady);
+INCLUDE_ASM(fldResrcGetSlot);
+INCLUDE_ASM(appResrcModelFootstepSetup);
+INCLUDE_ASM(appResrcAnimResetTrack);
+INCLUDE_ASM(appResrcModelFootstepUpdate);
+INCLUDE_ASM(frFontResrcStartLipSync);
+INCLUDE_ASM(appResrcModelLipSyncStop);
+INCLUDE_ASM(appResrcModelLipSyncCheckActive);
+INCLUDE_ASM(appResrcModelLipSyncUpdate);
+INCLUDE_ASM(appResrcFieldSetPartsSync);
+INCLUDE_ASM(appResrcFieldSetPartsFlag);
+INCLUDE_ASM(appResrcFieldGetPartsFlag);
+INCLUDE_ASM(appResrcFieldCheckPartsMissing);
+INCLUDE_ASM(appResrcFieldGetPartsMesh);
+INCLUDE_ASM(appResrcFieldSetReadRange);
+INCLUDE_ASM(appResrcFieldClearReadRange);
+INCLUDE_ASM(appResrcFieldSetReadSize);
+INCLUDE_ASM(appResrcInitialze);
+INCLUDE_ASM(appResrcUpdate);
+INCLUDE_ASM(appResrcAnimationCheckEnd);
+INCLUDE_ASM(appResrcAnimationSet);
+INCLUDE_ASM(appResrcAdditionalAnimationSetTrack);
+INCLUDE_ASM(appResrcAnimationSetSpeed);
+INCLUDE_ASM(appResrcGetMesh);
+INCLUDE_ASM(appResrcRemove);
+INCLUDE_ASM(appResrcGetFirstByType);
+INCLUDE_ASM(appResrcGetFirst);
+INCLUDE_ASM(appResrcSearchCustom);
+INCLUDE_ASM(appResrcGetLast);
+INCLUDE_ASM(appResrcGetHighFlag);
+INCLUDE_ASM(appResrcCheckFieldTexFlagA);
+INCLUDE_ASM(appResrcSearchCustomEnabled);
+INCLUDE_ASM(appResrcCountNotReady);
+INCLUDE_ASM(appResrcSearchSH);
+INCLUDE_ASM(appResrcCheckAnyStat10);
+INCLUDE_ASM(appResrcGetUID);
+INCLUDE_ASM(appResrcModelReplace);
+INCLUDE_ASM(appResrcGetTranslateNode);
+INCLUDE_ASM(appResrcGetRotateNode);
+INCLUDE_ASM(appResrcUpdate_modelNpc);
+INCLUDE_ASM(appResrcUpdate_modelParty);
+INCLUDE_ASM(appResrcSetTranslateNode);
+INCLUDE_ASM(appResrcSetRotateNode);
+INCLUDE_ASM(appResrcFieldMngGet);
+INCLUDE_ASM(appResrcObjectRelease);
+INCLUDE_ASM(appResrcModelKillTasks);
+INCLUDE_ASM(appResrcDetachMesh);
+INCLUDE_ASM(appResrcObjectSetVisible);
+INCLUDE_ASM(appResrcObjectResetColor);
+INCLUDE_ASM(appResrcModelSetColor);
+INCLUDE_ASM(appResrcSetFieldSoundPause);
+INCLUDE_ASM(appResrcObjectResetSpawn);
+INCLUDE_ASM(appResrcModelSetFlag);
+INCLUDE_ASM(appResrcDetachNode);
+INCLUDE_ASM(appResrcRemoveAsync);
+INCLUDE_ASM(appResrcMarkRemove);
+INCLUDE_ASM(appResrcModelFlushPending);
+INCLUDE_ASM(GetFadeState);
+INCLUDE_ASM(appResrcRemovePending);
+INCLUDE_ASM(appResrcInitWork);
+INCLUDE_ASM(appResrcRequest);
+INCLUDE_ASM(appResrcRequestBase);
+INCLUDE_ASM(appResrcRequestForm);
+INCLUDE_ASM(appResrcRequestForm2);
+INCLUDE_ASM(appResrcRequestFormDirect);
+INCLUDE_ASM(appResrcRequestFormDirect2);
+INCLUDE_ASM(appResrcRequestAwait);
+INCLUDE_ASM(appResrcAwait);
+INCLUDE_ASM(appResrcNpcListRequest2);
+INCLUDE_ASM(appResrcNpcListRequest);
+INCLUDE_ASM(gfdWidgetComponentListSearchByID);
+INCLUDE_ASM(appResrcNpcListRequestDefault);
+INCLUDE_ASM(appResrcNpcListRequestEvent);
+INCLUDE_ASM(appResrcSetFlag4);
+INCLUDE_ASM(appResrcRequestFormNpcModel);
+INCLUDE_ASM(appResrcRequestFormDirectAsync);
+INCLUDE_ASM(appResrcRequestFormActorModel);
+INCLUDE_ASM(appResrcRequestFormDirectResrc);
+INCLUDE_ASM(appResrcRequestFormResrc);
+INCLUDE_ASM(appResrcRequestFormDirectObj);
+INCLUDE_ASM(appResrcRequestFormDirectObjEx);
+INCLUDE_ASM(appResrcRequestFormCrowdObject);
+INCLUDE_ASM(appResrcRequestFormCrowdObjectEx);
+INCLUDE_ASM(appResrcIncRefCount);
+INCLUDE_ASM(appResrcAttachMeshDefault);
+INCLUDE_ASM(appResrcAttachMesh);
+INCLUDE_ASM(appResrcFieldSetWeatherVisible);
+INCLUDE_ASM(appResrcAttachNode);
+INCLUDE_ASM(appResrcSetRotate);
+INCLUDE_ASM(appResrcGetNode);
+INCLUDE_ASM(appResrcSetMeshNode);
+INCLUDE_ASM(appResrcUpdateMeshNode);
+INCLUDE_ASM(appResrcSetVisible);
+INCLUDE_ASM(appResrcGetVisible_1);
+INCLUDE_ASM(appResrcLightSetEnable);
+INCLUDE_ASM(appResrcGetPhysicsSystem);
+INCLUDE_ASM(appResrcGetPhysicsCollision);
+INCLUDE_ASM(appResrcGetPhysicsObject);
+INCLUDE_ASM(appResrcGetBulletSystemAdd);
+INCLUDE_ASM(appResrcSetBulletDataObj);
+INCLUDE_ASM(appResrcFindHelperID);
+INCLUDE_ASM(appResrcMaterialFlagArrayCreate);
+INCLUDE_ASM(appResrcMaterialFlagClear);
+INCLUDE_ASM(appResrcClearMaterialFlag);
+INCLUDE_ASM(appResrcQueuePause);
+INCLUDE_ASM(appResrcMaterialUpdateFlags);
+INCLUDE_ASM(appResrcQueueRequest);
+INCLUDE_ASM(appResrcGetVisible);
+INCLUDE_ASM(appResrcGetAnimInfoCurrent);
+INCLUDE_ASM(appResrcGetAnimCtrl);
+INCLUDE_ASM(appResrcGetBaseAnimationCount);
+INCLUDE_ASM(appResrcAnimationSetWeight);
+INCLUDE_ASM(appResrcAnimationSetNext);
+INCLUDE_ASM(appResrcModelAnimNext);
+INCLUDE_ASM(appResrcModelAnimSetBlendRate);
+INCLUDE_ASM(appResrcWeaponAnimationLink);
+INCLUDE_ASM(appResrcAdditionalAnimationSet);
+INCLUDE_ASM(appResrcAdditionalAnimationSetTrackNext);
+INCLUDE_ASM(appResrcAnimationClear);
+INCLUDE_ASM(appResrcAnimClearAll);
+INCLUDE_ASM(appResrcAnimationGetTranslation);
+INCLUDE_ASM(appResrcAnimationGetCurrentTranslationDelta);
+INCLUDE_ASM(appResrcAnimationGetNumber);
+INCLUDE_ASM(appResrcAnimationGetType);
+INCLUDE_ASM(appResrcAnimationGetSpeed);
+INCLUDE_ASM(appResrcGetBaseAdditionalAnimationCount);
+INCLUDE_ASM(appResrcAnimationGetWeight);
+INCLUDE_ASM(appResrcAnimationSetCurrentTime);
+INCLUDE_ASM(appResrcAnimationGetCurrentTime);
+INCLUDE_ASM(appResrcAnimationGetDuration);
+INCLUDE_ASM(appResrcAnimationSetLoop);
+INCLUDE_ASM(appResrcAnimationCheckLoop);
+INCLUDE_ASM(appResrcAnimationPause);
+INCLUDE_ASM(appResrcAnimationCheckPause);
+INCLUDE_ASM(appResrcAnimationCheckBlend);
+INCLUDE_ASM(appResrcAnimationCheckSame);
+INCLUDE_ASM(appResrcSetNpcMovePoints);
+INCLUDE_ASM(appResrcSetNpcResId);
+INCLUDE_ASM(appResrcNpcIsStale);
+INCLUDE_ASM(appResrcNpcUpdate);
+INCLUDE_ASM(appResrcFieldMngSyncNpcMesh);
+INCLUDE_ASM(appResrcNpcSetParam);
+INCLUDE_ASM(appResrcNpcSetTimeScale);
+INCLUDE_ASM(appResrcFieldMngSetNpcRiskFlower);
+INCLUDE_ASM(appResrcFieldSetTimeScale);
+INCLUDE_ASM(appResrcNpcPause);
+INCLUDE_ASM(appResrcNpcSetVisible);
+INCLUDE_ASM(appResrcSetPauseFlag);
+INCLUDE_ASM(appResrcCrowdPause);
+INCLUDE_ASM(appResrcSetInterceptFlag);
+INCLUDE_ASM(appResrcSyncCtrlPosition);
+INCLUDE_ASM(appResrcFieldUnitSetState);
+INCLUDE_ASM(appResrcFieldSetCarIntercept);
+INCLUDE_ASM(appResrcFieldEnableMove);
+INCLUDE_ASM(appResrcFieldSetDispRange);
+INCLUDE_ASM(appResrcFieldGetDispRange);
+INCLUDE_ASM(appResrcFieldSetLookAtRate);
+INCLUDE_ASM(appResrcFieldCheckLookAtRate);
+INCLUDE_ASM(appResrcFieldSetResrcMan);
+INCLUDE_ASM(appResrcSetCarIntercept);
+INCLUDE_ASM(appResrcModelNpcGetResrcFromFbnIdx);
+INCLUDE_ASM(appResrcSearchFieldNpc);
+INCLUDE_ASM(appResrcFieldSetDataDivIndex);
+INCLUDE_ASM(appResrcFieldUpdateDataDivIndex);
+INCLUDE_ASM(appResrcFieldGetDataDivIndex);
+INCLUDE_ASM(appResrcFieldMngDivReadEnable);
+INCLUDE_ASM(appResrcFieldMngRequestEditObject);
+INCLUDE_ASM(appResrcFieldEnclosePnt);
+INCLUDE_ASM(appResrcFieldMngSyncEditObject);
+INCLUDE_ASM(appResrcFieldMngRequestStealsObject);
+INCLUDE_ASM(appResrcFieldMngSyncStealsObject);
+INCLUDE_ASM(appResrcFieldObjAdjust);
+INCLUDE_ASM(appResrcFieldMngRequestGimmickObject);
+INCLUDE_ASM(appResrcFieldMngSyncGimmickObject);
+INCLUDE_ASM(appResrcFieldMngRequestCoverObject);
+INCLUDE_ASM(appResrcFieldMngSyncCoverObject);
+INCLUDE_ASM(appResrcFieldMngSeparateCoverpos);
+INCLUDE_ASM(appResrcFieldMngSeparateSteals);
+INCLUDE_ASM(appResrcFieldMngRequestATDngTboxObject);
+INCLUDE_ASM(request_tboxobj_init);
+INCLUDE_ASM(request_tboxobj_check);
+INCLUDE_ASM(appResrcFieldMngTboxObjectExit);
+INCLUDE_ASM(appResrcFieldMngCollectEnemyPath);
+INCLUDE_ASM(appResrcFieldMngCollectEnemySpawn);
+INCLUDE_ASM(appResrcFieldMngCollectLightPath);
+INCLUDE_ASM(appResrcFieldUpdateHit);
+INCLUDE_ASM(appResrcFieldSaveNpc);
+INCLUDE_ASM(appResrcDungeonCreateCoverMesh);
+INCLUDE_ASM(appResrcBltModelSetup);
+INCLUDE_ASM(appResrcDungeonRemoveCoverMesh);
+INCLUDE_ASM(appResrcFieldCreateBulletSystem);
+INCLUDE_ASM(appResrcFieldRemoveBulletSystem);
+INCLUDE_ASM(appResrcFieldObjectCreateBulletObject);
+INCLUDE_ASM(appResrcFieldObjectRemoveBulletObject);
+INCLUDE_ASM(appResrcFieldCreateCoverMesh);
+INCLUDE_ASM(appResrcBltPropSetup);
+INCLUDE_ASM(appResrcFieldRemoveCoverMesh);
+INCLUDE_ASM(appResrcFieldSetupBulletObject);
+INCLUDE_ASM(appResrcFieldRemoveBulletObject);
+INCLUDE_ASM(appResrcFieldSetGrassFunc);
+INCLUDE_ASM(appResrcFieldSetCollideNode);
+INCLUDE_ASM(appResrcFieldEraseCollideNode);
+INCLUDE_ASM(appResrcFieldMngCreateBulletSystem);
+INCLUDE_ASM(appResrcFieldMngRemoveBulletSystem);
+INCLUDE_ASM(appResrcFieldMngCheckRayHit);
+INCLUDE_ASM(appResrcPartyCreateBulletSystem);
+INCLUDE_ASM(appResrcPartyRemoveBulletSystem);
+INCLUDE_ASM(appResrcSymbolCreateBulletSystem);
+INCLUDE_ASM(appResrcSymbolRemoveBulletSystem);
+INCLUDE_ASM(appResrcModelSetupMotionSE);
+INCLUDE_ASM(appResrcSetModelMotionSE);
+INCLUDE_ASM(appResrcSetLightContainer);
+INCLUDE_ASM(appResrcModelGetEquipWeaponID);
+INCLUDE_ASM(appResrcModelSetupWeapon);
+INCLUDE_ASM(appResrcModelSetupWeapon_modelID);
+INCLUDE_ASM(appResrcModelRemoveWeapon);
+INCLUDE_ASM(appResrcCheckFieldTexFlagB);
+INCLUDE_ASM(appResrcModelWeaponVisible);
+INCLUDE_ASM(appResrcModelGetWeaponVisible);
+INCLUDE_ASM(appResrcModelGetGunMesh_0);
+INCLUDE_ASM(appResrcModelGetItemId);
+INCLUDE_ASM(appResrcModelSetupGun);
+INCLUDE_ASM(appResrcModelSetupGun_modelID);
+INCLUDE_ASM(appResrcModelRemoveGun);
+INCLUDE_ASM(appResrcModelGunVisible);
+INCLUDE_ASM(appResrcModelGetGunVisible);
+INCLUDE_ASM(appResrcModelGetWeaponMesh);
+INCLUDE_ASM(appResrcModelSetupItem);
+INCLUDE_ASM(appResrcModelSetupItemSlot);
+INCLUDE_ASM(appResrcNop);
+INCLUDE_ASM(appResrcModelGetItemSlot);
+INCLUDE_ASM(appResrcModelGetItemModelID);
+INCLUDE_ASM(appResrcModelGetItemVisible);
+INCLUDE_ASM(appResrcModelItemVisible);
+INCLUDE_ASM(appResrcModelDetachHelperObject);
+INCLUDE_ASM(appResrcModelReplaceHelperObject);
+INCLUDE_ASM(appResrcModelAttachHelperObject);
+INCLUDE_ASM(appResrcModelRemoveItemLR);
+INCLUDE_ASM(appResrcModelRemoveItem);
+INCLUDE_ASM(appResrcModelSetLoadedFlag);
+INCLUDE_ASM(appResrcModelSetupAnimation);
+INCLUDE_ASM(appResrcModelSetupBaseAnimation);
+INCLUDE_ASM(appResrcModelSetupEmoteAnimation);
+INCLUDE_ASM(appResrcModelSetupAdditionalAnimation);
+INCLUDE_ASM(appResrcModelSetupAdditionalAddAnimation);
+INCLUDE_ASM(appResrcModelChangeAnimation);
+INCLUDE_ASM(appResrcModelSetBaseAnimType);
+INCLUDE_ASM(appResrcModelSetAddAnimType);
+INCLUDE_ASM(appResrcModelSetupAnimation_overRideType2);
+INCLUDE_ASM(appResrcModelSetupAnimation_commonFile);
+INCLUDE_ASM(appResrcModelCheckCurrentAnimation);
+INCLUDE_ASM(appResrcModelSetupAnimation_overRideType);
+INCLUDE_ASM(appResrcModelGetBaseAnimationFileName);
+INCLUDE_ASM(appResrcModelGetAdditionalAnimationFileName);
+INCLUDE_ASM(appResrcModelGetAdditionalAddAnimationFileName);
+INCLUDE_ASM(appResrcModelResetCurrentBaseType);
+INCLUDE_ASM(appResrcModelCheckEmotion);
+INCLUDE_ASM(appResrcModelGetEmoteAnimationFileName);
+INCLUDE_ASM(appResrcModelGetCurrentBaseType);
+INCLUDE_ASM(appResrcModelGetCurrentBaseAnim);
+INCLUDE_ASM(appResrcModelSetSwordTrack);
+INCLUDE_ASM(appResrcModelRemoveAdditionalAnimationAll);
+INCLUDE_ASM(appResrcModelRemoveBaseAnimation);
+INCLUDE_ASM(appResrcModelRemoveAdditionalAnimation);
+INCLUDE_ASM(appResrcModelGetLookAtHandle);
+INCLUDE_ASM(appResrcModelStartLookAt);
+INCLUDE_ASM(appResrcModelStartLookAtAngle);
+INCLUDE_ASM(appResrcModelResetLookAt);
+INCLUDE_ASM(appResrcModelResetLookAtEx);
+INCLUDE_ASM(appResrcModelResetLookAtDirectEx);
+INCLUDE_ASM(appResrcModelSetLookAtPos);
+INCLUDE_ASM(appResrcModelClearLookAt);
+INCLUDE_ASM(appResrcModelSetLookAtFlag);
+INCLUDE_ASM(appResrcModelSetLookAtParentMatrix);
+INCLUDE_ASM(appResrcModelSetLookAtMotion);
+INCLUDE_ASM(appResrcSetVisibleFlag);
+INCLUDE_ASM(appResrcBgEnvLinkAdd);
+INCLUDE_ASM(appResrcBgEnvAddLinkAnim);
+INCLUDE_ASM(appResrcBgEnvLinkClear);
+INCLUDE_ASM(appResrcFieldObjSetGimmickCameraEnable);
+INCLUDE_ASM(appResrcFieldObjCheckGimmickCameraEnable);
+INCLUDE_ASM(appResrcFieldObjUpdateNodeVisible);
+INCLUDE_ASM(appResrcFieldObjUpdateMissionNodeVisible);
+INCLUDE_ASM(appResrcModelSetAttachModel);
+INCLUDE_ASM(appResrcFieldRequestChildObj);
+INCLUDE_ASM(appResrcFieldSetEnable);
+INCLUDE_ASM(appResrcFieldObjectAnimResetAll);
+INCLUDE_ASM(appResrcFieldRemoveAllConnectObj);
+INCLUDE_ASM(appResrcFieldMngSetUseFlag);
+INCLUDE_ASM(appResrcSetEnable);
+INCLUDE_ASM(appResrcIsFieldReady);
+INCLUDE_ASM(appResrcFieldMngUpdateDngFilter);
+INCLUDE_ASM(appResrcFieldMngGetResrcListByType);
+INCLUDE_ASM(appResrcFieldMngRequestObj);
+INCLUDE_ASM(appResrcNpcEntrySet);
+INCLUDE_ASM(appResrcFieldConnectObj);
+INCLUDE_ASM(appResrcNpcResetObjs);
+INCLUDE_ASM(appResrcNpcEntryFree);
+INCLUDE_ASM(appResrcFieldNpcCreate);
+INCLUDE_ASM(appResrcNpcEntrySetup);
+INCLUDE_ASM(appResrcFieldNpcLoadData);
+INCLUDE_ASM(appResrcFieldMngCheckUidReserved);
+INCLUDE_ASM(appResrcFieldTransformFBN);
+INCLUDE_ASM(appResrcFieldObjAdjustPosition);
+INCLUDE_ASM(appResrcFieldObjGetConnectIndex);
+INCLUDE_ASM(appResrcFieldUpdateObb);
+INCLUDE_ASM(appResrcFieldObj_arrayRemove);
+INCLUDE_ASM(appResrcFieldMngCollectConnectObjs);
+INCLUDE_ASM(appResrcFieldObjDisconnect);
+INCLUDE_ASM(appResrcFieldConnectNpc);
+INCLUDE_ASM(appResrcFieldMngDisconnectObj);
+INCLUDE_ASM(appResrcLinkProcSetInput);
+INCLUDE_ASM(appResrcFieldObjectReload);
+INCLUDE_ASM(appResrcFieldObjectRemove);
+INCLUDE_ASM(readModel);
+INCLUDE_ASM(appResrcFieldObjectAttach);
+INCLUDE_ASM(appResrcFieldObjectSetup);
+INCLUDE_ASM(appResrcFieldObjectCreateBulletObjectArray);
+INCLUDE_ASM(appResrcFieldMngDebugRenderAtDngBox);
+INCLUDE_ASM(appResrcFieldSearchResHandle);
+INCLUDE_ASM(appResrcLinkProcSetAnimStartTime);
+INCLUDE_ASM(appResrcLinkProcSetAnimEndTime);
+INCLUDE_ASM(appResrcFieldGetBoxDataNum);
+INCLUDE_ASM(appResrcFieldMngEnableSndEnv);
+INCLUDE_ASM(appResrcFieldSetVoiceBgmDisable);
+INCLUDE_ASM(appResrcFieldSoundSetup);
+INCLUDE_ASM(appResrcFieldSetTaskObj);
+INCLUDE_ASM(appResrcFieldSetObjAlpha);
+INCLUDE_ASM(appResrcFieldGetObjAlpha);
+INCLUDE_ASM(appResrcFieldObjGetDoorType);
+INCLUDE_ASM(appResrcFieldSetMaterialColor);
+INCLUDE_ASM(appResrcFieldVisibleSetting);
+INCLUDE_ASM(appResrcFieldObjUpdateVisible);
+INCLUDE_ASM(appResrcFieldGetDngFilterTaskID);
+INCLUDE_ASM(appResrcFieldGetAttachedNode);
+
+s32 appResrcFieldCheckExitTimeDisp()
 {
     return 1;
 }
-s64 appResrcFieldCheckSyncTimeDisp()
+
+s32 appResrcFieldCheckSyncTimeDisp()
 {
     return 1;
 }
-INCLUDE_ASM(appResrcFieldStartHitScript); // __int64 appResrcFieldStartHitScript(appResrcUnit *, __int64, int)
-INCLUDE_ASM(appResrcFieldCheckHitScriptDone); // __int64 appResrcFieldCheckHitScriptDone()
-INCLUDE_ASM(appResrcFieldFindAnyObject); // __int64 appResrcFieldFindAnyObject(appResrcFieldObjectKey *)
-INCLUDE_ASM(appResrcFieldHitObb); // __int64 appResrcFieldHitObb(appResrcUnit *, _VmathVector3 *)
-INCLUDE_ASM(collectHierarchyRecursive_0); // _QWORD *collectHierarchyRecursive_0(gfdItemArray *result, appResrcCameraProperty *, char a3)
-INCLUDE_ASM(appResrcCameraSetScene); // void appResrcCameraSetScene(appResrcUnit *pRes, int index, int sceneId)
-INCLUDE_ASM(appResrcCameraReetSceneDeffault); // void appResrcCameraReetSceneDeffault(int sceneId)
-INCLUDE_ASM(appResrcCameraSetPosHelperID); // gfdNode *appResrcCameraSetPosHelperID(appResrcUnit *, appResrcUnit *, unsigned int)
-INCLUDE_ASM(appResrcFieldApplyNodeTransform); // __int64 appResrcFieldApplyNodeTransform(appResrcUnit *, gfdNode *, float *)
-INCLUDE_ASM(appResrcFieldSetNodeTransform); // __int64 appResrcFieldSetNodeTransform(appResrcUnit *, gfdNode *)
-INCLUDE_ASM(appResrcScriptExec); // __int64 appResrcScriptExec(appResrcUnit *result, unsigned int)
-INCLUDE_ASM(appResrcScriptCheckExec); // bool appResrcScriptCheckExec(appResrcUnit *)
-INCLUDE_ASM(appResrcFieldCheckScriptExec); // bool appResrcFieldCheckScriptExec(resrcTaskWork *)
-INCLUDE_ASM(appResrcFieldClearScriptExec); // void appResrcFieldClearScriptExec(resrcTaskWork *)
-INCLUDE_ASM(appResrcLightCreate); // gfdLight *appResrcLightCreate(appResrcUnit *pRes, unsigned int type)
-INCLUDE_ASM(appResrcLightDestroy); // void appResrcLightDestroy(appResrcRecord *)
-INCLUDE_ASM(appResrcLightGet); // gfdLight *appResrcLightGet(appResrcUnit *)
-INCLUDE_ASM(appResrcLightEnable); // void appResrcLightEnable(appResrcUnit *, char)
-INCLUDE_ASM(appResrcMovieSetLoop); // __int64 appResrcMovieSetLoop(appResrcUnit *result, char)
-INCLUDE_ASM(appResrcMovieSetABLoop); // void appResrcMovieSetABLoop(appResrcMovie *, int, int, char)
-INCLUDE_ASM(appResrcMoviePlay); // __int64 appResrcMoviePlay(appResrcUnit *result)
-INCLUDE_ASM(appResrcMovieStop); // __int64 appResrcMovieStop(appResrcUnit *result)
-INCLUDE_ASM(appResrcMovieReset); // __int64 appResrcMovieReset(appResrcUnit *result)
-INCLUDE_ASM(appResrcMoviePause); // _QWORD *appResrcMoviePause(appResrcUnit *result)
-INCLUDE_ASM(appResrcMovieSetFlag); // void appResrcMovieSetFlag(appResrcUnit *, char)
-INCLUDE_ASM(appResrcMovieGetSeekState); // __int64 appResrcMovieGetSeekState(appResrcMovieSeek *)
-INCLUDE_ASM(appResrcMovieIsEnd); // __int64 appResrcMovieIsEnd(appResrcMovie *)
-INCLUDE_ASM(appResrcMovieGetStateFlag); // __int64 appResrcMovieGetStateFlag(appResrcMovieState *)
-INCLUDE_ASM(appResrcMovieIsReady); // bool appResrcMovieIsReady(appResrcUnit *)
-INCLUDE_ASM(appResrcMovieSetupMovieTexture); // void appResrcMovieSetupMovieTexture(appResrcUnit *pRes, int texIndex)
-INCLUDE_ASM(appResrcMovieLinkField); // __int64 appResrcMovieLinkField(appResrcUnit *, appResrcUnit *)
-INCLUDE_ASM(appResrcMovieGetPlayerId); // __int64 appResrcMovieGetPlayerId(appResrcUnit *)
-INCLUDE_ASM(appResrcMovieSeekStart); // void appResrcMovieSeekStart(appResrcMovie *, int)
-INCLUDE_ASM(appResrcMovieSetSpeed); // void appResrcMovieSetSpeed(appResrcUnit *, int, int)
-INCLUDE_ASM(appResrcMovieSetStartFrame); // void appResrcMovieSetStartFrame(appResrcMovie *, int)
-INCLUDE_ASM(appResrcMovieGetFrame); // __int64 appResrcMovieGetFrame(appResrcMovie *)
-INCLUDE_ASM(appResrcMovieGetFrameTotal); // __int64 appResrcMovieGetFrameTotal(appResrcMovie *)
-INCLUDE_ASM(appResrcMovieSeekPrepare); // __int64 appResrcMovieSeekPrepare(appResrcMovie *)
-INCLUDE_ASM(appResrcMovieStart); // __int64 appResrcMovieStart(appResrcMovie *)
-INCLUDE_ASM(appResrcSetFlag4_0); // void appResrcSetFlag4_0(appResrcFlags *, char)
-INCLUDE_ASM(appResrcSetHold); // __int64 appResrcSetHold(appResrcUnit *, char)
-INCLUDE_ASM(appResrcGetHold); // __int64 appResrcGetHold(appResrcUnit *)
-INCLUDE_ASM(appResrcHoldSetFlag8); // __int64 appResrcHoldSetFlag8(appResrcUnit *, char)
-INCLUDE_ASM(appResrcHoldGetFlag8); // __int64 appResrcHoldGetFlag8(appResrcHoldFlags *)
-INCLUDE_ASM(appResrcHoldSetFlag80); // __int64 appResrcHoldSetFlag80(appResrcUnit *, char)
-INCLUDE_ASM(appResrcHoldSetFlag100); // __int64 appResrcHoldSetFlag100(appResrcUnit *, char)
-INCLUDE_ASM(appResrcCheckSceneRegistered); // bool appResrcCheckSceneRegistered(appResrcSceneObject *)
-INCLUDE_ASM(appResrcHoldSetParam); // __int64 appResrcHoldSetParam(appResrcUnit *, int)
-INCLUDE_ASM(appResrcGetParam); // __int64 appResrcGetParam(appResrcParamHold *)
-INCLUDE_ASM(appResrcUpdateTaskUpdate); // __int64 appResrcUpdateTaskUpdate(gfdTask *id, long double deltaTime)
-INCLUDE_ASM(appResrcUpdateTaskShutdown); // __int64 appResrcUpdateTaskShutdown(gfdTask *)
-INCLUDE_ASM(appResrcUpdateTaskQueue); // void appResrcUpdateTaskQueue(gfdTask *id)
-INCLUDE_ASM(appResrcHoldPrepareLoad); // __int64 appResrcHoldPrepareLoad(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_modelPersona); // appResrcUnit *appResrcRequest_modelPersona(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_modelNpc); // appResrcUnit *appResrcRequest_modelNpc(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_modelEnemy); // appResrcUnit *appResrcRequest_modelEnemy(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_modelSym); // appResrcUnit *appResrcRequest_modelSym(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_effect); // appResrcUnit *appResrcRequest_effect(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_fieldMng); // appResrcUnit *appResrcRequest_fieldMng(appResrcUnit *)
-INCLUDE_ASM(appResrcMovePendingToActive); // __int64 appResrcMovePendingToActive(appResrcPendingHold *)
-INCLUDE_ASM(appResrcRequest_fieldObj); // appResrcUnit *appResrcRequest_fieldObj(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_environment); // appResrcUnit *appResrcRequest_environment(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_weapon); // appResrcUnit *appResrcRequest_weapon(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_item); // appResrcUnit *appResrcRequest_item(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_texture); // appResrcUnit *appResrcRequest_texture(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_sprite); // appResrcUnit *appResrcRequest_sprite(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_camera); // appResrcUnit *appResrcRequest_camera(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_eva); // appResrcUnit *appResrcRequest_eva(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_spline); // appResrcUnit *appResrcRequest_spline(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_movie); // appResrcUnit *appResrcRequest_movie(appResrcUnit *)
-INCLUDE_ASM(appResrcRequest_script); // appResrcUnit *appResrcRequest_script(appResrcUnit *)
-INCLUDE_ASM(appResrcHoldLoadPak); // __int64 appResrcHoldLoadPak(appResrcLoadHold *, __int64, __int64, __int64, __int64, __int64)
-INCLUDE_ASM(appResrcHoldCreateNode); // __int64 appResrcHoldCreateNode(appResrcNodeHold *)
-INCLUDE_ASM(appResrcRequest_modelParty); // appResrcUnit *appResrcRequest_modelParty(appResrcUnit *)
-INCLUDE_ASM(appResrcCopyItemArray); // gfdItemArray *appResrcCopyItemArray(appResrcUnit *, appResrcItemArraySrc *)
-INCLUDE_ASM(appResrcGetLookAtWork); // _QWORD *appResrcGetLookAtWork(appResrcUnit *)
-INCLUDE_ASM(modelUILoad); // void modelUILoad(appResrcModelUi *)
-INCLUDE_ASM(appResrcUpdate_modelPersona); // void appResrcUpdate_modelPersona(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcUpdate_modelEnemy); // void appResrcUpdate_modelEnemy(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcUpdate_modelSym); // void appResrcUpdate_modelSym(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcUpdate_effect); // void appResrcUpdate_effect(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcUpdate_fieldMng); // void appResrcUpdate_fieldMng(appResrcUnit *)
-INCLUDE_ASM(appResrcUpdate_field); // __int64 appResrcUpdate_field(appResrcUnit *result)
-INCLUDE_ASM(appResrcUpdate_fieldObj); // void appResrcUpdate_fieldObj(appResrcUnit *, float)
-INCLUDE_ASM(appResrcUpdate_environment); // void appResrcUpdate_environment(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcUpdate_weapon); // void appResrcUpdate_weapon(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcMeshUpdateLoad); // void appResrcMeshUpdateLoad(appResrcMesh *)
-INCLUDE_ASM(appResrcUpdate_texture); // void appResrcUpdate_texture(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcUpdate_sprite); // void appResrcUpdate_sprite(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcUpdate_camera); // void appResrcUpdate_camera(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcUpdate_eva); // void appResrcUpdate_eva(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcUpdate_spline); // void appResrcUpdate_spline(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcUpdate_movie); // void appResrcUpdate_movie(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcUpdate_script); // __int64 appResrcUpdate_script(appResrcUnit *result)
-INCLUDE_ASM(appResrcUpdate_evtcmr); // void appResrcUpdate_evtcmr(appResrcUnit *pRes, float deltaTime)
-INCLUDE_ASM(appResrcFieldObjectSync); // __int64 appResrcFieldObjectSync(appResrcFieldObjectSource *)
-INCLUDE_ASM(appResrcStoreLookAtTranslate); // gfdNode *appResrcStoreLookAtTranslate(gfdNode *result)
-INCLUDE_ASM(appResrcApplyLookAtTranslate); // __int64 appResrcApplyLookAtTranslate(appResrcUnit *)
-INCLUDE_ASM(appResrcReleaseMeshAnim); // void appResrcReleaseMeshAnim(appResrcMeshAnimRef *)
-INCLUDE_ASM(appMatrix4InvertCofactor); // void appMatrix4InvertCofactor(appResrcMatrix4Dst *, appResrcMatrix4Src *)
-INCLUDE_ASM(appResrcGetFrameDiff); // __int64 appResrcGetFrameDiff(appResrcFrameSrcA *, appResrcFrameSrcB *)
-INCLUDE_ASM(appResrcFieldObjectCreate); // __int64 appResrcFieldObjectCreate(appResrcMng *, __int64 a2, void *a3, __int64 a4)
-INCLUDE_ASM(request_obj_init); // void request_obj_init(appResrcUnit *result)
-INCLUDE_ASM(appResrcSlotSet); // __int64 appResrcSlotSet(appResrcSlotTable *, appResrcSlotReq *)
-INCLUDE_ASM(appResrcReqFlagApplyB); // __int64 appResrcReqFlagApplyB(appResrcReqFlag *)
-INCLUDE_ASM(appResrcFieldObjRandomEffect); // void appResrcFieldObjRandomEffect(gfdEPL *pEpl, appResrcTimer *)
-INCLUDE_ASM(appResrcFieldMngBoxObj_setupFlag); // void appResrcFieldMngBoxObj_setupFlag(appResrcFieldObject *pObj)
-INCLUDE_ASM(appResrcQueueRequestInsert); // appResrcQueueEntry *appResrcQueueRequestInsert(char *filename, void *init_func, void *check_func, void *exit_func, void *usrdata, int insert_idx)
-INCLUDE_ASM(request_fbn_init); // void request_fbn_init(appResrcQueueEntry *pQueue)
-INCLUDE_ASM(request_fbn_check); // __int64 request_fbn_check(__int64, appResrcSlotReq *, double)
-INCLUDE_ASM(appResrcReqFlagApplyExit); // __int64 appResrcReqFlagApplyExit(appResrcReqFlag *)
-INCLUDE_ASM(appResrcTexReadStart); // __int64 appResrcTexReadStart(appResrcReqSlot *)
-INCLUDE_ASM(appResrcTexReadFinish); // __int64 appResrcTexReadFinish(__int64, appResrcReqSlot *)
-INCLUDE_ASM(appResrcReqFlagApplyA); // __int64 appResrcReqFlagApplyA(appResrcReqA *)
-INCLUDE_ASM(request_field_init); // void request_field_init(appResrcQueueEntry *pQueue)
-INCLUDE_ASM(request_field_check); // __int64 request_field_check(__int64, appResrcFieldCheckArg *)
-INCLUDE_ASM(request_field_exit); // void request_field_exit(appResrcQueueEntry *pQueue)
-INCLUDE_ASM(request_disp_field_init); // void request_disp_field_init(appResrcQueueEntry *pQueue)
-INCLUDE_ASM(request_disp_field_check); // __int64 request_disp_field_check(__int64, appResrcDispFieldCheckArg *)
-INCLUDE_ASM(request_disp_field_exit); // void request_disp_field_exit(appResrcQueueEntry *pQueue)
-INCLUDE_ASM(moviePlayerDrawCB); // void moviePlayerDrawCB(void *data, void *userdata)
-INCLUDE_ASM(appResrcRemoveModelParty); // __int64 appResrcRemoveModelParty(appResrcUnit *)
-INCLUDE_ASM(appResrcDestroyModel); // __int64 appResrcDestroyModel(appResrcUnit *)
-INCLUDE_ASM(appResrcDestroyFieldObject); // __int64 appResrcDestroyFieldObject(appResrcUnit *)
-INCLUDE_ASM(appResrcDestroyField); // __int64 appResrcDestroyField(appResrcUnit *)
-INCLUDE_ASM(appResrcDestroyFieldUnit); // __int64 appResrcDestroyFieldUnit(appResrcUnit *)
-INCLUDE_ASM(appResrcRemove_effect); // void appResrcRemove_effect(appResrcEffect *)
-INCLUDE_ASM(appResrcRemove_fieldMng); // __int64 appResrcRemove_fieldMng(appResrcUnit *)
-INCLUDE_ASM(appResrcRemove_field); // gfdItemArray *appResrcRemove_field(appResrcUnit *)
-INCLUDE_ASM(appResrcRemove_fieldObj); // __int64 appResrcRemove_fieldObj(appResrcUnit *)
-INCLUDE_ASM(appResrcRemove_environment); // __int64 appResrcRemove_environment(appResrcUnit *)
-INCLUDE_ASM(appResrcRemove_weapon); // gfdNode *appResrcRemove_weapon(appResrcUnit *)
-INCLUDE_ASM(appResrcRemove_item); // __int64 appResrcRemove_item(appResrcUnit *)
-INCLUDE_ASM(appResrcRemove_texture); // __int64 appResrcRemove_texture(appResrcUnit *)
-INCLUDE_ASM(appResrcRemove_sprite); // __int64 appResrcRemove_sprite(appResrcUnit *)
-INCLUDE_ASM(appResrcRemove_camera); // gfdNode *appResrcRemove_camera(appResrcUnit *)
-INCLUDE_ASM(appResrcRemove_eva); // gfdTask *appResrcRemove_eva(appResrcUnit *)
-INCLUDE_ASM(appResrcRemove_spline); // fldCurve_t *appResrcRemove_spline(appResrcSpline *)
-INCLUDE_ASM(appResrcRemove_movie); // __int64 appResrcRemove_movie(appResrcUnit *result)
-INCLUDE_ASM(appFreeBuffer2E8); // void appFreeBuffer2E8(appResrcObjBuf *)
-INCLUDE_ASM(appResrcPakFileFree); // void appResrcPakFileFree(appResrcObjPak *)
-INCLUDE_ASM(appResrcObjListRemove); // __int64 appResrcObjListRemove(appResrcObjList *)
-INCLUDE_ASM(removeLookatHandleDelayed); // __int64 removeLookatHandleDelayed(__int64 a1)
-INCLUDE_ASM(appResrcMovieTaskUpdate); // __int64 appResrcMovieTaskUpdate(gfdTask *, float)
-INCLUDE_ASM(appResrcTaskWorkFree); // __int64 appResrcTaskWorkFree(gfdTask *)
-INCLUDE_ASM(appResrcFieldObjectAnimReset); // void appResrcFieldObjectAnimReset(appResrcFieldObjectAnim *)
-INCLUDE_ASM(appResrcTableFind); // __int64 appResrcTableFind(__int64 a1, __int64 a2)
-s64 appResrcReturnTrue()
+
+INCLUDE_ASM(appResrcFieldStartHitScript);
+INCLUDE_ASM(appResrcFieldCheckHitScriptDone);
+INCLUDE_ASM(appResrcFieldFindAnyObject);
+INCLUDE_ASM(appResrcFieldHitObb);
+INCLUDE_ASM(collectHierarchyRecursive_0);
+INCLUDE_ASM(appResrcCameraSetScene);
+INCLUDE_ASM(appResrcCameraReetSceneDeffault);
+INCLUDE_ASM(appResrcCameraSetPosHelperID);
+INCLUDE_ASM(appResrcFieldApplyNodeTransform);
+INCLUDE_ASM(appResrcFieldSetNodeTransform);
+INCLUDE_ASM(appResrcScriptExec);
+INCLUDE_ASM(appResrcScriptCheckExec);
+INCLUDE_ASM(appResrcFieldCheckScriptExec);
+INCLUDE_ASM(appResrcFieldClearScriptExec);
+INCLUDE_ASM(appResrcLightCreate);
+INCLUDE_ASM(appResrcLightDestroy);
+INCLUDE_ASM(appResrcLightGet);
+INCLUDE_ASM(appResrcLightEnable);
+INCLUDE_ASM(appResrcMovieSetLoop);
+INCLUDE_ASM(appResrcMovieSetABLoop);
+INCLUDE_ASM(appResrcMoviePlay);
+INCLUDE_ASM(appResrcMovieStop);
+INCLUDE_ASM(appResrcMovieReset);
+INCLUDE_ASM(appResrcMoviePause);
+INCLUDE_ASM(appResrcMovieSetFlag);
+INCLUDE_ASM(appResrcMovieGetSeekState);
+INCLUDE_ASM(appResrcMovieIsEnd);
+INCLUDE_ASM(appResrcMovieGetStateFlag);
+INCLUDE_ASM(appResrcMovieIsReady);
+INCLUDE_ASM(appResrcMovieSetupMovieTexture);
+INCLUDE_ASM(appResrcMovieLinkField);
+INCLUDE_ASM(appResrcMovieGetPlayerId);
+INCLUDE_ASM(appResrcMovieSeekStart);
+INCLUDE_ASM(appResrcMovieSetSpeed);
+INCLUDE_ASM(appResrcMovieSetStartFrame);
+INCLUDE_ASM(appResrcMovieGetFrame);
+INCLUDE_ASM(appResrcMovieGetFrameTotal);
+INCLUDE_ASM(appResrcMovieSeekPrepare);
+INCLUDE_ASM(appResrcMovieStart);
+INCLUDE_ASM(appResrcSetFlag4_0);
+INCLUDE_ASM(appResrcSetHold);
+INCLUDE_ASM(appResrcGetHold);
+INCLUDE_ASM(appResrcHoldSetFlag8);
+INCLUDE_ASM(appResrcHoldGetFlag8);
+INCLUDE_ASM(appResrcHoldSetFlag80);
+INCLUDE_ASM(appResrcHoldSetFlag100);
+INCLUDE_ASM(appResrcCheckSceneRegistered);
+INCLUDE_ASM(appResrcHoldSetParam);
+INCLUDE_ASM(appResrcGetParam);
+INCLUDE_ASM(appResrcUpdateTaskUpdate);
+INCLUDE_ASM(appResrcUpdateTaskShutdown);
+INCLUDE_ASM(appResrcUpdateTaskQueue);
+INCLUDE_ASM(appResrcHoldPrepareLoad);
+INCLUDE_ASM(appResrcRequest_modelPersona);
+INCLUDE_ASM(appResrcRequest_modelNpc);
+INCLUDE_ASM(appResrcRequest_modelEnemy);
+INCLUDE_ASM(appResrcRequest_modelSym);
+INCLUDE_ASM(appResrcRequest_effect);
+INCLUDE_ASM(appResrcRequest_fieldMng);
+INCLUDE_ASM(appResrcMovePendingToActive);
+INCLUDE_ASM(appResrcRequest_fieldObj);
+INCLUDE_ASM(appResrcRequest_environment);
+INCLUDE_ASM(appResrcRequest_weapon);
+INCLUDE_ASM(appResrcRequest_item);
+INCLUDE_ASM(appResrcRequest_texture);
+INCLUDE_ASM(appResrcRequest_sprite);
+INCLUDE_ASM(appResrcRequest_camera);
+INCLUDE_ASM(appResrcRequest_eva);
+INCLUDE_ASM(appResrcRequest_spline);
+INCLUDE_ASM(appResrcRequest_movie);
+INCLUDE_ASM(appResrcRequest_script);
+INCLUDE_ASM(appResrcHoldLoadPak);
+INCLUDE_ASM(appResrcHoldCreateNode);
+INCLUDE_ASM(appResrcRequest_modelParty);
+INCLUDE_ASM(appResrcCopyItemArray);
+INCLUDE_ASM(appResrcGetLookAtWork);
+INCLUDE_ASM(modelUILoad);
+INCLUDE_ASM(appResrcUpdate_modelPersona);
+INCLUDE_ASM(appResrcUpdate_modelEnemy);
+INCLUDE_ASM(appResrcUpdate_modelSym);
+INCLUDE_ASM(appResrcUpdate_effect);
+INCLUDE_ASM(appResrcUpdate_fieldMng);
+INCLUDE_ASM(appResrcUpdate_field);
+INCLUDE_ASM(appResrcUpdate_fieldObj);
+INCLUDE_ASM(appResrcUpdate_environment);
+INCLUDE_ASM(appResrcUpdate_weapon);
+INCLUDE_ASM(appResrcMeshUpdateLoad);
+INCLUDE_ASM(appResrcUpdate_texture);
+INCLUDE_ASM(appResrcUpdate_sprite);
+INCLUDE_ASM(appResrcUpdate_camera);
+INCLUDE_ASM(appResrcUpdate_eva);
+INCLUDE_ASM(appResrcUpdate_spline);
+INCLUDE_ASM(appResrcUpdate_movie);
+INCLUDE_ASM(appResrcUpdate_script);
+INCLUDE_ASM(appResrcUpdate_evtcmr);
+INCLUDE_ASM(appResrcFieldObjectSync);
+INCLUDE_ASM(appResrcStoreLookAtTranslate);
+INCLUDE_ASM(appResrcApplyLookAtTranslate);
+INCLUDE_ASM(appResrcReleaseMeshAnim);
+INCLUDE_ASM(appMatrix4InvertCofactor);
+INCLUDE_ASM(appResrcGetFrameDiff);
+INCLUDE_ASM(appResrcFieldObjectCreate);
+INCLUDE_ASM(request_obj_init);
+INCLUDE_ASM(appResrcSlotSet);
+INCLUDE_ASM(appResrcReqFlagApplyB);
+INCLUDE_ASM(appResrcFieldObjRandomEffect);
+INCLUDE_ASM(appResrcFieldMngBoxObj_setupFlag);
+INCLUDE_ASM(appResrcQueueRequestInsert);
+INCLUDE_ASM(request_fbn_init);
+INCLUDE_ASM(request_fbn_check);
+INCLUDE_ASM(appResrcReqFlagApplyExit);
+INCLUDE_ASM(appResrcTexReadStart);
+INCLUDE_ASM(appResrcTexReadFinish);
+INCLUDE_ASM(appResrcReqFlagApplyA);
+INCLUDE_ASM(request_field_init);
+INCLUDE_ASM(request_field_check);
+INCLUDE_ASM(request_field_exit);
+INCLUDE_ASM(request_disp_field_init);
+INCLUDE_ASM(request_disp_field_check);
+INCLUDE_ASM(request_disp_field_exit);
+INCLUDE_ASM(moviePlayerDrawCB);
+INCLUDE_ASM(appResrcRemoveModelParty);
+INCLUDE_ASM(appResrcDestroyModel);
+INCLUDE_ASM(appResrcDestroyFieldObject);
+INCLUDE_ASM(appResrcDestroyField);
+INCLUDE_ASM(appResrcDestroyFieldUnit);
+INCLUDE_ASM(appResrcRemove_effect);
+INCLUDE_ASM(appResrcRemove_fieldMng);
+INCLUDE_ASM(appResrcRemove_field);
+INCLUDE_ASM(appResrcRemove_fieldObj);
+INCLUDE_ASM(appResrcRemove_environment);
+INCLUDE_ASM(appResrcRemove_weapon);
+INCLUDE_ASM(appResrcRemove_item);
+INCLUDE_ASM(appResrcRemove_texture);
+INCLUDE_ASM(appResrcRemove_sprite);
+INCLUDE_ASM(appResrcRemove_camera);
+INCLUDE_ASM(appResrcRemove_eva);
+INCLUDE_ASM(appResrcRemove_spline);
+INCLUDE_ASM(appResrcRemove_movie);
+INCLUDE_ASM(appFreeBuffer2E8);
+INCLUDE_ASM(appResrcPakFileFree);
+INCLUDE_ASM(appResrcObjListRemove);
+INCLUDE_ASM(removeLookatHandleDelayed);
+INCLUDE_ASM(appResrcMovieTaskUpdate);
+INCLUDE_ASM(appResrcTaskWorkFree);
+INCLUDE_ASM(appResrcFieldObjectAnimReset);
+INCLUDE_ASM(appResrcTableFind);
+
+s32 appResrcReturnTrue()
 {
     return 1;
 }
-INCLUDE_ASM(appResrcNop_0); // void appResrcNop_0()
-INCLUDE_ASM(appResrcTexReadTaskCreate); // __int64 appResrcTexReadTaskCreate(gfdTask *, __int64, int, int, int, char)
-INCLUDE_ASM(appResrcFieldTexLoadUpdate); // __int64 appResrcFieldTexLoadUpdate(appResrcFieldTexTask *)
-INCLUDE_ASM(appFreeWorkDataB); // __int64 appFreeWorkDataB(gfdTask *)
-INCLUDE_ASM(appResrcTexReadIsDone); // bool appResrcTexReadIsDone(appResrcTexRead *)
-INCLUDE_ASM(appResrcTexReadRelease); // void appResrcTexReadRelease(appResrcTexReadRel *)
-INCLUDE_ASM(appResrcClearTextureArray); // gfdItemArray *appResrcClearTextureArray(__int64 a1, int a2)
-INCLUDE_ASM(appResrcTexturePakLoadJob); // __int64 appResrcTexturePakLoadJob(gfdJobWork *)
+
+INCLUDE_ASM(appResrcNop_0);
+INCLUDE_ASM(appResrcTexReadTaskCreate);
+INCLUDE_ASM(appResrcFieldTexLoadUpdate);
+INCLUDE_ASM(appFreeWorkDataB);
+INCLUDE_ASM(appResrcTexReadIsDone);
+INCLUDE_ASM(appResrcTexReadRelease);
+INCLUDE_ASM(appResrcClearTextureArray);
+INCLUDE_ASM(appResrcTexturePakLoadJob);

@@ -1,40 +1,78 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDeviceCommand.h"
+#include "target/core/src/graphics/gfdResources.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPolygonThunder.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPolygonWind.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPolygonGlitter.h"
 
-INCLUDE_ASM(gfdDevCmdMakeGeometryRenderRes); // gfdResBuffer *gfdDevCmdMakeGeometryRenderRes(gfdResources *pResources, gfdGeometry *pGeometry, unsigned int frameID)
-INCLUDE_ASM(gfdDevCmdMakeGeometryRenderResVariantA); // __int64 gfdDevCmdMakeGeometryRenderResVariantA()
-INCLUDE_ASM(gfdDevCmdMakeGeometryPrepareRes); // gfdResBuffer *gfdDevCmdMakeGeometryPrepareRes(gfdResources *pResources, gfdGeometry *pGeometry, unsigned int frameID)
-INCLUDE_ASM(gfdDevCmdMakeGeometryRenderResVariantB); // __int64 gfdDevCmdMakeGeometryRenderResVariantB()
-INCLUDE_ASM(gfdDevCmdMakeMaterialPkt); // void gfdDevCmdMakeMaterialPkt(gfdThJobMaterialCtx **, gfdThJobMaterialPkt *, char)
-INCLUDE_ASM(gfdDevCmdCreateMaterialPkt); // __int64 gfdDevCmdCreateMaterialPkt(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdDevCmdMakeResetMaterialPkt); // bool gfdDevCmdMakeResetMaterialPkt(__int64 *, gfdThJobResetPkt *, long double)
-INCLUDE_ASM(gfdDevCmdCreateResetMaterialPkt); // _QWORD *gfdDevCmdCreateResetMaterialPkt(__int64, gfdThJobResetPkt *)
-INCLUDE_ASM(gfdDevCmdMakeImmediateRenderPrimitivePkt); // unsigned __int64 gfdDevCmdMakeImmediateRenderPrimitivePkt(gfdCmdBuffer *, unsigned __int8, int, __int64, int, int, const char *)
-INCLUDE_ASM(gfdDevCmdMakeImmediateRenderIndexedPrimitivePkt); // unsigned __int64 gfdDevCmdMakeImmediateRenderIndexedPrimitivePkt(gfdCmdBuffer *, unsigned __int8, int, unsigned __int64, int, unsigned __int16, __int64, int, int, const char *)
-INCLUDE_ASM(gfdDevCmdMakeSetAlphaFuncPkt); // void *gfdDevCmdMakeSetAlphaFuncPkt(gfdCmdBuffer *pCmdBuffer, int stage, gfdTextureArgPkt *pTexture)
-INCLUDE_ASM(gfdDevCmdMakeSetBlendFuncPkt); // void *gfdDevCmdMakeSetBlendFuncPkt(gfdCmdBuffer *pCmdBuffer, unsigned __int16 srcColor, unsigned __int16 dstColor, unsigned __int16 srcAlpha, unsigned __int16 dstAlpha)
-INCLUDE_ASM(gfdDevCmdMakeSetBlendOpPkt); // void *gfdDevCmdMakeSetBlendOpPkt(gfdCmdBuffer *pCmdBuffer, unsigned __int16 color, unsigned __int16 alpha)
-INCLUDE_ASM(gfdDevCmdMakeSetBlendModePkt); // __int64 gfdDevCmdMakeSetBlendModePkt(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdDevCmdMakeSetBlendModeAltPkt); // __int64 gfdDevCmdMakeSetBlendModeAltPkt(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdDevCmdMakeNullPkt); // __int64 gfdDevCmdMakeNullPkt(gfdCmdBuffer *)
-INCLUDE_ASM(gfdDevCmdMakeSetAlphaTestPkt); // unsigned __int64 gfdDevCmdMakeSetAlphaTestPkt(gfdCmdBuffer *, __int16, char)
-INCLUDE_ASM(gfdDevCmdMakeSetColorMaskPkt); // __int64 gfdDevCmdMakeSetColorMaskPkt(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdDevCmdMakeSetStencilTestEnablePkt); // void *gfdDevCmdMakeSetStencilTestEnablePkt(gfdCmdBuffer *pCmdBuffer, char enable)
-INCLUDE_ASM(gfdDevCmdMakeSetStencilOpPkt); // void *gfdDevCmdMakeSetStencilOpPkt(gfdCmdBuffer *pCmdBuffer, unsigned int fail, unsigned int depthFail, unsigned int depthPass)
-INCLUDE_ASM(gfdDevCmdMakeSetStencilFuncPkt); // void *gfdDevCmdMakeSetStencilFuncPkt(gfdCmdBuffer *pCmdBuffer, unsigned int func, unsigned __int8 ref, unsigned __int8 mask)
-INCLUDE_ASM(gfdDevCmdAllocEPLParticleRes); // __int64 gfdDevCmdAllocEPLParticleRes()
-INCLUDE_ASM(gfdDevCmdUpdateEPLParticleRes); // void gfdDevCmdUpdateEPLParticleRes(__int64 *, gfdEplDevCmdArgs *, unsigned __int64, int)
-INCLUDE_ASM(gfdDevCmdAllocEPLPolygonFlashRes); // __int64 gfdDevCmdAllocEPLPolygonFlashRes()
-INCLUDE_ASM(gfdDevCmdMakeEPLPolygonFlashRes); // void gfdDevCmdMakeEPLPolygonFlashRes(__int64 *, gfdEplPolygonFlashInstance *, unsigned __int64, int)
-INCLUDE_ASM(gfdDevCmdAllocEPLPolygonCircleRes); // __int64 gfdDevCmdAllocEPLPolygonCircleRes()
-INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonCircleRes); // __int64 gfdDevCmdUpdateEPLPolygonCircleRes(gfdEplPolygonCircleSlot *, gfdEplPolygonCircleInstance *, int, unsigned __int64, int)
-INCLUDE_ASM(gfdDevCmdAllocEPLPolygonThunderRes); // __int64 gfdDevCmdAllocEPLPolygonThunderRes(__int64 a1, gfdEPLPolygonThunder *a2)
-INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonThunderRes); // __int64 gfdDevCmdUpdateEPLPolygonThunderRes(gfdThJobEPLThunderResHandle *, gfdThJobEPLThunderJob *, unsigned __int64, unsigned int, int, int)
-INCLUDE_ASM(gfdDevCmdAllocEPLPolygonTrackRes); // _QWORD *gfdDevCmdAllocEPLPolygonTrackRes(__int64, gfdEplTrackAllocArgs *)
-INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonTrackRes); // void gfdDevCmdUpdateEPLPolygonTrackRes(gfdEPLTrackJobHeader *, gfdEPLTrackResource *, unsigned __int64, unsigned __int64)
-INCLUDE_ASM(gfdDevCmdAllocEPLPolygonWindRes); // __int64 gfdDevCmdAllocEPLPolygonWindRes(__int64 a1, gfdEPLPolygonWind *a2)
-INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonWindRes); // __int64 gfdDevCmdUpdateEPLPolygonWindRes(gfdEPLWindJobHeader *, gfdEPLWindResource *, unsigned __int64, unsigned int, int, int)
-INCLUDE_ASM(gfdDevCmdAllocEPLPolygonBoardRes); // __int64 gfdDevCmdAllocEPLPolygonBoardRes()
-INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonBoardRes); // void gfdDevCmdUpdateEPLPolygonBoardRes(__int64 *, gfdEPLPolygonRes *, int, unsigned __int64)
-INCLUDE_ASM(gfdDevCmdAllocEPLPolygonGlitterRes); // __int64 gfdDevCmdAllocEPLPolygonGlitterRes(__int64 a1, gfdEPLPolygonGlitter *a2)
-INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonGlitterRes); // void gfdDevCmdUpdateEPLPolygonGlitterRes(__int64 *, gfdThJobEPLGlitterJob *, unsigned __int64, unsigned int)
+INCLUDE_ASM(gfdDevCmdMakeGeometryRenderRes);
+INCLUDE_ASM(gfdDevCmdMakeGeometryRenderResVariantA);
+INCLUDE_ASM(gfdDevCmdMakeGeometryPrepareRes);
+INCLUDE_ASM(gfdDevCmdMakeGeometryRenderResVariantB);
+INCLUDE_ASM(gfdDevCmdMakeMaterialPkt);
+INCLUDE_ASM(gfdDevCmdCreateMaterialPkt);
+INCLUDE_ASM(gfdDevCmdMakeResetMaterialPkt);
+INCLUDE_ASM(gfdDevCmdCreateResetMaterialPkt);
+INCLUDE_ASM(gfdDevCmdMakeImmediateRenderPrimitivePkt);
+INCLUDE_ASM(gfdDevCmdMakeImmediateRenderIndexedPrimitivePkt);
+INCLUDE_ASM(gfdDevCmdMakeSetAlphaFuncPkt);
+INCLUDE_ASM(gfdDevCmdMakeSetBlendFuncPkt);
+INCLUDE_ASM(gfdDevCmdMakeSetBlendOpPkt);
+INCLUDE_ASM(gfdDevCmdMakeSetBlendModePkt);
+INCLUDE_ASM(gfdDevCmdMakeSetBlendModeAltPkt);
+INCLUDE_ASM(gfdDevCmdMakeNullPkt);
+INCLUDE_ASM(gfdDevCmdMakeSetAlphaTestPkt);
+INCLUDE_ASM(gfdDevCmdMakeSetColorMaskPkt);
+INCLUDE_ASM(gfdDevCmdMakeSetStencilTestEnablePkt);
+INCLUDE_ASM(gfdDevCmdMakeSetStencilOpPkt);
+INCLUDE_ASM(gfdDevCmdMakeSetStencilFuncPkt);
+s64 gfdDevCmdAllocEPLParticleRes(void)
+{
+    return (s64)gfdResourcesAllocEx(NULL, 112);
+}
+
+INCLUDE_ASM(gfdDevCmdUpdateEPLParticleRes);
+s64 gfdDevCmdAllocEPLPolygonFlashRes(void)
+{
+    return (s64)gfdResourcesAllocEx(NULL, 112);
+}
+
+INCLUDE_ASM(gfdDevCmdMakeEPLPolygonFlashRes);
+s64 gfdDevCmdAllocEPLPolygonCircleRes(void)
+{
+    return (s64)gfdResourcesAllocEx(NULL, 112);
+}
+
+INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonCircleRes);
+s64 gfdDevCmdAllocEPLPolygonThunderRes(s64 a1, gfdEPLPolygonThunder *a2)
+{
+    u32 size = a2->number * 56 + 56;
+
+    return (s64)gfdResourcesAllocEx(NULL, size);
+}
+
+INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonThunderRes);
+INCLUDE_ASM(gfdDevCmdAllocEPLPolygonTrackRes);
+INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonTrackRes);
+s64 gfdDevCmdAllocEPLPolygonWindRes(s64 a1, gfdEPLPolygonWind *a2)
+{
+    u32 size = a2->number * 56 + 56;
+
+    return (s64)gfdResourcesAllocEx(NULL, size);
+}
+
+INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonWindRes);
+s64 gfdDevCmdAllocEPLPolygonBoardRes(void)
+{
+    return (s64)gfdResourcesAllocEx(NULL, 112);
+}
+
+INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonBoardRes);
+s64 gfdDevCmdAllocEPLPolygonGlitterRes(s64 a1, gfdEPLPolygonGlitter *a2)
+{
+    u32 size = a2->number * 56 + 56;
+
+    return (s64)gfdResourcesAllocEx(NULL, size);
+}
+
+INCLUDE_ASM(gfdDevCmdUpdateEPLPolygonGlitterRes);

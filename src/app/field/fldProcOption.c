@@ -1,61 +1,225 @@
 #include "include_asm.h"
 #include "app/field/fldProcOption.h"
+extern u32 fldProcOptionFlags[] __attribute__((visibility("hidden")));
+extern u8 fldProcOptionDirty __attribute__((visibility("hidden")));
 
-INCLUDE_ASM(fldProcOptionGetFlagBit3); // __int64 fldProcOptionGetFlagBit3()
-INCLUDE_ASM(fldProcOptionSetFlagBit3); // void fldProcOptionSetFlagBit3(__int64)
-INCLUDE_ASM(fldProcOptionGetFlagBit4); // __int64 fldProcOptionGetFlagBit4()
-INCLUDE_ASM(fldProcOptionSetFlagBit4); // void fldProcOptionSetFlagBit4(__int64)
-INCLUDE_ASM(fldProcOptionGetFlagBit5); // __int64 fldProcOptionGetFlagBit5()
-INCLUDE_ASM(_ZN19royalMypalaceOption13SetOptionFlagEv); // void royalMypalaceOption::SetOptionFlag(gameProcOption *this)
-INCLUDE_ASM(fldProcOptionGetBit6); // __int64 fldProcOptionGetBit6()
-INCLUDE_ASM(fldProcOptionSetBit6); // void fldProcOptionSetBit6(__int64)
-INCLUDE_ASM(fldProcOptionGetBit7); // __int64 fldProcOptionGetBit7()
-INCLUDE_ASM(fldProcOptionSetFlagBit7); // void fldProcOptionSetFlagBit7(__int64)
-INCLUDE_ASM(fldProcOptionGetBit9); // __int64 fldProcOptionGetBit9()
-INCLUDE_ASM(fldProcOptionSetFlagBit9); // void fldProcOptionSetFlagBit9(__int64)
-INCLUDE_ASM(fldGameFlagBit6Get); // __int64 fldGameFlagBit6Get()
-INCLUDE_ASM(fldOptionSetGameFlagBit6); // void fldOptionSetGameFlagBit6(__int64)
-INCLUDE_ASM(fldProcOptionGetFlagByIndex); // __int64 fldProcOptionGetFlagByIndex(__int64 a1)
-INCLUDE_ASM(fldProcOptionSetFlagByIndex); // void fldProcOptionSetFlagByIndex(__int64, char)
-INCLUDE_ASM(fldProcOptionGetSysScriptFlag); // __int64 fldProcOptionGetSysScriptFlag(__int64 a1)
-INCLUDE_ASM(fldOptionSetSysScriptFlag); // void fldOptionSetSysScriptFlag(__int64, char)
-INCLUDE_ASM(fldProcOptionGetVideoViewedFlag); // __int64 fldProcOptionGetVideoViewedFlag(__int64 a1)
-INCLUDE_ASM(fldProcOptionSetVideoViewedFlag); // void fldProcOptionSetVideoViewedFlag(__int64, char)
-INCLUDE_ASM(_ZN14gameProcOption11IsOptionSetEv); // __int64 gameProcOption::IsOptionSet(gameProcOption *this)
-INCLUDE_ASM(_ZN14gameProcOption7SetFlagEl); // __int64 gameProcOption::SetFlag(gameProcOption *this, __int64 a2)
-INCLUDE_ASM(_ZN14gameProcOption9IsFlagSetEv); // __int64 gameProcOption::IsFlagSet(gameProcOption *this)
-INCLUDE_ASM(_ZN14gameProcOption10SetFlagExtEc); // void gameProcOption::SetFlagExt(gameProcOption *this, char)
-INCLUDE_ASM(fldProcOptionSetVideoNewFlag); // void fldProcOptionSetVideoNewFlag(__int64, char)
-INCLUDE_ASM(fldProcOptionGetVideoUnlockFlag); // __int64 fldProcOptionGetVideoUnlockFlag(__int64 a1)
-INCLUDE_ASM(fldProcOptionSetVideoUnlockFlag); // void fldProcOptionSetVideoUnlockFlag(__int64, char)
-INCLUDE_ASM(fldProcOptionGetSoundOwnedFlag); // __int64 fldProcOptionGetSoundOwnedFlag(__int64 a1)
-INCLUDE_ASM(fldProcOptionSetSoundOwnedFlag); // void fldProcOptionSetSoundOwnedFlag(__int64, char)
-INCLUDE_ASM(fldOptionGetSoundTrackUnlockFlag); // __int64 fldOptionGetSoundTrackUnlockFlag(__int64 a1)
-INCLUDE_ASM(fldProcOptionSetSoundNewFlag); // void fldProcOptionSetSoundNewFlag(__int64, char)
-INCLUDE_ASM(fldOptionGetSoundTrackSeenFlag); // __int64 fldOptionGetSoundTrackSeenFlag(__int64 a1)
-INCLUDE_ASM(fldOptionSetSoundTrackSeenFlag); // void fldOptionSetSoundTrackSeenFlag(__int64, char)
-INCLUDE_ASM(fldProcOptionSetSoundSelectedFlag); // void fldProcOptionSetSoundSelectedFlag(__int64, char)
-INCLUDE_ASM(fldProcOptionGetSoundHiddenFlag); // __int64 fldProcOptionGetSoundHiddenFlag(__int64 a1)
-INCLUDE_ASM(fldProcOptionSetSoundHiddenFlag); // void fldProcOptionSetSoundHiddenFlag(__int64, char)
-INCLUDE_ASM(fldProcOptionGetImageViewedFlag); // __int64 fldProcOptionGetImageViewedFlag(__int64 a1)
-INCLUDE_ASM(fldProcOptionSetImageViewedFlag); // void fldProcOptionSetImageViewedFlag(__int64, char)
-INCLUDE_ASM(fldOptionGetImageUnlockFlag); // __int64 fldOptionGetImageUnlockFlag(__int64 a1)
-INCLUDE_ASM(fldProcOptionSetImageSeenFlag); // __int64 fldProcOptionSetImageSeenFlag(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldOptionGetImageSeenFlag); // __int64 fldOptionGetImageSeenFlag(__int64 a1)
-INCLUDE_ASM(fldOptionSetImageSeenFlag); // void fldOptionSetImageSeenFlag(__int64, char)
-INCLUDE_ASM(fldProcOptionSetImageNewFlag); // void fldProcOptionSetImageNewFlag(__int64, char)
-INCLUDE_ASM(fldProcOptionGetGalleryViewedFlag); // __int64 fldProcOptionGetGalleryViewedFlag(__int64 a1)
-INCLUDE_ASM(fldProcOptionSetBitFlag); // void fldProcOptionSetBitFlag(__int64, char)
-INCLUDE_ASM(fldProcOptionGetNpcValue); // __int64 fldProcOptionGetNpcValue(__int64 a1)
-INCLUDE_ASM(khFontTestProcOptionSetWord); // void khFontTestProcOptionSetWord(__int64, __int16)
-INCLUDE_ASM(fldProcOptionCheckBitFlag); // __int64 fldProcOptionCheckBitFlag(__int64 a1)
-INCLUDE_ASM(khFontTestProcOptionSetOwnedBit); // void khFontTestProcOptionSetOwnedBit(__int64, char)
-INCLUDE_ASM(fldProcOptionCheckBitFlagB); // __int64 fldProcOptionCheckBitFlagB(__int64 a1)
-INCLUDE_ASM(fldProcOptionSetTitleKeysExtraFlag); // __int64 fldProcOptionSetTitleKeysExtraFlag(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldOptionGetMovieSeenFlag); // __int64 fldOptionGetMovieSeenFlag(__int64 a1)
-INCLUDE_ASM(fldOptionSetMovieSeenFlag); // void fldOptionSetMovieSeenFlag(__int64, char)
-INCLUDE_ASM(fldProcOptionTestFlagA); // __int64 fldProcOptionTestFlagA(__int64 a1)
-INCLUDE_ASM(khFontTestProcOptionSetNewBit); // __int64 khFontTestProcOptionSetNewBit(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldProcOptionTestFlagB); // __int64 fldProcOptionTestFlagB(__int64 a1)
-INCLUDE_ASM(khFontTestProcOptionSetSeenBit); // void khFontTestProcOptionSetSeenBit(__int64, char)
-INCLUDE_ASM(fldGameDataGetFlagBit); // __int64 fldGameDataGetFlagBit(__int64 a1, __int64 a2)
+INCLUDE_ASM(fldProcOptionGetFlagBit3);
+INCLUDE_ASM(fldProcOptionSetFlagBit3);
+INCLUDE_ASM(fldProcOptionGetFlagBit4);
+INCLUDE_ASM(fldProcOptionSetFlagBit4);
+INCLUDE_ASM(fldProcOptionGetFlagBit5);
+INCLUDE_ASM(_ZN19royalMypalaceOption13SetOptionFlagEv);
+INCLUDE_ASM(fldProcOptionGetBit6);
+INCLUDE_ASM(fldProcOptionSetBit6);
+INCLUDE_ASM(fldProcOptionGetBit7);
+INCLUDE_ASM(fldProcOptionSetFlagBit7);
+INCLUDE_ASM(fldProcOptionGetBit9);
+INCLUDE_ASM(fldProcOptionSetFlagBit9);
+INCLUDE_ASM(fldGameFlagBit6Get);
+INCLUDE_ASM(fldOptionSetGameFlagBit6);
+INCLUDE_ASM(fldProcOptionGetFlagByIndex);
+INCLUDE_ASM(fldProcOptionSetFlagByIndex);
+INCLUDE_ASM(fldProcOptionGetSysScriptFlag);
+INCLUDE_ASM(fldOptionSetSysScriptFlag);
+INCLUDE_ASM(fldProcOptionGetVideoViewedFlag);
+INCLUDE_ASM(fldProcOptionSetVideoViewedFlag);
+INCLUDE_ASM(_ZN14gameProcOption11IsOptionSetEv);
+INCLUDE_ASM(_ZN14gameProcOption7SetFlagEl);
+INCLUDE_ASM(_ZN14gameProcOption9IsFlagSetEv);
+INCLUDE_ASM(_ZN14gameProcOption10SetFlagExtEc);
+INCLUDE_ASM(fldProcOptionSetVideoNewFlag);
+INCLUDE_ASM(fldProcOptionGetVideoUnlockFlag);
+INCLUDE_ASM(fldProcOptionSetVideoUnlockFlag);
+INCLUDE_ASM(fldProcOptionGetSoundOwnedFlag);
+INCLUDE_ASM(fldProcOptionSetSoundOwnedFlag);
+INCLUDE_ASM(fldOptionGetSoundTrackUnlockFlag);
+INCLUDE_ASM(fldProcOptionSetSoundNewFlag);
+INCLUDE_ASM(fldOptionGetSoundTrackSeenFlag);
+INCLUDE_ASM(fldOptionSetSoundTrackSeenFlag);
+INCLUDE_ASM(fldProcOptionSetSoundSelectedFlag);
+INCLUDE_ASM(fldProcOptionGetSoundHiddenFlag);
+INCLUDE_ASM(fldProcOptionSetSoundHiddenFlag);
+INCLUDE_ASM(fldProcOptionGetImageViewedFlag);
+INCLUDE_ASM(fldProcOptionSetImageViewedFlag);
+INCLUDE_ASM(fldOptionGetImageUnlockFlag);
+
+#ifdef NON_MATCHING
+// 12/17 words differ
+s64 fldProcOptionSetImageSeenFlag(s64 a1, s64 a2)
+{
+    u32 *flags = &fldProcOptionFlags[68 + ((u32)(u16)a1 >> 5)];
+    if (a2 & 1)
+    {
+        *flags |= 1 << a1;
+    }
+    else
+    {
+        *flags &= ~(1 << a1);
+    }
+    fldProcOptionDirty = 1;
+    return a1;
+}
+
+#else
+INCLUDE_ASM(fldProcOptionSetImageSeenFlag);
+#endif
+
+INCLUDE_ASM(fldOptionGetImageSeenFlag);
+
+#ifdef NON_MATCHING
+// 12/17 words differ
+void fldOptionSetImageSeenFlag(s64 a0, char a1)
+{
+    u32 *flags = &fldProcOptionFlags[75 + ((u32)(u16)a0 >> 5)];
+    if (a1 & 1)
+    {
+        *flags |= 1 << a0;
+    }
+    else
+    {
+        *flags &= ~(1 << a0);
+    }
+    fldProcOptionDirty = 1;
+}
+
+#else
+INCLUDE_ASM(fldOptionSetImageSeenFlag);
+#endif
+
+#ifdef NON_MATCHING
+// 12/17 words differ
+void fldProcOptionSetImageNewFlag(s64 a0, char a1)
+{
+    u32 *flags = &fldProcOptionFlags[82 + ((u32)(u16)a0 >> 5)];
+    if (a1 & 1)
+    {
+        *flags |= 1 << a0;
+    }
+    else
+    {
+        *flags &= ~(1 << a0);
+    }
+    fldProcOptionDirty = 1;
+}
+
+#else
+INCLUDE_ASM(fldProcOptionSetImageNewFlag);
+#endif
+
+INCLUDE_ASM(fldProcOptionGetGalleryViewedFlag);
+
+#ifdef NON_MATCHING
+// 12/17 words differ
+void fldProcOptionSetBitFlag(s64 a0, char a1)
+{
+    u32 *flags = &fldProcOptionFlags[89 + ((u32)(u16)a0 >> 5)];
+    if (a1 & 1)
+    {
+        *flags |= 1 << a0;
+    }
+    else
+    {
+        *flags &= ~(1 << a0);
+    }
+    fldProcOptionDirty = 1;
+}
+
+#else
+INCLUDE_ASM(fldProcOptionSetBitFlag);
+#endif
+
+INCLUDE_ASM(fldProcOptionGetNpcValue);
+INCLUDE_ASM(khFontTestProcOptionSetWord);
+INCLUDE_ASM(fldProcOptionCheckBitFlag);
+
+#ifdef NON_MATCHING
+// 12/17 words differ
+void khFontTestProcOptionSetOwnedBit(s64 a0, char a1)
+{
+    u32 *flags = &fldProcOptionFlags[160 + ((u32)(u16)a0 >> 5)];
+    if (a1 & 1)
+    {
+        *flags |= 1 << a0;
+    }
+    else
+    {
+        *flags &= ~(1 << a0);
+    }
+    fldProcOptionDirty = 1;
+}
+
+#else
+INCLUDE_ASM(khFontTestProcOptionSetOwnedBit);
+#endif
+
+INCLUDE_ASM(fldProcOptionCheckBitFlagB);
+
+#ifdef NON_MATCHING
+// 12/17 words differ
+s64 fldProcOptionSetTitleKeysExtraFlag(s64 a1, s64 a2)
+{
+    u32 *flags = &fldProcOptionFlags[163 + ((u32)(u16)a1 >> 5)];
+    if (a2 & 1)
+    {
+        *flags |= 1 << a1;
+    }
+    else
+    {
+        *flags &= ~(1 << a1);
+    }
+    fldProcOptionDirty = 1;
+    return a1;
+}
+
+#else
+INCLUDE_ASM(fldProcOptionSetTitleKeysExtraFlag);
+#endif
+
+INCLUDE_ASM(fldOptionGetMovieSeenFlag);
+
+#ifdef NON_MATCHING
+// 12/17 words differ
+void fldOptionSetMovieSeenFlag(s64 a0, char a1)
+{
+    u32 *flags = &fldProcOptionFlags[166 + ((u32)(u16)a0 >> 5)];
+    if (a1 & 1)
+    {
+        *flags |= 1 << a0;
+    }
+    else
+    {
+        *flags &= ~(1 << a0);
+    }
+    fldProcOptionDirty = 1;
+}
+
+#else
+INCLUDE_ASM(fldOptionSetMovieSeenFlag);
+#endif
+
+INCLUDE_ASM(fldProcOptionTestFlagA);
+
+#ifdef NON_MATCHING
+// 12/17 words differ
+s64 khFontTestProcOptionSetNewBit(s64 a1, s64 a2)
+{
+    u32 *flags = &fldProcOptionFlags[169 + ((u32)(u16)a1 >> 5)];
+    if (a2 & 1)
+    {
+        *flags |= 1 << a1;
+    }
+    else
+    {
+        *flags &= ~(1 << a1);
+    }
+    fldProcOptionDirty = 1;
+    return a1;
+}
+
+#else
+INCLUDE_ASM(khFontTestProcOptionSetNewBit);
+#endif
+
+INCLUDE_ASM(fldProcOptionTestFlagB);
+INCLUDE_ASM(khFontTestProcOptionSetSeenBit);
+INCLUDE_ASM(fldGameDataGetFlagBit);

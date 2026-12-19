@@ -1,8 +1,10 @@
 #include "include_asm.h"
 #include "app/utility/utlRender.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "target/core/src/graphics/gfdRender_2.h"
 
-INCLUDE_ASM(utlRenderSetBlendAlpha); // __int64 utlRenderSetBlendAlpha()
-INCLUDE_ASM(utlRenderSetBlendAlphaOpaque); // __int64 utlRenderSetBlendAlphaOpaque()
-INCLUDE_ASM(utlRenderSetBlendAdd); // __int64 utlRenderSetBlendAdd()
-INCLUDE_ASM(utlRenderSetBlendAddAlt); // __int64 utlRenderSetBlendAddAlt()
-INCLUDE_ASM(utlRenderSetBlendAlphaAdd); // __int64 utlRenderSetBlendAlphaAdd()
+INCLUDE_ASM(utlRenderSetBlendAlpha);
+INCLUDE_ASM(utlRenderSetBlendAlphaOpaque);
+INCLUDE_ASM(utlRenderSetBlendAdd);
+INCLUDE_ASM(utlRenderSetBlendAddAlt);
+INCLUDE_ASM(utlRenderSetBlendAlphaAdd);

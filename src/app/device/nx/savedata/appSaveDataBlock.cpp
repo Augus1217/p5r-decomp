@@ -2,20 +2,21 @@
 #include "app/device/nx/savedata/appSaveDataBlock.h"
 #include "app/data/datTable.h"
 
-INCLUDE_ASM(_ZN16appSaveDataBlock9SetBufferElm); // __int64 appSaveDataBlock::SetBuffer(appSaveDataBlock *this, __int64, unsigned __int64)
-INCLUDE_ASM(_ZN16appSaveDataBlock7GetSizeEv); // __int64 appSaveDataBlock::GetSize(appSaveDataBlock *this)
+INCLUDE_ASM(_ZN16appSaveDataBlock9SetBufferElm);
+INCLUDE_ASM(_ZN16appSaveDataBlock7GetSizeEv);
+
 bool appSaveDataBlock::CheckRead()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    u32 *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         u32 id = m_Id;
         if (id != 0)
         {
-            s64 end = gameSaveSlotWrite(7, id, buf);
-            if (end != 0)
+            u8 *end = (u8 *)gameSaveSlotWrite(7, id, (s64)buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= (u64)GetSize())
+                if ((u64)(end - (u8 *)buf) <= (u64)GetSize())
                 {
                     return true;
                 }
@@ -24,18 +25,19 @@ bool appSaveDataBlock::CheckRead()
     }
     return false;
 }
+
 bool appSaveDataBlock::CheckWrite()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    u32 *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         u32 id = m_Id;
         if (id != 0)
         {
-            s64 end = gameSaveSlotRead(7, id, buf);
-            if (end != 0)
+            u8 *end = (u8 *)gameSaveSlotRead(7, id, (s64)buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= (u64)GetSize())
+                if ((u64)(end - (u8 *)buf) <= (u64)GetSize())
                 {
                     return true;
                 }
@@ -44,14 +46,13 @@ bool appSaveDataBlock::CheckWrite()
     }
     return false;
 }
-#ifdef NON_MATCHING
-// 25/36 words differ
-s64 appSaveDataBlock::Finish()
+
+bool appSaveDataBlock::Finish()
 {
-    u32 *buf = (u32 *)m_pBuffer;
+    u32 *buf = m_pBuffer;
     if (buf == nullptr)
     {
-        return 0;
+        return false;
     }
     buf[0] = __builtin_bswap32(buf[0]);
     buf[1] = __builtin_bswap32(buf[1]);
@@ -66,8 +67,5 @@ s64 appSaveDataBlock::Finish()
     buf[10] = __builtin_bswap32(buf[10]);
     buf[11] = __builtin_bswap32(buf[11]);
     gameSaveSlotArraySwap(buf + 12);
-    return 1;
+    return true;
 }
-#else
-INCLUDE_ASM(_ZN16appSaveDataBlock6FinishEv); // __int64 appSaveDataBlock::Finish(appSaveDataBlock *this)
-#endif

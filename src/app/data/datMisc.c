@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/data/datMisc.h"
 
-INCLUDE_ASM(datGetRand); // unsigned int datGetRand()
-INCLUDE_ASM(datGetRandInt); // unsigned int datGetRandInt(unsigned int limit)
+INCLUDE_ASM(datGetRand);
+u32 datGetRandInt(u32 limit)
+{
+    return (u32)datRandNext() % limit;
+}

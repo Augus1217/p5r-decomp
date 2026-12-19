@@ -1,23 +1,74 @@
 #include "include_asm.h"
 #include "app/battle/gfw/src/core/gfwCamera.h"
+#include "target/core/src/graphics/gfdCamera.h"
+#include "target/core/src/graphics/gfdRender.h"
 
-INCLUDE_ASM(_ZN3gfw6CameraC1Ev); // void gfw::Camera::Camera(gfw::Node *a1)
-INCLUDE_ASM(_ZN3gfw6CameraD1Ev); // void gfw::Camera::~Camera(gfw::Camera *this)
-INCLUDE_ASM(_ZN3gfw6CameraD0Ev); // void gfw::Camera::~Camera(gfw::Camera *this)
-INCLUDE_ASM(_ZN3gfw6Camera22CopyCurrentSceneCameraEj); // void gfw::Camera::CopyCurrentSceneCamera(gfw::Camera *this, unsigned int no)
-INCLUDE_ASM(_ZN3gfw6Camera16SetViewTransformEP13_VmathMatrix4); // void gfw::Camera::SetViewTransform(gfwCameraParam *, _VmathMatrix4 *)
-INCLUDE_ASM(_ZN3gfw6Camera16SetViewTransformERKNS_6Point3ES3_RKNS_4Vec3E); // void gfw::Camera::SetViewTransform(gfw::Camera *this, gfw::Point3 *eye, gfw::Point3 *target, gfw::Vec3 *up)
-INCLUDE_ASM(_ZNK3gfw6Camera16GetViewTransformEv); // void gfw::Camera::GetViewTransform(gfw::Matrix4 *this, gfw::Camera *a2)
-INCLUDE_ASM(_ZN3gfw6Camera16SetNearClipPlaneEf); // void gfw::Camera::SetNearClipPlane(gfw::Camera *this, float fClip)
-INCLUDE_ASM(_ZN3gfw6Camera16GetNearClipPlaneEv); // float gfw::Camera::GetNearClipPlane(gfw::Camera *)
-INCLUDE_ASM(_ZN3gfw6Camera15SetFarClipPlaneEf); // void gfw::Camera::SetFarClipPlane(gfw::Camera *this, float fClip)
-INCLUDE_ASM(_ZNK3gfw6Camera15GetFarClipPlaneEv); // float gfw::Camera::GetFarClipPlane(gfw::Camera *this)
-INCLUDE_ASM(_ZN3gfw6Camera9SetAspectEf); // void gfw::Camera::SetAspect(gfw::Camera *this, float fAspect)
-INCLUDE_ASM(_ZNK3gfw6Camera9GetAspectEv); // float gfw::Camera::GetAspect(gfw::Camera *this)
-INCLUDE_ASM(_ZN3gfw6Camera7SetFovyEf); // void gfw::Camera::SetFovy(gfw::Camera *this, float fFovy)
-INCLUDE_ASM(_ZNK3gfw6Camera7GetFovyEv); // float gfw::Camera::GetFovy(gfw::Camera *this)
-INCLUDE_ASM(_ZN3gfw6Camera7SetRollEf); // void gfw::Camera::SetRoll(gfw::Camera *this, float fRoll)
-INCLUDE_ASM(_ZN3gfw6Camera7GetRollEv); // float gfw::Camera::GetRoll(gfwCameraView *)
-INCLUDE_ASM(_ZNK3gfw6Camera18CalcScreenPositionERKNS_6Point3E); // float gfw::Camera::CalcScreenPosition(gfw::Camera *this, _VmathPoint3 *a2)
-INCLUDE_ASM(_ZNK3gfw6Camera23CalcScreenPositionNotECERKNS_6Point3E); // __int64 gfw::Camera::CalcScreenPositionNotEC(long double a1)
-INCLUDE_ASM(_ZNK3gfw6Camera17CalcWorldPositionERKNS_6Point2Ef); // float gfw::Camera::CalcWorldPosition(gfw::Camera *, gfw::Point2 *, float)
+INCLUDE_ASM(_ZN3gfw6CameraC1Ev);
+INCLUDE_ASM(_ZN3gfw6CameraD1Ev);
+INCLUDE_ASM(_ZN3gfw6CameraD0Ev);
+void gfw::Camera::CopyCurrentSceneCamera(u32 no)
+{
+    gfdCamera *pSceneCamera = gfdRenderGetSceneCamera(no);
+
+    if (pSceneCamera)
+    {
+        gfdCameraCopy((gfdCamera *)m_pCamera, pSceneCamera);
+    }
+}
+
+void gfw::Camera::SetViewTransform(_VmathMatrix4 *a0)
+{
+    gfdCameraSetViewTransform((gfdCamera *)m_pCamera, a0);
+}
+
+INCLUDE_ASM(_ZN3gfw6Camera16SetViewTransformERKNS_6Point3ES3_RKNS_4Vec3E);
+INCLUDE_ASM(_ZNK3gfw6Camera16GetViewTransformEv);
+void gfw::Camera::SetNearClipPlane(f32 fClip)
+{
+    gfdCameraSetNearClipPlane((gfdCamera *)m_pCamera, fClip);
+}
+
+f32 gfw::Camera::GetNearClipPlane()
+{
+    return m_pCamera->m_NearClip;
+}
+
+void gfw::Camera::SetFarClipPlane(f32 fClip)
+{
+    gfdCameraSetFarClipPlane((gfdCamera *)m_pCamera, fClip);
+}
+
+f32 gfw::Camera::GetFarClipPlane() const
+{
+    return m_pCamera->m_FarClip;
+}
+
+void gfw::Camera::SetAspect(f32 fAspect)
+{
+    gfdCameraSetAspect((gfdCamera *)m_pCamera, fAspect);
+}
+
+f32 gfw::Camera::GetAspect() const
+{
+    return m_pCamera->m_Aspect;
+}
+
+void gfw::Camera::SetFovy(f32 fFovy)
+{
+    gfdCameraSetFovy((gfdCamera *)m_pCamera, fFovy);
+}
+
+f32 gfw::Camera::GetFovy() const
+{
+    return m_pCamera->m_Fovy;
+}
+
+void gfw::Camera::SetRoll(f32 fRoll)
+{
+    gfdCameraSetRoll((gfdCamera *)m_pCamera, fRoll);
+}
+
+INCLUDE_ASM(_ZN3gfw6Camera7GetRollEv);
+INCLUDE_ASM(_ZNK3gfw6Camera18CalcScreenPositionERKNS_6Point3E);
+INCLUDE_ASM(_ZNK3gfw6Camera23CalcScreenPositionNotECERKNS_6Point3E);
+INCLUDE_ASM(_ZNK3gfw6Camera17CalcWorldPositionERKNS_6Point2Ef);

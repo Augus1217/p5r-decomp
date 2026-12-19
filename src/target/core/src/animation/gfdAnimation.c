@@ -1,27 +1,73 @@
 #include "include_asm.h"
 #include "target/core/src/animation/gfdAnimation.h"
 
-INCLUDE_ASM(gfdAnimationReleaseDelayed); // void gfdAnimationReleaseDelayed(__int64 a1)
-INCLUDE_ASM(gfdAnimationRelease); // void gfdAnimationRelease(gfdAnimation *pAnimation)
-INCLUDE_ASM(gfdAnimationReleaseDelayedAsync); // __int64 gfdAnimationReleaseDelayedAsync(gfdMesh *)
-INCLUDE_ASM(gfdAnimationDestroy); // void gfdAnimationDestroy(gfdAnimation *pAnimation)
-INCLUDE_ASM(gfdAnimationDeleteJoint); // void gfdAnimationDeleteJoint(gfdAnimation *pAnimation, int index)
-INCLUDE_ASM(gfdAnimationGetJoint); // gfdAnimationJoint *gfdAnimationGetJoint(gfdAnimation *pAnimation, int index)
-INCLUDE_ASM(gfdAnimationStreamRead); // __int64 gfdAnimationStreamRead(gfdStream *, _QWORD)
-INCLUDE_ASM(gfdAnimationReadStream); // __int64 gfdAnimationReadStream(gfdStream *a1)
-INCLUDE_ASM(gfdAnimationStreamWrite); // int gfdAnimationStreamWrite(gfdStream *pStream, gfdAnimation *pAnimation)
-INCLUDE_ASM(gfdAnimationNewJoint); // gfdAnimInterpolator *gfdAnimationNewJoint(_DWORD *)
-INCLUDE_ASM(gfdAnimInterpolatorRelease); // void gfdAnimInterpolatorRelease(gfdAnimInterpolator *pAnimInterp)
-INCLUDE_ASM(gfdAnimationCloneInterpolator); // gfdAnimInterpolator *gfdAnimationCloneInterpolator(gfdAnimInterpolator *)
-INCLUDE_ASM(gfdAnimInterpolatorDeactivateAnimation); // void gfdAnimInterpolatorDeactivateAnimation(gfdAnimInterpolator *pAnimInterp, unsigned int seqNo)
-INCLUDE_ASM(gfdAnimInterpolatorActivateAnimation); // void gfdAnimInterpolatorActivateAnimation(gfdAnimInterpolator *pAnimInterp, unsigned int seqNo, gfdAnimation *pAnimation, float frequency, unsigned int type, float weight, char loop)
-INCLUDE_ASM(gfdAnimationInterpolate); // __int64 gfdAnimationInterpolate(gfdAnimInterpolator *result, gfdAnimInterpolator *a2, gfdAnimInterpolator *a3, long double a4)
-INCLUDE_ASM(gfdAnimInterpolatorUpdate); // void gfdAnimInterpolatorUpdate(gfdAnimInterpolator *pAnimInterp, long double deltaTime, unsigned int updateTypes)
-INCLUDE_ASM(gfdAnimInterpolatorSetCurrentTime); // void gfdAnimInterpolatorSetCurrentTime(gfdAnimInterpolator *pAnimInterp, unsigned int seqNo, float time)
-INCLUDE_ASM(gfdAnimationGetSequenceTime); // float gfdAnimationGetSequenceTime(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdAnimInterpolatorSetFrequency); // void gfdAnimInterpolatorSetFrequency(gfdAnimInterpolator *pAnimInterp, unsigned int seqNo, float frequency)
-INCLUDE_ASM(gfdAnimInterpolatorSetSequenceWeight); // void gfdAnimInterpolatorSetSequenceWeight(gfdAnimInterpolator *pAnimInterp, unsigned int seqNo, float value)
-INCLUDE_ASM(gfdAnimInterpolatorGetSequenceWeight); // float gfdAnimInterpolatorGetSequenceWeight(gfdAnimInterpolator *pAnimInterp, unsigned int seqNo)
-INCLUDE_ASM(gfdAnimInterpolatorGetDuration); // float gfdAnimInterpolatorGetDuration(gfdAnimInterpolator *pAnimInterp, unsigned int seqNo)
-INCLUDE_ASM(gfdAnimInterpolatorResume); // void gfdAnimInterpolatorResume(gfdAnimInterpolator *pAnimInterp, unsigned int seqNo)
-INCLUDE_ASM(gfdAnimInterpolatorPause); // void gfdAnimInterpolatorPause(gfdAnimInterpolator *pAnimInterp, unsigned int seqNo)
+INCLUDE_ASM(gfdAnimationReleaseDelayed);
+INCLUDE_ASM(gfdAnimationRelease);
+INCLUDE_ASM(gfdAnimationReleaseDelayedAsync);
+INCLUDE_ASM(gfdAnimationDestroy);
+INCLUDE_ASM(gfdAnimationDeleteJoint);
+#ifdef NON_MATCHING
+// 2/4 words differ
+gfdAnimationJoint *gfdAnimationGetJoint(gfdAnimation *pAnimation, s32 index)
+{
+    return (gfdAnimationJoint *)pAnimation->joints + index;
+}
+#else
+INCLUDE_ASM(gfdAnimationGetJoint);
+#endif
+
+INCLUDE_ASM(gfdAnimationStreamRead);
+s64 gfdAnimationReadStream(gfdStream *a1)
+{
+    return gfdAnimationStreamRead(a1, 0);
+}
+
+INCLUDE_ASM(gfdAnimationStreamWrite);
+INCLUDE_ASM(gfdAnimationNewJoint);
+INCLUDE_ASM(gfdAnimInterpolatorRelease);
+INCLUDE_ASM(gfdAnimationCloneInterpolator);
+INCLUDE_ASM(gfdAnimInterpolatorDeactivateAnimation);
+INCLUDE_ASM(gfdAnimInterpolatorActivateAnimation);
+INCLUDE_ASM(gfdAnimationInterpolate);
+INCLUDE_ASM(gfdAnimInterpolatorUpdate);
+INCLUDE_ASM(gfdAnimInterpolatorSetCurrentTime);
+INCLUDE_ASM(gfdAnimationGetSequenceTime);
+#ifdef NON_MATCHING
+// 2/4 words differ
+void gfdAnimInterpolatorSetFrequency(gfdAnimInterpolator *pAnimInterp, u32 seqNo, f32 frequency)
+{
+    pAnimInterp->sequence[seqNo].frequency = frequency;
+}
+#else
+INCLUDE_ASM(gfdAnimInterpolatorSetFrequency);
+#endif
+
+void gfdAnimInterpolatorSetSequenceWeight(gfdAnimInterpolator *pAnimInterp, u32 seqNo, f32 value)
+{
+    pAnimInterp->sequence[seqNo].weight = value;
+}
+
+f32 gfdAnimInterpolatorGetSequenceWeight(gfdAnimInterpolator *pAnimInterp, u32 seqNo)
+{
+    return pAnimInterp->sequence[seqNo].weight;
+}
+
+f32 gfdAnimInterpolatorGetDuration(gfdAnimInterpolator *pAnimInterp, u32 seqNo)
+{
+    gfdAnimation *pAnimation = (gfdAnimation *)pAnimInterp->sequence[seqNo].pAnimation;
+
+    if (pAnimation) {
+        return pAnimation->duration;
+    }
+    return 0.0f;
+}
+
+void gfdAnimInterpolatorResume(gfdAnimInterpolator *pAnimInterp, u32 seqNo)
+{
+    pAnimInterp->sequence[seqNo].flags &= ~2u;
+}
+
+void gfdAnimInterpolatorPause(gfdAnimInterpolator *pAnimInterp, u32 seqNo)
+{
+    pAnimInterp->sequence[seqNo].flags |= 2u;
+}

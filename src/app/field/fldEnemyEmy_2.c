@@ -1,31 +1,74 @@
 #include "include_asm.h"
 #include "app/field/fldEnemyEmy_2.h"
+#include "app/field/enemy/fldEnemyBase.h"
+#include "app/field/fldUnit.h"
+#include "app/field/fldLocal_3.h"
+#include "app/field/fldEnemyEmy.h"
 
-INCLUDE_ASM(findTrans_1); // __int64 findTrans_1(fldEnemyTransUnit *)
-INCLUDE_ASM(fldEmyBaseExitCheck); // __int64 fldEmyBaseExitCheck(fldEnemyTransUnit *)
-INCLUDE_ASM(fldEmyAltExitCheck); // __int64 fldEmyAltExitCheck(fldEnemyTransUnit *)
-INCLUDE_ASM(apprTrans_1); // __int64 apprTrans_1(__int64 a1)
-INCLUDE_ASM(fldNoticeEntry); // __int64 fldNoticeEntry(__int64 a1)
-INCLUDE_ASM(fldNoticeExit); // __int64 fldNoticeExit(__int64 a1)
-INCLUDE_ASM(noticeEntry_1); // __int64 noticeEntry_1(fldEmyBaseNoticeOwner *)
-INCLUDE_ASM(fldEmyBaseClearHideFlagB); // __int64 fldEmyBaseClearHideFlagB(fldEmyBaseLayoutOwner *)
-INCLUDE_ASM(fldEnemyStateNoticeEnter); // __int64 fldEnemyStateNoticeEnter(fldEmyBaseOwner *)
-INCLUDE_ASM(fldEnemyUpdateSight); // __int64 fldEnemyUpdateSight(fldEnemyActor *, float)
-INCLUDE_ASM(fldEnemyEndSightSub); // __int64 fldEnemyEndSightSub(fldEnemyActor *)
-INCLUDE_ASM(fldEnemyStateCheckWaitTimerMid); // __int64 fldEnemyStateCheckWaitTimerMid(fldEnemyEncountUnit *)
-INCLUDE_ASM(fldEmyMiscStartChaseSearch); // __int64 fldEmyMiscStartChaseSearch(fldEmyMiscUnit *)
-INCLUDE_ASM(fldEnemyDirectRun); // __int64 fldEnemyDirectRun(fldEnemyTrackWork *, float)
-INCLUDE_ASM(fldApproachExit); // __int64 fldApproachExit(fldEmyBaseOwner *)
-INCLUDE_ASM(fldEnemyStateUpdateNoticeSearch); // __int64 fldEnemyStateUpdateNoticeSearch(fldEnemyEncountUnit *)
-INCLUDE_ASM(fldUnitInitState); // __int64 fldUnitInitState(fldEnemyEncountUnit *)
-INCLUDE_ASM(fldStubZero); // __int64 fldStubZero()
-INCLUDE_ASM(fldFlagResetPending); // __int64 fldFlagResetPending(fldFlagResetCtx *)
-INCLUDE_ASM(fldEnemyGetTransStateWait); // __int64 fldEnemyGetTransStateWait(fldEnemyTransUnit *)
-INCLUDE_ASM(fldEmyBaseApproachInitClear); // __int64 fldEmyBaseApproachInitClear(fldUnit_t *unit)
-INCLUDE_ASM(fldEnemyStateUpdateApproachPlayer); // __int64 fldEnemyStateUpdateApproachPlayer(fldEmyChaseUnit *, float)
-INCLUDE_ASM(fldLocalClearWaitFlag); // __int64 fldLocalClearWaitFlag(fldEmyBaseOwner *)
-INCLUDE_ASM(fldEnemyStateUpdateCheckPlayerSubject); // __int64 fldEnemyStateUpdateCheckPlayerSubject(fldEnemyEncountUnit *)
-INCLUDE_ASM(fldEnemyEncountInitMoveDirAlt); // __int64 fldEnemyEncountInitMoveDirAlt(fldEnemyActor *)
-INCLUDE_ASM(fldEnemyWanderRunAlt); // __int64 fldEnemyWanderRunAlt(fldEnemyMoveUnit *, float)
-INCLUDE_ASM(fldLocalReleaseIcn); // __int64 fldLocalReleaseIcn(fldEmyBaseOwner *)
-INCLUDE_ASM(fldEnemyStateUpdateAreaCheck); // __int64 fldEnemyStateUpdateAreaCheck(fldEnemyTransUnit *)
+INCLUDE_ASM(findTrans_1);
+INCLUDE_ASM(fldEmyBaseExitCheck);
+INCLUDE_ASM(fldEmyAltExitCheck);
+INCLUDE_ASM(apprTrans_1);
+#ifdef NON_MATCHING
+// 1/6 words differ
+s64 fldNoticeEntry(s64 a1)
+{
+    fldEmyBaseNtcEntry((fldEmyBaseInitUnit *)a1);
+    return 0;
+}
+
+#else
+INCLUDE_ASM(fldNoticeEntry);
+#endif
+
+#ifdef NON_MATCHING
+// 1/6 words differ
+s64 fldNoticeExit(s64 a1)
+{
+    fldEmyBaseNtcExit((fldEmyBaseUnit *)a1);
+    return 0;
+}
+
+#else
+INCLUDE_ASM(fldNoticeExit);
+#endif
+
+INCLUDE_ASM(noticeEntry_1);
+INCLUDE_ASM(fldEmyBaseClearHideFlagB);
+INCLUDE_ASM(fldEnemyStateNoticeEnter);
+INCLUDE_ASM(fldEnemyUpdateSight);
+INCLUDE_ASM(fldEnemyEndSightSub);
+INCLUDE_ASM(fldEnemyStateCheckWaitTimerMid);
+INCLUDE_ASM(fldEmyMiscStartChaseSearch);
+INCLUDE_ASM(fldEnemyDirectRun);
+INCLUDE_ASM(fldApproachExit);
+INCLUDE_ASM(fldEnemyStateUpdateNoticeSearch);
+INCLUDE_ASM(fldUnitInitState);
+INCLUDE_ASM(fldStubZero);
+INCLUDE_ASM(fldFlagResetPending);
+#ifdef NON_MATCHING
+// 10/19 words differ
+s64 fldEnemyGetTransStateWait(fldEnemyTransUnit *a0)
+{
+    fldEnemyTransWork *pTransWork = (fldEnemyTransWork *)a0->pTransWork;
+    s64 state;
+    if (!(fldUnitCheckWait((fldUnit_t *)a0) & 1) && !(fldLocalCheckAlertOver80((fldLocalMapArea *)pTransWork) & 1)) {
+        state = fldEnemyGetTransState(pTransWork, (fldEnemyUnit *)a0);
+    } else {
+        state = 19;
+    }
+    return state;
+}
+
+#else
+INCLUDE_ASM(fldEnemyGetTransStateWait);
+#endif
+
+INCLUDE_ASM(fldEmyBaseApproachInitClear);
+INCLUDE_ASM(fldEnemyStateUpdateApproachPlayer);
+INCLUDE_ASM(fldLocalClearWaitFlag);
+INCLUDE_ASM(fldEnemyStateUpdateCheckPlayerSubject);
+INCLUDE_ASM(fldEnemyEncountInitMoveDirAlt);
+INCLUDE_ASM(fldEnemyWanderRunAlt);
+INCLUDE_ASM(fldLocalReleaseIcn);
+INCLUDE_ASM(fldEnemyStateUpdateAreaCheck);

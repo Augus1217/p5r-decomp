@@ -1,33 +1,65 @@
 #include "include_asm.h"
 #include "app/camp/cmpUi.h"
 
-INCLUDE_ASM(cmpUiAnimGetPosX); // float cmpUiAnimGetPosX(cmpPanelSearchObjAnimEntry *)
-INCLUDE_ASM(cmpUiAnimGetPosY); // float cmpUiAnimGetPosY(cmpUiAnimObjectState *)
-INCLUDE_ASM(cmpUiAnimGetScaleX); // float cmpUiAnimGetScaleX(cmpFadeTimerState *)
-INCLUDE_ASM(cmpUiAnimGetScaleY); // float cmpUiAnimGetScaleY(cmpUiAnimObjectState *)
-INCLUDE_ASM(cmpUiAnimGetAngle); // float cmpUiAnimGetAngle(cmpPanelStampAnimState *)
-INCLUDE_ASM(cmpUiAnimGetAlpha); // float cmpUiAnimGetAlpha(cmpUiAnimObjectState *)
-INCLUDE_ASM(cmpUiAnimGetProgress); // float cmpUiAnimGetProgress(cmpUiAnimObjectState *)
-INCLUDE_ASM(cmpUiAnimGetLayoutIndex); // float cmpUiAnimGetLayoutIndex(cmpUiAnimObjectState *)
-INCLUDE_ASM(cmpListGroupCreate); // __int64 cmpListGroupCreate()
-INCLUDE_ASM(cmpUiAnimFree); // __int64 cmpUiAnimFree(cmpPanelSearchObjAnimHandle *)
-INCLUDE_ASM(cmpUiAnimFinish); // __int64 cmpUiAnimFinish(cmpPanelSearchObjAnimHandle *)
-INCLUDE_ASM(cmpFlagSet); // void cmpFlagSet(int *, int, char)
-INCLUDE_ASM(j_cmpUiAnimFinish); // __int64 j_cmpUiAnimFinish(__int64 a1)
-INCLUDE_ASM(cmpUiAnimSyncEndPos); // utlListNodeWork_s *cmpUiAnimSyncEndPos(cmpUiAnimObjectState *)
-INCLUDE_ASM(cmpUiAnimUpdate); // void cmpUiAnimUpdate(cmpUiAnimObjectState *, float)
-INCLUDE_ASM(cmpUiAnimIsIdle); // __int64 cmpUiAnimIsIdle(cmpPanelSearchObjAnimHandle *)
-INCLUDE_ASM(cmpUiAnimSetPos); // float cmpUiAnimSetPos(int, int, cmpUiAnimObjectState *, float, float, float, float, float, long double)
-INCLUDE_ASM(cmpUiAnimKeyFrameCreate); // __int64 *cmpUiAnimKeyFrameCreate(__int64, unsigned int, int, int, float, float)
-INCLUDE_ASM(cmpUiAnimSetScale); // void cmpUiAnimSetScale(int, int, cmpUiAnimObjectState *, float, float, float, float, float, float)
-INCLUDE_ASM(cmpUiAnimSetRot); // void cmpUiAnimSetRot(int, int, cmpPanelStampAnimState *, float, float, float, float)
-INCLUDE_ASM(cmpUiAnimSetBlendRate); // void cmpUiAnimSetBlendRate(int, int, cmpUiAnimObjectState *, float, float, float, float)
-INCLUDE_ASM(cmpUiAnimSetAlpha); // void cmpUiAnimSetAlpha(int, int, cmpUiAnimObjectState *, float, float, float, float)
-INCLUDE_ASM(cmpUiAnimSetOffset); // void cmpUiAnimSetOffset(int, int, cmpUiAnimObjectState *, float, float, float, float)
-INCLUDE_ASM(cmpUiAnimObjectSetMoverTime); // void cmpUiAnimObjectSetMoverTime(cmpUiAnimObjectState *, float)
-INCLUDE_ASM(cmpUiAnimArgSetMoverTime); // void cmpUiAnimArgSetMoverTime(cmpUiAnimObject *, float)
-INCLUDE_ASM(cmpUiAnimPanelSetMoverTime); // void cmpUiAnimPanelSetMoverTime(cmpUiAnimObjectState *, float)
-INCLUDE_ASM(cmpUiAnimStampSetMoverTime); // void cmpUiAnimStampSetMoverTime(cmpUiAnimObjectState *, float)
-INCLUDE_ASM(cmpUiAnimTextSetMoverTime); // void cmpUiAnimTextSetMoverTime(cmpUiAnimObjectState *, float)
-INCLUDE_ASM(cmpParticleParamLoad); // void cmpParticleParamLoad(cmpParticleParam *, __int64)
-INCLUDE_ASM(cmpParticleParamSetScrollDir); // __int64 cmpParticleParamSetScrollDir(cmpParticleParam *, __int16, __int16, __int16)
+f32 cmpUiAnimGetPosX(cmpPanelSearchObjAnimEntry *a0)
+{
+    return a0->progress;
+}
+
+f32 cmpUiAnimGetPosY(cmpUiAnimObjectState *a0)
+{
+    return a0->posY;
+}
+
+f32 cmpUiAnimGetScaleX(cmpFadeTimerState *a0)
+{
+    return a0->timer;
+}
+
+f32 cmpUiAnimGetScaleY(cmpUiAnimObjectState *a0)
+{
+    return a0->scaleY;
+}
+
+f32 cmpUiAnimGetAngle(cmpPanelStampAnimState *a0)
+{
+    return a0->animTime;
+}
+
+f32 cmpUiAnimGetAlpha(cmpUiAnimObjectState *a0)
+{
+    return a0->keyValueX;
+}
+
+f32 cmpUiAnimGetProgress(cmpUiAnimObjectState *a0)
+{
+    return a0->keyValueY;
+}
+
+f32 cmpUiAnimGetLayoutIndex(cmpUiAnimObjectState *a0)
+{
+    return a0->keyValueZ;
+}
+
+INCLUDE_ASM(cmpListGroupCreate);
+INCLUDE_ASM(cmpUiAnimFree);
+INCLUDE_ASM(cmpUiAnimFinish);
+INCLUDE_ASM(cmpFlagSet);
+INCLUDE_ASM(j_cmpUiAnimFinish);
+INCLUDE_ASM(cmpUiAnimSyncEndPos);
+INCLUDE_ASM(cmpUiAnimUpdate);
+INCLUDE_ASM(cmpUiAnimIsIdle);
+INCLUDE_ASM(cmpUiAnimSetPos);
+INCLUDE_ASM(cmpUiAnimKeyFrameCreate);
+INCLUDE_ASM(cmpUiAnimSetScale);
+INCLUDE_ASM(cmpUiAnimSetRot);
+INCLUDE_ASM(cmpUiAnimSetBlendRate);
+INCLUDE_ASM(cmpUiAnimSetAlpha);
+INCLUDE_ASM(cmpUiAnimSetOffset);
+INCLUDE_ASM(cmpUiAnimObjectSetMoverTime);
+INCLUDE_ASM(cmpUiAnimArgSetMoverTime);
+INCLUDE_ASM(cmpUiAnimPanelSetMoverTime);
+INCLUDE_ASM(cmpUiAnimStampSetMoverTime);
+INCLUDE_ASM(cmpUiAnimTextSetMoverTime);
+INCLUDE_ASM(cmpParticleParamLoad);
+INCLUDE_ASM(cmpParticleParamSetScrollDir);

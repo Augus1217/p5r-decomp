@@ -2,20 +2,21 @@
 #include "app/device/nx/savedata/appSaveCmmCommonTableSub.h"
 #include "app/data/datGlobal.h"
 
-INCLUDE_ASM(_ZN24appSaveCmmCommonTableSub9SetBufferEPvm); // __int64 appSaveCmmCommonTableSub::SetBuffer(appSaveCmmCommonTableSub *this, __int64, unsigned __int64)
-INCLUDE_ASM(_ZN24appSaveCmmCommonTableSub7GetSizeEv); // unsigned __int64 appSaveCmmCommonTableSub::GetSize(appSaveCmmCommonTableSub *this)
+INCLUDE_ASM(_ZN24appSaveCmmCommonTableSub9SetBufferEPvm);
+INCLUDE_ASM(_ZN24appSaveCmmCommonTableSub7GetSizeEv);
+
 bool appSaveCmmCommonTableSub::Store()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    u32 *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         s32 id = m_Id;
         if (id != 0)
         {
-            s64 end = datGlobalCmmCommonStore(47, id, (void *)buf);
-            if (end != 0)
+            u8 *end = datGlobalCmmCommonStore(47, id, buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= GetSize())
+                if ((u64)(end - (u8 *)buf) <= GetSize())
                 {
                     return true;
                 }
@@ -24,18 +25,19 @@ bool appSaveCmmCommonTableSub::Store()
     }
     return false;
 }
+
 bool appSaveCmmCommonTableSub::Load()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    u32 *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         s32 id = m_Id;
         if (id != 0)
         {
-            s64 end = datGlobalCmmCommonLoad(47, id, (void *)buf);
-            if (end != 0)
+            u8 *end = datGlobalCmmCommonLoad(47, id, buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= GetSize())
+                if ((u64)(end - (u8 *)buf) <= GetSize())
                 {
                     return true;
                 }
@@ -44,26 +46,24 @@ bool appSaveCmmCommonTableSub::Load()
     }
     return false;
 }
+
 #ifdef NON_MATCHING
-// 10/15 words differ
-s64 appSaveCmmCommonTableSub::SwapEndian()
+// 6/15 words differ
+bool appSaveCmmCommonTableSub::SwapEndian()
 {
-    s64 buf = m_pBuffer;
-    if (buf == 0)
+    u32 *buf = m_pBuffer;
+    if (buf == nullptr)
     {
-        return 0;
+        return false;
     }
-    u32 offset = 0;
-    do
+    for (u32 i = 0; i < 128; i += 2)
     {
-        u32 *pair = (u32 *)(buf + offset);
-        offset += 8;
-        u32 second = pair[1];
-        pair[0] = __builtin_bswap32(pair[0]);
-        pair[1] = __builtin_bswap32(second);
-    } while (offset != 512);
-    return 1;
+        buf[i] = __builtin_bswap32(buf[i]);
+        buf[i + 1] = __builtin_bswap32(buf[i + 1]);
+    }
+    return true;
 }
+
 #else
-INCLUDE_ASM(_ZN24appSaveCmmCommonTableSub10SwapEndianEv); // __int64 appSaveCmmCommonTableSub::SwapEndian(appSaveCmmCommonTableSub *this)
+INCLUDE_ASM(_ZN24appSaveCmmCommonTableSub10SwapEndianEv);
 #endif

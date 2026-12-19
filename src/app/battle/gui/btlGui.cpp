@@ -1,113 +1,152 @@
 #include "include_asm.h"
 #include "app/battle/gui/btlGui.h"
+#include "app/utility/utlList.h"
+#include "app/battle/gui/btlGuiSystem.h"
+#include "app/battle/gui/btlGuiTalk.h"
 
-INCLUDE_ASM(_ZN3btl3GuiC1EPNS_7PackageE); // __int64 btl::Gui::Gui(btl::Gui *a1, btl::Package *a2)
-INCLUDE_ASM(_ZN3btl3GuiD1Ev); // void btl::Gui::~Gui(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui18DeleteCommandPanelEv); // void btl::Gui::DeleteCommandPanel(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3GuiD0Ev); // __int64 btl::Gui::~Gui(__int64 a1)
-INCLUDE_ASM(_ZN3btl3Gui10CreateAmmoEv); // char btl::Gui::CreateAmmo(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui6UpdateEPNS_7PackageEf); // void btl::Gui::Update(btl::Gui *this, btl::Package *pkg, float deltaTime)
-INCLUDE_ASM(_ZNK3btl12ResidentData7IsReadyEv); // char btl::ResidentData::IsReady(btl::ResidentData *this)
-INCLUDE_ASM(_ZN3btl3Gui13LoadResourcesEv); // __int64 btl::Gui::LoadResources(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui18FreePanelTopMeshesEv); // __int64 btl::Gui::FreePanelTopMeshes(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui17CreateDamagePanelEPK20datSkillEfficacy_tagN3gfw12SmartPointerINS_4UnitEEEt); // __int64 btl::Gui::CreateDamagePanel(btl::Gui *a1, btlGuiRushOwner *, btlGuiCharaOrderList *, unsigned __int16 a4, unsigned int a5, btlGuiUnitHandle *)
-INCLUDE_ASM(_ZN3btl3Gui18CreateDamageMergedEllllP20btlGuiUnitHandle_tagS2_l); // __int64 btl::Gui::CreateDamageMerged(btl::Gui *, _QWORD, _QWORD, _QWORD, _QWORD, btlGuiUnitHandle *, btlGuiUnitHandle *, _QWORD)
-INCLUDE_ASM(_ZN3btl3Gui12CreateDamageEllllP20btlGuiUnitHandle_tagS2_l); // __int64 btl::Gui::CreateDamage(btl::Gui *, _QWORD, _QWORD, _QWORD, _QWORD, btlGuiUnitHandle *, btlGuiUnitHandle *, _QWORD)
-INCLUDE_ASM(_ZN3btl3Gui12RequestDodgeEtN3gfw12SmartPointerINS_4UnitEEE); // __int64 btl::Gui::RequestDodge(btl::Gui *, _QWORD, btlGuiUnitPtr *, _QWORD)
-INCLUDE_ASM(_ZN3btl3Gui15RequestCriticalEtN3gfw12SmartPointerINS_4UnitEEE); // __int64 btl::Gui::RequestCritical(btl::Gui *, _QWORD, btlGuiUnitPtr *, _QWORD, float)
-INCLUDE_ASM(_ZN3btl3Gui12RequestBlockEtN3gfw12SmartPointerINS_4UnitEEE); // __int64 btl::Gui::RequestBlock(btl::Gui *, _QWORD, btlGuiUnitPtr *, _QWORD)
-INCLUDE_ASM(_ZN3btl3Gui17CreateDamageRepelElP22btlGuiUnitPtrRepel_tagl); // __int64 btl::Gui::CreateDamageRepel(btl::Gui *, _QWORD, btlGuiUnitPtrRepel *, _QWORD)
-INCLUDE_ASM(_ZN3btl3Gui18CreateDamageAbsorbElP23btlGuiUnitPtrAbsorb_tagl); // __int64 btl::Gui::CreateDamageAbsorb(btl::Gui *, _QWORD, btlGuiUnitPtrAbsorb *, _QWORD)
-INCLUDE_ASM(_ZN3btl3Gui16CreateDamageMissEllP21btlGuiUnitPtrMiss_tagl); // __int64 btl::Gui::CreateDamageMiss(btl::Gui *, _QWORD, _QWORD, btlGuiUnitPtrMiss *, _QWORD)
-INCLUDE_ASM(_ZN3btl3Gui19RequestAttackResultEP22btlGuiAttackResult_tagP20btlGuiUnitHandle_tagllS4_); // __int64 btl::Gui::RequestAttackResult(btl::Gui *, btlGuiAttackResult *, btlGuiUnitHandle *, __int64, __int64, btlGuiUnitHandle *)
-INCLUDE_ASM(_ZN3btl3Gui19CreateDamageStackedEl); // __int64 btl::Gui::CreateDamageStacked(btl::Gui *, _QWORD)
-INCLUDE_ASM(_ZN3btl3Gui24RequestAttackResultEntryEP22btlGuiAttackResult_tagP20btlGuiUnitHandle_tagtS4_); // __int64 btl::Gui::RequestAttackResultEntry(btl::Gui *, btlGuiAttackResult *, btlGuiUnitHandle *, unsigned __int16, btlGuiUnitHandle *)
-INCLUDE_ASM(_ZN3btl3Gui19CreateDamageSpecialElllP20btlGuiUnitHandle_tagS2_); // __int64 btl::Gui::CreateDamageSpecial(btl::Gui *, _QWORD, _QWORD, _QWORD, btlGuiUnitHandle *, btlGuiUnitHandle *)
-INCLUDE_ASM(_ZN3btl3Gui26CreateBadStatusDamagePanelEPK20datSkillEfficacy_tagN3gfw12SmartPointerINS_4UnitEEEt); // __int64 btl::Gui::CreateBadStatusDamagePanel(btl::Gui *a1, btlGuiRushOwner *, btlGuiCharaOrderList *, unsigned __int16 a4, btlGuiUnitHandle *)
-INCLUDE_ASM(_ZN3btl3Gui22RequestBadStatusDamageEttiN3gfw12SmartPointerINS_4UnitEEE); // __int64 btl::Gui::RequestBadStatusDamage(btl::Gui *, _QWORD, _QWORD, _QWORD, btlGuiCharaOrderList *, btlGuiUnitHandle *, _QWORD)
-INCLUDE_ASM(_ZN3btl3Gui18CreateCommandPanelEN3gfw12SmartPointerINS_6ActionEEENS_5Order4TurnE); // __int64 btl::Gui::CreateCommandPanel(btl::Gui *a1, btlGuiCharaOrderList *, unsigned int a3)
-INCLUDE_ASM(_ZN3btl3Gui19IsCommandPanelReadyEv); // bool btl::Gui::IsCommandPanelReady(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui20CreateSkillNamePanelENS_2AI7CommandEjjf); // bool btl::Gui::CreateSkillNamePanel(btl::Gui *, int, int, int, int, float)
-INCLUDE_ASM(_ZN3btl3Gui15SetSpriteEnableEib); // __int64 btl::Gui::SetSpriteEnable(btl::Gui *a1, int a2, char a3)
-INCLUDE_ASM(_ZN3btl3Gui21CreateCharaGaugePanelEv); // char btl::Gui::CreateCharaGaugePanel(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui23AddCharaGaugePanelCharaEN3gfw12SmartPointerINS_6ActionEEE); // char btl::Gui::AddCharaGaugePanelChara(btl::Gui *this, btlGuiUnitPtr *)
-INCLUDE_ASM(_ZN3btl3Gui26RemoveCharaGaugePanelCharaEN3gfw12SmartPointerINS_6ActionEEE); // void btl::Gui::RemoveCharaGaugePanelChara(btl::Gui *this, btlGuiUnitPtr *)
-INCLUDE_ASM(_ZN3btl3Gui26ChangeCharaGaugePanelCharaEN3gfw12SmartPointerINS_6ActionEEES4_); // void btl::Gui::ChangeCharaGaugePanelChara(btl::Gui *this, btlGuiUnitPtr *, btlGuiUnitPtr *)
-INCLUDE_ASM(_ZN3btl3Gui21DeleteCharaGaugePanelEv); // void btl::Gui::DeleteCharaGaugePanel(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui18CreateMessagePanelEPKcf); // char btl::Gui::CreateMessagePanel(btl::Gui *this, char *pMess, float time)
-INCLUDE_ASM(_ZN3btl3Gui16SetGuiDrawEnableEjc); // void btl::Gui::SetGuiDrawEnable(btl::Gui *this, unsigned int guidraw, char enable)
-INCLUDE_ASM(_ZN3btl3Gui9IsGuiDrawEj); // char btl::Gui::IsGuiDraw(btl::Gui *this, unsigned int guidraw)
-INCLUDE_ASM(_ZN3btl3Gui20GetCommandPanelLayerEv); // unsigned int btl::Gui::GetCommandPanelLayer(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui12GetGuiSystemEi); // btl::guiSystem *btl::Gui::GetGuiSystem(btl::Gui *this, int type)
-INCLUDE_ASM(_ZN3btl3Gui23IsCommandPanelLoadStateEv); // char btl::Gui::IsCommandPanelLoadState(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui19CreateHoldUpCommandEv); // char btl::Gui::CreateHoldUpCommand(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui19DeleteHoldUpCommandEv); // void btl::Gui::DeleteHoldUpCommand(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui15GetHoldUpResultEv); // unsigned int btl::Gui::GetHoldUpResult(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui21ResetHoldUpKillButtonEv); // void btl::Gui::ResetHoldUpKillButton(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui13AddHoldUpItemEj); // void btl::Gui::AddHoldUpItem(btl::Gui *this, unsigned int category)
-INCLUDE_ASM(_ZN3btl3Gui19SetHoldUpSelectMaskEj); // void btl::Gui::SetHoldUpSelectMask(btl::Gui *this, unsigned int mask)
-INCLUDE_ASM(_ZN3btl3Gui13SetAmmoActionEN3gfw12SmartPointerINS_6ActionEEE); // void btl::Gui::SetAmmoAction(btl::Gui *this, btlGuiCharaOrderList *)
-INCLUDE_ASM(_ZN3btl3Gui11RequestTalkEP20btlGuiUnitHandle_tag); // __int64 btl::Gui::RequestTalk(btl::Gui *a1, btlGuiUnitHandle *)
-INCLUDE_ASM(_ZN3btl3Gui12SetAmmoCountEj); // __int64 btl::Gui::SetAmmoCount(btl::Gui *a1, unsigned int a2)
-INCLUDE_ASM(_ZN3btl3Gui13SetAmmoTargetEP20btlGuiUnitHandle_tag); // __int64 btl::Gui::SetAmmoTarget(btl::Gui *a1, btlGuiUnitHandle *)
-INCLUDE_ASM(_ZN3btl3Gui10UpdateAmmoEv); // __int64 btl::Gui::UpdateAmmo(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui11SetAmmoRateEf); // __int64 btl::Gui::SetAmmoRate(btl::Gui *a1, float a2)
-INCLUDE_ASM(_ZN3btl3Gui16CreateCharaOrderEN3gfw12SmartPointerINS_6ActionEEEPKNS1_11PointerListIS4_EE); // char btl::Gui::CreateCharaOrder(btl::Gui *this, btlGuiCharaOrderList *, gfw::PointerList *list)
-INCLUDE_ASM(_ZN3btl3Gui16DeleteCharaOrderEv); // void btl::Gui::DeleteCharaOrder(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui20CheckCharaOrderIsEndEv); // char btl::Gui::CheckCharaOrderIsEnd(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui19GetCharaOrderActionEv); // void btl::Gui::GetCharaOrderAction(btlGuiCharaOrderAction *, btl::Gui *a2)
-INCLUDE_ASM(_ZN3btl3Gui23IsCharaOrderRightChoiceEv); // char btl::Gui::IsCharaOrderRightChoice(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui31CheckCharaOrderIsCreateBankBossEv); // char btl::Gui::CheckCharaOrderIsCreateBankBoss(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui10CreateRushEv); // char btl::Gui::CreateRush(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui10DeleteRushEv); // void btl::Gui::DeleteRush(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui6IsRushEv); // char btl::Gui::IsRush(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui15CreateCooperateEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::Gui::CreateCooperate(btl::Gui *this, btlGuiCharaOrderList *, unsigned int type)
-INCLUDE_ASM(_ZN3btl3Gui13RenderPursuitEv); // __int64 btl::Gui::RenderPursuit(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui16IsPursuitDecidedEv); // __int64 btl::Gui::IsPursuitDecided(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui16GetPursuitResultEv); // __int64 btl::Gui::GetPursuitResult(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui17CreateRouletteBetEN3gfw12SmartPointerINS_6ActionEEE); // char btl::Gui::CreateRouletteBet(btl::Gui *this, btlGuiCharaOrderList *)
-INCLUDE_ASM(_ZN3btl3Gui16StartRouletteBetEv); // __int64 btl::Gui::StartRouletteBet(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui17DeleteRouletteBetEv); // void btl::Gui::DeleteRouletteBet(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui21CheckRouletteBetIsEndEv); // bool btl::Gui::CheckRouletteBetIsEnd(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui17GetRouletteBetNumEv); // __int64 btl::Gui::GetRouletteBetNum(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui15CreateGunSelectEN3gfw12SmartPointerINS_6ActionEEE); // char btl::Gui::CreateGunSelect(btl::Gui *this, btlGuiCharaOrderList *)
-INCLUDE_ASM(_ZN3btl3Gui18GetGunSelectTargetEv); // gfw::PointerList *btl::Gui::GetGunSelectTarget(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui19CloseOrRenderResultEb); // __int64 btl::Gui::CloseOrRenderResult(btl::Gui *a1, char a2)
-INCLUDE_ASM(_ZN3btl3Gui12HasGuiSystemEv); // __int64 btl::Gui::HasGuiSystem(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui15HasActiveSpriteEv); // __int64 btl::Gui::HasActiveSprite(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui12AddGuiSystemEv); // bool btl::Gui::AddGuiSystem(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui15RenderGuiSystemEv); // __int64 btl::Gui::RenderGuiSystem(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui15AddEnemyTalkGuiEj); // bool btl::Gui::AddEnemyTalkGui(btl::Gui *a1, unsigned int a2)
-INCLUDE_ASM(_ZN3btl3Gui18SetHoldUpDrawStateEj); // void btl::Gui::SetHoldUpDrawState(btl::Gui *this, unsigned int state)
-INCLUDE_ASM(_ZN3btl3Gui15DeleteGunSelectEv); // void btl::Gui::DeleteGunSelect(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui13GetSelectedNoEv); // __int64 btl::Gui::GetSelectedNo(btl::Gui *)
-INCLUDE_ASM(btlGuiGetNoisyNameMask); // unsigned int btlGuiGetNoisyNameMask(datUnit *pUnit, int bIsPersona)
-INCLUDE_ASM(_ZN3btl3Gui24LoadGeneralAttackTextureEPKN3gfw11PointerListINS1_12SmartPointerINS_6ActionEEEEE); // void btl::Gui::LoadGeneralAttackTexture(btl::Gui *this, gfw::PointerList *pPlayerlist)
-INCLUDE_ASM(_ZN3btl3Gui38CheckGeneralAttackTextureLoadCompletedEv); // char btl::Gui::CheckGeneralAttackTextureLoadCompleted(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui24FreeGeneralAttackTextureEv); // void btl::Gui::FreeGeneralAttackTexture(btl::Gui *this)
-INCLUDE_ASM(_ZN3btl3Gui13CreateHPGaugeEP11datUnit_tag); // btl::guiHPGauge *btl::Gui::CreateHPGauge(btl::Gui *, datUnit *)
-INCLUDE_ASM(_ZN3btl3Gui13DeleteHPGaugeEPv); // void btl::Gui::DeleteHPGauge(btl::Gui *this, btlGuiHpGaugeEntry *)
-INCLUDE_ASM(_ZN3btl3Gui13IsHPGaugePlayEPv); // char btl::Gui::IsHPGaugePlay(btl::Gui *this, btlGuiHpGaugeArg *)
-INCLUDE_ASM(_ZN3btl3Gui21SetDamagePanelVisibleEc); // void btl::Gui::SetDamagePanelVisible(btl::Gui *this, char b)
-INCLUDE_ASM(_ZN3btl3Gui18SetSaveSkillCursorEi); // __int64 btl::Gui::SetSaveSkillCursor(btl::Gui *result, int a2)
-INCLUDE_ASM(_ZN3btl3Gui18GetSaveSkillCursorEv); // __int64 btl::Gui::GetSaveSkillCursor(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui12IsCutInReadyEv); // __int64 btl::Gui::IsCutInReady(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui6UpdateEPNS_7PackageElf); // __int64 btl::Gui::Update(btl::Gui *, btl::Package *, _QWORD, long double)
-INCLUDE_ASM(btlPackageSyncRenderCamera); // void btlPackageSyncRenderCamera(__int64, btl::Package *)
-INCLUDE_ASM(_ZN3btl3Gui6RenderEPNS_7PackageE); // __int64 btl::Gui::Render(btl::Gui *result, btl::Package *a2)
-INCLUDE_ASM(_ZN3btl3Gui13InitGunSelectEv); // __int64 btl::Gui::InitGunSelect(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui13CallGunSelectEPNS_7PackageEjl); // __int64 btl::Gui::CallGunSelect(btl::Gui *a1, btl::Package *a2, unsigned int a3, __int64 a4, long double a5)
-INCLUDE_ASM(_ZN3btl3Gui8CallAmmoEPNS_7PackageEjl); // __int64 btl::Gui::CallAmmo(btl::Gui *a1, btl::Package *a2, unsigned int a3, __int64 a4, long double a5)
-INCLUDE_ASM(_ZN3btl3Gui16SetGunSelectTimeEf); // __int64 btl::Gui::SetGunSelectTime(btl::Gui *a1, float a2)
-INCLUDE_ASM(_ZN3btl3Gui21CreateChallengeResultEv); // bool btl::Gui::CreateChallengeResult(btl::Gui *a1)
-INCLUDE_ASM(btlSoundPlayerSetBgmAsync); // utlListNodeWork_s *btlSoundPlayerSetBgmAsync(btlSoundPlayer *, int, int, long double)
-INCLUDE_ASM(btlGuiFreeMatching); // utlListNodeWork_s *btlGuiFreeMatching(btlGuiListOwner *)
-INCLUDE_ASM(btlGuiSystemCallType11); // void btlGuiSystemCallType11(btlGuiApplyOwner *, __int64)
-INCLUDE_ASM(btlGuiSystemEnableType11); // __int64 btlGuiSystemEnableType11(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui22SetChallengeResultFlagEb); // __int64 btl::Gui::SetChallengeResultFlag(btl::Gui *a1, char a2)
-INCLUDE_ASM(btlGuiIsIdle); // bool btlGuiIsIdle(btlGuiIdleOwner *)
-INCLUDE_ASM(_ZN3btl3Gui19InitChallengeResultEv); // __int64 btl::Gui::InitChallengeResult(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui25IsChallengeResultFinishedEv); // bool btl::Gui::IsChallengeResultFinished(btl::Gui *a1)
-INCLUDE_ASM(_ZN3btl3Gui21UpdateChallengeResultEv); // __int64 btl::Gui::UpdateChallengeResult(btl::Gui *a1)
-INCLUDE_ASM(btlGetCommandPanelColor); // unsigned int btlGetCommandPanelColor(int index)
-INCLUDE_ASM(_ZN3btl3Gui15GetCommandPanelEv); // btl::CommandPanel *btl::Gui::GetCommandPanel(btl::Gui *a1)
+INCLUDE_ASM(_ZN3btl3GuiC1EPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl3GuiD1Ev);
+INCLUDE_ASM(_ZN3btl3Gui18DeleteCommandPanelEv);
+INCLUDE_ASM(_ZN3btl3GuiD0Ev);
+INCLUDE_ASM(_ZN3btl3Gui10CreateAmmoEv);
+INCLUDE_ASM(_ZN3btl3Gui6UpdateEPNS_7PackageEf);
+INCLUDE_ASM(_ZNK3btl12ResidentData7IsReadyEv);
+INCLUDE_ASM(_ZN3btl3Gui13LoadResourcesEv);
+INCLUDE_ASM(_ZN3btl3Gui18FreePanelTopMeshesEv);
+INCLUDE_ASM(_ZN3btl3Gui17CreateDamagePanelEPK20datSkillEfficacy_tagN3gfw12SmartPointerINS_4UnitEEEt);
+INCLUDE_ASM(_ZN3btl3Gui18CreateDamageMergedEllllP20btlGuiUnitHandle_tagS2_l);
+INCLUDE_ASM(_ZN3btl3Gui12CreateDamageEllllP20btlGuiUnitHandle_tagS2_l);
+INCLUDE_ASM(_ZN3btl3Gui12RequestDodgeEtN3gfw12SmartPointerINS_4UnitEEE);
+INCLUDE_ASM(_ZN3btl3Gui15RequestCriticalEtN3gfw12SmartPointerINS_4UnitEEE);
+INCLUDE_ASM(_ZN3btl3Gui12RequestBlockEtN3gfw12SmartPointerINS_4UnitEEE);
+INCLUDE_ASM(_ZN3btl3Gui17CreateDamageRepelElP22btlGuiUnitPtrRepel_tagl);
+INCLUDE_ASM(_ZN3btl3Gui18CreateDamageAbsorbElP23btlGuiUnitPtrAbsorb_tagl);
+INCLUDE_ASM(_ZN3btl3Gui16CreateDamageMissEllP21btlGuiUnitPtrMiss_tagl);
+INCLUDE_ASM(_ZN3btl3Gui19RequestAttackResultEP22btlGuiAttackResult_tagP20btlGuiUnitHandle_tagllS4_);
+INCLUDE_ASM(_ZN3btl3Gui19CreateDamageStackedEl);
+INCLUDE_ASM(_ZN3btl3Gui24RequestAttackResultEntryEP22btlGuiAttackResult_tagP20btlGuiUnitHandle_tagtS4_);
+INCLUDE_ASM(_ZN3btl3Gui19CreateDamageSpecialElllP20btlGuiUnitHandle_tagS2_);
+INCLUDE_ASM(_ZN3btl3Gui26CreateBadStatusDamagePanelEPK20datSkillEfficacy_tagN3gfw12SmartPointerINS_4UnitEEEt);
+INCLUDE_ASM(_ZN3btl3Gui22RequestBadStatusDamageEttiN3gfw12SmartPointerINS_4UnitEEE);
+INCLUDE_ASM(_ZN3btl3Gui18CreateCommandPanelEN3gfw12SmartPointerINS_6ActionEEENS_5Order4TurnE);
+INCLUDE_ASM(_ZN3btl3Gui19IsCommandPanelReadyEv);
+INCLUDE_ASM(_ZN3btl3Gui20CreateSkillNamePanelENS_2AI7CommandEjjf);
+INCLUDE_ASM(_ZN3btl3Gui15SetSpriteEnableEib);
+INCLUDE_ASM(_ZN3btl3Gui21CreateCharaGaugePanelEv);
+INCLUDE_ASM(_ZN3btl3Gui23AddCharaGaugePanelCharaEN3gfw12SmartPointerINS_6ActionEEE);
+INCLUDE_ASM(_ZN3btl3Gui26RemoveCharaGaugePanelCharaEN3gfw12SmartPointerINS_6ActionEEE);
+INCLUDE_ASM(_ZN3btl3Gui26ChangeCharaGaugePanelCharaEN3gfw12SmartPointerINS_6ActionEEES4_);
+INCLUDE_ASM(_ZN3btl3Gui21DeleteCharaGaugePanelEv);
+INCLUDE_ASM(_ZN3btl3Gui18CreateMessagePanelEPKcf);
+INCLUDE_ASM(_ZN3btl3Gui16SetGuiDrawEnableEjc);
+char btl::Gui::IsGuiDraw(u32 guidraw)
+{
+    return (m_GuiDraw & guidraw) != 0;
+}
+
+INCLUDE_ASM(_ZN3btl3Gui20GetCommandPanelLayerEv);
+INCLUDE_ASM(_ZN3btl3Gui12GetGuiSystemEi);
+INCLUDE_ASM(_ZN3btl3Gui23IsCommandPanelLoadStateEv);
+INCLUDE_ASM(_ZN3btl3Gui19CreateHoldUpCommandEv);
+INCLUDE_ASM(_ZN3btl3Gui19DeleteHoldUpCommandEv);
+INCLUDE_ASM(_ZN3btl3Gui15GetHoldUpResultEv);
+#ifdef NON_MATCHING
+// 16/27 words differ
+void btl::Gui::ResetHoldUpKillButton()
+{
+    utlListNodeWork_s *pNode;
+    btl::guiSystem *pSystem;
+
+    pNode = utlListGetNodeHead((utlListWork_s *)m_GuiSystemList);
+    if (pNode) {
+        while (1) {
+            pSystem = (btl::guiSystem *)utlListNodeGetData(pNode);
+            if (pSystem->IsEqual(1)) {
+                break;
+            }
+            pNode = utlListNodeGetNext(pNode);
+            if (!pNode) {
+                return;
+            }
+        }
+        if (pSystem) {
+            ((btl::guiTalk *)pSystem)->Reset();
+        }
+    }
+}
+#else
+INCLUDE_ASM(_ZN3btl3Gui21ResetHoldUpKillButtonEv);
+#endif
+
+INCLUDE_ASM(_ZN3btl3Gui13AddHoldUpItemEj);
+INCLUDE_ASM(_ZN3btl3Gui19SetHoldUpSelectMaskEj);
+INCLUDE_ASM(_ZN3btl3Gui13SetAmmoActionEN3gfw12SmartPointerINS_6ActionEEE);
+INCLUDE_ASM(_ZN3btl3Gui11RequestTalkEP20btlGuiUnitHandle_tag);
+INCLUDE_ASM(_ZN3btl3Gui12SetAmmoCountEj);
+INCLUDE_ASM(_ZN3btl3Gui13SetAmmoTargetEP20btlGuiUnitHandle_tag);
+INCLUDE_ASM(_ZN3btl3Gui10UpdateAmmoEv);
+INCLUDE_ASM(_ZN3btl3Gui11SetAmmoRateEf);
+INCLUDE_ASM(_ZN3btl3Gui16CreateCharaOrderEN3gfw12SmartPointerINS_6ActionEEEPKNS1_11PointerListIS4_EE);
+INCLUDE_ASM(_ZN3btl3Gui16DeleteCharaOrderEv);
+INCLUDE_ASM(_ZN3btl3Gui20CheckCharaOrderIsEndEv);
+INCLUDE_ASM(_ZN3btl3Gui19GetCharaOrderActionEv);
+INCLUDE_ASM(_ZN3btl3Gui23IsCharaOrderRightChoiceEv);
+INCLUDE_ASM(_ZN3btl3Gui31CheckCharaOrderIsCreateBankBossEv);
+INCLUDE_ASM(_ZN3btl3Gui10CreateRushEv);
+INCLUDE_ASM(_ZN3btl3Gui10DeleteRushEv);
+INCLUDE_ASM(_ZN3btl3Gui6IsRushEv);
+INCLUDE_ASM(_ZN3btl3Gui15CreateCooperateEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl3Gui13RenderPursuitEv);
+INCLUDE_ASM(_ZN3btl3Gui16IsPursuitDecidedEv);
+INCLUDE_ASM(_ZN3btl3Gui16GetPursuitResultEv);
+INCLUDE_ASM(_ZN3btl3Gui17CreateRouletteBetEN3gfw12SmartPointerINS_6ActionEEE);
+INCLUDE_ASM(_ZN3btl3Gui16StartRouletteBetEv);
+INCLUDE_ASM(_ZN3btl3Gui17DeleteRouletteBetEv);
+INCLUDE_ASM(_ZN3btl3Gui21CheckRouletteBetIsEndEv);
+INCLUDE_ASM(_ZN3btl3Gui17GetRouletteBetNumEv);
+INCLUDE_ASM(_ZN3btl3Gui15CreateGunSelectEN3gfw12SmartPointerINS_6ActionEEE);
+INCLUDE_ASM(_ZN3btl3Gui18GetGunSelectTargetEv);
+INCLUDE_ASM(_ZN3btl3Gui19CloseOrRenderResultEb);
+INCLUDE_ASM(_ZN3btl3Gui12HasGuiSystemEv);
+INCLUDE_ASM(_ZN3btl3Gui15HasActiveSpriteEv);
+INCLUDE_ASM(_ZN3btl3Gui12AddGuiSystemEv);
+INCLUDE_ASM(_ZN3btl3Gui15RenderGuiSystemEv);
+INCLUDE_ASM(_ZN3btl3Gui15AddEnemyTalkGuiEj);
+INCLUDE_ASM(_ZN3btl3Gui18SetHoldUpDrawStateEj);
+INCLUDE_ASM(_ZN3btl3Gui15DeleteGunSelectEv);
+INCLUDE_ASM(_ZN3btl3Gui13GetSelectedNoEv);
+INCLUDE_ASM(btlGuiGetNoisyNameMask);
+INCLUDE_ASM(_ZN3btl3Gui24LoadGeneralAttackTextureEPKN3gfw11PointerListINS1_12SmartPointerINS_6ActionEEEEE);
+INCLUDE_ASM(_ZN3btl3Gui38CheckGeneralAttackTextureLoadCompletedEv);
+INCLUDE_ASM(_ZN3btl3Gui24FreeGeneralAttackTextureEv);
+INCLUDE_ASM(_ZN3btl3Gui13CreateHPGaugeEP11datUnit_tag);
+INCLUDE_ASM(_ZN3btl3Gui13DeleteHPGaugeEPv);
+INCLUDE_ASM(_ZN3btl3Gui13IsHPGaugePlayEPv);
+INCLUDE_ASM(_ZN3btl3Gui21SetDamagePanelVisibleEc);
+s64 btl::Gui::SetSaveSkillCursor(s32 a0)
+{
+    m_SaveSkillCursor = a0;
+    return (s64)this;
+}
+
+INCLUDE_ASM(_ZN3btl3Gui18GetSaveSkillCursorEv);
+INCLUDE_ASM(_ZN3btl3Gui12IsCutInReadyEv);
+INCLUDE_ASM(_ZN3btl3Gui6UpdateEPNS_7PackageElf);
+INCLUDE_ASM(btlPackageSyncRenderCamera);
+INCLUDE_ASM(_ZN3btl3Gui6RenderEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl3Gui13InitGunSelectEv);
+INCLUDE_ASM(_ZN3btl3Gui13CallGunSelectEPNS_7PackageEjl);
+INCLUDE_ASM(_ZN3btl3Gui8CallAmmoEPNS_7PackageEjl);
+INCLUDE_ASM(_ZN3btl3Gui16SetGunSelectTimeEf);
+INCLUDE_ASM(_ZN3btl3Gui21CreateChallengeResultEv);
+INCLUDE_ASM(btlSoundPlayerSetBgmAsync);
+INCLUDE_ASM(btlGuiFreeMatching);
+INCLUDE_ASM(btlGuiSystemCallType11);
+INCLUDE_ASM(btlGuiSystemEnableType11);
+INCLUDE_ASM(_ZN3btl3Gui22SetChallengeResultFlagEb);
+INCLUDE_ASM(btlGuiIsIdle);
+INCLUDE_ASM(_ZN3btl3Gui19InitChallengeResultEv);
+INCLUDE_ASM(_ZN3btl3Gui25IsChallengeResultFinishedEv);
+INCLUDE_ASM(_ZN3btl3Gui21UpdateChallengeResultEv);
+INCLUDE_ASM(btlGetCommandPanelColor);
+INCLUDE_ASM(_ZN3btl3Gui15GetCommandPanelEv);

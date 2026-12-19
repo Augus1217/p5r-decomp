@@ -1,22 +1,30 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLMesh.h"
 
-INCLUDE_ASM(gfdEPLMeshCreate); // gfdEPLMesh *gfdEPLMeshCreate(unsigned int type, void *pParams)
-INCLUDE_ASM(gfdEPLMeshRelease); // void gfdEPLMeshRelease(gfdEPLMesh *pMesh)
-INCLUDE_ASM(gfdEPLMeshClone); // gfdEPLMesh *gfdEPLMeshClone(gfdEPLMesh *pSrc)
-INCLUDE_ASM(gfdEPLMeshUpdate); // void gfdEPLMeshUpdate(gfdEPLMesh *pMesh, long double deltaTime)
-INCLUDE_ASM(gfdEPLMeshRender); // void gfdEPLMeshRender(unsigned int prioGrp, gfdEPLMesh *pMesh)
-INCLUDE_ASM(gfdEPLMeshSetTransform); // void gfdEPLMeshSetTransform(gfdEPLTransformRows *, _VmathMatrix4 *pMat)
-INCLUDE_ASM(gfdEPLMeshSetScale); // void gfdEPLMeshSetScale(gfdEPLScaleBlock *, _VmathVector3 *pScl)
-INCLUDE_ASM(gfdEPLMeshSetColor); // void gfdEPLMeshSetColor(gfdEPLMesh *pMesh, unsigned int color)
-INCLUDE_ASM(gfdEPLMeshReset); // void gfdEPLMeshReset(gfdEPLMesh *pMesh)
-INCLUDE_ASM(gfdEPLMeshGetTypeMax); // unsigned int gfdEPLMeshGetTypeMax()
-INCLUDE_ASM(gfdEPLMeshGetName); // char *gfdEPLMeshGetName(unsigned int type)
-INCLUDE_ASM(gfdEPLMeshSetAsset); // void gfdEPLMeshSetAsset(gfdEPLMesh *pMesh, gfdAsset *pAsset, unsigned int slot)
-INCLUDE_ASM(gfdEPLMeshGetAsset); // gfdAsset *gfdEPLMeshGetAsset(gfdEPLMesh *pMesh, unsigned int slot)
-INCLUDE_ASM(gfdEPLMeshStreamRead); // void *gfdEPLMeshStreamRead(gfdStream *pStream)
-INCLUDE_ASM(gfdEPLMeshStreamWrite); // int gfdEPLMeshStreamWrite(gfdStream *pStream, gfdEPLLightWriteSource *)
-INCLUDE_ASM(gfdEPLMeshSetParameter); // void gfdEPLMeshSetParameter(gfdEPLMesh *pMesh, void *pParams)
-INCLUDE_ASM(gfdEPLMeshGetParameter); // __int64 gfdEPLMeshGetParameter(gfdEPLMeshInstance *)
-INCLUDE_ASM(gfdEPLMeshApplyKey); // void gfdEPLMeshApplyKey(gfdEPLMesh *pMesh, gfdKeyTrack *pKey)
-INCLUDE_ASM(gfdEPLMeshSetDirty); // void gfdEPLMeshSetDirty(gfdEPLMesh *pMesh)
+INCLUDE_ASM(gfdEPLMeshCreate);
+INCLUDE_ASM(gfdEPLMeshRelease);
+INCLUDE_ASM(gfdEPLMeshClone);
+INCLUDE_ASM(gfdEPLMeshUpdate);
+INCLUDE_ASM(gfdEPLMeshRender);
+INCLUDE_ASM(gfdEPLMeshSetTransform);
+INCLUDE_ASM(gfdEPLMeshSetScale);
+void gfdEPLMeshSetColor(gfdEPLMesh * pPolyFlash, u32 color)
+{
+    pPolyFlash->rgba = color;
+}
+
+INCLUDE_ASM(gfdEPLMeshReset);
+u32 gfdEPLMeshGetTypeMax()
+{
+    return 3;
+}
+
+INCLUDE_ASM(gfdEPLMeshGetName);
+INCLUDE_ASM(gfdEPLMeshSetAsset);
+INCLUDE_ASM(gfdEPLMeshGetAsset);
+INCLUDE_ASM(gfdEPLMeshStreamRead);
+INCLUDE_ASM(gfdEPLMeshStreamWrite);
+INCLUDE_ASM(gfdEPLMeshSetParameter);
+INCLUDE_ASM(gfdEPLMeshGetParameter);
+INCLUDE_ASM(gfdEPLMeshApplyKey);
+INCLUDE_ASM(gfdEPLMeshSetDirty);

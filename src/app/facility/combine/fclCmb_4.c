@@ -1,16 +1,51 @@
 #include "include_asm.h"
 #include "app/facility/combine/fclCmb_4.h"
+#include "app/facility/combine/fclCmb.h"
+#include "app/facility/combine/fclCmb_5.h"
+#include "app/system/font/mesMisc.h"
+#include "app/script/scrScriptProcess.h"
+#include "app/shared/shdPersona.h"
 
-INCLUDE_ASM(fclCombineReadStart); // __int64 fclCombineReadStart(gfdTask *, _QWORD)
-INCLUDE_ASM(fclCmbPrepareIsNotActive); // bool fclCmbPrepareIsNotActive(gfdTask *a1)
-INCLUDE_ASM(fclCmbTaskGetSlot); // __int64 fclCmbTaskGetSlot(gfdTask *a1, int a2)
-INCLUDE_ASM(fclCmbTaskGetWorkEntry); // __int64 fclCmbTaskGetWorkEntry(gfdTask *, _QWORD)
-INCLUDE_ASM(fclCombineSetMessageVarNum); // __int64 fclCombineSetMessageVarNum(gfdTask *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(fclCmbMisc_GetSourceNum); // __int64 fclCmbMisc_GetSourceNum(gfdTask *, _QWORD, _QWORD)
-INCLUDE_ASM(fclCmbTaskStartMes); // __int64 fclCmbTaskStartMes(gfdTask *a1, int a2, unsigned int a3)
-INCLUDE_ASM(fclCmbMessageSetSelect); // void fclCmbMessageSetSelect(gfdTask *, int, unsigned int, char)
-INCLUDE_ASM(fclCmbTaskSetMes); // __int64 fclCmbTaskSetMes(gfdTask *a1, int a2, unsigned int a3, unsigned int a4, unsigned int a5)
-INCLUDE_ASM(fclCombineCmbAccidentUpdate); // __int64 fclCombineCmbAccidentUpdate(gfdTask *, _QWORD)
-INCLUDE_ASM(fclCombineIsMsgSet); // bool fclCombineIsMsgSet(gfdTask *a1, int a2)
-INCLUDE_ASM(fclCmbGetAccidentResult); // __int64 fclCmbGetAccidentResult(gfdTask *, _QWORD)
-INCLUDE_ASM(fclCmbStartScript); // __int64 fclCmbStartScript(gfdTask *, _QWORD)
+#ifdef NON_MATCHING
+// 19/26 words differ
+s64 fclCombineReadStart(gfdTask *a0, u64 a1)
+{
+    gfdTask_tag_48_t *workData = a0->workData;
+    u32 id = a1;
+    gfdTask *pTexture = (gfdTask *)workData->pTexture;
+    s64 result;
+    if (fclCmbTaskGetState(pTexture))
+    {
+        result = fclCmbTaskGetIndex((fclCmbTaskRef *)pTexture);
+        if ((u32)result != id)
+        {
+            fclCombineTaskSetReadyFlag(pTexture);
+            pTexture = (gfdTask *)fclCmbPrepareStart(id);
+            result = (s64)pTexture;
+        }
+    }
+    else
+    {
+        pTexture = (gfdTask *)fclCmbPrepareStart(id);
+        result = (s64)pTexture;
+    }
+    workData->pTexture = (gfdTask_tag_48_t_28_t *)pTexture;
+    return result;
+}
+
+#else
+INCLUDE_ASM(fclCombineReadStart);
+#endif
+
+INCLUDE_ASM(fclCmbPrepareIsNotActive);
+INCLUDE_ASM(fclCmbTaskGetSlot);
+INCLUDE_ASM(fclCmbTaskGetWorkEntry);
+INCLUDE_ASM(fclCombineSetMessageVarNum);
+INCLUDE_ASM(fclCmbMisc_GetSourceNum);
+INCLUDE_ASM(fclCmbTaskStartMes);
+INCLUDE_ASM(fclCmbMessageSetSelect);
+INCLUDE_ASM(fclCmbTaskSetMes);
+INCLUDE_ASM(fclCombineCmbAccidentUpdate);
+INCLUDE_ASM(fclCombineIsMsgSet);
+INCLUDE_ASM(fclCmbGetAccidentResult);
+INCLUDE_ASM(fclCmbStartScript);

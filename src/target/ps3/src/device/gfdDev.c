@@ -1,27 +1,32 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDev.h"
+#include "target/core/src/graphics/gfdResources.h"
 
-INCLUDE_ASM(gfdDevCmdAllocCrowdRes); // __int64 gfdDevCmdAllocCrowdRes()
-INCLUDE_ASM(gfdDevCmdUpdateCrowdRes); // void gfdDevCmdUpdateCrowdRes(__int64 *, gfdThJobListEntry *, unsigned __int64, unsigned int)
-INCLUDE_ASM(gfdDevCmdExecute); // __int64 (**gfdDevCmdExecute(__int64 (**result)(_QWORD)))(_QWORD)
-INCLUDE_ASM(gfdDevCmdExecSetMorphGeometry); // __int64 gfdDevCmdExecSetMorphGeometry(gfdDevCmdMorphArgs *, long double)
-INCLUDE_ASM(gfdDevCmdExecSetSkinnedGeometry); // __int64 gfdDevCmdExecSetSkinnedGeometry(gfdDevCmdSkinnedArgs *)
-INCLUDE_ASM(gfdDevCmdExecSetWorldMatrix); // __int64 gfdDevCmdExecSetWorldMatrix(gfdDevCmdWorldArgs *)
-INCLUDE_ASM(gfdDevCmdExecSetGeometryVertexBuffers); // __int64 gfdDevCmdExecSetGeometryVertexBuffers(gfdDevCmdVertexBufferArgs *)
-INCLUDE_ASM(gfdDevCmdExecSetMaterial); // __int64 gfdDevCmdExecSetMaterial(gfdDevCmdMaterialArgs *)
-INCLUDE_ASM(gfdDevCmdExecResetMaterial); // __int64 gfdDevCmdExecResetMaterial(gfdDevCmdResetMaterialArgs *)
-INCLUDE_ASM(gfdDevCmdExecSetImmediateVertexFormat); // __int64 gfdDevCmdExecSetImmediateVertexFormat(gfdVertexFormatCmd *)
-INCLUDE_ASM(gfdDevCmdExecDraw); // __int64 gfdDevCmdExecDraw(gfdDrawCmd *)
-INCLUDE_ASM(gfdDevCmdExecSetTextureSampler); // __int64 gfdDevCmdExecSetTextureSampler(gfdSamplerCmd *)
-INCLUDE_ASM(gfdDevCmdExecSetTexture); // __int64 gfdDevCmdExecSetTexture(gfdTextureCmd *)
-INCLUDE_ASM(gfdDevCmdExecSetBlendFunc); // _BYTE *gfdDevCmdExecSetBlendFunc(gfdBlendFuncCmd *)
-INCLUDE_ASM(gfdDevCmdExecSetBlendOp); // _BYTE *gfdDevCmdExecSetBlendOp(gfdBlendOpCmd *)
-INCLUDE_ASM(gfdDevCmdExecSetBlendMode); // _BYTE *gfdDevCmdExecSetBlendMode(gfdBlendModeCmd *)
-INCLUDE_ASM(gfdDevCmdExecSetAlphaTest); // __int64 gfdDevCmdExecSetAlphaTest(gfdAlphaTestCmd *, float)
-INCLUDE_ASM(gfdDevCmdExecSetColorMask); // __int64 gfdDevCmdExecSetColorMask(gfdColorMaskCmd *)
-INCLUDE_ASM(gfdDevCmdExecSetStencilTestEnable); // __int64 gfdDevCmdExecSetStencilTestEnable(gfdStencilTestCmd *)
-INCLUDE_ASM(gfdDevCmdExecSetStencilOp); // __int64 gfdDevCmdExecSetStencilOp(gfdStencilOpCmd *)
-INCLUDE_ASM(gfdDevCmdExecSetStencilFunc); // _BYTE *gfdDevCmdExecSetStencilFunc(gfdStencilFuncCmd *)
-INCLUDE_ASM(gfdDevCmdExecSetCullMode); // __int64 gfdDevCmdExecSetCullMode(gfdDevCmdCullStream *)
-INCLUDE_ASM(gfdDevCmdExecSetVertexBuffers); // __int64 gfdDevCmdExecSetVertexBuffers(gfdDevCmdVertexBufferList *)
-INCLUDE_ASM(gfdDevCmdExecResetCullMode); // __int64 gfdDevCmdExecResetCullMode(gfdDevCmdResetStream *)
+s64 gfdDevCmdAllocCrowdRes(void)
+{
+    return (s64)gfdResourcesAllocEx(NULL, 112);
+}
+
+INCLUDE_ASM(gfdDevCmdUpdateCrowdRes);
+INCLUDE_ASM(gfdDevCmdExecute);
+INCLUDE_ASM(gfdDevCmdExecSetMorphGeometry);
+INCLUDE_ASM(gfdDevCmdExecSetSkinnedGeometry);
+INCLUDE_ASM(gfdDevCmdExecSetWorldMatrix);
+INCLUDE_ASM(gfdDevCmdExecSetGeometryVertexBuffers);
+INCLUDE_ASM(gfdDevCmdExecSetMaterial);
+INCLUDE_ASM(gfdDevCmdExecResetMaterial);
+INCLUDE_ASM(gfdDevCmdExecSetImmediateVertexFormat);
+INCLUDE_ASM(gfdDevCmdExecDraw);
+INCLUDE_ASM(gfdDevCmdExecSetTextureSampler);
+INCLUDE_ASM(gfdDevCmdExecSetTexture);
+INCLUDE_ASM(gfdDevCmdExecSetBlendFunc);
+INCLUDE_ASM(gfdDevCmdExecSetBlendOp);
+INCLUDE_ASM(gfdDevCmdExecSetBlendMode);
+INCLUDE_ASM(gfdDevCmdExecSetAlphaTest);
+INCLUDE_ASM(gfdDevCmdExecSetColorMask);
+INCLUDE_ASM(gfdDevCmdExecSetStencilTestEnable);
+INCLUDE_ASM(gfdDevCmdExecSetStencilOp);
+INCLUDE_ASM(gfdDevCmdExecSetStencilFunc);
+INCLUDE_ASM(gfdDevCmdExecSetCullMode);
+INCLUDE_ASM(gfdDevCmdExecSetVertexBuffers);
+INCLUDE_ASM(gfdDevCmdExecResetCullMode);

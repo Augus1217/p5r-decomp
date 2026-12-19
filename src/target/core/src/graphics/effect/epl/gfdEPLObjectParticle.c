@@ -1,26 +1,37 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLObjectParticle.h"
 
-INCLUDE_ASM(gfdEPLObjectParticleCreate); // __int64 gfdEPLObjectParticleCreate(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdEPLObjectParticleAlloc); // gfdEPLObjectParticle *gfdEPLObjectParticleAlloc(unsigned int type, gfdEPLObjectParticleCreateArgs *)
-INCLUDE_ASM(gfdEPLObjectParticleRelease); // void gfdEPLObjectParticleRelease(gfdEPLObjectParticle *pObjParticle)
-INCLUDE_ASM(gfdEPLObjectParticleReleasePartsHandle); // void gfdEPLObjectParticleReleasePartsHandle(gfdEPLObjectParticle *pObjParticle)
-INCLUDE_ASM(gfdEPLObjectParticleClone); // gfdEPLObjectParticle *gfdEPLObjectParticleClone(gfdEPLObjectParticle *pSrc)
-INCLUDE_ASM(gfdEPLObjectParticleCreatePartsHandle); // __int64 gfdEPLObjectParticleCreatePartsHandle(gfdEPLObjectParticle *)
-INCLUDE_ASM(gfdEPLObjectParticleUpdate); // __int64 gfdEPLObjectParticleUpdate(gfdEPLObjectParticle *a1, long double a2)
-INCLUDE_ASM(gfdEPLObjectParticleCalcColor); // unsigned int gfdEPLObjectParticleCalcColor(gfdCurve4 *curve, int seed, int index, float time, float life)
-INCLUDE_ASM(gfdEPLObjectParticleRender); // void gfdEPLObjectParticleRender(unsigned int prioGrp, gfdEPLObjectParticle *pObjParticle)
-INCLUDE_ASM(gfdEPLObjectParticleSetTransform); // void gfdEPLObjectParticleSetTransform(gfdEPLObjectParticle *pObjParticle, _VmathMatrix4 *pMat)
-INCLUDE_ASM(gfdEPLObjectParticleSetScale); // void gfdEPLObjectParticleSetScale(gfdEPLObjectParticle *pObjParticle, _VmathVector3 *pScl)
-INCLUDE_ASM(gfdEPLObjectParticleSetColor); // void gfdEPLObjectParticleSetColor(gfdEPLObjectParticle *pObjParticle, unsigned int color)
-INCLUDE_ASM(gfdEPLObjectParticleReset); // void gfdEPLObjectParticleReset(gfdEPLObjectParticle *pObjParticle)
-INCLUDE_ASM(gfdEPLObjectParticleGetTypeMax); // unsigned int gfdEPLObjectParticleGetTypeMax()
-INCLUDE_ASM(gfdEPLObjectParticleGetName); // char *gfdEPLObjectParticleGetName(unsigned int type)
-INCLUDE_ASM(gfdEPLObjectParticleSetAsset); // void gfdEPLObjectParticleSetAsset(gfdEPLObjectParticle *pObjParticle, gfdAsset *pAsset, unsigned int slot)
-INCLUDE_ASM(gfdEPLObjectParticleGetAsset); // gfdAsset *gfdEPLObjectParticleGetAsset(gfdEPLObjectParticle *pObjParticle, unsigned int slot)
-INCLUDE_ASM(gfdEPLObjectParticleStreamRead); // gfdEPLObjectParticle *gfdEPLObjectParticleStreamRead(gfdStream *)
-INCLUDE_ASM(gfdEPLObjectParticleStreamWrite); // __int64 gfdEPLObjectParticleStreamWrite(gfdStream *, gfdEPLObjectParticle *)
-INCLUDE_ASM(gfdEPLObjectParticleSetParameter); // void gfdEPLObjectParticleSetParameter(gfdEPLObjectParticle *pObjParticle, void *pParams)
-INCLUDE_ASM(gfdEPLObjectParticleGetParamWord); // __int64 gfdEPLObjectParticleGetParamWord(gfdEPLObjectParticleRef *)
-INCLUDE_ASM(gfdEPLObjectParticleApplyKey); // void gfdEPLObjectParticleApplyKey(gfdEPLObjectParticle *pObjParticle, gfdKeyTrack *pKey)
-INCLUDE_ASM(gfdEPLObjectParticleSetDirty); // void gfdEPLObjectParticleSetDirty(gfdEPLObjectParticle *pObjParticle)
+INCLUDE_ASM(gfdEPLObjectParticleCreate);
+INCLUDE_ASM(gfdEPLObjectParticleAlloc);
+INCLUDE_ASM(gfdEPLObjectParticleRelease);
+INCLUDE_ASM(gfdEPLObjectParticleReleasePartsHandle);
+INCLUDE_ASM(gfdEPLObjectParticleClone);
+INCLUDE_ASM(gfdEPLObjectParticleCreatePartsHandle);
+INCLUDE_ASM(gfdEPLObjectParticleUpdate);
+INCLUDE_ASM(gfdEPLObjectParticleCalcColor);
+INCLUDE_ASM(gfdEPLObjectParticleRender);
+INCLUDE_ASM(gfdEPLObjectParticleSetTransform);
+INCLUDE_ASM(gfdEPLObjectParticleSetScale);
+void gfdEPLObjectParticleSetColor(gfdEPLObjectParticle * pParticle, u32 color)
+{
+    pParticle->rgba = color;
+}
+
+INCLUDE_ASM(gfdEPLObjectParticleReset);
+u32 gfdEPLObjectParticleGetTypeMax()
+{
+    return 7;
+}
+
+INCLUDE_ASM(gfdEPLObjectParticleGetName);
+INCLUDE_ASM(gfdEPLObjectParticleSetAsset);
+INCLUDE_ASM(gfdEPLObjectParticleGetAsset);
+INCLUDE_ASM(gfdEPLObjectParticleStreamRead);
+INCLUDE_ASM(gfdEPLObjectParticleStreamWrite);
+INCLUDE_ASM(gfdEPLObjectParticleSetParameter);
+INCLUDE_ASM(gfdEPLObjectParticleGetParamWord);
+INCLUDE_ASM(gfdEPLObjectParticleApplyKey);
+void gfdEPLObjectParticleSetDirty(gfdEPLObjectParticle * pPolyFlash)
+{
+    pPolyFlash->dirty |= 0x80000000;
+}

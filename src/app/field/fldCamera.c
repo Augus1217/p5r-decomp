@@ -1,152 +1,182 @@
 #include "include_asm.h"
 #include "app/field/fldCamera.h"
+#include "app/shared/shdPersona.h"
 
-INCLUDE_ASM(fldCameraCreate); // gfdTask *fldCameraCreate(gfdTask *parent, gfdCamera *pCamera)
-INCLUDE_ASM(gfdMatrix4Inverse_1); // __int64 gfdMatrix4Inverse_1(_VmathMatrix4 *, _VmathMatrix4 *)
-INCLUDE_ASM(fldCameraUpdate_0); // __int64 fldCameraUpdate_0(gfdTask *a1, float a2)
-INCLUDE_ASM(fldCameraShutdown); // void fldCameraShutdown(gfdTask *id)
-INCLUDE_ASM(fldCameraSetZoomLevel); // __int64 fldCameraSetZoomLevel(gfdTask *result, int a2)
-INCLUDE_ASM(fldCameraPreset); // __int64 fldCameraPreset(gfdTask *, _QWORD)
-INCLUDE_ASM(fldCameraPresetImd); // __int64 fldCameraPresetImd(gfdTask *result, int a2)
-INCLUDE_ASM(fldCameraSetRotate); // void fldCameraSetRotate(gfdTask *id, float pitch, float yaw)
-INCLUDE_ASM(fldCameraSetMode); // void fldCameraSetMode(gfdTask *id, int mode)
-INCLUDE_ASM(fldCameraReset); // __int64 fldCameraReset(gfdTask *)
-INCLUDE_ASM(fldCameraApplyCMRData); // __int64 fldCameraApplyCMRData(gfdTask *)
-INCLUDE_ASM(fldCameraSetScale); // __int64 fldCameraSetScale(gfdTask *result, float a2)
-INCLUDE_ASM(fldCameraSetLockState); // void fldCameraSetLockState(gfdTask *id, char flag)
-INCLUDE_ASM(fldCameraControlUpdate); // void fldCameraControlUpdate(gfdTask *id)
-INCLUDE_ASM(fldCameraLockDelay); // void fldCameraLockDelay(gfdTask *id, unsigned int count)
-INCLUDE_ASM(fldCameraClearLockStore); // void fldCameraClearLockStore(gfdTask *id)
-INCLUDE_ASM(fldCameraCheckLock); // __int64 fldCameraCheckLock(gfdTask *a1)
-INCLUDE_ASM(fldCameraSetInputLockState); // void fldCameraSetInputLockState(gfdTask *id, char flag)
-INCLUDE_ASM(fldCameraGetInputLockCount); // __int64 fldCameraGetInputLockCount(gfdTask *a1)
-INCLUDE_ASM(fldCameraSetRealTime); // void fldCameraSetRealTime(gfdTask *id, char flag)
-INCLUDE_ASM(fldCameraSetBehindLockState); // void fldCameraSetBehindLockState(gfdTask *id, char flag)
-INCLUDE_ASM(fldCameraSetScale_0); // gfdTask *fldCameraSetScale_0(gfdTask *result, float a2)
-INCLUDE_ASM(fldCameraGetDistance); // float fldCameraGetDistance(gfdTask *a1)
-INCLUDE_ASM(fldCameraNoop); // void fldCameraNoop(fldCameraNoopTask *)
-INCLUDE_ASM(fldCameraNoopCallback); // void fldCameraNoopCallback(fldCameraNoopWork *)
-INCLUDE_ASM(fldCameraSetDoorRange); // void fldCameraSetDoorRange(fldCameraDoorRangeTarget *, float)
-INCLUDE_ASM(fldCameraSetDoorOffset); // void fldCameraSetDoorOffset(fldCameraDoorParam *, float)
-INCLUDE_ASM(fldCameraSetLerpTime); // __int64 fldCameraSetLerpTime(gfdTask *result, float a2)
-INCLUDE_ASM(fldCameraSetLerpSpeed); // __int64 fldCameraSetLerpSpeed(gfdTask *result, float a2)
-INCLUDE_ASM(fldCameraGetNowYawAngle); // float fldCameraGetNowYawAngle(gfdTask *a1)
-INCLUDE_ASM(fldCameraGetNowPitchAngle); // long double fldCameraGetNowPitchAngle(gfdTask *)
-INCLUDE_ASM(fldCameraGetNowRollAngle); // float fldCameraGetNowRollAngle(gfdTask *id)
-INCLUDE_ASM(fldCameraGetOffsetZ); // float fldCameraGetOffsetZ(gfdTask *a1)
-INCLUDE_ASM(fldCameraGetOffsetY); // float fldCameraGetOffsetY(gfdTask *a1)
-INCLUDE_ASM(fldCameraCheckBusy); // __int64 fldCameraCheckBusy(gfdTask *a1)
-INCLUDE_ASM(fldCameraCheckMove); // char fldCameraCheckMove(gfdTask *id)
-INCLUDE_ASM(fldCameraSetHeightOffset); // gfdTask *fldCameraSetHeightOffset(gfdTask *result, float a2)
-INCLUDE_ASM(fldCameraInitTargetPosWork); // __int64 fldCameraInitTargetPosWork(gfdTask *, _VmathVector3 *)
-INCLUDE_ASM(fldCameraGetMoveBlock); // __int64 fldCameraGetMoveBlock(gfdTask *a1)
-INCLUDE_ASM(fldCameraSetTargetNode); // __int64 fldCameraSetTargetNode(gfdTask *, gfdNode *)
-INCLUDE_ASM(fldCameraSetTarget); // gfdTask *fldCameraSetTarget(gfdTask *result, gfdTask_tag_48_t_58_t *target)
-INCLUDE_ASM(fldCameraGetTarget); // gfdTask_tag_48_t_58_t *fldCameraGetTarget(gfdTask *a1)
-INCLUDE_ASM(fldCameraGetVec2); // fldCameraVec2 *fldCameraGetVec2(gfdTask *a1)
-INCLUDE_ASM(fldCameraSetTargetOffsetImd); // void fldCameraSetTargetOffsetImd(gfdTask *id, float x, float y, float z)
-INCLUDE_ASM(fldCameraSetCollisFlag); // gfdTask *fldCameraSetCollisFlag(gfdTask *result, char a2)
-INCLUDE_ASM(fldCameraSetLockFlag); // gfdTask *fldCameraSetLockFlag(gfdTask *result, char a2)
-INCLUDE_ASM(fldCameraSetPlayerPos); // __int64 fldCameraSetPlayerPos(gfdTask *result, _DWORD *a2)
-INCLUDE_ASM(fldCameraSetPos); // gfdTask *fldCameraSetPos(gfdTask *result, _DWORD *a2)
-INCLUDE_ASM(fldCameraGetBlend); // float fldCameraGetBlend(gfdTask *a1)
-INCLUDE_ASM(fldCameraSetParam); // void fldCameraSetParam(fldCameraSetWork *, float)
-INCLUDE_ASM(fldCameraDefaultPitchUpdate); // __int64 fldCameraDefaultPitchUpdate(gfdTask *result, float a2)
-INCLUDE_ASM(fldCameraGetRatio); // float fldCameraGetRatio(gfdTask *a1)
-INCLUDE_ASM(fldCameraGetPoint); // void fldCameraGetPoint(gfdTask *id, _VmathPoint3 *pos, _VmathPoint3 *look)
-INCLUDE_ASM(fldCameraSetPoint); // __int64 fldCameraSetPoint(gfdTask *, _VmathPoint3 *, _VmathPoint3 *)
-INCLUDE_ASM(fldCameraGetFovy); // float fldCameraGetFovy(gfdTask *)
-INCLUDE_ASM(fldMiscMeshFindNodeByHelperID); // void fldMiscMeshFindNodeByHelperID(fldCameraHelperArg *, float a2)
-INCLUDE_ASM(fldCameraSetFovyDefaultImd); // void fldCameraSetFovyDefaultImd(gfdTask *id)
-INCLUDE_ASM(fldCameraSetCorrectEnable); // void fldCameraSetCorrectEnable(gfdTask *id, char flag)
-INCLUDE_ASM(fldCameraMoveBehind); // __int64 fldCameraMoveBehind(gfdTask *, float)
-INCLUDE_ASM(fldCameraMoveDirection); // void fldCameraMoveDirection(gfdTask *id, _VmathVector3 *pDir, float duration)
-INCLUDE_ASM(fldCameraSetBehind); // __int64 fldCameraSetBehind(gfdTask *)
-INCLUDE_ASM(moveDirection); // void moveDirection(fldCamera_t *pWork, _VmathVector3 *pDir, long double duration)
-INCLUDE_ASM(fldCameraCancelMove); // __int64 fldCameraCancelMove(gfdTask *result)
-INCLUDE_ASM(fldCameraClearPitchSwing); // __int64 fldCameraClearPitchSwing(gfdTask *result)
-INCLUDE_ASM(fldCameraUpdate); // __int64 fldCameraUpdate(gfdTask *, long double)
-INCLUDE_ASM(fldCameraResetPitchSwing); // void fldCameraResetPitchSwing(gfdTask *id, float duration)
-INCLUDE_ASM(fldCameraSetBehindLock); // __int64 fldCameraSetBehindLock(gfdTask *result, char a2)
-INCLUDE_ASM(fldCameraFlushPitchSwing); // __int64 fldCameraFlushPitchSwing(gfdTask *)
-INCLUDE_ASM(slopeCorrectUpdate); // void slopeCorrectUpdate(fldCameraInitWork *, _DWORD *a2, float a3, float a4, float a5)
-INCLUDE_ASM(fldCameraSolveRotate); // void fldCameraSolveRotate(gfdTask *a1)
-INCLUDE_ASM(fldCameraGetMode); // int fldCameraGetMode(gfdTask *)
-INCLUDE_ASM(fldCameraPresetLoad); // __int64 fldCameraPresetLoad(gfdTask *result, int a2)
-INCLUDE_ASM(fldCameraPresetRotateSet); // float fldCameraPresetRotateSet(gfdTask *a1, int a2)
-INCLUDE_ASM(fldCameraPresetValueGet); // float fldCameraPresetValueGet(gfdTask *a1, int a2)
-INCLUDE_ASM(fldCameraPresetSpeedGet); // float fldCameraPresetSpeedGet(gfdTask *a1, int a2)
-INCLUDE_ASM(fldCameraPresetTimeGet); // float fldCameraPresetTimeGet(gfdTask *a1, int a2)
-INCLUDE_ASM(fldCameraPresetTargetGet); // gfdTask *fldCameraPresetTargetGet(gfdTask *result, fldCameraPresetTarget *, int a3)
-INCLUDE_ASM(fldCameraResetTargetPos); // void fldCameraResetTargetPos(gfdTask *id)
-INCLUDE_ASM(fldCameraStateSave); // __int64 fldCameraStateSave(gfdTask *result)
-INCLUDE_ASM(fldCameraStateRestore); // __int64 fldCameraStateRestore(gfdTask *result)
-INCLUDE_ASM(fldCameraSmoothStart); // gfdTask *fldCameraSmoothStart(gfdTask *result, char a2)
-INCLUDE_ASM(fldCameraSmoothEnd); // __int64 fldCameraSmoothEnd(gfdTask *result)
-INCLUDE_ASM(fldCameraSmoothDefaultSet); // __int64 fldCameraSmoothDefaultSet(gfdTask *)
-INCLUDE_ASM(fldCameraStateReset); // __int64 fldCameraStateReset(gfdTask *result)
-INCLUDE_ASM(fldCameraSetModeLerp); // void fldCameraSetModeLerp(gfdTask *id, int mode)
-INCLUDE_ASM(fldCameraSetLerp); // __int64 fldCameraSetLerp(gfdTask *)
-INCLUDE_ASM(modeInitialize); // void modeInitialize(__int64 a1, long double a2)
-INCLUDE_ASM(fldCameraModeGet); // int fldCameraModeGet(gfdTask *)
-INCLUDE_ASM(fldCameraResetCollisParam); // void fldCameraResetCollisParam(gfdTask *id)
-INCLUDE_ASM(fldCameraLerpActiveGet); // int fldCameraLerpActiveGet(gfdTask *a1)
-INCLUDE_ASM(fldCameraCancelLerp); // void fldCameraCancelLerp(gfdTask *id)
-INCLUDE_ASM(fldCameraFollowSpeedSet); // gfdTask *fldCameraFollowSpeedSet(gfdTask *result, float a2)
-INCLUDE_ASM(fldCameraLerpDelaySet); // gfdTask *fldCameraLerpDelaySet(gfdTask *result, float a2)
-INCLUDE_ASM(fldCameraSetLerpDuration); // __int64 fldCameraSetLerpDuration(gfdTask *result, float a2)
-INCLUDE_ASM(fldCameraRotateEnableSet); // gfdTask *fldCameraRotateEnableSet(gfdTask *result, char a2)
-INCLUDE_ASM(fldCameraGetPosAndTarget); // __int64 fldCameraGetPosAndTarget(gfdTask *result, _DWORD *a2, _DWORD *a3)
-INCLUDE_ASM(fldCameraSetPointData); // void fldCameraSetPointData(gfdTask *id, gfdItemArray *pCamData)
-INCLUDE_ASM(pointCtrlCreate); // pointCtrl_t *pointCtrlCreate(gfdItemArray *pArray, float distance)
-INCLUDE_ASM(fldCameraSetFixedData); // void fldCameraSetFixedData(gfdTask *id, fldCameraFixedArg *)
-INCLUDE_ASM(pointCtrlInit); // __int64 pointCtrlInit(pointCtrl_t *, _VmathVector3 *, _VmathVector3 *, char, long double)
-INCLUDE_ASM(pathCtrlInit); // void pathCtrlInit(pathCtrl_t *pPathCtrl, _VmathVector3 *pPos, _VmathVector3 *pTgt)
-INCLUDE_ASM(fldCameraSetPathData); // void fldCameraSetPathData(gfdTask *id, void *pPathData)
-INCLUDE_ASM(fldCameraSetFlagBit0); // __int64 fldCameraSetFlagBit0(gfdTask *result, char a2)
-INCLUDE_ASM(fldCameraSetFlagBit2); // __int64 fldCameraSetFlagBit2(gfdTask *, _QWORD)
-INCLUDE_ASM(fldCameraSetPresetMid); // __int64 fldCameraSetPresetMid(gfdTask *result)
-INCLUDE_ASM(fldCameraSetPresetFar); // __int64 fldCameraSetPresetFar(gfdTask *result)
-INCLUDE_ASM(fldCameraSetPresetNear); // __int64 fldCameraSetPresetNear(gfdTask *result)
-INCLUDE_ASM(fldCameraSetCollisOfsYEnable); // __int64 fldCameraSetCollisOfsYEnable(gfdTask *result, char a2)
-INCLUDE_ASM(fldCameraSetFlagBit23); // __int64 fldCameraSetFlagBit23(gfdTask *result, char a2)
-INCLUDE_ASM(fldCameraCalcPitchPos); // float fldCameraCalcPitchPos(gfdTask *a1, fldCameraPosOut *, float a3, long double a4)
-INCLUDE_ASM(fldCameraSetFixCollis); // __int64 fldCameraSetFixCollis(gfdTask *result, char a2)
-INCLUDE_ASM(fldCameraSetFlagBit1); // __int64 fldCameraSetFlagBit1(gfdTask *result, char a2)
-INCLUDE_ASM(fldCameraCalcDirQuat); // __int64 fldCameraCalcDirQuat(gfdTask *a1, _VmathQuat *a2)
-INCLUDE_ASM(fldCameraSetFixedPos); // __int64 fldCameraSetFixedPos(gfdTask *result, _DWORD *a2)
-INCLUDE_ASM(fldCameraSetLookAtPos); // void fldCameraSetLookAtPos(gfdTask *id, _VmathVector3 *pPos)
-INCLUDE_ASM(fldCameraSetBlendRate); // __int64 fldCameraSetBlendRate(gfdTask *result, float a2)
-INCLUDE_ASM(fldCameraSetLookAtCollis); // __int64 fldCameraSetLookAtCollis(gfdTask *result, char a2)
-INCLUDE_ASM(fldCameraSetFixedValue); // __int64 fldCameraSetFixedValue(gfdTask *result, float a2)
-INCLUDE_ASM(fldCameraIsFixed); // __int64 fldCameraIsFixed(gfdTask *a1)
-INCLUDE_ASM(fldCameraGetFixedValue); // float fldCameraGetFixedValue(gfdTask *a1)
-INCLUDE_ASM(fldCameraSetInputEnable); // __int64 fldCameraSetInputEnable(gfdTask *result, char a2)
-INCLUDE_ASM(fldCameraSetDoorValue); // void fldCameraSetDoorValue(fldCameraDoorValueTarget *, float)
-INCLUDE_ASM(fldCameraSetDoorFlagBit0); // void fldCameraSetDoorFlagBit0(fldCameraDoorFlagBit0Owner *, char)
-INCLUDE_ASM(fldCameraSetDoorFlagBit1); // void fldCameraSetDoorFlagBit1(fldCameraDoorFlagBit1Owner *, char)
-INCLUDE_ASM(fldCameraCheckEndDoorControl); // char fldCameraCheckEndDoorControl(gfdTask *id)
-INCLUDE_ASM(fldCameraSetPosAndTarget); // __int64 fldCameraSetPosAndTarget(gfdTask *result, _DWORD *a2, _DWORD *a3)
-INCLUDE_ASM(fldCameraGetChanceState); // __int64 fldCameraGetChanceState(gfdTask *a1)
-INCLUDE_ASM(fldCameraGetShakeSpeed); // float fldCameraGetShakeSpeed(gfdTask *a1)
-INCLUDE_ASM(fldCameraGetShakeScale); // float fldCameraGetShakeScale(gfdTask *a1)
-INCLUDE_ASM(fldCameraShakeStart); // __int64 fldCameraShakeStart(gfdTask *a1, int a2)
-INCLUDE_ASM(fldCameraShakeSetSpeed); // __int64 fldCameraShakeSetSpeed(gfdTask *a1, float a2)
-INCLUDE_ASM(fldCameraShakeSetScale); // __int64 fldCameraShakeSetScale(gfdTask *a1, float a2)
-INCLUDE_ASM(fldCameraShakeSetPreset); // __int64 fldCameraShakeSetPreset(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(fldCameraSetShake); // __int64 fldCameraSetShake(gfdTask *, _QWORD)
-INCLUDE_ASM(fldCameraSetLock); // __int64 fldCameraSetLock(gfdTask *result, char a2)
-INCLUDE_ASM(fldCameraFollowControl); // void fldCameraFollowControl(fldCameraFollowWork *, long double)
-INCLUDE_ASM(fldCameraCalcBuf); // void fldCameraCalcBuf(gfdTask *id, int mode, int preset, fldCameraBuf_t *pBuf)
-INCLUDE_ASM(fldCameraInterpStart); // gfdTask *fldCameraInterpStart(gfdTask *parent, fldCameraInterpStartArg *)
-INCLUDE_ASM(fldCameraInterpUpdate); // __int64 fldCameraInterpUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldCameraInterpShutdown); // __int64 fldCameraInterpShutdown(gfdTask *)
-INCLUDE_ASM(fldCameraMakeInterpSParam); // void fldCameraMakeInterpSParam(fldCameraInterpParam_t *pParam)
-INCLUDE_ASM(fldCameraPointControl); // void fldCameraPointControl(fldCameraPointWork *, float *, long double)
-INCLUDE_ASM(pointCtrlUpdate); // void pointCtrlUpdate(pointCtrl_t *pPntCtrl, _VmathVector3 *pPos, _VmathVector3 *pTgt, float interpRate, float interpTgtRate)
-INCLUDE_ASM(pointCtrlMulRatio); // float pointCtrlMulRatio(_VmathVector3 *, _VmathVector3 *, _VmathVector3 *, _VmathVector3 *, float *, float *, fldCameraRatioArg *, float)
-INCLUDE_ASM(pathCtrlUpdate); // void pathCtrlUpdate(pathCtrl_t *pPathCtrl, _VmathVector3 *pPos, _VmathVector3 *pTgt, float pcMoveLen, float deltaTime)
-INCLUDE_ASM(normalRotateUpdate); // char normalRotateUpdate(fldCamera_t *pWork, float deltaTime, float speed)
-INCLUDE_ASM(fldCameraCalcOrbitPos); // float fldCameraCalcOrbitPos(__int64, float *, _VmathVector3 *, float *, fldCameraOrbitParam *)
-INCLUDE_ASM(fldAlertEffRender); // void fldAlertEffRender(__int64, fldAlertEffWork_t *)
-INCLUDE_ASM(fldEffectGlitchDraw); // void fldEffectGlitchDraw(__int64, fldEffectGlitchParam *)
+INCLUDE_ASM(fldCameraCreate);
+INCLUDE_ASM(gfdMatrix4Inverse_1);
+INCLUDE_ASM(fldCameraUpdate_0);
+INCLUDE_ASM(fldCameraShutdown);
+INCLUDE_ASM(fldCameraSetZoomLevel);
+INCLUDE_ASM(fldCameraPreset);
+INCLUDE_ASM(fldCameraPresetImd);
+INCLUDE_ASM(fldCameraSetRotate);
+INCLUDE_ASM(fldCameraSetMode);
+INCLUDE_ASM(fldCameraReset);
+INCLUDE_ASM(fldCameraApplyCMRData);
+INCLUDE_ASM(fldCameraSetScale);
+INCLUDE_ASM(fldCameraSetLockState);
+INCLUDE_ASM(fldCameraControlUpdate);
+INCLUDE_ASM(fldCameraLockDelay);
+INCLUDE_ASM(fldCameraClearLockStore);
+INCLUDE_ASM(fldCameraCheckLock);
+INCLUDE_ASM(fldCameraSetInputLockState);
+INCLUDE_ASM(fldCameraGetInputLockCount);
+INCLUDE_ASM(fldCameraSetRealTime);
+INCLUDE_ASM(fldCameraSetBehindLockState);
+INCLUDE_ASM(fldCameraSetScale_0);
+f32 fldCameraGetDistance(gfdTask *a1)
+{
+    return a1->workData->posY;
+}
+
+INCLUDE_ASM(fldCameraNoop);
+INCLUDE_ASM(fldCameraNoopCallback);
+INCLUDE_ASM(fldCameraSetDoorRange);
+INCLUDE_ASM(fldCameraSetDoorOffset);
+INCLUDE_ASM(fldCameraSetLerpTime);
+INCLUDE_ASM(fldCameraSetLerpSpeed);
+f32 fldCameraGetNowYawAngle(gfdTask *a1)
+{
+    return a1->workData->rotY;
+}
+
+INCLUDE_ASM(fldCameraGetNowPitchAngle);
+INCLUDE_ASM(fldCameraGetNowRollAngle);
+f32 fldCameraGetOffsetZ(gfdTask *a1)
+{
+    return a1->workData->sizeW;
+}
+
+INCLUDE_ASM(fldCameraGetOffsetY);
+INCLUDE_ASM(fldCameraCheckBusy);
+INCLUDE_ASM(fldCameraCheckMove);
+INCLUDE_ASM(fldCameraSetHeightOffset);
+INCLUDE_ASM(fldCameraInitTargetPosWork);
+INCLUDE_ASM(fldCameraGetMoveBlock);
+INCLUDE_ASM(fldCameraSetTargetNode);
+gfdTask *fldCameraSetTarget(gfdTask *result, gfdTask_tag_48_t_58_t *target)
+{
+    result->workData->pLight = target;
+    return result;
+}
+
+INCLUDE_ASM(fldCameraGetTarget);
+fldCameraVec2 *fldCameraGetVec2(gfdTask *a1)
+{
+    return (fldCameraVec2 *)&a1->workData->pSound;
+}
+
+INCLUDE_ASM(fldCameraSetTargetOffsetImd);
+INCLUDE_ASM(fldCameraSetCollisFlag);
+INCLUDE_ASM(fldCameraSetLockFlag);
+INCLUDE_ASM(fldCameraSetPlayerPos);
+INCLUDE_ASM(fldCameraSetPos);
+f32 fldCameraGetBlend(gfdTask *a1)
+{
+    return a1->workData->sizeH;
+}
+
+INCLUDE_ASM(fldCameraSetParam);
+INCLUDE_ASM(fldCameraDefaultPitchUpdate);
+f32 fldCameraGetRatio(gfdTask *a1)
+{
+    return a1->workData->accumY;
+}
+
+INCLUDE_ASM(fldCameraGetPoint);
+INCLUDE_ASM(fldCameraSetPoint);
+INCLUDE_ASM(fldCameraGetFovy);
+INCLUDE_ASM(fldMiscMeshFindNodeByHelperID);
+INCLUDE_ASM(fldCameraSetFovyDefaultImd);
+INCLUDE_ASM(fldCameraSetCorrectEnable);
+INCLUDE_ASM(fldCameraMoveBehind);
+INCLUDE_ASM(fldCameraMoveDirection);
+INCLUDE_ASM(fldCameraSetBehind);
+INCLUDE_ASM(moveDirection);
+INCLUDE_ASM(fldCameraCancelMove);
+INCLUDE_ASM(fldCameraClearPitchSwing);
+INCLUDE_ASM(fldCameraUpdate);
+INCLUDE_ASM(fldCameraResetPitchSwing);
+INCLUDE_ASM(fldCameraSetBehindLock);
+INCLUDE_ASM(fldCameraFlushPitchSwing);
+INCLUDE_ASM(slopeCorrectUpdate);
+INCLUDE_ASM(fldCameraSolveRotate);
+INCLUDE_ASM(fldCameraGetMode);
+INCLUDE_ASM(fldCameraPresetLoad);
+INCLUDE_ASM(fldCameraPresetRotateSet);
+INCLUDE_ASM(fldCameraPresetValueGet);
+INCLUDE_ASM(fldCameraPresetSpeedGet);
+INCLUDE_ASM(fldCameraPresetTimeGet);
+INCLUDE_ASM(fldCameraPresetTargetGet);
+INCLUDE_ASM(fldCameraResetTargetPos);
+INCLUDE_ASM(fldCameraStateSave);
+INCLUDE_ASM(fldCameraStateRestore);
+INCLUDE_ASM(fldCameraSmoothStart);
+INCLUDE_ASM(fldCameraSmoothEnd);
+INCLUDE_ASM(fldCameraSmoothDefaultSet);
+INCLUDE_ASM(fldCameraStateReset);
+INCLUDE_ASM(fldCameraSetModeLerp);
+INCLUDE_ASM(fldCameraSetLerp);
+INCLUDE_ASM(modeInitialize);
+INCLUDE_ASM(fldCameraModeGet);
+INCLUDE_ASM(fldCameraResetCollisParam);
+INCLUDE_ASM(fldCameraLerpActiveGet);
+INCLUDE_ASM(fldCameraCancelLerp);
+INCLUDE_ASM(fldCameraFollowSpeedSet);
+INCLUDE_ASM(fldCameraLerpDelaySet);
+INCLUDE_ASM(fldCameraSetLerpDuration);
+INCLUDE_ASM(fldCameraRotateEnableSet);
+INCLUDE_ASM(fldCameraGetPosAndTarget);
+INCLUDE_ASM(fldCameraSetPointData);
+INCLUDE_ASM(pointCtrlCreate);
+INCLUDE_ASM(fldCameraSetFixedData);
+INCLUDE_ASM(pointCtrlInit);
+INCLUDE_ASM(pathCtrlInit);
+INCLUDE_ASM(fldCameraSetPathData);
+INCLUDE_ASM(fldCameraSetFlagBit0);
+INCLUDE_ASM(fldCameraSetFlagBit2);
+INCLUDE_ASM(fldCameraSetPresetMid);
+INCLUDE_ASM(fldCameraSetPresetFar);
+INCLUDE_ASM(fldCameraSetPresetNear);
+INCLUDE_ASM(fldCameraSetCollisOfsYEnable);
+INCLUDE_ASM(fldCameraSetFlagBit23);
+INCLUDE_ASM(fldCameraCalcPitchPos);
+INCLUDE_ASM(fldCameraSetFixCollis);
+INCLUDE_ASM(fldCameraSetFlagBit1);
+INCLUDE_ASM(fldCameraCalcDirQuat);
+INCLUDE_ASM(fldCameraSetFixedPos);
+INCLUDE_ASM(fldCameraSetLookAtPos);
+INCLUDE_ASM(fldCameraSetBlendRate);
+INCLUDE_ASM(fldCameraSetLookAtCollis);
+INCLUDE_ASM(fldCameraSetFixedValue);
+INCLUDE_ASM(fldCameraIsFixed);
+INCLUDE_ASM(fldCameraGetFixedValue);
+INCLUDE_ASM(fldCameraSetInputEnable);
+INCLUDE_ASM(fldCameraSetDoorValue);
+INCLUDE_ASM(fldCameraSetDoorFlagBit0);
+INCLUDE_ASM(fldCameraSetDoorFlagBit1);
+INCLUDE_ASM(fldCameraCheckEndDoorControl);
+INCLUDE_ASM(fldCameraSetPosAndTarget);
+INCLUDE_ASM(fldCameraGetChanceState);
+INCLUDE_ASM(fldCameraGetShakeSpeed);
+INCLUDE_ASM(fldCameraGetShakeScale);
+INCLUDE_ASM(fldCameraShakeStart);
+INCLUDE_ASM(fldCameraShakeSetSpeed);
+INCLUDE_ASM(fldCameraShakeSetScale);
+INCLUDE_ASM(fldCameraShakeSetPreset);
+INCLUDE_ASM(fldCameraSetShake);
+INCLUDE_ASM(fldCameraSetLock);
+INCLUDE_ASM(fldCameraFollowControl);
+INCLUDE_ASM(fldCameraCalcBuf);
+INCLUDE_ASM(fldCameraInterpStart);
+INCLUDE_ASM(fldCameraInterpUpdate);
+INCLUDE_ASM(fldCameraInterpShutdown);
+INCLUDE_ASM(fldCameraMakeInterpSParam);
+INCLUDE_ASM(fldCameraPointControl);
+INCLUDE_ASM(pointCtrlUpdate);
+INCLUDE_ASM(pointCtrlMulRatio);
+INCLUDE_ASM(pathCtrlUpdate);
+INCLUDE_ASM(normalRotateUpdate);
+INCLUDE_ASM(fldCameraCalcOrbitPos);
+INCLUDE_ASM(fldAlertEffRender);
+INCLUDE_ASM(fldEffectGlitchDraw);

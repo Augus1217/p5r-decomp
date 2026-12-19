@@ -2,20 +2,21 @@
 #include "app/device/nx/savedata/appSaveCalendarTableSub.h"
 #include "app/data/datGlobal.h"
 
-INCLUDE_ASM(_ZN23appSaveCalendarTableSub9SetBufferEPvm); // __int64 appSaveCalendarTableSub::SetBuffer(appSaveCalendarTableSub *this, __int64, unsigned __int64)
-INCLUDE_ASM(_ZN23appSaveCalendarTableSub11GetDataSizeEv); // unsigned __int64 appSaveCalendarTableSub::GetDataSize(appSaveCalendarTableSub *this)
+INCLUDE_ASM(_ZN23appSaveCalendarTableSub9SetBufferEPvm);
+INCLUDE_ASM(_ZN23appSaveCalendarTableSub11GetDataSizeEv);
+
 bool appSaveCalendarTableSub::Store()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    void *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         s32 id = m_Index;
         if (id != 0)
         {
-            s64 end = (s64)datGlobalStoreCalendar(47, id, (datGlobalCalendarBlob *)buf);
-            if (end != 0)
+            u8 *end = (u8 *)datGlobalStoreCalendar(47, id, (datGlobalCalendarBlob *)buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= GetDataSize())
+                if ((u64)(end - (u8 *)buf) <= GetDataSize())
                 {
                     return true;
                 }
@@ -24,18 +25,19 @@ bool appSaveCalendarTableSub::Store()
     }
     return false;
 }
+
 bool appSaveCalendarTableSub::Load()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    void *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         s32 id = m_Index;
         if (id != 0)
         {
-            s64 end = datGlobalLoadCalendar(47, id, (void *)buf);
-            if (end != 0)
+            u8 *end = datGlobalLoadCalendar(47, id, buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= GetDataSize())
+                if ((u64)(end - (u8 *)buf) <= GetDataSize())
                 {
                     return true;
                 }
@@ -44,19 +46,15 @@ bool appSaveCalendarTableSub::Load()
     }
     return false;
 }
-#ifdef NON_MATCHING
-// 9/14 words differ
-s64 appSaveCalendarTableSub::SwapEndian()
+
+bool appSaveCalendarTableSub::SwapEndian()
 {
     datGlobalCalendarBlob *blob = (datGlobalCalendarBlob *)m_pBuffer;
     if (blob == nullptr)
     {
-        return 0;
+        return false;
     }
     blob->calYear = __builtin_bswap16(blob->calYear);
     blob->calDay = __builtin_bswap16(blob->calDay);
-    return 1;
+    return true;
 }
-#else
-INCLUDE_ASM(_ZN23appSaveCalendarTableSub10SwapEndianEv); // __int64 appSaveCalendarTableSub::SwapEndian(appSaveCalendarTableSub *this)
-#endif

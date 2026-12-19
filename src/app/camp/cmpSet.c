@@ -1,72 +1,107 @@
 #include "include_asm.h"
 #include "app/camp/cmpSet.h"
+#include "app/data/datUnit.h"
+#include "app/data/datGlobal.h"
 
-INCLUDE_ASM(cmpGetUnitAccessorySkill); // __int64 cmpGetUnitAccessorySkill(__int64 a1)
-INCLUDE_ASM(datGetPlayerOperation); // __int64 datGetPlayerOperation(__int64 playerId)
-INCLUDE_ASM(datSetPlayerOperation); // __int64 datSetPlayerOperation(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpGetUnitObservation); // __int64 cmpGetUnitObservation(__int64 a1)
-INCLUDE_ASM(cmpGetUnitBulletMax); // __int64 cmpGetUnitBulletMax(__int64 a1)
-INCLUDE_ASM(cmpGetUnitState); // __int64 cmpGetUnitState(__int64 a1)
-INCLUDE_ASM(cmpClearChallengeExt); // __int64 cmpClearChallengeExt()
-INCLUDE_ASM(datSwapChallengeExt); // void datSwapChallengeExt(__int64)
-INCLUDE_ASM(gameChallengeExtCopyOut); // __int64 gameChallengeExtCopyOut(__int64 dst)
-INCLUDE_ASM(gameChallengeExtCopyIn); // __int64 gameChallengeExtCopyIn(__int64 src)
-INCLUDE_ASM(cmpSetChallengeFlag); // __int64 cmpSetChallengeFlag(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(cmpMiscCheckChallengeFlag); // __int64 cmpMiscCheckChallengeFlag(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldProcOkMenuInit); // unsigned int *fldProcOkMenuInit(fldSelectHolder *)
-INCLUDE_ASM(fldYesNoMenuOpen); // unsigned int *fldYesNoMenuOpen(fldYesNoMenuOpenParam *)
-INCLUDE_ASM(gameMsgPanelTaskStart); // __int64 gameMsgPanelTaskStart(__int64 a1)
-INCLUDE_ASM(fldYesNoMenuUpdate); // __int64 fldYesNoMenuUpdate(gfdTask *a1)
-INCLUDE_ASM(cmpMsgPanelTaskEnd); // __int64 cmpMsgPanelTaskEnd(gfdTask *)
-INCLUDE_ASM(cmpFreeAllBuffers); // void cmpFreeAllBuffers(cmpMsgPanelWork *)
-INCLUDE_ASM(cmpMsgPanelTaskStartDefault); // char *cmpMsgPanelTaskStartDefault(gfdTask *)
-INCLUDE_ASM(j_gfdTaskKill_0); // __int64 j_gfdTaskKill_0(__int64 a1)
-INCLUDE_ASM(fldPanelEntryInit); // void fldPanelEntryInit(fldPersonaStatusPanelView *, char, char)
-INCLUDE_ASM(cmpMsgPanelSetString); // __int64 cmpMsgPanelSetString(fldPersonaStatusPanelView *, __int16, __int64)
-INCLUDE_ASM(cmpPersonaStatusPanelSetShow); // void cmpPersonaStatusPanelSetShow(fldPersonaStatusPanelView *, __int16)
-INCLUDE_ASM(fldPanelEntryReset); // void fldPanelEntryReset(fldPersonaStatusPanelView *, char)
-INCLUDE_ASM(fldPanelEntryUpdate); // bool fldPanelEntryUpdate(fldPersonaStatusPanelView *)
-INCLUDE_ASM(shdPersonaTaskClearFlag); // void shdPersonaTaskClearFlag(shdPersonaTaskFlags *)
-INCLUDE_ASM(fldPanelEntryDraw); // __int64 fldPanelEntryDraw(fldPersonaStatusPanelView *)
-INCLUDE_ASM(fldYesNoMenuDraw); // void fldYesNoMenuDraw(__int64, fldYesNoMenuDrawWork *)
-INCLUDE_ASM(cmpDrawPolyOutline); // void cmpDrawPolyOutline(__int64, int, unsigned __int8, unsigned __int8, unsigned __int8, unsigned __int8, void *, float, float, float)
-INCLUDE_ASM(fldYesNoMenuDrawOption); // void fldYesNoMenuDrawOption(fldYesNoMenuDrawWork *, unsigned __int8, unsigned int, unsigned int, float, float, float)
-INCLUDE_ASM(_ZN11appLoadTaskD1Ev); // unsigned int *appLoadTask::~appLoadTask(appLoadTask *)
-INCLUDE_ASM(_ZN11appLoadTaskD0Ev); // __int64 appLoadTask::~appLoadTask(appLoadTask *)
-INCLUDE_ASM(_ZN17appLoadTaskRunnerC1El); // void appLoadTaskRunner::appLoadTaskRunner(fldLoadRunnerState *, __int64)
-INCLUDE_ASM(_ZN16gameSkillObjListD1Ev); // unsigned int *gameSkillObjList::~gameSkillObjList(fldLoadRunnerState *)
-INCLUDE_ASM(_ZN17appLoadTaskRunner7DestroyEv); // unsigned int *appLoadTaskRunner::Destroy(appLoadTaskRunner *this)
-INCLUDE_ASM(cmpPlaySkillUserSelectSound); // unsigned int *cmpPlaySkillUserSelectSound(__int64, cmpSkillTargetList *, char)
-INCLUDE_ASM(criatomplayerpool_search_free_player_0); // unsigned int *criatomplayerpool_search_free_player_0(cmpSequence *, const char *, gameRainTexture_t *, char)
-INCLUDE_ASM(cmpItemUserSelect); // __int64 cmpItemUserSelect(__int64 a1, cmpItemUserSelectData *, __int64 a3)
-INCLUDE_ASM(cmpBattleUserSelect); // __int64 cmpBattleUserSelect(cmpSequence *sequence, gameRainTexture_t *select)
-INCLUDE_ASM(cmpSequenceReleaseRef); // unsigned int *cmpSequenceReleaseRef(cmpSequenceState_t *)
-INCLUDE_ASM(cmpSequenceGetRef); // float __usercall cmpSequenceGetRef(cmpSequence *a1, _QWORD *a2)
-INCLUDE_ASM(cmpInputListCancel); // void cmpInputListCancel(cmpInputList *)
-INCLUDE_ASM(cmpInputListRelease); // void cmpInputListRelease(cmpInputList *)
-INCLUDE_ASM(cmpInputSlotRelease); // void cmpInputSlotRelease(cmpInputSlot *slot, char cancel)
-INCLUDE_ASM(cmpSequenceStep); // __int64 cmpSequenceStep(utlListCtrlWork_s *, _DWORD *, __int64, cmpSequenceState_t *, int, char)
-INCLUDE_ASM(cmpSkillListCreate); // unsigned int *cmpSkillListCreate(__int64 *, cmpSkillListInput *)
-INCLUDE_ASM(cmpSkillGetRef); // __int64 __usercall cmpSkillGetRef(cmpSkillRefSource *, _QWORD *pResult)
-INCLUDE_ASM(cmpGetSkillSlot); // __int64 cmpGetSkillSlot(cmpSkillRefs *refs)
-INCLUDE_ASM(cmpSkillReleaseRefs); // unsigned int *cmpSkillReleaseRefs(cmpSkillRefs *)
-INCLUDE_ASM(cmpEffectTask); // __int64 cmpEffectTask(gfdTask *a1)
-INCLUDE_ASM(fldYesNoMenuEnd); // __int64 fldYesNoMenuEnd(gfdTask *)
-INCLUDE_ASM(cmpPartyEffectInit); // __int64 cmpPartyEffectInit(gfdTask *, __int16, unsigned __int16)
-INCLUDE_ASM(cmpCampCharWorkCreate); // __int64 cmpCampCharWorkCreate()
-INCLUDE_ASM(cmpCharStateInit); // void cmpCharStateInit(cmpCharState *)
-INCLUDE_ASM(btlSetSwayMode); // __int64 btlSetSwayMode(fldPanelStampClear *, __int64 a2)
-INCLUDE_ASM(j_gfdMemFree); // __int64 j_gfdMemFree(__int64 a1)
-INCLUDE_ASM(cmpPartyPanelInit); // void cmpPartyPanelInit(fldPanelStampReset *)
-INCLUDE_ASM(cmpSetWordFlags); // void cmpSetWordFlags(_WORD *, __int16, char)
-INCLUDE_ASM(cmpPartyPanelSetCursor); // void cmpPartyPanelSetCursor(fldPanelStampRange *, __int16)
-INCLUDE_ASM(cmpSetPageIndex); // void cmpSetPageIndex(cmpMainStateWork *, __int16)
-INCLUDE_ASM(cmpSetPageCursor); // void cmpSetPageCursor(cmpPageCursor *, __int16)
-INCLUDE_ASM(cmpSetPageScroll); // void cmpSetPageScroll(cmpPageScroll *, __int16)
-INCLUDE_ASM(btlSetActive); // void btlSetActive(fldPanelStampFlag *, char)
-INCLUDE_ASM(cmpSetPagePos); // void cmpSetPagePos(cmpPageLayout *, float, float)
-INCLUDE_ASM(cmpPartyPanelSetSlotId); // void cmpPartyPanelSetSlotId(__int64, unsigned __int16, __int16)
-INCLUDE_ASM(cmpSetEntryPos); // void cmpSetEntryPos(__int64, unsigned __int16, float, float)
-INCLUDE_ASM(btlSetSlotField); // void btlSetSlotField(__int64, unsigned __int16, __int16)
-INCLUDE_ASM(cmpPartyPanelSetSlotFlag); // void cmpPartyPanelSetSlotFlag(__int64, unsigned __int16, char)
-INCLUDE_ASM(cmpSetTabIndex); // void cmpSetTabIndex(cmpTabState *, unsigned __int16)
+INCLUDE_ASM(cmpGetUnitAccessorySkill);
+#ifdef NON_MATCHING
+// 4/7 words differ
+s64 datGetPlayerOperation(s64 playerId)
+{
+    return datGetOperation(datGetPlayerUnit(playerId));
+}
+#else
+INCLUDE_ASM(datGetPlayerOperation);
+#endif
+
+INCLUDE_ASM(datSetPlayerOperation);
+s64 cmpGetUnitObservation(s64 a1)
+{
+    return datGetObservation(datGetPlayerUnit(a1));
+}
+
+INCLUDE_ASM(cmpGetUnitBulletMax);
+s64 cmpGetUnitState(s64 a1)
+{
+    return datUnitFillBullet(datGetPlayerUnit(a1));
+}
+
+INCLUDE_ASM(cmpClearChallengeExt);
+INCLUDE_ASM(datSwapChallengeExt);
+INCLUDE_ASM(gameChallengeExtCopyOut);
+INCLUDE_ASM(gameChallengeExtCopyIn);
+INCLUDE_ASM(cmpSetChallengeFlag);
+INCLUDE_ASM(cmpMiscCheckChallengeFlag);
+INCLUDE_ASM(fldProcOkMenuInit);
+INCLUDE_ASM(fldYesNoMenuOpen);
+INCLUDE_ASM(gameMsgPanelTaskStart);
+INCLUDE_ASM(fldYesNoMenuUpdate);
+INCLUDE_ASM(cmpMsgPanelTaskEnd);
+INCLUDE_ASM(cmpFreeAllBuffers);
+INCLUDE_ASM(cmpMsgPanelTaskStartDefault);
+INCLUDE_ASM(j_gfdTaskKill_0);
+INCLUDE_ASM(fldPanelEntryInit);
+INCLUDE_ASM(cmpMsgPanelSetString);
+INCLUDE_ASM(cmpPersonaStatusPanelSetShow);
+INCLUDE_ASM(fldPanelEntryReset);
+INCLUDE_ASM(fldPanelEntryUpdate);
+INCLUDE_ASM(shdPersonaTaskClearFlag);
+INCLUDE_ASM(fldPanelEntryDraw);
+INCLUDE_ASM(fldYesNoMenuDraw);
+INCLUDE_ASM(cmpDrawPolyOutline);
+INCLUDE_ASM(fldYesNoMenuDrawOption);
+INCLUDE_ASM(_ZN11appLoadTaskD1Ev);
+INCLUDE_ASM(_ZN11appLoadTaskD0Ev);
+INCLUDE_ASM(_ZN17appLoadTaskRunnerC1El);
+INCLUDE_ASM(_ZN16gameSkillObjListD1Ev);
+INCLUDE_ASM(_ZN17appLoadTaskRunner7DestroyEv);
+INCLUDE_ASM(cmpPlaySkillUserSelectSound);
+INCLUDE_ASM(criatomplayerpool_search_free_player_0);
+INCLUDE_ASM(cmpItemUserSelect);
+INCLUDE_ASM(cmpBattleUserSelect);
+INCLUDE_ASM(cmpSequenceReleaseRef);
+INCLUDE_ASM(cmpSequenceGetRef);
+INCLUDE_ASM(cmpInputListCancel);
+INCLUDE_ASM(cmpInputListRelease);
+INCLUDE_ASM(cmpInputSlotRelease);
+INCLUDE_ASM(cmpSequenceStep);
+INCLUDE_ASM(cmpSkillListCreate);
+INCLUDE_ASM(cmpSkillGetRef);
+s64 cmpGetSkillSlot(cmpSkillRefs *refs)
+{
+    return (s64)&refs->pRefSlot;
+}
+
+INCLUDE_ASM(cmpSkillReleaseRefs);
+INCLUDE_ASM(cmpEffectTask);
+INCLUDE_ASM(fldYesNoMenuEnd);
+INCLUDE_ASM(cmpPartyEffectInit);
+INCLUDE_ASM(cmpCampCharWorkCreate);
+INCLUDE_ASM(cmpCharStateInit);
+INCLUDE_ASM(btlSetSwayMode);
+INCLUDE_ASM(j_gfdMemFree);
+INCLUDE_ASM(cmpPartyPanelInit);
+INCLUDE_ASM(cmpSetWordFlags);
+void cmpPartyPanelSetCursor(fldPanelStampRange *a0, s16 a1)
+{
+    a0->value = a1;
+}
+
+void cmpSetPageIndex(cmpMainStateWork *a0, s16 a1)
+{
+    a0->state = a1;
+}
+
+INCLUDE_ASM(cmpSetPageCursor);
+INCLUDE_ASM(cmpSetPageScroll);
+void btlSetActive(fldPanelStampFlag *a0, char a1)
+{
+    a0->enabled = a1 & 1;
+}
+
+INCLUDE_ASM(cmpSetPagePos);
+INCLUDE_ASM(cmpPartyPanelSetSlotId);
+INCLUDE_ASM(cmpSetEntryPos);
+INCLUDE_ASM(btlSetSlotField);
+INCLUDE_ASM(cmpPartyPanelSetSlotFlag);
+INCLUDE_ASM(cmpSetTabIndex);

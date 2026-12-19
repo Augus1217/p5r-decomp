@@ -1,83 +1,109 @@
 #include "include_asm.h"
 #include "app/field/enemy/fldEnemyBase.h"
+#include "app/field/fldUnit.h"
 
-INCLUDE_ASM(fldEmyBasePathEntry); // int fldEmyBasePathEntry(fldEnemyBaseObj *)
-INCLUDE_ASM(fldEmyBasePathRun); // int fldEmyBasePathRun(fldEmyBasePathCtx *, long double deltaTime)
-INCLUDE_ASM(fldEmyBaseUpdateStopTimer); // void fldEmyBaseUpdateStopTimer(fldEmyBaseStopState *, float)
-INCLUDE_ASM(fldEmyBaseGreetUpdate); // void fldEmyBaseGreetUpdate(fldEmyBaseEntity *entity, float dt)
-INCLUDE_ASM(fldEmyBasePathExit); // int fldEmyBasePathExit(fldUnit_t *pData)
-INCLUDE_ASM(fldEmyBasePathTrans); // __int64 fldEmyBasePathTrans(fldUnit_t *a1)
-INCLUDE_ASM(fldEmyBaseIsSighted); // __int64 fldEmyBaseIsSighted(fldEmyBaseSight *)
-INCLUDE_ASM(fldEmyBaseCheckTrans); // __int64 fldEmyBaseCheckTrans(fldMainWork_t *, fldUnit_t *, fldEmyBaseUnit *)
-INCLUDE_ASM(fldEmyBaseAreaEntry); // int fldEmyBaseAreaEntry(fldEnemyBaseObj *)
-INCLUDE_ASM(fldEmyBaseAreaRun); // int fldEmyBaseAreaRun(fldEmyBaseAreaCtx *, long double deltaTime)
-INCLUDE_ASM(fldEmyBaseAreaExit); // int fldEmyBaseAreaExit(fldUnit_t *pData)
-INCLUDE_ASM(fldEmyBaseAreaTrans_0); // __int64 fldEmyBaseAreaTrans_0(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseLockOnUpdate); // __int64 fldEmyBaseLockOnUpdate(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseWaitRun); // int fldEmyBaseWaitRun(fldEmyBaseUnit *, float deltaTime)
-INCLUDE_ASM(fldEmyBaseWaitExit); // int fldEmyBaseWaitExit(fldEmyBaseUnit *)
-INCLUDE_ASM(fldEmyBaseWaitTrans); // int fldEmyBaseWaitTrans(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseFindEntry); // int fldEmyBaseFindEntry(fldUnit_t *pData)
-INCLUDE_ASM(fldEmyBaseSetValue); // __int64 fldEmyBaseSetValue(fldEmyBaseValue *, float)
-INCLUDE_ASM(fldEmyBaseFindRun); // int fldEmyBaseFindRun(fldEmyBaseInitUnit *, float deltaTime)
-INCLUDE_ASM(fldEmyBaseFindExit); // int fldEmyBaseFindExit(fldEmyBaseUnit *)
-INCLUDE_ASM(fldEmyBaseFindTrans); // int fldEmyBaseFindTrans(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseHearEntry); // int fldEmyBaseHearEntry(fldUnit_t *pData)
-INCLUDE_ASM(fldEmyBaseHearRun); // int fldEmyBaseHearRun(fldEmyBaseInitUnit *, float deltaTime)
-INCLUDE_ASM(fldEmyBaseHearExit); // int fldEmyBaseHearExit(fldEmyBaseUnit *)
-INCLUDE_ASM(lookAtUpdate); // __int64 lookAtUpdate(fldUnit_t *a1)
-INCLUDE_ASM(fldEmyBaseInitHitAttr); // __int64 fldEmyBaseInitHitAttr(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseAreaTrans); // __int64 fldEmyBaseAreaTrans(fldEmyBaseAreaTransCtx *, float)
-INCLUDE_ASM(fldEmyBaseNop); // __int64 fldEmyBaseNop()
-INCLUDE_ASM(fldEmyBaseGetTransState); // __int64 fldEmyBaseGetTransState(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseCheckApproachPos); // __int64 fldEmyBaseCheckApproachPos(fldEmyBaseApproachUnit *)
-INCLUDE_ASM(fldEmyBaseInStart); // __int64 fldEmyBaseInStart(fldUnit_t *unit)
-INCLUDE_ASM(fldEmyBaseNoopUpdate); // __int64 fldEmyBaseNoopUpdate()
-INCLUDE_ASM(fldEmyBaseNoopDraw); // __int64 fldEmyBaseNoopDraw()
-INCLUDE_ASM(j_fldEmyMiscGetWalkState); // __int64 j_fldEmyMiscGetWalkState(__int64 a1)
-INCLUDE_ASM(fldEmyBaseExit); // __int64 fldEmyBaseExit(fldEmyBaseExitUnit *)
-INCLUDE_ASM(fldEmyBaseNoopEnter); // __int64 fldEmyBaseNoopEnter()
-INCLUDE_ASM(fldEmyBaseShow); // __int64 fldEmyBaseShow(fldEmyBaseShowUnit *)
-INCLUDE_ASM(fldEmyBaseSummonTrans); // __int64 fldEmyBaseSummonTrans(fldEmyBaseUnit *)
-INCLUDE_ASM(fldEmyBaseMove); // __int64 fldEmyBaseMove(fldUnit_t *unit)
-INCLUDE_ASM(fldEmyBaseCheckNearBG); // __int64 fldEmyBaseCheckNearBG(fldMainWork_t *work, _VmathVector3 *)
-INCLUDE_ASM(fldEmyBaseUpdateInOut); // __int64 fldEmyBaseUpdateInOut(fldEmyBaseInOutUnit *, float)
-INCLUDE_ASM(fldEmyBaseStartAppearEffect); // void fldEmyBaseStartAppearEffect(fldEmyBaseEffectWork *, fldUnit_t *, unsigned int)
-INCLUDE_ASM(fldEmyBaseInExit); // int fldEmyBaseInExit(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseInTrans); // int fldEmyBaseInTrans(fldEmyBaseUnit *)
-INCLUDE_ASM(fldEmyBaseOutEntry); // int fldEmyBaseOutEntry(fldEmyBaseLeaveCtx *)
-INCLUDE_ASM(fldEmyBaseOutRun); // int fldEmyBaseOutRun(fldEmyBaseInitUnit *, float deltaTime)
-INCLUDE_ASM(fldEmyBaseOutExit); // int fldEmyBaseOutExit(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseOutTrans); // int fldEmyBaseOutTrans(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseApprEntry); // int fldEmyBaseApprEntry(fldEmyBaseInOutUnit *)
-INCLUDE_ASM(fldEmyBaseApprRun); // int fldEmyBaseApprRun(fldEmyBaseLeaveCtx *, float deltaTime)
-INCLUDE_ASM(fldEmyBaseApprExit); // int fldEmyBaseApprExit(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseApprTrans); // int fldEmyBaseApprTrans(fldEmyBaseUnit *)
-INCLUDE_ASM(fldEmyBaseLeaveEntry); // int fldEmyBaseLeaveEntry(fldEmyBaseLeaveCtx *)
-INCLUDE_ASM(fldEmyBaseLeaveRun); // int fldEmyBaseLeaveRun(fldEmyBaseInitUnit *, float deltaTime)
-INCLUDE_ASM(fldEmyBaseLeaveExit); // int fldEmyBaseLeaveExit(fldEmyBaseShowUnit *)
-INCLUDE_ASM(fldEmyBaseLeaveTrans); // int fldEmyBaseLeaveTrans(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseNtcEntry); // int fldEmyBaseNtcEntry(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseNtcRun); // int fldEmyBaseNtcRun(fldEmyBaseInitUnit *, float deltaTime)
-INCLUDE_ASM(fldEmyBaseNtcExit); // int fldEmyBaseNtcExit(fldEmyBaseUnit *)
-INCLUDE_ASM(fldEmyBaseNtcTrans); // int fldEmyBaseNtcTrans(fldEmyBaseExitUnit *)
-INCLUDE_ASM(fldEmyBaseIdleEntry); // __int64 fldEmyBaseIdleEntry(fldEmyBaseUnit *)
-INCLUDE_ASM(fldEmyBaseIdleRun); // __int64 fldEmyBaseIdleRun(fldEmyBaseUnit *, float)
-INCLUDE_ASM(fldEmyBaseTickTimer); // bool fldEmyBaseTickTimer(fldEmyBaseTimer *, float)
-INCLUDE_ASM(fldEmyBaseStopTask); // __int64 fldEmyBaseStopTask(fldEmyBaseUnit *)
-INCLUDE_ASM(fldEmyBaseApproachTrans); // __int64 fldEmyBaseApproachTrans(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseCheckTimeOver); // bool fldEmyBaseCheckTimeOver(fldEmyBaseTimeTimer *)
-INCLUDE_ASM(fldEmyBaseClearTimer); // void fldEmyBaseClearTimer(fldEmyBaseTimerReset *)
-INCLUDE_ASM(fldEmyBaseAppear); // __int64 fldEmyBaseAppear(fldEmyBaseAppearUnit *)
-INCLUDE_ASM(fldEmyBaseUpdateAlertTimer); // __int64 fldEmyBaseUpdateAlertTimer(fldEmyBaseInitUnit *, float)
-INCLUDE_ASM(fldEmyBaseEndTask); // __int64 fldEmyBaseEndTask(fldEmyBaseUnit *)
-INCLUDE_ASM(fldEmyBaseUpdateState); // __int64 fldEmyBaseUpdateState(fldUnit_t *unit)
-INCLUDE_ASM(fldEmyBaseNtcEntry_0); // float fldEmyBaseNtcEntry_0(fldEmyBaseNoticeOwner *)
-INCLUDE_ASM(fldEmyBaseLookRun); // __int64 fldEmyBaseLookRun(fldEmyBaseInitUnit *, float)
-INCLUDE_ASM(fldEmyBaseDisableLayout); // __int64 fldEmyBaseDisableLayout(fldEmyBaseLayoutOwner *)
-INCLUDE_ASM(fldEmyBaseGreetTrans); // __int64 fldEmyBaseGreetTrans(fldEmyBaseEntity *entity)
-INCLUDE_ASM(fldEmyBaseInit); // void fldEmyBaseInit(fldEmyBase_t *pEmyBase)
-INCLUDE_ASM(fldEmyBaseTerm); // void fldEmyBaseTerm(fldEmyBase_t *pEmyBase)
-INCLUDE_ASM(fldEmyBaseSetPause); // __int64 fldEmyBaseSetPause(fldEmyBaseFlags *, char)
-INCLUDE_ASM(fldEmyBaseClearStateBits); // void fldEmyBaseClearStateBits(fldEmyBaseStateBits *)
-INCLUDE_ASM(fldEmyBaseReleaseTask); // void fldEmyBaseReleaseTask(fldEmyBaseTask *, char)
+INCLUDE_ASM(fldEmyBasePathEntry);
+INCLUDE_ASM(fldEmyBasePathRun);
+INCLUDE_ASM(fldEmyBaseUpdateStopTimer);
+INCLUDE_ASM(fldEmyBaseGreetUpdate);
+s32 fldEmyBasePathExit(fldUnit_t *pData)
+{
+    fldUnitClearFlag(pData, 1);
+    fldUnitSetMoveRatio((fldUnitMotionSlot *)pData, 2, 1.0f);
+    return 0;
+}
+
+INCLUDE_ASM(fldEmyBasePathTrans);
+INCLUDE_ASM(fldEmyBaseIsSighted);
+INCLUDE_ASM(fldEmyBaseCheckTrans);
+INCLUDE_ASM(fldEmyBaseAreaEntry);
+INCLUDE_ASM(fldEmyBaseAreaRun);
+s32 fldEmyBaseAreaExit(fldUnit_t *pData)
+{
+    fldUnitClearFlag(pData, 1);
+    fldUnitSetMoveRatio((fldUnitMotionSlot *)pData, 2, 1.0f);
+    return 0;
+}
+
+INCLUDE_ASM(fldEmyBaseAreaTrans_0);
+INCLUDE_ASM(fldEmyBaseLockOnUpdate);
+INCLUDE_ASM(fldEmyBaseWaitRun);
+INCLUDE_ASM(fldEmyBaseWaitExit);
+INCLUDE_ASM(fldEmyBaseWaitTrans);
+INCLUDE_ASM(fldEmyBaseFindEntry);
+s64 fldEmyBaseSetValue(fldEmyBaseValue *a0, f32 a1)
+{
+    a0->value = a1;
+    return (s64)a0;
+}
+
+INCLUDE_ASM(fldEmyBaseFindRun);
+INCLUDE_ASM(fldEmyBaseFindExit);
+INCLUDE_ASM(fldEmyBaseFindTrans);
+INCLUDE_ASM(fldEmyBaseHearEntry);
+INCLUDE_ASM(fldEmyBaseHearRun);
+INCLUDE_ASM(fldEmyBaseHearExit);
+INCLUDE_ASM(lookAtUpdate);
+INCLUDE_ASM(fldEmyBaseInitHitAttr);
+INCLUDE_ASM(fldEmyBaseAreaTrans);
+INCLUDE_ASM(fldEmyBaseNop);
+INCLUDE_ASM(fldEmyBaseGetTransState);
+INCLUDE_ASM(fldEmyBaseCheckApproachPos);
+INCLUDE_ASM(fldEmyBaseInStart);
+INCLUDE_ASM(fldEmyBaseNoopUpdate);
+INCLUDE_ASM(fldEmyBaseNoopDraw);
+INCLUDE_ASM(j_fldEmyMiscGetWalkState);
+INCLUDE_ASM(fldEmyBaseExit);
+INCLUDE_ASM(fldEmyBaseNoopEnter);
+INCLUDE_ASM(fldEmyBaseShow);
+INCLUDE_ASM(fldEmyBaseSummonTrans);
+INCLUDE_ASM(fldEmyBaseMove);
+INCLUDE_ASM(fldEmyBaseCheckNearBG);
+INCLUDE_ASM(fldEmyBaseUpdateInOut);
+INCLUDE_ASM(fldEmyBaseStartAppearEffect);
+INCLUDE_ASM(fldEmyBaseInExit);
+INCLUDE_ASM(fldEmyBaseInTrans);
+INCLUDE_ASM(fldEmyBaseOutEntry);
+INCLUDE_ASM(fldEmyBaseOutRun);
+INCLUDE_ASM(fldEmyBaseOutExit);
+INCLUDE_ASM(fldEmyBaseOutTrans);
+INCLUDE_ASM(fldEmyBaseApprEntry);
+INCLUDE_ASM(fldEmyBaseApprRun);
+INCLUDE_ASM(fldEmyBaseApprExit);
+INCLUDE_ASM(fldEmyBaseApprTrans);
+INCLUDE_ASM(fldEmyBaseLeaveEntry);
+INCLUDE_ASM(fldEmyBaseLeaveRun);
+INCLUDE_ASM(fldEmyBaseLeaveExit);
+INCLUDE_ASM(fldEmyBaseLeaveTrans);
+INCLUDE_ASM(fldEmyBaseNtcEntry);
+INCLUDE_ASM(fldEmyBaseNtcRun);
+INCLUDE_ASM(fldEmyBaseNtcExit);
+INCLUDE_ASM(fldEmyBaseNtcTrans);
+INCLUDE_ASM(fldEmyBaseIdleEntry);
+INCLUDE_ASM(fldEmyBaseIdleRun);
+INCLUDE_ASM(fldEmyBaseTickTimer);
+INCLUDE_ASM(fldEmyBaseStopTask);
+INCLUDE_ASM(fldEmyBaseApproachTrans);
+INCLUDE_ASM(fldEmyBaseCheckTimeOver);
+void fldEmyBaseClearTimer(fldEmyBaseTimerReset *a0)
+{
+    a0->timer = 0;
+}
+
+INCLUDE_ASM(fldEmyBaseAppear);
+INCLUDE_ASM(fldEmyBaseUpdateAlertTimer);
+INCLUDE_ASM(fldEmyBaseEndTask);
+INCLUDE_ASM(fldEmyBaseUpdateState);
+INCLUDE_ASM(fldEmyBaseNtcEntry_0);
+INCLUDE_ASM(fldEmyBaseLookRun);
+INCLUDE_ASM(fldEmyBaseDisableLayout);
+INCLUDE_ASM(fldEmyBaseGreetTrans);
+INCLUDE_ASM(fldEmyBaseInit);
+INCLUDE_ASM(fldEmyBaseTerm);
+s64 fldEmyBaseSetPause(fldEmyBaseFlags * pLight, char enable)
+{
+    pLight->flags = (pLight->flags & ~1) | (enable & 1);
+}
+
+INCLUDE_ASM(fldEmyBaseClearStateBits);
+INCLUDE_ASM(fldEmyBaseReleaseTask);

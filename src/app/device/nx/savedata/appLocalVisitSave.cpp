@@ -3,58 +3,61 @@
 #include "app/field/fldLocalVisit.h"
 #include "app/battle/battle.h"
 
-INCLUDE_ASM(_ZN17appLocalVisitSave4InitElm); // __int64 appLocalVisitSave::Init(appLocalVisitSave *this, __int64, unsigned __int64)
-INCLUDE_ASM(_ZN17appLocalVisitSave7GetSizeEv); // __int64 appLocalVisitSave::GetSize(appLocalVisitSave *this)
+INCLUDE_ASM(_ZN17appLocalVisitSave4InitElm);
+INCLUDE_ASM(_ZN17appLocalVisitSave7GetSizeEv);
+
 bool appLocalVisitSave::Save()
 {
-    s64 data = m_pData;
-    bool result = false;
-    if (data != 0)
+    u32 *data = m_pData;
+    if (data != nullptr)
     {
         u32 count = m_Count;
         if (count != 0)
         {
-            s64 end = fldLocalVisitStateWrite(45, count, data);
-            if (end != 0)
+            u8 *end = fldLocalVisitStateWrite(45, count, (u8 *)data);
+            if (end != nullptr)
             {
-                if ((u64)(end - data) <= (u64)GetSize())
+                if ((u64)(end - (u8 *)data) <= (u64)GetSize())
                     return true;
             }
         }
     }
-    return result;
+    return false;
 }
+
 bool appLocalVisitSave::Load()
 {
-    s64 data = m_pData;
-    bool result = false;
-    if (data != 0)
+    u32 *data = m_pData;
+    if (data != nullptr)
     {
         u32 count = m_Count;
         if (count != 0)
         {
-            s64 end = fldLocalVisitStateRead(45, count, data);
-            if (end != 0)
+            u8 *end = fldLocalVisitStateRead(45, count, (u8 *)data);
+            if (end != nullptr)
             {
-                if ((u64)(end - data) <= (u64)GetSize())
+                if ((u64)(end - (u8 *)data) <= (u64)GetSize())
                     return true;
             }
         }
     }
-    return result;
+    return false;
 }
-u32 *appLocalVisitSave::ByteSwap()
+
+bool appLocalVisitSave::ByteSwap()
 {
-    u32 *data = (u32 *)m_pData;
+    u32 *data = m_pData;
     if (data != nullptr)
     {
         fldLocalVisitStateByteSwap(data);
-        return (u32 *)1;
+        return true;
     }
-    return data;
+    return false;
 }
-INCLUDE_ASM(_ZN12appSaveBlock4InitElm); // __int64 appSaveBlock::Init(gameDeviceCache *this, __int64, unsigned __int64)
-INCLUDE_ASM(_ZN15gameDeviceCache7GetSizeEv); // __int64 gameDeviceCache::GetSize(gameDeviceCache *this)
+
+INCLUDE_ASM(_ZN12appSaveBlock4InitElm);
+INCLUDE_ASM(_ZN15gameDeviceCache7GetSizeEv);
+
 bool gameDeviceCache::Validate()
 {
     s64 data = m_pBuffer;
@@ -74,6 +77,7 @@ bool gameDeviceCache::Validate()
     }
     return result;
 }
+
 bool gameDeviceCache::ValidateAlt()
 {
     s64 data = m_pBuffer;
@@ -93,4 +97,5 @@ bool gameDeviceCache::ValidateAlt()
     }
     return result;
 }
-INCLUDE_ASM(_ZN15gameDeviceCache10SwapEndianEv); // __int64 gameDeviceCache::SwapEndian(gameDeviceCache *this)
+
+INCLUDE_ASM(_ZN15gameDeviceCache10SwapEndianEv);

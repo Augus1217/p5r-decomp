@@ -1,29 +1,35 @@
 #include "include_asm.h"
 #include "target/core/src/utility/gfdStream.h"
+#include "target/ps3/src/kernel/gfdFile.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/utility/gfdItemArray.h"
 
-INCLUDE_ASM(gfdStreamOpen); // gfdStream *gfdStreamOpen(unsigned __int16, unsigned __int16, _QWORD *)
-INCLUDE_ASM(gfdStreamWriteBuffer); // __int64 gfdStreamWriteBuffer(gfdStream *, _QWORD, _QWORD)
-INCLUDE_ASM(gfdStreamReadInt32Array); // int gfdStreamReadInt32Array(gfdStream *pStream, gfdStream *ptr, unsigned int length)
-INCLUDE_ASM(gfdStreamSkip); // int gfdStreamSkip(gfdStream *pStream, unsigned int offset)
-INCLUDE_ASM(gfdStreamClose); // __int64 gfdStreamClose(gfdStream *)
-INCLUDE_ASM(gfdStreamRead); // int gfdStreamRead(gfdStream *pStream, void *pBuffer, unsigned int length)
-INCLUDE_ASM(gfdStreamSeek); // int gfdStreamSeek(gfdStream *pStream, int offset, unsigned int seekType)
-INCLUDE_ASM(gfdStreamGetSize); // __int64 gfdStreamGetSize(gfdStream *a1)
-INCLUDE_ASM(gfdStreamWrite); // int gfdStreamWrite(gfdStream *pStream, void *pBuffer, unsigned int length)
-INCLUDE_ASM(j_gfdStreamWriteBuffer); // __int64 j_gfdStreamWriteBuffer(gfdStream *, _QWORD, _QWORD)
-INCLUDE_ASM(gfdStreamWriteInt16Array); // int gfdStreamWriteInt16Array(gfdStream *pStream, __int16 *ptr, unsigned int length)
-INCLUDE_ASM(gfdStreamReadFloatArray); // int gfdStreamReadFloatArray(gfdStream *pStream, float *ptr, unsigned int length)
-INCLUDE_ASM(gfdStreamReadInt16Array); // int gfdStreamReadInt16Array(gfdStream *pStream, __int16 *ptr, unsigned int length)
-INCLUDE_ASM(gfdStreamReadChunkHeader); // __int64 gfdStreamReadChunkHeader(gfdStream *a1, _DWORD *a2)
-INCLUDE_ASM(gfdStreamReadUInt32); // __int64 gfdStreamReadUInt32(gfdStream *)
-INCLUDE_ASM(gfdStreamWriteChunkHeader); // int gfdStreamWriteChunkHeader(gfdStream *pStream, unsigned int chunkID, unsigned int size)
-INCLUDE_ASM(gfdStreamWriteUInt32); // int gfdStreamWriteUInt32(gfdStream *pStream, unsigned int val)
-INCLUDE_ASM(gfdStreamWriteFloat); // int gfdStreamWriteFloat(gfdStream *pStream, float val)
-INCLUDE_ASM(gfdStreamWriteInt32); // __int64 gfdStreamWriteInt32(gfdStream *, _QWORD)
-INCLUDE_ASM(gfdStreamWriteUInt16); // int gfdStreamWriteUInt16(gfdStream *pStream, unsigned __int16 val)
-INCLUDE_ASM(gfdStreamWriteUInt8); // int gfdStreamWriteUInt8(gfdStream *pStream, unsigned __int8 val)
-INCLUDE_ASM(gfdStreamReadFloat); // float gfdStreamReadFloat(gfdStream *)
-INCLUDE_ASM(gfdStreamReadInt32); // __int64 gfdStreamReadInt32(gfdStream *)
-INCLUDE_ASM(gfdStreamReadUInt16); // __int64 gfdStreamReadUInt16(gfdStream *)
-INCLUDE_ASM(gfdStreamReadUInt8); // __int64 gfdStreamReadUInt8(gfdStream *)
-INCLUDE_ASM(gfdStreamGetChunkHeaderSize); // __int64 gfdStreamGetChunkHeaderSize()
+INCLUDE_ASM(gfdStreamOpen);
+INCLUDE_ASM(gfdStreamWriteBuffer);
+INCLUDE_ASM(gfdStreamReadInt32Array);
+INCLUDE_ASM(gfdStreamSkip);
+INCLUDE_ASM(gfdStreamClose);
+INCLUDE_ASM(gfdStreamRead);
+INCLUDE_ASM(gfdStreamSeek);
+INCLUDE_ASM(gfdStreamGetSize);
+INCLUDE_ASM(gfdStreamWrite);
+INCLUDE_ASM(j_gfdStreamWriteBuffer);
+INCLUDE_ASM(gfdStreamWriteInt16Array);
+INCLUDE_ASM(gfdStreamReadFloatArray);
+INCLUDE_ASM(gfdStreamReadInt16Array);
+INCLUDE_ASM(gfdStreamReadChunkHeader);
+INCLUDE_ASM(gfdStreamReadUInt32);
+INCLUDE_ASM(gfdStreamWriteChunkHeader);
+INCLUDE_ASM(gfdStreamWriteUInt32);
+INCLUDE_ASM(gfdStreamWriteFloat);
+INCLUDE_ASM(gfdStreamWriteInt32);
+INCLUDE_ASM(gfdStreamWriteUInt16);
+INCLUDE_ASM(gfdStreamWriteUInt8);
+INCLUDE_ASM(gfdStreamReadFloat);
+INCLUDE_ASM(gfdStreamReadInt32);
+INCLUDE_ASM(gfdStreamReadUInt16);
+INCLUDE_ASM(gfdStreamReadUInt8);
+s32 gfdStreamGetChunkHeaderSize(void)
+{
+    return 16;
+}

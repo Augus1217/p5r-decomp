@@ -1,20 +1,125 @@
 #include "include_asm.h"
 #include "app/field/fldSmoke.h"
+#include "app/shared/shdPersona.h"
+#include "app/field/fldEffect.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
 
-INCLUDE_ASM(fldSmokeBallTaskUpdate); // __int64 fldSmokeBallTaskUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldSmokeBallTaskRelease); // __int64 fldSmokeBallTaskRelease(gfdTask *)
-INCLUDE_ASM(fldUnqActionSetParam); // __n128 fldUnqActionSetParam(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldUnqActionIsDone); // __int64 fldUnqActionIsDone(gfdTask *a1)
-INCLUDE_ASM(fldUnqActionSetAbort); // __int64 fldUnqActionSetAbort(gfdTask *result)
-INCLUDE_ASM(fldUnqActionIsPaused); // __int64 fldUnqActionIsPaused(gfdTask *a1)
-INCLUDE_ASM(fldUnqActionSetPaused); // __int64 fldUnqActionSetPaused(gfdTask *, _QWORD)
-INCLUDE_ASM(fldLocalCheckSmkBallEnd); // bool fldLocalCheckSmkBallEnd(gfdTask *a1)
-INCLUDE_ASM(fldLocalCheckSmkBall); // bool fldLocalCheckSmkBall(gfdTask *a1)
-INCLUDE_ASM(fldSmokeBallLoad); // gfdTask *fldSmokeBallLoad(fldSmokeBallInitWork *)
-INCLUDE_ASM(fldSmokeBallIsReady); // bool fldSmokeBallIsReady(fldSmokeBallReadyWork *)
-INCLUDE_ASM(fldSmokeBallSetDone); // void fldSmokeBallSetDone(fldSmokeBallWork *)
-INCLUDE_ASM(fldSmokeBallUpdateState); // __int64 fldSmokeBallUpdateState(fldSmokeBallUpdateWork *, float)
-INCLUDE_ASM(fldSmokeBallRestoreUnit); // appResrcUnit *fldSmokeBallRestoreUnit(fldSmokeBallEndWork *)
-INCLUDE_ASM(fldWeatherStart); // gfdTask *fldWeatherStart(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldNoop_1); // __int64 fldNoop_1()
-INCLUDE_ASM(fldWeatherEnd); // __int64 fldWeatherEnd(gfdTask *)
+#ifdef NON_MATCHING
+// 43/60 words differ
+s64 fldSmokeBallTaskUpdate(gfdTask *a1, f32 a2)
+{
+    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)a1->workData;
+    f32 frequency = gfdSceneGetFrequency(gfdRenderGetState(0));
+    switch (work->step)
+    {
+    case 0:
+        fldSmokeBallLoad((fldSmokeBallInitWork *)work);
+        work->step = 1;
+        // fallthrough
+    case 1:
+        if (!(work->flags & 1))
+        {
+            if (!fldSmokeBallIsReady((fldSmokeBallReadyWork *)work))
+            {
+                return 0;
+            }
+            work->flags |= 1;
+        }
+        if (!(work->flags & 2))
+        {
+            return 0;
+        }
+        work->step = 2;
+        // fallthrough
+    case 2:
+        fldSmokeBallSetDone((fldSmokeBallWork *)work);
+        work->step = 3;
+        // fallthrough
+    case 3:
+        if (work->flags < 0 || fldSmokeBallUpdateState(work, frequency * a2))
+        {
+            return 0;
+        }
+        work->step = 4;
+        // fallthrough
+    case 4:
+        fldSmokeBallRestoreUnit((fldSmokeBallEndWork *)work);
+        return -1;
+    default:
+        return 0;
+    }
+}
+#else
+INCLUDE_ASM(fldSmokeBallTaskUpdate);
+#endif
+
+INCLUDE_ASM(fldSmokeBallTaskRelease);
+INCLUDE_ASM(fldUnqActionSetParam);
+s32 fldUnqActionIsDone(gfdTask *a1)
+{
+    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)a1->workData;
+    return work->flags & 1;
+}
+
+INCLUDE_ASM(fldUnqActionSetAbort);
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 fldUnqActionIsPaused(gfdTask *a1)
+{
+    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)a1->workData;
+    return (work->flags & 4) != 0;
+}
+#else
+INCLUDE_ASM(fldUnqActionIsPaused);
+#endif
+
+#ifdef NON_MATCHING
+// 5/6 words differ
+s64 fldUnqActionSetPaused(gfdTask *a0, u64 a1)
+{
+    fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)a0->workData;
+    u16 paused;
+    if (a1 & 1)
+    {
+        paused = 0;
+    }
+    else
+    {
+        paused = 0x8000;
+    }
+    u16 flags = work->flags & 0x7FFF;
+    work->flags = paused | flags;
+    return (s64)a0;
+}
+#else
+INCLUDE_ASM(fldUnqActionSetPaused);
+#endif
+
+INCLUDE_ASM(fldLocalCheckSmkBallEnd);
+INCLUDE_ASM(fldLocalCheckSmkBall);
+INCLUDE_ASM(fldSmokeBallLoad);
+bool fldSmokeBallIsReady(fldSmokeBallReadyWork *a0)
+{
+    if (fldEPLCheckReady((gfdTask *)a0->pTask) & 1)
+    {
+        if (a0->pWaitFlags == NULL || (a0->pWaitFlags->flags & 1))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+void fldSmokeBallSetDone(fldSmokeBallWork *a0)
+{
+    a0->step = 1;
+}
+
+INCLUDE_ASM(fldSmokeBallUpdateState);
+INCLUDE_ASM(fldSmokeBallRestoreUnit);
+INCLUDE_ASM(fldWeatherStart);
+INCLUDE_ASM(fldNoop_1);
+INCLUDE_ASM(fldWeatherEnd);

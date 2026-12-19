@@ -1,99 +1,170 @@
 #include "include_asm.h"
 #include "app/sound/soundApp.h"
+#include "app/sound/soundManager.h"
 
-INCLUDE_ASM(soundAppBgmLoopDraw); // void soundAppBgmLoopDraw(__int64, soundAppBgmLoopDrawWork *)
-INCLUDE_ASM(soundAppBgmLoopUpdate); // __int64 soundAppBgmLoopUpdate(soundAppBgmLoopState *)
-INCLUDE_ASM(soundAppBgmLoopDrawDigits); // __int64 soundAppBgmLoopDrawDigits(soundAppBgmLoopDrawDigitsWork *, _QWORD, float, float, float)
-INCLUDE_ASM(soundAppRoyalCardShutdown); // void soundAppRoyalCardShutdown()
-INCLUDE_ASM(soundAppRoyalCardSetup); // void soundAppRoyalCardSetup(const char *pPath)
-INCLUDE_ASM(soundAppRoyalCardUpdate); // __int64 soundAppRoyalCardUpdate()
-INCLUDE_ASM(sndPakFree); // __int64 sndPakFree()
-INCLUDE_ASM(soundAppRoyalCardGetEntry); // int soundAppRoyalCardGetEntry(int cardId, int index, soundRoyalCardEntry *pEntry)
-INCLUDE_ASM(soundAppSetupVoiceStartFile); // void soundAppSetupVoiceStartFile()
-INCLUDE_ASM(soundAppSetupStartFile); // void soundAppSetupStartFile()
-INCLUDE_ASM(soundAppSyncStartFile); // char soundAppSyncStartFile()
-INCLUDE_ASM(soundAppPlayerCreateDefault); // sndAppPlayer *soundAppPlayerCreateDefault(unsigned int groupId, int soundId, int vol, int pan)
-INCLUDE_ASM(soundAppPlayerSetSeType); // void soundAppPlayerSetSeType(sndAppPlayer *pPlayer, int type)
-INCLUDE_ASM(soundAppPlayerSetBank); // void soundAppPlayerSetBank(sndAppPlayer *pPlayer, int bank)
-INCLUDE_ASM(soundAppSetBgmTable); // void soundAppSetBgmTable(soundAppBgmTable *)
-INCLUDE_ASM(soundAppSetBgmTableShutdown); // void soundAppSetBgmTableShutdown(int bClearId)
-INCLUDE_ASM(soundAppBswapBlock16); // void soundAppBswapBlock16(__int64)
-INCLUDE_ASM(soundAppRequestBgmByEquip); // void soundAppRequestBgmByEquip()
-INCLUDE_ASM(soundAppGetBgmRequestId); // __int64 soundAppGetBgmRequestId()
-INCLUDE_ASM(soundAppBgmRequestWait); // __int64 soundAppBgmRequestWait()
-INCLUDE_ASM(soundAppStopBgmRequest); // void soundAppStopBgmRequest()
-INCLUDE_ASM(soundAppPlayBGM); // void soundAppPlayBGM(int queID)
-INCLUDE_ASM(soundAppPlayBGMWithTime); // void soundAppPlayBGMWithTime(int queID, s64 startTime)
-INCLUDE_ASM(soundAppStopBGM); // void soundAppStopBGM()
-INCLUDE_ASM(soundAppFadeOutComSE); // void soundAppFadeOutComSE(int fadeoutTime)
-INCLUDE_ASM(soundAppFadeoutBGM); // void soundAppFadeoutBGM(int fadeoutFrame)
-INCLUDE_ASM(soundAppGetPlayBGMTime); // s64 soundAppGetPlayBGMTime()
-INCLUDE_ASM(soundAppComEnvPlay); // void soundAppComEnvPlay()
-INCLUDE_ASM(soundAppComEnvStop); // void soundAppComEnvStop()
-INCLUDE_ASM(soundAppPlayerUserCreate); // void soundAppPlayerUserCreate()
-INCLUDE_ASM(soundAppPlayerPlayVoice); // void soundAppPlayerPlayVoice(int, unsigned int)
-INCLUDE_ASM(soundAppPlayerPlayEnvVoice); // void soundAppPlayerPlayEnvVoice(int, unsigned int)
-INCLUDE_ASM(soundAppIsPlayingById); // __int64 soundAppIsPlayingById(unsigned int id)
-INCLUDE_ASM(soundAppResumeById); // __int64 soundAppResumeById(unsigned int id)
-INCLUDE_ASM(soundAppPlayerStopVoice); // void soundAppPlayerStopVoice(int groupId, unsigned int cueId)
-INCLUDE_ASM(soundAppStopGroup2); // __int64 soundAppStopGroup2(int groupId)
-INCLUDE_ASM(soundAppPlayerGetTime); // __int64 soundAppPlayerGetTime(int groupId)
-INCLUDE_ASM(soundAppPlayerStartPrepare); // void soundAppPlayerStartPrepare(sndAppPlayer *pPlayer)
-INCLUDE_ASM(soundAppSetSelectorLabel); // __int64 soundAppSetSelectorLabel(__int64 a1, __int64 a2)
-INCLUDE_ASM(soundAppPlayerRelease); // void soundAppPlayerRelease(_DWORD)
-INCLUDE_ASM(soundAppCheckCueGroup2); // __int64 soundAppCheckCueGroup2(int groupId, unsigned int cueId)
-INCLUDE_ASM(soundAppPlayerPlaySingle); // __int64 soundAppPlayerPlaySingle(__int64 a1)
-INCLUDE_ASM(soundAppPlayerPlay); // void soundAppPlayerPlay(sndAppPlayer *pPlayer, int cueID, unsigned int flag)
-INCLUDE_ASM(soundAppPlayerPause); // __int64 soundAppPlayerPause(sndAppPlayer *result, int a2)
-INCLUDE_ASM(soundAppPlayerFadeOut); // void soundAppPlayerFadeOut(sndAppPlayer *pPlayer, int fadeoutTime)
-INCLUDE_ASM(soundAppStopComSE); // void soundAppStopComSE()
-INCLUDE_ASM(soundAppPlayerStop); // sndAppPlayer *soundAppPlayerStop(sndAppPlayer *)
-INCLUDE_ASM(soundAppPlayerGetTime2); // __int64 soundAppPlayerGetTime2()
-INCLUDE_ASM(soundAppPlayerCheckPlay); // __int64 soundAppPlayerCheckPlay(sndAppPlayer *)
-INCLUDE_ASM(soundAppGetPlayerMain); // soundAppPlayerInfo *soundAppGetPlayerMain()
-INCLUDE_ASM(soundAppSetMainGroupsPause); // __int64 soundAppSetMainGroupsPause(unsigned int pause)
-INCLUDE_ASM(soundAppPlayerPlayGroup4); // void soundAppPlayerPlayGroup4(unsigned int)
-INCLUDE_ASM(soundAppStopGroup4); // void soundAppStopGroup4()
-INCLUDE_ASM(soundAppPlayerSelectorReset); // __int64 soundAppPlayerSelectorReset(int playerID, int label)
-INCLUDE_ASM(j_j_criAtomExCategory_SetAisacById); // __int64 j_j_criAtomExCategory_SetAisacById(__int64 a1, __int64 a2, float a3)
-INCLUDE_ASM(soundAppSetupStartFileTask); // gfdTask *soundAppSetupStartFileTask(gfdTask *parent)
-INCLUDE_ASM(sndapp_setup_update); // __int64 sndapp_setup_update(gfdTask *a1)
-INCLUDE_ASM(soundAppFreeWorkData); // __int64 soundAppFreeWorkData(gfdTask *)
-INCLUDE_ASM(soundAppAllocPlayerGroupID); // __int64 soundAppAllocPlayerGroupID(__int64 a1)
-INCLUDE_ASM(soundAppFreePlayerGroupID); // int soundAppFreePlayerGroupID(int groupID)
-INCLUDE_ASM(soundAppPlayerCreateAnomary); // sndAppPlayer *soundAppPlayerCreateAnomary(int group, int player, int type, int bank)
-INCLUDE_ASM(soundAppPlayerCreate); // sndAppPlayer *soundAppPlayerCreate(int group, int player, int type, int bank)
-INCLUDE_ASM(soundAppPlayerUserCreate_0); // sndAppPlayer *soundAppPlayerUserCreate_0(unsigned int, unsigned int, int)
-INCLUDE_ASM(soundAppPlayerUserDestroy); // void soundAppPlayerUserDestroy(sndAppPlayer *pPlayer)
-INCLUDE_ASM(soundAppPlayerDestroy); // __int64 soundAppPlayerDestroy(sndAppPlayer *)
-INCLUDE_ASM(soundAppPlayerCreateEx); // sndAppPlayer *soundAppPlayerCreateEx(int group, int player, int type, int bank, int a5, int a6)
-INCLUDE_ASM(soundAppPlayerSet3DHandler); // unsigned int *soundAppPlayerSet3DHandler(sndAppPlayer *result, unsigned int a2)
-INCLUDE_ASM(soundAppPlayerPausePlayback); // __int64 soundAppPlayerPausePlayback(sndAppPlayer *result, char a2)
-INCLUDE_ASM(soundAppPlayerPausePlayer); // __int64 soundAppPlayerPausePlayer(sndAppPlayer *, _QWORD)
-INCLUDE_ASM(soundAppPlayerPrepare); // void soundAppPlayerPrepare(soundAppPlayerPrepareRequest *pArg, unsigned int cueId, unsigned int startTime)
-INCLUDE_ASM(soundAppPlayerIsPlaying); // __int64 soundAppPlayerIsPlaying(soundAppPlayerSource *)
-INCLUDE_ASM(soundAppPlayerResume); // void soundAppPlayerResume(soundAppPlayerSource *)
-INCLUDE_ASM(soundAppPlayerGetAcbInfoCueId); // __int64 soundAppPlayerGetAcbInfoCueId(sndAppPlayer *result, unsigned int a2, __int64 a3)
-INCLUDE_ASM(soundAppPlayerSetSelectorLabel); // void soundAppPlayerSetSelectorLabel(sndAppPlayer *pPlayer, char *selector, char *label)
-INCLUDE_ASM(soundAppPlayerResetSelectorLabel); // void soundAppPlayerResetSelectorLabel(sndAppPlayer *pPlayer)
-INCLUDE_ASM(soundAppPlayerSetAisac); // __int64 soundAppPlayerSetAisac(soundAppPlayerSource *, int)
-INCLUDE_ASM(fldBgEnvAisacFade); // int *fldBgEnvAisacFade(int *result, int, float, float, float)
-INCLUDE_ASM(soundAppPlayerUpdateAisacFade); // float soundAppPlayerUpdateAisacFade(sndAppPlayer *a1, float result)
-INCLUDE_ASM(soundAppPlayerGetAcbInfoCueIdBgenv); // __int64 soundAppPlayerGetAcbInfoCueIdBgenv(sndAppPlayer *a1, unsigned int a2, __int64 a3)
-INCLUDE_ASM(soundAppPlayerCheckCueId); // __int64 soundAppPlayerCheckCueId(sndAppPlayer *a1, unsigned int a2)
-INCLUDE_ASM(soundAppPlayerCheckCueLengthUnknown); // __int64 soundAppPlayerCheckCueLengthUnknown(sndAppPlayer *a1)
-INCLUDE_ASM(soundAppPlayerUpdate); // __int64 soundAppPlayerUpdate(sndAppPlayer *)
-INCLUDE_ASM(soundAppPlayerSetDefaultSource3D); // __int64 soundAppPlayerSetDefaultSource3D(sndAppPlayer *result)
-INCLUDE_ASM(soundAppPlayer_3dSrcSetPos); // void soundAppPlayer_3dSrcSetPos(sndAppPlayer *pPlayer, _VmathVector3 *pPos)
-INCLUDE_ASM(soundAppPlayer_3dSrcSetConeDir); // __int64 soundAppPlayer_3dSrcSetConeDir(sndAppPlayer *, soundAppConeDir *)
-INCLUDE_ASM(soundAppPlayer_3dSrcSetDistance); // __int64 soundAppPlayer_3dSrcSetDistance(sndAppPlayer *, float, float)
-INCLUDE_ASM(soundAppListenerCreate); // __int64 soundAppListenerCreate(gfdTask *)
-INCLUDE_ASM(sndapp_listener_shutdown); // __int64 sndapp_listener_shutdown(gfdTask *)
-INCLUDE_ASM(sndapp_listenerFree); // __int64 sndapp_listenerFree(gfdTask *)
+INCLUDE_ASM(soundAppBgmLoopDraw);
+INCLUDE_ASM(soundAppBgmLoopUpdate);
+INCLUDE_ASM(soundAppBgmLoopDrawDigits);
+INCLUDE_ASM(soundAppRoyalCardShutdown);
+INCLUDE_ASM(soundAppRoyalCardSetup);
+INCLUDE_ASM(soundAppRoyalCardUpdate);
+INCLUDE_ASM(sndPakFree);
+INCLUDE_ASM(soundAppRoyalCardGetEntry);
+INCLUDE_ASM(soundAppSetupVoiceStartFile);
+INCLUDE_ASM(soundAppSetupStartFile);
+INCLUDE_ASM(soundAppSyncStartFile);
+INCLUDE_ASM(soundAppPlayerCreateDefault);
+void soundAppPlayerSetSeType(sndAppPlayer *pPlayer, s32 type)
+{
+    pPlayer->bankID = type;
+    setPlayerTypeSndMng(pPlayer->groupID, pPlayer->playerID, type);
+}
+
+void soundAppPlayerSetBank(sndAppPlayer *pPlayer, s32 bank)
+{
+    pPlayer->cueID = bank;
+    setPlayerBankDataSndMng(bank, pPlayer->groupID, pPlayer->playerID);
+}
+
+INCLUDE_ASM(soundAppSetBgmTable);
+INCLUDE_ASM(soundAppSetBgmTableShutdown);
+INCLUDE_ASM(soundAppBswapBlock16);
+INCLUDE_ASM(soundAppRequestBgmByEquip);
+INCLUDE_ASM(soundAppGetBgmRequestId);
+INCLUDE_ASM(soundAppBgmRequestWait);
+INCLUDE_ASM(soundAppStopBgmRequest);
+INCLUDE_ASM(soundAppPlayBGM);
+INCLUDE_ASM(soundAppPlayBGMWithTime);
+INCLUDE_ASM(soundAppStopBGM);
+INCLUDE_ASM(soundAppFadeOutComSE);
+INCLUDE_ASM(soundAppFadeoutBGM);
+#ifdef NON_MATCHING
+// 8/8 words differ
+s64 soundAppGetPlayBGMTime(void)
+{
+    return startPrepareSndMng(0, 0);
+}
+
+#else
+INCLUDE_ASM(soundAppGetPlayBGMTime);
+#endif
+
+INCLUDE_ASM(soundAppComEnvPlay);
+INCLUDE_ASM(soundAppComEnvStop);
+INCLUDE_ASM(soundAppPlayerUserCreate);
+INCLUDE_ASM(soundAppPlayerPlayVoice);
+INCLUDE_ASM(soundAppPlayerPlayEnvVoice);
+#ifdef NON_MATCHING
+// 8/8 words differ
+s64 soundAppIsPlayingById(u32 id)
+{
+    return soundAppPlayerIsPlayingCore(2, id);
+}
+
+#else
+INCLUDE_ASM(soundAppIsPlayingById);
+#endif
+
+#ifdef NON_MATCHING
+// 5/8 words differ
+s64 soundAppResumeById(u32 id)
+{
+    return soundAppPlayerResumeCore(2, id);
+}
+
+#else
+INCLUDE_ASM(soundAppResumeById);
+#endif
+
+void soundAppPlayerStopVoice(s32 groupId, u32 cueId)
+{
+    fadeOutSndMng(2, groupId, cueId);
+}
+
+INCLUDE_ASM(soundAppStopGroup2);
+INCLUDE_ASM(soundAppPlayerGetTime);
+INCLUDE_ASM(soundAppPlayerStartPrepare);
+INCLUDE_ASM(soundAppSetSelectorLabel);
+INCLUDE_ASM(soundAppPlayerRelease);
+#ifdef NON_MATCHING
+// 9/9 words differ
+s64 soundAppCheckCueGroup2(s32 groupId, u32 cueId)
+{
+    return chkCueIDSndMng(2, groupId, cueId);
+}
+
+#else
+INCLUDE_ASM(soundAppCheckCueGroup2);
+#endif
+
+INCLUDE_ASM(soundAppPlayerPlaySingle);
+INCLUDE_ASM(soundAppPlayerPlay);
+INCLUDE_ASM(soundAppPlayerPause);
+INCLUDE_ASM(soundAppPlayerFadeOut);
+INCLUDE_ASM(soundAppStopComSE);
+INCLUDE_ASM(soundAppPlayerStop);
+INCLUDE_ASM(soundAppPlayerGetTime2);
+INCLUDE_ASM(soundAppPlayerCheckPlay);
+INCLUDE_ASM(soundAppGetPlayerMain);
+INCLUDE_ASM(soundAppSetMainGroupsPause);
+INCLUDE_ASM(soundAppPlayerPlayGroup4);
+INCLUDE_ASM(soundAppStopGroup4);
+INCLUDE_ASM(soundAppPlayerSelectorReset);
+INCLUDE_ASM(j_j_criAtomExCategory_SetAisacById);
+INCLUDE_ASM(soundAppSetupStartFileTask);
+INCLUDE_ASM(sndapp_setup_update);
+INCLUDE_ASM(soundAppFreeWorkData);
+INCLUDE_ASM(soundAppAllocPlayerGroupID);
+INCLUDE_ASM(soundAppFreePlayerGroupID);
+INCLUDE_ASM(soundAppPlayerCreateAnomary);
+sndAppPlayer *soundAppPlayerCreate(s32 group, s32 player, s32 type, s32 bank)
+{
+    return soundAppPlayerCreateEx(group, player, type, bank, 0, 1);
+}
+
+INCLUDE_ASM(soundAppPlayerUserCreate_0);
+INCLUDE_ASM(soundAppPlayerUserDestroy);
+INCLUDE_ASM(soundAppPlayerDestroy);
+INCLUDE_ASM(soundAppPlayerCreateEx);
+INCLUDE_ASM(soundAppPlayerSet3DHandler);
+INCLUDE_ASM(soundAppPlayerPausePlayback);
+INCLUDE_ASM(soundAppPlayerPausePlayer);
+INCLUDE_ASM(soundAppPlayerPrepare);
+INCLUDE_ASM(soundAppPlayerIsPlaying);
+INCLUDE_ASM(soundAppPlayerResume);
+INCLUDE_ASM(soundAppPlayerGetAcbInfoCueId);
+INCLUDE_ASM(soundAppPlayerSetSelectorLabel);
+INCLUDE_ASM(soundAppPlayerResetSelectorLabel);
+INCLUDE_ASM(soundAppPlayerSetAisac);
+INCLUDE_ASM(fldBgEnvAisacFade);
+INCLUDE_ASM(soundAppPlayerUpdateAisacFade);
+INCLUDE_ASM(soundAppPlayerGetAcbInfoCueIdBgenv);
+#ifdef NON_MATCHING
+// 9/9 words differ
+s64 soundAppPlayerCheckCueId(sndAppPlayer *a1, u32 a2)
+{
+    return chkCueIDSndMng(a1->groupID, a1->playerID, a2);
+}
+
+#else
+INCLUDE_ASM(soundAppPlayerCheckCueId);
+#endif
+
+INCLUDE_ASM(soundAppPlayerCheckCueLengthUnknown);
+INCLUDE_ASM(soundAppPlayerUpdate);
+INCLUDE_ASM(soundAppPlayerSetDefaultSource3D);
+INCLUDE_ASM(soundAppPlayer_3dSrcSetPos);
+INCLUDE_ASM(soundAppPlayer_3dSrcSetConeDir);
+INCLUDE_ASM(soundAppPlayer_3dSrcSetDistance);
+INCLUDE_ASM(soundAppListenerCreate);
+INCLUDE_ASM(sndapp_listener_shutdown);
+INCLUDE_ASM(sndapp_listenerFree);
+
 s32 soundAppCheckListenerRequest(sndAppPlayer *)
 {
     return 1;
 }
-INCLUDE_ASM(soundAppSetListenerRequest); // __int64 soundAppSetListenerRequest(appResrcUnit *)
-INCLUDE_ASM(soundAppGetListenerRequest); // soundApp_EA8180_ret_t *soundAppGetListenerRequest()
-INCLUDE_ASM(sndapp_listener_update); // void sndapp_listener_update(gfdTask *id, float deltaTime)
+
+INCLUDE_ASM(soundAppSetListenerRequest);
+INCLUDE_ASM(soundAppGetListenerRequest);
+INCLUDE_ASM(sndapp_listener_update);

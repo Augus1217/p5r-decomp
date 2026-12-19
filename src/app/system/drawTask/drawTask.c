@@ -1,13 +1,32 @@
 #include "include_asm.h"
 #include "app/system/drawTask/drawTask.h"
+#include "target/core/src/kernel/gfdTask.h"
 
-INCLUDE_ASM(drawTaskCreate); // void drawTaskCreate()
-INCLUDE_ASM(drawTaskUpdate); // __int64 drawTaskUpdate()
-INCLUDE_ASM(drawTaskCalc); // void *drawTaskCalc(gfdTask *id)
-INCLUDE_ASM(drawTaskRelease); // __int64 drawTaskRelease()
-INCLUDE_ASM(drawTaskCurrentPrio); // unsigned int drawTaskCurrentPrio()
-INCLUDE_ASM(drawTaskOT); // shdOt_t *drawTaskOT(unsigned int index)
-INCLUDE_ASM(drawTaskClearCreate); // void drawTaskClearCreate()
-INCLUDE_ASM(drawTaskClearUpdate); // __int64 drawTaskClearUpdate()
-INCLUDE_ASM(drawTaskClearCalc); // void *drawTaskClearCalc(gfdTask *id)
-INCLUDE_ASM(drawTaskClearRelease); // void drawTaskClearRelease(gfdTask *id)
+#ifdef NON_MATCHING
+// 15/22 words differ
+void drawTaskCreate(void)
+{
+    gfdTaskStartCore(NULL, (s64)"drawTask", 26, 26, 0, 0, (s64)drawTaskUpdate, (s64)drawTaskCalc, (s64)drawTaskRelease, 0, 0);
+}
+#else
+INCLUDE_ASM(drawTaskCreate);
+#endif
+
+INCLUDE_ASM(drawTaskUpdate);
+INCLUDE_ASM(drawTaskCalc);
+INCLUDE_ASM(drawTaskRelease);
+INCLUDE_ASM(drawTaskCurrentPrio);
+INCLUDE_ASM(drawTaskOT);
+#ifdef NON_MATCHING
+// 15/22 words differ
+void drawTaskClearCreate(void)
+{
+    gfdTaskStartCore(NULL, (s64)"drawTaskClear", 27, 27, 0, 0, (s64)drawTaskClearUpdate, (s64)drawTaskClearCalc, (s64)drawTaskClearRelease, 0, 0);
+}
+#else
+INCLUDE_ASM(drawTaskClearCreate);
+#endif
+
+INCLUDE_ASM(drawTaskClearUpdate);
+INCLUDE_ASM(drawTaskClearCalc);
+INCLUDE_ASM(drawTaskClearRelease);

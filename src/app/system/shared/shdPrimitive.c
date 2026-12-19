@@ -1,39 +1,118 @@
 #include "include_asm.h"
 #include "app/system/shared/shdPrimitive.h"
+#include "app/system/drawTask/drawTask.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdRender_2.h"
 
-INCLUDE_ASM(shdPrimCurrentRenderPrio); // unsigned int shdPrimCurrentRenderPrio()
-INCLUDE_ASM(shdRenderState2DPresetPrio); // void shdRenderState2DPresetPrio(unsigned int prio)
-INCLUDE_ASM(shdPrimRectangle2D); // __int64 shdPrimRectangle2D(unsigned int a1, unsigned int *a2, gfdRect *a3, char a4, float a5)
-INCLUDE_ASM(shdPrimRectangle2DCurrentPrio); // __int64 shdPrimRectangle2DCurrentPrio(unsigned int *color, gfdRect *, _QWORD, long double)
-INCLUDE_ASM(shdPrimRectangle2DOT); // void shdPrimRectangle2DOT(gfdRGBA *pRGBA, gfdRect *pRect, float z, char state_on, shdOt_t *pOt)
-INCLUDE_ASM(shdPrimRectangle2DOT_func); // void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *)
-INCLUDE_ASM(shdPrimSprite2D_native); // void shdPrimSprite2D_native(unsigned int prio, gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, float z, gfdTexture *pTexture, char state_on)
-INCLUDE_ASM(shdPrimSprite2D); // void shdPrimSprite2D(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, float z, gfdTexture *pTexture, char state_on)
-INCLUDE_ASM(shdIm2DRenderPrimitive_native); // __int64 shdIm2DRenderPrimitive_native(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(shdIm2DRenderPrimitive); // void shdIm2DRenderPrimitive(unsigned __int8 primType, gfdIm2DVertex *pVertices, int numVertices, unsigned int flags, gfdTexture *pTexture)
-INCLUDE_ASM(shdIm2DRenderPrimitiveOT); // __int64 shdIm2DRenderPrimitiveOT(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(shdIm2DRenderPrimitiveOT_func); // void shdIm2DRenderPrimitiveOT_func(__int64, shdPrimitiveOtDrawData *)
-INCLUDE_ASM(j_gfdIm2DRenderPrimitiveG4); // __int64 j_gfdIm2DRenderPrimitiveG4(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(shdIm2DRenderPrimitiveG4); // void shdIm2DRenderPrimitiveG4(unsigned __int8 primType, gfdIm2DVertexG4 *pVertices, int numVertices, unsigned int flags)
-INCLUDE_ASM(shdIm2DRenderPrimitiveG4OT_func); // void shdIm2DRenderPrimitiveG4OT_func(__int64, shdPrimitiveG4DrawData *)
-INCLUDE_ASM(shdIm2DRenderIndexedPrimitive_native); // __int64 shdIm2DRenderIndexedPrimitive_native(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, __int64 a9)
-INCLUDE_ASM(shdIm2DRenderIndexedPrimitive); // void shdIm2DRenderIndexedPrimitive(unsigned __int8 primType, gfdIm2DVertex *pVertices, int numVertices, void *pIndices, int numIndices, unsigned int flags, gfdTexture *pTexture)
-INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveOT); // __int64 shdIm2DRenderIndexedPrimitiveOT(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8)
-INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4OT); // void shdIm2DRenderIndexedPrimitiveG4OT(unsigned __int8 primType, gfdIm2DVertexG4 *pVertices, int numVertices, void *pIndices, int numIndices, unsigned int flags, shdOt_t *pOt)
-INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveOT_func); // void shdIm2DRenderIndexedPrimitiveOT_func(__int64, shdPrimitiveIndexedOtDrawData *)
-INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4_native); // void shdIm2DRenderIndexedPrimitiveG4_native(unsigned int prio, unsigned __int8 primType, gfdIm2DVertexG4 *pVertices, int numVertices, void *pIndices, int numIndices, unsigned int flags)
-INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4); // void shdIm2DRenderIndexedPrimitiveG4(unsigned __int8 primType, gfdIm2DVertexG4 *pVertices, int numVertices, void *pIndices, int numIndices, unsigned int flags)
-INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4OT_func); // void shdIm2DRenderIndexedPrimitiveG4OT_func(__int64, shdPrimitiveG4IndexedOtDrawData *)
-INCLUDE_ASM(shdAlphaMask_BeforeClear); // void shdAlphaMask_BeforeClear()
-INCLUDE_ASM(shdAlphaMask_BeforeMask); // void shdAlphaMask_BeforeMask(char srcFlag, char drawFlag)
-INCLUDE_ASM(shdAlphaMask_DrawTexAlpha); // void shdAlphaMask_DrawTexAlpha()
-INCLUDE_ASM(shdAlphaMask_BeforeMain); // void shdAlphaMask_BeforeMain()
-INCLUDE_ASM(shdAlphaMask_AfterMain); // void shdAlphaMask_AfterMain()
-INCLUDE_ASM(shdZMask_BeforeMask); // void shdZMask_BeforeMask()
-INCLUDE_ASM(shdZMask_BeforeMain); // void shdZMask_BeforeMain(char flag)
-INCLUDE_ASM(shdZMask_AfterMain); // void shdZMask_AfterMain()
-INCLUDE_ASM(shdPrimitiveResetRenderState); // __int64 shdPrimitiveResetRenderState()
-INCLUDE_ASM(shdStencilTest_BeforeTest); // void shdStencilTest_BeforeTest()
-INCLUDE_ASM(shdStencilTest_BeforeMain); // void shdStencilTest_BeforeMain()
-INCLUDE_ASM(shdStencilTest_SetStencilValue); // void shdStencilTest_SetStencilValue(unsigned __int8 val)
-INCLUDE_ASM(shdStencilTest_AfterMain); // void shdStencilTest_AfterMain()
+INCLUDE_ASM(shdPrimCurrentRenderPrio);
+INCLUDE_ASM(shdRenderState2DPresetPrio);
+INCLUDE_ASM(shdPrimRectangle2D);
+INCLUDE_ASM(shdPrimRectangle2DCurrentPrio);
+INCLUDE_ASM(shdPrimRectangle2DOT);
+INCLUDE_ASM(shdPrimRectangle2DOT_func);
+INCLUDE_ASM(shdPrimSprite2D_native);
+INCLUDE_ASM(shdPrimSprite2D);
+INCLUDE_ASM(shdIm2DRenderPrimitive_native);
+INCLUDE_ASM(shdIm2DRenderPrimitive);
+INCLUDE_ASM(shdIm2DRenderPrimitiveOT);
+INCLUDE_ASM(shdIm2DRenderPrimitiveOT_func);
+INCLUDE_ASM(j_gfdIm2DRenderPrimitiveG4);
+INCLUDE_ASM(shdIm2DRenderPrimitiveG4);
+INCLUDE_ASM(shdIm2DRenderPrimitiveG4OT_func);
+INCLUDE_ASM(shdIm2DRenderIndexedPrimitive_native);
+INCLUDE_ASM(shdIm2DRenderIndexedPrimitive);
+INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveOT);
+INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4OT);
+INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveOT_func);
+INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4_native);
+INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4);
+INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4OT_func);
+#ifdef NON_MATCHING
+// 15/18 words differ
+void shdAlphaMask_BeforeClear(void)
+{
+    gfdRenderStateSet(drawTaskCurrentPrio(), 9, 1);
+    gfdRenderSetBlendOp(drawTaskCurrentPrio(), 0, 0);
+    gfdRenderSetBlendFunc(drawTaskCurrentPrio(), 0, 1, 1, 0);
+}
+
+#else
+INCLUDE_ASM(shdAlphaMask_BeforeClear);
+#endif
+
+INCLUDE_ASM(shdAlphaMask_BeforeMask);
+void shdAlphaMask_DrawTexAlpha(void)
+{
+    gfdRenderSetBlendOp(drawTaskCurrentPrio(), 0, 2);
+    gfdRenderSetBlendFunc(drawTaskCurrentPrio(), 0, 1, 1, 1);
+}
+
+void shdAlphaMask_BeforeMain(void)
+{
+    gfdRenderSetBlendOp(drawTaskCurrentPrio(), 0, 0);
+    gfdRenderSetBlendFunc(drawTaskCurrentPrio(), 8, 9, 0, 1);
+}
+
+#ifdef NON_MATCHING
+// 15/18 words differ
+void shdAlphaMask_AfterMain(void)
+{
+    gfdRenderStateSet(drawTaskCurrentPrio(), 32, 15);
+    gfdRenderSetBlendOp(drawTaskCurrentPrio(), 0, 0);
+    gfdRenderSetBlendFunc(drawTaskCurrentPrio(), 4, 5, 4, 5);
+}
+
+#else
+INCLUDE_ASM(shdAlphaMask_AfterMain);
+#endif
+
+#ifdef NON_MATCHING
+// 15/18 words differ
+void shdZMask_BeforeMask(void)
+{
+    gfdRenderStateSet(drawTaskCurrentPrio(), 3, 1);
+    gfdRenderStateSet(drawTaskCurrentPrio(), 1, 1);
+    gfdRenderStateSet(drawTaskCurrentPrio(), 6, 7);
+}
+
+#else
+INCLUDE_ASM(shdZMask_BeforeMask);
+#endif
+
+INCLUDE_ASM(shdZMask_BeforeMain);
+#ifdef NON_MATCHING
+// 14/18 words differ
+void shdZMask_AfterMain(void)
+{
+    gfdRenderStateSet(drawTaskCurrentPrio(), 1, 1);
+    gfdRenderStateSet(drawTaskCurrentPrio(), 3, 0);
+    gfdRenderStateSet(drawTaskCurrentPrio(), 6, 2);
+}
+
+#else
+INCLUDE_ASM(shdZMask_AfterMain);
+#endif
+
+#ifdef NON_MATCHING
+// 16/18 words differ
+s64 shdPrimitiveResetRenderState(void)
+{
+    gfdRenderStateSet(drawTaskCurrentPrio(), 1, 1);
+    gfdRenderStateSet(drawTaskCurrentPrio(), 3, 1);
+    return gfdRenderStateSet(drawTaskCurrentPrio(), 6, 7);
+}
+
+#else
+INCLUDE_ASM(shdPrimitiveResetRenderState);
+#endif
+
+INCLUDE_ASM(shdStencilTest_BeforeTest);
+void shdStencilTest_BeforeMain(void)
+{
+    u32 prio = drawTaskCurrentPrio();
+    gfdRenderSetStencilTestEnable(prio, 1);
+    gfdRenderSetStencilOp(prio, 0, 0, 0);
+}
+
+INCLUDE_ASM(shdStencilTest_SetStencilValue);
+INCLUDE_ASM(shdStencilTest_AfterMain);

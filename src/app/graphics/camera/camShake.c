@@ -1,35 +1,206 @@
 #include "include_asm.h"
 #include "app/graphics/camera/camShake.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/graphics/effect/gfdQuake.h"
 
-INCLUDE_ASM(camShakeRequest); // void camShakeRequest(gfdAnimController *result, long double a2, float a3)
-INCLUDE_ASM(camShakeBegin); // __int64 camShakeBegin(int mode, char resetTime, float amplitude)
-INCLUDE_ASM(camShakeGetPhase); // float camShakeGetPhase()
-INCLUDE_ASM(camShakeStart); // void camShakeStart(int a1)
-INCLUDE_ASM(camShakeRestoreState); // gfdAnimController *camShakeRestoreState(gfdAnimController *result)
-INCLUDE_ASM(gfdMatrix4Inverse_3); // float gfdMatrix4Inverse_3(_VmathMatrix4 *, _VmathMatrix4 *)
-INCLUDE_ASM(camShakeStartEx); // void camShakeStartEx()
-INCLUDE_ASM(camShakeStop); // void camShakeStop()
-INCLUDE_ASM(camShakeSetAmplitude); // void camShakeSetAmplitude(float value)
-INCLUDE_ASM(camShakeGetType); // __int64 camShakeGetType()
-INCLUDE_ASM(camShakeIsPlay); // char camShakeIsPlay()
-INCLUDE_ASM(camShakeIsPause); // __int64 camShakeIsPause()
-INCLUDE_ASM(camShakeSetScale); // void camShakeSetScale(float scale)
-INCLUDE_ASM(camShakeSetSpeed); // void camShakeSetSpeed(float speed)
-INCLUDE_ASM(camShakeGetScale); // float camShakeGetScale()
-INCLUDE_ASM(camShakeSetSaveDisabled); // void camShakeSetSaveDisabled(__int64)
-INCLUDE_ASM(camShakeVictoryEnter); // void camShakeVictoryEnter()
-INCLUDE_ASM(camShakeVictoryExit); // void camShakeVictoryExit()
-INCLUDE_ASM(camShakeUpdate); // void camShakeUpdate(_VmathMatrix4 *pViewMatrix, float deltaTime)
-INCLUDE_ASM(camShakeWaitMeshClean); // __int64 camShakeWaitMeshClean()
-INCLUDE_ASM(camShakeRegidentResourceRequest); // void camShakeRegidentResourceRequest()
-INCLUDE_ASM(camShakeRegidentResourceSync); // char camShakeRegidentResourceSync()
-INCLUDE_ASM(camShakeSceneViewCallback); // void camShakeSceneViewCallback(void *scene, _VmathMatrix4 *pViewMatrix, void *userdata)
-INCLUDE_ASM(camShakeStartQuake); // void camShakeStartQuake(float power, float pitchWeight, float totalTime, float fadeinTime, float fadeoutTime)
-INCLUDE_ASM(camShakeStopQuake); // void camShakeStopQuake(float fadeoutTime)
-INCLUDE_ASM(camShakeGetStackDepth); // __int64 camShakeGetStackDepth()
-INCLUDE_ASM(camShakeTaskUpdate); // __int64 camShakeTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(gameMovieArgCreate); // __int64 gameMovieArgCreate(__int64 a1, __int64 a2)
-INCLUDE_ASM(gameMovieArgFree); // void gameMovieArgFree(gameMovieArg_t *)
-INCLUDE_ASM(fadeLoadTextures); // __int64 fadeLoadTextures(sprTexLoad *)
-INCLUDE_ASM(fadeGetTextureSlot); // sub_CCB3B0_ret_t *fadeGetTextureSlot(__int64 a1, __int64 a2)
-INCLUDE_ASM(fadeDrawTexture); // void fadeDrawTexture(int, gameMovieArg_t *, int, unsigned int, float, float, float)
+INCLUDE_ASM(camShakeRequest);
+INCLUDE_ASM(camShakeBegin);
+INCLUDE_ASM(camShakeGetPhase);
+void camShakeStart(s32 a1)
+{
+    camShakeBegin(a1, 0, -1.0f);
+}
+
+INCLUDE_ASM(camShakeRestoreState);
+#ifdef NON_MATCHING
+// 181/186 words differ
+f32 gfdMatrix4Inverse_3(_VmathMatrix4 *pDst, _VmathMatrix4 *pSrc)
+{
+    f32 z; // s4
+    f32 w; // s7
+    f32 tmp4; // s16
+    f32 tmp5; // s21
+    f32 tmp6; // s19
+    f32 tmp7; // s31
+    f32 tmp8; // s17
+    f32 tmp9; // s20
+    f32 y; // s18
+    f32 x; // s3
+    f32 tmp12; // s23
+    f32 tmp13; // s5
+    f32 tmp14; // s30
+    f32 tmp15; // s6
+    f32 tmp16; // s22
+    f32 tmp17; // s26
+    f32 tmp18; // s29
+    f32 tmp19; // s28
+    f32 tmp20; // s27
+    f32 tmp21; // s10
+    f32 tmp22; // s12
+    f32 tmp23; // s24
+    f32 tmp24; // s15
+    f32 tmp25; // s1
+    f32 tmp26; // s8
+    f32 tmp27; // s0
+    f32 tmp28; // s25
+    f32 tmp29; // s11
+    f32 tmp30; // s23
+    f32 tmp31; // s14
+    f32 tmp32; // s21
+    f32 tmp33; // s13
+    f32 tmp34; // s9
+    f32 tmp35; // s7
+    f32 tmp36; // s25
+    f32 tmp37; // s9
+    f32 tmp38; // s23
+    f32 tmp39; // s22
+    f32 tmp40; // s14
+    f32 tmp41; // s21
+    f32 tmp42; // s4
+    f32 tmp43; // s15
+    f32 tmp44; // s7
+    f32 tmp45; // s16
+    f32 tmp46; // s17
+    f32 tmp47; // s18
+    f32 tmp48; // s8
+    f32 tmp49; // s10
+    f32 tmp50; // s11
+    f32 tmp51; // s29
+    f32 tmp52; // s21
+    f32 tmp53; // s11
+    f32 tmp54; // s9
+    f32 tmp55; // s1
+    f32 tmp56; // s26
+    f32 tmp57; // s2
+    f32 result; // s0
+    f32 tmp59; // [xsp+Ch] [xbp-54h]
+    f32 tmp60; // [xsp+14h] [xbp-4Ch]
+    f32 tmp61; // [xsp+18h] [xbp-48h]
+    f32 tmp62; // [xsp+1Ch] [xbp-44h]
+
+    z = pSrc->col0.z;
+    w = pSrc->col0.w;
+    tmp4 = pSrc->col2.z;
+    tmp5 = pSrc->col2.w;
+    tmp7 = pSrc->col1.z;
+    tmp6 = pSrc->col1.w;
+    tmp8 = pSrc->col3.z;
+    tmp9 = pSrc->col3.w;
+    y = pSrc->col0.y;
+    x = pSrc->col2.x;
+    tmp12 = pSrc->col2.y;
+    tmp13 = pSrc->col1.x;
+    tmp14 = pSrc->col1.y;
+    tmp15 = pSrc->col3.x;
+    tmp16 = pSrc->col3.y;
+    tmp17 = (w * tmp4) - (z * tmp5);
+    tmp18 = (tmp6 * tmp8) - (tmp7 * tmp9);
+    tmp19 = (tmp14 * tmp8) - (tmp7 * tmp16);
+    tmp20 = (y * tmp4) - (z * tmp12);
+    tmp21 = (w * tmp12) - (y * tmp5);
+    tmp22 = (tmp6 * tmp16) - (tmp14 * tmp9);
+    tmp23 = (y * x) - (pSrc->col0.x * tmp12);
+    tmp24 = (tmp14 * tmp15) - (tmp13 * tmp16);
+    tmp25 = (w * x) - (pSrc->col0.x * tmp5);
+    tmp26 = (tmp6 * tmp15) - (tmp13 * tmp9);
+    tmp27 = (z * x) - (pSrc->col0.x * tmp4);
+    tmp28 = (tmp7 * tmp15) - (tmp13 * tmp8);
+    tmp62 = (tmp12 * tmp18) - (tmp5 * tmp19);
+    tmp61 = (tmp16 * tmp17) - (tmp20 * tmp9);
+    tmp29 = tmp12 * tmp26;
+    tmp30 = tmp12 * tmp28;
+    tmp60 = (w * tmp19) + (z * tmp22);
+    tmp31 = tmp5 * tmp24;
+    tmp32 = tmp5 * tmp28;
+    tmp33 = (tmp23 * tmp9) - (tmp16 * tmp25);
+    tmp59 = tmp31 - tmp29;
+    tmp34 = w * tmp24;
+    tmp35 = w * tmp28;
+    tmp36 = y * tmp28;
+    tmp37 = (y * tmp26) - tmp34;
+    tmp38 = tmp30 - (tmp4 * tmp24);
+    tmp39 = (tmp27 * tmp16) - (tmp23 * tmp8);
+    tmp40 = z * tmp24;
+    tmp41 = (tmp4 * tmp26) - tmp32;
+    tmp42 = tmp35 - (z * tmp26);
+    tmp43 = tmp25 * tmp8;
+    tmp44 = tmp62 - (tmp4 * tmp22);
+    tmp45 = tmp61 - (tmp21 * tmp8);
+    tmp46 = tmp60 - (y * tmp18);
+    tmp47 = ((tmp6 * tmp20) + (tmp7 * tmp21)) - (tmp14 * tmp17);
+    tmp48 = tmp15 * tmp21;
+    tmp49 = ((tmp14 * tmp25) - (tmp6 * tmp23)) - (tmp13 * tmp21);
+    tmp50 = x * tmp18;
+    tmp51 = pSrc->col0.x * tmp18;
+    tmp52 = tmp41 - tmp50;
+    tmp53 = tmp15 * tmp17;
+    tmp54 = tmp37 - (pSrc->col0.x * tmp22);
+    tmp55 = (tmp13 * tmp17) + ((tmp6 * tmp27) - (tmp7 * tmp25));
+    tmp56 = pSrc->col0.x * tmp19;
+    tmp57 = 1.0f / ((tmp15 * tmp47) + ((x * tmp46) + ((tmp13 * tmp45) + (pSrc->col0.x * tmp44))));
+    pDst->col0.x = tmp44 * tmp57;
+    pDst->col0.y = tmp45 * tmp57;
+    pDst->col0.z = tmp46 * tmp57;
+    pDst->col0.w = tmp47 * tmp57;
+    pDst->col1.x = tmp52 * tmp57;
+    pDst->col1.y = ((tmp43 - (tmp27 * tmp9)) - tmp53) * tmp57;
+    pDst->col1.z = (tmp51 + tmp42) * tmp57;
+    pDst->col1.w = tmp55 * tmp57;
+    pDst->col2.x = ((x * tmp22) + tmp59) * tmp57;
+    pDst->col2.y = (tmp48 + tmp33) * tmp57;
+    pDst->col2.z = tmp54 * tmp57;
+    pDst->col2.w = tmp49 * tmp57;
+    pDst->col3.x = ((x * tmp19) + tmp38) * tmp57;
+    pDst->col3.y = ((tmp15 * tmp20) + tmp39) * tmp57;
+    result = (((tmp7 * tmp23) - (tmp14 * tmp27)) - (tmp13 * tmp20)) * tmp57;
+    pDst->col3.z = ((tmp40 - tmp36) - tmp56) * tmp57;
+    pDst->col3.w = result;
+    return result;
+}
+
+#else
+INCLUDE_ASM(gfdMatrix4Inverse_3);
+#endif
+
+INCLUDE_ASM(camShakeStartEx);
+INCLUDE_ASM(camShakeStop);
+INCLUDE_ASM(camShakeSetAmplitude);
+INCLUDE_ASM(camShakeGetType);
+INCLUDE_ASM(camShakeIsPlay);
+INCLUDE_ASM(camShakeIsPause);
+INCLUDE_ASM(camShakeSetScale);
+INCLUDE_ASM(camShakeSetSpeed);
+INCLUDE_ASM(camShakeGetScale);
+INCLUDE_ASM(camShakeSetSaveDisabled);
+INCLUDE_ASM(camShakeVictoryEnter);
+INCLUDE_ASM(camShakeVictoryExit);
+INCLUDE_ASM(camShakeUpdate);
+INCLUDE_ASM(camShakeWaitMeshClean);
+INCLUDE_ASM(camShakeRegidentResourceRequest);
+INCLUDE_ASM(camShakeRegidentResourceSync);
+INCLUDE_ASM(camShakeSceneViewCallback);
+INCLUDE_ASM(camShakeStartQuake);
+#ifdef NON_MATCHING
+// 2/15 words differ
+void camShakeStopQuake(f32 fadeoutTime)
+{
+    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
+    if (pQuake == NULL)
+    {
+        return;
+    }
+    gfdQuakeStop(pQuake, fadeoutTime);
+}
+
+#else
+INCLUDE_ASM(camShakeStopQuake);
+#endif
+
+INCLUDE_ASM(camShakeGetStackDepth);
+INCLUDE_ASM(camShakeTaskUpdate);
+INCLUDE_ASM(gameMovieArgCreate);
+INCLUDE_ASM(gameMovieArgFree);
+INCLUDE_ASM(fadeLoadTextures);
+INCLUDE_ASM(fadeGetTextureSlot);
+INCLUDE_ASM(fadeDrawTexture);

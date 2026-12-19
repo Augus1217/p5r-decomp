@@ -1,30 +1,34 @@
 #include "include_asm.h"
 #include "app/camp/cmpQuest.h"
 
-INCLUDE_ASM(cmpQuestCurUsualAnimUpdate); // __int64 cmpQuestCurUsualAnimUpdate(cmpQuestAnim *)
-INCLUDE_ASM(cmpQuestCalendarSetMonth); // void cmpQuestCalendarSetMonth(cmpQuestCalendar *, char, int, _WORD *)
-INCLUDE_ASM(cmpCheckEndCampQuest); // __int64 cmpCheckEndCampQuest(__int64 pState)
-INCLUDE_ASM(cmpQuestRandomPosInit); // void cmpQuestRandomPosInit(cmpCampScene *)
-INCLUDE_ASM(cmpQuestStateInit); // __int16 *cmpQuestStateInit(cmpQuestView *)
-INCLUDE_ASM(cmpQuestFlagTest); // bool cmpQuestFlagTest(unsigned __int8 *pFlags)
-INCLUDE_ASM(cmpDrawInitSceneLayout); // void cmpDrawInitSceneLayout(cmpDrawSceneInit *)
-INCLUDE_ASM(cmpDrawResetSceneLayout); // void cmpDrawResetSceneLayout(cmpDrawSceneReset *)
-INCLUDE_ASM(cmpDrawUpdateTransition); // __int64 cmpDrawUpdateTransition(cmpDrawTransition *)
-INCLUDE_ASM(cmpTransformParamUpdate); // __int64 cmpTransformParamUpdate(cmpTransformParam *, char)
-INCLUDE_ASM(cmpQuestCalendarMovePrevMonth); // __int64 cmpQuestCalendarMovePrevMonth(cmpQuestCalendar *, char)
-INCLUDE_ASM(cmpQuestCalendarSetupDays); // __int64 cmpQuestCalendarSetupDays(cmpQuestCalendar *)
-INCLUDE_ASM(cmpQuestCalendarSetupHeader); // void cmpQuestCalendarSetupHeader(cmpQuestCalendar *)
-INCLUDE_ASM(cmpQuestCalendarSetupMarks); // void cmpQuestCalendarSetupMarks(cmpQuestCalendar *)
-INCLUDE_ASM(cmpQuestCalendarMoveNextMonth); // __int64 cmpQuestCalendarMoveNextMonth(cmpQuestCalendar *, char)
-INCLUDE_ASM(cmpQuestCalendarMoveDay); // __int64 cmpQuestCalendarMoveDay(cmpQuestCalendar *, int)
-INCLUDE_ASM(cmpQuestCalendarParticleInit); // void cmpQuestCalendarParticleInit(cmpQuestCalendar *)
-INCLUDE_ASM(cmpQuestCalendarInit); // void cmpQuestCalendarInit(cmpQuestCalendar *, cmpQuestCalendarOwner *)
-INCLUDE_ASM(cmpPersonaMouseWorkUpdateEmpty); // void cmpPersonaMouseWorkUpdateEmpty(cmpPersonaMouseWork *a1)
-INCLUDE_ASM(cmpDestroyCampQuest); // unsigned int *cmpDestroyCampQuest(cmpCampQuestSlot *, cmpCampQuestWork *)
-INCLUDE_ASM(cmpCampQuestDrawBack); // void cmpCampQuestDrawBack(void *pData)
-INCLUDE_ASM(cmpCampQuestDraw); // char cmpCampQuestDraw(void *pData)
-INCLUDE_ASM(cmpQuestDraw); // __int64 cmpQuestDraw(cmpCampQuestDrawWork *)
-INCLUDE_ASM(cmpCampQuestDrawLineup); // void cmpCampQuestDrawLineup(void *pData)
-INCLUDE_ASM(cmpQuestMain); // __int64 cmpQuestMain(gfdTask *id, float deltaTime)
-INCLUDE_ASM(cmpQuestDell); // __int64 cmpQuestDell(gfdTask *)
-INCLUDE_ASM(cmpStartCampQuest); // gfdTask *cmpStartCampQuest(gfdTask *id)
+INCLUDE_ASM(cmpQuestCurUsualAnimUpdate);
+INCLUDE_ASM(cmpQuestCalendarSetMonth);
+INCLUDE_ASM(cmpCheckEndCampQuest);
+INCLUDE_ASM(cmpQuestRandomPosInit);
+INCLUDE_ASM(cmpQuestStateInit);
+bool cmpQuestFlagTest(u8 * pFlags)
+{
+    return (*pFlags >> 1) & 1;
+}
+
+INCLUDE_ASM(cmpDrawInitSceneLayout);
+INCLUDE_ASM(cmpDrawResetSceneLayout);
+INCLUDE_ASM(cmpDrawUpdateTransition);
+INCLUDE_ASM(cmpTransformParamUpdate);
+INCLUDE_ASM(cmpQuestCalendarMovePrevMonth);
+INCLUDE_ASM(cmpQuestCalendarSetupDays);
+INCLUDE_ASM(cmpQuestCalendarSetupHeader);
+INCLUDE_ASM(cmpQuestCalendarSetupMarks);
+INCLUDE_ASM(cmpQuestCalendarMoveNextMonth);
+INCLUDE_ASM(cmpQuestCalendarMoveDay);
+INCLUDE_ASM(cmpQuestCalendarParticleInit);
+INCLUDE_ASM(cmpQuestCalendarInit);
+INCLUDE_ASM(cmpPersonaMouseWorkUpdateEmpty);
+INCLUDE_ASM(cmpDestroyCampQuest);
+INCLUDE_ASM(cmpCampQuestDrawBack);
+INCLUDE_ASM(cmpCampQuestDraw);
+INCLUDE_ASM(cmpQuestDraw);
+INCLUDE_ASM(cmpCampQuestDrawLineup);
+INCLUDE_ASM(cmpQuestMain);
+INCLUDE_ASM(cmpQuestDell);
+INCLUDE_ASM(cmpStartCampQuest);

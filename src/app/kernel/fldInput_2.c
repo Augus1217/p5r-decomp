@@ -1,99 +1,115 @@
 #include "include_asm.h"
 #include "app/kernel/fldInput_2.h"
+#include "app/kernel/fldInput.h"
+#include "target/core/src/kernel/gfdMouse.h"
 
-INCLUDE_ASM(fldInputBindingCreate); // __int64 __usercall fldInputBindingCreate(fldInputSource *a1, evtSwitchEntry *a2, fldSwitchBinding_t **a3)
-INCLUDE_ASM(_ZN22fldSwitchBindingHolderD1Ev); // __int64 fldSwitchBindingHolder::~fldSwitchBindingHolder(appClickTarget *this)
-INCLUDE_ASM(_ZN14appClickTarget7DestroyEv); // __int64 appClickTarget::Destroy(appClickTarget *this)
-INCLUDE_ASM(_ZN14appClickTarget9IsOutsideEv); // __int64 appClickTarget::IsOutside(appClickTarget *this)
-INCLUDE_ASM(appInputKeyListCreate); // void __usercall appInputKeyListCreate(__int64 *a1, fldSwitchKeyList **a2, appInputRegistry *a3)
-INCLUDE_ASM(_ZN12appClickAreaD1Ev); // __int64 appClickArea::~appClickArea(appClickArea *this)
-INCLUDE_ASM(_ZN12appClickArea7DestroyEv); // __int64 appClickArea::Destroy(appClickArea *this)
-INCLUDE_ASM(_ZN12appClickArea9IsOutsideEP13gamePoint_tag); // __int64 appClickArea::IsOutside(appClickArea *this, gamePoint *point)
-INCLUDE_ASM(appInputKeyListCreateByName); // void __usercall appInputKeyListCreateByName(fldSwitchKeyList **a1, appInputOwner *a2, __int64 a3)
-INCLUDE_ASM(appUiCircleDraw); // void appUiCircleDraw(gamePoint *, int *, float)
-INCLUDE_ASM(appUiPolygonDraw); // void appUiPolygonDraw(appSwitchPoints *, int *, char)
-INCLUDE_ASM(appResrcHoldCreate); // unsigned int *__usercall appResrcHoldCreate(unsigned int **a1, void *a2)
-INCLUDE_ASM(_ZN25appFullscreenClickCheckerC1EP16appAllocator_tag); // unsigned int *appFullscreenClickChecker::appFullscreenClickChecker(appRefHolder *, appAllocator *)
-INCLUDE_ASM(_ZN12appRefHolderD1Ev); // unsigned int *appRefHolder::~appRefHolder(appRefHolder *)
-INCLUDE_ASM(_ZN12appRefHolderD0Ev); // __int64 appRefHolder::~appRefHolder(appRefHolder *)
-INCLUDE_ASM(_ZN13gameInputHoldD1Ev); // void gameInputHold::~gameInputHold(void (***a1)())
-INCLUDE_ASM(_ZN13gameInputHoldD0Ev); // __int64 gameInputHold::~gameInputHold(fldInputHold *)
-INCLUDE_ASM(_ZN13gameInputHold10SetKeyListEPj); // unsigned int *gameInputHold::SetKeyList(fldInputHold *, unsigned int *)
-INCLUDE_ASM(_ZN13gameInputHold7OnResetEv); // void gameInputHold::OnReset(__int64)
-INCLUDE_ASM(_ZN13gameInputHold10UpdateHoldEP18gameInputEvent_tag); // __int64 gameInputHold::UpdateHold(fldInputHold *, gameInputEvent *)
-INCLUDE_ASM(_ZN14gameObjectListD1Ev); // void gameObjectList::~gameObjectList(gameObjectList *)
-INCLUDE_ASM(_ZN14gameObjectListD0Ev); // void gameObjectList::~gameObjectList(gameObjectList *this)
-INCLUDE_ASM(fldInputListInit); // unsigned int *fldInputListInit(fldInputListState *, __int64 *)
-INCLUDE_ASM(cmpQuadAddSubdividedRects); // void cmpQuadAddSubdividedRects(unsigned int *, int, float *, int)
-INCLUDE_ASM(btlSelectListBindItem); // unsigned int *btlSelectListBindItem(btlSelectList *, int, __int64, int)
-INCLUDE_ASM(utlBindingListAddBinding); // unsigned int *utlBindingListAddBinding(utlBindingList *, __int64 *)
-INCLUDE_ASM(fldInputListSetCount); // void fldInputListSetCount(void *, int)
-INCLUDE_ASM(fldMenuGroupResetInputHandles); // void fldMenuGroupResetInputHandles(fldMenuGroup *)
-INCLUDE_ASM(fldMissionMenuGetItemVertexX); // float fldMissionMenuGetItemVertexX(fldMissionAcceMenu *, int)
-INCLUDE_ASM(fldMissionMenuRefreshItem); // __int64 fldMissionMenuRefreshItem(fldMissionAcceMenu *, int)
-INCLUDE_ASM(cmpSystemSeqReleaseInputHandle); // __int64 cmpSystemSeqReleaseInputHandle(cmpSystemSeqInputOwner *, int)
-INCLUDE_ASM(fldInputListRefresh); // void fldInputListRefresh(fldMenuInputList *)
-INCLUDE_ASM(utlIntPairArrayPush); // void utlIntPairArrayPush(void *, int, int)
-INCLUDE_ASM(fldListQueryChanged); // __int64 fldListQueryChanged(fldTaskContext *, utlListCtrlWork_s *)
-INCLUDE_ASM(cmpListTaskPadInput); // __int64 cmpListTaskPadInput(cmpListTaskState *, utlListCtrlWork_s *a2)
-INCLUDE_ASM(cmpListTaskSyncScroll); // void cmpListTaskSyncScroll(cmpListTaskState *)
-INCLUDE_ASM(cmpListTaskButtonInput); // __int64 cmpListTaskButtonInput(cmpListTaskButtonState *)
-INCLUDE_ASM(cmpListTaskStickScroll); // __int64 cmpListTaskStickScroll(cmpListTaskStickState *)
-INCLUDE_ASM(cmpListTaskUpdateInput); // __int64 cmpListTaskUpdateInput(fldPersonaTaskState *, utlListCtrlWork_s *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(_ZN14gameObjectList4EmitEP17utlRefCounted_tag); // __int64 gameObjectList::Emit(gameObjectList *this, __int64)
-INCLUDE_ASM(_ZN14gameObjectList5FlushEl); // __int64 gameObjectList::Flush(gameObjectList *this, __int64)
-INCLUDE_ASM(cmpListTaskPageUp); // __int64 cmpListTaskPageUp(cmpListTaskState *)
-INCLUDE_ASM(cmpListTaskPageDown); // __int64 cmpListTaskPageDown(cmpListTaskState *)
-INCLUDE_ASM(fldInputListCreate); // unsigned int *__usercall fldInputListCreate(__int64 *a1, __int64 *a2, __int64 a3)
-void gameEmptyFunc(s64 s64)
+INCLUDE_ASM(fldInputBindingCreate);
+INCLUDE_ASM(_ZN22fldSwitchBindingHolderD1Ev);
+INCLUDE_ASM(_ZN14appClickTarget7DestroyEv);
+INCLUDE_ASM(_ZN14appClickTarget9IsOutsideEv);
+INCLUDE_ASM(appInputKeyListCreate);
+INCLUDE_ASM(_ZN12appClickAreaD1Ev);
+INCLUDE_ASM(_ZN12appClickArea7DestroyEv);
+INCLUDE_ASM(_ZN12appClickArea9IsOutsideEP13gamePoint_tag);
+INCLUDE_ASM(appInputKeyListCreateByName);
+INCLUDE_ASM(appUiCircleDraw);
+INCLUDE_ASM(appUiPolygonDraw);
+INCLUDE_ASM(appResrcHoldCreate);
+INCLUDE_ASM(_ZN25appFullscreenClickCheckerC1EP16appAllocator_tag);
+INCLUDE_ASM(_ZN12appRefHolderD1Ev);
+INCLUDE_ASM(_ZN12appRefHolderD0Ev);
+INCLUDE_ASM(_ZN13gameInputHoldD1Ev);
+INCLUDE_ASM(_ZN13gameInputHoldD0Ev);
+INCLUDE_ASM(_ZN13gameInputHold10SetKeyListEPj);
+INCLUDE_ASM(_ZN13gameInputHold7OnResetEv);
+INCLUDE_ASM(_ZN13gameInputHold10UpdateHoldEP18gameInputEvent_tag);
+INCLUDE_ASM(_ZN14gameObjectListD1Ev);
+INCLUDE_ASM(_ZN14gameObjectListD0Ev);
+INCLUDE_ASM(fldInputListInit);
+INCLUDE_ASM(cmpQuadAddSubdividedRects);
+INCLUDE_ASM(btlSelectListBindItem);
+INCLUDE_ASM(utlBindingListAddBinding);
+INCLUDE_ASM(fldInputListSetCount);
+INCLUDE_ASM(fldMenuGroupResetInputHandles);
+INCLUDE_ASM(fldMissionMenuGetItemVertexX);
+INCLUDE_ASM(fldMissionMenuRefreshItem);
+INCLUDE_ASM(cmpSystemSeqReleaseInputHandle);
+INCLUDE_ASM(fldInputListRefresh);
+INCLUDE_ASM(utlIntPairArrayPush);
+INCLUDE_ASM(fldListQueryChanged);
+INCLUDE_ASM(cmpListTaskPadInput);
+INCLUDE_ASM(cmpListTaskSyncScroll);
+INCLUDE_ASM(cmpListTaskButtonInput);
+INCLUDE_ASM(cmpListTaskStickScroll);
+INCLUDE_ASM(cmpListTaskUpdateInput);
+INCLUDE_ASM(_ZN14gameObjectList4EmitEP17utlRefCounted_tag);
+INCLUDE_ASM(_ZN14gameObjectList5FlushEl);
+INCLUDE_ASM(cmpListTaskPageUp);
+INCLUDE_ASM(cmpListTaskPageDown);
+INCLUDE_ASM(fldInputListCreate);
+
+void gameEmptyFunc(s64 arg)
 {
 }
-INCLUDE_ASM(_ZN16gameMouseManagerC1EP17gameAllocator_tage); // char *gameMouseManager::gameMouseManager(gameMouseManager *, gameMouseManagerCtorAllocator *, long double)
-INCLUDE_ASM(_ZN16gameMouseManagerD1Ev); // unsigned int *gameMouseManager::~gameMouseManager(gameMouseManager *)
-INCLUDE_ASM(_ZN16gameMouseManagerD0Ev); // __int64 gameMouseManager::~gameMouseManager(gameMouseManager *)
-INCLUDE_ASM(utlScreenBorderCreate); // __int64 utlScreenBorderCreate()
-INCLUDE_ASM(appTimeScaleOwnerRelease); // __int64 appTimeScaleOwnerRelease()
-INCLUDE_ASM(utlTimeScaleUpdate); // __int64 utlTimeScaleUpdate(utlTimeScaleState *, float)
-INCLUDE_ASM(gfdNodeGroupApply); // __int64 gfdNodeGroupApply(gfdNodeGroup *, gfdNodeParam *)
-INCLUDE_ASM(utlTaskListInsert); // void utlTaskListInsert(void *, __int64)
-INCLUDE_ASM(gfdTimeScaleOwnerRemove); // gameSelectMenuScaleOwner *gfdTimeScaleOwnerRemove(gameSelectMenuScaleOwner *result, __int64 a2)
-INCLUDE_ASM(fldInputDebugDraw); // float fldInputDebugDraw(__int64 a1, float a2, float a3)
-INCLUDE_ASM(gfdTimeScaleSet); // __int64 gfdTimeScaleSet(float scale)
-INCLUDE_ASM(fldBaseFlagCheckBit1); // __int64 fldBaseFlagCheckBit1()
-INCLUDE_ASM(fldBaseFlagCheckBit0); // __int64 fldBaseFlagCheckBit0()
-INCLUDE_ASM(fldStateFlagCheckBit1); // __int64 fldStateFlagCheckBit1()
-INCLUDE_ASM(fldIsFlagSetNotBlocked); // __int64 fldIsFlagSetNotBlocked()
-INCLUDE_ASM(_ZN13gameOwnerBaseC1El); // void gameOwnerBase::gameOwnerBase(gameOwnerBase *, __int64)
-INCLUDE_ASM(_ZN13gameOwnerBase9OnReleaseEv); // void gameOwnerBase::OnRelease(gameOwnerBase *this)
-INCLUDE_ASM(_ZN13gameOwnerBase11NotifyOwnerEv); // __int64 gameOwnerBase::NotifyOwner(gameOwnerBase *this)
-INCLUDE_ASM(_ZN13gameOwnerBase7OnResetEv); // void gameOwnerBase::OnReset(gameOwnerBase *this)
-INCLUDE_ASM(_ZN13gameOwnerBase5OnEndEv); // void gameOwnerBase::OnEnd(gameOwnerBase *this)
-INCLUDE_ASM(fldButtonQueryGetIndex); // __int64 fldButtonQueryGetIndex(fldButtonQueryState *)
-INCLUDE_ASM(_ZN14gameSelectMenuC1EP16utlAllocator_tag); // unsigned int *gameSelectMenu::gameSelectMenu(gameSelectMenu_t *, utlAllocator *)
-INCLUDE_ASM(_ZN14gameSelectMenuD1Ev); // unsigned int *gameSelectMenu::~gameSelectMenu(gameSelectMenu_t *)
-INCLUDE_ASM(_ZN14gameSelectMenuD0Ev); // unsigned int *gameSelectMenu::~gameSelectMenu(gameSelectMenu *this)
-INCLUDE_ASM(utlTaskObjectInit); // __int64 utlTaskObjectInit(utlRefObject *, __int64 *)
-INCLUDE_ASM(fldInputTaskHandlerRelease); // __int64 __usercall fldInputTaskHandlerRelease(fldInputHandlerArg *a1, fldTaskEvent *a2, __int64 a3)
-INCLUDE_ASM(utlTaskObjectSetActive); // void utlTaskObjectSetActive(utlRefObject *, char)
-INCLUDE_ASM(utlRefListInsertSorted); // unsigned int *utlRefListInsertSorted(utlRefCounted *, __int64 *)
-INCLUDE_ASM(fldInputTaskRemoveRef); // unsigned int *fldInputTaskRemoveRef(appPartQuery *, unsigned int **)
-INCLUDE_ASM(fldInputListAddRef); // __int64 fldInputListAddRef(fldSelectViewItems *, _QWORD *)
-INCLUDE_ASM(fldInputTypeGetName); // __int64 fldInputTypeGetName(__int64 a1)
-INCLUDE_ASM(fldPersonaStatusCheckHold); // bool fldPersonaStatusCheckHold(fldPersonaStatusDrawState *, int)
-INCLUDE_ASM(fldInputMaskCheckAny); // bool fldInputMaskCheckAny(btlGuiButtonMashRefObject *, int)
-INCLUDE_ASM(fldPersonaStatusCheckCancel); // bool fldPersonaStatusCheckCancel(fldPersonaStatusPanelState *)
-INCLUDE_ASM(gfdGetPointerOrDefault); // void *gfdGetPointerOrDefault(gfdOptionalRef *)
-INCLUDE_ASM(gfdObjectGetFlags); // __int64 gfdObjectGetFlags(utlRefObject *)
-INCLUDE_ASM(gfdTaskInputProc); // void gfdTaskInputProc(gfdTask *task, gfdTaskMsg *msg, __int64 arg)
-INCLUDE_ASM(gfdNodeItemSetFlag); // void gfdNodeItemSetFlag(gfdNodeItem *, char)
-INCLUDE_ASM(gfdNodeItemUpdate); // __int64 gfdNodeItemUpdate(gfdNodeItem *, unsigned int *)
-INCLUDE_ASM(gfdTaskCollectInputs); // __int64 gfdTaskCollectInputs(fldInputTaskBase *)
-INCLUDE_ASM(gfdTaskDispatch); // void __usercall gfdTaskDispatch(int *a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gfdTaskHandleEvent); // void gfdTaskHandleEvent(gfdTask *task, gfdTaskEvent *event, __int64 arg)
-INCLUDE_ASM(fldInputTaskHandlerState8); // void fldInputTaskHandlerState8(fldInputTaskHoldWork *, fldTaskEventHold *, __int64)
-INCLUDE_ASM(fldInputTaskHandlerState3); // void fldInputTaskHandlerState3(fldInputTaskBase *, cmpConfigDisplayEvent *, __int64)
-INCLUDE_ASM(fldInputTaskHandlerState7); // void fldInputTaskHandlerState7(fldInputTaskReleaseWork *, fldTaskEventRelease *, __int64)
-INCLUDE_ASM(fldInputTaskHandlerState4); // void fldInputTaskHandlerState4(fldInputTaskPauseWork *, fldTaskEventPause *, __int64)
-INCLUDE_ASM(fldInputTaskDispatchResult); // void fldInputTaskDispatchResult(fldInputTaskWork *, fldInputTaskResult *, __int64)
-INCLUDE_ASM(fldInputTaskHandlerState6); // void fldInputTaskHandlerState6(fldPersonaStatusPanelState *, fldTaskEventPanel *, __int64)
-INCLUDE_ASM(fldInputTaskHandlerState5); // void fldInputTaskHandlerState5(fldInputTaskSelectWork *, fldTaskEventSelect *, __int64)
+
+INCLUDE_ASM(_ZN16gameMouseManagerC1EP17gameAllocator_tage);
+INCLUDE_ASM(_ZN16gameMouseManagerD1Ev);
+INCLUDE_ASM(_ZN16gameMouseManagerD0Ev);
+INCLUDE_ASM(utlScreenBorderCreate);
+INCLUDE_ASM(appTimeScaleOwnerRelease);
+INCLUDE_ASM(utlTimeScaleUpdate);
+INCLUDE_ASM(gfdNodeGroupApply);
+INCLUDE_ASM(utlTaskListInsert);
+INCLUDE_ASM(gfdTimeScaleOwnerRemove);
+INCLUDE_ASM(fldInputDebugDraw);
+INCLUDE_ASM(gfdTimeScaleSet);
+INCLUDE_ASM(fldBaseFlagCheckBit1);
+INCLUDE_ASM(fldBaseFlagCheckBit0);
+INCLUDE_ASM(fldStateFlagCheckBit1);
+INCLUDE_ASM(fldIsFlagSetNotBlocked);
+INCLUDE_ASM(_ZN13gameOwnerBaseC1El);
+INCLUDE_ASM(_ZN13gameOwnerBase9OnReleaseEv);
+INCLUDE_ASM(_ZN13gameOwnerBase11NotifyOwnerEv);
+INCLUDE_ASM(_ZN13gameOwnerBase7OnResetEv);
+INCLUDE_ASM(_ZN13gameOwnerBase5OnEndEv);
+INCLUDE_ASM(fldButtonQueryGetIndex);
+INCLUDE_ASM(_ZN14gameSelectMenuC1EP16utlAllocator_tag);
+INCLUDE_ASM(_ZN14gameSelectMenuD1Ev);
+INCLUDE_ASM(_ZN14gameSelectMenuD0Ev);
+INCLUDE_ASM(utlTaskObjectInit);
+INCLUDE_ASM(fldInputTaskHandlerRelease);
+INCLUDE_ASM(utlTaskObjectSetActive);
+INCLUDE_ASM(utlRefListInsertSorted);
+INCLUDE_ASM(fldInputTaskRemoveRef);
+INCLUDE_ASM(fldInputListAddRef);
+INCLUDE_ASM(fldInputTypeGetName);
+bool fldPersonaStatusCheckHold(fldPersonaStatusDrawState *a0, s32 a1)
+{
+    return a1 && (a0->drawFlags & a1) != 0;
+}
+
+bool fldInputMaskCheckAny(btlGuiButtonMashRefObject *a0, s32 a1)
+{
+    return a1 && (a0->buttonMask & a1) != 0;
+}
+
+bool fldPersonaStatusCheckCancel(fldPersonaStatusPanelState *a0)
+{
+    return a0->panelState == 6;
+}
+
+INCLUDE_ASM(gfdGetPointerOrDefault);
+INCLUDE_ASM(gfdObjectGetFlags);
+INCLUDE_ASM(gfdTaskInputProc);
+INCLUDE_ASM(gfdNodeItemSetFlag);
+INCLUDE_ASM(gfdNodeItemUpdate);
+INCLUDE_ASM(gfdTaskCollectInputs);
+INCLUDE_ASM(gfdTaskDispatch);
+INCLUDE_ASM(gfdTaskHandleEvent);
+INCLUDE_ASM(fldInputTaskHandlerState8);
+INCLUDE_ASM(fldInputTaskHandlerState3);
+INCLUDE_ASM(fldInputTaskHandlerState7);
+INCLUDE_ASM(fldInputTaskHandlerState4);
+INCLUDE_ASM(fldInputTaskDispatchResult);
+INCLUDE_ASM(fldInputTaskHandlerState6);
+INCLUDE_ASM(fldInputTaskHandlerState5);

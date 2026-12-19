@@ -1,40 +1,44 @@
 #include "include_asm.h"
 #include "app/bullet/bltConvexConcaveCollisionAlgorithm.h"
 
-INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithmC1ERK36btCollisionAlgorithmConstructionInfoP17btCollisionObjectS4_b); // __int64 bltConvexConcaveCollisionAlgorithm::bltConvexConcaveCollisionAlgorithm(bltConvexConcaveAlgoObject *, __int64 *, __int64, __int64, char)
-INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithmD1Ev); // void bltConvexConcaveCollisionAlgorithm::~bltConvexConcaveCollisionAlgorithm(bltConvexConcaveAlgoDtorView *)
-INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithmD0Ev); // __int64 bltConvexConcaveCollisionAlgorithm::~bltConvexConcaveCollisionAlgorithm(bltConvexConcaveAlgoDtorView *)
-INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm22getAllContactManifoldsER20btAlignedObjectArrayIP20btPersistentManifoldE); // void bltConvexConcaveCollisionAlgorithm::getAllContactManifolds(void *this, btAlignedObjectArray *manifoldArray)
-INCLUDE_ASM(_ZN50bltConvexConcaveCollisionAlgorithmTriangleCallbackD1Ev); // void bltConvexConcaveCollisionAlgorithmTriangleCallback::~bltConvexConcaveCollisionAlgorithmTriangleCallback(bltConvexConcaveCollisionAlgorithmTriangleCallback_t *)
-INCLUDE_ASM(_ZN50bltConvexConcaveCollisionAlgorithmTriangleCallbackD0Ev); // __int64 bltConvexConcaveCollisionAlgorithmTriangleCallback::~bltConvexConcaveCollisionAlgorithmTriangleCallback(bltConvexConcaveCollisionAlgorithmTriangleCallback_t *)
-INCLUDE_ASM(_ZN50bltConvexConcaveCollisionAlgorithmTriangleCallback15ProcessTriangleEPfjj); // void bltConvexConcaveCollisionAlgorithmTriangleCallback::ProcessTriangle(bltConvexConcaveCollisionAlgorithmTriangleCallback *this, float *, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN21btConvexInternalShape9setMarginEf); // __int64 btConvexInternalShape::setMargin(bltConvexInternalShapeData *, float)
-INCLUDE_ASM(bulletMotionStep); // float bulletMotionStep(gameTimedMotion *, __int64, __int64, float)
-INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm16processCollisionEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResult); // void bltConvexConcaveCollisionAlgorithm::processCollision(bltConvexConcaveCollisionState *, __int64, __int64, __int64, bltManifoldResultData *)
-INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm21calculateTimeOfImpactEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResult); // long double bltConvexConcaveCollisionAlgorithm::calculateTimeOfImpact(bltConvexConcaveTimeOfImpact *, float *, float *)
-INCLUDE_ASM(_ZN15btTriangleShapeD0Ev); // void btTriangleShape::~btTriangleShape(btTriangleShape *)
-INCLUDE_ASM(_ZNK15btTriangleShape7getAabbERK11btTransformR9btVector3S4_); // __int64 btTriangleShape::getAabb(bltTriangleShapeObject *)
-INCLUDE_ASM(_ZNK21btConvexInternalShape15getLocalScalingEv); // btVector3 *btConvexInternalShape::getLocalScaling(btConvexInternalShape *)
-INCLUDE_ASM(_ZNK15btTriangleShape21calculateLocalInertiaEfR9btVector3); // void btTriangleShape::calculateLocalInertia(__int64, bltTriangleInertia *)
-INCLUDE_ASM(_ZNK15btTriangleShape7getNameEv); // const char *btTriangleShape::getName(btTriangleShape *)
-INCLUDE_ASM(_ZNK21btConvexInternalShape9getMarginEv); // float btConvexInternalShape::getMargin(bltConvexInternalShapeMargin *)
-INCLUDE_ASM(_ZNK21btConvexInternalShape28calculateSerializeBufferSizeEv); // int btConvexInternalShape::calculateSerializeBufferSize(btConvexInternalShape *)
-INCLUDE_ASM(_ZNK21btConvexInternalShape9serializeEPvP12btSerializer); // const char *btConvexInternalShape::serialize(bltConvexShapeSerialData *, bltConvexShapeSerialBuffer *, __int64)
-INCLUDE_ASM(_ZNK15btTriangleShape37localGetSupportingVertexWithoutMarginERK9btVector3); // float btTriangleShape::localGetSupportingVertexWithoutMargin(bltTriangleShapeData *, btVector3 *)
-INCLUDE_ASM(_ZNK15btTriangleShape49batchedUnitVectorGetSupportingVertexWithoutMarginEPK9btVector3PS0_i); // float *btTriangleShape::batchedUnitVectorGetSupportingVertexWithoutMargin(bltTriangleBatchShape *, __int64, bltTriangleBatchResult *, int)
-INCLUDE_ASM(_ZNK15btTriangleShape36getNumPreferredPenetrationDirectionsEv); // int btTriangleShape::getNumPreferredPenetrationDirections(btTriangleShape *)
-INCLUDE_ASM(_ZNK15btTriangleShape32getPreferredPenetrationDirectionEiR9btVector3); // void btTriangleShape::getPreferredPenetrationDirection(bltTrianglePenetrationDir *, int index, btVector3 *penetrationVector)
-INCLUDE_ASM(_ZNK15btTriangleShape14getNumVerticesEv); // int btTriangleShape::getNumVertices(btTriangleShape *)
-INCLUDE_ASM(_ZNK15btTriangleShape11getNumEdgesEv); // int btTriangleShape::getNumEdges(btTriangleShape *)
-INCLUDE_ASM(_ZNK15btTriangleShape7getEdgeEiR9btVector3S1_); // __int64 btTriangleShape::getEdge(bltTriangleShapeEdgeQuery *, int, __int64, __int64)
-INCLUDE_ASM(_ZNK15btTriangleShape9getVertexEiR9btVector3); // __int64 btTriangleShape::getVertex(__int64, int, bltTriangleVertexOut *)
-INCLUDE_ASM(_ZNK15btTriangleShape12getNumPlanesEv); // int btTriangleShape::getNumPlanes(btTriangleShape *)
-INCLUDE_ASM(_ZNK15btTriangleShape8getPlaneER9btVector3S1_i); // __int64 btTriangleShape::getPlane(bltTriangleShapePlaneQuery *, __int64, __int64, unsigned int)
-INCLUDE_ASM(_ZNK15btTriangleShape8isInsideERK9btVector3f); // bool btTriangleShape::isInside(void *this, btVector3 *pt, float tolerance)
-INCLUDE_ASM(_ZNK15btTriangleShape16getPlaneEquationEiR9btVector3S1_); // void btTriangleShape::getPlaneEquation(void *this, int i, btVector3 *planeNormal, btVector3 *planeSupport)
-INCLUDE_ASM(_ZN42bltConvexConcaveCollisionAlgorithmCallbackD0Ev); // void bltConvexConcaveCollisionAlgorithmCallback::~bltConvexConcaveCollisionAlgorithmCallback(bltConvexConcaveCollisionAlgorithmCallback *this)
-INCLUDE_ASM(_ZZN34bltConvexConcaveCollisionAlgorithm21calculateTimeOfImpactEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResultEN31LocalTriangleSphereCastCallback15processTriangleEP9btVector3ii); // void bltConvexConcaveCollisionAlgorithm::calculateTimeOfImpact(btCollisionObject*, btCollisionObject*, btDispatcherInfo const&, btManifoldResult*)::LocalTriangleSphereCastCallback::processTriangle(bltTriangleSphereCastCallbackState *, bltTriangleSphereCastInput *)
-INCLUDE_ASM(_ZN12btConvexCast10CastResultD1Ev); // void btConvexCast::CastResult::~CastResult(btConvexCast::CastResult *)
-INCLUDE_ASM(_ZN12btConvexCast10CastResult9DebugDrawEf); // void btConvexCast::CastResult::DebugDraw(btConvexCast::CastResult *, float)
-INCLUDE_ASM(_ZN12btConvexCast10CastResult15drawCoordSystemERK11btTransform); // void btConvexCast::CastResult::drawCoordSystem(btConvexCast::CastResult *, btTransform *)
-INCLUDE_ASM(_ZN12btConvexCast10CastResultD0Ev); // void btConvexCast::CastResult::~CastResult(btConvexCast::CastResult *)
+INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithmC1ERK36btCollisionAlgorithmConstructionInfoP17btCollisionObjectS4_b);
+INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithmD1Ev);
+INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithmD0Ev);
+INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm22getAllContactManifoldsER20btAlignedObjectArrayIP20btPersistentManifoldE);
+INCLUDE_ASM(_ZN50bltConvexConcaveCollisionAlgorithmTriangleCallbackD1Ev);
+INCLUDE_ASM(_ZN50bltConvexConcaveCollisionAlgorithmTriangleCallbackD0Ev);
+INCLUDE_ASM(_ZN50bltConvexConcaveCollisionAlgorithmTriangleCallback15ProcessTriangleEPfjj);
+INCLUDE_ASM(_ZN21btConvexInternalShape9setMarginEf);
+INCLUDE_ASM(bulletMotionStep);
+INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm16processCollisionEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResult);
+INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm21calculateTimeOfImpactEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResult);
+INCLUDE_ASM(_ZN15btTriangleShapeD0Ev);
+INCLUDE_ASM(_ZNK15btTriangleShape7getAabbERK11btTransformR9btVector3S4_);
+INCLUDE_ASM(_ZNK21btConvexInternalShape15getLocalScalingEv);
+INCLUDE_ASM(_ZNK15btTriangleShape21calculateLocalInertiaEfR9btVector3);
+INCLUDE_ASM(_ZNK15btTriangleShape7getNameEv);
+INCLUDE_ASM(_ZNK21btConvexInternalShape9getMarginEv);
+INCLUDE_ASM(_ZNK21btConvexInternalShape28calculateSerializeBufferSizeEv);
+INCLUDE_ASM(_ZNK21btConvexInternalShape9serializeEPvP12btSerializer);
+INCLUDE_ASM(_ZNK15btTriangleShape37localGetSupportingVertexWithoutMarginERK9btVector3);
+INCLUDE_ASM(_ZNK15btTriangleShape49batchedUnitVectorGetSupportingVertexWithoutMarginEPK9btVector3PS0_i);
+s32 btTriangleShape::getNumPreferredPenetrationDirections() const
+{
+    return 2;
+}
+
+INCLUDE_ASM(_ZNK15btTriangleShape32getPreferredPenetrationDirectionEiR9btVector3);
+INCLUDE_ASM(_ZNK15btTriangleShape14getNumVerticesEv);
+INCLUDE_ASM(_ZNK15btTriangleShape11getNumEdgesEv);
+INCLUDE_ASM(_ZNK15btTriangleShape7getEdgeEiR9btVector3S1_);
+INCLUDE_ASM(_ZNK15btTriangleShape9getVertexEiR9btVector3);
+INCLUDE_ASM(_ZNK15btTriangleShape12getNumPlanesEv);
+INCLUDE_ASM(_ZNK15btTriangleShape8getPlaneER9btVector3S1_i);
+INCLUDE_ASM(_ZNK15btTriangleShape8isInsideERK9btVector3f);
+INCLUDE_ASM(_ZNK15btTriangleShape16getPlaneEquationEiR9btVector3S1_);
+INCLUDE_ASM(_ZN42bltConvexConcaveCollisionAlgorithmCallbackD0Ev);
+INCLUDE_ASM(_ZZN34bltConvexConcaveCollisionAlgorithm21calculateTimeOfImpactEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResultEN31LocalTriangleSphereCastCallback15processTriangleEP9btVector3ii);
+INCLUDE_ASM(_ZN12btConvexCast10CastResultD1Ev);
+INCLUDE_ASM(_ZN12btConvexCast10CastResult9DebugDrawEf);
+INCLUDE_ASM(_ZN12btConvexCast10CastResult15drawCoordSystemERK11btTransform);
+INCLUDE_ASM(_ZN12btConvexCast10CastResultD0Ev);

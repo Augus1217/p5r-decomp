@@ -1,48 +1,70 @@
 #include "include_asm.h"
 #include "app/event/evtFileMisc.h"
+#include "app/event/evtMisc.h"
 
-INCLUDE_ASM(evtFileSetArgValues); // void evtFileSetArgValues(void *, evtFileSetArgValuesCmd *, unsigned __int8)
-INCLUDE_ASM(evtFileFindTaskByUid); // __int64 evtFileFindTaskByUid(evtFileTaskFindContext *)
-INCLUDE_ASM(evtFileUpdateReadyState); // __int64 evtFileUpdateReadyState(evtFileReadyContext *)
-INCLUDE_ASM(evtFileInitArgValue); // void evtFileInitArgValue(__int64, evtCmdWork *)
-INCLUDE_ASM(evtFileGetArgUInt32); // __int64 evtFileGetArgUInt32(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtFileSetArgUInt32); // void evtFileSetArgUInt32(void *, evtFileSetU32Target *, unsigned __int8)
-INCLUDE_ASM(evtCommandRequestPfxBlur); // __int64 evtCommandRequestPfxBlur(evtCommandArgPfx *)
-INCLUDE_ASM(evtFileUpdateMoverRatio); // bool evtFileUpdateMoverRatio(evtMoverPfx *)
-INCLUDE_ASM(evtFileDestroyMoverCommand); // void evtFileDestroyMoverCommand(evtMoverPfx *)
-INCLUDE_ASM(evtFileInitMoverParam); // void evtFileInitMoverParam(__int64, evtCmdWork *)
-INCLUDE_ASM(evtFileGetMoverParam); // void evtFileGetMoverParam(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtMiscWriteLightRecord); // void evtMiscWriteLightRecord(void *, evtMiscLightRecordCmd *, char)
-INCLUDE_ASM(evtFileIsAssetResrcValid); // bool evtFileIsAssetResrcValid(evtModelCommand *)
-INCLUDE_ASM(evtFileCheckEndFrame); // __int64 evtFileCheckEndFrame(evtFileModelTaskArg *)
-INCLUDE_ASM(fldNpcDrawAssetMarker); // void fldNpcDrawAssetMarker(fldNpcAssetMarker *)
-INCLUDE_ASM(evtFileSetAssetStencil); // evtFileAssetListData_s *evtFileSetAssetStencil(evtModelCommand *)
-INCLUDE_ASM(evtFileInitLocalParam); // void evtFileInitLocalParam(__int64, evtFileInitParamContext *)
-INCLUDE_ASM(evtFileGetLocalParam); // __int64 evtFileGetLocalParam(evtFileParamQueryContext *, void *, __int64)
-INCLUDE_ASM(evtMiscWriteListRecord); // void evtMiscWriteListRecord(void *, evtMiscListRecordWriteContext *, unsigned __int8)
-INCLUDE_ASM(evtCommandRequestEnvFade); // __int64 evtCommandRequestEnvFade(evtCommandArgEnv *, __int64)
-INCLUDE_ASM(evtFileUpdateScreenFade); // __int64 evtFileUpdateScreenFade(evtTask *)
-INCLUDE_ASM(evtFileDrawDebugGrid); // void evtFileDrawDebugGrid(evtTask *, long double)
-INCLUDE_ASM(evtFileColorCorrectDestroy); // void evtFileColorCorrectDestroy(evtMoverPfx *)
-INCLUDE_ASM(evtFileColorCorrectApplyScene); // void evtFileColorCorrectApplyScene(__int64 a1, gfdEnvironmentColorCorrect *pCorrect)
-INCLUDE_ASM(evtFileBuildDebugVertices); // void evtFileBuildDebugVertices(int, void *, char, float, float, float, float)
-INCLUDE_ASM(evtFileScreenRectInit); // float evtFileScreenRectInit(__int64, evtCmdWork *)
-INCLUDE_ASM(evtFileReadDispParams); // void evtFileReadDispParams(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtMiscWriteEnvRecord); // void evtMiscWriteEnvRecord(void *, evtMiscEnvRecordCmd *, char)
-INCLUDE_ASM(evtFileUpdateResrcDispRange); // __int64 evtFileUpdateResrcDispRange(evtFileDispRangeContext *)
-INCLUDE_ASM(evtFileAssetGetDispRange); // __int64 evtFileAssetGetDispRange(__int64, evtCmdWork *)
-INCLUDE_ASM(evtFileReadUInt32Params); // __int64 evtFileReadUInt32Params(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtFileWriteUInt32Params); // void evtFileWriteUInt32Params(void *, evtFileUInt32WriteCmd *, unsigned __int8)
-INCLUDE_ASM(evtMiscAddRenderCmdEnvColorGrade); // __int64 evtMiscAddRenderCmdEnvColorGrade(__int64 a1, __int64 a2)
-INCLUDE_ASM(evtFileEnvironmentHDRApply); // __int64 evtFileEnvironmentHDRApply(__int64 a1, gfdEnvironmentHDR *pHdr)
-INCLUDE_ASM(evtFileEnvironmentDOFRequest); // __int64 evtFileEnvironmentDOFRequest(gfdEnvironmentDOF *pParams, void *pWork)
-INCLUDE_ASM(evtFileEnvironmentDOFApply); // __int64 evtFileEnvironmentDOFApply(__int64 a1, gfdEnvironmentDOF *pDof)
-INCLUDE_ASM(evtMiscDOFApplyScene); // void evtMiscDOFApplyScene(__int64 a1, evtCameraDofWork *, __int64 a3, double a4, double a5, double a6, float a7)
-INCLUDE_ASM(evtFileCameraDOFSync); // void evtFileCameraDOFSync(int, evtCameraDofWork *, __int64, long double, long double, long double, float)
-INCLUDE_ASM(evtMiscAddRenderCmdEnvFilter); // __int64 evtMiscAddRenderCmdEnvFilter(__int64 a1, __int64 a2)
-INCLUDE_ASM(evtFileEnvironmentShadowApply); // void evtFileEnvironmentShadowApply(__int64 a1, gfdEnvironmentShadow *pShadow)
-INCLUDE_ASM(evtMiscAddRenderCmdEnvHdr); // __int64 evtMiscAddRenderCmdEnvHdr(__int64 a1, __int64 a2)
-INCLUDE_ASM(evtFileEnvironmentStatusFlagsSet); // __int64 evtFileEnvironmentStatusFlagsSet(__int64 a1, shdPersonaStatusFlagSet *pFlags)
-INCLUDE_ASM(evtRenderPacketLink); // __int64 evtRenderPacketLink(__int64 a1, __int64 a2)
-INCLUDE_ASM(evtFileEnvironmentPhysicsApply); // void evtFileEnvironmentPhysicsApply(__int64 a1, gfdEnvironmentPhysics *pPhysics)
-INCLUDE_ASM(evtFileCommandParamInput); // void evtFileCommandParamInput(evtFileCommand *, __int64, unsigned int, unsigned int)
+INCLUDE_ASM(evtFileSetArgValues);
+INCLUDE_ASM(evtFileFindTaskByUid);
+INCLUDE_ASM(evtFileUpdateReadyState);
+INCLUDE_ASM(evtFileInitArgValue);
+INCLUDE_ASM(evtFileGetArgUInt32);
+void evtFileSetArgUInt32(void *a0, evtFileSetU32Target *a1, u8 a2)
+{
+    u32 *pTarget;
+    u32 index;
+
+    pTarget = (u32 *)a1->pTarget;
+    index = 0;
+    evtMiscSetUInt32(a0, &index, *pTarget, a2);
+}
+
+INCLUDE_ASM(evtCommandRequestPfxBlur);
+INCLUDE_ASM(evtFileUpdateMoverRatio);
+INCLUDE_ASM(evtFileDestroyMoverCommand);
+INCLUDE_ASM(evtFileInitMoverParam);
+INCLUDE_ASM(evtFileGetMoverParam);
+INCLUDE_ASM(evtMiscWriteLightRecord);
+INCLUDE_ASM(evtFileIsAssetResrcValid);
+INCLUDE_ASM(evtFileCheckEndFrame);
+INCLUDE_ASM(fldNpcDrawAssetMarker);
+INCLUDE_ASM(evtFileSetAssetStencil);
+INCLUDE_ASM(evtFileInitLocalParam);
+INCLUDE_ASM(evtFileGetLocalParam);
+INCLUDE_ASM(evtMiscWriteListRecord);
+INCLUDE_ASM(evtCommandRequestEnvFade);
+INCLUDE_ASM(evtFileUpdateScreenFade);
+INCLUDE_ASM(evtFileDrawDebugGrid);
+INCLUDE_ASM(evtFileColorCorrectDestroy);
+void evtFileColorCorrectApplyScene(s64 a1, gfdEnvironmentColorCorrect *pCorrect)
+{
+    gfdEnvironmentColorCorrectApplyScene(pCorrect);
+}
+
+INCLUDE_ASM(evtFileBuildDebugVertices);
+INCLUDE_ASM(evtFileScreenRectInit);
+INCLUDE_ASM(evtFileReadDispParams);
+INCLUDE_ASM(evtMiscWriteEnvRecord);
+INCLUDE_ASM(evtFileUpdateResrcDispRange);
+INCLUDE_ASM(evtFileAssetGetDispRange);
+INCLUDE_ASM(evtFileReadUInt32Params);
+INCLUDE_ASM(evtFileWriteUInt32Params);
+INCLUDE_ASM(evtMiscAddRenderCmdEnvColorGrade);
+INCLUDE_ASM(evtFileEnvironmentHDRApply);
+INCLUDE_ASM(evtFileEnvironmentDOFRequest);
+INCLUDE_ASM(evtFileEnvironmentDOFApply);
+INCLUDE_ASM(evtMiscDOFApplyScene);
+INCLUDE_ASM(evtFileCameraDOFSync);
+INCLUDE_ASM(evtMiscAddRenderCmdEnvFilter);
+void evtFileEnvironmentShadowApply(s64 a1, gfdEnvironmentShadow *pShadow)
+{
+    gfdEnvironmentShadowApplyScene(pShadow);
+}
+
+INCLUDE_ASM(evtMiscAddRenderCmdEnvHdr);
+INCLUDE_ASM(evtFileEnvironmentStatusFlagsSet);
+INCLUDE_ASM(evtRenderPacketLink);
+void evtFileEnvironmentPhysicsApply(s64 a1, gfdEnvironmentPhysics *pPhysics)
+{
+    gfdEnvironmentPhysicsApplyScene(pPhysics);
+}
+
+INCLUDE_ASM(evtFileCommandParamInput);

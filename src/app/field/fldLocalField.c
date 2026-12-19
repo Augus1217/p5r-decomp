@@ -1,6 +1,12 @@
 #include "include_asm.h"
 #include "app/field/fldLocalField.h"
+#include "app/field/fldLocal.h"
 
-INCLUDE_ASM(fldLocalPosEnvMatchCheck); // __int64 fldLocalPosEnvMatchCheck(fldMapPos_t *pos, unsigned __int16 envMajor, __int16 envMinor, __int16 envSub)
-INCLUDE_ASM(fldLocalSavedFieldStart); // __int64 fldLocalSavedFieldStart()
-INCLUDE_ASM(fldLocalFieldResume); // __int64 fldLocalFieldResume()
+INCLUDE_ASM(fldLocalPosEnvMatchCheck);
+INCLUDE_ASM(fldLocalSavedFieldStart);
+s64 fldLocalFieldResume(void)
+{
+    fldLocalFieldTaskKill();
+    fldLocalDataClear();
+    return fldLocalSavedFieldStart();
+}

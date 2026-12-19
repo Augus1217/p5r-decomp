@@ -1,55 +1,57 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appSerial.h"
 
-INCLUDE_ASM(appSerialListWriteWithCallback); // __int64 appSerialListWriteWithCallback(__int64, appSaveReadState *)
-INCLUDE_ASM(appSerialFieldCopyUnlessEnd); // __int64 appSerialFieldCopyUnlessEnd(appSerialFieldCopyUnlessEndCtx *, _DWORD *)
-INCLUDE_ASM(appSerialGetInstanceAbort); // sub_1093D00_ret_t *appSerialGetInstanceAbort(__int64 a1)
-INCLUDE_ASM(_ZN17appDeviceCallbackD0Ev); // void appDeviceCallback::~appDeviceCallback(appDeviceCallback *this)
-INCLUDE_ASM(_ZN17appDeviceCallback5CloneEv); // _QWORD *appDeviceCallback::Clone(appDeviceCallback *this)
-INCLUDE_ASM(_ZN17appDeviceCallback8CopyIntoEP18appDeviceParam_tag); // __int64 appDeviceCallback::CopyInto(appDeviceCallback *, appDeviceParam *)
-INCLUDE_ASM(_ZN17appDeviceCallback7OnResetEv); // void appDeviceCallback::OnReset(appDeviceCallback *this)
-INCLUDE_ASM(_ZN17appDeviceCallback7DestroyEv); // __int64 appDeviceCallback::Destroy(appDeviceCallback *this)
-INCLUDE_ASM(_ZN17appDeviceCallback6InvokeEPl); // __int64 appDeviceCallback::Invoke(appDeviceCallback *this, _QWORD *)
-INCLUDE_ASM(_ZN14appDeviceSlotCC1El); // void appDeviceSlotC::appDeviceSlotC(appDeviceSlotC *this, __int64)
-INCLUDE_ASM(_ZN14appDeviceSlotCD1Ev); // __int64 appDeviceSlotC::~appDeviceSlotC(appDeviceSlotC *this)
-INCLUDE_ASM(_ZN14appDeviceSlotCD0Ev); // __int64 appDeviceSlotC::~appDeviceSlotC(appDeviceSlotC *this)
-INCLUDE_ASM(appSerialReadBindAlpha); // __int64 appSerialReadBindAlpha(__int64, appSaveReadState *)
-INCLUDE_ASM(appSerialFieldCopyAndClose); // __int64 appSerialFieldCopyAndClose(appSerialFieldCopyAndCloseCtx *, unsigned int *)
-INCLUDE_ASM(appSerialReadBindBeta); // __int64 appSerialReadBindBeta(__int64, appSaveReadState *)
-INCLUDE_ASM(appSerialFieldCopyByType); // __int64 appSerialFieldCopyByType(appSerialFieldCopyByTypeCtx *, unsigned int *)
-INCLUDE_ASM(_ZN21appDeviceCallbackSyncD0Ev); // void appDeviceCallbackSync::~appDeviceCallbackSync(appDeviceCallbackSync *this)
-INCLUDE_ASM(_ZN21appDeviceCallbackSync5CloneEv); // _QWORD *appDeviceCallbackSync::Clone(appDeviceCallbackSync *this)
-INCLUDE_ASM(_ZN21appDeviceCallbackSync8CopyIntoEP18appDeviceParam_tag); // __int64 appDeviceCallbackSync::CopyInto(appDeviceCallbackSync *, appDeviceParam *)
-INCLUDE_ASM(_ZN21appDeviceCallbackSync7OnResetEv); // void appDeviceCallbackSync::OnReset(appDeviceCallbackSync *this)
-INCLUDE_ASM(_ZN21appDeviceCallbackSync7DestroyEv); // __int64 appDeviceCallbackSync::Destroy(appDeviceCallbackSync *this)
-INCLUDE_ASM(_ZN21appDeviceCallbackSync6InvokeEPl); // __int64 appDeviceCallbackSync::Invoke(appDeviceCallbackSync *this, _QWORD *)
-void appSerialNoOp(s64 s64)
+INCLUDE_ASM(appSerialListWriteWithCallback);
+INCLUDE_ASM(appSerialFieldCopyUnlessEnd);
+INCLUDE_ASM(appSerialGetInstanceAbort);
+INCLUDE_ASM(_ZN17appDeviceCallbackD0Ev);
+INCLUDE_ASM(_ZN17appDeviceCallback5CloneEv);
+INCLUDE_ASM(_ZN17appDeviceCallback8CopyIntoEP18appDeviceParam_tag);
+INCLUDE_ASM(_ZN17appDeviceCallback7OnResetEv);
+INCLUDE_ASM(_ZN17appDeviceCallback7DestroyEv);
+INCLUDE_ASM(_ZN17appDeviceCallback6InvokeEPl);
+INCLUDE_ASM(_ZN14appDeviceSlotCC1El);
+INCLUDE_ASM(_ZN14appDeviceSlotCD1Ev);
+INCLUDE_ASM(_ZN14appDeviceSlotCD0Ev);
+INCLUDE_ASM(appSerialReadBindAlpha);
+INCLUDE_ASM(appSerialFieldCopyAndClose);
+INCLUDE_ASM(appSerialReadBindBeta);
+INCLUDE_ASM(appSerialFieldCopyByType);
+INCLUDE_ASM(_ZN21appDeviceCallbackSyncD0Ev);
+INCLUDE_ASM(_ZN21appDeviceCallbackSync5CloneEv);
+INCLUDE_ASM(_ZN21appDeviceCallbackSync8CopyIntoEP18appDeviceParam_tag);
+INCLUDE_ASM(_ZN21appDeviceCallbackSync7OnResetEv);
+INCLUDE_ASM(_ZN21appDeviceCallbackSync7DestroyEv);
+INCLUDE_ASM(_ZN21appDeviceCallbackSync6InvokeEPl);
+
+void appSerialNoOp(s64)
 {
 }
-INCLUDE_ASM(_ZN15appDeviceRecordD0Ev); // __int64 appDeviceRecord::~appDeviceRecord(__int64 a1)
-INCLUDE_ASM(_ZN15appDeviceRecord5CloneEv); // _QWORD *appDeviceRecord::Clone(appDeviceRecord *this)
-INCLUDE_ASM(_ZN15appDeviceRecord8GetStateEP18appDeviceParam_tag); // __int64 appDeviceRecord::GetState(appDeviceRecord *, appDeviceParam *)
-INCLUDE_ASM(_ZN15appDeviceRecord7OnResetEv); // void appDeviceRecord::OnReset(appDeviceRecord *this)
-INCLUDE_ASM(_ZN15appDeviceRecord7DestroyEv); // __int64 appDeviceRecord::Destroy(appDeviceRecord *this)
-INCLUDE_ASM(_ZN15appDeviceRecord6InvokeEPm); // __int64 appDeviceRecord::Invoke(appDeviceRecord *this, _QWORD *)
-INCLUDE_ASM(_ZN14appDeviceSlotDC1El); // void appDeviceSlotD::appDeviceSlotD(appDeviceSlotD *this, __int64)
-INCLUDE_ASM(_ZN14appDeviceSlotDD1Ev); // __int64 appDeviceSlotD::~appDeviceSlotD(appDeviceSlotD *this)
-INCLUDE_ASM(_ZN14appDeviceSlotDD0Ev); // __int64 appDeviceSlotD::~appDeviceSlotD(appDeviceSlotD *this)
-INCLUDE_ASM(appSerialReadBindGamma); // __int64 appSerialReadBindGamma(__int64, appSaveReadState *)
-INCLUDE_ASM(appSerialFieldCopyOrNotify); // __int64 appSerialFieldCopyOrNotify(appSerialFieldCopyOrNotifyCtx *, _DWORD *)
-INCLUDE_ASM(appSerialReadBindDelta); // __int64 appSerialReadBindDelta(__int64, appSaveReadState *)
-INCLUDE_ASM(appSerialFieldCopyByTypeB); // __int64 appSerialFieldCopyByTypeB(appSerialFieldCopyByTypeBCtx *, unsigned int *)
-INCLUDE_ASM(_ZN18appDeviceRecordAltD1Ev); // void appDeviceRecordAlt::~appDeviceRecordAlt(__int64)
-INCLUDE_ASM(_ZN18appDeviceRecordAltD0Ev); // __int64 appDeviceRecordAlt::~appDeviceRecordAlt(__int64 a1)
-INCLUDE_ASM(_ZN18appDeviceRecordAlt5CloneEv); // _QWORD *appDeviceRecordAlt::Clone(appDeviceRecordAlt *this)
-INCLUDE_ASM(_ZN18appDeviceRecordAlt8GetStateEP18appDeviceParam_tag); // __int64 appDeviceRecordAlt::GetState(appDeviceRecordAlt *, appDeviceParam *)
-INCLUDE_ASM(_ZN18appDeviceRecordAlt7OnResetEv); // void appDeviceRecordAlt::OnReset(appDeviceRecordAlt *this)
-INCLUDE_ASM(_ZN18appDeviceRecordAlt7DestroyEv); // __int64 appDeviceRecordAlt::Destroy(appDeviceRecordAlt *this)
-INCLUDE_ASM(_ZN18appDeviceRecordAlt6InvokeEPm); // __int64 appDeviceRecordAlt::Invoke(appDeviceRecordAlt *this, _QWORD *)
-INCLUDE_ASM(_ZN14appDeviceSlotEC1El); // void appDeviceSlotE::appDeviceSlotE(appDeviceSlotE *this, __int64)
-INCLUDE_ASM(_ZN14appDeviceSlotED1Ev); // __int64 appDeviceSlotE::~appDeviceSlotE(appDeviceSlotE *this)
-INCLUDE_ASM(_ZN14appDeviceSlotED0Ev); // __int64 appDeviceSlotE::~appDeviceSlotE(appDeviceSlotE *this)
-INCLUDE_ASM(appSerialReadBindEpsilon); // __int64 appSerialReadBindEpsilon(__int64, appSaveReadState *)
-INCLUDE_ASM(appSerialFieldCopyOrClear); // __int64 appSerialFieldCopyOrClear(appSerialFieldCopyOrClearCtx *, _DWORD *)
-INCLUDE_ASM(appSerialReadBindZeta); // __int64 appSerialReadBindZeta(__int64, appSaveReadState *)
-INCLUDE_ASM(appSerialFieldCopyByTypeC); // __int64 appSerialFieldCopyByTypeC(appSerialFieldCopyByTypeCCtx *, unsigned int *)
+
+INCLUDE_ASM(_ZN15appDeviceRecordD0Ev);
+INCLUDE_ASM(_ZN15appDeviceRecord5CloneEv);
+INCLUDE_ASM(_ZN15appDeviceRecord8GetStateEP18appDeviceParam_tag);
+INCLUDE_ASM(_ZN15appDeviceRecord7OnResetEv);
+INCLUDE_ASM(_ZN15appDeviceRecord7DestroyEv);
+INCLUDE_ASM(_ZN15appDeviceRecord6InvokeEPm);
+INCLUDE_ASM(_ZN14appDeviceSlotDC1El);
+INCLUDE_ASM(_ZN14appDeviceSlotDD1Ev);
+INCLUDE_ASM(_ZN14appDeviceSlotDD0Ev);
+INCLUDE_ASM(appSerialReadBindGamma);
+INCLUDE_ASM(appSerialFieldCopyOrNotify);
+INCLUDE_ASM(appSerialReadBindDelta);
+INCLUDE_ASM(appSerialFieldCopyByTypeB);
+INCLUDE_ASM(_ZN18appDeviceRecordAltD1Ev);
+INCLUDE_ASM(_ZN18appDeviceRecordAltD0Ev);
+INCLUDE_ASM(_ZN18appDeviceRecordAlt5CloneEv);
+INCLUDE_ASM(_ZN18appDeviceRecordAlt8GetStateEP18appDeviceParam_tag);
+INCLUDE_ASM(_ZN18appDeviceRecordAlt7OnResetEv);
+INCLUDE_ASM(_ZN18appDeviceRecordAlt7DestroyEv);
+INCLUDE_ASM(_ZN18appDeviceRecordAlt6InvokeEPm);
+INCLUDE_ASM(_ZN14appDeviceSlotEC1El);
+INCLUDE_ASM(_ZN14appDeviceSlotED1Ev);
+INCLUDE_ASM(_ZN14appDeviceSlotED0Ev);
+INCLUDE_ASM(appSerialReadBindEpsilon);
+INCLUDE_ASM(appSerialFieldCopyOrClear);
+INCLUDE_ASM(appSerialReadBindZeta);
+INCLUDE_ASM(appSerialFieldCopyByTypeC);

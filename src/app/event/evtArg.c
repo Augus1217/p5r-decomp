@@ -1,32 +1,52 @@
 #include "include_asm.h"
 #include "app/event/evtArg.h"
+#include "app/event/evtFileCommand.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
-INCLUDE_ASM(evtArgReadInt16s); // __int64 evtArgReadInt16s(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtArgWriteInt16s); // void evtArgWriteInt16s(void *, evtWriteArgs *, unsigned __int8)
-INCLUDE_ASM(evtImageLoadStep); // __int64 evtImageLoadStep(evtTask *)
-INCLUDE_ASM(evtImageWaitStep); // __int64 evtImageWaitStep(evtTask *)
-void evtCommandEmptyA(s64 s64)
+INCLUDE_ASM(evtArgReadInt16s);
+INCLUDE_ASM(evtArgWriteInt16s);
+INCLUDE_ASM(evtImageLoadStep);
+INCLUDE_ASM(evtImageWaitStep);
+
+void evtCommandEmptyA(s64 arg)
 {
 }
-INCLUDE_ASM(evtArgReset); // void evtArgReset(__int64, evtCmdWork *)
-INCLUDE_ASM(evtArgReadStatus); // __int64 evtArgReadStatus(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtMiscWriteOffsetRecord); // __int64 evtMiscWriteOffsetRecord(void *, evtMiscOffsetRecordTarget *, char)
-INCLUDE_ASM(evtSlotPairStep); // __int64 evtSlotPairStep(evtCommandArgSky *)
-INCLUDE_ASM(evtTaskWaitStep); // __int64 evtTaskWaitStep(evtTask *)
-void evtNoopTask(s64 s64)
+
+INCLUDE_ASM(evtArgReset);
+INCLUDE_ASM(evtArgReadStatus);
+INCLUDE_ASM(evtMiscWriteOffsetRecord);
+INCLUDE_ASM(evtSlotPairStep);
+INCLUDE_ASM(evtTaskWaitStep);
+
+void evtNoopTask(s64 arg)
 {
 }
-INCLUDE_ASM(evtArgResetNegative); // void evtArgResetNegative(__int64, evtCmdWork *)
-INCLUDE_ASM(evtArgReadMixValues); // __int64 evtArgReadMixValues(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtArgWriteMixValues); // void evtArgWriteMixValues(void *, evtWriteMixArgs *, unsigned __int8)
-INCLUDE_ASM(evtCldDispatch); // __int64 evtCldDispatch(evtTask *)
-INCLUDE_ASM(evtCldWaitStep); // __int64 evtCldWaitStep(evtTask *)
-void evtNoopState(s64 s64)
+
+void evtArgResetNegative(s64 a0, evtCmdWork *a1)
+{
+    evtCmdParam *pParam = a1->pParam;
+    gfdDevMemSetZero(pParam, 16);
+    pParam->value = 0;
+    pParam->mode = 0;
+    pParam->paramA = 0xFF;
+    pParam->camKind = -1;
+    pParam->paramB = 0xFF;
+    pParam->camMode = -1;
+    a1->status = 0;
+}
+
+INCLUDE_ASM(evtArgReadMixValues);
+INCLUDE_ASM(evtArgWriteMixValues);
+INCLUDE_ASM(evtCldDispatch);
+INCLUDE_ASM(evtCldWaitStep);
+
+void evtNoopState(s64 arg)
 {
 }
-INCLUDE_ASM(evtArgResetZero); // void evtArgResetZero(__int64, evtCmdWork *)
-INCLUDE_ASM(evtArgReadStatusU16s); // __int64 evtArgReadStatusU16s(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtMiscWriteWaitRecord); // void evtMiscWriteWaitRecord(void *, evtMiscWaitRecordTarget *, char)
-INCLUDE_ASM(evtNoopZero); // __int64 evtNoopZero()
-INCLUDE_ASM(evtCommunityStep); // __int64 evtCommunityStep(evtTask *)
-INCLUDE_ASM(evtTaskRelease); // gfdTask *evtTaskRelease(evtTask *)
+
+INCLUDE_ASM(evtArgResetZero);
+INCLUDE_ASM(evtArgReadStatusU16s);
+INCLUDE_ASM(evtMiscWriteWaitRecord);
+INCLUDE_ASM(evtNoopZero);
+INCLUDE_ASM(evtCommunityStep);
+INCLUDE_ASM(evtTaskRelease);

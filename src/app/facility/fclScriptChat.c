@@ -1,38 +1,157 @@
 #include "include_asm.h"
 #include "app/facility/fclScriptChat.h"
+#include "app/system/font/itfChatCard.h"
+#include "app/system/font/itfChatFrame.h"
+#include "app/script/scrTraceCode.h"
+#include "app/system/shared/shdFile.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
-INCLUDE_ASM(fclScript_CALL_CHAT_READ_UN_READ); // __int64 fclScript_CALL_CHAT_READ_UN_READ()
-INCLUDE_ASM(fclScript_CHAT_RESERVE_END); // __int64 fclScript_CHAT_RESERVE_END()
-INCLUDE_ASM(fclScript_CHAT_ALL_CLEAR); // __int64 fclScript_CHAT_ALL_CLEAR()
-INCLUDE_ASM(fclScript_CHAT_GET_ARRIVAL_MONTH); // __int64 fclScript_CHAT_GET_ARRIVAL_MONTH()
-INCLUDE_ASM(fclScript_CHAT_GET_ARRIVAL_DAY); // __int64 fclScript_CHAT_GET_ARRIVAL_DAY()
-INCLUDE_ASM(cmmCommand_CHAT_GET_ARRIVAL_TIME); // __int64 cmmCommand_CHAT_GET_ARRIVAL_TIME()
-INCLUDE_ASM(cmmCommand_CHAT_CHECK_PASS_TIME_ARRIVAL); // __int64 cmmCommand_CHAT_CHECK_PASS_TIME_ARRIVAL()
-INCLUDE_ASM(fclScript_CHAT_SET_SWITCH); // __int64 fclScript_CHAT_SET_SWITCH()
-INCLUDE_ASM(fclScript_CHAT_CHECK_SWITCH); // __int64 fclScript_CHAT_CHECK_SWITCH()
-INCLUDE_ASM(fclScript_CHAT_SET_HOLD); // __int64 fclScript_CHAT_SET_HOLD()
-INCLUDE_ASM(fclScript_CHAT_CHECK_HOLD); // __int64 fclScript_CHAT_CHECK_HOLD()
-INCLUDE_ASM(fclScript_CHAT_GET_UNREAD_NUM); // __int64 fclScript_CHAT_GET_UNREAD_NUM()
-INCLUDE_ASM(fclScript_CHAT_GET_JOIN_ID); // __int64 fclScript_CHAT_GET_JOIN_ID()
-INCLUDE_ASM(fclScript_CHAT_RESET_DIRECT); // __int64 fclScript_CHAT_RESET_DIRECT()
-INCLUDE_ASM(fclChatShowOptions); // void fclChatShowOptions(__int64 a1, __int64 a2)
-INCLUDE_ASM(_ZN15appSaveDataTaskD1Ev); // unsigned int *appSaveDataTask::~appSaveDataTask(fldSaveTaskState *)
-INCLUDE_ASM(_ZN15appSaveDataTask7DestroyEv); // unsigned int *appSaveDataTask::Destroy(appSaveDataTask *this)
-INCLUDE_ASM(_ZN15appSaveDataTask9GetTypeIdEv); // __int64 appSaveDataTask::GetTypeId(appSaveDataTask *this)
-INCLUDE_ASM(itfChatTaskUpdate); // __int64 itfChatTaskUpdate(gfdTask *Wrap)
-INCLUDE_ASM(cmpChatShdTaskDestroy); // __int64 cmpChatShdTaskDestroy(gfdTask *)
-INCLUDE_ASM(cmpChatPanelUpdateSlide); // __int64 cmpChatPanelUpdateSlide(fldChatPanelWork *)
-INCLUDE_ASM(fldSelectMenuInitMouseInput); // unsigned int *fldSelectMenuInitMouseInput(fldSelectMenuContext *, gfdTask *a2)
-INCLUDE_ASM(fclSelectMenuStart); // __int64 fclSelectMenuStart(gfdTask *)
-INCLUDE_ASM(fclSelectMenuUpdate); // __int64 fclSelectMenuUpdate(gfdTask *a1)
-INCLUDE_ASM(fclSelectMenuEnd); // __int64 fclSelectMenuEnd(gfdTask *)
-INCLUDE_ASM(fclScript_CALL_ARBEIT_BOOK); // __int64 fclScript_CALL_ARBEIT_BOOK()
-INCLUDE_ASM(fclScript_DIRECT_SUBSCRIBE_ARBEIT); // __int64 fclScript_DIRECT_SUBSCRIBE_ARBEIT()
-INCLUDE_ASM(fclScript_CHECK_SUBSCRIBE_ARBEIT); // __int64 fclScript_CHECK_SUBSCRIBE_ARBEIT()
-INCLUDE_ASM(fclScript_CHECK_ENABLE_ARBEIT); // __int64 fclScript_CHECK_ENABLE_ARBEIT()
-INCLUDE_ASM(_ZN19gameSelectMenuInputD1Ev); // unsigned int *gameSelectMenuInput::~gameSelectMenuInput(appSaveJob *)
-INCLUDE_ASM(_ZN10appSaveJobD0Ev); // __int64 appSaveJob::~appSaveJob(appSaveJob *)
-INCLUDE_ASM(cmpNameDrawCenter); // __int64 cmpNameDrawCenter(__int64 a1, int a2, int a3, unsigned __int8 a4, float a5, float a6, long double a7)
-INCLUDE_ASM(cmpListDrawFlagIcon); // void cmpListDrawFlagIcon(cmpItemList *, int, float, float, long double, __int64, unsigned __int8, __int64)
-INCLUDE_ASM(cmpListDrawText); // _FRQ *cmpListDrawText(cmpItemListText *, int, unsigned int, unsigned __int8, float, float, long double)
-INCLUDE_ASM(cmpTextDrawRotated); // float cmpTextDrawRotated(float a1, float a2, long double a3, float a4, __int64 a5, int a6, unsigned __int8 a7)
+INCLUDE_ASM(fclScript_CALL_CHAT_READ_UN_READ);
+INCLUDE_ASM(fclScript_CHAT_RESERVE_END);
+INCLUDE_ASM(fclScript_CHAT_ALL_CLEAR);
+#ifdef NON_MATCHING
+// 3/23 words differ
+s64 fclScript_CHAT_GET_ARRIVAL_MONTH(void)
+{
+    s32 para = scrGetIntPara(0);
+    s32 index;
+
+    if (para >= 0)
+    {
+        index = itfChatGetEntryIndex(para);
+    }
+    else
+    {
+        index = itfChatEventId;
+    }
+    if (index < 0)
+    {
+        scrSetIntReturnValue(0);
+        return 1;
+    }
+    itfEventFlags *flags = itfChatGetEntryFlags(index);
+    s32 value = 0;
+
+    if (flags != NULL)
+    {
+        value = flags->month;
+    }
+    scrSetIntReturnValue(value);
+    return 1;
+}
+
+#else
+INCLUDE_ASM(fclScript_CHAT_GET_ARRIVAL_MONTH);
+#endif
+
+#ifdef NON_MATCHING
+// 3/23 words differ
+s64 fclScript_CHAT_GET_ARRIVAL_DAY(void)
+{
+    s32 para = scrGetIntPara(0);
+    s32 index;
+
+    if (para >= 0)
+    {
+        index = itfChatGetEntryIndex(para);
+    }
+    else
+    {
+        index = itfChatEventId;
+    }
+    if (index < 0)
+    {
+        scrSetIntReturnValue(0);
+        return 1;
+    }
+    itfEventFlags *flags = itfChatGetEntryFlags(index);
+    s32 value = 0;
+
+    if (flags != NULL)
+    {
+        value = flags->day;
+    }
+    scrSetIntReturnValue(value);
+    return 1;
+}
+
+#else
+INCLUDE_ASM(fclScript_CHAT_GET_ARRIVAL_DAY);
+#endif
+
+#ifdef NON_MATCHING
+// 3/23 words differ
+s64 cmmCommand_CHAT_GET_ARRIVAL_TIME(void)
+{
+    s32 para = scrGetIntPara(0);
+    s32 index;
+
+    if (para >= 0)
+    {
+        index = itfChatGetEntryIndex(para);
+    }
+    else
+    {
+        index = itfChatEventId;
+    }
+    if (index < 0)
+    {
+        scrSetIntReturnValue(0);
+        return 1;
+    }
+    itfEventFlags *flags = itfChatGetEntryFlags(index);
+    s32 value = 0;
+
+    if (flags != NULL)
+    {
+        value = flags->calTime;
+    }
+    scrSetIntReturnValue(value);
+    return 1;
+}
+
+#else
+INCLUDE_ASM(cmmCommand_CHAT_GET_ARRIVAL_TIME);
+#endif
+
+INCLUDE_ASM(cmmCommand_CHAT_CHECK_PASS_TIME_ARRIVAL);
+INCLUDE_ASM(fclScript_CHAT_SET_SWITCH);
+INCLUDE_ASM(fclScript_CHAT_CHECK_SWITCH);
+INCLUDE_ASM(fclScript_CHAT_SET_HOLD);
+INCLUDE_ASM(fclScript_CHAT_CHECK_HOLD);
+INCLUDE_ASM(fclScript_CHAT_GET_UNREAD_NUM);
+INCLUDE_ASM(fclScript_CHAT_GET_JOIN_ID);
+INCLUDE_ASM(fclScript_CHAT_RESET_DIRECT);
+INCLUDE_ASM(fclChatShowOptions);
+INCLUDE_ASM(_ZN15appSaveDataTaskD1Ev);
+INCLUDE_ASM(_ZN15appSaveDataTask7DestroyEv);
+INCLUDE_ASM(_ZN15appSaveDataTask9GetTypeIdEv);
+INCLUDE_ASM(itfChatTaskUpdate);
+s64 cmpChatShdTaskDestroy(gfdTask *task)
+{
+    gfdTask_tag_48_t *workData = task->workData;
+
+    if (workData->pRes != NULL)
+    {
+        shdFileFree((SHDFILE *)workData->pRes);
+        workData->pRes = NULL;
+    }
+    gfdMemFree(workData);
+}
+
+INCLUDE_ASM(cmpChatPanelUpdateSlide);
+INCLUDE_ASM(fldSelectMenuInitMouseInput);
+INCLUDE_ASM(fclSelectMenuStart);
+INCLUDE_ASM(fclSelectMenuUpdate);
+INCLUDE_ASM(fclSelectMenuEnd);
+INCLUDE_ASM(fclScript_CALL_ARBEIT_BOOK);
+INCLUDE_ASM(fclScript_DIRECT_SUBSCRIBE_ARBEIT);
+INCLUDE_ASM(fclScript_CHECK_SUBSCRIBE_ARBEIT);
+INCLUDE_ASM(fclScript_CHECK_ENABLE_ARBEIT);
+INCLUDE_ASM(_ZN19gameSelectMenuInputD1Ev);
+INCLUDE_ASM(_ZN10appSaveJobD0Ev);
+INCLUDE_ASM(cmpNameDrawCenter);
+INCLUDE_ASM(cmpListDrawFlagIcon);
+INCLUDE_ASM(cmpListDrawText);
+INCLUDE_ASM(cmpTextDrawRotated);

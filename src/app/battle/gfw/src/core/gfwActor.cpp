@@ -1,87 +1,154 @@
 #include "include_asm.h"
 #include "app/battle/gfw/src/core/gfwActor.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/animation/gfdAnimationController.h"
 
-INCLUDE_ASM(_ZN3gfw5Actor14ReleaseSynchroEv); // appResrcUnit *gfw::Actor::ReleaseSynchro(gfw::Actor *)
-INCLUDE_ASM(_ZN3gfw5Actor18ReleaseSynchroUnitEv); // appResrcUnit *gfw::Actor::ReleaseSynchroUnit(gfw::Actor *)
-INCLUDE_ASM(_ZN12btlMeshActorD0Ev); // void btlMeshActor::~btlMeshActor(gfw::Actor *)
-INCLUDE_ASM(_ZN3gfw5Actor6CreateEPKcc); // gfw::Actor *gfw::Actor::Create(char *pFilename, char waitForEnd)
-INCLUDE_ASM(_ZN3gfw5Actor6CreateEPKvjc); // gfw::Actor *gfw::Actor::Create(void *pData, unsigned int size, char waitForEnd)
-INCLUDE_ASM(_ZN3gfw5Actor6CreateEjiiiicc); // gfw::Actor *gfw::Actor::Create(unsigned int type, int major, int minor, int weapon, int gun, char bExtension, char waitForEnd)
-INCLUDE_ASM(_Z15_MeshSetNodeJobP14gfdJobWork_tag); // void _MeshSetNodeJob(gfdJobWork *pWork)
-INCLUDE_ASM(_ZNK3gfw5Actor7IsReadyEv); // char gfw::Actor::IsReady(gfw::Actor *this)
-INCLUDE_ASM(_ZN3gfw5Actor15UpdateAnimationEf); // void gfw::Actor::UpdateAnimation(gfw::Actor *this, long double deltaTime)
-INCLUDE_ASM(_ZNK3gfw5Actor18IsReadySynchroMeshEv); // char gfw::Actor::IsReadySynchroMesh(gfw::Actor *this)
-INCLUDE_ASM(_ZN3gfw5Actor12SetAnimationEjfc); // void gfw::Actor::SetAnimation(gfw::Actor *this, unsigned int no, float blend, char loop)
-INCLUDE_ASM(_ZN3gfw5Actor21UpdateSynchroMeshNodeEv); // __int64 gfw::Actor::UpdateSynchroMeshNode(gfw::Actor *)
-INCLUDE_ASM(_ZN3gfw5Actor22SetAdditionalAnimationEjjffc); // void gfw::Actor::SetAdditionalAnimation(gfw::Actor *this, unsigned int no, unsigned int track, float blend, float weight, char loop)
-INCLUDE_ASM(_ZN3gfw5Actor33SetAdditionalAnimationCurrentTimeEjf); // void gfw::Actor::SetAdditionalAnimationCurrentTime(gfw::Actor *a1, unsigned int a2, long double a3)
-INCLUDE_ASM(_ZNK3gfw5Actor24ExistsAnimationTranslateEv); // char gfw::Actor::ExistsAnimationTranslate(gfw::Actor *this)
-INCLUDE_ASM(_ZN3gfw5Actor19IsBaseAnimationLoopEj); // gfdAnimController *gfw::Actor::IsBaseAnimationLoop(gfwActorBaseAnimLoopThis *, unsigned int)
-INCLUDE_ASM(_ZN3gfw5Actor31GetAnimationTranslationDistanceEj); // void gfw::Actor::GetAnimationTranslationDistance(gfw::Actor *, unsigned int)
-INCLUDE_ASM(_ZN3gfw5Actor14GetAnimationNoEj); // unsigned int gfw::Actor::GetAnimationNo(gfw::Actor *this, unsigned int track)
-INCLUDE_ASM(_ZN3gfw5Actor17GetAnimationCountEv); // unsigned int gfw::Actor::GetAnimationCount(gfw::Actor *this)
-INCLUDE_ASM(_ZN3gfw5Actor27GetAdditionalAnimationCountEv); // unsigned int gfw::Actor::GetAdditionalAnimationCount(gfw::Actor *this)
-INCLUDE_ASM(_ZN3gfw5Actor23SetAnimationCurrentTimeEf); // void gfw::Actor::SetAnimationCurrentTime(gfw::Actor *this, float time)
-INCLUDE_ASM(_ZNK3gfw5Actor23GetAnimationCurrentTimeEv); // float gfw::Actor::GetAnimationCurrentTime(gfw::Actor *this)
-INCLUDE_ASM(_ZNK3gfw5Actor20GetAnimationDurationEv); // float gfw::Actor::GetAnimationDuration(gfw::Actor *this)
-INCLUDE_ASM(_ZNK3gfw5Actor33GetAdditionalAnimationCurrentTimeEj); // float gfw::Actor::GetAdditionalAnimationCurrentTime(gfw::Actor *this, unsigned int track)
-INCLUDE_ASM(_ZN3gfw5Actor27SetAdditionalAnimationSpeedEjf); // void gfw::Actor::SetAdditionalAnimationSpeed(gfw::Actor *this, unsigned int track, float speed)
-INCLUDE_ASM(_ZNK3gfw5Actor30GetAdditionalAnimationDurationEj); // float gfw::Actor::GetAdditionalAnimationDuration(gfw::Actor *this, unsigned int track)
-INCLUDE_ASM(_ZN3gfw5Actor27GetAdditionalAnimationSpeedEj); // float gfw::Actor::GetAdditionalAnimationSpeed(gfw::Actor *this, unsigned int track)
-INCLUDE_ASM(_ZN3gfw5Actor16SetAnimationLoopEc); // void gfw::Actor::SetAnimationLoop(gfw::Actor *a1, char a2)
-INCLUDE_ASM(_ZN3gfw5Actor17GetAnimationSpeedEv); // float gfw::Actor::GetAnimationSpeed(gfw::Actor *this)
-INCLUDE_ASM(_ZN3gfw5Actor17SetAnimationSpeedEf); // void gfw::Actor::SetAnimationSpeed(gfw::Actor *this, float speed)
-INCLUDE_ASM(_ZN3gfw5Actor21GetAnimationBlendRateEv); // float gfw::Actor::GetAnimationBlendRate(gfwActorBlendRateThis *)
-INCLUDE_ASM(_ZN3gfw5Actor28SetAdditionalAnimationWeightEjf); // void gfw::Actor::SetAdditionalAnimationWeight(gfw::Actor *this, unsigned int track, float weight)
-INCLUDE_ASM(_ZN3gfw5Actor14ClearAnimationEjf); // void gfw::Actor::ClearAnimation(gfw::Actor *a1, unsigned int a2, float a3)
-INCLUDE_ASM(_ZN3gfw5Actor17GetAnimControllerEj); // gfdAnimController *gfw::Actor::GetAnimController(gfwActorHandle *, unsigned int)
-INCLUDE_ASM(_ZNK3gfw5Actor14IsAnimationEndEv); // char gfw::Actor::IsAnimationEnd(gfw::Actor *this)
-INCLUDE_ASM(_ZNK3gfw5Actor15IsAnimationLoopEv); // char gfw::Actor::IsAnimationLoop(gfw::Actor *this)
-INCLUDE_ASM(_ZNK3gfw5Actor19IsAnimationBlendingEv); // char gfw::Actor::IsAnimationBlending(gfw::Actor *this)
-INCLUDE_ASM(_ZN3gfw5Actor15ExistsAnimationEj); // gfdAnimController *gfw::Actor::ExistsAnimation(gfwActorExistsAnimThis *, unsigned int)
-INCLUDE_ASM(_ZN3gfw5Actor25ExistsAdditionalAnimationEj); // gfdAnimController *gfw::Actor::ExistsAdditionalAnimation(gfw::Actor *, unsigned int)
-INCLUDE_ASM(_ZNK3gfw5Actor17GetAnimControllerEv); // gfdAnimController *gfw::Actor::GetAnimController(gfw::Actor *this)
-INCLUDE_ASM(_ZNK3gfw5Actor8IsCulledEv); // char gfw::Actor::IsCulled(gfw::Actor *this)
-INCLUDE_ASM(_ZN3gfw5Actor18IsSynchroMeshReadyEv); // __int64 gfw::Actor::IsSynchroMeshReady(gfw::Actor *)
-INCLUDE_ASM(_ZN3gfw5Actor12SetGunCulledEc); // void gfw::Actor::SetGunCulled(gfw::Actor *this, char b)
-INCLUDE_ASM(_ZN3gfw5Actor14IsWeaponCulledEv); // __int64 gfw::Actor::IsWeaponCulled(gfw::Actor *)
-INCLUDE_ASM(_ZN3gfw5Actor15SetWeaponCulledEc); // void gfw::Actor::SetWeaponCulled(gfw::Actor *this, char b)
-INCLUDE_ASM(_ZN3gfw5Actor11IsGunCulledEv); // __int64 gfw::Actor::IsGunCulled(gfw::Actor *)
-INCLUDE_ASM(gfwActorNoop); // void gfwActorNoop()
-INCLUDE_ASM(_ZN3gfw5Actor9SetCulledEc); // void gfw::Actor::SetCulled(gfw::Actor *this, char b)
-INCLUDE_ASM(_ZN3gfw5Actor10IsRealTimeEv); // __int64 gfw::Actor::IsRealTime(gfwActorRealTimeThis *)
-INCLUDE_ASM(_ZN3gfw5Actor9SetLookAtERKNS_6Point3E); // void gfw::Actor::SetLookAt(gfw::Actor *this, gfw::Point3 *pos)
-INCLUDE_ASM(_ZN3gfw5Actor11ClearLookAtEv); // void gfw::Actor::ClearLookAt(gfw::Actor *this)
-INCLUDE_ASM(_ZN3gfw5Actor13SetLookAtFlagEc); // void gfw::Actor::SetLookAtFlag(gfw::Actor *this, char enable)
-INCLUDE_ASM(_ZN3gfw5Actor12SetAimGunEffEff); // gfdAnimController *gfw::Actor::SetAimGunEff(gfwActorPose *, float, float)
-INCLUDE_ASM(_ZN3gfw5Actor17HelperAttachChildEjRNS_4NodeE); // __int64 gfw::Actor::HelperAttachChild(gfwActorAttachView *, __int64 a2, __int64 a3)
-INCLUDE_ASM(_ZN3gfw5Actor10UpdateMeshEf); // void gfw::Actor::UpdateMesh(gfw::Actor *this, float deltaTime)
-INCLUDE_ASM(_Z24_ActorAimGunSyncCallbackP11gfdMesh_tagPv); // gfdNode *_ActorAimGunSyncCallback(gfdMesh *pMesh, gfwActorAimGunParam *)
-INCLUDE_ASM(_ZN3gfw5Actor11GetRootNodeEv); // __int64 gfw::Actor::GetRootNode(gfw::Actor *)
-INCLUDE_ASM(_ZNK3gfw5Actor19GetMatrixByHelperIDERNS_7Matrix4Ej); // char gfw::Actor::GetMatrixByHelperID(gfw::Actor *this, gfw::Matrix4 *mat, unsigned int helperID)
-INCLUDE_ASM(_ZN3gfw5Actor19SetTransparencyModeENS0_16TransparencyModeE); // void gfw::Actor::SetTransparencyMode(gfw::Actor *this, int mode)
-INCLUDE_ASM(_ZN3gfw5Actor17RebuildExtensionsEv); // void gfw::Actor::RebuildExtensions(gfw::Actor *)
-INCLUDE_ASM(gfwActorSetShadowGradationAlpha); // __int64 gfwActorSetShadowGradationAlpha(gfw::Actor *, float)
-INCLUDE_ASM(gfwActorSetShadowGradationDistance); // __int64 gfwActorSetShadowGradationDistance(gfw::Actor *, float, float)
-INCLUDE_ASM(_ZN3gfw5Actor12ResetPhysicsEi); // void gfw::Actor::ResetPhysics(gfw::Actor *a1, int a2)
-INCLUDE_ASM(_ZN3gfw5Actor17CreateSynchroMeshEv); // __int64 gfw::Actor::CreateSynchroMesh(gfw::Actor *, char)
-INCLUDE_ASM(gfwActorSetSynchroMeshCulled); // void gfwActorSetSynchroMeshCulled(gfw::Actor *, char)
-INCLUDE_ASM(_ZN3gfw5Actor17AttachSynchroMeshEv); // char gfw::Actor::AttachSynchroMesh(gfw::Actor *this)
-INCLUDE_ASM(_ZN3gfw5Actor28SetSynchroMeshSilhouetteModeERKNS_8RGBAByteE); // gfdMesh *gfw::Actor::SetSynchroMeshSilhouetteMode(gfw::Actor *, gfdRGBA *, char)
-INCLUDE_ASM(_ZN3gfw5Actor23SetSynchroMeshTranslateERKNS_4Vec3E); // void gfw::Actor::SetSynchroMeshTranslate(gfw::Actor *this, gfw::Vec3 *translate)
-INCLUDE_ASM(_ZN3gfw5Actor20SetSynchroMeshRotateERKNS_4QuatE); // void gfw::Actor::SetSynchroMeshRotate(gfw::Actor *this, gfw::Quat *rotate)
-INCLUDE_ASM(gfwActorSetSilhouetteMode); // gfdMesh *gfwActorSetSilhouetteMode(gfw::Actor *, gfdRGBA *, char)
-INCLUDE_ASM(gfwActorPrepareSubForm); // __int64 gfwActorPrepareSubForm(gfw::Actor *, unsigned int)
-INCLUDE_ASM(gfwActorUpdateSubFormMesh); // __int64 gfwActorUpdateSubFormMesh(gfwActorTask *)
-INCLUDE_ASM(_ZN3gfw5Actor24AttachSynchroMeshDefaultEv); // __int64 gfw::Actor::AttachSynchroMeshDefault(gfw::Actor *this)
-INCLUDE_ASM(_ZN3gfw5Actor17DetachSynchroMeshEv); // __int64 gfw::Actor::DetachSynchroMesh(gfw::Actor *)
-INCLUDE_ASM(_ZN3gfw5Actor12ResetEffectsEv); // void gfw::Actor::ResetEffects(gfw::Actor *)
-INCLUDE_ASM(_ZN3gfw5Actor16ApplyEffectSpeedEv); // void gfw::Actor::ApplyEffectSpeed(gfw::Actor *)
-INCLUDE_ASM(_ZN3gfw5Actor16DetachAllEffectsEv); // void gfw::Actor::DetachAllEffects(gfw::Actor *)
-INCLUDE_ASM(_ZN3gfw5Actor23EntrySyncObjectCallbackEPFvPS0_PvES2_jj); // void gfw::Actor::EntrySyncObjectCallback(gfw::Actor *this, void *func, void *userdata, unsigned int mask, unsigned int flags)
-INCLUDE_ASM(gfwActorInvokeCallback); // __int64 gfwActorInvokeCallback(__int64, gfwActorCallback *)
-INCLUDE_ASM(gfwActorSetConcertedPursuitGunFlag); // void gfwActorSetConcertedPursuitGunFlag(__int64)
-INCLUDE_ASM(gfwActorSetConcertedPursuitFlag); // void gfwActorSetConcertedPursuitFlag(__int64)
-INCLUDE_ASM(gfwActorSetMeshVisible); // void gfwActorSetMeshVisible(gfwActorEffectView *, char)
-INCLUDE_ASM(_ZNK3gfw5Actor19IsSynchroMeshCulledEv); // char gfw::Actor::IsSynchroMeshCulled(gfw::Actor *this)
-INCLUDE_ASM(_ZN3gfw5Actor17PlayItemAnimationEjjjcff); // appResrcUnit *gfw::Actor::PlayItemAnimation(gfw::Actor *, unsigned int, unsigned int, unsigned int, char, float, float)
+INCLUDE_ASM(_ZN3gfw5Actor14ReleaseSynchroEv);
+INCLUDE_ASM(_ZN3gfw5Actor18ReleaseSynchroUnitEv);
+INCLUDE_ASM(_ZN12btlMeshActorD0Ev);
+INCLUDE_ASM(_ZN3gfw5Actor6CreateEPKcc);
+INCLUDE_ASM(_ZN3gfw5Actor6CreateEPKvjc);
+INCLUDE_ASM(_ZN3gfw5Actor6CreateEjiiiicc);
+INCLUDE_ASM(_Z15_MeshSetNodeJobP14gfdJobWork_tag);
+INCLUDE_ASM(_ZNK3gfw5Actor7IsReadyEv);
+INCLUDE_ASM(_ZN3gfw5Actor15UpdateAnimationEf);
+INCLUDE_ASM(_ZNK3gfw5Actor18IsReadySynchroMeshEv);
+INCLUDE_ASM(_ZN3gfw5Actor12SetAnimationEjfc);
+INCLUDE_ASM(_ZN3gfw5Actor21UpdateSynchroMeshNodeEv);
+INCLUDE_ASM(_ZN3gfw5Actor22SetAdditionalAnimationEjjffc);
+INCLUDE_ASM(_ZN3gfw5Actor33SetAdditionalAnimationCurrentTimeEjf);
+char gfw::Actor::ExistsAnimationTranslate() const
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(reinterpret_cast<gfdMesh *>(m_pTransform));
+    if (controller) {
+        return gfdAnimControllerCheckTranslation(controller);
+    }
+    return 0;
+}
+
+INCLUDE_ASM(_ZN3gfw5Actor19IsBaseAnimationLoopEj);
+INCLUDE_ASM(_ZN3gfw5Actor31GetAnimationTranslationDistanceEj);
+INCLUDE_ASM(_ZN3gfw5Actor14GetAnimationNoEj);
+u32 gfw::Actor::GetAnimationCount()
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(reinterpret_cast<gfdMesh *>(m_pTransform));
+    if (controller) {
+        return gfdAnimControllerGetBaseAnimationCount(controller);
+    }
+    return 0;
+}
+
+#ifdef NON_MATCHING
+// 4/8 words differ
+u32 gfw::Actor::GetAdditionalAnimationCount()
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(reinterpret_cast<gfdMesh *>(m_pTransform));
+    if (controller) {
+        return gfdAnimControllerGetAdditionalAnimationCount(controller);
+    }
+    return 0;
+}
+
+#else
+INCLUDE_ASM(_ZN3gfw5Actor27GetAdditionalAnimationCountEv);
+#endif
+
+INCLUDE_ASM(_ZN3gfw5Actor23SetAnimationCurrentTimeEf);
+INCLUDE_ASM(_ZNK3gfw5Actor23GetAnimationCurrentTimeEv);
+INCLUDE_ASM(_ZNK3gfw5Actor20GetAnimationDurationEv);
+f32 gfw::Actor::GetAdditionalAnimationCurrentTime(u32 track) const
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(reinterpret_cast<gfdMesh *>(m_pTransform));
+    if (controller) {
+        return gfdAnimControllerGetBaseAnimationTime(controller, track);
+    }
+    return 0.0f;
+}
+
+INCLUDE_ASM(_ZN3gfw5Actor27SetAdditionalAnimationSpeedEjf);
+INCLUDE_ASM(_ZNK3gfw5Actor30GetAdditionalAnimationDurationEj);
+INCLUDE_ASM(_ZN3gfw5Actor27GetAdditionalAnimationSpeedEj);
+INCLUDE_ASM(_ZN3gfw5Actor16SetAnimationLoopEc);
+INCLUDE_ASM(_ZN3gfw5Actor17GetAnimationSpeedEv);
+INCLUDE_ASM(_ZN3gfw5Actor17SetAnimationSpeedEf);
+INCLUDE_ASM(_ZN3gfw5Actor21GetAnimationBlendRateEv);
+INCLUDE_ASM(_ZN3gfw5Actor28SetAdditionalAnimationWeightEjf);
+INCLUDE_ASM(_ZN3gfw5Actor14ClearAnimationEjf);
+INCLUDE_ASM(_ZN3gfw5Actor17GetAnimControllerEj);
+INCLUDE_ASM(_ZNK3gfw5Actor14IsAnimationEndEv);
+INCLUDE_ASM(_ZNK3gfw5Actor15IsAnimationLoopEv);
+INCLUDE_ASM(_ZNK3gfw5Actor19IsAnimationBlendingEv);
+INCLUDE_ASM(_ZN3gfw5Actor15ExistsAnimationEj);
+INCLUDE_ASM(_ZN3gfw5Actor25ExistsAdditionalAnimationEj);
+INCLUDE_ASM(_ZNK3gfw5Actor17GetAnimControllerEv);
+INCLUDE_ASM(_ZNK3gfw5Actor8IsCulledEv);
+INCLUDE_ASM(_ZN3gfw5Actor18IsSynchroMeshReadyEv);
+INCLUDE_ASM(_ZN3gfw5Actor12SetGunCulledEc);
+s32 gfw::Actor::IsWeaponCulled()
+{
+    return m_WeaponCulled;
+}
+
+INCLUDE_ASM(_ZN3gfw5Actor15SetWeaponCulledEc);
+s32 gfw::Actor::IsGunCulled()
+{
+    return m_GunCulled;
+}
+
+INCLUDE_ASM(gfwActorNoop);
+INCLUDE_ASM(_ZN3gfw5Actor9SetCulledEc);
+INCLUDE_ASM(_ZN3gfw5Actor10IsRealTimeEv);
+INCLUDE_ASM(_ZN3gfw5Actor9SetLookAtERKNS_6Point3E);
+INCLUDE_ASM(_ZN3gfw5Actor11ClearLookAtEv);
+INCLUDE_ASM(_ZN3gfw5Actor13SetLookAtFlagEc);
+INCLUDE_ASM(_ZN3gfw5Actor12SetAimGunEffEff);
+INCLUDE_ASM(_ZN3gfw5Actor17HelperAttachChildEjRNS_4NodeE);
+INCLUDE_ASM(_ZN3gfw5Actor10UpdateMeshEf);
+INCLUDE_ASM(_Z24_ActorAimGunSyncCallbackP11gfdMesh_tagPv);
+INCLUDE_ASM(_ZN3gfw5Actor11GetRootNodeEv);
+INCLUDE_ASM(_ZNK3gfw5Actor19GetMatrixByHelperIDERNS_7Matrix4Ej);
+INCLUDE_ASM(_ZN3gfw5Actor19SetTransparencyModeENS0_16TransparencyModeE);
+INCLUDE_ASM(_ZN3gfw5Actor17RebuildExtensionsEv);
+INCLUDE_ASM(gfwActorSetShadowGradationAlpha);
+INCLUDE_ASM(gfwActorSetShadowGradationDistance);
+INCLUDE_ASM(_ZN3gfw5Actor12ResetPhysicsEi);
+INCLUDE_ASM(_ZN3gfw5Actor17CreateSynchroMeshEv);
+INCLUDE_ASM(gfwActorSetSynchroMeshCulled);
+INCLUDE_ASM(_ZN3gfw5Actor17AttachSynchroMeshEv);
+INCLUDE_ASM(_ZN3gfw5Actor28SetSynchroMeshSilhouetteModeERKNS_8RGBAByteE);
+void gfw::Actor::SetSynchroMeshTranslate(gfw::Vec3 const &translate)
+{
+    if (m_pSynchroTransform) {
+        m_pSynchroTransform->SetTranslate(translate);
+    }
+}
+
+void gfw::Actor::SetSynchroMeshRotate(gfw::Quat const &rotate)
+{
+    if (m_pSynchroTransform) {
+        m_pSynchroTransform->SetRotate(rotate);
+    }
+}
+
+INCLUDE_ASM(gfwActorSetSilhouetteMode);
+INCLUDE_ASM(gfwActorPrepareSubForm);
+INCLUDE_ASM(gfwActorUpdateSubFormMesh);
+INCLUDE_ASM(_ZN3gfw5Actor24AttachSynchroMeshDefaultEv);
+INCLUDE_ASM(_ZN3gfw5Actor17DetachSynchroMeshEv);
+INCLUDE_ASM(_ZN3gfw5Actor12ResetEffectsEv);
+INCLUDE_ASM(_ZN3gfw5Actor16ApplyEffectSpeedEv);
+INCLUDE_ASM(_ZN3gfw5Actor16DetachAllEffectsEv);
+INCLUDE_ASM(_ZN3gfw5Actor23EntrySyncObjectCallbackEPFvPS0_PvES2_jj);
+INCLUDE_ASM(gfwActorInvokeCallback);
+INCLUDE_ASM(gfwActorSetConcertedPursuitGunFlag);
+INCLUDE_ASM(gfwActorSetConcertedPursuitFlag);
+INCLUDE_ASM(gfwActorSetMeshVisible);
+char gfw::Actor::IsSynchroMeshCulled() const
+{
+    if (m_pTransform) {
+        return gfdMeshIsVisible(reinterpret_cast<gfdMesh *>(m_pTransform));
+    }
+    return 0;
+}
+
+INCLUDE_ASM(_ZN3gfw5Actor17PlayItemAnimationEjjjcff);

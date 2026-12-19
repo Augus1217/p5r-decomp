@@ -1,60 +1,104 @@
 #include "include_asm.h"
 #include "app/community/cmmCommunity.h"
 
-INCLUDE_ASM(cmmCommunitySetData); // void cmmCommunitySetData(__int64, __int64)
-INCLUDE_ASM(cmmCommunityClearData); // __int64 cmmCommunityClearData()
-INCLUDE_ASM(cmmCommunityFindEntry); // sub_857990_ret_t *cmmCommunityFindEntry(__int64 a1)
-INCLUDE_ASM(cmmCommunityGetIndexByID); // __int64 cmmCommunityGetIndexByID(__int64 a1)
-INCLUDE_ASM(cmmChkExist); // int cmmChkExist(unsigned __int16 id)
-INCLUDE_ASM(cmmCommunityMapArcana); // __int64 cmmCommunityMapArcana(__int64 a1)
-INCLUDE_ASM(cmmFindFormat); // __int64 cmmFindFormat(__int64 a1)
-INCLUDE_ASM(cmmCommunityActivateSkill); // __int64 cmmCommunityActivateSkill(__int64 a1)
-INCLUDE_ASM(cmmCommunityDeleteEntry); // void cmmCommunityDeleteEntry(__int64 a1)
-INCLUDE_ASM(cmmCommunityFindArcanaEntry); // __int64 cmmCommunityFindArcanaEntry(__int64 a1)
-INCLUDE_ASM(cmmGetLv); // unsigned __int16 cmmGetLv(unsigned __int16 id)
-INCLUDE_ASM(cmmRemapHighId); // __int64 cmmRemapHighId(__int64 a1)
-INCLUDE_ASM(cmmGetNoClub); // __int64 cmmGetNoClub()
-INCLUDE_ASM(cmmChkState); // int cmmChkState(unsigned __int16 id, int state)
-INCLUDE_ASM(cmmCommunityGetPoint); // __int64 cmmCommunityGetPoint(__int64 a1)
-INCLUDE_ASM(cmmCommunityGetReverseDay); // __int64 cmmCommunityGetReverseDay(__int64 a1)
-INCLUDE_ASM(cmmChkInvite); // int cmmChkInvite(unsigned __int16 id)
-INCLUDE_ASM(cmmSetInviteON); // void cmmSetInviteON(unsigned __int16 id)
-INCLUDE_ASM(cmmChkReverse); // int cmmChkReverse(unsigned __int16 id)
-INCLUDE_ASM(cmmSetReverseON); // void cmmSetReverseON(unsigned __int16 id)
-INCLUDE_ASM(cmmSetReverseOFF); // void cmmSetReverseOFF(unsigned __int16 id)
-INCLUDE_ASM(cmmChkBroken); // int cmmChkBroken(unsigned __int16 id)
-INCLUDE_ASM(cmmSetBrokenON); // void cmmSetBrokenON(unsigned __int16 id)
-INCLUDE_ASM(cmmSetBrokenOFF); // void cmmSetBrokenOFF(unsigned __int16 id)
-INCLUDE_ASM(cmmAddPointAlt); // __int64 cmmAddPointAlt(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmmAddPoint); // unsigned __int16 cmmAddPoint(unsigned __int16 id, unsigned __int16 point)
-INCLUDE_ASM(cmmGetActiveID); // unsigned __int16 cmmGetActiveID()
-INCLUDE_ASM(cmmAddPointExtra); // __int64 cmmAddPointExtra(gfdTask *a1, int a2, unsigned int a3, __int64 a4, char a5, char a6)
-INCLUDE_ASM(cmmCommunityPcIconUpdate); // __int64 cmmCommunityPcIconUpdate(gfdTask *a1)
-INCLUDE_ASM(cmmCommunityTaskDestroy); // gfdTask *cmmCommunityTaskDestroy(gfdTask *task)
-INCLUDE_ASM(cmmCommunityAddPointId); // __int64 cmmCommunityAddPointId(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(cmmCommunityIsActive); // __int64 cmmCommunityIsActive()
-INCLUDE_ASM(cmmCommunityAddPointIdSt); // __int64 cmmCommunityAddPointIdSt(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(cmmCommunityHasEffectTask); // __int64 cmmCommunityHasEffectTask()
-INCLUDE_ASM(cmmCommunityFindTask); // gfdTask *cmmCommunityFindTask(gfdTask *result)
-INCLUDE_ASM(cmmCommunitySetTaskFlag); // gfdTask *cmmCommunitySetTaskFlag(gfdTask *result)
-INCLUDE_ASM(cmmCommunityGetTaskFlag); // gfdTask *cmmCommunityGetTaskFlag(gfdTask *result)
-INCLUDE_ASM(cmmChkLvUP); // unsigned __int16 cmmChkLvUP(unsigned __int16 id)
-INCLUDE_ASM(cmmCommunityLevelUp); // __int64 cmmCommunityLevelUp(__int64 a1)
-INCLUDE_ASM(cmmCommunitySetLevel); // __int64 cmmCommunitySetLevel(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmmCommunityGetNextPoint); // __int64 cmmCommunityGetNextPoint(__int64 a1)
-INCLUDE_ASM(cmmStartActive); // void cmmStartActive(unsigned __int16 cmmID)
-INCLUDE_ASM(cmmKillActive); // void cmmKillActive()
-INCLUDE_ASM(cmmCommunityGetActiveProcess); // __int64 cmmCommunityGetActiveProcess()
-INCLUDE_ASM(cmmCommunityFreeWork); // void cmmCommunityFreeWork(gfdTask *)
-INCLUDE_ASM(cmmGetActive); // cmmActive_s *cmmGetActive()
-INCLUDE_ASM(cmmCommunitySetSkillId); // void cmmCommunitySetSkillId(__int64)
-INCLUDE_ASM(cmmGetPromise); // unsigned __int16 cmmGetPromise()
-INCLUDE_ASM(cmmCommunityFriendUpdate); // __int64 cmmCommunityFriendUpdate(__int64 a1)
-INCLUDE_ASM(cmmCommunityAddArbeitPay); // void cmmCommunityAddArbeitPay(__int64)
-INCLUDE_ASM(cmmCommunityGetArbeitPay); // __int64 cmmCommunityGetArbeitPay()
-INCLUDE_ASM(cmmCommunityResetArbeitPay); // void cmmCommunityResetArbeitPay()
-INCLUDE_ASM(cmmArbeitGetMoney); // int cmmArbeitGetMoney(unsigned __int16 id)
-INCLUDE_ASM(cmmRemapIdByFlag); // __int64 cmmRemapIdByFlag(__int64 a1)
-INCLUDE_ASM(cmmMiscConvertId); // __int64 cmmMiscConvertId(__int64 id)
-INCLUDE_ASM(cmmCommunityChangeArcana); // __int64 cmmCommunityChangeArcana(__int64 a1)
-INCLUDE_ASM(cmmCommunityCheckEventFlag); // __int64 cmmCommunityCheckEventFlag(__int64 a1)
+INCLUDE_ASM(cmmCommunitySetData);
+INCLUDE_ASM(cmmCommunityClearData);
+INCLUDE_ASM(cmmCommunityFindEntry);
+INCLUDE_ASM(cmmCommunityGetIndexByID);
+#ifdef NON_MATCHING
+// 6/8 words differ
+s32 cmmChkExist(u16 id)
+{
+    return cmmCommunityFindEntry(id) != NULL;
+}
+#else
+INCLUDE_ASM(cmmChkExist);
+#endif
+
+INCLUDE_ASM(cmmCommunityMapArcana);
+INCLUDE_ASM(cmmFindFormat);
+INCLUDE_ASM(cmmCommunityActivateSkill);
+INCLUDE_ASM(cmmCommunityDeleteEntry);
+INCLUDE_ASM(cmmCommunityFindArcanaEntry);
+#ifdef NON_MATCHING
+// 6/8 words differ
+u16 cmmGetLv(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL)
+    {
+        return entry->fmtIdx;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM(cmmGetLv);
+#endif
+
+INCLUDE_ASM(cmmRemapHighId);
+INCLUDE_ASM(cmmGetNoClub);
+INCLUDE_ASM(cmmChkState);
+s32 cmmCommunityGetPoint(s64 a1)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(a1);
+
+    if (entry != NULL)
+    {
+        return (u16)entry->refNum;
+    }
+    return 0;
+}
+
+s32 cmmCommunityGetReverseDay(s64 a1)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(a1);
+
+    if (entry != NULL)
+    {
+        return (u16)entry->rank;
+    }
+    return 0;
+}
+
+INCLUDE_ASM(cmmChkInvite);
+INCLUDE_ASM(cmmSetInviteON);
+INCLUDE_ASM(cmmChkReverse);
+INCLUDE_ASM(cmmSetReverseON);
+INCLUDE_ASM(cmmSetReverseOFF);
+INCLUDE_ASM(cmmChkBroken);
+INCLUDE_ASM(cmmSetBrokenON);
+INCLUDE_ASM(cmmSetBrokenOFF);
+INCLUDE_ASM(cmmAddPointAlt);
+INCLUDE_ASM(cmmAddPoint);
+INCLUDE_ASM(cmmGetActiveID);
+INCLUDE_ASM(cmmAddPointExtra);
+INCLUDE_ASM(cmmCommunityPcIconUpdate);
+INCLUDE_ASM(cmmCommunityTaskDestroy);
+INCLUDE_ASM(cmmCommunityAddPointId);
+INCLUDE_ASM(cmmCommunityIsActive);
+INCLUDE_ASM(cmmCommunityAddPointIdSt);
+INCLUDE_ASM(cmmCommunityHasEffectTask);
+INCLUDE_ASM(cmmCommunityFindTask);
+INCLUDE_ASM(cmmCommunitySetTaskFlag);
+INCLUDE_ASM(cmmCommunityGetTaskFlag);
+INCLUDE_ASM(cmmChkLvUP);
+INCLUDE_ASM(cmmCommunityLevelUp);
+INCLUDE_ASM(cmmCommunitySetLevel);
+INCLUDE_ASM(cmmCommunityGetNextPoint);
+INCLUDE_ASM(cmmStartActive);
+INCLUDE_ASM(cmmKillActive);
+INCLUDE_ASM(cmmCommunityGetActiveProcess);
+INCLUDE_ASM(cmmCommunityFreeWork);
+INCLUDE_ASM(cmmGetActive);
+INCLUDE_ASM(cmmCommunitySetSkillId);
+INCLUDE_ASM(cmmGetPromise);
+INCLUDE_ASM(cmmCommunityFriendUpdate);
+INCLUDE_ASM(cmmCommunityAddArbeitPay);
+INCLUDE_ASM(cmmCommunityGetArbeitPay);
+INCLUDE_ASM(cmmCommunityResetArbeitPay);
+INCLUDE_ASM(cmmArbeitGetMoney);
+INCLUDE_ASM(cmmRemapIdByFlag);
+INCLUDE_ASM(cmmMiscConvertId);
+INCLUDE_ASM(cmmCommunityChangeArcana);
+INCLUDE_ASM(cmmCommunityCheckEventFlag);

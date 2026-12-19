@@ -1,92 +1,222 @@
 #include "include_asm.h"
 #include "app/event/evtMisc.h"
+#include "target/core/src/graphics/gfdPrimitive.h"
+#include "app/resource/resrcApp.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
-INCLUDE_ASM(evtGetGlobalFlagIndex); // __int64 evtGetGlobalFlagIndex(__int64 a1)
-INCLUDE_ASM(evtMiscGetEndianType); // unsigned __int8 evtMiscGetEndianType()
-INCLUDE_ASM(evtMiscGetUInt8_); // unsigned __int8 evtMiscGetUInt8_(void *a_pBuffer, unsigned int *a_pIndex)
-INCLUDE_ASM(evtMiscGetInt16_); // __int16 evtMiscGetInt16_(void *a_pBuffer, unsigned int *a_pIndex, unsigned __int8 a_EndianType)
-INCLUDE_ASM(evtMiscGetUInt16); // unsigned __int16 evtMiscGetUInt16(void *a_pBuffer, unsigned int *a_pIndex, unsigned __int8 a_EndianType)
-INCLUDE_ASM(evtMiscGetInt32_); // int evtMiscGetInt32_(void *a_pBuffer, unsigned int *a_pIndex, unsigned __int8 a_EndianType)
-INCLUDE_ASM(evtMiscGetUInt32); // unsigned int evtMiscGetUInt32(void *a_pBuffer, unsigned int *a_pIndex, unsigned __int8 a_EndianType)
-INCLUDE_ASM(evtMiscGetFloat_); // float evtMiscGetFloat_(void *a_pBuffer, unsigned int *a_pIndex, unsigned __int8 a_EndianType)
-INCLUDE_ASM(evtMiscGetCharArray); // __int64 evtMiscGetCharArray(__int64, unsigned int, void *, unsigned int *)
-INCLUDE_ASM(evtMiscSetInt8); // void evtMiscSetInt8(void *, _DWORD *, char)
-INCLUDE_ASM(evtMiscSetInt16_); // void evtMiscSetInt16_(void *a_pBuffer, unsigned int *a_pIndex, __int16 a_Value, unsigned __int8 a_EndianType)
-INCLUDE_ASM(evtMiscWriteInt16Swap); // void evtMiscWriteInt16Swap(void *, _DWORD *, __int16, char)
-INCLUDE_ASM(evtMiscSetInt32_); // void evtMiscSetInt32_(void *a_pBuffer, unsigned int *a_pIndex, int a_Value, unsigned __int8 a_EndianType)
-INCLUDE_ASM(evtMiscSetUInt32); // void evtMiscSetUInt32(void *a_pBuffer, unsigned int *a_pIndex, unsigned int a_Value, unsigned __int8 a_EndianType)
-INCLUDE_ASM(evtMiscSetFloat_); // void evtMiscSetFloat_(void *a_pBuffer, unsigned int *a_pIndex, float a_Value, unsigned __int8 a_EndianType)
-INCLUDE_ASM(evtMiscMakeGfdRGBAFromColorRGBA); // void evtMiscMakeGfdRGBAFromColorRGBA(gfdRGBA *a_pGfdRGBA, unsigned int a_ColorRGBA)
-INCLUDE_ASM(evtMiscMakeColorRGBAFromGfdRGBA); // void evtMiscMakeColorRGBAFromGfdRGBA(unsigned int *a_pColorRGBA, gfdRGBA *a_pGfdRGBA)
+INCLUDE_ASM(evtGetGlobalFlagIndex);
+INCLUDE_ASM(evtMiscGetEndianType);
+INCLUDE_ASM(evtMiscGetUInt8_);
+INCLUDE_ASM(evtMiscGetInt16_);
+INCLUDE_ASM(evtMiscGetUInt16);
+INCLUDE_ASM(evtMiscGetInt32_);
+INCLUDE_ASM(evtMiscGetUInt32);
+INCLUDE_ASM(evtMiscGetFloat_);
+INCLUDE_ASM(evtMiscGetCharArray);
+void evtMiscSetInt8(void *a0, u32 *a1, char a2)
+{
+    u32 index;
+
+    index = *a1;
+    ((char *)a0)[index] = a2;
+    *a1 = index + 1;
+}
+
+void evtMiscSetInt16_(void *a_pBuffer, u32 *a_pIndex, s16 a_Value, u8 a_EndianType)
+{
+    u32 index;
+    u8 lo;
+    u8 hi;
+
+    index = *a_pIndex;
+    lo = a_Value;
+    hi = (u16)a_Value >> 8;
+    if (a_EndianType) {
+        ((u8 *)a_pBuffer)[index] = hi;
+        ((u8 *)a_pBuffer)[index + 1] = lo;
+    } else {
+        ((u8 *)a_pBuffer)[index] = lo;
+        ((u8 *)a_pBuffer)[index + 1] = hi;
+    }
+    *a_pIndex = index + 2;
+}
+
+void evtMiscWriteInt16Swap(void *a0, u32 *a1, s16 a2, char a3)
+{
+    u32 index;
+    u8 lo;
+    u8 hi;
+
+    index = *a1;
+    lo = a2;
+    hi = (u16)a2 >> 8;
+    if (a3) {
+        ((u8 *)a0)[index] = hi;
+        ((u8 *)a0)[index + 1] = lo;
+    } else {
+        ((u8 *)a0)[index] = lo;
+        ((u8 *)a0)[index + 1] = hi;
+    }
+    *a1 = index + 2;
+}
+
+#ifdef NON_MATCHING
+// 16/19 words differ
+void evtMiscSetInt32_(void *a_pBuffer, u32 *a_pIndex, s32 a_Value, u8 a_EndianType)
+{
+    u32 index;
+    u8 b0;
+    u8 b1;
+    u8 b2;
+    u8 b3;
+
+    index = *a_pIndex;
+    b0 = a_Value;
+    b1 = (u32)a_Value >> 8;
+    b2 = (u32)a_Value >> 16;
+    b3 = (u32)a_Value >> 24;
+    if (a_EndianType) {
+        ((u8 *)a_pBuffer)[index] = b3;
+        ((u8 *)a_pBuffer)[index + 1] = b2;
+        ((u8 *)a_pBuffer)[index + 2] = b1;
+        ((u8 *)a_pBuffer)[index + 3] = b0;
+    } else {
+        ((u8 *)a_pBuffer)[index] = b0;
+        ((u8 *)a_pBuffer)[index + 1] = b1;
+        ((u8 *)a_pBuffer)[index + 2] = b2;
+        ((u8 *)a_pBuffer)[index + 3] = b3;
+    }
+    *a_pIndex = index + 4;
+}
+#else
+INCLUDE_ASM(evtMiscSetInt32_);
+#endif
+
+#ifdef NON_MATCHING
+// 16/19 words differ
+void evtMiscSetUInt32(void *a_pBuffer, u32 *a_pIndex, u32 a_Value, u8 a_EndianType)
+{
+    u32 index;
+    u8 b0;
+    u8 b1;
+    u8 b2;
+    u8 b3;
+
+    index = *a_pIndex;
+    b0 = a_Value;
+    b1 = a_Value >> 8;
+    b2 = a_Value >> 16;
+    b3 = a_Value >> 24;
+    if (a_EndianType) {
+        ((u8 *)a_pBuffer)[index] = b3;
+        ((u8 *)a_pBuffer)[index + 1] = b2;
+        ((u8 *)a_pBuffer)[index + 2] = b1;
+        ((u8 *)a_pBuffer)[index + 3] = b0;
+    } else {
+        ((u8 *)a_pBuffer)[index] = b0;
+        ((u8 *)a_pBuffer)[index + 1] = b1;
+        ((u8 *)a_pBuffer)[index + 2] = b2;
+        ((u8 *)a_pBuffer)[index + 3] = b3;
+    }
+    *a_pIndex = index + 4;
+}
+#else
+INCLUDE_ASM(evtMiscSetUInt32);
+#endif
+
+INCLUDE_ASM(evtMiscSetFloat_);
+void evtMiscMakeGfdRGBAFromColorRGBA(gfdRGBA *a_pGfdRGBA, u32 a_ColorRGBA)
+{
+    a_pGfdRGBA->r = a_ColorRGBA >> 24;
+    a_pGfdRGBA->g = a_ColorRGBA >> 16;
+    a_pGfdRGBA->b = a_ColorRGBA >> 8;
+    a_pGfdRGBA->a = a_ColorRGBA;
+}
+
+void evtMiscMakeColorRGBAFromGfdRGBA(u32 *a_pColorRGBA, gfdRGBA *a_pGfdRGBA)
+{
+    *a_pColorRGBA = (a_pGfdRGBA->r << 24) | (a_pGfdRGBA->g << 16) | (a_pGfdRGBA->b << 8) | a_pGfdRGBA->a;
+}
+
 void evtMiscDebugNop()
 {
 }
-INCLUDE_ASM(evtMiscEmpty); // void evtMiscEmpty()
-INCLUDE_ASM(evtMiscCheckEplResrc); // bool evtMiscCheckEplResrc(appResrcUnit *)
-INCLUDE_ASM(evtMiscSetAnim); // __int64 evtMiscSetAnim(appResrcUnit *a1, unsigned int a2, signed int a3, int a4, int a5, unsigned int a6, float a7, float a8, float a9)
-INCLUDE_ASM(evtMiscResetAnimAll); // __int64 evtMiscResetAnimAll(appResrcUnit *)
-INCLUDE_ASM(evtMiscResetAnimExceptBase); // __int64 evtMiscResetAnimExceptBase(appResrcUnit *)
-INCLUDE_ASM(evtMiscGetFieldObjectResrc); // appResrcUnit *evtMiscGetFieldObjectResrc(unsigned int a_ObjectID)
-INCLUDE_ASM(evtMiscSetFieldObjectVisible); // __int64 evtMiscSetFieldObjectVisible(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(evtMiscGetFieldAnimController); // gfdAnimController *evtMiscGetFieldAnimController(unsigned int a_ObjectID)
+
+INCLUDE_ASM(evtMiscEmpty);
+bool evtMiscCheckEplResrc(appResrcUnit *a0)
+{
+    u32 kind;
+
+    kind = a0->resId >> 58;
+    return kind - 8 < 3;
+}
+
+INCLUDE_ASM(evtMiscSetAnim);
+INCLUDE_ASM(evtMiscResetAnimAll);
+INCLUDE_ASM(evtMiscResetAnimExceptBase);
+INCLUDE_ASM(evtMiscGetFieldObjectResrc);
+INCLUDE_ASM(evtMiscSetFieldObjectVisible);
+INCLUDE_ASM(evtMiscGetFieldAnimController);
+
 void evtMiscDummy()
 {
 }
-INCLUDE_ASM(evtMiscEnvironmentApplySceneMinimum); // void evtMiscEnvironmentApplySceneMinimum()
-INCLUDE_ASM(evtMiscEnvironmentApplyScene); // char evtMiscEnvironmentApplyScene(gfdEnvironment *a_pEnvironment, _VmathMatrix4 *a_pParentMatrix)
-INCLUDE_ASM(evtMiscExtractRollAngle); // void evtMiscExtractRollAngle(_VmathMatrix4 *a_pMatrixDst, float *a_pRollAngle, _VmathMatrix4 *a_pMatrixSrc)
-INCLUDE_ASM(evtMiscInitCamera); // void evtMiscInitCamera(gfdCamera *a_pCamera)
-INCLUDE_ASM(evtMiscMatrix4Inverse); // float evtMiscMatrix4Inverse(float *a1, _VmathMatrix4 *a2)
-INCLUDE_ASM(evtMiscMultiplyMatrix4); // void evtMiscMultiplyMatrix4(evtMiscMatrix4 *, evtMiscMatrix4 *, evtMiscTransform *)
-INCLUDE_ASM(evtMiscGetCameraParam2); // char evtMiscGetCameraParam2(gfdCommonVec3 *a_pPov, gfdCommonVec3 *a_pRotateDeg, float *a_pFovY, float *a_pNearClipPlane, float *a_pFarClipPlane, gfdCamera *a_pCamera, _VmathMatrix4 *a_pParentMatrix, _VmathMatrix4 *a_pAddMatrix)
-INCLUDE_ASM(evtMiscGetAnalogAxisDirection); // unsigned __int16 evtMiscGetAnalogAxisDirection()
-INCLUDE_ASM(evtMiscGetScreenDepth); // float evtMiscGetScreenDepth(float a_PosZ, float a_CameraNearClipPlane, float a_CameraFarClipPlane)
-INCLUDE_ASM(evtMiscGetCameraPlane); // float evtMiscGetCameraPlane(float a_ScreenDepth, float a_CameraNearClipPlane, float a_CameraFarClipPlane)
-INCLUDE_ASM(evtMiscGetStatCode); // __int64 evtMiscGetStatCode(__int64 a1)
-INCLUDE_ASM(evtMiscSearchCustomRes); // __int64 evtMiscSearchCustomRes()
-INCLUDE_ASM(evtCmd_MODEL_ROTATE_UpdateAnimDataTemplate); // __int64 evtCmd_MODEL_ROTATE_UpdateAnimDataTemplate(int *a1, _DWORD *a2, float *a3, float a4)
-INCLUDE_ASM(evtPathInitialize); // __int64 evtPathInitialize(evtPathData_t *, _VmathVector3 *, _VmathQuat *)
-INCLUDE_ASM(evtPathGetLength); // float evtPathGetLength(evtPathData_t *a_pData, float a_PosX, float a_PosY, float a_PosZ)
-INCLUDE_ASM(evtPathGetCoord); // __int64 evtPathGetCoord(_VmathVector3 *a1, _DWORD *a2, float a3, float a4, float a5)
-INCLUDE_ASM(evtPathInput); // void evtPathInput(int *a1, __int64 a2, _DWORD *a3, char a4)
-INCLUDE_ASM(evtPathOutput); // void evtPathOutput(void *a_pBuffer, unsigned int *a_pIndex, evtPathData_t *a_pData, unsigned __int8 a_EndianType)
-INCLUDE_ASM(evtMsgRootGetPos); // __int64 evtMsgRootGetPos(_DWORD *a1, _DWORD *a2, unsigned int a3)
-INCLUDE_ASM(evtMsgRootInitialize); // void evtMsgRootInitialize(unsigned int *a_pPosType, char *a_pbValidDirectPos, float *a_pDirectPosX, float *a_pDirectPosY)
-INCLUDE_ASM(evtMsgRootSet); // void evtMsgRootSet(unsigned int a_PosType, char a_bValidDirectPos, float a_DirectPosX, float a_DirectPosY)
-INCLUDE_ASM(evtMiscInitMsgRoot); // __int64 evtMiscInitMsgRoot()
-INCLUDE_ASM(evtMiscMsgProcWinFlagSet); // void evtMiscMsgProcWinFlagSet()
-INCLUDE_ASM(evtMsgRootReset); // void evtMsgRootReset()
-INCLUDE_ASM(evtMsgRootGetCurrent); // unsigned __int32 *evtMsgRootGetCurrent(unsigned __int32 *result, _BYTE *a2, _DWORD *a3, _DWORD *a4)
-INCLUDE_ASM(appResrcHeaderSwapEndian); // void appResrcHeaderSwapEndian(appResrcSwapHeader *)
-INCLUDE_ASM(j_utlMoverSetTimeAdd); // __int64 j_utlMoverSetTimeAdd(utlMoverWork_s *)
-INCLUDE_ASM(evtMiscForwardAppCDD580); // __int64 evtMiscForwardAppCDD580(__int64 a1)
-INCLUDE_ASM(cmmCommand_EVT_MONOTONE_START); // __int64 cmmCommand_EVT_MONOTONE_START()
-INCLUDE_ASM(cmmCommand_EVT_MONOTONE_END); // __int64 cmmCommand_EVT_MONOTONE_END()
-INCLUDE_ASM(itfMonotoneEffectTaskUpdate); // __int64 itfMonotoneEffectTaskUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(evtMiscEplTaskEnd); // __int64 evtMiscEplTaskEnd(gfdTask *)
-INCLUDE_ASM(evtMiscFindMypalaceTask); // gfdTask *evtMiscFindMypalaceTask()
-INCLUDE_ASM(evtFileLeadingAdd); // void evtFileLeadingAdd(evtFileLeadingPair *)
-INCLUDE_ASM(evtFileHasLeadingPair); // __int64 evtFileHasLeadingPair(__int64 id0, __int64 id1)
-INCLUDE_ASM(evtFileLeadingAddPair); // void evtFileLeadingAddPair(__int64 id0, __int64 id1)
-INCLUDE_ASM(evtMiscStartLeadingMainTask); // __int64 evtMiscStartLeadingMainTask(gfdTask *)
-INCLUDE_ASM(evtTaskLeadingUpdate); // __int64 evtTaskLeadingUpdate(gfdTask *a1)
-INCLUDE_ASM(evtMiscLeadingMainTaskEnd); // __int64 evtMiscLeadingMainTaskEnd(gfdTask *)
-INCLUDE_ASM(evtMiscLeadingMainIsEmpty); // __int64 evtMiscLeadingMainIsEmpty()
-INCLUDE_ASM(evtMiscLeadingMainFlagSetByKey); // __int64 evtMiscLeadingMainFlagSetByKey(evtFileLeadingPair *)
-INCLUDE_ASM(evtMiscDataReset); // void evtMiscDataReset(gfdItemArray *)
-INCLUDE_ASM(evtMiscLeadingMainFlagSetExcept); // __int64 evtMiscLeadingMainFlagSetExcept(__int64 a1, __int64 a2)
-INCLUDE_ASM(evtMiscStartMypalaceTask); // __int64 evtMiscStartMypalaceTask(gfdTask *a1)
-INCLUDE_ASM(evtTaskLeadingMainUpdate); // __int64 evtTaskLeadingMainUpdate(gfdTask *a1)
-INCLUDE_ASM(evtMiscMypalaceTaskEnd); // __int64 evtMiscMypalaceTaskEnd(gfdTask *)
-INCLUDE_ASM(evtMiscMypalaceEntryAdd); // void evtMiscMypalaceEntryAdd(evtMiscMypalaceWork *, int, int, int, int)
-INCLUDE_ASM(evtMiscMypalaceTaskGet); // gfdTask *evtMiscMypalaceTaskGet()
-INCLUDE_ASM(evtMiscMypalaceFlagIsSet); // __int64 evtMiscMypalaceFlagIsSet(gfdTask *a1)
-INCLUDE_ASM(evtMiscMypalaceSetFlag); // __int64 evtMiscMypalaceSetFlag(gfdTask *a1, char a2)
-INCLUDE_ASM(evtMiscMypalaceIsEmpty); // bool evtMiscMypalaceIsEmpty(gfdTask *a1)
-INCLUDE_ASM(evtMiscMypalaceEntryMissing); // __int64 evtMiscMypalaceEntryMissing(gfdTask *, _QWORD, _QWORD)
-INCLUDE_ASM(evtMiscMypalaceMarkEntries); // __int64 evtMiscMypalaceMarkEntries(gfdTask *a1)
-INCLUDE_ASM(evtMiscMypalaceEntryAddByKey); // void evtMiscMypalaceEntryAddByKey(int a1)
-INCLUDE_ASM(evtLeadingFreeQueue); // void evtLeadingFreeQueue(int)
-INCLUDE_ASM(evtLeadingFreeRemove); // __int64 evtLeadingFreeRemove(appResrcUnit *, _QWORD)
-INCLUDE_ASM(evtLeadingFreeUpdate); // __int64 evtLeadingFreeUpdate(gfdTask *a1)
-INCLUDE_ASM(evtLeadingFreeDelete); // __int64 evtLeadingFreeDelete(gfdTask *)
+
+INCLUDE_ASM(evtMiscEnvironmentApplySceneMinimum);
+INCLUDE_ASM(evtMiscEnvironmentApplyScene);
+INCLUDE_ASM(evtMiscExtractRollAngle);
+INCLUDE_ASM(evtMiscInitCamera);
+INCLUDE_ASM(evtMiscMatrix4Inverse);
+INCLUDE_ASM(evtMiscMultiplyMatrix4);
+INCLUDE_ASM(evtMiscGetCameraParam2);
+INCLUDE_ASM(evtMiscGetAnalogAxisDirection);
+INCLUDE_ASM(evtMiscGetScreenDepth);
+INCLUDE_ASM(evtMiscGetCameraPlane);
+INCLUDE_ASM(evtMiscGetStatCode);
+INCLUDE_ASM(evtMiscSearchCustomRes);
+INCLUDE_ASM(evtCmd_MODEL_ROTATE_UpdateAnimDataTemplate);
+INCLUDE_ASM(evtPathInitialize);
+INCLUDE_ASM(evtPathGetLength);
+INCLUDE_ASM(evtPathGetCoord);
+INCLUDE_ASM(evtPathInput);
+INCLUDE_ASM(evtPathOutput);
+INCLUDE_ASM(evtMsgRootGetPos);
+INCLUDE_ASM(evtMsgRootInitialize);
+INCLUDE_ASM(evtMsgRootSet);
+INCLUDE_ASM(evtMiscInitMsgRoot);
+INCLUDE_ASM(evtMiscMsgProcWinFlagSet);
+INCLUDE_ASM(evtMsgRootReset);
+INCLUDE_ASM(evtMsgRootGetCurrent);
+INCLUDE_ASM(appResrcHeaderSwapEndian);
+INCLUDE_ASM(j_utlMoverSetTimeAdd);
+INCLUDE_ASM(evtMiscForwardAppCDD580);
+INCLUDE_ASM(cmmCommand_EVT_MONOTONE_START);
+INCLUDE_ASM(cmmCommand_EVT_MONOTONE_END);
+INCLUDE_ASM(itfMonotoneEffectTaskUpdate);
+INCLUDE_ASM(evtMiscEplTaskEnd);
+INCLUDE_ASM(evtMiscFindMypalaceTask);
+INCLUDE_ASM(evtFileLeadingAdd);
+INCLUDE_ASM(evtFileHasLeadingPair);
+INCLUDE_ASM(evtFileLeadingAddPair);
+INCLUDE_ASM(evtMiscStartLeadingMainTask);
+INCLUDE_ASM(evtTaskLeadingUpdate);
+INCLUDE_ASM(evtMiscLeadingMainTaskEnd);
+INCLUDE_ASM(evtMiscLeadingMainIsEmpty);
+INCLUDE_ASM(evtMiscLeadingMainFlagSetByKey);
+INCLUDE_ASM(evtMiscDataReset);
+INCLUDE_ASM(evtMiscLeadingMainFlagSetExcept);
+INCLUDE_ASM(evtMiscStartMypalaceTask);
+INCLUDE_ASM(evtTaskLeadingMainUpdate);
+INCLUDE_ASM(evtMiscMypalaceTaskEnd);
+INCLUDE_ASM(evtMiscMypalaceEntryAdd);
+INCLUDE_ASM(evtMiscMypalaceTaskGet);
+INCLUDE_ASM(evtMiscMypalaceFlagIsSet);
+INCLUDE_ASM(evtMiscMypalaceSetFlag);
+INCLUDE_ASM(evtMiscMypalaceIsEmpty);
+INCLUDE_ASM(evtMiscMypalaceEntryMissing);
+INCLUDE_ASM(evtMiscMypalaceMarkEntries);
+INCLUDE_ASM(evtMiscMypalaceEntryAddByKey);
+INCLUDE_ASM(evtLeadingFreeQueue);
+INCLUDE_ASM(evtLeadingFreeRemove);
+INCLUDE_ASM(evtLeadingFreeUpdate);
+INCLUDE_ASM(evtLeadingFreeDelete);

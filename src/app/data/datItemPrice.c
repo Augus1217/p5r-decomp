@@ -1,56 +1,191 @@
 #include "include_asm.h"
 #include "app/data/datItemPrice.h"
+#include "app/data/datTable.h"
 
-INCLUDE_ASM(datItemGetWeaponBuyPrice); // __int64 datItemGetWeaponBuyPrice(__int64 a1)
-INCLUDE_ASM(datItemGetArmorBuyPrice); // __int64 datItemGetArmorBuyPrice(__int64 a1)
-INCLUDE_ASM(datItemGetAccessoryBuyPrice); // __int64 datItemGetAccessoryBuyPrice(__int64 a1)
-INCLUDE_ASM(datItemGetConsumableBuyPrice); // __int64 datItemGetConsumableBuyPrice(__int64 a1)
-INCLUDE_ASM(datItemGetMaterialBuyPrice); // __int64 datItemGetMaterialBuyPrice(__int64 a1)
-INCLUDE_ASM(datItemGetSkillcardBuyPrice); // __int64 datItemGetSkillcardBuyPrice(__int64 a1)
-INCLUDE_ASM(datItemGetCostumeBuyPrice); // __int64 datItemGetCostumeBuyPrice(__int64 a1)
-INCLUDE_ASM(datItemGetGunBuyPrice); // __int64 datItemGetGunBuyPrice(__int64 a1)
-INCLUDE_ASM(datSaleFuncCall); // __int64 datSaleFuncCall(unsigned __int16 a1)
-INCLUDE_ASM(datItemGetWeaponSalePrice); // __int64 datItemGetWeaponSalePrice(__int64 a1)
-INCLUDE_ASM(datItemGetArmorSalePrice); // __int64 datItemGetArmorSalePrice(__int64 a1)
-INCLUDE_ASM(datItemGetAccessorySalePrice); // __int64 datItemGetAccessorySalePrice(__int64 a1)
-INCLUDE_ASM(datItemGetConsumableSalePrice); // __int64 datItemGetConsumableSalePrice(__int64 a1)
-INCLUDE_ASM(datItemGetMaterialSalePrice); // __int64 datItemGetMaterialSalePrice(__int64 a1)
-INCLUDE_ASM(datItemGetSkillcardSalePrice); // __int64 datItemGetSkillcardSalePrice(__int64 a1)
-INCLUDE_ASM(datItemGetCostumeSalePrice); // __int64 datItemGetCostumeSalePrice(__int64 a1)
-INCLUDE_ASM(datItemGetGunSalePrice); // __int64 datItemGetGunSalePrice(__int64 a1)
-INCLUDE_ASM(datBuyFuncCall); // __int64 datBuyFuncCall(unsigned __int16 a1)
-INCLUDE_ASM(datItemGetWeaponMonth); // __int64 datItemGetWeaponMonth(__int64 a1)
-INCLUDE_ASM(datItemArmorGetMonth); // __int64 datItemArmorGetMonth(__int64 a1)
-INCLUDE_ASM(datItemAccessoryGetMonth); // __int64 datItemAccessoryGetMonth(__int64 a1)
-INCLUDE_ASM(datItemConsumableGetMonth); // __int64 datItemConsumableGetMonth(__int64 a1)
-INCLUDE_ASM(datItemMaterialGetMonth); // __int64 datItemMaterialGetMonth(__int64 a1)
-INCLUDE_ASM(datItemCostumeGetMonth); // __int64 datItemCostumeGetMonth(__int64 a1)
-INCLUDE_ASM(datItemGunGetMonth); // __int64 datItemGunGetMonth(__int64 a1)
-INCLUDE_ASM(datItemDispatchFunc); // __int64 datItemDispatchFunc(__int64 a1)
-INCLUDE_ASM(datItemWeaponGetDay); // __int64 datItemWeaponGetDay(__int64 a1)
-INCLUDE_ASM(datItemArmorGetDay); // __int64 datItemArmorGetDay(__int64 a1)
-INCLUDE_ASM(datItemAccessoryGetDay); // __int64 datItemAccessoryGetDay(__int64 a1)
-INCLUDE_ASM(datItemConsumableGetDay); // __int64 datItemConsumableGetDay(__int64 a1)
-INCLUDE_ASM(datItemMaterialGetDay); // __int64 datItemMaterialGetDay(__int64 a1)
-INCLUDE_ASM(datItemCostumeGetDay); // __int64 datItemCostumeGetDay(__int64 a1)
-INCLUDE_ASM(datItemGunGetDay); // __int64 datItemGunGetDay(__int64 a1)
-INCLUDE_ASM(datItemDispatchPair); // __int64 datItemDispatchPair(__int64 a1)
-INCLUDE_ASM(datItemGetAccessoryMaterial); // __int64 datItemGetAccessoryMaterial(__int64 a1, __int64 a2)
-INCLUDE_ASM(datItemGetConsumableMaterial); // __int64 datItemGetConsumableMaterial(__int64 a1, __int64 a2)
-INCLUDE_ASM(datItemMaterialGetSlot); // __int64 datItemMaterialGetSlot(__int64 a1, __int64 a2)
-INCLUDE_ASM(datItemDispatchData); // __int64 datItemDispatchData(__int64 a1)
-INCLUDE_ASM(datItemGetWeaponExtraValue); // __int64 datItemGetWeaponExtraValue(datItemExtraValueRef *a1)
-INCLUDE_ASM(datItemGetArmorExtraValue); // __int64 datItemGetArmorExtraValue(datItemExtraValueRef *a1)
-INCLUDE_ASM(datItemDispatchValue); // __int64 datItemDispatchValue(__int64 a1)
-INCLUDE_ASM(datItemCheckWeaponFlagBit4); // __int64 datItemCheckWeaponFlagBit4(datItemWeaponFlagRef *a1)
-INCLUDE_ASM(datItemGunHasAttackFlag); // __int64 datItemGunHasAttackFlag(__int64 a1)
-INCLUDE_ASM(datItemConsumableIsPlaceUsable); // __int64 datItemConsumableIsPlaceUsable(__int64 a1)
-INCLUDE_ASM(datItemCheckAvailableInField); // unsigned __int16 datItemCheckAvailableInField(unsigned __int16 id)
-INCLUDE_ASM(datItemCheckConsumableArea); // __int64 datItemCheckConsumableArea(__int64 a1)
-INCLUDE_ASM(datItemGetGunLongBarrelRangedItemUpgradable); // __int64 datItemGetGunLongBarrelRangedItemUpgradable(__int64 a1, __int64 a2)
-INCLUDE_ASM(datItemGetGunBarrelRangedItemUpgradable); // __int64 datItemGetGunBarrelRangedItemUpgradable(__int64 a1, __int64 a2)
-INCLUDE_ASM(datItemGetGunLongBarrelEnhancementAccuracy); // __int64 datItemGetGunLongBarrelEnhancementAccuracy(__int64 a1, __int64 a2)
-INCLUDE_ASM(datItemGetGunLongBarrelEnhancementRounds); // __int64 datItemGetGunLongBarrelEnhancementRounds(__int64 a1, __int64 a2)
-INCLUDE_ASM(datItemGetGunBarrelRangedUpgradable); // __int64 datItemGetGunBarrelRangedUpgradable(__int64 a1, __int64 a2)
-INCLUDE_ASM(datHasCustomType); // __int64 datHasCustomType(__int64 a1)
-INCLUDE_ASM(datRandNext); // __int64 datRandNext()
+INCLUDE_ASM(datItemGetWeaponBuyPrice);
+INCLUDE_ASM(datItemGetArmorBuyPrice);
+INCLUDE_ASM(datItemGetAccessoryBuyPrice);
+INCLUDE_ASM(datItemGetConsumableBuyPrice);
+INCLUDE_ASM(datItemGetMaterialBuyPrice);
+INCLUDE_ASM(datItemGetSkillcardBuyPrice);
+INCLUDE_ASM(datItemGetCostumeBuyPrice);
+INCLUDE_ASM(datItemGetGunBuyPrice);
+INCLUDE_ASM(datSaleFuncCall);
+INCLUDE_ASM(datItemGetWeaponSalePrice);
+INCLUDE_ASM(datItemGetArmorSalePrice);
+INCLUDE_ASM(datItemGetAccessorySalePrice);
+INCLUDE_ASM(datItemGetConsumableSalePrice);
+INCLUDE_ASM(datItemGetMaterialSalePrice);
+INCLUDE_ASM(datItemGetSkillcardSalePrice);
+INCLUDE_ASM(datItemGetCostumeSalePrice);
+INCLUDE_ASM(datItemGetGunSalePrice);
+INCLUDE_ASM(datBuyFuncCall);
+s64 datItemGetWeaponMonth(s64 a1)
+{
+    return datItemGetWeaponTable(a1)->month;
+}
+
+s64 datItemArmorGetMonth(s64 a1)
+{
+    return datItemGetArmorTable(a1)->month;
+}
+
+s64 datItemAccessoryGetMonth(s64 a1)
+{
+    return datItemGetAccessoryTable(a1)->month;
+}
+
+s64 datItemConsumableGetMonth(s64 a1)
+{
+    return datItemGetConsumableTable(a1)->month;
+}
+
+s64 datItemMaterialGetMonth(s64 a1)
+{
+    return datItemGetMaterialTable(a1)->month;
+}
+
+s64 datItemCostumeGetMonth(s64 a1)
+{
+    return datItemGetCostumeTable(a1)->month;
+}
+
+INCLUDE_ASM(datItemGunGetMonth);
+INCLUDE_ASM(datItemDispatchFunc);
+INCLUDE_ASM(datItemWeaponGetDay);
+INCLUDE_ASM(datItemArmorGetDay);
+INCLUDE_ASM(datItemAccessoryGetDay);
+INCLUDE_ASM(datItemConsumableGetDay);
+INCLUDE_ASM(datItemMaterialGetDay);
+INCLUDE_ASM(datItemCostumeGetDay);
+INCLUDE_ASM(datItemGunGetDay);
+INCLUDE_ASM(datItemDispatchPair);
+INCLUDE_ASM(datItemGetAccessoryMaterial);
+INCLUDE_ASM(datItemGetConsumableMaterial);
+INCLUDE_ASM(datItemMaterialGetSlot);
+INCLUDE_ASM(datItemDispatchData);
+s64 datItemGetWeaponExtraValue(void *a1)
+{
+    return datItemGetWeaponTable((u16)(s64)a1)->attrFlags;
+}
+
+s64 datItemGetArmorExtraValue(void *a1)
+{
+    return datItemGetArmorTable((u16)(s64)a1)->shopFlags;
+}
+
+INCLUDE_ASM(datItemDispatchValue);
+INCLUDE_ASM(datItemCheckWeaponFlagBit4);
+INCLUDE_ASM(datItemGunHasAttackFlag);
+#ifdef NON_MATCHING
+// 3/27 words differ
+s32 datItemConsumableIsPlaceUsable(s64 a1)
+{
+    if ((a1 & 0xF000) != 0x3000)
+    {
+        return 0;
+    }
+    u16 id = a1 & 0xFFF;
+    if (!(datItemGetConsumableTable(id)->area & 1))
+    {
+        return 0;
+    }
+    s32 skillID = datItemGetConsumableTable(id)->skillID;
+    if ((u32)(skillID - 1) > 0x31E)
+    {
+        return 0;
+    }
+    return (datNormalSkillGetTable(skillID)->placeUsage >> 1) & 1;
+}
+
+#else
+INCLUDE_ASM(datItemConsumableIsPlaceUsable);
+#endif
+
+INCLUDE_ASM(datItemCheckAvailableInField);
+#ifdef NON_MATCHING
+// 3/13 words differ
+s32 datItemCheckConsumableArea(s64 a1)
+{
+    if ((a1 & 0xF000) != 0x3000)
+    {
+        return 0;
+    }
+    return (datItemGetConsumableTable(a1 & 0xFFF)->area >> 2) & 1;
+}
+
+#else
+INCLUDE_ASM(datItemCheckConsumableArea);
+#endif
+
+#ifdef NON_MATCHING
+// 7/7 words differ
+s32 datItemGetGunLongBarrelRangedItemUpgradable(s64 a1, s64 a2)
+{
+    return datItemGetGunTable(a1 & 0xFFF)->longBarrelEnhancementRangedItemUpgradable2;
+}
+
+#else
+INCLUDE_ASM(datItemGetGunLongBarrelRangedItemUpgradable);
+#endif
+
+#ifdef NON_MATCHING
+// 7/7 words differ
+s32 datItemGetGunBarrelRangedItemUpgradable(s64 a1, s64 a2)
+{
+    return datItemGetGunTable(a1 & 0xFFF)->gunBarrelEnhancementRangedItemUpgradable1;
+}
+
+#else
+INCLUDE_ASM(datItemGetGunBarrelRangedItemUpgradable);
+#endif
+
+#ifdef NON_MATCHING
+// 7/7 words differ
+s32 datItemGetGunLongBarrelEnhancementAccuracy(s64 a1, s64 a2)
+{
+    return datItemGetGunTable(a1 & 0xFFF)->longBarrelEnhancementAccuracy1;
+}
+
+#else
+INCLUDE_ASM(datItemGetGunLongBarrelEnhancementAccuracy);
+#endif
+
+#ifdef NON_MATCHING
+// 7/7 words differ
+s32 datItemGetGunLongBarrelEnhancementRounds(s64 a1, s64 a2)
+{
+    return datItemGetGunTable(a1 & 0xFFF)->longBarrelEnhancementRounds1;
+}
+
+#else
+INCLUDE_ASM(datItemGetGunLongBarrelEnhancementRounds);
+#endif
+
+#ifdef NON_MATCHING
+// 7/7 words differ
+s32 datItemGetGunBarrelRangedUpgradable(s64 a1, s64 a2)
+{
+    return datItemGetGunTable(a1 & 0xFFF)->gunBarrelEnhancementRangedUpgradable1;
+}
+
+#else
+INCLUDE_ASM(datItemGetGunBarrelRangedUpgradable);
+#endif
+
+#ifdef NON_MATCHING
+// 4/13 words differ
+s32 datHasCustomType(s64 a1)
+{
+    if ((a1 & 0xF000) != 0x8000)
+    {
+        return 0;
+    }
+    return datGetCustomType(a1 & 0xFFF) != 0;
+}
+
+#else
+INCLUDE_ASM(datHasCustomType);
+#endif
+
+INCLUDE_ASM(datRandNext);

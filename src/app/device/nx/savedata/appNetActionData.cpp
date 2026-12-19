@@ -1,8 +1,68 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appNetActionData.h"
+#include "app/data/datGlobal.h"
 
-INCLUDE_ASM(_ZN16appNetActionData9SetBufferEPvm); // __int64 appNetActionData::SetBuffer(appNetActionData *this, __int64, unsigned __int64)
-INCLUDE_ASM(_ZN16appNetActionData7GetSizeEv); // __int64 appNetActionData::GetSize(appNetActionData *this)
-INCLUDE_ASM(_ZN16appNetActionData4LoadEv); // bool appNetActionData::Load(appNetActionData *this)
-INCLUDE_ASM(_ZN16appNetActionData5StoreEv); // bool appNetActionData::Store(appNetActionData *this)
-INCLUDE_ASM(_ZN16appNetActionData7PrepareEv); // __int64 appNetActionData::Prepare(appNetActionData *this)
+INCLUDE_ASM(_ZN16appNetActionData9SetBufferEPvm);
+INCLUDE_ASM(_ZN16appNetActionData7GetSizeEv);
+
+bool appNetActionData::Load()
+{
+    u16 *buf = (u16 *)m_pBuffer;
+    if (buf != nullptr)
+    {
+        s32 id = m_SlotId;
+        if (id != 0)
+        {
+            u8 *end = (u8 *)datGlobalLoadNetAction(47, id, buf);
+            if (end != nullptr)
+            {
+                if ((u64)(end - (u8 *)buf) <= GetSize())
+                {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+bool appNetActionData::Store()
+{
+    u16 *buf = (u16 *)m_pBuffer;
+    if (buf != nullptr)
+    {
+        s32 id = m_SlotId;
+        if (id != 0)
+        {
+            u8 *end = (u8 *)datGlobalStoreNetAction(47, id, buf);
+            if (end != nullptr)
+            {
+                if ((u64)(end - (u8 *)buf) <= GetSize())
+                {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+#ifdef NON_MATCHING
+// 41/43 words differ
+s64 appNetActionData::Prepare()
+{
+    u16 *buf = (u16 *)m_pBuffer;
+    if (buf == nullptr)
+    {
+        return 0;
+    }
+    for (s32 i = 0; i < 365; i++)
+    {
+        buf[i] = __builtin_bswap32(buf[i]) >> 16;
+    }
+    return 1;
+}
+
+#else
+INCLUDE_ASM(_ZN16appNetActionData7PrepareEv);
+#endif

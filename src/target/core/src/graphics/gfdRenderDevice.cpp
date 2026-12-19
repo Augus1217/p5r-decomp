@@ -1,119 +1,241 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdRenderDevice.h"
 
-INCLUDE_ASM(_ZN15gfdRenderDevice5FlushEv); // __int64 gfdRenderDevice::Flush(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice7PresentEv); // __int64 gfdRenderDevice::Present(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice8SetLayerEl); // __int64 gfdRenderDevice::SetLayer(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice5BeginEv); // __int64 gfdRenderDevice::Begin(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice3EndEv); // __int64 gfdRenderDevice::End(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice5ResetEv); // __int64 gfdRenderDevice::Reset(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice7SetModeEl); // __int64 gfdRenderDevice::SetMode(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice9SetFilterEl); // __int64 gfdRenderDevice::SetFilter(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice4LockEv); // __int64 gfdRenderDevice::Lock(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice10DrawSpriteElllljlj); // __int64 gfdRenderDevice::DrawSprite(gfdRenderDevice *this, __int64, __int64, __int64, __int64, unsigned int, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice8DrawRectEjjl); // __int64 gfdRenderDevice::DrawRect(gfdRenderDevice *this, unsigned int, unsigned int, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice6UnlockEv); // __int64 gfdRenderDevice::Unlock(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice8DrawTextEjjjll); // __int64 gfdRenderDevice::DrawText(gfdRenderDevice *this, unsigned int, unsigned int, unsigned int, __int64, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice4WaitEv); // __int64 gfdRenderDevice::Wait(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice8DrawLineEljjl); // __int64 gfdRenderDevice::DrawLine(gfdRenderDevice *this, __int64, unsigned int, unsigned int, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice4SyncEv); // __int64 gfdRenderDevice::Sync(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice8SetColorEljj); // __int64 gfdRenderDevice::SetColor(gfdRenderDevice *this, __int64, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice9DrawImageEljljj); // __int64 gfdRenderDevice::DrawImage(gfdRenderDevice *this, __int64, unsigned int, __int64, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice8SetBlendEjjj); // __int64 gfdRenderDevice::SetBlend(gfdRenderDevice *this, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice7SetClipEjjjjj); // __int64 gfdRenderDevice::SetClip(gfdRenderDevice *this, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice8SetAlphaElj); // __int64 gfdRenderDevice::SetAlpha(gfdRenderDevice *this, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice9SetOffsetEjj); // __int64 gfdRenderDevice::SetOffset(gfdRenderDevice *this, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice8SetScaleEjjj); // __int64 gfdRenderDevice::SetScale(gfdRenderDevice *this, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice8SetDepthElj); // __int64 gfdRenderDevice::SetDepth(gfdRenderDevice *this, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice8DrawMeshElljlj); // __int64 gfdRenderDevice::DrawMesh(gfdRenderDevice *this, __int64, __int64, unsigned int, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice7SetFlagEj); // __int64 gfdRenderDevice::SetFlag(gfdRenderDevice *this, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice5PauseEv); // __int64 gfdRenderDevice::Pause(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice6AttachEl); // __int64 gfdRenderDevice::Attach(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice6DetachEl); // __int64 gfdRenderDevice::Detach(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice6ResumeEv); // __int64 gfdRenderDevice::Resume(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice5ClearEv); // __int64 gfdRenderDevice::Clear(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice6CommitEv); // __int64 gfdRenderDevice::Commit(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice4PollEv); // __int64 gfdRenderDevice::Poll(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice5CloseEv); // __int64 gfdRenderDevice::Close(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice9SetBufferEjlj); // __int64 gfdRenderDevice::SetBuffer(gfdRenderDevice *this, unsigned int, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice4BindElj); // __int64 gfdRenderDevice::Bind(gfdRenderDevice *this, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice6UnbindEl); // __int64 gfdRenderDevice::Unbind(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice15PreviewGetStateEl); // __int64 gfdRenderDevice::PreviewGetState(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice14PreviewGetInfoEl); // __int64 gfdRenderDevice::PreviewGetInfo(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice14PreviewGetSizeEl); // __int64 gfdRenderDevice::PreviewGetSize(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice16PreviewGetFormatEl); // __int64 gfdRenderDevice::PreviewGetFormat(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice20PreviewCreateTextureEjlllj); // __int64 gfdRenderDevice::PreviewCreateTexture(gfdRenderDevice *this, unsigned int, __int64, __int64, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice18PreviewBindTextureEllj); // __int64 gfdRenderDevice::PreviewBindTexture(gfdRenderDevice *this, __int64, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice18PreviewSetViewportEjjllj); // __int64 gfdRenderDevice::PreviewSetViewport(gfdRenderDevice *this, unsigned int, unsigned int, __int64, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice17PreviewSetScissorEjjllj); // __int64 gfdRenderDevice::PreviewSetScissor(gfdRenderDevice *this, unsigned int, unsigned int, __int64, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice12PreviewClearEjjlj); // __int64 gfdRenderDevice::PreviewClear(gfdRenderDevice *this, unsigned int, unsigned int, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice11PreviewDrawEllj); // __int64 gfdRenderDevice::PreviewDraw(gfdRenderDevice *this, __int64, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice18PreviewDrawIndexedEllj); // __int64 gfdRenderDevice::PreviewDrawIndexed(gfdRenderDevice *this, __int64, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice16PreviewSetEnableElc); // __int64 gfdRenderDevice::PreviewSetEnable(gfdRenderDevice *this, __int64, char)
-INCLUDE_ASM(_ZN15gfdRenderDevice15PreviewSetBlendEll); // __int64 gfdRenderDevice::PreviewSetBlend(gfdRenderDevice *this, __int64, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice15PreviewSetDepthEll); // __int64 gfdRenderDevice::PreviewSetDepth(gfdRenderDevice *this, __int64, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice17PreviewSetStencilElll); // __int64 gfdRenderDevice::PreviewSetStencil(gfdRenderDevice *this, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice14PreviewSetCullEj); // __int64 gfdRenderDevice::PreviewSetCull(gfdRenderDevice *this, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice14PreviewSetFillEj); // __int64 gfdRenderDevice::PreviewSetFill(gfdRenderDevice *this, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice20PreviewSetDepthWriteEc); // __int64 gfdRenderDevice::PreviewSetDepthWrite(gfdRenderDevice *this, char)
-INCLUDE_ASM(_ZN15gfdRenderDevice20PreviewSetColorWriteEc); // __int64 gfdRenderDevice::PreviewSetColorWrite(gfdRenderDevice *this, char)
-INCLUDE_ASM(_ZN15gfdRenderDevice20PreviewSetAlphaWriteEc); // __int64 gfdRenderDevice::PreviewSetAlphaWrite(gfdRenderDevice *this, char)
-INCLUDE_ASM(_ZN15gfdRenderDevice16PreviewSetDitherEc); // __int64 gfdRenderDevice::PreviewSetDither(gfdRenderDevice *this, char)
-INCLUDE_ASM(_ZN15gfdRenderDevice19PreviewSetPrimitiveEj); // __int64 gfdRenderDevice::PreviewSetPrimitive(gfdRenderDevice *this, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice18PreviewSetPipelineEcjjjjjjlllllll); // __int64 gfdRenderDevice::PreviewSetPipeline(gfdRenderDevice *this, char, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, __int64, __int64, __int64, __int64, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice17PreviewSetSamplerEcjjjjjj); // __int64 gfdRenderDevice::PreviewSetSampler(gfdRenderDevice *this, char, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice19PreviewSetAlphaTestEc); // __int64 gfdRenderDevice::PreviewSetAlphaTest(gfdRenderDevice *this, char)
-INCLUDE_ASM(_ZN15gfdRenderDevice14PreviewSetMaskEcc); // __int64 gfdRenderDevice::PreviewSetMask(gfdRenderDevice *this, char, char)
-INCLUDE_ASM(_ZN15gfdRenderDevice20PreviewSetDepthRangeElj); // __int64 gfdRenderDevice::PreviewSetDepthRange(gfdRenderDevice *this, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice20PreviewSetBlendStateEcjjj); // __int64 gfdRenderDevice::PreviewSetBlendState(gfdRenderDevice *this, char, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice21PreviewSetRasterStateEcjjjjjj); // __int64 gfdRenderDevice::PreviewSetRasterState(gfdRenderDevice *this, char, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice18PreviewSetConstantElj); // __int64 gfdRenderDevice::PreviewSetConstant(gfdRenderDevice *this, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice17PreviewSetUniformElj); // __int64 gfdRenderDevice::PreviewSetUniform(gfdRenderDevice *this, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice16PreviewSetBufferElj); // __int64 gfdRenderDevice::PreviewSetBuffer(gfdRenderDevice *this, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice21PreviewSetIndexBufferElj); // __int64 gfdRenderDevice::PreviewSetIndexBuffer(gfdRenderDevice *this, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice16PreviewSetTargetEcl); // __int64 gfdRenderDevice::PreviewSetTarget(gfdRenderDevice *this, char, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice16PreviewBeginPassEl); // __int64 gfdRenderDevice::PreviewBeginPass(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice14PreviewEndPassEl); // __int64 gfdRenderDevice::PreviewEndPass(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice12PreviewFlushEl); // __int64 gfdRenderDevice::PreviewFlush(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice11PreviewWaitEl); // __int64 gfdRenderDevice::PreviewWait(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice11PreviewCopyEllj); // __int64 gfdRenderDevice::PreviewCopy(gfdRenderDevice *this, __int64, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice16PreviewSetScalarEljje); // __int64 gfdRenderDevice::PreviewSetScalar(gfdRenderDevice *this, __int64, unsigned int, unsigned int, long double)
-INCLUDE_ASM(_ZN15gfdRenderDevice15GetPreviewValueEl); // __int64 gfdRenderDevice::GetPreviewValue(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice17GetPreviewValueExEll); // __int64 gfdRenderDevice::GetPreviewValueEx(gfdRenderDevice *this, __int64, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice15GetPreviewRangeEll); // __int64 gfdRenderDevice::GetPreviewRange(gfdRenderDevice *this, __int64, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice17GetPreviewRangeExEll); // __int64 gfdRenderDevice::GetPreviewRangeEx(gfdRenderDevice *this, __int64, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice18GetPreviewValueOptEll); // __int64 gfdRenderDevice::GetPreviewValueOpt(gfdRenderDevice *this, __int64, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice20GetPreviewValueFlagsEljlj); // __int64 gfdRenderDevice::GetPreviewValueFlags(gfdRenderDevice *this, __int64, unsigned int, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice19GetPreviewValueArgsEljlljl); // __int64 gfdRenderDevice::GetPreviewValueArgs(gfdRenderDevice *this, __int64, unsigned int, __int64, __int64, unsigned int, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice19GetPreviewValueModeEljlj); // __int64 gfdRenderDevice::GetPreviewValueMode(gfdRenderDevice *this, __int64, unsigned int, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice17QueryPreviewValueEllj); // __int64 gfdRenderDevice::QueryPreviewValue(gfdRenderDevice *this, __int64, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice7GetZeroEv); // __int64 gfdRenderDevice::GetZero(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice7OnResetEv); // void gfdRenderDevice::OnReset(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice7OnFlushEv); // void gfdRenderDevice::OnFlush(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice6OnDrawEv); // void gfdRenderDevice::OnDraw(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice15GetPreviewCountEl); // __int64 gfdRenderDevice::GetPreviewCount(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice16SetPreviewEnableEljjlc); // __int64 gfdRenderDevice::SetPreviewEnable(gfdRenderDevice *this, __int64, unsigned int, unsigned int, __int64, char)
-INCLUDE_ASM(_ZN15gfdRenderDevice15SetPreviewParamEljl); // __int64 gfdRenderDevice::SetPreviewParam(gfdRenderDevice *this, __int64, unsigned int, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice14SetPreviewRectEljlljj); // __int64 gfdRenderDevice::SetPreviewRect(gfdRenderDevice *this, __int64, unsigned int, __int64, __int64, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice14GetPreviewFlagEl); // __int64 gfdRenderDevice::GetPreviewFlag(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice14GetPreviewModeEl); // __int64 gfdRenderDevice::GetPreviewMode(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice15GetPreviewStateEl); // __int64 gfdRenderDevice::GetPreviewState(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice16GetPreviewTargetEv); // __int64 gfdRenderDevice::GetPreviewTarget(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice14GetPreviewSizeEl); // __int64 gfdRenderDevice::GetPreviewSize(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice16GetPreviewOffsetEl); // __int64 gfdRenderDevice::GetPreviewOffset(gfdRenderDevice *this, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice17SetPreviewVisibleElc); // __int64 gfdRenderDevice::SetPreviewVisible(gfdRenderDevice *this, __int64, char)
-INCLUDE_ASM(_ZN15gfdRenderDevice15SetPreviewScaleEllj); // __int64 gfdRenderDevice::SetPreviewScale(gfdRenderDevice *this, __int64, __int64, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice13SetPreviewPosEjjlc); // __int64 gfdRenderDevice::SetPreviewPos(gfdRenderDevice *this, unsigned int, unsigned int, __int64, char)
-INCLUDE_ASM(_ZN15gfdRenderDevice14SetPreviewSizeEjj); // __int64 gfdRenderDevice::SetPreviewSize(gfdRenderDevice *this, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice15SetPreviewBlendEjjlc); // __int64 gfdRenderDevice::SetPreviewBlend(gfdRenderDevice *this, unsigned int, unsigned int, __int64, char)
-INCLUDE_ASM(_ZN15gfdRenderDevice15SetPreviewColorEjj); // __int64 gfdRenderDevice::SetPreviewColor(gfdRenderDevice *this, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice14SetPreviewMaskEjjlc); // __int64 gfdRenderDevice::SetPreviewMask(gfdRenderDevice *this, unsigned int, unsigned int, __int64, char)
-INCLUDE_ASM(_ZN15gfdRenderDevice16SetPreviewOriginEjj); // __int64 gfdRenderDevice::SetPreviewOrigin(gfdRenderDevice *this, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice18SetPreviewViewportElljj); // __int64 gfdRenderDevice::SetPreviewViewport(gfdRenderDevice *this, __int64, __int64, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN15gfdRenderDevice15SetPreviewLayerEjl); // __int64 gfdRenderDevice::SetPreviewLayer(gfdRenderDevice *this, unsigned int, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice16GetPreviewHandleEv); // __int64 gfdRenderDevice::GetPreviewHandle(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice13SubmitPreviewElllllljllll); // __int64 gfdRenderDevice::SubmitPreview(gfdRenderDevice *this, __int64, __int64, __int64, __int64, __int64, __int64, unsigned int, __int64, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice17GetPreviewCurrentEv); // __int64 gfdRenderDevice::GetPreviewCurrent(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice15SetPreviewFocusElll); // __int64 gfdRenderDevice::SetPreviewFocus(gfdRenderDevice *this, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN15gfdRenderDevice13GetPreviewRefEv); // __int64 gfdRenderDevice::GetPreviewRef(gfdRenderDevice *this)
-INCLUDE_ASM(_ZN15gfdRenderDevice17GetPreviewContextEv); // __int64 gfdRenderDevice::GetPreviewContext(gfdRenderDevice *this)
+INCLUDE_ASM(_ZN15gfdRenderDevice5FlushEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice7PresentEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice8SetLayerEl);
+INCLUDE_ASM(_ZN15gfdRenderDevice5BeginEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice3EndEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice5ResetEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice7SetModeEl);
+INCLUDE_ASM(_ZN15gfdRenderDevice9SetFilterEl);
+INCLUDE_ASM(_ZN15gfdRenderDevice4LockEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice10DrawSpriteElllljlj);
+INCLUDE_ASM(_ZN15gfdRenderDevice8DrawRectEjjl);
+INCLUDE_ASM(_ZN15gfdRenderDevice6UnlockEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice8DrawTextEjjjll);
+INCLUDE_ASM(_ZN15gfdRenderDevice4WaitEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice8DrawLineEljjl);
+INCLUDE_ASM(_ZN15gfdRenderDevice4SyncEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice8SetColorEljj);
+INCLUDE_ASM(_ZN15gfdRenderDevice9DrawImageEljljj);
+INCLUDE_ASM(_ZN15gfdRenderDevice8SetBlendEjjj);
+INCLUDE_ASM(_ZN15gfdRenderDevice7SetClipEjjjjj);
+INCLUDE_ASM(_ZN15gfdRenderDevice8SetAlphaElj);
+INCLUDE_ASM(_ZN15gfdRenderDevice9SetOffsetEjj);
+INCLUDE_ASM(_ZN15gfdRenderDevice8SetScaleEjjj);
+s64 gfdRenderDevice::SetDepth(long a0, u32 a1)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->SetDepth(a0, a1);
+}
+
+INCLUDE_ASM(_ZN15gfdRenderDevice8DrawMeshElljlj);
+INCLUDE_ASM(_ZN15gfdRenderDevice7SetFlagEj);
+INCLUDE_ASM(_ZN15gfdRenderDevice5PauseEv);
+
+s64 gfdRenderDevice::Attach(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->Attach(a0);
+}
+
+s64 gfdRenderDevice::Detach(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->Detach(a0);
+}
+
+INCLUDE_ASM(_ZN15gfdRenderDevice6ResumeEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice5ClearEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice6CommitEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice4PollEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice5CloseEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice9SetBufferEjlj);
+s64 gfdRenderDevice::Bind(long a0, u32 a1)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->Bind(a0, a1);
+}
+
+s64 gfdRenderDevice::Unbind(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->Unbind(a0);
+}
+
+s64 gfdRenderDevice::PreviewGetState(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->PreviewGetState(a0);
+}
+
+s64 gfdRenderDevice::PreviewGetInfo(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->PreviewGetInfo(a0);
+}
+
+s64 gfdRenderDevice::PreviewGetSize(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->PreviewGetSize(a0);
+}
+
+s64 gfdRenderDevice::PreviewGetFormat(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->PreviewGetFormat(a0);
+}
+
+INCLUDE_ASM(_ZN15gfdRenderDevice20PreviewCreateTextureEjlllj);
+INCLUDE_ASM(_ZN15gfdRenderDevice18PreviewBindTextureEllj);
+INCLUDE_ASM(_ZN15gfdRenderDevice18PreviewSetViewportEjjllj);
+INCLUDE_ASM(_ZN15gfdRenderDevice17PreviewSetScissorEjjllj);
+INCLUDE_ASM(_ZN15gfdRenderDevice12PreviewClearEjjlj);
+INCLUDE_ASM(_ZN15gfdRenderDevice11PreviewDrawEllj);
+INCLUDE_ASM(_ZN15gfdRenderDevice18PreviewDrawIndexedEllj);
+INCLUDE_ASM(_ZN15gfdRenderDevice16PreviewSetEnableElc);
+INCLUDE_ASM(_ZN15gfdRenderDevice15PreviewSetBlendEll);
+INCLUDE_ASM(_ZN15gfdRenderDevice15PreviewSetDepthEll);
+INCLUDE_ASM(_ZN15gfdRenderDevice17PreviewSetStencilElll);
+INCLUDE_ASM(_ZN15gfdRenderDevice14PreviewSetCullEj);
+INCLUDE_ASM(_ZN15gfdRenderDevice14PreviewSetFillEj);
+INCLUDE_ASM(_ZN15gfdRenderDevice20PreviewSetDepthWriteEc);
+INCLUDE_ASM(_ZN15gfdRenderDevice20PreviewSetColorWriteEc);
+INCLUDE_ASM(_ZN15gfdRenderDevice20PreviewSetAlphaWriteEc);
+INCLUDE_ASM(_ZN15gfdRenderDevice16PreviewSetDitherEc);
+INCLUDE_ASM(_ZN15gfdRenderDevice19PreviewSetPrimitiveEj);
+INCLUDE_ASM(_ZN15gfdRenderDevice18PreviewSetPipelineEcjjjjjjlllllll);
+INCLUDE_ASM(_ZN15gfdRenderDevice17PreviewSetSamplerEcjjjjjj);
+INCLUDE_ASM(_ZN15gfdRenderDevice19PreviewSetAlphaTestEc);
+INCLUDE_ASM(_ZN15gfdRenderDevice14PreviewSetMaskEcc);
+s64 gfdRenderDevice::PreviewSetDepthRange(long a0, u32 a1)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->PreviewSetDepthRange(a0, a1);
+}
+
+INCLUDE_ASM(_ZN15gfdRenderDevice20PreviewSetBlendStateEcjjj);
+INCLUDE_ASM(_ZN15gfdRenderDevice21PreviewSetRasterStateEcjjjjjj);
+s64 gfdRenderDevice::PreviewSetConstant(long a0, u32 a1)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->PreviewSetConstant(a0, a1);
+}
+
+s64 gfdRenderDevice::PreviewSetUniform(long a0, u32 a1)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewContext();
+    return pRef->PreviewSetUniform(a0, a1);
+}
+
+s64 gfdRenderDevice::PreviewSetBuffer(long a0, u32 a1)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->PreviewSetBuffer(a0, a1);
+}
+
+INCLUDE_ASM(_ZN15gfdRenderDevice21PreviewSetIndexBufferElj);
+INCLUDE_ASM(_ZN15gfdRenderDevice16PreviewSetTargetEcl);
+
+s64 gfdRenderDevice::PreviewBeginPass(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewContext();
+    return pRef->PreviewBeginPass(a0);
+}
+
+s64 gfdRenderDevice::PreviewEndPass(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewContext();
+    return pRef->PreviewEndPass(a0);
+}
+
+s64 gfdRenderDevice::PreviewFlush(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->PreviewFlush(a0);
+}
+
+s64 gfdRenderDevice::PreviewWait(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewContext();
+    return pRef->PreviewWait(a0);
+}
+
+INCLUDE_ASM(_ZN15gfdRenderDevice11PreviewCopyEllj);
+INCLUDE_ASM(_ZN15gfdRenderDevice16PreviewSetScalarEljje);
+s64 gfdRenderDevice::GetPreviewValue(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->GetPreviewValue(a0);
+}
+
+INCLUDE_ASM(_ZN15gfdRenderDevice17GetPreviewValueExEll);
+INCLUDE_ASM(_ZN15gfdRenderDevice15GetPreviewRangeEll);
+INCLUDE_ASM(_ZN15gfdRenderDevice17GetPreviewRangeExEll);
+INCLUDE_ASM(_ZN15gfdRenderDevice18GetPreviewValueOptEll);
+INCLUDE_ASM(_ZN15gfdRenderDevice20GetPreviewValueFlagsEljlj);
+INCLUDE_ASM(_ZN15gfdRenderDevice19GetPreviewValueArgsEljlljl);
+INCLUDE_ASM(_ZN15gfdRenderDevice19GetPreviewValueModeEljlj);
+INCLUDE_ASM(_ZN15gfdRenderDevice17QueryPreviewValueEllj);
+INCLUDE_ASM(_ZN15gfdRenderDevice7GetZeroEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice7OnResetEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice7OnFlushEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice6OnDrawEv);
+s64 gfdRenderDevice::GetPreviewCount(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->GetPreviewCount(a0);
+}
+
+INCLUDE_ASM(_ZN15gfdRenderDevice16SetPreviewEnableEljjlc);
+INCLUDE_ASM(_ZN15gfdRenderDevice15SetPreviewParamEljl);
+INCLUDE_ASM(_ZN15gfdRenderDevice14SetPreviewRectEljlljj);
+s64 gfdRenderDevice::GetPreviewFlag(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->GetPreviewFlag(a0);
+}
+
+s64 gfdRenderDevice::GetPreviewMode(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->GetPreviewMode(a0);
+}
+
+s64 gfdRenderDevice::GetPreviewState(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->GetPreviewState(a0);
+}
+
+INCLUDE_ASM(_ZN15gfdRenderDevice16GetPreviewTargetEv);
+s64 gfdRenderDevice::GetPreviewSize(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->GetPreviewSize(a0);
+}
+
+s64 gfdRenderDevice::GetPreviewOffset(long a0)
+{
+    gfdRenderDevice *pRef = (gfdRenderDevice *)GetPreviewRef();
+    return pRef->GetPreviewOffset(a0);
+}
+
+INCLUDE_ASM(_ZN15gfdRenderDevice17SetPreviewVisibleElc);
+INCLUDE_ASM(_ZN15gfdRenderDevice15SetPreviewScaleEllj);
+INCLUDE_ASM(_ZN15gfdRenderDevice13SetPreviewPosEjjlc);
+INCLUDE_ASM(_ZN15gfdRenderDevice14SetPreviewSizeEjj);
+INCLUDE_ASM(_ZN15gfdRenderDevice15SetPreviewBlendEjjlc);
+INCLUDE_ASM(_ZN15gfdRenderDevice15SetPreviewColorEjj);
+INCLUDE_ASM(_ZN15gfdRenderDevice14SetPreviewMaskEjjlc);
+INCLUDE_ASM(_ZN15gfdRenderDevice16SetPreviewOriginEjj);
+INCLUDE_ASM(_ZN15gfdRenderDevice18SetPreviewViewportElljj);
+INCLUDE_ASM(_ZN15gfdRenderDevice15SetPreviewLayerEjl);
+INCLUDE_ASM(_ZN15gfdRenderDevice16GetPreviewHandleEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice13SubmitPreviewElllllljllll);
+INCLUDE_ASM(_ZN15gfdRenderDevice17GetPreviewCurrentEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice15SetPreviewFocusElll);
+INCLUDE_ASM(_ZN15gfdRenderDevice13GetPreviewRefEv);
+INCLUDE_ASM(_ZN15gfdRenderDevice17GetPreviewContextEv);

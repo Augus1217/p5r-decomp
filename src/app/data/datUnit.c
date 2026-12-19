@@ -1,95 +1,125 @@
 #include "include_asm.h"
 #include "app/data/datUnit.h"
 
-INCLUDE_ASM(datIsHero); // __int64 datIsHero(datUnit *)
-INCLUDE_ASM(datIsEnemy); // datIsEnemy_ret_t *datIsEnemy(datUnit *)
-INCLUDE_ASM(datIsPersona); // bool datIsPersona(datUnit *a1)
-INCLUDE_ASM(datUnitGetEnemyFlags); // __int64 datUnitGetEnemyFlags(datUnit *a1)
-INCLUDE_ASM(datGetGenus); // __int64 datGetGenus(datUnit *)
-INCLUDE_ASM(datGetID); // __n128 datGetID(datUnit *)
-INCLUDE_ASM(datGetLevel); // datGetLevel_ret_t *datGetLevel(datUnit *)
-INCLUDE_ASM(datGetHP); // __int64 datGetHP(datUnit *)
-INCLUDE_ASM(datGetSP); // __int64 datGetSP(datUnit *)
-INCLUDE_ASM(datSetLevel); // __int64 datSetLevel(datUnit *a1, unsigned int a2)
-INCLUDE_ASM(datSetHP); // int datSetHP(datUnit *pUnit, int hp)
-INCLUDE_ASM(datSetSP); // int datSetSP(datUnit *pUnit, int sp)
-INCLUDE_ASM(datGetMaxHP); // __int64 datGetMaxHP(datUnit *)
-INCLUDE_ASM(datGetEquipItemAddEffectCount); // unsigned __int16 datGetEquipItemAddEffectCount(datUnit *pUnit, unsigned int id)
-INCLUDE_ASM(datHaveSkill); // char datHaveSkill(datUnit *pUnit, unsigned int id)
-INCLUDE_ASM(datGetMaxSP); // __int64 datGetMaxSP(datUnit *)
-INCLUDE_ASM(datUnitAddRefArg); // datUnit *datUnitAddRefArg(datUnit *, _QWORD)
-INCLUDE_ASM(datUnitGetRefArg); // __int64 datUnitGetRefArg(datUnit *a1)
-INCLUDE_ASM(datUnitAddRefFlags); // datUnit *datUnitAddRefFlags(datUnit *result, __int16 a2)
-INCLUDE_ASM(datUnitGetRefFlags); // __int64 datUnitGetRefFlags(datUnit *a1)
-INCLUDE_ASM(datAddHP); // int datAddHP(datUnit *pUnit, int add)
-INCLUDE_ASM(datAddSP); // int datAddSP(datUnit *pUnit, int add)
-INCLUDE_ASM(datSetBadStatus); // unsigned int datSetBadStatus(datUnit *pUnit, unsigned int bad)
-INCLUDE_ASM(datGetBadStatus); // __int64 datGetBadStatus(datUnit *)
-INCLUDE_ASM(datGetBadStatusAll); // unsigned int datGetBadStatusAll(datUnit *pUnit)
-INCLUDE_ASM(datClearBadStatus); // unsigned int datClearBadStatus(datUnit *pUnit, unsigned int bad)
-INCLUDE_ASM(datCheckBadStatus); // char datCheckBadStatus(datUnit *pUnit, unsigned int bad)
-INCLUDE_ASM(datUnitGetSupportSlotCount); // __int64 datUnitGetSupportSlotCount()
-INCLUDE_ASM(datGetSkillList); // datGetSkillList_ret_t *datGetSkillList(datUnit *)
-INCLUDE_ASM(datGetEquipItem); // unsigned __int16 datGetEquipItem(datUnit *pUnit, unsigned __int16 type)
-INCLUDE_ASM(datGetParam); // unsigned __int16 datGetParam(datUnit *pUnit, unsigned __int16 type)
-INCLUDE_ASM(datUnitGetParam); // unsigned int datUnitGetParam(datUnit *, unsigned int paramID)
-INCLUDE_ASM(datGetAffinity); // unsigned int datGetAffinity(datUnit *pUnit, __int16 attr)
-INCLUDE_ASM(datIsDefense); // __int64 datIsDefense(datUnit *)
-INCLUDE_ASM(datGetSupportPoint); // char datGetSupportPoint(datUnit *pUnit, unsigned __int8 type)
-INCLUDE_ASM(datIsEquipItemAddEffect); // char datIsEquipItemAddEffect(datUnit *pUnit, unsigned int id)
-INCLUDE_ASM(datUnitGetSkillAttrs); // __int64 datUnitGetSkillAttrs(datUnit *a1)
-INCLUDE_ASM(datAddSupportPoint); // __int64 datAddSupportPoint(datUnit *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(datClearSupport); // void datClearSupport(datUnit *pUnit, unsigned __int8 type)
-INCLUDE_ASM(datClearSupportAll); // __int64 datClearSupportAll(datUnit *)
-INCLUDE_ASM(datClearSupportAppointment); // void datClearSupportAppointment(datUnit *pUnit, unsigned __int8 type)
-INCLUDE_ASM(datResetSupportAppointment); // void datResetSupportAppointment(datUnit *pUnit)
-INCLUDE_ASM(datUnitIsAppointed); // __int64 datUnitIsAppointed(datUnit *a1, char a2)
-INCLUDE_ASM(datUnitDecrementSupportTurns); // __int64 datUnitDecrementSupportTurns(datUnit *)
-INCLUDE_ASM(datUpdateSupport); // void datUpdateSupport(datUnit *pUnit)
-INCLUDE_ASM(datGetSupportExpire); // unsigned int datGetSupportExpire(datUnit *pUnit)
-INCLUDE_ASM(datUnitHasActiveSupport); // __int64 datUnitHasActiveSupport(__int64 a1, __int64 a2)
-INCLUDE_ASM(datUnitCheckSupportAny); // datUnitCheckResult *datUnitCheckSupportAny(datUnit *, _QWORD, long double)
-INCLUDE_ASM(datUnitCheckSupportEffect); // __int64 datUnitCheckSupportEffect(datUnit *, _QWORD, _QWORD)
-INCLUDE_ASM(datUnitCheckSupportAppoint); // __int64 datUnitCheckSupportAppoint(datUnit *, _QWORD)
-INCLUDE_ASM(datUnitHasSupportChange); // bool datUnitHasSupportChange(datUnit *a1)
-INCLUDE_ASM(datUnitCheckSupportMask); // __int64 datUnitCheckSupportMask(void *a1, __int64 a2)
-INCLUDE_ASM(datUnitCheckSupportRank); // __int64 datUnitCheckSupportRank(datUnit *, _QWORD)
-INCLUDE_ASM(datUnitCheckSupportTurn); // __int64 datUnitCheckSupportTurn(datUnit *, _QWORD)
-INCLUDE_ASM(datUnitCheckSupportTurnTable); // __int64 datUnitCheckSupportTurnTable(datUnit *, _QWORD, _QWORD)
-INCLUDE_ASM(datAffectSupport); // __int64 datAffectSupport(datUnit *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(datUnitApplySupportFlags); // __int64 datUnitApplySupportFlags(datUnit *result, int a2, char a3, __int64 a4)
-INCLUDE_ASM(datIsDown); // char datIsDown(datUnit *pUnit)
-INCLUDE_ASM(datSetDefense); // void datSetDefense(datUnit *pUnit)
-INCLUDE_ASM(datClearDefense); // void datClearDefense(datUnit *pUnit)
-INCLUDE_ASM(datIsPossibleEquipItem); // char datIsPossibleEquipItem(datUnit *pUnit, unsigned __int16 itemID)
-INCLUDE_ASM(datSetEquipItem); // void datSetEquipItem(datUnit *, unsigned __int16, __int16)
-INCLUDE_ASM(datGetEquipWeaponParam); // __int64 datGetEquipWeaponParam(datUnit *a1, char a2)
-INCLUDE_ASM(datGetEquipGunParam); // __int64 datGetEquipGunParam(datUnit *a1, char a2)
-INCLUDE_ASM(datGetEquipArmorParam); // __int64 datGetEquipArmorParam(datUnit *a1, unsigned __int8 a2)
-INCLUDE_ASM(datUnitIsEquipSkill); // int datUnitIsEquipSkill(datUnit *a1, unsigned __int16 a2, int a3)
-INCLUDE_ASM(datIsEquipItemAddEffectArea); // int datIsEquipItemAddEffectArea(datUnit *a1, unsigned __int16 a2, unsigned int a3, unsigned int a4)
-INCLUDE_ASM(datFullRecovery); // __int64 datFullRecovery(datUnit *)
-INCLUDE_ASM(datUnitResetSupport); // _DWORD *datUnitResetSupport(datUnit *result)
-INCLUDE_ASM(datRevive); // __int64 datRevive(datUnit *)
-INCLUDE_ASM(datIsEnableMove); // char datIsEnableMove(datUnit *pUnit, unsigned int type)
-INCLUDE_ASM(datGetDropExp); // __int64 datGetDropExp(datUnit *)
-INCLUDE_ASM(datGetDropMoney); // __int64 datGetDropMoney(datUnit *)
-INCLUDE_ASM(datGetDropItem); // char datGetDropItem(datUnitDropItem *pOut, datUnit *pUnit)
-INCLUDE_ASM(datSetObservation); // void datSetObservation(datUnit *pUnit, unsigned __int16 value)
-INCLUDE_ASM(datSetVoltage); // void datSetVoltage(datUnit *pUnit, __int16 value)
-INCLUDE_ASM(datSetOperation); // void datSetOperation(datUnit *pUnit, unsigned __int16 op)
-INCLUDE_ASM(datGetOperation); // unsigned __int16 datGetOperation(datUnit *pUnit)
-INCLUDE_ASM(datGetBulletCount); // unsigned __int16 datGetBulletCount(datUnit *pUnit)
-INCLUDE_ASM(datUnitAddBullet); // __int64 datUnitAddBullet(datUnit *, _QWORD)
-INCLUDE_ASM(datUnitConsumeMessage); // __int64 datUnitConsumeMessage(datUnit *result, unsigned __int16 a2)
-INCLUDE_ASM(datGetObservation); // __int64 datGetObservation(datUnit *)
-INCLUDE_ASM(datUnitFillBullet); // __int64 datUnitFillBullet(datUnit *)
-INCLUDE_ASM(datUnitIsPersonaId7); // bool datUnitIsPersonaId7(datUnit *a1)
-INCLUDE_ASM(datUnitIsPersonaId4); // bool datUnitIsPersonaId4(datUnit *a1)
-INCLUDE_ASM(datUnitIsTargetable); // __int64 datUnitIsTargetable(datUnit *a1)
-INCLUDE_ASM(datUnitCreate); // datUnit *datUnitCreate(unsigned __int16 genus, unsigned int id)
-INCLUDE_ASM(datUnitRelease); // void datUnitRelease(datUnit *pUnit)
-INCLUDE_ASM(datUnitAddRef); // unsigned int datUnitAddRef(datUnit *pUnit)
-INCLUDE_ASM(datUnitClone); // datUnit *datUnitClone(datUnit *pSrc)
-INCLUDE_ASM(datUnitIsBoss); // __int64 datUnitIsBoss(datUnit *a1)
-INCLUDE_ASM(datUnitGetFusionResult); // __int64 datUnitGetFusionResult(__int64 a1, __int64 a2, __int64 a3)
+INCLUDE_ASM(datIsHero);
+INCLUDE_ASM(datIsEnemy);
+bool datIsPersona(datUnit *a1)
+{
+    return a1->genus == 3;
+}
+
+INCLUDE_ASM(datUnitGetEnemyFlags);
+INCLUDE_ASM(datGetGenus);
+INCLUDE_ASM(datGetID);
+INCLUDE_ASM(datGetLevel);
+INCLUDE_ASM(datGetHP);
+INCLUDE_ASM(datGetSP);
+INCLUDE_ASM(datSetLevel);
+INCLUDE_ASM(datSetHP);
+INCLUDE_ASM(datSetSP);
+INCLUDE_ASM(datGetMaxHP);
+INCLUDE_ASM(datGetEquipItemAddEffectCount);
+INCLUDE_ASM(datHaveSkill);
+INCLUDE_ASM(datGetMaxSP);
+INCLUDE_ASM(datUnitAddRefArg);
+INCLUDE_ASM(datUnitGetRefArg);
+INCLUDE_ASM(datUnitAddRefFlags);
+INCLUDE_ASM(datUnitGetRefFlags);
+INCLUDE_ASM(datAddHP);
+INCLUDE_ASM(datAddSP);
+INCLUDE_ASM(datSetBadStatus);
+INCLUDE_ASM(datGetBadStatus);
+INCLUDE_ASM(datGetBadStatusAll);
+INCLUDE_ASM(datClearBadStatus);
+char datCheckBadStatus(datUnit *pUnit, u32 bad)
+{
+    return (pUnit->status.bad & bad) != 0;
+}
+
+s32 datUnitGetSupportSlotCount(void)
+{
+    return 8;
+}
+
+INCLUDE_ASM(datGetSkillList);
+INCLUDE_ASM(datGetEquipItem);
+INCLUDE_ASM(datGetParam);
+INCLUDE_ASM(datUnitGetParam);
+INCLUDE_ASM(datGetAffinity);
+INCLUDE_ASM(datIsDefense);
+INCLUDE_ASM(datGetSupportPoint);
+INCLUDE_ASM(datIsEquipItemAddEffect);
+INCLUDE_ASM(datUnitGetSkillAttrs);
+INCLUDE_ASM(datAddSupportPoint);
+INCLUDE_ASM(datClearSupport);
+INCLUDE_ASM(datClearSupportAll);
+INCLUDE_ASM(datClearSupportAppointment);
+void datResetSupportAppointment(datUnit *pUnit)
+{
+    pUnit->support.appointment = 0;
+}
+
+s32 datUnitIsAppointed(datUnit *a1, char a2)
+{
+    return ((u32)a1->support.appointment >> a2) & 1;
+}
+
+INCLUDE_ASM(datUnitDecrementSupportTurns);
+INCLUDE_ASM(datUpdateSupport);
+INCLUDE_ASM(datGetSupportExpire);
+INCLUDE_ASM(datUnitHasActiveSupport);
+INCLUDE_ASM(datUnitCheckSupportAny);
+INCLUDE_ASM(datUnitCheckSupportEffect);
+INCLUDE_ASM(datUnitCheckSupportAppoint);
+INCLUDE_ASM(datUnitHasSupportChange);
+INCLUDE_ASM(datUnitCheckSupportMask);
+INCLUDE_ASM(datUnitCheckSupportRank);
+INCLUDE_ASM(datUnitCheckSupportTurn);
+INCLUDE_ASM(datUnitCheckSupportTurnTable);
+INCLUDE_ASM(datAffectSupport);
+INCLUDE_ASM(datUnitApplySupportFlags);
+char datIsDown(datUnit *pUnit)
+{
+    u8 *bytes = (u8 *)&pUnit->status.bad;
+
+    return (bytes[2] >> 4) & 1;
+}
+
+INCLUDE_ASM(datSetDefense);
+INCLUDE_ASM(datClearDefense);
+INCLUDE_ASM(datIsPossibleEquipItem);
+INCLUDE_ASM(datSetEquipItem);
+INCLUDE_ASM(datGetEquipWeaponParam);
+INCLUDE_ASM(datGetEquipGunParam);
+INCLUDE_ASM(datGetEquipArmorParam);
+INCLUDE_ASM(datUnitIsEquipSkill);
+INCLUDE_ASM(datIsEquipItemAddEffectArea);
+INCLUDE_ASM(datFullRecovery);
+INCLUDE_ASM(datUnitResetSupport);
+INCLUDE_ASM(datRevive);
+INCLUDE_ASM(datIsEnableMove);
+INCLUDE_ASM(datGetDropExp);
+INCLUDE_ASM(datGetDropMoney);
+INCLUDE_ASM(datGetDropItem);
+INCLUDE_ASM(datSetObservation);
+INCLUDE_ASM(datSetVoltage);
+INCLUDE_ASM(datSetOperation);
+u16 datGetOperation(datUnit *pUnit)
+{
+    return pUnit->operation;
+}
+
+INCLUDE_ASM(datGetBulletCount);
+INCLUDE_ASM(datUnitAddBullet);
+INCLUDE_ASM(datUnitConsumeMessage);
+INCLUDE_ASM(datGetObservation);
+INCLUDE_ASM(datUnitFillBullet);
+INCLUDE_ASM(datUnitIsPersonaId7);
+INCLUDE_ASM(datUnitIsPersonaId4);
+INCLUDE_ASM(datUnitIsTargetable);
+INCLUDE_ASM(datUnitCreate);
+INCLUDE_ASM(datUnitRelease);
+INCLUDE_ASM(datUnitAddRef);
+INCLUDE_ASM(datUnitClone);
+INCLUDE_ASM(datUnitIsBoss);
+INCLUDE_ASM(datUnitGetFusionResult);

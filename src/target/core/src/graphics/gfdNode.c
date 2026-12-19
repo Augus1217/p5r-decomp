@@ -1,55 +1,105 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdNode.h"
 
-INCLUDE_ASM(gfdNodeInitialize); // void gfdNodeInitialize(gfdNode *pNode)
-INCLUDE_ASM(gfdNodeFinalize); // gfdProperty *gfdNodeFinalize(gfdNode *)
-INCLUDE_ASM(gfdNodeGetParent); // gfdNode *gfdNodeGetParent(gfdNode *pNode)
-INCLUDE_ASM(gfdNodeDetachChild); // __int64 gfdNodeDetachChild(gfdNode *)
-INCLUDE_ASM(gfdNodeCreate); // gfdNode *gfdNodeCreate()
-INCLUDE_ASM(gfdNodeReleaseDelayed); // __int64 gfdNodeReleaseDelayed(gfdNode *)
-INCLUDE_ASM(gfdNodeDestroy); // void gfdNodeDestroy(gfdNode *pNode)
-INCLUDE_ASM(gfdNodeRelease); // __int64 gfdNodeRelease(gfdNode *)
-INCLUDE_ASM(gfdNodeClone); // gfdNode *gfdNodeClone(gfdNode *pSrc)
-INCLUDE_ASM(gfdNodeAttachChild); // __int64 gfdNodeAttachChild(gfdNode *, gfdNode *)
-INCLUDE_ASM(gfdNodeSetRootRecursive); // __int64 gfdNodeSetRootRecursive(gfdNode *, gfdNode *)
-INCLUDE_ASM(gfdNodeGetRoot); // gfdNode *gfdNodeGetRoot(gfdNode *pNode)
-INCLUDE_ASM(gfdNodeEvaluateWorldTransform); // __int64 gfdNodeEvaluateWorldTransform(gfdNode *)
-INCLUDE_ASM(gfdNodeSetScale); // void gfdNodeSetScale(gfdNode *pNode, _VmathVector3 *pScale)
-INCLUDE_ASM(gfdNodeGetTransform); // gfdNode_FA9570_ret_t *gfdNodeGetTransform(gfdNode *)
-INCLUDE_ASM(gfdNodeSetTranslate); // void gfdNodeSetTranslate(gfdNode *pNode, _VmathVector3 *pTranslate)
-INCLUDE_ASM(gfdNodeGetTranslate); // _VmathVector3 *gfdNodeGetTranslate(gfdNode *pNode)
-INCLUDE_ASM(gfdNodeSetRotateAxisAngle); // __int64 gfdNodeSetRotateAxisAngle(gfdNode *, gfdVec3 *, float)
-INCLUDE_ASM(gfdNodeSetRotate); // void gfdNodeSetRotate(gfdNode *pNode, _VmathQuat *pRotate)
-INCLUDE_ASM(gfdNodeGetScale); // _VmathVector3 *gfdNodeGetScale(gfdNode *pNode)
-INCLUDE_ASM(gfdNodeGetLocalTransform); // _VmathMatrix4 *gfdNodeGetLocalTransform(gfdNode *pNode)
-INCLUDE_ASM(gfdNodeGetWorldTransform); // _VmathMatrix4 *gfdNodeGetWorldTransform(gfdNode *pNode)
-INCLUDE_ASM(gfdNodeSetWorldMatrix); // _DWORD *gfdNodeSetWorldMatrix(gfdNode *result, _DWORD *a2)
-INCLUDE_ASM(gfdNodeApplyKey); // void gfdNodeApplyKey(gfdNode *pNode, gfdNodeKey *)
-INCLUDE_ASM(gfdNodeSetVisible); // void gfdNodeSetVisible(gfdNode *pNode, char visible)
-INCLUDE_ASM(gfdNodeSetCulled); // void gfdNodeSetCulled(gfdNode *pNode, char cull)
-INCLUDE_ASM(gfdNodeStreamRead); // gfdNode *gfdNodeStreamRead(gfdStream *)
-INCLUDE_ASM(gfdNodeStreamWrite); // int gfdNodeStreamWrite(gfdStream *pStream, gfdNode *pNode)
-INCLUDE_ASM(gfdNodeStreamWriteInside); // int gfdNodeStreamWriteInside(gfdStream *pStream, gfdNode *pNode, u64 exclusionBit)
-INCLUDE_ASM(gfdNodeCloneTree); // gfdNode *gfdNodeCloneTree(gfdNode *)
-INCLUDE_ASM(gfdNodeCloneHierarchy); // gfdNodeCloneHierarchy_ret_t *gfdNodeCloneHierarchy(gfdNode *, gfdNode *, char)
-INCLUDE_ASM(gfdNodeReleaseHierarchy); // __int64 gfdNodeReleaseHierarchy(__int64 a1)
-INCLUDE_ASM(gfdNodeReleaseRecursive); // __int64 gfdNodeReleaseRecursive(gfdNode *, _QWORD)
-INCLUDE_ASM(gfdNodeEvaluateTransformHierarchy); // float32x4_t *gfdNodeEvaluateTransformHierarchy(gfdNode *)
-INCLUDE_ASM(j_gfdNodeEvaluateTransformHierarchy); // j_gfdNode_FA9D70_ret_t *j_gfdNodeEvaluateTransformHierarchy(gfdNode *)
-INCLUDE_ASM(gfdNodeStreamReadHierarchy); // __int64 gfdNodeStreamReadHierarchy(gfdStream *)
-INCLUDE_ASM(gfdNodeStreamWriteHierarchy); // int gfdNodeStreamWriteHierarchy(gfdStream *pStream, gfdNode *pRoot)
-INCLUDE_ASM(gfdNodeFindHierarchyByName); // gfdNode *gfdNodeFindHierarchyByName(gfdNode *pRoot, char *pName)
-INCLUDE_ASM(gfdNodeFindHierarchyByNameRecursive); // gfdNode *gfdNodeFindHierarchyByNameRecursive(gfdNode *pNode, char *pName, unsigned int hash, char root)
-INCLUDE_ASM(gfdNodeFindByHelperID); // gfdNode *gfdNodeFindByHelperID(gfdNodeHierarchy *pRoot, unsigned int helperId)
-INCLUDE_ASM(gfdNodeFindByHelperIDRecursive); // gfdNode *gfdNodeFindByHelperIDRecursive(gfdNodeHierarchy *, unsigned int, char)
-INCLUDE_ASM(gfdNodeGetCount); // unsigned int gfdNodeGetCount(gfdNode *)
-INCLUDE_ASM(gfdNodeGetCountRecursive); // unsigned int gfdNodeGetCountRecursive(gfdNode *a1, char a2)
-INCLUDE_ASM(gfdNodeCollect); // unsigned int gfdNodeCollect(gfdNode *, gfdItemArray *)
-INCLUDE_ASM(gfdNodeCollectRecursive); // unsigned int gfdNodeCollectRecursive(gfdNode *a1, gfdItemArray *a2, char a3)
-INCLUDE_ASM(gfdNodeGetObjectCount); // unsigned int gfdNodeGetObjectCount(gfdNode *, unsigned int type)
-INCLUDE_ASM(gfdNodeGetObjectCountRecursive); // unsigned int gfdNodeGetObjectCountRecursive(gfdNode *a1, unsigned int a2, char a3)
-INCLUDE_ASM(gfdNodeCollectObject); // unsigned int gfdNodeCollectObject(gfdNode *, unsigned int type, gfdItemArray *)
-INCLUDE_ASM(gfdNodeCollectObjectRecursive); // unsigned int gfdNodeCollectObjectRecursive(gfdNode *a1, unsigned int a2, gfdItemArray *a3, char a4)
-INCLUDE_ASM(gfdNodeCollectHelper); // unsigned int gfdNodeCollectHelper(gfdNodeHierarchy *node, gfdItemArray *a2)
-INCLUDE_ASM(gfdNodeCollectHelperRecursive); // unsigned int gfdNodeCollectHelperRecursive(gfdNodeHierarchy *, gfdItemArray *, bool ignoreTerminate)
-INCLUDE_ASM(gfdNodeStreamWriteHierarchyInsideRecursive); // int gfdNodeStreamWriteHierarchyInsideRecursive(gfdStream *pStream, gfdNode *pNode, u64 exclusionBit, char root)
+INCLUDE_ASM(gfdNodeInitialize);
+INCLUDE_ASM(gfdNodeFinalize);
+gfdNode *gfdNodeGetParent(gfdNode * pCamera)
+{
+    return (gfdNode *)pCamera->object.parent;
+}
+
+INCLUDE_ASM(gfdNodeDetachChild);
+INCLUDE_ASM(gfdNodeCreate);
+INCLUDE_ASM(gfdNodeReleaseDelayed);
+INCLUDE_ASM(gfdNodeDestroy);
+INCLUDE_ASM(gfdNodeRelease);
+INCLUDE_ASM(gfdNodeClone);
+INCLUDE_ASM(gfdNodeAttachChild);
+INCLUDE_ASM(gfdNodeSetRootRecursive);
+gfdNode *gfdNodeGetRoot(gfdNode *pNode)
+{
+    return (gfdNode *)pNode->link.root;
+}
+
+INCLUDE_ASM(gfdNodeEvaluateWorldTransform);
+INCLUDE_ASM(gfdNodeSetScale);
+INCLUDE_ASM(gfdNodeGetTransform);
+INCLUDE_ASM(gfdNodeSetTranslate);
+INCLUDE_ASM(gfdNodeGetTranslate);
+INCLUDE_ASM(gfdNodeSetRotateAxisAngle);
+INCLUDE_ASM(gfdNodeSetRotate);
+_VmathVector3 *gfdNodeGetScale(gfdNode *pNode)
+{
+    return &pNode->transform.scale;
+}
+
+_VmathMatrix4 *gfdNodeGetLocalTransform(gfdNode *pNode)
+{
+    return &pNode->localTm;
+}
+
+_VmathMatrix4 *gfdNodeGetWorldTransform(gfdNode *pNode)
+{
+    return &pNode->worldTm;
+}
+
+INCLUDE_ASM(gfdNodeSetWorldMatrix);
+INCLUDE_ASM(gfdNodeApplyKey);
+void gfdNodeSetVisible(gfdNode *pNode, char visible)
+{
+    gfdObject *pObject;
+
+    for (pObject = (gfdObject *)pNode->objectTail; pObject; pObject = (gfdObject *)pObject->prev)
+    {
+        gfdObjectSetVisible(pObject, visible & 1);
+    }
+}
+
+void gfdNodeSetCulled(gfdNode *pNode, char cull)
+{
+    gfdObject *pObject;
+
+    for (pObject = (gfdObject *)pNode->objectTail; pObject; pObject = (gfdObject *)pObject->prev)
+    {
+        gfdObjectSetCulled(pObject, cull & 1);
+    }
+}
+
+INCLUDE_ASM(gfdNodeStreamRead);
+s32 gfdNodeStreamWrite(gfdStream *pStream, gfdNode *pNode)
+{
+    return gfdNodeStreamWriteInside(pStream, pNode, 0);
+}
+
+INCLUDE_ASM(gfdNodeStreamWriteInside);
+gfdNode *gfdNodeCloneTree(gfdNode *a0)
+{
+    return gfdNodeCloneHierarchy(a0, NULL, 1);
+}
+
+INCLUDE_ASM(gfdNodeCloneHierarchy);
+INCLUDE_ASM(gfdNodeReleaseHierarchy);
+INCLUDE_ASM(gfdNodeReleaseRecursive);
+INCLUDE_ASM(gfdNodeEvaluateTransformHierarchy);
+INCLUDE_ASM(j_gfdNodeEvaluateTransformHierarchy);
+INCLUDE_ASM(gfdNodeStreamReadHierarchy);
+s32 gfdNodeStreamWriteHierarchy(gfdStream *pStream, gfdNode *pRoot)
+{
+    return gfdNodeStreamWriteHierarchyInsideRecursive(pStream, pRoot, 0, 1);
+}
+
+INCLUDE_ASM(gfdNodeFindHierarchyByName);
+INCLUDE_ASM(gfdNodeFindHierarchyByNameRecursive);
+INCLUDE_ASM(gfdNodeFindByHelperID);
+INCLUDE_ASM(gfdNodeFindByHelperIDRecursive);
+INCLUDE_ASM(gfdNodeGetCount);
+INCLUDE_ASM(gfdNodeGetCountRecursive);
+INCLUDE_ASM(gfdNodeCollect);
+INCLUDE_ASM(gfdNodeCollectRecursive);
+INCLUDE_ASM(gfdNodeGetObjectCount);
+INCLUDE_ASM(gfdNodeGetObjectCountRecursive);
+INCLUDE_ASM(gfdNodeCollectObject);
+INCLUDE_ASM(gfdNodeCollectObjectRecursive);
+INCLUDE_ASM(gfdNodeCollectHelper);
+INCLUDE_ASM(gfdNodeCollectHelperRecursive);
+INCLUDE_ASM(gfdNodeStreamWriteHierarchyInsideRecursive);

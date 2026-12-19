@@ -1,8 +1,15 @@
 #include "include_asm.h"
 #include "app/event/evtGet.h"
 
-INCLUDE_ASM(evtGetDataA); // __int64 evtGetDataA()
-INCLUDE_ASM(evtGetDataB); // __int64 evtGetDataB()
-INCLUDE_ASM(evtGetDataC); // __int64 evtGetDataC()
-INCLUDE_ASM(evtStructIsFlag28Bit2Off); // bool evtStructIsFlag28Bit2Off(evtRequest *)
-INCLUDE_ASM(evtStructIsFlag28Bit1Off); // bool evtStructIsFlag28Bit1Off(evtRequest *)
+INCLUDE_ASM(evtGetDataA);
+INCLUDE_ASM(evtGetDataB);
+INCLUDE_ASM(evtGetDataC);
+bool evtStructIsFlag28Bit2Off(evtRequest *a0)
+{
+    return (a0->flags & 2) == 0;
+}
+
+bool evtStructIsFlag28Bit1Off(evtRequest *a0)
+{
+    return (a0->flags & 1) == 0;
+}

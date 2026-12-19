@@ -1,89 +1,131 @@
 #include "include_asm.h"
 #include "app/data/datPersona.h"
+#include "app/data/datTable.h"
+#include "app/data/datGlobal.h"
 
-INCLUDE_ASM(datPersonaWorkGetID); // datPersonaWorkGetID_ret_t *datPersonaWorkGetID(datPersonaWork *)
-INCLUDE_ASM(datPersonaStockGetID); // unsigned __int16 datPersonaStockGetID(unsigned __int16 playerID, unsigned __int16 index)
-INCLUDE_ASM(datPersonaStockGetWorkFromIndex); // datPersonaWork *datPersonaStockGetWorkFromIndex(unsigned __int16 playerID, __int16 index)
-INCLUDE_ASM(datPersonaGetID); // unsigned __int16 datPersonaGetID(unsigned __int16 playerID)
-INCLUDE_ASM(datPersonaGetWork); // datPersonaWork *datPersonaGetWork(unsigned __int16 playerID)
-INCLUDE_ASM(datPersonaGetEquipId); // __int64 datPersonaGetEquipId(__int64 a1)
-INCLUDE_ASM(datPersonaGetAwakeningBaseId); // __int64 datPersonaGetAwakeningBaseId(__int64 a1)
-INCLUDE_ASM(datPersonaGetAwakeningNextId); // __int64 datPersonaGetAwakeningNextId(__int64 a1)
-INCLUDE_ASM(datPersonaCheckAwakening); // __int64 datPersonaCheckAwakening(__int64 a1)
-INCLUDE_ASM(datPersonaWorkEvolve); // __int64 datPersonaWorkEvolve(datPersonaWork *, _QWORD)
-INCLUDE_ASM(datPersonaWorkGetExp); // __int64 datPersonaWorkGetExp(datPersonaWork *)
-INCLUDE_ASM(datPersonaWorkSetDefault); // void datPersonaWorkSetDefault(datPersonaWork *pWork, unsigned __int16 personaID)
-INCLUDE_ASM(datPersonaGetGrowth); // __int64 datPersonaGetGrowth(_QWORD, datPersonaWork *, _QWORD)
-INCLUDE_ASM(datPersonaExecGrowth); // void datPersonaExecGrowth(datPersonaWork *pWork, datPersonaGrowthDelta *)
-INCLUDE_ASM(datPersonaAddExp); // void datPersonaAddExp(datPersonaWork *pWork, int add)
-INCLUDE_ASM(datPersonaWorkGetSkillList); // unsigned __int16 *datPersonaWorkGetSkillList(datPersonaWork *pWork)
-INCLUDE_ASM(datPersonaWorkAddParam); // unsigned __int8 datPersonaWorkAddParam(datPersonaWork *pWork, unsigned __int16 type, __int16 add)
-INCLUDE_ASM(datPersonaWorkGetLevel); // __int16 datPersonaWorkGetLevel(datPersonaWork *pWork)
-INCLUDE_ASM(datPersonaStockGetLevel); // __int16 datPersonaStockGetLevel(unsigned __int16 playerID, unsigned __int16 index)
-INCLUDE_ASM(datPersonaGetLevel); // __int64 datPersonaGetLevel(__int64 a1)
-INCLUDE_ASM(datPersonaGetExp); // __int64 datPersonaGetExp(__int64 a1)
-INCLUDE_ASM(datPersonaWorkGetNextExp); // __int64 datPersonaWorkGetNextExp(datPersonaWork *)
-INCLUDE_ASM(datPersonaGrowthGetExp); // int datPersonaGrowthGetExp(datPersonaWork *pWork, unsigned __int16 level)
-INCLUDE_ASM(datPersonaGetNextExp); // __int64 datPersonaGetNextExp(__int64 a1)
-INCLUDE_ASM(datPersonaGetSkillList); // __int64 datPersonaGetSkillList(__int64 a1)
-INCLUDE_ASM(datPersonaGetSkillCount); // __int64 datPersonaGetSkillCount(datPersonaWork *a1)
-INCLUDE_ASM(datPersonaGetPlayerWork); // __int64 datPersonaGetPlayerWork(__int64 a1)
-INCLUDE_ASM(datPersonaSetStatusFlags); // void datPersonaSetStatusFlags(datPersonaStatusFlags *, __int16)
-INCLUDE_ASM(datPersonaCheckSkillFlag); // __int64 datPersonaCheckSkillFlag()
-INCLUDE_ASM(datPersonaResetCounters); // __int64 datPersonaResetCounters()
-INCLUDE_ASM(datPersonaSetSkillCounter); // void datPersonaSetSkillCounter(__int64 a1, __int64 a2)
-INCLUDE_ASM(datPersonaSplitCounter); // __int64 datPersonaSplitCounter(datPersonaCounterPair *pPair, int a2, int a3)
-INCLUDE_ASM(datPersonaWorkGetNextSkillList); // unsigned __int16 datPersonaWorkGetNextSkillList(datPersonaWork *pWork, void *skill, void *level)
-INCLUDE_ASM(datPersonaIsAllyOnly); // char datPersonaIsAllyOnly(datPersonaWork *pWork)
-INCLUDE_ASM(datPersonaWorkGetSkillCount); // __int64 datPersonaWorkGetSkillCount(datPersonaWork *)
-INCLUDE_ASM(datPersonaWorkGetAffinity); // unsigned int datPersonaWorkGetAffinity(datPersonaWork *pWork, __int16 attr)
-INCLUDE_ASM(datPersonaGetAffinity); // unsigned int datPersonaGetAffinity(unsigned __int16 playerID, __int16 attr)
-INCLUDE_ASM(datPersonaCalcAffinity); // __int64 datPersonaCalcAffinity(datPersonaWork *a1, unsigned int a2, __int16 a3, _BYTE *a4)
-INCLUDE_ASM(datPersonaWorkGetParam); // __int64 datPersonaWorkGetParam(datPersonaWork *, unsigned __int16)
-INCLUDE_ASM(datPersonaWorkGetParam_1); // unsigned int datPersonaWorkGetParam_1(datPersonaWork *, unsigned int paramOffset)
-INCLUDE_ASM(datPersonaWorkGetParamUp); // __int64 datPersonaWorkGetParamUp(datPersonaWork *, unsigned __int16)
-INCLUDE_ASM(datPersonaWorkGetSuccessionParamUp); // __int64 datPersonaWorkGetSuccessionParamUp(datPersonaWork *, unsigned __int16)
-INCLUDE_ASM(datPersonaGetEquipParamUp); // __int64 datPersonaGetEquipParamUp(datPersonaWork *a1, unsigned int a2)
-INCLUDE_ASM(datPersonaGetParam); // unsigned int datPersonaGetParam(unsigned int playerID, unsigned int paramOffset)
-INCLUDE_ASM(datPersonaWorkGetParam_0); // unsigned int datPersonaWorkGetParam_0(datPersonaWork *, unsigned __int16)
-INCLUDE_ASM(datPersonaGetEquipParam); // unsigned int datPersonaGetEquipParam(unsigned int unitNo, unsigned __int16 index)
-INCLUDE_ASM(datPersonaSetParamUp); // void datPersonaSetParamUp(datPersonaWork *, unsigned __int16, char)
-INCLUDE_ASM(datPersonaAddEquipIncenseParam); // void datPersonaAddEquipIncenseParam(unsigned int unitNo, unsigned __int16 index, signed __int8 value)
-INCLUDE_ASM(datPersonaAddBaseParam); // int datPersonaAddBaseParam(unsigned int unitNo, unsigned __int16 index, __int16 delta)
-INCLUDE_ASM(datPersonaWorkAddSuccessionParam); // int datPersonaWorkAddSuccessionParam(datPersonaWork *pWork, unsigned __int16 index, __int16 delta)
-INCLUDE_ASM(datPersonaGetRaceID); // unsigned __int8 datPersonaGetRaceID(unsigned __int16 personaID)
-INCLUDE_ASM(datPersonaSetDefault); // __int64 datPersonaSetDefault(__int64 a1, __int64 a2)
-INCLUDE_ASM(datPersonaStockAdd); // datPersonaWork *datPersonaStockAdd(unsigned __int16 playerID, unsigned __int16 personaID)
-INCLUDE_ASM(datPersonaStockSearch); // __int16 datPersonaStockSearch(unsigned __int16 playerID, unsigned __int16 personaID)
-INCLUDE_ASM(datPersonaStockEquipFromIndex); // char datPersonaStockEquipFromIndex(unsigned __int16 playerID, __int16 index)
-INCLUDE_ASM(datPersonaStockCheckExist); // char datPersonaStockCheckExist(unsigned __int16 playerID, __int16 index)
-INCLUDE_ASM(datPersonaStockGetWorkFromID); // datPersonaWork *datPersonaStockGetWorkFromID(unsigned __int16 playerID, unsigned __int16 personaID)
-INCLUDE_ASM(datPersonaStockFindBlank); // unsigned __int16 datPersonaStockFindBlank(unsigned int unitNo)
-INCLUDE_ASM(datPersonaStockAddFromIndex); // datPersonaWork *datPersonaStockAddFromIndex(unsigned __int16 playerID, __int16 index, unsigned __int16 personaID)
-INCLUDE_ASM(datPersonaStockAddFromWork); // datPersonaWork *datPersonaStockAddFromWork(unsigned __int16 playerID, datPersonaWork *pSrc)
-INCLUDE_ASM(datPersonaStockRemoveFromID); // char datPersonaStockRemoveFromID(unsigned __int16 playerID, unsigned __int16 personaID)
-INCLUDE_ASM(datPersonaStockRemoveFromIndex); // char datPersonaStockRemoveFromIndex(unsigned __int16 playerID, __int16 index)
-INCLUDE_ASM(datPersonaStockGetEquipID); // unsigned __int16 datPersonaStockGetEquipID(unsigned __int16 playerID)
-INCLUDE_ASM(datPersonaStockEquipFromID); // char datPersonaStockEquipFromID(unsigned __int16 playerID, unsigned __int16 personaID)
-INCLUDE_ASM(datPersonaGetEquipID); // __int64 datPersonaGetEquipID(__int64 a1)
-INCLUDE_ASM(datPersonaStockGetMax); // unsigned __int16 datPersonaStockGetMax(unsigned __int16 playerID)
-INCLUDE_ASM(datPersonaStockGetCount); // unsigned __int16 datPersonaStockGetCount(unsigned __int16 playerID)
-INCLUDE_ASM(datPersonaClear); // void datPersonaClear(unsigned int unitNo)
-INCLUDE_ASM(datPersonaStockSort); // void datPersonaStockSort(unsigned __int16 playerID)
-INCLUDE_ASM(datPersonaWorkRemoveSkillId); // int datPersonaWorkRemoveSkillId(datPersonaWork *, unsigned __int16 skillId)
-INCLUDE_ASM(datPersonaWorkAddSkill); // char datPersonaWorkAddSkill(datPersonaWork *pWork, unsigned __int16 skillID)
-INCLUDE_ASM(datPersonaCheckLevelUp); // __int64 datPersonaCheckLevelUp(datPersonaWork *)
-INCLUDE_ASM(datPersonaWorkCalcExpGain); // unsigned int datPersonaWorkCalcExpGain(datPersonaWork *a1)
-INCLUDE_ASM(datPersonaWorkSetDefaultSkill); // void datPersonaWorkSetDefaultSkill(datPersonaWork *pWork)
-INCLUDE_ASM(datPersonaWorkCompactSkills); // datPersonaWork *datPersonaWorkCompactSkills(datPersonaWork *)
-INCLUDE_ASM(datPersonaWorkReplaceSkill); // __int64 datPersonaWorkReplaceSkill(datPersonaWork *a1, __int16 a2, __int16 a3)
-INCLUDE_ASM(datPersonaWorkSearchSkill); // int datPersonaWorkSearchSkill(datPersonaWork *pWork, unsigned __int16 skillID)
-INCLUDE_ASM(datPersonaSkillSlotsSwap); // __int64 datPersonaSkillSlotsSwap(datPersonaSkillSlots *pSlots, unsigned __int16 skillA, unsigned __int16 skillB)
-INCLUDE_ASM(shdPersonaWorkSetSkillId); // void shdPersonaWorkSetSkillId(__int64, unsigned __int16, __int16)
-INCLUDE_ASM(datPersonaCheckTableFlagHigh); // __int64 datPersonaCheckTableFlagHigh(datPersonaWork *)
-INCLUDE_ASM(fclCmbMiscCheckPersonaTableFlag); // __int64 fclCmbMiscCheckPersonaTableFlag(__int64 a1)
-INCLUDE_ASM(fclCmbPersonaIsFlagged); // __int64 fclCmbPersonaIsFlagged(__int64 playerIndex, __int16 slotIndex)
-INCLUDE_ASM(fclDrawVelvetBGSync); // char fclDrawVelvetBGSync(_fclDrawVelvetBGWork_t *pBGWork)
-INCLUDE_ASM(datPersonaIsAwakened); // __int64 datPersonaIsAwakened(datPersonaWork *a1)
-INCLUDE_ASM(fclPersonaChkRegistFlag); // __int64 fclPersonaChkRegistFlag(__int64 a1)
-INCLUDE_ASM(fclCmbPersonaIsBookRated); // __int64 fclCmbPersonaIsBookRated(__int64 personaId)
+INCLUDE_ASM(datPersonaWorkGetID);
+INCLUDE_ASM(datPersonaStockGetID);
+INCLUDE_ASM(datPersonaStockGetWorkFromIndex);
+INCLUDE_ASM(datPersonaGetID);
+INCLUDE_ASM(datPersonaGetWork);
+INCLUDE_ASM(datPersonaGetEquipId);
+INCLUDE_ASM(datPersonaGetAwakeningBaseId);
+INCLUDE_ASM(datPersonaGetAwakeningNextId);
+INCLUDE_ASM(datPersonaCheckAwakening);
+INCLUDE_ASM(datPersonaWorkEvolve);
+s64 datPersonaWorkGetExp(datPersonaWork *pWork)
+{
+    return (u32)pWork->exp;
+}
+
+INCLUDE_ASM(datPersonaWorkSetDefault);
+INCLUDE_ASM(datPersonaGetGrowth);
+INCLUDE_ASM(datPersonaExecGrowth);
+void datPersonaAddExp(datPersonaWork *pWork, s32 add)
+{
+    pWork->exp += add;
+}
+
+u16 *datPersonaWorkGetSkillList(datPersonaWork *pWork)
+{
+    return (u16 *)pWork->skill;
+}
+
+INCLUDE_ASM(datPersonaWorkAddParam);
+s16 datPersonaWorkGetLevel(datPersonaWork *pWork)
+{
+    return pWork->level;
+}
+
+INCLUDE_ASM(datPersonaStockGetLevel);
+INCLUDE_ASM(datPersonaGetLevel);
+INCLUDE_ASM(datPersonaGetExp);
+INCLUDE_ASM(datPersonaWorkGetNextExp);
+INCLUDE_ASM(datPersonaGrowthGetExp);
+INCLUDE_ASM(datPersonaGetNextExp);
+INCLUDE_ASM(datPersonaGetSkillList);
+s32 datPersonaGetSkillCount(datPersonaWork *pWork)
+{
+    return (u16)pWork->stateBits;
+}
+
+INCLUDE_ASM(datPersonaGetPlayerWork);
+void datPersonaSetStatusFlags(datPersonaStatusFlags *pStatus, s16 flags)
+{
+    pStatus->flags = flags;
+}
+
+INCLUDE_ASM(datPersonaCheckSkillFlag);
+INCLUDE_ASM(datPersonaResetCounters);
+INCLUDE_ASM(datPersonaSetSkillCounter);
+INCLUDE_ASM(datPersonaSplitCounter);
+INCLUDE_ASM(datPersonaWorkGetNextSkillList);
+INCLUDE_ASM(datPersonaIsAllyOnly);
+INCLUDE_ASM(datPersonaWorkGetSkillCount);
+INCLUDE_ASM(datPersonaWorkGetAffinity);
+INCLUDE_ASM(datPersonaGetAffinity);
+INCLUDE_ASM(datPersonaCalcAffinity);
+s32 datPersonaWorkGetParam(datPersonaWork *pWork, u16 index)
+{
+    return pWork->params[index];
+}
+
+INCLUDE_ASM(datPersonaWorkGetParam_1);
+s32 datPersonaWorkGetParamUp(datPersonaWork *pWork, u16 index)
+{
+    return pWork->paramsUp[index];
+}
+
+s32 datPersonaWorkGetSuccessionParamUp(datPersonaWork *pWork, u16 index)
+{
+    return pWork->sc_paramsUp[index];
+}
+
+INCLUDE_ASM(datPersonaGetEquipParamUp);
+INCLUDE_ASM(datPersonaGetParam);
+INCLUDE_ASM(datPersonaWorkGetParam_0);
+INCLUDE_ASM(datPersonaGetEquipParam);
+INCLUDE_ASM(datPersonaSetParamUp);
+INCLUDE_ASM(datPersonaAddEquipIncenseParam);
+INCLUDE_ASM(datPersonaAddBaseParam);
+INCLUDE_ASM(datPersonaWorkAddSuccessionParam);
+u8 datPersonaGetRaceID(u16 personaID)
+{
+    return datPersonaGetTable(personaID)->race;
+}
+
+INCLUDE_ASM(datPersonaSetDefault);
+INCLUDE_ASM(datPersonaStockAdd);
+INCLUDE_ASM(datPersonaStockSearch);
+INCLUDE_ASM(datPersonaStockEquipFromIndex);
+INCLUDE_ASM(datPersonaStockCheckExist);
+INCLUDE_ASM(datPersonaStockGetWorkFromID);
+INCLUDE_ASM(datPersonaStockFindBlank);
+INCLUDE_ASM(datPersonaStockAddFromIndex);
+INCLUDE_ASM(datPersonaStockAddFromWork);
+INCLUDE_ASM(datPersonaStockRemoveFromID);
+INCLUDE_ASM(datPersonaStockRemoveFromIndex);
+INCLUDE_ASM(datPersonaStockGetEquipID);
+INCLUDE_ASM(datPersonaStockEquipFromID);
+INCLUDE_ASM(datPersonaGetEquipID);
+INCLUDE_ASM(datPersonaStockGetMax);
+INCLUDE_ASM(datPersonaStockGetCount);
+INCLUDE_ASM(datPersonaClear);
+INCLUDE_ASM(datPersonaStockSort);
+INCLUDE_ASM(datPersonaWorkRemoveSkillId);
+INCLUDE_ASM(datPersonaWorkAddSkill);
+INCLUDE_ASM(datPersonaCheckLevelUp);
+INCLUDE_ASM(datPersonaWorkCalcExpGain);
+INCLUDE_ASM(datPersonaWorkSetDefaultSkill);
+INCLUDE_ASM(datPersonaWorkCompactSkills);
+INCLUDE_ASM(datPersonaWorkReplaceSkill);
+INCLUDE_ASM(datPersonaWorkSearchSkill);
+INCLUDE_ASM(datPersonaSkillSlotsSwap);
+INCLUDE_ASM(shdPersonaWorkSetSkillId);
+INCLUDE_ASM(datPersonaCheckTableFlagHigh);
+INCLUDE_ASM(fclCmbMiscCheckPersonaTableFlag);
+INCLUDE_ASM(fclCmbPersonaIsFlagged);
+INCLUDE_ASM(fclDrawVelvetBGSync);
+INCLUDE_ASM(datPersonaIsAwakened);
+INCLUDE_ASM(fclPersonaChkRegistFlag);
+INCLUDE_ASM(fclCmbPersonaIsBookRated);

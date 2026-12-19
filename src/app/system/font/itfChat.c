@@ -1,43 +1,58 @@
 #include "include_asm.h"
 #include "app/system/font/itfChat.h"
 
-INCLUDE_ASM(itfChatGetPadHandle); // sub_ED0D2C_ret_t *itfChatGetPadHandle(__int64 a1)
-INCLUDE_ASM(itfChatPadInit); // unsigned int *itfChatPadInit(itfChatPad *)
-INCLUDE_ASM(itfChatPadBindButtons); // __int64 itfChatPadBindButtons(void *a1)
-INCLUDE_ASM(itfChatCreate); // __int64 itfChatCreate()
-INCLUDE_ASM(itfChatProc); // int itfChatProc(int msg, ilist_s *pList, iitem_s *pItem, void *pExtra)
-INCLUDE_ASM(itfChatListItemCallback); // __int64 itfChatListItemCallback(int a1, __int64 a2, iitem_s *a3)
-INCLUDE_ASM(itfChatBubbleUpdate); // __int64 itfChatBubbleUpdate(itfChat_s *, int, int, unsigned int, int, __int64)
-INCLUDE_ASM(itfChatMessageCheckRepeat); // iitem_s *itfChatMessageCheckRepeat(itfChat_s *pChat, unsigned int msgID, unsigned int msgNo, unsigned int page)
-INCLUDE_ASM(itfChatDrawCheck); // char itfChatDrawCheck()
-INCLUDE_ASM(itfChatEffectInit); // __int64 itfChatEffectInit(itfChatEffect *, char)
-INCLUDE_ASM(itfChatEffectSetParam); // __int16 *itfChatEffectSetParam(itfChatItemParam *, int, int, int, int, int, int, int, int)
-INCLUDE_ASM(itfChatSetEntryId); // __int64 itfChatSetEntryId(__int64, __int64, itfChatEntry *)
-INCLUDE_ASM(itfChatLoadPhotoTexture); // __int64 itfChatLoadPhotoTexture(__int64, __int64, itfChatEntry *)
-INCLUDE_ASM(itfChatBubbleRandomShake); // void itfChatBubbleRandomShake(itfChatBubbleWork *)
-INCLUDE_ASM(itfChatBubbleUpdateRear); // iitem_s *itfChatBubbleUpdateRear(itfChat_s *a1)
-INCLUDE_ASM(itfChatUpdateBubbles); // __int64 itfChatUpdateBubbles(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(itfChatMessageUpdate); // itfChatMessageState *itfChatMessageUpdate(itfChat_s *a1, int a2, unsigned int a3, unsigned int a4, void *a5)
-INCLUDE_ASM(itfChatMessageCreate); // void itfChatMessageCreate(itfChatMessageCreateWork *, unsigned int)
-INCLUDE_ASM(itfChatClear); // void itfChatClear(itfChat_s *pChat)
-INCLUDE_ASM(itfChatGetEnabledIdList); // __int64 itfChatGetEnabledIdList(_WORD *a1)
-INCLUDE_ASM(itfChatDrawCallEvent); // int itfChatDrawCallEvent(unsigned int event)
-INCLUDE_ASM(itfChatDrawGetState); // unsigned int itfChatDrawGetState()
-INCLUDE_ASM(itfChatDrawConsumeFlag); // gfdTask *itfChatDrawConsumeFlag(gfdTask *)
-INCLUDE_ASM(itfChatDrawClearParticles); // gfdTask *itfChatDrawClearParticles()
-INCLUDE_ASM(itfChatDrawAddParticle); // gfdTask *itfChatDrawAddParticle(__int16 a1)
-INCLUDE_ASM(itfChatDrawCheckFlag); // gfdTask *itfChatDrawCheckFlag()
-INCLUDE_ASM(itfChatIsIdle); // __int64 itfChatIsIdle(gfdTask *)
-INCLUDE_ASM(itfChatDrawPolyRender); // gfdTask *itfChatDrawPolyRender(unsigned int, float)
-INCLUDE_ASM(itfChatDrawGetPolyParam); // gfdTask *itfChatDrawGetPolyParam(itfChatPos *, _DWORD *)
-INCLUDE_ASM(itfChatEffectSetState); // void itfChatEffectSetState(itfChatEffectStateView *, char)
-INCLUDE_ASM(itfChatSetEffectType); // void itfChatSetEffectType(itfChatItemState *, char)
-INCLUDE_ASM(itfChatUpdateEffect); // __int64 itfChatUpdateEffect(itfChatItemPlayback *)
-INCLUDE_ASM(itfChatDrawGlyph); // void itfChatDrawGlyph(itfChatItemPlayback *, __int16, unsigned __int16, float, double, long double, float, long double, float)
-INCLUDE_ASM(_ZN14itfChatSessionD1Ev); // unsigned int *itfChatSession::~itfChatSession(itfChatDraw *)
-INCLUDE_ASM(_ZN11itfChatDrawD0Ev); // __int64 itfChatDraw::~itfChatDraw(itfChatDraw *)
-INCLUDE_ASM(_ZN11itfChatDraw11GetTypeInfoEv); // __int64 itfChatDraw::GetTypeInfo(itfChatDraw *this)
-INCLUDE_ASM(itfChatDrawCalc); // __int64 itfChatDrawCalc(gfdTask *, long double)
-INCLUDE_ASM(itfChatDrawRelease); // void **itfChatDrawRelease(gfdTask *)
-INCLUDE_ASM(itfChatParticleListInit); // void itfChatParticleListInit(itfChatParticleList *, __int16)
-INCLUDE_ASM(itfChatParticleSet); // void itfChatParticleSet(_WORD *, __int16, char, __int16, float, float, float)
+INCLUDE_ASM(itfChatGetPadHandle);
+INCLUDE_ASM(itfChatPadInit);
+INCLUDE_ASM(itfChatPadBindButtons);
+INCLUDE_ASM(itfChatCreate);
+INCLUDE_ASM(itfChatProc);
+INCLUDE_ASM(itfChatListItemCallback);
+INCLUDE_ASM(itfChatBubbleUpdate);
+INCLUDE_ASM(itfChatMessageCheckRepeat);
+INCLUDE_ASM(itfChatDrawCheck);
+INCLUDE_ASM(itfChatEffectInit);
+INCLUDE_ASM(itfChatEffectSetParam);
+INCLUDE_ASM(itfChatSetEntryId);
+INCLUDE_ASM(itfChatLoadPhotoTexture);
+INCLUDE_ASM(itfChatBubbleRandomShake);
+INCLUDE_ASM(itfChatBubbleUpdateRear);
+INCLUDE_ASM(itfChatUpdateBubbles);
+INCLUDE_ASM(itfChatMessageUpdate);
+INCLUDE_ASM(itfChatMessageCreate);
+INCLUDE_ASM(itfChatClear);
+INCLUDE_ASM(itfChatGetEnabledIdList);
+INCLUDE_ASM(itfChatDrawCallEvent);
+INCLUDE_ASM(itfChatDrawGetState);
+INCLUDE_ASM(itfChatDrawConsumeFlag);
+INCLUDE_ASM(itfChatDrawClearParticles);
+INCLUDE_ASM(itfChatDrawAddParticle);
+INCLUDE_ASM(itfChatDrawCheckFlag);
+INCLUDE_ASM(itfChatIsIdle);
+INCLUDE_ASM(itfChatDrawPolyRender);
+INCLUDE_ASM(itfChatDrawGetPolyParam);
+void itfChatEffectSetState(itfChatEffectStateView *a0, char a1)
+{
+    a0->mode = a1;
+}
+
+void itfChatSetEffectType(itfChatItemState *a0, char a1)
+{
+    f32 alpha = 0.0f;
+
+    if ((u32)((s8)a1 - 1) < 2) {
+        alpha = 1.0f;
+    }
+    a0->mode = a1;
+    a0->alpha = alpha;
+    a0->alphaTo = alpha;
+}
+
+INCLUDE_ASM(itfChatUpdateEffect);
+INCLUDE_ASM(itfChatDrawGlyph);
+INCLUDE_ASM(_ZN14itfChatSessionD1Ev);
+INCLUDE_ASM(_ZN11itfChatDrawD0Ev);
+INCLUDE_ASM(_ZN11itfChatDraw11GetTypeInfoEv);
+INCLUDE_ASM(itfChatDrawCalc);
+INCLUDE_ASM(itfChatDrawRelease);
+INCLUDE_ASM(itfChatParticleListInit);
+INCLUDE_ASM(itfChatParticleSet);

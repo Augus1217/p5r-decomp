@@ -1,31 +1,106 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLPolygonFlash.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
+#include "target/core/src/graphics/gfdResources.h"
+#include "target/ps3/src/gfdEpl.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
-INCLUDE_ASM(gfdEPLPolygonFlashParamsStreamRead); // void gfdEPLPolygonFlashParamsStreamRead(gfdStream *, gfdEPLPolygonFlashParams *)
-INCLUDE_ASM(gfdEPLPolygonFlashParamsStreamWrite); // __int64 gfdEPLPolygonFlashParamsStreamWrite(gfdStream *, gfdEPLPolygonFlashParamsOut *)
-INCLUDE_ASM(gfdEPLBoardInit); // void gfdEPLBoardInit(gfdEPLBoardEmitter *, gfdEPLBoardParam *, unsigned int, float)
-INCLUDE_ASM(gfdEPLPolygonFlashCylinderStreamRead); // void gfdEPLPolygonFlashCylinderStreamRead(gfdStream *pStream, gfdEPLPolygonFlashCylinderLoadData *)
-INCLUDE_ASM(gfdEPLPolygonFlashCylinderStreamWrite); // int gfdEPLPolygonFlashCylinderStreamWrite(gfdStream *pStream, gfdEPLPolygonFlashCylinderSaveData *)
-INCLUDE_ASM(gfdEPLPolygonFlashCreate); // __int64 gfdEPLPolygonFlashCreate(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdEPLPolygonFlashAlloc); // gfdEPLPolygonFlash *gfdEPLPolygonFlashAlloc(unsigned int type, gfdEPLPolygonFlashSetup *)
-INCLUDE_ASM(gfdEPLPolygonFlashRelease); // __int64 gfdEPLPolygonFlashRelease(gfdEPLPolygonFlash *)
-INCLUDE_ASM(gfdEPLPolygonFlashClone); // gfdEPLPolygonFlash *gfdEPLPolygonFlashClone(gfdEPLPolygonFlash *pSrc)
-INCLUDE_ASM(gfdEPLPolygonFlashUpdate); // void gfdEPLPolygonFlashUpdate(gfdEPLPolygonFlash *pPolyFlash, float deltaTime)
-INCLUDE_ASM(gfdEPLPolygonFlashRender); // void gfdEPLPolygonFlashRender(unsigned int prioGrp, gfdEPLPolygonFlash *pPolyFlash)
-INCLUDE_ASM(gfdEPLPolygonFlashSetTransform); // void gfdEPLPolygonFlashSetTransform(gfdEPLPolygonFlash *pPolyFlash, _VmathMatrix4 *pMat)
-INCLUDE_ASM(gfdEPLPolygonFlashSetScale); // void gfdEPLPolygonFlashSetScale(gfdEPLPolygonFlash *pPolyFlash, _VmathVector3 *pScl)
-INCLUDE_ASM(gfdEPLPolygonFlashSetColor); // void gfdEPLPolygonFlashSetColor(gfdEPLPolygonFlash *pPolyFlash, unsigned int color)
-INCLUDE_ASM(gfdEPLPolygonGlitterReset); // void gfdEPLPolygonGlitterReset(gfdEPLPolygonGlitter *pPolyGlitter)
-INCLUDE_ASM(gfdEPLPolygonFlashGetTypeMax); // unsigned int gfdEPLPolygonFlashGetTypeMax()
-INCLUDE_ASM(gfdEPLPolygonFlashGetName); // char *gfdEPLPolygonFlashGetName(unsigned int type)
-INCLUDE_ASM(gfdEPLPolygonFlashSetAsset); // void gfdEPLPolygonFlashSetAsset(gfdEPLPolygonFlash *pPolyFlash, gfdAsset *pAsset, unsigned int slot)
-INCLUDE_ASM(gfdEPLPolygonFlashGetAsset); // gfdAsset *gfdEPLPolygonFlashGetAsset(gfdEPLPolygonFlash *pPolyFlash, unsigned int slot)
-INCLUDE_ASM(gfdEPLPolygonFlashStreamRead); // gfdEPLPolygonFlash *gfdEPLPolygonFlashStreamRead(gfdStream *)
-INCLUDE_ASM(gfdEPLPolygonFlashStreamWrite); // __int64 gfdEPLPolygonFlashStreamWrite(gfdStream *, gfdEPLPolygonFlash *)
-INCLUDE_ASM(gfdEPLPolygonFlashSetParameter); // void gfdEPLPolygonFlashSetParameter(gfdEPLPolygonFlash *pPolyFlash, void *pParams)
-INCLUDE_ASM(gfdEPLPolygonFlashGetParam); // __int64 gfdEPLPolygonFlashGetParam(gfdEPLPolygonFlashView *)
-INCLUDE_ASM(gfdEPLPolygonFlashApplyKey); // void gfdEPLPolygonFlashApplyKey(gfdEPLPolygonFlash *pPolyFlash, gfdKeyTrack *pKey)
-INCLUDE_ASM(gfdEPLPolygonFlashSetDirty); // void gfdEPLPolygonFlashSetDirty(gfdEPLPolygonFlash *pPolyFlash)
-INCLUDE_ASM(gfdEPLPolygonItemInit); // float gfdEPLPolygonItemInit(gfdEPLPolygonItemCtx *, float *, unsigned int, float)
-INCLUDE_ASM(gfdEPLPolygonFlashRangeStreamRead); // void gfdEPLPolygonFlashRangeStreamRead(gfdStream *stream, gfdEPLPolygonFlashRangeParams *params)
-INCLUDE_ASM(gfdEPLPolygonFlashRangeStreamWrite); // __int64 gfdEPLPolygonFlashRangeStreamWrite(gfdStream *stream, gfdEPLPolygonFlashRangeParamsOut *params)
+INCLUDE_ASM(gfdEPLPolygonFlashParamsStreamRead);
+#ifdef NON_MATCHING
+// 4/46 words differ
+s64 gfdEPLPolygonFlashParamsStreamWrite(gfdStream *a0, gfdEPLPolygonFlashParamsOut *a1)
+{
+    s32 size = gfdEPLCurveStreamWrite(a0, &a1->curveA);
+
+    size += gfdEPLCurveStreamWrite(a0, &a1->curveB);
+    size += gfdStreamWriteUInt32(a0, a1->numPoints);
+    size += gfdStreamWriteUInt32(a0, a1->numSegs);
+    size += gfdEPLRangeStreamWrite(a0, &a1->rangeA);
+    size += gfdEPLRangeStreamWrite(a0, &a1->rangeB);
+    size += gfdEPLRangeStreamWrite(a0, &a1->rangeC);
+    size += gfdEPLRangeStreamWrite(a0, &a1->rangeD);
+    size += gfdStreamWriteFloat(a0, a1->scale);
+    return size;
+}
+
+#else
+INCLUDE_ASM(gfdEPLPolygonFlashParamsStreamWrite);
+#endif
+
+INCLUDE_ASM(gfdEPLBoardInit);
+INCLUDE_ASM(gfdEPLPolygonFlashCylinderStreamRead);
+s32 gfdEPLPolygonFlashCylinderStreamWrite(gfdStream *pStream, gfdEPLPolygonFlashCylinderSaveData *a1)
+{
+    s32 size = gfdEPLCurveStreamWrite(pStream, &a1->pointCurve);
+
+    size += gfdEPLCurve4StreamWrite(pStream, &a1->radiusCurve);
+    size += gfdEPLRangeStreamWrite(pStream, &a1->angleRange);
+    size += gfdEPLRangeStreamWrite(pStream, &a1->sizeRange);
+    size += gfdEPLRangeStreamWrite(pStream, &a1->alphaRange);
+    size += gfdStreamWriteFloat(pStream, a1->radius);
+    size += gfdEPLRangeStreamWrite(pStream, &a1->offsetRange);
+    size += gfdStreamWriteFloat(pStream, a1->height);
+    size += gfdStreamWriteUInt32(pStream, a1->numSegs);
+    return size;
+}
+
+INCLUDE_ASM(gfdEPLPolygonFlashCreate);
+INCLUDE_ASM(gfdEPLPolygonFlashAlloc);
+INCLUDE_ASM(gfdEPLPolygonFlashRelease);
+INCLUDE_ASM(gfdEPLPolygonFlashClone);
+INCLUDE_ASM(gfdEPLPolygonFlashUpdate);
+INCLUDE_ASM(gfdEPLPolygonFlashRender);
+INCLUDE_ASM(gfdEPLPolygonFlashSetTransform);
+INCLUDE_ASM(gfdEPLPolygonFlashSetScale);
+void gfdEPLPolygonFlashSetColor(gfdEPLPolygonFlash *pPolyFlash, u32 color)
+{
+    pPolyFlash->rgba = color;
+}
+
+INCLUDE_ASM(gfdEPLPolygonGlitterReset);
+u32 gfdEPLPolygonFlashGetTypeMax(void)
+{
+    return 6;
+}
+
+INCLUDE_ASM(gfdEPLPolygonFlashGetName);
+INCLUDE_ASM(gfdEPLPolygonFlashSetAsset);
+INCLUDE_ASM(gfdEPLPolygonFlashGetAsset);
+INCLUDE_ASM(gfdEPLPolygonFlashStreamRead);
+INCLUDE_ASM(gfdEPLPolygonFlashStreamWrite);
+void gfdEPLPolygonFlashSetParameter(gfdEPLPolygonFlash *pPolyFlash, void *pParams)
+{
+    s32 size = gfdEPLParameterGetSize(pPolyFlash->params);
+
+    gfdEPLParameterRelease(pPolyFlash->params);
+    pPolyFlash->params = gfdEPLParameterCreate(pParams, size);
+}
+
+INCLUDE_ASM(gfdEPLPolygonFlashGetParam);
+INCLUDE_ASM(gfdEPLPolygonFlashApplyKey);
+void gfdEPLPolygonFlashSetDirty(gfdEPLPolygonFlash *pPolyFlash)
+{
+    pPolyFlash->dirty |= 0x80000000;
+}
+
+INCLUDE_ASM(gfdEPLPolygonItemInit);
+INCLUDE_ASM(gfdEPLPolygonFlashRangeStreamRead);
+#ifdef NON_MATCHING
+// 4/30 words differ
+s64 gfdEPLPolygonFlashRangeStreamWrite(gfdStream *stream, gfdEPLPolygonFlashRangeParamsOut *params)
+{
+    s32 size = gfdEPLRangeStreamWrite(stream, &params->rangeA);
+
+    size += gfdEPLRangeStreamWrite(stream, &params->rangeB);
+    size += gfdEPLRangeStreamWrite(stream, &params->rangeC);
+    size += gfdEPLRangeStreamWrite(stream, &params->rangeD);
+    size += gfdStreamWriteFloat(stream, params->range);
+    return size;
+}
+
+#else
+INCLUDE_ASM(gfdEPLPolygonFlashRangeStreamWrite);
+#endif

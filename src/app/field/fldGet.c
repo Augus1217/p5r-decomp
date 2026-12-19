@@ -1,8 +1,28 @@
 #include "include_asm.h"
 #include "app/field/fldGet.h"
+#include "app/system/shared/shdOt.h"
+#include "app/system/drawTask/drawTask.h"
 
-INCLUDE_ASM(fldGetOverlayTaskSize); // __int64 fldGetOverlayTaskSize()
-INCLUDE_ASM(fldCaptureOverlayTexture); // void fldCaptureOverlayTexture(fldOverlayCapture *, long double)
-INCLUDE_ASM(fldAddOverlayDrawPacket); // _QWORD *fldAddOverlayDrawPacket(fldOverlayTask *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(fldDrawOverlay); // __int64 fldDrawOverlay(__int64 ctx, fldOverlay *pOverlay)
-INCLUDE_ASM(fldScrWipeRainLoad); // gfdTexture *fldScrWipeRainLoad(gfdTexture **pWipe, long double a2)
+s64 fldGetOverlayTaskSize(void)
+{
+    return 1024;
+}
+
+INCLUDE_ASM(fldCaptureOverlayTexture);
+#ifdef NON_MATCHING
+// 15/18 words differ
+u64 *fldAddOverlayDrawPacket(fldOverlayTask *a0, f32 a1, u32 a2, char *a3, u32 a4)
+{
+    a0->timer = a1;
+    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket((s64)a0, a2, (s64)a3, a4);
+    pPacket->pCallback = (s64)fldDrawOverlay;
+    pPacket->pData = (s64)a0;
+    return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
+}
+
+#else
+INCLUDE_ASM(fldAddOverlayDrawPacket);
+#endif
+
+INCLUDE_ASM(fldDrawOverlay);
+INCLUDE_ASM(fldScrWipeRainLoad);

@@ -1,34 +1,88 @@
 #include "include_asm.h"
 #include "app/utility/utlList.h"
 
-INCLUDE_ASM(utlListGetNodeHead); // utlListNodeWork_s *utlListGetNodeHead(utlListWork_s *)
-INCLUDE_ASM(utlListGetNodeTail); // utlListNodeWork_s *utlListGetNodeTail(utlListWork_s *)
-INCLUDE_ASM(utlListGetNodeNum); // __int64 utlListGetNodeNum(utlListWork_s *)
-INCLUDE_ASM(utlListNodeGetPrev); // utlListNodeWork_s *utlListNodeGetPrev(utlListNodeWork_s *a_pNode)
-INCLUDE_ASM(utlListNodeGetNext); // utlListNodeWork_s *utlListNodeGetNext(utlListNodeWork_s *)
-INCLUDE_ASM(utlListNodeGetData); // utlListNodeGetData_ret_t *utlListNodeGetData(utlListNodeWork_s *a_pNode)
-INCLUDE_ASM(utlListNodeGetID); // unsigned int utlListNodeGetID(utlListNodeWork_s *a_pNode)
-INCLUDE_ASM(utlListNodeGetIndex); // int utlListNodeGetIndex(utlListNodeWork_s *a_pNode)
-INCLUDE_ASM(utlListNodeGetValue); // __int64 utlListNodeGetValue(utlListNodeValue *)
-INCLUDE_ASM(utlListNodeSetValue); // void utlListNodeSetValue(utlListNodeWork_s *a_pNode, unsigned int a_Value)
-INCLUDE_ASM(utlListCreateHandleMemHint); // utlListWork_s *utlListCreateHandleMemHint(_QWORD)
-INCLUDE_ASM(utlListCreateHandle); // utlListWork_s *utlListCreateHandle()
-INCLUDE_ASM(utlListDestroyHandle__); // __int64 utlListDestroyHandle__(utlListWork_s *)
-INCLUDE_ASM(utlListRemoveNodeAll); // __int64 utlListRemoveNodeAll(utlListWork_s *)
-INCLUDE_ASM(utlListNodeDestructorCommon); // void utlListNodeDestructorCommon(void *a_pNodeData)
-INCLUDE_ASM(utlListAddNodeIndex); // utlListNodeWork_s *utlListAddNodeIndex(utlListWork_s *a_hList, int a_Index, void *a_pNodeData, void *a_fnDestructor)
-INCLUDE_ASM(utlListAddNodeHead); // utlListNodeWork_s *utlListAddNodeHead(utlListWork_s *a_hList, void *a_pNodeData, void *a_fnDestructor)
-INCLUDE_ASM(utlListAddNodeTail); // utlListNodeWork_s *utlListAddNodeTail(utlListWork_s *a_hList, void *a_pNodeData, void *a_fnDestructor)
-INCLUDE_ASM(utlListAddNode); // utlListNodeWork_s *utlListAddNode(utlListWork_s *a_hList, void *a_pNodeData, void *a_fnDestructor)
-INCLUDE_ASM(utlListAddNodeDef); // utlListNodeWork_s *utlListAddNodeDef(utlListWork_s *a_hList, void *a_pNodeData)
-INCLUDE_ASM(utlListAddNodeCopyData); // utlListNodeWork_s *utlListAddNodeCopyData(utlListWork_s *a_hList, void *a_pNodeData, unsigned int a_NodeDataSize)
-INCLUDE_ASM(utlListRemoveNode); // utlListNodeWork_s *utlListRemoveNode(utlListWork_s *a_hList, utlListNodeWork_s *a_pNode)
-INCLUDE_ASM(utlListGetNodeFromID); // utlListNodeWork_s *utlListGetNodeFromID(utlListWork_s *a_hList, unsigned int a_NodeID)
-INCLUDE_ASM(utlListGetNodeFromIndex); // utlListNodeWork_s *utlListGetNodeFromIndex(utlListWork_s *a_hList, int a_NodeIndex)
-INCLUDE_ASM(utlListGetNodeDataFromID); // utlListGetNodeDataFromID_ret_t *utlListGetNodeDataFromID(utlListWork_s *a_hList, unsigned int a_NodeID)
-INCLUDE_ASM(utlListGetNodeDataFromIndex); // utlListGetNodeDataFromIndex_ret_t *utlListGetNodeDataFromIndex(utlListWork_s *a_hList, int a_NodeIndex)
-INCLUDE_ASM(utlListGetNodeFromValue); // utlListNodeWork_s *utlListGetNodeFromValue(utlListWork_s *a_hList, unsigned int a_NodeValue)
-INCLUDE_ASM(utlListGetNodeDataFromValue); // utlList_F2D140_ret_t *utlListGetNodeDataFromValue(utlListWork_s *, _QWORD)
-INCLUDE_ASM(utlListGetNodeFromData); // utlListNodeWork_s *utlListGetNodeFromData(utlListWork_s *a1, __int64 a2)
-INCLUDE_ASM(utlListMoveNode); // __int64 utlListMoveNode(utlListWork_s *, utlListNodeWork_s *, int)
-INCLUDE_ASM(utlListSortNodeAllByInsertionSort); // __int64 utlListSortNodeAllByInsertionSort(utlListWork_s *, _QWORD)
+utlListNodeWork_s *utlListGetNodeHead(utlListWork_s *a0)
+{
+    return (utlListNodeWork_s *)a0->m_pHead;
+}
+
+utlListNodeWork_s *utlListGetNodeTail(utlListWork_s *a0)
+{
+    return a0->m_pTail;
+}
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 utlListGetNodeNum(utlListWork_s *a0)
+{
+    return a0->m_NodeNum;
+}
+
+#else
+INCLUDE_ASM(utlListGetNodeNum);
+#endif
+
+utlListNodeWork_s *utlListNodeGetPrev(utlListNodeWork_s *a_pNode)
+{
+    return a_pNode->m_pPrev;
+}
+
+utlListNodeWork_s *utlListNodeGetNext(utlListNodeWork_s *a0)
+{
+    return (utlListNodeWork_s *)a0->m_pNext;
+}
+
+utlListNodeGetData_ret_t *utlListNodeGetData(utlListNodeWork_s *a_pNode)
+{
+    return a_pNode->m_pData;
+}
+
+u32 utlListNodeGetID(utlListNodeWork_s *a_pNode)
+{
+    return a_pNode->m_ID;
+}
+
+s32 utlListNodeGetIndex(utlListNodeWork_s *a_pNode)
+{
+    return a_pNode->m_Index;
+}
+
+s32 utlListNodeGetValue(utlListNodeValue *a0)
+{
+    return a0->value;
+}
+
+void utlListNodeSetValue(utlListNodeWork_s *a_pNode, u32 a_Value)
+{
+    a_pNode->m_Value = a_Value;
+}
+
+INCLUDE_ASM(utlListCreateHandleMemHint);
+INCLUDE_ASM(utlListCreateHandle);
+INCLUDE_ASM(utlListDestroyHandle__);
+INCLUDE_ASM(utlListRemoveNodeAll);
+INCLUDE_ASM(utlListNodeDestructorCommon);
+INCLUDE_ASM(utlListAddNodeIndex);
+INCLUDE_ASM(utlListAddNodeHead);
+utlListNodeWork_s *utlListAddNodeTail(utlListWork_s *a_hList, void *a_pNodeData, void *a_fnDestructor)
+{
+    return utlListAddNodeIndex(a_hList, -1, a_pNodeData, a_fnDestructor);
+}
+
+utlListNodeWork_s *utlListAddNode(utlListWork_s *a_hList, void *a_pNodeData, void *a_fnDestructor)
+{
+    return utlListAddNodeIndex(a_hList, -1, a_pNodeData, a_fnDestructor);
+}
+
+INCLUDE_ASM(utlListAddNodeDef);
+INCLUDE_ASM(utlListAddNodeCopyData);
+INCLUDE_ASM(utlListRemoveNode);
+INCLUDE_ASM(utlListGetNodeFromID);
+INCLUDE_ASM(utlListGetNodeFromIndex);
+INCLUDE_ASM(utlListGetNodeDataFromID);
+INCLUDE_ASM(utlListGetNodeDataFromIndex);
+INCLUDE_ASM(utlListGetNodeFromValue);
+INCLUDE_ASM(utlListGetNodeDataFromValue);
+INCLUDE_ASM(utlListGetNodeFromData);
+INCLUDE_ASM(utlListMoveNode);
+INCLUDE_ASM(utlListSortNodeAllByInsertionSort);

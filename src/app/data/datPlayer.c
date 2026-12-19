@@ -1,8 +1,31 @@
 #include "include_asm.h"
 #include "app/data/datPlayer.h"
+#include "app/data/datTable.h"
+#include "app/data/datGlobal.h"
+#include "app/data/datUnit.h"
+#include "app/system/itfButton.h"
 
-INCLUDE_ASM(datPlayerGetLastName); // char *datPlayerGetLastName(unsigned __int16 id)
-INCLUDE_ASM(datPlayerGetName); // char *datPlayerGetName(unsigned __int16 id)
-INCLUDE_ASM(datPlayerGetFirstName); // char *datPlayerGetFirstName(unsigned __int16 id)
-INCLUDE_ASM(datPlayerIsEnableMove); // char datPlayerIsEnableMove(unsigned __int16 id, unsigned int type)
-INCLUDE_ASM(datPlayerGetHumanLevel); // unsigned __int16 datPlayerGetHumanLevel(unsigned __int16 id)
+INCLUDE_ASM(datPlayerGetLastName);
+INCLUDE_ASM(datPlayerGetName);
+INCLUDE_ASM(datPlayerGetFirstName);
+#ifdef NON_MATCHING
+// 2/13 words differ
+char datPlayerIsEnableMove(u16 id, u32 type)
+{
+    datPlayerVisualTable *pTable = datPlayerGetVisualTable(id);
+    u8 flag = pTable->move[8 * (u64)type];
+    return (flag & 1) ^ 1;
+}
+
+#else
+INCLUDE_ASM(datPlayerIsEnableMove);
+#endif
+
+u16 datPlayerGetHumanLevel(u16 id)
+{
+    if (id == 1)
+    {
+        return datGetPlayerUnit(1)->status.level;
+    }
+    return 1;
+}

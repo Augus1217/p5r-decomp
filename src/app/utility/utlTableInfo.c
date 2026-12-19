@@ -1,38 +1,75 @@
 #include "include_asm.h"
 #include "app/utility/utlTableInfo.h"
+#include "target/ps3/src/kernel/gfdThread.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/gfd.h"
 
-INCLUDE_ASM(utlTableInfoCreate); // utlTableInfo_s *utlTableInfoCreate(void *pData, int DataSize)
-INCLUDE_ASM(utlTableInfoFree); // void utlTableInfoFree(utlTableInfo_s *pInfo)
-INCLUDE_ASM(utlTableInfoGetId); // __int64 utlTableInfoGetId(utlTableInfoHeader *)
-INCLUDE_ASM(utlTableInfoGetLineNums); // utlTableInfoGetLineNums_ret_t *utlTableInfoGetLineNums(int *a1, int a2)
-INCLUDE_ASM(utlTableInfoGetOrCreate); // void utlTableInfoGetOrCreate(utlTableInfo *, unsigned int *)
-INCLUDE_ASM(utlTableInfoParse); // __int64 *utlTableInfoParse(unsigned int *a1, int *a2)
-INCLUDE_ASM(utlStreamGetU32); // __int64 utlStreamGetU32(utlStreamReader *)
-INCLUDE_ASM(utlTableInfoDecodeStart); // void utlTableInfoDecodeStart(utlTableInfoDecoder *, int, __int64)
-INCLUDE_ASM(utlTableInfoDecodeThread); // __int64 utlTableInfoDecodeThread(utlDecodeJob *)
-INCLUDE_ASM(utlTableInfoDecodeUpdate); // __int64 utlTableInfoDecodeUpdate(gfdTask *)
-INCLUDE_ASM(utlTableInfoDecodeEnd); // __int64 utlTableInfoDecodeEnd(gfdTask *)
-INCLUDE_ASM(utlTableInfoDecodeAlloc); // __int64 utlTableInfoDecodeAlloc(__int64 a1, __int64 a2)
-INCLUDE_ASM(utlTableInfoDecodeFree); // __int64 utlTableInfoDecodeFree(__int64 a1, __int64 a2)
-INCLUDE_ASM(utlIntValueReset); // void utlIntValueReset(_DWORD *)
-INCLUDE_ASM(utlFloatValueReset); // void utlFloatValueReset(_DWORD *)
-INCLUDE_ASM(utlFloatValueSet); // float *utlFloatValueSet(float *result, float a2)
-INCLUDE_ASM(utlFloatValueGet); // float utlFloatValueGet(utlFloatValue *)
-INCLUDE_ASM(utlAddDeltaTimeScaled); // void utlAddDeltaTimeScaled(float *, float)
-INCLUDE_ASM(utlSubDeltaTimeScaled); // void utlSubDeltaTimeScaled(float *, float)
-INCLUDE_ASM(utlFloatValueSub); // void utlFloatValueSub(float *, float)
-INCLUDE_ASM(utlRefCountedRelease); // __int64 utlRefCountedRelease(utlRefCounted2 *)
-INCLUDE_ASM(nxOsFreeTlsSlot); // __int64 nxOsFreeTlsSlot(__int64 *a1)
-INCLUDE_ASM(utlHeapScopeCreate); // __int64 utlHeapScopeCreate(__int64 *a1, __int64 a2)
-INCLUDE_ASM(utlGetAllocatorRoot); // sub_F35064_ret_t *utlGetAllocatorRoot()
-INCLUDE_ASM(utlUserWorkSet); // void utlUserWorkSet(__int64)
-INCLUDE_ASM(utlGetTlsContext); // cmpTlsAllocator *utlGetTlsContext()
-INCLUDE_ASM(_ZN21HeapAllocatorFallback5AllocEli); // __int64 HeapAllocatorFallback::Alloc(HeapAllocatorFallback *this, __int64, int)
-INCLUDE_ASM(_ZN21HeapAllocatorFallback4FreeEl); // __int64 HeapAllocatorFallback::Free(HeapAllocatorFallback *this, __int64)
-INCLUDE_ASM(_ZN21HeapAllocatorFallbackD1Ev); // void HeapAllocatorFallback::~HeapAllocatorFallback(HeapAllocatorFallback *this)
-INCLUDE_ASM(_ZN21HeapAllocatorFallbackD0Ev); // void HeapAllocatorFallback::~HeapAllocatorFallback(HeapAllocatorFallback *this)
-INCLUDE_ASM(_ZN9HeapStackD1Ev); // void HeapStack::~HeapStack(HeapStack *this)
-INCLUDE_ASM(_ZN9HeapStackD0Ev); // void HeapStack::~HeapStack(HeapStack *this)
-INCLUDE_ASM(_ZN9HeapStack5AllocEi); // unsigned int *HeapStack::Alloc(HeapStack *this, int)
-INCLUDE_ASM(_ZN9HeapStack4FreeEPv); // __int64 HeapStack::Free(HeapStack *this, void *)
-INCLUDE_ASM(utlTlsSlotInit); // __int64 utlTlsSlotInit()
+INCLUDE_ASM(utlTableInfoCreate);
+INCLUDE_ASM(utlTableInfoFree);
+INCLUDE_ASM(utlTableInfoGetId);
+INCLUDE_ASM(utlTableInfoGetLineNums);
+INCLUDE_ASM(utlTableInfoGetOrCreate);
+INCLUDE_ASM(utlTableInfoParse);
+INCLUDE_ASM(utlStreamGetU32);
+INCLUDE_ASM(utlTableInfoDecodeStart);
+INCLUDE_ASM(utlTableInfoDecodeThread);
+INCLUDE_ASM(utlTableInfoDecodeUpdate);
+INCLUDE_ASM(utlTableInfoDecodeEnd);
+s64 utlTableInfoDecodeAlloc(s64 a1, s64 a2)
+{
+    return gfdMemAllocCore(a2);
+}
+
+s64 utlTableInfoDecodeFree(s64 a1, s64 a2)
+{
+    gfdMemFree(a2);
+}
+
+INCLUDE_ASM(utlIntValueReset);
+INCLUDE_ASM(utlFloatValueReset);
+INCLUDE_ASM(utlFloatValueSet);
+INCLUDE_ASM(utlFloatValueGet);
+#ifdef NON_MATCHING
+// 2/19 words differ
+void utlAddDeltaTimeScaled(f32 *a0, f32 a1)
+{
+    f32 t;
+
+    t = gfdGetDeltaTime() / (f32)0.033333;
+    *a0 = *a0 + t * a1;
+}
+
+#else
+INCLUDE_ASM(utlAddDeltaTimeScaled);
+#endif
+
+#ifdef NON_MATCHING
+// 2/19 words differ
+void utlSubDeltaTimeScaled(f32 *a0, f32 a1)
+{
+    f32 t;
+
+    t = gfdGetDeltaTime() / (f32)-0.033333;
+    *a0 = *a0 + t * a1;
+}
+
+#else
+INCLUDE_ASM(utlSubDeltaTimeScaled);
+#endif
+
+INCLUDE_ASM(utlFloatValueSub);
+INCLUDE_ASM(utlRefCountedRelease);
+INCLUDE_ASM(nxOsFreeTlsSlot);
+INCLUDE_ASM(utlHeapScopeCreate);
+INCLUDE_ASM(utlGetAllocatorRoot);
+INCLUDE_ASM(utlUserWorkSet);
+INCLUDE_ASM(utlGetTlsContext);
+INCLUDE_ASM(_ZN21HeapAllocatorFallback5AllocEli);
+INCLUDE_ASM(_ZN21HeapAllocatorFallback4FreeEl);
+INCLUDE_ASM(_ZN21HeapAllocatorFallbackD1Ev);
+INCLUDE_ASM(_ZN21HeapAllocatorFallbackD0Ev);
+INCLUDE_ASM(_ZN9HeapStackD1Ev);
+INCLUDE_ASM(_ZN9HeapStackD0Ev);
+INCLUDE_ASM(_ZN9HeapStack5AllocEi);
+INCLUDE_ASM(_ZN9HeapStack4FreeEPv);
+INCLUDE_ASM(utlTlsSlotInit);

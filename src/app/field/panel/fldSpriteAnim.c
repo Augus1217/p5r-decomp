@@ -1,29 +1,33 @@
 #include "include_asm.h"
 #include "app/field/panel/fldSpriteAnim.h"
 
-INCLUDE_ASM(fldSpriteInit); // void fldSpriteInit(fldSprite *)
-INCLUDE_ASM(fldSpriteFxStart); // void fldSpriteFxStart(fldSpriteFx *, float)
-INCLUDE_ASM(fldSpriteIsIdle); // bool fldSpriteIsIdle(fldSprite *)
-INCLUDE_ASM(fldSceneInit); // void fldSceneInit(__int64, fldSceneTask *)
-INCLUDE_ASM(fldRectUpdate); // void fldRectUpdate(gfdTexture **result)
-INCLUDE_ASM(fldRectDraw); // void fldRectDraw(float)
-INCLUDE_ASM(fldFadeUpdate_0); // void fldFadeUpdate_0(fldRectObj *)
-INCLUDE_ASM(fldFadeCalc); // void fldFadeCalc(fldSceneTask *)
-INCLUDE_ASM(fldRectCalc); // void fldRectCalc()
-INCLUDE_ASM(fldEffectInit_1); // __int64 fldEffectInit_1(__int64 a1)
-INCLUDE_ASM(fldEffectUpdate_1); // void fldEffectUpdate_1(fldSceneTask *)
-INCLUDE_ASM(fldSpriteUpdate); // _QWORD *fldSpriteUpdate(fldSprite *, __int16, float, char *, unsigned int)
-INCLUDE_ASM(fldSpriteReset); // void fldSpriteReset(fldSprite *)
-INCLUDE_ASM(fldParticleUpdate); // void fldParticleUpdate(fldSprite *)
-INCLUDE_ASM(fldSpriteResRelease); // void fldSpriteResRelease(gfdName **res)
-INCLUDE_ASM(fldCheckSceneFlag); // bool fldCheckSceneFlag(fldSceneFlagState *)
-INCLUDE_ASM(fldAlwaysTrue); // __int64 fldAlwaysTrue()
-INCLUDE_ASM(fldAnimStart); // __int64 fldAnimStart(fldSceneTask *, __int64, __int64, __int64, __int64, __int64, __int64, __int64)
-INCLUDE_ASM(fldAnimStop); // __int64 fldAnimStop(fldSceneTask *, __int64, __int64, __int64, __int64, __int64, __int64, __int64)
-INCLUDE_ASM(fldAnimReset); // __int64 fldAnimReset(fldSceneTask *, __int64, __int64, __int64, __int64, __int64, __int64, __int64)
-INCLUDE_ASM(fldAnimUpdate_1); // __int64 fldAnimUpdate_1(fldSceneTask *, __int64, __int64, __int64, __int64, __int64, __int64, __int64)
-INCLUDE_ASM(fldPosSet); // void fldPosSet(fldSceneTask *, fldPosInterp *)
-INCLUDE_ASM(fldEffectRelease_0); // void fldEffectRelease_0(fldSceneTask *, sprWork_s *, int, fldPair *, fldPair *, int, fldPair *, float, float)
-INCLUDE_ASM(fldTaskFree_0); // float fldTaskFree_0(fldSceneTask *, float *, float *, char, float, float, float)
-INCLUDE_ASM(fldTaskRun); // float fldTaskRun(fldSceneTask *)
-INCLUDE_ASM(fldTaskInit); // void fldTaskInit(fldSceneTask *, char)
+INCLUDE_ASM(fldSpriteInit);
+INCLUDE_ASM(fldSpriteFxStart);
+INCLUDE_ASM(fldSpriteIsIdle);
+INCLUDE_ASM(fldSceneInit);
+INCLUDE_ASM(fldRectUpdate);
+INCLUDE_ASM(fldRectDraw);
+INCLUDE_ASM(fldFadeUpdate_0);
+INCLUDE_ASM(fldFadeCalc);
+INCLUDE_ASM(fldRectCalc);
+INCLUDE_ASM(fldEffectInit_1);
+INCLUDE_ASM(fldEffectUpdate_1);
+INCLUDE_ASM(fldSpriteUpdate);
+INCLUDE_ASM(fldSpriteReset);
+INCLUDE_ASM(fldParticleUpdate);
+INCLUDE_ASM(fldSpriteResRelease);
+INCLUDE_ASM(fldCheckSceneFlag);
+s64 fldAlwaysTrue()
+{
+    return 1;
+}
+
+INCLUDE_ASM(fldAnimStart);
+INCLUDE_ASM(fldAnimStop);
+INCLUDE_ASM(fldAnimReset);
+INCLUDE_ASM(fldAnimUpdate_1);
+INCLUDE_ASM(fldPosSet);
+INCLUDE_ASM(fldEffectRelease_0);
+INCLUDE_ASM(fldTaskFree_0);
+INCLUDE_ASM(fldTaskRun);
+INCLUDE_ASM(fldTaskInit);

@@ -1,27 +1,28 @@
 #include "include_asm.h"
 #include "app/field/fldCulling.h"
+#include "app/resource/resrcApp.h"
 
-INCLUDE_ASM(fldCullingBGObjCheck); // __int64 fldCullingBGObjCheck(__int64 a1)
-INCLUDE_ASM(fldCullingDungeonCheck); // __int64 fldCullingDungeonCheck(__int64 a1)
-INCLUDE_ASM(fldCullingBGMngCallback); // __int64 fldCullingBGMngCallback(appResrcUnit *result)
-INCLUDE_ASM(fldCullingReset); // __int64 fldCullingReset(appResrcUnit *result)
-INCLUDE_ASM(fldCullingApplyMeshCulled); // void fldCullingApplyMeshCulled(fldCullingScene *, fldCullingFlags_t *, void *)
-INCLUDE_ASM(resrcSetVisible); // void resrcSetVisible(appResrcUnit *pRes, char flag, int index)
-INCLUDE_ASM(fldCullingCharaFlag102); // __int64 fldCullingCharaFlag102(__int64 a1)
-INCLUDE_ASM(charaResrcCulling); // char charaResrcCulling(appResrcUnit *pRes, unsigned __int16 flag)
-INCLUDE_ASM(fldCullingCharaFlag208); // __int64 fldCullingCharaFlag208(__int64 a1)
-INCLUDE_ASM(fldCullingMeshSubmit); // void fldCullingMeshSubmit(fldCullingMeshItem *)
-INCLUDE_ASM(fldCullingSyncCallback); // void fldCullingSyncCallback()
-INCLUDE_ASM(fldCullingMeshEffect); // __int64 fldCullingMeshEffect(fldCullingMeshTarget *)
-INCLUDE_ASM(fldCullingFieldCheck); // __int64 fldCullingFieldCheck(__int64 a1)
-INCLUDE_ASM(fldCullingBGMaskSetup); // void fldCullingBGMaskSetup(appResrcUnit *pRes, void *pData, int size)
-INCLUDE_ASM(fldCullingSetBGRefNode); // void fldCullingSetBGRefNode(appResrcUnit *pRes, gfdNode *pNode)
-INCLUDE_ASM(fldCullingSetEnable); // void fldCullingSetEnable(char enable)
-INCLUDE_ASM(fldCullingUpdateFlag); // void fldCullingUpdateFlag()
-INCLUDE_ASM(fldCullingRequestUpdate); // void fldCullingRequestUpdate()
-INCLUDE_ASM(fldCullingSetFlag); // void fldCullingSetFlag()
-INCLUDE_ASM(getProjOBB); // char getProjOBB(collisOBB_t *pDst, collisOBB_t *pSrc, _VmathVector3 *pLightVec, fldCullingLightPlane *)
-INCLUDE_ASM(fldCullingNop); // void fldCullingNop()
-INCLUDE_ASM(objectHierarchyCulling); // void objectHierarchyCulling(fldMaskData_t *pMask, fldMaskObject_t *pMaskObj, _VmathVector3 *pEye, _VmathVector3 *pLightVec, _VmathVector3 *pFootPos, char checkEnable, char shadowEnable)
-INCLUDE_ASM(fldCullingBoxOcclusionTest); // __int64 fldCullingBoxOcclusionTest(fldCullingOcclusionBox *, float, float)
-INCLUDE_ASM(fldCullingResrcSetPaused); // __int64 fldCullingResrcSetPaused(appResrcUnit *, _QWORD)
+INCLUDE_ASM(fldCullingBGObjCheck);
+INCLUDE_ASM(fldCullingDungeonCheck);
+INCLUDE_ASM(fldCullingBGMngCallback);
+INCLUDE_ASM(fldCullingReset);
+INCLUDE_ASM(fldCullingApplyMeshCulled);
+INCLUDE_ASM(resrcSetVisible);
+INCLUDE_ASM(fldCullingCharaFlag102);
+INCLUDE_ASM(charaResrcCulling);
+INCLUDE_ASM(fldCullingCharaFlag208);
+INCLUDE_ASM(fldCullingMeshSubmit);
+INCLUDE_ASM(fldCullingSyncCallback);
+INCLUDE_ASM(fldCullingMeshEffect);
+INCLUDE_ASM(fldCullingFieldCheck);
+INCLUDE_ASM(fldCullingBGMaskSetup);
+INCLUDE_ASM(fldCullingSetBGRefNode);
+INCLUDE_ASM(fldCullingSetEnable);
+INCLUDE_ASM(fldCullingUpdateFlag);
+INCLUDE_ASM(fldCullingRequestUpdate);
+INCLUDE_ASM(fldCullingSetFlag);
+INCLUDE_ASM(getProjOBB);
+INCLUDE_ASM(fldCullingNop);
+INCLUDE_ASM(objectHierarchyCulling);
+INCLUDE_ASM(fldCullingBoxOcclusionTest);
+INCLUDE_ASM(fldCullingResrcSetPaused);

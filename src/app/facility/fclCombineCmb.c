@@ -1,60 +1,74 @@
 #include "include_asm.h"
 #include "app/facility/fclCombineCmb.h"
+#include "app/kernel/fldInput_2.h"
 
-INCLUDE_ASM(fclCombineSetupList); // void fclCombineSetupList(fclListPanelState *, fclListSetup *)
-INCLUDE_ASM(fclCombineClearStockFlag); // __int64 fclCombineClearStockFlag()
-INCLUDE_ASM(fclCmbGallStart); // __int64 fclCmbGallStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(btlResultFriendSuggest_run_update); // unsigned int *btlResultFriendSuggest_run_update(gfdTask *)
-INCLUDE_ASM(fclCombineFreeTask); // _UNKNOWN **fclCombineFreeTask(gfdTask *)
-INCLUDE_ASM(fclCmbCpdCheckEnd); // char fclCmbCpdCheckEnd()
-INCLUDE_ASM(_ZN14fclCmbGallList7GetListEv); // __int64 fclCmbGallList::GetList(fclCmbGallList *this)
-INCLUDE_ASM(fclCmbRootDrawPersonaSlotList); // __int64 fclCmbRootDrawPersonaSlotList(fclCmbRootPersonaList *, int)
-INCLUDE_ASM(fclCmbSlotListCheckInput); // __int64 fclCmbSlotListCheckInput(fclCmbSlotListInputWork *, int)
-INCLUDE_ASM(fclCombineFindPersonaIndex); // __int64 fclCombineFindPersonaIndex(fclCombineSlots *, int)
-INCLUDE_ASM(fclCmbSuggestClearFlags); // __int64 fclCmbSuggestClearFlags(fclCmbSuggestClearWork *)
-INCLUDE_ASM(fclCmbSuggestResultEnd); // __int64 fclCmbSuggestResultEnd(fclCmbSuggestClearWork *)
-INCLUDE_ASM(fclCmbSuggestApplyParam); // __int64 fclCmbSuggestApplyParam(fclCmbSuggestParam *)
-INCLUDE_ASM(_ZN13fclScrollListD1Ev); // unsigned int *fclScrollList::~fclScrollList(fclScrollList *)
-INCLUDE_ASM(_ZN13fclScrollListD0Ev); // __int64 fclScrollList::~fclScrollList(fclScrollList *)
-INCLUDE_ASM(fclCombineSetupScrollList); // void fclCombineSetupScrollList(fclListScroll *, __int16)
-INCLUDE_ASM(fclCmbHighSpreadStart); // __int64 fclCmbHighSpreadStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCombineHighSpreadStart); // void fclCombineHighSpreadStart(fclCombineHighSpreadArg *)
-INCLUDE_ASM(fclCombineFreeListTask); // _UNKNOWN **fclCombineFreeListTask(gfdTask *)
-INCLUDE_ASM(fclCmbHighSpreadCheckEnd); // __int64 fclCmbHighSpreadCheckEnd()
-INCLUDE_ASM(_ZN13fclScrollList7GetListEv); // __int64 fclScrollList::GetList(fclScrollList *this)
-INCLUDE_ASM(fclCmbScrollListUpdate); // unsigned int *fclCmbScrollListUpdate(void *, long double)
-INCLUDE_ASM(fclCombineStateGetMsgId); // __int64 fclCombineStateGetMsgId(fclCmbSuggestClearWork *)
-INCLUDE_ASM(fclCombineSetStateIdle); // __int64 fclCombineSetStateIdle(fclCmbSuggestParam *)
-INCLUDE_ASM(fclCmbRootDrawPersonaSlot); // void fclCmbRootDrawPersonaSlot(int, int, datPersonaWork *, __int64, fclCmbRootSlotTaskRef *, __int64, long double, long double, long double, long double, long double)
-INCLUDE_ASM(fclCombineIsDone); // __int64 fclCombineIsDone(gfdTask *a1)
-INCLUDE_ASM(fclFreeWorkData); // __int64 fclFreeWorkData(gfdTask *)
-INCLUDE_ASM(_ZN11fclDelegateD0Ev); // __int64 fclDelegate::~fclDelegate(fclDelegate *)
-INCLUDE_ASM(_ZN14fclCmbRootDrawC1EP17fclAllocOwner_tag); // char *fclCmbRootDraw::fclCmbRootDraw(fclCmbRootDraw *, fclAllocOwner *)
-INCLUDE_ASM(_ZN14fclCmbRootDrawD1Ev); // unsigned int *fclCmbRootDraw::~fclCmbRootDraw(fclCmbRootDraw *)
-INCLUDE_ASM(_ZN14fclCmbRootDrawD0Ev); // __int64 fclCmbRootDraw::~fclCmbRootDraw(fclCmbRootDraw *)
-INCLUDE_ASM(fclCmbRootSlotNotify); // float *fclCmbRootSlotNotify(fclCmbRootSlotNotify_t *, unsigned __int16, __int64 *)
-INCLUDE_ASM(fclPersonaStatusChkInput); // __int64 fclPersonaStatusChkInput(fclPersonaStatusPanel *, int)
-INCLUDE_ASM(fclPersonaStatusChkCancel); // __int64 fclPersonaStatusChkCancel(fclPersonaStatusPanel *)
-INCLUDE_ASM(fclKeyHelpUpdate); // __int64 fclKeyHelpUpdate(fclKeyHelpWork *)
-INCLUDE_ASM(fclCombineReleaseSlot); // __int64 fclCombineReleaseSlot(fclKeyHelpIconList *)
-INCLUDE_ASM(fclCombineGetLabel); // __int64 fclCombineGetLabel()
-INCLUDE_ASM(_ZN11fclDelegate7GetFlagEv); // __int64 fclDelegate::GetFlag(fclDelegate *this)
-INCLUDE_ASM(_ZN11fclDelegateD1Ev); // _QWORD *fclDelegate::~fclDelegate(fclDelegate *this)
-INCLUDE_ASM(_ZN13fclCmbKeyHelpD0Ev); // __int64 fclCmbKeyHelp::~fclCmbKeyHelp(fclCmbRootDrawView *)
-INCLUDE_ASM(_ZN13fclCmbKeyHelp6UpdateEv); // __int64 fclCmbKeyHelp::Update(fclCmbKeyHelp *this)
-INCLUDE_ASM(fclCombineInitData); // void fclCombineInitData()
-INCLUDE_ASM(_ZN16fclLowSpreadTaskD1Ev); // unsigned int *fclLowSpreadTask::~fclLowSpreadTask(fclLowSpreadTask *this)
-INCLUDE_ASM(_ZN16fclLowSpreadTaskD0Ev); // __int64 fclLowSpreadTask::~fclLowSpreadTask(fclLowSpreadTask *)
-INCLUDE_ASM(fclCombineSetupDetailList); // unsigned int *fclCombineSetupDetailList(fclListPanel *, fclDetailSetup *)
-INCLUDE_ASM(fclCombineSetupRankList); // unsigned int *fclCombineSetupRankList(fclListPanel *, fclDetailSetup *)
-INCLUDE_ASM(fclCmbLowSpreadStart); // __int64 fclCmbLowSpreadStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCombinePersonaListUpdate); // unsigned int *fclCombinePersonaListUpdate(gfdTask *a1)
-INCLUDE_ASM(fclCombineFreeDetailTask); // _UNKNOWN **fclCombineFreeDetailTask(gfdTask *)
-INCLUDE_ASM(fclCmbLowSpreadCheckEnd); // __int64 fclCmbLowSpreadCheckEnd()
-INCLUDE_ASM(_ZN16fclLowSpreadTask7GetInfoEv); // __int64 fclLowSpreadTask::GetInfo(fclLowSpreadTask *this)
-INCLUDE_ASM(fclCmbRootDrawPersonaList); // void fclCmbRootDrawPersonaList(fclCmbRootListWork *, int)
-INCLUDE_ASM(fclCmbDetailListCheckInput); // __int64 fclCmbDetailListCheckInput(fclCmbDetailListInputWork *, unsigned int)
-INCLUDE_ASM(fclCombineStateGetMsgIdSub); // __int64 fclCombineStateGetMsgIdSub(fclCmbSuggestClearWork *)
-INCLUDE_ASM(fclCombineSetStateEnd); // __int64 fclCombineSetStateEnd(fclCmbSuggestParam *)
-INCLUDE_ASM(_ZN14fclRefDelegateD1Ev); // unsigned int *fclRefDelegate::~fclRefDelegate(fclRefDelegate *this)
-INCLUDE_ASM(_ZN14fclRefDelegateD0Ev); // __int64 fclRefDelegate::~fclRefDelegate(fclRefDelegate *)
+INCLUDE_ASM(fclCombineSetupList);
+INCLUDE_ASM(fclCombineClearStockFlag);
+INCLUDE_ASM(fclCmbGallStart);
+INCLUDE_ASM(btlResultFriendSuggest_run_update);
+INCLUDE_ASM(fclCombineFreeTask);
+INCLUDE_ASM(fclCmbCpdCheckEnd);
+INCLUDE_ASM(_ZN14fclCmbGallList7GetListEv);
+INCLUDE_ASM(fclCmbRootDrawPersonaSlotList);
+INCLUDE_ASM(fclCmbSlotListCheckInput);
+INCLUDE_ASM(fclCombineFindPersonaIndex);
+INCLUDE_ASM(fclCmbSuggestClearFlags);
+INCLUDE_ASM(fclCmbSuggestResultEnd);
+INCLUDE_ASM(fclCmbSuggestApplyParam);
+INCLUDE_ASM(_ZN13fclScrollListD1Ev);
+INCLUDE_ASM(_ZN13fclScrollListD0Ev);
+INCLUDE_ASM(fclCombineSetupScrollList);
+INCLUDE_ASM(fclCmbHighSpreadStart);
+INCLUDE_ASM(fclCombineHighSpreadStart);
+INCLUDE_ASM(fclCombineFreeListTask);
+INCLUDE_ASM(fclCmbHighSpreadCheckEnd);
+INCLUDE_ASM(_ZN13fclScrollList7GetListEv);
+INCLUDE_ASM(fclCmbScrollListUpdate);
+INCLUDE_ASM(fclCombineStateGetMsgId);
+INCLUDE_ASM(fclCombineSetStateIdle);
+INCLUDE_ASM(fclCmbRootDrawPersonaSlot);
+INCLUDE_ASM(fclCombineIsDone);
+INCLUDE_ASM(fclFreeWorkData);
+INCLUDE_ASM(_ZN11fclDelegateD0Ev);
+INCLUDE_ASM(_ZN14fclCmbRootDrawC1EP17fclAllocOwner_tag);
+INCLUDE_ASM(_ZN14fclCmbRootDrawD1Ev);
+INCLUDE_ASM(_ZN14fclCmbRootDrawD0Ev);
+INCLUDE_ASM(fclCmbRootSlotNotify);
+#ifdef NON_MATCHING
+// 8/8 words differ
+s64 fclPersonaStatusChkInput(fclPersonaStatusPanel *a0, s32 a1)
+{
+    if (a0->flags == 0) {
+        return 0;
+    }
+    return fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)a0->flags, a1);
+}
+
+#else
+INCLUDE_ASM(fclPersonaStatusChkInput);
+#endif
+
+INCLUDE_ASM(fclPersonaStatusChkCancel);
+INCLUDE_ASM(fclKeyHelpUpdate);
+INCLUDE_ASM(fclCombineReleaseSlot);
+INCLUDE_ASM(fclCombineGetLabel);
+INCLUDE_ASM(_ZN11fclDelegate7GetFlagEv);
+INCLUDE_ASM(_ZN11fclDelegateD1Ev);
+INCLUDE_ASM(_ZN13fclCmbKeyHelpD0Ev);
+INCLUDE_ASM(_ZN13fclCmbKeyHelp6UpdateEv);
+INCLUDE_ASM(fclCombineInitData);
+INCLUDE_ASM(_ZN16fclLowSpreadTaskD1Ev);
+INCLUDE_ASM(_ZN16fclLowSpreadTaskD0Ev);
+INCLUDE_ASM(fclCombineSetupDetailList);
+INCLUDE_ASM(fclCombineSetupRankList);
+INCLUDE_ASM(fclCmbLowSpreadStart);
+INCLUDE_ASM(fclCombinePersonaListUpdate);
+INCLUDE_ASM(fclCombineFreeDetailTask);
+INCLUDE_ASM(fclCmbLowSpreadCheckEnd);
+INCLUDE_ASM(_ZN16fclLowSpreadTask7GetInfoEv);
+INCLUDE_ASM(fclCmbRootDrawPersonaList);
+INCLUDE_ASM(fclCmbDetailListCheckInput);
+INCLUDE_ASM(fclCombineStateGetMsgIdSub);
+INCLUDE_ASM(fclCombineSetStateEnd);
+INCLUDE_ASM(_ZN14fclRefDelegateD1Ev);
+INCLUDE_ASM(_ZN14fclRefDelegateD0Ev);

@@ -1,25 +1,72 @@
 #include "include_asm.h"
 #include "app/event/command/evtCmd_MODEL_SET_DIRECT.h"
+#include "app/event/evtMisc.h"
+#include "app/event/evtFile.h"
+#include "app/event/evtFileApply.h"
 
-INCLUDE_ASM(evtCommandNoop); // __int64 evtCommandNoop()
-INCLUDE_ASM(evtCommandCheckAssetReadyA); // __int64 evtCommandCheckAssetReadyA(evtModelCommand *)
-void evtCmdDummyDestroy(s64 s64)
+INCLUDE_ASM(evtCommandNoop);
+s64 evtCommandCheckAssetReadyA(evtModelCommand *a0)
+{
+    evtModelCommandData *pData = a0->pData;
+
+    return evtFileApplyAssetCheckById((evtFileWorkHead *)a0->fileWork, pData->assetId) & 1;
+}
+
+void evtCmdDummyDestroy(s64 arg)
 {
 }
-INCLUDE_ASM(evtArgBufferClear); // void evtArgBufferClear(__int64, evtArgBuffer *)
-INCLUDE_ASM(evtLocalLoadArgs); // __int64 evtLocalLoadArgs(evtLoadCtx *, void *, __int64)
-INCLUDE_ASM(evtLocalStoreArgs); // void evtLocalStoreArgs(void *, evtStoreCtx *, unsigned __int8)
-INCLUDE_ASM(evtCommandRequestModelAlpha); // __int64 evtCommandRequestModelAlpha(evtCommandRunContext *)
-INCLUDE_ASM(evtCommandUpdateModelAlpha); // bool evtCommandUpdateModelAlpha(evtCommandRunContext *)
-INCLUDE_ASM(evtMiscDestroyMoverHandle); // void evtMiscDestroyMoverHandle(evtMiscMoverOwner *)
-INCLUDE_ASM(evtFileParamInit_MODEL_ALPHA); // __int64 evtFileParamInit_MODEL_ALPHA(evtFileWork_s *a1, evtCommandArgModelAlphaInit *)
-INCLUDE_ASM(evtMiscReadModelAlphaParam); // __int64 evtMiscReadModelAlphaParam(evtMiscModelAlphaCmdWork *, void *, __int64)
-INCLUDE_ASM(evtMiscWriteModelAlphaParam); // __int64 evtMiscWriteModelAlphaParam(void *, evtMiscModelAlphaSource *, unsigned __int8)
-INCLUDE_ASM(evtCommandRequest_MODEL_SET_DIRECT); // char evtCommandRequest_MODEL_SET_DIRECT(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdate_MODEL_SET_DIRECT); // unsigned int evtCommandUpdate_MODEL_SET_DIRECT(evtCommandWork_s *work)
-void evtCommandDestroyEmpty(s64 s64)
+
+INCLUDE_ASM(evtArgBufferClear);
+INCLUDE_ASM(evtLocalLoadArgs);
+void evtLocalStoreArgs(void *a0, evtStoreCtx *a1, u8 a2)
+{
+    u32 *pValues = (u32 *)a1->pArgValues;
+    u32 index = 0;
+
+    evtMiscSetUInt32(a0, &index, pValues[0], a2);
+    evtMiscSetUInt32(a0, &index, pValues[1], a2);
+    evtMiscSetUInt32(a0, &index, pValues[2], a2);
+    evtMiscSetUInt32(a0, &index, pValues[3], a2);
+}
+
+INCLUDE_ASM(evtCommandRequestModelAlpha);
+INCLUDE_ASM(evtCommandUpdateModelAlpha);
+void evtMiscDestroyMoverHandle(evtMiscMoverOwner * a0)
+{
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
+INCLUDE_ASM(evtFileParamInit_MODEL_ALPHA);
+INCLUDE_ASM(evtMiscReadModelAlphaParam);
+INCLUDE_ASM(evtMiscWriteModelAlphaParam);
+INCLUDE_ASM(evtCommandRequest_MODEL_SET_DIRECT);
+INCLUDE_ASM(evtCommandUpdate_MODEL_SET_DIRECT);
+
+void evtCommandDestroyEmpty(s64 arg)
 {
 }
-INCLUDE_ASM(evtCommandRequestAssetTransform); // __int64 evtCommandRequestAssetTransform(evtFileWork_s *, evtAssetQuery *)
-INCLUDE_ASM(evtCommandInputMoveParam); // __int64 evtCommandInputMoveParam(evtCmdWork *, void *, unsigned __int8)
-INCLUDE_ASM(evtCommandOutputMoveParam); // void evtCommandOutputMoveParam(void *, evtCommandArgOutputMove *, unsigned __int8)
+
+INCLUDE_ASM(evtCommandRequestAssetTransform);
+INCLUDE_ASM(evtCommandInputMoveParam);
+void evtCommandOutputMoveParam(void *a0, evtCommandArgOutputMove *a1, u8 a2)
+{
+    evtCommandMoveParam *pParam = a1->pParam;
+    u32 index = 0;
+
+    evtMiscSetFloat_(a0, &index, pParam->posX, a2);
+    evtMiscSetFloat_(a0, &index, pParam->posY, a2);
+    evtMiscSetFloat_(a0, &index, pParam->posZ, a2);
+    evtMiscSetFloat_(a0, &index, pParam->rotX, a2);
+    evtMiscSetFloat_(a0, &index, pParam->rotY, a2);
+    evtMiscSetFloat_(a0, &index, pParam->rotZ, a2);
+    evtMiscSetInt32_(a0, &index, pParam->moveType, a2);
+    evtMiscSetInt32_(a0, &index, pParam->frames, a2);
+    evtMiscSetUInt32(a0, &index, pParam->flags, a2);
+    evtMiscSetFloat_(a0, &index, pParam->speed, a2);
+    evtMiscSetUInt32(a0, &index, pParam->flagMask, a2);
+    evtMiscSetInt32_(a0, &index, pParam->delay, a2);
+    evtMiscSetInt32_(a0, &index, pParam->easeType, a2);
+}

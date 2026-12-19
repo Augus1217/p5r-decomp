@@ -1,24 +1,32 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLHelper.h"
 
-INCLUDE_ASM(gfdEPLHelperCreate); // gfdEPLHelper *gfdEPLHelperCreate(unsigned int type, void *pParams)
-INCLUDE_ASM(gfdEPLHelperRelease); // void gfdEPLHelperRelease(gfdEPLHelper *pHelper)
-INCLUDE_ASM(gfdEPLHelperClone); // gfdEPLHelper *gfdEPLHelperClone(gfdEPLHelper *pSrc)
-INCLUDE_ASM(gfdMeshAttachAll); // __int64 gfdMeshAttachAll(gfdMesh *, _QWORD)
-INCLUDE_ASM(gfdEPLHelperUpdate); // void gfdEPLHelperUpdate(gfdEPLHelper *pHelper, long double deltaTime)
-INCLUDE_ASM(gfdEPLHelperRender); // __int64 gfdEPLHelperRender(__int64 a1, gfdEPLHelperRenderContext *, double a3)
-INCLUDE_ASM(gfdEPLHelperSetTransform); // void gfdEPLHelperSetTransform(gfdEPLHelper *pHelper, _VmathMatrix4 *pMat)
-INCLUDE_ASM(gfdEPLHelperSetScale); // void gfdEPLHelperSetScale(gfdEPLHelper *pHelper, _VmathVector3 *pScl)
-INCLUDE_ASM(gfdEPLHelperSetColor); // void gfdEPLHelperSetColor(gfdEPLHelper *pHelper, unsigned int color)
-INCLUDE_ASM(gfdEPLHelperReset); // void gfdEPLHelperReset(gfdEPLHelper *pHelper)
-INCLUDE_ASM(gfdEPLHelperGetTypeMax); // unsigned int gfdEPLHelperGetTypeMax()
-INCLUDE_ASM(gfdEPLHelperGetName); // char *gfdEPLHelperGetName(unsigned int type)
-INCLUDE_ASM(gfdEPLHelperSetAsset); // void gfdEPLHelperSetAsset(gfdEPLHelper *pHelper, gfdAsset *pAsset, unsigned int slot)
-INCLUDE_ASM(gfdEPLHelperGetAsset); // gfdAsset *gfdEPLHelperGetAsset(gfdEPLHelper *pHelper, unsigned int slot)
-INCLUDE_ASM(gfdEPLHelperStreamRead); // gfdEPLHelper *gfdEPLHelperStreamRead(gfdStream *pStream)
-INCLUDE_ASM(gfdEPLHelperStreamWrite); // int gfdEPLHelperStreamWrite(gfdStream *pStream, gfdEPLHelper *pHelper)
-INCLUDE_ASM(gfdEPLHelperSetParameter); // void gfdEPLHelperSetParameter(gfdEPLHelper *pHelper, void *pParams)
-INCLUDE_ASM(gfdEPLHelperGetParameter); // void *gfdEPLHelperGetParameter(gfdEPLHelper *pHelper)
-INCLUDE_ASM(gfdEPLHelperApplyKey); // void gfdEPLHelperApplyKey(gfdEPLHelper *pHelper, void *pKey)
-INCLUDE_ASM(gfdEPLHelperSetDirty); // void gfdEPLHelperSetDirty(gfdEPLHelper *pHelper)
-INCLUDE_ASM(gfdEPLDirectionalParticleAlloc); // __int64 gfdEPLDirectionalParticleAlloc(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+INCLUDE_ASM(gfdEPLHelperCreate);
+INCLUDE_ASM(gfdEPLHelperRelease);
+INCLUDE_ASM(gfdEPLHelperClone);
+INCLUDE_ASM(gfdMeshAttachAll);
+INCLUDE_ASM(gfdEPLHelperUpdate);
+INCLUDE_ASM(gfdEPLHelperRender);
+INCLUDE_ASM(gfdEPLHelperSetTransform);
+INCLUDE_ASM(gfdEPLHelperSetScale);
+void gfdEPLHelperSetColor(gfdEPLHelper * pPolyFlash, u32 color)
+{
+    pPolyFlash->rgba = color;
+}
+
+INCLUDE_ASM(gfdEPLHelperReset);
+u32 gfdEPLHelperGetTypeMax()
+{
+    return 3;
+}
+
+INCLUDE_ASM(gfdEPLHelperGetName);
+INCLUDE_ASM(gfdEPLHelperSetAsset);
+INCLUDE_ASM(gfdEPLHelperGetAsset);
+INCLUDE_ASM(gfdEPLHelperStreamRead);
+INCLUDE_ASM(gfdEPLHelperStreamWrite);
+INCLUDE_ASM(gfdEPLHelperSetParameter);
+INCLUDE_ASM(gfdEPLHelperGetParameter);
+INCLUDE_ASM(gfdEPLHelperApplyKey);
+INCLUDE_ASM(gfdEPLHelperSetDirty);
+INCLUDE_ASM(gfdEPLDirectionalParticleAlloc);

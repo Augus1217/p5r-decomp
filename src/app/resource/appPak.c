@@ -1,17 +1,25 @@
 #include "include_asm.h"
 #include "app/resource/appPak.h"
 
-INCLUDE_ASM(j_readReqPakFile); // __int64 j_readReqPakFile(__int64 a1, __int64 a2)
-INCLUDE_ASM(j_pakFileRequestOpenDefault); // __int64 j_pakFileRequestOpenDefault(__int64 a1, __int64 a2)
-INCLUDE_ASM(appPakRequestCreate); // __int64 appPakRequestCreate(__int64 a1)
-INCLUDE_ASM(appPakRequestCreateSync); // __int64 appPakRequestCreateSync(__int64 a1)
-INCLUDE_ASM(appPakRequestCheckReady); // bool appPakRequestCheckReady(__int64 *a1)
-INCLUDE_ASM(appResrcReadEndPak); // __int64 appResrcReadEndPak(__int64 *a1)
-INCLUDE_ASM(appPakRequestTakeHandle); // __int64 appPakRequestTakeHandle(appResrcMeshSlot *)
-INCLUDE_ASM(appPakRequestGetData); // __int64 appPakRequestGetData(appResrcFileData *, char *)
-INCLUDE_ASM(appPakRequestDestroy); // void appPakRequestDestroy(appResrcFileRef *)
-INCLUDE_ASM(appResrcSetupMeshPartFlags); // void appResrcSetupMeshPartFlags(appResrcUnit *)
-INCLUDE_ASM(appResrcItemArrayRelease); // __int64 appResrcItemArrayRelease(appResrcUnit *)
-INCLUDE_ASM(appResrcCopyMeshPartFlags); // __int64 appResrcCopyMeshPartFlags(appResrcUnit *, appResrcModel2 *)
-INCLUDE_ASM(appResrcApplyMeshPartVisibleA); // void appResrcApplyMeshPartVisibleA(appResrcUnit *result)
-INCLUDE_ASM(appResrcApplyMeshPartVisibleB); // void appResrcApplyMeshPartVisibleB(appResrcUnit *result)
+INCLUDE_ASM(j_readReqPakFile);
+INCLUDE_ASM(j_pakFileRequestOpenDefault);
+INCLUDE_ASM(appPakRequestCreate);
+INCLUDE_ASM(appPakRequestCreateSync);
+INCLUDE_ASM(appPakRequestCheckReady);
+INCLUDE_ASM(appResrcReadEndPak);
+s64 appPakRequestTakeHandle(appResrcMeshSlot *a0)
+{
+    s64 pObject = a0->pObject;
+    if (pObject) {
+        a0->pObject = 0;
+    }
+    return pObject;
+}
+
+INCLUDE_ASM(appPakRequestGetData);
+INCLUDE_ASM(appPakRequestDestroy);
+INCLUDE_ASM(appResrcSetupMeshPartFlags);
+INCLUDE_ASM(appResrcItemArrayRelease);
+INCLUDE_ASM(appResrcCopyMeshPartFlags);
+INCLUDE_ASM(appResrcApplyMeshPartVisibleA);
+INCLUDE_ASM(appResrcApplyMeshPartVisibleB);

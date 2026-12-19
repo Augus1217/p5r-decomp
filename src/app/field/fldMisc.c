@@ -1,94 +1,98 @@
 #include "include_asm.h"
 #include "app/field/fldMisc.h"
 
-INCLUDE_ASM(fldMiscPathGetBaseName); // const char *fldMiscPathGetBaseName(const char *path, char *name)
-INCLUDE_ASM(fldMiscPathStripExtension); // __int64 fldMiscPathStripExtension(void *, void *, int)
-INCLUDE_ASM(fldMiscMeshVisible); // void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
-INCLUDE_ASM(objectHierarchySetting); // void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
-INCLUDE_ASM(fldMiscNodeVisible); // void fldMiscNodeVisible(gfdNode *pNode, char visible)
-INCLUDE_ASM(fldMiscMeshCulled); // void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
-INCLUDE_ASM(fldMiscObjectHierarchySet); // void fldMiscObjectHierarchySet(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldMiscSetMeshCollision); // gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting)
-INCLUDE_ASM(meshHierarchyCollisionSetting); // __int64 meshHierarchyCollisionSetting(gfdNode *, char, _QWORD *, __int64)
-INCLUDE_ASM(fldMiscGetCameraCollisObj); // __int64 fldMiscGetCameraCollisObj(gfdMesh *, char)
-INCLUDE_ASM(fldMiscSetNodeCollision); // void fldMiscSetNodeCollision(fldMiscNode *, char)
-INCLUDE_ASM(fldMiscCreateCoverMesh); // gfdMesh *fldMiscCreateCoverMesh(gfdMesh *pMesh, gfdNode *pNode)
-INCLUDE_ASM(fldMiscRemoveCoverMesh); // void fldMiscRemoveCoverMesh(gfdMesh *pMesh)
-INCLUDE_ASM(fldMiscMeshResetEffect); // void fldMiscMeshResetEffect(gfdMesh *pMesh)
-INCLUDE_ASM(fldMiscMeshClearAnimEffect); // __int64 fldMiscMeshClearAnimEffect(gfdMesh *)
-INCLUDE_ASM(fldMiscSetMeshEffectSpeed); // void fldMiscSetMeshEffectSpeed(gfdMesh *a1, float a2)
-INCLUDE_ASM(fldMiscMeshEffectExecFunc); // __int64 fldMiscMeshEffectExecFunc(gfdMesh *, _QWORD, _QWORD)
-INCLUDE_ASM(fldMiscMeshSetLight); // __int64 fldMiscMeshSetLight(gfdMesh *, gfdLight *)
-INCLUDE_ASM(fldMiscLightContainerSet); // __int64 fldMiscLightContainerSet(fldMiscScene *, gfdLight *)
-INCLUDE_ASM(fldMiscMeshFindNodeByHelperID_0); // gfdNode *fldMiscMeshFindNodeByHelperID_0(gfdMesh *, __int64)
-INCLUDE_ASM(fldMiscMeshFindNodeByName); // gfdNode *fldMiscMeshFindNodeByName(gfdMesh *, char *pName)
-INCLUDE_ASM(fldMiscMeshCopyPhysics); // __int64 fldMiscMeshCopyPhysics(gfdMesh *, gfdMesh *)
-INCLUDE_ASM(fldMiscMeshSetCulled); // __int64 fldMiscMeshSetCulled(gfdMesh *, char)
-INCLUDE_ASM(fldMiscGetEulerX); // float fldMiscGetEulerX(_VmathQuat *pQuat)
-INCLUDE_ASM(fldMiscGetEulerPitch); // long double fldMiscGetEulerPitch(_VmathVector3 *)
-INCLUDE_ASM(fldMiscGetEulerY); // float fldMiscGetEulerY(_VmathQuat *pQuat)
-INCLUDE_ASM(fldMiscGetEulerYaw); // long double fldMiscGetEulerYaw(_VmathVector3 *, long double)
-INCLUDE_ASM(fldMiscGetEulerZ); // float fldMiscGetEulerZ(_VmathQuat *pQuat)
-INCLUDE_ASM(fldMiscGetEulerRoll); // __int64 fldMiscGetEulerRoll(_VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(fldMiscAdjustDeg180); // float fldMiscAdjustDeg180(float a1)
-INCLUDE_ASM(fldCalcRateLinear); // float fldCalcRateLinear(float prog, float start, float end)
-INCLUDE_ASM(fldCalcRateAcc); // float fldCalcRateAcc(float prog, float start, float end)
-INCLUDE_ASM(fldCalcRateDec); // float fldCalcRateDec(float prog, float start, float end)
-INCLUDE_ASM(fldCalcRateSigmoid); // float fldCalcRateSigmoid(float prog, float start, float end)
-INCLUDE_ASM(fldCalcRateWave); // float fldCalcRateWave(float prog, float start, float end)
-INCLUDE_ASM(fldCalcRateQuintic); // float fldCalcRateQuintic(float prog, float start, float end)
-INCLUDE_ASM(fldMiscNop); // void fldMiscNop(float, float)
-INCLUDE_ASM(fldVec2Normalize); // fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn)
-INCLUDE_ASM(fldVec3Normalize); // long double fldVec3Normalize(_VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(fldQuatMakeRotationArc); // void fldQuatMakeRotationArc(_VmathQuat *pQuat, _VmathVector3 *pVecA, _VmathVector3 *pVecB)
-INCLUDE_ASM(fldVec3Modulate); // void fldVec3Modulate(_VmathVector3 *pDst, float rate, _VmathVector3 *pVecA, _VmathVector3 *pVecB)
-INCLUDE_ASM(fldVec3Rotate); // void fldVec3Rotate(_VmathVector3 *pDst, float rate, _VmathVector3 *pVecA, _VmathVector3 *pVecB)
-INCLUDE_ASM(fldMiscGetSignedAngleXZ); // float fldMiscGetSignedAngleXZ(fldMiscPointResult *, fldMiscPointResult *)
-INCLUDE_ASM(fldMiscLerpVec3); // void fldMiscLerpVec3(fldMiscPointResult *, fldMiscPointResult *, fldMiscPointResult *, float)
-INCLUDE_ASM(fldMiscCopyCameraInterpParam); // void fldMiscCopyCameraInterpParam(fldMiscInterpParam *, fldMiscInterpParam *)
-INCLUDE_ASM(fldMatrix4GetYAxis); // void fldMatrix4GetYAxis(_VmathVector3 *pDst, _VmathMatrix4 *pMtx)
-INCLUDE_ASM(fldMatrix4GetZAxis); // void fldMatrix4GetZAxis(_VmathVector3 *pDst, _VmathMatrix4 *pMtx)
-INCLUDE_ASM(fldMatrix4GetPos); // void fldMatrix4GetPos(_VmathVector3 *pDst, _VmathMatrix4 *pMtx)
-INCLUDE_ASM(fldMatrix4GetRot); // __int64 fldMatrix4GetRot(_VmathQuat *, _VmathMatrix4 *)
-INCLUDE_ASM(fldMiscRotateVec3); // float fldMiscRotateVec3(float *a1, _VmathMatrix4 *a2, float *a3)
-INCLUDE_ASM(fldMiscTransformPoint); // void fldMiscTransformPoint(fldMiscPointResult *out, struct fldMiscTransform *m, struct fldMiscVec3 *in)
-INCLUDE_ASM(fldVec3MakeOrientation); // __int64 fldVec3MakeOrientation(_VmathVector3 *, _VmathQuat *)
-INCLUDE_ASM(fldVec3SubXZPlane); // void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 *pSrc1)
-INCLUDE_ASM(fldMiscGetLengthXZ); // long double fldMiscGetLengthXZ(fldMiscVec3 *, double, long double)
-INCLUDE_ASM(fldQuatMakeFromEuler); // void fldQuatMakeFromEuler(_VmathQuat *pDst, float pitch, float yaw, float roll)
-INCLUDE_ASM(fldQuatSquad); // void fldQuatSquad(float *, float *, float *, float *, float *, float, long double, long double, long double)
-INCLUDE_ASM(fldMiscQuatSlerp); // void fldMiscQuatSlerp(fldSplineCtrl *, fldQuatRaw *, fldSplineCtrl *, float)
-INCLUDE_ASM(fldMiscColorLerp); // __int64 fldMiscColorLerp(__int64 from, __int64 to, float t)
-INCLUDE_ASM(fldMiscRGBAFloatLerpHSL); // void fldMiscRGBAFloatLerpHSL(gfdRGBAFloat *, gfdRGBAFloat *, gfdRGBAFloat *, float)
-INCLUDE_ASM(fldMiscRGBAFloatToHSL); // __n128 fldMiscRGBAFloatToHSL(gfdRGBAFloat *a1, gfdHSL *a2)
-INCLUDE_ASM(fldMiscHSLToRGBAFloat); // __int64 fldMiscHSLToRGBAFloat(_QWORD, gfdRGBAFloat *)
-INCLUDE_ASM(fldRingBufCreate); // fldRingBuf_t *fldRingBufCreate(unsigned int size, unsigned int count)
-INCLUDE_ASM(j_gfdMemFree_14); // __int64 j_gfdMemFree_14(__int64 a1)
-INCLUDE_ASM(fldRingBufReset); // _DWORD *fldRingBufReset(fldRingBuf_t *result)
-INCLUDE_ASM(fldMiscRingBufGetDataPtr); // fldBreadCrumb *fldMiscRingBufGetDataPtr(fldRingBuf_t *, _QWORD)
-INCLUDE_ASM(fldMiscRingBufGetAssign); // unsigned __int16 fldMiscRingBufGetAssign(fldRingBuf_t *)
-INCLUDE_ASM(fldRingBufAddData); // fldMiscPosEntry *fldRingBufAddData(fldRingBuf_t *)
-INCLUDE_ASM(fldDataPtrCreate); // __int64 fldDataPtrCreate(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldDataPtrClone); // fldDataPtr_t *fldDataPtrClone(fldDataPtr_t *pDataPtr)
-INCLUDE_ASM(fldDataPtrRelease); // void fldDataPtrRelease(fldDataPtr_t *pDataPtr)
-INCLUDE_ASM(fldReqFileRead); // int *fldReqFileRead(char *)
-INCLUDE_ASM(fldReqExistFileRead); // void *fldReqExistFileRead(char *pFileName)
-INCLUDE_ASM(fldCalcSplineScalar); // float fldCalcSplineScalar(fldSplineCtrl *ctrl, float t)
-INCLUDE_ASM(fldCalcSplineVec); // float *fldCalcSplineVec(fldPoint3 *, fldMiscPointResult *, fldMiscTransform *, float)
-INCLUDE_ASM(fldGetBitONCount); // int fldGetBitONCount(unsigned int x)
-INCLUDE_ASM(fldMiscGetRandom); // __int64 fldMiscGetRandom(__int64 a1)
-INCLUDE_ASM(fldMiscRandFloat); // float fldMiscRandFloat(float a1)
-INCLUDE_ASM(fldAlertEffStart); // gfdTask *fldAlertEffStart(gfdTask *parent)
-INCLUDE_ASM(fldAlertEffUpdate); // __int64 fldAlertEffUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldMiscTaskFreeWork); // void fldMiscTaskFreeWork(gfdTask *)
-INCLUDE_ASM(fldMiscAlertEffCreate); // fldMisc_AEC500_ret_t *fldMiscAlertEffCreate(gfdTask *a1)
-INCLUDE_ASM(fldSetSlotActive); // void fldSetSlotActive(fldSlotEntry *, char)
-INCLUDE_ASM(fldAlertEffEnd); // void fldAlertEffEnd(gfdTask *id)
-INCLUDE_ASM(fldAlertEffSetPower); // __int64 fldAlertEffSetPower(gfdTask *, float)
-INCLUDE_ASM(fldAlertEffSetSpeed); // __int64 fldAlertEffSetSpeed(gfdTask *, float)
-INCLUDE_ASM(fldTaskSetVisible); // __int64 fldTaskSetVisible(gfdTask *result, char a2)
-INCLUDE_ASM(fldAstFacilFindEntry); // unsigned __int16 *fldAstFacilFindEntry(unsigned __int16 a1)
-INCLUDE_ASM(fldLocalAstFacilCheckAvailable); // __int64 fldLocalAstFacilCheckAvailable(fldLocalAstFacilEntry *)
-INCLUDE_ASM(fldAstFacilCheckAvailableById); // __int64 fldAstFacilCheckAvailableById(__int64 a1)
-INCLUDE_ASM(fldEnvFadeCalc); // void fldEnvFadeCalc(fldEnvFadeIn *, fldEnvFadeOut *)
-INCLUDE_ASM(fldQuatSquadCtrlPoint); // void fldQuatSquadCtrlPoint(struct fldSquadQuat *out, struct fldSquadQuat *q0, struct fldSquadQuat *q1, struct fldSquadCtrl *q2)
+INCLUDE_ASM(fldMiscPathGetBaseName);
+INCLUDE_ASM(fldMiscPathStripExtension);
+INCLUDE_ASM(fldMiscMeshVisible);
+INCLUDE_ASM(objectHierarchySetting);
+INCLUDE_ASM(fldMiscNodeVisible);
+INCLUDE_ASM(fldMiscMeshCulled);
+INCLUDE_ASM(fldMiscObjectHierarchySet);
+INCLUDE_ASM(fldMiscSetMeshCollision);
+INCLUDE_ASM(meshHierarchyCollisionSetting);
+INCLUDE_ASM(fldMiscGetCameraCollisObj);
+INCLUDE_ASM(fldMiscSetNodeCollision);
+INCLUDE_ASM(fldMiscCreateCoverMesh);
+INCLUDE_ASM(fldMiscRemoveCoverMesh);
+INCLUDE_ASM(fldMiscMeshResetEffect);
+INCLUDE_ASM(fldMiscMeshClearAnimEffect);
+INCLUDE_ASM(fldMiscSetMeshEffectSpeed);
+INCLUDE_ASM(fldMiscMeshEffectExecFunc);
+INCLUDE_ASM(fldMiscMeshSetLight);
+INCLUDE_ASM(fldMiscLightContainerSet);
+INCLUDE_ASM(fldMiscMeshFindNodeByHelperID_0);
+INCLUDE_ASM(fldMiscMeshFindNodeByName);
+INCLUDE_ASM(fldMiscMeshCopyPhysics);
+INCLUDE_ASM(fldMiscMeshSetCulled);
+INCLUDE_ASM(fldMiscGetEulerX);
+INCLUDE_ASM(fldMiscGetEulerPitch);
+INCLUDE_ASM(fldMiscGetEulerY);
+INCLUDE_ASM(fldMiscGetEulerYaw);
+INCLUDE_ASM(fldMiscGetEulerZ);
+INCLUDE_ASM(fldMiscGetEulerRoll);
+INCLUDE_ASM(fldMiscAdjustDeg180);
+INCLUDE_ASM(fldCalcRateLinear);
+INCLUDE_ASM(fldCalcRateAcc);
+INCLUDE_ASM(fldCalcRateDec);
+INCLUDE_ASM(fldCalcRateSigmoid);
+INCLUDE_ASM(fldCalcRateWave);
+INCLUDE_ASM(fldCalcRateQuintic);
+INCLUDE_ASM(fldMiscNop);
+INCLUDE_ASM(fldVec2Normalize);
+INCLUDE_ASM(fldVec3Normalize);
+INCLUDE_ASM(fldQuatMakeRotationArc);
+INCLUDE_ASM(fldVec3Modulate);
+INCLUDE_ASM(fldVec3Rotate);
+INCLUDE_ASM(fldMiscGetSignedAngleXZ);
+INCLUDE_ASM(fldMiscLerpVec3);
+INCLUDE_ASM(fldMiscCopyCameraInterpParam);
+INCLUDE_ASM(fldMatrix4GetYAxis);
+INCLUDE_ASM(fldMatrix4GetZAxis);
+INCLUDE_ASM(fldMatrix4GetPos);
+INCLUDE_ASM(fldMatrix4GetRot);
+INCLUDE_ASM(fldMiscRotateVec3);
+INCLUDE_ASM(fldMiscTransformPoint);
+INCLUDE_ASM(fldVec3MakeOrientation);
+INCLUDE_ASM(fldVec3SubXZPlane);
+INCLUDE_ASM(fldMiscGetLengthXZ);
+INCLUDE_ASM(fldQuatMakeFromEuler);
+INCLUDE_ASM(fldQuatSquad);
+INCLUDE_ASM(fldMiscQuatSlerp);
+INCLUDE_ASM(fldMiscColorLerp);
+INCLUDE_ASM(fldMiscRGBAFloatLerpHSL);
+INCLUDE_ASM(fldMiscRGBAFloatToHSL);
+INCLUDE_ASM(fldMiscHSLToRGBAFloat);
+INCLUDE_ASM(fldRingBufCreate);
+INCLUDE_ASM(j_gfdMemFree_14);
+INCLUDE_ASM(fldRingBufReset);
+INCLUDE_ASM(fldMiscRingBufGetDataPtr);
+u16 fldMiscRingBufGetAssign(fldRingBuf_t *a0)
+{
+    return a0->assign;
+}
+
+INCLUDE_ASM(fldRingBufAddData);
+INCLUDE_ASM(fldDataPtrCreate);
+INCLUDE_ASM(fldDataPtrClone);
+INCLUDE_ASM(fldDataPtrRelease);
+INCLUDE_ASM(fldReqFileRead);
+INCLUDE_ASM(fldReqExistFileRead);
+INCLUDE_ASM(fldCalcSplineScalar);
+INCLUDE_ASM(fldCalcSplineVec);
+INCLUDE_ASM(fldGetBitONCount);
+INCLUDE_ASM(fldMiscGetRandom);
+INCLUDE_ASM(fldMiscRandFloat);
+INCLUDE_ASM(fldAlertEffStart);
+INCLUDE_ASM(fldAlertEffUpdate);
+INCLUDE_ASM(fldMiscTaskFreeWork);
+INCLUDE_ASM(fldMiscAlertEffCreate);
+INCLUDE_ASM(fldSetSlotActive);
+INCLUDE_ASM(fldAlertEffEnd);
+INCLUDE_ASM(fldAlertEffSetPower);
+INCLUDE_ASM(fldAlertEffSetSpeed);
+INCLUDE_ASM(fldTaskSetVisible);
+INCLUDE_ASM(fldAstFacilFindEntry);
+INCLUDE_ASM(fldLocalAstFacilCheckAvailable);
+INCLUDE_ASM(fldAstFacilCheckAvailableById);
+INCLUDE_ASM(fldEnvFadeCalc);
+INCLUDE_ASM(fldQuatSquadCtrlPoint);

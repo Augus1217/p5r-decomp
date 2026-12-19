@@ -1,6 +1,37 @@
 #include "include_asm.h"
 #include "app/battle/result/btlResultRenderMisc.h"
 
-INCLUDE_ASM(btlResultRenderStringEx); // void btlResultRenderStringEx(long double a_fX, long double a_fY, long double a_fZ, unsigned int a_nColor, char a_style, int a_flag, char *a_str)
-INCLUDE_ASM(btlResultRenderStringFrEx); // void btlResultRenderStringFrEx(__int64 a1, __int64 a2, __int64 a3, __int64 a4, float a5, float a6, double a7)
-INCLUDE_ASM(btlResultRenderColorBoxEx); // void btlResultRenderColorBoxEx(gfdRect *a_pRect, long double a_fZ, int a_nColor)
+INCLUDE_ASM(btlResultRenderStringEx);
+#ifdef NON_MATCHING
+// 31/38 words differ
+void btlResultRenderStringFrEx(s64 rgba, s64 style, s64 pstr, s64 flag, f32 x, f32 y, f64 z)
+{
+    f32 scale;
+
+    if (pstr == 0)
+    {
+        return;
+    }
+    scale = btlResultGetStringScale();
+    frFontDrawEx(x * scale, y * btlResultGetStringScale(), (f32)z, (u32)rgba, 0, (char)style, (char *)pstr, (s32)flag, 0);
+}
+
+#else
+INCLUDE_ASM(btlResultRenderStringFrEx);
+#endif
+
+#ifdef NON_MATCHING
+// 24/26 words differ
+void btlResultRenderColorBoxEx(gfdRect *pRect, long double fZ, s32 nColor)
+{
+    u32 color;
+
+    color = __builtin_bswap32(nColor);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+    shdPrimRectangle2DCurrentPrio(&color, pRect, 0, (f32)fZ);
+}
+
+#else
+INCLUDE_ASM(btlResultRenderColorBoxEx);
+#endif

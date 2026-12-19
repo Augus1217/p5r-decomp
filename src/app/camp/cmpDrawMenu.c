@@ -1,29 +1,33 @@
 #include "include_asm.h"
 #include "app/camp/cmpDrawMenu.h"
 
-INCLUDE_ASM(cmpDrawItemMarkers); // __int64 cmpDrawItemMarkers(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, double a7)
-INCLUDE_ASM(cmpChatListUpdate); // void cmpChatListUpdate(cmpCalendarMarkWork *, unsigned __int8, unsigned int, unsigned __int8, float, float, long double)
-INCLUDE_ASM(cmpCalendarCursorDraw); // void cmpCalendarCursorDraw(cmpCalendarCursorWork *, unsigned __int8, float, float, float, float)
-INCLUDE_ASM(cmpCampQuestDrawCallback); // void cmpCampQuestDrawCallback(void *pData, void *pUserData)
-INCLUDE_ASM(cmpDrawReleaseLayoutRefs); // unsigned int *cmpDrawReleaseLayoutRefs(unsigned int **refs)
-INCLUDE_ASM(cmpDrawReleaseSceneRefs); // unsigned int *cmpDrawReleaseSceneRefs(unsigned int **refs)
-INCLUDE_ASM(cmpQuestSequence); // __int64 cmpQuestSequence(int *, _BYTE *, cmpCampQuestSeqState *, cmpCampQuestSeqContext *)
-INCLUDE_ASM(cmpListObjectInit); // void cmpListObjectInit(cmpListObjectWork *, __int64)
-INCLUDE_ASM(cmpDrawMenuInit); // unsigned int *cmpDrawMenuInit(__int64 *, cmpDrawListParams *)
-INCLUDE_ASM(cmpDrawMenuReleaseRows); // unsigned int *cmpDrawMenuReleaseRows(cmpDrawMenu *)
-INCLUDE_ASM(cmpDrawMenuGetRow); // void __usercall cmpDrawMenuGetRow(cmpDrawMenu *a1, _QWORD *a2)
-INCLUDE_ASM(cmpDrawMenuGetRowRef); // __int64 cmpDrawMenuGetRowRef(struct cmpDrawMenu *menu)
-INCLUDE_ASM(cmpDrawMenuCreateLbrbSwitch); // unsigned int *cmpDrawMenuCreateLbrbSwitch(cmpDrawMenu *)
-INCLUDE_ASM(cmpDrawMenuCreateLrSwitch); // unsigned int *cmpDrawMenuCreateLrSwitch(cmpDrawMenu *)
-INCLUDE_ASM(cmpDrawMenuSetupBackKeyhelp); // unsigned int *cmpDrawMenuSetupBackKeyhelp(cmpDrawMenu *)
-INCLUDE_ASM(cmpDrawMenuGetLrSwitch); // void __usercall cmpDrawMenuGetLrSwitch(cmpDrawMenu *a1, _QWORD *a2)
-INCLUDE_ASM(cmpDrawMenuRebind); // __int64 cmpDrawMenuRebind(cmpDrawMenu *, __int64)
-INCLUDE_ASM(cmpDrawMenuRelease); // __int64 cmpDrawMenuRelease(cmpDrawMenu *)
-INCLUDE_ASM(cmpDrawMenuCreateLlSwitch); // unsigned int *cmpDrawMenuCreateLlSwitch(cmpDrawMenu *)
-INCLUDE_ASM(cmpDrawMenuBuildList); // unsigned int *cmpDrawMenuBuildList(cmpDrawMenu *, cmpCommuMenuWork *)
-INCLUDE_ASM(cmpDrawMenuSetupOkBackKeyhelp); // __int64 cmpDrawMenuSetupOkBackKeyhelp(cmpDrawMenu *, __int64)
-INCLUDE_ASM(cmpDrawMenuReleaseSwitches); // __int64 cmpDrawMenuReleaseSwitches(cmpDrawMenu *)
-INCLUDE_ASM(cmpDrawMenuGetLlSwitch); // void __usercall cmpDrawMenuGetLlSwitch(cmpDrawMenu *a1, _QWORD *a2)
-INCLUDE_ASM(cmpDrawMenuGetListView); // void __usercall cmpDrawMenuGetListView(cmpDrawMenu *a1, _QWORD *a2)
-INCLUDE_ASM(cmpMiscGetSubBlock); // __int64 cmpMiscGetSubBlock(__int64 base)
-INCLUDE_ASM(j_cmpDrawMenuBuildList); // __int64 j_cmpDrawMenuBuildList(__int64 a1, __int64 a2)
+INCLUDE_ASM(cmpDrawItemMarkers);
+INCLUDE_ASM(cmpChatListUpdate);
+INCLUDE_ASM(cmpCalendarCursorDraw);
+INCLUDE_ASM(cmpCampQuestDrawCallback);
+INCLUDE_ASM(cmpDrawReleaseLayoutRefs);
+INCLUDE_ASM(cmpDrawReleaseSceneRefs);
+INCLUDE_ASM(cmpQuestSequence);
+INCLUDE_ASM(cmpListObjectInit);
+INCLUDE_ASM(cmpDrawMenuInit);
+INCLUDE_ASM(cmpDrawMenuReleaseRows);
+INCLUDE_ASM(cmpDrawMenuGetRow);
+INCLUDE_ASM(cmpDrawMenuGetRowRef);
+INCLUDE_ASM(cmpDrawMenuCreateLbrbSwitch);
+INCLUDE_ASM(cmpDrawMenuCreateLrSwitch);
+INCLUDE_ASM(cmpDrawMenuSetupBackKeyhelp);
+INCLUDE_ASM(cmpDrawMenuGetLrSwitch);
+INCLUDE_ASM(cmpDrawMenuRebind);
+INCLUDE_ASM(cmpDrawMenuRelease);
+INCLUDE_ASM(cmpDrawMenuCreateLlSwitch);
+INCLUDE_ASM(cmpDrawMenuBuildList);
+INCLUDE_ASM(cmpDrawMenuSetupOkBackKeyhelp);
+INCLUDE_ASM(cmpDrawMenuReleaseSwitches);
+INCLUDE_ASM(cmpDrawMenuGetLlSwitch);
+INCLUDE_ASM(cmpDrawMenuGetListView);
+s64 cmpMiscGetSubBlock(s64 a1)
+{
+    return a1 + 88;
+}
+
+INCLUDE_ASM(j_cmpDrawMenuBuildList);

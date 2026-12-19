@@ -1,214 +1,236 @@
 #include "include_asm.h"
 #include "app/system/font/itfMesManager.h"
+#include "app/system/font/itfBacklog.h"
+#include "app/system/font/itfChat.h"
+#include "app/system/font/itfMsgProcWindow.h"
 
-INCLUDE_ASM(itfMesManagerTaskUpdate); // unsigned __int64 itfMesManagerTaskUpdate(itfMesManagerTaskWork *, int, long double)
-INCLUDE_ASM(itfBacklogDrawDateIcon); // __int64 itfBacklogDrawDateIcon(__int64 a1, __int64 a2, __int64 a3, float a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(itfMsgDrawOutlinePoly); // __int64 itfMsgDrawOutlinePoly(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(itfMesManagerDrawMessageFrame); // __int64 itfMesManagerDrawMessageFrame(__int64 a1, float a2, float a3, float a4, float a5, float a6, float a7)
-INCLUDE_ASM(itfMesManagerDrawSelectFrame); // void itfMesManagerDrawSelectFrame(int a1, int a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9)
-INCLUDE_ASM(itfMsgSetSprite); // __int64 itfMsgSetSprite(sprWork_s *a1, int a2, int a3, unsigned int a4, char a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12)
-INCLUDE_ASM(itfBacklogDrawWindow); // void itfBacklogDrawWindow(__int64, itfBacklogDrawWork *)
-INCLUDE_ASM(itfChatDrawWindow); // void itfChatDrawWindow(__int64, itfChatDrawState *)
-INCLUDE_ASM(itfMesManagerGetOffsetPtr); // char *itfMesManagerGetOffsetPtr(unsigned int *pOffset)
-INCLUDE_ASM(itfMesManagerCreateWindowInput); // __int64 itfMesManagerCreateWindowInput(itfMesManagerFlagWork *)
-INCLUDE_ASM(itfMesManagerSetRef); // void itfMesManagerSetRef(unsigned int *, __int64 *)
-INCLUDE_ASM(itfMesManagerReleaseRef); // unsigned int *itfMesManagerReleaseRef(itfMesManagerWork *)
-INCLUDE_ASM(itfMesManagerGetListPtr); // __int64 itfMesManagerGetListPtr(__int64 a1)
-INCLUDE_ASM(itfMesManagerReleaseRefs); // unsigned int *itfMesManagerReleaseRefs(itfMesManagerRefList *)
-INCLUDE_ASM(itfMesManagerCreateSelectInput); // __int64 itfMesManagerCreateSelectInput(void *a1, __int64 a2)
-INCLUDE_ASM(itfMesManagerUpdateSelectItemQuads); // __int64 itfMesManagerUpdateSelectItemQuads(itfMesManagerRequestWork *)
-INCLUDE_ASM(itfMesManagerUpdateSelectSlotRects); // void itfMesManagerUpdateSelectSlotRects(itfMesManagerRequestWork *)
-INCLUDE_ASM(itfMesManagerSetSelectRect); // void itfMesManagerSetSelectRect(itfMesManagerSelectDraw *, int, float *, float, float, float)
-INCLUDE_ASM(itfMesManagerUpdateRequestPos); // void itfMesManagerUpdateRequestPos(itfMesManagerRequestPosWork *, float, float, float)
-INCLUDE_ASM(itfMesManagerSetKeyhelpRect); // void itfMesManagerSetKeyhelpRect(unsigned int *, int, itfMesManagerQuad *, float, float)
-INCLUDE_ASM(itfMesMngMessage); // int itfMesMngMessage()
-INCLUDE_ASM(itfMesManagerBeginWindow); // __int64 itfMesManagerBeginWindow(_DWORD, __int16, int)
-INCLUDE_ASM(itfMesMngRequestMessage); // __int64 itfMesMngRequestMessage(__int64 a1, void *a2, __int64 a3)
-INCLUDE_ASM(itfMesMngMessage_SYSTEM); // int itfMesMngMessage_SYSTEM()
-INCLUDE_ASM(itfMesMngMarkBitStat); // void itfMesMngMarkBitStat(int id, unsigned int flag)
-INCLUDE_ASM(itfMesMngMsgWndCls); // void itfMesMngMsgWndCls(int msgid)
-INCLUDE_ASM(itfMesMngClearBitStat); // void itfMesMngClearBitStat(int id, unsigned int flag)
-INCLUDE_ASM(itfMesMngMessage_TUTORIAL); // int itfMesMngMessage_TUTORIAL()
-INCLUDE_ASM(itfMesManagerStartTutorial); // __int64 itfMesManagerStartTutorial(unsigned int, itfMesManagerRequest *, unsigned int, int, int)
-INCLUDE_ASM(scrCommand_MSG_PERFORMANCE); // __int64 scrCommand_MSG_PERFORMANCE()
-INCLUDE_ASM(scrCommand_MSG_TRIVIA); // __int64 scrCommand_MSG_TRIVIA()
-INCLUDE_ASM(itfMesMngMessage_SELECT); // int itfMesMngMessage_SELECT()
-INCLUDE_ASM(itfMesManagerSetSelectNo); // void itfMesManagerSetSelectNo(unsigned int slot, int)
-INCLUDE_ASM(itfMesMngRequestSelect); // int itfMesMngRequestSelect(int id, int select)
-INCLUDE_ASM(itfMesManagerFlagUpdate); // __int64 itfMesManagerFlagUpdate(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfMesMngRequestSelectRelease); // void itfMesMngRequestSelectRelease(int id)
-INCLUDE_ASM(itfMesMngMessage_CAPTION); // int itfMesMngMessage_CAPTION()
-INCLUDE_ASM(itfMesMngMessage_MIND); // int itfMesMngMessage_MIND()
-INCLUDE_ASM(scrCommand_MSG_DEVIL); // __int64 scrCommand_MSG_DEVIL()
-INCLUDE_ASM(itfMesMngGetPhase); // int itfMesMngGetPhase(int msgid)
-INCLUDE_ASM(itfMesMngSetPhase); // void itfMesMngSetPhase(int msgid, int phase)
-INCLUDE_ASM(itfMesMngSelect); // int itfMesMngSelect()
-INCLUDE_ASM(itfMesMngSelectTimeLimit); // int itfMesMngSelectTimeLimit()
-INCLUDE_ASM(itfMesMngGetSelPhase); // int itfMesMngGetSelPhase(int msgid)
-INCLUDE_ASM(itfMesMngSetSelPhase); // void itfMesMngSetSelPhase(int msgid, int phase)
-INCLUDE_ASM(itfMesMngGetSelectNo); // int itfMesMngGetSelectNo(int msgid)
-INCLUDE_ASM(itfMesManagerGetSelectState); // int itfMesManagerGetSelectState(unsigned int slot)
-INCLUDE_ASM(itfMesManagerGetSelectNo); // int itfMesManagerGetSelectNo(unsigned int slot)
-INCLUDE_ASM(itfMesMngMaskSelect); // int itfMesMngMaskSelect()
-INCLUDE_ASM(scrCommand_SEL_OPEN); // __int64 scrCommand_SEL_OPEN()
-INCLUDE_ASM(scrCommand_SEL_SELNO); // __int64 scrCommand_SEL_SELNO()
-INCLUDE_ASM(itfMesMngSetSelect); // void itfMesMngSetSelect(int id, int selno)
-INCLUDE_ASM(itfMesMngOpenWindow); // int itfMesMngOpenWindow()
-INCLUDE_ASM(itfMesMngCloseWindow); // int itfMesMngCloseWindow()
-INCLUDE_ASM(itfMesMngSetVarScr); // int itfMesMngSetVarScr()
-INCLUDE_ASM(itfMesMngSetVar); // void itfMesMngSetVar(int id, int index, int num, int type)
-INCLUDE_ASM(itfMesMngSelectDefKey); // int itfMesMngSelectDefKey()
-INCLUDE_ASM(itfMesMngSetSelectDefKey); // int itfMesMngSetSelectDefKey(int id, int key, int index)
-INCLUDE_ASM(itfMesMngMessageRef); // int itfMesMngMessageRef()
-INCLUDE_ASM(itfMesMngSetPosWindow); // int itfMesMngSetPosWindow()
-INCLUDE_ASM(itfMesMngResetPosWindow); // int itfMesMngResetPosWindow()
-INCLUDE_ASM(cmmCommand_MSG_BACKLOG_PAUSE_ON); // __int64 cmmCommand_MSG_BACKLOG_PAUSE_ON()
-INCLUDE_ASM(cmmCommand_MSG_BACKLOG_PAUSE_OFF); // __int64 cmmCommand_MSG_BACKLOG_PAUSE_OFF()
-INCLUDE_ASM(itfMesManagerSetPendingId); // void itfMesManagerSetPendingId(int id)
-INCLUDE_ASM(itfMesManagerSetPendingPage); // void itfMesManagerSetPendingPage(int page)
-INCLUDE_ASM(itfMesManagerGetPendingId); // int itfMesManagerGetPendingId()
-INCLUDE_ASM(itfMesManagerGetPendingPage); // int itfMesManagerGetPendingPage()
-INCLUDE_ASM(itfMesMngPadModeOn); // void itfMesMngPadModeOn(unsigned int padMode)
-INCLUDE_ASM(itfMesMngPadModeOff); // void itfMesMngPadModeOff(unsigned int Mode)
-INCLUDE_ASM(itfMesMngInitialize); // int itfMesMngInitialize(itfMesManager *)
-INCLUDE_ASM(itfMesMngCreateHandle); // Instance_t *itfMesMngCreateHandle(itfMesBlockHeader *)
-INCLUDE_ASM(itfMesMngExistID); // char itfMesMngExistID(int id)
-INCLUDE_ASM(itfMesMngResourceGetSize); // __int64 itfMesMngResourceGetSize(__int64 a1)
-INCLUDE_ASM(itfMesMngResourceGetData); // __int64 itfMesMngResourceGetData(__int64 a1)
-INCLUDE_ASM(itfMesManagerGetMessageCount); // __int64 itfMesManagerGetMessageCount(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfGetMessageNo_DATA); // int itfGetMessageNo_DATA(itfMesMessageRef *)
-INCLUDE_ASM(itfMesMngRelease); // void itfMesMngRelease(int id)
-INCLUDE_ASM(DestructFlow); // void DestructFlow(itfMesFlow *)
-INCLUDE_ASM(itfMesManagerIsSelectReady); // int itfMesManagerIsSelectReady(unsigned int slot)
-INCLUDE_ASM(itfMesMngGetProcedure); // itfMsgProcedure_s *itfMesMngGetProcedure(int id)
-INCLUDE_ASM(itfMesGetDataPtrImmediate); // unsigned __int8 *itfMesGetDataPtrImmediate(itfMesDataHeader *)
-INCLUDE_ASM(itfMesGetStringDICImmediate); // int itfMesGetStringDICImmediate(unsigned __int8 *pString, itfMessageManager *, int messageNo, int pageNo)
-INCLUDE_ASM(itfMesManagerGetMessageText); // const char *itfMesManagerGetMessageText(unsigned int slot, unsigned int msgIndex)
-INCLUDE_ASM(itfMesMngGetMsgNoByLabel); // int itfMesMngGetMsgNoByLabel(unsigned int slot, const char *label)
-INCLUDE_ASM(itfMesManagerFindMsgNoBySuffix); // int itfMesManagerFindMsgNoBySuffix(unsigned int slot, const char *suffix)
-INCLUDE_ASM(itfMesManagerIsChatEnabled); // int itfMesManagerIsChatEnabled()
-INCLUDE_ASM(itfMesManagerSetFontGameData); // __int64 itfMesManagerSetFontGameData(itfMesManagerRequestTable_t *)
-INCLUDE_ASM(ReadytoMessage); // void ReadytoMessage(Instance_t *pinst)
-INCLUDE_ASM(itfMesManagerIsChatVisible); // int itfMesManagerIsChatVisible()
-INCLUDE_ASM(itfMesMngChatDrawCheck); // char itfMesMngChatDrawCheck()
-INCLUDE_ASM(itfMesManagerCreateRequest); // __int64 itfMesManagerCreateRequest(__int64 a1)
-INCLUDE_ASM(GetFontHandleUnitEx); // frFontLineHead *GetFontHandleUnitEx(__int64 a1, unsigned int *a2, int a3, unsigned int a4, int a5, int a6, int a7, int a8, char a9, unsigned __int8 a10)
-INCLUDE_ASM(itfMesManagerUpdateRequest); // __int64 itfMesManagerUpdateRequest(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfMesMngSetMesPosition); // __int64 itfMesMngSetMesPosition(int slot, int x, int y)
-INCLUDE_ASM(itfMesMngGetStat); // unsigned int itfMesMngGetStat(int id)
-INCLUDE_ASM(itfMesManagerGetStatus); // __int64 itfMesManagerGetStatus(int slot)
-INCLUDE_ASM(itfMesMngSetVarImmediate); // void itfMesMngSetVarImmediate(int id, int index, char *pstr)
-INCLUDE_ASM(itfMesMngSetVarINT32Immediate); // void itfMesMngSetVarINT32Immediate(int id, int index, int value)
-INCLUDE_ASM(itfMesMngGetDataPtrImmediate); // unsigned __int8 *itfMesMngGetDataPtrImmediate(int id, int message, int page)
-INCLUDE_ASM(itfMesMngGetWidth); // int itfMesMngGetWidth(int id, int message, int page)
-INCLUDE_ASM(itfMesMngInitializeManager); // void itfMesMngInitializeManager()
-INCLUDE_ASM(itfMesManagerUpdateMain); // __int64 itfMesManagerUpdateMain(gfdTask *)
-INCLUDE_ASM(itfMesManagerTaskDestroy); // __int64 itfMesManagerTaskDestroy(gfdTask *)
-INCLUDE_ASM(itfMesManagerSetFlags); // void itfMesManagerSetFlags(__int64)
-INCLUDE_ASM(itfMesMngClearBitStatManager); // void itfMesMngClearBitStatManager(__int64)
-INCLUDE_ASM(itfMesMngGetStatManager); // int itfMesMngGetStatManager()
-INCLUDE_ASM(itfMesManagerSetSkip); // void itfMesManagerSetSkip(__int64, unsigned int)
-INCLUDE_ASM(itfMesManagerSetSkipCurrent); // void itfMesManagerSetSkipCurrent(__int64)
-INCLUDE_ASM(itfGetMessageNo); // unsigned int itfGetMessageNo(int id)
-INCLUDE_ASM(itfMesManagerGetSlotLineCount); // __int64 itfMesManagerGetSlotLineCount(__int64 a1)
-INCLUDE_ASM(itfMesMngGetMessageFont); // _FRQ *itfMesMngGetMessageFont(int id)
-INCLUDE_ASM(itfMesMngGetSpeakerFont); // _FRQ *itfMesMngGetSpeakerFont(int id)
-INCLUDE_ASM(itfMesMngGetSelectFont); // _FRQ *itfMesMngGetSelectFont(int id)
-INCLUDE_ASM(itfMesMngGetSelectLines); // __int16 itfMesMngGetSelectLines(int id)
-INCLUDE_ASM(itfCreateFontFromIndex); // _FRQ *itfCreateFontFromIndex(float x, float y, float z, unsigned int rgba, int style, int colno, int id, int Index)
-INCLUDE_ASM(itfGetFontFromIndexEx); // _FRQ *itfGetFontFromIndexEx(float x, float y, float z, unsigned int rgba, int style, int colno, int State, int id, int Index)
-INCLUDE_ASM(itfCreateFontFromIndexEx); // _FRQ *itfCreateFontFromIndexEx(float x, float y, float z, unsigned int rgba, int style, int colno, int State, int id, int Index)
-INCLUDE_ASM(itfFontDraw); // _FRQ *itfFontDraw(float x, float y, float z, unsigned int rgba, int style, int colno, int State, int id, int message)
-INCLUDE_ASM(itfFontDrawRotate); // _FRQ *itfFontDrawRotate(float x, float y, float z, unsigned int rgba, float rot, int style, int colno, int State, int id, int message)
-INCLUDE_ASM(itfFontDrawOT); // _FRQ *itfFontDrawOT(float x, float y, float z, unsigned int rgba, int style, int colno, int State, int id, int message, shdOt_t *ot)
-INCLUDE_ASM(itfMessageSpeakerDraw); // __int64 itfMessageSpeakerDraw(unsigned int a1, int a2, unsigned __int8 a3, char a4, int a5, unsigned int a6, float *a7, float a8, float a9, float a10)
-INCLUDE_ASM(itfMesManagerGetRequest); // __int64 itfMesManagerGetRequest(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(itfMesManagerSetRequestPos); // __int64 itfMesManagerSetRequestPos(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7)
-INCLUDE_ASM(itfMesManagerExecTag); // __int64 itfMesManagerExecTag(unsigned int slot, unsigned int page, __int64 a3, __int64 a4)
-INCLUDE_ASM(itfMesManagerSearchTag); // __int64 itfMesManagerSearchTag(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(itfMesManagerSearchMessageTag); // __int64 itfMesManagerSearchMessageTag(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+INCLUDE_ASM(itfMesManagerTaskUpdate);
+INCLUDE_ASM(itfBacklogDrawDateIcon);
+INCLUDE_ASM(itfMsgDrawOutlinePoly);
+INCLUDE_ASM(itfMesManagerDrawMessageFrame);
+INCLUDE_ASM(itfMesManagerDrawSelectFrame);
+INCLUDE_ASM(itfMsgSetSprite);
+INCLUDE_ASM(itfBacklogDrawWindow);
+INCLUDE_ASM(itfChatDrawWindow);
+INCLUDE_ASM(itfMesManagerGetOffsetPtr);
+INCLUDE_ASM(itfMesManagerCreateWindowInput);
+INCLUDE_ASM(itfMesManagerSetRef);
+INCLUDE_ASM(itfMesManagerReleaseRef);
+s64 itfMesManagerGetListPtr(s64 a1)
+{
+    return a1 + 56;
+}
+
+INCLUDE_ASM(itfMesManagerReleaseRefs);
+INCLUDE_ASM(itfMesManagerCreateSelectInput);
+INCLUDE_ASM(itfMesManagerUpdateSelectItemQuads);
+INCLUDE_ASM(itfMesManagerUpdateSelectSlotRects);
+INCLUDE_ASM(itfMesManagerSetSelectRect);
+INCLUDE_ASM(itfMesManagerUpdateRequestPos);
+INCLUDE_ASM(itfMesManagerSetKeyhelpRect);
+INCLUDE_ASM(itfMesMngMessage);
+INCLUDE_ASM(itfMesManagerBeginWindow);
+INCLUDE_ASM(itfMesMngRequestMessage);
+INCLUDE_ASM(itfMesMngMessage_SYSTEM);
+INCLUDE_ASM(itfMesMngMarkBitStat);
+INCLUDE_ASM(itfMesMngMsgWndCls);
+INCLUDE_ASM(itfMesMngClearBitStat);
+INCLUDE_ASM(itfMesMngMessage_TUTORIAL);
+INCLUDE_ASM(itfMesManagerStartTutorial);
+INCLUDE_ASM(scrCommand_MSG_PERFORMANCE);
+INCLUDE_ASM(scrCommand_MSG_TRIVIA);
+INCLUDE_ASM(itfMesMngMessage_SELECT);
+INCLUDE_ASM(itfMesManagerSetSelectNo);
+INCLUDE_ASM(itfMesMngRequestSelect);
+INCLUDE_ASM(itfMesManagerFlagUpdate);
+INCLUDE_ASM(itfMesMngRequestSelectRelease);
+INCLUDE_ASM(itfMesMngMessage_CAPTION);
+INCLUDE_ASM(itfMesMngMessage_MIND);
+INCLUDE_ASM(scrCommand_MSG_DEVIL);
+INCLUDE_ASM(itfMesMngGetPhase);
+INCLUDE_ASM(itfMesMngSetPhase);
+INCLUDE_ASM(itfMesMngSelect);
+INCLUDE_ASM(itfMesMngSelectTimeLimit);
+INCLUDE_ASM(itfMesMngGetSelPhase);
+INCLUDE_ASM(itfMesMngSetSelPhase);
+INCLUDE_ASM(itfMesMngGetSelectNo);
+INCLUDE_ASM(itfMesManagerGetSelectState);
+INCLUDE_ASM(itfMesManagerGetSelectNo);
+INCLUDE_ASM(itfMesMngMaskSelect);
+INCLUDE_ASM(scrCommand_SEL_OPEN);
+INCLUDE_ASM(scrCommand_SEL_SELNO);
+INCLUDE_ASM(itfMesMngSetSelect);
+INCLUDE_ASM(itfMesMngOpenWindow);
+INCLUDE_ASM(itfMesMngCloseWindow);
+INCLUDE_ASM(itfMesMngSetVarScr);
+INCLUDE_ASM(itfMesMngSetVar);
+INCLUDE_ASM(itfMesMngSelectDefKey);
+INCLUDE_ASM(itfMesMngSetSelectDefKey);
+INCLUDE_ASM(itfMesMngMessageRef);
+INCLUDE_ASM(itfMesMngSetPosWindow);
+s32 itfMesMngResetPosWindow(void)
+{
+    itfMsgProcWinSetRootPosDirectOFF();
+    return 1;
+}
+
+INCLUDE_ASM(cmmCommand_MSG_BACKLOG_PAUSE_ON);
+INCLUDE_ASM(cmmCommand_MSG_BACKLOG_PAUSE_OFF);
+INCLUDE_ASM(itfMesManagerSetPendingId);
+INCLUDE_ASM(itfMesManagerSetPendingPage);
+INCLUDE_ASM(itfMesManagerGetPendingId);
+INCLUDE_ASM(itfMesManagerGetPendingPage);
+INCLUDE_ASM(itfMesMngPadModeOn);
+INCLUDE_ASM(itfMesMngPadModeOff);
+INCLUDE_ASM(itfMesMngInitialize);
+INCLUDE_ASM(itfMesMngCreateHandle);
+INCLUDE_ASM(itfMesMngExistID);
+INCLUDE_ASM(itfMesMngResourceGetSize);
+INCLUDE_ASM(itfMesMngResourceGetData);
+INCLUDE_ASM(itfMesManagerGetMessageCount);
+INCLUDE_ASM(itfGetMessageNo_DATA);
+INCLUDE_ASM(itfMesMngRelease);
+INCLUDE_ASM(DestructFlow);
+INCLUDE_ASM(itfMesManagerIsSelectReady);
+INCLUDE_ASM(itfMesMngGetProcedure);
+INCLUDE_ASM(itfMesGetDataPtrImmediate);
+INCLUDE_ASM(itfMesGetStringDICImmediate);
+INCLUDE_ASM(itfMesManagerGetMessageText);
+INCLUDE_ASM(itfMesMngGetMsgNoByLabel);
+INCLUDE_ASM(itfMesManagerFindMsgNoBySuffix);
+INCLUDE_ASM(itfMesManagerIsChatEnabled);
+INCLUDE_ASM(itfMesManagerSetFontGameData);
+INCLUDE_ASM(ReadytoMessage);
+INCLUDE_ASM(itfMesManagerIsChatVisible);
+INCLUDE_ASM(itfMesMngChatDrawCheck);
+INCLUDE_ASM(itfMesManagerCreateRequest);
+INCLUDE_ASM(GetFontHandleUnitEx);
+INCLUDE_ASM(itfMesManagerUpdateRequest);
+INCLUDE_ASM(itfMesMngSetMesPosition);
+INCLUDE_ASM(itfMesMngGetStat);
+INCLUDE_ASM(itfMesManagerGetStatus);
+INCLUDE_ASM(itfMesMngSetVarImmediate);
+INCLUDE_ASM(itfMesMngSetVarINT32Immediate);
+INCLUDE_ASM(itfMesMngGetDataPtrImmediate);
+INCLUDE_ASM(itfMesMngGetWidth);
+INCLUDE_ASM(itfMesMngInitializeManager);
+INCLUDE_ASM(itfMesManagerUpdateMain);
+INCLUDE_ASM(itfMesManagerTaskDestroy);
+INCLUDE_ASM(itfMesManagerSetFlags);
+INCLUDE_ASM(itfMesMngClearBitStatManager);
+INCLUDE_ASM(itfMesMngGetStatManager);
+INCLUDE_ASM(itfMesManagerSetSkip);
+INCLUDE_ASM(itfMesManagerSetSkipCurrent);
+INCLUDE_ASM(itfGetMessageNo);
+INCLUDE_ASM(itfMesManagerGetSlotLineCount);
+INCLUDE_ASM(itfMesMngGetMessageFont);
+INCLUDE_ASM(itfMesMngGetSpeakerFont);
+INCLUDE_ASM(itfMesMngGetSelectFont);
+INCLUDE_ASM(itfMesMngGetSelectLines);
+INCLUDE_ASM(itfCreateFontFromIndex);
+INCLUDE_ASM(itfGetFontFromIndexEx);
+INCLUDE_ASM(itfCreateFontFromIndexEx);
+INCLUDE_ASM(itfFontDraw);
+INCLUDE_ASM(itfFontDrawRotate);
+INCLUDE_ASM(itfFontDrawOT);
+INCLUDE_ASM(itfMessageSpeakerDraw);
+INCLUDE_ASM(itfMesManagerGetRequest);
+INCLUDE_ASM(itfMesManagerSetRequestPos);
+INCLUDE_ASM(itfMesManagerExecTag);
+INCLUDE_ASM(itfMesManagerSearchTag);
+INCLUDE_ASM(itfMesManagerSearchMessageTag);
+
 s64 itfMesManagerTagCallbackTrue()
 {
     return 1;
 }
-INCLUDE_ASM(itfMesManagerCreateFrame); // _FRQ *itfMesManagerCreateFrame(__int64 a1, __int64 a2, unsigned int a3, char a4, unsigned int a5, unsigned int a6, int a7, void (*a12)(int *, _QWORD, __int64), float s0_0, float a10, float s2_0, __int64 arg0, __int64 a13, __int64 a11)
-INCLUDE_ASM(itfMesManagerCreateFrameTagSearch); // _FRQ *itfMesManagerCreateFrameTagSearch(unsigned int a1, unsigned int a2, unsigned int a3, char a4, unsigned int a5, unsigned int a6, int a7, __int64 a8, float a9, float a10, float a11)
-INCLUDE_ASM(itfMessageDraw_TAGSearchCallback); // char itfMessageDraw_TAGSearchCallback(unsigned __int8 *pMsg, int eCode, void *callback_userdata)
-INCLUDE_ASM(itfMesMngGetStringLength); // int itfMesMngGetStringLength(int id, int Index, int page)
-INCLUDE_ASM(itfMessageCountLine); // int itfMessageCountLine(int id, int Index, int page)
-INCLUDE_ASM(itfMesManagerAdvanceMessage); // __int64 itfMesManagerAdvanceMessage(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, __int64 a9, float a10, float a11, float a12)
-INCLUDE_ASM(itfMesManagerCreateRequestColor); // itfMesManager_EE5360_ret_t *itfMesManagerCreateRequestColor(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, double a9, double a10, double a11)
-INCLUDE_ASM(itfMesManagerCreateFontHandle); // __int64 *itfMesManagerCreateFontHandle(itfMesManagerCountWork *, unsigned int, unsigned int, unsigned int, unsigned int, float, float, float)
-INCLUDE_ASM(itfMesManagerCountSelectLine); // __int64 itfMesManagerCountSelectLine(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfMesManagerCreateMessageRequest); // _FRQ *itfMesManagerCreateMessageRequest(unsigned int a1, unsigned int a2, unsigned int a3, char a4, unsigned int a5, unsigned int a6, int a7, float a8, float a9, float a10)
-INCLUDE_ASM(itfMesManagerCopyText); // __int64 itfMesManagerCopyText(__int64, int, void *)
-INCLUDE_ASM(itfMesManagerGetMessageWidth); // __int64 itfMesManagerGetMessageWidth(unsigned int a1, unsigned __int8 a2, int a3, char a4, unsigned int a5, unsigned int a6, unsigned int a7, float a8, float a9, float a10)
-INCLUDE_ASM(itfMesManagerCreateFrameDefault); // _FRQ *itfMesManagerCreateFrameDefault(unsigned int a1, unsigned int a2, unsigned int a3, char a4, unsigned int a5, unsigned int a6, int a7, float a8, float a9, float a10)
-INCLUDE_ASM(itfCommitVarTable); // void itfCommitVarTable(int id)
-INCLUDE_ASM(j_itfMesManagerSetFontGameData); // __int64 j_itfMesManagerSetFontGameData(__int64 a1)
-INCLUDE_ASM(itfMesManagerReplaceLines); // void itfMesManagerReplaceLines(void *, void *)
-INCLUDE_ASM(itfMesManagerClearLines); // void itfMesManagerClearLines(void *)
-INCLUDE_ASM(itfMsgChangeFontColor); // __int64 itfMsgChangeFontColor(itfMesManagerPage *, int, int, char)
-INCLUDE_ASM(itfMsgChangeFontColorVertex); // __int64 itfMsgChangeFontColorVertex(itfMesManagerPage *, int, int, int)
-INCLUDE_ASM(itfMesManagerSetDrawSpeed); // __int64 itfMesManagerSetDrawSpeed(__int64 slot, __int64 speed)
-INCLUDE_ASM(itfMesManagerSetSuspend); // void itfMesManagerSetSuspend(__int64)
-INCLUDE_ASM(itfMesManagerCanAdvance); // __int64 itfMesManagerCanAdvance(__int64 slot)
-INCLUDE_ASM(itfMesManagerSetMesLock); // void itfMesManagerSetMesLock()
-INCLUDE_ASM(itfMesManagerClearMesLock); // void itfMesManagerClearMesLock()
-INCLUDE_ASM(itfMesManagerClearBacklog); // __int64 itfMesManagerClearBacklog()
-INCLUDE_ASM(itfMesManagerNoop); // void itfMesManagerNoop()
-INCLUDE_ASM(itfMesManagerDrawBacklog); // void itfMesManagerDrawBacklog()
-INCLUDE_ASM(itfMesMngBacklogDrawStart); // void itfMesMngBacklogDrawStart()
-INCLUDE_ASM(itfMesMngBacklogDrawEnd); // void itfMesMngBacklogDrawEnd()
-INCLUDE_ASM(j_itfBacklogDrawCheck); // __int64 j_itfBacklogDrawCheck()
-INCLUDE_ASM(itfMesManagerBacklogEventShow); // __int64 itfMesManagerBacklogEventShow()
-INCLUDE_ASM(itfMesManagerBacklogEventHide); // gfdTask *itfMesManagerBacklogEventHide(gfdTask *)
-INCLUDE_ASM(itfMesManagerBacklogEventReset); // __int64 itfMesManagerBacklogEventReset()
-INCLUDE_ASM(itfMesManagerVoiceCreate); // void itfMesManagerVoiceCreate(__int64 a1)
-INCLUDE_ASM(itfMesManagerVoiceDestroy); // __int64 itfMesManagerVoiceDestroy()
-INCLUDE_ASM(itfMesManagerChatStart); // void itfMesManagerChatStart()
-INCLUDE_ASM(itfMesMngChatStartOneTime); // void itfMesMngChatStartOneTime()
-INCLUDE_ASM(itfMesMngChatStop); // void itfMesMngChatStop()
-INCLUDE_ASM(itfMesMngChatClear); // void itfMesMngChatClear()
-INCLUDE_ASM(itfMesManagerSetHoldFlag); // void itfMesManagerSetHoldFlag(__int64)
-INCLUDE_ASM(itfMesMngChatDrawStart); // void itfMesMngChatDrawStart()
-INCLUDE_ASM(itfMesMngChatDrawEnd); // void itfMesMngChatDrawEnd()
-INCLUDE_ASM(itfMesManagerInitState); // void itfMesManagerInitState()
-INCLUDE_ASM(itfMesMngOpenChatWindow); // int itfMesMngOpenChatWindow()
-INCLUDE_ASM(itfMesMngCloseChatWindow); // int itfMesMngCloseChatWindow()
-INCLUDE_ASM(scrCommand_CHAT_WND_CLS_WAIT); // __int64 scrCommand_CHAT_WND_CLS_WAIT()
-INCLUDE_ASM(scrCommand_CHAT_MSG); // __int64 scrCommand_CHAT_MSG()
-INCLUDE_ASM(scrCommand_CHAT_SEL); // __int64 scrCommand_CHAT_SEL()
-INCLUDE_ASM(itfMesMngSetSpeakerName); // void itfMesMngSetSpeakerName(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfMsgChangeFontColorVertexExceptColorTag); // void itfMsgChangeFontColorVertexExceptColorTag(_FRQ *pfont, unsigned int select, unsigned int lines, unsigned int selectColor, unsigned int notSelectColor)
-INCLUDE_ASM(fclBankManagerGetSelectLineWidth); // long double fclBankManagerGetSelectLineWidth(itfBankManagerLineHead *, int, int)
-INCLUDE_ASM(itfMesManagerSetCurrentId); // void itfMesManagerSetCurrentId(__int64)
-INCLUDE_ASM(itfMesManagerSetSlotValue); // __int64 itfMesManagerSetSlotValue(__int64 slot, __int64 value)
-INCLUDE_ASM(itfMesManagerSetSlotParams); // __int64 itfMesManagerSetSlotParams(__int64 a1, __int64 a2, __int64 a3, float a4, float a5, float a6, float a7)
-INCLUDE_ASM(itfMesManagerSetSlotEntry); // __int64 itfMesManagerSetSlotEntry(__int64 a1, __int64 a2, __int64 a3, __int64 a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(itfMesManagerCheckBustupTag); // __int64 itfMesManagerCheckBustupTag(__int64 a1, __int64 a2)
-INCLUDE_ASM(frFontBustupCheckCommand); // __int64 frFontBustupCheckCommand(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfMesManagerCountMessage); // __int64 itfMesManagerCountMessage(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfMesManagerGetActiveMask); // __int64 itfMesManagerGetActiveMask()
-INCLUDE_ASM(itfMesManagerHasFlaggedNode); // __int64 itfMesManagerHasFlaggedNode()
-INCLUDE_ASM(itfMesManagerSetLoadIndex); // void itfMesManagerSetLoadIndex(__int64)
-INCLUDE_ASM(frFontGetMesManagerFlag); // __int64 frFontGetMesManagerFlag()
-INCLUDE_ASM(itfMsgSetSkipMode); // void itfMsgSetSkipMode(__int64)
-INCLUDE_ASM(itfMsgSetTimeLimit); // void itfMsgSetTimeLimit(__int64, int)
-INCLUDE_ASM(itfMsgClearTimeLimit); // void itfMsgClearTimeLimit(__int64)
-INCLUDE_ASM(frFontSearchTag); // __int64 frFontSearchTag(int id, int index, int a3)
-INCLUDE_ASM(itfMesManagerDrawBacklogEntry); // __int64 itfMesManagerDrawBacklogEntry()
-INCLUDE_ASM(itfMesManagerEnableBacklogDraw); // void itfMesManagerEnableBacklogDraw()
-INCLUDE_ASM(itfMsgSetNetWaitAnim); // void itfMsgSetNetWaitAnim(__int64)
-INCLUDE_ASM(itfMsgHideNetWaitAnim); // void itfMsgHideNetWaitAnim()
-INCLUDE_ASM(itfMsgSetNetWaitMode); // void itfMsgSetNetWaitMode(__int64)
-INCLUDE_ASM(itfMsgResetNetWaitMode); // void itfMsgResetNetWaitMode()
-INCLUDE_ASM(itfMsgHasMatchingEntry); // __int64 itfMsgHasMatchingEntry()
-INCLUDE_ASM(_ZN11itfMenuTaskD1Ev); // unsigned int *itfMenuTask::~itfMenuTask(itfMenuTask *)
-INCLUDE_ASM(_ZN11itfMenuTaskD0Ev); // __int64 itfMenuTask::~itfMenuTask(itfMenuTask *)
-INCLUDE_ASM(_ZN11itfMenuTask11GetTypeInfoEv); // __int64 itfMenuTask::GetTypeInfo(itfMenuTask *this)
-INCLUDE_ASM(itfMesManagerGetInputFlags); // __int64 itfMesManagerGetInputFlags(itfMesManagerTextWork *, _DWORD, itfMesManagerPosParam *)
-INCLUDE_ASM(itfMesManagerUpdateSelectInput); // __int64 itfMesManagerUpdateSelectInput(itfMesManagerTextWork *, unsigned int)
-INCLUDE_ASM(itfMesManagerSetAnimation); // __int64 itfMesManagerSetAnimation(unsigned __int64, itfMesManagerRectParam *)
-INCLUDE_ASM(itfMesManagerGetNthClearBitIndex); // __int64 itfMesManagerGetNthClearBitIndex(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfMsgLinkPoolInit); // void itfMsgLinkPoolInit(itfSelectMenu *, void *, int, __int64)
+
+INCLUDE_ASM(itfMesManagerCreateFrame);
+INCLUDE_ASM(itfMesManagerCreateFrameTagSearch);
+INCLUDE_ASM(itfMessageDraw_TAGSearchCallback);
+INCLUDE_ASM(itfMesMngGetStringLength);
+INCLUDE_ASM(itfMessageCountLine);
+INCLUDE_ASM(itfMesManagerAdvanceMessage);
+INCLUDE_ASM(itfMesManagerCreateRequestColor);
+INCLUDE_ASM(itfMesManagerCreateFontHandle);
+INCLUDE_ASM(itfMesManagerCountSelectLine);
+INCLUDE_ASM(itfMesManagerCreateMessageRequest);
+INCLUDE_ASM(itfMesManagerCopyText);
+INCLUDE_ASM(itfMesManagerGetMessageWidth);
+INCLUDE_ASM(itfMesManagerCreateFrameDefault);
+INCLUDE_ASM(itfCommitVarTable);
+INCLUDE_ASM(j_itfMesManagerSetFontGameData);
+INCLUDE_ASM(itfMesManagerReplaceLines);
+INCLUDE_ASM(itfMesManagerClearLines);
+INCLUDE_ASM(itfMsgChangeFontColor);
+INCLUDE_ASM(itfMsgChangeFontColorVertex);
+INCLUDE_ASM(itfMesManagerSetDrawSpeed);
+INCLUDE_ASM(itfMesManagerSetSuspend);
+INCLUDE_ASM(itfMesManagerCanAdvance);
+INCLUDE_ASM(itfMesManagerSetMesLock);
+INCLUDE_ASM(itfMesManagerClearMesLock);
+INCLUDE_ASM(itfMesManagerClearBacklog);
+INCLUDE_ASM(itfMesManagerNoop);
+INCLUDE_ASM(itfMesManagerDrawBacklog);
+INCLUDE_ASM(itfMesMngBacklogDrawStart);
+void itfMesMngBacklogDrawEnd(void)
+{
+    itfBacklogDrawEVENT(2);
+}
+
+INCLUDE_ASM(j_itfBacklogDrawCheck);
+INCLUDE_ASM(itfMesManagerBacklogEventShow);
+INCLUDE_ASM(itfMesManagerBacklogEventHide);
+INCLUDE_ASM(itfMesManagerBacklogEventReset);
+INCLUDE_ASM(itfMesManagerVoiceCreate);
+INCLUDE_ASM(itfMesManagerVoiceDestroy);
+INCLUDE_ASM(itfMesManagerChatStart);
+INCLUDE_ASM(itfMesMngChatStartOneTime);
+INCLUDE_ASM(itfMesMngChatStop);
+INCLUDE_ASM(itfMesMngChatClear);
+INCLUDE_ASM(itfMesManagerSetHoldFlag);
+INCLUDE_ASM(itfMesMngChatDrawStart);
+void itfMesMngChatDrawEnd(void)
+{
+    itfChatDrawCallEvent(2);
+}
+
+INCLUDE_ASM(itfMesManagerInitState);
+INCLUDE_ASM(itfMesMngOpenChatWindow);
+INCLUDE_ASM(itfMesMngCloseChatWindow);
+INCLUDE_ASM(scrCommand_CHAT_WND_CLS_WAIT);
+INCLUDE_ASM(scrCommand_CHAT_MSG);
+INCLUDE_ASM(scrCommand_CHAT_SEL);
+INCLUDE_ASM(itfMesMngSetSpeakerName);
+INCLUDE_ASM(itfMsgChangeFontColorVertexExceptColorTag);
+INCLUDE_ASM(fclBankManagerGetSelectLineWidth);
+INCLUDE_ASM(itfMesManagerSetCurrentId);
+INCLUDE_ASM(itfMesManagerSetSlotValue);
+INCLUDE_ASM(itfMesManagerSetSlotParams);
+INCLUDE_ASM(itfMesManagerSetSlotEntry);
+INCLUDE_ASM(itfMesManagerCheckBustupTag);
+INCLUDE_ASM(frFontBustupCheckCommand);
+INCLUDE_ASM(itfMesManagerCountMessage);
+INCLUDE_ASM(itfMesManagerGetActiveMask);
+INCLUDE_ASM(itfMesManagerHasFlaggedNode);
+INCLUDE_ASM(itfMesManagerSetLoadIndex);
+INCLUDE_ASM(frFontGetMesManagerFlag);
+INCLUDE_ASM(itfMsgSetSkipMode);
+INCLUDE_ASM(itfMsgSetTimeLimit);
+INCLUDE_ASM(itfMsgClearTimeLimit);
+INCLUDE_ASM(frFontSearchTag);
+INCLUDE_ASM(itfMesManagerDrawBacklogEntry);
+INCLUDE_ASM(itfMesManagerEnableBacklogDraw);
+INCLUDE_ASM(itfMsgSetNetWaitAnim);
+INCLUDE_ASM(itfMsgHideNetWaitAnim);
+INCLUDE_ASM(itfMsgSetNetWaitMode);
+INCLUDE_ASM(itfMsgResetNetWaitMode);
+INCLUDE_ASM(itfMsgHasMatchingEntry);
+INCLUDE_ASM(_ZN11itfMenuTaskD1Ev);
+INCLUDE_ASM(_ZN11itfMenuTaskD0Ev);
+INCLUDE_ASM(_ZN11itfMenuTask11GetTypeInfoEv);
+INCLUDE_ASM(itfMesManagerGetInputFlags);
+INCLUDE_ASM(itfMesManagerUpdateSelectInput);
+INCLUDE_ASM(itfMesManagerSetAnimation);
+INCLUDE_ASM(itfMesManagerGetNthClearBitIndex);
+INCLUDE_ASM(itfMsgLinkPoolInit);

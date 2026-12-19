@@ -1,97 +1,142 @@
 #include "include_asm.h"
 #include "app/data/datItem.h"
+#include "app/data/datTable.h"
 
-INCLUDE_ASM(datItemGetMaterialBagNumber); // unsigned __int8 datItemGetMaterialBagNumber(unsigned __int16 id)
-INCLUDE_ASM(datItemGetSkillcardBagNumber); // unsigned __int8 datItemGetSkillcardBagNumber(unsigned __int16 id)
-INCLUDE_ASM(datItemGetCostumeBagNumber); // unsigned __int8 datItemGetCostumeBagNumber(unsigned __int16 id)
-INCLUDE_ASM(datItemGetGunBagNumber); // unsigned __int8 datItemGetGunBagNumber(unsigned __int16 id)
-INCLUDE_ASM(datSetItemTableValue); // __int64 datSetItemTableValue(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(datItemSetWeaponBagNumber); // datItemBag *datItemSetWeaponBagNumber(unsigned __int16 id, unsigned __int8 num, unsigned __int8 max)
-INCLUDE_ASM(datItemSetArmorBagNumber); // datItemBag *datItemSetArmorBagNumber(unsigned __int16 id, unsigned __int8 num, unsigned __int8 max)
-INCLUDE_ASM(datItemSetAccessoryBagNumber); // datItemBag *datItemSetAccessoryBagNumber(unsigned __int16 id, unsigned __int8 num, unsigned __int8 max)
-INCLUDE_ASM(datItemSetConsumableBagNumber); // datItemBag *datItemSetConsumableBagNumber(unsigned __int16 id, unsigned __int8 num, unsigned __int8 max)
-INCLUDE_ASM(datItemSetEventBagNumber); // __int64 datItemSetEventBagNumber(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(datItemSetMaterialBagNumber); // datItemBag *datItemSetMaterialBagNumber(unsigned __int16 id, unsigned __int8 num, unsigned __int8 max)
-INCLUDE_ASM(datItemSetSkillcardBagNumber); // datItemBag *datItemSetSkillcardBagNumber(unsigned __int16 id, unsigned __int8 num, unsigned __int8 max)
-INCLUDE_ASM(datItemSetCostumeBagNumber); // datItemBag *datItemSetCostumeBagNumber(unsigned __int16 id, unsigned __int8 num, unsigned __int8 max)
-INCLUDE_ASM(datItemSetGunBagNumber); // datItemBag *datItemSetGunBagNumber(unsigned __int16 id, unsigned __int8 num, unsigned __int8 max)
-INCLUDE_ASM(datItemGetInvalidID); // unsigned __int8 datItemGetInvalidID()
-INCLUDE_ASM(datItemBagMoveToFront); // void datItemBagMoveToFront(__int64 a1)
-INCLUDE_ASM(datItemGetFlag); // unsigned __int8 datItemGetFlag(unsigned __int16 id)
-INCLUDE_ASM(datItemGetIDList); // void datItemGetIDList(unsigned __int16 *ids, unsigned __int16 *count)
-INCLUDE_ASM(datItemClearFlag); // void datItemClearFlag(unsigned __int16 id)
-INCLUDE_ASM(datItemRemoveID); // datItemBag *datItemRemoveID(unsigned __int16 id)
-INCLUDE_ASM(datItemMakeID); // __int64 datItemMakeID(__int64 a1, __int64 a2)
-INCLUDE_ASM(datItemCallTypeFunc); // __int64 datItemCallTypeFunc(unsigned __int16 type)
-INCLUDE_ASM(datItemGetCategoryFromID); // unsigned __int16 datItemGetCategoryFromID(unsigned __int16 id)
-INCLUDE_ASM(datItemGetIndexFromID); // unsigned __int16 datItemGetIndexFromID(unsigned __int16 id)
-INCLUDE_ASM(datItemCallFunc); // __int64 datItemCallFunc(unsigned __int16 id)
-INCLUDE_ASM(datItemGetWeaponType); // __int64 datItemGetWeaponType(__int64 a1)
-INCLUDE_ASM(datItemGetArmorType); // __int64 datItemGetArmorType(__int64 a1)
-INCLUDE_ASM(datItemGetAccessoryType); // __int64 datItemGetAccessoryType(__int64 a1)
-INCLUDE_ASM(datItemGetConsumableType); // __int64 datItemGetConsumableType(__int64 a1)
-INCLUDE_ASM(datItemGetEventType); // __int64 datItemGetEventType(__int64 a1)
-INCLUDE_ASM(datItemGetMaterialType); // __int64 datItemGetMaterialType(__int64 a1)
-INCLUDE_ASM(datItemGetSkillcardType); // __int64 datItemGetSkillcardType(__int64 a1)
-INCLUDE_ASM(datItemGetCostumeType); // __int64 datItemGetCostumeType(__int64 a1)
-INCLUDE_ASM(datItemGetGunType); // __int64 datItemGetGunType(__int64 a1)
-INCLUDE_ASM(datItemCallFunc_0); // __int64 datItemCallFunc_0(unsigned __int16 funcId)
-INCLUDE_ASM(datItemGetWeaponSort); // __int64 datItemGetWeaponSort(__int64 a1)
-INCLUDE_ASM(datItemGetArmorSort); // __int64 datItemGetArmorSort(__int64 a1)
-INCLUDE_ASM(datItemGetAccessorySort); // __int64 datItemGetAccessorySort(__int64 a1)
-INCLUDE_ASM(datItemGetConsumableSort); // __int64 datItemGetConsumableSort(__int64 a1)
-INCLUDE_ASM(datItemGetEventSort); // __int64 datItemGetEventSort(__int64 a1)
-INCLUDE_ASM(datItemGetMaterialSort); // __int64 datItemGetMaterialSort(__int64 a1)
-INCLUDE_ASM(datItemGetSkillcardSort); // __int64 datItemGetSkillcardSort(__int64 a1)
-INCLUDE_ASM(datItemGetCostumeSort); // __int64 datItemGetCostumeSort(__int64 a1)
-INCLUDE_ASM(datItemGetGunSort); // __int64 datItemGetGunSort(__int64 a1)
-INCLUDE_ASM(datItemCallFuncAlt); // __int64 datItemCallFuncAlt(unsigned __int16 funcId)
-INCLUDE_ASM(datEquipFuncCall); // __int64 datEquipFuncCall(unsigned __int16 id)
-INCLUDE_ASM(datItemGetWeaponId); // __int64 datItemGetWeaponId(__int64 a1)
-INCLUDE_ASM(datItemGetArmorEquip); // __int64 datItemGetArmorEquip(__int64 a1)
-INCLUDE_ASM(datItemGetAccessoryEquip); // __int64 datItemGetAccessoryEquip(__int64 a1)
-INCLUDE_ASM(datItemGetCostumeEquip); // __int64 datItemGetCostumeEquip(__int64 a1)
-INCLUDE_ASM(datItemGetGunEquip); // __int64 datItemGetGunEquip(__int64 a1)
-INCLUDE_ASM(datItemQueryByte); // unsigned __int8 datItemQueryByte(unsigned __int16 id)
-INCLUDE_ASM(datItemGetWeaponFlag); // __int64 datItemGetWeaponFlag(__int64 a1)
-INCLUDE_ASM(datItemGetArmorResist); // __int64 datItemGetArmorResist(__int64 a1)
-INCLUDE_ASM(datItemGetAccessoryFlag); // __int64 datItemGetAccessoryFlag(__int64 a1)
-INCLUDE_ASM(datItemGetConsumableFlag); // __int64 datItemGetConsumableFlag(__int64 a1)
-INCLUDE_ASM(datItemGetEventFlag); // __int64 datItemGetEventFlag(__int64 a1)
-INCLUDE_ASM(datItemGetMaterialFlag); // __int64 datItemGetMaterialFlag(__int64 a1)
-INCLUDE_ASM(datItemGetSkillcardFlag); // __int64 datItemGetSkillcardFlag(__int64 a1)
-INCLUDE_ASM(datItemGetCostumeFlag); // __int64 datItemGetCostumeFlag(__int64 a1)
-INCLUDE_ASM(datItemGetGunAttack); // __int64 datItemGetGunAttack(__int64 a1)
-INCLUDE_ASM(datItemGetEquipmentType); // unsigned __int16 datItemGetEquipmentType(unsigned __int16 id)
-INCLUDE_ASM(datItemGetKindData); // __int64 datItemGetKindData(unsigned __int16 id)
-INCLUDE_ASM(datItemGetConsumableArea); // __int64 datItemGetConsumableArea(__int64 a1)
-INCLUDE_ASM(datItemGetBattleData); // __int64 datItemGetBattleData(unsigned __int16 id)
-INCLUDE_ASM(datItemGetConsumableSkill); // __int64 datItemGetConsumableSkill(__int64 a1)
-INCLUDE_ASM(datItemSkillcardGetSkillID); // __int64 datItemSkillcardGetSkillID(__int64 a1)
-INCLUDE_ASM(datSkillAttrDispatch); // __int64 datSkillAttrDispatch(__int64 a1)
-INCLUDE_ASM(datItemGetWeaponFirstReserve); // __int64 datItemGetWeaponFirstReserve(datItemWeaponRefA *a1)
-INCLUDE_ASM(datItemGunGetAttr); // __int64 datItemGunGetAttr(__int64 a1)
-INCLUDE_ASM(datWeaponBuyCostDispatch); // __int64 datWeaponBuyCostDispatch(__int64 a1)
-INCLUDE_ASM(datItemGunGetAccuracy); // __int64 datItemGunGetAccuracy(__int64 a1)
-INCLUDE_ASM(datItemGetAttack); // __int64 datItemGetAttack(__int64 a1)
-INCLUDE_ASM(datItemWeaponGetPower); // __int64 datItemWeaponGetPower(__int64 a1)
-INCLUDE_ASM(datGetGunAccuracy); // __int64 datGetGunAccuracy(__int64 a1)
-INCLUDE_ASM(datWeaponBuyStockDispatch); // __int64 datWeaponBuyStockDispatch(__int64 a1)
-INCLUDE_ASM(datItemGunGetAccuracyExt); // __int64 datItemGunGetAccuracyExt(__int64 a1)
-INCLUDE_ASM(datItemGetDefense); // __int64 datItemGetDefense(__int64 a1)
-INCLUDE_ASM(datItemWeaponGetHit); // __int64 datItemWeaponGetHit(__int64 a1)
-INCLUDE_ASM(datGetGunAccuracyExt); // __int64 datGetGunAccuracyExt(__int64 a1)
-INCLUDE_ASM(datWeaponBuyUseDispatch); // __int64 datWeaponBuyUseDispatch(__int64 a1)
-INCLUDE_ASM(datItemGunGetBullet); // __int64 datItemGunGetBullet(__int64 a1)
-INCLUDE_ASM(datItemGetBulletMax); // __int64 datItemGetBulletMax(__int64 a1)
-INCLUDE_ASM(datGetGunBullet); // __int64 datGetGunBullet(__int64 a1)
-INCLUDE_ASM(datItemCallParamFuncA); // __int64 datItemCallParamFuncA(__int64 a1)
-INCLUDE_ASM(datItemArmorGetResistExt); // __int64 datItemArmorGetResistExt(__int64 a1)
-INCLUDE_ASM(datItemCallParamFuncB); // __int64 datItemCallParamFuncB(__int64 a1)
-INCLUDE_ASM(datItemArmorGetEvade); // __int64 datItemArmorGetEvade(__int64 a1)
-INCLUDE_ASM(datEquipItemGetBonus); // __int64 datEquipItemGetBonus(__int64 a1)
-INCLUDE_ASM(datItemGetWeaponParam); // __int64 datItemGetWeaponParam(datItemParamRef *a1, __int64 a2)
-INCLUDE_ASM(datItemGetArmorParam); // __int64 datItemGetArmorParam(datItemParamRef *a1, __int64 a2)
-INCLUDE_ASM(datItemGetAccessoryParam); // __int64 datItemGetAccessoryParam(datItemParamRef *a1, __int64 a2)
-INCLUDE_ASM(datItemGunGetParam); // __int64 datItemGunGetParam(__int64 a1, __int64 a2)
-INCLUDE_ASM(datItemGunGetSkill); // __int64 datItemGunGetSkill(__int64 a1, __int64 a2)
+INCLUDE_ASM(datItemGetMaterialBagNumber);
+INCLUDE_ASM(datItemGetSkillcardBagNumber);
+INCLUDE_ASM(datItemGetCostumeBagNumber);
+INCLUDE_ASM(datItemGetGunBagNumber);
+INCLUDE_ASM(datSetItemTableValue);
+INCLUDE_ASM(datItemSetWeaponBagNumber);
+INCLUDE_ASM(datItemSetArmorBagNumber);
+INCLUDE_ASM(datItemSetAccessoryBagNumber);
+INCLUDE_ASM(datItemSetConsumableBagNumber);
+INCLUDE_ASM(datItemSetEventBagNumber);
+INCLUDE_ASM(datItemSetMaterialBagNumber);
+INCLUDE_ASM(datItemSetSkillcardBagNumber);
+INCLUDE_ASM(datItemSetCostumeBagNumber);
+INCLUDE_ASM(datItemSetGunBagNumber);
+u8 datItemGetInvalidID(void)
+{
+    return 99;
+}
+
+INCLUDE_ASM(datItemBagMoveToFront);
+INCLUDE_ASM(datItemGetFlag);
+INCLUDE_ASM(datItemGetIDList);
+INCLUDE_ASM(datItemClearFlag);
+INCLUDE_ASM(datItemRemoveID);
+INCLUDE_ASM(datItemMakeID);
+INCLUDE_ASM(datItemCallTypeFunc);
+INCLUDE_ASM(datItemGetCategoryFromID);
+INCLUDE_ASM(datItemGetIndexFromID);
+INCLUDE_ASM(datItemCallFunc);
+INCLUDE_ASM(datItemGetWeaponType);
+INCLUDE_ASM(datItemGetArmorType);
+INCLUDE_ASM(datItemGetAccessoryType);
+INCLUDE_ASM(datItemGetConsumableType);
+INCLUDE_ASM(datItemGetEventType);
+INCLUDE_ASM(datItemGetMaterialType);
+INCLUDE_ASM(datItemGetSkillcardType);
+INCLUDE_ASM(datItemGetCostumeType);
+INCLUDE_ASM(datItemGetGunType);
+INCLUDE_ASM(datItemCallFunc_0);
+INCLUDE_ASM(datItemGetWeaponSort);
+INCLUDE_ASM(datItemGetArmorSort);
+INCLUDE_ASM(datItemGetAccessorySort);
+INCLUDE_ASM(datItemGetConsumableSort);
+INCLUDE_ASM(datItemGetEventSort);
+INCLUDE_ASM(datItemGetMaterialSort);
+INCLUDE_ASM(datItemGetSkillcardSort);
+INCLUDE_ASM(datItemGetCostumeSort);
+INCLUDE_ASM(datItemGetGunSort);
+INCLUDE_ASM(datItemCallFuncAlt);
+INCLUDE_ASM(datEquipFuncCall);
+INCLUDE_ASM(datItemGetWeaponId);
+INCLUDE_ASM(datItemGetArmorEquip);
+INCLUDE_ASM(datItemGetAccessoryEquip);
+INCLUDE_ASM(datItemGetCostumeEquip);
+INCLUDE_ASM(datItemGetGunEquip);
+INCLUDE_ASM(datItemQueryByte);
+INCLUDE_ASM(datItemGetWeaponFlag);
+INCLUDE_ASM(datItemGetArmorResist);
+INCLUDE_ASM(datItemGetAccessoryFlag);
+INCLUDE_ASM(datItemGetConsumableFlag);
+INCLUDE_ASM(datItemGetEventFlag);
+INCLUDE_ASM(datItemGetMaterialFlag);
+INCLUDE_ASM(datItemGetSkillcardFlag);
+INCLUDE_ASM(datItemGetCostumeFlag);
+INCLUDE_ASM(datItemGetGunAttack);
+INCLUDE_ASM(datItemGetEquipmentType);
+INCLUDE_ASM(datItemGetKindData);
+s64 datItemGetConsumableArea(s64 a1)
+{
+    return datItemGetConsumableTable(a1)->area;
+}
+
+INCLUDE_ASM(datItemGetBattleData);
+s64 datItemGetConsumableSkill(s64 a1)
+{
+    return datItemGetConsumableTable(a1)->skillID;
+}
+
+s64 datItemSkillcardGetSkillID(s64 a1)
+{
+    return datItemGetSkillcardTable(a1)->skillID;
+}
+
+INCLUDE_ASM(datSkillAttrDispatch);
+INCLUDE_ASM(datItemGetWeaponFirstReserve);
+INCLUDE_ASM(datItemGunGetAttr);
+INCLUDE_ASM(datWeaponBuyCostDispatch);
+s64 datItemGunGetAccuracy(s64 a1)
+{
+    return datItemGetGunTable(a1)->accuracy;
+}
+
+INCLUDE_ASM(datItemGetAttack);
+s64 datItemWeaponGetPower(s64 a1)
+{
+    return datItemGetWeaponTable(a1)->power;
+}
+
+INCLUDE_ASM(datGetGunAccuracy);
+INCLUDE_ASM(datWeaponBuyStockDispatch);
+s64 datItemGunGetAccuracyExt(s64 a1)
+{
+    return datItemGetGunTable(a1)->accuracyExt;
+}
+
+INCLUDE_ASM(datItemGetDefense);
+s64 datItemWeaponGetHit(s64 a1)
+{
+    return datItemGetWeaponTable(a1)->hit;
+}
+
+INCLUDE_ASM(datGetGunAccuracyExt);
+INCLUDE_ASM(datWeaponBuyUseDispatch);
+s64 datItemGunGetBullet(s64 a1)
+{
+    return datItemGetGunTable(a1)->bullet;
+}
+
+INCLUDE_ASM(datItemGetBulletMax);
+INCLUDE_ASM(datGetGunBullet);
+INCLUDE_ASM(datItemCallParamFuncA);
+s64 datItemArmorGetResistExt(s64 a1)
+{
+    return datItemGetArmorTable(a1)->resistExt;
+}
+
+INCLUDE_ASM(datItemCallParamFuncB);
+s64 datItemArmorGetEvade(s64 a1)
+{
+    return datItemGetArmorTable(a1)->evade;
+}
+
+INCLUDE_ASM(datEquipItemGetBonus);
+INCLUDE_ASM(datItemGetWeaponParam);
+INCLUDE_ASM(datItemGetArmorParam);
+INCLUDE_ASM(datItemGetAccessoryParam);
+INCLUDE_ASM(datItemGunGetParam);
+INCLUDE_ASM(datItemGunGetSkill);

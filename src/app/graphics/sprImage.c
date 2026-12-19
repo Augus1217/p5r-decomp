@@ -1,14 +1,55 @@
 #include "include_asm.h"
 #include "app/graphics/sprImage.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "app/facility/fclScriptImage.h"
+#include "app/shared/shdPersona.h"
+#include "app/field/fldFBN.h"
 
-INCLUDE_ASM(sprImageManagerCreate); // __int64 sprImageManagerCreate()
-INCLUDE_ASM(sprImageManagerUpdate); // __int64 sprImageManagerUpdate(gfdTask *a1)
-INCLUDE_ASM(sprImageManagerDestroy); // __int64 sprImageManagerDestroy(gfdTask *)
-INCLUDE_ASM(sprImageManagerGetTask); // gfdTask *sprImageManagerGetTask()
-INCLUDE_ASM(sprImageManagerAddEntry); // __int64 sprImageManagerAddEntry(__int64 a1, __int64 a2)
-INCLUDE_ASM(sprImageJobRelease); // void sprImageJobRelease(gfdTexture **a1)
-INCLUDE_ASM(sprImageManagerGetNode); // utlListNodeWork_s *sprImageManagerGetNode(unsigned int a1)
-INCLUDE_ASM(sprImageManagerGetTailNode); // utlListNodeWork_s *sprImageManagerGetTailNode(unsigned int a1)
-INCLUDE_ASM(fclImageSetPlayParams); // __int64 fclImageSetPlayParams(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fclImageCheckAnimEnd); // __int64 fclImageCheckAnimEnd(__int64 a1)
-INCLUDE_ASM(fclImageGetPlayCount); // __int64 fclImageGetPlayCount(__int64 a1)
+INCLUDE_ASM(sprImageManagerCreate);
+INCLUDE_ASM(sprImageManagerUpdate);
+INCLUDE_ASM(sprImageManagerDestroy);
+INCLUDE_ASM(sprImageManagerGetTask);
+INCLUDE_ASM(sprImageManagerAddEntry);
+#ifdef NON_MATCHING
+// 54/62 words differ
+void sprImageJobRelease(gfdTexture **a1)
+{
+    gfdMemAllocCore_ret_t *params;
+
+    if (a1[0] && gfdTextureCheckPrepared(a1[0])) {
+        gfdTextureReleaseInside((gfdName *)a1[0]);
+        a1[0] = NULL;
+    }
+    if (a1[1] && gfdMeshCheckPrepared((gfdMesh *)a1[1])) {
+        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(1), (gfdObject *)a1[1]);
+        gfdMeshSetNode((gfdMesh *)a1[1], NULL);
+        gfdMeshReleaseDelayed((gfdMesh *)a1[1]);
+        a1[1] = NULL;
+    }
+    if (a1[2]) {
+        gfdNodeReleaseDelayed((gfdNode *)a1[2]);
+        a1[2] = NULL;
+    }
+    if (a1[0] || a1[1]) {
+        params = gfdMemAllocCore(16);
+        params->pList = (gfdMemAllocCore_ret_t_0_t *)a1[0];
+        params->pData = (gfdMemAllocCore_ret_t_8_t *)a1[1];
+        gfdTaskStartCore(NULL, (s64)"imgJobRelease", 9, 0, 0, 0, (s64)sprImageManagerRelease, 0, (s64)sprImageManagerFreeWork, (s64)params, 0);
+    }
+    gfdMemFree(a1);
+}
+#else
+INCLUDE_ASM(sprImageJobRelease);
+#endif
+
+INCLUDE_ASM(sprImageManagerGetNode);
+INCLUDE_ASM(sprImageManagerGetTailNode);
+INCLUDE_ASM(fclImageSetPlayParams);
+INCLUDE_ASM(fclImageCheckAnimEnd);
+INCLUDE_ASM(fclImageGetPlayCount);

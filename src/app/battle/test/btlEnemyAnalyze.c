@@ -1,22 +1,49 @@
 #include "include_asm.h"
 #include "app/battle/test/btlEnemyAnalyze.h"
+#include "app/camp/cmpDrawEffect.h"
+#include "app/camp/cmpDrawHelp.h"
+#include "app/camp/cmpDraw.h"
+#include "target/core/src/kernel/gfdTask.h"
 
-INCLUDE_ASM(btlEnemyAnalyzeCreate); // __int64 btlEnemyAnalyzeCreate(gfdTask *a1, btlEnemyAnalyzeArgs *)
-INCLUDE_ASM(btlEnemyAnalyzeUpdate); // __int64 btlEnemyAnalyzeUpdate(gfdTask *a1)
-INCLUDE_ASM(btlEnemyAnalyzeDestroy); // __int64 btlEnemyAnalyzeDestroy(gfdTask *)
-INCLUDE_ASM(btlEnemyAnalyzeRequestAuto); // __int64 btlEnemyAnalyzeRequestAuto()
-INCLUDE_ASM(btlEnemyAnalyzeClose); // char btlEnemyAnalyzeClose(gfdTask *a_taskID)
-INCLUDE_ASM(btlPersonaStatusDestroy); // void btlPersonaStatusDestroy(gfdTask *taskID)
-INCLUDE_ASM(btlEnemyAnalyzeIsExitOK); // char btlEnemyAnalyzeIsExitOK(gfdTask *a_taskID)
-INCLUDE_ASM(btlEnemyAnalyzeIsActive); // __int64 btlEnemyAnalyzeIsActive()
-INCLUDE_ASM(btlEnemyAnalyzeSetValue); // void btlEnemyAnalyzeSetValue(void **pSlot, __int64)
-INCLUDE_ASM(btlEnemyAnalyzeGetUnitByIndex); // gfdTask *btlEnemyAnalyzeGetUnitByIndex()
-INCLUDE_ASM(btlEnemyAnalyzeGetStatusPanel); // gfdTask *btlEnemyAnalyzeGetStatusPanel()
-INCLUDE_ASM(btlEnemyAnalyzeIsShown); // __int64 btlEnemyAnalyzeIsShown()
-INCLUDE_ASM(btlEnemyAnalyzeSetupInfo); // void btlEnemyAnalyzeSetupInfo(btlEnemyAnalyzeInfo *, btlEnemyAnalyzeUnits *, unsigned int, char)
-INCLUDE_ASM(btlEnemyAnalyzeSetupSkills); // void btlEnemyAnalyzeSetupSkills(btlEnemyAnalyzeSkills *, btlEnemyAnalyzeUnits *, unsigned int)
-INCLUDE_ASM(btlEnemyAnalyzeSetupFlags); // __int64 btlEnemyAnalyzeSetupFlags(gfdTask *, btlEnemyAnalyzeUnits *, unsigned int index)
-INCLUDE_ASM(btlEnemyAnalyzeDrawBack); // void btlEnemyAnalyzeDrawBack(__int64, btlEnemyAnalyzeDrawWork *)
-INCLUDE_ASM(btlEnemyAnalyzeDrawOverlay); // __int64 btlEnemyAnalyzeDrawOverlay(__int64 drawCtx)
-INCLUDE_ASM(_ZN9btlRefSetD1Ev); // unsigned int *btlRefSet::~btlRefSet(btlRefSet *)
-INCLUDE_ASM(_ZN9btlRefSetD0Ev); // __int64 btlRefSet::~btlRefSet(btlRefSet *)
+INCLUDE_ASM(btlEnemyAnalyzeCreate);
+INCLUDE_ASM(btlEnemyAnalyzeUpdate);
+INCLUDE_ASM(btlEnemyAnalyzeDestroy);
+INCLUDE_ASM(btlEnemyAnalyzeRequestAuto);
+INCLUDE_ASM(btlEnemyAnalyzeClose);
+INCLUDE_ASM(btlPersonaStatusDestroy);
+INCLUDE_ASM(btlEnemyAnalyzeIsExitOK);
+INCLUDE_ASM(btlEnemyAnalyzeIsActive);
+void btlEnemyAnalyzeSetValue(void **pSlot, s64 a1)
+{
+    *pSlot = (void *)a1;
+}
+
+INCLUDE_ASM(btlEnemyAnalyzeGetUnitByIndex);
+INCLUDE_ASM(btlEnemyAnalyzeGetStatusPanel);
+INCLUDE_ASM(btlEnemyAnalyzeIsShown);
+INCLUDE_ASM(btlEnemyAnalyzeSetupInfo);
+INCLUDE_ASM(btlEnemyAnalyzeSetupSkills);
+INCLUDE_ASM(btlEnemyAnalyzeSetupFlags);
+void btlEnemyAnalyzeDrawBack(s64 a0, btlEnemyAnalyzeDrawWork *a1)
+{
+    gfdTexture *pTexture;
+
+    j_cmpDrawResetStateCurrentPrio(a0);
+    if (a1->flags & 4)
+    {
+        pTexture = (gfdTexture *)a1->pBackTexture;
+        if (pTexture)
+        {
+            cmpDrawTextureFillBlend(-1, pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
+        }
+    }
+}
+
+s64 btlEnemyAnalyzeDrawOverlay(s64 drawCtx)
+{
+    j_cmpDrawResetStateCurrentPrio(drawCtx);
+    return cmpKeyHelpUpdate(0);
+}
+
+INCLUDE_ASM(_ZN9btlRefSetD1Ev);
+INCLUDE_ASM(_ZN9btlRefSetD0Ev);

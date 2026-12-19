@@ -1,23 +1,104 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLPolygonBoard.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPolygonBoardRender.h"
+#include "target/core/src/graphics/gfdResources.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
-INCLUDE_ASM(gfdEPLPolygonBoardCreate); // gfdEPLPolygonBoard *gfdEPLPolygonBoardCreate(unsigned int type, gfdEPLPolygonBoardCreateArgs *)
-INCLUDE_ASM(gfdEPLPolygonBoardRelease); // void gfdEPLPolygonBoardRelease(gfdEPLPolygonBoard *pPolyBoard)
-INCLUDE_ASM(gfdEPLPolygonBoardClone); // gfdEPLPolygonBoard *gfdEPLPolygonBoardClone(gfdEPLPolygonBoard *pSrc)
-INCLUDE_ASM(gfdEPLPolygonBoardCreateResource); // __int64 gfdEPLPolygonBoardCreateResource(gfdEPLPolygonBoard *)
-INCLUDE_ASM(gfdEPLPolygonBoardUpdate); // void gfdEPLPolygonBoardUpdate(gfdEPLPolygonBoard *pPolyBoard, float deltaTime)
-INCLUDE_ASM(gfdEPLPolygonBoardRender); // void gfdEPLPolygonBoardRender(unsigned int prioGrp, gfdEPLPolygonBoard *pPolyBoard)
-INCLUDE_ASM(gfdEPLPolygonBoardSetTransform); // void gfdEPLPolygonBoardSetTransform(gfdEPLPolygonBoard *pPolyBoard, _VmathMatrix4 *pMat)
-INCLUDE_ASM(gfdEPLPolygonBoardSetScale); // void gfdEPLPolygonBoardSetScale(gfdEPLPolygonBoard *pPolyBoard, _VmathVector3 *pScl)
-INCLUDE_ASM(gfdEPLPolygonBoardSetColor); // void gfdEPLPolygonBoardSetColor(gfdEPLPolygonBoard *pPolyBoard, unsigned int color)
-INCLUDE_ASM(gfdEPLPolygonBoardReset); // void gfdEPLPolygonBoardReset(gfdEPLPolygonBoard *pPolyBoard)
-INCLUDE_ASM(gfdEPLPolygonBoardGetTypeMax); // unsigned int gfdEPLPolygonBoardGetTypeMax()
-INCLUDE_ASM(gfdEPLPolygonBoardGetName); // char *gfdEPLPolygonBoardGetName(unsigned int type)
-INCLUDE_ASM(gfdEPLPolygonBoardSetAsset); // void gfdEPLPolygonBoardSetAsset(gfdEPLPolygonBoard *pPolyBoard, gfdAsset *pAsset, unsigned int slot)
-INCLUDE_ASM(gfdEPLPolygonBoardGetAsset); // gfdAsset *gfdEPLPolygonBoardGetAsset(gfdEPLPolygonBoard *pPolyBoard, unsigned int slot)
-INCLUDE_ASM(gfdEPLPolygonBoardStreamRead); // gfdEPLPolygonBoard *gfdEPLPolygonBoardStreamRead(gfdStream *)
-INCLUDE_ASM(gfdEPLPolygonBoardStreamWrite); // __int64 gfdEPLPolygonBoardStreamWrite(gfdStream *, gfdEPLPolygonBoard *)
-INCLUDE_ASM(gfdEPLPolygonBoardSetParameter); // void gfdEPLPolygonBoardSetParameter(gfdEPLPolygonBoard *pPolyBoard, void *pParams)
-INCLUDE_ASM(gfdEPLPolygonBoardGetParamWord); // __int64 gfdEPLPolygonBoardGetParamWord(gfdEPLPolygonBoardRef *)
-INCLUDE_ASM(gfdEPLPolygonBoardApplyKey); // void gfdEPLPolygonBoardApplyKey(gfdEPLPolygonBoard *pPolyBoard, gfdKeyTrack *pKey)
-INCLUDE_ASM(gfdEPLPolygonBoardSetDirty); // void gfdEPLPolygonBoardSetDirty(gfdEPLPolygonBoard *pPolyBoard)
+INCLUDE_ASM(gfdEPLPolygonBoardCreate);
+#ifdef NON_MATCHING
+// 3/22 words differ
+void gfdEPLPolygonBoardRelease(gfdEPLPolygonBoard *pPolyBoard)
+{
+    if (pPolyBoard->jobData != NULL) {
+        gfdEPLPolygonBoardReleaseNull();
+    }
+    gfdResourcesFree(pPolyBoard->command[0]);
+    gfdResourcesFree(pPolyBoard->command[1]);
+    gfdDeviceRenderReleaseVertexBuffer(pPolyBoard->vertexBuffer);
+    gfdEPLPolygonBoard_tag_68_t *material = pPolyBoard->material;
+    if (material != NULL) {
+        gfdEPLMaterialRelease((gfdAsset **)material);
+    }
+    gfdEPLParameterRelease((gfdEPLParameter *)pPolyBoard->params);
+    gfdMemFree(pPolyBoard);
+}
+
+#else
+INCLUDE_ASM(gfdEPLPolygonBoardRelease);
+#endif
+
+INCLUDE_ASM(gfdEPLPolygonBoardClone);
+INCLUDE_ASM(gfdEPLPolygonBoardCreateResource);
+INCLUDE_ASM(gfdEPLPolygonBoardUpdate);
+INCLUDE_ASM(gfdEPLPolygonBoardRender);
+#ifdef NON_MATCHING
+// 85/88 words differ
+void gfdEPLPolygonBoardSetTransform(gfdEPLPolygonBoard *pPolyBoard, _VmathMatrix4 *pMat)
+{
+    f32 invX = 1.0f / __builtin_sqrtf(__builtin_fmaxf(pMat->col0.x * pMat->col0.x + pMat->col0.y * pMat->col0.y + pMat->col0.z * pMat->col0.z, 0.0f));
+    f32 invY = 1.0f / __builtin_sqrtf(__builtin_fmaxf(pMat->col1.x * pMat->col1.x + pMat->col1.y * pMat->col1.y + pMat->col1.z * pMat->col1.z, 0.0f));
+    f32 invZ = 1.0f / __builtin_sqrtf(__builtin_fmaxf(pMat->col2.x * pMat->col2.x + pMat->col2.y * pMat->col2.y + pMat->col2.z * pMat->col2.z, 0.0f));
+
+    pPolyBoard->transform.col0.x = invX * pMat->col0.x;
+    pPolyBoard->transform.col0.y = invX * pMat->col0.y;
+    pPolyBoard->transform.col0.z = invX * pMat->col0.z;
+    pPolyBoard->transform.col0.w = invX * pMat->col0.w;
+    pPolyBoard->transform.col1.x = invY * pMat->col1.x;
+    pPolyBoard->transform.col1.y = invY * pMat->col1.y;
+    pPolyBoard->transform.col1.z = invY * pMat->col1.z;
+    pPolyBoard->transform.col1.w = invY * pMat->col1.w;
+    pPolyBoard->transform.col2.x = invZ * pMat->col2.x;
+    pPolyBoard->transform.col2.y = invZ * pMat->col2.y;
+    pPolyBoard->transform.col2.z = invZ * pMat->col2.z;
+    pPolyBoard->transform.col2.w = invZ * pMat->col2.w;
+    pPolyBoard->transform.col3 = pMat->col3;
+}
+
+#else
+INCLUDE_ASM(gfdEPLPolygonBoardSetTransform);
+#endif
+
+INCLUDE_ASM(gfdEPLPolygonBoardSetScale);
+void gfdEPLPolygonBoardSetColor(gfdEPLPolygonBoard * pPolyFlash, u32 color)
+{
+    pPolyFlash->rgba = color;
+}
+
+INCLUDE_ASM(gfdEPLPolygonBoardReset);
+u32 gfdEPLPolygonBoardGetTypeMax(void)
+{
+    return 3;
+}
+
+INCLUDE_ASM(gfdEPLPolygonBoardGetName);
+void gfdEPLPolygonBoardSetAsset(gfdEPLPolygonBoard *pPolyBoard, gfdAsset *pAsset, u32 slot)
+{
+    if (pPolyBoard->material != NULL) {
+        gfdEPLMaterialRelease((gfdAsset **)pPolyBoard->material);
+        pPolyBoard->material = NULL;
+    }
+    if (pAsset != NULL) {
+        pPolyBoard->material = (gfdEPLPolygonBoard_tag_68_t *)gfdEPLMaterialCreate(pAsset);
+        gfdEPLPolygonBoardCreateResource(pPolyBoard);
+    }
+}
+
+INCLUDE_ASM(gfdEPLPolygonBoardGetAsset);
+INCLUDE_ASM(gfdEPLPolygonBoardStreamRead);
+INCLUDE_ASM(gfdEPLPolygonBoardStreamWrite);
+void gfdEPLPolygonBoardSetParameter(gfdEPLPolygonBoard *pPolyBoard, void *pParams)
+{
+    s32 size = gfdEPLParameterGetSize((gfdEPLParameter *)pPolyBoard->params);
+
+    gfdEPLParameterRelease((gfdEPLParameter *)pPolyBoard->params);
+    pPolyBoard->params = (gfdEPLPolygonBoard_tag_98_t *)gfdEPLParameterCreate(pParams, size);
+}
+
+INCLUDE_ASM(gfdEPLPolygonBoardGetParamWord);
+INCLUDE_ASM(gfdEPLPolygonBoardApplyKey);
+void gfdEPLPolygonBoardSetDirty(gfdEPLPolygonBoard * pPolyFlash)
+{
+    pPolyFlash->dirty |= 0x80000000;
+}

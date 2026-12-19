@@ -1,30 +1,58 @@
 #include "include_asm.h"
 #include "app/battle/partypanel/btlPartyPanel.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
-INCLUDE_ASM(btlPartyPanelCreate); // gfdTask *btlPartyPanelCreate()
-INCLUDE_ASM(btlPartyPanelInitJitter); // void btlPartyPanelInitJitter(btlPartyPanelWork *)
-INCLUDE_ASM(UpdateTask); // __int64 UpdateTask(gfdTask *id, float deltaTime)
-INCLUDE_ASM(btlPartyPanelDraw); // __int64 btlPartyPanelDraw(fldCrossFadeTask *, unsigned int, char *, unsigned int)
-INCLUDE_ASM(btlPartyPanelDestroyTask); // __int64 btlPartyPanelDestroyTask(gfdTask *)
-INCLUDE_ASM(btlPartyPanelCreateTask); // __int64 btlPartyPanelCreateTask()
-INCLUDE_ASM(btlPartyPanelRelease); // void btlPartyPanelRelease(gfdTask *task)
-INCLUDE_ASM(btlCharaGaugeAdd); // void btlCharaGaugeAdd()
-INCLUDE_ASM(btlCharaGaugeRemove); // void btlCharaGaugeRemove()
-INCLUDE_ASM(btlCharaGaugeChange); // void btlCharaGaugeChange()
-INCLUDE_ASM(btlGaugeSlotStart); // void btlGaugeSlotStart(btlState *, __int64)
-INCLUDE_ASM(btlGaugeAnimate); // __int64 btlGaugeAnimate(btlGaugeAnimSet *a1, float a2)
-INCLUDE_ASM(btlGaugeEndTurn); // void btlGaugeEndTurn(btlGaugeRef *)
-INCLUDE_ASM(btlPanelSetActive); // void btlPanelSetActive(btlState *, char)
-INCLUDE_ASM(btlPanelIsActive); // __int64 btlPanelIsActive(btlPanelQueryArg *)
-INCLUDE_ASM(btlPanelSetPos); // void btlPanelSetPos(btlState *, _DWORD *, float)
-INCLUDE_ASM(btlResultGetValue); // __int64 btlResultGetValue(btlResultQueryArg *)
-INCLUDE_ASM(btlStateSetLimit); // void btlStateSetLimit(btlState *, int)
-INCLUDE_ASM(btlFlagSetBit); // void btlFlagSetBit(btlFlagSetArg *, char)
-INCLUDE_ASM(btlSlotReset); // void btlSlotReset(btlState *, __int64)
-INCLUDE_ASM(btlSlotsRandomize); // __int64 btlSlotsRandomize(btlState *, datUnit *a2, int a3)
-INCLUDE_ASM(btlGaugeSlotReset); // void btlGaugeSlotReset(btlGaugeOwner *, __int64)
-INCLUDE_ASM(btlSlotSetFlag); // void btlSlotSetFlag(btlState *, __int64)
-INCLUDE_ASM(btlFlagsClear); // void btlFlagsClear(btlState *)
-INCLUDE_ASM(btlPanelSetStyle); // void btlPanelSetStyle(btlState *, char)
-INCLUDE_ASM(btlResetBlockInit); // void btlResetBlockInit(btlResetInitArg *)
-INCLUDE_ASM(btlStateReset); // void btlStateReset(btlState *)
+INCLUDE_ASM(btlPartyPanelCreate);
+INCLUDE_ASM(btlPartyPanelInitJitter);
+INCLUDE_ASM(UpdateTask);
+INCLUDE_ASM(btlPartyPanelDraw);
+INCLUDE_ASM(btlPartyPanelDestroyTask);
+INCLUDE_ASM(btlPartyPanelCreateTask);
+INCLUDE_ASM(btlPartyPanelRelease);
+INCLUDE_ASM(btlCharaGaugeAdd);
+INCLUDE_ASM(btlCharaGaugeRemove);
+INCLUDE_ASM(btlCharaGaugeChange);
+INCLUDE_ASM(btlGaugeSlotStart);
+INCLUDE_ASM(btlGaugeAnimate);
+INCLUDE_ASM(btlGaugeEndTurn);
+INCLUDE_ASM(btlPanelSetActive);
+s64 btlPanelIsActive(btlPanelQueryArg *pArg)
+{
+    return pArg->pState->isActive;
+}
+
+INCLUDE_ASM(btlPanelSetPos);
+s64 btlResultGetValue(btlResultQueryArg *pArg)
+{
+    btlCampRootResultData *pResultData = pArg->pResultData;
+
+    if (pResultData != NULL) {
+        return pResultData->pResult;
+    }
+    return 0;
+}
+
+void btlStateSetLimit(btlState *pState, s32 limit)
+{
+    pState->pData->param = limit;
+}
+
+void btlFlagSetBit(btlFlagSetArg *pArg, char value)
+{
+    pArg->pState->isSet = value & 1;
+}
+
+INCLUDE_ASM(btlSlotReset);
+INCLUDE_ASM(btlSlotsRandomize);
+INCLUDE_ASM(btlGaugeSlotReset);
+INCLUDE_ASM(btlSlotSetFlag);
+INCLUDE_ASM(btlFlagsClear);
+INCLUDE_ASM(btlPanelSetStyle);
+INCLUDE_ASM(btlResetBlockInit);
+void btlStateReset(btlState *pState)
+{
+    btlStateData *pData = pState->pData;
+
+    pData->state = 0;
+    gfdDevMemSetZero(pData[1].workBuf, 0x18);
+}

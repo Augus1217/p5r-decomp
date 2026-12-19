@@ -1,22 +1,59 @@
 #include "include_asm.h"
 #include "app/camp/campNet.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
 
-INCLUDE_ASM(campNetMatchStart); // __int64 campNetMatchStart()
-INCLUDE_ASM(gfdWaitTaskUpdate); // __int64 gfdWaitTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(campNetMatchTaskFree); // __int64 campNetMatchTaskFree(gfdTask *)
-INCLUDE_ASM(campNetMatchUpdateState); // gfdTask *campNetMatchUpdateState()
-INCLUDE_ASM(campNetMatchSetWait); // gfdTask *campNetMatchSetWait()
-INCLUDE_ASM(campNetMatchPoll); // __int64 campNetMatchPoll()
-INCLUDE_ASM(cmpMainSyncToTop); // gfdTask *cmpMainSyncToTop()
-INCLUDE_ASM(campNetMatchIsReady); // __int64 campNetMatchIsReady()
-INCLUDE_ASM(gameSequenceUpdate); // __int64 gameSequenceUpdate(gfdTask *started)
-INCLUDE_ASM(campFadeTaskFree); // __int64 campFadeTaskFree(gfdTask *)
-INCLUDE_ASM(titleSequenceStart); // __int64 titleSequenceStart()
-INCLUDE_ASM(titleSequenceCheck); // __int64 titleSequenceCheck()
-INCLUDE_ASM(campSequenceKill); // __int64 campSequenceKill()
-INCLUDE_ASM(cmpCheckAnyInputHold); // __int64 cmpCheckAnyInputHold()
-INCLUDE_ASM(campNetSequenceStart); // __int64 campNetSequenceStart(gfdTask *, _QWORD)
-INCLUDE_ASM(cmpRootStateUpdate); // __int64 cmpRootStateUpdate(gfdTask *a1)
-INCLUDE_ASM(campNetSequenceFree); // __int64 campNetSequenceFree(gfdTask *)
-INCLUDE_ASM(campNetSequenceIsFinished); // __int64 campNetSequenceIsFinished()
-INCLUDE_ASM(campNetSequenceSetPos); // gfdTask *campNetSequenceSetPos(int posX, int posY)
+INCLUDE_ASM(campNetMatchStart);
+INCLUDE_ASM(gfdWaitTaskUpdate);
+INCLUDE_ASM(campNetMatchTaskFree);
+INCLUDE_ASM(campNetMatchUpdateState);
+INCLUDE_ASM(campNetMatchSetWait);
+#ifdef NON_MATCHING
+// 2/8 words differ
+s32 campNetMatchPoll(void)
+{
+    gfdTaskFindByName("GAME_NET_MATCH");
+    return 1;
+}
+#else
+INCLUDE_ASM(campNetMatchPoll);
+#endif
+
+INCLUDE_ASM(cmpMainSyncToTop);
+INCLUDE_ASM(campNetMatchIsReady);
+INCLUDE_ASM(gameSequenceUpdate);
+INCLUDE_ASM(campFadeTaskFree);
+INCLUDE_ASM(titleSequenceStart);
+#ifdef NON_MATCHING
+// 2/9 words differ
+s64 titleSequenceCheck(void)
+{
+    return gfdTaskFindByName("GAME_SEQUENCE") != NULL;
+}
+#else
+INCLUDE_ASM(titleSequenceCheck);
+#endif
+
+#ifdef NON_MATCHING
+// 2/10 words differ
+s64 campSequenceKill(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("GAME_SEQUENCE");
+
+    if (pTask)
+    {
+        return gfdTaskKill(pTask);
+    }
+    return (s64)pTask;
+}
+#else
+INCLUDE_ASM(campSequenceKill);
+#endif
+
+INCLUDE_ASM(cmpCheckAnyInputHold);
+INCLUDE_ASM(campNetSequenceStart);
+INCLUDE_ASM(cmpRootStateUpdate);
+INCLUDE_ASM(campNetSequenceFree);
+INCLUDE_ASM(campNetSequenceIsFinished);
+INCLUDE_ASM(campNetSequenceSetPos);

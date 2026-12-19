@@ -1,24 +1,64 @@
 #include "include_asm.h"
 #include "app/field/fldLocalEnemy.h"
 
-INCLUDE_ASM(fldLocalCloneLayout); // __int64 fldLocalCloneLayout(fldLayoutSource *)
-INCLUDE_ASM(j_gfdMemFree_7); // __int64 j_gfdMemFree_7(__int64 a1)
-INCLUDE_ASM(fldLocalGetFirstId); // __int64 fldLocalGetFirstId(unsigned __int16 *ids)
-INCLUDE_ASM(fldLocalGetEnemySlot); // __int64 fldLocalGetEnemySlot(fldEnemyLayoutSlot *)
-INCLUDE_ASM(fldLocalGetEnemyCount); // __int64 fldLocalGetEnemyCount(fldEnemyLayoutEntry *)
-INCLUDE_ASM(fldLocalGetEnemyLayoutCount); // __int64 fldLocalGetEnemyLayoutCount(fldLocalEnemyLayout *)
-INCLUDE_ASM(fldLocalGetEnemyPathId); // __int64 fldLocalGetEnemyPathId(fldLocalEnemyPath *, unsigned int)
-INCLUDE_ASM(fldLocalGetEnemyPathKind); // __int64 fldLocalGetEnemyPathKind(fldLocalEnemyPathEntry *, unsigned int)
-INCLUDE_ASM(fldLocalGetEnemyFlag); // __int64 fldLocalGetEnemyFlag(fldEnemyFlagTable *, unsigned int)
-INCLUDE_ASM(fldLocalGetEnemySpawnId); // __int64 fldLocalGetEnemySpawnId(fldLocalEnemySpawn *, unsigned int)
-INCLUDE_ASM(fldLocalGetEnemySpawnKind); // __int64 fldLocalGetEnemySpawnKind(fldLocalEnemySpawnEntry *, unsigned int)
-INCLUDE_ASM(fldLocalGetEnemySpawnFlag); // __int64 fldLocalGetEnemySpawnFlag(fldLocalEnemySpawnFlag *, unsigned int)
-INCLUDE_ASM(fldLocalGetEnemyFevNoStub); // __int64 fldLocalGetEnemyFevNoStub(__int64 a1)
-INCLUDE_ASM(fldLocalFindEnemyFreeSlot); // __int64 fldLocalFindEnemyFreeSlot(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldLocalGetAdjustedSymbolNo); // __int64 fldLocalGetAdjustedSymbolNo(__int64 a1)
-INCLUDE_ASM(fldLocalFormatEnemyFevPath); // __int64 fldLocalFormatEnemyFevPath(char *buf, unsigned __int16 enemyId, unsigned __int16 slot)
-INCLUDE_ASM(fldLocalFormatEnemyBmdPath); // __int64 fldLocalFormatEnemyBmdPath(char *buf, unsigned __int16 enemyId, unsigned __int16 slot)
-INCLUDE_ASM(fldLocalTableCreate); // __int64 fldLocalTableCreate(__int64 a1)
-INCLUDE_ASM(fldLocalTableSwapEntries); // void fldLocalTableSwapEntries(__int64)
-INCLUDE_ASM(j_gfdMemFree_8); // __int64 j_gfdMemFree_8(__int64 a1)
-INCLUDE_ASM(fldEnemyGetTableRow); // __int64 fldEnemyGetTableRow(_QWORD *a1, int a2, unsigned int a3)
+INCLUDE_ASM(fldLocalCloneLayout);
+INCLUDE_ASM(j_gfdMemFree_7);
+s32 fldLocalGetFirstId(u16 *ids)
+{
+    return *ids;
+}
+
+s32 fldLocalGetEnemySlot(fldEnemyLayoutSlot *a0)
+{
+    return (u16)a0->index;
+}
+
+s32 fldLocalGetEnemyCount(fldEnemyLayoutEntry *a0)
+{
+    return (u16)a0->count;
+}
+
+s32 fldLocalGetEnemyLayoutCount(fldLocalEnemyLayout *a0)
+{
+    return (u16)a0->slotCount;
+}
+
+s32 fldLocalGetEnemyPathId(fldLocalEnemyPath *a0, u32 a1)
+{
+    return ((u32 *)a0->pTable)[(u64)a1 * 2];
+}
+
+s32 fldLocalGetEnemyPathKind(fldLocalEnemyPathEntry *a0, u32 a1)
+{
+    return ((u8 *)((u64 *)a0->pTable + a1))[4];
+}
+
+s64 fldLocalGetEnemyFlag(fldEnemyFlagTable *a0, u32 a1)
+{
+    return ((u8 *)((u64 *)a0->pFlags + a1))[5];
+}
+
+s32 fldLocalGetEnemySpawnId(fldLocalEnemySpawn *a0, u32 a1)
+{
+    return ((u32 *)a0->pTable)[(u64)a1 * 2];
+}
+
+s32 fldLocalGetEnemySpawnKind(fldLocalEnemySpawnEntry *a0, u32 a1)
+{
+    return ((u8 *)((u64 *)a0->pTable + a1))[4];
+}
+
+s64 fldLocalGetEnemySpawnFlag(fldLocalEnemySpawnFlag *a0, u32 a1)
+{
+    return ((u8 *)((u64 *)a0->pTable + a1))[5];
+}
+
+INCLUDE_ASM(fldLocalGetEnemyFevNoStub);
+INCLUDE_ASM(fldLocalFindEnemyFreeSlot);
+INCLUDE_ASM(fldLocalGetAdjustedSymbolNo);
+INCLUDE_ASM(fldLocalFormatEnemyFevPath);
+INCLUDE_ASM(fldLocalFormatEnemyBmdPath);
+INCLUDE_ASM(fldLocalTableCreate);
+INCLUDE_ASM(fldLocalTableSwapEntries);
+INCLUDE_ASM(j_gfdMemFree_8);
+INCLUDE_ASM(fldEnemyGetTableRow);

@@ -1,40 +1,61 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLBehavior.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/gfdTh.h"
 
-INCLUDE_ASM(gfdEPLBehaviorScaleState); // float gfdEPLBehaviorScaleState(gfdEmitterScale *, float)
-INCLUDE_ASM(gfdEmitterBatchRotSpawn); // void gfdEmitterBatchRotSpawn(gfdEmitterBatchRot *a1, unsigned int a2, float a3)
-INCLUDE_ASM(gfdParticleRotInit); // void gfdParticleRotInit(gfdParticleRot *, gfdEmitterParamsRot *, unsigned int *, float)
-INCLUDE_ASM(gfdEPLBehaviorReadRangeParams); // void gfdEPLBehaviorReadRangeParams(gfdStream *, gfdEPLBehaviorRangeParams *)
-INCLUDE_ASM(gfdEPLBehaviorWriteRangeParams); // __int64 gfdEPLBehaviorWriteRangeParams(gfdStream *pStream, gfdEPLBehaviorRangeSaveParams *pParams)
-INCLUDE_ASM(gfdEPLBehaviorUpdateEmitter); // void gfdEPLBehaviorUpdateEmitter(gfdEmitterState *, float)
-INCLUDE_ASM(gfdEPLBehaviorScaleStateWide); // float gfdEPLBehaviorScaleStateWide(gfdEmitterScale *, float)
-INCLUDE_ASM(gfdEPLBehaviorSpawnParticleSlot); // __int64 gfdEPLBehaviorSpawnParticleSlot(gfdEmitterSpawnState *, __int64 a2, float a3)
-INCLUDE_ASM(gfdEPLBehaviorSpawnParticle); // void gfdEPLBehaviorSpawnParticle(gfdEPLBehaviorParticle *pParticle, gfdEPLBehaviorSpawner *pSpawner, unsigned int *pSeed)
-INCLUDE_ASM(gfdEPLBehaviorReadPairParams); // void gfdEPLBehaviorReadPairParams(gfdStream *, gfdEPLBehaviorPairParams *)
-INCLUDE_ASM(gfdEPLBehaviorWritePairParams); // __int64 gfdEPLBehaviorWritePairParams(gfdStream *pStream, gfdEPLBehaviorPairSaveParams *pParams)
-INCLUDE_ASM(gfdEPLBehaviorUpdateSubEmitter); // void gfdEPLBehaviorUpdateSubEmitter(gfdEmitterState *, float)
-INCLUDE_ASM(gfdEPLBehaviorScaleStateAlt); // float gfdEPLBehaviorScaleStateAlt(gfdEmitterScale *, float)
-INCLUDE_ASM(gfdEPLBehaviorSpawnSubParticleSlot); // void gfdEPLBehaviorSpawnSubParticleSlot(gfdEPLBehaviorSubParticleSlot *, unsigned int, float)
-INCLUDE_ASM(gfdEPLBehaviorSpawnSubParticle); // void gfdEPLBehaviorSpawnSubParticle(gfdEPLBehaviorSubParticle *, gfdEPLBehaviorSubSpawner *, unsigned int *, float)
-INCLUDE_ASM(gfdEPLBehaviorReadFloatRanges); // void gfdEPLBehaviorReadFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeParams *pParams)
-INCLUDE_ASM(gfdEPLBehaviorWriteFloatRanges); // __int64 gfdEPLBehaviorWriteFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeSaveParams *pParams)
-INCLUDE_ASM(gfdEPLBehaviorCreate); // gfdEPLBehavior *gfdEPLBehaviorCreate(unsigned int type, unsigned int number, gfdEPLBehaviorCreateParams *)
-INCLUDE_ASM(gfdEPLBehaviorRelease); // __int64 gfdEPLBehaviorRelease(gfdEPLBehavior *)
-INCLUDE_ASM(gfdEPLBehaviorUpdate); // void gfdEPLBehaviorUpdate(gfdEPLBehavior *pBehavior, float deltaTime, char async)
-INCLUDE_ASM(gfdEPLBehaviorSetWholeScale); // void gfdEPLBehaviorSetWholeScale(gfdEPLBehavior *pBehavior, float scale)
-INCLUDE_ASM(gfdEPLBehaviorGetTypeValue); // __int64 gfdEPLBehaviorGetTypeValue(unsigned int *a1)
-INCLUDE_ASM(gfdEPLBehaviorSetEmitterTransform); // void gfdEPLBehaviorSetEmitterTransform(gfdEPLBehavior *pBehavior, _VmathMatrix4 *pMat)
-INCLUDE_ASM(gfdEPLBehaviorGetEmitterTransform); // void gfdEPLBehaviorGetEmitterTransform(gfdEPLBehaviorEmitter *, _DWORD *)
-INCLUDE_ASM(gfdEPLBehaviorReset); // void gfdEPLBehaviorReset(gfdEPLBehavior *pBehavior)
-INCLUDE_ASM(gfdEPLBehaviorGetTypeMax); // __int64 gfdEPLBehaviorGetTypeMax()
-INCLUDE_ASM(gfdEPLBehaviorGetName); // char *gfdEPLBehaviorGetName(unsigned int type)
-INCLUDE_ASM(gfdEPLBehaviorSetDirty); // void gfdEPLBehaviorSetDirty(gfdEPLBehavior *pBehavior)
-INCLUDE_ASM(gfdEPLBehaviorTypeGetParamsSize); // unsigned int gfdEPLBehaviorTypeGetParamsSize(unsigned int type)
-INCLUDE_ASM(gfdEPLBehaviorGetMaxGenerateCount); // unsigned int gfdEPLBehaviorGetMaxGenerateCount(gfdEPLBehaviorBasicParams *pParams)
-INCLUDE_ASM(gfdEPLBehaviorParamsStreamRead); // void gfdEPLBehaviorParamsStreamRead(gfdStream *pStream, unsigned int type, void *pParams)
-INCLUDE_ASM(gfdEPLBehaviorParamsStreamWrite); // int gfdEPLBehaviorParamsStreamWrite(gfdStream *pStream, unsigned int type, gfdEPLBehaviorParamsStream *)
-INCLUDE_ASM(gfdEPLParticlePosition); // void gfdEPLParticlePosition(float *, float *, gfdEPLParticleParams *, float, float)
-INCLUDE_ASM(gfdParticleUpdatePose); // void gfdParticleUpdatePose(float *, float *, gfdEmitterParams *, float, float)
-INCLUDE_ASM(gfdParticleRotUpdatePose); // void gfdParticleRotUpdatePose(float *, float *, gfdEmitterParamsRot *, float, float)
-INCLUDE_ASM(gfdEPLBehaviorCalcPosition); // void gfdEPLBehaviorCalcPosition(float *, float *, gfdEPLBehaviorSpawner *, float, float)
-INCLUDE_ASM(gfdEPLBehaviorCalcSubPosition); // void gfdEPLBehaviorCalcSubPosition(float *, float *, gfdEPLBehaviorSubSpawner *, float, float)
+INCLUDE_ASM(gfdEPLBehaviorScaleState);
+INCLUDE_ASM(gfdEmitterBatchRotSpawn);
+INCLUDE_ASM(gfdParticleRotInit);
+INCLUDE_ASM(gfdEPLBehaviorReadRangeParams);
+INCLUDE_ASM(gfdEPLBehaviorWriteRangeParams);
+INCLUDE_ASM(gfdEPLBehaviorUpdateEmitter);
+INCLUDE_ASM(gfdEPLBehaviorScaleStateWide);
+INCLUDE_ASM(gfdEPLBehaviorSpawnParticleSlot);
+INCLUDE_ASM(gfdEPLBehaviorSpawnParticle);
+INCLUDE_ASM(gfdEPLBehaviorReadPairParams);
+INCLUDE_ASM(gfdEPLBehaviorWritePairParams);
+INCLUDE_ASM(gfdEPLBehaviorUpdateSubEmitter);
+INCLUDE_ASM(gfdEPLBehaviorScaleStateAlt);
+INCLUDE_ASM(gfdEPLBehaviorSpawnSubParticleSlot);
+INCLUDE_ASM(gfdEPLBehaviorSpawnSubParticle);
+INCLUDE_ASM(gfdEPLBehaviorReadFloatRanges);
+s64 gfdEPLBehaviorWriteFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeSaveParams *pParams)
+{
+    s32 size = gfdStreamWriteFloat(pStream, pParams->rangeScale);
+    size = gfdEPLRangeStreamWrite(pStream, (gfdRange *)(pParams + 1)) + size;
+    size += gfdEPLRangeStreamWrite(pStream, (gfdRange *)(pParams + 1) + 1);
+    size += gfdEPLRangeStreamWrite(pStream, (gfdRange *)(pParams + 1) + 2);
+    size += gfdEPLRangeStreamWrite(pStream, (gfdRange *)(pParams + 1) + 3);
+    return (u32)(size + gfdEPLRangeStreamWrite(pStream, (gfdRange *)(pParams + 1) + 4));
+}
+
+INCLUDE_ASM(gfdEPLBehaviorCreate);
+INCLUDE_ASM(gfdEPLBehaviorRelease);
+INCLUDE_ASM(gfdEPLBehaviorUpdate);
+INCLUDE_ASM(gfdEPLBehaviorSetWholeScale);
+INCLUDE_ASM(gfdEPLBehaviorGetTypeValue);
+INCLUDE_ASM(gfdEPLBehaviorSetEmitterTransform);
+INCLUDE_ASM(gfdEPLBehaviorGetEmitterTransform);
+INCLUDE_ASM(gfdEPLBehaviorReset);
+s64 gfdEPLBehaviorGetTypeMax(void)
+{
+    return 7;
+}
+
+INCLUDE_ASM(gfdEPLBehaviorGetName);
+void gfdEPLBehaviorSetDirty(gfdEPLBehavior * pPolyFlash)
+{
+    pPolyFlash->dirty |= 0x80000000;
+}
+
+INCLUDE_ASM(gfdEPLBehaviorTypeGetParamsSize);
+INCLUDE_ASM(gfdEPLBehaviorGetMaxGenerateCount);
+INCLUDE_ASM(gfdEPLBehaviorParamsStreamRead);
+INCLUDE_ASM(gfdEPLBehaviorParamsStreamWrite);
+INCLUDE_ASM(gfdEPLParticlePosition);
+INCLUDE_ASM(gfdParticleUpdatePose);
+INCLUDE_ASM(gfdParticleRotUpdatePose);
+INCLUDE_ASM(gfdEPLBehaviorCalcPosition);
+INCLUDE_ASM(gfdEPLBehaviorCalcSubPosition);

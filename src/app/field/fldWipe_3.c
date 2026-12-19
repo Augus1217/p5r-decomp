@@ -1,54 +1,58 @@
 #include "include_asm.h"
 #include "app/field/fldWipe_3.h"
 
-INCLUDE_ASM(fldWipeGetWorkSize); // __int64 fldWipeGetWorkSize()
-INCLUDE_ASM(fldWipeTrainRequest); // void fldWipeTrainRequest()
-INCLUDE_ASM(fldWipeTrainLoadUpdate); // __int64 fldWipeTrainLoadUpdate()
-INCLUDE_ASM(fldWipeCreate); // void fldWipeCreate(fldWipeWork *)
-INCLUDE_ASM(fldWipeCheckReady); // __int64 fldWipeCheckReady()
-INCLUDE_ASM(fldWipeInit); // __int64 fldWipeInit(fldWipeInit_t *)
-INCLUDE_ASM(fldWipeStateSetup); // void fldWipeStateSetup(fldAnimState *)
-INCLUDE_ASM(fldScnChangeResetEffect); // void fldScnChangeResetEffect(fldScnChangeEffect *)
-INCLUDE_ASM(fldWipeCheckDone); // bool fldWipeCheckDone(fldWipeDone *)
-INCLUDE_ASM(fldWipeDraw_0); // __int64 fldWipeDraw_0(__int64 a1, fldWipeScreenState *pWipe)
-INCLUDE_ASM(fldWipeScreenFillDraw); // void fldWipeScreenFillDraw()
-INCLUDE_ASM(fldWipeGradientDraw); // void fldWipeGradientDraw(fldWipeState *)
-INCLUDE_ASM(fldWipeUpdateIn); // void fldWipeUpdateIn(fldAnimState *, float)
-INCLUDE_ASM(fldAnimUpdate_0); // void fldAnimUpdate_0(fldAnimState *)
-INCLUDE_ASM(fldShakeUpdate); // void fldShakeUpdate(fldAnimState *)
-INCLUDE_ASM(fldWipeScrollUpdate); // void fldWipeScrollUpdate(fldAnimState *)
-INCLUDE_ASM(fldWipeSlotUpdate); // void fldWipeSlotUpdate(fldAnimState *)
-INCLUDE_ASM(fldFadeUpdate); // void fldFadeUpdate(fldAnimState *)
-INCLUDE_ASM(fldWipeParticleUpdate); // void fldWipeParticleUpdate(fldAnimState *)
-INCLUDE_ASM(fldSlideUpdate_0); // void fldSlideUpdate_0(fldAnimState *)
-INCLUDE_ASM(fldMiscBlinkUpdate); // void fldMiscBlinkUpdate(fldAnimState *)
-INCLUDE_ASM(fldWipeUpdateIdle); // void fldWipeUpdateIdle(fldAnimState *)
-INCLUDE_ASM(fldWipeUpdateOut); // void fldWipeUpdateOut(fldAnimState *, float)
-INCLUDE_ASM(fldFrameUpdate); // __int64 fldFrameUpdate(fldAnimState *, __int64, __int64, __int64, float)
-INCLUDE_ASM(fldWipeLoad_0); // __int64 fldWipeLoad_0(fldWipeLoadWork *)
-INCLUDE_ASM(fldWipeRainColorInit); // void fldWipeRainColorInit(fldAnimState *)
-INCLUDE_ASM(fldWipeRelease); // void fldWipeRelease(fldWipeScene *)
-INCLUDE_ASM(fldWipeTask); // __int64 fldWipeTask(gfdTask *a1)
-INCLUDE_ASM(fldWipeFree); // void fldWipeFree(fldWipeData_t *wipe)
-INCLUDE_ASM(fldWipeIsReady); // bool fldWipeIsReady(fldWipeSceneState *)
-INCLUDE_ASM(fldSetKindFlags); // _DWORD *fldSetKindFlags(_DWORD *flags, int kind, int sub)
-INCLUDE_ASM(fldWipeSpawnSlot); // void fldWipeSpawnSlot(fldWipeSpawnSlots *, unsigned __int16)
-INCLUDE_ASM(fldWipeStripDraw); // void fldWipeStripDraw(fldWipeStripFade *, unsigned __int8, unsigned __int16, unsigned __int16, fldWipeSpriteSrc *)
-INCLUDE_ASM(fldWipeLayerDraw); // __int64 fldWipeLayerDraw(fldWipeLayerParam *, unsigned int, int, unsigned __int8, unsigned __int16, unsigned __int16, unsigned __int16, float *, __int16, _BYTE *)
-INCLUDE_ASM(fldWipeSpriteListDraw); // __int64 fldWipeSpriteListDraw(__int64 a1, __int64 a2, __int64 a3, float a4, float a5)
-INCLUDE_ASM(fldWipeQuadDraw); // void fldWipeQuadDraw(fldPair *, fldPair *, int, int, unsigned __int8, unsigned __int8, float, float, float, float)
-INCLUDE_ASM(fldWipeFadeDraw); // void fldWipeFadeDraw(char, long double)
-INCLUDE_ASM(fldWipeTileDraw); // void fldWipeTileDraw(__int64, int, unsigned __int8, unsigned __int16, unsigned __int16, unsigned __int16, fldWipeTileSrc *, float, float)
-INCLUDE_ASM(fldWipeSpriteDraw); // void fldWipeSpriteDraw(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12)
-INCLUDE_ASM(fldWipeMaskDraw_0); // __int64 fldWipeMaskDraw_0(fldWipeMaskEntry *, unsigned int, unsigned int, sprWork_s *)
-INCLUDE_ASM(fldWipeColorFillDraw); // void fldWipeColorFillDraw(int, float)
-INCLUDE_ASM(fldWipeSpriteScaleDraw); // void fldWipeSpriteScaleDraw(__int64 a1, __int64 a2, __int64 a3, float a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(fldWipeGetBufferSize); // __int64 fldWipeGetBufferSize()
-INCLUDE_ASM(fldWipeMeshLoad); // __int64 fldWipeMeshLoad()
-INCLUDE_ASM(fldWipeMeshPrepare); // __int64 fldWipeMeshPrepare()
-INCLUDE_ASM(fldCaptureCreate); // void fldCaptureCreate(fldCaptureBuffers *, long double)
-INCLUDE_ASM(fldCaptureQueue); // _QWORD *fldCaptureQueue(fldCaptureQueue_t *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(fldCaptureDraw_0); // void fldCaptureDraw_0(__int64, fldCaptureDrawArg *)
-INCLUDE_ASM(fldMeshCreate); // gfdMesh *fldMeshCreate(fldMeshObj *)
-INCLUDE_ASM(fldMeshIsReady); // bool fldMeshIsReady(fldMeshProbe *)
-INCLUDE_ASM(fldSceneSetup); // int *fldSceneSetup(fldSceneObj *)
+INCLUDE_ASM(fldWipeGetWorkSize);
+INCLUDE_ASM(fldWipeTrainRequest);
+INCLUDE_ASM(fldWipeTrainLoadUpdate);
+INCLUDE_ASM(fldWipeCreate);
+s64 fldWipeCheckReady()
+{
+    return 1;
+}
+
+INCLUDE_ASM(fldWipeInit);
+INCLUDE_ASM(fldWipeStateSetup);
+INCLUDE_ASM(fldScnChangeResetEffect);
+INCLUDE_ASM(fldWipeCheckDone);
+INCLUDE_ASM(fldWipeDraw_0);
+INCLUDE_ASM(fldWipeScreenFillDraw);
+INCLUDE_ASM(fldWipeGradientDraw);
+INCLUDE_ASM(fldWipeUpdateIn);
+INCLUDE_ASM(fldAnimUpdate_0);
+INCLUDE_ASM(fldShakeUpdate);
+INCLUDE_ASM(fldWipeScrollUpdate);
+INCLUDE_ASM(fldWipeSlotUpdate);
+INCLUDE_ASM(fldFadeUpdate);
+INCLUDE_ASM(fldWipeParticleUpdate);
+INCLUDE_ASM(fldSlideUpdate_0);
+INCLUDE_ASM(fldMiscBlinkUpdate);
+INCLUDE_ASM(fldWipeUpdateIdle);
+INCLUDE_ASM(fldWipeUpdateOut);
+INCLUDE_ASM(fldFrameUpdate);
+INCLUDE_ASM(fldWipeLoad_0);
+INCLUDE_ASM(fldWipeRainColorInit);
+INCLUDE_ASM(fldWipeRelease);
+INCLUDE_ASM(fldWipeTask);
+INCLUDE_ASM(fldWipeFree);
+INCLUDE_ASM(fldWipeIsReady);
+INCLUDE_ASM(fldSetKindFlags);
+INCLUDE_ASM(fldWipeSpawnSlot);
+INCLUDE_ASM(fldWipeStripDraw);
+INCLUDE_ASM(fldWipeLayerDraw);
+INCLUDE_ASM(fldWipeSpriteListDraw);
+INCLUDE_ASM(fldWipeQuadDraw);
+INCLUDE_ASM(fldWipeFadeDraw);
+INCLUDE_ASM(fldWipeTileDraw);
+INCLUDE_ASM(fldWipeSpriteDraw);
+INCLUDE_ASM(fldWipeMaskDraw_0);
+INCLUDE_ASM(fldWipeColorFillDraw);
+INCLUDE_ASM(fldWipeSpriteScaleDraw);
+INCLUDE_ASM(fldWipeGetBufferSize);
+INCLUDE_ASM(fldWipeMeshLoad);
+INCLUDE_ASM(fldWipeMeshPrepare);
+INCLUDE_ASM(fldCaptureCreate);
+INCLUDE_ASM(fldCaptureQueue);
+INCLUDE_ASM(fldCaptureDraw_0);
+INCLUDE_ASM(fldMeshCreate);
+INCLUDE_ASM(fldMeshIsReady);
+INCLUDE_ASM(fldSceneSetup);

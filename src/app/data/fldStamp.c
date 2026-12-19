@@ -1,25 +1,64 @@
 #include "include_asm.h"
 #include "app/data/fldStamp.h"
+#include "app/data/datGlobal.h"
+#include "app/field/fldMisc.h"
+#include "app/field/fldLocal_3.h"
 
-INCLUDE_ASM(fldStampGetTotal); // __int64 fldStampGetTotal()
-INCLUDE_ASM(fldStampSetTotal); // void fldStampSetTotal(__int64 a1)
-INCLUDE_ASM(fldStampCardGetPoint); // __int64 fldStampCardGetPoint(__int64 a1)
-INCLUDE_ASM(fldStampCardSetBit); // void fldStampCardSetBit(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldStampCardGetBit); // __int64 fldStampCardGetBit(__int64 a1)
-INCLUDE_ASM(fldStampCardSetPoint); // void fldStampCardSetPoint(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldStampGetPointTotal); // __int64 fldStampGetPointTotal(__int64 a1)
-INCLUDE_ASM(fldATDngPackGetFloorTotal); // __int64 fldATDngPackGetFloorTotal(__int64 a1)
-INCLUDE_ASM(fldStampGetCardPointTotal); // __int64 fldStampGetCardPointTotal()
-INCLUDE_ASM(fldStampGetRemainPoint); // __int64 fldStampGetRemainPoint()
-INCLUDE_ASM(fldStampSetUsedCount); // void fldStampSetUsedCount(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldStampGetUsedCount); // __int64 fldStampGetUsedCount(__int64 a1)
-INCLUDE_ASM(fldStampGetSlotCount); // __int64 fldStampGetSlotCount()
-INCLUDE_ASM(fldMenuDataGetRateA); // __int64 fldMenuDataGetRateA(__int64 a1)
-INCLUDE_ASM(fldMenuDataGetRateB); // __int64 fldMenuDataGetRateB(__int64 a1)
-INCLUDE_ASM(fldMenuDataGetRateC); // __int64 fldMenuDataGetRateC(__int64 a1)
-INCLUDE_ASM(fldMenuDataGetPointA); // __int64 fldMenuDataGetPointA(__int64 a1)
-INCLUDE_ASM(datUnitGetMenuField); // __int64 datUnitGetMenuField(__int64 a1)
-INCLUDE_ASM(fldMenuDataGetPointB); // __int64 fldMenuDataGetPointB(__int64 a1)
-INCLUDE_ASM(fldStampGetCardTotalPoint); // __int64 fldStampGetCardTotalPoint()
-INCLUDE_ASM(datUnitSetGameData); // __int64 datUnitSetGameData(__int64 a1)
-INCLUDE_ASM(datGlobalCasinoSwap); // void datGlobalCasinoSwap(unsigned __int16 *)
+INCLUDE_ASM(fldStampGetTotal);
+#ifdef NON_MATCHING
+// 9/12 words differ
+void fldStampSetTotal(s64 a1)
+{
+    s32 total = a1;
+    s32 v = total < 999 ? total : 999;
+    datGlobalGetStamp()->total = v & ~(v >> 31);
+}
+
+#else
+INCLUDE_ASM(fldStampSetTotal);
+#endif
+
+INCLUDE_ASM(fldStampCardGetPoint);
+#ifdef NON_MATCHING
+// 7/11 words differ
+void fldStampCardSetBit(s64 a1, s64 a2)
+{
+    s32 bit = a2;
+    datGlobalGetStamp()->card[a1].bit = bit;
+}
+
+#else
+INCLUDE_ASM(fldStampCardSetBit);
+#endif
+
+INCLUDE_ASM(fldStampCardGetBit);
+INCLUDE_ASM(fldStampCardSetPoint);
+#ifdef NON_MATCHING
+// 4/17 words differ
+s32 fldStampGetPointTotal(s64 a1)
+{
+    u16 cardIdx = a1;
+    s64 idx = cardIdx;
+    s32 bits = fldGetBitONCount(datGlobalGetStamp()->card[idx].bit);
+    return datGlobalGetStamp()->card[idx].point + bits;
+}
+
+#else
+INCLUDE_ASM(fldStampGetPointTotal);
+#endif
+
+INCLUDE_ASM(fldATDngPackGetFloorTotal);
+INCLUDE_ASM(fldStampGetCardPointTotal);
+INCLUDE_ASM(fldStampGetRemainPoint);
+INCLUDE_ASM(fldStampSetUsedCount);
+INCLUDE_ASM(fldStampGetUsedCount);
+INCLUDE_ASM(fldStampGetSlotCount);
+INCLUDE_ASM(fldMenuDataGetRateA);
+INCLUDE_ASM(fldMenuDataGetRateB);
+INCLUDE_ASM(fldMenuDataGetRateC);
+INCLUDE_ASM(fldMenuDataGetPointA);
+INCLUDE_ASM(datUnitGetMenuField);
+INCLUDE_ASM(fldMenuDataGetPointB);
+INCLUDE_ASM(fldStampGetCardTotalPoint);
+INCLUDE_ASM(datUnitSetGameData);
+INCLUDE_ASM(datGlobalCasinoSwap);

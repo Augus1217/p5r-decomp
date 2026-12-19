@@ -1,195 +1,242 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/ps3/src/device/gfdDevicePostEffect.h"
+#include "target/core/src/graphics/effect/gfdPostEffect.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
-INCLUDE_ASM(gfdDeviceRenderPostProcessFilterMode4); // void gfdDeviceRenderPostProcessFilterMode4(gfdDeviceSurfaceTexture *, gfdPreviewRef *)
-INCLUDE_ASM(gfdDeviceRenderPostProcessFilterSlot50); // void gfdDeviceRenderPostProcessFilterSlot50(gfdDeviceSurfaceTexture *, gfdPreviewRef *)
-INCLUDE_ASM(gfdDeviceRenderPostProcessFilterMode3); // void gfdDeviceRenderPostProcessFilterMode3(gfdDeviceSurfaceTexture *, gfdPreviewRef *)
-INCLUDE_ASM(gfdDeviceRegisterToneMapShaderFlags); // __int64 gfdDeviceRegisterToneMapShaderFlags()
-INCLUDE_ASM(_ZN21gfdDeviceShaderVertexC1Ev); // void gfdDeviceShaderVertex::gfdDeviceShaderVertex(gfdDeviceObjectBody *)
-INCLUDE_ASM(_ZN21gfdDeviceShaderVertexD1Ev); // void gfdDeviceShaderVertex::~gfdDeviceShaderVertex(gfdDeviceShaderVertex *this)
-INCLUDE_ASM(gfdDeviceObjectDelete); // __int64 gfdDeviceObjectDelete(gfdDeviceShaderVertex *this)
-INCLUDE_ASM(gfdDevShaderStateGetCachedObject); // __int64 gfdDevShaderStateGetCachedObject(gfdShaderStateCache *, __int64)
-INCLUDE_ASM(gfdDevShaderStateBindCachedObject); // __int64 gfdDevShaderStateBindCachedObject(__int64 a1, __int64 a2)
-INCLUDE_ASM(_ZN23gfdDeviceShaderFragmentC1Ev); // void gfdDeviceShaderFragment::gfdDeviceShaderFragment(gfdDeviceShaderFragment *)
-INCLUDE_ASM(_ZN23gfdDeviceShaderFragmentD1Ev); // void gfdDeviceShaderFragment::~gfdDeviceShaderFragment(gfdDeviceShaderFragment *this)
-INCLUDE_ASM(_ZN23gfdDeviceShaderFragmentD0Ev); // __int64 gfdDeviceShaderFragment::~gfdDeviceShaderFragment(gfdDeviceShaderFragment *this)
-INCLUDE_ASM(_ZN21gfdDeviceShaderObjectC1Ev); // __int64 gfdDeviceShaderObject::gfdDeviceShaderObject(gfdDeviceShaderObject *this)
-INCLUDE_ASM(_ZN21gfdDeviceShaderObjectD1Ev); // void gfdDeviceShaderObject::~gfdDeviceShaderObject(gfdDeviceShaderObject *this)
-INCLUDE_ASM(_ZN21gfdDeviceShaderObjectD0Ev); // __int64 gfdDeviceShaderObject::~gfdDeviceShaderObject(gfdDeviceShaderObject *this)
-INCLUDE_ASM(gfdDeviceRenderDrawColorQuad); // __int64 gfdDeviceRenderDrawColorQuad(float a1, float a2, float a3, float a4)
-INCLUDE_ASM(gfdDevGetPostEffectWidth); // __int64 gfdDevGetPostEffectWidth()
-INCLUDE_ASM(gfdDevGetPostEffectHeight); // __int64 gfdDevGetPostEffectHeight()
-INCLUDE_ASM(gfdDeviceRenderInitialize); // __int64 gfdDeviceRenderInitialize(gfdRenderInitParams *, _DWORD *)
-INCLUDE_ASM(gfdDeviceRenderGetScreenWidthScale); // float gfdDeviceRenderGetScreenWidthScale()
-INCLUDE_ASM(gfdDeviceRenderGetScreenHeightScale); // float gfdDeviceRenderGetScreenHeightScale()
-INCLUDE_ASM(gfdDeviceGetWidthA); // __int64 gfdDeviceGetWidthA()
-INCLUDE_ASM(gfdDeviceGetHeight); // __int64 gfdDeviceGetHeight()
-INCLUDE_ASM(gfdDeviceRenderCreateTexture); // gfdDeviceRenderCreateTexture_ret_t *gfdDeviceRenderCreateTexture(void *pImage, int size, unsigned int flags)
-INCLUDE_ASM(gfdDeviceRenderSetTextureBiasByPool); // __int64 gfdDeviceRenderSetTextureBiasByPool(gfdDeviceRenderTexture *, _BYTE *)
-INCLUDE_ASM(gfdDeviceRenderSetup); // __int64 gfdDeviceRenderSetup(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetClearColor); // void gfdDeviceRenderSetClearColor(gfdRGB *pRGB)
-INCLUDE_ASM(gfdDeviceRenderRelease); // __int64 gfdDeviceRenderRelease()
-INCLUDE_ASM(gfdDeviceRenderSetScissor); // __int64 gfdDeviceRenderSetScissor(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(gfdDeviceRenderCapture); // void gfdDeviceRenderCapture(gfdDeviceRenderCaptureState *, char)
-INCLUDE_ASM(gfdDeviceRenderDrawFullscreenSurface); // __int64 gfdDeviceRenderDrawFullscreenSurface()
-INCLUDE_ASM(gfdDeviceRenderSwap); // void gfdDeviceRenderSwap()
-INCLUDE_ASM(gfdDeviceRenderSetDrawListMode); // void gfdDeviceRenderSetDrawListMode(__int64)
-INCLUDE_ASM(gfdDeviceRenderFrameBegin); // __int64 gfdDeviceRenderFrameBegin(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetViewportDefaultState); // void gfdDeviceRenderSetViewportDefaultState()
-INCLUDE_ASM(gfdDeviceRenderSetCameraConstants); // void gfdDeviceRenderSetCameraConstants(int)
-INCLUDE_ASM(gfdDeviceRenderPresent); // __int64 gfdDeviceRenderPresent(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderFrameSetupTargets); // __int64 gfdDeviceRenderFrameSetupTargets(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetCameraMatrixA); // void gfdDeviceRenderSetCameraMatrixA(gfdRenderCamera *)
-INCLUDE_ASM(gfdDeviceRenderSetTransformWorld); // int32x4_t *gfdDeviceRenderSetTransformWorld(int32x4_t *result)
-INCLUDE_ASM(gfdDeviceRenderRestoreDefaultTargets); // void gfdDeviceRenderRestoreDefaultTargets()
-INCLUDE_ASM(gfdDeviceRenderClearDefault); // __int64 gfdDeviceRenderClearDefault(__int64 a1, double a2, double a3, double a4, double a5)
-INCLUDE_ASM(gfdDeviceRenderClearImpl); // void gfdDeviceRenderClearImpl(__int64 a1, __int64 a2, __int64 a3, float a4, float a5, float a6, float a7)
-INCLUDE_ASM(gfdDeviceRenderClearSurface); // __int64 gfdDeviceRenderClearSurface(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderShadowPre); // __int64 gfdDeviceRenderShadowPre(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderCalcViewMatrix); // void gfdDeviceRenderCalcViewMatrix(gfdDeviceRenderMatrix4 *, gfdDeviceRenderMatrix4 *, gfdDeviceRenderCameraMatrix *)
-INCLUDE_ASM(gfdDeviceRenderShadowPost); // __int64 gfdDeviceRenderShadowPost()
-INCLUDE_ASM(gfdDeviceRenderShadowBegin); // __int64 gfdDeviceRenderShadowBegin(__int64 a1, __int64 a2)
-INCLUDE_ASM(j_gfdShaderClear); // __int64 j_gfdShaderClear()
-s64 gfdDeviceRenderReturnTrue()
+INCLUDE_ASM(gfdDeviceRenderPostProcessFilterMode4);
+INCLUDE_ASM(gfdDeviceRenderPostProcessFilterSlot50);
+INCLUDE_ASM(gfdDeviceRenderPostProcessFilterMode3);
+INCLUDE_ASM(gfdDeviceRegisterToneMapShaderFlags);
+INCLUDE_ASM(_ZN21gfdDeviceShaderVertexC1Ev);
+INCLUDE_ASM(_ZN21gfdDeviceShaderVertexD1Ev);
+INCLUDE_ASM(gfdDeviceObjectDelete);
+INCLUDE_ASM(gfdDevShaderStateGetCachedObject);
+INCLUDE_ASM(gfdDevShaderStateBindCachedObject);
+INCLUDE_ASM(_ZN23gfdDeviceShaderFragmentC1Ev);
+INCLUDE_ASM(_ZN23gfdDeviceShaderFragmentD1Ev);
+INCLUDE_ASM(_ZN23gfdDeviceShaderFragmentD0Ev);
+INCLUDE_ASM(_ZN21gfdDeviceShaderObjectC1Ev);
+INCLUDE_ASM(_ZN21gfdDeviceShaderObjectD1Ev);
+INCLUDE_ASM(_ZN21gfdDeviceShaderObjectD0Ev);
+INCLUDE_ASM(gfdDeviceRenderDrawColorQuad);
+INCLUDE_ASM(gfdDevGetPostEffectWidth);
+INCLUDE_ASM(gfdDevGetPostEffectHeight);
+INCLUDE_ASM(gfdDeviceRenderInitialize);
+INCLUDE_ASM(gfdDeviceRenderGetScreenWidthScale);
+INCLUDE_ASM(gfdDeviceRenderGetScreenHeightScale);
+INCLUDE_ASM(gfdDeviceGetWidthA);
+INCLUDE_ASM(gfdDeviceGetHeight);
+INCLUDE_ASM(gfdDeviceRenderCreateTexture);
+INCLUDE_ASM(gfdDeviceRenderSetTextureBiasByPool);
+INCLUDE_ASM(gfdDeviceRenderSetup);
+INCLUDE_ASM(gfdDeviceRenderSetClearColor);
+INCLUDE_ASM(gfdDeviceRenderRelease);
+INCLUDE_ASM(gfdDeviceRenderSetScissor);
+INCLUDE_ASM(gfdDeviceRenderCapture);
+INCLUDE_ASM(gfdDeviceRenderDrawFullscreenSurface);
+INCLUDE_ASM(gfdDeviceRenderSwap);
+INCLUDE_ASM(gfdDeviceRenderSetDrawListMode);
+INCLUDE_ASM(gfdDeviceRenderFrameBegin);
+INCLUDE_ASM(gfdDeviceRenderSetViewportDefaultState);
+INCLUDE_ASM(gfdDeviceRenderSetCameraConstants);
+INCLUDE_ASM(gfdDeviceRenderPresent);
+INCLUDE_ASM(gfdDeviceRenderFrameSetupTargets);
+INCLUDE_ASM(gfdDeviceRenderSetCameraMatrixA);
+INCLUDE_ASM(gfdDeviceRenderSetTransformWorld);
+INCLUDE_ASM(gfdDeviceRenderRestoreDefaultTargets);
+INCLUDE_ASM(gfdDeviceRenderClearDefault);
+INCLUDE_ASM(gfdDeviceRenderClearImpl);
+INCLUDE_ASM(gfdDeviceRenderClearSurface);
+INCLUDE_ASM(gfdDeviceRenderShadowPre);
+INCLUDE_ASM(gfdDeviceRenderCalcViewMatrix);
+INCLUDE_ASM(gfdDeviceRenderShadowPost);
+INCLUDE_ASM(gfdDeviceRenderShadowBegin);
+INCLUDE_ASM(j_gfdShaderClear);
+
+s32 gfdDeviceRenderReturnTrue()
 {
     return 1;
 }
-INCLUDE_ASM(gfdDeviceRenderNop); // void gfdDeviceRenderNop()
-INCLUDE_ASM(gfdDeviceRenderReflectionBegin); // __int64 gfdDeviceRenderReflectionBegin(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderReflectionEnd); // __int64 gfdDeviceRenderReflectionEnd(__int64 a1)
-INCLUDE_ASM(gfdDeviceAvailableDeferredRendering); // __int64 gfdDeviceAvailableDeferredRendering()
-INCLUDE_ASM(gfdGetCurrentCmdBuffer); // gfdCmdBuffer *gfdGetCurrentCmdBuffer()
-INCLUDE_ASM(gfdDeviceGetWidthB); // __int64 gfdDeviceGetWidthB()
-INCLUDE_ASM(gfdDeviceRenderGetDisplayHeight); // __int64 gfdDeviceRenderGetDisplayHeight()
-INCLUDE_ASM(gfdDeviceRenderGetViewportScaleX); // float gfdDeviceRenderGetViewportScaleX()
-INCLUDE_ASM(gfdDeviceRenderGetViewportScaleY); // float gfdDeviceRenderGetViewportScaleY()
-INCLUDE_ASM(gfdDeviceRenderGetScreenScaleX); // float gfdDeviceRenderGetScreenScaleX()
-INCLUDE_ASM(gfdDeviceRenderGetScreenScaleY); // float gfdDeviceRenderGetScreenScaleY()
-s64 gfdDeviceRenderIsScreenScaleEnabled()
+
+INCLUDE_ASM(gfdDeviceRenderNop);
+INCLUDE_ASM(gfdDeviceRenderReflectionBegin);
+INCLUDE_ASM(gfdDeviceRenderReflectionEnd);
+INCLUDE_ASM(gfdDeviceAvailableDeferredRendering);
+INCLUDE_ASM(gfdGetCurrentCmdBuffer);
+INCLUDE_ASM(gfdDeviceGetWidthB);
+INCLUDE_ASM(gfdDeviceRenderGetDisplayHeight);
+INCLUDE_ASM(gfdDeviceRenderGetViewportScaleX);
+INCLUDE_ASM(gfdDeviceRenderGetViewportScaleY);
+INCLUDE_ASM(gfdDeviceRenderGetScreenScaleX);
+INCLUDE_ASM(gfdDeviceRenderGetScreenScaleY);
+
+s32 gfdDeviceRenderIsScreenScaleEnabled()
 {
     return 1;
 }
-INCLUDE_ASM(gfdDeviceRenderGetClearColor); // void gfdDeviceRenderGetClearColor(gfdRGB *pRGB)
-INCLUDE_ASM(gfdDeviceRenderSetCameraMatrixB); // void gfdDeviceRenderSetCameraMatrixB(gfdRenderCamera *)
-INCLUDE_ASM(gfdDeviceRenderUploadTransposedMatrix); // __int64 *gfdDeviceRenderUploadTransposedMatrix(__int64, gfdDeviceRenderUploadMatrix *)
-INCLUDE_ASM(gfdDeviceRenderSetConstantColor); // void gfdDeviceRenderSetConstantColor(_OWORD *a1)
-INCLUDE_ASM(gfdDeviceRenderCreateIndexBuffer); // __int64 gfdDeviceRenderCreateIndexBuffer(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(gfdDeviceRenderReleaseIndexBuffer); // void gfdDeviceRenderReleaseIndexBuffer(gfdDeviceRenderBuffer *)
-INCLUDE_ASM(gfdDeviceRenderCloneIndexBuffer); // __int64 gfdDeviceRenderCloneIndexBuffer(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderLockIndexBuffer); // void *gfdDeviceRenderLockIndexBuffer(gfdDeviceRenderIndexBuffer *, unsigned int flags)
-void gfdDeviceRenderUnlockIndexBuffer(void * s64)
+
+INCLUDE_ASM(gfdDeviceRenderGetClearColor);
+INCLUDE_ASM(gfdDeviceRenderSetCameraMatrixB);
+INCLUDE_ASM(gfdDeviceRenderUploadTransposedMatrix);
+INCLUDE_ASM(gfdDeviceRenderSetConstantColor);
+INCLUDE_ASM(gfdDeviceRenderCreateIndexBuffer);
+INCLUDE_ASM(gfdDeviceRenderReleaseIndexBuffer);
+INCLUDE_ASM(gfdDeviceRenderCloneIndexBuffer);
+INCLUDE_ASM(gfdDeviceRenderLockIndexBuffer);
+
+void gfdDeviceRenderUnlockIndexBuffer(void * arg)
 {
 }
-INCLUDE_ASM(gfdDeviceRenderGetVertexStride); // unsigned int gfdDeviceRenderGetVertexStride(unsigned int fvf, unsigned int usage)
-INCLUDE_ASM(gfdDeviceRenderBuildVertexFormat); // __int64 gfdDeviceRenderBuildVertexFormat(gfdDeviceRenderVertexFormatDesc *, gfdDeviceRenderGeometryData *, __int64)
-INCLUDE_ASM(gfdDeviceRenderCreateVertexBuffer); // __int64 gfdDeviceRenderCreateVertexBuffer(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(gfdDeviceRenderReleaseVertexBuffer); // void gfdDeviceRenderReleaseVertexBuffer(gfdDeviceRenderVertexBuffer *)
-INCLUDE_ASM(gfdDeviceRenderCloneVertexBuffer); // __int64 gfdDeviceRenderCloneVertexBuffer(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderLockVertexBuffer); // gfdDeviceRenderLockVertexBuffer_ret_t *gfdDeviceRenderLockVertexBuffer(gfdDeviceVertexBufferInfo *, int)
-INCLUDE_ASM(gfdDeviceRenderSetFogColor); // void gfdDeviceRenderSetFogColor()
-INCLUDE_ASM(gfdDeviceRenderNop1); // void gfdDeviceRenderNop1()
-INCLUDE_ASM(gfdJobReEnqueue); // __int64 gfdJobReEnqueue(void *func, gfdJobWork *pWork)
-INCLUDE_ASM(gfdDeviceRenderTransferImDataToVertexBuffer); // void gfdDeviceRenderTransferImDataToVertexBuffer(gfdDeviceRenderImDataBuffer *, int, int, int, int, unsigned int, __int64)
-INCLUDE_ASM(gfdDeviceRenderTransferVertexBufferToImData); // void gfdDeviceRenderTransferVertexBufferToImData(gfdDeviceRenderVertexWriteParams *a1, float **a2)
-INCLUDE_ASM(gfdDeviceRenderCreateSkinBuffer); // void *gfdDeviceRenderCreateSkinBuffer(int numVertices, unsigned int fvf)
-INCLUDE_ASM(gfdDeviceRenderReleaseSkinBuffer); // void gfdDeviceRenderReleaseSkinBuffer(gfdDeviceRenderGpuBufferRef *)
-INCLUDE_ASM(gfdDeviceRenderTransferImDataToSkinBuffer); // void gfdDeviceRenderTransferImDataToSkinBuffer(gfdDeviceRenderSkinBuffer *, int, int, __int64, unsigned __int8 *)
-INCLUDE_ASM(gfdDeviceRenderTransferSkinBufferToImData); // void gfdDeviceRenderTransferSkinBufferToImData(float *, __int64 *, gfdDeviceRenderTransferParams *)
-INCLUDE_ASM(gfdDeviceRenderCreateBlankTexture); // void *gfdDeviceRenderCreateBlankTexture(unsigned int width, unsigned int height, unsigned int format, unsigned int flags)
-INCLUDE_ASM(gfdDeviceRenderCreateShaderStateCopy); // __int64 *gfdDeviceRenderCreateShaderStateCopy(gfdDeviceTextureHandleInfo *)
-INCLUDE_ASM(gfdDeviceRenderReleaseTexture); // void gfdDeviceRenderReleaseTexture(gfdTextureDevice *)
-INCLUDE_ASM(gfdDeviceRenderGetTextureWidth); // int gfdDeviceRenderGetTextureWidth(gfdDeviceRenderTextureInfo *)
-INCLUDE_ASM(gfdDeviceRenderGetTextureHeight); // int gfdDeviceRenderGetTextureHeight(gfdDeviceRenderTextureDesc *)
-INCLUDE_ASM(gfdDeviceRenderGetTextureMipLevels); // __int64 gfdDeviceRenderGetTextureMipLevels(gfdDeviceRenderTextureResource *)
-INCLUDE_ASM(gfdDeviceRenderIsMaterialType8Or9); // bool gfdDeviceRenderIsMaterialType8Or9(gfdDeviceRenderMaterialResource *)
-INCLUDE_ASM(gfdDeviceRenderCreateTextureObject); // __int64 *gfdDeviceRenderCreateTextureObject(gfdDeviceRenderTextureSource *, _DWORD *, int, int)
-INCLUDE_ASM(gfdDeviceRenderReleaseTextureObject); // void gfdDeviceRenderReleaseTextureObject(gfdDeviceRenderTextureObject *)
-INCLUDE_ASM(gfdDeviceRenderNop2); // void gfdDeviceRenderNop2()
-INCLUDE_ASM(gfdDeviceRenderTextureStreamWrite); // __int64 gfdDeviceRenderTextureStreamWrite()
-s64 gfdDeviceRenderGetInstanceImageType()
+
+INCLUDE_ASM(gfdDeviceRenderGetVertexStride);
+INCLUDE_ASM(gfdDeviceRenderBuildVertexFormat);
+INCLUDE_ASM(gfdDeviceRenderCreateVertexBuffer);
+INCLUDE_ASM(gfdDeviceRenderReleaseVertexBuffer);
+INCLUDE_ASM(gfdDeviceRenderCloneVertexBuffer);
+INCLUDE_ASM(gfdDeviceRenderLockVertexBuffer);
+INCLUDE_ASM(gfdDeviceRenderSetFogColor);
+INCLUDE_ASM(gfdDeviceRenderNop1);
+INCLUDE_ASM(gfdJobReEnqueue);
+INCLUDE_ASM(gfdDeviceRenderTransferImDataToVertexBuffer);
+INCLUDE_ASM(gfdDeviceRenderTransferVertexBufferToImData);
+INCLUDE_ASM(gfdDeviceRenderCreateSkinBuffer);
+INCLUDE_ASM(gfdDeviceRenderReleaseSkinBuffer);
+INCLUDE_ASM(gfdDeviceRenderTransferImDataToSkinBuffer);
+INCLUDE_ASM(gfdDeviceRenderTransferSkinBufferToImData);
+INCLUDE_ASM(gfdDeviceRenderCreateBlankTexture);
+INCLUDE_ASM(gfdDeviceRenderCreateShaderStateCopy);
+INCLUDE_ASM(gfdDeviceRenderReleaseTexture);
+s32 gfdDeviceRenderGetTextureWidth(gfdDeviceRenderTextureInfo *a0)
+{
+    return a0->flags;
+}
+
+INCLUDE_ASM(gfdDeviceRenderGetTextureHeight);
+
+INCLUDE_ASM(gfdDeviceRenderGetTextureMipLevels);
+INCLUDE_ASM(gfdDeviceRenderIsMaterialType8Or9);
+INCLUDE_ASM(gfdDeviceRenderCreateTextureObject);
+INCLUDE_ASM(gfdDeviceRenderReleaseTextureObject);
+INCLUDE_ASM(gfdDeviceRenderNop2);
+INCLUDE_ASM(gfdDeviceRenderTextureStreamWrite);
+
+s32 gfdDeviceRenderGetInstanceImageType()
 {
     return 1;
 }
-INCLUDE_ASM(gfdDeviceRenderCreateInstanceImage); // __int64 gfdDeviceRenderCreateInstanceImage(void *, unsigned int, int, __int64, unsigned int *)
-INCLUDE_ASM(gfdDeviceRenderReleaseInstanceImage); // void gfdDeviceRenderReleaseInstanceImage(void *pDevImage)
-INCLUDE_ASM(gfdDeviceRenderPreProcess); // __int64 gfdDeviceRenderPreProcess()
-INCLUDE_ASM(gfdDeviceRenderRippleFlareFilteringOtCallback); // __int64 gfdDeviceRenderRippleFlareFilteringOtCallback(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdDeviceRenderOUTLINEFilteringOtCallback); // __int64 gfdDeviceRenderOUTLINEFilteringOtCallback(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdDeviceRenderPostProcess); // __int64 gfdDeviceRenderPostProcess()
-INCLUDE_ASM(gfdDeviceRenderPostEffectBeginOtCallback); // __int64 gfdDeviceRenderPostEffectBeginOtCallback()
-INCLUDE_ASM(gfdDeviceRenderFXAAOtCallback); // void gfdDeviceRenderFXAAOtCallback()
-INCLUDE_ASM(gfdDeviceRenderFXAAOtPostCallback); // void gfdDeviceRenderFXAAOtPostCallback()
-INCLUDE_ASM(gfdDeviceRenderHDRFilteringOtCallback); // __int64 gfdDeviceRenderHDRFilteringOtCallback(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdDeviceRenderHDRFilteringOtPostCallback); // void gfdDeviceRenderHDRFilteringOtPostCallback()
-INCLUDE_ASM(gfdDeviceRenderColorCorrectionOtCallback); // __int64 gfdDeviceRenderColorCorrectionOtCallback()
-INCLUDE_ASM(gfdDeviceRenderPostEffectFilteringOtCallback); // __int64 gfdDeviceRenderPostEffectFilteringOtCallback()
-INCLUDE_ASM(gfdDeviceRenderPostEffectFilteringOtPostCallback); // void gfdDeviceRenderPostEffectFilteringOtPostCallback()
-INCLUDE_ASM(gfdDeviceRenderPostProcessMode3OtCallback); // __int64 gfdDeviceRenderPostProcessMode3OtCallback()
-INCLUDE_ASM(gfdDeviceRenderPostProcessMode4OtCallback); // __int64 gfdDeviceRenderPostProcessMode4OtCallback()
-INCLUDE_ASM(gfdDeviceRenderDrawListsExecute); // void gfdDeviceRenderDrawListsExecute(__int64 a1, int a2)
-INCLUDE_ASM(gfdDeviceRenderPostEffectEndOtCallback); // __int64 gfdDeviceRenderPostEffectEndOtCallback()
-INCLUDE_ASM(gfdDeviceRenderSetState); // int gfdDeviceRenderSetState(int)
-INCLUDE_ASM(gfdDeviceRenderSetStateOPAQUE); // __int64 gfdDeviceRenderSetStateOPAQUE(__int64 a1)
-INCLUDE_ASM(j_gfdDeviceRenderSetStateOPAQUE); // __int64 j_gfdDeviceRenderSetStateOPAQUE(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetStateSEMITRANS); // __int64 gfdDeviceRenderSetStateSEMITRANS(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetStateSemiTransConstA); // __int64 gfdDeviceRenderSetStateSemiTransConstA(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetStateSemiTransConstB); // __int64 gfdDeviceRenderSetStateSemiTransConstB(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetStateSemiTransConstC); // __int64 gfdDeviceRenderSetStateSemiTransConstC(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetStateADDTRANS); // __int64 gfdDeviceRenderSetStateADDTRANS(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetStateSUBTRANS); // __int64 gfdDeviceRenderSetStateSUBTRANS(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetStateMODULATETRANS); // __int64 gfdDeviceRenderSetStateMODULATETRANS(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetStateMODULATE2TRANS); // __int64 gfdDeviceRenderSetStateMODULATE2TRANS(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetStateShadowOPAQUE); // __int64 gfdDeviceRenderSetStateShadowOPAQUE(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetStateShadowALPHATEST); // __int64 gfdDeviceRenderSetStateShadowALPHATEST(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderSetStateSEMITRANSEx); // void gfdDeviceRenderSetStateSEMITRANSEx()
-INCLUDE_ASM(gfdDeviceRenderBeginOUTLINE); // _BYTE *gfdDeviceRenderBeginOUTLINE(__int64)
-INCLUDE_ASM(gfdDeviceRenderEndOUTLINE); // void gfdDeviceRenderEndOUTLINE(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderBeginZBuffer); // __int64 gfdDeviceRenderBeginZBuffer()
-INCLUDE_ASM(gfdDeviceRenderEndZBuffer); // __int64 gfdDeviceRenderEndZBuffer()
-INCLUDE_ASM(gfdDeviceRenderBeginZBufferP); // __int64 gfdDeviceRenderBeginZBufferP(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderEndZBufferP); // __int64 gfdDeviceRenderEndZBufferP()
-INCLUDE_ASM(gfdDeviceRenderBeginZBufferC); // __int64 gfdDeviceRenderBeginZBufferC(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderEndZBufferC); // __int64 gfdDeviceRenderEndZBufferC()
-INCLUDE_ASM(gfdDeviceRenderBeginGBuffer); // __int64 gfdDeviceRenderBeginGBuffer()
-INCLUDE_ASM(gfdDeviceRenderEndGBuffer); // __int64 gfdDeviceRenderEndGBuffer(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderCalcSpotLightMatrix); // void gfdDeviceRenderCalcSpotLightMatrix(float *, int, _BYTE *, gfdDeviceRenderSpotLightParams *, float *, float *, float)
-INCLUDE_ASM(gfdDeviceRenderCalcPointLightMatrix); // void gfdDeviceRenderCalcPointLightMatrix(gfdDeviceRenderPointLightParams *, int, float *, char, float)
-INCLUDE_ASM(gfdDeviceRenderDrawLightVolume); // __int64 gfdDeviceRenderDrawLightVolume(gfdDeviceRenderLightVolume *, char)
-INCLUDE_ASM(gfdDeviceRenderPackLightData); // void gfdDeviceRenderPackLightData(gfdDeviceRenderPackedLight *, float *, gfdDeviceRenderLightSource *, float *)
-INCLUDE_ASM(gfdDeviceRenderUploadLightData); // __int64 gfdDeviceRenderUploadLightData(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gfdDeviceRenderSetLightConstant); // void gfdDeviceRenderSetLightConstant(unsigned int a1, __int64 a2, _OWORD *a3)
-INCLUDE_ASM(gfdDeviceRenderReturn8); // __int64 gfdDeviceRenderReturn8()
-void gfdDeviceRenderSetFullscreenRenderClearColor(gfdRGB * s64)
+
+INCLUDE_ASM(gfdDeviceRenderCreateInstanceImage);
+INCLUDE_ASM(gfdDeviceRenderReleaseInstanceImage);
+INCLUDE_ASM(gfdDeviceRenderPreProcess);
+INCLUDE_ASM(gfdDeviceRenderRippleFlareFilteringOtCallback);
+INCLUDE_ASM(gfdDeviceRenderOUTLINEFilteringOtCallback);
+INCLUDE_ASM(gfdDeviceRenderPostProcess);
+INCLUDE_ASM(gfdDeviceRenderPostEffectBeginOtCallback);
+INCLUDE_ASM(gfdDeviceRenderFXAAOtCallback);
+INCLUDE_ASM(gfdDeviceRenderFXAAOtPostCallback);
+s64 gfdDeviceRenderHDRFilteringOtCallback(s64 a1, s64 a2)
+{
+    return gfdDeviceHDRFiltering(a2);
+}
+
+INCLUDE_ASM(gfdDeviceRenderHDRFilteringOtPostCallback);
+INCLUDE_ASM(gfdDeviceRenderColorCorrectionOtCallback);
+INCLUDE_ASM(gfdDeviceRenderPostEffectFilteringOtCallback);
+INCLUDE_ASM(gfdDeviceRenderPostEffectFilteringOtPostCallback);
+INCLUDE_ASM(gfdDeviceRenderPostProcessMode3OtCallback);
+INCLUDE_ASM(gfdDeviceRenderPostProcessMode4OtCallback);
+#ifdef NON_MATCHING
+// 1/2 words differ
+void gfdDeviceRenderDrawListsExecute(s64 a1, s32 a2)
+{
+    gfdDeviceRenderDrawLists(a2);
+}
+#else
+INCLUDE_ASM(gfdDeviceRenderDrawListsExecute);
+#endif
+
+INCLUDE_ASM(gfdDeviceRenderPostEffectEndOtCallback);
+INCLUDE_ASM(gfdDeviceRenderSetState);
+INCLUDE_ASM(gfdDeviceRenderSetStateOPAQUE);
+INCLUDE_ASM(j_gfdDeviceRenderSetStateOPAQUE);
+INCLUDE_ASM(gfdDeviceRenderSetStateSEMITRANS);
+INCLUDE_ASM(gfdDeviceRenderSetStateSemiTransConstA);
+INCLUDE_ASM(gfdDeviceRenderSetStateSemiTransConstB);
+INCLUDE_ASM(gfdDeviceRenderSetStateSemiTransConstC);
+INCLUDE_ASM(gfdDeviceRenderSetStateADDTRANS);
+INCLUDE_ASM(gfdDeviceRenderSetStateSUBTRANS);
+INCLUDE_ASM(gfdDeviceRenderSetStateMODULATETRANS);
+INCLUDE_ASM(gfdDeviceRenderSetStateMODULATE2TRANS);
+INCLUDE_ASM(gfdDeviceRenderSetStateShadowOPAQUE);
+INCLUDE_ASM(gfdDeviceRenderSetStateShadowALPHATEST);
+INCLUDE_ASM(gfdDeviceRenderSetStateSEMITRANSEx);
+INCLUDE_ASM(gfdDeviceRenderBeginOUTLINE);
+INCLUDE_ASM(gfdDeviceRenderEndOUTLINE);
+INCLUDE_ASM(gfdDeviceRenderBeginZBuffer);
+INCLUDE_ASM(gfdDeviceRenderEndZBuffer);
+INCLUDE_ASM(gfdDeviceRenderBeginZBufferP);
+INCLUDE_ASM(gfdDeviceRenderEndZBufferP);
+INCLUDE_ASM(gfdDeviceRenderBeginZBufferC);
+INCLUDE_ASM(gfdDeviceRenderEndZBufferC);
+INCLUDE_ASM(gfdDeviceRenderBeginGBuffer);
+INCLUDE_ASM(gfdDeviceRenderEndGBuffer);
+INCLUDE_ASM(gfdDeviceRenderCalcSpotLightMatrix);
+INCLUDE_ASM(gfdDeviceRenderCalcPointLightMatrix);
+INCLUDE_ASM(gfdDeviceRenderDrawLightVolume);
+INCLUDE_ASM(gfdDeviceRenderPackLightData);
+INCLUDE_ASM(gfdDeviceRenderUploadLightData);
+INCLUDE_ASM(gfdDeviceRenderSetLightConstant);
+s32 gfdDeviceRenderReturn8()
+{
+    return 8;
+}
+
+void gfdDeviceRenderSetFullscreenRenderClearColor(gfdRGB * arg)
 {
 }
-void gfdDeviceRenderSetFullscreenRenderClearMode(u8 s64)
+
+void gfdDeviceRenderSetFullscreenRenderClearMode(u8 arg)
 {
 }
-INCLUDE_ASM(gfdDeviceRenderBeginFullscreenRenderTexture); // __int64 gfdDeviceRenderBeginFullscreenRenderTexture(gfdFullscreenTexture *)
-INCLUDE_ASM(gfdDeviceRenderEndFullscreenRenderTexture); // void gfdDeviceRenderEndFullscreenRenderTexture(gfdFullscreenPassDesc *)
-INCLUDE_ASM(gfdDeviceRenderScene1Setup); // void gfdDeviceRenderScene1Setup()
-INCLUDE_ASM(gfdDeviceRenderScene1BeginOtCallback); // void gfdDeviceRenderScene1BeginOtCallback(gfdRenderOt *)
-INCLUDE_ASM(gfdDeviceRenderScene1HDRDecodeAndOutlineOtCallback); // void gfdDeviceRenderScene1HDRDecodeAndOutlineOtCallback(gfdRenderOt *)
-INCLUDE_ASM(gfdDeviceRenderScene1FXAAOtCallback); // void gfdDeviceRenderScene1FXAAOtCallback(gfdRenderOt *)
-INCLUDE_ASM(gfdDeviceRenderScene1EndOtCallback); // void gfdDeviceRenderScene1EndOtCallback(gfdRenderOt *)
-INCLUDE_ASM(gfdDeviceRenderAllocZeroWord); // __int64 gfdDeviceRenderAllocZeroWord()
-INCLUDE_ASM(j_gfdMemFree_22); // __int64 j_gfdMemFree_22(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderGetFloatField0); // float gfdDeviceRenderGetFloatField0(gfdDeviceRenderFloat *)
-INCLUDE_ASM(gfdDeviceRenderSetGamma); // void gfdDeviceRenderSetGamma(float a1)
-INCLUDE_ASM(gfdDeviceSetRenderSize); // __int64 gfdDeviceSetRenderSize(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(gfdDeviceRenderResizeTargets); // __int64 gfdDeviceRenderResizeTargets()
-INCLUDE_ASM(gfdDeviceRenderCreateDepthSurface); // void gfdDeviceRenderCreateDepthSurface(gfdDeviceRenderDepthSurface *, int, unsigned int, int, char, char)
-INCLUDE_ASM(gfdDeviceRenderLinkSetFloatConstant); // __int64 gfdDeviceRenderLinkSetFloatConstant(__int64 a1, float a2)
-INCLUDE_ASM(gfdDeviceRenderSetFloatConstantOtCallback); // void gfdDeviceRenderSetFloatConstantOtCallback(__int64 a1, _DWORD *a2)
-INCLUDE_ASM(gfdDevHizCreate); // __int64 gfdDevHizCreate()
-INCLUDE_ASM(gfdDevHizRelease); // void gfdDevHizRelease(gfdTexture ***a1)
-INCLUDE_ASM(gfdDevHizRequestUpdate); // __int64 gfdDevHizRequestUpdate(__int64 a1)
-INCLUDE_ASM(gfdDeviceRenderDepthCopyOtCallback); // void gfdDeviceRenderDepthCopyOtCallback(__int64, gfdDepthCopyWork *)
-INCLUDE_ASM(gfdDeviceRenderHeightMapGetHeight); // float gfdDeviceRenderHeightMapGetHeight(void *, unsigned __int16, unsigned int, unsigned int)
-INCLUDE_ASM(gfdDeviceRenderHeightMapGetCount); // __int64 gfdDeviceRenderHeightMapGetCount()
-INCLUDE_ASM(gfdDeviceRenderHeightMapGetSize); // void gfdDeviceRenderHeightMapGetSize(void *, unsigned __int16, _DWORD *, _DWORD *)
+
+INCLUDE_ASM(gfdDeviceRenderBeginFullscreenRenderTexture);
+INCLUDE_ASM(gfdDeviceRenderEndFullscreenRenderTexture);
+INCLUDE_ASM(gfdDeviceRenderScene1Setup);
+INCLUDE_ASM(gfdDeviceRenderScene1BeginOtCallback);
+INCLUDE_ASM(gfdDeviceRenderScene1HDRDecodeAndOutlineOtCallback);
+INCLUDE_ASM(gfdDeviceRenderScene1FXAAOtCallback);
+INCLUDE_ASM(gfdDeviceRenderScene1EndOtCallback);
+INCLUDE_ASM(gfdDeviceRenderAllocZeroWord);
+INCLUDE_ASM(j_gfdMemFree_22);
+INCLUDE_ASM(gfdDeviceRenderGetFloatField0);
+INCLUDE_ASM(gfdDeviceRenderSetGamma);
+INCLUDE_ASM(gfdDeviceSetRenderSize);
+INCLUDE_ASM(gfdDeviceRenderResizeTargets);
+INCLUDE_ASM(gfdDeviceRenderCreateDepthSurface);
+INCLUDE_ASM(gfdDeviceRenderLinkSetFloatConstant);
+INCLUDE_ASM(gfdDeviceRenderSetFloatConstantOtCallback);
+INCLUDE_ASM(gfdDevHizCreate);
+INCLUDE_ASM(gfdDevHizRelease);
+INCLUDE_ASM(gfdDevHizRequestUpdate);
+INCLUDE_ASM(gfdDeviceRenderDepthCopyOtCallback);
+INCLUDE_ASM(gfdDeviceRenderHeightMapGetHeight);
+s32 gfdDeviceRenderHeightMapGetCount()
+{
+    return 6;
+}
+
+INCLUDE_ASM(gfdDeviceRenderHeightMapGetSize);
 INCLUDE_ASM(gfdDevCmdSetDebugMarker);
-INCLUDE_ASM(gfdDeviceRenderGetBaseWidth); // __int64 gfdDeviceRenderGetBaseWidth()
-INCLUDE_ASM(gfdDeviceRenderGetBaseHeight); // __int64 gfdDeviceRenderGetBaseHeight()
-INCLUDE_ASM(gfdTexturePoolListParse); // __int64 gfdTexturePoolListParse(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdMatchWildcard); // bool gfdMatchWildcard(_BYTE *a1, _BYTE *a2)
+s32 gfdDeviceRenderGetBaseWidth(void)
+{
+    return 1920;
+}
+
+s32 gfdDeviceRenderGetBaseHeight(void)
+{
+    return 1080;
+}
+
+INCLUDE_ASM(gfdTexturePoolListParse);
+INCLUDE_ASM(gfdMatchWildcard);

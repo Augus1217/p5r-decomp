@@ -1,55 +1,226 @@
 #include "include_asm.h"
 #include "app/sound/soundManager.h"
+#include "app/unknown/sndPlayer.h"
 
-INCLUDE_ASM(soundManagerInitialize); // __int64 soundManagerInitialize()
-INCLUDE_ASM(seqSndMng); // __int64 seqSndMng(long double, long double, __int64, _BYTE *)
-INCLUDE_ASM(reqSndMngReadFile); // void reqSndMngReadFile(soundManagerBank *read_type)
-INCLUDE_ASM(soundManagerGetBank); // struct soundManagerBankSlot *soundManagerGetBank(int acbTypeId, int *pSlotIndex)
-INCLUDE_ASM(freeSndMngReadFile); // char freeSndMngReadFile(int bankId)
-INCLUDE_ASM(setParamReadTypeAcb); // void setParamReadTypeAcb(int a1, soundManagerLoadRequest *, __int64 a3, int a4, __int64 a5)
-INCLUDE_ASM(setParamReadTypeAcbAwb); // void setParamReadTypeAcbAwb(int sndId, soundManagerLoadRequest *pSnd, const char *acbName, const char *awbName, int cueId, __int64 a6)
-INCLUDE_ASM(chkSndMngReadFile); // char chkSndMngReadFile(int bankId)
-INCLUDE_ASM(soundManagerCheckBankLoaded); // __int64 soundManagerCheckBankLoaded(int acbTypeId)
-INCLUDE_ASM(chkPlayingSndMng); // char chkPlayingSndMng(int playerGrp, int playerNum, int reqId)
-INCLUDE_ASM(createPlayerSndMng); // int createPlayerSndMng(int playerGrpNum, int playerNum)
-INCLUDE_ASM(releasePlayerSndMng); // int releasePlayerSndMng(int playerGrpNum, int playerNum)
-INCLUDE_ASM(setPlayerBankDataSndMng); // int setPlayerBankDataSndMng(int fileBankId, int playerGrpNum, int playerNum)
-INCLUDE_ASM(setPlayerTypeSndMng); // int setPlayerTypeSndMng(int playerGrpNum, int playerNum, int playerType)
-INCLUDE_ASM(soundManagerSetAsrRack); // __int64 soundManagerSetAsrRack(__int64 playerId, __int64 deviceId, __int64 outputDevice)
-INCLUDE_ASM(soundAppPlayerIsPlayingCore); // bool soundAppPlayerIsPlayingCore(int groupId, int playerId)
-INCLUDE_ASM(soundAppPlayerResumeCore); // int soundAppPlayerResumeCore(int groupId, int playerId)
-INCLUDE_ASM(soundManagerSetPlayerPause); // __int64 soundManagerSetPlayerPause(unsigned int groupId, unsigned int playerId, unsigned int pause)
-INCLUDE_ASM(soundManagerSetPlayerIgnoreGroupControl); // __int64 soundManagerSetPlayerIgnoreGroupControl(unsigned int groupId, unsigned int playerId, unsigned int ignore)
-INCLUDE_ASM(__playWithStartTimeSndMng); // __int64 __playWithStartTimeSndMng(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(soundManagerPlayHandler1); // __int64 soundManagerPlayHandler1(unsigned int, soundManagerPlayRequestView *, unsigned int, __int64, char)
-INCLUDE_ASM(soundManagerPlayHandler2); // __int64 soundManagerPlayHandler2(int playerIdx, soundManagerPlayRequestView *, unsigned int)
-INCLUDE_ASM(soundManagerStartRequest); // __int64 soundManagerStartRequest(unsigned int, soundManagerStartRequestView *, unsigned int, __int64, char)
-INCLUDE_ASM(soundManagerPlayHandlerA); // __int64 soundManagerPlayHandlerA(int playerIdx, soundManagerPlaySimpleView *, unsigned int, __int64, char)
-INCLUDE_ASM(soundManagerPlayHandler3); // __int64 soundManagerPlayHandler3(int playerIdx, soundManagerPlayRequestView *, unsigned int)
-INCLUDE_ASM(soundManagerStartRequestEx); // __int64 soundManagerStartRequestEx(int playerIdx, soundManagerStartRequestView *pPlayer, unsigned int startTime, __int64 a4, int startFlag)
-INCLUDE_ASM(soundManagerPlayHandlerB); // __int64 soundManagerPlayHandlerB(int playerIdx, soundManagerPlaySimpleView2 *, unsigned int, __int64, char)
-INCLUDE_ASM(soundManagerPlayHandler4); // __int64 soundManagerPlayHandler4(int playerIdx, soundManagerPlayRequestView *, unsigned int)
-INCLUDE_ASM(startPrepareSndMng); // int startPrepareSndMng(int playerGrp, int playerNum)
-INCLUDE_ASM(soundAppPlayerPauseCore); // void soundAppPlayerPauseCore(int groupId, int playerId, int fadeTime)
-INCLUDE_ASM(fadeOutSndMng); // void fadeOutSndMng(int group, int player, int fadeoutTime)
-INCLUDE_ASM(stopSndMng); // void stopSndMng(__int64 a1, __int64 a2)
-INCLUDE_ASM(setVolumeSndMng); // __int64 setVolumeSndMng(unsigned int systemId, unsigned int appId, float volume)
-INCLUDE_ASM(setAisacSndMng); // int setAisacSndMng(int playerGrp, int playerNum, int aisacId, long double val)
-INCLUDE_ASM(set3DHandlerSndMng); // __int64 set3DHandlerSndMng(int groupID, int sourceId, int playerID)
-INCLUDE_ASM(create3DSourceSndMng); // int create3DSourceSndMng(int sourceId)
-INCLUDE_ASM(release3DSourceSndMng); // __int64 release3DSourceSndMng(unsigned int sourceId)
-INCLUDE_ASM(create3DListenerSndMng); // __int64 create3DListenerSndMng(int systemId)
-INCLUDE_ASM(update3DSorceSndMng); // int update3DSorceSndMng(int sourceId)
-INCLUDE_ASM(setPos3DSorceSndMng); // int setPos3DSorceSndMng(int sourceId, float x, float y, float z)
-INCLUDE_ASM(setMinMax3DSorceSndMng); // __int64 setMinMax3DSorceSndMng(unsigned int sourceId, float minDist, float maxDist)
-INCLUDE_ASM(update3DListenerSndMng); // __int64 update3DListenerSndMng(int systemId)
-INCLUDE_ASM(setPos3DListenerSndMng); // __int64 setPos3DListenerSndMng(unsigned int systemId, float posX, float posY, float posZ)
-INCLUDE_ASM(setOrientation3DListenerSndMng); // __int64 setOrientation3DListenerSndMng(unsigned int systemId, float orientX, float orientY, float orientZ, float upX, float upY, float upZ)
-INCLUDE_ASM(setDistanceFactor3DListenerSndMng); // __int64 setDistanceFactor3DListenerSndMng(int systemId, float distanceFactor)
-INCLUDE_ASM(chkCueIDSndMng); // char chkCueIDSndMng(int playerGrp, int playerNum, int Num)
-INCLUDE_ASM(soundAppPlayerGetAcbInfoCueIdCore); // void soundAppPlayerGetAcbInfoCueIdCore(int groupId, int playerId, unsigned int cueId, void *pInfo)
-INCLUDE_ASM(soundManagerGetCueLength); // float soundManagerGetCueLength(int groupId, int cueId, unsigned int index)
-INCLUDE_ASM(soundEAB840); // void soundEAB840()
-INCLUDE_ASM(soundChkCueLengthUnknown); // __int64 soundChkCueLengthUnknown(__int64 a1, __int64 a2)
-INCLUDE_ASM(soundEAB890); // void soundEAB890()
-INCLUDE_ASM(soundEAB8A0); // void soundEAB8A0(_DWORD *, _DWORD *)
+INCLUDE_ASM(soundManagerInitialize);
+INCLUDE_ASM(seqSndMng);
+INCLUDE_ASM(reqSndMngReadFile);
+INCLUDE_ASM(soundManagerGetBank);
+INCLUDE_ASM(freeSndMngReadFile);
+INCLUDE_ASM(setParamReadTypeAcb);
+INCLUDE_ASM(setParamReadTypeAcbAwb);
+INCLUDE_ASM(chkSndMngReadFile);
+INCLUDE_ASM(soundManagerCheckBankLoaded);
+INCLUDE_ASM(chkPlayingSndMng);
+INCLUDE_ASM(createPlayerSndMng);
+INCLUDE_ASM(releasePlayerSndMng);
+INCLUDE_ASM(setPlayerBankDataSndMng);
+INCLUDE_ASM(setPlayerTypeSndMng);
+INCLUDE_ASM(soundManagerSetAsrRack);
+INCLUDE_ASM(soundAppPlayerIsPlayingCore);
+INCLUDE_ASM(soundAppPlayerResumeCore);
+INCLUDE_ASM(soundManagerSetPlayerPause);
+INCLUDE_ASM(soundManagerSetPlayerIgnoreGroupControl);
+INCLUDE_ASM(__playWithStartTimeSndMng);
+INCLUDE_ASM(soundManagerPlayHandler1);
+#ifdef NON_MATCHING
+// 43/59 words differ
+s64 soundManagerPlayHandler2(s32 playerIdx, soundManagerPlayRequestView *a1, u32 a2)
+{
+    s32 wait;
+    s32 fade;
+    s32 next;
+
+    switch (a1->state) {
+    case 1:
+        a1->requestStartTime = a2;
+        a1->state = 3;
+        break;
+    case 2:
+        wait = a1->waitFrame;
+        fade = a1->fadeFrame;
+        a1->requestStartTime = a2;
+        a1->state = 3;
+        a1->waitFrame = 30;
+        next = 30 / wait * (wait - fade);
+        a1->fadeFrame = next;
+        if (next >= 30) {
+            a1->waitFrame = next;
+        }
+        break;
+    case 0:
+        if (sndPlayerGetActive(playerIdx) & 1) {
+            if (a1->lastStartTime != a2) {
+                a1->requestStartTime = a2;
+                a1->fadeFrame = 0;
+                a1->state = 3;
+                a1->waitFrame = 30;
+            }
+        } else {
+            __reqSoundAdx2withStartTime(playerIdx, a2, a1->startTime, 1, 0);
+            a1->lastStartTime = a2;
+        }
+        break;
+    case 3:
+    case 4:
+        a1->requestStartTime = a2;
+        break;
+    default:
+        return 0;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM(soundManagerPlayHandler2);
+#endif
+
+INCLUDE_ASM(soundManagerStartRequest);
+#ifdef NON_MATCHING
+// 1/11 words differ
+s64 soundManagerPlayHandlerA(s32 playerIdx, soundManagerPlaySimpleView *a1, u32 a2, s64 a3, char a4)
+{
+    __reqSoundAdx2withStartTime(playerIdx, a2, a1->startTime, a4 & 1, 0);
+    return 0;
+}
+#else
+INCLUDE_ASM(soundManagerPlayHandlerA);
+#endif
+
+#ifdef NON_MATCHING
+// 43/59 words differ
+s64 soundManagerPlayHandler3(s32 playerIdx, soundManagerPlayRequestView *a1, u32 a2)
+{
+    s32 wait;
+    s32 fade;
+    s32 next;
+
+    switch (a1->state) {
+    case 1:
+        a1->requestStartTime = a2;
+        a1->state = 3;
+        break;
+    case 2:
+        wait = a1->waitFrame;
+        fade = a1->fadeFrame;
+        a1->requestStartTime = a2;
+        a1->state = 3;
+        a1->waitFrame = 30;
+        next = 30 / wait * (wait - fade);
+        a1->fadeFrame = next;
+        if (next >= 30) {
+            a1->waitFrame = next;
+        }
+        break;
+    case 0:
+        if (sndPlayerGetActive(playerIdx) & 1) {
+            if (a1->lastStartTime != a2) {
+                a1->requestStartTime = a2;
+                a1->fadeFrame = 0;
+                a1->state = 3;
+                a1->waitFrame = 30;
+            }
+        } else {
+            __reqSoundAdx2withStartTime(playerIdx, a2, a1->startTime, 1, 0);
+            a1->lastStartTime = a2;
+        }
+        break;
+    case 3:
+    case 4:
+        a1->requestStartTime = a2;
+        break;
+    default:
+        return 0;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM(soundManagerPlayHandler3);
+#endif
+
+INCLUDE_ASM(soundManagerStartRequestEx);
+#ifdef NON_MATCHING
+// 1/11 words differ
+s64 soundManagerPlayHandlerB(s32 playerIdx, soundManagerPlaySimpleView2 *a1, u32 a2, s64 a3, char a4)
+{
+    __reqSoundAdx2withStartTime(playerIdx, a2, a1->startTime, a4 & 1, 0);
+    return 0;
+}
+#else
+INCLUDE_ASM(soundManagerPlayHandlerB);
+#endif
+
+#ifdef NON_MATCHING
+// 43/59 words differ
+s64 soundManagerPlayHandler4(s32 playerIdx, soundManagerPlayRequestView *a1, u32 a2)
+{
+    s32 wait;
+    s32 fade;
+    s32 next;
+
+    switch (a1->state) {
+    case 1:
+        a1->requestStartTime = a2;
+        a1->state = 3;
+        break;
+    case 2:
+        wait = a1->waitFrame;
+        fade = a1->fadeFrame;
+        a1->requestStartTime = a2;
+        a1->state = 3;
+        a1->waitFrame = 30;
+        next = 30 / wait * (wait - fade);
+        a1->fadeFrame = next;
+        if (next >= 30) {
+            a1->waitFrame = next;
+        }
+        break;
+    case 0:
+        if (sndPlayerGetActive(playerIdx) & 1) {
+            if (a1->lastStartTime != a2) {
+                a1->requestStartTime = a2;
+                a1->fadeFrame = 0;
+                a1->state = 3;
+                a1->waitFrame = 30;
+            }
+        } else {
+            __reqSoundAdx2withStartTime(playerIdx, a2, a1->startTime, 1, 0);
+            a1->lastStartTime = a2;
+        }
+        break;
+    case 3:
+    case 4:
+        a1->requestStartTime = a2;
+        break;
+    default:
+        return 0;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM(soundManagerPlayHandler4);
+#endif
+
+INCLUDE_ASM(startPrepareSndMng);
+INCLUDE_ASM(soundAppPlayerPauseCore);
+INCLUDE_ASM(fadeOutSndMng);
+INCLUDE_ASM(stopSndMng);
+INCLUDE_ASM(setVolumeSndMng);
+INCLUDE_ASM(setAisacSndMng);
+INCLUDE_ASM(set3DHandlerSndMng);
+INCLUDE_ASM(create3DSourceSndMng);
+INCLUDE_ASM(release3DSourceSndMng);
+INCLUDE_ASM(create3DListenerSndMng);
+INCLUDE_ASM(update3DSorceSndMng);
+INCLUDE_ASM(setPos3DSorceSndMng);
+INCLUDE_ASM(setMinMax3DSorceSndMng);
+INCLUDE_ASM(update3DListenerSndMng);
+INCLUDE_ASM(setPos3DListenerSndMng);
+INCLUDE_ASM(setOrientation3DListenerSndMng);
+INCLUDE_ASM(setDistanceFactor3DListenerSndMng);
+INCLUDE_ASM(chkCueIDSndMng);
+INCLUDE_ASM(soundAppPlayerGetAcbInfoCueIdCore);
+INCLUDE_ASM(soundManagerGetCueLength);
+INCLUDE_ASM(soundEAB840);
+INCLUDE_ASM(soundChkCueLengthUnknown);
+INCLUDE_ASM(soundEAB890);
+INCLUDE_ASM(soundEAB8A0);

@@ -1,43 +1,84 @@
 #include "include_asm.h"
 #include "app/battle/btlAnimationEnemy.h"
+#include "app/battle/btlAnimationEnemy_2.h"
 
-INCLUDE_ASM(_ZN3btl9animation5Enemy15GetStepDistanceEv); // __int64 btl::animation::Enemy::GetStepDistance(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy8IsDamageEv); // bool btl::animation::Enemy::IsDamage(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy5DodgeEcce); // __int64 btl::animation::Enemy::Dodge(btl::animation::Enemy *this, char, char, long double)
-INCLUDE_ASM(_ZN3btl9animation5Enemy7IsDodgeEv); // bool btl::animation::Enemy::IsDodge(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy7SetIdleEcc); // __int64 btl::animation::Enemy::SetIdle(btl::animation::Enemy *this, char, char)
-INCLUDE_ASM(_ZN3btl9animation5Enemy17IsReactionPlayingEv); // __int64 btl::animation::Enemy::IsReactionPlaying(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C914PlayFaceMotionEv); // void btl::animation::Boss_0x0C9::PlayFaceMotion(btl::animation::Boss_0x0C9 *this)
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C97IsAlertEv); // bool btl::animation::Boss_0x0C9::IsAlert(btl::animation::Boss_0x0C9 *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy5DizzyEv); // void btl::animation::Enemy::Dizzy(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy7IsDizzyEv); // bool btl::animation::Enemy::IsDizzy(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy6EscapeEc); // __int64 btl::animation::Enemy::Escape(btl::animation::Enemy *this, char)
-INCLUDE_ASM(_ZN3btl9animation5Enemy6ChargeEv); // void btl::animation::Enemy::Charge(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy8IsChargeEv); // bool btl::animation::Enemy::IsCharge(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy7CounterEv); // void btl::animation::Enemy::Counter(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy9IsCounterEv); // bool btl::animation::Enemy::IsCounter(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy6DefendEv); // void btl::animation::Enemy::Defend(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy6AttackEeeelcc); // __int64 btl::animation::Enemy::Attack(btl::animation::Enemy *this, long double, long double, long double, __int64, char, char)
-INCLUDE_ASM(_ZN3btl9animation5Enemy8IsAttackEv); // bool btl::animation::Enemy::IsAttack(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy13GetAttackTimeEv); // __int64 btl::animation::Enemy::GetAttackTime(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy14GetAttackSpeedEv); // float btl::animation::Enemy::GetAttackSpeed(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy4MoveEcPN3gfw4Vec3Eee); // __int64 btl::animation::Enemy::Move(btlActionAnimation *, char a2, gfw::Vec3 *a3, long double a4, long double a5)
-INCLUDE_ASM(_ZN3btl9animation5Enemy6IsMoveEv); // bool btl::animation::Enemy::IsMove(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy4FireEv); // void btl::animation::Enemy::Fire(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy11GetFireTimeEv); // float btl::animation::Enemy::GetFireTime(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy4JumpEv); // void btl::animation::Enemy::Jump(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy11GetJumpTimeEv); // float btl::animation::Enemy::GetJumpTime(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy7CanJumpEv); // bool btl::animation::Enemy::CanJump(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C919PlayFaceMotionBlendEv); // void btl::animation::Boss_0x0C9::PlayFaceMotionBlend(btl::animation::Boss_0x0C9 *this)
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C910IsAlertingEv); // bool btl::animation::Boss_0x0C9::IsAlerting(btl::animation::Boss_0x0C9 *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy4DownEv); // void btl::animation::Enemy::Down(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy7DownEndEv); // void btl::animation::Enemy::DownEnd(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy6IsDownEv); // bool btl::animation::Enemy::IsDown(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C916PlayActionMotionEv); // void btl::animation::Boss_0x0C9::PlayActionMotion(btl::animation::Boss_0x0C9 *this)
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C921GetActionMotionLengthEv); // float btl::animation::Boss_0x0C9::GetActionMotionLength(btl::animation::Boss_0x0C9 *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy19GetBackStepDistanceEv); // __int64 btl::animation::Enemy::GetBackStepDistance(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy10IsBackStepEv); // bool btl::animation::Enemy::IsBackStep(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy10SkillBeginEffcf); // __int64 btl::animation::Enemy::SkillBegin(btl::animation::Enemy *this, char, long double, float)
-INCLUDE_ASM(_ZN3btl9animation5Enemy12IsSkillBeginEv); // bool btl::animation::Enemy::IsSkillBegin(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy10SkillChantEffcf); // __int64 btl::animation::Enemy::SkillChant(btl::animation::Enemy *this, char, long double, float)
-INCLUDE_ASM(_ZN3btl9animation5Enemy12IsSkillChantEv); // bool btl::animation::Enemy::IsSkillChant(btl::animation::Enemy *this)
+INCLUDE_ASM(_ZN3btl9animation5Enemy15GetStepDistanceEv);
+bool btl::animation::Enemy::IsDamage()
+{
+    return (u32)AnimationGetFirstValue() == 21 || (u32)AnimationGetFirstValue() == 25;
+}
+
+INCLUDE_ASM(_ZN3btl9animation5Enemy5DodgeEcce);
+bool btl::animation::Enemy::IsDodge()
+{
+    return (u32)AnimationGetFirstValue() == 21;
+}
+
+INCLUDE_ASM(_ZN3btl9animation5Enemy7SetIdleEcc);
+INCLUDE_ASM(_ZN3btl9animation5Enemy17IsReactionPlayingEv);
+INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C914PlayFaceMotionEv);
+INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C97IsAlertEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy5DizzyEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy7IsDizzyEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy6EscapeEc);
+INCLUDE_ASM(_ZN3btl9animation5Enemy6ChargeEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy8IsChargeEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy7CounterEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy9IsCounterEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy6DefendEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy6AttackEeeelcc);
+bool btl::animation::Enemy::IsAttack()
+{
+    return (u32)AnimationGetFirstValue() == 5;
+}
+
+INCLUDE_ASM(_ZN3btl9animation5Enemy13GetAttackTimeEv);
+f32 btl::animation::Enemy::GetAttackSpeed()
+{
+    return 1.0f;
+}
+
+INCLUDE_ASM(_ZN3btl9animation5Enemy4MoveEcPN3gfw4Vec3Eee);
+#ifdef NON_MATCHING
+// 23/32 words differ
+bool btl::animation::Enemy::IsMove()
+{
+    if ((u32)AnimationGetFirstValue() == 3 || (u32)AnimationGetFirstValue() == 20) {
+        return true;
+    }
+    return (u32)AnimationGetFirstValue() == 23;
+}
+
+#else
+INCLUDE_ASM(_ZN3btl9animation5Enemy6IsMoveEv);
+#endif
+
+INCLUDE_ASM(_ZN3btl9animation5Enemy4FireEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy11GetFireTimeEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy4JumpEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy11GetJumpTimeEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy7CanJumpEv);
+INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C919PlayFaceMotionBlendEv);
+INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C910IsAlertingEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy4DownEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy7DownEndEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy6IsDownEv);
+INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C916PlayActionMotionEv);
+INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C921GetActionMotionLengthEv);
+INCLUDE_ASM(_ZN3btl9animation5Enemy19GetBackStepDistanceEv);
+bool btl::animation::Enemy::IsBackStep()
+{
+    return (u32)AnimationGetFirstValue() == 19;
+}
+
+INCLUDE_ASM(_ZN3btl9animation5Enemy10SkillBeginEffcf);
+bool btl::animation::Enemy::IsSkillBegin()
+{
+    return (u32)AnimationGetFirstValue() == 6;
+}
+
+INCLUDE_ASM(_ZN3btl9animation5Enemy10SkillChantEffcf);
+bool btl::animation::Enemy::IsSkillChant()
+{
+    return (u32)AnimationGetFirstValue() == 7;
+}

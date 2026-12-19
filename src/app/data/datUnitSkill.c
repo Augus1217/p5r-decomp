@@ -1,24 +1,99 @@
 #include "include_asm.h"
 #include "app/data/datUnitSkill.h"
+#include "app/data/datTable.h"
+#include "app/data/datGlobalAction.h"
 
-INCLUDE_ASM(datUnitCallSkillFunc); // __int64 datUnitCallSkillFunc(__int64 a1)
-INCLUDE_ASM(datUnitGetWeaponSkill); // __int64 datUnitGetWeaponSkill(__int64 itemId, unsigned __int16 skillIndex)
-INCLUDE_ASM(datUnitGetArmorSkill); // __int64 datUnitGetArmorSkill(__int64 itemId, unsigned __int16 skillIndex)
-INCLUDE_ASM(datUnitGetNullSkill); // __int64 datUnitGetNullSkill()
-INCLUDE_ASM(datUnitGetCostumeSkill); // __int64 datUnitGetCostumeSkill(__int64 itemId, unsigned __int16 skillIndex)
-INCLUDE_ASM(datGetGunSkill); // __int64 datGetGunSkill(__int64 a1, __int64 a2)
-INCLUDE_ASM(datItemGetAccessorySkill); // __int64 datItemGetAccessorySkill(__int64 itemID, __int64 slot)
-INCLUDE_ASM(datUnitCallEquipFunc); // __int64 datUnitCallEquipFunc(__int64 a1)
-INCLUDE_ASM(datUnitGetWeaponLevel); // __int64 datUnitGetWeaponLevel(__int64 a1)
-INCLUDE_ASM(datUnitGetArmorLevel); // __int64 datUnitGetArmorLevel(__int64 a1)
-INCLUDE_ASM(datUnitGetAccessoryLevel); // __int64 datUnitGetAccessoryLevel(__int64 a1)
-INCLUDE_ASM(datUnitGetSkillcardLevel); // __int64 datUnitGetSkillcardLevel(__int64 a1)
-INCLUDE_ASM(datUnitGetGunLevel); // __int64 datUnitGetGunLevel(__int64 a1)
-INCLUDE_ASM(datUnitCallResultFunc); // __int64 datUnitCallResultFunc(__int64 a1)
-INCLUDE_ASM(datUnitGetWeaponValue); // __int64 datUnitGetWeaponValue(__int64 a1)
-INCLUDE_ASM(datUnitGetArmorValue); // __int64 datUnitGetArmorValue(__int64 a1)
-INCLUDE_ASM(datUnitGetAccessoryValue); // __int64 datUnitGetAccessoryValue(__int64 a1)
-INCLUDE_ASM(datUnitGetMaterialValue); // __int64 datUnitGetMaterialValue(__int64 a1)
-INCLUDE_ASM(datUnitGetSkillcardValue); // __int64 datUnitGetSkillcardValue(__int64 a1)
-INCLUDE_ASM(datUnitGetGunValue); // __int64 datUnitGetGunValue(__int64 a1)
-INCLUDE_ASM(datTimeFuncCall); // __int64 datTimeFuncCall(unsigned __int16 a1)
+INCLUDE_ASM(datUnitCallSkillFunc);
+INCLUDE_ASM(datUnitGetWeaponSkill);
+INCLUDE_ASM(datUnitGetArmorSkill);
+INCLUDE_ASM(datUnitGetNullSkill);
+INCLUDE_ASM(datUnitGetCostumeSkill);
+#ifdef NON_MATCHING
+// 14/21 words differ
+s64 datGetGunSkill(s64 a1, s64 a2)
+{
+    u16 slot = a2;
+    u32 itemId = a1;
+    datGunTable *table = datItemGetGunTable(itemId);
+    u8 customType = datGetCustomType(itemId);
+    u16 index = slot;
+
+    if (customType >= 6)
+    {
+        index = 5 * customType + 10;
+    }
+    return table->skill[index];
+}
+
+#else
+INCLUDE_ASM(datGetGunSkill);
+#endif
+
+#ifdef NON_MATCHING
+// 4/16 words differ
+s64 datItemGetAccessorySkill(s64 itemID, s64 slot)
+{
+    u32 id = itemID;
+    u16 index = slot;
+
+    if ((id & 0xF000) == 0x2000)
+    {
+        return datItemGetAccessoryTable(id & 0xFFF)->skill[index];
+    }
+    return 0;
+}
+
+#else
+INCLUDE_ASM(datItemGetAccessorySkill);
+#endif
+
+INCLUDE_ASM(datUnitCallEquipFunc);
+s64 datUnitGetWeaponLevel(s64 a1)
+{
+    return datItemGetWeaponTable(a1)->level;
+}
+
+s64 datUnitGetArmorLevel(s64 a1)
+{
+    return datItemGetArmorTable(a1)->level;
+}
+
+s64 datUnitGetAccessoryLevel(s64 a1)
+{
+    return datItemGetAccessoryTable(a1)->level;
+}
+
+s64 datUnitGetSkillcardLevel(s64 a1)
+{
+    return datItemGetSkillcardTable(a1)->level;
+}
+
+s64 datUnitGetGunLevel(s64 a1)
+{
+    return datItemGetGunTable(a1)->level;
+}
+
+INCLUDE_ASM(datUnitCallResultFunc);
+s64 datUnitGetWeaponValue(s64 a1)
+{
+    return datItemGetWeaponTable(a1)->value;
+}
+
+s64 datUnitGetArmorValue(s64 a1)
+{
+    return datItemGetArmorTable(a1)->value;
+}
+
+s64 datUnitGetAccessoryValue(s64 a1)
+{
+    return datItemGetAccessoryTable(a1)->value;
+}
+
+INCLUDE_ASM(datUnitGetMaterialValue);
+INCLUDE_ASM(datUnitGetSkillcardValue);
+s64 datUnitGetGunValue(s64 a1)
+{
+    return datItemGetGunTable(a1)->value;
+}
+
+INCLUDE_ASM(datTimeFuncCall);

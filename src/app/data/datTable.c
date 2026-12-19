@@ -1,122 +1,176 @@
 #include "include_asm.h"
 #include "app/data/datTable.h"
 
-INCLUDE_ASM(gameSaveTableSwap); // unsigned __int16 *gameSaveTableSwap(datTableU16Row *a1)
-INCLUDE_ASM(gameSaveTableRead); // __int64 gameSaveTableRead(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gameSaveTableHeadWrite); // __int64 gameSaveTableHeadWrite(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gameSaveTableHeadRead); // __int64 gameSaveTableHeadRead(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gameSaveSlotWrite); // __int64 gameSaveSlotWrite(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gameSaveSlotArraySwap); // void gameSaveSlotArraySwap(unsigned int *)
-INCLUDE_ASM(gameSaveSlotRead); // __int64 gameSaveSlotRead(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gameFlagCheckA); // __int64 gameFlagCheckA(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gameFlagCheckB); // __int64 gameFlagCheckB(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gameSaveAppDataWrite); // __int64 gameSaveAppDataWrite(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gameSaveAppDataRead); // __int64 gameSaveAppDataRead(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gameSaveGameDataWrite); // __int64 gameSaveGameDataWrite(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gameSaveGameDataRead); // __int64 gameSaveGameDataRead(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gameSaveAppWorkWrite); // __int64 gameSaveAppWorkWrite(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gameSaveChunkLoadAppData); // __int64 gameSaveChunkLoadAppData(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(awardAddProgressDummy); // void awardAddProgressDummy()
-INCLUDE_ASM(datTableByteSwapU16Row); // unsigned __int16 *datTableByteSwapU16Row(datTableU16Row *)
-INCLUDE_ASM(datTableCompareIdFirst); // __int64 datTableCompareIdFirst(unsigned __int16 *a1, unsigned __int16 *a2)
-INCLUDE_ASM(datTableCompareIdSecond); // __int64 datTableCompareIdSecond(unsigned __int16 *a1, unsigned __int16 *a2)
-INCLUDE_ASM(datTableGetEntryValue); // __int64 datTableGetEntryValue(__int64 a1)
-INCLUDE_ASM(datPlayerLookupMaxHp); // __int64 datPlayerLookupMaxHp(unsigned int, __int16)
-INCLUDE_ASM(datPlayerLookupMaxSp); // __int64 datPlayerLookupMaxSp(__int64 a1, __int64 a2)
-INCLUDE_ASM(datPlayerGetVisualTable); // datPlayerVisualTable *datPlayerGetVisualTable(unsigned int)
-INCLUDE_ASM(datPlayerGetCameraTable); // datPlayerCameraTable *datPlayerGetCameraTable(unsigned int)
-INCLUDE_ASM(datTableGetRecord); // void *datTableGetRecord(unsigned int id)
-INCLUDE_ASM(datTableGetSlot); // void *datTableGetSlot(unsigned int id)
-INCLUDE_ASM(datTableGetCode); // void *datTableGetCode(unsigned int id)
-INCLUDE_ASM(datSkillGetTable); // datSkillTable *datSkillGetTable(unsigned __int16)
-INCLUDE_ASM(datNormalSkillGetTable); // datNormalSkillTable *datNormalSkillGetTable(unsigned __int16)
-INCLUDE_ASM(datSkillGetTechnicalTable); // datTechnicalTable *datSkillGetTechnicalTable()
-INCLUDE_ASM(datTableGetLoadedCount); // unsigned __int16 datTableGetLoadedCount()
-INCLUDE_ASM(datTableGetPersonaTrait); // datPersonaTraitTable *datTableGetPersonaTrait(unsigned __int16)
-INCLUDE_ASM(datTableFindByUnit); // datTableFindResult *datTableFindByUnit(datUnit *, _QWORD)
-INCLUDE_ASM(datTableFindByPersona); // datTablePersonaResult *datTableFindByPersona(datPersonaWork *, _QWORD)
-INCLUDE_ASM(datTableGetSkillName); // void *datTableGetSkillName(unsigned __int16 id)
-INCLUDE_ASM(datPersonaGetTable); // datPersonaTable *datPersonaGetTable(unsigned __int16 id)
-INCLUDE_ASM(datPersonaGetGrowthTable); // datPersonaGrowthTable *datPersonaGetGrowthTable(unsigned __int16)
-INCLUDE_ASM(datPersonaGetAllyGrowthTable); // datPersonaAllyGrowthTable *datPersonaGetAllyGrowthTable(unsigned __int16)
-INCLUDE_ASM(datPersonaGetAllyExpTable); // datPersonaAllyExpTable *datPersonaGetAllyExpTable(unsigned __int16)
-INCLUDE_ASM(datPersonaGetAffinityTable); // unsigned __int16 datPersonaGetAffinityTable(unsigned __int16 id, __int16 attr)
-INCLUDE_ASM(datPersonaGetVisualTable); // datPersonaModel *datPersonaGetVisualTable(unsigned __int16)
-INCLUDE_ASM(datPersonaGetCameraTable); // datPersonaCamera *datPersonaGetCameraTable(unsigned int)
-INCLUDE_ASM(datEnemyGetTable); // datEncountEnemy *datEnemyGetTable(unsigned __int16)
-INCLUDE_ASM(datTableGetPersonaIndex); // int datTableGetPersonaIndex(unsigned __int16 id)
-INCLUDE_ASM(datTableGetModelIndex); // int datTableGetModelIndex(unsigned __int16 id)
-INCLUDE_ASM(datTableGetModelVariant); // int datTableGetModelVariant(unsigned __int16 id)
-INCLUDE_ASM(datEnemyGetAffinityTable); // __int64 datEnemyGetAffinityTable(unsigned __int16, __int16)
-INCLUDE_ASM(datEnemyGetVisualTable); // datEnemyCylinder *datEnemyGetVisualTable(unsigned __int16)
-INCLUDE_ASM(datEnemyGetCameraTable); // datEnemyCameraTable *datEnemyGetCameraTable(unsigned int)
-INCLUDE_ASM(datEnemyGetTalkTable); // datTalkTable *datEnemyGetTalkTable(unsigned __int16)
-INCLUDE_ASM(datTableGetEntries); // void *datTableGetEntries()
-INCLUDE_ASM(datTableGetEntryCount); // unsigned int datTableGetEntryCount()
-INCLUDE_ASM(datItemGetWeaponTable); // datItemTable *datItemGetWeaponTable(unsigned __int16)
-INCLUDE_ASM(datTableGetTitleKey); // int datTableGetTitleKey()
-INCLUDE_ASM(datItemGetArmorTable); // datEquipItem *datItemGetArmorTable(unsigned __int16)
-INCLUDE_ASM(datItemGetArmorTableCount); // unsigned int datItemGetArmorTableCount()
-INCLUDE_ASM(datItemGetAccessoryTable); // datItemAccessoryTable *datItemGetAccessoryTable(unsigned __int16)
-INCLUDE_ASM(datItemGetAccessoryTableCount); // unsigned int datItemGetAccessoryTableCount()
-INCLUDE_ASM(datItemGetConsumableTable); // datItemConsumableTable *datItemGetConsumableTable(unsigned __int16)
-INCLUDE_ASM(datItemGetConsumableTableCount); // unsigned int datItemGetConsumableTableCount()
-INCLUDE_ASM(datItemGetEventTable); // datItemEventTable *datItemGetEventTable(unsigned __int16)
-INCLUDE_ASM(datItemGetEventTableCount); // unsigned int datItemGetEventTableCount()
-INCLUDE_ASM(datItemGetMaterialTable); // datItemMaterialTable *datItemGetMaterialTable(unsigned __int16)
-INCLUDE_ASM(datItemGetMaterialTableCount); // unsigned int datItemGetMaterialTableCount()
-INCLUDE_ASM(datItemGetCostumeTable); // datItemCostumeTable *datItemGetCostumeTable(unsigned __int16)
-INCLUDE_ASM(datItemGetCostumeTableCount); // unsigned int datItemGetCostumeTableCount()
-INCLUDE_ASM(datItemGetSkillcardTable); // datItemSkillcardTable *datItemGetSkillcardTable(unsigned __int16)
-INCLUDE_ASM(datItemGetSkillcardTableCount); // unsigned int datItemGetSkillcardTableCount()
-INCLUDE_ASM(datItemGetGunTable); // datGunTable *datItemGetGunTable(unsigned __int16)
-INCLUDE_ASM(datTableGetTitleCount); // int datTableGetTitleCount()
-INCLUDE_ASM(datTableGetItemRecord); // void *datTableGetItemRecord(unsigned __int16 id)
-INCLUDE_ASM(datTableGetFieldCount); // int datTableGetFieldCount()
-INCLUDE_ASM(datTableGetTalkInfo); // datTableTalkInfo *datTableGetTalkInfo(unsigned __int16 id)
-INCLUDE_ASM(datTableGetTalkInfoCount); // int datTableGetTalkInfoCount()
-INCLUDE_ASM(datTableFindGroup); // struct datTableGroupHeader *datTableFindGroup(unsigned int groupId)
-INCLUDE_ASM(datTableGetFlagEntry); // struct datTableFlagEntry *datTableGetFlagEntry(unsigned __int16 index)
-INCLUDE_ASM(datTableFindFlagGroup); // struct datTableFlagGroup *datTableFindFlagGroup(unsigned int groupId)
-INCLUDE_ASM(datTableFind); // datTableEntry *datTableFind(__int64 key)
-INCLUDE_ASM(datTableGetRate); // float datTableGetRate(__int64 a1)
-INCLUDE_ASM(datTableGetScale); // float datTableGetScale(__int64 a1)
-INCLUDE_ASM(datTableGetCalcFloat); // float datTableGetCalcFloat(__int64 a1)
-INCLUDE_ASM(datTableGetSupport); // void *datTableGetSupport(unsigned int id)
-INCLUDE_ASM(datTableGetLevelExp); // float datTableGetLevelExp(unsigned int level)
-INCLUDE_ASM(datEncountGetTable); // datEncountTable *datEncountGetTable(unsigned __int16)
-INCLUDE_ASM(datEncountGetForcedPartyTable); // datEncountForcedPartyTable *datEncountGetForcedPartyTable(unsigned __int16)
-INCLUDE_ASM(datTableCheckSlot); // int datTableCheckSlot(unsigned int slot)
-INCLUDE_ASM(datEncountGetChallengeTable); // datChallenge *datEncountGetChallengeTable(unsigned int)
-INCLUDE_ASM(datRaceGetName); // char *datRaceGetName(unsigned __int16 index)
-INCLUDE_ASM(datSkillGetName); // char *datSkillGetName(unsigned __int16 index)
-INCLUDE_ASM(datTableGetSkillInfo); // void *datTableGetSkillInfo(unsigned __int16 id)
-INCLUDE_ASM(datTableGetEnemyName); // void *datTableGetEnemyName(unsigned __int16 id)
-INCLUDE_ASM(datPersonaGetName); // char *datPersonaGetName(unsigned __int16 index)
-INCLUDE_ASM(datTableGetFieldText); // void *datTableGetFieldText(unsigned __int16 id)
-INCLUDE_ASM(datTableGetFieldLabel); // void *datTableGetFieldLabel(unsigned __int16 id)
-INCLUDE_ASM(datNameGetTextG); // char *datNameGetTextG(unsigned int index)
-INCLUDE_ASM(datNameGetTextI); // char *datNameGetTextI(unsigned int index)
-INCLUDE_ASM(datNameGetTextJ); // char *datNameGetTextJ(unsigned int index)
-INCLUDE_ASM(datNameGetTextK); // char *datNameGetTextK(unsigned int index)
-INCLUDE_ASM(datNameGetTextN); // char *datNameGetTextN(unsigned int index)
-INCLUDE_ASM(datNameGetTextO); // char *datNameGetTextO(unsigned int index)
-INCLUDE_ASM(datGetTableString); // __int64 datGetTableString(__int64 a1)
-INCLUDE_ASM(datEnemyAIXlsGetTable); // datEnemyAi *datEnemyAIXlsGetTable(unsigned __int16)
-INCLUDE_ASM(datEnemyAIXlsSubGetTable); // datAIXls_Sub_t *datEnemyAIXlsSubGetTable(unsigned __int16)
-INCLUDE_ASM(datTableFileLoadCreateTask); // __int64 datTableFileLoadCreateTask()
-INCLUDE_ASM(datTableFileLoadUpdate); // __int64 datTableFileLoadUpdate(gfdTask *)
-INCLUDE_ASM(datFreeWorkData); // __int64 datFreeWorkData(gfdTask *)
-INCLUDE_ASM(datUnitFreeTables); // __int64 datUnitFreeTables()
-INCLUDE_ASM(datSkillTableLoad); // __int64 datSkillTableLoad(__int64 a1)
-INCLUDE_ASM(datUnitTableLoad); // void datUnitTableLoad(__int64 a1)
-INCLUDE_ASM(datEncountTableLoad); // void datEncountTableLoad(__int64 a1)
-INCLUDE_ASM(datAICalcTableLoad); // __int64 datAICalcTableLoad(__int64 a1)
-INCLUDE_ASM(datPersonaTableLoad); // void datPersonaTableLoad(__int64 a1)
-INCLUDE_ASM(datPlayerTableLoad); // void datPlayerTableLoad(__int64 a1)
-INCLUDE_ASM(datElsAITableLoad); // void datElsAITableLoad(__int64 a1)
-INCLUDE_ASM(datItemTableLoad); // void datItemTableLoad(__int64 a1)
-INCLUDE_ASM(datVisualTableLoad); // void datVisualTableLoad(__int64 a1)
-INCLUDE_ASM(datExistTableLoad); // void datExistTableLoad(__int64 a1)
-INCLUDE_ASM(datNameTableLoad); // __int64 datNameTableLoad(__int64 a1, __int64 a2)
-INCLUDE_ASM(datNameTableLoadPair); // void datNameTableLoadPair(__int64 *pOffsets, unsigned __int16 *pCount, __int64 **pText, __int64 *pCursor, datNameLoadSize *pSize)
+INCLUDE_ASM(gameSaveTableSwap);
+INCLUDE_ASM(gameSaveTableRead);
+INCLUDE_ASM(gameSaveTableHeadWrite);
+INCLUDE_ASM(gameSaveTableHeadRead);
+INCLUDE_ASM(gameSaveSlotWrite);
+INCLUDE_ASM(gameSaveSlotArraySwap);
+INCLUDE_ASM(gameSaveSlotRead);
+INCLUDE_ASM(gameFlagCheckA);
+INCLUDE_ASM(gameFlagCheckB);
+INCLUDE_ASM(gameSaveAppDataWrite);
+INCLUDE_ASM(gameSaveAppDataRead);
+INCLUDE_ASM(gameSaveGameDataWrite);
+INCLUDE_ASM(gameSaveGameDataRead);
+INCLUDE_ASM(gameSaveAppWorkWrite);
+INCLUDE_ASM(gameSaveChunkLoadAppData);
+INCLUDE_ASM(awardAddProgressDummy);
+u16 *datTableByteSwapU16Row(datTableU16Row *a0)
+{
+    a0->cellA = __builtin_bswap16(a0->cellA);
+    a0->cellB = __builtin_bswap16(a0->cellB);
+    a0->cellC = __builtin_bswap16(a0->cellC);
+    a0->cellD = __builtin_bswap16(a0->cellD);
+    a0->cellE = __builtin_bswap16(a0->cellE);
+    a0->cellF = __builtin_bswap16(a0->cellF);
+    a0->cellG = __builtin_bswap16(a0->cellG);
+    a0->cellH = __builtin_bswap16(a0->cellH);
+    a0->cellI = __builtin_bswap16(a0->cellI);
+    a0->cellJ = __builtin_bswap16(a0->cellJ);
+    a0->cellK = __builtin_bswap16(a0->cellK);
+    a0->cellL = __builtin_bswap16(a0->cellL);
+    a0->cellM = __builtin_bswap16(a0->cellM);
+    a0->cellN = __builtin_bswap16(a0->cellN);
+    a0->cellO = __builtin_bswap16(a0->cellO);
+    a0->cellP = __builtin_bswap16(a0->cellP);
+    a0->cellQ = __builtin_bswap16(a0->cellQ);
+    a0->cellR = __builtin_bswap16(a0->cellR);
+    a0->cellS = __builtin_bswap16(a0->cellS);
+    a0->cellT = __builtin_bswap16(a0->cellT);
+    a0->cellU = __builtin_bswap16(a0->cellU);
+    a0->cellV = __builtin_bswap16(a0->cellV);
+    a0->cellW = __builtin_bswap16(a0->cellW);
+    a0->cellX = __builtin_bswap16(a0->cellX);
+    a0->cellY = __builtin_bswap16(a0->cellY);
+    a0->cellZ = __builtin_bswap16(a0->cellZ);
+    a0->cellAa = __builtin_bswap16(a0->cellAa);
+    a0->cellAb = __builtin_bswap16(a0->cellAb);
+    a0->cellAc = __builtin_bswap16(a0->cellAc);
+    a0->cellAd = __builtin_bswap16(a0->cellAd);
+    a0->cellAe = __builtin_bswap16(a0->cellAe);
+    a0->cellAf = __builtin_bswap16(a0->cellAf);
+    a0->cellAg = __builtin_bswap16(a0->cellAg);
+    a0->cellAh = __builtin_bswap16(a0->cellAh);
+    a0->cellAi = __builtin_bswap16(a0->cellAi);
+    a0->cellAj = __builtin_bswap16(a0->cellAj);
+    a0->cellAk = __builtin_bswap16(a0->cellAk);
+    a0->cellAl = __builtin_bswap16(a0->cellAl);
+    a0->cellAm = __builtin_bswap16(a0->cellAm);
+    a0->cellAn = __builtin_bswap16(a0->cellAn);
+    a0->cellAo = __builtin_bswap16(a0->cellAo);
+    a0->cellAp = __builtin_bswap16(a0->cellAp);
+    a0->cellAq = __builtin_bswap16(a0->cellAq);
+    a0->cellAr = __builtin_bswap16(a0->cellAr);
+    a0->cellAs = __builtin_bswap16(a0->cellAs);
+    a0->cellAt = __builtin_bswap16(a0->cellAt);
+    a0->cellAu = __builtin_bswap16(a0->cellAu);
+    a0->cellAv = __builtin_bswap16(a0->cellAv);
+    a0->cellAw = __builtin_bswap16(a0->cellAw);
+    a0->cellAx = __builtin_bswap16(a0->cellAx);
+    return (u16 *)&a0->cellA;
+}
+
+INCLUDE_ASM(datTableCompareIdFirst);
+INCLUDE_ASM(datTableCompareIdSecond);
+INCLUDE_ASM(datTableGetEntryValue);
+INCLUDE_ASM(datPlayerLookupMaxHp);
+INCLUDE_ASM(datPlayerLookupMaxSp);
+INCLUDE_ASM(datPlayerGetVisualTable);
+INCLUDE_ASM(datPlayerGetCameraTable);
+INCLUDE_ASM(datTableGetRecord);
+INCLUDE_ASM(datTableGetSlot);
+INCLUDE_ASM(datTableGetCode);
+INCLUDE_ASM(datSkillGetTable);
+INCLUDE_ASM(datNormalSkillGetTable);
+INCLUDE_ASM(datSkillGetTechnicalTable);
+INCLUDE_ASM(datTableGetLoadedCount);
+INCLUDE_ASM(datTableGetPersonaTrait);
+INCLUDE_ASM(datTableFindByUnit);
+INCLUDE_ASM(datTableFindByPersona);
+INCLUDE_ASM(datTableGetSkillName);
+INCLUDE_ASM(datPersonaGetTable);
+INCLUDE_ASM(datPersonaGetGrowthTable);
+INCLUDE_ASM(datPersonaGetAllyGrowthTable);
+INCLUDE_ASM(datPersonaGetAllyExpTable);
+INCLUDE_ASM(datPersonaGetAffinityTable);
+INCLUDE_ASM(datPersonaGetVisualTable);
+INCLUDE_ASM(datPersonaGetCameraTable);
+INCLUDE_ASM(datEnemyGetTable);
+INCLUDE_ASM(datTableGetPersonaIndex);
+INCLUDE_ASM(datTableGetModelIndex);
+INCLUDE_ASM(datTableGetModelVariant);
+INCLUDE_ASM(datEnemyGetAffinityTable);
+INCLUDE_ASM(datEnemyGetVisualTable);
+INCLUDE_ASM(datEnemyGetCameraTable);
+INCLUDE_ASM(datEnemyGetTalkTable);
+INCLUDE_ASM(datTableGetEntries);
+INCLUDE_ASM(datTableGetEntryCount);
+INCLUDE_ASM(datItemGetWeaponTable);
+INCLUDE_ASM(datTableGetTitleKey);
+INCLUDE_ASM(datItemGetArmorTable);
+INCLUDE_ASM(datItemGetArmorTableCount);
+INCLUDE_ASM(datItemGetAccessoryTable);
+INCLUDE_ASM(datItemGetAccessoryTableCount);
+INCLUDE_ASM(datItemGetConsumableTable);
+INCLUDE_ASM(datItemGetConsumableTableCount);
+INCLUDE_ASM(datItemGetEventTable);
+INCLUDE_ASM(datItemGetEventTableCount);
+INCLUDE_ASM(datItemGetMaterialTable);
+INCLUDE_ASM(datItemGetMaterialTableCount);
+INCLUDE_ASM(datItemGetCostumeTable);
+INCLUDE_ASM(datItemGetCostumeTableCount);
+INCLUDE_ASM(datItemGetSkillcardTable);
+INCLUDE_ASM(datItemGetSkillcardTableCount);
+INCLUDE_ASM(datItemGetGunTable);
+INCLUDE_ASM(datTableGetTitleCount);
+INCLUDE_ASM(datTableGetItemRecord);
+INCLUDE_ASM(datTableGetFieldCount);
+INCLUDE_ASM(datTableGetTalkInfo);
+INCLUDE_ASM(datTableGetTalkInfoCount);
+INCLUDE_ASM(datTableFindGroup);
+INCLUDE_ASM(datTableGetFlagEntry);
+INCLUDE_ASM(datTableFindFlagGroup);
+INCLUDE_ASM(datTableFind);
+INCLUDE_ASM(datTableGetRate);
+INCLUDE_ASM(datTableGetScale);
+INCLUDE_ASM(datTableGetCalcFloat);
+INCLUDE_ASM(datTableGetSupport);
+INCLUDE_ASM(datTableGetLevelExp);
+INCLUDE_ASM(datEncountGetTable);
+INCLUDE_ASM(datEncountGetForcedPartyTable);
+INCLUDE_ASM(datTableCheckSlot);
+INCLUDE_ASM(datEncountGetChallengeTable);
+INCLUDE_ASM(datRaceGetName);
+INCLUDE_ASM(datSkillGetName);
+INCLUDE_ASM(datTableGetSkillInfo);
+INCLUDE_ASM(datTableGetEnemyName);
+INCLUDE_ASM(datPersonaGetName);
+INCLUDE_ASM(datTableGetFieldText);
+INCLUDE_ASM(datTableGetFieldLabel);
+INCLUDE_ASM(datNameGetTextG);
+INCLUDE_ASM(datNameGetTextI);
+INCLUDE_ASM(datNameGetTextJ);
+INCLUDE_ASM(datNameGetTextK);
+INCLUDE_ASM(datNameGetTextN);
+INCLUDE_ASM(datNameGetTextO);
+INCLUDE_ASM(datGetTableString);
+INCLUDE_ASM(datEnemyAIXlsGetTable);
+INCLUDE_ASM(datEnemyAIXlsSubGetTable);
+INCLUDE_ASM(datTableFileLoadCreateTask);
+INCLUDE_ASM(datTableFileLoadUpdate);
+INCLUDE_ASM(datFreeWorkData);
+INCLUDE_ASM(datUnitFreeTables);
+INCLUDE_ASM(datSkillTableLoad);
+INCLUDE_ASM(datUnitTableLoad);
+INCLUDE_ASM(datEncountTableLoad);
+INCLUDE_ASM(datAICalcTableLoad);
+INCLUDE_ASM(datPersonaTableLoad);
+INCLUDE_ASM(datPlayerTableLoad);
+INCLUDE_ASM(datElsAITableLoad);
+INCLUDE_ASM(datItemTableLoad);
+INCLUDE_ASM(datVisualTableLoad);
+INCLUDE_ASM(datExistTableLoad);
+INCLUDE_ASM(datNameTableLoad);
+INCLUDE_ASM(datNameTableLoadPair);

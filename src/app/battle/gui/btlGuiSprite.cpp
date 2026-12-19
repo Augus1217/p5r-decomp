@@ -1,13 +1,36 @@
 #include "include_asm.h"
 #include "app/battle/gui/btlGuiSprite.h"
+#include "app/graphics/sprite/sprMain.h"
 
-INCLUDE_ASM(_ZN3btl6SpriteC2EP9sprWork_s); // void btl::Sprite::Sprite(btl::Sprite *, __int64)
-INCLUDE_ASM(_ZN3btl6SpriteD2Ev); // void btl::Sprite::~Sprite()
-INCLUDE_ASM(_ZN3btl6SpriteD0Ev); // __int64 btl::Sprite::~Sprite(__int64 a1)
-INCLUDE_ASM(_ZN3btl6Sprite10InitializeEv); // void btl::Sprite::Initialize(btl::Sprite *this)
-INCLUDE_ASM(_ZN3btl6Sprite10SetVisibleEc); // __int64 btl::Sprite::SetVisible(btl::Sprite *this, char)
-INCLUDE_ASM(btlGuiSpriteGetField1A); // __int64 btlGuiSpriteGetField1A(btlGuiSpriteState *)
-INCLUDE_ASM(_ZN3btl6Sprite6RenderEj); // __int64 btl::Sprite::Render(btl::Sprite *this, unsigned int)
+INCLUDE_ASM(_ZN3btl6SpriteC2EP9sprWork_s);
+INCLUDE_ASM(_ZN3btl6SpriteD2Ev);
+INCLUDE_ASM(_ZN3btl6SpriteD0Ev);
+void btl::Sprite::Initialize()
+{
+}
+
+s64 btl::Sprite::SetVisible(char a0)
+{
+    m_IsVisible = a0 & 1;
+    return (s64)this;
+}
+
+s32 btlGuiSpriteGetField1A(btlGuiSpriteState *a0)
+{
+    return a0->state;
+}
+
+#ifdef NON_MATCHING
+// 3/4 words differ
+s64 btl::Sprite::Render(u32 a0)
+{
+    sprInitSprite((sprWork_s *)m_hSprite, a0);
+}
+
+#else
+INCLUDE_ASM(_ZN3btl6Sprite6RenderEj);
+#endif
+
 void btl::Sprite::Update(btl::Package* s64, float)
 {
 }

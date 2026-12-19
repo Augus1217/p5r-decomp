@@ -1,219 +1,222 @@
 #include "include_asm.h"
 #include "app/system/font/frFont.h"
+#include "app/community/cmmCommunity.h"
+#include "app/system/font/fclBankManager.h"
+#include "app/system/itfSelect.h"
 
-INCLUDE_ASM(frFontSetTagColor); // __int64 frFontSetTagColor(__int64, itfFontTagState *)
-INCLUDE_ASM(frFontNoop); // __int64 frFontNoop()
-INCLUDE_ASM(frFontReadOperand); // __int64 frFontReadOperand(__int64, itfFontScriptCmd *)
-INCLUDE_ASM(frFontReadOperandF); // __int64 frFontReadOperandF(__int64, itfFontScriptCmdF *)
-INCLUDE_ASM(frFontNoopCmd); // __int64 frFontNoopCmd()
-INCLUDE_ASM(frFontReadFontParam); // __int64 frFontReadFontParam(__int64, itfFontFontCmd *)
-INCLUDE_ASM(frFontReadPosition); // __int64 frFontReadPosition(__int64, itfFontPosCmd *)
-INCLUDE_ASM(frFontSetColorFromTable); // __int64 frFontSetColorFromTable(__int64, itfFontTagState *)
-INCLUDE_ASM(frFontUpdateMessage); // __int64 frFontUpdateMessage(__int64, itfFontMsgCtx *)
-INCLUDE_ASM(frFontStartDungeonWait); // __int64 frFontStartDungeonWait(int, itfFontWaitCmd *)
-INCLUDE_ASM(frFontStartWait); // __int64 frFontStartWait(int, itfFontMsgCtx *)
-INCLUDE_ASM(frTagFunc_WAIT_NOSPK); // int frTagFunc_WAIT_NOSPK(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_SPEAKER_CHANGE); // int frTagFunc_SPEAKER_CHANGE(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frFontSetVoiceWait); // __int64 frFontSetVoiceWait(int, frFontTagCmd *)
-INCLUDE_ASM(frFontSetStopWait); // __int64 frFontSetStopWait(int, frFontTagCmd *)
-INCLUDE_ASM(frFontTagSetItf); // __int64 frFontTagSetItf(__int64, frFontScriptReader *)
-INCLUDE_ASM(frFontTagTableChar); // __int64 frFontTagTableChar(__int64, void *)
-INCLUDE_ASM(frFontTagSubButton); // __int64 frFontTagSubButton(__int64, frFontTagArgs *)
-INCLUDE_ASM(frFontSetDungeonWait); // __int64 frFontSetDungeonWait(int, frFontTagCmd *)
-INCLUDE_ASM(frFontCutInResetRate); // __int64 frFontCutInResetRate()
-INCLUDE_ASM(frFontTagFixedIcon); // __int64 frFontTagFixedIcon(__int64 a1, __int64 a2)
-INCLUDE_ASM(frFontInitArg); // __int64 frFontInitArg(__int64, frFontInitParam *)
-INCLUDE_ASM(frFontSetFlagFromArg); // __int64 frFontSetFlagFromArg(__int64, frFontScriptReader *)
-INCLUDE_ASM(frFontClearFlagFromArg); // __int64 frFontClearFlagFromArg(__int64, frFontScriptReader *)
-INCLUDE_ASM(frFontTagVariable); // __int64 frFontTagVariable(__int64, frFontVarArgs *)
-INCLUDE_ASM(frTagFunc_V_PARAM); // int frTagFunc_V_PARAM(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_MASK); // int frTagFunc_MASK(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_SELECT_EXEC); // int frTagFunc_SELECT_EXEC(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frFontTagGameString); // __int64 frFontTagGameString(__int64, frFontStrArgs *)
-INCLUDE_ASM(frTagFunc_VOICE); // int frTagFunc_VOICE(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_NAME1); // int frTagFunc_NAME1(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_NAME2); // int frTagFunc_NAME2(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_NAME_FULL); // int frTagFunc_NAME_FULL(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_ITEM_ID); // int frTagFunc_ITEM_ID(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_ITEM_ADD); // int frTagFunc_ITEM_ADD(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_BUSTUP_START); // __int64 frTagFunc_BUSTUP_START(__int64 a1, frFontVarArgs *)
-INCLUDE_ASM(frTagFunc_BUSTUP_CLOSE); // int frTagFunc_BUSTUP_CLOSE(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_EMOTION_ICON); // int frTagFunc_EMOTION_ICON(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_MODEL_MOTION_SET); // int frTagFunc_MODEL_MOTION_SET(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_BUSTUP_SIZE); // int frTagFunc_BUSTUP_SIZE(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_BUSTUP_OFFSET); // int frTagFunc_BUSTUP_OFFSET(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_BUSTUP_FUKIDASI); // int frTagFunc_BUSTUP_FUKIDASI(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_BUSTUP_CHANGE); // int frTagFunc_BUSTUP_CHANGE(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_EMOTION_ICON2); // int frTagFunc_EMOTION_ICON2(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frFontGetNone); // __int64 frFontGetNone()
-INCLUDE_ASM(frFontCutInStart); // __int64 frFontCutInStart(__int64, frFontCutInParam *)
-INCLUDE_ASM(frTagFunc_CUTIN_START_V2); // int frTagFunc_CUTIN_START_V2(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_CUTIN_STOP); // int frTagFunc_CUTIN_STOP(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_CUTIN_SIZE); // int frTagFunc_CUTIN_SIZE(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_CUTIN_LIP_STOP); // int frTagFunc_CUTIN_LIP_STOP(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_CUTIN_PARAM); // __int64 frTagFunc_CUTIN_PARAM(__int64 a1, frFontVarArgs *)
-INCLUDE_ASM(frTagFunc_MODEL_ICON); // int frTagFunc_MODEL_ICON(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_MODEL_ANIM); // int frTagFunc_MODEL_ANIM(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_MODEL_ANIM_ADD); // int frTagFunc_MODEL_ANIM_ADD(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frFontAddSearchedResrc); // __int64 frFontAddSearchedResrc(__int64, frFontSearchParam *)
-INCLUDE_ASM(frFontStoreIfKeyMatch); // __int64 frFontStoreIfKeyMatch(__int64, frFontKeyParam *)
-INCLUDE_ASM(frFontInitItfIfIdle); // __int64 frFontInitItfIfIdle()
-INCLUDE_ASM(frFontTagHeroName); // __int64 frFontTagHeroName(__int64 a1, __int64 a2)
-INCLUDE_ASM(frFontSetItfPage); // __int64 frFontSetItfPage(__int64, frFontScriptReader *)
-INCLUDE_ASM(frFontTagEntryName); // __int64 frFontTagEntryName(__int64, frFontEntryArgs *)
-INCLUDE_ASM(fclCmbMisc_InitLog); // __int64 fclCmbMisc_InitLog(__int64 a1, frFontVarArgs *)
-INCLUDE_ASM(frFontTagRiskMeterName); // __int64 frFontTagRiskMeterName(__int64 a1, __int64 a2)
-INCLUDE_ASM(frFontTagPresetName); // __int64 frFontTagPresetName(__int64 a1, __int64 a2)
-INCLUDE_ASM(frFontTagForeignerWord); // __int64 frFontTagForeignerWord(__int64 a1, __int64 a2)
-INCLUDE_ASM(frTagFunc_FOREIGNER_WORD_SET); // int frTagFunc_FOREIGNER_WORD_SET(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_CLUB); // int frTagFunc_CLUB(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_MONTH); // int frTagFunc_MONTH(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_DAY); // int frTagFunc_DAY(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_WEEK); // int frTagFunc_WEEK(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_CMM_NAME); // int frTagFunc_CMM_NAME(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_CMM_ADD); // int frTagFunc_CMM_ADD(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_CMM_REVERSE_ON); // int frTagFunc_CMM_REVERSE_ON(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_CMM_REVERSE_OFF); // int frTagFunc_CMM_REVERSE_OFF(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_CMM_BROKEN_ON); // int frTagFunc_CMM_BROKEN_ON(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_CMM_BROKEN_OFF); // int frTagFunc_CMM_BROKEN_OFF(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagFunc_CMM_ADD_ID); // int frTagFunc_CMM_ADD_ID(int Code, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frFontStartChat); // __int64 frFontStartChat()
-INCLUDE_ASM(frFontEventNoop); // __int64 frFontEventNoop()
-INCLUDE_ASM(frFontSetItfIndex); // __int64 frFontSetItfIndex(__int64, frFontScriptReader *)
-INCLUDE_ASM(frFontStub); // __int64 frFontStub()
-INCLUDE_ASM(frFontSetMessageSkipResult); // __int64 frFontSetMessageSkipResult()
-INCLUDE_ASM(frFontIdleStub); // __int64 frFontIdleStub()
-INCLUDE_ASM(frTagFunc_CMD); // __int64 frTagFunc_CMD(__int64 a1, frFontCmdCtx *)
-INCLUDE_ASM(frFontGetCharClass); // __int64 frFontGetCharClass(void *)
-INCLUDE_ASM(frFontGetParamByte); // __int64 frFontGetParamByte(frFontScriptReader *, int, char)
-INCLUDE_ASM(frMsgInfoGetParamWORD); // __int64 frMsgInfoGetParamWORD(itfFontMsgInfo *, int)
-INCLUDE_ASM(frFontGetParamPtr); // __int64 frFontGetParamPtr(frFontScriptReader *)
-INCLUDE_ASM(frFontAddParamOfs); // void frFontAddParamOfs(frFontParamCtx *, int)
-INCLUDE_ASM(frFontStateFlush); // void frFontStateFlush(frFontDrawState *)
-INCLUDE_ASM(frFontAppendString); // void frFontAppendString(__int64 *, frFontOutput *)
-INCLUDE_ASM(frGetMessageTagLevel); // unsigned int frGetMessageTagLevel()
-INCLUDE_ASM(frGetMessageResult); // __int64 frGetMessageResult(__int64 a1)
-INCLUDE_ASM(frFontSetSpeakerName); // void frFontSetSpeakerName(const char *name, __int64 len)
-INCLUDE_ASM(frFontString_UTF8toDIC); // __int64 frFontString_UTF8toDIC(char *pUTF8, char *pDic, int size)
-INCLUDE_ASM(frCreateVariableRequest); // void frCreateVariableRequest(unsigned __int8 VarNo, frMsgInfo_t *pMsgInfo)
-INCLUDE_ASM(frTagSearchResrc); // __int64 frTagSearchResrc(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(frFontVoiceRequestStart); // void frFontVoiceRequestStart(utlListNodeWork_s *, int, int, int, frFontMessageTable *, char *, char, long double)
-INCLUDE_ASM(frFontLipSyncCallback); // __int64 frFontLipSyncCallback(int a1, __int64 a2, iitem_s *a3)
-INCLUDE_ASM(frFontCreateList); // __int64 frFontCreateList()
-INCLUDE_ASM(frFontClearResourceList); // __int64 frFontClearResourceList()
-INCLUDE_ASM(frFontString_SJIStoDIC); // void frFontString_SJIStoDIC(char *pSjis, char *pDic, int size)
-INCLUDE_ASM(frFontSetEnabled); // void frFontSetEnabled(__int64)
-INCLUDE_ASM(frFontGetWidth); // int frFontGetWidth(int StyleNo)
-INCLUDE_ASM(frFontSwapBufEndian); // void frFontSwapBufEndian(frFontSwapBuf *, int)
-INCLUDE_ASM(frLoadFontData); // void frLoadFontData(unsigned __int8 StyleNo, char *pFileName)
-INCLUDE_ASM(frFontSetFontData); // void frFontSetFontData(__int64, frFontFileHeader *)
-INCLUDE_ASM(frInitFontTable); // void frInitFontTable(int GsFontNums, int TextNums)
-INCLUDE_ASM(frDestroyFontTable); // void frDestroyFontTable(gfdTask *id)
-INCLUDE_ASM(frFontDestroyRequestNow); // __int64 frFontDestroyRequestNow(void *)
-INCLUDE_ASM(frDelFontStyle_Ptr); // void frDelFontStyle_Ptr(unsigned __int8 StyleNo)
-INCLUDE_ASM(frFlushGsFontTable); // void frFlushGsFontTable(_TEXT *pText)
-INCLUDE_ASM(itfMesMngRequestMessageReleaseDirect); // __int64 itfMesMngRequestMessageReleaseDirect(void *)
-INCLUDE_ASM(frGetXShiftLev); // void frGetXShiftLev(_TEXT *pText, int FontNo)
-INCLUDE_ASM(frTranslateFont2GS); // void *frTranslateFont2GS(_TEXT *pText, int FontNo)
-INCLUDE_ASM(frFontCreateHandleDefault); // __int64 frFontCreateHandleDefault(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(frFontCreateHandle_0); // __int64 *frFontCreateHandle_0(void *, char, char, int, char, int, __int64 *)
-INCLUDE_ASM(frSetFontStyle); // void frSetFontStyle(_FRQ *pFRQ, int Style)
-INCLUDE_ASM(frSetDrawSpeed); // void frSetDrawSpeed(_FRQ *pFRQ, unsigned __int8 Speed)
-INCLUDE_ASM(frSetDrawAlphaDelay); // _WORD *frSetDrawAlphaDelay(_WORD *result, __int16 a2)
-INCLUDE_ASM(frFontSetNodeValue); // void frFontSetNodeValue(frFontQueueItem *, __int16)
-INCLUDE_ASM(frSetMessageSkip); // __int64 frSetMessageSkip(frFontRequestHandle *)
-INCLUDE_ASM(frGetStrWidth); // int frGetStrWidth(_FRQ *pFRQ)
-INCLUDE_ASM(frFontGetLineWidth); // __int64 frFontGetLineWidth(frFontLineHandle *)
-INCLUDE_ASM(frFontSetPos); // __int64 frFontSetPos(frFont *, float, float)
-INCLUDE_ASM(frSetFontColorNo); // void frSetFontColorNo(_FRQ *pFRQ, unsigned __int8 ColorNo)
-INCLUDE_ASM(frSetFontColorNo_Replace); // void frSetFontColorNo_Replace(_FRQ *pFRQ, unsigned __int8 ColorNoSrc, unsigned __int8 ColorNo)
-INCLUDE_ASM(frSetFontColor); // void frSetFontColor(_FRQ *pFRQ, unsigned int Color)
-INCLUDE_ASM(frSetFontColorAll); // void frSetFontColorAll(frFontQueueItem *, int)
-INCLUDE_ASM(frSetFontColor_Replace); // void frSetFontColor_Replace(_FRQ *pFRQ, unsigned int ColorSrc, unsigned int Color)
-INCLUDE_ASM(frFontReplaceColorAll); // void frFontReplaceColorAll(frFontQueueRef *, unsigned int, int)
-INCLUDE_ASM(frSetDrawPosition_Float); // __int64 frSetDrawPosition_Float(_FRQ *, unsigned int, int)
-INCLUDE_ASM(frSetFontColor_Alpha); // void frSetFontColor_Alpha(_FRQ *pFRQ, unsigned __int8 alpha)
-INCLUDE_ASM(frFontSetNodeScale); // __int64 frFontSetNodeScale(_FRQ *, float)
-INCLUDE_ASM(frEnableMode); // unsigned __int16 frEnableMode(unsigned __int16 Flag)
-INCLUDE_ASM(frDisableMode); // unsigned __int16 frDisableMode(unsigned __int16 Flag)
-INCLUDE_ASM(frFontSumNodeWidth); // __int64 frFontSumNodeWidth(frFontInfo *)
-INCLUDE_ASM(frDrawFontEx); // int frDrawFontEx(_FRQ *pFRQ, unsigned __int8 Effect)
-INCLUDE_ASM(frDrawFontExParam); // int frDrawFontExParam(_FRQ *pFRQ, float OfsX, float OfsY, float RotAngle, unsigned __int8 Effect, int Ot, void *pExParam)
-INCLUDE_ASM(frDrawFontEx2); // int frDrawFontEx2(_FRQ *pFRQ, unsigned __int8 Effect, int Ot)
-INCLUDE_ASM(frDrawEffect); // int frDrawEffect(_FRQ *pFRQ, _TEXT *pText, unsigned __int8 AlphaDelay, unsigned __int8 DrawSpeed)
-INCLUDE_ASM(frWaitMessage); // __int64 frWaitMessage(frFontWaitNodeParam *)
-INCLUDE_ASM(frFontDrawText); // __int64 frFontDrawText(frFontDrawParam *, char, unsigned int, float, float, float, float, float)
-INCLUDE_ASM(frDrawFontEx3); // int frDrawFontEx3(_FRQ *pFRQ, float x, float y, float Rotate, unsigned __int8 Effect, int Ot)
-INCLUDE_ASM(frFontForEachGlyph); // __int64 frFontForEachGlyph(frFontGlyphDrawState *, __int64 a2, __int64 a3, __int64 a4, float a5, float a6, float a7)
-INCLUDE_ASM(frFontGetWaitTime); // __int64 frFontGetWaitTime(frFontQueueState *)
-INCLUDE_ASM(frFontGetWaitMessageTime); // __int64 frFontGetWaitMessageTime(frFontQueueFlags *)
-INCLUDE_ASM(frFlipPacketBuf); // void *frFlipPacketBuf(gfdTask *id, float deltaTime)
-INCLUDE_ASM(frFontListPopGroup); // frFontList *frFontListPopGroup(frFontList **a1, int a2)
-INCLUDE_ASM(frGetMessageLineNums); // int frGetMessageLineNums(_FRQ *pFRQ)
-INCLUDE_ASM(frSetExtDic); // void frSetExtDic(unsigned __int8 *pExtFontData)
-INCLUDE_ASM(frStrLen); // int frStrLen(char *pStr)
-INCLUDE_ASM(frGetStrWidth2); // __int64 frGetStrWidth2(frFontQueueItem *)
-INCLUDE_ASM(frFontGetStrWidthEx); // __int64 frFontGetStrWidthEx(const char *text, unsigned __int8, char)
-INCLUDE_ASM(frFontGetTextWidth); // __int64 frFontGetTextWidth(void *, unsigned __int8, char)
-INCLUDE_ASM(frPreCalcStrWidth); // __int64 frPreCalcStrWidth(void *a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(frFontCalcStrWidth); // __int64 frFontCalcStrWidth(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(frFontGetStrWidth); // int frFontGetStrWidth(char *str, int code, int size)
-INCLUDE_ASM(frSetMessageDefStepY); // void frSetMessageDefStepY()
-INCLUDE_ASM(frSetMessageStepY); // void frSetMessageStepY(int StepY)
-INCLUDE_ASM(frFontGetMessageStepY); // __int64 frFontGetMessageStepY()
-INCLUDE_ASM(frFontStringAlignLines); // void frFontStringAlignLines(__int64, int, frFontStringParam *)
-INCLUDE_ASM(MessageRequest); // MessageRequest_ret_t *MessageRequest(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(frAnalyzeMessage); // __int64 frAnalyzeMessage(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, __int64 a9, __int64 a10, __int64 a11, __int64 a12, __int64 a13, __int64 a14, __int64 a15)
-INCLUDE_ASM(MessageRequestEx); // _FRQ *MessageRequestEx(int X, int Y, unsigned __int8 Style, unsigned __int8 ColNo, unsigned __int8 Tp, unsigned __int8 Spd, unsigned __int8 *pMsg, _FRQ *pFRQ)
-INCLUDE_ASM(frFontCountMessageChars); // __int64 frFontCountMessageChars(__int64 a1, void *a2)
-INCLUDE_ASM(frSetMessageTagLevel); // void frSetMessageTagLevel(unsigned int level)
-INCLUDE_ASM(frFontSetGameData); // void frFontSetGameData(int index, __int64)
-INCLUDE_ASM(frFontQueueSetDrawFlag); // __int64 frFontQueueSetDrawFlag(frFontQueueDrawWork *, int, char)
-INCLUDE_ASM(frFontAnalyzeMessageTag); // __int64 frFontAnalyzeMessageTag(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(frAnalyzeTAG); // __int64 frAnalyzeTAG(frFontTagContext *, unsigned int)
-INCLUDE_ASM(frSearchMessageTAG); // __int64 frSearchMessageTAG(__int64 a1, void *a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(frFontSystemStart); // void frFontSystemStart()
-INCLUDE_ASM(frFontGetMessageSize); // __int64 frFontGetMessageSize(float *, frFontQueueItem *)
-INCLUDE_ASM(frFontQueueGetBounds); // __int64 frFontQueueGetBounds(float *, frFontQueueItem *, int *)
-INCLUDE_ASM(frFontSwapEndian32); // void frFontSwapEndian32(frFontWord32 *)
-INCLUDE_ASM(frFontGetDataPtr); // __int64 frFontGetDataPtr()
-INCLUDE_ASM(frFontGetSizeWidthScaled); // __int64 frFontGetSizeWidthScaled(__int64 a1)
-INCLUDE_ASM(frFontGetScaledCharWidth); // __int64 frFontGetScaledCharWidth(__int64 a1)
-INCLUDE_ASM(frFontQueueSetSize); // void frFontQueueSetSize(frFontQueueItem *, int)
-INCLUDE_ASM(frFontGetCharWidth); // __int64 frFontGetCharWidth(__int64 a1)
-INCLUDE_ASM(frFontGetBaseWidth); // __int64 frFontGetBaseWidth(__int64 a1)
-INCLUDE_ASM(frFontRunTagArg); // __int64 frFontRunTagArg(int tag, __int64 a2, __int64 a3)
-INCLUDE_ASM(frSetDepth); // void frSetDepth(_FRQ *pFRQ, float Depth)
-INCLUDE_ASM(frFontDrawEx); // int frFontDrawEx(float x, float y, float z, unsigned int rgba, char no, char style, char *pstr, int flag, unsigned int data)
-INCLUDE_ASM(frFontCreateHandle); // _FRQ *frFontCreateHandle(float x, float y, float z, unsigned int rgba, char no, char style, char *pstr, int flag, int *ret)
-INCLUDE_ASM(frFontLayout); // __int64 frFontLayout(frFontHandle *, int, unsigned __int8, char, float, float, float)
-INCLUDE_ASM(frFontCreateAligned); // __int64 *frFontCreateAligned(int a1, char a2, unsigned __int8 a3, void *a4, char a5, int *a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(frFontCreateLayout); // __int64 *frFontCreateLayout(int a1, char a2, char a3, void *a4, char a5, _DWORD *a6, float a7, float a8, float a9)
-INCLUDE_ASM(frFontDrawAlignedFade); // __int64 frFontDrawAlignedFade(int a1, char a2, void *a3, char a4, float a5, float a6, float a7, float a8, float a9)
-INCLUDE_ASM(frFontDraw); // __int64 frFontDraw(int a1, char a2, char a3, void *a4, char a5, float a6, float a7, float a8)
-INCLUDE_ASM(frFontDrawExOT_Callback); // void frFontDrawExOT_Callback(void *data, void *userdata)
-INCLUDE_ASM(frFontDrawEx2); // int frFontDrawEx2(float x, float y, float z, unsigned int rgba, char no, char style, char *pstr, int flag, unsigned int data, float rotate, unsigned __int8 effectFlag)
-INCLUDE_ASM(frFontCreateOtJob); // __int64 frFontCreateOtJob(int, char, unsigned __int8, __int64, char, float, float, long double, float, __int64, char, _QWORD *)
-INCLUDE_ASM(frFontDrawRequestAndFree); // void frFontDrawRequestAndFree(__int64, frFontDrawRequest *, int)
-INCLUDE_ASM(frFontDrawLayoutText); // __int64 frFontDrawLayoutText(int a1, char a2, char a3, void *a4, char a5, float a6, float a7, float a8, float a9, __int64 a10, unsigned __int8 a11)
-INCLUDE_ASM(frFontDrawLayoutGlyphs); // __int64 frFontDrawLayoutGlyphs(int a1, char a2, char a3, void *a4, char a5, float a6, float a7, float a8, float a9, __int64 a10, char a11, void (*a12)(__int64, _QWORD, _QWORD, _QWORD, long double, long double, long double, float), __int64 a13)
-INCLUDE_ASM(frFontGetSize); // __int64 frFontGetSize(__int64 a1)
-INCLUDE_ASM(frFontSjisToDic); // void frFontSjisToDic(unsigned __int8 *src, void *dst, int size)
-INCLUDE_ASM(frFontCODE_UTF8toDIC); // __int16 frFontCODE_UTF8toDIC(unsigned __int8 *pStr, int *pAdv)
-INCLUDE_ASM(frFontUtf8Len); // char *frFontUtf8Len(char *str)
-INCLUDE_ASM(frFontDicToString); // __int64 frFontDicToString(_BYTE *, void *, int, int)
-INCLUDE_ASM(frFontDicToStringLang); // __int64 frFontDicToStringLang(__int64 src, __int64 dst)
-INCLUDE_ASM(frFontDicToStringLen); // __int64 frFontDicToStringLen(unsigned __int8 *, void *, unsigned int)
-INCLUDE_ASM(frFontDraw_SJIS); // int frFontDraw_SJIS(float x, float y, float z, unsigned int rgba, char no, char style, char *pstr, int flag, unsigned int data)
-INCLUDE_ASM(frFontDrawStr); // __int64 frFontDrawStr(__int64 a1, __int64 a2, __int64 a3, __int64 str, __int64 a5, float x, float y, float scale)
-INCLUDE_ASM(frFontDraw_UTF8); // int frFontDraw_UTF8(float x, float y, float z, unsigned int rgba, char no, char style, char *pstr, int flag, unsigned int data)
-INCLUDE_ASM(frFontDraw_UTF8_OT); // int frFontDraw_UTF8_OT(float x, float y, float z, unsigned int rgba, char no, char style, char *pstr, int flag, unsigned int data, shdOt_t *ot)
-INCLUDE_ASM(itfCountChars); // __int64 itfCountChars(char *text, int size)
-INCLUDE_ASM(frFontGetString_DIC); // int frFontGetString_DIC(_FRQ *pFont, char *pString)
-INCLUDE_ASM(itfMsgCheckLineHeadChar); // __int64 itfMsgCheckLineHeadChar(itfBacklogLineWork *)
-INCLUDE_ASM(itfConvertTextToDic); // __int64 itfConvertTextToDic(_BYTE *text, _BYTE *dst, signed int size)
-INCLUDE_ASM(itfDrawText); // __int64 itfDrawText(int font, char align, _BYTE *text, char flag, float x, float y, float scaleX, float scaleY, float scaleZ)
-INCLUDE_ASM(itfGetMessageWidth); // float itfGetMessageWidth(_BYTE *text, char flag)
-INCLUDE_ASM(itfTextFitsWidth); // __int64 itfTextFitsWidth(__int64 text)
-INCLUDE_ASM(frFontCheckArgVisible); // bool frFontCheckArgVisible(itfFontVisibility *, unsigned int)
-INCLUDE_ASM(frFontIsItemRange); // __int64 frFontIsItemRange(__int64 item)
+INCLUDE_ASM(frFontSetTagColor);
+INCLUDE_ASM(frFontNoop);
+INCLUDE_ASM(frFontReadOperand);
+INCLUDE_ASM(frFontReadOperandF);
+INCLUDE_ASM(frFontNoopCmd);
+INCLUDE_ASM(frFontReadFontParam);
+INCLUDE_ASM(frFontReadPosition);
+INCLUDE_ASM(frFontSetColorFromTable);
+INCLUDE_ASM(frFontUpdateMessage);
+INCLUDE_ASM(frFontStartDungeonWait);
+INCLUDE_ASM(frFontStartWait);
+INCLUDE_ASM(frTagFunc_WAIT_NOSPK);
+INCLUDE_ASM(frTagFunc_SPEAKER_CHANGE);
+INCLUDE_ASM(frFontSetVoiceWait);
+INCLUDE_ASM(frFontSetStopWait);
+INCLUDE_ASM(frFontTagSetItf);
+INCLUDE_ASM(frFontTagTableChar);
+INCLUDE_ASM(frFontTagSubButton);
+INCLUDE_ASM(frFontSetDungeonWait);
+INCLUDE_ASM(frFontCutInResetRate);
+INCLUDE_ASM(frFontTagFixedIcon);
+INCLUDE_ASM(frFontInitArg);
+INCLUDE_ASM(frFontSetFlagFromArg);
+INCLUDE_ASM(frFontClearFlagFromArg);
+INCLUDE_ASM(frFontTagVariable);
+INCLUDE_ASM(frTagFunc_V_PARAM);
+INCLUDE_ASM(frTagFunc_MASK);
+INCLUDE_ASM(frTagFunc_SELECT_EXEC);
+INCLUDE_ASM(frFontTagGameString);
+INCLUDE_ASM(frTagFunc_VOICE);
+INCLUDE_ASM(frTagFunc_NAME1);
+INCLUDE_ASM(frTagFunc_NAME2);
+INCLUDE_ASM(frTagFunc_NAME_FULL);
+INCLUDE_ASM(frTagFunc_ITEM_ID);
+INCLUDE_ASM(frTagFunc_ITEM_ADD);
+INCLUDE_ASM(frTagFunc_BUSTUP_START);
+INCLUDE_ASM(frTagFunc_BUSTUP_CLOSE);
+INCLUDE_ASM(frTagFunc_EMOTION_ICON);
+INCLUDE_ASM(frTagFunc_MODEL_MOTION_SET);
+INCLUDE_ASM(frTagFunc_BUSTUP_SIZE);
+INCLUDE_ASM(frTagFunc_BUSTUP_OFFSET);
+INCLUDE_ASM(frTagFunc_BUSTUP_FUKIDASI);
+INCLUDE_ASM(frTagFunc_BUSTUP_CHANGE);
+INCLUDE_ASM(frTagFunc_EMOTION_ICON2);
+INCLUDE_ASM(frFontGetNone);
+INCLUDE_ASM(frFontCutInStart);
+INCLUDE_ASM(frTagFunc_CUTIN_START_V2);
+INCLUDE_ASM(frTagFunc_CUTIN_STOP);
+INCLUDE_ASM(frTagFunc_CUTIN_SIZE);
+INCLUDE_ASM(frTagFunc_CUTIN_LIP_STOP);
+INCLUDE_ASM(frTagFunc_CUTIN_PARAM);
+INCLUDE_ASM(frTagFunc_MODEL_ICON);
+INCLUDE_ASM(frTagFunc_MODEL_ANIM);
+INCLUDE_ASM(frTagFunc_MODEL_ANIM_ADD);
+INCLUDE_ASM(frFontAddSearchedResrc);
+INCLUDE_ASM(frFontStoreIfKeyMatch);
+INCLUDE_ASM(frFontInitItfIfIdle);
+INCLUDE_ASM(frFontTagHeroName);
+INCLUDE_ASM(frFontSetItfPage);
+INCLUDE_ASM(frFontTagEntryName);
+INCLUDE_ASM(fclCmbMisc_InitLog);
+INCLUDE_ASM(frFontTagRiskMeterName);
+INCLUDE_ASM(frFontTagPresetName);
+INCLUDE_ASM(frFontTagForeignerWord);
+INCLUDE_ASM(frTagFunc_FOREIGNER_WORD_SET);
+INCLUDE_ASM(frTagFunc_CLUB);
+INCLUDE_ASM(frTagFunc_MONTH);
+INCLUDE_ASM(frTagFunc_DAY);
+INCLUDE_ASM(frTagFunc_WEEK);
+INCLUDE_ASM(frTagFunc_CMM_NAME);
+INCLUDE_ASM(frTagFunc_CMM_ADD);
+INCLUDE_ASM(frTagFunc_CMM_REVERSE_ON);
+INCLUDE_ASM(frTagFunc_CMM_REVERSE_OFF);
+INCLUDE_ASM(frTagFunc_CMM_BROKEN_ON);
+INCLUDE_ASM(frTagFunc_CMM_BROKEN_OFF);
+INCLUDE_ASM(frTagFunc_CMM_ADD_ID);
+INCLUDE_ASM(frFontStartChat);
+INCLUDE_ASM(frFontEventNoop);
+INCLUDE_ASM(frFontSetItfIndex);
+INCLUDE_ASM(frFontStub);
+INCLUDE_ASM(frFontSetMessageSkipResult);
+INCLUDE_ASM(frFontIdleStub);
+INCLUDE_ASM(frTagFunc_CMD);
+INCLUDE_ASM(frFontGetCharClass);
+INCLUDE_ASM(frFontGetParamByte);
+INCLUDE_ASM(frMsgInfoGetParamWORD);
+INCLUDE_ASM(frFontGetParamPtr);
+INCLUDE_ASM(frFontAddParamOfs);
+INCLUDE_ASM(frFontStateFlush);
+INCLUDE_ASM(frFontAppendString);
+INCLUDE_ASM(frGetMessageTagLevel);
+INCLUDE_ASM(frGetMessageResult);
+INCLUDE_ASM(frFontSetSpeakerName);
+INCLUDE_ASM(frFontString_UTF8toDIC);
+INCLUDE_ASM(frCreateVariableRequest);
+INCLUDE_ASM(frTagSearchResrc);
+INCLUDE_ASM(frFontVoiceRequestStart);
+INCLUDE_ASM(frFontLipSyncCallback);
+INCLUDE_ASM(frFontCreateList);
+INCLUDE_ASM(frFontClearResourceList);
+INCLUDE_ASM(frFontString_SJIStoDIC);
+INCLUDE_ASM(frFontSetEnabled);
+INCLUDE_ASM(frFontGetWidth);
+INCLUDE_ASM(frFontSwapBufEndian);
+INCLUDE_ASM(frLoadFontData);
+INCLUDE_ASM(frFontSetFontData);
+INCLUDE_ASM(frInitFontTable);
+INCLUDE_ASM(frDestroyFontTable);
+INCLUDE_ASM(frFontDestroyRequestNow);
+INCLUDE_ASM(frDelFontStyle_Ptr);
+INCLUDE_ASM(frFlushGsFontTable);
+INCLUDE_ASM(itfMesMngRequestMessageReleaseDirect);
+INCLUDE_ASM(frGetXShiftLev);
+INCLUDE_ASM(frTranslateFont2GS);
+INCLUDE_ASM(frFontCreateHandleDefault);
+INCLUDE_ASM(frFontCreateHandle_0);
+INCLUDE_ASM(frSetFontStyle);
+INCLUDE_ASM(frSetDrawSpeed);
+INCLUDE_ASM(frSetDrawAlphaDelay);
+INCLUDE_ASM(frFontSetNodeValue);
+INCLUDE_ASM(frSetMessageSkip);
+INCLUDE_ASM(frGetStrWidth);
+INCLUDE_ASM(frFontGetLineWidth);
+INCLUDE_ASM(frFontSetPos);
+INCLUDE_ASM(frSetFontColorNo);
+INCLUDE_ASM(frSetFontColorNo_Replace);
+INCLUDE_ASM(frSetFontColor);
+INCLUDE_ASM(frSetFontColorAll);
+INCLUDE_ASM(frSetFontColor_Replace);
+INCLUDE_ASM(frFontReplaceColorAll);
+INCLUDE_ASM(frSetDrawPosition_Float);
+INCLUDE_ASM(frSetFontColor_Alpha);
+INCLUDE_ASM(frFontSetNodeScale);
+INCLUDE_ASM(frEnableMode);
+INCLUDE_ASM(frDisableMode);
+INCLUDE_ASM(frFontSumNodeWidth);
+INCLUDE_ASM(frDrawFontEx);
+INCLUDE_ASM(frDrawFontExParam);
+INCLUDE_ASM(frDrawFontEx2);
+INCLUDE_ASM(frDrawEffect);
+INCLUDE_ASM(frWaitMessage);
+INCLUDE_ASM(frFontDrawText);
+INCLUDE_ASM(frDrawFontEx3);
+INCLUDE_ASM(frFontForEachGlyph);
+INCLUDE_ASM(frFontGetWaitTime);
+INCLUDE_ASM(frFontGetWaitMessageTime);
+INCLUDE_ASM(frFlipPacketBuf);
+INCLUDE_ASM(frFontListPopGroup);
+INCLUDE_ASM(frGetMessageLineNums);
+INCLUDE_ASM(frSetExtDic);
+INCLUDE_ASM(frStrLen);
+INCLUDE_ASM(frGetStrWidth2);
+INCLUDE_ASM(frFontGetStrWidthEx);
+INCLUDE_ASM(frFontGetTextWidth);
+INCLUDE_ASM(frPreCalcStrWidth);
+INCLUDE_ASM(frFontCalcStrWidth);
+INCLUDE_ASM(frFontGetStrWidth);
+INCLUDE_ASM(frSetMessageDefStepY);
+INCLUDE_ASM(frSetMessageStepY);
+INCLUDE_ASM(frFontGetMessageStepY);
+INCLUDE_ASM(frFontStringAlignLines);
+INCLUDE_ASM(MessageRequest);
+INCLUDE_ASM(frAnalyzeMessage);
+INCLUDE_ASM(MessageRequestEx);
+INCLUDE_ASM(frFontCountMessageChars);
+INCLUDE_ASM(frSetMessageTagLevel);
+INCLUDE_ASM(frFontSetGameData);
+INCLUDE_ASM(frFontQueueSetDrawFlag);
+INCLUDE_ASM(frFontAnalyzeMessageTag);
+INCLUDE_ASM(frAnalyzeTAG);
+INCLUDE_ASM(frSearchMessageTAG);
+INCLUDE_ASM(frFontSystemStart);
+INCLUDE_ASM(frFontGetMessageSize);
+INCLUDE_ASM(frFontQueueGetBounds);
+INCLUDE_ASM(frFontSwapEndian32);
+INCLUDE_ASM(frFontGetDataPtr);
+INCLUDE_ASM(frFontGetSizeWidthScaled);
+INCLUDE_ASM(frFontGetScaledCharWidth);
+INCLUDE_ASM(frFontQueueSetSize);
+INCLUDE_ASM(frFontGetCharWidth);
+INCLUDE_ASM(frFontGetBaseWidth);
+INCLUDE_ASM(frFontRunTagArg);
+INCLUDE_ASM(frSetDepth);
+INCLUDE_ASM(frFontDrawEx);
+INCLUDE_ASM(frFontCreateHandle);
+INCLUDE_ASM(frFontLayout);
+INCLUDE_ASM(frFontCreateAligned);
+INCLUDE_ASM(frFontCreateLayout);
+INCLUDE_ASM(frFontDrawAlignedFade);
+INCLUDE_ASM(frFontDraw);
+INCLUDE_ASM(frFontDrawExOT_Callback);
+INCLUDE_ASM(frFontDrawEx2);
+INCLUDE_ASM(frFontCreateOtJob);
+INCLUDE_ASM(frFontDrawRequestAndFree);
+INCLUDE_ASM(frFontDrawLayoutText);
+INCLUDE_ASM(frFontDrawLayoutGlyphs);
+INCLUDE_ASM(frFontGetSize);
+INCLUDE_ASM(frFontSjisToDic);
+INCLUDE_ASM(frFontCODE_UTF8toDIC);
+INCLUDE_ASM(frFontUtf8Len);
+INCLUDE_ASM(frFontDicToString);
+INCLUDE_ASM(frFontDicToStringLang);
+INCLUDE_ASM(frFontDicToStringLen);
+INCLUDE_ASM(frFontDraw_SJIS);
+INCLUDE_ASM(frFontDrawStr);
+INCLUDE_ASM(frFontDraw_UTF8);
+INCLUDE_ASM(frFontDraw_UTF8_OT);
+INCLUDE_ASM(itfCountChars);
+INCLUDE_ASM(frFontGetString_DIC);
+INCLUDE_ASM(itfMsgCheckLineHeadChar);
+INCLUDE_ASM(itfConvertTextToDic);
+INCLUDE_ASM(itfDrawText);
+INCLUDE_ASM(itfGetMessageWidth);
+INCLUDE_ASM(itfTextFitsWidth);
+INCLUDE_ASM(frFontCheckArgVisible);
+INCLUDE_ASM(frFontIsItemRange);

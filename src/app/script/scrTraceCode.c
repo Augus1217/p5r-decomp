@@ -1,53 +1,123 @@
 #include "include_asm.h"
 #include "app/script/scrTraceCode.h"
 
-INCLUDE_ASM(scrTraceCode); // __int64 scrTraceCode(scrTaskWork_s *)
-INCLUDE_ASM(scrGetIntPara); // int scrGetIntPara(int n)
-INCLUDE_ASM(scrGetFloatPara); // float scrGetFloatPara(int n)
-INCLUDE_ASM(scrGetStrPara); // char *scrGetStrPara(int n)
-INCLUDE_ASM(scrSetIntReturnValue); // void scrSetIntReturnValue(int i)
-INCLUDE_ASM(scrSetFloatReturnValue); // void scrSetFloatReturnValue(float f)
-INCLUDE_ASM(scrGetCodePointer); // int scrGetCodePointer()
-INCLUDE_ASM(scrGetScriptTimer); // int scrGetScriptTimer()
-INCLUDE_ASM(scrSetUserTimer); // void scrSetUserTimer(float a1)
-INCLUDE_ASM(scrGetUserTimer); // double scrGetUserTimer()
-INCLUDE_ASM(scrGetMessageID); // int scrGetMessageID()
-INCLUDE_ASM(scrGetScriptHandle); // scrTaskWork_s *scrGetScriptHandle()
-INCLUDE_ASM(scrGetActiveUserData); // void *scrGetActiveUserData()
-INCLUDE_ASM(scrGetActiveUserDataEx); // scrGetActiveUserDataEx_ret_t *scrGetActiveUserDataEx(int index)
-INCLUDE_ASM(CodeFunc_PushI); // __int64 CodeFunc_PushI(scrTaskWork_s *)
-INCLUDE_ASM(CodeFunc_PushF); // int CodeFunc_PushF(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_PushIX); // int CodeFunc_PushIX(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_PushFX); // int CodeFunc_PushFX(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_PushReg); // int CodeFunc_PushReg(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_PopIX); // int CodeFunc_PopIX(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_PopFX); // int CodeFunc_PopFX(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_Proc); // int CodeFunc_Proc(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_Comm); // int CodeFunc_Comm(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_End); // __int64 CodeFunc_End(scrTraceCodeCounter *)
-INCLUDE_ASM(CodeFunc_Jump); // int CodeFunc_Jump(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_Call); // int CodeFunc_Call(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_Run); // int CodeFunc_Run(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_Goto); // int CodeFunc_Goto(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_Add); // int CodeFunc_Add(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_Sub); // int CodeFunc_Sub(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_Mul); // int CodeFunc_Mul(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_Div); // int CodeFunc_Div(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_Minus); // int CodeFunc_Minus(scrTaskWork_s *pwork)
-INCLUDE_ASM(scrCodeNot); // __int64 scrCodeNot(scrCodeNotContext *)
-INCLUDE_ASM(CodeFunc_Or); // int CodeFunc_Or(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_And); // int CodeFunc_And(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_EQ); // int CodeFunc_EQ(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_NEQ); // int CodeFunc_NEQ(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_S); // int CodeFunc_S(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_L); // int CodeFunc_L(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_SE); // int CodeFunc_SE(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_LE); // int CodeFunc_LE(scrTaskWork_s *pwork)
-INCLUDE_ASM(scrCodeIf); // __int64 scrCodeIf(scrCodeIfContext *)
-INCLUDE_ASM(CodeFunc_PushIS); // int CodeFunc_PushIS(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_PushLIX); // int CodeFunc_PushLIX(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_PushLFX); // int CodeFunc_PushLFX(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_PopLIX); // int CodeFunc_PopLIX(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_PopLFX); // int CodeFunc_PopLFX(scrTaskWork_s *pwork)
-INCLUDE_ASM(CodeFunc_PushSTR); // __int64 CodeFunc_PushSTR(scrTaskWork_s *)
-INCLUDE_ASM(CodeFunc_2Operation); // __int64 CodeFunc_2Operation(scrTaskWork_s *, unsigned int)
+INCLUDE_ASM(scrTraceCode);
+INCLUDE_ASM(scrGetIntPara);
+INCLUDE_ASM(scrGetFloatPara);
+INCLUDE_ASM(scrGetStrPara);
+INCLUDE_ASM(scrSetIntReturnValue);
+INCLUDE_ASM(scrSetFloatReturnValue);
+INCLUDE_ASM(scrGetCodePointer);
+INCLUDE_ASM(scrGetScriptTimer);
+INCLUDE_ASM(scrSetUserTimer);
+INCLUDE_ASM(scrGetUserTimer);
+INCLUDE_ASM(scrGetMessageID);
+INCLUDE_ASM(scrGetScriptHandle);
+INCLUDE_ASM(scrGetActiveUserData);
+INCLUDE_ASM(scrGetActiveUserDataEx);
+INCLUDE_ASM(CodeFunc_PushI);
+INCLUDE_ASM(CodeFunc_PushF);
+INCLUDE_ASM(CodeFunc_PushIX);
+INCLUDE_ASM(CodeFunc_PushFX);
+INCLUDE_ASM(CodeFunc_PushReg);
+INCLUDE_ASM(CodeFunc_PopIX);
+INCLUDE_ASM(CodeFunc_PopFX);
+s32 CodeFunc_Proc(scrTaskWork_s *pwork)
+{
+    pwork->CP++;
+    return 1;
+}
+
+INCLUDE_ASM(CodeFunc_Comm);
+INCLUDE_ASM(CodeFunc_End);
+INCLUDE_ASM(CodeFunc_Jump);
+INCLUDE_ASM(CodeFunc_Call);
+s32 CodeFunc_Run(scrTaskWork_s *pwork)
+{
+    pwork->CP++;
+    return 1;
+}
+
+INCLUDE_ASM(CodeFunc_Goto);
+INCLUDE_ASM(CodeFunc_Add);
+INCLUDE_ASM(CodeFunc_Sub);
+s32 CodeFunc_Mul(scrTaskWork_s *pwork)
+{
+    CodeFunc_2Operation(pwork, 2u);
+    ++pwork->CP;
+    return 1;
+}
+
+s32 CodeFunc_Div(scrTaskWork_s *pwork)
+{
+    CodeFunc_2Operation(pwork, 3u);
+    ++pwork->CP;
+    return 1;
+}
+
+INCLUDE_ASM(CodeFunc_Minus);
+INCLUDE_ASM(scrCodeNot);
+s32 CodeFunc_Or(scrTaskWork_s *pwork)
+{
+    CodeFunc_2Operation(pwork, 4u);
+    ++pwork->CP;
+    return 1;
+}
+
+s32 CodeFunc_And(scrTaskWork_s *pwork)
+{
+    CodeFunc_2Operation(pwork, 5u);
+    ++pwork->CP;
+    return 1;
+}
+
+s32 CodeFunc_EQ(scrTaskWork_s *pwork)
+{
+    CodeFunc_2Operation(pwork, 6u);
+    ++pwork->CP;
+    return 1;
+}
+
+s32 CodeFunc_NEQ(scrTaskWork_s *pwork)
+{
+    CodeFunc_2Operation(pwork, 7u);
+    ++pwork->CP;
+    return 1;
+}
+
+s32 CodeFunc_S(scrTaskWork_s *pwork)
+{
+    CodeFunc_2Operation(pwork, 8u);
+    ++pwork->CP;
+    return 1;
+}
+
+s32 CodeFunc_L(scrTaskWork_s *pwork)
+{
+    CodeFunc_2Operation(pwork, 9u);
+    ++pwork->CP;
+    return 1;
+}
+
+s32 CodeFunc_SE(scrTaskWork_s *pwork)
+{
+    CodeFunc_2Operation(pwork, 10);
+    pwork->CP++;
+    return 1;
+}
+
+s32 CodeFunc_LE(scrTaskWork_s *pwork)
+{
+    CodeFunc_2Operation(pwork, 11);
+    pwork->CP++;
+    return 1;
+}
+
+INCLUDE_ASM(scrCodeIf);
+INCLUDE_ASM(CodeFunc_PushIS);
+INCLUDE_ASM(CodeFunc_PushLIX);
+INCLUDE_ASM(CodeFunc_PushLFX);
+INCLUDE_ASM(CodeFunc_PopLIX);
+INCLUDE_ASM(CodeFunc_PopLFX);
+INCLUDE_ASM(CodeFunc_PushSTR);
+INCLUDE_ASM(CodeFunc_2Operation);

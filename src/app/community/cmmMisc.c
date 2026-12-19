@@ -1,77 +1,91 @@
 #include "include_asm.h"
 #include "app/community/cmmMisc.h"
 
-INCLUDE_ASM(cmmMiscDrawEffectSprites); // void cmmMiscDrawEffectSprites(__int64, cmmMiscEffectSprite *)
-INCLUDE_ASM(cmmMiscDrawEffectSprite); // void cmmMiscDrawEffectSprite(cmmMiscEffectSprite *, unsigned int, int, unsigned __int8, float, float)
-INCLUDE_ASM(cmmMiscSetCamera); // void cmmMiscSetCamera(cmmMiscCameraSetArg *)
-INCLUDE_ASM(cmmMiscSetCameraCopy); // void cmmMiscSetCameraCopy(cmmMiscCameraCopyParam *)
-INCLUDE_ASM(_ZN12cmmRefHolderD1Ev); // unsigned int *cmmRefHolder::~cmmRefHolder(cmmRefHolder *)
-INCLUDE_ASM(_ZN12cmmRefHolderD0Ev); // __int64 cmmRefHolder::~cmmRefHolder(cmmRefHolder *)
-INCLUDE_ASM(cmmMiscLoadCommonData); // __int64 cmmMiscLoadCommonData()
-INCLUDE_ASM(cmmLoadCommonDataStart); // gfdTask *cmmLoadCommonDataStart(gfdTask *id)
-INCLUDE_ASM(cmmLoadCommonDataProc); // __int64 cmmLoadCommonDataProc(gfdTask *id, float deltaTime)
-INCLUDE_ASM(cmmMiscFreeWorkData); // __int64 cmmMiscFreeWorkData(gfdTask *)
-INCLUDE_ASM(cmmGetFormat); // cmmFormat_s *cmmGetFormat(unsigned __int16 id)
-INCLUDE_ASM(cmmGetName); // char *cmmGetName(unsigned __int16 id)
-INCLUDE_ASM(cmmGetMemberName); // char *cmmGetMemberName(unsigned __int16 id)
-INCLUDE_ASM(cmmMiscGetRecord); // cmmMisc_8696D0_ret_t *cmmMiscGetRecord()
-INCLUDE_ASM(cmmMiscGetRecordCount); // unsigned int cmmMiscGetRecordCount()
-INCLUDE_ASM(cmmMiscGetTableBase); // void *cmmMiscGetTableBase()
-INCLUDE_ASM(cmmMiscGetTableCount); // unsigned int cmmMiscGetTableCount()
-INCLUDE_ASM(cmmMiscGetLinkEntry); // void *cmmMiscGetLinkEntry(__int16 index)
-INCLUDE_ASM(cmmMiscGetPairEntry); // void *cmmMiscGetPairEntry(__int16 index)
-INCLUDE_ASM(cmmMiscGetItemEntry); // void *cmmMiscGetItemEntry(__int16 index)
-INCLUDE_ASM(cmmMiscGetKeyEntry); // void *cmmMiscGetKeyEntry(__int16 index)
-INCLUDE_ASM(cmmMiscGetBuffer); // void *cmmMiscGetBuffer()
-INCLUDE_ASM(cmmMiscGetSubEntry); // void *cmmMiscGetSubEntry(__int16 index, __int16 subIndex)
-INCLUDE_ASM(cmmGetPC_PARAM_EXP); // __int16 cmmGetPC_PARAM_EXP(__int16 type, __int16 lv)
-INCLUDE_ASM(cmmGetAcranaSPHelp); // char *cmmGetAcranaSPHelp(unsigned __int16 id)
-INCLUDE_ASM(cmmGetCommunityStatus); // void *cmmGetCommunityStatus()
-INCLUDE_ASM(cmmGetArbeit); // cmmArbeit_s *cmmGetArbeit(unsigned __int16 id)
-INCLUDE_ASM(cmmGetMailOrder_Text); // char *cmmGetMailOrder_Text(unsigned int index)
-INCLUDE_ASM(cmmGetCountMailOrder_Text); // cmmMiscCountText *cmmGetCountMailOrder_Text(__int64)
-INCLUDE_ASM(cmmGetMailOrder_Name); // char *cmmGetMailOrder_Name(unsigned int index)
-INCLUDE_ASM(cmmMiscGetIndexEntry); // void *cmmMiscGetIndexEntry(unsigned int index)
-INCLUDE_ASM(cmmGetInviteID); // unsigned __int16 cmmGetInviteID()
-INCLUDE_ASM(cmmGetFixInviteID); // unsigned __int16 cmmGetFixInviteID()
-INCLUDE_ASM(cmmFindMaxLvNo); // __int64 cmmFindMaxLvNo(__int64 a1)
-INCLUDE_ASM(cmmFormatGetArcana); // char cmmFormatGetArcana(unsigned __int16 id)
-INCLUDE_ASM(cmmGetIDtoPS); // __int16 cmmGetIDtoPS(__int16 cmmID)
-INCLUDE_ASM(cmmGetPSID); // int cmmGetPSID(unsigned __int16 cmmID, unsigned __int8 level, int index)
-INCLUDE_ASM(cmmChkArcana); // int cmmChkArcana(__int16 rcID)
-INCLUDE_ASM(cmmMiscRemapArcana); // __int64 cmmMiscRemapArcana(__int64 a1)
-INCLUDE_ASM(cmmMiscResolveId); // int cmmMiscResolveId(__int16 id)
-INCLUDE_ASM(cmmChkPromise); // int cmmChkPromise(int day)
-INCLUDE_ASM(cmmGetNextPromiseDay); // int cmmGetNextPromiseDay(int now)
-INCLUDE_ASM(cmmGetIDCall); // int cmmGetIDCall(int idx, int month, int day)
-INCLUDE_ASM(cmmMiscClearRecordCount); // void cmmMiscClearRecordCount(unsigned __int16)
-INCLUDE_ASM(cmmMiscSetRecordCount); // __int64 cmmMiscSetRecordCount(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmmMiscCountUpReverseDay); // __int64 cmmMiscCountUpReverseDay()
-INCLUDE_ASM(cmmMiscNoop); // void cmmMiscNoop()
-INCLUDE_ASM(cmmSearchExecEventNo); // cmmSearchExecEventNo_ret_t *cmmSearchExecEventNo(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmmFormatGetMemberID); // __int64 cmmFormatGetMemberID(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmmChkLover); // char cmmChkLover(unsigned __int16 cmmID)
-INCLUDE_ASM(cmmGetLoverHigh); // unsigned int cmmGetLoverHigh()
-INCLUDE_ASM(cmmMiscSetEventFlag); // void cmmMiscSetEventFlag(unsigned int)
-INCLUDE_ASM(cmmCnvID); // __int16 cmmCnvID(__int16 cmmID)
-INCLUDE_ASM(cmmMoGetDayIndex); // int cmmMoGetDayIndex(unsigned int days)
-INCLUDE_ASM(cmmMoGetDayWork); // cmmMailOrder_s *cmmMoGetDayWork(unsigned int days)
-INCLUDE_ASM(cmmMoGetDayWorkReceive); // int cmmMoGetDayWorkReceive()
-INCLUDE_ASM(cmmMoChkDay); // int cmmMoChkDay(unsigned int days)
-INCLUDE_ASM(cmmMoChkDayReceive); // int cmmMoChkDayReceive()
-INCLUDE_ASM(cmmMoGetMoney); // unsigned int cmmMoGetMoney(int type, unsigned int days, int idx)
-INCLUDE_ASM(cmmMoSetItem); // int cmmMoSetItem()
-INCLUDE_ASM(cmmMiscReadBook); // __int64 cmmMiscReadBook(__int64 bookId, __int64 delta)
-INCLUDE_ASM(cmmMiscSearchBook); // __int64 __usercall cmmMiscSearchBook(int a1, unsigned int a2, int a3, __int64 a4)
-INCLUDE_ASM(cmmGetDataEntry); // void *cmmGetDataEntry(unsigned __int16 index)
-INCLUDE_ASM(cmmGetDataCount); // unsigned int cmmGetDataCount()
-INCLUDE_ASM(cmmGetPairEntry); // cmmPairEntry *cmmGetPairEntry(__int64 a1)
-INCLUDE_ASM(cmmGetNameEx); // char *cmmGetNameEx(__int16 id)
-INCLUDE_ASM(cmmMiscGetFunctionHelpBmd); // __int64 cmmMiscGetFunctionHelpBmd()
-INCLUDE_ASM(cmmFlagTableGetCount); // __int64 cmmFlagTableGetCount()
-INCLUDE_ASM(cmmFlagTableGetEntries); // sub_86B2B0_ret_t *cmmFlagTableGetEntries()
-INCLUDE_ASM(cmmPairGetRecordValue); // __int64 cmmPairGetRecordValue(__int64 a1)
-INCLUDE_ASM(itfCharPickGetRecord); // __int64 itfCharPickGetRecord(__int64 a1)
-INCLUDE_ASM(cmmChkIndexValid); // int cmmChkIndexValid(unsigned int index)
-INCLUDE_ASM(cmmGetEntry); // sub_86B330_ret_t *cmmGetEntry(__int64 a1)
-INCLUDE_ASM(cmmTableGetEntry); // __int64 cmmTableGetEntry(__int64 a1)
+INCLUDE_ASM(cmmMiscDrawEffectSprites);
+INCLUDE_ASM(cmmMiscDrawEffectSprite);
+INCLUDE_ASM(cmmMiscSetCamera);
+INCLUDE_ASM(cmmMiscSetCameraCopy);
+INCLUDE_ASM(_ZN12cmmRefHolderD1Ev);
+INCLUDE_ASM(_ZN12cmmRefHolderD0Ev);
+INCLUDE_ASM(cmmMiscLoadCommonData);
+INCLUDE_ASM(cmmLoadCommonDataStart);
+INCLUDE_ASM(cmmLoadCommonDataProc);
+INCLUDE_ASM(cmmMiscFreeWorkData);
+INCLUDE_ASM(cmmGetFormat);
+INCLUDE_ASM(cmmGetName);
+INCLUDE_ASM(cmmGetMemberName);
+INCLUDE_ASM(cmmMiscGetRecord);
+INCLUDE_ASM(cmmMiscGetRecordCount);
+INCLUDE_ASM(cmmMiscGetTableBase);
+INCLUDE_ASM(cmmMiscGetTableCount);
+INCLUDE_ASM(cmmMiscGetLinkEntry);
+INCLUDE_ASM(cmmMiscGetPairEntry);
+INCLUDE_ASM(cmmMiscGetItemEntry);
+INCLUDE_ASM(cmmMiscGetKeyEntry);
+INCLUDE_ASM(cmmMiscGetBuffer);
+INCLUDE_ASM(cmmMiscGetSubEntry);
+INCLUDE_ASM(cmmGetPC_PARAM_EXP);
+INCLUDE_ASM(cmmGetAcranaSPHelp);
+INCLUDE_ASM(cmmGetCommunityStatus);
+INCLUDE_ASM(cmmGetArbeit);
+INCLUDE_ASM(cmmGetMailOrder_Text);
+INCLUDE_ASM(cmmGetCountMailOrder_Text);
+INCLUDE_ASM(cmmGetMailOrder_Name);
+INCLUDE_ASM(cmmMiscGetIndexEntry);
+INCLUDE_ASM(cmmGetInviteID);
+INCLUDE_ASM(cmmGetFixInviteID);
+INCLUDE_ASM(cmmFindMaxLvNo);
+INCLUDE_ASM(cmmFormatGetArcana);
+INCLUDE_ASM(cmmGetIDtoPS);
+INCLUDE_ASM(cmmGetPSID);
+INCLUDE_ASM(cmmChkArcana);
+INCLUDE_ASM(cmmMiscRemapArcana);
+INCLUDE_ASM(cmmMiscResolveId);
+INCLUDE_ASM(cmmChkPromise);
+INCLUDE_ASM(cmmGetNextPromiseDay);
+INCLUDE_ASM(cmmGetIDCall);
+INCLUDE_ASM(cmmMiscClearRecordCount);
+INCLUDE_ASM(cmmMiscSetRecordCount);
+INCLUDE_ASM(cmmMiscCountUpReverseDay);
+INCLUDE_ASM(cmmMiscNoop);
+INCLUDE_ASM(cmmSearchExecEventNo);
+INCLUDE_ASM(cmmFormatGetMemberID);
+INCLUDE_ASM(cmmChkLover);
+INCLUDE_ASM(cmmGetLoverHigh);
+INCLUDE_ASM(cmmMiscSetEventFlag);
+INCLUDE_ASM(cmmCnvID);
+INCLUDE_ASM(cmmMoGetDayIndex);
+INCLUDE_ASM(cmmMoGetDayWork);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s32 cmmMoGetDayWorkReceive(void)
+{
+    return 0;
+}
+
+#else
+INCLUDE_ASM(cmmMoGetDayWorkReceive);
+#endif
+
+INCLUDE_ASM(cmmMoChkDay);
+INCLUDE_ASM(cmmMoChkDayReceive);
+INCLUDE_ASM(cmmMoGetMoney);
+s32 cmmMoSetItem()
+{
+    return 1;
+}
+
+INCLUDE_ASM(cmmMiscReadBook);
+INCLUDE_ASM(cmmMiscSearchBook);
+INCLUDE_ASM(cmmGetDataEntry);
+INCLUDE_ASM(cmmGetDataCount);
+INCLUDE_ASM(cmmGetPairEntry);
+INCLUDE_ASM(cmmGetNameEx);
+INCLUDE_ASM(cmmMiscGetFunctionHelpBmd);
+INCLUDE_ASM(cmmFlagTableGetCount);
+INCLUDE_ASM(cmmFlagTableGetEntries);
+INCLUDE_ASM(cmmPairGetRecordValue);
+INCLUDE_ASM(itfCharPickGetRecord);
+INCLUDE_ASM(cmmChkIndexValid);
+INCLUDE_ASM(cmmGetEntry);
+INCLUDE_ASM(cmmTableGetEntry);

@@ -1,139 +1,156 @@
 #include "include_asm.h"
 #include "app/camp/cmpMisc.h"
+#include "app/data/datPersonaPlayer.h"
 
-INCLUDE_ASM(cmpMiscParamBlockUpdate); // __int64 cmpMiscParamBlockUpdate(cmpMiscParamBlock *)
-INCLUDE_ASM(cmpMiscGetMenuItemFlag); // __int64 cmpMiscGetMenuItemFlag(void *, unsigned __int16)
-INCLUDE_ASM(cmpMiscGetMenuItemX); // float cmpMiscGetMenuItemX(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpMiscGetMenuItemY); // float cmpMiscGetMenuItemY(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpMiscGetMenuItemStart); // float cmpMiscGetMenuItemStart(__int64, unsigned __int16)
-INCLUDE_ASM(cmpMiscGetMenuItemEnd); // float cmpMiscGetMenuItemEnd(__int64, unsigned __int16)
-INCLUDE_ASM(cmpMiscGetMenuItemRate); // float cmpMiscGetMenuItemRate(__int64, unsigned __int16)
-INCLUDE_ASM(cmpMiscGetTableCount); // float cmpMiscGetTableCount(int, unsigned __int8, unsigned __int8, unsigned __int8, float, float, float, float, long double, float)
-INCLUDE_ASM(cmpMiscGetTableString); // float cmpMiscGetTableString(int, unsigned __int8, unsigned __int8, unsigned __int8, float, float, float, float, long double, float)
-INCLUDE_ASM(cmpFlagDraw); // void cmpFlagDraw(cmpMiscParamBlock *, gfdTexture *)
-INCLUDE_ASM(cmpDrawStatusSpr); // void cmpDrawStatusSpr(int, unsigned int, unsigned __int8, float, float, long double, long double, long double)
-INCLUDE_ASM(cmpGetStatusSprWidth); // float cmpGetStatusSprWidth(__int64 statusId)
-INCLUDE_ASM(cmpMiscGetSkillMask); // __int64 cmpMiscGetSkillMask(__int64 a1)
-INCLUDE_ASM(cmpMiscGetPartyList); // __int64 cmpMiscGetPartyList(cmpSlot *)
-INCLUDE_ASM(cmpMiscGetMemberList); // __int64 cmpMiscGetMemberList(cmpMiscMemberList *)
-INCLUDE_ASM(cmpMiscChkMemberIn); // char cmpMiscChkMemberIn(__int16 playerID)
-INCLUDE_ASM(cmpMiscGetMemberListEQUIP); // __int64 cmpMiscGetMemberListEQUIP(cmpMiscMemberList *)
-INCLUDE_ASM(cmpMiscBuildMemberList); // __int64 cmpMiscBuildMemberList(cmpMiscMemberList *list)
-INCLUDE_ASM(cmpMiscGetPartyMemberIDs); // unsigned int cmpMiscGetPartyMemberIDs(unsigned __int16 *ids)
-INCLUDE_ASM(cmpMiscMessageUpdate); // int cmpMiscMessageUpdate(int clsMode)
+INCLUDE_ASM(cmpMiscParamBlockUpdate);
+INCLUDE_ASM(cmpMiscGetMenuItemFlag);
+INCLUDE_ASM(cmpMiscGetMenuItemX);
+INCLUDE_ASM(cmpMiscGetMenuItemY);
+INCLUDE_ASM(cmpMiscGetMenuItemStart);
+INCLUDE_ASM(cmpMiscGetMenuItemEnd);
+INCLUDE_ASM(cmpMiscGetMenuItemRate);
+INCLUDE_ASM(cmpMiscGetTableCount);
+INCLUDE_ASM(cmpMiscGetTableString);
+INCLUDE_ASM(cmpFlagDraw);
+INCLUDE_ASM(cmpDrawStatusSpr);
+INCLUDE_ASM(cmpGetStatusSprWidth);
+INCLUDE_ASM(cmpMiscGetSkillMask);
+INCLUDE_ASM(cmpMiscGetPartyList);
+INCLUDE_ASM(cmpMiscGetMemberList);
+INCLUDE_ASM(cmpMiscChkMemberIn);
+INCLUDE_ASM(cmpMiscGetMemberListEQUIP);
+INCLUDE_ASM(cmpMiscBuildMemberList);
+INCLUDE_ASM(cmpMiscGetPartyMemberIDs);
+INCLUDE_ASM(cmpMiscMessageUpdate);
+
 void cmpMiscChgToTop()
 {
 }
+
 void cmpMiscChgFromTop()
 {
 }
-INCLUDE_ASM(cmpMiscUpdate); // __int64 cmpMiscUpdate(utlListCtrlWork_s *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(cmpMiscPlayCursorSe); // void cmpMiscPlayCursorSe(__int64)
-INCLUDE_ASM(cmpBGRequestImd); // __int64 cmpBGRequestImd(utlListCtrlWork_s *a1, _DWORD *a2, __int64 a3, cmpMiscBgRequest **a4, int a5, char a6)
-INCLUDE_ASM(cmpMiscDungeonEscapeCheck); // char cmpMiscDungeonEscapeCheck()
+
+INCLUDE_ASM(cmpMiscUpdate);
+INCLUDE_ASM(cmpMiscPlayCursorSe);
+INCLUDE_ASM(cmpBGRequestImd);
+INCLUDE_ASM(cmpMiscDungeonEscapeCheck);
+
 char cmpMiscCheckTraestCost()
 {
     return 1;
 }
-INCLUDE_ASM(cmpMiscSetExit); // int cmpMiscSetExit()
-INCLUDE_ASM(cmpMiscSetExitNoSE_0); // __int64 cmpMiscSetExitNoSE_0()
-INCLUDE_ASM(cmpMiscExitUpdate); // char cmpMiscExitUpdate(unsigned __int16 *pTimer, unsigned __int8 *pAlpha, gfdCommonVec2 *pPos)
-INCLUDE_ASM(cmpMiscGetQuestFlagPtr); // __int64 cmpMiscGetQuestFlagPtr(__int64 a1)
-INCLUDE_ASM(cmpMiscCheckQuestCond); // bool cmpMiscCheckQuestCond(__int64 id, unsigned __int16 kind)
-INCLUDE_ASM(cmpMiscSetQuestState); // void cmpMiscSetQuestState(__int64 id, unsigned __int16 kind, unsigned __int8 on)
-INCLUDE_ASM(cmpMiscGetTableEntry); // __int64 cmpMiscGetTableEntry(__int64 a1)
-INCLUDE_ASM(cmpMiscGetSubTableEntry); // __int64 cmpMiscGetSubTableEntry(__int64 a1)
-INCLUDE_ASM(evtEditorCheckClipboardCopyLatestCharaCamera); // __int64 evtEditorCheckClipboardCopyLatestCharaCamera(__int64 a1)
-INCLUDE_ASM(cmpMiscGetQuestNum); // __int64 cmpMiscGetQuestNum(__int64 a1)
-INCLUDE_ASM(cmpMiscGetQuestStateValue); // __int64 cmpMiscGetQuestStateValue(__int64 id)
-INCLUDE_ASM(cmpMiscIsQuestActive); // __int64 cmpMiscIsQuestActive(__int64 a1)
-INCLUDE_ASM(cmpMiscGetDataEntryPtr); // __int64 cmpMiscGetDataEntryPtr(__int64 a1)
-INCLUDE_ASM(cmpMiscGetDataCount); // __int64 cmpMiscGetDataCount()
-INCLUDE_ASM(cmpCommand_QUEST_OFFER); // int cmpCommand_QUEST_OFFER()
-INCLUDE_ASM(cmpCommand_QUEST_END); // int cmpCommand_QUEST_END()
-INCLUDE_ASM(cmpCommand_QUEST_CHECK_OFFER); // int cmpCommand_QUEST_CHECK_OFFER()
-INCLUDE_ASM(cmpCommand_QUEST_CHECK_END); // int cmpCommand_QUEST_CHECK_END()
-INCLUDE_ASM(fclScript_MISSION_GET_STATE); // __int64 fclScript_MISSION_GET_STATE()
-INCLUDE_ASM(fclScript_MISSION_SET_STATE); // __int64 fclScript_MISSION_SET_STATE()
-INCLUDE_ASM(fclScript_MISSION_GET_RANK); // __int64 fclScript_MISSION_GET_RANK()
-INCLUDE_ASM(fclScript_MISSION_UPDATE_EVERY_DAY); // __int64 fclScript_MISSION_UPDATE_EVERY_DAY()
-INCLUDE_ASM(scrCommand_ADD_SUSPICION); // int scrCommand_ADD_SUSPICION()
-INCLUDE_ASM(cmpMiscTextureRelease); // void cmpMiscTextureRelease(__int64 a1)
-INCLUDE_ASM(cmpMiscTextureLoadWait); // __int64 cmpMiscTextureLoadWait(gfdTask *a1)
-INCLUDE_ASM(cmpMiscTexReadSetPath); // void cmpMiscTexReadSetPath(cmpMiscTextureRef *, __int64)
-INCLUDE_ASM(cmpMiscTexReadFree); // void cmpMiscTexReadFree(cmpMiscTextureRef *)
-INCLUDE_ASM(cmpMiscTexReadSync); // char cmpMiscTexReadSync(_cmpMiscTexReadWork_t *pWork)
-INCLUDE_ASM(startCmpMiscPlayerPanelDraw); // gfdTask *startCmpMiscPlayerPanelDraw(gfdTask *id, unsigned __int16 playerID)
-INCLUDE_ASM(cmpMiscPlayerPanelDrawMain); // __int64 cmpMiscPlayerPanelDrawMain(gfdTask *id, float deltaTime)
-INCLUDE_ASM(cmpMiscTexReadEnd); // __int64 cmpMiscTexReadEnd(gfdTask *)
-INCLUDE_ASM(cmpMiscStatusEffectSetMember); // __int64 cmpMiscStatusEffectSetMember(cmpMiscStatusEffect *, __int16, char)
-INCLUDE_ASM(cmpMiscIsQstScrDone); // bool cmpMiscIsQstScrDone(cmpMiscStatusEffect *)
-INCLUDE_ASM(cmpMiscMenuDraw); // void cmpMiscMenuDraw(cmpMiscMenuWork *, unsigned int, int, char, char, float, float, long double)
-INCLUDE_ASM(cmpMiscDrawParamPolyLine); // void cmpMiscDrawParamPolyLine(cmpMiscParamWork *, unsigned int, unsigned __int8, float, float, float, float)
-INCLUDE_ASM(cmpMiscGetItemEntry); // void cmpMiscGetItemEntry(unsigned int, unsigned int, unsigned int, int, float, float, float)
-INCLUDE_ASM(cmpMiscMenuMaskDraw); // void cmpMiscMenuMaskDraw(cmpMiscMenuLayout *, float, float, float)
-INCLUDE_ASM(cmpMiscMenuPlgDraw); // void cmpMiscMenuPlgDraw(cmpMiscMenuLayout *)
-INCLUDE_ASM(cmpMiscSprRotateDraw); // void cmpMiscSprRotateDraw(cmpMiscMenuLayout *, float, float, float, float, float, unsigned __int16, unsigned __int16, int, unsigned __int8)
-INCLUDE_ASM(cmpMiscInitRandomState); // void cmpMiscInitRandomState(cmpMiscMemberSet *, unsigned __int16)
+
+INCLUDE_ASM(cmpMiscSetExit);
+INCLUDE_ASM(cmpMiscSetExitNoSE_0);
+INCLUDE_ASM(cmpMiscExitUpdate);
+INCLUDE_ASM(cmpMiscGetQuestFlagPtr);
+INCLUDE_ASM(cmpMiscCheckQuestCond);
+INCLUDE_ASM(cmpMiscSetQuestState);
+INCLUDE_ASM(cmpMiscGetTableEntry);
+INCLUDE_ASM(cmpMiscGetSubTableEntry);
+INCLUDE_ASM(evtEditorCheckClipboardCopyLatestCharaCamera);
+INCLUDE_ASM(cmpMiscGetQuestNum);
+INCLUDE_ASM(cmpMiscGetQuestStateValue);
+INCLUDE_ASM(cmpMiscIsQuestActive);
+INCLUDE_ASM(cmpMiscGetDataEntryPtr);
+INCLUDE_ASM(cmpMiscGetDataCount);
+INCLUDE_ASM(cmpCommand_QUEST_OFFER);
+INCLUDE_ASM(cmpCommand_QUEST_END);
+INCLUDE_ASM(cmpCommand_QUEST_CHECK_OFFER);
+INCLUDE_ASM(cmpCommand_QUEST_CHECK_END);
+INCLUDE_ASM(fclScript_MISSION_GET_STATE);
+INCLUDE_ASM(fclScript_MISSION_SET_STATE);
+INCLUDE_ASM(fclScript_MISSION_GET_RANK);
+s64 fclScript_MISSION_UPDATE_EVERY_DAY(void)
+{
+    cmpMissionUpdateEveryDay();
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_ADD_SUSPICION);
+INCLUDE_ASM(cmpMiscTextureRelease);
+INCLUDE_ASM(cmpMiscTextureLoadWait);
+INCLUDE_ASM(cmpMiscTexReadSetPath);
+INCLUDE_ASM(cmpMiscTexReadFree);
+INCLUDE_ASM(cmpMiscTexReadSync);
+INCLUDE_ASM(startCmpMiscPlayerPanelDraw);
+INCLUDE_ASM(cmpMiscPlayerPanelDrawMain);
+INCLUDE_ASM(cmpMiscTexReadEnd);
+INCLUDE_ASM(cmpMiscStatusEffectSetMember);
+INCLUDE_ASM(cmpMiscIsQstScrDone);
+INCLUDE_ASM(cmpMiscMenuDraw);
+INCLUDE_ASM(cmpMiscDrawParamPolyLine);
+INCLUDE_ASM(cmpMiscGetItemEntry);
+INCLUDE_ASM(cmpMiscMenuMaskDraw);
+INCLUDE_ASM(cmpMiscMenuPlgDraw);
+INCLUDE_ASM(cmpMiscSprRotateDraw);
+INCLUDE_ASM(cmpMiscInitRandomState);
+
 void cmpMiscNoOp()
 {
 }
-INCLUDE_ASM(cmpMiscInitLayout); // void cmpMiscInitLayout(cmpMiscStatusEffect *, char)
-INCLUDE_ASM(cmpMiscQstScrInitLayout); // void cmpMiscQstScrInitLayout(cmpMiscStatusEffect *)
-INCLUDE_ASM(cmpMiscQstScrIsIdle); // bool cmpMiscQstScrIsIdle(cmpMiscStatusEffect *)
-INCLUDE_ASM(cmpMiscStatusEffectSet); // void cmpMiscStatusEffectSet(cmpMiscStatusEffect *, char, char)
-INCLUDE_ASM(cmpMiscFormatNumber); // __int64 cmpMiscFormatNumber(_BYTE *a1, int a2)
-INCLUDE_ASM(cmpMiscMoneyPanelDrawExtra2); // void cmpMiscMoneyPanelDrawExtra2(unsigned int a1, int a2, signed int a3, char a4, sprWork_s *a5, float a6, float a7, float a8, long double a9)
-INCLUDE_ASM(cmpMiscSkillAddStart); // __int64 cmpMiscSkillAddStart(gfdTask *a1, datPersonaWork *a2, unsigned int a3, __int16 a4, __int16 a5, __int16 a6)
-INCLUDE_ASM(cmpMiscSkillAddMain); // __int64 cmpMiscSkillAddMain(gfdTask *a1)
-INCLUDE_ASM(cmpMiscSkillAddEnd); // _UNKNOWN **cmpMiscSkillAddEnd(gfdTask *)
-INCLUDE_ASM(scrCommand_SKILL_ADD); // __int64 scrCommand_SKILL_ADD()
-INCLUDE_ASM(scrCommand_SKILL_ADD_CMM); // __int64 scrCommand_SKILL_ADD_CMM()
-INCLUDE_ASM(cmpMiscSkillAddArseneStart); // __int64 cmpMiscSkillAddArseneStart(__int64 a1)
-INCLUDE_ASM(scrCommand_SKILL_ADD_ARSENE); // __int64 scrCommand_SKILL_ADD_ARSENE()
-INCLUDE_ASM(cmpMiscSkillAddExStart); // __int64 cmpMiscSkillAddExStart(gfdTask *a1, datPersonaWork *a2, unsigned int a3, __int64 a4, int a5)
-INCLUDE_ASM(cmpMiscSkillAddExMain); // __int64 cmpMiscSkillAddExMain(gfdTask *a1)
-INCLUDE_ASM(cmpMiscSkillAddExEnd); // _UNKNOWN **cmpMiscSkillAddExEnd(gfdTask *)
-INCLUDE_ASM(cmpMiscGetSkillAddList); // __int64 cmpMiscGetSkillAddList(__int64 x0_0, unsigned __int16 *a2)
-INCLUDE_ASM(scrCommand_FRIEND_SKILL_ADD); // __int64 scrCommand_FRIEND_SKILL_ADD()
-INCLUDE_ASM(scrCommand_CHK_FRIEND_SKILL_ADD); // __int64 scrCommand_CHK_FRIEND_SKILL_ADD()
-INCLUDE_ASM(scrCommand_FRIEND_GET_SP_SKILL); // __int64 scrCommand_FRIEND_GET_SP_SKILL()
-INCLUDE_ASM(cmpMiscStatusCaptureStart); // void cmpMiscStatusCaptureStart()
-INCLUDE_ASM(scrCommand_NEXT_SKILL_ADD); // __int64 scrCommand_NEXT_SKILL_ADD()
-INCLUDE_ASM(scrCommand_CHK_NEXT_SKILL_ADD); // __int64 scrCommand_CHK_NEXT_SKILL_ADD()
-INCLUDE_ASM(cmpMiscCreateTable); // void cmpMiscCreateTable(void *pData, int size)
-INCLUDE_ASM(cmpMiscGetPersonaParam); // char *cmpMiscGetPersonaParam(int no)
-INCLUDE_ASM(cmpMiscGetListEntryPtr); // __int64 cmpMiscGetListEntryPtr(__int64 a1)
-INCLUDE_ASM(cmpMiscGetConfigItem); // __int64 cmpMiscGetConfigItem(__int64 a1)
-INCLUDE_ASM(cmpMiscGetDetailEntryPtr); // __int64 cmpMiscGetDetailEntryPtr(__int64 a1)
-INCLUDE_ASM(cmpMiscGetQuestEntryPtr); // __int64 cmpMiscGetQuestEntryPtr(__int64 a1)
-INCLUDE_ASM(cmpMiscGetCalTable); // cmpMisc_7EBEC0_ret_t *cmpMiscGetCalTable()
-INCLUDE_ASM(cmpMiscGetCalTableCount); // __int64 cmpMiscGetCalTableCount()
-INCLUDE_ASM(cmpMiscGetHelpEntryPtr); // __int64 cmpMiscGetHelpEntryPtr(__int64 a1)
-INCLUDE_ASM(cmpMiscGetNameEntry); // __int64 cmpMiscGetNameEntry(__int64 a1)
-INCLUDE_ASM(cmpMiscGetCalDayKind); // __int64 cmpMiscGetCalDayKind(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpMiscCreateEquipSortTable); // __int64 cmpMiscCreateEquipSortTable()
-INCLUDE_ASM(cmpMiscGetItemCategoryFlags); // __int64 cmpMiscGetItemCategoryFlags(__int64 category)
-INCLUDE_ASM(cmpMiscGetItemRecordSize); // __int64 cmpMiscGetItemRecordSize()
-INCLUDE_ASM(cmpMiscGetItemCategoryEntries); // __int64 cmpMiscGetItemCategoryEntries(__int64 category)
-INCLUDE_ASM(cmpMiscGetItemCategoryCount); // unsigned int cmpMiscGetItemCategoryCount(__int64 category)
-INCLUDE_ASM(cmpMiscInitCategories); // void cmpMiscInitCategories()
-INCLUDE_ASM(cmpMiscGetEquipCategoryEntries); // __int64 cmpMiscGetEquipCategoryEntries(__int64 category)
-INCLUDE_ASM(cmpMiscGetEquipCategoryCount); // unsigned int cmpMiscGetEquipCategoryCount(__int64 category)
-INCLUDE_ASM(cmpMiscGetBeforePartyData); // __int16 cmpMiscGetBeforePartyData(fldReload_t *pData)
-INCLUDE_ASM(cmpMiscGetAfterPartyData); // void cmpMiscGetAfterPartyData(fldReload_t *pData)
-INCLUDE_ASM(cmpMiscGetMemberEquipList); // __int64 cmpMiscGetMemberEquipList(__int64 a1)
-INCLUDE_ASM(cmpMiscGetMemberEquipTable); // __int64 cmpMiscGetMemberEquipTable(__int64 a1)
-INCLUDE_ASM(cmpSkillCheckFlag); // __int64 cmpSkillCheckFlag(__int64 a1)
-INCLUDE_ASM(cmpGetShortTableEntry); // __int16 *cmpGetShortTableEntry(__int64 index)
-INCLUDE_ASM(cmpGetRecordCount); // unsigned int cmpGetRecordCount()
-INCLUDE_ASM(cmpRecordGetEntryPtr); // __int64 cmpRecordGetEntryPtr(__int64 a1)
-INCLUDE_ASM(cmpMiscGetBlockTableEntry); // __int64 cmpMiscGetBlockTableEntry(__int64 a1)
-INCLUDE_ASM(cmpNameTableGetCount); // __int64 cmpNameTableGetCount()
-INCLUDE_ASM(cmpNameTableGetEntryPtr); // cmpNameEntry *cmpNameTableGetEntryPtr(__int64)
-INCLUDE_ASM(cmpDataGetString); // __int64 cmpDataGetString(__int64 a1)
-INCLUDE_ASM(cmpGetCampData); // void *cmpGetCampData()
-INCLUDE_ASM(fclMoneyPanelGetValue); // __int64 fclMoneyPanelGetValue()
-INCLUDE_ASM(cmpStartCheckPersonTask); // gfdTask *cmpStartCheckPersonTask(gfdTask *result, unsigned __int16 *, __int16, __int16, __int16)
-INCLUDE_ASM(cmpPersonaStatusProc); // __int64 cmpPersonaStatusProc(gfdTask *)
-INCLUDE_ASM(fclMenuTaskDestroy); // __int64 fclMenuTaskDestroy(gfdTask *)
+
+INCLUDE_ASM(cmpMiscInitLayout);
+INCLUDE_ASM(cmpMiscQstScrInitLayout);
+INCLUDE_ASM(cmpMiscQstScrIsIdle);
+INCLUDE_ASM(cmpMiscStatusEffectSet);
+INCLUDE_ASM(cmpMiscFormatNumber);
+INCLUDE_ASM(cmpMiscMoneyPanelDrawExtra2);
+INCLUDE_ASM(cmpMiscSkillAddStart);
+INCLUDE_ASM(cmpMiscSkillAddMain);
+INCLUDE_ASM(cmpMiscSkillAddEnd);
+INCLUDE_ASM(scrCommand_SKILL_ADD);
+INCLUDE_ASM(scrCommand_SKILL_ADD_CMM);
+INCLUDE_ASM(cmpMiscSkillAddArseneStart);
+INCLUDE_ASM(scrCommand_SKILL_ADD_ARSENE);
+INCLUDE_ASM(cmpMiscSkillAddExStart);
+INCLUDE_ASM(cmpMiscSkillAddExMain);
+INCLUDE_ASM(cmpMiscSkillAddExEnd);
+INCLUDE_ASM(cmpMiscGetSkillAddList);
+INCLUDE_ASM(scrCommand_FRIEND_SKILL_ADD);
+INCLUDE_ASM(scrCommand_CHK_FRIEND_SKILL_ADD);
+INCLUDE_ASM(scrCommand_FRIEND_GET_SP_SKILL);
+INCLUDE_ASM(cmpMiscStatusCaptureStart);
+INCLUDE_ASM(scrCommand_NEXT_SKILL_ADD);
+INCLUDE_ASM(scrCommand_CHK_NEXT_SKILL_ADD);
+INCLUDE_ASM(cmpMiscCreateTable);
+INCLUDE_ASM(cmpMiscGetPersonaParam);
+INCLUDE_ASM(cmpMiscGetListEntryPtr);
+INCLUDE_ASM(cmpMiscGetConfigItem);
+INCLUDE_ASM(cmpMiscGetDetailEntryPtr);
+INCLUDE_ASM(cmpMiscGetQuestEntryPtr);
+INCLUDE_ASM(cmpMiscGetCalTable);
+INCLUDE_ASM(cmpMiscGetCalTableCount);
+INCLUDE_ASM(cmpMiscGetHelpEntryPtr);
+INCLUDE_ASM(cmpMiscGetNameEntry);
+INCLUDE_ASM(cmpMiscGetCalDayKind);
+INCLUDE_ASM(cmpMiscCreateEquipSortTable);
+INCLUDE_ASM(cmpMiscGetItemCategoryFlags);
+s32 cmpMiscGetItemRecordSize(void)
+{
+    return 8;
+}
+
+INCLUDE_ASM(cmpMiscGetItemCategoryEntries);
+INCLUDE_ASM(cmpMiscGetItemCategoryCount);
+INCLUDE_ASM(cmpMiscInitCategories);
+INCLUDE_ASM(cmpMiscGetEquipCategoryEntries);
+INCLUDE_ASM(cmpMiscGetEquipCategoryCount);
+INCLUDE_ASM(cmpMiscGetBeforePartyData);
+INCLUDE_ASM(cmpMiscGetAfterPartyData);
+INCLUDE_ASM(cmpMiscGetMemberEquipList);
+INCLUDE_ASM(cmpMiscGetMemberEquipTable);
+INCLUDE_ASM(cmpSkillCheckFlag);
+INCLUDE_ASM(cmpGetShortTableEntry);
+INCLUDE_ASM(cmpGetRecordCount);
+INCLUDE_ASM(cmpRecordGetEntryPtr);
+INCLUDE_ASM(cmpMiscGetBlockTableEntry);
+INCLUDE_ASM(cmpNameTableGetCount);
+INCLUDE_ASM(cmpNameTableGetEntryPtr);
+INCLUDE_ASM(cmpDataGetString);
+INCLUDE_ASM(cmpGetCampData);
+INCLUDE_ASM(fclMoneyPanelGetValue);
+INCLUDE_ASM(cmpStartCheckPersonTask);
+INCLUDE_ASM(cmpPersonaStatusProc);
+INCLUDE_ASM(fclMenuTaskDestroy);

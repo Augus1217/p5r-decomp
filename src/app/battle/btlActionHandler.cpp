@@ -1,29 +1,78 @@
 #include "include_asm.h"
 #include "app/battle/btlActionHandler.h"
+#include "app/battle/btlSoundBoss.h"
 
-INCLUDE_ASM(_ZN16btlActionHandler11SendPassiveEPN3btl7PackageE); // void btlActionHandler::SendPassive(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler9SendGuardEPN3btl7PackageE); // void btlActionHandler::SendGuard(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler8SendMoveEPN3btl7PackageE); // void btlActionHandler::SendMove(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler8SendItemEPN3btl7PackageE); // void btlActionHandler::SendItem(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler9SendSkillEPN3btl7PackageE); // void btlActionHandler::SendSkill(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler8SendWaitEPN3btl7PackageE); // void btlActionHandler::SendWait(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler10SendDefendEPN3btl7PackageE); // void btlActionHandler::SendDefend(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler10SendAttackEPN3btl7PackageE); // void btlActionHandler::SendAttack(btlVoiceParty *this, btl::Package *)
-INCLUDE_ASM(_ZN16btlActionHandler13SendAttackAllEPN3btl7PackageE); // void btlActionHandler::SendAttackAll(btlVoiceParty *this, btl::Package *)
-INCLUDE_ASM(_ZN16btlActionHandler10SendTargetEPN3btl7PackageE); // void btlActionHandler::SendTarget(btlVoiceParty *this, btl::Package *)
-INCLUDE_ASM(_ZN16btlActionHandler10SendEscapeEPN3btl7PackageE); // void btlActionHandler::SendEscape(btlVoiceParty *this, btl::Package *)
-INCLUDE_ASM(_ZN16btlActionHandler8SendFleeEPN3btl7PackageE); // void btlActionHandler::SendFlee(btlVoiceParty *this, btl::Package *)
-INCLUDE_ASM(_ZN16btlActionHandler11SendLinkCmdEll); // void btlActionHandler::SendLinkCmd(btlVoiceParty *this, __int64 a2, __int64 a3)
-INCLUDE_ASM(_ZN16btlActionHandler8SendHelpEPN3btl7PackageE); // void btlActionHandler::SendHelp(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler8SendTalkEPN3btl7PackageE); // void btlActionHandler::SendTalk(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler11SendSpecialEPN3btl7PackageE); // void btlActionHandler::SendSpecial(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler10SendStatusEPN3btl7PackageE); // void btlActionHandler::SendStatus(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler11SendAbilityEPN3btl7PackageE); // void btlActionHandler::SendAbility(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler11SendRecoverEPN3btl7PackageE); // void btlActionHandler::SendRecover(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler10SendChargeEPN3btl7PackageE); // void btlActionHandler::SendCharge(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler14SendTargetByIDEPN3btl7PackageE); // void btlActionHandler::SendTargetByID(btlVoiceParty *this, btl::Package *)
-INCLUDE_ASM(_ZN16btlActionHandler9SendOrderEPN3btl7PackageE); // void btlActionHandler::SendOrder(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlActionHandler17ParticipateActionEPN3btl7PackageE); // void btlActionHandler::ParticipateAction(btlVoiceParty *this, btl::Package *)
-INCLUDE_ASM(_ZN16btlActionHandler10SendCancelEl); // void btlActionHandler::SendCancel(btlVoiceParty *this, __int64 a2)
-INCLUDE_ASM(_ZN14btlSoundActionD1Ev); // __int64 btlSoundAction::~btlSoundAction(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN9btlObjectD0Ev); // __int64 btlObject::~btlObject(btlObject *this)
+INCLUDE_ASM(_ZN16btlActionHandler11SendPassiveEPN3btl7PackageE);
+void btlActionHandler::SendGuard(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 54, 0);
+}
+
+void btlActionHandler::SendMove(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 55, 0);
+}
+
+void btlActionHandler::SendItem(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 66, 0);
+}
+
+void btlActionHandler::SendSkill(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 67, 0);
+}
+
+void btlActionHandler::SendWait(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 68, 0);
+}
+
+void btlActionHandler::SendDefend(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 69, 0);
+}
+
+INCLUDE_ASM(_ZN16btlActionHandler10SendAttackEPN3btl7PackageE);
+INCLUDE_ASM(_ZN16btlActionHandler13SendAttackAllEPN3btl7PackageE);
+INCLUDE_ASM(_ZN16btlActionHandler10SendTargetEPN3btl7PackageE);
+INCLUDE_ASM(_ZN16btlActionHandler10SendEscapeEPN3btl7PackageE);
+INCLUDE_ASM(_ZN16btlActionHandler8SendFleeEPN3btl7PackageE);
+INCLUDE_ASM(_ZN16btlActionHandler11SendLinkCmdEll);
+void btlActionHandler::SendHelp(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 85, 0);
+}
+
+void btlActionHandler::SendTalk(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 100, 0);
+}
+
+void btlActionHandler::SendSpecial(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 86, 0);
+}
+
+void btlActionHandler::SendStatus(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 94, 0);
+}
+
+void btlActionHandler::SendAbility(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 95, 0);
+}
+
+void btlActionHandler::SendRecover(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 96, 0);
+}
+
+INCLUDE_ASM(_ZN16btlActionHandler10SendChargeEPN3btl7PackageE);
+INCLUDE_ASM(_ZN16btlActionHandler14SendTargetByIDEPN3btl7PackageE);
+INCLUDE_ASM(_ZN16btlActionHandler9SendOrderEPN3btl7PackageE);
+INCLUDE_ASM(_ZN16btlActionHandler17ParticipateActionEPN3btl7PackageE);
+INCLUDE_ASM(_ZN16btlActionHandler10SendCancelEl);
+INCLUDE_ASM(_ZN14btlSoundActionD1Ev);
+INCLUDE_ASM(_ZN9btlObjectD0Ev);

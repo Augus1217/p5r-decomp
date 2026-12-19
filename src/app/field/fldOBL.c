@@ -1,7 +1,19 @@
 #include "include_asm.h"
 #include "app/field/fldOBL.h"
+#include "app/field/fldCollis.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
-INCLUDE_ASM(fldOBLGetFileName); // void fldOBLGetFileName(char *pFileName, unsigned __int16 major, unsigned __int16 minor)
-INCLUDE_ASM(fldOBLHandleCreate); // fldOBLHandle_t *fldOBLHandleCreate(void *pData)
-INCLUDE_ASM(fldOBLHandleClone); // __int64 *fldOBLHandleClone(appResrcOblSrc *pSrc)
-INCLUDE_ASM(j_gfdMemFree_10); // __int64 j_gfdMemFree_10(__int64 a1)
+INCLUDE_ASM(fldOBLGetFileName);
+INCLUDE_ASM(fldOBLHandleCreate);
+s64 *fldOBLHandleClone(appResrcOblSrc *pSrc)
+{
+    s64 count = (u16)pSrc->count;
+    appResrcOblSrc *pHandle = (appResrcOblSrc *)gfdMemAllocCore(12 * count + 16);
+    pHandle->count = count;
+    pHandle->pEntries = (s64)(pHandle + 1);
+    gfdDevMemCopy((s64)(pHandle + 1), pSrc->pEntries, 12 * count);
+    return (s64 *)&pHandle->count;
+}
+
+INCLUDE_ASM(j_gfdMemFree_10);

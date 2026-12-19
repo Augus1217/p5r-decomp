@@ -1,34 +1,43 @@
 #include "include_asm.h"
 #include "app/field/fldWipe_2.h"
 
-INCLUDE_ASM(fldWipeSize); // __int64 fldWipeSize()
-INCLUDE_ASM(fldWipeResLoad); // __int64 fldWipeResLoad()
-INCLUDE_ASM(fldWipeResUpdate); // __int64 fldWipeResUpdate()
-INCLUDE_ASM(fldWipeCapture_0); // void fldWipeCapture_0(fldWipeCaptureState *, long double)
-INCLUDE_ASM(fldFadeSubmit); // _QWORD *fldFadeSubmit(fldFadeSubmit_t *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(fldFadeDraw_1); // void fldFadeDraw_1(__int64, fldWipeTarget *)
-INCLUDE_ASM(fldMypalaceWipeInit); // void fldMypalaceWipeInit(fldMypalaceWipe *)
-INCLUDE_ASM(fldAlwaysTrue_0); // __int64 fldAlwaysTrue_0()
-INCLUDE_ASM(fldFadeColorInit); // fldFadeColor *fldFadeColorInit(fldFadeColor *)
-INCLUDE_ASM(fldSlotObjInit); // void fldSlotObjInit(fldSlotObj *)
-INCLUDE_ASM(fldSlotObjSetup); // __int64 fldSlotObjSetup(fldSlotObj *a1, __int64 slotId)
-INCLUDE_ASM(fldSlotObjInitAlt); // void fldSlotObjInitAlt(fldSlotObj *)
-INCLUDE_ASM(fldSlotObjInitExt); // void fldSlotObjInitExt(fldSlotObj *)
-INCLUDE_ASM(fldStateObjInit); // __int64 fldStateObjInit(fldStateFlagsInit *)
-INCLUDE_ASM(fldStateFlagIsClear); // bool fldStateFlagIsClear(_BYTE *flags)
-INCLUDE_ASM(fldWipeRender); // void fldWipeRender(__int64 unused, fldWipe *wipe)
-INCLUDE_ASM(fldRenderStateReset); // __int64 fldRenderStateReset()
-INCLUDE_ASM(fldScreenTextureDraw_0); // void fldScreenTextureDraw_0(gfdTexture *, char)
-INCLUDE_ASM(fldWipeGridDraw); // void fldWipeGridDraw(__int64, unsigned __int8, gfdTexture *, fldWipeRender_t *, float, float, float, float, float, float)
-INCLUDE_ASM(fldWipeMorganaUpdate); // _QWORD *fldWipeMorganaUpdate(__int16 *a1, __int64 a2, float a3, char *a4, __int64 a5)
-INCLUDE_ASM(fldCardTexturePoll); // __int64 fldCardTexturePoll(fldWipeMorgana *)
-INCLUDE_ASM(fldWipeObjRelease); // void fldWipeObjRelease(fldWipeObj *)
-INCLUDE_ASM(fldRefIsSet); // bool fldRefIsSet(fldRef *)
-INCLUDE_ASM(fldGameDataGetEntry); // __int64 fldGameDataGetEntry(__int64 index)
-INCLUDE_ASM(fldWaveApply); // void fldWaveApply(fldWave *wave)
-INCLUDE_ASM(fldWipeMorganaEnd); // __int64 fldWipeMorganaEnd(gfdTask *a1)
-INCLUDE_ASM(fldBoundsWidth); // __int64 fldBoundsWidth()
-INCLUDE_ASM(fldCaptureUpdate_2); // void fldCaptureUpdate_2(fldCaptureTexture *, long double)
-INCLUDE_ASM(fldDrawTaskSubmit); // _QWORD *fldDrawTaskSubmit(fldDrawTaskWork *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(fldDrawStateSet); // __int64 fldDrawStateSet()
-INCLUDE_ASM(fldWipeParallelLoad); // gfdName *fldWipeParallelLoad(gfdName **ppWork, long double arg)
+INCLUDE_ASM(fldWipeSize);
+INCLUDE_ASM(fldWipeResLoad);
+INCLUDE_ASM(fldWipeResUpdate);
+INCLUDE_ASM(fldWipeCapture_0);
+INCLUDE_ASM(fldFadeSubmit);
+INCLUDE_ASM(fldFadeDraw_1);
+INCLUDE_ASM(fldMypalaceWipeInit);
+s64 fldAlwaysTrue_0()
+{
+    return 1;
+}
+
+fldFadeColor *fldFadeColorInit(fldFadeColor * a0)
+{
+    a0->color = 0xFF000000;
+    return (s64)a0;
+}
+
+INCLUDE_ASM(fldSlotObjInit);
+INCLUDE_ASM(fldSlotObjSetup);
+INCLUDE_ASM(fldSlotObjInitAlt);
+INCLUDE_ASM(fldSlotObjInitExt);
+INCLUDE_ASM(fldStateObjInit);
+INCLUDE_ASM(fldStateFlagIsClear);
+INCLUDE_ASM(fldWipeRender);
+INCLUDE_ASM(fldRenderStateReset);
+INCLUDE_ASM(fldScreenTextureDraw_0);
+INCLUDE_ASM(fldWipeGridDraw);
+INCLUDE_ASM(fldWipeMorganaUpdate);
+INCLUDE_ASM(fldCardTexturePoll);
+INCLUDE_ASM(fldWipeObjRelease);
+INCLUDE_ASM(fldRefIsSet);
+INCLUDE_ASM(fldGameDataGetEntry);
+INCLUDE_ASM(fldWaveApply);
+INCLUDE_ASM(fldWipeMorganaEnd);
+INCLUDE_ASM(fldBoundsWidth);
+INCLUDE_ASM(fldCaptureUpdate_2);
+INCLUDE_ASM(fldDrawTaskSubmit);
+INCLUDE_ASM(fldDrawStateSet);
+INCLUDE_ASM(fldWipeParallelLoad);

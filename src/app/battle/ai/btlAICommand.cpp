@@ -1,360 +1,366 @@
 #include "include_asm.h"
 #include "app/battle/ai/btlAICommand.h"
 
-INCLUDE_ASM(_ZN3btl2ai9AICommand11btlAIGet_IDEN3gfw12SmartPointerINS_6ActionEEEtj); // datUnit **__usercall btl::ai::AICommand::btlAIGet_ID(_QWORD *a1, __int64 a2, __int16 a3, int a4)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_ACTIONEN3gfw12SmartPointerINS_6ActionEEEtj); // __int64 __usercall btl::ai::AICommand::btlAIGet_UNIQUE_ACTION(_QWORD *a1, __int64 a2, __int16 a3, int a4)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_UnitCountEN3gfw12SmartPointerINS_6ActionEEEt); // unsigned int btl::ai::AICommand::btlAICheck_UnitCount(btlAICommandActionContextRef *, unsigned __int16 typeBit)
-INCLUDE_ASM(_ZN3btl2ai9AICommand14btlAIGet_CountEN3gfw12SmartPointerINS_6ActionEEEjttPFcS5_jcE); // unsigned int btl::ai::AICommand::btlAIGet_Count(btlAICommandActionContextRef *, unsigned int argno, unsigned __int16 typeBit, unsigned __int16 flags, void *func)
-INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAICheck_GroupEN3gfw12SmartPointerINS_6ActionEEEjtjtPFcS5_jcE); // __int64 btl::ai::AICommand::btlAICheck_Group(btlAICommandActionContextRef *, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_UnitIDAndFuncEN3gfw12SmartPointerINS_6ActionEEEjjtPFcS5_jcE); // char btl::ai::AICommand::btlAICheck_UnitIDAndFunc(btlAISelectNode *, unsigned int argno, unsigned int charaId, unsigned __int16 typeBit, void *func)
-INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAIGet_AverageEN3gfw12SmartPointerINS_6ActionEEEjtj); // unsigned int btl::ai::AICommand::btlAIGet_Average(btlAICommandActionContextRef *, unsigned int argno, unsigned __int16 typeBit, unsigned int arg)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAIGet_UniqueIDEN3gfw12SmartPointerINS_6ActionEEEjtPFcS5_jE); // int btl::ai::AICommand::btlAIGet_UniqueID(btlAISelectNode *, unsigned int argno, unsigned __int16 typeBit, void *func)
-INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAIGet_UniqueIDExEN3gfw12SmartPointerINS_6ActionEEEjtPFcS5_jcE); // int btl::ai::AICommand::btlAIGet_UniqueIDEx(btlAICommandActionContextRef *, unsigned int argno, unsigned __int16 typeBit, void *func)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAIGet_UnitListEN3gfw12SmartPointerINS_6ActionEEEjjhcPFcS5_jcE); // __int64 btl::ai::AICommand::btlAIGet_UnitList(btlAICommandActionContextRef *, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UniqueList_RandomEN3gfw12SmartPointerINS_6ActionEEEjjhcPFcS5_jcE); // __int64 btl::ai::AICommand::btlAIGet_UniqueList_Random(btlAISelectNode *, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(btlAICommandSetAffinity); // __int64 btlAICommandSetAffinity(btlAICommandAffinityTarget *, __int16)
-s64 btlAICommandSetDown()
+INCLUDE_ASM(_ZN3btl2ai9AICommand11btlAIGet_IDEN3gfw12SmartPointerINS_6ActionEEEtj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_ACTIONEN3gfw12SmartPointerINS_6ActionEEEtj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_UnitCountEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl2ai9AICommand14btlAIGet_CountEN3gfw12SmartPointerINS_6ActionEEEjttPFcS5_jcE);
+INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAICheck_GroupEN3gfw12SmartPointerINS_6ActionEEEjtjtPFcS5_jcE);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_UnitIDAndFuncEN3gfw12SmartPointerINS_6ActionEEEjjtPFcS5_jcE);
+INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAIGet_AverageEN3gfw12SmartPointerINS_6ActionEEEjtj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAIGet_UniqueIDEN3gfw12SmartPointerINS_6ActionEEEjtPFcS5_jE);
+INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAIGet_UniqueIDExEN3gfw12SmartPointerINS_6ActionEEEjtPFcS5_jcE);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAIGet_UnitListEN3gfw12SmartPointerINS_6ActionEEEjjhcPFcS5_jcE);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UniqueList_RandomEN3gfw12SmartPointerINS_6ActionEEEjjhcPFcS5_jcE);
+INCLUDE_ASM(btlAICommandSetAffinity);
+
+s32 btlAICommandSetDown()
 {
     return 1;
 }
-s64 btlAICommandSetSlip()
+
+s32 btlAICommandSetSlip()
 {
     return 1;
 }
-s64 btlAICommandSetDropItem()
+
+s32 btlAICommandSetDropItem()
 {
     return 1;
 }
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAIGet_AFFINITYEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAIGet_AFFINITY(btlAICommandActionContextRef *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAIGet_ALLY_TURNEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_ALLY_TURN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAIGet_ENEMY_TURNEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_ENEMY_TURN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAIGet_ALLY_SUPPORT_ONEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_ALLY_SUPPORT_ON(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandGetFrHojo2On); // __int64 btlAICommandGetFrHojo2On(btlAICommandActionPtr *, unsigned int)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_ALLY_SUPPORT_OFFEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_ALLY_SUPPORT_OFF(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandGetFrHojo2Off); // __int64 btlAICommandGetFrHojo2Off(btlAICommandActionPtr *, unsigned int)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_ENEMY_SUPPORT_ONEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_ENEMY_SUPPORT_ON(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandGetEnemySupportOff); // __int64 btlAICommandGetEnemySupportOff(btlAICommandActionPtr *, unsigned int)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_ENEMY_SUPPORT_OFFEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_ENEMY_SUPPORT_OFF(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_ALLY_BAD_ONEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_ALLY_BAD_ON(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAIGet_ENEMY_BAD_ONEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_ENEMY_BAD_ON(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAIGet_ALLY_AVERAGE_LVEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_ALLY_AVERAGE_LV(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_ENEMY_AVERAGE_LVEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_ENEMY_AVERAGE_LV(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_SKILL_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAIGet_SKILL_ELEMENT(btlAICommandActionContextRef *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAIGet_ALLY_COUNTEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_ALLY_COUNT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_ENEMY_COUNTEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_ENEMY_COUNT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandGetBullet); // __int64 btlAICommandGetBullet(btlAICommandUnitActionPtr *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAIGet_UNIQUE_HPEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAIGet_UNIQUE_HP(btlAISelectNode *, unsigned int argno, unsigned int uid)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAIGet_UNIQUE_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAIGet_UNIQUE_SUPPORT(btlAISelectNode *, unsigned int argno, unsigned int uid)
-INCLUDE_ASM(btlAICommandCheckUniHojo2); // __int64 btlAICommandCheckUniHojo2(btlAICommandActionPtr *, unsigned int, int)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_ATTACKEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAIGet_UNIQUE_ATTACK(btlAISelectNode *, unsigned int argno, unsigned int uid)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_RESISTEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAIGet_UNIQUE_RESIST(btlAISelectNode *, unsigned int argno, unsigned int uid)
-INCLUDE_ASM(btlAICommandGetUnique); // __int64 btlAICommandGetUnique(btlAICommandActionPtr *, int, int)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAIGet_UNIQUE_HPMINEN3gfw12SmartPointerINS_6ActionEEEjt); // __int64 btl::ai::AICommand::btlAIGet_UNIQUE_HPMIN(btlAICommandActionContextRef *, _QWORD *a2, char a3)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_UNIQUE_WEAKEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_WEAK(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UNIQUE_WEAK_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_WEAK_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_WEAK_DOWNEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_WEAK_DOWN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UNIQUE_WEAK_HPMINEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_WEAK_HPMIN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand32btlAIGet_UNIQUE_WEAK_HPMIN_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_WEAK_HPMIN_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAIGet_UNIQUE_WEAK_HPMIN_DOWNEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_WEAK_HPMIN_DOWN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_HIT_HPMINEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_HIT_HPMIN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAIGet_UNIQUE_HIT_HPMIN_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_HIT_HPMIN_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAIGet_UNIQUE_HIT_HPMIN_DOWNEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_HIT_HPMIN_DOWN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand34btlAIGet_UNIQUE_BEST_ELEMENT_SKILLEN3gfw12SmartPointerINS_6ActionEEEjjsi); // int btl::ai::AICommand::btlAIGet_UNIQUE_BEST_ELEMENT_SKILL(btlAISelectNode *, unsigned int argno, unsigned int uid, __int16 chkAttr, int pri)
-INCLUDE_ASM(btlAICommandGetUniqueAppoint); // __int64 btlAICommandGetUniqueAppoint()
-INCLUDE_ASM(_ZN3btl2ai9AICommand34btlAIGet_UNIQUE_WEAK_ELEMENT_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj); // int btl::ai::AICommand::btlAIGet_UNIQUE_WEAK_ELEMENT_SKILL(btlAISelectNode *, unsigned int argno, unsigned int uid)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_UNIQUE_HEROEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAIGet_UNIQUE_HERO(btlAICommandActionContextRef *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAIGet_UNIQUE_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_ELEMENT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAIGet_UNIQUE_ELEMENT_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_ELEMENT_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAIGet_UNIQUE_ELEMENT_DOWNEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_ELEMENT_DOWN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAIGet_UNIQUE_ALLY_CONDITIONEN3gfw12SmartPointerINS_6ActionEEEiij); // int btl::ai::AICommand::btlAIGet_UNIQUE_ALLY_CONDITION(btlAICommandActionContextRef *, int minhp, int maxhp, unsigned int bad)
-INCLUDE_ASM(btlAICommandGetUniqueAllySupportOff); // __int64 btlAICommandGetUniqueAllySupportOff(btlAICommandActionPtr *, __int64, __int64, __int64)
-INCLUDE_ASM(btlAICommandGetUniHojo2OffAllyList); // __int64 btlAICommandGetUniHojo2OffAllyList(btlAICommandActionPtr *, __int64, __int64, __int64)
-INCLUDE_ASM(btlAICommandGetUniHojo2OffFr); // __int64 btlAICommandGetUniHojo2OffFr(btlAICommandActionPtr *, __int64, __int64, __int64)
-INCLUDE_ASM(btlAICommandGetUniqueEnemySupportOff); // __int64 btlAICommandGetUniqueEnemySupportOff(btlAICommandActionPtr *, __int64, __int64, __int64)
-INCLUDE_ASM(btlAICommandGetUniHojo2OffEnemyList); // __int64 btlAICommandGetUniHojo2OffEnemyList(btlAICommandActionPtr *, __int64, __int64, __int64)
-INCLUDE_ASM(btlAICommandGetUniHojo2OffEn); // __int64 btlAICommandGetUniHojo2OffEn(btlAICommandActionPtr *, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN3btl2ai9AICommand32btlAIGet_UNIQUE_ENEMY_MOST_LEVELEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_ENEMY_MOST_LEVEL(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand42btlAIGet_UNIQUE_ENEMY_ELEMHIT_MOST_LVANDHPEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_ENEMY_ELEMHIT_MOST_LVANDHP(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAIGet_UNIQUE_ENEMY_NELEMHITEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_ENEMY_NELEMHIT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAIGet_NUM_ENEMY_ELEMHIT_NBADEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_NUM_ENEMY_ELEMHIT_NBAD(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandGetUniqueMyId); // __int64 btlAICommandGetUniqueMyId(btlAICommandUniqueIdArg *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAIGet_UNIQUE_MAXHPEN3gfw12SmartPointerINS_6ActionEEEjj); // int btl::ai::AICommand::btlAIGet_UNIQUE_MAXHP(btlAISelectNode *, unsigned int argno, unsigned int uid)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_CURRENTHPEN3gfw12SmartPointerINS_6ActionEEEjj); // int btl::ai::AICommand::btlAIGet_UNIQUE_CURRENTHP(btlAISelectNode *, unsigned int argno, unsigned int uid)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAIGet_UNIQUE_NEXT_IDEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_NEXT_ID(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UNIQUE_ALLY_ORDEREN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_ALLY_ORDER(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_MAX_SPEN3gfw12SmartPointerINS_6ActionEEEjj); // int btl::ai::AICommand::btlAIGet_UNIQUE_MAX_SP(btlAISelectNode *, unsigned int argno, unsigned int uid)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UNIQUE_CURRENT_SPEN3gfw12SmartPointerINS_6ActionEEEjj); // int btl::ai::AICommand::btlAIGet_UNIQUE_CURRENT_SP(btlAISelectNode *, unsigned int argno, unsigned int uid)
-INCLUDE_ASM(_ZN3btl2ai9AICommand32btlAIGet_UNIQUE_ENEMY_SUPPORT_ONEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_ENEMY_SUPPORT_ON(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandGetUniqueHojo2OnEn); // __int64 btlAICommandGetUniqueHojo2OnEn(btlAICommandActionPtr *, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAIGet_UNIQUE_ENEMY_REFLECTEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_ENEMY_REFLECT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAIGet_UNIQUE_ENEMY_ABSORBEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_ENEMY_ABSORB(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAIGet_UNIQUE_ENEMY_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_ENEMY_NULLIFY(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAIGet_UNIQUE_ENEMY_RESISTEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_ENEMY_RESIST(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UNIQUE_WEAK_HPMAXEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_WEAK_HPMAX(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand32btlAIGet_UNIQUE_WEAK_HPMAX_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_WEAK_HPMAX_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAIGet_UNIQUE_WEAK_HPMAX_DOWNEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_WEAK_HPMAX_DOWN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_BAD_HPMAXEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_BAD_HPMAX(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_BAD_HPMINEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_BAD_HPMIN(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_RANDOMEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_RANDOM(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandCheckBoss); // __int64 btlAICommandCheckBoss()
-INCLUDE_ASM(btlAICommandDebugPrintTargetUnitId); // __int64 btlAICommandDebugPrintTargetUnitId(btlAICommandDebugContextRef *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18CheckInvalidTargetEN3gfw12SmartPointerINS_6ActionEEES5_); // char btl::ai::AICommand::CheckInvalidTarget(void *action, void *target)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18CheckActionPtrAllyEN3gfw12SmartPointerINS_6ActionEEES5_); // char btl::ai::AICommand::CheckActionPtrAlly(btlAICommandActionContextRef *, btlAICommandActionContextRef *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22CheckActionPtrOpponentEN3gfw12SmartPointerINS_6ActionEEES5_); // char btl::ai::AICommand::CheckActionPtrOpponent(btlAICommandActionContextRef *, btlAICommandActionContextRef *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ISENEMYEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ISENEMY(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAISet_BADSTATUSEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAISet_BADSTATUS(void *action, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIChange_CAMERA_FIXEN3gfw12SmartPointerINS_6ActionEEEP13_VmathVector3S7_f); // char btl::ai::AICommand::btlAIChange_CAMERA_FIX(btlAICommandActionContextRef *, _VmathVector3 *eye, _VmathVector3 *target, long double roll)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAISet_CAMERA_ANM_SEN3gfw12SmartPointerINS_6ActionEEEP13_VmathVector3S7_f); // char btl::ai::AICommand::btlAISet_CAMERA_ANM_S(btlAICommandActionContextRef *, _VmathVector3 *eye, _VmathVector3 *target, long double roll)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAISet_CAMERA_ANM_EEN3gfw12SmartPointerINS_6ActionEEEP13_VmathVector3S7_f); // char btl::ai::AICommand::btlAISet_CAMERA_ANM_E(btlAICommandActionContextRef *, _VmathVector3 *eye, _VmathVector3 *target, long double roll)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAISet_CAMERA_ANM_TIMEEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAISet_CAMERA_ANM_TIME(btlAICommandActionContextRef *, unsigned int time)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIChange_CAMERA_ANMEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAIChange_CAMERA_ANM(btlAICommandActionContextRef *, unsigned int value)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAISet_CAMERA_ANM_TYPEEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAISet_CAMERA_ANM_TYPE(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_SKILLUSABLEEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_SKILLUSABLE(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAIGet_ATTRBUTE_SKILLEN3gfw12SmartPointerINS_6ActionEEEji); // int btl::ai::AICommand::btlAIGet_ATTRBUTE_SKILL(btlAICommandActionContextRef *, unsigned int attr, int pri)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_PLAYER_IDEN3gfw12SmartPointerINS_6ActionEEEi); // char btl::ai::AICommand::btlAICheck_PLAYER_ID(btlAICommandActionContextRef *, int uid)
-INCLUDE_ASM(_ZN3btl2ai9AICommand40btlAIAction_UNIQUE_BEST_ATTACK_SKILL_ALLEN3gfw12SmartPointerINS_6ActionEEEi); // char btl::ai::AICommand::btlAIAction_UNIQUE_BEST_ATTACK_SKILL_ALL(btlAICommandListHead *, int area)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_MY_NORMALEN3gfw12SmartPointerINS_6ActionEEEi); // char btl::ai::AICommand::btlAICheck_MY_NORMAL(btlAICommandActionContextRef *, int attr)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_MY_BAD_OFFEN3gfw12SmartPointerINS_6ActionEEEjc); // __int64 btl::ai::AICommand::btlAICheck_MY_BAD_OFF(btlAICommandActionContextRef *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_UNINOBADOFFEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNINOBADOFF(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAIGet_FIRST_ACTIONEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_FIRST_ACTION(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ALLY_AVERAGE_SPEN3gfw12SmartPointerINS_6ActionEEEi); // char btl::ai::AICommand::btlAICheck_ALLY_AVERAGE_SP(btlAICommandActionContextRef *, int argno)
-INCLUDE_ASM(btlAICommandSetAddFaceAnim); // __int64 btlAICommandSetAddFaceAnim(btlAICommandActionContextRef *, int, long double)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAISet_ENEMYID_AFFINITYEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAISet_ENEMYID_AFFINITY(btlAISelectNode *, unsigned int argno, unsigned int id)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_ENEMYID_AFFINITYEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_ENEMYID_AFFINITY(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_HPEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_HP(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_HPEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_HP(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_HP_OEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_HP_O(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ALLY_HPEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_HP(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAICheck_ENEMY_HPEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_HP(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_ENEMY_HP_OEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_HP_O(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_SPEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_SP(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_SPEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_SP(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_LV_OEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_LV_O(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_LV_OEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_LV_O(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_ALLY_LV_OEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_LV_O(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_ENEMY_LV_OEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_LV_O(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_ALLY_COUNTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_COUNT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ENEMY_COUNTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_COUNT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand14btlAICheck_BADEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAICheck_BAD(btlAISelectNode *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand14btlAICheck_BADEN3gfw12SmartPointerINS_6ActionEEEjc); // __int64 btl::ai::AICommand::btlAICheck_BAD(btlAICommandActionContextRef *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAICheck_ALLY_BADEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_BAD(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_ENEMY_BADEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_BAD(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandCheckEnemyBad); // __int64 btlAICommandCheckEnemyBad(btlAICommandBadCheckContextRef *, unsigned int)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ALLY_IDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_ID(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAICheck_ENEMY_IDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_ID(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_ESCAPEEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ESCAPE(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_ESCAPEEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_ESCAPE(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_SUMMONEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAICheck_SUMMON(btlAISelectNode *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAICheck_PREEMPTIVE_ATTACKEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_PREEMPTIVE_ATTACK(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAICheck_PREEMPTIVE_ATTACKEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_PREEMPTIVE_ATTACK(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAICheck_SUPPORT(btlAISelectNode *, __int64 a2, long double a3)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEjc); // __int64 btl::ai::AICommand::btlAICheck_SUPPORT(btlAICommandActionContextRef *, __int64 a2, long double a3)
-INCLUDE_ASM(btlAICommandCheckMyHojo2); // __int64 btlAICommandCheckMyHojo2(btlAICommandActionPtr *)
-INCLUDE_ASM(btlAICommandCheckSupportAppoint); // __int64 btlAICommandCheckSupportAppoint(gfw::SmartPointer *, _QWORD, _QWORD)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ALLY_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_SUPPORT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandCheckFrHojo2); // __int64 btlAICommandCheckFrHojo2(btlAICommandActionPtr *, __int64)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ENEMY_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_SUPPORT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandCheckEnHojo2); // __int64 btlAICommandCheckEnHojo2(btlAICommandActionPtr *, __int64)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_REFLECTEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAICheck_REFLECT(btlAISelectNode *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_REFLECTEN3gfw12SmartPointerINS_6ActionEEEjc); // __int64 btl::ai::AICommand::btlAICheck_REFLECT(btlAICommandActionContextRef *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ALLY_REFLECTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_REFLECT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ENEMY_REFLECTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_REFLECT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_ABSORBEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAICheck_ABSORB(btlAISelectNode *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_ABSORBEN3gfw12SmartPointerINS_6ActionEEEjc); // __int64 btl::ai::AICommand::btlAICheck_ABSORB(btlAICommandActionContextRef *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ALLY_ABSORBEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_ABSORB(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ENEMY_ABSORBEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_ABSORB(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAICheck_NULLIFY(btlAISelectNode *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEjc); // __int64 btl::ai::AICommand::btlAICheck_NULLIFY(btlAICommandActionContextRef *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ALLY_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_NULLIFY(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ENEMY_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_NULLIFY(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_WEAKEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAICheck_WEAK(btlAISelectNode *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_WEAKEN3gfw12SmartPointerINS_6ActionEEEjc); // __int64 btl::ai::AICommand::btlAICheck_WEAK(btlAICommandActionContextRef *, __int64 a2)
-INCLUDE_ASM(btlAICommandCheckWeakAffinity); // __int64 btlAICommandCheckWeakAffinity(gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_ALLY_WEAKEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_WEAK(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_ENEMY_WEAKEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_WEAK(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandCheckFrHojo2Flag); // __int64 btlAICommandCheckFrHojo2Flag(btlAICommandActionPtr *, __int64)
-INCLUDE_ASM(btlAICommandCheckEnHojo2Flag); // __int64 btlAICommandCheckEnHojo2Flag(btlAICommandActionPtr *, __int64)
-INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_PREVIOUS_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_PREVIOUS_ELEMENT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_PREVIOUS_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_PREVIOUS_ELEMENT(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand32btlAICheck_ALLY_PREVIOUS_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_PREVIOUS_ELEMENT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand33btlAICheck_ENEMY_PREVIOUS_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_PREVIOUS_ELEMENT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_PREVIOUS_SKILLEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_PREVIOUS_SKILL(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_PREVIOUS_SKILLEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_PREVIOUS_SKILL(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAICheck_ALLY_PREVIOUS_SKILLEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_PREVIOUS_SKILL(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAICheck_ENEMY_PREVIOUS_SKILLEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_PREVIOUS_SKILL(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAICheck_PREVIOUS_GROUP_SKILLEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_PREVIOUS_GROUP_SKILL(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAICheck_PREVIOUS_GROUP_SKILLEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_PREVIOUS_GROUP_SKILL(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand36btlAICheck_ALLY_PREVIOUS_GROUP_SKILLEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_PREVIOUS_GROUP_SKILL(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand37btlAICheck_ENEMY_PREVIOUS_GROUP_SKILLEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_PREVIOUS_GROUP_SKILL(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_TURNEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_TURN(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_TURN_OEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_TURN_O(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_LEARN_CURE_SKILLEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_LEARN_CURE_SKILL(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_LEARN_CURE_SKILLEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_LEARN_CURE_SKILL(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_MOREEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_MORE(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_MOREEN3gfw12SmartPointerINS_6ActionEEEjc); // __int64 btl::ai::AICommand::btlAICheck_MORE(btlAICommandActionContextRef *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAICheck_ALLY_REFLECT_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_REFLECT_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAICheck_ENEMY_REFLECT_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_REFLECT_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAICheck_ALLY_ABSORB_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_ABSORB_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAICheck_ENEMY_ABSORB_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_ABSORB_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAICheck_ALLY_NULLIFY_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_NULLIFY_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAICheck_ENEMY_NULLIFY_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_NULLIFY_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ALLY_WEAK_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_WEAK_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ENEMY_WEAK_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_WEAK_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_ID_ALLY_HPEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_HP(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_ID_ALLY_SPEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_SP(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ID_ALLY_LV_OEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_LV_O(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ID_ALLY_BADEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_BAD(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ID_ALLY_BAD_ALLEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_BAD_ALL(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ID_ALLY_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_SUPPORT(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(btlAICommandCheckFrIdHojo2); // __int64 btlAICommandCheckFrIdHojo2(btlAICommandActionPtr *, unsigned int, unsigned int)
-INCLUDE_ASM(btlAICommandCheckFalseStub); // __int64 btlAICommandCheckFalseStub()
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ID_ALLY_REFLECTEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_REFLECT(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_ID_ALLY_ABSORBEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_ABSORB(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ID_ALLY_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_NULLIFY(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ID_ALLY_WEAKEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_WEAK(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand35btlAICheck_ID_ALLY_PREVIOUS_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_PREVIOUS_ELEMENT(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand33btlAICheck_ID_ALLY_PREVIOUS_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_PREVIOUS_SKILL(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand39btlAICheck_ID_ALLY_PREVIOUS_GROUP_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_PREVIOUS_GROUP_SKILL(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand35btlAICheck_ID_ALLY_LEARN_CURE_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ALLY_LEARN_CURE_SKILL(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ID_ENEMY_HPEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ENEMY_HP(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ID_ENEMY_SPEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ENEMY_SP(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ID_ENEMY_LV_OEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ENEMY_LV_O(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ID_ENEMY_BADEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ENEMY_BAD(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(btlAICommandCheckIdEnemyBadAll); // __int64 btlAICommandCheckIdEnemyBadAll()
-INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ID_ENEMY_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ENEMY_SUPPORT(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(btlAICommandCheckEnIdHojo2); // __int64 btlAICommandCheckEnIdHojo2(btlAICommandActionPtr *, unsigned int, unsigned int)
-INCLUDE_ASM(btlAICommandCheckFalseAux); // __int64 btlAICommandCheckFalseAux()
-INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ID_ENEMY_REFLECTEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ENEMY_REFLECT(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ID_ENEMY_ABSORBEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ENEMY_ABSORB(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ID_ENEMY_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ENEMY_NULLIFY(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ID_ENEMY_WEAKEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ENEMY_WEAK(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand36btlAICheck_ID_ENEMY_PREVIOUS_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ENEMY_PREVIOUS_ELEMENT(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand34btlAICheck_ID_ENEMY_PREVIOUS_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ENEMY_PREVIOUS_SKILL(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand40btlAICheck_ID_ENEMY_PREVIOUS_GROUP_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ENEMY_PREVIOUS_GROUP_SKILL(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand36btlAICheck_ID_ENEMY_LEARN_CURE_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_ID_ENEMY_LEARN_CURE_SKILL(btlAISelectNode *, unsigned int argno, unsigned int charaId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_IDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ID(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_IDEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_ID(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand14btlAICheck_UIDEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_UID(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ALLY_AVERAGE_HPEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ALLY_AVERAGE_HP(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ENEMY_AVERAGE_HPEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENEMY_AVERAGE_HP(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ENABLE_SKILLEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ENABLE_SKILL(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ENABLE_SKILLEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_ENABLE_SKILL(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ELEMENT_SKILLEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ELEMENT_SKILL(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ELEMENT_SKILLEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_ELEMENT_SKILL(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_ELEMENT_HITSUBEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_ELEMENT_HITSUB(btlAICommandActionContextRef *, unsigned int argno, char support)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ELEMENT_HITEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ELEMENT_HIT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ELEMENT_HITEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_ELEMENT_HIT(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_ELEMENT_RESISTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ELEMENT_RESIST(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_ELEMENT_RESISTEN3gfw12SmartPointerINS_6ActionEEEjc); // __int64 btl::ai::AICommand::btlAICheck_ELEMENT_RESIST(btlAICommandActionContextRef *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ELEMENT_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAICheck_ELEMENT_NULLIFY(btlAISelectNode *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ELEMENT_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEjc); // __int64 btl::ai::AICommand::btlAICheck_ELEMENT_NULLIFY(btlAICommandActionContextRef *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ANALYZEEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_ANALYZE(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ANALYZEEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_ANALYZE(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_DOWNEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_DOWN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_DOWNEN3gfw12SmartPointerINS_6ActionEEEjc); // __int64 btl::ai::AICommand::btlAICheck_DOWN(btlAICommandActionContextRef *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_SLIPEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAICheck_SLIP(btlAISelectNode *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAICheck_COMPARE_ENEMY_LEVELEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_COMPARE_ENEMY_LEVEL(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAICheck_COMPARE_ENEMY_LEVELEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_COMPARE_ENEMY_LEVEL(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_WALLEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_WALL(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_WALLEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_WALL(btlAICommandActionContextRef *, unsigned int argno, char future)
-INCLUDE_ASM(btlAICommandCheckWall); // bool btlAICommandCheckWall(btlAICommandActionPtr *, unsigned int)
-s64 btlAICommandCheckNone()
+
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAIGet_AFFINITYEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAIGet_ALLY_TURNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAIGet_ENEMY_TURNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAIGet_ALLY_SUPPORT_ONEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandGetFrHojo2On);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_ALLY_SUPPORT_OFFEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandGetFrHojo2Off);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_ENEMY_SUPPORT_ONEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandGetEnemySupportOff);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_ENEMY_SUPPORT_OFFEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_ALLY_BAD_ONEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAIGet_ENEMY_BAD_ONEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAIGet_ALLY_AVERAGE_LVEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_ENEMY_AVERAGE_LVEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_SKILL_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAIGet_ALLY_COUNTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_ENEMY_COUNTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandGetBullet);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAIGet_UNIQUE_HPEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAIGet_UNIQUE_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(btlAICommandCheckUniHojo2);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_ATTACKEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_RESISTEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(btlAICommandGetUnique);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAIGet_UNIQUE_HPMINEN3gfw12SmartPointerINS_6ActionEEEjt);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_UNIQUE_WEAKEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UNIQUE_WEAK_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_WEAK_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UNIQUE_WEAK_HPMINEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand32btlAIGet_UNIQUE_WEAK_HPMIN_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAIGet_UNIQUE_WEAK_HPMIN_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_HIT_HPMINEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAIGet_UNIQUE_HIT_HPMIN_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAIGet_UNIQUE_HIT_HPMIN_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand34btlAIGet_UNIQUE_BEST_ELEMENT_SKILLEN3gfw12SmartPointerINS_6ActionEEEjjsi);
+INCLUDE_ASM(btlAICommandGetUniqueAppoint);
+INCLUDE_ASM(_ZN3btl2ai9AICommand34btlAIGet_UNIQUE_WEAK_ELEMENT_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_UNIQUE_HEROEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAIGet_UNIQUE_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAIGet_UNIQUE_ELEMENT_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAIGet_UNIQUE_ELEMENT_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAIGet_UNIQUE_ALLY_CONDITIONEN3gfw12SmartPointerINS_6ActionEEEiij);
+INCLUDE_ASM(btlAICommandGetUniqueAllySupportOff);
+INCLUDE_ASM(btlAICommandGetUniHojo2OffAllyList);
+INCLUDE_ASM(btlAICommandGetUniHojo2OffFr);
+INCLUDE_ASM(btlAICommandGetUniqueEnemySupportOff);
+INCLUDE_ASM(btlAICommandGetUniHojo2OffEnemyList);
+INCLUDE_ASM(btlAICommandGetUniHojo2OffEn);
+INCLUDE_ASM(_ZN3btl2ai9AICommand32btlAIGet_UNIQUE_ENEMY_MOST_LEVELEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand42btlAIGet_UNIQUE_ENEMY_ELEMHIT_MOST_LVANDHPEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAIGet_UNIQUE_ENEMY_NELEMHITEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAIGet_NUM_ENEMY_ELEMHIT_NBADEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandGetUniqueMyId);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAIGet_UNIQUE_MAXHPEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_CURRENTHPEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAIGet_UNIQUE_NEXT_IDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UNIQUE_ALLY_ORDEREN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_MAX_SPEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UNIQUE_CURRENT_SPEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand32btlAIGet_UNIQUE_ENEMY_SUPPORT_ONEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandGetUniqueHojo2OnEn);
+INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAIGet_UNIQUE_ENEMY_REFLECTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAIGet_UNIQUE_ENEMY_ABSORBEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAIGet_UNIQUE_ENEMY_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAIGet_UNIQUE_ENEMY_RESISTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UNIQUE_WEAK_HPMAXEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand32btlAIGet_UNIQUE_WEAK_HPMAX_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAIGet_UNIQUE_WEAK_HPMAX_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_BAD_HPMAXEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_BAD_HPMINEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_RANDOMEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandCheckBoss);
+INCLUDE_ASM(btlAICommandDebugPrintTargetUnitId);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18CheckInvalidTargetEN3gfw12SmartPointerINS_6ActionEEES5_);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18CheckActionPtrAllyEN3gfw12SmartPointerINS_6ActionEEES5_);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22CheckActionPtrOpponentEN3gfw12SmartPointerINS_6ActionEEES5_);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ISENEMYEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAISet_BADSTATUSEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIChange_CAMERA_FIXEN3gfw12SmartPointerINS_6ActionEEEP13_VmathVector3S7_f);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAISet_CAMERA_ANM_SEN3gfw12SmartPointerINS_6ActionEEEP13_VmathVector3S7_f);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAISet_CAMERA_ANM_EEN3gfw12SmartPointerINS_6ActionEEEP13_VmathVector3S7_f);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAISet_CAMERA_ANM_TIMEEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIChange_CAMERA_ANMEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAISet_CAMERA_ANM_TYPEEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_SKILLUSABLEEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAIGet_ATTRBUTE_SKILLEN3gfw12SmartPointerINS_6ActionEEEji);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_PLAYER_IDEN3gfw12SmartPointerINS_6ActionEEEi);
+INCLUDE_ASM(_ZN3btl2ai9AICommand40btlAIAction_UNIQUE_BEST_ATTACK_SKILL_ALLEN3gfw12SmartPointerINS_6ActionEEEi);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_MY_NORMALEN3gfw12SmartPointerINS_6ActionEEEi);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_MY_BAD_OFFEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_UNINOBADOFFEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAIGet_FIRST_ACTIONEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ALLY_AVERAGE_SPEN3gfw12SmartPointerINS_6ActionEEEi);
+INCLUDE_ASM(btlAICommandSetAddFaceAnim);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAISet_ENEMYID_AFFINITYEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_ENEMYID_AFFINITYEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_HPEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_HPEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_HP_OEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ALLY_HPEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAICheck_ENEMY_HPEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_ENEMY_HP_OEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_SPEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_SPEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_LV_OEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_LV_OEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_ALLY_LV_OEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_ENEMY_LV_OEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_ALLY_COUNTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ENEMY_COUNTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand14btlAICheck_BADEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand14btlAICheck_BADEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAICheck_ALLY_BADEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_ENEMY_BADEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandCheckEnemyBad);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ALLY_IDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAICheck_ENEMY_IDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_ESCAPEEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_ESCAPEEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_SUMMONEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAICheck_PREEMPTIVE_ATTACKEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAICheck_PREEMPTIVE_ATTACKEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(btlAICommandCheckMyHojo2);
+INCLUDE_ASM(btlAICommandCheckSupportAppoint);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ALLY_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandCheckFrHojo2);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ENEMY_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandCheckEnHojo2);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_REFLECTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_REFLECTEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ALLY_REFLECTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ENEMY_REFLECTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_ABSORBEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_ABSORBEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ALLY_ABSORBEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ENEMY_ABSORBEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ALLY_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ENEMY_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_WEAKEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_WEAKEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(btlAICommandCheckWeakAffinity);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_ALLY_WEAKEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_ENEMY_WEAKEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandCheckFrHojo2Flag);
+INCLUDE_ASM(btlAICommandCheckEnHojo2Flag);
+INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_PREVIOUS_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_PREVIOUS_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand32btlAICheck_ALLY_PREVIOUS_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand33btlAICheck_ENEMY_PREVIOUS_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_PREVIOUS_SKILLEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_PREVIOUS_SKILLEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAICheck_ALLY_PREVIOUS_SKILLEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAICheck_ENEMY_PREVIOUS_SKILLEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAICheck_PREVIOUS_GROUP_SKILLEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAICheck_PREVIOUS_GROUP_SKILLEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand36btlAICheck_ALLY_PREVIOUS_GROUP_SKILLEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand37btlAICheck_ENEMY_PREVIOUS_GROUP_SKILLEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_TURNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_TURN_OEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_LEARN_CURE_SKILLEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_LEARN_CURE_SKILLEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_MOREEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_MOREEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAICheck_ALLY_REFLECT_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAICheck_ENEMY_REFLECT_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAICheck_ALLY_ABSORB_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAICheck_ENEMY_ABSORB_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAICheck_ALLY_NULLIFY_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAICheck_ENEMY_NULLIFY_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ALLY_WEAK_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ENEMY_WEAK_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_ID_ALLY_HPEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_ID_ALLY_SPEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ID_ALLY_LV_OEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ID_ALLY_BADEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ID_ALLY_BAD_ALLEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ID_ALLY_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(btlAICommandCheckFrIdHojo2);
+INCLUDE_ASM(btlAICommandCheckFalseStub);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ID_ALLY_REFLECTEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_ID_ALLY_ABSORBEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ID_ALLY_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ID_ALLY_WEAKEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand35btlAICheck_ID_ALLY_PREVIOUS_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand33btlAICheck_ID_ALLY_PREVIOUS_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand39btlAICheck_ID_ALLY_PREVIOUS_GROUP_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand35btlAICheck_ID_ALLY_LEARN_CURE_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ID_ENEMY_HPEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ID_ENEMY_SPEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ID_ENEMY_LV_OEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ID_ENEMY_BADEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(btlAICommandCheckIdEnemyBadAll);
+INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ID_ENEMY_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(btlAICommandCheckEnIdHojo2);
+INCLUDE_ASM(btlAICommandCheckFalseAux);
+INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ID_ENEMY_REFLECTEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ID_ENEMY_ABSORBEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ID_ENEMY_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ID_ENEMY_WEAKEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand36btlAICheck_ID_ENEMY_PREVIOUS_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand34btlAICheck_ID_ENEMY_PREVIOUS_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand40btlAICheck_ID_ENEMY_PREVIOUS_GROUP_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand36btlAICheck_ID_ENEMY_LEARN_CURE_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_IDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_IDEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand14btlAICheck_UIDEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ALLY_AVERAGE_HPEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ENEMY_AVERAGE_HPEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ENABLE_SKILLEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ENABLE_SKILLEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ELEMENT_SKILLEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_ELEMENT_SKILLEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_ELEMENT_HITSUBEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ELEMENT_HITEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_ELEMENT_HITEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_ELEMENT_RESISTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_ELEMENT_RESISTEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ELEMENT_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ELEMENT_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ANALYZEEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ANALYZEEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_DOWNEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_SLIPEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAICheck_COMPARE_ENEMY_LEVELEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAICheck_COMPARE_ENEMY_LEVELEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_WALLEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_WALLEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(btlAICommandCheckWall);
+
+s32 btlAICommandCheckNone()
 {
     return 1;
 }
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_NONEEN3gfw12SmartPointerINS_6ActionEEEjc); // char btl::ai::AICommand::btlAICheck_NONE(btlAISelectNode *, unsigned int argno, char future)
-INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_FORMATION_NORMALEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAICheck_FORMATION_NORMAL(btlAICommandActionContextRef *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_FORMATION_PINCHEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_FORMATION_PINCH(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAICheck_FORMATION_ADVANTAGEEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_FORMATION_ADVANTAGE(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_MYIDEN3gfw12SmartPointerINS_6ActionEEEjj); // char btl::ai::AICommand::btlAICheck_MYID(btlAICommandActionContextRef *, unsigned int argno1, unsigned int argno2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAIGet_MYATTRATTACKEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_MYATTRATTACK(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_NOANALYZEEN3gfw12SmartPointerINS_6ActionEEEj); // int btl::ai::AICommand::btlAIGet_UNIQUE_NOANALYZE(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_TURN_EQUALEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_TURN_EQUAL(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_TURN_DIVIEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_TURN_DIVI(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_NOTBADEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAICheck_NOTBAD(btlAISelectNode *, __int64 a2)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_NOTALLY_BADEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_NOTALLY_BAD(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_NOTENEMY_BADEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_NOTENEMY_BAD(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_NOTSUPPORTEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::ai::AICommand::btlAICheck_NOTSUPPORT(btlAISelectNode *, __int64 a2, long double a3)
-INCLUDE_ASM(btlAICommandCheckNotMyHojo2); // bool btlAICommandCheckNotMyHojo2(btlAICommandActionPtr *actionPtr, __int64 supportId)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_NOTALLY_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_NOTALLY_SUPPORT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandCheckNotFrHojo2); // bool btlAICommandCheckNotFrHojo2(btlAICommandActionPtr *, __int64)
-INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_NOTENEMY_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_NOTENEMY_SUPPORT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandCheckNotEnHojo2); // bool btlAICommandCheckNotEnHojo2(btlAICommandActionPtr *, __int64)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_PREVIOUS_ATTACKEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_PREVIOUS_ATTACK(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_PREVIOUS_WAITEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAICheck_PREVIOUS_WAIT(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(btlAICommandIsTargetFlagSet); // bool btlAICommandIsTargetFlagSet(btlAICommandTargetFlagContextRef *)
-INCLUDE_ASM(btlAICommandIsActionFlagSet); // bool btlAICommandIsActionFlagSet(btlAICommandActionFlagQuery *)
-INCLUDE_ASM(btlAICommandIsCountWithinLimit); // bool btlAICommandIsCountWithinLimit(btlAICommandCountLimitQuery *, unsigned int)
-INCLUDE_ASM(btlAICommandCheckWallAny); // bool btlAICommandCheckWallAny(btlAICommandWallAnyQuery *, int)
-INCLUDE_ASM(btlAICommandIsNotPhysical); // bool btlAICommandIsNotPhysical(btlAICommandNotPhysicalQuery *)
-INCLUDE_ASM(btlAICommandIsFlagClear); // bool btlAICommandIsFlagClear()
-INCLUDE_ASM(btlAICommandCheckSupport); // bool btlAICommandCheckSupport(btlAICommandSupportQuery *, int)
-INCLUDE_ASM(btlAICommandIsAttrEqual); // bool btlAICommandIsAttrEqual(btlAICommandAttrEqualQuery *, int)
-INCLUDE_ASM(btlAICommandIsNotUnitMatch); // bool btlAICommandIsNotUnitMatch(btlAICommandUnitMatchQuery *, unsigned int)
-INCLUDE_ASM(btlAICommandCheckAllyBad); // bool btlAICommandCheckAllyBad(btlAICommandActionPtr *, unsigned int)
-INCLUDE_ASM(btlAICommandCheckOpponentBad); // bool btlAICommandCheckOpponentBad(btlAICommandActionPtr *, unsigned int)
-INCLUDE_ASM(btlAICommandCheckBadAny); // bool btlAICommandCheckBadAny(btlAICommandBadAnyQuery *, int)
-INCLUDE_ASM(btlAICommandCheckDeathMarch); // bool btlAICommandCheckDeathMarch(btlAICommandDeathMarchQuery *)
-INCLUDE_ASM(btlAICommandCheckUnstable); // bool btlAICommandCheckUnstable(btlAICommandUnstableQuery *)
-INCLUDE_ASM(btlAICommandCheckUnstableBad); // bool btlAICommandCheckUnstableBad(btlAICommandUnstableBadQuery *, unsigned int)
-INCLUDE_ASM(btlAICommandHasBadStatus); // __int64 btlAICommandHasBadStatus(gfw::SmartPointer *)
-INCLUDE_ASM(btlAICommandCheckUnstableNotBad); // bool btlAICommandCheckUnstableNotBad(btlAICommandUnstableNotBadQuery *, unsigned int)
-INCLUDE_ASM(btlAICommandHasNoBadStatus); // bool btlAICommandHasNoBadStatus(gfw::SmartPointer *)
-INCLUDE_ASM(btlAICommandCheckMyUnstable); // __int64 btlAICommandCheckMyUnstable(btlAICommandUnstableArgs *)
-INCLUDE_ASM(btlAICommandCheckUnstableUid); // __int64 btlAICommandCheckUnstableUid(btlAICommandUnstableUidArgs *, int)
-INCLUDE_ASM(btlAICommandChkHoumaNew); // __int64 btlAICommandChkHoumaNew(btlAICommandChkHoumaNewParam *)
-INCLUDE_ASM(btlAICommandChkHouma); // __int64 btlAICommandChkHouma(btlAICommandChkHoumaParam *)
-INCLUDE_ASM(btlAICommandChkGunKillEnemy); // __int64 btlAICommandChkGunKillEnemy(btlAICommandChkGunKillEnemyParam *)
-INCLUDE_ASM(btlAICommandChkSpAttack); // __int64 btlAICommandChkSpAttack(btlAICommandChkSpAttackParam *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAISkill_MOST_DAMAGE_SKILLEN3gfw12SmartPointerINS_6ActionEEES5_Pttt); // int btl::ai::AICommand::btlAISkill_MOST_DAMAGE_SKILL(btlAICommandActionContextRef *, btlAISelectNode *, unsigned __int16 *pList, unsigned __int16 count, unsigned __int16 pri)
-INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAISkill_BEST_ELEMENT_SKILLEN3gfw12SmartPointerINS_6ActionEEES5_si); // int btl::ai::AICommand::btlAISkill_BEST_ELEMENT_SKILL(btlAISelectNode *, btlAISelectNode *, __int16 chkAttr, int pri)
-INCLUDE_ASM(_ZN3btl2ai9AICommand12TargetRandomEPN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEE); // __int64 btl::ai::AICommand::TargetRandom(btlAICommandRandomArg *, char *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAITarget_AI_SELECTEN3gfw12SmartPointerINS_6ActionEEEjjtctPFcS5_jcE); // __int64 btl::ai::AICommand::btlAITarget_AI_SELECT(btlAISelectNode *, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7)
-INCLUDE_ASM(_ZN3btl2ai9AICommand14TargetAiRandomEPN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEE); // __int64 btl::ai::AICommand::TargetAiRandom(btlAICommandTargetSource *, btlAICommandRandomArg *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAITarget_AI_RANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_AI_RAND(btlAICommandRandTarget *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_HPMINEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_HPMIN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_HPMAXEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_HPMAX(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandTargetAiRandSelect); // __int64 btlAICommandTargetAiRandSelect(btlAICommandActionPtr *, long double)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_LVMINEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_LVMIN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_LVMAXEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_LVMAX(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_SPMAXEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_SPMAX(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAITarget_BADEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_BAD(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAITarget_NBADEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NBAD(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand14btlAITarget_IDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_ID(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAITarget_UIDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_UID(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand12TargetMyselfEv); // __int64 btl::ai::AICommand::TargetMyself(btlAICommandActionPtr *)
-INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAITarget_ALLYEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_ALLY(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAITarget_REFLECTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_REFLECT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAITarget_ABSORBEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_ABSORB(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAITarget_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NULLIFY(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAITarget_WEAKEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_WEAK(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAITarget_NREFLECTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NREFLECT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAITarget_NABSORBEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NABSORB(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAITarget_NNULLIFYEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NNULLIFY(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_NWEAKEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NWEAK(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAITarget_AI_RAND_REVEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_AI_RAND_REV(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAITarget_APPOINTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_APPOINT(void *action, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAITarget_DOWNEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_DOWN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAITarget_REFLECT_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_REFLECT_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAITarget_ABSORB_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_ABSORB_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAITarget_NULLIFY_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NULLIFY_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAITarget_WEAK_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_WEAK_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAITarget_NREFLECT_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NREFLECT_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAITarget_NABSORB_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NABSORB_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAITarget_NNULLIFY_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NNULLIFY_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAITarget_NWEAK_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NWEAK_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAITarget_REFLECT_DOWNEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_REFLECT_DOWN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAITarget_ABSORB_DOWNEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_ABSORB_DOWN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAITarget_NULLIFY_DOWNEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NULLIFY_DOWN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAITarget_WEAK_DOWNEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_WEAK_DOWN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAITarget_HIROEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_HIRO(btlAICommandActionContextRef *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAITarget_NIDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NID(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAITarget_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_SUPPORT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandTargetHojo2); // bool btlAICommandTargetHojo2(btlAICommandActionPtr *, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAITarget_NSUPPORTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_NSUPPORT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(btlAICommandTargetNotHojo2); // bool btlAICommandTargetNotHojo2(btlAICommandActionPtr *, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAITarget_ELEMENT_HITEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_ELEMENT_HIT(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAITarget_ELEMENT_HIT_STANDEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_ELEMENT_HIT_STAND(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAITarget_ELEMENT_HIT_DOWNEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_ELEMENT_HIT_DOWN(btlAISelectNode *, unsigned int argno)
-INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAITarget_ELEMENT_RESISTEN3gfw12SmartPointerINS_6ActionEEEj); // char btl::ai::AICommand::btlAITarget_ELEMENT_RESIST(btlAISelectNode *, unsigned int argno)
+
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_NONEEN3gfw12SmartPointerINS_6ActionEEEjc);
+INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_FORMATION_NORMALEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_FORMATION_PINCHEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAICheck_FORMATION_ADVANTAGEEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_MYIDEN3gfw12SmartPointerINS_6ActionEEEjj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAIGet_MYATTRATTACKEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_NOANALYZEEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_TURN_EQUALEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAICheck_TURN_DIVIEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAICheck_NOTBADEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAICheck_NOTALLY_BADEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_NOTENEMY_BADEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAICheck_NOTSUPPORTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandCheckNotMyHojo2);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_NOTALLY_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandCheckNotFrHojo2);
+INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_NOTENEMY_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandCheckNotEnHojo2);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_PREVIOUS_ATTACKEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_PREVIOUS_WAITEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandIsTargetFlagSet);
+INCLUDE_ASM(btlAICommandIsActionFlagSet);
+INCLUDE_ASM(btlAICommandIsCountWithinLimit);
+INCLUDE_ASM(btlAICommandCheckWallAny);
+INCLUDE_ASM(btlAICommandIsNotPhysical);
+INCLUDE_ASM(btlAICommandIsFlagClear);
+INCLUDE_ASM(btlAICommandCheckSupport);
+INCLUDE_ASM(btlAICommandIsAttrEqual);
+INCLUDE_ASM(btlAICommandIsNotUnitMatch);
+INCLUDE_ASM(btlAICommandCheckAllyBad);
+INCLUDE_ASM(btlAICommandCheckOpponentBad);
+INCLUDE_ASM(btlAICommandCheckBadAny);
+INCLUDE_ASM(btlAICommandCheckDeathMarch);
+INCLUDE_ASM(btlAICommandCheckUnstable);
+INCLUDE_ASM(btlAICommandCheckUnstableBad);
+INCLUDE_ASM(btlAICommandHasBadStatus);
+INCLUDE_ASM(btlAICommandCheckUnstableNotBad);
+INCLUDE_ASM(btlAICommandHasNoBadStatus);
+INCLUDE_ASM(btlAICommandCheckMyUnstable);
+INCLUDE_ASM(btlAICommandCheckUnstableUid);
+INCLUDE_ASM(btlAICommandChkHoumaNew);
+INCLUDE_ASM(btlAICommandChkHouma);
+INCLUDE_ASM(btlAICommandChkGunKillEnemy);
+INCLUDE_ASM(btlAICommandChkSpAttack);
+INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAISkill_MOST_DAMAGE_SKILLEN3gfw12SmartPointerINS_6ActionEEES5_Pttt);
+INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAISkill_BEST_ELEMENT_SKILLEN3gfw12SmartPointerINS_6ActionEEES5_si);
+INCLUDE_ASM(_ZN3btl2ai9AICommand12TargetRandomEPN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEE);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAITarget_AI_SELECTEN3gfw12SmartPointerINS_6ActionEEEjjtctPFcS5_jcE);
+INCLUDE_ASM(_ZN3btl2ai9AICommand14TargetAiRandomEPN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEE);
+INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAITarget_AI_RANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_HPMINEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_HPMAXEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandTargetAiRandSelect);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_LVMINEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_LVMAXEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_SPMAXEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAITarget_BADEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAITarget_NBADEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand14btlAITarget_IDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAITarget_UIDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand12TargetMyselfEv);
+INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAITarget_ALLYEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAITarget_REFLECTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAITarget_ABSORBEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAITarget_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAITarget_WEAKEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAITarget_NREFLECTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAITarget_NABSORBEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAITarget_NNULLIFYEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_NWEAKEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAITarget_AI_RAND_REVEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAITarget_APPOINTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAITarget_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand17btlAITarget_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAITarget_REFLECT_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAITarget_ABSORB_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAITarget_NULLIFY_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAITarget_WEAK_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAITarget_NREFLECT_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAITarget_NABSORB_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAITarget_NNULLIFY_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAITarget_NWEAK_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAITarget_REFLECT_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAITarget_ABSORB_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAITarget_NULLIFY_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAITarget_WEAK_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand16btlAITarget_HIROEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAITarget_NIDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAITarget_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandTargetHojo2);
+INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAITarget_NSUPPORTEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(btlAICommandTargetNotHojo2);
+INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAITarget_ELEMENT_HITEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand29btlAITarget_ELEMENT_HIT_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand28btlAITarget_ELEMENT_HIT_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
+INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAITarget_ELEMENT_RESISTEN3gfw12SmartPointerINS_6ActionEEEj);

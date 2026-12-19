@@ -1,32 +1,96 @@
 #include "include_asm.h"
 #include "app/field/fldCrowdUnitDest.h"
 
-INCLUDE_ASM(fldCrowdUnitEffectUpdate); // __int64 fldCrowdUnitEffectUpdate(fldCrossFadeTask *)
-INCLUDE_ASM(fldCrowdCtrlTaskFree); // __int64 fldCrowdCtrlTaskFree(gfdTask *)
-INCLUDE_ASM(fldCrowdUnitSetEnable); // void fldCrowdUnitSetEnable(fldResrcRecord_t *, char)
-INCLUDE_ASM(fldCrowdUnitIsActive); // bool fldCrowdUnitIsActive(fldResrcRecord_t *)
-INCLUDE_ASM(fldHitGetFrame); // __int64 fldHitGetFrame(fldHitFrame *)
-INCLUDE_ASM(fldCrowdUnitSetAttached); // void fldCrowdUnitSetAttached(fldResrcRecord_t *record, __int64 attach)
-INCLUDE_ASM(fldCrowdCtrlRemoveDest); // void fldCrowdCtrlRemoveDest(gfdItemArray *result)
-INCLUDE_ASM(fldCrowdUnitResetPlayState); // void fldCrowdUnitResetPlayState(fldResrcRecord_t *)
-INCLUDE_ASM(fldCrowdUnitSetMoveSpd); // void fldCrowdUnitSetMoveSpd(fldCrowdUnitNpc *, float)
-INCLUDE_ASM(fldCrowdUnitSetElemValue); // void fldCrowdUnitSetElemValue(fldCrowdUnitElemSetArg *, __int64)
-INCLUDE_ASM(fldCrowdUnitCheckCollision); // __int64 fldCrowdUnitCheckCollision(fldCrowdUnitCtrl *, float *, float *, _DWORD *)
-INCLUDE_ASM(fldCrowdUnitUpdateGroup); // __int64 fldCrowdUnitUpdateGroup(fldResrcRecord_t *, appResrcUnit **, int)
-INCLUDE_ASM(fldCrowdUnitQueueEntry); // __int64 fldCrowdUnitQueueEntry(gfdTask *, _QWORD, _VmathVector3 *, fldUnitCameraRotation *)
-INCLUDE_ASM(fldCrowdUnitUpdateDest); // void fldCrowdUnitUpdateDest(fldResrcRecord_t *, int, char)
-INCLUDE_ASM(fldCrowdUnitUpdateAllDest); // void fldCrowdUnitUpdateAllDest(fldResrcRecord_t *, fldMapDest_t *, int)
-INCLUDE_ASM(fldCrowdUnitUpdateDestList); // void fldCrowdUnitUpdateDestList(fldCrowdUnitDestCtrl *, fldMapDest_t *, int)
-INCLUDE_ASM(fldCrowdUnitSetPathVisible); // fldCrowdUnitVisible *fldCrowdUnitSetPathVisible(fldCrowdUnitVisible *result, int a2, char a3)
-INCLUDE_ASM(fldCrowdUnitSetPathVisibleAll); // fldCrowdUnitVisible *fldCrowdUnitSetPathVisibleAll(fldCrowdUnitVisible *result, char a2)
-INCLUDE_ASM(fldCrowdUnitIsMoveReady); // bool fldCrowdUnitIsMoveReady(fldResrcRecord_t *)
-INCLUDE_ASM(fldCrowdUnitSetBbEffectVisible); // void fldCrowdUnitSetBbEffectVisible(fldResrcRecord_t *, char)
-INCLUDE_ASM(fldSetFilterEnable); // void fldSetFilterEnable(fldDngFilter *, char)
-INCLUDE_ASM(fldCrowdUnitSetPathWait); // void fldCrowdUnitSetPathWait(unsigned int *, int, char)
-INCLUDE_ASM(fldCrowdUnitHasPending); // bool fldCrowdUnitHasPending(fldResrcRecord_t *, int)
-INCLUDE_ASM(fldLocalCheckCrowdPath); // __int64 fldLocalCheckCrowdPath(fldResrcRecord_t *, int)
-INCLUDE_ASM(fldCrowdUnitRepop); // void fldCrowdUnitRepop(fldResrcRecord_t *, int)
-INCLUDE_ASM(fldHitObjectResetParam); // void fldHitObjectResetParam(fldHitObjectWork *)
-INCLUDE_ASM(fldCrowdUnitSetDivNo); // void fldCrowdUnitSetDivNo(fldResrcRecord *, int)
-INCLUDE_ASM(fldCrowdUnitGetDivNo); // int fldCrowdUnitGetDivNo(fldDivNoRecord *)
-INCLUDE_ASM(fldCrowdUnitSetMessage); // void fldCrowdUnitSetMessage()
+INCLUDE_ASM(fldCrowdUnitEffectUpdate);
+INCLUDE_ASM(fldCrowdCtrlTaskFree);
+INCLUDE_ASM(fldCrowdUnitSetEnable);
+bool fldCrowdUnitIsActive(fldResrcRecord_t *pRecord)
+{
+    return (u32)pRecord->pEntry->partNum > 4;
+}
+
+INCLUDE_ASM(fldHitGetFrame);
+INCLUDE_ASM(fldCrowdUnitSetAttached);
+INCLUDE_ASM(fldCrowdCtrlRemoveDest);
+INCLUDE_ASM(fldCrowdUnitResetPlayState);
+#ifdef NON_MATCHING
+// 8/13 words differ
+void fldCrowdUnitSetMoveSpd(fldCrowdUnitNpc *pNpc, f32 speed)
+{
+    if (pNpc != NULL) {
+        f32 scale = (speed < 10.0f ? speed : 10.0f) * 1.2f;
+
+        if (speed < 0.0f) {
+            scale = 0.0f;
+        }
+        pNpc->pExtra->npcScale = scale;
+    }
+}
+#else
+INCLUDE_ASM(fldCrowdUnitSetMoveSpd);
+#endif
+
+INCLUDE_ASM(fldCrowdUnitSetElemValue);
+INCLUDE_ASM(fldCrowdUnitCheckCollision);
+INCLUDE_ASM(fldCrowdUnitUpdateGroup);
+INCLUDE_ASM(fldCrowdUnitQueueEntry);
+INCLUDE_ASM(fldCrowdUnitUpdateDest);
+INCLUDE_ASM(fldCrowdUnitUpdateAllDest);
+INCLUDE_ASM(fldCrowdUnitUpdateDestList);
+INCLUDE_ASM(fldCrowdUnitSetPathVisible);
+INCLUDE_ASM(fldCrowdUnitSetPathVisibleAll);
+INCLUDE_ASM(fldCrowdUnitIsMoveReady);
+#ifdef NON_MATCHING
+// 8/8 words differ
+void fldCrowdUnitSetBbEffectVisible(fldResrcRecord_t *pRecord, char visible)
+{
+    if (pRecord != NULL) {
+        s32 flag;
+
+        if (visible & 1) {
+            flag = 0;
+        } else {
+            flag = 0x800;
+        }
+        pRecord->pEntry->flags = (pRecord->pEntry->flags & 0xFFFFF7FF) | flag;
+    }
+}
+#else
+INCLUDE_ASM(fldCrowdUnitSetBbEffectVisible);
+#endif
+
+#ifdef NON_MATCHING
+// 8/8 words differ
+void fldSetFilterEnable(fldDngFilter *pFilter, char enable)
+{
+    if (pFilter != NULL) {
+        s32 flag;
+
+        if (enable & 1) {
+            flag = 0;
+        } else {
+            flag = 0x1000;
+        }
+        pFilter->pEntry->flags = (pFilter->pEntry->flags & 0xFFFFEFFF) | flag;
+    }
+}
+#else
+INCLUDE_ASM(fldSetFilterEnable);
+#endif
+
+INCLUDE_ASM(fldCrowdUnitSetPathWait);
+INCLUDE_ASM(fldCrowdUnitHasPending);
+INCLUDE_ASM(fldLocalCheckCrowdPath);
+INCLUDE_ASM(fldCrowdUnitRepop);
+INCLUDE_ASM(fldHitObjectResetParam);
+
+void fldCrowdUnitSetDivNo(fldResrcRecord *pRecord, s32 divNo)
+{
+    if (pRecord != NULL) {
+        pRecord->pExtra->value = divNo;
+    }
+}
+
+INCLUDE_ASM(fldCrowdUnitGetDivNo);
+
+INCLUDE_ASM(fldCrowdUnitSetMessage);

@@ -1,17 +1,28 @@
 #include "include_asm.h"
 #include "app/system/font/frFontIcon.h"
 
-INCLUDE_ASM(frFontIconGetItemIconIndex); // __int64 frFontIconGetItemIconIndex(__int64 item, __int64 flags)
-INCLUDE_ASM(frFontIconCheckItemEquip); // char frFontIconCheckItemEquip(int a_ItemID)
-INCLUDE_ASM(frFontIconGetSkillIconIndex); // int frFontIconGetSkillIconIndex(int a_SkillID)
-INCLUDE_ASM(frFontIconGetIndex); // int frFontIconGetIndex(unsigned __int16 a_Code)
-INCLUDE_ASM(frFontIconGetCode); // unsigned __int16 frFontIconGetCode(int a_IconIndex)
-INCLUDE_ASM(frFontIconGetTexParam); // char frFontIconGetTexParam(void **a_ppTexture, float *a_pTexU0, float *a_pTexV0, float *a_pTexU1, float *a_pTexV1, int a_IconIndex)
-INCLUDE_ASM(frFontIconGetSprite); // __int64 frFontIconGetSprite(__int64 a1)
-INCLUDE_ASM(frFontIconGetWidth); // float frFontIconGetWidth(__int64 a1)
-INCLUDE_ASM(frFontIconGetHeight); // float frFontIconGetHeight(__int64 a1)
-INCLUDE_ASM(frFontIconSlot); // __int64 frFontIconSlot(__int64 a1)
-INCLUDE_ASM(frFontIconAltSlot); // __int64 frFontIconAltSlot(__int64 a1)
-INCLUDE_ASM(frFontIconReadTaskStart); // gfdTask *frFontIconReadTaskStart(gfdTask *a_ParentTaskID)
-INCLUDE_ASM(frFontIconReadTaskUpdate); // void *frFontIconReadTaskUpdate(gfdTask *a_TaskID, float a_DeltaTime)
-INCLUDE_ASM(frFontIconReadTaskShutdown); // void frFontIconReadTaskShutdown(gfdTask *a_TaskID)
+INCLUDE_ASM(frFontIconGetItemIconIndex);
+#ifdef NON_MATCHING
+// 12/14 words differ
+char frFontIconCheckItemEquip(s32 a_ItemID)
+{
+    s32 iconIndex = frFontIconGetItemIconIndex(a_ItemID, 0);
+
+    return (u32)(iconIndex - 15) < 0x13 || (u32)(iconIndex - 65) < 0xB;
+}
+#else
+INCLUDE_ASM(frFontIconCheckItemEquip);
+#endif
+
+INCLUDE_ASM(frFontIconGetSkillIconIndex);
+INCLUDE_ASM(frFontIconGetIndex);
+INCLUDE_ASM(frFontIconGetCode);
+INCLUDE_ASM(frFontIconGetTexParam);
+INCLUDE_ASM(frFontIconGetSprite);
+INCLUDE_ASM(frFontIconGetWidth);
+INCLUDE_ASM(frFontIconGetHeight);
+INCLUDE_ASM(frFontIconSlot);
+INCLUDE_ASM(frFontIconAltSlot);
+INCLUDE_ASM(frFontIconReadTaskStart);
+INCLUDE_ASM(frFontIconReadTaskUpdate);
+INCLUDE_ASM(frFontIconReadTaskShutdown);

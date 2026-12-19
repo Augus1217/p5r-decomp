@@ -1,21 +1,38 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdObject.h"
 
-INCLUDE_ASM(gfdObjectInitialize); // void gfdObjectInitialize(gfdObject *pObject, unsigned int id)
-INCLUDE_ASM(gfdObjectSetNode); // void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
-INCLUDE_ASM(gfdObjectClone); // __int64 gfdObjectClone(unsigned int *a1)
-INCLUDE_ASM(gfdObjectReleaseDelayed); // void gfdObjectReleaseDelayed(gfdObject *pObject)
-INCLUDE_ASM(gfdObjectRelease); // __int64 gfdObjectRelease(gfdMesh *)
-INCLUDE_ASM(gfdObjectApplyKey); // void gfdObjectApplyKey(gfdObject *pObject, gfdKeyTrack *pKey)
-INCLUDE_ASM(gfdObjectSetVisible); // void gfdObjectSetVisible(gfdObject *pObject, char visible)
-INCLUDE_ASM(gfdObjectSetCulled); // void gfdObjectSetCulled(gfdObject *pObject, char cull)
-INCLUDE_ASM(gfdObjectStreamRead); // gfdObject *gfdObjectStreamRead(gfdStream *pStream)
-INCLUDE_ASM(gfdObjectStreamWrite); // int gfdObjectStreamWrite(gfdStream *pStream, gfdObject *pObject)
-INCLUDE_ASM(gfdObjectGetIdName); // char *gfdObjectGetIdName(gfdObject *pObject)
-INCLUDE_ASM(gfdObjectAddRef); // __int64 gfdObjectAddRef(unsigned int *a1)
-INCLUDE_ASM(gfdObjectIsCloneable); // __int64 gfdObjectIsCloneable(unsigned int *object)
-INCLUDE_ASM(gfdObjectCheckDirtied); // char gfdObjectCheckDirtied(gfdObject *pObject, unsigned int mask)
-INCLUDE_ASM(gfdObjectEntrySyncCallback); // unsigned __int64 gfdObjectEntrySyncCallback(int a1, __int64 a2, gfdMesh *a3, __int64 a4, __int64 a5, gfdMesh *a6, gfdMesh *a7, int a8)
-INCLUDE_ASM(gfdJobIsQueued); // bool gfdJobIsQueued(gfdJobHeader *)
-INCLUDE_ASM(gfdJobQueueDrain); // void gfdJobQueueDrain(unsigned int id)
-INCLUDE_ASM(gfdFadeRectDraw); // void gfdFadeRectDraw(unsigned int layer, unsigned int *color, gfdFadeRect *rect, int flags, float z)
+#ifdef NON_MATCHING
+// 2/4 words differ
+void gfdObjectInitialize(gfdObject *pObject, u32 id)
+{
+    pObject->id = id;
+    pObject->parent = NULL;
+    pObject->prev = NULL;
+    pObject->next = NULL;
+}
+
+#else
+INCLUDE_ASM(gfdObjectInitialize);
+#endif
+
+INCLUDE_ASM(gfdObjectSetNode);
+INCLUDE_ASM(gfdObjectClone);
+INCLUDE_ASM(gfdObjectReleaseDelayed);
+INCLUDE_ASM(gfdObjectRelease);
+INCLUDE_ASM(gfdObjectApplyKey);
+INCLUDE_ASM(gfdObjectSetVisible);
+INCLUDE_ASM(gfdObjectSetCulled);
+INCLUDE_ASM(gfdObjectStreamRead);
+INCLUDE_ASM(gfdObjectStreamWrite);
+INCLUDE_ASM(gfdObjectGetIdName);
+INCLUDE_ASM(gfdObjectAddRef);
+INCLUDE_ASM(gfdObjectIsCloneable);
+INCLUDE_ASM(gfdObjectCheckDirtied);
+INCLUDE_ASM(gfdObjectEntrySyncCallback);
+bool gfdJobIsQueued(gfdJobHeader *a0)
+{
+    return a0->queued != 0;
+}
+
+INCLUDE_ASM(gfdJobQueueDrain);
+INCLUDE_ASM(gfdFadeRectDraw);

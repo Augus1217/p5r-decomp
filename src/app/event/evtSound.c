@@ -1,30 +1,60 @@
 #include "include_asm.h"
 #include "app/event/evtSound.h"
+#include "app/sound/soundApp.h"
+#include "app/sound/soundManager.h"
+#include "app/camp/cmpDraw.h"
+#include "app/camp/cmpConfig.h"
 
-INCLUDE_ASM(evtSoundEplSetPadEnable); // gfdTask *evtSoundEplSetPadEnable(char a1)
-INCLUDE_ASM(fldUpdateMovieFlag); // gfdTask *fldUpdateMovieFlag()
-INCLUDE_ASM(addMeshTexture); // void addMeshTexture(fldMeshMaterial *, gfdTexture *a2, gfdTexture **a3)
-INCLUDE_ASM(fldEffectUpdate); // void fldEffectUpdate(fldEffect *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(fldDrawScreenBorder); // void fldDrawScreenBorder()
-INCLUDE_ASM(fldDrawMenuItem); // void fldDrawMenuItem(__int64, fldMenuItem *)
-INCLUDE_ASM(fldSpriteDraw); // __int64 fldSpriteDraw(sprWork_s *pSprite, __int64 animId, __int64 initFlags, __int64 drawPrio, __int64 posMode, float x, float y, double rotDeg, double scale)
-INCLUDE_ASM(fldCanDrawMenu); // bool fldCanDrawMenu()
-INCLUDE_ASM(fldMeshCalcScreenBox); // gfdNode *fldMeshCalcScreenBox(gfdMesh *)
-INCLUDE_ASM(fldMatrix4Mul); // float fldMatrix4Mul(float *a1, _VmathMatrix4 *a2, float *a3)
-INCLUDE_ASM(fldDrawScreenTexture); // void fldDrawScreenTexture(long double, double, double, double, double, long double, __int64, cmpDetailPageTexture *)
-INCLUDE_ASM(_ZN13evtSkipObjectD1Ev); // unsigned int *evtSkipObject::~evtSkipObject(evtSkipObject *)
-INCLUDE_ASM(_ZN13evtSkipObjectD0Ev); // __int64 evtSkipObject::~evtSkipObject(evtSkipObject *)
-INCLUDE_ASM(evtSoundGetListEnd); // __int64 evtSoundGetListEnd()
-INCLUDE_ASM(evtSoundMakeLsdPath); // __int64 evtSoundMakeLsdPath(__int64 a1)
-INCLUDE_ASM(evtSoundRequestSetup); // __int64 evtSoundRequestSetup(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8)
-INCLUDE_ASM(evtSoundRequestSetupFlags); // __int64 evtSoundRequestSetupFlags(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(evtSoundSyncSetup); // char evtSoundSyncSetup()
-INCLUDE_ASM(evtSoundRelease); // void evtSoundRelease(__int64 a1)
-INCLUDE_ASM(evtSoundStopAll); // __int64 evtSoundStopAll()
-INCLUDE_ASM(evtSoundFadeOutMainPlayer); // sndAppPlayer *evtSoundFadeOutMainPlayer(_QWORD)
-INCLUDE_ASM(evtSoundStopSE); // __int64 evtSoundStopSE(__int64 a1, __int64 a2)
-INCLUDE_ASM(evtSoundStopBGM); // __int64 evtSoundStopBGM(int fadeTime)
-INCLUDE_ASM(evtSoundFadeOutPlayers); // __int64 evtSoundFadeOutPlayers(__int64 a1)
-INCLUDE_ASM(evtSoundStopVoice); // void evtSoundStopVoice(_DWORD)
-INCLUDE_ASM(evtCtrlSetSoundPause); // __int64 evtCtrlSetSoundPause(char isPause)
-INCLUDE_ASM(evtSetVolumeClamped); // __int64 evtSetVolumeClamped(float)
+INCLUDE_ASM(evtSoundEplSetPadEnable);
+INCLUDE_ASM(fldUpdateMovieFlag);
+INCLUDE_ASM(addMeshTexture);
+INCLUDE_ASM(fldEffectUpdate);
+INCLUDE_ASM(fldDrawScreenBorder);
+INCLUDE_ASM(fldDrawMenuItem);
+INCLUDE_ASM(fldSpriteDraw);
+INCLUDE_ASM(fldCanDrawMenu);
+INCLUDE_ASM(fldMeshCalcScreenBox);
+INCLUDE_ASM(fldMatrix4Mul);
+void fldDrawScreenTexture(long double a0, f64 a1, f64 a2, f64 a3, f64 a4, long double a5, s64 a6, cmpDetailPageTexture *a7)
+{
+    cmpDrawTextureFillBlend(-1, a7->pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
+}
+
+INCLUDE_ASM(_ZN13evtSkipObjectD1Ev);
+INCLUDE_ASM(_ZN13evtSkipObjectD0Ev);
+INCLUDE_ASM(evtSoundGetListEnd);
+INCLUDE_ASM(evtSoundMakeLsdPath);
+INCLUDE_ASM(evtSoundRequestSetup);
+#ifdef NON_MATCHING
+// 5/7 words differ
+s64 evtSoundRequestSetupFlags(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6)
+{
+    return evtSoundRequestSetup(a1, a2, a3 & 1, a4 & 1, a5 & 1, a6 & 1, 0, 0);
+}
+
+#else
+INCLUDE_ASM(evtSoundRequestSetupFlags);
+#endif
+
+INCLUDE_ASM(evtSoundSyncSetup);
+INCLUDE_ASM(evtSoundRelease);
+INCLUDE_ASM(evtSoundStopAll);
+INCLUDE_ASM(evtSoundFadeOutMainPlayer);
+INCLUDE_ASM(evtSoundStopSE);
+INCLUDE_ASM(evtSoundStopBGM);
+INCLUDE_ASM(evtSoundFadeOutPlayers);
+INCLUDE_ASM(evtSoundStopVoice);
+INCLUDE_ASM(evtCtrlSetSoundPause);
+#ifdef NON_MATCHING
+// 1/8 words differ
+s64 evtSetVolumeClamped(f32 a0)
+{
+    f32 volume = a0 < 1.0f ? a0 : 1.0f;
+    if (a0 < 0.0f)
+        volume = 0.0f;
+    return setVolumeSndMng(0, 0, volume);
+}
+
+#else
+INCLUDE_ASM(evtSetVolumeClamped);
+#endif

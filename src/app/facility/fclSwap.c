@@ -1,83 +1,174 @@
 #include "include_asm.h"
 #include "app/facility/fclSwap.h"
 
-INCLUDE_ASM(fclSwapHeader); // __int64 fclSwapHeader(fclEndianRecord *)
-INCLUDE_ASM(fclSwapHeaderAlt); // __int64 fclSwapHeaderAlt(fclEndianRecord *)
-INCLUDE_ASM(fclSwapU16); // _WORD *fclSwapU16(_WORD *result)
-INCLUDE_ASM(fclSwapU16Pair); // unsigned __int16 *fclSwapU16Pair(fclU16Pair *)
-INCLUDE_ASM(fclSwapU16PairAlt); // unsigned __int16 *fclSwapU16PairAlt(fclU16Pair *)
-INCLUDE_ASM(fclSwapU32); // unsigned int *fclSwapU32(unsigned int *result)
-INCLUDE_ASM(fclSwapU32Pair); // unsigned int *fclSwapU32Pair(unsigned int *result)
-INCLUDE_ASM(fclSwapU16PairAlt2); // unsigned __int16 *fclSwapU16PairAlt2(fclU16Pair *)
-INCLUDE_ASM(fclByteSwapRecord); // __int64 fclByteSwapRecord(fclByteSwapRecord_t *)
-INCLUDE_ASM(fclSwapLargeRecord); // __int64 fclSwapLargeRecord(fclLargeRecord *)
-INCLUDE_ASM(fclSwapShortRecord); // unsigned __int16 *fclSwapShortRecord(fclShortRecord *)
-INCLUDE_ASM(fclSwapRecordU16); // __int64 fclSwapRecordU16(void *a1)
-INCLUDE_ASM(fclSwapU32Alt); // unsigned int *fclSwapU32Alt(unsigned int *result)
-void fclNoop(s64 s64)
+INCLUDE_ASM(fclSwapHeader);
+INCLUDE_ASM(fclSwapHeaderAlt);
+u16 *fclSwapU16(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+INCLUDE_ASM(fclSwapU16Pair);
+INCLUDE_ASM(fclSwapU16PairAlt);
+INCLUDE_ASM(fclSwapU32);
+INCLUDE_ASM(fclSwapU32Pair);
+INCLUDE_ASM(fclSwapU16PairAlt2);
+INCLUDE_ASM(fclByteSwapRecord);
+INCLUDE_ASM(fclSwapLargeRecord);
+INCLUDE_ASM(fclSwapShortRecord);
+INCLUDE_ASM(fclSwapRecordU16);
+INCLUDE_ASM(fclSwapU32Alt);
+
+void fclNoop(s64 arg)
 {
 }
-INCLUDE_ASM(fclSwapSmallRecord); // unsigned __int16 *fclSwapSmallRecord(fclSmallRecord *)
-INCLUDE_ASM(fclSwapU32PairAlt); // unsigned int *fclSwapU32PairAlt(unsigned int *result)
-INCLUDE_ASM(fclSwapHalfRecord); // unsigned __int16 *fclSwapHalfRecord(fclHalfRecord *)
-INCLUDE_ASM(fclSwapWideRecord); // __int64 fclSwapWideRecord(fclWideRecord *)
-void fclNoopAlt(s64 s64)
+
+INCLUDE_ASM(fclSwapSmallRecord);
+INCLUDE_ASM(fclSwapU32PairAlt);
+INCLUDE_ASM(fclSwapHalfRecord);
+INCLUDE_ASM(fclSwapWideRecord);
+
+void fclNoopAlt(s64 arg)
 {
 }
-INCLUDE_ASM(fclSwapHalfRecordAlt); // unsigned __int16 *fclSwapHalfRecordAlt(fclHalfRecord *)
-INCLUDE_ASM(fclRecordSwapEndian); // unsigned __int16 *fclRecordSwapEndian(fclHalfRecord *)
-INCLUDE_ASM(fclRecordSwapEndianAlt); // unsigned __int16 *fclRecordSwapEndianAlt(fclHalfRecord *)
-void fclNoOp(s64 s64)
+
+INCLUDE_ASM(fclSwapHalfRecordAlt);
+INCLUDE_ASM(fclRecordSwapEndian);
+INCLUDE_ASM(fclRecordSwapEndianAlt);
+
+void fclNoOp(s64 arg)
 {
 }
-INCLUDE_ASM(fclU32Swap); // unsigned int *fclU32Swap(unsigned int *result)
-INCLUDE_ASM(fclU16Swap); // _WORD *fclU16Swap(_WORD *result)
-INCLUDE_ASM(fclU16SwapB); // _WORD *fclU16SwapB(_WORD *result)
-INCLUDE_ASM(fclRecordSwapU16); // unsigned __int16 *fclRecordSwapU16(fclShortRec *)
-INCLUDE_ASM(fclU16SwapC); // _WORD *fclU16SwapC(_WORD *result)
-INCLUDE_ASM(fclByteSwapWordHeader); // __int64 fclByteSwapWordHeader(fclWordHeader *)
-void fclNoOpB(s64 s64)
+
+INCLUDE_ASM(fclU32Swap);
+u16 *fclU16Swap(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *fclU16SwapB(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+INCLUDE_ASM(fclRecordSwapU16);
+u16 *fclU16SwapC(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+INCLUDE_ASM(fclByteSwapWordHeader);
+
+void fclNoOpB(s64 arg)
 {
 }
-void fclNoOpC(s64 s64)
+
+void fclNoOpC(s64 arg)
 {
 }
-INCLUDE_ASM(fclRecordSwapEndianWide); // unsigned __int16 *fclRecordSwapEndianWide(fclEndianWideRecord *)
-INCLUDE_ASM(fclRecordSwapEndianWideAlt); // unsigned __int16 *fclRecordSwapEndianWideAlt(fclEndianWideRecord *)
-INCLUDE_ASM(fclHeaderSwapAlt); // __int64 fclHeaderSwapAlt(fclWordHeader *)
-INCLUDE_ASM(fclPacketSwap); // unsigned __int16 *fclPacketSwap(fclWordPacket *)
-INCLUDE_ASM(fclU16SwapD); // _WORD *fclU16SwapD(_WORD *result)
-INCLUDE_ASM(fclU16SwapE); // _WORD *fclU16SwapE(_WORD *result)
-INCLUDE_ASM(fclU16SwapF); // _WORD *fclU16SwapF(_WORD *result)
-INCLUDE_ASM(fclU16PairSwap); // unsigned __int16 *fclU16PairSwap(fclU16Pair *)
-INCLUDE_ASM(fclU32TripleSwap); // unsigned int *fclU32TripleSwap(unsigned int *result)
-INCLUDE_ASM(fclSwapEndianMixed); // unsigned __int16 *fclSwapEndianMixed(fclMixedRec *)
-INCLUDE_ASM(fclSwapEndianWordPair); // unsigned int *fclSwapEndianWordPair(unsigned int *words)
-INCLUDE_ASM(fclSwapEndianShortFields); // __int64 fclSwapEndianShortFields(void *obj)
-INCLUDE_ASM(fclSwapEndianShortRec); // unsigned __int16 *fclSwapEndianShortRec(fclShortRec *)
-INCLUDE_ASM(fclSwapEndianShortRecAlt); // unsigned __int16 *fclSwapEndianShortRecAlt(fclShortRec *)
-void fclNopWithArg(s64 s64)
+
+INCLUDE_ASM(fclRecordSwapEndianWide);
+INCLUDE_ASM(fclRecordSwapEndianWideAlt);
+INCLUDE_ASM(fclHeaderSwapAlt);
+INCLUDE_ASM(fclPacketSwap);
+u16 *fclU16SwapD(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *fclU16SwapE(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *fclU16SwapF(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+INCLUDE_ASM(fclU16PairSwap);
+INCLUDE_ASM(fclU32TripleSwap);
+INCLUDE_ASM(fclSwapEndianMixed);
+INCLUDE_ASM(fclSwapEndianWordPair);
+INCLUDE_ASM(fclSwapEndianShortFields);
+INCLUDE_ASM(fclSwapEndianShortRec);
+INCLUDE_ASM(fclSwapEndianShortRecAlt);
+
+void fclNopWithArg(s64 arg)
 {
 }
-INCLUDE_ASM(fclSwapEndianShortBlock); // unsigned __int16 *fclSwapEndianShortBlock(fclShortBlock *)
-INCLUDE_ASM(fclSwapEndianShortTriple); // unsigned __int16 *fclSwapEndianShortTriple(fclShortTriple *)
-INCLUDE_ASM(fclSwapEndianShort); // unsigned __int16 *fclSwapEndianShort(unsigned __int16 *value)
-INCLUDE_ASM(fclSwapEndianShortList); // unsigned __int16 *fclSwapEndianShortList(fclShortList *)
-INCLUDE_ASM(fclSwapEndianShortListAlt); // unsigned __int16 *fclSwapEndianShortListAlt(fclShortList *)
-INCLUDE_ASM(fclSwapEndianShortTable); // unsigned __int16 *fclSwapEndianShortTable(fclShortTable *)
-INCLUDE_ASM(fclSwapEndianShortB); // unsigned __int16 *fclSwapEndianShortB(unsigned __int16 *value)
-INCLUDE_ASM(fclSwapEndianShortC); // unsigned __int16 *fclSwapEndianShortC(unsigned __int16 *value)
-INCLUDE_ASM(fclSwapEndianShortD); // unsigned __int16 *fclSwapEndianShortD(unsigned __int16 *value)
-INCLUDE_ASM(fclSwapEndianShortE); // unsigned __int16 *fclSwapEndianShortE(unsigned __int16 *value)
-INCLUDE_ASM(fclSwapEndianShortF); // unsigned __int16 *fclSwapEndianShortF(unsigned __int16 *value)
-INCLUDE_ASM(fclSwapEndianShortG); // unsigned __int16 *fclSwapEndianShortG(unsigned __int16 *value)
-INCLUDE_ASM(fclSwapEndianShortH); // unsigned __int16 *fclSwapEndianShortH(unsigned __int16 *value)
-INCLUDE_ASM(fclSwapEndianShortStrided); // __int64 fclSwapEndianShortStrided(void *obj)
-INCLUDE_ASM(fclSwapWordsOdd); // __int64 fclSwapWordsOdd(void *a1)
-INCLUDE_ASM(fclByteSwapU16); // _WORD *fclByteSwapU16(_WORD *result)
-INCLUDE_ASM(fclHeaderSwap); // unsigned __int16 *fclHeaderSwap(fclHeader *)
-INCLUDE_ASM(fclTableSwap); // unsigned __int16 *fclTableSwap(fclTable *)
-INCLUDE_ASM(fclByteSwapShortTriple); // unsigned __int16 *fclByteSwapShortTriple(fclShortTriple *)
-INCLUDE_ASM(fclShortPairSwap); // unsigned __int16 *fclShortPairSwap(fclShortPair *)
-INCLUDE_ASM(fclShortPairSwapAlt); // unsigned __int16 *fclShortPairSwapAlt(fclShortPair *)
-INCLUDE_ASM(fclMixedWideSwap); // unsigned __int16 *fclMixedWideSwap(fclEndianMixedRecord *)
+
+INCLUDE_ASM(fclSwapEndianShortBlock);
+INCLUDE_ASM(fclSwapEndianShortTriple);
+u16 *fclSwapEndianShort(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+INCLUDE_ASM(fclSwapEndianShortList);
+INCLUDE_ASM(fclSwapEndianShortListAlt);
+INCLUDE_ASM(fclSwapEndianShortTable);
+u16 *fclSwapEndianShortB(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *fclSwapEndianShortC(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *fclSwapEndianShortD(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *fclSwapEndianShortE(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *fclSwapEndianShortF(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *fclSwapEndianShortG(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *fclSwapEndianShortH(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+INCLUDE_ASM(fclSwapEndianShortStrided);
+INCLUDE_ASM(fclSwapWordsOdd);
+u16 *fclByteSwapU16(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+INCLUDE_ASM(fclHeaderSwap);
+INCLUDE_ASM(fclTableSwap);
+INCLUDE_ASM(fclByteSwapShortTriple);
+INCLUDE_ASM(fclShortPairSwap);
+INCLUDE_ASM(fclShortPairSwapAlt);
+INCLUDE_ASM(fclMixedWideSwap);

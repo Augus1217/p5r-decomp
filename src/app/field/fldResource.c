@@ -1,91 +1,96 @@
 #include "include_asm.h"
 #include "app/field/fldResource.h"
 
-INCLUDE_ASM(fldResourceReqLoad); // __int64 fldResourceReqLoad(gfdTask *, _QWORD)
-INCLUDE_ASM(fldResourceSync); // __int64 fldResourceSync(gfdTask *)
-INCLUDE_ASM(fldResourceLoadUpdate); // __int64 fldResourceLoadUpdate(fldResourceLoadWork *)
-INCLUDE_ASM(fldResourceSyncRelease); // __int64 fldResourceSyncRelease(gfdTask *, _QWORD)
-INCLUDE_ASM(fldResourceRelease); // __int64 fldResourceRelease(gfdTask *, __int64)
-INCLUDE_ASM(bfldResrcUpdate); // void bfldResrcUpdate(fldResourceUpdateArg *)
-INCLUDE_ASM(fldResourceCheckWorkFlag); // __int64 fldResourceCheckWorkFlag(gfdTask *, _QWORD)
-INCLUDE_ASM(fldResourceUpdateFlags); // __int64 fldResourceUpdateFlags(gfdTask *result)
+INCLUDE_ASM(fldResourceReqLoad);
+INCLUDE_ASM(fldResourceSync);
+INCLUDE_ASM(fldResourceLoadUpdate);
+INCLUDE_ASM(fldResourceSyncRelease);
+INCLUDE_ASM(fldResourceRelease);
+INCLUDE_ASM(bfldResrcUpdate);
+INCLUDE_ASM(fldResourceCheckWorkFlag);
+INCLUDE_ASM(fldResourceUpdateFlags);
+
 void fldResourceNoop()
 {
 }
-INCLUDE_ASM(fldResourceReqFCResrc); // appResrcUnit *fldResourceReqFCResrc(fldFCID_t *)
-INCLUDE_ASM(fldResourceReqFCChara); // appResrcUnit *fldResourceReqFCChara(fldFCID_t *pFCID)
-INCLUDE_ASM(fldResourceReqFCWeapon); // void fldResourceReqFCWeapon(appResrcUnit *pRes, unsigned __int16 weaponID)
-INCLUDE_ASM(fldResourceReqFCGun); // void fldResourceReqFCGun(appResrcUnit *pRes, unsigned __int16 gunID)
-INCLUDE_ASM(fldResourceTakeUnit); // __int64 fldResourceTakeUnit(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(fldResourceSetEnable); // __int64 fldResourceSetEnable(gfdTask *, _QWORD)
-INCLUDE_ASM(fldResourceSyncFieldParts); // __int64 fldResourceSyncFieldParts()
-INCLUDE_ASM(fldResourceReqNPC); // __int64 fldResourceReqNPC(gfdTask *)
-INCLUDE_ASM(fldResourcePauseObjects); // void fldResourcePauseObjects(gfdTask *)
-INCLUDE_ASM(fldResourceWorkRelease); // void fldResourceWorkRelease(gfdTask *)
-INCLUDE_ASM(fldResourceSetCallback); // __int64 fldResourceSetCallback(gfdTask *, _QWORD)
-INCLUDE_ASM(fldResourceReqEquip); // __int64 fldResourceReqEquip(gfdTask *)
-INCLUDE_ASM(fldResourceCheckWorkFlagClear); // bool fldResourceCheckWorkFlagClear(gfdTask *a1)
-INCLUDE_ASM(fldResourceSyncDngObj); // __int64 fldResourceSyncDngObj(gfdTask *)
-INCLUDE_ASM(fldResourceSetMapIds); // void fldResourceSetMapIds(fldResourceMapWork *, unsigned __int16, unsigned __int16, unsigned __int16, unsigned __int16, unsigned __int16)
-INCLUDE_ASM(fldResourceSyncBField); // char fldResourceSyncBField(gfdTask *id)
-INCLUDE_ASM(fldResourceReqEPLBank); // void fldResourceReqEPLBank(gfdTask *id, unsigned int bankNo, unsigned int no)
-INCLUDE_ASM(fldResourceIsEPLBankPrepared); // __int64 fldResourceIsEPLBankPrepared(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(fldResourceReleaseEPLBank); // gfdEPL *fldResourceReleaseEPLBank(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(fldResourceFormatEPLBankName); // int fldResourceFormatEPLBankName(char *buf, unsigned int bankId)
-INCLUDE_ASM(fldResourceAddHandle); // __int64 fldResourceAddHandle(gfdTask *, _QWORD)
-INCLUDE_ASM(fldResourceClearScrBank); // void fldResourceClearScrBank(gfdTask *id, appResrcUnit *pRes)
-INCLUDE_ASM(fldResourceGetSlotIndex); // int fldResourceGetSlotIndex(gfdTask *, _QWORD)
-INCLUDE_ASM(fldResourceAddCameraRef); // gfdTask *fldResourceAddCameraRef(gfdTask *result, __int64 a2)
-INCLUDE_ASM(fldResourceRemoveCameraRef); // gfdTask *fldResourceRemoveCameraRef(gfdTask *result, __int64 a2)
-INCLUDE_ASM(fldResourceSyncMesh); // gfdTask *fldResourceSyncMesh(gfdTask *result, appResrcUnit *resUnit)
-INCLUDE_ASM(fldResourceAddCache); // __int64 fldResourceAddCache(gfdTask *, appResrcUnit *)
-INCLUDE_ASM(fldResourceSearchCache); // appResrcUnit *fldResourceSearchCache(gfdTask *, _QWORD)
-INCLUDE_ASM(fldResourceRequestGroupForm); // __int64 fldResourceRequestGroupForm(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(fldResourceRemoveCache); // char fldResourceRemoveCache(gfdTask *id, unsigned __int16 type, unsigned __int16 major, unsigned __int16 minor, unsigned __int16 sub)
-INCLUDE_ASM(resrcSafeRemove); // void resrcSafeRemove(appResrcUnit *pRes)
-INCLUDE_ASM(fldResourceClearCache); // __int64 fldResourceClearCache(gfdTask *)
-INCLUDE_ASM(fldResourceReleaseTextures); // void fldResourceReleaseTextures(fldResourceTextureReleaseArg *)
-INCLUDE_ASM(fldResourceReleaseUnheldCore); // __int64 fldResourceReleaseUnheldCore()
-INCLUDE_ASM(fldResourceHoldUpdate); // __int64 fldResourceHoldUpdate(gfdTask *)
-INCLUDE_ASM(fldResourceUpdateFieldTask); // __int64 fldResourceUpdateFieldTask(gfdTask *)
-INCLUDE_ASM(fldResourceFieldSetup); // __int64 fldResourceFieldSetup(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldResourceMapPrune); // void fldResourceMapPrune(unsigned __int16)
-INCLUDE_ASM(fldResourceFieldPrune); // void fldResourceFieldPrune(unsigned __int16)
-INCLUDE_ASM(fldResourceLookupUnit); // __int64 fldResourceLookupUnit(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldResourceHoldUnit); // __int64 fldResourceHoldUnit(appResrcUnit *pUnit)
-INCLUDE_ASM(fldResourceCheckEnd); // __int64 fldResourceCheckEnd(gfdTask *)
-INCLUDE_ASM(fldResourceCheckKfEvent); // _QWORD *fldResourceCheckKfEvent(appResrcUnit *, unsigned __int16, __int16, unsigned __int16 *, _WORD *)
-INCLUDE_ASM(fldResourceMatchTableEntry); // __int64 fldResourceMatchTableEntry(gfdTask *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(fldResourceReleaseUnheldExtra); // __int64 fldResourceReleaseUnheldExtra()
-INCLUDE_ASM(fldResourceEncountUpdate); // __int64 fldResourceEncountUpdate(gfdTask *)
-INCLUDE_ASM(fldResourceGetSlot); // __int64 fldResourceGetSlot(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(fldResourceGetSlotEx); // __int64 fldResourceGetSlotEx(gfdTask *result, unsigned int a2, __int64 a3)
-INCLUDE_ASM(fldResourceIsBusy); // __int64 fldResourceIsBusy(gfdTask *)
-INCLUDE_ASM(fldResourceClearRecord); // void fldResourceClearRecord(gfdTask *)
-INCLUDE_ASM(fldResourceReleaseRes); // __int64 fldResourceReleaseRes(appResrcUnit *)
-INCLUDE_ASM(fldResourceReleaseShop); // void fldResourceReleaseShop()
-INCLUDE_ASM(fldResourceTryReleaseShop); // __int64 fldResourceTryReleaseShop()
-INCLUDE_ASM(fldResourceSetPause); // __int64 fldResourceSetPause(gfdTask *, _QWORD)
-INCLUDE_ASM(fldResourceShutdown); // __int64 fldResourceShutdown(fldResourceCtx *)
-s64 fldResourceCheckAlwaysReady()
+
+INCLUDE_ASM(fldResourceReqFCResrc);
+INCLUDE_ASM(fldResourceReqFCChara);
+INCLUDE_ASM(fldResourceReqFCWeapon);
+INCLUDE_ASM(fldResourceReqFCGun);
+INCLUDE_ASM(fldResourceTakeUnit);
+INCLUDE_ASM(fldResourceSetEnable);
+INCLUDE_ASM(fldResourceSyncFieldParts);
+INCLUDE_ASM(fldResourceReqNPC);
+INCLUDE_ASM(fldResourcePauseObjects);
+INCLUDE_ASM(fldResourceWorkRelease);
+INCLUDE_ASM(fldResourceSetCallback);
+INCLUDE_ASM(fldResourceReqEquip);
+INCLUDE_ASM(fldResourceCheckWorkFlagClear);
+INCLUDE_ASM(fldResourceSyncDngObj);
+INCLUDE_ASM(fldResourceSetMapIds);
+INCLUDE_ASM(fldResourceSyncBField);
+INCLUDE_ASM(fldResourceReqEPLBank);
+INCLUDE_ASM(fldResourceIsEPLBankPrepared);
+INCLUDE_ASM(fldResourceReleaseEPLBank);
+INCLUDE_ASM(fldResourceFormatEPLBankName);
+INCLUDE_ASM(fldResourceAddHandle);
+INCLUDE_ASM(fldResourceClearScrBank);
+INCLUDE_ASM(fldResourceGetSlotIndex);
+INCLUDE_ASM(fldResourceAddCameraRef);
+INCLUDE_ASM(fldResourceRemoveCameraRef);
+INCLUDE_ASM(fldResourceSyncMesh);
+INCLUDE_ASM(fldResourceAddCache);
+INCLUDE_ASM(fldResourceSearchCache);
+INCLUDE_ASM(fldResourceRequestGroupForm);
+INCLUDE_ASM(fldResourceRemoveCache);
+INCLUDE_ASM(resrcSafeRemove);
+INCLUDE_ASM(fldResourceClearCache);
+INCLUDE_ASM(fldResourceReleaseTextures);
+INCLUDE_ASM(fldResourceReleaseUnheldCore);
+INCLUDE_ASM(fldResourceHoldUpdate);
+INCLUDE_ASM(fldResourceUpdateFieldTask);
+INCLUDE_ASM(fldResourceFieldSetup);
+INCLUDE_ASM(fldResourceMapPrune);
+INCLUDE_ASM(fldResourceFieldPrune);
+INCLUDE_ASM(fldResourceLookupUnit);
+INCLUDE_ASM(fldResourceHoldUnit);
+INCLUDE_ASM(fldResourceCheckEnd);
+INCLUDE_ASM(fldResourceCheckKfEvent);
+INCLUDE_ASM(fldResourceMatchTableEntry);
+INCLUDE_ASM(fldResourceReleaseUnheldExtra);
+INCLUDE_ASM(fldResourceEncountUpdate);
+INCLUDE_ASM(fldResourceGetSlot);
+INCLUDE_ASM(fldResourceGetSlotEx);
+INCLUDE_ASM(fldResourceIsBusy);
+INCLUDE_ASM(fldResourceClearRecord);
+INCLUDE_ASM(fldResourceReleaseRes);
+INCLUDE_ASM(fldResourceReleaseShop);
+INCLUDE_ASM(fldResourceTryReleaseShop);
+INCLUDE_ASM(fldResourceSetPause);
+INCLUDE_ASM(fldResourceShutdown);
+
+s32 fldResourceCheckAlwaysReady()
 {
     return 1;
 }
-s64 fldResourceCheckAlwaysDone()
+
+s32 fldResourceCheckAlwaysDone()
 {
     return 1;
 }
-INCLUDE_ASM(fldResourceTaskUpdate); // __int64 fldResourceTaskUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldResourceRequestUnit); // __int64 fldResourceRequestUnit(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldResourceByteSwapHeader); // __int64 fldResourceByteSwapHeader(void *a1)
-INCLUDE_ASM(fldResourceSwapHeader); // __int64 fldResourceSwapHeader(void *a1)
-INCLUDE_ASM(fldResourceNoop_0); // __int64 fldResourceNoop_0()
-INCLUDE_ASM(scrBankReleaseUpdate); // __int64 scrBankReleaseUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(scrBankReleaseShutdown); // void scrBankReleaseShutdown(gfdTask *id)
-INCLUDE_ASM(resrcSafeRemoveProcUpdate); // __int64 resrcSafeRemoveProcUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldRequestEncountRes); // __int64 fldRequestEncountRes(__int64 a1)
-INCLUDE_ASM(fldFindSlotResUnit); // appResrcUnit *fldFindSlotResUnit(fldResState *pState, fldResSlotQuery *)
-INCLUDE_ASM(fldResourceCheckMapPairExist); // __int64 fldResourceCheckMapPairExist(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldCheckResUnitReady); // __int64 fldCheckResUnitReady(fldResState *, appResrcUnit *)
-INCLUDE_ASM(fldGetResUnit); // appResrcUnit *fldGetResUnit(__int64, fldMapPos_t *)
-INCLUDE_ASM(fldResourceGetPeriodList); // sub_B45FC0_ret_t *fldResourceGetPeriodList(__int64 a1)
+
+INCLUDE_ASM(fldResourceTaskUpdate);
+INCLUDE_ASM(fldResourceRequestUnit);
+INCLUDE_ASM(fldResourceByteSwapHeader);
+INCLUDE_ASM(fldResourceSwapHeader);
+INCLUDE_ASM(fldResourceNoop_0);
+INCLUDE_ASM(scrBankReleaseUpdate);
+INCLUDE_ASM(scrBankReleaseShutdown);
+INCLUDE_ASM(resrcSafeRemoveProcUpdate);
+INCLUDE_ASM(fldRequestEncountRes);
+INCLUDE_ASM(fldFindSlotResUnit);
+INCLUDE_ASM(fldResourceCheckMapPairExist);
+INCLUDE_ASM(fldCheckResUnitReady);
+INCLUDE_ASM(fldGetResUnit);
+INCLUDE_ASM(fldResourceGetPeriodList);

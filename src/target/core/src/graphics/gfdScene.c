@@ -1,46 +1,98 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/utility/gfdDelayedProc.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
-INCLUDE_ASM(gfdSceneFieldFindByName); // __int64 gfdSceneFieldFindByName(gfdSceneFieldOwner *, char *)
-INCLUDE_ASM(gfdSceneFieldFindByObject); // gfdSceneField *gfdSceneFieldFindByObject(gfdScene *pScene, gfdObject *pObject)
-INCLUDE_ASM(gfdSceneFieldSetSyncObject); // __int64 gfdSceneFieldSetSyncObject(gfdSceneField *, _QWORD)
-INCLUDE_ASM(gfdSceneSetIndependenceLight); // __int64 gfdSceneSetIndependenceLight(gfdSceneMeshObject *, __int64 a2)
-INCLUDE_ASM(gfdSceneFieldSetIlluminateLight); // void gfdSceneFieldSetIlluminateLight(gfdSceneField *pSceneFld, unsigned int index, unsigned __int8 illuminate)
-INCLUDE_ASM(gfdSceneCreate); // gfdScene *gfdSceneCreate()
-INCLUDE_ASM(gfdSceneOperationDefaultUpdate); // void gfdSceneOperationDefaultUpdate(gfdScene *pScene, gfdSceneOperationDefault *pOperation, float deltaTime)
-INCLUDE_ASM(gfdSceneReleaseDelayed); // void gfdSceneReleaseDelayed(gfdScene *pScene)
-INCLUDE_ASM(gfdSceneRelease); // void gfdSceneRelease(gfdScene *pScene)
-INCLUDE_ASM(gfdSceneIsVisible); // bool gfdSceneIsVisible(gfdSceneStateQuery *)
-INCLUDE_ASM(gfdSceneSetCulled); // void gfdSceneSetCulled(gfdSceneStateSet *, char)
-INCLUDE_ASM(gfdSceneIsCulled); // __int64 gfdSceneIsCulled(gfdSceneStateQuery *)
-INCLUDE_ASM(gfdSceneUpdate); // void gfdSceneUpdate(gfdScene *pScene, long double deltaTime)
-INCLUDE_ASM(gfdSceneRender); // void gfdSceneRender(gfdScene *pScene)
-INCLUDE_ASM(gfdSceneMatrixMultiply); // void gfdSceneMatrixMultiply(struct gfdSceneMatrix *dst, struct gfdSceneMatrix *lhs, struct gfdSceneTransform *rhs)
-INCLUDE_ASM(gfdSceneDrawObjects); // void gfdSceneDrawObjects(gfdSceneRoot *)
-INCLUDE_ASM(gfdSceneAdd); // gfdSceneField *gfdSceneAdd(gfdRenderScene *, gfdSceneMeshObject *, _QWORD, _QWORD)
-INCLUDE_ASM(gfdSceneAddPlacementLight); // __int64 gfdSceneAddPlacementLight(gfdSceneLightList *, gfdLight *a2, char a3)
-INCLUDE_ASM(gfdSceneRemoveDelayed); // char gfdSceneRemoveDelayed(gfdScene *pScene, gfdObject *pObject)
-INCLUDE_ASM(gfdSceneCopyNodesToBuffer); // void gfdSceneCopyNodesToBuffer(gfdSceneLightBuffer *)
-INCLUDE_ASM(gfdSceneLightRemoveDelayed); // __int64 gfdSceneLightRemoveDelayed(struct gfdSceneLightState *scene, gfdLight *a2)
-INCLUDE_ASM(gfdSceneRemoveDelayedPlacementLight); // __int64 gfdSceneRemoveDelayedPlacementLight(gfdSceneLightBuffer *, gfdLight *, _QWORD)
-INCLUDE_ASM(gfdSceneSetCamera); // void gfdSceneSetCamera(gfdScene *pScene, gfdCamera *pCamera)
-INCLUDE_ASM(gfdSceneGetCamera); // gfdCamera *gfdSceneGetCamera(gfdScene *pScene)
-INCLUDE_ASM(gfdSceneSetLight); // void gfdSceneSetLight(gfdScene *pScene, unsigned int index, gfdLight *pLight)
-INCLUDE_ASM(gfdSceneGetLight); // gfdLight *gfdSceneGetLight(_QWORD, _QWORD)
-INCLUDE_ASM(gfdSceneSetShadowLight); // void gfdSceneSetShadowLight(gfdScene *pScene, unsigned int index, gfdLight *pLight)
-INCLUDE_ASM(gfdSceneGetField); // __int64 gfdSceneGetField(__int64 scene, unsigned int index)
-INCLUDE_ASM(gfdSceneFieldSetIndividualLight); // __int64 gfdSceneFieldSetIndividualLight(gfdSceneData *, gfdLight *)
-INCLUDE_ASM(gfdSceneGetIndependenceLight); // gfdLight *gfdSceneGetIndependenceLight(gfdScene *pScene)
-INCLUDE_ASM(gfdSceneSetQuake); // void gfdSceneSetQuake(gfdScene *pScene, gfdQuake *pQuake)
-INCLUDE_ASM(gfdSceneGetQuake); // gfdQuake *gfdSceneGetQuake(gfdScene *pScene)
-INCLUDE_ASM(gfdSceneSetNodeHierarchy); // void gfdSceneSetNodeHierarchy(gfdScene *pScene, gfdNode *pHierarchy)
-INCLUDE_ASM(gfdSceneSetFrequency); // void gfdSceneSetFrequency(gfdScene *pScene, float frequency)
-INCLUDE_ASM(gfdSceneGetFrequency); // float gfdSceneGetFrequency(gfdScene *pScene)
-INCLUDE_ASM(gfdSceneAddRef); // unsigned int gfdSceneAddRef(gfdScene *pScene)
-INCLUDE_ASM(gfdSceneDestroy); // void gfdSceneDestroy(gfdScene *pScene)
-INCLUDE_ASM(gfdSceneFieldRelease); // void gfdSceneFieldRelease(void *pScene, gfdSceneField *pField, char delay)
-INCLUDE_ASM(gfdChipCreate); // __int64 gfdChipCreate(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(j_gfdChipFree_5); // __int64 j_gfdChipFree_5(__int64 a1)
-INCLUDE_ASM(gfdAnimHolderApply); // void gfdAnimHolderApply(gfdAnimHolder *, float *)
-INCLUDE_ASM(gfdChipStreamRead); // __int64 gfdChipStreamRead(gfdStream *a1)
-INCLUDE_ASM(gfdChipStreamWrite); // __int64 gfdChipStreamWrite(gfdStream *a1, float *a2)
+INCLUDE_ASM(gfdSceneFieldFindByName);
+INCLUDE_ASM(gfdSceneFieldFindByObject);
+INCLUDE_ASM(gfdSceneFieldSetSyncObject);
+INCLUDE_ASM(gfdSceneSetIndependenceLight);
+INCLUDE_ASM(gfdSceneFieldSetIlluminateLight);
+INCLUDE_ASM(gfdSceneCreate);
+INCLUDE_ASM(gfdSceneOperationDefaultUpdate);
+#ifdef NON_MATCHING
+// 4/24 words differ
+void gfdSceneReleaseDelayed(gfdScene *pScene)
+{
+    s32 delayFrame = gfdDelayedProcGetDelayFrame();
+
+    if (!gfdAtomicDecrement(&pScene[1].refCount))
+    {
+        if (delayFrame)
+        {
+            gfdDelayedProcQueue(pScene, (void (*)(void *))gfdSceneDestroy, delayFrame);
+        }
+        else
+        {
+            gfdSceneDestroy(pScene);
+        }
+    }
+}
+#else
+INCLUDE_ASM(gfdSceneReleaseDelayed);
+#endif
+
+#ifdef NON_MATCHING
+// 4/24 words differ
+void gfdSceneRelease(gfdScene *pScene)
+{
+    s32 delayForceFrame = gfdDelayedProcGetDelayForceFrame();
+
+    if (!gfdAtomicDecrement(&pScene[1].refCount))
+    {
+        if (delayForceFrame)
+        {
+            gfdDelayedProcQueue(pScene, (void (*)(void *))gfdSceneDestroy, delayForceFrame);
+        }
+        else
+        {
+            gfdSceneDestroy(pScene);
+        }
+    }
+}
+#else
+INCLUDE_ASM(gfdSceneRelease);
+#endif
+
+INCLUDE_ASM(gfdSceneIsVisible);
+INCLUDE_ASM(gfdSceneSetCulled);
+s32 gfdSceneIsCulled(gfdSceneStateQuery *a0)
+{
+    return (a0->queryFlags >> 4) & 1;
+}
+
+INCLUDE_ASM(gfdSceneUpdate);
+INCLUDE_ASM(gfdSceneRender);
+INCLUDE_ASM(gfdSceneMatrixMultiply);
+INCLUDE_ASM(gfdSceneDrawObjects);
+INCLUDE_ASM(gfdSceneAdd);
+INCLUDE_ASM(gfdSceneAddPlacementLight);
+INCLUDE_ASM(gfdSceneRemoveDelayed);
+INCLUDE_ASM(gfdSceneCopyNodesToBuffer);
+INCLUDE_ASM(gfdSceneLightRemoveDelayed);
+INCLUDE_ASM(gfdSceneRemoveDelayedPlacementLight);
+INCLUDE_ASM(gfdSceneSetCamera);
+INCLUDE_ASM(gfdSceneGetCamera);
+INCLUDE_ASM(gfdSceneSetLight);
+INCLUDE_ASM(gfdSceneGetLight);
+INCLUDE_ASM(gfdSceneSetShadowLight);
+INCLUDE_ASM(gfdSceneGetField);
+INCLUDE_ASM(gfdSceneFieldSetIndividualLight);
+INCLUDE_ASM(gfdSceneGetIndependenceLight);
+INCLUDE_ASM(gfdSceneSetQuake);
+INCLUDE_ASM(gfdSceneGetQuake);
+INCLUDE_ASM(gfdSceneSetNodeHierarchy);
+INCLUDE_ASM(gfdSceneSetFrequency);
+f32 gfdSceneGetFrequency(gfdScene *pScene)
+{
+    return pScene->frequency;
+}
+
+INCLUDE_ASM(gfdSceneAddRef);
+INCLUDE_ASM(gfdSceneDestroy);
+INCLUDE_ASM(gfdSceneFieldRelease);
+INCLUDE_ASM(gfdChipCreate);
+INCLUDE_ASM(j_gfdChipFree_5);
+INCLUDE_ASM(gfdAnimHolderApply);
+INCLUDE_ASM(gfdChipStreamRead);
+INCLUDE_ASM(gfdChipStreamWrite);

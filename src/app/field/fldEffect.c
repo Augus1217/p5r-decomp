@@ -1,27 +1,36 @@
 #include "include_asm.h"
 #include "app/field/fldEffect.h"
+#include "app/shared/shdPersona.h"
 
-INCLUDE_ASM(fldEPLCreateClone); // gfdTask *fldEPLCreateClone(gfdTask *, _QWORD, _QWORD, _VmathVector3 *, long double)
-INCLUDE_ASM(fldEPLCreateRefer); // gfdTask *fldEPLCreateRefer(gfdTask *parent, gfdEPL *pEPL, gfdNode *pBaseNode, _VmathVector3 *pOfs, float life)
-INCLUDE_ASM(fldEPLStart); // void fldEPLStart(gfdTask *id)
-INCLUDE_ASM(fldEPLTaskStopUpdate); // __int64 fldEPLTaskStopUpdate(gfdTask *)
-INCLUDE_ASM(fldEPLRelease); // __int64 fldEPLRelease(gfdTask *result)
-INCLUDE_ASM(fldEPLFadeIn); // __int64 fldEPLFadeIn(gfdTask *result, float a2)
-INCLUDE_ASM(fldEPLEnd); // __int64 fldEPLEnd(gfdTask *result, float a2)
-INCLUDE_ASM(fldEPLCheckReady); // char fldEPLCheckReady(gfdTask *id)
-INCLUDE_ASM(fldEPLCheckRun); // char fldEPLCheckRun(gfdTask *id)
-INCLUDE_ASM(fldEPLSetBaseNode); // void fldEPLSetBaseNode(gfdTask *id, gfdNode *pNode)
-INCLUDE_ASM(fldEPLSetFollowNode); // void fldEPLSetFollowNode(gfdTask *id, gfdNode *pNode)
-INCLUDE_ASM(fldEPLSetOffset); // void fldEPLSetOffset(gfdTask *id, _VmathVector3 *pOfs)
-INCLUDE_ASM(fldEPLGetWork); // __int64 fldEPLGetWork(fldEPLTaskHandle *)
-INCLUDE_ASM(fldEPLSetRotate); // void fldEPLSetRotate(gfdTask *id, _VmathQuat *pRot)
-INCLUDE_ASM(fldEPLSetScale); // void fldEPLSetScale(gfdTask *id, _VmathVector3 *pScale)
-INCLUDE_ASM(fldEPLSetPosition); // __int64 fldEPLSetPosition(gfdTask *result, _DWORD *a2, float a3)
-INCLUDE_ASM(fldEPLSetColor); // __int64 fldEPLSetColor(gfdTask *result, unsigned int a2)
-INCLUDE_ASM(fldEPLSetSpeed); // void fldEPLSetSpeed(gfdTask *id, float speed)
-INCLUDE_ASM(fldRingBufRelease); // __int64 fldRingBufRelease(gfdTask *, char)
-INCLUDE_ASM(fldEPLSetLoopFlag); // __int64 fldEPLSetLoopFlag(gfdTask *result, char a2)
-INCLUDE_ASM(fldEPLSetMesh); // __int64 fldEPLSetMesh(gfdTask *, gfdMesh *, unsigned int, __int64)
-INCLUDE_ASM(fldEPLReleaseMesh); // __int64 fldEPLReleaseMesh(gfdTask *a1)
-INCLUDE_ASM(fldEPLUpdate); // __int64 fldEPLUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldEPLTask); // __int64 fldEPLTask(gfdTask *)
+INCLUDE_ASM(fldEPLCreateClone);
+INCLUDE_ASM(fldEPLCreateRefer);
+INCLUDE_ASM(fldEPLStart);
+INCLUDE_ASM(fldEPLTaskStopUpdate);
+INCLUDE_ASM(fldEPLRelease);
+INCLUDE_ASM(fldEPLFadeIn);
+INCLUDE_ASM(fldEPLEnd);
+INCLUDE_ASM(fldEPLCheckReady);
+INCLUDE_ASM(fldEPLCheckRun);
+INCLUDE_ASM(fldEPLSetBaseNode);
+void fldEPLSetFollowNode(gfdTask *id, gfdNode *pNode)
+{
+    id->workData->pMesh = (gfdTask_tag_48_t_20_t *)pNode;
+}
+
+INCLUDE_ASM(fldEPLSetOffset);
+s64 fldEPLGetWork(fldEPLTaskHandle *a0)
+{
+    return a0->pData + 64;
+}
+
+INCLUDE_ASM(fldEPLSetRotate);
+INCLUDE_ASM(fldEPLSetScale);
+INCLUDE_ASM(fldEPLSetPosition);
+INCLUDE_ASM(fldEPLSetColor);
+INCLUDE_ASM(fldEPLSetSpeed);
+INCLUDE_ASM(fldRingBufRelease);
+INCLUDE_ASM(fldEPLSetLoopFlag);
+INCLUDE_ASM(fldEPLSetMesh);
+INCLUDE_ASM(fldEPLReleaseMesh);
+INCLUDE_ASM(fldEPLUpdate);
+INCLUDE_ASM(fldEPLTask);

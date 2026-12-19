@@ -2,28 +2,30 @@
 #include "app/device/nx/savedata/appSaveShopTableSub.h"
 #include "app/data/datGlobal.h"
 
-s64 appSaveShopTableSub::SetBuffer(void *a0, unsigned long a1)
+appSaveShopTableSub *appSaveShopTableSub::SetBuffer(void *pBuffer, u64 size)
 {
-    if (a1 < 0x8FFF || a0 == nullptr)
+    if (size < 0x8FFF || pBuffer == nullptr)
     {
-        a0 = nullptr;
+        pBuffer = nullptr;
     }
-    m_pBuffer = (s64)a0;
-    return (s64)this;
+    m_pBuffer = pBuffer;
+    return this;
 }
-INCLUDE_ASM(_ZN19appSaveShopTableSub11GetDataSizeEv); // unsigned __int64 appSaveShopTableSub::GetDataSize(appSaveShopTableSub *this)
+
+INCLUDE_ASM(_ZN19appSaveShopTableSub11GetDataSizeEv);
+
 bool appSaveShopTableSub::Store()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    void *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         s32 index = m_Index;
         if (index != 0)
         {
-            s64 end = datGlobalStoreShop(47, index, (void *)buf);
-            if (end != 0)
+            u8 *end = datGlobalStoreShop(47, index, buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= GetDataSize())
+                if ((u64)(end - (u8 *)buf) <= GetDataSize())
                 {
                     return true;
                 }
@@ -32,18 +34,19 @@ bool appSaveShopTableSub::Store()
     }
     return false;
 }
+
 bool appSaveShopTableSub::Load()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    void *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         s32 index = m_Index;
         if (index != 0)
         {
-            s64 end = datGlobalShopDataLoad(47, index, buf);
-            if (end != 0)
+            u8 *end = (u8 *)datGlobalShopDataLoad(47, index, (s64)buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= GetDataSize())
+                if ((u64)(end - (u8 *)buf) <= GetDataSize())
                 {
                     return true;
                 }
@@ -52,4 +55,5 @@ bool appSaveShopTableSub::Load()
     }
     return false;
 }
-INCLUDE_ASM(_ZN19appSaveShopTableSub9HasBufferEv); // bool appSaveShopTableSub::HasBuffer(appSaveShopTableSub *this)
+
+INCLUDE_ASM(_ZN19appSaveShopTableSub9HasBufferEv);

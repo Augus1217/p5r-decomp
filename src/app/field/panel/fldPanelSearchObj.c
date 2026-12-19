@@ -1,37 +1,40 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelSearchObj.h"
+#include "app/facility/fclList.h"
+#include "app/camp/cmpUi.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
-INCLUDE_ASM(fldPanelSearchObjectCustomCreate); // __int64 fldPanelSearchObjectCustomCreate(gfdTask *a1, _DWORD *a2, __int64 a3, int a4, char a5, char a6, long double a7)
-INCLUDE_ASM(fldPanelSearchObjCreateFromList); // __int64 fldPanelSearchObjCreateFromList(void *entryList, int entryCount, long double scale)
-INCLUDE_ASM(fldPanelSearchObjOpenItemWindow); // void fldPanelSearchObjOpenItemWindow(__int16, char, int)
-INCLUDE_ASM(fldPanelSearchObjCreateItems); // __int64 fldPanelSearchObjCreateItems(__int16 *a1, int *x1_0, int a3, int a4, long double a5)
-INCLUDE_ASM(fldPanelSearchObjCreateMoney); // __int64 fldPanelSearchObjCreateMoney(__int64 a1, __int64 a2, long double a3)
-INCLUDE_ASM(fldPanelSearchObjCreatePersona); // __int64 fldPanelSearchObjCreatePersona(__int64 a1, __int64 a2, long double a3)
-INCLUDE_ASM(fldPanelSearchObjInit); // void fldPanelSearchObjInit(fldPanelSearchObjState_t *)
-INCLUDE_ASM(searchObjUpdate); // __int64 searchObjUpdate(gfdTask *, long double, double, long double)
-INCLUDE_ASM(searchObjShutdown); // void **searchObjShutdown(gfdTask *)
-INCLUDE_ASM(fldPanelSearchObjectDestroy); // void fldPanelSearchObjectDestroy()
-INCLUDE_ASM(fldPanelSearchObjectTaskExist); // char fldPanelSearchObjectTaskExist()
-INCLUDE_ASM(fldIsSubTaskReady); // __int64 fldIsSubTaskReady()
-INCLUDE_ASM(_ZN20fldPanelSearchObjectD1Ev); // unsigned int *fldPanelSearchObject::~fldPanelSearchObject(fldPanelSearchObject *)
-INCLUDE_ASM(_ZN20fldPanelSearchObjectD0Ev); // __int64 fldPanelSearchObject::~fldPanelSearchObject(fldPanelSearchObject *)
-INCLUDE_ASM(fldPanelSearchObjGameDataGet); // __int64 fldPanelSearchObjGameDataGet()
-INCLUDE_ASM(searchObjDrawOT_callback); // void searchObjDrawOT_callback(void *data, fldPanelSearchObjOtDrawParam *)
-INCLUDE_ASM(fldPanelSearchObjDraw); // void fldPanelSearchObjDraw(fldPanelSearchObjPanel *, __int64, long double)
-INCLUDE_ASM(fldPanelSearchObjDataInit); // __int64 fldPanelSearchObjDataInit()
-INCLUDE_ASM(fldPanelStampCreate); // __int64 fldPanelStampCreate(gfdTask *a1, __int16 a2, __int16 a3)
-INCLUDE_ASM(fldPanelMemeUpdate); // __int64 fldPanelMemeUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldPanelSearchObjTaskDestroy); // __int64 fldPanelSearchObjTaskDestroy(gfdTask *)
-INCLUDE_ASM(fldPanelSearchObjTBoxSetFlag1); // void fldPanelSearchObjTBoxSetFlag1()
-INCLUDE_ASM(fldPanelSearchObjTBoxCountOver5); // __int64 fldPanelSearchObjTBoxCountOver5()
-INCLUDE_ASM(fldPanelSearchObjTBoxSetFlag2); // void fldPanelSearchObjTBoxSetFlag2()
-INCLUDE_ASM(fldPanelSearchObjTBoxCountOver10); // __int64 fldPanelSearchObjTBoxCountOver10()
-INCLUDE_ASM(fldPanelSearchObjTBoxIsNull); // __int64 fldPanelSearchObjTBoxIsNull()
-INCLUDE_ASM(fldPanelSearchObjAnimSetFree); // __int64 fldPanelSearchObjAnimSetFree(fldPanelSearchObjAnimSet *animSet)
-INCLUDE_ASM(fldPanelMemeSetState); // void fldPanelMemeSetState(fldPanelMemeWork *, unsigned __int8)
-INCLUDE_ASM(fldPanelSearchObjAnimGroupIsIdle); // bool fldPanelSearchObjAnimGroupIsIdle(fldPanelSearchObjAnimGroup *group)
-INCLUDE_ASM(fldPanelSearchObjUpdateDraw); // void fldPanelSearchObjUpdateDraw(__n128, void *, fldLocalCameraWork *)
-INCLUDE_ASM(fldPanelSearchObjSetSlot); // utlListNodeWork_s *fldPanelSearchObjSetSlot(utlListNodeWork_s *node, unsigned __int16 slot)
-INCLUDE_ASM(_ZN13fldPanelStampD1Ev); // unsigned int *fldPanelStamp::~fldPanelStamp(fldPanelStamp *)
-INCLUDE_ASM(_ZN13fldPanelStampD0Ev); // __int64 fldPanelStamp::~fldPanelStamp(fldPanelStamp *)
-INCLUDE_ASM(fldPanelSearchObjStampClear); // __int64 fldPanelSearchObjStampClear()
+INCLUDE_ASM(fldPanelSearchObjectCustomCreate);
+INCLUDE_ASM(fldPanelSearchObjCreateFromList);
+INCLUDE_ASM(fldPanelSearchObjOpenItemWindow);
+INCLUDE_ASM(fldPanelSearchObjCreateItems);
+INCLUDE_ASM(fldPanelSearchObjCreateMoney);
+INCLUDE_ASM(fldPanelSearchObjCreatePersona);
+INCLUDE_ASM(fldPanelSearchObjInit);
+INCLUDE_ASM(searchObjUpdate);
+INCLUDE_ASM(searchObjShutdown);
+INCLUDE_ASM(fldPanelSearchObjectDestroy);
+INCLUDE_ASM(fldPanelSearchObjectTaskExist);
+INCLUDE_ASM(fldIsSubTaskReady);
+INCLUDE_ASM(_ZN20fldPanelSearchObjectD1Ev);
+INCLUDE_ASM(_ZN20fldPanelSearchObjectD0Ev);
+INCLUDE_ASM(fldPanelSearchObjGameDataGet);
+INCLUDE_ASM(searchObjDrawOT_callback);
+INCLUDE_ASM(fldPanelSearchObjDraw);
+INCLUDE_ASM(fldPanelSearchObjDataInit);
+INCLUDE_ASM(fldPanelStampCreate);
+INCLUDE_ASM(fldPanelMemeUpdate);
+INCLUDE_ASM(fldPanelSearchObjTaskDestroy);
+INCLUDE_ASM(fldPanelSearchObjTBoxSetFlag1);
+INCLUDE_ASM(fldPanelSearchObjTBoxCountOver5);
+INCLUDE_ASM(fldPanelSearchObjTBoxSetFlag2);
+INCLUDE_ASM(fldPanelSearchObjTBoxCountOver10);
+INCLUDE_ASM(fldPanelSearchObjTBoxIsNull);
+INCLUDE_ASM(fldPanelSearchObjAnimSetFree);
+INCLUDE_ASM(fldPanelMemeSetState);
+INCLUDE_ASM(fldPanelSearchObjAnimGroupIsIdle);
+INCLUDE_ASM(fldPanelSearchObjUpdateDraw);
+INCLUDE_ASM(fldPanelSearchObjSetSlot);
+INCLUDE_ASM(_ZN13fldPanelStampD1Ev);
+INCLUDE_ASM(_ZN13fldPanelStampD0Ev);
+INCLUDE_ASM(fldPanelSearchObjStampClear);

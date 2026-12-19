@@ -1,18 +1,33 @@
 #include "include_asm.h"
 #include "app/field/fldEmy.h"
 
-INCLUDE_ASM(fldEmyBaseAnimNop); // void fldEmyBaseAnimNop()
-INCLUDE_ASM(fldEmyBaseMainNop); // void fldEmyBaseMainNop()
-INCLUDE_ASM(fldEmyBaseMainHook); // void fldEmyBaseMainHook()
-INCLUDE_ASM(fldEmyBaseInteractNop); // void fldEmyBaseInteractNop()
-void fldEmyBaseNopArg(s64 s64)
+void fldEmyBaseAnimNop(void)
 {
 }
-void fldEmyBaseNopFrame(s64 s64)
+
+void fldEmyBaseMainNop(void)
 {
 }
-INCLUDE_ASM(fldGetZero); // __int64 fldGetZero()
-s64 fldEmyBaseCanRun()
+
+void fldEmyBaseMainHook(void)
+{
+}
+
+void fldEmyBaseInteractNop(void)
+{
+}
+
+void fldEmyBaseNopArg(s64 arg)
+{
+}
+
+void fldEmyBaseNopFrame(s64 arg)
+{
+}
+
+INCLUDE_ASM(fldGetZero);
+
+s32 fldEmyBaseCanRun()
 {
     return 1;
 }

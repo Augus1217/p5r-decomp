@@ -1,9 +1,57 @@
 #include "include_asm.h"
 #include "app/field/fldEffectExt.h"
+#include "app/graphics/sprite/sprMain.h"
+#include "app/sound/soundApp.h"
 
-INCLUDE_ASM(fldEffectInit_0); // __int64 fldEffectInit_0(fldEffectWork *)
-INCLUDE_ASM(fldEffectGetSize); // __int64 fldEffectGetSize()
-INCLUDE_ASM(fldWipeFlightSprLoad); // sprWork_s *fldWipeFlightSprLoad(sprWork_s **ppSpr)
-INCLUDE_ASM(fldSpriteIsReady); // __int64 fldSpriteIsReady(sprWork_s **handle)
-INCLUDE_ASM(fldLayerInit); // __int64 fldLayerInit(fldLayerWork *)
-INCLUDE_ASM(fldEffectStart); // __int64 fldEffectStart(fldEffectWork *, float)
+INCLUDE_ASM(fldEffectInit_0);
+s64 fldEffectGetSize(void)
+{
+    return 1672;
+}
+
+#ifdef NON_MATCHING
+// 2/11 words differ
+sprWork_s *fldWipeFlightSprLoad(sprWork_s **ppSpr)
+{
+    sprWork_s *spr = sprCreateHandleFromPath("field/panel/wipe/flight/Airplane_wipe.spd");
+    *ppSpr = spr;
+    return spr;
+}
+
+#else
+INCLUDE_ASM(fldWipeFlightSprLoad);
+#endif
+
+s64 fldSpriteIsReady(sprWork_s **handle)
+{
+    return sprMainCheckHandleReady(*handle);
+}
+
+s64 fldLayerInit(fldLayerWork *a0)
+{
+    a0->color = 0xFF000000;
+    return (s64)a0;
+}
+
+s64 fldEffectStart(fldEffectWork *a0, f32 a1)
+{
+    u64 from;
+    u64 to;
+
+    a0->active = 1;
+    a0->flags |= 2;
+    a0->state = 0;
+    a0->phase = 0;
+    a0->startTime = a1;
+    fldEffectInit_0(a0);
+    from = 0x444E400044938000ULL;
+    to = 0x43C60000442A4000ULL;
+    fldMissionAcceTweenInit((fldMissionAcceTween *)&a0->tween, 1, 120, 20, (u32 *)&from, (u32 *)&to);
+    to = 0x4445C000446B0000ULL;
+    from = 0xC3808000C2D00000ULL;
+    fldMissionAcceTweenInit(&a0->acceTween0, 1, 140, 0, (u32 *)&from, (u32 *)&to);
+    from = 0xC3BF000043F60000ULL;
+    to = 0x4484200044688000ULL;
+    fldMissionAcceTweenInit(&a0->acceTween2, 1, 60, 5, (u32 *)&from, (u32 *)&to);
+    return soundAppPlayerPlaySingle(1044);
+}

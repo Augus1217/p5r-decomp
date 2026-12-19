@@ -1,39 +1,132 @@
 #include "include_asm.h"
 #include "app/event/evtFileCommand.h"
+#include "app/event/evtMisc.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
 
-INCLUDE_ASM(evtFileCommandReadSlotParam); // __int64 evtFileCommandReadSlotParam(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtMiscWriteMoveTarget); // void evtMiscWriteMoveTarget(void *, evtMiscMoveTargetParam *, unsigned __int8)
-INCLUDE_ASM(evtFileCreateModelTask); // gfdTask *evtFileCreateModelTask(evtFileModelTaskArg *)
-INCLUDE_ASM(evtFileCheckModelTaskExist); // bool evtFileCheckModelTaskExist(evtFileCheckModelArg *)
-INCLUDE_ASM(evtFileResetModelTask); // __int64 evtFileResetModelTask(evtFileModelTaskArg *)
-INCLUDE_ASM(evtFileInitFlashbackParam); // void evtFileInitFlashbackParam(__int64, evtCmdWork *)
-INCLUDE_ASM(evtFileCommandReadModelParam); // __int64 evtFileCommandReadModelParam(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtFileCommandWriteModelParam); // void evtFileCommandWriteModelParam(void *, evtFileModelWriteParam *, unsigned __int8)
-INCLUDE_ASM(evtFileTaskSetWaitTime); // __int64 evtFileTaskSetWaitTime(evtFileTaskContext *)
-INCLUDE_ASM(evtFileCommandResetParam); // void evtFileCommandResetParam(__int64, evtCmdWork *)
-INCLUDE_ASM(evtFileCommandReadFloatParam); // __int64 evtFileCommandReadFloatParam(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtFileCommandWriteFloatParam); // void evtFileCommandWriteFloatParam(void *, evtFloatWriteParam *, unsigned __int8)
-INCLUDE_ASM(evtFileAlertEffUpdate); // __int64 evtFileAlertEffUpdate(evtFileTaskContext *)
-INCLUDE_ASM(evtFileCommandResetFlagParam); // void evtFileCommandResetFlagParam(__int64, evtCmdWork *)
-INCLUDE_ASM(evtFileCommandReadFlagParam); // __int64 evtFileCommandReadFlagParam(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtMiscWriteGameRecord); // void evtMiscWriteGameRecord(void *, evtMiscGameRecordParam *, unsigned __int8)
-INCLUDE_ASM(evtFileUpdateSlotList); // __int64 evtFileUpdateSlotList(evtFileModelTaskArg *)
-INCLUDE_ASM(evtFileCommandResetIdParam); // void evtFileCommandResetIdParam(__int64, evtCmdWork *)
-INCLUDE_ASM(evtFileCommandReadIdParam); // __int64 evtFileCommandReadIdParam(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtFileCommandWriteIdParam); // void evtFileCommandWriteIdParam(void *, evtFileIdWriteParam *, unsigned __int8)
-INCLUDE_ASM(appResrcCmdFieldUnitSetState); // __int64 appResrcCmdFieldUnitSetState(appResrcEvt *)
-INCLUDE_ASM(evtFileCommandResetDefaultParam); // void evtFileCommandResetDefaultParam(__int64, evtCmdWork *)
-INCLUDE_ASM(evtCommandInputParamA); // __int64 evtCommandInputParamA(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtParamSaveValuesWrite); // void evtParamSaveValuesWrite(void *, evtParamSaveParam *, unsigned __int8)
-INCLUDE_ASM(evtTimeScaleApply); // __int64 evtTimeScaleApply(evtModelCommand *)
-INCLUDE_ASM(evtTimerInit); // void evtTimerInit(__int64, evtCmdWork *)
-INCLUDE_ASM(evtCommandInputParamB); // __int64 evtCommandInputParamB(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtParamStore); // void evtParamStore(void *, evtParamStoreParam *, unsigned __int8)
-INCLUDE_ASM(evtFadeStop); // __int64 evtFadeStop(evtMoverTaskContext *)
-INCLUDE_ASM(evtWaitTick); // bool evtWaitTick(evtTask *)
-void evtNop(s64 s64)
+INCLUDE_ASM(evtFileCommandReadSlotParam);
+INCLUDE_ASM(evtMiscWriteMoveTarget);
+INCLUDE_ASM(evtFileCreateModelTask);
+#ifdef NON_MATCHING
+// 2/14 words differ
+bool evtFileCheckModelTaskExist(evtFileCheckModelArg *a0)
+{
+    gfdTask *task = gfdTaskFindByUID(a0->pState->taskUid);
+    return !task || !(gfdTaskExist(task) & 1);
+}
+#else
+INCLUDE_ASM(evtFileCheckModelTaskExist);
+#endif
+
+INCLUDE_ASM(evtFileResetModelTask);
+INCLUDE_ASM(evtFileInitFlashbackParam);
+INCLUDE_ASM(evtFileCommandReadModelParam);
+INCLUDE_ASM(evtFileCommandWriteModelParam);
+INCLUDE_ASM(evtFileTaskSetWaitTime);
+void evtFileCommandResetParam(s64 a0, evtCmdWork * a1)
+{
+    evtCmdParam *pParam = a1->pParam;
+
+    gfdDevMemSetZero(pParam, 16);
+    pParam->value = 0;
+    pParam->mode = 0;
+    pParam->paramA = 0;
+    pParam->camKind = 0;
+    pParam->paramB = 0;
+    pParam->camMode = 0;
+    a1->status = 0;
+}
+
+INCLUDE_ASM(evtFileCommandReadFloatParam);
+void evtFileCommandWriteFloatParam(void *a0, evtFloatWriteParam *a1, u8 a2)
+{
+    evtFileFloatParam *pParam = a1->pParam;
+    u32 index = 0;
+    evtMiscSetUInt32(a0, &index, pParam->startValue, a2);
+    evtMiscSetFloat_(a0, &index, pParam->scaleValue, a2);
+    evtMiscSetUInt32(a0, &index, pParam->endValue, a2);
+    evtMiscSetUInt32(a0, &index, pParam->stepValue, a2);
+}
+
+INCLUDE_ASM(evtFileAlertEffUpdate);
+INCLUDE_ASM(evtFileCommandResetFlagParam);
+INCLUDE_ASM(evtFileCommandReadFlagParam);
+INCLUDE_ASM(evtMiscWriteGameRecord);
+INCLUDE_ASM(evtFileUpdateSlotList);
+void evtFileCommandResetIdParam(s64 a0, evtCmdWork * a1)
+{
+    evtCmdParam *pParam = a1->pParam;
+
+    gfdDevMemSetZero(pParam, 16);
+    pParam->value = 0;
+    pParam->mode = 0;
+    pParam->paramA = 0;
+    pParam->camKind = 0;
+    pParam->paramB = 0;
+    pParam->camMode = 0;
+    a1->status = 0;
+}
+
+INCLUDE_ASM(evtFileCommandReadIdParam);
+INCLUDE_ASM(evtFileCommandWriteIdParam);
+INCLUDE_ASM(appResrcCmdFieldUnitSetState);
+void evtFileCommandResetDefaultParam(s64 a0, evtCmdWork * a1)
+{
+    evtCmdParam *pParam = a1->pParam;
+    gfdDevMemSetZero(pParam, 16);
+    pParam->value = 0;
+    pParam->mode = 0;
+    pParam->paramA = 0xFF;
+    pParam->camKind = -1;
+    pParam->paramB = 0xFF;
+    pParam->camMode = -1;
+    a1->status = 0;
+}
+
+INCLUDE_ASM(evtCommandInputParamA);
+void evtParamSaveValuesWrite(void *a0, evtParamSaveParam *a1, u8 a2)
+{
+    evtParamSaveValues *pValues = a1->pValues;
+    u32 index = 0;
+    evtMiscSetUInt32(a0, &index, pValues->slot, a2);
+    evtMiscSetInt32_(a0, &index, pValues->mode, a2);
+    evtMiscSetUInt32(a0, &index, pValues->count, a2);
+    evtMiscSetUInt32(a0, &index, pValues->index, a2);
+}
+
+INCLUDE_ASM(evtTimeScaleApply);
+INCLUDE_ASM(evtTimerInit);
+INCLUDE_ASM(evtCommandInputParamB);
+void evtParamStore(void *a0, evtParamStoreParam *a1, u8 a2)
+{
+    evtParamStoreValues *pValues = a1->pValues;
+    u32 index = 0;
+    evtMiscSetUInt32(a0, &index, pValues->slot, a2);
+    evtMiscSetInt32_(a0, &index, pValues->mode, a2);
+    evtMiscSetUInt32(a0, &index, pValues->count, a2);
+    evtMiscSetUInt32(a0, &index, pValues->index, a2);
+}
+
+INCLUDE_ASM(evtFadeStop);
+INCLUDE_ASM(evtWaitTick);
+
+void evtNop(s64 arg)
 {
 }
-INCLUDE_ASM(evtTimerClear); // void evtTimerClear(__int64, evtCmdWork *)
-INCLUDE_ASM(evtParamRead); // __int64 evtParamRead(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtParamFlush); // void evtParamFlush(void *, evtParamFlushParam *, unsigned __int8)
+
+void evtTimerClear(s64 a0, evtCmdWork *a1)
+{
+    gfdDevMemSetZero(a1->pParam, 16);
+    a1->status = 0;
+}
+
+INCLUDE_ASM(evtParamRead);
+void evtParamFlush(void *a0, evtParamFlushParam *a1, u8 a2)
+{
+    evtParamFlushValues *pValues = a1->pValues;
+    u32 index = 0;
+    evtMiscSetUInt32(a0, &index, pValues->valueA, a2);
+    evtMiscSetInt32_(a0, &index, pValues->valueB, a2);
+    evtMiscSetUInt32(a0, &index, pValues->valueC, a2);
+    evtMiscSetUInt32(a0, &index, pValues->valueD, a2);
+}

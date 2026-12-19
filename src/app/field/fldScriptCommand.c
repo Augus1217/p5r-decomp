@@ -1,105 +1,245 @@
 #include "include_asm.h"
 #include "app/field/fldScriptCommand.h"
+#include "app/field/fldSound.h"
+#include "app/field/panel/fldPanelMng.h"
+#include "app/script/scrTraceCode.h"
+#include "app/field/fldRainSnow.h"
+#include "app/field/fldExtra.h"
+#include "app/field/fldSelect_2.h"
+#include "app/calendar/cldAlert.h"
+#include "app/field/fldLocal.h"
+#include "app/mission/msnWindow.h"
+#include "app/field/fldMisc.h"
+#include "app/field/fldCurve.h"
+#include "app/field/fldDungeon.h"
 
-INCLUDE_ASM(fldScript_FLD_SE_PLAY); // __int64 fldScript_FLD_SE_PLAY()
-INCLUDE_ASM(fldScript_FLD_COMSE_PLAY); // __int64 fldScript_FLD_COMSE_PLAY()
-INCLUDE_ASM(fldScript_FLD_COMSE_STOP); // __int64 fldScript_FLD_COMSE_STOP()
-INCLUDE_ASM(fldScript_FLD_BG_WEATHER_EFF_VISIBLE); // __int64 fldScript_FLD_BG_WEATHER_EFF_VISIBLE()
-INCLUDE_ASM(fldScript_FLD_REQ_DOOR_SE); // __int64 fldScript_FLD_REQ_DOOR_SE()
-INCLUDE_ASM(fldScript_FLD_SET_MOUSE); // __int64 fldScript_FLD_SET_MOUSE()
-INCLUDE_ASM(fldScript_FLD_CHECK_MOUSE); // __int64 fldScript_FLD_CHECK_MOUSE()
-INCLUDE_ASM(fldScript_FLD_NPC_EXIST_GROUP_VALUE); // __int64 fldScript_FLD_NPC_EXIST_GROUP_VALUE()
-INCLUDE_ASM(fldScript_FLD_NPC_EXIST_GROUP_VALUE_MD); // __int64 fldScript_FLD_NPC_EXIST_GROUP_VALUE_MD()
-INCLUDE_ASM(fldScript_FLD_GET_PC_PARAM_ADD); // __int64 fldScript_FLD_GET_PC_PARAM_ADD()
-INCLUDE_ASM(fldScript_FLD_PC_PARAM_ADD_ON); // __int64 fldScript_FLD_PC_PARAM_ADD_ON()
-INCLUDE_ASM(fldScript_FLD_PC_PARAM_ADD_DISP); // __int64 fldScript_FLD_PC_PARAM_ADD_DISP()
-INCLUDE_ASM(fldScript_FLD_NPC_BIT_CHK_GROUP); // __int64 fldScript_FLD_NPC_BIT_CHK_GROUP()
-INCLUDE_ASM(fldScript_FLD_NPC_SET_NAMEID); // __int64 fldScript_FLD_NPC_SET_NAMEID()
-INCLUDE_ASM(fldScript_FLD_NPC_GET_NAMEID); // __int64 fldScript_FLD_NPC_GET_NAMEID()
-INCLUDE_ASM(fldScript_FLD_SET_SCR_SKIP); // __int64 fldScript_FLD_SET_SCR_SKIP()
-INCLUDE_ASM(fldScript_FLD_CHECK_SCR_SKIP); // __int64 fldScript_FLD_CHECK_SCR_SKIP()
-INCLUDE_ASM(fldScript_FLD_WAIT); // __int64 fldScript_FLD_WAIT()
-INCLUDE_ASM(fldScript_FLD_SEL_EX); // __int64 fldScript_FLD_SEL_EX()
-INCLUDE_ASM(fldScript_FLD_SEL_EX2); // __int64 fldScript_FLD_SEL_EX2()
-INCLUDE_ASM(fldScript_FLD_SEL_SET_VISIBLE); // __int64 fldScript_FLD_SEL_SET_VISIBLE()
-INCLUDE_ASM(fldScript_FLD_SEL_DATA_REQUEST); // __int64 fldScript_FLD_SEL_DATA_REQUEST()
-INCLUDE_ASM(fldPanelRoadmapScriptOpen); // __int64 fldPanelRoadmapScriptOpen()
-INCLUDE_ASM(fldScript_FLD_MAP_PANEL_CANCEL); // __int64 fldScript_FLD_MAP_PANEL_CANCEL()
-INCLUDE_ASM(fldScript_FLD_PANEL_MAP_PROC_SYNC); // __int64 fldScript_FLD_PANEL_MAP_PROC_SYNC()
-INCLUDE_ASM(fldScript_FLD_PANEL_MAP_PROC_END); // __int64 fldScript_FLD_PANEL_MAP_PROC_END()
-INCLUDE_ASM(fldScript_FLD_PANEL_MMAP_WHOLE); // __int64 fldScript_FLD_PANEL_MMAP_WHOLE()
-INCLUDE_ASM(fldScript_FLD_PANEL_MMAP_NEW_STAGE); // __int64 fldScript_FLD_PANEL_MMAP_NEW_STAGE()
-INCLUDE_ASM(fldScript_FLD_PANEL_MMAP_NEW_STAGE_EXIT); // __int64 fldScript_FLD_PANEL_MMAP_NEW_STAGE_EXIT(__int64 a1)
-INCLUDE_ASM(fldScript_FLD_PANEL_MAP_AT_CHECK_VISIBLE); // __int64 fldScript_FLD_PANEL_MAP_AT_CHECK_VISIBLE()
-INCLUDE_ASM(fldScript_FLD_MMT_MAP_END); // __int64 fldScript_FLD_MMT_MAP_END()
-INCLUDE_ASM(fldScript_FLD_PARTY_IN); // __int64 fldScript_FLD_PARTY_IN()
-INCLUDE_ASM(fldScript_FLD_PARTY_OUT); // __int64 fldScript_FLD_PARTY_OUT()
-INCLUDE_ASM(fldScript_FLD_PARTY_SAVE); // __int64 fldScript_FLD_PARTY_SAVE()
-INCLUDE_ASM(fldScript_FLD_PARTY_LOAD); // __int64 fldScript_FLD_PARTY_LOAD()
-INCLUDE_ASM(fldScript_FLD_PARTY_STATUS_SAVE); // __int64 fldScript_FLD_PARTY_STATUS_SAVE()
-INCLUDE_ASM(fldScript_FLD_PARTY_HPSP_LOAD); // __int64 fldScript_FLD_PARTY_HPSP_LOAD()
-INCLUDE_ASM(fldScript_FLD_CHECK_AUTO_RECOVER); // __int64 fldScript_FLD_CHECK_AUTO_RECOVER()
-INCLUDE_ASM(fldScript_FLD_USE_AUTO_RECOVER); // __int64 fldScript_FLD_USE_AUTO_RECOVER()
-INCLUDE_ASM(fldScript_FLD_MEMBER_RECOVER); // __int64 fldScript_FLD_MEMBER_RECOVER()
-INCLUDE_ASM(fldScript_FLD_MEMBER_RECOVER_DIRECT); // __int64 fldScript_FLD_MEMBER_RECOVER_DIRECT()
-INCLUDE_ASM(fldScript_FLD_GET_REST_COUNT); // __int64 fldScript_FLD_GET_REST_COUNT()
-INCLUDE_ASM(fldScript_FLD_CHECK_USE_REST); // __int64 fldScript_FLD_CHECK_USE_REST()
-INCLUDE_ASM(fldScript_FLD_USE_REST); // __int64 fldScript_FLD_USE_REST()
-INCLUDE_ASM(fldScript_FLD_CHECK_REST_ITEM); // __int64 fldScript_FLD_CHECK_REST_ITEM()
-INCLUDE_ASM(fldScript_FLD_GET_REST_ITEM_ID); // __int64 fldScript_FLD_GET_REST_ITEM_ID()
-INCLUDE_ASM(fldScript_KFEVT_TBL_GET_MAJOR); // __int64 fldScript_KFEVT_TBL_GET_MAJOR()
-INCLUDE_ASM(fldScript_KFEVT_TBL_GET_MINOR); // __int64 fldScript_KFEVT_TBL_GET_MINOR()
-INCLUDE_ASM(fldScript_KFEVT_TBL_GET_DIV); // __int64 fldScript_KFEVT_TBL_GET_DIV()
-INCLUDE_ASM(fldScript_FLD_CHECK_SAVE_ENABLE); // __int64 fldScript_FLD_CHECK_SAVE_ENABLE(__int64 a1)
-INCLUDE_ASM(fldScript_FLD_SET_SAVE_COUNTER); // __int64 fldScript_FLD_SET_SAVE_COUNTER()
-INCLUDE_ASM(scrCommand_CALL_STAMP_SAVE); // __int64 scrCommand_CALL_STAMP_SAVE()
-INCLUDE_ASM(scrCommand_CALL_CLEAR_SAVE); // __int64 scrCommand_CALL_CLEAR_SAVE()
-INCLUDE_ASM(fldScript_CALL_PLAY_GO_SAVE); // __int64 fldScript_CALL_PLAY_GO_SAVE()
-INCLUDE_ASM(fldScript_FLD_ALERT_DISP_PLACENO); // __int64 fldScript_FLD_ALERT_DISP_PLACENO()
-INCLUDE_ASM(fldScript_FLD_ALERT_RAPID_DISP_PLACENO); // __int64 fldScript_FLD_ALERT_RAPID_DISP_PLACENO()
-INCLUDE_ASM(fldScript_FLD_ALERT_SET_KEEP_FLAG); // __int64 fldScript_FLD_ALERT_SET_KEEP_FLAG()
-INCLUDE_ASM(fldScript_FLD_BG_CASH_REMOVE); // __int64 fldScript_FLD_BG_CASH_REMOVE()
-INCLUDE_ASM(fldScript_FLD_SETBANK_BGENV_VOICE); // __int64 fldScript_FLD_SETBANK_BGENV_VOICE()
-INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_LIFE); // __int64 fldScript_FLD_PANEL_EXTRA_LIFE()
-INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_LOOP); // __int64 fldScript_FLD_PANEL_EXTRA_LOOP()
-INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_END_REQ); // __int64 fldScript_FLD_PANEL_EXTRA_END_REQ()
-INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_END_REQ_RAPID); // __int64 fldScript_FLD_PANEL_EXTRA_END_REQ_RAPID()
-INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_CHK_VISIBLE); // __int64 fldScript_FLD_PANEL_EXTRA_CHK_VISIBLE()
-INCLUDE_ASM(fldScript_CALL_ALERT_SPECIAL); // __int64 fldScript_CALL_ALERT_SPECIAL()
-INCLUDE_ASM(fldScript_CALL_ALERT_CHANGE); // __int64 fldScript_CALL_ALERT_CHANGE()
-INCLUDE_ASM(fldScript_FLD_PANEL_GUIDE_HIGHLIGHT); // __int64 fldScript_FLD_PANEL_GUIDE_HIGHLIGHT()
-INCLUDE_ASM(fldScript_FLD_PANEL_GUIDE_UNDISP); // __int64 fldScript_FLD_PANEL_GUIDE_UNDISP()
-INCLUDE_ASM(fldScript_FLD_PANEL_GUIDE_UNDISP_CHECK); // __int64 fldScript_FLD_PANEL_GUIDE_UNDISP_CHECK()
-INCLUDE_ASM(fldScript_FLD_SET_DARK_ZONE); // __int64 fldScript_FLD_SET_DARK_ZONE()
-INCLUDE_ASM(fldScript_FLD_CHECK_DARK_ZONE); // __int64 fldScript_FLD_CHECK_DARK_ZONE()
-INCLUDE_ASM(fldScript_FLD_SET_ANOTHER_ENV); // __int64 fldScript_FLD_SET_ANOTHER_ENV()
-INCLUDE_ASM(fldScript_FLD_PANEL_COIN_SET_TYPE); // __int64 fldScript_FLD_PANEL_COIN_SET_TYPE()
-INCLUDE_ASM(fldScript_FLD_PANEL_COIN_SET_VISIBLE); // __int64 fldScript_FLD_PANEL_COIN_SET_VISIBLE()
-INCLUDE_ASM(fldScript_FLD_PANEL_COIN_CHECK_VISIBLE); // __int64 fldScript_FLD_PANEL_COIN_CHECK_VISIBLE()
-INCLUDE_ASM(fldScript_FLD_PANEL_COIN_SET_ENABLE); // __int64 fldScript_FLD_PANEL_COIN_SET_ENABLE()
-INCLUDE_ASM(fldScript_FLD_PANEL_COIN_CHECK_ENABLE); // __int64 fldScript_FLD_PANEL_COIN_CHECK_ENABLE()
-INCLUDE_ASM(fldScript_FLD_PTY_PANEL_SET_VISIBLE); // __int64 fldScript_FLD_PTY_PANEL_SET_VISIBLE()
-INCLUDE_ASM(fldScript_FLD_SET_PARTY_LOOKAT); // __int64 fldScript_FLD_SET_PARTY_LOOKAT()
-INCLUDE_ASM(fldScript_FLD_SET_PARTY_LOOKAT_POS); // __int64 fldScript_FLD_SET_PARTY_LOOKAT_POS()
-INCLUDE_ASM(fldScript_FLD_RESET_PARTY_LOOKAT); // __int64 fldScript_FLD_RESET_PARTY_LOOKAT()
-INCLUDE_ASM(fldScript_FLD_SOBJ_RECOVER); // __int64 fldScript_FLD_SOBJ_RECOVER()
-INCLUDE_ASM(fldScript_FLD_MAP_SEARCH); // __int64 fldScript_FLD_MAP_SEARCH()
-INCLUDE_ASM(fldScript_FLD_START_MMT_MAP_EFF); // __int64 fldScript_FLD_START_MMT_MAP_EFF()
-INCLUDE_ASM(fldScript_FLD_END_MMT_MAP_EFF); // __int64 fldScript_FLD_END_MMT_MAP_EFF(__int64 a1)
-INCLUDE_ASM(fldScript_FLD_CRAFT_ITEM_TROPHY); // __int64 fldScript_FLD_CRAFT_ITEM_TROPHY()
-INCLUDE_ASM(fldScript_FLD_CHECK_USE_PARAMUP_FUNC); // __int64 fldScript_FLD_CHECK_USE_PARAMUP_FUNC()
-INCLUDE_ASM(fldScript_FLD_GET_REWARD_NUM_PARAMUP_FUNC); // __int64 fldScript_FLD_GET_REWARD_NUM_PARAMUP_FUNC()
-INCLUDE_ASM(fldScript_FLD_GET_REWARD_ID_PARAMUP_FUNC); // __int64 fldScript_FLD_GET_REWARD_ID_PARAMUP_FUNC()
-INCLUDE_ASM(fldScript_FLD_GET_TYPE_PARAMUP_REWARD_ID); // __int64 fldScript_FLD_GET_TYPE_PARAMUP_REWARD_ID()
-INCLUDE_ASM(fldScript_FLD_GET_VALUE_PARAMUP_REWARD_ID); // __int64 fldScript_FLD_GET_VALUE_PARAMUP_REWARD_ID()
-INCLUDE_ASM(fldScript_FLD_SET_BACK_LOG_LOCK); // __int64 fldScript_FLD_SET_BACK_LOG_LOCK()
-INCLUDE_ASM(fldScript_FLD_SET_MOVE_LOCK); // __int64 fldScript_FLD_SET_MOVE_LOCK()
-INCLUDE_ASM(fldScript_FLD_SET_PAD_LOCK); // __int64 fldScript_FLD_SET_PAD_LOCK()
-INCLUDE_ASM(fldScript_FLD_CHECK_RAY_HIT); // __int64 fldScript_FLD_CHECK_RAY_HIT()
-INCLUDE_ASM(fldScript_FLD_MY_PALACE_ENTER); // __int64 fldScript_FLD_MY_PALACE_ENTER()
-INCLUDE_ASM(fldScript_FLD_MY_PALACE_GET_ITEM); // __int64 fldScript_FLD_MY_PALACE_GET_ITEM()
-INCLUDE_ASM(fldScript_FLD_MY_PALACE_REQ_ANNOUNCE); // __int64 fldScript_FLD_MY_PALACE_REQ_ANNOUNCE()
-INCLUDE_ASM(fldScript_FLD_GET_QR_ID); // __int64 fldScript_FLD_GET_QR_ID()
-INCLUDE_ASM(fldScript_FLD_DISP_QR); // __int64 fldScript_FLD_DISP_QR()
-INCLUDE_ASM(fldMatrix4Multiply); // void fldMatrix4Multiply(fldCameraMatrix *, fldCameraMatrix *, fldHitResult *)
-INCLUDE_ASM(setBattleResult); // void setBattleResult()
+INCLUDE_ASM(fldScript_FLD_SE_PLAY);
+INCLUDE_ASM(fldScript_FLD_COMSE_PLAY);
+s64 fldScript_FLD_COMSE_STOP(void)
+{
+    fldSoundStop_0();
+    return 1;
+}
+
+INCLUDE_ASM(fldScript_FLD_BG_WEATHER_EFF_VISIBLE);
+INCLUDE_ASM(fldScript_FLD_REQ_DOOR_SE);
+INCLUDE_ASM(fldScript_FLD_SET_MOUSE);
+INCLUDE_ASM(fldScript_FLD_CHECK_MOUSE);
+INCLUDE_ASM(fldScript_FLD_NPC_EXIST_GROUP_VALUE);
+INCLUDE_ASM(fldScript_FLD_NPC_EXIST_GROUP_VALUE_MD);
+INCLUDE_ASM(fldScript_FLD_GET_PC_PARAM_ADD);
+INCLUDE_ASM(fldScript_FLD_PC_PARAM_ADD_ON);
+INCLUDE_ASM(fldScript_FLD_PC_PARAM_ADD_DISP);
+INCLUDE_ASM(fldScript_FLD_NPC_BIT_CHK_GROUP);
+INCLUDE_ASM(fldScript_FLD_NPC_SET_NAMEID);
+INCLUDE_ASM(fldScript_FLD_NPC_GET_NAMEID);
+INCLUDE_ASM(fldScript_FLD_SET_SCR_SKIP);
+INCLUDE_ASM(fldScript_FLD_CHECK_SCR_SKIP);
+INCLUDE_ASM(fldScript_FLD_WAIT);
+INCLUDE_ASM(fldScript_FLD_SEL_EX);
+INCLUDE_ASM(fldScript_FLD_SEL_EX2);
+s64 fldScript_FLD_SEL_SET_VISIBLE(void)
+{
+    fldSelectVisibleSet(scrGetIntPara(0) != 0);
+    return 1;
+}
+
+INCLUDE_ASM(fldScript_FLD_SEL_DATA_REQUEST);
+INCLUDE_ASM(fldPanelRoadmapScriptOpen);
+INCLUDE_ASM(fldScript_FLD_MAP_PANEL_CANCEL);
+INCLUDE_ASM(fldScript_FLD_PANEL_MAP_PROC_SYNC);
+s64 fldScript_FLD_PANEL_MAP_PROC_END(void)
+{
+    fldPanelMngOpen();
+    return 1;
+}
+
+INCLUDE_ASM(fldScript_FLD_PANEL_MMAP_WHOLE);
+INCLUDE_ASM(fldScript_FLD_PANEL_MMAP_NEW_STAGE);
+INCLUDE_ASM(fldScript_FLD_PANEL_MMAP_NEW_STAGE_EXIT);
+INCLUDE_ASM(fldScript_FLD_PANEL_MAP_AT_CHECK_VISIBLE);
+INCLUDE_ASM(fldScript_FLD_MMT_MAP_END);
+INCLUDE_ASM(fldScript_FLD_PARTY_IN);
+INCLUDE_ASM(fldScript_FLD_PARTY_OUT);
+INCLUDE_ASM(fldScript_FLD_PARTY_SAVE);
+INCLUDE_ASM(fldScript_FLD_PARTY_LOAD);
+s64 fldScript_FLD_PARTY_STATUS_SAVE(void)
+{
+    fldLocalSavePlayerStatus();
+    return 1;
+}
+
+s64 fldScript_FLD_PARTY_HPSP_LOAD(void)
+{
+    fldLocalRestorePlayerHPSP();
+    return 1;
+}
+
+s64 fldScript_FLD_CHECK_AUTO_RECOVER(void)
+{
+    scrSetIntReturnValue(fldCheckAutoRecover());
+    return 1;
+}
+
+INCLUDE_ASM(fldScript_FLD_USE_AUTO_RECOVER);
+INCLUDE_ASM(fldScript_FLD_MEMBER_RECOVER);
+INCLUDE_ASM(fldScript_FLD_MEMBER_RECOVER_DIRECT);
+INCLUDE_ASM(fldScript_FLD_GET_REST_COUNT);
+INCLUDE_ASM(fldScript_FLD_CHECK_USE_REST);
+INCLUDE_ASM(fldScript_FLD_USE_REST);
+INCLUDE_ASM(fldScript_FLD_CHECK_REST_ITEM);
+INCLUDE_ASM(fldScript_FLD_GET_REST_ITEM_ID);
+INCLUDE_ASM(fldScript_KFEVT_TBL_GET_MAJOR);
+INCLUDE_ASM(fldScript_KFEVT_TBL_GET_MINOR);
+INCLUDE_ASM(fldScript_KFEVT_TBL_GET_DIV);
+INCLUDE_ASM(fldScript_FLD_CHECK_SAVE_ENABLE);
+INCLUDE_ASM(fldScript_FLD_SET_SAVE_COUNTER);
+INCLUDE_ASM(scrCommand_CALL_STAMP_SAVE);
+INCLUDE_ASM(scrCommand_CALL_CLEAR_SAVE);
+INCLUDE_ASM(fldScript_CALL_PLAY_GO_SAVE);
+s64 fldScript_FLD_ALERT_DISP_PLACENO(void)
+{
+    s32 flag = scrGetIntPara(0);
+    s32 kind = scrGetIntPara(1);
+    cldAlertPlaceSet(flag != 0, kind);
+    return 1;
+}
+
+s64 fldScript_FLD_ALERT_RAPID_DISP_PLACENO(void)
+{
+    s32 flag = scrGetIntPara(0);
+    s32 kind = scrGetIntPara(1);
+    cldAlertPlaceFadeSet(flag != 0, kind);
+    return 1;
+}
+
+INCLUDE_ASM(fldScript_FLD_ALERT_SET_KEEP_FLAG);
+INCLUDE_ASM(fldScript_FLD_BG_CASH_REMOVE);
+INCLUDE_ASM(fldScript_FLD_SETBANK_BGENV_VOICE);
+INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_LIFE);
+INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_LOOP);
+INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_END_REQ);
+#ifdef NON_MATCHING
+// 1/7 words differ
+s64 fldScript_FLD_PANEL_EXTRA_END_REQ_RAPID(void)
+{
+    fldExtraPanelEndReq(0);
+    return 1;
+}
+
+#else
+INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_END_REQ_RAPID);
+#endif
+
+INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_CHK_VISIBLE);
+INCLUDE_ASM(fldScript_CALL_ALERT_SPECIAL);
+INCLUDE_ASM(fldScript_CALL_ALERT_CHANGE);
+INCLUDE_ASM(fldScript_FLD_PANEL_GUIDE_HIGHLIGHT);
+INCLUDE_ASM(fldScript_FLD_PANEL_GUIDE_UNDISP);
+INCLUDE_ASM(fldScript_FLD_PANEL_GUIDE_UNDISP_CHECK);
+INCLUDE_ASM(fldScript_FLD_SET_DARK_ZONE);
+INCLUDE_ASM(fldScript_FLD_CHECK_DARK_ZONE);
+INCLUDE_ASM(fldScript_FLD_SET_ANOTHER_ENV);
+INCLUDE_ASM(fldScript_FLD_PANEL_COIN_SET_TYPE);
+INCLUDE_ASM(fldScript_FLD_PANEL_COIN_SET_VISIBLE);
+INCLUDE_ASM(fldScript_FLD_PANEL_COIN_CHECK_VISIBLE);
+INCLUDE_ASM(fldScript_FLD_PANEL_COIN_SET_ENABLE);
+INCLUDE_ASM(fldScript_FLD_PANEL_COIN_CHECK_ENABLE);
+INCLUDE_ASM(fldScript_FLD_PTY_PANEL_SET_VISIBLE);
+INCLUDE_ASM(fldScript_FLD_SET_PARTY_LOOKAT);
+INCLUDE_ASM(fldScript_FLD_SET_PARTY_LOOKAT_POS);
+INCLUDE_ASM(fldScript_FLD_RESET_PARTY_LOOKAT);
+INCLUDE_ASM(fldScript_FLD_SOBJ_RECOVER);
+INCLUDE_ASM(fldScript_FLD_MAP_SEARCH);
+INCLUDE_ASM(fldScript_FLD_START_MMT_MAP_EFF);
+INCLUDE_ASM(fldScript_FLD_END_MMT_MAP_EFF);
+INCLUDE_ASM(fldScript_FLD_CRAFT_ITEM_TROPHY);
+#ifdef NON_MATCHING
+// 7/11 words differ
+s64 fldScript_FLD_CHECK_USE_PARAMUP_FUNC(void)
+{
+    scrSetIntReturnValue(fldAstFacilCheckAvailableById(scrGetIntPara(0)) & 1);
+    return 1;
+}
+
+#else
+INCLUDE_ASM(fldScript_FLD_CHECK_USE_PARAMUP_FUNC);
+#endif
+
+INCLUDE_ASM(fldScript_FLD_GET_REWARD_NUM_PARAMUP_FUNC);
+INCLUDE_ASM(fldScript_FLD_GET_REWARD_ID_PARAMUP_FUNC);
+INCLUDE_ASM(fldScript_FLD_GET_TYPE_PARAMUP_REWARD_ID);
+INCLUDE_ASM(fldScript_FLD_GET_VALUE_PARAMUP_REWARD_ID);
+INCLUDE_ASM(fldScript_FLD_SET_BACK_LOG_LOCK);
+INCLUDE_ASM(fldScript_FLD_SET_MOVE_LOCK);
+INCLUDE_ASM(fldScript_FLD_SET_PAD_LOCK);
+INCLUDE_ASM(fldScript_FLD_CHECK_RAY_HIT);
+INCLUDE_ASM(fldScript_FLD_MY_PALACE_ENTER);
+INCLUDE_ASM(fldScript_FLD_MY_PALACE_GET_ITEM);
+s64 fldScript_FLD_MY_PALACE_REQ_ANNOUNCE(void)
+{
+    mypAwardAnnounceStart();
+    return 1;
+}
+
+INCLUDE_ASM(fldScript_FLD_GET_QR_ID);
+INCLUDE_ASM(fldScript_FLD_DISP_QR);
+#ifdef NON_MATCHING
+// 43/43 words differ
+void fldMatrix4Multiply(fldCameraMatrix *a0, fldCameraMatrix *a1, fldHitResult *a2)
+{
+    f32 xAxisX = a1->xAxisX;
+    f32 xAxisY = a1->xAxisY;
+    f32 xAxisZ = a1->xAxisZ;
+    f32 xAxisW = a1->xAxisW;
+    f32 yAxisX = a1->yAxisX;
+    f32 yAxisY = a1->yAxisY;
+    f32 yAxisZ = a1->yAxisZ;
+    f32 yAxisW = a1->yAxisW;
+    f32 zAxisX = a1->zAxisX;
+    f32 zAxisY = a1->zAxisY;
+    f32 zAxisZ = a1->zAxisZ;
+    f32 zAxisW = a1->zAxisW;
+    f32 posX = a1->posX;
+    f32 posY = a1->posY;
+    f32 posZ = a1->posZ;
+    f32 posW = a1->posW;
+    f32 m00 = a2->m00;
+    f32 mxx = a2->mxx;
+    f32 mxy = a2->mxy;
+    f32 mxz = a2->mxz;
+    f32 mxw = a2->mxw;
+    f32 myx = a2->myx;
+    f32 myy = a2->myy;
+    f32 myz = a2->myz;
+    f32 myw = a2->myw;
+    f32 mzx = a2->mzx;
+    f32 mzy = a2->mzy;
+    f32 mzz = a2->mzz;
+    f32 mzw = a2->mzw;
+    f32 mwx = a2->mwx;
+    f32 mwy = a2->mwy;
+    f32 mwz = a2->mwz;
+    a0->xAxisX = ((xAxisX * m00 + yAxisX * mxx) + zAxisX * mxy) + posX * mxz;
+    a0->xAxisY = ((xAxisY * m00 + yAxisY * mxx) + zAxisY * mxy) + posY * mxz;
+    a0->xAxisZ = ((xAxisZ * m00 + yAxisZ * mxx) + zAxisZ * mxy) + posZ * mxz;
+    a0->xAxisW = ((xAxisW * m00 + yAxisW * mxx) + zAxisW * mxy) + posW * mxz;
+    a0->yAxisX = ((xAxisX * mxw + yAxisX * myx) + zAxisX * myy) + posX * myz;
+    a0->yAxisY = ((xAxisY * mxw + yAxisY * myx) + zAxisY * myy) + posY * myz;
+    a0->yAxisZ = ((xAxisZ * mxw + yAxisZ * myx) + zAxisZ * myy) + posZ * myz;
+    a0->yAxisW = ((xAxisW * mxw + yAxisW * myx) + zAxisW * myy) + posW * myz;
+    a0->zAxisX = ((xAxisX * myw + yAxisX * mzx) + zAxisX * mzy) + posX * mzz;
+    a0->zAxisY = ((xAxisY * myw + yAxisY * mzx) + zAxisY * mzy) + posY * mzz;
+    a0->zAxisZ = ((xAxisZ * myw + yAxisZ * mzx) + zAxisZ * mzy) + posZ * mzz;
+    a0->zAxisW = ((xAxisW * myw + yAxisW * mzx) + zAxisW * mzy) + posW * mzz;
+    a0->posX = ((xAxisX * mzw + yAxisX * mwx) + zAxisX * mwy) + posX * mwz;
+    a0->posY = ((xAxisY * mzw + yAxisY * mwx) + zAxisY * mwy) + posY * mwz;
+    a0->posZ = ((xAxisZ * mzw + yAxisZ * mwx) + zAxisZ * mwy) + posZ * mwz;
+    a0->posW = ((xAxisW * mzw + yAxisW * mwx) + zAxisW * mwy) + posW * mwz;
+}
+
+#else
+INCLUDE_ASM(fldMatrix4Multiply);
+#endif
+
+INCLUDE_ASM(setBattleResult);

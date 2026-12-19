@@ -1,23 +1,27 @@
 #include "include_asm.h"
 #include "app/event/evtCommandPfx.h"
+#include "app/event/evtCommand_2.h"
+#include "app/utility/utlMover.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/event/evtFileCommand.h"
 
-INCLUDE_ASM(evtCommandRequestPfxShape); // __int64 evtCommandRequestPfxShape(evtCommandArgPfx *)
-INCLUDE_ASM(evtMoverPfxUpdate); // bool evtMoverPfxUpdate(evtMoverPfx *)
-INCLUDE_ASM(evtMoverPfxDestroy); // void evtMoverPfxDestroy(evtMoverPfx *)
-INCLUDE_ASM(evtEnvInitDefaults); // void evtEnvInitDefaults(__int64, evtCmdWork *)
-INCLUDE_ASM(evtParamReadRecord); // __int64 evtParamReadRecord(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtMiscWriteEffectRecord); // void evtMiscWriteEffectRecord(void *, evtMiscEffectRecordParam *, char)
-INCLUDE_ASM(evtCommandRequestPfxFilter); // __int64 evtCommandRequestPfxFilter(evtCommandArgPfx *)
-INCLUDE_ASM(evtMoverPfxUpdateSmooth); // bool evtMoverPfxUpdateSmooth(evtMoverPfx *)
-INCLUDE_ASM(evtMoverPfxReset); // void evtMoverPfxReset(evtMoverPfx *)
-INCLUDE_ASM(evtRenderInitDefaults); // void evtRenderInitDefaults(__int64, evtRenderInitTarget *)
-INCLUDE_ASM(evtParamReadBlendRecord); // __int64 evtParamReadBlendRecord(evtBlendReadState *, void *, __int64)
-INCLUDE_ASM(evtMiscWriteBlendRecord); // void evtMiscWriteBlendRecord(void *, evtMiscBlendRecordParam *, char)
-INCLUDE_ASM(evtCommandRequestPfxFlash); // __int64 evtCommandRequestPfxFlash(evtCommandArgPfx *)
-INCLUDE_ASM(evtCommandUpdatePfxFlash); // bool evtCommandUpdatePfxFlash(evtCommandArgPfx *)
-INCLUDE_ASM(evtMoverPfxDestroyAll); // void evtMoverPfxDestroyAll(evtMoverPfx *)
-INCLUDE_ASM(evtPfxInitDefaults); // void evtPfxInitDefaults(__int64, evtPfxInitTarget *)
-INCLUDE_ASM(evtLetterBoxParseParams); // __int64 evtLetterBoxParseParams(evtLetterBoxParseState *, void *, __int64)
-INCLUDE_ASM(evtMiscWriteTextureRecord); // void evtMiscWriteTextureRecord(void *, evtMiscTextureWriteSrc *, char)
-INCLUDE_ASM(evtCommandRequest_PFX_BLUR_DISTORT); // char evtCommandRequest_PFX_BLUR_DISTORT(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdatePfxWater); // bool evtCommandUpdatePfxWater(evtCommandArgPfx *)
+INCLUDE_ASM(evtCommandRequestPfxShape);
+INCLUDE_ASM(evtMoverPfxUpdate);
+INCLUDE_ASM(evtMoverPfxDestroy);
+INCLUDE_ASM(evtEnvInitDefaults);
+INCLUDE_ASM(evtParamReadRecord);
+INCLUDE_ASM(evtMiscWriteEffectRecord);
+INCLUDE_ASM(evtCommandRequestPfxFilter);
+INCLUDE_ASM(evtMoverPfxUpdateSmooth);
+INCLUDE_ASM(evtMoverPfxReset);
+INCLUDE_ASM(evtRenderInitDefaults);
+INCLUDE_ASM(evtParamReadBlendRecord);
+INCLUDE_ASM(evtMiscWriteBlendRecord);
+INCLUDE_ASM(evtCommandRequestPfxFlash);
+INCLUDE_ASM(evtCommandUpdatePfxFlash);
+INCLUDE_ASM(evtMoverPfxDestroyAll);
+INCLUDE_ASM(evtPfxInitDefaults);
+INCLUDE_ASM(evtLetterBoxParseParams);
+INCLUDE_ASM(evtMiscWriteTextureRecord);
+INCLUDE_ASM(evtCommandRequest_PFX_BLUR_DISTORT);
+INCLUDE_ASM(evtCommandUpdatePfxWater);

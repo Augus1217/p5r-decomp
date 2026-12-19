@@ -1,25 +1,50 @@
 #include "include_asm.h"
 #include "app/field/fldSound.h"
+#include "app/sound/soundApp.h"
+#include "app/field/fldLocal.h"
 
-INCLUDE_ASM(fldSoundReqLoadPalaceVoice); // void fldSoundReqLoadPalaceVoice(unsigned __int16 voiceNo, unsigned __int8 flags)
-INCLUDE_ASM(fldSoundSync); // char fldSoundSync()
-INCLUDE_ASM(fldSoundUpdate); // int fldSoundUpdate()
-INCLUDE_ASM(fldSoundSetMute); // __int64 fldSoundSetMute(__int64 a1)
-INCLUDE_ASM(fldSoundSetLabel); // void fldSoundSetLabel(int enable)
-INCLUDE_ASM(fldSoundApplySelectorLabels); // void fldSoundApplySelectorLabels()
-INCLUDE_ASM(fldSoundReleasePlayers); // void fldSoundReleasePlayers()
-INCLUDE_ASM(fldSoundRelease); // void fldSoundRelease()
-INCLUDE_ASM(fldSoundNop); // void fldSoundNop()
-INCLUDE_ASM(fldSoundReqBGM); // void fldSoundReqBGM(char no)
-INCLUDE_ASM(fldSoundStopBGM); // void fldSoundStopBGM()
-INCLUDE_ASM(fldSoundGetFieldBGMNo); // int fldSoundGetFieldBGMNo(unsigned __int16 major, unsigned __int16 minor, unsigned __int8 divIndex)
-INCLUDE_ASM(fldSoundStoreBGMPlayTime); // void fldSoundStoreBGMPlayTime()
-INCLUDE_ASM(fldSoundGetFieldFootStepType); // int fldSoundGetFieldFootStepType(unsigned __int16 major, unsigned __int16 minor, unsigned __int8 divIndex)
-INCLUDE_ASM(fldSoundReqComSE); // __int64 fldSoundReqComSE(__int64 a1)
-INCLUDE_ASM(fldSoundPlayCue); // __int64 fldSoundPlayCue(__int64 a1)
-INCLUDE_ASM(fldSoundStop_0); // sndAppPlayer *fldSoundStop_0(void)
-INCLUDE_ASM(fldSoundSetPause); // void fldSoundSetPause(__int64)
-INCLUDE_ASM(fldSoundPlayVoiceIfIdle); // void fldSoundPlayVoiceIfIdle(unsigned int)
-INCLUDE_ASM(fldSoundPlaySubVoiceIfIdle); // void fldSoundPlaySubVoiceIfIdle(unsigned int)
-INCLUDE_ASM(fldIdGetLookupValue); // __int64 fldIdGetLookupValue(__int64 id)
-INCLUDE_ASM(fldSoundNoop); // void fldSoundNoop()
+INCLUDE_ASM(fldSoundReqLoadPalaceVoice);
+INCLUDE_ASM(fldSoundSync);
+INCLUDE_ASM(fldSoundUpdate);
+INCLUDE_ASM(fldSoundSetMute);
+INCLUDE_ASM(fldSoundSetLabel);
+INCLUDE_ASM(fldSoundApplySelectorLabels);
+INCLUDE_ASM(fldSoundReleasePlayers);
+INCLUDE_ASM(fldSoundRelease);
+INCLUDE_ASM(fldSoundNop);
+INCLUDE_ASM(fldSoundReqBGM);
+void fldSoundStopBGM(void)
+{
+    soundAppStopBGM();
+    fldLocalBgmNoSet(0xFFFF);
+    fldLocalSetBGMPlayTime(0);
+}
+
+INCLUDE_ASM(fldSoundGetFieldBGMNo);
+void fldSoundStoreBGMPlayTime(void)
+{
+    fldLocalSetBGMPlayTime(soundAppGetPlayBGMTime());
+}
+
+INCLUDE_ASM(fldSoundGetFieldFootStepType);
+INCLUDE_ASM(fldSoundReqComSE);
+INCLUDE_ASM(fldSoundPlayCue);
+INCLUDE_ASM(fldSoundStop_0);
+INCLUDE_ASM(fldSoundSetPause);
+INCLUDE_ASM(fldSoundPlayVoiceIfIdle);
+#ifdef NON_MATCHING
+// 8/15 words differ
+void fldSoundPlaySubVoiceIfIdle(u32 a0)
+{
+    if (soundAppPlayerGetTime(2) & 1)
+    {
+        return;
+    }
+    soundAppPlayerPlayVoice(2, a0);
+}
+#else
+INCLUDE_ASM(fldSoundPlaySubVoiceIfIdle);
+#endif
+
+INCLUDE_ASM(fldIdGetLookupValue);
+INCLUDE_ASM(fldSoundNoop);

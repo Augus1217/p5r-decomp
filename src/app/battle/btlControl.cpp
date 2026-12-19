@@ -1,93 +1,109 @@
 #include "include_asm.h"
 #include "app/battle/btlControl.h"
 
-INCLUDE_ASM(_ZN3btl7control9RoutePathC1EN3gfw12SmartPointerINS_5RouteEEENS3_INS_4UnitEEENS3_INS_9AnimationEEE); // void btl::control::RoutePath::RoutePath(btl::control::RoutePath *this, gfw::SmartPointer *spRoute, btlControlRouteParam *, btlControlRouteParam *)
-INCLUDE_ASM(btlControlRoutePathListMove); // __int64 btlControlRoutePathListMove(gfw::SmartPointer *, gfw::SmartPointer *)
-INCLUDE_ASM(btlControlSelectRoutePath); // __int64 btlControlSelectRoutePath(btlControlRoutePathData *, __int64, btlControlUnitState *)
-INCLUDE_ASM(_ZN3btl7control9RoutePathD1Ev); // void btl::control::RoutePath::~RoutePath(btl::control::RoutePath *this)
-INCLUDE_ASM(_ZN3gfw10ObjectListIN3btl7control9RoutePath7RequestEED1Ev); // void gfw::ObjectList<btl::control::RoutePath::Request>::~ObjectList(btlControlRoutePathRequestListData *)
-INCLUDE_ASM(_ZN3btl5Route4PathD1Ev); // void btl::Route::Path::~Path(__int64)
-INCLUDE_ASM(_ZN3btl7control9RoutePathD0Ev); // __int64 btl::control::RoutePath::~RoutePath(__int64 a1)
-INCLUDE_ASM(_ZN3btl7control9RoutePath4FreeEc); // void btl::control::RoutePath::Free(btl::control::RoutePath *this, char override)
-INCLUDE_ASM(_ZNK3btl7control9RoutePath6IsFreeEv); // char btl::control::RoutePath::IsFree(btl::control::RoutePath *this)
-INCLUDE_ASM(_ZNK3btl7control9RoutePath8IsDamageEv); // char btl::control::RoutePath::IsDamage(btl::control::RoutePath *this)
-INCLUDE_ASM(_ZN3btl7control9RoutePath7SetPoseEPN3gfw6Point3EPNS2_4QuatEc); // __int64 btl::control::RoutePath::SetPose(btl::control::RoutePath *a1, float *a2, __int64 a3, char a4)
-INCLUDE_ASM(_ZN3btl7control9RoutePath24SetRotationUnlessLookingEPN3gfw4QuatEc); // __int64 btl::control::RoutePath::SetRotationUnlessLooking(btl::control::RoutePath *a1, __int64 a2, char a3)
-INCLUDE_ASM(_ZN3btl7control9RoutePath9HasTargetEv); // __int64 btl::control::RoutePath::HasTarget(__int64 a1)
-INCLUDE_ASM(_ZN3btl7control9RoutePath9IsLookingEv); // __int64 btl::control::RoutePath::IsLooking(__int64 a1)
-INCLUDE_ASM(_ZN3btl7control9RoutePath11SetPositionERKN3gfw6Point3Eccc); // void btl::control::RoutePath::SetPosition(btl::control::RoutePath *this, gfw::Point3 *pos, char moment, char height, char override)
-INCLUDE_ASM(_ZN3btl7control9RoutePath11SetRotationERKN3gfw4QuatEcc); // void btl::control::RoutePath::SetRotation(btl::control::RoutePath *this, gfw::Quat *rotate, char moment, char override)
-INCLUDE_ASM(_ZN3btl7control9RoutePath15SetHomeRotationEcc); // void btl::control::RoutePath::SetHomeRotation(btl::control::RoutePath *this, char moment, char override)
-INCLUDE_ASM(_ZN3btl7control9RoutePath9SetTargetEN3gfw12SmartPointerINS_4UnitEEEfNS_7Control8MoveModeENS6_9RouteTypeEcc); // __int64 btl::control::RoutePath::SetTarget(btl::control::RoutePath *a1, btlControlRouteParam *, int a3, int a4, char a5, char a6, float a7)
-INCLUDE_ASM(_ZN3btl7control9RoutePath9SetTargetERKN3gfw6Point3ENS_7Control8MoveModeENS6_9RouteTypeEcc); // __int64 btl::control::RoutePath::SetTarget(btl::control::RoutePath *a1, __int64 *a2, int a3, int a4, char a5, char a6)
-INCLUDE_ASM(_ZN3btl7control9RoutePath19ShuffleAroundTargetEN3gfw12SmartPointerINS_4UnitEEEc); // void btl::control::RoutePath::ShuffleAroundTarget(btl::control::RoutePath *this, btlControlRouteParam *, char override)
-INCLUDE_ASM(_ZN3btl7control9RoutePath10LookTargetEN3gfw12SmartPointerINS_4UnitEEEcc); // void btl::control::RoutePath::LookTarget(btl::control::RoutePath *this, btlControlRouteParam *, char moment, char override)
-INCLUDE_ASM(_ZN3btl7control9RoutePath10LookTargetERKN3gfw6Point3Ecc); // void btl::control::RoutePath::LookTarget(btl::control::RoutePath *this, gfw::Point3 *point, char moment, char override)
-INCLUDE_ASM(_ZN3btl7control9RoutePath6DamageEN3gfw12SmartPointerINS_4UnitEEEc); // void btl::control::RoutePath::Damage(btl::control::RoutePath *this, btlControlRouteParam *, char override)
-INCLUDE_ASM(_ZN3btl7control9RoutePath11DamageLargeEN3gfw12SmartPointerINS_4UnitEEEc); // void btl::control::RoutePath::DamageLarge(btl::control::RoutePath *this, btlControlRouteParam *, char override)
-INCLUDE_ASM(_ZN3btl7control9RoutePath9KeepSpaceEfc); // void btl::control::RoutePath::KeepSpace(btl::control::RoutePath *this, float space, char override)
-INCLUDE_ASM(_ZN3btl7control9RoutePath5SleepEfc); // void btl::control::RoutePath::Sleep(btl::control::RoutePath *this, float time, char override)
-INCLUDE_ASM(_ZN3btl7control9RoutePath20SetAnimationTransferEPNS_7PackageERKN3gfw4Vec3E); // void btl::control::RoutePath::SetAnimationTransfer(btl::control::RoutePath *this, btl::Package *a2, gfw::Vec3 *a3)
-INCLUDE_ASM(_ZN3btl7control9RoutePath6CancelEv); // void btl::control::RoutePath::Cancel(btl::control::RoutePath *this)
-INCLUDE_ASM(_ZNK3btl7control9RoutePath9IsRunningEv); // char btl::control::RoutePath::IsRunning(btl::control::RoutePath *this)
-INCLUDE_ASM(_ZNK3btl7control9RoutePath8IsMovingEv); // char btl::control::RoutePath::IsMoving(btl::control::RoutePath *this)
-INCLUDE_ASM(_ZN3btl7control9RoutePath8SetPointEPNS_7PackageEPNS_4UnitEf); // char btl::control::RoutePath::SetPoint(btl::control::RoutePath *this, btl::Package *a2, btl::Unit *a3, long double a4)
-INCLUDE_ASM(_ZN3btl7control9RoutePath9SetRotateEPNS_7PackageEPNS_4UnitEf); // char btl::control::RoutePath::SetRotate(btl::control::RoutePath *this, btl::Package *a2, btl::Unit *a3, float a4)
-INCLUDE_ASM(_ZN3btl7control9RoutePath17SearchAccessPointEPNS_7PackageEPNS_4UnitEf); // char btl::control::RoutePath::SearchAccessPoint(btl::control::RoutePath *this, btl::Package *a2, btl::Unit *a3, float a4)
-INCLUDE_ASM(_ZN3btl7control9RoutePath15TestTargetPointEPNS_7PackageEPNS_4UnitEf); // char btl::control::RoutePath::TestTargetPoint(btl::control::RoutePath *this, btl::Package *a2, btl::Unit *a3, float a4)
-INCLUDE_ASM(_ZN3btl7control9RoutePath17SearchAroundPointEPNS_7PackageEPNS_4UnitEf); // char btl::control::RoutePath::SearchAroundPoint(btl::control::RoutePath *this, btl::Package *a2, btl::Unit *a3, float a4)
-INCLUDE_ASM(_ZN3btl7control9RoutePath8LookUnitEPNS_7PackageEPNS_4UnitEf); // char btl::control::RoutePath::LookUnit(btl::control::RoutePath *this, btl::Package *a2, btl::Unit *a3, float a4)
-INCLUDE_ASM(btlControlUpdateRoutePathDirection); // __int64 btlControlUpdateRoutePathDirection(btlControlRoutePathPos *, float, __int64, btlControlUnitFlags *)
-INCLUDE_ASM(_ZN3btl7control9RoutePath21SearchDamageAnimationEPNS_7PackageEPNS_4UnitEf); // char btl::control::RoutePath::SearchDamageAnimation(btl::control::RoutePath *this, btl::Package *a2, btl::Unit *a3, float a4)
-INCLUDE_ASM(btlControlStopRoutePath); // __int64 btlControlStopRoutePath(btlControlRoutePathStep *)
-INCLUDE_ASM(btlControlWaitRoutePathTime); // __int64 btlControlWaitRoutePathTime(btlControlRoutePathTimer *, float)
-INCLUDE_ASM(btlControlMoveRoutePathActor); // __int64 btlControlMoveRoutePathActor(btlControlRoutePathActor *, btlControlRoutePathHandle *, btl::Unit *, float)
-INCLUDE_ASM(btlControlUpdateRouteCutscene); // __int64 btlControlUpdateRouteCutscene(_QWORD, btlControlRoutePathContext *, btl::Unit *)
-INCLUDE_ASM(_ZN3btl7control9RoutePath14DequeueRequestEPNS_7PackageEPNS_4UnitEf); // char btl::control::RoutePath::DequeueRequest(btl::control::RoutePath *this, btl::Package *a2, btl::Unit *a3, long double a4)
-INCLUDE_ASM(_ZN3btl7control9RoutePath17GenerateRoutePathEPNS_7PackageEPNS_4UnitEf); // char btl::control::RoutePath::GenerateRoutePath(btl::control::RoutePath *this, btl::Package *a2, btl::Unit *a3, float a4)
-INCLUDE_ASM(btlControlUpdateRoutePathIdle); // __int64 btlControlUpdateRoutePathIdle(btlControlRoutePathIdle *, btlControlRoutePathRefs *)
-INCLUDE_ASM(_ZN3btl7control9RoutePath18MoveAlongRoutePathEPNS_7PackageEPNS_4UnitEf); // char btl::control::RoutePath::MoveAlongRoutePath(btl::control::RoutePath *this, btl::Package *a2, btl::Unit *a3, float a4)
-INCLUDE_ASM(btlControlFindRouteCollisionUnit); // btl::Unit *btlControlFindRouteCollisionUnit(float, float, float, float, long double)
-INCLUDE_ASM(_ZN3btl7control9RoutePath29GetNearestUnitAndLineDistanceEPNS_7PackageEPNS_4UnitEN3gfw6Point3E); // long double btl::control::RoutePath::GetNearestUnitAndLineDistance(btlControlRouteUnitActor *, btl::Unit *, float, float, float)
-INCLUDE_ASM(_ZN3btl7control9RoutePath13UpdateRequestEPNS_7PackageEPNS_4UnitEf); // void btl::control::RoutePath::UpdateRequest(btl::control::RoutePath *this, btl::Package *pkg, btl::Unit *unit, long double deltaTime)
-INCLUDE_ASM(_ZN3btl7control9RoutePath14UpdateLocationEPNS_7PackageEPNS_4UnitEf); // void btl::control::RoutePath::UpdateLocation(btl::control::RoutePath *this, btl::Package *pkg, btl::Unit *unit, long double deltaTime)
-INCLUDE_ASM(_ZNK3btl7control9RoutePath7GetTypeEv_0); // __int64 _ZNK3btl7control9RoutePath7GetTypeEv_0()
-INCLUDE_ASM(_ZNK3btl7Control7IsValidEv); // char btl::Control::IsValid(btl::Control *this)
-INCLUDE_ASM(_ZN3btl7Control8SetValidEc); // void btl::Control::SetValid(btl::Control *this, char b)
-INCLUDE_ASM(_ZN3btl7Control8SetSpeedEff); // void btl::Control::SetSpeed(btl::Control *this, float dash, float walk)
-INCLUDE_ASM(_ZN3btl7control9RoutePath5ShakeEf); // __int64 btl::control::RoutePath::Shake(btl::control::RoutePath *result, float a2, float a3)
-INCLUDE_ASM(_ZN3btl7control9RoutePath8GetSpeedEv); // float btl::control::RoutePath::GetSpeed(btl::control::RoutePath *a1)
-INCLUDE_ASM(_ZN3btl7ControlD1Ev); // _QWORD *btl::Control::~Control(btl::Control *result)
-INCLUDE_ASM(_ZN3btl7ControlD0Ev); // __int64 btl::Control::~Control(btl::Control *this)
+INCLUDE_ASM(_ZN3btl7control9RoutePathC1EN3gfw12SmartPointerINS_5RouteEEENS3_INS_4UnitEEENS3_INS_9AnimationEEE);
+INCLUDE_ASM(btlControlRoutePathListMove);
+INCLUDE_ASM(btlControlSelectRoutePath);
+INCLUDE_ASM(_ZN3btl7control9RoutePathD1Ev);
+INCLUDE_ASM(_ZN3gfw10ObjectListIN3btl7control9RoutePath7RequestEED1Ev);
+INCLUDE_ASM(_ZN3btl5Route4PathD1Ev);
+INCLUDE_ASM(_ZN3btl7control9RoutePathD0Ev);
+INCLUDE_ASM(_ZN3btl7control9RoutePath4FreeEc);
+INCLUDE_ASM(_ZNK3btl7control9RoutePath6IsFreeEv);
+INCLUDE_ASM(_ZNK3btl7control9RoutePath8IsDamageEv);
+INCLUDE_ASM(_ZN3btl7control9RoutePath7SetPoseEPN3gfw6Point3EPNS2_4QuatEc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath24SetRotationUnlessLookingEPN3gfw4QuatEc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath9HasTargetEv);
+INCLUDE_ASM(_ZN3btl7control9RoutePath9IsLookingEv);
+INCLUDE_ASM(_ZN3btl7control9RoutePath11SetPositionERKN3gfw6Point3Eccc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath11SetRotationERKN3gfw4QuatEcc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath15SetHomeRotationEcc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath9SetTargetEN3gfw12SmartPointerINS_4UnitEEEfNS_7Control8MoveModeENS6_9RouteTypeEcc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath9SetTargetERKN3gfw6Point3ENS_7Control8MoveModeENS6_9RouteTypeEcc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath19ShuffleAroundTargetEN3gfw12SmartPointerINS_4UnitEEEc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath10LookTargetEN3gfw12SmartPointerINS_4UnitEEEcc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath10LookTargetERKN3gfw6Point3Ecc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath6DamageEN3gfw12SmartPointerINS_4UnitEEEc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath11DamageLargeEN3gfw12SmartPointerINS_4UnitEEEc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath9KeepSpaceEfc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath5SleepEfc);
+INCLUDE_ASM(_ZN3btl7control9RoutePath20SetAnimationTransferEPNS_7PackageERKN3gfw4Vec3E);
+INCLUDE_ASM(_ZN3btl7control9RoutePath6CancelEv);
+INCLUDE_ASM(_ZNK3btl7control9RoutePath9IsRunningEv);
+INCLUDE_ASM(_ZNK3btl7control9RoutePath8IsMovingEv);
+INCLUDE_ASM(_ZN3btl7control9RoutePath8SetPointEPNS_7PackageEPNS_4UnitEf);
+INCLUDE_ASM(_ZN3btl7control9RoutePath9SetRotateEPNS_7PackageEPNS_4UnitEf);
+INCLUDE_ASM(_ZN3btl7control9RoutePath17SearchAccessPointEPNS_7PackageEPNS_4UnitEf);
+INCLUDE_ASM(_ZN3btl7control9RoutePath15TestTargetPointEPNS_7PackageEPNS_4UnitEf);
+INCLUDE_ASM(_ZN3btl7control9RoutePath17SearchAroundPointEPNS_7PackageEPNS_4UnitEf);
+INCLUDE_ASM(_ZN3btl7control9RoutePath8LookUnitEPNS_7PackageEPNS_4UnitEf);
+INCLUDE_ASM(btlControlUpdateRoutePathDirection);
+INCLUDE_ASM(_ZN3btl7control9RoutePath21SearchDamageAnimationEPNS_7PackageEPNS_4UnitEf);
+INCLUDE_ASM(btlControlStopRoutePath);
+INCLUDE_ASM(btlControlWaitRoutePathTime);
+INCLUDE_ASM(btlControlMoveRoutePathActor);
+INCLUDE_ASM(btlControlUpdateRouteCutscene);
+INCLUDE_ASM(_ZN3btl7control9RoutePath14DequeueRequestEPNS_7PackageEPNS_4UnitEf);
+INCLUDE_ASM(_ZN3btl7control9RoutePath17GenerateRoutePathEPNS_7PackageEPNS_4UnitEf);
+INCLUDE_ASM(btlControlUpdateRoutePathIdle);
+INCLUDE_ASM(_ZN3btl7control9RoutePath18MoveAlongRoutePathEPNS_7PackageEPNS_4UnitEf);
+INCLUDE_ASM(btlControlFindRouteCollisionUnit);
+INCLUDE_ASM(_ZN3btl7control9RoutePath29GetNearestUnitAndLineDistanceEPNS_7PackageEPNS_4UnitEN3gfw6Point3E);
+INCLUDE_ASM(_ZN3btl7control9RoutePath13UpdateRequestEPNS_7PackageEPNS_4UnitEf);
+INCLUDE_ASM(_ZN3btl7control9RoutePath14UpdateLocationEPNS_7PackageEPNS_4UnitEf);
+INCLUDE_ASM(_ZNK3btl7control9RoutePath7GetTypeEv_0);
+char btl::Control::IsValid() const
+{
+    return m_Valid;
+}
+
+INCLUDE_ASM(_ZN3btl7Control8SetValidEc);
+INCLUDE_ASM(_ZN3btl7Control8SetSpeedEff);
+INCLUDE_ASM(_ZN3btl7control9RoutePath5ShakeEf);
+f32 btl::control::RoutePath::GetSpeed()
+{
+    return m_CurrentSpeed;
+}
+
+INCLUDE_ASM(_ZN3btl7ControlD1Ev);
+INCLUDE_ASM(_ZN3btl7ControlD0Ev);
+
 void btl::Control::Shake(float)
 {
 }
-INCLUDE_ASM(_ZN3btl7Control9SetTargetEN3gfw16SmartPointer_btl5Unit_EfNS0_8MoveModeENS0_9RouteTypeEcc); // void btl::Control::SetTarget(btl::Control *this)
-INCLUDE_ASM(_ZN3btl7Control14SetTargetPointERKN3gfw6Point3ENS0_8MoveModeENS0_9RouteTypeEcc); // void btl::Control::SetTargetPoint(btl::Control *this)
-INCLUDE_ASM(_ZN3btl7Control19ShuffleAroundTargetEN3gfw16SmartPointer_btl5Unit_Ec); // void btl::Control::ShuffleAroundTarget(btl::Control *this)
-INCLUDE_ASM(_ZN3btl7Control10LookTargetEN3gfw16SmartPointer_btl5Unit_Ecc); // void btl::Control::LookTarget(btl::Control *this)
+
+INCLUDE_ASM(_ZN3btl7Control9SetTargetEN3gfw16SmartPointer_btl5Unit_EfNS0_8MoveModeENS0_9RouteTypeEcc);
+INCLUDE_ASM(_ZN3btl7Control14SetTargetPointERKN3gfw6Point3ENS0_8MoveModeENS0_9RouteTypeEcc);
+INCLUDE_ASM(_ZN3btl7Control19ShuffleAroundTargetEN3gfw16SmartPointer_btl5Unit_Ec);
+INCLUDE_ASM(_ZN3btl7Control10LookTargetEN3gfw16SmartPointer_btl5Unit_Ecc);
+
 void btl::Control::LookTargetPoint(gfw::Point3 const&, char, char)
 {
 }
-INCLUDE_ASM(_ZN3btl7Control6DamageEN3gfw16SmartPointer_btl5Unit_Ec); // void btl::Control::Damage(btl::Control *this)
-INCLUDE_ASM(_ZN3btl7Control11DamageLargeEN3gfw16SmartPointer_btl5Unit_Ec); // void btl::Control::DamageLarge(btl::Control *this)
+
+INCLUDE_ASM(_ZN3btl7Control6DamageEN3gfw16SmartPointer_btl5Unit_Ec);
+INCLUDE_ASM(_ZN3btl7Control11DamageLargeEN3gfw16SmartPointer_btl5Unit_Ec);
+
 void btl::Control::KeepSpace(float, char)
 {
 }
+
 void btl::Control::SetAnimationTransfer(btl::Package*, gfw::Vec3 const*)
 {
 }
+
 void btl::Control::Cancel()
 {
 }
-INCLUDE_ASM(_ZN3btl7Control9IsRunningEv); // char btl::Control::IsRunning(btl::Control *this)
-INCLUDE_ASM(_ZN3btl7Control8IsMovingEv); // char btl::Control::IsMoving(btl::Control *this)
-INCLUDE_ASM(_ZN3btl7Control6IsFreeEv); // char btl::Control::IsFree(btl::Control *this)
-INCLUDE_ASM(_ZN3btl7Control8IsDamageEv); // char btl::Control::IsDamage(btl::Control *this)
-INCLUDE_ASM(_ZN3btl5Route4PathD0Ev); // __int64 btl::Route::Path::~Path(__int64 a1)
-INCLUDE_ASM(_ZN3gfw10ObjectListIN3btl7control9RoutePath7RequestEED0Ev); // void gfw::ObjectList<btl::control::RoutePath::Request>::~ObjectList(btlControlRoutePathRequestListData *)
-INCLUDE_ASM(_ZN3gfw10ObjectListIN3btl7control9RoutePath7RequestEE7NewItemEv); // gfw::ListItem *gfw::ObjectList<btl::control::RoutePath::Request>::NewItem(gfw::ObjectList *this)
-INCLUDE_ASM(_ZN3gfw14ObjectList_btl7control9RoutePath8Request_10DeleteListEP23btlControlRouteList_tag); // void gfw::ObjectList_btl::control::RoutePath::Request_::DeleteList(gfw::ObjectList_btl::control::RoutePath::Request_ *this, btlControlRouteList *a2)
-INCLUDE_ASM(_ZN19btlBossRouteRequestD1Ev); // btlBossRouteRequest *btlBossRouteRequest::~btlBossRouteRequest(btlBossRouteRequest *result)
-INCLUDE_ASM(_ZN19btlBossRouteRequestD0Ev); // void btlBossRouteRequest::~btlBossRouteRequest(btlBossRouteRequest *)
-INCLUDE_ASM(btlCheckCommunityPlayer); // __int64 btlCheckCommunityPlayer(__int64 playerId)
+
+INCLUDE_ASM(_ZN3btl7Control9IsRunningEv);
+INCLUDE_ASM(_ZN3btl7Control8IsMovingEv);
+INCLUDE_ASM(_ZN3btl7Control6IsFreeEv);
+INCLUDE_ASM(_ZN3btl7Control8IsDamageEv);
+INCLUDE_ASM(_ZN3btl5Route4PathD0Ev);
+INCLUDE_ASM(_ZN3gfw10ObjectListIN3btl7control9RoutePath7RequestEED0Ev);
+INCLUDE_ASM(_ZN3gfw10ObjectListIN3btl7control9RoutePath7RequestEE7NewItemEv);
+INCLUDE_ASM(_ZN3gfw14ObjectList_btl7control9RoutePath8Request_10DeleteListEP23btlControlRouteList_tag);
+INCLUDE_ASM(_ZN19btlBossRouteRequestD1Ev);
+INCLUDE_ASM(_ZN19btlBossRouteRequestD0Ev);
+INCLUDE_ASM(btlCheckCommunityPlayer);

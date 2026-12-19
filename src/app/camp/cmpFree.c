@@ -1,24 +1,40 @@
 #include "include_asm.h"
 #include "app/camp/cmpFree.h"
+#include "app/device/storage/appMemoryCard.h"
 
-INCLUDE_ASM(cmpGameSequenceTaskKill); // gfdTask *cmpGameSequenceTaskKill(void)
-INCLUDE_ASM(cmpSetFlag); // void cmpSetFlag(bool enable)
-INCLUDE_ASM(cmpConfigInitFlagSet); // __int64 cmpConfigInitFlagSet()
-INCLUDE_ASM(cmpGameSequenceStart); // gfdTask *cmpGameSequenceStart()
-INCLUDE_ASM(cmpResrcSetup); // __int64 cmpResrcSetup()
-INCLUDE_ASM(cmpCheckMemoryCardReady); // bool cmpCheckMemoryCardReady(gfdTask *task)
-INCLUDE_ASM(cmpNop); // __int64 cmpNop()
-INCLUDE_ASM(campSequenceExit); // __int64 campSequenceExit()
-INCLUDE_ASM(cmpDrawFadeQuad); // __int64 cmpDrawFadeQuad()
-INCLUDE_ASM(cmpTitleUpdate); // __int64 cmpTitleUpdate(gfdTask *a1)
-INCLUDE_ASM(cmpFreeWorkDataA); // __int64 cmpFreeWorkDataA(gfdTask *)
-INCLUDE_ASM(cmpLoadTitleSound); // __int64 cmpLoadTitleSound(long double a1)
-INCLUDE_ASM(cmpCheckTitleSound); // __int64 cmpCheckTitleSound()
-INCLUDE_ASM(cmpFreeTitleSound); // __int64 cmpFreeTitleSound()
-INCLUDE_ASM(cmpLoadResidentResrc); // __int64 cmpLoadResidentResrc()
-INCLUDE_ASM(cmpDrawTitleSprites); // void cmpDrawTitleSprites(__int64, cmpTitleDraw *)
-INCLUDE_ASM(_ZN15gameNetSequenceD1Ev); // unsigned int *gameNetSequence::~gameNetSequence(campNetSequence *)
-INCLUDE_ASM(_ZN15campNetSequenceD0Ev); // __int64 campNetSequence::~campNetSequence(campNetSequence *)
-INCLUDE_ASM(scrTrophyRequest); // void scrTrophyRequest(__int64 a1)
-INCLUDE_ASM(scrCommand_TROPHY_REQUEST); // __int64 scrCommand_TROPHY_REQUEST()
-INCLUDE_ASM(cmpStartLogo); // void cmpStartLogo()
+INCLUDE_ASM(cmpGameSequenceTaskKill);
+INCLUDE_ASM(cmpSetFlag);
+INCLUDE_ASM(cmpConfigInitFlagSet);
+INCLUDE_ASM(cmpGameSequenceStart);
+INCLUDE_ASM(cmpResrcSetup);
+#ifdef NON_MATCHING
+// 6/12 words differ
+bool cmpCheckMemoryCardReady(gfdTask *task)
+{
+    u32 result = appMemoryCardGetResultAndAck(task) + 1;
+
+    if (result > 3) {
+        return true;
+    }
+    return (result & 0xF) == 1;
+}
+
+#else
+INCLUDE_ASM(cmpCheckMemoryCardReady);
+#endif
+
+INCLUDE_ASM(cmpNop);
+INCLUDE_ASM(campSequenceExit);
+INCLUDE_ASM(cmpDrawFadeQuad);
+INCLUDE_ASM(cmpTitleUpdate);
+INCLUDE_ASM(cmpFreeWorkDataA);
+INCLUDE_ASM(cmpLoadTitleSound);
+INCLUDE_ASM(cmpCheckTitleSound);
+INCLUDE_ASM(cmpFreeTitleSound);
+INCLUDE_ASM(cmpLoadResidentResrc);
+INCLUDE_ASM(cmpDrawTitleSprites);
+INCLUDE_ASM(_ZN15gameNetSequenceD1Ev);
+INCLUDE_ASM(_ZN15campNetSequenceD0Ev);
+INCLUDE_ASM(scrTrophyRequest);
+INCLUDE_ASM(scrCommand_TROPHY_REQUEST);
+INCLUDE_ASM(cmpStartLogo);

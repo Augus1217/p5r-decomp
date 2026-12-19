@@ -1,8 +1,17 @@
 #include "include_asm.h"
 #include "lib/btPointCollector.h"
+#include "lib/bullet/BulletCollision/NarrowPhaseCollision/btConvexCast.h"
 
-INCLUDE_ASM(_ZN16btPointCollectorD0Ev); // void btPointCollector::~btPointCollector(bulletContactManifold *this)
-INCLUDE_ASM(_ZN16btPointCollector20setShapeIdentifiersAEii); // void btPointCollector::setShapeIdentifiersA(bulletContactManifold *this)
-INCLUDE_ASM(_ZN16btPointCollector20setShapeIdentifiersBEii); // void btPointCollector::setShapeIdentifiersB(bulletContactManifold *this)
-INCLUDE_ASM(_ZN16btPointCollector15addContactPointERK9btVector3S2_f); // __int64 btPointCollector::addContactPoint(bulletContactManifold *this, bulletFieldsOut *, bulletFieldsIn *, float)
-INCLUDE_ASM(_ZN12btConvexCastD1Ev); // void btConvexCast::~btConvexCast(btConvexCast *)
+INCLUDE_ASM(_ZN16btPointCollectorD0Ev);
+void btPointCollector::setShapeIdentifiersA(int s64, int)
+{
+}
+
+void btPointCollector::setShapeIdentifiersB(int s64, int)
+{
+}
+
+INCLUDE_ASM(_ZN16btPointCollector15addContactPointERK9btVector3S2_f);
+btConvexCast::~btConvexCast()
+{
+}

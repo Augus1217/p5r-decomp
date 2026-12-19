@@ -1,16 +1,161 @@
 #include "include_asm.h"
 #include "app/pad/padManager.h"
+#include "app/field/panel/fldPanelStamp.h"
+extern u8 gfdFeatureFlagA __attribute__((visibility("hidden")));
+extern u8 gfdFeatureFlagB __attribute__((visibility("hidden")));
+extern void *fldCameraCtxPtr;
 
-INCLUDE_ASM(subInputMaskHasAny); // __int64 subInputMaskHasAny(__int64 a1, __int64 a2)
-INCLUDE_ASM(sprInputCheckAnyHold); // __int64 sprInputCheckAnyHold(__int64 a1, __int64 a2)
-INCLUDE_ASM(sprInputCheckAnyTrigger); // __int64 sprInputCheckAnyTrigger(__int64 a1, __int64 a2)
-INCLUDE_ASM(appCameraInputGetAxisX); // __int64 appCameraInputGetAxisX()
-INCLUDE_ASM(appCameraInputGetAxisY); // __int64 appCameraInputGetAxisY()
-INCLUDE_ASM(padGetStickX); // __int64 padGetStickX()
-INCLUDE_ASM(padGetStickY); // __int64 padGetStickY()
-INCLUDE_ASM(padCheckHold); // __int64 padCheckHold(__int64 a1)
-INCLUDE_ASM(padCheckHoldPad); // __int64 padCheckHoldPad(__int64 a1, __int64 a2)
-INCLUDE_ASM(padCheckTrigger); // __int64 padCheckTrigger(__int64 a1)
-INCLUDE_ASM(padCheckTriggerPad); // __int64 padCheckTriggerPad(__int64 a1, __int64 a2)
-INCLUDE_ASM(padCheckPress); // __int64 padCheckPress(__int64 a1)
-INCLUDE_ASM(padCheckPressPad); // __int64 padCheckPressPad(__int64 a1, __int64 a2)
+#ifdef NON_MATCHING
+// 34/40 words differ
+s32 subInputMaskHasAny(s64 a1, s64 a2)
+{
+    u32 mask = a2;
+    u32 pad = a1;
+
+    while ((u16)mask) {
+        u32 bit = mask & -mask;
+        u32 id = sprInputPadMaskToButtonId(bit);
+        s32 hit = padCheckPressPad(pad, id) & 1;
+
+        mask ^= hit ? 0 : bit;
+        if (hit) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+#else
+INCLUDE_ASM(subInputMaskHasAny);
+#endif
+
+#ifdef NON_MATCHING
+// 24/27 words differ
+s64 sprInputCheckAnyHold(s64 a1, s64 a2)
+{
+    u32 mask = a2;
+    u32 pad = a1;
+
+    while ((u16)mask) {
+        u32 bit = mask & -mask;
+        u32 id = sprInputPadMaskToButtonId(bit);
+        s32 hit = padCheckHoldPad(pad, id) & 1;
+
+        mask ^= hit ? 0 : bit;
+        if (hit) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+#else
+INCLUDE_ASM(sprInputCheckAnyHold);
+#endif
+
+#ifdef NON_MATCHING
+// 40/41 words differ
+s64 sprInputCheckAnyTrigger(s64 a1, s64 a2)
+{
+    u32 mask = a2;
+    u32 pad = a1;
+
+    while ((u16)mask) {
+        u32 bit = mask & -mask;
+        u32 id = sprInputPadMaskToButtonId(bit);
+        s32 hit = padCheckTriggerPad(pad, id) & 1;
+
+        mask ^= hit ? 0 : bit;
+        if (hit) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+#else
+INCLUDE_ASM(sprInputCheckAnyTrigger);
+#endif
+
+INCLUDE_ASM(appCameraInputGetAxisX);
+INCLUDE_ASM(appCameraInputGetAxisY);
+INCLUDE_ASM(padGetStickX);
+INCLUDE_ASM(padGetStickY);
+INCLUDE_ASM(padCheckHold);
+INCLUDE_ASM(padCheckHoldPad);
+
+#ifdef NON_MATCHING
+// 5/17 words differ
+s64 padCheckTrigger(s64 a1)
+{
+    s32 button = a1;
+
+    if (button == 11) {
+        if (gfdFeatureFlagB) {
+            return 1;
+        }
+    } else if (button == 10 && gfdFeatureFlagA) {
+        return 1;
+    }
+    return padDataCheckTrigger(fldCameraCtxPtr, button);
+}
+
+#else
+INCLUDE_ASM(padCheckTrigger);
+#endif
+
+#ifdef NON_MATCHING
+// 23/24 words differ
+s32 padCheckTriggerPad(s64 a1, s64 a2)
+{
+    if ((s32)a2 == 11) {
+        if (gfdFeatureFlagB) {
+            return 1;
+        }
+    } else if ((s32)a2 == 10 && gfdFeatureFlagA) {
+        return 1;
+    }
+    return (s32)padDataCheckTrigger(fldCameraCtxPtr, a2);
+}
+
+#else
+INCLUDE_ASM(padCheckTriggerPad);
+#endif
+
+#ifdef NON_MATCHING
+// 26/26 words differ
+s64 padCheckPress(s64 a1)
+{
+    s32 button = a1;
+
+    if (button == 11) {
+        if (gfdFeatureFlagB) {
+            return 1;
+        }
+    } else if (button == 10 && gfdFeatureFlagA) {
+        return 1;
+    }
+    return padCheckInputBit(fldCameraCtxPtr, button);
+}
+
+#else
+INCLUDE_ASM(padCheckPress);
+#endif
+
+#ifdef NON_MATCHING
+// 25/25 words differ
+s32 padCheckPressPad(s64 a1, s64 a2)
+{
+    if ((s32)a2 == 11) {
+        if (gfdFeatureFlagB) {
+            return 1;
+        }
+    } else if ((s32)a2 == 10 && gfdFeatureFlagA) {
+        return 1;
+    }
+    return padCheckInputBit(fldCameraCtxPtr, a2);
+}
+
+#else
+INCLUDE_ASM(padCheckPressPad);
+#endif

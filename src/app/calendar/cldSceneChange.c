@@ -1,8 +1,28 @@
 #include "include_asm.h"
 #include "app/calendar/cldSceneChange.h"
+#include "app/calendar/cldDayChange.h"
+#include "app/system/drawTask/drawTask.h"
 
-INCLUDE_ASM(startDayChange); // gfdTask *startDayChange(int from, int to)
-INCLUDE_ASM(cldAnotherWorldStartIfReady); // __int64 cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam *arg)
-INCLUDE_ASM(cldAnotherWorldCheck); // __int64 cldAnotherWorldCheck()
-INCLUDE_ASM(startTimeChange); // gfdTask *startTimeChange(int from, int to)
-INCLUDE_ASM(cldAnotherWorldStartSync); // int cldAnotherWorldStartSync()
+gfdTask *startDayChange(s32 from, s32 to)
+{
+    return cldDayChangeStartProcess(NULL, from, to, drawTaskOT(0x44));
+}
+
+#ifdef NON_MATCHING
+// 9/15 words differ
+s64 cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam *arg)
+{
+    s64 result = cldGoodGaugeIsReady(arg);
+    if (result & 1) {
+        return (s64)cldGoodGaugeInit(arg);
+    }
+    return result;
+}
+
+#else
+INCLUDE_ASM(cldAnotherWorldStartIfReady);
+#endif
+
+INCLUDE_ASM(cldAnotherWorldCheck);
+INCLUDE_ASM(startTimeChange);
+INCLUDE_ASM(cldAnotherWorldStartSync);

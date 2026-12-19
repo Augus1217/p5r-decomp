@@ -1,38 +1,96 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLCamera.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
+#include "target/core/src/utility/gfdStream.h"
 
-void gfdEPLCameraMeshSeek(gfdEPLCamera * s64, void *, u32, f32)
+void gfdEPLCameraMeshSeek(gfdEPLCamera * arg, void *, u32, f32)
 {
 }
-void gfdEPLCameraMeshStreamRead(gfdStream * s64, void *)
+
+void gfdEPLCameraMeshStreamRead(gfdStream * arg, void *)
 {
 }
-INCLUDE_ASM(gfdEPLCameraMeshStreamWrite); // int gfdEPLCameraMeshStreamWrite(gfdStream *pStream, void *p)
-void gfdEPLCameraQuakeSeek(gfdEPLCamera * s64, void *, u32, f32)
+
+INCLUDE_ASM(gfdEPLCameraMeshStreamWrite);
+
+void gfdEPLCameraQuakeSeek(gfdEPLCamera * arg, void *, u32, f32)
 {
 }
-INCLUDE_ASM(gfdEPLCameraQuakeStreamRead); // void gfdEPLCameraQuakeStreamRead(gfdStream *pStream, gfdEPLCameraQuakeParams *)
-INCLUDE_ASM(gfdEPLCameraQuakeStreamWrite); // int gfdEPLCameraQuakeStreamWrite(gfdStream *pStream, gfdEPLCameraQuakeParams *)
-INCLUDE_ASM(gfdEPLCameraCreate); // gfdEPLCamera *gfdEPLCameraCreate(unsigned int type, gfdEPLCameraCreateArgs *)
-INCLUDE_ASM(gfdEPLCameraRelease); // void gfdEPLCameraRelease(gfdEPLCamera *pCamera)
-INCLUDE_ASM(gfdEPLCameraClone); // gfdEPLCamera *gfdEPLCameraClone(gfdEPLCamera *pSrc)
-INCLUDE_ASM(gfdEPLCameraUpdate); // void gfdEPLCameraUpdate(gfdEPLCamera *pCamera, float deltaTime)
-void gfdEPLCameraRender(u32 s64, gfdEPLCamera *)
+
+void gfdEPLCameraQuakeStreamRead(gfdStream *pStream, gfdEPLCameraQuakeParams *a1)
+{
+    a1->ampX = gfdStreamReadFloat(pStream);
+    a1->ampY = gfdStreamReadFloat(pStream);
+    a1->ampZ = gfdStreamReadFloat(pStream);
+    a1->freq = gfdStreamReadFloat(pStream);
+    a1->decay = gfdStreamReadFloat(pStream);
+}
+
+s32 gfdEPLCameraQuakeStreamWrite(gfdStream *pStream, gfdEPLCameraQuakeParams *a1)
+{
+    s32 size = gfdStreamWriteFloat(pStream, a1->ampX);
+
+    size += gfdStreamWriteFloat(pStream, a1->ampY);
+    size += gfdStreamWriteFloat(pStream, a1->ampZ);
+    size += gfdStreamWriteFloat(pStream, a1->freq);
+    size += gfdStreamWriteFloat(pStream, a1->decay);
+    return size;
+}
+
+INCLUDE_ASM(gfdEPLCameraCreate);
+INCLUDE_ASM(gfdEPLCameraRelease);
+INCLUDE_ASM(gfdEPLCameraClone);
+INCLUDE_ASM(gfdEPLCameraUpdate);
+
+void gfdEPLCameraRender(u32 arg, gfdEPLCamera *)
 {
 }
-INCLUDE_ASM(gfdEPLCameraSetTransform); // void gfdEPLCameraSetTransform(gfdEPLCamera *pCamera, _VmathMatrix4 *pMat)
-INCLUDE_ASM(gfdEPLCameraSetScale); // void gfdEPLCameraSetScale(gfdEPLCamera *pCamera, _VmathVector3 *pScl)
-void gfdEPLCameraSetColor(gfdEPLCamera * s64, u32)
+
+INCLUDE_ASM(gfdEPLCameraSetTransform);
+INCLUDE_ASM(gfdEPLCameraSetScale);
+
+void gfdEPLCameraSetColor(gfdEPLCamera * arg, u32)
 {
 }
-INCLUDE_ASM(gfdEPLCameraReset); // void gfdEPLCameraReset(gfdEPLCamera *pCamera)
-INCLUDE_ASM(gfdEPLCameraGetTypeMax); // unsigned int gfdEPLCameraGetTypeMax()
-INCLUDE_ASM(gfdEPLCameraGetName); // char *gfdEPLCameraGetName(unsigned int type)
-INCLUDE_ASM(gfdEPLCameraSetAsset); // void gfdEPLCameraSetAsset(gfdEPLCamera *pCamera, gfdAsset *pAsset, unsigned int slot)
-INCLUDE_ASM(gfdEPLCameraGetAsset); // gfdAsset *gfdEPLCameraGetAsset(gfdEPLCamera *pCamera, unsigned int slot)
-INCLUDE_ASM(gfdEPLCameraStreamRead); // gfdEPLCamera *gfdEPLCameraStreamRead(gfdStream *pStream)
-INCLUDE_ASM(gfdEPLCameraStreamWrite); // int gfdEPLCameraStreamWrite(gfdStream *pStream, gfdEPLCamera *pCamera)
-INCLUDE_ASM(gfdEPLCameraSetParameter); // void gfdEPLCameraSetParameter(gfdEPLCamera *pCamera, void *pParams)
-INCLUDE_ASM(gfdEPLCameraGetParameter); // __int64 gfdEPLCameraGetParameter(gfdEPLCameraInstance *)
-INCLUDE_ASM(gfdEPLCameraApplyKey); // void gfdEPLCameraApplyKey(gfdEPLCamera *pCamera, void *pKey)
-INCLUDE_ASM(gfdEPLCameraSetDirty); // void gfdEPLCameraSetDirty(gfdEPLCamera *pCamera)
+
+INCLUDE_ASM(gfdEPLCameraReset);
+u32 gfdEPLCameraGetTypeMax()
+{
+    return 3;
+}
+
+INCLUDE_ASM(gfdEPLCameraGetName);
+void gfdEPLCameraSetAsset(gfdEPLCamera *pCamera, gfdAsset *pAsset, u32 slot)
+{
+    gfdEPLMaterialCreate_ret_t *pMaterial;
+
+    if (pCamera->material != NULL) {
+        gfdEPLMaterialRelease((gfdAsset **)pCamera->material);
+        pCamera->material = NULL;
+    }
+    if (pAsset != NULL) {
+        pMaterial = gfdEPLMaterialCreate(pAsset);
+        pCamera->material = (gfdEPLCamera_tag_88_t *)pMaterial;
+        gfdMeshSetNode((gfdMesh *)pMaterial->pMesh, (gfdNode *)pCamera->node);
+    }
+}
+
+INCLUDE_ASM(gfdEPLCameraGetAsset);
+INCLUDE_ASM(gfdEPLCameraStreamRead);
+INCLUDE_ASM(gfdEPLCameraStreamWrite);
+void gfdEPLCameraSetParameter(gfdEPLCamera *pCamera, void *pParams)
+{
+    s32 size = gfdEPLParameterGetSize((gfdEPLParameter *)pCamera->params);
+
+    gfdEPLParameterRelease((gfdEPLParameter *)pCamera->params);
+    pCamera->params = (gfdEPLCamera_tag_A8_t *)gfdEPLParameterCreate(pParams, size);
+}
+
+INCLUDE_ASM(gfdEPLCameraGetParameter);
+INCLUDE_ASM(gfdEPLCameraApplyKey);
+void gfdEPLCameraSetDirty(gfdEPLCamera *pCamera)
+{
+    if (pCamera->material != NULL) {
+        pCamera->dirty |= 0x80000000;
+    }
+}

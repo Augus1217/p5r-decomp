@@ -1,42 +1,62 @@
 #include "include_asm.h"
 #include "app/field/fldMap.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/field/fldMisc.h"
 
-INCLUDE_ASM(fldMapHandleCreate); // fldMapHandle *fldMapHandleCreate(fldMapCreateParam *)
-INCLUDE_ASM(fldMapCreate); // fldMapCellData **fldMapCreate(fldMapGridCell *)
-INCLUDE_ASM(fldMapDummyCreate); // fldMap_t *fldMapDummyCreate(__int16 major, __int16 minor)
-INCLUDE_ASM(fldMapClone); // fldMap_t *fldMapClone(fldMap_t *pSrc)
-INCLUDE_ASM(fldMapRelease); // void fldMapRelease(fldMap_t *pMap)
-INCLUDE_ASM(fldMapGetGridScale); // float fldMapGetGridScale(unsigned __int8 index)
-INCLUDE_ASM(fldMapGetPartsSize); // float fldMapGetPartsSize(fldMap_t *pMap)
-INCLUDE_ASM(fldMapCheckPosInUnit); // bool fldMapCheckPosInUnit(fldMapScaleRef *, fldMapUnitGridPos *, float *)
-INCLUDE_ASM(fldMapGetCellX); // unsigned int fldMapGetCellX(fldMapScaleRef *, _VmathVector3 *)
-INCLUDE_ASM(fldMapGetCellZ); // unsigned int fldMapGetCellZ(fldMapScaleRef *, _VmathVector3 *)
-INCLUDE_ASM(fldMapSetGridPos); // void fldMapSetGridPos(fldMapGrid *, fldMapVector *, __int16, __int16)
-INCLUDE_ASM(fldMapGridCnvWorldPosREAL); // void fldMapGridCnvWorldPosREAL(fldMap_t *pMap, _VmathVector3 *pPos, float gridX, float gridZ)
-INCLUDE_ASM(fldMapCalcGridPos); // void fldMapCalcGridPos(fldMapAttributeWork *, fldMapVector *, __int16, __int16)
-INCLUDE_ASM(fldMapGetGridX); // __int64 fldMapGetGridX(fldMapGridX *, float *)
-INCLUDE_ASM(fldMapGetGridZ); // __int64 fldMapGetGridZ(fldMapGridZ *, fldMapPosZ *)
-INCLUDE_ASM(fldMapWorldPosCnvMaskX); // unsigned int fldMapWorldPosCnvMaskX(fldMapScaleRefX *, float *)
-INCLUDE_ASM(fldMapWorldPosCnvMaskZ); // unsigned int fldMapWorldPosCnvMaskZ(fldMapScaleRefZ *, fldMapPosXYZ *)
-INCLUDE_ASM(fldMapFindCell); // sub_AE7610_ret_t *fldMapFindCell(__int64 *, _VmathVector3 *, double, double, double, double, double, float)
-INCLUDE_ASM(fldMapGetCellIndex); // __int64 fldMapGetCellIndex(__int64 *, _VmathVector3 *)
-INCLUDE_ASM(fldMapPartsGetIdxFromPos); // __int64 fldMapPartsGetIdxFromPos(__int64 *, _VmathVector3 *)
-INCLUDE_ASM(fldMapUnitCnvMaskPos); // void fldMapUnitCnvMaskPos(fldMapScaleRef *, fldMapUnitGridPos *, _BYTE *, _BYTE *)
-INCLUDE_ASM(fldMapMaskSetEnableEx); // void fldMapMaskSetEnableEx(_QWORD *, int, __int64, unsigned __int8, char)
-INCLUDE_ASM(fldMapMaskCheckEnableEx); // unsigned __int64 fldMapMaskCheckEnableEx(unsigned __int64 *pMask, int x, __int64 unused, unsigned __int8 z)
-INCLUDE_ASM(fldMapMaskCheckEnableFromLocateOfsEx); // unsigned __int64 fldMapMaskCheckEnableFromLocateOfsEx(fldMapMaskRef *, __int16, __int16, int, __int64, char)
-INCLUDE_ASM(fldMapFootsInit); // void fldMapFootsInit(fldMapFoots_t *pFoots, _VmathVector3 *pPos, _VmathQuat *pRot)
-INCLUDE_ASM(fldMapFootsUpdate); // __int64 fldMapFootsUpdate(fldMapState *, _VmathVector3 *, _VmathQuat *, float)
-INCLUDE_ASM(fldPCAddBreadCrumb); // __int64 fldPCAddBreadCrumb(fldBreadCrumbWork *, _VmathVector3 *, _VmathQuat *)
-INCLUDE_ASM(fldMemFreeClear); // void fldMemFreeClear(void **ptr)
-INCLUDE_ASM(fldWorkInit); // void fldWorkInit(int *work, int id)
-INCLUDE_ASM(fldWorkReset); // void fldWorkReset(_DWORD *)
-INCLUDE_ASM(fldMapMaskFill); // void fldMapMaskFill(void *, fldCullingTable *)
-INCLUDE_ASM(fldMapSearchRouteByPos); // __int64 fldMapSearchRouteByPos(_QWORD, _QWORD, _VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(fldMapMakeWallGrid); // void fldMapMakeWallGrid(char *, void *, char)
-INCLUDE_ASM(fldMapSearchPath); // __int64 fldMapSearchPath(fldCell **nodes, unsigned __int8 *walls, fldMapRouteBest *best, fldMapRoute *route, unsigned __int16 *dist, fldMapCell *cur, fldMapCell *goal, int step)
-INCLUDE_ASM(fldEnemyFindNearCell); // __int64 fldEnemyFindNearCell(fldEnemyPathWork *, _VmathVector3 *, fldPanelAssistPos2D *)
-INCLUDE_ASM(fldMapFindFarthestCell); // __int64 fldMapFindFarthestCell(_QWORD, _VmathVector3 *, _QWORD)
-INCLUDE_ASM(fldMapFindRoute); // __int64 fldMapFindRoute(__int64, _VmathVector3 *)
-INCLUDE_ASM(fldMapGetCellNode); // fldMapCellEntry *fldMapGetCellNode(void *, unsigned __int8, unsigned __int8, unsigned __int8)
-INCLUDE_ASM(fldMapFloodFill); // void fldMapFloodFill(unsigned __int8 *walls, unsigned __int16 *dist, fldMapCell *cell, int step)
+INCLUDE_ASM(fldMapHandleCreate);
+INCLUDE_ASM(fldMapCreate);
+INCLUDE_ASM(fldMapDummyCreate);
+INCLUDE_ASM(fldMapClone);
+INCLUDE_ASM(fldMapRelease);
+INCLUDE_ASM(fldMapGetGridScale);
+INCLUDE_ASM(fldMapGetPartsSize);
+INCLUDE_ASM(fldMapCheckPosInUnit);
+INCLUDE_ASM(fldMapGetCellX);
+INCLUDE_ASM(fldMapGetCellZ);
+INCLUDE_ASM(fldMapSetGridPos);
+INCLUDE_ASM(fldMapGridCnvWorldPosREAL);
+INCLUDE_ASM(fldMapCalcGridPos);
+INCLUDE_ASM(fldMapGetGridX);
+INCLUDE_ASM(fldMapGetGridZ);
+INCLUDE_ASM(fldMapWorldPosCnvMaskX);
+INCLUDE_ASM(fldMapWorldPosCnvMaskZ);
+INCLUDE_ASM(fldMapFindCell);
+INCLUDE_ASM(fldMapGetCellIndex);
+INCLUDE_ASM(fldMapPartsGetIdxFromPos);
+INCLUDE_ASM(fldMapUnitCnvMaskPos);
+INCLUDE_ASM(fldMapMaskSetEnableEx);
+INCLUDE_ASM(fldMapMaskCheckEnableEx);
+INCLUDE_ASM(fldMapMaskCheckEnableFromLocateOfsEx);
+INCLUDE_ASM(fldMapFootsInit);
+INCLUDE_ASM(fldMapFootsUpdate);
+INCLUDE_ASM(fldPCAddBreadCrumb);
+void fldMemFreeClear(void **ptr)
+{
+    void *p = *ptr;
+
+    if (p) {
+        j_gfdMemFree_14((s64)p);
+        *ptr = NULL;
+    }
+}
+
+void fldWorkInit(s32 *work, s32 id)
+{
+    gfdDevMemSetZero(work + 4, 0x280);
+    *work = id;
+}
+
+void fldWorkReset(u32 *a0)
+{
+    *a0 = 0;
+}
+
+INCLUDE_ASM(fldMapMaskFill);
+INCLUDE_ASM(fldMapSearchRouteByPos);
+INCLUDE_ASM(fldMapMakeWallGrid);
+INCLUDE_ASM(fldMapSearchPath);
+INCLUDE_ASM(fldEnemyFindNearCell);
+INCLUDE_ASM(fldMapFindFarthestCell);
+INCLUDE_ASM(fldMapFindRoute);
+INCLUDE_ASM(fldMapGetCellNode);
+INCLUDE_ASM(fldMapFloodFill);

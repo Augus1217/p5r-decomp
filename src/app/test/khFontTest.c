@@ -1,30 +1,69 @@
 #include "include_asm.h"
 #include "app/test/khFontTest.h"
 
-INCLUDE_ASM(khFontTestGetItemSubId); // __int64 khFontTestGetItemSubId(__int64 a1)
-INCLUDE_ASM(khFontTestGetItemCategory); // __int64 khFontTestGetItemCategory(__int64 a1)
-INCLUDE_ASM(khMypalaceGetEntryFlag); // __int64 khMypalaceGetEntryFlag(__int64 a1)
-INCLUDE_ASM(khFontTestGetItemKind); // __int64 khFontTestGetItemKind(__int64 a1)
-INCLUDE_ASM(khFontTestGetItemPrice); // __int64 khFontTestGetItemPrice(__int64 a1)
-INCLUDE_ASM(subAreaGetName); // __int64 subAreaGetName(__int64 a1)
-INCLUDE_ASM(msnOrnamentGetCount); // __int64 msnOrnamentGetCount()
-INCLUDE_ASM(msnSubTableGetEntry); // __int64 msnSubTableGetEntry(__int64 a1)
-INCLUDE_ASM(gameDataGetWeaponOrnamentInfo); // __int64 gameDataGetWeaponOrnamentInfo(__int64 a1)
-INCLUDE_ASM(msnAwardGetCount); // __int64 msnAwardGetCount()
-INCLUDE_ASM(msnAwardGetKind); // __int64 msnAwardGetKind(__int64 a1)
-INCLUDE_ASM(msnDataGetAwardValue); // __int64 msnDataGetAwardValue(__int64 a1)
-INCLUDE_ASM(awardGetTargetCount); // __int64 awardGetTargetCount(__int64 a1)
-INCLUDE_ASM(awardGetCondType); // __int64 awardGetCondType(__int64 a1)
-INCLUDE_ASM(subAwardGetName); // __int64 subAwardGetName(__int64 a1)
-INCLUDE_ASM(subMypTableTaskStart); // __int64 subMypTableTaskStart(gfdTask *)
-INCLUDE_ASM(subMypTableLoadProc); // __int64 subMypTableLoadProc(void *)
-INCLUDE_ASM(gameFreeWorkDataC); // __int64 gameFreeWorkDataC(gfdTask *)
-INCLUDE_ASM(gameByteSwapRecordU16); // unsigned __int16 *gameByteSwapRecordU16(gameByteSwapRecord *)
-INCLUDE_ASM(gameByteSwapU16A); // _WORD *gameByteSwapU16A(_WORD *result)
-INCLUDE_ASM(gameByteSwapU16B); // _WORD *gameByteSwapU16B(_WORD *result)
-INCLUDE_ASM(gameByteSwapU16C); // _WORD *gameByteSwapU16C(_WORD *result)
-INCLUDE_ASM(gameByteSwapU16D); // _WORD *gameByteSwapU16D(_WORD *result)
-INCLUDE_ASM(gameByteSwapU16E); // _WORD *gameByteSwapU16E(_WORD *result)
-INCLUDE_ASM(gameByteSwapU16F); // _WORD *gameByteSwapU16F(_WORD *result)
-INCLUDE_ASM(gameByteSwapU16G); // _WORD *gameByteSwapU16G(_WORD *result)
-INCLUDE_ASM(gameByteSwapU16H); // _WORD *gameByteSwapU16H(_WORD *result)
+INCLUDE_ASM(khFontTestGetItemSubId);
+INCLUDE_ASM(khFontTestGetItemCategory);
+INCLUDE_ASM(khMypalaceGetEntryFlag);
+INCLUDE_ASM(khFontTestGetItemKind);
+INCLUDE_ASM(khFontTestGetItemPrice);
+INCLUDE_ASM(subAreaGetName);
+INCLUDE_ASM(msnOrnamentGetCount);
+INCLUDE_ASM(msnSubTableGetEntry);
+INCLUDE_ASM(gameDataGetWeaponOrnamentInfo);
+INCLUDE_ASM(msnAwardGetCount);
+INCLUDE_ASM(msnAwardGetKind);
+INCLUDE_ASM(msnDataGetAwardValue);
+INCLUDE_ASM(awardGetTargetCount);
+INCLUDE_ASM(awardGetCondType);
+INCLUDE_ASM(subAwardGetName);
+INCLUDE_ASM(subMypTableTaskStart);
+INCLUDE_ASM(subMypTableLoadProc);
+INCLUDE_ASM(gameFreeWorkDataC);
+INCLUDE_ASM(gameByteSwapRecordU16);
+u16 *gameByteSwapU16A(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *gameByteSwapU16B(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *gameByteSwapU16C(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *gameByteSwapU16D(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *gameByteSwapU16E(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *gameByteSwapU16F(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *gameByteSwapU16G(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
+u16 *gameByteSwapU16H(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}

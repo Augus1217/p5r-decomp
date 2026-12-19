@@ -1,27 +1,31 @@
 #include "include_asm.h"
 #include "app/utility/MutexTlsfHeap.h"
 
-INCLUDE_ASM(_ZN13MutexTlsfHeap7GetNameEv); // const char *MutexTlsfHeap::GetName(MutexTlsfHeap *this)
-INCLUDE_ASM(_ZN13MutexTlsfHeapD1Ev); // _QWORD *MutexTlsfHeap::~MutexTlsfHeap(_QWORD *a1)
-INCLUDE_ASM(_ZN13MutexTlsfHeapD0Ev); // __int64 MutexTlsfHeap::~MutexTlsfHeap(_QWORD *a1)
-INCLUDE_ASM(_ZN13MutexTlsfHeap5allocEmj); // __int64 MutexTlsfHeap::alloc(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(_ZN13MutexTlsfHeap9allocTailEmj); // __int64 MutexTlsfHeap::allocTail(__int64 a1)
-INCLUDE_ASM(_ZN13MutexTlsfHeap4freeEPv); // __int64 MutexTlsfHeap::free(__int64 a1, __int64 a2)
-INCLUDE_ASM(_ZN8TlsfHeap11getTypeNameEv); // __int64 TlsfHeap::getTypeName()
-INCLUDE_ASM(_ZN8TlsfHeap8containsEPKv); // bool TlsfHeap::contains(utlTlsfHeapRange *, unsigned __int64)
-INCLUDE_ASM(_ZN13MutexTlsfHeap7getInfoEPv); // __int64 MutexTlsfHeap::getInfo(__int64 a1, __int64 a2)
-INCLUDE_ASM(_ZN8TlsfHeap14getBufferStartEv); // __int64 TlsfHeap::getBufferStart(utlTlsfHeapStart *)
-INCLUDE_ASM(_ZN8TlsfHeap12getBufferEndEv); // __int64 TlsfHeap::getBufferEnd(utlTlsfHeapEnd *)
-INCLUDE_ASM(_ZN8TlsfHeap13getAllocCountEv); // __int64 TlsfHeap::getAllocCount(utlTlsfHeapAllocCount *)
-INCLUDE_ASM(_ZN8TlsfHeap17getAllocCallCountEv); // __int64 TlsfHeap::getAllocCallCount(utlTlsfHeapCallCount *)
-INCLUDE_ASM(_ZN13MutexTlsfHeap11verifyBlockEPv); // __int64 MutexTlsfHeap::verifyBlock(__int64 a1)
-INCLUDE_ASM(_ZN8TlsfHeap11GetFreeSizeEv); // __int64 TlsfHeap::GetFreeSize(TlsfHeap *this)
-INCLUDE_ASM(_ZN13MutexTlsfHeap12isThreadSafeEv); // __int64 MutexTlsfHeap::isThreadSafe()
-INCLUDE_ASM(_ZN13MutexTlsfHeap4lockEv); // __int64 MutexTlsfHeap::lock(__int64 a1)
-INCLUDE_ASM(_ZN13MutexTlsfHeap6unlockEv); // __int64 MutexTlsfHeap::unlock(__int64 a1)
-INCLUDE_ASM(_ZN12HeapNotifier5ResetEv); // void HeapNotifier::Reset(HeapNotifier *this)
-INCLUDE_ASM(_ZN12HeapNotifier6NotifyEv); // __int64 HeapNotifier::Notify(HeapNotifier *this)
-INCLUDE_ASM(nxOsHeapCreateHedgehog); // __int64 nxOsHeapCreateHedgehog(utlHeapAllocator *, __int64)
-INCLUDE_ASM(_ZN12HedgehogHeapD1Ev); // __int64 HedgehogHeap::~HedgehogHeap(utlHedgehogHeapData *)
-INCLUDE_ASM(_ZN12HedgehogHeapD0Ev); // __int64 HedgehogHeap::~HedgehogHeap(utlHedgehogHeapData *)
-INCLUDE_ASM(utlHeapInitArgClear); // void utlHeapInitArgClear(utlHeapInitParams *)
+INCLUDE_ASM(_ZN13MutexTlsfHeap7GetNameEv);
+INCLUDE_ASM(_ZN13MutexTlsfHeapD1Ev);
+INCLUDE_ASM(_ZN13MutexTlsfHeapD0Ev);
+INCLUDE_ASM(_ZN13MutexTlsfHeap5allocEmj);
+INCLUDE_ASM(_ZN13MutexTlsfHeap9allocTailEmj);
+INCLUDE_ASM(_ZN13MutexTlsfHeap4freeEPv);
+INCLUDE_ASM(_ZN8TlsfHeap11getTypeNameEv);
+INCLUDE_ASM(_ZN8TlsfHeap8containsEPKv);
+INCLUDE_ASM(_ZN13MutexTlsfHeap7getInfoEPv);
+INCLUDE_ASM(_ZN8TlsfHeap14getBufferStartEv);
+INCLUDE_ASM(_ZN8TlsfHeap12getBufferEndEv);
+INCLUDE_ASM(_ZN8TlsfHeap13getAllocCountEv);
+INCLUDE_ASM(_ZN8TlsfHeap17getAllocCallCountEv);
+INCLUDE_ASM(_ZN13MutexTlsfHeap11verifyBlockEPv);
+INCLUDE_ASM(_ZN8TlsfHeap11GetFreeSizeEv);
+s64 MutexTlsfHeap::isThreadSafe()
+{
+    return 1;
+}
+
+INCLUDE_ASM(_ZN13MutexTlsfHeap4lockEv);
+INCLUDE_ASM(_ZN13MutexTlsfHeap6unlockEv);
+INCLUDE_ASM(_ZN12HeapNotifier5ResetEv);
+INCLUDE_ASM(_ZN12HeapNotifier6NotifyEv);
+INCLUDE_ASM(nxOsHeapCreateHedgehog);
+INCLUDE_ASM(_ZN12HedgehogHeapD1Ev);
+INCLUDE_ASM(_ZN12HedgehogHeapD0Ev);
+INCLUDE_ASM(utlHeapInitArgClear);

@@ -1,43 +1,108 @@
 #include "include_asm.h"
 #include "app/camp/cmpSystemSeqMenu.h"
+#include "app/utility/utlTableInfo.h"
 
-INCLUDE_ASM(cmpSystemSeqStoryInit); // void cmpSystemSeqStoryInit(cmpSystemSeqStoryObject *, __int64)
-INCLUDE_ASM(cmpListMenuViewCreate); // unsigned int *cmpListMenuViewCreate(__int64 *, cmpListMenuViewInit *)
-INCLUDE_ASM(cmpListMenuViewRelease); // unsigned int *cmpListMenuViewRelease(cmpListMenuViewHolder *)
-INCLUDE_ASM(cmpListMenuViewGetRef); // __int64 __usercall cmpListMenuViewGetRef(cmpListMenuViewHolderRef *, _QWORD *pResult)
-INCLUDE_ASM(cmpListMenuGetTaskStatePtr); // __int64 cmpListMenuGetTaskStatePtr(__int64 a1)
-INCLUDE_ASM(cmpSystemSeqStartStoryProc); // __int64 cmpSystemSeqStartStoryProc(gfdTask *a1)
-INCLUDE_ASM(cmpListMenuTaskUpdate); // __int64 cmpListMenuTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(cmpSystemSeqStoryFinish); // __int64 cmpSystemSeqStoryFinish(gfdTask *)
-INCLUDE_ASM(cmpSystemSeqGetFlagBit0); // __int64 cmpSystemSeqGetFlagBit0(cmpSystemSeqFlagSource *)
-INCLUDE_ASM(cmpSystemSeqGetFlagBit1); // __int64 cmpSystemSeqGetFlagBit1(cmpSystemSeqFlagPair *)
-INCLUDE_ASM(cmpSystemSeqHasFlaggedSlot); // __int64 cmpSystemSeqHasFlaggedSlot()
-INCLUDE_ASM(cmpListMenuItemsInit); // __int64 cmpListMenuItemsInit(cmpListMenuWork *)
-INCLUDE_ASM(cmpListMenuSetState); // __int64 cmpListMenuSetState(cmpListMenuWork *, int)
-INCLUDE_ASM(cmpListMenuStartOpen); // __int64 cmpListMenuStartOpen(cmpListMenuWork *)
-INCLUDE_ASM(cmpListMenuSetIndex); // __int64 cmpListMenuSetIndex(cmpListMenuWork *, int, unsigned int)
-INCLUDE_ASM(cmpListMenuIsEnabled); // __int64 cmpListMenuIsEnabled()
-INCLUDE_ASM(cmpFreeBuffer28); // void cmpFreeBuffer28(cmpListMenuWork *)
-INCLUDE_ASM(cmpListMenuSelectItemPlay); // __int64 cmpListMenuSelectItemPlay(cmpListMenuWork *)
-INCLUDE_ASM(cmpListMenuCheckSelectDone); // __int64 cmpListMenuCheckSelectDone()
-INCLUDE_ASM(cmpListMenuSelectItemApply); // __int64 cmpListMenuSelectItemApply(cmpListMenuWork *)
-INCLUDE_ASM(cmpSystemSeqStoryTaskDestroy); // unsigned int *cmpSystemSeqStoryTaskDestroy(cmpSystemSeqStoryObject *)
-INCLUDE_ASM(cmpSystemSeqStoryTaskFree); // __int64 cmpSystemSeqStoryTaskFree(cmpSystemSeqStoryObject *)
-INCLUDE_ASM(cmpSystemSeqStoryGetTypeInfo); // __int64 cmpSystemSeqStoryGetTypeInfo()
-INCLUDE_ASM(cmpEquipDetailDraw); // void cmpEquipDetailDraw(__int64, cmpEquipDetailWork *)
-INCLUDE_ASM(cmpListMenuUpdate); // __int64 cmpListMenuUpdate(_DWORD *, _BYTE *, unsigned int *, cmpCampMainWork *)
-INCLUDE_ASM(cmpSkillObjectInit); // void cmpSkillObjectInit(cmpSkillObjectWork *, __int64)
-INCLUDE_ASM(cmpSystemSeqGetSlotPosition); // float *cmpSystemSeqGetSlotPosition(float *result, unsigned int a2, int *a3)
-INCLUDE_ASM(cmpRootSystemMenuInit); // sprWork_s *cmpRootSystemMenuInit(cmpRootMenuHost *, int *)
-INCLUDE_ASM(cmpSystemSeqDetachRef); // unsigned int *cmpSystemSeqDetachRef(cmpSystemSeqRefHolder *)
-INCLUDE_ASM(cmpSystemSeqRetainArgRef); // __int64 __usercall cmpSystemSeqRetainArgRef(cmpSystemSeqRefCopy *, _QWORD *pResult)
-INCLUDE_ASM(cmpSystemSeqInit); // sprWork_s *cmpSystemSeqInit(cmpSeq *, int, cmpSystemSeqArgs *)
-INCLUDE_ASM(cmpSeqSetState); // __int64 cmpSeqSetState(cmpSeq *, int)
-INCLUDE_ASM(cmpSystemSetCursorIndex); // __int64 cmpSystemSetCursorIndex(cmpSystemCursorWork *, int, __int16)
-INCLUDE_ASM(cmpSystemSeqSetStateOnce); // __int64 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *)
-INCLUDE_ASM(cmpSystemSeqWaitMeshesPrepared); // __int64 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *)
-INCLUDE_ASM(cmpSystemSeqPollSubState); // __int64 cmpSystemSeqPollSubState(cmpSystemSeqSubState *)
-INCLUDE_ASM(cmpFloatItemUpdate); // void cmpFloatItemUpdate(cmpFloatItem *)
-INCLUDE_ASM(cmpStatusTabUpdate); // void cmpStatusTabUpdate(cmpPersonaMouseWork *a1)
-INCLUDE_ASM(cmpPersonaMouseWorkIsFinished); // bool cmpPersonaMouseWorkIsFinished(cmpPersonaMouseWork *a1)
-INCLUDE_ASM(cmpStatusDetailUpdate); // void cmpStatusDetailUpdate(cmpPersonaMouseWork *a1, cmpStatusDetailState *)
+INCLUDE_ASM(cmpSystemSeqStoryInit);
+INCLUDE_ASM(cmpListMenuViewCreate);
+INCLUDE_ASM(cmpListMenuViewRelease);
+INCLUDE_ASM(cmpListMenuViewGetRef);
+s64 cmpListMenuGetTaskStatePtr(s64 a1)
+{
+    return a1 + 24;
+}
+
+INCLUDE_ASM(cmpSystemSeqStartStoryProc);
+INCLUDE_ASM(cmpListMenuTaskUpdate);
+INCLUDE_ASM(cmpSystemSeqStoryFinish);
+#ifdef NON_MATCHING
+// 1/4 words differ
+s64 cmpSystemSeqGetFlagBit0(cmpSystemSeqFlagSource *a0)
+{
+    return *(u8 *)a0->pFlag & 1;
+}
+#else
+INCLUDE_ASM(cmpSystemSeqGetFlagBit0);
+#endif
+
+#ifdef NON_MATCHING
+// 1/4 words differ
+s64 cmpSystemSeqGetFlagBit1(cmpSystemSeqFlagPair *a0)
+{
+    return (*(u8 *)a0->pFlag >> 1) & 1;
+}
+#else
+INCLUDE_ASM(cmpSystemSeqGetFlagBit1);
+#endif
+
+INCLUDE_ASM(cmpSystemSeqHasFlaggedSlot);
+INCLUDE_ASM(cmpListMenuItemsInit);
+INCLUDE_ASM(cmpListMenuSetState);
+#ifdef NON_MATCHING
+// 8/9 words differ
+s32 cmpListMenuStartOpen(cmpListMenuWork *a0)
+{
+    s32 state = a0->menuFlags;
+
+    if (state == 1)
+    {
+        return 1;
+    }
+    if (state != 0)
+    {
+        return 0;
+    }
+    a0->menuFlags = 1;
+    return 1;
+}
+#else
+INCLUDE_ASM(cmpListMenuStartOpen);
+#endif
+
+INCLUDE_ASM(cmpListMenuSetIndex);
+s32 cmpListMenuIsEnabled()
+{
+    return 1;
+}
+
+INCLUDE_ASM(cmpFreeBuffer28);
+INCLUDE_ASM(cmpListMenuSelectItemPlay);
+INCLUDE_ASM(cmpListMenuCheckSelectDone);
+INCLUDE_ASM(cmpListMenuSelectItemApply);
+INCLUDE_ASM(cmpSystemSeqStoryTaskDestroy);
+INCLUDE_ASM(cmpSystemSeqStoryTaskFree);
+INCLUDE_ASM(cmpSystemSeqStoryGetTypeInfo);
+INCLUDE_ASM(cmpEquipDetailDraw);
+INCLUDE_ASM(cmpListMenuUpdate);
+INCLUDE_ASM(cmpSkillObjectInit);
+INCLUDE_ASM(cmpSystemSeqGetSlotPosition);
+INCLUDE_ASM(cmpRootSystemMenuInit);
+INCLUDE_ASM(cmpSystemSeqDetachRef);
+INCLUDE_ASM(cmpSystemSeqRetainArgRef);
+INCLUDE_ASM(cmpSystemSeqInit);
+INCLUDE_ASM(cmpSeqSetState);
+INCLUDE_ASM(cmpSystemSetCursorIndex);
+#ifdef NON_MATCHING
+// 6/10 words differ
+s32 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *a0)
+{
+    switch (a0->isDone)
+    {
+    case 0:
+        a0->isDone = 1;
+        return 1;
+    case 1:
+        return 1;
+    default:
+        return 0;
+    }
+}
+#else
+INCLUDE_ASM(cmpSystemSeqSetStateOnce);
+#endif
+
+INCLUDE_ASM(cmpSystemSeqWaitMeshesPrepared);
+INCLUDE_ASM(cmpSystemSeqPollSubState);
+INCLUDE_ASM(cmpFloatItemUpdate);
+INCLUDE_ASM(cmpStatusTabUpdate);
+INCLUDE_ASM(cmpPersonaMouseWorkIsFinished);
+INCLUDE_ASM(cmpStatusDetailUpdate);

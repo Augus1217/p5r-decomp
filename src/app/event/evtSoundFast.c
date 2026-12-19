@@ -1,23 +1,74 @@
 #include "include_asm.h"
 #include "app/event/evtSoundFast.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
+#include "app/data/datGlobal.h"
 
-INCLUDE_ASM(evtSoundTaskStep); // __int64 evtSoundTaskStep(gfdTask *a1)
-INCLUDE_ASM(evtSoundSkipFastEnd); // __int64 evtSoundSkipFastEnd(gfdTask *)
-INCLUDE_ASM(evtSkipFastStartCmd); // __int64 evtSkipFastStartCmd(gfdTask *a1)
-INCLUDE_ASM(fldMainSetEvtSkipFastProc); // gfdTask *fldMainSetEvtSkipFastProc(_QWORD)
-INCLUDE_ASM(evtSoundSkipFastCancel); // gfdTask *evtSoundSkipFastCancel()
-INCLUDE_ASM(fldGetSceneFrequency); // int fldGetSceneFrequency()
-INCLUDE_ASM(fldScriptResetGameData); // void fldScriptResetGameData()
-INCLUDE_ASM(fldCheckSkipFastProc); // bool fldCheckSkipFastProc()
-INCLUDE_ASM(evtSoundIsSkipFastRunning); // __int64 evtSoundIsSkipFastRunning()
-INCLUDE_ASM(evtSoundSkipFastSync); // __int64 evtSoundSkipFastSync()
-INCLUDE_ASM(evtSoundCanStartSkipFast); // __int64 evtSoundCanStartSkipFast()
-INCLUDE_ASM(fldScriptSetEplState); // void fldScriptSetEplState(char isSlow, char useScene)
-INCLUDE_ASM(fldLocalSetMessageSkip); // void fldLocalSetMessageSkip(char enable, char playSound)
-INCLUDE_ASM(fldLocalCheckFastProcStart); // __int64 fldLocalCheckFastProcStart()
-INCLUDE_ASM(evtSoundGetEplFlag); // __int64 evtSoundGetEplFlag()
-INCLUDE_ASM(fldScriptSetSkipFastProc); // void fldScriptSetSkipFastProc(__int64 enable, __int64 flagValue)
-INCLUDE_ASM(fldScriptCheckFastProcEnable); // __int64 fldScriptCheckFastProcEnable()
-INCLUDE_ASM(evtSkipInputUpdate); // __int64 evtSkipInputUpdate()
-INCLUDE_ASM(evtSoundGetEplTask); // gfdTask *evtSoundGetEplTask()
-INCLUDE_ASM(evtSoundEplSetHold); // gfdTask *evtSoundEplSetHold()
+INCLUDE_ASM(evtSoundTaskStep);
+INCLUDE_ASM(evtSoundSkipFastEnd);
+INCLUDE_ASM(evtSkipFastStartCmd);
+INCLUDE_ASM(fldMainSetEvtSkipFastProc);
+INCLUDE_ASM(evtSoundSkipFastCancel);
+s32 fldGetSceneFrequency(void)
+{
+    return 4;
+}
+
+INCLUDE_ASM(fldScriptResetGameData);
+INCLUDE_ASM(fldCheckSkipFastProc);
+#ifdef NON_MATCHING
+// 2/14 words differ
+s32 evtSoundIsSkipFastRunning(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("evtSkipFastProc");
+
+    if (pTask && pTask->workData)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM(evtSoundIsSkipFastRunning);
+#endif
+
+INCLUDE_ASM(evtSoundSkipFastSync);
+#ifdef NON_MATCHING
+// 4/16 words differ
+s32 evtSoundCanStartSkipFast(void)
+{
+    gfdTask *pSkip = gfdTaskFindByName("evtSkipFastProc");
+    gfdTask *pObs = gfdTaskFindByName("evtSkipFastObsProc");
+
+    return !pSkip && !pObs;
+}
+#else
+INCLUDE_ASM(evtSoundCanStartSkipFast);
+#endif
+
+INCLUDE_ASM(fldScriptSetEplState);
+INCLUDE_ASM(fldLocalSetMessageSkip);
+INCLUDE_ASM(fldLocalCheckFastProcStart);
+INCLUDE_ASM(evtSoundGetEplFlag);
+INCLUDE_ASM(fldScriptSetSkipFastProc);
+#ifdef NON_MATCHING
+// 15/20 words differ
+s32 fldScriptCheckFastProcEnable(void)
+{
+    if (datGetFlag(153) & 1)
+    {
+        return 0;
+    }
+    if (datGetFlag(0x40000080) & 1)
+    {
+        return 1;
+    }
+    return datGetFlag(150);
+}
+#else
+INCLUDE_ASM(fldScriptCheckFastProcEnable);
+#endif
+
+INCLUDE_ASM(evtSkipInputUpdate);
+INCLUDE_ASM(evtSoundGetEplTask);
+INCLUDE_ASM(evtSoundEplSetHold);

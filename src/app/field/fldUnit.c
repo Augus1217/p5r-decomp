@@ -1,221 +1,275 @@
 #include "include_asm.h"
 #include "app/field/fldUnit.h"
 
-INCLUDE_ASM(fldUnitInit); // void fldUnitInit(fldUnit_t *pUnit, appResrcUnit *pRes, __int16 type, unsigned __int16 id, unsigned int uid, unsigned __int16 animType, void *pData)
-INCLUDE_ASM(fldUnitAnimCtrlInit); // void fldUnitAnimCtrlInit(fldUnit_t *pUnit, unsigned __int16 animType)
-INCLUDE_ASM(fldUnitPoseUpdate); // appResrcUnit *fldUnitPoseUpdate(fldUnit_t *)
-INCLUDE_ASM(fldUnitGetRotation); // _VmathQuat *fldUnitGetRotation(fldUnit_t *pUnit)
-INCLUDE_ASM(fldUnitFindTireNodes); // gfdNode *fldUnitFindTireNodes(fldUnitWheel *)
-INCLUDE_ASM(fldUnitGetKind); // __int64 fldUnitGetKind(fldUnitHitInfo *)
-INCLUDE_ASM(fldUnitUpdateTilt); // void fldUnitUpdateTilt(void *)
-INCLUDE_ASM(fldUnitGetRotQuat); // fldUnitRotQuat_t *fldUnitGetRotQuat(__int64)
-INCLUDE_ASM(unitAnimCheckCondition); // __int64 unitAnimCheckCondition(fldUnitAnimCondState *, unsigned int)
-INCLUDE_ASM(unitAnimCalcMoveRatio); // float unitAnimCalcMoveRatio(void *pData, unsigned __int8 curveType, float currentTime, float duration)
-INCLUDE_ASM(unitAnimCalcRotRatio); // float unitAnimCalcRotRatio(void *pData, unsigned __int8 curveType, float currentTime, float duration)
-INCLUDE_ASM(fldUnitCopyPreset); // __int64 fldUnitCopyPreset(void *pUnit, __int16 presetId)
-INCLUDE_ASM(fldUnitSetFlag); // void fldUnitSetFlag(fldUnit_t *pUnit, u64 flag)
-INCLUDE_ASM(fldUnitClearFlag); // void fldUnitClearFlag(fldUnit_t *pUnit, u64 flag)
-INCLUDE_ASM(fldUnitCheckFlag); // char fldUnitCheckFlag(fldUnit_t *pUnit, u64 flag)
-INCLUDE_ASM(fldUnitCheckValid); // bool fldUnitCheckValid(_QWORD *a1)
-INCLUDE_ASM(fldUnitCheckValidAndFlagged); // __int64 fldUnitCheckValidAndFlagged(fldPartySlot *)
-INCLUDE_ASM(fldUnitSetTask); // __int64 fldUnitSetTask(fldUnitTaskRef *, gfdTask *a2)
-INCLUDE_ASM(fldUnitGetEffectTask); // gfdTask *fldUnitGetEffectTask(fldUnitEffectRef *)
-INCLUDE_ASM(fldUnitMoveUpdate); // void fldUnitMoveUpdate(fldUnit_t *pUnit, _VmathVector3 *pMove, float deltaTime)
-INCLUDE_ASM(fldUnitApplyMoveDir); // void fldUnitApplyMoveDir(void *, _VmathVector3 *, float)
-INCLUDE_ASM(fldUnitGetOrientation); // __int64 fldUnitGetOrientation(fldUnit_t *, _VmathVector3 *)
-INCLUDE_ASM(fldUnitGetMoveScale); // float fldUnitGetMoveScale(fldUnitScale *)
-INCLUDE_ASM(fldUnitGetState); // __int64 fldUnitGetState(fldUnit_t *)
-INCLUDE_ASM(unitUpdateTranslation); // void unitUpdateTranslation(fldUnit_t *pUnit, float deltaTime)
-INCLUDE_ASM(fldUnitResetMotionWork); // void fldUnitResetMotionWork(fldUnitMotionWork *)
-INCLUDE_ASM(fldUnitSetPosition); // void fldUnitSetPosition(fldUnit_t *pUnit, _VmathVector3 *pPos)
-INCLUDE_ASM(fldUnitSetMovePosition); // __int64 fldUnitSetMovePosition(fldUnit_t *result, _VmathVector3 *a2)
-INCLUDE_ASM(fldUnitSetRotation); // __n128 fldUnitSetRotation(fldUnit_t *, _VmathQuat *)
-INCLUDE_ASM(fldUnitSetForceRotation); // __int64 fldUnitSetForceRotation(fldUnit_t *, _VmathQuat *)
-INCLUDE_ASM(fldUnitSetMoveRotation); // void fldUnitSetMoveRotation(fldUnit_t *pUnit, _VmathQuat *pRot, float deltaTime)
-INCLUDE_ASM(fldUnitCheckCrouch); // __int64 fldUnitCheckCrouch(fldUnit_t *a1)
-INCLUDE_ASM(fldUnitUpdateNode); // void fldUnitUpdateNode(void *)
-INCLUDE_ASM(fldUnitCheckFlagA); // __int64 fldUnitCheckFlagA(fldUnitObj *)
-INCLUDE_ASM(fldUnitCacheNodes); // appResrcUnit *fldUnitCacheNodes(fldUnitNodeCache *)
-INCLUDE_ASM(fldUnitGetColor); // unsigned int fldUnitGetColor(fldUnitInfo *)
-INCLUDE_ASM(fldUnitSetColor); // void fldUnitSetColor(fldUnit_t *pUnit, unsigned int color)
-INCLUDE_ASM(fldUnitSetAlpha); // void fldUnitSetAlpha(fldUnit_t *pUnit, unsigned __int8 alpha)
-INCLUDE_ASM(fldUnitMoveSpdUpdate); // void fldUnitMoveSpdUpdate(fldUnit_t *pUnit, _VmathVector3 *pMove, float deltaTime)
-INCLUDE_ASM(fldUnitTranslationKeyUpdate); // void fldUnitTranslationKeyUpdate(fldUnit_t *pUnit, float deltaTime)
-INCLUDE_ASM(fldUnitAnimUpdate); // __int64 fldUnitAnimUpdate(fldUnit_t *, float)
-INCLUDE_ASM(fldUnitCheckAnimCorrect); // bool fldUnitCheckAnimCorrect(appResrcUnit **a1)
-INCLUDE_ASM(fldUnitSetMoveMode); // void fldUnitSetMoveMode(fldUnitMoveState *, unsigned __int16)
-INCLUDE_ASM(fldUnitCheckMoveState); // __int64 fldUnitCheckMoveState(fldUnit_t *)
-INCLUDE_ASM(fldUnitCheckIdleState); // __int64 fldUnitCheckIdleState(fldUnit_t *)
-INCLUDE_ASM(unitStateUpdate); // __int64 unitStateUpdate(fldUnit_t *a1)
-INCLUDE_ASM(unitGetRatioFOOT); // float unitGetRatioFOOT(fldUnit_t *a1)
-INCLUDE_ASM(fldUnitCheckAnimBlending); // __int64 fldUnitCheckAnimBlending(fldUnit_t *)
-INCLUDE_ASM(unitAnimSet); // __int64 unitAnimSet(fldUnit_t *result)
-INCLUDE_ASM(unitPlayCBUpdate); // void unitPlayCBUpdate(fldUnitState *a1)
-INCLUDE_ASM(fldUnitCheckMoveMode); // bool fldUnitCheckMoveMode(fldUnitWork *)
-INCLUDE_ASM(fldUnitUpdateGroundPose); // void fldUnitUpdateGroundPose(fldUnit_t *a1, float)
-INCLUDE_ASM(fldUnitUpdateRotation); // void fldUnitUpdateRotation(fldUnitRotateState *, float)
-INCLUDE_ASM(fldUnitCheckWait); // char fldUnitCheckWait(fldUnit_t *pUnit)
-INCLUDE_ASM(fldUnitCheckFlagB); // __int64 fldUnitCheckFlagB(fldUnitFlagB *)
-INCLUDE_ASM(fldUnitCheckMove); // char fldUnitCheckMove(fldUnit_t *pUnit)
-INCLUDE_ASM(fldUnitAdjustGround); // void fldUnitAdjustGround(fldUnit_t *pUnit, float deltaTime)
-INCLUDE_ASM(fldUnitSetForcePosition); // void fldUnitSetForcePosition(fldUnit_t *pUnit, _VmathVector3 *pPos)
-INCLUDE_ASM(fldUnitGetSavePosition); // _VmathVector3 *fldUnitGetSavePosition(fldUnit_t *pUnit)
-INCLUDE_ASM(fldUnitGetSaveRotation); // fldUnitRotation *fldUnitGetSaveRotation(__int64)
-INCLUDE_ASM(fldUnitSetMoveSpd); // __int64 fldUnitSetMoveSpd(fldUnit_t *result, float)
-INCLUDE_ASM(fldUnitSetDefaultSpeed); // void fldUnitSetDefaultSpeed(fldUnitSpeedDefault *)
-INCLUDE_ASM(fldUnitSetDefaultOrdSpeed); // void fldUnitSetDefaultOrdSpeed(fldUnitSpeedOrd *)
-INCLUDE_ASM(fldUnitSetDefaultMinSpeed); // void fldUnitSetDefaultMinSpeed(fldUnitSpeedMin *)
-INCLUDE_ASM(fldUnitSetDefaultDungeonSpeed); // void fldUnitSetDefaultDungeonSpeed(fldUnitSpeedDefault *)
-INCLUDE_ASM(fldUnitSetRunSpeed); // __int64 fldUnitSetRunSpeed(fldUnit_t *, float)
-INCLUDE_ASM(fldUnitGetRunSpeed); // float fldUnitGetRunSpeed(fldUnit_t *)
-INCLUDE_ASM(fldUnitSetWalkSpeed); // void fldUnitSetWalkSpeed(fldUnit_t *pUnit, float speed)
-INCLUDE_ASM(fldUnitGetWalkSpeed); // float fldUnitGetWalkSpeed(fldUnit_t *)
-INCLUDE_ASM(fldUnitGetPosX); // float fldUnitGetPosX(fldUnitSlowPos *)
-INCLUDE_ASM(fldUnitGetPosY); // float fldUnitGetPosY(fldUnitSpecialPos *)
-INCLUDE_ASM(fldUnitGetPosZ); // float fldUnitGetPosZ(fldUnitCrouchPos *)
-INCLUDE_ASM(fldUnitNoop); // void fldUnitNoop(void *)
-INCLUDE_ASM(fldUnitGetGroundNormal); // fldUnit_B6FA30_ret_t *fldUnitGetGroundNormal(__int64 a1)
-INCLUDE_ASM(fldUnitGetInfo); // __int64 fldUnitGetInfo(__int64 unit)
-INCLUDE_ASM(fldUnitGetSneakSpeed); // float fldUnitGetSneakSpeed(fldUnitSpeedSneak *)
-INCLUDE_ASM(fldUnitSetSneakSpeedParam); // void fldUnitSetSneakSpeedParam(fldUnitSpeedSneak *, float)
-INCLUDE_ASM(fldUnitSetSpeedSlot); // void fldUnitSetSpeedSlot(fldUnitSpeedSlot *, float)
-INCLUDE_ASM(fldUnitGetDashSpeed); // float fldUnitGetDashSpeed(fldUnitSpeedDash *)
-INCLUDE_ASM(fldUnitSetDashSpeed); // void fldUnitSetDashSpeed(fldUnitSpeedDash *, float)
-INCLUDE_ASM(fldUnitCalcDirection); // long double fldUnitCalcDirection(fldUnitDirection *, _VmathVector3 *a2)
-INCLUDE_ASM(fldUnitIsWait); // unsigned __int64 fldUnitIsWait(fldUnitWork *)
-INCLUDE_ASM(fldUnitSetStateImd); // void fldUnitSetStateImd(fldUnit_t *pUnit, unsigned __int16 state)
-INCLUDE_ASM(fldUnitSetStateFlush); // void fldUnitSetStateFlush(fldUnit_t *pUnit, unsigned __int16 state)
-INCLUDE_ASM(fldUnitSetStateFlushImd); // void fldUnitSetStateFlushImd(fldUnit_t *pUnit, unsigned __int16 state)
-INCLUDE_ASM(fldUnitSetStateNoBlend); // void fldUnitSetStateNoBlend(fldUnit_t *pUnit, unsigned __int16 state)
-INCLUDE_ASM(fldUnitSetState); // __int64 fldUnitSetState(fldUnitCore *unit, unsigned __int16 state)
-INCLUDE_ASM(fldUnitIsAnimLoop); // appResrcUnit *fldUnitIsAnimLoop(appResrcUnit **a1)
-INCLUDE_ASM(fldUnitResetMove); // fldUnit_t *fldUnitResetMove(fldUnit_t *a1)
-INCLUDE_ASM(fldUnitSetWaitState_0); // void fldUnitSetWaitState_0(fldUnitWaitWork *)
-INCLUDE_ASM(fldUnitUpdateStateCode); // void fldUnitUpdateStateCode(fldUnitRecord *)
-INCLUDE_ASM(fldUnitSetWaitStateImd); // __int64 fldUnitSetWaitStateImd(fldUnit_t *)
-INCLUDE_ASM(fldUnitSetWaitState); // __int64 fldUnitSetWaitState(fldUnit_t *result)
-INCLUDE_ASM(gfdQuatMakeRotationY); // void gfdQuatMakeRotationY(fldUnitWaitWork *)
-INCLUDE_ASM(fldUnitSetWaitStateInit); // __int64 fldUnitSetWaitStateInit(__int64 a1)
-INCLUDE_ASM(fldUnitGetStateWord); // unsigned __int64 fldUnitGetStateWord(_QWORD *a1)
-INCLUDE_ASM(fldUnitCheckCurrentWait); // char fldUnitCheckCurrentWait(fldUnit_t *pUnit)
-INCLUDE_ASM(fldUnitGetMoveSpd); // float fldUnitGetMoveSpd(fldUnit_t *pUnit)
-INCLUDE_ASM(fldUnitCheckRotating); // __int64 fldUnitCheckRotating(fldUnitRotate *)
-INCLUDE_ASM(fldUnitClearTurnFlag); // void fldUnitClearTurnFlag(fldUnitFlag *)
-INCLUDE_ASM(fldUnitGetMoveAction); // __int64 fldUnitGetMoveAction(fldUnit_t *unit)
-INCLUDE_ASM(fldUnitCheckAttack); // char fldUnitCheckAttack(fldUnit_t *)
-INCLUDE_ASM(fldUnitCheckCover); // char fldUnitCheckCover(fldUnit_t *pUnit)
-INCLUDE_ASM(fldUnitCheckActiveFlag); // __int64 fldUnitCheckActiveFlag(fldUnitState *)
-INCLUDE_ASM(fldUnitSetAnimTime); // void fldUnitSetAnimTime(appResrcUnit **a1, float a2)
-INCLUDE_ASM(fldUnitGetAnimCurrentTime); // float fldUnitGetAnimCurrentTime(fldUnit_t *)
-INCLUDE_ASM(fldUnitGetAnimDuration); // float fldUnitGetAnimDuration(appResrcUnit **a1)
-INCLUDE_ASM(fldUnitGetAnimCurrentRatio); // float fldUnitGetAnimCurrentRatio(fldUnit_t *pUnit)
-INCLUDE_ASM(fldUnitUpdateAnimState); // void fldUnitUpdateAnimState(fldUnit_t *)
-INCLUDE_ASM(fldUnitGetAnimState); // __int64 fldUnitGetAnimState(unsigned __int64 *unit)
-INCLUDE_ASM(fldUnitSetAnimSpeed); // __int64 fldUnitSetAnimSpeed(fldUnit_t *, float)
-INCLUDE_ASM(fldUnitGetAnimSpeed); // float fldUnitGetAnimSpeed(_QWORD *a1)
-INCLUDE_ASM(fldUnitSetMoveRatio); // void fldUnitSetMoveRatio(fldUnitMotionSlot *, unsigned __int16, float)
-INCLUDE_ASM(fldUnitSetClampedAlpha); // void fldUnitSetClampedAlpha(fldUnitAlpha *, unsigned __int8)
-INCLUDE_ASM(fldUnitGetFlags); // __int64 fldUnitGetFlags(fldUnitFlagsCore *)
-INCLUDE_ASM(fldCameraSetTargetPos); // void fldCameraSetTargetPos(gfdTask *id, _VmathVector3 *pPos)
-INCLUDE_ASM(criAtomCueSheet_GetWaveformItem_0); // __int64 criAtomCueSheet_GetWaveformItem_0(_QWORD *a1, unsigned __int16 a2)
-INCLUDE_ASM(fldUnitDetachAnimEffect); // void fldUnitDetachAnimEffect(appResrcUnit **a1)
-INCLUDE_ASM(fldUnitCheckAnimEnd); // char fldUnitCheckAnimEnd(fldUnit_t *pUnit)
-INCLUDE_ASM(fldUnitSetAnimEndBlock); // void fldUnitSetAnimEndBlock(fldUnit_t *pUnit, char flag)
-INCLUDE_ASM(fldUnitSetEmoteAnim); // void fldUnitSetEmoteAnim(appResrcUnit **a1, unsigned int a2, long double a3)
-INCLUDE_ASM(fldUnitSetEmoteAnimSub); // void fldUnitSetEmoteAnimSub(appResrcUnit **a1, unsigned int a2, long double a3)
-INCLUDE_ASM(fldUnitSetBlink); // void fldUnitSetBlink(fldUnit_t *pUnit, char flag)
-INCLUDE_ASM(fldUnitSetEmoteState); // void fldUnitSetEmoteState(appResrcUnit *, __int16)
-INCLUDE_ASM(fldUnitApplyEmoteState); // void fldUnitApplyEmoteState(appResrcUnit *, __int16)
-INCLUDE_ASM(fldUnitSetFacialLinkedState); // void fldUnitSetFacialLinkedState(fldUnit_t *pUnit, char flag)
-INCLUDE_ASM(j_fldUnitApplyEmoteState); // __int64 j_fldUnitApplyEmoteState(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldUnitUpdateEmoteState); // void fldUnitUpdateEmoteState(appResrcUnit *)
-INCLUDE_ASM(fldUnitResetProgTimer); // void fldUnitResetProgTimer(fldUnit_t *pUnit)
-INCLUDE_ASM(fldUnitRigReset); // _QWORD *fldUnitRigReset(fldUnitRig *)
-INCLUDE_ASM(fldUnitAttachScene); // __int64 fldUnitAttachScene(fldUnit_t *result)
-INCLUDE_ASM(fldUnitRelease); // __int64 fldUnitRelease(fldUnit_t *)
-INCLUDE_ASM(fldUnitSetMeshAttach); // __int64 fldUnitSetMeshAttach(fldUnitMesh *, char)
-INCLUDE_ASM(fldUnitIsMeshVisible); // int fldUnitIsMeshVisible(appResrcUnit **ppUnit)
-INCLUDE_ASM(fldUnitIsHidden); // __int64 fldUnitIsHidden(fldUnitVisibleFlags *)
-INCLUDE_ASM(fldUnitDetachScene); // __n128 fldUnitDetachScene(fldUnit_t *, _QWORD)
-INCLUDE_ASM(fldUnitSetCulling); // void fldUnitSetCulling(fldUnit_t *pUnit, char flag)
-INCLUDE_ASM(fldUnitSetCollisCtrl); // void fldUnitSetCollisCtrl(fldUnit_t *pUnit, float height, float radius)
-INCLUDE_ASM(fldUnitClearCollisCtrl); // float fldUnitClearCollisCtrl(fldUnit_t *a1)
-INCLUDE_ASM(fldUnitGetCollisCenterPos); // void fldUnitGetCollisCenterPos(fldUnitCollisCenter *, _VmathVector3 *pPos)
-INCLUDE_ASM(fldUnitGetCollisEdgePos); // void fldUnitGetCollisEdgePos(fldUnitCollisEdge *, _VmathVector3 *pPos)
-INCLUDE_ASM(fldUnitGetRatio); // float fldUnitGetRatio(fldUnitRatio *)
-INCLUDE_ASM(fldUnitAttachPhysics); // __int64 fldUnitAttachPhysics(fldUnit_t *)
-INCLUDE_ASM(fldUnitDetachPhysics); // __int64 fldUnitDetachPhysics(fldUnit_t *)
-INCLUDE_ASM(fldMenuUpdate_BULLET); // __int64 fldMenuUpdate_BULLET(appResrcUnit **a1)
-INCLUDE_ASM(fldUnitGetHitAttr); // void fldUnitGetHitAttr(fldUnit_t *pUnit, bltHitAttr_t *pHitAttr)
-INCLUDE_ASM(fldUnitSetHitAttr); // void fldUnitSetHitAttr(fldUnit_t *pUnit, bltHitAttr_t *pHitAttr)
-INCLUDE_ASM(fldUnitResetPhysicsAnim); // void fldUnitResetPhysicsAnim(fldUnit_t *pUnit)
-INCLUDE_ASM(fldUnitGetResrcUnit); // appResrcUnit *fldUnitGetResrcUnit(appResrcUnit **unit)
-INCLUDE_ASM(fldUnitSetDefaultFootStepType); // void fldUnitSetDefaultFootStepType(appResrcUnit **a1, int a2, int a3, int a4)
-INCLUDE_ASM(fldUnitRemoveAllSoundPlayer); // gfdItemArray *fldUnitRemoveAllSoundPlayer(gfdItemArray **a1)
-INCLUDE_ASM(fldUnitSetResrc); // void fldUnitSetResrc(appResrcUnit **a1, int a2, int a3, unsigned int a4)
-INCLUDE_ASM(fldUnitCheckSoundPlay); // __int64 fldUnitCheckSoundPlay(appResrcUnit **a1, int a2)
-INCLUDE_ASM(fldUnitPrepareSoundPlayer); // void fldUnitPrepareSoundPlayer(appResrcUnit **a1, int a2, int a3, int a4)
-INCLUDE_ASM(fldUnitCheckSoundPlayerPrepare); // int fldUnitCheckSoundPlayerPrepare(appResrcUnit **ppUnit, int soundId)
-INCLUDE_ASM(fldUnitStopSound); // appResrcUnit *fldUnitStopSound(appResrcUnit **a1, int a2)
-INCLUDE_ASM(fldUnitSetSoundAisac); // sndAppPlayer *fldUnitSetSoundAisac(sndAppPlayer **ppPlayer, int soundId, unsigned int aisacId, float value)
-INCLUDE_ASM(fldUnitSetInitState); // appResrcUnit *fldUnitSetInitState(appResrcUnit **a1, unsigned __int8 a2)
-INCLUDE_ASM(fldUnitSetLinkedValue); // appResrcUnit *fldUnitSetLinkedValue(appResrcUnit **a1, int a2, int a3)
-INCLUDE_ASM(fldUnitSetStopSmokeFlag); // void fldUnitSetStopSmokeFlag(fldUnitStopSmokeFlags *, char)
-INCLUDE_ASM(_ZN3gfw5Actor20SetSynchroMeshCulledEc); // void gfw::Actor::SetSynchroMeshCulled(gfw::Actor *this, char b)
-INCLUDE_ASM(fldUnitSetFootStepFlag); // void fldUnitSetFootStepFlag(fldUnitFootStepFlags *, char)
-INCLUDE_ASM(fldUnitCheckActive); // bool fldUnitCheckActive(fldUnitStatus *)
-INCLUDE_ASM(fldUnitSetRippleFlareEnable); // void fldUnitSetRippleFlareEnable(fldUnit_t *pUnit, char flag)
-INCLUDE_ASM(fldUnitReleaseSlotEffects); // __int64 fldUnitReleaseSlotEffects(fldUnitSlotList *)
-INCLUDE_ASM(fldUnitGetRippleFlareScale); // float fldUnitGetRippleFlareScale(fldUnit_t *, _QWORD)
-INCLUDE_ASM(fldUnitReqRippleFlareScale); // char fldUnitReqRippleFlareScale(fldUnit_t *pUnit, float scale, _VmathVector3 *pPos)
-INCLUDE_ASM(unitReqRippleFlareScale); // __int64 unitReqRippleFlareScale(fldUnitRippleWork *, gfdNode *, fldUnitRippleVec *, char, float)
-INCLUDE_ASM(fldUnitReqRippleFlare_0); // __int64 fldUnitReqRippleFlare_0(fldUnitRippleFlag *, gfdNode *, _DWORD *)
-INCLUDE_ASM(fldUnitReqRippleFlare); // __int64 fldUnitReqRippleFlare(fldUnitReqWork *)
-INCLUDE_ASM(fldUnitSetRainFootEnable); // void fldUnitSetRainFootEnable(fldUnit_t *pUnit, char flag)
-INCLUDE_ASM(fldUnitGetPoseFlag); // __int64 fldUnitGetPoseFlag(fldUnitPoseFlags *)
-INCLUDE_ASM(fldUnitFlareSetup); // void fldUnitFlareSetup(fldUnitFlareWork *, char)
-INCLUDE_ASM(fldUnitReleaseFlareEffects); // void fldUnitReleaseFlareEffects(fldUnitFlareState *)
-INCLUDE_ASM(fldUnitSetFloating); // void fldUnitSetFloating(void *, char)
-INCLUDE_ASM(fldUnitSetSurfaceFlag); // void fldUnitSetSurfaceFlag(fldUnitSurfaceFlags *, char)
-INCLUDE_ASM(fldUnitSetRollEnable); // void fldUnitSetRollEnable(fldUnitData *, __int64)
-INCLUDE_ASM(fldUnitSetScriptMoveFlag); // void fldUnitSetScriptMoveFlag(fldUnitFlagHolder *, char)
-INCLUDE_ASM(fldUnitGetWaitFlag); // __int64 fldUnitGetWaitFlag(fldUnitObj *)
-INCLUDE_ASM(fldUnitResetState); // void fldUnitResetState(fldUnitStateWork *)
-INCLUDE_ASM(fldUnitGetPoseBuf); // fldUnitPose_t *fldUnitGetPoseBuf(fldUnit_t *pUnit, unsigned int prev)
-INCLUDE_ASM(fldUnitPoseFinish); // appResrcUnit *fldUnitPoseFinish(fldUnitPoseWork *)
-INCLUDE_ASM(fldUnitSetUpdateEnable); // void fldUnitSetUpdateEnable(fldUnitUpdateFlags *, char)
-INCLUDE_ASM(fldUnitGetLatestMoveLength); // float fldUnitGetLatestMoveLength(fldUnitMoveHistory *, _VmathVector3 *pDir)
-INCLUDE_ASM(fldUnitGetLatestMoveLengthY); // float fldUnitGetLatestMoveLengthY(fldUnitMoveYHistory *)
-INCLUDE_ASM(fldUnitSetRandRange); // void fldUnitSetRandRange(fldUnitRandRange *, char, float, float)
-INCLUDE_ASM(fldUnitGetStopFlag); // __int64 fldUnitGetStopFlag(fldUnitStopBits *)
-INCLUDE_ASM(fldUnitSetSneakSpeed); // void fldUnitSetSneakSpeed(fldUnitCtrl *, __int64 a2)
-INCLUDE_ASM(fldUnitSetKind); // void fldUnitSetKind(fldUnitMotion *, __int16)
-INCLUDE_ASM(fldUnitGetKind_0); // __int64 fldUnitGetKind_0(fldUnitModeBytes *)
-INCLUDE_ASM(fldUnitSetStopFlag); // void fldUnitSetStopFlag(fldUnitStopBitsWork *, char)
-INCLUDE_ASM(fldUnitSetWalkFlag); // void fldUnitSetWalkFlag(fldUnitWalkFlags *, char)
-INCLUDE_ASM(fldUnitResetCtrl); // void fldUnitResetCtrl(fldUnitResetTarget *)
-INCLUDE_ASM(fldUnitSetTurnSpd); // void fldUnitSetTurnSpd(fldUnitTurnTarget *, float)
-INCLUDE_ASM(fldUnitFindNodeByHelperID); // gfdNode *fldUnitFindNodeByHelperID(fldUnit_t *pUnit, unsigned int helperID)
-INCLUDE_ASM(fldUnitSelectFootNode); // __int64 fldUnitSelectFootNode(fldUnitFootNodes *, int)
-INCLUDE_ASM(fldUnitSetLookAtPosition); // void fldUnitSetLookAtPosition(fldUnit_t *pUnit, _VmathVector3 *pPos)
-INCLUDE_ASM(fldUnitSetLookAtRotation); // void fldUnitSetLookAtRotation(fldUnit_t *pUnit, float yaw, float pitch)
-INCLUDE_ASM(fldUnitSetLookAtRotationImd); // __int64 fldUnitSetLookAtRotationImd(fldUnit_t *, float, float)
-INCLUDE_ASM(fldUnitResetLookAt); // __int64 fldUnitResetLookAt(fldUnit_t *)
-INCLUDE_ASM(fldUnitResetLookAtImd); // __n128 fldUnitResetLookAtImd(fldUnit_t *)
-INCLUDE_ASM(fldUnitSetCoverDir); // void fldUnitSetCoverDir(fldUnit_t *pUnit, char flag)
-INCLUDE_ASM(fldUnitSetDoorFlag); // void fldUnitSetDoorFlag(fldUnitDoorFlags *, char)
-INCLUDE_ASM(fldUnitSetJumpDistance); // void fldUnitSetJumpDistance(fldUnit_t *pUnit, char flag)
-INCLUDE_ASM(fldUnitSetMoveFlag); // void fldUnitSetMoveFlag(fldUnitMoveFlags *, char)
-INCLUDE_ASM(fldUnitSetHidden); // void fldUnitSetHidden(fldUnitEventFlags *, char)
-INCLUDE_ASM(fldUnitSetAnimFlag); // void fldUnitSetAnimFlag(fldUnitAnimWork *, char)
-INCLUDE_ASM(fldUnitSetDoorOpen); // void fldUnitSetDoorOpen(fldUnitTop *, char)
-INCLUDE_ASM(fldUnitSetEndCheckFlag); // void fldUnitSetEndCheckFlag(fldUnitPrefix *, char)
-INCLUDE_ASM(fldUnitSetPersonalWait); // void fldUnitSetPersonalWait(fldUnitData *, char)
-INCLUDE_ASM(fldUnitSetResource); // void fldUnitSetResource(fldUnitResourceWork *, __int64)
-INCLUDE_ASM(fldUnitGetRippleTask); // gfdTask *fldUnitGetRippleTask(fldUnitRippleRef *)
-INCLUDE_ASM(fldUnitReleaseResources); // void fldUnitReleaseResources(fldUnitReleaseWork *)
-INCLUDE_ASM(fldUnitResetResrc); // __int64 fldUnitResetResrc(_QWORD, appResrcUnit *, _QWORD)
-INCLUDE_ASM(fldUnitCreateClone); // __int64 fldUnitCreateClone(fldUnitCloneDest *, fldUnitPoseTarget *, appResrcUnit *)
-INCLUDE_ASM(unitAnimChange); // __int64 unitAnimChange(fldUnit_t *, _QWORD)
-INCLUDE_ASM(calcGroundPose); // char calcGroundPose(fldUnit_t *pUnit, gfdNode *pNode, _VmathVector3 *pPos, _VmathQuat *pRot)
-INCLUDE_ASM(fldUnqActionStart); // gfdTask *fldUnqActionStart(gfdTask *a1, __int16 a2)
+INCLUDE_ASM(fldUnitInit);
+INCLUDE_ASM(fldUnitAnimCtrlInit);
+INCLUDE_ASM(fldUnitPoseUpdate);
+INCLUDE_ASM(fldUnitGetRotation);
+INCLUDE_ASM(fldUnitFindTireNodes);
+INCLUDE_ASM(fldUnitGetKind);
+INCLUDE_ASM(fldUnitUpdateTilt);
+INCLUDE_ASM(fldUnitGetRotQuat);
+INCLUDE_ASM(unitAnimCheckCondition);
+INCLUDE_ASM(unitAnimCalcMoveRatio);
+INCLUDE_ASM(unitAnimCalcRotRatio);
+INCLUDE_ASM(fldUnitCopyPreset);
+INCLUDE_ASM(fldUnitSetFlag);
+INCLUDE_ASM(fldUnitClearFlag);
+INCLUDE_ASM(fldUnitCheckFlag);
+INCLUDE_ASM(fldUnitCheckValid);
+INCLUDE_ASM(fldUnitCheckValidAndFlagged);
+INCLUDE_ASM(fldUnitSetTask);
+gfdTask *fldUnitGetEffectTask(fldUnitEffectRef *a0)
+{
+    return (gfdTask *)a0->pTask;
+}
+
+INCLUDE_ASM(fldUnitMoveUpdate);
+INCLUDE_ASM(fldUnitApplyMoveDir);
+INCLUDE_ASM(fldUnitGetOrientation);
+f32 fldUnitGetMoveScale(fldUnitScale *a0)
+{
+    return a0->scale;
+}
+
+INCLUDE_ASM(fldUnitGetState);
+INCLUDE_ASM(unitUpdateTranslation);
+INCLUDE_ASM(fldUnitResetMotionWork);
+INCLUDE_ASM(fldUnitSetPosition);
+INCLUDE_ASM(fldUnitSetMovePosition);
+INCLUDE_ASM(fldUnitSetRotation);
+INCLUDE_ASM(fldUnitSetForceRotation);
+INCLUDE_ASM(fldUnitSetMoveRotation);
+INCLUDE_ASM(fldUnitCheckCrouch);
+INCLUDE_ASM(fldUnitUpdateNode);
+s32 fldUnitCheckFlagA(fldUnitObj *a0)
+{
+    return (a0->flags >> 3) & 1;
+}
+
+INCLUDE_ASM(fldUnitCacheNodes);
+u32 fldUnitGetColor(fldUnitInfo *a0)
+{
+    return a0->infoId;
+}
+
+INCLUDE_ASM(fldUnitSetColor);
+INCLUDE_ASM(fldUnitSetAlpha);
+INCLUDE_ASM(fldUnitMoveSpdUpdate);
+INCLUDE_ASM(fldUnitTranslationKeyUpdate);
+INCLUDE_ASM(fldUnitAnimUpdate);
+INCLUDE_ASM(fldUnitCheckAnimCorrect);
+INCLUDE_ASM(fldUnitSetMoveMode);
+INCLUDE_ASM(fldUnitCheckMoveState);
+INCLUDE_ASM(fldUnitCheckIdleState);
+INCLUDE_ASM(unitStateUpdate);
+INCLUDE_ASM(unitGetRatioFOOT);
+INCLUDE_ASM(fldUnitCheckAnimBlending);
+INCLUDE_ASM(unitAnimSet);
+INCLUDE_ASM(unitPlayCBUpdate);
+INCLUDE_ASM(fldUnitCheckMoveMode);
+INCLUDE_ASM(fldUnitUpdateGroundPose);
+INCLUDE_ASM(fldUnitUpdateRotation);
+INCLUDE_ASM(fldUnitCheckWait);
+s32 fldUnitCheckFlagB(fldUnitFlagB *a0)
+{
+    return (a0->flags >> 4) & 1;
+}
+
+INCLUDE_ASM(fldUnitCheckMove);
+INCLUDE_ASM(fldUnitAdjustGround);
+INCLUDE_ASM(fldUnitSetForcePosition);
+INCLUDE_ASM(fldUnitGetSavePosition);
+INCLUDE_ASM(fldUnitGetSaveRotation);
+INCLUDE_ASM(fldUnitSetMoveSpd);
+INCLUDE_ASM(fldUnitSetDefaultSpeed);
+INCLUDE_ASM(fldUnitSetDefaultOrdSpeed);
+INCLUDE_ASM(fldUnitSetDefaultMinSpeed);
+INCLUDE_ASM(fldUnitSetDefaultDungeonSpeed);
+INCLUDE_ASM(fldUnitSetRunSpeed);
+f32 fldUnitGetRunSpeed(fldUnit_t *a0)
+{
+    return a0->runSpeed;
+}
+
+INCLUDE_ASM(fldUnitSetWalkSpeed);
+f32 fldUnitGetWalkSpeed(fldUnit_t *a0)
+{
+    return a0->walkSpeed;
+}
+
+f32 fldUnitGetPosX(fldUnitSlowPos *a0)
+{
+    return a0->posX;
+}
+
+f32 fldUnitGetPosY(fldUnitSpecialPos *a0)
+{
+    return a0->posY;
+}
+
+INCLUDE_ASM(fldUnitGetPosZ);
+INCLUDE_ASM(fldUnitNoop);
+INCLUDE_ASM(fldUnitGetGroundNormal);
+INCLUDE_ASM(fldUnitGetInfo);
+INCLUDE_ASM(fldUnitGetSneakSpeed);
+INCLUDE_ASM(fldUnitSetSneakSpeedParam);
+INCLUDE_ASM(fldUnitSetSpeedSlot);
+INCLUDE_ASM(fldUnitGetDashSpeed);
+INCLUDE_ASM(fldUnitSetDashSpeed);
+INCLUDE_ASM(fldUnitCalcDirection);
+INCLUDE_ASM(fldUnitIsWait);
+INCLUDE_ASM(fldUnitSetStateImd);
+INCLUDE_ASM(fldUnitSetStateFlush);
+INCLUDE_ASM(fldUnitSetStateFlushImd);
+INCLUDE_ASM(fldUnitSetStateNoBlend);
+INCLUDE_ASM(fldUnitSetState);
+INCLUDE_ASM(fldUnitIsAnimLoop);
+INCLUDE_ASM(fldUnitResetMove);
+INCLUDE_ASM(fldUnitSetWaitState_0);
+INCLUDE_ASM(fldUnitUpdateStateCode);
+INCLUDE_ASM(fldUnitSetWaitStateImd);
+INCLUDE_ASM(fldUnitSetWaitState);
+INCLUDE_ASM(gfdQuatMakeRotationY);
+INCLUDE_ASM(fldUnitSetWaitStateInit);
+INCLUDE_ASM(fldUnitGetStateWord);
+INCLUDE_ASM(fldUnitCheckCurrentWait);
+INCLUDE_ASM(fldUnitGetMoveSpd);
+INCLUDE_ASM(fldUnitCheckRotating);
+INCLUDE_ASM(fldUnitClearTurnFlag);
+INCLUDE_ASM(fldUnitGetMoveAction);
+INCLUDE_ASM(fldUnitCheckAttack);
+INCLUDE_ASM(fldUnitCheckCover);
+INCLUDE_ASM(fldUnitCheckActiveFlag);
+INCLUDE_ASM(fldUnitSetAnimTime);
+INCLUDE_ASM(fldUnitGetAnimCurrentTime);
+INCLUDE_ASM(fldUnitGetAnimDuration);
+INCLUDE_ASM(fldUnitGetAnimCurrentRatio);
+INCLUDE_ASM(fldUnitUpdateAnimState);
+INCLUDE_ASM(fldUnitGetAnimState);
+INCLUDE_ASM(fldUnitSetAnimSpeed);
+INCLUDE_ASM(fldUnitGetAnimSpeed);
+INCLUDE_ASM(fldUnitSetMoveRatio);
+INCLUDE_ASM(fldUnitSetClampedAlpha);
+INCLUDE_ASM(fldUnitGetFlags);
+INCLUDE_ASM(fldCameraSetTargetPos);
+INCLUDE_ASM(criAtomCueSheet_GetWaveformItem_0);
+INCLUDE_ASM(fldUnitDetachAnimEffect);
+INCLUDE_ASM(fldUnitCheckAnimEnd);
+INCLUDE_ASM(fldUnitSetAnimEndBlock);
+INCLUDE_ASM(fldUnitSetEmoteAnim);
+INCLUDE_ASM(fldUnitSetEmoteAnimSub);
+INCLUDE_ASM(fldUnitSetBlink);
+INCLUDE_ASM(fldUnitSetEmoteState);
+INCLUDE_ASM(fldUnitApplyEmoteState);
+INCLUDE_ASM(fldUnitSetFacialLinkedState);
+INCLUDE_ASM(j_fldUnitApplyEmoteState);
+INCLUDE_ASM(fldUnitUpdateEmoteState);
+INCLUDE_ASM(fldUnitResetProgTimer);
+INCLUDE_ASM(fldUnitRigReset);
+INCLUDE_ASM(fldUnitAttachScene);
+INCLUDE_ASM(fldUnitRelease);
+INCLUDE_ASM(fldUnitSetMeshAttach);
+INCLUDE_ASM(fldUnitIsMeshVisible);
+INCLUDE_ASM(fldUnitIsHidden);
+INCLUDE_ASM(fldUnitDetachScene);
+INCLUDE_ASM(fldUnitSetCulling);
+INCLUDE_ASM(fldUnitSetCollisCtrl);
+INCLUDE_ASM(fldUnitClearCollisCtrl);
+INCLUDE_ASM(fldUnitGetCollisCenterPos);
+INCLUDE_ASM(fldUnitGetCollisEdgePos);
+INCLUDE_ASM(fldUnitGetRatio);
+INCLUDE_ASM(fldUnitAttachPhysics);
+INCLUDE_ASM(fldUnitDetachPhysics);
+INCLUDE_ASM(fldMenuUpdate_BULLET);
+INCLUDE_ASM(fldUnitGetHitAttr);
+INCLUDE_ASM(fldUnitSetHitAttr);
+INCLUDE_ASM(fldUnitResetPhysicsAnim);
+INCLUDE_ASM(fldUnitGetResrcUnit);
+INCLUDE_ASM(fldUnitSetDefaultFootStepType);
+INCLUDE_ASM(fldUnitRemoveAllSoundPlayer);
+INCLUDE_ASM(fldUnitSetResrc);
+INCLUDE_ASM(fldUnitCheckSoundPlay);
+INCLUDE_ASM(fldUnitPrepareSoundPlayer);
+INCLUDE_ASM(fldUnitCheckSoundPlayerPrepare);
+INCLUDE_ASM(fldUnitStopSound);
+INCLUDE_ASM(fldUnitSetSoundAisac);
+INCLUDE_ASM(fldUnitSetInitState);
+INCLUDE_ASM(fldUnitSetLinkedValue);
+INCLUDE_ASM(fldUnitSetStopSmokeFlag);
+INCLUDE_ASM(_ZN3gfw5Actor20SetSynchroMeshCulledEc);
+INCLUDE_ASM(fldUnitSetFootStepFlag);
+INCLUDE_ASM(fldUnitCheckActive);
+INCLUDE_ASM(fldUnitSetRippleFlareEnable);
+INCLUDE_ASM(fldUnitReleaseSlotEffects);
+INCLUDE_ASM(fldUnitGetRippleFlareScale);
+INCLUDE_ASM(fldUnitReqRippleFlareScale);
+INCLUDE_ASM(unitReqRippleFlareScale);
+INCLUDE_ASM(fldUnitReqRippleFlare_0);
+INCLUDE_ASM(fldUnitReqRippleFlare);
+INCLUDE_ASM(fldUnitSetRainFootEnable);
+#ifdef NON_MATCHING
+// 1/3 words differ
+s64 fldUnitGetPoseFlag(fldUnitPoseFlags *a0)
+{
+    return (a0->flags >> 3) & 1;
+}
+
+#else
+INCLUDE_ASM(fldUnitGetPoseFlag);
+#endif
+
+INCLUDE_ASM(fldUnitFlareSetup);
+INCLUDE_ASM(fldUnitReleaseFlareEffects);
+INCLUDE_ASM(fldUnitSetFloating);
+INCLUDE_ASM(fldUnitSetSurfaceFlag);
+INCLUDE_ASM(fldUnitSetRollEnable);
+INCLUDE_ASM(fldUnitSetScriptMoveFlag);
+s32 fldUnitGetWaitFlag(fldUnitObj *a0)
+{
+    return (a0->flags >> 5) & 1;
+}
+
+INCLUDE_ASM(fldUnitResetState);
+INCLUDE_ASM(fldUnitGetPoseBuf);
+INCLUDE_ASM(fldUnitPoseFinish);
+INCLUDE_ASM(fldUnitSetUpdateEnable);
+INCLUDE_ASM(fldUnitGetLatestMoveLength);
+INCLUDE_ASM(fldUnitGetLatestMoveLengthY);
+INCLUDE_ASM(fldUnitSetRandRange);
+INCLUDE_ASM(fldUnitGetStopFlag);
+INCLUDE_ASM(fldUnitSetSneakSpeed);
+INCLUDE_ASM(fldUnitSetKind);
+INCLUDE_ASM(fldUnitGetKind_0);
+INCLUDE_ASM(fldUnitSetStopFlag);
+INCLUDE_ASM(fldUnitSetWalkFlag);
+INCLUDE_ASM(fldUnitResetCtrl);
+INCLUDE_ASM(fldUnitSetTurnSpd);
+INCLUDE_ASM(fldUnitFindNodeByHelperID);
+INCLUDE_ASM(fldUnitSelectFootNode);
+INCLUDE_ASM(fldUnitSetLookAtPosition);
+INCLUDE_ASM(fldUnitSetLookAtRotation);
+INCLUDE_ASM(fldUnitSetLookAtRotationImd);
+INCLUDE_ASM(fldUnitResetLookAt);
+INCLUDE_ASM(fldUnitResetLookAtImd);
+INCLUDE_ASM(fldUnitSetCoverDir);
+INCLUDE_ASM(fldUnitSetDoorFlag);
+INCLUDE_ASM(fldUnitSetJumpDistance);
+INCLUDE_ASM(fldUnitSetMoveFlag);
+INCLUDE_ASM(fldUnitSetHidden);
+INCLUDE_ASM(fldUnitSetAnimFlag);
+INCLUDE_ASM(fldUnitSetDoorOpen);
+INCLUDE_ASM(fldUnitSetEndCheckFlag);
+INCLUDE_ASM(fldUnitSetPersonalWait);
+INCLUDE_ASM(fldUnitSetResource);
+gfdTask *fldUnitGetRippleTask(fldUnitRippleRef *a0)
+{
+    return (gfdTask *)a0->pTask;
+}
+
+INCLUDE_ASM(fldUnitReleaseResources);
+INCLUDE_ASM(fldUnitResetResrc);
+INCLUDE_ASM(fldUnitCreateClone);
+INCLUDE_ASM(unitAnimChange);
+INCLUDE_ASM(calcGroundPose);
+INCLUDE_ASM(fldUnqActionStart);

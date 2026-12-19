@@ -1,6 +1,43 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdShaderBind.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/core/src/graphics/gfdCmdBuffer.h"
+#include "target/core/src/graphics/gfdRenderOt.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
-INCLUDE_ASM(gfdShaderVertexBind); // __int64 gfdShaderVertexBind(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdShaderPushBind); // void gfdShaderPushBind(__int64 unused, int slot)
-INCLUDE_ASM(gfdShaderFragmentBind); // __int64 gfdShaderFragmentBind(__int64 a1, __int64 a2)
+#ifdef NON_MATCHING
+// 3/22 words differ
+s64 gfdShaderVertexBind(s64 a1, s64 a2)
+{
+    s32 slot = a2;
+    u32 prio = a1;
+    gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
+    gfdRenderCmdInit(pPacket);
+    pPacket->pFunc = (s64)gfdShaderPushBind;
+    pPacket->pNext = 0;
+    pPacket->pData = slot;
+    gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
+}
+
+#else
+INCLUDE_ASM(gfdShaderVertexBind);
+#endif
+
+INCLUDE_ASM(gfdShaderPushBind);
+#ifdef NON_MATCHING
+// 3/22 words differ
+s64 gfdShaderFragmentBind(s64 a1, s64 a2)
+{
+    s32 slot = a2;
+    u32 prio = a1;
+    gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
+    gfdRenderCmdInit(pPacket);
+    pPacket->pFunc = (s64)gfdRenderCommitState;
+    pPacket->pNext = 0;
+    pPacket->pData = slot;
+    gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
+}
+
+#else
+INCLUDE_ASM(gfdShaderFragmentBind);
+#endif

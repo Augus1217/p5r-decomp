@@ -1,107 +1,66 @@
 #include "include_asm.h"
 #include "app/facility/fclRecord.h"
 
-#ifdef NON_MATCHING
-// 8/13 words differ
-s64 fclRecordSwapEndianA(fclEndianRecord *a0)
+void fclRecordSwapEndianA(fclEndianRecord *pRecord)
 {
-    a0->id = __builtin_bswap32(a0->id);
-    a0->size = __builtin_bswap32(a0->size);
-    a0->count = __builtin_bswap16(a0->count);
-    a0->index = __builtin_bswap16(a0->index);
-    return (s64)a0;
+    pRecord->id = __builtin_bswap32(pRecord->id);
+    pRecord->size = __builtin_bswap32(pRecord->size);
+    pRecord->count = __builtin_bswap16(pRecord->count);
+    pRecord->index = __builtin_bswap16(pRecord->index);
 }
-#else
-INCLUDE_ASM(fclRecordSwapEndianA); // __int64 fclRecordSwapEndianA(fclEndianRecord *)
-#endif
-#ifdef NON_MATCHING
-// 8/13 words differ
-s64 fclRecordSwapEndianB(fclEndianRecord *a0)
+
+void fclRecordSwapEndianB(fclEndianRecord *pRecord)
 {
-    a0->id = __builtin_bswap32(a0->id);
-    a0->size = __builtin_bswap32(a0->size);
-    a0->count = __builtin_bswap16(a0->count);
-    a0->index = __builtin_bswap16(a0->index);
-    return (s64)a0;
+    pRecord->id = __builtin_bswap32(pRecord->id);
+    pRecord->size = __builtin_bswap32(pRecord->size);
+    pRecord->count = __builtin_bswap16(pRecord->count);
+    pRecord->index = __builtin_bswap16(pRecord->index);
 }
-#else
-INCLUDE_ASM(fclRecordSwapEndianB); // __int64 fclRecordSwapEndianB(fclEndianRecord *)
-#endif
-#ifdef NON_MATCHING
-// 8/13 words differ
-s64 fclRecordSwapEndianC(fclEndianRecord *a0)
+
+void fclRecordSwapEndianC(fclEndianRecord *pRecord)
 {
-    a0->id = __builtin_bswap32(a0->id);
-    a0->size = __builtin_bswap32(a0->size);
-    a0->count = __builtin_bswap16(a0->count);
-    a0->index = __builtin_bswap16(a0->index);
-    return (s64)a0;
+    pRecord->id = __builtin_bswap32(pRecord->id);
+    pRecord->size = __builtin_bswap32(pRecord->size);
+    pRecord->count = __builtin_bswap16(pRecord->count);
+    pRecord->index = __builtin_bswap16(pRecord->index);
 }
-#else
-INCLUDE_ASM(fclRecordSwapEndianC); // __int64 fclRecordSwapEndianC(fclEndianRecord *)
-#endif
-#ifdef NON_MATCHING
-// 8/13 words differ
-s64 fclRecordSwapEndianD(fclEndianRecord *a0)
+
+void fclRecordSwapEndianD(fclEndianRecord *pRecord)
 {
-    a0->id = __builtin_bswap32(a0->id);
-    a0->size = __builtin_bswap32(a0->size);
-    a0->count = __builtin_bswap16(a0->count);
-    a0->index = __builtin_bswap16(a0->index);
-    return (s64)a0;
+    pRecord->id = __builtin_bswap32(pRecord->id);
+    pRecord->size = __builtin_bswap32(pRecord->size);
+    pRecord->count = __builtin_bswap16(pRecord->count);
+    pRecord->index = __builtin_bswap16(pRecord->index);
 }
-#else
-INCLUDE_ASM(fclRecordSwapEndianD); // __int64 fclRecordSwapEndianD(fclEndianRecord *)
-#endif
-#ifdef NON_MATCHING
-// 8/13 words differ
-s64 fclRecordSwapEndianE(fclEndianRecord *a0)
+
+void fclRecordSwapEndianE(fclEndianRecord *pRecord)
 {
-    a0->id = __builtin_bswap32(a0->id);
-    a0->size = __builtin_bswap32(a0->size);
-    a0->count = __builtin_bswap16(a0->count);
-    a0->index = __builtin_bswap16(a0->index);
-    return (s64)a0;
+    pRecord->id = __builtin_bswap32(pRecord->id);
+    pRecord->size = __builtin_bswap32(pRecord->size);
+    pRecord->count = __builtin_bswap16(pRecord->count);
+    pRecord->index = __builtin_bswap16(pRecord->index);
 }
-#else
-INCLUDE_ASM(fclRecordSwapEndianE); // __int64 fclRecordSwapEndianE(fclEndianRecord *)
-#endif
-#ifdef NON_MATCHING
-// 8/13 words differ
-s64 fclRecordSwapEndianF(fclEndianRecord *a0)
+
+void fclRecordSwapEndianF(fclEndianRecord *pRecord)
 {
-    a0->id = __builtin_bswap32(a0->id);
-    a0->size = __builtin_bswap32(a0->size);
-    a0->count = __builtin_bswap16(a0->count);
-    a0->index = __builtin_bswap16(a0->index);
-    return (s64)a0;
+    pRecord->id = __builtin_bswap32(pRecord->id);
+    pRecord->size = __builtin_bswap32(pRecord->size);
+    pRecord->count = __builtin_bswap16(pRecord->count);
+    pRecord->index = __builtin_bswap16(pRecord->index);
 }
-#else
-INCLUDE_ASM(fclRecordSwapEndianF); // __int64 fclRecordSwapEndianF(fclEndianRecord *)
-#endif
-#ifdef NON_MATCHING
-// 8/13 words differ
-s64 fclRecordSwapEndianG(fclEndianRecord *a0)
+
+void fclRecordSwapEndianG(fclEndianRecord *pRecord)
 {
-    a0->id = __builtin_bswap32(a0->id);
-    a0->size = __builtin_bswap32(a0->size);
-    a0->count = __builtin_bswap16(a0->count);
-    a0->index = __builtin_bswap16(a0->index);
-    return (s64)a0;
+    pRecord->id = __builtin_bswap32(pRecord->id);
+    pRecord->size = __builtin_bswap32(pRecord->size);
+    pRecord->count = __builtin_bswap16(pRecord->count);
+    pRecord->index = __builtin_bswap16(pRecord->index);
 }
-#else
-INCLUDE_ASM(fclRecordSwapEndianG); // __int64 fclRecordSwapEndianG(fclEndianRecord *)
-#endif
-#ifdef NON_MATCHING
-// 8/13 words differ
-s64 fclRecordSwapEndianH(fclEndianRecord *a0)
+
+void fclRecordSwapEndianH(fclEndianRecord *pRecord)
 {
-    a0->id = __builtin_bswap32(a0->id);
-    a0->size = __builtin_bswap32(a0->size);
-    a0->count = __builtin_bswap16(a0->count);
-    a0->index = __builtin_bswap16(a0->index);
-    return (s64)a0;
+    pRecord->id = __builtin_bswap32(pRecord->id);
+    pRecord->size = __builtin_bswap32(pRecord->size);
+    pRecord->count = __builtin_bswap16(pRecord->count);
+    pRecord->index = __builtin_bswap16(pRecord->index);
 }
-#else
-INCLUDE_ASM(fclRecordSwapEndianH); // __int64 fclRecordSwapEndianH(fclEndianRecord *)
-#endif

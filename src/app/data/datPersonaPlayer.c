@@ -1,10 +1,61 @@
 #include "include_asm.h"
 #include "app/data/datPersonaPlayer.h"
+#include "app/data/datGlobal.h"
+#include "app/data/datUnit.h"
+#include "app/data/datTable.h"
+#include "app/data/datPersona.h"
 
-INCLUDE_ASM(datPersonaSetPlayerLevel); // void datPersonaSetPlayerLevel(unsigned __int16 unitNo, unsigned int level)
-INCLUDE_ASM(datPersonaGetPlayerExp); // __int64 datPersonaGetPlayerExp(unsigned __int16 unitNo)
-INCLUDE_ASM(datPersonaSetPlayerExp); // void datPersonaSetPlayerExp(unsigned __int16 unitNo, __int64 exp)
-INCLUDE_ASM(datPartyGetTrait); // datPersonaTraitTable *datPartyGetTrait(int a1, _DWORD *a2)
-INCLUDE_ASM(datPersonaTraitGetEffectRate); // __int64 datPersonaTraitGetEffectRate(datPersonaTraitTable *)
-INCLUDE_ASM(datGlobalClearQuestWork); // __int64 datGlobalClearQuestWork()
-INCLUDE_ASM(cmpMissionUpdateEveryDay); // void cmpMissionUpdateEveryDay()
+void datPersonaSetPlayerLevel(u16 unitNo, u32 level)
+{
+    if (unitNo == 1) {
+        datGetPlayerUnit(1)->status.level = level;
+    }
+}
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+s64 datPersonaGetPlayerExp(u16 unitNo)
+{
+    if (unitNo == 1) {
+        return datGetPlayerUnit(1)->status.exp;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM(datPersonaGetPlayerExp);
+#endif
+
+#ifdef NON_MATCHING
+// 1/13 words differ
+void datPersonaSetPlayerExp(u16 unitNo, s64 exp)
+{
+    if (unitNo == 1) {
+        datGetPlayerUnit(1)->status.exp = exp;
+    }
+}
+#else
+INCLUDE_ASM(datPersonaSetPlayerExp);
+#endif
+
+INCLUDE_ASM(datPartyGetTrait);
+s32 datPersonaTraitGetEffectRate(datPersonaTraitTable *a0)
+{
+    s32 effectRate;
+    s32 scale = 0;
+    datTableFindResult *result;
+
+    if (a0 == NULL) {
+        return 0;
+    }
+    effectRate = a0->effectRate;
+    if (datPersonaCheckSkillFlag() & 1) {
+        result = datTableFindByUnit(datGetPlayerUnit(1), 64);
+        if (result != NULL) {
+            scale = (s32)result->scale;
+        }
+    }
+    return scale + effectRate;
+}
+
+INCLUDE_ASM(datGlobalClearQuestWork);
+INCLUDE_ASM(cmpMissionUpdateEveryDay);

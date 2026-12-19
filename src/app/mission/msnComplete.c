@@ -1,8 +1,13 @@
 #include "include_asm.h"
 #include "app/mission/msnComplete.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
-INCLUDE_ASM(msnCompleteStart); // gfdTask *msnCompleteStart()
-INCLUDE_ASM(msnCompleteProc); // __int64 msnCompleteProc(msnCompleteStage *, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(msnCompleteDell); // void msnCompleteDell(gfdTask *id)
-INCLUDE_ASM(checkMsnComplete); // char checkMsnComplete()
-INCLUDE_ASM(msnCompleteRenderCallback); // void msnCompleteRenderCallback(__int64, msnCompleteDrawWork *)
+INCLUDE_ASM(msnCompleteStart);
+INCLUDE_ASM(msnCompleteProc);
+INCLUDE_ASM(msnCompleteDell);
+INCLUDE_ASM(checkMsnComplete);
+INCLUDE_ASM(msnCompleteRenderCallback);

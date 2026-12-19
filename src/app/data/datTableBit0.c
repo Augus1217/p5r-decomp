@@ -1,15 +1,32 @@
 #include "include_asm.h"
 #include "app/data/datTableBit0.h"
+#include "app/data/datTable.h"
+#include "app/data/datGlobal.h"
+#include "app/data/datPersona.h"
 
-INCLUDE_ASM(datEnemyGetName); // char *datEnemyGetName(unsigned __int16 index)
-INCLUDE_ASM(datTableIsPersonaId); // int datTableIsPersonaId(unsigned __int16 id)
-INCLUDE_ASM(datTableFindByID); // struct datTableEntry *datTableFindByID(unsigned __int16 id)
-INCLUDE_ASM(datTableGetFlagBit0); // __int64 datTableGetFlagBit0(__int64 a1, __int64 a2)
-INCLUDE_ASM(datTableGetFlagBit1); // int datTableGetFlagBit1(unsigned int groupId, unsigned int key)
-INCLUDE_ASM(datTableGetFlagBit2); // int datTableGetFlagBit2(unsigned int groupId, unsigned int key)
-INCLUDE_ASM(datTableGetFlagBit3); // int datTableGetFlagBit3(unsigned int groupId, unsigned int key)
-INCLUDE_ASM(datTableGetGroupFlagBit0); // __int64 datTableGetGroupFlagBit0(__int64 a1)
-INCLUDE_ASM(datTableGetGroupFlagBit1); // int datTableGetGroupFlagBit1(unsigned int groupId)
-INCLUDE_ASM(datTableGetGroupFlagBit2); // int datTableGetGroupFlagBit2(unsigned int groupId)
-INCLUDE_ASM(datTableGetBit0); // __int64 datTableGetBit0(__int64 a1)
-INCLUDE_ASM(datTableGetBit1); // __int64 datTableGetBit1(__int64 a1)
+char *datEnemyGetName(u16 index)
+{
+    if (index < 161 || (u16)(index - 424) <= 39)
+    {
+        datPersonaWork *book = datGetPersonaBook(index);
+        datPersonaTable *table = datPersonaGetTable(index);
+
+        if ((book->flags & 1) != 0 && (table->flag & 0x28) == 0)
+        {
+            return datPersonaGetName(datTableGetPersonaIndex(index));
+        }
+    }
+    return (char *)datTableGetEnemyName(index);
+}
+
+INCLUDE_ASM(datTableIsPersonaId);
+INCLUDE_ASM(datTableFindByID);
+INCLUDE_ASM(datTableGetFlagBit0);
+INCLUDE_ASM(datTableGetFlagBit1);
+INCLUDE_ASM(datTableGetFlagBit2);
+INCLUDE_ASM(datTableGetFlagBit3);
+INCLUDE_ASM(datTableGetGroupFlagBit0);
+INCLUDE_ASM(datTableGetGroupFlagBit1);
+INCLUDE_ASM(datTableGetGroupFlagBit2);
+INCLUDE_ASM(datTableGetBit0);
+INCLUDE_ASM(datTableGetBit1);

@@ -1,239 +1,243 @@
 #include "include_asm.h"
 #include "app/system/itfMenu_2.h"
 
-INCLUDE_ASM(fguBustupSetBaseParam); // gfdTask *fguBustupSetBaseParam(__int64 a1, __int64 a2, float a3, float a4, float a5)
-INCLUDE_ASM(fguBustupSetSlotState); // void fguBustupSetSlotState(fguBustupWork *, unsigned int, int, int, float, float, float)
-INCLUDE_ASM(fguBustupRequestSlotChange); // gfdTask *fguBustupRequestSlotChange(unsigned int a1, unsigned int a2, long double a3, long double a4, long double a5)
-INCLUDE_ASM(itfBustupSetSlotMode); // gfdTask *itfBustupSetSlotMode(_DWORD *a1)
-INCLUDE_ASM(itfModelInfoClear); // void itfModelInfoClear(_QWORD *)
-INCLUDE_ASM(itfModelInfoIsTarget); // bool itfModelInfoIsTarget(fldModelInfo *)
-INCLUDE_ASM(itfMenuMirrorIndex); // __int64 itfMenuMirrorIndex(__int64 index)
-INCLUDE_ASM(itfCharaStateGetState); // __int64 itfCharaStateGetState(itfCharaState *)
-INCLUDE_ASM(itfCharaGetDisplayState); // __int64 itfCharaGetDisplayState(itfCharaState *)
-INCLUDE_ASM(itfCharaStateIsEnabled); // bool itfCharaStateIsEnabled(itfCharaState *)
-INCLUDE_ASM(itfMissionAcceGetEntry); // fldMissionAcceEntry *itfMissionAcceGetEntry(__int64, __int64)
-INCLUDE_ASM(itfCharaGetEntryField); // __int64 itfCharaGetEntryField(__int64 pTable, __int64 index)
-INCLUDE_ASM(itfModelInfoListGetCount); // __int64 itfModelInfoListGetCount(fldModelInfoList *)
-INCLUDE_ASM(itfMenuMainDataInit); // __int64 itfMenuMainDataInit(itfMenuMainData *, __int64)
-INCLUDE_ASM(itfMenuCursorSortLists); // void itfMenuCursorSortLists(fldMenuCursor *)
-INCLUDE_ASM(itfMenuGaugeCheckDiscard); // __int64 itfMenuGaugeCheckDiscard(itfGaugeSource *, int, __int64 *)
-INCLUDE_ASM(itfGaugeSourceFindLevelIndex); // __int64 itfGaugeSourceFindLevelIndex(itfGaugeSource *, unsigned int)
-INCLUDE_ASM(itfGaugeSourceCheckLevelOrder); // __int64 itfGaugeSourceCheckLevelOrder(itfGaugeSource *, _DWORD *)
-INCLUDE_ASM(itfGaugeSourceSelectLevels); // __int64 itfGaugeSourceSelectLevels(itfGaugeSource *, unsigned int)
-INCLUDE_ASM(itfMenuListCompact); // void itfMenuListCompact(itfMenuListWork *, int)
-INCLUDE_ASM(subSceneInit); // __int64 subSceneInit(fldScene *)
-INCLUDE_ASM(itfMenuMainUpdate); // __int64 itfMenuMainUpdate(itfMenuMainWork *, gfdTask *, long double)
-INCLUDE_ASM(subSetSelectionNo); // void subSetSelectionNo(__int64)
-INCLUDE_ASM(itfMenuMainCheckStartInput); // __int64 itfMenuMainCheckStartInput(itfMenuMainContext *, int)
-INCLUDE_ASM(itfMenuResultBonusAdd); // __int64 itfMenuResultBonusAdd(unsigned int, fldMenuTaskContext *, __int64)
-INCLUDE_ASM(itfMenuGaugeFormatLog); // void itfMenuGaugeFormatLog(itfMenuStateWork *)
-INCLUDE_ASM(itfMenuOptionCountUp); // void itfMenuOptionCountUp(__int64, int, __int64, __int64)
-INCLUDE_ASM(itfStateIsInRange); // __int64 itfStateIsInRange(itfCharaState *)
-INCLUDE_ASM(itfStateIsWaiting); // bool itfStateIsWaiting(itfCharaState *)
-INCLUDE_ASM(itfGaugeTypeGetName); // __int64 itfGaugeTypeGetName(__int64 a1)
-INCLUDE_ASM(itfGaugeGetLevelName); // __int64 itfGaugeGetLevelName(__int64 a1)
-INCLUDE_ASM(fldProcOptionSumValues); // __int64 fldProcOptionSumValues()
-INCLUDE_ASM(itfMemberGetTableValue); // __int64 itfMemberGetTableValue(__int64 a1)
-INCLUDE_ASM(subCurveNew); // fldSubCurveNode *subCurveNew(int a1, int a2, int a3, int *a4, float a5)
-INCLUDE_ASM(soundFreeIfSetA); // void soundFreeIfSetA(void *p)
-INCLUDE_ASM(itfNetMlpForward); // __int64 itfNetMlpForward(itfNetMlp *, __int64, __int64)
-INCLUDE_ASM(subBufferNew); // __int64 subBufferNew(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(soundFreeIfSetB); // void soundFreeIfSetB(void *p)
-INCLUDE_ASM(itfNetConvForward); // __int64 itfNetConvForward(itfNetConv *, __int64)
-INCLUDE_ASM(itfNetOutputForward); // __int64 itfNetOutputForward(itfNetOutput *)
-INCLUDE_ASM(itfLayerForward); // __int64 itfLayerForward(itfLayerWork *, __int64, void *)
-INCLUDE_ASM(itfMenuPageFlagSet); // __int64 itfMenuPageFlagSet(itfMenuPageFlagWork *, __int64 a2)
-INCLUDE_ASM(itfMenuPageIndexSet); // void itfMenuPageIndexSet(itfMenuPageIndexWork *)
-INCLUDE_ASM(itfMenuMainResetSub); // __int64 itfMenuMainResetSub()
-INCLUDE_ASM(itfMenuGetSelectState); // void itfMenuGetSelectState(itfMenuSelectWork *)
-INCLUDE_ASM(itfSparkEffectStart); // void itfSparkEffectStart(itfMainWork *, int, float)
-INCLUDE_ASM(itfMenuTabCheckIdle); // bool itfMenuTabCheckIdle(itfMenuTabWork *)
-INCLUDE_ASM(itfSparkEffectUpdate); // void itfSparkEffectUpdate(itfMainWork *, __int64, float)
-INCLUDE_ASM(itfMenuPanelFlagStart); // void itfMenuPanelFlagStart(itfMenuPanelFlagWork *)
-INCLUDE_ASM(itfMenuPanelPosCheckDone); // __int64 itfMenuPanelPosCheckDone(itfMenuPanelPosWork *)
-INCLUDE_ASM(itfMenuPanelCountStart); // void itfMenuPanelCountStart(itfMenuPanelCountWork *)
-INCLUDE_ASM(itfMenuPanelFlagCheckIdle); // bool itfMenuPanelFlagCheckIdle(itfMenuPanelFlagWork *)
-INCLUDE_ASM(itfPopupAnimUpdate); // void itfPopupAnimUpdate(itfPopupWork *, float a2)
-INCLUDE_ASM(evtCmdTableSetSerif); // __int64 evtCmdTableSetSerif(evtCmdTableSerifContext *, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(evtCmdTableSetMenuFlag); // void evtCmdTableSetMenuFlag(evtCmdTableMenuContext *, char)
-INCLUDE_ASM(itfBustupInitState); // __int64 itfBustupInitState(itfMenuState *, __int64 a2)
-INCLUDE_ASM(itfMenuPageListReset); // void itfMenuPageListReset(itfMenuPageList *a1, __int64 a2)
-INCLUDE_ASM(itfEntryListAdd); // __int64 itfEntryListAdd(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(itfEntryListCompact); // void itfEntryListCompact(itfEntryListWork *)
-INCLUDE_ASM(itfEffectRelease); // void itfEffectRelease(__int64 a1)
-INCLUDE_ASM(itfMenuSlotListSetup); // void itfMenuSlotListSetup(itfMenuSlotListWork *)
-INCLUDE_ASM(itfMenuCursorMoveUpdate); // void itfMenuCursorMoveUpdate(itfMenuCursorMoveWork *, __int64 a2, __int64 a3, float a4)
-INCLUDE_ASM(itfEntryParamInit); // __int64 itfEntryParamInit(itfEntryParamWork *, __int64, __int64)
-s64 itfMenuGetTrue()
+INCLUDE_ASM(fguBustupSetBaseParam);
+INCLUDE_ASM(fguBustupSetSlotState);
+INCLUDE_ASM(fguBustupRequestSlotChange);
+INCLUDE_ASM(itfBustupSetSlotMode);
+INCLUDE_ASM(itfModelInfoClear);
+INCLUDE_ASM(itfModelInfoIsTarget);
+INCLUDE_ASM(itfMenuMirrorIndex);
+INCLUDE_ASM(itfCharaStateGetState);
+INCLUDE_ASM(itfCharaGetDisplayState);
+INCLUDE_ASM(itfCharaStateIsEnabled);
+INCLUDE_ASM(itfMissionAcceGetEntry);
+INCLUDE_ASM(itfCharaGetEntryField);
+INCLUDE_ASM(itfModelInfoListGetCount);
+INCLUDE_ASM(itfMenuMainDataInit);
+INCLUDE_ASM(itfMenuCursorSortLists);
+INCLUDE_ASM(itfMenuGaugeCheckDiscard);
+INCLUDE_ASM(itfGaugeSourceFindLevelIndex);
+INCLUDE_ASM(itfGaugeSourceCheckLevelOrder);
+INCLUDE_ASM(itfGaugeSourceSelectLevels);
+INCLUDE_ASM(itfMenuListCompact);
+INCLUDE_ASM(subSceneInit);
+INCLUDE_ASM(itfMenuMainUpdate);
+INCLUDE_ASM(subSetSelectionNo);
+INCLUDE_ASM(itfMenuMainCheckStartInput);
+INCLUDE_ASM(itfMenuResultBonusAdd);
+INCLUDE_ASM(itfMenuGaugeFormatLog);
+INCLUDE_ASM(itfMenuOptionCountUp);
+INCLUDE_ASM(itfStateIsInRange);
+INCLUDE_ASM(itfStateIsWaiting);
+INCLUDE_ASM(itfGaugeTypeGetName);
+INCLUDE_ASM(itfGaugeGetLevelName);
+INCLUDE_ASM(fldProcOptionSumValues);
+INCLUDE_ASM(itfMemberGetTableValue);
+INCLUDE_ASM(subCurveNew);
+INCLUDE_ASM(soundFreeIfSetA);
+INCLUDE_ASM(itfNetMlpForward);
+INCLUDE_ASM(subBufferNew);
+INCLUDE_ASM(soundFreeIfSetB);
+INCLUDE_ASM(itfNetConvForward);
+INCLUDE_ASM(itfNetOutputForward);
+INCLUDE_ASM(itfLayerForward);
+INCLUDE_ASM(itfMenuPageFlagSet);
+INCLUDE_ASM(itfMenuPageIndexSet);
+INCLUDE_ASM(itfMenuMainResetSub);
+INCLUDE_ASM(itfMenuGetSelectState);
+INCLUDE_ASM(itfSparkEffectStart);
+INCLUDE_ASM(itfMenuTabCheckIdle);
+INCLUDE_ASM(itfSparkEffectUpdate);
+INCLUDE_ASM(itfMenuPanelFlagStart);
+INCLUDE_ASM(itfMenuPanelPosCheckDone);
+INCLUDE_ASM(itfMenuPanelCountStart);
+INCLUDE_ASM(itfMenuPanelFlagCheckIdle);
+INCLUDE_ASM(itfPopupAnimUpdate);
+INCLUDE_ASM(evtCmdTableSetSerif);
+INCLUDE_ASM(evtCmdTableSetMenuFlag);
+INCLUDE_ASM(itfBustupInitState);
+INCLUDE_ASM(itfMenuPageListReset);
+INCLUDE_ASM(itfEntryListAdd);
+INCLUDE_ASM(itfEntryListCompact);
+INCLUDE_ASM(itfEffectRelease);
+INCLUDE_ASM(itfMenuSlotListSetup);
+INCLUDE_ASM(itfMenuCursorMoveUpdate);
+INCLUDE_ASM(itfEntryParamInit);
+
+s32 itfMenuGetTrue()
 {
     return 1;
 }
-INCLUDE_ASM(itfMenuCursorFlagUpdate); // void itfMenuCursorFlagUpdate(itfMenuCursorFlagWork *, __int64, __int64, float)
-INCLUDE_ASM(itfMenuCursorStateCheckIdle); // __int64 itfMenuCursorStateCheckIdle(itfMenuCursorStateWork *, __int64 a2)
-INCLUDE_ASM(itfMenuIconListAdd); // __int64 itfMenuIconListAdd(itfMenuIconListWork *, __int64, itfMenuIconParam *)
-INCLUDE_ASM(itfMenuIconTableReset); // __int64 itfMenuIconTableReset(itfMenuIconTableWork *, __int64 a2)
-INCLUDE_ASM(itfMenuIconTimerStart); // void itfMenuIconTimerStart(void *, __int64, unsigned int, char)
-INCLUDE_ASM(cmpMenuModeSetup); // void cmpMenuModeSetup(cmpMenuState *, _DWORD *, __int64, unsigned int)
-INCLUDE_ASM(itfMenuIconFlagCheckIdle); // bool itfMenuIconFlagCheckIdle(itfMenuIconFlagWork *)
-INCLUDE_ASM(itfMenuHelpPosStart); // void itfMenuHelpPosStart(itfMenuHelpPosWork *)
-INCLUDE_ASM(itfMenuHelpFlagStart); // void itfMenuHelpFlagStart(itfMenuHelpFlagWork *)
-INCLUDE_ASM(itfMenuHelpTextInit); // __int64 itfMenuHelpTextInit(itfMenuHelpTextWork *, __int64 a2)
-INCLUDE_ASM(itfEffectParamInit); // void itfEffectParamInit(itfEffectParamWork *)
-INCLUDE_ASM(itfMenuTitleFlagInit); // __int64 itfMenuTitleFlagInit(itfMenuTitleFlagWork *, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfMenuTitleStateInit); // __int64 itfMenuTitleStateInit(itfMenuTitleStateWork *)
-INCLUDE_ASM(itfMenuDetailIsInactive); // bool itfMenuDetailIsInactive(itfMenuFooterFlagWork *)
-INCLUDE_ASM(itfMenuDetailSetValue); // void itfMenuDetailSetValue(itfMenuFooterValueWork *, int)
-INCLUDE_ASM(itfMenuDetailSetPos); // void itfMenuDetailSetPos(itfMenuFooterPosWork *, int)
-INCLUDE_ASM(itfMenuDetailStart); // fldMissionAcceEntry *itfMenuDetailStart(itfMenuDetailWork *, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfMenuScrollReset); // void itfMenuScrollReset(itfMenuScrollWork *)
-INCLUDE_ASM(itfMenuScrollIsDone); // __int64 itfMenuScrollIsDone(itfMenuScrollPosWork *)
-INCLUDE_ASM(itfMenuDetailPageStart); // void itfMenuDetailPageStart(itfMenuDetailPageWork *, __int64)
-INCLUDE_ASM(itfMenuUpdateNop); // void itfMenuUpdateNop()
-s64 itfMenuReturnTrue()
+
+INCLUDE_ASM(itfMenuCursorFlagUpdate);
+INCLUDE_ASM(itfMenuCursorStateCheckIdle);
+INCLUDE_ASM(itfMenuIconListAdd);
+INCLUDE_ASM(itfMenuIconTableReset);
+INCLUDE_ASM(itfMenuIconTimerStart);
+INCLUDE_ASM(cmpMenuModeSetup);
+INCLUDE_ASM(itfMenuIconFlagCheckIdle);
+INCLUDE_ASM(itfMenuHelpPosStart);
+INCLUDE_ASM(itfMenuHelpFlagStart);
+INCLUDE_ASM(itfMenuHelpTextInit);
+INCLUDE_ASM(itfEffectParamInit);
+INCLUDE_ASM(itfMenuTitleFlagInit);
+INCLUDE_ASM(itfMenuTitleStateInit);
+INCLUDE_ASM(itfMenuDetailIsInactive);
+INCLUDE_ASM(itfMenuDetailSetValue);
+INCLUDE_ASM(itfMenuDetailSetPos);
+INCLUDE_ASM(itfMenuDetailStart);
+INCLUDE_ASM(itfMenuScrollReset);
+INCLUDE_ASM(itfMenuScrollIsDone);
+INCLUDE_ASM(itfMenuDetailPageStart);
+INCLUDE_ASM(itfMenuUpdateNop);
+
+s32 itfMenuReturnTrue()
 {
     return 1;
 }
-INCLUDE_ASM(royalMinigameFugouRequestFiles); // gfdEPL *royalMinigameFugouRequestFiles(itfMenuResultWork *)
-INCLUDE_ASM(royalMinigameFugouCheckFilesReady); // __int64 royalMinigameFugouCheckFilesReady(itfMenuResultWork *)
-INCLUDE_ASM(royalDaihugoCreateResources); // gfdTask *royalDaihugoCreateResources(itfMenuMainContext *)
-INCLUDE_ASM(royalDaihugoCheckResourcesReady); // __int64 royalDaihugoCheckResourcesReady(itfMenuPartyWork *)
-INCLUDE_ASM(royalDaihugoCreateCharaModels); // __int64 royalDaihugoCreateCharaModels(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfMenuPartyListIsReady); // __int64 itfMenuPartyListIsReady(itfMenuPartyListWork *)
-INCLUDE_ASM(itfResrcSetVisible); // void itfResrcSetVisible(itfResrcVisibleWork *, char a2)
-INCLUDE_ASM(royalDaihugoAttachCardModels); // __int64 royalDaihugoAttachCardModels(__int64 a1, __int64 a2)
-INCLUDE_ASM(royalDaihugoReleaseCharaModels); // __int64 royalDaihugoReleaseCharaModels(__int64 a1)
-INCLUDE_ASM(itfMenuMemberBustupLoad); // __int64 itfMenuMemberBustupLoad(__int64 a1)
-INCLUDE_ASM(itfMenuMemberBustupPrepare); // void itfMenuMemberBustupPrepare(__int64)
-INCLUDE_ASM(itfMenuMemberBustupShow); // __int64 itfMenuMemberBustupShow(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfMenuBustupVoiceSlotClearAll); // __int64 itfMenuBustupVoiceSlotClearAll()
-INCLUDE_ASM(itfMenuBustupStopAll); // __int64 itfMenuBustupStopAll()
-INCLUDE_ASM(itfMenuMemberSelectClear); // __int64 itfMenuMemberSelectClear()
-INCLUDE_ASM(itfMenuBustupRemoveAll); // __int64 itfMenuBustupRemoveAll(__int64 a1)
-INCLUDE_ASM(itfSpriteInit); // __int64 itfSpriteInit(sprWork_s *a1, int a2, int a3, unsigned int a4, int a5, float a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(itfSpriteDrawRotated); // void itfSpriteDrawRotated(sprWork_s *, int, float *, itfSpritePivot *, int, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(sprMainInitSpriteTransform); // __int64 sprMainInitSpriteTransform(sprWork_s *a1, int a2, int a3, unsigned int a4, int a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12)
-INCLUDE_ASM(itfMenuMemberCreate); // __int64 itfMenuMemberCreate(itfMenuMemberWork *, itfMenuMemberParam *)
-INCLUDE_ASM(itfMenuMemberIsReady); // __int64 itfMenuMemberIsReady()
-INCLUDE_ASM(itfMenuMemberUpdate); // void itfMenuMemberUpdate(itfMenuMemberDrawWork *, unsigned int, long double, float, long double, __int64, char)
-INCLUDE_ASM(itfMenuMemberDraw); // void itfMenuMemberDraw(cmpItemListText *, float, float, double, float, __int64, unsigned __int8)
-INCLUDE_ASM(itfJumpStub); // __int64 itfJumpStub()
-INCLUDE_ASM(itfListCtrlUpdate); // void itfListCtrlUpdate(void *, itfMenuMemberDrawParam *, float)
-INCLUDE_ASM(itfBustupParticleParamInit); // __int64 itfBustupParticleParamInit(itfBustupParticleWork *)
-INCLUDE_ASM(itfSerifSlotRequestMessage); // void itfSerifSlotRequestMessage(itfSerifVoiceWork *, unsigned int)
-INCLUDE_ASM(itfParticleTimerUpdate); // void itfParticleTimerUpdate(itfParticleTimerWork *, float)
-INCLUDE_ASM(itfBalloonFrameDraw); // void itfBalloonFrameDraw(itfBalloonDrawWork *, itfBalloonFrameParam *)
-INCLUDE_ASM(itfBalloonDrawAll); // void itfBalloonDrawAll(itfBalloonDrawWork *)
-INCLUDE_ASM(itfButtonIconDraw); // __int64 itfButtonIconDraw(itfButtonIconWork *, itfButtonIconCharaState *, float *)
-INCLUDE_ASM(sprDrawMenuPanel); // void sprDrawMenuPanel(sprMenuPanelWork *, sprMenuPanelParam *)
-INCLUDE_ASM(itfSpriteDrawPositionList); // void itfSpriteDrawPositionList(itfSpriteListWork *)
-INCLUDE_ASM(khScreenFadeDraw); // __int64 khScreenFadeDraw(__int64 a1)
-INCLUDE_ASM(itfCharaPanelUpdate); // void itfCharaPanelUpdate(itfCharaPanelWork *, itfCharaState *)
-INCLUDE_ASM(itfFadeOverlayDraw); // __int64 itfFadeOverlayDraw(__int64 a1, double a2)
-INCLUDE_ASM(khGaugeSpriteDrawRotated); // void khGaugeSpriteDrawRotated(itfButtonIconWork *)
-INCLUDE_ASM(itfMenuImageSlotsDraw); // void itfMenuImageSlotsDraw(__int64 a1, double a2, double a3)
-INCLUDE_ASM(itfDrawRotatedTexture); // void itfDrawRotatedTexture(int a1, gfdTexture *a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9)
-INCLUDE_ASM(khAlphaMaskPanelDraw); // void khAlphaMaskPanelDraw(khPanelDrawWork *)
-INCLUDE_ASM(khPanelCellDraw); // void khPanelCellDraw(khPanelDrawWork *, int *, int, int *, float *, float *, float, float, float)
-INCLUDE_ASM(itfMenuCursorFrameDraw); // long double itfMenuCursorFrameDraw(itfMenuCursorFrameWork *, void *a2)
-INCLUDE_ASM(itfMenuBustupInfoDraw); // void itfMenuBustupInfoDraw(itfMenuBustupInfoWork *)
-INCLUDE_ASM(khFontOverlayDraw); // void khFontOverlayDraw(itfMenuBustupInfoWork *)
-INCLUDE_ASM(itfMenuDrawQuadSlots); // void itfMenuDrawQuadSlots(sprWork_s *, int *, int, char, float, float, float)
-INCLUDE_ASM(itfMenuDrawLevelDigits); // __int64 itfMenuDrawLevelDigits(itfMenuLabelWork *, int, unsigned int, int, float, float, float)
-INCLUDE_ASM(itfMenuDrawLabelDigits); // __int64 itfMenuDrawLabelDigits(itfMenuLabelWork *, int, char *, int, int, int, int, float, float, long double, float)
-INCLUDE_ASM(itfMenuDrawNumber); // __int64 itfMenuDrawNumber(itfMenuLabelWork *, int, float, float, long double, float)
-INCLUDE_ASM(itfMenuDrawCommandPanels); // sprWork_s *itfMenuDrawCommandPanels(sprWork_s *result, float *a2)
-INCLUDE_ASM(itfMessageIconDraw); // void itfMessageIconDraw(itfMessageIconWork *)
-INCLUDE_ASM(testMenuUpdate); // __int64 testMenuUpdate(__int64 x0_0, testMenuWork *)
-INCLUDE_ASM(itfMenuDraw); // void itfMenuDraw(__int64, itfMenuDrawParam *)
-INCLUDE_ASM(subParticleInit); // __int64 subParticleInit(fldParticleState *)
-INCLUDE_ASM(itfBustupInit); // __int64 itfBustupInit(itfBustupInitWork *, itfMenuMainData *)
-INCLUDE_ASM(itfMenuIconTableInit); // __int64 itfMenuIconTableInit(__int64 a1)
-INCLUDE_ASM(itfMenuStatusClearFlags); // void itfMenuStatusClearFlags(itfMenuStatusWork *)
-INCLUDE_ASM(itfMenuStatusValueRelease); // void itfMenuStatusValueRelease(itfMenuStatusValueWork *)
-INCLUDE_ASM(itfSlotEffectInit); // void itfSlotEffectInit(itfSlotInitWork *)
-INCLUDE_ASM(itfSlotAnimUpdate); // void itfSlotAnimUpdate(__int64 a1, float a2)
-INCLUDE_ASM(itfMenuSkillUpdate); // __int64 itfMenuSkillUpdate(itfMenuSkillWork *, itfMenuSkillParam *, _QWORD, _QWORD, long double)
-INCLUDE_ASM(itfMenuEffectParticleUpdate); // void itfMenuEffectParticleUpdate(__int64, __int64, float)
-INCLUDE_ASM(itfMenuSkillListCompact); // __int64 itfMenuSkillListCompact(itfMenuSkillListWork *)
-INCLUDE_ASM(itfWorkDestroy); // void itfWorkDestroy(itfWork *)
-INCLUDE_ASM(itfMenuTimerSerifStart); // __int64 itfMenuTimerSerifStart(itfMenuTimerWork *, __int64, __int64, int)
-INCLUDE_ASM(itfMenuTimerSerifUpdate); // __int64 itfMenuTimerSerifUpdate(itfMenuTimerWork *, __int64)
-INCLUDE_ASM(itfMenuTimerMessageEnd); // __int64 itfMenuTimerMessageEnd(itfMenuTimerFlagWork *)
-INCLUDE_ASM(itfMenuTimerEndMessageStart); // __int64 itfMenuTimerEndMessageStart(itfMenuTimerCountWork *)
-INCLUDE_ASM(itfMenuFadeMessageSetUpdate); // __int64 itfMenuFadeMessageSetUpdate(itfMenuFadeWork *)
-INCLUDE_ASM(itfMenuFadeMessageSetEnd); // __int64 itfMenuFadeMessageSetEnd(itfMenuFadeFlagWork *)
-INCLUDE_ASM(itfMenuFadeMessageSetGetLastSelPos); // __int64 itfMenuFadeMessageSetGetLastSelPos(itfMenuFadeValueWork *)
-INCLUDE_ASM(itfMenuLabelWidthInit); // void itfMenuLabelWidthInit(itfMenuLabelWidthWork *, itfMenuMainContext *)
-INCLUDE_ASM(itfTextPrint); // __int64 itfTextPrint(itfTextWork *, int, int, unsigned __int8, long double, float, long double, long double)
-INCLUDE_ASM(subFrameAppendRotated); // void subFrameAppendRotated(int, itfVertexList *, float, float, float)
-INCLUDE_ASM(khPanelCellDrawTinted); // void khPanelCellDrawTinted(khPanelCellWork *, int *, char, float, float, float)
-INCLUDE_ASM(frFontDrawTwoLines); // void frFontDrawTwoLines(__int64 a1, __int64 a2, double a3, float a4)
-INCLUDE_ASM(fldDaifugouTaskCreate); // gfdTask *fldDaifugouTaskCreate(gfdTask *, _QWORD)
-INCLUDE_ASM(itfMenuMainTaskUpdate); // __int64 itfMenuMainTaskUpdate(gfdTask *, float)
-INCLUDE_ASM(sndWorkDestroy); // void **sndWorkDestroy(gfdTask *)
-INCLUDE_ASM(subFugouPaksLoad); // __int64 subFugouPaksLoad(__int64 a1)
-INCLUDE_ASM(subFugouPaksIsReady); // __int64 subFugouPaksIsReady(itfFugouWork *)
-INCLUDE_ASM(itfRoyalCardTableLoad); // __int64 itfRoyalCardTableLoad(__int64 a1)
-INCLUDE_ASM(subEmitterInit); // __int64 subEmitterInit(fldEmitter *)
-INCLUDE_ASM(itfSerifStateInit); // __int64 itfSerifStateInit(itfSerifState *)
-INCLUDE_ASM(itfSerifVoiceSkipIndex); // __int64 itfSerifVoiceSkipIndex(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(subSoundSlotStart); // void subSoundSlotStart(unsigned int *, void *, int, int, unsigned __int8, char, char, float)
-INCLUDE_ASM(itfSerifVoiceRequest); // void itfSerifVoiceRequest(itfSerifVoiceTable *, void *, int, int, int, char, char, float)
-INCLUDE_ASM(itfSerifVoiceRequestDefault); // __int64 itfSerifVoiceRequestDefault(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(subSoundSlotIsHeld); // __int64 subSoundSlotIsHeld(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfSerifCutInStart); // __int64 itfSerifCutInStart(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfCutInStartDefault); // __int64 itfCutInStartDefault(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(subSoundSlotsIdle); // __int64 subSoundSlotsIdle(itfSoundSlots *)
-INCLUDE_ASM(itfGetSoundSlotDone); // __int64 itfGetSoundSlotDone(__int64, void *, int)
-INCLUDE_ASM(subSoundSlotReleaseHold); // void subSoundSlotReleaseHold(__int64, __int64, int)
-INCLUDE_ASM(itfSerifUpdate); // __int64 itfSerifUpdate(itfSerifContext *, itfCharaState *, void *, float)
-INCLUDE_ASM(itfMenuBarIsInactive); // bool itfMenuBarIsInactive(itfMenuBarWork *)
-INCLUDE_ASM(subCutInGetType); // __int64 subCutInGetType(itfCutInWork *)
-INCLUDE_ASM(subCutInStart); // __int64 subCutInStart(itfCutInState *, __int64 a2, __int64 a3, __int64 a4, float a5)
-INCLUDE_ASM(itfMenuBarValueUpdate); // __int64 itfMenuBarValueUpdate(itfMenuBarValueWork *, itfCharaState *, __int64)
-INCLUDE_ASM(subDaifugouLoadSound); // void subDaifugouLoadSound(fclPanelTask *)
-INCLUDE_ASM(sndRoyalCardCheckBankRead); // __int64 sndRoyalCardCheckBankRead()
-INCLUDE_ASM(sndPakClose); // __int64 sndPakClose()
-INCLUDE_ASM(itfMenuSoundPlayerCreate); // __int64 itfMenuSoundPlayerCreate(sndAppPlayer **a1)
-INCLUDE_ASM(sndAppReleaseArray); // __int64 sndAppReleaseArray(sndAppPlayer **ppList)
-INCLUDE_ASM(subTimerSlotsUpdate); // void subTimerSlotsUpdate(itfTimerSlots *, float)
-INCLUDE_ASM(itfSoundPlayMenuSe); // void itfSoundPlayMenuSe(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfSoundQueueMenuSe); // void itfSoundQueueMenuSe(fldMissionAcceTimerSet *, int, float)
-INCLUDE_ASM(_ZN17gameFugouCardMenuC1EP16utlAllocator_tag); // __int64 gameFugouCardMenu::gameFugouCardMenu(itfMenuCallbackTable *, gameFugouCardMenuParam *)
-INCLUDE_ASM(itfMenuCallbackTableSetInputActive); // __int64 itfMenuCallbackTableSetInputActive(itfMenuCallbackTable *, char)
-INCLUDE_ASM(_ZN17gameFugouCardMenuD1Ev); // unsigned int *gameFugouCardMenu::~gameFugouCardMenu(gameFugouCardMenu *this)
-INCLUDE_ASM(subRefsRelease); // unsigned int *subRefsRelease(unsigned int **pRefs)
-INCLUDE_ASM(_ZN15itfMenuCallbackD0Ev); // __int64 itfMenuCallback::~itfMenuCallback(itfMenuCallbackTable *)
-INCLUDE_ASM(itfMenuGaugeSetHandleCount); // __int64 itfMenuGaugeSetHandleCount(itfMenuGaugeWork *, int)
-INCLUDE_ASM(subSlotInvoke); // __int64 subSlotInvoke(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfMenuGaugeGetButtonIndex); // __int64 itfMenuGaugeGetButtonIndex(itfMenuGaugeFlagWork *)
-INCLUDE_ASM(itfMenuGaugeCheckButtonState); // __int64 itfMenuGaugeCheckButtonState(itfMenuGaugePosWork *)
-INCLUDE_ASM(itfMenuGaugeColorCheckPanel); // bool itfMenuGaugeColorCheckPanel(itfMenuGaugeColorWork *)
-INCLUDE_ASM(_ZN15itfMenuItemListC1El); // void itfMenuItemList::itfMenuItemList(itfMenuItemList *, __int64)
-INCLUDE_ASM(_ZN15itfMenuItemListD1Ev); // unsigned int *itfMenuItemList::~itfMenuItemList(itfMenuItemList *)
-INCLUDE_ASM(_ZN15itfMenuItemListD0Ev); // __int64 itfMenuItemList::~itfMenuItemList(itfMenuItemList *)
-INCLUDE_ASM(itfMenuKeyHelpSetType); // __int64 itfMenuKeyHelpSetType(itfMenuWidgetWork *, __int64)
-INCLUDE_ASM(itfInputEntryListApplyByType); // void itfInputEntryListApplyByType(itfInputEntryList *, __int64, __int64)
-INCLUDE_ASM(itfInputEntryListSetEnableByType); // __int64 itfInputEntryListSetEnableByType(itfInputEntryList *, unsigned __int8, char)
-INCLUDE_ASM(itfMenuWidgetCheckPersonaStatusInput); // bool itfMenuWidgetCheckPersonaStatusInput(itfMenuWidgetWork *, char)
-INCLUDE_ASM(itfMenuPanelCheckPersonaStatus); // bool itfMenuPanelCheckPersonaStatus(fldMenuPanelWork *)
-INCLUDE_ASM(fldFugouQuestionWorkInit); // unsigned int *fldFugouQuestionWorkInit(fldFugouQuestionWork *, fldFugouQuestionOwner *)
-INCLUDE_ASM(itfMenuMemberDrawParamClearInput); // __int64 itfMenuMemberDrawParamClearInput(itfMenuMemberDrawParam *)
-INCLUDE_ASM(_ZN11gameRefListD1Ev); // unsigned int *gameRefList::~gameRefList(gameRefList *)
-INCLUDE_ASM(_ZN11gameRefListD0Ev); // __int64 gameRefList::~gameRefList(gameRefList *)
-INCLUDE_ASM(itfMenuWindowSelectItem); // __int64 itfMenuWindowSelectItem(itfMenuWindowWork *, __int64 a2)
-INCLUDE_ASM(subSelectItemApply); // __int64 subSelectItemApply(itfMenuWindowWork *, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfMenuWindowCheckDrawState); // bool itfMenuWindowCheckDrawState(itfMenuWindowFlagWork *, int)
-INCLUDE_ASM(fldFugouMouseWorkInit); // __int64 fldFugouMouseWorkInit(gameDaifugouTable_t *, fldDaifugouCard *)
-INCLUDE_ASM(itfMenuFrameSetInputActive); // __int64 itfMenuFrameSetInputActive(itfMenuFrameWork *, char)
-INCLUDE_ASM(_ZN17gameDaifugouTableD1Ev); // unsigned int *gameDaifugouTable::~gameDaifugouTable(gameDaifugouTable *this)
-INCLUDE_ASM(_ZN17gameDaifugouTable7DestroyEv); // unsigned int *gameDaifugouTable::Destroy(gameDaifugouTable *this)
-INCLUDE_ASM(itfMenuFrameCheckDrawState); // bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *)
-INCLUDE_ASM(_ZN17gameDaifugouTable7GetDataEv); // __int64 gameDaifugouTable::GetData(gameDaifugouTable *this)
-INCLUDE_ASM(gameScreenSizeStore); // void gameScreenSizeStore()
-INCLUDE_ASM(fldFugouKeyWorkInit); // void fldFugouKeyWorkInit(royalMypalaceRefHolder *, __int64)
-INCLUDE_ASM(_ZN22royalMypalaceRefHolderD1Ev); // unsigned int *royalMypalaceRefHolder::~royalMypalaceRefHolder(royalMypalaceRefHolder *)
-INCLUDE_ASM(_ZN22royalMypalaceRefHolderD0Ev); // __int64 royalMypalaceRefHolder::~royalMypalaceRefHolder(royalMypalaceRefHolder *)
-INCLUDE_ASM(subSelectMenuBuild); // __int64 subSelectMenuBuild(itfSelectMenu *, gfdTask *)
-INCLUDE_ASM(itfRefHandlePairRelease); // unsigned int *itfRefHandlePairRelease(itfRefHandlePair *)
-INCLUDE_ASM(_ZN22royalMypalaceRefHolder7GetDataEv); // __int64 royalMypalaceRefHolder::GetData()
+
+INCLUDE_ASM(royalMinigameFugouRequestFiles);
+INCLUDE_ASM(royalMinigameFugouCheckFilesReady);
+INCLUDE_ASM(royalDaihugoCreateResources);
+INCLUDE_ASM(royalDaihugoCheckResourcesReady);
+INCLUDE_ASM(royalDaihugoCreateCharaModels);
+INCLUDE_ASM(itfMenuPartyListIsReady);
+INCLUDE_ASM(itfResrcSetVisible);
+INCLUDE_ASM(royalDaihugoAttachCardModels);
+INCLUDE_ASM(royalDaihugoReleaseCharaModels);
+INCLUDE_ASM(itfMenuMemberBustupLoad);
+INCLUDE_ASM(itfMenuMemberBustupPrepare);
+INCLUDE_ASM(itfMenuMemberBustupShow);
+INCLUDE_ASM(itfMenuBustupVoiceSlotClearAll);
+INCLUDE_ASM(itfMenuBustupStopAll);
+INCLUDE_ASM(itfMenuMemberSelectClear);
+INCLUDE_ASM(itfMenuBustupRemoveAll);
+INCLUDE_ASM(itfSpriteInit);
+INCLUDE_ASM(itfSpriteDrawRotated);
+INCLUDE_ASM(sprMainInitSpriteTransform);
+INCLUDE_ASM(itfMenuMemberCreate);
+INCLUDE_ASM(itfMenuMemberIsReady);
+INCLUDE_ASM(itfMenuMemberUpdate);
+INCLUDE_ASM(itfMenuMemberDraw);
+INCLUDE_ASM(itfJumpStub);
+INCLUDE_ASM(itfListCtrlUpdate);
+INCLUDE_ASM(itfBustupParticleParamInit);
+INCLUDE_ASM(itfSerifSlotRequestMessage);
+INCLUDE_ASM(itfParticleTimerUpdate);
+INCLUDE_ASM(itfBalloonFrameDraw);
+INCLUDE_ASM(itfBalloonDrawAll);
+INCLUDE_ASM(itfButtonIconDraw);
+INCLUDE_ASM(sprDrawMenuPanel);
+INCLUDE_ASM(itfSpriteDrawPositionList);
+INCLUDE_ASM(khScreenFadeDraw);
+INCLUDE_ASM(itfCharaPanelUpdate);
+INCLUDE_ASM(itfFadeOverlayDraw);
+INCLUDE_ASM(khGaugeSpriteDrawRotated);
+INCLUDE_ASM(itfMenuImageSlotsDraw);
+INCLUDE_ASM(itfDrawRotatedTexture);
+INCLUDE_ASM(khAlphaMaskPanelDraw);
+INCLUDE_ASM(khPanelCellDraw);
+INCLUDE_ASM(itfMenuCursorFrameDraw);
+INCLUDE_ASM(itfMenuBustupInfoDraw);
+INCLUDE_ASM(khFontOverlayDraw);
+INCLUDE_ASM(itfMenuDrawQuadSlots);
+INCLUDE_ASM(itfMenuDrawLevelDigits);
+INCLUDE_ASM(itfMenuDrawLabelDigits);
+INCLUDE_ASM(itfMenuDrawNumber);
+INCLUDE_ASM(itfMenuDrawCommandPanels);
+INCLUDE_ASM(itfMessageIconDraw);
+INCLUDE_ASM(testMenuUpdate);
+INCLUDE_ASM(itfMenuDraw);
+INCLUDE_ASM(subParticleInit);
+INCLUDE_ASM(itfBustupInit);
+INCLUDE_ASM(itfMenuIconTableInit);
+INCLUDE_ASM(itfMenuStatusClearFlags);
+INCLUDE_ASM(itfMenuStatusValueRelease);
+INCLUDE_ASM(itfSlotEffectInit);
+INCLUDE_ASM(itfSlotAnimUpdate);
+INCLUDE_ASM(itfMenuSkillUpdate);
+INCLUDE_ASM(itfMenuEffectParticleUpdate);
+INCLUDE_ASM(itfMenuSkillListCompact);
+INCLUDE_ASM(itfWorkDestroy);
+INCLUDE_ASM(itfMenuTimerSerifStart);
+INCLUDE_ASM(itfMenuTimerSerifUpdate);
+INCLUDE_ASM(itfMenuTimerMessageEnd);
+INCLUDE_ASM(itfMenuTimerEndMessageStart);
+INCLUDE_ASM(itfMenuFadeMessageSetUpdate);
+INCLUDE_ASM(itfMenuFadeMessageSetEnd);
+INCLUDE_ASM(itfMenuFadeMessageSetGetLastSelPos);
+INCLUDE_ASM(itfMenuLabelWidthInit);
+INCLUDE_ASM(itfTextPrint);
+INCLUDE_ASM(subFrameAppendRotated);
+INCLUDE_ASM(khPanelCellDrawTinted);
+INCLUDE_ASM(frFontDrawTwoLines);
+INCLUDE_ASM(fldDaifugouTaskCreate);
+INCLUDE_ASM(itfMenuMainTaskUpdate);
+INCLUDE_ASM(sndWorkDestroy);
+INCLUDE_ASM(subFugouPaksLoad);
+INCLUDE_ASM(subFugouPaksIsReady);
+INCLUDE_ASM(itfRoyalCardTableLoad);
+INCLUDE_ASM(subEmitterInit);
+INCLUDE_ASM(itfSerifStateInit);
+INCLUDE_ASM(itfSerifVoiceSkipIndex);
+INCLUDE_ASM(subSoundSlotStart);
+INCLUDE_ASM(itfSerifVoiceRequest);
+INCLUDE_ASM(itfSerifVoiceRequestDefault);
+INCLUDE_ASM(subSoundSlotIsHeld);
+INCLUDE_ASM(itfSerifCutInStart);
+INCLUDE_ASM(itfCutInStartDefault);
+INCLUDE_ASM(subSoundSlotsIdle);
+INCLUDE_ASM(itfGetSoundSlotDone);
+INCLUDE_ASM(subSoundSlotReleaseHold);
+INCLUDE_ASM(itfSerifUpdate);
+INCLUDE_ASM(itfMenuBarIsInactive);
+INCLUDE_ASM(subCutInGetType);
+INCLUDE_ASM(subCutInStart);
+INCLUDE_ASM(itfMenuBarValueUpdate);
+INCLUDE_ASM(subDaifugouLoadSound);
+INCLUDE_ASM(sndRoyalCardCheckBankRead);
+INCLUDE_ASM(sndPakClose);
+INCLUDE_ASM(itfMenuSoundPlayerCreate);
+INCLUDE_ASM(sndAppReleaseArray);
+INCLUDE_ASM(subTimerSlotsUpdate);
+INCLUDE_ASM(itfSoundPlayMenuSe);
+INCLUDE_ASM(itfSoundQueueMenuSe);
+INCLUDE_ASM(_ZN17gameFugouCardMenuC1EP16utlAllocator_tag);
+INCLUDE_ASM(itfMenuCallbackTableSetInputActive);
+INCLUDE_ASM(_ZN17gameFugouCardMenuD1Ev);
+INCLUDE_ASM(subRefsRelease);
+INCLUDE_ASM(_ZN15itfMenuCallbackD0Ev);
+INCLUDE_ASM(itfMenuGaugeSetHandleCount);
+INCLUDE_ASM(subSlotInvoke);
+INCLUDE_ASM(itfMenuGaugeGetButtonIndex);
+INCLUDE_ASM(itfMenuGaugeCheckButtonState);
+INCLUDE_ASM(itfMenuGaugeColorCheckPanel);
+INCLUDE_ASM(_ZN15itfMenuItemListC1El);
+INCLUDE_ASM(_ZN15itfMenuItemListD1Ev);
+INCLUDE_ASM(_ZN15itfMenuItemListD0Ev);
+INCLUDE_ASM(itfMenuKeyHelpSetType);
+INCLUDE_ASM(itfInputEntryListApplyByType);
+INCLUDE_ASM(itfInputEntryListSetEnableByType);
+INCLUDE_ASM(itfMenuWidgetCheckPersonaStatusInput);
+INCLUDE_ASM(itfMenuPanelCheckPersonaStatus);
+INCLUDE_ASM(fldFugouQuestionWorkInit);
+INCLUDE_ASM(itfMenuMemberDrawParamClearInput);
+INCLUDE_ASM(_ZN11gameRefListD1Ev);
+INCLUDE_ASM(_ZN11gameRefListD0Ev);
+INCLUDE_ASM(itfMenuWindowSelectItem);
+INCLUDE_ASM(subSelectItemApply);
+INCLUDE_ASM(itfMenuWindowCheckDrawState);
+INCLUDE_ASM(fldFugouMouseWorkInit);
+INCLUDE_ASM(itfMenuFrameSetInputActive);
+INCLUDE_ASM(_ZN17gameDaifugouTableD1Ev);
+INCLUDE_ASM(_ZN17gameDaifugouTable7DestroyEv);
+INCLUDE_ASM(itfMenuFrameCheckDrawState);
+INCLUDE_ASM(_ZN17gameDaifugouTable7GetDataEv);
+INCLUDE_ASM(gameScreenSizeStore);
+INCLUDE_ASM(fldFugouKeyWorkInit);
+INCLUDE_ASM(_ZN22royalMypalaceRefHolderD1Ev);
+INCLUDE_ASM(_ZN22royalMypalaceRefHolderD0Ev);
+INCLUDE_ASM(subSelectMenuBuild);
+INCLUDE_ASM(itfRefHandlePairRelease);
+INCLUDE_ASM(_ZN22royalMypalaceRefHolder7GetDataEv);

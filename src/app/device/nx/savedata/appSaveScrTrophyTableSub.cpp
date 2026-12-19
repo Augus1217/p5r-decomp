@@ -2,20 +2,21 @@
 #include "app/device/nx/savedata/appSaveScrTrophyTableSub.h"
 #include "app/data/datGlobal.h"
 
-INCLUDE_ASM(_ZN24appSaveScrTrophyTableSub9SetBufferElm); // __int64 appSaveScrTrophyTableSub::SetBuffer(appSaveScrTrophyTableSub *this, __int64, unsigned __int64)
-INCLUDE_ASM(_ZN24appSaveScrTrophyTableSub13GetRecordSizeEv); // unsigned __int64 appSaveScrTrophyTableSub::GetRecordSize(appSaveScrTrophyTableSub *this)
+INCLUDE_ASM(_ZN24appSaveScrTrophyTableSub9SetBufferElm);
+INCLUDE_ASM(_ZN24appSaveScrTrophyTableSub13GetRecordSizeEv);
+
 bool appSaveScrTrophyTableSub::Store()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    void *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         s32 id = m_Id;
         if (id != 0)
         {
-            s64 end = datGlobalScrTrophyStore(47, id, (void *)buf);
-            if (end != 0)
+            u8 *end = datGlobalScrTrophyStore(47, id, buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= GetRecordSize())
+                if ((u64)(end - (u8 *)buf) <= GetRecordSize())
                 {
                     return true;
                 }
@@ -24,18 +25,19 @@ bool appSaveScrTrophyTableSub::Store()
     }
     return false;
 }
+
 bool appSaveScrTrophyTableSub::Load()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    void *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         s32 id = m_Id;
         if (id != 0)
         {
-            s64 end = datGlobalScrTrophyLoad(47, id, (datGlobalTrophyRecord *)buf);
-            if (end != 0)
+            u8 *end = (u8 *)datGlobalScrTrophyLoad(47, id, (datGlobalTrophyRecord *)buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= GetRecordSize())
+                if ((u64)(end - (u8 *)buf) <= GetRecordSize())
                 {
                     return true;
                 }
@@ -44,4 +46,5 @@ bool appSaveScrTrophyTableSub::Load()
     }
     return false;
 }
-INCLUDE_ASM(_ZN24appSaveScrTrophyTableSub7ProcessEv); // __int64 appSaveScrTrophyTableSub::Process(appSaveScrTrophyTableSub *this)
+
+INCLUDE_ASM(_ZN24appSaveScrTrophyTableSub7ProcessEv);

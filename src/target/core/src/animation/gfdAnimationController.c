@@ -1,52 +1,69 @@
 #include "include_asm.h"
 #include "target/core/src/animation/gfdAnimationController.h"
 
-INCLUDE_ASM(gfdAnimControllerRelease); // void gfdAnimControllerRelease(gfdAnimController *pAnimCtrl)
-INCLUDE_ASM(gfdAnimControllerClone); // gfdAnimController *gfdAnimControllerClone(gfdAnimController *)
-INCLUDE_ASM(gfdAnimControllerSetAnimation); // void gfdAnimControllerSetAnimation(gfdAnimController *pAnimCtrl, unsigned int track, unsigned int anim, float blend, float weight, unsigned int flags)
-INCLUDE_ASM(gfdAnimControllerClearAnimation); // void gfdAnimControllerClearAnimation(gfdAnimController *pAnimCtrl, unsigned int track, float blend)
-INCLUDE_ASM(gfdAnimControllerSetAnimationInside); // void gfdAnimControllerSetAnimationInside(gfdAnimController *pAnimCtrl, unsigned int track, void *pAnimation, long double blend, long double weight, unsigned int flags, unsigned int type)
-INCLUDE_ASM(gfdAnimControllerSetAdditionalAnimation); // void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, unsigned int track, unsigned int anim, float blend, float weight, unsigned int flags)
-INCLUDE_ASM(gfdAnimControllerGetActiveSequence); // __int64 gfdAnimControllerGetActiveSequence(gfdAnimController *controller, unsigned int track)
-INCLUDE_ASM(gfdAnimControllerGetAnimationNumber); // unsigned int gfdAnimControllerGetAnimationNumber(gfdAnimController *pAnimCtrl, unsigned int track)
-INCLUDE_ASM(gfdAnimControllerUpdate); // void gfdAnimControllerUpdate(gfdAnimController *pAnimCtrl, float deltaTime)
-INCLUDE_ASM(gfdAnimControllerGetBoundingBox); // char gfdAnimControllerGetBoundingBox(gfdAnimController *pAnimCtrl, gfdBoundingBox *pOut)
-INCLUDE_ASM(gfdAnimControllerSetSpeed); // void gfdAnimControllerSetSpeed(gfdAnimController *pAnimCtrl, unsigned int track, float speed)
-INCLUDE_ASM(gfdAnimControllerGetPlaybackRate); // float gfdAnimControllerGetPlaybackRate(gfdAnimController *, _QWORD)
-INCLUDE_ASM(gfdAnimControllerSetTrackWeight); // void gfdAnimControllerSetTrackWeight(gfdAnimController *ctl, unsigned int track, float value)
-INCLUDE_ASM(gfdAnimControllerGetTrackWeight); // float gfdAnimControllerGetTrackWeight(gfdAnimController *ctl, unsigned int track)
-INCLUDE_ASM(gfdAnimControllerSetCurrentTime); // void gfdAnimControllerSetCurrentTime(gfdAnimController *pAnimCtrl, unsigned int track, float time)
-INCLUDE_ASM(gfdAnimControllerRefreshTrack); // float gfdAnimControllerRefreshTrack(gfdAnimController *ctl, unsigned int track)
-INCLUDE_ASM(gfdAnimControllerGetDuration); // float gfdAnimControllerGetDuration(gfdAnimController *pAnimCtrl, unsigned int track)
-INCLUDE_ASM(gfdAnimControllerSetLoop); // void gfdAnimControllerSetLoop(gfdAnimController *pAnimCtrl, unsigned int track, char b)
-INCLUDE_ASM(gfdAnimControllerResume); // __int64 gfdAnimControllerResume(gfdAnimController *)
-INCLUDE_ASM(gfdAnimControllerPause); // __int64 gfdAnimControllerPause(gfdAnimController *)
-INCLUDE_ASM(gfdAnimControllerCheckActive); // char gfdAnimControllerCheckActive(gfdAnimController *pAnimCtrl, unsigned int track)
-INCLUDE_ASM(gfdAnimControllerCheckLoop); // __int64 gfdAnimControllerCheckLoop(gfdAnimController *a1, unsigned int a2)
-INCLUDE_ASM(gfdAnimControllerCheckEnd); // bool gfdAnimControllerCheckEnd(gfdAnimController *, unsigned int)
-INCLUDE_ASM(gfdAnimControllerCheckPause); // char gfdAnimControllerCheckPause(gfdAnimController *pAnimCtrl)
-INCLUDE_ASM(gfdAnimControllerCheckBlend); // char gfdAnimControllerCheckBlend(gfdAnimController *pAnimCtrl, unsigned int track)
-INCLUDE_ASM(gfdAnimControllerGetBaseAnimationCount); // int gfdAnimControllerGetBaseAnimationCount(gfdAnimController *pAnimCtrl)
-INCLUDE_ASM(gfdAnimControllerGetAdditionalAnimationCount); // __int64 gfdAnimControllerGetAdditionalAnimationCount(gfdAnimController *)
-INCLUDE_ASM(gfdAnimControllerSetInterpolator); // __int64 gfdAnimControllerSetInterpolator(gfdAnimController *, gfdAnimInterpolator *)
-INCLUDE_ASM(gfdAnimControllerGetInterpolator); // gfdAnimInterpolator *gfdAnimControllerGetInterpolator(gfdAnimController *pAnimCtrl)
-INCLUDE_ASM(gfdAnimControllerSetEffector); // void gfdAnimControllerSetEffector(gfdAnimController *pAnimCtrl, gfdAnimEffector *pAnimEffector)
-INCLUDE_ASM(gfdAnimControllerGetEffector); // gfdAnimEffector *gfdAnimControllerGetEffector(gfdAnimController *pAnimCtrl)
-INCLUDE_ASM(gfdAnimControllerCheckTranslation); // char gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl)
-INCLUDE_ASM(gfdAnimControllerGetTranslation); // char gfdAnimControllerGetTranslation(gfdAnimController *pAnimCtrl, long double deltaTime, _VmathVector3 *pTranslate, _VmathQuat *pRotate)
-INCLUDE_ASM(gfdAnimControllerGetBlendingTranslation); // char gfdAnimControllerGetBlendingTranslation(gfdAnimController *pAnimCtrl, float deltaTime, _VmathVector3 *pTranslate, _VmathQuat *pRotate)
-INCLUDE_ASM(gfdAnimControllerCheckExistAnimation); // char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, unsigned int anim)
-INCLUDE_ASM(gfdAnimControllerGetBaseAnimationTime); // float gfdAnimControllerGetBaseAnimationTime(gfdAnimController *a1, unsigned int a2)
-INCLUDE_ASM(gfdAnimControllerReleaseBaseRange); // gfdItemArray *gfdAnimControllerReleaseBaseRange(gfdAnimController *a1, int a2, int a3)
-INCLUDE_ASM(gfdAnimControllerReleaseBaseRangeAsync); // gfdItemArray *gfdAnimControllerReleaseBaseRangeAsync(gfdAnimController *a1, int a2, int a3)
-INCLUDE_ASM(gfdAnimControllerReleaseAdditionalRange); // gfdItemArray *gfdAnimControllerReleaseAdditionalRange(gfdAnimController *a1, int a2, int a3)
-INCLUDE_ASM(gfdAnimControllerReleaseAdditionalRangeAsync); // gfdItemArray *gfdAnimControllerReleaseAdditionalRangeAsync(gfdAnimController *a1, int a2, int a3)
-INCLUDE_ASM(gfdAnimControllerSetNeck); // __int64 gfdAnimControllerSetNeck(gfdAnimController *a1, gfdAnimControllerNeckInfo *)
-INCLUDE_ASM(gfdMeshCreateAnimInterpolator); // __int64 gfdMeshCreateAnimInterpolator(__int64 a1)
-INCLUDE_ASM(gfdAnimControllerLoadStream); // __int64 gfdAnimControllerLoadStream(gfdAnimControllerLoad *)
-INCLUDE_ASM(gfdAnimControllerCreateStreamAsync); // __int64 gfdAnimControllerCreateStreamAsync(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdAnimControllerCreateFileAsync); // __int64 gfdAnimControllerCreateFileAsync(__int64 a1)
-INCLUDE_ASM(gfdAnimControllerLoadJob); // __int64 gfdAnimControllerLoadJob(gfdJobWork *)
-INCLUDE_ASM(gfdAnimControllerIsReady); // bool gfdAnimControllerIsReady(gfdMesh *)
-INCLUDE_ASM(gfdAnimControllerStreamRead); // void gfdAnimControllerStreamRead(gfdStream *a1, gfdAnimController *a2, __int64 a3)
-INCLUDE_ASM(gfdAnimControllerStreamWrite); // int gfdAnimControllerStreamWrite(gfdStream *pStream, gfdAnimController *pAnimCtrl)
+INCLUDE_ASM(gfdAnimControllerRelease);
+INCLUDE_ASM(gfdAnimControllerClone);
+INCLUDE_ASM(gfdAnimControllerSetAnimation);
+INCLUDE_ASM(gfdAnimControllerClearAnimation);
+INCLUDE_ASM(gfdAnimControllerSetAnimationInside);
+INCLUDE_ASM(gfdAnimControllerSetAdditionalAnimation);
+INCLUDE_ASM(gfdAnimControllerGetActiveSequence);
+INCLUDE_ASM(gfdAnimControllerGetAnimationNumber);
+INCLUDE_ASM(gfdAnimControllerUpdate);
+INCLUDE_ASM(gfdAnimControllerGetBoundingBox);
+INCLUDE_ASM(gfdAnimControllerSetSpeed);
+INCLUDE_ASM(gfdAnimControllerGetPlaybackRate);
+INCLUDE_ASM(gfdAnimControllerSetTrackWeight);
+INCLUDE_ASM(gfdAnimControllerGetTrackWeight);
+INCLUDE_ASM(gfdAnimControllerSetCurrentTime);
+INCLUDE_ASM(gfdAnimControllerRefreshTrack);
+INCLUDE_ASM(gfdAnimControllerGetDuration);
+INCLUDE_ASM(gfdAnimControllerSetLoop);
+INCLUDE_ASM(gfdAnimControllerResume);
+INCLUDE_ASM(gfdAnimControllerPause);
+INCLUDE_ASM(gfdAnimControllerCheckActive);
+INCLUDE_ASM(gfdAnimControllerCheckLoop);
+INCLUDE_ASM(gfdAnimControllerCheckEnd);
+#ifdef NON_MATCHING
+// 1/3 words differ
+char gfdAnimControllerCheckPause(gfdAnimController *pAnimCtrl)
+{
+    return pAnimCtrl->flags & 1;
+}
+#else
+INCLUDE_ASM(gfdAnimControllerCheckPause);
+#endif
+
+INCLUDE_ASM(gfdAnimControllerCheckBlend);
+INCLUDE_ASM(gfdAnimControllerGetBaseAnimationCount);
+INCLUDE_ASM(gfdAnimControllerGetAdditionalAnimationCount);
+INCLUDE_ASM(gfdAnimControllerSetInterpolator);
+gfdAnimInterpolator *gfdAnimControllerGetInterpolator(gfdAnimController *pAnimCtrl)
+{
+    return pAnimCtrl->interpolator;
+}
+
+INCLUDE_ASM(gfdAnimControllerSetEffector);
+gfdAnimEffector *gfdAnimControllerGetEffector(gfdAnimController *pAnimCtrl)
+{
+    return pAnimCtrl->effector;
+}
+
+INCLUDE_ASM(gfdAnimControllerCheckTranslation);
+INCLUDE_ASM(gfdAnimControllerGetTranslation);
+INCLUDE_ASM(gfdAnimControllerGetBlendingTranslation);
+INCLUDE_ASM(gfdAnimControllerCheckExistAnimation);
+INCLUDE_ASM(gfdAnimControllerGetBaseAnimationTime);
+INCLUDE_ASM(gfdAnimControllerReleaseBaseRange);
+INCLUDE_ASM(gfdAnimControllerReleaseBaseRangeAsync);
+INCLUDE_ASM(gfdAnimControllerReleaseAdditionalRange);
+INCLUDE_ASM(gfdAnimControllerReleaseAdditionalRangeAsync);
+INCLUDE_ASM(gfdAnimControllerSetNeck);
+INCLUDE_ASM(gfdMeshCreateAnimInterpolator);
+INCLUDE_ASM(gfdAnimControllerLoadStream);
+INCLUDE_ASM(gfdAnimControllerCreateStreamAsync);
+INCLUDE_ASM(gfdAnimControllerCreateFileAsync);
+INCLUDE_ASM(gfdAnimControllerLoadJob);
+INCLUDE_ASM(gfdAnimControllerIsReady);
+INCLUDE_ASM(gfdAnimControllerStreamRead);
+INCLUDE_ASM(gfdAnimControllerStreamWrite);

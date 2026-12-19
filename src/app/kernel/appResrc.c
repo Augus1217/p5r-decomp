@@ -1,23 +1,43 @@
 #include "include_asm.h"
 #include "app/kernel/appResrc.h"
 
-INCLUDE_ASM(appResrcSysGetWork); // __int64 appResrcSysGetWork()
-INCLUDE_ASM(appKeyHelpWorkInit); // void appKeyHelpWorkInit(appKeyHelpWork_t *)
-INCLUDE_ASM(appStubNopArg); // void appStubNopArg(__int64)
-INCLUDE_ASM(appBoolSet); // void appBoolSet(_BYTE *, char)
-INCLUDE_ASM(appBoolGet); // __int64 appBoolGet(unsigned __int8 *a1)
-INCLUDE_ASM(appKeyHelpSetEnable); // void appKeyHelpSetEnable(appKeyHelpWork_t *, char)
-INCLUDE_ASM(appResrcSysGetBindFlag); // __int64 appResrcSysGetBindFlag()
-INCLUDE_ASM(appResrcSysGetCheckFlag); // __int64 appResrcSysGetCheckFlag()
-INCLUDE_ASM(appResrcSysGetMovieFlag); // __int64 appResrcSysGetMovieFlag()
-INCLUDE_ASM(appResrcSysGetVoiceLanguage); // __int64 appResrcSysGetVoiceLanguage()
-INCLUDE_ASM(appResrcSysGetBlockValue); // __int64 appResrcSysGetBlockValue()
-INCLUDE_ASM(appKeyHelpSetActive); // void appKeyHelpSetActive(appKeyHelpWork_t *, char)
-INCLUDE_ASM(fldResrcGetUnk10); // __int64 fldResrcGetUnk10(fldCrowdUnitPartList *)
-INCLUDE_ASM(appParamSet); // void appParamSet(appKeyHelpWork_t *, int, float, float)
-INCLUDE_ASM(fldResrcGetCoord); // void fldResrcGetCoord(fldCrowdUnitPartPos *, _DWORD *, _DWORD *, _DWORD *)
-INCLUDE_ASM(appResrcIsLoading); // __int64 appResrcIsLoading()
-INCLUDE_ASM(evtArg0SetWaitFlag); // void evtArg0SetWaitFlag(evtSaveTaskWaitFlag *, char)
-INCLUDE_ASM(appResrcIsFlagAOn); // __int64 appResrcIsFlagAOn()
-INCLUDE_ASM(evtArg0SetDoneFlag); // void evtArg0SetDoneFlag(evtSaveTaskDoneFlag *, char)
-INCLUDE_ASM(appResrcIsFlagBOn); // __int64 appResrcIsFlagBOn()
+INCLUDE_ASM(appResrcSysGetWork);
+#ifdef NON_MATCHING
+// 12/15 words differ
+void appKeyHelpWorkInit(appKeyHelpWork_t *a0)
+{
+    a0->posX = 100.0f;
+    a0->posY = 1000.0f;
+    a0->mode = 8;
+    a0->layout = 257;
+    a0->state = 0;
+    a0->numLines = 2;
+    a0->isVisible = 0;
+    a0->unk0[0] = 0;
+    a0->isActive = 0;
+    a0->pTask = 0;
+    a0->isEnabled = 0;
+}
+
+#else
+INCLUDE_ASM(appKeyHelpWorkInit);
+#endif
+
+INCLUDE_ASM(appStubNopArg);
+INCLUDE_ASM(appBoolSet);
+INCLUDE_ASM(appBoolGet);
+INCLUDE_ASM(appKeyHelpSetEnable);
+INCLUDE_ASM(appResrcSysGetBindFlag);
+INCLUDE_ASM(appResrcSysGetCheckFlag);
+INCLUDE_ASM(appResrcSysGetMovieFlag);
+INCLUDE_ASM(appResrcSysGetVoiceLanguage);
+INCLUDE_ASM(appResrcSysGetBlockValue);
+INCLUDE_ASM(appKeyHelpSetActive);
+INCLUDE_ASM(fldResrcGetUnk10);
+INCLUDE_ASM(appParamSet);
+INCLUDE_ASM(fldResrcGetCoord);
+INCLUDE_ASM(appResrcIsLoading);
+INCLUDE_ASM(evtArg0SetWaitFlag);
+INCLUDE_ASM(appResrcIsFlagAOn);
+INCLUDE_ASM(evtArg0SetDoneFlag);
+INCLUDE_ASM(appResrcIsFlagBOn);

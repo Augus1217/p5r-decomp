@@ -1,14 +1,63 @@
 #include "include_asm.h"
 #include "app/field/fldEnemyEmy.h"
+#include "app/field/fldLocal.h"
+#include "app/field/fldEnemy.h"
+#include "app/field/fldEffect.h"
+#include "app/field/fldCurve.h"
+#include "target/core/src/graphics/effect/epl/gfdEPL.h"
 
-INCLUDE_ASM(fldEnemyCheckActionHit); // __int64 fldEnemyCheckActionHit(__int64 work, __int64 enemy)
-INCLUDE_ASM(fldEnemyUpdateAlertTimer); // void fldEnemyUpdateAlertTimer(fldEnemySearchWork *, fldEnemySearchUnit *, float)
-INCLUDE_ASM(fldEnemyGetTransState); // __int64 fldEnemyGetTransState(fldEnemyTransWork *, fldEnemyUnit *)
-INCLUDE_ASM(fldEnemyCheckPlayerIgnored); // bool fldEnemyCheckPlayerIgnored(fldMainWork_t *, fldEnemyUnit *)
-INCLUDE_ASM(fldEmyMiscCreateAppearEff); // gfdTask *fldEmyMiscCreateAppearEff(fldMainWork_t *pWork, gfdNode *pNode)
-INCLUDE_ASM(fldLocalEnemyOpaqueCullingCallback); // gfdTask *fldLocalEnemyOpaqueCullingCallback(fldEnemyOpaqueCull *, __int64)
-INCLUDE_ASM(fldEnemyGetMotionId); // __int64 fldEnemyGetMotionId(fldEnemyMotionParam *)
-INCLUDE_ASM(fldEnemyGetRouteRange); // float fldEnemyGetRouteRange(__int64 a1)
-INCLUDE_ASM(fldEmyBaseCheckAlertState); // __int64 fldEmyBaseCheckAlertState(__int64 a1)
-INCLUDE_ASM(fldEnemyCheckUnitNear); // __int64 fldEnemyCheckUnitNear(__int64, fldUnit_t *, fldPCDPosQuery *)
-INCLUDE_ASM(fldEmyMiscScaleByLevel); // void fldEmyMiscScaleByLevel(__int64, _WORD *, fldEnemyUnit *)
+INCLUDE_ASM(fldEnemyCheckActionHit);
+INCLUDE_ASM(fldEnemyUpdateAlertTimer);
+INCLUDE_ASM(fldEnemyGetTransState);
+INCLUDE_ASM(fldEnemyCheckPlayerIgnored);
+INCLUDE_ASM(fldEmyMiscCreateAppearEff);
+INCLUDE_ASM(fldLocalEnemyOpaqueCullingCallback);
+#ifdef NON_MATCHING
+// 22/36 words differ
+s32 fldEnemyGetMotionId(fldEnemyMotionParam *a0)
+{
+    if (fldEnemyCheckStateIdle((fldEnemyStateOwner *)a0) || fldEnemyCheckLinkState((fldEnemyStateOwner *)a0))
+    {
+        if (((u16)a0->motionId - 2) % 10 == 0)
+        {
+            return -1;
+        }
+        return 1060;
+    }
+    else if (fldEnemyCheckStateActive((fldEnemyStateOwner *)a0))
+    {
+        return 2060;
+    }
+    else
+    {
+        if (!fldEnemyCheckStateHold((fldEnemyStateOwner *)a0))
+        {
+            return -1;
+        }
+        return 2060;
+    }
+}
+#else
+INCLUDE_ASM(fldEnemyGetMotionId);
+#endif
+
+INCLUDE_ASM(fldEnemyGetRouteRange);
+#ifdef NON_MATCHING
+// 5/7 words differ
+s32 fldEmyBaseCheckAlertState(s64 a1)
+{
+    if ((u32)(a1 - 1) > 8)
+    {
+        return 0;
+    }
+    else
+    {
+        return (0x187u >> (a1 - 1)) & 1;
+    }
+}
+#else
+INCLUDE_ASM(fldEmyBaseCheckAlertState);
+#endif
+
+INCLUDE_ASM(fldEnemyCheckUnitNear);
+INCLUDE_ASM(fldEmyMiscScaleByLevel);

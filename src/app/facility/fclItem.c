@@ -1,55 +1,59 @@
 #include "include_asm.h"
 #include "app/facility/fclItem.h"
 
-INCLUDE_ASM(fclItemCheckEquipBonus); // __int64 fclItemCheckEquipBonus(__int64 a1)
-INCLUDE_ASM(fclWeaponHasSkill); // __int64 fclWeaponHasSkill(unsigned __int64 itemId)
-INCLUDE_ASM(fclWeaponDrawBonusText); // void fclWeaponDrawBonusText(unsigned int, unsigned __int8, unsigned int, unsigned __int8, int, int, unsigned __int16, float, float, long double, float)
-INCLUDE_ASM(fclItemGetSortKey); // void fclItemGetSortKey(unsigned int a1, int a2, int a3, unsigned __int16 a4, float a5, float a6, long double a7, long double a8)
-INCLUDE_ASM(fclWeaponDrawBonusFront); // void fclWeaponDrawBonusFront(unsigned int a1, int a2, int a3, unsigned __int16 a4, float a5, float a6, long double a7)
-INCLUDE_ASM(fclWeaponDrawLabel); // void fclWeaponDrawLabel(unsigned int, int, int, unsigned __int16, float, float, long double, float)
-INCLUDE_ASM(fclEquipBonusDraw); // __int64 fclEquipBonusDraw(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, float a9, float a10, double a11, float a12)
-INCLUDE_ASM(fclItemStartEx); // __int64 fclItemStartEx(gfdTask *a1)
-INCLUDE_ASM(fclItemAnimStart); // __int64 fclItemAnimStart(fclItemAnimWork *)
-INCLUDE_ASM(fclItemCheckAnimEnd); // bool fclItemCheckAnimEnd(fclItemMenuTask *)
-INCLUDE_ASM(fclItemSelectModeSet); // __int64 fclItemSelectModeSet(fclItemSelectModeTask *)
-INCLUDE_ASM(fclItemCheckTrue); // __int64 fclItemCheckTrue()
-INCLUDE_ASM(fclItemLoadStart); // int fclItemLoadStart(fclItemLoadWork *)
-INCLUDE_ASM(fclItemTextureSetCheckPrepared); // __int64 fclItemTextureSetCheckPrepared(fclItemMenuWork *a1)
-INCLUDE_ASM(fclItemMain); // __int64 fclItemMain(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fclItemDell); // void fclItemDell(gfdTask *id)
-INCLUDE_ASM(fclItemCheckEnd); // char fclItemCheckEnd()
-INCLUDE_ASM(fclItemScrollEffectInit); // void fclItemScrollEffectInit(fclItemScrollWork *, __int16)
-INCLUDE_ASM(fclItemBgRingStart); // void fclItemBgRingStart(_fclItemWork_t *pWork, unsigned __int16 state)
-INCLUDE_ASM(fclItemBgWordActStart); // void fclItemBgWordActStart(_fclItemWork_t *pWork, __int16 state)
-INCLUDE_ASM(fclItemBaseMoneyStart); // void fclItemBaseMoneyStart(_fclItemWork_t *pWork, __int16 state)
-INCLUDE_ASM(fclItemBGRingAnimPattern); // void fclItemBGRingAnimPattern(void *, __int16)
-INCLUDE_ASM(fclItemListAnimInit); // void fclItemListAnimInit(fclItemListWork *result)
-INCLUDE_ASM(fclItemSmokeInit); // void fclItemSmokeInit(__int64)
-INCLUDE_ASM(fclItemCaptureMaskStart); // void fclItemCaptureMaskStart(_fclItemWork_t *pWork)
-INCLUDE_ASM(fclItemBgDotInit); // void fclItemBgDotInit(__int64 a1)
-INCLUDE_ASM(fclItemParticleInit); // void fclItemParticleInit(fclItemParticleWork *, unsigned __int16)
-INCLUDE_ASM(fclItemDrawUpperUi); // void fclItemDrawUpperUi(__int64, fclItemUpperUiState *)
-INCLUDE_ASM(fclItemMoneyBaseDraw); // __int64 fclItemMoneyBaseDraw(__int64 a1, fclItemMoneyDrawState *)
-INCLUDE_ASM(fclItemBGDrawHigh); // __int64 fclItemBGDrawHigh(fclItemBgDrawWork *)
-INCLUDE_ASM(curtainPolyDraw); // void curtainPolyDraw(fclItemBgColor *, fclItemBgColor *, float, float, float, float)
-INCLUDE_ASM(BgRingAlphaDraw); // void BgRingAlphaDraw(_bgRing1Work_t *pRing, int parts, __int16 in_Time, __int16 max_Time, __int16 num)
-INCLUDE_ASM(fclItemUpdateBgWordColor); // void fclItemUpdateBgWordColor(fclItemBgWordFadeWork *, int, int, int)
-INCLUDE_ASM(fclItemBgWordRingDraw); // void fclItemBgWordRingDraw(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, float a6, float a7, float a8, float a9, float a10)
-INCLUDE_ASM(fclItemBGRing); // void fclItemBGRing(void *a1, __int64 a2, __int64 a3, __int64 a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(fclItemBgCurveRingDraw); // void fclItemBgCurveRingDraw(void *, int, float, float, float, float, float, float, __int64, __int16, char)
-INCLUDE_ASM(fclBgCircleDraw); // void fclBgCircleDraw(__int64, __int16, void *, void *, void *, void *, char, float)
-INCLUDE_ASM(fclBgRingFillDraw); // void fclBgRingFillDraw(__int64, __int64, void *, int, char, void *, __int16, unsigned __int16, float, char)
-INCLUDE_ASM(fclBgRingEdgeDraw); // void fclBgRingEdgeDraw(__int64, void *, int, int, char, char, __int16, unsigned __int16, float)
-INCLUDE_ASM(fclItemBgLineQuadDraw); // void fclItemBgLineQuadDraw(unsigned int, __int16, __int16, float, float, float, float, float, float, float)
-INCLUDE_ASM(fclItemTopCursorDraw); // void fclItemTopCursorDraw(fclTopCursorDrawWork *, fclTopCursorEntry *, int, int, unsigned __int8, char, float, float, float)
-INCLUDE_ASM(fclArcanaItemListDraw); // __int64 fclArcanaItemListDraw(fclArcanaListDrawWork *)
-INCLUDE_ASM(fclListHelpPriceDraw); // void fclListHelpPriceDraw(fclListHelpDrawWork *, unsigned int, unsigned int, int, float, float, float)
-INCLUDE_ASM(fclListCursorDraw); // void fclListCursorDraw(_WORD *, fclListCursorEntry *, int, int, unsigned __int16, int, char)
-INCLUDE_ASM(fclListArrowDraw); // void fclListArrowDraw(fclListArrowDrawWork *, __int16)
-INCLUDE_ASM(fclMementosShopResTaskStart); // void fclMementosShopResTaskStart()
-INCLUDE_ASM(fclMementosShopResLoadMain); // __int64 fclMementosShopResLoadMain(gfdTask *a1)
-INCLUDE_ASM(fclMementosShopResEnd); // __int64 fclMementosShopResEnd(gfdTask *)
-INCLUDE_ASM(fclMementosShopResSetData); // void fclMementosShopResSetData(__int64)
-INCLUDE_ASM(fclShopWorkRelease); // void fclShopWorkRelease()
-INCLUDE_ASM(_ZN14gameWipeEffectD1Ev); // unsigned int *gameWipeEffect::~gameWipeEffect(gameWipeEffect *)
-INCLUDE_ASM(_ZN14gameWipeEffectD0Ev); // __int64 gameWipeEffect::~gameWipeEffect(gameWipeEffect *)
+INCLUDE_ASM(fclItemCheckEquipBonus);
+INCLUDE_ASM(fclWeaponHasSkill);
+INCLUDE_ASM(fclWeaponDrawBonusText);
+INCLUDE_ASM(fclItemGetSortKey);
+INCLUDE_ASM(fclWeaponDrawBonusFront);
+INCLUDE_ASM(fclWeaponDrawLabel);
+INCLUDE_ASM(fclEquipBonusDraw);
+INCLUDE_ASM(fclItemStartEx);
+INCLUDE_ASM(fclItemAnimStart);
+INCLUDE_ASM(fclItemCheckAnimEnd);
+INCLUDE_ASM(fclItemSelectModeSet);
+s64 fclItemCheckTrue()
+{
+    return 1;
+}
+
+INCLUDE_ASM(fclItemLoadStart);
+INCLUDE_ASM(fclItemTextureSetCheckPrepared);
+INCLUDE_ASM(fclItemMain);
+INCLUDE_ASM(fclItemDell);
+INCLUDE_ASM(fclItemCheckEnd);
+INCLUDE_ASM(fclItemScrollEffectInit);
+INCLUDE_ASM(fclItemBgRingStart);
+INCLUDE_ASM(fclItemBgWordActStart);
+INCLUDE_ASM(fclItemBaseMoneyStart);
+INCLUDE_ASM(fclItemBGRingAnimPattern);
+INCLUDE_ASM(fclItemListAnimInit);
+INCLUDE_ASM(fclItemSmokeInit);
+INCLUDE_ASM(fclItemCaptureMaskStart);
+INCLUDE_ASM(fclItemBgDotInit);
+INCLUDE_ASM(fclItemParticleInit);
+INCLUDE_ASM(fclItemDrawUpperUi);
+INCLUDE_ASM(fclItemMoneyBaseDraw);
+INCLUDE_ASM(fclItemBGDrawHigh);
+INCLUDE_ASM(curtainPolyDraw);
+INCLUDE_ASM(BgRingAlphaDraw);
+INCLUDE_ASM(fclItemUpdateBgWordColor);
+INCLUDE_ASM(fclItemBgWordRingDraw);
+INCLUDE_ASM(fclItemBGRing);
+INCLUDE_ASM(fclItemBgCurveRingDraw);
+INCLUDE_ASM(fclBgCircleDraw);
+INCLUDE_ASM(fclBgRingFillDraw);
+INCLUDE_ASM(fclBgRingEdgeDraw);
+INCLUDE_ASM(fclItemBgLineQuadDraw);
+INCLUDE_ASM(fclItemTopCursorDraw);
+INCLUDE_ASM(fclArcanaItemListDraw);
+INCLUDE_ASM(fclListHelpPriceDraw);
+INCLUDE_ASM(fclListCursorDraw);
+INCLUDE_ASM(fclListArrowDraw);
+INCLUDE_ASM(fclMementosShopResTaskStart);
+INCLUDE_ASM(fclMementosShopResLoadMain);
+INCLUDE_ASM(fclMementosShopResEnd);
+INCLUDE_ASM(fclMementosShopResSetData);
+INCLUDE_ASM(fclShopWorkRelease);
+INCLUDE_ASM(_ZN14gameWipeEffectD1Ev);
+INCLUDE_ASM(_ZN14gameWipeEffectD0Ev);

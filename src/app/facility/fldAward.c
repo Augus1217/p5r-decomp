@@ -1,36 +1,40 @@
 #include "include_asm.h"
 #include "app/facility/fldAward.h"
 
-INCLUDE_ASM(fldAwardViewerResetInput); // __int64 fldAwardViewerResetInput(fldAwardViewerInput *)
-INCLUDE_ASM(fldAwardViewerSetTab); // __int64 fldAwardViewerSetTab(fldAwardViewerInput *, int)
-INCLUDE_ASM(subAwardViewerSetSwitchBinding); // __int64 subAwardViewerSetSwitchBinding(fclAwardViewerInput *, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldAwardViewerInitLayout); // void fldAwardViewerInitLayout(fldAwardTabLayout *, int, int *)
-INCLUDE_ASM(fldAwardViewerUpdateLayout); // void fldAwardViewerUpdateLayout(fldAwardTabLayoutCopy *, int, int *, long double)
-INCLUDE_ASM(subAwardViewerStart); // __int64 subAwardViewerStart(__int64 a1)
-INCLUDE_ASM(fldAwardViewerTaskUpdate); // __int64 fldAwardViewerTaskUpdate(gfdTask *, long double)
-INCLUDE_ASM(subAwardViewerTaskDestroy); // _UNKNOWN **subAwardViewerTaskDestroy(gfdTask *)
-INCLUDE_ASM(fclScript_START_AWARD_VIEWER2); // __int64 fclScript_START_AWARD_VIEWER2()
-INCLUDE_ASM(_ZN24royalMypalaceAwardViewerD1Ev); // unsigned int *royalMypalaceAwardViewer::~royalMypalaceAwardViewer(royalMypalaceAwardViewer *)
-INCLUDE_ASM(_ZN24royalMypalaceAwardViewerD0Ev); // unsigned int *royalMypalaceAwardViewer::~royalMypalaceAwardViewer(royalMypalaceAwardViewer *this)
-INCLUDE_ASM(_ZN24royalMypalaceAwardViewer11GetTypeListEv); // __int64 royalMypalaceAwardViewer::GetTypeList()
-INCLUDE_ASM(subAwardViewerLoadProc); // __int64 subAwardViewerLoadProc(gfdTask *)
-INCLUDE_ASM(subAwardResTaskDestroy); // __int64 subAwardResTaskDestroy(gfdTask *)
-INCLUDE_ASM(fldAwardViewerChangeTab); // void fldAwardViewerChangeTab(__int64, int, int, int)
-INCLUDE_ASM(fldAwardViewerRefreshTab); // __int64 fldAwardViewerRefreshTab(fldAwardViewerDrawWork *)
-INCLUDE_ASM(subAwardViewerDrawBackground); // void subAwardViewerDrawBackground(__int64, fclAwardViewerDrawState *)
-INCLUDE_ASM(subAwardViewerDrawList); // void subAwardViewerDrawList(fclAwardViewerState *, __int64, fclAwardViewerLayout *, long double, long double)
-INCLUDE_ASM(subAwardViewerDrawCursorFrame); // __int64 subAwardViewerDrawCursorFrame(float *, sprWork_s *, fclAwardCursorLayout *, int, float)
-INCLUDE_ASM(subAwardViewerDrawEffects); // void subAwardViewerDrawEffects(sprWork_s *result, int a2, int *a3, __int64 a4)
-INCLUDE_ASM(subIconLayoutDraw); // void subIconLayoutDraw(float *, sprWork_s *, itfIconLayout *, unsigned int, int, char, float)
-INCLUDE_ASM(subMypCmnWindowCreate); // __int64 subMypCmnWindowCreate()
-INCLUDE_ASM(subMypCmnWindowReset); // __int64 subMypCmnWindowReset()
-INCLUDE_ASM(fldMypalaceCheckReady); // __int64 fldMypalaceCheckReady()
-INCLUDE_ASM(subViewerPanelOpen); // __int64 subViewerPanelOpen()
-INCLUDE_ASM(subViewerPanelSetState); // utlListNodeWork_s *subViewerPanelSetState(utlListNodeWork_s *result, unsigned __int16 a2)
-INCLUDE_ASM(subViewerPanelSetItem); // __int64 subViewerPanelSetItem(fldGalleryItemState *)
-INCLUDE_ASM(subViewerPanelClose); // __int64 subViewerPanelClose()
-INCLUDE_ASM(subMypCmnWindowCheckAnimEnd); // __int64 subMypCmnWindowCheckAnimEnd()
-INCLUDE_ASM(subMypCmnWindowClose); // void subMypCmnWindowClose()
-INCLUDE_ASM(khFontTestSetSwitchCursor); // __int64 khFontTestSetSwitchCursor(__int64 a1)
-INCLUDE_ASM(subMypCmnWindowSetScrollDir); // void subMypCmnWindowSetScrollDir(__int16 scrollDir)
-INCLUDE_ASM(subMypCmnWindowGetPanelState); // __int64 subMypCmnWindowGetPanelState(fldPair *, float *, float *)
+INCLUDE_ASM(fldAwardViewerResetInput);
+INCLUDE_ASM(fldAwardViewerSetTab);
+INCLUDE_ASM(subAwardViewerSetSwitchBinding);
+INCLUDE_ASM(fldAwardViewerInitLayout);
+INCLUDE_ASM(fldAwardViewerUpdateLayout);
+INCLUDE_ASM(subAwardViewerStart);
+INCLUDE_ASM(fldAwardViewerTaskUpdate);
+INCLUDE_ASM(subAwardViewerTaskDestroy);
+INCLUDE_ASM(fclScript_START_AWARD_VIEWER2);
+INCLUDE_ASM(_ZN24royalMypalaceAwardViewerD1Ev);
+INCLUDE_ASM(_ZN24royalMypalaceAwardViewerD0Ev);
+INCLUDE_ASM(_ZN24royalMypalaceAwardViewer11GetTypeListEv);
+INCLUDE_ASM(subAwardViewerLoadProc);
+INCLUDE_ASM(subAwardResTaskDestroy);
+INCLUDE_ASM(fldAwardViewerChangeTab);
+INCLUDE_ASM(fldAwardViewerRefreshTab);
+INCLUDE_ASM(subAwardViewerDrawBackground);
+INCLUDE_ASM(subAwardViewerDrawList);
+INCLUDE_ASM(subAwardViewerDrawCursorFrame);
+INCLUDE_ASM(subAwardViewerDrawEffects);
+INCLUDE_ASM(subIconLayoutDraw);
+INCLUDE_ASM(subMypCmnWindowCreate);
+INCLUDE_ASM(subMypCmnWindowReset);
+s32 fldMypalaceCheckReady()
+{
+    return 1;
+}
+
+INCLUDE_ASM(subViewerPanelOpen);
+INCLUDE_ASM(subViewerPanelSetState);
+INCLUDE_ASM(subViewerPanelSetItem);
+INCLUDE_ASM(subViewerPanelClose);
+INCLUDE_ASM(subMypCmnWindowCheckAnimEnd);
+INCLUDE_ASM(subMypCmnWindowClose);
+INCLUDE_ASM(khFontTestSetSwitchCursor);
+INCLUDE_ASM(subMypCmnWindowSetScrollDir);
+INCLUDE_ASM(subMypCmnWindowGetPanelState);

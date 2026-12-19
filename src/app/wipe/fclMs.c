@@ -1,17 +1,51 @@
 #include "include_asm.h"
 #include "app/wipe/fclMs.h"
+#include "app/utility/utlListCtrl.h"
+#include "app/pad/padManager.h"
 
-INCLUDE_ASM(fclShopGetRecordEntry); // sub_985830_ret_t *fclShopGetRecordEntry(__int64 a1)
-INCLUDE_ASM(fclMsShopFlagGetPtr); // __int64 fclMsShopFlagGetPtr(__int64 a1)
-INCLUDE_ASM(fclMsShopTableGetCount); // __int64 fclMsShopTableGetCount()
-INCLUDE_ASM(fclMsShopTableGetEntryData); // __int64 fclMsShopTableGetEntryData(__int64 a1)
-INCLUDE_ASM(wpeTableCount); // __int64 wpeTableCount()
-INCLUDE_ASM(fclMsShopTableGetItemData); // __int64 fclMsShopTableGetItemData(__int64 a1)
-INCLUDE_ASM(fldGetEntryCount); // __int64 fldGetEntryCount()
-INCLUDE_ASM(fldFindEntryIndex); // __int64 fldFindEntryIndex(__int64 key)
-INCLUDE_ASM(nameEntryGetSlotPtr); // __int64 nameEntryGetSlotPtr(__int64 a1)
-INCLUDE_ASM(fclNameEntryGetFieldValue); // __int64 fclNameEntryGetFieldValue()
-INCLUDE_ASM(fclShopGetPriceType1); // __int64 fclShopGetPriceType1(__int64 a1)
-INCLUDE_ASM(fclShopGetPriceType2); // __int64 fclShopGetPriceType2(__int64 a1)
-INCLUDE_ASM(fclShopGetPriceType9); // __int64 fclShopGetPriceType9(__int64 a1)
-INCLUDE_ASM(fclMenuInputUpdate); // __int64 fclMenuInputUpdate(utlListCtrlWork_s *, _QWORD, _QWORD)
+INCLUDE_ASM(fclShopGetRecordEntry);
+INCLUDE_ASM(fclMsShopFlagGetPtr);
+INCLUDE_ASM(fclMsShopTableGetCount);
+INCLUDE_ASM(fclMsShopTableGetEntryData);
+INCLUDE_ASM(wpeTableCount);
+INCLUDE_ASM(fclMsShopTableGetItemData);
+INCLUDE_ASM(fldGetEntryCount);
+INCLUDE_ASM(fldFindEntryIndex);
+INCLUDE_ASM(nameEntryGetSlotPtr);
+INCLUDE_ASM(fclNameEntryGetFieldValue);
+INCLUDE_ASM(fclShopGetPriceType1);
+INCLUDE_ASM(fclShopGetPriceType2);
+INCLUDE_ASM(fclShopGetPriceType9);
+#ifdef NON_MATCHING
+// 58/73 words differ
+extern u16 *btlInputCancelMask;
+extern u16 *btlGuiAuthenticCommandConfirmKeyTable;
+
+s32 fclMenuInputUpdate(utlListCtrlWork_s *a0, u64 a1, u64 a2)
+{
+    s32 *a2p = (s32 *)a1;
+    s32 *a3p = (s32 *)a2;
+    if (a2p)
+        *a2p = soundAppPlayComSE(a0);
+    if (a3p)
+        *a3p = utlListCtrlGetScrollPos(a0);
+    if ((sprInputCheckAnyHold(0, *btlInputCancelMask) & 1) != 0)
+        return 3;
+    if ((sprInputCheckAnyHold(0, *btlGuiAuthenticCommandConfirmKeyTable) & 1) != 0)
+        return 2;
+    if ((sprInputCheckAnyHold(0, 4096) & 1) != 0)
+        return 5;
+    if ((sprInputCheckAnyHold(0, 0x8000) & 1) != 0)
+        return 4;
+    if (utlListCtrlUpdate(a0) < 1)
+        return 0;
+    if (a2p)
+        *a2p = soundAppPlayComSE(a0);
+    if (a3p)
+        *a3p = utlListCtrlGetScrollPos(a0);
+    return 1;
+}
+
+#else
+INCLUDE_ASM(fclMenuInputUpdate);
+#endif

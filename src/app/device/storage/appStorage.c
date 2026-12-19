@@ -1,69 +1,73 @@
 #include "include_asm.h"
 #include "app/device/storage/appStorage.h"
 
-INCLUDE_ASM(appStorageDeviceCreate); // __int64 appStorageDeviceCreate(__int64 a1)
-INCLUDE_ASM(appStorageDeviceGetUserData); // appStorageDeviceGetUserData_ret_t *appStorageDeviceGetUserData(appStorageDevice_s *pDevice)
-INCLUDE_ASM(appStorageDataGetPtr); // __int64 appStorageDataGetPtr(appStorageData *)
-INCLUDE_ASM(appStorageDataGetSize); // __int64 appStorageDataGetSize(appStorageData *)
-INCLUDE_ASM(appStorageTaskGetState); // __int64 appStorageTaskGetState(unsigned int *a1)
-INCLUDE_ASM(appStorageTaskGetData); // __int64 appStorageTaskGetData(__int64 a1)
-INCLUDE_ASM(appStorageTaskSetData); // void appStorageTaskSetData(appStorageTaskResult *result, __int64 pBuffer, int size)
-INCLUDE_ASM(appStorageTaskSetResult); // __int64 appStorageTaskSetResult(__int64 result, int)
-INCLUDE_ASM(appStorageInitialize); // void appStorageInitialize()
-INCLUDE_ASM(appStorageSetEntries); // void appStorageSetEntries(__int64, unsigned int)
-INCLUDE_ASM(appStorageStartup); // void appStorageStartup(int type)
-INCLUDE_ASM(appStorageStartupSync); // int appStorageStartupSync()
-INCLUDE_ASM(appStorageShutdown); // void appStorageShutdown(int type)
-INCLUDE_ASM(appStorageShutdownSync); // int appStorageShutdownSync()
-INCLUDE_ASM(appStorageSlotCreateEx); // __int64 appStorageSlotCreateEx(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(appStorageSlotCreate); // appStorageSlotHandle_s *appStorageSlotCreate(_QWORD, _QWORD)
-INCLUDE_ASM(appStorageSlotRelease); // void appStorageSlotRelease(appStorageSlotHandle_s *hSlot)
-INCLUDE_ASM(appStorageSlotSync); // __int64 appStorageSlotSync(appStorageSlotHandle_s *)
-INCLUDE_ASM(appStorageSlotCancel); // gfdTask *appStorageSlotCancel(appStorageSlotHandle_s *)
-INCLUDE_ASM(appStorageSlotCheckReady); // __int64 appStorageSlotCheckReady(appStorageSlotHandle_s *, _QWORD)
-INCLUDE_ASM(appStorageSlotGetPtr); // sub_8AB2F0_ret_t *appStorageSlotGetPtr(appStorageSlotHandle_s *, _QWORD)
-INCLUDE_ASM(appStorageSlotGetNo); // __int64 appStorageSlotGetNo(appStorageSlotHandle_s *, _QWORD)
-INCLUDE_ASM(appStorageSlotGetSlotNum); // __int64 appStorageSlotGetSlotNum(appStorageSlotHandle_s *)
-INCLUDE_ASM(appStorageWrite); // gfdTask *appStorageWrite(unsigned int formatID, unsigned __int16 slotNo)
-INCLUDE_ASM(appStorageWriteCalc); // __int64 appStorageWriteCalc(gfdTask *id, long double time)
-INCLUDE_ASM(appStorageFreeWorkData); // __int64 appStorageFreeWorkData(gfdTask *)
-INCLUDE_ASM(appStorageWriteSync); // __int64 appStorageWriteSync(appStorageWriteTaskParam *)
-INCLUDE_ASM(appStorageWriteEnd); // void appStorageWriteEnd(appStorageWriteTaskParam *)
-INCLUDE_ASM(appStorageRead); // gfdTask *appStorageRead(unsigned int formatID, unsigned __int16 slotNo)
-INCLUDE_ASM(appStorageReadCalc); // __int64 appStorageReadCalc(gfdTask *id, float time)
-INCLUDE_ASM(appStorageReadRelease); // void appStorageReadRelease(gfdTask *id)
-INCLUDE_ASM(appStorageReadSync); // __int64 appStorageReadSync(appResrcFieldTexTask *)
-INCLUDE_ASM(appStorageReadExtract); // __int64 appStorageReadExtract(appResrcFieldTexTask *)
-INCLUDE_ASM(appStorageReadEnd); // void appStorageReadEnd(appResrcFieldTexTask *)
-INCLUDE_ASM(appStorageListWorkRelease); // __int64 appStorageListWorkRelease(int a1, ilist_s *a2)
-INCLUDE_ASM(appStorageMountCalc); // __int64 appStorageMountCalc(gfdTask *a1)
-INCLUDE_ASM(appFreeWorkDataA); // __int64 appFreeWorkDataA(gfdTask *)
-INCLUDE_ASM(appStorageStartupCalc); // __int64 appStorageStartupCalc(gfdTask *a1)
-INCLUDE_ASM(appStorageStartupRelease); // __int64 appStorageStartupRelease(gfdTask *)
-INCLUDE_ASM(appStorageSlotLoadCalc); // __int64 appStorageSlotLoadCalc(appStorageSlotLoadTask *)
-INCLUDE_ASM(appStorageSlotSaveRelease); // void appStorageSlotSaveRelease(appStorageSlotSaveReleaseTask *)
-INCLUDE_ASM(appStorageSlotSaveCalc); // __int64 appStorageSlotSaveCalc(appStorageSlotSaveTask *)
-INCLUDE_ASM(appStorageSlotEraseRelease); // void appStorageSlotEraseRelease(appStorageSlotEraseReleaseTask *)
-INCLUDE_ASM(appStorageSlotEraseCalc); // __int64 appStorageSlotEraseCalc(appStorageSlotEraseTask *)
-INCLUDE_ASM(appFreeBuffer48); // void appFreeBuffer48(appFreeBufferTask *)
-INCLUDE_ASM(appSaveDataCreateBufferEx); // __int64 appSaveDataCreateBufferEx(__int64 a1, _DWORD *a2)
-INCLUDE_ASM(appSaveDataParseBufferAndRefresh); // __int64 appSaveDataParseBufferAndRefresh(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(appSaveDataCreateSystemBufferEx); // __int64 appSaveDataCreateSystemBufferEx(__int64 a1, _DWORD *a2)
-INCLUDE_ASM(gameBufferReleaseFromPayload); // __int64 gameBufferReleaseFromPayload(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(pack_global_save_data); // __int64 pack_global_save_data(datSaveHeader *)
-INCLUDE_ASM(appSaveDataPackGlobal); // __int64 appSaveDataPackGlobal()
-INCLUDE_ASM(saveDataCreatePack); // __int64 saveDataCreatePack(unsigned int, int, appDeviceAppPack *)
-INCLUDE_ASM(appTaskGetInterface); // __int64 appTaskGetInterface(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(memcardInitialize); // void memcardInitialize()
-INCLUDE_ASM(appStorageTaskProcSystem); // __int64 appStorageTaskProcSystem(appStorageTask *)
-INCLUDE_ASM(appStorageTaskProcSave); // __int64 appStorageTaskProcSave(appStorageTask *)
-INCLUDE_ASM(appStorageTaskProcClear); // __int64 appStorageTaskProcClear(appStorageTask *)
-INCLUDE_ASM(appSaveDataUiOpenSave); // gfdTaskHandle *appSaveDataUiOpenSave()
-INCLUDE_ASM(appMenuDialogPollResult); // __int64 appMenuDialogPollResult(__int64 a1)
-INCLUDE_ASM(appSaveDataUiOpenLoad); // gfdTaskHandle *appSaveDataUiOpenLoad()
-INCLUDE_ASM(appTitleLoadPollResult); // __int64 appTitleLoadPollResult(__int64 a1)
-INCLUDE_ASM(j_appSystemSaveDataWriteStart); // gfdTaskHandle *j_appSystemSaveDataWriteStart()
-INCLUDE_ASM(appKeysGetResultCode); // __int64 appKeysGetResultCode(__int64 a1)
-INCLUDE_ASM(j_appSystemSaveDataReadStart); // gfdTaskHandle *j_appSystemSaveDataReadStart()
-INCLUDE_ASM(appKeysGetResultCodeAlt); // __int64 appKeysGetResultCodeAlt(__int64 a1)
-INCLUDE_ASM(appStorageClearData); // void appStorageClearData()
+INCLUDE_ASM(appStorageDeviceCreate);
+INCLUDE_ASM(appStorageDeviceGetUserData);
+INCLUDE_ASM(appStorageDataGetPtr);
+s32 appStorageDataGetSize(appStorageData * pParam)
+{
+    return pParam->size;
+}
+
+INCLUDE_ASM(appStorageTaskGetState);
+INCLUDE_ASM(appStorageTaskGetData);
+INCLUDE_ASM(appStorageTaskSetData);
+INCLUDE_ASM(appStorageTaskSetResult);
+INCLUDE_ASM(appStorageInitialize);
+INCLUDE_ASM(appStorageSetEntries);
+INCLUDE_ASM(appStorageStartup);
+INCLUDE_ASM(appStorageStartupSync);
+INCLUDE_ASM(appStorageShutdown);
+INCLUDE_ASM(appStorageShutdownSync);
+INCLUDE_ASM(appStorageSlotCreateEx);
+INCLUDE_ASM(appStorageSlotCreate);
+INCLUDE_ASM(appStorageSlotRelease);
+INCLUDE_ASM(appStorageSlotSync);
+INCLUDE_ASM(appStorageSlotCancel);
+INCLUDE_ASM(appStorageSlotCheckReady);
+INCLUDE_ASM(appStorageSlotGetPtr);
+INCLUDE_ASM(appStorageSlotGetNo);
+INCLUDE_ASM(appStorageSlotGetSlotNum);
+INCLUDE_ASM(appStorageWrite);
+INCLUDE_ASM(appStorageWriteCalc);
+INCLUDE_ASM(appStorageFreeWorkData);
+INCLUDE_ASM(appStorageWriteSync);
+INCLUDE_ASM(appStorageWriteEnd);
+INCLUDE_ASM(appStorageRead);
+INCLUDE_ASM(appStorageReadCalc);
+INCLUDE_ASM(appStorageReadRelease);
+INCLUDE_ASM(appStorageReadSync);
+INCLUDE_ASM(appStorageReadExtract);
+INCLUDE_ASM(appStorageReadEnd);
+INCLUDE_ASM(appStorageListWorkRelease);
+INCLUDE_ASM(appStorageMountCalc);
+INCLUDE_ASM(appFreeWorkDataA);
+INCLUDE_ASM(appStorageStartupCalc);
+INCLUDE_ASM(appStorageStartupRelease);
+INCLUDE_ASM(appStorageSlotLoadCalc);
+INCLUDE_ASM(appStorageSlotSaveRelease);
+INCLUDE_ASM(appStorageSlotSaveCalc);
+INCLUDE_ASM(appStorageSlotEraseRelease);
+INCLUDE_ASM(appStorageSlotEraseCalc);
+INCLUDE_ASM(appFreeBuffer48);
+INCLUDE_ASM(appSaveDataCreateBufferEx);
+INCLUDE_ASM(appSaveDataParseBufferAndRefresh);
+INCLUDE_ASM(appSaveDataCreateSystemBufferEx);
+INCLUDE_ASM(gameBufferReleaseFromPayload);
+INCLUDE_ASM(pack_global_save_data);
+INCLUDE_ASM(appSaveDataPackGlobal);
+INCLUDE_ASM(saveDataCreatePack);
+INCLUDE_ASM(appTaskGetInterface);
+INCLUDE_ASM(memcardInitialize);
+INCLUDE_ASM(appStorageTaskProcSystem);
+INCLUDE_ASM(appStorageTaskProcSave);
+INCLUDE_ASM(appStorageTaskProcClear);
+INCLUDE_ASM(appSaveDataUiOpenSave);
+INCLUDE_ASM(appMenuDialogPollResult);
+INCLUDE_ASM(appSaveDataUiOpenLoad);
+INCLUDE_ASM(appTitleLoadPollResult);
+INCLUDE_ASM(j_appSystemSaveDataWriteStart);
+INCLUDE_ASM(appKeysGetResultCode);
+INCLUDE_ASM(j_appSystemSaveDataReadStart);
+INCLUDE_ASM(appKeysGetResultCodeAlt);
+INCLUDE_ASM(appStorageClearData);

@@ -1,54 +1,58 @@
 #include "include_asm.h"
 #include "app/camp/cmpRoot.h"
 
-INCLUDE_ASM(cmpRootReturnTitleMenuInit); // unsigned int *cmpRootReturnTitleMenuInit(cmpRootMenuHost *)
-INCLUDE_ASM(cmpCursorMoveToIndex); // __int64 cmpCursorMoveToIndex(__int64, unsigned int, unsigned int, cmpRootCursorMoveWork *)
-INCLUDE_ASM(cmpCursorMoveToIndexNoAnim); // __int64 cmpCursorMoveToIndexNoAnim(cmpRootCursorMoveWork *, __int64)
-INCLUDE_ASM(cmpRootTaskCreate); // __int64 cmpRootTaskCreate(gfdTask *a1)
-INCLUDE_ASM(cmpRootTaskUpdate); // __int64 cmpRootTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(cmpMiscMessageTaskDestroy); // __int64 cmpMiscMessageTaskDestroy(gfdTask *)
-INCLUDE_ASM(cmpRootIsReady); // __int64 cmpRootIsReady(cmpRootReadyState *)
-INCLUDE_ASM(cmpRootIsDone); // __int64 cmpRootIsDone(cmpRootDoneState *)
-INCLUDE_ASM(cmpRootCursorMoveWorkInit); // __int64 cmpRootCursorMoveWorkInit(cmpRootCursorMoveWork *)
-INCLUDE_ASM(cmpRootWorkSetState); // __int64 cmpRootWorkSetState(cmpRootCursorMoveWork *, int)
-INCLUDE_ASM(cmpRootWorkTryAcquire); // __int64 cmpRootWorkTryAcquire(cmpRootCursorMoveWork *)
-INCLUDE_ASM(cmpRootNoopTrue); // __int64 cmpRootNoopTrue()
-INCLUDE_ASM(cmpMiscMessageRelease); // void cmpMiscMessageRelease(cmpRootCursorMoveWork *)
-INCLUDE_ASM(cmpSkillPageDraw); // void cmpSkillPageDraw(__int64, cmpSkillPageWork *)
-INCLUDE_ASM(cmpSkillDetailDraw); // void cmpSkillDetailDraw(cmpSkillDetailWork *, unsigned __int8, unsigned int, float)
-INCLUDE_ASM(cmpRootTaskWorkRelease); // unsigned int *cmpRootTaskWorkRelease(cmpRootTaskWork *)
-INCLUDE_ASM(cmpRootTaskWorkDelete); // __int64 cmpRootTaskWorkDelete(cmpRootTaskWork *)
-INCLUDE_ASM(cmpRootCursorMoveUpdate); // __int64 cmpRootCursorMoveUpdate(_QWORD, _QWORD, cmpRootCursorMoveWork *, gfdTask *)
-INCLUDE_ASM(cmpRootGetEventState); // __int64 cmpRootGetEventState()
-INCLUDE_ASM(cmpRootObjectConstruct); // void cmpRootObjectConstruct(cmpRootObject *, __int64)
-INCLUDE_ASM(cmpRootTopMenuInit); // unsigned int *cmpRootTopMenuInit(cmpRootMenuHost *, cmpRootItemList *)
-INCLUDE_ASM(cmpRootMenuGetRef); // __int64 cmpRootMenuGetRef(cmpRootMenuHolder *, _QWORD *)
-INCLUDE_ASM(cmpInitCampRoot); // void cmpInitCampRoot(void *a1, __int64 a2)
-INCLUDE_ASM(cmpRootUpdate); // void cmpRootUpdate(cmpRoot *, long double)
-INCLUDE_ASM(cmpRootDrawSprites); // sprWork_s *cmpRootDrawSprites(cmpRootView *)
-INCLUDE_ASM(cmpCampRootDraw); // char cmpCampRootDraw(_cmp_root_draw_type *cmpRootDraw)
-INCLUDE_ASM(cmpRootDrawIcons); // void cmpRootDrawIcons(cmpRootSlotStates *, float)
-INCLUDE_ASM(cmpRootDraw); // __int64 cmpRootDraw(cmpRootWork *, void *)
-INCLUDE_ASM(cmpChgActionCampRoot); // char cmpChgActionCampRoot(_cmp_root_draw_type *cmpRootDraw, char Action)
-INCLUDE_ASM(cmpRootDrawMenuIcon); // void cmpRootDrawMenuIcon(sprWork_s *, int, int, unsigned __int8, unsigned __int8, unsigned __int8, float, float, long double, float, float)
-INCLUDE_ASM(cmpRootDrawPageStamps); // __int64 cmpRootDrawPageStamps(cmpRootPageWork *, unsigned int, unsigned __int8, long double, long double, long double, long double)
-INCLUDE_ASM(cmpChgCursorDrawSet); // __int64 cmpChgCursorDrawSet(void *a1, __int64 a2)
-INCLUDE_ASM(cmpPadSyncCampRoot); // char cmpPadSyncCampRoot(_cmp_root_draw_type *cmpRootDraw)
-INCLUDE_ASM(cmpRootGetEndFlag); // __int64 cmpRootGetEndFlag(cmpRootEndState *)
-INCLUDE_ASM(cmpRootCursorStep); // __int64 cmpRootCursorStep(cmpRootCursorRing *, int)
-INCLUDE_ASM(cmpRootPanelFree); // void cmpRootPanelFree(cmpRootPanelWork *, cmpRootPanelRef *)
-INCLUDE_ASM(cmpRootStatusShow); // __int64 cmpRootStatusShow(cmpRootStatusHost *, char, char)
-INCLUDE_ASM(cmpRootStatusPoll); // bool cmpRootStatusPoll(cmpRootStatusHost *)
-INCLUDE_ASM(cmpChgCursorCampRoot); // void cmpChgCursorCampRoot(cmpRootCursorWork *, __int64)
-INCLUDE_ASM(cmpRootObjectInit); // unsigned int *cmpRootObjectInit(cmpRootObject *)
-INCLUDE_ASM(cmpRootObjectDestroy); // __int64 cmpRootObjectDestroy(cmpRootObject *)
-INCLUDE_ASM(cmpCampRootDrawCursor); // void cmpCampRootDrawCursor(cmpRootCursorView *, cmpRootInputWork *, unsigned __int8)
-INCLUDE_ASM(cmpSkillDrawNumber); // __int64 cmpSkillDrawNumber(sprWork_s *, unsigned __int8, float, float, float, float)
-INCLUDE_ASM(cmpRootGridDraw); // void cmpRootGridDraw(int, unsigned __int8, __int16, cmpTransformBlock *, float)
-INCLUDE_ASM(cmpRootAnimSetup); // void cmpRootAnimSetup(utlListWork_s **, __int16, __int16 *, __int16 *, float *)
-INCLUDE_ASM(cmpRootPanelAnimStepSet); // void cmpRootPanelAnimStepSet(utlListWork_s **, __int16, __int16 *, __int16 *, float *)
-INCLUDE_ASM(cmpRootInitStateRelease); // unsigned int *cmpRootInitStateRelease(cmpRootInitState *)
-INCLUDE_ASM(_ZN17gameRootInitStateD1Ev); // unsigned int *gameRootInitState::~gameRootInitState(cmpRootInitState *)
-INCLUDE_ASM(cmpRootInitStateDelete); // __int64 cmpRootInitStateDelete(cmpRootInitState *)
-INCLUDE_ASM(cmpGoToPalaceInit); // unsigned int *cmpGoToPalaceInit(cmpRootMenuHost *)
-INCLUDE_ASM(cmpRootSequence); // __int64 cmpRootSequence(int *, _BYTE *, cmpRootSeqWork *, cmpRootSeqHost *, long double)
+INCLUDE_ASM(cmpRootReturnTitleMenuInit);
+INCLUDE_ASM(cmpCursorMoveToIndex);
+INCLUDE_ASM(cmpCursorMoveToIndexNoAnim);
+INCLUDE_ASM(cmpRootTaskCreate);
+INCLUDE_ASM(cmpRootTaskUpdate);
+INCLUDE_ASM(cmpMiscMessageTaskDestroy);
+INCLUDE_ASM(cmpRootIsReady);
+INCLUDE_ASM(cmpRootIsDone);
+INCLUDE_ASM(cmpRootCursorMoveWorkInit);
+INCLUDE_ASM(cmpRootWorkSetState);
+INCLUDE_ASM(cmpRootWorkTryAcquire);
+s32 cmpRootNoopTrue()
+{
+    return 1;
+}
+
+INCLUDE_ASM(cmpMiscMessageRelease);
+INCLUDE_ASM(cmpSkillPageDraw);
+INCLUDE_ASM(cmpSkillDetailDraw);
+INCLUDE_ASM(cmpRootTaskWorkRelease);
+INCLUDE_ASM(cmpRootTaskWorkDelete);
+INCLUDE_ASM(cmpRootCursorMoveUpdate);
+INCLUDE_ASM(cmpRootGetEventState);
+INCLUDE_ASM(cmpRootObjectConstruct);
+INCLUDE_ASM(cmpRootTopMenuInit);
+INCLUDE_ASM(cmpRootMenuGetRef);
+INCLUDE_ASM(cmpInitCampRoot);
+INCLUDE_ASM(cmpRootUpdate);
+INCLUDE_ASM(cmpRootDrawSprites);
+INCLUDE_ASM(cmpCampRootDraw);
+INCLUDE_ASM(cmpRootDrawIcons);
+INCLUDE_ASM(cmpRootDraw);
+INCLUDE_ASM(cmpChgActionCampRoot);
+INCLUDE_ASM(cmpRootDrawMenuIcon);
+INCLUDE_ASM(cmpRootDrawPageStamps);
+INCLUDE_ASM(cmpChgCursorDrawSet);
+INCLUDE_ASM(cmpPadSyncCampRoot);
+INCLUDE_ASM(cmpRootGetEndFlag);
+INCLUDE_ASM(cmpRootCursorStep);
+INCLUDE_ASM(cmpRootPanelFree);
+INCLUDE_ASM(cmpRootStatusShow);
+INCLUDE_ASM(cmpRootStatusPoll);
+INCLUDE_ASM(cmpChgCursorCampRoot);
+INCLUDE_ASM(cmpRootObjectInit);
+INCLUDE_ASM(cmpRootObjectDestroy);
+INCLUDE_ASM(cmpCampRootDrawCursor);
+INCLUDE_ASM(cmpSkillDrawNumber);
+INCLUDE_ASM(cmpRootGridDraw);
+INCLUDE_ASM(cmpRootAnimSetup);
+INCLUDE_ASM(cmpRootPanelAnimStepSet);
+INCLUDE_ASM(cmpRootInitStateRelease);
+INCLUDE_ASM(_ZN17gameRootInitStateD1Ev);
+INCLUDE_ASM(cmpRootInitStateDelete);
+INCLUDE_ASM(cmpGoToPalaceInit);
+INCLUDE_ASM(cmpRootSequence);

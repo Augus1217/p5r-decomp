@@ -1,106 +1,158 @@
 #include "include_asm.h"
 #include "app/field/fldEnemy.h"
 
-INCLUDE_ASM(fldEnemyVoiceStart); // __int64 fldEnemyVoiceStart(gfdTask *)
-INCLUDE_ASM(fldGreetingTaskUpdate); // __int64 fldGreetingTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(fldEnemyVoiceDestroy); // __int64 fldEnemyVoiceDestroy(gfdTask *)
-INCLUDE_ASM(fldEPLSetResource); // __int64 fldEPLSetResource(gfdTask *, appResrcUnit *, _QWORD, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(fldEmyBaseGreetStop); // void fldEmyBaseGreetStop(fldEmyBaseGreeter *, __int64)
-INCLUDE_ASM(fldEmyBaseGreetActive); // bool fldEmyBaseGreetActive(fldEmyBaseGreeter *, __int64)
-INCLUDE_ASM(fldEmyBaseGreetEnd); // void fldEmyBaseGreetEnd(fldEmyBaseGreeter *, __int64)
-INCLUDE_ASM(fldSupportMsgStop); // __int64 fldSupportMsgStop(gfdTask *a1)
-INCLUDE_ASM(fldEnemyInfoInit); // void fldEnemyInfoInit(fldEnemyInfoBlock *, appResrcUnit *pRes, fldEmyLayout_t *pLayout, void *pData)
-INCLUDE_ASM(fldEnemyFindKamenEyeNode); // __int64 fldEnemyFindKamenEyeNode(appResrcUnit *)
-INCLUDE_ASM(fldEnemyInfoRelease); // void fldEnemyInfoRelease(fldEmyInfo_t *pEmyInfo)
-INCLUDE_ASM(fldEnemyResrcSetup); // void fldEnemyResrcSetup(appResrcUnit **resrc, appResrcUnit *node, appResrcUnit *mesh)
-INCLUDE_ASM(fldEnemyResrcRelease); // appResrcUnit *fldEnemyResrcRelease(fldEnemyResrc *)
-INCLUDE_ASM(fldEnemyMoveUpdate); // void fldEnemyMoveUpdate(gfdTask *id, long double deltaTime)
-INCLUDE_ASM(fldEnemyCheckEnable); // __int64 fldEnemyCheckEnable(fldEnemyEnableUnit *)
-INCLUDE_ASM(fldEnemyUpdateAlertState); // gfdTask *fldEnemyUpdateAlertState(void *, float)
-INCLUDE_ASM(fldEnemyAnimUpdate); // void fldEnemyAnimUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldEnemyUpdateDetect); // __int64 fldEnemyUpdateDetect(gfdMesh *, fldEnemyDetectParam *)
-INCLUDE_ASM(fldEnemySetAdditionalAnimWeight); // __int64 fldEnemySetAdditionalAnimWeight(gfdTask *, float)
-INCLUDE_ASM(searchEnemyTargetFromPos); // __int64 searchEnemyTargetFromPos(gfdTask *a1, char a2)
-INCLUDE_ASM(fldEnemySetMoveEnable); // void fldEnemySetMoveEnable(fldEmyInfo_t *pEmyInfo, char flag)
-INCLUDE_ASM(fldEnemySetWaitAll); // __int64 fldEnemySetWaitAll(gfdTask *a1)
-INCLUDE_ASM(fldEnemySetInOutState); // void fldEnemySetInOutState(fldEnemyObject *, char)
-INCLUDE_ASM(fldEnemyCheckSummon); // __int64 fldEnemyCheckSummon(fldEnemyEnableUnit *)
-INCLUDE_ASM(fldEnemyResetState); // void fldEnemyResetState(__int64 a1)
-INCLUDE_ASM(fldEnemySetInOut); // void fldEnemySetInOut(fldEnemyObj *, char)
-INCLUDE_ASM(fldEnemySetOrnament); // void fldEnemySetOrnament(fldEnemyObj *, char)
-INCLUDE_ASM(fldEnemyCheckKillFlag); // __int64 fldEnemyCheckKillFlag(fldEnemyFlagUnit *)
-INCLUDE_ASM(fldEnemyHideNearSymbol); // __int64 fldEnemyHideNearSymbol(gfdTask *)
-INCLUDE_ASM(fldEnemyCheckSight); // __int64 fldEnemyCheckSight(gfdTask *)
-INCLUDE_ASM(fldEnemyResetStateAll); // __int64 fldEnemyResetStateAll(gfdTask *)
-INCLUDE_ASM(fldEnemyCheckNoticeFlag); // __int64 fldEnemyCheckNoticeFlag(fldEnemyNoticeBase *)
-INCLUDE_ASM(fldEnemySetStateByFade); // __int64 fldEnemySetStateByFade(gfdTask *a1)
-INCLUDE_ASM(fldEnemyUpdateAll); // __int64 fldEnemyUpdateAll(gfdTask *a1)
-INCLUDE_ASM(fldEnemyUpdate); // __int64 fldEnemyUpdate(gfdTask *a1)
-INCLUDE_ASM(fldEnemyCheckNearSymbol); // char fldEnemyCheckNearSymbol(gfdTask *id, _VmathVector3 *pPos)
-INCLUDE_ASM(fldEnemyCheckFindRange); // char fldEnemyCheckFindRange(gfdTask *id, _VmathVector3 *pPos)
-INCLUDE_ASM(fldEnemyCheckCondition); // __int64 fldEnemyCheckCondition(fldEnemyCheckEntry *)
-INCLUDE_ASM(fldEnemyCheckPosVisible); // bool fldEnemyCheckPosVisible(fldEnemyGroup *, _VmathVector3 *)
-INCLUDE_ASM(fldEnemySetNoticeState); // void fldEnemySetNoticeState(fldEmyInfo_t *pEmyInfo)
-INCLUDE_ASM(fldEnemyCheckViewArea); // __int64 fldEnemyCheckViewArea(fldEnemyGroup *, __int64, _VmathVector3 *)
-INCLUDE_ASM(fldEnemyGetInitPathRatio); // float fldEnemyGetInitPathRatio(fldEnmyPath_t *pEnmyPath)
-INCLUDE_ASM(fldEnemyCheckLayoutEnable); // char fldEnemyCheckLayoutEnable(fldEmyLayout_t *pEmyLayout)
-INCLUDE_ASM(fldEnemySetLayoutEnable); // void fldEnemySetLayoutEnable(fldEmyLayout_t *pEmyLayout, char flag)
-INCLUDE_ASM(fldEnemyCheckTypeBit); // __int64 fldEnemyCheckTypeBit(fldEmyLayout_t *a1)
-INCLUDE_ASM(fldEnemySetTypeBit); // __int64 fldEnemySetTypeBit(fldEmyLayout_t *result, char a2)
-INCLUDE_ASM(fldEnemyGetEvtEncountNo); // __int64 fldEnemyGetEvtEncountNo(fldEnemyEncountEvt *)
-INCLUDE_ASM(fldEnemySetEvtEncountNo); // __int64 fldEnemySetEvtEncountNo(fldEmyLayout_t *result, char a2)
-INCLUDE_ASM(fldEnemyGetEncountNo); // __int64 fldEnemyGetEncountNo(fldEnemyNoEncount *)
-INCLUDE_ASM(fldEnemySetEncountNo); // __int64 fldEnemySetEncountNo(fldEmyLayout_t *result, char a2)
-INCLUDE_ASM(fldEnemyCheckSummonFlag); // bool fldEnemyCheckSummonFlag(fldEnemyViewFlags *)
-INCLUDE_ASM(fldEnemySetTypeFlag); // __int64 fldEnemySetTypeFlag(fldEmyLayout_t *result, char a2)
-INCLUDE_ASM(fldEnemyCheckDungeonFlag); // bool fldEnemyCheckDungeonFlag(fldEmyLayout_t *a1)
-INCLUDE_ASM(fldEnemySetStateFlag); // void fldEnemySetStateFlag(fldEnemyStateFlags *, char)
-INCLUDE_ASM(fldEnemyCheckLinkFlag); // bool fldEnemyCheckLinkFlag(fldEnemyLinkFlags *)
-INCLUDE_ASM(fldEnemySetProhibitFlag); // __int64 fldEnemySetProhibitFlag(fldEmyLayout_t *result, char a2)
-INCLUDE_ASM(fldEnemyCheckActive); // bool fldEnemyCheckActive(fldEnemyActiveFlags *)
-INCLUDE_ASM(fldEnemyGetBodyRadius); // float fldEnemyGetBodyRadius(fldEnemyBody *)
-INCLUDE_ASM(fldEnemyGetScale); // float fldEnemyGetScale()
-INCLUDE_ASM(fldEnemyGetCollisRadius); // float fldEnemyGetCollisRadius(fldEmyInfo_t *pEmyInfo)
-INCLUDE_ASM(fldEnemyGetCollisHeight); // float fldEnemyGetCollisHeight()
-INCLUDE_ASM(fldEnemySetColor); // void fldEnemySetColor(fldUnit_t *a1, unsigned int *a2)
-INCLUDE_ASM(fldEnemyCheckLockOnEnable); // bool fldEnemyCheckLockOnEnable(fldEmyInfo_t *a1)
-INCLUDE_ASM(fldEnemyCheckWalk); // bool fldEnemyCheckWalk(fldEmyInfo_t *a1)
-INCLUDE_ASM(fldEnemyCheckStateChase); // bool fldEnemyCheckStateChase(fldEnemyStateOwner *)
-INCLUDE_ASM(fldEnemyCheckStateSearch); // bool fldEnemyCheckStateSearch(fldEnemyStateOwner *)
-INCLUDE_ASM(fldEnemyCheckVision); // bool fldEnemyCheckVision(fldEnemyAi *)
-INCLUDE_ASM(fldEnemyCheckStateIdle); // bool fldEnemyCheckStateIdle(fldEnemyStateOwner *)
-INCLUDE_ASM(fldEnemyCheckStateActive); // bool fldEnemyCheckStateActive(fldEnemyStateOwner *)
-INCLUDE_ASM(fldEnemyCheckLinkState); // bool fldEnemyCheckLinkState(fldEnemyStateOwner *)
-INCLUDE_ASM(fldEnemyCheckStateHold); // bool fldEnemyCheckStateHold(fldEnemyStateOwner *)
-INCLUDE_ASM(fldEnemySetPause); // __int64 fldEnemySetPause(fldEnemyWalk *, __int64 a2)
-INCLUDE_ASM(fldEnemyUpdateWait); // __int64 fldEnemyUpdateWait(fldEnemyWalk *, float)
-INCLUDE_ASM(fldEnemySetHoldFlag); // void fldEnemySetHoldFlag(fldEnemyObj *, char)
-INCLUDE_ASM(fldEnemyCheckHoldFlag); // bool fldEnemyCheckHoldFlag(fldEnemyObj *)
-INCLUDE_ASM(fldEnemySetGlance); // void fldEnemySetGlance(fldEnemyObj *, char)
-INCLUDE_ASM(fldEnemyDispatchTable); // void fldEnemyDispatchTable(fldEnemyStateOwner *, char)
-INCLUDE_ASM(fldEnemyTryRelease); // __int64 fldEnemyTryRelease(fldEnemyWalk *)
-INCLUDE_ASM(fldEnemySetValue); // __int64 fldEnemySetValue(fldEnemyWalk *, float)
-INCLUDE_ASM(fldEnemyDispatchData); // void fldEnemyDispatchData(fldEnemyCtrl *, long double)
-INCLUDE_ASM(fldEnemySetSummon); // void fldEnemySetSummon(gfdTask *id, fldEnemySlot *)
-INCLUDE_ASM(fldEnemyResetEncount); // __int64 fldEnemyResetEncount(gfdTask *a1, fldEmyLayout_t *a2)
-INCLUDE_ASM(fldEnemySetSummonLife); // void fldEnemySetSummonLife(fldEnemyObject *, float)
-INCLUDE_ASM(fldEnemyUpdateEvent); // void fldEnemyUpdateEvent(fldEnemy *)
-INCLUDE_ASM(fldEnemyReleaseResrc); // void fldEnemyReleaseResrc(fldEnemyResrcHolder *)
-INCLUDE_ASM(fldEnemySetMoveFlag); // void fldEnemySetMoveFlag(fldEnemyObj *, char)
-INCLUDE_ASM(fldEnemyGetRecordField); // __int64 fldEnemyGetRecordField(fldEnemyFieldEntry *, unsigned __int16)
-INCLUDE_ASM(fldEnemyStartAppear); // __int64 fldEnemyStartAppear(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldEnemySummonUpdate); // __int64 fldEnemySummonUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldEnemyStartLeave); // __int64 fldEnemyStartLeave(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldEnemyUpdateLeave); // __int64 fldEnemyUpdateLeave(gfdTask *a1, float a2)
-INCLUDE_ASM(fldEnemySummon); // fldEnemySummon_ret_t *fldEnemySummon(gfdTask *id, unsigned __int16 ctrlType, unsigned __int16 no)
-INCLUDE_ASM(fldEnemyIsAnyActive); // bool fldEnemyIsAnyActive(gfdTask *a1)
-INCLUDE_ASM(fldEnemyLeaveSummon); // __int64 fldEnemyLeaveSummon(gfdTask *a1, int a2, int a3)
-INCLUDE_ASM(fldEnemyClearSummon); // __int64 fldEnemyClearSummon(gfdTask *a1, fldEnemyClearSlot *)
-INCLUDE_ASM(fldEnemyReleaseSummonAll); // __int64 fldEnemyReleaseSummonAll(gfdTask *a1)
-INCLUDE_ASM(fldLocalReleaseEnemies); // __int64 fldLocalReleaseEnemies(gfdTask *a1)
-INCLUDE_ASM(fldEnemySummonClipped); // __int64 fldEnemySummonClipped(gfdTask *, fldEnemyClipPos *, float)
-INCLUDE_ASM(fldEnemySummonNearPos); // __int64 fldEnemySummonNearPos(gfdTask *, _VmathVector3 *)
-INCLUDE_ASM(fldEnemySummonAtPos); // __int64 fldEnemySummonAtPos(gfdTask *, fldEnemySpawnPos *)
-INCLUDE_ASM(fldEnemyReleaseSummonByState); // __int64 fldEnemyReleaseSummonByState(gfdTask *a1)
-INCLUDE_ASM(fldMainCheckEndState); // __int64 fldMainCheckEndState(fldMainCheckWaitTask *)
-INCLUDE_ASM(fldEmyBaseSummonUpdateFsm); // __int64 fldEmyBaseSummonUpdateFsm(__int64 a1, long double a2)
+INCLUDE_ASM(fldEnemyVoiceStart);
+INCLUDE_ASM(fldGreetingTaskUpdate);
+INCLUDE_ASM(fldEnemyVoiceDestroy);
+INCLUDE_ASM(fldEPLSetResource);
+INCLUDE_ASM(fldEmyBaseGreetStop);
+INCLUDE_ASM(fldEmyBaseGreetActive);
+INCLUDE_ASM(fldEmyBaseGreetEnd);
+INCLUDE_ASM(fldSupportMsgStop);
+INCLUDE_ASM(fldEnemyInfoInit);
+INCLUDE_ASM(fldEnemyFindKamenEyeNode);
+INCLUDE_ASM(fldEnemyInfoRelease);
+INCLUDE_ASM(fldEnemyResrcSetup);
+INCLUDE_ASM(fldEnemyResrcRelease);
+INCLUDE_ASM(fldEnemyMoveUpdate);
+s32 fldEnemyCheckEnable(fldEnemyEnableUnit *a0)
+{
+    return (a0->flags >> 1) & 1;
+}
+
+INCLUDE_ASM(fldEnemyUpdateAlertState);
+INCLUDE_ASM(fldEnemyAnimUpdate);
+INCLUDE_ASM(fldEnemyUpdateDetect);
+INCLUDE_ASM(fldEnemySetAdditionalAnimWeight);
+INCLUDE_ASM(searchEnemyTargetFromPos);
+INCLUDE_ASM(fldEnemySetMoveEnable);
+INCLUDE_ASM(fldEnemySetWaitAll);
+INCLUDE_ASM(fldEnemySetInOutState);
+INCLUDE_ASM(fldEnemyCheckSummon);
+INCLUDE_ASM(fldEnemyResetState);
+INCLUDE_ASM(fldEnemySetInOut);
+#ifdef NON_MATCHING
+// 5/6 words differ
+void fldEnemySetOrnament(fldEnemyObj *a0, char a1)
+{
+    u32 flags = (u16)a0->flags & 0xFDFF;
+    u32 bit = 0;
+
+    if (a1 & 1) {
+        bit = 512;
+    }
+    a0->flags = flags | bit;
+}
+#else
+INCLUDE_ASM(fldEnemySetOrnament);
+#endif
+
+#ifdef NON_MATCHING
+// 1/3 words differ
+s64 fldEnemyCheckKillFlag(fldEnemyFlagUnit *a0)
+{
+    return (a0->flags >> 1) & 1;
+}
+#else
+INCLUDE_ASM(fldEnemyCheckKillFlag);
+#endif
+
+INCLUDE_ASM(fldEnemyHideNearSymbol);
+INCLUDE_ASM(fldEnemyCheckSight);
+INCLUDE_ASM(fldEnemyResetStateAll);
+INCLUDE_ASM(fldEnemyCheckNoticeFlag);
+INCLUDE_ASM(fldEnemySetStateByFade);
+INCLUDE_ASM(fldEnemyUpdateAll);
+INCLUDE_ASM(fldEnemyUpdate);
+INCLUDE_ASM(fldEnemyCheckNearSymbol);
+INCLUDE_ASM(fldEnemyCheckFindRange);
+INCLUDE_ASM(fldEnemyCheckCondition);
+INCLUDE_ASM(fldEnemyCheckPosVisible);
+INCLUDE_ASM(fldEnemySetNoticeState);
+INCLUDE_ASM(fldEnemyCheckViewArea);
+INCLUDE_ASM(fldEnemyGetInitPathRatio);
+INCLUDE_ASM(fldEnemyCheckLayoutEnable);
+INCLUDE_ASM(fldEnemySetLayoutEnable);
+INCLUDE_ASM(fldEnemyCheckTypeBit);
+INCLUDE_ASM(fldEnemySetTypeBit);
+s32 fldEnemyGetEvtEncountNo(fldEnemyEncountEvt *a0)
+{
+    return (a0->encountFlags >> 2) & 1;
+}
+
+INCLUDE_ASM(fldEnemySetEvtEncountNo);
+s32 fldEnemyGetEncountNo(fldEnemyNoEncount *a0)
+{
+    return (a0->encountFlags >> 3) & 1;
+}
+
+INCLUDE_ASM(fldEnemySetEncountNo);
+bool fldEnemyCheckSummonFlag(fldEnemyViewFlags *a0)
+{
+    return (a0->flags >> 4) & 1;
+}
+
+INCLUDE_ASM(fldEnemySetTypeFlag);
+bool fldEnemyCheckDungeonFlag(fldEmyLayout_t *a1)
+{
+    return ((u8)a1->type >> 5) & 1;
+}
+
+INCLUDE_ASM(fldEnemySetStateFlag);
+bool fldEnemyCheckLinkFlag(fldEnemyLinkFlags *a0)
+{
+    return (a0->flags >> 6) & 1;
+}
+
+INCLUDE_ASM(fldEnemySetProhibitFlag);
+INCLUDE_ASM(fldEnemyCheckActive);
+f32 fldEnemyGetBodyRadius(fldEnemyBody * a0)
+{
+    return a0->scale;
+}
+
+INCLUDE_ASM(fldEnemyGetScale);
+INCLUDE_ASM(fldEnemyGetCollisRadius);
+INCLUDE_ASM(fldEnemyGetCollisHeight);
+INCLUDE_ASM(fldEnemySetColor);
+INCLUDE_ASM(fldEnemyCheckLockOnEnable);
+INCLUDE_ASM(fldEnemyCheckWalk);
+INCLUDE_ASM(fldEnemyCheckStateChase);
+INCLUDE_ASM(fldEnemyCheckStateSearch);
+INCLUDE_ASM(fldEnemyCheckVision);
+INCLUDE_ASM(fldEnemyCheckStateIdle);
+INCLUDE_ASM(fldEnemyCheckStateActive);
+INCLUDE_ASM(fldEnemyCheckLinkState);
+INCLUDE_ASM(fldEnemyCheckStateHold);
+INCLUDE_ASM(fldEnemySetPause);
+INCLUDE_ASM(fldEnemyUpdateWait);
+INCLUDE_ASM(fldEnemySetHoldFlag);
+INCLUDE_ASM(fldEnemyCheckHoldFlag);
+INCLUDE_ASM(fldEnemySetGlance);
+INCLUDE_ASM(fldEnemyDispatchTable);
+INCLUDE_ASM(fldEnemyTryRelease);
+INCLUDE_ASM(fldEnemySetValue);
+INCLUDE_ASM(fldEnemyDispatchData);
+INCLUDE_ASM(fldEnemySetSummon);
+INCLUDE_ASM(fldEnemyResetEncount);
+INCLUDE_ASM(fldEnemySetSummonLife);
+INCLUDE_ASM(fldEnemyUpdateEvent);
+INCLUDE_ASM(fldEnemyReleaseResrc);
+INCLUDE_ASM(fldEnemySetMoveFlag);
+INCLUDE_ASM(fldEnemyGetRecordField);
+INCLUDE_ASM(fldEnemyStartAppear);
+INCLUDE_ASM(fldEnemySummonUpdate);
+INCLUDE_ASM(fldEnemyStartLeave);
+INCLUDE_ASM(fldEnemyUpdateLeave);
+INCLUDE_ASM(fldEnemySummon);
+INCLUDE_ASM(fldEnemyIsAnyActive);
+INCLUDE_ASM(fldEnemyLeaveSummon);
+INCLUDE_ASM(fldEnemyClearSummon);
+INCLUDE_ASM(fldEnemyReleaseSummonAll);
+INCLUDE_ASM(fldLocalReleaseEnemies);
+INCLUDE_ASM(fldEnemySummonClipped);
+INCLUDE_ASM(fldEnemySummonNearPos);
+INCLUDE_ASM(fldEnemySummonAtPos);
+INCLUDE_ASM(fldEnemyReleaseSummonByState);
+INCLUDE_ASM(fldMainCheckEndState);
+INCLUDE_ASM(fldEmyBaseSummonUpdateFsm);

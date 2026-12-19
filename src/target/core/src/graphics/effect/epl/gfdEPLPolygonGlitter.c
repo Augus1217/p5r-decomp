@@ -1,24 +1,57 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLPolygonGlitter.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
 
-INCLUDE_ASM(gfdEPLPolygonGlitterCreate); // __int64 gfdEPLPolygonGlitterCreate(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdEPLPolygonGlitterAlloc); // gfdEPLPolygonGlitter *gfdEPLPolygonGlitterAlloc(unsigned int type, void *pParams)
-INCLUDE_ASM(gfdEPLPolygonGlitterRelease); // __int64 gfdEPLPolygonGlitterRelease(gfdEPLPolygonGlitter *)
-INCLUDE_ASM(gfdEPLPolygonGlitterClone); // gfdEPLPolygonGlitter *gfdEPLPolygonGlitterClone(gfdEPLPolygonGlitter *pSrc)
-INCLUDE_ASM(gfdEPLPolygonGlitterUpdate); // void gfdEPLPolygonGlitterUpdate(gfdEPLPolygonGlitter *pPolyGlitter, float deltaTime)
-INCLUDE_ASM(gfdEPLPolygonGlitterRender); // void gfdEPLPolygonGlitterRender(unsigned int prioGrp, gfdEPLPolygonGlitter *pPolyGlitter)
-INCLUDE_ASM(gfdEPLPolygonGlitterSetTransform); // void gfdEPLPolygonGlitterSetTransform(gfdEPLPolygonGlitter *pPolyGlitter, _VmathMatrix4 *pMat)
-INCLUDE_ASM(gfdEPLPolygonGlitterSetScale); // void gfdEPLPolygonGlitterSetScale(gfdEPLPolygonGlitter *pPolyGlitter, _VmathVector3 *pScl)
-INCLUDE_ASM(gfdEPLPolygonGlitterSetColor); // void gfdEPLPolygonGlitterSetColor(gfdEPLPolygonGlitter *pPolyGlitter, unsigned int color)
-INCLUDE_ASM(gfdEPLPolygonFlashReset); // void gfdEPLPolygonFlashReset(gfdEPLPolygonFlash *pPolyFlash)
-INCLUDE_ASM(gfdEPLPolygonGlitterGetTypeMax); // unsigned int gfdEPLPolygonGlitterGetTypeMax()
-INCLUDE_ASM(gfdEPLPolygonGlitterGetName); // char *gfdEPLPolygonGlitterGetName(unsigned int type)
-INCLUDE_ASM(gfdEPLPolygonGlitterSetAsset); // void gfdEPLPolygonGlitterSetAsset(gfdEPLPolygonGlitter *pPolyGlitter, gfdAsset *pAsset, unsigned int slot)
-INCLUDE_ASM(gfdEPLPolygonGlitterGetAsset); // gfdAsset *gfdEPLPolygonGlitterGetAsset(gfdEPLPolygonGlitter *pPolyGlitter, unsigned int slot)
-INCLUDE_ASM(gfdEPLPolygonGlitterStreamRead); // gfdEPLPolygonGlitter *gfdEPLPolygonGlitterStreamRead(gfdStream *)
-INCLUDE_ASM(gfdEPLPolygonGlitterStreamWrite); // __int64 gfdEPLPolygonGlitterStreamWrite(gfdStream *, gfdEPLPolygonGlitter *)
-INCLUDE_ASM(gfdEPLPolygonGlitterSetParameter); // void gfdEPLPolygonGlitterSetParameter(gfdEPLPolygonGlitter *pPolyGlitter, void *pParams)
-INCLUDE_ASM(gfdEPLPolygonGlitterGetParameter); // void *gfdEPLPolygonGlitterGetParameter(gfdEPLPolygonGlitter *pPolyGlitter)
-INCLUDE_ASM(gfdEPLPolygonGlitterApplyKey); // void gfdEPLPolygonGlitterApplyKey(gfdEPLPolygonGlitter *pPolyGlitter, gfdKeyTrack *pKey)
-INCLUDE_ASM(gfdEPLPolygonGlitterSetDirty); // void gfdEPLPolygonGlitterSetDirty(gfdEPLPolygonGlitter *pPolyGlitter)
-INCLUDE_ASM(gfdEPLMeshInit); // unsigned int gfdEPLMeshInit(gfdEPLMeshEmitter *, float *, unsigned int, float)
+INCLUDE_ASM(gfdEPLPolygonGlitterCreate);
+INCLUDE_ASM(gfdEPLPolygonGlitterAlloc);
+INCLUDE_ASM(gfdEPLPolygonGlitterRelease);
+INCLUDE_ASM(gfdEPLPolygonGlitterClone);
+INCLUDE_ASM(gfdEPLPolygonGlitterUpdate);
+INCLUDE_ASM(gfdEPLPolygonGlitterRender);
+INCLUDE_ASM(gfdEPLPolygonGlitterSetTransform);
+INCLUDE_ASM(gfdEPLPolygonGlitterSetScale);
+void gfdEPLPolygonGlitterSetColor(gfdEPLPolygonGlitter * pPolyFlash, u32 color)
+{
+    pPolyFlash->rgba = color;
+}
+
+INCLUDE_ASM(gfdEPLPolygonFlashReset);
+u32 gfdEPLPolygonGlitterGetTypeMax()
+{
+    return 5;
+}
+
+INCLUDE_ASM(gfdEPLPolygonGlitterGetName);
+void gfdEPLPolygonGlitterSetAsset(gfdEPLPolygonGlitter *pPolyGlitter, gfdAsset *pAsset, u32 slot)
+{
+    if (pPolyGlitter->material)
+    {
+        gfdEPLMaterialRelease(pPolyGlitter->material);
+        pPolyGlitter->material = NULL;
+    }
+    if (pAsset)
+    {
+        pPolyGlitter->material = gfdEPLMaterialCreate(pAsset);
+    }
+}
+
+INCLUDE_ASM(gfdEPLPolygonGlitterGetAsset);
+INCLUDE_ASM(gfdEPLPolygonGlitterStreamRead);
+INCLUDE_ASM(gfdEPLPolygonGlitterStreamWrite);
+void gfdEPLPolygonGlitterSetParameter(gfdEPLPolygonGlitter *pPolyGlitter, void *pParams)
+{
+    s32 size = gfdEPLParameterGetSize(pPolyGlitter->params);
+
+    gfdEPLParameterRelease(pPolyGlitter->params);
+    pPolyGlitter->params = gfdEPLParameterCreate(pParams, size);
+}
+
+INCLUDE_ASM(gfdEPLPolygonGlitterGetParameter);
+INCLUDE_ASM(gfdEPLPolygonGlitterApplyKey);
+void gfdEPLPolygonGlitterSetDirty(gfdEPLPolygonGlitter * pPolyFlash)
+{
+    pPolyFlash->dirty |= 0x80000000;
+}
+
+INCLUDE_ASM(gfdEPLMeshInit);

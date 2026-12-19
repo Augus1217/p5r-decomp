@@ -1,194 +1,228 @@
 #include "include_asm.h"
 #include "app/data/datGlobal.h"
 
-INCLUDE_ASM(datGlobalRecordCopy); // __int64 datGlobalRecordCopy(__int64 a1, __int64 a2)
-INCLUDE_ASM(datGlobalRecordInit); // void datGlobalRecordInit(datGlobalRecord *, _BYTE *)
-INCLUDE_ASM(datGlobalRecordFromName); // void datGlobalRecordFromName(datGlobalRecordCopy_t *, datGlobalNameSrc *)
-INCLUDE_ASM(datGlobalNameLoad); // void datGlobalNameLoad(datGlobalNameBlock *, datGlobalSaveRecord *)
-INCLUDE_ASM(datGetPlayerUnit); // datUnit *datGetPlayerUnit(unsigned __int16 pcID)
-INCLUDE_ASM(datGetPartyID); // unsigned __int16 datGetPartyID(int index)
-INCLUDE_ASM(datGetPartyIndex); // int datGetPartyIndex(unsigned __int16 pcID)
-INCLUDE_ASM(datSetPartyID); // void datSetPartyID(int index, __int16 id)
-INCLUDE_ASM(datIsPartyExists); // char datIsPartyExists(__int16 id)
-INCLUDE_ASM(datGetPartyBlank); // int datGetPartyBlank()
-INCLUDE_ASM(datIsJoinInBattle); // char datIsJoinInBattle(__int16 id)
-INCLUDE_ASM(datGetItemBag); // datItemBag *datGetItemBag()
-INCLUDE_ASM(datGetAnalyze); // datAnalyze *datGetAnalyze()
-INCLUDE_ASM(datGetMoney); // unsigned int datGetMoney()
-INCLUDE_ASM(datSetMoney); // void datSetMoney(unsigned int money)
-INCLUDE_ASM(datAddMoney); // unsigned int datAddMoney(int add)
-INCLUDE_ASM(datPersonaBookGetFlag); // __int64 datPersonaBookGetFlag(__int64 a1)
-INCLUDE_ASM(datRegistPersonaBook); // void datRegistPersonaBook(datPersonaWork *pWork)
-INCLUDE_ASM(datClearPersonaBook); // void datClearPersonaBook()
-INCLUDE_ASM(datGetPersonaBook); // datPersonaWork *datGetPersonaBook(unsigned __int16 id)
-INCLUDE_ASM(datGlobalIsLangCompatible); // __int64 datGlobalIsLangCompatible(__int64 a1)
-INCLUDE_ASM(datGlobalGetLastName); // const char *datGlobalGetLastName()
-INCLUDE_ASM(datGlobalGetFirstName); // __int64 datGlobalGetFirstName()
-INCLUDE_ASM(datGlobalGetSecondName); // __int64 datGlobalGetSecondName()
-INCLUDE_ASM(datGlobalGetSaveFirstName); // __int64 datGlobalGetSaveFirstName()
-INCLUDE_ASM(datGlobalGetSaveSecondName); // __int64 datGlobalGetSaveSecondName()
-INCLUDE_ASM(datSetHeroName); // void datSetHeroName(datGlobalHeroNamePart *pFirst, datGlobalHeroNamePart *pLast, const char *pName)
-INCLUDE_ASM(datGlobalGetHeroNamePtr); // __int64 datGlobalGetHeroNamePtr()
-INCLUDE_ASM(datGlobalGetHeroNameText); // __int64 datGlobalGetHeroNameText()
-INCLUDE_ASM(datGlobalSetNameEntry); // __int64 datGlobalSetNameEntry(__int64 a1, __int64 a2)
-INCLUDE_ASM(datGlobalBackup); // __int64 datGlobalBackup()
-INCLUDE_ASM(datGlobalRestore); // __int64 datGlobalRestore(__int64 a1)
-INCLUDE_ASM(datGlobalIsSlotFlagClear); // __int64 datGlobalIsSlotFlagClear()
-INCLUDE_ASM(datGlobalGetLangId); // __int64 datGlobalGetLangId()
-INCLUDE_ASM(datGlobalIsSlotFlagClear2); // __int64 datGlobalIsSlotFlagClear2()
-INCLUDE_ASM(datGlobalGetSlotLangId); // __int64 datGlobalGetSlotLangId()
-INCLUDE_ASM(datGlobalGetQuestWork); // cmpQuestWork *datGlobalGetQuestWork()
-INCLUDE_ASM(datGlobalGetPublicShopStock); // fclPublicShopStock *datGlobalGetPublicShopStock()
-INCLUDE_ASM(datGlobalGetPublicShopBuy); // fclPublicShopBuy *datGlobalGetPublicShopBuy()
-INCLUDE_ASM(datGlobalGetSchedulerWork); // datGlobal_8812F0_ret_t *datGlobalGetSchedulerWork()
-INCLUDE_ASM(datGetChatWork); // cmmChatWork *datGetChatWork()
-INCLUDE_ASM(datGlobalGetLocalSave); // datLocalWork *datGlobalGetLocalSave()
-INCLUDE_ASM(datGlobalGetStamp); // fldStamp *datGlobalGetStamp()
-INCLUDE_ASM(datGlobalGetTrophy); // scrTrophy *datGlobalGetTrophy()
-INCLUDE_ASM(datGlobalGetSkillCardCopy); // __int64 datGlobalGetSkillCardCopy()
-INCLUDE_ASM(datGlobalGetChallengeExt); // __int64 datGlobalGetChallengeExt()
-INCLUDE_ASM(datGlobalGetPlayTime); // __int64 datGlobalGetPlayTime()
-INCLUDE_ASM(datGlobalSetPlayTime); // void datGlobalSetPlayTime(__int64)
-INCLUDE_ASM(datGlobalGetUnitFirstWord); // int datGlobalGetUnitFirstWord(datUnit *)
-INCLUDE_ASM(datGlobalSetUnitFirstWord); // void datGlobalSetUnitFirstWord(datUnit *a1, __int16 a2)
-INCLUDE_ASM(datGlobalGetUnitSecondWord); // int datGlobalGetUnitSecondWord(datUnit *)
-INCLUDE_ASM(datGlobalSetUnitSecondWord); // void datGlobalSetUnitSecondWord(datUnit *a1, __int16 a2)
-INCLUDE_ASM(datGlobalGetMiscWord); // __int64 datGlobalGetMiscWord()
-INCLUDE_ASM(datGlobalSetMiscWord); // void datGlobalSetMiscWord(__int64)
-INCLUDE_ASM(datGlobalSetMiscDwordFirst); // void datGlobalSetMiscDwordFirst(__int64)
-INCLUDE_ASM(datGlobalGetMiscDwordSecond); // __int64 datGlobalGetMiscDwordSecond()
-INCLUDE_ASM(datGlobalSetMiscDwordSecond); // void datGlobalSetMiscDwordSecond(__int64)
-INCLUDE_ASM(datGlobalClearMiscSaveData); // __int64 datGlobalClearMiscSaveData()
-INCLUDE_ASM(datGlobalGetNetAction); // __int64 datGlobalGetNetAction()
-INCLUDE_ASM(datGetCustomTypeTable); // __int64 datGetCustomTypeTable()
-INCLUDE_ASM(datGlobalGetSdlScheduler); // __int64 datGlobalGetSdlScheduler()
-INCLUDE_ASM(datGlobalGetChallengeRecords); // btlChallengeRecord *datGlobalGetChallengeRecords()
-INCLUDE_ASM(datInitialize); // void datInitialize()
-INCLUDE_ASM(datGlobalBuildShopStock); // void datGlobalBuildShopStock(void *)
-INCLUDE_ASM(datSetCounter); // void datSetCounter(int cntNo, int n)
-INCLUDE_ASM(datGlobalNameInit); // void datGlobalNameInit(datGlobalName *)
-INCLUDE_ASM(datGlobalSaveTemporary); // void datGlobalSaveTemporary()
-INCLUDE_ASM(datGetFlag); // char datGetFlag(int flagNo)
-INCLUDE_ASM(datSetFlag); // void datSetFlag(int flagNo, char b)
-INCLUDE_ASM(datGlobalGetValue); // __int64 datGlobalGetValue(_DWORD)
-INCLUDE_ASM(datGlobalCounterInc); // __int64 datGlobalCounterInc(__int64 a1)
-INCLUDE_ASM(datGlobalCounterDec); // void datGlobalCounterDec(int)
-INCLUDE_ASM(datGlobalGetCmmWork); // cmmWork_s *datGlobalGetCmmWork()
-INCLUDE_ASM(datGlobalGetCmmCommon); // __int64 datGlobalGetCmmCommon()
-INCLUDE_ASM(datGlobalGetNetNewsPaper); // datGlobal_882400_ret_t *datGlobalGetNetNewsPaper()
-INCLUDE_ASM(datGetArbeit); // fclArbeitWork *datGetArbeit()
-INCLUDE_ASM(datGlobalGetNpcBit); // bool datGlobalGetNpcBit(int id)
-INCLUDE_ASM(datGlobalSetNpcBit); // void datGlobalSetNpcBit(int id, bool on)
-INCLUDE_ASM(datGlobalGetNpcQuest); // __int64 datGlobalGetNpcQuest(int index)
-INCLUDE_ASM(datGlobalNpcQuestStart); // void datGlobalNpcQuestStart(int id)
-INCLUDE_ASM(datGlobalNpcQuestEnd); // void datGlobalNpcQuestEnd(int id)
-INCLUDE_ASM(datClearCounterAll); // void datClearCounterAll()
-INCLUDE_ASM(datGlobalStorePlayer); // __int64 datGlobalStorePlayer(unsigned int version, __int16 slot, unsigned __int8 *dst)
-INCLUDE_ASM(datGlobalLoadPlayer); // __int64 datGlobalLoadPlayer(unsigned int, __int16, datGlobalPlayerBuffer *)
-INCLUDE_ASM(datGlobalStoreParty); // unsigned __int16 *datGlobalStoreParty(unsigned int version, __int16 slot, datGlobalPartyRecord *dst)
-INCLUDE_ASM(datGlobalLoadParty); // unsigned __int16 *datGlobalLoadParty(unsigned int version, __int16 slot, datGlobalPartyRecord *src)
-INCLUDE_ASM(datGlobalStoreItemBag); // __int64 datGlobalStoreItemBag(unsigned int version, __int16 slot, unsigned __int8 *dst)
-INCLUDE_ASM(datGlobalSwapItemBag); // void datGlobalSwapItemBag(unsigned __int8 *bag)
-INCLUDE_ASM(datGlobalLoadItemBag); // __int64 datGlobalLoadItemBag(unsigned int version, __int16 slot, unsigned __int8 *src)
-INCLUDE_ASM(datGlobalStoreItemBagPad); // __int64 datGlobalStoreItemBagPad(unsigned int version, __int16 flags, void *pStream)
-INCLUDE_ASM(datGlobalLoadItemBagPad); // __int64 datGlobalLoadItemBagPad(unsigned int version, __int16 flags, void *pStream)
-INCLUDE_ASM(datGlobalStoreFlag); // __int64 datGlobalStoreFlag(unsigned int version, __int16 flags, void *pStream)
-INCLUDE_ASM(datGlobalByteSwapFlag); // void datGlobalByteSwapFlag(unsigned int *)
-INCLUDE_ASM(datGlobalLoadFlag); // __int64 datGlobalLoadFlag(unsigned int version, __int16 flags, void *pStream)
-INCLUDE_ASM(datGlobalStoreCounter); // __int64 datGlobalStoreCounter(unsigned int version, __int16 flags, void *pStream)
-INCLUDE_ASM(datGlobalLoadCounter); // __int64 datGlobalLoadCounter(unsigned int version, __int16 flags, void *pStream)
-INCLUDE_ASM(datGlobalStorePersonaBook); // __int64 datGlobalStorePersonaBook(unsigned int version, __int16 flags, void *pStream)
-INCLUDE_ASM(datGlobalLoadPersonaBook); // __int64 datGlobalLoadPersonaBook(unsigned int version, __int16 flags, void *pStream)
-INCLUDE_ASM(datGlobalStoreAnalyze); // __int64 datGlobalStoreAnalyze(unsigned int version, __int16 flags, void *pStream)
-INCLUDE_ASM(datGlobalSwapAnalyze); // void datGlobalSwapAnalyze(__int64)
-INCLUDE_ASM(datGlobalLoadAnalyze); // __int64 datGlobalLoadAnalyze(unsigned int version, __int16 flags, void *pStream)
-INCLUDE_ASM(datGlobalStoreCalendar); // unsigned __int16 *datGlobalStoreCalendar(unsigned int version, __int16 flags, datGlobalCalendarBlob *pBlob)
-INCLUDE_ASM(datGlobalLoadCalendar); // __int64 datGlobalLoadCalendar(unsigned int version, __int16 flags, void *pStream)
-INCLUDE_ASM(datGlobalStoreShop); // __int64 datGlobalStoreShop(unsigned int version, __int16 flags, void *pStream)
-INCLUDE_ASM(datGlobalShopDataLoad); // __int64 datGlobalShopDataLoad(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalCmmWorkStore); // __int64 datGlobalCmmWorkStore(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalCmmWorkLoad); // _WORD *datGlobalCmmWorkLoad(unsigned int version, __int16 flags, _WORD *buf)
-INCLUDE_ASM(datGlobalPcParamStore); // unsigned __int16 *datGlobalPcParamStore(unsigned int version, __int16 flags, datGlobalPcParam *buf)
-INCLUDE_ASM(datGlobalPcParamLoad); // __int64 datGlobalPcParamLoad(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalHeroNameStore); // __int64 datGlobalHeroNameStore(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalLoad); // __int64 datGlobalLoad(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(datGlobalQuestStore); // _WORD *datGlobalQuestStore(unsigned int version, __int16 flags, _WORD *buf)
-INCLUDE_ASM(datGlobalQuestLoad); // __int64 datGlobalQuestLoad(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datPCGetPcParam); // __int16 datPCGetPcParam(__int16 id, __int16 type)
-INCLUDE_ASM(datPCGetPcParamLv); // __int16 datPCGetPcParamLv(__int16 type)
-INCLUDE_ASM(datPCCnvPcParamLv); // __int16 datPCCnvPcParamLv(__int16 type, __int16 param)
-INCLUDE_ASM(datGlobalPcParamExpSum); // unsigned int datGlobalPcParamExpSum(__int16 pcId, int count)
-INCLUDE_ASM(datGlobalPcParamExpSumExceptLast); // unsigned int datGlobalPcParamExpSumExceptLast(__int16 pcId, int count)
-INCLUDE_ASM(datPCSetPcParam); // void datPCSetPcParam(__int16 id, __int16 type, __int16 num)
-INCLUDE_ASM(datStore_shop); // __int64 datStore_shop(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(datLoad_shop); // __int64 datLoad_shop(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(datGlobalConvertLegacyShopStock); // __int64 datGlobalConvertLegacyShopStock(__int64 a1, __int64 a2)
-INCLUDE_ASM(datGlobalFclShopBuyStore); // __int64 datGlobalFclShopBuyStore(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalFclShopBuyLoad); // __int64 datGlobalFclShopBuyLoad(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalSchedulerStore); // __int64 datGlobalSchedulerStore(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalSchedulerLoad); // __int64 datGlobalSchedulerLoad(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalStoreCmmChat); // __int64 datGlobalStoreCmmChat(unsigned int version, __int16 flags, void *pStream)
-INCLUDE_ASM(datGlobalLoadCmmChat); // __int64 datGlobalLoadCmmChat(unsigned int, __int16, void *)
-INCLUDE_ASM(datGlobalNpcBitStore); // __int64 datGlobalNpcBitStore(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalNpcBitLoad); // __int64 datGlobalNpcBitLoad(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalNpcQuestStore); // __int64 datGlobalNpcQuestStore(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalNpcQuestLoad); // __int64 datGlobalNpcQuestLoad(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalPanelStore); // __int64 datGlobalPanelStore(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalPanelByteSwap); // void datGlobalPanelByteSwap(unsigned int *buf)
-INCLUDE_ASM(datGlobalPanelLoad); // __int64 datGlobalPanelLoad(unsigned int version, __int16 flags, __int64 buf)
-INCLUDE_ASM(datGlobalFldLocalStore); // __int64 datGlobalFldLocalStore(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalFldLocalLoad); // __int64 datGlobalFldLocalLoad(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalPlayTimeStore); // __int64 datGlobalPlayTimeStore(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalPlayTimeLoad); // __int64 datGlobalPlayTimeLoad(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalCmmCommonStore); // __int64 datGlobalCmmCommonStore(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalCmmCommonLoad); // __int64 datGlobalCmmCommonLoad(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalNetNewsPaperStore); // __int64 datGlobalNetNewsPaperStore(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalNetNewsPaperLoad); // __int64 datGlobalNetNewsPaperLoad(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalFclArbeitStore); // __int64 datGlobalFclArbeitStore(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalFclArbeitLoad); // __int64 datGlobalFclArbeitLoad(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalScrTrophyStore); // __int64 datGlobalScrTrophyStore(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalScrTrophyLoad); // __int64 datGlobalScrTrophyLoad(unsigned int, __int16, datGlobalTrophyRecord *)
-INCLUDE_ASM(datGlobalFclSkillCardStore); // __int64 datGlobalFclSkillCardStore(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalFclSkillCardLoad); // __int64 datGlobalFclSkillCardLoad(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datStoreChallengeExt); // __int64 datStoreChallengeExt(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(datLoadChallengeExt); // __int64 datLoadChallengeExt(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(datGlobalMiscSaveStore); // __int64 datGlobalMiscSaveStore(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalMiscSaveSwap); // void datGlobalMiscSaveSwap(__int64)
-INCLUDE_ASM(datGlobalMiscSaveLoad); // __int64 datGlobalMiscSaveLoad(unsigned int, __int16, void *)
-INCLUDE_ASM(datGlobalCasinoStore); // __int64 datGlobalCasinoStore(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalCasinoLoad); // __int64 datGlobalCasinoLoad(unsigned int saveVersion, __int16 flags, void *pBuf)
-INCLUDE_ASM(datGlobalSoundAppStore); // unsigned __int8 *datGlobalSoundAppStore(unsigned int version, unsigned int flags, unsigned __int8 *buf)
-INCLUDE_ASM(datGlobalSoundAppLoad); // unsigned __int8 *datGlobalSoundAppLoad(unsigned int version, unsigned int flags, unsigned __int8 *buf)
-INCLUDE_ASM(datGlobalLoadNetAction); // void *datGlobalLoadNetAction(unsigned int index, unsigned int flags, void *pDst)
-INCLUDE_ASM(datGlobalStoreNetAction); // void *datGlobalStoreNetAction(unsigned int index, unsigned int flags, void *pSrc)
-INCLUDE_ASM(datGlobalFldStampStore); // unsigned __int8 *datGlobalFldStampStore(unsigned int version, unsigned int flags, unsigned __int8 *buf)
-INCLUDE_ASM(datGlobalFldStampLoad); // unsigned __int8 *datGlobalFldStampLoad(unsigned int version, unsigned int flags, unsigned __int8 *buf)
-INCLUDE_ASM(datGlobalLoadStampPad); // unsigned __int8 *datGlobalLoadStampPad(unsigned int index, __int64 flags, unsigned __int8 *pDst)
-INCLUDE_ASM(datGlobalStoreStampPad); // unsigned __int8 *datGlobalStoreStampPad(unsigned int index, __int64 flags, unsigned __int8 *pSrc)
-INCLUDE_ASM(datGlobalSchedulerStore_0); // unsigned __int8 *datGlobalSchedulerStore_0(unsigned int version, unsigned int flags, unsigned __int8 *buf)
-INCLUDE_ASM(datGlobalSchedulerLoad_0); // unsigned __int8 *datGlobalSchedulerLoad_0(unsigned int version, unsigned int flags, unsigned __int8 *buf)
-INCLUDE_ASM(datGlobalChallengeStore); // unsigned __int8 *datGlobalChallengeStore(unsigned int version, unsigned int flags, unsigned __int8 *buf)
-INCLUDE_ASM(datGlobalChallengeLoad); // unsigned __int8 *datGlobalChallengeLoad(unsigned int version, unsigned int flags, unsigned __int8 *buf)
-INCLUDE_ASM(datGlobalStoreBackup); // void datGlobalStoreBackup(unsigned __int16 slot)
-INCLUDE_ASM(datGlobalLoadBackup); // void datGlobalLoadBackup(unsigned __int16 slot)
-INCLUDE_ASM(datGlobalCheckBackup); // char datGlobalCheckBackup(unsigned __int16 slot)
-INCLUDE_ASM(datGlobalClearBackup); // void datGlobalClearBackup(unsigned __int16 slot)
-INCLUDE_ASM(datFreeBackupSlots); // __int64 datFreeBackupSlots()
-INCLUDE_ASM(datGlobalBackupSave); // __int64 datGlobalBackupSave()
-INCLUDE_ASM(datGlobalBackupLoad); // __int64 datGlobalBackupLoad()
-INCLUDE_ASM(datFreeBuffer); // __int64 datFreeBuffer()
-INCLUDE_ASM(datGlobalLoadTemporary); // __int64 datGlobalLoadTemporary()
-INCLUDE_ASM(datSaveSwapEntries); // void datSaveSwapEntries(_WORD *)
-INCLUDE_ASM(datGlobalByteSwapRecord); // unsigned __int16 *datGlobalByteSwapRecord(datShopStockHead *pRecord)
-INCLUDE_ASM(datGlobalSwapCmmChat); // void datGlobalSwapCmmChat(datGlobalCmmChat *)
-INCLUDE_ASM(datGlobalChallengeRecordBswap); // void datGlobalChallengeRecordBswap(datGlobalChallengeRecord *)
-INCLUDE_ASM(datGlobalDispatchValue); // __int64 datGlobalDispatchValue(unsigned __int16 id)
-INCLUDE_ASM(datGetCustomTypeName); // __int64 datGetCustomTypeName(__int64 a1)
-INCLUDE_ASM(datGlobalDispatchLookup); // __int64 datGlobalDispatchLookup(unsigned __int16 id)
-INCLUDE_ASM(datGlobalDispatchCall); // __int64 datGlobalDispatchCall(unsigned __int16 id)
-INCLUDE_ASM(datGetItemTableValue); // __int64 datGetItemTableValue(__int64 a1)
-INCLUDE_ASM(datGlobalWeaponGet); // __int64 datGlobalWeaponGet(unsigned __int16 index)
-INCLUDE_ASM(datGlobalArmorGet); // __int64 datGlobalArmorGet(unsigned __int16 index)
-INCLUDE_ASM(datGlobalAccessoryGet); // __int64 datGlobalAccessoryGet(unsigned __int16 index)
-INCLUDE_ASM(datGlobalConsumableGet); // __int64 datGlobalConsumableGet(unsigned __int16 index)
-INCLUDE_ASM(datGlobalEventGet); // __int64 datGlobalEventGet(unsigned __int16 index)
+INCLUDE_ASM(datGlobalRecordCopy);
+INCLUDE_ASM(datGlobalRecordInit);
+INCLUDE_ASM(datGlobalRecordFromName);
+INCLUDE_ASM(datGlobalNameLoad);
+INCLUDE_ASM(datGetPlayerUnit);
+INCLUDE_ASM(datGetPartyID);
+INCLUDE_ASM(datGetPartyIndex);
+INCLUDE_ASM(datSetPartyID);
+INCLUDE_ASM(datIsPartyExists);
+INCLUDE_ASM(datGetPartyBlank);
+INCLUDE_ASM(datIsJoinInBattle);
+INCLUDE_ASM(datGetItemBag);
+INCLUDE_ASM(datGetAnalyze);
+INCLUDE_ASM(datGetMoney);
+INCLUDE_ASM(datSetMoney);
+INCLUDE_ASM(datAddMoney);
+INCLUDE_ASM(datPersonaBookGetFlag);
+INCLUDE_ASM(datRegistPersonaBook);
+INCLUDE_ASM(datClearPersonaBook);
+INCLUDE_ASM(datGetPersonaBook);
+INCLUDE_ASM(datGlobalIsLangCompatible);
+INCLUDE_ASM(datGlobalGetLastName);
+INCLUDE_ASM(datGlobalGetFirstName);
+INCLUDE_ASM(datGlobalGetSecondName);
+INCLUDE_ASM(datGlobalGetSaveFirstName);
+INCLUDE_ASM(datGlobalGetSaveSecondName);
+INCLUDE_ASM(datSetHeroName);
+INCLUDE_ASM(datGlobalGetHeroNamePtr);
+INCLUDE_ASM(datGlobalGetHeroNameText);
+INCLUDE_ASM(datGlobalSetNameEntry);
+INCLUDE_ASM(datGlobalBackup);
+INCLUDE_ASM(datGlobalRestore);
+INCLUDE_ASM(datGlobalIsSlotFlagClear);
+INCLUDE_ASM(datGlobalGetLangId);
+INCLUDE_ASM(datGlobalIsSlotFlagClear2);
+INCLUDE_ASM(datGlobalGetSlotLangId);
+INCLUDE_ASM(datGlobalGetQuestWork);
+INCLUDE_ASM(datGlobalGetPublicShopStock);
+INCLUDE_ASM(datGlobalGetPublicShopBuy);
+INCLUDE_ASM(datGlobalGetSchedulerWork);
+INCLUDE_ASM(datGetChatWork);
+INCLUDE_ASM(datGlobalGetLocalSave);
+INCLUDE_ASM(datGlobalGetStamp);
+INCLUDE_ASM(datGlobalGetTrophy);
+INCLUDE_ASM(datGlobalGetSkillCardCopy);
+INCLUDE_ASM(datGlobalGetChallengeExt);
+INCLUDE_ASM(datGlobalGetPlayTime);
+INCLUDE_ASM(datGlobalSetPlayTime);
+INCLUDE_ASM(datGlobalGetUnitFirstWord);
+INCLUDE_ASM(datGlobalSetUnitFirstWord);
+INCLUDE_ASM(datGlobalGetUnitSecondWord);
+INCLUDE_ASM(datGlobalSetUnitSecondWord);
+INCLUDE_ASM(datGlobalGetMiscWord);
+INCLUDE_ASM(datGlobalSetMiscWord);
+INCLUDE_ASM(datGlobalSetMiscDwordFirst);
+INCLUDE_ASM(datGlobalGetMiscDwordSecond);
+INCLUDE_ASM(datGlobalSetMiscDwordSecond);
+INCLUDE_ASM(datGlobalClearMiscSaveData);
+INCLUDE_ASM(datGlobalGetNetAction);
+INCLUDE_ASM(datGetCustomTypeTable);
+INCLUDE_ASM(datGlobalGetSdlScheduler);
+INCLUDE_ASM(datGlobalGetChallengeRecords);
+INCLUDE_ASM(datInitialize);
+INCLUDE_ASM(datGlobalBuildShopStock);
+INCLUDE_ASM(datSetCounter);
+INCLUDE_ASM(datGlobalNameInit);
+INCLUDE_ASM(datGlobalSaveTemporary);
+INCLUDE_ASM(datGetFlag);
+INCLUDE_ASM(datSetFlag);
+INCLUDE_ASM(datGlobalGetValue);
+INCLUDE_ASM(datGlobalCounterInc);
+INCLUDE_ASM(datGlobalCounterDec);
+INCLUDE_ASM(datGlobalGetCmmWork);
+INCLUDE_ASM(datGlobalGetCmmCommon);
+INCLUDE_ASM(datGlobalGetNetNewsPaper);
+INCLUDE_ASM(datGetArbeit);
+INCLUDE_ASM(datGlobalGetNpcBit);
+INCLUDE_ASM(datGlobalSetNpcBit);
+INCLUDE_ASM(datGlobalGetNpcQuest);
+INCLUDE_ASM(datGlobalNpcQuestStart);
+INCLUDE_ASM(datGlobalNpcQuestEnd);
+INCLUDE_ASM(datClearCounterAll);
+INCLUDE_ASM(datGlobalStorePlayer);
+INCLUDE_ASM(datGlobalLoadPlayer);
+INCLUDE_ASM(datGlobalStoreParty);
+INCLUDE_ASM(datGlobalLoadParty);
+INCLUDE_ASM(datGlobalStoreItemBag);
+INCLUDE_ASM(datGlobalSwapItemBag);
+INCLUDE_ASM(datGlobalLoadItemBag);
+INCLUDE_ASM(datGlobalStoreItemBagPad);
+INCLUDE_ASM(datGlobalLoadItemBagPad);
+INCLUDE_ASM(datGlobalStoreFlag);
+INCLUDE_ASM(datGlobalByteSwapFlag);
+INCLUDE_ASM(datGlobalLoadFlag);
+INCLUDE_ASM(datGlobalStoreCounter);
+INCLUDE_ASM(datGlobalLoadCounter);
+INCLUDE_ASM(datGlobalStorePersonaBook);
+INCLUDE_ASM(datGlobalLoadPersonaBook);
+INCLUDE_ASM(datGlobalStoreAnalyze);
+INCLUDE_ASM(datGlobalSwapAnalyze);
+INCLUDE_ASM(datGlobalLoadAnalyze);
+INCLUDE_ASM(datGlobalStoreCalendar);
+INCLUDE_ASM(datGlobalLoadCalendar);
+INCLUDE_ASM(datGlobalStoreShop);
+INCLUDE_ASM(datGlobalShopDataLoad);
+INCLUDE_ASM(datGlobalCmmWorkStore);
+INCLUDE_ASM(datGlobalCmmWorkLoad);
+INCLUDE_ASM(datGlobalPcParamStore);
+INCLUDE_ASM(datGlobalPcParamLoad);
+INCLUDE_ASM(datGlobalHeroNameStore);
+INCLUDE_ASM(datGlobalLoad);
+INCLUDE_ASM(datGlobalQuestStore);
+INCLUDE_ASM(datGlobalQuestLoad);
+INCLUDE_ASM(datPCGetPcParam);
+INCLUDE_ASM(datPCGetPcParamLv);
+INCLUDE_ASM(datPCCnvPcParamLv);
+INCLUDE_ASM(datGlobalPcParamExpSum);
+INCLUDE_ASM(datGlobalPcParamExpSumExceptLast);
+INCLUDE_ASM(datPCSetPcParam);
+INCLUDE_ASM(datStore_shop);
+INCLUDE_ASM(datLoad_shop);
+INCLUDE_ASM(datGlobalConvertLegacyShopStock);
+INCLUDE_ASM(datGlobalFclShopBuyStore);
+INCLUDE_ASM(datGlobalFclShopBuyLoad);
+INCLUDE_ASM(datGlobalSchedulerStore);
+INCLUDE_ASM(datGlobalSchedulerLoad);
+INCLUDE_ASM(datGlobalStoreCmmChat);
+INCLUDE_ASM(datGlobalLoadCmmChat);
+INCLUDE_ASM(datGlobalNpcBitStore);
+INCLUDE_ASM(datGlobalNpcBitLoad);
+INCLUDE_ASM(datGlobalNpcQuestStore);
+INCLUDE_ASM(datGlobalNpcQuestLoad);
+INCLUDE_ASM(datGlobalPanelStore);
+INCLUDE_ASM(datGlobalPanelByteSwap);
+INCLUDE_ASM(datGlobalPanelLoad);
+INCLUDE_ASM(datGlobalFldLocalStore);
+INCLUDE_ASM(datGlobalFldLocalLoad);
+INCLUDE_ASM(datGlobalPlayTimeStore);
+INCLUDE_ASM(datGlobalPlayTimeLoad);
+INCLUDE_ASM(datGlobalCmmCommonStore);
+INCLUDE_ASM(datGlobalCmmCommonLoad);
+INCLUDE_ASM(datGlobalNetNewsPaperStore);
+INCLUDE_ASM(datGlobalNetNewsPaperLoad);
+INCLUDE_ASM(datGlobalFclArbeitStore);
+INCLUDE_ASM(datGlobalFclArbeitLoad);
+INCLUDE_ASM(datGlobalScrTrophyStore);
+INCLUDE_ASM(datGlobalScrTrophyLoad);
+INCLUDE_ASM(datGlobalFclSkillCardStore);
+INCLUDE_ASM(datGlobalFclSkillCardLoad);
+INCLUDE_ASM(datStoreChallengeExt);
+INCLUDE_ASM(datLoadChallengeExt);
+INCLUDE_ASM(datGlobalMiscSaveStore);
+INCLUDE_ASM(datGlobalMiscSaveSwap);
+INCLUDE_ASM(datGlobalMiscSaveLoad);
+INCLUDE_ASM(datGlobalCasinoStore);
+INCLUDE_ASM(datGlobalCasinoLoad);
+INCLUDE_ASM(datGlobalSoundAppStore);
+INCLUDE_ASM(datGlobalSoundAppLoad);
+INCLUDE_ASM(datGlobalLoadNetAction);
+INCLUDE_ASM(datGlobalStoreNetAction);
+INCLUDE_ASM(datGlobalFldStampStore);
+INCLUDE_ASM(datGlobalFldStampLoad);
+INCLUDE_ASM(datGlobalLoadStampPad);
+INCLUDE_ASM(datGlobalStoreStampPad);
+INCLUDE_ASM(datGlobalSchedulerStore_0);
+INCLUDE_ASM(datGlobalSchedulerLoad_0);
+INCLUDE_ASM(datGlobalChallengeStore);
+INCLUDE_ASM(datGlobalChallengeLoad);
+INCLUDE_ASM(datGlobalStoreBackup);
+INCLUDE_ASM(datGlobalLoadBackup);
+INCLUDE_ASM(datGlobalCheckBackup);
+INCLUDE_ASM(datGlobalClearBackup);
+INCLUDE_ASM(datFreeBackupSlots);
+INCLUDE_ASM(datGlobalBackupSave);
+INCLUDE_ASM(datGlobalBackupLoad);
+INCLUDE_ASM(datFreeBuffer);
+INCLUDE_ASM(datGlobalLoadTemporary);
+INCLUDE_ASM(datSaveSwapEntries);
+u16 *datGlobalByteSwapRecord(datShopStockHead *pRecord)
+{
+    pRecord->stockId = __builtin_bswap16(pRecord->stockId);
+    pRecord->stockCount = __builtin_bswap16(pRecord->stockCount);
+    pRecord->stockPrice = __builtin_bswap16(pRecord->stockPrice);
+    pRecord->stockLimit = __builtin_bswap16(pRecord->stockLimit);
+    pRecord->stockRate = __builtin_bswap16(pRecord->stockRate);
+    pRecord->stockMin = __builtin_bswap16(pRecord->stockMin);
+    pRecord->stockMax = __builtin_bswap16(pRecord->stockMax);
+    pRecord->stockFlags = __builtin_bswap16(pRecord->stockFlags);
+    pRecord->stockKind = __builtin_bswap16(pRecord->stockKind);
+    pRecord->stockSlot = __builtin_bswap16(pRecord->stockSlot);
+    pRecord->stockGroup = __builtin_bswap16(pRecord->stockGroup);
+    pRecord->stockLevel = __builtin_bswap16(pRecord->stockLevel);
+    pRecord->stockTimer = __builtin_bswap16(pRecord->stockTimer);
+    pRecord->stockStep = __builtin_bswap16(pRecord->stockStep);
+    pRecord->stockBase = __builtin_bswap16(pRecord->stockBase);
+    pRecord->stockOffset = __builtin_bswap16(pRecord->stockOffset);
+    pRecord->stockMode = __builtin_bswap16(pRecord->stockMode);
+    pRecord->stockScale = __builtin_bswap16(pRecord->stockScale);
+    pRecord->stockWeight = __builtin_bswap16(pRecord->stockWeight);
+    pRecord->stockBonus = __builtin_bswap16(pRecord->stockBonus);
+    pRecord->stockDiscount = __builtin_bswap16(pRecord->stockDiscount);
+    pRecord->stockSold = __builtin_bswap16(pRecord->stockSold);
+    pRecord->stockRestock = __builtin_bswap16(pRecord->stockRestock);
+    pRecord->stockHold = __builtin_bswap16(pRecord->stockHold);
+    pRecord->stockVariant = __builtin_bswap16(pRecord->stockVariant);
+    pRecord->stockTier = __builtin_bswap16(pRecord->stockTier);
+    pRecord->stockRank = __builtin_bswap16(pRecord->stockRank);
+    pRecord->stockCost = __builtin_bswap16(pRecord->stockCost);
+    pRecord->stockSeason = __builtin_bswap16(pRecord->stockSeason);
+    pRecord->stockOrder = __builtin_bswap16(pRecord->stockOrder);
+    return &pRecord->stockId;
+}
+
+INCLUDE_ASM(datGlobalSwapCmmChat);
+INCLUDE_ASM(datGlobalChallengeRecordBswap);
+INCLUDE_ASM(datGlobalDispatchValue);
+INCLUDE_ASM(datGetCustomTypeName);
+INCLUDE_ASM(datGlobalDispatchLookup);
+INCLUDE_ASM(datGlobalDispatchCall);
+INCLUDE_ASM(datGetItemTableValue);
+INCLUDE_ASM(datGlobalWeaponGet);
+INCLUDE_ASM(datGlobalArmorGet);
+INCLUDE_ASM(datGlobalAccessoryGet);
+INCLUDE_ASM(datGlobalConsumableGet);
+INCLUDE_ASM(datGlobalEventGet);

@@ -1,44 +1,52 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdRender_2.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
-INCLUDE_ASM(gfdRenderCommitState); // __int64 gfdRenderCommitState(__int64 unused, int slot)
-INCLUDE_ASM(gfdRenderSetAlphaFunc); // void gfdRenderSetAlphaFunc(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gfdRenderSetBlendFunc); // void gfdRenderSetBlendFunc(unsigned int prio, unsigned __int16 srcColor, unsigned __int16 dstColor, unsigned __int16 srcAlpha, unsigned __int16 dstAlpha)
-INCLUDE_ASM(gfdRenderSetBlendOp); // void gfdRenderSetBlendOp(unsigned int prio, unsigned __int16 color, unsigned __int16 alpha)
-INCLUDE_ASM(gfdRenderSetBlendMode); // void gfdRenderSetBlendMode(unsigned int prio, unsigned int type)
-INCLUDE_ASM(gfdRenderSetTransformViewProj); // void gfdRenderSetTransformViewProj(unsigned int ot, gfdRenderTransform *transform)
-INCLUDE_ASM(gfdRenderSetCameraMatrix); // __int64 gfdRenderSetCameraMatrix(__int64 unused, gfdRenderCamera *camera)
-INCLUDE_ASM(gfdRenderSetTransformView); // void gfdRenderSetTransformView(unsigned int ot, gfdRenderTransform *transform)
-INCLUDE_ASM(gfdRenderSetTransformViewOtPreCallback); // __int64 gfdRenderSetTransformViewOtPreCallback(__int64, gfdRenderTransformView *)
-INCLUDE_ASM(gfdRenderSetTransformWorld); // void gfdRenderSetTransformWorld(unsigned int prio, _VmathMatrix4 *v)
-INCLUDE_ASM(gfdRenderSetTransformWorldOtPreCallback); // __int64 gfdRenderSetTransformWorldOtPreCallback(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdRenderSetEyePosition); // void gfdRenderSetEyePosition(unsigned int prio, _VmathVector4 *p)
-INCLUDE_ASM(gfdRenderSetEyePositionOtPreCallback); // _QWORD *gfdRenderSetEyePositionOtPreCallback(__int64 a1, _QWORD *a2)
-INCLUDE_ASM(gfdRenderSetTransformTexture); // void gfdRenderSetTransformTexture(unsigned int prio, int index, _VmathMatrix4 *v)
-INCLUDE_ASM(gfdRenderSetTransformTextureOtPreCallback); // __int64 gfdRenderSetTransformTextureOtPreCallback(__int64, gfdRenderTextureOtData *)
-INCLUDE_ASM(gfdRenderSetConstantColor); // void gfdRenderSetConstantColor(unsigned int prio, gfdRGBAFloat *c)
-INCLUDE_ASM(gfdRenderSetConstantColorOtPreCallback); // void gfdRenderSetConstantColorOtPreCallback(__int64 a1, _OWORD *a2)
-INCLUDE_ASM(gfdRenderSetScissor); // __int64 gfdRenderSetScissor(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(gfdRenderSetScissorOtPreCallback); // __int64 gfdRenderSetScissorOtPreCallback(__int64, gfdRenderScissorRect *)
-INCLUDE_ASM(gfdRenderAddFlags); // void gfdRenderAddFlags(__int64)
-INCLUDE_ASM(gfdRenderSetPointSize); // void gfdRenderSetPointSize(unsigned int prio, float size)
-INCLUDE_ASM(gfdRenderSetPointSizeOtPreCallback); // float gfdRenderSetPointSizeOtPreCallback(__int64, gfdRenderPointSize *)
-INCLUDE_ASM(gfdRenderSetColorMask); // void gfdRenderSetColorMask(unsigned int prio, unsigned int mask)
-INCLUDE_ASM(gfdRenderSetColorMaskOtPreCallback); // __int64 gfdRenderSetColorMaskOtPreCallback(__int64 a1, _DWORD *a2)
-INCLUDE_ASM(gfdRenderClearSurface); // void gfdRenderClearSurface(unsigned int prio, unsigned int mask)
-INCLUDE_ASM(gfdRenderClearSurfaceOtPreCallback); // __int64 gfdRenderClearSurfaceOtPreCallback(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdRenderSetStencilTestEnable); // void gfdRenderSetStencilTestEnable(unsigned int prio, char enable)
-INCLUDE_ASM(gfdRenderSetStencilOp); // void gfdRenderSetStencilOp(unsigned int prio, unsigned int fail, unsigned int depthFail, unsigned int depthPass)
-INCLUDE_ASM(gfdRenderSetStencilFunc); // void gfdRenderSetStencilFunc(unsigned int prio, unsigned int func, unsigned __int8 ref, unsigned __int8 mask)
-INCLUDE_ASM(gfdRenderBeginFullscreenRenderTexture); // __int64 gfdRenderBeginFullscreenRenderTexture(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdRenderBeginFullscreenRenderTextureOtPreCallback); // __int64 gfdRenderBeginFullscreenRenderTextureOtPreCallback(__int64, gfdRenderBeginFullscreenData *)
-INCLUDE_ASM(gfdRenderEndFullscreenRenderTexture); // __int64 gfdRenderEndFullscreenRenderTexture(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdRenderEndFullscreenRenderTextureOtPreCallback); // void gfdRenderEndFullscreenRenderTextureOtPreCallback(__int64, gfdRenderEndFullscreenData *)
-INCLUDE_ASM(gfdRenderCaptureEx); // void gfdRenderCaptureEx(unsigned int prio, gfdTexture *pTexture, char beforeFrame)
-INCLUDE_ASM(gfdRenderCaptureOtPreCallbackCurrentFrame); // void gfdRenderCaptureOtPreCallbackCurrentFrame(__int64, gfdRenderCaptureCurrentFrameData *)
-INCLUDE_ASM(gfdRenderCaptureOtPreCallbackBeforeFrame); // void gfdRenderCaptureOtPreCallbackBeforeFrame(__int64, gfdRenderCaptureBeforeFrameData *)
-INCLUDE_ASM(gfdRenderCapture); // void gfdRenderCapture(unsigned int prio, gfdTexture *pTexture)
-INCLUDE_ASM(gfdRenderQueueFlush); // __int64 gfdRenderQueueFlush(__int64 ot)
-INCLUDE_ASM(j_gfdDeviceRenderDrawFullscreenSurface); // __int64 j_gfdDeviceRenderDrawFullscreenSurface()
-INCLUDE_ASM(gfdRenderGetGBufferFlags); // unsigned int gfdRenderGetGBufferFlags()
-INCLUDE_ASM(gfdDeviceRenderSetDebugMarker); // __int64 gfdDeviceRenderSetDebugMarker(__int64 a1, __int64 a2)
+INCLUDE_ASM(gfdRenderCommitState);
+INCLUDE_ASM(gfdRenderSetAlphaFunc);
+INCLUDE_ASM(gfdRenderSetBlendFunc);
+INCLUDE_ASM(gfdRenderSetBlendOp);
+INCLUDE_ASM(gfdRenderSetBlendMode);
+INCLUDE_ASM(gfdRenderSetTransformViewProj);
+INCLUDE_ASM(gfdRenderSetCameraMatrix);
+INCLUDE_ASM(gfdRenderSetTransformView);
+INCLUDE_ASM(gfdRenderSetTransformViewOtPreCallback);
+INCLUDE_ASM(gfdRenderSetTransformWorld);
+INCLUDE_ASM(gfdRenderSetTransformWorldOtPreCallback);
+INCLUDE_ASM(gfdRenderSetEyePosition);
+INCLUDE_ASM(gfdRenderSetEyePositionOtPreCallback);
+INCLUDE_ASM(gfdRenderSetTransformTexture);
+INCLUDE_ASM(gfdRenderSetTransformTextureOtPreCallback);
+INCLUDE_ASM(gfdRenderSetConstantColor);
+INCLUDE_ASM(gfdRenderSetConstantColorOtPreCallback);
+INCLUDE_ASM(gfdRenderSetScissor);
+INCLUDE_ASM(gfdRenderSetScissorOtPreCallback);
+INCLUDE_ASM(gfdRenderAddFlags);
+INCLUDE_ASM(gfdRenderSetPointSize);
+INCLUDE_ASM(gfdRenderSetPointSizeOtPreCallback);
+INCLUDE_ASM(gfdRenderSetColorMask);
+INCLUDE_ASM(gfdRenderSetColorMaskOtPreCallback);
+INCLUDE_ASM(gfdRenderClearSurface);
+s64 gfdRenderClearSurfaceOtPreCallback(s64 a1, s64 a2)
+{
+    return gfdDeviceRenderClearSurface(a2);
+}
+
+INCLUDE_ASM(gfdRenderSetStencilTestEnable);
+INCLUDE_ASM(gfdRenderSetStencilOp);
+INCLUDE_ASM(gfdRenderSetStencilFunc);
+INCLUDE_ASM(gfdRenderBeginFullscreenRenderTexture);
+INCLUDE_ASM(gfdRenderBeginFullscreenRenderTextureOtPreCallback);
+INCLUDE_ASM(gfdRenderEndFullscreenRenderTexture);
+INCLUDE_ASM(gfdRenderEndFullscreenRenderTextureOtPreCallback);
+INCLUDE_ASM(gfdRenderCaptureEx);
+INCLUDE_ASM(gfdRenderCaptureOtPreCallbackCurrentFrame);
+INCLUDE_ASM(gfdRenderCaptureOtPreCallbackBeforeFrame);
+INCLUDE_ASM(gfdRenderCapture);
+INCLUDE_ASM(gfdRenderQueueFlush);
+INCLUDE_ASM(j_gfdDeviceRenderDrawFullscreenSurface);
+INCLUDE_ASM(gfdRenderGetGBufferFlags);
+s64 gfdDeviceRenderSetDebugMarker(s64 a1, s64 a2)
+{
+    return gfdDevCmdSetDebugMarker(a2);
+}

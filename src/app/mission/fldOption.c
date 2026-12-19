@@ -1,27 +1,57 @@
 #include "include_asm.h"
 #include "app/mission/fldOption.h"
 
-INCLUDE_ASM(fldOptionInitDefaults); // __int64 fldOptionInitDefaults(fldOptionDefaults *)
-INCLUDE_ASM(fldOptionInitLanguage); // __int64 fldOptionInitLanguage(fldOptionLanguage *)
-INCLUDE_ASM(fldOptionSwapEndian); // void fldOptionSwapEndian(gameDeviceBuffer *)
-INCLUDE_ASM(fldOptionReset); // __int64 fldOptionReset()
-INCLUDE_ASM(fldOptionSetDefaultFlags); // void fldOptionSetDefaultFlags()
-INCLUDE_ASM(fldProcOptionSetGameWordFlag); // void fldProcOptionSetGameWordFlag(int)
-INCLUDE_ASM(fldProcOptionClearDirty); // void fldProcOptionClearDirty()
-INCLUDE_ASM(fldOptionGetFeatureFlag); // __int64 fldOptionGetFeatureFlag(__int64 a1)
-INCLUDE_ASM(fldOptionSetFeatureFlag); // void fldOptionSetFeatureFlag(__int64, char)
-INCLUDE_ASM(fldOptionGetCalendarFlag); // __int64 fldOptionGetCalendarFlag(__int64 a1)
-INCLUDE_ASM(fldOptionSetCalendarFlag); // void fldOptionSetCalendarFlag(__int64, char)
-INCLUDE_ASM(fldOptionGetOrnamentUnlockFlag); // __int64 fldOptionGetOrnamentUnlockFlag(__int64 a1)
-INCLUDE_ASM(fldProcOptionSetTitleKeysFlag); // __int64 fldProcOptionSetTitleKeysFlag(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldOptionGetOrnamentSeenFlag); // __int64 fldOptionGetOrnamentSeenFlag(__int64 a1)
-INCLUDE_ASM(fldOptionSetOrnamentSeenFlag); // void fldOptionSetOrnamentSeenFlag(__int64, char)
-INCLUDE_ASM(fldProcOptionGetTitleKeysFlag); // __int64 fldProcOptionGetTitleKeysFlag(__int64 a1)
-INCLUDE_ASM(fldOptionSetFlagExt); // void fldOptionSetFlagExt(__int64, char)
-INCLUDE_ASM(fldOptionGetDirty); // __int64 fldOptionGetDirty()
-INCLUDE_ASM(fldProcOptionGetFlag); // __int64 fldProcOptionGetFlag(__int64 a1)
-INCLUDE_ASM(fldOptionSetFlag); // void fldOptionSetFlag(__int64, char)
-INCLUDE_ASM(fldOptionGetFlagBit1); // __int64 fldOptionGetFlagBit1()
-INCLUDE_ASM(fldOptionSetFlagBit1); // void fldOptionSetFlagBit1(__int64)
-INCLUDE_ASM(cmpCheckProcOptionFlagBit2); // __int64 cmpCheckProcOptionFlagBit2()
-INCLUDE_ASM(fldOptionSetFlagBit2); // void fldOptionSetFlagBit2(__int64)
+INCLUDE_ASM(fldOptionInitDefaults);
+#ifdef NON_MATCHING
+// 6/20 words differ
+s64 fldOptionInitLanguage(fldOptionLanguage *a0)
+{
+    s16 lang = 6614;
+    s32 result = appResrcSysGetMovieFlag();
+    if (!(result & 1)) {
+        result = (s32)(s64)appGetLangId();
+        lang = ((u32)(result - 8) < 3) ? 6614 : 6598;
+    }
+    a0->langId = lang;
+    a0->setting = 0x200000064LL;
+    return result;
+}
+
+#else
+INCLUDE_ASM(fldOptionInitLanguage);
+#endif
+
+void fldOptionSwapEndian(gameDeviceBuffer *a0)
+{
+    a0->size = __builtin_bswap32(a0->size);
+    a0->count = __builtin_bswap32(a0->count);
+    a0->offset = __builtin_bswap32(a0->offset);
+    a0->entryNum = __builtin_bswap32(a0->entryNum);
+    a0->version = __builtin_bswap16(a0->version);
+    a0->flags = __builtin_bswap16(a0->flags);
+    a0->dataSize = __builtin_bswap32(a0->dataSize);
+    a0->crc = __builtin_bswap32(a0->crc);
+    a0->unitNum = __builtin_bswap32(a0->unitNum);
+}
+
+INCLUDE_ASM(fldOptionReset);
+INCLUDE_ASM(fldOptionSetDefaultFlags);
+INCLUDE_ASM(fldProcOptionSetGameWordFlag);
+INCLUDE_ASM(fldProcOptionClearDirty);
+INCLUDE_ASM(fldOptionGetFeatureFlag);
+INCLUDE_ASM(fldOptionSetFeatureFlag);
+INCLUDE_ASM(fldOptionGetCalendarFlag);
+INCLUDE_ASM(fldOptionSetCalendarFlag);
+INCLUDE_ASM(fldOptionGetOrnamentUnlockFlag);
+INCLUDE_ASM(fldProcOptionSetTitleKeysFlag);
+INCLUDE_ASM(fldOptionGetOrnamentSeenFlag);
+INCLUDE_ASM(fldOptionSetOrnamentSeenFlag);
+INCLUDE_ASM(fldProcOptionGetTitleKeysFlag);
+INCLUDE_ASM(fldOptionSetFlagExt);
+INCLUDE_ASM(fldOptionGetDirty);
+INCLUDE_ASM(fldProcOptionGetFlag);
+INCLUDE_ASM(fldOptionSetFlag);
+INCLUDE_ASM(fldOptionGetFlagBit1);
+INCLUDE_ASM(fldOptionSetFlagBit1);
+INCLUDE_ASM(cmpCheckProcOptionFlagBit2);
+INCLUDE_ASM(fldOptionSetFlagBit2);

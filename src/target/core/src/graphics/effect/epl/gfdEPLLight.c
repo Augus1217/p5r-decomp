@@ -1,29 +1,105 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLLight.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
+#include "target/core/src/utility/gfdStream.h"
 
-INCLUDE_ASM(gfdEPLLightMeshSeek); // void gfdEPLLightMeshSeek(gfdEPLLight *pLight, void *p, unsigned int index, float time)
-INCLUDE_ASM(gfdEPLLightMeshStreamRead); // void gfdEPLLightMeshStreamRead(gfdStream *pStream, void *p)
-INCLUDE_ASM(gfdEPLLightMeshStreamWrite); // int gfdEPLLightMeshStreamWrite(gfdStream *pStream, void *p)
-INCLUDE_ASM(gfdEPLLightSceneSeek); // void gfdEPLLightSceneSeek(gfdEPLLight *pLight, void *p, unsigned int index, float time)
-INCLUDE_ASM(gfdEPLLightSceneStreamRead); // void gfdEPLLightSceneStreamRead(gfdStream *pStream, void *p)
-INCLUDE_ASM(gfdEPLLightSceneStreamWrite); // int gfdEPLLightSceneStreamWrite(gfdStream *pStream, gfdEPLLightSceneParams *)
-INCLUDE_ASM(gfdEPLLightCreate); // gfdEPLLight *gfdEPLLightCreate(unsigned int type, void *pParams)
-INCLUDE_ASM(gfdEPLLightRelease); // void gfdEPLLightRelease(gfdEPLLight *pLight)
-INCLUDE_ASM(gfdEPLLightClone); // gfdEPLLight *gfdEPLLightClone(gfdEPLLight *pSrc)
-INCLUDE_ASM(gfdEPLLightUpdate); // void gfdEPLLightUpdate(gfdEPLLight *pLight, long double deltaTime)
-INCLUDE_ASM(gfdEPLLightRender); // __int64 gfdEPLLightRender(__int64 a1, gfdEPLLightRenderContext *, double a3)
-INCLUDE_ASM(gfdEPLLightSetTransform); // void gfdEPLLightSetTransform(gfdEPLTransformRows *, _VmathMatrix4 *pMat)
-INCLUDE_ASM(gfdEPLLightSetScale); // void gfdEPLLightSetScale(gfdEPLScaleBlock *, _VmathVector3 *pScl)
-INCLUDE_ASM(gfdEPLLightSetColor); // void gfdEPLLightSetColor(gfdEPLLight *pLight, unsigned int color)
-INCLUDE_ASM(gfdEPLLightReset); // void gfdEPLLightReset(gfdEPLLight *pLight)
-INCLUDE_ASM(gfdEPLLightGetTypeMax); // unsigned int gfdEPLLightGetTypeMax()
-INCLUDE_ASM(gfdEPLLightGetName); // char *gfdEPLLightGetName(unsigned int type)
-INCLUDE_ASM(gfdEPLLightSetAsset); // void gfdEPLLightSetAsset(gfdEPLLightAssetSlot *, gfdAsset *pAsset, unsigned int slot)
-INCLUDE_ASM(gfdEPLLightGetAsset); // gfdAsset *gfdEPLLightGetAsset(gfdEPLLight *pLight, unsigned int slot)
-INCLUDE_ASM(gfdEPLLightStreamRead); // void *gfdEPLLightStreamRead(gfdStream *pStream)
-INCLUDE_ASM(gfdEPLLightStreamWrite); // int gfdEPLLightStreamWrite(gfdStream *pStream, gfdEPLLightWriteSource *)
-INCLUDE_ASM(gfdEPLLightSetParameter); // void gfdEPLLightSetParameter(gfdEPLLight *pLight, void *pParams)
-INCLUDE_ASM(gfdEPLLightGetParameter); // __int64 gfdEPLLightGetParameter(gfdEPLLightInstance *)
-INCLUDE_ASM(gfdEPLLightApplyKey); // void gfdEPLLightApplyKey(gfdEPLLight *pLight, gfdKeyTrack *pKey)
-INCLUDE_ASM(gfdEPLLightSetDirty); // void gfdEPLLightSetDirty(gfdEPLLight *pLight)
-INCLUDE_ASM(gfdEPLLightSetVisible); // void gfdEPLLightSetVisible(gfdEPLLight *pLight, char visible)
+INCLUDE_ASM(gfdEPLLightMeshSeek);
+INCLUDE_ASM(gfdEPLLightMeshStreamRead);
+INCLUDE_ASM(gfdEPLLightMeshStreamWrite);
+INCLUDE_ASM(gfdEPLLightSceneSeek);
+#ifdef NON_MATCHING
+// 1/42 words differ
+void gfdEPLLightSceneStreamRead(gfdStream *pStream, void *p)
+{
+    gfdEPLLightSceneParams *pParams = (gfdEPLLightSceneParams *)p;
+
+    pParams->range = gfdStreamReadFloat(pStream);
+    gfdEPLFadeStreamRead(pStream, &pParams->fadeRange);
+    pParams->colorA = gfdStreamReadUInt32(pStream);
+    pParams->colorB = gfdStreamReadUInt32(pStream);
+    pParams->colorC = gfdStreamReadUInt32(pStream);
+    if ((u32)pStream->header.version >= 0x1104911u) {
+        pParams->angleX = gfdStreamReadFloat(pStream);
+        pParams->angleY = gfdStreamReadFloat(pStream);
+        pParams->angleZ = gfdStreamReadFloat(pStream);
+    } else {
+        pParams->angleX = 0.0f;
+        pParams->angleY = 0.0f;
+        pParams->angleZ = 0.0f;
+    }
+}
+#else
+INCLUDE_ASM(gfdEPLLightSceneStreamRead);
+#endif
+
+s32 gfdEPLLightSceneStreamWrite(gfdStream *pStream, gfdEPLLightSceneParams *a1)
+{
+    s32 total;
+
+    total = gfdStreamWriteFloat(pStream, a1->range);
+    total += gfdEPLFadeStreamWrite(pStream, &a1->fadeRange);
+    total += gfdStreamWriteUInt32(pStream, a1->colorA);
+    total += gfdStreamWriteUInt32(pStream, a1->colorB);
+    total += gfdStreamWriteUInt32(pStream, a1->colorC);
+    total += gfdStreamWriteFloat(pStream, a1->angleX);
+    total += gfdStreamWriteFloat(pStream, a1->angleY);
+    total += gfdStreamWriteFloat(pStream, a1->angleZ);
+    return total;
+}
+
+INCLUDE_ASM(gfdEPLLightCreate);
+INCLUDE_ASM(gfdEPLLightRelease);
+INCLUDE_ASM(gfdEPLLightClone);
+INCLUDE_ASM(gfdEPLLightUpdate);
+INCLUDE_ASM(gfdEPLLightRender);
+INCLUDE_ASM(gfdEPLLightSetTransform);
+INCLUDE_ASM(gfdEPLLightSetScale);
+void gfdEPLLightSetColor(gfdEPLLight * pPolyFlash, u32 color)
+{
+    pPolyFlash->rgba = color;
+}
+
+INCLUDE_ASM(gfdEPLLightReset);
+u32 gfdEPLLightGetTypeMax()
+{
+    return 3;
+}
+
+INCLUDE_ASM(gfdEPLLightGetName);
+void gfdEPLLightSetAsset(gfdEPLLightAssetSlot *a0, gfdAsset *pAsset, u32 slot)
+{
+    gfdEPLMaterialCreate_ret_t *pMaterial;
+
+    if (a0->pAsset) {
+        gfdEPLMaterialRelease((gfdAsset **)a0->pAsset);
+        a0->pAsset = 0;
+    }
+    if (pAsset) {
+        pMaterial = gfdEPLMaterialCreate(pAsset);
+        a0->pAsset = (s64)pMaterial;
+        gfdMeshSetNode((gfdMesh *)pMaterial->pMesh, (gfdNode *)a0->pNode);
+    }
+}
+
+INCLUDE_ASM(gfdEPLLightGetAsset);
+INCLUDE_ASM(gfdEPLLightStreamRead);
+INCLUDE_ASM(gfdEPLLightStreamWrite);
+void gfdEPLLightSetParameter(gfdEPLLight *pLight, void *pParams)
+{
+    s32 size;
+
+    size = gfdEPLParameterGetSize((gfdEPLParameter *)pLight->params);
+    gfdEPLParameterRelease((gfdEPLParameter *)pLight->params);
+    pLight->params = (gfdEPLLight_tag_A0_t *)gfdEPLParameterCreate(pParams, size);
+}
+
+INCLUDE_ASM(gfdEPLLightGetParameter);
+INCLUDE_ASM(gfdEPLLightApplyKey);
+void gfdEPLLightSetDirty(gfdEPLLight * pCamera)
+{
+    if (pCamera->material != NULL) {
+        pCamera->dirty |= 0x80000000;
+    }
+}
+
+INCLUDE_ASM(gfdEPLLightSetVisible);

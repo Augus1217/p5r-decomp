@@ -1,26 +1,36 @@
 #include "include_asm.h"
 #include "app/graphics/icon/icnMain.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
-INCLUDE_ASM(icnManagerCreateTask); // char icnManagerCreateTask()
-INCLUDE_ASM(icnManagerUpdate); // __int64 icnManagerUpdate(gfdTask *a1)
-INCLUDE_ASM(icnManagerShutdownTask); // void icnManagerShutdownTask(gfdTask *a_TaskID)
-INCLUDE_ASM(icnInitReadStartTask); // gfdTask *icnInitReadStartTask(gfdTask *a_ParentTaskID)
-INCLUDE_ASM(icnInitReadUpdateTask); // void *icnInitReadUpdateTask(gfdTask *a_TaskID, float a_DeltaTime)
-INCLUDE_ASM(icnMainRequestJobStart); // __int64 icnMainRequestJobStart(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(icnJobRequestStartEx); // __int64 icnJobRequestStartEx(__int64 a1, __int64 a2, __int64 a3, float a4, float a5, float a6, float a7)
-INCLUDE_ASM(icnJobRequestStart); // unsigned int icnJobRequestStart(unsigned int a_IconType, u64 a_TargetResrcID)
-INCLUDE_ASM(icnJobRequestStartPos); // __int64 icnJobRequestStartPos(__int64 a1, unsigned int a2, float a3, float a4, float a5)
-INCLUDE_ASM(icnJobCheckExist); // __int64 icnJobCheckExist(unsigned int id)
-INCLUDE_ASM(icnJobRequestEnd); // _DWORD *icnJobRequestEnd(unsigned int a1)
-INCLUDE_ASM(icnJobCheckReady); // __int64 icnJobCheckReady(unsigned int id)
-INCLUDE_ASM(icnJobCheckLoop); // gfdEPL *icnJobCheckLoop(unsigned int a1)
-INCLUDE_ASM(icnJobSetLoop); // __int64 icnJobSetLoop(unsigned int id, char loop)
-INCLUDE_ASM(icnJobSetVisible); // _DWORD *icnJobSetVisible(unsigned int a1, char a2)
-INCLUDE_ASM(icnJobSetRotate); // __int64 icnJobSetRotate(unsigned int id, float rotate)
-INCLUDE_ASM(icnJobSetSpeed); // __int64 icnJobSetSpeed(unsigned int id, float speed)
-INCLUDE_ASM(icnJobSetScale); // __int64 icnJobSetScale(unsigned int id, float x, float y, float z)
-INCLUDE_ASM(icnMainSetTaskParam); // _DWORD *icnMainSetTaskParam(unsigned int id, _DWORD *pValue)
-INCLUDE_ASM(icnMainSetTaskSpeed); // __int64 icnMainSetTaskSpeed(unsigned int id, float speed)
-INCLUDE_ASM(icnJobRequestEndAll); // void icnJobRequestEndAll()
-INCLUDE_ASM(icnJobSyncObjectCallback); // void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *)
-INCLUDE_ASM(icnJobListDestructor); // void icnJobListDestructor(icnJobHandle *)
+INCLUDE_ASM(icnManagerCreateTask);
+INCLUDE_ASM(icnManagerUpdate);
+INCLUDE_ASM(icnManagerShutdownTask);
+INCLUDE_ASM(icnInitReadStartTask);
+INCLUDE_ASM(icnInitReadUpdateTask);
+INCLUDE_ASM(icnMainRequestJobStart);
+INCLUDE_ASM(icnJobRequestStartEx);
+INCLUDE_ASM(icnJobRequestStart);
+INCLUDE_ASM(icnJobRequestStartPos);
+INCLUDE_ASM(icnJobCheckExist);
+INCLUDE_ASM(icnJobRequestEnd);
+INCLUDE_ASM(icnJobCheckReady);
+INCLUDE_ASM(icnJobCheckLoop);
+INCLUDE_ASM(icnJobSetLoop);
+INCLUDE_ASM(icnJobSetVisible);
+INCLUDE_ASM(icnJobSetRotate);
+INCLUDE_ASM(icnJobSetSpeed);
+INCLUDE_ASM(icnJobSetScale);
+INCLUDE_ASM(icnMainSetTaskParam);
+INCLUDE_ASM(icnMainSetTaskSpeed);
+INCLUDE_ASM(icnJobRequestEndAll);
+INCLUDE_ASM(icnJobSyncObjectCallback);
+void icnJobListDestructor(icnJobHandle *a0)
+{
+    if (a0->pResrcRef != 0)
+    {
+        appResrcRemoveAsync((appResrcUnit *)a0->pResrcRef);
+        a0->pResrcRef = 0;
+    }
+    gfdMemFree(a0);
+}

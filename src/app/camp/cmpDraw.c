@@ -1,87 +1,91 @@
 #include "include_asm.h"
 #include "app/camp/cmpDraw.h"
 
-INCLUDE_ASM(cmpDrawParamInit); // void cmpDrawParamInit(cmpDrawDefaultParam *)
-INCLUDE_ASM(itmItemGetColor); // void itmItemGetColor(_item_disp_type *item, gfdRGBA *pRgba, gfdRGBA *pIconRgba, gfdRGBA *pParamZeroRgba, gfdRGBA *pNumRgba, gfdRGBA *pNumBgRgba)
-INCLUDE_ASM(itmItemPanelDrawEx); // void itmItemPanelDrawEx(__int64, itemDrawParam *, long double, float, long double, long double, float)
-INCLUDE_ASM(itmItemDrawIconEx); // __int64 itmItemDrawIconEx(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, float a6, float a7, float a8, float a9, float a10)
-INCLUDE_ASM(shdFontIconDraw); // __int64 shdFontIconDraw(__int64 a1, __int64 a2, __int64 a3, float a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(shdItemDrawRegist); // __int64 shdItemDrawRegist(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, float a6, float a7, float a8, float a9, float a10)
-INCLUDE_ASM(shdItemDrawCallback); // void shdItemDrawCallback(__int64, shdItemDrawParam *, __int64, __int64)
-INCLUDE_ASM(shdSpriteRotateCalc); // void shdSpriteRotateCalc(__int64, unsigned int, unsigned int, __int64, float, float, float, float)
-INCLUDE_ASM(shdSpriteBlendDraw); // void shdSpriteBlendDraw(unsigned __int16 a1, unsigned __int16 a2, int a3, __int64 a4, sprWork_s *a5, __n128 result, float a7, float a8, long double a9, long double a10, long double a11)
-INCLUDE_ASM(shdScreenScaleModeSet); // __int64 shdScreenScaleModeSet(__int64 a1)
-INCLUDE_ASM(shdScreenScaleModeGet); // __int64 shdScreenScaleModeGet()
-INCLUDE_ASM(shdScreenScaleApply); // float shdScreenScaleApply(float a1)
-INCLUDE_ASM(shdScreenScaleApplyY); // float shdScreenScaleApplyY(float a1)
-INCLUDE_ASM(shdScreenScaleAdjust); // float shdScreenScaleAdjust(float a1)
-INCLUDE_ASM(itfScaleByScreenMode); // float itfScaleByScreenMode(float)
-INCLUDE_ASM(cmpDrawScaleScreenValue); // float cmpDrawScaleScreenValue(float a1)
-INCLUDE_ASM(cmpConvertFrameToSeconds); // float cmpConvertFrameToSeconds(int a1)
-INCLUDE_ASM(cmpDrawResetState); // __int64 cmpDrawResetState(__int64 a1)
-INCLUDE_ASM(cmpDrawResetStateCurrentPrio); // __int64 cmpDrawResetStateCurrentPrio()
-INCLUDE_ASM(shdPrimScreenFillDraw); // void shdPrimScreenFillDraw(long double)
-INCLUDE_ASM(shdPrimRenderStateSetFade); // __int64 shdPrimRenderStateSetFade()
-INCLUDE_ASM(shdPrimRenderStateSetMode); // __int64 shdPrimRenderStateSetMode(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpDrawRestoreState); // __int64 cmpDrawRestoreState()
-INCLUDE_ASM(shdPrimSetBlendAdd); // __int64 shdPrimSetBlendAdd()
-INCLUDE_ASM(cmpDrawFillScreenAlpha); // void cmpDrawFillScreenAlpha(char, long double)
-INCLUDE_ASM(shdPrimBlendStateSetAdd); // __int64 shdPrimBlendStateSetAdd()
-INCLUDE_ASM(cmpDrawSetBlendAddAlphaSrc); // __int64 cmpDrawSetBlendAddAlphaSrc()
-INCLUDE_ASM(shdPrimSetBlendAlphaMax); // __int64 shdPrimSetBlendAlphaMax()
-INCLUDE_ASM(shdPrimSetBlendAlphaAdd); // __int64 shdPrimSetBlendAlphaAdd()
-INCLUDE_ASM(cmpDrawSetBlendAddAlphaDst); // __int64 cmpDrawSetBlendAddAlphaDst()
-INCLUDE_ASM(shdPrimSetBlendMultiply); // __int64 shdPrimSetBlendMultiply()
-INCLUDE_ASM(cmpDrawSetBlendAdd); // __int64 cmpDrawSetBlendAdd()
-INCLUDE_ASM(cmpDrawSetBlendAlpha); // __int64 cmpDrawSetBlendAlpha()
-INCLUDE_ASM(shdPrimRectFill2D); // void shdPrimRectFill2D(unsigned int *a1, float a2, float a3, float a4, float a5, float a6)
-INCLUDE_ASM(shdPrimRectZMask); // void shdPrimRectZMask(cmpDrawRect *, float)
-INCLUDE_ASM(cmpDrawSet2DVertexG4); // void cmpDrawSet2DVertexG4(gfdIm2DVertexG4 *pVertex, float x, float y, float z, unsigned __int8 r, unsigned __int8 g, unsigned __int8 b, unsigned __int8 a)
-INCLUDE_ASM(cmpDrawDepthClear); // void cmpDrawDepthClear(float depth)
-INCLUDE_ASM(cmpDrawLerpColor); // unsigned int cmpDrawLerpColor(unsigned int colorFrom, unsigned int colorTo, float rate)
-INCLUDE_ASM(cmpDrawSet2DVertex); // void cmpDrawSet2DVertex(gfdIm2DVertex *pVertex, float x, float y, float z, unsigned __int8 r, unsigned __int8 g, unsigned __int8 b, unsigned __int8 a)
-INCLUDE_ASM(cmpDrawVertexSet); // void cmpDrawVertexSet(cmpDrawColoredUvVertex *, int, unsigned __int8, unsigned __int8, unsigned __int8, float, float, float, float, float)
-INCLUDE_ASM(cmpDrawProjectPoints); // void cmpDrawProjectPoints(__int64, int, cmpDrawPoint2D *, float, float)
-INCLUDE_ASM(cmpDrawIm2DPrimitive); // __int64 cmpDrawIm2DPrimitive(unsigned __int8, __int64, int, __int64)
-INCLUDE_ASM(cmpIm2DRenderIndexedPrimitive); // void cmpIm2DRenderIndexedPrimitive(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(fclDrawFillRectZ); // void fclDrawFillRectZ(unsigned int color, float depth)
-INCLUDE_ASM(cmpDrawRectRotatedGradient); // void cmpDrawRectRotatedGradient(cmpDrawEntry *, char, float, float, float, float, float, float, float, float, unsigned int)
-INCLUDE_ASM(cmpDrawEntryFaded); // void cmpDrawEntryFaded(cmpDrawEntry *, unsigned __int8, char, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(cmpDrawFillRect); // void cmpDrawFillRect(char a1, unsigned __int8 a2, unsigned __int8 a3, unsigned __int8 a4, char a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12, float a13)
-INCLUDE_ASM(cmpDrawPolyRenderVecOffsetEx); // void cmpDrawPolyRenderVecOffsetEx(float x, float y, float depth, gfdCommonVec2 *pVec, unsigned __int8 red, unsigned __int8 green, unsigned __int8 blue, unsigned __int8 alpha, float scale, float rotate)
-INCLUDE_ASM(cmpDrawQuadRotateScale); // __n128 cmpDrawQuadRotateScale(gfdCommonVec2 *, _QWORD, _QWORD, _QWORD, _QWORD, long double, float, long double, long double, long double)
-INCLUDE_ASM(cmpDrawQuadColorRender); // void cmpDrawQuadColorRender(cmpDrawRectColor *, int, unsigned __int8, unsigned __int8, unsigned __int8, float, float, float, float, float, float)
-INCLUDE_ASM(cmpDrawQuadTemplateRender); // void cmpDrawQuadTemplateRender(cmpDrawQuadTemplate *, float, float, float, float, float, float, int, unsigned __int8, unsigned __int8, unsigned __int8)
-INCLUDE_ASM(cmpDrawRotatedQuadGouraud); // void cmpDrawRotatedQuadGouraud(cmpDrawGouraudQuad *, float, float, float, float, float, float, cmpDrawColors *)
-INCLUDE_ASM(cmpDrawQuadBorder); // void cmpDrawQuadBorder(cmpDrawQuadPoints *, cmpDrawEntry *, float, float, float, float, float, float, float)
-INCLUDE_ASM(cmpDrawTriangleRenderVecOffsetEx); // void cmpDrawTriangleRenderVecOffsetEx(soundLoopRateTable *, int, unsigned __int8, unsigned __int8, unsigned __int8, unsigned int, float, float, float, float, float, float)
-INCLUDE_ASM(cmpDrawPolyRenderVecOffsetEx_Inner); // void cmpDrawPolyRenderVecOffsetEx_Inner(float x, float y, float depth, gfdCommonVec2 *pVec, unsigned __int8 red, unsigned __int8 green, unsigned __int8 blue, unsigned __int8 alpha, float scale, float rotate)
-INCLUDE_ASM(cmpDrawPolyOutlineRender); // __int64 cmpDrawPolyOutlineRender(__int64, unsigned __int8, unsigned __int8, unsigned __int8, __int64, unsigned int, __int64, unsigned int, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(cmpDrawIndexedMesh2D); // void cmpDrawIndexedMesh2D(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, float a9, float a10, float a11, float a12, float a13, float a14, float a15, float a16)
-INCLUDE_ASM(cmpDrawIndexedPolygon); // void cmpDrawIndexedPolygon(__int64 result, unsigned int a2, __int64 a3, unsigned int a4, int *a5, float a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(cmpDrawRotatedRect); // void cmpDrawRotatedRect(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, float a9, float a10, float a11, float a12, float a13, float a14)
-INCLUDE_ASM(cmpDrawCurvedBand); // void cmpDrawCurvedBand(int, unsigned __int8, unsigned __int8, unsigned __int8, unsigned int, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(cmpDrawArcStrip); // void cmpDrawArcStrip(int, unsigned __int8, unsigned __int8, unsigned __int8, unsigned int, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(cmpDrawRotatedQuad); // __int64 cmpDrawRotatedQuad(__int64 a1, __int64 a2, __int64 a3, __int64 a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(cmpDrawRingGradient); // void cmpDrawRingGradient(int a1, unsigned __int8 a2, unsigned __int8 a3, unsigned __int8 a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12)
-INCLUDE_ASM(cmpDrawRingGradientEx); // __int64 cmpDrawRingGradientEx(__int64 a1, __int64 a2, __int64 a3, __int64 a4, double a5, double a6, double a7, double a8, double a9, double a10, double a11)
-INCLUDE_ASM(cmpDrawStrokeRender); // void cmpDrawStrokeRender(__int64, unsigned __int8, unsigned __int8, unsigned __int8, int, unsigned __int8, unsigned __int8, unsigned __int8, float, float, float, float, float, float, float, float, unsigned int)
-INCLUDE_ASM(cmpDrawEllipse); // void cmpDrawEllipse(cmpDrawPoint2D *, unsigned int, unsigned __int8, unsigned __int8, unsigned __int8, unsigned int, float, float, float, float, float)
-INCLUDE_ASM(cmpDrawArcBand); // void cmpDrawArcBand(__int64 result, unsigned __int8 a2, unsigned __int8 a3, unsigned __int8 a4, unsigned int a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12, float a13, float a14, float a15)
-INCLUDE_ASM(cmpDrawSineEase); // float cmpDrawSineEase(__int64, float, float, float)
-INCLUDE_ASM(cmpDrawCalcBlend); // float cmpDrawCalcBlend(float st, float ed, float rate)
-INCLUDE_ASM(cmpDrawPlgPrimitive); // void cmpDrawPlgPrimitive(__int64 a1, unsigned int a2, unsigned int a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(cmpDrawPlgRenderEx); // __int64 cmpDrawPlgRenderEx(plgPrim_t *, unsigned int, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(cmpDrawTextureDestroy); // __int64 cmpDrawTextureDestroy(gfdTexture *texture)
-INCLUDE_ASM(cmpDrawTextureDestroyTask); // __int64 cmpDrawTextureDestroyTask(gfdTask *a1)
-INCLUDE_ASM(cmpDrawTextureGetWidth); // float cmpDrawTextureGetWidth(cmpDrawTexture *)
-INCLUDE_ASM(cmpDrawTextureGetHeight); // float cmpDrawTextureGetHeight(cmpDrawTexture *)
-INCLUDE_ASM(cmpDrawTextureRotated); // void cmpDrawTextureRotated(__int64 a1, __int64 a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10)
-INCLUDE_ASM(cmpDrawTextureScaled); // void cmpDrawTextureScaled(int a1, gfdTexture *a2, float a3, float a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(cmpDrawTextureCentering); // void cmpDrawTextureCentering(float x, float y, float z, unsigned int color, float scaleX, float scaleY, float rot, gfdTexture *pTexture)
-INCLUDE_ASM(cmpDrawTexturedQuad); // __int64 cmpDrawTexturedQuad(__int64 a1, __int64 a2, __int64 a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(cmpDrawTextureCentered); // void cmpDrawTextureCentered(int a1, gfdTexture *a2, float a3, float a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(cmpDrawTextureRegion); // void cmpDrawTextureRegion(__int64, gfdTexture *, cmpDrawRect *, float, float, float, float, float, float)
-INCLUDE_ASM(cmpTextureDrawRotatedQuad); // void cmpTextureDrawRotatedQuad(int a1, gfdTexture *a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(fclDrawTextureRenderRotated); // void fclDrawTextureRenderRotated(int rgba, gfdTexture *pTexture, float x, float y, float z, float width, float height, float scaleX, float scaleY, float angle)
-INCLUDE_ASM(cmpDrawTextureFillBlend); // void cmpDrawTextureFillBlend(int a1, gfdTexture *a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10)
+INCLUDE_ASM(cmpDrawParamInit);
+INCLUDE_ASM(itmItemGetColor);
+INCLUDE_ASM(itmItemPanelDrawEx);
+INCLUDE_ASM(itmItemDrawIconEx);
+INCLUDE_ASM(shdFontIconDraw);
+INCLUDE_ASM(shdItemDrawRegist);
+INCLUDE_ASM(shdItemDrawCallback);
+INCLUDE_ASM(shdSpriteRotateCalc);
+INCLUDE_ASM(shdSpriteBlendDraw);
+INCLUDE_ASM(shdScreenScaleModeSet);
+INCLUDE_ASM(shdScreenScaleModeGet);
+INCLUDE_ASM(shdScreenScaleApply);
+INCLUDE_ASM(shdScreenScaleApplyY);
+INCLUDE_ASM(shdScreenScaleAdjust);
+INCLUDE_ASM(itfScaleByScreenMode);
+INCLUDE_ASM(cmpDrawScaleScreenValue);
+f32 cmpConvertFrameToSeconds(s32 a_nFrame)
+{
+    return (f32)a_nFrame / 30.0f;
+}
+
+INCLUDE_ASM(cmpDrawResetState);
+INCLUDE_ASM(cmpDrawResetStateCurrentPrio);
+INCLUDE_ASM(shdPrimScreenFillDraw);
+INCLUDE_ASM(shdPrimRenderStateSetFade);
+INCLUDE_ASM(shdPrimRenderStateSetMode);
+INCLUDE_ASM(cmpDrawRestoreState);
+INCLUDE_ASM(shdPrimSetBlendAdd);
+INCLUDE_ASM(cmpDrawFillScreenAlpha);
+INCLUDE_ASM(shdPrimBlendStateSetAdd);
+INCLUDE_ASM(cmpDrawSetBlendAddAlphaSrc);
+INCLUDE_ASM(shdPrimSetBlendAlphaMax);
+INCLUDE_ASM(shdPrimSetBlendAlphaAdd);
+INCLUDE_ASM(cmpDrawSetBlendAddAlphaDst);
+INCLUDE_ASM(shdPrimSetBlendMultiply);
+INCLUDE_ASM(cmpDrawSetBlendAdd);
+INCLUDE_ASM(cmpDrawSetBlendAlpha);
+INCLUDE_ASM(shdPrimRectFill2D);
+INCLUDE_ASM(shdPrimRectZMask);
+INCLUDE_ASM(cmpDrawSet2DVertexG4);
+INCLUDE_ASM(cmpDrawDepthClear);
+INCLUDE_ASM(cmpDrawLerpColor);
+INCLUDE_ASM(cmpDrawSet2DVertex);
+INCLUDE_ASM(cmpDrawVertexSet);
+INCLUDE_ASM(cmpDrawProjectPoints);
+INCLUDE_ASM(cmpDrawIm2DPrimitive);
+INCLUDE_ASM(cmpIm2DRenderIndexedPrimitive);
+INCLUDE_ASM(fclDrawFillRectZ);
+INCLUDE_ASM(cmpDrawRectRotatedGradient);
+INCLUDE_ASM(cmpDrawEntryFaded);
+INCLUDE_ASM(cmpDrawFillRect);
+INCLUDE_ASM(cmpDrawPolyRenderVecOffsetEx);
+INCLUDE_ASM(cmpDrawQuadRotateScale);
+INCLUDE_ASM(cmpDrawQuadColorRender);
+INCLUDE_ASM(cmpDrawQuadTemplateRender);
+INCLUDE_ASM(cmpDrawRotatedQuadGouraud);
+INCLUDE_ASM(cmpDrawQuadBorder);
+INCLUDE_ASM(cmpDrawTriangleRenderVecOffsetEx);
+INCLUDE_ASM(cmpDrawPolyRenderVecOffsetEx_Inner);
+INCLUDE_ASM(cmpDrawPolyOutlineRender);
+INCLUDE_ASM(cmpDrawIndexedMesh2D);
+INCLUDE_ASM(cmpDrawIndexedPolygon);
+INCLUDE_ASM(cmpDrawRotatedRect);
+INCLUDE_ASM(cmpDrawCurvedBand);
+INCLUDE_ASM(cmpDrawArcStrip);
+INCLUDE_ASM(cmpDrawRotatedQuad);
+INCLUDE_ASM(cmpDrawRingGradient);
+INCLUDE_ASM(cmpDrawRingGradientEx);
+INCLUDE_ASM(cmpDrawStrokeRender);
+INCLUDE_ASM(cmpDrawEllipse);
+INCLUDE_ASM(cmpDrawArcBand);
+INCLUDE_ASM(cmpDrawSineEase);
+INCLUDE_ASM(cmpDrawCalcBlend);
+INCLUDE_ASM(cmpDrawPlgPrimitive);
+INCLUDE_ASM(cmpDrawPlgRenderEx);
+INCLUDE_ASM(cmpDrawTextureDestroy);
+INCLUDE_ASM(cmpDrawTextureDestroyTask);
+INCLUDE_ASM(cmpDrawTextureGetWidth);
+INCLUDE_ASM(cmpDrawTextureGetHeight);
+INCLUDE_ASM(cmpDrawTextureRotated);
+INCLUDE_ASM(cmpDrawTextureScaled);
+INCLUDE_ASM(cmpDrawTextureCentering);
+INCLUDE_ASM(cmpDrawTexturedQuad);
+INCLUDE_ASM(cmpDrawTextureCentered);
+INCLUDE_ASM(cmpDrawTextureRegion);
+INCLUDE_ASM(cmpTextureDrawRotatedQuad);
+INCLUDE_ASM(fclDrawTextureRenderRotated);
+INCLUDE_ASM(cmpDrawTextureFillBlend);

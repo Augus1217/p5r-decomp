@@ -1,30 +1,122 @@
 #include "include_asm.h"
 #include "app/field/anim/fldAnimCtrl.h"
 
-INCLUDE_ASM(fldAnimCtrlInit); // __int64 fldAnimCtrlInit(fldAnimCtrl_t *, __int64, int, unsigned int, int, appResrcUnit *, __int64, __int64, __int64, __int64)
-INCLUDE_ASM(fldAnimCtrlInitResrc); // _QWORD *fldAnimCtrlInitResrc(_QWORD *, appResrcUnit *)
-INCLUDE_ASM(fldAnimCtrlSetUserData); // void fldAnimCtrlSetUserData(fldAnimCtrlUserState *, __int64)
-INCLUDE_ASM(fldAnimCtrlSetPriority); // __int64 fldAnimCtrlSetPriority(fldAnimCtrlSlot *, __int16)
-INCLUDE_ASM(fldAnimCtrlSetState); // __int64 fldAnimCtrlSetState(fldAnimCtrl_t *, unsigned __int16)
-INCLUDE_ASM(fldAnimCtrlGetState); // unsigned __int16 fldAnimCtrlGetState(fldAnimCtrl_t *pAnimCtrl)
-INCLUDE_ASM(fldAnimCtrlUpdate); // __int64 fldAnimCtrlUpdate(fldAnimCtrl_t *, long double)
-INCLUDE_ASM(fldAnimCtrlUpdateStateTime); // __int64 fldAnimCtrlUpdateStateTime(fldAnimCtrl_t *, unsigned __int16 *, long double)
-INCLUDE_ASM(fldAnimCtrlSetFromTable); // __int64 fldAnimCtrlSetFromTable(fldAnimCtrl_t *)
-INCLUDE_ASM(fldAnimCtrlFindEntryID); // __int64 fldAnimCtrlFindEntryID(fldAnimCtrl_t *)
-INCLUDE_ASM(fldAnimCtrlGetEntryValue); // __int64 fldAnimCtrlGetEntryValue(fldAnimCtrlTable *, int)
-INCLUDE_ASM(fldAnimCtrlGetStateFlag); // __int64 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *)
-INCLUDE_ASM(setAnimation); // fldUnitAnimCtrl *setAnimation(fldUnitAnimCtrl *result)
-INCLUDE_ASM(fldAnimCtrlCalcParamRatio); // char fldAnimCtrlCalcParamRatio(fldAnimCtrl_t *pAnimCtrl, float deltaTime)
-INCLUDE_ASM(fldAnimCtrlSetMoveRatio); // __int64 fldAnimCtrlSetMoveRatio(fldAnimCtrl_t *, float)
-INCLUDE_ASM(fldAnimCtrlSetRotRatio); // __int64 fldAnimCtrlSetRotRatio(fldAnimCtrl_t *, float)
-INCLUDE_ASM(fldAnimCtrlGetCondID); // __int64 fldAnimCtrlGetCondID(fldAnimCtrlCondition *)
-INCLUDE_ASM(fldAnimCtrlGetAnimID); // __int64 fldAnimCtrlGetAnimID(fldAnimCtrl_t *)
-INCLUDE_ASM(fldAnimCtrlGetCondScale); // float fldAnimCtrlGetCondScale(fldAnimCtrlCondParam *)
-INCLUDE_ASM(fldAnimCtrlGetMoveKind); // __int64 fldAnimCtrlGetMoveKind(fldAnimCtrl_t *)
-INCLUDE_ASM(fldAnimCtrlGetRotKind); // __int64 fldAnimCtrlGetRotKind(fldAnimCtrl_t *)
-INCLUDE_ASM(fldAnimCtrlSetMulSpeed); // void fldAnimCtrlSetMulSpeed(fldAnimCtrl_t *pAnimCtrl, float speed)
-INCLUDE_ASM(fldAnimCtrlGetSpeed); // float fldAnimCtrlGetSpeed(fldAnimCtrlSpeed *)
-INCLUDE_ASM(fldAnimCtrlCheckLock); // char fldAnimCtrlCheckLock(fldAnimCtrl_t *pAnimCtrl)
-INCLUDE_ASM(fldAnimCtrlCheckAnimationEnd); // char fldAnimCtrlCheckAnimationEnd(fldAnimCtrl_t *pAnimCtrl)
-INCLUDE_ASM(fldAnimCtrlGetTrackSlotCount); // __int64 fldAnimCtrlGetTrackSlotCount(fldAnimCtrl_t *)
-INCLUDE_ASM(fldAnimCtrlCalcTranslation); // char fldAnimCtrlCalcTranslation(fldAnimCtrl_t *pAnimCtrl, float deltaTime)
+INCLUDE_ASM(fldAnimCtrlInit);
+u64 *fldAnimCtrlInitResrc(u64 * pSlot, appResrcUnit * a1)
+{
+    *pSlot = (void *)a1;
+}
+
+void fldAnimCtrlSetUserData(fldAnimCtrlUserState *a0, s64 a1)
+{
+    a0->userState = a1;
+}
+
+s64 fldAnimCtrlSetPriority(fldAnimCtrlSlot *a0, s16 a1)
+{
+    a0->slotId = a1;
+    return (s64)a0;
+}
+
+INCLUDE_ASM(fldAnimCtrlSetState);
+INCLUDE_ASM(fldAnimCtrlGetState);
+
+INCLUDE_ASM(fldAnimCtrlUpdate);
+INCLUDE_ASM(fldAnimCtrlUpdateStateTime);
+INCLUDE_ASM(fldAnimCtrlSetFromTable);
+INCLUDE_ASM(fldAnimCtrlFindEntryID);
+INCLUDE_ASM(fldAnimCtrlGetEntryValue);
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *a0)
+{
+    if (a0) {
+        return (a0->ctrlFlags >> 3) & 1;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM(fldAnimCtrlGetStateFlag);
+#endif
+
+INCLUDE_ASM(setAnimation);
+INCLUDE_ASM(fldAnimCtrlCalcParamRatio);
+s64 fldAnimCtrlSetMoveRatio(fldAnimCtrl_t *a0, f32 a1)
+{
+    if (a0) {
+        a0->cbResult = a1;
+    }
+    return (s64)a0;
+}
+
+s64 fldAnimCtrlSetRotRatio(fldAnimCtrl_t *a0, f32 a1)
+{
+    if (a0) {
+        a0->cbWeight = a1;
+    }
+    return (s64)a0;
+}
+
+s32 fldAnimCtrlGetCondID(fldAnimCtrlCondition *a0)
+{
+    if (a0) {
+        return a0->flags;
+    }
+    return 0;
+}
+
+s32 fldAnimCtrlGetAnimID(fldAnimCtrl_t *a0)
+{
+    if (a0) {
+        return a0->animID;
+    }
+    return 0;
+}
+
+f32 fldAnimCtrlGetCondScale(fldAnimCtrlCondParam *a0)
+{
+    if (a0) {
+        return a0->threshold;
+    }
+    return 0.0f;
+}
+
+#ifdef NON_MATCHING
+// 1/3 words differ
+s32 fldAnimCtrlGetMoveKind(fldAnimCtrl_t *a0)
+{
+    if (a0) {
+        return a0->cbKind;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM(fldAnimCtrlGetMoveKind);
+#endif
+
+#ifdef NON_MATCHING
+// 1/3 words differ
+s32 fldAnimCtrlGetRotKind(fldAnimCtrl_t *a0)
+{
+    if (a0) {
+        return a0->animMode;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM(fldAnimCtrlGetRotKind);
+#endif
+
+INCLUDE_ASM(fldAnimCtrlSetMulSpeed);
+f32 fldAnimCtrlGetSpeed(fldAnimCtrlSpeed *a0)
+{
+    if (a0) {
+        return a0->speed;
+    }
+    return 0.0f;
+}
+
+INCLUDE_ASM(fldAnimCtrlCheckLock);
+INCLUDE_ASM(fldAnimCtrlCheckAnimationEnd);
+INCLUDE_ASM(fldAnimCtrlGetTrackSlotCount);
+INCLUDE_ASM(fldAnimCtrlCalcTranslation);

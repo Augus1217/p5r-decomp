@@ -1,51 +1,62 @@
 #include "include_asm.h"
 #include "app/system/font/mesMisc.h"
+#include "app/system/font/itfMsg.h"
 
-INCLUDE_ASM(mesMiscInit); // void mesMiscInit()
-INCLUDE_ASM(mesMsgStatusReset); // void mesMsgStatusReset(mesMsgStatus_s *pStatus)
-INCLUDE_ASM(mesInitMessageGetId); // char mesInitMessageGetId(void *pData)
-INCLUDE_ASM(mesGetMesTypeSetId); // int mesGetMesTypeSetId(char Id, int MsgNo)
-INCLUDE_ASM(mesStartMessage); // int mesStartMessage(int MsgNo)
-INCLUDE_ASM(mesMiscStartMessage); // __int64 mesMiscStartMessage(mesMiscMessage *, unsigned int, int, char, char)
-INCLUDE_ASM(mesMiscStartMessageByType); // __int64 mesMiscStartMessageByType(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(mesMiscStartSlotMessage); // __int64 mesMiscStartSlotMessage(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(mesMiscStartMessageDefault); // __int64 mesMiscStartMessageDefault(__int64 a1, __int64 a2)
-INCLUDE_ASM(mesMiscStartSlotMessageWait); // __int64 mesMiscStartSlotMessageWait(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(mesMiscStartMessageWait); // __int64 mesMiscStartMessageWait(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(mesMiscStartSlotMessageSelect); // __int64 mesMiscStartSlotMessageSelect(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(mesMiscCreateSlotRequest); // void mesMiscCreateSlotRequest(__int64 a1)
-INCLUDE_ASM(mesMiscSetSlotValue); // __int64 mesMiscSetSlotValue(__int64 slot, __int64 value)
-INCLUDE_ASM(mesGetSelMessagePosSetId); // int mesGetSelMessagePosSetId(char Id)
-INCLUDE_ASM(mesGetLastSelMessagePosSetId); // int mesGetLastSelMessagePosSetId(char Id)
-INCLUDE_ASM(mesGetSelectMessageResult); // int mesGetSelectMessageResult(char Id)
-INCLUDE_ASM(mesMiscGetSlotValue); // __int64 mesMiscGetSlotValue(__int64 slot)
-INCLUDE_ASM(mesMiscRequestSelect); // int mesMiscRequestSelect(unsigned __int8 slot, int selectArg)
-INCLUDE_ASM(mesMiscRequestSelectState); // int mesMiscRequestSelectState(unsigned __int8 slot, int selectArg)
-INCLUDE_ASM(mesMiscRequestSelectAndStart); // int mesMiscRequestSelectAndStart(unsigned __int8 slot, int selectArg)
-INCLUDE_ASM(mesStartSelMessage); // int mesStartSelMessage(int SelMsgNo)
-INCLUDE_ASM(mesSetMessageInvalid); // unsigned int *mesSetMessageInvalid(unsigned int *result, int a2)
-INCLUDE_ASM(mesEndMessageExSetId); // int mesEndMessageExSetId(char Id, int ClsMode)
-INCLUDE_ASM(mesEndMessageSetId); // int mesEndMessageSetId(char Id)
-INCLUDE_ASM(mesEndSelMessageSetId); // int mesEndSelMessageSetId(char Id)
-INCLUDE_ASM(mesDestroyMessage); // int mesDestroyMessage()
-INCLUDE_ASM(mesDestroyMessageSetId); // int mesDestroyMessageSetId(char Id)
-INCLUDE_ASM(mesMiscGetMessageState); // __int64 mesMiscGetMessageState()
-INCLUDE_ASM(mesChkMessageSetId); // int mesChkMessageSetId(char Id)
-INCLUDE_ASM(mesChkSelMessage); // __int64 mesChkSelMessage(__int64 a1)
-INCLUDE_ASM(mesMiscMessageUpdate); // __int64 mesMiscMessageUpdate(__int64 arg)
-INCLUDE_ASM(mesUpdateMessageEx); // __int64 mesUpdateMessageEx(mesMessageUpdateState *, unsigned int, int)
-INCLUDE_ASM(mesUpdateMessageExSetId); // __int64 mesUpdateMessageExSetId(__int64 a1, __int64 a2)
-INCLUDE_ASM(mesUpdateMessageSetId); // __int64 mesUpdateMessageSetId(__int64 a1)
-INCLUDE_ASM(mesSetMessageVar); // void mesSetMessageVar(int Index, char *pStr)
-INCLUDE_ASM(mesSetMessageVarSetId); // void mesSetMessageVarSetId(char Id, int Index, char *pStr)
-INCLUDE_ASM(mesSetMessageSetVarSetId); // void mesSetMessageSetVarSetId(char Id, int Index, int num, int type)
-INCLUDE_ASM(mesSetSelCancell); // void mesSetSelCancell()
-INCLUDE_ASM(mesSetSelDefKeySetID); // __int64 mesSetSelDefKeySetID(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(mesMiscSetSelectNo); // void mesMiscSetSelectNo(unsigned __int8 slot, int)
-INCLUDE_ASM(mesMiscIsSelectReady); // int mesMiscIsSelectReady(unsigned __int8 slot)
-INCLUDE_ASM(mesMiscGetMessageId); // __int64 mesMiscGetMessageId(__int64 a1)
-INCLUDE_ASM(mesMiscGetMsgNoByLabel); // int mesMiscGetMsgNoByLabel(unsigned __int8 slot, const char *label)
-INCLUDE_ASM(mesMiscProcGreeting); // __int64 mesMiscProcGreeting(__int64 slot)
-INCLUDE_ASM(j_itfMsgGetTask); // __int64 j_itfMsgGetTask()
-INCLUDE_ASM(itfMsgSetFlagArg); // __int64 itfMsgSetFlagArg(__int64 a1)
-INCLUDE_ASM(itfSetWorkState); // void itfSetWorkState()
+INCLUDE_ASM(mesMiscInit);
+INCLUDE_ASM(mesMsgStatusReset);
+INCLUDE_ASM(mesInitMessageGetId);
+INCLUDE_ASM(mesGetMesTypeSetId);
+INCLUDE_ASM(mesStartMessage);
+INCLUDE_ASM(mesMiscStartMessage);
+INCLUDE_ASM(mesMiscStartMessageByType);
+INCLUDE_ASM(mesMiscStartSlotMessage);
+INCLUDE_ASM(mesMiscStartMessageDefault);
+INCLUDE_ASM(mesMiscStartSlotMessageWait);
+INCLUDE_ASM(mesMiscStartMessageWait);
+INCLUDE_ASM(mesMiscStartSlotMessageSelect);
+INCLUDE_ASM(mesMiscCreateSlotRequest);
+INCLUDE_ASM(mesMiscSetSlotValue);
+INCLUDE_ASM(mesGetSelMessagePosSetId);
+INCLUDE_ASM(mesGetLastSelMessagePosSetId);
+INCLUDE_ASM(mesGetSelectMessageResult);
+INCLUDE_ASM(mesMiscGetSlotValue);
+INCLUDE_ASM(mesMiscRequestSelect);
+INCLUDE_ASM(mesMiscRequestSelectState);
+INCLUDE_ASM(mesMiscRequestSelectAndStart);
+INCLUDE_ASM(mesStartSelMessage);
+INCLUDE_ASM(mesSetMessageInvalid);
+INCLUDE_ASM(mesEndMessageExSetId);
+INCLUDE_ASM(mesEndMessageSetId);
+INCLUDE_ASM(mesEndSelMessageSetId);
+INCLUDE_ASM(mesDestroyMessage);
+INCLUDE_ASM(mesDestroyMessageSetId);
+INCLUDE_ASM(mesMiscGetMessageState);
+INCLUDE_ASM(mesChkMessageSetId);
+INCLUDE_ASM(mesChkSelMessage);
+INCLUDE_ASM(mesMiscMessageUpdate);
+INCLUDE_ASM(mesUpdateMessageEx);
+INCLUDE_ASM(mesUpdateMessageExSetId);
+INCLUDE_ASM(mesUpdateMessageSetId);
+INCLUDE_ASM(mesSetMessageVar);
+INCLUDE_ASM(mesSetMessageVarSetId);
+INCLUDE_ASM(mesSetMessageSetVarSetId);
+INCLUDE_ASM(mesSetSelCancell);
+INCLUDE_ASM(mesSetSelDefKeySetID);
+INCLUDE_ASM(mesMiscSetSelectNo);
+INCLUDE_ASM(mesMiscIsSelectReady);
+INCLUDE_ASM(mesMiscGetMessageId);
+INCLUDE_ASM(mesMiscGetMsgNoByLabel);
+INCLUDE_ASM(mesMiscProcGreeting);
+INCLUDE_ASM(j_itfMsgGetTask);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 itfMsgSetFlagArg(s64 a1)
+{
+    return itfMsgSetFlag(a1 & 1);
+}
+
+#else
+INCLUDE_ASM(itfMsgSetFlagArg);
+#endif
+
+INCLUDE_ASM(itfSetWorkState);

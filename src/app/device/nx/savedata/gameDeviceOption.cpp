@@ -2,20 +2,21 @@
 #include "app/device/nx/savedata/gameDeviceOption.h"
 #include "app/data/datGet.h"
 
-INCLUDE_ASM(_ZN16gameDeviceOption9SetBufferElm); // __int64 gameDeviceOption::SetBuffer(gameDeviceOption *this, __int64, unsigned __int64)
-INCLUDE_ASM(_ZN16gameDeviceOption7GetSizeEv); // unsigned __int64 gameDeviceOption::GetSize(gameDeviceOption *this)
+INCLUDE_ASM(_ZN16gameDeviceOption9SetBufferElm);
+INCLUDE_ASM(_ZN16gameDeviceOption7GetSizeEv);
+
 bool gameDeviceOption::Validate()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    u32 *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         u32 id = m_Id;
         if (id != 0)
         {
-            s64 end = datSaveProcOptionFlags(7, id, buf);
-            if (end != 0)
+            u8 *end = (u8 *)datSaveProcOptionFlags(7, id, (s64)buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= GetSize())
+                if ((u64)(end - (u8 *)buf) <= GetSize())
                 {
                     return true;
                 }
@@ -24,18 +25,19 @@ bool gameDeviceOption::Validate()
     }
     return false;
 }
+
 bool gameDeviceOption::Load()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    u32 *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         u32 id = m_Id;
         if (id != 0)
         {
-            s64 end = datLoadProcOptionFlags(7, id, buf);
-            if (end != 0)
+            u8 *end = (u8 *)datLoadProcOptionFlags(7, id, (s64)buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= GetSize())
+                if ((u64)(end - (u8 *)buf) <= GetSize())
                 {
                     return true;
                 }
@@ -44,32 +46,28 @@ bool gameDeviceOption::Load()
     }
     return false;
 }
-#ifdef NON_MATCHING
-// 33/38 words differ
-s64 gameDeviceOption::SwapEndian()
+
+bool gameDeviceOption::SwapEndian()
 {
-    if (m_pBuffer == 0)
+    if (m_pBuffer == nullptr)
     {
-        return 0;
+        return false;
     }
-    ((u32 *)m_pBuffer)[0] = __builtin_bswap32(((u32 *)m_pBuffer)[0]);
-    ((u32 *)m_pBuffer)[1] = __builtin_bswap32(((u32 *)m_pBuffer)[1]);
-    ((u32 *)m_pBuffer)[2] = __builtin_bswap32(((u32 *)m_pBuffer)[2]);
-    ((u32 *)m_pBuffer)[3] = __builtin_bswap32(((u32 *)m_pBuffer)[3]);
-    ((u32 *)m_pBuffer)[4] = __builtin_bswap32(((u32 *)m_pBuffer)[4]);
-    ((u32 *)m_pBuffer)[5] = __builtin_bswap32(((u32 *)m_pBuffer)[5]);
-    ((u32 *)m_pBuffer)[6] = __builtin_bswap32(((u32 *)m_pBuffer)[6]);
-    ((u32 *)m_pBuffer)[7] = __builtin_bswap32(((u32 *)m_pBuffer)[7]);
-    ((u32 *)m_pBuffer)[8] = __builtin_bswap32(((u32 *)m_pBuffer)[8]);
-    ((u32 *)m_pBuffer)[9] = __builtin_bswap32(((u32 *)m_pBuffer)[9]);
-    ((u32 *)m_pBuffer)[10] = __builtin_bswap32(((u32 *)m_pBuffer)[10]);
-    ((u32 *)m_pBuffer)[11] = __builtin_bswap32(((u32 *)m_pBuffer)[11]);
-    ((u32 *)m_pBuffer)[12] = __builtin_bswap32(((u32 *)m_pBuffer)[12]);
-    ((u32 *)m_pBuffer)[13] = __builtin_bswap32(((u32 *)m_pBuffer)[13]);
-    ((u32 *)m_pBuffer)[14] = __builtin_bswap32(((u32 *)m_pBuffer)[14]);
-    ((u32 *)m_pBuffer)[15] = __builtin_bswap32(((u32 *)m_pBuffer)[15]);
-    return 1;
+    m_pBuffer[0] = __builtin_bswap32(m_pBuffer[0]);
+    m_pBuffer[1] = __builtin_bswap32(m_pBuffer[1]);
+    m_pBuffer[2] = __builtin_bswap32(m_pBuffer[2]);
+    m_pBuffer[3] = __builtin_bswap32(m_pBuffer[3]);
+    m_pBuffer[4] = __builtin_bswap32(m_pBuffer[4]);
+    m_pBuffer[5] = __builtin_bswap32(m_pBuffer[5]);
+    m_pBuffer[6] = __builtin_bswap32(m_pBuffer[6]);
+    m_pBuffer[7] = __builtin_bswap32(m_pBuffer[7]);
+    m_pBuffer[8] = __builtin_bswap32(m_pBuffer[8]);
+    m_pBuffer[9] = __builtin_bswap32(m_pBuffer[9]);
+    m_pBuffer[10] = __builtin_bswap32(m_pBuffer[10]);
+    m_pBuffer[11] = __builtin_bswap32(m_pBuffer[11]);
+    m_pBuffer[12] = __builtin_bswap32(m_pBuffer[12]);
+    m_pBuffer[13] = __builtin_bswap32(m_pBuffer[13]);
+    m_pBuffer[14] = __builtin_bswap32(m_pBuffer[14]);
+    m_pBuffer[15] = __builtin_bswap32(m_pBuffer[15]);
+    return true;
 }
-#else
-INCLUDE_ASM(_ZN16gameDeviceOption10SwapEndianEv); // __int64 gameDeviceOption::SwapEndian(gameDeviceOption *this)
-#endif

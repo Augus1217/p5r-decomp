@@ -1,25 +1,52 @@
 #include "include_asm.h"
 #include "app/battle/btlStub.h"
 
-INCLUDE_ASM(btlStubFalseA); // __int64 btlStubFalseA()
+INCLUDE_ASM(btlStubFalseA);
+
 s64 btlStubTrueA()
 {
     return 1;
 }
+
 s64 btlStubTrueB()
 {
     return 1;
 }
-INCLUDE_ASM(btlArg0SetValue); // __int64 btlArg0SetValue(btlActionSkillData *, int)
-INCLUDE_ASM(btlArg0GetValue); // __int64 btlArg0GetValue(btlArg0Value *)
-INCLUDE_ASM(btlStubFalseB); // __int64 btlStubFalseB()
-INCLUDE_ASM(btlStubFalseC); // __int64 btlStubFalseC()
-void btlStubVoidA(s64 s64)
+
+s64 btlArg0SetValue(btlActionSkillData *a0, s32 a1)
+{
+    a0->kind = a1;
+    return (s64)a0;
+}
+
+s64 btlArg0GetValue(btlArg0Value *a0)
+{
+    return (u32)a0->value;
+}
+
+INCLUDE_ASM(btlStubFalseB);
+INCLUDE_ASM(btlStubFalseC);
+
+void btlStubVoidA(s64 arg)
 {
 }
-INCLUDE_ASM(btlStubFalseD); // __int64 btlStubFalseD()
-void btlStubVoidB(s64 s64)
+
+INCLUDE_ASM(btlStubFalseD);
+
+void btlStubVoidB(s64 arg)
 {
 }
-INCLUDE_ASM(btlStubFalseE); // __int64 btlStubFalseE()
-INCLUDE_ASM(btlTruncToU16); // __int64 btlTruncToU16(__int64 a1, __int64 a2)
+
+INCLUDE_ASM(btlStubFalseE);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 btlTruncToU16(s64 a1, s64 a2)
+{
+    u32 value = a2;
+
+    return value & 0xFFFF;
+}
+
+#else
+INCLUDE_ASM(btlTruncToU16);
+#endif

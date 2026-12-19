@@ -1,55 +1,104 @@
 #include "include_asm.h"
 #include "app/battle/result/btlResult.h"
+#include "app/shared/shdPersona.h"
 
-INCLUDE_ASM(btlResultCreate); // gfdTask *btlResultCreate(gfdTask *a_parentTaskID, btlResultParam_t *a_pParam)
-INCLUDE_ASM(btlResultUpdate); // __int64 btlResultUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(btlResultShutdown); // __int64 btlResultShutdown(gfdTask *)
-INCLUDE_ASM(btlResultLoad); // void btlResultLoad(gfdTask *a_taskID)
-INCLUDE_ASM(btlResultLoadSync); // __int64 btlResultLoadSync(btlResultTaskContext *)
-INCLUDE_ASM(btlResultIsExitState); // bool btlResultIsExitState(btlResultState *)
-INCLUDE_ASM(btlResultReleaseEntry); // __int64 btlResultReleaseEntry(btlResultTaskContext *)
-INCLUDE_ASM(btlResultExitAnimRequest); // char btlResultExitAnimRequest(gfdTask *a_taskID)
-INCLUDE_ASM(btlResultSetupNextSeq); // void btlResultSetupNextSeq(btlResultWork_t *a_pWork)
-INCLUDE_ASM(btlResultIsReleased); // __int64 btlResultIsReleased(btlResultReleasedQuery *)
-INCLUDE_ASM(btlResultRelease); // void btlResultRelease(btlResultReleasedQuery *)
-INCLUDE_ASM(btlResultGetDetailState); // __int64 btlResultGetDetailState(btlResultDetailArg *)
-INCLUDE_ASM(btlResultGetDetailIndex); // __int64 btlResultGetDetailIndex(gfdTask *a1)
-INCLUDE_ASM(btlResultHasDetail); // bool btlResultHasDetail(gfdTask *a1)
-INCLUDE_ASM(btlResultHasMsgData); // bool btlResultHasMsgData(gfdTask *a1)
-INCLUDE_ASM(btlResultGetMsgState); // __int64 btlResultGetMsgState(gfdTask *a1)
-INCLUDE_ASM(btlResultGetLvUpState); // sub_677A50_ret_t *btlResultGetLvUpState(gfdTask *a1)
-INCLUDE_ASM(btlResultGetData); // btlResultData_t *btlResultGetData(gfdTask *a_taskID)
-INCLUDE_ASM(btlResultGetPersonaWork); // datPersonaWork *btlResultGetPersonaWork(gfdTask *a1)
-INCLUDE_ASM(btlResultGetMsgID); // char btlResultGetMsgID(gfdTask *a_taskID)
-INCLUDE_ASM(btlResultTaskStart); // __int64 btlResultTaskStart(gfdTask *a1)
-INCLUDE_ASM(btlResultTaskIsBusy); // bool btlResultTaskIsBusy(gfdTask *a1)
-INCLUDE_ASM(btlResultGetPlayerMesh); // sub_677AF0_ret_t *btlResultGetPlayerMesh(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(btlResultGetPartyMesh); // __int64 btlResultGetPartyMesh(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(btlResultGetPlayerNode); // gfdNode *btlResultGetPlayerNode(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(btlResultGetPartyNode); // gfdNode *btlResultGetPartyNode(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(btlResultGetBannerMesh); // __int64 btlResultGetBannerMesh(gfdTask *a1)
-INCLUDE_ASM(btlResultGetBannerNode); // gfdNode *btlResultGetBannerNode(gfdTask *a1)
-INCLUDE_ASM(btlResultGetExpMesh); // __int64 btlResultGetExpMesh(gfdTask *a1)
-INCLUDE_ASM(btlResultGetExpNode); // gfdNode *btlResultGetExpNode(gfdTask *a1)
-INCLUDE_ASM(btlResultGetMoneyMesh); // __int64 btlResultGetMoneyMesh(gfdTask *a1)
-INCLUDE_ASM(btlResultGetItemMesh); // __int64 btlResultGetItemMesh(gfdTask *a1)
-INCLUDE_ASM(btlResultGetBonusMesh); // __int64 btlResultGetBonusMesh(gfdTask *a1)
-INCLUDE_ASM(btlResultGetBonusIconMesh); // __int64 btlResultGetBonusIconMesh(gfdTask *a1)
-INCLUDE_ASM(btlResultGetFrameMesh); // __int64 btlResultGetFrameMesh(gfdTask *a1)
-INCLUDE_ASM(btlResultSetLevelUpMesh); // __int64 btlResultSetLevelUpMesh(gfdTask *result, __int64 a2, unsigned int a3)
-INCLUDE_ASM(btlResultGetLevelUpMesh); // __int64 btlResultGetLevelUpMesh(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(btlResultGetSprite); // __int64 btlResultGetSprite(gfdTask *a1)
-INCLUDE_ASM(btlResultGetBackPlateHandle); // __int64 btlResultGetBackPlateHandle(gfdTask *a1)
-INCLUDE_ASM(btlResultGetPrimHandleA); // __int64 btlResultGetPrimHandleA(gfdTask *a1)
-INCLUDE_ASM(btlResultGetPrimHandleB); // __int64 btlResultGetPrimHandleB(gfdTask *a1)
-INCLUDE_ASM(btlResultGetModel); // sub_677C20_ret_t *btlResultGetModel(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(btlResultGetModelNode); // gfdNode *btlResultGetModelNode(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(btlResultLvUpSetFlag); // __int64 btlResultLvUpSetFlag(gfdTask *result)
-INCLUDE_ASM(btlResultLvUpGetFlag); // __int64 btlResultLvUpGetFlag(gfdTask *a1)
-INCLUDE_ASM(btlResultExitFadeStart); // void btlResultExitFadeStart()
-INCLUDE_ASM(btlResultExitFadeProc); // void *btlResultExitFadeProc(gfdTask *id, float deltaTime)
-INCLUDE_ASM(btlResultExitFadeShutdown); // __int64 btlResultExitFadeShutdown(gfdTask *)
-INCLUDE_ASM(btlResultExitFadeCheckEnd); // char btlResultExitFadeCheckEnd()
-INCLUDE_ASM(btlResultGetStringScale); // float btlResultGetStringScale()
-INCLUDE_ASM(btlResultRenderFade); // void btlResultRenderFade(__n128, void *, btlResultDetailDrawParam *)
-INCLUDE_ASM(btlResultExitFadeDrawCallback); // void btlResultExitFadeDrawCallback(void *pData, void *pUserdata)
+INCLUDE_ASM(btlResultCreate);
+INCLUDE_ASM(btlResultUpdate);
+INCLUDE_ASM(btlResultShutdown);
+INCLUDE_ASM(btlResultLoad);
+INCLUDE_ASM(btlResultLoadSync);
+INCLUDE_ASM(btlResultIsExitState);
+INCLUDE_ASM(btlResultReleaseEntry);
+INCLUDE_ASM(btlResultExitAnimRequest);
+INCLUDE_ASM(btlResultSetupNextSeq);
+INCLUDE_ASM(btlResultIsReleased);
+INCLUDE_ASM(btlResultRelease);
+INCLUDE_ASM(btlResultGetDetailState);
+INCLUDE_ASM(btlResultGetDetailIndex);
+INCLUDE_ASM(btlResultHasDetail);
+INCLUDE_ASM(btlResultHasMsgData);
+INCLUDE_ASM(btlResultGetMsgState);
+INCLUDE_ASM(btlResultGetLvUpState);
+INCLUDE_ASM(btlResultGetData);
+INCLUDE_ASM(btlResultGetPersonaWork);
+INCLUDE_ASM(btlResultGetMsgID);
+INCLUDE_ASM(btlResultTaskStart);
+INCLUDE_ASM(btlResultTaskIsBusy);
+sub_677AF0_ret_t *btlResultGetPlayerMesh(gfdTask *a1, u32 a2)
+{
+    return a1->workData->paramSlots[a2];
+}
+
+INCLUDE_ASM(btlResultGetPartyMesh);
+INCLUDE_ASM(btlResultGetPlayerNode);
+INCLUDE_ASM(btlResultGetPartyNode);
+s64 btlResultGetBannerMesh(gfdTask *a1)
+{
+    return a1->workData->texColor;
+}
+
+gfdNode *btlResultGetBannerNode(gfdTask *a1)
+{
+    return (gfdNode *)a1->workData->texMask;
+}
+
+s64 btlResultGetExpMesh(gfdTask *a1)
+{
+    return a1->workData->texBack;
+}
+
+gfdNode *btlResultGetExpNode(gfdTask *a1)
+{
+    return (gfdNode *)a1->workData->acceTween;
+}
+
+s64 btlResultGetMoneyMesh(gfdTask *a1)
+{
+    return a1->workData->blendVal;
+}
+
+s64 btlResultGetItemMesh(gfdTask *a1)
+{
+    return a1->workData->rateTimer;
+}
+
+s64 btlResultGetBonusMesh(gfdTask *a1)
+{
+    return a1->workData->rateRange;
+}
+
+s64 btlResultGetBonusIconMesh(gfdTask *a1)
+{
+    return a1->workData->fadeTween;
+}
+
+s64 btlResultGetFrameMesh(gfdTask *a1)
+{
+    return a1->workData->offsetPos;
+}
+
+INCLUDE_ASM(btlResultSetLevelUpMesh);
+INCLUDE_ASM(btlResultGetLevelUpMesh);
+s64 btlResultGetSprite(gfdTask *a1)
+{
+    return a1->workData->taskUid;
+}
+
+s64 btlResultGetBackPlateHandle(gfdTask *a1)
+{
+    return a1->workData->pLinkedTask;
+}
+
+INCLUDE_ASM(btlResultGetPrimHandleA);
+INCLUDE_ASM(btlResultGetPrimHandleB);
+INCLUDE_ASM(btlResultGetModel);
+INCLUDE_ASM(btlResultGetModelNode);
+INCLUDE_ASM(btlResultLvUpSetFlag);
+INCLUDE_ASM(btlResultLvUpGetFlag);
+INCLUDE_ASM(btlResultExitFadeStart);
+INCLUDE_ASM(btlResultExitFadeProc);
+INCLUDE_ASM(btlResultExitFadeShutdown);
+INCLUDE_ASM(btlResultExitFadeCheckEnd);
+INCLUDE_ASM(btlResultGetStringScale);
+INCLUDE_ASM(btlResultRenderFade);
+INCLUDE_ASM(btlResultExitFadeDrawCallback);

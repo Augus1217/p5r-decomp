@@ -1,24 +1,32 @@
 #include "include_asm.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
 
-INCLUDE_ASM(gfdSystemGetTime); // float gfdSystemGetTime()
-INCLUDE_ASM(gfdLocalTime); // void gfdLocalTime(gfdTime *pTime)
-INCLUDE_ASM(nxOsGetAvailableCoreMask); // __int64 nxOsGetAvailableCoreMask()
-INCLUDE_ASM(gfdAtomicIncrement); // int gfdAtomicIncrement(int *ptr)
-INCLUDE_ASM(gfdAtomicDecrement); // int gfdAtomicDecrement(int *ptr)
-INCLUDE_ASM(gfdAtomicAdd); // __int64 gfdAtomicAdd(void *a1, __int64 a2)
-INCLUDE_ASM(gfdAtomicAddressAdd); // __int64 gfdAtomicAddressAdd(void *a1, __int64 a2)
-INCLUDE_ASM(gfdAtomicOr); // __int64 gfdAtomicOr(void *a1, __int64 a2)
-INCLUDE_ASM(gfdAtomicAnd); // __int64 gfdAtomicAnd(void *a1, __int64 a2)
-INCLUDE_ASM(gfdMutexInitialize); // void gfdMutexInitialize(unsigned int *pMutex)
-INCLUDE_ASM(gfdMutexRelease); // void gfdMutexRelease(unsigned int *pMutex)
-INCLUDE_ASM(gfdMutexLock); // void gfdMutexLock(unsigned int *pMutex)
-INCLUDE_ASM(gfdMutexUnlock); // void gfdMutexUnlock(unsigned int *pMutex)
-INCLUDE_ASM(gfdRecursiveMutexInitialize); // __int64 gfdRecursiveMutexInitialize(__int64 a1)
-INCLUDE_ASM(gfdSystemMutexInit); // __int64 gfdSystemMutexInit(__int64 a1)
-INCLUDE_ASM(j__ZN2nn2os5MutexD2Ev_0_0); // __int64 j__ZN2nn2os5MutexD2Ev_0_0(__int64 a1)
-INCLUDE_ASM(gfdRecursiveMutexLock); // void gfdRecursiveMutexLock(unsigned int *pMutex)
-INCLUDE_ASM(gfdRecursiveMutexUnlock); // void gfdRecursiveMutexUnlock(unsigned int *pMutex)
-INCLUDE_ASM(gfdSemaphoreCreate); // unsigned int *gfdSemaphoreCreate(int initial_val, int max_val)
-INCLUDE_ASM(gfdSemaphoreWait); // __int64 gfdSemaphoreWait(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdSemaphorePost); // __int64 gfdSemaphorePost(void *, int)
+INCLUDE_ASM(gfdSystemGetTime);
+INCLUDE_ASM(gfdLocalTime);
+INCLUDE_ASM(nxOsGetAvailableCoreMask);
+s32 gfdAtomicIncrement(s32 *ptr)
+{
+    return __atomic_add_fetch(ptr, 1, __ATOMIC_RELAXED);
+}
+
+s32 gfdAtomicDecrement(s32 *ptr)
+{
+    return __atomic_sub_fetch(ptr, 1, __ATOMIC_RELAXED);
+}
+
+INCLUDE_ASM(gfdAtomicAdd);
+INCLUDE_ASM(gfdAtomicAddressAdd);
+INCLUDE_ASM(gfdAtomicOr);
+INCLUDE_ASM(gfdAtomicAnd);
+INCLUDE_ASM(gfdMutexInitialize);
+INCLUDE_ASM(gfdMutexRelease);
+INCLUDE_ASM(gfdMutexLock);
+INCLUDE_ASM(gfdMutexUnlock);
+INCLUDE_ASM(gfdRecursiveMutexInitialize);
+INCLUDE_ASM(gfdSystemMutexInit);
+INCLUDE_ASM(j__ZN2nn2os5MutexD2Ev_0_0);
+INCLUDE_ASM(gfdRecursiveMutexLock);
+INCLUDE_ASM(gfdRecursiveMutexUnlock);
+INCLUDE_ASM(gfdSemaphoreCreate);
+INCLUDE_ASM(gfdSemaphoreWait);
+INCLUDE_ASM(gfdSemaphorePost);

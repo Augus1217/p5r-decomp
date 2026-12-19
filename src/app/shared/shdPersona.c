@@ -1,290 +1,292 @@
 #include "include_asm.h"
 #include "app/shared/shdPersona.h"
 
-INCLUDE_ASM(shdPersonaStatusNoop); // void shdPersonaStatusNoop()
-s64 shdResultChkReady()
+INCLUDE_ASM(shdPersonaStatusNoop);
+
+s32 shdResultChkReady()
 {
     return 1;
 }
-INCLUDE_ASM(shdPersonaStatusTaskStart); // gfdTask *shdPersonaStatusTaskStart(gfdTask *, _QWORD, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(shdPersonaStatusTaskUpdate); // __int64 shdPersonaStatusTaskUpdate(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusTaskDestroy); // __int64 shdPersonaStatusTaskDestroy(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusEnd); // __int64 shdPersonaStatusEnd(gfdTask *result)
-INCLUDE_ASM(shdPersonaStatusUpdate); // __int64 shdPersonaStatusUpdate(gfdTask *, _QWORD)
-INCLUDE_ASM(shdPersonaStatusChkEnd); // __int64 shdPersonaStatusChkEnd(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusSetOtPriority); // __int64 shdPersonaStatusSetOtPriority(gfdTask *, _QWORD, datPersonaWork *, _QWORD)
-INCLUDE_ASM(shdPersonaStatusSetPersonaWork); // __int64 shdPersonaStatusSetPersonaWork(gfdTask *, unsigned int, datPersonaWork *, char, unsigned int)
-INCLUDE_ASM(shdPersonaStatusSetParam); // __int64 shdPersonaStatusSetParam(gfdTask *result, _DWORD *a2)
-INCLUDE_ASM(shdPersonaWorkCopyDefault); // __int64 shdPersonaWorkCopyDefault(gfdTask *a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(shdPersonaWorkCopy); // __int64 shdPersonaWorkCopy(gfdTask *, shdPersonaCopyTarget *, _QWORD, _QWORD)
-INCLUDE_ASM(shdPersonaStatusGetWorkData); // __int64 shdPersonaStatusGetWorkData(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusInitDispRight); // __int64 shdPersonaStatusInitDispRight(gfdTask *, _QWORD, datPersonaWork *, _QWORD)
-INCLUDE_ASM(shdPersonaStatusSetDispData); // __int64 shdPersonaStatusSetDispData(gfdTask *, _QWORD)
-INCLUDE_ASM(shdPersonaStatusCalcParamDiff); // __int64 shdPersonaStatusCalcParamDiff(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusSetDispFlag); // __int64 shdPersonaStatusSetDispFlag(gfdTask *result, char)
-INCLUDE_ASM(shdPersonaStatusSetRect); // __int64 shdPersonaStatusSetRect(gfdTask *result, shdPersonaStatusRect *)
-INCLUDE_ASM(shdPersonaStatusSetArea); // __int64 shdPersonaStatusSetArea(gfdTask *result, shdPersonaStatusArea *)
-INCLUDE_ASM(shdPersonaStatusSetUserData); // __int64 shdPersonaStatusSetUserData(gfdTask *result, __int64 a2)
-INCLUDE_ASM(shdPersonaStatusChgType); // __int64 shdPersonaStatusChgType(gfdTask *, _QWORD)
-INCLUDE_ASM(shdPersonaStatusSetCursor); // __int64 shdPersonaStatusSetCursor(gfdTask *, _QWORD)
-INCLUDE_ASM(shdPersonaStatusMoveCursor); // __int64 shdPersonaStatusMoveCursor(gfdTask *, _QWORD)
-INCLUDE_ASM(shdPersonaStatusGetCursor); // __int64 shdPersonaStatusGetCursor(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusSetAddParams); // void shdPersonaStatusSetAddParams(gfdTask *id, unsigned __int8 *paramsUp)
-INCLUDE_ASM(shdPersonaStatusNop); // void shdPersonaStatusNop()
-INCLUDE_ASM(shdPersonaStatusStartEffect); // void shdPersonaStatusStartEffect(shdPersonaStatusHandle *, int)
-INCLUDE_ASM(shdPersonaStatusChkEnabled); // __int64 shdPersonaStatusChkEnabled(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusClearParamDiff); // void shdPersonaStatusClearParamDiff(shdPersonaStatusMainWork2 *)
-INCLUDE_ASM(shdPersonaStatusClearBonusWork); // __int64 shdPersonaStatusClearBonusWork(gfdTask *a1)
-INCLUDE_ASM(shdPersonaSkillShuffleSelectTask); // __int64 shdPersonaSkillShuffleSelectTask(gfdTask *a1, void *, void *)
-INCLUDE_ASM(shdPersonaStatusClearSkillSlotFlags); // _DWORD *shdPersonaStatusClearSkillSlotFlags(gfdTask *a1)
-INCLUDE_ASM(shdPersonaStatusSetSkillSlotIds); // __int64 shdPersonaStatusSetSkillSlotIds(gfdTask *result, _BYTE *a2)
-INCLUDE_ASM(shdPersonaStatusChkFade); // __int64 shdPersonaStatusChkFade(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusOpen); // __int64 shdPersonaStatusOpen(gfdTask *, _QWORD, _QWORD)
-INCLUDE_ASM(shdPersonaStatusResetCursor); // __int64 shdPersonaStatusResetCursor(gfdTask *, _QWORD)
-INCLUDE_ASM(shdPersonaStatusCommonFadeIn); // __int64 shdPersonaStatusCommonFadeIn(shdPersonaFadeHandle *)
-INCLUDE_ASM(shdPersonaEffectInitRing); // void shdPersonaEffectInitRing(shdPersonaRingEffectHandle *)
-INCLUDE_ASM(shdPersonaStatusSetShadowFlag); // void shdPersonaStatusSetShadowFlag(shdPersonaShadowHandle *, char)
-INCLUDE_ASM(shdPersonaStatusEndBackground); // void shdPersonaStatusEndBackground(shdPersonaStatusHandle *)
-INCLUDE_ASM(shdPersonaStatusUpdateEffects); // __int64 shdPersonaStatusUpdateEffects(gfdTask *)
-INCLUDE_ASM(shdPersonaEffectInitBurst); // void shdPersonaEffectInitBurst(shdPersonaBurstEffectHandle *)
-INCLUDE_ASM(shdPersonaEffectInitScatter); // void shdPersonaEffectInitScatter(__int64)
-INCLUDE_ASM(shdPersonaEffectInitSpiral); // void shdPersonaEffectInitSpiral(shdPersonaSpiralEffectHandle *)
-INCLUDE_ASM(shdPersonaEffectInitFan); // void shdPersonaEffectInitFan(shdPersonaFanEffectHandle *)
-INCLUDE_ASM(shdPersonaStatusUpdate_0); // __int64 shdPersonaStatusUpdate_0(gfdTask *)
-INCLUDE_ASM(shdPersonaTaskSetScreenTexture); // __int64 shdPersonaTaskSetScreenTexture(gfdTask *)
-INCLUDE_ASM(shdPersonaChkSkillSlotValid); // bool shdPersonaChkSkillSlotValid(shdPersonaSkillSlotTask *)
-INCLUDE_ASM(shdPersonaGetSkillSlotFlag); // __int64 shdPersonaGetSkillSlotFlag(shdPersonaSkillFlagTask *, __int16)
-INCLUDE_ASM(shdPersonaStatusChkAnim); // __int64 shdPersonaStatusChkAnim(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusInitDisp); // __int64 shdPersonaStatusInitDisp(gfdTask *, _QWORD, datPersonaWork *, _QWORD)
-INCLUDE_ASM(shdPersonaChkSkillSelectActive); // bool shdPersonaChkSkillSelectActive(gfdTask *a1)
-INCLUDE_ASM(shdPersonaStatusUpdateEquip); // __int64 shdPersonaStatusUpdateEquip(shdPersonaStatusEquipWork *)
-INCLUDE_ASM(shdPersonaStatusUpdateSparkle); // void shdPersonaStatusUpdateSparkle(shdPersonaSparkleFlag *)
-INCLUDE_ASM(shdPersonaStatusUpdateDisp); // void shdPersonaStatusUpdateDisp(shdPersonaStatusDispWork *)
-INCLUDE_ASM(shdPersonaStatusUpdateSparkleEx); // void shdPersonaStatusUpdateSparkleEx(shdPersonaSparkleFlagEx *, char)
-INCLUDE_ASM(shdPersonaStatusSklHelpCursorUpdate); // __int64 shdPersonaStatusSklHelpCursorUpdate(gfdTask *, _QWORD)
-INCLUDE_ASM(shdPersonaStatusPlaySe); // __int64 shdPersonaStatusPlaySe(gfdTask *, _QWORD)
-INCLUDE_ASM(shdPersonaStatusUpdateEquipRight); // __int64 shdPersonaStatusUpdateEquipRight(shdPersonaStatusEquipWorkRight *)
-INCLUDE_ASM(shdPersonaStatusUpdateSparkleRight); // void shdPersonaStatusUpdateSparkleRight(shdPersonaSparkleFlagRight *)
-INCLUDE_ASM(shdPersonaStatusSetParamRight); // __int64 shdPersonaStatusSetParamRight(gfdTask *, _QWORD, datPersonaWork *, _QWORD)
-INCLUDE_ASM(shdPersonaTaskStartParticle); // __int64 shdPersonaTaskStartParticle(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusClearEffect); // void shdPersonaStatusClearEffect(shdPersonaStatusEffectWork *, __int16)
-INCLUDE_ASM(shdPersonaChkDispEnable); // bool shdPersonaChkDispEnable(gfdTask *a1)
-INCLUDE_ASM(shdPersonaStatusMainRight); // __int64 shdPersonaStatusMainRight(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusMainLeft); // __int64 shdPersonaStatusMainLeft(gfdTask *)
-INCLUDE_ASM(shdPersonaDrawStarShape); // void shdPersonaDrawStarShape(int a1, __int64 a2, unsigned __int16 *a3, __int64 a4, unsigned __int16 *a5, float a6, float a7, float a8, float a9, float a10)
-INCLUDE_ASM(shdPersonaDrawGradientBand); // void shdPersonaDrawGradientBand(unsigned int a1, int a2, float a3, float a4, float a5, float a6)
-INCLUDE_ASM(shdPersonaSetDefaultRange); // __int64 shdPersonaSetDefaultRange(__int64 a1, __int64 a2, double a3, double a4)
-INCLUDE_ASM(shdPersonaStatusStartLeft); // __int64 shdPersonaStatusStartLeft(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusInitWork); // void shdPersonaStatusInitWork(shdPersonaStatusInitWork_t *)
-INCLUDE_ASM(shdPersonaStatusStartRight); // __int64 shdPersonaStatusStartRight(gfdTask *)
-INCLUDE_ASM(shdSkillListCursorUpdate); // char shdSkillListCursorUpdate(shdPersonaSkillList3 *skill_list, char bonusSkill, char skillCard, char nextDisp)
-INCLUDE_ASM(shdPersonaStockSearchWork); // __int64 shdPersonaStockSearchWork(shdPersonaStatusInitWork_t *)
-INCLUDE_ASM(shdPersonaStatusSklHelpCursorUpdateEx); // __int64 shdPersonaStatusSklHelpCursorUpdateEx(gfdTask *, _QWORD)
-INCLUDE_ASM(shdPersonaSetSkillSelectIndex); // __int64 shdPersonaSetSkillSelectIndex(gfdTask *result, __int16 a2)
-INCLUDE_ASM(shdPersonaSkillSelectEnter); // __int64 shdPersonaSkillSelectEnter(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusAddSkillList); // __int64 shdPersonaStatusAddSkillList(gfdTask *, _QWORD, _QWORD)
-INCLUDE_ASM(shdPersonaStatusSetSkill); // int shdPersonaStatusSetSkill(gfdTask *task, unsigned __int16 skill)
-INCLUDE_ASM(shdPersonaStatusSetBonusSkillData); // __int64 shdPersonaStatusSetBonusSkillData(gfdTask *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(shdPersonaReplaceSkills); // __int64 shdPersonaReplaceSkills(gfdTask *, shdPersonaSkillIdSet *, shdPersonaSkillIdSet *)
-INCLUDE_ASM(shdPersonaSkillSwapSlots); // __int64 shdPersonaSkillSwapSlots(gfdTask *, unsigned int, unsigned int)
-INCLUDE_ASM(shdPersonaStatusPlayCancelSe); // __int64 shdPersonaStatusPlayCancelSe(gfdTask *)
-INCLUDE_ASM(shdPersonaSkillEffectStart); // __int64 shdPersonaSkillEffectStart(gfdTask *a1, __int16 a2)
-INCLUDE_ASM(shdPersonaSkillEffectStartEx); // __int64 shdPersonaSkillEffectStartEx(gfdTask *a1, __int16 a2)
-INCLUDE_ASM(shdPersonaStatusChkSklEffect); // __int64 shdPersonaStatusChkSklEffect(gfdTask *a1)
-INCLUDE_ASM(shdPersonaStatusResetSklCursor); // __int64 shdPersonaStatusResetSklCursor(gfdTask *result)
-INCLUDE_ASM(shdPersonaStatusNop_0); // void shdPersonaStatusNop_0()
-INCLUDE_ASM(shdPersonaStatusSetStatusFlags); // __int64 shdPersonaStatusSetStatusFlags(gfdTask *a1, __int16 a2, char a3)
-INCLUDE_ASM(shdPersonaStatusInitBonusEffect); // __int64 shdPersonaStatusInitBonusEffect(gfdTask *a1, char a2)
-INCLUDE_ASM(shdPersonaStatusChkFlag27); // __int64 shdPersonaStatusChkFlag27(gfdTask *)
-INCLUDE_ASM(shdPersonaSkillSwapSeqEnd); // __int64 shdPersonaSkillSwapSeqEnd(gfdTask *, _QWORD)
-INCLUDE_ASM(shdPersonaStatusRestartEffects); // __int64 shdPersonaStatusRestartEffects(gfdTask *, _QWORD)
-INCLUDE_ASM(shdPersonaStatusInitStripeA); // __int64 shdPersonaStatusInitStripeA(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusInitStripeB); // __int64 shdPersonaStatusInitStripeB(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusBonusSkillOff); // __int64 shdPersonaStatusBonusSkillOff(gfdTask *result)
-INCLUDE_ASM(shdPersonaStatusClearSkillCardSel); // __int64 shdPersonaStatusClearSkillCardSel(gfdTask *result)
-INCLUDE_ASM(shdPersonaStatusRandomizeParams); // __int64 shdPersonaStatusRandomizeParams(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusGetModelByte); // __int64 shdPersonaStatusGetModelByte(gfdTask *a1)
-INCLUDE_ASM(shdPersonaStatusUpdateModelAnim); // __int64 shdPersonaStatusUpdateModelAnim(gfdTask *)
-INCLUDE_ASM(shdPersonaModelAnimSet); // __int64 shdPersonaModelAnimSet(shdPersonaModelHolder *)
-INCLUDE_ASM(shdPersonaStatusGetFlag); // __int64 shdPersonaStatusGetFlag(gfdTask *)
-INCLUDE_ASM(shdPersonaStatusFlagOn); // __int64 shdPersonaStatusFlagOn(gfdTask *, int flags)
-INCLUDE_ASM(shdPersonaStatusFlagOff); // __int64 shdPersonaStatusFlagOff(gfdTask *, int flags)
-INCLUDE_ASM(shdPersonaStatusFlagHiOn); // __int64 shdPersonaStatusFlagHiOn(gfdTask *, int flags)
-INCLUDE_ASM(shdPersonaStatusFlagHiOff); // __int64 shdPersonaStatusFlagHiOff(gfdTask *, int flags)
-INCLUDE_ASM(shdPersonaStatusFlag2On); // __int64 shdPersonaStatusFlag2On(gfdTask *result, int a2)
-INCLUDE_ASM(shdPersonaStatusFlag2Off); // __int64 shdPersonaStatusFlag2Off(gfdTask *result, int a2)
-INCLUDE_ASM(shdPersonaStatusResetModelParam); // __int64 shdPersonaStatusResetModelParam(gfdTask *result)
-INCLUDE_ASM(shdPersonaModelResetParam); // void shdPersonaModelResetParam(shdPersonaShadowHandle *)
-INCLUDE_ASM(shdPersonaStatusSetPos); // void shdPersonaStatusSetPos(gfdTask *id, gfdCommonVec2 *pPos)
-INCLUDE_ASM(shdPersonaStatusSyncNoop); // void shdPersonaStatusSyncNoop()
-INCLUDE_ASM(shdPersonaInitDispColor); // __int64 shdPersonaInitDispColor(gfdTask *, _QWORD)
-INCLUDE_ASM(shdPersonaGetCameraDistScale); // long double shdPersonaGetCameraDistScale(gfdTask *)
-INCLUDE_ASM(shdPersonaSetOwnerArgs); // __int64 shdPersonaSetOwnerArgs(gfdTask *, __int64, __int64)
-INCLUDE_ASM(shdPersonaStatusGetDispCtlProc); // __int64 shdPersonaStatusGetDispCtlProc(gfdTask *a1)
-INCLUDE_ASM(shdPersonaMouseWorkCreate); // __int64 shdPersonaMouseWorkCreate(shdPersonaMouseWork *, fldPersonaStatusSkillPanel *)
-INCLUDE_ASM(shdPersonaMouseWorkDestroy); // unsigned int *shdPersonaMouseWorkDestroy(unsigned int *, shdPersonaMouseOwner *)
-INCLUDE_ASM(shdPersonaApplyBonusParam); // void shdPersonaApplyBonusParam(shdPersonaBonusApply *)
-INCLUDE_ASM(shdPersonaLvUpSeqStartEx); // gfdTaskHandle *shdPersonaLvUpSeqStartEx(void *pParent, __int64 a2, __int64 a3, __int64 a4, __int64 a5, shdPersonaTaskArgEx *pParam, __int16 personaId)
-INCLUDE_ASM(shdPersonaLvUpSeqMain); // __int64 shdPersonaLvUpSeqMain(gfdTask *, long double)
-INCLUDE_ASM(shdPersonaLvUpSeqDell); // void shdPersonaLvUpSeqDell(gfdTask *id)
-INCLUDE_ASM(shdPersonaStatusIsEnd); // bool shdPersonaStatusIsEnd(gfdTask *)
-INCLUDE_ASM(shdPersonaLvUpSeqEnd); // void shdPersonaLvUpSeqEnd(gfdTask *id)
-INCLUDE_ASM(shdPersonaGetPersonaId); // __int64 shdPersonaGetPersonaId(gfdTask *a1)
-INCLUDE_ASM(shdPersonaLvUpStart); // gfdTask *shdPersonaLvUpStart(gfdTask *)
-INCLUDE_ASM(shdPersonaLvUpUpdate); // __int64 shdPersonaLvUpUpdate(gfdTask *)
-INCLUDE_ASM(shdPersonaLvUpFree); // __int64 shdPersonaLvUpFree(gfdTask *)
-INCLUDE_ASM(shdPersonaLvUpChkEnd); // __int64 shdPersonaLvUpChkEnd()
-INCLUDE_ASM(shdPersonaSkillSelectSeqStart); // __int64 shdPersonaSkillSelectSeqStart(gfdTask *, gfdTask *, __int64, __int64, char, __int16)
-INCLUDE_ASM(shdPersonaSkillSelectSeqMain); // void *shdPersonaSkillSelectSeqMain(gfdTask *id, float deltaTime)
-INCLUDE_ASM(shdPersonaSkillSelectSeqDell); // __int64 shdPersonaSkillSelectSeqDell(gfdTask *)
-INCLUDE_ASM(shdPersonaSkillSelectSeqCheckEnd); // char shdPersonaSkillSelectSeqCheckEnd(gfdTask *id)
-INCLUDE_ASM(shdPersonaSkillSelectSeqEnd); // __int64 shdPersonaSkillSelectSeqEnd(gfdTask *id)
-INCLUDE_ASM(shdPersonaSetWorkId); // __int64 shdPersonaSetWorkId(gfdTask *, __int16)
-INCLUDE_ASM(shdPersonaParamUpSeqStart); // gfdTaskHandle *shdPersonaParamUpSeqStart(void *, __int64, shdPersonaParamUp *, void *, shdPersonaTaskArgEx *)
-INCLUDE_ASM(shdPersonaParamUpMain); // void *shdPersonaParamUpMain(gfdTask *proc, float deltaTime)
-INCLUDE_ASM(shdPersonaParamUpDell); // void shdPersonaParamUpDell(gfdTask *proc)
-INCLUDE_ASM(shdPersonaChkBonusState); // bool shdPersonaChkBonusState(shdPersonaBonusState *)
-INCLUDE_ASM(shdPersonaParamBonusStart); // __int64 shdPersonaParamBonusStart(gfdTask *, gfdTask *, __int64)
-INCLUDE_ASM(shdPersonaSkillSelectSeqUpdate); // __int64 shdPersonaSkillSelectSeqUpdate(gfdTask *)
-INCLUDE_ASM(shdPersonaParamBonusFree); // __int64 shdPersonaParamBonusFree(gfdTask *)
-INCLUDE_ASM(shdPersonaParamBonusChkEnd); // bool shdPersonaParamBonusChkEnd(gfdTask *)
-INCLUDE_ASM(shdPersonaTaskSetModeOne); // __int64 shdPersonaTaskSetModeOne(gfdTask *)
-INCLUDE_ASM(shdPersonaTaskSetModeTwo); // __int64 shdPersonaTaskSetModeTwo(gfdTask *)
-INCLUDE_ASM(j_gfdTaskKill_3); // __int64 j_gfdTaskKill_3(__int64 a1)
-INCLUDE_ASM(shdPersonaSwapDispDataEndian); // void shdPersonaSwapDispDataEndian(unsigned int *)
-INCLUDE_ASM(shdPMDDGetFileName); // void shdPMDDGetFileName(char *pFileName)
-INCLUDE_ASM(shdPersonaLoadDispData); // void shdPersonaLoadDispData(__int64 a1, int a2)
-INCLUDE_ASM(shdPersonaDispModelRotateCreate); // __int64 shdPersonaDispModelRotateCreate(shdPersonaDispObject *)
-INCLUDE_ASM(shdPersonaDispObjectCreate); // __int64 shdPersonaDispObjectCreate(shdPersonaDispObject *)
-INCLUDE_ASM(shdPersonaGetSkillEffectType); // __int64 shdPersonaGetSkillEffectType(int, int, shdPersonaSkillEffectType *)
-INCLUDE_ASM(startShdPersonaDispCtlDraw); // __int64 startShdPersonaDispCtlDraw(gfdTask *, int, int, int, int, float)
-INCLUDE_ASM(shdPersonaTaskSetSkillFlag); // __int64 shdPersonaTaskSetSkillFlag(gfdTask *result)
-INCLUDE_ASM(shdPersonaStatusSetCursorTarget); // __int64 shdPersonaStatusSetCursorTarget(shdPersonaTaskHandle *, int, int, char)
-INCLUDE_ASM(shdPersonaGetEnemyDataPath); // void shdPersonaGetEnemyDataPath(char *)
-INCLUDE_ASM(shdPersonaCreateDispTable); // __int64 shdPersonaCreateDispTable(gfdTask *, _QWORD, _QWORD)
-INCLUDE_ASM(shdPersonaSkillCardSeqStartEx); // gfdTaskHandle *shdPersonaSkillCardSeqStartEx(void *, __int64, void *, shdPersonaSkillCardParam *, __int16)
-INCLUDE_ASM(shdPersonaSkillCardSeqMain); // void *shdPersonaSkillCardSeqMain(gfdTask *id, float deltaTime)
-INCLUDE_ASM(shdPersonaSkillCardSeqDell); // void shdPersonaSkillCardSeqDell(gfdTask *id)
-INCLUDE_ASM(shdPersonaSeqChkStateEnd); // bool shdPersonaSeqChkStateEnd(shdPersonaSeqState *)
-INCLUDE_ASM(shdPersonaSeqChkStateLeftRight); // bool shdPersonaSeqChkStateLeftRight(shdPersonaSeqLRState *)
-INCLUDE_ASM(shdPersonaStatusAnimNone); // __int64 shdPersonaStatusAnimNone(shdPersonaAnimNoneTask *, __int64 a2, datPersonaWork *a3)
-INCLUDE_ASM(shdPersonaStatusAnim_RIGHT); // __int64 shdPersonaStatusAnim_RIGHT(shdPersonaAnimRightTask *, __int64 a2, datPersonaWork *a3)
-INCLUDE_ASM(shdPersonaSeqGetResult); // __int64 shdPersonaSeqGetResult(shdPersonaSeqResult *)
-INCLUDE_ASM(j_gfdTaskKill_4); // __int64 j_gfdTaskKill_4(gfdTask *a1)
-INCLUDE_ASM(shdPersonaSkillSwapSeqStart); // __int64 shdPersonaSkillSwapSeqStart(gfdTask *, gfdTask *, char, char)
-INCLUDE_ASM(shdPersonaSkillSwapSeqMain); // __int64 shdPersonaSkillSwapSeqMain(gfdTask *)
-INCLUDE_ASM(shdPersonaSkillSwapSeqDell); // __int64 shdPersonaSkillSwapSeqDell(gfdTask *)
-INCLUDE_ASM(shdPersonaTaskChkEnd); // bool shdPersonaTaskChkEnd(gfdTask *a1)
-INCLUDE_ASM(shdPersonaTaskKill); // void shdPersonaTaskKill(gfdTask *)
-INCLUDE_ASM(shdPersonaSkillSwapSeqSetCursor); // void shdPersonaSkillSwapSeqSetCursor(shdPersonaStatusHandle *)
-INCLUDE_ASM(shdPersonaSetStatusFlag); // __int64 shdPersonaSetStatusFlag(shdPersonaStatusHandle *, char)
-INCLUDE_ASM(shdPersonaListMenuRelease); // unsigned int *shdPersonaListMenuRelease(shdPersonaListMenuItem *)
-INCLUDE_ASM(shdPersonaListMenuDelete); // unsigned int *shdPersonaListMenuDelete(shdPersonaListMenuItem *)
-INCLUDE_ASM(shdPersonaSkillAddSelCreate); // unsigned int *shdPersonaSkillAddSelCreate(shdPersonaSkillAddSelParam *, unsigned int **, int)
-INCLUDE_ASM(shdPersonaSkillAddSelStart); // __int64 shdPersonaSkillAddSelStart(gfdTask *, gfdTask *, char, __int64 *, int)
-INCLUDE_ASM(shdPersonaSkillAddSelUpdate); // __int64 shdPersonaSkillAddSelUpdate(gfdTask *)
-INCLUDE_ASM(shdPersonaTaskFreeWork); // _UNKNOWN **shdPersonaTaskFreeWork(gfdTask *)
-INCLUDE_ASM(shdPersonaTaskChkStepEnd); // bool shdPersonaTaskChkStepEnd(gfdTask *)
-INCLUDE_ASM(shdPersonaTaskGetResult); // __int64 shdPersonaTaskGetResult(gfdTask *, __int64)
-INCLUDE_ASM(shdPersonaCombineSetModeA); // __int64 shdPersonaCombineSetModeA(gfdTask *)
-INCLUDE_ASM(shdPersonaCombineSetModeB); // __int64 shdPersonaCombineSetModeB(gfdTask *)
-INCLUDE_ASM(shdPersonaBurstSkillAddTaskStart); // __int64 shdPersonaBurstSkillAddTaskStart(gfdTask *, gfdTask *, __int16, __int16)
-INCLUDE_ASM(shdPersonaSkillSelectSeqMember); // __int64 shdPersonaSkillSelectSeqMember(gfdTask *)
-INCLUDE_ASM(shdPersonaBurstSkillAddTaskEnd); // __int64 shdPersonaBurstSkillAddTaskEnd(gfdTask *)
-INCLUDE_ASM(shdPersonaBurstSkillAddTaskStartNoSlot); // __int64 shdPersonaBurstSkillAddTaskStartNoSlot(gfdTask *, gfdTask *, __int16)
-INCLUDE_ASM(shdPersonaBurstSkillAddTaskIsEnd); // bool shdPersonaBurstSkillAddTaskIsEnd(gfdTask *)
-INCLUDE_ASM(j_gfdTaskKill_5); // __int64 j_gfdTaskKill_5(__int64 a1)
-INCLUDE_ASM(shdPersonaSkillChangeTaskStart); // __int64 shdPersonaSkillChangeTaskStart(gfdTask *, gfdTask *, __int16, __int16, char)
-INCLUDE_ASM(shdPersonaSkillChangeTaskUpdate); // __int64 shdPersonaSkillChangeTaskUpdate(gfdTask *)
-INCLUDE_ASM(shdPersonaSkillChangeTaskEnd); // __int64 shdPersonaSkillChangeTaskEnd(gfdTask *)
-INCLUDE_ASM(shdPersonaSkillChangeTaskIsEnd); // bool shdPersonaSkillChangeTaskIsEnd(gfdTask *)
-INCLUDE_ASM(j_gfdTaskKill_6); // __int64 j_gfdTaskKill_6(__int64 a1)
-INCLUDE_ASM(shdPersonaCharaCardSeqStart); // __int64 shdPersonaCharaCardSeqStart(gfdTask *, __int64, __int16)
-INCLUDE_ASM(shdPersonaSkillSelUpdate); // __int64 shdPersonaSkillSelUpdate(gfdTask *)
-INCLUDE_ASM(shdPersonaCharaCardSeqEnd); // __int64 shdPersonaCharaCardSeqEnd(gfdTask *)
-INCLUDE_ASM(shdPersonaCardIsStateAbove12); // bool shdPersonaCardIsStateAbove12(shdPersonaCardSeqArgA *)
-INCLUDE_ASM(shdPersonaCardIsState1Or4); // bool shdPersonaCardIsState1Or4(shdPersonaCardSeqArgB *)
-INCLUDE_ASM(shdPersonaStatusFadeOutStart); // void shdPersonaStatusFadeOutStart(shdPersonaFadeOutTask *, __int64, datPersonaWork *)
-INCLUDE_ASM(shdPersonaStatusFadeOutStartRight); // void shdPersonaStatusFadeOutStartRight(shdPersonaFadeOutRightTask *, __int64, datPersonaWork *)
-INCLUDE_ASM(shdPersonaCardGetStateC); // __int64 shdPersonaCardGetStateC(shdPersonaCardSeqArgC *)
-INCLUDE_ASM(j_gfdTaskKill_7); // __int64 j_gfdTaskKill_7(gfdTask *a1)
-INCLUDE_ASM(shdPersonaGetPersonaFileName); // char *shdPersonaGetPersonaFileName(int personaID)
-INCLUDE_ASM(shdPersonaRecordLevelAndMaxParams); // void shdPersonaRecordLevelAndMaxParams(datPersonaWork *)
-INCLUDE_ASM(shdPersonaStatusGetZero); // __int64 shdPersonaStatusGetZero()
-INCLUDE_ASM(shdPersonaGetGameData); // __int64 shdPersonaGetGameData()
-INCLUDE_ASM(shdPersonaDispCtlHandleRelease); // unsigned int *shdPersonaDispCtlHandleRelease(shdPersonaDispControlHandle *)
-INCLUDE_ASM(shdPersonaDispCtlHandleDestroy); // __int64 shdPersonaDispCtlHandleDestroy(shdPersonaDispControlHandle *)
-INCLUDE_ASM(shdParticleInit); // void shdParticleInit(_DWORD *)
-INCLUDE_ASM(shdPersonaDispInitParticle); // void shdPersonaDispInitParticle(shdPersonaDispParticle *)
-INCLUDE_ASM(shdPersonaStatusTaskUpdateAnim); // bool shdPersonaStatusTaskUpdateAnim(shdPersonaStatusTaskWork *)
-INCLUDE_ASM(shdMenuMainDraw); // __int64 shdMenuMainDraw(__int64 result, shdSlotDrawParam2 *a2)
-INCLUDE_ASM(shdSkillMenuDraw); // __int64 shdSkillMenuDraw(__int64, shdSkillMenuDrawParam1 *)
-INCLUDE_ASM(shdPersonaStatusTaskDraw); // void shdPersonaStatusTaskDraw(__int64, shdPersonaStatusDrawWork *)
-INCLUDE_ASM(shdTweenPairUpdate); // __int64 shdTweenPairUpdate(shdTweenPair *)
-INCLUDE_ASM(shdSlideOffsetUpdate); // void shdSlideOffsetUpdate(shdSlideOffset *)
-INCLUDE_ASM(shdPersonaStatusDraw); // void shdPersonaStatusDraw(shdPersonaStatusDrawParam0 *)
-INCLUDE_ASM(shdPanelDrawTextureOverlay); // void shdPanelDrawTextureOverlay(shdPanelParam0 *, unsigned __int16, unsigned __int8, float)
-INCLUDE_ASM(shdPanelDrawStarBurst); // void shdPanelDrawStarBurst(shdPanelParam0V2 *, int, float, float, float, float)
-INCLUDE_ASM(shdSlotDraw); // void shdSlotDraw(__int64, char *, shdSlotDrawParam2 *, char, char, shdSlotDrawParam5 *, sprWork_s **, __n128, long double, long double, long double)
-INCLUDE_ASM(shdPersonaDrawMaskedParamPanels); // void shdPersonaDrawMaskedParamPanels(shdPanelParam0V3 *, float *, char, float, float, float, float)
-INCLUDE_ASM(shdMenuDrawIconRow); // void shdMenuDrawIconRow(__int64, unsigned int, unsigned __int8, void *, void *, _BYTE *, __int64, float, float, float, float, float)
-INCLUDE_ASM(shdLineDraw); // __int64 shdLineDraw(__int64, unsigned int, unsigned __int8, float, float, float, float, float)
-INCLUDE_ASM(shdPersonaEffectUpdate); // void shdPersonaEffectUpdate(shdPersonaEffectUpdateParam0 *)
-INCLUDE_ASM(shdPrimDrawStrip); // void shdPrimDrawStrip(__int64 a1, __int64 a2, __int64 a3, __int64 a4, float a5, float a6)
-INCLUDE_ASM(shdPrimDrawFan); // void shdPrimDrawFan(shdPrimBuffer *, unsigned int, float *, long double, float, float)
-INCLUDE_ASM(shdPrimDrawFadeStrip); // void shdPrimDrawFadeStrip(unsigned __int8 a1, unsigned __int8 a2, unsigned __int8 a3, unsigned __int8 a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(shdEquipIconDraw); // void shdEquipIconDraw(char *, shdEquipIconDrawParam1 *, char, char, unsigned __int8, shdEquipIconDrawParam5 *, int, sprWork_s *, float, float, long double, float, float)
-INCLUDE_ASM(shdFrameDraw); // void shdFrameDraw(__int64, int, unsigned int, unsigned int, float, float, float, float)
-INCLUDE_ASM(shdPanelDraw); // void shdPanelDraw(shdPanelDrawParam0 *, __int64, unsigned __int8, char, __int64, char, shdPanelDrawParam6 *, shdPanelDrawParam6 *, long double, float, shdPanelDrawParam10 *, __int64, char, shdPanelDrawParam13 *, int)
-INCLUDE_ASM(shdCurveDraw); // void shdCurveDraw(void *, char, void *, float, float)
-INCLUDE_ASM(shdGaugeDraw); // void shdGaugeDraw(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(shdBarDraw); // void shdBarDraw(sprWork_s *a1, unsigned int a2, unsigned int a3, int a4, unsigned __int8 a5, char a6, char a7, char a8, float a9, float a10, float a11, long double a12, char a13, __int16 a14, char a15)
-INCLUDE_ASM(shdMarkerDraw); // void shdMarkerDraw(sprWork_s *a1, int a2, unsigned __int8 a3, float a4, float a5, float a6, float a7)
-INCLUDE_ASM(shdMenuDraw); // void shdMenuDraw(sprWork_s *a1, unsigned __int8 a2, __int64 a3, __int64 a4, __int64 a5, _BYTE *a6, __int64 a7, __int64 a8, long double a9, float a10, long double a11, long double a12, float a13, float a14)
-INCLUDE_ASM(shdSpriteDrawRotated); // void shdSpriteDrawRotated(__int64, unsigned __int16, __int16, int, unsigned __int8, unsigned __int8, unsigned __int8, float, float, float, float, float, float)
-INCLUDE_ASM(shdPersonaBgCreate); // void shdPersonaBgCreate(shdPersonaBgWork *)
-INCLUDE_ASM(shdTexturePulseDraw); // void shdTexturePulseDraw(__int64, shdTexturePulse *)
-INCLUDE_ASM(shdScreenClear); // __int64 shdScreenClear(__int64 a1)
-INCLUDE_ASM(shdCursorDraw); // void shdCursorDraw(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpModelViewReset); // __int64 cmpModelViewReset(__int64 a1)
-INCLUDE_ASM(shdPersonaUpdateParamReach); // void shdPersonaUpdateParamReach(shdPersonaParamReach *)
-INCLUDE_ASM(fldPersonaModelViewUpdate); // __int64 fldPersonaModelViewUpdate(gfdTask *)
-INCLUDE_ASM(shdPersonaDispCtlDrawDell); // void shdPersonaDispCtlDrawDell(gfdTask *id)
-INCLUDE_ASM(shdPersonaEffectFree); // gfdNode *shdPersonaEffectFree(shdPersonaEffect2 *)
-INCLUDE_ASM(shdModelUIUpdateCameraClip); // __int64 shdModelUIUpdateCameraClip(appResrcUnit *)
-INCLUDE_ASM(shdPersonaEffectFreeTask); // __int64 shdPersonaEffectFreeTask(gfdTask *a1)
-INCLUDE_ASM(shdPersonaPanelSetVisible); // void shdPersonaPanelSetVisible(shdPersonaPanelState *, __int64, char)
-INCLUDE_ASM(shdPersonaPanelFadeUpdate); // __int64 shdPersonaPanelFadeUpdate(shdPersonaPanelFade *)
-INCLUDE_ASM(shdSkillDetailDraw); // __int64 shdSkillDetailDraw(__int64, shdSkillDetailDrawParam1 *)
-INCLUDE_ASM(shdFadeDraw); // void shdFadeDraw(__int64, shdFadeState *)
-INCLUDE_ASM(shdPersonaSkillSetCostType); // void shdPersonaSkillSetCostType(shdPersonaSkillCostPanel *, unsigned __int16, unsigned __int16)
-INCLUDE_ASM(shdCircleDraw); // __int64 shdCircleDraw(__int64 a1, float a2, float a3, float a4, float a5, float a6, float a7)
-INCLUDE_ASM(shdPrimBufferFlush); // void shdPrimBufferFlush(shdPrimBuffer *, int)
-INCLUDE_ASM(shdPersonaStatusTaskExtInit); // __int64 shdPersonaStatusTaskExtInit(shdPersonaStatusTaskExt *, __int64)
-INCLUDE_ASM(shdPersonaMouseWorkSetup); // void shdPersonaMouseWorkSetup(fldPersonaStatusSkillPanel *)
-INCLUDE_ASM(fldPersonaStatusSkillPanelSetHandlesEnable); // __int64 fldPersonaStatusSkillPanelSetHandlesEnable(fldPersonaStatusSkillPanel *, __int64)
-INCLUDE_ASM(shdPersonaMouseWorkInit); // __int64 shdPersonaMouseWorkInit(fldPersonaStatusSkillPanel *)
-INCLUDE_ASM(shdPersonaMouseOwnerReleaseAll); // unsigned int *shdPersonaMouseOwnerReleaseAll(shdPersonaMouseOwner *)
-INCLUDE_ASM(shdPersonaStatusAnim_LEFT); // void shdPersonaStatusAnim_LEFT(gfdTask *id, unsigned __int16 playerID, datPersonaWork *pPersongfdork, char NewSkillFlag)
-INCLUDE_ASM(fclCmbRootSetSlotEnable); // __int64 fclCmbRootSetSlotEnable(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldPersonaStatusArgCheckFlag); // __int64 fldPersonaStatusArgCheckFlag(fldPersonaStatusDrawOwner *, int)
-INCLUDE_ASM(fclPersonaPanelCheckInput); // __int64 fclPersonaPanelCheckInput(fclPersonaPanel *)
-INCLUDE_ASM(fclPersonaStatusDrawCheckCancel); // __int64 fclPersonaStatusDrawCheckCancel(fclPersonaStatusDraw *)
-INCLUDE_ASM(fclInputPairSetEnabled); // __int64 fclInputPairSetEnabled(fclInputPair *, char)
-INCLUDE_ASM(fclDrawMenuSetActiveCount); // __int64 fclDrawMenuSetActiveCount(fclDrawMenuInput *, int)
-INCLUDE_ASM(fclCmbMeshHandleCalcBounds); // __int64 fclCmbMeshHandleCalcBounds(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclDrawKeyhelpClear); // float *fclDrawKeyhelpClear(fclDrawKeyhelp *)
-INCLUDE_ASM(fclDrawMenuGetButtonIndex); // __int64 fclDrawMenuGetButtonIndex(fclDrawMenuItem *)
-INCLUDE_ASM(fclCmbRootEffectSetKeyHelp); // float *fclCmbRootEffectSetKeyHelp(fclCmbRootEffectObject *)
-INCLUDE_ASM(fclCmbRootEffectHandleCalcBounds); // __int64 fclCmbRootEffectHandleCalcBounds(fclCmbRootEffectHandle *)
-INCLUDE_ASM(fclPersonaStatusDrawGetInput); // __int64 fclPersonaStatusDrawGetInput(fclPersonaStatusDraw *, __int64)
-INCLUDE_ASM(cmpPersonaListSourceUpdate); // __int64 cmpPersonaListSourceUpdate(cmpPersonaListSource *, utlListCtrlWork_s *)
-INCLUDE_ASM(fldPersonaStatusSkillPanelActivate); // __int64 fldPersonaStatusSkillPanelActivate(fldPersonaStatusSkillPanel *)
-INCLUDE_ASM(fldPersonaStatusSkillPanelDeactivate); // __int64 fldPersonaStatusSkillPanelDeactivate(fldPersonaStatusSkillPanel *)
-INCLUDE_ASM(shdIconSetVisible); // __int64 shdIconSetVisible(shdPersonaStatusFlashState *, shdPersonaPanelData *, char, char, char, char)
-INCLUDE_ASM(shdButtonGetIndex); // unsigned __int64 shdButtonGetIndex(shdPersonaStatusFlashState *, shdPersonaPanelData *, char, char, char, char)
-INCLUDE_ASM(shdPersonaPanelGetState); // __int64 shdPersonaPanelGetState(shdPersonaPanelStatus *)
-INCLUDE_ASM(shdFlagClear); // void shdFlagClear()
-INCLUDE_ASM(shdPersonaStatusPanelDestruct); // unsigned int *shdPersonaStatusPanelDestruct(unsigned int **a1)
-INCLUDE_ASM(shdPersonaStatusPanelDestroy); // __int64 shdPersonaStatusPanelDestroy(shdPersonaStatusTaskExt *)
-INCLUDE_ASM(shdPersonaStatusPanelGetTypeData); // __int64 shdPersonaStatusPanelGetTypeData()
+
+INCLUDE_ASM(shdPersonaStatusTaskStart);
+INCLUDE_ASM(shdPersonaStatusTaskUpdate);
+INCLUDE_ASM(shdPersonaStatusTaskDestroy);
+INCLUDE_ASM(shdPersonaStatusEnd);
+INCLUDE_ASM(shdPersonaStatusUpdate);
+INCLUDE_ASM(shdPersonaStatusChkEnd);
+INCLUDE_ASM(shdPersonaStatusSetOtPriority);
+INCLUDE_ASM(shdPersonaStatusSetPersonaWork);
+INCLUDE_ASM(shdPersonaStatusSetParam);
+INCLUDE_ASM(shdPersonaWorkCopyDefault);
+INCLUDE_ASM(shdPersonaWorkCopy);
+INCLUDE_ASM(shdPersonaStatusGetWorkData);
+INCLUDE_ASM(shdPersonaStatusInitDispRight);
+INCLUDE_ASM(shdPersonaStatusSetDispData);
+INCLUDE_ASM(shdPersonaStatusCalcParamDiff);
+INCLUDE_ASM(shdPersonaStatusSetDispFlag);
+INCLUDE_ASM(shdPersonaStatusSetRect);
+INCLUDE_ASM(shdPersonaStatusSetArea);
+INCLUDE_ASM(shdPersonaStatusSetUserData);
+INCLUDE_ASM(shdPersonaStatusChgType);
+INCLUDE_ASM(shdPersonaStatusSetCursor);
+INCLUDE_ASM(shdPersonaStatusMoveCursor);
+INCLUDE_ASM(shdPersonaStatusGetCursor);
+INCLUDE_ASM(shdPersonaStatusSetAddParams);
+INCLUDE_ASM(shdPersonaStatusNop);
+INCLUDE_ASM(shdPersonaStatusStartEffect);
+INCLUDE_ASM(shdPersonaStatusChkEnabled);
+INCLUDE_ASM(shdPersonaStatusClearParamDiff);
+INCLUDE_ASM(shdPersonaStatusClearBonusWork);
+INCLUDE_ASM(shdPersonaSkillShuffleSelectTask);
+INCLUDE_ASM(shdPersonaStatusClearSkillSlotFlags);
+INCLUDE_ASM(shdPersonaStatusSetSkillSlotIds);
+INCLUDE_ASM(shdPersonaStatusChkFade);
+INCLUDE_ASM(shdPersonaStatusOpen);
+INCLUDE_ASM(shdPersonaStatusResetCursor);
+INCLUDE_ASM(shdPersonaStatusCommonFadeIn);
+INCLUDE_ASM(shdPersonaEffectInitRing);
+INCLUDE_ASM(shdPersonaStatusSetShadowFlag);
+INCLUDE_ASM(shdPersonaStatusEndBackground);
+INCLUDE_ASM(shdPersonaStatusUpdateEffects);
+INCLUDE_ASM(shdPersonaEffectInitBurst);
+INCLUDE_ASM(shdPersonaEffectInitScatter);
+INCLUDE_ASM(shdPersonaEffectInitSpiral);
+INCLUDE_ASM(shdPersonaEffectInitFan);
+INCLUDE_ASM(shdPersonaStatusUpdate_0);
+INCLUDE_ASM(shdPersonaTaskSetScreenTexture);
+INCLUDE_ASM(shdPersonaChkSkillSlotValid);
+INCLUDE_ASM(shdPersonaGetSkillSlotFlag);
+INCLUDE_ASM(shdPersonaStatusChkAnim);
+INCLUDE_ASM(shdPersonaStatusInitDisp);
+INCLUDE_ASM(shdPersonaChkSkillSelectActive);
+INCLUDE_ASM(shdPersonaStatusUpdateEquip);
+INCLUDE_ASM(shdPersonaStatusUpdateSparkle);
+INCLUDE_ASM(shdPersonaStatusUpdateDisp);
+INCLUDE_ASM(shdPersonaStatusUpdateSparkleEx);
+INCLUDE_ASM(shdPersonaStatusSklHelpCursorUpdate);
+INCLUDE_ASM(shdPersonaStatusPlaySe);
+INCLUDE_ASM(shdPersonaStatusUpdateEquipRight);
+INCLUDE_ASM(shdPersonaStatusUpdateSparkleRight);
+INCLUDE_ASM(shdPersonaStatusSetParamRight);
+INCLUDE_ASM(shdPersonaTaskStartParticle);
+INCLUDE_ASM(shdPersonaStatusClearEffect);
+INCLUDE_ASM(shdPersonaChkDispEnable);
+INCLUDE_ASM(shdPersonaStatusMainRight);
+INCLUDE_ASM(shdPersonaStatusMainLeft);
+INCLUDE_ASM(shdPersonaDrawStarShape);
+INCLUDE_ASM(shdPersonaDrawGradientBand);
+INCLUDE_ASM(shdPersonaSetDefaultRange);
+INCLUDE_ASM(shdPersonaStatusStartLeft);
+INCLUDE_ASM(shdPersonaStatusInitWork);
+INCLUDE_ASM(shdPersonaStatusStartRight);
+INCLUDE_ASM(shdSkillListCursorUpdate);
+INCLUDE_ASM(shdPersonaStockSearchWork);
+INCLUDE_ASM(shdPersonaStatusSklHelpCursorUpdateEx);
+INCLUDE_ASM(shdPersonaSetSkillSelectIndex);
+INCLUDE_ASM(shdPersonaSkillSelectEnter);
+INCLUDE_ASM(shdPersonaStatusAddSkillList);
+INCLUDE_ASM(shdPersonaStatusSetSkill);
+INCLUDE_ASM(shdPersonaStatusSetBonusSkillData);
+INCLUDE_ASM(shdPersonaReplaceSkills);
+INCLUDE_ASM(shdPersonaSkillSwapSlots);
+INCLUDE_ASM(shdPersonaStatusPlayCancelSe);
+INCLUDE_ASM(shdPersonaSkillEffectStart);
+INCLUDE_ASM(shdPersonaSkillEffectStartEx);
+INCLUDE_ASM(shdPersonaStatusChkSklEffect);
+INCLUDE_ASM(shdPersonaStatusResetSklCursor);
+INCLUDE_ASM(shdPersonaStatusNop_0);
+INCLUDE_ASM(shdPersonaStatusSetStatusFlags);
+INCLUDE_ASM(shdPersonaStatusInitBonusEffect);
+INCLUDE_ASM(shdPersonaStatusChkFlag27);
+INCLUDE_ASM(shdPersonaSkillSwapSeqEnd);
+INCLUDE_ASM(shdPersonaStatusRestartEffects);
+INCLUDE_ASM(shdPersonaStatusInitStripeA);
+INCLUDE_ASM(shdPersonaStatusInitStripeB);
+INCLUDE_ASM(shdPersonaStatusBonusSkillOff);
+INCLUDE_ASM(shdPersonaStatusClearSkillCardSel);
+INCLUDE_ASM(shdPersonaStatusRandomizeParams);
+INCLUDE_ASM(shdPersonaStatusGetModelByte);
+INCLUDE_ASM(shdPersonaStatusUpdateModelAnim);
+INCLUDE_ASM(shdPersonaModelAnimSet);
+INCLUDE_ASM(shdPersonaStatusGetFlag);
+INCLUDE_ASM(shdPersonaStatusFlagOn);
+INCLUDE_ASM(shdPersonaStatusFlagOff);
+INCLUDE_ASM(shdPersonaStatusFlagHiOn);
+INCLUDE_ASM(shdPersonaStatusFlagHiOff);
+INCLUDE_ASM(shdPersonaStatusFlag2On);
+INCLUDE_ASM(shdPersonaStatusFlag2Off);
+INCLUDE_ASM(shdPersonaStatusResetModelParam);
+INCLUDE_ASM(shdPersonaModelResetParam);
+INCLUDE_ASM(shdPersonaStatusSetPos);
+INCLUDE_ASM(shdPersonaStatusSyncNoop);
+INCLUDE_ASM(shdPersonaInitDispColor);
+INCLUDE_ASM(shdPersonaGetCameraDistScale);
+INCLUDE_ASM(shdPersonaSetOwnerArgs);
+INCLUDE_ASM(shdPersonaStatusGetDispCtlProc);
+INCLUDE_ASM(shdPersonaMouseWorkCreate);
+INCLUDE_ASM(shdPersonaMouseWorkDestroy);
+INCLUDE_ASM(shdPersonaApplyBonusParam);
+INCLUDE_ASM(shdPersonaLvUpSeqStartEx);
+INCLUDE_ASM(shdPersonaLvUpSeqMain);
+INCLUDE_ASM(shdPersonaLvUpSeqDell);
+INCLUDE_ASM(shdPersonaStatusIsEnd);
+INCLUDE_ASM(shdPersonaLvUpSeqEnd);
+INCLUDE_ASM(shdPersonaGetPersonaId);
+INCLUDE_ASM(shdPersonaLvUpStart);
+INCLUDE_ASM(shdPersonaLvUpUpdate);
+INCLUDE_ASM(shdPersonaLvUpFree);
+INCLUDE_ASM(shdPersonaLvUpChkEnd);
+INCLUDE_ASM(shdPersonaSkillSelectSeqStart);
+INCLUDE_ASM(shdPersonaSkillSelectSeqMain);
+INCLUDE_ASM(shdPersonaSkillSelectSeqDell);
+INCLUDE_ASM(shdPersonaSkillSelectSeqCheckEnd);
+INCLUDE_ASM(shdPersonaSkillSelectSeqEnd);
+INCLUDE_ASM(shdPersonaSetWorkId);
+INCLUDE_ASM(shdPersonaParamUpSeqStart);
+INCLUDE_ASM(shdPersonaParamUpMain);
+INCLUDE_ASM(shdPersonaParamUpDell);
+INCLUDE_ASM(shdPersonaChkBonusState);
+INCLUDE_ASM(shdPersonaParamBonusStart);
+INCLUDE_ASM(shdPersonaSkillSelectSeqUpdate);
+INCLUDE_ASM(shdPersonaParamBonusFree);
+INCLUDE_ASM(shdPersonaParamBonusChkEnd);
+INCLUDE_ASM(shdPersonaTaskSetModeOne);
+INCLUDE_ASM(shdPersonaTaskSetModeTwo);
+INCLUDE_ASM(j_gfdTaskKill_3);
+INCLUDE_ASM(shdPersonaSwapDispDataEndian);
+INCLUDE_ASM(shdPMDDGetFileName);
+INCLUDE_ASM(shdPersonaLoadDispData);
+INCLUDE_ASM(shdPersonaDispModelRotateCreate);
+INCLUDE_ASM(shdPersonaDispObjectCreate);
+INCLUDE_ASM(shdPersonaGetSkillEffectType);
+INCLUDE_ASM(startShdPersonaDispCtlDraw);
+INCLUDE_ASM(shdPersonaTaskSetSkillFlag);
+INCLUDE_ASM(shdPersonaStatusSetCursorTarget);
+INCLUDE_ASM(shdPersonaGetEnemyDataPath);
+INCLUDE_ASM(shdPersonaCreateDispTable);
+INCLUDE_ASM(shdPersonaSkillCardSeqStartEx);
+INCLUDE_ASM(shdPersonaSkillCardSeqMain);
+INCLUDE_ASM(shdPersonaSkillCardSeqDell);
+INCLUDE_ASM(shdPersonaSeqChkStateEnd);
+INCLUDE_ASM(shdPersonaSeqChkStateLeftRight);
+INCLUDE_ASM(shdPersonaStatusAnimNone);
+INCLUDE_ASM(shdPersonaStatusAnim_RIGHT);
+INCLUDE_ASM(shdPersonaSeqGetResult);
+INCLUDE_ASM(j_gfdTaskKill_4);
+INCLUDE_ASM(shdPersonaSkillSwapSeqStart);
+INCLUDE_ASM(shdPersonaSkillSwapSeqMain);
+INCLUDE_ASM(shdPersonaSkillSwapSeqDell);
+INCLUDE_ASM(shdPersonaTaskChkEnd);
+INCLUDE_ASM(shdPersonaTaskKill);
+INCLUDE_ASM(shdPersonaSkillSwapSeqSetCursor);
+INCLUDE_ASM(shdPersonaSetStatusFlag);
+INCLUDE_ASM(shdPersonaListMenuRelease);
+INCLUDE_ASM(shdPersonaListMenuDelete);
+INCLUDE_ASM(shdPersonaSkillAddSelCreate);
+INCLUDE_ASM(shdPersonaSkillAddSelStart);
+INCLUDE_ASM(shdPersonaSkillAddSelUpdate);
+INCLUDE_ASM(shdPersonaTaskFreeWork);
+INCLUDE_ASM(shdPersonaTaskChkStepEnd);
+INCLUDE_ASM(shdPersonaTaskGetResult);
+INCLUDE_ASM(shdPersonaCombineSetModeA);
+INCLUDE_ASM(shdPersonaCombineSetModeB);
+INCLUDE_ASM(shdPersonaBurstSkillAddTaskStart);
+INCLUDE_ASM(shdPersonaSkillSelectSeqMember);
+INCLUDE_ASM(shdPersonaBurstSkillAddTaskEnd);
+INCLUDE_ASM(shdPersonaBurstSkillAddTaskStartNoSlot);
+INCLUDE_ASM(shdPersonaBurstSkillAddTaskIsEnd);
+INCLUDE_ASM(j_gfdTaskKill_5);
+INCLUDE_ASM(shdPersonaSkillChangeTaskStart);
+INCLUDE_ASM(shdPersonaSkillChangeTaskUpdate);
+INCLUDE_ASM(shdPersonaSkillChangeTaskEnd);
+INCLUDE_ASM(shdPersonaSkillChangeTaskIsEnd);
+INCLUDE_ASM(j_gfdTaskKill_6);
+INCLUDE_ASM(shdPersonaCharaCardSeqStart);
+INCLUDE_ASM(shdPersonaSkillSelUpdate);
+INCLUDE_ASM(shdPersonaCharaCardSeqEnd);
+INCLUDE_ASM(shdPersonaCardIsStateAbove12);
+INCLUDE_ASM(shdPersonaCardIsState1Or4);
+INCLUDE_ASM(shdPersonaStatusFadeOutStart);
+INCLUDE_ASM(shdPersonaStatusFadeOutStartRight);
+INCLUDE_ASM(shdPersonaCardGetStateC);
+INCLUDE_ASM(j_gfdTaskKill_7);
+INCLUDE_ASM(shdPersonaGetPersonaFileName);
+INCLUDE_ASM(shdPersonaRecordLevelAndMaxParams);
+INCLUDE_ASM(shdPersonaStatusGetZero);
+INCLUDE_ASM(shdPersonaGetGameData);
+INCLUDE_ASM(shdPersonaDispCtlHandleRelease);
+INCLUDE_ASM(shdPersonaDispCtlHandleDestroy);
+INCLUDE_ASM(shdParticleInit);
+INCLUDE_ASM(shdPersonaDispInitParticle);
+INCLUDE_ASM(shdPersonaStatusTaskUpdateAnim);
+INCLUDE_ASM(shdMenuMainDraw);
+INCLUDE_ASM(shdSkillMenuDraw);
+INCLUDE_ASM(shdPersonaStatusTaskDraw);
+INCLUDE_ASM(shdTweenPairUpdate);
+INCLUDE_ASM(shdSlideOffsetUpdate);
+INCLUDE_ASM(shdPersonaStatusDraw);
+INCLUDE_ASM(shdPanelDrawTextureOverlay);
+INCLUDE_ASM(shdPanelDrawStarBurst);
+INCLUDE_ASM(shdSlotDraw);
+INCLUDE_ASM(shdPersonaDrawMaskedParamPanels);
+INCLUDE_ASM(shdMenuDrawIconRow);
+INCLUDE_ASM(shdLineDraw);
+INCLUDE_ASM(shdPersonaEffectUpdate);
+INCLUDE_ASM(shdPrimDrawStrip);
+INCLUDE_ASM(shdPrimDrawFan);
+INCLUDE_ASM(shdPrimDrawFadeStrip);
+INCLUDE_ASM(shdEquipIconDraw);
+INCLUDE_ASM(shdFrameDraw);
+INCLUDE_ASM(shdPanelDraw);
+INCLUDE_ASM(shdCurveDraw);
+INCLUDE_ASM(shdGaugeDraw);
+INCLUDE_ASM(shdBarDraw);
+INCLUDE_ASM(shdMarkerDraw);
+INCLUDE_ASM(shdMenuDraw);
+INCLUDE_ASM(shdSpriteDrawRotated);
+INCLUDE_ASM(shdPersonaBgCreate);
+INCLUDE_ASM(shdTexturePulseDraw);
+INCLUDE_ASM(shdScreenClear);
+INCLUDE_ASM(shdCursorDraw);
+INCLUDE_ASM(cmpModelViewReset);
+INCLUDE_ASM(shdPersonaUpdateParamReach);
+INCLUDE_ASM(fldPersonaModelViewUpdate);
+INCLUDE_ASM(shdPersonaDispCtlDrawDell);
+INCLUDE_ASM(shdPersonaEffectFree);
+INCLUDE_ASM(shdModelUIUpdateCameraClip);
+INCLUDE_ASM(shdPersonaEffectFreeTask);
+INCLUDE_ASM(shdPersonaPanelSetVisible);
+INCLUDE_ASM(shdPersonaPanelFadeUpdate);
+INCLUDE_ASM(shdSkillDetailDraw);
+INCLUDE_ASM(shdFadeDraw);
+INCLUDE_ASM(shdPersonaSkillSetCostType);
+INCLUDE_ASM(shdCircleDraw);
+INCLUDE_ASM(shdPrimBufferFlush);
+INCLUDE_ASM(shdPersonaStatusTaskExtInit);
+INCLUDE_ASM(shdPersonaMouseWorkSetup);
+INCLUDE_ASM(fldPersonaStatusSkillPanelSetHandlesEnable);
+INCLUDE_ASM(shdPersonaMouseWorkInit);
+INCLUDE_ASM(shdPersonaMouseOwnerReleaseAll);
+INCLUDE_ASM(shdPersonaStatusAnim_LEFT);
+INCLUDE_ASM(fclCmbRootSetSlotEnable);
+INCLUDE_ASM(fldPersonaStatusArgCheckFlag);
+INCLUDE_ASM(fclPersonaPanelCheckInput);
+INCLUDE_ASM(fclPersonaStatusDrawCheckCancel);
+INCLUDE_ASM(fclInputPairSetEnabled);
+INCLUDE_ASM(fclDrawMenuSetActiveCount);
+INCLUDE_ASM(fclCmbMeshHandleCalcBounds);
+INCLUDE_ASM(fclDrawKeyhelpClear);
+INCLUDE_ASM(fclDrawMenuGetButtonIndex);
+INCLUDE_ASM(fclCmbRootEffectSetKeyHelp);
+INCLUDE_ASM(fclCmbRootEffectHandleCalcBounds);
+INCLUDE_ASM(fclPersonaStatusDrawGetInput);
+INCLUDE_ASM(cmpPersonaListSourceUpdate);
+INCLUDE_ASM(fldPersonaStatusSkillPanelActivate);
+INCLUDE_ASM(fldPersonaStatusSkillPanelDeactivate);
+INCLUDE_ASM(shdIconSetVisible);
+INCLUDE_ASM(shdButtonGetIndex);
+INCLUDE_ASM(shdPersonaPanelGetState);
+INCLUDE_ASM(shdFlagClear);
+INCLUDE_ASM(shdPersonaStatusPanelDestruct);
+INCLUDE_ASM(shdPersonaStatusPanelDestroy);
+INCLUDE_ASM(shdPersonaStatusPanelGetTypeData);

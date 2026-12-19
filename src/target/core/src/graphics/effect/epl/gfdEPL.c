@@ -1,61 +1,114 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
-INCLUDE_ASM(gfdEPLReleaseDelayed); // void gfdEPLReleaseDelayed(__int64 a1)
-INCLUDE_ASM(gfdEPLRelease); // void gfdEPLRelease(__int64 a1)
-INCLUDE_ASM(gfdEPLReleaseDelayedAsync); // void gfdEPLReleaseDelayedAsync(gfdEPL *pEPL)
-INCLUDE_ASM(gfdEPLDestroy); // __int64 gfdEPLDestroy(gfdEPLAttachment *)
-INCLUDE_ASM(gfdEPLClone); // gfdEPLInstance *gfdEPLClone(__int64 a1, unsigned int a2, char *a3, unsigned int a4)
-INCLUDE_ASM(gfdEPLCloneInside); // void gfdEPLCloneInside(gfdEPLCloneSrc *, gfdEPLCloneDst *)
-INCLUDE_ASM(gfdEPLCreate); // __int64 gfdEPLCreate(gfdMesh *)
-INCLUDE_ASM(gfdEPLAddRef); // unsigned int gfdEPLAddRef(gfdEPL *pEPL)
-INCLUDE_ASM(gfdEPLCloneAsyncJob); // __int64 gfdEPLCloneAsyncJob(gfdJobWork *)
-INCLUDE_ASM(gfdEPLGetNode); // gfdNode *gfdEPLGetNode(gfdEPL *pEPL)
-INCLUDE_ASM(gfdEPLSetNode); // void gfdEPLSetNode(gfdEPL *pEPL, gfdNode *pNode)
-INCLUDE_ASM(gfdEPLApplyKey); // void gfdEPLApplyKey(gfdEPL *pEPL, gfdKeyTrack *pKey)
-INCLUDE_ASM(gfdEPLSetColor); // void gfdEPLSetColor(gfdEPL *pEPL, gfdRGBA *pRGBA)
-INCLUDE_ASM(gfdEPLSetScale); // void gfdEPLSetScale(gfdEPL *pEPL, _VmathVector3 *pScale)
-INCLUDE_ASM(gfdEPLNodeEvaluateTransform); // void gfdEPLNodeEvaluateTransform(float *, gfdEPLTransformNode *)
-INCLUDE_ASM(gfdEPLNodeSyncFromSource); // void gfdEPLNodeSyncFromSource(gfdEPLNodeUpdate *)
-INCLUDE_ASM(gfdEPLMatrixMultiply); // void gfdEPLMatrixMultiply(gfdEPLMatrix *a1, gfdEPLMatrix *a2, gfdEPLBlendMatrix *a3)
-INCLUDE_ASM(gfdEPLNodeEvaluateTransformRecursive); // void gfdEPLNodeEvaluateTransformRecursive(float *, gfdEPLTransformNode *, char)
-INCLUDE_ASM(gfdEPLSyncUpdate); // __int64 gfdEPLSyncUpdate(gfdEPLSyncState *, gfdMesh *, long double)
-INCLUDE_ASM(gfdEPLPlayerAdvance); // long double gfdEPLPlayerAdvance(gfdEPLPlayer *, float)
-INCLUDE_ASM(gfdEPLSyncUpdateJob); // void gfdEPLSyncUpdateJob(gfdEPLSyncJobArg *)
-INCLUDE_ASM(gfdEPLUpdate); // void gfdEPLUpdate(gfdEPL *pEPL, float deltaTime)
-INCLUDE_ASM(gfdEPLRender); // void gfdEPLRender(unsigned int prioGrp, gfdEPL *pEPL)
-INCLUDE_ASM(gfdEPLReset); // void gfdEPLReset(gfdEPL *pEPL)
-INCLUDE_ASM(gfdEPLSetVisible); // void gfdEPLSetVisible(gfdEPL *pEPL, char visible)
-INCLUDE_ASM(gfdEPLIsVisible); // __int64 gfdEPLIsVisible(gfdEPLNode *)
-INCLUDE_ASM(gfdEPLSetCulled); // void gfdEPLSetCulled(gfdEPLCullFlags *, char)
-INCLUDE_ASM(gfdEPLSetRealTime); // void gfdEPLSetRealTime(gfdEPLRealTimeFlags *, char)
-INCLUDE_ASM(gfdEPLIsRealTime); // __int64 gfdEPLIsRealTime(gfdEPLParam *)
-INCLUDE_ASM(gfdEPLCheckLoop); // char gfdEPLCheckLoop(gfdEPL *pEPL)
-INCLUDE_ASM(gfdEPLCheckEnd); // char gfdEPLCheckEnd(gfdEPL *pEPL)
-INCLUDE_ASM(gfdEPLSetSpeed); // void gfdEPLSetSpeed(gfdEPL *pEPL, float speed)
-INCLUDE_ASM(gfdEPLGetSpeed); // float gfdEPLGetSpeed(gfdEPLParam *)
-INCLUDE_ASM(gfdEPLGetScale); // float gfdEPLGetScale(gfdEPLScaleState *)
-INCLUDE_ASM(gfdEPLLoadAsyncJob); // __int64 gfdEPLLoadAsyncJob(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdEPLStreamRead); // __int64 gfdEPLStreamRead(gfdStream *)
-INCLUDE_ASM(gfdEPLLoadAsync); // gfdEPL *gfdEPLLoadAsync(void *pData, unsigned int size)
-INCLUDE_ASM(gfdEPLStreamReadJob); // __int64 gfdEPLStreamReadJob(gfdEPL **a1)
-INCLUDE_ASM(gfdEPLLoadAsyncFromFile); // gfdEPL *gfdEPLLoadAsyncFromFile(char *pFilename)
-INCLUDE_ASM(gfdEPLLoadAsyncFromFileJob); // void gfdEPLLoadAsyncFromFileJob(gfdJobWork *pWork)
-INCLUDE_ASM(gfdEPLLoadFromFile); // __int64 gfdEPLLoadFromFile(__int64 a1)
-INCLUDE_ASM(gfdEPLMarkDirty); // void gfdEPLMarkDirty(gfdEPLObject *)
-INCLUDE_ASM(gfdEPLStreamReadInside); // char gfdEPLStreamReadInside(gfdStream *pStream, gfdEPL *pEPL)
-INCLUDE_ASM(gfdEPLStreamWrite); // int gfdEPLStreamWrite(gfdStream *pStream, gfdEPL *pEPL)
-INCLUDE_ASM(gfdEPLCheckPrepared); // char gfdEPLCheckPrepared(gfdEPL *pEPL)
-INCLUDE_ASM(gfdEPLIsCloneable); // char gfdEPLIsCloneable(gfdEPL *pEPL)
-INCLUDE_ASM(gfdEPLLeafRelease); // void gfdEPLLeafRelease(gfdEPLLeaf *pLeaf)
-INCLUDE_ASM(gfdEPLLeafClone); // gfdEPLLeaf *gfdEPLLeafClone(gfdEPLLeaf *pSrc)
-INCLUDE_ASM(gfdEPLLeafApplyKey); // void gfdEPLLeafApplyKey(gfdEPLLeaf *pLeaf, gfdEPLLeafKeyValue *)
-INCLUDE_ASM(gfdEPLLeafSetVisible); // void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, char visible)
-INCLUDE_ASM(gfdEPLLeafUpdate); // void gfdEPLLeafUpdate(gfdEPLLeaf *pLeaf, long double deltaTime)
-INCLUDE_ASM(gfdEPLLeafUpdateTransform); // void gfdEPLLeafUpdateTransform(gfdEPLLeaf *pLeaf, unsigned int sceneID, unsigned int frameID)
-INCLUDE_ASM(gfdEPLLeafUpdateBillboardJob); // void gfdEPLLeafUpdateBillboardJob(gfdJobWork *pWork)
-INCLUDE_ASM(gfdEPLLeafStreamRead); // gfdEPLLeaf *gfdEPLLeafStreamRead(gfdStream *pStream)
-INCLUDE_ASM(gfdEPLLeafStreamWrite); // int gfdEPLLeafStreamWrite(gfdStream *pStream, gfdEPLLeaf *pLeaf)
-INCLUDE_ASM(gfdEPLSetGlobalLight); // __int64 gfdEPLSetGlobalLight(gfdLight *)
-INCLUDE_ASM(gfdEPLGetGlobalLight); // gfdLight *gfdEPLGetGlobalLight(void)
-INCLUDE_ASM(gfdEPLRestoreGlobalLight); // void gfdEPLRestoreGlobalLight()
+INCLUDE_ASM(gfdEPLReleaseDelayed);
+INCLUDE_ASM(gfdEPLRelease);
+INCLUDE_ASM(gfdEPLReleaseDelayedAsync);
+INCLUDE_ASM(gfdEPLDestroy);
+INCLUDE_ASM(gfdEPLClone);
+INCLUDE_ASM(gfdEPLCloneInside);
+INCLUDE_ASM(gfdEPLCreate);
+u32 gfdEPLAddRef(gfdEPL *pEPL)
+{
+    return gfdAtomicIncrement(&pEPL->refCount);
+}
+
+INCLUDE_ASM(gfdEPLCloneAsyncJob);
+gfdNode *gfdEPLGetNode(gfdEPL * pCamera)
+{
+    return (gfdNode *)pCamera->object.parent;
+}
+
+INCLUDE_ASM(gfdEPLSetNode);
+INCLUDE_ASM(gfdEPLApplyKey);
+INCLUDE_ASM(gfdEPLSetColor);
+INCLUDE_ASM(gfdEPLSetScale);
+INCLUDE_ASM(gfdEPLNodeEvaluateTransform);
+INCLUDE_ASM(gfdEPLNodeSyncFromSource);
+INCLUDE_ASM(gfdEPLMatrixMultiply);
+INCLUDE_ASM(gfdEPLNodeEvaluateTransformRecursive);
+INCLUDE_ASM(gfdEPLSyncUpdate);
+INCLUDE_ASM(gfdEPLPlayerAdvance);
+INCLUDE_ASM(gfdEPLSyncUpdateJob);
+INCLUDE_ASM(gfdEPLUpdate);
+INCLUDE_ASM(gfdEPLRender);
+INCLUDE_ASM(gfdEPLReset);
+INCLUDE_ASM(gfdEPLSetVisible);
+INCLUDE_ASM(gfdEPLIsVisible);
+#ifdef NON_MATCHING
+// 3/4 words differ
+void gfdEPLSetCulled(gfdEPLCullFlags *a0, char a1)
+{
+    if (a1 & 1) {
+        a0->flags = (a0->flags & 0xFFFFFFF7) | 8;
+    } else {
+        a0->flags = a0->flags & 0xFFFFFFF7;
+    }
+}
+
+#else
+INCLUDE_ASM(gfdEPLSetCulled);
+#endif
+
+INCLUDE_ASM(gfdEPLSetRealTime);
+s32 gfdEPLIsRealTime(gfdEPLParam *a0)
+{
+    return (a0->flags >> 4) & 1;
+}
+
+#ifdef NON_MATCHING
+// 1/3 words differ
+char gfdEPLCheckLoop(gfdEPL *pEPL)
+{
+    return pEPL->flags & 1;
+}
+
+#else
+INCLUDE_ASM(gfdEPLCheckLoop);
+#endif
+
+INCLUDE_ASM(gfdEPLCheckEnd);
+void gfdEPLSetSpeed(gfdEPL *pEPL, f32 speed)
+{
+    pEPL->frequency = speed;
+}
+
+f32 gfdEPLGetSpeed(gfdEPLParam *a0)
+{
+    return a0->weight;
+}
+
+f32 gfdEPLGetScale(gfdEPLScaleState *a0)
+{
+    return a0->scale;
+}
+
+INCLUDE_ASM(gfdEPLLoadAsyncJob);
+INCLUDE_ASM(gfdEPLStreamRead);
+INCLUDE_ASM(gfdEPLLoadAsync);
+INCLUDE_ASM(gfdEPLStreamReadJob);
+INCLUDE_ASM(gfdEPLLoadAsyncFromFile);
+INCLUDE_ASM(gfdEPLLoadAsyncFromFileJob);
+INCLUDE_ASM(gfdEPLLoadFromFile);
+INCLUDE_ASM(gfdEPLMarkDirty);
+INCLUDE_ASM(gfdEPLStreamReadInside);
+INCLUDE_ASM(gfdEPLStreamWrite);
+char gfdEPLCheckPrepared(gfdEPL * pTexture)
+{
+    return pTexture->dirty >= 0;
+}
+
+INCLUDE_ASM(gfdEPLIsCloneable);
+INCLUDE_ASM(gfdEPLLeafRelease);
+INCLUDE_ASM(gfdEPLLeafClone);
+INCLUDE_ASM(gfdEPLLeafApplyKey);
+INCLUDE_ASM(gfdEPLLeafSetVisible);
+INCLUDE_ASM(gfdEPLLeafUpdate);
+INCLUDE_ASM(gfdEPLLeafUpdateTransform);
+INCLUDE_ASM(gfdEPLLeafUpdateBillboardJob);
+INCLUDE_ASM(gfdEPLLeafStreamRead);
+INCLUDE_ASM(gfdEPLLeafStreamWrite);
+INCLUDE_ASM(gfdEPLSetGlobalLight);
+INCLUDE_ASM(gfdEPLGetGlobalLight);
+INCLUDE_ASM(gfdEPLRestoreGlobalLight);

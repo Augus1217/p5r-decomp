@@ -1,293 +1,768 @@
 #include "include_asm.h"
 #include "app/script/scrCommonCommand.h"
+#include "app/sample/appResrc.h"
+#include "app/data/datPersona.h"
+#include "app/calendar/calendar.h"
+#include "app/sound/soundApp.h"
+#include "app/data/datGlobal.h"
+#include "app/data/datUnit.h"
+#include "app/resource/resrcApp.h"
+#include "app/test/kosaka/kosakaScrCommand.h"
+#include "app/script/scrTraceCode.h"
+#include "app/sound/soundManager.h"
+#include "app/system/font/itfMesManager.h"
+#include "app/system/itfButton.h"
+#include "app/device/appKh.h"
+#include "app/field/panel/fldPanelTimer.h"
+#include "app/graphics/camera/camShake.h"
+#include "app/resource/resrcNpc.h"
 
-INCLUDE_ASM(scrCommand_SYNC); // int scrCommand_SYNC()
-INCLUDE_ASM(scrCommand_WAIT); // int scrCommand_WAIT()
-INCLUDE_ASM(scrCommand_PUT); // int scrCommand_PUT()
-INCLUDE_ASM(scrCommand_PUTS); // int scrCommand_PUTS()
-INCLUDE_ASM(scrCommand_PUTF); // int scrCommand_PUTF()
-INCLUDE_ASM(scrCommand_FADE_IN); // int scrCommand_FADE_IN()
-INCLUDE_ASM(scrCommand_FADE_OUT); // int scrCommand_FADE_OUT()
-INCLUDE_ASM(scrCommand_FADEEND_CHECK); // int scrCommand_FADEEND_CHECK()
-INCLUDE_ASM(scrCommand_FADE_SYNC); // int scrCommand_FADE_SYNC()
-INCLUDE_ASM(scrCommand_FADE_COLOR); // int scrCommand_FADE_COLOR()
-INCLUDE_ASM(scrCommand_BIT_CHK); // int scrCommand_BIT_CHK()
-INCLUDE_ASM(scrCommand_BIT_ON); // int scrCommand_BIT_ON()
-INCLUDE_ASM(scrCommand_BIT_OFF); // int scrCommand_BIT_OFF()
-INCLUDE_ASM(scrCommand_BIT_SYNC); // __int64 scrCommand_BIT_SYNC()
-INCLUDE_ASM(scrCommand_NPC_BIT_CHK); // __int64 scrCommand_NPC_BIT_CHK()
-INCLUDE_ASM(scrCommand_NPC_BIT_ON); // __int64 scrCommand_NPC_BIT_ON()
-INCLUDE_ASM(scrCommand_NPC_BIT_OFF); // __int64 scrCommand_NPC_BIT_OFF()
-INCLUDE_ASM(scrCommand_NPC_EXIST_VALUE); // __int64 scrCommand_NPC_EXIST_VALUE()
-INCLUDE_ASM(scrCommand_NPC_EXIST_VALUE_MD); // __int64 scrCommand_NPC_EXIST_VALUE_MD()
-INCLUDE_ASM(scrCommand_TBL_365_VALUE); // __int64 scrCommand_TBL_365_VALUE()
-INCLUDE_ASM(scrCommand_TBL_365_VALUE_MD); // __int64 scrCommand_TBL_365_VALUE_MD()
-INCLUDE_ASM(scrCommand_GET_COUNT); // int scrCommand_GET_COUNT()
-INCLUDE_ASM(scrCommand_SET_COUNT); // int scrCommand_SET_COUNT()
-INCLUDE_ASM(scrCommand_RND); // int scrCommand_RND()
-INCLUDE_ASM(scrCommand_GET_AND); // int scrCommand_GET_AND()
-INCLUDE_ASM(scrCommand_GET_OR); // int scrCommand_GET_OR()
-INCLUDE_ASM(scrCommand_GET_XOR); // int scrCommand_GET_XOR()
-INCLUDE_ASM(scrCommand_GET_L_SHIFT); // int scrCommand_GET_L_SHIFT()
-INCLUDE_ASM(scrCommand_GET_R_SHIFT); // int scrCommand_GET_R_SHIFT()
-INCLUDE_ASM(scrCommand_REM); // int scrCommand_REM()
-INCLUDE_ASM(scrCommand_SIN); // __int64 scrCommand_SIN()
-INCLUDE_ASM(scrCommand_COS); // __int64 scrCommand_COS()
-INCLUDE_ASM(scrCommand_TAN); // __int64 scrCommand_TAN()
-INCLUDE_ASM(scrCommand_ASIN); // __int64 scrCommand_ASIN()
-INCLUDE_ASM(scrCommand_ACOS); // __int64 scrCommand_ACOS()
-INCLUDE_ASM(scrCommand_ATAN); // __int64 scrCommand_ATAN()
-INCLUDE_ASM(scrCommand_ATAN2); // __int64 scrCommand_ATAN2()
-INCLUDE_ASM(scrCommand_SQRT); // __int64 scrCommand_SQRT()
-INCLUDE_ASM(scrCommand_GET_MAX); // __int64 scrCommand_GET_MAX()
-INCLUDE_ASM(scrCommand_GET_MIN); // __int64 scrCommand_GET_MIN()
-INCLUDE_ASM(scrCommand_PAD_TRIG); // int scrCommand_PAD_TRIG()
-INCLUDE_ASM(scrCommand_PAD_PRESS); // int scrCommand_PAD_PRESS()
-INCLUDE_ASM(scrCommand_PAD_CHK_TRIG); // int scrCommand_PAD_CHK_TRIG()
-INCLUDE_ASM(scrCommand_PAD_CHK_PRESS); // int scrCommand_PAD_CHK_PRESS()
-INCLUDE_ASM(scrCommand_ANALOG_ASTICK_CHECK); // __int64 scrCommand_ANALOG_ASTICK_CHECK()
-INCLUDE_ASM(scrCommand_LIFESIM_SET_IMAGE); // int scrCommand_LIFESIM_SET_IMAGE()
-INCLUDE_ASM(scrCommand_LIFESIM_SHOW_BUSTUP); // int scrCommand_LIFESIM_SHOW_BUSTUP()
-INCLUDE_ASM(scrCommand_LIFESIM_HIDE_BUSTUP); // int scrCommand_LIFESIM_HIDE_BUSTUP()
-INCLUDE_ASM(scrCommand_LIFESIM_MOUSEANIM_ENABLE); // int scrCommand_LIFESIM_MOUSEANIM_ENABLE()
-INCLUDE_ASM(scrCommand_MDL_ANIM_SEEK); // int scrCommand_MDL_ANIM_SEEK()
-INCLUDE_ASM(scrCommand_MDL_ANIM_FRAMESYNC); // int scrCommand_MDL_ANIM_FRAMESYNC()
-INCLUDE_ASM(scrCommand_MDL_ANIM_BLENDSYNC); // int scrCommand_MDL_ANIM_BLENDSYNC()
-INCLUDE_ASM(scrCommand_MDL_ANIM_LOOPSYNC); // __int64 scrCommand_MDL_ANIM_LOOPSYNC()
-INCLUDE_ASM(scrCommand_MDL_ANIM_SPEED); // int scrCommand_MDL_ANIM_SPEED()
-INCLUDE_ASM(scrCommand_MDL_ANIM_NEXT); // int scrCommand_MDL_ANIM_NEXT()
-INCLUDE_ASM(scrCommand_MDL_GET_ANIM); // int scrCommand_MDL_GET_ANIM()
-INCLUDE_ASM(scrCommand_MDL_GET_ANIM_COUNT); // int scrCommand_MDL_GET_ANIM_COUNT()
-INCLUDE_ASM(scrCommand_MDL_ICON); // int scrCommand_MDL_ICON()
-INCLUDE_ASM(scrCommand_MDL_ICON_EX); // __int64 scrCommand_MDL_ICON_EX()
-INCLUDE_ASM(scrCommand_MDL_ICON_SET_SCALE); // __int64 scrCommand_MDL_ICON_SET_SCALE()
-INCLUDE_ASM(scrCommand_MDL_ICON_END); // __int64 scrCommand_MDL_ICON_END()
-INCLUDE_ASM(scrCommand_MDL_SET_SCALE); // int scrCommand_MDL_SET_SCALE()
-INCLUDE_ASM(scrCommand_MDL_GET_ITEM_RESHND); // int scrCommand_MDL_GET_ITEM_RESHND()
-INCLUDE_ASM(scrCommand_MDL_ADD_ANIM); // int scrCommand_MDL_ADD_ANIM()
-INCLUDE_ASM(scrCommand_MDL_EMOTE_ANIM); // __int64 scrCommand_MDL_EMOTE_ANIM()
-INCLUDE_ASM(scrCommand_MDL_ADD_ANIM_NEXT); // int scrCommand_MDL_ADD_ANIM_NEXT()
-INCLUDE_ASM(scrCommand_MDL_ADD_ANIM_SYNC); // int scrCommand_MDL_ADD_ANIM_SYNC()
-INCLUDE_ASM(scrCommand_MDL_TRACK_ADD_ANIM_NEXT); // __int64 scrCommand_MDL_TRACK_ADD_ANIM_NEXT()
-INCLUDE_ASM(scrCommand_MDL_TRACK_ADD_ANIM_SYNC); // __int64 scrCommand_MDL_TRACK_ADD_ANIM_SYNC()
-INCLUDE_ASM(scrCommand_MDL_TRACK_CLEAR_ANIM); // __int64 scrCommand_MDL_TRACK_CLEAR_ANIM()
-INCLUDE_ASM(scrCommand_MDL_SET_LOOKAT); // __int64 scrCommand_MDL_SET_LOOKAT()
-INCLUDE_ASM(scrCommand_MDL_SET_LOOKAT_POS); // __int64 scrCommand_MDL_SET_LOOKAT_POS()
-INCLUDE_ASM(scrCommand_MDL_RESET_LOOKAT); // __int64 scrCommand_MDL_RESET_LOOKAT()
-INCLUDE_ASM(scrCommand_MDL_SET_LOOKAT_LIMIT); // __int64 scrCommand_MDL_SET_LOOKAT_LIMIT()
-INCLUDE_ASM(scrCommand_MDL_SET_LOOKAT_MOTION); // __int64 scrCommand_MDL_SET_LOOKAT_MOTION()
-INCLUDE_ASM(scrCommand_MDL_SET_LOOKAT_HORIZON); // __int64 scrCommand_MDL_SET_LOOKAT_HORIZON()
-INCLUDE_ASM(scrCommand_CHK_PERSONA_EXIST); // __int64 scrCommand_CHK_PERSONA_EXIST()
-INCLUDE_ASM(scrCommand_CHK_PERSONA_IS_JAIL); // __int64 scrCommand_CHK_PERSONA_IS_JAIL()
-INCLUDE_ASM(scrCommand_MDL_GET_MAJOR_ID); // __int64 scrCommand_MDL_GET_MAJOR_ID()
-INCLUDE_ASM(scrCommand_MDL_GET_MINOR_ID); // __int64 scrCommand_MDL_GET_MINOR_ID()
-INCLUDE_ASM(scrCommand_MDL_GET_SUB_ID); // __int64 scrCommand_MDL_GET_SUB_ID()
-INCLUDE_ASM(scrCommand_MDL_ANIM_LINK_SE); // __int64 scrCommand_MDL_ANIM_LINK_SE()
-INCLUDE_ASM(scrCommand_MDL_ANIM_LINK_STOP_SE); // __int64 scrCommand_MDL_ANIM_LINK_STOP_SE()
-INCLUDE_ASM(scrCommand_MDL_ANIM_UNLINK_SE); // __int64 scrCommand_MDL_ANIM_UNLINK_SE()
-INCLUDE_ASM(scrCommand_CAMERA_READ); // int scrCommand_CAMERA_READ()
-INCLUDE_ASM(scrCommand_CAMERA_READ_SYNC); // int scrCommand_CAMERA_READ_SYNC()
-INCLUDE_ASM(scrCommand_CAMERA_FREE); // int scrCommand_CAMERA_FREE()
-INCLUDE_ASM(scrCommand_CAMERA_SET); // int scrCommand_CAMERA_SET()
-INCLUDE_ASM(scrCommand_CAMERA_RESET); // int scrCommand_CAMERA_RESET()
-INCLUDE_ASM(scrCommand_CAMERA_ANIM); // int scrCommand_CAMERA_ANIM()
-INCLUDE_ASM(scrCommand_CAMERA_ANIM_SYNC); // int scrCommand_CAMERA_ANIM_SYNC()
-INCLUDE_ASM(scrCommand_CAMERA_SET_HELPERPOS); // int scrCommand_CAMERA_SET_HELPERPOS()
-INCLUDE_ASM(scrCommand_CAMERA_SET_RESRC); // __int64 scrCommand_CAMERA_SET_RESRC()
-INCLUDE_ASM(scrCallCalendar); // int scrCallCalendar()
+INCLUDE_ASM(scrCommand_SYNC);
+INCLUDE_ASM(scrCommand_WAIT);
+s32 scrCommand_PUT(void)
+{
+    scrGetIntPara(0);
+    return 1;
+}
+
+s32 scrCommand_PUTS(void)
+{
+    scrGetStrPara(0);
+    return 1;
+}
+
+s32 scrCommand_PUTF(void)
+{
+    scrGetFloatPara(0);
+    return 1;
+}
+
+s32 scrCommand_FADE_IN(void)
+{
+    u32 type = scrGetIntPara(0);
+    u32 frame = scrGetIntPara(1);
+    RequestFadeIn(type, frame);
+    return 1;
+}
+
+s32 scrCommand_FADE_OUT(void)
+{
+    u32 type = scrGetIntPara(0);
+    u32 frame = scrGetIntPara(1);
+    RequestFadeOut(type, frame);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_FADEEND_CHECK);
+INCLUDE_ASM(scrCommand_FADE_SYNC);
+INCLUDE_ASM(scrCommand_FADE_COLOR);
+INCLUDE_ASM(scrCommand_BIT_CHK);
+INCLUDE_ASM(scrCommand_BIT_ON);
+INCLUDE_ASM(scrCommand_BIT_OFF);
+INCLUDE_ASM(scrCommand_BIT_SYNC);
+INCLUDE_ASM(scrCommand_NPC_BIT_CHK);
+INCLUDE_ASM(scrCommand_NPC_BIT_ON);
+INCLUDE_ASM(scrCommand_NPC_BIT_OFF);
+INCLUDE_ASM(scrCommand_NPC_EXIST_VALUE);
+INCLUDE_ASM(scrCommand_NPC_EXIST_VALUE_MD);
+INCLUDE_ASM(scrCommand_TBL_365_VALUE);
+INCLUDE_ASM(scrCommand_TBL_365_VALUE_MD);
+INCLUDE_ASM(scrCommand_GET_COUNT);
+s32 scrCommand_SET_COUNT(void)
+{
+    s32 cntNo = scrGetIntPara(0);
+    s32 n = scrGetIntPara(1);
+    datSetCounter(cntNo, n);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_RND);
+INCLUDE_ASM(scrCommand_GET_AND);
+INCLUDE_ASM(scrCommand_GET_OR);
+INCLUDE_ASM(scrCommand_GET_XOR);
+INCLUDE_ASM(scrCommand_GET_L_SHIFT);
+INCLUDE_ASM(scrCommand_GET_R_SHIFT);
+INCLUDE_ASM(scrCommand_REM);
+INCLUDE_ASM(scrCommand_SIN);
+INCLUDE_ASM(scrCommand_COS);
+INCLUDE_ASM(scrCommand_TAN);
+INCLUDE_ASM(scrCommand_ASIN);
+INCLUDE_ASM(scrCommand_ACOS);
+INCLUDE_ASM(scrCommand_ATAN);
+INCLUDE_ASM(scrCommand_ATAN2);
+INCLUDE_ASM(scrCommand_SQRT);
+INCLUDE_ASM(scrCommand_GET_MAX);
+INCLUDE_ASM(scrCommand_GET_MIN);
+INCLUDE_ASM(scrCommand_PAD_TRIG);
+INCLUDE_ASM(scrCommand_PAD_PRESS);
+INCLUDE_ASM(scrCommand_PAD_CHK_TRIG);
+INCLUDE_ASM(scrCommand_PAD_CHK_PRESS);
+INCLUDE_ASM(scrCommand_ANALOG_ASTICK_CHECK);
+s32 scrCommand_LIFESIM_SET_IMAGE(void)
+{
+    s32 idx = scrGetIntPara(0);
+    s32 frame = scrGetIntPara(1);
+    scrLifesimSetImageNop(idx, frame);
+    return 1;
+}
+
+s32 scrCommand_LIFESIM_SHOW_BUSTUP(void)
+{
+    s32 a = scrGetIntPara(0);
+    s32 b = scrGetIntPara(1);
+    s32 c = scrGetIntPara(2);
+    s32 d = scrGetIntPara(3);
+    scrLifesimShowBustupNop(a, b, c, c, d);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_LIFESIM_HIDE_BUSTUP);
+s32 scrCommand_LIFESIM_MOUSEANIM_ENABLE(void)
+{
+    s32 a = scrGetIntPara(0);
+    s32 b = scrGetIntPara(1);
+    scrLifesimMouseAnimEnableNop(a, b != 0);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_MDL_ANIM_SEEK);
+INCLUDE_ASM(scrCommand_MDL_ANIM_FRAMESYNC);
+INCLUDE_ASM(scrCommand_MDL_ANIM_BLENDSYNC);
+INCLUDE_ASM(scrCommand_MDL_ANIM_LOOPSYNC);
+INCLUDE_ASM(scrCommand_MDL_ANIM_SPEED);
+INCLUDE_ASM(scrCommand_MDL_ANIM_NEXT);
+INCLUDE_ASM(scrCommand_MDL_GET_ANIM);
+INCLUDE_ASM(scrCommand_MDL_GET_ANIM_COUNT);
+INCLUDE_ASM(scrCommand_MDL_ICON);
+INCLUDE_ASM(scrCommand_MDL_ICON_EX);
+INCLUDE_ASM(scrCommand_MDL_ICON_SET_SCALE);
+INCLUDE_ASM(scrCommand_MDL_ICON_END);
+INCLUDE_ASM(scrCommand_MDL_SET_SCALE);
+INCLUDE_ASM(scrCommand_MDL_GET_ITEM_RESHND);
+INCLUDE_ASM(scrCommand_MDL_ADD_ANIM);
+INCLUDE_ASM(scrCommand_MDL_EMOTE_ANIM);
+INCLUDE_ASM(scrCommand_MDL_ADD_ANIM_NEXT);
+INCLUDE_ASM(scrCommand_MDL_ADD_ANIM_SYNC);
+INCLUDE_ASM(scrCommand_MDL_TRACK_ADD_ANIM_NEXT);
+INCLUDE_ASM(scrCommand_MDL_TRACK_ADD_ANIM_SYNC);
+INCLUDE_ASM(scrCommand_MDL_TRACK_CLEAR_ANIM);
+INCLUDE_ASM(scrCommand_MDL_SET_LOOKAT);
+INCLUDE_ASM(scrCommand_MDL_SET_LOOKAT_POS);
+INCLUDE_ASM(scrCommand_MDL_RESET_LOOKAT);
+INCLUDE_ASM(scrCommand_MDL_SET_LOOKAT_LIMIT);
+INCLUDE_ASM(scrCommand_MDL_SET_LOOKAT_MOTION);
+INCLUDE_ASM(scrCommand_MDL_SET_LOOKAT_HORIZON);
+INCLUDE_ASM(scrCommand_CHK_PERSONA_EXIST);
+INCLUDE_ASM(scrCommand_CHK_PERSONA_IS_JAIL);
+INCLUDE_ASM(scrCommand_MDL_GET_MAJOR_ID);
+INCLUDE_ASM(scrCommand_MDL_GET_MINOR_ID);
+INCLUDE_ASM(scrCommand_MDL_GET_SUB_ID);
+INCLUDE_ASM(scrCommand_MDL_ANIM_LINK_SE);
+INCLUDE_ASM(scrCommand_MDL_ANIM_LINK_STOP_SE);
+INCLUDE_ASM(scrCommand_MDL_ANIM_UNLINK_SE);
+INCLUDE_ASM(scrCommand_CAMERA_READ);
+#ifdef NON_MATCHING
+// 8/13 words differ
+s32 scrCommand_CAMERA_READ_SYNC(void)
+{
+    appResrcUnit *pUnit = appResrcSearchSH(scrGetIntPara(0));
+    return pUnit == NULL || (pUnit->stat & 1) != 0;
+}
+
+#else
+INCLUDE_ASM(scrCommand_CAMERA_READ_SYNC);
+#endif
+
+INCLUDE_ASM(scrCommand_CAMERA_FREE);
+INCLUDE_ASM(scrCommand_CAMERA_SET);
+INCLUDE_ASM(scrCommand_CAMERA_RESET);
+INCLUDE_ASM(scrCommand_CAMERA_ANIM);
+INCLUDE_ASM(scrCommand_CAMERA_ANIM_SYNC);
+INCLUDE_ASM(scrCommand_CAMERA_SET_HELPERPOS);
+INCLUDE_ASM(scrCommand_CAMERA_SET_RESRC);
+INCLUDE_ASM(scrCallCalendar);
+
 s32 scr_SET_DBG_DAY()
 {
     return 1;
 }
-INCLUDE_ASM(scr_SET_NEXT_DAY); // int scr_SET_NEXT_DAY()
-INCLUDE_ASM(cldBalentianToByeByeStartProcess); // gfdTask *cldBalentianToByeByeStartProcess()
-INCLUDE_ASM(scr_GET_MONTH); // int scr_GET_MONTH()
-INCLUDE_ASM(scr_GET_DAY); // int scr_GET_DAY()
-INCLUDE_ASM(scr_GET_TOTAL_DAY); // int scr_GET_TOTAL_DAY()
-INCLUDE_ASM(scrCommand_GET_MONTH_TOTAL_DAY); // __int64 scrCommand_GET_MONTH_TOTAL_DAY()
-INCLUDE_ASM(scrCommand_GET_DAY_TOTAL_DAY); // __int64 scrCommand_GET_DAY_TOTAL_DAY()
-INCLUDE_ASM(scr_GET_TIME); // int scr_GET_TIME()
-INCLUDE_ASM(scr_GET_WEATHER); // int scr_GET_WEATHER()
-INCLUDE_ASM(scrCommand_GET_WEATHER_DETAIL); // __int64 scrCommand_GET_WEATHER_DETAIL()
-INCLUDE_ASM(scrCommand_GET_DAY_WEATHER); // __int64 scrCommand_GET_DAY_WEATHER()
-INCLUDE_ASM(scrCommand_GET_DAY_WEATHER_DETAIL); // __int64 scrCommand_GET_DAY_WEATHER_DETAIL()
-INCLUDE_ASM(scrCommand_CHK_EXIST_WEATHER); // __int64 scrCommand_CHK_EXIST_WEATHER()
-INCLUDE_ASM(scrCommand_CHK_EXIST_WEATHER_DETAIL); // __int64 scrCommand_CHK_EXIST_WEATHER_DETAIL()
-INCLUDE_ASM(scrCommand_DAY_DISP); // __int64 scrCommand_DAY_DISP()
-INCLUDE_ASM(scr_GET_MOONAGE); // int scr_GET_MOONAGE()
-INCLUDE_ASM(scr_CHK_DAYS); // int scr_CHK_DAYS()
-INCLUDE_ASM(scr_GET_DAYOFWEEK); // int scr_GET_DAYOFWEEK()
-INCLUDE_ASM(scr_SCENE_CHANGE_WAIT); // int scr_SCENE_CHANGE_WAIT()
-INCLUDE_ASM(scrCommand_MOVIE_PLAY); // int scrCommand_MOVIE_PLAY()
-INCLUDE_ASM(scrCommand_MOVIE_SYNC); // int scrCommand_MOVIE_SYNC()
-INCLUDE_ASM(scrCommand_ADD_PC_MONEY); // int scrCommand_ADD_PC_MONEY()
-INCLUDE_ASM(scrCommand_GET_SMN_LEVEL); // int scrCommand_GET_SMN_LEVEL()
-INCLUDE_ASM(scrCommand_GET_HP); // int scrCommand_GET_HP()
-INCLUDE_ASM(scrCommand_GET_MAXHP); // int scrCommand_GET_MAXHP()
-INCLUDE_ASM(scrCommand_SET_HP); // int scrCommand_SET_HP()
-INCLUDE_ASM(scrCommand_GET_SP); // int scrCommand_GET_SP()
-INCLUDE_ASM(scrCommand_GET_MAXSP); // int scrCommand_GET_MAXSP()
-INCLUDE_ASM(scrCommand_SET_SP); // int scrCommand_SET_SP()
-INCLUDE_ASM(scrCommand_GET_OPERATION); // __int64 scrCommand_GET_OPERATION()
-INCLUDE_ASM(scrCommand_SET_OPERATION); // __int64 scrCommand_SET_OPERATION()
-INCLUDE_ASM(scrCommand_GET_ITEM_NUM); // int scrCommand_GET_ITEM_NUM()
-INCLUDE_ASM(scrCommand_SET_ITEM_NUM); // int scrCommand_SET_ITEM_NUM()
-INCLUDE_ASM(scrCommand_GET_EQUIP); // int scrCommand_GET_EQUIP()
-INCLUDE_ASM(scrCommand_SET_EQUIP); // int scrCommand_SET_EQUIP()
-INCLUDE_ASM(scrCommand_PARTY_IN); // int scrCommand_PARTY_IN()
-INCLUDE_ASM(scrCommand_PARTY_OUT); // int scrCommand_PARTY_OUT()
-INCLUDE_ASM(scrCommand_GET_PARTY); // int scrCommand_GET_PARTY()
-INCLUDE_ASM(scrCommand_RECOVERY_ALL); // int scrCommand_RECOVERY_ALL()
+
+INCLUDE_ASM(scr_SET_NEXT_DAY);
+INCLUDE_ASM(cldBalentianToByeByeStartProcess);
+INCLUDE_ASM(scr_GET_MONTH);
+INCLUDE_ASM(scr_GET_DAY);
+INCLUDE_ASM(scr_GET_TOTAL_DAY);
+INCLUDE_ASM(scrCommand_GET_MONTH_TOTAL_DAY);
+INCLUDE_ASM(scrCommand_GET_DAY_TOTAL_DAY);
+INCLUDE_ASM(scr_GET_TIME);
+s32 scr_GET_WEATHER(void)
+{
+    s32 day = cldGetCalDay();
+    u8 time = cldGetCalTime();
+    s8 tenki = _cldGetMonDayTimeTenki(day, time);
+    scrSetIntReturnValue(tenki);
+    return 1;
+}
+
+s64 scrCommand_GET_WEATHER_DETAIL(void)
+{
+    s32 day = cldGetCalDay();
+    u8 time = cldGetCalTime();
+    s8 tenki = cldGetTenki(day, time);
+    scrSetIntReturnValue(tenki);
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// 14/24 words differ
+s64 scrCommand_GET_DAY_WEATHER(void)
+{
+    s16 calDay = cldGetCalDay();
+    s32 offset = scrGetIntPara(0);
+    s32 kind = scrGetIntPara(1);
+    s32 weather;
+
+    if (kind == 2)
+        weather = 5;
+    else if (kind == 1)
+        weather = 2;
+    else
+        weather = 0;
+    scrSetIntReturnValue(cldGetDayWeather(offset + calDay, weather));
+    return 1;
+}
+
+#else
+INCLUDE_ASM(scrCommand_GET_DAY_WEATHER);
+#endif
+
+#ifdef NON_MATCHING
+// 14/24 words differ
+s64 scrCommand_GET_DAY_WEATHER_DETAIL(void)
+{
+    s16 calDay = cldGetCalDay();
+    s32 offset = scrGetIntPara(0);
+    s32 kind = scrGetIntPara(1);
+    s32 weather;
+
+    if (kind == 2)
+        weather = 5;
+    else if (kind == 1)
+        weather = 2;
+    else
+        weather = 0;
+    scrSetIntReturnValue(cldGetTenki(offset + calDay, weather));
+    return 1;
+}
+
+#else
+INCLUDE_ASM(scrCommand_GET_DAY_WEATHER_DETAIL);
+#endif
+
+INCLUDE_ASM(scrCommand_CHK_EXIST_WEATHER);
+INCLUDE_ASM(scrCommand_CHK_EXIST_WEATHER_DETAIL);
+INCLUDE_ASM(scrCommand_DAY_DISP);
+INCLUDE_ASM(scr_GET_MOONAGE);
+INCLUDE_ASM(scr_CHK_DAYS);
+INCLUDE_ASM(scr_GET_DAYOFWEEK);
+INCLUDE_ASM(scr_SCENE_CHANGE_WAIT);
+INCLUDE_ASM(scrCommand_MOVIE_PLAY);
+INCLUDE_ASM(scrCommand_MOVIE_SYNC);
+INCLUDE_ASM(scrCommand_ADD_PC_MONEY);
+INCLUDE_ASM(scrCommand_GET_SMN_LEVEL);
+INCLUDE_ASM(scrCommand_GET_HP);
+INCLUDE_ASM(scrCommand_GET_MAXHP);
+s32 scrCommand_SET_HP(void)
+{
+    datUnit *pUnit = datGetPlayerUnit(scrGetIntPara(0));
+    datSetHP(pUnit, scrGetIntPara(1));
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_GET_SP);
+INCLUDE_ASM(scrCommand_GET_MAXSP);
+s32 scrCommand_SET_SP(void)
+{
+    datUnit *pUnit = datGetPlayerUnit(scrGetIntPara(0));
+    datSetSP(pUnit, scrGetIntPara(1));
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_GET_OPERATION);
+s64 scrCommand_SET_OPERATION(void)
+{
+    datUnit *pUnit = datGetPlayerUnit(scrGetIntPara(0));
+    datSetOperation(pUnit, scrGetIntPara(1));
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_GET_ITEM_NUM);
+INCLUDE_ASM(scrCommand_SET_ITEM_NUM);
+INCLUDE_ASM(scrCommand_GET_EQUIP);
+INCLUDE_ASM(scrCommand_SET_EQUIP);
+INCLUDE_ASM(scrCommand_PARTY_IN);
+INCLUDE_ASM(scrCommand_PARTY_OUT);
+INCLUDE_ASM(scrCommand_GET_PARTY);
+INCLUDE_ASM(scrCommand_RECOVERY_ALL);
+
 s64 scrCommand_SET_HUMAN_LV()
 {
     return 1;
 }
-INCLUDE_ASM(scrCommand_GET_PLAYER_LV); // __int64 scrCommand_GET_PLAYER_LV()
-INCLUDE_ASM(scrCommand_GET_EQUIP_PERSONA_ID); // __int64 scrCommand_GET_EQUIP_PERSONA_ID()
-INCLUDE_ASM(scrCommand_SET_PERSONA_LV); // __int64 scrCommand_SET_PERSONA_LV()
-INCLUDE_ASM(scrCommand_CLEAR_PERSONA_STOCK); // __int64 scrCommand_CLEAR_PERSONA_STOCK()
-INCLUDE_ASM(scrCommand_ADD_PERSONA_STOCK); // __int64 scrCommand_ADD_PERSONA_STOCK()
-INCLUDE_ASM(scrCommand_SET_EQUIP_PERSONA); // __int64 scrCommand_SET_EQUIP_PERSONA()
-INCLUDE_ASM(scrCommand_ADD_PERSONA_SKILL); // __int64 scrCommand_ADD_PERSONA_SKILL()
-INCLUDE_ASM(scrCommand_REMOVE_PERSONA_SKILL); // __int64 scrCommand_REMOVE_PERSONA_SKILL()
-INCLUDE_ASM(scrCommand_PERSONA_EVOLUTION); // __int64 scrCommand_PERSONA_EVOLUTION()
-INCLUDE_ASM(scrCommand_PERSONA_EVOLUTION_02); // __int64 scrCommand_PERSONA_EVOLUTION_02()
-INCLUDE_ASM(scrCommand_CHK_PERSONA_EVOLUTION); // __int64 scrCommand_CHK_PERSONA_EVOLUTION()
-INCLUDE_ASM(scrCommand_SCRIPT_READ); // int scrCommand_SCRIPT_READ()
-INCLUDE_ASM(scrCommand_SCRIPT_READ_SYNC); // int scrCommand_SCRIPT_READ_SYNC()
-INCLUDE_ASM(scrCommand_SCRIPT_FREE); // int scrCommand_SCRIPT_FREE()
-INCLUDE_ASM(scrCommand_SCRIPT_EXEC); // int scrCommand_SCRIPT_EXEC()
-INCLUDE_ASM(scrCommand_SCRIPT_SEARCH); // int scrCommand_SCRIPT_SEARCH()
-INCLUDE_ASM(scr_CHK_DAYS_STARTEND); // int scr_CHK_DAYS_STARTEND()
-INCLUDE_ASM(scr_SAVE); // int scr_SAVE()
-INCLUDE_ASM(scr_SAVE_SYNC); // int scr_SAVE_SYNC()
-INCLUDE_ASM(scrCommand_SAVE_UI_SYNC); // __int64 scrCommand_SAVE_UI_SYNC()
-INCLUDE_ASM(scr_SAVE_MENU); // int scr_SAVE_MENU()
-INCLUDE_ASM(scr_SAVE_MENU_SYNC); // int scr_SAVE_MENU_SYNC()
-INCLUDE_ASM(scr_BGM); // int scr_BGM()
-INCLUDE_ASM(scr_BGM_STOP); // int scr_BGM_STOP()
-INCLUDE_ASM(scrCommand_BGM_FADEIN); // __int64 scrCommand_BGM_FADEIN()
-INCLUDE_ASM(scrCommand_DATE_DISP); // int scrCommand_DATE_DISP()
-INCLUDE_ASM(scrCommand_GET_PC_PARAM); // int scrCommand_GET_PC_PARAM()
-INCLUDE_ASM(scrCommand_ADD_PC_PARAM); // int scrCommand_ADD_PC_PARAM()
-INCLUDE_ASM(scrCommand_GET_PC_PARAM_LV); // int scrCommand_GET_PC_PARAM_LV()
-INCLUDE_ASM(scrCommand_GET_PC_PARAM_EXP); // __int64 scrCommand_GET_PC_PARAM_EXP()
+
+INCLUDE_ASM(scrCommand_GET_PLAYER_LV);
+INCLUDE_ASM(scrCommand_GET_EQUIP_PERSONA_ID);
+INCLUDE_ASM(scrCommand_SET_PERSONA_LV);
+INCLUDE_ASM(scrCommand_CLEAR_PERSONA_STOCK);
+INCLUDE_ASM(scrCommand_ADD_PERSONA_STOCK);
+INCLUDE_ASM(scrCommand_SET_EQUIP_PERSONA);
+INCLUDE_ASM(scrCommand_ADD_PERSONA_SKILL);
+INCLUDE_ASM(scrCommand_REMOVE_PERSONA_SKILL);
+s64 scrCommand_PERSONA_EVOLUTION(void)
+{
+    u32 id = scrGetIntPara(0);
+    datPersonaWork *work = datPersonaGetWork(id);
+    u32 baseId = datPersonaGetAwakeningBaseId(id);
+    datPersonaWorkEvolve(work, baseId);
+    return 1;
+}
+
+s64 scrCommand_PERSONA_EVOLUTION_02(void)
+{
+    u32 id = scrGetIntPara(0);
+    datPersonaWork *work = datPersonaGetWork(id);
+    u32 nextId = datPersonaGetAwakeningNextId(id);
+    datPersonaWorkEvolve(work, nextId);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_CHK_PERSONA_EVOLUTION);
+INCLUDE_ASM(scrCommand_SCRIPT_READ);
+INCLUDE_ASM(scrCommand_SCRIPT_READ_SYNC);
+INCLUDE_ASM(scrCommand_SCRIPT_FREE);
+INCLUDE_ASM(scrCommand_SCRIPT_EXEC);
+INCLUDE_ASM(scrCommand_SCRIPT_SEARCH);
+INCLUDE_ASM(scr_CHK_DAYS_STARTEND);
+INCLUDE_ASM(scr_SAVE);
+INCLUDE_ASM(scr_SAVE_SYNC);
+INCLUDE_ASM(scrCommand_SAVE_UI_SYNC);
+INCLUDE_ASM(scr_SAVE_MENU);
+INCLUDE_ASM(scr_SAVE_MENU_SYNC);
+INCLUDE_ASM(scr_BGM);
+s32 scr_BGM_STOP(void)
+{
+    s32 frame = scrGetIntPara(0);
+    if (frame != 0)
+    {
+        soundAppFadeoutBGM(frame);
+    }
+    else
+    {
+        soundAppStopBGM();
+    }
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_BGM_FADEIN);
+INCLUDE_ASM(scrCommand_DATE_DISP);
+s32 scrCommand_GET_PC_PARAM(void)
+{
+    s16 id = scrGetIntPara(0);
+    s16 type = scrGetIntPara(1);
+    scrSetIntReturnValue(datPCGetPcParam(id, type));
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_ADD_PC_PARAM);
+INCLUDE_ASM(scrCommand_GET_PC_PARAM_LV);
+s64 scrCommand_GET_PC_PARAM_EXP(void)
+{
+    s16 id = scrGetIntPara(0);
+    s32 count = scrGetIntPara(1);
+    scrSetIntReturnValue((s16)datGlobalPcParamExpSumExceptLast(id, count));
+    return 1;
+}
+
 s64 scrCommand_DBG_SET_PC_PARAM()
 {
     return 1;
 }
-INCLUDE_ASM(scrCommand_ADD_PC_ALL_PARAM); // __int64 scrCommand_ADD_PC_ALL_PARAM()
+
+INCLUDE_ASM(scrCommand_ADD_PC_ALL_PARAM);
+
 s32 scrCommand_UPDATE_ENQUETE()
 {
     return 1;
 }
-INCLUDE_ASM(scrCommand_CALL_NAME_ENTRY); // int scrCommand_CALL_NAME_ENTRY()
+
+INCLUDE_ASM(scrCommand_CALL_NAME_ENTRY);
+
 s32 scrCommand_DBG_SCRIPT_MENU()
 {
     return 1;
 }
+
 s32 scrCommand_DISP_CAUTION()
 {
     return 1;
 }
+
 s32 scrCommand_EVERY_MORNING_NETWORK()
 {
     return 1;
 }
-INCLUDE_ASM(scrCommand_ZEAL_TEX_READ); // int scrCommand_ZEAL_TEX_READ()
-INCLUDE_ASM(scrCommand_ZEAL_TEX_SYNC); // int scrCommand_ZEAL_TEX_SYNC()
-INCLUDE_ASM(scrCommand_ZEAL_TEX_DISP); // int scrCommand_ZEAL_TEX_DISP()
-INCLUDE_ASM(scrCommand_ZEAL_TEX_FREE); // int scrCommand_ZEAL_TEX_FREE()
-INCLUDE_ASM(scrCommand_COMENV_PLAY); // __int64 scrCommand_COMENV_PLAY()
-INCLUDE_ASM(scrCommand_COMENV_STOP); // __int64 scrCommand_COMENV_STOP()
-INCLUDE_ASM(scrCommand_VOICE1_PLAY); // __int64 scrCommand_VOICE1_PLAY()
-INCLUDE_ASM(scrCommand_VOICE1_SYNC); // __int64 scrCommand_VOICE1_SYNC()
-INCLUDE_ASM(scrCommand_VOICE1_STOP); // __int64 scrCommand_VOICE1_STOP()
-INCLUDE_ASM(scrCommand_VOICE2_PLAY); // __int64 scrCommand_VOICE2_PLAY()
-INCLUDE_ASM(scrCommand_VOICE2_SYNC); // __int64 scrCommand_VOICE2_SYNC()
-INCLUDE_ASM(scrCommand_VOICE2_STOP); // __int64 scrCommand_VOICE2_STOP()
-INCLUDE_ASM(scrCommand_VOICE3_PLAY); // __int64 scrCommand_VOICE3_PLAY()
-INCLUDE_ASM(scrCommand_VOICE3_SYNC); // __int64 scrCommand_VOICE3_SYNC()
-INCLUDE_ASM(scrCommand_VOICE3_STOP); // __int64 scrCommand_VOICE3_STOP()
-INCLUDE_ASM(scrCommand_COMSE_PLAY); // int scrCommand_COMSE_PLAY()
-INCLUDE_ASM(scrCommand_COMSE_STOP); // int scrCommand_COMSE_STOP()
-INCLUDE_ASM(scrCommand_CAMERA_QUAKE_START); // int scrCommand_CAMERA_QUAKE_START()
-INCLUDE_ASM(scrCommand_CAMERA_QUAKE_STOP); // int scrCommand_CAMERA_QUAKE_STOP()
-INCLUDE_ASM(scrCommand_CAMERA_QUAKE_2_START); // __int64 scrCommand_CAMERA_QUAKE_2_START()
-INCLUDE_ASM(scrCommand_CAMERA_QUAKE_2_STOP); // __int64 scrCommand_CAMERA_QUAKE_2_STOP()
-INCLUDE_ASM(scrCommand_TIMER_SETUP); // int scrCommand_TIMER_SETUP()
-INCLUDE_ASM(scrCommand_TIMER_SETUP_SYNC); // int scrCommand_TIMER_SETUP_SYNC()
-INCLUDE_ASM(scrCommand_TIMER_DESTROY); // int scrCommand_TIMER_DESTROY()
-INCLUDE_ASM(scrCommand_TIMER_SET_VISIBLE); // int scrCommand_TIMER_SET_VISIBLE()
-INCLUDE_ASM(scrCommand_TIMER_GET_VISIBLE); // int scrCommand_TIMER_GET_VISIBLE()
-INCLUDE_ASM(scrCommand_TIMER_SET_PAUSE); // int scrCommand_TIMER_SET_PAUSE()
-INCLUDE_ASM(scrCommand_TIMER_GET_PAUSE); // int scrCommand_TIMER_GET_PAUSE()
-INCLUDE_ASM(scrCommand_TIMER_SET_TIME); // int scrCommand_TIMER_SET_TIME()
-INCLUDE_ASM(scrCommand_TIMER_ADD_TIME); // int scrCommand_TIMER_ADD_TIME()
-INCLUDE_ASM(scrCommand_TIMER_GET_TIME); // int scrCommand_TIMER_GET_TIME()
-INCLUDE_ASM(scrCommand_CAMERA_SHAKE_START); // __int64 scrCommand_CAMERA_SHAKE_START()
-INCLUDE_ASM(camShakeLockStart); // __int64 camShakeLockStart()
-INCLUDE_ASM(scrCommand_CAMERA_SHAKE_STOP); // __int64 scrCommand_CAMERA_SHAKE_STOP()
-INCLUDE_ASM(scrCommand_CAMERA_SHAKE_SCALE); // __int64 scrCommand_CAMERA_SHAKE_SCALE()
-INCLUDE_ASM(scrCommand_CAMERA_SHAKE_SPEED); // __int64 scrCommand_CAMERA_SHAKE_SPEED()
-INCLUDE_ASM(scrCommand_PUSH_UNIFORM); // __int64 scrCommand_PUSH_UNIFORM()
-INCLUDE_ASM(scrCommand_POP_UNIFORM); // __int64 scrCommand_POP_UNIFORM()
-INCLUDE_ASM(scrCommand_CLEAR_UNIFORM); // __int64 scrCommand_CLEAR_UNIFORM()
-INCLUDE_ASM(scrCommand_PUSH_WEATHER); // __int64 scrCommand_PUSH_WEATHER()
-INCLUDE_ASM(scrCommand_POP_WEATHER); // __int64 scrCommand_POP_WEATHER()
-INCLUDE_ASM(scrCommand_CLEAR_WEATHER); // __int64 scrCommand_CLEAR_WEATHER()
-INCLUDE_ASM(scrCommand_GET_CLOTH_TYPE); // __int64 scrCommand_GET_CLOTH_TYPE()
-INCLUDE_ASM(scrCommand_TEST_TEX_READ); // __int64 scrCommand_TEST_TEX_READ()
-INCLUDE_ASM(scrCommand_TEST_TEX_SYNC); // __int64 scrCommand_TEST_TEX_SYNC()
-INCLUDE_ASM(scrCommand_TEST_TEX_DISP); // __int64 scrCommand_TEST_TEX_DISP()
-INCLUDE_ASM(scrCommand_TEST_TEX_DISP2); // __int64 scrCommand_TEST_TEX_DISP2()
-INCLUDE_ASM(scrCommand_TEST_TEX_DISP3); // __int64 scrCommand_TEST_TEX_DISP3()
-INCLUDE_ASM(scrCommand_TEST_TEX_MOVE); // __int64 scrCommand_TEST_TEX_MOVE()
-INCLUDE_ASM(cmmCommand_INIT_IME_DRIVER); // __int64 cmmCommand_INIT_IME_DRIVER()
-INCLUDE_ASM(cmmCommand_END_IME_DRIVER); // __int64 cmmCommand_END_IME_DRIVER()
-INCLUDE_ASM(scrCommand_TEST_TEX_FREE); // __int64 scrCommand_TEST_TEX_FREE()
-INCLUDE_ASM(scrCommand_ADD_MAIN_PERSONA_PARAM); // __int64 scrCommand_ADD_MAIN_PERSONA_PARAM()
-INCLUDE_ASM(scrCommand_ADD_EQUIP_PERSONA_PARAM); // __int64 scrCommand_ADD_EQUIP_PERSONA_PARAM()
-INCLUDE_ASM(scrCommand_GET_MAIN_PERSONA_PARAM); // __int64 scrCommand_GET_MAIN_PERSONA_PARAM()
-INCLUDE_ASM(scrCommand_GET_EQUIP_PERSONA_PARAM); // __int64 scrCommand_GET_EQUIP_PERSONA_PARAM()
-INCLUDE_ASM(scrCommand_ADD_EQUIP_PERSONA_PARAM_INC); // __int64 scrCommand_ADD_EQUIP_PERSONA_PARAM_INC()
-INCLUDE_ASM(scrCommand_KTAI_MENU_START); // __int64 scrCommand_KTAI_MENU_START()
-INCLUDE_ASM(scrCommand_KTAI_MENU_VISIBLE); // __int64 scrCommand_KTAI_MENU_VISIBLE()
-INCLUDE_ASM(scrCommand_KTAI_MENU_FADE); // __int64 scrCommand_KTAI_MENU_FADE()
-INCLUDE_ASM(scrCommand_KTAI_MENU_FADE_SYNC); // __int64 scrCommand_KTAI_MENU_FADE_SYNC()
-INCLUDE_ASM(scrCommand_KTAI_MENU_GET_PAD); // __int64 scrCommand_KTAI_MENU_GET_PAD()
-INCLUDE_ASM(scrCommand_KTAI_MENU_EXIT); // __int64 scrCommand_KTAI_MENU_EXIT()
+
+s32 scrCommand_ZEAL_TEX_READ(void)
+{
+    s32 idx = scrGetIntPara(0);
+    s32 no = scrGetIntPara(1);
+    kosakaTextureDrawCreate(NULL, idx, no);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_ZEAL_TEX_SYNC);
+s32 scrCommand_ZEAL_TEX_DISP(void)
+{
+    s32 idx = scrGetIntPara(0);
+    s32 fadeFrame = scrGetIntPara(1);
+    kosakaTextureDrawStart(idx, fadeFrame);
+    return 1;
+}
+
+s32 scrCommand_ZEAL_TEX_FREE(void)
+{
+    s32 idx = scrGetIntPara(0);
+    s32 fadeFrame = scrGetIntPara(1);
+    kosakaTextureDrawEnd(idx, fadeFrame);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_COMENV_PLAY);
+s64 scrCommand_COMENV_STOP(void)
+{
+    if (scrGetIntPara(0) != 0)
+    {
+        soundAppPlayerUserCreate();
+    }
+    else
+    {
+        soundAppComEnvStop();
+    }
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_VOICE1_PLAY);
+INCLUDE_ASM(scrCommand_VOICE1_SYNC);
+INCLUDE_ASM(scrCommand_VOICE1_STOP);
+INCLUDE_ASM(scrCommand_VOICE2_PLAY);
+INCLUDE_ASM(scrCommand_VOICE2_SYNC);
+INCLUDE_ASM(scrCommand_VOICE2_STOP);
+INCLUDE_ASM(scrCommand_VOICE3_PLAY);
+INCLUDE_ASM(scrCommand_VOICE3_SYNC);
+INCLUDE_ASM(scrCommand_VOICE3_STOP);
+INCLUDE_ASM(scrCommand_COMSE_PLAY);
+INCLUDE_ASM(scrCommand_COMSE_STOP);
+INCLUDE_ASM(scrCommand_CAMERA_QUAKE_START);
+INCLUDE_ASM(scrCommand_CAMERA_QUAKE_STOP);
+INCLUDE_ASM(scrCommand_CAMERA_QUAKE_2_START);
+INCLUDE_ASM(scrCommand_CAMERA_QUAKE_2_STOP);
+INCLUDE_ASM(scrCommand_TIMER_SETUP);
+INCLUDE_ASM(scrCommand_TIMER_SETUP_SYNC);
+s32 scrCommand_TIMER_DESTROY(void)
+{
+    fldPanelTimerDestroy();
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_TIMER_SET_VISIBLE);
+INCLUDE_ASM(scrCommand_TIMER_GET_VISIBLE);
+INCLUDE_ASM(scrCommand_TIMER_SET_PAUSE);
+INCLUDE_ASM(scrCommand_TIMER_GET_PAUSE);
+INCLUDE_ASM(scrCommand_TIMER_SET_TIME);
+INCLUDE_ASM(scrCommand_TIMER_ADD_TIME);
+s32 scrCommand_TIMER_GET_TIME(void)
+{
+    scrSetIntReturnValue(fldPanelTimerGetTime());
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_CAMERA_SHAKE_START);
+s64 camShakeLockStart(void)
+{
+    camShakeStartEx();
+    return 1;
+}
+
+s64 scrCommand_CAMERA_SHAKE_STOP(void)
+{
+    camShakeStop();
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_CAMERA_SHAKE_SCALE);
+INCLUDE_ASM(scrCommand_CAMERA_SHAKE_SPEED);
+s64 scrCommand_PUSH_UNIFORM(void)
+{
+    s32 flag = scrGetIntPara(0);
+    s32 uniform = scrGetIntPara(1);
+    cldPushUniform(flag != 0, uniform);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_POP_UNIFORM);
+s64 scrCommand_CLEAR_UNIFORM(void)
+{
+    cldClearUniform();
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_PUSH_WEATHER);
+s64 scrCommand_POP_WEATHER(void)
+{
+    cldPopWeather();
+    return 1;
+}
+
+s64 scrCommand_CLEAR_WEATHER(void)
+{
+    cldClearStackWeather();
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_GET_CLOTH_TYPE);
+s64 scrCommand_TEST_TEX_READ(void)
+{
+    s32 idx = scrGetIntPara(0);
+    s32 no = scrGetIntPara(1);
+    appResrcTexDispStart(NULL, idx, no);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_TEST_TEX_SYNC);
+s64 scrCommand_TEST_TEX_DISP(void)
+{
+    u32 id = scrGetIntPara(0);
+    s32 a = scrGetIntPara(1);
+    s32 b = scrGetIntPara(2);
+    s32 c = scrGetIntPara(3);
+    appResrcTexDispFadeStart(id, a, b, c);
+    return 1;
+}
+
+s64 scrCommand_TEST_TEX_DISP2(void)
+{
+    u32 id = scrGetIntPara(0);
+    s32 a = scrGetIntPara(1);
+    s32 b = scrGetIntPara(2);
+    s32 c = scrGetIntPara(3);
+    appResrcTexDispStartLowPriority(id, a, b, c);
+    return 1;
+}
+
+s64 scrCommand_TEST_TEX_DISP3(void)
+{
+    u32 id = scrGetIntPara(0);
+    s32 a = scrGetIntPara(1);
+    s32 b = scrGetIntPara(2);
+    appResrcTexDispStartAt(id, a, b);
+    return 1;
+}
+
+s64 scrCommand_TEST_TEX_MOVE(void)
+{
+    s32 idx = scrGetIntPara(0);
+    s32 fadeFrame = scrGetIntPara(1);
+    appResrcTexDispMove(idx, fadeFrame);
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// 2/18 words differ
+s64 cmmCommand_INIT_IME_DRIVER(void)
+{
+    if (appGetLanguage())
+        return 1;
+    if (scrGetScriptTimer())
+        return appImeIsInitDone() != 0;
+    appImeIsAvailable();
+    return 0;
+}
+
+#else
+INCLUDE_ASM(cmmCommand_INIT_IME_DRIVER);
+#endif
+
+#ifdef NON_MATCHING
+// 2/18 words differ
+s64 cmmCommand_END_IME_DRIVER(void)
+{
+    if (appGetLanguage())
+        return 1;
+    if (scrGetScriptTimer())
+        return appImeIsEndDone() != 0;
+    appImeIsEndReady();
+    return 0;
+}
+
+#else
+INCLUDE_ASM(cmmCommand_END_IME_DRIVER);
+#endif
+
+s64 scrCommand_TEST_TEX_FREE(void)
+{
+    s32 idx = scrGetIntPara(0);
+    s32 fadeFrame = scrGetIntPara(1);
+    appResrcTexDispFree(idx, fadeFrame);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_ADD_MAIN_PERSONA_PARAM);
+s64 scrCommand_ADD_EQUIP_PERSONA_PARAM(void)
+{
+    u32 unitNo = scrGetIntPara(0);
+    u16 index = scrGetIntPara(1);
+    s16 delta = scrGetIntPara(2);
+    datPersonaAddBaseParam(unitNo, index, delta);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_GET_MAIN_PERSONA_PARAM);
+INCLUDE_ASM(scrCommand_GET_EQUIP_PERSONA_PARAM);
+s64 scrCommand_ADD_EQUIP_PERSONA_PARAM_INC(void)
+{
+    u32 unitNo = scrGetIntPara(0);
+    u16 index = scrGetIntPara(1);
+    s8 value = scrGetIntPara(2);
+    datPersonaAddEquipIncenseParam(unitNo, index, value);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_KTAI_MENU_START);
+s64 scrCommand_KTAI_MENU_VISIBLE(void)
+{
+    scrTaskWork_s *handle = scrGetScriptHandle();
+    s32 para = scrGetIntPara(0);
+
+    if (handle->UserDataEx[0])
+        ktaiMenuSetVisible(handle->UserDataEx[0], para != 0);
+    return 1;
+}
+
+s64 scrCommand_KTAI_MENU_FADE(void)
+{
+    scrTaskWork_s *handle = scrGetScriptHandle();
+    s32 para = scrGetIntPara(0);
+
+    if (handle->UserDataEx[0])
+        ktaiMenuSetFade(handle->UserDataEx[0], para != 0);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_KTAI_MENU_FADE_SYNC);
+INCLUDE_ASM(scrCommand_KTAI_MENU_GET_PAD);
+INCLUDE_ASM(scrCommand_KTAI_MENU_EXIT);
+
 s64 scrCommand_DBG_PUT()
 {
     return 1;
 }
+
 s64 scrCommand_DBG_PUTS()
 {
     return 1;
 }
-INCLUDE_ASM(scrCommand_SND_VOICE_FACILITY_SETUP); // __int64 scrCommand_SND_VOICE_FACILITY_SETUP()
-INCLUDE_ASM(scrCommand_SND_VOICE_FACILITY_SYNC); // __int64 scrCommand_SND_VOICE_FACILITY_SYNC()
-INCLUDE_ASM(scrCommand_SND_VOICE_DLYEVT_SETUP); // __int64 scrCommand_SND_VOICE_DLYEVT_SETUP()
-INCLUDE_ASM(scrCommand_SND_VOICE_DLYEVT_SYNC); // __int64 scrCommand_SND_VOICE_DLYEVT_SYNC()
+
+INCLUDE_ASM(scrCommand_SND_VOICE_FACILITY_SETUP);
+INCLUDE_ASM(scrCommand_SND_VOICE_FACILITY_SYNC);
+INCLUDE_ASM(scrCommand_SND_VOICE_DLYEVT_SETUP);
+#ifdef NON_MATCHING
+// 10/16 words differ
+s64 scrCommand_SND_VOICE_DLYEVT_SYNC(void)
+{
+    if (chkSndMngReadFile(60) & 1) {
+        soundAppSetSelectorLabel(0, 60);
+        itfMesManagerVoiceCreate(60);
+        return 1;
+    }
+    return 0;
+}
+
+#else
+INCLUDE_ASM(scrCommand_SND_VOICE_DLYEVT_SYNC);
+#endif
+
 s64 scrCommand_SND_VOICE_DLYEVT_FREE()
 {
     return 1;
 }
-INCLUDE_ASM(scrCommand_SND_VOICE_DNGEVT_SETUP); // __int64 scrCommand_SND_VOICE_DNGEVT_SETUP()
-INCLUDE_ASM(scrCommand_SND_VOICE_DNGEVT_SYNC); // __int64 scrCommand_SND_VOICE_DNGEVT_SYNC()
+
+INCLUDE_ASM(scrCommand_SND_VOICE_DNGEVT_SETUP);
+#ifdef NON_MATCHING
+// 10/16 words differ
+s64 scrCommand_SND_VOICE_DNGEVT_SYNC(void)
+{
+    if (chkSndMngReadFile(60) & 1) {
+        soundAppSetSelectorLabel(0, 60);
+        itfMesManagerVoiceCreate(60);
+        return 1;
+    }
+    return 0;
+}
+
+#else
+INCLUDE_ASM(scrCommand_SND_VOICE_DNGEVT_SYNC);
+#endif
+
 s64 scrCommand_SND_VOICE_DNGEVT_FREE()
 {
     return 1;
 }
-INCLUDE_ASM(scrCommand_ADD_MAXHP_UP); // __int64 scrCommand_ADD_MAXHP_UP()
-INCLUDE_ASM(scrCommand_GET_MAXHP_UP); // __int64 scrCommand_GET_MAXHP_UP()
-INCLUDE_ASM(scrCommand_ADD_MAXSP_UP); // __int64 scrCommand_ADD_MAXSP_UP()
-INCLUDE_ASM(scrCommand_GET_MAXSP_UP); // __int64 scrCommand_GET_MAXSP_UP()
-INCLUDE_ASM(scrCommand_NPC_QUEST_GET_NUM); // __int64 scrCommand_NPC_QUEST_GET_NUM()
-INCLUDE_ASM(scrCommand_NPC_QUEST_GET_ID); // __int64 scrCommand_NPC_QUEST_GET_ID()
-INCLUDE_ASM(scrCommand_NPC_QUEST_START); // __int64 scrCommand_NPC_QUEST_START()
-INCLUDE_ASM(scrCommand_NPC_QUEST_END); // __int64 scrCommand_NPC_QUEST_END()
-INCLUDE_ASM(scrCommand_NPC_QUEST_CLEAR); // __int64 scrCommand_NPC_QUEST_CLEAR()
+
+#ifdef NON_MATCHING
+// 10/18 words differ
+s64 scrCommand_ADD_MAXHP_UP(void)
+{
+    u32 pcID = scrGetIntPara(0);
+    s32 arg = scrGetIntPara(1);
+    datUnit *unit = datGetPlayerUnit(pcID);
+
+    if (unit)
+        datUnitAddRefArg(unit, arg);
+    return 1;
+}
+
+#else
+INCLUDE_ASM(scrCommand_ADD_MAXHP_UP);
+#endif
+
+INCLUDE_ASM(scrCommand_GET_MAXHP_UP);
+s64 scrCommand_ADD_MAXSP_UP(void)
+{
+    u32 pcID = scrGetIntPara(0);
+    s32 arg = scrGetIntPara(1);
+    datUnit *unit;
+
+    unit = datGetPlayerUnit(pcID);
+    datUnitAddRefFlags(unit, arg);
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_GET_MAXSP_UP);
+s64 scrCommand_NPC_QUEST_GET_NUM(void)
+{
+    scrSetIntReturnValue(resrcNpcQuestGetNum());
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_NPC_QUEST_GET_ID);
+INCLUDE_ASM(scrCommand_NPC_QUEST_START);
+INCLUDE_ASM(scrCommand_NPC_QUEST_END);
+s64 scrCommand_NPC_QUEST_CLEAR(void)
+{
+    datClearCounterAll();
+    return 1;
+}
+
 s64 scrCommand_GET_DBG_NUM()
 {
     return 1;

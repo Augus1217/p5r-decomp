@@ -1,35 +1,275 @@
 #include "include_asm.h"
 #include "app/system/font/itfMsgProcedure.h"
+#include "app/system/font/itfMesManager.h"
 
-INCLUDE_ASM(itfMsgProcedureGetParam); // int itfMsgProcedureGetParam(int id, int index)
-INCLUDE_ASM(itfMsgProcedureSetParam); // void itfMsgProcedureSetParam(int id, int index, int param)
-INCLUDE_ASM(itfMsgProcSetMesAngle); // void itfMsgProcSetMesAngle(int id, float angle)
-INCLUDE_ASM(itfMsgProcGetMesAngle); // float itfMsgProcGetMesAngle(int)
-INCLUDE_ASM(itfMsgProcedureSetStepY); // void itfMsgProcedureSetStepY(__int64 unused, __int64 value)
-INCLUDE_ASM(itfMsgProcSetSpeakerAngle); // void itfMsgProcSetSpeakerAngle(int id, float angle)
-INCLUDE_ASM(itfMsgProcGetSpeakerAngle); // float itfMsgProcGetSpeakerAngle(int)
-INCLUDE_ASM(itfMsgProcSetSelectAngle); // void itfMsgProcSetSelectAngle(int id, float angle)
-INCLUDE_ASM(itfMsgProcGetSelectAngle); // double itfMsgProcGetSelectAngle(__int64 a1)
-INCLUDE_ASM(itfMsgProcedureCALL_CREATE); // int itfMsgProcedureCALL_CREATE(int id)
-INCLUDE_ASM(itfMesMngChangeWindowType); // void itfMesMngChangeWindowType(int id, int type, int alpha)
-INCLUDE_ASM(itfMsgProcedureCALL_SET_DATA); // int itfMsgProcedureCALL_SET_DATA(int id)
-INCLUDE_ASM(itfMsgProcedureCALL_DRAW); // __int64 itfMsgProcedureCALL_DRAW(__int64 a1)
-INCLUDE_ASM(itfMsgProcedureCALL_WINDOW_OPEN); // __int64 itfMsgProcedureCALL_WINDOW_OPEN(__int64 a1)
-INCLUDE_ASM(itfMsgProcedureCALL_WINDOW_WAIT); // __int64 itfMsgProcedureCALL_WINDOW_WAIT(__int64 a1)
-INCLUDE_ASM(itfMsgProcedureCALL_WINDOW_CLOSE); // __int64 itfMsgProcedureCALL_WINDOW_CLOSE(__int64 a1)
-INCLUDE_ASM(itfMsgProcedureCALL_WINDOW_CLS); // int itfMsgProcedureCALL_WINDOW_CLS(int id)
-INCLUDE_ASM(itfMsgProcedureCALL_WINDOW_MESSAGE_CREATE); // int itfMsgProcedureCALL_WINDOW_MESSAGE_CREATE(int id)
-INCLUDE_ASM(itfMsgProcedureCALL_SELECT_CREATE); // int itfMsgProcedureCALL_SELECT_CREATE(int id)
-INCLUDE_ASM(itfMsgProcedureCALL_SELECT_MESSAGE_CREATE); // int itfMsgProcedureCALL_SELECT_MESSAGE_CREATE(int id)
-INCLUDE_ASM(itfMsgProcedureCALL_SELECT_OPEN); // __int64 itfMsgProcedureCALL_SELECT_OPEN(__int64 a1)
-INCLUDE_ASM(itfMsgProcedureCALL_SELECT_WAIT); // __int64 itfMsgProcedureCALL_SELECT_WAIT(__int64 a1)
-INCLUDE_ASM(itfMsgProcedureCALL_SELECT_CLOSE); // __int64 itfMsgProcedureCALL_SELECT_CLOSE(__int64 a1)
-INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_OPEN); // __int64 itfMsgProcedureCALL_PARAGRAPH_OPEN(__int64 a1)
-INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_WAIT); // __int64 itfMsgProcedureCALL_PARAGRAPH_WAIT(__int64 a1)
-INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_CLOSE); // __int64 itfMsgProcedureCALL_PARAGRAPH_CLOSE(__int64 a1)
-INCLUDE_ASM(itfMsgProcedureCALL_SET_FONT_SELECT_EXPARAM); // void itfMsgProcedureCALL_SET_FONT_SELECT_EXPARAM(int id, FontReqExParam_t *pExParam, int select)
-INCLUDE_ASM(itfMsgProcedureGetData); // itfMsgProcedureGetData_ret_t *itfMsgProcedureGetData(int id)
-INCLUDE_ASM(itfMsgProcedureSetData); // void itfMsgProcedureSetData(int id, void *pData)
-INCLUDE_ASM(itfMsgProcedureChkDraw); // int itfMsgProcedureChkDraw(int id)
-INCLUDE_ASM(itfMesManagerGetWindowIcon); // __int64 itfMesManagerGetWindowIcon(__int64 a1)
-INCLUDE_ASM(itfMsgProcedureSetWindowHandle); // void itfMsgProcedureSetWindowHandle(__int64)
+INCLUDE_ASM(itfMsgProcedureGetParam);
+INCLUDE_ASM(itfMsgProcedureSetParam);
+INCLUDE_ASM(itfMsgProcSetMesAngle);
+INCLUDE_ASM(itfMsgProcGetMesAngle);
+INCLUDE_ASM(itfMsgProcedureSetStepY);
+INCLUDE_ASM(itfMsgProcSetSpeakerAngle);
+INCLUDE_ASM(itfMsgProcGetSpeakerAngle);
+INCLUDE_ASM(itfMsgProcSetSelectAngle);
+INCLUDE_ASM(itfMsgProcGetSelectAngle);
+s32 itfMsgProcedureCALL_CREATE(s32 id)
+{
+    s32 (*pCallback)(s32, s32);
+
+    itfMesMngGetProcedure(id)->procMode = 0;
+    pCallback = (s32 (*)(s32, s32))itfMesMngGetProcedure(id)->pCallback;
+    if (pCallback)
+    {
+        return pCallback(id, 0);
+    }
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// 2/19 words differ
+void itfMesMngChangeWindowType(s32 id, s32 type, s32 alpha)
+{
+    s32 (*pCallback)(u32, s32);
+
+    itfMesMngGetProcedure(id)->procMode = 1;
+    pCallback = (s32 (*)(u32, s32))itfMesMngGetProcedure(id)->pCallback;
+    if (pCallback)
+    {
+        pCallback(id, 1);
+    }
+}
+
+#else
+INCLUDE_ASM(itfMesMngChangeWindowType);
+#endif
+
+#ifdef NON_MATCHING
+// 2/20 words differ
+s32 itfMsgProcedureCALL_SET_DATA(s32 id)
+{
+    s32 (*pCallback)(s32, s32);
+
+    itfMesMngGetProcedure(id)->procMode = 3;
+    pCallback = (s32 (*)(s32, s32))itfMesMngGetProcedure(id)->pCallback;
+    if (pCallback)
+    {
+        return pCallback(id, 3);
+    }
+    return 1;
+}
+
+#else
+INCLUDE_ASM(itfMsgProcedureCALL_SET_DATA);
+#endif
+
+#ifdef NON_MATCHING
+// 3/20 words differ
+s64 itfMsgProcedureCALL_DRAW(s64 a1)
+{
+    s64 (*pCallback)(u32, s32);
+
+    itfMesMngGetProcedure(a1)->procMode = 2;
+    pCallback = (s64 (*)(u32, s32))itfMesMngGetProcedure(a1)->pCallback;
+    if (pCallback)
+    {
+        return pCallback((u32)a1, 2);
+    }
+    return 1;
+}
+
+#else
+INCLUDE_ASM(itfMsgProcedureCALL_DRAW);
+#endif
+
+#ifdef NON_MATCHING
+// 1/16 words differ
+s32 itfMsgProcedureCALL_WINDOW_OPEN(s64 a1)
+{
+    u32 id = a1;
+    s32 (*pCallback)(u32, s32) = (s32 (*)(u32, s32))itfMesMngGetProcedure(id)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback(id, 4);
+    }
+    return 1;
+}
+
+#else
+INCLUDE_ASM(itfMsgProcedureCALL_WINDOW_OPEN);
+#endif
+
+#ifdef NON_MATCHING
+// 1/16 words differ
+s64 itfMsgProcedureCALL_WINDOW_WAIT(s64 a1)
+{
+    u32 id = a1;
+    s64 (*pCallback)(u32, s32) = (s64 (*)(u32, s32))itfMesMngGetProcedure(id)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback(id, 5);
+    }
+    return 1;
+}
+
+#else
+INCLUDE_ASM(itfMsgProcedureCALL_WINDOW_WAIT);
+#endif
+
+#ifdef NON_MATCHING
+// 1/16 words differ
+s32 itfMsgProcedureCALL_WINDOW_CLOSE(s64 a1)
+{
+    u32 id = a1;
+    s32 (*pCallback)(u32, s32) = (s32 (*)(u32, s32))itfMesMngGetProcedure(id)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback(id, 6);
+    }
+    return 1;
+}
+
+#else
+INCLUDE_ASM(itfMsgProcedureCALL_WINDOW_CLOSE);
+#endif
+
+s32 itfMsgProcedureCALL_WINDOW_CLS(s32 id)
+{
+    s32 (*pCallback)(s32, s32) = (s32 (*)(s32, s32))itfMesMngGetProcedure(id)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback(id, 7);
+    }
+    return 1;
+}
+
+s32 itfMsgProcedureCALL_WINDOW_MESSAGE_CREATE(s32 id)
+{
+    s32 (*pCallback)(s32, s32) = (s32 (*)(s32, s32))itfMesMngGetProcedure(id)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback(id, 8);
+    }
+    return 1;
+}
+
+s32 itfMsgProcedureCALL_SELECT_CREATE(s32 id)
+{
+    s32 (*pCallback)(s32, s32) = (s32 (*)(s32, s32))itfMesMngGetProcedure(id)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback(id, 9);
+    }
+    return 1;
+}
+
+s32 itfMsgProcedureCALL_SELECT_MESSAGE_CREATE(s32 id)
+{
+    s32 (*pCallback)(s32, s32) = (s32 (*)(s32, s32))itfMesMngGetProcedure(id)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback(id, 10);
+    }
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// 1/16 words differ
+s32 itfMsgProcedureCALL_SELECT_OPEN(s64 a1)
+{
+    u32 id = a1;
+    s32 (*pCallback)(u32, s32) = (s32 (*)(u32, s32))itfMesMngGetProcedure(id)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback(id, 12);
+    }
+    return 1;
+}
+
+#else
+INCLUDE_ASM(itfMsgProcedureCALL_SELECT_OPEN);
+#endif
+
+INCLUDE_ASM(itfMsgProcedureCALL_SELECT_WAIT);
+INCLUDE_ASM(itfMsgProcedureCALL_SELECT_CLOSE);
+#ifdef NON_MATCHING
+// 1/16 words differ
+s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s64 a1)
+{
+    s32 (*pCallback)(s32, s32) = (s32 (*)(s32, s32))itfMesMngGetProcedure(a1)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback(a1, 17);
+    }
+    return 1;
+}
+
+#else
+INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_OPEN);
+#endif
+
+#ifdef NON_MATCHING
+// 1/16 words differ
+s64 itfMsgProcedureCALL_PARAGRAPH_WAIT(s64 a1)
+{
+    s64 (*pCallback)(s32, s32) = (s64 (*)(s32, s32))itfMesMngGetProcedure(a1)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback(a1, 18);
+    }
+    return 1;
+}
+
+#else
+INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_WAIT);
+#endif
+
+#ifdef NON_MATCHING
+// 1/16 words differ
+s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s64 a1)
+{
+    s32 (*pCallback)(s32, s32) = (s32 (*)(s32, s32))itfMesMngGetProcedure(a1)->pCallback;
+
+    if (pCallback)
+    {
+        return pCallback(a1, 19);
+    }
+    return 1;
+}
+
+#else
+INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_CLOSE);
+#endif
+
+INCLUDE_ASM(itfMsgProcedureCALL_SET_FONT_SELECT_EXPARAM);
+INCLUDE_ASM(itfMsgProcedureGetData);
+INCLUDE_ASM(itfMsgProcedureSetData);
+#ifdef NON_MATCHING
+// 7/10 words differ
+s32 itfMsgProcedureChkDraw(s32 id)
+{
+    s32 draw = id;
+    u32 stat = itfMesMngGetStat(draw);
+
+    draw = (stat & 0x7300) != 0 || (stat & 0xC00) != 0;
+    if (stat & 0x80000)
+    {
+        return 0;
+    }
+    return draw;
+}
+
+#else
+INCLUDE_ASM(itfMsgProcedureChkDraw);
+#endif
+
+INCLUDE_ASM(itfMesManagerGetWindowIcon);
+INCLUDE_ASM(itfMsgProcedureSetWindowHandle);

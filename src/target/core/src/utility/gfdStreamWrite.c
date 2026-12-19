@@ -1,42 +1,201 @@
 #include "include_asm.h"
 #include "target/core/src/utility/gfdStreamWrite.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/animation/gfdAnimationKey.h"
 
-INCLUDE_ASM(gfdStreamReadTransform); // void gfdStreamReadTransform(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdStreamWriteTransform); // __int64 gfdStreamWriteTransform(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdTransformAngleDist); // float gfdTransformAngleDist(struct gfdTransform *a, struct gfdTransform *b)
-INCLUDE_ASM(gfdStreamReadPose); // void gfdStreamReadPose(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdStreamWritePose); // __int64 gfdStreamWritePose(gfdStream *, gfdPose *)
-INCLUDE_ASM(gfdPoseDistance); // float gfdPoseDistance(struct gfdPose *a, struct gfdPose *b)
-INCLUDE_ASM(gfdStreamReadVec3); // void gfdStreamReadVec3(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdStreamWriteVec3); // __int64 gfdStreamWriteVec3(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdVec3Compare); // float gfdVec3Compare(gfdEPLVector3 *a, gfdEPLVector3 *b)
-INCLUDE_ASM(gfdStreamReadVec4); // void gfdStreamReadVec4(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdStreamWriteVec4); // __int64 gfdStreamWriteVec4(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdFadeRectCompare); // float gfdFadeRectCompare(gfdFadeRect *a, gfdFadeRect *b)
-INCLUDE_ASM(gfdStreamReadScalar); // void gfdStreamReadScalar(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdStreamWriteScalar); // __int64 gfdStreamWriteScalar(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdFloatAbsDiff); // float gfdFloatAbsDiff(float *a, float *b)
-INCLUDE_ASM(gfdStreamReadFloat5); // void gfdStreamReadFloat5(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdStreamWriteFloat5); // __int64 gfdStreamWriteFloat5(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdValue5Compare); // float gfdValue5Compare(gfdFadeParams *a, gfdFadeParams *b)
-INCLUDE_ASM(gfdWordCopy); // _DWORD *gfdWordCopy(_DWORD *dst, _DWORD *src)
-INCLUDE_ASM(gfdStreamReadFloatOut); // void gfdStreamReadFloatOut(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdStreamWriteFloatOut); // __int64 gfdStreamWriteFloatOut(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdFloatAbsDelta); // float gfdFloatAbsDelta(float *a, float *b)
-INCLUDE_ASM(gfdTrackApply); // void gfdTrackApply(gfdTrack *, gfdTrackSource *, __int64, float)
-INCLUDE_ASM(gfdStreamReadRecord); // __int64 gfdStreamReadRecord(gfdStream *a1, gfdStreamRecord *)
-INCLUDE_ASM(gfdStreamWritePoseFlagged); // __int64 gfdStreamWritePoseFlagged(gfdStream *a1, unsigned int *a2)
-INCLUDE_ASM(gfdPoseDistanceOffset); // float gfdPoseDistanceOffset(void *a, void *b)
-INCLUDE_ASM(gfdTweenUpdate); // void gfdTweenUpdate(gfdAnimationLight *, gfdAnimationLight *, float *, float)
-INCLUDE_ASM(gfdTweenRead); // __int64 gfdTweenRead(gfdStream *a1, gfdAnimationLight *)
-INCLUDE_ASM(gfdTweenWrite); // __int64 gfdTweenWrite(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdVec3EqualDist); // float gfdVec3EqualDist(gfdVec3Key *a, gfdVec3Key *b)
-INCLUDE_ASM(gfdEaseUpdate); // void gfdEaseUpdate(float *, float *, gfdEaseGoal *, float)
-INCLUDE_ASM(gfdStreamReadFlaggedFloat); // __int64 gfdStreamReadFlaggedFloat(gfdStream *a1, gfdAnimationShape *)
-INCLUDE_ASM(gfdStreamWriteFlaggedFloat); // __int64 gfdStreamWriteFlaggedFloat(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdFloatDist); // float gfdFloatDist(gfdFloatFrom *, gfdFloatTo *)
-INCLUDE_ASM(gfdIdTableCopy); // int *gfdIdTableCopy(gfdIdTable *dst, gfdIdTable *src)
-INCLUDE_ASM(gfdStreamReadFloats); // void gfdStreamReadFloats(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdStreamWriteFloats); // __int64 gfdStreamWriteFloats(gfdStream *a1, float *a2)
-INCLUDE_ASM(gfdGetFloatMax); // double gfdGetFloatMax()
-INCLUDE_ASM(gfdMemCopyRecord); // __int64 gfdMemCopyRecord(__int64 a1, __int64 a2)
+INCLUDE_ASM(gfdStreamReadTransform);
+s64 gfdStreamWriteTransform(gfdStream *a1, f32 *a2)
+{
+    u32 sum = gfdStreamWriteFloat(a1, a2[0]);
+    sum += gfdStreamWriteFloat(a1, a2[1]);
+    sum += gfdStreamWriteFloat(a1, a2[2]);
+    sum += gfdStreamWriteFloat(a1, a2[3]);
+    sum += gfdStreamWriteFloat(a1, a2[4]);
+    sum += gfdStreamWriteFloat(a1, a2[5]);
+    sum += gfdStreamWriteFloat(a1, a2[6]);
+    return sum;
+}
+
+INCLUDE_ASM(gfdTransformAngleDist);
+INCLUDE_ASM(gfdStreamReadPose);
+s32 gfdStreamWritePose(gfdStream *a0, gfdPose *a1)
+{
+    s32 sum = gfdStreamWriteFloat(a0, a1->posX);
+    sum += gfdStreamWriteFloat(a0, a1->posY);
+    sum += gfdStreamWriteFloat(a0, a1->posZ);
+    sum += gfdStreamWriteFloat(a0, a1->rotX);
+    sum += gfdStreamWriteFloat(a0, a1->rotY);
+    sum += gfdStreamWriteFloat(a0, a1->rotZ);
+    sum += gfdStreamWriteFloat(a0, a1->rotW);
+    sum += gfdStreamWriteFloat(a0, a1->scaleX);
+    sum += gfdStreamWriteFloat(a0, a1->scaleY);
+    sum += gfdStreamWriteFloat(a0, a1->scaleZ);
+    return sum;
+}
+
+INCLUDE_ASM(gfdPoseDistance);
+void gfdStreamReadVec3(gfdStream *a1, f32 *a2)
+{
+    a2[0] = gfdStreamReadFloat(a1);
+    a2[1] = gfdStreamReadFloat(a1);
+    a2[2] = gfdStreamReadFloat(a1);
+}
+
+s64 gfdStreamWriteVec3(gfdStream *a1, f32 *a2)
+{
+    u32 sum = gfdStreamWriteFloat(a1, a2[0]);
+    sum += gfdStreamWriteFloat(a1, a2[1]);
+    sum += gfdStreamWriteFloat(a1, a2[2]);
+    return sum;
+}
+
+f32 gfdVec3Compare(gfdEPLVector3 *a, gfdEPLVector3 *b)
+{
+    if (a->x == b->x && a->y == b->y && a->z == b->z)
+    {
+        return 0.0f;
+    }
+    return 3.4028231e38f;
+}
+
+void gfdStreamReadVec4(gfdStream *a1, f32 *a2)
+{
+    a2[0] = gfdStreamReadFloat(a1);
+    a2[1] = gfdStreamReadFloat(a1);
+    a2[2] = gfdStreamReadFloat(a1);
+    a2[3] = gfdStreamReadFloat(a1);
+}
+
+s64 gfdStreamWriteVec4(gfdStream *a1, f32 *a2)
+{
+    u32 sum = gfdStreamWriteFloat(a1, a2[0]);
+    sum += gfdStreamWriteFloat(a1, a2[1]);
+    sum += gfdStreamWriteFloat(a1, a2[2]);
+    sum += gfdStreamWriteFloat(a1, a2[3]);
+    return sum;
+}
+
+f32 gfdFadeRectCompare(gfdFadeRect *a, gfdFadeRect *b)
+{
+    if (a->posX == b->posX && a->posY == b->posY && a->width == b->width && a->height == b->height) {
+        return 0.0f;
+    }
+    return 3.4028231e38f;
+}
+
+void gfdStreamReadScalar(gfdStream *a1, f32 *a2)
+{
+    *a2 = gfdStreamReadFloat(a1);
+}
+
+#ifdef NON_MATCHING
+// 4/7 words differ
+s64 gfdStreamWriteScalar(gfdStream *a1, f32 *a2)
+{
+    return gfdStreamWriteFloat(a1, *a2);
+}
+
+#else
+INCLUDE_ASM(gfdStreamWriteScalar);
+#endif
+
+f32 gfdFloatAbsDiff(f32 *a, f32 *b)
+{
+    return __builtin_fabsf(*b - *a);
+}
+
+INCLUDE_ASM(gfdStreamReadFloat5);
+s64 gfdStreamWriteFloat5(gfdStream *a1, f32 *a2)
+{
+    u32 sum = gfdStreamWriteFloat(a1, a2[0]);
+    sum += gfdStreamWriteFloat(a1, a2[1]);
+    sum += gfdStreamWriteFloat(a1, a2[2]);
+    sum += gfdStreamWriteFloat(a1, a2[3]);
+    sum += gfdStreamWriteFloat(a1, a2[4]);
+    return sum;
+}
+
+INCLUDE_ASM(gfdValue5Compare);
+INCLUDE_ASM(gfdWordCopy);
+void gfdStreamReadFloatOut(gfdStream *a1, f32 *a2)
+{
+    *a2 = gfdStreamReadFloat(a1);
+}
+
+#ifdef NON_MATCHING
+// 4/7 words differ
+s64 gfdStreamWriteFloatOut(gfdStream *a1, f32 *a2)
+{
+    return gfdStreamWriteFloat(a1, *a2);
+}
+
+#else
+INCLUDE_ASM(gfdStreamWriteFloatOut);
+#endif
+
+f32 gfdFloatAbsDelta(f32 *a, f32 *b)
+{
+    return __builtin_fabsf(*b - *a);
+}
+
+INCLUDE_ASM(gfdTrackApply);
+INCLUDE_ASM(gfdStreamReadRecord);
+INCLUDE_ASM(gfdStreamWritePoseFlagged);
+INCLUDE_ASM(gfdPoseDistanceOffset);
+INCLUDE_ASM(gfdTweenUpdate);
+INCLUDE_ASM(gfdTweenRead);
+INCLUDE_ASM(gfdTweenWrite);
+f32 gfdVec3EqualDist(gfdVec3Key *a, gfdVec3Key *b)
+{
+    if (a->x == b->x && a->y == b->y && a->z == b->z)
+    {
+        return 0.0f;
+    }
+    return 3.4028231e38f;
+}
+
+INCLUDE_ASM(gfdEaseUpdate);
+#ifdef NON_MATCHING
+// 5/15 words differ
+s64 gfdStreamReadFlaggedFloat(gfdStream *a1, gfdAnimationShape *a2)
+{
+    a2->weight = gfdStreamReadFloat(a1);
+    s32 flags = gfdStreamReadUInt8(a1);
+    a2->flags = flags & 0xff;
+    return flags;
+}
+
+#else
+INCLUDE_ASM(gfdStreamReadFlaggedFloat);
+#endif
+
+INCLUDE_ASM(gfdStreamWriteFlaggedFloat);
+INCLUDE_ASM(gfdFloatDist);
+INCLUDE_ASM(gfdIdTableCopy);
+INCLUDE_ASM(gfdStreamReadFloats);
+s64 gfdStreamWriteFloats(gfdStream *a1, f32 *a2)
+{
+    u32 sum = gfdStreamWriteFloat(a1, a2[0]);
+    sum += gfdStreamWriteFloat(a1, a2[1]);
+    sum += gfdStreamWriteFloat(a1, a2[2]);
+    sum += gfdStreamWriteFloat(a1, a2[3]);
+    sum += gfdStreamWriteFloat(a1, a2[4]);
+    return sum;
+}
+
+#ifdef NON_MATCHING
+// 4/5 words differ
+f64 gfdGetFloatMax(void)
+{
+    return 3.4028231e38f;
+}
+
+#else
+INCLUDE_ASM(gfdGetFloatMax);
+#endif
+
+s64 gfdMemCopyRecord(s64 a1, s64 a2)
+{
+    return gfdDevMemCopy(a1, a2, 48);
+}

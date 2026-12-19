@@ -1,29 +1,112 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdCamera.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
-INCLUDE_ASM(gfdCameraCreate); // gfdCamera *gfdCameraCreate()
-INCLUDE_ASM(gfdCameraReleaseDelayed); // void gfdCameraReleaseDelayed(gfdObject *a1)
-INCLUDE_ASM(gfdCameraRelease); // void gfdCameraRelease(gfdObject *a1)
-INCLUDE_ASM(gfdCameraClone); // gfdCamera *gfdCameraClone(gfdCamera *pSrc)
-INCLUDE_ASM(gfdCameraGetNode); // gfdNode *gfdCameraGetNode(gfdCamera *pCamera)
-INCLUDE_ASM(gfdCameraSetNode); // __int64 gfdCameraSetNode(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdCameraCopy); // void gfdCameraCopy(gfdCamera *pDst, gfdCamera *pSrc)
-INCLUDE_ASM(gfdCameraBind); // void gfdCameraBind(gfdCamera *pCamera)
-INCLUDE_ASM(gfdCameraSetViewTransform); // void gfdCameraSetViewTransform(gfdCamera *pCamera, _VmathMatrix4 *pView)
-INCLUDE_ASM(gfdCameraMakeViewTransform); // void gfdCameraMakeViewTransform(gfdCamera *pCamera, _VmathPoint3 *eye, _VmathPoint3 *target, _VmathVector3 *up)
-INCLUDE_ASM(gfdCameraSetNearClipPlane); // void gfdCameraSetNearClipPlane(gfdCamera *pCamera, float clip)
-INCLUDE_ASM(gfdCameraSetFarClipPlane); // void gfdCameraSetFarClipPlane(gfdCamera *pCamera, float clip)
-INCLUDE_ASM(gfdCameraSetAspect); // void gfdCameraSetAspect(gfdCamera *pCamera, float aspect)
-INCLUDE_ASM(gfdCameraSetFovy); // void gfdCameraSetFovy(gfdCamera *pCamera, float fovy)
-INCLUDE_ASM(gfdCameraSetRoll); // void gfdCameraSetRoll(gfdCamera *pCamera, float roll)
-INCLUDE_ASM(gfdCameraWorldToScreen); // char gfdCameraWorldToScreen(gfdCamera *pCamera, _VmathVector4 *pWorld, gfdCommonVec2 *pScreen)
-INCLUDE_ASM(gfdCameraMultiplyMatrix); // void gfdCameraMultiplyMatrix(gfdCameraMatrix *, resrcCamInfoMatrix *, gfdCameraInputMatrix *)
-INCLUDE_ASM(gfdCameraWorldToScreenP3); // char gfdCameraWorldToScreenP3(gfdCamera *pCamera, _VmathPoint3 *pWorld, gfdCommonVec2 *pScreen)
-INCLUDE_ASM(gfdCameraScreenToWorld); // void gfdCameraScreenToWorld(gfdCamera *pCamera, gfdCommonVec2 *pScreen, float z, _VmathVector4 *pWorld)
-INCLUDE_ASM(gfdCameraInvertMatrix); // void gfdCameraInvertMatrix(gfdCameraMatrix *, gfdCameraInputMatrix *)
-INCLUDE_ASM(gfdCameraSetSyncInternalObject); // void gfdCameraSetSyncInternalObject(gfdCamera *pCamera, gfdObject *pSync)
-INCLUDE_ASM(gfdCameraStreamRead); // void *gfdCameraStreamRead(gfdStream *pStream)
-INCLUDE_ASM(gfdCameraStreamWrite); // int gfdCameraStreamWrite(gfdStream *pStream, gfdCamera *pCamera)
-INCLUDE_ASM(gfdCameraFreeControl); // void gfdCameraFreeControl(gfdCamera *pCamera, float speed)
-INCLUDE_ASM(gfdCameraAddRef); // unsigned int gfdCameraAddRef(gfdCamera *pCamera)
-INCLUDE_ASM(gfdCameraDestroy); // void gfdCameraDestroy(gfdObject *a1)
+INCLUDE_ASM(gfdCameraCreate);
+INCLUDE_ASM(gfdCameraReleaseDelayed);
+INCLUDE_ASM(gfdCameraRelease);
+INCLUDE_ASM(gfdCameraClone);
+gfdNode *gfdCameraGetNode(gfdCamera *pCamera)
+{
+    return (gfdNode *)pCamera->object.parent;
+}
+
+INCLUDE_ASM(gfdCameraSetNode);
+INCLUDE_ASM(gfdCameraCopy);
+INCLUDE_ASM(gfdCameraBind);
+#ifdef NON_MATCHING
+// 5/5 words differ
+void gfdCameraSetViewTransform(gfdCamera *pCamera, _VmathMatrix4 *pView)
+{
+    pCamera->view = *pView;
+}
+
+#else
+INCLUDE_ASM(gfdCameraSetViewTransform);
+#endif
+
+INCLUDE_ASM(gfdCameraMakeViewTransform);
+#ifdef NON_MATCHING
+// 1/5 words differ
+void gfdCameraSetNearClipPlane(gfdCamera *pCamera, f32 clip)
+{
+    s32 flags = pCamera->dirtyFlags | 1;
+    pCamera->nearClip = clip;
+    pCamera->dirtyFlags = flags;
+}
+
+#else
+INCLUDE_ASM(gfdCameraSetNearClipPlane);
+#endif
+
+#ifdef NON_MATCHING
+// 1/5 words differ
+void gfdCameraSetFarClipPlane(gfdCamera *pCamera, f32 clip)
+{
+    s32 flags = pCamera->dirtyFlags | 1;
+    pCamera->farClip = clip;
+    pCamera->dirtyFlags = flags;
+}
+
+#else
+INCLUDE_ASM(gfdCameraSetFarClipPlane);
+#endif
+
+#ifdef NON_MATCHING
+// 1/5 words differ
+void gfdCameraSetAspect(gfdCamera *pCamera, f32 aspect)
+{
+    s32 flags = pCamera->dirtyFlags | 1;
+    pCamera->aspect = aspect;
+    pCamera->dirtyFlags = flags;
+}
+
+#else
+INCLUDE_ASM(gfdCameraSetAspect);
+#endif
+
+#ifdef NON_MATCHING
+// 1/5 words differ
+void gfdCameraSetFovy(gfdCamera *pCamera, f32 fovy)
+{
+    s32 flags = pCamera->dirtyFlags | 1;
+    pCamera->fovy = fovy;
+    pCamera->dirtyFlags = flags;
+}
+
+#else
+INCLUDE_ASM(gfdCameraSetFovy);
+#endif
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+void gfdCameraSetRoll(gfdCamera *pCamera, f32 roll)
+{
+    pCamera->roll = roll;
+}
+
+#else
+INCLUDE_ASM(gfdCameraSetRoll);
+#endif
+
+INCLUDE_ASM(gfdCameraWorldToScreen);
+INCLUDE_ASM(gfdCameraMultiplyMatrix);
+INCLUDE_ASM(gfdCameraWorldToScreenP3);
+INCLUDE_ASM(gfdCameraScreenToWorld);
+INCLUDE_ASM(gfdCameraInvertMatrix);
+INCLUDE_ASM(gfdCameraSetSyncInternalObject);
+INCLUDE_ASM(gfdCameraStreamRead);
+INCLUDE_ASM(gfdCameraStreamWrite);
+INCLUDE_ASM(gfdCameraFreeControl);
+#ifdef NON_MATCHING
+// 1/2 words differ
+u32 gfdCameraAddRef(gfdCamera *pCamera)
+{
+    return gfdAtomicIncrement(&pCamera->ref.count);
+}
+
+#else
+INCLUDE_ASM(gfdCameraAddRef);
+#endif
+
+INCLUDE_ASM(gfdCameraDestroy);

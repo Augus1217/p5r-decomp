@@ -1,25 +1,35 @@
 #include "include_asm.h"
 #include "app/battle/gfw/src/core/gfwEffect.h"
+#include "app/resource/resrcApp.h"
 
-INCLUDE_ASM(_ZN3gfw6EffectD1Ev); // void gfw::Effect::~Effect(gfw::Effect *this)
-INCLUDE_ASM(_ZN3gfw6EffectD0Ev); // __int64 gfw::Effect::~Effect(gfw::Effect *a1)
-INCLUDE_ASM(gfwEffectCreate); // gfw::Effect *gfwEffectCreate(_QWORD, _QWORD)
-INCLUDE_ASM(_ZN3gfw6Effect6CreateEPvjc); // gfw::Effect *gfw::Effect::Create(void *pData, unsigned int size, char waitForEnd)
-INCLUDE_ASM(gfwEffectClone); // gfw::Effect *gfwEffectClone(gfw::Effect *a1, char a2)
-INCLUDE_ASM(gfwEffectIsReady); // bool gfwEffectIsReady(gfw::Effect *a1)
-INCLUDE_ASM(_ZNK3gfw6Effect14IsAnimationEndEv); // char gfw::Effect::IsAnimationEnd(gfw::Effect *this)
-INCLUDE_ASM(_ZN3gfw6Effect7SetSizeERKNS_4Vec3E); // void gfw::Effect::SetSize(gfw::Effect *this, gfw::Vec3 *scale)
-INCLUDE_ASM(_ZNK3gfw6Effect9IsVisibleEv); // char gfw::Effect::IsVisible(gfw::Effect *this)
-INCLUDE_ASM(_ZN3gfw6Effect6FadeInEf); // __int64 gfw::Effect::FadeIn(gfw::Effect *result, float a2, float a3)
-INCLUDE_ASM(_ZN3gfw6Effect7FadeOutEf); // __int64 gfw::Effect::FadeOut(gfw::Effect *result, float a2, float a3)
-INCLUDE_ASM(_ZN3gfw6Effect9SetCulledEc); // void gfw::Effect::SetCulled(gfw::Effect *this, char cull)
-INCLUDE_ASM(_ZN3gfw6Effect11SetRealTimeEc); // void gfw::Effect::SetRealTime(gfw::Effect *this, char b)
-INCLUDE_ASM(_ZNK3gfw6Effect10IsRealTimeEv); // char gfw::Effect::IsRealTime(gfw::Effect *this)
-INCLUDE_ASM(_ZN3gfw6Effect5ResetEv); // void gfw::Effect::Reset(gfw::Effect *this)
-INCLUDE_ASM(_ZN3gfw6Effect6UpdateEf); // void gfw::Effect::Update(gfw::Effect *this, float deltaTime)
-INCLUDE_ASM(_ZN3gfw6Effect10StreamReadEP13gfdStream_tag); // gfw::Effect *gfw::Effect::StreamRead(gfdStream *pStream)
-INCLUDE_ASM(_ZN14btlResrcHolderD1Ev); // appResrcUnit *btlResrcHolder::~btlResrcHolder(btlResrcHolder *this)
-INCLUDE_ASM(_ZN14btlResrcHolderD0Ev); // void btlResrcHolder::~btlResrcHolder(btlResrcHolder *this)
-INCLUDE_ASM(btlResrcUnitCreate); // __int64 btlResrcUnitCreate(unsigned int a1, __int16 a2, unsigned __int8 a3)
-INCLUDE_ASM(btlBattleStatusSet); // void btlBattleStatusSet(btlEnvParam *, btlEnvParamValue *)
-INCLUDE_ASM(btlBattleStatusSave); // void btlBattleStatusSave(_DWORD *, btlEnvParamValue *)
+INCLUDE_ASM(_ZN3gfw6EffectD1Ev);
+INCLUDE_ASM(_ZN3gfw6EffectD0Ev);
+INCLUDE_ASM(gfwEffectCreate);
+INCLUDE_ASM(_ZN3gfw6Effect6CreateEPvjc);
+INCLUDE_ASM(gfwEffectClone);
+INCLUDE_ASM(gfwEffectIsReady);
+INCLUDE_ASM(_ZNK3gfw6Effect14IsAnimationEndEv);
+INCLUDE_ASM(_ZN3gfw6Effect7SetSizeERKNS_4Vec3E);
+INCLUDE_ASM(_ZNK3gfw6Effect9IsVisibleEv);
+INCLUDE_ASM(_ZN3gfw6Effect6FadeInEf);
+INCLUDE_ASM(_ZN3gfw6Effect7FadeOutEf);
+INCLUDE_ASM(_ZN3gfw6Effect9SetCulledEc);
+INCLUDE_ASM(_ZN3gfw6Effect11SetRealTimeEc);
+INCLUDE_ASM(_ZNK3gfw6Effect10IsRealTimeEv);
+INCLUDE_ASM(_ZN3gfw6Effect5ResetEv);
+INCLUDE_ASM(_ZN3gfw6Effect6UpdateEf);
+INCLUDE_ASM(_ZN3gfw6Effect10StreamReadEP13gfdStream_tag);
+INCLUDE_ASM(_ZN14btlResrcHolderD1Ev);
+INCLUDE_ASM(_ZN14btlResrcHolderD0Ev);
+INCLUDE_ASM(btlResrcUnitCreate);
+INCLUDE_ASM(btlBattleStatusSet);
+void btlBattleStatusSave(u32 *a0, btlEnvParamValue *a1)
+{
+    a1->isDirty = 1;
+    a1->paramMin = a0[710];
+    a1->paramMax = a0[711];
+    a1->paramBase = a0[712];
+    a1->paramStep = a0[713];
+    a1->paramCur = a0[714];
+    a1->paramNext = a0[715];
+}

@@ -1,25 +1,74 @@
 #include "include_asm.h"
 #include "app/field/fldNpcTable.h"
 
-INCLUDE_ASM(fldNpcTableGetTableFilename); // void fldNpcTableGetTableFilename(char *pFileName, unsigned __int16 major, unsigned __int16 minor, unsigned __int16 index)
-INCLUDE_ASM(fldNpcTableGetPackFilename); // void fldNpcTableGetPackFilename(char *pFileName, unsigned __int16 major, unsigned __int16 minor, unsigned __int16 index)
-INCLUDE_ASM(fldNpcTableGetScriptFilename); // void fldNpcTableGetScriptFilename(char *pFileName, unsigned __int16 major, unsigned __int16 minor, unsigned __int16 index)
-INCLUDE_ASM(fldNpcEptFilename); // __int64 fldNpcEptFilename(__int64 a1)
-INCLUDE_ASM(fldNpcEntFilename); // __int64 fldNpcEntFilename(__int64 a1)
-INCLUDE_ASM(fldNpcEnpcFilename); // __int64 fldNpcEnpcFilename(__int64 a1)
-INCLUDE_ASM(fldNpcTableGetCorpScriptFilename); // void fldNpcTableGetCorpScriptFilename(char *pFileName, unsigned int index)
-INCLUDE_ASM(fldNpcTableGetMask); // __int64 fldNpcTableGetMask(fldNpcTableEntry *)
-INCLUDE_ASM(fldNpcTableGetExtMask); // __int64 fldNpcTableGetExtMask(fldNpcTableExtra *)
-INCLUDE_ASM(fldNpcWeekdayBit); // __int64 fldNpcWeekdayBit(__int64 a1)
-INCLUDE_ASM(fldNpcTimeBits); // __int64 fldNpcTimeBits(__int64 a1)
-INCLUDE_ASM(fldNpcModeBit); // __int64 fldNpcModeBit(__int64 a1)
-INCLUDE_ASM(fldNpcGrayTblSelectTable); // fldNpcGrayTblSelectTable_ret_t *fldNpcGrayTblSelectTable(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldNpcGrayTblCurrentPackPtr); // unsigned __int16 *fldNpcGrayTblCurrentPackPtr(fldNpcTimeWork *, int, unsigned __int16 *, int)
-INCLUDE_ASM(fldNpcTblGetCount); // unsigned __int64 fldNpcTblGetCount(void *)
-INCLUDE_ASM(fldNpcCorpSyncTable); // char fldNpcCorpSyncTable()
-INCLUDE_ASM(fldNpcCorpInitRead); // gfdTask *fldNpcCorpInitRead(gfdTask *parent)
-INCLUDE_ASM(initReadUpdate); // __int64 initReadUpdate(gfdTask *a1)
-INCLUDE_ASM(fldNpcFreeWorkDataA); // __int64 fldNpcFreeWorkDataA(gfdTask *)
-INCLUDE_ASM(fldNpcGetData); // __int64 fldNpcGetData()
-INCLUDE_ASM(fldNpcCorpGetTable); // fldNpcCom_t *fldNpcCorpGetTable(int index, unsigned __int16 month, unsigned __int16 day, unsigned __int16 tim, unsigned __int16 major, unsigned __int16 minor, unsigned __int16 sub)
-INCLUDE_ASM(fldGetNextState); // __int64 fldGetNextState(__int64 a1)
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldNpcTableGetTableFilename(char *pFileName, u16 major, u16 minor, u16 index)
+{
+    j_sprintf_got(pFileName, "field/npc/fpt%03d_%03d_%02d.bin", major, minor, index);
+}
+
+#else
+INCLUDE_ASM(fldNpcTableGetTableFilename);
+#endif
+
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldNpcTableGetPackFilename(char *pFileName, u16 major, u16 minor, u16 index)
+{
+    j_sprintf_got(pFileName, "field/npc/fnt%03d_%03d_%02d.bin", major, minor, index);
+}
+
+#else
+INCLUDE_ASM(fldNpcTableGetPackFilename);
+#endif
+
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldNpcTableGetScriptFilename(char *pFileName, u16 major, u16 minor, u16 index)
+{
+    j_sprintf_got(pFileName, "field/npc/fnpc%03d_%03d_%02d.bf", major, minor, index);
+}
+
+#else
+INCLUDE_ASM(fldNpcTableGetScriptFilename);
+#endif
+
+INCLUDE_ASM(fldNpcEptFilename);
+INCLUDE_ASM(fldNpcEntFilename);
+INCLUDE_ASM(fldNpcEnpcFilename);
+INCLUDE_ASM(fldNpcTableGetCorpScriptFilename);
+INCLUDE_ASM(fldNpcTableGetMask);
+s64 fldNpcTableGetExtMask(fldNpcTableExtra *a0)
+{
+    return a0->pData;
+}
+
+s64 fldNpcWeekdayBit(s64 a1)
+{
+    return 1LL << a1;
+}
+
+s64 fldNpcTimeBits(s64 a1)
+{
+    bool isLast = (s32)a1 == 12;
+    s64 bits = isLast ? 0 : (u32)(1 << (a1 + 7));
+    return (bits & 0xFFFFFFFEFFFFFFFFLL) | ((u64)isLast << 32);
+}
+
+s64 fldNpcModeBit(s64 a1)
+{
+    s32 shift = (s32)a1 + 19;
+    return (s64)1 << shift;
+}
+
+INCLUDE_ASM(fldNpcGrayTblSelectTable);
+INCLUDE_ASM(fldNpcGrayTblCurrentPackPtr);
+INCLUDE_ASM(fldNpcTblGetCount);
+INCLUDE_ASM(fldNpcCorpSyncTable);
+INCLUDE_ASM(fldNpcCorpInitRead);
+INCLUDE_ASM(initReadUpdate);
+INCLUDE_ASM(fldNpcFreeWorkDataA);
+INCLUDE_ASM(fldNpcGetData);
+INCLUDE_ASM(fldNpcCorpGetTable);
+INCLUDE_ASM(fldGetNextState);

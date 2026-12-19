@@ -1,11 +1,18 @@
 #include "include_asm.h"
 #include "app/field/sound/fldSHT.h"
 
-INCLUDE_ASM(fldShtGetFileName); // void fldShtGetFileName(char *pFileName, unsigned __int16 major, unsigned __int16 minor)
-INCLUDE_ASM(fldShtMakeEventPath); // __int64 fldShtMakeEventPath(__int64 a1)
-INCLUDE_ASM(fldShtLineGetDataNum); // void *fldShtLineGetDataNum(void *pTable, unsigned int index)
-INCLUDE_ASM(fldShtRemovePickupData); // unsigned int *fldShtRemovePickupData(unsigned int *result, fldShtType)
-INCLUDE_ASM(fldSndLineListGetCount); // unsigned int *fldSndLineListGetCount(unsigned int *result)
-INCLUDE_ASM(fldShtGetConfigData); // __int64 fldShtGetConfigData(appResrcFileHeader *, __int64 a2)
-INCLUDE_ASM(appResrcBgEnvPointDataCreate); // gfdMemAllocCore_ret_t *appResrcBgEnvPointDataCreate(_DWORD *a1, int a2)
-INCLUDE_ASM(initResrc); // gfdMemAllocCore_ret_t *initResrc(_DWORD *a1, int a2)
+INCLUDE_ASM(fldShtGetFileName);
+INCLUDE_ASM(fldShtMakeEventPath);
+void *fldShtLineGetDataNum(void *pTable, u32 index)
+{
+    if (pTable) {
+        return (char *)pTable + (u64)index * 48 + 16;
+    }
+    return NULL;
+}
+
+INCLUDE_ASM(fldShtRemovePickupData);
+INCLUDE_ASM(fldSndLineListGetCount);
+INCLUDE_ASM(fldShtGetConfigData);
+INCLUDE_ASM(appResrcBgEnvPointDataCreate);
+INCLUDE_ASM(initResrc);

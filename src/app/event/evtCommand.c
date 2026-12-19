@@ -1,40 +1,55 @@
 #include "include_asm.h"
 #include "app/event/evtCommand.h"
+#include "app/field/fldSky.h"
 
-INCLUDE_ASM(evtGetCommandInfo_TEX_REGISTER); // evtCommandInfo_t *evtGetCommandInfo_TEX_REGISTER()
-INCLUDE_ASM(evtGetCommandInfo_TEX_COLOR); // evtCommandInfo_t *evtGetCommandInfo_TEX_COLOR()
-INCLUDE_ASM(evtGetCommandInfo_TEX_SCALE); // evtCommandInfo_t *evtGetCommandInfo_TEX_SCALE()
-INCLUDE_ASM(evtGetCommandInfo_FIELD_SET); // evtCommandInfo_t *evtGetCommandInfo_FIELD_SET()
-INCLUDE_ASM(evtCommandIsActive); // bool evtCommandIsActive(evtRequest *)
-INCLUDE_ASM(evtGetCommandInfo_FIELD_OBJ_DISP); // evtCommandInfo_t *evtGetCommandInfo_FIELD_OBJ_DISP()
-INCLUDE_ASM(evtGetCommandInfo_FIELD_OBJ_ANIM_BASE); // evtCommandInfo_t *evtGetCommandInfo_FIELD_OBJ_ANIM_BASE()
-INCLUDE_ASM(evtGetCommandInfo_CHAPTER); // evtCommandInfo_t *evtGetCommandInfo_CHAPTER()
-INCLUDE_ASM(evtGetCommandInfo_CAMERA_SET_DIRECT); // evtCommandInfo_t *evtGetCommandInfo_CAMERA_SET_DIRECT()
-INCLUDE_ASM(evtGetCommandInfo_CAMERA_SET_ASSET); // evtCommandInfo_t *evtGetCommandInfo_CAMERA_SET_ASSET()
-INCLUDE_ASM(evtGetCommandInfo_CAMERA_CLIPPLANE); // evtCommandInfo_t *evtGetCommandInfo_CAMERA_CLIPPLANE()
-INCLUDE_ASM(evtGetCommandInfo_CAMERA_ADD_ASSET); // evtCommandInfo_t *evtGetCommandInfo_CAMERA_ADD_ASSET()
-INCLUDE_ASM(evtGetCommandInfo_FRAME_JUMP); // evtCommandInfo_t *evtGetCommandInfo_FRAME_JUMP()
-INCLUDE_ASM(evtGetCommandInfo_MESSAGE); // evtCommandInfo_t *evtGetCommandInfo_MESSAGE()
-INCLUDE_ASM(evtGetCommandInfo_CHAT); // evtCommandInfo_t *evtGetCommandInfo_CHAT()
-INCLUDE_ASM(evtGetCommandInfo_SCRIPT); // evtCommandInfo_t *evtGetCommandInfo_SCRIPT()
-INCLUDE_ASM(evtGetCommandInfo_SOUND); // evtCommandInfo_t *evtGetCommandInfo_SOUND()
-INCLUDE_ASM(evtGetCommandInfo_SCNSHOT_CAPTURE); // evtCommandInfo_t *evtGetCommandInfo_SCNSHOT_CAPTURE()
-INCLUDE_ASM(evtGetCommandInfo_ENV); // evtCommandInfo_t *evtGetCommandInfo_ENV()
-INCLUDE_ASM(evtGetCommandInfo_ENV_LIGHT_0); // evtCommandInfo_t *evtGetCommandInfo_ENV_LIGHT_0()
-INCLUDE_ASM(evtGetCommandInfo_ENV_LIGHT_INDEP); // evtCommandInfo_t *evtGetCommandInfo_ENV_LIGHT_INDEP()
-INCLUDE_ASM(evtGetCommandInfo_ENV_FOG_DIST); // evtCommandInfo_t *evtGetCommandInfo_ENV_FOG_DIST()
-INCLUDE_ASM(evtGetCommandInfo_ENV_FOG_HEIGHT); // evtCommandInfo_t *evtGetCommandInfo_ENV_FOG_HEIGHT()
-INCLUDE_ASM(evtGetCommandInfo_ENV_HDR); // evtCommandInfo_t *evtGetCommandInfo_ENV_HDR()
-INCLUDE_ASM(evtGetCommandInfo_ENV_DOF); // evtCommandInfo_t *evtGetCommandInfo_ENV_DOF()
-INCLUDE_ASM(evtGetCommandInfo_ENV_SSAO); // evtCommandInfo_t *evtGetCommandInfo_ENV_SSAO()
-INCLUDE_ASM(evtGetCommandInfo_ENV_SHADOW); // evtCommandInfo_t *evtGetCommandInfo_ENV_SHADOW()
-INCLUDE_ASM(evtGetCommandInfo_ENV_CORRECT); // evtCommandInfo_t *evtGetCommandInfo_ENV_CORRECT()
-INCLUDE_ASM(evtGetCommandInfo_ENV_OUTLINE); // evtCommandInfo_t *evtGetCommandInfo_ENV_OUTLINE()
-INCLUDE_ASM(evtGetCommandInfo_ENV_BGCOLOR); // evtCommandInfo_t *evtGetCommandInfo_ENV_BGCOLOR()
-INCLUDE_ASM(evtGetCommandInfo_ENV_PHYSICS); // evtCommandInfo_t *evtGetCommandInfo_ENV_PHYSICS()
-INCLUDE_ASM(evtGetCommandInfo_PFX_BLUR_RADIAL); // evtCommandInfo_t *evtGetCommandInfo_PFX_BLUR_RADIAL()
-INCLUDE_ASM(evtCommandGetSkyFilterState); // __int64 evtCommandGetSkyFilterState(evtCommandSkyFilterState *)
-INCLUDE_ASM(evtCmd_SKY_FILTER_GB_Restore); // __int64 evtCmd_SKY_FILTER_GB_Restore(evtCmd_SKY_FILTER_GB_t *)
-INCLUDE_ASM(evtGetCommandInfo_PFX_BLUR_NOISE); // evtCommandInfo_t *evtGetCommandInfo_PFX_BLUR_NOISE()
-INCLUDE_ASM(evtGetCommandInfo_PFX_BLUR_DISTORT); // evtCommandInfo_t *evtGetCommandInfo_PFX_BLUR_DISTORT()
-INCLUDE_ASM(evtGetCommandInfo_PFX_COLORCORRECT); // evtCommandInfo_t *evtGetCommandInfo_PFX_COLORCORRECT()
+INCLUDE_ASM(evtGetCommandInfo_TEX_REGISTER);
+INCLUDE_ASM(evtGetCommandInfo_TEX_COLOR);
+INCLUDE_ASM(evtGetCommandInfo_TEX_SCALE);
+INCLUDE_ASM(evtGetCommandInfo_FIELD_SET);
+INCLUDE_ASM(evtCommandIsActive);
+INCLUDE_ASM(evtGetCommandInfo_FIELD_OBJ_DISP);
+INCLUDE_ASM(evtGetCommandInfo_FIELD_OBJ_ANIM_BASE);
+INCLUDE_ASM(evtGetCommandInfo_CHAPTER);
+INCLUDE_ASM(evtGetCommandInfo_CAMERA_SET_DIRECT);
+INCLUDE_ASM(evtGetCommandInfo_CAMERA_SET_ASSET);
+INCLUDE_ASM(evtGetCommandInfo_CAMERA_CLIPPLANE);
+INCLUDE_ASM(evtGetCommandInfo_CAMERA_ADD_ASSET);
+INCLUDE_ASM(evtGetCommandInfo_FRAME_JUMP);
+INCLUDE_ASM(evtGetCommandInfo_MESSAGE);
+INCLUDE_ASM(evtGetCommandInfo_CHAT);
+INCLUDE_ASM(evtGetCommandInfo_SCRIPT);
+INCLUDE_ASM(evtGetCommandInfo_SOUND);
+INCLUDE_ASM(evtGetCommandInfo_SCNSHOT_CAPTURE);
+INCLUDE_ASM(evtGetCommandInfo_ENV);
+INCLUDE_ASM(evtGetCommandInfo_ENV_LIGHT_0);
+INCLUDE_ASM(evtGetCommandInfo_ENV_LIGHT_INDEP);
+INCLUDE_ASM(evtGetCommandInfo_ENV_FOG_DIST);
+INCLUDE_ASM(evtGetCommandInfo_ENV_FOG_HEIGHT);
+INCLUDE_ASM(evtGetCommandInfo_ENV_HDR);
+INCLUDE_ASM(evtGetCommandInfo_ENV_DOF);
+INCLUDE_ASM(evtGetCommandInfo_ENV_SSAO);
+INCLUDE_ASM(evtGetCommandInfo_ENV_SHADOW);
+INCLUDE_ASM(evtGetCommandInfo_ENV_CORRECT);
+INCLUDE_ASM(evtGetCommandInfo_ENV_OUTLINE);
+INCLUDE_ASM(evtGetCommandInfo_ENV_BGCOLOR);
+INCLUDE_ASM(evtGetCommandInfo_ENV_PHYSICS);
+INCLUDE_ASM(evtGetCommandInfo_PFX_BLUR_RADIAL);
+s64 evtCommandGetSkyFilterState(evtCommandSkyFilterState *a0)
+{
+    a0->visible = fldSkyGetVisible() & 1;
+    a0->skyIndex = fldSkyGetIndex();
+    a0->alpha = fldSkyGetAlpha();
+    a0->blendType = fldSkyGetBlendType();
+}
+
+s64 evtCmd_SKY_FILTER_GB_Restore(evtCmd_SKY_FILTER_GB_t *a0)
+{
+    fldSkySetVisible(a0->Visible);
+    fldSkySetIndex(a0->BlendMode);
+    fldSkySetAlpha(a0->Alpha);
+    fldSkySetBlendType(a0->ID);
+}
+
+INCLUDE_ASM(evtGetCommandInfo_PFX_BLUR_NOISE);
+INCLUDE_ASM(evtGetCommandInfo_PFX_BLUR_DISTORT);
+INCLUDE_ASM(evtGetCommandInfo_PFX_COLORCORRECT);

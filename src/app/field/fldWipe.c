@@ -1,41 +1,57 @@
 #include "include_asm.h"
 #include "app/field/fldWipe.h"
 
-INCLUDE_ASM(fldWipeDurationFrames); // __int64 fldWipeDurationFrames()
-INCLUDE_ASM(fldWipeCapture); // void fldWipeCapture(fldWipeCapture_t *, long double)
-INCLUDE_ASM(fldWipeSetRenderState); // __int64 fldWipeSetRenderState()
-INCLUDE_ASM(fldWipeQueueDraw); // _QWORD *fldWipeQueueDraw(fldWipeOt *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(fldWipeBrushLoad); // gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg)
-INCLUDE_ASM(fldWipeBrushLoadA); // int *fldWipeBrushLoadA(fldWipeBrush *, long double)
-INCLUDE_ASM(fldWipeBrushLoadB); // int *fldWipeBrushLoadB(fldWipeBrush *, long double)
-INCLUDE_ASM(fldWipeBrushPakPoll); // __int64 fldWipeBrushPakPoll(fldWipeBrushLoad_t *)
-INCLUDE_ASM(fldWipeClearFill); // __int64 fldWipeClearFill(fldWipeFill *)
-INCLUDE_ASM(fldWipeStartIn); // void fldWipeStartIn(fldWipe *, float)
-INCLUDE_ASM(fldWipeStartOut); // void fldWipeStartOut(fldWipe *, float)
-INCLUDE_ASM(fldEffectIsIdle); // bool fldEffectIsIdle(fldEffectIdle *)
-INCLUDE_ASM(fldWipeDraw); // void fldWipeDraw(fldWipe *, fldWipeDrawState *)
-INCLUDE_ASM(fldTimedEffectDraw); // _QWORD *fldTimedEffectDraw(fldTimedEffect *, char, float, char *, unsigned int)
-INCLUDE_ASM(fldTextureEffectRelease); // void fldTextureEffectRelease(fldTextureEffect *)
-INCLUDE_ASM(fldWipeInitStrokes); // void fldWipeInitStrokes(fldWipe *, _BYTE *, char)
-INCLUDE_ASM(fldWipeStrokeUpdate); // void fldWipeStrokeUpdate(fldWipeDrawState *, fldWipeLine *)
-INCLUDE_ASM(fldWipeStrokeDraw); // void fldWipeStrokeDraw(fldWipeDrawState *, fldWipeLine *)
-INCLUDE_ASM(fldWipeFillScreen); // void fldWipeFillScreen()
-INCLUDE_ASM(fldGetRecordSize); // __int64 fldGetRecordSize()
-INCLUDE_ASM(fldCaptureTargetUpdate); // void fldCaptureTargetUpdate(fldCaptureTarget *, long double)
-INCLUDE_ASM(fldFadeEffectDraw); // _QWORD *fldFadeEffectDraw(fldFadeEffect *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(fldFadeEffectRender); // void fldFadeEffectRender(void *arg, gfdTexture **pTexture)
-INCLUDE_ASM(fldWipeClothLoad); // gfdName *fldWipeClothLoad(gfdName **ppWork, long double arg)
-INCLUDE_ASM(fldLightEffectSetup); // __int64 fldLightEffectSetup(fldLightEffect *)
-INCLUDE_ASM(fldColorEffectInit); // __int64 fldColorEffectInit(fldColorEffect *)
-INCLUDE_ASM(fldCameraNodeActivate); // __int64 fldCameraNodeActivate(fldCameraActivateNode *)
-INCLUDE_ASM(fldCameraNodeUpdate); // void fldCameraNodeUpdate(fldCameraActivateNode *)
-INCLUDE_ASM(fldAnimEffectStart); // void fldAnimEffectStart(fldAnimEffect *)
-INCLUDE_ASM(fldSceneEffectIsIdle); // bool fldSceneEffectIsIdle(fldSceneEffect *)
-INCLUDE_ASM(fldCameraNodeTick); // void fldCameraNodeTick(fldCameraActivateNode *, __int16, float)
-INCLUDE_ASM(fldMeshEffectRelease); // void fldMeshEffectRelease(fldMeshEffect *)
-INCLUDE_ASM(fldStateEffectIsStarted); // bool fldStateEffectIsStarted(fldStateEffect *)
-INCLUDE_ASM(fldGetBufferSize); // __int64 fldGetBufferSize()
-INCLUDE_ASM(fldWipeLoad); // void fldWipeLoad()
-INCLUDE_ASM(fldWipeLoadCheck); // __int64 fldWipeLoadCheck()
-INCLUDE_ASM(fldWipeDrawInit); // void fldWipeDrawInit(fldWipeDraw_t *)
-INCLUDE_ASM(fldIsReady); // __int64 fldIsReady()
+INCLUDE_ASM(fldWipeDurationFrames);
+INCLUDE_ASM(fldWipeCapture);
+INCLUDE_ASM(fldWipeSetRenderState);
+INCLUDE_ASM(fldWipeQueueDraw);
+INCLUDE_ASM(fldWipeBrushLoad);
+INCLUDE_ASM(fldWipeBrushLoadA);
+INCLUDE_ASM(fldWipeBrushLoadB);
+INCLUDE_ASM(fldWipeBrushPakPoll);
+INCLUDE_ASM(fldWipeClearFill);
+INCLUDE_ASM(fldWipeStartIn);
+INCLUDE_ASM(fldWipeStartOut);
+INCLUDE_ASM(fldEffectIsIdle);
+INCLUDE_ASM(fldWipeDraw);
+INCLUDE_ASM(fldTimedEffectDraw);
+INCLUDE_ASM(fldTextureEffectRelease);
+INCLUDE_ASM(fldWipeInitStrokes);
+INCLUDE_ASM(fldWipeStrokeUpdate);
+INCLUDE_ASM(fldWipeStrokeDraw);
+INCLUDE_ASM(fldWipeFillScreen);
+INCLUDE_ASM(fldGetRecordSize);
+INCLUDE_ASM(fldCaptureTargetUpdate);
+INCLUDE_ASM(fldFadeEffectDraw);
+INCLUDE_ASM(fldFadeEffectRender);
+INCLUDE_ASM(fldWipeClothLoad);
+INCLUDE_ASM(fldLightEffectSetup);
+s64 fldColorEffectInit(fldColorEffect * a0)
+{
+    a0->color = 0xFF000000;
+    return (s64)a0;
+}
+
+INCLUDE_ASM(fldCameraNodeActivate);
+INCLUDE_ASM(fldCameraNodeUpdate);
+INCLUDE_ASM(fldAnimEffectStart);
+bool fldSceneEffectIsIdle(fldSceneEffect * a0)
+{
+    return (a0->flags & 2) == 0;
+}
+
+INCLUDE_ASM(fldCameraNodeTick);
+INCLUDE_ASM(fldMeshEffectRelease);
+bool fldStateEffectIsStarted(fldStateEffect * a0)
+{
+    return a0->state > 1;
+}
+
+INCLUDE_ASM(fldGetBufferSize);
+INCLUDE_ASM(fldWipeLoad);
+INCLUDE_ASM(fldWipeLoadCheck);
+INCLUDE_ASM(fldWipeDrawInit);
+s64 fldIsReady()
+{
+    return 1;
+}

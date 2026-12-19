@@ -1,12 +1,29 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdMorph.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/graphics/gfdObject.h"
+#include "target/core/src/utility/gfdName.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
-INCLUDE_ASM(gfdMorphControllerRelease); // void gfdMorphControllerRelease(gfdMorphController *pMorphCtrl)
-INCLUDE_ASM(gfdMorphControllerClone); // gfdMorphController *gfdMorphControllerClone(gfdMorphController *pSrc)
-INCLUDE_ASM(gfdMorphControllerStreamRead); // void *gfdMorphControllerStreamRead(gfdStream *pStream)
-INCLUDE_ASM(gfdMorphControllerStreamWrite); // int gfdMorphControllerStreamWrite(gfdStream *pStream, gfdMorphWeightStream *)
-INCLUDE_ASM(gfdMorphTargetRelease); // __int64 gfdMorphTargetRelease(gfdMorphTarget *)
-INCLUDE_ASM(gfdMorphTargetSetInitialShape); // __int64 gfdMorphTargetSetInitialShape(gfdMorphTarget *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(gfdMorphTargetStreamRead); // gfdMorphTarget *gfdMorphTargetStreamRead(gfdStream *)
-INCLUDE_ASM(gfdMorphTargetStreamWrite); // __int64 gfdMorphTargetStreamWrite(gfdStream *, gfdMorphTarget *)
-INCLUDE_ASM(gfdMorphTargetAddRef); // __int64 gfdMorphTargetAddRef(gfdMorphTarget *)
+void gfdMorphControllerRelease(gfdMorphController *pMorphCtrl)
+{
+    gfdObjectSetNode((gfdObject *)pMorphCtrl, NULL);
+    if (pMorphCtrl->pWeights != 0) {
+        gfdMemFree((void *)pMorphCtrl->pWeights);
+    }
+    if (pMorphCtrl->pBuffer != 0) {
+        gfdMemFree((void *)pMorphCtrl->pBuffer);
+    }
+    gfdNameClear((gfdName *)(pMorphCtrl + 1));
+    gfdChipFree(pMorphCtrl);
+}
+
+INCLUDE_ASM(gfdMorphControllerClone);
+INCLUDE_ASM(gfdMorphControllerStreamRead);
+INCLUDE_ASM(gfdMorphControllerStreamWrite);
+INCLUDE_ASM(gfdMorphTargetRelease);
+INCLUDE_ASM(gfdMorphTargetSetInitialShape);
+INCLUDE_ASM(gfdMorphTargetStreamRead);
+INCLUDE_ASM(gfdMorphTargetStreamWrite);
+INCLUDE_ASM(gfdMorphTargetAddRef);

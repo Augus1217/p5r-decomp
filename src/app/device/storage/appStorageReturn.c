@@ -1,32 +1,66 @@
 #include "include_asm.h"
 #include "app/device/storage/appStorageReturn.h"
+#include "app/device/storage/appStorage.h"
 
-INCLUDE_ASM(appStorageSlotSaveStart); // __int64 appStorageSlotSaveStart(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(appStorageSlotSavePoll); // __int64 appStorageSlotSavePoll(__int64 a1)
-INCLUDE_ASM(appStorageSlotEraseStart); // __int64 appStorageSlotEraseStart(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(appStorageSlotErasePoll); // __int64 appStorageSlotErasePoll(__int64 a1)
-INCLUDE_ASM(appStorageSlotEraseGetResult); // __int64 appStorageSlotEraseGetResult(__int64 a1, __int64 a2)
-INCLUDE_ASM(appStorageMountBegin); // __int64 appStorageMountBegin()
-s64 appStorageMountPoll()
+INCLUDE_ASM(appStorageSlotSaveStart);
+INCLUDE_ASM(appStorageSlotSavePoll);
+INCLUDE_ASM(appStorageSlotEraseStart);
+INCLUDE_ASM(appStorageSlotErasePoll);
+#ifdef NON_MATCHING
+// 17/21 words differ
+s32 appStorageSlotEraseGetResult(s64 a1, s64 a2)
+{
+    u32 slot = a2;
+    appStorageDeviceGetUserData_ret_t *userData = appStorageDeviceGetUserData((appStorageDevice_s *)a1);
+
+    if (((u8)userData->flags & 2) == 0)
+    {
+        return -4;
+    }
+    switch (((s32 *)userData->extra)[56 * slot])
+    {
+    case 1:
+        return 1;
+    case -1:
+        return -2;
+    default:
+        return -4;
+    }
+}
+
+#else
+INCLUDE_ASM(appStorageSlotEraseGetResult);
+#endif
+
+INCLUDE_ASM(appStorageMountBegin);
+
+s32 appStorageMountPoll()
 {
     return 1;
 }
-INCLUDE_ASM(appStorageStartupBegin); // __int64 appStorageStartupBegin()
-s64 appStorageStartupPoll()
+
+INCLUDE_ASM(appStorageStartupBegin);
+
+s32 appStorageStartupPoll()
 {
     return 1;
 }
-INCLUDE_ASM(appStubReturnFalse); // __int64 appStubReturnFalse()
+
+INCLUDE_ASM(appStubReturnFalse);
+
 s64 appStubReturnTrue()
 {
     return 1;
 }
-INCLUDE_ASM(gameStubReturnZero); // __int64 gameStubReturnZero()
-INCLUDE_ASM(gameStubReturnNull); // __int64 gameStubReturnNull()
+
+INCLUDE_ASM(gameStubReturnZero);
+INCLUDE_ASM(gameStubReturnNull);
+
 s64 gameStubReturnOne()
 {
     return 1;
 }
-INCLUDE_ASM(gameStubReturnNone); // __int64 gameStubReturnNone()
-INCLUDE_ASM(appClearDeviceFlag); // void appClearDeviceFlag()
-INCLUDE_ASM(_ZN16appDeviceKeyMenuD1Ev); // unsigned int *appDeviceKeyMenu::~appDeviceKeyMenu(appDeviceKeyMenu *)
+
+INCLUDE_ASM(gameStubReturnNone);
+INCLUDE_ASM(appClearDeviceFlag);
+INCLUDE_ASM(_ZN16appDeviceKeyMenuD1Ev);

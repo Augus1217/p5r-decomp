@@ -1,24 +1,83 @@
 #include "include_asm.h"
 #include "app/field/fldSupport.h"
+#include "app/system/font/mesGreeting.h"
+#include "app/system/font/mesAssist.h"
+#include "app/sound/soundApp.h"
+#include "app/field/fldLocal_3.h"
 
-INCLUDE_ASM(fldSupportStart); // gfdTask *fldSupportStart(gfdTask *)
-INCLUDE_ASM(fldSupportUpdate); // __int64 fldSupportUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldSupportShutdown); // void fldSupportShutdown(gfdTask *id)
-INCLUDE_ASM(fldSupportSetEnable); // void fldSupportSetEnable(gfdTask *id, char flag)
-INCLUDE_ASM(fldSupportStopReport); // void fldSupportStopReport()
-INCLUDE_ASM(fldGreetingMessageStop); // void fldGreetingMessageStop()
-INCLUDE_ASM(fldGreetingMessageEnd); // void fldGreetingMessageEnd()
-INCLUDE_ASM(fldItfCallThunk); // __int64 fldItfCallThunk()
-INCLUDE_ASM(fldMessageReset); // void fldMessageReset()
-INCLUDE_ASM(fldMesStopAssist); // void fldMesStopAssist()
-INCLUDE_ASM(fldTaskSetFlag); // __int64 fldTaskSetFlag(gfdTask *, _QWORD)
-INCLUDE_ASM(fldTaskAccumulate); // float fldTaskAccumulate(gfdTask *a1, float result)
-INCLUDE_ASM(fldProcGreetingSetRequest); // __int64 fldProcGreetingSetRequest(gfdTask *, _QWORD, _QWORD)
-INCLUDE_ASM(fldSetParams); // __int64 fldSetParams(gfdTask *, _QWORD, _QWORD, float)
-INCLUDE_ASM(fldSupportMsgRequest); // __int64 fldSupportMsgRequest(gfdTask *result, __int16 a2, int a3, char a4)
-INCLUDE_ASM(fldEnemyCheckPathValid); // bool fldEnemyCheckPathValid(gfdTask *a1)
-INCLUDE_ASM(fldSetReportValue); // __int64 fldSetReportValue(gfdTask *result, __int16 a2)
-INCLUDE_ASM(fldLatchUpdate); // __int64 fldLatchUpdate(gfdTask *result)
-INCLUDE_ASM(fldTaskGetHighFlags); // __int64 fldTaskGetHighFlags(gfdTask *a1)
-INCLUDE_ASM(fldTaskGetLastValue); // __int64 fldTaskGetLastValue(gfdTask *a1)
-INCLUDE_ASM(fldGetValueBonus); // __int64 fldGetValueBonus(__int64 a1, __int64 a2)
+INCLUDE_ASM(fldSupportStart);
+INCLUDE_ASM(fldSupportUpdate);
+INCLUDE_ASM(fldSupportShutdown);
+INCLUDE_ASM(fldSupportSetEnable);
+INCLUDE_ASM(fldSupportStopReport);
+void fldGreetingMessageStop(void)
+{
+    if (mesChkStateMessageGreeting()) {
+        mesStopMessageGreeting();
+        mesResetMessageGreeting();
+    }
+}
+
+void fldGreetingMessageEnd(void)
+{
+    if (mesChkStateMessageGreeting()) {
+        itfMesAssistEnd();
+        mesResetMessageGreeting();
+    }
+}
+
+INCLUDE_ASM(fldItfCallThunk);
+void fldMessageReset(void)
+{
+    if (mesChkStateMessageAssist()) {
+        mesStopMessageAssist();
+        mesResetMessageAssist();
+        if (soundAppPlayerGetTime(1) & 1) {
+            soundAppStopGroup2(1);
+        }
+    }
+    if (mesChkStateMessageGreeting()) {
+        mesStopMessageGreeting();
+        mesResetMessageGreeting();
+    }
+}
+
+void fldMesStopAssist(void)
+{
+    if (mesChkStateMessageAssist()) {
+        mesStopMessageAssist();
+        mesResetMessageAssist();
+        if (soundAppPlayerGetTime(1) & 1) {
+            soundAppStopGroup2(1);
+        }
+    }
+    if (mesChkStateMessageGreeting()) {
+        itfMesAssistEnd();
+        mesResetMessageGreeting();
+    }
+}
+
+INCLUDE_ASM(fldTaskSetFlag);
+INCLUDE_ASM(fldTaskAccumulate);
+INCLUDE_ASM(fldProcGreetingSetRequest);
+INCLUDE_ASM(fldSetParams);
+INCLUDE_ASM(fldSupportMsgRequest);
+INCLUDE_ASM(fldEnemyCheckPathValid);
+INCLUDE_ASM(fldSetReportValue);
+INCLUDE_ASM(fldLatchUpdate);
+INCLUDE_ASM(fldTaskGetHighFlags);
+INCLUDE_ASM(fldTaskGetLastValue);
+#ifdef NON_MATCHING
+// 2/11 words differ
+s32 fldGetValueBonus(s64 a1, s64 a2)
+{
+    u32 value = a2;
+    if (fldLocalCheckTBoxOpenFlag(a1) & 1) {
+        return value + 100;
+    }
+    return value;
+}
+
+#else
+INCLUDE_ASM(fldGetValueBonus);
+#endif

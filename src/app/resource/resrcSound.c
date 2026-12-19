@@ -1,39 +1,266 @@
 #include "include_asm.h"
 #include "app/resource/resrcSound.h"
+#include "app/resource/resrcApp.h"
+#include "app/field/fldProperty.h"
+#include "app/sound/soundApp.h"
 
-INCLUDE_ASM(resrcSoundGetPartyMotionSeBankID); // int resrcSoundGetPartyMotionSeBankID(int searchid)
-INCLUDE_ASM(resrcSoundFreePartyMotionSeBankID); // char resrcSoundFreePartyMotionSeBankID(int bankid)
-INCLUDE_ASM(resrcSoundGetEnemyMotionSeBankID); // __int64 resrcSoundGetEnemyMotionSeBankID(__int64 a1, __int64 a2)
-INCLUDE_ASM(resrcSoundSlotAddRef); // __int64 resrcSoundSlotAddRef(__int64 a1)
-INCLUDE_ASM(resrcSoundFreeEnemyMotionSeBankId); // int resrcSoundFreeEnemyMotionSeBankId(int bankId)
-INCLUDE_ASM(resrcSoundCreatePlayer); // void resrcSoundCreatePlayer(appResrcUnit *pRes, int playerID, int type, int bank)
-INCLUDE_ASM(resrcSoundGetPlayer); // sndAppPlayer *resrcSoundGetPlayer(appResrcUnit *pRes, int playerID)
-INCLUDE_ASM(resrcSoundRemovePlayer); // _QWORD *resrcSoundRemovePlayer(appResrcUnit *result, int)
-INCLUDE_ASM(resrcSoundRemoveAllPlayer); // gfdItemArray *resrcSoundRemoveAllPlayer(appResrcUnit *)
-INCLUDE_ASM(resrcSoundUpdatePlayer); // __int64 resrcSoundUpdatePlayer(appResrcUnit *result)
-INCLUDE_ASM(resrcSoundPlayerSetupNode); // bool resrcSoundPlayerSetupNode(appResrcUnit *, __int64)
-INCLUDE_ASM(resrcSoundPayerPlay); // void resrcSoundPayerPlay(appResrcUnit *pRes, int playerID, int cueID, unsigned int flag)
-INCLUDE_ASM(resrcSoundPlayerFadeOut); // void resrcSoundPlayerFadeOut(appResrcUnit *, int, int)
-INCLUDE_ASM(resrcSoundPayerStop); // __int64 resrcSoundPayerStop(appResrcUnit *, int)
-INCLUDE_ASM(resrcSoundPayerCheckPlay); // __int64 resrcSoundPayerCheckPlay(appResrcUnit *, int)
-INCLUDE_ASM(resrcSoundPlayerPrepare); // void resrcSoundPlayerPrepare(appResrcUnit *pRes, int playerID, int cueID, int flag)
-INCLUDE_ASM(resrcSoundPlayerCheckPrepare); // __int64 resrcSoundPlayerCheckPrepare(appResrcUnit *, int)
-INCLUDE_ASM(resrcSoundUpdateHandles); // __int64 resrcSoundUpdateHandles(resrcSoundHold *, int)
-INCLUDE_ASM(resrcSoundPlayerSetSelectorLabel); // void resrcSoundPlayerSetSelectorLabel(appResrcUnit *, int, char *, char *)
-INCLUDE_ASM(resrcSoundPlayerSetAisac); // __int64 resrcSoundPlayerSetAisac(appResrcUnit *, int, unsigned int, float)
-INCLUDE_ASM(resrcSoundMeshLinkSe); // appResrcUnit *resrcSoundMeshLinkSe(appResrcUnit *result, __int64 a2, __int16 a3)
-INCLUDE_ASM(resrcSoundMeshUnlinkSe); // void resrcSoundMeshUnlinkSe(__int64 a1)
-INCLUDE_ASM(resrcSoundMotionSeUpdate); // void resrcSoundMotionSeUpdate(appResrcUnit *)
-INCLUDE_ASM(resrcSoundEnvSetup); // __int64 resrcSoundEnvSetup(gfdTask *)
-INCLUDE_ASM(resrcSoundEnvPlayerDestroyAll); // sndAppPlayer *resrcSoundEnvPlayerDestroyAll(resrcSoundEnv *)
-INCLUDE_ASM(resrcSoundEnvPlayerUpdate); // void resrcSoundEnvPlayerUpdate(resrcSoundEnvPlayer *)
-INCLUDE_ASM(resrcSoundFieldEnvUpdate); // void resrcSoundFieldEnvUpdate(resrcSoundEnv2 *)
-INCLUDE_ASM(resrcSoundCharPlayerDestroyAll); // __int64 resrcSoundCharPlayerDestroyAll(gfdTask *)
-INCLUDE_ASM(resrcSoundBgEnvPlayUpdate_pntHit); // void resrcSoundBgEnvPlayUpdate_pntHit(resrcSoundBgEnvPoint *, __int64, float *, __int64, char)
-INCLUDE_ASM(resrcSoundBgEnvPlayUpdate_lineHit); // void resrcSoundBgEnvPlayUpdate_lineHit(resrcSoundBgEnvLine *, int dataIndex, _VmathVector3 *pListenerPos, _VmathVector3 *pListenerDir, char force_stop)
-INCLUDE_ASM(resrcSoundBgEnvPlayUpdatePlayerHit); // __int64 resrcSoundBgEnvPlayUpdatePlayerHit(resrcSoundBgEnvPlayer *, resrcSoundBgEnvPoint *, resrcSoundListenerPos *, __int64, char)
-INCLUDE_ASM(resrcSoundSeStopById); // __int64 resrcSoundSeStopById(resrcSoundHoldStop *, int, int, char *, char *)
-INCLUDE_ASM(resrcSoundSePlayById); // __int64 resrcSoundSePlayById(resrcSoundHoldPlay *, int, int, char *, char *)
-INCLUDE_ASM(resrcSndBgenvTaskCreate); // __int64 resrcSndBgenvTaskCreate(gfdTask *, resrcSoundPlayerRef *)
-INCLUDE_ASM(bgenvUpdate); // __int64 bgenvUpdate(gfdTask *, float)
-INCLUDE_ASM(bgenvShutdown); // void bgenvShutdown(gfdTask *id)
+INCLUDE_ASM(resrcSoundGetPartyMotionSeBankID);
+INCLUDE_ASM(resrcSoundFreePartyMotionSeBankID);
+INCLUDE_ASM(resrcSoundGetEnemyMotionSeBankID);
+INCLUDE_ASM(resrcSoundSlotAddRef);
+INCLUDE_ASM(resrcSoundFreeEnemyMotionSeBankId);
+INCLUDE_ASM(resrcSoundCreatePlayer);
+sndAppPlayer *resrcSoundGetPlayer(appResrcUnit *pRes, s32 playerID)
+{
+    gfdItemArray *pPlayers = pRes->pSndPlayer;
+    u64 count = (u32)pPlayers->count;
+    s64 element;
+    u8 *pItem;
+    sndAppPlayer *pPlayer;
+
+    if ((s32)count < 1) {
+        return NULL;
+    }
+    element = pPlayers->element;
+    pItem = (u8 *)pPlayers->buffer;
+    while (1) {
+        pPlayer = *(sndAppPlayer **)pItem;
+        if (pPlayer->playerID == playerID) {
+            break;
+        }
+        pItem += element;
+        if (!--count) {
+            return NULL;
+        }
+    }
+    return pPlayer;
+}
+
+INCLUDE_ASM(resrcSoundRemovePlayer);
+INCLUDE_ASM(resrcSoundRemoveAllPlayer);
+INCLUDE_ASM(resrcSoundUpdatePlayer);
+INCLUDE_ASM(resrcSoundPlayerSetupNode);
+#ifdef NON_MATCHING
+// 1/17 words differ
+void resrcSoundPayerPlay(appResrcUnit *pRes, s32 playerID, s32 cueID, u32 flag)
+{
+    gfdItemArray *pPlayers = pRes->pSndPlayer;
+    u64 count = (u32)pPlayers->count;
+    s64 element;
+    u8 *pItem;
+    sndAppPlayer *pPlayer;
+
+    if ((s32)count < 1) {
+        soundAppPlayerPlay(NULL, cueID, flag);
+    } else {
+        element = pPlayers->element;
+        pItem = (u8 *)pPlayers->buffer;
+        while (1) {
+            pPlayer = *(sndAppPlayer **)pItem;
+            if (pPlayer->playerID == playerID) {
+                break;
+            }
+            pItem += element;
+            if (!--count) {
+                pPlayer = NULL;
+                break;
+            }
+        }
+        soundAppPlayerPlay(pPlayer, cueID, flag);
+    }
+}
+#else
+INCLUDE_ASM(resrcSoundPayerPlay);
+#endif
+
+void resrcSoundPlayerFadeOut(appResrcUnit *pRes, s32 playerID, s32 fadeoutTime)
+{
+    gfdItemArray *pPlayers = pRes->pSndPlayer;
+    u64 count = (u32)pPlayers->count;
+    s64 element;
+    u8 *pItem;
+    sndAppPlayer *pPlayer;
+
+    if ((s32)count < 1) {
+        pPlayer = NULL;
+    } else {
+        element = pPlayers->element;
+        pItem = (u8 *)pPlayers->buffer;
+        while (1) {
+            pPlayer = *(sndAppPlayer **)pItem;
+            if (pPlayer->playerID == playerID) {
+                break;
+            }
+            pItem += element;
+            if (!--count) {
+                pPlayer = NULL;
+                break;
+            }
+        }
+    }
+    soundAppPlayerFadeOut(pPlayer, fadeoutTime);
+}
+
+s64 resrcSoundPayerStop(appResrcUnit *pRes, s32 playerID)
+{
+    gfdItemArray *pPlayers = pRes->pSndPlayer;
+    u64 count = (u32)pPlayers->count;
+    s64 element;
+    u8 *pItem;
+    sndAppPlayer *pPlayer;
+
+    if ((s32)count < 1) {
+        pPlayer = NULL;
+    } else {
+        element = pPlayers->element;
+        pItem = (u8 *)pPlayers->buffer;
+        while (1) {
+            pPlayer = *(sndAppPlayer **)pItem;
+            if (pPlayer->playerID == playerID) {
+                break;
+            }
+            pItem += element;
+            if (!--count) {
+                pPlayer = NULL;
+                break;
+            }
+        }
+    }
+    return (s64)soundAppPlayerStop(pPlayer);
+}
+
+s64 resrcSoundPayerCheckPlay(appResrcUnit *pRes, s32 playerID)
+{
+    gfdItemArray *pPlayers = pRes->pSndPlayer;
+    u64 count = (u32)pPlayers->count;
+    s64 element;
+    u8 *pItem;
+    sndAppPlayer *pPlayer;
+
+    if ((s32)count < 1) {
+        pPlayer = NULL;
+    } else {
+        element = pPlayers->element;
+        pItem = (u8 *)pPlayers->buffer;
+        while (1) {
+            pPlayer = *(sndAppPlayer **)pItem;
+            if (pPlayer->playerID == playerID) {
+                break;
+            }
+            pItem += element;
+            if (!--count) {
+                pPlayer = NULL;
+                break;
+            }
+        }
+    }
+    return soundAppPlayerCheckPlay(pPlayer);
+}
+
+#ifdef NON_MATCHING
+// 1/17 words differ
+void resrcSoundPlayerPrepare(appResrcUnit *pRes, s32 playerID, s32 cueID, s32 flag)
+{
+    gfdItemArray *pPlayers = pRes->pSndPlayer;
+    u64 count = (u32)pPlayers->count;
+    s64 element;
+    u8 *pItem;
+    soundAppPlayerPrepareRequest *pRequest;
+
+    if ((s32)count < 1) {
+        soundAppPlayerPrepare(NULL, cueID, flag);
+    } else {
+        element = pPlayers->element;
+        pItem = (u8 *)pPlayers->buffer;
+        while (1) {
+            pRequest = *(soundAppPlayerPrepareRequest **)pItem;
+            if (pRequest->soundAppPlayerId == playerID) {
+                break;
+            }
+            pItem += element;
+            if (!--count) {
+                pRequest = NULL;
+                break;
+            }
+        }
+        soundAppPlayerPrepare(pRequest, cueID, flag);
+    }
+}
+#else
+INCLUDE_ASM(resrcSoundPlayerPrepare);
+#endif
+
+s64 resrcSoundPlayerCheckPrepare(appResrcUnit *pRes, s32 playerID)
+{
+    gfdItemArray *pPlayers = pRes->pSndPlayer;
+    u64 count = (u32)pPlayers->count;
+    s64 element;
+    u8 *pItem;
+    soundAppPlayerSource *pPlayer;
+
+    if ((s32)count < 1) {
+        pPlayer = NULL;
+    } else {
+        element = pPlayers->element;
+        pItem = (u8 *)pPlayers->buffer;
+        while (1) {
+            pPlayer = *(soundAppPlayerSource **)pItem;
+            if (pPlayer->playerID == playerID) {
+                break;
+            }
+            pItem += element;
+            if (!--count) {
+                pPlayer = NULL;
+                break;
+            }
+        }
+    }
+    return soundAppPlayerIsPlaying(pPlayer);
+}
+
+INCLUDE_ASM(resrcSoundUpdateHandles);
+INCLUDE_ASM(resrcSoundPlayerSetSelectorLabel);
+s64 resrcSoundPlayerSetAisac(appResrcUnit *pRes, s32 playerID, u32 a2, f32 a3)
+{
+    gfdItemArray *pPlayers = pRes->pSndPlayer;
+    u64 count = (u32)pPlayers->count;
+    s64 element;
+    u8 *pItem;
+    soundAppPlayerSource *pPlayer;
+
+    if ((s32)count < 1) {
+        pPlayer = NULL;
+    } else {
+        element = pPlayers->element;
+        pItem = (u8 *)pPlayers->buffer;
+        while (1) {
+            pPlayer = *(soundAppPlayerSource **)pItem;
+            if (pPlayer->playerID == playerID) {
+                break;
+            }
+            pItem += element;
+            if (!--count) {
+                pPlayer = NULL;
+                break;
+            }
+        }
+    }
+    return soundAppPlayerSetAisac(pPlayer, a2);
+}
+
+INCLUDE_ASM(resrcSoundMeshLinkSe);
+INCLUDE_ASM(resrcSoundMeshUnlinkSe);
+INCLUDE_ASM(resrcSoundMotionSeUpdate);
+INCLUDE_ASM(resrcSoundEnvSetup);
+INCLUDE_ASM(resrcSoundEnvPlayerDestroyAll);
+INCLUDE_ASM(resrcSoundEnvPlayerUpdate);
+INCLUDE_ASM(resrcSoundFieldEnvUpdate);
+INCLUDE_ASM(resrcSoundCharPlayerDestroyAll);
+INCLUDE_ASM(resrcSoundBgEnvPlayUpdate_pntHit);
+INCLUDE_ASM(resrcSoundBgEnvPlayUpdate_lineHit);
+INCLUDE_ASM(resrcSoundBgEnvPlayUpdatePlayerHit);
+INCLUDE_ASM(resrcSoundSeStopById);
+INCLUDE_ASM(resrcSoundSePlayById);
+INCLUDE_ASM(resrcSndBgenvTaskCreate);
+INCLUDE_ASM(bgenvUpdate);
+INCLUDE_ASM(bgenvShutdown);

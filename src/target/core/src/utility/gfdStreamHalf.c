@@ -1,43 +1,112 @@
 #include "include_asm.h"
 #include "target/core/src/utility/gfdStreamHalf.h"
+#include "target/core/src/utility/gfdStream.h"
 
-INCLUDE_ASM(gfdStreamReadU16s); // __int64 gfdStreamReadU16s(gfdStream *a1, _WORD *a2)
-INCLUDE_ASM(gfdStreamWriteU16s); // __int64 gfdStreamWriteU16s(gfdStream *a1, unsigned __int16 *a2)
-INCLUDE_ASM(gfdHalfTransformDist); // float gfdHalfTransformDist(struct gfdHalfTransform *a, struct gfdHalfTransform *b)
-INCLUDE_ASM(gfdHalfTransformSlerp); // void gfdHalfTransformSlerp(gfdHalfTransformOut *a1, gfdHalfTransform *a2, gfdHalfTransform *a3, float a4)
-INCLUDE_ASM(gfdHalfTransformSlerpFloats); // float gfdHalfTransformSlerpFloats(float *a1, gfdHalfTransform *a2, gfdHalfTransform *a3, float a4)
-INCLUDE_ASM(gfdFloatBlockFromHalf); // unsigned int *gfdFloatBlockFromHalf(gfdFloatBlock *, gfdHalfTransform *)
-INCLUDE_ASM(gfdStreamReadU16Table); // __int64 gfdStreamReadU16Table(gfdStream *a1, _WORD *a2)
-INCLUDE_ASM(gfdStreamWriteU16Table); // __int64 gfdStreamWriteU16Table(gfdStream *a1, unsigned __int16 *a2)
-INCLUDE_ASM(gfdHalfPoseDistance); // float gfdHalfPoseDistance(gfdHalfTransform *, gfdHalfTransform *)
-INCLUDE_ASM(gfdHalfVec3Lerp); // _WORD *gfdHalfVec3Lerp(gfdHalfVec3 *, gfdVec3Half *, gfdVec3Half *, float)
-INCLUDE_ASM(gfdVec3LerpFromHalf); // float gfdVec3LerpFromHalf(gfdEPLVector3 *, gfdVec3Half *, gfdVec3Half *, float)
-INCLUDE_ASM(gfdVec3HalfLoad); // unsigned int *gfdVec3HalfLoad(struct gfdVec3Float *dst, struct gfdVec3Half *src)
-INCLUDE_ASM(gfdStreamReadUInt16Vec3); // __int64 gfdStreamReadUInt16Vec3(gfdStream *a1, _WORD *a2)
-INCLUDE_ASM(gfdStreamWriteUInt16Vec3); // __int64 gfdStreamWriteUInt16Vec3(gfdStream *a1, unsigned __int16 *a2)
-INCLUDE_ASM(gfdVec3HalfDistance); // float gfdVec3HalfDistance(struct gfdVec3Half *a, struct gfdVec3Half *b)
-INCLUDE_ASM(gfdQuatHalfSlerp); // void gfdQuatHalfSlerp(struct gfdQuatHalfDst *dst, struct gfdQuatHalf *a, struct gfdQuatHalf *b, float t)
-INCLUDE_ASM(gfdQuatHalfSlerpFloat); // float gfdQuatHalfSlerpFloat(struct gfdQuatFloat *dst, struct gfdQuatHalf *a, struct gfdQuatHalf *b, float t)
-INCLUDE_ASM(gfdQuatHalfLoad); // unsigned int *gfdQuatHalfLoad(struct gfdQuatFloat *dst, struct gfdQuatHalf *src)
-INCLUDE_ASM(gfdStreamReadUInt16Vec4); // __int64 gfdStreamReadUInt16Vec4(gfdStream *a1, _WORD *a2)
-INCLUDE_ASM(gfdStreamWriteUInt16Vec4); // __int64 gfdStreamWriteUInt16Vec4(gfdStream *a1, unsigned __int16 *a2)
-INCLUDE_ASM(gfdQuatHalfAngle); // float gfdQuatHalfAngle(void *)
-INCLUDE_ASM(gfdVec3HalfLerp); // unsigned __int16 *gfdVec3HalfLerp(struct gfdVec3Half *dst, struct gfdVec3Half *a, struct gfdVec3Half *b, float t)
-INCLUDE_ASM(gfdVec3HalfLerpFloat); // float gfdVec3HalfLerpFloat(gfdEPLVector3 *, gfdVec3Half *, gfdVec3Half *, float)
-INCLUDE_ASM(gfdVec3HalfLoadCopy); // unsigned int *gfdVec3HalfLoadCopy(struct gfdVec3Float *dst, struct gfdVec3Half *src)
-INCLUDE_ASM(gfdStreamReadUInt16Vec3Copy); // __int64 gfdStreamReadUInt16Vec3Copy(gfdStream *a1, _WORD *a2)
-INCLUDE_ASM(gfdStreamWriteUInt16Vec3Copy); // __int64 gfdStreamWriteUInt16Vec3Copy(gfdStream *a1, unsigned __int16 *a2)
-INCLUDE_ASM(gfdVec3HalfDistanceCopy); // float gfdVec3HalfDistanceCopy(struct gfdVec3Half *a, struct gfdVec3Half *b)
-INCLUDE_ASM(gfdHalfPairLerp); // unsigned __int16 *gfdHalfPairLerp(struct gfdHalfPairDst *dst, struct gfdHalfPair *a, struct gfdHalfPair *b, float t)
-INCLUDE_ASM(gfdHalfPairLerpFloat); // void gfdHalfPairLerpFloat(struct gfdHalfPairFloat *dst, struct gfdHalfPair *a, struct gfdHalfPair *b, float t)
-INCLUDE_ASM(gfdHalfPairLoad); // unsigned int *gfdHalfPairLoad(struct gfdHalfPairPacked *dst, struct gfdHalfPair *src)
-INCLUDE_ASM(gfdStreamReadUInt16Pair); // __int64 gfdStreamReadUInt16Pair(gfdStream *a1, _WORD *a2)
-INCLUDE_ASM(gfdStreamWriteUInt16Array6); // __int64 gfdStreamWriteUInt16Array6(gfdStream *a1, unsigned __int16 *a2)
-INCLUDE_ASM(gfdHalfPointDistance); // float gfdHalfPointDistance(gfdHalfPair *, gfdHalfPair *)
-INCLUDE_ASM(gfdPoseHalfBlend); // void gfdPoseHalfBlend(gfdPoseHalf *out, gfdPoseHalf *a, gfdPoseHalf *b, float t)
-INCLUDE_ASM(gfdPoseBlend); // void gfdPoseBlend(gfdTransformStream *, gfdPoseHalf *, gfdPoseHalf *, float)
-INCLUDE_ASM(gfdPoseHalfToFloat); // unsigned int *gfdPoseHalfToFloat(gfdFloatVec *, gfdPoseHalf *)
-INCLUDE_ASM(gfdStreamReadUInt16Array7); // __int64 gfdStreamReadUInt16Array7(gfdStream *a1, _WORD *a2)
-INCLUDE_ASM(gfdStreamWriteUInt16Array7); // __int64 gfdStreamWriteUInt16Array7(gfdStream *a1, unsigned __int16 *a2)
-INCLUDE_ASM(gfdPoseHalfDistance); // float gfdPoseHalfDistance(gfdPoseHalf *a, gfdPoseHalf *b)
-INCLUDE_ASM(gfdQuatSlerp); // void gfdQuatSlerp(gfdFadeRect *, gfdFadeRect *, gfdFadeRect *, float)
+INCLUDE_ASM(gfdStreamReadU16s);
+s64 gfdStreamWriteU16s(gfdStream *a1, u16 *a2)
+{
+    u32 size = gfdStreamWriteUInt16(a1, a2[0]);
+    size += gfdStreamWriteUInt16(a1, a2[1]);
+    size += gfdStreamWriteUInt16(a1, a2[2]);
+    size += gfdStreamWriteUInt16(a1, a2[3]);
+    size += gfdStreamWriteUInt16(a1, a2[4]);
+    size += gfdStreamWriteUInt16(a1, a2[5]);
+    size += gfdStreamWriteUInt16(a1, a2[6]);
+    return size;
+}
+
+INCLUDE_ASM(gfdHalfTransformDist);
+INCLUDE_ASM(gfdHalfTransformSlerp);
+INCLUDE_ASM(gfdHalfTransformSlerpFloats);
+INCLUDE_ASM(gfdFloatBlockFromHalf);
+INCLUDE_ASM(gfdStreamReadU16Table);
+s64 gfdStreamWriteU16Table(gfdStream *a1, u16 *a2)
+{
+    u32 size = gfdStreamWriteUInt16(a1, a2[0]);
+    size += gfdStreamWriteUInt16(a1, a2[1]);
+    size += gfdStreamWriteUInt16(a1, a2[2]);
+    size += gfdStreamWriteUInt16(a1, a2[3]);
+    size += gfdStreamWriteUInt16(a1, a2[4]);
+    size += gfdStreamWriteUInt16(a1, a2[5]);
+    size += gfdStreamWriteUInt16(a1, a2[6]);
+    size += gfdStreamWriteUInt16(a1, a2[7]);
+    size += gfdStreamWriteUInt16(a1, a2[8]);
+    size += gfdStreamWriteUInt16(a1, a2[9]);
+    return size;
+}
+
+INCLUDE_ASM(gfdHalfPoseDistance);
+INCLUDE_ASM(gfdHalfVec3Lerp);
+INCLUDE_ASM(gfdVec3LerpFromHalf);
+INCLUDE_ASM(gfdVec3HalfLoad);
+INCLUDE_ASM(gfdStreamReadUInt16Vec3);
+s64 gfdStreamWriteUInt16Vec3(gfdStream *a1, u16 *a2)
+{
+    u32 size = gfdStreamWriteUInt16(a1, a2[0]);
+    size += gfdStreamWriteUInt16(a1, a2[1]);
+    size += gfdStreamWriteUInt16(a1, a2[2]);
+    return size;
+}
+
+INCLUDE_ASM(gfdVec3HalfDistance);
+INCLUDE_ASM(gfdQuatHalfSlerp);
+INCLUDE_ASM(gfdQuatHalfSlerpFloat);
+INCLUDE_ASM(gfdQuatHalfLoad);
+INCLUDE_ASM(gfdStreamReadUInt16Vec4);
+s64 gfdStreamWriteUInt16Vec4(gfdStream *a1, u16 *a2)
+{
+    u32 size = gfdStreamWriteUInt16(a1, a2[0]);
+    size += gfdStreamWriteUInt16(a1, a2[1]);
+    size += gfdStreamWriteUInt16(a1, a2[2]);
+    size += gfdStreamWriteUInt16(a1, a2[3]);
+    return size;
+}
+
+INCLUDE_ASM(gfdQuatHalfAngle);
+INCLUDE_ASM(gfdVec3HalfLerp);
+INCLUDE_ASM(gfdVec3HalfLerpFloat);
+INCLUDE_ASM(gfdVec3HalfLoadCopy);
+INCLUDE_ASM(gfdStreamReadUInt16Vec3Copy);
+s64 gfdStreamWriteUInt16Vec3Copy(gfdStream *a1, u16 *a2)
+{
+    u32 size = gfdStreamWriteUInt16(a1, a2[0]);
+    size += gfdStreamWriteUInt16(a1, a2[1]);
+    size += gfdStreamWriteUInt16(a1, a2[2]);
+    return size;
+}
+
+INCLUDE_ASM(gfdVec3HalfDistanceCopy);
+INCLUDE_ASM(gfdHalfPairLerp);
+INCLUDE_ASM(gfdHalfPairLerpFloat);
+INCLUDE_ASM(gfdHalfPairLoad);
+INCLUDE_ASM(gfdStreamReadUInt16Pair);
+s64 gfdStreamWriteUInt16Array6(gfdStream *a1, u16 *a2)
+{
+    u32 size = gfdStreamWriteUInt16(a1, a2[0]);
+    size += gfdStreamWriteUInt16(a1, a2[1]);
+    size += gfdStreamWriteUInt16(a1, a2[2]);
+    size += gfdStreamWriteUInt16(a1, a2[3]);
+    size += gfdStreamWriteUInt16(a1, a2[4]);
+    size += gfdStreamWriteUInt16(a1, a2[5]);
+    return size;
+}
+
+INCLUDE_ASM(gfdHalfPointDistance);
+INCLUDE_ASM(gfdPoseHalfBlend);
+INCLUDE_ASM(gfdPoseBlend);
+INCLUDE_ASM(gfdPoseHalfToFloat);
+INCLUDE_ASM(gfdStreamReadUInt16Array7);
+s64 gfdStreamWriteUInt16Array7(gfdStream *a1, u16 *a2)
+{
+    u32 size = gfdStreamWriteUInt16(a1, a2[0]);
+    size += gfdStreamWriteUInt16(a1, a2[1]);
+    size += gfdStreamWriteUInt16(a1, a2[2]);
+    size += gfdStreamWriteUInt16(a1, a2[3]);
+    size += gfdStreamWriteUInt16(a1, a2[4]);
+    size += gfdStreamWriteUInt16(a1, a2[5]);
+    size += gfdStreamWriteUInt16(a1, a2[6]);
+    return size;
+}
+
+INCLUDE_ASM(gfdPoseHalfDistance);
+INCLUDE_ASM(gfdQuatSlerp);

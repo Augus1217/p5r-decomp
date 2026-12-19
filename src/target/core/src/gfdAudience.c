@@ -1,31 +1,88 @@
 #include "include_asm.h"
 #include "target/core/src/gfdAudience.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
-INCLUDE_ASM(gfdAudienceMarkReady); // void gfdAudienceMarkReady()
-INCLUDE_ASM(_ZN21gameAudienceReceptionD1Ev); // unsigned int *gameAudienceReception::~gameAudienceReception(gameAudienceReception *)
-INCLUDE_ASM(_ZN21gameAudienceReceptionD0Ev); // __int64 gameAudienceReception::~gameAudienceReception(gameAudienceReception *)
-INCLUDE_ASM(gfdAudienceNetworkEnsure); // unsigned int *gfdAudienceNetworkEnsure(gfdAudienceNetworkState *)
-INCLUDE_ASM(gfdAudienceReceptionStart); // _DWORD *gfdAudienceReceptionStart(gfdTask *)
-INCLUDE_ASM(gfdAudienceDrawProc); // __int64 gfdAudienceDrawProc(gfdTask *)
-INCLUDE_ASM(gfdAudienceTaskDestroy); // __int64 gfdAudienceTaskDestroy(gfdTask *)
-INCLUDE_ASM(gfdAudienceIsActive); // __int64 gfdAudienceIsActive()
-INCLUDE_ASM(gfdAudienceRequestStop); // void gfdAudienceRequestStop()
-INCLUDE_ASM(gfdAudienceIsReceptionStarted); // __int64 gfdAudienceIsReceptionStarted()
-INCLUDE_ASM(gfdAudienceSetDrawFlag); // void gfdAudienceSetDrawFlag(__int64)
-INCLUDE_ASM(_ZN16gameAudienceDrawD1Ev); // unsigned int *gameAudienceDraw::~gameAudienceDraw(gameAudienceDraw *)
-INCLUDE_ASM(_ZN16gameAudienceDrawD0Ev); // __int64 gameAudienceDraw::~gameAudienceDraw(gameAudienceDraw *)
-INCLUDE_ASM(subBackMenuCreate); // unsigned int *subBackMenuCreate(itfBackMenu *)
-INCLUDE_ASM(subAudienceUpdate); // __int64 subAudienceUpdate(gfdTask *, long double)
-INCLUDE_ASM(gfdAudienceRoleTaskDestroy); // _UNKNOWN **gfdAudienceRoleTaskDestroy(gfdTask *)
-INCLUDE_ASM(itfAudienceUiIsActive); // __int64 itfAudienceUiIsActive()
-INCLUDE_ASM(itfAudienceUiIsBusyState); // __int64 itfAudienceUiIsBusyState()
-INCLUDE_ASM(gfdAudienceRefreshState); // __int64 gfdAudienceRefreshState()
-INCLUDE_ASM(itfAudienceUiSetText); // __int64 itfAudienceUiSetText(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdAudienceSetParam); // gfdTask *gfdAudienceSetParam(int)
-INCLUDE_ASM(gfdAudienceCopySlot); // __int64 gfdAudienceCopySlot(int slot, void *src, unsigned int size)
-INCLUDE_ASM(gfdAudienceGetListHead); // __int64 gfdAudienceGetListHead()
-INCLUDE_ASM(gfdAudienceGetRoleObject); // __int64 gfdAudienceGetRoleObject()
-INCLUDE_ASM(gfdNewsPaperUpdate); // __int64 gfdNewsPaperUpdate(gfdNewsPaperTask *, unsigned int, char *, unsigned int)
-INCLUDE_ASM(gfdSocialFree); // __int64 gfdSocialFree(gfdTask *)
-INCLUDE_ASM(gfdDebugInfoDraw); // void gfdDebugInfoDraw(__int64, gfdDebugInfo *)
-INCLUDE_ASM(gfdAudienceSourceSet); // __int64 gfdAudienceSourceSet(gfdAudienceCtx *, gfdAudienceSource *)
+INCLUDE_ASM(gfdAudienceMarkReady);
+INCLUDE_ASM(_ZN21gameAudienceReceptionD1Ev);
+INCLUDE_ASM(_ZN21gameAudienceReceptionD0Ev);
+INCLUDE_ASM(gfdAudienceNetworkEnsure);
+INCLUDE_ASM(gfdAudienceReceptionStart);
+INCLUDE_ASM(gfdAudienceDrawProc);
+INCLUDE_ASM(gfdAudienceTaskDestroy);
+INCLUDE_ASM(gfdAudienceIsActive);
+INCLUDE_ASM(gfdAudienceRequestStop);
+INCLUDE_ASM(gfdAudienceIsReceptionStarted);
+INCLUDE_ASM(gfdAudienceSetDrawFlag);
+INCLUDE_ASM(_ZN16gameAudienceDrawD1Ev);
+INCLUDE_ASM(_ZN16gameAudienceDrawD0Ev);
+INCLUDE_ASM(subBackMenuCreate);
+INCLUDE_ASM(subAudienceUpdate);
+INCLUDE_ASM(gfdAudienceRoleTaskDestroy);
+INCLUDE_ASM(itfAudienceUiIsActive);
+#ifdef NON_MATCHING
+// 11/18 words differ
+s32 itfAudienceUiIsBusyState(void)
+{
+    switch (gfdTaskFindByName("AudienceUI")->workData->audienceState) {
+    case 3:
+    case 5:
+    case 6:
+        return 1;
+    default:
+        return 0;
+    }
+}
+
+#else
+INCLUDE_ASM(itfAudienceUiIsBusyState);
+#endif
+
+INCLUDE_ASM(gfdAudienceRefreshState);
+#ifdef NON_MATCHING
+// 4/21 words differ
+s64 itfAudienceUiSetText(s64 a1, s64 a2)
+{
+    u32 size = a2;
+    u8 *pText = &gfdTaskFindByName("AudienceUI")->workData->audienceBuf;
+    gfdDevMemSetZero(pText, 256);
+    return gfdDevMemCopy((s64)pText, a1, size);
+}
+
+#else
+INCLUDE_ASM(itfAudienceUiSetText);
+#endif
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+gfdTask *gfdAudienceSetParam(s32 a0)
+{
+    gfdTask *pTask = gfdTaskFindByName("AudienceUI");
+    pTask->workData->columnNum = a0;
+    return pTask;
+}
+
+#else
+INCLUDE_ASM(gfdAudienceSetParam);
+#endif
+
+#ifdef NON_MATCHING
+// 2/24 words differ
+s64 gfdAudienceCopySlot(s32 slot, void *src, u32 size)
+{
+    u8 *pSlot = &gfdTaskFindByName("AudienceUI")->workData->unkc8c[256 * (s64)slot];
+    gfdDevMemSetZero(pSlot, 256);
+    return gfdDevMemCopy((s64)pSlot, (s64)src, size);
+}
+
+#else
+INCLUDE_ASM(gfdAudienceCopySlot);
+#endif
+
+INCLUDE_ASM(gfdAudienceGetListHead);
+INCLUDE_ASM(gfdAudienceGetRoleObject);
+INCLUDE_ASM(gfdNewsPaperUpdate);
+INCLUDE_ASM(gfdSocialFree);
+INCLUDE_ASM(gfdDebugInfoDraw);
+INCLUDE_ASM(gfdAudienceSourceSet);

@@ -1,39 +1,47 @@
 #include "include_asm.h"
 #include "app/bullet/bltWorld.h"
 
-INCLUDE_ASM(_ZN17bltCollisionWorldC1Ev); // __int64 bltCollisionWorld::bltCollisionWorld(bltCollisionWorld *)
-INCLUDE_ASM(_ZN17bltCollisionWorldD1Ev); // __int64 bltCollisionWorld::~bltCollisionWorld(bltCollisionWorld *)
-INCLUDE_ASM(_ZN17bltCollisionWorldD0Ev); // __int64 bltCollisionWorld::~bltCollisionWorld(bltCollisionWorld *)
-INCLUDE_ASM(_ZN17bltCollisionWorld10InitializeEv); // void bltCollisionWorld::Initialize(bltCollisionWorld *this)
-INCLUDE_ASM(bltNearCallbackProcessPair); // __int64 **bltNearCallbackProcessPair(__int64 **, bltWorldDispatcher *, __int64)
-INCLUDE_ASM(_ZN17bltCollisionWorld15CollisionUpdateEf); // void bltCollisionWorld::CollisionUpdate(bltCollisionWorld *this, float deltaTime)
-INCLUDE_ASM(_ZN17bltCollisionWorld15CollisionRenderEjP11gfdRGBA_tag); // void bltCollisionWorld::CollisionRender(bltCollisionWorld *this, unsigned int, gfdRGBA *)
-INCLUDE_ASM(_ZN17bltCollisionWorld14CollisionCheckEv); // void bltCollisionWorld::CollisionCheck(bltCollisionWorld *this)
-INCLUDE_ASM(_ZN17bltCollisionWorld21CollisionPreAdjustAllEv); // __int64 bltCollisionWorld::CollisionPreAdjustAll(bltCollisionWorld *)
-INCLUDE_ASM(_ZN17bltCollisionWorld18CollisionPreAdjustEv); // bool bltCollisionWorld::CollisionPreAdjust(__int64, bltWorldPreAdjustObject *, _VmathVector3 *, _VmathVector3 *, float *, _DWORD *)
-INCLUDE_ASM(_ZN17bltCollisionWorld15CollisionAdjustEv); // __int64 bltCollisionWorld::CollisionAdjust(bltCollisionWorld *)
-INCLUDE_ASM(_ZN17bltCollisionWorld16calcAdjustObjectEP20btPersistentManifold); // void bltCollisionWorld::calcAdjustObject(bltCollisionWorld *this, btPersistentManifold *pPm)
-INCLUDE_ASM(_ZN17bltCollisionWorld8AddCharaEP24bltWorldCharaRequest_tag); // __int64 bltCollisionWorld::AddChara(bltCollisionWorld *, bltWorldCharaRequest *)
-INCLUDE_ASM(_ZN17bltCollisionWorld11RemoveCharaEP24bltWorldCharaRequest_tag); // __int64 bltCollisionWorld::RemoveChara(bltCollisionWorld *, bltWorldCharaRequest *)
-INCLUDE_ASM(_ZN17bltCollisionWorld9AddActionEP9bltObject); // void bltCollisionWorld::AddAction(bltCollisionWorld *this, bltObject *pObj)
-INCLUDE_ASM(_ZN17bltCollisionWorld9CreateBoxEP13_VmathVector3P11gfdNode_tag); // bltObject *bltCollisionWorld::CreateBox(bltCollisionWorld *this, _VmathVector3 *pElems, gfdNode *pNode)
-INCLUDE_ASM(_ZN17bltCollisionWorld12CreateSphereEfP11gfdNode_tag); // bltObject *bltCollisionWorld::CreateSphere(bltCollisionWorld *this, float radius, gfdNode *pNode)
-INCLUDE_ASM(_ZN17bltCollisionWorld14CreateCylinderEffP11gfdNode_tag_0); // __int64 _ZN17bltCollisionWorld14CreateCylinderEffP11gfdNode_tag_0(bltCollisionShapeSource *, __int64, float, float)
-INCLUDE_ASM(_ZN17bltCollisionWorld13CreateCapsuleEffP11gfdNode_tag); // bltObject *bltCollisionWorld::CreateCapsule(bltCollisionWorld *this, float height, float width, gfdNode *pNode)
-INCLUDE_ASM(_ZN17bltCollisionWorld13AdjustSaveVecEv); // void bltCollisionWorld::AdjustSaveVec(bltCollisionWorld *this)
-INCLUDE_ASM(_ZN17bltCollisionWorld15ExecuteCallbackEv); // void bltCollisionWorld::ExecuteCallback(bltCollisionWorld *this)
-INCLUDE_ASM(_ZN17bltCollisionWorld9AddObjectEP17btCollisionObject_0); // void _ZN17bltCollisionWorld9AddObjectEP17btCollisionObject_0(bltBroadphaseRef *, __int64)
-INCLUDE_ASM(_ZN17bltCollisionWorld12RemoveObjectEP17btCollisionObject); // void bltCollisionWorld::RemoveObject(bltCollisionWorld *this, btCollisionObject *btObj)
-INCLUDE_ASM(bltWorldHasObject); // __int64 bltWorldHasObject(bltWorldPair *, __int64)
-INCLUDE_ASM(_ZN17bltCollisionWorld11CheckReyHitEP17btCollisionObjectP9btVector3S3_PN16btCollisionWorld24ClosestRayResultCallbackE); // char bltCollisionWorld::CheckReyHit(bltCollisionWorld *this, btCollisionObject *pObject, btVector3 *startPos, btVector3 *endPos, btCollisionWorld::ClosestRayResultCallback *pResultCallback)
-INCLUDE_ASM(_ZN17bltCollisionWorld13RayTestSingleERK11btTransformS2_P17btCollisionObjectPK16btCollisionShapeS2_RN16btCollisionWorld17RayResultCallbackE); // void bltCollisionWorld::RayTestSingle(btTransform *rayFromTrans, btTransform *rayToTrans, btCollisionObject *collisionObject, btCollisionShape *collisionShape, btTransform *colObjWorldTransform, btCollisionWorld::RayResultCallback *resultCallback)
-INCLUDE_ASM(bltWorldSegmentAabbHit); // __int64 bltWorldSegmentAabbHit(btVector3 *, btVector3 *, float *, float *, float *, _OWORD *)
-INCLUDE_ASM(_ZN17bltCollisionWorld15CheckCapsuleHitEP9btVector3S1_fP9bltObjectPN16btCollisionWorld27ClosestConvexResultCallbackE); // char bltCollisionWorld::CheckCapsuleHit(bltCollisionWorld *this, btVector3 *startPos, btVector3 *endPos, float radius, bltObject *pBltObject, btCollisionWorld::ClosestConvexResultCallback *pResultCallback)
-INCLUDE_ASM(_ZN16btEmptyAlgorithm10CreateFuncD1Ev); // void btEmptyAlgorithm::CreateFunc::~CreateFunc(__int64)
-INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm10CreateFuncD0Ev); // __int64 bltConvexConcaveCollisionAlgorithm::CreateFunc::~CreateFunc(__int64 a1)
-INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm10CreateFunc24CreateCollisionAlgorithmER36btCollisionAlgorithmConstructionInfoP17btCollisionObjectS4_); // __int64 bltConvexConcaveCollisionAlgorithm::CreateFunc::CreateCollisionAlgorithm(__int64 a1, __int64 *a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm17SwappedCreateFuncD0Ev); // __int64 bltConvexConcaveCollisionAlgorithm::SwappedCreateFunc::~SwappedCreateFunc(__int64 a1)
-INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm17SwappedCreateFunc24CreateCollisionAlgorithmER36btCollisionAlgorithmConstructionInfoP17btCollisionObjectS4_); // __int64 bltConvexConcaveCollisionAlgorithm::SwappedCreateFunc::CreateCollisionAlgorithm(__int64 a1, __int64 *a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN26bltTriangleRayCastCallbackD0Ev); // void bltTriangleRayCastCallback::~bltTriangleRayCastCallback(bltTriangleRayCastCallback *this)
-INCLUDE_ASM(_ZN26bltTriangleRayCastCallback15ProcessTriangleEPf); // void bltTriangleRayCastCallback::ProcessTriangle(bltTriangleRayCastCallback *this, float *)
-INCLUDE_ASM(_ZN26bltTriangleRayCastCallback7CastRayEPfiif); // __int64 bltTriangleRayCastCallback::CastRay(bltTriangleRayCastCallback *this, float *, int, int, float)
+INCLUDE_ASM(_ZN17bltCollisionWorldC1Ev);
+INCLUDE_ASM(_ZN17bltCollisionWorldD1Ev);
+INCLUDE_ASM(_ZN17bltCollisionWorldD0Ev);
+INCLUDE_ASM(_ZN17bltCollisionWorld10InitializeEv);
+INCLUDE_ASM(bltNearCallbackProcessPair);
+INCLUDE_ASM(_ZN17bltCollisionWorld15CollisionUpdateEf);
+INCLUDE_ASM(_ZN17bltCollisionWorld15CollisionRenderEjP11gfdRGBA_tag);
+
+void bltCollisionWorld::CollisionCheck()
+{
+}
+
+INCLUDE_ASM(_ZN17bltCollisionWorld21CollisionPreAdjustAllEv);
+INCLUDE_ASM(_ZN17bltCollisionWorld18CollisionPreAdjustEv);
+INCLUDE_ASM(_ZN17bltCollisionWorld15CollisionAdjustEv);
+INCLUDE_ASM(_ZN17bltCollisionWorld16calcAdjustObjectEP20btPersistentManifold);
+INCLUDE_ASM(_ZN17bltCollisionWorld8AddCharaEP24bltWorldCharaRequest_tag);
+INCLUDE_ASM(_ZN17bltCollisionWorld11RemoveCharaEP24bltWorldCharaRequest_tag);
+
+void bltCollisionWorld::AddAction(bltObject*)
+{
+}
+
+INCLUDE_ASM(_ZN17bltCollisionWorld9CreateBoxEP13_VmathVector3P11gfdNode_tag);
+INCLUDE_ASM(_ZN17bltCollisionWorld12CreateSphereEfP11gfdNode_tag);
+INCLUDE_ASM(_ZN17bltCollisionWorld14CreateCylinderEffP11gfdNode_tag_0);
+INCLUDE_ASM(_ZN17bltCollisionWorld13CreateCapsuleEffP11gfdNode_tag);
+INCLUDE_ASM(_ZN17bltCollisionWorld13AdjustSaveVecEv);
+INCLUDE_ASM(_ZN17bltCollisionWorld15ExecuteCallbackEv);
+INCLUDE_ASM(_ZN17bltCollisionWorld9AddObjectEP17btCollisionObject_0);
+INCLUDE_ASM(_ZN17bltCollisionWorld12RemoveObjectEP17btCollisionObject);
+INCLUDE_ASM(bltWorldHasObject);
+INCLUDE_ASM(_ZN17bltCollisionWorld11CheckReyHitEP17btCollisionObjectP9btVector3S3_PN16btCollisionWorld24ClosestRayResultCallbackE);
+INCLUDE_ASM(_ZN17bltCollisionWorld13RayTestSingleERK11btTransformS2_P17btCollisionObjectPK16btCollisionShapeS2_RN16btCollisionWorld17RayResultCallbackE);
+INCLUDE_ASM(bltWorldSegmentAabbHit);
+INCLUDE_ASM(_ZN17bltCollisionWorld15CheckCapsuleHitEP9btVector3S1_fP9bltObjectPN16btCollisionWorld27ClosestConvexResultCallbackE);
+INCLUDE_ASM(_ZN16btEmptyAlgorithm10CreateFuncD1Ev);
+INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm10CreateFuncD0Ev);
+INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm10CreateFunc24CreateCollisionAlgorithmER36btCollisionAlgorithmConstructionInfoP17btCollisionObjectS4_);
+INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm17SwappedCreateFuncD0Ev);
+INCLUDE_ASM(_ZN34bltConvexConcaveCollisionAlgorithm17SwappedCreateFunc24CreateCollisionAlgorithmER36btCollisionAlgorithmConstructionInfoP17btCollisionObjectS4_);
+INCLUDE_ASM(_ZN26bltTriangleRayCastCallbackD0Ev);
+INCLUDE_ASM(_ZN26bltTriangleRayCastCallback15ProcessTriangleEPf);
+INCLUDE_ASM(_ZN26bltTriangleRayCastCallback7CastRayEPfiif);

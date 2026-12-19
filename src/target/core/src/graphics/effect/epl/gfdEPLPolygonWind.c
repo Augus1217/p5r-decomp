@@ -1,31 +1,63 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLPolygonWind.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
 
-INCLUDE_ASM(gfdEPLPolygonWindTrailStreamRead); // void gfdEPLPolygonWindTrailStreamRead(gfdStream *, gfdEPLPolygonWindTrail *)
-INCLUDE_ASM(gfdEPLPolygonWindTrailStreamWrite); // __int64 gfdEPLPolygonWindTrailStreamWrite(gfdStream *, gfdEPLPolygonWindTrail *)
-INCLUDE_ASM(gfdEPLTrailInit); // void gfdEPLTrailInit(gfdEPLTrailEmitter *, gfdEPLTrailParam *, unsigned int, float)
-INCLUDE_ASM(gfdEPLPolygonWindWaveStreamRead); // void gfdEPLPolygonWindWaveStreamRead(gfdStream *, gfdEPLPolygonWindWave *)
-INCLUDE_ASM(gfdEPLPolygonWindWaveStreamWrite); // __int64 gfdEPLPolygonWindWaveStreamWrite(gfdStream *, gfdEPLPolygonWindWaveData *)
-INCLUDE_ASM(gfdEPLLineInit); // void gfdEPLLineInit(gfdEPLLineEmitter *, gfdEPLLineParam *, unsigned int, float)
-INCLUDE_ASM(gfdEPLPolygonWindRingStreamRead); // void gfdEPLPolygonWindRingStreamRead(gfdStream *, gfdEPLPolygonWindRing *)
-INCLUDE_ASM(gfdEPLPolygonWindRingStreamWrite); // __int64 gfdEPLPolygonWindRingStreamWrite(gfdStream *, gfdEPLPolygonWindRing *)
-INCLUDE_ASM(gfdEPLPolygonWindCreate); // __int64 gfdEPLPolygonWindCreate(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdEPLPolygonWindAlloc); // gfdEPLPolygonWind *gfdEPLPolygonWindAlloc(unsigned int type, gfdEPLPolygonWindSetup *)
-INCLUDE_ASM(gfdEPLPolygonWindRelease); // __int64 gfdEPLPolygonWindRelease(gfdEPLPolygonWind *)
-INCLUDE_ASM(gfdEPLPolygonWindClone); // gfdEPLPolygonWind *gfdEPLPolygonWindClone(gfdEPLPolygonWind *pSrc)
-INCLUDE_ASM(gfdEPLPolygonWindUpdate); // void gfdEPLPolygonWindUpdate(gfdEPLPolygonWind *pPolyWind, float deltaTime)
-INCLUDE_ASM(gfdEPLPolygonWindRender); // void gfdEPLPolygonWindRender(unsigned int prioGrp, gfdEPLPolygonWind *pPolyWind)
-INCLUDE_ASM(gfdEPLPolygonWindSetTransform); // void gfdEPLPolygonWindSetTransform(gfdEPLPolygonWind *pPolyWind, _VmathMatrix4 *pMat)
-INCLUDE_ASM(gfdEPLPolygonWindSetScale); // void gfdEPLPolygonWindSetScale(gfdEPLPolygonWind *pPolyWind, _VmathVector3 *pScl)
-INCLUDE_ASM(gfdEPLPolygonWindSetColor); // void gfdEPLPolygonWindSetColor(gfdEPLPolygonWind *pPolyWind, unsigned int color)
-INCLUDE_ASM(gfdEPLPolygonWindReset); // void gfdEPLPolygonWindReset(gfdEPLPolygonWind *pPolyWind)
-INCLUDE_ASM(gfdEPLPolygonWindGetTypeMax); // unsigned int gfdEPLPolygonWindGetTypeMax()
-INCLUDE_ASM(gfdEPLPolygonWindGetName); // char *gfdEPLPolygonWindGetName(unsigned int type)
-INCLUDE_ASM(gfdEPLPolygonWindSetAsset); // void gfdEPLPolygonWindSetAsset(gfdEPLPolygonWind *pPolyWind, gfdAsset *pAsset, unsigned int slot)
-INCLUDE_ASM(gfdEPLPolygonWindGetAsset); // gfdAsset *gfdEPLPolygonWindGetAsset(gfdEPLPolygonWind *pPolyWind, unsigned int slot)
-INCLUDE_ASM(gfdEPLPolygonWindStreamRead); // gfdEPLPolygonWind *gfdEPLPolygonWindStreamRead(gfdStream *)
-INCLUDE_ASM(gfdEPLPolygonWindStreamWrite); // __int64 gfdEPLPolygonWindStreamWrite(gfdStream *, gfdEPLPolygonWind *)
-INCLUDE_ASM(gfdEPLPolygonWindSetParameter); // void gfdEPLPolygonWindSetParameter(gfdEPLPolygonWind *pPolyWind, void *pParams)
-INCLUDE_ASM(gfdEPLPolygonWindGetParam); // __int64 gfdEPLPolygonWindGetParam(gfdEPLPolygonWindParam *)
-INCLUDE_ASM(gfdEPLPolygonWindApplyKey); // void gfdEPLPolygonWindApplyKey(gfdEPLPolygonWind *pPolyWind, gfdKeyTrack *pKey)
-INCLUDE_ASM(gfdEPLPolygonWindSetDirty); // void gfdEPLPolygonWindSetDirty(gfdEPLPolygonWind *pPolyWind)
+INCLUDE_ASM(gfdEPLPolygonWindTrailStreamRead);
+INCLUDE_ASM(gfdEPLPolygonWindTrailStreamWrite);
+INCLUDE_ASM(gfdEPLTrailInit);
+INCLUDE_ASM(gfdEPLPolygonWindWaveStreamRead);
+INCLUDE_ASM(gfdEPLPolygonWindWaveStreamWrite);
+INCLUDE_ASM(gfdEPLLineInit);
+INCLUDE_ASM(gfdEPLPolygonWindRingStreamRead);
+INCLUDE_ASM(gfdEPLPolygonWindRingStreamWrite);
+INCLUDE_ASM(gfdEPLPolygonWindCreate);
+INCLUDE_ASM(gfdEPLPolygonWindAlloc);
+INCLUDE_ASM(gfdEPLPolygonWindRelease);
+INCLUDE_ASM(gfdEPLPolygonWindClone);
+INCLUDE_ASM(gfdEPLPolygonWindUpdate);
+INCLUDE_ASM(gfdEPLPolygonWindRender);
+INCLUDE_ASM(gfdEPLPolygonWindSetTransform);
+INCLUDE_ASM(gfdEPLPolygonWindSetScale);
+void gfdEPLPolygonWindSetColor(gfdEPLPolygonWind * pPolyFlash, u32 color)
+{
+    pPolyFlash->rgba = color;
+}
+
+INCLUDE_ASM(gfdEPLPolygonWindReset);
+u32 gfdEPLPolygonWindGetTypeMax()
+{
+    return 4;
+}
+
+INCLUDE_ASM(gfdEPLPolygonWindGetName);
+void gfdEPLPolygonWindSetAsset(gfdEPLPolygonWind *pPolyWind, gfdAsset *pAsset, u32 slot)
+{
+    if (pPolyWind->material)
+    {
+        gfdEPLMaterialRelease(pPolyWind->material);
+        pPolyWind->material = NULL;
+    }
+    if (pAsset)
+    {
+        pPolyWind->material = gfdEPLMaterialCreate(pAsset);
+    }
+}
+
+INCLUDE_ASM(gfdEPLPolygonWindGetAsset);
+INCLUDE_ASM(gfdEPLPolygonWindStreamRead);
+INCLUDE_ASM(gfdEPLPolygonWindStreamWrite);
+void gfdEPLPolygonWindSetParameter(gfdEPLPolygonWind *pPolyWind, void *pParams)
+{
+    s32 size = gfdEPLParameterGetSize(pPolyWind->params);
+
+    gfdEPLParameterRelease(pPolyWind->params);
+    pPolyWind->params = gfdEPLParameterCreate(pParams, size);
+}
+
+INCLUDE_ASM(gfdEPLPolygonWindGetParam);
+INCLUDE_ASM(gfdEPLPolygonWindApplyKey);
+void gfdEPLPolygonWindSetDirty(gfdEPLPolygonWind * pPolyFlash)
+{
+    pPolyFlash->dirty |= 0x80000000;
+}

@@ -1,22 +1,26 @@
 #include "include_asm.h"
 #include "lib/bullet/BulletCollision/CollisionShapes/btBoxShape.h"
 
-INCLUDE_ASM(_ZNK10btBoxShape7getAabbERK11btTransformR9btVector3S4_); // float btBoxShape::getAabb(btBoxShape *this, bltTransform *, bltVector3 *, bltVector3 *)
-INCLUDE_ASM(_ZNK10btBoxShape21calculateLocalInertiaEfR9btVector3); // float btBoxShape::calculateLocalInertia(btBoxShape *this, bltVector3 *, float)
-INCLUDE_ASM(_ZN10btBoxShapeD0Ev); // void btBoxShape::~btBoxShape(btBoxShape *this)
-INCLUDE_ASM(_ZN10btBoxShape15setLocalScalingERK9btVector3); // float btBoxShape::setLocalScaling(bltBoxShapeScalingState *, float *)
-INCLUDE_ASM(_ZNK10btBoxShape7getNameEv); // const char *btBoxShape::getName(btBoxShape *)
-INCLUDE_ASM(_ZN10btBoxShape9setMarginEf); // float btBoxShape::setMargin(bltBoxShapeMarginState *, float)
-INCLUDE_ASM(_ZNK10btBoxShape24localGetSupportingVertexERK9btVector3); // void btBoxShape::localGetSupportingVertex(btBoxShape *this)
-INCLUDE_ASM(_ZNK10btBoxShape37localGetSupportingVertexWithoutMarginERK9btVector3); // float btBoxShape::localGetSupportingVertexWithoutMargin(btBoxShape *this, float *)
-INCLUDE_ASM(_ZNK10btBoxShape49batchedUnitVectorGetSupportingVertexWithoutMarginEPK9btVector3PS0_i); // float *btBoxShape::batchedUnitVectorGetSupportingVertexWithoutMargin(btBoxShape *this, __int64, __int64, int)
-INCLUDE_ASM(_ZNK10btBoxShape36getNumPreferredPenetrationDirectionsEv); // int btBoxShape::getNumPreferredPenetrationDirections(btBoxShape *)
-INCLUDE_ASM(_ZNK10btBoxShape32getPreferredPenetrationDirectionEiR9btVector3); // void btBoxShape::getPreferredPenetrationDirection(btBoxShape *this, unsigned int, bltPenetrationDirection *)
-INCLUDE_ASM(_ZNK10btBoxShape14getNumVerticesEv); // int btBoxShape::getNumVertices(btBoxShape *)
-INCLUDE_ASM(_ZNK10btBoxShape11getNumEdgesEv); // int btBoxShape::getNumEdges(btBoxShape *)
-INCLUDE_ASM(_ZNK10btBoxShape7getEdgeEiR9btVector3S1_); // __int64 btBoxShape::getEdge(btBoxShape *this, unsigned int, __int64, __int64)
-INCLUDE_ASM(_ZNK10btBoxShape9getVertexEiR9btVector3); // float btBoxShape::getVertex(btBoxShape *this, unsigned int, bltVector3 *)
-INCLUDE_ASM(_ZNK10btBoxShape12getNumPlanesEv); // int btBoxShape::getNumPlanes(btBoxShape *)
-INCLUDE_ASM(_ZNK10btBoxShape8getPlaneER9btVector3S1_i); // void btBoxShape::getPlane(btBoxShape *this, bltPlaneEquation *, bltPlaneSample *, unsigned int)
-INCLUDE_ASM(_ZNK10btBoxShape8isInsideERK9btVector3f); // bool btBoxShape::isInside(btBoxShape *this, bltVertex3 *, float)
-INCLUDE_ASM(_ZNK10btBoxShape16getPlaneEquationER9btVector4i); // float btBoxShape::getPlaneEquation(btBoxShape *this, bltPlaneEquationOut *, int, float)
+INCLUDE_ASM(_ZNK10btBoxShape7getAabbERK11btTransformR9btVector3S4_);
+INCLUDE_ASM(_ZNK10btBoxShape21calculateLocalInertiaEfR9btVector3);
+INCLUDE_ASM(_ZN10btBoxShapeD0Ev);
+INCLUDE_ASM(_ZN10btBoxShape15setLocalScalingERK9btVector3);
+INCLUDE_ASM(_ZNK10btBoxShape7getNameEv);
+INCLUDE_ASM(_ZN10btBoxShape9setMarginEf);
+INCLUDE_ASM(_ZNK10btBoxShape24localGetSupportingVertexERK9btVector3);
+INCLUDE_ASM(_ZNK10btBoxShape37localGetSupportingVertexWithoutMarginERK9btVector3);
+INCLUDE_ASM(_ZNK10btBoxShape49batchedUnitVectorGetSupportingVertexWithoutMarginEPK9btVector3PS0_i);
+INCLUDE_ASM(_ZNK10btBoxShape36getNumPreferredPenetrationDirectionsEv);
+INCLUDE_ASM(_ZNK10btBoxShape32getPreferredPenetrationDirectionEiR9btVector3);
+s32 btBoxShape::getNumVertices() const
+{
+    return 8;
+}
+
+INCLUDE_ASM(_ZNK10btBoxShape11getNumEdgesEv);
+INCLUDE_ASM(_ZNK10btBoxShape7getEdgeEiR9btVector3S1_);
+INCLUDE_ASM(_ZNK10btBoxShape9getVertexEiR9btVector3);
+INCLUDE_ASM(_ZNK10btBoxShape12getNumPlanesEv);
+INCLUDE_ASM(_ZNK10btBoxShape8getPlaneER9btVector3S1_i);
+INCLUDE_ASM(_ZNK10btBoxShape8isInsideERK9btVector3f);
+INCLUDE_ASM(_ZNK10btBoxShape16getPlaneEquationER9btVector4i);

@@ -1,24 +1,74 @@
 #include "include_asm.h"
 #include "app/facility/fclList.h"
+#include "app/utility/utlList.h"
+#include "app/utility/utlMover.h"
+#include "target/core/src/gfd.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
-INCLUDE_ASM(evtWipeCreate_0); // fclCmbWipeWork *evtWipeCreate_0(utlListWork_s **a1)
-INCLUDE_ASM(fldPanelSearchObjAnimSetDestroy); // void fldPanelSearchObjAnimSetDestroy(fldPanelSearchObjAnimSet *pAnimSet)
-INCLUDE_ASM(fclListFinishTailMovers); // utlListNodeWork_s *fclListFinishTailMovers(utlListWork_s **a1)
-INCLUDE_ASM(utlMoverUpdateEasedOffset); // bool utlMoverUpdateEasedOffset(__int64, void *, int)
-INCLUDE_ASM(fclCmbWipeListSetNowTime); // void fclCmbWipeListSetNowTime(utlListWork_s **a1, float a2)
-INCLUDE_ASM(fclWipeListIsEmpty); // bool fclWipeListIsEmpty(utlListWork_s **a1)
-INCLUDE_ASM(fclWipeCreateMove); // void fclWipeCreateMove(int, int, char, utlListWork_s **, float, float, float, float, long double, long double)
-INCLUDE_ASM(evtWipeCreate); // char *evtWipeCreate(utlListWork_s **a1, unsigned int a2, int a3, int a4, char a5, float a6, float a7)
-INCLUDE_ASM(fclCmbWipeCreateMove); // void fclCmbWipeCreateMove(int, int, char, utlListWork_s **, float, float, float, float, float, float)
-INCLUDE_ASM(fclWipeCreateScale); // void fclWipeCreateScale(int, int, char, utlListWork_s **, float, float, float, float)
-INCLUDE_ASM(fclWipeCreateAlpha); // void fclWipeCreateAlpha(int, int, char, utlListWork_s **, float, float, float, float)
-INCLUDE_ASM(fclCmbWipeFadeCreate); // void fclCmbWipeFadeCreate(int, int, char, utlListWork_s **, float, float, float, float)
-INCLUDE_ASM(fclCmbDrawRotatedRect); // float fclCmbDrawRotatedRect(__int64, int, unsigned int, unsigned int, float, float, long double, float, float, float, float, float)
-INCLUDE_ASM(fclCmbParticleWorkCreate); // __int64 fclCmbParticleWorkCreate()
-INCLUDE_ASM(fclListCtrlSoundUpdate); // __int64 fclListCtrlSoundUpdate(fclListCtrlSound *, __int64, __int64)
-INCLUDE_ASM(fclListCtrlStateUpdate); // __int64 fclListCtrlStateUpdate(fclListCtrlState *, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(fclListCtrlSoundUpdateTask); // __int64 fclListCtrlSoundUpdateTask(fclListCtrlSound *, __int64, __int64, __int64)
-INCLUDE_ASM(fclListNodeReset); // utlListNodeWork_s *fclListNodeReset(utlListNodeWork_s *result, int a2)
-INCLUDE_ASM(fclStateSlotSetId); // void fclStateSlotSetId(fclStateSlot *, int)
-INCLUDE_ASM(fclCmbFadeSetTarget); // void fclCmbFadeSetTarget(char, fclCmbRootEffectWork *, float, float, float, float, float)
-INCLUDE_ASM(fclFadeSetDefault); // __int64 fclFadeSetDefault(__int64 a1, __int64 a2, double a3, double a4, double a5)
+#ifdef NON_MATCHING
+// 3/42 words differ
+fclCmbWipeWork *evtWipeCreate_0(utlListWork_s **a1)
+{
+    fclCmbWipeWork *work = (fclCmbWipeWork *)gfdMemAllocCore(248);
+
+    gfdDevMemSetZero(work, 248);
+    work->pMover = (s64)utlMoverCreateHandle((f32)gfdGetBaseFPS());
+    work->pMoverMain = (s64)utlMoverCreateHandle((f32)gfdGetBaseFPS());
+    work->pMoverSub = (s64)utlMoverCreateHandle((f32)gfdGetBaseFPS());
+    work->pMoverAlpha = (s64)utlMoverCreateHandle((f32)gfdGetBaseFPS());
+    work->pMoverAux = (s64)utlMoverCreateHandle((f32)gfdGetBaseFPS());
+    work->pMoverHandle = (s64)utlMoverCreateHandle((f32)gfdGetBaseFPS());
+    utlListAddNodeHead(*a1, work, fldPanelSearchObjAnimSetDestroy);
+    return work;
+}
+#else
+INCLUDE_ASM(evtWipeCreate_0);
+#endif
+
+void fldPanelSearchObjAnimSetDestroy(fldPanelSearchObjAnimSet *pAnimSet)
+{
+    utlMoverDestroyHandle__((utlMoverWork_s *)pAnimSet->pMover);
+    pAnimSet->pMover = 0;
+    utlMoverDestroyHandle__((utlMoverWork_s *)pAnimSet->pMoverSub);
+    pAnimSet->pMoverSub = 0;
+    utlMoverDestroyHandle__((utlMoverWork_s *)pAnimSet->pMoverAlt);
+    pAnimSet->pMoverAlt = 0;
+    utlMoverDestroyHandle__((utlMoverWork_s *)pAnimSet->pMoverLast);
+    pAnimSet->pMoverLast = 0;
+    utlMoverDestroyHandle__((utlMoverWork_s *)pAnimSet->pMoverExtra);
+    pAnimSet->pMoverExtra = 0;
+    utlMoverDestroyHandle__((utlMoverWork_s *)pAnimSet->pMoverTail);
+    pAnimSet->pMoverTail = 0;
+    gfdMemFree(pAnimSet);
+}
+
+INCLUDE_ASM(fclListFinishTailMovers);
+INCLUDE_ASM(utlMoverUpdateEasedOffset);
+INCLUDE_ASM(fclCmbWipeListSetNowTime);
+bool fclWipeListIsEmpty(utlListWork_s **a1)
+{
+    utlListNodeWork_s *tail = utlListGetNodeTail(*a1);
+
+    return tail == NULL || utlListNodeGetData(tail) == NULL;
+}
+
+INCLUDE_ASM(fclWipeCreateMove);
+INCLUDE_ASM(evtWipeCreate);
+INCLUDE_ASM(fclCmbWipeCreateMove);
+INCLUDE_ASM(fclWipeCreateScale);
+INCLUDE_ASM(fclWipeCreateAlpha);
+INCLUDE_ASM(fclCmbWipeFadeCreate);
+INCLUDE_ASM(fclCmbDrawRotatedRect);
+INCLUDE_ASM(fclCmbParticleWorkCreate);
+INCLUDE_ASM(fclListCtrlSoundUpdate);
+INCLUDE_ASM(fclListCtrlStateUpdate);
+INCLUDE_ASM(fclListCtrlSoundUpdateTask);
+INCLUDE_ASM(fclListNodeReset);
+void fclStateSlotSetId(fclStateSlot *a0, s32 a1)
+{
+    a0->stateId = a1;
+}
+
+INCLUDE_ASM(fclCmbFadeSetTarget);
+INCLUDE_ASM(fclFadeSetDefault);

@@ -1,44 +1,57 @@
 #include "include_asm.h"
 #include "app/event/evtSkip.h"
+#include "target/core/src/kernel/gfdTask.h"
 
-INCLUDE_ASM(evtSkipStart); // __int64 evtSkipStart(gfdTask *, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(evtScriptEplTaskExist); // __int64 evtScriptEplTaskExist()
-INCLUDE_ASM(evtSkipSetState); // void evtSkipSetState(char a1, char a2)
-INCLUDE_ASM(evtSkipTaskUpdate); // __int64 evtSkipTaskUpdate(gfdTask *a1, long double a2)
-INCLUDE_ASM(evtTaskDelete); // void **evtTaskDelete(gfdTask *)
-INCLUDE_ASM(evtScriptEplSetCtrlKey); // gfdTask *evtScriptEplSetCtrlKey(char enable)
-INCLUDE_ASM(evtSkipInputCreate); // unsigned int *evtSkipInputCreate(evtSkipInputCreateParam *)
-INCLUDE_ASM(evtRefGet); // __int64 evtRefGet(evtRefHolder *, _QWORD *)
-INCLUDE_ASM(evtSwitchGetSkipSlot); // void *evtSwitchGetSkipSlot(evtSwitchSet *set)
-INCLUDE_ASM(evtSkipSlotRelease); // unsigned int *evtSkipSlotRelease(evtSkipSlot *)
-INCLUDE_ASM(evtSwitchGetLogSlot); // void *evtSwitchGetLogSlot(evtSwitchSet *set)
-INCLUDE_ASM(evtLogSlotRelease); // unsigned int *evtLogSlotRelease(evtCommandArgSky *)
-INCLUDE_ASM(evtSwitchGetAutoSlot); // void *evtSwitchGetAutoSlot(evtSwitchSet *set)
-INCLUDE_ASM(evtAutoSlotRelease); // unsigned int *evtAutoSlotRelease(evtAutoSlot *)
-INCLUDE_ASM(evtSkipArgReset); // unsigned int *evtSkipArgReset(evtSkipRefSet *)
-INCLUDE_ASM(evtSwitchSpriteUpdate); // void evtSwitchSpriteUpdate(evtSwitchSet *set, sprWork_s *sprite)
-INCLUDE_ASM(evtSwitchLogCreate); // unsigned int *evtSwitchLogCreate(evtSwitchSet *, evtSwitchEntry *)
-INCLUDE_ASM(evtSwitchSkipCreate); // unsigned int *evtSwitchSkipCreate(evtSwitchSet *, evtSwitchEntry *)
-INCLUDE_ASM(evtSwitchAutoCreate); // unsigned int *evtSwitchAutoCreate(evtSwitchSet *, evtSwitchEntry *)
-INCLUDE_ASM(evtSkipStartMovie); // __int64 evtSkipStartMovie(gfdTask *a1)
-INCLUDE_ASM(evtEplSetFlagBit17); // void evtEplSetFlagBit17()
-INCLUDE_ASM(evtEplGetFlagBit0); // __int64 evtEplGetFlagBit0()
-INCLUDE_ASM(evtEplSetWorkByte4); // gfdTask *evtEplSetWorkByte4(char value)
-INCLUDE_ASM(evtEplSetWorkByte5); // gfdTask *evtEplSetWorkByte5(char value)
-INCLUDE_ASM(evtEplSetWorkHighByte88); // gfdTask *evtEplSetWorkHighByte88(char value)
-INCLUDE_ASM(evtEplSetFlagBit10); // struct gfdTask *evtEplSetFlagBit10(char value)
-INCLUDE_ASM(evtSkipStatusUpdate); // __int64 evtSkipStatusUpdate()
-INCLUDE_ASM(evtEplSetModeBit18); // gfdTask *evtEplSetModeBit18(char value)
-INCLUDE_ASM(evtSkipTryCommit); // __int64 evtSkipTryCommit()
-INCLUDE_ASM(evtSkipCheckReady); // __int64 evtSkipCheckReady()
-INCLUDE_ASM(evtEplSetFlagBit22); // gfdTask *evtEplSetFlagBit22(char value)
-INCLUDE_ASM(evtEplSetFlagBit23); // gfdTask *evtEplSetFlagBit23(_QWORD)
-INCLUDE_ASM(evtEplIsMode4); // __int64 evtEplIsMode4()
-INCLUDE_ASM(evtSkipGetState); // __int64 evtSkipGetState()
-INCLUDE_ASM(evtEplSetModeBit24); // struct gfdTask *evtEplSetModeBit24(char value)
-INCLUDE_ASM(evtSkipCheckFastReady); // __int64 evtSkipCheckFastReady()
-INCLUDE_ASM(evtEplSetFlagBit27); // struct gfdTask *evtEplSetFlagBit27()
-INCLUDE_ASM(evtSkipSetGameFlag); // void evtSkipSetGameFlag(char)
-INCLUDE_ASM(evtSkipFastStart); // __int64 evtSkipFastStart(gfdTask *, _QWORD)
-INCLUDE_ASM(evtSkipFastObsProc); // __int64 evtSkipFastObsProc(gfdTask *a1)
-INCLUDE_ASM(evtSkipFastProcShutdown); // __int64 evtSkipFastProcShutdown(gfdTask *)
+INCLUDE_ASM(evtSkipStart);
+INCLUDE_ASM(evtScriptEplTaskExist);
+INCLUDE_ASM(evtSkipSetState);
+INCLUDE_ASM(evtSkipTaskUpdate);
+INCLUDE_ASM(evtTaskDelete);
+INCLUDE_ASM(evtScriptEplSetCtrlKey);
+INCLUDE_ASM(evtSkipInputCreate);
+INCLUDE_ASM(evtRefGet);
+void *evtSwitchGetSkipSlot(evtSwitchSet *set)
+{
+    return &set->skipObj;
+}
+
+INCLUDE_ASM(evtSkipSlotRelease);
+void *evtSwitchGetLogSlot(evtSwitchSet *set)
+{
+    return &set->logObj;
+}
+
+INCLUDE_ASM(evtLogSlotRelease);
+void *evtSwitchGetAutoSlot(evtSwitchSet *set)
+{
+    return &set->autoObj;
+}
+
+INCLUDE_ASM(evtAutoSlotRelease);
+INCLUDE_ASM(evtSkipArgReset);
+INCLUDE_ASM(evtSwitchSpriteUpdate);
+INCLUDE_ASM(evtSwitchLogCreate);
+INCLUDE_ASM(evtSwitchSkipCreate);
+INCLUDE_ASM(evtSwitchAutoCreate);
+INCLUDE_ASM(evtSkipStartMovie);
+INCLUDE_ASM(evtEplSetFlagBit17);
+INCLUDE_ASM(evtEplGetFlagBit0);
+INCLUDE_ASM(evtEplSetWorkByte4);
+INCLUDE_ASM(evtEplSetWorkByte5);
+INCLUDE_ASM(evtEplSetWorkHighByte88);
+INCLUDE_ASM(evtEplSetFlagBit10);
+INCLUDE_ASM(evtSkipStatusUpdate);
+INCLUDE_ASM(evtEplSetModeBit18);
+INCLUDE_ASM(evtSkipTryCommit);
+INCLUDE_ASM(evtSkipCheckReady);
+INCLUDE_ASM(evtEplSetFlagBit22);
+INCLUDE_ASM(evtEplSetFlagBit23);
+INCLUDE_ASM(evtEplIsMode4);
+INCLUDE_ASM(evtSkipGetState);
+INCLUDE_ASM(evtEplSetModeBit24);
+INCLUDE_ASM(evtSkipCheckFastReady);
+INCLUDE_ASM(evtEplSetFlagBit27);
+INCLUDE_ASM(evtSkipSetGameFlag);
+INCLUDE_ASM(evtSkipFastStart);
+INCLUDE_ASM(evtSkipFastObsProc);
+INCLUDE_ASM(evtSkipFastProcShutdown);

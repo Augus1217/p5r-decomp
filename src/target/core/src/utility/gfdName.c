@@ -1,14 +1,182 @@
 #include "include_asm.h"
 #include "target/core/src/utility/gfdName.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/core/src/utility/gfdHash.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
-INCLUDE_ASM(gfdNameClear); // __int64 gfdNameClear(gfdName *)
-INCLUDE_ASM(gfdNameSet); // void gfdNameSet(gfdName *pName, char *pStr)
-INCLUDE_ASM(gfdNameCopy); // __int64 gfdNameCopy(gfdName *, gfdName *)
-INCLUDE_ASM(textureListDestructor); // int textureListDestructor(gfdName *pData)
-INCLUDE_ASM(gfdNameCompare); // int gfdNameCompare(gfdName *p0, gfdName *p1)
-INCLUDE_ASM(gfdNameCompareString); // int gfdNameCompareString(gfdName *p0, char *p1)
-INCLUDE_ASM(gfdNameReplaceChar); // gfdName *gfdNameReplaceChar(gfdName *result, char a2, unsigned __int8 a3)
-INCLUDE_ASM(gfdNameEqual); // bool gfdNameEqual(gfdNameEntry *, gfdNameEntry *)
-INCLUDE_ASM(gfdNameEqualStringHash); // char gfdNameEqualStringHash(gfdName *p0, char *p1, unsigned int hash)
-INCLUDE_ASM(gfdNameStreamRead); // __int64 gfdNameStreamRead(gfdStream *, gfdName *)
-INCLUDE_ASM(gfdNameStreamWrite); // __int64 gfdNameStreamWrite(gfdStream *, gfdName *)
+#ifdef NON_MATCHING
+// 4/13 words differ
+s64 gfdNameClear(gfdName *pName)
+{
+    pName->string = 0;
+    gfdMemFree(pName->string);
+    pName->length = 0;
+    pName->hash = 0;
+    pName->flags = 0;
+    return 0;
+}
+
+#else
+INCLUDE_ASM(gfdNameClear);
+#endif
+
+#ifdef NON_MATCHING
+// 2/33 words differ
+void gfdNameSet(gfdName *pName, char *pStr)
+{
+    void *string;
+    s32 length;
+    string = pName->string;
+    if (string != 0)
+    {
+        gfdMemFree(string);
+        pName->string = 0;
+    }
+    pName->length = 0;
+    pName->hash = 0;
+    pName->flags = 0;
+    if (pStr != 0)
+    {
+        length = j_strlen_got(pStr);
+        pName->string = gfdMemAllocCore((s64)(u64)(u32)(length + 1));
+        j_strcpy_got((char *)pName->string, pStr);
+        pName->length = length;
+        pName->hash = gfdHash32CRCCalc(pStr, length);
+        pName->flags = pName->flags | 3;
+    }
+}
+
+#else
+INCLUDE_ASM(gfdNameSet);
+#endif
+
+#ifdef NON_MATCHING
+// 39/55 words differ
+s64 gfdNameCopy(gfdName *a0, gfdName *a1)
+{
+    u64 length;
+    s32 hash;
+    if (a0->string != 0)
+    {
+        gfdMemFree(a0->string);
+        a0->string = 0;
+    }
+    a0->length = 0;
+    a0->hash = 0;
+    a0->flags = 0;
+    if ((a1->flags & 2) != 0)
+    {
+        length = (u32)a1->length;
+        if ((s32)length < 1)
+            return 0;
+    }
+    else
+    {
+        if (a1->string == 0)
+            return 0;
+        length = j_strlen_got((const char *)a1->string);
+        if ((s32)length < 1)
+            return 0;
+    }
+    a0->string = gfdMemAllocCore((s32)length + 1);
+    j_strcpy_got((char *)a0->string, (const char *)a1->string);
+    if ((a1->flags & 1) != 0)
+        hash = a1->hash;
+    else
+        hash = gfdHash32CRCCalc((char *)a0->string, (u32)length);
+    a0->length = (s32)length;
+    a0->hash = hash;
+    a0->flags |= 3;
+    return hash;
+}
+
+#else
+INCLUDE_ASM(gfdNameCopy);
+#endif
+
+#ifdef NON_MATCHING
+// 7/7 words differ
+s32 textureListDestructor(gfdName *pData)
+{
+    s32 length;
+    if ((pData->flags & 2) != 0)
+    {
+        length = pData->length;
+    }
+    else
+    {
+        length = 0;
+        if (pData->string != 0)
+            length = j_strlen_got((const char *)pData->string);
+    }
+    return length;
+}
+
+#else
+INCLUDE_ASM(textureListDestructor);
+#endif
+
+INCLUDE_ASM(gfdNameCompare);
+INCLUDE_ASM(gfdNameCompareString);
+gfdName *gfdNameReplaceChar(gfdName *result, char a2, u8 a3)
+{
+    char *string;
+    char c;
+    string = (char *)result->string;
+    if (string != 0)
+    {
+        c = *string;
+        if (c != 0)
+        {
+            do
+            {
+                if (c == a2)
+                    *string = a3;
+                string++;
+                c = *string;
+            } while (c != 0);
+        }
+    }
+    return result;
+}
+
+bool gfdNameEqual(gfdNameEntry *a1, gfdNameEntry *a2)
+{
+    return a1->hash == a2->hash && j_strcmp_got((const char *)a1->pName, (const char *)a2->pName) == 0;
+}
+
+char gfdNameEqualStringHash(gfdName *p0, char *p1, u32 hash)
+{
+    if (p0->string == 0)
+        return 0;
+    return p0->hash == hash || (p0->flags & 1) == 0 ? j_strcmp_got((const char *)p0->string, p1) == 0 : 0;
+}
+
+INCLUDE_ASM(gfdNameStreamRead);
+#ifdef NON_MATCHING
+// 1/48 words differ
+s32 gfdNameStreamWrite(gfdStream *a0, gfdName *a1)
+{
+    void *string;
+    u32 length;
+    s32 ret;
+    string = a1->string;
+    if (string == 0)
+        return gfdStreamWriteUInt16(a0, 0);
+    if ((a1->flags & 2) != 0)
+        length = (u32)a1->length;
+    else
+        length = (u32)j_strlen_got((const char *)a1->string);
+    ret = gfdStreamWriteUInt16(a0, (u16)length);
+    ret += gfdStreamWrite(a0, string, length);
+    if ((a1->flags & 1) != 0)
+        length = (u32)a1->hash;
+    else
+        length = gfdHash32CRCCalc((char *)string, length);
+    return ret + gfdStreamWriteUInt32(a0, length);
+}
+
+#else
+INCLUDE_ASM(gfdNameStreamWrite);
+#endif

@@ -1,26 +1,78 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdShader.h"
+#include "target/core/src/utility/gfdDelayedProc.h"
+#include "target/ps3/src/device/gfdDeviceShader.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/graphics/gfdCmdBuffer.h"
+#include "target/core/src/graphics/gfdRenderOt.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
-INCLUDE_ASM(gfdShaderInitialize); // void gfdShaderInitialize()
-INCLUDE_ASM(gfdShaderVertexCreateFromID); // __int64 *gfdShaderVertexCreateFromID(gfdShaderID *a1)
-INCLUDE_ASM(gfdShaderFragmentCreateFromID); // __int64 *gfdShaderFragmentCreateFromID(gfdShaderID *a1)
-INCLUDE_ASM(gfdShaderAllocCallback); // __int64 gfdShaderAllocCallback(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdShaderFreeCallback); // __int64 gfdShaderFreeCallback(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdShaderVertexRelease); // void gfdShaderVertexRelease(struct gfdShaderVertexEntry *entry)
-INCLUDE_ASM(gfdShaderInstanceRelease); // void gfdShaderInstanceRelease(gfdShaderInstance *)
-INCLUDE_ASM(gfdShaderClear); // void gfdShaderClear()
-INCLUDE_ASM(gfdShaderVertexFind); // gfdShader_FB2A40_ret_t *gfdShaderVertexFind(gfdShaderID *)
-INCLUDE_ASM(gfdShaderVertexRegist); // gfdShaderVertex *gfdShaderVertexRegist(gfdShaderID *pID, void *pCode, int size, unsigned __int16 flags)
-INCLUDE_ASM(gfdShaderVertexCreate); // struct gfdShaderVertexObject *gfdShaderVertexCreate(struct gfdShaderID *id, __int64 source, int flags)
-INCLUDE_ASM(gfdShaderVertexReleaseDelayed); // void gfdShaderVertexReleaseDelayed(gfdShaderVertex *pShaderVp)
-INCLUDE_ASM(gfdShaderVertexReleaseInside); // void gfdShaderVertexReleaseInside(gfdShaderVertexEntry *, int)
-INCLUDE_ASM(gfdShaderSetProgram); // __int64 gfdShaderSetProgram(__int64 ot, __int64 shader)
-INCLUDE_ASM(gfdShaderSetVertex); // void gfdShaderSetVertex(__int64, gfdShaderVertexRef *)
-INCLUDE_ASM(gfdShaderFragmentFind); // gfdShader_FB3180_ret_t *gfdShaderFragmentFind(gfdShaderID *)
-INCLUDE_ASM(gfdShaderEntryCreate); // __int64 *gfdShaderEntryCreate(gfdShaderRequest *)
-INCLUDE_ASM(gfdShaderFragmentRegist); // gfdShaderFragment *gfdShaderFragmentRegist(gfdShaderID *pID, void *pCode, int size, unsigned __int16 flags)
-INCLUDE_ASM(gfdShaderFragmentCreate); // struct gfdShaderFragmentEntry *gfdShaderFragmentCreate(struct gfdShaderID *id, __int64 source, int flags)
-INCLUDE_ASM(gfdShaderObjectFree); // void gfdShaderObjectFree(gfdShaderObjectBlock *)
-INCLUDE_ASM(gfdMaterialShaderRelease); // void gfdMaterialShaderRelease(gfdMaterialShaderHash *)
-INCLUDE_ASM(gfdShaderSetVariant); // __int64 gfdShaderSetVariant(__int64 ot, __int64 shader)
-INCLUDE_ASM(gfdShaderSetFragment); // void gfdShaderSetFragment(__int64, gfdShaderFragmentRef *)
+INCLUDE_ASM(gfdShaderInitialize);
+INCLUDE_ASM(gfdShaderVertexCreateFromID);
+INCLUDE_ASM(gfdShaderFragmentCreateFromID);
+INCLUDE_ASM(gfdShaderAllocCallback);
+INCLUDE_ASM(gfdShaderFreeCallback);
+void gfdShaderVertexRelease(gfdShaderVertexEntry *entry)
+{
+    gfdShaderVertexReleaseInside(entry, gfdDelayedProcGetDelayForceFrame());
+}
+
+INCLUDE_ASM(gfdShaderInstanceRelease);
+INCLUDE_ASM(gfdShaderClear);
+INCLUDE_ASM(gfdShaderVertexFind);
+INCLUDE_ASM(gfdShaderVertexRegist);
+INCLUDE_ASM(gfdShaderVertexCreate);
+void gfdShaderVertexReleaseDelayed(gfdShaderVertex *pShaderVp)
+{
+    gfdShaderVertexReleaseInside((gfdShaderVertexEntry *)pShaderVp, gfdDelayedProcGetDelayFrame());
+}
+
+INCLUDE_ASM(gfdShaderVertexReleaseInside);
+#ifdef NON_MATCHING
+// 4/21 words differ
+s64 gfdShaderSetProgram(s64 ot, s64 shader)
+{
+    u32 prio = ot;
+    gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
+    gfdRenderCmdInit(pPacket);
+    pPacket->pFunc = (s64)gfdShaderSetVertex;
+    pPacket->pNext = 0;
+    pPacket->pData = shader;
+    gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
+}
+#else
+INCLUDE_ASM(gfdShaderSetProgram);
+#endif
+
+INCLUDE_ASM(gfdShaderSetVertex);
+INCLUDE_ASM(gfdShaderFragmentFind);
+INCLUDE_ASM(gfdShaderEntryCreate);
+INCLUDE_ASM(gfdShaderFragmentRegist);
+INCLUDE_ASM(gfdShaderFragmentCreate);
+void gfdShaderObjectFree(gfdShaderObjectBlock *a0)
+{
+    if (a0->offset != 0)
+    {
+        j_needleReleaseRef(a0->offset);
+    }
+    gfdMemFree(a0);
+}
+
+INCLUDE_ASM(gfdMaterialShaderRelease);
+#ifdef NON_MATCHING
+// 4/21 words differ
+s64 gfdShaderSetVariant(s64 ot, s64 shader)
+{
+    u32 prio = ot;
+    gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
+    gfdRenderCmdInit(pPacket);
+    pPacket->pFunc = (s64)gfdShaderSetFragment;
+    pPacket->pNext = 0;
+    pPacket->pData = shader;
+    gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
+}
+#else
+INCLUDE_ASM(gfdShaderSetVariant);
+#endif
+
+INCLUDE_ASM(gfdShaderSetFragment);

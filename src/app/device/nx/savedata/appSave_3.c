@@ -1,111 +1,121 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appSave_3.h"
 
-INCLUDE_ASM(appSaveDataTaskPrepare); // __int64 appSaveDataTaskPrepare()
-INCLUDE_ASM(appSaveDataTaskBegin); // __int64 appSaveDataTaskBegin()
-INCLUDE_ASM(appSaveDataTaskEnd); // __int64 appSaveDataTaskEnd()
-void appSaveDataTaskPrepareEmpty(s64 s64)
+INCLUDE_ASM(appSaveDataTaskPrepare);
+INCLUDE_ASM(appSaveDataTaskBegin);
+INCLUDE_ASM(appSaveDataTaskEnd);
+
+void appSaveDataTaskPrepareEmpty(s64 arg)
 {
 }
-INCLUDE_ASM(appSaveStubReturnFalse); // __int64 appSaveStubReturnFalse()
-void appSaveDataTaskBeginEmpty(s64 s64)
+
+INCLUDE_ASM(appSaveStubReturnFalse);
+
+void appSaveDataTaskBeginEmpty(s64 arg)
 {
 }
-void appSaveDataTaskEndEmpty(s64 s64)
+
+void appSaveDataTaskEndEmpty(s64 arg)
 {
 }
-INCLUDE_ASM(appSaveDataHeaderReadStart); // __int64 appSaveDataHeaderReadStart(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(appSaveDataHeaderReadFinish); // __int64 appSaveDataHeaderReadFinish()
-INCLUDE_ASM(appSaveDataWriteStart); // __int64 appSaveDataWriteStart(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(appSaveDataWriteFinish); // __int64 appSaveDataWriteFinish()
-INCLUDE_ASM(appSaveDataReadStart); // __int64 appSaveDataReadStart(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(appSaveDataReadFinish); // __int64 appSaveDataReadFinish()
-INCLUDE_ASM(appSaveStubReturnNone); // __int64 appSaveStubReturnNone()
-INCLUDE_ASM(appSaveStubReturnOk); // __int64 appSaveStubReturnOk()
-INCLUDE_ASM(appSaveDataDataHeaderReadStart); // __int64 appSaveDataDataHeaderReadStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(appSaveDataDataHeaderReadFinish); // __int64 appSaveDataDataHeaderReadFinish()
-INCLUDE_ASM(appSaveStubReturnNull); // __int64 appSaveStubReturnNull()
-INCLUDE_ASM(appSaveStubReturnZero); // __int64 appSaveStubReturnZero()
-INCLUDE_ASM(appSaveDataIsThreadBusy); // __int64 appSaveDataIsThreadBusy()
-INCLUDE_ASM(appSaveFreeMemory); // __int64 appSaveFreeMemory(__int64 a1)
-INCLUDE_ASM(appSaveDataReadFinishAlt); // __int64 appSaveDataReadFinishAlt()
-INCLUDE_ASM(appSaveDataThreadInit); // void appSaveDataThreadInit(nxSavedata *, __int64, int, __int64, char *)
-INCLUDE_ASM(_ZN10nxSavedataD1Ev); // void nxSavedata::~nxSavedata(nxSavedata *)
-INCLUDE_ASM(_ZN10nxSavedataD0Ev); // __int64 nxSavedata::~nxSavedata(nxSavedata *this)
-INCLUDE_ASM(appSaveDataThreadFree); // void appSaveDataThreadFree(appKeyboardRawHeapRef *)
-INCLUDE_ASM(nxSaveTaskThreadCreate); // void nxSaveTaskThreadCreate(gameMenuTaskBase *)
-INCLUDE_ASM(appSaveTaskSetBusy); // __int64 appSaveTaskSetBusy(utlDecodeJob *)
-INCLUDE_ASM(appSaveTaskGetBusy); // __int64 appSaveTaskGetBusy(__int64 a1)
-INCLUDE_ASM(appSaveTaskReturnResult); // void __usercall appSaveTaskReturnResult(_DWORD *x1_0, __int64 a1)
-INCLUDE_ASM(_ZN15appSaveDataReadD1Ev); // void appSaveDataRead::~appSaveDataRead(appSaveDataRead *)
-INCLUDE_ASM(_ZN15appSaveDataReadD0Ev); // __int64 appSaveDataRead::~appSaveDataRead(appSaveDataRead *)
-INCLUDE_ASM(appSaveDataReadThreadSetup); // void appSaveDataReadThreadSetup(appSaveDataReadThread_t *, int, __int64, __int64)
-INCLUDE_ASM(appSaveCommitTaskUpdate); // void appSaveCommitTaskUpdate(appSaveCommitTask *, appSaveCommitMsg *, __int64)
-INCLUDE_ASM(appSaveDataReadThreadUpdate); // void appSaveDataReadThreadUpdate(__int64)
-INCLUDE_ASM(appSaveDataThreadIsDone); // __int64 appSaveDataThreadIsDone(appSaveDataThreadState *)
-INCLUDE_ASM(appSaveDataThreadGetResult); // __int64 appSaveDataThreadGetResult(appSaveDataThreadResult *)
-INCLUDE_ASM(_ZN15appSaveDataRead6UpdateEv); // __int64 appSaveDataRead::Update(appSaveDataReadState *)
-INCLUDE_ASM(appSaveMenuTaskUpdate); // void appSaveMenuTaskUpdate(appSaveMenuTask *, appSaveMenuMsg *, __int64)
-INCLUDE_ASM(appSaveCloseTaskUpdate); // void appSaveCloseTaskUpdate(appSaveCloseTask *, appSaveCloseMsg *, __int64)
-INCLUDE_ASM(_ZN21appSavedataReadThreadC1ElilPc); // __int64 appSavedataReadThread::appSavedataReadThread(appSavedataReadThread *, __int64, int, __int64, char *)
-INCLUDE_ASM(_ZN21appSavedataReadThreadD0Ev); // __int64 appSavedataReadThread::~appSavedataReadThread(appSaveDataRead *)
-INCLUDE_ASM(appSaveInvokeMemberFunc); // __int64 appSaveInvokeMemberFunc(__int64, char **, void *)
-INCLUDE_ASM(appSaveDataVerifyBuffer); // __int64 appSaveDataVerifyBuffer(__int64 a1, __int64 a2)
-INCLUDE_ASM(appSaveDataVerifyVersion); // __int64 appSaveDataVerifyVersion(__int64 a1, __int64 a2)
-INCLUDE_ASM(appSaveDataConvertHeader); // __int64 appSaveDataConvertHeader(nxSavedataBlock *a1, unsigned __int64 a2, nxSavedataBlock *a3, unsigned __int64 a4, int *a5)
-INCLUDE_ASM(saveDataConvertHeaderVersion); // __int64 saveDataConvertHeaderVersion(nxSavedataBlock *a1, unsigned __int64 a2, nxSavedataBlock *a3, unsigned __int64 a4, int *a5)
-INCLUDE_ASM(appSaveDataDecodeTitle); // __int64 appSaveDataDecodeTitle(__int64 a1, __int64 a2)
-INCLUDE_ASM(appSaveDataVerifyWriteBuffer); // __int64 appSaveDataVerifyWriteBuffer(__int64 a1, __int64 a2)
-INCLUDE_ASM(saveDataConvertInfoToInfo); // __int64 saveDataConvertInfoToInfo(nxSavedataBlock *a1, unsigned __int64 a2, nxSavedataBlock *a3, unsigned __int64 a4, int *a5)
-INCLUDE_ASM(saveDataConvertHeaderToInfoWithBody); // __int64 saveDataConvertHeaderToInfoWithBody(nxSavedataBlock *a1, unsigned __int64 a2, nxSavedataBlock *a3, unsigned __int64 a4, int *a5)
-INCLUDE_ASM(appSaveDataDecodeKeys); // __int64 appSaveDataDecodeKeys(__int64 a1, __int64 a2)
-INCLUDE_ASM(appSaveDataConvertCopy); // __int64 appSaveDataConvertCopy(nxSavedataBlock *a1, unsigned __int64 a2, nxSavedataBlock *a3, unsigned __int64 a4, int *a5)
-INCLUDE_ASM(saveDataConvertHeaderWithBody); // __int64 saveDataConvertHeaderWithBody(nxSavedataBlock *a1, unsigned __int64 a2, nxSavedataBlock *a3, unsigned __int64 a4, int *a5)
-INCLUDE_ASM(appSaveDataReadSlotInfo); // __int64 appSaveDataReadSlotInfo(__int64, unsigned __int64, datSaveSlotInfo *)
-INCLUDE_ASM(datSaveSlotInfoLoad); // __int64 datSaveSlotInfoLoad(void *a1, unsigned int a2, _DWORD *a3)
-INCLUDE_ASM(appSaveDataReadRoyalData); // __int64 appSaveDataReadRoyalData(__int64 a1, __int64 a2)
-INCLUDE_ASM(datSaveFileLoad); // __int64 datSaveFileLoad(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(saveDataBuildSaveImage); // __int64 saveDataBuildSaveImage(unsigned int, char *, unsigned __int64, appSaveDataWriteParams *, unsigned __int64)
-INCLUDE_ASM(appDeviceSaveDataSign); // __int64 appDeviceSaveDataSign(__int64 a1)
-INCLUDE_ASM(appDeviceSaveFileWrite); // __int64 appDeviceSaveFileWrite(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(appDeviceAbort); // __int64 appDeviceAbort(__int64 a1)
-INCLUDE_ASM(_ZN20appDeviceColorBackupD0Ev); // __int64 appDeviceColorBackup::~appDeviceColorBackup(__int64 a1)
-INCLUDE_ASM(_ZN20appDeviceColorBackup10CreateCopyEv); // _QWORD *appDeviceColorBackup::CreateCopy(appDeviceColorBackup *this)
-INCLUDE_ASM(_ZN20appDeviceColorBackup6CopyToEP23appResrcColorBackup_tag); // __int64 appDeviceColorBackup::CopyTo(appDeviceColorBackup *, appResrcColorBackup *)
-INCLUDE_ASM(_ZN20appDeviceColorBackup5ResetEv); // void appDeviceColorBackup::Reset(appDeviceColorBackup *this)
-INCLUDE_ASM(_ZN20appDeviceColorBackup7DestroyEv); // __int64 appDeviceColorBackup::Destroy(appDeviceColorBackup *this)
-INCLUDE_ASM(_ZN20appDeviceColorBackup8DispatchEPmS0_S0_S0_S0_); // __int64 appDeviceColorBackup::Dispatch(appDeviceColorBackup *this, _QWORD *, _QWORD *, _QWORD *, _QWORD *, _QWORD *)
-INCLUDE_ASM(appSignContextInit); // void appSignContextInit(appSignContext *)
-INCLUDE_ASM(appSignContextEnd); // void appSignContextEnd()
-INCLUDE_ASM(appSignContextSetMode); // void appSignContextSetMode(_DWORD *, int)
-INCLUDE_ASM(appSaveDataCipherSetKeyType); // void appSaveDataCipherSetKeyType(appSaveDataCipherKeyType *, int)
-INCLUDE_ASM(appSaveDataCipherSetKey); // void appSaveDataCipherSetKey(appSaveDataCipherKeyData *, __int64, unsigned __int64)
-INCLUDE_ASM(appSaveDataCipherInitKeyIv); // __int64 appSaveDataCipherInitKeyIv(appSignState *)
-INCLUDE_ASM(appRandomFillBytes); // __int64 appRandomFillBytes(void *, unsigned __int64)
-INCLUDE_ASM(nxAesCryptBlocks); // bool nxAesCryptBlocks(nxSaveDataCipherContext *, __int64, unsigned int)
-INCLUDE_ASM(nxSaveDataCipherProcess); // bool nxSaveDataCipherProcess(nxSaveDataCipherContext *, __int64, unsigned int)
-INCLUDE_ASM(appVectorU32ThrowLengthError); // __int64 appVectorU32ThrowLengthError(__int64 a1)
-INCLUDE_ASM(appSeedSeqAppendU32); // void appSeedSeqAppendU32(appSaveCopyNew *a1, int *a2, int *a3)
-INCLUDE_ASM(appSeedSeqGenerate); // unsigned __int64 appSeedSeqGenerate(void *, char *, char *)
-INCLUDE_ASM(gameRsdxHeapBufferInit); // void gameRsdxHeapBufferInit(appRsdxHeapBuffer *, __int64)
-INCLUDE_ASM(gameRsdxHeapBufferFree); // __int64 gameRsdxHeapBufferFree(__int64 a1)
-INCLUDE_ASM(saveDataCompressBuffer); // __int64 saveDataCompressBuffer(saveDataHeapBuffer *, __int64, __int64)
-INCLUDE_ASM(appZlibInflate); // __int64 appZlibInflate(appInflateResult *, __int64, __int64, __int64, __int64)
-INCLUDE_ASM(saveDataHeapBufferGetData); // __int64 saveDataHeapBufferGetData(saveDataHeapBufferData *)
-INCLUDE_ASM(saveDataHeapBufferGetSize); // __int64 saveDataHeapBufferGetSize(saveDataHeapBufferSize *)
-INCLUDE_ASM(_ZN24appSavedataStreamDeflateD1Ev); // __int64 appSavedataStreamDeflate::~appSavedataStreamDeflate(appSavedataStreamDeflate *)
-INCLUDE_ASM(_ZN24appSavedataStreamDeflateD0Ev); // __int64 appSavedataStreamDeflate::~appSavedataStreamDeflate(appSavedataStreamDeflate *)
-INCLUDE_ASM(appZlibAlloc); // __int64 appZlibAlloc(appZlibAllocState *, unsigned int, unsigned int)
-INCLUDE_ASM(appZlibFree); // __int64 appZlibFree(void *, unsigned __int64)
-INCLUDE_ASM(_ZN17appSavedataStreamC1Ev); // appSavedataStream *appSavedataStream::appSavedataStream(appSavedataStream *this)
-INCLUDE_ASM(_ZN17appSavedataStreamD0Ev); // __int64 appSavedataStream::~appSavedataStream(appSavedataStream *this)
-INCLUDE_ASM(_ZN24appSavedataStreamInflateD1Ev); // __int64 appSavedataStreamInflate::~appSavedataStreamInflate(appSavedataStreamInflate *)
-INCLUDE_ASM(_ZN24appSavedataStreamInflateD0Ev); // __int64 appSavedataStreamInflate::~appSavedataStreamInflate(appSavedataStreamInflate *)
-INCLUDE_ASM(appSaveDataParseStampPlain); // __int64 appSaveDataParseStampPlain(appSaveDataSlotInfo *, char *)
-INCLUDE_ASM(utlUtf8CopyName); // __int64 utlUtf8CopyName(_BYTE *, int, void *, __int64)
-INCLUDE_ASM(appSaveDataParseStampDelimited); // __int64 appSaveDataParseStampDelimited(appSaveDataSlotInfo *, char *)
-INCLUDE_ASM(utlUtf8CopyUntilDelimiter); // __int64 utlUtf8CopyUntilDelimiter(_BYTE *, int, void *, __int64, unsigned __int8)
-INCLUDE_ASM(appSaveDataParseStampSkipping); // __int64 appSaveDataParseStampSkipping(appSaveDataSlotInfo *, char *)
-INCLUDE_ASM(utlUtf8CopyNameAlt); // __int64 utlUtf8CopyNameAlt(_BYTE *, int, void *, __int64)
-INCLUDE_ASM(appSaveDataParseStampText); // __int64 appSaveDataParseStampText(appSaveDataSlotInfo *, char *)
-INCLUDE_ASM(appSaveTextUnescapeCopy); // __int64 appSaveTextUnescapeCopy(_BYTE *, int, void *, __int64, char *)
+
+INCLUDE_ASM(appSaveDataHeaderReadStart);
+INCLUDE_ASM(appSaveDataHeaderReadFinish);
+INCLUDE_ASM(appSaveDataWriteStart);
+INCLUDE_ASM(appSaveDataWriteFinish);
+INCLUDE_ASM(appSaveDataReadStart);
+INCLUDE_ASM(appSaveDataReadFinish);
+INCLUDE_ASM(appSaveStubReturnNone);
+INCLUDE_ASM(appSaveStubReturnOk);
+INCLUDE_ASM(appSaveDataDataHeaderReadStart);
+INCLUDE_ASM(appSaveDataDataHeaderReadFinish);
+INCLUDE_ASM(appSaveStubReturnNull);
+INCLUDE_ASM(appSaveStubReturnZero);
+INCLUDE_ASM(appSaveDataIsThreadBusy);
+INCLUDE_ASM(appSaveFreeMemory);
+INCLUDE_ASM(appSaveDataReadFinishAlt);
+INCLUDE_ASM(appSaveDataThreadInit);
+INCLUDE_ASM(_ZN10nxSavedataD1Ev);
+INCLUDE_ASM(_ZN10nxSavedataD0Ev);
+INCLUDE_ASM(appSaveDataThreadFree);
+INCLUDE_ASM(nxSaveTaskThreadCreate);
+INCLUDE_ASM(appSaveTaskSetBusy);
+INCLUDE_ASM(appSaveTaskGetBusy);
+INCLUDE_ASM(appSaveTaskReturnResult);
+INCLUDE_ASM(_ZN15appSaveDataReadD1Ev);
+INCLUDE_ASM(_ZN15appSaveDataReadD0Ev);
+INCLUDE_ASM(appSaveDataReadThreadSetup);
+INCLUDE_ASM(appSaveCommitTaskUpdate);
+INCLUDE_ASM(appSaveDataReadThreadUpdate);
+INCLUDE_ASM(appSaveDataThreadIsDone);
+INCLUDE_ASM(appSaveDataThreadGetResult);
+
+INCLUDE_ASM(_ZN15appSaveDataRead6UpdateEv);
+INCLUDE_ASM(appSaveMenuTaskUpdate);
+INCLUDE_ASM(appSaveCloseTaskUpdate);
+INCLUDE_ASM(_ZN21appSavedataReadThreadC1ElilPc);
+INCLUDE_ASM(_ZN21appSavedataReadThreadD0Ev);
+INCLUDE_ASM(appSaveInvokeMemberFunc);
+INCLUDE_ASM(appSaveDataVerifyBuffer);
+INCLUDE_ASM(appSaveDataVerifyVersion);
+INCLUDE_ASM(appSaveDataConvertHeader);
+INCLUDE_ASM(saveDataConvertHeaderVersion);
+INCLUDE_ASM(appSaveDataDecodeTitle);
+INCLUDE_ASM(appSaveDataVerifyWriteBuffer);
+INCLUDE_ASM(saveDataConvertInfoToInfo);
+INCLUDE_ASM(saveDataConvertHeaderToInfoWithBody);
+INCLUDE_ASM(appSaveDataDecodeKeys);
+INCLUDE_ASM(appSaveDataConvertCopy);
+INCLUDE_ASM(saveDataConvertHeaderWithBody);
+INCLUDE_ASM(appSaveDataReadSlotInfo);
+INCLUDE_ASM(datSaveSlotInfoLoad);
+INCLUDE_ASM(appSaveDataReadRoyalData);
+INCLUDE_ASM(datSaveFileLoad);
+INCLUDE_ASM(saveDataBuildSaveImage);
+INCLUDE_ASM(appDeviceSaveDataSign);
+INCLUDE_ASM(appDeviceSaveFileWrite);
+INCLUDE_ASM(appDeviceAbort);
+INCLUDE_ASM(_ZN20appDeviceColorBackupD0Ev);
+INCLUDE_ASM(_ZN20appDeviceColorBackup10CreateCopyEv);
+INCLUDE_ASM(_ZN20appDeviceColorBackup6CopyToEP23appResrcColorBackup_tag);
+INCLUDE_ASM(_ZN20appDeviceColorBackup5ResetEv);
+INCLUDE_ASM(_ZN20appDeviceColorBackup7DestroyEv);
+INCLUDE_ASM(_ZN20appDeviceColorBackup8DispatchEPmS0_S0_S0_S0_);
+INCLUDE_ASM(appSignContextInit);
+INCLUDE_ASM(appSignContextEnd);
+void appSignContextSetMode(u32 * a0, s32 a1)
+{
+    *a0 = a1;
+}
+
+INCLUDE_ASM(appSaveDataCipherSetKeyType);
+INCLUDE_ASM(appSaveDataCipherSetKey);
+INCLUDE_ASM(appSaveDataCipherInitKeyIv);
+INCLUDE_ASM(appRandomFillBytes);
+INCLUDE_ASM(nxAesCryptBlocks);
+INCLUDE_ASM(nxSaveDataCipherProcess);
+INCLUDE_ASM(appVectorU32ThrowLengthError);
+INCLUDE_ASM(appSeedSeqAppendU32);
+INCLUDE_ASM(appSeedSeqGenerate);
+INCLUDE_ASM(gameRsdxHeapBufferInit);
+INCLUDE_ASM(gameRsdxHeapBufferFree);
+INCLUDE_ASM(saveDataCompressBuffer);
+INCLUDE_ASM(appZlibInflate);
+INCLUDE_ASM(saveDataHeapBufferGetData);
+INCLUDE_ASM(saveDataHeapBufferGetSize);
+INCLUDE_ASM(_ZN24appSavedataStreamDeflateD1Ev);
+INCLUDE_ASM(_ZN24appSavedataStreamDeflateD0Ev);
+INCLUDE_ASM(appZlibAlloc);
+INCLUDE_ASM(appZlibFree);
+INCLUDE_ASM(_ZN17appSavedataStreamC1Ev);
+INCLUDE_ASM(_ZN17appSavedataStreamD0Ev);
+INCLUDE_ASM(_ZN24appSavedataStreamInflateD1Ev);
+INCLUDE_ASM(_ZN24appSavedataStreamInflateD0Ev);
+INCLUDE_ASM(appSaveDataParseStampPlain);
+INCLUDE_ASM(utlUtf8CopyName);
+INCLUDE_ASM(appSaveDataParseStampDelimited);
+INCLUDE_ASM(utlUtf8CopyUntilDelimiter);
+INCLUDE_ASM(appSaveDataParseStampSkipping);
+INCLUDE_ASM(utlUtf8CopyNameAlt);
+INCLUDE_ASM(appSaveDataParseStampText);
+INCLUDE_ASM(appSaveTextUnescapeCopy);

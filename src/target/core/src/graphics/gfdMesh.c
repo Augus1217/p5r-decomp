@@ -1,98 +1,201 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/gfdMaterial.h"
 
-INCLUDE_ASM(gfdMeshEmptyCreate); // gfdMeshEmpty *gfdMeshEmptyCreate()
-INCLUDE_ASM(gfdMeshReleaseDelayed); // void gfdMeshReleaseDelayed(gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshRelease); // void gfdMeshRelease(gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshReleaseDelayedAsync); // void gfdMeshReleaseDelayedAsync(gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshDestroy); // void gfdMeshDestroy(gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshClone); // gfdMesh *gfdMeshClone(gfdMesh *pSrc)
-INCLUDE_ASM(gfdMeshCloneInside); // void gfdMeshCloneInside(gfdMesh *pMesh, gfdMesh *pSrc)
-INCLUDE_ASM(gfdMeshCloneAsync); // gfdMesh *gfdMeshCloneAsync(gfdMesh *pSrc)
-INCLUDE_ASM(gfdMeshAddRef); // unsigned int gfdMeshAddRef(gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshCloneAsyncJob); // __int64 gfdMeshCloneAsyncJob(gfdJobWork *)
-INCLUDE_ASM(gfdMeshSetFlags); // void gfdMeshSetFlags(gfdMesh *pMesh, unsigned int flags)
-INCLUDE_ASM(gfdMeshClearFlags); // void gfdMeshClearFlags(gfdMesh *pMesh, unsigned int flags)
-INCLUDE_ASM(gfdMeshSetVisible); // void gfdMeshSetVisible(gfdMesh *pMesh, char visible)
-INCLUDE_ASM(gfdMeshIsVisible); // char gfdMeshIsVisible(gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshSetCulled); // void gfdMeshSetCulled(gfdMesh *pMesh, char cull)
-INCLUDE_ASM(gfdMeshIsCulled); // char gfdMeshIsCulled(gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshSetLightCullingEnable); // void gfdMeshSetLightCullingEnable(gfdMesh *pMesh, char enable)
-INCLUDE_ASM(gfdMeshSetLightVisibleEnable); // void gfdMeshSetLightVisibleEnable(gfdMesh *pMesh, char enable)
-INCLUDE_ASM(gfdMeshSetRealTime); // __int64 gfdMeshSetRealTime(gfdMesh *, char)
-INCLUDE_ASM(gfdMeshGetNode); // gfdNode *gfdMeshGetNode(gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshSetNode); // void gfdMeshSetNode(gfdMesh *pMesh, gfdNode *pNode)
-INCLUDE_ASM(gfdMeshSyncUpdate); // void gfdMeshSyncUpdate(gfdMesh *pMesh, gfdObject *pSyncObj, long double deltaTime)
-INCLUDE_ASM(gfdMeshUpdate); // __int64 gfdMeshUpdate(double a1)
-INCLUDE_ASM(gfdMeshUpdateCull); // char gfdMeshUpdateCull(gfdMesh *pMesh, unsigned int sceneID, char shadow, char reflection)
-INCLUDE_ASM(gfdMeshMultiplyMatrix); // void gfdMeshMultiplyMatrix(gfdMeshMatrix *, gfdMeshMatrix *, gfdMeshMatrixSource *)
-INCLUDE_ASM(gfdMeshRender); // void gfdMeshRender(unsigned int prioGrp, gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshClearGeometryFlags); // __int64 gfdMeshClearGeometryFlags(gfdMesh *, _QWORD)
-INCLUDE_ASM(gfdMeshSetGeometryMode); // __int64 gfdMeshSetGeometryMode(gfdMesh *, _QWORD)
-INCLUDE_ASM(gfdMeshSetStencilTestEnable); // __int64 gfdMeshSetStencilTestEnable(gfdMesh *, _QWORD)
-INCLUDE_ASM(gfdMeshSetStencilOp); // __int64 gfdMeshSetStencilOp(gfdMesh *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(gfdMeshSetStencilFunc); // __int64 gfdMeshSetStencilFunc(gfdMesh *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(gfdMeshSetBlendEnable); // void gfdMeshSetBlendEnable(gfdMesh *pMesh, char enable)
-INCLUDE_ASM(gfdMeshSetBlendFunc); // void gfdMeshSetBlendFunc(gfdMeshInstance *, __int16, __int16, __int16, __int16)
-INCLUDE_ASM(gfdMeshSetDepth); // void gfdMeshSetDepth(gfdMesh *pMesh, char test, char write)
-INCLUDE_ASM(gfdMeshSetMaterialFlags); // void gfdMeshSetMaterialFlags(gfdMesh *pMesh, unsigned int flags)
-INCLUDE_ASM(gfdMeshClearMaterialFlags); // void gfdMeshClearMaterialFlags(gfdMesh *pMesh, unsigned int flags)
-INCLUDE_ASM(gfdMeshSetMaterialFlags2); // void gfdMeshSetMaterialFlags2(gfdMesh *pMesh, unsigned __int16 flags2)
-INCLUDE_ASM(gfdMeshClearMaterialFlags2); // void gfdMeshClearMaterialFlags2(gfdMesh *pMesh, unsigned __int16 flags2)
-INCLUDE_ASM(gfdMeshSetMaterialColor); // void gfdMeshSetMaterialColor(gfdMesh *pMesh, unsigned int rgba)
-INCLUDE_ASM(gfdMeshSetMaterialColorOp); // void gfdMeshSetMaterialColorOp(gfdMesh *pMesh, unsigned __int8 op)
-INCLUDE_ASM(gfdMeshLoad); // gfdMesh *gfdMeshLoad(void *pData, unsigned int size)
-INCLUDE_ASM(gfdMeshStreamRead); // gfdMesh *gfdMeshStreamRead(gfdStream *pStream)
-INCLUDE_ASM(gfdMeshLoadFromFile); // gfdMesh *gfdMeshLoadFromFile(char *pFilename)
-INCLUDE_ASM(gfdMeshLoadAsync); // gfdMesh *gfdMeshLoadAsync(void *pData, unsigned int size)
-INCLUDE_ASM(gfdMeshLoadAsyncJob); // void gfdMeshLoadAsyncJob(gfdJobWork *pWork)
-INCLUDE_ASM(gfdMeshLoadAsyncFromFile); // __int64 gfdMeshLoadAsyncFromFile(__int64 a1)
-INCLUDE_ASM(gfdMeshReadFileJob); // __int64 gfdMeshReadFileJob(gfdJobWork *)
-INCLUDE_ASM(gfdMeshStreamReadInside); // __int64 gfdMeshStreamReadInside(gfdStream *, gfdMesh *, _QWORD)
-INCLUDE_ASM(gfdMeshStreamWrite); // int gfdMeshStreamWrite(gfdStream *pStream, gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshCheckPrepared); // char gfdMeshCheckPrepared(gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshSetDirty); // void gfdMeshSetDirty(gfdMesh *pMesh, unsigned int mask)
-INCLUDE_ASM(gfdMeshClearDirty); // void gfdMeshClearDirty(gfdMesh *pMesh, unsigned int mask)
-INCLUDE_ASM(gfdMeshCheckDirtied); // __int64 gfdMeshCheckDirtied(gfdMeshDirty *, unsigned int)
-INCLUDE_ASM(gfdMeshSetBoundingBox); // __int64 gfdMeshSetBoundingBox(gfdMesh *, __int64)
-INCLUDE_ASM(gfdMeshAnimInterpolatorAlloc); // gfdAnimInterpolator *gfdMeshAnimInterpolatorAlloc(gfdMesh *)
-INCLUDE_ASM(gfdMeshCopyToAnimInterpolator); // __int64 gfdMeshCopyToAnimInterpolator(gfdAnimInterpolator *result, gfdMesh *a2)
-INCLUDE_ASM(gfdMeshApplyAnimInterpolator); // void gfdMeshApplyAnimInterpolator(gfdMesh *pMesh, gfdAnimInterpolator *pAnimInterp, unsigned int applyTypes)
-INCLUDE_ASM(gfdMeshApplyAnimEffector); // __int64 gfdMeshApplyAnimEffector(gfdMesh *result, _QWORD *a2, long double a3)
-INCLUDE_ASM(gfdMeshApplyNeckInterpolator); // void gfdMeshApplyNeckInterpolator(gfdMesh *pMesh, long double up_down, long double left_right, long double weight)
-INCLUDE_ASM(gfdMeshGetEffectorValue); // float gfdMeshGetEffectorValue(gfdMesh *, unsigned int)
-INCLUDE_ASM(gfdMeshGetEffectorFlag); // __int64 gfdMeshGetEffectorFlag(gfdMesh *)
-INCLUDE_ASM(gfdMeshUpdateSkinBoneMatrices); // __int64 gfdMeshUpdateSkinBoneMatrices(gfdMesh *)
-INCLUDE_ASM(gfdMeshGetAnimController); // gfdAnimController *gfdMeshGetAnimController(gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshIsCloneable); // char gfdMeshIsCloneable(gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshResetPhysics); // void gfdMeshResetPhysics(gfdMesh *pMesh, int resetIteration)
-INCLUDE_ASM(gfdMeshResetEffects); // __int64 gfdMeshResetEffects(gfdMesh *)
-INCLUDE_ASM(gfdMeshSetEffectSpeed); // __int64 gfdMeshSetEffectSpeed(gfdMesh *)
-INCLUDE_ASM(gfdMeshDetachAllEffects); // gfdAnimEffector *gfdMeshDetachAllEffects(gfdMesh *)
-INCLUDE_ASM(gfdMeshSetLightContainer); // void gfdMeshSetLightContainer(gfdMesh *pMesh, gfdMeshLightContainer_t *pContainer)
-INCLUDE_ASM(gfdMeshGetLightContainer); // gfdMeshLightContainer_t *gfdMeshGetLightContainer(gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshLinkAnimations); // __int64 gfdMeshLinkAnimations(__int64 result, gfdAnimController *a2)
-INCLUDE_ASM(gfdMeshAnimationLink); // void gfdMeshAnimationLink(gfdMesh *pMesh, gfdAnimation *pAnimation)
-INCLUDE_ASM(gfdMeshSetAnimationEntries); // gfdItemArray *gfdMeshSetAnimationEntries(gfdMesh *, gfdAnimController *)
-INCLUDE_ASM(gfdMeshUpdateAnimController); // void gfdMeshUpdateAnimController(gfdMeshAnimWork *, gfdAnimController *, int)
-INCLUDE_ASM(gfdMeshAnimationLoadInside); // void gfdMeshAnimationLoadInside(gfdMesh *pMesh, void *pData, unsigned int size, unsigned int mode)
-INCLUDE_ASM(gfdMeshAnimationLoadFromFile); // __int64 gfdMeshAnimationLoadFromFile(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gfdMeshAnimationLoadAsync); // __int64 gfdMeshAnimationLoadAsync(gfdMesh *, __int64, unsigned int, unsigned int)
-INCLUDE_ASM(gfdMeshAnimationApplyStream); // void gfdMeshAnimationApplyStream(gfdMeshAnimationStreamArgs *)
-INCLUDE_ASM(gfdMeshLoadAnimationFileAsync); // __int64 gfdMeshLoadAnimationFileAsync(gfdMesh *, __int64, unsigned int)
-INCLUDE_ASM(gfdMeshAnimationApplyFile); // void gfdMeshAnimationApplyFile(gfdMeshAnimationFileArgs *)
-INCLUDE_ASM(gfdMeshBaseAnimationReleaseRange); // __int64 gfdMeshBaseAnimationReleaseRange(gfdMesh *, int first, int last, char async)
-INCLUDE_ASM(gfdMeshBaseAnimationReleaseAll); // __int64 gfdMeshBaseAnimationReleaseAll(gfdMesh *)
-INCLUDE_ASM(gfdMeshBaseAnimationReleaseRangeAsync); // __int64 gfdMeshBaseAnimationReleaseRangeAsync(gfdMesh *, __int64, __int64)
-INCLUDE_ASM(gfdMeshBaseAnimationReleaseAllAsync); // __int64 gfdMeshBaseAnimationReleaseAllAsync(gfdMesh *)
-INCLUDE_ASM(gfdMeshAdditionalAnimationReleaseRange); // gfdItemArray *gfdMeshAdditionalAnimationReleaseRange(gfdMeshAnimHolder *, int, int, char)
-INCLUDE_ASM(gfdMeshCreateAttachmentObject); // gfdMeshCreateAttachmentObject_ret_t *gfdMeshCreateAttachmentObject(gfdMesh *pMesh, gfdNode *pNode, gfdObject *pAttachment)
-INCLUDE_ASM(gfdMeshAttachObject); // __int64 gfdMeshAttachObject(gfdMesh *a1, __int64 a2, gfdObject *a3)
-INCLUDE_ASM(gfdMeshAddAttachObject); // __int64 gfdMeshAddAttachObject(gfdMesh *mesh, gfdNode *hierarchy, int id, gfdObject *object)
-INCLUDE_ASM(gfdMeshDetachObject); // char gfdMeshDetachObject(gfdMesh *pMesh, unsigned int helperID, gfdObject *pAttachment)
-INCLUDE_ASM(gfdMeshReleaseAttachmentObject); // void gfdMeshReleaseAttachmentObject(gfdMesh *pMesh, gfdMeshSyncAttachmentObject *p)
-INCLUDE_ASM(gfdMeshDetachAll); // void gfdMeshDetachAll(gfdMesh *pMesh)
-INCLUDE_ASM(gfdMeshRegistSyncCallback); // char gfdMeshRegistSyncCallback(gfdMesh *pMesh, void *func, void *userdata, unsigned int mask)
-INCLUDE_ASM(gfdMeshEntrySyncObjectCallback); // __int64 gfdMeshEntrySyncObjectCallback(gfdMesh *, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(gfdMeshEntrySyncNeckCallback); // void gfdMeshEntrySyncNeckCallback(gfdMesh *pMesh, void *func, void *userdata)
-INCLUDE_ASM(gfdMeshLoadAsyncSubmit); // __int64 gfdMeshLoadAsyncSubmit(gfdMesh *, __int64, int)
+INCLUDE_ASM(gfdMeshEmptyCreate);
+INCLUDE_ASM(gfdMeshReleaseDelayed);
+INCLUDE_ASM(gfdMeshRelease);
+INCLUDE_ASM(gfdMeshReleaseDelayedAsync);
+INCLUDE_ASM(gfdMeshDestroy);
+INCLUDE_ASM(gfdMeshClone);
+INCLUDE_ASM(gfdMeshCloneInside);
+INCLUDE_ASM(gfdMeshCloneAsync);
+INCLUDE_ASM(gfdMeshAddRef);
+INCLUDE_ASM(gfdMeshCloneAsyncJob);
+INCLUDE_ASM(gfdMeshSetFlags);
+INCLUDE_ASM(gfdMeshClearFlags);
+INCLUDE_ASM(gfdMeshSetVisible);
+#ifdef NON_MATCHING
+// 3/4 words differ
+char gfdMeshIsVisible(gfdMesh *pMesh)
+{
+    return !(pMesh->flags & 0x400);
+}
+#else
+INCLUDE_ASM(gfdMeshIsVisible);
+#endif
+
+INCLUDE_ASM(gfdMeshSetCulled);
+INCLUDE_ASM(gfdMeshIsCulled);
+#ifdef NON_MATCHING
+// 5/5 words differ
+void gfdMeshSetLightCullingEnable(gfdMesh *pMesh, char enable)
+{
+    s32 bit;
+
+    if (enable & 1) {
+        bit = 0x4000;
+    } else {
+        bit = 0;
+    }
+    pMesh->flags = (pMesh->flags & 0xFFFFBFFF) | bit;
+}
+#else
+INCLUDE_ASM(gfdMeshSetLightCullingEnable);
+#endif
+
+INCLUDE_ASM(gfdMeshSetLightVisibleEnable);
+INCLUDE_ASM(gfdMeshSetRealTime);
+gfdNode *gfdMeshGetNode(gfdMesh * pCamera)
+{
+    return (gfdNode *)pCamera->object.parent;
+}
+
+INCLUDE_ASM(gfdMeshSetNode);
+INCLUDE_ASM(gfdMeshSyncUpdate);
+INCLUDE_ASM(gfdMeshUpdate);
+INCLUDE_ASM(gfdMeshUpdateCull);
+INCLUDE_ASM(gfdMeshMultiplyMatrix);
+INCLUDE_ASM(gfdMeshRender);
+INCLUDE_ASM(gfdMeshClearGeometryFlags);
+INCLUDE_ASM(gfdMeshSetGeometryMode);
+INCLUDE_ASM(gfdMeshSetStencilTestEnable);
+INCLUDE_ASM(gfdMeshSetStencilOp);
+INCLUDE_ASM(gfdMeshSetStencilFunc);
+INCLUDE_ASM(gfdMeshSetBlendEnable);
+INCLUDE_ASM(gfdMeshSetBlendFunc);
+INCLUDE_ASM(gfdMeshSetDepth);
+void gfdMeshSetMaterialFlags(gfdMesh *pMesh, u32 flags)
+{
+    gfdMesh_tag_40_t *materialArray;
+    gfdMaterial **pMaterials;
+    s32 num;
+
+    materialArray = pMesh->materialArray;
+    if (materialArray) {
+        num = materialArray->numMaterials;
+        if (num > 0) {
+            pMaterials = (gfdMaterial **)materialArray->pMaterials;
+            do {
+                gfdMaterial *pMaterial = *pMaterials++;
+                gfdMaterialSetFlag(pMaterial, gfdMaterialGetFlag(pMaterial) | flags);
+            } while (--num);
+        }
+    }
+}
+
+void gfdMeshClearMaterialFlags(gfdMesh *pMesh, u32 flags)
+{
+    gfdMesh_tag_40_t *materialArray;
+    gfdMaterial **pMaterials;
+    s32 num;
+    u32 mask;
+
+    materialArray = pMesh->materialArray;
+    if (materialArray) {
+        num = materialArray->numMaterials;
+        if (num > 0) {
+            pMaterials = (gfdMaterial **)materialArray->pMaterials;
+            mask = ~flags;
+            do {
+                gfdMaterial *pMaterial = *pMaterials++;
+                gfdMaterialSetFlag(pMaterial, gfdMaterialGetFlag(pMaterial) & mask);
+            } while (--num);
+        }
+    }
+}
+
+void gfdMeshSetMaterialFlags2(gfdMesh *pMesh, u16 flags2)
+{
+    gfdMesh_tag_40_t *materialArray;
+    gfdMaterial **pMaterials;
+    s32 num;
+
+    materialArray = pMesh->materialArray;
+    if (materialArray) {
+        num = materialArray->numMaterials;
+        if (num > 0) {
+            pMaterials = (gfdMaterial **)materialArray->pMaterials;
+            do {
+                gfdMaterial *pMaterial = *pMaterials++;
+                gfdMaterialSetFlag2(pMaterial, gfdMaterialGetFlag2(pMaterial) | flags2);
+            } while (--num);
+        }
+    }
+}
+
+INCLUDE_ASM(gfdMeshClearMaterialFlags2);
+INCLUDE_ASM(gfdMeshSetMaterialColor);
+INCLUDE_ASM(gfdMeshSetMaterialColorOp);
+INCLUDE_ASM(gfdMeshLoad);
+INCLUDE_ASM(gfdMeshStreamRead);
+INCLUDE_ASM(gfdMeshLoadFromFile);
+INCLUDE_ASM(gfdMeshLoadAsync);
+INCLUDE_ASM(gfdMeshLoadAsyncJob);
+INCLUDE_ASM(gfdMeshLoadAsyncFromFile);
+INCLUDE_ASM(gfdMeshReadFileJob);
+INCLUDE_ASM(gfdMeshStreamReadInside);
+INCLUDE_ASM(gfdMeshStreamWrite);
+INCLUDE_ASM(gfdMeshCheckPrepared);
+INCLUDE_ASM(gfdMeshSetDirty);
+INCLUDE_ASM(gfdMeshClearDirty);
+INCLUDE_ASM(gfdMeshCheckDirtied);
+INCLUDE_ASM(gfdMeshSetBoundingBox);
+INCLUDE_ASM(gfdMeshAnimInterpolatorAlloc);
+INCLUDE_ASM(gfdMeshCopyToAnimInterpolator);
+INCLUDE_ASM(gfdMeshApplyAnimInterpolator);
+INCLUDE_ASM(gfdMeshApplyAnimEffector);
+INCLUDE_ASM(gfdMeshApplyNeckInterpolator);
+INCLUDE_ASM(gfdMeshGetEffectorValue);
+INCLUDE_ASM(gfdMeshGetEffectorFlag);
+INCLUDE_ASM(gfdMeshUpdateSkinBoneMatrices);
+gfdAnimController *gfdMeshGetAnimController(gfdMesh *pMesh)
+{
+    return (gfdAnimController *)pMesh->animController;
+}
+
+#ifdef NON_MATCHING
+// 3/4 words differ
+char gfdMeshIsCloneable(gfdMesh *pMesh)
+{
+    return (pMesh->flags & 0x800) == 0;
+}
+#else
+INCLUDE_ASM(gfdMeshIsCloneable);
+#endif
+
+INCLUDE_ASM(gfdMeshResetPhysics);
+INCLUDE_ASM(gfdMeshResetEffects);
+INCLUDE_ASM(gfdMeshSetEffectSpeed);
+INCLUDE_ASM(gfdMeshDetachAllEffects);
+INCLUDE_ASM(gfdMeshSetLightContainer);
+gfdMeshLightContainer_t *gfdMeshGetLightContainer(gfdMesh *pMesh)
+{
+    return (gfdMeshLightContainer_t *)pMesh->property;
+}
+
+INCLUDE_ASM(gfdMeshLinkAnimations);
+INCLUDE_ASM(gfdMeshAnimationLink);
+INCLUDE_ASM(gfdMeshSetAnimationEntries);
+INCLUDE_ASM(gfdMeshUpdateAnimController);
+INCLUDE_ASM(gfdMeshAnimationLoadInside);
+INCLUDE_ASM(gfdMeshAnimationLoadFromFile);
+INCLUDE_ASM(gfdMeshAnimationLoadAsync);
+INCLUDE_ASM(gfdMeshAnimationApplyStream);
+INCLUDE_ASM(gfdMeshLoadAnimationFileAsync);
+INCLUDE_ASM(gfdMeshAnimationApplyFile);
+INCLUDE_ASM(gfdMeshBaseAnimationReleaseRange);
+INCLUDE_ASM(gfdMeshBaseAnimationReleaseAll);
+INCLUDE_ASM(gfdMeshBaseAnimationReleaseRangeAsync);
+INCLUDE_ASM(gfdMeshBaseAnimationReleaseAllAsync);
+INCLUDE_ASM(gfdMeshAdditionalAnimationReleaseRange);
+INCLUDE_ASM(gfdMeshCreateAttachmentObject);
+INCLUDE_ASM(gfdMeshAttachObject);
+INCLUDE_ASM(gfdMeshAddAttachObject);
+INCLUDE_ASM(gfdMeshDetachObject);
+INCLUDE_ASM(gfdMeshReleaseAttachmentObject);
+INCLUDE_ASM(gfdMeshDetachAll);
+INCLUDE_ASM(gfdMeshRegistSyncCallback);
+INCLUDE_ASM(gfdMeshEntrySyncObjectCallback);
+INCLUDE_ASM(gfdMeshEntrySyncNeckCallback);
+INCLUDE_ASM(gfdMeshLoadAsyncSubmit);

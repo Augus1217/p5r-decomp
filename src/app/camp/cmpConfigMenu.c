@@ -1,36 +1,58 @@
 #include "include_asm.h"
 #include "app/camp/cmpConfigMenu.h"
 
-INCLUDE_ASM(cmpConfigSequence); // __int64 cmpConfigSequence(_DWORD *, _BYTE *, cmpConfigSequenceWork *, cmpConfigScrollKeys *)
-INCLUDE_ASM(cmpConfigKeyMenuInit); // __int64 cmpConfigKeyMenuInit(cmpConfigKeyMenuWork *, __int64)
-INCLUDE_ASM(cmpItemMenuFinalize); // __int64 cmpItemMenuFinalize(cmpConfigKeyMenuWork *)
-INCLUDE_ASM(cmpItemMenuDelete); // __int64 cmpItemMenuDelete(cmpConfigKeyMenuWork *)
-INCLUDE_ASM(cmpCampStateQuery); // __int64 cmpCampStateQuery(cmpCampUi *, utlListCtrlWork_s *a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(cmpConfigSoundMenuInit); // __int64 cmpConfigSoundMenuInit(cmpConfigSoundMenu *, cmpMenuInitParam *)
-INCLUDE_ASM(cmpConfigDisplayMenuUpdate); // void cmpConfigDisplayMenuUpdate(cmpConfigDisplayWork *, cmpConfigDisplayAllocator *, __int64)
-INCLUDE_ASM(cmpDrawStatusPanel); // __int64 cmpDrawStatusPanel(cmpStatusPanel *)
-INCLUDE_ASM(cmpApplyStatusParamsByMode); // void cmpApplyStatusParamsByMode(void *, int, int)
-INCLUDE_ASM(cmpStatusPanelUpdate); // __int64 cmpStatusPanelUpdate(cmpStatusPanelHead *a1, float a2)
-INCLUDE_ASM(cmpStatusPanelDrawSubmit); // __int64 cmpStatusPanelDrawSubmit(cmpConfigKeyMenuWork *, unsigned int, char *, unsigned int)
-INCLUDE_ASM(cmpStructGetFlagBit1); // __int64 cmpStructGetFlagBit1(cmpConfigKeyMenuWork *)
-INCLUDE_ASM(cmpStructGetFlagBit2); // __int64 cmpStructGetFlagBit2(cmpConfigKeyMenuWork *)
-INCLUDE_ASM(cmpDrawStatusPanelEntry); // __int64 cmpDrawStatusPanelEntry(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpSliderMenuInit); // __int64 cmpSliderMenuInit(cmpCampUi *)
-INCLUDE_ASM(cmpRefArraySet); // unsigned int *cmpRefArraySet(unsigned int **a1, __int64 *a2)
-INCLUDE_ASM(cmpTaskEventHandle); // __int64 __usercall cmpTaskEventHandle(cmpTaskState *a1, fldTaskEvent *a2, __int64 a3)
-INCLUDE_ASM(cmpAutoSaveTaskHandle); // void __usercall cmpAutoSaveTaskHandle(cmpAutoSaveTask *a1, int *a2, __int64 a3)
-INCLUDE_ASM(cmpConfigSoundVolumeSave); // __int64 cmpConfigSoundVolumeSave()
-INCLUDE_ASM(cmpCallMemberPtr); // __int64 cmpCallMemberPtr(__int64, char **, void *)
-INCLUDE_ASM(cmpIconDraw); // __int64 cmpIconDraw(cmpDetailPageAltWork *, cmpIconWork *)
-INCLUDE_ASM(cmpListPageDrawRows); // __int64 cmpListPageDrawRows(cmpDetailPageWork *, int *)
-INCLUDE_ASM(cmpListPageUpdateRows); // void cmpListPageUpdateRows(__int64, cmpPanelPosition *, char)
-INCLUDE_ASM(cmpNoOp); // void cmpNoOp()
-INCLUDE_ASM(_ZN17gameDifficultMenuD1Ev); // unsigned int *gameDifficultMenu::~gameDifficultMenu(gameDifficultMenu *)
-INCLUDE_ASM(_ZN17gameDifficultMenuD0Ev); // __int64 gameDifficultMenu::~gameDifficultMenu(gameDifficultMenu *)
-INCLUDE_ASM(cmpDifficultySelectMenuCreate); // unsigned int *cmpDifficultySelectMenuCreate(cmpDifficultyPanelRefs *, int)
-INCLUDE_ASM(cmpDifficultMenuStart); // __int64 cmpDifficultMenuStart(gfdTask *a1)
-INCLUDE_ASM(cmpDifficultySelectTaskUpdate); // __int64 cmpDifficultySelectTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(cmpMesTaskFree); // void **cmpMesTaskFree(gfdTask *)
-INCLUDE_ASM(fclScript_CALL_DIFFICULT_SET); // __int64 fclScript_CALL_DIFFICULT_SET()
-INCLUDE_ASM(_ZN17gameDifficultMenu12GetPositionsEv); // __int64 gameDifficultMenu::GetPositions(gameDifficultMenu *this)
-INCLUDE_ASM(cmpConfigKeyMenuUpdate); // void cmpConfigKeyMenuUpdate(cmpDifficultyWork *, unsigned __int8)
+INCLUDE_ASM(cmpConfigSequence);
+INCLUDE_ASM(cmpConfigKeyMenuInit);
+INCLUDE_ASM(cmpItemMenuFinalize);
+INCLUDE_ASM(cmpItemMenuDelete);
+INCLUDE_ASM(cmpCampStateQuery);
+INCLUDE_ASM(cmpConfigSoundMenuInit);
+INCLUDE_ASM(cmpConfigDisplayMenuUpdate);
+INCLUDE_ASM(cmpDrawStatusPanel);
+INCLUDE_ASM(cmpApplyStatusParamsByMode);
+INCLUDE_ASM(cmpStatusPanelUpdate);
+INCLUDE_ASM(cmpStatusPanelDrawSubmit);
+#ifdef NON_MATCHING
+// 1/3 words differ
+s64 cmpStructGetFlagBit1(cmpConfigKeyMenuWork *a0)
+{
+    return (a0->flags >> 1) & 1;
+}
+#else
+INCLUDE_ASM(cmpStructGetFlagBit1);
+#endif
+
+#ifdef NON_MATCHING
+// 1/3 words differ
+s64 cmpStructGetFlagBit2(cmpConfigKeyMenuWork *a0)
+{
+    return (a0->flags >> 2) & 1;
+}
+#else
+INCLUDE_ASM(cmpStructGetFlagBit2);
+#endif
+
+s64 cmpDrawStatusPanelEntry(s64 a1, s64 a2)
+{
+    return cmpDrawStatusPanel((cmpStatusPanel *)a2);
+}
+
+INCLUDE_ASM(cmpSliderMenuInit);
+INCLUDE_ASM(cmpRefArraySet);
+INCLUDE_ASM(cmpTaskEventHandle);
+INCLUDE_ASM(cmpAutoSaveTaskHandle);
+INCLUDE_ASM(cmpConfigSoundVolumeSave);
+INCLUDE_ASM(cmpCallMemberPtr);
+INCLUDE_ASM(cmpIconDraw);
+INCLUDE_ASM(cmpListPageDrawRows);
+INCLUDE_ASM(cmpListPageUpdateRows);
+INCLUDE_ASM(cmpNoOp);
+INCLUDE_ASM(_ZN17gameDifficultMenuD1Ev);
+INCLUDE_ASM(_ZN17gameDifficultMenuD0Ev);
+INCLUDE_ASM(cmpDifficultySelectMenuCreate);
+INCLUDE_ASM(cmpDifficultMenuStart);
+INCLUDE_ASM(cmpDifficultySelectTaskUpdate);
+INCLUDE_ASM(cmpMesTaskFree);
+INCLUDE_ASM(fclScript_CALL_DIFFICULT_SET);
+INCLUDE_ASM(_ZN17gameDifficultMenu12GetPositionsEv);
+INCLUDE_ASM(cmpConfigKeyMenuUpdate);

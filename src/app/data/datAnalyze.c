@@ -1,19 +1,84 @@
 #include "include_asm.h"
 #include "app/data/datAnalyze.h"
+#include "app/data/datGlobal.h"
 
-INCLUDE_ASM(datAnalyzeOpenAttribute); // void datAnalyzeOpenAttribute(unsigned __int16 id, __int16 attr)
-INCLUDE_ASM(datAnalyzeOpenAttributeAll); // void datAnalyzeOpenAttributeAll(unsigned __int16 id)
-INCLUDE_ASM(datAnalyzeEntry); // void datAnalyzeEntry(unsigned __int16 id)
-INCLUDE_ASM(datAnalyzeCloseAttribute); // void datAnalyzeCloseAttribute(unsigned __int16 id, unsigned __int16 bit)
-INCLUDE_ASM(datAnalyzeIsOpenAttribute); // char datAnalyzeIsOpenAttribute(unsigned __int16 id, __int16 attr)
-INCLUDE_ASM(datAnalyzeIsOpenAttributeWeakAll); // char datAnalyzeIsOpenAttributeWeakAll(unsigned __int16 id)
-INCLUDE_ASM(datAnalyzeGetRank); // __int64 datAnalyzeGetRank(__int64 a1)
-INCLUDE_ASM(datAnalyzeSetFlag); // void datAnalyzeSetFlag(unsigned __int16 id, char on)
-INCLUDE_ASM(datAnalyzeCheckBit); // __int64 datAnalyzeCheckBit(__int64 a1)
-INCLUDE_ASM(datAnalyzeCheckAll); // __int64 datAnalyzeCheckAll()
-INCLUDE_ASM(btlRunPhase30); // __int64 btlRunPhase30()
-INCLUDE_ASM(btlRunPhase21); // __int64 btlRunPhase21()
-INCLUDE_ASM(datAnalyzeSetAffinityKnown); // __int64 datAnalyzeSetAffinityKnown(__int64 a1, __int64 a2)
-INCLUDE_ASM(datAnalyzeCheckRowBit); // __int64 datAnalyzeCheckRowBit(__int64 a1, __int64 a2)
-INCLUDE_ASM(datAnalyzeSetAffinityTested); // __int64 datAnalyzeSetAffinityTested(__int64 a1, __int64 a2)
-INCLUDE_ASM(datAnalyzeClear); // __int64 datAnalyzeClear()
+INCLUDE_ASM(datAnalyzeOpenAttribute);
+INCLUDE_ASM(datAnalyzeOpenAttributeAll);
+#ifdef NON_MATCHING
+// 79/98 words differ
+void datAnalyzeEntry(u16 id)
+{
+    datAnalyze *analyze = datGetAnalyze();
+    u32 base = id * 11;
+    u32 bit;
+
+    bit = base + 0;
+    analyze->attr[bit >> 5] |= 1 << bit;
+    bit = base + 1;
+    analyze->attr[bit >> 5] |= 1 << bit;
+    bit = base + 2;
+    analyze->attr[bit >> 5] |= 1 << bit;
+    bit = base + 3;
+    analyze->attr[bit >> 5] |= 1 << bit;
+    bit = base + 4;
+    analyze->attr[bit >> 5] |= 1 << bit;
+    bit = base + 5;
+    analyze->attr[bit >> 5] |= 1 << bit;
+    bit = base + 6;
+    analyze->attr[bit >> 5] |= 1 << bit;
+    bit = base + 7;
+    analyze->attr[bit >> 5] |= 1 << bit;
+    bit = base + 8;
+    analyze->attr[bit >> 5] |= 1 << bit;
+    bit = base + 9;
+    analyze->attr[bit >> 5] |= 1 << bit;
+    bit = base + 10;
+    analyze->attr[bit >> 5] |= 1 << bit;
+}
+#else
+INCLUDE_ASM(datAnalyzeEntry);
+#endif
+
+void datAnalyzeCloseAttribute(u16 id, u16 bit)
+{
+    datAnalyze *analyze = datGetAnalyze();
+    u32 index = id * 11 + (s16)bit;
+
+    analyze->attr[index >> 5] &= ~(1 << index);
+}
+
+char datAnalyzeIsOpenAttribute(u16 id, s16 attr)
+{
+    datAnalyze *analyze = datGetAnalyze();
+    u32 bit = id * 11 + attr;
+
+    return (analyze->attr[bit >> 5] >> bit) & 1;
+}
+
+INCLUDE_ASM(datAnalyzeIsOpenAttributeWeakAll);
+INCLUDE_ASM(datAnalyzeGetRank);
+#ifdef NON_MATCHING
+// 3/24 words differ
+void datAnalyzeSetFlag(u16 id, char on)
+{
+    datAnalyze *analyze = datGetAnalyze();
+    u32 mask = 1 << id;
+
+    if (on & 1) {
+        analyze->flagBits[id >> 5] |= mask;
+    } else {
+        analyze->flagBits[id >> 5] &= ~mask;
+    }
+}
+#else
+INCLUDE_ASM(datAnalyzeSetFlag);
+#endif
+
+INCLUDE_ASM(datAnalyzeCheckBit);
+INCLUDE_ASM(datAnalyzeCheckAll);
+INCLUDE_ASM(btlRunPhase30);
+INCLUDE_ASM(btlRunPhase21);
+INCLUDE_ASM(datAnalyzeSetAffinityKnown);
+INCLUDE_ASM(datAnalyzeCheckRowBit);
+INCLUDE_ASM(datAnalyzeSetAffinityTested);
+INCLUDE_ASM(datAnalyzeClear);

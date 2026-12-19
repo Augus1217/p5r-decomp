@@ -1,23 +1,36 @@
 #include "include_asm.h"
 #include "app/field/fldWipe_4.h"
 
-INCLUDE_ASM(fldWipeGetSize); // __int64 fldWipeGetSize()
-INCLUDE_ASM(fldWipeCaptureTexture); // void fldWipeCaptureTexture(fldWipeTextureCapture *, long double)
-INCLUDE_ASM(fldWipeQueueDraw_0); // __int64 fldWipeQueueDraw_0(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldWipeDrawQuad); // void fldWipeDrawQuad(__int64, fldWipeDrawParam *)
-INCLUDE_ASM(fldWipeVelvetLoad); // gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **a1, long double a2)
-INCLUDE_ASM(fldWipeDoorLoad); // gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *)
-INCLUDE_ASM(fldWipeKeyLoad); // gfdNode *fldWipeKeyLoad(fldWipeKeyLoad_t *)
-INCLUDE_ASM(fldWipeVelvetRequest); // __int64 fldWipeVelvetRequest(fldWipeVelvet *velvet, long double unused)
-INCLUDE_ASM(fldWipeKeyLoadDelayed); // gfdNode *fldWipeKeyLoadDelayed(fldWipeKeyLoadDelayed_t *)
-INCLUDE_ASM(fldWipeDoorLoadDelayed); // gfdNode *fldWipeDoorLoadDelayed(fldWipeDoorLoadDelayed_t *)
-INCLUDE_ASM(fldWipeDoorLoadChained); // gfdNode *fldWipeDoorLoadChained(fldWipeDoorLoadChained_t *)
-INCLUDE_ASM(fldScrWipeVelvetPrepare); // __int64 fldScrWipeVelvetPrepare(fldScrWipeVelvet *)
-INCLUDE_ASM(fldWipeColorInit); // __int64 fldWipeColorInit(fldWipeColor *)
-INCLUDE_ASM(fldWipeSceneSetup); // void fldWipeSceneSetup(fldWipeSceneWork *, float)
-INCLUDE_ASM(fldWipeSceneAnimPlay); // void fldWipeSceneAnimPlay(fldWipeSceneWork *)
-INCLUDE_ASM(fldWipeStart); // __int64 fldWipeStart(fldWipeTimer *, float)
-INCLUDE_ASM(fldWipeIsDone); // bool fldWipeIsDone(fldWipeIdle *)
-INCLUDE_ASM(fldWipeUpdate); // void fldWipeUpdate(fldWipeUpdateState *, unsigned int, float, char *, unsigned int)
-INCLUDE_ASM(fldWipeFadeRender); // void fldWipeFadeRender(__int64, fldWipeFadeParam *)
-INCLUDE_ASM(fldWipeRelease_0); // void fldWipeRelease_0(fldWipeResources *)
+s64 fldWipeGetSize(void)
+{
+    return 144;
+}
+
+INCLUDE_ASM(fldWipeCaptureTexture);
+INCLUDE_ASM(fldWipeQueueDraw_0);
+INCLUDE_ASM(fldWipeDrawQuad);
+INCLUDE_ASM(fldWipeVelvetLoad);
+INCLUDE_ASM(fldWipeDoorLoad);
+INCLUDE_ASM(fldWipeKeyLoad);
+INCLUDE_ASM(fldWipeVelvetRequest);
+INCLUDE_ASM(fldWipeKeyLoadDelayed);
+INCLUDE_ASM(fldWipeDoorLoadDelayed);
+INCLUDE_ASM(fldWipeDoorLoadChained);
+INCLUDE_ASM(fldScrWipeVelvetPrepare);
+s64 fldWipeColorInit(fldWipeColor * a0)
+{
+    a0->color = 0xFF000000;
+    return (s64)a0;
+}
+
+INCLUDE_ASM(fldWipeSceneSetup);
+INCLUDE_ASM(fldWipeSceneAnimPlay);
+INCLUDE_ASM(fldWipeStart);
+bool fldWipeIsDone(fldWipeIdle *a0)
+{
+    return (a0->stateFlags & 2) == 0;
+}
+
+INCLUDE_ASM(fldWipeUpdate);
+INCLUDE_ASM(fldWipeFadeRender);
+INCLUDE_ASM(fldWipeRelease_0);

@@ -1,27 +1,78 @@
 #include "include_asm.h"
 #include "app/field/fldPCD.h"
+#include "app/resource/appResrc_2.h"
+#include "app/field/fldCurve.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
-INCLUDE_ASM(fldPCDGetFlagByKey); // __int64 fldPCDGetFlagByKey(fldPCDFlagTable *pTable, unsigned __int16 key)
-INCLUDE_ASM(fldPCDGetFileNameFromNo); // __int64 fldPCDGetFileNameFromNo(char *buf, unsigned __int16 no1, unsigned __int16 no2)
-INCLUDE_ASM(fldPCDGetFileName); // __int64 fldPCDGetFileName(char *buf, unsigned __int16 no1, unsigned __int16 no2, unsigned __int16 no3)
-INCLUDE_ASM(fldPCDHandleCreate); // fldPCDHandle_t *fldPCDHandleCreate(void *pData)
-INCLUDE_ASM(fldPCDHandleDestroy); // void fldPCDHandleDestroy(fldPCDHandle_t *pHandle)
-INCLUDE_ASM(fldPCDHandleClone); // fldPCDHandle_t *fldPCDHandleClone(fldPCDHandle_t *pSrc)
-INCLUDE_ASM(fldPCDTypeGet); // __int64 fldPCDTypeGet(unsigned int *pType)
-INCLUDE_ASM(fldPCDGetFreeRange); // float fldPCDGetFreeRange(fldPCDRange *)
-INCLUDE_ASM(fldPCDGetCurveData); // fldCurve_t *fldPCDGetCurveData(fldPCDHandle_t *pHandle)
-INCLUDE_ASM(fldPCDGetTgtCurveData); // fldCurve_t *fldPCDGetTgtCurveData(fldPCDHandle_t *pHandle)
-INCLUDE_ASM(fldPCDGetPosQuery); // __int64 fldPCDGetPosQuery(__int64 a1)
-INCLUDE_ASM(fldPCDGetDelayTime); // float fldPCDGetDelayTime(fldPCDDelay *)
-INCLUDE_ASM(fldPCDIsFlagClear); // bool fldPCDIsFlagClear(fldPCDFlags *)
-INCLUDE_ASM(fldPCDFindIdxData); // void fldPCDFindIdxData(fldPCDHandle_t *pHandle, float ratio, fldPCDIdxDat_t *pRetIdxData)
-INCLUDE_ASM(fldPCDObjectTableNameFormat); // __int64 fldPCDObjectTableNameFormat(char *pBuf, unsigned __int16 areaNo, unsigned __int16 mapNo)
-INCLUDE_ASM(fldLocalFtdRecordArrayCreate); // __int64 fldLocalFtdRecordArrayCreate(__int64 a1)
-INCLUDE_ASM(j_gfdMemFree_11); // __int64 j_gfdMemFree_11(__int64 a1)
-INCLUDE_ASM(fldPCDObjDefTableSetState); // void fldPCDObjDefTableSetState(appPCDObjDefTable *, char)
-INCLUDE_ASM(fldPCDObjectIdGet); // __int64 fldPCDObjectIdGet(unsigned __int16 *pId)
-INCLUDE_ASM(fldObjDefCheckEnable); // bool fldObjDefCheckEnable(appPCDObjDefTable *, unsigned __int16)
-INCLUDE_ASM(fldPCDObjectKindGet); // __int64 fldPCDObjectKindGet(appPCDObjKindTable *, unsigned __int16)
-INCLUDE_ASM(fldPCDObjectDefValueGet); // __int64 fldPCDObjectDefValueGet(appPCDObjDefTable *, unsigned __int16)
-INCLUDE_ASM(fldPCDObjectStatGet); // __int64 fldPCDObjectStatGet(appPCDObjStatTable *, unsigned __int16)
-INCLUDE_ASM(fldPCDObjectParamGet); // __int64 fldPCDObjectParamGet(appPCDObjParamTable *, unsigned __int16)
+INCLUDE_ASM(fldPCDGetFlagByKey);
+INCLUDE_ASM(fldPCDGetFileNameFromNo);
+INCLUDE_ASM(fldPCDGetFileName);
+INCLUDE_ASM(fldPCDHandleCreate);
+void fldPCDHandleDestroy(fldPCDHandle_t *pHandle)
+{
+    if (pHandle->pCurve != 0) {
+        fldCurveFree((fldCurve_t *)pHandle->pCurve);
+        pHandle->pCurve = 0;
+    }
+    if (pHandle->pSubCurve != 0) {
+        fldCurveFree((fldCurve_t *)pHandle->pSubCurve);
+        pHandle->pSubCurve = 0;
+    }
+    gfdMemFree(pHandle);
+}
+
+INCLUDE_ASM(fldPCDHandleClone);
+s32 fldPCDTypeGet(u32 *pType)
+{
+    return *pType;
+}
+
+f32 fldPCDGetFreeRange(fldPCDRange *pRange)
+{
+    return (f32)pRange->freeRange / 1000.0;
+}
+
+fldCurve_t *fldPCDGetCurveData(fldPCDHandle_t *pHandle)
+{
+    return (fldCurve_t *)pHandle->pCurve;
+}
+
+fldCurve_t *fldPCDGetTgtCurveData(fldPCDHandle_t *pHandle)
+{
+    return (fldCurve_t *)pHandle->pSubCurve;
+}
+
+s64 fldPCDGetPosQuery(s64 a1)
+{
+    return a1 + 48;
+}
+
+f32 fldPCDGetDelayTime(fldPCDDelay *pDelay)
+{
+    return pDelay->delayTime;
+}
+
+bool fldPCDIsFlagClear(fldPCDFlags * a0)
+{
+    return (a0->flags & 1) == 0;
+}
+
+INCLUDE_ASM(fldPCDFindIdxData);
+INCLUDE_ASM(fldPCDObjectTableNameFormat);
+INCLUDE_ASM(fldLocalFtdRecordArrayCreate);
+INCLUDE_ASM(j_gfdMemFree_11);
+void fldPCDObjDefTableSetState(appPCDObjDefTable *pTable, char state)
+{
+    pTable->state = state;
+}
+
+s32 fldPCDObjectIdGet(u16 * ids)
+{
+    return *ids;
+}
+
+INCLUDE_ASM(fldObjDefCheckEnable);
+INCLUDE_ASM(fldPCDObjectKindGet);
+INCLUDE_ASM(fldPCDObjectDefValueGet);
+INCLUDE_ASM(fldPCDObjectStatGet);
+INCLUDE_ASM(fldPCDObjectParamGet);

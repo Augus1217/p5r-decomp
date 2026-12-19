@@ -1,18 +1,61 @@
 #include "include_asm.h"
 #include "target/core/src/nxHid.h"
+#include "target/ps3/src/nxHid.h"
 
-INCLUDE_ASM(j_nxHidWriteVibration); // __int64 j_nxHidWriteVibration(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gameHidGetMotionValue0); // long double gameHidGetMotionValue0(__int64 a1)
-INCLUDE_ASM(gameHidGetMotionValue1); // float gameHidGetMotionValue1(int)
-INCLUDE_ASM(j_nxHidGetSixAxisQuaternion); // __int64 j_nxHidGetSixAxisQuaternion(__int64 a1)
-INCLUDE_ASM(gameHidResetMotion); // __int64 gameHidResetMotion(__int64 a1)
-INCLUDE_ASM(gameHidGetTouchCount); // __int64 gameHidGetTouchCount(__int64 a1)
-INCLUDE_ASM(gameHidGetTouchValue); // __int64 gameHidGetTouchValue(__int64 a1, __int64 a2)
-INCLUDE_ASM(gameHidGetTouchScreenWidth); // float gameHidGetTouchScreenWidth(__int64 a1)
-INCLUDE_ASM(gameHidGetTouchScreenHeight); // float gameHidGetTouchScreenHeight(__int64 a1)
-INCLUDE_ASM(gfdPadIsInput); // bool gfdPadIsInput(int)
-INCLUDE_ASM(gameHidGetPadStyle); // __int64 gameHidGetPadStyle(__int64 a1)
-INCLUDE_ASM(j_gfdDevReturnZero0); // __int64 j_gfdDevReturnZero0()
-INCLUDE_ASM(gfdSetRootData); // void gfdSetRootData(__int64)
-INCLUDE_ASM(gfdGetCameraState); // __int64 gfdGetCameraState()
-INCLUDE_ASM(gfdIsSkipOverride); // __int64 gfdIsSkipOverride()
+s64 j_nxHidWriteVibration(s64 a1, s64 a2, s64 a3)
+{
+    return nxHidWriteVibration(a1, a2, a3);
+}
+
+INCLUDE_ASM(gameHidGetMotionValue0);
+INCLUDE_ASM(gameHidGetMotionValue1);
+INCLUDE_ASM(j_nxHidGetSixAxisQuaternion);
+s64 gameHidResetMotion(s64 a1)
+{
+    return nxHidResetMotion((gfdPreviewRef *)a1);
+}
+
+s64 gameHidGetTouchCount(s64 a1)
+{
+    return nxHidGetTouchCount(a1);
+}
+
+s64 gameHidGetTouchValue(s64 a1, s64 a2)
+{
+    return nxHidGetTouchValue(a1, a2);
+}
+
+INCLUDE_ASM(gameHidGetTouchScreenWidth);
+INCLUDE_ASM(gameHidGetTouchScreenHeight);
+#ifdef NON_MATCHING
+// 40/40 words differ
+extern u16 *gfdPadDigitalPress_ptr;
+extern u8 *gfdPadAnalogAxisR_ptr;
+extern u8 *gfdPadAnalogAxisL_ptr;
+
+bool gfdPadIsInput(s32 a0)
+{
+    return gfdPadDigitalPress_ptr[a0] != 0
+        || (u32)(gfdPadAnalogAxisR_ptr[a0 * 2] - 118) > 20
+        || (u32)(gfdPadAnalogAxisR_ptr[a0 * 2 + 1] - 118) > 20
+        || (u32)(gfdPadAnalogAxisL_ptr[a0 * 2] - 118) > 20
+        || (u32)(gfdPadAnalogAxisL_ptr[a0 * 2 + 1] - 118) > 20;
+}
+
+#else
+INCLUDE_ASM(gfdPadIsInput);
+#endif
+
+s64 gameHidGetPadStyle(s64 a1)
+{
+    return nxHidGetPadStyle(a1);
+}
+
+s64 j_gfdDevReturnZero0(void)
+{
+    return gfdDevReturnZero0();
+}
+
+INCLUDE_ASM(gfdSetRootData);
+INCLUDE_ASM(gfdGetCameraState);
+INCLUDE_ASM(gfdIsSkipOverride);

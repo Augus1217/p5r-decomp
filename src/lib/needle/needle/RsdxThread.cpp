@@ -1,7 +1,11 @@
 #include "include_asm.h"
 #include "lib/needle/needle/RsdxThread.h"
 
-INCLUDE_ASM(_ZN2hh6needle10RsdxThread7IsReadyEv); // __int64 hh::needle::RsdxThread::IsReady(hh::needle::RsdxThread *this)
-INCLUDE_ASM(_ZN2hh6needle10RsdxThread9TerminateEv); // __int64 hh::needle::RsdxThread::Terminate(hh::needle::RsdxThread *this)
-INCLUDE_ASM(_ZN2hh6needle10RsdxThreadD1Ev); // void hh::needle::RsdxThread::~RsdxThread(nxOsThread *)
-INCLUDE_ASM(_ZN2hh6needle10RsdxThreadD0Ev); // __int64 hh::needle::RsdxThread::~RsdxThread(nxOsThread *)
+s64 hh::needle::RsdxThread::IsReady()
+{
+    return 1;
+}
+
+INCLUDE_ASM(_ZN2hh6needle10RsdxThread9TerminateEv);
+INCLUDE_ASM(_ZN2hh6needle10RsdxThreadD1Ev);
+INCLUDE_ASM(_ZN2hh6needle10RsdxThreadD0Ev);

@@ -1,9 +1,67 @@
 #include "include_asm.h"
 #include "app/event/command/evtCmd_SOUND.h"
+#include "app/event/evtMisc.h"
+#include "app/event/evtFileCommand.h"
+#include "app/event/command/evtCmd_MODEL_ATTACH.h"
+#include "app/event/evtFileSound.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
-INCLUDE_ASM(evtFileParamInput_SOUND); // void evtFileParamInput_SOUND(evtFileCommandData_s *a_pCommandData, void *a_pCommandParam, unsigned __int8 a_EndianType, unsigned int a_FileVersion)
-INCLUDE_ASM(evtFileParamOutput_SOUND); // void evtFileParamOutput_SOUND(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, unsigned __int8 a_EndianType)
-INCLUDE_ASM(evtCommandUpdateSound); // __int64 evtCommandUpdateSound(evtCommandArgSound *)
-INCLUDE_ASM(evtStateReset); // void evtStateReset(__int64, evtCmdWork *)
-INCLUDE_ASM(evtParamInputMixed); // __int64 evtParamInputMixed(evtCmdWork *, void *, __int64)
-INCLUDE_ASM(evtParamOutputMixed); // void evtParamOutputMixed(void *, evtParamOutputMixed_t *, unsigned __int8)
+void evtFileParamInput_SOUND(evtFileCommandData_s *a_pCommandData, void *a_pCommandParam, u8 a_EndianType, u32 a_FileVersion)
+{
+    evtFileCommandData_s_38_t *pParam = a_pCommandData->pParam;
+    u32 index = 0;
+    pParam->flags = evtMiscGetUInt32(a_pCommandParam, &index, a_EndianType);
+    pParam->posX = evtMiscGetInt32_(a_pCommandParam, &index, a_EndianType);
+}
+
+void evtFileParamOutput_SOUND(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType)
+{
+    evtFileCommandData_s_38_t *pParam = a_pCommandData->pParam;
+    u32 index = 0;
+    evtMiscSetUInt32(a_pBuffer, &index, pParam->flags, a_EndianType);
+    evtMiscSetInt32_(a_pBuffer, &index, pParam->posX, a_EndianType);
+}
+
+INCLUDE_ASM(evtCommandUpdateSound);
+#ifdef NON_MATCHING
+// 3/15 words differ
+void evtStateReset(s64 a0, evtCmdWork *a1)
+{
+    evtCmdParam *pParam = a1->pParam;
+
+    gfdDevMemSetZero(pParam, 0x1C);
+    pParam->posZ = 0;
+    pParam->value = 0;
+    pParam->mode = 0;
+    pParam->paramA = 0;
+    pParam->camKind = 0;
+    pParam->paramB = 0;
+    pParam->camMode = 0;
+    pParam->paramC = 0;
+    pParam->camSub = 0;
+    pParam->paramD = 0;
+    pParam->camLevel = 0;
+    pParam->posX = 0;
+    pParam->index = 0;
+    pParam->posY = 0.0f;
+    a1->status = 0;
+}
+
+#else
+INCLUDE_ASM(evtStateReset);
+#endif
+
+INCLUDE_ASM(evtParamInputMixed);
+
+void evtParamOutputMixed(void *a0, evtParamOutputMixed_t *a1, u8 a2)
+{
+    evtParamOutputMixedData *pData = a1->pData;
+    u32 index = 0;
+    evtMiscSetUInt32(a0, &index, pData->kind, a2);
+    evtMiscSetInt32_(a0, &index, pData->mode, a2);
+    evtMiscSetInt32_(a0, &index, pData->flags, a2);
+    evtMiscSetInt32_(a0, &index, pData->count, a2);
+    evtMiscSetInt32_(a0, &index, pData->index, a2);
+    evtMiscSetFloat_(a0, &index, pData->scale, a2);
+    evtMiscSetInt32_(a0, &index, pData->result, a2);
+}

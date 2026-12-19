@@ -1,50 +1,60 @@
 #include "include_asm.h"
 #include "app/battle/btlStruct.h"
+#include "app/kernel/fldInput.h"
+#include "app/kernel/fldInput_2.h"
 
-INCLUDE_ASM(itfMesManagerTaskReleaseMembers); // unsigned int *itfMesManagerTaskReleaseMembers(gameBattle *)
-INCLUDE_ASM(_ZN10gameBattle5ResetEv); // unsigned int *gameBattle::Reset(gameBattle *this)
-INCLUDE_ASM(khBattleContextInit); // __int64 khBattleContextInit(btlInputCtrl *)
-INCLUDE_ASM(itfMesManagerGuiRelease); // unsigned int *itfMesManagerGuiRelease(btlInputCtrl *)
-INCLUDE_ASM(btlUpdateRainBlockFlags); // void btlUpdateRainBlockFlags(btlRainBlockUpdateArg *)
-INCLUDE_ASM(btlStateFillFlags); // void btlStateFillFlags(btlItfMesWindow *)
-INCLUDE_ASM(itfMesManagerBindTaskRef); // __int64 itfMesManagerBindTaskRef(__int64 a1)
-INCLUDE_ASM(btlInputListBuild); // unsigned int *btlInputListBuild(btlInputCtrl *self, unsigned int mode)
-INCLUDE_ASM(btlSwitchBindingPush); // __int64 btlSwitchBindingPush(btlSwitchList *list, btlNaviTalkListLink *binding)
-INCLUDE_ASM(btlSpriteGetRect); // float *btlSpriteGetRect(btlGuiAuthenticCommandAnimTbl *, int, __int64 *)
-INCLUDE_ASM(btlInputSwitchEnable); // void btlInputSwitchEnable(btlGuiAuthenticCommandAnimTbl2 *, int)
-INCLUDE_ASM(btlInputSwitchDisable); // __int64 btlInputSwitchDisable(btlGuiAuthenticCommandAnimTbl3 *, int)
-INCLUDE_ASM(btlKeyhelpBuild); // __int64 btlKeyhelpBuild(btlInputCtrl *self, __int64 mode)
-INCLUDE_ASM(btlSwitchListPush); // unsigned int *btlSwitchListPush(unsigned int *, btlSwitchEntry *)
-INCLUDE_ASM(btlSpriteSlotFlush); // __int64 *btlSpriteSlotFlush(btlSpriteSlotFlushArg *self, int slot, __int64 *sprite)
-INCLUDE_ASM(btlInputSlotEnable); // void btlInputSlotEnable(btlGuiGunSelectCursorShow *, int)
-INCLUDE_ASM(btlInputSlotDisable); // void btlInputSlotDisable(btlGuiGunSelectCursorHide *, int)
-INCLUDE_ASM(btlCtrlTopBind); // void btlCtrlTopBind(btlCtrlTop *self)
-INCLUDE_ASM(btlCtrlTopInputEnable); // __int64 btlCtrlTopInputEnable(btlCtrlTopInput *)
-INCLUDE_ASM(btlCtrlTopInputDisable); // __int64 btlCtrlTopInputDisable(btlCtrlTopInputs *)
-INCLUDE_ASM(btlRushBind); // __int64 btlRushBind(btlRush *self)
-INCLUDE_ASM(btlRushInputEnable); // __int64 btlRushInputEnable(btlRushInput *)
-INCLUDE_ASM(btlRushInputDisable); // __int64 btlRushInputDisable(btlRushInputRef *)
-INCLUDE_ASM(btlStructBindGuardInputs); // __int64 btlStructBindGuardInputs(btlInputCtrl *this)
-INCLUDE_ASM(btlStructInitSelect); // unsigned int *btlStructInitSelect(btlInputCtrl *, int, int, float *)
-INCLUDE_ASM(btlArgTestButtonState); // __int64 btlArgTestButtonState(btlItfMesState *, int)
-INCLUDE_ASM(btlArgSetListValue); // void btlArgSetListValue(btlArgBindList *, __int64)
-INCLUDE_ASM(btlStructRebuildBindings); // unsigned int *btlStructRebuildBindings(btlInputCtrl *)
-INCLUDE_ASM(btlOrderBindSwitch); // unsigned int *btlOrderBindSwitch(btlGuiAuthenticCommandListInsert *, int)
-INCLUDE_ASM(btlArgGetSpriteRect); // float *btlArgGetSpriteRect(btlSpriteSlotRectArg *this, int index, __int64 *sprite)
-INCLUDE_ASM(btlArgClearHandle); // __int64 btlArgClearHandle(btlSpriteSlotHandleArg *, int)
-INCLUDE_ASM(btlStructBindKeyRange); // unsigned int *btlStructBindKeyRange(btlInputCtrl *, int, int)
-INCLUDE_ASM(btlStructBindFullScreen); // __int64 btlStructBindFullScreen(btlInputCtrl *this)
-INCLUDE_ASM(btlInputBindTable); // __int64 btlInputBindTable(btlInputCtrl *self, __int64 count)
-INCLUDE_ASM(btlArgSetScrollPos); // float *btlArgSetScrollPos(btlArgScroll *, int, double, float)
-INCLUDE_ASM(btlStructBindConfirmChangeInputs); // __int64 btlStructBindConfirmChangeInputs(btlInputCtrl *this)
-INCLUDE_ASM(btlStructBindConfirmInputs); // unsigned int *btlStructBindConfirmInputs(btlInputCtrl *)
-INCLUDE_ASM(btlScrollSetPos); // void btlScrollSetPos(__int64 base, int index, float x, float y)
-INCLUDE_ASM(btlArgSetInputHandle); // unsigned int *btlArgSetInputHandle(btlGuiTaskNode *)
-INCLUDE_ASM(btlArgSetStateChanged); // __int64 btlArgSetStateChanged(btlArgState *, int)
-INCLUDE_ASM(_ZN10gameBattle7GetNameEv); // __int64 gameBattle::GetName(gameBattle *this)
-INCLUDE_ASM(btlInitSwitchTable); // void btlInitSwitchTable()
-INCLUDE_ASM(_FLog); // gfdTask *__usercall _FLog(gfdTask_tag_50_t_18_t **a1)
-INCLUDE_ASM(_ZN14btlTalkMessageC1EP16btlTalkOwner_tag); // void btlTalkMessage::btlTalkMessage(btlTalkTaskObj *, __int64)
-INCLUDE_ASM(itfMesManagerRefDestroy); // unsigned int *itfMesManagerRefDestroy(btlTalkTaskObj *)
-INCLUDE_ASM(_ZN14btlTalkMessage10GetMessageEv); // unsigned int *btlTalkMessage::GetMessage(btlTalkMessage *this)
-INCLUDE_ASM(itfMesManagerClearRefSet); // unsigned int *itfMesManagerClearRefSet(itfMesManagerRefSet *)
+INCLUDE_ASM(itfMesManagerTaskReleaseMembers);
+INCLUDE_ASM(_ZN10gameBattle5ResetEv);
+INCLUDE_ASM(khBattleContextInit);
+INCLUDE_ASM(itfMesManagerGuiRelease);
+INCLUDE_ASM(btlUpdateRainBlockFlags);
+INCLUDE_ASM(btlStateFillFlags);
+INCLUDE_ASM(itfMesManagerBindTaskRef);
+INCLUDE_ASM(btlInputListBuild);
+INCLUDE_ASM(btlSwitchBindingPush);
+INCLUDE_ASM(btlSpriteGetRect);
+INCLUDE_ASM(btlInputSwitchEnable);
+INCLUDE_ASM(btlInputSwitchDisable);
+INCLUDE_ASM(btlKeyhelpBuild);
+INCLUDE_ASM(btlSwitchListPush);
+INCLUDE_ASM(btlSpriteSlotFlush);
+INCLUDE_ASM(btlInputSlotEnable);
+INCLUDE_ASM(btlInputSlotDisable);
+INCLUDE_ASM(btlCtrlTopBind);
+INCLUDE_ASM(btlCtrlTopInputEnable);
+INCLUDE_ASM(btlCtrlTopInputDisable);
+INCLUDE_ASM(btlRushBind);
+INCLUDE_ASM(btlRushInputEnable);
+INCLUDE_ASM(btlRushInputDisable);
+INCLUDE_ASM(btlStructBindGuardInputs);
+INCLUDE_ASM(btlStructInitSelect);
+INCLUDE_ASM(btlArgTestButtonState);
+INCLUDE_ASM(btlArgSetListValue);
+INCLUDE_ASM(btlStructRebuildBindings);
+INCLUDE_ASM(btlOrderBindSwitch);
+INCLUDE_ASM(btlArgGetSpriteRect);
+INCLUDE_ASM(btlArgClearHandle);
+INCLUDE_ASM(btlStructBindKeyRange);
+INCLUDE_ASM(btlStructBindFullScreen);
+INCLUDE_ASM(btlInputBindTable);
+INCLUDE_ASM(btlArgSetScrollPos);
+INCLUDE_ASM(btlStructBindConfirmChangeInputs);
+INCLUDE_ASM(btlStructBindConfirmInputs);
+INCLUDE_ASM(btlScrollSetPos);
+INCLUDE_ASM(btlArgSetInputHandle);
+s32 btlArgSetStateChanged(btlArgState *a0, s32 a1)
+{
+    if (a0->state == a1) {
+        return 0;
+    }
+    a0->state = a1;
+    return 1;
+}
+
+INCLUDE_ASM(_ZN10gameBattle7GetNameEv);
+INCLUDE_ASM(btlInitSwitchTable);
+INCLUDE_ASM(_FLog);
+INCLUDE_ASM(_ZN14btlTalkMessageC1EP16btlTalkOwner_tag);
+INCLUDE_ASM(itfMesManagerRefDestroy);
+INCLUDE_ASM(_ZN14btlTalkMessage10GetMessageEv);
+INCLUDE_ASM(itfMesManagerClearRefSet);

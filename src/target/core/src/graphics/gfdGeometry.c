@@ -1,37 +1,96 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdGeometry.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/graphics/gfdLight.h"
 
-INCLUDE_ASM(gfdGeometryCreate); // gfdGeometry *gfdGeometryCreate(unsigned __int8, int, int, unsigned int, unsigned int)
-INCLUDE_ASM(gfdGeometryReleaseDelayed); // void gfdGeometryReleaseDelayed(gfdGeometry *pGeometry)
-INCLUDE_ASM(gfdGeometryRelease); // void gfdGeometryRelease(gfdGeometry *pGeometry)
-INCLUDE_ASM(gfdGeometryClone); // gfdGeometry *gfdGeometryClone(gfdGeometry *pSrc)
-INCLUDE_ASM(gfdCullLocalOBBInitialize); // void gfdCullLocalOBBInitialize(gfdGeometryObb *, __int64 a2)
-INCLUDE_ASM(gfdGeometryGetMaterial); // gfdMaterial *gfdGeometryGetMaterial(gfdGeometry *pGeometry)
-INCLUDE_ASM(gfdGeometrySetColorMask); // void gfdGeometrySetColorMask(gfdGeometryColor *, int)
-INCLUDE_ASM(gfdGeometrySetStencilTestEnable); // void gfdGeometrySetStencilTestEnable(gfdGeometryWork *, char)
-INCLUDE_ASM(gfdGeometrySetStencilOp); // void gfdGeometrySetStencilOp(gfdGeometryStencilOp *geom, int fail, int zfail, int zpass)
-INCLUDE_ASM(gfdGeometrySetStencilFunc); // void gfdGeometrySetStencilFunc(gfdGeometryStencilFunc *, int, char, char)
-INCLUDE_ASM(gfdGeometrySetBlendEnable); // void gfdGeometrySetBlendEnable(gfdGeometryBlendEnable *, char)
-INCLUDE_ASM(gfdGeometrySetBlendFunc); // void gfdGeometrySetBlendFunc(gfdGeometryBlendFunc *, __int16, __int16, __int16, __int16)
-INCLUDE_ASM(gfdGeometrySetBlendOp); // void gfdGeometrySetBlendOp(gfdGeometryBlendOp *, __int16, __int16)
-INCLUDE_ASM(gfdGeometrySetDepth); // void gfdGeometrySetDepth(gfdGeometry *pGeometry, char test, char write)
-INCLUDE_ASM(gfdGeometrySetDepthFunc); // void gfdGeometrySetDepthFunc(gfdGeometryRenderState *, __int16)
-INCLUDE_ASM(gfdGeometryGetNode); // __int64 gfdGeometryGetNode(gfdLmapGeometryView *)
-INCLUDE_ASM(gfdGeometryCreateCommandBuffer); // void gfdGeometryCreateCommandBuffer(gfdGeometry *pGeometry)
-INCLUDE_ASM(gfdGeometryPrepare); // void gfdGeometryPrepare(gfdGeometry *pGeometry)
-INCLUDE_ASM(gfdGeometrySetup); // void gfdGeometrySetup(gfdGeometry *pGeometry)
-INCLUDE_ASM(gfdGeometryRender); // void gfdGeometryRender(unsigned int prioGrp, gfdGeometry *pGeometry)
-INCLUDE_ASM(gfdGeometryRenderStateSimple); // __int64 gfdGeometryRenderStateSimple(__int64 a1, unsigned __int8 *a2)
-INCLUDE_ASM(gfdGeometryRenderStateSet); // __int64 gfdGeometryRenderStateSet(__int64, gfdGeometryRenderStateKey *)
-INCLUDE_ASM(gfdGeometrySetVisible); // void gfdGeometrySetVisible(gfdGeometry *pGeometry, char visible)
-INCLUDE_ASM(gfdGeometryIsVisible); // bool gfdGeometryIsVisible(appResrcGeometry *)
-INCLUDE_ASM(gfdGeometrySetCulled); // void gfdGeometrySetCulled(gfdGeometry *pGeometry, char cull)
-INCLUDE_ASM(gfdGeometryLock); // char gfdGeometryLock(gfdGeometry *pGeometry, unsigned int lock)
-INCLUDE_ASM(gfdGeometryUnlock); // __int64 gfdGeometryUnlock(gfdGeometry *)
-INCLUDE_ASM(gfdGeometryGetVertices); // void *gfdGeometryGetVertices(gfdGeometry *pGeometry, unsigned int numStream)
-INCLUDE_ASM(gfdGeometryGetIndices); // __int64 gfdGeometryGetIndices(gfdGeometryState *)
-INCLUDE_ASM(gfdGeometrySetLightContainer); // void gfdGeometrySetLightContainer(gfdGeometry *pGeometry, gfdMeshLightContainer_t *pContainer)
-INCLUDE_ASM(gfdGeometryStreamRead); // gfdGeometry *gfdGeometryStreamRead(gfdStream *)
-INCLUDE_ASM(gfdGeometryStreamWrite); // int gfdGeometryStreamWrite(gfdStream *pStream, gfdGeometry *pGeometry)
-INCLUDE_ASM(gfdGeometryAddRef); // unsigned int gfdGeometryAddRef(gfdGeometry *pGeometry)
-INCLUDE_ASM(gfdGeometryDestroy); // void gfdGeometryDestroy(gfdGeometry *pGeometry)
+INCLUDE_ASM(gfdGeometryCreate);
+INCLUDE_ASM(gfdGeometryReleaseDelayed);
+INCLUDE_ASM(gfdGeometryRelease);
+INCLUDE_ASM(gfdGeometryClone);
+INCLUDE_ASM(gfdCullLocalOBBInitialize);
+INCLUDE_ASM(gfdGeometryGetMaterial);
+void gfdGeometrySetColorMask(gfdGeometryColor *a0, s32 a1)
+{
+    a0->colorMask = a1;
+}
+
+void gfdGeometrySetStencilTestEnable(gfdGeometryWork *a0, char a1)
+{
+    a0->enabled = a1 & 1;
+}
+
+void gfdGeometrySetStencilOp(gfdGeometryStencilOp *geom, s32 fail, s32 zfail, s32 zpass)
+{
+    geom->failOp = fail;
+    geom->zfailOp = zfail;
+    geom->zpassOp = zpass;
+}
+
+void gfdGeometrySetStencilFunc(gfdGeometryStencilFunc *a0, s32 a1, char a2, char a3)
+{
+    a0->compareFunc = a1;
+    a0->refValue = a2;
+    a0->readMask = a3;
+}
+
+INCLUDE_ASM(gfdGeometrySetBlendEnable);
+INCLUDE_ASM(gfdGeometrySetBlendFunc);
+INCLUDE_ASM(gfdGeometrySetBlendOp);
+INCLUDE_ASM(gfdGeometrySetDepth);
+void gfdGeometrySetDepthFunc(gfdGeometryRenderState *a0, s16 a1)
+{
+    u32 flags;
+
+    flags = a0->flags | 0x2000000;
+    a0->depthFunc = a1;
+    a0->flags = flags;
+}
+
+s64 gfdGeometryGetNode(gfdLmapGeometryView *a0)
+{
+    return a0->pGeometry;
+}
+
+INCLUDE_ASM(gfdGeometryCreateCommandBuffer);
+INCLUDE_ASM(gfdGeometryPrepare);
+INCLUDE_ASM(gfdGeometrySetup);
+INCLUDE_ASM(gfdGeometryRender);
+INCLUDE_ASM(gfdGeometryRenderStateSimple);
+INCLUDE_ASM(gfdGeometryRenderStateSet);
+INCLUDE_ASM(gfdGeometrySetVisible);
+bool gfdGeometryIsVisible(appResrcGeometry *a0)
+{
+    return (a0->drawFlags & 0x20) == 0;
+}
+
+INCLUDE_ASM(gfdGeometrySetCulled);
+INCLUDE_ASM(gfdGeometryLock);
+INCLUDE_ASM(gfdGeometryUnlock);
+void *gfdGeometryGetVertices(gfdGeometry *pGeometry, u32 numStream)
+{
+    return pGeometry->vertices[numStream];
+}
+
+s64 gfdGeometryGetIndices(gfdGeometryState *a0)
+{
+    return a0->pUserData;
+}
+
+void gfdGeometrySetLightContainer(gfdGeometry *pGeometry, gfdMeshLightContainer_t *pContainer)
+{
+    gfdMeshLightContainer_t *lightContainer;
+
+    lightContainer = (gfdMeshLightContainer_t *)pGeometry->lightContainer;
+    if (lightContainer) {
+        gfdLightContainerRelease(lightContainer);
+    }
+    pGeometry->lightContainer = pContainer;
+    if (pContainer) {
+        gfdLightContainerAddRef(pContainer);
+    }
+}
+
+INCLUDE_ASM(gfdGeometryStreamRead);
+INCLUDE_ASM(gfdGeometryStreamWrite);
+INCLUDE_ASM(gfdGeometryAddRef);
+INCLUDE_ASM(gfdGeometryDestroy);

@@ -1,33 +1,59 @@
 #include "include_asm.h"
 #include "app/battle/battle.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
-INCLUDE_ASM(btlStart); // gfdTask *btlStart(gfdTask *, datEncount *)
-INCLUDE_ASM(_Z12battleUpdateP11gfdTask_tagf); // __int64 battleUpdate(gfdTask *, float)
-INCLUDE_ASM(_Z12battleRenderP11gfdTask_tag); // void *battleRender(gfdTask *id)
-INCLUDE_ASM(_Z14battleShutdownP11gfdTask_tag); // void battleShutdown(gfdTask *id)
-INCLUDE_ASM(btlSequenceStart); // __int64 btlSequenceStart(__int64 a1)
-INCLUDE_ASM(checkBattle); // char checkBattle()
-INCLUDE_ASM(btlSequenceShutdown); // __int64 btlSequenceShutdown()
-INCLUDE_ASM(btlFindTask); // gfdTask *btlFindTask(_QWORD)
-INCLUDE_ASM(btlInitRead); // gfdTask *btlInitRead(gfdTask *parent)
-INCLUDE_ASM(_Z17btlInitReadUpdateP11gfdTask_tagf); // __int64 btlInitReadUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(_Z19btlInitReadShutdownP11gfdTask_tag); // void btlInitReadShutdown(gfdTask *id)
-INCLUDE_ASM(btlSetTaskFlag); // gfdTask *btlSetTaskFlag(_QWORD)
-INCLUDE_ASM(btlSetEncountStart); // __int64 btlSetEncountStart(gfdTask *)
-INCLUDE_ASM(btlIsEncountSynced); // __int64 btlIsEncountSynced(gfdTask *)
-INCLUDE_ASM(btlSetEncountFadeIn); // __int64 btlSetEncountFadeIn(gfdTask *)
-INCLUDE_ASM(btlIsEncountFadeInDone); // __int64 btlIsEncountFadeInDone(gfdTask *)
-INCLUDE_ASM(btlIsFieldResourceReleasable); // __int64 btlIsFieldResourceReleasable(gfdTask *a1)
-INCLUDE_ASM(btlSetFieldHold); // __int64 btlSetFieldHold(gfdTask *result)
-INCLUDE_ASM(btlIsFieldBattleFlag); // __int64 btlIsFieldBattleFlag(gfdTask *)
-INCLUDE_ASM(btlCreateEventWipeTexture); // void btlCreateEventWipeTexture()
-INCLUDE_ASM(btlEndEventEncountSteup); // void btlEndEventEncountSteup()
-INCLUDE_ASM(btlGetEventEncountTexture); // gfdTexture *btlGetEventEncountTexture()
-INCLUDE_ASM(btlGetEnemyModelIndex); // int btlGetEnemyModelIndex(int unitId)
-INCLUDE_ASM(btlGetEnemyModelIndexForRes); // int btlGetEnemyModelIndexForRes(int unitId)
-INCLUDE_ASM(btlRestoreBattleCamera); // void btlRestoreBattleCamera()
-INCLUDE_ASM(btlClearUnitWork); // void btlClearUnitWork(int *this)
-INCLUDE_ASM(btlUpdateEnemyAnim); // void btlUpdateEnemyAnim(btlEffectTransform *, float, float)
-INCLUDE_ASM(btlGetSaveData); // void *btlGetSaveData()
-INCLUDE_ASM(btlSaveDataExport); // __int64 btlSaveDataExport(unsigned int version, __int64 a2, __int64 dst)
-INCLUDE_ASM(btlSaveDataImport); // __int64 btlSaveDataImport(unsigned int version, __int64 a2, __int64 src)
+INCLUDE_ASM(btlStart);
+INCLUDE_ASM(_Z12battleUpdateP11gfdTask_tagf);
+INCLUDE_ASM(_Z12battleRenderP11gfdTask_tag);
+INCLUDE_ASM(_Z14battleShutdownP11gfdTask_tag);
+INCLUDE_ASM(btlSequenceStart);
+#ifdef NON_MATCHING
+// 2/9 words differ
+char checkBattle(void)
+{
+    return gfdTaskFindByName("battle") != nullptr;
+}
+
+#else
+INCLUDE_ASM(checkBattle);
+#endif
+
+#ifdef NON_MATCHING
+// 2/7 words differ
+s64 btlSequenceShutdown(void)
+{
+    return gfdTaskKill(gfdTaskFindByName("battle"));
+}
+
+#else
+INCLUDE_ASM(btlSequenceShutdown);
+#endif
+
+INCLUDE_ASM(btlFindTask);
+INCLUDE_ASM(btlInitRead);
+INCLUDE_ASM(_Z17btlInitReadUpdateP11gfdTask_tagf);
+INCLUDE_ASM(_Z19btlInitReadShutdownP11gfdTask_tag);
+INCLUDE_ASM(btlSetTaskFlag);
+INCLUDE_ASM(btlSetEncountStart);
+INCLUDE_ASM(btlIsEncountSynced);
+INCLUDE_ASM(btlSetEncountFadeIn);
+INCLUDE_ASM(btlIsEncountFadeInDone);
+INCLUDE_ASM(btlIsFieldResourceReleasable);
+INCLUDE_ASM(btlSetFieldHold);
+INCLUDE_ASM(btlIsFieldBattleFlag);
+INCLUDE_ASM(btlCreateEventWipeTexture);
+INCLUDE_ASM(btlEndEventEncountSteup);
+INCLUDE_ASM(btlGetEventEncountTexture);
+INCLUDE_ASM(btlGetEnemyModelIndex);
+INCLUDE_ASM(btlGetEnemyModelIndexForRes);
+INCLUDE_ASM(btlRestoreBattleCamera);
+void btlClearUnitWork(s32 *a0)
+{
+    gfdDevMemSetZero(a0, 48);
+}
+
+INCLUDE_ASM(btlUpdateEnemyAnim);
+INCLUDE_ASM(btlGetSaveData);
+INCLUDE_ASM(btlSaveDataExport);
+INCLUDE_ASM(btlSaveDataImport);

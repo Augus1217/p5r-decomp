@@ -1,166 +1,221 @@
 #include "include_asm.h"
 #include "app/event/evtFile.h"
+#include "app/utility/utlList.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 void evtFileLeadingStub()
 {
 }
-INCLUDE_ASM(evtFileIsLeadingSkipped); // __int64 evtFileIsLeadingSkipped()
-s64 evtFileIsLeadingEnabled()
+
+INCLUDE_ASM(evtFileIsLeadingSkipped);
+
+s32 evtFileIsLeadingEnabled()
 {
     return 1;
 }
-INCLUDE_ASM(evtFileIsValidHandle); // __int64 evtFileIsValidHandle(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetCurrentHandle); // evtFileWork_s *evtFileGetCurrentHandle()
-INCLUDE_ASM(evtFileSetCurrentHandle); // __int64 evtFileSetCurrentHandle(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetGfdSceneNo); // __int64 evtFileGetGfdSceneNo(__int64 a1)
-INCLUDE_ASM(evtFileClampSkyIndex); // __int64 evtFileClampSkyIndex(__int64 index)
-INCLUDE_ASM(evtFileGetGfdRenderPrio); // unsigned int evtFileGetGfdRenderPrio(unsigned int a_EvtRenderPrio)
-INCLUDE_ASM(evtFileUpdateHeaderFromResource); // void evtFileUpdateHeaderFromResource(evtFileWork_s *a1)
-INCLUDE_ASM(evtFileUpdatePathFromName); // __int64 evtFileUpdatePathFromName(evtFileWork_s *, evtFilePathPrefix *)
-INCLUDE_ASM(evtFileCreateHandle); // evtFileWork_s *evtFileCreateHandle(_QWORD, _QWORD)
-INCLUDE_ASM(evtFileDestroyHandle__); // __int64 evtFileDestroyHandle__(evtFileWork_s *result, char a2)
-INCLUDE_ASM(evtFileDetachAssetAll); // __int64 evtFileDetachAssetAll(evtFileWork_s *)
-INCLUDE_ASM(evtFileCheckDebug); // char evtFileCheckDebug(evtFileWork_s *a_hFile)
-INCLUDE_ASM(wpeWipeCheckStat); // __int64 wpeWipeCheckStat(evtFileWork_s *)
-INCLUDE_ASM(evtFileReleasePakFile); // __int64 evtFileReleasePakFile(evtFileWork_s *)
-INCLUDE_ASM(evtFileFindSoundEntry); // __int64 evtFileFindSoundEntry(_QWORD, _QWORD, evtFileWork_s *, _QWORD)
-INCLUDE_ASM(evtFileSetEvtFilePath); // char evtFileSetEvtFilePath(evtFileWork_s *a_hFile, char *a_pFilePath)
-INCLUDE_ASM(evtFileUpdateEvtFilePath); // __int64 evtFileUpdateEvtFilePath(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(evtFileSetAssetRemoveAsync); // __int64 evtFileSetAssetRemoveAsync(evtFileWork_s *)
-INCLUDE_ASM(evtFileReadAsyncEventFile); // __int64 evtFileReadAsyncEventFile(evtFileWork_s *, _QWORD)
-INCLUDE_ASM(evtFileCheckReadyEventFile); // __int64 evtFileCheckReadyEventFile(evtFileWork_s *, _QWORD)
-INCLUDE_ASM(evtFileReadAsyncMessageFile); // __int64 evtFileReadAsyncMessageFile(evtFileWork_s *)
-INCLUDE_ASM(evtFileCheckReadyMessageFile); // __int64 evtFileCheckReadyMessageFile(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetMessageID); // __int64 evtFileGetMessageID(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetMessageLabelNums); // __int64 evtFileGetMessageLabelNums(evtFileWork_s *)
-INCLUDE_ASM(evtFileResetMessage); // int evtFileResetMessage(evtFileWork_s *a_hFile)
-INCLUDE_ASM(evtFileReadAsyncScriptFile); // __int64 evtFileReadAsyncScriptFile(evtFileWork_s *)
-INCLUDE_ASM(evtFileCheckReadyScriptFile); // __int64 evtFileCheckReadyScriptFile(evtFileWork_s *)
-INCLUDE_ASM(evtFileRequestCallInitScript); // __int64 evtFileRequestCallInitScript(evtFileWork_s *)
-INCLUDE_ASM(evtFileCheckEndInitScript); // __int64 evtFileCheckEndInitScript(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetScriptFile); // void *evtFileGetScriptFile(evtFileWork_s *a_hFile)
-s64 evtFileCheckReadyAsset()
+
+INCLUDE_ASM(evtFileIsValidHandle);
+INCLUDE_ASM(evtFileGetCurrentHandle);
+INCLUDE_ASM(evtFileSetCurrentHandle);
+INCLUDE_ASM(evtFileGetGfdSceneNo);
+INCLUDE_ASM(evtFileClampSkyIndex);
+INCLUDE_ASM(evtFileGetGfdRenderPrio);
+INCLUDE_ASM(evtFileUpdateHeaderFromResource);
+INCLUDE_ASM(evtFileUpdatePathFromName);
+INCLUDE_ASM(evtFileCreateHandle);
+INCLUDE_ASM(evtFileDestroyHandle__);
+INCLUDE_ASM(evtFileDetachAssetAll);
+INCLUDE_ASM(evtFileCheckDebug);
+INCLUDE_ASM(wpeWipeCheckStat);
+INCLUDE_ASM(evtFileReleasePakFile);
+INCLUDE_ASM(evtFileFindSoundEntry);
+INCLUDE_ASM(evtFileSetEvtFilePath);
+INCLUDE_ASM(evtFileUpdateEvtFilePath);
+INCLUDE_ASM(evtFileSetAssetRemoveAsync);
+INCLUDE_ASM(evtFileReadAsyncEventFile);
+INCLUDE_ASM(evtFileCheckReadyEventFile);
+INCLUDE_ASM(evtFileReadAsyncMessageFile);
+INCLUDE_ASM(evtFileCheckReadyMessageFile);
+INCLUDE_ASM(evtFileGetMessageID);
+INCLUDE_ASM(evtFileGetMessageLabelNums);
+INCLUDE_ASM(evtFileResetMessage);
+INCLUDE_ASM(evtFileReadAsyncScriptFile);
+INCLUDE_ASM(evtFileCheckReadyScriptFile);
+INCLUDE_ASM(evtFileRequestCallInitScript);
+INCLUDE_ASM(evtFileCheckEndInitScript);
+INCLUDE_ASM(evtFileGetScriptFile);
+
+s32 evtFileCheckReadyAsset()
 {
     return 1;
 }
-INCLUDE_ASM(evtFileReadAsyncAssetById); // __int64 evtFileReadAsyncAssetById(evtFileWork_s *, _QWORD, _QWORD)
-INCLUDE_ASM(evtFileAssetGetIndexFromID); // int evtFileAssetGetIndexFromID(evtFileWork_s *a_hFile, unsigned int a_AssetID)
-INCLUDE_ASM(evtFileReadAsyncAssetResrc); // __int64 evtFileReadAsyncAssetResrc(evtFileWork_s *a1, __int64 a2, char a3, char a4, char a5)
-INCLUDE_ASM(evtFileReadAsyncAsset); // __int64 evtFileReadAsyncAsset(evtFileWork_s *, _QWORD, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(evtFileApplyAssetCheckById); // __int64 evtFileApplyAssetCheckById(evtFileWorkHead *, unsigned int)
-INCLUDE_ASM(evtFileApplyAssetResrc); // __int64 evtFileApplyAssetResrc(evtFileAssetNode *, char, char)
-INCLUDE_ASM(evtFileApplyAssetAll); // __int64 evtFileApplyAssetAll(evtFileWork_s *, _QWORD)
-INCLUDE_ASM(evtFileApplyAssetByIdOnce); // __int64 evtFileApplyAssetByIdOnce(evtFileWork_s *, _QWORD)
-INCLUDE_ASM(evtFileAssetReleaseResrc); // __int64 evtFileAssetReleaseResrc(evtFileAssetListData_s *, int, int, int)
-INCLUDE_ASM(evtFileAssetReleaseById); // __int64 evtFileAssetReleaseById(evtFileWorkHead *, unsigned int)
-INCLUDE_ASM(evtFileAssetIsValidResrc); // char evtFileAssetIsValidResrc(evtFileAssetListData_s *a_hAsset)
-INCLUDE_ASM(evtFileGetMajorID); // __int64 evtFileGetMajorID(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetMinorID); // __int64 evtFileGetMinorID(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetHeaderType); // __int64 evtFileGetHeaderType(evtFileWork_s *)
-INCLUDE_ASM(evtFileCheckHeaderFlag); // char evtFileCheckHeaderFlag(evtFileWork_s *a_hFile, unsigned int a_FlagBit)
-INCLUDE_ASM(evtFileGetTotalFrame); // __int64 evtFileGetTotalFrame(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetFrameRate); // __n128 evtFileGetFrameRate(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetBaseFps); // __int64 evtFileGetBaseFps(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetStartFrame); // __int64 evtFileGetStartFrame(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetLetterBoxInFrame); // __int64 evtFileGetLetterBoxInFrame(evtFileWork_s *result)
-INCLUDE_ASM(evtFileEnvironmentApplySceneInit); // char evtFileEnvironmentApplySceneInit(evtFileWork_s *a_hFile)
-INCLUDE_ASM(evtFileGetInitEnv); // gfdEnvironment *evtFileGetInitEnv(evtFileWork_s *a_hFile)
-INCLUDE_ASM(evtFileGetRegisterAssetNums); // __int64 evtFileGetRegisterAssetNums(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetAssetHandle); // evtFileAssetListData_s *evtFileGetAssetHandle(evtFileWork_s *a_hFile, unsigned int a_AssetID)
-INCLUDE_ASM(evtFileGetAssetHandleFromIndex); // evtFileAssetListData_s *evtFileGetAssetHandleFromIndex(evtFileWork_s *, _QWORD)
-INCLUDE_ASM(evtFileGetAssetListData); // evtFileAssetListData_s *evtFileGetAssetListData(evtFileWork_s *result, __int64 a2)
-INCLUDE_ASM(evtFileGetAssetData); // evtFileAssetData_t *evtFileGetAssetData(evtFileAssetListData_s *a_hAsset)
-INCLUDE_ASM(evtFileGetResrcType); // void evtFileGetResrcType(evtFileAssetInfo *)
-INCLUDE_ASM(evtFileAssetGetResrcCategory); // __int64 evtFileAssetGetResrcCategory(evtFileAssetListData_s *result)
-INCLUDE_ASM(evtFileAssetGetResrcTypeMajor); // unsigned int evtFileAssetGetResrcTypeMajor(evtFileAssetListData_s *a_hAsset)
-INCLUDE_ASM(evtFileAssetGetIDFromIndex); // __int64 evtFileAssetGetIDFromIndex(evtFileWork_s *, _QWORD)
-INCLUDE_ASM(evtFileFindAssetListData); // evtFileAssetListData_s *evtFileFindAssetListData(evtFileWorkHead *)
-INCLUDE_ASM(evtFileFindResrcHandle); // _QWORD *evtFileFindResrcHandle(evtFileWork_s *result, int a2)
-INCLUDE_ASM(evtFileAssetGetResrc); // appResrcUnit *evtFileAssetGetResrc(evtFileAssetListData_s *)
-INCLUDE_ASM(evtFileAssetGetMesh); // gfdMesh *evtFileAssetGetMesh(evtFileAssetListData_s *a_hAsset)
-INCLUDE_ASM(evtFileAssetGetNode); // gfdNode *evtFileAssetGetNode(evtFileAssetListData_s *a_hAsset)
-INCLUDE_ASM(evtFileAssetGetCamera); // void *evtFileAssetGetCamera(evtFileAssetListData_s *a_hAsset, unsigned int a_CameraNo)
-INCLUDE_ASM(evtFileAssetRegister); // __int64 evtFileAssetRegister(evtFileAssetListData_s *result, int a2)
-INCLUDE_ASM(evtFileAssetDeregister); // char evtFileAssetDeregister(evtFileAssetListData_s *a_hAsset, evtFileWork_s *a_hFile)
-INCLUDE_ASM(evtFileAssetIsRegistered); // char evtFileAssetIsRegistered(evtFileAssetListData_s *a_hAsset)
-INCLUDE_ASM(fldCrowdUnitGetCount); // unsigned int fldCrowdUnitGetCount(evtFileAssetRef *)
-INCLUDE_ASM(evtFileSetAssetFlags); // __int64 evtFileSetAssetFlags(evtFileAssetListData_s *, unsigned int flags)
-INCLUDE_ASM(evtFileGetAssetEndFrame); // float evtFileGetAssetEndFrame(evtFileAssetListData_s *a1)
-INCLUDE_ASM(evtFileSetAssetStartTime); // __int64 evtFileSetAssetStartTime(evtFileAssetListData_s *, float)
-INCLUDE_ASM(evtFileGetAssetStartFrame); // float evtFileGetAssetStartFrame(evtFileAssetListData_s *a1)
-INCLUDE_ASM(evtFileSetAssetPlayerId); // __int64 evtFileSetAssetPlayerId(evtFileAssetListData_s *, float)
-INCLUDE_ASM(evtFileAssetGetTranslate); // __int64 evtFileAssetGetTranslate(_VmathVector3 *, evtFileAssetListData_s *)
-INCLUDE_ASM(evtFileAssetSetTranslate); // void evtFileAssetSetTranslate(evtFileAssetListData_s *a_hAsset, _VmathVector3 *a_pTranslate)
-INCLUDE_ASM(evtFileAssetGetRotateDeg); // __int64 evtFileAssetGetRotateDeg(_VmathVector3 *, evtFileAssetListData_s *)
-INCLUDE_ASM(evtFileAssetSetRotateDeg); // void evtFileAssetSetRotateDeg(evtFileAssetListData_s *a_hAsset, _VmathVector3 *a_pRotateDeg)
-INCLUDE_ASM(evtFileAssetGetRotate); // __int64 evtFileAssetGetRotate(_VmathQuat *, evtFileAssetListData_s *)
-INCLUDE_ASM(evtFileAssetGetScale); // void evtFileAssetGetScale(_VmathVector3 *a_pScale, evtFileAssetListData_s *a_hAsset)
-INCLUDE_ASM(evtFileAssetSetScale); // void evtFileAssetSetScale(evtFileAssetListData_s *a_hAsset, _VmathVector3 *a_pScale)
-INCLUDE_ASM(evtFileAssetSetIndex); // __int64 evtFileAssetSetIndex(evtFileAssetListData_s *result, int a2)
-INCLUDE_ASM(evtFileSetAssetBlendReset); // __int64 evtFileSetAssetBlendReset(evtFileAssetListData_s *result)
-INCLUDE_ASM(evtFileAssetSetAnimEx); // __int64 evtFileAssetSetAnimEx(evtFileWork_s *a1, evtFileAssetListData_s *a2, int a3, unsigned int a4, int a5, unsigned int a6, char a7, unsigned int a8, long double a9, long double a10, int a12)
-INCLUDE_ASM(evtFileAssetSetLatestAnimCommandID); // char evtFileAssetSetLatestAnimCommandID(evtFileAssetListData_s *a_hAsset, unsigned int a_TrackNo, unsigned int a_CommandID)
-INCLUDE_ASM(evtFileSetFieldAnim); // __int64 evtFileSetFieldAnim(evtFileWork_s *a1, int a2, int a3, unsigned int a4, unsigned int a5, unsigned int a6, char a7, unsigned int a8, long double a9, long double a10)
-INCLUDE_ASM(evtFileGetFieldAnimLatestCommandID); // unsigned int evtFileGetFieldAnimLatestCommandID(evtFileWork_s *a_hFile, unsigned int a_ObjectID, unsigned int a_TrackNo)
-INCLUDE_ASM(evtFileAssetGetLatestMoveCommandID); // unsigned int evtFileAssetGetLatestMoveCommandID(evtFileAssetListData_s *a_hAsset)
-INCLUDE_ASM(evtFileAssetSetLatestMoveCommandID); // char evtFileAssetSetLatestMoveCommandID(evtFileAssetListData_s *a_hAsset, unsigned int a_CommandID)
-INCLUDE_ASM(evtFileAssetGetLatestAnimCommandID); // unsigned int evtFileAssetGetLatestAnimCommandID(evtFileAssetListData_s *a_hAsset, unsigned int a_TrackNo)
-INCLUDE_ASM(evtFileAssetSetAnimParam); // __int64 evtFileAssetSetAnimParam(evtFileWork_s *result, __int64 a2, unsigned int a3, int a4)
-INCLUDE_ASM(evtFileAssetGetLatestRotateCommandID); // unsigned int evtFileAssetGetLatestRotateCommandID(evtFileAssetListData_s *a_hAsset)
-INCLUDE_ASM(evtFileAssetSetLatestRotateCommandID); // char evtFileAssetSetLatestRotateCommandID(evtFileAssetListData_s *a_hAsset, unsigned int a_CommandID)
-INCLUDE_ASM(evtFileSetFieldObjectVisible); // __int64 evtFileSetFieldObjectVisible(evtFileWork_s *a1, int a2, unsigned int a3, char a4, __int64 a5)
-INCLUDE_ASM(evtFileAssetGetColor); // __int64 evtFileAssetGetColor(_QWORD, evtFileAssetListData_s *)
-INCLUDE_ASM(evtFileAssetSetColor); // __int64 evtFileAssetSetColor(evtFileAssetListData_s *a1, _DWORD *a2)
-INCLUDE_ASM(evtFileAssetGetTransparencyMode); // __int64 evtFileAssetGetTransparencyMode(evtFileAssetListData_s *)
-INCLUDE_ASM(evtFileAssetSetTransparencyMode); // __int64 evtFileAssetSetTransparencyMode(evtFileAssetListData_s *a1, unsigned int a2)
-INCLUDE_ASM(evtFileAssetGetLatestColorCommandID); // __int64 evtFileAssetGetLatestColorCommandID(evtFileAssetListData_s *result)
-INCLUDE_ASM(evtFileAssetSetLatestColorCommandID); // __int64 evtFileAssetSetLatestColorCommandID(evtFileAssetListData_s *result, int a2)
-INCLUDE_ASM(evtFileAssetSetRenderPrio); // __int64 evtFileAssetSetRenderPrio(evtFileAssetListData_s *result, int a2)
-INCLUDE_ASM(evtFileAssetSetBlendType); // __int64 evtFileAssetSetBlendType(evtFileAssetListData_s *result, int a2)
-INCLUDE_ASM(evtFileAssetResetAll); // char evtFileAssetResetAll(evtFileWork_s *a_hFile)
-INCLUDE_ASM(evtFileAssetResrcAttach); // __int64 evtFileAssetResrcAttach(evtFileWork_s *result, int a2, unsigned int a3, int a4, char a5, char a6, char a7)
-INCLUDE_ASM(evtFileAssetUpdateNodeMatrixCore); // void evtFileAssetUpdateNodeMatrixCore(evtFileAssetListData_s *data, _VmathMatrix4 *a_pRootMatrix)
-INCLUDE_ASM(evtFileGetRootMatrix); // _VmathMatrix4 *evtFileGetRootMatrix(evtFileWork_s *a_hFile)
-INCLUDE_ASM(gfdMatrix4Inverse); // __int64 gfdMatrix4Inverse(_VmathMatrix4 *, _VmathMatrix4 *)
-INCLUDE_ASM(gfdMatrix4Mul); // void gfdMatrix4Mul(_VmathMatrix4 *result, _VmathMatrix4 *mat0, _VmathMatrix4 *mat1)
-INCLUDE_ASM(evtFileAssetResrcRemoveSceneCore); // __int64 evtFileAssetResrcRemoveSceneCore(evtFileAssetListData_s *)
-INCLUDE_ASM(evtFileAssetResrcDetach); // __int64 evtFileAssetResrcDetach(evtFileWork_s *a1, __int64 a2, unsigned int a3, int a4, char a5, char a6)
-INCLUDE_ASM(gfdQuatGetEuler); // void gfdQuatGetEuler(evtFileQuat *, _DWORD *, _DWORD *, _DWORD *, long double)
-INCLUDE_ASM(evtFileAssetResrcAddSceneCore); // char evtFileAssetResrcAddSceneCore(evtFileAssetListData_s *a_pData, int a_SceneNo)
-INCLUDE_ASM(evtFileAssetCheckAttachAsset); // char evtFileAssetCheckAttachAsset(evtFileAssetListData_s *a_hAsset, unsigned int a_TargetAssetID)
-INCLUDE_ASM(evtFileGetAssetAttachCount); // __int64 evtFileGetAssetAttachCount(evtFileAssetListData_s *result)
-INCLUDE_ASM(evtFileAssetGetAttachStat); // __int64 evtFileAssetGetAttachStat(evtFileAssetListData_s *result, unsigned int a2)
-INCLUDE_ASM(evtFileAssetGetAttachOffsetNode); // gfdNode *evtFileAssetGetAttachOffsetNode(evtFileAssetListData_s *a_hAsset)
-INCLUDE_ASM(evtFileAssetSetAttachOffsetTranslate); // void evtFileAssetSetAttachOffsetTranslate(evtFileAssetListData_s *a_hAsset, float a_PosX, float a_PosY, float a_PosZ)
-INCLUDE_ASM(evtFileAssetSetAttachOffsetRotateDeg); // void evtFileAssetSetAttachOffsetRotateDeg(evtFileAssetListData_s *a_hAsset, float a_RotXDeg, float a_RotYDeg, float a_RotZDeg)
-INCLUDE_ASM(evtFileUnpauseCrowd); // __int64 evtFileUnpauseCrowd(evtFileWork_s *)
-INCLUDE_ASM(evtFileUpdateFieldMove); // __int64 evtFileUpdateFieldMove(evtFileWork_s *)
-INCLUDE_ASM(evtFileResetLookAtRate); // __int64 evtFileResetLookAtRate(evtFileWork_s *result)
-INCLUDE_ASM(evtFileAddAssetData); // evtFile_8F08D0_ret_t *evtFileAddAssetData(utlListWork_s *, utlListWork_s *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(evtFileSortAssetList); // __int64 evtFileSortAssetList(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetRegisterCommandNums); // __int64 evtFileGetRegisterCommandNums(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetCommandIndexFromID); // __int64 evtFileGetCommandIndexFromID(evtFileWork_s *)
-INCLUDE_ASM(evtFileGetCommandData); // evtFileGetCommandData_ret_t *evtFileGetCommandData(evtFileWork_s *, _QWORD)
-INCLUDE_ASM(evtFileSortCommand); // int evtFileSortCommand(utlListNodeWork_s *a_pNode1, utlListNodeWork_s *a_pNode2)
-INCLUDE_ASM(evtFileSetRootMatrixParam); // void evtFileSetRootMatrixParam(evtFileWork_s *a_hFile, float a_PosX, float a_PosY, float a_PosZ, float a_RotYawDeg, float a_RotBasePosX, float a_RotBasePosY, float a_RotBasePosZ)
-INCLUDE_ASM(evtFileGetCameraAddMatrix); // _VmathMatrix4 *evtFileGetCameraAddMatrix(evtFileWork_s *a_hFile)
-INCLUDE_ASM(evtFileSetCameraAddMatrixAnim); // void evtFileSetCameraAddMatrixAnim(evtFileWork_s *a_hFile, _VmathMatrix4 *a_pMatrix)
-INCLUDE_ASM(evtFileInitCameraAddMatrix); // void evtFileInitCameraAddMatrix(evtFileWork_s *a_hFile)
-INCLUDE_ASM(evtFileUpdateSceneCamera); // void evtFileUpdateSceneCamera(evtFileWork_s *a_hFile, gfdCamera *a_pCamera)
-INCLUDE_ASM(evtFileUpdateAssetResrcAll); // __int64 evtFileUpdateAssetResrcAll(evtFileWork_s *)
-INCLUDE_ASM(evtFileUpdateObjectVisible); // __int64 evtFileUpdateObjectVisible(evtFileWork_s *a1)
-INCLUDE_ASM(evtFileRenderAssetResrcAll); // void evtFileRenderAssetResrcAll(evtFileWork_s *a_hFile)
+
+INCLUDE_ASM(evtFileReadAsyncAssetById);
+INCLUDE_ASM(evtFileAssetGetIndexFromID);
+INCLUDE_ASM(evtFileReadAsyncAssetResrc);
+INCLUDE_ASM(evtFileReadAsyncAsset);
+INCLUDE_ASM(evtFileApplyAssetCheckById);
+INCLUDE_ASM(evtFileApplyAssetResrc);
+INCLUDE_ASM(evtFileApplyAssetAll);
+INCLUDE_ASM(evtFileApplyAssetByIdOnce);
+INCLUDE_ASM(evtFileAssetReleaseResrc);
+INCLUDE_ASM(evtFileAssetReleaseById);
+INCLUDE_ASM(evtFileAssetIsValidResrc);
+INCLUDE_ASM(evtFileGetMajorID);
+INCLUDE_ASM(evtFileGetMinorID);
+INCLUDE_ASM(evtFileGetHeaderType);
+INCLUDE_ASM(evtFileCheckHeaderFlag);
+INCLUDE_ASM(evtFileGetTotalFrame);
+INCLUDE_ASM(evtFileGetFrameRate);
+INCLUDE_ASM(evtFileGetBaseFps);
+INCLUDE_ASM(evtFileGetStartFrame);
+INCLUDE_ASM(evtFileGetLetterBoxInFrame);
+INCLUDE_ASM(evtFileEnvironmentApplySceneInit);
+gfdEnvironment *evtFileGetInitEnv(evtFileWork_s *a_hFile)
+{
+    return &a_hFile->InitEnv;
+}
+
+INCLUDE_ASM(evtFileGetRegisterAssetNums);
+INCLUDE_ASM(evtFileGetAssetHandle);
+INCLUDE_ASM(evtFileGetAssetHandleFromIndex);
+INCLUDE_ASM(evtFileGetAssetListData);
+INCLUDE_ASM(evtFileGetAssetData);
+INCLUDE_ASM(evtFileGetResrcType);
+s32 evtFileAssetGetResrcCategory(evtFileAssetListData_s *result)
+{
+    if (result)
+    {
+        return result->ResrcCategory;
+    }
+    return 0;
+}
+
+INCLUDE_ASM(evtFileAssetGetResrcTypeMajor);
+INCLUDE_ASM(evtFileAssetGetIDFromIndex);
+INCLUDE_ASM(evtFileFindAssetListData);
+INCLUDE_ASM(evtFileFindResrcHandle);
+INCLUDE_ASM(evtFileAssetGetResrc);
+INCLUDE_ASM(evtFileAssetGetMesh);
+INCLUDE_ASM(evtFileAssetGetNode);
+INCLUDE_ASM(evtFileAssetGetCamera);
+INCLUDE_ASM(evtFileAssetRegister);
+INCLUDE_ASM(evtFileAssetDeregister);
+INCLUDE_ASM(evtFileAssetIsRegistered);
+u32 fldCrowdUnitGetCount(evtFileAssetRef *a0)
+{
+    if (a0)
+    {
+        return a0->refId;
+    }
+    return 0;
+}
+
+INCLUDE_ASM(evtFileSetAssetFlags);
+INCLUDE_ASM(evtFileGetAssetEndFrame);
+INCLUDE_ASM(evtFileSetAssetStartTime);
+INCLUDE_ASM(evtFileGetAssetStartFrame);
+INCLUDE_ASM(evtFileSetAssetPlayerId);
+INCLUDE_ASM(evtFileAssetGetTranslate);
+INCLUDE_ASM(evtFileAssetSetTranslate);
+INCLUDE_ASM(evtFileAssetGetRotateDeg);
+INCLUDE_ASM(evtFileAssetSetRotateDeg);
+INCLUDE_ASM(evtFileAssetGetRotate);
+INCLUDE_ASM(evtFileAssetGetScale);
+INCLUDE_ASM(evtFileAssetSetScale);
+INCLUDE_ASM(evtFileAssetSetIndex);
+INCLUDE_ASM(evtFileSetAssetBlendReset);
+INCLUDE_ASM(evtFileAssetSetAnimEx);
+INCLUDE_ASM(evtFileAssetSetLatestAnimCommandID);
+INCLUDE_ASM(evtFileSetFieldAnim);
+INCLUDE_ASM(evtFileGetFieldAnimLatestCommandID);
+u32 evtFileAssetGetLatestMoveCommandID(evtFileAssetListData_s *a_hAsset)
+{
+    if (a_hAsset)
+    {
+        return a_hAsset->LatestMoveCommandID;
+    }
+    return 0;
+}
+
+INCLUDE_ASM(evtFileAssetSetLatestMoveCommandID);
+INCLUDE_ASM(evtFileAssetGetLatestAnimCommandID);
+INCLUDE_ASM(evtFileAssetSetAnimParam);
+INCLUDE_ASM(evtFileAssetGetLatestRotateCommandID);
+INCLUDE_ASM(evtFileAssetSetLatestRotateCommandID);
+INCLUDE_ASM(evtFileSetFieldObjectVisible);
+INCLUDE_ASM(evtFileAssetGetColor);
+INCLUDE_ASM(evtFileAssetSetColor);
+INCLUDE_ASM(evtFileAssetGetTransparencyMode);
+INCLUDE_ASM(evtFileAssetSetTransparencyMode);
+INCLUDE_ASM(evtFileAssetGetLatestColorCommandID);
+INCLUDE_ASM(evtFileAssetSetLatestColorCommandID);
+INCLUDE_ASM(evtFileAssetSetRenderPrio);
+INCLUDE_ASM(evtFileAssetSetBlendType);
+INCLUDE_ASM(evtFileAssetResetAll);
+INCLUDE_ASM(evtFileAssetResrcAttach);
+INCLUDE_ASM(evtFileAssetUpdateNodeMatrixCore);
+INCLUDE_ASM(evtFileGetRootMatrix);
+INCLUDE_ASM(gfdMatrix4Inverse);
+INCLUDE_ASM(gfdMatrix4Mul);
+INCLUDE_ASM(evtFileAssetResrcRemoveSceneCore);
+INCLUDE_ASM(evtFileAssetResrcDetach);
+INCLUDE_ASM(gfdQuatGetEuler);
+INCLUDE_ASM(evtFileAssetResrcAddSceneCore);
+INCLUDE_ASM(evtFileAssetCheckAttachAsset);
+s64 evtFileGetAssetAttachCount(evtFileAssetListData_s *result)
+{
+    if (result)
+    {
+        return utlListGetNodeNum(result->hAttachList);
+    }
+    return 0;
+}
+
+INCLUDE_ASM(evtFileAssetGetAttachStat);
+INCLUDE_ASM(evtFileAssetGetAttachOffsetNode);
+INCLUDE_ASM(evtFileAssetSetAttachOffsetTranslate);
+INCLUDE_ASM(evtFileAssetSetAttachOffsetRotateDeg);
+INCLUDE_ASM(evtFileUnpauseCrowd);
+INCLUDE_ASM(evtFileUpdateFieldMove);
+INCLUDE_ASM(evtFileResetLookAtRate);
+INCLUDE_ASM(evtFileAddAssetData);
+INCLUDE_ASM(evtFileSortAssetList);
+INCLUDE_ASM(evtFileGetRegisterCommandNums);
+INCLUDE_ASM(evtFileGetCommandIndexFromID);
+INCLUDE_ASM(evtFileGetCommandData);
+INCLUDE_ASM(evtFileSortCommand);
+INCLUDE_ASM(evtFileSetRootMatrixParam);
+INCLUDE_ASM(evtFileGetCameraAddMatrix);
+INCLUDE_ASM(evtFileSetCameraAddMatrixAnim);
+INCLUDE_ASM(evtFileInitCameraAddMatrix);
+INCLUDE_ASM(evtFileUpdateSceneCamera);
+INCLUDE_ASM(evtFileUpdateAssetResrcAll);
+INCLUDE_ASM(evtFileUpdateObjectVisible);
+INCLUDE_ASM(evtFileRenderAssetResrcAll);
+
 void evtFileCheckDebugStub()
 {
 }
-INCLUDE_ASM(evtFileGetAssetMemoryAllocateSizeAll); // __int64 evtFileGetAssetMemoryAllocateSizeAll(evtFileWork_s *, _QWORD)
-INCLUDE_ASM(evtFileCommand_EVT_ASSET_OVERWRITE); // int evtFileCommand_EVT_ASSET_OVERWRITE()
-INCLUDE_ASM(evtFileAdvanceLeadingIndex); // void evtFileAdvanceLeadingIndex()
-INCLUDE_ASM(evtFileCheckEventDay); // __int64 evtFileCheckEventDay(evtFileWork_s *)
-INCLUDE_ASM(evtFileAttachDefaultMeshes); // __int64 evtFileAttachDefaultMeshes(evtFileWork_s *, _QWORD)
-INCLUDE_ASM(evtFileDetachMeshes); // __int64 evtFileDetachMeshes(evtFileWork_s *, _QWORD)
-INCLUDE_ASM(evtFileResetHitObject); // __int64 evtFileResetHitObject(evtFileWork_s *result)
-INCLUDE_ASM(evtFileUpdateCommandWorkFromResource); // void evtFileUpdateCommandWorkFromResource(evtFileCommandListData_t *a_pListData, void *a_pResource, unsigned int a_CommandHeaderAddr, unsigned __int8 a_EndianType, unsigned int a_FileVersion)
-INCLUDE_ASM(evtFileAssetAttachListDestructer); // void evtFileAssetAttachListDestructer(void *a_pNodeData)
-INCLUDE_ASM(evtFileAssetListDestroy); // __int64 evtFileAssetListDestroy(evtFileAssetListData_s *)
-INCLUDE_ASM(evtFileCommandListDestructor); // void evtFileCommandListDestructor(evtFileCommandList *)
+
+INCLUDE_ASM(evtFileGetAssetMemoryAllocateSizeAll);
+INCLUDE_ASM(evtFileCommand_EVT_ASSET_OVERWRITE);
+INCLUDE_ASM(evtFileAdvanceLeadingIndex);
+INCLUDE_ASM(evtFileCheckEventDay);
+INCLUDE_ASM(evtFileAttachDefaultMeshes);
+INCLUDE_ASM(evtFileDetachMeshes);
+INCLUDE_ASM(evtFileResetHitObject);
+INCLUDE_ASM(evtFileUpdateCommandWorkFromResource);
+INCLUDE_ASM(evtFileAssetAttachListDestructer);
+INCLUDE_ASM(evtFileAssetListDestroy);
+void evtFileCommandListDestructor(evtFileCommandList *a0)
+{
+    void *pHead = (void *)a0->pHead;
+
+    if (pHead)
+    {
+        gfdMemFree(pHead);
+        a0->pHead = 0;
+    }
+    gfdMemFree(a0);
+}

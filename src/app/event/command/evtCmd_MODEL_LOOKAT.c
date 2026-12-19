@@ -1,7 +1,11 @@
 #include "include_asm.h"
 #include "app/event/command/evtCmd_MODEL_LOOKAT.h"
+#include "app/event/evtMisc.h"
+#include "app/event/evtFile.h"
+#include "app/event/command/evtCmd_MODEL_ATTACH.h"
+#include "app/event/command/evtCmd_MODEL_SET_DIRECT.h"
 
-INCLUDE_ASM(evtFileParamInput_MODEL_LOOKAT); // void evtFileParamInput_MODEL_LOOKAT(evtFileCommandData_s *a_pCommandData, void *a_pCommandParam, unsigned __int8 a_EndianType, unsigned int a_FileVersion)
-INCLUDE_ASM(evtFileParamOutput_MODEL_LOOKAT); // void evtFileParamOutput_MODEL_LOOKAT(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, unsigned __int8 a_EndianType)
-INCLUDE_ASM(evtCommandRequest_MODEL_LOOKAT); // char evtCommandRequest_MODEL_LOOKAT(evtCommandWork_s *work)
-INCLUDE_ASM(evtFileQueryTranslate); // __int64 evtFileQueryTranslate(evtFileWork_s *a1, evtAssetQuery *)
+INCLUDE_ASM(evtFileParamInput_MODEL_LOOKAT);
+INCLUDE_ASM(evtFileParamOutput_MODEL_LOOKAT);
+INCLUDE_ASM(evtCommandRequest_MODEL_LOOKAT);
+INCLUDE_ASM(evtFileQueryTranslate);

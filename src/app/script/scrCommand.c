@@ -1,29 +1,68 @@
 #include "include_asm.h"
 #include "app/script/scrCommand.h"
+#include "app/script/scrTraceCode.h"
+#include "app/field/fldScrMisc.h"
+#include "app/field/appResrc.h"
+#include "app/field/appResrc_2.h"
+#include "app/field/resrcSnd.h"
 
-INCLUDE_ASM(scrCommand_BGENV_SE_PLAY); // int scrCommand_BGENV_SE_PLAY()
-INCLUDE_ASM(scrCommand_BGENV_SE_FADEOUT); // int scrCommand_BGENV_SE_FADEOUT()
-INCLUDE_ASM(scrCommand_BGENV_SE_STOP); // int scrCommand_BGENV_SE_STOP()
-INCLUDE_ASM(scrCommand_BGENV_SE_CHECK); // int scrCommand_BGENV_SE_CHECK()
-INCLUDE_ASM(scrCommand_BGENV_LINE_SE_PLAY); // __int64 scrCommand_BGENV_LINE_SE_PLAY()
-INCLUDE_ASM(scrCommand_BGENV_LINE_SE_FADEOUT); // __int64 scrCommand_BGENV_LINE_SE_FADEOUT()
-INCLUDE_ASM(scrCommand_BGENV_LINE_SE_STOP); // __int64 scrCommand_BGENV_LINE_SE_STOP()
-INCLUDE_ASM(scrCommand_BGENV_LINE_SE_CHECK); // __int64 scrCommand_BGENV_LINE_SE_CHECK()
-INCLUDE_ASM(scrCommand_BGENV_DEF_SE_PLAY); // __int64 scrCommand_BGENV_DEF_SE_PLAY()
-INCLUDE_ASM(scrCommand_BGENV_DEF_SE_FADEOUT); // __int64 scrCommand_BGENV_DEF_SE_FADEOUT()
-INCLUDE_ASM(scrCommand_BGENV_DEF_SE_STOP); // __int64 scrCommand_BGENV_DEF_SE_STOP()
-INCLUDE_ASM(scrCommand_BGENV_DEF_SE_CHECK); // __int64 scrCommand_BGENV_DEF_SE_CHECK()
-INCLUDE_ASM(scrCommand_BGENV_SE_PLAY_CUEID); // __int64 scrCommand_BGENV_SE_PLAY_CUEID()
-INCLUDE_ASM(scrCommand_BGENV_SE_FADEOUT_CUEID); // __int64 scrCommand_BGENV_SE_FADEOUT_CUEID()
-INCLUDE_ASM(scrCommand_BGENV_SE_STOP_CUEID); // __int64 scrCommand_BGENV_SE_STOP_CUEID()
-INCLUDE_ASM(scrCommand_BGENV_SE_CHECK_CUEID); // __int64 scrCommand_BGENV_SE_CHECK_CUEID()
-INCLUDE_ASM(scrCommand_BGENV_SE_PLAY_CUEID_ALL); // __int64 scrCommand_BGENV_SE_PLAY_CUEID_ALL()
-INCLUDE_ASM(scrCommand_BGENV_SE_FADEOUT_CUEID_ALL); // __int64 scrCommand_BGENV_SE_FADEOUT_CUEID_ALL()
-INCLUDE_ASM(scrCommand_BGENV_SE_STOP_CUEID_ALL); // __int64 scrCommand_BGENV_SE_STOP_CUEID_ALL()
-INCLUDE_ASM(scrCommand_BGENV_AISAC_FADEOUT); // __int64 scrCommand_BGENV_AISAC_FADEOUT()
-INCLUDE_ASM(scrCommand_BGENV_AISAC_FADEIN); // __int64 scrCommand_BGENV_AISAC_FADEIN()
-INCLUDE_ASM(scrCommand_BGENV_AISAC_FADESYNC); // __int64 scrCommand_BGENV_AISAC_FADESYNC()
-INCLUDE_ASM(scrCommand_BGENV_LINK_BGOBJ); // __int64 scrCommand_BGENV_LINK_BGOBJ()
-INCLUDE_ASM(scrCommand_BGENV_LINK_BGOBJ_INDEX); // __int64 scrCommand_BGENV_LINK_BGOBJ_INDEX()
-INCLUDE_ASM(fldScript_BGENV_LINK_BGOBJ_INDEX_ANIM); // __int64 fldScript_BGENV_LINK_BGOBJ_INDEX_ANIM()
-INCLUDE_ASM(scrCommand_BGENV_UNLINK_BGOBJ); // __int64 scrCommand_BGENV_UNLINK_BGOBJ()
+INCLUDE_ASM(scrCommand_BGENV_SE_PLAY);
+INCLUDE_ASM(scrCommand_BGENV_SE_FADEOUT);
+INCLUDE_ASM(scrCommand_BGENV_SE_STOP);
+INCLUDE_ASM(scrCommand_BGENV_SE_CHECK);
+
+#ifdef NON_MATCHING
+// 2/18 words differ
+s64 scrCommand_BGENV_LINE_SE_PLAY(void)
+{
+    s32 id = scrGetIntPara(0);
+    appResrcUnit *pRes = fldScrGetFieldMngResrc();
+    if (pRes != NULL)
+    {
+        if (((u64)appResrcFieldCheckSeCueId(pRes) & 1) == 0)
+        {
+            appResrcFieldPlayBgEnvLineSe(pRes, id);
+        }
+    }
+    return 1;
+}
+
+#else
+INCLUDE_ASM(scrCommand_BGENV_LINE_SE_PLAY);
+#endif
+
+INCLUDE_ASM(scrCommand_BGENV_LINE_SE_FADEOUT);
+INCLUDE_ASM(scrCommand_BGENV_LINE_SE_STOP);
+INCLUDE_ASM(scrCommand_BGENV_LINE_SE_CHECK);
+INCLUDE_ASM(scrCommand_BGENV_DEF_SE_PLAY);
+INCLUDE_ASM(scrCommand_BGENV_DEF_SE_FADEOUT);
+INCLUDE_ASM(scrCommand_BGENV_DEF_SE_STOP);
+INCLUDE_ASM(scrCommand_BGENV_DEF_SE_CHECK);
+INCLUDE_ASM(scrCommand_BGENV_SE_PLAY_CUEID);
+INCLUDE_ASM(scrCommand_BGENV_SE_FADEOUT_CUEID);
+
+s64 scrCommand_BGENV_SE_STOP_CUEID(void)
+{
+    s32 id = scrGetIntPara(0);
+    appResrcUnit *pRes = fldScrGetFieldMngResrc();
+    if (pRes != NULL)
+    {
+        if (((u64)appResrcFieldCheckSeCueId(pRes) & 1) == 0)
+        {
+            resrcSndBgenvCueIdSelectorLabelStop(pRes, id);
+        }
+    }
+    return 1;
+}
+
+INCLUDE_ASM(scrCommand_BGENV_SE_CHECK_CUEID);
+INCLUDE_ASM(scrCommand_BGENV_SE_PLAY_CUEID_ALL);
+INCLUDE_ASM(scrCommand_BGENV_SE_FADEOUT_CUEID_ALL);
+INCLUDE_ASM(scrCommand_BGENV_SE_STOP_CUEID_ALL);
+INCLUDE_ASM(scrCommand_BGENV_AISAC_FADEOUT);
+INCLUDE_ASM(scrCommand_BGENV_AISAC_FADEIN);
+INCLUDE_ASM(scrCommand_BGENV_AISAC_FADESYNC);
+INCLUDE_ASM(scrCommand_BGENV_LINK_BGOBJ);
+INCLUDE_ASM(scrCommand_BGENV_LINK_BGOBJ_INDEX);
+INCLUDE_ASM(fldScript_BGENV_LINK_BGOBJ_INDEX_ANIM);
+INCLUDE_ASM(scrCommand_BGENV_UNLINK_BGOBJ);

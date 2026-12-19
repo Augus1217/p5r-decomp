@@ -1,9 +1,13 @@
 #include "include_asm.h"
 #include "app/battle/result/btlResultItem.h"
 
-INCLUDE_ASM(btlResultItemStart); // __int64 btlResultItemStart(gfdTask *)
-INCLUDE_ASM(btlResultItemUpdate); // __int64 btlResultItemUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(btlResultItemShutdown); // void btlResultItemShutdown(gfdTask *id)
-INCLUDE_ASM(btlResultItemUpdateMode); // void btlResultItemUpdateMode(btlResultItemStruct *)
-INCLUDE_ASM(btlResultItemIsActive); // __int64 btlResultItemIsActive(btlResultItemStruct *)
-INCLUDE_ASM(btlResultItemRender); // void btlResultItemRender(void *a_pData, btlResultItemRenderArg *)
+INCLUDE_ASM(btlResultItemStart);
+INCLUDE_ASM(btlResultItemUpdate);
+INCLUDE_ASM(btlResultItemShutdown);
+INCLUDE_ASM(btlResultItemUpdateMode);
+s32 btlResultItemIsActive(btlResultItemStruct *a0)
+{
+    return (a0->pState->isUsable >> 4) & 1;
+}
+
+INCLUDE_ASM(btlResultItemRender);

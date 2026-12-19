@@ -1,7 +1,22 @@
 #include "include_asm.h"
 #include "app/device/pakFileExt.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
+#include "app/event/evtFileCache.h"
 
-INCLUDE_ASM(pakFileLock); // __int64 pakFileLock(__int64 pak)
-INCLUDE_ASM(pakFileUnlock); // __int64 pakFileUnlock(__int64 pak)
-INCLUDE_ASM(evtListInit); // void evtListInit(evtListHead *, __int64)
-INCLUDE_ASM(evtListAppend); // void evtListAppend(evtListHead *, evtCacheNode *, __int64)
+INCLUDE_ASM(pakFileLock);
+INCLUDE_ASM(pakFileUnlock);
+#ifdef NON_MATCHING
+// 2/4 words differ
+void evtListInit(evtListHead *a0, s64 a1)
+{
+    a0->num = 0;
+    a0->pOwner = a1;
+    a0->pFirst = 0;
+    a0->pLast = 0;
+}
+
+#else
+INCLUDE_ASM(evtListInit);
+#endif
+
+INCLUDE_ASM(evtListAppend);

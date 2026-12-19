@@ -1,50 +1,74 @@
 #include "include_asm.h"
 #include "app/battle/gui/btlGuiDamage.h"
 
-INCLUDE_ASM(_ZN3btl6DamageC1EP9sprWork_s); // void btl::Damage::Damage(btl::Damage *this, sprWork_s *hSprite)
-INCLUDE_ASM(_ZN3btl6DamageD1Ev); // void btl::Damage::~Damage(btl::Damage *)
-INCLUDE_ASM(_ZN3btl6DamageD0Ev); // __int64 btl::Damage::~Damage(__int64 a1)
-INCLUDE_ASM(_ZN3btl6Damage10InitializeEv); // void btl::Damage::Initialize(btl::Damage *this)
-INCLUDE_ASM(_ZN3btl6Damage6SetHitEP12_VmathPoint3ibb); // void btl::Damage::SetHit(btl::Damage *, _DWORD *, int, char, char)
-INCLUDE_ASM(_ZN3btl6Damage12SetGaugeModeEv); // void btl::Damage::SetGaugeMode(btl::Damage *)
-INCLUDE_ASM(_ZN3btl6Damage15EnableGaugeAnimEv); // void btl::Damage::EnableGaugeAnim(btl::Damage *)
-INCLUDE_ASM(_ZN3btl6Damage9HideGaugeEv); // void btl::Damage::HideGauge(btl::Damage *)
-INCLUDE_ASM(_ZN3btl6Damage11SetSizeTypeEi); // void btl::Damage::SetSizeType(btl::Damage *, int)
-INCLUDE_ASM(btlGuiDamageSetCondition); // void btlGuiDamageSetCondition(btlGuiDamageCondition *, char)
-INCLUDE_ASM(_ZN3btl6Damage15SetScreenOffsetEff); // void btl::Damage::SetScreenOffset(btl::Damage *, float, float)
-INCLUDE_ASM(btlGuiDamageSetReady); // void btlGuiDamageSetReady(btlGuiDamageCondition *)
-INCLUDE_ASM(btlGuiDamageSetFlagCD); // void btlGuiDamageSetFlagCD(btlGuiDamageFlags *)
-INCLUDE_ASM(btlGuiDamageSetFlagCE); // void btlGuiDamageSetFlagCE(btlGuiDamageFlags *)
-INCLUDE_ASM(_ZN3btl6Damage12SetBadStatusEv); // void btl::Damage::SetBadStatus(btl::Damage *)
-INCLUDE_ASM(_ZN3btl6Damage10SetVisibleEc); // __int64 btl::Damage::SetVisible(btl::Damage *, char)
-INCLUDE_ASM(btlGuiDamageSetFlag105); // void btlGuiDamageSetFlag105(btlGuiDamageWork *)
-INCLUDE_ASM(_ZN3btl6Damage18EnableCriticalFlagEv); // void btl::Damage::EnableCriticalFlag(btl::Damage *)
-INCLUDE_ASM(_ZN3btl6Damage8SetDodgeEP12_VmathPoint3PNS_7PackageE); // __int64 btl::Damage::SetDodge(btl::Damage *, _DWORD *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6Damage7SetWeakEP12_VmathPoint3); // void btl::Damage::SetWeak(btl::Damage *, _DWORD *)
-INCLUDE_ASM(_ZN3btl6Damage8SetBlockEP12_VmathPoint3); // void btl::Damage::SetBlock(btl::Damage *, _DWORD *)
-INCLUDE_ASM(_ZN3btl6Damage11SetCriticalEP12_VmathPoint3); // void btl::Damage::SetCritical(btl::Damage *, _DWORD *)
-INCLUDE_ASM(_ZN3btl6Damage16SetCriticalModelEP12_VmathPoint3PNS_7PackageE); // __int64 btl::Damage::SetCriticalModel(btl::Damage *, _DWORD *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6Damage10SetScatterEP12_VmathPoint3); // float btl::Damage::SetScatter(btl::Damage *, _DWORD *)
-INCLUDE_ASM(_ZN3btl6Damage6UpdateEPNS_7PackageEf); // void btl::Damage::Update(btl::Damage *this, btl::Package *pkg, float deltaTime)
-INCLUDE_ASM(_ZN3btl6Damage6RenderEPNS_7PackageE); // void btl::Damage::Render(btl::Damage *this, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl6Damage14DamageRenderHPEPNS_7PackageE); // void btl::Damage::DamageRenderHP(btl::Damage *this, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl6Damage19DamageRenderDeadGunEPNS_7PackageE); // void btl::Damage::DamageRenderDeadGun(btl::Damage *this, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl6Damage17DamageRenderExtraEPNS_7PackageE); // __int64 btl::Damage::DamageRenderExtra(btl::Damage *, btlGuiDamageRenderPackageA *)
-INCLUDE_ASM(_ZN3btl6Damage15UpdateModelNodeEPN3gfw6CameraE); // __int64 btl::Damage::UpdateModelNode(btl::Damage *, gfw::Camera *)
-INCLUDE_ASM(_ZN3btl6Damage12DamageRenderEPNS_7PackageE); // void btl::Damage::DamageRender(btl::Damage *, btlGuiDamageRenderPackageB *)
-INCLUDE_ASM(_ZN3btl6Damage14CriticalRenderEPNS_7PackageE); // void btl::Damage::CriticalRender(btl::Damage *, btlGuiDamageRenderPackageB *)
-INCLUDE_ASM(_ZN3btl6Damage11BlockRenderEPNS_7PackageE); // __int64 btl::Damage::BlockRender(btl::Damage *, btlGuiDamageRenderPackageC *)
-INCLUDE_ASM(_ZN3btl6Damage21UpdateModelNodeScaledEPN3gfw6CameraE); // __int64 btl::Damage::UpdateModelNodeScaled(btl::Damage *, gfw::Camera *)
-INCLUDE_ASM(_ZN3btl6Damage10WeakRenderEPNS_7PackageE); // void btl::Damage::WeakRender(btl::Damage *, btlGuiDamageRenderPackageB *)
-INCLUDE_ASM(_ZN3btl6Damage12NumberRenderEPNS_7PackageE); // void btl::Damage::NumberRender(btl::Damage *, btlGuiDamageRenderPackageC *)
-INCLUDE_ASM(_ZN3btl6Damage11GaugeRenderEPNS_7PackageE); // void btl::Damage::GaugeRender(btl::Damage *, btlGuiDamageRenderPackageC *)
-INCLUDE_ASM(_ZN3btl6Damage21DamageRenderDeadSplitEPNS_7PackageE); // void btl::Damage::DamageRenderDeadSplit(btl::Damage *this, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl6Damage17SetSpriteVerticesEP22btlDamageSpriteCtx_tagP24btlDamageSpriteParam_tagP13btlPointF_tagPfP23btlDamageSpriteList_tagP24btlDamageSpriteState_tagif); // void btl::Damage::SetSpriteVertices(btl::Damage *, btlDamageSpriteCtx *, btlDamageSpriteParam *, btlPointF *, float *, btlDamageSpriteList *, btlDamageSpriteState *, int, float)
-INCLUDE_ASM(_ZN16btlNodeOwnerListD1Ev); // void btlNodeOwnerList::~btlNodeOwnerList(btlNodeOwnerListData *)
-INCLUDE_ASM(_ZN13btlNodeHandleD1Ev); // void btlNodeHandle::~btlNodeHandle(btlNodeHandleData *)
-INCLUDE_ASM(_ZN13btlNodeHandleD0Ev); // void btlNodeHandle::~btlNodeHandle(btlNodeHandleData *)
-INCLUDE_ASM(_ZN13btlNodeHandle7NewItemElll); // __int64 btlNodeHandle::NewItem(btlNodeHandle *this, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN13btlNodeHandle10DeleteItemEPv); // void btlNodeHandle::DeleteItem(btlNodeHandle *this, __int64 a2)
-INCLUDE_ASM(_ZN16btlNodeOwnerListD0Ev); // void btlNodeOwnerList::~btlNodeOwnerList(btlNodeOwnerListData *)
-INCLUDE_ASM(_ZN16btlNodeOwnerList7NewNodeElll); // __int64 btlNodeOwnerList::NewNode(btlNodeOwnerList *this, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN16btlNodeOwnerList8FreeNodeEPv); // void btlNodeOwnerList::FreeNode(btlNodeOwnerList *this, __int64 a2)
+INCLUDE_ASM(_ZN3btl6DamageC1EP9sprWork_s);
+INCLUDE_ASM(_ZN3btl6DamageD1Ev);
+INCLUDE_ASM(_ZN3btl6DamageD0Ev);
+INCLUDE_ASM(_ZN3btl6Damage10InitializeEv);
+INCLUDE_ASM(_ZN3btl6Damage6SetHitEP12_VmathPoint3ibb);
+INCLUDE_ASM(_ZN3btl6Damage12SetGaugeModeEv);
+void btl::Damage::EnableGaugeAnim()
+{
+    m_bInit = 1;
+}
+
+void btl::Damage::HideGauge()
+{
+    m_bGaugeHidden = 1;
+}
+
+void btl::Damage::SetSizeType(s32 a0)
+{
+    m_SizeType = a0;
+}
+
+void btlGuiDamageSetCondition(btlGuiDamageCondition *a0, char a1)
+{
+    a0->isEnabled = a1 & 1;
+}
+
+INCLUDE_ASM(_ZN3btl6Damage15SetScreenOffsetEff);
+INCLUDE_ASM(btlGuiDamageSetReady);
+INCLUDE_ASM(btlGuiDamageSetFlagCD);
+INCLUDE_ASM(btlGuiDamageSetFlagCE);
+INCLUDE_ASM(_ZN3btl6Damage12SetBadStatusEv);
+INCLUDE_ASM(_ZN3btl6Damage10SetVisibleEc);
+void btlGuiDamageSetFlag105(btlGuiDamageWork *a0)
+{
+    a0->bActive = 1;
+}
+
+void btl::Damage::EnableCriticalFlag()
+{
+    m_bDirty = 1;
+}
+
+INCLUDE_ASM(_ZN3btl6Damage8SetDodgeEP12_VmathPoint3PNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6Damage7SetWeakEP12_VmathPoint3);
+INCLUDE_ASM(_ZN3btl6Damage8SetBlockEP12_VmathPoint3);
+INCLUDE_ASM(_ZN3btl6Damage11SetCriticalEP12_VmathPoint3);
+INCLUDE_ASM(_ZN3btl6Damage16SetCriticalModelEP12_VmathPoint3PNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6Damage10SetScatterEP12_VmathPoint3);
+INCLUDE_ASM(_ZN3btl6Damage6UpdateEPNS_7PackageEf);
+INCLUDE_ASM(_ZN3btl6Damage6RenderEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6Damage14DamageRenderHPEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6Damage19DamageRenderDeadGunEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6Damage17DamageRenderExtraEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6Damage15UpdateModelNodeEPN3gfw6CameraE);
+INCLUDE_ASM(_ZN3btl6Damage12DamageRenderEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6Damage14CriticalRenderEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6Damage11BlockRenderEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6Damage21UpdateModelNodeScaledEPN3gfw6CameraE);
+INCLUDE_ASM(_ZN3btl6Damage10WeakRenderEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6Damage12NumberRenderEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6Damage11GaugeRenderEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6Damage21DamageRenderDeadSplitEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6Damage17SetSpriteVerticesEP22btlDamageSpriteCtx_tagP24btlDamageSpriteParam_tagP13btlPointF_tagPfP23btlDamageSpriteList_tagP24btlDamageSpriteState_tagif);
+INCLUDE_ASM(_ZN16btlNodeOwnerListD1Ev);
+INCLUDE_ASM(_ZN13btlNodeHandleD1Ev);
+INCLUDE_ASM(_ZN13btlNodeHandleD0Ev);
+INCLUDE_ASM(_ZN13btlNodeHandle7NewItemElll);
+INCLUDE_ASM(_ZN13btlNodeHandle10DeleteItemEPv);
+INCLUDE_ASM(_ZN16btlNodeOwnerListD0Ev);
+INCLUDE_ASM(_ZN16btlNodeOwnerList7NewNodeElll);
+INCLUDE_ASM(_ZN16btlNodeOwnerList8FreeNodeEPv);

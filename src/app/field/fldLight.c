@@ -1,25 +1,29 @@
 #include "include_asm.h"
 #include "app/field/fldLight.h"
 
-INCLUDE_ASM(fldLightSetAnim); // __int64 fldLightSetAnim(struct appResrcUnit *pUnit, unsigned int frame, float dt)
-INCLUDE_ASM(fldLightCtrlInit); // unsigned int *fldLightCtrlInit(fldLightCtrl_t *)
-INCLUDE_ASM(_ZN12fldLightCtrlD1Ev); // unsigned int *fldLightCtrl::~fldLightCtrl(fldLightCtrl *this)
-INCLUDE_ASM(fldLightFieldsRelease); // __int64 fldLightFieldsRelease(struct fldLightFields *pFields)
-INCLUDE_ASM(fldLightDelete); // unsigned int *fldLightDelete(fldLightCtrl *this)
-INCLUDE_ASM(fldInputUpdateSlots); // __int64 fldInputUpdateSlots(fldInputSlots *pInput)
-INCLUDE_ASM(fldLightCtrlSetEnable); // void fldLightCtrlSetEnable(unsigned int *, char)
-INCLUDE_ASM(fldLightInputsSetEnable); // void fldLightInputsSetEnable(fldMenuInputSet *, char)
-INCLUDE_ASM(fldLightCtrlSetInputs); // gfdTask *fldLightCtrlSetInputs(fldLightInputMask *)
-INCLUDE_ASM(fldLightCtrlStart); // gfdTask *fldLightCtrlStart(unsigned __int8, unsigned __int8, int)
-INCLUDE_ASM(fldMenuTaskMain); // __int64 fldMenuTaskMain(gfdTask *a1)
-INCLUDE_ASM(fldScrResrcTaskDestroy); // _UNKNOWN **fldScrResrcTaskDestroy(gfdTask *)
-INCLUDE_ASM(fldScrLightCtrlIsOver); // bool fldScrLightCtrlIsOver(gfdTask *a1)
-INCLUDE_ASM(fldScrLightCtrlGetValue); // __int64 fldScrLightCtrlGetValue(gfdTask *a1)
-INCLUDE_ASM(fldLightCtrlSetReady); // void fldLightCtrlSetReady(fldLightCtrlHandle *)
-INCLUDE_ASM(fldLightAddAnim); // gfdAnimController *fldLightAddAnim(unsigned __int16 a1, unsigned __int8 a2, unsigned __int8 a3, int a4)
-INCLUDE_ASM(fldLightFindAnimUid); // __int64 fldLightFindAnimUid(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldLightGroupSetAnim); // void fldLightGroupSetAnim(unsigned __int8 group, int frame)
-INCLUDE_ASM(fldLightAddSource); // fldMainWork_t *fldLightAddSource(unsigned __int16 a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(fldLightSetParams); // fldMainWork_t *fldLightSetParams(int a1, int a2, int a3)
-INCLUDE_ASM(fldLightGetTaskHead); // __int64 fldLightGetTaskHead()
-INCLUDE_ASM(fldLightCameraInterp); // void fldLightCameraInterp(fldMenuIcon *, char, char)
+INCLUDE_ASM(fldLightSetAnim);
+INCLUDE_ASM(fldLightCtrlInit);
+INCLUDE_ASM(_ZN12fldLightCtrlD1Ev);
+INCLUDE_ASM(fldLightFieldsRelease);
+INCLUDE_ASM(fldLightDelete);
+INCLUDE_ASM(fldInputUpdateSlots);
+INCLUDE_ASM(fldLightCtrlSetEnable);
+INCLUDE_ASM(fldLightInputsSetEnable);
+INCLUDE_ASM(fldLightCtrlSetInputs);
+INCLUDE_ASM(fldLightCtrlStart);
+INCLUDE_ASM(fldMenuTaskMain);
+INCLUDE_ASM(fldScrResrcTaskDestroy);
+INCLUDE_ASM(fldScrLightCtrlIsOver);
+INCLUDE_ASM(fldScrLightCtrlGetValue);
+void fldLightCtrlSetReady(fldLightCtrlHandle *a0)
+{
+    a0->pExtra->flags |= 1;
+}
+
+INCLUDE_ASM(fldLightAddAnim);
+INCLUDE_ASM(fldLightFindAnimUid);
+INCLUDE_ASM(fldLightGroupSetAnim);
+INCLUDE_ASM(fldLightAddSource);
+INCLUDE_ASM(fldLightSetParams);
+INCLUDE_ASM(fldLightGetTaskHead);
+INCLUDE_ASM(fldLightCameraInterp);

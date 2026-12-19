@@ -1,10 +1,24 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLDirectionalParticle.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLParticle.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLBehavior.h"
 
-INCLUDE_ASM(gfdEPLDirectionalParticleCreate); // gfdEPLParticle *gfdEPLDirectionalParticleCreate(unsigned int type, gfdEPLDirectionalParticleParams *)
-INCLUDE_ASM(gfdEPLDirectionalParticleRelease); // __int64 gfdEPLDirectionalParticleRelease(gfdEPLParticle *)
-INCLUDE_ASM(gfdEPLDirectionalParticleClone); // gfdEPLParticle *gfdEPLDirectionalParticleClone(gfdEPLParticle *pSrc)
-INCLUDE_ASM(gfdEPLDirectionalParticleCreateResource); // __int64 gfdEPLDirectionalParticleCreateResource(gfdEPLParticle *)
-INCLUDE_ASM(gfdEPLDirectionalParticleRender); // void gfdEPLDirectionalParticleRender(unsigned int prioGrp, gfdEPLParticle *pParticle)
-INCLUDE_ASM(gfdEPLDirectionalParticleSetAsset); // void gfdEPLDirectionalParticleSetAsset(gfdEPLParticle *pParticle, gfdAsset *pAsset, unsigned int slot)
-INCLUDE_ASM(gfdEPLDirectionalParticleStreamRead); // gfdEPLParticle *gfdEPLDirectionalParticleStreamRead(gfdStream *)
+INCLUDE_ASM(gfdEPLDirectionalParticleCreate);
+INCLUDE_ASM(gfdEPLDirectionalParticleRelease);
+INCLUDE_ASM(gfdEPLDirectionalParticleClone);
+INCLUDE_ASM(gfdEPLDirectionalParticleCreateResource);
+INCLUDE_ASM(gfdEPLDirectionalParticleRender);
+void gfdEPLDirectionalParticleSetAsset(gfdEPLParticle *pParticle, gfdAsset *pAsset, u32 slot)
+{
+    if (pParticle->material != NULL) {
+        gfdEPLMaterialRelease((gfdAsset **)pParticle->material);
+        pParticle->material = NULL;
+    }
+    if (pAsset != NULL) {
+        pParticle->material = (gfdEPLParticle_tag_18_t *)gfdEPLMaterialCreate(pAsset);
+        gfdEPLDirectionalParticleCreateResource(pParticle);
+    }
+}
+
+INCLUDE_ASM(gfdEPLDirectionalParticleStreamRead);

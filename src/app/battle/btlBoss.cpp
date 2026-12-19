@@ -1,16 +1,63 @@
 #include "include_asm.h"
 #include "app/battle/btlBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
-INCLUDE_ASM(_ZN3btl4Boss12HoldUpResultEPNS_7PackageEj); // void btl::Boss::HoldUpResult(__int64)
-INCLUDE_ASM(_ZN3btl4Boss9CrossfadeEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // void btl::Boss::Crossfade(__int64)
-INCLUDE_ASM(_ZN3btl4Boss15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf); // void btl::Boss::CalculateCamera(__int64)
-INCLUDE_ASM(_ZN3btl4Boss18GetCameraCollisionEPNS_8CylinderEPNS_7PackageEPKNS_4UnitE); // void btl::Boss::GetCameraCollision(__int64)
-INCLUDE_ASM(_ZN3btl4Boss27ConvertCameraInvisibleFlagsEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEj); // __int64 btl::Boss::ConvertCameraInvisibleFlags()
-INCLUDE_ASM(_ZN3btl4Boss14UpdateLocationEPN3gfw6Point3EPNS1_4Vec3EPNS_7PackageEPNS_4UnitEf); // __int64 btl::Boss::UpdateLocation()
-INCLUDE_ASM(_ZN3btl4Boss15IsAttackMovableEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEE); // void btl::Boss::IsAttackMovable(__int64)
-INCLUDE_ASM(_ZN3btl4Boss16GetFormationDataERNS_13FormationDataEPNS_7PackageEst); // void btl::Boss::GetFormationData(__int64)
-INCLUDE_ASM(_ZN3btl4Boss16GetCollisionTypeEPNS_7PackageEPNS_6ActionEi); // __int64 btl::Boss::GetCollisionType()
-INCLUDE_ASM(_ZN3btl4Boss19AffectSkillEfficacyEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEPK20datSkillEfficacy_tagj); // __int64 btl::Boss::AffectSkillEfficacy(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN3btl4Boss9IsVictoryEPNS_7PackageE); // double btl::Boss::IsVictory()
-INCLUDE_ASM(_ZN3btl4Boss8IsResultEPNS_7PackageE); // __int64 btl::Boss::IsResult()
-INCLUDE_ASM(_ZN3btl4Boss23PlayInfoSupport_CommandEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEE); // __int64 btl::Boss::PlayInfoSupport_Command()
+void btl::Boss::HoldUpResult(btl::Package *a0, u32 a1)
+{
+}
+
+void btl::Boss::Crossfade(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2)
+{
+}
+
+void btl::Boss::CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2)
+{
+}
+
+void btl::Boss::GetCameraCollision(btl::Cylinder *a0, btl::Package *a1, btl::Unit const*a2)
+{
+}
+
+s64 btl::Boss::ConvertCameraInvisibleFlags(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u32 a2)
+{
+    return 1;
+}
+
+INCLUDE_ASM(_ZN3btl4Boss14UpdateLocationEPN3gfw6Point3EPNS1_4Vec3EPNS_7PackageEPNS_4UnitEf);
+void btl::Boss::IsAttackMovable(btl::Package *a0, gfw::SmartPointer<btl::Action> a1)
+{
+}
+
+void btl::Boss::GetFormationData(btl::FormationData &a0, btl::Package *a1, s16 a2, u16 a3)
+{
+}
+
+s64 btl::Boss::GetCollisionType(btl::Package *a0, btl::Action *a1, s32 a2)
+{
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 btl::Boss::AffectSkillEfficacy(btl::Package *a1, gfw::SmartPointer<btl::Action> a2, datSkillEfficacy const*a3, u32 a4)
+{
+    return a4;
+}
+
+#else
+INCLUDE_ASM(_ZN3btl4Boss19AffectSkillEfficacyEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEPK20datSkillEfficacy_tagj);
+#endif
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+f64 btl::Boss::IsVictory(btl::Package *a0)
+{
+    return 0;
+}
+
+#else
+INCLUDE_ASM(_ZN3btl4Boss9IsVictoryEPNS_7PackageE);
+#endif
+
+INCLUDE_ASM(_ZN3btl4Boss8IsResultEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4Boss23PlayInfoSupport_CommandEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEE);

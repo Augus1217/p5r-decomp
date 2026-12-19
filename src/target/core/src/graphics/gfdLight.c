@@ -1,38 +1,106 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdLight.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
-INCLUDE_ASM(gfdLightCreate); // gfdLight *gfdLightCreate(unsigned int type)
-INCLUDE_ASM(gfdLightSetAmbientFromElems); // void gfdLightSetAmbientFromElems(gfdLight *pLight, float r, float g, float b, float a)
-INCLUDE_ASM(gfdLightSetDiffuseFromElems); // void gfdLightSetDiffuseFromElems(gfdLight *pLight, float r, float g, float b, float a)
-INCLUDE_ASM(gfdLightSetSpecularFromElems); // void gfdLightSetSpecularFromElems(gfdLight *pLight, float r, float g, float b, float a)
-INCLUDE_ASM(gfdLightReleaseDelayed); // void gfdLightReleaseDelayed(gfdLight *pLight)
-INCLUDE_ASM(gfdLightRelease); // __int64 gfdLightRelease(gfdLight *)
-INCLUDE_ASM(gfdLightClone); // gfdLight *gfdLightClone(gfdLight *pSrc)
-INCLUDE_ASM(gfdLightGetState); // __int64 gfdLightGetState(gfdLightSlot *)
-INCLUDE_ASM(gfdLightSetNode); // void gfdLightSetNode(gfdLight *pLight, gfdNode *pNode)
-INCLUDE_ASM(gfdLightEnable); // void gfdLightEnable(gfdLight *pLight, char enable)
-INCLUDE_ASM(gfdLightGetEnable); // char gfdLightGetEnable(gfdLight *pLight)
-INCLUDE_ASM(gfdLightBind); // void gfdLightBind(unsigned int prio, unsigned int index, gfdLight *pLight)
-INCLUDE_ASM(gfdLightCopy); // __n128 gfdLightCopy(gfdLight *, gfdLight *)
-INCLUDE_ASM(gfdLightUploadConstant); // void gfdLightUploadConstant(__int64, gfdLightConstant *)
-INCLUDE_ASM(gfdLightSetCulled); // void gfdLightSetCulled(gfdLight *pLight, char cull)
-INCLUDE_ASM(gfdLightSetAmbient); // __int64 gfdLightSetAmbient(gfdLight *, gfdRGBAFloat *)
-INCLUDE_ASM(gfdLightSetDirection_0); // __int64 gfdLightSetDirection_0(gfdLight *, _VmathVector3 *)
-INCLUDE_ASM(gfdLightSetDiffuse); // __int64 gfdLightSetDiffuse(gfdLight *, gfdRGBAFloat *)
-INCLUDE_ASM(gfdLightSetSpecular); // __int64 gfdLightSetSpecular(gfdLight *, gfdRGBAFloat *)
-INCLUDE_ASM(gfdLightSetDirectionFromElems); // void gfdLightSetDirectionFromElems(gfdLight *pLight, float x, float y, float z)
-INCLUDE_ASM(gfdLightSetRange); // void gfdLightSetRange(gfdLightState *, float)
-INCLUDE_ASM(gfdLightSetAlpha); // void gfdLightSetAlpha(gfdLightObject *, float)
-INCLUDE_ASM(gfdLightStreamRead); // gfdLight *gfdLightStreamRead(gfdStream *pStream)
-INCLUDE_ASM(gfdLightStreamWrite); // __int64 gfdLightStreamWrite(gfdStream *, gfdLight *)
-INCLUDE_ASM(gfdLightInvertMatrix); // void gfdLightInvertMatrix(gfdLightInverseMatrix *, gfdLightMatrix *)
-INCLUDE_ASM(gfdLightMultiplyMatrix); // void gfdLightMultiplyMatrix(gfdLightInverseMatrix *, gfdLightInverseMatrix *, gfdLightMatrix *)
-INCLUDE_ASM(gfdLightMakeShadowMapLiSPSM); // void gfdLightMakeShadowMapLiSPSM(float *, resrcCamInfoMatrix2 *, float *, resrcCamInfoVec3 *, float, float, float, float, float, float)
-INCLUDE_ASM(gfdLightComputeFrustumCorners); // float gfdLightComputeFrustumCorners(gfdLightFrustumCorners *, gfdLightViewMatrix *, float, float, float, float)
-INCLUDE_ASM(gfdLightAddRef); // unsigned int gfdLightAddRef(gfdLight *pLight)
-INCLUDE_ASM(gfdLightContainerCreate); // gfdMeshLightContainer_t *gfdLightContainerCreate(void)
-INCLUDE_ASM(gfdLightContainerRelease); // __int64 gfdLightContainerRelease(gfdMeshLightContainer_t *)
-INCLUDE_ASM(gfdLightContainerSet); // void gfdLightContainerSet(gfdMeshLightContainer_t *pContainer, unsigned int index, gfdLight *pLight)
-INCLUDE_ASM(gfdLightContainerGet); // gfdLight *gfdLightContainerGet(__int64, unsigned int)
-INCLUDE_ASM(gfdLightContainerAddRef); // int gfdLightContainerAddRef(gfdMeshLightContainer_t *pContainer)
-INCLUDE_ASM(gfdLightDestroy); // void gfdLightDestroy(gfdLight *pLight)
+INCLUDE_ASM(gfdLightCreate);
+void gfdLightSetAmbientFromElems(gfdLight *pLight, f32 r, f32 g, f32 b, f32 a)
+{
+    pLight->ambient.r = r;
+    pLight->ambient.g = g;
+    pLight->ambient.b = b;
+    pLight->ambient.a = a;
+}
+
+INCLUDE_ASM(gfdLightSetDiffuseFromElems);
+INCLUDE_ASM(gfdLightSetSpecularFromElems);
+INCLUDE_ASM(gfdLightReleaseDelayed);
+INCLUDE_ASM(gfdLightRelease);
+INCLUDE_ASM(gfdLightClone);
+s64 gfdLightGetState(gfdLightSlot *a0)
+{
+    return a0->slotKey;
+}
+
+INCLUDE_ASM(gfdLightSetNode);
+void gfdLightEnable(gfdLight *pLight, char enable)
+{
+    pLight->flags = (pLight->flags & ~1) | (enable & 1);
+}
+
+INCLUDE_ASM(gfdLightGetEnable);
+INCLUDE_ASM(gfdLightBind);
+INCLUDE_ASM(gfdLightCopy);
+INCLUDE_ASM(gfdLightUploadConstant);
+INCLUDE_ASM(gfdLightSetCulled);
+#ifdef NON_MATCHING
+// 3/3 words differ
+s64 gfdLightSetAmbient(gfdLight *a0, gfdRGBAFloat *a1)
+{
+    a0->ambient.r = a1->r;
+    a0->ambient.g = a1->g;
+    a0->ambient.b = a1->b;
+    a0->ambient.a = a1->a;
+    return (s64)a0;
+}
+
+#else
+INCLUDE_ASM(gfdLightSetAmbient);
+#endif
+
+#ifdef NON_MATCHING
+// 3/3 words differ
+s64 gfdLightSetDirection_0(gfdLight *a0, _VmathVector3 *a1)
+{
+    a0->specular = *(gfdRGBAFloat *)a1;
+    return (s64)a0;
+}
+
+#else
+INCLUDE_ASM(gfdLightSetDirection_0);
+#endif
+
+#ifdef NON_MATCHING
+// 3/3 words differ
+s64 gfdLightSetDiffuse(gfdLight *a0, gfdRGBAFloat *a1)
+{
+    a0->diffuse = *a1;
+    return (s64)a0;
+}
+
+#else
+INCLUDE_ASM(gfdLightSetDiffuse);
+#endif
+
+INCLUDE_ASM(gfdLightSetSpecular);
+INCLUDE_ASM(gfdLightSetDirectionFromElems);
+void gfdLightSetRange(gfdLightState *a0, f32 a1)
+{
+    a0->range = a1;
+}
+
+void gfdLightSetAlpha(gfdLightObject *a0, f32 a1)
+{
+    a0->range = a1;
+}
+
+INCLUDE_ASM(gfdLightStreamRead);
+INCLUDE_ASM(gfdLightStreamWrite);
+INCLUDE_ASM(gfdLightInvertMatrix);
+INCLUDE_ASM(gfdLightMultiplyMatrix);
+INCLUDE_ASM(gfdLightMakeShadowMapLiSPSM);
+INCLUDE_ASM(gfdLightComputeFrustumCorners);
+u32 gfdLightAddRef(gfdLight *pLight)
+{
+    return gfdAtomicIncrement(&pLight->ref.count);
+}
+
+INCLUDE_ASM(gfdLightContainerCreate);
+INCLUDE_ASM(gfdLightContainerRelease);
+INCLUDE_ASM(gfdLightContainerSet);
+INCLUDE_ASM(gfdLightContainerGet);
+s32 gfdLightContainerAddRef(gfdMeshLightContainer_t *pContainer)
+{
+    return gfdAtomicIncrement(&pContainer->ref.count);
+}
+
+INCLUDE_ASM(gfdLightDestroy);

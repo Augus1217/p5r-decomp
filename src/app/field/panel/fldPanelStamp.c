@@ -1,62 +1,99 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelStamp.h"
 
-INCLUDE_ASM(fldPanelStampGetSize); // __int64 fldPanelStampGetSize(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldPanelStampGetCount); // void fldPanelStampGetCount(__int64, int, __int16)
-INCLUDE_ASM(fldPanelStampTableGetEntry); // void fldPanelStampTableGetEntry(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldPanelStampTableInit); // __int64 fldPanelStampTableInit(gameSlotPool *, __int64)
-INCLUDE_ASM(fldPanelStampTableCopy); // void fldPanelStampTableCopy(__int64, __int64)
-INCLUDE_ASM(fldPanelStampTableLoad); // __int64 fldPanelStampTableLoad(gameSlotPool *, __int64)
-INCLUDE_ASM(fldPanelStampTableFree); // void fldPanelStampTableFree(__int64, __int64)
-INCLUDE_ASM(fldPanelStampTableSave); // __int64 fldPanelStampTableSave(__int64 a1)
-INCLUDE_ASM(fldPanelStampTableUpdate); // __int64 fldPanelStampTableUpdate(__int64 a1)
-INCLUDE_ASM(fldPanelStampTableRebuild); // __int64 fldPanelStampTableRebuild(gameSlotPool *)
-INCLUDE_ASM(appInputCompareState); // __int64 appInputCompareState(__int64, void *)
-INCLUDE_ASM(appInputCheckAllUnbound); // __int64 appInputCheckAllUnbound(__int64 a1)
-INCLUDE_ASM(appInputInitDefaultTable); // void appInputInitDefaultTable()
-INCLUDE_ASM(_ZN14gameDialogBaseC1El); // void gameDialogBase::gameDialogBase(gameDialogBase *, __int64)
-INCLUDE_ASM(_ZN14gameDialogBaseD1Ev); // __int64 gameDialogBase::~gameDialogBase(gameDialogBase *this)
-INCLUDE_ASM(_ZN14gameDialogBaseD0Ev); // void gameDialogBase::~gameDialogBase(gameDialogBase *this)
-INCLUDE_ASM(PadDisconnectedDialogInitialize); // __int64 PadDisconnectedDialogInitialize()
-INCLUDE_ASM(appMenuTaskUpdate); // __int64 appMenuTaskUpdate(long double a1)
-INCLUDE_ASM(appMenuTaskDestroy); // __int64 appMenuTaskDestroy()
-INCLUDE_ASM(PadDisconnectedDialogCheckPads); // __int64 __usercall PadDisconnectedDialogCheckPads(appPadDisconnectedState *a1, fldTaskEvent *a2, __int64 a3)
-INCLUDE_ASM(_ZN14gameDialogMenuD1Ev); // __int64 gameDialogMenu::~gameDialogMenu(gameDialogMenu *)
-INCLUDE_ASM(_ZN14gameDialogMenuD0Ev); // __int64 gameDialogMenu::~gameDialogMenu(gameDialogMenu *)
-INCLUDE_ASM(_ZN14gameDialogMenu8ActivateEf); // __int64 gameDialogMenu::Activate(gameDialogMenu *this, float a2)
-INCLUDE_ASM(_ZN14gameDialogMenu10DeactivateEf); // __int64 gameDialogMenu::Deactivate(gameDialogMenu *this, float a2)
-INCLUDE_ASM(appMenuTaskStart); // __int64 appMenuTaskStart()
-INCLUDE_ASM(appRenderFlagTaskEvent); // void __usercall appRenderFlagTaskEvent(int *a1, __int64 *a2, __int64 a3)
-INCLUDE_ASM(appAppletThreadTaskEvent); // __int64 __usercall appAppletThreadTaskEvent(void *a1, fldTaskEvent *a2, __int64 a3)
-INCLUDE_ASM(appRenderFlagClearTaskEvent); // void __usercall appRenderFlagClearTaskEvent(int *a1, __int64 *a2, __int64 a3)
-INCLUDE_ASM(PadDisconnectedDialogCreate); // _QWORD *PadDisconnectedDialogCreate(resrcMeshCmdSlot *)
-INCLUDE_ASM(hidControllerSupportShow); // void hidControllerSupportShow(utlDecodeJob *)
-INCLUDE_ASM(gameCallMemberFuncPtr); // __int64 gameCallMemberFuncPtr(__int64, char **, void *)
-INCLUDE_ASM(sprInputPadMaskToButtonId); // __int64 sprInputPadMaskToButtonId(__int64 a1)
-INCLUDE_ASM(itfButtonGuideGetIconId); // __int64 itfButtonGuideGetIconId(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfButtonGuideGetMaskIconId); // __int64 itfButtonGuideGetMaskIconId(__int64 a1, __int64 a2)
-INCLUDE_ASM(appButtonGuideUpdateSpriteFlags); // __int64 appButtonGuideUpdateSpriteFlags(appButtonGuideSprites *, appButtonGuideBase *)
-INCLUDE_ASM(fldPanelStampEntryUpdate); // __int64 fldPanelStampEntryUpdate(fldModelSlotLink *)
-INCLUDE_ASM(fldCameraInputGetState); // __int64 fldCameraInputGetState(fldRainBlockList *)
-INCLUDE_ASM(appButtonGuideCreate); // void appButtonGuideCreate()
-INCLUDE_ASM(appButtonGuideDestroy); // __int64 appButtonGuideDestroy()
-INCLUDE_ASM(appButtonGuideClearFlag); // void appButtonGuideClearFlag()
-INCLUDE_ASM(appCameraInputSetFlag); // void appCameraInputSetFlag()
-INCLUDE_ASM(appStubNop); // void appStubNop(__int64)
-INCLUDE_ASM(appButtonGuideUpdate); // __int64 appButtonGuideUpdate()
-INCLUDE_ASM(_ZN21gamePeripheralManagerC1EP17gameAllocator_tag); // __int64 gamePeripheralManager::gamePeripheralManager(appDataLayout *, gamePeripheralAllocator *)
-INCLUDE_ASM(fldCameraInputCtxCallDefault); // __int64 fldCameraInputCtxCallDefault()
-INCLUDE_ASM(_ZN7appDataD1Ev); // unsigned int *appData::~appData(appDataLayout *)
-INCLUDE_ASM(_ZN7appData6DeleteEv); // unsigned int *appData::Delete(appData *this)
-INCLUDE_ASM(padCheckInputBit); // bool padCheckInputBit(void *pad, int bit)
-INCLUDE_ASM(padDataCheckHold); // __int64 padDataCheckHold(__int64, int)
-INCLUDE_ASM(padDataCheckTrigger); // __int64 padDataCheckTrigger(__int64, int)
-INCLUDE_ASM(fldGameDataGetMonotoneLevel); // __int64 fldGameDataGetMonotoneLevel(fldGameData_t *)
-INCLUDE_ASM(fldGameDataGetMonotoneFade); // __int64 fldGameDataGetMonotoneFade(fldGameData_t *)
-INCLUDE_ASM(padDataGetAxisX); // __int64 padDataGetAxisX(__int64)
-INCLUDE_ASM(padDataGetAxisY); // __int64 padDataGetAxisY(__int64)
-INCLUDE_ASM(itfButtonGuideIconsLoad); // __int64 itfButtonGuideIconsLoad(itfButtonGuideIconSet *)
-INCLUDE_ASM(fldModelSlotGetId); // __int64 fldModelSlotGetId(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldModelSlotLinkGetResId); // __int64 fldModelSlotLinkGetResId(fldModelSlotLink *, int)
-INCLUDE_ASM(gfdGetAppObject); // sub_CE159C_ret_t *gfdGetAppObject(gfdAppCtx *, int)
-INCLUDE_ASM(fldPanelStampEntryInit); // __int64 fldPanelStampEntryInit(fldModelSlotLink *)
+INCLUDE_ASM(fldPanelStampGetSize);
+INCLUDE_ASM(fldPanelStampGetCount);
+INCLUDE_ASM(fldPanelStampTableGetEntry);
+INCLUDE_ASM(fldPanelStampTableInit);
+INCLUDE_ASM(fldPanelStampTableCopy);
+INCLUDE_ASM(fldPanelStampTableLoad);
+INCLUDE_ASM(fldPanelStampTableFree);
+INCLUDE_ASM(fldPanelStampTableSave);
+INCLUDE_ASM(fldPanelStampTableUpdate);
+INCLUDE_ASM(fldPanelStampTableRebuild);
+INCLUDE_ASM(appInputCompareState);
+INCLUDE_ASM(appInputCheckAllUnbound);
+INCLUDE_ASM(appInputInitDefaultTable);
+INCLUDE_ASM(_ZN14gameDialogBaseC1El);
+INCLUDE_ASM(_ZN14gameDialogBaseD1Ev);
+INCLUDE_ASM(_ZN14gameDialogBaseD0Ev);
+INCLUDE_ASM(PadDisconnectedDialogInitialize);
+INCLUDE_ASM(appMenuTaskUpdate);
+INCLUDE_ASM(appMenuTaskDestroy);
+INCLUDE_ASM(PadDisconnectedDialogCheckPads);
+INCLUDE_ASM(_ZN14gameDialogMenuD1Ev);
+INCLUDE_ASM(_ZN14gameDialogMenuD0Ev);
+INCLUDE_ASM(_ZN14gameDialogMenu8ActivateEf);
+INCLUDE_ASM(_ZN14gameDialogMenu10DeactivateEf);
+INCLUDE_ASM(appMenuTaskStart);
+INCLUDE_ASM(appRenderFlagTaskEvent);
+INCLUDE_ASM(appAppletThreadTaskEvent);
+INCLUDE_ASM(appRenderFlagClearTaskEvent);
+INCLUDE_ASM(PadDisconnectedDialogCreate);
+INCLUDE_ASM(hidControllerSupportShow);
+INCLUDE_ASM(gameCallMemberFuncPtr);
+INCLUDE_ASM(sprInputPadMaskToButtonId);
+INCLUDE_ASM(itfButtonGuideGetIconId);
+INCLUDE_ASM(itfButtonGuideGetMaskIconId);
+INCLUDE_ASM(appButtonGuideUpdateSpriteFlags);
+s64 fldPanelStampEntryUpdate(fldModelSlotLink *a0)
+{
+    return a0->pNext;
+}
+
+INCLUDE_ASM(fldCameraInputGetState);
+INCLUDE_ASM(appButtonGuideCreate);
+INCLUDE_ASM(appButtonGuideDestroy);
+INCLUDE_ASM(appButtonGuideClearFlag);
+INCLUDE_ASM(appCameraInputSetFlag);
+INCLUDE_ASM(appStubNop);
+INCLUDE_ASM(appButtonGuideUpdate);
+INCLUDE_ASM(_ZN21gamePeripheralManagerC1EP17gameAllocator_tag);
+INCLUDE_ASM(fldCameraInputCtxCallDefault);
+INCLUDE_ASM(_ZN7appDataD1Ev);
+INCLUDE_ASM(_ZN7appData6DeleteEv);
+INCLUDE_ASM(padCheckInputBit);
+INCLUDE_ASM(padDataCheckHold);
+INCLUDE_ASM(padDataCheckTrigger);
+s64 fldGameDataGetMonotoneLevel(fldGameData_t *a0)
+{
+    if (a0->isEnabled) {
+        return ((u8 *)a0->pFlags)[109];
+    }
+    return 128;
+}
+
+s64 fldGameDataGetMonotoneFade(fldGameData_t *a0)
+{
+    if (a0->isEnabled) {
+        return ((u8 *)a0->pFlags)[110];
+    }
+    return 128;
+}
+
+s64 padDataGetAxisX(s64 a0)
+{
+    fldGameData_t *pad = (fldGameData_t *)a0;
+    if (pad->isEnabled) {
+        return ((u8 *)pad->pFlags)[111];
+    }
+    return 128;
+}
+
+s64 padDataGetAxisY(s64 a0)
+{
+    fldGameData_t *pad = (fldGameData_t *)a0;
+    if (pad->isEnabled) {
+        return ((u8 *)pad->pFlags)[112];
+    }
+    return 128;
+}
+
+INCLUDE_ASM(itfButtonGuideIconsLoad);
+INCLUDE_ASM(fldModelSlotGetId);
+INCLUDE_ASM(fldModelSlotLinkGetResId);
+INCLUDE_ASM(gfdGetAppObject);
+s64 fldPanelStampEntryInit(fldModelSlotLink *a0)
+{
+    return a0->pNext;
+}

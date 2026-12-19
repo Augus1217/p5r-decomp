@@ -1,10 +1,34 @@
 #include "include_asm.h"
 #include "app/battle/result/btlResultBonusPs.h"
+#include "app/battle/result/btlResultData.h"
+#include "app/battle/result/btlResultRenderMisc.h"
+#include "app/shared/shdPersona.h"
 
-INCLUDE_ASM(btlResultBonusPsStart); // __int64 btlResultBonusPsStart(gfdTask *)
-INCLUDE_ASM(btlResultBonusPs_run_update); // __int64 btlResultBonusPs_run_update(btlResultBonusPsUpdateArg *, float a2, __int64 a3, char *a4, __int64 a5)
-INCLUDE_ASM(btlResultBonusPsFreeWork); // __int64 btlResultBonusPsFreeWork(gfdTask *)
-INCLUDE_ASM(btlResultBonusSetPhase); // void btlResultBonusSetPhase(btlResultExitContext *)
-INCLUDE_ASM(btlResultBonusIsHidden); // __int64 btlResultBonusIsHidden(btlResultBonusStateArg *)
-INCLUDE_ASM(btlResultBonusPsRender); // void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *)
-INCLUDE_ASM(btlResultAddEvent); // _DWORD *btlResultAddEvent(btlResultData_t *, int)
+INCLUDE_ASM(btlResultBonusPsStart);
+INCLUDE_ASM(btlResultBonusPs_run_update);
+INCLUDE_ASM(btlResultBonusPsFreeWork);
+INCLUDE_ASM(btlResultBonusSetPhase);
+INCLUDE_ASM(btlResultBonusIsHidden);
+#ifdef NON_MATCHING
+// 11/23 words differ
+void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *a1)
+{
+    gfdRect rect;
+
+    if ((~a1->flags & 0x14) == 0 && a1->pDrawWork && shdResultChkReady()) {
+        rect.x = 0.0f;
+        rect.y = 0.0f;
+        rect.w = 1280.0f;
+        rect.h = 720.0f;
+        btlResultRenderColorBoxEx(&rect, 0.0L, 0x500AC8FF);
+    }
+}
+#else
+INCLUDE_ASM(btlResultBonusPsRender);
+#endif
+
+u32 *btlResultAddEvent(btlResultData_t *a0, s32 a1)
+{
+    a0->event |= a1;
+    return &a0->event;
+}

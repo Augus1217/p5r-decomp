@@ -1,35 +1,52 @@
 #include "include_asm.h"
 #include "app/field/fldMapSwap.h"
+#include "app/system/shared/shdFile.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
-INCLUDE_ASM(fldMapTableValueGet); // __int64 fldMapTableValueGet(__int64 a1)
-INCLUDE_ASM(fldMapGetLocalTableValue); // __int64 fldMapGetLocalTableValue(__int64 a1)
-INCLUDE_ASM(fldMapGetNpcRefId); // __int64 fldMapGetNpcRefId(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldMapGetEntryRecord); // __int64 fldMapGetEntryRecord(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldMapGetNpcRefFlag); // __int64 fldMapGetNpcRefFlag(__int16, __int16)
-INCLUDE_ASM(fldMapGetNpcRefValue); // __int64 fldMapGetNpcRefValue(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfStartTutorialMain); // __int64 itfStartTutorialMain(gfdTask *, __int16, __int16)
-INCLUDE_ASM(itfMesManagerLoadTask); // __int64 itfMesManagerLoadTask(gfdTask *)
-INCLUDE_ASM(itfFreeTutorialMain); // __int64 itfFreeTutorialMain(gfdTask *)
-INCLUDE_ASM(itfIsTutorialMainEnded); // __int64 itfIsTutorialMainEnded()
-INCLUDE_ASM(itfMesManagerGetTutorialRight); // __int64 itfMesManagerGetTutorialRight()
-INCLUDE_ASM(itfMesManagerGetTutorialLeft); // __int64 itfMesManagerGetTutorialLeft()
-INCLUDE_ASM(itfNextIdSet); // void itfNextIdSet(__int64)
-INCLUDE_ASM(itfNextIdAlloc); // __int64 itfNextIdAlloc()
-INCLUDE_ASM(fclScript_CALL_TUTORIAL); // __int64 fclScript_CALL_TUTORIAL()
-INCLUDE_ASM(itfTutorialStart); // __int64 itfTutorialStart(gfdTask *, unsigned int)
-INCLUDE_ASM(fldSwapWordPairA); // unsigned int *fldSwapWordPairA(unsigned int *result)
-INCLUDE_ASM(fldMapPosSwapA); // unsigned __int16 *fldMapPosSwapA(fldMapPos_t *)
-INCLUDE_ASM(fldSwapWordPairB); // unsigned int *fldSwapWordPairB(unsigned int *result)
-INCLUDE_ASM(fldMapPosSwapB); // unsigned __int16 *fldMapPosSwapB(fldMapPos_t *)
-INCLUDE_ASM(fldSwapWordPairC); // unsigned int *fldSwapWordPairC(unsigned int *result)
-INCLUDE_ASM(fldMapPosSwapC); // unsigned __int16 *fldMapPosSwapC(fldMapPos_t *)
-INCLUDE_ASM(fldSwapWordPairD); // unsigned int *fldSwapWordPairD(unsigned int *result)
-INCLUDE_ASM(fldMapPosSwapD); // unsigned __int16 *fldMapPosSwapD(fldMapPos_t *)
-INCLUDE_ASM(fldSwapWordPairE); // unsigned int *fldSwapWordPairE(unsigned int *result)
-INCLUDE_ASM(fldMapPosSwapE); // unsigned __int16 *fldMapPosSwapE(fldMapPos_t *)
-INCLUDE_ASM(fldSwapWordPairF); // unsigned int *fldSwapWordPairF(unsigned int *result)
-INCLUDE_ASM(fldMapPosSwapF); // unsigned __int16 *fldMapPosSwapF(fldMapPos_t *)
-INCLUDE_ASM(fldSwapWordPairG); // unsigned int *fldSwapWordPairG(unsigned int *result)
-INCLUDE_ASM(fldMapPosByteSwapInPlace); // unsigned __int16 *fldMapPosByteSwapInPlace(fldMapPos_t *)
-INCLUDE_ASM(subButtonTaskStub); // __int64 subButtonTaskStub()
-INCLUDE_ASM(subApplyButtonsTaskStart); // __int64 subApplyButtonsTaskStart(gfdTask *a1)
+INCLUDE_ASM(fldMapTableValueGet);
+INCLUDE_ASM(fldMapGetLocalTableValue);
+INCLUDE_ASM(fldMapGetNpcRefId);
+INCLUDE_ASM(fldMapGetEntryRecord);
+INCLUDE_ASM(fldMapGetNpcRefFlag);
+INCLUDE_ASM(fldMapGetNpcRefValue);
+INCLUDE_ASM(itfStartTutorialMain);
+INCLUDE_ASM(itfMesManagerLoadTask);
+s64 itfFreeTutorialMain(gfdTask *a0)
+{
+    gfdTask_tag_48_t *pWork = a0->workData;
+    if (pWork->pWorkPart != NULL)
+    {
+        shdFileFree(pWork->pWorkPart);
+        pWork->pWorkPart = NULL;
+    }
+    gfdMemFree(pWork);
+}
+
+INCLUDE_ASM(itfIsTutorialMainEnded);
+INCLUDE_ASM(itfMesManagerGetTutorialRight);
+INCLUDE_ASM(itfMesManagerGetTutorialLeft);
+INCLUDE_ASM(itfNextIdSet);
+INCLUDE_ASM(itfNextIdAlloc);
+INCLUDE_ASM(fclScript_CALL_TUTORIAL);
+INCLUDE_ASM(itfTutorialStart);
+INCLUDE_ASM(fldSwapWordPairA);
+INCLUDE_ASM(fldMapPosSwapA);
+INCLUDE_ASM(fldSwapWordPairB);
+INCLUDE_ASM(fldMapPosSwapB);
+INCLUDE_ASM(fldSwapWordPairC);
+INCLUDE_ASM(fldMapPosSwapC);
+INCLUDE_ASM(fldSwapWordPairD);
+INCLUDE_ASM(fldMapPosSwapD);
+INCLUDE_ASM(fldSwapWordPairE);
+INCLUDE_ASM(fldMapPosSwapE);
+INCLUDE_ASM(fldSwapWordPairF);
+INCLUDE_ASM(fldMapPosSwapF);
+INCLUDE_ASM(fldSwapWordPairG);
+INCLUDE_ASM(fldMapPosByteSwapInPlace);
+s64 subButtonTaskStub()
+{
+    return -1;
+}
+
+INCLUDE_ASM(subApplyButtonsTaskStart);

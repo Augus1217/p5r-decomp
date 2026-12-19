@@ -1,216 +1,220 @@
 #include "include_asm.h"
 #include "app/field/fldPC.h"
 
-INCLUDE_ASM(fldPCInfoInit); // void fldPCInfoInit(fldPCInfo_t *pPCInfo, appResrcUnit *pRes, unsigned __int16 animType, void *pData)
-INCLUDE_ASM(fldPCInfoRelease); // void fldPCInfoRelease(fldPCInfo_t *pPCInfo)
-INCLUDE_ASM(fldPCUpdate); // __int64 fldPCUpdate(gfdTask *, long double)
-INCLUDE_ASM(fldPCUpdateHitObject); // __int64 fldPCUpdateHitObject(fldPCHitObjectWork *, float)
-INCLUDE_ASM(fldPCUpdateMapMask); // __int64 fldPCUpdateMapMask(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPCUpdateSearchMode); // void fldPCUpdateSearchMode(fldPCSearchModeWork *)
-INCLUDE_ASM(breadCrumbUpdate); // void breadCrumbUpdate(fldMainWork_t *pWork)
-INCLUDE_ASM(fldPCUpdateBFieldResource); // void fldPCUpdateBFieldResource(fldPCMapCache *)
-INCLUDE_ASM(fldPCUpdateSwing); // __int64 fldPCUpdateSwing(fldPCParty *, float)
-INCLUDE_ASM(fldPCUpdateVisual); // __int64 fldPCUpdateVisual(gfdTask *, long double)
-INCLUDE_ASM(fldPCCheckWallNormalHit); // __int64 fldPCCheckWallNormalHit(gfdTask *)
-INCLUDE_ASM(fldPCUpdateDngMapMask); // __int64 fldPCUpdateDngMapMask(fldPcDngMapContext *, _VmathVector3 *, _QWORD)
-INCLUDE_ASM(fldPCResetBufferState); // __int64 fldPCResetBufferState(gfdTask *result)
-INCLUDE_ASM(cameraUpdate); // void cameraUpdate(fldPcDngMapContext *, float a2)
-INCLUDE_ASM(fldPCCameraHitUpdateFromPose); // char fldPCCameraHitUpdateFromPose(gfdTask *id, _VmathVector3 *pPos, _VmathQuat *pRot)
-INCLUDE_ASM(cameraHitCheck); // __int64 cameraHitCheck(fldPcCameraCollisWork *, _VmathVector3 *, _VmathVector3 *, _QWORD, _QWORD)
-INCLUDE_ASM(fldPCUpdateCameraPreset); // __int64 fldPCUpdateCameraPreset(_QWORD, _VmathVector3 *, _QWORD, _QWORD)
-INCLUDE_ASM(fldPCSetupSubjectUnit); // void fldPCSetupSubjectUnit(fldUnit_t *a1)
-INCLUDE_ASM(fldPCSetSubjectMode); // void fldPCSetSubjectMode(gfdTask *id, char flag)
-INCLUDE_ASM(fldPCCheckSubjectMode); // char fldPCCheckSubjectMode(fldPCInfo_t *pPCInfo)
-INCLUDE_ASM(fldPCUpdateNearBGHit); // __int64 fldPCUpdateNearBGHit(gfdTask *a1)
-INCLUDE_ASM(fldPCReleaseBGObj); // __int64 fldPCReleaseBGObj(gfdTask *a1)
-INCLUDE_ASM(fldPCSetSegment); // __int64 fldPCSetSegment(fldPCUnit *, _VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(fldPCCheckSearchLightHit); // __int64 fldPCCheckSearchLightHit(fldPCSearchLightQuery *)
-INCLUDE_ASM(fldPCCheckSearchLightBlock); // __int64 fldPCCheckSearchLightBlock(fldPCSearchLightWork *)
-INCLUDE_ASM(fldPCClearSearchLightCount); // void fldPCClearSearchLightCount(fldPCLookAroundWork *)
-INCLUDE_ASM(fldPCCheckSearchLightHold); // __int64 fldPCCheckSearchLightHold(fldPCMoveState *)
-INCLUDE_ASM(fldPCSyncCopyToSave); // void fldPCSyncCopyToSave(fldPCSync *)
-INCLUDE_ASM(fldPCIsIdle); // bool fldPCIsIdle(fldUnitView5E8A *)
-INCLUDE_ASM(fldPCSyncCopyFromSave); // void fldPCSyncCopyFromSave(fldPCSync *)
-INCLUDE_ASM(fldPCGetEnemyLockOnNo); // int fldPCGetEnemyLockOnNo(fldPCInfo_t *pPCInfo)
-INCLUDE_ASM(fldPCIsFlagSet); // bool fldPCIsFlagSet(fldPCFlagWork *)
-INCLUDE_ASM(fldPCIsStealth); // __int64 fldPCIsStealth(fldPCStealthWork *)
-INCLUDE_ASM(fldPCResetPause); // __int64 fldPCResetPause(fldPCPauseState *)
-INCLUDE_ASM(fldPCIsTranslucent); // __int64 fldPCIsTranslucent(fldUnitInfo *unit)
-INCLUDE_ASM(fldPCIsActionIdle); // bool fldPCIsActionIdle(fldPCActionState *)
-INCLUDE_ASM(fldPCGetMoveFlag); // __int64 fldPCGetMoveFlag(fldPCMoveState *)
-INCLUDE_ASM(fldPCIsHidden); // bool fldPCIsHidden(fldPCHiddenWork *)
-INCLUDE_ASM(fldPCCheckFrameOut); // bool fldPCCheckFrameOut(fldPCHiddenWork *)
-INCLUDE_ASM(fldPCIsEnabled); // __int64 fldPCIsEnabled()
-INCLUDE_ASM(fldPCCheckCoverMoved); // char fldPCCheckCoverMoved(fldPCInfo_t *pPCInfo)
-INCLUDE_ASM(fldPCSetStatusFlag); // void fldPCSetStatusFlag(fldPCStatus *, char)
-INCLUDE_ASM(fldPCSetMoveFlag); // void fldPCSetMoveFlag(fldPCMoveFlags *, char)
-INCLUDE_ASM(fldPCTaskUpdate); // __int64 fldPCTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(fldPCResetPos); // __int64 fldPCResetPos(fldPcResetWork *)
-INCLUDE_ASM(fldPCCheckCoverEnable); // __int64 fldPCCheckCoverEnable(gfdTask *a1)
-INCLUDE_ASM(fldPCIsInputActive); // bool fldPCIsInputActive(fldPCInputState *pc)
-INCLUDE_ASM(fldPCIsStopped); // bool fldPCIsStopped(fldUnitView5E8A *)
-INCLUDE_ASM(fldPCTaskClearCover); // __int64 fldPCTaskClearCover(gfdTask *result)
-INCLUDE_ASM(fldPCReqEnvChange); // __int64 fldPCReqEnvChange(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPCCheckWireMove); // bool fldPCCheckWireMove(fldPCWireMove *)
-INCLUDE_ASM(fldPCSetWireSpeed); // void fldPCSetWireSpeed(fldPCWireSpeed *, float, float)
-INCLUDE_ASM(fldPCIsSpecialState); // bool fldPCIsSpecialState(fldPCStateView *)
-INCLUDE_ASM(checkCPosTarget); // __int64 checkCPosTarget(fldPcDngMapContext *, __int64 a2)
-INCLUDE_ASM(fldPCCheckSearchFlag); // __int64 fldPCCheckSearchFlag(fldUnitView5E6 *)
-INCLUDE_ASM(fldPCGetFieldFlag); // __int64 fldPCGetFieldFlag(fldPCFieldFlags *)
-INCLUDE_ASM(fldPCClearCtrlFlag); // void fldPCClearCtrlFlag(fldPCCtrlFlags *)
-INCLUDE_ASM(fldPCCheckEnemyAppear); // __int64 fldPCCheckEnemyAppear(gfdTask *a1, _BYTE *a2)
-INCLUDE_ASM(fldPCCheckTargetEnemy); // bool fldPCCheckTargetEnemy(fldPCTargetEnemyWork *)
-INCLUDE_ASM(fldPCCheckMoveable); // bool fldPCCheckMoveable(fldPCMoveableWork *)
-INCLUDE_ASM(fldPCIsBusy); // __int64 fldPCIsBusy(fldPCStateWork *)
-INCLUDE_ASM(fldPCIsDown); // bool fldPCIsDown(fldUnitView5E2C *)
-INCLUDE_ASM(fldPCIsStealthMoveState); // bool fldPCIsStealthMoveState(fldPCInputState *pc)
-INCLUDE_ASM(fldPCCheckEncountBit8); // bool fldPCCheckEncountBit8(fldPCInputState *)
-INCLUDE_ASM(fldPCCheckEncountBit10); // bool fldPCCheckEncountBit10(fldPCInputState *)
-INCLUDE_ASM(fldPCCheckHitReady); // bool fldPCCheckHitReady(fldPCCoverFlags *)
-INCLUDE_ASM(fldPCGetCposTargetId); // __int64 fldPCGetCposTargetId(fldPCCposTarget *)
-INCLUDE_ASM(fldPCClearCoverBits); // void fldPCClearCoverBits(fldPCCoverCtrl *)
-INCLUDE_ASM(fldPCCheckAttackFlag); // bool fldPCCheckAttackFlag(fldPCAttackFlags *)
-INCLUDE_ASM(checkWalkStopCondition); // char checkWalkStopCondition(fldMainWork_t *pWork, fldEmyInfo_t *pEmyInfo)
-INCLUDE_ASM(fldPCGetSneakFlag); // __int64 fldPCGetSneakFlag(fldPCSneakFlags *)
-INCLUDE_ASM(fldPCGetCPosID); // int fldPCGetCPosID(fldPCInfo_t *pPCInfo)
-INCLUDE_ASM(fldPCResetBreadCrumb); // void fldPCResetBreadCrumb(fldPCInfo_t *pPCInfo)
-INCLUDE_ASM(fldPCBreadCrumbUpdate); // __int64 fldPCBreadCrumbUpdate(gfdTask *a1)
-INCLUDE_ASM(fldPCInitSearchBC); // __int64 fldPCInitSearchBC(gfdTask *, fldPcSearchInitParam *, _VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(searchBCUpdate); // __int64 searchBCUpdate(fldPcSearchBcParam *, _VmathVector3 *, float, float, float)
-INCLUDE_ASM(fldPCSearchBCUpdate); // __int64 fldPCSearchBCUpdate(fldPCSearch *, _VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(fldPCGetClosestBCPos); // _VmathVector3 *fldPCGetClosestBCPos(gfdTask *id, collisOBB_t *pOBB)
-INCLUDE_ASM(fldPCGetBreadCrumb); // fldBreadCrumb *fldPCGetBreadCrumb(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(fldPCFindBreadCrumbNear); // __int64 fldPCFindBreadCrumbNear(gfdTask *, _VmathVector3 *)
-INCLUDE_ASM(fldPCFindBreadCrumbNearDist); // __int64 fldPCFindBreadCrumbNearDist(gfdTask *, _VmathVector3 *, float)
-INCLUDE_ASM(fldPCSetCrouchOnly); // void fldPCSetCrouchOnly(fldPCInfo_t *pPCInfo)
-INCLUDE_ASM(fldPCSetWalkOnly); // void fldPCSetWalkOnly(fldPCInfo_t *pPCInfo)
-INCLUDE_ASM(fldPCReqLookAround); // void fldPCReqLookAround(fldPCLookAround_t *, __int16)
-INCLUDE_ASM(fldPCClearWalkLookAt); // fldUnit_t *fldPCClearWalkLookAt(fldUnit_t *result)
-INCLUDE_ASM(fldPCSetGlimpse); // void fldPCSetGlimpse(fldPCGlimpse *, char)
-INCLUDE_ASM(fldPCSetCoverEnable); // __int64 fldPCSetCoverEnable(gfdTask *result, char a2)
-INCLUDE_ASM(fldPCIsFloating); // __int64 fldPCIsFloating(fldPCFloatingState *)
-INCLUDE_ASM(fldPCSetPassGate); // void fldPCSetPassGate(fldPCPassGate *, unsigned int, __int64)
-INCLUDE_ASM(fldPCGetFloatingEntry); // __int64 fldPCGetFloatingEntry(fldPCFloatingWork *, unsigned int)
-INCLUDE_ASM(fldPCEnableControl); // __int64 fldPCEnableControl(gfdTask *result)
-INCLUDE_ASM(fldPCDisableControl); // __int64 fldPCDisableControl(gfdTask *)
-INCLUDE_ASM(fldPCPanelOpen); // __int64 fldPCPanelOpen(gfdTask *)
-INCLUDE_ASM(fldPCIsPanelOpen); // __int64 fldPCIsPanelOpen(gfdTask *a1)
-INCLUDE_ASM(fldPCPanelClose); // __int64 fldPCPanelClose(gfdTask *a1)
-INCLUDE_ASM(fldPCSetHandItemAnim); // __int64 fldPCSetHandItemAnim(appResrcUnit *, __int16)
-INCLUDE_ASM(fldPCGetHandItemUnit); // appResrcUnit *fldPCGetHandItemUnit(appResrcUnit **a1, __int16 a2)
-INCLUDE_ASM(fldPCCheckHideFlag); // __int64 fldPCCheckHideFlag(fldPCHideUnit *)
-INCLUDE_ASM(fldPCCheckCarMode); // __int64 fldPCCheckCarMode(gfdTask *a1)
-INCLUDE_ASM(fldPCResetTask); // void fldPCResetTask(fldPC *)
-INCLUDE_ASM(fldPCCheckStateHit); // __int64 fldPCCheckStateHit(gfdTask *)
-INCLUDE_ASM(checkStateHit_0); // void checkStateHit_0(fldPCStateHitWork *)
-INCLUDE_ASM(fldPCSetSearchModeEnable); // void fldPCSetSearchModeEnable(gfdTask *id, char flag)
-INCLUDE_ASM(fldPCSetClockStop); // __int64 fldPCSetClockStop(gfdTask *result, char a2)
-INCLUDE_ASM(fldPCClearInputState); // __int64 fldPCClearInputState(gfdTask *result)
-INCLUDE_ASM(fldPCGetPendingEventId); // __int64 fldPCGetPendingEventId(gfdTask *a1)
-INCLUDE_ASM(fldPCGetActionValue); // __int64 fldPCGetActionValue(gfdTask *a1)
-INCLUDE_ASM(fldPCGetCPosVec); // unsigned __int64 fldPCGetCPosVec(gfdTask *a1)
-INCLUDE_ASM(fldPCResetCount); // __int64 fldPCResetCount(gfdTask *result)
-INCLUDE_ASM(fldPCGetResrcNode); // __int64 fldPCGetResrcNode(gfdTask *a1, _WORD *a2, _WORD *a3)
-INCLUDE_ASM(fldPCSetCoverState); // char fldPCSetCoverState(gfdTask *id)
-INCLUDE_ASM(fldPCUpdateCoverCPos); // bool fldPCUpdateCoverCPos(fldPCCoverCWork *, fldCPosLoop_t *)
-INCLUDE_ASM(fldPCSearchCoverPos); // bool fldPCSearchCoverPos(fldPCCoverSearchWork *, fldCPosLoop_t *)
-INCLUDE_ASM(fldPCCheckCoverPos); // bool fldPCCheckCoverPos(fldPCCoverState *, fldCPosLoop_t *)
-INCLUDE_ASM(stealthMoveInit); // char stealthMoveInit(fldMainWork_t *pWork)
-INCLUDE_ASM(fldPCSetAttackEff); // void fldPCSetAttackEff(gfdTask *id, char flag)
-INCLUDE_ASM(fldPCCheckAttackEff); // __int64 fldPCCheckAttackEff(gfdTask *a1)
-INCLUDE_ASM(fldPCSetAttackPreEff); // void fldPCSetAttackPreEff(gfdTask *id, char flag)
-INCLUDE_ASM(fldPCCheckAttackPreEff); // __int64 fldPCCheckAttackPreEff(gfdTask *a1)
-INCLUDE_ASM(fldPCSetMeshAttach); // __int64 fldPCSetMeshAttach(gfdTask *a1, char a2)
-INCLUDE_ASM(fldPCCheckHitEff); // __int64 fldPCCheckHitEff(gfdTask *a1)
-INCLUDE_ASM(fldPCSetSubMeshAttach); // __int64 fldPCSetSubMeshAttach(gfdTask *a1, char a2)
-INCLUDE_ASM(fldPCCheckHitPreEff); // __int64 fldPCCheckHitPreEff(gfdTask *a1)
-INCLUDE_ASM(fldPCSetEffectAttach); // __int64 fldPCSetEffectAttach(gfdTask *a1, char a2)
-INCLUDE_ASM(fldPCCheckHoldFlag); // __int64 fldPCCheckHoldFlag(gfdTask *a1)
-INCLUDE_ASM(fldPCSetModelAttach); // __int64 fldPCSetModelAttach(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPCCheckAttachFlag); // __int64 fldPCCheckAttachFlag(gfdTask *a1)
-INCLUDE_ASM(fldPCChangeAttachMesh); // __int64 fldPCChangeAttachMesh(gfdTask *, appResrcUnit *)
-INCLUDE_ASM(fldPCCheckApproachEnemy); // __int64 fldPCCheckApproachEnemy(gfdTask *a1)
-INCLUDE_ASM(fldPCGetRateLinear); // float fldPCGetRateLinear(gfdTask *a1)
-INCLUDE_ASM(fldPCCheckLockFlag); // __int64 fldPCCheckLockFlag(gfdTask *a1)
-INCLUDE_ASM(fldPCCheckPauseFlag); // __int64 fldPCCheckPauseFlag(gfdTask *a1)
-INCLUDE_ASM(fldPCClearPauseFlag); // __int64 fldPCClearPauseFlag(gfdTask *result)
-INCLUDE_ASM(fldPCStartSearchObject); // __int64 fldPCStartSearchObject(gfdTask *a1)
-INCLUDE_ASM(fldPCGetLocalValue); // __int64 fldPCGetLocalValue(fldPCLocalRef *)
-INCLUDE_ASM(fldPCClearStopFlag); // void fldPCClearStopFlag(fldPCPauseWork *)
-INCLUDE_ASM(fldPCCameraEventEnd); // __int64 fldPCCameraEventEnd(gfdTask *a1)
-INCLUDE_ASM(fldPCSetInfoFlag); // void fldPCSetInfoFlag(fldPCInfoFlagWork *, char)
-INCLUDE_ASM(fldPCStartSyncCover); // __int64 fldPCStartSyncCover(gfdTask *a1)
-INCLUDE_ASM(fldPCSyncCoverUpdate); // __int64 fldPCSyncCoverUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldPCStartAction); // gfdTask *fldPCStartAction(gfdTask *, _VmathVector3 *, _QWORD)
-INCLUDE_ASM(climbCheck); // __int64 climbCheck(fldPCGimmickMoveWork *, _DWORD *, _VmathVector3 *, float *, float *, int *)
-INCLUDE_ASM(fldPCStartJumpMove); // void fldPCStartJumpMove(fldPCJumpMove *)
-INCLUDE_ASM(fallCheck_0); // bool fallCheck_0(fldPCFallWork *, _DWORD *, _VmathVector3 *, float *, float *, int *)
-INCLUDE_ASM(fallCheck); // char fallCheck(fldMainWork_t *pWork, _VmathVector3 *pDir, _VmathVector3 *pSPos, _VmathVector3 *pEPos, _VmathVector3 *pCenter)
-INCLUDE_ASM(jumpCheck_0); // __int64 jumpCheck_0(fldPCJump_t *, _DWORD *, _VmathVector3 *, _VmathVector3 *, __int64, int *)
-INCLUDE_ASM(jumpCheck); // char jumpCheck(fldMainWork_t *pWork, _VmathVector3 *pDir, _VmathVector3 *pSPos, _VmathVector3 *pEPos)
-INCLUDE_ASM(jumpInit); // __int64 jumpInit(fldPCMoveWork *, _DWORD *, _VmathVector3 *, _VmathVector3 *, __int64, int *)
-INCLUDE_ASM(slidingCheck); // char slidingCheck(fldMainWork_t *pWork, _VmathVector3 *pDir, _VmathVector3 *pSPos, _VmathVector3 *pEPos)
-INCLUDE_ASM(fldPCCheckSlide); // __int64 fldPCCheckSlide(fldPCSlide *, _DWORD *, _DWORD *, int *)
-INCLUDE_ASM(rollInit_0); // void rollInit_0(fldPCActionWork *)
-INCLUDE_ASM(rollInit); // __int64 rollInit(fldPCRollWork *, fldPCRollVector *, fldPCRollVector *, fldPCRollVector *)
-INCLUDE_ASM(fldPCInitSlide); // void fldPCInitSlide(fldPCActionWork *)
-INCLUDE_ASM(fldPCSearchGoal); // __int64 fldPCSearchGoal(fldPCGoal *, _DWORD *, _VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(fldPCResetMoveState); // __int64 fldPCResetMoveState(fldPCMoveResetWork *)
-INCLUDE_ASM(fldPCUpdateAlert); // __int64 fldPCUpdateAlert(fldPCAlertWork *)
-INCLUDE_ASM(fldPCActionUpdate); // __int64 fldPCActionUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldPCSetSlidingEffect); // __int64 fldPCSetSlidingEffect(gfdTask *a1, char a2)
-INCLUDE_ASM(fldPCSlidingEffectUpdate); // __int64 fldPCSlidingEffectUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldPCStartWireMove); // gfdTask *fldPCStartWireMove(gfdTask *a1, _QWORD *a2)
-INCLUDE_ASM(fldPCSetupFloorHit); // __int64 fldPCSetupFloorHit(void *, appResrcUnit *, int, __int16, float, float)
-INCLUDE_ASM(fldPCSetupWire); // void fldPCSetupWire(fldPCWireSetupWork *)
-INCLUDE_ASM(fldPCNeckUpdate); // __int64 fldPCNeckUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldPCStartWireAnim); // gfdTask *fldPCStartWireAnim(gfdTask *a1, __int64 a2, unsigned int a3)
-INCLUDE_ASM(fldPCStartCoverRun); // gfdTask *fldPCStartCoverRun(gfdTask *a1)
-INCLUDE_ASM(fldPCUpdate_0); // __int64 fldPCUpdate_0(gfdTask *a1, float a2)
-INCLUDE_ASM(fldPCCheckFlagSet); // __int64 fldPCCheckFlagSet(fldPCFlag *)
-INCLUDE_ASM(fldPCSetWireTarget); // __int64 fldPCSetWireTarget(gfdTask *a1, appResrcUnit *unit)
-INCLUDE_ASM(fldPCGetWireTarget); // __int64 fldPCGetWireTarget(gfdTask *a1)
-INCLUDE_ASM(fldPCStartActSe); // __int64 fldPCStartActSe(gfdTask *a1)
-INCLUDE_ASM(fldPCUpdateAnimEvents); // __int64 fldPCUpdateAnimEvents(gfdTask *a1)
-INCLUDE_ASM(fldPCSetFlagBit20); // gfdTask *fldPCSetFlagBit20(gfdTask *result, char a2)
-INCLUDE_ASM(fldPCSetupToeNodes); // __int64 fldPCSetupToeNodes(gfdTask *, appResrcUnit *)
-INCLUDE_ASM(fldPCUpdateInfoRes); // __int64 fldPCUpdateInfoRes(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPCInitWork); // __int64 fldPCInitWork(gfdTask *a1)
-INCLUDE_ASM(fldPCSetCartalkAnim); // __int64 fldPCSetCartalkAnim(gfdTask *a1)
-INCLUDE_ASM(fldPCClearAnim); // __int64 fldPCClearAnim(gfdTask *a1)
-INCLUDE_ASM(fldPCSetFadeFlag); // void fldPCSetFadeFlag(fldPCFade *, char)
-INCLUDE_ASM(fldPCUpdateMove); // void fldPCUpdateMove(fldPCMainUpdateWork *, long double)
-INCLUDE_ASM(cposMoveUpdate); // __int64 cposMoveUpdate(fldPCCposWork *, double a2)
-INCLUDE_ASM(climbMoveUpdate); // void climbMoveUpdate(fldMainWork_t *pWork, long double deltaTime)
-INCLUDE_ASM(fallMoveUpdate); // __int64 fallMoveUpdate(fldPCFallMoveWork *, long double a2)
-INCLUDE_ASM(jumpMoveUpdate); // void jumpMoveUpdate(fldMainWork_t *pWork, long double deltaTime)
-INCLUDE_ASM(slidingMoveUpdate); // void slidingMoveUpdate(fldMainWork_t *pWork, long double deltaTime)
-INCLUDE_ASM(rollMoveUpdate); // void rollMoveUpdate(fldMainWork_t *pWork, long double deltaTime)
-INCLUDE_ASM(attackMoveUpdate); // void attackMoveUpdate(fldMainWork_t *pWork, long double deltaTime)
-INCLUDE_ASM(surpriseMoveUpdate); // void surpriseMoveUpdate(fldMainWork_t *pWork, float deltaTime)
-INCLUDE_ASM(raidMoveUpdate); // void raidMoveUpdate(fldMainWork_t *pWork, float deltaTime)
-INCLUDE_ASM(fldPCUpdateCamera); // void fldPCUpdateCamera(fldPCCamera *, long double)
-INCLUDE_ASM(fldPCDropUpdate); // void fldPCDropUpdate(fldPCDropWork *, float)
-INCLUDE_ASM(stickInputUpdate); // void stickInputUpdate(fldMainWork_t *pWork, _VmathVector3 *pMoveVec, long double deltaTime)
-INCLUDE_ASM(fldPCInvertMatrix4); // void fldPCInvertMatrix4(fldPCMatrix *, fldPCTransform *)
-INCLUDE_ASM(fldPCUpdateFloor); // __int64 fldPCUpdateFloor(fldPCFloorCtx *, char)
-INCLUDE_ASM(stealthActionUpdate); // __int64 stealthActionUpdate(fldPCStealthActionWork *)
-INCLUDE_ASM(fldPCUpdateCPosList); // __int64 fldPCUpdateCPosList(fldPCCWork *, fldCPosLoop_t *)
-INCLUDE_ASM(fldPCReqCamTarget); // __int64 fldPCReqCamTarget(fldLocalCamWork *)
-INCLUDE_ASM(cameraHitUpdate); // void cameraHitUpdate(fldMainWork_t *pWork, float deltaTime)
-INCLUDE_ASM(fldPCCompareKey); // __int64 fldPCCompareKey(fldPCSortKey *, fldPCSortItem *)
-INCLUDE_ASM(fldPCUpdateAreaPos); // __int64 fldPCUpdateAreaPos(fldPCPosWork *, _VmathVector3 *, _QWORD, _QWORD)
-INCLUDE_ASM(fldPCCalcCPosPos); // __int64 fldPCCalcCPosPos(_QWORD, fldPCVec3 *, _VmathVector3 *, _VmathVector3 *, _QWORD, _QWORD)
-INCLUDE_ASM(stealthAttackInit); // void stealthAttackInit(fldMainWork_t *pWork)
-INCLUDE_ASM(checkActionHitExist); // int checkActionHitExist(fldMainWork_t *pWork, _VmathVector3 *pPos, _VmathVector3 *pDir)
-INCLUDE_ASM(reqRippleFlare); // void reqRippleFlare(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldPCUpdateRotate); // appResrcUnit *fldPCUpdateRotate(__int64, fldPCRotWork *)
-INCLUDE_ASM(fldPCUpdateModel); // __int64 fldPCUpdateModel(gfdMesh *, fldPCModelUpdate *)
-INCLUDE_ASM(fldPCSetMatrix); // __int64 fldPCSetMatrix(fldMainWork_t *, unsigned __int8, unsigned __int8, fldPCNodeRef *, _VmathQuat *, gfdNode *, fldPCFrame *, double, double, float, float)
-INCLUDE_ASM(fldPCMatrixMul); // void fldPCMatrixMul(fldPCMatrix *a1, fldPCMatrix *a2, fldPCTransform *a3)
-INCLUDE_ASM(mapMaskUpdate); // void mapMaskUpdate(fldMainWork_t *pWork, _VmathVector3 *pPos, char fade)
-INCLUDE_ASM(fldMapCheckObjMaskEnable); // __int64 fldMapCheckObjMaskEnable(fldMainWorkObjMask *, appResrcUnit *)
-INCLUDE_ASM(fldPCSlideOnWall); // void fldPCSlideOnWall(fldEnemyClipPos *, fldPCFallInfo *)
-INCLUDE_ASM(checkGoalSpace); // __int64 checkGoalSpace(fldNearEnemyHolder *, _VmathVector3 *, float *, int *)
-INCLUDE_ASM(fldPCCheckGoalRay); // __int64 fldPCCheckGoalRay(fldMainWork_t *a1, _VmathVector3 *, _VmathVector3 *, _VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(checkGoalSpaceCenter); // __int64 checkGoalSpaceCenter(fldNearEnemyHolder *, _VmathVector3 *, float *, int *)
+INCLUDE_ASM(fldPCInfoInit);
+INCLUDE_ASM(fldPCInfoRelease);
+INCLUDE_ASM(fldPCUpdate);
+INCLUDE_ASM(fldPCUpdateHitObject);
+INCLUDE_ASM(fldPCUpdateMapMask);
+INCLUDE_ASM(fldPCUpdateSearchMode);
+INCLUDE_ASM(breadCrumbUpdate);
+INCLUDE_ASM(fldPCUpdateBFieldResource);
+INCLUDE_ASM(fldPCUpdateSwing);
+INCLUDE_ASM(fldPCUpdateVisual);
+INCLUDE_ASM(fldPCCheckWallNormalHit);
+INCLUDE_ASM(fldPCUpdateDngMapMask);
+INCLUDE_ASM(fldPCResetBufferState);
+INCLUDE_ASM(cameraUpdate);
+INCLUDE_ASM(fldPCCameraHitUpdateFromPose);
+INCLUDE_ASM(cameraHitCheck);
+INCLUDE_ASM(fldPCUpdateCameraPreset);
+INCLUDE_ASM(fldPCSetupSubjectUnit);
+INCLUDE_ASM(fldPCSetSubjectMode);
+INCLUDE_ASM(fldPCCheckSubjectMode);
+INCLUDE_ASM(fldPCUpdateNearBGHit);
+INCLUDE_ASM(fldPCReleaseBGObj);
+INCLUDE_ASM(fldPCSetSegment);
+INCLUDE_ASM(fldPCCheckSearchLightHit);
+INCLUDE_ASM(fldPCCheckSearchLightBlock);
+INCLUDE_ASM(fldPCClearSearchLightCount);
+INCLUDE_ASM(fldPCCheckSearchLightHold);
+INCLUDE_ASM(fldPCSyncCopyToSave);
+INCLUDE_ASM(fldPCIsIdle);
+INCLUDE_ASM(fldPCSyncCopyFromSave);
+INCLUDE_ASM(fldPCGetEnemyLockOnNo);
+INCLUDE_ASM(fldPCIsFlagSet);
+INCLUDE_ASM(fldPCIsStealth);
+INCLUDE_ASM(fldPCResetPause);
+INCLUDE_ASM(fldPCIsTranslucent);
+INCLUDE_ASM(fldPCIsActionIdle);
+INCLUDE_ASM(fldPCGetMoveFlag);
+INCLUDE_ASM(fldPCIsHidden);
+INCLUDE_ASM(fldPCCheckFrameOut);
+s32 fldPCIsEnabled()
+{
+    return 1;
+}
+
+INCLUDE_ASM(fldPCCheckCoverMoved);
+INCLUDE_ASM(fldPCSetStatusFlag);
+INCLUDE_ASM(fldPCSetMoveFlag);
+INCLUDE_ASM(fldPCTaskUpdate);
+INCLUDE_ASM(fldPCResetPos);
+INCLUDE_ASM(fldPCCheckCoverEnable);
+INCLUDE_ASM(fldPCIsInputActive);
+INCLUDE_ASM(fldPCIsStopped);
+INCLUDE_ASM(fldPCTaskClearCover);
+INCLUDE_ASM(fldPCReqEnvChange);
+INCLUDE_ASM(fldPCCheckWireMove);
+INCLUDE_ASM(fldPCSetWireSpeed);
+INCLUDE_ASM(fldPCIsSpecialState);
+INCLUDE_ASM(checkCPosTarget);
+INCLUDE_ASM(fldPCCheckSearchFlag);
+INCLUDE_ASM(fldPCGetFieldFlag);
+INCLUDE_ASM(fldPCClearCtrlFlag);
+INCLUDE_ASM(fldPCCheckEnemyAppear);
+INCLUDE_ASM(fldPCCheckTargetEnemy);
+INCLUDE_ASM(fldPCCheckMoveable);
+INCLUDE_ASM(fldPCIsBusy);
+INCLUDE_ASM(fldPCIsDown);
+INCLUDE_ASM(fldPCIsStealthMoveState);
+INCLUDE_ASM(fldPCCheckEncountBit8);
+INCLUDE_ASM(fldPCCheckEncountBit10);
+INCLUDE_ASM(fldPCCheckHitReady);
+INCLUDE_ASM(fldPCGetCposTargetId);
+INCLUDE_ASM(fldPCClearCoverBits);
+INCLUDE_ASM(fldPCCheckAttackFlag);
+INCLUDE_ASM(checkWalkStopCondition);
+INCLUDE_ASM(fldPCGetSneakFlag);
+INCLUDE_ASM(fldPCGetCPosID);
+INCLUDE_ASM(fldPCResetBreadCrumb);
+INCLUDE_ASM(fldPCBreadCrumbUpdate);
+INCLUDE_ASM(fldPCInitSearchBC);
+INCLUDE_ASM(searchBCUpdate);
+INCLUDE_ASM(fldPCSearchBCUpdate);
+INCLUDE_ASM(fldPCGetClosestBCPos);
+INCLUDE_ASM(fldPCGetBreadCrumb);
+INCLUDE_ASM(fldPCFindBreadCrumbNear);
+INCLUDE_ASM(fldPCFindBreadCrumbNearDist);
+INCLUDE_ASM(fldPCSetCrouchOnly);
+INCLUDE_ASM(fldPCSetWalkOnly);
+INCLUDE_ASM(fldPCReqLookAround);
+INCLUDE_ASM(fldPCClearWalkLookAt);
+INCLUDE_ASM(fldPCSetGlimpse);
+INCLUDE_ASM(fldPCSetCoverEnable);
+INCLUDE_ASM(fldPCIsFloating);
+INCLUDE_ASM(fldPCSetPassGate);
+INCLUDE_ASM(fldPCGetFloatingEntry);
+INCLUDE_ASM(fldPCEnableControl);
+INCLUDE_ASM(fldPCDisableControl);
+INCLUDE_ASM(fldPCPanelOpen);
+INCLUDE_ASM(fldPCIsPanelOpen);
+INCLUDE_ASM(fldPCPanelClose);
+INCLUDE_ASM(fldPCSetHandItemAnim);
+INCLUDE_ASM(fldPCGetHandItemUnit);
+INCLUDE_ASM(fldPCCheckHideFlag);
+INCLUDE_ASM(fldPCCheckCarMode);
+INCLUDE_ASM(fldPCResetTask);
+INCLUDE_ASM(fldPCCheckStateHit);
+INCLUDE_ASM(checkStateHit_0);
+INCLUDE_ASM(fldPCSetSearchModeEnable);
+INCLUDE_ASM(fldPCSetClockStop);
+INCLUDE_ASM(fldPCClearInputState);
+INCLUDE_ASM(fldPCGetPendingEventId);
+INCLUDE_ASM(fldPCGetActionValue);
+INCLUDE_ASM(fldPCGetCPosVec);
+INCLUDE_ASM(fldPCResetCount);
+INCLUDE_ASM(fldPCGetResrcNode);
+INCLUDE_ASM(fldPCSetCoverState);
+INCLUDE_ASM(fldPCUpdateCoverCPos);
+INCLUDE_ASM(fldPCSearchCoverPos);
+INCLUDE_ASM(fldPCCheckCoverPos);
+INCLUDE_ASM(stealthMoveInit);
+INCLUDE_ASM(fldPCSetAttackEff);
+INCLUDE_ASM(fldPCCheckAttackEff);
+INCLUDE_ASM(fldPCSetAttackPreEff);
+INCLUDE_ASM(fldPCCheckAttackPreEff);
+INCLUDE_ASM(fldPCSetMeshAttach);
+INCLUDE_ASM(fldPCCheckHitEff);
+INCLUDE_ASM(fldPCSetSubMeshAttach);
+INCLUDE_ASM(fldPCCheckHitPreEff);
+INCLUDE_ASM(fldPCSetEffectAttach);
+INCLUDE_ASM(fldPCCheckHoldFlag);
+INCLUDE_ASM(fldPCSetModelAttach);
+INCLUDE_ASM(fldPCCheckAttachFlag);
+INCLUDE_ASM(fldPCChangeAttachMesh);
+INCLUDE_ASM(fldPCCheckApproachEnemy);
+INCLUDE_ASM(fldPCGetRateLinear);
+INCLUDE_ASM(fldPCCheckLockFlag);
+INCLUDE_ASM(fldPCCheckPauseFlag);
+INCLUDE_ASM(fldPCClearPauseFlag);
+INCLUDE_ASM(fldPCStartSearchObject);
+INCLUDE_ASM(fldPCGetLocalValue);
+INCLUDE_ASM(fldPCClearStopFlag);
+INCLUDE_ASM(fldPCCameraEventEnd);
+INCLUDE_ASM(fldPCSetInfoFlag);
+INCLUDE_ASM(fldPCStartSyncCover);
+INCLUDE_ASM(fldPCSyncCoverUpdate);
+INCLUDE_ASM(fldPCStartAction);
+INCLUDE_ASM(climbCheck);
+INCLUDE_ASM(fldPCStartJumpMove);
+INCLUDE_ASM(fallCheck_0);
+INCLUDE_ASM(fallCheck);
+INCLUDE_ASM(jumpCheck_0);
+INCLUDE_ASM(jumpCheck);
+INCLUDE_ASM(jumpInit);
+INCLUDE_ASM(slidingCheck);
+INCLUDE_ASM(fldPCCheckSlide);
+INCLUDE_ASM(rollInit_0);
+INCLUDE_ASM(rollInit);
+INCLUDE_ASM(fldPCInitSlide);
+INCLUDE_ASM(fldPCSearchGoal);
+INCLUDE_ASM(fldPCResetMoveState);
+INCLUDE_ASM(fldPCUpdateAlert);
+INCLUDE_ASM(fldPCActionUpdate);
+INCLUDE_ASM(fldPCSetSlidingEffect);
+INCLUDE_ASM(fldPCSlidingEffectUpdate);
+INCLUDE_ASM(fldPCStartWireMove);
+INCLUDE_ASM(fldPCSetupFloorHit);
+INCLUDE_ASM(fldPCSetupWire);
+INCLUDE_ASM(fldPCNeckUpdate);
+INCLUDE_ASM(fldPCStartWireAnim);
+INCLUDE_ASM(fldPCStartCoverRun);
+INCLUDE_ASM(fldPCUpdate_0);
+INCLUDE_ASM(fldPCCheckFlagSet);
+INCLUDE_ASM(fldPCSetWireTarget);
+INCLUDE_ASM(fldPCGetWireTarget);
+INCLUDE_ASM(fldPCStartActSe);
+INCLUDE_ASM(fldPCUpdateAnimEvents);
+INCLUDE_ASM(fldPCSetFlagBit20);
+INCLUDE_ASM(fldPCSetupToeNodes);
+INCLUDE_ASM(fldPCUpdateInfoRes);
+INCLUDE_ASM(fldPCInitWork);
+INCLUDE_ASM(fldPCSetCartalkAnim);
+INCLUDE_ASM(fldPCClearAnim);
+INCLUDE_ASM(fldPCSetFadeFlag);
+INCLUDE_ASM(fldPCUpdateMove);
+INCLUDE_ASM(cposMoveUpdate);
+INCLUDE_ASM(climbMoveUpdate);
+INCLUDE_ASM(fallMoveUpdate);
+INCLUDE_ASM(jumpMoveUpdate);
+INCLUDE_ASM(slidingMoveUpdate);
+INCLUDE_ASM(rollMoveUpdate);
+INCLUDE_ASM(attackMoveUpdate);
+INCLUDE_ASM(surpriseMoveUpdate);
+INCLUDE_ASM(raidMoveUpdate);
+INCLUDE_ASM(fldPCUpdateCamera);
+INCLUDE_ASM(fldPCDropUpdate);
+INCLUDE_ASM(stickInputUpdate);
+INCLUDE_ASM(fldPCInvertMatrix4);
+INCLUDE_ASM(fldPCUpdateFloor);
+INCLUDE_ASM(stealthActionUpdate);
+INCLUDE_ASM(fldPCUpdateCPosList);
+INCLUDE_ASM(fldPCReqCamTarget);
+INCLUDE_ASM(cameraHitUpdate);
+INCLUDE_ASM(fldPCCompareKey);
+INCLUDE_ASM(fldPCUpdateAreaPos);
+INCLUDE_ASM(fldPCCalcCPosPos);
+INCLUDE_ASM(stealthAttackInit);
+INCLUDE_ASM(checkActionHitExist);
+INCLUDE_ASM(reqRippleFlare);
+INCLUDE_ASM(fldPCUpdateRotate);
+INCLUDE_ASM(fldPCUpdateModel);
+INCLUDE_ASM(fldPCSetMatrix);
+INCLUDE_ASM(fldPCMatrixMul);
+INCLUDE_ASM(mapMaskUpdate);
+INCLUDE_ASM(fldMapCheckObjMaskEnable);
+INCLUDE_ASM(fldPCSlideOnWall);
+INCLUDE_ASM(checkGoalSpace);
+INCLUDE_ASM(fldPCCheckGoalRay);
+INCLUDE_ASM(checkGoalSpaceCenter);

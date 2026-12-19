@@ -1,39 +1,70 @@
 #include "include_asm.h"
 #include "app/device/pakFile.h"
 
-INCLUDE_ASM(pakFileClearList); // void pakFileClearList()
-INCLUDE_ASM(pakFileCheckReady); // __int64 pakFileCheckReady()
-INCLUDE_ASM(pakFileSetReady); // void pakFileSetReady()
-INCLUDE_ASM(initPakFile); // void initPakFile()
-INCLUDE_ASM(pakFileSyncUpDate); // void pakFileSyncUpDate()
-INCLUDE_ASM(freePakFile); // void freePakFile(PAK_FILE *file)
-INCLUDE_ASM(pakFileBattleLoadFlagSet); // void pakFileBattleLoadFlagSet()
-INCLUDE_ASM(pakFileBattleLoadFlagClear); // void pakFileBattleLoadFlagClear()
-INCLUDE_ASM(readReqPakFile); // __int64 readReqPakFile(__int64 a1, __int64 a2)
-INCLUDE_ASM(pakFileRequestOpenDefault); // __int64 pakFileRequestOpenDefault(__int64 a1, __int64 a2)
-INCLUDE_ASM(pakFileRequestOpen); // __int64 pakFileRequestOpen(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(readCheckPakFile); // __int64 readCheckPakFile(soundWidgetPakFile *)
-INCLUDE_ASM(pakFileInitFlagSet); // void pakFileInitFlagSet()
-INCLUDE_ASM(readEndPakFile); // __int64 readEndPakFile(soundWidgetPakFile *)
-INCLUDE_ASM(cnvPostoPtrPakFile); // cnvPostoPtrPakFile_ret_t *cnvPostoPtrPakFile(soundRoyalCardPakFile *, __int64 a2, __int64 a3)
-INCLUDE_ASM(cnvFileNameToPtrPakFile); // appResrcPakData *cnvFileNameToPtrPakFile(const char *, int *)
-INCLUDE_ASM(appPathNormalize); // void appPathNormalize(void *, void *)
-INCLUDE_ASM(appPakFileListFind); // __int64 appPakFileListFind(appPakFileList *, __int64, char *)
-INCLUDE_ASM(cnvPostoNamePakFile); // char *cnvPostoNamePakFile(PAK_FILE *, int)
-INCLUDE_ASM(existPakFile); // bool existPakFile(char *, int)
-INCLUDE_ASM(pakDevExist); // bool pakDevExist(char *)
-INCLUDE_ASM(pakDevFileSyncThread); // __int64 pakDevFileSyncThread()
-INCLUDE_ASM(pakDevReadAsync); // appPakAsyncRead *pakDevReadAsync(char *a1, __int64 a2, int a3)
-INCLUDE_ASM(pakDevFileRelease); // __int64 pakDevFileRelease(appPakDevFileRequest *)
-INCLUDE_ASM(pakDevReadCheckEnd); // bool pakDevReadCheckEnd(appPakDevStatus *)
-INCLUDE_ASM(pakDevGetData); // __int64 pakDevGetData(appPakDevBuffer *, char *)
-INCLUDE_ASM(pakDevReadSync); // void pakDevReadSync(appPakDevWaitState *)
-INCLUDE_ASM(pakDevCancel); // __int64 *pakDevCancel(appPakDevCancelArg *)
-INCLUDE_ASM(j_pakDevExist); // __int64 j_pakDevExist(__int64 a1, double a2)
-INCLUDE_ASM(appBindDirectoryToBinder); // __int64 appBindDirectoryToBinder(__int64 a1, __int64 a2)
-INCLUDE_ASM(bindVoiceDirPakFile); // __int64 bindVoiceDirPakFile()
-INCLUDE_ASM(appBinderBindDirectoriesDefault); // __int64 appBinderBindDirectoriesDefault()
-INCLUDE_ASM(appBinderBindDirectories); // __int64 appBinderBindDirectories(__int64 a1)
-INCLUDE_ASM(royalMountAllCpk); // __int64 royalMountAllCpk()
-INCLUDE_ASM(getBinderHnPakFile); // void *getBinderHnPakFile()
-INCLUDE_ASM(appBindCpkAndWait); // __int64 appBindCpkAndWait(__int64 a1, __int64 a2)
+INCLUDE_ASM(pakFileClearList);
+INCLUDE_ASM(pakFileCheckReady);
+INCLUDE_ASM(pakFileSetReady);
+INCLUDE_ASM(initPakFile);
+INCLUDE_ASM(pakFileSyncUpDate);
+INCLUDE_ASM(freePakFile);
+INCLUDE_ASM(pakFileBattleLoadFlagSet);
+INCLUDE_ASM(pakFileBattleLoadFlagClear);
+INCLUDE_ASM(readReqPakFile);
+#ifdef NON_MATCHING
+// 1/3 words differ
+s64 pakFileRequestOpenDefault(s64 a1, s64 a2)
+{
+    return pakFileRequestOpen(a1, a2, 0xFFFFFFFF, 0xFFFFFFFF);
+}
+
+#else
+INCLUDE_ASM(pakFileRequestOpenDefault);
+#endif
+
+INCLUDE_ASM(pakFileRequestOpen);
+s32 readCheckPakFile(soundWidgetPakFile *a0)
+{
+    if (a0->size != 12)
+        return 0;
+    if (a0->loadDone)
+        return -1;
+    return 1;
+}
+
+INCLUDE_ASM(pakFileInitFlagSet);
+INCLUDE_ASM(readEndPakFile);
+INCLUDE_ASM(cnvPostoPtrPakFile);
+INCLUDE_ASM(cnvFileNameToPtrPakFile);
+INCLUDE_ASM(appPathNormalize);
+INCLUDE_ASM(appPakFileListFind);
+INCLUDE_ASM(cnvPostoNamePakFile);
+INCLUDE_ASM(existPakFile);
+INCLUDE_ASM(pakDevExist);
+INCLUDE_ASM(pakDevFileSyncThread);
+INCLUDE_ASM(pakDevReadAsync);
+INCLUDE_ASM(pakDevFileRelease);
+bool pakDevReadCheckEnd(appPakDevStatus *a0)
+{
+    return a0->state == 3;
+}
+
+s64 pakDevGetData(appPakDevBuffer *a0, char *a1)
+{
+    s32 local;
+    if (a0->state != 3)
+        return 0;
+    s32 *pCount = a1 ? (s32 *)a1 : &local;
+    *pCount = a0->count;
+    return a0->pData;
+}
+
+INCLUDE_ASM(pakDevReadSync);
+INCLUDE_ASM(pakDevCancel);
+INCLUDE_ASM(j_pakDevExist);
+INCLUDE_ASM(appBindDirectoryToBinder);
+INCLUDE_ASM(bindVoiceDirPakFile);
+INCLUDE_ASM(appBinderBindDirectoriesDefault);
+INCLUDE_ASM(appBinderBindDirectories);
+INCLUDE_ASM(royalMountAllCpk);
+INCLUDE_ASM(getBinderHnPakFile);
+INCLUDE_ASM(appBindCpkAndWait);

@@ -1,23 +1,79 @@
 #include "include_asm.h"
 #include "app/script/scrScriptProcess.h"
+#include "app/script/scrTraceCode.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdTask.h"
 
-INCLUDE_ASM(scrScriptProcessInitializeNop); // void scrScriptProcessInitializeNop()
-INCLUDE_ASM(scrCreateHandle); // __int64 scrCreateHandle(scrScriptProcessHeaderCreate *, scrScriptSectionInfo *, __int64, __int64, __int64, void *, __int64, unsigned int)
-INCLUDE_ASM(scrStartScriptFromData); // gfdTask *scrStartScriptFromData(int priority, void *scrdata, int startproc)
-INCLUDE_ASM(scrCreateHandleFromData); // scrTaskWork_s *scrCreateHandleFromData(scrProcessStartData *, int startproc)
-INCLUDE_ASM(scrStartScriptFromDataClone); // gfdTask *scrStartScriptFromDataClone(int priority, void *scrdata, int scrsize, int startproc)
-INCLUDE_ASM(scrRegistScriptFromDataIndex); // scrTaskWork_s *scrRegistScriptFromDataIndex(void *scrdata, int index)
-INCLUDE_ASM(scrReleaseScript); // __int64 scrReleaseScript(scrTaskWork_s *)
-INCLUDE_ASM(scrScriptProcessSearchHandleByName); // __int64 scrScriptProcessSearchHandleByName(const char *name)
-INCLUDE_ASM(scrScriptProcessGetStartProc); // __int64 scrScriptProcessGetStartProc(scrScriptProcessWork *)
-INCLUDE_ASM(scrSearchProcedureName); // int scrSearchProcedureName(scrProcessSearchData *, char *procname)
-INCLUDE_ASM(scrCheckBinarySwapEndian); // bool scrCheckBinarySwapEndian(scrScriptProcessBinaryHeader *)
-INCLUDE_ASM(scrGetProcedureNums); // __int64 scrGetProcedureNums(scrScriptProcessHeader *)
-INCLUDE_ASM(scrGetProcedureName); // __int64 scrGetProcedureName(scrScriptProcessHeader *, int)
-INCLUDE_ASM(scrGetMessageDataFromData); // void *scrGetMessageDataFromData(scrMessageTable *)
-INCLUDE_ASM(scrScriptProcessGetTaskMessageId); // __int64 scrScriptProcessGetTaskMessageId(gfdTask *a1)
-INCLUDE_ASM(scrSetUserData); // void scrSetUserData(gfdTask *id, void *p)
-INCLUDE_ASM(scrScriptProcessSetUserDataEx); // void scrScriptProcessSetUserDataEx(scrScriptProcessObject *, int, __int64)
-INCLUDE_ASM(scrScriptShutdown); // void scrScriptShutdown(gfdTask *id)
-INCLUDE_ASM(scrRunScript); // int scrRunScript(scrTaskWork_s *h)
-INCLUDE_ASM(scrScriptUpdate); // __int64 scrScriptUpdate(gfdTask *id, float deltaTime)
+INCLUDE_ASM(scrScriptProcessInitializeNop);
+INCLUDE_ASM(scrCreateHandle);
+INCLUDE_ASM(scrStartScriptFromData);
+INCLUDE_ASM(scrCreateHandleFromData);
+INCLUDE_ASM(scrStartScriptFromDataClone);
+INCLUDE_ASM(scrRegistScriptFromDataIndex);
+INCLUDE_ASM(scrReleaseScript);
+INCLUDE_ASM(scrScriptProcessSearchHandleByName);
+s32 scrScriptProcessGetStartProc(scrScriptProcessWork *a0)
+{
+    return a0->status;
+}
+
+INCLUDE_ASM(scrSearchProcedureName);
+INCLUDE_ASM(scrCheckBinarySwapEndian);
+INCLUDE_ASM(scrGetProcedureNums);
+INCLUDE_ASM(scrGetProcedureName);
+INCLUDE_ASM(scrGetMessageDataFromData);
+s64 scrScriptProcessGetTaskMessageId(gfdTask *a1)
+{
+    if (a1 && (gfdTaskExist(a1) & 1) && a1->workData)
+    {
+        scrTaskWork_s *work = (scrTaskWork_s *)a1->workData;
+        return (u32)work->MessageID;
+    }
+    return 0xFFFFFFFE;
+}
+
+void scrSetUserData(gfdTask *id, void *p)
+{
+    scrTaskWork_s *work = (scrTaskWork_s *)id->workData;
+    work->UserData = p;
+}
+
+INCLUDE_ASM(scrScriptProcessSetUserDataEx);
+void scrScriptShutdown(gfdTask *id)
+{
+    scrTaskWork_s *workData = (scrTaskWork_s *)id->workData;
+    if (workData)
+    {
+        scrReleaseScript(workData);
+    }
+    id->workData = NULL;
+}
+
+s32 scrRunScript(scrTaskWork_s *h)
+{
+    s32 result = scrTraceCode(h);
+    if (result == 2)
+    {
+        h->Name[0] = 0;
+    }
+    return result;
+}
+
+#ifdef NON_MATCHING
+// 4/8 words differ
+s64 scrScriptUpdate(gfdTask *id, f32 deltaTime)
+{
+    s32 state = scrTraceCode((scrTaskWork_s *)id->workData);
+    if ((state | 2) == 2)
+    {
+        return -1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+#else
+INCLUDE_ASM(scrScriptUpdate);
+#endif

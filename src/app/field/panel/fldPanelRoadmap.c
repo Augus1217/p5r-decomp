@@ -1,90 +1,162 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelRoadmap.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/battle/btlAction_types.h"
+#include "app/utility/utlTableInfo.h"
 
-INCLUDE_ASM(fldPanelRoadmapGetIndependentHndl); // gfdTask *fldPanelRoadmapGetIndependentHndl()
-INCLUDE_ASM(fldPanelRoadmapGetTask); // gfdTask *fldPanelRoadmapGetTask()
-INCLUDE_ASM(fldPanelRoadmapFindActive); // gfdTask *fldPanelRoadmapFindActive()
-INCLUDE_ASM(fldPanelRoadmapInit); // void fldPanelRoadmapInit(fldPanelRoadmapInitWork *)
-INCLUDE_ASM(fldPanelRoadmapRelease); // unsigned int *fldPanelRoadmapRelease(fldPanelRoadmapReleaseWork *)
-INCLUDE_ASM(fldPanelRoadmapPollInput); // unsigned int *fldPanelRoadmapPollInput(fldPanelRoadmapInput *)
-INCLUDE_ASM(fldPanelRoadmapGetPartsWork); // fldPanelRoadmap_C2B5A0_ret_t *fldPanelRoadmapGetPartsWork(__int64 a1)
-INCLUDE_ASM(fldPanelRoadmapRefAssign); // unsigned int *fldPanelRoadmapRefAssign(fldPanelRoadmapDrag *, fldPanelRoadmapMouse *)
-INCLUDE_ASM(fldPanelRoadmapCreate); // gfdTask *fldPanelRoadmapCreate(gfdTask *pParent)
-INCLUDE_ASM(fldPanelRoadmapCustomCreate); // gfdTask *fldPanelRoadmapCustomCreate(gfdTask *, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(roadmapUpdate); // __int64 roadmapUpdate(gfdTask *id, long double deltaTime)
-INCLUDE_ASM(roadmapShutdown); // void roadmapShutdown(gfdTask *id)
-INCLUDE_ASM(fldPanelRoadmapDestroy); // void fldPanelRoadmapDestroy(gfdTask *id)
-INCLUDE_ASM(fldPanelRoadmapIsSyncDone); // bool fldPanelRoadmapIsSyncDone(gfdTask *a1)
-INCLUDE_ASM(fldPanelRoadmapSyncSetupAll); // __int64 fldPanelRoadmapSyncSetupAll(gfdTask *)
-INCLUDE_ASM(fldPanelRoadmapIsReady); // bool fldPanelRoadmapIsReady(fldPanelMap *)
-INCLUDE_ASM(fldPanelRoadmapRequestEntry); // __int64 fldPanelRoadmapRequestEntry(gfdTask *result)
-INCLUDE_ASM(fldPanelRoadmapRequestEntryRapid); // __int64 fldPanelRoadmapRequestEntryRapid(gfdTask *)
-INCLUDE_ASM(fldPanelRoadmapRequestExit); // __int64 fldPanelRoadmapRequestExit(gfdTask *)
-INCLUDE_ASM(fldPanelRoadmapRequestExitRapid); // __int64 fldPanelRoadmapRequestExitRapid(gfdTask *)
-INCLUDE_ASM(fldPanelRoadmapIsAnimDone); // bool fldPanelRoadmapIsAnimDone(gfdTask *a1)
-INCLUDE_ASM(fldPanelRoadmapRequestWhole); // void fldPanelRoadmapRequestWhole(gfdTask *id, unsigned int prio)
-INCLUDE_ASM(fldPanelRoadmapIsSynced); // bool fldPanelRoadmapIsSynced(fldPanelRoadmapSyncedView *)
-INCLUDE_ASM(fldPanelRoadmapWholeSet); // __int64 fldPanelRoadmapWholeSet(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPanelRoadmapScaleSet); // __int64 fldPanelRoadmapScaleSet(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPanelRoadmapCheckClose); // __int64 fldPanelRoadmapCheckClose(gfdTask *)
-INCLUDE_ASM(fldPanelRoadmapSetArea); // __int64 fldPanelRoadmapSetArea(gfdTask *result, unsigned __int16 a2, unsigned __int16 a3, unsigned __int16 a4)
-INCLUDE_ASM(fldPanelRoadmapSyncParts); // void fldPanelRoadmapSyncParts(struct fldPanelRoadmapState *state, struct fldPanelRoadmapPartKey *arg)
-INCLUDE_ASM(fldPanelRoadmapSelectSet); // __int64 fldPanelRoadmapSelectSet(gfdTask *, unsigned int)
-INCLUDE_ASM(fldPanelRoadmapStart); // void fldPanelRoadmapStart(unsigned __int16 a1, unsigned __int16 a2, unsigned __int16 a3)
-INCLUDE_ASM(fldPanelRoadmapSetLocation); // void fldPanelRoadmapSetLocation(unsigned __int16 a1, unsigned __int16 a2, unsigned __int16 a3)
-INCLUDE_ASM(fldPanelRoadmapGetLayerNum); // __int64 fldPanelRoadmapGetLayerNum(gfdTask *a1)
-INCLUDE_ASM(fldPanelRoadMapSetLayerNum); // gfdTask *fldPanelRoadMapSetLayerNum(gfdTask *result, int a2)
-INCLUDE_ASM(fldPanelRoadMapMask); // void fldPanelRoadMapMask(gfdTask *id, char visible)
-INCLUDE_ASM(fldPanelRoadmapMaskSetClipRadius); // gfdTask *fldPanelRoadmapMaskSetClipRadius(gfdTask *result, float a2)
-INCLUDE_ASM(fldPanelRoadmapMaskSetClipCenter); // gfdTask *fldPanelRoadmapMaskSetClipCenter(gfdTask *result, _DWORD *a2)
-INCLUDE_ASM(removerUpdate); // __int64 removerUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldPanelRoadmapShutdown); // void fldPanelRoadmapShutdown(gfdTask *)
-INCLUDE_ASM(fldPanelQuickRoadmapGetTaskHandle); // __int64 fldPanelQuickRoadmapGetTaskHandle()
-INCLUDE_ASM(fldPanelRoadmapLoadTable); // __int64 fldPanelRoadmapLoadTable()
-INCLUDE_ASM(fldPanelRoadmapFreeBuffers); // __int64 fldPanelRoadmapFreeBuffers()
-INCLUDE_ASM(fldPanelRoadmapAllocBuffers); // __int64 fldPanelRoadmapAllocBuffers()
-INCLUDE_ASM(fldPanelRoadmapGetTask_0); // __int64 fldPanelRoadmapGetTask_0()
-INCLUDE_ASM(fldPanelQuickRoadmapCreate); // gfdTask *fldPanelQuickRoadmapCreate(gfdTask *pParent, int no)
-INCLUDE_ASM(quickRoadmapUpdate); // __int64 quickRoadmapUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(quickRoadmapShutdown); // void quickRoadmapShutdown(gfdTask *id)
-INCLUDE_ASM(fldPanelTextureDrawCreate); // gfdTask *fldPanelTextureDrawCreate(gfdTask *pParent, int no)
-INCLUDE_ASM(texdispUpdate); // __int64 texdispUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldPanelRoadmapDebugShutdown); // void fldPanelRoadmapDebugShutdown(gfdTask *)
-INCLUDE_ASM(texRemover); // void texRemover()
-INCLUDE_ASM(fldPanelRoadmapClearTarget); // gfdTask *fldPanelRoadmapClearTarget()
-INCLUDE_ASM(fldPanelRoadmapObjectDestroy); // unsigned int *fldPanelRoadmapObjectDestroy(fldPanelRoadmapObject *)
-INCLUDE_ASM(fldPanelRoadmapDelete); // __int64 fldPanelRoadmapDelete(fldPanelRoadmapObject *)
-INCLUDE_ASM(fldPanelRoadmapGetData); // __int64 fldPanelRoadmapGetData()
-INCLUDE_ASM(fldPanelRoadmapSetScatterVelocity); // void fldPanelRoadmapSetScatterVelocity(fldPanelRoadmapScatterWork *, float)
-INCLUDE_ASM(fldPanelRoadmapGetPlaceName); // __int64 fldPanelRoadmapGetPlaceName(fldPanelRoadmap_t *, int)
-INCLUDE_ASM(fldPanelRoadmapGetSlotIndex); // __int64 fldPanelRoadmapGetSlotIndex(struct fldPanelRoadmapSlots *slots, int id)
-INCLUDE_ASM(fldPanelRoadmapUpdateCursor); // __int64 fldPanelRoadmapUpdateCursor(fldPanelRoadmapItem *)
-INCLUDE_ASM(fldPanelRoadmapRefresh); // void fldPanelRoadmapRefresh(__int64, fldPanelRoadmapRefreshView *)
-INCLUDE_ASM(fldPanelRoadmapDrawDayLight); // void fldPanelRoadmapDrawDayLight(fldPanelRoadmapRefreshView *)
-INCLUDE_ASM(fldPanelRoadmapSetRenderState); // __int64 fldPanelRoadmapSetRenderState()
-INCLUDE_ASM(fldPanelRoadmapSortParts); // void fldPanelRoadmapSortParts(fldPanelRoadmapParts_t *first, fldPanelRoadmapParts_t *last, __int64 keyCtx, unsigned __int64 count, fldPanelRoadmapParts_t *scratch, signed __int64 scratchCount)
-INCLUDE_ASM(fldPanelRoadmapMergeCopy); // void fldPanelRoadmapMergeCopy(char *, char *, __int64, unsigned __int64, char *)
-INCLUDE_ASM(fldPanelRoadmapMergeInPlace); // fldPanelRoadmapParts_t *fldPanelRoadmapMergeInPlace(fldPanelRoadmapParts_t *first, fldPanelRoadmapParts_t *middle, fldPanelRoadmapParts_t *last, __int64 keyCtx, __int64 leftCount, __int64 rightCount, char *scratch, __int64 scratchCount)
-INCLUDE_ASM(fldPanelRoadmapRender); // void fldPanelRoadmapRender(__int64, fldPanelRoadmapRefreshView *)
-INCLUDE_ASM(fldPanelRoadmapUpdatePlayerPos); // void fldPanelRoadmapUpdatePlayerPos(fldPanelRoadmapRefreshView *, char)
-INCLUDE_ASM(fldPanelRoadmapDrawRectParts); // void fldPanelRoadmapDrawRectParts(void *)
-INCLUDE_ASM(fldPanelRoadmapDrawTexParts); // void fldPanelRoadmapDrawTexParts(fldPanelRoadmapRefreshView *, unsigned __int8, unsigned __int8, unsigned __int8, unsigned __int8)
-INCLUDE_ASM(fldPanelRoadmapDrawMaskRects); // void fldPanelRoadmapDrawMaskRects(void *)
-INCLUDE_ASM(fldPanelRoadmapDrawLayerParts); // void fldPanelRoadmapDrawLayerParts(fldPanelRoadmapRefreshView *, unsigned __int8, unsigned __int8, unsigned __int8, unsigned __int8)
-INCLUDE_ASM(fldPanelRoadmapDrawAnimIconParts); // void fldPanelRoadmapDrawAnimIconParts(unsigned __int8 *)
-INCLUDE_ASM(fldPanelRoadmapDrawIconParts); // void fldPanelRoadmapDrawIconParts(fldPanelRoadmapRenderWork *)
-INCLUDE_ASM(fldPanelRoadmapDrawBreadCrumbs); // __int64 fldPanelRoadmapDrawBreadCrumbs(fldPanelRoadmapRefreshView *)
-INCLUDE_ASM(fldPanelRoadmapDrawEnemies); // void fldPanelRoadmapDrawEnemies(fldPanelRoadmapRefreshView *)
-INCLUDE_ASM(fldPanelRoadmapDrawIcons); // void fldPanelRoadmapDrawIcons(fldPanelRoadmapRefreshView *)
-INCLUDE_ASM(fldPanelRoadmapDrawPlayerSymbol); // _VmathVector3 *fldPanelRoadmapDrawPlayerSymbol(_VmathVector3 *)
-INCLUDE_ASM(fldPanelRoadmapDrawSymbols); // __int64 fldPanelRoadmapDrawSymbols(fldPanelRoadmapSymbolWork *)
-INCLUDE_ASM(fldPanelRoadmapDrawRotSprite); // __int64 fldPanelRoadmapDrawRotSprite(gfdRGBA *, gfdRect *, gfdRect *, __int64, float, float, float, float)
-INCLUDE_ASM(fldPanelRoadmapDrawIcon); // void fldPanelRoadmapDrawIcon(unsigned __int8, char, char, unsigned __int16, sprWork_s *, long double, long double, long double, long double, long double, __int64, __int64, __int64)
-INCLUDE_ASM(fldPanelRoadmapDrawSprite); // __int64 fldPanelRoadmapDrawSprite(sprWork_s *, int, unsigned int, char, char, float, float, float, float, float, long double, float, __int64, __int64, __int64, fldPanelRoadmapPivot *)
-INCLUDE_ASM(fldPanelRoadmapClipPart); // __int64 fldPanelRoadmapClipPart(float *, float *, fldPanelRoadmapRefreshView *, float *)
-INCLUDE_ASM(fldPanelRoadmapUpdateBlink); // void fldPanelRoadmapUpdateBlink(fldPanelRoadmapBlinkWork *, float)
-INCLUDE_ASM(fldPanelRoadmapCheckPoint); // bool fldPanelRoadmapCheckPoint(fldPanelRoadmapRefreshView *, float, float)
-INCLUDE_ASM(mapPartsDrawOT_callback); // void mapPartsDrawOT_callback(void *data, void *userdata)
-INCLUDE_ASM(quick_primitiveDrawOT_callback); // void quick_primitiveDrawOT_callback(void *data, fldPanelRoadmapQuickDrawArg *)
-INCLUDE_ASM(texdisp_primitiveDrawOT_callback); // void texdisp_primitiveDrawOT_callback(__int64, fldPanelRoadmapTexDrawArg *)
-INCLUDE_ASM(fldPanelRoadmapReleaseRefs); // unsigned int *fldPanelRoadmapReleaseRefs(fldPanelRoadmapRefs *refs)
+INCLUDE_ASM(fldPanelRoadmapGetIndependentHndl);
+INCLUDE_ASM(fldPanelRoadmapGetTask);
+INCLUDE_ASM(fldPanelRoadmapFindActive);
+INCLUDE_ASM(fldPanelRoadmapInit);
+INCLUDE_ASM(fldPanelRoadmapRelease);
+INCLUDE_ASM(fldPanelRoadmapPollInput);
+INCLUDE_ASM(fldPanelRoadmapGetPartsWork);
+INCLUDE_ASM(fldPanelRoadmapRefAssign);
+INCLUDE_ASM(fldPanelRoadmapCreate);
+INCLUDE_ASM(fldPanelRoadmapCustomCreate);
+INCLUDE_ASM(roadmapUpdate);
+INCLUDE_ASM(roadmapShutdown);
+void fldPanelRoadmapDestroy(gfdTask *id)
+{
+    if (id)
+    {
+        gfdTaskKill(id);
+    }
+}
+
+INCLUDE_ASM(fldPanelRoadmapIsSyncDone);
+INCLUDE_ASM(fldPanelRoadmapSyncSetupAll);
+INCLUDE_ASM(fldPanelRoadmapIsReady);
+
+INCLUDE_ASM(fldPanelRoadmapRequestEntry);
+INCLUDE_ASM(fldPanelRoadmapRequestEntryRapid);
+INCLUDE_ASM(fldPanelRoadmapRequestExit);
+INCLUDE_ASM(fldPanelRoadmapRequestExitRapid);
+INCLUDE_ASM(fldPanelRoadmapIsAnimDone);
+INCLUDE_ASM(fldPanelRoadmapRequestWhole);
+INCLUDE_ASM(fldPanelRoadmapIsSynced);
+INCLUDE_ASM(fldPanelRoadmapWholeSet);
+INCLUDE_ASM(fldPanelRoadmapScaleSet);
+INCLUDE_ASM(fldPanelRoadmapCheckClose);
+INCLUDE_ASM(fldPanelRoadmapSetArea);
+INCLUDE_ASM(fldPanelRoadmapSyncParts);
+INCLUDE_ASM(fldPanelRoadmapSelectSet);
+INCLUDE_ASM(fldPanelRoadmapStart);
+INCLUDE_ASM(fldPanelRoadmapSetLocation);
+INCLUDE_ASM(fldPanelRoadmapGetLayerNum);
+INCLUDE_ASM(fldPanelRoadMapSetLayerNum);
+INCLUDE_ASM(fldPanelRoadMapMask);
+INCLUDE_ASM(fldPanelRoadmapMaskSetClipRadius);
+INCLUDE_ASM(fldPanelRoadmapMaskSetClipCenter);
+INCLUDE_ASM(removerUpdate);
+INCLUDE_ASM(fldPanelRoadmapShutdown);
+INCLUDE_ASM(fldPanelQuickRoadmapGetTaskHandle);
+INCLUDE_ASM(fldPanelRoadmapLoadTable);
+INCLUDE_ASM(fldPanelRoadmapFreeBuffers);
+INCLUDE_ASM(fldPanelRoadmapAllocBuffers);
+INCLUDE_ASM(fldPanelRoadmapGetTask_0);
+INCLUDE_ASM(fldPanelQuickRoadmapCreate);
+INCLUDE_ASM(quickRoadmapUpdate);
+INCLUDE_ASM(quickRoadmapShutdown);
+INCLUDE_ASM(fldPanelTextureDrawCreate);
+INCLUDE_ASM(texdispUpdate);
+INCLUDE_ASM(fldPanelRoadmapDebugShutdown);
+INCLUDE_ASM(texRemover);
+INCLUDE_ASM(fldPanelRoadmapClearTarget);
+INCLUDE_ASM(fldPanelRoadmapObjectDestroy);
+INCLUDE_ASM(fldPanelRoadmapDelete);
+INCLUDE_ASM(fldPanelRoadmapGetData);
+INCLUDE_ASM(fldPanelRoadmapSetScatterVelocity);
+INCLUDE_ASM(fldPanelRoadmapGetPlaceName);
+INCLUDE_ASM(fldPanelRoadmapGetSlotIndex);
+INCLUDE_ASM(fldPanelRoadmapUpdateCursor);
+INCLUDE_ASM(fldPanelRoadmapRefresh);
+INCLUDE_ASM(fldPanelRoadmapDrawDayLight);
+INCLUDE_ASM(fldPanelRoadmapSetRenderState);
+INCLUDE_ASM(fldPanelRoadmapSortParts);
+INCLUDE_ASM(fldPanelRoadmapMergeCopy);
+INCLUDE_ASM(fldPanelRoadmapMergeInPlace);
+INCLUDE_ASM(fldPanelRoadmapRender);
+INCLUDE_ASM(fldPanelRoadmapUpdatePlayerPos);
+INCLUDE_ASM(fldPanelRoadmapDrawRectParts);
+INCLUDE_ASM(fldPanelRoadmapDrawTexParts);
+INCLUDE_ASM(fldPanelRoadmapDrawMaskRects);
+INCLUDE_ASM(fldPanelRoadmapDrawLayerParts);
+INCLUDE_ASM(fldPanelRoadmapDrawAnimIconParts);
+INCLUDE_ASM(fldPanelRoadmapDrawIconParts);
+INCLUDE_ASM(fldPanelRoadmapDrawBreadCrumbs);
+INCLUDE_ASM(fldPanelRoadmapDrawEnemies);
+INCLUDE_ASM(fldPanelRoadmapDrawIcons);
+INCLUDE_ASM(fldPanelRoadmapDrawPlayerSymbol);
+INCLUDE_ASM(fldPanelRoadmapDrawSymbols);
+INCLUDE_ASM(fldPanelRoadmapDrawRotSprite);
+INCLUDE_ASM(fldPanelRoadmapDrawIcon);
+INCLUDE_ASM(fldPanelRoadmapDrawSprite);
+INCLUDE_ASM(fldPanelRoadmapClipPart);
+INCLUDE_ASM(fldPanelRoadmapUpdateBlink);
+INCLUDE_ASM(fldPanelRoadmapCheckPoint);
+INCLUDE_ASM(mapPartsDrawOT_callback);
+INCLUDE_ASM(quick_primitiveDrawOT_callback);
+INCLUDE_ASM(texdisp_primitiveDrawOT_callback);
+#ifdef NON_MATCHING
+// 5/37 words differ
+u32 *fldPanelRoadmapReleaseRefs(fldPanelRoadmapRefs *refs)
+{
+    utlRefCounted2 *pRef;
+    u32 *result;
+
+    pRef = (utlRefCounted2 *)refs->pTail;
+    if (pRef)
+    {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)refs->pAux;
+    if (pRef)
+    {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)refs->pCore;
+    if (pRef)
+    {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)refs->pRight;
+    if (pRef)
+    {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)refs->pLeft;
+    if (pRef)
+    {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)refs->pBottom;
+    if (pRef)
+    {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)refs->pTop;
+    if (pRef)
+    {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)refs->pSide;
+    if (pRef)
+    {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)refs->pMain;
+    if (pRef)
+    {
+        utlRefCountedRelease(pRef);
+    }
+    result = (u32 *)refs->pBase;
+    if (result)
+    {
+        return (u32 *)utlRefCountedRelease((utlRefCounted2 *)result);
+    }
+    return result;
+}
+#else
+INCLUDE_ASM(fldPanelRoadmapReleaseRefs);
+#endif

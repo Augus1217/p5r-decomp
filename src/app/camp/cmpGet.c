@@ -1,28 +1,52 @@
 #include "include_asm.h"
 #include "app/camp/cmpGet.h"
+#include "app/utility/utlTableInfo.h"
 
-INCLUDE_ASM(cmpGetEquipInfo); // __int64 cmpGetEquipInfo(__int64 a1)
-INCLUDE_ASM(cmpAcquireEquipSub); // void __usercall cmpAcquireEquipSub(cmpEquipState *a1, _QWORD *a2)
-INCLUDE_ASM(cmpGetEquipAux); // __int64 cmpGetEquipAux(__int64 a1)
-INCLUDE_ASM(cmpAcquireEquipLink); // void __usercall cmpAcquireEquipLink(cmpEquipState *a1, _QWORD *a2)
-INCLUDE_ASM(cmpGetEquipCursor); // sub_7C1CB0_ret_t *cmpGetEquipCursor(__int64 a1)
-INCLUDE_ASM(cmpGetItemHelpView); // void __usercall cmpGetItemHelpView(cmpEquipState *a1, _QWORD *a2)
-INCLUDE_ASM(cmpGetRtView); // void __usercall cmpGetRtView(cmpEquipState *a1, _QWORD *a2)
-INCLUDE_ASM(cmpGetOkView); // void __usercall cmpGetOkView(cmpEquipState *a1, _QWORD *a2)
-INCLUDE_ASM(cmpGetItemMenuInputSlot); // cmpItemMenuInput **cmpGetItemMenuInputSlot(cmpEquipState *state)
-INCLUDE_ASM(cmpGetLbrbView); // void __usercall cmpGetLbrbView(cmpEquipState *a1, _QWORD *a2)
-INCLUDE_ASM(cmpReleaseListObjects); // unsigned int *cmpReleaseListObjects(cmpEquipState *)
-INCLUDE_ASM(cmpReleaseEquipViews); // __int64 cmpReleaseEquipViews(cmpEquipState *)
-INCLUDE_ASM(cmpReleaseChangeViews); // __int64 cmpReleaseChangeViews(cmpEquipState *)
-INCLUDE_ASM(cmpReleaseItemHelpViews); // __int64 cmpReleaseItemHelpViews(cmpEquipState *)
-INCLUDE_ASM(cmpReleaseAllViews); // __int64 cmpReleaseAllViews(cmpEquipState *)
-INCLUDE_ASM(cmpBuildEquipView); // __int64 cmpBuildEquipView(cmpEquipState *)
-INCLUDE_ASM(cmpGetButtonIndex); // __int64 cmpGetButtonIndex()
-INCLUDE_ASM(cmpBuildChangeView); // __int64 cmpBuildChangeView(cmpEquipState *, __int64)
-INCLUDE_ASM(cmpBuildRtView); // unsigned int *cmpBuildRtView(cmpEquipState *, cmpItemRecord *)
-INCLUDE_ASM(cmpBuildLbrbView); // unsigned int *cmpBuildLbrbView(cmpEquipState *)
-INCLUDE_ASM(cmpBuildItemHelpView); // __int64 cmpBuildItemHelpView(cmpEquipState *, __int64)
-INCLUDE_ASM(cmpBuildOkView); // unsigned int *cmpBuildOkView(cmpEquipState *)
-INCLUDE_ASM(cmpRebuildItemHelpView); // __int64 cmpRebuildItemHelpView(cmpEquipState *, __int64)
-INCLUDE_ASM(cmpSetChangeListIndex); // void cmpSetChangeListIndex(cmpEquipState *, cmpChangeListInputState *)
-INCLUDE_ASM(cmpBuildListView); // unsigned int *cmpBuildListView(cmpEquipState *, cmpListViewState *)
+INCLUDE_ASM(cmpGetEquipInfo);
+INCLUDE_ASM(cmpAcquireEquipSub);
+INCLUDE_ASM(cmpGetEquipAux);
+INCLUDE_ASM(cmpAcquireEquipLink);
+INCLUDE_ASM(cmpGetEquipCursor);
+INCLUDE_ASM(cmpGetItemHelpView);
+INCLUDE_ASM(cmpGetRtView);
+INCLUDE_ASM(cmpGetOkView);
+cmpItemMenuInput **cmpGetItemMenuInputSlot(cmpEquipState *state)
+{
+    return &state->pItemMenuInput;
+}
+
+INCLUDE_ASM(cmpGetLbrbView);
+INCLUDE_ASM(cmpReleaseListObjects);
+s64 cmpReleaseEquipViews(cmpEquipState *a0)
+{
+    cmpEquipView *pEquipView = a0->pEquipView;
+    a0->pEquipView = NULL;
+    if (pEquipView) {
+        utlRefCountedRelease((utlRefCounted2 *)pEquipView);
+    }
+    cmpBindingList *pBindingList = a0->pBindingList;
+    a0->pBindingList = NULL;
+    if (pBindingList) {
+        utlRefCountedRelease((utlRefCounted2 *)pBindingList);
+    }
+    cmpLbrbView *pLbrbView = a0->pLbrbView;
+    a0->pLbrbView = NULL;
+    if (pLbrbView) {
+        return utlRefCountedRelease((utlRefCounted2 *)pLbrbView);
+    }
+    return 0;
+}
+
+INCLUDE_ASM(cmpReleaseChangeViews);
+INCLUDE_ASM(cmpReleaseItemHelpViews);
+INCLUDE_ASM(cmpReleaseAllViews);
+INCLUDE_ASM(cmpBuildEquipView);
+INCLUDE_ASM(cmpGetButtonIndex);
+INCLUDE_ASM(cmpBuildChangeView);
+INCLUDE_ASM(cmpBuildRtView);
+INCLUDE_ASM(cmpBuildLbrbView);
+INCLUDE_ASM(cmpBuildItemHelpView);
+INCLUDE_ASM(cmpBuildOkView);
+INCLUDE_ASM(cmpRebuildItemHelpView);
+INCLUDE_ASM(cmpSetChangeListIndex);
+INCLUDE_ASM(cmpBuildListView);

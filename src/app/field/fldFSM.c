@@ -1,10 +1,30 @@
 #include "include_asm.h"
 #include "app/field/fldFSM.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
-INCLUDE_ASM(fldFSMInit); // void fldFSMInit(fldFSM_t *pFSM, void *pTable, unsigned __int16 count, void *pData)
-INCLUDE_ASM(fldFSMSetData); // void fldFSMSetData(fldFSMWork *, __int64)
-INCLUDE_ASM(fldFSMSetState); // void fldFSMSetState(fldFSM_t *pFSM, unsigned __int16 state)
-INCLUDE_ASM(fldFsmGetState); // __int64 fldFsmGetState(fldFSM_t *a1)
-INCLUDE_ASM(fldFsmGetPreState); // __int64 fldFsmGetPreState(fldFSM_t *a1)
-INCLUDE_ASM(fldFSMTranslation); // bool fldFSMTranslation(fldFsmCtrl *)
-INCLUDE_ASM(fldFSMUpdate); // int fldFSMUpdate(fldFSM_t *pFSM, long double deltaTime)
+void fldFSMInit(fldFSM_t *pFSM, void *pTable, u16 count, void *pData)
+{
+    gfdDevMemSetZero(pFSM, sizeof(fldFSM_t));
+    pFSM->count = count;
+    pFSM->pTable = pTable;
+    pFSM->pData = pData;
+}
+
+void fldFSMSetData(fldFSMWork *a0, s64 a1)
+{
+    a0->data = a1;
+}
+
+INCLUDE_ASM(fldFSMSetState);
+s32 fldFsmGetState(fldFSM_t *a1)
+{
+    return (u16)a1->state;
+}
+
+s64 fldFsmGetPreState(fldFSM_t *a1)
+{
+    return (u16)a1->preState;
+}
+
+INCLUDE_ASM(fldFSMTranslation);
+INCLUDE_ASM(fldFSMUpdate);

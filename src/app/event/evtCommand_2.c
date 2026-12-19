@@ -1,121 +1,124 @@
 #include "include_asm.h"
 #include "app/event/evtCommand_2.h"
 
-INCLUDE_ASM(evtCommandCommonSetCurrentWork); // void evtCommandCommonSetCurrentWork(evtCommandCommonWork_t *a_pCommonWork)
-INCLUDE_ASM(evtCommandGetCommonWork); // evtCommandCommonWork *evtCommandGetCommonWork()
-INCLUDE_ASM(evtCommandCommonCreateWork); // evtCommandCommonWork_t *evtCommandCommonCreateWork()
-INCLUDE_ASM(evtCommandCommonResetWork); // void evtCommandCommonResetWork(evtCommandCommonWork_t *a_pCommonWork)
-INCLUDE_ASM(evtCommandCommonDestroyWork); // void evtCommandCommonDestroyWork(evtCommandCommonWork_t *a_pCommonWork)
-INCLUDE_ASM(evtCommandCommonGetPfxListData); // evtCommandCommonPfxListData_t *evtCommandCommonGetPfxListData(evtCommandCommonWork_t *a_pCommonWork, unsigned int a_CommandID, unsigned int a_CommandType)
-INCLUDE_ASM(evtCommandCommonAddPfx); // void evtCommandCommonAddPfx(evtCommandCommonWork_t *a_pCommonWork, unsigned int a_CommandID, unsigned int a_CommandType, void *a_pParams, unsigned int a_ParamsSize)
-INCLUDE_ASM(evtCommandCommonPfxListDestructor); // void evtCommandCommonPfxListDestructor(evtCommandPfxList *)
-INCLUDE_ASM(evtCommandDestroy_PFX_COLORCORRECT); // utlListNodeWork_s *evtCommandDestroy_PFX_COLORCORRECT(evtPfxCommandState *, int a2, int a3)
-INCLUDE_ASM(evtMoverReleaseTexture); // void evtMoverReleaseTexture(evtSceneWork *work)
-INCLUDE_ASM(evtCommandViewCaptureScreenshot); // void evtCommandViewCaptureScreenshot(evtCommandCommonViewState *, char)
-INCLUDE_ASM(evtCommandGetTableA); // __int64 evtCommandGetTableA()
-INCLUDE_ASM(evtCommandGetTableB); // __int64 evtCommandGetTableB()
-INCLUDE_ASM(evtCommandGetTableC); // __int64 evtCommandGetTableC()
-INCLUDE_ASM(evtCommandGetTableD); // __int64 evtCommandGetTableD()
-INCLUDE_ASM(evtCommandGetTableE); // __int64 evtCommandGetTableE()
-INCLUDE_ASM(evtCommandGetTableF); // __int64 evtCommandGetTableF()
-INCLUDE_ASM(evtCommandGetTableG); // __int64 evtCommandGetTableG()
-INCLUDE_ASM(evtGetCommandInfo_TRIGGER_MOTION); // evtCommandInfo_t *evtGetCommandInfo_TRIGGER_MOTION()
-INCLUDE_ASM(evtCommandGetDataFirst); // __int64 evtCommandGetDataFirst()
-INCLUDE_ASM(evtCommandGetDataSecond); // __int64 evtCommandGetDataSecond()
-INCLUDE_ASM(evtCommandGetDataThird); // __int64 evtCommandGetDataThird()
-INCLUDE_ASM(evtCommandGetDataFourth); // __int64 evtCommandGetDataFourth()
-INCLUDE_ASM(evtCommandGetDataFifth); // __int64 evtCommandGetDataFifth()
-INCLUDE_ASM(evtGetCommandInfo_EFFECT_REGISTER); // evtCommandInfo_t *evtGetCommandInfo_EFFECT_REGISTER()
-INCLUDE_ASM(evtGetCommandInfo_EFFECT_ALPHA); // evtCommandInfo_t *evtGetCommandInfo_EFFECT_ALPHA()
-INCLUDE_ASM(evtGetCommandInfo_EFFECT_SET_DIRECT); // evtCommandInfo_t *evtGetCommandInfo_EFFECT_SET_DIRECT()
-INCLUDE_ASM(evtGetCommandInfo_EFFECT_SCALE); // evtCommandInfo_t *evtGetCommandInfo_EFFECT_SCALE()
-INCLUDE_ASM(evtGetCommandInfo_TEXTURE); // evtCommandInfo_t *evtGetCommandInfo_TEXTURE()
-INCLUDE_ASM(evtGetCommandInfo_TEX_MOVE); // evtCommandInfo_t *evtGetCommandInfo_TEX_MOVE()
-INCLUDE_ASM(evtGetCommandInfo_CAMERA_SET_EVTCMR); // evtCommandInfo_t *evtGetCommandInfo_CAMERA_SET_EVTCMR()
-INCLUDE_ASM(evtGetCommandInfo_CAMERA_MOVE_DIRECT); // evtCommandInfo_t *evtGetCommandInfo_CAMERA_MOVE_DIRECT()
-INCLUDE_ASM(evtGetCommandInfo_CAMERA_MOVE_CHARA); // evtCommandInfo_t *evtGetCommandInfo_CAMERA_MOVE_CHARA()
-INCLUDE_ASM(evtGetCommandInfo_CAMERA_MOVE_ASSET); // evtCommandInfo_t *evtGetCommandInfo_CAMERA_MOVE_ASSET()
-INCLUDE_ASM(evtGetCommandInfo_CAMERA_SHAKE); // evtCommandInfo_t *evtGetCommandInfo_CAMERA_SHAKE()
-INCLUDE_ASM(evtGetCommandInfo_CAMERA_ADD_RESET); // evtCommandInfo_t *evtGetCommandInfo_CAMERA_ADD_RESET()
-INCLUDE_ASM(evtGetCommandInfo_FRAME_MARKER); // evtCommandInfo_t *evtGetCommandInfo_FRAME_MARKER()
-INCLUDE_ASM(evtGetCommandInfo_MESSAGE_REF); // evtCommandInfo_t *evtGetCommandInfo_MESSAGE_REF()
-INCLUDE_ASM(evtCommandCreateHandle); // __int64 evtCommandCreateHandle(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(evtCommandFreeInstance); // void evtCommandFreeInstance(evtCommandInstance *)
-INCLUDE_ASM(evtCommandReset); // void evtCommandReset(evtCommandWork_s *a_hCommand)
-INCLUDE_ASM(evtCommandRequest); // char evtCommandRequest(evtCommandWork_s *a_hCommand)
-INCLUDE_ASM(evtCommandTryRequest); // __int64 evtCommandTryRequest(void *)
-INCLUDE_ASM(evtCommandTryRequestWork); // __int64 evtCommandTryRequestWork(evtCommandRequestWork *)
-INCLUDE_ASM(evtCommandUpdate); // unsigned int evtCommandUpdate(evtCommandWork_s *a_hCommand)
-INCLUDE_ASM(evtCommandRender); // void evtCommandRender(evtCommandWork_s *a_hCommand)
-INCLUDE_ASM(evtCommandDestroyIfActive); // evtCommandData_t *evtCommandDestroyIfActive(evtCommandData_t *result)
-INCLUDE_ASM(evtCommandRequest_MODEL_REGISTER); // char evtCommandRequest_MODEL_REGISTER(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandRequest_MODEL_SCALE); // char evtCommandRequest_MODEL_SCALE(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdate_MODEL_SCALE); // unsigned int evtCommandUpdate_MODEL_SCALE(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandDestroy_MODEL_SCALE); // void evtCommandDestroy_MODEL_SCALE(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandRequest_MODEL_ATTACH_OFFSET); // char evtCommandRequest_MODEL_ATTACH_OFFSET(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdate_MODEL_ATTACH_OFFSET); // unsigned int evtCommandUpdate_MODEL_ATTACH_OFFSET(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandDestroyMoverHandle); // void evtCommandDestroyMoverHandle(evtCommandMoverHandle *)
-INCLUDE_ASM(evtCommandRequest_EFFECT_REGISTER); // char evtCommandRequest_EFFECT_REGISTER(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandRequest_EFFECT_ALPHA); // char evtCommandRequest_EFFECT_ALPHA(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdate_EFFECT_ALPHA); // unsigned int evtCommandUpdate_EFFECT_ALPHA(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandDestroyMoverSlot); // void evtCommandDestroyMoverSlot(evtCommandMoverSlot *)
-INCLUDE_ASM(evtCommandRequestEffectSetMesh); // __int64 evtCommandRequestEffectSetMesh(evtCommandArgEffect *)
-INCLUDE_ASM(evtCommandUpdateAlpha); // __int64 evtCommandUpdateAlpha(evtCommandArgEffect *)
-INCLUDE_ASM(evtCommandDestroyMoverPair); // void evtCommandDestroyMoverPair(evtCommandMoverPair *)
-INCLUDE_ASM(evtCommandSyncHelperCallback); // void evtCommandSyncHelperCallback(evtCommandHelperSync *, evtFileWork_s **)
-INCLUDE_ASM(evtCommandMatrix4Inverse); // float evtCommandMatrix4Inverse(float *a1, _VmathMatrix4 *a2)
-INCLUDE_ASM(evtCommandMatrix4Multiply); // void evtCommandMatrix4Multiply(evtCommandMatrix *, evtCommandMatrix *, evtCommandTransform *)
-INCLUDE_ASM(evtCommandRequest_EFFECT_SET_HELPER); // gfdMesh *evtCommandRequest_EFFECT_SET_HELPER(evtCommandArgEffect *)
-INCLUDE_ASM(evtCommandUpdateHelperAlpha); // __int64 evtCommandUpdateHelperAlpha(evtCommandArgEffect *)
-INCLUDE_ASM(evtCommandDestroyHelperMovers); // void evtCommandDestroyHelperMovers(evtCommandHelperWork *)
-INCLUDE_ASM(evtCommandSyncBoneHeadCallback); // void evtCommandSyncBoneHeadCallback(evtCommandBoneSync *, evtCommandBoneSyncParam *)
-INCLUDE_ASM(evtCommandInitArg); // void evtCommandInitArg(__int64, evtCommandInitContext *)
-INCLUDE_ASM(evtCommandParseArgs); // __int64 evtCommandParseArgs(evtCommandParseState *, void *, __int64)
-INCLUDE_ASM(evtCommandWriteStateRecord); // void evtCommandWriteStateRecord(void *, evtCommandStateRecordCmd *, char)
-INCLUDE_ASM(evtCommandRequest_EFFECT_SCALE); // char evtCommandRequest_EFFECT_SCALE(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdate_EFFECT_SCALE); // unsigned int evtCommandUpdate_EFFECT_SCALE(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandReleaseMover); // void evtCommandReleaseMover(evtReleaseMoverCmdWork *)
-INCLUDE_ASM(evtCommandRequest_TEXTURE); // char evtCommandRequest_TEXTURE(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdate_TEXTURE); // unsigned int evtCommandUpdate_TEXTURE(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandRender_TEXTURE); // void evtCommandRender_TEXTURE(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandReleaseTexture); // void evtCommandReleaseTexture(evtCommandReleaseTextureContext *)
-INCLUDE_ASM(evtCommandRequest_TEX_REGISTER); // char evtCommandRequest_TEX_REGISTER(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandRequest_TEX_COLOR); // char evtCommandRequest_TEX_COLOR(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdate_TEX_COLOR); // unsigned int evtCommandUpdate_TEX_COLOR(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandReleaseTexColor); // void evtCommandReleaseTexColor(evtReleaseTexColorCmdWork *)
-INCLUDE_ASM(evtCommandRequest_TEX_SCALE); // char evtCommandRequest_TEX_SCALE(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdate_TEX_SCALE); // unsigned int evtCommandUpdate_TEX_SCALE(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandReleaseTexScale); // void evtCommandReleaseTexScale(evtReleaseTexScaleCmdWork *)
-INCLUDE_ASM(evtCommandRequest_CAMERA_MOVE_ASSET); // char evtCommandRequest_CAMERA_MOVE_ASSET(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdate_CAMERA_MOVE_ASSET); // unsigned int evtCommandUpdate_CAMERA_MOVE_ASSET(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandDestroy_CAMERA_MOVE_ASSET); // void evtCommandDestroy_CAMERA_MOVE_ASSET(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandRequest_CAMERA_SHAKE); // char evtCommandRequest_CAMERA_SHAKE(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandRequest_CAMERA_CLIPPLANE); // char evtCommandRequest_CAMERA_CLIPPLANE(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandFrameJump); // __int64 evtCommandFrameJump(evtCommandFrameJumpContext *)
-INCLUDE_ASM(evtCommandRequest_CHAT); // char evtCommandRequest_CHAT(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandEnvironmentSetup); // __int64 evtCommandEnvironmentSetup(evtCommandEnvironmentSetupContext *)
-INCLUDE_ASM(evtCommandEnvironmentRender); // void evtCommandEnvironmentRender(__int64, evtCommandEnvironmentSceneState *)
-INCLUDE_ASM(evtCommandRequest_ENV_LIGHT_0); // char evtCommandRequest_ENV_LIGHT_0(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdate_ENV_LIGHT_0); // unsigned int evtCommandUpdate_ENV_LIGHT_0(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandDestroy_ENV_LIGHT_0); // void evtCommandDestroy_ENV_LIGHT_0(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandRequest_ENV_LIGHT_INDEP); // char evtCommandRequest_ENV_LIGHT_INDEP(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdate_ENV_LIGHT_INDEP); // unsigned int evtCommandUpdate_ENV_LIGHT_INDEP(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandDestroy_ENV_LIGHT_INDEP); // void evtCommandDestroy_ENV_LIGHT_INDEP(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandRequest_ENV_FOG_DIST); // char evtCommandRequest_ENV_FOG_DIST(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdate_ENV_FOG_DIST); // unsigned int evtCommandUpdate_ENV_FOG_DIST(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandDestroy_ENV_FOG_DIST); // void evtCommandDestroy_ENV_FOG_DIST(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandRequest_ENV_FOG_HEIGHT); // char evtCommandRequest_ENV_FOG_HEIGHT(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandUpdateHeightFog); // __int64 evtCommandUpdateHeightFog(evtMoverTaskContext *)
-INCLUDE_ASM(evtCommandReleaseMoverSlot); // void evtCommandReleaseMoverSlot(evtReleaseMoverSlotCmdWork *)
-INCLUDE_ASM(evtCommandRequestEnvBloom); // __int64 evtCommandRequestEnvBloom(evtCommandArgEnv *)
-INCLUDE_ASM(evtCommandUpdatePersonaStatus); // __int64 evtCommandUpdatePersonaStatus(evtMoverTaskContext *)
-INCLUDE_ASM(evtCommandReleaseMoverItem); // void evtCommandReleaseMoverItem(evtReleaseMoverItemCmdWork *)
-INCLUDE_ASM(evtCommandRenderPersonaStatus); // __int64 evtCommandRenderPersonaStatus(__int64 a1, __int64 a2)
-INCLUDE_ASM(evtCommandRequestEnvBloomAdd); // __int64 evtCommandRequestEnvBloomAdd(evtCommandArgEnv *)
-INCLUDE_ASM(evtCommandUpdateColorCorrect); // __int64 evtCommandUpdateColorCorrect(evtMoverTaskContext *)
-INCLUDE_ASM(evtCommandReleaseMoverEntry); // void evtCommandReleaseMoverEntry(evtReleaseMoverEntryCmdWork *)
-INCLUDE_ASM(evtCommandRenderColorCorrect); // void evtCommandRenderColorCorrect(__int64 a1, __int64 a2)
-INCLUDE_ASM(evtCommandRequestEnvToneColor); // __int64 evtCommandRequestEnvToneColor(evtCommandArgEnv *)
-INCLUDE_ASM(evtCommandUpdateClearColor); // __int64 evtCommandUpdateClearColor(evtTask *)
-INCLUDE_ASM(evtCommandReleaseMoverPair); // void evtCommandReleaseMoverPair(evtReleaseMoverPairCmdWork *)
-INCLUDE_ASM(evtCommandRenderClearColor); // void evtCommandRenderClearColor(__int64 a1, unsigned int *a2)
+INCLUDE_ASM(evtCommandCommonSetCurrentWork);
+INCLUDE_ASM(evtCommandGetCommonWork);
+INCLUDE_ASM(evtCommandCommonCreateWork);
+INCLUDE_ASM(evtCommandCommonResetWork);
+INCLUDE_ASM(evtCommandCommonDestroyWork);
+INCLUDE_ASM(evtCommandCommonGetPfxListData);
+INCLUDE_ASM(evtCommandCommonAddPfx);
+INCLUDE_ASM(evtCommandCommonPfxListDestructor);
+INCLUDE_ASM(evtCommandDestroy_PFX_COLORCORRECT);
+INCLUDE_ASM(evtMoverReleaseTexture);
+INCLUDE_ASM(evtCommandViewCaptureScreenshot);
+INCLUDE_ASM(evtCommandGetTableA);
+INCLUDE_ASM(evtCommandGetTableB);
+INCLUDE_ASM(evtCommandGetTableC);
+INCLUDE_ASM(evtCommandGetTableD);
+INCLUDE_ASM(evtCommandGetTableE);
+INCLUDE_ASM(evtCommandGetTableF);
+INCLUDE_ASM(evtCommandGetTableG);
+INCLUDE_ASM(evtGetCommandInfo_TRIGGER_MOTION);
+INCLUDE_ASM(evtCommandGetDataFirst);
+INCLUDE_ASM(evtCommandGetDataSecond);
+INCLUDE_ASM(evtCommandGetDataThird);
+INCLUDE_ASM(evtCommandGetDataFourth);
+INCLUDE_ASM(evtCommandGetDataFifth);
+INCLUDE_ASM(evtGetCommandInfo_EFFECT_REGISTER);
+INCLUDE_ASM(evtGetCommandInfo_EFFECT_ALPHA);
+INCLUDE_ASM(evtGetCommandInfo_EFFECT_SET_DIRECT);
+INCLUDE_ASM(evtGetCommandInfo_EFFECT_SCALE);
+INCLUDE_ASM(evtGetCommandInfo_TEXTURE);
+INCLUDE_ASM(evtGetCommandInfo_TEX_MOVE);
+INCLUDE_ASM(evtGetCommandInfo_CAMERA_SET_EVTCMR);
+INCLUDE_ASM(evtGetCommandInfo_CAMERA_MOVE_DIRECT);
+INCLUDE_ASM(evtGetCommandInfo_CAMERA_MOVE_CHARA);
+INCLUDE_ASM(evtGetCommandInfo_CAMERA_MOVE_ASSET);
+INCLUDE_ASM(evtGetCommandInfo_CAMERA_SHAKE);
+INCLUDE_ASM(evtGetCommandInfo_CAMERA_ADD_RESET);
+INCLUDE_ASM(evtGetCommandInfo_FRAME_MARKER);
+INCLUDE_ASM(evtGetCommandInfo_MESSAGE_REF);
+INCLUDE_ASM(evtCommandCreateHandle);
+INCLUDE_ASM(evtCommandFreeInstance);
+INCLUDE_ASM(evtCommandReset);
+INCLUDE_ASM(evtCommandRequest);
+INCLUDE_ASM(evtCommandTryRequest);
+INCLUDE_ASM(evtCommandTryRequestWork);
+INCLUDE_ASM(evtCommandUpdate);
+INCLUDE_ASM(evtCommandRender);
+INCLUDE_ASM(evtCommandDestroyIfActive);
+INCLUDE_ASM(evtCommandRequest_MODEL_REGISTER);
+INCLUDE_ASM(evtCommandRequest_MODEL_SCALE);
+INCLUDE_ASM(evtCommandUpdate_MODEL_SCALE);
+INCLUDE_ASM(evtCommandDestroy_MODEL_SCALE);
+INCLUDE_ASM(evtCommandRequest_MODEL_ATTACH_OFFSET);
+INCLUDE_ASM(evtCommandUpdate_MODEL_ATTACH_OFFSET);
+INCLUDE_ASM(evtCommandDestroyMoverHandle);
+INCLUDE_ASM(evtCommandRequest_EFFECT_REGISTER);
+INCLUDE_ASM(evtCommandRequest_EFFECT_ALPHA);
+INCLUDE_ASM(evtCommandUpdate_EFFECT_ALPHA);
+INCLUDE_ASM(evtCommandDestroyMoverSlot);
+INCLUDE_ASM(evtCommandRequestEffectSetMesh);
+INCLUDE_ASM(evtCommandUpdateAlpha);
+INCLUDE_ASM(evtCommandDestroyMoverPair);
+INCLUDE_ASM(evtCommandSyncHelperCallback);
+INCLUDE_ASM(evtCommandMatrix4Inverse);
+INCLUDE_ASM(evtCommandMatrix4Multiply);
+INCLUDE_ASM(evtCommandRequest_EFFECT_SET_HELPER);
+INCLUDE_ASM(evtCommandUpdateHelperAlpha);
+INCLUDE_ASM(evtCommandDestroyHelperMovers);
+INCLUDE_ASM(evtCommandSyncBoneHeadCallback);
+INCLUDE_ASM(evtCommandInitArg);
+INCLUDE_ASM(evtCommandParseArgs);
+INCLUDE_ASM(evtCommandWriteStateRecord);
+INCLUDE_ASM(evtCommandRequest_EFFECT_SCALE);
+INCLUDE_ASM(evtCommandUpdate_EFFECT_SCALE);
+INCLUDE_ASM(evtCommandReleaseMover);
+INCLUDE_ASM(evtCommandRequest_TEXTURE);
+INCLUDE_ASM(evtCommandUpdate_TEXTURE);
+INCLUDE_ASM(evtCommandRender_TEXTURE);
+INCLUDE_ASM(evtCommandReleaseTexture);
+INCLUDE_ASM(evtCommandRequest_TEX_REGISTER);
+INCLUDE_ASM(evtCommandRequest_TEX_COLOR);
+INCLUDE_ASM(evtCommandUpdate_TEX_COLOR);
+INCLUDE_ASM(evtCommandReleaseTexColor);
+INCLUDE_ASM(evtCommandRequest_TEX_SCALE);
+INCLUDE_ASM(evtCommandUpdate_TEX_SCALE);
+INCLUDE_ASM(evtCommandReleaseTexScale);
+INCLUDE_ASM(evtCommandRequest_CAMERA_MOVE_ASSET);
+INCLUDE_ASM(evtCommandUpdate_CAMERA_MOVE_ASSET);
+void evtCommandDestroy_CAMERA_MOVE_ASSET(evtCommandWork_s *)
+{
+}
+
+INCLUDE_ASM(evtCommandRequest_CAMERA_SHAKE);
+INCLUDE_ASM(evtCommandRequest_CAMERA_CLIPPLANE);
+INCLUDE_ASM(evtCommandFrameJump);
+INCLUDE_ASM(evtCommandRequest_CHAT);
+INCLUDE_ASM(evtCommandEnvironmentSetup);
+INCLUDE_ASM(evtCommandEnvironmentRender);
+INCLUDE_ASM(evtCommandRequest_ENV_LIGHT_0);
+INCLUDE_ASM(evtCommandUpdate_ENV_LIGHT_0);
+INCLUDE_ASM(evtCommandDestroy_ENV_LIGHT_0);
+INCLUDE_ASM(evtCommandRequest_ENV_LIGHT_INDEP);
+INCLUDE_ASM(evtCommandUpdate_ENV_LIGHT_INDEP);
+INCLUDE_ASM(evtCommandDestroy_ENV_LIGHT_INDEP);
+INCLUDE_ASM(evtCommandRequest_ENV_FOG_DIST);
+INCLUDE_ASM(evtCommandUpdate_ENV_FOG_DIST);
+INCLUDE_ASM(evtCommandDestroy_ENV_FOG_DIST);
+INCLUDE_ASM(evtCommandRequest_ENV_FOG_HEIGHT);
+INCLUDE_ASM(evtCommandUpdateHeightFog);
+INCLUDE_ASM(evtCommandReleaseMoverSlot);
+INCLUDE_ASM(evtCommandRequestEnvBloom);
+INCLUDE_ASM(evtCommandUpdatePersonaStatus);
+INCLUDE_ASM(evtCommandReleaseMoverItem);
+INCLUDE_ASM(evtCommandRenderPersonaStatus);
+INCLUDE_ASM(evtCommandRequestEnvBloomAdd);
+INCLUDE_ASM(evtCommandUpdateColorCorrect);
+INCLUDE_ASM(evtCommandReleaseMoverEntry);
+INCLUDE_ASM(evtCommandRenderColorCorrect);
+INCLUDE_ASM(evtCommandRequestEnvToneColor);
+INCLUDE_ASM(evtCommandUpdateClearColor);
+INCLUDE_ASM(evtCommandReleaseMoverPair);
+INCLUDE_ASM(evtCommandRenderClearColor);

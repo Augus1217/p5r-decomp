@@ -1,33 +1,80 @@
 #include "include_asm.h"
 #include "app/field/fldEmy_4.h"
+#include "app/field/enemy/fldEnemyBase.h"
+#include "app/field/enemy/fldEnemyMisc.h"
+#include "app/field/fldUnit.h"
 
-INCLUDE_ASM(fldEmyBaseHearTrans); // int fldEmyBaseHearTrans(fldEmyBaseInitUnit *)
-INCLUDE_ASM(fldEmyBaseGetCount); // __int64 fldEmyBaseGetCount()
-INCLUDE_ASM(fldEmyBaseGetLimit); // __int64 fldEmyBaseGetLimit()
-INCLUDE_ASM(fldEmyBaseGetActionId); // __int64 fldEmyBaseGetActionId()
-INCLUDE_ASM(fldEmyBaseHideEntry); // int fldEmyBaseHideEntry(fldUnit_t *pData)
-INCLUDE_ASM(fldEmyBaseNoop); // __int64 fldEmyBaseNoop()
-INCLUDE_ASM(fldEmyBaseDispose); // __int64 fldEmyBaseDispose(fldEmyBaseEndCtx *)
-INCLUDE_ASM(fldEmyBaseNoopEntry); // __int64 fldEmyBaseNoopEntry()
-INCLUDE_ASM(walkTrans); // int walkTrans(void *pData)
-INCLUDE_ASM(fldEmyBaseAppearEntry); // __int64 fldEmyBaseAppearEntry(fldEmyBaseCtx *)
-INCLUDE_ASM(fldEmyBaseAppearRun); // __int64 fldEmyBaseAppearRun(fldEmyBaseCtx *, float)
-INCLUDE_ASM(fldEmyBaseAppearExit); // __int64 fldEmyBaseAppearExit(fldEmyBaseOwner *)
-INCLUDE_ASM(fldEmyBaseGetNextAction); // __int64 fldEmyBaseGetNextAction(fldEnemyEmyWalk *)
-INCLUDE_ASM(fldEmyBaseLeaveEntryLayoutOff); // __int64 fldEmyBaseLeaveEntryLayoutOff(fldEnemyUnit *)
-INCLUDE_ASM(fldEmyBaseLeaveExitAction); // __int64 fldEmyBaseLeaveExitAction(__int64 a1)
-INCLUDE_ASM(fldEmyBaseNtcEntryOn); // __int64 fldEmyBaseNtcEntryOn(fldEmyBaseNtcOnCtx *ctx)
-INCLUDE_ASM(fldEmyBaseNtcExitOff); // __int64 fldEmyBaseNtcExitOff(fldEmyBaseNtcOffCtx *ctx)
-INCLUDE_ASM(fldEnemyEncountInitHitAttr); // __int64 fldEnemyEncountInitHitAttr(fldEnemyEncountUnit *)
-INCLUDE_ASM(fldEmyBaseRateRun); // __int64 fldEmyBaseRateRun(fldEnemyMoveUnit *, float)
-INCLUDE_ASM(fldEmyBaseClear); // __int64 fldEmyBaseClear(fldEmyBaseClearCtx *)
-INCLUDE_ASM(fldEmyBaseWaitCheck); // __int64 fldEmyBaseWaitCheck(fldEmyBaseWaitCtx *)
-INCLUDE_ASM(fldEmyBaseInitWait); // __int64 fldEmyBaseInitWait(fldEmyBaseInitCtx *)
-INCLUDE_ASM(fldEnemyPatrolRun); // __int64 fldEnemyPatrolRun(fldEnemyMoveUnit *, float)
-INCLUDE_ASM(fldEmyBaseNoopRun); // __int64 fldEmyBaseNoopRun()
-INCLUDE_ASM(fldEmyBaseSightTrans); // __int64 fldEmyBaseSightTrans(fldEmyBaseSightOwner *)
-INCLUDE_ASM(normalSyncUpdate_0); // __int64 normalSyncUpdate_0(__int64 a1)
-INCLUDE_ASM(fldEmyBaseNoopExit); // __int64 fldEmyBaseNoopExit()
-INCLUDE_ASM(fldNoop_0); // __int64 fldNoop_0()
-INCLUDE_ASM(fldUnitAnimEndState); // __int64 fldUnitAnimEndState(fldUnit_t *a1)
-INCLUDE_ASM(fldEnemyCreateWalk); // void fldEnemyCreateWalk(fldEnemyEmyWalk *)
+INCLUDE_ASM(fldEmyBaseHearTrans);
+s64 fldEmyBaseGetCount()
+{
+    return 12;
+}
+
+s64 fldEmyBaseGetLimit()
+{
+    return 12;
+}
+
+s64 fldEmyBaseGetActionId()
+{
+    return 12;
+}
+
+#ifdef NON_MATCHING
+// 1/12 words differ
+s32 fldEmyBaseHideEntry(fldUnit_t *pData)
+{
+    fldEmyMiscSetModelAlpha((s64)pData, 0);
+    fldUnitDetachPhysics(pData);
+    return 0;
+}
+#else
+INCLUDE_ASM(fldEmyBaseHideEntry);
+#endif
+
+INCLUDE_ASM(fldEmyBaseNoop);
+INCLUDE_ASM(fldEmyBaseDispose);
+INCLUDE_ASM(fldEmyBaseNoopEntry);
+s32 walkTrans(void *pData)
+{
+    if (fldEmyBaseInTrans(pData) == -1)
+    {
+        return -1;
+    }
+    return 3;
+}
+
+INCLUDE_ASM(fldEmyBaseAppearEntry);
+INCLUDE_ASM(fldEmyBaseAppearRun);
+INCLUDE_ASM(fldEmyBaseAppearExit);
+INCLUDE_ASM(fldEmyBaseGetNextAction);
+INCLUDE_ASM(fldEmyBaseLeaveEntryLayoutOff);
+INCLUDE_ASM(fldEmyBaseLeaveExitAction);
+INCLUDE_ASM(fldEmyBaseNtcEntryOn);
+INCLUDE_ASM(fldEmyBaseNtcExitOff);
+INCLUDE_ASM(fldEnemyEncountInitHitAttr);
+INCLUDE_ASM(fldEmyBaseRateRun);
+INCLUDE_ASM(fldEmyBaseClear);
+INCLUDE_ASM(fldEmyBaseWaitCheck);
+INCLUDE_ASM(fldEmyBaseInitWait);
+INCLUDE_ASM(fldEnemyPatrolRun);
+INCLUDE_ASM(fldEmyBaseNoopRun);
+INCLUDE_ASM(fldEmyBaseSightTrans);
+INCLUDE_ASM(normalSyncUpdate_0);
+INCLUDE_ASM(fldEmyBaseNoopExit);
+INCLUDE_ASM(fldNoop_0);
+#ifdef NON_MATCHING
+// 1/8 words differ
+s64 fldUnitAnimEndState(fldUnit_t *a1)
+{
+    if (fldUnitCheckAnimEnd(a1) & 1)
+    {
+        return 12;
+    }
+    return -1;
+}
+#else
+INCLUDE_ASM(fldUnitAnimEndState);
+#endif
+
+INCLUDE_ASM(fldEnemyCreateWalk);

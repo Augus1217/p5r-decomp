@@ -1,8 +1,41 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLTexture.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/core/src/kernel/gfdAsset.h"
 
-INCLUDE_ASM(gfdEPLTexturePrepare); // void gfdEPLTexturePrepare(gfdEPLTexture *pEPT)
-INCLUDE_ASM(gfdGridGetCellPos); // __int64 gfdGridGetCellPos(gfdEPLBoardGridParam *, gfdEPLBoardTiming *, float)
-INCLUDE_ASM(gfdResourceLoad); // __int64 gfdResourceLoad(__int64 path, unsigned int arg)
-INCLUDE_ASM(gfdResourceStreamRead); // __int64 gfdResourceStreamRead(gfdStream *a1)
-INCLUDE_ASM(gfdResourceFree); // void gfdResourceFree(gfdResource *resource)
+void gfdEPLTexturePrepare(gfdEPLTexture *pEPT)
+{
+    gfdEPLTexture_tag_10_t_18_t *pTexInfo = pEPT->asset->pTexInfo;
+    u32 width = gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTexInfo->pDesc);
+    u32 height = gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTexInfo->pDesc);
+    u32 intervalW = pEPT->header.intervalW;
+    u32 intervalH = pEPT->header.intervalH;
+    f32 pitchW = (f32)intervalW / (f32)width;
+    f32 pitchH = (f32)intervalH / (f32)height;
+    s32 repeatW = width / intervalW;
+    s32 repeatH = height / intervalH;
+    pEPT->repeatW = repeatW;
+    pEPT->repeatH = repeatH;
+    pEPT->pitchW = pitchW;
+    pEPT->pitchH = pitchH;
+    pEPT->length = repeatH * repeatW;
+}
+
+INCLUDE_ASM(gfdGridGetCellPos);
+s64 gfdResourceLoad(s64 path, u32 arg)
+{
+    u32 params[4];
+    *(s64 *)&params[2] = path;
+    params[0] = 0;
+    params[1] = arg;
+    gfdStream *pStream = gfdStreamOpen(3, 1, (u64 *)params);
+    s64 result = gfdResourceStreamRead(pStream);
+    gfdStreamClose(pStream);
+    return result;
+}
+
+INCLUDE_ASM(gfdResourceStreamRead);
+INCLUDE_ASM(gfdResourceFree);

@@ -1,24 +1,36 @@
 #include "include_asm.h"
 #include "app/system/itfPanel.h"
 
-INCLUDE_ASM(itfPanelMapItemPose); // void itfPanelMapItemPose(itfPanelMapWork *, int, int, int, float *)
-INCLUDE_ASM(itfSelectParticleTaskStart); // __int64 itfSelectParticleTaskStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfSelectParticleTaskUpdate); // __int64 itfSelectParticleTaskUpdate(gfdTask *)
-INCLUDE_ASM(itfTaskFinish); // void **itfTaskFinish(gfdTask *)
-INCLUDE_ASM(itfPanelMapGetEnabled); // __int64 itfPanelMapGetEnabled()
-INCLUDE_ASM(itfPanelMapRequestOpen); // void itfPanelMapRequestOpen(itfPanelMapRef *)
-INCLUDE_ASM(itfPanelMapRefCheckOverflow); // bool itfPanelMapRefCheckOverflow(itfPanelMapRef *)
-INCLUDE_ASM(itfPanelMapSetSelectIndex); // void itfPanelMapSetSelectIndex(itfPanelMapRef *, int, int)
-INCLUDE_ASM(itfPanelMapRefSetFrame); // __int64 itfPanelMapRefSetFrame(itfPanelMapRef *, float, float, float, float, float, float)
-INCLUDE_ASM(itfPanelMapRefSetSelect); // __int64 itfPanelMapRefSetSelect(itfPanelMapRef *, int, int)
-INCLUDE_ASM(itfPanelMapRequestClose); // void itfPanelMapRequestClose(itfPanelMapRef *)
-INCLUDE_ASM(itfPanelMapSelectTaskAbsent); // __int64 itfPanelMapSelectTaskAbsent()
-INCLUDE_ASM(itfPanelMapSetSelectNo); // __int64 itfPanelMapSetSelectNo(itfPanelMapRef *, int)
-INCLUDE_ASM(itfMsgProgWindowCreate); // __int64 itfMsgProgWindowCreate(itfPanelMapObject *)
-INCLUDE_ASM(itfPanelMapGetPersonaStatusSlot); // __int64 itfPanelMapGetPersonaStatusSlot(__int64 a1)
-INCLUDE_ASM(itfPanelMapGetTaskContextSlot); // sub_F00610_ret_t *itfPanelMapGetTaskContextSlot(__int64 a1)
-INCLUDE_ASM(itfPanelMapObjectSetupInput); // unsigned int *itfPanelMapObjectSetupInput(itfPanelMapObject *, int)
-INCLUDE_ASM(itfPanelMapViewUpdateButtons); // void itfPanelMapViewUpdateButtons(itfPanelMapView *, itfPanelMapWork *)
-INCLUDE_ASM(_ZN13itfItemSelectD1Ev); // unsigned int *itfItemSelect::~itfItemSelect(itfItemSelect *)
-INCLUDE_ASM(_ZN13itfItemSelect6DeleteEv); // unsigned int *itfItemSelect::Delete(itfItemSelect *this)
-INCLUDE_ASM(_ZN13itfItemSelect11GetTypeInfoEv); // __int64 itfItemSelect::GetTypeInfo(itfItemSelect *this)
+INCLUDE_ASM(itfPanelMapItemPose);
+INCLUDE_ASM(itfSelectParticleTaskStart);
+INCLUDE_ASM(itfSelectParticleTaskUpdate);
+INCLUDE_ASM(itfTaskFinish);
+s32 itfPanelMapGetEnabled()
+{
+    return 1;
+}
+
+INCLUDE_ASM(itfPanelMapRequestOpen);
+bool itfPanelMapRefCheckOverflow(itfPanelMapRef *a0)
+{
+    return a0->pRefData->state > 4;
+}
+
+INCLUDE_ASM(itfPanelMapSetSelectIndex);
+INCLUDE_ASM(itfPanelMapRefSetFrame);
+INCLUDE_ASM(itfPanelMapRefSetSelect);
+INCLUDE_ASM(itfPanelMapRequestClose);
+INCLUDE_ASM(itfPanelMapSelectTaskAbsent);
+INCLUDE_ASM(itfPanelMapSetSelectNo);
+INCLUDE_ASM(itfMsgProgWindowCreate);
+s64 itfPanelMapGetPersonaStatusSlot(s64 a1)
+{
+    return a1 + 88;
+}
+
+INCLUDE_ASM(itfPanelMapGetTaskContextSlot);
+INCLUDE_ASM(itfPanelMapObjectSetupInput);
+INCLUDE_ASM(itfPanelMapViewUpdateButtons);
+INCLUDE_ASM(_ZN13itfItemSelectD1Ev);
+INCLUDE_ASM(_ZN13itfItemSelect6DeleteEv);
+INCLUDE_ASM(_ZN13itfItemSelect11GetTypeInfoEv);

@@ -1,106 +1,126 @@
 #include "include_asm.h"
 #include "app/facility/combine/fclCombineMisc.h"
+#include "app/data/datGlobal.h"
+#include "app/data/datPersona.h"
 
-INCLUDE_ASM(fclCmbMisc_GetFormat); // datPersonaTable *fclCmbMisc_GetFormat(__int16 id)
-INCLUDE_ASM(fclCmbMisc_GetHighSpread); // int fclCmbMisc_GetHighSpread(fclHighSpread_s *pHighSpread, int type, int index, fclCmbPersonaRefTable *)
-INCLUDE_ASM(fclCmbMisc_ChkCombineLift); // int fclCmbMisc_ChkCombineLift(unsigned __int16 PersonaID)
-INCLUDE_ASM(fclCmbMiscSetHighSpreadArg); // void fclCmbMiscSetHighSpreadArg(fclCmbHighSpreadList *, __int64)
-INCLUDE_ASM(cmmCreate); // __int64 cmmCreate(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbMiscGetBonusExp); // __int64 fclCmbMiscGetBonusExp()
-INCLUDE_ASM(fclCmbMiscGetCombineExp); // __int64 fclCmbMiscGetCombineExp(int a1, unsigned int a2, unsigned int *a3)
-INCLUDE_ASM(fclCmbMiscGetExpRate); // __int64 fclCmbMiscGetExpRate(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbMiscGetResultRate); // __int64 fclCmbMiscGetResultRate(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbMiscEmptyCheck); // __int64 fclCmbMiscEmptyCheck()
-INCLUDE_ASM(fclCmbMiscEmptyUpdate); // __int64 fclCmbMiscEmptyUpdate()
-INCLUDE_ASM(fclCmbMisc_GetPersonaWork); // int fclCmbMisc_GetPersonaWork(void *pStock)
-INCLUDE_ASM(fclCmbMiscGetRaceLevelValue); // __int64 fclCmbMiscGetRaceLevelValue(__int64 a1)
-INCLUDE_ASM(fclCmbMiscSearchUpperRacePersona); // __int64 fclCmbMiscSearchUpperRacePersona(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclCmbMiscSearchLowerRacePersona); // __int64 fclCmbMiscSearchLowerRacePersona(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclCmbMisc_SpreadCombine); // unsigned __int8 fclCmbMisc_SpreadCombine(datPersonaWork *pPersonaWork, int type, void **pWork)
-INCLUDE_ASM(fclCmbMiscGetTableNum); // __int64 fclCmbMiscGetTableNum(__int64 a1)
-INCLUDE_ASM(fclCmbMisc_NormalSpreadCombine); // __int64 fclCmbMisc_NormalSpreadCombine(datPersonaWork *, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(fclCmbMisc_SPSpreadCombine); // unsigned __int8 fclCmbMisc_SPSpreadCombine(datPersonaWork *pPersonaWork, int type, unsigned __int16 *pPersonaID, int num)
-INCLUDE_ASM(fclCmbMiscGetSkillLimit); // __int64 fclCmbMiscGetSkillLimit(__int64 a1)
-INCLUDE_ASM(fclCmbMisc_SkillSuccessionList); // ilist_s *fclCmbMisc_SkillSuccessionList(datPersonaWork *pPersonaWork, void **pWork, int num, int *pSCNum)
-INCLUDE_ASM(fclCmbMiscFreeSkillList); // __int64 fclCmbMiscFreeSkillList(ilist_s *)
-INCLUDE_ASM(fclCmbMisc_SkillSuccession); // __int64 fclCmbMisc_SkillSuccession(datPersonaWork *pPersonaWork, void **pWork, int num)
-INCLUDE_ASM(fclCmbMiscAddSkillSuccession); // __int64 fclCmbMiscAddSkillSuccession(ilist_s *, _QWORD, _QWORD)
-INCLUDE_ASM(fclCmbMiscFreeSkillSuccessionList); // __int64 fclCmbMiscFreeSkillSuccessionList(ilist_s *)
-INCLUDE_ASM(fclCmbMisc_FixSpreadCombine); // int fclCmbMisc_FixSpreadCombine(fclPersonaWork_s *pfclWork, int Type, void **pWork)
-INCLUDE_ASM(fclCmbMiscEmptyEnd); // __int64 fclCmbMiscEmptyEnd()
-INCLUDE_ASM(fclCmbMiscCheckAccident); // __int64 fclCmbMiscCheckAccident(__int64 a1)
-INCLUDE_ASM(fclCmbMiscCheckLiftFlag); // __int64 fclCmbMiscCheckLiftFlag(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbMiscSetAccidentPersona); // __int64 fclCmbMiscSetAccidentPersona(fclCmbMiscPersonaSlot *, fclCmbMiscPersonaSlot *)
-INCLUDE_ASM(fclCmbMiscListAccidentPersona); // __int64 fclCmbMiscListAccidentPersona(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fclCmdMisc_SetSpreadCombine_Accident); // int fclCmdMisc_SetSpreadCombine_Accident(fclPersonaWork_s *pDstWork, fclPersonaWork_s *pSrcWork)
-INCLUDE_ASM(fclCmbMiscChkPersonaRate); // __int64 fclCmbMiscChkPersonaRate(_QWORD, datPersonaWork *, _QWORD, _QWORD)
-INCLUDE_ASM(fclCmbMiscCheckPersonaFlagTop); // __int64 fclCmbMiscCheckPersonaFlagTop(datPersonaWork *)
-INCLUDE_ASM(fclCmbMisc_GetFormat_0); // __int64 fclCmbMisc_GetFormat_0(__int64 a1)
-INCLUDE_ASM(fclCmbMiscChkSpreadRate); // bool fclCmbMiscChkSpreadRate(unsigned __int8 *flags, __int16 count)
-INCLUDE_ASM(fclCmbMiscChkTargetRate); // bool fclCmbMiscChkTargetRate(unsigned __int8 *flags)
-INCLUDE_ASM(fclCmbMiscSetSamePersonaCombine); // __int64 fclCmbMiscSetSamePersonaCombine(fclCmbMiscPersonaSlot *, fclCmbMiscPersonaSlot *)
-INCLUDE_ASM(fclCmbMiscGetRateTable); // fclCmbMiscRate *fclCmbMiscGetRateTable()
-INCLUDE_ASM(fclCmbMiscAddGrowthParams); // void fclCmbMiscAddGrowthParams(void *, __int16)
-INCLUDE_ASM(fclCombineCmbBonusUpdate); // bool fclCombineCmbBonusUpdate(datPersonaWork *a1, unsigned __int16 *a2)
-INCLUDE_ASM(fclCmbMiscSlotIsEmpty); // __int64 fclCmbMiscSlotIsEmpty(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbMiscGetSpreadRate); // __int64 fclCmbMiscGetSpreadRate()
-INCLUDE_ASM(fclCmbMiscLowSpreadUpdate); // __int64 fclCmbMiscLowSpreadUpdate(gfdTask *, _QWORD)
-INCLUDE_ASM(fclCmbMiscLowSpreadCheck); // __int64 fclCmbMiscLowSpreadCheck(gfdTask *, _QWORD)
-INCLUDE_ASM(fclCmbMiscStartResultMessage); // __int64 fclCmbMiscStartResultMessage(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbMiscAccidentUpdate); // __int64 fclCmbMiscAccidentUpdate(__int64 a1)
-INCLUDE_ASM(fclCmbMiscEndTask); // __int64 fclCmbMiscEndTask(__int64 a1)
-INCLUDE_ASM(j_IsFadeEnd); // __int64 j_IsFadeEnd()
-INCLUDE_ASM(fclCmbMiscSetSpecialCombine); // __int64 fclCmbMiscSetSpecialCombine(fclCmbMiscPersonaSlot *, _WORD *, fclCmbMiscPersonaSlot *, void *, __int16)
-INCLUDE_ASM(fclCmbMiscListSpreadPersona); // __int64 fclCmbMiscListSpreadPersona(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fclCmbMiscSetCount); // void fclCmbMiscSetCount(fclCmbMiscPersonaSlot *, __int16)
-INCLUDE_ASM(fclCmbMiscAddEntry); // void fclCmbMiscAddEntry(fclCmbMiscEntryList *, int, __int16)
-INCLUDE_ASM(fclCmbMiscSkillPick); // __int64 fclCmbMiscSkillPick(datPersonaWork *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(fclCmbMiscSkillPickByRule); // __int64 fclCmbMiscSkillPickByRule(datPersonaWork *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(fclCmbMiscGetPersonaFlagState); // __int64 fclCmbMiscGetPersonaFlagState(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbMisc_SpreadExection); // int fclCmbMisc_SpreadExection(fclPersonaWork_s *fclWork, void **pWork, int num)
-INCLUDE_ASM(fclCmbMiscApplyParamsUp); // __int64 fclCmbMiscApplyParamsUp(datPersonaWork *)
-INCLUDE_ASM(fclCmbMiscSetFlag); // __int64 fclCmbMiscSetFlag(datPersonaWork *, _QWORD)
-INCLUDE_ASM(fclCmbMisc_GetPersonaBookRate); // int fclCmbMisc_GetPersonaBookRate()
-INCLUDE_ASM(fclCmbMisc_SpreadTrial); // int fclCmbMisc_SpreadTrial(fclPersonaWork_s *fclWork, void **pWork, int num)
-INCLUDE_ASM(fclCmbMiscMatchMask); // __int64 fclCmbMiscMatchMask(fclCmbMiscCombineCond *, __int16, unsigned __int16 *, int)
-INCLUDE_ASM(fclCmbMiscGetHighSpreadValue); // __int64 fclCmbMiscGetHighSpreadValue(__int64 a1)
-INCLUDE_ASM(fclCmbMiscGetHighSpreadId); // __int64 fclCmbMiscGetHighSpreadId(fclCmbMiscSpreadRef *)
-INCLUDE_ASM(fclCmbMiscCollectIds); // __int64 fclCmbMiscCollectIds(fclCmbMiscIdSource *, _WORD *)
-INCLUDE_ASM(fclCmbMiscRollOutcome); // __int64 fclCmbMiscRollOutcome()
-INCLUDE_ASM(fclCmbMiscAddCombineGrowth); // __int64 fclCmbMiscAddCombineGrowth(fclCmbMiscGrowthAdd *, _BYTE *)
-INCLUDE_ASM(fclCmbMiscIncCount); // __int64 fclCmbMiscIncCount()
-INCLUDE_ASM(fclCmbMiscEmptyCallback); // void fclCmbMiscEmptyCallback()
-INCLUDE_ASM(fclCmbMiscEmptyHook); // void fclCmbMiscEmptyHook()
-INCLUDE_ASM(fclCombineChkSkillSelect); // char fclCombineChkSkillSelect()
-INCLUDE_ASM(fclCmbMiscGetRateScale); // float fclCmbMiscGetRateScale()
-INCLUDE_ASM(fclCmbMiscGetBonusRateTable); // __int64 fclCmbMiscGetBonusRateTable()
-INCLUDE_ASM(fclCmbMiscGetSuggestNum); // __int64 fclCmbMiscGetSuggestNum()
-INCLUDE_ASM(fclCmbMiscGetSuggestId); // __int64 fclCmbMiscGetSuggestId(__int64 a1)
-INCLUDE_ASM(fclCmbMiscGetPersonaIdCount); // __int64 fclCmbMiscGetPersonaIdCount()
-INCLUDE_ASM(fclCmbMiscGetPersonaId); // __int64 fclCmbMiscGetPersonaId(__int64 a1)
-INCLUDE_ASM(fclCmbMiscFindReadyPersona); // datPersonaWork *fclCmbMiscFindReadyPersona(void)
-INCLUDE_ASM(fclCmbMiscSetCounter); // void fclCmbMiscSetCounter(__int64 value)
-INCLUDE_ASM(fclCmbMiscGetCombineGlobal); // __int64 fclCmbMiscGetCombineGlobal()
-INCLUDE_ASM(fclCmbMiscGetPersonaCreateValue); // __int64 fclCmbMiscGetPersonaCreateValue(__int64 a1)
-INCLUDE_ASM(fclCmbMiscGetRandomSkill); // __int64 fclCmbMiscGetRandomSkill(__int64 a1)
-INCLUDE_ASM(fclCmbMiscGetItemList); // __int64 fclCmbMiscGetItemList(void *)
-INCLUDE_ASM(fclCmbMiscFindRecordByID); // _DWORD *fclCmbMiscFindRecordByID(unsigned __int16 a1)
-INCLUDE_ASM(fclCmbMiscStartPending); // __int64 fclCmbMiscStartPending()
-INCLUDE_ASM(fclCmbMiscGetPendingValue); // __int64 fclCmbMiscGetPendingValue()
-INCLUDE_ASM(fclCmbMiscSetSelectedId); // void fclCmbMiscSetSelectedId(__int64 a1)
-INCLUDE_ASM(fclCmbMiscResetCounters); // __int64 fclCmbMiscResetCounters()
-INCLUDE_ASM(fclCmbMiscGetParamCount); // __int64 fclCmbMiscGetParamCount(__int64 a1)
-INCLUDE_ASM(fclCmbMiscGetParamTotal); // __int64 fclCmbMiscGetParamTotal(__int64 a1)
-INCLUDE_ASM(fclCmbMiscUpdateEveryMorning); // __int64 fclCmbMiscUpdateEveryMorning()
-INCLUDE_ASM(fclCmbMiscFlushParamBonus); // void fclCmbMiscFlushParamBonus(_BYTE *)
-INCLUDE_ASM(fclCmbMiscGetEntryItemId); // __int64 fclCmbMiscGetEntryItemId(__int64 a1)
-INCLUDE_ASM(fclCmbMiscGetEntryAltItemId); // __int64 fclCmbMiscGetEntryAltItemId(__int64 a1)
-INCLUDE_ASM(fclCmbMiscGetEntryWeight); // __int64 fclCmbMiscGetEntryWeight(__int64 a1)
-INCLUDE_ASM(fclCmbMiscGetLevelSkills); // __int64 fclCmbMiscGetLevelSkills(int a1, _DWORD *a2)
-INCLUDE_ASM(fclCmbMiscGetSparePersonaId); // __int64 fclCmbMiscGetSparePersonaId(datPersonaWork *)
-INCLUDE_ASM(fclCmbMiscEquipNextPersona); // __int64 fclCmbMiscEquipNextPersona(datPersonaWork *)
-INCLUDE_ASM(fclCmbMisc_GetPersonaBook); // __int64 fclCmbMisc_GetPersonaBook(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbMisc_WritePersonaBook); // __int64 fclCmbMisc_WritePersonaBook(datPersonaWork *)
-INCLUDE_ASM(fclCmbMisc_ComparePersonaBook); // __int64 fclCmbMisc_ComparePersonaBook(datPersonaWork *)
-INCLUDE_ASM(fclCmbMiscCopyState); // __int64 fclCmbMiscCopyState(__int64 a1)
-INCLUDE_ASM(fclCmbMiscSetStockFlag); // void fclCmbMiscSetStockFlag(__int64, char)
+INCLUDE_ASM(fclCmbMisc_GetFormat);
+INCLUDE_ASM(fclCmbMisc_GetHighSpread);
+INCLUDE_ASM(fclCmbMisc_ChkCombineLift);
+INCLUDE_ASM(fclCmbMiscSetHighSpreadArg);
+INCLUDE_ASM(cmmCreate);
+INCLUDE_ASM(fclCmbMiscGetBonusExp);
+INCLUDE_ASM(fclCmbMiscGetCombineExp);
+INCLUDE_ASM(fclCmbMiscGetExpRate);
+INCLUDE_ASM(fclCmbMiscGetResultRate);
+INCLUDE_ASM(fclCmbMiscEmptyCheck);
+INCLUDE_ASM(fclCmbMiscEmptyUpdate);
+INCLUDE_ASM(fclCmbMisc_GetPersonaWork);
+INCLUDE_ASM(fclCmbMiscGetRaceLevelValue);
+INCLUDE_ASM(fclCmbMiscSearchUpperRacePersona);
+INCLUDE_ASM(fclCmbMiscSearchLowerRacePersona);
+INCLUDE_ASM(fclCmbMisc_SpreadCombine);
+INCLUDE_ASM(fclCmbMiscGetTableNum);
+INCLUDE_ASM(fclCmbMisc_NormalSpreadCombine);
+INCLUDE_ASM(fclCmbMisc_SPSpreadCombine);
+INCLUDE_ASM(fclCmbMiscGetSkillLimit);
+INCLUDE_ASM(fclCmbMisc_SkillSuccessionList);
+INCLUDE_ASM(fclCmbMiscFreeSkillList);
+INCLUDE_ASM(fclCmbMisc_SkillSuccession);
+INCLUDE_ASM(fclCmbMiscAddSkillSuccession);
+INCLUDE_ASM(fclCmbMiscFreeSkillSuccessionList);
+INCLUDE_ASM(fclCmbMisc_FixSpreadCombine);
+INCLUDE_ASM(fclCmbMiscEmptyEnd);
+INCLUDE_ASM(fclCmbMiscCheckAccident);
+INCLUDE_ASM(fclCmbMiscCheckLiftFlag);
+INCLUDE_ASM(fclCmbMiscSetAccidentPersona);
+INCLUDE_ASM(fclCmbMiscListAccidentPersona);
+INCLUDE_ASM(fclCmdMisc_SetSpreadCombine_Accident);
+INCLUDE_ASM(fclCmbMiscChkPersonaRate);
+#ifdef NON_MATCHING
+// 2/3 words differ
+s32 fclCmbMiscCheckPersonaFlagTop(datPersonaWork *a0)
+{
+    return (u8)a0->flags >> 7;
+}
+#else
+INCLUDE_ASM(fclCmbMiscCheckPersonaFlagTop);
+#endif
+
+INCLUDE_ASM(fclCmbMisc_GetFormat_0);
+INCLUDE_ASM(fclCmbMiscChkSpreadRate);
+INCLUDE_ASM(fclCmbMiscChkTargetRate);
+INCLUDE_ASM(fclCmbMiscSetSamePersonaCombine);
+INCLUDE_ASM(fclCmbMiscGetRateTable);
+INCLUDE_ASM(fclCmbMiscAddGrowthParams);
+INCLUDE_ASM(fclCombineCmbBonusUpdate);
+INCLUDE_ASM(fclCmbMiscSlotIsEmpty);
+INCLUDE_ASM(fclCmbMiscGetSpreadRate);
+INCLUDE_ASM(fclCmbMiscLowSpreadUpdate);
+INCLUDE_ASM(fclCmbMiscLowSpreadCheck);
+INCLUDE_ASM(fclCmbMiscStartResultMessage);
+INCLUDE_ASM(fclCmbMiscAccidentUpdate);
+INCLUDE_ASM(fclCmbMiscEndTask);
+INCLUDE_ASM(j_IsFadeEnd);
+INCLUDE_ASM(fclCmbMiscSetSpecialCombine);
+INCLUDE_ASM(fclCmbMiscListSpreadPersona);
+INCLUDE_ASM(fclCmbMiscSetCount);
+INCLUDE_ASM(fclCmbMiscAddEntry);
+INCLUDE_ASM(fclCmbMiscSkillPick);
+INCLUDE_ASM(fclCmbMiscSkillPickByRule);
+INCLUDE_ASM(fclCmbMiscGetPersonaFlagState);
+INCLUDE_ASM(fclCmbMisc_SpreadExection);
+INCLUDE_ASM(fclCmbMiscApplyParamsUp);
+INCLUDE_ASM(fclCmbMiscSetFlag);
+INCLUDE_ASM(fclCmbMisc_GetPersonaBookRate);
+INCLUDE_ASM(fclCmbMisc_SpreadTrial);
+INCLUDE_ASM(fclCmbMiscMatchMask);
+INCLUDE_ASM(fclCmbMiscGetHighSpreadValue);
+INCLUDE_ASM(fclCmbMiscGetHighSpreadId);
+INCLUDE_ASM(fclCmbMiscCollectIds);
+INCLUDE_ASM(fclCmbMiscRollOutcome);
+INCLUDE_ASM(fclCmbMiscAddCombineGrowth);
+INCLUDE_ASM(fclCmbMiscIncCount);
+INCLUDE_ASM(fclCmbMiscEmptyCallback);
+INCLUDE_ASM(fclCmbMiscEmptyHook);
+INCLUDE_ASM(fclCombineChkSkillSelect);
+INCLUDE_ASM(fclCmbMiscGetRateScale);
+INCLUDE_ASM(fclCmbMiscGetBonusRateTable);
+INCLUDE_ASM(fclCmbMiscGetSuggestNum);
+INCLUDE_ASM(fclCmbMiscGetSuggestId);
+INCLUDE_ASM(fclCmbMiscGetPersonaIdCount);
+INCLUDE_ASM(fclCmbMiscGetPersonaId);
+INCLUDE_ASM(fclCmbMiscFindReadyPersona);
+#ifdef NON_MATCHING
+// 1/3 words differ
+void fclCmbMiscSetCounter(s64 value)
+{
+    datSetCounter(247, value);
+}
+#else
+INCLUDE_ASM(fclCmbMiscSetCounter);
+#endif
+
+INCLUDE_ASM(fclCmbMiscGetCombineGlobal);
+INCLUDE_ASM(fclCmbMiscGetPersonaCreateValue);
+INCLUDE_ASM(fclCmbMiscGetRandomSkill);
+INCLUDE_ASM(fclCmbMiscGetItemList);
+INCLUDE_ASM(fclCmbMiscFindRecordByID);
+INCLUDE_ASM(fclCmbMiscStartPending);
+INCLUDE_ASM(fclCmbMiscGetPendingValue);
+INCLUDE_ASM(fclCmbMiscSetSelectedId);
+INCLUDE_ASM(fclCmbMiscResetCounters);
+INCLUDE_ASM(fclCmbMiscGetParamCount);
+INCLUDE_ASM(fclCmbMiscGetParamTotal);
+INCLUDE_ASM(fclCmbMiscUpdateEveryMorning);
+INCLUDE_ASM(fclCmbMiscFlushParamBonus);
+INCLUDE_ASM(fclCmbMiscGetEntryItemId);
+INCLUDE_ASM(fclCmbMiscGetEntryAltItemId);
+INCLUDE_ASM(fclCmbMiscGetEntryWeight);
+INCLUDE_ASM(fclCmbMiscGetLevelSkills);
+INCLUDE_ASM(fclCmbMiscGetSparePersonaId);
+INCLUDE_ASM(fclCmbMiscEquipNextPersona);
+INCLUDE_ASM(fclCmbMisc_GetPersonaBook);
+INCLUDE_ASM(fclCmbMisc_WritePersonaBook);
+INCLUDE_ASM(fclCmbMisc_ComparePersonaBook);
+INCLUDE_ASM(fclCmbMiscCopyState);
+INCLUDE_ASM(fclCmbMiscSetStockFlag);

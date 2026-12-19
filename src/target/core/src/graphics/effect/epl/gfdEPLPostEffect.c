@@ -1,68 +1,147 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLPostEffect.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPostEffectFlare.h"
+#include "target/core/src/graphics/effect/gfdLensFlare.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 
-INCLUDE_ASM(gfdEPLPostEffectRadialBlurSeek); // void gfdEPLPostEffectRadialBlurSeek(gfdEPLPostEffect *pPostEffect, float time)
-INCLUDE_ASM(gfdEPLPostEffectRadialBlurTm); // char gfdEPLPostEffectRadialBlurTm(gfdEPLPostEffect *pPostEffect)
-INCLUDE_ASM(gfdEPLPostEffectRadialBlurStreamRead); // void gfdEPLPostEffectRadialBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectRadialBlurParam *)
-INCLUDE_ASM(gfdEPLPostEffectRadialBlurStreamWrite); // int gfdEPLPostEffectRadialBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectRadialBlurParam *)
-INCLUDE_ASM(gfdEPLPostEffectStraightBlurSeek); // void gfdEPLPostEffectStraightBlurSeek(gfdEPLPostEffect *pPostEffect, float time)
-INCLUDE_ASM(gfdEPLPostEffectStraightBlurStreamRead); // void gfdEPLPostEffectStraightBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectSubPart *)
-INCLUDE_ASM(gfdEPLPostEffectStraightBlurStreamWrite); // int gfdEPLPostEffectStraightBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectSubPart *)
-INCLUDE_ASM(gfdEPLPostEffectNoiseBlurSeek); // void gfdEPLPostEffectNoiseBlurSeek(gfdEPLPostEffect *pPostEffect, float time)
-INCLUDE_ASM(gfdEPLPostEffectNoiseBlurStreamRead); // void gfdEPLPostEffectNoiseBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectNoiseBlurParam *)
-INCLUDE_ASM(gfdEPLPostEffectNoiseBlurStreamWrite); // int gfdEPLPostEffectNoiseBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectNoiseBlurSaveParam *)
-INCLUDE_ASM(gfdEPLPostEffectDistortBlurSeek); // void gfdEPLPostEffectDistortBlurSeek(gfdEPLPostEffect *pPostEffect, float time)
-INCLUDE_ASM(gfdEPLPostEffectDistortBlurStreamRead); // void gfdEPLPostEffectDistortBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectDistortBlurParam *)
-INCLUDE_ASM(gfdEPLPostEffectDistortBlurStreamWrite); // int gfdEPLPostEffectDistortBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectDistortBlurParam *)
-INCLUDE_ASM(gfdEPLPostEffectFillSeek); // void gfdEPLPostEffectFillSeek(gfdEPLPostEffect *pPostEffect, float time)
-INCLUDE_ASM(gfdEPLPostEffectFillStreamRead); // void gfdEPLPostEffectFillStreamRead(gfdStream *pStream, gfdEPLPostEffectFillParam *)
-INCLUDE_ASM(gfdEPLPostEffectFillStreamWrite); // int gfdEPLPostEffectFillStreamWrite(gfdStream *pStream, gfdEPLPostEffectFillSaveParam *)
-INCLUDE_ASM(gfdEPLPostEffectLensFlareSeek); // void gfdEPLPostEffectLensFlareSeek(gfdEPLPostEffect *pPostEffect, float time)
-INCLUDE_ASM(gfdEPLPostEffectLensFlareTm); // char gfdEPLPostEffectLensFlareTm(gfdEPLPostEffect *pPostEffect)
-INCLUDE_ASM(gfdEPLPostEffectLensFlarePartsInitialize); // void gfdEPLPostEffectLensFlarePartsInitialize(gfdEPLPostEffectLensFlareParts *pParts, gfdEPLPostEffectLensFlareParams *pParams)
-INCLUDE_ASM(gfdEPLPostEffectLensFlarePartsFinalize); // void gfdEPLPostEffectLensFlarePartsFinalize(gfdLensFlareReleaseWork **a1)
-INCLUDE_ASM(gfdEPLPostEffectLensFlareEntry); // void gfdEPLPostEffectLensFlareEntry(gfdRGBA *a1)
-INCLUDE_ASM(gfdEPLPostEffectLensFlareStreamRead); // void gfdEPLPostEffectLensFlareStreamRead(gfdStream *pStream, gfdEPLPostEffectLensFlareParam *)
-INCLUDE_ASM(gfdEPLPostEffectLensFlareStreamWrite); // int gfdEPLPostEffectLensFlareStreamWrite(gfdStream *pStream, gfdEPLPostEffectLensFlareParam *)
-INCLUDE_ASM(gfdEPLPostEffectColorSeek); // float gfdEPLPostEffectColorSeek(gfdEPLPostEffectState *, float)
-INCLUDE_ASM(gfdEPLPostEffectApply); // __int64 gfdEPLPostEffectApply(gfdEPLPostEffectApplyState *)
-INCLUDE_ASM(gfdEPLPostEffectHandleCreate); // struct gfdEPLPostEffectHandle *gfdEPLPostEffectHandleCreate(gfdEPLPostEffectHandle *, gfdEPLPostEffectDesc *)
-INCLUDE_ASM(gfdEPLPostEffectDestroy); // void gfdEPLPostEffectDestroy(struct gfdEPLPostEffectInstance **handle)
-INCLUDE_ASM(gfdEPLPostEffectLensFlareDraw); // void gfdEPLPostEffectLensFlareDraw(__int64 *effect)
-INCLUDE_ASM(gfdEPLPostEffectParamStreamRead); // void gfdEPLPostEffectParamStreamRead(gfdStream *, gfdEPLPostEffectParam *)
-INCLUDE_ASM(gfdEPLPostEffectParamStreamWrite); // __int64 gfdEPLPostEffectParamStreamWrite(gfdStream *, gfdEPLPostEffectTypeParam *)
-INCLUDE_ASM(gfdEPLPostEffectSetLinkedAsset); // __int64 gfdEPLPostEffectSetLinkedAsset(gfdEPLPostEffectNode *, __int64)
-INCLUDE_ASM(gfdEPLPostEffectColorCorrectSeek); // void gfdEPLPostEffectColorCorrectSeek(gfdEPLPostEffect *pPostEffect, float time)
-INCLUDE_ASM(gfdEPLPostEffectColorCorrectPartsInitialize); // void gfdEPLPostEffectColorCorrectPartsInitialize(gfdPostEffectColorCorrectParams *pParts, gfdEPLPostEffectColorCorrectParams *pParams)
-INCLUDE_ASM(gfdEPLPostEffectColorCorrectStreamRead); // void gfdEPLPostEffectColorCorrectStreamRead(gfdStream *pStream, gfdEPLPostEffectColorCorrectParam *)
-INCLUDE_ASM(gfdEPLPostEffectColorCorrectStreamWrite); // int gfdEPLPostEffectColorCorrectStreamWrite(gfdStream *pStream, gfdEPLPostEffectColorCorrectParam *)
-INCLUDE_ASM(gfdEPLPostEffectMonotoneSeek); // void gfdEPLPostEffectMonotoneSeek(gfdEPLPostEffect *pPostEffect, float time)
-INCLUDE_ASM(gfdEPLPostEffectMonotonePartsInitialize); // void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts, gfdEPLPostEffectMonotoneParams *pParams)
-INCLUDE_ASM(gfdEPLPostEffectMonotoneStreamRead); // void gfdEPLPostEffectMonotoneStreamRead(gfdStream *pStream, gfdEPLPostEffectMonotoneParam *)
-INCLUDE_ASM(gfdEPLPostEffectMonotoneStreamWrite); // int gfdEPLPostEffectMonotoneStreamWrite(gfdStream *pStream, gfdEPLPostEffectMonotoneParam *)
-INCLUDE_ASM(gfdEPLPostEffectColorTrackSeek); // void gfdEPLPostEffectColorTrackSeek(gfdEPLPostEffectState *, float)
-INCLUDE_ASM(gfdEPLPostEffectPartStreamRead); // void gfdEPLPostEffectPartStreamRead(gfdStream *a1, gfdEPLPostEffectPart *)
-INCLUDE_ASM(gfdEPLPostEffectPartStreamWrite); // __int64 gfdEPLPostEffectPartStreamWrite(gfdStream *a1, gfdEPLPostEffectPart *)
-INCLUDE_ASM(gfdEPLPostEffectColorFadeSeek); // void gfdEPLPostEffectColorFadeSeek(gfdEPLPostEffectState *, float)
-INCLUDE_ASM(gfdEPLPostEffectSubPartStreamRead); // void gfdEPLPostEffectSubPartStreamRead(gfdStream *a1, gfdEPLPostEffectSubPart *)
-INCLUDE_ASM(gfdEPLPostEffectSubPartStreamWrite); // __int64 gfdEPLPostEffectSubPartStreamWrite(gfdStream *a1, gfdEPLPostEffectSubPart *)
-INCLUDE_ASM(gfdEPLPostEffectCreate); // gfdEPLPostEffect *gfdEPLPostEffectCreate(unsigned int type, void *pParams)
-INCLUDE_ASM(gfdEPLPostEffectRelease); // void gfdEPLPostEffectRelease(gfdEPLPostEffect *pPostEffect)
-INCLUDE_ASM(gfdEPLPostEffectClone); // gfdEPLPostEffect *gfdEPLPostEffectClone(gfdEPLPostEffect *pSrc)
-INCLUDE_ASM(gfdEPLPostEffectUpdate); // void gfdEPLPostEffectUpdate(gfdEPLPostEffect *pPostEffect, float deltaTime)
-INCLUDE_ASM(gfdEPLPostEffectRender); // void gfdEPLPostEffectRender(unsigned int prioGrp, gfdEPLPostEffect *pPostEffect)
-INCLUDE_ASM(gfdEPLPostEffectSetTransform); // void gfdEPLPostEffectSetTransform(gfdEPLTransformRows *, _VmathMatrix4 *pMat)
-INCLUDE_ASM(gfdEPLPostEffectSetScale); // void gfdEPLPostEffectSetScale(gfdEPLPostEffect *pPostEffect, _VmathVector3 *pScl)
-INCLUDE_ASM(gfdEPLPostEffectSetColor); // void gfdEPLPostEffectSetColor(gfdEPLPostEffect *pPostEffect, unsigned int color)
-INCLUDE_ASM(gfdEPLPostEffectReset); // void gfdEPLPostEffectReset(gfdEPLPostEffect *pPostEffect)
-INCLUDE_ASM(gfdEPLPostEffectGetTypeMax); // unsigned int gfdEPLPostEffectGetTypeMax()
-INCLUDE_ASM(gfdEPLPostEffectGetName); // char *gfdEPLPostEffectGetName(unsigned int type)
-INCLUDE_ASM(gfdEPLPostEffectSetAsset); // void gfdEPLPostEffectSetAsset(gfdEPLPostEffectAssetHolder *, gfdAsset *pAsset, unsigned int slot)
-INCLUDE_ASM(gfdEPLPostEffectGetAsset); // gfdAsset *gfdEPLPostEffectGetAsset(gfdEPLPostEffect *pPostEffect, unsigned int slot)
-INCLUDE_ASM(gfdEPLPostEffectStreamRead); // void *gfdEPLPostEffectStreamRead(gfdStream *pStream)
-INCLUDE_ASM(gfdEPLPostEffectStreamWrite); // int gfdEPLPostEffectStreamWrite(gfdStream *pStream, gfdEPLPostEffectData *)
-INCLUDE_ASM(gfdEPLPostEffectSetParameter); // void gfdEPLPostEffectSetParameter(gfdEPLPostEffect *pPostEffect, void *pParams)
-INCLUDE_ASM(gfdEPLPostEffectGetValue); // __int64 gfdEPLPostEffectGetValue(gfdEPLPostEffectRef *)
-INCLUDE_ASM(gfdEPLPostEffectApplyKey); // void gfdEPLPostEffectApplyKey(gfdEPLPostEffect *pPostEffect, gfdKeyTrack *pKey)
-INCLUDE_ASM(gfdEPLPostEffectSetDirty); // void gfdEPLPostEffectSetDirty(gfdEPLPostEffect *pPostEffect)
-INCLUDE_ASM(gfdEPLRandStep); // unsigned int gfdEPLRandStep(unsigned int *seed)
+INCLUDE_ASM(gfdEPLPostEffectRadialBlurSeek);
+INCLUDE_ASM(gfdEPLPostEffectRadialBlurTm);
+INCLUDE_ASM(gfdEPLPostEffectRadialBlurStreamRead);
+s32 gfdEPLPostEffectRadialBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectRadialBlurParam *a1)
+{
+    s32 size = gfdEPLCurve4StreamWrite(pStream, &a1->strengthCurve);
+    size += gfdStreamWriteUInt32(pStream, a1->flags);
+    size += gfdEPLCurve4StreamWrite(pStream, &a1->centerCurve);
+    size += gfdStreamWriteFloat(pStream, a1->centerX);
+    size += gfdStreamWriteFloat(pStream, a1->centerY);
+    size += gfdStreamWriteFloat(pStream, a1->strength);
+    return size + gfdStreamWriteUInt8(pStream, a1->enable);
+}
+
+INCLUDE_ASM(gfdEPLPostEffectStraightBlurSeek);
+INCLUDE_ASM(gfdEPLPostEffectStraightBlurStreamRead);
+s32 gfdEPLPostEffectStraightBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectSubPart *a1)
+{
+    s32 size = gfdEPLCurve4StreamWrite(pStream, (gfdCurve4 *)&a1->posCurve);
+    size += gfdStreamWriteUInt32(pStream, a1->flags);
+    size += gfdEPLCurve4StreamWrite(pStream, (gfdCurve4 *)&a1->rotCurve);
+    return size + gfdStreamWriteFloat(pStream, a1->life);
+}
+
+INCLUDE_ASM(gfdEPLPostEffectNoiseBlurSeek);
+INCLUDE_ASM(gfdEPLPostEffectNoiseBlurStreamRead);
+INCLUDE_ASM(gfdEPLPostEffectNoiseBlurStreamWrite);
+INCLUDE_ASM(gfdEPLPostEffectDistortBlurSeek);
+INCLUDE_ASM(gfdEPLPostEffectDistortBlurStreamRead);
+INCLUDE_ASM(gfdEPLPostEffectDistortBlurStreamWrite);
+INCLUDE_ASM(gfdEPLPostEffectFillSeek);
+INCLUDE_ASM(gfdEPLPostEffectFillStreamRead);
+INCLUDE_ASM(gfdEPLPostEffectFillStreamWrite);
+INCLUDE_ASM(gfdEPLPostEffectLensFlareSeek);
+INCLUDE_ASM(gfdEPLPostEffectLensFlareTm);
+INCLUDE_ASM(gfdEPLPostEffectLensFlarePartsInitialize);
+void gfdEPLPostEffectLensFlarePartsFinalize(gfdLensFlareReleaseWork **a1)
+{
+    if (*a1) {
+        gfdLensFlareRelease((gfdLensFlare *)*a1);
+        *a1 = NULL;
+    }
+}
+
+INCLUDE_ASM(gfdEPLPostEffectLensFlareEntry);
+INCLUDE_ASM(gfdEPLPostEffectLensFlareStreamRead);
+INCLUDE_ASM(gfdEPLPostEffectLensFlareStreamWrite);
+INCLUDE_ASM(gfdEPLPostEffectColorSeek);
+INCLUDE_ASM(gfdEPLPostEffectApply);
+INCLUDE_ASM(gfdEPLPostEffectHandleCreate);
+void gfdEPLPostEffectDestroy(gfdEPLPostEffectInstance **handle)
+{
+    if (*handle) {
+        gfdEPLPostEffectInstanceRelease(*handle);
+        *handle = NULL;
+    }
+}
+
+INCLUDE_ASM(gfdEPLPostEffectLensFlareDraw);
+INCLUDE_ASM(gfdEPLPostEffectParamStreamRead);
+INCLUDE_ASM(gfdEPLPostEffectParamStreamWrite);
+INCLUDE_ASM(gfdEPLPostEffectSetLinkedAsset);
+INCLUDE_ASM(gfdEPLPostEffectColorCorrectSeek);
+INCLUDE_ASM(gfdEPLPostEffectColorCorrectPartsInitialize);
+INCLUDE_ASM(gfdEPLPostEffectColorCorrectStreamRead);
+s32 gfdEPLPostEffectColorCorrectStreamWrite(gfdStream *pStream, gfdEPLPostEffectColorCorrectParam *a1)
+{
+    s32 size = gfdStreamWriteFloat(pStream, a1->gainR);
+    size += gfdStreamWriteFloat(pStream, a1->gainG);
+    size += gfdStreamWriteFloat(pStream, a1->gainB);
+    size += gfdStreamWriteFloat(pStream, a1->offsetR);
+    size += gfdStreamWriteFloat(pStream, a1->offsetG);
+    size += gfdStreamWriteFloat(pStream, a1->offsetB);
+    return size + gfdEPLFadeStreamWrite(pStream, (gfdEPLFadeRange *)(a1 + 1));
+}
+
+INCLUDE_ASM(gfdEPLPostEffectMonotoneSeek);
+INCLUDE_ASM(gfdEPLPostEffectMonotonePartsInitialize);
+INCLUDE_ASM(gfdEPLPostEffectMonotoneStreamRead);
+INCLUDE_ASM(gfdEPLPostEffectMonotoneStreamWrite);
+INCLUDE_ASM(gfdEPLPostEffectColorTrackSeek);
+INCLUDE_ASM(gfdEPLPostEffectPartStreamRead);
+s64 gfdEPLPostEffectPartStreamWrite(gfdStream *a1, gfdEPLPostEffectPart *a2)
+{
+    u32 size = gfdEPLCurve4StreamWrite(a1, (gfdCurve4 *)&a2->posCurve);
+    size += gfdStreamWriteUInt32(a1, a2->flags);
+    size += gfdEPLCurve4StreamWrite(a1, (gfdCurve4 *)&a2->rotCurve);
+    size += gfdStreamWriteFloat(a1, a2->lifeMin);
+    return size + gfdStreamWriteFloat(a1, a2->lifeMax);
+}
+
+INCLUDE_ASM(gfdEPLPostEffectColorFadeSeek);
+INCLUDE_ASM(gfdEPLPostEffectSubPartStreamRead);
+s64 gfdEPLPostEffectSubPartStreamWrite(gfdStream *a1, gfdEPLPostEffectSubPart *a2)
+{
+    u32 size = gfdEPLCurve4StreamWrite(a1, (gfdCurve4 *)&a2->posCurve);
+    size += gfdStreamWriteUInt32(a1, a2->flags);
+    size += gfdEPLCurve4StreamWrite(a1, (gfdCurve4 *)&a2->rotCurve);
+    return size + gfdStreamWriteFloat(a1, a2->life);
+}
+
+INCLUDE_ASM(gfdEPLPostEffectCreate);
+INCLUDE_ASM(gfdEPLPostEffectRelease);
+INCLUDE_ASM(gfdEPLPostEffectClone);
+INCLUDE_ASM(gfdEPLPostEffectUpdate);
+INCLUDE_ASM(gfdEPLPostEffectRender);
+INCLUDE_ASM(gfdEPLPostEffectSetTransform);
+INCLUDE_ASM(gfdEPLPostEffectSetScale);
+void gfdEPLPostEffectSetColor(gfdEPLPostEffect * pPolyFlash, u32 color)
+{
+    pPolyFlash->rgba = color;
+}
+
+INCLUDE_ASM(gfdEPLPostEffectReset);
+u32 gfdEPLPostEffectGetTypeMax(void)
+{
+    return 12;
+}
+
+INCLUDE_ASM(gfdEPLPostEffectGetName);
+INCLUDE_ASM(gfdEPLPostEffectSetAsset);
+INCLUDE_ASM(gfdEPLPostEffectGetAsset);
+INCLUDE_ASM(gfdEPLPostEffectStreamRead);
+INCLUDE_ASM(gfdEPLPostEffectStreamWrite);
+void gfdEPLPostEffectSetParameter(gfdEPLPostEffect *pPostEffect, void *pParams)
+{
+    s32 size = gfdEPLParameterGetSize((gfdEPLParameter *)pPostEffect->params);
+    gfdEPLParameterRelease((gfdEPLParameter *)pPostEffect->params);
+    pPostEffect->params = (gfdEPLPostEffect_tag_58_t *)gfdEPLParameterCreate(pParams, size);
+}
+
+INCLUDE_ASM(gfdEPLPostEffectGetValue);
+INCLUDE_ASM(gfdEPLPostEffectApplyKey);
+void gfdEPLPostEffectSetDirty(gfdEPLPostEffect * pPolyFlash)
+{
+    pPolyFlash->dirty |= 0x80000000;
+}
+
+INCLUDE_ASM(gfdEPLRandStep);

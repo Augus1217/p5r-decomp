@@ -1,9 +1,27 @@
 #include "include_asm.h"
 #include "app/resource/resrcLOD.h"
+#include "target/core/src/utility/gfdItemArray.h"
+#include "target/core/src/graphics/gfdMaterial.h"
+#include "app/field/fldProperty.h"
 
-INCLUDE_ASM(resrcLodCollect); // gfdItemArray *resrcLodCollect(gfdNode *)
-INCLUDE_ASM(collectHierarchyRecursive_1); // __int64 collectHierarchyRecursive_1(gfdNode *result, gfdItemArray *a2, char a3)
-INCLUDE_ASM(resrcLodUpdate); // void resrcLodUpdate(resrcLODSet *, float *)
-INCLUDE_ASM(collectLodObjectRecursive); // __int64 collectLodObjectRecursive(gfdNode *, _QWORD)
-INCLUDE_ASM(sortOrder); // __int64 sortOrder(resrcLodDistance *, resrcLodDistanceB *)
-INCLUDE_ASM(resrcLODSetHierarchyAlpha); // void resrcLODSetHierarchyAlpha(resrcLODHierarchy *, long double)
+gfdItemArray *resrcLodCollect(gfdNode *a0)
+{
+    gfdItemArray *items = gfdItemArrayCreateHint(5, 128, NULL, 0xFF000007);
+
+    collectHierarchyRecursive_1(a0, items, 1);
+    if (items->count != 0) {
+        return items;
+    }
+    gfdItemArrayRelease(items);
+    return NULL;
+}
+
+INCLUDE_ASM(collectHierarchyRecursive_1);
+INCLUDE_ASM(resrcLodUpdate);
+INCLUDE_ASM(collectLodObjectRecursive);
+s64 sortOrder(resrcLodDistance *a0, resrcLodDistanceB *a1)
+{
+    return (u32)(s32)(a0->distance - a1->distance);
+}
+
+INCLUDE_ASM(resrcLODSetHierarchyAlpha);

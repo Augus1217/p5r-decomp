@@ -1,179 +1,185 @@
 #include "include_asm.h"
 #include "app/camp/cmpConfig.h"
 
-INCLUDE_ASM(cmpConfigApplySettings); // __int64 cmpConfigApplySettings()
-INCLUDE_ASM(j_cmpConfigApplySettings); // __int64 j_cmpConfigApplySettings()
-INCLUDE_ASM(cmpConfigDisplayMenuPrimCreate); // void cmpConfigDisplayMenuPrimCreate(cmpConfigDisplayMenuList *)
-INCLUDE_ASM(cmpConfigDisplayGetPlgId); // __int64 cmpConfigDisplayGetPlgId()
-INCLUDE_ASM(cmpArgFreeBuffers); // void cmpArgFreeBuffers(cmpBufferSet *)
-INCLUDE_ASM(cmpConfigMenuClearCursor); // void cmpConfigMenuClearCursor(cmpConfigDisplayMenuList *)
-INCLUDE_ASM(cmpInitStateOnce); // void cmpInitStateOnce(cmpInitState *)
-INCLUDE_ASM(cmpWidgetPanelFadeUpdate); // void cmpWidgetPanelFadeUpdate(cmpWidgetPanelWork *)
-INCLUDE_ASM(cmpWidgetPanelDraw); // void cmpWidgetPanelDraw(cmpWidgetPanelWork *panel, float alpha)
-INCLUDE_ASM(cmpConfigMenuClearListHead); // void cmpConfigMenuClearListHead(cmpConfigMenuSlotGroup *)
-INCLUDE_ASM(cmpParticlesInit); // void cmpParticlesInit(__int64 pParticles)
-INCLUDE_ASM(cmpWidgetPanelSlideUpdate); // void cmpWidgetPanelSlideUpdate(cmpWidgetPanelWork *)
-INCLUDE_ASM(cmpWidgetPanelEntryDraw); // void cmpWidgetPanelEntryDraw(cmpWidgetPanelWork *, unsigned __int8, float, float, long double)
-INCLUDE_ASM(cmpConfigMenuClearListTail); // void cmpConfigMenuClearListTail(cmpConfigMenuSlotTable *)
-INCLUDE_ASM(cmpDisplayMenuListInit); // void cmpDisplayMenuListInit(cmpConfigDisplayMenuList *)
-INCLUDE_ASM(cmpWidgetPanelUpdateMoveTweens); // void cmpWidgetPanelUpdateMoveTweens(cmpWidgetPanelWork *)
-INCLUDE_ASM(cmpWidgetPanelKeyDraw); // void cmpWidgetPanelKeyDraw(cmpWidgetPanelWork *, char, float, float, long double)
-INCLUDE_ASM(cmpConfigMenuClearSlotState); // void cmpConfigMenuClearSlotState(cmpConfigMenuSlotState *)
-INCLUDE_ASM(cmpConfigDisplayMenuListInitLayout); // void cmpConfigDisplayMenuListInitLayout(cmpConfigDisplayMenuList *)
-INCLUDE_ASM(cmpWidgetPanelUpdateTexTweens); // void cmpWidgetPanelUpdateTexTweens(cmpWidgetPanelWork *)
-INCLUDE_ASM(cmpPanelStateDraw); // void cmpPanelStateDraw(cmpWidgetPanelWork *)
-INCLUDE_ASM(cmpConfigParticleParamLoadDefault); // __int64 cmpConfigParticleParamLoadDefault(__int64 a1)
-INCLUDE_ASM(cmpPersonaEffectUpdate); // void cmpPersonaEffectUpdate(cmpWidgetPanelWork *)
-INCLUDE_ASM(cmpWidgetPanelDrawQuad); // float cmpWidgetPanelDrawQuad(cmpWidgetPanelWork *, unsigned __int8, float, float, long double)
-INCLUDE_ASM(cmpConfigMenuClearScroll); // void cmpConfigMenuClearScroll(cmpConfigDisplayMenuList *)
-INCLUDE_ASM(cmpWidgetPanelUpdateShake); // void cmpWidgetPanelUpdateShake(cmpWidgetPanelWork *)
-INCLUDE_ASM(cmpConfigMenuColorSet); // void cmpConfigMenuColorSet(cmpConfigDisplayMenuList *, char)
-INCLUDE_ASM(cmpDisplayMenuListSlide); // void cmpDisplayMenuListSlide(cmpConfigDisplayMenuList *, char)
-INCLUDE_ASM(cmpWidgetPanelUpdateCursorTweens); // void cmpWidgetPanelUpdateCursorTweens(cmpWidgetPanelWork *)
-INCLUDE_ASM(cmpConfigMenuResetState); // void cmpConfigMenuResetState(cmpConfigDisplayMenuList *)
-INCLUDE_ASM(cmpEffectStart); // __int64 cmpEffectStart(cmpEffect *)
-INCLUDE_ASM(cmpWidgetPanelCheckParamBlockDone); // __int64 cmpWidgetPanelCheckParamBlockDone(cmpWidgetPanelWork *)
-INCLUDE_ASM(cmpWidgetPanelMenuItemDraw); // void cmpWidgetPanelMenuItemDraw(cmpWidgetPanelWork *, float, float, long double)
-INCLUDE_ASM(cmpRefSetDestroy); // unsigned int *cmpRefSetDestroy(cmpRefSet *)
-INCLUDE_ASM(cmpRefSetRelease); // __int64 cmpRefSetRelease(cmpRefSet *)
-INCLUDE_ASM(cmpRefSetDelete); // unsigned int *cmpRefSetDelete(cmpRefSetObject *a1)
-INCLUDE_ASM(cmpConfigMenuWidgetsCreate); // unsigned int *cmpConfigMenuWidgetsCreate(cmpConfigMenuWidgets *, cmpConfigMenuParam *)
-INCLUDE_ASM(cmpConfigScrollKeysPosSet); // unsigned int *cmpConfigScrollKeysPosSet(cmpConfigScrollKeys *, float *)
-INCLUDE_ASM(cmpMainTaskFind); // gfdTask *__usercall cmpMainTaskFind(_QWORD *a1, __int64 a2)
-INCLUDE_ASM(cmpStartCampConfig); // gfdTask *cmpStartCampConfig(gfdTask *id, int type)
-INCLUDE_ASM(cmpConfigMain); // __int64 cmpConfigMain(gfdTask *id, float deltaTime)
-INCLUDE_ASM(cmpConfigDell); // void cmpConfigDell(gfdTask *id)
-INCLUDE_ASM(cmpCampMenuSetCallbackArg); // void cmpCampMenuSetCallbackArg(cmpCampMenu *, __int64)
-INCLUDE_ASM(cmpConfigRowInput); // __int64 cmpConfigRowInput(cmpConfigState *, void *, cmpConfigScrollKeys *)
-INCLUDE_ASM(cmpConfigReset); // void cmpConfigReset(cmpConfigSession *)
-INCLUDE_ASM(cmpConfigSyncFlag); // void cmpConfigSyncFlag(cmpConfigFlagState *)
-INCLUDE_ASM(cmpCampMenuGetBusyFlag); // __int64 cmpCampMenuGetBusyFlag(cmpCampMenu *)
-INCLUDE_ASM(cmpTaskWorkIsFinished); // __int64 cmpTaskWorkIsFinished(cmpTaskWork *)
-INCLUDE_ASM(cmpConfigSettingsStateInit); // __int64 cmpConfigSettingsStateInit(cmpConfigSettingsState *, __int64 *)
-INCLUDE_ASM(cmpDisplayMenuSetState); // __int64 cmpDisplayMenuSetState(cmpConfigDisplayMenuPanel *, int)
-INCLUDE_ASM(cmpConfigScrollBarUpdate); // __int64 cmpConfigScrollBarUpdate(cmpConfigSettingsState *, __int64, cmpConfigScrollKeys *)
-INCLUDE_ASM(cmpLatchTake); // __int64 cmpLatchTake(cmpLatch *)
+INCLUDE_ASM(cmpConfigApplySettings);
+INCLUDE_ASM(j_cmpConfigApplySettings);
+INCLUDE_ASM(cmpConfigDisplayMenuPrimCreate);
+INCLUDE_ASM(cmpConfigDisplayGetPlgId);
+INCLUDE_ASM(cmpArgFreeBuffers);
+INCLUDE_ASM(cmpConfigMenuClearCursor);
+INCLUDE_ASM(cmpInitStateOnce);
+INCLUDE_ASM(cmpWidgetPanelFadeUpdate);
+INCLUDE_ASM(cmpWidgetPanelDraw);
+INCLUDE_ASM(cmpConfigMenuClearListHead);
+INCLUDE_ASM(cmpParticlesInit);
+INCLUDE_ASM(cmpWidgetPanelSlideUpdate);
+INCLUDE_ASM(cmpWidgetPanelEntryDraw);
+INCLUDE_ASM(cmpConfigMenuClearListTail);
+INCLUDE_ASM(cmpDisplayMenuListInit);
+INCLUDE_ASM(cmpWidgetPanelUpdateMoveTweens);
+INCLUDE_ASM(cmpWidgetPanelKeyDraw);
+INCLUDE_ASM(cmpConfigMenuClearSlotState);
+INCLUDE_ASM(cmpConfigDisplayMenuListInitLayout);
+INCLUDE_ASM(cmpWidgetPanelUpdateTexTweens);
+INCLUDE_ASM(cmpPanelStateDraw);
+INCLUDE_ASM(cmpConfigParticleParamLoadDefault);
+INCLUDE_ASM(cmpPersonaEffectUpdate);
+INCLUDE_ASM(cmpWidgetPanelDrawQuad);
+INCLUDE_ASM(cmpConfigMenuClearScroll);
+INCLUDE_ASM(cmpWidgetPanelUpdateShake);
+INCLUDE_ASM(cmpConfigMenuColorSet);
+INCLUDE_ASM(cmpDisplayMenuListSlide);
+INCLUDE_ASM(cmpWidgetPanelUpdateCursorTweens);
+INCLUDE_ASM(cmpConfigMenuResetState);
+INCLUDE_ASM(cmpEffectStart);
+INCLUDE_ASM(cmpWidgetPanelCheckParamBlockDone);
+INCLUDE_ASM(cmpWidgetPanelMenuItemDraw);
+INCLUDE_ASM(cmpRefSetDestroy);
+INCLUDE_ASM(cmpRefSetRelease);
+INCLUDE_ASM(cmpRefSetDelete);
+INCLUDE_ASM(cmpConfigMenuWidgetsCreate);
+INCLUDE_ASM(cmpConfigScrollKeysPosSet);
+INCLUDE_ASM(cmpMainTaskFind);
+INCLUDE_ASM(cmpStartCampConfig);
+INCLUDE_ASM(cmpConfigMain);
+INCLUDE_ASM(cmpConfigDell);
+INCLUDE_ASM(cmpCampMenuSetCallbackArg);
+INCLUDE_ASM(cmpConfigRowInput);
+INCLUDE_ASM(cmpConfigReset);
+INCLUDE_ASM(cmpConfigSyncFlag);
+INCLUDE_ASM(cmpCampMenuGetBusyFlag);
+INCLUDE_ASM(cmpTaskWorkIsFinished);
+INCLUDE_ASM(cmpConfigSettingsStateInit);
+INCLUDE_ASM(cmpDisplayMenuSetState);
+INCLUDE_ASM(cmpConfigScrollBarUpdate);
+INCLUDE_ASM(cmpLatchTake);
+
 void cmpNoop()
 {
 }
-INCLUDE_ASM(cmpConfigDisplayMenuSetCursor); // __int64 cmpConfigDisplayMenuSetCursor(cmpConfigDisplayMenuPanel *, int, unsigned int)
-INCLUDE_ASM(cmpSeqIsIdle); // bool cmpSeqIsIdle(cmpSeqTask *)
-INCLUDE_ASM(cmpConfigStoreSettings); // void cmpConfigStoreSettings(cmpConfigSettingsMenu *)
-INCLUDE_ASM(cmpConfigIsDirty); // bool cmpConfigIsDirty(cmpConfigMenu *)
-INCLUDE_ASM(cmpFlagCompare); // __int64 cmpFlagCompare(cmpConfigFlagView *)
-INCLUDE_ASM(cmpConfigGetCurrentValue); // __int64 cmpConfigGetCurrentValue(cmpConfigMenu *)
-INCLUDE_ASM(cmpDestroyCampConfig); // void cmpDestroyCampConfig(cmpCampConfigHandles *)
-INCLUDE_ASM(cmpSettingsSnapshotCreate); // __int64 cmpSettingsSnapshotCreate()
-INCLUDE_ASM(cmpCmpStateApply); // void cmpCmpStateApply(cmpCmpState *)
-INCLUDE_ASM(cmpMenuPanelSetState); // __int64 cmpMenuPanelSetState(cmpConfigDisplayMenuPanel *, char, char)
-INCLUDE_ASM(cmpMenuPanelIsOpen); // bool cmpMenuPanelIsOpen(cmpMenuHost *)
-INCLUDE_ASM(cmpMenuPanelGetState); // __int64 cmpMenuPanelGetState(cmpConfigDisplayMenuPanel *)
-INCLUDE_ASM(cmpAllocInit); // __int64 cmpAllocInit(sprHandleParam *handle)
-INCLUDE_ASM(cmpListDraw); // void cmpListDraw(__int64, cmpListWork *)
-INCLUDE_ASM(cmpListPageDraw); // void cmpListPageDraw(cmpWidgetPanelWork *, int, unsigned int, unsigned int, long double, long double, long double)
-INCLUDE_ASM(cmpListCursorDraw); // double cmpListCursorDraw(__int64 a1, __int64 a2, float a3, float a4, double a5, float a6, float a7, float a8, float a9)
-INCLUDE_ASM(cmpSkillListInit); // __int64 cmpSkillListInit(__int64, unsigned int, int, float, float, long double, float)
-INCLUDE_ASM(cmpListScrollDraw); // __int64 cmpListScrollDraw(cmpWidgetPanelWork *, unsigned int, int, long double, long double, long double)
-INCLUDE_ASM(cmpListFooterDraw); // float cmpListFooterDraw(__int64 a1, unsigned int a2, int a3, long double a4, float a5, long double a6)
-INCLUDE_ASM(cmpDetailMenuFinalize); // __int64 cmpDetailMenuFinalize(cmpDetailMenu *)
-INCLUDE_ASM(cmpDetailMenuDelete); // __int64 cmpDetailMenuDelete(cmpDetailMenu *)
-INCLUDE_ASM(cmpConfigCategoryMenuInit); // __int64 cmpConfigCategoryMenuInit(cmpConfigCategoryMenu *, int)
-INCLUDE_ASM(cmpConfigMenuUpdate); // __int64 __usercall cmpConfigMenuUpdate(cmpConfigSystemMenuWork *a1, fldTaskEvent *a2, __int64 a3)
-INCLUDE_ASM(cmpDetailMenuRemoveCallbacks); // __int64 cmpDetailMenuRemoveCallbacks(cmpDetailMenuCallbackOwner *a1, float a2)
-INCLUDE_ASM(cmpDetailMenuSubmitDraw); // __int64 cmpDetailMenuSubmitDraw(cmpDetailMenu *, unsigned int, char *, unsigned int)
-INCLUDE_ASM(cmpDetailMenuIsClosing); // __int64 cmpDetailMenuIsClosing(cmpDetailMenu *)
-INCLUDE_ASM(cmpDetailMenuIsClosed); // __int64 cmpDetailMenuIsClosed(cmpDetailMenu *)
-INCLUDE_ASM(cmpDetailDraw); // void cmpDetailDraw(__int64, cmpDetailWork *)
-INCLUDE_ASM(cmpSelectViewRefresh); // unsigned int *cmpSelectViewRefresh(cmpSelectView *)
-INCLUDE_ASM(cmpSeqResultEvent); // void cmpSeqResultEvent(cmpSeqResultEvent_t *, cmpSeqResult *, __int64)
-INCLUDE_ASM(cmpSeqTaskStep); // void cmpSeqTaskStep(cmpDetailWork *, int *, __int64)
-INCLUDE_ASM(cmpSeqExitResult); // void cmpSeqExitResult(cmpSeqExit *, int *, __int64)
-INCLUDE_ASM(cmpConfigCategoryMenuCreate); // __int64 cmpConfigCategoryMenuCreate(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpCampMenuIsDetailClosing); // __int64 cmpCampMenuIsDetailClosing(cmpCampMenu *)
-INCLUDE_ASM(cmpTaskWorkIsPcVisible); // __int64 cmpTaskWorkIsPcVisible(cmpTaskWork *)
-INCLUDE_ASM(cmpCallRelativeA); // __int64 cmpCallRelativeA(__int64, char **, void *)
-INCLUDE_ASM(cmpConfigMenuTaskInit); // __int64 cmpConfigMenuTaskInit(cmpMainMenuWork *, cmpConfigMenuAllocator *)
-INCLUDE_ASM(cmpMenuMainFinalize); // __int64 cmpMenuMainFinalize(cmpMainMenuWork *)
-INCLUDE_ASM(cmpReleaseRefs); // unsigned int *cmpReleaseRefs(unsigned int **a1)
-INCLUDE_ASM(cmpMenuMainDelete); // __int64 cmpMenuMainDelete(cmpMainMenuWork *)
-INCLUDE_ASM(cmpConfigDisplayMenuInit); // __int64 cmpConfigDisplayMenuInit(gfdConfigDisplayMenu *, _DWORD *)
-INCLUDE_ASM(cmpConfigDisplayMenuSelectResolution); // void cmpConfigDisplayMenuSelectResolution(gfdConfigDisplayMenu *)
-INCLUDE_ASM(cmpConfigDisplayMenuClearResolutionList); // void cmpConfigDisplayMenuClearResolutionList(gfdConfigDisplayMenu *)
-INCLUDE_ASM(cmpConfigDisplayMenuTaskEvent); // __int64 __usercall cmpConfigDisplayMenuTaskEvent(gfdConfigDisplayMenuTask *a1, fldTaskEvent *a2, __int64 a3)
-INCLUDE_ASM(cmpMenuMainRemoveCallbacks); // __int64 cmpMenuMainRemoveCallbacks(cmpMenuMainCallbackOwner *a1, float a2)
-INCLUDE_ASM(cmpMainMenuDrawSubmit); // __int64 cmpMainMenuDrawSubmit(cmpMainMenuWork *, unsigned int, char *, unsigned int)
-INCLUDE_ASM(cmpMainMenuIsDrawHidden); // __int64 cmpMainMenuIsDrawHidden(cmpMainMenuWork *)
-INCLUDE_ASM(cmpMainMenuIsClosed); // bool cmpMainMenuIsClosed(cmpMainMenuWork *)
-INCLUDE_ASM(cmpDetailPageListDraw); // __int64 cmpDetailPageListDraw(long double, __int64, cmpDetailPageTexture *)
-INCLUDE_ASM(cmpConfigDisplayMenuCreateSelectView); // __int64 cmpConfigDisplayMenuCreateSelectView(gfdConfigDisplayMenu *)
-INCLUDE_ASM(cmpConfigDisplayMenuApplyResolution); // __int64 cmpConfigDisplayMenuApplyResolution()
-INCLUDE_ASM(cmpConfigDisplayMenuConfirmEvent); // void cmpConfigDisplayMenuConfirmEvent(gfdConfigDisplayConfirmTask *, gfdConfigDisplayConfirmEvent *, __int64)
-INCLUDE_ASM(cmpConfigDisplayMenuUpdateInput); // void cmpConfigDisplayMenuUpdateInput(gfdConfigDisplayMenu *, unsigned int)
-INCLUDE_ASM(cmpConfigDisplayMenuIsChanged); // __int64 cmpConfigDisplayMenuIsChanged(gfdConfigDisplayMenu *)
-INCLUDE_ASM(cmpConfigDisplayMenuPanelEvent); // void __usercall cmpConfigDisplayMenuPanelEvent(int *a1, __int64 *a2, __int64 a3)
-INCLUDE_ASM(cmpConfigDisplayMenuWaitEvent); // __int64 __usercall cmpConfigDisplayMenuWaitEvent(gfdConfigDisplayWaitTask *a1, fldTaskEvent *a2, __int64 a3)
-INCLUDE_ASM(cmpDetailPageUpdate); // void cmpDetailPageUpdate(cmpDetailPageUpdateWork *, cmpDetailPageEvent *, __int64)
-INCLUDE_ASM(cmpConfigDisplayConfirmTaskUpdate); // void cmpConfigDisplayConfirmTaskUpdate(gfdConfigDisplayMenu *, cmpConfigDisplayEvent *, __int64)
-INCLUDE_ASM(utlStringFormat); // void utlStringFormat(fldNameBuilder *, const char *, ...)
-INCLUDE_ASM(cmpConfigDisplayUpdate); // void cmpConfigDisplayUpdate(cmpConfigDisplayApplyWork *pWork, cmpConfigDisplayResult *pResult, __int64 arg)
-INCLUDE_ASM(cmpApplyCampConfig); // __int64 cmpApplyCampConfig(cmpCampConfig *)
-INCLUDE_ASM(cmpSelectHandlePairSetPos); // void cmpSelectHandlePairSetPos(__int64, fldPair *, int)
-INCLUDE_ASM(cmpUpdateInputHandles); // __int64 cmpUpdateInputHandles(cmpInputMenu *)
-INCLUDE_ASM(cmpDrawPageArrows); // void cmpDrawPageArrows(cmpDetailPageWork *, int *)
-INCLUDE_ASM(cmpDetailPageDraw); // void cmpDetailPageDraw(cmpDetailPageAltWork *)
-INCLUDE_ASM(cmpCallRelativeB); // __int64 cmpCallRelativeB(__int64, char **, void *)
-INCLUDE_ASM(cmpConfigCategoryMenuConstruct); // void cmpConfigCategoryMenuConstruct(cmpConfigCategoryMenuWork *, __int64)
-INCLUDE_ASM(cmpSimpleMenuFinalize); // __int64 cmpSimpleMenuFinalize(_QWORD *a1)
-INCLUDE_ASM(cmpSimpleMenuDelete); // __int64 cmpSimpleMenuDelete(cmpConfigCategoryMenuWork *)
-INCLUDE_ASM(cmpConfigExMenuInit); // __int64 cmpConfigExMenuInit(cmpConfigExMenu *, __int64)
-INCLUDE_ASM(cmpSeqTaskEvent); // __int64 __usercall cmpSeqTaskEvent(cmpSeqEventTask *a1, fldTaskEvent *a2, __int64 a3)
-INCLUDE_ASM(cmpListMenuCallbackUpdate); // __int64 cmpListMenuCallbackUpdate(cmpListMenuHead *a1, float a2)
-INCLUDE_ASM(cmpListMenuNoop); // __int64 cmpListMenuNoop()
-INCLUDE_ASM(cmpListMenuIsDrawHidden); // __int64 cmpListMenuIsDrawHidden(cmpConfigCategoryMenuWork *)
-INCLUDE_ASM(cmpListMenuIsEndRequested); // __int64 cmpListMenuIsEndRequested(cmpConfigCategoryMenuWork *)
-INCLUDE_ASM(cmpCallRelativeC); // __int64 cmpCallRelativeC(__int64, char **, void *)
-INCLUDE_ASM(cmpConfigCategoryTaskUpdate); // unsigned int *cmpConfigCategoryTaskUpdate(cmpSelectMenuWork *, __int64)
-INCLUDE_ASM(cmpCopyRefPairs); // unsigned int *cmpCopyRefPairs(unsigned int **, cmpRefPair *)
-INCLUDE_ASM(cmpTaskMenuFinalize); // __int64 cmpTaskMenuFinalize(unsigned int **a1)
-INCLUDE_ASM(cmpReleaseAllRefs); // unsigned int *cmpReleaseAllRefs(unsigned int **a1)
-INCLUDE_ASM(cmpTaskMenuDelete); // __int64 cmpTaskMenuDelete(cmpSelectMenuWork *)
-INCLUDE_ASM(cmpConfigGraphicsMenuInit); // __int64 cmpConfigGraphicsMenuInit(cmpConfigGraphicsMenu *, cmpMenuInitParam *)
-INCLUDE_ASM(cmpConfigGraphicsBindingsCreate); // __int64 cmpConfigGraphicsBindingsCreate(cmpConfigGraphicsMenuWork *)
-INCLUDE_ASM(cmpConfigGraphicsSettingsLoad); // void cmpConfigGraphicsSettingsLoad(cmpConfigGraphicsSettings *)
-INCLUDE_ASM(cmpConfigTitleLightUpdate); // __int64 __usercall cmpConfigTitleLightUpdate(cmpConfigTitleLightWork *a1, fldTaskEvent *a2, __int64 a3)
-INCLUDE_ASM(cmpSelectMenuUpdate); // __int64 cmpSelectMenuUpdate(cmpSelectMenuHead *a1, float a2)
-INCLUDE_ASM(cmpSelectMenuDrawSubmit); // __int64 cmpSelectMenuDrawSubmit(cmpSelectMenuWork *, unsigned int, char *, unsigned int)
-INCLUDE_ASM(cmpSelectMenuIsDrawHidden); // __int64 cmpSelectMenuIsDrawHidden(cmpSelectMenuWork *)
-INCLUDE_ASM(cmpSelectMenuIsClosed); // bool cmpSelectMenuIsClosed(cmpSelectMenuWork *)
-INCLUDE_ASM(cmpSelectDraw); // void cmpSelectDraw(long double, __int64, cmpSelectWorkBase *)
-INCLUDE_ASM(cmpCampInputUpdate); // void cmpCampInputUpdate(cmpCampInput *, cmpInputEvent *, __int64)
-INCLUDE_ASM(cmpConfigGraphicsSettingsIsChanged); // bool cmpConfigGraphicsSettingsIsChanged(cmpConfigGraphicsSnapshot *)
-INCLUDE_ASM(cmpGraphicsApplyStep); // void __usercall cmpGraphicsApplyStep(int *a1, __int64 *a2, __int64 a3)
-INCLUDE_ASM(cmpConfigGraphicsTaskEventClose); // __int64 __usercall cmpConfigGraphicsTaskEventClose(cmpConfigLightTaskWork *a1, fldTaskEvent *a2, __int64 a3)
-INCLUDE_ASM(utlTaskStepUpdate); // void __usercall utlTaskStepUpdate(int *a1, utlTaskStepWork *a2, __int64 a3)
-INCLUDE_ASM(cmpConfigLightBarInput); // void cmpConfigLightBarInput(cmpConfigLightBarWork *)
-INCLUDE_ASM(cmpConfigGraphicsListInput); // __int64 cmpConfigGraphicsListInput(cmpConfigListWork *, int)
-INCLUDE_ASM(cmpConfigGraphicsTaskEventApply); // void cmpConfigGraphicsTaskEventApply(cmpConfigGraphicsOptionWork *, cmpConfigGraphicsEvent *, __int64)
-INCLUDE_ASM(cmpConfigGraphicsApply); // __int64 cmpConfigGraphicsApply()
-INCLUDE_ASM(utlGraphicsSnapshotLoad); // void utlGraphicsSnapshotLoad(utlTaskStepWork *)
-INCLUDE_ASM(cmpConfigGraphicsFrameCreate); // __int64 cmpConfigGraphicsFrameCreate(cmpConfigGraphicsMenuWork *)
-INCLUDE_ASM(cmpConfigGraphicsScrollBarCreate); // __int64 cmpConfigGraphicsScrollBarCreate(cmpConfigGraphicsMenuWork *)
-INCLUDE_ASM(cmpCursorHandlePairSetPos); // void cmpCursorHandlePairSetPos(__int64, fldPair *, int)
-INCLUDE_ASM(cmpSelectWorkUpdateInputHandles); // void cmpSelectWorkUpdateInputHandles(cmpSelectWorkBase *, int)
-INCLUDE_ASM(cmpSetGraphicsOption); // void cmpSetGraphicsOption(cmpConfigGraphicsSnapshot *, int)
-INCLUDE_ASM(cmpSelectItemLayoutUpdate); // __int64 cmpSelectItemLayoutUpdate(cmpSelectWorkBase *)
-INCLUDE_ASM(cmpCallRelativeD); // __int64 cmpCallRelativeD(__int64, char **, void *)
-INCLUDE_ASM(cmpConfigGraphicsTaskUpdate); // __int64 cmpConfigGraphicsTaskUpdate(cmpOverlayMenuWork *, __int64)
-INCLUDE_ASM(cmpPanelMenuFinalize); // __int64 cmpPanelMenuFinalize(cmpOverlayMenuWork *)
-INCLUDE_ASM(cmpPanelMenuDelete); // __int64 cmpPanelMenuDelete(cmpOverlayMenuWork *)
-INCLUDE_ASM(cmpConfigSoundTaskUpdate); // __int64 cmpConfigSoundTaskUpdate(cmpKeyConfigMenu *, __int64)
-INCLUDE_ASM(cmpCollectByKey); // __int64 cmpCollectByKey(cmpEntryState *, __int64 a2)
-INCLUDE_ASM(cmpInitParticles); // __int64 cmpInitParticles(__int64 a1)
-INCLUDE_ASM(cmpInitRandomParams); // __int64 cmpInitRandomParams(cmpSceneState *)
-INCLUDE_ASM(cmpCreateKeyConfigMenu); // unsigned int *cmpCreateKeyConfigMenu(cmpKeyConfigMenu *)
-INCLUDE_ASM(royalInitConfig); // void __usercall royalInitConfig(int *a1, __int64 *a2, __int64 a3)
-INCLUDE_ASM(cmpOverlayMenuUpdate); // __int64 cmpOverlayMenuUpdate(cmpOverlayMenuHead *a1, float a2)
-INCLUDE_ASM(cmpOverlayMenuDrawSubmit); // __int64 cmpOverlayMenuDrawSubmit(cmpOverlayMenuWork *, unsigned int, char *, unsigned int)
-INCLUDE_ASM(cmpOverlayMenuIsDrawHidden); // __int64 cmpOverlayMenuIsDrawHidden(cmpOverlayMenuWork *)
-INCLUDE_ASM(cmpOverlayMenuIsClosed); // bool cmpOverlayMenuIsClosed(cmpOverlayMenuWork *)
-INCLUDE_ASM(cmpCalendarFlagListDraw); // void cmpCalendarFlagListDraw(__int64, cmpMenuEffectWork *)
+
+INCLUDE_ASM(cmpConfigDisplayMenuSetCursor);
+bool cmpSeqIsIdle(cmpSeqTask * a0)
+{
+    return (a0->flags & 2) == 0;
+}
+
+INCLUDE_ASM(cmpConfigStoreSettings);
+INCLUDE_ASM(cmpConfigIsDirty);
+INCLUDE_ASM(cmpFlagCompare);
+INCLUDE_ASM(cmpConfigGetCurrentValue);
+INCLUDE_ASM(cmpDestroyCampConfig);
+INCLUDE_ASM(cmpSettingsSnapshotCreate);
+INCLUDE_ASM(cmpCmpStateApply);
+INCLUDE_ASM(cmpMenuPanelSetState);
+INCLUDE_ASM(cmpMenuPanelIsOpen);
+INCLUDE_ASM(cmpMenuPanelGetState);
+INCLUDE_ASM(cmpAllocInit);
+INCLUDE_ASM(cmpListDraw);
+INCLUDE_ASM(cmpListPageDraw);
+INCLUDE_ASM(cmpListCursorDraw);
+INCLUDE_ASM(cmpSkillListInit);
+INCLUDE_ASM(cmpListScrollDraw);
+INCLUDE_ASM(cmpListFooterDraw);
+INCLUDE_ASM(cmpDetailMenuFinalize);
+INCLUDE_ASM(cmpDetailMenuDelete);
+INCLUDE_ASM(cmpConfigCategoryMenuInit);
+INCLUDE_ASM(cmpConfigMenuUpdate);
+INCLUDE_ASM(cmpDetailMenuRemoveCallbacks);
+INCLUDE_ASM(cmpDetailMenuSubmitDraw);
+INCLUDE_ASM(cmpDetailMenuIsClosing);
+INCLUDE_ASM(cmpDetailMenuIsClosed);
+INCLUDE_ASM(cmpDetailDraw);
+INCLUDE_ASM(cmpSelectViewRefresh);
+INCLUDE_ASM(cmpSeqResultEvent);
+INCLUDE_ASM(cmpSeqTaskStep);
+INCLUDE_ASM(cmpSeqExitResult);
+INCLUDE_ASM(cmpConfigCategoryMenuCreate);
+INCLUDE_ASM(cmpCampMenuIsDetailClosing);
+INCLUDE_ASM(cmpTaskWorkIsPcVisible);
+INCLUDE_ASM(cmpCallRelativeA);
+INCLUDE_ASM(cmpConfigMenuTaskInit);
+INCLUDE_ASM(cmpMenuMainFinalize);
+INCLUDE_ASM(cmpReleaseRefs);
+INCLUDE_ASM(cmpMenuMainDelete);
+INCLUDE_ASM(cmpConfigDisplayMenuInit);
+INCLUDE_ASM(cmpConfigDisplayMenuSelectResolution);
+INCLUDE_ASM(cmpConfigDisplayMenuClearResolutionList);
+INCLUDE_ASM(cmpConfigDisplayMenuTaskEvent);
+INCLUDE_ASM(cmpMenuMainRemoveCallbacks);
+INCLUDE_ASM(cmpMainMenuDrawSubmit);
+INCLUDE_ASM(cmpMainMenuIsDrawHidden);
+INCLUDE_ASM(cmpMainMenuIsClosed);
+INCLUDE_ASM(cmpDetailPageListDraw);
+INCLUDE_ASM(cmpConfigDisplayMenuCreateSelectView);
+INCLUDE_ASM(cmpConfigDisplayMenuApplyResolution);
+INCLUDE_ASM(cmpConfigDisplayMenuConfirmEvent);
+INCLUDE_ASM(cmpConfigDisplayMenuUpdateInput);
+INCLUDE_ASM(cmpConfigDisplayMenuIsChanged);
+INCLUDE_ASM(cmpConfigDisplayMenuPanelEvent);
+INCLUDE_ASM(cmpConfigDisplayMenuWaitEvent);
+INCLUDE_ASM(cmpDetailPageUpdate);
+INCLUDE_ASM(cmpConfigDisplayConfirmTaskUpdate);
+INCLUDE_ASM(utlStringFormat);
+INCLUDE_ASM(cmpConfigDisplayUpdate);
+INCLUDE_ASM(cmpApplyCampConfig);
+INCLUDE_ASM(cmpSelectHandlePairSetPos);
+INCLUDE_ASM(cmpUpdateInputHandles);
+INCLUDE_ASM(cmpDrawPageArrows);
+INCLUDE_ASM(cmpDetailPageDraw);
+INCLUDE_ASM(cmpCallRelativeB);
+INCLUDE_ASM(cmpConfigCategoryMenuConstruct);
+INCLUDE_ASM(cmpSimpleMenuFinalize);
+INCLUDE_ASM(cmpSimpleMenuDelete);
+INCLUDE_ASM(cmpConfigExMenuInit);
+INCLUDE_ASM(cmpSeqTaskEvent);
+INCLUDE_ASM(cmpListMenuCallbackUpdate);
+INCLUDE_ASM(cmpListMenuNoop);
+INCLUDE_ASM(cmpListMenuIsDrawHidden);
+INCLUDE_ASM(cmpListMenuIsEndRequested);
+INCLUDE_ASM(cmpCallRelativeC);
+INCLUDE_ASM(cmpConfigCategoryTaskUpdate);
+INCLUDE_ASM(cmpCopyRefPairs);
+INCLUDE_ASM(cmpTaskMenuFinalize);
+INCLUDE_ASM(cmpReleaseAllRefs);
+INCLUDE_ASM(cmpTaskMenuDelete);
+INCLUDE_ASM(cmpConfigGraphicsMenuInit);
+INCLUDE_ASM(cmpConfigGraphicsBindingsCreate);
+INCLUDE_ASM(cmpConfigGraphicsSettingsLoad);
+INCLUDE_ASM(cmpConfigTitleLightUpdate);
+INCLUDE_ASM(cmpSelectMenuUpdate);
+INCLUDE_ASM(cmpSelectMenuDrawSubmit);
+INCLUDE_ASM(cmpSelectMenuIsDrawHidden);
+INCLUDE_ASM(cmpSelectMenuIsClosed);
+INCLUDE_ASM(cmpSelectDraw);
+INCLUDE_ASM(cmpCampInputUpdate);
+INCLUDE_ASM(cmpConfigGraphicsSettingsIsChanged);
+INCLUDE_ASM(cmpGraphicsApplyStep);
+INCLUDE_ASM(cmpConfigGraphicsTaskEventClose);
+INCLUDE_ASM(utlTaskStepUpdate);
+INCLUDE_ASM(cmpConfigLightBarInput);
+INCLUDE_ASM(cmpConfigGraphicsListInput);
+INCLUDE_ASM(cmpConfigGraphicsTaskEventApply);
+INCLUDE_ASM(cmpConfigGraphicsApply);
+INCLUDE_ASM(utlGraphicsSnapshotLoad);
+INCLUDE_ASM(cmpConfigGraphicsFrameCreate);
+INCLUDE_ASM(cmpConfigGraphicsScrollBarCreate);
+INCLUDE_ASM(cmpCursorHandlePairSetPos);
+INCLUDE_ASM(cmpSelectWorkUpdateInputHandles);
+INCLUDE_ASM(cmpSetGraphicsOption);
+INCLUDE_ASM(cmpSelectItemLayoutUpdate);
+INCLUDE_ASM(cmpCallRelativeD);
+INCLUDE_ASM(cmpConfigGraphicsTaskUpdate);
+INCLUDE_ASM(cmpPanelMenuFinalize);
+INCLUDE_ASM(cmpPanelMenuDelete);
+INCLUDE_ASM(cmpConfigSoundTaskUpdate);
+INCLUDE_ASM(cmpCollectByKey);
+INCLUDE_ASM(cmpInitParticles);
+INCLUDE_ASM(cmpInitRandomParams);
+INCLUDE_ASM(cmpCreateKeyConfigMenu);
+INCLUDE_ASM(royalInitConfig);
+INCLUDE_ASM(cmpOverlayMenuUpdate);
+INCLUDE_ASM(cmpOverlayMenuDrawSubmit);
+INCLUDE_ASM(cmpOverlayMenuIsDrawHidden);
+INCLUDE_ASM(cmpOverlayMenuIsClosed);
+INCLUDE_ASM(cmpCalendarFlagListDraw);

@@ -1,170 +1,195 @@
 #include "include_asm.h"
 #include "app/field/fldMain.h"
+#include "app/field/fldLocal.h"
+#include "app/field/fldLocal_2.h"
+#include "app/field/fldLocal_3.h"
+#include "app/data/datGlobal.h"
+#include "app/shared/shdPersona.h"
 
-INCLUDE_ASM(fldMainFadeOutRequest); // __int64 fldMainFadeOutRequest(__int64 a1)
-INCLUDE_ASM(fldMainFadeSyncTaskStart); // char *fldMainFadeSyncTaskStart(fldFadeSync *)
-INCLUDE_ASM(fldLocalResumeAfterFade); // __int64 fldLocalResumeAfterFade(gfdTask *a1)
-INCLUDE_ASM(fldMainRequestMapFade); // __int64 fldMainRequestMapFade(fldMainFadeState *, fldMainParam_t *, fldMainFadeKey *)
-INCLUDE_ASM(fldMainSyncToTopCheck); // __int64 fldMainSyncToTopCheck(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldMainSyncReadyCheck); // __int64 fldMainSyncReadyCheck(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldMainSetMesMode); // void fldMainSetMesMode(fldMainWork_t *, char)
-INCLUDE_ASM(fldMainSetPause); // void fldMainSetPause(fldPauseWork *, char)
-INCLUDE_ASM(fldMenuSetLock); // void fldMenuSetLock(fldMenuWork *pWork, __int64 lock)
-INCLUDE_ASM(fldBacklogSetLock); // void fldBacklogSetLock(fldBacklogWork *pWork, __int64 lock)
-INCLUDE_ASM(fldEventSkipCheck); // void fldEventSkipCheck(fldEventWork *)
-INCLUDE_ASM(fldMainReleaseResources); // gfdTask *fldMainReleaseResources(gfdTask *result)
-INCLUDE_ASM(fldLocalGetEncountRate); // __int64 fldLocalGetEncountRate()
-INCLUDE_ASM(fldEnemyEncountStartWarning); // gfdTask *fldEnemyEncountStartWarning(fldEnemyEncountPanel *)
-INCLUDE_ASM(fldLocalPollEvent); // __int64 fldLocalPollEvent(gfdTask *a1)
-INCLUDE_ASM(fldMainBufferFree); // void fldMainBufferFree(fldMainBuffer *)
-INCLUDE_ASM(fldEmyBaseTimerAddSec); // void fldEmyBaseTimerAddSec(int, float)
-INCLUDE_ASM(fldMainVisitRecord); // void fldMainVisitRecord(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldMainGetVisit); // sub_ADF2C0_ret_t *fldMainGetVisit(__int64 a1)
-INCLUDE_ASM(fldMainCounterIncrement); // void fldMainCounterIncrement()
-INCLUDE_ASM(fldLocalVisitStateTimeSet); // void fldLocalVisitStateTimeSet(int time)
-INCLUDE_ASM(fldLocalGetATDngFloorStateFlags); // __int64 fldLocalGetATDngFloorStateFlags(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldMainCreateCore); // fldMainCreateCore_ret_t *fldMainCreateCore(gfdTask *, fldMainParam_t *)
-INCLUDE_ASM(fldMainGetReadyFieldTask); // gfdTask *fldMainGetReadyFieldTask()
-INCLUDE_ASM(fldMainSceneVisible); // void fldMainSceneVisible(char visible)
-INCLUDE_ASM(fldMainSetNpcFrequency); // gfdTask *fldMainSetNpcFrequency(float)
-INCLUDE_ASM(fldMainFieldSetMode); // gfdTask *fldMainFieldSetMode(_QWORD)
-INCLUDE_ASM(fldMainCheckScriptEnd); // __int64 fldMainCheckScriptEnd(fldEventWork *)
-INCLUDE_ASM(fldMainDetachPlayerScene); // void fldMainDetachPlayerScene(__int64 a1)
-INCLUDE_ASM(fldMainFieldRefresh); // void fldMainFieldRefresh()
-INCLUDE_ASM(fldMainFieldGetState); // gfdTask *fldMainFieldGetState()
-INCLUDE_ASM(fldMainCheckTraestUse); // char fldMainCheckTraestUse()
-INCLUDE_ASM(fldMainCheckItemUse); // __int64 fldMainCheckItemUse(unsigned int itemId)
-INCLUDE_ASM(j_fldLocalGetMenuValue); // __int64 j_fldLocalGetMenuValue()
-INCLUDE_ASM(fldMainUpdateFieldState); // gfdTask *fldMainUpdateFieldState()
-INCLUDE_ASM(j_fldLocalGetMenuValue_0); // __int64 j_fldLocalGetMenuValue_0()
-INCLUDE_ASM(fldMainFieldSaveCheck); // gfdTask *fldMainFieldSaveCheck(_QWORD)
-INCLUDE_ASM(fldMainGetFieldStatus); // gfdTask *fldMainGetFieldStatus()
-INCLUDE_ASM(fldMainGetWorkResult); // gfdTask *fldMainGetWorkResult(_QWORD)
-INCLUDE_ASM(fldMainSetWorkFlag); // gfdTask *fldMainSetWorkFlag()
-INCLUDE_ASM(fldMainSetWorkFlagBit); // gfdTask *fldMainSetWorkFlagBit()
-INCLUDE_ASM(fldMainSetBattleSkipFlag); // void fldMainSetBattleSkipFlag()
-INCLUDE_ASM(fldMainApplyBattleEndAlert); // void fldMainApplyBattleEndAlert()
-INCLUDE_ASM(fldMainSceneUpdate); // __int64 fldMainSceneUpdate(fldMainFieldRef *)
-INCLUDE_ASM(fldMainSaveStateReset); // __int64 fldMainSaveStateReset()
-INCLUDE_ASM(fldMainIsBtlEndReady); // __int64 fldMainIsBtlEndReady()
-INCLUDE_ASM(fldMainReqPreLoad); // void fldMainReqPreLoad()
-INCLUDE_ASM(fldMainEnvParamGet); // __int64 fldMainEnvParamGet(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldMainStartEnvTask); // gfdTask *fldMainStartEnvTask(_QWORD, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(fldMainIntroFieldStart); // __int64 fldMainIntroFieldStart()
-INCLUDE_ASM(fldMainEnsureResource); // __int64 fldMainEnsureResource()
-INCLUDE_ASM(fldMainUpdateUnitState); // void fldMainUpdateUnitState()
-INCLUDE_ASM(fldMainStayUpdate); // gfdTask *fldMainStayUpdate(__int16 a1)
-INCLUDE_ASM(fldMainSetPlayerUnitFlag); // gfdTask *fldMainSetPlayerUnitFlag()
-INCLUDE_ASM(fldMainGetWorkSubTask); // gfdTask *fldMainGetWorkSubTask()
-INCLUDE_ASM(fldMainGetNpcTransform); // __int64 fldMainGetNpcTransform(fldNpcPos *pos, _VmathVector3 *a2)
-INCLUDE_ASM(fldMainGetMajorID); // __int16 fldMainGetMajorID()
-INCLUDE_ASM(fldMainGetMinorID); // __int16 fldMainGetMinorID()
-INCLUDE_ASM(fldMainGetNowWeather); // char fldMainGetNowWeather()
-INCLUDE_ASM(j_fldLocalGetWeather_0); // __int64 j_fldLocalGetWeather_0()
-INCLUDE_ASM(j_fldLocalGetModeByte); // __int64 j_fldLocalGetModeByte()
-INCLUDE_ASM(fldMainGetDataFlag); // __int64 fldMainGetDataFlag()
-INCLUDE_ASM(fldMainSetDataFlag); // void fldMainSetDataFlag(unsigned __int8)
-INCLUDE_ASM(fldMainSetCameraLock); // gfdTask *fldMainSetCameraLock(char a1)
-INCLUDE_ASM(fldMainPanelSetEnable); // void fldMainPanelSetEnable(char a1)
-INCLUDE_ASM(fldMainGetEnvValue); // __int64 fldMainGetEnvValue()
-INCLUDE_ASM(fldMainPanelUpdate); // __int64 fldMainPanelUpdate()
-INCLUDE_ASM(fldMainPanelSetEnable_0); // gfdTask *fldMainPanelSetEnable_0(char a1)
-INCLUDE_ASM(fldMainGetFadeType); // __int64 fldMainGetFadeType(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldMainCheckFieldTableEnable); // __int64 fldMainCheckFieldTableEnable(__int64 a1, __int64 a2)
-INCLUDE_ASM(j_fldLocalGetAlertValue_1); // __int64 j_fldLocalGetAlertValue_1()
-INCLUDE_ASM(fldMainStartResChg); // gfdTask *fldMainStartResChg()
-INCLUDE_ASM(fldMainGetEnvParam); // void fldMainGetEnvParam(fldEnvParam_t *pParam, unsigned __int16 major, unsigned __int16 minor)
-INCLUDE_ASM(fldMainGetEnvParamNow); // __int64 fldMainGetEnvParamNow(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldMainGetEnvParamDiv); // __int64 fldMainGetEnvParamDiv(fldMainEnvParam *, unsigned __int16, unsigned __int16, unsigned __int8, __int16, unsigned __int8)
-INCLUDE_ASM(fldMainGetSphereNumber); // void fldMainGetSphereNumber(unsigned __int16 *pMajor, unsigned __int16 *pMinor)
-INCLUDE_ASM(fldMainCheckOutdoor); // char fldMainCheckOutdoor(unsigned __int16 major, unsigned __int16 minor)
-INCLUDE_ASM(fldMainCheckFieldTable); // __int64 fldMainCheckFieldTable(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldMainCheckSubTable16Enable); // __int64 fldMainCheckSubTable16Enable(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldMainDngMapIdCheck); // __int64 fldMainDngMapIdCheck(__int64 a1)
-INCLUDE_ASM(fldMainCheckPlaceIdRange); // __int64 fldMainCheckPlaceIdRange(__int64 a1)
-INCLUDE_ASM(fldMainIsAreaResId); // __int64 fldMainIsAreaResId(__int64 areaId)
-INCLUDE_ASM(fldMainSearchSubTable18); // __int64 fldMainSearchSubTable18(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldMainSearchSubTable17); // __int64 fldMainSearchSubTable17(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldMainCheckIdPairRange); // __int64 fldMainCheckIdPairRange(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldMainSetVecBuf); // __int64 fldMainSetVecBuf(const void *src)
-INCLUDE_ASM(j_fldLocalSetSavedValue); // __int64 j_fldLocalSetSavedValue(__int64 a1)
-INCLUDE_ASM(fldMainGetFieldCamera); // gfdCamera *fldMainGetFieldCamera(appResrcUnit *pRes)
-INCLUDE_ASM(fldMainSetAnimHitFlag); // __int64 fldMainSetAnimHitFlag(int id, bool on)
-INCLUDE_ASM(fldMainCheckAnimHitFlag); // char fldMainCheckAnimHitFlag(unsigned int index)
-INCLUDE_ASM(j_fldLocalCheckDungeonFlag_0); // __int64 j_fldLocalCheckDungeonFlag_0(__int64 a1)
-INCLUDE_ASM(fldMainStoreGlobalBackup); // __int64 fldMainStoreGlobalBackup()
-INCLUDE_ASM(fldMainClearGlobalBackup); // __int64 fldMainClearGlobalBackup()
-INCLUDE_ASM(fldMainCanPlayBgm); // __int64 fldMainCanPlayBgm()
-INCLUDE_ASM(fldMainSetSearchMode); // void fldMainSetSearchMode(char)
-INCLUDE_ASM(fldMainGetFieldTask); // gfdTask *fldMainGetFieldTask()
-INCLUDE_ASM(fldMainGetSubTask); // gfdTask *fldMainGetSubTask()
-INCLUDE_ASM(fldMainResrcSetFlag); // __int64 fldMainResrcSetFlag(appResrcUnit *, _QWORD)
-INCLUDE_ASM(fldMainSetFixBgm); // __int64 fldMainSetFixBgm(__int64 a1)
-INCLUDE_ASM(fldMainGetBgmNo); // __int64 fldMainGetBgmNo()
-INCLUDE_ASM(fldMainRequestFieldBgm); // gfdTask *fldMainRequestFieldBgm(_QWORD)
-INCLUDE_ASM(fldMainSetObjectVisible); // __int64 fldMainSetObjectVisible(_QWORD, appResrcUnit *)
-INCLUDE_ASM(fldMainFindAnimEntry); // fldMainAnimEntry *fldMainFindAnimEntry(appResrcUnit *, _QWORD, _QWORD)
-INCLUDE_ASM(fldMainFindLookupEntry); // unsigned __int16 *fldMainFindLookupEntry(struct fldMainLookupSrc *src)
-INCLUDE_ASM(j_fldLocalGetFieldWork); // fldScriptFixItem *j_fldLocalGetFieldWork()
-INCLUDE_ASM(fldMainPauseLoopSync); // void fldMainPauseLoopSync(char)
-INCLUDE_ASM(fldMainWaitResrcLoad); // __int64 fldMainWaitResrcLoad()
-INCLUDE_ASM(fldMainSetFieldFlag); // void fldMainSetFieldFlag(bool flag)
-INCLUDE_ASM(fldMainSetFieldFlagChecked); // __int64 fldMainSetFieldFlagChecked(bool flag)
-INCLUDE_ASM(fldMainMuteSound); // gfdTask *fldMainMuteSound()
-INCLUDE_ASM(fldMainSndRestore); // gfdTask *fldMainSndRestore()
-INCLUDE_ASM(fldMainSetDngFilterFade); // void fldMainSetDngFilterFade(char)
-INCLUDE_ASM(fldMainGetBattleRateA); // float fldMainGetBattleRateA()
-INCLUDE_ASM(fldMainGetBattleRateB); // float fldMainGetBattleRateB()
-INCLUDE_ASM(fldMainBGObjSetup); // gfdTask *fldMainBGObjSetup()
-INCLUDE_ASM(fldMainTakeFieldFlag); // gfdTask *fldMainTakeFieldFlag()
-INCLUDE_ASM(fldMainResrcVisibleSet); // void fldMainResrcVisibleSet(__int64 visible)
-INCLUDE_ASM(fldMainGetCategoryValue); // unsigned int fldMainGetCategoryValue(__int64 category)
-INCLUDE_ASM(fldMainGetSlotValue); // unsigned int fldMainGetSlotValue(__int64 unused, unsigned int slot)
-INCLUDE_ASM(fldMainIsFlagOff); // __int64 fldMainIsFlagOff()
-INCLUDE_ASM(fldEditObjectGet_0); // __int64 fldEditObjectGet_0(__int64 a1, __int64 a2)
-INCLUDE_ASM(cldDateDrawDisp); // void cldDateDrawDisp(int flag)
-INCLUDE_ASM(fldMainGetFieldWork); // gfdTask *fldMainGetFieldWork(void)
-INCLUDE_ASM(fldMainFieldStartDefault); // __int64 fldMainFieldStartDefault()
-INCLUDE_ASM(fldMainBackupFieldLoad); // __int64 fldMainBackupFieldLoad()
-INCLUDE_ASM(fldMainLastCallEmptyCheck); // __int64 fldMainLastCallEmptyCheck()
-INCLUDE_ASM(fldMainUpdateFieldTask_0); // void fldMainUpdateFieldTask_0(__int64 value)
-INCLUDE_ASM(fldMainNpcResrcHintArrayGet); // __int64 fldMainNpcResrcHintArrayGet()
-INCLUDE_ASM(fldMainFindSpecialTask); // gfdTask *fldMainFindSpecialTask()
-INCLUDE_ASM(fldMainFindEventTask); // gfdTask *fldMainFindEventTask()
-INCLUDE_ASM(fldMainClearDefaultFlags); // __int64 fldMainClearDefaultFlags()
+INCLUDE_ASM(fldMainFadeOutRequest);
+INCLUDE_ASM(fldMainFadeSyncTaskStart);
+INCLUDE_ASM(fldLocalResumeAfterFade);
+INCLUDE_ASM(fldMainRequestMapFade);
+INCLUDE_ASM(fldMainSyncToTopCheck);
+INCLUDE_ASM(fldMainSyncReadyCheck);
+INCLUDE_ASM(fldMainSetMesMode);
+INCLUDE_ASM(fldMainSetPause);
+INCLUDE_ASM(fldMenuSetLock);
+INCLUDE_ASM(fldBacklogSetLock);
+INCLUDE_ASM(fldEventSkipCheck);
+INCLUDE_ASM(fldMainReleaseResources);
+INCLUDE_ASM(fldLocalGetEncountRate);
+INCLUDE_ASM(fldEnemyEncountStartWarning);
+INCLUDE_ASM(fldLocalPollEvent);
+INCLUDE_ASM(fldMainBufferFree);
+INCLUDE_ASM(fldEmyBaseTimerAddSec);
+INCLUDE_ASM(fldMainVisitRecord);
+INCLUDE_ASM(fldMainGetVisit);
+INCLUDE_ASM(fldMainCounterIncrement);
+INCLUDE_ASM(fldLocalVisitStateTimeSet);
+INCLUDE_ASM(fldLocalGetATDngFloorStateFlags);
+INCLUDE_ASM(fldMainCreateCore);
+INCLUDE_ASM(fldMainGetReadyFieldTask);
+INCLUDE_ASM(fldMainSceneVisible);
+INCLUDE_ASM(fldMainSetNpcFrequency);
+INCLUDE_ASM(fldMainFieldSetMode);
+INCLUDE_ASM(fldMainCheckScriptEnd);
+INCLUDE_ASM(fldMainDetachPlayerScene);
+void fldMainFieldRefresh(void)
+{
+    gfdTask *task = fldLocalGetFieldTask();
+    if (task) {
+        fldLocalApplyEnvironment((fldMainWork_t *)task->workData);
+    }
+}
+
+INCLUDE_ASM(fldMainFieldGetState);
+INCLUDE_ASM(fldMainCheckTraestUse);
+INCLUDE_ASM(fldMainCheckItemUse);
+INCLUDE_ASM(j_fldLocalGetMenuValue);
+INCLUDE_ASM(fldMainUpdateFieldState);
+INCLUDE_ASM(j_fldLocalGetMenuValue_0);
+INCLUDE_ASM(fldMainFieldSaveCheck);
+INCLUDE_ASM(fldMainGetFieldStatus);
+INCLUDE_ASM(fldMainGetWorkResult);
+INCLUDE_ASM(fldMainSetWorkFlag);
+INCLUDE_ASM(fldMainSetWorkFlagBit);
+INCLUDE_ASM(fldMainSetBattleSkipFlag);
+INCLUDE_ASM(fldMainApplyBattleEndAlert);
+INCLUDE_ASM(fldMainSceneUpdate);
+INCLUDE_ASM(fldMainSaveStateReset);
+INCLUDE_ASM(fldMainIsBtlEndReady);
+INCLUDE_ASM(fldMainReqPreLoad);
+INCLUDE_ASM(fldMainEnvParamGet);
+INCLUDE_ASM(fldMainStartEnvTask);
+INCLUDE_ASM(fldMainIntroFieldStart);
+INCLUDE_ASM(fldMainEnsureResource);
+INCLUDE_ASM(fldMainUpdateUnitState);
+INCLUDE_ASM(fldMainStayUpdate);
+INCLUDE_ASM(fldMainSetPlayerUnitFlag);
+INCLUDE_ASM(fldMainGetWorkSubTask);
+INCLUDE_ASM(fldMainGetNpcTransform);
+INCLUDE_ASM(fldMainGetMajorID);
+INCLUDE_ASM(fldMainGetMinorID);
+INCLUDE_ASM(fldMainGetNowWeather);
+INCLUDE_ASM(j_fldLocalGetWeather_0);
+INCLUDE_ASM(j_fldLocalGetModeByte);
+s32 fldMainGetDataFlag(void)
+{
+    return (u8)datGlobalGetLocalSave()->saveFlag;
+}
+
+INCLUDE_ASM(fldMainSetDataFlag);
+INCLUDE_ASM(fldMainSetCameraLock);
+INCLUDE_ASM(fldMainPanelSetEnable);
+INCLUDE_ASM(fldMainGetEnvValue);
+INCLUDE_ASM(fldMainPanelUpdate);
+INCLUDE_ASM(fldMainPanelSetEnable_0);
+INCLUDE_ASM(fldMainGetFadeType);
+INCLUDE_ASM(fldMainCheckFieldTableEnable);
+INCLUDE_ASM(j_fldLocalGetAlertValue_1);
+INCLUDE_ASM(fldMainStartResChg);
+INCLUDE_ASM(fldMainGetEnvParam);
+INCLUDE_ASM(fldMainGetEnvParamNow);
+INCLUDE_ASM(fldMainGetEnvParamDiv);
+INCLUDE_ASM(fldMainGetSphereNumber);
+INCLUDE_ASM(fldMainCheckOutdoor);
+INCLUDE_ASM(fldMainCheckFieldTable);
+INCLUDE_ASM(fldMainCheckSubTable16Enable);
+INCLUDE_ASM(fldMainDngMapIdCheck);
+INCLUDE_ASM(fldMainCheckPlaceIdRange);
+INCLUDE_ASM(fldMainIsAreaResId);
+INCLUDE_ASM(fldMainSearchSubTable18);
+INCLUDE_ASM(fldMainSearchSubTable17);
+INCLUDE_ASM(fldMainCheckIdPairRange);
+INCLUDE_ASM(fldMainSetVecBuf);
+INCLUDE_ASM(j_fldLocalSetSavedValue);
+INCLUDE_ASM(fldMainGetFieldCamera);
+INCLUDE_ASM(fldMainSetAnimHitFlag);
+INCLUDE_ASM(fldMainCheckAnimHitFlag);
+INCLUDE_ASM(j_fldLocalCheckDungeonFlag_0);
+INCLUDE_ASM(fldMainStoreGlobalBackup);
+INCLUDE_ASM(fldMainClearGlobalBackup);
+INCLUDE_ASM(fldMainCanPlayBgm);
+INCLUDE_ASM(fldMainSetSearchMode);
+INCLUDE_ASM(fldMainGetFieldTask);
+INCLUDE_ASM(fldMainGetSubTask);
+INCLUDE_ASM(fldMainResrcSetFlag);
+INCLUDE_ASM(fldMainSetFixBgm);
+INCLUDE_ASM(fldMainGetBgmNo);
+INCLUDE_ASM(fldMainRequestFieldBgm);
+INCLUDE_ASM(fldMainSetObjectVisible);
+INCLUDE_ASM(fldMainFindAnimEntry);
+INCLUDE_ASM(fldMainFindLookupEntry);
+INCLUDE_ASM(j_fldLocalGetFieldWork);
+INCLUDE_ASM(fldMainPauseLoopSync);
+INCLUDE_ASM(fldMainWaitResrcLoad);
+INCLUDE_ASM(fldMainSetFieldFlag);
+INCLUDE_ASM(fldMainSetFieldFlagChecked);
+INCLUDE_ASM(fldMainMuteSound);
+INCLUDE_ASM(fldMainSndRestore);
+INCLUDE_ASM(fldMainSetDngFilterFade);
+INCLUDE_ASM(fldMainGetBattleRateA);
+INCLUDE_ASM(fldMainGetBattleRateB);
+INCLUDE_ASM(fldMainBGObjSetup);
+INCLUDE_ASM(fldMainTakeFieldFlag);
+INCLUDE_ASM(fldMainResrcVisibleSet);
+INCLUDE_ASM(fldMainGetCategoryValue);
+INCLUDE_ASM(fldMainGetSlotValue);
+INCLUDE_ASM(fldMainIsFlagOff);
+INCLUDE_ASM(fldEditObjectGet_0);
+INCLUDE_ASM(cldDateDrawDisp);
+INCLUDE_ASM(fldMainGetFieldWork);
+INCLUDE_ASM(fldMainFieldStartDefault);
+INCLUDE_ASM(fldMainBackupFieldLoad);
+INCLUDE_ASM(fldMainLastCallEmptyCheck);
+INCLUDE_ASM(fldMainUpdateFieldTask_0);
+INCLUDE_ASM(fldMainNpcResrcHintArrayGet);
+INCLUDE_ASM(fldMainFindSpecialTask);
+INCLUDE_ASM(fldMainFindEventTask);
+INCLUDE_ASM(fldMainClearDefaultFlags);
+
 void fldMainNoop_0()
 {
 }
+
 void fldMainEmptyHook()
 {
 }
+
 void fldMainPanelBegin()
 {
 }
+
 void fldMainPanelEnd()
 {
 }
+
 s64 fldMainStubInt()
 {
 }
+
 void fldMainStub()
 {
 }
+
 void fldMainCullingTimeBegin()
 {
 }
+
 void fldLocalCullingNop()
 {
 }
-INCLUDE_ASM(callFieldProcess); // __int64 callFieldProcess(__int64 a1)
-INCLUDE_ASM(exitFieldProcess); // gfdTask *exitFieldProcess()
-INCLUDE_ASM(fldMainUpdateFieldTask); // __int64 fldMainUpdateFieldTask()
-INCLUDE_ASM(checkFieldProcess); // __int64 checkFieldProcess()
-INCLUDE_ASM(fldMainApplyFieldParam); // __int64 fldMainApplyFieldParam(fldMainParam_t *)
-INCLUDE_ASM(fldMainUpdate); // void *fldMainUpdate(gfdTask *id, long double deltaTime)
-INCLUDE_ASM(fldMainReturnZero); // __int64 fldMainReturnZero()
-INCLUDE_ASM(fldMainShutdown); // void fldMainShutdown(gfdTask *id)
-INCLUDE_ASM(setLoadStart); // void setLoadStart(fldMainWork_t *pWork)
-INCLUDE_ASM(fldMainGetDngBGResrc); // appResrcUnit *fldMainGetDngBGResrc(fldMainBGQuery *)
-INCLUDE_ASM(npcCheckUnitCollision); // char npcCheckUnitCollision(ResrcFieldMng_t *pResFldMng, fldUnit_t *pUnit)
-INCLUDE_ASM(j_gfdMemFree_12); // __int64 j_gfdMemFree_12(__int64 a1)
+
+INCLUDE_ASM(callFieldProcess);
+INCLUDE_ASM(exitFieldProcess);
+INCLUDE_ASM(fldMainUpdateFieldTask);
+INCLUDE_ASM(checkFieldProcess);
+INCLUDE_ASM(fldMainApplyFieldParam);
+INCLUDE_ASM(fldMainUpdate);
+INCLUDE_ASM(fldMainReturnZero);
+INCLUDE_ASM(fldMainShutdown);
+INCLUDE_ASM(setLoadStart);
+INCLUDE_ASM(fldMainGetDngBGResrc);
+INCLUDE_ASM(npcCheckUnitCollision);
+INCLUDE_ASM(j_gfdMemFree_12);

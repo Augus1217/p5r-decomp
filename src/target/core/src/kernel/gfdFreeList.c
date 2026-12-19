@@ -1,13 +1,36 @@
 #include "include_asm.h"
 #include "target/core/src/kernel/gfdFreeList.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
-INCLUDE_ASM(gfdFreeListCreate); // gfdFreeList *gfdFreeListCreate(unsigned int entrySize, unsigned int entriesPerBlock, unsigned int alignment, unsigned int preallocBlocks, gfdFreeList *placeSpaceForHandle, unsigned int hint)
-INCLUDE_ASM(gfdFreeListRelease); // void gfdFreeListRelease(gfdFreeList *pFreeList)
-INCLUDE_ASM(gfdFreeListAllocCore); // gfdFreeListAllocCore_ret_t *gfdFreeListAllocCore(gfdFreeList *pFreeList, unsigned int hint)
-INCLUDE_ASM(gfdFreeListFree); // void gfdFreeListFree(gfdFreeList *pFreeList, void *pEntry)
-INCLUDE_ASM(gfdFreeListReleaseCompleted); // __int64 gfdFreeListReleaseCompleted(gfdFreeListNode *)
-INCLUDE_ASM(gfdFreeListReleaseAllCompleted); // unsigned int gfdFreeListReleaseAllCompleted()
-INCLUDE_ASM(gfdFreeListFreeAllBlocks); // void gfdFreeListFreeAllBlocks(gfdFreeList *pFreeList)
-INCLUDE_ASM(gfdInitDefaults); // void gfdInitDefaults()
-INCLUDE_ASM(gfdReleaseNop); // void gfdReleaseNop()
-INCLUDE_ASM(cslibKeyHelpArraysRelease); // __int64 cslibKeyHelpArraysRelease(cslibKeyHelpArrays *)
+INCLUDE_ASM(gfdFreeListCreate);
+INCLUDE_ASM(gfdFreeListRelease);
+INCLUDE_ASM(gfdFreeListAllocCore);
+INCLUDE_ASM(gfdFreeListFree);
+INCLUDE_ASM(gfdFreeListReleaseCompleted);
+INCLUDE_ASM(gfdFreeListReleaseAllCompleted);
+void gfdFreeListFreeAllBlocks(gfdFreeList *pFreeList)
+{
+    gfdFreeList_tag_18_t *block;
+    u64 heapSize;
+
+    gfdMutexLock(&pFreeList->mutex);
+    block = pFreeList->blockHead;
+    if (block) {
+        heapSize = (u32)pFreeList->heapSize;
+        if (heapSize) {
+            do {
+                j_memset_got(block + 1, 0, heapSize * 8);
+                block = block->pNext;
+            } while (block);
+        } else {
+            do {
+                block = block->pNext;
+            } while (block);
+        }
+    }
+    gfdMutexUnlock(&pFreeList->mutex);
+}
+
+INCLUDE_ASM(gfdInitDefaults);
+INCLUDE_ASM(gfdReleaseNop);
+INCLUDE_ASM(cslibKeyHelpArraysRelease);

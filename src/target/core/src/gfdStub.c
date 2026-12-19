@@ -1,34 +1,63 @@
 #include "include_asm.h"
 #include "target/core/src/gfdStub.h"
 
-INCLUDE_ASM(gfdStubReturnZero); // __int64 gfdStubReturnZero()
-void gfdStubVoid(s64 s64)
+s64 gfdStubReturnZero(void)
+{
+    return 0;
+}
+
+void gfdStubVoid(s64 arg)
 {
 }
-INCLUDE_ASM(gfdStubReturnZeroSecond); // __int64 gfdStubReturnZeroSecond()
-void gfdStubVoidSecond(s64 s64)
+
+s64 gfdStubReturnZeroSecond(void)
+{
+    return 0;
+}
+
+void gfdStubVoidSecond(s64 arg)
 {
 }
-void gfdStubVoidThird(s64 s64)
+
+void gfdStubVoidThird(s64 arg)
 {
 }
-void gfdStubVoidFourth(s64 s64)
+
+void gfdStubVoidFourth(s64 arg)
 {
 }
-void gfdStubVoidFifth(s64 s64)
+
+void gfdStubVoidFifth(s64 arg)
 {
 }
-void gfdStubVoidSixth(s64 s64)
+
+void gfdStubVoidSixth(s64 arg)
 {
 }
-void gfdStubVoidSeventh(s64 s64)
+
+void gfdStubVoidSeventh(s64 arg)
 {
 }
-INCLUDE_ASM(gfdStubReturnTwo); // __int64 gfdStubReturnTwo()
-INCLUDE_ASM(gfdStubReturnDataPtr); // __int64 gfdStubReturnDataPtr()
-void gfdStubVoidEighth(s64 s64)
+
+s64 gfdStubReturnTwo(void)
+{
+    return 2;
+}
+
+INCLUDE_ASM(gfdStubReturnDataPtr);
+
+void gfdStubVoidEighth(s64 arg)
 {
 }
-INCLUDE_ASM(gfdStubReturnZeroThird); // __int64 gfdStubReturnZeroThird()
-INCLUDE_ASM(gfdStubReturnZeroFourth); // __int64 gfdStubReturnZeroFourth()
-INCLUDE_ASM(gfdStubReturnZeroFifth); // __int64 gfdStubReturnZeroFifth()
+
+s64 gfdStubReturnZeroThird(void)
+{
+    return 0;
+}
+
+s64 gfdStubReturnZeroFourth(void)
+{
+    return 0;
+}
+
+INCLUDE_ASM(gfdStubReturnZeroFifth);

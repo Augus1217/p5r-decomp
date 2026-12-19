@@ -1,15 +1,65 @@
 #include "include_asm.h"
 #include "app/kernel/fldInput.h"
 
-INCLUDE_ASM(utlStringAssign); // void utlStringAssign(fldSwitchKeyList *, __int64 *)
-INCLUDE_ASM(fldButtonBindingSetSlot); // void fldButtonBindingSetSlot(cmpButtonBinding *, int)
-INCLUDE_ASM(fldInputHandleEnable); // void fldInputHandleEnable(fldInputHandle *)
-INCLUDE_ASM(fldInputEntryClearFlagBit); // void fldInputEntryClearFlagBit(fldInputEntry *, char)
-INCLUDE_ASM(fldInputHandleDisable); // void fldInputHandleDisable(fldInputHandle *)
-INCLUDE_ASM(fldInputHandleSetEnable); // void fldInputHandleSetEnable(fldInputHandle *, char)
-INCLUDE_ASM(appInputStateTestButton); // bool appInputStateTestButton(appInputState *, int)
-INCLUDE_ASM(appInputSwitchGetBit); // __int64 appInputSwitchGetBit(appInputSwitch *, char)
-INCLUDE_ASM(appInputHandleSetBit); // void appInputHandleSetBit(appInputHandle *, char, char)
-INCLUDE_ASM(appEmptyFuncA); // void appEmptyFuncA(__int64)
-INCLUDE_ASM(appEmptyFuncB); // void appEmptyFuncB(__int64)
-INCLUDE_ASM(fldSelectRectCalcBounds); // float *fldSelectRectCalcBounds(float *, gameRainTexture_t *)
+INCLUDE_ASM(utlStringAssign);
+void fldButtonBindingSetSlot(cmpButtonBinding *a0, s32 a1)
+{
+    a0->bindingId = a1;
+}
+
+void fldInputHandleEnable(fldInputHandle *a0)
+{
+    a0->flags &= ~1;
+}
+
+void fldInputEntryClearFlagBit(fldInputEntry *a0, char a1)
+{
+    a0->enableMask &= ~(1 << a1);
+}
+
+void fldInputHandleDisable(fldInputHandle *a0)
+{
+    a0->flags |= 1;
+}
+
+#ifdef NON_MATCHING
+// 4/5 words differ
+void fldInputHandleSetEnable(fldInputHandle *a0, char a1)
+{
+    a0->flags = (a0->flags & ~1) | (~a1 & 1);
+}
+
+#else
+INCLUDE_ASM(fldInputHandleSetEnable);
+#endif
+
+bool appInputStateTestButton(appInputState *a0, s32 a1)
+{
+    return (a0->flags & a1) != 0;
+}
+
+s32 appInputSwitchGetBit(appInputSwitch *a0, char a1)
+{
+    return ((u32)a0->bits >> a1) & 1;
+}
+
+#ifdef NON_MATCHING
+// 9/9 words differ
+void appInputHandleSetBit(appInputHandle *a0, char a1, char a2)
+{
+    s32 mask = 1 << a1;
+    s32 flags;
+    if (a2 & 1)
+        flags = a0->flags | mask;
+    else
+        flags = a0->flags & ~mask;
+    a0->flags = flags;
+}
+
+#else
+INCLUDE_ASM(appInputHandleSetBit);
+#endif
+
+INCLUDE_ASM(appEmptyFuncA);
+INCLUDE_ASM(appEmptyFuncB);
+INCLUDE_ASM(fldSelectRectCalcBounds);
