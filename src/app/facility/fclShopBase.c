@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/facility/fclShopBase.h"
+#include "app/kernel/fldInput.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fclShopBaseEquipBindingSetup);
 INCLUDE_ASM(fclShopBaseHelpBindingSetup);
@@ -32,11 +34,27 @@ INCLUDE_ASM(fclShopBaseBgModelSetVisible);
 INCLUDE_ASM(fclShopBaseFieldNpcModelSetVisible);
 INCLUDE_ASM(fclShopBaseFieldNpcModelSetStartPosData_SCENE0);
 INCLUDE_ASM(fclShopBaseSetBuyConfCursorTypeLateral);
-INCLUDE_ASM(fclShopBaseWorkTerm);
-INCLUDE_ASM(fclShopBaseGetEquipConfCursor);
-INCLUDE_ASM(fclShopBaseGetEquipSellCursor);
+s32 fclShopBaseWorkTerm(gfdTask *a0)
+{
+    return (u16)a0->workData->rectY;
+}
+
+s32 fclShopBaseGetEquipConfCursor(gfdTask *a0)
+{
+    return (u16)a0->workData->rectW;
+}
+
+s32 fclShopBaseGetEquipSellCursor(gfdTask *a0)
+{
+    return (u16)a0->workData->rectH;
+}
+
 INCLUDE_ASM(fclShopBaseGetSellConfCursor);
-INCLUDE_ASM(fclShopBaseGetAllSellCursor);
+s32 fclShopBaseGetAllSellCursor(fclShopBaseCursorState *a0)
+{
+    return (u16)a0->pSellCursor->cursorPos;
+}
+
 INCLUDE_ASM(scrGetCommandTimer);
 INCLUDE_ASM(fclShopBaseHelpTaskWaitStart);
 INCLUDE_ASM(fclShopBaseCheckWait);

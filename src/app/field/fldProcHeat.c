@@ -3,7 +3,14 @@
 
 INCLUDE_ASM(fldProcSetSaveLock);
 INCLUDE_ASM(fldProcSetMenuEnable);
-INCLUDE_ASM(fldProcUpdateRain);
+void fldProcUpdateRain(fldProcRainWork *a0)
+{
+    if (a0)
+    {
+        fldRainUpdate((fldRainParticleTask *)a0->pRainTask);
+    }
+}
+
 INCLUDE_ASM(fldRainUpdate);
 INCLUDE_ASM(fldProcParsePakEntries);
 INCLUDE_ASM(fldSnowTaskCreate);
@@ -14,7 +21,14 @@ INCLUDE_ASM(fldProcSetSyncSlot);
 INCLUDE_ASM(fldWeatherCheckSkip);
 INCLUDE_ASM(fldProcSetSaveHold);
 INCLUDE_ASM(fldProcSetMenuFlag);
-INCLUDE_ASM(fldSnowUpdateTask);
+void fldSnowUpdateTask(fldSnowTask *a0)
+{
+    if (a0)
+    {
+        fldSnowUpdate(a0->pWork);
+    }
+}
+
 INCLUDE_ASM(fldSnowUpdate);
 INCLUDE_ASM(fldHeatIslandTaskCreate);
 INCLUDE_ASM(fldWeatherEffectTaskUpdate);

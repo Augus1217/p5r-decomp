@@ -1,15 +1,67 @@
 #include "include_asm.h"
 #include "app/field/fldNotify.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/field/fldSave.h"
+#include "app/shared/shdPersona.h"
 
+#ifdef NON_MATCHING
+// 1/8 words differ
+s64 fldNotifyWindowRequestClose(fldNotifyWindow *a0)
+{
+    fldNotifyWindowWork *pWork = a0->pWork;
+    if (!pWork)
+    {
+        return 0;
+    }
+    pWork->state = 14;
+    return 1;
+}
+#else
 INCLUDE_ASM(fldNotifyWindowRequestClose);
-INCLUDE_ASM(fldNotifyWindowGetState);
+#endif
+
+s32 fldNotifyWindowGetState(fldNotifyWindow *a0)
+{
+    fldNotifyWindowWork *pWork = a0->pWork;
+    if (pWork)
+    {
+        return pWork->frameNum;
+    }
+    return -1;
+}
+
 INCLUDE_ASM(fldNotifyWindowSetItems);
 INCLUDE_ASM(itfFontListCreate);
+#ifdef NON_MATCHING
+// 4/9 words differ
+s64 fldNotifyWindowOpen(fldNotifyWindow *a0)
+{
+    fldNotifyWindowWork *pWork = a0->pWork;
+    if (!pWork)
+    {
+        return 0;
+    }
+    pWork->frameNum = 4;
+    pWork->state = 12;
+    return 1;
+}
+#else
 INCLUDE_ASM(fldNotifyWindowOpen);
+#endif
+
 INCLUDE_ASM(fldNotifyWindowSetSelection);
 INCLUDE_ASM(fldNotifyWindowSetMode);
 INCLUDE_ASM(fldNotifyWindowReset);
-INCLUDE_ASM(fldNotifyWindowGetResult);
+s32 fldNotifyWindowGetResult(fldNotifyWindow *a0)
+{
+    fldNotifyWindowWork *pWork = a0->pWork;
+    if (pWork)
+    {
+        return pWork->count;
+    }
+    return -1;
+}
+
 INCLUDE_ASM(fldStaffRollMenuDraw);
 INCLUDE_ASM(fldStaffRollMenuDrawPanel);
 INCLUDE_ASM(fldStaffRollMenuDrawFrame);
