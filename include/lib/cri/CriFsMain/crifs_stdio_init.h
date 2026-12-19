@@ -146,5 +146,5 @@ void *aligned_alloc(u64 a0, u64 a1);
 #endif
 
 #ifdef __cplusplus
-namespace nn { namespace init { u64 InitializeAllocator(void *a0, unsigned long a1); } }
+namespace nn { namespace init { u64 InitializeAllocator(void *a0, u64 a1); } }
 #endif

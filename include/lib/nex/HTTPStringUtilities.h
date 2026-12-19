@@ -29,8 +29,8 @@ public:
     s64 m_pLimit; ///< 0x20
 
     nn::nex::String GetNextToken(nn::nex::String &a0, nn::nex::String const&a1, bool a2);
-    nn::nex::String TruncateSuffix(nn::nex::String &a0, unsigned int a1, unsigned long a2);
-    s64 TruncatePrefix(nn::nex::String &a0, unsigned int a1, unsigned long a2);
+    nn::nex::String TruncateSuffix(nn::nex::String &a0, u32 a1, u64 a2);
+    s64 TruncatePrefix(nn::nex::String &a0, u32 a1, u64 a2);
 };
 } }
 SIZE_ASSERT(nn::nex::HTTPStringUtilities, 40);

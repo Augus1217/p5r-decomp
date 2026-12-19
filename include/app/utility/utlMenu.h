@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gui/btlGuiResult.h"
 
 /// Size 0x48.
 typedef struct utlMenuSlotLayout_tag
@@ -107,7 +108,9 @@ typedef struct utlMenuState_tag
     f32 fromX; ///< 0x40
     f32 toX; ///< 0x44
     f32 outX; ///< 0x48
-    u8 unk4c[24]; ///< 0x4C
+    u8 unk4c[8]; ///< 0x4C
+    btlPointF fromPos; ///< 0x54
+    btlPointF toPos; ///< 0x5C
     u8 isLooping; ///< 0x64
     u8 unk65[3]; ///< 0x65
     f32 lastVal; ///< 0x68
@@ -135,6 +138,8 @@ OFFSET_ASSERT(utlMenuState, fromX, 64);
 OFFSET_ASSERT(utlMenuState, toX, 68);
 OFFSET_ASSERT(utlMenuState, outX, 72);
 OFFSET_ASSERT(utlMenuState, unk4c, 76);
+OFFSET_ASSERT(utlMenuState, fromPos, 84);
+OFFSET_ASSERT(utlMenuState, toPos, 92);
 OFFSET_ASSERT(utlMenuState, isLooping, 100);
 OFFSET_ASSERT(utlMenuState, unk65, 101);
 OFFSET_ASSERT(utlMenuState, lastVal, 104);
@@ -145,10 +150,10 @@ extern "C" {
 #endif
 void utlMenuStateInit(utlMenuStateInitWork *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void utlMenuListBuildSlots(utlMenuSlotLayout *a0, s32 a1, s64 a2, s32 a3, s32 a4);
-s64 utlMenuListUpdateCursor(void *a0, s32 *a1, s32 *a2, char a3, f32 a4);
+s32 utlMenuListUpdateCursor(void *a0, s32 *a1, s32 *a2, char a3, f32 a4);
 bool utlMenuStateIsDone(u32 *a1);
-s64 utlMenuListUpdateCursorEx(void *a0, s32 *a1, s32 *a2, char a3, char a4, s16 a5, s16 a6, f32 a7);
-s64 utlMenuListIsAllDone(u32 *a1, u32 a1_);
+s32 utlMenuListUpdateCursorEx(void *a0, s32 *a1, s32 *a2, char a3, char a4, s16 a5, s16 a6, f32 a7);
+s32 utlMenuListIsAllDone(u32 *a1, u32 a2);
 void utlMenuStateUpdate(s64 a0, utlMenuState *a1, f32 a2);
 #ifdef __cplusplus
 }

@@ -249,7 +249,7 @@ s64 fclCmbCpdRegistInputCreate(fclCmbCpdRegistInput *a0, s64 a1);
 s64 fclCmbCpdRegistInputInitSwitch(fclCmbCpdRegistInput *a0, s64 a1);
 u32 *fclCmbCpdAllInputCreate(fclCmbCpdAllInput *a0);
 u32 *fclCmbCellCreateMenu(fclCmbMenuInput *a0);
-s64 fclCmbMiscCheckPersona(s64 a1);
+s32 fclCmbMiscCheckPersona(s64 a1);
 #ifdef __cplusplus
 }
 #endif

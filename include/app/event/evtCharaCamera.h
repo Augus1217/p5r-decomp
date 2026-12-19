@@ -32,7 +32,7 @@ char evtCharaCameraCreateTask(void);
 s64 evtCharaCameraUpdateNodeArray(evtCharaCameraUpdate *a0);
 void *evtCharaCameraRenderTask(gfdTask *a_TaskID);
 void evtCharaCameraShutdownTask(gfdTask *a_TaskID);
-s64 evtCharaCameraGetDOFParam(u32 *a1, s32 *a1_, s32 *a3, u32 *a4, u32 *a5, u32 a6, u32 a7);
+s64 evtCharaCameraGetDOFParam(u32 *a1, s32 *a2, s32 *a3, u32 *a4, u32 *a5, u32 a6, u32 a7);
 s32 evtCharaCameraCommand_CHARA_CAMERA(void);
 void evtCharaCameraSyncCallback(gfdMesh *a_pMesh, void *a_pUserData);
 void evtMatrix4Mul(evtMatrix *a0, evtMatrix *a1, evtMatrixOperand *a2);

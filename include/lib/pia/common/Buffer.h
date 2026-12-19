@@ -8,7 +8,7 @@ class Buffer
 {
 public:
     // layout unknown: no IDB struct
-    static nn::pia::Result Deserialize(unsigned int *a0, unsigned int *a1, unsigned int a2);
+    static nn::pia::Result Deserialize(u32 *a0, u32 *a1, u32 a2);
     static s64 GetSerializedSize(nn::pia::common::String *a0);
     ~Buffer();
 };

@@ -45,5 +45,5 @@ struct DataStoreRatingInfo__void_ptr__ptr_long_
 SIZE_ASSERT(std::__1::__tree_const_iterator_std::__1::__value_type_signedchar_nn::nex::DataStoreRatingInfo__std::__1::__tree_node_std::__1::__value_type_signedchar_nn::nex::DataStoreRatingInfo__void_ptr__ptr_long_, 8);
 OFFSET_ASSERT(std::__1::__tree_const_iterator_std::__1::__value_type_signedchar_nn::nex::DataStoreRatingInfo__std::__1::__tree_node_std::__1::__value_type_signedchar_nn::nex::DataStoreRatingInfo__void_ptr__ptr_long_, __ptr_, 0);
 
-namespace nn { namespace nex { namespace DataStoreRatingInitParamList { void CopyFrom(long const*a0); } } }
-namespace nn { namespace nex { namespace JobDataStoreGetObjectV1 { void PrepareRequest(void **a1, unsigned long a1_); } } }
+namespace nn { namespace nex { namespace DataStoreRatingInitParamList { void CopyFrom(s64 const*a0); } } }
+namespace nn { namespace nex { namespace JobDataStoreGetObjectV1 { void PrepareRequest(void **a1, u64 a2); } } }

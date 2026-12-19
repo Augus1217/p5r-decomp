@@ -580,8 +580,8 @@ OFFSET_ASSERT(btl::ResidentData_2B8_t, m_pData, 8);
 
 extern "C" {
 void btlResidentDataLoadCommon(void);
-s64 btlAllocCallback(s64 a1, s64 a1_);
-s64 btlFreeCallback(s64 a1, s64 a1_);
+s64 btlAllocCallback(s64 a1, s64 a2);
+s64 btlFreeCallback(s64 a1, s64 a2);
 void btlResidentDataCreateEncountEffects(void);
 void btlResidentDataCreateReinforcementEffects(char bFlag);
 bool btlResidentDataIsReadyEncountEffect(void);

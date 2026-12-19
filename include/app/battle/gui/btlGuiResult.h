@@ -113,7 +113,7 @@ typedef struct btlEffectSlot_tag
 #else
     void *pAllocator; ///< 0x30
 #endif
-    u8 unk38[8]; ///< 0x38
+    s64 listLink; ///< 0x38
     s64 pNext; ///< 0x40
     s32 count; ///< 0x48
     u8 pad_4c[4]; ///< 0x4C
@@ -123,7 +123,7 @@ OFFSET_ASSERT(btlEffectSlot, unk0, 0);
 OFFSET_ASSERT(btlEffectSlot, pEffect, 24);
 OFFSET_ASSERT(btlEffectSlot, unk20, 32);
 OFFSET_ASSERT(btlEffectSlot, pAllocator, 48);
-OFFSET_ASSERT(btlEffectSlot, unk38, 56);
+OFFSET_ASSERT(btlEffectSlot, listLink, 56);
 OFFSET_ASSERT(btlEffectSlot, pNext, 64);
 OFFSET_ASSERT(btlEffectSlot, count, 72);
 
@@ -156,9 +156,12 @@ typedef struct btlGuiChallengeResultEffect_tag
     s32 shapeIdx; ///< 0x21C
     u8 unk220[8]; ///< 0x220
     f32 spinScale; ///< 0x228
-    u8 unk22c[12]; ///< 0x22C
+    f32 iconPosX; ///< 0x22C
+    f32 field_230; ///< 0x230
+    u8 unk234[4]; ///< 0x234
     s32 iconIdx; ///< 0x238
-    u8 unk23c[380]; ///< 0x23C
+    u8 unk23c[24]; ///< 0x23C
+    u8 iconEntries[356]; ///< 0x254
     s32 score; ///< 0x3B8
     u8 unk3bc[2468]; ///< 0x3BC
     s64 unkd60; ///< 0xD60
@@ -192,9 +195,12 @@ OFFSET_ASSERT(btlGuiChallengeResultEffect, unk218, 536);
 OFFSET_ASSERT(btlGuiChallengeResultEffect, shapeIdx, 540);
 OFFSET_ASSERT(btlGuiChallengeResultEffect, unk220, 544);
 OFFSET_ASSERT(btlGuiChallengeResultEffect, spinScale, 552);
-OFFSET_ASSERT(btlGuiChallengeResultEffect, unk22c, 556);
+OFFSET_ASSERT(btlGuiChallengeResultEffect, iconPosX, 556);
+OFFSET_ASSERT(btlGuiChallengeResultEffect, field_230, 560);
+OFFSET_ASSERT(btlGuiChallengeResultEffect, unk234, 564);
 OFFSET_ASSERT(btlGuiChallengeResultEffect, iconIdx, 568);
 OFFSET_ASSERT(btlGuiChallengeResultEffect, unk23c, 572);
+OFFSET_ASSERT(btlGuiChallengeResultEffect, iconEntries, 596);
 OFFSET_ASSERT(btlGuiChallengeResultEffect, score, 952);
 OFFSET_ASSERT(btlGuiChallengeResultEffect, unk3bc, 956);
 OFFSET_ASSERT(btlGuiChallengeResultEffect, unkd60, 3424);
@@ -263,7 +269,7 @@ public:
 
     virtual void Clear();
     virtual void dtor_del();
-    virtual s64 NewItem(long a0, long a3, long a4);
+    virtual s64 NewItem(s64 a0, s64 a3, s64 a4);
     virtual void DeleteItem(void *a0);
     ~btlItemGroup();
 };
@@ -286,7 +292,7 @@ public:
 
     virtual void Clear();
     virtual void dtor_del();
-    virtual s64 NewItem(long a0, long a3, long a4);
+    virtual s64 NewItem(s64 a0, s64 a3, s64 a4);
     virtual void DeleteItem(void *a0);
     ~btlItemPool();
 };
@@ -379,9 +385,9 @@ void btlGuiDrawResultPanel(btlAuthenticCommandDraw *a0, s64 a1, s32 a2, u32 a3, 
 void btlGuiDrawResultSprite(s64 a0, btlAuthenticCommandDrawState *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 *a12);
 s64 btlGuiSystemBgmAlloc(btlGuiSystemBgmState *a0, s32 a1, s32 a2, f32 a3);
 s64 btlGuiListClear(btlGuiList *a0);
-void btlGuiAuthenticCommandDrawBackdrop(s64 a1, s64 a1_);
+void btlGuiAuthenticCommandDrawBackdrop(s64 a1, s64 a2);
 void btlGuiAuthenticCommandDrawSprite(long double a0, long double a1, long double a2, s64 a3, btlAuthenticCommandDrawState *a4, u32 a5, f32 *a6, u32 a7, char a8);
-s64 btlGuiGetResultMessage(s64 a1, s64 a1_, s64 a3);
+s64 btlGuiGetResultMessage(s64 a1, s64 a2, s64 a3);
 void btlGuiDrawRotatedQuad(s64 a0, u32 a1, btlPointF *a2, btlPointF *a3, gfdRGBA *a4, f32 a5);
 void btlSpawnEffectNode(btlEffectSlot *a0, btlEffectParam *a1);
 void btlGuiDrawResultIcon(long double a0, f32 a1, s64 a2, btlAuthenticCommandDrawState *a3, f32 *a4, s32 a5);

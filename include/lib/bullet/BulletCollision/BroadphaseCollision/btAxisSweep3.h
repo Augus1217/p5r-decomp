@@ -25,9 +25,9 @@ public:
     virtual f32 getContactBreakingThreshold(f32 a0);
     virtual f32 setLocalScaling(btVector3 const&a0) = 0;
     virtual s64 getLocalScaling() const = 0;
-    virtual void calculateLocalInertia(float a0, btVector3 &a1) const = 0;
+    virtual void calculateLocalInertia(f32 a0, btVector3 &a1) const = 0;
     virtual const char *getName() const = 0;
-    virtual f32 setMargin(float a0);
+    virtual f32 setMargin(f32 a0);
     virtual f32 getMargin();
     virtual s32 calculateSerializeBufferSize() const;
     virtual const char *serialize(void *a0, btSerializer *a1) const;
@@ -78,4 +78,4 @@ OFFSET_ASSERT(bulletSupportVertexCallback, dirX, 92);
 OFFSET_ASSERT(bulletSupportVertexCallback, dirY, 96);
 OFFSET_ASSERT(bulletSupportVertexCallback, dirZ, 100);
 
-namespace SupportVertexCallback { s64 processTriangle(btVector3 *a0, int a1, int a2); }
+namespace SupportVertexCallback { s64 processTriangle(btVector3 *a0, s32 a1, s32 a2); }

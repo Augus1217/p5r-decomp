@@ -17,14 +17,14 @@ s64 criAtomExCategory_DecrementNumPlaybackCuesForReact(u64 a0, s32 a1, s32 a2);
 void criAtomExCategory_ExecuteReact(s16 a0);
 void criAtomExCategory_ExecuteMain(void);
 void criAtomExCategory_Update(void);
-s64 criAtomExCategory_MakeItemList(s32 *a0);
+s32 criAtomExCategory_MakeItemList(s32 *a0);
 s64 criAtomCategory_AttachReact(s64 a0, s64 a1);
-s64 criAtom_ApplyVoiceLimit(s16 a0, s64 a1);
-s64 criAtom_Get3dDistance(s64 a0, f32 *a1);
+s32 criAtom_ApplyVoiceLimit(s16 a0, s64 a1);
+s32 criAtom_Get3dDistance(s64 a0, f32 *a1);
 u64 *criAtom_MoveNodeToFreeList(void *list, s64 node);
 s64 criAtomExCategory_GetCategoryByIndex(u16 a0);
 f32 criAtom_GetCategoryVolume(u16 categoryId);
-s64 criAtomExCategory_SetVolumeById(u32 a1, f32 a1_);
+s64 criAtomExCategory_SetVolumeById(u32 a1, f32 a2);
 f32 criAtomExCategory_GetVolumeById(u32 a1);
 void criAtomExCategory_SetPauseByIndex(u16 a0, s32 a1);
 s64 criAtomExCategory_SetVolumeFade(u16 a0, s64 a1, s64 a2, s64 a3, f64 a4);
@@ -32,8 +32,8 @@ void criAtomExCategory_FadePauseByIndex(u16 a0, u16 a1, u32 a2, long double a3);
 void criAtomExCategory_SetAisacById(u32 a0, u32 a1, f32 a2);
 s64 criAtomExCategory_GetById(u16 categoryId);
 s32 criAtomExCategory_IsHavingKey(s16 a0, u32 a1);
-s64 criAtomExCategory_CheckMultiplePlaybackProhibitionTimeFromPlayerParameter(CriAtomExPlayerParameter *a0);
-s64 criAtomExCategory_CheckMultiplePlaybackProhibitionTimeFromParameter(s64 a0);
+s32 criAtomExCategory_CheckMultiplePlaybackProhibitionTimeFromPlayerParameter(CriAtomExPlayerParameter *a0);
+s32 criAtomExCategory_CheckMultiplePlaybackProhibitionTimeFromParameter(s64 a0);
 #ifdef __cplusplus
 }
 #endif

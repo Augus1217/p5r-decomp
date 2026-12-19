@@ -24,7 +24,7 @@ public:
     virtual void Load();
     virtual s64 IsReady() const;
     virtual s64 OnLoad();
-    virtual btl::event::CutsceneCmd_Unit_homePosThisView *Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual btl::event::CutsceneCmd_Unit_homePosThisView *Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     virtual s64 AfterRun();
     virtual s64 OnUpdate();
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);

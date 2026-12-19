@@ -18,7 +18,7 @@ void criAdxDecCore_SetCutoffFreqency(CriAdxDecCoreTag *a0, u32 a1, u32 a2);
 s64 criAdxDec_DecodeHeader(u16 *a0, u32 a1, s64 a2);
 s64 criAdxDec_DecodeInfoLoop(s64 a0, u32 a1, s32 *a2, u16 *a3, u16 *a4, u32 *a5, u32 *a6, u32 *a7, u32 *a8);
 s32 criAdxDec_DecodeInfoAinf(char *a0, u32 a1, s32 *a2, char *a3, s16 *a4, void *a5);
-s64 criAdxDec_DecodeInfo(u16 *data, s32 size, s64 info);
+s32 criAdxDec_DecodeInfo(u16 *data, s32 size, s64 info);
 #ifdef __cplusplus
 }
 #endif

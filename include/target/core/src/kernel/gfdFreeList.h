@@ -158,7 +158,7 @@ gfdFreeList *gfdFreeListCreate(u32 entrySize, u32 entriesPerBlock, u32 alignment
 void gfdFreeListRelease(gfdFreeList *pFreeList);
 gfdFreeListAllocCore_ret_t *gfdFreeListAllocCore(gfdFreeList *pFreeList, u32 hint);
 void gfdFreeListFree(gfdFreeList *pFreeList, void *pEntry);
-s64 gfdFreeListReleaseCompleted(gfdFreeListNode *a0);
+s32 gfdFreeListReleaseCompleted(gfdFreeListNode *a0);
 u32 gfdFreeListReleaseAllCompleted(void);
 void gfdFreeListFreeAllBlocks(gfdFreeList *pFreeList);
 void gfdInitDefaults(void);

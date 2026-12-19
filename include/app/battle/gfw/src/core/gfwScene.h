@@ -49,7 +49,7 @@ public:
     u8 unk7c[4]; ///< 0x84
 
     virtual ~Scene();
-    static gfw::Scene *Create(int no);
+    static gfw::Scene *Create(s32 no);
     gfw::Node *GetRootNode() const;
     void Add(gfw::Actor const&actor, char const*pName);
     void Remove(gfw::Actor const&actor);
@@ -57,7 +57,7 @@ public:
     void Remove(gfw::Effect const&effect);
     void SetSyncObject(gfw::Effect const&effect, gfw::Actor const&actor);
     char IsAdded(gfw::Actor const&actor) const;
-    void LoadStage(unsigned short major, unsigned short minor);
+    void LoadStage(u16 major, u16 minor);
     void ApplyStage();
 };
 }

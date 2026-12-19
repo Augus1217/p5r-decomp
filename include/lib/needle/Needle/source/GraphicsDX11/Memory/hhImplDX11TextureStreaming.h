@@ -322,7 +322,8 @@ typedef struct needleTextureStreaming_tag
 {
     u8 unk0[24]; ///< 0x0
     s64 pTarget; ///< 0x18
-    u8 unk20[848]; ///< 0x20
+    u8 unk20[32]; ///< 0x20
+    u8 resTable[816]; ///< 0x40
     s64 pHeader; ///< 0x370
     u8 unk378[8]; ///< 0x378
     s64 pCtx; ///< 0x380
@@ -338,6 +339,7 @@ SIZE_ASSERT(needleTextureStreaming, 15096);
 OFFSET_ASSERT(needleTextureStreaming, unk0, 0);
 OFFSET_ASSERT(needleTextureStreaming, pTarget, 24);
 OFFSET_ASSERT(needleTextureStreaming, unk20, 32);
+OFFSET_ASSERT(needleTextureStreaming, resTable, 64);
 OFFSET_ASSERT(needleTextureStreaming, pHeader, 880);
 OFFSET_ASSERT(needleTextureStreaming, unk378, 888);
 OFFSET_ASSERT(needleTextureStreaming, pCtx, 896);
@@ -349,16 +351,16 @@ OFFSET_ASSERT(needleTextureStreaming, activeNum, 15080);
 OFFSET_ASSERT(needleTextureStreaming, unk3aec, 15084);
 OFFSET_ASSERT(needleTextureStreaming, pDevice, 15088);
 
-namespace hh { namespace needle { s64 CreateTextureMipLevel(needleStreamingTextureState *a0, unsigned int a1); } }
-namespace hh { namespace needle { void DrawableUpdate(long pThis, unsigned long *pArg); } }
-namespace hh { namespace needle { u32 *CreateTextureLevelFromData(needleTextureLevelSlot *a0, long a1, long a2, long a3, needleTextureHeader *a4, unsigned int a5); } }
+namespace hh { namespace needle { s64 CreateTextureMipLevel(needleStreamingTextureState *a0, u32 a1); } }
+namespace hh { namespace needle { void DrawableUpdate(s64 pThis, u64 *pArg); } }
+namespace hh { namespace needle { u32 *CreateTextureLevelFromData(needleTextureLevelSlot *a0, s64 a1, s64 a2, s64 a3, needleTextureHeader *a4, u32 a5); } }
 namespace hh { namespace needle { s64 DrawableSetState(needleDrawableInstanceState *a1); } }
-namespace hh { namespace needle { s64 DrawableSetName(long pThis, char *pName, unsigned long len); } }
-namespace hh { namespace needle { s64 DrawableSetTransform(long pThis, long a1, long a3, unsigned int a4); } }
-namespace hh { namespace needle { s64 DrawableSetIndex(long pThis, int index); } }
+namespace hh { namespace needle { s64 DrawableSetName(s64 pThis, char *pName, u64 len); } }
+namespace hh { namespace needle { s64 DrawableSetTransform(s64 pThis, s64 a1, s64 a3, u32 a4); } }
+namespace hh { namespace needle { s64 DrawableSetIndex(s64 pThis, s32 index); } }
 namespace hh { namespace needle { s64 ThreadCleanup(needleTextureStreamingBody *a0); } }
 namespace hh { namespace needle { s64 InitTextureStreaming(needleTextureStreaming *a0, needleTextureStreamingDesc *a1); } }
-namespace hh { namespace needle { s64 LinkTextureStreaming(needleTextureStreamingLink *a0, long a1); } }
+namespace hh { namespace needle { s64 LinkTextureStreaming(needleTextureStreamingLink *a0, s64 a1); } }
 namespace hh { namespace needle { s64 RenderJobWait(needleRenderJob *a1); } }
 namespace hh { namespace needle { s64 RenderJobExecute(needleRenderJobContext *a1); } }
 namespace hh { namespace needle { bool CompareFiberPriority(needleFiberPriorityEntry *a0, needleFiberPriorityRightEntry *a1); } }

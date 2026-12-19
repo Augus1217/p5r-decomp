@@ -32,9 +32,9 @@ public:
     virtual s64 GetLargestFreeSize();
     s64 GetFreeSize();
     TlsfHeap(char const*a0);
-    void initialize(void *a0, unsigned long a1);
-    needleTlsfSplitBlock *alloc(unsigned long a0, unsigned int a1);
-    static s64 allocTail(unsigned long a0, unsigned int a1);
+    void initialize(void *a0, u64 a1);
+    needleTlsfSplitBlock *alloc(u64 a0, u32 a1);
+    static s64 allocTail(u64 a0, u32 a1);
     u64 getInfo(void *a0);
     s64 forEachFreeBlock(void *a0);
 };

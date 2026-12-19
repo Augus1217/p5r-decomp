@@ -31,7 +31,7 @@ extern "C" {
 void cmmDaiceButtonEventStart(s64 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s64 cmmDaiceButtonEventUpdate(gfdTask *a1);
 s64 cmmDaiceButtonEventEnd(gfdTask *a0);
-s64 cmmDaiceButtonEventGetState(void);
+s32 cmmDaiceButtonEventGetState(void);
 s64 cmmDaiceButtonGetResult(s64 a1);
 void cmmDaiceButtonEventDraw(s64 a0, cmmDaiceButtonDrawWork *a1);
 void cmmDaiceButtonDrawDiceFaces(cmmDaiceButtonDrawWork *a0, s32 a1, f32 a2, f32 a3);

@@ -10,13 +10,15 @@
 /// Size 0x120.
 typedef struct gfdLightConstant_tag
 {
-    u8 unk0[272]; ///< 0x0
+    u8 unk0[256]; ///< 0x0
+    __int128 defaultValue; ///< 0x100
     s64 pBuffer; ///< 0x110
     s32 slot; ///< 0x118
     u8 pad_11c[4]; ///< 0x11C
 } gfdLightConstant;
 SIZE_ASSERT(gfdLightConstant, 288);
 OFFSET_ASSERT(gfdLightConstant, unk0, 0);
+OFFSET_ASSERT(gfdLightConstant, defaultValue, 256);
 OFFSET_ASSERT(gfdLightConstant, pBuffer, 272);
 OFFSET_ASSERT(gfdLightConstant, slot, 280);
 
@@ -177,12 +179,12 @@ OFFSET_ASSERT(gfdLightObject, range, 152);
 /// Size 0x10.
 typedef struct gfdLightSlot_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 effectValue; ///< 0x0
     f32 value; ///< 0x4
     s64 slotKey; ///< 0x8
 } gfdLightSlot;
 SIZE_ASSERT(gfdLightSlot, 16);
-OFFSET_ASSERT(gfdLightSlot, unk0, 0);
+OFFSET_ASSERT(gfdLightSlot, effectValue, 0);
 OFFSET_ASSERT(gfdLightSlot, value, 4);
 OFFSET_ASSERT(gfdLightSlot, slotKey, 8);
 

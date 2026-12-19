@@ -8,9 +8,9 @@ namespace nn { namespace nex {
 class Operation
 {
 public:
-    s64 m_pVtbl; ///< 0x0
+    nn::nex::BackEndServices *m_pVtbl; ///< 0x0
 
-    Operation(unsigned int a0);
+    Operation(u32 a0);
     ~Operation();
     s64 GetSignal() const;
 };

@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 /// Size 0x10.
 typedef struct btlAlpha3SoundLink_tag
@@ -215,32 +215,32 @@ OFFSET_ASSERT(btlSoundUpdateRes, unk8, 8);
 OFFSET_ASSERT(btlSoundUpdateRes, pSoundHold, 320);
 
 extern "C" {
-s64 btlSoundCheckPrepare(s64 a0, btlSoundPrepareHolder *a1);
+s32 btlSoundCheckPrepare(s64 a0, btlSoundPrepareHolder *a1);
 s64 btlSoundUpdate(s64 a0, btlSoundUpdateParam *a1);
-s64 btlSkillSeLoad(s64 a0);
+s32 btlSkillSeLoad(s64 a0);
 appResrcUnit **btlSoundAttachSkillSe(s32 a0, btlSoundUnitPointer *a1);
 void btlSoundStopSkillSeCut2(s32 a0, btlSoundUnitPointer *a1);
 bool btlSoundIsPlayingSkillSeCut2(s32 a0, btlSoundUnitPointer *a1);
 void btlSoundStopSkillSeCut3(s32 a0, btlSoundUnitPointer *a1);
 bool btlSoundIsPlayingSkillSeCut3(s32 a0, btlSoundUnitPointer *a1);
-s64 btlSoundGetTime(void);
+s32 btlSoundGetTime(void);
 void btlSoundPlayVoice(s64 a0);
 void btlSoundStop(f32 a0);
 s64 btlSoundEventBattleLoad(s64 a1);
-s64 btlSoundIsLoaded(void);
-s64 btlSoundLoad(void);
+s32 btlSoundIsLoaded(void);
+s32 btlSoundLoad(void);
 void btlSoundPlayCue(s64 a0);
 s64 btlSoundRelease(void);
 }
 
-namespace btl { namespace SkillSE { char Prepared(unsigned int handle); } }
-namespace btl { namespace SkillSE { void Detach(unsigned int handle, gfw::SmartPointer<btl::Unit> a1); } }
-namespace btl { namespace SkillSE { s64 PlayCut1(unsigned int a0); } }
-namespace btl { namespace SkillSE { void StopCut1(unsigned int handle); } }
-namespace btl { namespace SkillSE { char IsPlayingCut1(unsigned int handle); } }
-namespace btl { namespace SkillSE { void PlayCut2(unsigned int a0, gfw::SmartPointer<btl::Unit> a1); } }
-namespace btl { namespace SkillSE { void PlayCut3(unsigned int a0, gfw::SmartPointer<btl::Unit> a1); } }
-namespace btl { namespace SkillSE { void Release(unsigned int handle); } }
+namespace btl { namespace SkillSE { char Prepared(u32 handle); } }
+namespace btl { namespace SkillSE { void Detach(u32 handle, gfw::SmartPointer<btl::Unit> a1); } }
+namespace btl { namespace SkillSE { s64 PlayCut1(u32 a0); } }
+namespace btl { namespace SkillSE { void StopCut1(u32 handle); } }
+namespace btl { namespace SkillSE { char IsPlayingCut1(u32 handle); } }
+namespace btl { namespace SkillSE { void PlayCut2(u32 a0, gfw::SmartPointer<btl::Unit> a1); } }
+namespace btl { namespace SkillSE { void PlayCut3(u32 a0, gfw::SmartPointer<btl::Unit> a1); } }
+namespace btl { namespace SkillSE { void Release(u32 handle); } }
 namespace btl { namespace SkillSE { void Initialize(); } }
 namespace btl { namespace SkillSE { void Finalize(); } }
 namespace btl { namespace Alpha3Sound { void Setup(); } }

@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { 
 /// Size 0x8.
@@ -32,15 +32,15 @@ public:
     virtual char IsReady() const;
     virtual void Start() const;
     virtual char IsEnd() const;
-    virtual s64 Update(btl::Package *a0, float a1);
+    virtual s64 Update(btl::Package *a0, f32 a1);
     static btl::event::Cutscene *Create(void const*a_pCutsceneData, gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a_listInvoke, gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a_listTarget, btl::event::CutsceneParameter const*a_pParamater, char const*a_sFileName);
     void SetInvokeAndTargetList(gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a_listInvoke, gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a_listTarget);
     static btl::event::Cutscene *Create(char const*a_sFileName, gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a_listInvoke, gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a_listTarget, btl::event::CutsceneParameter const*a_pParamater);
-    s64 UpdateStandstill(btl::Package *pkg, float deltaTime);
+    s64 UpdateStandstill(btl::Package *pkg, f32 deltaTime);
     void Reset(btl::Package *pkg);
-    s64 HasElapsedTime();
+    s32 HasElapsedTime();
     void EntryCSPlayer();
-    s64 UpdateFromCSPlayer(btl::Package *pkg, float deltaTime);
+    s64 UpdateFromCSPlayer(btl::Package *pkg, f32 deltaTime);
     f32 GetElapsedTime() const;
 };
 } }

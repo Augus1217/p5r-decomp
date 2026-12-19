@@ -20,7 +20,7 @@ OFFSET_ASSERT(appDataProxy, m_pTarget, 8);
 /// Size 0x40.
 typedef struct gfdButtonGuide_tag
 {
-    u8 unk0[32]; ///< 0x0
+    s32 buttonIds[8]; ///< 0x0
     s32 buttonType; ///< 0x20
     s32 state; ///< 0x24
     s64 pContext; ///< 0x28
@@ -29,7 +29,7 @@ typedef struct gfdButtonGuide_tag
     u8 unk3c[4]; ///< 0x3C
 } gfdButtonGuide;
 SIZE_ASSERT(gfdButtonGuide, 64);
-OFFSET_ASSERT(gfdButtonGuide, unk0, 0);
+OFFSET_ASSERT(gfdButtonGuide, buttonIds, 0);
 OFFSET_ASSERT(gfdButtonGuide, buttonType, 32);
 OFFSET_ASSERT(gfdButtonGuide, state, 36);
 OFFSET_ASSERT(gfdButtonGuide, pContext, 40);
@@ -40,7 +40,7 @@ OFFSET_ASSERT(gfdButtonGuide, unk3c, 60);
 /// Size 0x40.
 typedef struct itfButtonGuideState_tag
 {
-    u8 unk0[24]; ///< 0x0
+    s32 iconIdList[6]; ///< 0x0
     u8 isActive; ///< 0x18
     u8 unk19[7]; ///< 0x19
     s32 mode; ///< 0x20
@@ -51,7 +51,7 @@ typedef struct itfButtonGuideState_tag
     u8 unk3c[4]; ///< 0x3C
 } itfButtonGuideState;
 SIZE_ASSERT(itfButtonGuideState, 64);
-OFFSET_ASSERT(itfButtonGuideState, unk0, 0);
+OFFSET_ASSERT(itfButtonGuideState, iconIdList, 0);
 OFFSET_ASSERT(itfButtonGuideState, isActive, 24);
 OFFSET_ASSERT(itfButtonGuideState, unk19, 25);
 OFFSET_ASSERT(itfButtonGuideState, mode, 32);
@@ -64,7 +64,7 @@ OFFSET_ASSERT(itfButtonGuideState, unk3c, 60);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 itfButtonGuideGetPadType(void);
+s32 itfButtonGuideGetPadType(void);
 void itfButtonGuideUpdate(itfButtonGuideState *a0);
 void gameUpdateButtonGuide(gfdButtonGuide *a0);
 s64 appGetLanguage(void);

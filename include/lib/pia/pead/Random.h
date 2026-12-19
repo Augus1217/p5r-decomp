@@ -14,7 +14,7 @@ public:
     s32 m_w; ///< 0xC
 
     void init();
-    void init(unsigned int a0);
+    void init(u32 a0);
     u64 getU32();
     s64 getU64();
 };

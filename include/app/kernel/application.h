@@ -25,7 +25,7 @@ extern "C" {
 void sysUserInitialize(appUserInitInfo *a0);
 s64 sysUserShutdown(void);
 void appInitialize(void *arg);
-s64 appOnIdle(s64 a1, s64 a1_, long double a3, long double a4);
+s64 appOnIdle(s64 a1, s64 a2, long double a3, long double a4);
 void appShutdown(void *arg);
 s64 appCaptureLockUpdate(void);
 s64 appCaptureLockClear(void);

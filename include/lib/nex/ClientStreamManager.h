@@ -16,9 +16,9 @@ public:
 
     ClientStreamManager();
     ~ClientStreamManager();
-    s64 Receive(nn::nex::EndPoint *a0, nn::nex::Buffer *a1, unsigned char a2);
+    s64 Receive(nn::nex::EndPoint *a0, nn::nex::Buffer *a1, u8 a2);
     s64 PeerDisconnected(nn::nex::EndPoint *a0);
-    s64 FaultDetection(nn::nex::EndPoint *a0, unsigned int a1);
+    s64 FaultDetection(nn::nex::EndPoint *a0, u32 a1);
     s64 SetCredentials(nn::nex::Credentials *a0);
 };
 } }

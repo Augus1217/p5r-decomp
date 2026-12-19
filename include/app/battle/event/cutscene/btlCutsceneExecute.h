@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { namespace event { 
 /// Size 0x28.
@@ -27,7 +27,7 @@ public:
     s64 UpdateStandstill(btl::Package *a0, bool a1);
     void Load();
     char IsReady();
-    s64 Update(btl::Package *a0, float a1);
+    s64 Update(btl::Package *a0, f32 a1);
     btl::event::CutsceneData *ComputeTotalTime() const;
     s64 IsEnd();
     s64 CheckStandstillCmd(btl::event::CutsceneCmd_Base const*a0);
@@ -197,7 +197,7 @@ class btlToolCameraEditorComponentHelpList
 {
 public:
     virtual ~btlToolCameraEditorComponentHelpList();
-    virtual s64 NewItem(long a0, long a3, long a4);
+    virtual s64 NewItem(s64 a0, s64 a3, s64 a4);
     virtual void DeleteItem();
 };
 SIZE_ASSERT(btlToolCameraEditorComponentHelpList, 8);

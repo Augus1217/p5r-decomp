@@ -68,7 +68,7 @@ OFFSET_ASSERT(gfdImageHeader, unk17, 23);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdDeviceRenderApplyGamma(s64 a1, s64 a1_, s64 a3);
+s64 gfdDeviceRenderApplyGamma(s64 a1, s64 a2, s64 a3);
 void gfdGTFRelease(gfdGTFHeader *pGTF);
 void gfdDeviceRenderBuildDdsFromImage(gfdDdsSourceImage *a0, u32 *a1);
 s64 *gfdDeviceRenderBuildImageBuffer(gfdImageHeader *a0, u32 *a1);

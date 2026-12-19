@@ -2,39 +2,42 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
+#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlNodeList.h"
 
 namespace btl { namespace boss { 
 /// Size 0x60.
 class TWIN : public btl::Boss
 {
 public:
-    u8 m_Work[88]; ///< 0x8
+    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
+    u8 m_unk28[56]; ///< 0x28
 
     virtual ~TWIN();
     virtual void Initialize(btl::Package *a0);
     virtual s64 GetBossFlag();
     virtual s64 IsEnemyActionUnit(btlBossTWINIsEnemyTargetAction *a0);
-    virtual s64 GetSkillCameraId(long a0, btlBossTWINSkillCameraAction *a1);
+    virtual s64 GetSkillCameraId(s64 a0, btlBossTWINSkillCameraAction *a1);
     virtual s64 GetTotalDamage();
     virtual s64 ResetCompletionFlag();
     void PhaseBeginning(btlBossTWINPhaseBeginningPackage *a0);
-    void ActionPrepare(long a0, btlBossTWINActionPrepareAction *a1);
-    s64 IsSwitchToChantSkillExtensionAnimation(long a0, btlBoss_TWINChantCheckAction *a1);
-    s64 IsChangeSkillExtensionAnimation(btlBoss_TWINChangeCheckPackage *a0, btlBoss_TWINChangeCheckAction *a1, short a2);
-    s64 ChangeSkillExtensionAnimation(long a0, btlBoss_TWINChangeSkillAction *a1, short a2);
-    long double GetSkillShotTiming(long a0, btlBoss_TWINShotTimingAction *a1, short a2);
+    void ActionPrepare(s64 a0, btlBossTWINActionPrepareAction *a1);
+    s64 IsSwitchToChantSkillExtensionAnimation(s64 a0, btlBoss_TWINChantCheckAction *a1);
+    s64 IsChangeSkillExtensionAnimation(btlBoss_TWINChangeCheckPackage *a0, btlBoss_TWINChangeCheckAction *a1, s16 a2);
+    s64 ChangeSkillExtensionAnimation(s64 a0, btlBoss_TWINChangeSkillAction *a1, s16 a2);
+    long double GetSkillShotTiming(s64 a0, btlBoss_TWINShotTimingAction *a1, s16 a2);
     void ActionFinish(btl::Package *pkg, btlBossTWINUpdateOrder *order);
-    s64 Setup(long a0, btlBossTWINActionFlagsAction *a1, unsigned int a2);
-    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, float a2);
-    void Update(long a0, long a1, btlBossTWINEfficacyAction *a2, btlBossTWINEfficacyList *a3, int a4);
+    s64 Setup(s64 a0, btlBossTWINActionFlagsAction *a1, u32 a2);
+    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
+    void Update(s64 a0, s64 a1, btlBossTWINEfficacyAction *a2, btlBossTWINEfficacyList *a3, s32 a4);
     s64 PlayInfoSupportCommand(btlBossTWINInfoSupportPackage *a0, btlBossTWINInfoSupportAction *a1);
     void CreateCutscene(btlBossTWINCutscenePackage *a0);
     s64 ConvertCameraInvisibleFlags(btlBattlePhaseArg *a0);
 };
 } }
 SIZE_ASSERT(btl::boss::TWIN, 96);
-OFFSET_ASSERT(btl::boss::TWIN, m_Work, 8);
+OFFSET_ASSERT(btl::boss::TWIN, m_spSequenceAnimation, 8);
+OFFSET_ASSERT(btl::boss::TWIN, m_unk28, 40);
 
 /// Size 0x10.
 typedef struct btlBattlePhaseArgComplexEntry_tag
@@ -50,12 +53,14 @@ OFFSET_ASSERT(btlBattlePhaseArgComplexEntry, unk8, 8);
 typedef struct btlBattlePhaseArgComplex_tag
 {
     btlBattlePhaseCutsceneCmd *pCmd; ///< 0x0
-    u8 unk8[48]; ///< 0x8
+    gfw::SmartPointer_btl::GuiTalk_ pGuiTalk; ///< 0x8
+    u8 unk10[40]; ///< 0x10
     btlBattlePhaseArgComplexEntry *pEntry; ///< 0x38
 } btlBattlePhaseArgComplex;
 SIZE_ASSERT(btlBattlePhaseArgComplex, 64);
 OFFSET_ASSERT(btlBattlePhaseArgComplex, pCmd, 0);
-OFFSET_ASSERT(btlBattlePhaseArgComplex, unk8, 8);
+OFFSET_ASSERT(btlBattlePhaseArgComplex, pGuiTalk, 8);
+OFFSET_ASSERT(btlBattlePhaseArgComplex, unk10, 16);
 OFFSET_ASSERT(btlBattlePhaseArgComplex, pEntry, 56);
 
 /// Size 0x28.

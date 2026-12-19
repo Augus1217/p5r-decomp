@@ -22,5 +22,5 @@ s64 criMana_SetSofdecDecoderAllocWork_SWITCH(u64 a0);
 #endif
 
 #ifdef __cplusplus
-s64 criMana_CalculateVmpvLibWorkSize(unsigned int a0);
+s32 criMana_CalculateVmpvLibWorkSize(u32 a0);
 #endif

@@ -17,7 +17,9 @@ public:
     s64 m_pStep; ///< 0x30
     s64 m_pCallContext; ///< 0x38
     s64 m_pStepName; ///< 0x40
-    u8 m_unk48[32]; ///< 0x48
+    u8 m_unk48[12]; ///< 0x48
+    s32 m_retryCount; ///< 0x54
+    u8 m_unk58[16]; ///< 0x58
     nn::pia::common::AsyncContext *m_pAsyncContext; ///< 0x68
     s64 m_pStation; ///< 0x70
 
@@ -25,7 +27,7 @@ public:
     static s64 Create(nn::pia::common::HeapManager *heap);
     NexConnectStationJob();
     ~NexConnectStationJob();
-    nn::pia::Result StartupImpl(nn::pia::common::AsyncContext *a0, long a1, nn::pia::transport::StationLocation *a2);
+    nn::pia::Result StartupImpl(nn::pia::common::AsyncContext *a0, s64 a1, nn::pia::transport::StationLocation *a2);
     s64 TestCurrentAddress();
     s64 PrepareNatTraversal();
     s64 UpdateNatTraversal();
@@ -49,5 +51,7 @@ OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_pStep, 48);
 OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_pCallContext, 56);
 OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_pStepName, 64);
 OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_unk48, 72);
+OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_retryCount, 84);
+OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_unk58, 88);
 OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_pAsyncContext, 104);
 OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_pStation, 112);

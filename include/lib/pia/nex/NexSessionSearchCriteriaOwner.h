@@ -10,7 +10,7 @@ public:
     // layout unknown: no IDB struct
     s64 GetOwnerPrincipalId() const;
     s64 GetOwner();
-    s64 GetCriteria(unsigned char index);
+    s64 GetCriteria(u8 index);
     s64 SetFlags(char a0, char a3);
 };
 } } }

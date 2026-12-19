@@ -17,7 +17,7 @@ public:
     virtual s64 Export(appDeviceParam *a0);
     virtual void OnReset();
     virtual s64 Destroy();
-    virtual s64 Dispatch(long *a0);
+    virtual s64 Dispatch(s64 *a0);
     ~appDeviceExporter();
 };
 SIZE_ASSERT(appDeviceExporter, 24);
@@ -39,7 +39,7 @@ public:
     virtual s64 SaveDataPackCheckRead();
     virtual s64 SaveDataPackCheckWritten();
     virtual s64 ObjectReset();
-    appDeviceSlotA(long a0);
+    appDeviceSlotA(s64 a0);
 };
 SIZE_ASSERT(appDeviceSlotA, 8);
 #endif
@@ -89,7 +89,8 @@ OFFSET_ASSERT(appSaveArchive, pRecord, 0);
 class appSaveCopy
 {
 public:
-    u8 m_unk8[16]; ///< 0x8
+    s64 m_pFnCopy; ///< 0x8
+    s64 m_pCopyArg; ///< 0x10
 
     virtual s64 DeviceNoop();
     virtual void Reset();
@@ -99,18 +100,19 @@ public:
     virtual s64 Invoke();
 };
 SIZE_ASSERT(appSaveCopy, 24);
-OFFSET_ASSERT(appSaveCopy, m_unk8, 8);
+OFFSET_ASSERT(appSaveCopy, m_pFnCopy, 8);
+OFFSET_ASSERT(appSaveCopy, m_pCopyArg, 16);
 #endif
 
 /// Size 0x18.
 typedef struct appSaveCopyDest_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s64 pVtbl; ///< 0x0
     s64 copyKey; ///< 0x8
     s64 copyData; ///< 0x10
 } appSaveCopyDest;
 SIZE_ASSERT(appSaveCopyDest, 24);
-OFFSET_ASSERT(appSaveCopyDest, unk0, 0);
+OFFSET_ASSERT(appSaveCopyDest, pVtbl, 0);
 OFFSET_ASSERT(appSaveCopyDest, copyKey, 8);
 OFFSET_ASSERT(appSaveCopyDest, copyData, 16);
 
@@ -168,7 +170,7 @@ public:
     virtual s64 SaveDataPackCheckRead();
     virtual s64 SaveDataPackCheckWritten();
     virtual s64 ObjectReset();
-    appSaveDataManager(long a0);
+    appSaveDataManager(s64 a0);
 };
 SIZE_ASSERT(appSaveDataManager, 8);
 #endif
@@ -396,7 +398,7 @@ class gameDeviceProxy
 public:
     // layout unknown: no IDB struct
     ~gameDeviceProxy();
-    s64 Invoke(unsigned long *a0);
+    s64 Invoke(u64 *a0);
 };
 #endif
 
@@ -416,26 +418,26 @@ OFFSET_ASSERT(gameSaveReadyEntry, itemCount, 32);
 extern "C" {
 #endif
 s64 j_appSaveDataNop(void);
-s64 appSaveDataCheckMagic(s64 a1, s64 a1_, s64 a3);
+s32 appSaveDataCheckMagic(s64 a1, s64 a2, s64 a3);
 s64 appSaveArchiveCalcSize(appSaveArchive *a0);
-s64 appSaveLoadFromBuffer(appSaveReader *a0, appSaveBuffer *a1);
+s32 appSaveLoadFromBuffer(appSaveReader *a0, appSaveBuffer *a1);
 bool appSaveCheckHeaderMagic(appSaveHeaderCheck *a0, s64 a1, u64 a2);
 s64 appSaveDataPackGetSize(appSaveDataPackSizeQuery *a0);
-s64 appSaveDataPackWriteDefault(s64 a1);
+s32 appSaveDataPackWriteDefault(s64 a1);
 s64 appSaveDataStreamFlush(appSaveDataStream *a0);
-s64 appSaveDataPackWrite(appSerialStream *a0, appSerialCallbackFunctor *a1);
-s64 appSaveDataPackIsItemsReady(appSaveReaderCheck *a0);
-s64 appSaveDataPackCheckRead(appSaveReaderCheck *a0);
+s32 appSaveDataPackWrite(appSerialStream *a0, appSerialCallbackFunctor *a1);
+s32 appSaveDataPackIsItemsReady(appSaveReaderCheck *a0);
+s32 appSaveDataPackCheckRead(appSaveReaderCheck *a0);
 s64 appSaveDataPackCheckWritten(appSerialStream *a0);
-s64 appSaveDataPackWriteWithState(s64 a0, appSaveDataPackWriteState *a1);
+s32 appSaveDataPackWriteWithState(s64 a0, appSaveDataPackWriteState *a1);
 s64 appSaveDataConvertRecord(appSaveDataConvertSource *a0, u32 *a1);
-s64 appSaveDataPackWriteWithStateAlt(s64 a0, appSaveDataPackWriteState *a1);
+s32 appSaveDataPackWriteWithStateAlt(s64 a0, appSaveDataPackWriteState *a1);
 u32 *appSaveDataCopyRecord(appSaveDataCopySource *a0, u32 *a1);
 s64 appSaveDataPackAbort(s64 a1);
 void appDeviceNoop(s64 a0);
-s64 appSaveDataReadV46(s64 a0, appSaveReadState *a1);
+s32 appSaveDataReadV46(s64 a0, appSaveReadState *a1);
 u32 *appDeviceReadGlobalRecord(appGlobalRecordReader *a0, u32 *a1);
-s64 appSaveDataReadV47(s64 a0, appSaveReadState *a1);
+s32 appSaveDataReadV47(s64 a0, appSaveReadState *a1);
 u32 *appDeviceReadGlobalRecordName(appGlobalRecordNameReader *a0, u32 *a1);
 #ifdef __cplusplus
 }

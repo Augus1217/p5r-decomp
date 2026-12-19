@@ -25,7 +25,7 @@ public:
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_WeaponCulled();
     s64 Read(void **a0, btl::event::CutsceneDataHeader *a1);
-    void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_WeaponCulled, 152);

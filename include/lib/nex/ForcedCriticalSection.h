@@ -8,12 +8,12 @@ namespace nn { namespace nex {
 class Condition
 {
 public:
-    s64 m_pCondVar; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    nn::os::ConditionVariableType *m_pCondVar; ///< 0x0
+    u32 m_waitCount; ///< 0x8
     u8 m_isSignaled; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
 
-    s64 WaitForEvent(nn::nex::NonReentrantableForcedCriticalSection *a0, unsigned int a1);
+    s64 WaitForEvent(nn::nex::NonReentrantableForcedCriticalSection *a0, u32 a1);
     u64 Notify();
     Condition(bool a0);
     ~Condition();
@@ -21,7 +21,7 @@ public:
 } }
 SIZE_ASSERT(nn::nex::Condition, 16);
 OFFSET_ASSERT(nn::nex::Condition, m_pCondVar, 0);
-OFFSET_ASSERT(nn::nex::Condition, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::Condition, m_waitCount, 8);
 OFFSET_ASSERT(nn::nex::Condition, m_isSignaled, 12);
 OFFSET_ASSERT(nn::nex::Condition, m_unkd, 13);
 

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldMisc.h"
 
 /// Size 0xC.
 typedef struct fldObjFlagExtra_tag
@@ -84,7 +85,8 @@ typedef struct fldPanelEffect_tag
 {
     u8 unk0[4]; ///< 0x0
     s32 state; ///< 0x4
-    u8 unk8[20]; ///< 0x8
+    u8 unk8[16]; ///< 0x8
+    u8 angle[4]; ///< 0x18
     s16 mode; ///< 0x1C
     s16 frame; ///< 0x1E
     s16 posX; ///< 0x20
@@ -96,6 +98,7 @@ SIZE_ASSERT(fldPanelEffect, 40);
 OFFSET_ASSERT(fldPanelEffect, unk0, 0);
 OFFSET_ASSERT(fldPanelEffect, state, 4);
 OFFSET_ASSERT(fldPanelEffect, unk8, 8);
+OFFSET_ASSERT(fldPanelEffect, angle, 24);
 OFFSET_ASSERT(fldPanelEffect, mode, 28);
 OFFSET_ASSERT(fldPanelEffect, frame, 30);
 OFFSET_ASSERT(fldPanelEffect, posX, 32);
@@ -118,13 +121,13 @@ typedef struct fldPanelIcon_tag
 {
     u8 unk0[56]; ///< 0x0
     s32 index; ///< 0x38
-    u8 unk3c[128]; ///< 0x3C
+    s16 angleTable[64]; ///< 0x3C
     s32 count; ///< 0xBC
 } fldPanelIcon;
 SIZE_ASSERT(fldPanelIcon, 192);
 OFFSET_ASSERT(fldPanelIcon, unk0, 0);
 OFFSET_ASSERT(fldPanelIcon, index, 56);
-OFFSET_ASSERT(fldPanelIcon, unk3c, 60);
+OFFSET_ASSERT(fldPanelIcon, angleTable, 60);
 OFFSET_ASSERT(fldPanelIcon, count, 188);
 
 /// Size 0xC.
@@ -142,17 +145,48 @@ OFFSET_ASSERT(fldPanelLockOnTargetPos_t, z, 8);
 /// Size 0x218.
 typedef struct fldPanelLockOnWork_tag
 {
-    u8 unk0[180]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    f32 angleThreshold; ///< 0x4
+    f32 alignTimer; ///< 0x8
+    fldVec2Out dirVec; ///< 0xC
+    f32 fireThreshold; ///< 0x14
+    f32 intervalTimer; ///< 0x18
+    u8 unk1c[16]; ///< 0x1C
+    f32 angleFrom; ///< 0x2C
+    u8 unk30[40]; ///< 0x30
+    f32 angleTo; ///< 0x58
+    u8 unk5c[40]; ///< 0x5C
+    s32 lerpEnd; ///< 0x84
+    u8 unk88[40]; ///< 0x88
+    s32 lerpStart; ///< 0xB0
     u8 isActive; ///< 0xB4
     u8 unkb5[3]; ///< 0xB5
     f32 deltaTime; ///< 0xB8
     u8 unkbc[4]; ///< 0xBC
     f32 scale; ///< 0xC0
-    u8 unkc4[132]; ///< 0xC4
+    f32 scaleTarget; ///< 0xC4
+    f32 scaleRangeMin; ///< 0xC8
+    f32 scaleRangeMax; ///< 0xCC
+    s16 byteFlags; ///< 0xD0
+    u8 unkd2[2]; ///< 0xD2
+    s16 ctrlBits; ///< 0xD4
+    u16 filterMask; ///< 0xD6
+    f32 stayTimer; ///< 0xD8
+    s32 targetIdx; ///< 0xDC
+    f32 animTimer; ///< 0xE0
+    s32 mode; ///< 0xE4
+    f32 effectTimer; ///< 0xE8
+    s32 prevIdx; ///< 0xEC
+    u8 unkf0[4]; ///< 0xF0
+    f32 holdTimer; ///< 0xF4
+    u8 unkf8[36]; ///< 0xF8
+    f32 lerpRate; ///< 0x11C
+    u8 angleBuffer[40]; ///< 0x120
     fldPanelLockOnTargetPos_t *pTargetPos; ///< 0x148
     f32 anchorX; ///< 0x150
     f32 stateTimer; ///< 0x154
-    u8 unk158[4]; ///< 0x158
+    s16 flags; ///< 0x158
+    u8 unk15a[2]; ///< 0x15A
     f32 targetRot; ///< 0x15C
     f32 curRot; ///< 0x160
     f32 rotScale; ///< 0x164
@@ -163,7 +197,18 @@ typedef struct fldPanelLockOnWork_tag
     f32 velX; ///< 0x178
     f32 velY; ///< 0x17C
     f32 fadeTimer; ///< 0x180
-    u8 unk184[132]; ///< 0x184
+    u8 unk184[28]; ///< 0x184
+    s32 angleIntMax; ///< 0x1A0
+    u8 unk1a4[40]; ///< 0x1A4
+    s32 angleIntMin; ///< 0x1CC
+    u8 unk1d0[12]; ///< 0x1D0
+    f32 animRate; ///< 0x1DC
+    f32 angleDegMax; ///< 0x1E0
+    f32 angleDegMin; ///< 0x1E4
+    s32 posTo; ///< 0x1E8
+    s32 posFrom; ///< 0x1EC
+    u8 unk1f0[20]; ///< 0x1F0
+    u32 drawFilter; ///< 0x204
     f32 pulseTimer; ///< 0x208
     f32 pulseValue; ///< 0x20C
     f32 dirX; ///< 0x210
@@ -171,16 +216,47 @@ typedef struct fldPanelLockOnWork_tag
 } fldPanelLockOnWork;
 SIZE_ASSERT(fldPanelLockOnWork, 536);
 OFFSET_ASSERT(fldPanelLockOnWork, unk0, 0);
+OFFSET_ASSERT(fldPanelLockOnWork, angleThreshold, 4);
+OFFSET_ASSERT(fldPanelLockOnWork, alignTimer, 8);
+OFFSET_ASSERT(fldPanelLockOnWork, dirVec, 12);
+OFFSET_ASSERT(fldPanelLockOnWork, fireThreshold, 20);
+OFFSET_ASSERT(fldPanelLockOnWork, intervalTimer, 24);
+OFFSET_ASSERT(fldPanelLockOnWork, unk1c, 28);
+OFFSET_ASSERT(fldPanelLockOnWork, angleFrom, 44);
+OFFSET_ASSERT(fldPanelLockOnWork, unk30, 48);
+OFFSET_ASSERT(fldPanelLockOnWork, angleTo, 88);
+OFFSET_ASSERT(fldPanelLockOnWork, unk5c, 92);
+OFFSET_ASSERT(fldPanelLockOnWork, lerpEnd, 132);
+OFFSET_ASSERT(fldPanelLockOnWork, unk88, 136);
+OFFSET_ASSERT(fldPanelLockOnWork, lerpStart, 176);
 OFFSET_ASSERT(fldPanelLockOnWork, isActive, 180);
 OFFSET_ASSERT(fldPanelLockOnWork, unkb5, 181);
 OFFSET_ASSERT(fldPanelLockOnWork, deltaTime, 184);
 OFFSET_ASSERT(fldPanelLockOnWork, unkbc, 188);
 OFFSET_ASSERT(fldPanelLockOnWork, scale, 192);
-OFFSET_ASSERT(fldPanelLockOnWork, unkc4, 196);
+OFFSET_ASSERT(fldPanelLockOnWork, scaleTarget, 196);
+OFFSET_ASSERT(fldPanelLockOnWork, scaleRangeMin, 200);
+OFFSET_ASSERT(fldPanelLockOnWork, scaleRangeMax, 204);
+OFFSET_ASSERT(fldPanelLockOnWork, byteFlags, 208);
+OFFSET_ASSERT(fldPanelLockOnWork, unkd2, 210);
+OFFSET_ASSERT(fldPanelLockOnWork, ctrlBits, 212);
+OFFSET_ASSERT(fldPanelLockOnWork, filterMask, 214);
+OFFSET_ASSERT(fldPanelLockOnWork, stayTimer, 216);
+OFFSET_ASSERT(fldPanelLockOnWork, targetIdx, 220);
+OFFSET_ASSERT(fldPanelLockOnWork, animTimer, 224);
+OFFSET_ASSERT(fldPanelLockOnWork, mode, 228);
+OFFSET_ASSERT(fldPanelLockOnWork, effectTimer, 232);
+OFFSET_ASSERT(fldPanelLockOnWork, prevIdx, 236);
+OFFSET_ASSERT(fldPanelLockOnWork, unkf0, 240);
+OFFSET_ASSERT(fldPanelLockOnWork, holdTimer, 244);
+OFFSET_ASSERT(fldPanelLockOnWork, unkf8, 248);
+OFFSET_ASSERT(fldPanelLockOnWork, lerpRate, 284);
+OFFSET_ASSERT(fldPanelLockOnWork, angleBuffer, 288);
 OFFSET_ASSERT(fldPanelLockOnWork, pTargetPos, 328);
 OFFSET_ASSERT(fldPanelLockOnWork, anchorX, 336);
 OFFSET_ASSERT(fldPanelLockOnWork, stateTimer, 340);
-OFFSET_ASSERT(fldPanelLockOnWork, unk158, 344);
+OFFSET_ASSERT(fldPanelLockOnWork, flags, 344);
+OFFSET_ASSERT(fldPanelLockOnWork, unk15a, 346);
 OFFSET_ASSERT(fldPanelLockOnWork, targetRot, 348);
 OFFSET_ASSERT(fldPanelLockOnWork, curRot, 352);
 OFFSET_ASSERT(fldPanelLockOnWork, rotScale, 356);
@@ -192,6 +268,17 @@ OFFSET_ASSERT(fldPanelLockOnWork, velX, 376);
 OFFSET_ASSERT(fldPanelLockOnWork, velY, 380);
 OFFSET_ASSERT(fldPanelLockOnWork, fadeTimer, 384);
 OFFSET_ASSERT(fldPanelLockOnWork, unk184, 388);
+OFFSET_ASSERT(fldPanelLockOnWork, angleIntMax, 416);
+OFFSET_ASSERT(fldPanelLockOnWork, unk1a4, 420);
+OFFSET_ASSERT(fldPanelLockOnWork, angleIntMin, 460);
+OFFSET_ASSERT(fldPanelLockOnWork, unk1d0, 464);
+OFFSET_ASSERT(fldPanelLockOnWork, animRate, 476);
+OFFSET_ASSERT(fldPanelLockOnWork, angleDegMax, 480);
+OFFSET_ASSERT(fldPanelLockOnWork, angleDegMin, 484);
+OFFSET_ASSERT(fldPanelLockOnWork, posTo, 488);
+OFFSET_ASSERT(fldPanelLockOnWork, posFrom, 492);
+OFFSET_ASSERT(fldPanelLockOnWork, unk1f0, 496);
+OFFSET_ASSERT(fldPanelLockOnWork, drawFilter, 516);
 OFFSET_ASSERT(fldPanelLockOnWork, pulseTimer, 520);
 OFFSET_ASSERT(fldPanelLockOnWork, pulseValue, 524);
 OFFSET_ASSERT(fldPanelLockOnWork, dirX, 528);
@@ -544,26 +631,26 @@ s64 fldPanelUpdate(gfdTask *id, f32 deltaTime);
 void fldPanelShutdown(gfdTask *id);
 s64 fldPanelSetLock(gfdTask *a1);
 s64 fldPanelKillTasks(fldPanelTaskSet *a0);
-s64 fldPanelCheckHidden(gfdTask *a0);
+s32 fldPanelCheckHidden(gfdTask *a0);
 void fldPanelSetVisible(gfdTask *id, char flag);
 s64 fldPanelRequestVisibility(gfdTask *a0, u64 a1);
 void fldPanelSetVisibleImd(gfdTask *id, char flag);
 s64 fldPanelReqPlaceName(gfdTask *result, char a1);
 void fldPanelResetPCResrc(void);
-s64 fldPanelCheckVisible(gfdTask *a0);
+s32 fldPanelCheckVisible(gfdTask *a0);
 s64 fldPanelSyncTaskExist(gfdTask *a0);
-s64 fldPanelGetSpriteHandle(gfdTask *a1, s32 a1_);
-s64 fldPanelGetPlgHandle(gfdTask *a1, s32 a1_);
+s64 fldPanelGetSpriteHandle(gfdTask *a1, s32 a2);
+s64 fldPanelGetPlgHandle(gfdTask *a1, s32 a2);
 s64 fldPanelSetShowFlag(gfdTask *a0, u64 a1);
-s64 fldPanelCheckDrawReady(gfdTask *a1);
+s32 fldPanelCheckDrawReady(gfdTask *a1);
 s64 fldPanelMapMaskUpdate(gfdTask *result);
 bool fldPanelCheckIdle(gfdTask *a1);
 s64 fldPanelRequestWholeMap(gfdTask *result);
-s64 fldPanelSyncWholeMap(gfdTask *a1);
-s64 fldPanelCheckWholeMapClose(gfdTask *a1);
+s32 fldPanelSyncWholeMap(gfdTask *a1);
+s32 fldPanelCheckWholeMapClose(gfdTask *a1);
 s64 fldPanelWholeMapCloseUpdate(gfdTask *result);
 s64 fldPanelWholeMapOpen(gfdTask *result);
-s64 fldPanelRoadmapSyncCheck(gfdTask *a1);
+s32 fldPanelRoadmapSyncCheck(gfdTask *a1);
 s64 fldPanelRoadmapChange(gfdTask *result);
 s64 fldPanelRoadmapClose(gfdTask *result);
 s64 fldPanelRoadmapRequestRefresh(gfdTask *result);
@@ -578,27 +665,27 @@ void fldPanelInitParticles(fldPanelEffect *a0);
 s64 fldPanelSetEffectEnable(gfdTask *a0, u64 a1);
 s64 fldPanelRequestSlide(gfdTask *a0, u64 a1);
 s64 fldPanelSetShown(gfdTask *a0, u64 a1);
-s32 fldPanelSetState(gfdTask *a1, s32 a1_);
-s32 fldPanelGuideSetState(gfdTask *a1, s32 a1_);
+s32 fldPanelSetState(gfdTask *a1, s32 a2);
+s32 fldPanelGuideSetState(gfdTask *a1, s32 a2);
 gfdTask *fldPanelSetVisibleFlag(gfdTask *result, char a1, char a3);
-s32 fldPanelCheckVisibleFlag(gfdTask *a1, char a1_);
+s32 fldPanelCheckVisibleFlag(gfdTask *a1, char a2);
 s32 fldPanelCheckCoinVisible(gfdTask *a1);
 s64 fldPanelCoinSetVisible(gfdTask *result, char a1);
 void fldPanelSetCoinVisible(gfdTask *result, char a1);
 s32 fldPanelCheckCoinEnable(gfdTask *a1);
 void fldPanelSetCoinEnable(gfdTask *result, char a1);
-void fldPanelSetCoinType(gfdTask *a1, s32 a1_, s32 a3);
+void fldPanelSetCoinType(gfdTask *a1, s32 a2, s32 a3);
 s32 fldPanelCheckLockOnEnable(gfdTask *a1);
-void fldPanelSetLockOnEnable(gfdTask *a1, char a1_);
+void fldPanelSetLockOnEnable(gfdTask *a1, char a2);
 gfdTask *fldPanelReqSearchObject(gfdTask *result, s64 a1);
-s64 fldPanelRequestMapSlide(gfdTask *a1, char a1_);
+s64 fldPanelRequestMapSlide(gfdTask *a1, char a2);
 s64 fldPanelInitCPosIcon(gfdTask *a0, _VmathVector3 *a1, u8 a2, f32 a3);
 gfdTask *fldBGObjClearAllCPosIcon(gfdTask *a0, _VmathVector3 *a1, u8 a2, f32 a3);
 void fldPanelClearLockOnTarget(gfdTask *id);
 s64 fldPanelReqClose(void);
 void fldPanelSetMissionListVisible(gfdTask *id, char flag);
-void fldPanelSetMissionListHidden(gfdTask *a1, char a1_);
-s32 fldPanelUpdateMissionListHidden(gfdTask *a1, char a1_);
+void fldPanelSetMissionListHidden(gfdTask *a1, char a2);
+s32 fldPanelUpdateMissionListHidden(gfdTask *a1, char a2);
 gfdTask *fldPanelHideAllMissionList(gfdTask *a1);
 s32 fldPanelGetMissionFlag(s32 unused, s32 kind, s32 index);
 s32 fldPanelSetMissionFlag(s32 unused, s32 kind, s32 index, s32 on);
@@ -608,10 +695,10 @@ s64 fldPanelMissionListGetItem(gfdTask *a1);
 s64 fldPanelMissionListGetVisible(gfdTask *a1);
 s64 fldPanelMissionListGetInvisible(gfdTask *a1);
 s64 fldPanelMissionListSyncVisible(gfdTask *a0);
-s64 fldPanelSearchObjectRecreate(s64 a1, s64 a1_, s64 a3);
-s64 fldPanelSearchObjectRequest(s64 a1, s64 a1_, s64 a3);
+s64 fldPanelSearchObjectRecreate(s64 a1, s64 a2, s64 a3);
+s64 fldPanelSearchObjectRequest(s64 a1, s64 a2, s64 a3);
 s64 j_fldPanelSearchObjectTaskExist(void);
-s64 fldPanelSetMessage(gfdTask *a1, s64 a1_, s64 a3, s64 a4);
+s64 fldPanelSetMessage(gfdTask *a1, s64 a2, s64 a3, s64 a4);
 s64 fldPanelSetMessageSe(gfdTask *a0, u64 a1, u64 a2, fldPanelMessage *a3, u64 a4);
 s64 fldPanelSearchObjectClear(gfdTask *result);
 s32 fldPanelGetState(fldPanelHandle *a0);

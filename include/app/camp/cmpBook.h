@@ -76,7 +76,8 @@ typedef struct cmpBookState_tag
     u8 unk4[4116]; ///< 0x4
     s32 selIndex; ///< 0x1018
     s32 selSub; ///< 0x101C
-    u8 unk1020[1920]; ///< 0x1020
+    u8 unk1020[200]; ///< 0x1020
+    u8 angles[1720]; ///< 0x10E8
     s16 unk17a0; ///< 0x17A0
     s16 unk17a2; ///< 0x17A2
     u8 unk17a4[4]; ///< 0x17A4
@@ -96,6 +97,7 @@ OFFSET_ASSERT(cmpBookState, unk4, 4);
 OFFSET_ASSERT(cmpBookState, selIndex, 4120);
 OFFSET_ASSERT(cmpBookState, selSub, 4124);
 OFFSET_ASSERT(cmpBookState, unk1020, 4128);
+OFFSET_ASSERT(cmpBookState, angles, 4328);
 OFFSET_ASSERT(cmpBookState, unk17a0, 6048);
 OFFSET_ASSERT(cmpBookState, unk17a2, 6050);
 OFFSET_ASSERT(cmpBookState, unk17a4, 6052);
@@ -191,7 +193,8 @@ typedef struct cmpMenuEffectParams_tag
     s32 rotOut; ///< 0x10B4
     f32 rotFrom; ///< 0x10B8
     s32 rotTo; ///< 0x10BC
-    u8 unk10c0[1660]; ///< 0x10C0
+    u8 unk10c0[8]; ///< 0x10C0
+    u8 effParamBuf[1652]; ///< 0x10C8
     f32 xCur; ///< 0x173C
     f32 xStart; ///< 0x1740
     f32 xTarget; ///< 0x1744
@@ -287,6 +290,7 @@ OFFSET_ASSERT(cmpMenuEffectParams, rotOut, 4276);
 OFFSET_ASSERT(cmpMenuEffectParams, rotFrom, 4280);
 OFFSET_ASSERT(cmpMenuEffectParams, rotTo, 4284);
 OFFSET_ASSERT(cmpMenuEffectParams, unk10c0, 4288);
+OFFSET_ASSERT(cmpMenuEffectParams, effParamBuf, 4296);
 OFFSET_ASSERT(cmpMenuEffectParams, xCur, 5948);
 OFFSET_ASSERT(cmpMenuEffectParams, xStart, 5952);
 OFFSET_ASSERT(cmpMenuEffectParams, xTarget, 5956);
@@ -449,7 +453,7 @@ s64 cmpBookMouseInit(cmpBookMenu *a0, s64 a1);
 s64 cmpBookMenuSetPointerItem(cmpBookMenu *a0, s64 a1, s64 a2);
 s64 cmpBookMenuSetSwitchItem(cmpBookMenu *a0, s64 a1, s64 a2);
 s64 cmpBookSelectSetSwitchBinding(cmpSelectWork *a0, s64 a1, s64 a3);
-s64 cmpBookCreate(gfdTask *a1, s32 a1_);
+s64 cmpBookCreate(gfdTask *a1, s32 a2);
 s64 cmpCampMenuTaskUpdate(gfdTask *a1);
 s64 cmmCommand_CALL_BOOK_READ(void);
 u32 *cmpBookTaskArgDestroy(cmpBookListGroupRelease *a0);
@@ -457,7 +461,7 @@ s64 cmpBookTaskArgDelete(cmpBookListGroupRelease *a0);
 s64 cmpBookGetNameTableData(void);
 void cmpBookDraw(s64 a0, void *a1);
 void cmpMenuEffectInit(cmpMenuEffectInit_t *a0);
-s64 cmpMenuEffectUpdate(cmpMenuEffectParams *a0);
+s32 cmpMenuEffectUpdate(cmpMenuEffectParams *a0);
 void cmpBookGetItemParam(cmpBookState *a0, s32 a1, char a2, cmpParamBlock *a3);
 void cmpBookItemsDraw(cmpBookState *a0, f32 a1);
 s64 cmpStatusMenuInit(cmpStatusMenuObject *a0, s64 a1);

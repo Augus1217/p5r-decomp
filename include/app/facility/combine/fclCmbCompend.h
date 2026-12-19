@@ -58,7 +58,8 @@ typedef struct fclCmbCpdWork_tag
     s64 pFrameList; ///< 0x6630
     s64 pFadeInList; ///< 0x6638
     s64 pFadeOutList; ///< 0x6640
-    u8 unk6648[224]; ///< 0x6648
+    u8 unk6648[88]; ///< 0x6648
+    s64 pEntries[17]; ///< 0x66A0
     s64 unk6728; ///< 0x6728
     s64 unk6730; ///< 0x6730
 } fclCmbCpdWork;
@@ -81,6 +82,7 @@ OFFSET_ASSERT(fclCmbCpdWork, pFrameList, 26160);
 OFFSET_ASSERT(fclCmbCpdWork, pFadeInList, 26168);
 OFFSET_ASSERT(fclCmbCpdWork, pFadeOutList, 26176);
 OFFSET_ASSERT(fclCmbCpdWork, unk6648, 26184);
+OFFSET_ASSERT(fclCmbCpdWork, pEntries, 26272);
 OFFSET_ASSERT(fclCmbCpdWork, unk6728, 26408);
 OFFSET_ASSERT(fclCmbCpdWork, unk6730, 26416);
 
@@ -88,7 +90,7 @@ OFFSET_ASSERT(fclCmbCpdWork, unk6730, 26416);
 extern "C" {
 #endif
 s64 fclCmbCpdStart(gfdTask *a1);
-s64 fclCmbRootMenuUpdate(gfdTask *a1, long double a1_);
+s64 fclCmbRootMenuUpdate(gfdTask *a1, long double a2);
 s64 fclCombineTopEnd(gfdTask *a0);
 s64 fclCmbCpdListUpdate(gfdTask *a1);
 u32 *fclCmbCpdAnimStart(u32 *result, s16 a1);

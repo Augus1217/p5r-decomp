@@ -254,7 +254,7 @@ void datUnitNop(void);
 s64 fldPanelClearWantedPntWork(void);
 void fldFlutterInit(fldFlutter *flutter, f32 period);
 s64 appFldPanelGeomAnimTaskStart(gfdTask *a0);
-s64 fldFlutterUpdate(gfdTask *a1, f32 a1_);
+s64 fldFlutterUpdate(gfdTask *a1, f32 a2);
 s64 fldTaskFreeWork_0(gfdTask *a0);
 fldEntry *fldGetTableEntry(s64 row, s64 index);
 void fldDummySetValue(u32 a0);

@@ -40,7 +40,7 @@ public:
     s64 m_pNodeLink; ///< 0xC8
     s64 m_maxSize; ///< 0xD0
 
-    ProfilingUnit(char const*a0, unsigned int a1, char const*a2);
+    ProfilingUnit(char const*a0, u32 a1, char const*a2);
     ~ProfilingUnit();
 };
 } }

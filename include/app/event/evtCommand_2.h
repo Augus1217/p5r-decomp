@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
+#include "app/event/evtFileMisc.h"
 
 /// Size 0x40.
 typedef struct evtCommandArgEffect_tag
@@ -108,7 +110,16 @@ OFFSET_ASSERT(evtCommandCommonViewState, pTexture, 472);
 struct evtCommandCommonWork_t
 {
     s32 flags; ///< 0x0
-    u8 unk4[260]; ///< 0x4
+    u8 unk4[8]; ///< 0x4
+    s32 assetId; ///< 0xC
+    u8 unk10[4]; ///< 0x10
+    u32 startFrame; ///< 0x14
+    u32 frameSpan; ///< 0x18
+    u8 unk1c[20]; ///< 0x1C
+    s32 commandMode; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    void *pParam; ///< 0x38
+    u8 unk40[200]; ///< 0x40
     s64 pCameraHandle; ///< 0x108
     s64 pCameraView; ///< 0x110
     u8 unk118[12]; ///< 0x118
@@ -127,7 +138,10 @@ struct evtCommandCommonWork_t
     u8 mode; ///< 0x1BB
     f32 screenWidth; ///< 0x1BC
     f32 screenHeight; ///< 0x1C0
-    u8 unk1c4[20]; ///< 0x1C4
+    u8 unk1c4[8]; ///< 0x1C4
+    f32 scaleXY; ///< 0x1CC
+    f32 field_1d0; ///< 0x1D0
+    u8 unk1d4[4]; ///< 0x1D4
     s64 pTexture; ///< 0x1D8
     s64 pendingTaskId; ///< 0x1E0
     s64 handle; ///< 0x1E8
@@ -135,7 +149,7 @@ struct evtCommandCommonWork_t
     s64 pFilterWork; ///< 0x1F8
     s64 pHdrWork; ///< 0x200
     s64 pSkyWork; ///< 0x208
-    u8 unk210[1120]; ///< 0x210
+    gfdEnvironment environment; ///< 0x210
     s64 pBlankTexture; ///< 0x670
     u8 unk678[1824]; ///< 0x678
     s64 unkd98; ///< 0xD98
@@ -147,6 +161,15 @@ struct evtCommandCommonWork_t
 SIZE_ASSERT(evtCommandCommonWork_t, 3688);
 OFFSET_ASSERT(evtCommandCommonWork_t, flags, 0);
 OFFSET_ASSERT(evtCommandCommonWork_t, unk4, 4);
+OFFSET_ASSERT(evtCommandCommonWork_t, assetId, 12);
+OFFSET_ASSERT(evtCommandCommonWork_t, unk10, 16);
+OFFSET_ASSERT(evtCommandCommonWork_t, startFrame, 20);
+OFFSET_ASSERT(evtCommandCommonWork_t, frameSpan, 24);
+OFFSET_ASSERT(evtCommandCommonWork_t, unk1c, 28);
+OFFSET_ASSERT(evtCommandCommonWork_t, commandMode, 48);
+OFFSET_ASSERT(evtCommandCommonWork_t, unk34, 52);
+OFFSET_ASSERT(evtCommandCommonWork_t, pParam, 56);
+OFFSET_ASSERT(evtCommandCommonWork_t, unk40, 64);
 OFFSET_ASSERT(evtCommandCommonWork_t, pCameraHandle, 264);
 OFFSET_ASSERT(evtCommandCommonWork_t, pCameraView, 272);
 OFFSET_ASSERT(evtCommandCommonWork_t, unk118, 280);
@@ -166,6 +189,9 @@ OFFSET_ASSERT(evtCommandCommonWork_t, mode, 443);
 OFFSET_ASSERT(evtCommandCommonWork_t, screenWidth, 444);
 OFFSET_ASSERT(evtCommandCommonWork_t, screenHeight, 448);
 OFFSET_ASSERT(evtCommandCommonWork_t, unk1c4, 452);
+OFFSET_ASSERT(evtCommandCommonWork_t, scaleXY, 460);
+OFFSET_ASSERT(evtCommandCommonWork_t, field_1d0, 464);
+OFFSET_ASSERT(evtCommandCommonWork_t, unk1d4, 468);
 OFFSET_ASSERT(evtCommandCommonWork_t, pTexture, 472);
 OFFSET_ASSERT(evtCommandCommonWork_t, pendingTaskId, 480);
 OFFSET_ASSERT(evtCommandCommonWork_t, handle, 488);
@@ -173,7 +199,7 @@ OFFSET_ASSERT(evtCommandCommonWork_t, pFadeWork, 496);
 OFFSET_ASSERT(evtCommandCommonWork_t, pFilterWork, 504);
 OFFSET_ASSERT(evtCommandCommonWork_t, pHdrWork, 512);
 OFFSET_ASSERT(evtCommandCommonWork_t, pSkyWork, 520);
-OFFSET_ASSERT(evtCommandCommonWork_t, unk210, 528);
+OFFSET_ASSERT(evtCommandCommonWork_t, environment, 528);
 OFFSET_ASSERT(evtCommandCommonWork_t, pBlankTexture, 1648);
 OFFSET_ASSERT(evtCommandCommonWork_t, unk678, 1656);
 OFFSET_ASSERT(evtCommandCommonWork_t, unkd98, 3480);
@@ -185,7 +211,8 @@ OFFSET_ASSERT(evtCommandCommonWork_t, unke60, 3680);
 /// Size 0x108.
 typedef struct evtCommandCommonWork_tag
 {
-    u8 unk0[260]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    s32 intParams[64]; ///< 0x4
     u8 visible; ///< 0x104
     u8 enabled; ///< 0x105
     u8 active; ///< 0x106
@@ -193,6 +220,7 @@ typedef struct evtCommandCommonWork_tag
 } evtCommandCommonWork;
 SIZE_ASSERT(evtCommandCommonWork, 264);
 OFFSET_ASSERT(evtCommandCommonWork, unk0, 0);
+OFFSET_ASSERT(evtCommandCommonWork, intParams, 4);
 OFFSET_ASSERT(evtCommandCommonWork, visible, 260);
 OFFSET_ASSERT(evtCommandCommonWork, enabled, 261);
 OFFSET_ASSERT(evtCommandCommonWork, active, 262);
@@ -257,25 +285,41 @@ OFFSET_ASSERT(evtCommandData_t, CommandParamSize, 36);
 /// Size 0x3C0.
 typedef struct evtCommandEnvironmentSceneState_tag
 {
-    u8 unk0[748]; ///< 0x0
+    u8 unk0[588]; ///< 0x0
+    gfdEnvironmentHDR hdrState; ///< 0x24C
+    u8 unk278[116]; ///< 0x278
     s32 unk2ec; ///< 0x2EC
     s32 unk2f0; ///< 0x2F0
     s32 unk2f4; ///< 0x2F4
     s32 unk2f8; ///< 0x2F8
     f32 unk2fc; ///< 0x2FC
     s32 unk300; ///< 0x300
-    u8 unk304[184]; ///< 0x304
+    shdPersonaStatusFlagSet personaStatus; ///< 0x304
+    gfdEnvironmentShadow shadowState; ///< 0x31C
+    gfdEnvironmentColorCorrect colorCorrectState; ///< 0x350
+    gfdLightMapSceneState lightMapState; ///< 0x368
+    shdPersonaStatusFlagSet statusFlags; ///< 0x378
+    s32 envParam; ///< 0x390
+    gfdEnvironmentPhysics physicsState; ///< 0x394
     s32 clearColor; ///< 0x3BC
 } evtCommandEnvironmentSceneState;
 SIZE_ASSERT(evtCommandEnvironmentSceneState, 960);
 OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk0, 0);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, hdrState, 588);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk278, 632);
 OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2ec, 748);
 OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2f0, 752);
 OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2f4, 756);
 OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2f8, 760);
 OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2fc, 764);
 OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk300, 768);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk304, 772);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, personaStatus, 772);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, shadowState, 796);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, colorCorrectState, 848);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, lightMapState, 872);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, statusFlags, 888);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, envParam, 912);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, physicsState, 916);
 OFFSET_ASSERT(evtCommandEnvironmentSceneState, clearColor, 956);
 
 /// Size 0x30.
@@ -370,7 +414,9 @@ OFFSET_ASSERT(evtCommandInitContext, pState, 56);
 typedef struct evtCommandInstance_tag
 {
     s64 pSelf; ///< 0x0
-    u8 unk8[20]; ///< 0x8
+    u8 unk8[4]; ///< 0x8
+    s32 flags; ///< 0xC
+    u8 unk10[12]; ///< 0x10
     s32 commandIndex; ///< 0x1C
     u8 unk20[24]; ///< 0x20
     s64 pWork; ///< 0x38
@@ -378,6 +424,8 @@ typedef struct evtCommandInstance_tag
 SIZE_ASSERT(evtCommandInstance, 64);
 OFFSET_ASSERT(evtCommandInstance, pSelf, 0);
 OFFSET_ASSERT(evtCommandInstance, unk8, 8);
+OFFSET_ASSERT(evtCommandInstance, flags, 12);
+OFFSET_ASSERT(evtCommandInstance, unk10, 16);
 OFFSET_ASSERT(evtCommandInstance, commandIndex, 28);
 OFFSET_ASSERT(evtCommandInstance, unk20, 32);
 OFFSET_ASSERT(evtCommandInstance, pWork, 56);
@@ -453,13 +501,17 @@ OFFSET_ASSERT(evtCommandMoverSlot, pMoverHandle, 56);
 /// Size 0x10.
 typedef struct evtCommandParamEnvFade_tag
 {
-    u8 unk0[6]; ///< 0x0
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    u16 moverParam; ///< 0x4
     s16 fadeKind; ///< 0x6
     s32 paramId; ///< 0x8
     s32 color; ///< 0xC
 } evtCommandParamEnvFade;
 SIZE_ASSERT(evtCommandParamEnvFade, 16);
-OFFSET_ASSERT(evtCommandParamEnvFade, unk0, 0);
+OFFSET_ASSERT(evtCommandParamEnvFade, flags, 0);
+OFFSET_ASSERT(evtCommandParamEnvFade, unk1, 1);
+OFFSET_ASSERT(evtCommandParamEnvFade, moverParam, 4);
 OFFSET_ASSERT(evtCommandParamEnvFade, fadeKind, 6);
 OFFSET_ASSERT(evtCommandParamEnvFade, paramId, 8);
 OFFSET_ASSERT(evtCommandParamEnvFade, color, 12);
@@ -605,7 +657,8 @@ OFFSET_ASSERT(evtCommandWork_s, pUpdateWork, 48);
 /// Size 0x1B8.
 struct evtCommandWork_s_28_t
 {
-    u8 unk0[260]; ///< 0x0
+    s32 camFlags; ///< 0x0
+    s32 slotValues[64]; ///< 0x4
     u8 eventCount; ///< 0x104
     u8 callCount; ///< 0x105
     u8 loopCount; ///< 0x106
@@ -627,7 +680,8 @@ struct evtCommandWork_s_28_t
     u8 pad_1b4[4]; ///< 0x1B4
 };
 SIZE_ASSERT(evtCommandWork_s_28_t, 440);
-OFFSET_ASSERT(evtCommandWork_s_28_t, unk0, 0);
+OFFSET_ASSERT(evtCommandWork_s_28_t, camFlags, 0);
+OFFSET_ASSERT(evtCommandWork_s_28_t, slotValues, 4);
 OFFSET_ASSERT(evtCommandWork_s_28_t, eventCount, 260);
 OFFSET_ASSERT(evtCommandWork_s_28_t, callCount, 261);
 OFFSET_ASSERT(evtCommandWork_s_28_t, loopCount, 262);
@@ -666,10 +720,15 @@ typedef struct evtCtrlWork_tag
 {
     u8 unk0[2]; ///< 0x0
     u8 flags; ///< 0x2
-    u8 unk3[273]; ///< 0x3
+    u8 unk3[1]; ///< 0x3
+    u8 soundParamBuf[272]; ///< 0x4
     s32 handleNum; ///< 0x114
     s32 frame; ///< 0x118
-    u8 unk11c[1200]; ///< 0x11C
+    u8 unk11c[1016]; ///< 0x11C
+    u8 ctrlStateBufA[24]; ///< 0x514
+    u8 unk52c[52]; ///< 0x52C
+    u8 ctrlStateBufB[24]; ///< 0x560
+    u8 unk578[84]; ///< 0x578
     s32 index; ///< 0x5CC
     u8 unk5d0[160]; ///< 0x5D0
     s64 pTexture; ///< 0x670
@@ -678,9 +737,14 @@ SIZE_ASSERT(evtCtrlWork, 1656);
 OFFSET_ASSERT(evtCtrlWork, unk0, 0);
 OFFSET_ASSERT(evtCtrlWork, flags, 2);
 OFFSET_ASSERT(evtCtrlWork, unk3, 3);
+OFFSET_ASSERT(evtCtrlWork, soundParamBuf, 4);
 OFFSET_ASSERT(evtCtrlWork, handleNum, 276);
 OFFSET_ASSERT(evtCtrlWork, frame, 280);
 OFFSET_ASSERT(evtCtrlWork, unk11c, 284);
+OFFSET_ASSERT(evtCtrlWork, ctrlStateBufA, 1300);
+OFFSET_ASSERT(evtCtrlWork, unk52c, 1324);
+OFFSET_ASSERT(evtCtrlWork, ctrlStateBufB, 1376);
+OFFSET_ASSERT(evtCtrlWork, unk578, 1400);
 OFFSET_ASSERT(evtCtrlWork, index, 1484);
 OFFSET_ASSERT(evtCtrlWork, unk5d0, 1488);
 OFFSET_ASSERT(evtCtrlWork, pTexture, 1648);
@@ -689,12 +753,20 @@ OFFSET_ASSERT(evtCtrlWork, pTexture, 1648);
 typedef struct evtFadeObj_tag
 {
     s32 flags; ///< 0x0
-    u8 unk4[431]; ///< 0x4
+    u8 unk4[64]; ///< 0x4
+    u8 modeBuf[24]; ///< 0x44
+    u8 unk5c[124]; ///< 0x5C
+    u8 fadeBuf[28]; ///< 0xD8
+    u8 unkf4[191]; ///< 0xF4
     u8 status; ///< 0x1B3
 } evtFadeObj;
 SIZE_ASSERT(evtFadeObj, 436);
 OFFSET_ASSERT(evtFadeObj, flags, 0);
 OFFSET_ASSERT(evtFadeObj, unk4, 4);
+OFFSET_ASSERT(evtFadeObj, modeBuf, 68);
+OFFSET_ASSERT(evtFadeObj, unk5c, 92);
+OFFSET_ASSERT(evtFadeObj, fadeBuf, 216);
+OFFSET_ASSERT(evtFadeObj, unkf4, 244);
 OFFSET_ASSERT(evtFadeObj, status, 435);
 
 /// Size 0x40.
@@ -804,9 +876,13 @@ typedef struct evtSceneWork_tag
     u8 unk108[12]; ///< 0x108
     s32 lastId; ///< 0x114
     s32 frame; ///< 0x118
-    u8 unk11c[188]; ///< 0x11C
+    u8 unk11c[151]; ///< 0x11C
+    u8 isReset; ///< 0x1B3
+    u8 unk1b4[36]; ///< 0x1B4
     gfdTexture *pSceneTexture; ///< 0x1D8
-    u8 unk1e0[1004]; ///< 0x1E0
+    u8 unk1e0[896]; ///< 0x1E0
+    u8 stateBuf[24]; ///< 0x560
+    u8 unk578[84]; ///< 0x578
     s32 value; ///< 0x5CC
     u8 unk5d0[160]; ///< 0x5D0
     s64 pTexture; ///< 0x670
@@ -823,8 +899,12 @@ OFFSET_ASSERT(evtSceneWork, unk108, 264);
 OFFSET_ASSERT(evtSceneWork, lastId, 276);
 OFFSET_ASSERT(evtSceneWork, frame, 280);
 OFFSET_ASSERT(evtSceneWork, unk11c, 284);
+OFFSET_ASSERT(evtSceneWork, isReset, 435);
+OFFSET_ASSERT(evtSceneWork, unk1b4, 436);
 OFFSET_ASSERT(evtSceneWork, pSceneTexture, 472);
 OFFSET_ASSERT(evtSceneWork, unk1e0, 480);
+OFFSET_ASSERT(evtSceneWork, stateBuf, 1376);
+OFFSET_ASSERT(evtSceneWork, unk578, 1400);
 OFFSET_ASSERT(evtSceneWork, value, 1484);
 OFFSET_ASSERT(evtSceneWork, unk5d0, 1488);
 OFFSET_ASSERT(evtSceneWork, pTexture, 1648);
@@ -870,12 +950,12 @@ evtCommandInfo_t *evtGetCommandInfo_CAMERA_SHAKE(void);
 evtCommandInfo_t *evtGetCommandInfo_CAMERA_ADD_RESET(void);
 evtCommandInfo_t *evtGetCommandInfo_FRAME_MARKER(void);
 evtCommandInfo_t *evtGetCommandInfo_MESSAGE_REF(void);
-s64 evtCommandCreateHandle(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 evtCommandCreateHandle(s64 a1, s64 a2, s64 a3, s64 a4);
 void evtCommandFreeInstance(evtCommandInstance *a0);
 void evtCommandReset(evtCommandWork_s *a_hCommand);
 char evtCommandRequest(evtCommandWork_s *a_hCommand);
-s64 evtCommandTryRequest(void *a0);
-s64 evtCommandTryRequestWork(evtCommandRequestWork *a0);
+s32 evtCommandTryRequest(void *a0);
+s32 evtCommandTryRequestWork(evtCommandRequestWork *a0);
 u32 evtCommandUpdate(evtCommandWork_s *a_hCommand);
 void evtCommandRender(evtCommandWork_s *a_hCommand);
 evtCommandData_t *evtCommandDestroyIfActive(evtCommandData_t *result);
@@ -894,7 +974,7 @@ s64 evtCommandRequestEffectSetMesh(evtCommandArgEffect *a0);
 s64 evtCommandUpdateAlpha(evtCommandArgEffect *a0);
 void evtCommandDestroyMoverPair(evtCommandMoverPair *a0);
 void evtCommandSyncHelperCallback(evtCommandHelperSync *a0, evtFileWork_s **a1);
-f32 evtCommandMatrix4Inverse(f32 *a1, _VmathMatrix4 *a1_);
+f32 evtCommandMatrix4Inverse(f32 *a1, _VmathMatrix4 *a2);
 void evtCommandMatrix4Multiply(evtCommandMatrix *a0, evtCommandMatrix *a1, evtCommandTransform *a2);
 gfdMesh *evtCommandRequest_EFFECT_SET_HELPER(evtCommandArgEffect *a0);
 s64 evtCommandUpdateHelperAlpha(evtCommandArgEffect *a0);
@@ -941,15 +1021,15 @@ void evtCommandReleaseMoverSlot(evtReleaseMoverSlotCmdWork *a0);
 s64 evtCommandRequestEnvBloom(evtCommandArgEnv *a0);
 s64 evtCommandUpdatePersonaStatus(evtMoverTaskContext *a0);
 void evtCommandReleaseMoverItem(evtReleaseMoverItemCmdWork *a0);
-s64 evtCommandRenderPersonaStatus(s64 a1, s64 a1_);
+s64 evtCommandRenderPersonaStatus(s64 a1, s64 a2);
 s64 evtCommandRequestEnvBloomAdd(evtCommandArgEnv *a0);
 s64 evtCommandUpdateColorCorrect(evtMoverTaskContext *a0);
 void evtCommandReleaseMoverEntry(evtReleaseMoverEntryCmdWork *a0);
-void evtCommandRenderColorCorrect(s64 a1, s64 a1_);
+void evtCommandRenderColorCorrect(s64 a1, s64 a2);
 s64 evtCommandRequestEnvToneColor(evtCommandArgEnv *a0);
 s64 evtCommandUpdateClearColor(evtTask *a0);
 void evtCommandReleaseMoverPair(evtReleaseMoverPairCmdWork *a0);
-void evtCommandRenderClearColor(s64 a1, u32 *a1_);
+void evtCommandRenderClearColor(s64 a1, u32 *a2);
 #ifdef __cplusplus
 }
 #endif

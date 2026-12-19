@@ -29,13 +29,13 @@ public:
     s64 m_portRange; ///< 0xA8
     s64 m_timeoutTicks; ///< 0xB0
 
-    NatProbe(nn::pia::transport::StationLocation const&a0, nn::pia::common::Time const&a1, nn::pia::common::TimeSpan const&a2, unsigned char a3, unsigned char a4, unsigned char a5);
-    s64 UpdateTargetAddress(nn::pia::transport::StationLocation const&a0);
+    NatProbe(nn::pia::transport::StationLocation const&a0, nn::pia::common::Time const&a1, nn::pia::common::TimeSpan const&a2, u8 a3, u8 a4, u8 a5);
+    s32 UpdateTargetAddress(nn::pia::transport::StationLocation const&a0);
     s64 UpdateTargetPort(nn::pia::transport::StationLocation const&a0);
     void UpdateRtt(nn::pia::common::Time const&a0, nn::pia::common::Time const&a1);
-    s64 UpdateIsNeeded(nn::pia::common::Time a0) const;
+    s32 UpdateIsNeeded(nn::pia::common::Time a0) const;
     void SprayTargetPort();
-    s64 GetPortSprayCount();
+    s32 GetPortSprayCount();
     static void Trace();
     ~NatProbe();
 };

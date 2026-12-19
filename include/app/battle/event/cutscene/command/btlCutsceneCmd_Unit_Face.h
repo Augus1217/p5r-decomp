@@ -2,34 +2,24 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
 
 namespace btl { namespace event { 
 /// Size 0x70.
-class CutsceneCmd_Unit_Face
+class CutsceneCmd_Unit_Face : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk8[104]; ///< 0x8
+    u8 m_unk50[32]; ///< 0x50
 
-    virtual ~CutsceneCmd_Unit_Face();
-    virtual s64 Read(void **a0, btl::event::CutsceneDataHeader const*a1);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
-    virtual s64 AfterRun();
-    virtual s64 CutsceneCmd_Base_Run();
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
     CutsceneCmd_Unit_Face();
+    s64 Read(void **a0, btl::event::CutsceneDataHeader const*a1);
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
+    ~CutsceneCmd_Unit_Face();
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_Face, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Face, m_unk8, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Face, m_unk50, 80);
 
 /// Size 0x8.
 typedef struct btlAffectDamageValue_tag

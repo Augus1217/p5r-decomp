@@ -6,19 +6,19 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 criAtomTblCue_GetValueById(u32 *a0, u32 a1, s64 a2);
+s32 criAtomTblCue_GetValueById(u32 *a0, u32 a1, s64 a2);
 s32 criAtomTblCue_Initialize(CriAtomTblCueTag *a0, u8 *a1, u32 a2);
-s64 criAtomTblCue_GetItem(_CriCbnRtv **a0, u16 a1, s64 a2);
+s32 criAtomTblCue_GetItem(_CriCbnRtv **a0, u16 a1, s64 a2);
 s64 criAtomTblCue_GetItemIndex(s64 a0, s64 a1);
 s64 criAtomTbl_SearchIdIndex(u32 *a0, s32 a1, u32 a2, u32 a3, u32 a4);
 s64 criAtomTblCue_FindItem(u64 a0, s32 a1, u16 a2, s64 a3);
 _CriCbnRtv *criAtomTblCue_Setup(s64 a0, u8 *a1, u32 a2);
 s64 criAtomTblCue_GetItemByName(u32 *a0, s64 a1, s64 a2);
-s64 criAtomTbl_SearchNameIndex(u32 *a0, const char *a1, u32 a2, u32 a3, u32 a4);
+s32 criAtomTbl_SearchNameIndex(u32 *a0, const char *a1, u32 a2, u32 a3, u32 a4);
 s32 criAtomTblCueName_GetItemByIndex(CriAtomTblCueNameTag *a0, u16 a1, CriAtomTblNameItemTag *a2);
 s32 criAtomTblSyn_Initialize(CriAtomTblSynthTag *a0, u8 *a1, u32 a2);
 s64 criAtomTblSyn_ReadItem(_CriCbnRtv **a0, u16 a1, s64 a2);
-s64 criAtomTblSyn_ReadRefIndex(_CriCbnRtv *a0, s64 a1, s64 a2);
+s32 criAtomTblSyn_ReadRefIndex(_CriCbnRtv *a0, s64 a1, s64 a2);
 void criAtomTblSyn_PutItem(CriAtomTblSynthTag *a0, u16 a1, CriAtomTblSynItemTag *a2);
 s32 criAtomTblWvfm_Initialize(CriAtomTblWvfmTag *a0, u8 *a1, u32 a2);
 void criAtomTblWvfm_GetItem(_CriCbnRtv **a0, u16 a1, s64 a2);
@@ -76,7 +76,7 @@ s64 criAtomTblStreamAwbSlot_GetItem(u64 a0, u16 a1, u64 *a2);
 _CriCbnRtv *criAtomTblStreamAwbSlot_SetupRtv(s64 a0, u8 *a1, u32 a2);
 s64 criAtomTbl_ReadStreamAwbEntry(u64 a0, u16 a1, s64 a2);
 s32 criAtomTblAcf_Initialize(CriAtomTblAcfTag *a0, u8 *a1, u32 a2);
-s64 criAtomTblAcf_GetItem(s64 a0, CriAtomTblAcfFieldNo a1, s64 a2);
+s32 criAtomTblAcf_GetItem(s64 a0, CriAtomTblAcfFieldNo a1, s64 a2);
 s32 criAtomTblVoiceLimitGroup_Initialize(CriAtomTblVoiceLimitGroupTag *a0, u8 *a1, u32 a2);
 s64 criAtomTblVoiceLimitGroup_GetItem(_CriCbnRtv **a0, u16 a1, s64 a2);
 s64 criAtomTblVoiceLimitGroup_GetItemIndex(u32 *a0, const char *a1);
@@ -89,10 +89,10 @@ s32 criAtomTblDspSettingSnapshot_Initialize(CriAtomTblDspSettingSnapshotTag *a0,
 s64 criAtomTblDspSettingSnapshot_ReadItem(_CriCbnRtv **a0, u16 a1, s64 a2);
 u16 criAtomTblDspSettingSnapshot_GetItemIndex(CriAtomTblDspSettingSnapshotTag *a0, char *a1, u16 a2, u16 a3);
 s32 criAtomTblDspBus_Initialize(CriAtomTblDspBusTag *a0, u8 *a1, u32 a2);
-s64 criAtomTblDspBus_GetItem(u64 *a0, u16 a1, s64 a2, s64 a3);
+s32 criAtomTblDspBus_GetItem(u64 *a0, u16 a1, s64 a2, s64 a3);
 s32 criAtomTblDspBus_GetSnapshotWorkOffset(CriAtomTblDspBusTag *a0, u16 a1, u16 *a2);
 s32 criAtomTblDspFx_Initialize(CriAtomTblDspFxTag *a0, u8 *a1, u32 a2);
-s64 criAtomTblDspFx_GetItem(s64 a0, u16 a1, s64 a2);
+s32 criAtomTblDspFx_GetItem(s64 a0, u16 a1, s64 a2);
 s32 criAtomTblDspFx_GetSnapshotWorkOffset(CriAtomTblDspFxTag *a0, u16 a1, u16 *a2);
 s32 criAtomTblDspBusLink_Initialize(CriAtomTblDspBusLinkTag *a0, u8 *a1, u32 a2);
 s32 criAtomTblDspBusLink_GetItem(CriAtomTblDspBusLinkTag *a0, u16 a1, CriAtomExAcfDspBusLinkInfoTag *a2);
@@ -109,7 +109,7 @@ s32 criAtomTblCategoryName_Initialize(CriAtomTblCategoryNameTag *a0, u8 *a1, u32
 s32 criAtomTblCategoryName_GetItemByIndex(CriAtomTblCategoryNameTag *a0, u16 a1, CriAtomTblNameItemTag *a2);
 s64 criAtomTbl_GetCategoryIndex(CriAtomTblCategoryNameTag *a0, const char *a1);
 s32 criAtomTblReact_Initialize(CriAtomTblReactTag *a0, u8 *a1, u32 a2);
-s64 criAtomTblReact_GetItem(u64 *a0, u16 a1, s64 a2);
+s32 criAtomTblReact_GetItem(u64 *a0, u16 a1, s64 a2);
 s32 criAtomTblGameVariable_Initialize(CriAtomTblGameVariableTag *a0, u8 *a1, u32 a2);
 s32 criAtomTblGameVariable_GetItem(CriAtomTblGameVariableTag *a0, u16 a1, CriAtomTblGameVariableItemTag *a2);
 u16 criAtomTblGameVariable_GetItemIndexById(CriAtomTblGameVariableTag *a0, u16 a1);
@@ -118,7 +118,7 @@ s32 criAtomTblGameVariableName_GetItem(CriAtomTblGameVariableNameTag *a0, u16 a1
 s64 criAtomTbl_GetGameVariableIndex(CriAtomTblGameVariableNameTag *a0, const char *a1, u16 *a2);
 s32 criAtomTblSelector_Initialize(CriAtomTblSelectorTag *a0, u8 *a1, u32 a2);
 _CriCbnRtv *criAtomTblSelector_GetItem(_CriCbnRtv **a0, u16 a1, s64 a2);
-s64 criAtomTblSelector_GetItemIndex(u32 *a0, const char *a1);
+s32 criAtomTblSelector_GetItemIndex(u32 *a0, const char *a1);
 _CriCbnRtv *criAtomTblBusId_Initialize(s64 a0, u8 *a1, u32 a2);
 s64 criAtomTblBusId_GetItem(_CriCbnRtv **a0, u16 a1, u16 *a2);
 _CriCbnRtv *criAtomTblRegistrationOptions_Initialize(s64 a0, u8 *a1, u32 a2);

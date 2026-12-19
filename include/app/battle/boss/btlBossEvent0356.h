@@ -44,7 +44,7 @@ public:
     virtual s64 BossIsActive();
     virtual s64 NopEnter();
     virtual s64 Initialize();
-    virtual s64 SortOrder(long a0, btlBossUnitList *a1);
+    virtual s64 SortOrder(s64 a0, btlBossUnitList *a1);
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
     virtual void CreateFormationFilename(btl::Package *a0);
@@ -99,7 +99,7 @@ public:
     virtual s64 IsEnabled();
     virtual s64 PrepareAction(btlBossActionUnitListArg *a0, btlBossCheckState *a1);
     virtual s64 GetKindNone();
-    virtual s64 MakeCylinder(float *a0, btlBossCylinderState *a3);
+    virtual s64 MakeCylinder(f32 *a0, btlBossCylinderState *a3);
     virtual s64 PassThroughU32(s64 a0, s64 a1, s64 a2);
     virtual s64 OnExitNoop();
     virtual s64 IsAvailable();
@@ -227,20 +227,22 @@ OFFSET_ASSERT(btlBossHeroInfo, unk20, 32);
 /// Size 0xB0.
 typedef struct btlBossOrderState_tag
 {
-    u8 unk0[48]; ///< 0x0
+    s32 paramList[12]; ///< 0x0
     s32 active; ///< 0x30
     u8 unk34[36]; ///< 0x34
     s32 commandId; ///< 0x58
-    u8 unk5c[80]; ///< 0x5C
+    u8 unk5c[60]; ///< 0x5C
+    s16 cmdIdList[10]; ///< 0x98
     s16 cmdCount; ///< 0xAC
     u8 unkae[2]; ///< 0xAE
 } btlBossOrderState;
 SIZE_ASSERT(btlBossOrderState, 176);
-OFFSET_ASSERT(btlBossOrderState, unk0, 0);
+OFFSET_ASSERT(btlBossOrderState, paramList, 0);
 OFFSET_ASSERT(btlBossOrderState, active, 48);
 OFFSET_ASSERT(btlBossOrderState, unk34, 52);
 OFFSET_ASSERT(btlBossOrderState, commandId, 88);
 OFFSET_ASSERT(btlBossOrderState, unk5c, 92);
+OFFSET_ASSERT(btlBossOrderState, cmdIdList, 152);
 OFFSET_ASSERT(btlBossOrderState, cmdCount, 172);
 OFFSET_ASSERT(btlBossOrderState, unkae, 174);
 

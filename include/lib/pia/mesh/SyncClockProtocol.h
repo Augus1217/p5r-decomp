@@ -29,19 +29,19 @@ public:
     u8 m_unk142[2]; ///< 0x142
     s32 m_sampleCount; ///< 0x144
     s32 m_roundTrip; ///< 0x148
-    u8 m_unk14c[36]; ///< 0x14C
+    s32 m_offsetSamples[9]; ///< 0x14C
     s64 m_state; ///< 0x170
 
     SyncClockProtocol();
     ~SyncClockProtocol();
-    nn::pia::Result StartupWithStationAddress(unsigned long *a0);
+    nn::pia::Result StartupWithStationAddress(u64 *a0);
     s64 Dispatch();
     nn::pia::Result Request();
     s64 ProcessByClient(nn::pia::transport::ProtocolMessageReader const*a0);
-    nn::pia::Result Response(unsigned long a0, unsigned long a1);
+    nn::pia::Result Response(u64 a0, u64 a1);
     s64 UpdateProtocolEvent(nn::pia::transport::ProtocolEvent const&a0);
     void Trace(nn::pia::common::TraceFlag const&a0) const;
-    nn::pia::Result ReadBaseTime(unsigned long *a0, unsigned int *a1, unsigned int a2);
+    nn::pia::Result ReadBaseTime(u64 *a0, u32 *a1, u32 a2);
     static s64 GetMessageSize();
     s64 GetProtocolVersionNo() const;
     static s64 GetBaseTimeSize();
@@ -57,7 +57,7 @@ OFFSET_ASSERT(nn::pia::mesh::SyncClockProtocol, m_syncFlags, 320);
 OFFSET_ASSERT(nn::pia::mesh::SyncClockProtocol, m_unk142, 322);
 OFFSET_ASSERT(nn::pia::mesh::SyncClockProtocol, m_sampleCount, 324);
 OFFSET_ASSERT(nn::pia::mesh::SyncClockProtocol, m_roundTrip, 328);
-OFFSET_ASSERT(nn::pia::mesh::SyncClockProtocol, m_unk14c, 332);
+OFFSET_ASSERT(nn::pia::mesh::SyncClockProtocol, m_offsetSamples, 332);
 OFFSET_ASSERT(nn::pia::mesh::SyncClockProtocol, m_state, 368);
 
 extern "C" {

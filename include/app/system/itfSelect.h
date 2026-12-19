@@ -56,7 +56,8 @@ OFFSET_ASSERT(itfSelectButtonTask, pFrame, 72);
 /// Size 0x34.
 typedef struct itfSelectEffect_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s32 flags; ///< 0x0
+    f32 elapsed; ///< 0x4
     f32 delay; ///< 0x8
     s32 timer; ///< 0xC
     f32 duration; ///< 0x10
@@ -70,7 +71,8 @@ typedef struct itfSelectEffect_tag
     s32 alpha; ///< 0x30
 } itfSelectEffect;
 SIZE_ASSERT(itfSelectEffect, 52);
-OFFSET_ASSERT(itfSelectEffect, unk0, 0);
+OFFSET_ASSERT(itfSelectEffect, flags, 0);
+OFFSET_ASSERT(itfSelectEffect, elapsed, 4);
 OFFSET_ASSERT(itfSelectEffect, delay, 8);
 OFFSET_ASSERT(itfSelectEffect, timer, 12);
 OFFSET_ASSERT(itfSelectEffect, duration, 16);
@@ -92,19 +94,19 @@ s64 frFontItfThunk(void);
 s64 itfSelectEffectClear(s64 a1);
 void itfSelectEffectInit(itfSelectEffect *a0);
 void itfSelectEffectReset(itfSelectEffect *a0);
-s64 itfSelectEffectUpdate(itfSelectEffect *a0);
+s32 itfSelectEffectUpdate(itfSelectEffect *a0);
 void itfGreetingSpriteDraw(itfGreetingSprite *a0, u32 a1, u8 a2, u8 a3, u8 a4, f32 a5, f32 a6, long double a7, f32 a8, f32 a9);
 void itfMsgDrawPolyOutlineG4(s64 result, u8 a1, u8 a3, u8 a4, s64 a5, u32 a6, s64 a7, u32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, f32 a15, f32 a16, f32 a17, u32 a18);
-void mesGetSpriteMessageGreeting(itfGreetingSprite *a1, u8 a1_, f32 a3, f32 a4, long double a5, f32 a6, f32 a7);
+void mesGetSpriteMessageGreeting(itfGreetingSprite *a1, u8 a2, f32 a3, f32 a4, long double a5, f32 a6, f32 a7);
 s64 itfSbmTaskCreate(void);
 s64 itfSbmTaskUpdate(gfdTask *a0, long double a1);
 s64 itfSbmTaskDestroy(gfdTask *a0);
 gfdTask *itfSbmTaskRequestOpen(void);
-s64 itfMsgSbmTaskIsActive(void);
+s32 itfMsgSbmTaskIsActive(void);
 void itfMsgSbmTaskReset(void);
 gfdTask *itfSbmTaskRequestClose(void);
 gfdTask *frFontSetSbmTask(u64 a0, u64 a1);
-gfdTask *itfSbmTaskGetSelection(u8 *a1, u8 *a1_);
+gfdTask *itfSbmTaskGetSelection(u8 *a1, u8 *a2);
 void frFontSetItfData(s64 a0);
 s64 itfSelectButtonTaskCreate(void);
 s64 itfSelectButtonTaskUpdate(gfdTask *a0, long double a1);

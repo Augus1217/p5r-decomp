@@ -11,9 +11,9 @@ public:
     s64 m_pBackend; ///< 0x10
 
     virtual ~HeapAllocator();
-    virtual s64 Alloc(long a0, int a1);
+    virtual s64 Alloc(s64 a0, s32 a1);
     virtual s64 Reset();
-    HeapAllocator(long a0);
+    HeapAllocator(s64 a0);
 };
 SIZE_ASSERT(HeapAllocator, 24);
 OFFSET_ASSERT(HeapAllocator, m_unk8, 8);
@@ -52,5 +52,5 @@ OFFSET_ASSERT(utlHedgehogHeap, pMem, 16);
 OFFSET_ASSERT(utlHedgehogHeap, allocCount, 24);
 
 extern "C" {
-s64(*(*(*utlHedgehogHeapInit(u64 *a1, s64 a1_, s64 *a3))))(void);
+s64(*(*(*utlHedgehogHeapInit(u64 *a1, s64 a2, s64 *a3))))(void);
 }

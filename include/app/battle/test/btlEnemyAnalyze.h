@@ -156,12 +156,14 @@ OFFSET_ASSERT(btlEnemyAnalyzeSkills, unk62, 102);
 /// Size 0x10.
 typedef struct btlEnemyAnalyzeUnits_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s32 state; ///< 0x0
+    u8 unk4[4]; ///< 0x4
     s32 count; ///< 0x8
     u8 unkc[4]; ///< 0xC
 } btlEnemyAnalyzeUnits;
 SIZE_ASSERT(btlEnemyAnalyzeUnits, 16);
-OFFSET_ASSERT(btlEnemyAnalyzeUnits, unk0, 0);
+OFFSET_ASSERT(btlEnemyAnalyzeUnits, state, 0);
+OFFSET_ASSERT(btlEnemyAnalyzeUnits, unk4, 4);
 OFFSET_ASSERT(btlEnemyAnalyzeUnits, count, 8);
 OFFSET_ASSERT(btlEnemyAnalyzeUnits, unkc, 12);
 
@@ -179,18 +181,18 @@ SIZE_ASSERT(btlRefSet, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlEnemyAnalyzeCreate(gfdTask *a1, btlEnemyAnalyzeArgs *a1_);
+s64 btlEnemyAnalyzeCreate(gfdTask *a1, btlEnemyAnalyzeArgs *a2);
 s64 btlEnemyAnalyzeUpdate(gfdTask *a1);
 s64 btlEnemyAnalyzeDestroy(gfdTask *a0);
 s64 btlEnemyAnalyzeRequestAuto(void);
 char btlEnemyAnalyzeClose(gfdTask *a_taskID);
 void btlPersonaStatusDestroy(gfdTask *taskID);
 char btlEnemyAnalyzeIsExitOK(gfdTask *a_taskID);
-s64 btlEnemyAnalyzeIsActive(void);
+s32 btlEnemyAnalyzeIsActive(void);
 void btlEnemyAnalyzeSetValue(void **pSlot, s64 a1);
 gfdTask *btlEnemyAnalyzeGetUnitByIndex(void);
 gfdTask *btlEnemyAnalyzeGetStatusPanel(void);
-s64 btlEnemyAnalyzeIsShown(void);
+s32 btlEnemyAnalyzeIsShown(void);
 void btlEnemyAnalyzeSetupInfo(btlEnemyAnalyzeInfo *a0, btlEnemyAnalyzeUnits *a1, u32 a2, char a3);
 void btlEnemyAnalyzeSetupSkills(btlEnemyAnalyzeSkills *a0, btlEnemyAnalyzeUnits *a1, u32 a2);
 s64 btlEnemyAnalyzeSetupFlags(gfdTask *a0, btlEnemyAnalyzeUnits *a1, u32 index);

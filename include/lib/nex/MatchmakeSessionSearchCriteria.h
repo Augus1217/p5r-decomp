@@ -52,22 +52,22 @@ public:
 
     MatchmakeSessionSearchCriteria();
     u64 Reset();
-    s64 SetGameMode(unsigned int a0);
+    s64 SetGameMode(u32 a0);
     s64 SetMatchmakeSystemType(nn::nex::MatchmakeSystemType a0);
-    s64 SetMinParticipants(unsigned short a0);
-    s64 SetMinParticipantsWithRange(unsigned short a0, unsigned short a1);
-    s64 SetMaxParticipants(unsigned short a0);
-    s64 SetMaxParticipantsWithRange(unsigned short a0, unsigned short a1);
-    s64 SetAttribute(unsigned int a0, unsigned int a1);
-    s64 SetAttribute(unsigned int a0, nn::nex::qVector<unsigned int> const&a1);
-    s64 SetAttributeWithRange(unsigned int a0, unsigned int a1, unsigned int a2);
+    s64 SetMinParticipants(u16 a0);
+    s64 SetMinParticipantsWithRange(u16 a0, u16 a1);
+    s64 SetMaxParticipants(u16 a0);
+    s64 SetMaxParticipantsWithRange(u16 a0, u16 a1);
+    s64 SetAttribute(u32 a0, u32 a1);
+    s64 SetAttribute(u32 a0, nn::nex::qVector<u32> const&a1);
+    s64 SetAttributeWithRange(u32 a0, u32 a1, u32 a2);
     void SetExcludeLocked(bool a0);
     void SetVacantOnly(bool a0);
     void SetExcludeNonHostPid(bool a0);
     void SetExcludeUserPasswordSet(bool a0);
     s64 SetSelectionMethod(nn::nex::MatchmakeSelectionMethod a0);
     s64 SetSelectionMethod(nn::nex::MatchmakeSelectionMethod a0, nn::nex::MatchmakeParam const&a1);
-    s64 SetCodeword(nn::nex::String const&a0);
+    s32 SetCodeword(nn::nex::String const&a0);
     ~MatchmakeSessionSearchCriteria();
 };
 } }

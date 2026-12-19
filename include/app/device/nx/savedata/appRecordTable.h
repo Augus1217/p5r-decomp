@@ -391,7 +391,8 @@ class appRecordTable
 {
 public:
     s32 m_recNum; ///< 0x8
-    u8 m_unkc[1540]; ///< 0xC
+    u8 m_unkc[4]; ///< 0xC
+    s64 m_pRecEntries[192]; ///< 0x10
     void *m_pRecList; ///< 0x610
     u8 m_unk618[16]; ///< 0x618
     s64 m_pRecLinkA; ///< 0x628
@@ -593,14 +594,15 @@ public:
     virtual s64 dtor_del();
     virtual s64 Reset();
     virtual s64 GetCount();
-    virtual s64 GetRecord(int a0);
-    virtual s64 FindRecord(int a0);
+    virtual s64 GetRecord(s32 a0);
+    virtual s64 FindRecord(s32 a0);
     appRecordTable();
     ~appRecordTable();
 };
 SIZE_ASSERT(appRecordTable, 3856);
 OFFSET_ASSERT(appRecordTable, m_recNum, 8);
 OFFSET_ASSERT(appRecordTable, m_unkc, 12);
+OFFSET_ASSERT(appRecordTable, m_pRecEntries, 16);
 OFFSET_ASSERT(appRecordTable, m_pRecList, 1552);
 OFFSET_ASSERT(appRecordTable, m_unk618, 1560);
 OFFSET_ASSERT(appRecordTable, m_pRecLinkA, 1576);
@@ -824,13 +826,13 @@ extern "C" {
 #endif
 void nxTrophyRequestStub(void);
 s64 nxNetStubReturnFalse(void);
-s64 nxNetStubReturnTrue(void);
+s32 nxNetStubReturnTrue(void);
 void nxUserNoop(s64 a0);
 s64 nxUserInitDataDevice(void);
 s64 nxDataDeviceSetApp0(void);
 s64 appOperatorDeleteThunk(s64 a1);
 s64 appSaveDataSerialize(s64 *a1);
-s64 appSaveDataParse(s64 a1, s64 a1_);
+s64 appSaveDataParse(s64 a1, s64 a2);
 void appNullFunc(s64 a0);
 s64 appResetTarget(appResetTarget_t *a0);
 #ifdef __cplusplus

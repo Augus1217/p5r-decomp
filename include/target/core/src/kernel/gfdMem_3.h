@@ -32,9 +32,9 @@ extern "C" {
 #endif
 needleResource *gfdMemAllocHeapChecked(s64 a0, s64 a1, s64 a2);
 s64 gfdMemAllocSimpleChecked(s64 a1);
-s64 needleHeapFreeForward(s64 a1, s64 a1_);
-s64 j_needleHeapGetStat(s64 a1, s64 a1_, s64 a3, s64 a4);
-s64 j_needleHeapSetStat(s64 a1, s64 a1_, s64 a3);
+s64 needleHeapFreeForward(s64 a1, s64 a2);
+s64 j_needleHeapGetStat(s64 a1, s64 a2, s64 a3, s64 a4);
+s64 j_needleHeapSetStat(s64 a1, s64 a2, s64 a3);
 needleAllocBlock *gfdMemAllocChecked(s64 a0, s64 a1);
 s64 needleHeapFreeDefault(s64 a1);
 #ifdef __cplusplus

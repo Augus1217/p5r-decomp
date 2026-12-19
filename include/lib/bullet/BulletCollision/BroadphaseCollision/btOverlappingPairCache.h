@@ -33,20 +33,20 @@ public:
 
     virtual ~btHashedOverlappingPairCache();
     virtual s64 *addOverlappingPair(gameCollisionProxy *a0, gameCollisionProxy *a1);
-    virtual s64 removeOverlappingPair(bulletPairLookupKey *a0, bulletPairLookupResult *a1, long a2);
-    virtual s64 RemoveOverlappingPairsContainingProxy(long a0);
+    virtual s64 removeOverlappingPair(bulletPairLookupKey *a0, bulletPairLookupResult *a1, s64 a2);
+    virtual s64 RemoveOverlappingPairsContainingProxy(s64 a0);
     virtual s64 GetOverlappingPairArrayPtr();
     virtual s64 GetOverlappingPairArrayPtrConst();
     virtual s64 GetOverlappingPairArray();
     virtual void(*(*(*cleanOverlappingPair(btBroadphasePair &a0, btDispatcher *a1))))(u64);
     virtual s64 GetNumOverlappingPairs();
-    virtual s64 CleanProxyFromPairs(long a0, long a1);
-    virtual s64 SetOverlapFilterCallback(long a0);
-    virtual s64 processAllOverlappingPairs(bulletOverlapCallback *a0, long a1);
+    virtual s64 CleanProxyFromPairs(s64 a0, s64 a1);
+    virtual s64 SetOverlapFilterCallback(s64 a0);
+    virtual s64 processAllOverlappingPairs(bulletOverlapCallback *a0, s64 a1);
     virtual u64 *findPair(bulletPairSearchKey *a0, bulletPairSearchResult *a1);
     virtual s64 HasDeferredRemoval();
-    virtual s64 SetInternalGhostPairCallback(long a0);
-    virtual s64 SortOverlappingPairs(long a0);
+    virtual s64 SetInternalGhostPairCallback(s64 a0);
+    virtual s64 SortOverlappingPairs(s64 a0);
     btHashedOverlappingPairCache();
     s64 *internalAddPair(bulletPairRequestA *proxy0, bulletPairRequestB *proxy1);
 };

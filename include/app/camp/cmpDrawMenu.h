@@ -38,7 +38,10 @@ OFFSET_ASSERT(cmpCampQuestSeqContext, taskRef, 112);
 /// Size 0x1B78.
 typedef struct cmpCampQuestSeqState_tag
 {
-    u8 unk0[12]; ///< 0x0
+    s16 flags; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+    u16 exitState; ///< 0x8
+    u8 unka[2]; ///< 0xA
     s32 seqKey; ///< 0xC
     s32 seqVal; ///< 0x10
     u8 unk14[496]; ///< 0x14
@@ -51,7 +54,10 @@ typedef struct cmpCampQuestSeqState_tag
     u8 pad_1b76[2]; ///< 0x1B76
 } cmpCampQuestSeqState;
 SIZE_ASSERT(cmpCampQuestSeqState, 7032);
-OFFSET_ASSERT(cmpCampQuestSeqState, unk0, 0);
+OFFSET_ASSERT(cmpCampQuestSeqState, flags, 0);
+OFFSET_ASSERT(cmpCampQuestSeqState, unk2, 2);
+OFFSET_ASSERT(cmpCampQuestSeqState, exitState, 8);
+OFFSET_ASSERT(cmpCampQuestSeqState, unka, 10);
 OFFSET_ASSERT(cmpCampQuestSeqState, seqKey, 12);
 OFFSET_ASSERT(cmpCampQuestSeqState, seqVal, 16);
 OFFSET_ASSERT(cmpCampQuestSeqState, unk14, 20);
@@ -265,32 +271,32 @@ OFFSET_ASSERT(cmpMiscRefItem, unk10, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmpDrawItemMarkers(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f64 a7);
+s64 cmpDrawItemMarkers(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f64 a7);
 void cmpChatListUpdate(cmpCalendarMarkWork *a0, u8 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6);
 void cmpCalendarCursorDraw(cmpCalendarCursorWork *a0, u8 a1, f32 a2, f32 a3, f32 a4, f32 a5);
 void cmpCampQuestDrawCallback(void *pData, void *pUserData);
 u32 *cmpDrawReleaseLayoutRefs(u32 **refs);
 u32 *cmpDrawReleaseSceneRefs(u32 **refs);
-s64 cmpQuestSequence(s32 *a0, u8 *a1, cmpCampQuestSeqState *a2, cmpCampQuestSeqContext *a3);
+s32 cmpQuestSequence(s32 *a0, u8 *a1, cmpCampQuestSeqState *a2, cmpCampQuestSeqContext *a3);
 void cmpListObjectInit(cmpListObjectWork *a0, s64 a1);
 u32 *cmpDrawMenuInit(s64 *a0, cmpDrawListParams *a1);
 u32 *cmpDrawMenuReleaseRows(cmpDrawMenu *a0);
-void cmpDrawMenuGetRow(cmpDrawMenu *a1, u64 *a1_);
+void cmpDrawMenuGetRow(cmpDrawMenu *a1, u64 *a2);
 s64 cmpDrawMenuGetRowRef(cmpDrawMenu *menu);
 u32 *cmpDrawMenuCreateLbrbSwitch(cmpDrawMenu *a0);
 u32 *cmpDrawMenuCreateLrSwitch(cmpDrawMenu *a0);
 u32 *cmpDrawMenuSetupBackKeyhelp(cmpDrawMenu *a0);
-void cmpDrawMenuGetLrSwitch(cmpDrawMenu *a1, u64 *a1_);
+void cmpDrawMenuGetLrSwitch(cmpDrawMenu *a1, u64 *a2);
 s64 cmpDrawMenuRebind(cmpDrawMenu *a0, s64 a1);
 s64 cmpDrawMenuRelease(cmpDrawMenu *a0);
 u32 *cmpDrawMenuCreateLlSwitch(cmpDrawMenu *a0);
 u32 *cmpDrawMenuBuildList(cmpDrawMenu *a0, cmpCommuMenuWork *a1);
 s64 cmpDrawMenuSetupOkBackKeyhelp(cmpDrawMenu *a0, s64 a1);
 s64 cmpDrawMenuReleaseSwitches(cmpDrawMenu *a0);
-void cmpDrawMenuGetLlSwitch(cmpDrawMenu *a1, u64 *a1_);
-void cmpDrawMenuGetListView(cmpDrawMenu *a1, u64 *a1_);
+void cmpDrawMenuGetLlSwitch(cmpDrawMenu *a1, u64 *a2);
+void cmpDrawMenuGetListView(cmpDrawMenu *a1, u64 *a2);
 s64 cmpMiscGetSubBlock(s64 base);
-s64 j_cmpDrawMenuBuildList(s64 a1, s64 a1_);
+s64 j_cmpDrawMenuBuildList(s64 a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

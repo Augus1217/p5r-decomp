@@ -106,7 +106,7 @@ public:
     virtual s64 OnTargetUnit(btlBossEventCutsceneTarget *a0, btlBossActionData *a1);
     virtual s64 ObjectCallIfFlag();
     virtual s64 NopStop();
-    virtual s64 ClearUnitFlag(long a0, btlBossActionData *a1);
+    virtual s64 ClearUnitFlag(s64 a0, btlBossActionData *a1);
     virtual s64 Finalize();
     virtual s64 ApplyStage();
     virtual s64 ActionStandby();

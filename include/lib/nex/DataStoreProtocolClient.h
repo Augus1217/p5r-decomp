@@ -2,6 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/DateTime.h"
+#include "lib/nex/ProtocolRequestBrokerInterface.h"
+#include "lib/nex/String.h"
 
 namespace nn { namespace nex { 
 /// Size 0x1E0.
@@ -26,7 +29,9 @@ public:
     s32 m_size; ///< 0x64
     s64 m_items; ///< 0x68
     s64 m_itemsEnd; ///< 0x70
-    u8 m_unk78[12]; ///< 0x78
+    u8 m_unk78[8]; ///< 0x78
+    bool m_isRequired; ///< 0x80
+    u8 m_unk81[3]; ///< 0x81
     s32 m_sequenceId; ///< 0x84
     s64 m_bytes; ///< 0x88
     s64 m_bytesEnd; ///< 0x90
@@ -43,12 +48,15 @@ public:
     s64 m_paramListEnd; ///< 0xD0
     s64 m_strings; ///< 0xD8
     s64 m_stringsEnd; ///< 0xE0
-    u8 m_unke8[8]; ///< 0xE8
+    nn::nex::DateTime m_updateTime; ///< 0xE8
     s64 m_entries; ///< 0xF0
     s64 m_entriesEnd; ///< 0xF8
-    u8 m_unk100[32]; ///< 0x100
+    nn::nex::DateTime m_expiryTime; ///< 0x100
+    u8 m_unk108[24]; ///< 0x108
     s32 m_resultCode; ///< 0x120
-    u8 m_unk124[32]; ///< 0x124
+    bool m_isReliable; ///< 0x124
+    bool m_isOrdered; ///< 0x125
+    u8 m_unk126[30]; ///< 0x126
     s8 m_isPending; ///< 0x144
     u8 m_unk145[3]; ///< 0x145
     s16 m_argValue; ///< 0x148
@@ -59,7 +67,9 @@ public:
     u8 m_unk159[15]; ///< 0x159
     s64 m_nodes; ///< 0x168
     s64 m_nodeCount; ///< 0x170
-    u8 m_unk178[64]; ///< 0x178
+    u8 m_unk178[8]; ///< 0x178
+    nn::nex::String m_text; ///< 0x180
+    u8 m_unk1a8[16]; ///< 0x1A8
     s64 m_extraNodes; ///< 0x1B8
     s64 m_extraNodeCount; ///< 0x1C0
     u8 m_unk1c8[8]; ///< 0x1C8
@@ -72,7 +82,7 @@ public:
     ~Message();
     s64 GetBuffer();
     s64 AddDataFromMessage(nn::nex::Message const&a0);
-    s64 ExtractNotificationV1(long a0);
+    s64 ExtractNotificationV1(s64 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::Message, 480);
@@ -95,6 +105,8 @@ OFFSET_ASSERT(nn::nex::Message, m_size, 100);
 OFFSET_ASSERT(nn::nex::Message, m_items, 104);
 OFFSET_ASSERT(nn::nex::Message, m_itemsEnd, 112);
 OFFSET_ASSERT(nn::nex::Message, m_unk78, 120);
+OFFSET_ASSERT(nn::nex::Message, m_isRequired, 128);
+OFFSET_ASSERT(nn::nex::Message, m_unk81, 129);
 OFFSET_ASSERT(nn::nex::Message, m_sequenceId, 132);
 OFFSET_ASSERT(nn::nex::Message, m_bytes, 136);
 OFFSET_ASSERT(nn::nex::Message, m_bytesEnd, 144);
@@ -111,12 +123,15 @@ OFFSET_ASSERT(nn::nex::Message, m_paramList, 200);
 OFFSET_ASSERT(nn::nex::Message, m_paramListEnd, 208);
 OFFSET_ASSERT(nn::nex::Message, m_strings, 216);
 OFFSET_ASSERT(nn::nex::Message, m_stringsEnd, 224);
-OFFSET_ASSERT(nn::nex::Message, m_unke8, 232);
+OFFSET_ASSERT(nn::nex::Message, m_updateTime, 232);
 OFFSET_ASSERT(nn::nex::Message, m_entries, 240);
 OFFSET_ASSERT(nn::nex::Message, m_entriesEnd, 248);
-OFFSET_ASSERT(nn::nex::Message, m_unk100, 256);
+OFFSET_ASSERT(nn::nex::Message, m_expiryTime, 256);
+OFFSET_ASSERT(nn::nex::Message, m_unk108, 264);
 OFFSET_ASSERT(nn::nex::Message, m_resultCode, 288);
-OFFSET_ASSERT(nn::nex::Message, m_unk124, 292);
+OFFSET_ASSERT(nn::nex::Message, m_isReliable, 292);
+OFFSET_ASSERT(nn::nex::Message, m_isOrdered, 293);
+OFFSET_ASSERT(nn::nex::Message, m_unk126, 294);
 OFFSET_ASSERT(nn::nex::Message, m_isPending, 324);
 OFFSET_ASSERT(nn::nex::Message, m_unk145, 325);
 OFFSET_ASSERT(nn::nex::Message, m_argValue, 328);
@@ -128,6 +143,8 @@ OFFSET_ASSERT(nn::nex::Message, m_unk159, 345);
 OFFSET_ASSERT(nn::nex::Message, m_nodes, 360);
 OFFSET_ASSERT(nn::nex::Message, m_nodeCount, 368);
 OFFSET_ASSERT(nn::nex::Message, m_unk178, 376);
+OFFSET_ASSERT(nn::nex::Message, m_text, 384);
+OFFSET_ASSERT(nn::nex::Message, m_unk1a8, 424);
 OFFSET_ASSERT(nn::nex::Message, m_extraNodes, 440);
 OFFSET_ASSERT(nn::nex::Message, m_extraNodeCount, 448);
 OFFSET_ASSERT(nn::nex::Message, m_unk1c8, 456);
@@ -164,7 +181,12 @@ public:
     u8 m_unkc2[6]; ///< 0xC2
     s64 m_tags; ///< 0xC8
     s64 m_tagsEnd; ///< 0xD0
-    u8 m_unkd8[56]; ///< 0xD8
+    u8 m_unkd8[8]; ///< 0xD8
+    nn::nex::DateTime m_createdTime; ///< 0xE0
+    nn::nex::DateTime m_updatedTime; ///< 0xE8
+    u8 m_unkf0[16]; ///< 0xF0
+    nn::nex::DateTime m_expireTime; ///< 0x100
+    nn::nex::DateTime m_deleteTime; ///< 0x108
     s64 m_targets; ///< 0x110
     s64 m_targetsEnd; ///< 0x118
     u8 m_unk120[8]; ///< 0x120
@@ -207,6 +229,11 @@ OFFSET_ASSERT(nn::nex::_DDL_DataStoreMetaInfo, m_unkc2, 194);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreMetaInfo, m_tags, 200);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreMetaInfo, m_tagsEnd, 208);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreMetaInfo, m_unkd8, 216);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreMetaInfo, m_createdTime, 224);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreMetaInfo, m_updatedTime, 232);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreMetaInfo, m_unkf0, 240);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreMetaInfo, m_expireTime, 256);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreMetaInfo, m_deleteTime, 264);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreMetaInfo, m_targets, 272);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreMetaInfo, m_targetsEnd, 280);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreMetaInfo, m_unk120, 288);
@@ -364,10 +391,20 @@ public:
     u8 m_unk20[16]; ///< 0x20
     s64 m_pIds; ///< 0x30
     s64 m_pIdsEnd; ///< 0x38
-    u8 m_unk40[56]; ///< 0x40
+    u8 m_unk40[16]; ///< 0x40
+    nn::nex::DateTime m_createdAfter; ///< 0x50
+    nn::nex::DateTime m_createdBefore; ///< 0x58
+    nn::nex::DateTime m_updatedAfter; ///< 0x60
+    nn::nex::DateTime m_updatedBefore; ///< 0x68
+    u8 m_unk70[8]; ///< 0x70
     s64 m_pStrings; ///< 0x78
     s64 m_pStringsEnd; ///< 0x80
-    u8 m_unk88[56]; ///< 0x88
+    u8 m_unk88[16]; ///< 0x88
+    nn::nex::_DDL_ResultRange m_resultRange; ///< 0x98
+    u8 m_unkb0[8]; ///< 0xB0
+    bool m_withMetaBinary; ///< 0xB8
+    bool m_withBase64Binary; ///< 0xB9
+    u8 m_unkba[6]; ///< 0xBA
     s64 m_pCodes; ///< 0xC0
     s64 m_pCodesEnd; ///< 0xC8
 
@@ -384,9 +421,19 @@ OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_unk20, 32);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_pIds, 48);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_pIdsEnd, 56);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_unk40, 64);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_createdAfter, 80);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_createdBefore, 88);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_updatedAfter, 96);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_updatedBefore, 104);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_unk70, 112);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_pStrings, 120);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_pStringsEnd, 128);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_unk88, 136);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_resultRange, 152);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_unkb0, 176);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_withMetaBinary, 184);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_withBase64Binary, 185);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_unkba, 186);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_pCodes, 192);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreSearchParam, m_pCodesEnd, 200);
 

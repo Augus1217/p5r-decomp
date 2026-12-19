@@ -14,7 +14,7 @@ public:
     u8 m_unkc[4]; ///< 0xC
     s64 m_ownerThread; ///< 0x10
 
-    void SetMaximumRecursionLevel(unsigned int a0);
+    void SetMaximumRecursionLevel(u32 a0);
     s64 BeginCallImpl();
     void EndCallImpl();
     s64 CurrentThreadIsCalling() const;

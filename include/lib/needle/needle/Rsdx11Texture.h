@@ -11,7 +11,7 @@ public:
     virtual void Reset();
     virtual s64 vf1();
     virtual ~Rsdx11Texture();
-    virtual u64 *SetResource(long a0);
+    virtual u64 *SetResource(s64 a0);
     virtual void GetAllocator() = 0;
     virtual s64 AddToList(s64 *a0) = 0;
     virtual s64 OnRelease() = 0;

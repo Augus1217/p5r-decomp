@@ -24,7 +24,7 @@ public:
     s64 StepWaitOnLoginCancel();
     s64 StepInitLogoutIfRequired();
     s64 StepLogoutComplete();
-    void CompleteJob(unsigned int a0, long *a1);
+    void CompleteJob(u32 a0, s64 *a1);
 };
 } }
 SIZE_ASSERT(nn::nex::JobBackEndServicesTerminate, 280);

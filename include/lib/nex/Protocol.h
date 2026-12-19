@@ -32,22 +32,22 @@ public:
     u8 m_unk61[7]; ///< 0x61
 
     s64 EndPointDisconnected(nn::nex::EndPoint *a0);
-    s64 FaultDetected(nn::nex::EndPoint *a0, unsigned int a1);
+    s64 FaultDetected(nn::nex::EndPoint *a0, u32 a1);
     s64 Clone() const;
     static s64 IsCloneable();
-    s64 ExtractProtocolKey(nn::nex::Message *a0, nn::nex::Protocol::_Command &a1, unsigned short &a2);
+    s64 ExtractProtocolKey(nn::nex::Message *a0, nn::nex::Protocol::_Command &a1, u16 &a2);
     s64 ExtractCallOutcome(nn::nex::Message *a0, nn::nex::qResult *a1);
-    void SetProtocolID(unsigned short a0);
-    s64 RegisterCallContext(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);
-    s64 AddMethodID(nn::nex::Message *a0, unsigned int a1);
-    s64 FlagIsSet(unsigned int a0) const;
-    s64 ExtractMethodID(nn::nex::Message *a0);
-    void SetFlag(unsigned int a0);
+    void SetProtocolID(u16 a0);
+    s32 RegisterCallContext(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);
+    s64 AddMethodID(nn::nex::Message *a0, u32 a1);
+    s32 FlagIsSet(u32 a0) const;
+    s32 ExtractMethodID(nn::nex::Message *a0);
+    void SetFlag(u32 a0);
     s64 BeginInitialization();
     s64 BeginTermination();
-    s64 ExtractCallContextID(nn::nex::Message *a0);
-    s64 AddCallResponse(nn::nex::Message *a0, nn::nex::CallProtocolMethodOperation *a1, unsigned int a2, nn::nex::Message const&a3);
-    s64 AddProtocolKey(nn::nex::Message *a0, nn::nex::Protocol::_Command a1, unsigned short a2);
+    s32 ExtractCallContextID(nn::nex::Message *a0);
+    s64 AddCallResponse(nn::nex::Message *a0, nn::nex::CallProtocolMethodOperation *a1, u32 a2, nn::nex::Message const&a3);
+    s64 AddProtocolKey(nn::nex::Message *a0, nn::nex::Protocol::_Command a1, u16 a2);
     void SetOutgoingConnection(nn::nex::EndPoint *a0);
 };
 } }

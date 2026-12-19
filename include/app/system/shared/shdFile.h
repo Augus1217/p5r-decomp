@@ -33,10 +33,10 @@ OFFSET_ASSERT(SHDFILE, words, 148);
 extern "C" {
 #endif
 SHDFILE *shdReqFileReadWrap(u64 a0, u64 a1, u64 a2, u64 a3);
-s64 shdSyncFileRead(SHDFILE *a0);
+s32 shdSyncFileRead(SHDFILE *a0);
 s64 shdFileFree(SHDFILE *a0);
 s64 itfMesManagerGetFileData(SHDFILE *a0);
-s64 itfMesManagerGetFileSize(SHDFILE *a0);
+s32 itfMesManagerGetFileSize(SHDFILE *a0);
 #ifdef __cplusplus
 }
 #endif

@@ -6,7 +6,7 @@
 /// Size 0x50.
 typedef struct fldFadeObj_tag
 {
-    u8 unk0[2]; ///< 0x0
+    s16 state; ///< 0x0
     s16 phase; ///< 0x2
     s16 mode; ///< 0x4
     s16 fadeState; ///< 0x6
@@ -26,7 +26,7 @@ typedef struct fldFadeObj_tag
     s64 pNameRef; ///< 0x48
 } fldFadeObj;
 SIZE_ASSERT(fldFadeObj, 80);
-OFFSET_ASSERT(fldFadeObj, unk0, 0);
+OFFSET_ASSERT(fldFadeObj, state, 0);
 OFFSET_ASSERT(fldFadeObj, phase, 2);
 OFFSET_ASSERT(fldFadeObj, mode, 4);
 OFFSET_ASSERT(fldFadeObj, fadeState, 6);
@@ -104,7 +104,8 @@ typedef struct fldWipeTexture_tag
     s64 pHandle; ///< 0x18
     u8 unk20[384]; ///< 0x20
     s32 pathIdx; ///< 0x1A0
-    u8 unk1a4[142]; ///< 0x1A4
+    u8 unk1a4[140]; ///< 0x1A4
+    s16 flags; ///< 0x230
     u8 pad_232[6]; ///< 0x232
 } fldWipeTexture;
 SIZE_ASSERT(fldWipeTexture, 568);
@@ -115,6 +116,7 @@ OFFSET_ASSERT(fldWipeTexture, pHandle, 24);
 OFFSET_ASSERT(fldWipeTexture, unk20, 32);
 OFFSET_ASSERT(fldWipeTexture, pathIdx, 416);
 OFFSET_ASSERT(fldWipeTexture, unk1a4, 420);
+OFFSET_ASSERT(fldWipeTexture, flags, 560);
 
 #ifdef __cplusplus
 extern "C" {
@@ -128,11 +130,11 @@ void fldObjRelease(fldPanelMeshSlot *a0);
 bool fldObjIsDone(fldFlagDoneObj *a0);
 s64 fldRenderStateSetup(void);
 void fldScreenTextureDraw_1(gfdTexture *a0);
-s64 fldWipeTextureWorkSize(void);
+s32 fldWipeTextureWorkSize(void);
 gfdTexture *fldWipeTextureCreate_0(fldWipeTexture *a0);
 gfdTexture *fldWipeTextureCreateAlt(fldWipeTexture *a0);
 gfdTexture *fldWipeTextureCreateNoBlank(fldWipeTexture *a0);
-s64 fldSpritePrepare(fldSprite *a0);
+s32 fldSpritePrepare(fldSprite *a0);
 s64 fldObjInit(fldTaskObj *a0);
 #ifdef __cplusplus
 }

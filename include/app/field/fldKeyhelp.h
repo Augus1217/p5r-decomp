@@ -43,9 +43,9 @@ OFFSET_ASSERT(fldFadeRender_t, unk1e8, 488);
 extern "C" {
 #endif
 void fldKeyhelpCreate(void);
-s64 fldPanelKeyHelpDraw(gfdTask *a1, f32 a1_);
+s64 fldPanelKeyHelpDraw(gfdTask *a1, f32 a2);
 s64 fldLmapFreeSub(gfdTask *a0);
-s64 fldKeyhelpIsActive(void);
+s32 fldKeyhelpIsActive(void);
 gfdTask *fldKeyhelpFind(void);
 void fldKeyhelpSetFade(bool enable);
 void fldKeyhelpSetFadeHold(bool enable);
@@ -56,7 +56,7 @@ void fldKeyhelpInitSlots(s16 mask);
 void fldKeyhelpSetSlots(s32 mask, bool set);
 gfdTask *fldKeyhelpPickSlot(s16 buttons, void **ppHandle);
 void fldFadeRender(s64 a0, fldFadeRender_t *a1);
-void fldKeyHelpRender(s64 a1, s64 a1_, s64 a3, s64 a4, f32 a5);
+void fldKeyHelpRender(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5);
 #ifdef __cplusplus
 }
 #endif

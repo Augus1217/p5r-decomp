@@ -42,7 +42,7 @@ public:
     s64 m_activeCount; ///< 0x88
     s64 m_timeout; ///< 0x90
     s64 m_pJob; ///< 0x98
-    u8 m_unka0[8]; ///< 0xA0
+    s64 m_callContext; ///< 0xA0
     s32 m_retryLimit; ///< 0xA8
     u8 m_unkac[8]; ///< 0xAC
     s32 m_state; ///< 0xB4
@@ -69,26 +69,26 @@ public:
     s64 m_timerHead; ///< 0x1B8
     s64 m_pTimer; ///< 0x1C0
 
-    s64 PrepareNATTraversal(nn::nex::StationURL a0);
-    s64 GetProbeFailed(nn::nex::StationURL const&a0);
-    s64 GetUpdatedURL(nn::nex::StationURL const&a0, nn::nex::StationURL *a1);
-    s64 ReceiveMessage(nn::nex::StationURL const&a0, unsigned char const*a1, unsigned long a2);
+    s32 PrepareNATTraversal(nn::nex::StationURL a0);
+    s32 GetProbeFailed(nn::nex::StationURL const&a0);
+    s32 GetUpdatedURL(nn::nex::StationURL const&a0, nn::nex::StationURL *a1);
+    s64 ReceiveMessage(nn::nex::StationURL const&a0, u8 const*a1, u64 a2);
     ~NATTraversalEngine();
     s64 StartSendProbe(nn::nex::StationURL const&a0);
-    s64 SendProbe(nn::nex::NATTraversalEngine::Msg a0, nn::nex::StationURL const&a1, nn::nex::Time a2, unsigned char a3);
-    s64 GetCIDPingTime(unsigned int a0);
-    s64 GetNATTraversalResult(unsigned int a0);
+    s64 SendProbe(nn::nex::NATTraversalEngine::Msg a0, nn::nex::StationURL const&a1, nn::nex::Time a2, u8 a3);
+    s32 GetCIDPingTime(u32 a0);
+    s32 GetNATTraversalResult(u32 a0);
     u64 SendProbes();
     u64 StopProbes();
-    s64 CanUseRelay(nn::nex::StationURL const&a0, bool a1) const;
-    s64 GetNumOfMaxProbes();
+    s32 CanUseRelay(nn::nex::StationURL const&a0, bool a1) const;
+    s32 GetNumOfMaxProbes();
     s64 SendDummyPacket(nn::nex::InetAddress const&a0);
     u64 SendProbeRequests();
-    s64 SendDummyPacket(nn::nex::StationURL const&a0, unsigned char a1);
+    s64 SendDummyPacket(nn::nex::StationURL const&a0, u8 a1);
     s64 CheckPortAndRelay(nn::nex::qList<nn::nex::StationURL> const&a0, nn::nex::StationURL const&a1);
     u64 TimeoutProbeRequest(nn::nex::Time const&a0);
     void Execute();
-    void SendDummyPacket(unsigned char a0);
+    void SendDummyPacket(u8 a0);
     s64 RegisterRelay(nn::nex::NATRelayInterface *a0);
     s64 UnregisterRelay();
     s64 RegisterEcho(nn::nex::NATEchoInterface *a0);
@@ -118,7 +118,7 @@ OFFSET_ASSERT(nn::nex::NATTraversalEngine, m_sendHead, 128);
 OFFSET_ASSERT(nn::nex::NATTraversalEngine, m_activeCount, 136);
 OFFSET_ASSERT(nn::nex::NATTraversalEngine, m_timeout, 144);
 OFFSET_ASSERT(nn::nex::NATTraversalEngine, m_pJob, 152);
-OFFSET_ASSERT(nn::nex::NATTraversalEngine, m_unka0, 160);
+OFFSET_ASSERT(nn::nex::NATTraversalEngine, m_callContext, 160);
 OFFSET_ASSERT(nn::nex::NATTraversalEngine, m_retryLimit, 168);
 OFFSET_ASSERT(nn::nex::NATTraversalEngine, m_unkac, 172);
 OFFSET_ASSERT(nn::nex::NATTraversalEngine, m_state, 180);
@@ -175,7 +175,7 @@ public:
 
     s64 Update(nn::nex::StationURL const&a0, nn::nex::Time a1);
     ~URLProbe();
-    URLProbe(nn::nex::StationURL const&a0, int a1, int a2, unsigned int a3);
+    URLProbe(nn::nex::StationURL const&a0, s32 a1, s32 a2, u32 a3);
 };
 } }
 SIZE_ASSERT(nn::nex::URLProbe, 144);

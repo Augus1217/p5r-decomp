@@ -8,12 +8,12 @@ typedef struct fldVec2Dir_tag
 {
     f32 x; ///< 0x0
     f32 y; ///< 0x4
-    u8 unk8[8]; ///< 0x8
+    f32 offset[2]; ///< 0x8
 } fldVec2Dir;
 SIZE_ASSERT(fldVec2Dir, 16);
 OFFSET_ASSERT(fldVec2Dir, x, 0);
 OFFSET_ASSERT(fldVec2Dir, y, 4);
-OFFSET_ASSERT(fldVec2Dir, unk8, 8);
+OFFSET_ASSERT(fldVec2Dir, offset, 8);
 
 /// Size 0x38.
 typedef struct itfCallbackNode_tag
@@ -80,9 +80,9 @@ extern "C" {
 #endif
 void shdOtInit(u32 otPacketMax0, u32 otPacketMax1);
 void shdOtRelease(void);
-shdOtAllocatePacket_ret_t *shdOtAllocatePacket(s64 a1, s64 a1_, s64 a3, s64 a4);
+shdOtAllocatePacket_ret_t *shdOtAllocatePacket(s64 a1, s64 a2, s64 a3, s64 a4);
 void shdOtClear(shdOt_t *ot, s32 n);
-s64 shdOtLink(void *a1, void *a1_);
+s64 shdOtLink(void *a1, void *a2);
 void itfCallbackListRun(itfCallbackNode *head);
 f32 *itfVec2Normalize(fldVec2Dir *out, fldVec2Dir *in);
 f32 *itfVec3Normalize(itfMsgRect *a0, itfVec3 *a1);

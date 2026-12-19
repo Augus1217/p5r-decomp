@@ -35,9 +35,9 @@ public:
     u8 m_unkdc[4]; ///< 0xDC
     s64 m_pOwner; ///< 0xE0
 
-    TransportBufferSet(nn::nex::TransportBuffer *a0, int a1);
+    TransportBufferSet(nn::nex::TransportBuffer *a0, s32 a1);
     s64 ClearList_(nn::nex::qReservedQueue<nn::nex::TransportBufferSet::TransportBufferInfo *>&a0);
-    s64 Pop(nn::nex::Buffer *a0, nn::nex::InetAddress *a1);
+    s32 Pop(nn::nex::Buffer *a0, nn::nex::InetAddress *a1);
     u64 Push(nn::nex::Buffer *a0, nn::nex::InetAddress const&a1);
 };
 } }

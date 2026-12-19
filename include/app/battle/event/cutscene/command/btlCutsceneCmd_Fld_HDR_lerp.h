@@ -15,7 +15,8 @@ public:
     u8 m_unk1c[8]; ///< 0x1C
     u8 m_Flags; ///< 0x24
     u8 m_Options; ///< 0x25
-    u8 m_unk26[62]; ///< 0x26
+    u8 m_unk26[58]; ///< 0x26
+    f32 m_fBase; ///< 0x60
     f32 m_fFrom; ///< 0x64
     s32 m_Start; ///< 0x68
     u8 m_unk6c[4]; ///< 0x6C
@@ -31,7 +32,7 @@ public:
     virtual s64 Load();
     virtual s64 IsReady();
     virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     virtual s64 AfterRun();
     virtual s64 CutsceneCmd_Base_Run();
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
@@ -53,6 +54,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_HDR_lerp, m_unk1c, 28);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_HDR_lerp, m_Flags, 36);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_HDR_lerp, m_Options, 37);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_HDR_lerp, m_unk26, 38);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_HDR_lerp, m_fBase, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_HDR_lerp, m_fFrom, 100);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_HDR_lerp, m_Start, 104);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_HDR_lerp, m_unk6c, 108);

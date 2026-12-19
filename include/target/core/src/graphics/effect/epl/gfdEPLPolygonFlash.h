@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 
 /// Size 0xA0.
 typedef struct gfdEPLBoardEmitter_tag
@@ -67,9 +68,13 @@ typedef struct gfdEPLPolygonFlashCylinderLoadData_tag
     s32 flags; ///< 0x90
     u8 unk94[4]; ///< 0x94
     s32 mode; ///< 0x98
-    u8 unk9c[188]; ///< 0x9C
+    u8 unk9c[64]; ///< 0x9C
+    gfdCurve4 radiusCurve; ///< 0xDC
+    gfdRange angleRange; ///< 0x140
+    gfdRange sizeRange; ///< 0x148
+    gfdRange alphaRange; ///< 0x150
     f32 radius; ///< 0x158
-    u8 unk15c[8]; ///< 0x15C
+    gfdRange offsetRange; ///< 0x15C
     f32 height; ///< 0x164
     s32 numSegs; ///< 0x168
     u8 unk16c[4]; ///< 0x16C
@@ -82,8 +87,12 @@ OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, flags, 144);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, unk94, 148);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, mode, 152);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, unk9c, 156);
+OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, radiusCurve, 220);
+OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, angleRange, 320);
+OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, sizeRange, 328);
+OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, alphaRange, 336);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, radius, 344);
-OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, unk15c, 348);
+OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, offsetRange, 348);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, height, 356);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, numSegs, 360);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, unk16c, 364);
@@ -91,17 +100,29 @@ OFFSET_ASSERT(gfdEPLPolygonFlashCylinderLoadData, unk16c, 364);
 /// Size 0x170.
 typedef struct gfdEPLPolygonFlashCylinderSaveData_tag
 {
-    u8 unk0[344]; ///< 0x0
+    u8 unk0[136]; ///< 0x0
+    gfdCurve pointCurve; ///< 0x88
+    u8 unka0[60]; ///< 0xA0
+    gfdCurve4 radiusCurve; ///< 0xDC
+    gfdRange angleRange; ///< 0x140
+    gfdRange sizeRange; ///< 0x148
+    gfdRange alphaRange; ///< 0x150
     f32 radius; ///< 0x158
-    u8 unk15c[8]; ///< 0x15C
+    gfdRange offsetRange; ///< 0x15C
     f32 height; ///< 0x164
     s32 numSegs; ///< 0x168
     u8 unk16c[4]; ///< 0x16C
 } gfdEPLPolygonFlashCylinderSaveData;
 SIZE_ASSERT(gfdEPLPolygonFlashCylinderSaveData, 368);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, pointCurve, 136);
+OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, unka0, 160);
+OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, radiusCurve, 220);
+OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, angleRange, 320);
+OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, sizeRange, 328);
+OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, alphaRange, 336);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, radius, 344);
-OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, unk15c, 348);
+OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, offsetRange, 348);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, height, 356);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, numSegs, 360);
 OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, unk16c, 364);
@@ -109,23 +130,39 @@ OFFSET_ASSERT(gfdEPLPolygonFlashCylinderSaveData, unk16c, 364);
 /// Size 0x15C.
 typedef struct gfdEPLPolygonFlashParamsOut_tag
 {
-    u8 unk0[304]; ///< 0x0
+    u8 unk0[136]; ///< 0x0
+    gfdCurve curveA; ///< 0x88
+    u8 unka0[60]; ///< 0xA0
+    gfdCurve curveB; ///< 0xDC
+    u8 unkf4[60]; ///< 0xF4
     s32 numPoints; ///< 0x130
     s32 numSegs; ///< 0x134
-    u8 unk138[32]; ///< 0x138
+    gfdRange rangeA; ///< 0x138
+    gfdRange rangeB; ///< 0x140
+    gfdRange rangeC; ///< 0x148
+    gfdRange rangeD; ///< 0x150
     f32 scale; ///< 0x158
 } gfdEPLPolygonFlashParamsOut;
 SIZE_ASSERT(gfdEPLPolygonFlashParamsOut, 348);
 OFFSET_ASSERT(gfdEPLPolygonFlashParamsOut, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonFlashParamsOut, curveA, 136);
+OFFSET_ASSERT(gfdEPLPolygonFlashParamsOut, unka0, 160);
+OFFSET_ASSERT(gfdEPLPolygonFlashParamsOut, curveB, 220);
+OFFSET_ASSERT(gfdEPLPolygonFlashParamsOut, unkf4, 244);
 OFFSET_ASSERT(gfdEPLPolygonFlashParamsOut, numPoints, 304);
 OFFSET_ASSERT(gfdEPLPolygonFlashParamsOut, numSegs, 308);
-OFFSET_ASSERT(gfdEPLPolygonFlashParamsOut, unk138, 312);
+OFFSET_ASSERT(gfdEPLPolygonFlashParamsOut, rangeA, 312);
+OFFSET_ASSERT(gfdEPLPolygonFlashParamsOut, rangeB, 320);
+OFFSET_ASSERT(gfdEPLPolygonFlashParamsOut, rangeC, 328);
+OFFSET_ASSERT(gfdEPLPolygonFlashParamsOut, rangeD, 336);
 OFFSET_ASSERT(gfdEPLPolygonFlashParamsOut, scale, 344);
 
 /// Size 0x15C.
 typedef struct gfdEPLPolygonFlashParams_tag
 {
-    u8 unk0[220]; ///< 0x0
+    u8 unk0[136]; ///< 0x0
+    gfdCurve curveA; ///< 0x88
+    u8 unka0[60]; ///< 0xA0
     s16 curve; ///< 0xDC
     u8 unkde[6]; ///< 0xDE
     s32 mode; ///< 0xE4
@@ -134,11 +171,16 @@ typedef struct gfdEPLPolygonFlashParams_tag
     u8 unkf0[64]; ///< 0xF0
     s32 numPoints; ///< 0x130
     s32 numSegs; ///< 0x134
-    u8 unk138[32]; ///< 0x138
+    gfdRange rangeA; ///< 0x138
+    gfdRange rangeB; ///< 0x140
+    gfdRange rangeC; ///< 0x148
+    gfdRange rangeD; ///< 0x150
     f32 scale; ///< 0x158
 } gfdEPLPolygonFlashParams;
 SIZE_ASSERT(gfdEPLPolygonFlashParams, 348);
 OFFSET_ASSERT(gfdEPLPolygonFlashParams, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonFlashParams, curveA, 136);
+OFFSET_ASSERT(gfdEPLPolygonFlashParams, unka0, 160);
 OFFSET_ASSERT(gfdEPLPolygonFlashParams, curve, 220);
 OFFSET_ASSERT(gfdEPLPolygonFlashParams, unkde, 222);
 OFFSET_ASSERT(gfdEPLPolygonFlashParams, mode, 228);
@@ -147,27 +189,46 @@ OFFSET_ASSERT(gfdEPLPolygonFlashParams, flags, 236);
 OFFSET_ASSERT(gfdEPLPolygonFlashParams, unkf0, 240);
 OFFSET_ASSERT(gfdEPLPolygonFlashParams, numPoints, 304);
 OFFSET_ASSERT(gfdEPLPolygonFlashParams, numSegs, 308);
-OFFSET_ASSERT(gfdEPLPolygonFlashParams, unk138, 312);
+OFFSET_ASSERT(gfdEPLPolygonFlashParams, rangeA, 312);
+OFFSET_ASSERT(gfdEPLPolygonFlashParams, rangeB, 320);
+OFFSET_ASSERT(gfdEPLPolygonFlashParams, rangeC, 328);
+OFFSET_ASSERT(gfdEPLPolygonFlashParams, rangeD, 336);
 OFFSET_ASSERT(gfdEPLPolygonFlashParams, scale, 344);
 
 /// Size 0x178.
 typedef struct gfdEPLPolygonFlashRangeParamsOut_tag
 {
-    u8 unk0[372]; ///< 0x0
+    u8 unk0[340]; ///< 0x0
+    gfdRange rangeA; ///< 0x154
+    gfdRange rangeB; ///< 0x15C
+    gfdRange rangeC; ///< 0x164
+    gfdRange rangeD; ///< 0x16C
     f32 range; ///< 0x174
 } gfdEPLPolygonFlashRangeParamsOut;
 SIZE_ASSERT(gfdEPLPolygonFlashRangeParamsOut, 376);
 OFFSET_ASSERT(gfdEPLPolygonFlashRangeParamsOut, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonFlashRangeParamsOut, rangeA, 340);
+OFFSET_ASSERT(gfdEPLPolygonFlashRangeParamsOut, rangeB, 348);
+OFFSET_ASSERT(gfdEPLPolygonFlashRangeParamsOut, rangeC, 356);
+OFFSET_ASSERT(gfdEPLPolygonFlashRangeParamsOut, rangeD, 364);
 OFFSET_ASSERT(gfdEPLPolygonFlashRangeParamsOut, range, 372);
 
 /// Size 0x178.
 typedef struct gfdEPLPolygonFlashRangeParams_tag
 {
-    u8 unk0[372]; ///< 0x0
+    u8 unk0[340]; ///< 0x0
+    gfdRange rangeA; ///< 0x154
+    gfdRange rangeB; ///< 0x15C
+    gfdRange rangeC; ///< 0x164
+    gfdRange rangeD; ///< 0x16C
     f32 range; ///< 0x174
 } gfdEPLPolygonFlashRangeParams;
 SIZE_ASSERT(gfdEPLPolygonFlashRangeParams, 376);
 OFFSET_ASSERT(gfdEPLPolygonFlashRangeParams, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonFlashRangeParams, rangeA, 340);
+OFFSET_ASSERT(gfdEPLPolygonFlashRangeParams, rangeB, 348);
+OFFSET_ASSERT(gfdEPLPolygonFlashRangeParams, rangeC, 356);
+OFFSET_ASSERT(gfdEPLPolygonFlashRangeParams, rangeD, 364);
 OFFSET_ASSERT(gfdEPLPolygonFlashRangeParams, range, 372);
 
 /// Size 0x88.
@@ -282,7 +343,7 @@ s64 gfdEPLPolygonFlashParamsStreamWrite(gfdStream *a0, gfdEPLPolygonFlashParamsO
 void gfdEPLBoardInit(gfdEPLBoardEmitter *a0, gfdEPLBoardParam *a1, u32 a2, f32 a3);
 void gfdEPLPolygonFlashCylinderStreamRead(gfdStream *pStream, gfdEPLPolygonFlashCylinderLoadData *a1);
 s32 gfdEPLPolygonFlashCylinderStreamWrite(gfdStream *pStream, gfdEPLPolygonFlashCylinderSaveData *a1);
-s64 gfdEPLPolygonFlashCreate(s64 a1, s64 a1_);
+s64 gfdEPLPolygonFlashCreate(s64 a1, s64 a2);
 gfdEPLPolygonFlash *gfdEPLPolygonFlashAlloc(u32 type, gfdEPLPolygonFlashSetup *a1);
 s64 gfdEPLPolygonFlashRelease(gfdEPLPolygonFlash *a0);
 gfdEPLPolygonFlash *gfdEPLPolygonFlashClone(gfdEPLPolygonFlash *pSrc);

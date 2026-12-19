@@ -18,7 +18,7 @@ public:
     Watermark();
     u64 SetName(char const*a0);
     ~Watermark();
-    void Update(long a0);
+    void Update(s64 a0);
     static s64 Cleanup();
 };
 } } }

@@ -19,10 +19,10 @@ public:
     u8 m_isSent; ///< 0x64
     u8 m_unk65[3]; ///< 0x65
 
-    s64 Startup();
+    s32 Startup();
     s64 SendDestroyResponse();
     s64 CleanupMeshStatus();
-    static s64 ClearResponseFlag(unsigned long a0);
+    static s64 ClearResponseFlag(u64 a0);
 };
 } } }
 SIZE_ASSERT(nn::pia::session::ProcessDestroyMeshJob, 104);

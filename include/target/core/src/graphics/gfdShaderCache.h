@@ -35,7 +35,7 @@ typedef struct gfdShaderCacheNode_tag
     s64 pDeviceObj; ///< 0x0
     s64 pEntry; ///< 0x8
     s64 pNext; ///< 0x10
-    u8 unk18[4]; ///< 0x18
+    s32 refCount; ///< 0x18
     s16 key; ///< 0x1C
     u8 unk1e[2]; ///< 0x1E
 } gfdShaderCacheNode;
@@ -43,7 +43,7 @@ SIZE_ASSERT(gfdShaderCacheNode, 32);
 OFFSET_ASSERT(gfdShaderCacheNode, pDeviceObj, 0);
 OFFSET_ASSERT(gfdShaderCacheNode, pEntry, 8);
 OFFSET_ASSERT(gfdShaderCacheNode, pNext, 16);
-OFFSET_ASSERT(gfdShaderCacheNode, unk18, 24);
+OFFSET_ASSERT(gfdShaderCacheNode, refCount, 24);
 OFFSET_ASSERT(gfdShaderCacheNode, key, 28);
 OFFSET_ASSERT(gfdShaderCacheNode, unk1e, 30);
 
@@ -53,7 +53,7 @@ extern "C" {
 gfdShaderCacheNode *gfdShaderCacheNodeCreate(s16 *key, s64 source, s32 flags);
 void gfdShaderCacheNodeRelease(gfdShaderCacheNode *node, s32 delayFrame);
 s64 *gfdXorBufferCreate(void *a0, u32 a1);
-u32 gfdShaderKeyHash(s32 *a1, gfdShaderID *a1_, u32 *a3, u32 a4);
+u32 gfdShaderKeyHash(s32 *a1, gfdShaderID *a2, u32 *a3, u32 a4);
 void gfdDeviceShaderVertexRelease(gfdDeferredJobNode *a0);
 void gfdXorBufferFree(s64 *buffer);
 s64 gfdShaderCacheLoadFiles(void);

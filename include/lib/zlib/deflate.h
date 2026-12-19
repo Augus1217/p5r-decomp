@@ -38,7 +38,10 @@ struct deflate_state
     s32 max_lazy_match; ///< 0xC0
     u8 m_unkc4[4]; ///< 0xC4
     s32 strategy; ///< 0xC8
-    u8 m_unkcc[5684]; ///< 0xCC
+    s32 field_cc; ///< 0xCC
+    s32 field_d0; ///< 0xD0
+    u8 m_unkd4[2764]; ///< 0xD4
+    s16 heap[1456]; ///< 0xBA0
     s64 l_buf; ///< 0x1700
     s32 lit_bufsize; ///< 0x1708
     s32 last_lit; ///< 0x170C
@@ -84,7 +87,10 @@ OFFSET_ASSERT(deflate_state, maxChainLength, 188);
 OFFSET_ASSERT(deflate_state, max_lazy_match, 192);
 OFFSET_ASSERT(deflate_state, m_unkc4, 196);
 OFFSET_ASSERT(deflate_state, strategy, 200);
-OFFSET_ASSERT(deflate_state, m_unkcc, 204);
+OFFSET_ASSERT(deflate_state, field_cc, 204);
+OFFSET_ASSERT(deflate_state, field_d0, 208);
+OFFSET_ASSERT(deflate_state, m_unkd4, 212);
+OFFSET_ASSERT(deflate_state, heap, 2976);
 OFFSET_ASSERT(deflate_state, l_buf, 5888);
 OFFSET_ASSERT(deflate_state, lit_bufsize, 5896);
 OFFSET_ASSERT(deflate_state, last_lit, 5900);

@@ -65,12 +65,12 @@ public:
     virtual void CreateFormationFilename(char *fileName, btl::Package *pkg);
     virtual void PhaseBeginning(btl::Package *a0);
     virtual void PhaseEnding(btl::Package *a0);
-    virtual void PhaseUpdate(btl::Package *pkg, float dt);
+    virtual void PhaseUpdate(btl::Package *pkg, f32 dt);
     virtual s64 vf13();
     virtual s64 PhaseBeginning_14();
     virtual void ActionStandby();
     virtual s64 NopInit();
-    virtual s64 Load(long a0, btlPackageLoadView *a1, btlBossActionLoadParam *a2);
+    virtual s64 Load(s64 a0, btlPackageLoadView *a1, btlBossActionLoadParam *a2);
     virtual s64 IsReadyPackage(btl::Package *a0);
     virtual void Update(btl::Package *a0, btlBossActionParam *a1);
     virtual s64 NopFinish();
@@ -79,7 +79,7 @@ public:
     virtual void ActionEndTurn(btl::Package *a0, btlBossActionParam *a1);
     virtual s64 ActionEndTurnCheck(btl::Package *a0);
     virtual s64 ActionDispatch();
-    virtual void PhaseBeginningRestore(long a0, btlBossActionData *a1);
+    virtual void PhaseBeginningRestore(s64 a0, btlBossActionData *a1);
     virtual s64 Finalize();
     virtual bool ApplyStage();
     virtual s64 ActionStandby_29();
@@ -102,8 +102,8 @@ public:
     virtual s64 CreateSkillBEDEffectAndSEFilename();
     virtual s64 IsLookingTargetOnCommandview();
     virtual s64 UnitUpdateControl();
-    virtual s64 IsSwitchToChantSkillExtensionAnimation(long a0, btlAISelectAnchor *a1);
-    virtual s64 IsChangeSkillExtensionAnimation(long a0, btlActionUnitView *a1);
+    virtual s64 IsSwitchToChantSkillExtensionAnimation(s64 a0, btlAISelectAnchor *a1);
+    virtual s64 IsChangeSkillExtensionAnimation(s64 a0, btlActionUnitView *a1);
     virtual s64 ChangeSkillExtensionAnimation();
     virtual s64 IsShowChantEffect();
     virtual f64 GetSkillShotTiming();
@@ -501,7 +501,9 @@ typedef struct btlPackageEndTurnView_tag
     s32 state; ///< 0xC
     u8 unk10[8]; ///< 0x10
     btlBossRefListNode *pRefNode; ///< 0x18
-    u8 unk20[160]; ///< 0x20
+    u8 unk20[32]; ///< 0x20
+    btl::event::Script *pScript; ///< 0x40
+    u8 unk48[120]; ///< 0x48
     btlSmartPointerNode *pSmartPtr; ///< 0xC0
     btl::Gui *pGui; ///< 0xC8
     u8 unkd0[96]; ///< 0xD0
@@ -513,6 +515,8 @@ OFFSET_ASSERT(btlPackageEndTurnView, state, 12);
 OFFSET_ASSERT(btlPackageEndTurnView, unk10, 16);
 OFFSET_ASSERT(btlPackageEndTurnView, pRefNode, 24);
 OFFSET_ASSERT(btlPackageEndTurnView, unk20, 32);
+OFFSET_ASSERT(btlPackageEndTurnView, pScript, 64);
+OFFSET_ASSERT(btlPackageEndTurnView, unk48, 72);
 OFFSET_ASSERT(btlPackageEndTurnView, pSmartPtr, 192);
 OFFSET_ASSERT(btlPackageEndTurnView, pGui, 200);
 OFFSET_ASSERT(btlPackageEndTurnView, unkd0, 208);

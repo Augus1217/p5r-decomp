@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldFSM.h"
 
 /// Size 0x670.
 typedef struct fldEnemyEscapeHost_tag
@@ -16,13 +17,15 @@ OFFSET_ASSERT(fldEnemyEscapeHost, pEscape, 1640);
 /// Size 0x6A0.
 typedef struct fldEnemyNormalWork_tag
 {
-    u8 unk0[1640]; ///< 0x0
+    u8 unk0[1592]; ///< 0x0
+    fldFSM_t fsm; ///< 0x638
     s64 pBase; ///< 0x668
     u8 unk670[40]; ///< 0x670
     s64 pLayout; ///< 0x698
 } fldEnemyNormalWork;
 SIZE_ASSERT(fldEnemyNormalWork, 1696);
 OFFSET_ASSERT(fldEnemyNormalWork, unk0, 0);
+OFFSET_ASSERT(fldEnemyNormalWork, fsm, 1592);
 OFFSET_ASSERT(fldEnemyNormalWork, pBase, 1640);
 OFFSET_ASSERT(fldEnemyNormalWork, unk670, 1648);
 OFFSET_ASSERT(fldEnemyNormalWork, pLayout, 1688);

@@ -170,7 +170,7 @@ public:
 
     virtual ~btDefaultCollisionConfiguration();
     btDefaultCollisionConfiguration(btDefaultCollisionConstructionInfo const&a0);
-    s64 getCollisionAlgorithmCreateFunc(int a0, int a1);
+    s64 getCollisionAlgorithmCreateFunc(s32 a0, s32 a1);
     s64 getPersistentManifoldPool();
     s64 getCollisionAlgorithmPool();
     s64 getStackAllocator();

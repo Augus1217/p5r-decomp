@@ -8,21 +8,21 @@ class EVENT_358
 {
 public:
     // layout unknown: no IDB struct
-    void ChangeSkillExtensionAnimation(btl::Package *a0, void *a1, unsigned short a2);
-    long double GetSkillShotTiming(btl::Package *a0, void *a1, unsigned short a2);
-    static s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, void *a3, unsigned short a4);
+    void ChangeSkillExtensionAnimation(btl::Package *a0, void *a1, u16 a2);
+    long double GetSkillShotTiming(btl::Package *a0, void *a1, u16 a2);
+    static s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, void *a3, u16 a4);
     static s64 IsEnabled();
-    s64 CalculateCamera(btl::Package *a0, void *a1, float a2);
-    s64 ModifyActionFlags(btl::Package *a0, void *a1, unsigned int a2);
-    static void UnitUpdateControl(btl::Package *a0, void *a1, float a2);
-    static s64 GetFormationData(void *a0, btl::Package *a1, short a2, unsigned short a3);
-    static s64 UpdateNode(float *a0, void *a1);
-    void AffectSkillEfficacy(btl::Package *a0, void *a1, void *a2, void *a3, int a4);
+    s64 CalculateCamera(btl::Package *a0, void *a1, f32 a2);
+    s64 ModifyActionFlags(btl::Package *a0, void *a1, u32 a2);
+    static void UnitUpdateControl(btl::Package *a0, void *a1, f32 a2);
+    static s64 GetFormationData(void *a0, btl::Package *a1, s16 a2, u16 a3);
+    static s64 UpdateNode(f32 *a0, void *a1);
+    void AffectSkillEfficacy(btl::Package *a0, void *a1, void *a2, void *a3, s32 a4);
     static s64 PlayInfoSupport_Command(btl::Package *a0, void *a1);
     static s64 IsSupported();
     static s64 FiberEntry(void *a0);
     static s64 GetBgmId();
-    void Update(btl::Package *a0, float a1);
+    void Update(btl::Package *a0, f32 a1);
     bool IsBossUnit(void *a0);
     datUnit **IsAttendantUnit(void *a0);
     void CreateCutscene(btl::Package *a0);
@@ -234,6 +234,14 @@ OFFSET_ASSERT(btlActionViewSkillShot, pAnimation, 48);
 OFFSET_ASSERT(btlActionViewSkillShot, unk38, 56);
 OFFSET_ASSERT(btlActionViewSkillShot, unk70, 112);
 
+/// Size 0x8.
+class btlCameraMarker_tag
+{
+public:
+    virtual ~btlCameraMarker_tag();
+};
+SIZE_ASSERT(btlCameraMarker, 8);
+
 /// Size 0x1F8.
 typedef struct btlEfficacyTargetView_tag
 {
@@ -319,7 +327,9 @@ OFFSET_ASSERT(btlPackageEfficacyView, pTargetView, 1088);
 /// Size 0x340.
 typedef struct btlPackageGfwCameraView_tag
 {
-    u8 unk0[56]; ///< 0x0
+    u8 unk0[40]; ///< 0x0
+    btlCameraMarker cameraMarker; ///< 0x28
+    u8 unk30[8]; ///< 0x30
     s64 pCameraLinkOuter; ///< 0x38
     s64 pSmartPtrNode; ///< 0x40
     u8 unk48[144]; ///< 0x48
@@ -333,6 +343,8 @@ typedef struct btlPackageGfwCameraView_tag
 } btlPackageGfwCameraView;
 SIZE_ASSERT(btlPackageGfwCameraView, 832);
 OFFSET_ASSERT(btlPackageGfwCameraView, unk0, 0);
+OFFSET_ASSERT(btlPackageGfwCameraView, cameraMarker, 40);
+OFFSET_ASSERT(btlPackageGfwCameraView, unk30, 48);
 OFFSET_ASSERT(btlPackageGfwCameraView, pCameraLinkOuter, 56);
 OFFSET_ASSERT(btlPackageGfwCameraView, pSmartPtrNode, 64);
 OFFSET_ASSERT(btlPackageGfwCameraView, unk48, 72);

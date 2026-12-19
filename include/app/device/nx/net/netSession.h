@@ -32,7 +32,7 @@ s64 netSessionFree(u64 *a1);
 s64 netSessionRelease(u64 *a1);
 s64 netPiaMemberDestroy(s64 a1);
 s64 netPiaMemberDelete(void *a1);
-s64 netSessionStart(s32 a1, appNetStartParam *a1_);
+s64 netSessionStart(s32 a1, appNetStartParam *a2);
 s64 netSessionForwardUpdate(void);
 s32 netSessionStartConnect(s32 a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s32 a6, s32 a7);
 s64 netSessionGetStatus(void);

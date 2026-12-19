@@ -19,7 +19,7 @@ public:
     virtual s64 BossIsActive();
     virtual s64 NopEnter();
     virtual void Initialize(btlBossStartParam *a0);
-    virtual s64 SortOrder(long a0, btlBossUnitList *a1);
+    virtual s64 SortOrder(s64 a0, btlBossUnitList *a1);
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
     virtual void CreateFormationFilename(char *a0, btl::Package *a1);

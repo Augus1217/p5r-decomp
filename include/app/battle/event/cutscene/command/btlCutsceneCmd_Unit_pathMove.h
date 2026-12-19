@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAnimationPlayer.h"
-#include "app/battle/btlPackage_types.h"
+#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlAction_types.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Path.h"
 
 namespace btl { namespace event { 
@@ -32,7 +32,7 @@ public:
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_pathMove();
     btl::btlCurve *Load();
-    void Run(btl::event::CutsceneCmdPackage *a0, float a3);
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a3);
     virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);
 };
 } }

@@ -2,8 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlPackage_types.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/gui/btlGuiCommandPanel.h"
 
 namespace btl { 
@@ -27,7 +26,10 @@ public:
     f32 m_Time; ///< 0x3C
     f32 m_Velocity; ///< 0x40
     s32 m_Radius; ///< 0x44
-    u8 m_unk48[1580]; ///< 0x48
+    u32 m_Count; ///< 0x48
+    u32 m_Total; ///< 0x4C
+    u8 m_unk50[480]; ///< 0x50
+    s32 m_CellTable[273]; ///< 0x230
     f32 m_Scale; ///< 0x674
     f32 m_Frame; ///< 0x678
     f32 m_Zoom; ///< 0x67C
@@ -66,15 +68,15 @@ public:
     u8 m_unk6f4[4]; ///< 0x6F4
 
     virtual ~TargetCursor();
-    void Update(btl::Package *a0, float a1);
-    s64 Render(btl::Package *a0, gfw::PointerList<> *a1, long a2, long a3, char a4);
+    void Update(btl::Package *a0, f32 a1);
+    s64 Render(btl::Package *a0, gfw::PointerList<> *a1, s64 a2, s64 a3, char a4);
     TargetCursor(char a0);
     void SetNeedleRand();
-    void SetType(unsigned int type);
-    void SetMode(int a0);
+    void SetType(u32 type);
+    void SetMode(s32 a0);
     void Reset();
-    void CircleRender(btl::Package *a0, gfw::Point2 *a1, gfw::Point2 *a2, float a3, float a4, float a5, int a6, int a7, int a8, bool a9, bool a10);
-    void RenderSparks(float a0, float a1, float a2, float a3, float a4, float a5, long a6, int a7, int a8, char a9);
+    void CircleRender(btl::Package *a0, gfw::Point2 *a1, gfw::Point2 *a2, f32 a3, f32 a4, f32 a5, s32 a6, s32 a7, s32 a8, bool a9, bool a10);
+    void RenderSparks(f32 a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5, s64 a6, s32 a7, s32 a8, char a9);
 };
 }
 SIZE_ASSERT(btl::TargetCursor, 1784);
@@ -94,7 +96,10 @@ OFFSET_ASSERT(btl::TargetCursor, m_Angle, 56);
 OFFSET_ASSERT(btl::TargetCursor, m_Time, 60);
 OFFSET_ASSERT(btl::TargetCursor, m_Velocity, 64);
 OFFSET_ASSERT(btl::TargetCursor, m_Radius, 68);
-OFFSET_ASSERT(btl::TargetCursor, m_unk48, 72);
+OFFSET_ASSERT(btl::TargetCursor, m_Count, 72);
+OFFSET_ASSERT(btl::TargetCursor, m_Total, 76);
+OFFSET_ASSERT(btl::TargetCursor, m_unk50, 80);
+OFFSET_ASSERT(btl::TargetCursor, m_CellTable, 560);
 OFFSET_ASSERT(btl::TargetCursor, m_Scale, 1652);
 OFFSET_ASSERT(btl::TargetCursor, m_Frame, 1656);
 OFFSET_ASSERT(btl::TargetCursor, m_Zoom, 1660);
@@ -190,7 +195,7 @@ public:
     btl::TargetSelect_EC_u m_Selection; ///< 0xEC
 
     virtual ~TargetSelect();
-    virtual s64 Update(btl::Package *pkg, float deltaTime);
+    virtual s64 Update(btl::Package *pkg, f32 deltaTime);
     virtual void Render(btl::Package *pkg);
     TargetSelect(gfw::SmartPointer<btl::Action> spAction);
     char CheckSiege(btl::Package *pkg);

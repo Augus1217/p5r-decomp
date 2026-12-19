@@ -12,13 +12,13 @@ public:
 
     s64 Initialize_Common();
     u64 Finalize(CriError &a0);
-    s64 IsLibraryInitialized();
+    s32 IsLibraryInitialized();
     s64 AttachSofdecDecoder(CriError &a0);
-    static u64 CalcMovieHandleWork(unsigned int a0, CriError &a1);
-    static s64 SetupMovieHandleWork(unsigned int a0, void *a1, unsigned int a2, CriError &a3);
+    static u64 CalcMovieHandleWork(u32 a0, CriError &a1);
+    static s64 SetupMovieHandleWork(u32 a0, void *a1, u32 a2, CriError &a3);
     s64 InitializeFrame32bitARGB();
-    static void SetDelayDestroySubmodules(int a0);
-    s64 SetDefaultDecryptionKey(unsigned long a0);
+    static void SetDelayDestroySubmodules(s32 a0);
+    s64 SetDefaultDecryptionKey(u64 a0);
 };
 SIZE_ASSERT(CriMv, 8);
 OFFSET_ASSERT(CriMv, state, 0);

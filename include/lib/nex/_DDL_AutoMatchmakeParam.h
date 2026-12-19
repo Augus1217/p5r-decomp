@@ -68,9 +68,10 @@ namespace nn { namespace nex {
 class _DDL_JoinMatchmakeSessionParam
 {
 public:
-    u8 m_unk0[8]; ///< 0x0
+    s64 m_pVtable; ///< 0x0
     u8 m_mode; ///< 0x8
-    u8 m_unk9[15]; ///< 0x9
+    u8 m_unk9[7]; ///< 0x9
+    s64 m_blockListRoot; ///< 0x10
     s64 m_pBlockList; ///< 0x18
     s64 m_pOwner; ///< 0x20
 
@@ -79,9 +80,10 @@ public:
 };
 } }
 SIZE_ASSERT(nn::nex::_DDL_JoinMatchmakeSessionParam, 40);
-OFFSET_ASSERT(nn::nex::_DDL_JoinMatchmakeSessionParam, m_unk0, 0);
+OFFSET_ASSERT(nn::nex::_DDL_JoinMatchmakeSessionParam, m_pVtable, 0);
 OFFSET_ASSERT(nn::nex::_DDL_JoinMatchmakeSessionParam, m_mode, 8);
 OFFSET_ASSERT(nn::nex::_DDL_JoinMatchmakeSessionParam, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_JoinMatchmakeSessionParam, m_blockListRoot, 16);
 OFFSET_ASSERT(nn::nex::_DDL_JoinMatchmakeSessionParam, m_pBlockList, 24);
 OFFSET_ASSERT(nn::nex::_DDL_JoinMatchmakeSessionParam, m_pOwner, 32);
 

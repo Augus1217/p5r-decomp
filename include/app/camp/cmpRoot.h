@@ -3,6 +3,10 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/camp/cmpDrawBuffers.h"
+#include "app/camp/cmpMisc.h"
+#include "app/camp/cmpSeqBase.h"
+#include "app/camp/cmpUi.h"
 
 /// Size 0x2A28.
 struct _cmp_root_draw_type
@@ -11,17 +15,22 @@ struct _cmp_root_draw_type
     s32 cellIdx; ///< 0x14
     u8 unk18[4]; ///< 0x18
     s32 mode; ///< 0x1C
-    u8 unk20[32]; ///< 0x20
+    _cmpSeqBase_t seqMainBase; ///< 0x20
     u8 seqMain; ///< 0x40
     u8 unk41[31]; ///< 0x41
     u8 seqSide; ///< 0x60
     u8 unk61[31]; ///< 0x61
     u8 seqBack; ///< 0x80
-    u8 unk81[63]; ///< 0x81
+    u8 unk81[31]; ///< 0x81
+    _cmpSeqBase_t seqFrontBase; ///< 0xA0
     u8 seqFront; ///< 0xC0
-    u8 unkc1[139]; ///< 0xC1
+    u8 unkc1[31]; ///< 0xC1
+    _cmpSeqBase_t seqBackBase; ///< 0xE0
+    _cmpSeqBase_t seqSideBase; ///< 0x100
+    s32 sprIds[11]; ///< 0x120
     s32 cellRow; ///< 0x14C
-    u8 unk150[236]; ///< 0x150
+    u8 unk150[160]; ///< 0x150
+    f32 cellScale[19]; ///< 0x1F0
     f32 angle; ///< 0x23C
     u8 unk240[532]; ///< 0x240
     s32 frameIdx; ///< 0x454
@@ -35,11 +44,19 @@ struct _cmp_root_draw_type
     s32 animIdx; ///< 0x50C
     s64 posXY; ///< 0x510
     s32 posX; ///< 0x518
-    u8 unk51c[8]; ///< 0x51C
+    f32 screenX; ///< 0x51C
+    f32 field_520; ///< 0x520
     s32 screenW; ///< 0x524
     s64 shadowXY; ///< 0x528
     s32 shadowZ; ///< 0x530
-    u8 unk534[220]; ///< 0x534
+    f32 shadowColorR; ///< 0x534
+    f32 field_538; ///< 0x538
+    f32 shadowColorB; ///< 0x53C
+    f32 field_540; ///< 0x540
+    f32 shadowScaleY; ///< 0x544
+    f32 field_548; ///< 0x548
+    cmpParticleParam particleParam; ///< 0x54C
+    u8 unk608[8]; ///< 0x608
     s64 pAnimMain; ///< 0x610
     s64 pAnimSub; ///< 0x618
     s64 pAnimIcon; ///< 0x620
@@ -71,17 +88,22 @@ OFFSET_ASSERT(_cmp_root_draw_type, unk0, 0);
 OFFSET_ASSERT(_cmp_root_draw_type, cellIdx, 20);
 OFFSET_ASSERT(_cmp_root_draw_type, unk18, 24);
 OFFSET_ASSERT(_cmp_root_draw_type, mode, 28);
-OFFSET_ASSERT(_cmp_root_draw_type, unk20, 32);
+OFFSET_ASSERT(_cmp_root_draw_type, seqMainBase, 32);
 OFFSET_ASSERT(_cmp_root_draw_type, seqMain, 64);
 OFFSET_ASSERT(_cmp_root_draw_type, unk41, 65);
 OFFSET_ASSERT(_cmp_root_draw_type, seqSide, 96);
 OFFSET_ASSERT(_cmp_root_draw_type, unk61, 97);
 OFFSET_ASSERT(_cmp_root_draw_type, seqBack, 128);
 OFFSET_ASSERT(_cmp_root_draw_type, unk81, 129);
+OFFSET_ASSERT(_cmp_root_draw_type, seqFrontBase, 160);
 OFFSET_ASSERT(_cmp_root_draw_type, seqFront, 192);
 OFFSET_ASSERT(_cmp_root_draw_type, unkc1, 193);
+OFFSET_ASSERT(_cmp_root_draw_type, seqBackBase, 224);
+OFFSET_ASSERT(_cmp_root_draw_type, seqSideBase, 256);
+OFFSET_ASSERT(_cmp_root_draw_type, sprIds, 288);
 OFFSET_ASSERT(_cmp_root_draw_type, cellRow, 332);
 OFFSET_ASSERT(_cmp_root_draw_type, unk150, 336);
+OFFSET_ASSERT(_cmp_root_draw_type, cellScale, 496);
 OFFSET_ASSERT(_cmp_root_draw_type, angle, 572);
 OFFSET_ASSERT(_cmp_root_draw_type, unk240, 576);
 OFFSET_ASSERT(_cmp_root_draw_type, frameIdx, 1108);
@@ -95,11 +117,19 @@ OFFSET_ASSERT(_cmp_root_draw_type, unk4f8, 1272);
 OFFSET_ASSERT(_cmp_root_draw_type, animIdx, 1292);
 OFFSET_ASSERT(_cmp_root_draw_type, posXY, 1296);
 OFFSET_ASSERT(_cmp_root_draw_type, posX, 1304);
-OFFSET_ASSERT(_cmp_root_draw_type, unk51c, 1308);
+OFFSET_ASSERT(_cmp_root_draw_type, screenX, 1308);
+OFFSET_ASSERT(_cmp_root_draw_type, field_520, 1312);
 OFFSET_ASSERT(_cmp_root_draw_type, screenW, 1316);
 OFFSET_ASSERT(_cmp_root_draw_type, shadowXY, 1320);
 OFFSET_ASSERT(_cmp_root_draw_type, shadowZ, 1328);
-OFFSET_ASSERT(_cmp_root_draw_type, unk534, 1332);
+OFFSET_ASSERT(_cmp_root_draw_type, shadowColorR, 1332);
+OFFSET_ASSERT(_cmp_root_draw_type, field_538, 1336);
+OFFSET_ASSERT(_cmp_root_draw_type, shadowColorB, 1340);
+OFFSET_ASSERT(_cmp_root_draw_type, field_540, 1344);
+OFFSET_ASSERT(_cmp_root_draw_type, shadowScaleY, 1348);
+OFFSET_ASSERT(_cmp_root_draw_type, field_548, 1352);
+OFFSET_ASSERT(_cmp_root_draw_type, particleParam, 1356);
+OFFSET_ASSERT(_cmp_root_draw_type, unk608, 1544);
 OFFSET_ASSERT(_cmp_root_draw_type, pAnimMain, 1552);
 OFFSET_ASSERT(_cmp_root_draw_type, pAnimSub, 1560);
 OFFSET_ASSERT(_cmp_root_draw_type, pAnimIcon, 1568);
@@ -154,7 +184,9 @@ typedef struct cmpRootCursorMoveWork_tag
     u8 unk10[4]; ///< 0x10
     s32 dataIdx; ///< 0x14
     s32 state; ///< 0x18
-    u8 unk1c[284]; ///< 0x1C
+    u8 unk1c[4]; ///< 0x1C
+    cmpMiscTextureRef texRef; ///< 0x20
+    u8 unk130[8]; ///< 0x130
     s64 pTarget; ///< 0x138
     s32 count; ///< 0x140
     s32 posX; ///< 0x144
@@ -169,7 +201,7 @@ typedef struct cmpRootCursorMoveWork_tag
     s32 curNum; ///< 0x168
     s32 prevNum; ///< 0x16C
     s32 totalNum; ///< 0x170
-    u8 unk174[188]; ///< 0x174
+    cmpParticleParam particle; ///< 0x174
     s64 scale; ///< 0x230
     u8 mesId; ///< 0x238
     u8 pad_239[7]; ///< 0x239
@@ -183,6 +215,8 @@ OFFSET_ASSERT(cmpRootCursorMoveWork, unk10, 16);
 OFFSET_ASSERT(cmpRootCursorMoveWork, dataIdx, 20);
 OFFSET_ASSERT(cmpRootCursorMoveWork, state, 24);
 OFFSET_ASSERT(cmpRootCursorMoveWork, unk1c, 28);
+OFFSET_ASSERT(cmpRootCursorMoveWork, texRef, 32);
+OFFSET_ASSERT(cmpRootCursorMoveWork, unk130, 304);
 OFFSET_ASSERT(cmpRootCursorMoveWork, pTarget, 312);
 OFFSET_ASSERT(cmpRootCursorMoveWork, count, 320);
 OFFSET_ASSERT(cmpRootCursorMoveWork, posX, 324);
@@ -197,7 +231,7 @@ OFFSET_ASSERT(cmpRootCursorMoveWork, lerpNum, 356);
 OFFSET_ASSERT(cmpRootCursorMoveWork, curNum, 360);
 OFFSET_ASSERT(cmpRootCursorMoveWork, prevNum, 364);
 OFFSET_ASSERT(cmpRootCursorMoveWork, totalNum, 368);
-OFFSET_ASSERT(cmpRootCursorMoveWork, unk174, 372);
+OFFSET_ASSERT(cmpRootCursorMoveWork, particle, 372);
 OFFSET_ASSERT(cmpRootCursorMoveWork, scale, 560);
 OFFSET_ASSERT(cmpRootCursorMoveWork, mesId, 568);
 
@@ -206,13 +240,15 @@ typedef struct cmpRootCursorRing_tag
 {
     u8 unk0[20]; ///< 0x0
     s32 cursorIndex; ///< 0x14
-    u8 unk18[304]; ///< 0x18
+    u8 unk18[264]; ///< 0x18
+    u32 ringList[10]; ///< 0x120
     s32 ringCount; ///< 0x148
 } cmpRootCursorRing;
 SIZE_ASSERT(cmpRootCursorRing, 332);
 OFFSET_ASSERT(cmpRootCursorRing, unk0, 0);
 OFFSET_ASSERT(cmpRootCursorRing, cursorIndex, 20);
 OFFSET_ASSERT(cmpRootCursorRing, unk18, 24);
+OFFSET_ASSERT(cmpRootCursorRing, ringList, 288);
 OFFSET_ASSERT(cmpRootCursorRing, ringCount, 328);
 
 /// Size 0x3F0.
@@ -494,12 +530,14 @@ OFFSET_ASSERT(cmpRootInputWork, btnExtra, 8);
 /// Size 0x140.
 typedef struct cmpRootItemList_tag
 {
-    u8 unk0[312]; ///< 0x0
+    u8 unk0[272]; ///< 0x0
+    s32 itemList[10]; ///< 0x110
     s32 itemCount; ///< 0x138
     u8 unk13c[4]; ///< 0x13C
 } cmpRootItemList;
 SIZE_ASSERT(cmpRootItemList, 320);
 OFFSET_ASSERT(cmpRootItemList, unk0, 0);
+OFFSET_ASSERT(cmpRootItemList, itemList, 272);
 OFFSET_ASSERT(cmpRootItemList, itemCount, 312);
 OFFSET_ASSERT(cmpRootItemList, unk13c, 316);
 
@@ -687,6 +725,28 @@ OFFSET_ASSERT(cmpRootPanelWork, pHandleSide, 1648);
 OFFSET_ASSERT(cmpRootPanelWork, unk678, 1656);
 OFFSET_ASSERT(cmpRootPanelWork, pHandleFoot, 1664);
 
+/// Size 0x20.
+typedef struct cmpRootQuadWork_tag
+{
+    f32 progress; ///< 0x0
+    f32 timer; ///< 0x4
+    _C3AD596546F8B2B617B3DDAC6587CCD2 curX; ///< 0x8
+    _C3AD596546F8B2B617B3DDAC6587CCD2 curY; ///< 0xC
+    _C3AD596546F8B2B617B3DDAC6587CCD2 fromX; ///< 0x10
+    _C3AD596546F8B2B617B3DDAC6587CCD2 fromY; ///< 0x14
+    _C3AD596546F8B2B617B3DDAC6587CCD2 toX; ///< 0x18
+    _C3AD596546F8B2B617B3DDAC6587CCD2 toY; ///< 0x1C
+} cmpRootQuadWork;
+SIZE_ASSERT(cmpRootQuadWork, 32);
+OFFSET_ASSERT(cmpRootQuadWork, progress, 0);
+OFFSET_ASSERT(cmpRootQuadWork, timer, 4);
+OFFSET_ASSERT(cmpRootQuadWork, curX, 8);
+OFFSET_ASSERT(cmpRootQuadWork, curY, 12);
+OFFSET_ASSERT(cmpRootQuadWork, fromX, 16);
+OFFSET_ASSERT(cmpRootQuadWork, fromY, 20);
+OFFSET_ASSERT(cmpRootQuadWork, toX, 24);
+OFFSET_ASSERT(cmpRootQuadWork, toY, 28);
+
 /// Size 0x50.
 typedef struct cmpRootReadyState_tag
 {
@@ -696,6 +756,20 @@ typedef struct cmpRootReadyState_tag
 SIZE_ASSERT(cmpRootReadyState, 80);
 OFFSET_ASSERT(cmpRootReadyState, unk0, 0);
 OFFSET_ASSERT(cmpRootReadyState, pFlags, 72);
+
+/// Size 0x10.
+typedef struct cmpRootRectWork_tag
+{
+    f32 posX; ///< 0x0
+    f32 angle; ///< 0x4
+    f32 width; ///< 0x8
+    f32 height; ///< 0xC
+} cmpRootRectWork;
+SIZE_ASSERT(cmpRootRectWork, 16);
+OFFSET_ASSERT(cmpRootRectWork, posX, 0);
+OFFSET_ASSERT(cmpRootRectWork, angle, 4);
+OFFSET_ASSERT(cmpRootRectWork, width, 8);
+OFFSET_ASSERT(cmpRootRectWork, height, 12);
 
 /// Size 0x58.
 typedef struct cmpRootSeqHost_tag
@@ -712,7 +786,8 @@ typedef struct cmpRootSeqWork_tag
 {
     u8 unk0[20]; ///< 0x0
     s32 seqIdx; ///< 0x14
-    u8 unk18[304]; ///< 0x18
+    u8 unk18[264]; ///< 0x18
+    s32 seqIdxList[10]; ///< 0x120
     s32 itemNum; ///< 0x148
     u8 unk14c[708]; ///< 0x14C
     u8 isReady; ///< 0x410
@@ -725,6 +800,7 @@ SIZE_ASSERT(cmpRootSeqWork, 1684);
 OFFSET_ASSERT(cmpRootSeqWork, unk0, 0);
 OFFSET_ASSERT(cmpRootSeqWork, seqIdx, 20);
 OFFSET_ASSERT(cmpRootSeqWork, unk18, 24);
+OFFSET_ASSERT(cmpRootSeqWork, seqIdxList, 288);
 OFFSET_ASSERT(cmpRootSeqWork, itemNum, 328);
 OFFSET_ASSERT(cmpRootSeqWork, unk14c, 332);
 OFFSET_ASSERT(cmpRootSeqWork, isReady, 1040);
@@ -834,6 +910,76 @@ OFFSET_ASSERT(cmpRootView, unk34, 52);
 OFFSET_ASSERT(cmpRootView, posX, 1120);
 OFFSET_ASSERT(cmpRootView, posY, 1124);
 
+/// Size 0x80.
+typedef struct cmpTransformBlock_tag
+{
+    f32 mXx; ///< 0x0
+    f32 mXy; ///< 0x4
+    f32 mXz; ///< 0x8
+    f32 mXw; ///< 0xC
+    f32 mYx; ///< 0x10
+    f32 mYy; ///< 0x14
+    f32 mYz; ///< 0x18
+    f32 mYw; ///< 0x1C
+    f32 mZx; ///< 0x20
+    f32 mZy; ///< 0x24
+    f32 mZz; ///< 0x28
+    f32 mZw; ///< 0x2C
+    f32 mWx; ///< 0x30
+    f32 mWy; ///< 0x34
+    f32 mWz; ///< 0x38
+    f32 mWw; ///< 0x3C
+    f32 nXx; ///< 0x40
+    f32 nXy; ///< 0x44
+    f32 nXz; ///< 0x48
+    f32 nXw; ///< 0x4C
+    f32 nYx; ///< 0x50
+    f32 nYy; ///< 0x54
+    f32 nYz; ///< 0x58
+    f32 nYw; ///< 0x5C
+    f32 nZx; ///< 0x60
+    f32 nZy; ///< 0x64
+    f32 nZz; ///< 0x68
+    f32 nZw; ///< 0x6C
+    f32 nWx; ///< 0x70
+    f32 nWy; ///< 0x74
+    f32 nWz; ///< 0x78
+    f32 nWw; ///< 0x7C
+} cmpTransformBlock;
+SIZE_ASSERT(cmpTransformBlock, 128);
+OFFSET_ASSERT(cmpTransformBlock, mXx, 0);
+OFFSET_ASSERT(cmpTransformBlock, mXy, 4);
+OFFSET_ASSERT(cmpTransformBlock, mXz, 8);
+OFFSET_ASSERT(cmpTransformBlock, mXw, 12);
+OFFSET_ASSERT(cmpTransformBlock, mYx, 16);
+OFFSET_ASSERT(cmpTransformBlock, mYy, 20);
+OFFSET_ASSERT(cmpTransformBlock, mYz, 24);
+OFFSET_ASSERT(cmpTransformBlock, mYw, 28);
+OFFSET_ASSERT(cmpTransformBlock, mZx, 32);
+OFFSET_ASSERT(cmpTransformBlock, mZy, 36);
+OFFSET_ASSERT(cmpTransformBlock, mZz, 40);
+OFFSET_ASSERT(cmpTransformBlock, mZw, 44);
+OFFSET_ASSERT(cmpTransformBlock, mWx, 48);
+OFFSET_ASSERT(cmpTransformBlock, mWy, 52);
+OFFSET_ASSERT(cmpTransformBlock, mWz, 56);
+OFFSET_ASSERT(cmpTransformBlock, mWw, 60);
+OFFSET_ASSERT(cmpTransformBlock, nXx, 64);
+OFFSET_ASSERT(cmpTransformBlock, nXy, 68);
+OFFSET_ASSERT(cmpTransformBlock, nXz, 72);
+OFFSET_ASSERT(cmpTransformBlock, nXw, 76);
+OFFSET_ASSERT(cmpTransformBlock, nYx, 80);
+OFFSET_ASSERT(cmpTransformBlock, nYy, 84);
+OFFSET_ASSERT(cmpTransformBlock, nYz, 88);
+OFFSET_ASSERT(cmpTransformBlock, nYw, 92);
+OFFSET_ASSERT(cmpTransformBlock, nZx, 96);
+OFFSET_ASSERT(cmpTransformBlock, nZy, 100);
+OFFSET_ASSERT(cmpTransformBlock, nZz, 104);
+OFFSET_ASSERT(cmpTransformBlock, nZw, 108);
+OFFSET_ASSERT(cmpTransformBlock, nWx, 112);
+OFFSET_ASSERT(cmpTransformBlock, nWy, 116);
+OFFSET_ASSERT(cmpTransformBlock, nWz, 120);
+OFFSET_ASSERT(cmpTransformBlock, nWw, 124);
+
 /// Size 0x688.
 typedef struct cmpRootWork_tag
 {
@@ -849,10 +995,13 @@ typedef struct cmpRootWork_tag
     u8 fadeSeq; ///< 0xE0
     u8 unke1[31]; ///< 0xE1
     u8 slideSeq; ///< 0x100
-    u8 unk101[71]; ///< 0x101
+    u8 unk101[31]; ///< 0x101
+    s32 cellSeqList[10]; ///< 0x120
     s32 selIndex; ///< 0x148
     s32 tableIndex; ///< 0x14C
-    u8 unk150[200]; ///< 0x150
+    cmpRootRectWork rectWork; ///< 0x150
+    u8 unk160[144]; ///< 0x160
+    f32 cellPosList[10]; ///< 0x1F0
     f32 animTime; ///< 0x218
     f32 animLen; ///< 0x21C
     s16 active; ///< 0x220
@@ -913,12 +1062,15 @@ typedef struct cmpRootWork_tag
     f32 weightP; ///< 0x304
     _C3AD596546F8B2B617B3DDAC6587CCD2 srcO; ///< 0x308
     _C3AD596546F8B2B617B3DDAC6587CCD2 srcP; ///< 0x30C
-    u8 unk310[260]; ///< 0x310
+    cmpRootQuadWork quadWork; ///< 0x310
+    u8 unk330[228]; ///< 0x330
     f32 iconX; ///< 0x414
     f32 iconY; ///< 0x418
     u8 unk41c[4]; ///< 0x41C
     f32 iconScale; ///< 0x420
-    u8 unk424[212]; ///< 0x424
+    u8 unk424[76]; ///< 0x424
+    cmpTransformBlock transformBlock; ///< 0x470
+    u8 unk4f0[8]; ///< 0x4F0
     s32 cursorX; ///< 0x4F8
     s32 cursorY; ///< 0x4FC
     u8 unk500[16]; ///< 0x500
@@ -931,7 +1083,9 @@ typedef struct cmpRootWork_tag
     f32 slotD; ///< 0x534
     u8 unk538[8]; ///< 0x538
     f32 slotE; ///< 0x540
-    u8 unk544[284]; ///< 0x544
+    u8 unk544[8]; ///< 0x544
+    cmpDrawQuadParamSet drawParam; ///< 0x54C
+    u8 unk5e4[124]; ///< 0x5E4
     s64 pTaskState; ///< 0x660
     s64 pSprWork; ///< 0x668
     u8 unk670[8]; ///< 0x670
@@ -953,9 +1107,12 @@ OFFSET_ASSERT(cmpRootWork, fadeSeq, 224);
 OFFSET_ASSERT(cmpRootWork, unke1, 225);
 OFFSET_ASSERT(cmpRootWork, slideSeq, 256);
 OFFSET_ASSERT(cmpRootWork, unk101, 257);
+OFFSET_ASSERT(cmpRootWork, cellSeqList, 288);
 OFFSET_ASSERT(cmpRootWork, selIndex, 328);
 OFFSET_ASSERT(cmpRootWork, tableIndex, 332);
-OFFSET_ASSERT(cmpRootWork, unk150, 336);
+OFFSET_ASSERT(cmpRootWork, rectWork, 336);
+OFFSET_ASSERT(cmpRootWork, unk160, 352);
+OFFSET_ASSERT(cmpRootWork, cellPosList, 496);
 OFFSET_ASSERT(cmpRootWork, animTime, 536);
 OFFSET_ASSERT(cmpRootWork, animLen, 540);
 OFFSET_ASSERT(cmpRootWork, active, 544);
@@ -1016,12 +1173,15 @@ OFFSET_ASSERT(cmpRootWork, weightO, 768);
 OFFSET_ASSERT(cmpRootWork, weightP, 772);
 OFFSET_ASSERT(cmpRootWork, srcO, 776);
 OFFSET_ASSERT(cmpRootWork, srcP, 780);
-OFFSET_ASSERT(cmpRootWork, unk310, 784);
+OFFSET_ASSERT(cmpRootWork, quadWork, 784);
+OFFSET_ASSERT(cmpRootWork, unk330, 816);
 OFFSET_ASSERT(cmpRootWork, iconX, 1044);
 OFFSET_ASSERT(cmpRootWork, iconY, 1048);
 OFFSET_ASSERT(cmpRootWork, unk41c, 1052);
 OFFSET_ASSERT(cmpRootWork, iconScale, 1056);
 OFFSET_ASSERT(cmpRootWork, unk424, 1060);
+OFFSET_ASSERT(cmpRootWork, transformBlock, 1136);
+OFFSET_ASSERT(cmpRootWork, unk4f0, 1264);
 OFFSET_ASSERT(cmpRootWork, cursorX, 1272);
 OFFSET_ASSERT(cmpRootWork, cursorY, 1276);
 OFFSET_ASSERT(cmpRootWork, unk500, 1280);
@@ -1035,6 +1195,8 @@ OFFSET_ASSERT(cmpRootWork, slotD, 1332);
 OFFSET_ASSERT(cmpRootWork, unk538, 1336);
 OFFSET_ASSERT(cmpRootWork, slotE, 1344);
 OFFSET_ASSERT(cmpRootWork, unk544, 1348);
+OFFSET_ASSERT(cmpRootWork, drawParam, 1356);
+OFFSET_ASSERT(cmpRootWork, unk5e4, 1508);
 OFFSET_ASSERT(cmpRootWork, pTaskState, 1632);
 OFFSET_ASSERT(cmpRootWork, pSprWork, 1640);
 OFFSET_ASSERT(cmpRootWork, unk670, 1648);
@@ -1049,7 +1211,7 @@ typedef struct cmpRoot_tag
     f32 timer; ///< 0x454
     f32 timerLimit; ///< 0x458
     f32 timerTarget; ///< 0x45C
-    u8 unk460[4]; ///< 0x460
+    f32 vecXFloat; ///< 0x460
     f32 vecZ; ///< 0x464
     s32 vecX; ///< 0x468
     s32 vecY; ///< 0x46C
@@ -1098,7 +1260,7 @@ OFFSET_ASSERT(cmpRoot, unk0, 0);
 OFFSET_ASSERT(cmpRoot, timer, 1108);
 OFFSET_ASSERT(cmpRoot, timerLimit, 1112);
 OFFSET_ASSERT(cmpRoot, timerTarget, 1116);
-OFFSET_ASSERT(cmpRoot, unk460, 1120);
+OFFSET_ASSERT(cmpRoot, vecXFloat, 1120);
 OFFSET_ASSERT(cmpRoot, vecZ, 1124);
 OFFSET_ASSERT(cmpRoot, vecX, 1128);
 OFFSET_ASSERT(cmpRoot, vecY, 1132);
@@ -1145,7 +1307,9 @@ OFFSET_ASSERT(cmpRoot, pAnimSlotI, 1616);
 /// Size 0x164.
 typedef struct cmpSkillDetailWork_tag
 {
-    u8 unk0[316]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    cmpDrawQuadParamSet quadParam; ///< 0x8
+    u8 unka0[156]; ///< 0xA0
     f32 posX; ///< 0x13C
     u8 unk140[8]; ///< 0x140
     f32 posY; ///< 0x148
@@ -1156,6 +1320,8 @@ typedef struct cmpSkillDetailWork_tag
 } cmpSkillDetailWork;
 SIZE_ASSERT(cmpSkillDetailWork, 356);
 OFFSET_ASSERT(cmpSkillDetailWork, unk0, 0);
+OFFSET_ASSERT(cmpSkillDetailWork, quadParam, 8);
+OFFSET_ASSERT(cmpSkillDetailWork, unka0, 160);
 OFFSET_ASSERT(cmpSkillDetailWork, posX, 316);
 OFFSET_ASSERT(cmpSkillDetailWork, unk140, 320);
 OFFSET_ASSERT(cmpSkillDetailWork, posY, 328);
@@ -1235,76 +1401,6 @@ OFFSET_ASSERT(cmpSkillPageWork, detailScale, 560);
 OFFSET_ASSERT(cmpSkillPageWork, detailAlpha, 564);
 OFFSET_ASSERT(cmpSkillPageWork, textAlpha, 568);
 
-/// Size 0x80.
-typedef struct cmpTransformBlock_tag
-{
-    f32 mXx; ///< 0x0
-    f32 mXy; ///< 0x4
-    f32 mXz; ///< 0x8
-    f32 mXw; ///< 0xC
-    f32 mYx; ///< 0x10
-    f32 mYy; ///< 0x14
-    f32 mYz; ///< 0x18
-    f32 mYw; ///< 0x1C
-    f32 mZx; ///< 0x20
-    f32 mZy; ///< 0x24
-    f32 mZz; ///< 0x28
-    f32 mZw; ///< 0x2C
-    f32 mWx; ///< 0x30
-    f32 mWy; ///< 0x34
-    f32 mWz; ///< 0x38
-    f32 mWw; ///< 0x3C
-    f32 nXx; ///< 0x40
-    f32 nXy; ///< 0x44
-    f32 nXz; ///< 0x48
-    f32 nXw; ///< 0x4C
-    f32 nYx; ///< 0x50
-    f32 nYy; ///< 0x54
-    f32 nYz; ///< 0x58
-    f32 nYw; ///< 0x5C
-    f32 nZx; ///< 0x60
-    f32 nZy; ///< 0x64
-    f32 nZz; ///< 0x68
-    f32 nZw; ///< 0x6C
-    f32 nWx; ///< 0x70
-    f32 nWy; ///< 0x74
-    f32 nWz; ///< 0x78
-    f32 nWw; ///< 0x7C
-} cmpTransformBlock;
-SIZE_ASSERT(cmpTransformBlock, 128);
-OFFSET_ASSERT(cmpTransformBlock, mXx, 0);
-OFFSET_ASSERT(cmpTransformBlock, mXy, 4);
-OFFSET_ASSERT(cmpTransformBlock, mXz, 8);
-OFFSET_ASSERT(cmpTransformBlock, mXw, 12);
-OFFSET_ASSERT(cmpTransformBlock, mYx, 16);
-OFFSET_ASSERT(cmpTransformBlock, mYy, 20);
-OFFSET_ASSERT(cmpTransformBlock, mYz, 24);
-OFFSET_ASSERT(cmpTransformBlock, mYw, 28);
-OFFSET_ASSERT(cmpTransformBlock, mZx, 32);
-OFFSET_ASSERT(cmpTransformBlock, mZy, 36);
-OFFSET_ASSERT(cmpTransformBlock, mZz, 40);
-OFFSET_ASSERT(cmpTransformBlock, mZw, 44);
-OFFSET_ASSERT(cmpTransformBlock, mWx, 48);
-OFFSET_ASSERT(cmpTransformBlock, mWy, 52);
-OFFSET_ASSERT(cmpTransformBlock, mWz, 56);
-OFFSET_ASSERT(cmpTransformBlock, mWw, 60);
-OFFSET_ASSERT(cmpTransformBlock, nXx, 64);
-OFFSET_ASSERT(cmpTransformBlock, nXy, 68);
-OFFSET_ASSERT(cmpTransformBlock, nXz, 72);
-OFFSET_ASSERT(cmpTransformBlock, nXw, 76);
-OFFSET_ASSERT(cmpTransformBlock, nYx, 80);
-OFFSET_ASSERT(cmpTransformBlock, nYy, 84);
-OFFSET_ASSERT(cmpTransformBlock, nYz, 88);
-OFFSET_ASSERT(cmpTransformBlock, nYw, 92);
-OFFSET_ASSERT(cmpTransformBlock, nZx, 96);
-OFFSET_ASSERT(cmpTransformBlock, nZy, 100);
-OFFSET_ASSERT(cmpTransformBlock, nZz, 104);
-OFFSET_ASSERT(cmpTransformBlock, nZw, 108);
-OFFSET_ASSERT(cmpTransformBlock, nWx, 112);
-OFFSET_ASSERT(cmpTransformBlock, nWy, 116);
-OFFSET_ASSERT(cmpTransformBlock, nWz, 120);
-OFFSET_ASSERT(cmpTransformBlock, nWw, 124);
-
 #ifdef __cplusplus
 class gameRootInitState
 {
@@ -1327,19 +1423,19 @@ s64 cmpRootIsReady(cmpRootReadyState *a0);
 s64 cmpRootIsDone(cmpRootDoneState *a0);
 s64 cmpRootCursorMoveWorkInit(cmpRootCursorMoveWork *a0);
 s64 cmpRootWorkSetState(cmpRootCursorMoveWork *a0, s32 a1);
-s64 cmpRootWorkTryAcquire(cmpRootCursorMoveWork *a0);
-s64 cmpRootNoopTrue(void);
+s32 cmpRootWorkTryAcquire(cmpRootCursorMoveWork *a0);
+s32 cmpRootNoopTrue(void);
 void cmpMiscMessageRelease(cmpRootCursorMoveWork *a0);
 void cmpSkillPageDraw(s64 a0, cmpSkillPageWork *a1);
 void cmpSkillDetailDraw(cmpSkillDetailWork *a0, u8 a1, u32 a2, f32 a3);
 u32 *cmpRootTaskWorkRelease(cmpRootTaskWork *a0);
 s64 cmpRootTaskWorkDelete(cmpRootTaskWork *a0);
-s64 cmpRootCursorMoveUpdate(u64 a0, u64 a1, cmpRootCursorMoveWork *a2, gfdTask *a3);
-s64 cmpRootGetEventState(void);
+s32 cmpRootCursorMoveUpdate(u64 a0, u64 a1, cmpRootCursorMoveWork *a2, gfdTask *a3);
+s32 cmpRootGetEventState(void);
 void cmpRootObjectConstruct(cmpRootObject *a0, s64 a1);
 u32 *cmpRootTopMenuInit(cmpRootMenuHost *a0, cmpRootItemList *a1);
 s64 cmpRootMenuGetRef(cmpRootMenuHolder *a0, u64 *a1);
-void cmpInitCampRoot(void *a1, s64 a1_);
+void cmpInitCampRoot(void *a1, s64 a2);
 void cmpRootUpdate(cmpRoot *a0, long double a1);
 sprWork_s *cmpRootDrawSprites(cmpRootView *a0);
 char cmpCampRootDraw(_cmp_root_draw_type *cmpRootDraw);
@@ -1348,10 +1444,10 @@ s64 cmpRootDraw(cmpRootWork *a0, void *a1);
 char cmpChgActionCampRoot(_cmp_root_draw_type *a0, char Action);
 void cmpRootDrawMenuIcon(sprWork_s *a0, s32 a1, s32 a2, u8 a3, u8 a4, u8 a5, f32 a6, f32 a7, long double a8, f32 a9, f32 a10);
 s64 cmpRootDrawPageStamps(cmpRootPageWork *a0, u32 a1, u8 a2, long double a3, long double a4, long double a5, long double a6);
-s64 cmpChgCursorDrawSet(void *a1, s64 a1_);
+s64 cmpChgCursorDrawSet(void *a1, s64 a2);
 char cmpPadSyncCampRoot(_cmp_root_draw_type *a0);
-s64 cmpRootGetEndFlag(cmpRootEndState *a0);
-s64 cmpRootCursorStep(cmpRootCursorRing *a0, s32 a1);
+s32 cmpRootGetEndFlag(cmpRootEndState *a0);
+s32 cmpRootCursorStep(cmpRootCursorRing *a0, s32 a1);
 void cmpRootPanelFree(cmpRootPanelWork *a0, cmpRootPanelRef *a1);
 s64 cmpRootStatusShow(cmpRootStatusHost *a0, char a1, char a2);
 bool cmpRootStatusPoll(cmpRootStatusHost *a0);
@@ -1366,7 +1462,7 @@ void cmpRootPanelAnimStepSet(utlListWork_s **a0, s16 a1, s16 *a2, s16 *a3, f32 *
 u32 *cmpRootInitStateRelease(cmpRootInitState *a0);
 s64 cmpRootInitStateDelete(cmpRootInitState *a0);
 u32 *cmpGoToPalaceInit(cmpRootMenuHost *a0);
-s64 cmpRootSequence(s32 *a0, u8 *a1, cmpRootSeqWork *a2, cmpRootSeqHost *a3, long double a4);
+s32 cmpRootSequence(s32 *a0, u8 *a1, cmpRootSeqWork *a2, cmpRootSeqHost *a3, long double a4);
 #ifdef __cplusplus
 }
 #endif

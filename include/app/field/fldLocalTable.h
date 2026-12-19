@@ -108,11 +108,13 @@ OFFSET_ASSERT(sub_A98E50_ret_t, floorState, 0);
 /// Size 0xC.
 struct sub_A98EB0_ret_t
 {
-    u8 unk0[8]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    s32 offset; ///< 0x4
     s32 count; ///< 0x8
 };
 SIZE_ASSERT(sub_A98EB0_ret_t, 12);
 OFFSET_ASSERT(sub_A98EB0_ret_t, unk0, 0);
+OFFSET_ASSERT(sub_A98EB0_ret_t, offset, 4);
 OFFSET_ASSERT(sub_A98EB0_ret_t, count, 8);
 
 /// Size 0xC.
@@ -128,11 +130,13 @@ OFFSET_ASSERT(sub_A98FF0_ret_t, count, 8);
 /// Size 0xC.
 struct sub_A99150_ret_t
 {
-    u8 unk0[8]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    s32 offset; ///< 0x4
     s32 count; ///< 0x8
 };
 SIZE_ASSERT(sub_A99150_ret_t, 12);
 OFFSET_ASSERT(sub_A99150_ret_t, unk0, 0);
+OFFSET_ASSERT(sub_A99150_ret_t, offset, 4);
 OFFSET_ASSERT(sub_A99150_ret_t, count, 8);
 
 /// Size 0xC.
@@ -258,7 +262,7 @@ OFFSET_ASSERT(sub_A993A0_ret_t, lastIdx, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldLocalGetATDngPackCount(void);
+s32 fldLocalGetATDngPackCount(void);
 s64 fldDngResGetBlockA(void);
 s64 fldDngResGetBlockB(void);
 s64 fldLocalGetATDngTable(void);
@@ -273,8 +277,8 @@ s64 fldLocalGetEnemyFevNo(s64 enemyId);
 sub_A98FF0_ret_t *fldLocalGetScaleTable(void);
 u16 fldCmnGetSymModelNo(u16 major, u16 minor);
 fldEnemyRecord *fldEnemyFindRecord(s64 a0);
-s64 fldSchObjFlagGetGroupCount(s64 a1);
-sub_A99150_ret_t *fldSchObjFlagGetGroup(s64 a1, s64 a1_);
+s32 fldSchObjFlagGetGroupCount(s64 a1);
+sub_A99150_ret_t *fldSchObjFlagGetGroup(s64 a1, s64 a2);
 fldLocalKeyList *fldLocalGetPosFlagTable(void);
 sub_A991A0_ret_t *fldLocalGetCrouchTable(void);
 fldLocalAllowList *fldLocalGetOutdoorTable(void);

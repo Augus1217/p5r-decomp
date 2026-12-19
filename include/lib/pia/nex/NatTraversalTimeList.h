@@ -9,7 +9,7 @@ namespace nn { namespace pia { namespace nex {
 class NatTraversalTimeList
 {
 public:
-    u8 m_unk0[4]; ///< 0x0
+    s32 m_vptr; ///< 0x0
     s32 m_listOffset; ///< 0x4
     s64 m_headNode; ///< 0x8
     s64 m_pList; ///< 0x10
@@ -23,7 +23,7 @@ public:
 };
 } } }
 SIZE_ASSERT(nn::pia::nex::NatTraversalTimeList, 24);
-OFFSET_ASSERT(nn::pia::nex::NatTraversalTimeList, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::nex::NatTraversalTimeList, m_vptr, 0);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalTimeList, m_listOffset, 4);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalTimeList, m_headNode, 8);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalTimeList, m_pList, 16);

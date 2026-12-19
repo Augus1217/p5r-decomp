@@ -53,6 +53,6 @@ SIZE_ASSERT(needleResourceLookup, 32);
 OFFSET_ASSERT(needleResourceLookup, unk0, 0);
 OFFSET_ASSERT(needleResourceLookup, pEntry, 24);
 
-namespace hh { namespace needle { s64 GetHandleArray(needleResourceLookup *a0, long a1, int a2, long *a3, long a4); } }
-namespace hh { namespace needle { s64 GetInputLayout(needleCacheHolder *a0, long a1, long a2, long *a3, long a4); } }
-namespace hh { namespace needle { s64 FindResourceEntry(needleBufferRegistry *owner, unsigned long *key, long *outEntry, long id); } }
+namespace hh { namespace needle { s64 GetHandleArray(needleResourceLookup *a0, s64 a1, s32 a2, s64 *a3, s64 a4); } }
+namespace hh { namespace needle { s64 GetInputLayout(needleCacheHolder *a0, s64 a1, s64 a2, s64 *a3, s64 a4); } }
+namespace hh { namespace needle { s32 FindResourceEntry(needleBufferRegistry *owner, u64 *key, s64 *outEntry, s64 id); } }

@@ -133,12 +133,12 @@ OFFSET_ASSERT(criManaMovieInfo, alpha_height, 916);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 criManaPlayer_CalculateHandleWorkSizeWithConfig(s64 *a0);
+s32 criManaPlayer_CalculateHandleWorkSizeWithConfig(s64 *a0);
 char *criManaPlayer_CreateWithConfig(void *a0, s32 a1);
 s64 criManaPlayer_Destroy(void *a0);
 void criManaPlayer_ProcessRequest(s64 a0, s64 a1);
 s32 criManaPlayer_GetStatus(void *a0);
-s64 criManaPlayer_CalculateWorkSizeInternal(u64 *a0, u32 *a1, u32 *a2);
+s32 criManaPlayer_CalculateWorkSizeInternal(u64 *a0, u32 *a1, u32 *a2);
 void *criManaPlayer_SetPlaybackWork(s64 a0, u32 *a1, void *a2, s64 a3, u32 a4);
 void criManaPlayer_CalculatePlaybackWorkSize(s64 a0, u32 *a1, u32 *a2, void *a3, s32 a4);
 #ifdef __cplusplus
@@ -150,7 +150,7 @@ s64 criManaPlayer_GetPlaybackWorkParam(s64 a0, s32 *a1, u32 *a2);
 s64 criManaPlayer_SetMetaDataWorkAllocator(s64 a0, void *a1, void *a2, void *a3, CriMvMetaFlag a4);
 s64 criManaPlayer_SetFile(s64 a0, void *a1, char *a2);
 void criManaPlayer_StartStreamingPlayback(s64 player);
-s64 criManaPlayer_GetMovieInfo(s64 a0, criManaMovieInfo *a1);
+s32 criManaPlayer_GetMovieInfo(s64 a0, criManaMovieInfo *a1);
 void criManaPlayer_ExecuteMain(void *a0);
 s64 criManaPlayer_SyncMasterTimer(s64 a0);
 s64 criManaPlayer_GetTime(s64 a0, u64 *a1, u64 *a2);

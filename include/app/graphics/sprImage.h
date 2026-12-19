@@ -10,13 +10,13 @@ s64 sprImageManagerCreate(void);
 s64 sprImageManagerUpdate(gfdTask *a1);
 s64 sprImageManagerDestroy(gfdTask *a0);
 gfdTask *sprImageManagerGetTask(void);
-s64 sprImageManagerAddEntry(s64 a1, s64 a1_);
+s32 sprImageManagerAddEntry(s64 a1, s64 a2);
 void sprImageJobRelease(gfdTexture **a1);
 utlListNodeWork_s *sprImageManagerGetNode(u32 a1);
 utlListNodeWork_s *sprImageManagerGetTailNode(u32 a1);
-s64 fclImageSetPlayParams(s64 a1, s64 a1_, s64 a3, s64 a4);
-s64 fclImageCheckAnimEnd(s64 a1);
-s64 fclImageGetPlayCount(s64 a1);
+s64 fclImageSetPlayParams(s64 a1, s64 a2, s64 a3, s64 a4);
+s32 fclImageCheckAnimEnd(s64 a1);
+s32 fclImageGetPlayCount(s64 a1);
 #ifdef __cplusplus
 }
 #endif

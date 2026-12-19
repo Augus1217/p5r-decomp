@@ -53,7 +53,7 @@ public:
 
     BandwidthCounterMap(nn::nex::String const&a0);
     ~BandwidthCounterMap();
-    s64 operator[](unsigned int a0);
+    s64 operator[](u32 a0);
     void Destroy();
 };
 } }
@@ -100,6 +100,6 @@ class SystemError
 public:
     // layout unknown: no IDB struct
     u64 GetLast();
-    static u64 SignalError(char const*a0, unsigned int a1, unsigned int a2, unsigned int a3);
+    static u64 SignalError(char const*a0, u32 a1, u32 a2, u32 a3);
 };
 } }

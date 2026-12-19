@@ -92,8 +92,8 @@ public:
     virtual s64 dtor_del();
     virtual s64 ClearEntries();
     virtual s32 GetCount();
-    virtual s64 GetEntry(int a0);
-    virtual s64 FindEntry(unsigned int a0);
+    virtual s64 GetEntry(s32 a0);
+    virtual s64 FindEntry(u32 a0);
     appDeviceEnumKind7();
     ~appDeviceEnumKind7();
 };
@@ -347,5 +347,5 @@ OFFSET_ASSERT(appDeviceEnumKind7Layout, pSubM, 520);
 OFFSET_ASSERT(appDeviceEnumKind7Layout, typeM, 528);
 
 extern "C" {
-s64 appSaveDataParseSystem(s64 a1, s64 a1_);
+s64 appSaveDataParseSystem(s64 a1, s64 a2);
 }

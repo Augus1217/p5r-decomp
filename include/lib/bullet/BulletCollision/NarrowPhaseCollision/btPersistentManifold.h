@@ -111,24 +111,30 @@ OFFSET_ASSERT(gameBulletBodyState, unk3bc, 956);
 /// Size 0x4A0.
 typedef struct gameManifoldContactCache_tag
 {
-    u8 unk0[1176]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    u8 points[1168]; ///< 0x8
     s32 num; ///< 0x498
     u8 unk49c[4]; ///< 0x49C
 } gameManifoldContactCache;
 SIZE_ASSERT(gameManifoldContactCache, 1184);
 OFFSET_ASSERT(gameManifoldContactCache, unk0, 0);
+OFFSET_ASSERT(gameManifoldContactCache, points, 8);
 OFFSET_ASSERT(gameManifoldContactCache, num, 1176);
 OFFSET_ASSERT(gameManifoldContactCache, unk49c, 1180);
 
 /// Size 0x4A0.
 typedef struct gameManifoldHeader_tag
 {
-    u8 unk0[1176]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    f32 value; ///< 0x10
+    u8 unk14[1156]; ///< 0x14
     s32 num; ///< 0x498
     f32 radius; ///< 0x49C
 } gameManifoldHeader;
 SIZE_ASSERT(gameManifoldHeader, 1184);
 OFFSET_ASSERT(gameManifoldHeader, unk0, 0);
+OFFSET_ASSERT(gameManifoldHeader, value, 16);
+OFFSET_ASSERT(gameManifoldHeader, unk14, 20);
 OFFSET_ASSERT(gameManifoldHeader, num, 1176);
 OFFSET_ASSERT(gameManifoldHeader, radius, 1180);
 
@@ -159,7 +165,7 @@ OFFSET_ASSERT(gameManifoldStore, num, 1176);
 OFFSET_ASSERT(gameManifoldStore, tolerance, 1180);
 
 extern "C" {
-s64 bulletBodySeparatingAxis(gameBulletBodyState *body, gameBulletBodyInput *input);
+s32 bulletBodySeparatingAxis(gameBulletBodyState *body, gameBulletBodyInput *input);
 s64 bulletContactCacheFindNearest(gameManifoldHeader *cache, gameVec3Ref *point);
-s64 bulletContactCacheAdd(gameManifoldContactCache *cache, f32 *point);
+s32 bulletContactCacheAdd(gameManifoldContactCache *cache, f32 *point);
 }

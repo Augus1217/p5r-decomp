@@ -6,9 +6,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdShaderVertexBind(s64 a1, s64 a1_);
+s64 gfdShaderVertexBind(s64 a1, s64 a2);
 void gfdShaderPushBind(s64 unused, s32 slot);
-s64 gfdShaderFragmentBind(s64 a1, s64 a1_);
+s64 gfdShaderFragmentBind(s64 a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

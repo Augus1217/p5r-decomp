@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 
 /// Size 0xA0.
 typedef struct gfdEPLLineEmitter_tag
@@ -223,25 +224,41 @@ OFFSET_ASSERT(gfdEPLPolygonWindTrail, numSeg, 452);
 /// Size 0x118.
 typedef struct gfdEPLPolygonWindWaveData_tag
 {
-    u8 unk0[272]; ///< 0x0
+    u8 unk0[172]; ///< 0x0
+    gfdCurve waveCurve; ///< 0xAC
+    u8 unkc4[60]; ///< 0xC4
+    gfdRange amplitudeRange; ///< 0x100
+    gfdRange speedRange; ///< 0x108
     f32 amplitude; ///< 0x110
     s32 numWave; ///< 0x114
 } gfdEPLPolygonWindWaveData;
 SIZE_ASSERT(gfdEPLPolygonWindWaveData, 280);
 OFFSET_ASSERT(gfdEPLPolygonWindWaveData, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonWindWaveData, waveCurve, 172);
+OFFSET_ASSERT(gfdEPLPolygonWindWaveData, unkc4, 196);
+OFFSET_ASSERT(gfdEPLPolygonWindWaveData, amplitudeRange, 256);
+OFFSET_ASSERT(gfdEPLPolygonWindWaveData, speedRange, 264);
 OFFSET_ASSERT(gfdEPLPolygonWindWaveData, amplitude, 272);
 OFFSET_ASSERT(gfdEPLPolygonWindWaveData, numWave, 276);
 
 /// Size 0x120.
 typedef struct gfdEPLPolygonWindWave_tag
 {
-    u8 unk0[272]; ///< 0x0
+    u8 unk0[172]; ///< 0x0
+    gfdCurve waveCurve; ///< 0xAC
+    u8 unkc4[60]; ///< 0xC4
+    gfdRange amplitudeRange; ///< 0x100
+    gfdRange speedRange; ///< 0x108
     f32 amplitude; ///< 0x110
     s32 numWave; ///< 0x114
     void *pRange; ///< 0x118
 } gfdEPLPolygonWindWave;
 SIZE_ASSERT(gfdEPLPolygonWindWave, 288);
 OFFSET_ASSERT(gfdEPLPolygonWindWave, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonWindWave, waveCurve, 172);
+OFFSET_ASSERT(gfdEPLPolygonWindWave, unkc4, 196);
+OFFSET_ASSERT(gfdEPLPolygonWindWave, amplitudeRange, 256);
+OFFSET_ASSERT(gfdEPLPolygonWindWave, speedRange, 264);
 OFFSET_ASSERT(gfdEPLPolygonWindWave, amplitude, 272);
 OFFSET_ASSERT(gfdEPLPolygonWindWave, numWave, 276);
 OFFSET_ASSERT(gfdEPLPolygonWindWave, pRange, 280);
@@ -373,7 +390,7 @@ s64 gfdEPLPolygonWindWaveStreamWrite(gfdStream *a0, gfdEPLPolygonWindWaveData *a
 void gfdEPLLineInit(gfdEPLLineEmitter *a0, gfdEPLLineParam *a1, u32 a2, f32 a3);
 void gfdEPLPolygonWindRingStreamRead(gfdStream *a0, gfdEPLPolygonWindRing *a1);
 s64 gfdEPLPolygonWindRingStreamWrite(gfdStream *a0, gfdEPLPolygonWindRing *a1);
-s64 gfdEPLPolygonWindCreate(s64 a1, s64 a1_);
+s64 gfdEPLPolygonWindCreate(s64 a1, s64 a2);
 gfdEPLPolygonWind *gfdEPLPolygonWindAlloc(u32 type, gfdEPLPolygonWindSetup *a1);
 s64 gfdEPLPolygonWindRelease(gfdEPLPolygonWind *a0);
 gfdEPLPolygonWind *gfdEPLPolygonWindClone(gfdEPLPolygonWind *pSrc);

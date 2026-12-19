@@ -82,8 +82,8 @@ OFFSET_ASSERT(needleXmlContext, unk78, 120);
 OFFSET_ASSERT(needleXmlContext, unk7c, 124);
 
 #ifdef __cplusplus
-namespace hh { namespace needle { needleCharSeq *ParseEntityRef(needleCharSeq *a1, unsigned char *a1_, int *a3); } }
-namespace hh { namespace needle { char *BeginMarkup(needleXmlContext *a1, char *a1_, long *a3); } }
-namespace hh { namespace needle { gameScanner *FindNodeByNamePrefix(needleScanState *a0, long a1); } }
-namespace hh { namespace needle { gameScanner *FindNodeByName(needleNodeChain *a0, long a1); } }
+namespace hh { namespace needle { needleCharSeq *ParseEntityRef(needleCharSeq *a1, u8 *a2, s32 *a3); } }
+namespace hh { namespace needle { char *BeginMarkup(needleXmlContext *a1, char *a2, s64 *a3); } }
+namespace hh { namespace needle { gameScanner *FindNodeByNamePrefix(needleScanState *a0, s64 a1); } }
+namespace hh { namespace needle { gameScanner *FindNodeByName(needleNodeChain *a0, s64 a1); } }
 #endif

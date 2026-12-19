@@ -21,14 +21,14 @@ OFFSET_ASSERT(gfdNameEntry, hash, 20);
 typedef struct gfdName_tag
 {
     s32 flags; ///< 0x0
-    u8 unk4[4]; ///< 0x4
+    f32 nameFlags; ///< 0x4
     void *string; ///< 0x8
     s32 length; ///< 0x10
     s32 hash; ///< 0x14
 } gfdName;
 SIZE_ASSERT(gfdName, 24);
 OFFSET_ASSERT(gfdName, flags, 0);
-OFFSET_ASSERT(gfdName, unk4, 4);
+OFFSET_ASSERT(gfdName, nameFlags, 4);
 OFFSET_ASSERT(gfdName, string, 8);
 OFFSET_ASSERT(gfdName, length, 16);
 OFFSET_ASSERT(gfdName, hash, 20);
@@ -46,7 +46,7 @@ gfdName *gfdNameReplaceChar(gfdName *result, char a1, u8 a3);
 bool gfdNameEqual(gfdNameEntry *a0, gfdNameEntry *a1);
 char gfdNameEqualStringHash(gfdName *p0, char *p1, u32 hash);
 s64 gfdNameStreamRead(gfdStream *a0, gfdName *a1);
-s64 gfdNameStreamWrite(gfdStream *a0, gfdName *a1);
+s32 gfdNameStreamWrite(gfdStream *a0, gfdName *a1);
 #ifdef __cplusplus
 }
 #endif

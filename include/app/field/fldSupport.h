@@ -24,9 +24,9 @@ s64 fldSupportMsgRequest(gfdTask *result, s16 a1, s32 a3, char a4);
 bool fldEnemyCheckPathValid(gfdTask *a1);
 s64 fldSetReportValue(gfdTask *result, s16 a1);
 s64 fldLatchUpdate(gfdTask *result);
-s64 fldTaskGetHighFlags(gfdTask *a1);
-s64 fldTaskGetLastValue(gfdTask *a1);
-s64 fldGetValueBonus(s64 a1, s64 a1_);
+s32 fldTaskGetHighFlags(gfdTask *a1);
+s32 fldTaskGetLastValue(gfdTask *a1);
+s32 fldGetValueBonus(s64 a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

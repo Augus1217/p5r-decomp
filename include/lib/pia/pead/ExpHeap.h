@@ -31,14 +31,14 @@ public:
     s64 m_useList; ///< 0xE0
     s32 m_freeListSize; ///< 0xE8
     s32 m_nodeOffset; ///< 0xEC
-    u8 m_unkf0[8]; ///< 0xF0
+    s64 m_nodeList; ///< 0xF0
     s64 m_pNodeEnd; ///< 0xF8
     s32 m_useListSize; ///< 0x100
     s32 m_sortOffset; ///< 0x104
 
     ~ExpHeap();
-    s64 tryCreate(unsigned long a0, pead::SafeStringBase<char> const&a1, pead::Heap *a2, pead::Heap::HeapDirection a3, bool a4);
-    s64 tryCreate(void *a0, unsigned long a1, pead::SafeStringBase<char> const&a2, bool a3);
+    s64 tryCreate(u64 a0, pead::SafeStringBase<char> const&a1, pead::Heap *a2, pead::Heap::HeapDirection a3, bool a4);
+    s64 tryCreate(void *a0, u64 a1, pead::SafeStringBase<char> const&a2, bool a3);
     s64 pushToFreeList_(pead::MemBlock *a0);
     s64 destroy();
     s64 isInclude(void const*a0) const;
@@ -46,26 +46,26 @@ public:
     s64 adjust();
     s64 adjustBack_();
     s64 adjustFront_();
-    s64 tryAlloc(unsigned long a0, int a1);
-    s64 allocFromHead_(unsigned long a0);
-    s64 allocFromHead_(unsigned long a0, int a1);
-    s64 allocFromTail_(unsigned long a0);
-    s64 allocFromTail_(unsigned long a0, int a1);
-    s64 findFreeMemBlockFromHead_(unsigned long a0, pead::ExpHeap::FindMode a1) const;
-    s64 findFreeMemBlockFromHead_(unsigned long a0, int a1, pead::ExpHeap::FindMode a2) const;
-    s64 findFreeMemBlockFromTail_(unsigned long a0, pead::ExpHeap::FindMode a1) const;
-    s64 findFreeMemBlockFromTail_(unsigned long a0, int a1, pead::ExpHeap::FindMode a2) const;
+    s64 tryAlloc(u64 a0, s32 a1);
+    s64 allocFromHead_(u64 a0);
+    s64 allocFromHead_(u64 a0, s32 a1);
+    s64 allocFromTail_(u64 a0);
+    s64 allocFromTail_(u64 a0, s32 a1);
+    s64 findFreeMemBlockFromHead_(u64 a0, pead::ExpHeap::FindMode a1) const;
+    s64 findFreeMemBlockFromHead_(u64 a0, s32 a1, pead::ExpHeap::FindMode a2) const;
+    s64 findFreeMemBlockFromTail_(u64 a0, pead::ExpHeap::FindMode a1) const;
+    s64 findFreeMemBlockFromTail_(u64 a0, s32 a1, pead::ExpHeap::FindMode a2) const;
     s64 free(void *a0);
-    s64 resizeFront(void *a0, unsigned long a1);
-    s64 resizeBack(void *a0, unsigned long a1);
-    s64 tryRealloc(void *a0, unsigned long a1, int a2);
+    s64 resizeFront(void *a0, u64 a1);
+    s64 resizeBack(void *a0, u64 a1);
+    s64 tryRealloc(void *a0, u64 a1, s32 a2);
     s64 getStartAddress() const;
     s64 getEndAddress() const;
     s64 getSize() const;
     s64 getFreeSize() const;
-    s64 getMaxAllocatableSize(int a0) const;
-    static s64 CompareSign(int a0, int a1);
-    s64 dumpYAML(pead::WriteStream &a0, int a1) const;
+    s64 getMaxAllocatableSize(s32 a0) const;
+    static s64 CompareSign(s32 a0, s32 a1);
+    s64 dumpYAML(pead::WriteStream &a0, s32 a1) const;
     s64 dump() const;
     s64 isEmpty() const;
     static s64 CanAllocate();
@@ -94,7 +94,7 @@ OFFSET_ASSERT(pead::ExpHeap, m_freeList, 216);
 OFFSET_ASSERT(pead::ExpHeap, m_useList, 224);
 OFFSET_ASSERT(pead::ExpHeap, m_freeListSize, 232);
 OFFSET_ASSERT(pead::ExpHeap, m_nodeOffset, 236);
-OFFSET_ASSERT(pead::ExpHeap, m_unkf0, 240);
+OFFSET_ASSERT(pead::ExpHeap, m_nodeList, 240);
 OFFSET_ASSERT(pead::ExpHeap, m_pNodeEnd, 248);
 OFFSET_ASSERT(pead::ExpHeap, m_useListSize, 256);
 OFFSET_ASSERT(pead::ExpHeap, m_sortOffset, 260);

@@ -51,6 +51,26 @@ OFFSET_ASSERT(btlAICheckTargetRandomWithBadParam, unk0, 0);
 OFFSET_ASSERT(btlAICheckTargetRandomWithBadParam, pNode, 16);
 OFFSET_ASSERT(btlAICheckTargetRandomWithBadParam, pUnitWithBad, 24);
 
+#ifdef __cplusplus
+/// Size 0x8.
+class btlAICommandListenerVariant_tag
+{
+public:
+    virtual ~btlAICommandListenerVariant_tag();
+};
+SIZE_ASSERT(btlAICommandListenerVariant, 8);
+#endif
+
+#ifdef __cplusplus
+/// Size 0x8.
+class btlAICommandListener_tag
+{
+public:
+    virtual ~btlAICommandListener_tag();
+};
+SIZE_ASSERT(btlAICommandListener, 8);
+#endif
+
 /// Size 0x10.
 struct btlAIContextTargetList_t
 {
@@ -229,7 +249,9 @@ OFFSET_ASSERT(btlAIUnitVariantPlan, unk38, 56);
 class btlAIUnitVariant_tag
 {
 public:
-    u8 unk8[72]; ///< 0x8
+    u8 unk8[56]; ///< 0x8
+    btlAICommandListenerVariant listener; ///< 0x40
+    u8 unk48[8]; ///< 0x48
     btlAIUnitCommandVariant *pCommand; ///< 0x50
     btlAIUnitVariantPlan *pPlan; ///< 0x58
 
@@ -237,6 +259,8 @@ public:
 };
 SIZE_ASSERT(btlAIUnitVariant, 96);
 OFFSET_ASSERT(btlAIUnitVariant, unk8, 8);
+OFFSET_ASSERT(btlAIUnitVariant, listener, 64);
+OFFSET_ASSERT(btlAIUnitVariant, unk48, 72);
 OFFSET_ASSERT(btlAIUnitVariant, pCommand, 80);
 OFFSET_ASSERT(btlAIUnitVariant, pPlan, 88);
 #endif
@@ -297,7 +321,9 @@ OFFSET_ASSERT(btlAIUnitWithBad, pPlan, 88);
 class btlAIUnit_tag
 {
 public:
-    u8 unk8[72]; ///< 0x8
+    u8 unk8[56]; ///< 0x8
+    btlAICommandListener listener; ///< 0x40
+    u8 unk48[8]; ///< 0x48
     btlAIUnitCommand *pCommand; ///< 0x50
     btlAIUnitPlan *pPlan; ///< 0x58
 
@@ -305,6 +331,8 @@ public:
 };
 SIZE_ASSERT(btlAIUnit, 96);
 OFFSET_ASSERT(btlAIUnit, unk8, 8);
+OFFSET_ASSERT(btlAIUnit, listener, 64);
+OFFSET_ASSERT(btlAIUnit, unk48, 72);
 OFFSET_ASSERT(btlAIUnit, pCommand, 80);
 OFFSET_ASSERT(btlAIUnit, pPlan, 88);
 #endif

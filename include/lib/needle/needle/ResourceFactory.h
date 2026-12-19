@@ -26,14 +26,14 @@ OFFSET_ASSERT(needleBufferCreateDesc, unk34, 52);
 /// Size 0x20.
 typedef struct needleBufferLookupDesc_tag
 {
-    u8 unk0[8]; ///< 0x0
+    u64 pBuffer; ///< 0x0
     s64 pKey; ///< 0x8
     u8 unk10[8]; ///< 0x10
     s32 type; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
 } needleBufferLookupDesc;
 SIZE_ASSERT(needleBufferLookupDesc, 32);
-OFFSET_ASSERT(needleBufferLookupDesc, unk0, 0);
+OFFSET_ASSERT(needleBufferLookupDesc, pBuffer, 0);
 OFFSET_ASSERT(needleBufferLookupDesc, pKey, 8);
 OFFSET_ASSERT(needleBufferLookupDesc, unk10, 16);
 OFFSET_ASSERT(needleBufferLookupDesc, type, 24);

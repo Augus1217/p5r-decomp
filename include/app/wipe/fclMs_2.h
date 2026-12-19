@@ -2,8 +2,10 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAction_types.h"
+#include "app/camp/cmpUi.h"
+#include "app/utility/utlList.h"
 
 /// Size 0xF88.
 typedef struct fclMementosShopDrawWork_tag
@@ -224,7 +226,8 @@ OFFSET_ASSERT(fclMsPanelClearWork, pHead, 8);
 /// Size 0x20.
 typedef struct fclMsPanelCursorWork_tag
 {
-    u8 unk0[6]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    u16 limit; ///< 0x4
     s16 flagId; ///< 0x6
     s64 pState; ///< 0x8
     s16 unk10; ///< 0x10
@@ -234,12 +237,29 @@ typedef struct fclMsPanelCursorWork_tag
 } fclMsPanelCursorWork;
 SIZE_ASSERT(fclMsPanelCursorWork, 32);
 OFFSET_ASSERT(fclMsPanelCursorWork, unk0, 0);
+OFFSET_ASSERT(fclMsPanelCursorWork, limit, 4);
 OFFSET_ASSERT(fclMsPanelCursorWork, flagId, 6);
 OFFSET_ASSERT(fclMsPanelCursorWork, pState, 8);
 OFFSET_ASSERT(fclMsPanelCursorWork, unk10, 16);
 OFFSET_ASSERT(fclMsPanelCursorWork, unk12, 18);
 OFFSET_ASSERT(fclMsPanelCursorWork, unk18, 24);
 OFFSET_ASSERT(fclMsPanelCursorWork, unk1a, 26);
+
+/// Size 0x18.
+typedef struct fclMsPanelPageWork_tag
+{
+    u16 flags; ///< 0x0
+    s16 curPage; ///< 0x2
+    u8 unk4[4]; ///< 0x4
+    s64 pData; ///< 0x8
+    s64 pMesh; ///< 0x10
+} fclMsPanelPageWork;
+SIZE_ASSERT(fclMsPanelPageWork, 24);
+OFFSET_ASSERT(fclMsPanelPageWork, flags, 0);
+OFFSET_ASSERT(fclMsPanelPageWork, curPage, 2);
+OFFSET_ASSERT(fclMsPanelPageWork, unk4, 4);
+OFFSET_ASSERT(fclMsPanelPageWork, pData, 8);
+OFFSET_ASSERT(fclMsPanelPageWork, pMesh, 16);
 
 /// Size 0xE18.
 typedef struct fclMsPanelDrawWork_tag
@@ -273,24 +293,27 @@ typedef struct fclMsPanelDrawWork_tag
     cmpUiAnimObjectState *pAnimTop; ///< 0x2C8
     cmpUiAnimObjectState *pAnimMid; ///< 0x2D0
     cmpUiAnimObjectState *pAnimBottom; ///< 0x2D8
-    u8 unk2e0[8]; ///< 0x2E0
+    u8 unk2e0[4]; ///< 0x2E0
+    f32 blendFrom; ///< 0x2E4
     f32 blendAlpha; ///< 0x2E8
-    u8 unk2ec[4]; ///< 0x2EC
+    f32 blendStartX; ///< 0x2EC
     f32 startY; ///< 0x2F0
-    u8 unk2f4[4]; ///< 0x2F4
+    f32 blendEndX; ///< 0x2F4
     f32 endY; ///< 0x2F8
-    u8 unk2fc[4]; ///< 0x2FC
+    f32 blendPivotX; ///< 0x2FC
     f32 pivotY; ///< 0x300
     f32 rotate; ///< 0x304
     f32 scale; ///< 0x308
-    u8 unk30c[188]; ///< 0x30C
+    cmpParticleParam particleA; ///< 0x30C
     s32 colorTint; ///< 0x3C8
     s32 drawId; ///< 0x3CC
     s16 entryNum; ///< 0x3D0
-    u8 unk3d2[6]; ///< 0x3D2
+    u8 unk3d2[2]; ///< 0x3D2
+    f32 blendOffset; ///< 0x3D4
     f32 offsetX; ///< 0x3D8
     f32 offsetY; ///< 0x3DC
-    u8 unk3e0[376]; ///< 0x3E0
+    cmpParticleParam particleB; ///< 0x3E0
+    cmpParticleParam particleC; ///< 0x49C
     cmpUiAnimObjectState *pAnimCellA; ///< 0x558
     cmpUiAnimObjectState *pAnimCellB; ///< 0x560
     cmpUiAnimObjectState *pAnimCellC; ///< 0x568
@@ -314,21 +337,25 @@ typedef struct fclMsPanelDrawWork_tag
     void *pSearchFlags; ///< 0x6E8
     u8 unk6f0[40]; ///< 0x6F0
     s16 mode; ///< 0x718
-    u8 unk71a[6]; ///< 0x71A
+    u8 unk71a[2]; ///< 0x71A
+    f32 colorRed; ///< 0x71C
     f32 colorGreen; ///< 0x720
-    u8 unk724[8]; ///< 0x724
+    f32 colorBlue; ///< 0x724
+    f32 colorAlpha; ///< 0x728
     f32 colorScale; ///< 0x72C
     void *pPanelFlags; ///< 0x730
     u32 *pIdTable; ///< 0x738
     u8 unk740[160]; ///< 0x740
     void *pItemFlags; ///< 0x7E0
-    u8 unk7e8[8]; ///< 0x7E8
+    void *pAnimObj; ///< 0x7E8
     u32 *pIdList; ///< 0x7F0
     u8 unk7f8[176]; ///< 0x7F8
     void *pAnimHandleA; ///< 0x8A8
     void *pAnimHandleB; ///< 0x8B0
     void *pAnimHandleC; ///< 0x8B8
-    u8 unk8c0[66]; ///< 0x8C0
+    u8 unk8c0[64]; ///< 0x8C0
+    u8 drawBits; ///< 0x900
+    u8 unk901[1]; ///< 0x901
     s16 tableIdx; ///< 0x902
     f32 elapsed; ///< 0x904
     f32 duration; ///< 0x908
@@ -338,17 +365,21 @@ typedef struct fclMsPanelDrawWork_tag
     u8 unk914[4]; ///< 0x914
     s64 pMeshPrev; ///< 0x918
     s64 pMesh; ///< 0x920
-    u8 unk928[10]; ///< 0x928
+    u8 unk928[8]; ///< 0x928
+    s16 subFlags; ///< 0x930
     s16 subId; ///< 0x932
     u8 unk934[4]; ///< 0x934
     s64 pMeshSubPrev; ///< 0x938
     s64 pMeshSub; ///< 0x940
-    u8 unk948[10]; ///< 0x948
+    u8 unk948[8]; ///< 0x948
+    s16 auxFlags; ///< 0x950
     s16 auxId; ///< 0x952
     u8 unk954[4]; ///< 0x954
     s64 pMeshAuxPrev; ///< 0x958
     s64 pMeshAux; ///< 0x960
-    u8 unk968[784]; ///< 0x968
+    u8 unk968[8]; ///< 0x968
+    fclMsPanelPageWork page; ///< 0x970
+    u8 unk988[752]; ///< 0x988
     u8 visible; ///< 0xC78
     u8 unkc79[3]; ///< 0xC79
     f32 colorBlend; ///< 0xC7C
@@ -397,23 +428,26 @@ OFFSET_ASSERT(fclMsPanelDrawWork, pAnimTop, 712);
 OFFSET_ASSERT(fclMsPanelDrawWork, pAnimMid, 720);
 OFFSET_ASSERT(fclMsPanelDrawWork, pAnimBottom, 728);
 OFFSET_ASSERT(fclMsPanelDrawWork, unk2e0, 736);
+OFFSET_ASSERT(fclMsPanelDrawWork, blendFrom, 740);
 OFFSET_ASSERT(fclMsPanelDrawWork, blendAlpha, 744);
-OFFSET_ASSERT(fclMsPanelDrawWork, unk2ec, 748);
+OFFSET_ASSERT(fclMsPanelDrawWork, blendStartX, 748);
 OFFSET_ASSERT(fclMsPanelDrawWork, startY, 752);
-OFFSET_ASSERT(fclMsPanelDrawWork, unk2f4, 756);
+OFFSET_ASSERT(fclMsPanelDrawWork, blendEndX, 756);
 OFFSET_ASSERT(fclMsPanelDrawWork, endY, 760);
-OFFSET_ASSERT(fclMsPanelDrawWork, unk2fc, 764);
+OFFSET_ASSERT(fclMsPanelDrawWork, blendPivotX, 764);
 OFFSET_ASSERT(fclMsPanelDrawWork, pivotY, 768);
 OFFSET_ASSERT(fclMsPanelDrawWork, rotate, 772);
 OFFSET_ASSERT(fclMsPanelDrawWork, scale, 776);
-OFFSET_ASSERT(fclMsPanelDrawWork, unk30c, 780);
+OFFSET_ASSERT(fclMsPanelDrawWork, particleA, 780);
 OFFSET_ASSERT(fclMsPanelDrawWork, colorTint, 968);
 OFFSET_ASSERT(fclMsPanelDrawWork, drawId, 972);
 OFFSET_ASSERT(fclMsPanelDrawWork, entryNum, 976);
 OFFSET_ASSERT(fclMsPanelDrawWork, unk3d2, 978);
+OFFSET_ASSERT(fclMsPanelDrawWork, blendOffset, 980);
 OFFSET_ASSERT(fclMsPanelDrawWork, offsetX, 984);
 OFFSET_ASSERT(fclMsPanelDrawWork, offsetY, 988);
-OFFSET_ASSERT(fclMsPanelDrawWork, unk3e0, 992);
+OFFSET_ASSERT(fclMsPanelDrawWork, particleB, 992);
+OFFSET_ASSERT(fclMsPanelDrawWork, particleC, 1180);
 OFFSET_ASSERT(fclMsPanelDrawWork, pAnimCellA, 1368);
 OFFSET_ASSERT(fclMsPanelDrawWork, pAnimCellB, 1376);
 OFFSET_ASSERT(fclMsPanelDrawWork, pAnimCellC, 1384);
@@ -438,20 +472,24 @@ OFFSET_ASSERT(fclMsPanelDrawWork, pSearchFlags, 1768);
 OFFSET_ASSERT(fclMsPanelDrawWork, unk6f0, 1776);
 OFFSET_ASSERT(fclMsPanelDrawWork, mode, 1816);
 OFFSET_ASSERT(fclMsPanelDrawWork, unk71a, 1818);
+OFFSET_ASSERT(fclMsPanelDrawWork, colorRed, 1820);
 OFFSET_ASSERT(fclMsPanelDrawWork, colorGreen, 1824);
-OFFSET_ASSERT(fclMsPanelDrawWork, unk724, 1828);
+OFFSET_ASSERT(fclMsPanelDrawWork, colorBlue, 1828);
+OFFSET_ASSERT(fclMsPanelDrawWork, colorAlpha, 1832);
 OFFSET_ASSERT(fclMsPanelDrawWork, colorScale, 1836);
 OFFSET_ASSERT(fclMsPanelDrawWork, pPanelFlags, 1840);
 OFFSET_ASSERT(fclMsPanelDrawWork, pIdTable, 1848);
 OFFSET_ASSERT(fclMsPanelDrawWork, unk740, 1856);
 OFFSET_ASSERT(fclMsPanelDrawWork, pItemFlags, 2016);
-OFFSET_ASSERT(fclMsPanelDrawWork, unk7e8, 2024);
+OFFSET_ASSERT(fclMsPanelDrawWork, pAnimObj, 2024);
 OFFSET_ASSERT(fclMsPanelDrawWork, pIdList, 2032);
 OFFSET_ASSERT(fclMsPanelDrawWork, unk7f8, 2040);
 OFFSET_ASSERT(fclMsPanelDrawWork, pAnimHandleA, 2216);
 OFFSET_ASSERT(fclMsPanelDrawWork, pAnimHandleB, 2224);
 OFFSET_ASSERT(fclMsPanelDrawWork, pAnimHandleC, 2232);
 OFFSET_ASSERT(fclMsPanelDrawWork, unk8c0, 2240);
+OFFSET_ASSERT(fclMsPanelDrawWork, drawBits, 2304);
+OFFSET_ASSERT(fclMsPanelDrawWork, unk901, 2305);
 OFFSET_ASSERT(fclMsPanelDrawWork, tableIdx, 2306);
 OFFSET_ASSERT(fclMsPanelDrawWork, elapsed, 2308);
 OFFSET_ASSERT(fclMsPanelDrawWork, duration, 2312);
@@ -462,16 +500,20 @@ OFFSET_ASSERT(fclMsPanelDrawWork, unk914, 2324);
 OFFSET_ASSERT(fclMsPanelDrawWork, pMeshPrev, 2328);
 OFFSET_ASSERT(fclMsPanelDrawWork, pMesh, 2336);
 OFFSET_ASSERT(fclMsPanelDrawWork, unk928, 2344);
+OFFSET_ASSERT(fclMsPanelDrawWork, subFlags, 2352);
 OFFSET_ASSERT(fclMsPanelDrawWork, subId, 2354);
 OFFSET_ASSERT(fclMsPanelDrawWork, unk934, 2356);
 OFFSET_ASSERT(fclMsPanelDrawWork, pMeshSubPrev, 2360);
 OFFSET_ASSERT(fclMsPanelDrawWork, pMeshSub, 2368);
 OFFSET_ASSERT(fclMsPanelDrawWork, unk948, 2376);
+OFFSET_ASSERT(fclMsPanelDrawWork, auxFlags, 2384);
 OFFSET_ASSERT(fclMsPanelDrawWork, auxId, 2386);
 OFFSET_ASSERT(fclMsPanelDrawWork, unk954, 2388);
 OFFSET_ASSERT(fclMsPanelDrawWork, pMeshAuxPrev, 2392);
 OFFSET_ASSERT(fclMsPanelDrawWork, pMeshAux, 2400);
 OFFSET_ASSERT(fclMsPanelDrawWork, unk968, 2408);
+OFFSET_ASSERT(fclMsPanelDrawWork, page, 2416);
+OFFSET_ASSERT(fclMsPanelDrawWork, unk988, 2440);
 OFFSET_ASSERT(fclMsPanelDrawWork, visible, 3192);
 OFFSET_ASSERT(fclMsPanelDrawWork, unkc79, 3193);
 OFFSET_ASSERT(fclMsPanelDrawWork, colorBlend, 3196);
@@ -787,26 +829,16 @@ OFFSET_ASSERT(fclMsPanelObjectSet, unk1884, 6276);
 OFFSET_ASSERT(fclMsPanelObjectSet, unk1888, 6280);
 OFFSET_ASSERT(fclMsPanelObjectSet, unk1890, 6288);
 
-/// Size 0x18.
-typedef struct fclMsPanelPageWork_tag
-{
-    u8 unk0[2]; ///< 0x0
-    s16 curPage; ///< 0x2
-    u8 unk4[4]; ///< 0x4
-    s64 pData; ///< 0x8
-    s64 pMesh; ///< 0x10
-} fclMsPanelPageWork;
-SIZE_ASSERT(fclMsPanelPageWork, 24);
-OFFSET_ASSERT(fclMsPanelPageWork, unk0, 0);
-OFFSET_ASSERT(fclMsPanelPageWork, curPage, 2);
-OFFSET_ASSERT(fclMsPanelPageWork, unk4, 4);
-OFFSET_ASSERT(fclMsPanelPageWork, pData, 8);
-OFFSET_ASSERT(fclMsPanelPageWork, pMesh, 16);
-
 /// Size 0x8B8.
 typedef struct fclMsPanelSlideWork_tag
 {
-    u8 unk0[1656]; ///< 0x0
+    u8 unk0[136]; ///< 0x0
+    cmpParticleParam particleParamA; ///< 0x88
+    u8 unk144[660]; ///< 0x144
+    cmpParticleParam particleParamB; ///< 0x3D8
+    u8 unk494[260]; ///< 0x494
+    cmpParticleParam particleParamC; ///< 0x598
+    u8 unk654[36]; ///< 0x654
     s32 state; ///< 0x678
     u8 unk67c[84]; ///< 0x67C
     s64 pCounts; ///< 0x6D0
@@ -820,6 +852,12 @@ typedef struct fclMsPanelSlideWork_tag
 } fclMsPanelSlideWork;
 SIZE_ASSERT(fclMsPanelSlideWork, 2232);
 OFFSET_ASSERT(fclMsPanelSlideWork, unk0, 0);
+OFFSET_ASSERT(fclMsPanelSlideWork, particleParamA, 136);
+OFFSET_ASSERT(fclMsPanelSlideWork, unk144, 324);
+OFFSET_ASSERT(fclMsPanelSlideWork, particleParamB, 984);
+OFFSET_ASSERT(fclMsPanelSlideWork, unk494, 1172);
+OFFSET_ASSERT(fclMsPanelSlideWork, particleParamC, 1432);
+OFFSET_ASSERT(fclMsPanelSlideWork, unk654, 1620);
 OFFSET_ASSERT(fclMsPanelSlideWork, state, 1656);
 OFFSET_ASSERT(fclMsPanelSlideWork, unk67c, 1660);
 OFFSET_ASSERT(fclMsPanelSlideWork, pCounts, 1744);
@@ -837,14 +875,14 @@ typedef struct fclMsPanelStateFlags_tag
     s16 state; ///< 0x0
     u8 unk2[1]; ///< 0x2
     u8 flags; ///< 0x3
-    u8 unk4[2]; ///< 0x4
+    s16 colIdx; ///< 0x4
     s16 rowIdx; ///< 0x6
 } fclMsPanelStateFlags;
 SIZE_ASSERT(fclMsPanelStateFlags, 8);
 OFFSET_ASSERT(fclMsPanelStateFlags, state, 0);
 OFFSET_ASSERT(fclMsPanelStateFlags, unk2, 2);
 OFFSET_ASSERT(fclMsPanelStateFlags, flags, 3);
-OFFSET_ASSERT(fclMsPanelStateFlags, unk4, 4);
+OFFSET_ASSERT(fclMsPanelStateFlags, colIdx, 4);
 OFFSET_ASSERT(fclMsPanelStateFlags, rowIdx, 6);
 
 /// Size 0x1898.
@@ -873,7 +911,7 @@ typedef struct fclMsPanelWork_tag
     s64 pItemE; ///< 0x760
     s64 pItemF; ///< 0x768
     s64 pItemG; ///< 0x770
-    u8 unk778[64]; ///< 0x778
+    s32 *pItemRefs[8]; ///< 0x778
     s64 pCellA; ///< 0x7B8
     s64 pCellB; ///< 0x7C0
     s64 pCellC; ///< 0x7C8
@@ -884,7 +922,7 @@ typedef struct fclMsPanelWork_tag
     s64 pCellF; ///< 0x7F0
     s64 pCellG; ///< 0x7F8
     s64 pCellH; ///< 0x800
-    u8 unk808[80]; ///< 0x808
+    s32 *pSearchRefs[10]; ///< 0x808
     s64 pSearchEntry; ///< 0x858
     u8 unk860[24]; ///< 0x860
     s64 pSearchA; ///< 0x878
@@ -922,20 +960,27 @@ typedef struct fclMsPanelWork_tag
     u8 unk954[4]; ///< 0x954
     s64 pObjRef; ///< 0x958
     s64 pMeshAlt; ///< 0x960
-    u8 unk968[1160]; ///< 0x968
+    u8 unk968[8]; ///< 0x968
+    fclMsPanelPageWork pageWork; ///< 0x970
+    u8 unk988[8]; ///< 0x988
+    gfdEnvironment env; ///< 0x990
     f32 fadeAlpha; ///< 0xDF0
     u8 unkdf4[4]; ///< 0xDF4
     s64 pAnimFade; ///< 0xDF8
     u8 unke00[8]; ///< 0xE00
     s64 pAnimEntry; ///< 0xE08
-    u8 unke10[984]; ///< 0xE10
+    u8 unke10[376]; ///< 0xE10
+    utlListNodeWork_s animNodeWork; ///< 0xF88
+    u8 unkfc0[552]; ///< 0xFC0
     s16 isHidden; ///< 0x11E8
     u8 unk11ea[838]; ///< 0x11EA
     s16 isLocked; ///< 0x1530
     u8 unk1532[432]; ///< 0x1532
     s16 lastIdx; ///< 0x16E2
     s16 slotIdx; ///< 0x16E4
-    u8 unk16e6[426]; ///< 0x16E6
+    u8 unk16e6[418]; ///< 0x16E6
+    u8 workBuf[2]; ///< 0x1888
+    u8 unk188a[6]; ///< 0x188A
     s64 pTex; ///< 0x1890
 } fclMsPanelWork;
 SIZE_ASSERT(fclMsPanelWork, 6296);
@@ -962,7 +1007,7 @@ OFFSET_ASSERT(fclMsPanelWork, pItemD, 1880);
 OFFSET_ASSERT(fclMsPanelWork, pItemE, 1888);
 OFFSET_ASSERT(fclMsPanelWork, pItemF, 1896);
 OFFSET_ASSERT(fclMsPanelWork, pItemG, 1904);
-OFFSET_ASSERT(fclMsPanelWork, unk778, 1912);
+OFFSET_ASSERT(fclMsPanelWork, pItemRefs, 1912);
 OFFSET_ASSERT(fclMsPanelWork, pCellA, 1976);
 OFFSET_ASSERT(fclMsPanelWork, pCellB, 1984);
 OFFSET_ASSERT(fclMsPanelWork, pCellC, 1992);
@@ -973,7 +1018,7 @@ OFFSET_ASSERT(fclMsPanelWork, pFlagB, 2024);
 OFFSET_ASSERT(fclMsPanelWork, pCellF, 2032);
 OFFSET_ASSERT(fclMsPanelWork, pCellG, 2040);
 OFFSET_ASSERT(fclMsPanelWork, pCellH, 2048);
-OFFSET_ASSERT(fclMsPanelWork, unk808, 2056);
+OFFSET_ASSERT(fclMsPanelWork, pSearchRefs, 2056);
 OFFSET_ASSERT(fclMsPanelWork, pSearchEntry, 2136);
 OFFSET_ASSERT(fclMsPanelWork, unk860, 2144);
 OFFSET_ASSERT(fclMsPanelWork, pSearchA, 2168);
@@ -1012,12 +1057,17 @@ OFFSET_ASSERT(fclMsPanelWork, unk954, 2388);
 OFFSET_ASSERT(fclMsPanelWork, pObjRef, 2392);
 OFFSET_ASSERT(fclMsPanelWork, pMeshAlt, 2400);
 OFFSET_ASSERT(fclMsPanelWork, unk968, 2408);
+OFFSET_ASSERT(fclMsPanelWork, pageWork, 2416);
+OFFSET_ASSERT(fclMsPanelWork, unk988, 2440);
+OFFSET_ASSERT(fclMsPanelWork, env, 2448);
 OFFSET_ASSERT(fclMsPanelWork, fadeAlpha, 3568);
 OFFSET_ASSERT(fclMsPanelWork, unkdf4, 3572);
 OFFSET_ASSERT(fclMsPanelWork, pAnimFade, 3576);
 OFFSET_ASSERT(fclMsPanelWork, unke00, 3584);
 OFFSET_ASSERT(fclMsPanelWork, pAnimEntry, 3592);
 OFFSET_ASSERT(fclMsPanelWork, unke10, 3600);
+OFFSET_ASSERT(fclMsPanelWork, animNodeWork, 3976);
+OFFSET_ASSERT(fclMsPanelWork, unkfc0, 4032);
 OFFSET_ASSERT(fclMsPanelWork, isHidden, 4584);
 OFFSET_ASSERT(fclMsPanelWork, unk11ea, 4586);
 OFFSET_ASSERT(fclMsPanelWork, isLocked, 5424);
@@ -1025,6 +1075,8 @@ OFFSET_ASSERT(fclMsPanelWork, unk1532, 5426);
 OFFSET_ASSERT(fclMsPanelWork, lastIdx, 5858);
 OFFSET_ASSERT(fclMsPanelWork, slotIdx, 5860);
 OFFSET_ASSERT(fclMsPanelWork, unk16e6, 5862);
+OFFSET_ASSERT(fclMsPanelWork, workBuf, 6280);
+OFFSET_ASSERT(fclMsPanelWork, unk188a, 6282);
 OFFSET_ASSERT(fclMsPanelWork, pTex, 6288);
 
 /// Size 0x11.
@@ -1144,19 +1196,22 @@ OFFSET_ASSERT(fclMsSelectViewSwitchWork, pList, 48);
 /// Size 0xC.
 typedef struct fclMsShopListWork_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u8 isActive; ///< 0x0
+    u8 unk1[3]; ///< 0x1
     s32 cursor; ///< 0x4
     s32 num; ///< 0x8
 } fclMsShopListWork;
 SIZE_ASSERT(fclMsShopListWork, 12);
-OFFSET_ASSERT(fclMsShopListWork, unk0, 0);
+OFFSET_ASSERT(fclMsShopListWork, isActive, 0);
+OFFSET_ASSERT(fclMsShopListWork, unk1, 1);
 OFFSET_ASSERT(fclMsShopListWork, cursor, 4);
 OFFSET_ASSERT(fclMsShopListWork, num, 8);
 
 /// Size 0x16E0.
 typedef struct fclMsTabSelectWork_tag
 {
-    u8 unk0[5832]; ///< 0x0
+    u8 unk0[2072]; ///< 0x0
+    s32 *selectTable[470]; ///< 0x818
     s64 pSelect; ///< 0x16C8
     cmpUiAnimObjectState *pTabAnim; ///< 0x16D0
     s16 tabCol; ///< 0x16D8
@@ -1166,6 +1221,7 @@ typedef struct fclMsTabSelectWork_tag
 } fclMsTabSelectWork;
 SIZE_ASSERT(fclMsTabSelectWork, 5856);
 OFFSET_ASSERT(fclMsTabSelectWork, unk0, 0);
+OFFSET_ASSERT(fclMsTabSelectWork, selectTable, 2072);
 OFFSET_ASSERT(fclMsTabSelectWork, pSelect, 5832);
 OFFSET_ASSERT(fclMsTabSelectWork, pTabAnim, 5840);
 OFFSET_ASSERT(fclMsTabSelectWork, tabCol, 5848);
@@ -1183,20 +1239,20 @@ u32 *fclMsSelectViewCreateRow2(fclMsSelectViewRow2Work *a0);
 u32 *fclMsSelectViewCreateSwitchRow(fclMsSelectViewSwitchWork *a0);
 u32 *fclMsSelectViewCreateRow6(fclMsSelectViewRow2Work *a0);
 s64 fclMementosShopStart(gfdTask *a0);
-s64 fclMsProc(gfdTask *a1, long double a1_);
-s64 fclMementosShopIsActive(void);
+s64 fclMsProc(gfdTask *a1, long double a2);
+s32 fclMementosShopIsActive(void);
 void fclMementosShopRequestEnd(void);
 s64 fclMsShopListRefresh(void);
 s64 fclMsShopListUpdate(u32 *a0, u32 *a1, fclMsShopListWork *a2);
-f32 fclMsShopStateUpdate(u32 a1, u8 a1_, s32 a3, u32 a4, u32 a5, u32 a6, s16 a7, sprWork_s *a8, f32 a9, f32 a10, long double a11, f32 a12, f32 a13, long double a14);
+f32 fclMsShopStateUpdate(u32 a1, u8 a2, s32 a3, u32 a4, u32 a5, u32 a6, s16 a7, sprWork_s *a8, f32 a9, f32 a10, long double a11, f32 a12, f32 a13, long double a14);
 void fclMsPanelSetState(fclMsPanelWork *a0, u64 a1);
 s32 *fclMsPanelDraw(fclMsPanelDrawWork *a0, f32 a1);
 void fclMementosShopDraw(s64 a0, fclMementosShopDrawWork *a1);
-s64 fclMsPanelStateInit(s64 a1, fclMsPanelStateFlags *a1_);
+s64 fclMsPanelStateInit(s64 a1, fclMsPanelStateFlags *a2);
 s64 fclMementosShopDrawOverlay(s64 a0, fclMementosShopOverlayWork *a1);
 s64 fclMementosShopAnimSetFree(fldPanelSearchObjAnimSet *a0);
-s64 fclMsAnimObjSetupSlide(s64 a1, s64 a1_, s64 a3, s64 a4);
-void fclMsPanelAnimApplyEntry(s64 a1, s64 a1_);
+s64 fclMsAnimObjSetupSlide(s64 a1, s64 a2, s64 a3, s64 a4);
+void fclMsPanelAnimApplyEntry(s64 a1, s64 a2);
 utlListNodeWork_s *fclMsPanelAnimInit(utlListNodeWork_s *result, u16 a1);
 void fclMsPanelAnimUpdate(fclMsPanelObjectSet *a0, s64 a1);
 utlListNodeWork_s *fclMsPanelAnimReset(fclMsPanelObjectSet *a0);
@@ -1214,16 +1270,16 @@ void fclMsPanelClearAnim(fclMsPanelClearWork *a0, s64 *a1, s64 a2, u64 a3, char 
 void fclMsPanelAnimSet(fclMsPanelClearWork *a0, s64 *a1, s64 a2, u64 a3, fclMsPanelAnimTarget *a4);
 void fclMsPanelCursorSet(fclMsPanelCursorWork *a0, s64 *a1, char *a2, s64 a3, s64 a4, s64 a5, void *a6, s64 a7);
 utlListNodeWork_s *fclMsTabSelect(fclMsTabSelectWork *a0, s16 a1, u16 a2, s16 a3);
-s64 fclMsTabHighlightAnim(s64 a1, s64 a1_);
+s64 fclMsTabHighlightAnim(s64 a1, s64 a2);
 s64 fclMsPanelListReset(fclMsPanelPageWork *a0, s32 a1);
 s64 fclMsPanelInit(fclMsPanelInitWork *a0);
-void fclMsPanelRelease(u32 a1, s32 a1_, u32 a3, u8 a4, u32 a5, u8 a6, u16 a7, u32 a8, f32 a9, f32 a10, long double a11, sprWork_s *a12);
+void fclMsPanelRelease(u32 a1, s32 a2, u32 a3, u8 a4, u32 a5, u8 a6, u16 a7, u32 a8, f32 a9, f32 a10, long double a11, sprWork_s *a12);
 f32 sprScreenSpriteDrawRotated(sprWork_s *a0, f32 a1, f32 a2, long double a3, f32 a4, s64 a5, u32 a6, u32 a7);
 s64 fclMsPanelEnd(u32 a0, u8 a1, u16 a2, sprWork_s *a3, f32 a4, f32 a5);
 s64 fclPersonaSkillCardShopTaskStart(void);
 s64 fldSearchObjectUpdate(gfdTask *a1);
 s64 fldTaskFreeWork(gfdTask *a0);
-s64 fclPersonaSkillCardShopCheckRunning(void);
+s32 fclPersonaSkillCardShopCheckRunning(void);
 #ifdef __cplusplus
 }
 #endif

@@ -22,7 +22,7 @@ s64 fldStaffRollTaskUpdate(gfdTask *a1);
 s64 fldStaffRollTaskDestroy(gfdTask *a0);
 s64 fldStaffRollSetRenderState2D(void);
 void fldStaffRollDrawTexture(s64 a0, fldStaffRollDrawState *a1);
-s64 cmpStaffRollSkipUpdate(u32 *a1, s16 a1_);
+s32 cmpStaffRollSkipUpdate(u32 *a1, s16 a2);
 void cmpTitleResTaskCreate(void);
 s64 cmpTitleResTaskUpdate(gfdTask *a1);
 s64 cmpFreeWorkDataC(gfdTask *a0);

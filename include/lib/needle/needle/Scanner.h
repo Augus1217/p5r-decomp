@@ -10,7 +10,8 @@ class Scanner
 public:
     s64 m_pContext; ///< 0x8
     s64 m_pPending; ///< 0x10
-    u8 m_unk18[8]; ///< 0x18
+    s32 m_Flags; ///< 0x18
+    u8 m_unk1c[4]; ///< 0x1C
     s64 m_pFirst; ///< 0x20
     s64 m_pLast; ///< 0x28
     s64 m_pHead; ///< 0x30
@@ -32,13 +33,14 @@ public:
     virtual s64 Matches(void *a0) = 0;
     virtual s64 Accept(hh::needle::VisitorDoc *a0) = 0;
     virtual ~Scanner();
-    virtual char *ParseNext(char *a0, long a1);
+    virtual char *ParseNext(char *a0, s64 a1);
 };
 } }
 SIZE_ASSERT(hh::needle::Scanner, 64);
 OFFSET_ASSERT(hh::needle::Scanner, m_pContext, 8);
 OFFSET_ASSERT(hh::needle::Scanner, m_pPending, 16);
-OFFSET_ASSERT(hh::needle::Scanner, m_unk18, 24);
+OFFSET_ASSERT(hh::needle::Scanner, m_Flags, 24);
+OFFSET_ASSERT(hh::needle::Scanner, m_unk1c, 28);
 OFFSET_ASSERT(hh::needle::Scanner, m_pFirst, 32);
 OFFSET_ASSERT(hh::needle::Scanner, m_pLast, 40);
 OFFSET_ASSERT(hh::needle::Scanner, m_pHead, 48);

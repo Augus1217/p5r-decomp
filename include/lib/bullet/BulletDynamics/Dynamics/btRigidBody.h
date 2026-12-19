@@ -22,7 +22,7 @@ class btConstraintSolver
 {
 public:
     // layout unknown: no IDB struct
-    void prepareSolve(int a0, int a1);
+    void prepareSolve(s32 a0, s32 a1);
     void allSolved(btContactSolverInfo const&a0, btIDebugDraw *a1, btStackAlloc *a2);
 };
 
@@ -35,8 +35,8 @@ public:
     virtual s32 calculateSerializeBufferSize() const;
     virtual const char *serialize(void *a0, btSerializer *a1) const;
     virtual s64 serializeSingleObject(btSerializer *a0) const;
-    btRigidBody(long a0, long a1, long *a2, float a3);
-    s64 setDamping(float linDamping, float angDamping);
+    btRigidBody(s64 a0, s64 a1, s64 *a2, f32 a3);
+    s64 setDamping(f32 linDamping, f32 angDamping);
 };
 SIZE_ASSERT(btRigidBody, 280);
 
@@ -540,5 +540,5 @@ f32 bulletBodyCacheSetMass(bulletBodyCache *cache, gameVec3Ref *massVec, f32 dt)
 void bulletStepStateAdvance(bulletStepState *state, f32 dt);
 }
 
-s64 btAlignedAllocInternal(unsigned int a0, int a1);
+s64 btAlignedAllocInternal(u32 a0, s32 a1);
 void btAlignedFreeInternal(void *a0);

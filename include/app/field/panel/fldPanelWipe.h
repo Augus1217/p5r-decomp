@@ -59,13 +59,15 @@ typedef struct fldMenuCapture_tag
 {
     u8 unk0[16]; ///< 0x0
     s64 pTexture; ///< 0x10
-    u8 unk18[178]; ///< 0x18
+    u8 unk18[176]; ///< 0x18
+    s16 flags; ///< 0xC8
     u8 pad_ca[6]; ///< 0xCA
 } fldMenuCapture;
 SIZE_ASSERT(fldMenuCapture, 208);
 OFFSET_ASSERT(fldMenuCapture, unk0, 0);
 OFFSET_ASSERT(fldMenuCapture, pTexture, 16);
 OFFSET_ASSERT(fldMenuCapture, unk18, 24);
+OFFSET_ASSERT(fldMenuCapture, flags, 200);
 
 /// Size 0x18.
 typedef struct fldMenuTexture_tag
@@ -196,11 +198,19 @@ OFFSET_ASSERT(fldPanelMeshSlot, pNode, 16);
 /// Size 0x68.
 typedef struct fldPanelMeshTextureSet_tag
 {
-    u8 unk0[96]; ///< 0x0
+    u8 unk0[32]; ///< 0x0
+    fldPanelMeshSlot slotA; ///< 0x20
+    u8 unk38[8]; ///< 0x38
+    fldPanelMeshSlot slotB; ///< 0x40
+    u8 unk58[8]; ///< 0x58
     s64 pTexture; ///< 0x60
 } fldPanelMeshTextureSet;
 SIZE_ASSERT(fldPanelMeshTextureSet, 104);
 OFFSET_ASSERT(fldPanelMeshTextureSet, unk0, 0);
+OFFSET_ASSERT(fldPanelMeshTextureSet, slotA, 32);
+OFFSET_ASSERT(fldPanelMeshTextureSet, unk38, 56);
+OFFSET_ASSERT(fldPanelMeshTextureSet, slotB, 64);
+OFFSET_ASSERT(fldPanelMeshTextureSet, unk58, 88);
 OFFSET_ASSERT(fldPanelMeshTextureSet, pTexture, 96);
 
 /// Size 0xC.
@@ -274,10 +284,27 @@ OFFSET_ASSERT(fldPanelWipe, pWipeAux, 160);
 OFFSET_ASSERT(fldPanelWipe, unka8, 168);
 OFFSET_ASSERT(fldPanelWipe, flags, 200);
 
+/// Size 0x18.
+typedef struct fldRotSprite_tag
+{
+    f32 alpha; ///< 0x0
+    f32 scale; ///< 0x4
+    u8 unk8[8]; ///< 0x8
+    f32 angle; ///< 0x10
+    f32 posY; ///< 0x14
+} fldRotSprite;
+SIZE_ASSERT(fldRotSprite, 24);
+OFFSET_ASSERT(fldRotSprite, alpha, 0);
+OFFSET_ASSERT(fldRotSprite, scale, 4);
+OFFSET_ASSERT(fldRotSprite, unk8, 8);
+OFFSET_ASSERT(fldRotSprite, angle, 16);
+OFFSET_ASSERT(fldRotSprite, posY, 20);
+
 /// Size 0x70.
 typedef struct fldSccNeonWork_tag
 {
-    u8 unk0[8]; ///< 0x0
+    f32 randValue; ///< 0x0
+    f32 randRange; ///< 0x4
     s16 kind; ///< 0x8
     s16 subKind; ///< 0xA
     f32 scaleX; ///< 0xC
@@ -297,7 +324,7 @@ typedef struct fldSccNeonWork_tag
     s32 brightness; ///< 0x44
     f32 lifeTime; ///< 0x48
     f32 spin; ///< 0x4C
-    u8 unk50[2]; ///< 0x50
+    s16 spinRange; ///< 0x50
     s16 shape; ///< 0x52
     s32 handle; ///< 0x54
     f32 rate; ///< 0x58
@@ -307,7 +334,8 @@ typedef struct fldSccNeonWork_tag
     u8 pad_6c[4]; ///< 0x6C
 } fldSccNeonWork;
 SIZE_ASSERT(fldSccNeonWork, 112);
-OFFSET_ASSERT(fldSccNeonWork, unk0, 0);
+OFFSET_ASSERT(fldSccNeonWork, randValue, 0);
+OFFSET_ASSERT(fldSccNeonWork, randRange, 4);
 OFFSET_ASSERT(fldSccNeonWork, kind, 8);
 OFFSET_ASSERT(fldSccNeonWork, subKind, 10);
 OFFSET_ASSERT(fldSccNeonWork, scaleX, 12);
@@ -327,7 +355,7 @@ OFFSET_ASSERT(fldSccNeonWork, scaleZ, 64);
 OFFSET_ASSERT(fldSccNeonWork, brightness, 68);
 OFFSET_ASSERT(fldSccNeonWork, lifeTime, 72);
 OFFSET_ASSERT(fldSccNeonWork, spin, 76);
-OFFSET_ASSERT(fldSccNeonWork, unk50, 80);
+OFFSET_ASSERT(fldSccNeonWork, spinRange, 80);
 OFFSET_ASSERT(fldSccNeonWork, shape, 82);
 OFFSET_ASSERT(fldSccNeonWork, handle, 84);
 OFFSET_ASSERT(fldSccNeonWork, rate, 88);
@@ -424,7 +452,7 @@ OFFSET_ASSERT(fldScnChgResource, pNameExtra, 5672);
 /// Size 0x1638.
 typedef struct fldScnChgWork_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x0
     s32 state; ///< 0x4
     s16 sceneIndex; ///< 0x8
     s16 subIndex; ///< 0xA
@@ -618,7 +646,7 @@ typedef struct fldScnChgWork_tag
     s64 unk1628; ///< 0x1630
 } fldScnChgWork;
 SIZE_ASSERT(fldScnChgWork, 5688);
-OFFSET_ASSERT(fldScnChgWork, unk0, 0);
+OFFSET_ASSERT(fldScnChgWork, flags, 0);
 OFFSET_ASSERT(fldScnChgWork, state, 4);
 OFFSET_ASSERT(fldScnChgWork, sceneIndex, 8);
 OFFSET_ASSERT(fldScnChgWork, subIndex, 10);
@@ -1029,7 +1057,8 @@ typedef struct fldSlideBandWork_tag
     u8 unke52[34]; ///< 0xE52
     _C3AD596546F8B2B617B3DDAC6587CCD2 spawnOff; ///< 0xE74
     f32 spawnRate; ///< 0xE78
-    u8 unke7c[1924]; ///< 0xE7C
+    u8 unke7c[4]; ///< 0xE7C
+    u8 slotFlags[1920]; ///< 0xE80
     s64 drawRef; ///< 0x1600
     s64 npcRefA; ///< 0x1608
     s64 npcRefB; ///< 0x1610
@@ -1209,6 +1238,7 @@ OFFSET_ASSERT(fldSlideBandWork, unke52, 3666);
 OFFSET_ASSERT(fldSlideBandWork, spawnOff, 3700);
 OFFSET_ASSERT(fldSlideBandWork, spawnRate, 3704);
 OFFSET_ASSERT(fldSlideBandWork, unke7c, 3708);
+OFFSET_ASSERT(fldSlideBandWork, slotFlags, 3712);
 OFFSET_ASSERT(fldSlideBandWork, drawRef, 5632);
 OFFSET_ASSERT(fldSlideBandWork, npcRefA, 5640);
 OFFSET_ASSERT(fldSlideBandWork, npcRefB, 5648);
@@ -1261,13 +1291,19 @@ typedef struct fldSpriteList_tag
 {
     u8 unk0[4]; ///< 0x0
     f32 alpha; ///< 0x4
-    u8 unk8[392]; ///< 0x8
+    u8 unk8[44]; ///< 0x8
+    fldRotSprite rotSprite; ///< 0x34
+    u8 unk4c[232]; ///< 0x4C
+    u8 spriteIds[92]; ///< 0x134
     s64 pOverlayTex; ///< 0x190
 } fldSpriteList;
 SIZE_ASSERT(fldSpriteList, 408);
 OFFSET_ASSERT(fldSpriteList, unk0, 0);
 OFFSET_ASSERT(fldSpriteList, alpha, 4);
 OFFSET_ASSERT(fldSpriteList, unk8, 8);
+OFFSET_ASSERT(fldSpriteList, rotSprite, 52);
+OFFSET_ASSERT(fldSpriteList, unk4c, 76);
+OFFSET_ASSERT(fldSpriteList, spriteIds, 308);
 OFFSET_ASSERT(fldSpriteList, pOverlayTex, 400);
 
 /// Size 0x1628.
@@ -1514,7 +1550,7 @@ OFFSET_ASSERT(fldWipeTexSlot, pTexJob, 5640);
 extern "C" {
 #endif
 gfdTask *fldPanelStartLoad(fldPanelLoadWork *a0);
-s64 fldPanelModeGet(u32 a0, s32 a1, f32 *a2, fldPanelLoadWork *a3);
+s32 fldPanelModeGet(u32 a0, s32 a1, f32 *a2, fldPanelLoadWork *a3);
 gfdTask *fldPanelCreateFixed(fldPanelFixedState *a0);
 gfdTask *fldPanelCreateDaily(fldPanelFixedState *a0);
 s64 fldWipeTexSlotUpdate(fldWipeTexSlot *a0);
@@ -1523,8 +1559,8 @@ void fldSccNeonInit(fldSccNeonWork *a0, f32 a1);
 u32 *fldSeqStart(fldSeq *pSeq, f32 time);
 bool fldSeqUpdate(fldSeqCtrl *a0);
 u64 *fldWipeCrowdUpdate(fldWipeCrowd *a0, s16 a1, f32 a2, char *a3, u32 a4);
-s64 fldWipeCrowdTexUpdate(fldWipeCrowdTex *a0, u32 *a1);
-s64 fldWipeTexPairUpdate(fldWipeTexPair *a0);
+s32 fldWipeCrowdTexUpdate(fldWipeCrowdTex *a0, u32 *a1);
+s32 fldWipeTexPairUpdate(fldWipeTexPair *a0);
 s64 fldSccNeonUpdateDraw(s64 a0, fldSlideBandWork *a1);
 void fldScnChgResourceFree(fldScnChgResource *a0);
 s64 fldScnChgTexTaskFree(gfdTask *a1);
@@ -1532,7 +1568,7 @@ s64 fldWipeCrowdTexTaskFree(gfdTask *a1);
 void fldWipeCrowdTexFree(fldWipeCrowdTexRes *pRes);
 s64 fldWipeBrushEnd(gfdTask *a1);
 bool fldFlagsIsActive(u32 *pFlags);
-s64 fldPanelUpdateLoadMode(fldPanelWork_t *a1, u32 a1_, s32 a3);
+s64 fldPanelUpdateLoadMode(fldPanelWork_t *a1, u32 a2, s32 a3);
 s32 *fldPakSlotGet(fldPakSlot *pSlot);
 s64 fldCalendarPakUpdate(fldCalendarPak *a0);
 s64 fldPakSlotIsReady(fldPakSlotPair *a0);
@@ -1541,10 +1577,10 @@ void fldSlideBandCreate(fldScnChgWork *a0, void *a1, u8 a2, char a3, f32 a4);
 void fldSlideBandUpdate(fldSlideBand *a0);
 u8 *fldScnChgParticleSpawn(fldScnChgWork *a0, s16 a1);
 s64 fldScnChgRenderStateReset(fldScnChgWork *a0);
-s64 fldSlideBandUpdateStep(fldScnChgWork *a0, void *a1, f32 a2);
-s64 fldWipeColorCalc(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
+s32 fldSlideBandUpdateStep(fldScnChgWork *a0, void *a1, f32 a2);
+s64 fldWipeColorCalc(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 void fldWipeBandDraw(fldWipeBandDrawState *a0, fldWipeBand *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
-s64 fldWipeColorBlend(fldScnChgWork *a0, s16 a1, s16 a2, char a3);
+s32 fldWipeColorBlend(fldScnChgWork *a0, s16 a1, s16 a2, char a3);
 void fldSpriteListDraw(fldSpriteList *a0, long double a1, f32 a2);
 void fldRotSpriteListDraw(fldSpriteList *a0, s64 a1, s64 a2, f32 a3, f32 a4);
 s64 fldGetWipeKind(void);

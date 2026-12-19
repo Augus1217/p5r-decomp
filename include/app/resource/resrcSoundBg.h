@@ -48,12 +48,12 @@ OFFSET_ASSERT(resrcSoundSrcData, unk3c, 60);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 resrcSoundSheetAddSource(resrcSoundEnvSheetData *a0, resrcSoundSrcData *a1, appResrcUnit *a2);
-s64 appResrcRefreshHold(appResrcUnit *a0, appResrcUnit *a1);
+s32 resrcSoundSheetAddSource(resrcSoundEnvSheetData *a0, resrcSoundSrcData *a1, appResrcUnit *a2);
+s32 appResrcRefreshHold(appResrcUnit *a0, appResrcUnit *a1);
 void appResrcSoundPlay(appResrcUnit *a0);
 void fldSetCameraAisac(void *enable, f32 value);
 s64 resrcSoundBgEnvRead(void);
-s64 resrcSoundBgEnvSync(void);
+s32 resrcSoundBgEnvSync(void);
 #ifdef __cplusplus
 }
 #endif

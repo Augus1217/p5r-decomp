@@ -58,11 +58,11 @@ s64 *appResrcCreateEntry(void *a0, u64 a1, s32 a2);
 s64 *appResrcSlotFindOrAlloc(void *a0, u64 a1, s32 a2);
 s64 appResrcSlotGetLast(void *a0, s32 a1);
 s64 appResrcMobColorTableOpen(void);
-s64 appResrcMobColorTableRead(void);
+s32 appResrcMobColorTableRead(void);
 s64 appResrcColorParamSetup(appResrcUnit *a1);
 s64 appResrcMobColorTableFind(s64 a1);
-s64 appResrcColorEntryPick(s32 a0, appResrcColorSet *a1, s32 a2, s32 a3, gfdRGB *a4);
-s64 appResrcMaterialColorApply(appResrcUnit *a0, appResrcColorParam *a1);
+s32 appResrcColorEntryPick(s32 a0, appResrcColorSet *a1, s32 a2, s32 a3, gfdRGB *a4);
+s32 appResrcMaterialColorApply(appResrcUnit *a0, appResrcColorParam *a1);
 s64 appResrcNpcApplyMobColor(appResrcNpcModel2 *a0);
 #ifdef __cplusplus
 }

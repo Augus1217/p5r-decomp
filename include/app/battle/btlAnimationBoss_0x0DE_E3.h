@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAnimationEnemy_2.h"
-#include "app/battle/btlSoundBoss.h"
 
 namespace btl { namespace animation { 
 /// Size 0x228.
@@ -13,16 +13,16 @@ public:
     virtual bool CanAct() = 0;
     virtual bool IsDown() = 0;
     virtual s64 ExistsProvoke() = 0;
-    virtual s64 DownWait(char a0, char a1, long double a2, double a3, long double a4) = 0;
-    virtual s64 PlayMotion(int a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5) = 0;
+    virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4) = 0;
+    virtual s64 PlayMotion(s32 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5) = 0;
     virtual gfdAnimController *GetAnimController() = 0;
     Boss_0x0DE_E3(gfw::SmartPointer<btl::Unit> a0);
     ~Boss_0x0DE_E3();
-    s64 Damage(char a0, char a1, long double a2, float a3, long double a4);
+    s64 Damage(char a0, char a1, long double a2, f32 a3, long double a4);
     bool IsInactive();
     bool IsEndMotion();
     bool IsAttackMotion();
-    s64 PlayDamageReaction(bool a0, bool a1, float a2, float a3, float a4);
+    s64 PlayDamageReaction(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
     bool IsDownFinished();
     void UpdateAnimBlend();
 };

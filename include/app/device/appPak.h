@@ -35,26 +35,26 @@ OFFSET_ASSERT(appPakLoadRequestNode, isCached, 184);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 appPakFileGetLoadState(char *a0);
+s32 appPakFileGetLoadState(char *a0);
 void gameTitleStubNop(void);
-s64 cmpPressAnyGetLayout(void);
+s32 cmpPressAnyGetLayout(void);
 void gameAppUpdateStubA(void);
 void gameAppUpdateStubB(void);
 void appPakEmptyStub(void);
-s64 appPakSlotAcquire(s32 a1, u32 *a1_, s32 *a3);
-s64 appPakSlotTryReserve(s64 a1);
-s64 appPakFileSlotStart(s64 a1);
-s64 appPakFileBusyBegin(void);
-s64 appPakFileSlotEnd(s64 a1);
+s32 appPakSlotAcquire(s32 a1, u32 *a2, s32 *a3);
+s32 appPakSlotTryReserve(s64 a1);
+s32 appPakFileSlotStart(s64 a1);
+s32 appPakFileBusyBegin(void);
+s32 appPakFileSlotEnd(s64 a1);
 void appPakReadNoop(void);
 s64 appPakLoadThreadMain(void);
 void appPakRequestUpdateLoad(appPakLoadRequestNode *a0);
 __n128 appPakFileListAddEntries(appPakLoadRequestNode *a0);
-s64 appPakFileListAdd(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 appPakFileListAdd(s64 a1, s64 a2, s64 a3, s64 a4);
 void appPakInitNoop(void);
-s64 appPakIsInstalled(void);
+s32 appPakIsInstalled(void);
 void appPakUpdateNoop(void);
-s64 appPakIsDownloading(void);
+s32 appPakIsDownloading(void);
 void appPakTermNoop(void);
 #ifdef __cplusplus
 }

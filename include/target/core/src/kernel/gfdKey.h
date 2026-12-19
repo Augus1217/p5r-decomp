@@ -84,7 +84,7 @@ void gfdKeyMOTIONStreamRead(gfdStream *pStream, gfdKeyMotionEntry *a1);
 s32 gfdKeyMOTIONStreamWrite(gfdStream *pStream, gfdKeyMotionEntry *a1);
 f64 gfdGetFloatMaxAlt(void);
 void gfdHalfQuatSlerp(gfdHalfVec *a0, gfdPoseHalf *a1, gfdPoseHalf *a2, f32 a3);
-f32 gfdHalfPosRotSlerp(f32 *a1, gfdHalfTransform *a1_, gfdHalfTransform *a3, f32 a4);
+f32 gfdHalfPosRotSlerp(f32 *a1, gfdHalfTransform *a2, gfdHalfTransform *a3, f32 a4);
 u32 *gfdHalfVecExpand(gfdFloatVec *a0, gfdPoseHalf *a1);
 #ifdef __cplusplus
 }

@@ -6,15 +6,17 @@
 /// Size 0x18.
 struct sub_F2F9C0_ret_t
 {
-    u8 unk0[4]; ///< 0x0
+    s32 slotNum; ///< 0x0
     s32 idxOffset; ///< 0x4
-    u8 unk8[8]; ///< 0x8
+    s32 headIdx; ///< 0x8
+    u8 unkc[4]; ///< 0xC
     s64 baseOffset; ///< 0x10
 };
 SIZE_ASSERT(sub_F2F9C0_ret_t, 24);
-OFFSET_ASSERT(sub_F2F9C0_ret_t, unk0, 0);
+OFFSET_ASSERT(sub_F2F9C0_ret_t, slotNum, 0);
 OFFSET_ASSERT(sub_F2F9C0_ret_t, idxOffset, 4);
-OFFSET_ASSERT(sub_F2F9C0_ret_t, unk8, 8);
+OFFSET_ASSERT(sub_F2F9C0_ret_t, headIdx, 8);
+OFFSET_ASSERT(sub_F2F9C0_ret_t, unkc, 12);
 OFFSET_ASSERT(sub_F2F9C0_ret_t, baseOffset, 16);
 
 /// Size 0x38.
@@ -196,7 +198,7 @@ OFFSET_ASSERT(utlSlotPose, unk60, 100);
 #ifdef __cplusplus
 extern "C" {
 #endif
-sub_F2F9C0_ret_t *utlSlotWorkCreate(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
+sub_F2F9C0_ret_t *utlSlotWorkCreate(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s64 utlFreeBuffers(utlBufferSet *a0);
 void utlSlotInit(utlSlotInit_t *a0, u32 a1, s32 a2, s32 a3, s64 a4, s32 a5, char a6);
 void utlSlotAnimInit(utlSlotAnim *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5);

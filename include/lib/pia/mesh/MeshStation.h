@@ -8,7 +8,7 @@ class MeshStation
 {
 public:
     // layout unknown: no IDB struct
-    nn::pia::Result Initialize(long a3, long a4, long a5);
+    nn::pia::Result Initialize(s64 a3, s64 a4, s64 a5);
     void *Clear();
 };
 } } }

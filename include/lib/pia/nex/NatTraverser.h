@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/pia/common/InetAddress.h"
 #include "lib/pia/transport/ReliableSlidingWindow.h"
 
 namespace nn { namespace pia { namespace nex { 
@@ -26,11 +27,38 @@ public:
     u8 m_unk34[4]; ///< 0x34
     s64 m_detectVptr; ///< 0x38
     s32 m_addressNum; ///< 0x40
-    u8 m_unk44[132]; ///< 0x44
+    u8 m_unk44[4]; ///< 0x44
+    nn::pia::common::InetAddress m_peerAddress0; ///< 0x48
+    nn::pia::common::InetAddress m_peerAddress1; ///< 0x68
+    nn::pia::common::InetAddress m_peerAddress2; ///< 0x88
+    nn::pia::common::InetAddress m_peerAddress3; ///< 0xA8
     u8 m_isRelayEnabled; ///< 0xC8
-    u8 m_unkc9[175]; ///< 0xC9
+    u8 m_unkc9[7]; ///< 0xC9
+    s16 field_d0; ///< 0xD0
+    u8 m_unkd2[6]; ///< 0xD2
+    nn::pia::common::InetAddress m_relayAddress; ///< 0xD8
+    s64 m_pSendBuf; ///< 0xF8
+    s64 m_sendEndpoint; ///< 0x100
+    s32 m_sendPort; ///< 0x108
+    s16 m_sendFlags; ///< 0x10C
+    u8 m_unk10e[2]; ///< 0x10E
+    s16 m_assignedPort; ///< 0x110
+    u8 m_unk112[6]; ///< 0x112
+    nn::pia::common::InetAddress m_relayRemoteAddress; ///< 0x118
+    s64 m_pRelayBuf; ///< 0x138
+    s64 m_relayEndpoint; ///< 0x140
+    s32 m_relayPort; ///< 0x148
+    s16 m_relayFlags; ///< 0x14C
+    u8 m_unk14e[2]; ///< 0x14E
+    s16 m_assignedRelayPort; ///< 0x150
+    u8 m_unk152[6]; ///< 0x152
+    nn::pia::common::InetAddress m_targetRelayAddress; ///< 0x158
     s32 m_mode; ///< 0x178
-    u8 m_unk17c[20]; ///< 0x17C
+    u8 m_unk17c[4]; ///< 0x17C
+    s64 m_connectEndpoint; ///< 0x180
+    s32 m_connectPort; ///< 0x188
+    s16 m_connectFlags; ///< 0x18C
+    u8 m_unk18e[2]; ///< 0x18E
     s64 m_pProbeClient; ///< 0x190
     s64 m_pRelayClient; ///< 0x198
     s32 m_relayContext; ///< 0x1A0
@@ -41,13 +69,13 @@ public:
     s32 m_detectContext; ///< 0x208
     u8 m_unk20c[4]; ///< 0x20C
 
-    nn::pia::Result DetectNatPort(nn::pia::transport::StationLocation *location, nn::pia::common::AsyncContext *context, char isRetry, unsigned char flag, unsigned char *isProbing);
+    nn::pia::Result DetectNatPort(nn::pia::transport::StationLocation *location, nn::pia::common::AsyncContext *context, char isRetry, u8 flag, u8 *isProbing);
     NatTraverser();
     ~NatTraverser();
     s64 Destroy();
     nn::pia::Result CreateNatTraversalProtocol();
     void ResetNatProperties();
-    nn::pia::Result Startup(nn::pia::common::AsyncContext *a0, unsigned int a1, unsigned short a2, unsigned short a3, unsigned short a4, nn::pia::common::InetAddress const&a5);
+    nn::pia::Result Startup(nn::pia::common::AsyncContext *a0, u32 a1, u16 a2, u16 a3, u16 a4, nn::pia::common::InetAddress const&a5);
     s64 Cleanup();
     nn::pia::Result StartupNatTraversal();
     s64 ReportNatProperties();
@@ -56,23 +84,23 @@ public:
     void CompletedNatPropertyDetection(bool a0);
     void CompletedNatDetectionCommon();
     nn::pia::Result StartNatPortDetection();
-    void CompletedNatDetection(long a0);
+    void CompletedNatDetection(s64 a0);
     s64 DetectNatPort(nn::pia::common::AsyncContext *a0, nn::pia::transport::StationLocation const&a1, nn::pia::transport::StationLocation const&a2);
-    nn::pia::Result ProbeNatPort(nn::pia::transport::StationLocation *location, nn::pia::common::AsyncContext *context, char isRetry, char useDebugRate, unsigned char *isProbing);
+    nn::pia::Result ProbeNatPort(nn::pia::transport::StationLocation *location, nn::pia::common::AsyncContext *context, char isRetry, char useDebugRate, u8 *isProbing);
     s64 ClearNatTraversal(nn::pia::transport::StationLocation const&a0, bool a1);
     s64 RelayProbeRequestImpl(nn::pia::transport::StationLocation const&a0, nn::pia::transport::StationLocation const&a1);
-    s64 RelayProbeRequest(nn::pia::transport::StationLocation const&a0, nn::pia::transport::StationLocation const&a1, bool a2, unsigned short a3);
+    s64 RelayProbeRequest(nn::pia::transport::StationLocation const&a0, nn::pia::transport::StationLocation const&a1, bool a2, u16 a3);
     s64 ProcessProbeRequest(nn::pia::transport::StationLocation const&a0);
     nn::pia::Result GetProbeLocation(nn::pia::transport::StationLocation *location);
-    s64 IsNatDetectionCompleted() const;
+    s32 IsNatDetectionCompleted() const;
     s64 IsTraversed(nn::pia::transport::StationLocation const&a0) const;
-    s64 IsTraversed(unsigned int a0) const;
+    s64 IsTraversed(u32 a0) const;
     s64 GetNatProperty() const;
-    s64 GetPrivatePort();
+    s32 GetPrivatePort();
     s64 GetServerAddressList();
     s64 GetNatPortDetecter();
     s64 GetRelayServerAddress() const;
-    void GetTargetLocation(unsigned long a0, nn::pia::transport::StationLocation *a1);
+    void GetTargetLocation(u64 a0, nn::pia::transport::StationLocation *a1);
     void Trace(nn::pia::common::TraceFlag const&a0) const;
 };
 } } }
@@ -95,10 +123,37 @@ OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_unk34, 52);
 OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_detectVptr, 56);
 OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_addressNum, 64);
 OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_unk44, 68);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_peerAddress0, 72);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_peerAddress1, 104);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_peerAddress2, 136);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_peerAddress3, 168);
 OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_isRelayEnabled, 200);
 OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_unkc9, 201);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, field_d0, 208);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_unkd2, 210);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_relayAddress, 216);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_pSendBuf, 248);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_sendEndpoint, 256);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_sendPort, 264);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_sendFlags, 268);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_unk10e, 270);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_assignedPort, 272);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_unk112, 274);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_relayRemoteAddress, 280);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_pRelayBuf, 312);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_relayEndpoint, 320);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_relayPort, 328);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_relayFlags, 332);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_unk14e, 334);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_assignedRelayPort, 336);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_unk152, 338);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_targetRelayAddress, 344);
 OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_mode, 376);
 OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_unk17c, 380);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_connectEndpoint, 384);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_connectPort, 392);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_connectFlags, 396);
+OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_unk18e, 398);
 OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_pProbeClient, 400);
 OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_pRelayClient, 408);
 OFFSET_ASSERT(nn::pia::nex::NatTraverser, m_relayContext, 416);

@@ -6,19 +6,22 @@
 /// Size 0xB8.
 typedef struct btlEventScriptProc_tag
 {
-    u8 unk0[176]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    s64 entries[21]; ///< 0x8
     s32 index; ///< 0xB0
     u8 unkb4[4]; ///< 0xB4
 } btlEventScriptProc;
 SIZE_ASSERT(btlEventScriptProc, 184);
 OFFSET_ASSERT(btlEventScriptProc, unk0, 0);
+OFFSET_ASSERT(btlEventScriptProc, entries, 8);
 OFFSET_ASSERT(btlEventScriptProc, index, 176);
 OFFSET_ASSERT(btlEventScriptProc, unkb4, 180);
 
 /// Size 0xE8.
 typedef struct btlEventScriptState_tag
 {
-    u8 unk0[176]; ///< 0x0
+    u8 unk0[120]; ///< 0x0
+    s32 taskStates[14]; ///< 0x78
     s32 state; ///< 0xB0
     u8 unkb4[12]; ///< 0xB4
     s64 pData; ///< 0xC0
@@ -27,6 +30,7 @@ typedef struct btlEventScriptState_tag
 } btlEventScriptState;
 SIZE_ASSERT(btlEventScriptState, 232);
 OFFSET_ASSERT(btlEventScriptState, unk0, 0);
+OFFSET_ASSERT(btlEventScriptState, taskStates, 120);
 OFFSET_ASSERT(btlEventScriptState, state, 176);
 OFFSET_ASSERT(btlEventScriptState, unkb4, 180);
 OFFSET_ASSERT(btlEventScriptState, pData, 192);
@@ -106,6 +110,6 @@ extern "C" {
 btlEventScript *btlEventScriptCreate(s32 scriptId, s64 pAction);
 void btlEventScriptLoad(btlEventScript *a0);
 void btlEventScriptStartProc(btlEventScriptState *a0, u32 a1);
-s64 btlEventScriptIsProcFinished(btlEventScriptProc *a0, u32 a1);
-s64 btlEventScriptHasProc(btlEventScriptProc *a0, u32 a1);
+s32 btlEventScriptIsProcFinished(btlEventScriptProc *a0, u32 a1);
+s32 btlEventScriptHasProc(btlEventScriptProc *a0, u32 a1);
 }

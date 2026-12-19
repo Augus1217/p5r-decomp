@@ -2,7 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2.h"
+#include "app/battle/btlAction_2_types.h"
+#include "app/field/fldMission_3.h"
 
 /// Size 0x16B0.
 typedef struct fldPanelSafetyRoomButtonWork_tag
@@ -26,7 +27,8 @@ typedef struct fldPanelSafetyRoomButtonWork_tag
     u8 unk94[32]; ///< 0x94
     f32 unkb4; ///< 0xB4
     f32 unkb8; ///< 0xB8
-    u8 unkbc[80]; ///< 0xBC
+    u8 unkbc[76]; ///< 0xBC
+    s32 btlMenuState; ///< 0x108
     s32 menuState; ///< 0x10C
     u8 unk110[4]; ///< 0x110
     u8 isEnabled; ///< 0x114
@@ -245,6 +247,7 @@ OFFSET_ASSERT(fldPanelSafetyRoomButtonWork, unk94, 148);
 OFFSET_ASSERT(fldPanelSafetyRoomButtonWork, unkb4, 180);
 OFFSET_ASSERT(fldPanelSafetyRoomButtonWork, unkb8, 184);
 OFFSET_ASSERT(fldPanelSafetyRoomButtonWork, unkbc, 188);
+OFFSET_ASSERT(fldPanelSafetyRoomButtonWork, btlMenuState, 264);
 OFFSET_ASSERT(fldPanelSafetyRoomButtonWork, menuState, 268);
 OFFSET_ASSERT(fldPanelSafetyRoomButtonWork, unk110, 272);
 OFFSET_ASSERT(fldPanelSafetyRoomButtonWork, isEnabled, 276);
@@ -455,7 +458,8 @@ typedef struct fldPanelSafetyRoomDrawState_tag
     f32 offsetX; ///< 0x68
     f32 offsetY; ///< 0x6C
     f32 alpha; ///< 0x70
-    u8 unk74[8]; ///< 0x74
+    u8 unk74[4]; ///< 0x74
+    s32 menuState; ///< 0x78
     s32 menuMode; ///< 0x7C
     u8 unk80[4]; ///< 0x80
     u8 enabled; ///< 0x84
@@ -464,7 +468,8 @@ typedef struct fldPanelSafetyRoomDrawState_tag
     u8 unk94[32]; ///< 0x94
     f32 anchorX; ///< 0xB4
     f32 anchorY; ///< 0xB8
-    u8 unkbc[80]; ///< 0xBC
+    u8 unkbc[76]; ///< 0xBC
+    s32 btnState; ///< 0x108
     s32 btnMode; ///< 0x10C
     u8 unk110[4]; ///< 0x110
     u8 hidden; ///< 0x114
@@ -474,7 +479,8 @@ typedef struct fldPanelSafetyRoomDrawState_tag
     u8 unk128[28]; ///< 0x128
     f32 scaleX; ///< 0x144
     f32 scaleY; ///< 0x148
-    u8 unk14c[80]; ///< 0x14C
+    u8 unk14c[76]; ///< 0x14C
+    s32 itemState; ///< 0x198
     s32 itemMode; ///< 0x19C
     u8 unk1a0[4]; ///< 0x1A0
     u8 active; ///< 0x1A4
@@ -484,7 +490,8 @@ typedef struct fldPanelSafetyRoomDrawState_tag
     u8 unk1b8[28]; ///< 0x1B8
     f32 baseX; ///< 0x1D4
     f32 baseY; ///< 0x1D8
-    u8 unk1dc[224]; ///< 0x1DC
+    u8 unk1dc[220]; ///< 0x1DC
+    s32 listState; ///< 0x2B8
     s32 listMode; ///< 0x2BC
     u8 unk2c0[4]; ///< 0x2C0
     u8 visible; ///< 0x2C4
@@ -494,7 +501,8 @@ typedef struct fldPanelSafetyRoomDrawState_tag
     u8 unk2d8[28]; ///< 0x2D8
     f32 textX; ///< 0x2F4
     f32 textY; ///< 0x2F8
-    u8 unk2fc[80]; ///< 0x2FC
+    u8 unk2fc[76]; ///< 0x2FC
+    s32 iconState; ///< 0x348
     s32 iconMode; ///< 0x34C
     u8 unk350[4]; ///< 0x350
     u8 locked; ///< 0x354
@@ -629,13 +637,21 @@ typedef struct fldPanelSafetyRoomDrawState_tag
     u8 unk1334[16]; ///< 0x1334
     f32 tipX; ///< 0x1344
     f32 tipY; ///< 0x1348
-    u8 unk134c[260]; ///< 0x134C
+    u8 unk134c[220]; ///< 0x134C
+    s32 zoomXState; ///< 0x1428
+    u8 unk142c[36]; ///< 0x142C
     f32 zoomX; ///< 0x1450
-    u8 unk1454[140]; ///< 0x1454
+    u8 unk1454[100]; ///< 0x1454
+    s32 zoomYState; ///< 0x14B8
+    u8 unk14bc[36]; ///< 0x14BC
     f32 zoomY; ///< 0x14E0
-    u8 unk14e4[140]; ///< 0x14E4
+    u8 unk14e4[100]; ///< 0x14E4
+    s32 zoomPivotXState; ///< 0x1548
+    u8 unk154c[36]; ///< 0x154C
     f32 zoomPivotX; ///< 0x1570
-    u8 unk1574[140]; ///< 0x1574
+    u8 unk1574[100]; ///< 0x1574
+    s32 zoomPivotYState; ///< 0x15D8
+    u8 unk15dc[36]; ///< 0x15DC
     f32 zoomPivotY; ///< 0x1600
     u8 unk1604[100]; ///< 0x1604
     s32 selIndex; ///< 0x1668
@@ -660,6 +676,7 @@ OFFSET_ASSERT(fldPanelSafetyRoomDrawState, offsetX, 104);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, offsetY, 108);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, alpha, 112);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk74, 116);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, menuState, 120);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, menuMode, 124);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk80, 128);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, enabled, 132);
@@ -669,6 +686,7 @@ OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk94, 148);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, anchorX, 180);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, anchorY, 184);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unkbc, 188);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, btnState, 264);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, btnMode, 268);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk110, 272);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, hidden, 276);
@@ -679,6 +697,7 @@ OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk128, 296);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, scaleX, 324);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, scaleY, 328);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk14c, 332);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, itemState, 408);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, itemMode, 412);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk1a0, 416);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, active, 420);
@@ -689,6 +708,7 @@ OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk1b8, 440);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, baseX, 468);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, baseY, 472);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk1dc, 476);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, listState, 696);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, listMode, 700);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk2c0, 704);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, visible, 708);
@@ -699,6 +719,7 @@ OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk2d8, 728);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, textX, 756);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, textY, 760);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk2fc, 764);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, iconState, 840);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, iconMode, 844);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk350, 848);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, locked, 852);
@@ -834,12 +855,20 @@ OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk1334, 4916);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, tipX, 4932);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, tipY, 4936);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk134c, 4940);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, zoomXState, 5160);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk142c, 5164);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, zoomX, 5200);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk1454, 5204);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, zoomYState, 5304);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk14bc, 5308);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, zoomY, 5344);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk14e4, 5348);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, zoomPivotXState, 5448);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk154c, 5452);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, zoomPivotX, 5488);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk1574, 5492);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, zoomPivotYState, 5592);
+OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk15dc, 5596);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, zoomPivotY, 5632);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk1604, 5636);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, selIndex, 5736);
@@ -857,9 +886,13 @@ typedef struct fldPanelSafetyRoomLayout_tag
 {
     u8 unk0[12]; ///< 0x0
     s32 flags; ///< 0xC
-    u8 unk10[290]; ///< 0x10
+    u32 slotFlags; ///< 0x10
+    u8 unk14[286]; ///< 0x14
     s8 isEnabled; ///< 0x132
-    u8 unk133[2981]; ///< 0x133
+    u8 unk133[821]; ///< 0x133
+    fldMissionAcceTween acceTween0; ///< 0x468
+    u8 unk4f8[1872]; ///< 0x4F8
+    fldMissionAcceTween acceTween1; ///< 0xC48
     s32 slotTweenX; ///< 0xCD8
     u8 unkcdc[4]; ///< 0xCDC
     s32 unkce0; ///< 0xCE0
@@ -926,18 +959,30 @@ typedef struct fldPanelSafetyRoomLayout_tag
     s32 unk1028; ///< 0x1028
     s32 unk102c; ///< 0x102C
     s64 unk1030; ///< 0x1030
-    u8 unk1038[1608]; ///< 0x1038
+    fldMissionAcceTween acceTween2; ///< 0x1038
+    fldMissionAcceTween acceTween3; ///< 0x10C8
+    fldMissionAcceTween acceTween4; ///< 0x1158
+    fldMissionAcceTween acceTween5; ///< 0x11E8
+    fldMissionAcceTween acceTween6; ///< 0x1278
+    fldMissionAcceTween acceTween7; ///< 0x1308
+    fldMissionAcceTween acceTween8; ///< 0x1398
+    u8 unk1428[600]; ///< 0x1428
     s32 initX; ///< 0x1680
-    u8 unk1684[8]; ///< 0x1684
+    f32 initOffX; ///< 0x1684
+    f32 field_1688; ///< 0x1688
     s32 initY; ///< 0x168C
     s64 initPos; ///< 0x1690
 } fldPanelSafetyRoomLayout;
 SIZE_ASSERT(fldPanelSafetyRoomLayout, 5784);
 OFFSET_ASSERT(fldPanelSafetyRoomLayout, unk0, 0);
 OFFSET_ASSERT(fldPanelSafetyRoomLayout, flags, 12);
-OFFSET_ASSERT(fldPanelSafetyRoomLayout, unk10, 16);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, slotFlags, 16);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, unk14, 20);
 OFFSET_ASSERT(fldPanelSafetyRoomLayout, isEnabled, 306);
 OFFSET_ASSERT(fldPanelSafetyRoomLayout, unk133, 307);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, acceTween0, 1128);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, unk4f8, 1272);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, acceTween1, 3144);
 OFFSET_ASSERT(fldPanelSafetyRoomLayout, slotTweenX, 3288);
 OFFSET_ASSERT(fldPanelSafetyRoomLayout, unkcdc, 3292);
 OFFSET_ASSERT(fldPanelSafetyRoomLayout, unkce0, 3296);
@@ -1004,9 +1049,17 @@ OFFSET_ASSERT(fldPanelSafetyRoomLayout, unkfc0, 4032);
 OFFSET_ASSERT(fldPanelSafetyRoomLayout, unk1028, 4136);
 OFFSET_ASSERT(fldPanelSafetyRoomLayout, unk102c, 4140);
 OFFSET_ASSERT(fldPanelSafetyRoomLayout, unk1030, 4144);
-OFFSET_ASSERT(fldPanelSafetyRoomLayout, unk1038, 4152);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, acceTween2, 4152);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, acceTween3, 4296);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, acceTween4, 4440);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, acceTween5, 4584);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, acceTween6, 4728);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, acceTween7, 4872);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, acceTween8, 5016);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, unk1428, 5160);
 OFFSET_ASSERT(fldPanelSafetyRoomLayout, initX, 5760);
-OFFSET_ASSERT(fldPanelSafetyRoomLayout, unk1684, 5764);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, initOffX, 5764);
+OFFSET_ASSERT(fldPanelSafetyRoomLayout, field_1688, 5768);
 OFFSET_ASSERT(fldPanelSafetyRoomLayout, initY, 5772);
 OFFSET_ASSERT(fldPanelSafetyRoomLayout, initPos, 5776);
 
@@ -1150,7 +1203,7 @@ gfdTask *fldPanelSafetyRoomSetMode(gfdTask *task, u32 mode);
 void fldSafetyRoomMenuSetMask(gfdTask *id, u32 mask);
 gfdTask *fldPanelSafetyRoomSetBossId(gfdTask *task, u32 bossId);
 void fldPanelSafetyRoomNoop(void);
-s64 fldPanelSafetyRoomIsActive(void);
+s32 fldPanelSafetyRoomIsActive(void);
 void fldPanelSafetyRoomPlayAnim(gfdTask *task, u32 animId);
 s64 fldPanelSafetyRoomGetData(void);
 void fldPanelSafetyRoomIconPlace(fldPanelSafetyRoomButtonWork *a0, f32 a1, f32 a2);

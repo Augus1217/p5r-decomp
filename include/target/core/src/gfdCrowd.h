@@ -22,12 +22,16 @@ OFFSET_ASSERT(gfdCrowdObjectRef, pResBufAlt, 64);
 /// Size 0x30.
 typedef struct gfdCrowdUnitEffectDrawParam_tag
 {
-    u8 unk0[36]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    s64 unitColors[3]; ///< 0x8
+    u8 unk20[4]; ///< 0x20
     f32 alpha; ///< 0x24
     s64 alphaFunc; ///< 0x28
 } gfdCrowdUnitEffectDrawParam;
 SIZE_ASSERT(gfdCrowdUnitEffectDrawParam, 48);
 OFFSET_ASSERT(gfdCrowdUnitEffectDrawParam, unk0, 0);
+OFFSET_ASSERT(gfdCrowdUnitEffectDrawParam, unitColors, 8);
+OFFSET_ASSERT(gfdCrowdUnitEffectDrawParam, unk20, 32);
 OFFSET_ASSERT(gfdCrowdUnitEffectDrawParam, alpha, 36);
 OFFSET_ASSERT(gfdCrowdUnitEffectDrawParam, alphaFunc, 40);
 

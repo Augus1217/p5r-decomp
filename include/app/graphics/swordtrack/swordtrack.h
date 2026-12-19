@@ -236,7 +236,7 @@ void swordtrackUpdateTrail(swordtrackHandle *a0, s64 a1, s64 a2, u32 a3, char a4
 void swordtrackInitialize(gfdTask *task);
 void *swordtrackAddTrack2(gfdTask *task, stTrack *pInTrack);
 void SwordTrackSyncCallback(gfdMesh *pMesh, swordtrackSyncParam *a1);
-void sprMatrix4Multiply(sprMatrix4 *a1, sprMatrix4 *a1_, sprMatrixRhs *a3);
+void sprMatrix4Multiply(sprMatrix4 *a1, sprMatrix4 *a2, sprMatrixRhs *a3);
 #ifdef __cplusplus
 }
 #endif

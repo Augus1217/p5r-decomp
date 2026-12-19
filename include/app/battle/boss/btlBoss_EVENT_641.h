@@ -43,7 +43,7 @@ public:
     virtual s64 SetSkillLastAffect_33();
     virtual s64 ActionEndTurn_34();
     virtual s64 ActionEndInterrupt();
-    virtual datUnit **ActionDispatch(long a0, btlActionSkillBodyWrapper *a1);
+    virtual datUnit **ActionDispatch(s64 a0, btlActionSkillBodyWrapper *a1);
     virtual s64 ActionPrepare();
     virtual s64 ActionReinforcement();
     virtual s64 IsExtensionCheckHoldUp();

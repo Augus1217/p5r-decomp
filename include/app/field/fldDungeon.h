@@ -252,7 +252,7 @@ OFFSET_ASSERT(fldDungeonResultMeshWork, isActive, 296);
 /// Size 0x40.
 typedef struct fldHitResult_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 m00; ///< 0x0
     f32 mxx; ///< 0x4
     f32 mxy; ///< 0x8
     f32 mxz; ///< 0xC
@@ -270,7 +270,7 @@ typedef struct fldHitResult_tag
     f32 mwz; ///< 0x3C
 } fldHitResult;
 SIZE_ASSERT(fldHitResult, 64);
-OFFSET_ASSERT(fldHitResult, unk0, 0);
+OFFSET_ASSERT(fldHitResult, m00, 0);
 OFFSET_ASSERT(fldHitResult, mxx, 4);
 OFFSET_ASSERT(fldHitResult, mxy, 8);
 OFFSET_ASSERT(fldHitResult, mxz, 12);
@@ -311,10 +311,13 @@ typedef struct fldResultPanelWork_tag
     u8 isShown; ///< 0x130
     u8 unk131[7]; ///< 0x131
     s64 pSubPanel; ///< 0x138
-    u8 unk140[60]; ///< 0x140
+    s32 panelState; ///< 0x140
+    u8 unk144[56]; ///< 0x144
     f32 offsetX; ///< 0x17C
     f32 offsetY; ///< 0x180
-    u8 unk184[136]; ///< 0x184
+    u8 unk184[76]; ///< 0x184
+    s32 confirmState; ///< 0x1D0
+    u8 unk1d4[56]; ///< 0x1D4
     f32 offset2X; ///< 0x20C
     f32 offset2Y; ///< 0x210
     u8 unk214[116]; ///< 0x214
@@ -404,10 +407,13 @@ OFFSET_ASSERT(fldResultPanelWork, entryNum, 300);
 OFFSET_ASSERT(fldResultPanelWork, isShown, 304);
 OFFSET_ASSERT(fldResultPanelWork, unk131, 305);
 OFFSET_ASSERT(fldResultPanelWork, pSubPanel, 312);
-OFFSET_ASSERT(fldResultPanelWork, unk140, 320);
+OFFSET_ASSERT(fldResultPanelWork, panelState, 320);
+OFFSET_ASSERT(fldResultPanelWork, unk144, 324);
 OFFSET_ASSERT(fldResultPanelWork, offsetX, 380);
 OFFSET_ASSERT(fldResultPanelWork, offsetY, 384);
 OFFSET_ASSERT(fldResultPanelWork, unk184, 388);
+OFFSET_ASSERT(fldResultPanelWork, confirmState, 464);
+OFFSET_ASSERT(fldResultPanelWork, unk1d4, 468);
 OFFSET_ASSERT(fldResultPanelWork, offset2X, 524);
 OFFSET_ASSERT(fldResultPanelWork, offset2Y, 528);
 OFFSET_ASSERT(fldResultPanelWork, unk214, 532);
@@ -524,10 +530,10 @@ OFFSET_ASSERT(utlListHeader, unk5, 5);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldDungeonResultStart(s64 a1, s64 a1_, s64 a3);
-s64 royalDngResultUpdate(gfdTask *a1, s32 a1_, long double a3);
-s64 fldDungeonResultIsIdle(void);
-s64 itfDungeonResultCheckActive(void);
+s64 fldDungeonResultStart(s64 a1, s64 a2, s64 a3);
+s64 royalDngResultUpdate(gfdTask *a1, s32 a2, long double a3);
+s32 fldDungeonResultIsIdle(void);
+s32 itfDungeonResultCheckActive(void);
 char *fldDungeonResultStartScript(fldModelInfo *a0);
 s64 fldDungeonResultIsActive(void);
 s64 fldDungeonResultStop(void);
@@ -545,7 +551,7 @@ void fldFilterFree(gfdTask *a0);
 void *fldGameDataGet_0(void);
 void fldDungeonResultUpdateCharaAnim(fldDungeonResultMeshWork *a0);
 void fldDungeonResultUpdateCharaAnimSimple(fldDungeonResultAnimWork *a0);
-s64 fldDrawResultPanel(s64 a1, fldResultPanelWork *a1_);
+s64 fldDrawResultPanel(s64 a1, fldResultPanelWork *a2);
 void datTableDrawNameLevelValue(fldBattleResultWork *a0, u32 *a1, u32 a2, u32 a3, f32 a4, f32 a5, long double a6);
 void fldBattleResultDrawGaugeQuad(fldBattleResultWork *a0, f32 *a1, f32 a2, f32 a3, f32 a4, f32 a5);
 void fldBattleResultDrawEnemyPanel(fldBattleResultWork *a0, s32 a1, fldEnemySpawnPos *a2, long double a3, f32 a4, long double a5, f32 a6, f32 a7);

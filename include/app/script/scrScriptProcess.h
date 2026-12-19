@@ -150,7 +150,7 @@ gfdTask *scrStartScriptFromDataClone(s32 priority, void *scrdata, s32 scrsize, s
 scrTaskWork_s *scrRegistScriptFromDataIndex(void *scrdata, s32 index);
 s64 scrReleaseScript(scrTaskWork_s *a0);
 s64 scrScriptProcessSearchHandleByName(const char *name);
-s64 scrScriptProcessGetStartProc(scrScriptProcessWork *a0);
+s32 scrScriptProcessGetStartProc(scrScriptProcessWork *a0);
 s32 scrSearchProcedureName(scrProcessSearchData *a0, char *procname);
 bool scrCheckBinarySwapEndian(scrScriptProcessBinaryHeader *a0);
 s64 scrGetProcedureNums(scrScriptProcessHeader *a0);

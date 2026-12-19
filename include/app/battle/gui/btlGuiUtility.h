@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { 
 /// Size 0x8.
@@ -19,11 +19,13 @@ OFFSET_ASSERT(btl::guiSystemRef_tag, m_PosY, 4);
 /// Size 0x18.
 typedef struct btlGuiSpriteParamLink_tag
 {
-    u8 unk0[16]; ///< 0x0
+    s64 pPrev; ///< 0x0
+    u8 unk8[8]; ///< 0x8
     s64 pNext; ///< 0x10
 } btlGuiSpriteParamLink;
 SIZE_ASSERT(btlGuiSpriteParamLink, 24);
-OFFSET_ASSERT(btlGuiSpriteParamLink, unk0, 0);
+OFFSET_ASSERT(btlGuiSpriteParamLink, pPrev, 0);
+OFFSET_ASSERT(btlGuiSpriteParamLink, unk8, 8);
 OFFSET_ASSERT(btlGuiSpriteParamLink, pNext, 16);
 
 /// Size 0x100.
@@ -41,11 +43,11 @@ typedef struct btlGuiSpriteParam_tag
     s64 spTarget; ///< 0x40
     void *pLinkList; ///< 0x48
     void *pListHead; ///< 0x50
-    u8 unk58[8]; ///< 0x58
+    void *pOrder; ///< 0x58
     s64 spSkill; ///< 0x60
     void *pWarnList; ///< 0x68
     void *pListTail; ///< 0x70
-    u8 unk78[8]; ///< 0x78
+    void *pPrimitive; ///< 0x78
     s64 spAction; ///< 0x80
     btlSmartPointerNodePrev *pPrevRun; ///< 0x88
     btlSmartPointerNode *pPointerNode; ///< 0x90
@@ -68,11 +70,11 @@ OFFSET_ASSERT(btlGuiSpriteParam, pPanel, 56);
 OFFSET_ASSERT(btlGuiSpriteParam, spTarget, 64);
 OFFSET_ASSERT(btlGuiSpriteParam, pLinkList, 72);
 OFFSET_ASSERT(btlGuiSpriteParam, pListHead, 80);
-OFFSET_ASSERT(btlGuiSpriteParam, unk58, 88);
+OFFSET_ASSERT(btlGuiSpriteParam, pOrder, 88);
 OFFSET_ASSERT(btlGuiSpriteParam, spSkill, 96);
 OFFSET_ASSERT(btlGuiSpriteParam, pWarnList, 104);
 OFFSET_ASSERT(btlGuiSpriteParam, pListTail, 112);
-OFFSET_ASSERT(btlGuiSpriteParam, unk78, 120);
+OFFSET_ASSERT(btlGuiSpriteParam, pPrimitive, 120);
 OFFSET_ASSERT(btlGuiSpriteParam, spAction, 128);
 OFFSET_ASSERT(btlGuiSpriteParam, pPrevRun, 136);
 OFFSET_ASSERT(btlGuiSpriteParam, pPointerNode, 144);
@@ -183,8 +185,8 @@ OFFSET_ASSERT(sub_666D30_ret_t_0_t, unk0, 0);
 OFFSET_ASSERT(sub_666D30_ret_t_0_t, unk8, 8);
 
 extern "C" {
-s64 btlGuiUtilityIsSkillAnimPending(void);
-s64 btlGuiUtilityIsSkillAnimDone(void);
+s32 btlGuiUtilityIsSkillAnimPending(void);
+s32 btlGuiUtilityIsSkillAnimDone(void);
 s64 btlGuiUtilitySetScaledPos(sprWork_s *a0, f32 a1, f32 a2, f32 a3);
 s64 btlGuiUtilitySetupScaleCenterSprite(sprWork_s *a0, s32 a1, btlGuiUtilityPos *a2, char a3, char a4, u32 a5, long double a6, long double a7);
 long double btlGuiUtilitySetupSpriteExtra(u32 a0, sprWork_s *a1, s32 a2, btlGuiUtilityPos *a3, char a4, char a5, u32 a6, long double a7, long double a8);
@@ -200,10 +202,10 @@ s64 btlGuiUtilitySetupSpriteFullWidth(sprWork_s *a0, s64 a1, btlGuiUtilityPos *a
 void btlIgnoreRender(void);
 void btlIgnoreUpdate(void);
 s64 btlGuiDrawFontExLarge(s64 a0, s64 a1, s64 a2, char *a3, s64 a4, s64 a5, f32 a6, f32 a7, long double a8);
-sub_666D30_ret_t *btlFontCreateJobScaled(long double a1, long double a1_, s32 a3, char a4, u8 a5, s64 a6, char a7, s64 a8, char a9, u64 *a10, long double a11, f32 a12);
+sub_666D30_ret_t *btlFontCreateJobScaled(long double a1, long double a2, s32 a3, char a4, u8 a5, s64 a6, char a7, s64 a8, char a9, u64 *a10, long double a11, f32 a12);
 s64 btlGuiDrawFontAtScreenWidth(char *a0, char a1, char a2);
-s64 btlRenderIndexedQuads(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
-s64 btlRenderQuads(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
+s64 btlRenderIndexedQuads(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
+s64 btlRenderQuads(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 void btlPrimDrawRectScaled(s64 a0, s64 a1, s64 a2, s64 a3, char a4, f32 a5, f32 a6, long double a7, f32 a8, long double a9, long double a10, long double a11, long double a12);
 void btlDrawPolygonRect(s64 a0, s64 a1, s64 a2, s64 a3, f32 a4, f32 a5, long double a6, f32 a7, long double a8, long double a9, long double a10, long double a11, f32 a12, f32 a13);
 f32 btlScaleCurveSplit09(f32 a1);
@@ -215,9 +217,9 @@ s64 btlPackageIsEncountBattle(btl::Package *a0);
 long double btlPackageGetEncountRatio(btl::Package *a0);
 }
 
-namespace btl { namespace CommandPanelUtility { void TargetSelect(btl::Package *pkg, gfw::SmartPointer<btl::Action> spTarget, unsigned short skill, gfw::PointerList<gfw::SmartPointer<btl::Action> >*targetList, gfw::PointerList<gfw::SmartPointer<btl::Action> >*correspondList, unsigned int key); } }
-namespace btl { namespace CommandPanelUtility { void DrawTextMessage(sprWork_s *hSprite, char *pMess, gfdCommonVec2 &position, float widthscale, char select, unsigned int bgframe); } }
-namespace btl { namespace CommandPanelUtility { void TargetSelect2(btl::Package *pkg, gfw::SmartPointer<btl::Action> spTarget, unsigned short skill, gfw::PointerList<gfw::SmartPointer<btl::Action> >*targetList, gfw::PointerList<gfw::SmartPointer<btl::Action> >*correspondList, unsigned int key, unsigned int *oldcursor); } }
-namespace btl { namespace CommandPanelUtility { s64 Draw2DSprite(sprWork_s *a0, unsigned int a1, gfw::Vec2 &a2, float a3); } }
-namespace btl { namespace CommandPanelUtility { void Draw2DCircle(gfw::Vec2 &a0, gfw::Vec2 &a1, unsigned int a2); } }
-namespace btl { namespace CommandPanelUtility { void Draw2DText(char *pMess, gfw::Vec2 &pos, unsigned int color, unsigned int style, float rot); } }
+namespace btl { namespace CommandPanelUtility { void TargetSelect(btl::Package *pkg, gfw::SmartPointer<btl::Action> spTarget, u16 skill, gfw::PointerList<gfw::SmartPointer<btl::Action> >*targetList, gfw::PointerList<gfw::SmartPointer<btl::Action> >*correspondList, u32 key); } }
+namespace btl { namespace CommandPanelUtility { void DrawTextMessage(sprWork_s *hSprite, char *pMess, gfdCommonVec2 &position, f32 widthscale, char select, u32 bgframe); } }
+namespace btl { namespace CommandPanelUtility { void TargetSelect2(btl::Package *pkg, gfw::SmartPointer<btl::Action> spTarget, u16 skill, gfw::PointerList<gfw::SmartPointer<btl::Action> >*targetList, gfw::PointerList<gfw::SmartPointer<btl::Action> >*correspondList, u32 key, u32 *oldcursor); } }
+namespace btl { namespace CommandPanelUtility { s64 Draw2DSprite(sprWork_s *a0, u32 a1, gfw::Vec2 &a2, f32 a3); } }
+namespace btl { namespace CommandPanelUtility { void Draw2DCircle(gfw::Vec2 &a0, gfw::Vec2 &a1, u32 a2); } }
+namespace btl { namespace CommandPanelUtility { void Draw2DText(char *pMess, gfw::Vec2 &pos, u32 color, u32 style, f32 rot); } }

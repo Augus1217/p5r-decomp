@@ -742,7 +742,8 @@ OFFSET_ASSERT(fclCmbVec3, z, 8);
 /// Size 0x60.
 typedef struct fclCmbViewMatrix_tag
 {
-    u8 unk0[32]; ///< 0x0
+    f32 viewX; ///< 0x0
+    u8 unk4[28]; ///< 0x4
     f32 m00; ///< 0x20
     f32 m01; ///< 0x24
     f32 m02; ///< 0x28
@@ -761,7 +762,8 @@ typedef struct fclCmbViewMatrix_tag
     f32 m33; ///< 0x5C
 } fclCmbViewMatrix;
 SIZE_ASSERT(fclCmbViewMatrix, 96);
-OFFSET_ASSERT(fclCmbViewMatrix, unk0, 0);
+OFFSET_ASSERT(fclCmbViewMatrix, viewX, 0);
+OFFSET_ASSERT(fclCmbViewMatrix, unk4, 4);
 OFFSET_ASSERT(fclCmbViewMatrix, m00, 32);
 OFFSET_ASSERT(fclCmbViewMatrix, m01, 36);
 OFFSET_ASSERT(fclCmbViewMatrix, m02, 40);
@@ -816,7 +818,8 @@ OFFSET_ASSERT(fclMeshFadeEffect, pNode, 24);
 /// Size 0x38.
 typedef struct fclMeshFade_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s32 flags; ///< 0x0
+    u8 unk4[4]; ///< 0x4
     gfdMesh *mesh; ///< 0x8
     u8 unk10[8]; ///< 0x10
     gfdScene *scene; ///< 0x18
@@ -827,7 +830,8 @@ typedef struct fclMeshFade_tag
     u8 pad_34[4]; ///< 0x34
 } fclMeshFade;
 SIZE_ASSERT(fclMeshFade, 56);
-OFFSET_ASSERT(fclMeshFade, unk0, 0);
+OFFSET_ASSERT(fclMeshFade, flags, 0);
+OFFSET_ASSERT(fclMeshFade, unk4, 4);
 OFFSET_ASSERT(fclMeshFade, mesh, 8);
 OFFSET_ASSERT(fclMeshFade, unk10, 16);
 OFFSET_ASSERT(fclMeshFade, scene, 24);
@@ -839,12 +843,12 @@ OFFSET_ASSERT(fclMeshFade, animId, 48);
 /// Size 0x2C8.
 typedef struct fldCmbParam_tag
 {
-    u8 unk0[704]; ///< 0x0
+    s32 params[176]; ///< 0x0
     s32 curId; ///< 0x2C0
     s32 prevId; ///< 0x2C4
 } fldCmbParam;
 SIZE_ASSERT(fldCmbParam, 712);
-OFFSET_ASSERT(fldCmbParam, unk0, 0);
+OFFSET_ASSERT(fldCmbParam, params, 0);
 OFFSET_ASSERT(fldCmbParam, curId, 704);
 OFFSET_ASSERT(fldCmbParam, prevId, 708);
 
@@ -911,18 +915,18 @@ extern "C" {
 #endif
 s64 fclCmbRootDrawCpdMain(s64 a0, fclCmbRootCpdWork *a1);
 s64 fclCmbCpdGetTask(void);
-void fclCmbCellDrawBackdrop(s64 a1, f32 a1_);
-void fclCmbRootDrawFadeRect(s64 a1, s64 a1_);
-s64 fclCmbRootDrawStencilFadeRect(s64 a1, s64 a1_);
+void fclCmbCellDrawBackdrop(s64 a1, f32 a2);
+void fclCmbRootDrawFadeRect(s64 a1, s64 a2);
+s64 fclCmbRootDrawStencilFadeRect(s64 a1, s64 a2);
 s64 fclCmbRootSetDrawState(s64 a1);
-s64 fclCmbRootSetStencil(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 fclCmbRootSetStencil(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 fclCmbRootDisableStencil(s64 a1);
 f32 fclCmbCellSetCamera(f32 *a0, f32 *a1, fclCmbCellCamera *a2, f32 a3, f32 a4, f32 a5);
 void fclCmbRotatePoint(f32 *a0, f32 *a1, f32 a2, f32 a3, f32 a4);
-s64 fclCmbDrawTextRotated(s64 a1, s64 a1_, f32 a3);
+s64 fclCmbDrawTextRotated(s64 a1, s64 a2, f32 a3);
 s64 fclCmbDrawTextGetWidth(u32 a0, char a1, char a2, char *a3, s32 a4, char a5, f32 a6, f32 a7, long double a8, f32 a9);
 void fclCmbCellEvalCurve(s64 a0, s32 a1, s32 a2, fclCmbVec3 *a3, long double a4);
-gfdNode *fclCmbEplLoad(gfdEPL **a1, char *a1_);
+gfdNode *fclCmbEplLoad(gfdEPL **a1, char *a2);
 s64 fclCmbEplCheckPrepared(gfdEPL **ppEpl);
 s64 fclCmbEplRelease(fclCmbRootDrawView *a0);
 s64 fclCmbCellSetNodeTransform(_VmathVector3 *a0, _VmathVector3 *a1, u64 a2, fclCmbCellNode *a3);
@@ -930,13 +934,13 @@ void fclCmbCellSetEplColor(gfdRGBA *result, gfdEPL **a1);
 void fclCmbEplSetVisible(char visible, gfdEPLNode **ppEpl);
 utlListNodeWork_s *fclCmbDrawTextShadow(u32 a0, fclCmbRootPoint *a1, fclCmbRootPoint *a2, fclCmbRootPoint *a3, fclCmbRootPoint *a4, s32 a5, s32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
 s64 j_gfdMemFree_4(s64 a1);
-s64 fclCmbLineListUpdate(f32 a1, f32 a1_);
-void fclCmbRootFlushMaskList(u32 a1, u32 a1_, u32 a3, f32 a4);
+s64 fclCmbLineListUpdate(f32 a1, f32 a2);
+void fclCmbRootFlushMaskList(u32 a1, u32 a2, u32 a3, f32 a4);
 s64 fclCmbRootDrawMaskPolyList(utlListWork_s *a0, u64 a1, u64 a2, u64 a3, f32 a4);
-void fclCmbRootFlushMaskListDefault(u32 a1, u32 a1_, f32 a3);
-void fclCmbRootDrawQuadList(f32 *a1, s32 a1_, s32 a3, s32 a4, u32 a5, u32 a6, u32 a7, f32 a8, f32 a9, f32 a10);
-void fclCmbRootMaskQuadListDraw(f32 *a1, s32 a1_, s32 a3, f32 *a4, s32 a5, s32 a6, s32 a7, u32 a8, f32 a9, f32 a10, f32 a11, u32 prio);
-void fclCmbRectDraw(s32 a1, s32 a1_, s32 a3, s32 a4, char a5, u32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+void fclCmbRootFlushMaskListDefault(u32 a1, u32 a2, f32 a3);
+void fclCmbRootDrawQuadList(f32 *a1, s32 a2, s32 a3, s32 a4, u32 a5, u32 a6, u32 a7, f32 a8, f32 a9, f32 a10);
+void fclCmbRootMaskQuadListDraw(f32 *a1, s32 a2, s32 a3, f32 *a4, s32 a5, s32 a6, s32 a7, u32 a8, f32 a9, f32 a10, f32 a11, u32 prio);
+void fclCmbRectDraw(s32 a1, s32 a2, s32 a3, s32 a4, char a5, u32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 f32 *fclCmbViewMatrixDecompose(fclCmbViewMatrix *a0, fclCmbFadeParam *a1, fclCmbVec3 *a2);
 void fclCmbWorldToScreen(fclCmbVec3 *a0, fclCmbVec3 *a1, fclCmbProjMatrix *a2, fclCmbScreenPos *a3, f32 a4);
 void gfdDrawQuad(gfdQuadArgs *args, s32 value, gfdTexture *texture, s64 uvRect, char filter, u32 renderPrio);
@@ -948,7 +952,7 @@ void fclCmbRootStartLoadTask(fclCmbMuiLoadWork *a0, s64 a1);
 s64 fclCmbMuiMeshLoadUpdate(gfdTask *a1);
 s64 fclCmbListCreate(void);
 s64 fclCmbCellCreate(s64 a1);
-s64 fclCmbRootCheckReady(fclCmbRootState *a0);
+s32 fclCmbRootCheckReady(fclCmbRootState *a0);
 void fclCmbRootReleaseResources(fclCmbRootState *a0);
 void fclListDestroy(utlListWork_s **a1);
 void fclCmbListPairDestroy(fclCmbListPair *a0);
@@ -968,12 +972,12 @@ s64 fclCmbRootDrawMenuMainSwapArgs(gfdMesh *a0, s64 a1);
 s64 fclCmbFadeUpdate(fclFadeWork *a0, f32 a1);
 void fclMeshSetInScene(fclMeshEntry *a0, char a1);
 s32 *fclSpriteSetupDraw(u32 a0, fclCmbRootSpriteDrawParam *a1, sprWork_s *a2, s32 a3, s32 a4, u32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
-s64 fclSpriteDrawBlend(u32 a1, char a1_, f32 *a3, sprWork_s *a4, s32 a5, s32 a6, u32 a7, long double a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, long double a14, long double a15, f32 a16, f32 a17);
+s64 fclSpriteDrawBlend(u32 a1, char a2, f32 *a3, sprWork_s *a4, s32 a5, s32 a6, u32 a7, long double a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, long double a14, long double a15, f32 a16, f32 a17);
 void fclCmbRootDrawSprite(u32 a0, char a1, long double a2, long double a3, long double a4, long double a5, f32 *a6, sprWork_s *a7, s32 a8, s32 a9, u32 a10);
 void fclCmbDrawSprite(u32 a0, char a1, long double a2, long double a3, long double a4, long double a5, long double a6, long double a7, f32 *a8, sprWork_s *a9, s32 a10, s32 a11, u32 a12);
 void fclSpriteDrawBlendArgs(u32 a0, char a1, long double a2, long double a3, long double a4, long double a5, long double a6, long double a7, f32 a8, f32 a9, f32 *a10, sprWork_s *a11, s32 a12, s32 a13, u32 a14);
-s64 fclSpriteDrawBlendThunk(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, long double a8, long double a9, long double a10, long double a11, long double a12, long double a13, long double a14, long double a15, long double a16, long double a17);
-s64 fclSpriteDrawStencilMasked(u32 a1, sprWork_s *a1_, s32 a3, s32 a4, s32 a5, u32 a6, long double a7, long double a8, long double a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, f32 a15, f32 a16);
+s64 fclSpriteDrawBlendThunk(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, long double a8, long double a9, long double a10, long double a11, long double a12, long double a13, long double a14, long double a15, long double a16, long double a17);
+s64 fclSpriteDrawStencilMasked(u32 a1, sprWork_s *a2, s32 a3, s32 a4, s32 a5, u32 a6, long double a7, long double a8, long double a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, f32 a15, f32 a16);
 #ifdef __cplusplus
 }
 #endif

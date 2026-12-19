@@ -49,11 +49,11 @@ extern "C" {
 void fclShopBaseResetFlags(void);
 s64 fclShopBaseResetFlagsOnce(void);
 f32 gfdScaleByFrameTime(f32 a1);
-s64 fldGetLayerCount(void);
+s32 fldGetLayerCount(void);
 s64 fldLayerGetEntry(s64 a1);
 s64 fldGetPageCount(void);
 fclShopResult *fclShopResultGet(s64 index);
-s64 fclIndexCount(void);
+s32 fclIndexCount(void);
 datDataEntry *datDataGetEntry(s64 index);
 s64 fclIndexGet(s64 a1);
 fldCalendarRet *fclIndexTableGetCalendarEntry(s64 a1);

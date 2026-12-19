@@ -19,7 +19,7 @@ public:
     // layout unknown: no IDB struct
     ~NexData();
     NexData();
-    static s64 SetAddresses(nn::pia::common::InetAddress *a1, nn::pia::common::InetAddress *a1_);
+    static s64 SetAddresses(nn::pia::common::InetAddress *a1, nn::pia::common::InetAddress *a2);
 };
 } } }
 

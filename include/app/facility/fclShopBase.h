@@ -173,6 +173,20 @@ OFFSET_ASSERT(_fclShopBaseWork_t_F4_u, b, 0);
 OFFSET_ASSERT(_fclShopBaseWork_t_F4_u, h, 0);
 OFFSET_ASSERT(_fclShopBaseWork_t_F4_u, w, 0);
 
+/// Size 0x8.
+typedef struct fclShopBaseSelectedRow_tag
+{
+    s16 rowId; ///< 0x0
+    s16 itemValue; ///< 0x2
+    s16 price; ///< 0x4
+    s16 itemRef; ///< 0x6
+} fclShopBaseSelectedRow;
+SIZE_ASSERT(fclShopBaseSelectedRow, 8);
+OFFSET_ASSERT(fclShopBaseSelectedRow, rowId, 0);
+OFFSET_ASSERT(fclShopBaseSelectedRow, itemValue, 2);
+OFFSET_ASSERT(fclShopBaseSelectedRow, price, 4);
+OFFSET_ASSERT(fclShopBaseSelectedRow, itemRef, 6);
+
 /// Size 0x9B8.
 struct _fclShopBaseWork_t
 {
@@ -213,7 +227,9 @@ struct _fclShopBaseWork_t
     s16 startState; ///< 0x74A
     u8 loadBgModel; ///< 0x74C
     u8 unk74d[3]; ///< 0x74D
-    u8 unk750[524]; ///< 0x750
+    u8 unk750[248]; ///< 0x750
+    fclShopBaseSelectedRow selectedRow; ///< 0x848
+    u8 unk850[268]; ///< 0x850
     s32 readNum; ///< 0x95C
     u8 unk960[8]; ///< 0x960
     _fclShopBaseWork_t_968_t *pReadState; ///< 0x968
@@ -264,6 +280,8 @@ OFFSET_ASSERT(_fclShopBaseWork_t, startState, 1866);
 OFFSET_ASSERT(_fclShopBaseWork_t, loadBgModel, 1868);
 OFFSET_ASSERT(_fclShopBaseWork_t, unk74d, 1869);
 OFFSET_ASSERT(_fclShopBaseWork_t, unk750, 1872);
+OFFSET_ASSERT(_fclShopBaseWork_t, selectedRow, 2120);
+OFFSET_ASSERT(_fclShopBaseWork_t, unk850, 2128);
 OFFSET_ASSERT(_fclShopBaseWork_t, readNum, 2396);
 OFFSET_ASSERT(_fclShopBaseWork_t, unk960, 2400);
 OFFSET_ASSERT(_fclShopBaseWork_t, pReadState, 2408);
@@ -314,14 +332,16 @@ typedef struct fclShopBaseBoughtItem_tag
 {
     u8 unk0[4]; ///< 0x0
     s16 itemId; ///< 0x4
-    u8 unk6[2]; ///< 0x6
+    u8 boughtNum; ///< 0x6
+    u8 unk7[1]; ///< 0x7
     u8 flags; ///< 0x8
     u8 pad_9[1]; ///< 0x9
 } fclShopBaseBoughtItem;
 SIZE_ASSERT(fclShopBaseBoughtItem, 10);
 OFFSET_ASSERT(fclShopBaseBoughtItem, unk0, 0);
 OFFSET_ASSERT(fclShopBaseBoughtItem, itemId, 4);
-OFFSET_ASSERT(fclShopBaseBoughtItem, unk6, 6);
+OFFSET_ASSERT(fclShopBaseBoughtItem, boughtNum, 6);
+OFFSET_ASSERT(fclShopBaseBoughtItem, unk7, 7);
 OFFSET_ASSERT(fclShopBaseBoughtItem, flags, 8);
 
 /// Size 0x8.
@@ -473,9 +493,11 @@ typedef struct fclShopBaseMemberChangeWork_tag
     u8 unk4e[58]; ///< 0x4E
     s64 pList; ///< 0x88
     s32 cursorIdx; ///< 0x90
-    u8 unk94[328]; ///< 0x94
+    u8 unk94[292]; ///< 0x94
+    s16 rowFlags[18]; ///< 0x1B8
     s32 stateIdx; ///< 0x1DC
-    u8 unk1e0[24]; ///< 0x1E0
+    u8 unk1e0[2]; ///< 0x1E0
+    s16 selRowIds[11]; ///< 0x1E2
     s16 listRows; ///< 0x1F8
     s16 rowKey; ///< 0x1FA
     s16 listSel; ///< 0x1FC
@@ -495,8 +517,10 @@ OFFSET_ASSERT(fclShopBaseMemberChangeWork, unk4e, 78);
 OFFSET_ASSERT(fclShopBaseMemberChangeWork, pList, 136);
 OFFSET_ASSERT(fclShopBaseMemberChangeWork, cursorIdx, 144);
 OFFSET_ASSERT(fclShopBaseMemberChangeWork, unk94, 148);
+OFFSET_ASSERT(fclShopBaseMemberChangeWork, rowFlags, 440);
 OFFSET_ASSERT(fclShopBaseMemberChangeWork, stateIdx, 476);
 OFFSET_ASSERT(fclShopBaseMemberChangeWork, unk1e0, 480);
+OFFSET_ASSERT(fclShopBaseMemberChangeWork, selRowIds, 482);
 OFFSET_ASSERT(fclShopBaseMemberChangeWork, listRows, 504);
 OFFSET_ASSERT(fclShopBaseMemberChangeWork, rowKey, 506);
 OFFSET_ASSERT(fclShopBaseMemberChangeWork, listSel, 508);
@@ -641,9 +665,11 @@ typedef struct fclShopBaseTalkWork_tag
     u8 unk4e[58]; ///< 0x4E
     s64 pRows; ///< 0x88
     s32 talkBusy; ///< 0x90
-    u8 unk94[328]; ///< 0x94
+    u8 unk94[292]; ///< 0x94
+    s16 voiceIds[18]; ///< 0x1B8
     s32 voiceIdx; ///< 0x1DC
-    u8 unk1e0[28]; ///< 0x1E0
+    u8 unk1e0[2]; ///< 0x1E0
+    s16 voiceRateKeys[13]; ///< 0x1E2
     s16 voiceKey; ///< 0x1FC
     u8 unk1fe[1976]; ///< 0x1FE
     u8 isDone; ///< 0x9B6
@@ -662,8 +688,10 @@ OFFSET_ASSERT(fclShopBaseTalkWork, unk4e, 78);
 OFFSET_ASSERT(fclShopBaseTalkWork, pRows, 136);
 OFFSET_ASSERT(fclShopBaseTalkWork, talkBusy, 144);
 OFFSET_ASSERT(fclShopBaseTalkWork, unk94, 148);
+OFFSET_ASSERT(fclShopBaseTalkWork, voiceIds, 440);
 OFFSET_ASSERT(fclShopBaseTalkWork, voiceIdx, 476);
 OFFSET_ASSERT(fclShopBaseTalkWork, unk1e0, 480);
+OFFSET_ASSERT(fclShopBaseTalkWork, voiceRateKeys, 482);
 OFFSET_ASSERT(fclShopBaseTalkWork, voiceKey, 508);
 OFFSET_ASSERT(fclShopBaseTalkWork, unk1fe, 510);
 OFFSET_ASSERT(fclShopBaseTalkWork, isDone, 2486);
@@ -956,7 +984,8 @@ typedef struct fclVintageShopTaskObject_tag
     fclVintageShopListOwner *pListOwner; ///< 0x58
     fclVintageShopEntryList *pEntryList; ///< 0x60
     s64 userData; ///< 0x68
-    u8 unk70[8]; ///< 0x70
+    s32 handleId; ///< 0x70
+    u8 unk74[4]; ///< 0x74
     fclVintageShopAllocatorVtbl *pAllocVtbl; ///< 0x78
 } fclVintageShopTaskObject;
 SIZE_ASSERT(fclVintageShopTaskObject, 128);
@@ -977,7 +1006,8 @@ OFFSET_ASSERT(fclVintageShopTaskObject, unk54, 84);
 OFFSET_ASSERT(fclVintageShopTaskObject, pListOwner, 88);
 OFFSET_ASSERT(fclVintageShopTaskObject, pEntryList, 96);
 OFFSET_ASSERT(fclVintageShopTaskObject, userData, 104);
-OFFSET_ASSERT(fclVintageShopTaskObject, unk70, 112);
+OFFSET_ASSERT(fclVintageShopTaskObject, handleId, 112);
+OFFSET_ASSERT(fclVintageShopTaskObject, unk74, 116);
 OFFSET_ASSERT(fclVintageShopTaskObject, pAllocVtbl, 120);
 
 /// Size 0xB0.
@@ -1001,7 +1031,8 @@ typedef struct fclWeaponTopTag_tag
     u8 unk21; ///< 0x21
     u8 unk22[38]; ///< 0x22
     void *pSwitchList; ///< 0x48
-    u8 unk50[304]; ///< 0x50
+    s64 timer; ///< 0x50
+    u8 unk58[296]; ///< 0x58
     s64 pHandles; ///< 0x180
     u8 unk188[48]; ///< 0x188
     s64 value; ///< 0x1B8
@@ -1015,7 +1046,8 @@ OFFSET_ASSERT(fclWeaponTopTag, unk20, 32);
 OFFSET_ASSERT(fclWeaponTopTag, unk21, 33);
 OFFSET_ASSERT(fclWeaponTopTag, unk22, 34);
 OFFSET_ASSERT(fclWeaponTopTag, pSwitchList, 72);
-OFFSET_ASSERT(fclWeaponTopTag, unk50, 80);
+OFFSET_ASSERT(fclWeaponTopTag, timer, 80);
+OFFSET_ASSERT(fclWeaponTopTag, unk58, 88);
 OFFSET_ASSERT(fclWeaponTopTag, pHandles, 384);
 OFFSET_ASSERT(fclWeaponTopTag, unk188, 392);
 OFFSET_ASSERT(fclWeaponTopTag, value, 440);
@@ -1034,37 +1066,37 @@ s64 fclShopBaseInputBegin(fclWeaponTopTag *a0, s32 a1);
 void fclShopTalkLineDraw(fclShopSelectArrowWork *a0);
 void fclShopTaskEnd(fclShopSelectArrowWork *a0, s32 a1);
 s16 fclShopBaseGetUserID(u16 itemID);
-s64 fclShopBaseCreateMemberList(fclShopBaseMemberIds *a0);
+s32 fclShopBaseCreateMemberList(fclShopBaseMemberIds *a0);
 bool fclShopBaseCheckFixedItem(_fclShopBaseItemList_t *a0);
 bool fclShopBaseCheckBuyCustom(fclShopBaseListEntry *a0, s32 a1);
-s64 fclShopBaseFindArcana(void);
+s32 fclShopBaseFindArcana(void);
 gfdTask *fclShopBaseStart(gfdTask *id, void *pCallback, _fclShopBaseTbl_t *pTable, s16 state, char flag);
-s64 fclShopBaseUpdateMain(gfdTask *a1, long double a1_);
+s64 fclShopBaseUpdateMain(gfdTask *a1, long double a2);
 void fclShopBaseDell(gfdTask *id);
 _fclShopBaseItemList_t *fclShopBaseGetItemListData(_fclShopBaseItemWork_t *pItemWork, s32 no);
 void fclShopBaseInitHandle(s64 a0);
 void fclShopBaseWorkInit(u32 a0, char a1);
-s64 fclShopBaseGetFlag(s64 a1);
+s32 fclShopBaseGetFlag(s64 a1);
 void fclShopBaseUpdateShopNewListFlag(void);
 s64 fclShopBaseSetTalkTable(s64 a1);
 s64 fclShopBaseModelAnimeSet(gfdTask *a0, u64 a1, u64 a2);
-s64 fclShopBaseBgModelAnimeAdvance(gfdTask *a0);
+s32 fclShopBaseBgModelAnimeAdvance(gfdTask *a0);
 char fclShopBaseBgModelMotionSync(gfdTask *id);
 void fclShopBaseBgModelSetVisible(gfdTask *id, char visible);
 void fclShopBaseFieldNpcModelSetVisible(s32 major, s32 minor, s32 sub, char visible);
 void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 minor, s32 sub, char inVisible);
 void fclShopBaseSetBuyConfCursorTypeLateral(gfdTask *id);
-s64 fclShopBaseWorkTerm(gfdTask *a0);
-s64 fclShopBaseGetEquipConfCursor(gfdTask *a0);
-s64 fclShopBaseGetEquipSellCursor(gfdTask *a0);
-s64 fclShopBaseGetSellConfCursor(gfdTask *a0);
-s64 fclShopBaseGetAllSellCursor(fclShopBaseCursorState *a0);
+s32 fclShopBaseWorkTerm(gfdTask *a0);
+s32 fclShopBaseGetEquipConfCursor(gfdTask *a0);
+s32 fclShopBaseGetEquipSellCursor(gfdTask *a0);
+s32 fclShopBaseGetSellConfCursor(gfdTask *a0);
+s32 fclShopBaseGetAllSellCursor(fclShopBaseCursorState *a0);
 s32 scrGetCommandTimer(void);
 void fclShopBaseHelpTaskWaitStart(void);
-s64 fclShopBaseCheckWait(void);
-s64 fclShopBaseGetState(void);
-s64 fclShopBaseGetOpenFlag(void);
-s64 fclShopBaseCheckEnd(void);
+s32 fclShopBaseCheckWait(void);
+s32 fclShopBaseGetState(void);
+s32 fclShopBaseGetOpenFlag(void);
+s32 fclShopBaseCheckEnd(void);
 void fclShopBaseEnd(void);
 s64 fclShopBaseGetTask(void);
 s64 fclShopBaseGetGameData(void);
@@ -1084,11 +1116,11 @@ s64 fclShopBaseCompareSellFlagDesc(fclShopBaseSellFlagLeft *a0, fclShopBaseSellF
 s64 fclShopBaseCheckBookItem(s64 a1);
 s64 fclShopBaseCheckMarketItem(s64 a1);
 s64 fclShopBaseCheckTimedItem(s64 a1);
-s64 fclShopBaseCheckBuyEquip(s64 a1, s64 a1_);
+s32 fclShopBaseCheckBuyEquip(s64 a1, s64 a2);
 fclShopBase_9D9C80_ret_t *fclShopBaseFindTradeEntry(s64 a1);
 s64 fclShopBaseSortRowsAdaptive(s64 result, fclShopBaseSortRow *a1, s64(*(*a3))(s64, s64), u64 a4, fclShopBaseSortRow *a5, s64 a6);
-s64 fclShopBaseMergeSortBuffered(fclShopBaseSortEntry *a0, fclShopBaseSortRow *a1, s64(*(*a3))(s64, s64), u64 a3_, fclShopBaseSortRow *a4);
-s64 fclShopBaseMergeAdaptive(s64 result, fclShopBaseSortRow *a1, fclShopBaseSortRow *a3, s64(*(*a4))(s64, s64), s64 a5, s64 a6, fclShopBaseSortBufferEntry *a6_, s64 a8);
+s64 fclShopBaseMergeSortBuffered(fclShopBaseSortEntry *a0, fclShopBaseSortRow *a1, s64(*(*a3))(s64, s64), u64 a4, fclShopBaseSortRow *a5);
+s64 fclShopBaseMergeAdaptive(s64 result, fclShopBaseSortRow *a1, fclShopBaseSortRow *a3, s64(*(*a4))(s64, s64), s64 a5, s64 a6, fclShopBaseSortBufferEntry *a7, s64 a8);
 void fclShopBaseCreateSellItemList(fclShopBaseSellListWork *a0, void *a1);
 void fclShopBaseAddSellItemListEx(fclShopBaseSellListWork *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s64 fclShopBaseCompareItemCategory(fclShopBaseItemLeft *a0, fclShopBaseItemRight *a1);
@@ -1101,22 +1133,22 @@ s64 fclShopBaseAddBuyEquipAll(fclShopBaseItemListWork *a0, s16 a1, s32 a2);
 void fclShopBaseUpdateIdleTalk(fclShopBaseTalkWork *a0);
 s64 fclShopBaseDecideBuyItem(_fclShopBaseWork_t *a0);
 s64 fclShopBaseBuyChangeMember(fclShopBaseMemberChangeWork *a0);
-s64 fclShopBaseCheckBuyItemLimit(_fclShopBaseWork_t *a0, fclShopBaseBuyCheckEntry *a1);
+s32 fclShopBaseCheckBuyItemLimit(_fclShopBaseWork_t *a0, fclShopBaseBuyCheckEntry *a1);
 s64 fclShopBaseDecideEquipItem(_fclShopBaseWork_t *a0);
-s64 fclShopBaseGetCursorStep(s64 a1, s64 a1_);
+s32 fclShopBaseGetCursorStep(s64 a1, s64 a2);
 s64 fclShopBaseAddItemNum(fclShopBaseBoughtItem *a0, s32 a1);
 void fclShopBaseUpdateBuyMaxNum(fclShopBaseBuyListWork *a0, s32 a1);
 s64 fclShopBaseOpenItemList(_fclShopBaseWork_t *a0);
 s64 fclShopBaseAddBuyGunList(fclShopBaseItemListWork *a0, s16 a1, u16 a2, s16 a3);
 void fclShopBaseSellItem(s32 price, u16 itemID, u8 num);
 void fclShopBaseSellDecide(_fclShopBaseWork_t *pWork);
-s64 fclShopBaseCollectBuyableItems(s64 a1, s64 a1_, s64 a3, s64 a4);
+s32 fclShopBaseCollectBuyableItems(s64 a1, s64 a2, s64 a3, s64 a4);
 void fclShopBaseSetExit(_fclShopBaseWork_t *pWork);
 void fclShopSwitchInitTable(void);
 gfdTask *fclStampShopTaskStart(gfdTask *a1);
 s64 fclMementosPointShopUpdate(gfdTask *a1);
 s64 fclStampShopTaskDestroy(gfdTask *a0);
-s64 fclStampShopCheckEnd(void);
+s32 fclStampShopCheckEnd(void);
 void fclStampShopDraw(s64 a0, fclStampShopDrawWork *a1);
 #ifdef __cplusplus
 }

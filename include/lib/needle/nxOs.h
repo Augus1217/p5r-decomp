@@ -136,14 +136,14 @@ s64 nxOsGetSystemTick(s64 *a1);
 
 namespace hh { namespace needle { void HeapNoop(); } }
 namespace hh { namespace needle { s64 HeapFreeThunk(void *p); } }
-namespace hh { namespace needle { s64 ObjectReleaseChildren(needleShaderAllocInfo *a0, long a1); } }
-namespace hh { namespace needle { s64 Strncpy(unsigned char *a1, unsigned char *a1_, long a3); } }
-namespace hh { namespace needle { s64 Strncat(char *dst, char const*src, long a2); } }
+namespace hh { namespace needle { s64 ObjectReleaseChildren(needleShaderAllocInfo *a0, s64 a1); } }
+namespace hh { namespace needle { s64 Strncpy(u8 *a1, u8 *a2, s64 a3); } }
+namespace hh { namespace needle { s64 Strncat(char *dst, char const*src, s64 a2); } }
 namespace hh { namespace needle { s64 ListHeaderInit(errMsgWire *a0); } }
 namespace hh { namespace needle { void SysInitNoop(); } }
-namespace hh { namespace needle { u64 *TlsfAddPool(needleTlsfControl *a0, hh::needle::HandlePair *a1, long a2); } }
+namespace hh { namespace needle { u64 *TlsfAddPool(needleTlsfControl *a0, hh::needle::HandlePair *a1, s64 a2); } }
 namespace hh { namespace needle { u64 *TlsfCreate(needleTlsf *a0); } }
-namespace hh { namespace needle { s64 TlsfBlockFindSuitable(needleTlsfAllocState *a0, unsigned long a1); } }
-namespace hh { namespace needle { s64 TlsfBlockSplitInsert(needleTlsfSplitState *a0, needleTlsfBlock *a1, long a2); } }
-namespace hh { namespace needle { s64 TlsfBlockFreeMergeInsert(needleTlsfFreeState *a0, long a1); } }
+namespace hh { namespace needle { s64 TlsfBlockFindSuitable(needleTlsfAllocState *a0, u64 a1); } }
+namespace hh { namespace needle { s64 TlsfBlockSplitInsert(needleTlsfSplitState *a0, needleTlsfBlock *a1, s64 a2); } }
+namespace hh { namespace needle { s64 TlsfBlockFreeMergeInsert(needleTlsfFreeState *a0, s64 a1); } }
 namespace hh { namespace needle { s64 TlsfBlockInsert(needleTlsfInsertState *a0, needleTlsfFreeBlock *a1); } }

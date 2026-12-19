@@ -22,7 +22,7 @@ public:
     s64 SetKey(nn::nex::Key const&a0);
     s64 Encrypt(nn::nex::Buffer *a0);
     s64 Decrypt(nn::nex::Buffer *a0);
-    s64 GetErrorString(unsigned int a0, char *a1, unsigned long a2);
+    s64 GetErrorString(u32 a0, char *a1, u64 a2);
     static s64 GetKeySize();
     s64 KeyHasChanged();
 };

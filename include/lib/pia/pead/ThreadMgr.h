@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/pia/pead/IDisposer.h"
 
 namespace pead { 
 /// Size 0x90.
@@ -22,7 +23,9 @@ public:
     s64 m_pSentinel; ///< 0x28
     s64 m_pHead; ///< 0x30
     s32 m_threadNum; ///< 0x38
-    u8 m_unk3c[68]; ///< 0x3C
+    u8 m_unk3c[4]; ///< 0x3C
+    pead::IDisposer m_criticalSection; ///< 0x40
+    u8 m_unk60[32]; ///< 0x60
     s64 m_pDisposer; ///< 0x80
     s32 m_tlsSlot; ///< 0x88
     u8 m_unk8c[4]; ///< 0x8C
@@ -43,6 +46,8 @@ OFFSET_ASSERT(pead::ThreadMgr, m_pSentinel, 40);
 OFFSET_ASSERT(pead::ThreadMgr, m_pHead, 48);
 OFFSET_ASSERT(pead::ThreadMgr, m_threadNum, 56);
 OFFSET_ASSERT(pead::ThreadMgr, m_unk3c, 60);
+OFFSET_ASSERT(pead::ThreadMgr, m_criticalSection, 64);
+OFFSET_ASSERT(pead::ThreadMgr, m_unk60, 96);
 OFFSET_ASSERT(pead::ThreadMgr, m_pDisposer, 128);
 OFFSET_ASSERT(pead::ThreadMgr, m_tlsSlot, 136);
 OFFSET_ASSERT(pead::ThreadMgr, m_unk8c, 140);

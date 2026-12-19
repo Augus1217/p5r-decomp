@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/field/fldUnitEnemy.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0x14.
 typedef struct fldFCID_tag
@@ -15,7 +15,7 @@ typedef struct fldFCID_tag
     s16 base; ///< 0xA
     s16 add; ///< 0xC
     s16 addadd; ///< 0xE
-    u8 unk10[4]; ///< 0x10
+    s32 variant; ///< 0x10
 } fldFCID_t;
 SIZE_ASSERT(fldFCID_t, 20);
 OFFSET_ASSERT(fldFCID_t, major, 0);
@@ -26,7 +26,7 @@ OFFSET_ASSERT(fldFCID_t, gunID, 8);
 OFFSET_ASSERT(fldFCID_t, base, 10);
 OFFSET_ASSERT(fldFCID_t, add, 12);
 OFFSET_ASSERT(fldFCID_t, addadd, 14);
-OFFSET_ASSERT(fldFCID_t, unk10, 16);
+OFFSET_ASSERT(fldFCID_t, variant, 16);
 
 /// Size 0x2C.
 typedef struct fldResSlotQuery_tag
@@ -71,7 +71,9 @@ OFFSET_ASSERT(fldResourceCtx, pState, 72);
 /// Size 0x127D8.
 typedef struct fldResourceLoadWork_tag
 {
-    u8 unk0[248]; ///< 0x0
+    u8 unk0[18]; ///< 0x0
+    u16 field_12; ///< 0x12
+    u8 unk14[228]; ///< 0x14
     s64 pTask; ///< 0xF8
     u8 unk100[224]; ///< 0x100
     _A100CA3BDB1E4B3DA18370AC920F8D8E flags; ///< 0x1E0
@@ -221,7 +223,8 @@ typedef struct fldResourceLoadWork_tag
     u8 unk6f0[136]; ///< 0x6F0
     s64 pItemArray; ///< 0x778
     s16 hintNo; ///< 0x780
-    u8 unk782[406]; ///< 0x782
+    u8 unk782[6]; ///< 0x782
+    u8 entryTable[400]; ///< 0x788
     s64 cullIdx; ///< 0x918
     s64 cullSlot; ///< 0x920
     u8 unk928[12]; ///< 0x928
@@ -235,7 +238,9 @@ typedef struct fldResourceLoadWork_tag
     s64 pPakTop; ///< 0xB00
     s16 enemyFevNo; ///< 0xB08
     s16 enemySlot; ///< 0xB0A
-    u8 unkb0c[2580]; ///< 0xB0C
+    u8 unkb0c[2572]; ///< 0xB0C
+    u8 padBytes[4]; ///< 0x1518
+    u8 unk151c[4]; ///< 0x151C
     s64 pPakLast; ///< 0x1520
     s64 pRequest; ///< 0x1528
     u8 unk1530[8]; ///< 0x1530
@@ -265,6 +270,8 @@ typedef struct fldResourceLoadWork_tag
 } fldResourceLoadWork;
 SIZE_ASSERT(fldResourceLoadWork, 75736);
 OFFSET_ASSERT(fldResourceLoadWork, unk0, 0);
+OFFSET_ASSERT(fldResourceLoadWork, field_12, 18);
+OFFSET_ASSERT(fldResourceLoadWork, unk14, 20);
 OFFSET_ASSERT(fldResourceLoadWork, pTask, 248);
 OFFSET_ASSERT(fldResourceLoadWork, unk100, 256);
 OFFSET_ASSERT(fldResourceLoadWork, flags, 480);
@@ -415,6 +422,7 @@ OFFSET_ASSERT(fldResourceLoadWork, unk6f0, 1776);
 OFFSET_ASSERT(fldResourceLoadWork, pItemArray, 1912);
 OFFSET_ASSERT(fldResourceLoadWork, hintNo, 1920);
 OFFSET_ASSERT(fldResourceLoadWork, unk782, 1922);
+OFFSET_ASSERT(fldResourceLoadWork, entryTable, 1928);
 OFFSET_ASSERT(fldResourceLoadWork, cullIdx, 2328);
 OFFSET_ASSERT(fldResourceLoadWork, cullSlot, 2336);
 OFFSET_ASSERT(fldResourceLoadWork, unk928, 2344);
@@ -429,6 +437,8 @@ OFFSET_ASSERT(fldResourceLoadWork, pPakTop, 2816);
 OFFSET_ASSERT(fldResourceLoadWork, enemyFevNo, 2824);
 OFFSET_ASSERT(fldResourceLoadWork, enemySlot, 2826);
 OFFSET_ASSERT(fldResourceLoadWork, unkb0c, 2828);
+OFFSET_ASSERT(fldResourceLoadWork, padBytes, 5400);
+OFFSET_ASSERT(fldResourceLoadWork, unk151c, 5404);
 OFFSET_ASSERT(fldResourceLoadWork, pPakLast, 5408);
 OFFSET_ASSERT(fldResourceLoadWork, pRequest, 5416);
 OFFSET_ASSERT(fldResourceLoadWork, unk1530, 5424);
@@ -520,14 +530,14 @@ s64 fldResourceLoadUpdate(fldResourceLoadWork *a0);
 s64 fldResourceSyncRelease(gfdTask *a0, u64 a1);
 s64 fldResourceRelease(gfdTask *a0, s64 a1);
 void bfldResrcUpdate(fldResourceUpdateArg *a0);
-s64 fldResourceCheckWorkFlag(gfdTask *a0, u64 a1);
+s32 fldResourceCheckWorkFlag(gfdTask *a0, u64 a1);
 s64 fldResourceUpdateFlags(gfdTask *result);
 void fldResourceNoop(void);
 appResrcUnit *fldResourceReqFCResrc(fldFCID_t *a0);
 appResrcUnit *fldResourceReqFCChara(fldFCID_t *pFCID);
 void fldResourceReqFCWeapon(appResrcUnit *pRes, u16 weaponID);
 void fldResourceReqFCGun(appResrcUnit *pRes, u16 gunID);
-s64 fldResourceTakeUnit(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
+s64 fldResourceTakeUnit(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s64 fldResourceSetEnable(gfdTask *a0, u64 a1);
 s64 fldResourceSyncFieldParts(void);
 s64 fldResourceReqNPC(gfdTask *a0);
@@ -536,12 +546,12 @@ void fldResourceWorkRelease(gfdTask *a0);
 s64 fldResourceSetCallback(gfdTask *a0, u64 a1);
 s64 fldResourceReqEquip(gfdTask *a0);
 bool fldResourceCheckWorkFlagClear(gfdTask *a1);
-s64 fldResourceSyncDngObj(gfdTask *a0);
+s32 fldResourceSyncDngObj(gfdTask *a0);
 void fldResourceSetMapIds(fldResourceMapWork *a0, u16 a1, u16 a2, u16 a3, u16 a4, u16 a5);
 char fldResourceSyncBField(gfdTask *id);
 void fldResourceReqEPLBank(gfdTask *id, u32 bankNo, u32 no);
-s64 fldResourceIsEPLBankPrepared(gfdTask *a1, u32 a1_);
-gfdEPL *fldResourceReleaseEPLBank(gfdTask *a1, u32 a1_);
+s32 fldResourceIsEPLBankPrepared(gfdTask *a1, u32 a2);
+gfdEPL *fldResourceReleaseEPLBank(gfdTask *a1, u32 a2);
 s32 fldResourceFormatEPLBankName(char *buf, u32 bankId);
 s64 fldResourceAddHandle(gfdTask *a0, u64 a1);
 void fldResourceClearScrBank(gfdTask *id, appResrcUnit *pRes);
@@ -551,7 +561,7 @@ gfdTask *fldResourceRemoveCameraRef(gfdTask *result, s64 a1);
 gfdTask *fldResourceSyncMesh(gfdTask *result, appResrcUnit *resUnit);
 s64 fldResourceAddCache(gfdTask *a0, appResrcUnit *a1);
 appResrcUnit *fldResourceSearchCache(gfdTask *a0, u64 a1);
-s64 fldResourceRequestGroupForm(gfdTask *a1, u32 a1_);
+s64 fldResourceRequestGroupForm(gfdTask *a1, u32 a2);
 char fldResourceRemoveCache(gfdTask *id, u16 type, u16 major, u16 minor, u16 sub);
 void resrcSafeRemove(appResrcUnit *pRes);
 s64 fldResourceClearCache(gfdTask *a0);
@@ -559,17 +569,17 @@ void fldResourceReleaseTextures(fldResourceTextureReleaseArg *a0);
 s64 fldResourceReleaseUnheldCore(void);
 s64 fldResourceHoldUpdate(gfdTask *a0);
 s64 fldResourceUpdateFieldTask(gfdTask *a0);
-s64 fldResourceFieldSetup(s64 a1, s64 a1_);
+s64 fldResourceFieldSetup(s64 a1, s64 a2);
 void fldResourceMapPrune(u16 a0);
 void fldResourceFieldPrune(u16 a0);
-s64 fldResourceLookupUnit(s64 a1, s64 a1_);
+s64 fldResourceLookupUnit(s64 a1, s64 a2);
 s64 fldResourceHoldUnit(appResrcUnit *pUnit);
 s64 fldResourceCheckEnd(gfdTask *a0);
 u64 *fldResourceCheckKfEvent(appResrcUnit *a0, u16 a1, s16 a2, u16 *a3, u16 *a4);
-s64 fldResourceMatchTableEntry(gfdTask *a0, u64 a1, u64 a2, u64 a3);
+s32 fldResourceMatchTableEntry(gfdTask *a0, u64 a1, u64 a2, u64 a3);
 s64 fldResourceReleaseUnheldExtra(void);
 s64 fldResourceEncountUpdate(gfdTask *a0);
-s64 fldResourceGetSlot(gfdTask *a1, u32 a1_);
+s64 fldResourceGetSlot(gfdTask *a1, u32 a2);
 s64 fldResourceGetSlotEx(gfdTask *result, u32 a1, s64 a3);
 s64 fldResourceIsBusy(gfdTask *a0);
 void fldResourceClearRecord(gfdTask *a0);
@@ -578,20 +588,20 @@ void fldResourceReleaseShop(void);
 s64 fldResourceTryReleaseShop(void);
 s64 fldResourceSetPause(gfdTask *a0, u64 a1);
 s64 fldResourceShutdown(fldResourceCtx *a0);
-s64 fldResourceCheckAlwaysReady(void);
-s64 fldResourceCheckAlwaysDone(void);
+s32 fldResourceCheckAlwaysReady(void);
+s32 fldResourceCheckAlwaysDone(void);
 s64 fldResourceTaskUpdate(gfdTask *id, f32 deltaTime);
-s64 fldResourceRequestUnit(s64 a1, s64 a1_, s64 a3);
+s64 fldResourceRequestUnit(s64 a1, s64 a2, s64 a3);
 s64 fldResourceByteSwapHeader(void *a1);
 s64 fldResourceSwapHeader(void *a1);
 s64 fldResourceNoop_0(void);
 s64 scrBankReleaseUpdate(gfdTask *id, f32 deltaTime);
 void scrBankReleaseShutdown(gfdTask *id);
 s64 resrcSafeRemoveProcUpdate(gfdTask *id, f32 deltaTime);
-s64 fldRequestEncountRes(s64 a1);
+s32 fldRequestEncountRes(s64 a1);
 appResrcUnit *fldFindSlotResUnit(fldResState *pState, fldResSlotQuery *a1);
-s64 fldResourceCheckMapPairExist(s64 a1, s64 a1_, s64 a3);
-s64 fldCheckResUnitReady(fldResState *a0, appResrcUnit *a1);
+s32 fldResourceCheckMapPairExist(s64 a1, s64 a2, s64 a3);
+s32 fldCheckResUnitReady(fldResState *a0, appResrcUnit *a1);
 appResrcUnit *fldGetResUnit(s64 a0, fldMapPos_t *a1);
 sub_B45FC0_ret_t *fldResourceGetPeriodList(s64 a1);
 #ifdef __cplusplus

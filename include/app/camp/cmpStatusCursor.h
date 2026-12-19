@@ -316,11 +316,15 @@ OFFSET_ASSERT(cmpStatusSequenceRefs, taskRef, 112);
 /// Size 0x2178.
 typedef struct cmpStatusSequenceSelectData_tag
 {
-    u8 unk0[50]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    gfdCommonVec2 exitVec; ///< 0x4
+    u16 exitCounter; ///< 0xC
+    u8 unke[36]; ///< 0xE
     s16 selectIndex; ///< 0x32
     s16 selected; ///< 0x34
     s16 listValue; ///< 0x36
-    u8 unk38[460]; ///< 0x38
+    u8 unk38[440]; ///< 0x38
+    u16 selectTable[10]; ///< 0x1F0
     s16 itemCount; ///< 0x204
     u8 unk206[7738]; ///< 0x206
     cmpStatusSequenceDispData *pDispData; ///< 0x2040
@@ -344,10 +348,14 @@ typedef struct cmpStatusSequenceSelectData_tag
 } cmpStatusSequenceSelectData;
 SIZE_ASSERT(cmpStatusSequenceSelectData, 8568);
 OFFSET_ASSERT(cmpStatusSequenceSelectData, unk0, 0);
+OFFSET_ASSERT(cmpStatusSequenceSelectData, exitVec, 4);
+OFFSET_ASSERT(cmpStatusSequenceSelectData, exitCounter, 12);
+OFFSET_ASSERT(cmpStatusSequenceSelectData, unke, 14);
 OFFSET_ASSERT(cmpStatusSequenceSelectData, selectIndex, 50);
 OFFSET_ASSERT(cmpStatusSequenceSelectData, selected, 52);
 OFFSET_ASSERT(cmpStatusSequenceSelectData, listValue, 54);
 OFFSET_ASSERT(cmpStatusSequenceSelectData, unk38, 56);
+OFFSET_ASSERT(cmpStatusSequenceSelectData, selectTable, 496);
 OFFSET_ASSERT(cmpStatusSequenceSelectData, itemCount, 516);
 OFFSET_ASSERT(cmpStatusSequenceSelectData, unk206, 518);
 OFFSET_ASSERT(cmpStatusSequenceSelectData, pDispData, 8256);
@@ -376,8 +384,8 @@ s64 cmpStatusPageUpdate(s64 a0, cmpStatusPageState *a1);
 u32 *cmpStatusObjectRelease(cmpStatusObject *a0);
 s64 cmpStatusObjectDelete(cmpStatusObject *a0);
 s64 cmpStatusSequence(u32 *a0, u8 *a1, cmpStatusSequenceSelectData *a2, cmpStatusSequenceRefs *a3);
-s64 cmpStatusSkillCursorUpdate(cmpStatusCursorWork *a0, cmpStatusListInput *a1);
-s64 cmpStatusPersonaCursorUpdate(cmpStatusCursorWork *a0, u32 *a1);
+s32 cmpStatusSkillCursorUpdate(cmpStatusCursorWork *a0, cmpStatusListInput *a1);
+s32 cmpStatusPersonaCursorUpdate(cmpStatusCursorWork *a0, u32 *a1);
 #ifdef __cplusplus
 }
 #endif

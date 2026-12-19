@@ -8,9 +8,11 @@ struct fldScrGetFieldMngResrc_ret_t
 {
     s64 slotInfo; ///< 0x0
     fldScriptModelList *field_8; ///< 0x8
-    u8 unk10[3160]; ///< 0x10
+    fldScriptModelList *field_10; ///< 0x10
+    u8 unk18[3152]; ///< 0x18
     s64 pBgObjParts; ///< 0xC68
-    u8 unkc70[2088]; ///< 0xC70
+    u8 unkc70[2056]; ///< 0xC70
+    appResrcUnit *pMovieResList[4]; ///< 0x1478
     s64 pHitPosList; ///< 0x1498
     u8 unk14a0[496]; ///< 0x14A0
     s64 pNpcList; ///< 0x1690
@@ -25,9 +27,11 @@ struct fldScrGetFieldMngResrc_ret_t
 SIZE_ASSERT(fldScrGetFieldMngResrc_ret_t, 30552);
 OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, slotInfo, 0);
 OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, field_8, 8);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, unk10, 16);
+OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, field_10, 16);
+OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, unk18, 24);
 OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, pBgObjParts, 3176);
 OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, unkc70, 3184);
+OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, pMovieResList, 5240);
 OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, pHitPosList, 5272);
 OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, unk14a0, 5280);
 OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, pNpcList, 5776);
@@ -134,7 +138,8 @@ typedef struct fldScrUnitSync_tag
 {
     s64 pResrc; ///< 0x0
     s64 pResrcAux; ///< 0x8
-    u8 unk10[80]; ///< 0x10
+    u8 unk10[40]; ///< 0x10
+    gfdNode *nodes[5]; ///< 0x38
     s32 nodeIdx; ///< 0x60
     u8 pad_64[4]; ///< 0x64
 } fldScrUnitSync;
@@ -142,19 +147,24 @@ SIZE_ASSERT(fldScrUnitSync, 104);
 OFFSET_ASSERT(fldScrUnitSync, pResrc, 0);
 OFFSET_ASSERT(fldScrUnitSync, pResrcAux, 8);
 OFFSET_ASSERT(fldScrUnitSync, unk10, 16);
+OFFSET_ASSERT(fldScrUnitSync, nodes, 56);
 OFFSET_ASSERT(fldScrUnitSync, nodeIdx, 96);
 
 /// Size 0x378.
 typedef struct fldScriptModelList_tag
 {
     s64 kindTag; ///< 0x0
-    u8 unk8[876]; ///< 0x8
+    u8 unk8[64]; ///< 0x8
+    gfdMesh *meshes[101]; ///< 0x48
+    u8 unk370[4]; ///< 0x370
     s16 unitCount; ///< 0x374
     u8 unk376[2]; ///< 0x376
 } fldScriptModelList;
 SIZE_ASSERT(fldScriptModelList, 888);
 OFFSET_ASSERT(fldScriptModelList, kindTag, 0);
 OFFSET_ASSERT(fldScriptModelList, unk8, 8);
+OFFSET_ASSERT(fldScriptModelList, meshes, 72);
+OFFSET_ASSERT(fldScriptModelList, unk370, 880);
 OFFSET_ASSERT(fldScriptModelList, unitCount, 884);
 OFFSET_ASSERT(fldScriptModelList, unk376, 886);
 
@@ -181,7 +191,7 @@ s64 fldScrModelPathTranslateUpdate(gfdTask *id, f32 deltaTime);
 s64 fldScrTaskFreeWorkPath(gfdTask *a0);
 gfdTask *fldScrModelVisibleStart(appResrcUnit *pRes, char visible, f32 duration);
 s64 fldScrResrcSetColor(appResrcUnit *a0, u64 a1);
-s64 fldScrModelFadeUpdate(gfdTask *a1, f32 a1_);
+s64 fldScrModelFadeUpdate(gfdTask *a1, f32 a2);
 s64 fldScrTaskFreeWorkSub(gfdTask *a0);
 gfdTask *fldScrModelTranslationKeyStart(appResrcUnit *a0);
 s64 fldScrModelTranslationKeyUpdate(gfdTask *id, f32 deltaTime);
@@ -201,14 +211,14 @@ gfdTask *fldScrModelDirTranslate(u64 *a0, u32 *a1, s16 a2, f32 a3);
 gfdTask *fldScrModelDstTranslate(u64 *a0, _VmathVector3 *a1, s16 a2, f32 a3);
 s64 fldScrModelTranslateSetFlag(gfdTask *result);
 gfdTask *fldScrUnitMoveFloatingStart(fldUnit_t *unit, u32 *a1);
-s64 fldScrUnitTranslateCameraUpdate(gfdTask *a1, f32 a1_);
+s64 fldScrUnitTranslateCameraUpdate(gfdTask *a1, f32 a2);
 void fldScrTaskWorkFreeShutdown(gfdTask *a0);
-gfdTask *fldScrUnitRotateStart(u64 *a1, _VmathQuat *a1_, s16 a3);
-s64 fldScrUnitMoveUpdate(gfdTask *a1, long double a1_);
+gfdTask *fldScrUnitRotateStart(u64 *a1, _VmathQuat *a2, s16 a3);
+s64 fldScrUnitMoveUpdate(gfdTask *a1, long double a2);
 void fldScrUnitRotateShutdown(gfdTask *a0);
 gfdTask *fldScrUnitRotateEnd(gfdTask *result);
-void fldScrUnitSetState(fldUnit_t *a1, u16 a1_, char a3);
-s64 fldScrUnitAnimUpdate(gfdTask *a1, f32 a1_);
+void fldScrUnitSetState(fldUnit_t *a1, u16 a2, char a3);
+s64 fldScrUnitAnimUpdate(gfdTask *a1, f32 a2);
 void fldScrUnitRotateFinish(gfdTask *a0);
 s64 fldScrPcOfsTranslate(fldUnit_t *pUnit, s64 arg);
 s64 fldScrModelTalkAnim(fldUnit_t *pUnit, s64 arg);
@@ -217,7 +227,7 @@ s64 fldScrModelCloneAddMotionUpdate(gfdTask *id, f32 deltaTime);
 void fldScrModelAddMotionShutdown(gfdTask *a0);
 u32 fldScrMotionIdGet(u32 index);
 appResrcUnit *fldScrModelCloneAddMotionGetResrc(gfdTask *id);
-s64 fldScrModelLoadSync(appResrcUnit *a0);
+s32 fldScrModelLoadSync(appResrcUnit *a0);
 bool fldScrModelAnimBlendDone(appResrcUnit *model);
 gfdTask *fldScrModelEndAnimStart(s64 a0, s32 a1, s32 a2, char a3, f32 a4, f32 a5);
 s64 fldScrResAnimTaskUpdate(gfdTask *a1);
@@ -234,7 +244,7 @@ void fldScrLoadPathDestroy(fldScrPathDestroyOwner *a0);
 gfdTask *fldScrBossScriptStart(u32 no);
 void *fldScrBossScriptUpdate(gfdTask *id, f32 deltaTime);
 void fldScrBossScriptShutdown(gfdTask *id);
-gfdTask *fldScrSchObjBeginStart(gfdTask *a1, appResrcUnit *a1_, char a3);
+gfdTask *fldScrSchObjBeginStart(gfdTask *a1, appResrcUnit *a2, char a3);
 s64 fldScrSchObjBeginUpdate(gfdTask *id, f32 deltaTime);
 void fldScrSchObjBeginShutdown(gfdTask *id);
 gfdTask *fldScrSchObjEndStart(gfdTask *parent);
@@ -242,23 +252,23 @@ s64 fldScrSchObjEndUpdate(gfdTask *id, f32 deltaTime);
 s64 fldScrObjEndTaskShutdown(gfdTask *a0);
 gfdTask *fldScrObjEndRequest(gfdTask *result);
 gfdTask *fldScrTraestEffectStart(gfdTask *a1);
-s64 fldScrEffectFadeUpdate(gfdTask *a1, f32 a1_);
+s64 fldScrEffectFadeUpdate(gfdTask *a1, f32 a2);
 s64 fldScrFadeUpdate(gfdTask *a0);
 fldMainWork_t *fldScrGetMainWork(void);
 void fldScrSetAfterTranslation(s64 a1);
 void fldScrObjModelSetPosition(appResrcUnit *pRes, _VmathVector3 *pPos, _VmathQuat *pRot);
 gfdTask *fldLocalUpdatePC(u64 a0);
 f32 fldScrCalcDotRate(void *a0);
-s64 fldScrGmcPuzzleStart(s64 a1, s64 a1_);
-s64 fldScrPuzzleIsGone(void);
-s64 fldScrGmcPuzzleParam(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
-s64 fldScrGmcObjMoveStart(s64 a1, s64 a1_, s64 a3, s64 a4);
-s64 fldScrModelTransformLerpUpdate(gfdTask *a1, f32 a1_);
+s64 fldScrGmcPuzzleStart(s64 a1, s64 a2);
+s32 fldScrPuzzleIsGone(void);
+s64 fldScrGmcPuzzleParam(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
+s64 fldScrGmcObjMoveStart(s64 a1, s64 a2, s64 a3, s64 a4);
+s64 fldScrModelTransformLerpUpdate(gfdTask *a1, f32 a2);
 void fldScrWorkFreeCheckedShutdown(gfdTask *a0);
-s64 fldScrGmcObjMoveIsGone(void);
-s64 fldScrGmcTenkeyStart(s64 a1, s64 a1_, s64 a3);
-s64 fldScrGmcTenkeySync(void);
-s64 fldTenkeyCtrlEntry(s64 a1, s64 a1_, s64 a3);
+s32 fldScrGmcObjMoveIsGone(void);
+s64 fldScrGmcTenkeyStart(s64 a1, s64 a2, s64 a3);
+s32 fldScrGmcTenkeySync(void);
+s64 fldTenkeyCtrlEntry(s64 a1, s64 a2, s64 a3);
 void fldTenkeyEnd(void);
 gfdTask *fldSmpEventTaskStart(void);
 #ifdef __cplusplus

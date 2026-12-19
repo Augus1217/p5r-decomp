@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/DateTime.h"
 
 namespace nn { namespace nex { 
 /// Size 0xD8.
@@ -40,7 +41,8 @@ public:
     s64 m_pBlob; ///< 0xA8
     s64 m_pBlobEnd; ///< 0xB0
     s64 m_pBlobCapEnd; ///< 0xB8
-    u8 m_unkc0[16]; ///< 0xC0
+    nn::nex::DateTime field_c0; ///< 0xC0
+    nn::nex::DateTime field_c8; ///< 0xC8
     s32 m_flags; ///< 0xD0
     s32 m_state; ///< 0xD4
 
@@ -89,6 +91,7 @@ OFFSET_ASSERT(nn::nex::_DDL_PersistentGathering, m_pIdsCapEnd, 160);
 OFFSET_ASSERT(nn::nex::_DDL_PersistentGathering, m_pBlob, 168);
 OFFSET_ASSERT(nn::nex::_DDL_PersistentGathering, m_pBlobEnd, 176);
 OFFSET_ASSERT(nn::nex::_DDL_PersistentGathering, m_pBlobCapEnd, 184);
-OFFSET_ASSERT(nn::nex::_DDL_PersistentGathering, m_unkc0, 192);
+OFFSET_ASSERT(nn::nex::_DDL_PersistentGathering, field_c0, 192);
+OFFSET_ASSERT(nn::nex::_DDL_PersistentGathering, field_c8, 200);
 OFFSET_ASSERT(nn::nex::_DDL_PersistentGathering, m_flags, 208);
 OFFSET_ASSERT(nn::nex::_DDL_PersistentGathering, m_state, 212);

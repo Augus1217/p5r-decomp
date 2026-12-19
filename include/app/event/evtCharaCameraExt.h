@@ -18,7 +18,8 @@ typedef struct wpeSpdPlayer_tag
 {
     s64 reqPakFile; ///< 0x0
     s32 loadMode; ///< 0x8
-    u8 unkc[2812]; ///< 0xC
+    u8 unkc[56]; ///< 0xC
+    char nameBuf[2756]; ///< 0x44
     s32 stateNum; ///< 0xB08
     u8 unkb0c[12]; ///< 0xB0C
     s32 targetIdx; ///< 0xB18
@@ -28,6 +29,7 @@ SIZE_ASSERT(wpeSpdPlayer, 2848);
 OFFSET_ASSERT(wpeSpdPlayer, reqPakFile, 0);
 OFFSET_ASSERT(wpeSpdPlayer, loadMode, 8);
 OFFSET_ASSERT(wpeSpdPlayer, unkc, 12);
+OFFSET_ASSERT(wpeSpdPlayer, nameBuf, 68);
 OFFSET_ASSERT(wpeSpdPlayer, stateNum, 2824);
 OFFSET_ASSERT(wpeSpdPlayer, unkb0c, 2828);
 OFFSET_ASSERT(wpeSpdPlayer, targetIdx, 2840);

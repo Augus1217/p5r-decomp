@@ -26,14 +26,14 @@ public:
     PacketBufferManager();
     ~PacketBufferManager();
     u64 Destroy();
-    s64 IsActive();
+    s32 IsActive();
     void MoveBuffers(void *a0);
     void ClearBuffers();
     s64 Finalize();
     s64 GetMaxUnitSize();
-    s64 GetProperUnitSize(unsigned long a0);
-    s64 IsAllocatable(unsigned long a0, unsigned long a1);
-    s64 Allocate(unsigned long a0);
+    s64 GetProperUnitSize(u64 a0);
+    s32 IsAllocatable(u64 a0, u64 a1);
+    s64 Allocate(u64 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::PacketBufferManager, 112);

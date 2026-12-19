@@ -96,18 +96,18 @@ OFFSET_ASSERT(itfMesManagerDrawState, altOffsetW, 2304);
 /// Size 0xA8.
 typedef struct itfSelectMsgMenu_tag
 {
-    u8 unk0[164]; ///< 0x0
+    f32 animValues[41]; ///< 0x0
     s32 num; ///< 0xA4
 } itfSelectMsgMenu;
 SIZE_ASSERT(itfSelectMsgMenu, 168);
-OFFSET_ASSERT(itfSelectMsgMenu, unk0, 0);
+OFFSET_ASSERT(itfSelectMsgMenu, animValues, 0);
 OFFSET_ASSERT(itfSelectMsgMenu, num, 164);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 itfMsgProcedure_CAPTION(void *a1, void *a1_);
-s64 itfMsgSelectUpdate(s32 a0, itfSelectMsgMenu *a1);
+s64 itfMsgProcedure_CAPTION(void *a1, void *a2);
+s32 itfMsgSelectUpdate(s32 a0, itfSelectMsgMenu *a1);
 u32 *itfMsgSelectStyleSet(s32 a0, itfMsgStyle *a1);
 s64 itfMsgDataClear(void);
 void itfMesManagerDraw(s64 a0, itfMesManagerDrawState *a1);

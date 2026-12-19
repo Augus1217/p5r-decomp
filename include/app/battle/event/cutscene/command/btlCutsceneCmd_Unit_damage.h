@@ -2,8 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlPackage_types.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
 
 namespace btl { namespace event { 
@@ -39,7 +38,7 @@ public:
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     static s64 GetProcessUnitFromArea(btl::event::CutsceneCmdPackage const*a0, btl::event::Area const*a1, gfw::PointerList<gfw::SmartPointer<btl::Action> >*a2);
     CutsceneCmd_Unit_damage();
-    void Run(btl::event::CutsceneCmdPackage *a0, float a3);
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a3);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_damage, 200);

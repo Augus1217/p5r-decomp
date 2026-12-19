@@ -184,13 +184,17 @@ OFFSET_ASSERT(fldInputSlotRef, isValid, 16);
 /// Size 0x88.
 typedef struct fldKeyhelpSlotList_tag
 {
-    u8 unk0[120]; ///< 0x0
+    s64 vtab; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    u8 slotEntries[80]; ///< 0x28
     u8 isEnabled; ///< 0x78
     u8 unk79[7]; ///< 0x79
     s64 pScrollRect; ///< 0x80
 } fldKeyhelpSlotList;
 SIZE_ASSERT(fldKeyhelpSlotList, 136);
-OFFSET_ASSERT(fldKeyhelpSlotList, unk0, 0);
+OFFSET_ASSERT(fldKeyhelpSlotList, vtab, 0);
+OFFSET_ASSERT(fldKeyhelpSlotList, unk8, 8);
+OFFSET_ASSERT(fldKeyhelpSlotList, slotEntries, 40);
 OFFSET_ASSERT(fldKeyhelpSlotList, isEnabled, 120);
 OFFSET_ASSERT(fldKeyhelpSlotList, unk79, 121);
 OFFSET_ASSERT(fldKeyhelpSlotList, pScrollRect, 128);
@@ -198,9 +202,13 @@ OFFSET_ASSERT(fldKeyhelpSlotList, pScrollRect, 128);
 /// Size 0x210.
 typedef struct fldPanelRoadmapDrawState_tag
 {
-    u8 unk0[40]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    s32 flags; ///< 0x10
+    u8 unk14[8]; ///< 0x14
+    u8 posXy[12]; ///< 0x1C
     f32 opacity; ///< 0x28
-    u8 unk2c[12]; ///< 0x2C
+    u8 unk2c[8]; ///< 0x2C
+    u8 posZ[4]; ///< 0x34
     s32 fadeMode; ///< 0x38
     f32 fadeAmount; ///< 0x3C
     u8 unk40[12]; ///< 0x40
@@ -222,7 +230,9 @@ typedef struct fldPanelRoadmapDrawState_tag
     s32 isPaused; ///< 0xB0
     u8 unkb4[4]; ///< 0xB4
     s64 pTexture; ///< 0xB8
-    u8 unkc0[144]; ///< 0xC0
+    u8 unkc0[76]; ///< 0xC0
+    f32 animTime; ///< 0x10C
+    u8 unk110[64]; ///< 0x110
     s32 stateBits; ///< 0x150
     f32 sizeW; ///< 0x154
     f32 sizeH; ///< 0x158
@@ -242,7 +252,9 @@ typedef struct fldPanelRoadmapDrawState_tag
     f32 startX; ///< 0x1B0
     f32 startY; ///< 0x1B4
     f32 lerpT; ///< 0x1B8
-    u8 unk1bc[60]; ///< 0x1BC
+    u8 unk1bc[16]; ///< 0x1BC
+    f32 easeTime; ///< 0x1CC
+    u8 unk1d0[40]; ///< 0x1D0
     u8 isEnabled; ///< 0x1F8
     u8 unk1f9[15]; ///< 0x1F9
     f32 alpha; ///< 0x208
@@ -250,8 +262,12 @@ typedef struct fldPanelRoadmapDrawState_tag
 } fldPanelRoadmapDrawState;
 SIZE_ASSERT(fldPanelRoadmapDrawState, 528);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapDrawState, flags, 16);
+OFFSET_ASSERT(fldPanelRoadmapDrawState, unk14, 20);
+OFFSET_ASSERT(fldPanelRoadmapDrawState, posXy, 28);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, opacity, 40);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, unk2c, 44);
+OFFSET_ASSERT(fldPanelRoadmapDrawState, posZ, 52);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, fadeMode, 56);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, fadeAmount, 60);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, unk40, 64);
@@ -274,6 +290,8 @@ OFFSET_ASSERT(fldPanelRoadmapDrawState, isPaused, 176);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, unkb4, 180);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, pTexture, 184);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, unkc0, 192);
+OFFSET_ASSERT(fldPanelRoadmapDrawState, animTime, 268);
+OFFSET_ASSERT(fldPanelRoadmapDrawState, unk110, 272);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, stateBits, 336);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, sizeW, 340);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, sizeH, 344);
@@ -294,6 +312,8 @@ OFFSET_ASSERT(fldPanelRoadmapDrawState, startX, 432);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, startY, 436);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, lerpT, 440);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, unk1bc, 444);
+OFFSET_ASSERT(fldPanelRoadmapDrawState, easeTime, 460);
+OFFSET_ASSERT(fldPanelRoadmapDrawState, unk1d0, 464);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, isEnabled, 504);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, unk1f9, 505);
 OFFSET_ASSERT(fldPanelRoadmapDrawState, alpha, 520);
@@ -321,13 +341,13 @@ void fldPanelRoadmapDraw(fldPanelRoadmapDrawState *a0);
 void fldPanelRoadmapDrawCategoryIcons(s64 a0, s16 a1, fldPanelRoadmapFieldWork *a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void fldPanelRoadmapDrawEmblem(fldPanelRoadmapDrawState *a0);
 void fldPanelRoadmapDrawSymbolList(fldPanelRoadmapDrawState *a0, u32 a1, u32 a2, char a3, long double a4);
-s64 fldPanelRoadmapDrawRing(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+s64 fldPanelRoadmapDrawRing(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 u32 *fldInputBindingInit(fldInputBindingSet *a0, fldPanelMmtMapMain *a1);
-s64 fldKeyhelpSlotSetPos(s64 a1, s64 a1_, s64 a3, f32 a4, f32 a5);
+s64 fldKeyhelpSlotSetPos(s64 a1, s64 a2, s64 a3, f32 a4, f32 a5);
 f32 *fldKeyhelpSlotListSetPos(fldKeyhelpSlotList *a0, s32 a1, s32 a2, f32 a3, f32 a4);
 void fldNoop_2(void);
 gfdTask *fldMmtMapCreate(u64 a0);
-s64 fldMmtMapUpdate(gfdTask *a1, f32 a1_);
+s64 fldMmtMapUpdate(gfdTask *a1, f32 a2);
 s64 fldMmtMapStart(gfdTask *a0);
 #ifdef __cplusplus
 }

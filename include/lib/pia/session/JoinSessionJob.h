@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "lib/pia/session/Session.h"
+#include "lib/pia/transport/ReliableSlidingWindow.h"
 
 namespace nn { namespace pia { namespace session { 
 /// Size 0x128.
@@ -18,7 +19,8 @@ public:
     u8 m_unk48[16]; ///< 0x48
     s64 m_pAsyncContext; ///< 0x58
     s32 m_asyncContext; ///< 0x60
-    u8 m_unk64[172]; ///< 0x64
+    u8 m_unk64[44]; ///< 0x64
+    nn::pia::transport::StationLocation m_stationLocation; ///< 0x90
     s64 m_state; ///< 0x110
     u16 m_flags; ///< 0x118
     u8 pad_11a[2]; ///< 0x11A
@@ -29,7 +31,7 @@ public:
     JoinSessionJob();
     ~JoinSessionJob();
     s64 MeshStartup();
-    static s64 CheckErrorOccurred(nn::pia::Result *a0);
+    static s32 CheckErrorOccurred(nn::pia::Result *a0);
     static s64 ProcessFailure(nn::pia::Result *a0);
     s64 JoinMesh();
     s64 WaitJoinMesh();
@@ -49,9 +51,9 @@ public:
     s64 CheckContextCallCancelled();
     s64 CleanupImpl();
     s64 Cleanup();
-    void Trace(unsigned long a0) const;
-    s64 NoticeOwnerChangeEvent(unsigned int a0, unsigned long a1);
-    s64 NoticeUnregisterEvent(unsigned int a0);
+    void Trace(u64 a0) const;
+    s64 NoticeOwnerChangeEvent(u32 a0, u64 a1);
+    s64 NoticeUnregisterEvent(u32 a0);
     s64 GetStatusCode();
 };
 } } }
@@ -66,6 +68,7 @@ OFFSET_ASSERT(nn::pia::session::JoinSessionJob, m_unk48, 72);
 OFFSET_ASSERT(nn::pia::session::JoinSessionJob, m_pAsyncContext, 88);
 OFFSET_ASSERT(nn::pia::session::JoinSessionJob, m_asyncContext, 96);
 OFFSET_ASSERT(nn::pia::session::JoinSessionJob, m_unk64, 100);
+OFFSET_ASSERT(nn::pia::session::JoinSessionJob, m_stationLocation, 144);
 OFFSET_ASSERT(nn::pia::session::JoinSessionJob, m_state, 272);
 OFFSET_ASSERT(nn::pia::session::JoinSessionJob, m_flags, 280);
 OFFSET_ASSERT(nn::pia::session::JoinSessionJob, m_stateFlags, 284);

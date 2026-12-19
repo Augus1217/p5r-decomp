@@ -433,7 +433,9 @@ typedef struct shdSelectDrawState_tag
     f32 unk13c; ///< 0x13C
     f32 unk140; ///< 0x140
     f32 unk144; ///< 0x144
-    u8 unk148[1656]; ///< 0x148
+    u8 unk148[80]; ///< 0x148
+    f32 tweenTime; ///< 0x198
+    u8 unk19c[1572]; ///< 0x19C
     u8 unk7c0; ///< 0x7C0
     u8 unk7c1[15]; ///< 0x7C1
     f32 unk7d0; ///< 0x7D0
@@ -531,6 +533,8 @@ OFFSET_ASSERT(shdSelectDrawState, unk13c, 316);
 OFFSET_ASSERT(shdSelectDrawState, unk140, 320);
 OFFSET_ASSERT(shdSelectDrawState, unk144, 324);
 OFFSET_ASSERT(shdSelectDrawState, unk148, 328);
+OFFSET_ASSERT(shdSelectDrawState, tweenTime, 408);
+OFFSET_ASSERT(shdSelectDrawState, unk19c, 412);
 OFFSET_ASSERT(shdSelectDrawState, unk7c0, 1984);
 OFFSET_ASSERT(shdSelectDrawState, unk7c1, 1985);
 OFFSET_ASSERT(shdSelectDrawState, unk7d0, 2000);
@@ -667,11 +671,11 @@ OFFSET_ASSERT(shdTimerClearParam0, baseY, 60);
 extern "C" {
 #endif
 void shdParticleStep(shdParticleState *a0);
-s64 shdParticleBlendUpdate(shdParticleBlendState *a0);
+s32 shdParticleBlendUpdate(shdParticleBlendState *a0);
 void shdCampEntryGetLayout(shdSelectDrawState *a0, s32 a1, char a2, shdSelectWork *a3);
 void shdCampEntryDrawAll(shdSelectDrawState *a0, f32 a1, f32 a2);
 s64 fldSelectGenericTaskUpdate(gfdTask *a0);
-s64 fldBankMaskGetNthClearBit(s64 a1, s64 a1_, s64 a3);
+s64 fldBankMaskGetNthClearBit(s64 a1, s64 a2, s64 a3);
 void fldBankLabelDraw(fldBankLabelDrawParam *a0, s32 a1, s32 a2, u8 a3, f32 a4, f32 a5, long double a6);
 void fclBankManagerDrawLabel(itfBankManagerLabel *a0, s32 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6);
 void fldBankMessageDraw(fldBankMessageDrawParam *a0, u32 a1, u8 a2, f32 a3, f32 a4, f64 a5, long double a6);

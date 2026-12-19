@@ -65,13 +65,15 @@ OFFSET_ASSERT(gfdAnimEffector, unk8c, 140);
 struct gfdAnimEffector_tag_0_t
 {
     s64 pEpl; ///< 0x0
-    u8 unk8[32]; ///< 0x8
+    gfdName name; ///< 0x8
+    u8 unk20[8]; ///< 0x20
     s64 pSrc; ///< 0x28
     s64 pNext; ///< 0x30
 };
 SIZE_ASSERT(gfdAnimEffector_tag_0_t, 56);
 OFFSET_ASSERT(gfdAnimEffector_tag_0_t, pEpl, 0);
-OFFSET_ASSERT(gfdAnimEffector_tag_0_t, unk8, 8);
+OFFSET_ASSERT(gfdAnimEffector_tag_0_t, name, 8);
+OFFSET_ASSERT(gfdAnimEffector_tag_0_t, unk20, 32);
 OFFSET_ASSERT(gfdAnimEffector_tag_0_t, pSrc, 40);
 OFFSET_ASSERT(gfdAnimEffector_tag_0_t, pNext, 48);
 

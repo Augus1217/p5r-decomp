@@ -18,17 +18,17 @@ extern "C" {
 #endif
 gfdTask *evtTaskCreate(gfdTask *a_ParentTaskID, s32 a_FileMajorNo, s32 a_FileMinorNo);
 gfdTask *evtFileGetGameTaskEndFlag(void);
-s64 evtFileIsGameTaskReady(void);
-s64 evtTaskGetEventIdOpt(u32 *a1, u32 *a1_);
+s32 evtFileIsGameTaskReady(void);
+s32 evtTaskGetEventIdOpt(u32 *a1, u32 *a2);
 bool evtTaskIsReady(void);
 s64 evtTaskSetFlag(bool on);
 gfdTask *evtTaskSetPauseFlag(bool on);
-s64 evtTaskCheckEplFlag(void);
+s32 evtTaskCheckEplFlag(void);
 s64 evtTaskSetEvtActive(s64 a1);
 s64 checkEventViewer(void);
 void evtTaskSetFastForward(char a1);
 void evtTaskSetEnableCtrlKey(char a1);
-s64 evtTaskGetEventId(u32 *a1, u32 *a1_);
+s32 evtTaskGetEventId(u32 *a1, u32 *a2);
 void evtTaskCallSequence(s32 id, s32 arg);
 s64 evtTaskCallSequenceEx(s32 id, s32 arg, bool flag);
 char evtTaskLocalCreateFromPath(gfdTask *a_ParentTaskID, char *a_pFilePath);

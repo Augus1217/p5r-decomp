@@ -53,7 +53,9 @@ class _DDL_DataStoreCompleteUpdateParam
 public:
     u8 m_unk0[8]; ///< 0x0
     u8 m_flags; ///< 0x8
-    u8 m_unk9[7]; ///< 0x9
+    u8 m_unk9[3]; ///< 0x9
+    bool m_isSuccess; ///< 0xC
+    u8 m_unkd[3]; ///< 0xD
 
     static s64 Add(nn::nex::Message *a0, nn::nex::_DDL_DataStoreCompleteUpdateParam const&a1);
 };
@@ -62,6 +64,8 @@ SIZE_ASSERT(nn::nex::_DDL_DataStoreCompleteUpdateParam, 16);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreCompleteUpdateParam, m_unk0, 0);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreCompleteUpdateParam, m_flags, 8);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreCompleteUpdateParam, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreCompleteUpdateParam, m_isSuccess, 12);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreCompleteUpdateParam, m_unkd, 13);
 
 namespace nn { namespace nex { 
 /// Size 0x10.

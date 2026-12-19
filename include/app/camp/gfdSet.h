@@ -7,7 +7,7 @@
 typedef struct cmpListMenuItem_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pCallback; ///< 0x18
+    void(*pCallback)(cmpListMenuOwner *, s64); ///< 0x18
 } cmpListMenuItem;
 SIZE_ASSERT(cmpListMenuItem, 32);
 OFFSET_ASSERT(cmpListMenuItem, unk0, 0);
@@ -17,7 +17,7 @@ OFFSET_ASSERT(cmpListMenuItem, pCallback, 24);
 typedef struct cmpListMenuObjectItem_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pCallback; ///< 0x18
+    void *(*pCallback)(cmpListMenuObjectOwner *, void *); ///< 0x18
 } cmpListMenuObjectItem;
 SIZE_ASSERT(cmpListMenuObjectItem, 32);
 OFFSET_ASSERT(cmpListMenuObjectItem, unk0, 0);
@@ -36,19 +36,19 @@ typedef struct cmpListMenuObject_tag
 {
     s64 pVtbl; ///< 0x0
     cmpListMenuObjectOwner *pOwner; ///< 0x8
-    s64 pResult; ///< 0x10
-    s64 pRefHead; ///< 0x18
-    s64 pRefBody; ///< 0x20
+    utlRefCounted2 *pResult; ///< 0x10
+    utlRefCounted2 *pRefHead; ///< 0x18
+    utlRefCounted2 *pRefBody; ///< 0x20
     s64 pRefExtra; ///< 0x28
     s32 state; ///< 0x30
     u8 unk34[4]; ///< 0x34
-    s64 pRefTail; ///< 0x38
-    s64 pRefLeft; ///< 0x40
-    s64 pRefRight; ///< 0x48
-    s64 pRefCore; ///< 0x50
-    s64 pRefAux; ///< 0x58
-    s64 pRefSave; ///< 0x60
-    s64 pTail; ///< 0x68
+    utlRefCounted2 *pRefTail; ///< 0x38
+    utlRefCounted2 *pRefLeft; ///< 0x40
+    utlRefCounted2 *pRefRight; ///< 0x48
+    utlRefCounted2 *pRefCore; ///< 0x50
+    utlRefCounted2 *pRefAux; ///< 0x58
+    utlRefCounted2 *pRefSave; ///< 0x60
+    utlRefCounted2 **pTail; ///< 0x68
     s64 pCur; ///< 0x70
     s32 flags; ///< 0x78
     u8 unk7c[4]; ///< 0x7C

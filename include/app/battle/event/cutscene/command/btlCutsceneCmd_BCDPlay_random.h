@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlPackage_types.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
 
 namespace btl { namespace event { 
@@ -35,9 +35,9 @@ public:
     CutsceneCmd_BCDPlay_random();
     void Destroy();
     void Load();
-    void Run(btl::event::CutsceneCmdPackage *a_pPackage, float a_fElapsedTime);
+    void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     s64 RunStandstill(btl::event::CutsceneCmdPackage *a0);
-    s64 AllocEntry(long a0, long a3, long a4);
+    s64 AllocEntry(s64 a0, s64 a3, s64 a4);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_BCDPlay_random, 200);

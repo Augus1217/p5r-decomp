@@ -9,10 +9,10 @@ class gameBtlVoiceAlternatingByKind : public btlMsgDispatcher
 {
 public:
     ~gameBtlVoiceAlternatingByKind();
-    void PlayVoiceByKind(long a0, btl::Package *a1);
+    void PlayVoiceByKind(s64 a0, btl::Package *a1);
     void PlayVoiceTurnStart(btl::Package *a0);
-    void PlayVoiceSkill(btl::Package *a0, short a1);
-    s64 PlayVoiceSkillFlagged(long a0, long a1, char a2);
+    void PlayVoiceSkill(btl::Package *a0, s16 a1);
+    s64 PlayVoiceSkillFlagged(s64 a0, s64 a1, char a2);
     void PlayVoiceDodge(btl::Package *a0);
     void PlayVoiceGuard(btl::Package *a0);
     void PlayVoiceEncounter(btl::Package *a0);
@@ -21,7 +21,7 @@ public:
     void PlayVoiceDamage(btl::Package *a0);
     void PlayVoiceRevive(btl::Package *a0);
     void PlayVoiceAllOut(btl::Package *a0);
-    void PlayVoiceAttack(btl::Package *a0);
+    void PlayVoiceAttack(btl::Package *pPackage);
     s64 PlayVoiceAttackEnd(btl::Package *a0);
     void PlayVoiceCritical(btl::Package *a0);
     void PlayVoiceKnockdown(btl::Package *a0);

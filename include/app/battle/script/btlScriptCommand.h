@@ -7,7 +7,7 @@ extern "C" {
 s32 btlScript_BTL_CUTSCENE_LOAD(void);
 s32 btlScript_BTL_CUTSCENE_LOADSYNC(void);
 s32 btlScript_BTL_CUTSCENE_PLAY(void);
-s64 btlScriptCheckCutsceneEnd(btl::Package *a0, char a1);
+s32 btlScriptCheckCutsceneEnd(btl::Package *a0, char a1);
 btl::CameraController *btlScriptCutscenePlay(btl::Package *a0);
 s64 btlAIScript_BTL_CUTSCENE_BOSS999_PLAY(void);
 s32 btlScript_BTL_CUTSCENE_SYNC(void);

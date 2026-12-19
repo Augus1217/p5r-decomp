@@ -37,25 +37,29 @@ typedef struct cmmEventBrokenWork_tag
     u8 unk300[192]; ///< 0x300
     void *pFadeStart; ///< 0x3C0
     s64 pFadeEnd; ///< 0x3C8
-    u8 unk3d0[20]; ///< 0x3D0
+    u8 unk3d0[16]; ///< 0x3D0
+    f32 fadeFrom; ///< 0x3E0
     f32 fadeTime; ///< 0x3E4
     s32 fadeCurve; ///< 0x3E8
     u8 unk3ec[4]; ///< 0x3EC
     void *pPosStart; ///< 0x3F0
     s64 pPosEnd; ///< 0x3F8
-    u8 unk400[20]; ///< 0x400
+    u8 unk400[16]; ///< 0x400
+    f32 posFrom; ///< 0x410
     f32 posTime; ///< 0x414
     s32 posCurve; ///< 0x418
     u8 unk41c[4]; ///< 0x41C
     void *pScaleStart; ///< 0x420
     s64 pScaleEnd; ///< 0x428
-    u8 unk430[20]; ///< 0x430
+    u8 unk430[16]; ///< 0x430
+    f32 scaleFrom; ///< 0x440
     f32 scaleTime; ///< 0x444
     s32 scaleCurve; ///< 0x448
     u8 unk44c[52]; ///< 0x44C
     void *pAlphaStart; ///< 0x480
     s64 pAlphaEnd; ///< 0x488
-    u8 unk490[20]; ///< 0x490
+    u8 unk490[16]; ///< 0x490
+    f32 alphaFrom; ///< 0x4A0
     f32 alphaTime; ///< 0x4A4
     s32 alphaCurve; ///< 0x4A8
     u8 unk4ac[1152]; ///< 0x4AC
@@ -94,24 +98,28 @@ OFFSET_ASSERT(cmmEventBrokenWork, unk300, 768);
 OFFSET_ASSERT(cmmEventBrokenWork, pFadeStart, 960);
 OFFSET_ASSERT(cmmEventBrokenWork, pFadeEnd, 968);
 OFFSET_ASSERT(cmmEventBrokenWork, unk3d0, 976);
+OFFSET_ASSERT(cmmEventBrokenWork, fadeFrom, 992);
 OFFSET_ASSERT(cmmEventBrokenWork, fadeTime, 996);
 OFFSET_ASSERT(cmmEventBrokenWork, fadeCurve, 1000);
 OFFSET_ASSERT(cmmEventBrokenWork, unk3ec, 1004);
 OFFSET_ASSERT(cmmEventBrokenWork, pPosStart, 1008);
 OFFSET_ASSERT(cmmEventBrokenWork, pPosEnd, 1016);
 OFFSET_ASSERT(cmmEventBrokenWork, unk400, 1024);
+OFFSET_ASSERT(cmmEventBrokenWork, posFrom, 1040);
 OFFSET_ASSERT(cmmEventBrokenWork, posTime, 1044);
 OFFSET_ASSERT(cmmEventBrokenWork, posCurve, 1048);
 OFFSET_ASSERT(cmmEventBrokenWork, unk41c, 1052);
 OFFSET_ASSERT(cmmEventBrokenWork, pScaleStart, 1056);
 OFFSET_ASSERT(cmmEventBrokenWork, pScaleEnd, 1064);
 OFFSET_ASSERT(cmmEventBrokenWork, unk430, 1072);
+OFFSET_ASSERT(cmmEventBrokenWork, scaleFrom, 1088);
 OFFSET_ASSERT(cmmEventBrokenWork, scaleTime, 1092);
 OFFSET_ASSERT(cmmEventBrokenWork, scaleCurve, 1096);
 OFFSET_ASSERT(cmmEventBrokenWork, unk44c, 1100);
 OFFSET_ASSERT(cmmEventBrokenWork, pAlphaStart, 1152);
 OFFSET_ASSERT(cmmEventBrokenWork, pAlphaEnd, 1160);
 OFFSET_ASSERT(cmmEventBrokenWork, unk490, 1168);
+OFFSET_ASSERT(cmmEventBrokenWork, alphaFrom, 1184);
 OFFSET_ASSERT(cmmEventBrokenWork, alphaTime, 1188);
 OFFSET_ASSERT(cmmEventBrokenWork, alphaCurve, 1192);
 OFFSET_ASSERT(cmmEventBrokenWork, unk4ac, 1196);
@@ -183,22 +191,26 @@ typedef struct cmmEventOpenLongWork_tag
     s64 pendingRange; ///< 0x200
     u8 unk208[124]; ///< 0x208
     s32 messageSetId; ///< 0x284
-    u8 unk288[312]; ///< 0x288
+    u8 unk288[20]; ///< 0x288
+    f32 itemOffsets[73]; ///< 0x29C
     void *pFadeStart; ///< 0x3C0
     s64 pFadeEnd; ///< 0x3C8
-    u8 unk3d0[20]; ///< 0x3D0
+    u8 unk3d0[16]; ///< 0x3D0
+    f32 fadeFrom; ///< 0x3E0
     f32 fadeTimer; ///< 0x3E4
     s32 fadeCurve; ///< 0x3E8
     u8 unk3ec[4]; ///< 0x3EC
     void *pPosStart; ///< 0x3F0
     s64 pPosEnd; ///< 0x3F8
-    u8 unk400[20]; ///< 0x400
+    u8 unk400[16]; ///< 0x400
+    f32 posFrom; ///< 0x410
     f32 posTimer; ///< 0x414
     s32 posCurve; ///< 0x418
     u8 unk41c[4]; ///< 0x41C
     void *pScaleStart; ///< 0x420
     s64 pScaleEnd; ///< 0x428
-    u8 unk430[20]; ///< 0x430
+    u8 unk430[16]; ///< 0x430
+    f32 scaleFrom; ///< 0x440
     f32 scaleTimer; ///< 0x444
     s32 scaleCurve; ///< 0x448
     u8 unk44c[340]; ///< 0x44C
@@ -212,7 +224,8 @@ typedef struct cmmEventOpenLongWork_tag
     u8 pad_5d4[4]; ///< 0x5D4
     void *pTarget; ///< 0x5D8
     s64 unk5d8; ///< 0x5E0
-    u8 unk5e0[12]; ///< 0x5E8
+    u8 unk5e0[8]; ///< 0x5E8
+    f32 colorFrom; ///< 0x5F0
     f32 colorTimer; ///< 0x5F4
     s32 colorCurve; ///< 0x5F8
     u8 unk5fc_[4]; ///< 0x5FC
@@ -220,7 +233,8 @@ typedef struct cmmEventOpenLongWork_tag
     u8 unk5fc[4]; ///< 0x604
     void *pColorEnd; ///< 0x608
     s64 unk608; ///< 0x610
-    u8 unk610[12]; ///< 0x618
+    u8 unk610[8]; ///< 0x618
+    f32 tintFrom; ///< 0x620
     f32 tintTimer; ///< 0x624
     s32 tintCurve; ///< 0x628
     u8 unk62c_[4]; ///< 0x62C
@@ -228,7 +242,8 @@ typedef struct cmmEventOpenLongWork_tag
     u8 unk62c[4]; ///< 0x634
     void *pTintEnd; ///< 0x638
     s64 unk638; ///< 0x640
-    u8 unk640[12]; ///< 0x648
+    u8 unk640[8]; ///< 0x648
+    f32 shadeFrom; ///< 0x650
     f32 shadeTimer; ///< 0x654
     s32 shadeCurve; ///< 0x658
     u8 unk65c_[4]; ///< 0x65C
@@ -236,7 +251,8 @@ typedef struct cmmEventOpenLongWork_tag
     u8 unk65c[4]; ///< 0x664
     void *pShadeEnd; ///< 0x668
     s64 unk668; ///< 0x670
-    u8 unk670[12]; ///< 0x678
+    u8 unk670[8]; ///< 0x678
+    f32 spinFrom; ///< 0x680
     f32 spinTimer; ///< 0x684
     s32 spinCurve; ///< 0x688
     u8 unk68c_[4]; ///< 0x68C
@@ -414,21 +430,25 @@ OFFSET_ASSERT(cmmEventOpenLongWork, pendingRange, 512);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk208, 520);
 OFFSET_ASSERT(cmmEventOpenLongWork, messageSetId, 644);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk288, 648);
+OFFSET_ASSERT(cmmEventOpenLongWork, itemOffsets, 668);
 OFFSET_ASSERT(cmmEventOpenLongWork, pFadeStart, 960);
 OFFSET_ASSERT(cmmEventOpenLongWork, pFadeEnd, 968);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk3d0, 976);
+OFFSET_ASSERT(cmmEventOpenLongWork, fadeFrom, 992);
 OFFSET_ASSERT(cmmEventOpenLongWork, fadeTimer, 996);
 OFFSET_ASSERT(cmmEventOpenLongWork, fadeCurve, 1000);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk3ec, 1004);
 OFFSET_ASSERT(cmmEventOpenLongWork, pPosStart, 1008);
 OFFSET_ASSERT(cmmEventOpenLongWork, pPosEnd, 1016);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk400, 1024);
+OFFSET_ASSERT(cmmEventOpenLongWork, posFrom, 1040);
 OFFSET_ASSERT(cmmEventOpenLongWork, posTimer, 1044);
 OFFSET_ASSERT(cmmEventOpenLongWork, posCurve, 1048);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk41c, 1052);
 OFFSET_ASSERT(cmmEventOpenLongWork, pScaleStart, 1056);
 OFFSET_ASSERT(cmmEventOpenLongWork, pScaleEnd, 1064);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk430, 1072);
+OFFSET_ASSERT(cmmEventOpenLongWork, scaleFrom, 1088);
 OFFSET_ASSERT(cmmEventOpenLongWork, scaleTimer, 1092);
 OFFSET_ASSERT(cmmEventOpenLongWork, scaleCurve, 1096);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk44c, 1100);
@@ -441,6 +461,7 @@ OFFSET_ASSERT(cmmEventOpenLongWork, unk5cc, 1488);
 OFFSET_ASSERT(cmmEventOpenLongWork, pTarget, 1496);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk5d8, 1504);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk5e0, 1512);
+OFFSET_ASSERT(cmmEventOpenLongWork, colorFrom, 1520);
 OFFSET_ASSERT(cmmEventOpenLongWork, colorTimer, 1524);
 OFFSET_ASSERT(cmmEventOpenLongWork, colorCurve, 1528);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk5fc_, 1532);
@@ -449,6 +470,7 @@ OFFSET_ASSERT(cmmEventOpenLongWork, unk5fc, 1540);
 OFFSET_ASSERT(cmmEventOpenLongWork, pColorEnd, 1544);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk608, 1552);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk610, 1560);
+OFFSET_ASSERT(cmmEventOpenLongWork, tintFrom, 1568);
 OFFSET_ASSERT(cmmEventOpenLongWork, tintTimer, 1572);
 OFFSET_ASSERT(cmmEventOpenLongWork, tintCurve, 1576);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk62c_, 1580);
@@ -457,6 +479,7 @@ OFFSET_ASSERT(cmmEventOpenLongWork, unk62c, 1588);
 OFFSET_ASSERT(cmmEventOpenLongWork, pTintEnd, 1592);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk638, 1600);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk640, 1608);
+OFFSET_ASSERT(cmmEventOpenLongWork, shadeFrom, 1616);
 OFFSET_ASSERT(cmmEventOpenLongWork, shadeTimer, 1620);
 OFFSET_ASSERT(cmmEventOpenLongWork, shadeCurve, 1624);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk65c_, 1628);
@@ -465,6 +488,7 @@ OFFSET_ASSERT(cmmEventOpenLongWork, unk65c, 1636);
 OFFSET_ASSERT(cmmEventOpenLongWork, pShadeEnd, 1640);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk668, 1648);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk670, 1656);
+OFFSET_ASSERT(cmmEventOpenLongWork, spinFrom, 1664);
 OFFSET_ASSERT(cmmEventOpenLongWork, spinTimer, 1668);
 OFFSET_ASSERT(cmmEventOpenLongWork, spinCurve, 1672);
 OFFSET_ASSERT(cmmEventOpenLongWork, unk68c_, 1676);
@@ -626,7 +650,9 @@ typedef struct cmmEventOpenWork_tag
     u8 unkb8[8]; ///< 0xB8
     s32 state; ///< 0xC0
     u8 flags; ///< 0xC4
-    u8 unkc5[11]; ///< 0xC5
+    u8 unkc5[3]; ///< 0xC5
+    s32 workFlags; ///< 0xC8
+    u8 unkcc[4]; ///< 0xCC
     f32 timer; ///< 0xD0
     u8 unkd4[244]; ///< 0xD4
     s64 pMesh; ///< 0x1C8
@@ -639,24 +665,28 @@ typedef struct cmmEventOpenWork_tag
     s64 pendingRange; ///< 0x200
     u8 unk208[124]; ///< 0x208
     s32 messageSetId; ///< 0x284
-    u8 unk288[112]; ///< 0x288
+    u8 unk288[20]; ///< 0x288
+    f32 keyframeTable[23]; ///< 0x29C
     s64 pTex; ///< 0x2F8
     u8 unk300[192]; ///< 0x300
     void *pFadeStart; ///< 0x3C0
     s64 pFadeEnd; ///< 0x3C8
-    u8 unk3d0[20]; ///< 0x3D0
+    u8 unk3d0[16]; ///< 0x3D0
+    f32 fadeCur; ///< 0x3E0
     f32 fadeTimer; ///< 0x3E4
     s32 fadeCurve; ///< 0x3E8
     u8 unk3ec[4]; ///< 0x3EC
     void *pPosStart; ///< 0x3F0
     s64 pPosEnd; ///< 0x3F8
-    u8 unk400[20]; ///< 0x400
+    u8 unk400[16]; ///< 0x400
+    f32 posCur; ///< 0x410
     f32 posTimer; ///< 0x414
     s32 posCurve; ///< 0x418
     u8 unk41c[4]; ///< 0x41C
     void *pScaleStart; ///< 0x420
     s64 pScaleEnd; ///< 0x428
-    u8 unk430[20]; ///< 0x430
+    u8 unk430[16]; ///< 0x430
+    f32 scaleCur; ///< 0x440
     f32 scaleTimer; ///< 0x444
     s32 scaleCurve; ///< 0x448
     u8 unk44c[4]; ///< 0x44C
@@ -692,6 +722,8 @@ OFFSET_ASSERT(cmmEventOpenWork, unkb8, 184);
 OFFSET_ASSERT(cmmEventOpenWork, state, 192);
 OFFSET_ASSERT(cmmEventOpenWork, flags, 196);
 OFFSET_ASSERT(cmmEventOpenWork, unkc5, 197);
+OFFSET_ASSERT(cmmEventOpenWork, workFlags, 200);
+OFFSET_ASSERT(cmmEventOpenWork, unkcc, 204);
 OFFSET_ASSERT(cmmEventOpenWork, timer, 208);
 OFFSET_ASSERT(cmmEventOpenWork, unkd4, 212);
 OFFSET_ASSERT(cmmEventOpenWork, pMesh, 456);
@@ -705,23 +737,27 @@ OFFSET_ASSERT(cmmEventOpenWork, pendingRange, 512);
 OFFSET_ASSERT(cmmEventOpenWork, unk208, 520);
 OFFSET_ASSERT(cmmEventOpenWork, messageSetId, 644);
 OFFSET_ASSERT(cmmEventOpenWork, unk288, 648);
+OFFSET_ASSERT(cmmEventOpenWork, keyframeTable, 668);
 OFFSET_ASSERT(cmmEventOpenWork, pTex, 760);
 OFFSET_ASSERT(cmmEventOpenWork, unk300, 768);
 OFFSET_ASSERT(cmmEventOpenWork, pFadeStart, 960);
 OFFSET_ASSERT(cmmEventOpenWork, pFadeEnd, 968);
 OFFSET_ASSERT(cmmEventOpenWork, unk3d0, 976);
+OFFSET_ASSERT(cmmEventOpenWork, fadeCur, 992);
 OFFSET_ASSERT(cmmEventOpenWork, fadeTimer, 996);
 OFFSET_ASSERT(cmmEventOpenWork, fadeCurve, 1000);
 OFFSET_ASSERT(cmmEventOpenWork, unk3ec, 1004);
 OFFSET_ASSERT(cmmEventOpenWork, pPosStart, 1008);
 OFFSET_ASSERT(cmmEventOpenWork, pPosEnd, 1016);
 OFFSET_ASSERT(cmmEventOpenWork, unk400, 1024);
+OFFSET_ASSERT(cmmEventOpenWork, posCur, 1040);
 OFFSET_ASSERT(cmmEventOpenWork, posTimer, 1044);
 OFFSET_ASSERT(cmmEventOpenWork, posCurve, 1048);
 OFFSET_ASSERT(cmmEventOpenWork, unk41c, 1052);
 OFFSET_ASSERT(cmmEventOpenWork, pScaleStart, 1056);
 OFFSET_ASSERT(cmmEventOpenWork, pScaleEnd, 1064);
 OFFSET_ASSERT(cmmEventOpenWork, unk430, 1072);
+OFFSET_ASSERT(cmmEventOpenWork, scaleCur, 1088);
 OFFSET_ASSERT(cmmEventOpenWork, scaleTimer, 1092);
 OFFSET_ASSERT(cmmEventOpenWork, scaleCurve, 1096);
 OFFSET_ASSERT(cmmEventOpenWork, unk44c, 1100);
@@ -771,22 +807,26 @@ typedef struct cmmEventRankUpWork_tag
     s64 camRange; ///< 0x200
     u8 unk208[124]; ///< 0x208
     s32 messageSetId; ///< 0x284
-    u8 unk288[312]; ///< 0x288
+    u8 unk288[20]; ///< 0x288
+    f32 keyframeTable[73]; ///< 0x29C
     void *pKeyPos; ///< 0x3C0
     s64 pKeyPosData; ///< 0x3C8
-    u8 unk3d0[20]; ///< 0x3D0
+    u8 unk3d0[16]; ///< 0x3D0
+    f32 posCur; ///< 0x3E0
     f32 posTime; ///< 0x3E4
     s32 posFrame; ///< 0x3E8
     u8 unk3ec[4]; ///< 0x3EC
     void *pKeyScale; ///< 0x3F0
     s64 pKeyScaleData; ///< 0x3F8
-    u8 unk400[20]; ///< 0x400
+    u8 unk400[16]; ///< 0x400
+    f32 scaleCur; ///< 0x410
     f32 scaleTime; ///< 0x414
     s32 scaleFrame; ///< 0x418
     u8 unk41c[4]; ///< 0x41C
     void *pKeyAlpha; ///< 0x420
     s64 pKeyAlphaData; ///< 0x428
-    u8 unk430[20]; ///< 0x430
+    u8 unk430[16]; ///< 0x430
+    f32 alphaCur; ///< 0x440
     f32 alphaTime; ///< 0x444
     s32 alphaFrame; ///< 0x448
     u8 unk44c[4]; ///< 0x44C
@@ -832,21 +872,25 @@ OFFSET_ASSERT(cmmEventRankUpWork, camRange, 512);
 OFFSET_ASSERT(cmmEventRankUpWork, unk208, 520);
 OFFSET_ASSERT(cmmEventRankUpWork, messageSetId, 644);
 OFFSET_ASSERT(cmmEventRankUpWork, unk288, 648);
+OFFSET_ASSERT(cmmEventRankUpWork, keyframeTable, 668);
 OFFSET_ASSERT(cmmEventRankUpWork, pKeyPos, 960);
 OFFSET_ASSERT(cmmEventRankUpWork, pKeyPosData, 968);
 OFFSET_ASSERT(cmmEventRankUpWork, unk3d0, 976);
+OFFSET_ASSERT(cmmEventRankUpWork, posCur, 992);
 OFFSET_ASSERT(cmmEventRankUpWork, posTime, 996);
 OFFSET_ASSERT(cmmEventRankUpWork, posFrame, 1000);
 OFFSET_ASSERT(cmmEventRankUpWork, unk3ec, 1004);
 OFFSET_ASSERT(cmmEventRankUpWork, pKeyScale, 1008);
 OFFSET_ASSERT(cmmEventRankUpWork, pKeyScaleData, 1016);
 OFFSET_ASSERT(cmmEventRankUpWork, unk400, 1024);
+OFFSET_ASSERT(cmmEventRankUpWork, scaleCur, 1040);
 OFFSET_ASSERT(cmmEventRankUpWork, scaleTime, 1044);
 OFFSET_ASSERT(cmmEventRankUpWork, scaleFrame, 1048);
 OFFSET_ASSERT(cmmEventRankUpWork, unk41c, 1052);
 OFFSET_ASSERT(cmmEventRankUpWork, pKeyAlpha, 1056);
 OFFSET_ASSERT(cmmEventRankUpWork, pKeyAlphaData, 1064);
 OFFSET_ASSERT(cmmEventRankUpWork, unk430, 1072);
+OFFSET_ASSERT(cmmEventRankUpWork, alphaCur, 1088);
 OFFSET_ASSERT(cmmEventRankUpWork, alphaTime, 1092);
 OFFSET_ASSERT(cmmEventRankUpWork, alphaFrame, 1096);
 OFFSET_ASSERT(cmmEventRankUpWork, unk44c, 1100);
@@ -1046,31 +1090,36 @@ typedef struct cmmEventUprightWork_tag
     u8 unk4ac[4]; ///< 0x4AC
     void *pKeyHead; ///< 0x4B0
     s64 pKeyHeadData; ///< 0x4B8
-    u8 unk4c0[20]; ///< 0x4C0
+    u8 unk4c0[16]; ///< 0x4C0
+    f32 headCur; ///< 0x4D0
     f32 headTime; ///< 0x4D4
     s32 headFrame; ///< 0x4D8
     u8 unk4dc[4]; ///< 0x4DC
     void *pKeyTail; ///< 0x4E0
     s64 pKeyTailData; ///< 0x4E8
-    u8 unk4f0[20]; ///< 0x4F0
+    u8 unk4f0[16]; ///< 0x4F0
+    f32 tailCur; ///< 0x500
     f32 tailTime; ///< 0x504
     s32 tailFrame; ///< 0x508
     u8 unk50c[4]; ///< 0x50C
     void *pKeyNeck; ///< 0x510
     s64 pKeyNeckData; ///< 0x518
-    u8 unk520[20]; ///< 0x520
+    u8 unk520[16]; ///< 0x520
+    f32 neckCur; ///< 0x530
     f32 neckTime; ///< 0x534
     s32 neckFrame; ///< 0x538
     u8 unk53c[4]; ///< 0x53C
     void *pKeyHand; ///< 0x540
     s64 pKeyHandData; ///< 0x548
-    u8 unk550[20]; ///< 0x550
+    u8 unk550[16]; ///< 0x550
+    f32 handCur; ///< 0x560
     f32 handTime; ///< 0x564
     s32 handFrame; ///< 0x568
     u8 unk56c[4]; ///< 0x56C
     void *pKeyFoot; ///< 0x570
     s64 pKeyFootData; ///< 0x578
-    u8 unk580[20]; ///< 0x580
+    u8 unk580[16]; ///< 0x580
+    f32 footCur; ///< 0x590
     f32 footTime; ///< 0x594
     s32 footFrame; ///< 0x598
     u8 unk59c[912]; ///< 0x59C
@@ -1136,30 +1185,35 @@ OFFSET_ASSERT(cmmEventUprightWork, unk4ac, 1196);
 OFFSET_ASSERT(cmmEventUprightWork, pKeyHead, 1200);
 OFFSET_ASSERT(cmmEventUprightWork, pKeyHeadData, 1208);
 OFFSET_ASSERT(cmmEventUprightWork, unk4c0, 1216);
+OFFSET_ASSERT(cmmEventUprightWork, headCur, 1232);
 OFFSET_ASSERT(cmmEventUprightWork, headTime, 1236);
 OFFSET_ASSERT(cmmEventUprightWork, headFrame, 1240);
 OFFSET_ASSERT(cmmEventUprightWork, unk4dc, 1244);
 OFFSET_ASSERT(cmmEventUprightWork, pKeyTail, 1248);
 OFFSET_ASSERT(cmmEventUprightWork, pKeyTailData, 1256);
 OFFSET_ASSERT(cmmEventUprightWork, unk4f0, 1264);
+OFFSET_ASSERT(cmmEventUprightWork, tailCur, 1280);
 OFFSET_ASSERT(cmmEventUprightWork, tailTime, 1284);
 OFFSET_ASSERT(cmmEventUprightWork, tailFrame, 1288);
 OFFSET_ASSERT(cmmEventUprightWork, unk50c, 1292);
 OFFSET_ASSERT(cmmEventUprightWork, pKeyNeck, 1296);
 OFFSET_ASSERT(cmmEventUprightWork, pKeyNeckData, 1304);
 OFFSET_ASSERT(cmmEventUprightWork, unk520, 1312);
+OFFSET_ASSERT(cmmEventUprightWork, neckCur, 1328);
 OFFSET_ASSERT(cmmEventUprightWork, neckTime, 1332);
 OFFSET_ASSERT(cmmEventUprightWork, neckFrame, 1336);
 OFFSET_ASSERT(cmmEventUprightWork, unk53c, 1340);
 OFFSET_ASSERT(cmmEventUprightWork, pKeyHand, 1344);
 OFFSET_ASSERT(cmmEventUprightWork, pKeyHandData, 1352);
 OFFSET_ASSERT(cmmEventUprightWork, unk550, 1360);
+OFFSET_ASSERT(cmmEventUprightWork, handCur, 1376);
 OFFSET_ASSERT(cmmEventUprightWork, handTime, 1380);
 OFFSET_ASSERT(cmmEventUprightWork, handFrame, 1384);
 OFFSET_ASSERT(cmmEventUprightWork, unk56c, 1388);
 OFFSET_ASSERT(cmmEventUprightWork, pKeyFoot, 1392);
 OFFSET_ASSERT(cmmEventUprightWork, pKeyFootData, 1400);
 OFFSET_ASSERT(cmmEventUprightWork, unk580, 1408);
+OFFSET_ASSERT(cmmEventUprightWork, footCur, 1424);
 OFFSET_ASSERT(cmmEventUprightWork, footTime, 1428);
 OFFSET_ASSERT(cmmEventUprightWork, footFrame, 1432);
 OFFSET_ASSERT(cmmEventUprightWork, unk59c, 1436);
@@ -1169,25 +1223,25 @@ OFFSET_ASSERT(cmmEventUprightWork, isDone, 2348);
 extern "C" {
 #endif
 void cmmEventPoemInputSetup(btlEventCmdData *a0);
-s64 cmmEventTaskStart(gfdTask *a1, s32 a1_, s32 a3, u32 a4);
-s64 cmmEventCheckTaskExist(void);
-s64 royalCampCardTexUpdate(gfdTask *a1, long double a1_);
+s64 cmmEventTaskStart(gfdTask *a1, s32 a2, s32 a3, u32 a4);
+s32 cmmEventCheckTaskExist(void);
+s64 royalCampCardTexUpdate(gfdTask *a1, long double a2);
 s64 cmmEventTaskDrawNull(void);
 s64 cmmEventTaskEnd(gfdTask *a0);
-s64 cmmEventPoemTaskStart(gfdTask *a1, u32 a1_, s32 a3);
-s64 cmmEventPoemIsRunning(void);
-s64 cmmEventPoemTaskUpdate(gfdTask *a1, f32 a1_);
+s32 cmmEventPoemTaskStart(gfdTask *a1, u32 a2, s32 a3);
+s32 cmmEventPoemIsRunning(void);
+s64 cmmEventPoemTaskUpdate(gfdTask *a1, f32 a2);
 s64 cmmEventPoemTaskDestroy(gfdTask *a0);
 gfdTask *cmmEventPoemRequestFadeOut(void);
 gfdTask *cmmEventPoemRequestStart(void);
 gfdTask *btlMainTaskSetFlag(void);
-s64 cmmTimeWarpStart(gfdTask *a1, char a1_, s32 a3, s32 a4, s32 a5, f32 a6);
-s64 cmmTimeWarpCheckExist(void);
+s64 cmmTimeWarpStart(gfdTask *a1, char a2, s32 a3, s32 a4, s32 a5, f32 a6);
+s32 cmmTimeWarpCheckExist(void);
 s64 cmmTimeWarpUpdate(gfdTask *a1);
 s64 cmmTimeWarpDrawNull(void);
 s64 cmmMiscEndModelTask(gfdTask *a0);
 s64 cmmMiscStartEventIntrgIn(gfdTask *a1);
-s64 cmmMiscIsEventIntrgInActive(void);
+s32 cmmMiscIsEventIntrgInActive(void);
 s64 cmmTimeWarp2Update(gfdTask *a1);
 s64 cmmTimeWarp2DrawNull(void);
 s64 cmmMiscEndEventIntrgIn(gfdTask *a0);
@@ -1199,7 +1253,7 @@ s64 cmmEventUprightUpdate(cmmEventUprightWork *a0, f32 a1, u32 a2, char *a3, u32
 s64 cmmEventBrokenUpdate(cmmEventBrokenWork *a0, f32 a1, u32 a2, char *a3, u32 a4);
 s64 cmmEventOpenLongUpdate(cmmEventOpenLongWork *a0, f32 a1, u32 a2, char *a3, u32 a4);
 s64 cmmEventUpdateEffectEnd(cmmEventOpenWork *a0, void *a1, f32 a2, char *a3, u32 a4);
-s64 cmmEventUpdateEffectFlags(cmmEventOpenWork *a0);
+s32 cmmEventUpdateEffectFlags(cmmEventOpenWork *a0);
 void cmmEventUpdateKeyframe(cmmEventKeyframe *a0, f32 a1);
 #ifdef __cplusplus
 }

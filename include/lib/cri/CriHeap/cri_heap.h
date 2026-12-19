@@ -8,7 +8,7 @@ class CriAllocator
 {
 public:
     // layout unknown: no IDB struct
-    s64 GetWorstExtraSize(unsigned int a0);
+    s32 GetWorstExtraSize(u32 a0);
 };
 #endif
 
@@ -30,7 +30,7 @@ s64 criHeap_AllocBack(_criheap_struct *heap, u32 size, s64 extra, u32 align);
 s64 criHeap_CheckDynamicAlloc(s64 a0, s32 a1);
 s64 criHeap_FreeDefault(s64 heap, s64 mem);
 s64 criHeap_AllocBlock(_criheap_struct *heap, s32 mode, u32 size, s64 extra, s32 align);
-s64 criHeap_FreeNoLock(u64 a0, u64 a1);
+s32 criHeap_FreeNoLock(u64 a0, u64 a1);
 #ifdef __cplusplus
 }
 #endif

@@ -2,10 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAnimationPlayer.h"
-#include "app/battle/btlPackage_types.h"
+#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlAction_types.h"
 #include "app/battle/btlRoute.h"
-#include "app/battle/btlSoundBoss.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
 
 namespace btl { 
@@ -59,8 +58,8 @@ public:
     virtual s64 vf2() = 0;
     virtual char IsValid() const;
     virtual void SetValid(char b);
-    virtual void SetSpeed(float dash, float walk);
-    virtual void Shake(float a0);
+    virtual void SetSpeed(f32 dash, f32 walk);
+    virtual void Shake(f32 a0);
     virtual void Free(char override) = 0;
     virtual s64 SetPose(gfw::Point3 *a0, gfw::Quat *a1, char a2) = 0;
     virtual s64 SetRotationUnlessLooking(gfw::Quat *a0, char a1) = 0;
@@ -76,16 +75,16 @@ public:
     virtual void LookTargetPoint(gfw::Point3 const&a0, char a1, char a2);
     virtual void Damage();
     virtual void DamageLarge();
-    virtual void KeepSpace(float a0, char a1);
-    virtual void Sleep(float time, char override) = 0;
+    virtual void KeepSpace(f32 a0, char a1);
+    virtual void Sleep(f32 time, char override) = 0;
     virtual void SetAnimationTransfer(btl::Package *a0, gfw::Vec3 const*a1);
     virtual void Cancel();
     virtual char IsRunning();
     virtual char IsMoving();
     virtual char IsFree();
     virtual char IsDamage();
-    virtual void UpdateRequest(btl::Package *pkg, btl::Unit *unit, float deltaTime) = 0;
-    virtual void UpdateLocation(btl::Package *pkg, btl::Unit *unit, float deltaTime) = 0;
+    virtual void UpdateRequest(btl::Package *pkg, btl::Unit *unit, f32 deltaTime) = 0;
+    virtual void UpdateLocation(btl::Package *pkg, btl::Unit *unit, f32 deltaTime) = 0;
     virtual f32 GetSpeed() = 0;
 };
 }
@@ -151,7 +150,7 @@ public:
     u8 m_unk524[12]; ///< 0x524
 
     virtual ~RoutePath();
-    virtual void Shake(float a0);
+    virtual void Shake(f32 a0);
     virtual void Free(char override) = 0;
     virtual s64 SetPose(gfw::Point3 *a0, gfw::Quat *a1, char a2) = 0;
     virtual s64 SetRotationUnlessLooking(gfw::Quat *a0, char a1) = 0;
@@ -160,16 +159,16 @@ public:
     virtual void SetPosition(gfw::Point3 const&pos, char moment, char height, char override) = 0;
     virtual void SetRotation(gfw::Quat const&rotate, char moment, char override) = 0;
     virtual void SetHomeRotation(char moment, char override) = 0;
-    virtual void KeepSpace(float a0, char a1);
-    virtual void Sleep(float time, char override) = 0;
+    virtual void KeepSpace(f32 a0, char a1);
+    virtual void Sleep(f32 time, char override) = 0;
     virtual void Cancel();
-    virtual void UpdateRequest(btl::Package *pkg, btl::Unit *unit, float deltaTime) = 0;
-    virtual void UpdateLocation(btl::Package *pkg, btl::Unit *unit, float deltaTime) = 0;
+    virtual void UpdateRequest(btl::Package *pkg, btl::Unit *unit, f32 deltaTime) = 0;
+    virtual void UpdateLocation(btl::Package *pkg, btl::Unit *unit, f32 deltaTime) = 0;
     virtual f32 GetSpeed() = 0;
     RoutePath(gfw::SmartPointer<btl::Route> spRoute, gfw::SmartPointer<btl::Unit> a1, gfw::SmartPointer<btl::Animation> a2);
     char IsFree() const;
     char IsDamage() const;
-    s64 SetTarget(gfw::SmartPointer<btl::Unit> a0, float a1, btl::Control::MoveMode a2, btl::Control::RouteType a3, char a4, char a5);
+    s64 SetTarget(gfw::SmartPointer<btl::Unit> a0, f32 a1, btl::Control::MoveMode a2, btl::Control::RouteType a3, char a4, char a5);
     s64 SetTarget(gfw::Point3 const&a0, btl::Control::MoveMode a1, btl::Control::RouteType a2, char a3, char a4);
     void ShuffleAroundTarget(gfw::SmartPointer<btl::Unit> a0, char override);
     void LookTarget(gfw::SmartPointer<btl::Unit> a0, char moment, char override);
@@ -179,16 +178,16 @@ public:
     void SetAnimationTransfer(btl::Package *a0, gfw::Vec3 const&a3);
     char IsRunning() const;
     char IsMoving() const;
-    char SetPoint(btl::Package *a0, btl::Unit *a3, float a4);
-    char SetRotate(btl::Package *a0, btl::Unit *a3, float a4);
-    char SearchAccessPoint(btl::Package *a0, btl::Unit *a3, float a4);
-    char TestTargetPoint(btl::Package *a0, btl::Unit *a3, float a4);
-    char SearchAroundPoint(btl::Package *a0, btl::Unit *a3, float a4);
-    char LookUnit(btl::Package *a0, btl::Unit *a3, float a4);
-    char SearchDamageAnimation(btl::Package *a0, btl::Unit *a3, float a4);
-    char DequeueRequest(btl::Package *a0, btl::Unit *a3, float a4);
-    char GenerateRoutePath(btl::Package *a0, btl::Unit *a3, float a4);
-    char MoveAlongRoutePath(btl::Package *a0, btl::Unit *a3, float a4);
+    char SetPoint(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char SetRotate(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char SearchAccessPoint(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char TestTargetPoint(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char SearchAroundPoint(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char LookUnit(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char SearchDamageAnimation(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char DequeueRequest(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char GenerateRoutePath(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char MoveAlongRoutePath(btl::Package *a0, btl::Unit *a3, f32 a4);
     long double GetNearestUnitAndLineDistance(btl::Package *a0, btl::Unit *a1, gfw::Point3 a2);
 };
 } }
@@ -642,7 +641,7 @@ s64 btlControlUpdateRoutePathDirection(btlControlRoutePathPos *a0, f32 a1, s64 a
 s64 btlControlStopRoutePath(btlControlRoutePathStep *a0);
 s64 btlControlWaitRoutePathTime(btlControlRoutePathTimer *a0, f32 a1);
 s64 btlControlMoveRoutePathActor(btlControlRoutePathActor *a0, btlControlRoutePathHandle *a1, btl::Unit *a2, f32 a3);
-s64 btlControlUpdateRouteCutscene(u64 a0, btlControlRoutePathContext *a1, btl::Unit *a2);
+s32 btlControlUpdateRouteCutscene(u64 a0, btlControlRoutePathContext *a1, btl::Unit *a2);
 s64 btlControlUpdateRoutePathIdle(btlControlRoutePathIdle *a0, btlControlRoutePathRefs *a1);
 btl::Unit *btlControlFindRouteCollisionUnit(f32 a0, f32 a1, f32 a2, f32 a3, long double a4);
 s64 btlCheckCommunityPlayer(s64 playerId);

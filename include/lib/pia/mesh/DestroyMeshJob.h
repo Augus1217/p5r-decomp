@@ -9,14 +9,15 @@ namespace nn { namespace pia { namespace mesh {
 class DestroyMeshJob
 {
 public:
-    u8 m_unk0[48]; ///< 0x0
+    s64 m_pVtbl; ///< 0x0
+    u8 m_unk8[40]; ///< 0x8
     s64 m_pMesh; ///< 0x30
     s64 m_pSession; ///< 0x38
     s64 m_pJobName; ///< 0x40
     u8 m_unk48[16]; ///< 0x48
     s64 m_pAsyncContext; ///< 0x58
     s64 m_timeoutTick; ///< 0x60
-    u8 m_unk68[4]; ///< 0x68
+    s32 m_timeoutMs; ///< 0x68
     u8 m_isMeshCreated; ///< 0x6C
     u8 m_isMeshLeft; ///< 0x6D
     u8 m_isMeshJoined; ///< 0x6E
@@ -67,14 +68,15 @@ public:
 };
 } } }
 SIZE_ASSERT(nn::pia::mesh::DestroyMeshJob, 144);
-OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_pVtbl, 0);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_unk8, 8);
 OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_pMesh, 48);
 OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_pSession, 56);
 OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_pJobName, 64);
 OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_unk48, 72);
 OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_pAsyncContext, 88);
 OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_timeoutTick, 96);
-OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_unk68, 104);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_timeoutMs, 104);
 OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isMeshCreated, 108);
 OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isMeshLeft, 109);
 OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isMeshJoined, 110);

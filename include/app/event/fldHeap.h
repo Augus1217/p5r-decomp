@@ -27,7 +27,8 @@ typedef struct fldCacheBlock_tag
     s64 pTop; ///< 0x28
     s64 maxSize; ///< 0x30
     s64 refCount; ///< 0x38
-    u8 unk40[792]; ///< 0x40
+    void *field_40; ///< 0x40
+    u8 unk48[784]; ///< 0x48
     s64 savedHead; ///< 0x358
     u8 unk360[8]; ///< 0x360
     s64 savedTail; ///< 0x368
@@ -42,7 +43,8 @@ OFFSET_ASSERT(fldCacheBlock, pSegment, 32);
 OFFSET_ASSERT(fldCacheBlock, pTop, 40);
 OFFSET_ASSERT(fldCacheBlock, maxSize, 48);
 OFFSET_ASSERT(fldCacheBlock, refCount, 56);
-OFFSET_ASSERT(fldCacheBlock, unk40, 64);
+OFFSET_ASSERT(fldCacheBlock, field_40, 64);
+OFFSET_ASSERT(fldCacheBlock, unk48, 72);
 OFFSET_ASSERT(fldCacheBlock, savedHead, 856);
 OFFSET_ASSERT(fldCacheBlock, unk360, 864);
 OFFSET_ASSERT(fldCacheBlock, savedTail, 872);
@@ -62,10 +64,10 @@ OFFSET_ASSERT(fldHeap, pSpace, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldHeapCreateSpace(s64 a1, s64 a1_);
+s64 fldHeapCreateSpace(s64 a1, s64 a2);
 u8 *fldHeapSpaceAlloc(fldCacheBlock *a0, u64 a1);
 s64 fldHeapSpaceFree(fldCacheBlock *a0, void *a1);
-s64 fldHeapSpaceAlignedAlloc(s64 a1, s64 a1_, s64 a3);
+s64 fldHeapSpaceAlignedAlloc(s64 a1, s64 a2, s64 a3);
 evtFileSource *evtFileSourceCreate(s64 handle, s64 size);
 s64 fldHeapAlignedAlloc(fldHeap *a0, u64 a1, u64 a2);
 s64 fldHeapFree(fldHeap *a0);

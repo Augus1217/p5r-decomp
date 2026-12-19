@@ -298,7 +298,7 @@ void fldMissionAcceFadeInit(fldMissionAcceFade *a0, fldMissionAcceOrder *a1, s32
 void cmpFadeAnimInit(cmpFadeAnim *a0, cmpFadeKeyTable *a1, s32 a2);
 void fldMissionAcceFadeReset(fldMissionAcceFade *a0, s32 a1);
 void fldMissionAcceSlideUpdate(fldMissionAcceSlide *a0, f32 a1);
-s64 fldTimeToFrame30(f32 a1);
+s32 fldTimeToFrame30(f32 a1);
 void fldSplineKeySample(fldFadeParam *a0, s32 a1, fldFadeTarget *a2, char *a3);
 s64 fldMissionAcceFadeFindKey(fldMissionAcceFade *a0, s32 a1, char *a2);
 s64 fldMissionAcceOrderFindKey(fldMissionAcceOrder *a0, s32 a1, char *a2);
@@ -309,13 +309,13 @@ void royalAwardUpdate(gameTweenValue *a0, f32 a1);
 void fldTweenRecordCopy(fldTweenRecord *a0, u32 *a1);
 s64 cmpTweenInit(fldMissionAcceTween *a0, s32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
 void fldMissionAcceTweenInit(fldMissionAcceTween *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5);
-void btlMissionAcceTweenUpdate(fldMissionAcceTween *a1, f32 a1_);
-void btlLerpVec2(btlPointF *a1, btlPointF *a1_, btlPointF *a3, f32 a4);
+void btlMissionAcceTweenUpdate(fldMissionAcceTween *a1, f32 a2);
+void btlLerpVec2(btlPointF *a1, btlPointF *a2, btlPointF *a3, f32 a4);
 bool btlMenuIsStateSelect(s32 *a1);
 bool btlMenuIsStateConfirm(s32 *a1);
 bool btlMenuIsStateIdle(s32 *a1);
 f32 btlGetActiveValue(btlTweenValue *a0);
-s64 btlWrapIndex(s64 a1, s64 a1_, s64 a3);
+s64 btlWrapIndex(s64 a1, s64 a2, s64 a3);
 f32 *fldTimeAccumulate(f32 *result, f32 delta);
 #ifdef __cplusplus
 }

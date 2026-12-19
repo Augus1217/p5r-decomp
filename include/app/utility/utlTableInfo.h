@@ -12,8 +12,8 @@ public:
     s64 m_pBackend; ///< 0x10
 
     virtual ~HeapAllocatorFallback();
-    virtual s64 Alloc(long a0, int a1);
-    virtual s64 Free(long a0);
+    virtual s64 Alloc(s64 a0, s32 a1);
+    virtual s64 Free(s64 a0);
 };
 SIZE_ASSERT(HeapAllocatorFallback, 24);
 OFFSET_ASSERT(HeapAllocatorFallback, m_pPrimary, 8);
@@ -31,7 +31,7 @@ public:
     s64 m_Top; ///< 0x20
 
     virtual ~HeapStack();
-    virtual u32 *Alloc(int a0);
+    virtual u32 *Alloc(s32 a0);
     virtual s64 Free(void *a0);
 };
 SIZE_ASSERT(HeapStack, 40);
@@ -123,13 +123,15 @@ typedef struct utlRefCounted2_tag
     s64 pVtbl; ///< 0x0
     u8 unk8[8]; ///< 0x8
     u8 isAttached; ///< 0x10
-    u8 unk11[7]; ///< 0x11
+    u8 unk11[3]; ///< 0x11
+    u32 refCount; ///< 0x14
 } utlRefCounted2;
 SIZE_ASSERT(utlRefCounted2, 24);
 OFFSET_ASSERT(utlRefCounted2, pVtbl, 0);
 OFFSET_ASSERT(utlRefCounted2, unk8, 8);
 OFFSET_ASSERT(utlRefCounted2, isAttached, 16);
 OFFSET_ASSERT(utlRefCounted2, unk11, 17);
+OFFSET_ASSERT(utlRefCounted2, refCount, 20);
 
 /// Size 0x40.
 typedef struct utlStreamReader_tag
@@ -213,17 +215,17 @@ extern "C" {
 #endif
 utlTableInfo_s *utlTableInfoCreate(void *pData, s32 DataSize);
 void utlTableInfoFree(utlTableInfo_s *pInfo);
-s64 utlTableInfoGetId(utlTableInfoHeader *a0);
-utlTableInfoGetLineNums_ret_t *utlTableInfoGetLineNums(s32 *a1, s32 a1_);
+s32 utlTableInfoGetId(utlTableInfoHeader *a0);
+utlTableInfoGetLineNums_ret_t *utlTableInfoGetLineNums(s32 *a1, s32 a2);
 void utlTableInfoGetOrCreate(utlTableInfo *a0, u32 *a1);
-s64 *utlTableInfoParse(u32 *a1, s32 *a1_);
-s64 utlStreamGetU32(utlStreamReader *a0);
+s64 *utlTableInfoParse(u32 *a1, s32 *a2);
+s32 utlStreamGetU32(utlStreamReader *a0);
 void utlTableInfoDecodeStart(utlTableInfoDecoder *a0, s32 a1, s64 a2);
 s64 utlTableInfoDecodeThread(utlDecodeJob *a0);
 s64 utlTableInfoDecodeUpdate(gfdTask *a0);
 s64 utlTableInfoDecodeEnd(gfdTask *a0);
-s64 utlTableInfoDecodeAlloc(s64 a1, s64 a1_);
-s64 utlTableInfoDecodeFree(s64 a1, s64 a1_);
+s64 utlTableInfoDecodeAlloc(s64 a1, s64 a2);
+s64 utlTableInfoDecodeFree(s64 a1, s64 a2);
 void utlIntValueReset(u32 *a0);
 void utlFloatValueReset(u32 *a0);
 f32 *utlFloatValueSet(f32 *result, f32 a1);
@@ -233,7 +235,7 @@ void utlSubDeltaTimeScaled(f32 *a0, f32 a1);
 void utlFloatValueSub(f32 *a0, f32 a1);
 s64 utlRefCountedRelease(utlRefCounted2 *a0);
 s64 nxOsFreeTlsSlot(s64 *a1);
-s64 utlHeapScopeCreate(s64 *a1, s64 a1_);
+s64 utlHeapScopeCreate(s64 *a1, s64 a2);
 sub_F35064_ret_t *utlGetAllocatorRoot(void);
 void utlUserWorkSet(s64 a0);
 cmpTlsAllocator *utlGetTlsContext(void);

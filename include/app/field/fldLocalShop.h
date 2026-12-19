@@ -79,16 +79,16 @@ extern "C" {
 s64 fldLocalUpdateScnChange(gfdTask *a1);
 void fldScrWorkFreeShutdown(gfdTask *a0);
 gfdTask *fldDialyTaskStart(void);
-s64 fldLocalUpdateHeldItem(gfdTask *a1, f32 a1_);
+s64 fldLocalUpdateHeldItem(gfdTask *a1, f32 a2);
 void fldSummonCloneRelease(fldSummonCloneTask *a0);
 gfdTask *fldDialySetFlag(void);
-s64 fldDialyCheckStatus(void);
+s32 fldDialyCheckStatus(void);
 void fldSaveSeqStart(s32 a0);
 s64 fldScrSaveSequenceUpdate(gfdTask *a1);
 s64 fldLoadTaskFree(gfdTask *a0);
-s64 fldSaveSeqIsReady(void);
+s32 fldSaveSeqIsReady(void);
 gfdTask *fldSaveSeqGetFlag(void);
-s64 fldSysMsgStart(s64 a1, char a1_, s32 a3, char a4);
+s64 fldSysMsgStart(s64 a1, char a2, s32 a3, char a4);
 s64 fldSysMsgUpdate(gfdTask *a1);
 s64 fldTaskFreeWork_1(gfdTask *a0);
 gfdTask *fldSysMsgGetResult(void);
@@ -104,18 +104,18 @@ s64 fldAlertEffHideUpdate(void);
 gfdTask *fldSubjectModeSet(char a0);
 s64 fldSubjectModeUpdate(void);
 gfdTask *fldAtdngShopEnterStart(void);
-s64 fldMmtMapDemoUpdate(gfdTask *a1, f32 a1_);
+s64 fldMmtMapDemoUpdate(gfdTask *a1, f32 a2);
 void fldAtdngShopArgFree(fldAtdngShopPackageSlotOwner *a0);
-s64 fldLocalGetFlag0(gfdTask *a1);
+s32 fldLocalGetFlag0(gfdTask *a1);
 sub_CA1AC0_ret_t *fldLocalGetArg(gfdTask *a1);
 s64 fldLocalSetFlag1(gfdTask *result);
 gfdTask *fldAtdngShopEffStart(void);
 s64 fldMementosShopEventTaskUpdate(gfdTask *a1);
 s64 fldResrcTaskFree(gfdTask *a0);
-s64 fldShopEffGetFlag(fldShopEffArgs *a0);
+s32 fldShopEffGetFlag(fldShopEffArgs *a0);
 s64 fldLocalSetFlag2(gfdTask *result);
 gfdTask *fldAtdngPitfallEnterStart(void);
-s64 fldLocalUpdateEplUnit(gfdTask *a1, long double a1_);
+s64 fldLocalUpdateEplUnit(gfdTask *a1, long double a2);
 #ifdef __cplusplus
 }
 #endif

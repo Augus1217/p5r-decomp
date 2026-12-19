@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/pia/common/String.h"
 
 namespace nn { namespace pia { namespace common { 
 class MonitoringServerAddressResolveJob
@@ -31,10 +32,11 @@ public:
     s32 m_state; ///< 0x58
     u8 m_unk5c[44]; ///< 0x5C
     s64 m_pServerAddress; ///< 0x88
-    u8 m_unk90[1072]; ///< 0x90
+    nn::pia::common::String m_address; ///< 0x90
+    u8 m_unkb0[1040]; ///< 0xB0
     s64 m_pResult; ///< 0x4C0
 
-    nn::pia::Result Startup(unsigned int a0, nn::pia::common::InetAddress *a1, nn::pia::inet::MonitoringDataSender *a2);
+    nn::pia::Result Startup(u32 a0, nn::pia::common::InetAddress *a1, nn::pia::inet::MonitoringDataSender *a2);
 };
 } } }
 SIZE_ASSERT(nn::pia::inet::MonitoringServerAddressResolveJob, 1224);
@@ -47,5 +49,6 @@ OFFSET_ASSERT(nn::pia::inet::MonitoringServerAddressResolveJob, m_unk48, 72);
 OFFSET_ASSERT(nn::pia::inet::MonitoringServerAddressResolveJob, m_state, 88);
 OFFSET_ASSERT(nn::pia::inet::MonitoringServerAddressResolveJob, m_unk5c, 92);
 OFFSET_ASSERT(nn::pia::inet::MonitoringServerAddressResolveJob, m_pServerAddress, 136);
-OFFSET_ASSERT(nn::pia::inet::MonitoringServerAddressResolveJob, m_unk90, 144);
+OFFSET_ASSERT(nn::pia::inet::MonitoringServerAddressResolveJob, m_address, 144);
+OFFSET_ASSERT(nn::pia::inet::MonitoringServerAddressResolveJob, m_unkb0, 176);
 OFFSET_ASSERT(nn::pia::inet::MonitoringServerAddressResolveJob, m_pResult, 1216);

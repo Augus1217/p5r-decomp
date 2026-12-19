@@ -185,34 +185,34 @@ public:
     s64 m_unk7c8; ///< 0x7E0
 
     s64 IsNextFrameOnTime(CriError &a0);
-    s64 updateGetFrameInfo(int a0, int a1, int a2, unsigned long a3, unsigned long a4);
-    void SetCompareFrameTimeCallback(int (*a0)(CriMvEasyPlayer *, CriMvFrameInfo *, unsigned long, unsigned long, void *), void *a1, CriError &a2);
-    s64 compareFrameTimeFluctuation(CriMvEasyPlayer *a0, CriMvFrameInfo *a1, unsigned long a2, unsigned long a3, void *a4);
+    s64 updateGetFrameInfo(s32 a0, s32 a1, s32 a2, u64 a3, u64 a4);
+    void SetCompareFrameTimeCallback(s32 (*a0)(CriMvEasyPlayer *, CriMvFrameInfo *, u64, u64, void *), void *a1, CriError &a2);
+    s64 compareFrameTimeFluctuation(CriMvEasyPlayer *a0, CriMvFrameInfo *a1, u64 a2, u64 a3, void *a4);
     u64 ReferFrame(CriMvFrameInfo &a0, CriError &a1);
     u64 IsFrameOnTime(CriMvFrameInfo const*a0, CriError &a1);
     u64 LockFrameYUVBuffersWithAlpha(CriMvYuvBuffers &a0, CriMvFrameInfo &a1, CriMvAlphaFrameInfo &a2, CriError &a3);
     s64 UnlockFrameBufferWithAlpha(CriMvFrameInfo *a0, CriMvAlphaFrameInfo *a1, CriError &a2);
-    s64 CopyFrameToBufferARGB32(unsigned char *a0, unsigned int a1, unsigned int a2, CriMvYuvBuffers const*a3, CriMvFrameInfo const*a4, CriMvAlphaFrameInfo const*a5, CriError &a6);
+    s64 CopyFrameToBufferARGB32(u8 *a0, u32 a1, u32 a2, CriMvYuvBuffers const*a3, CriMvFrameInfo const*a4, CriMvAlphaFrameInfo const*a5, CriError &a6);
     s64 CopyFrameToBuffersYUV(CriMvYuvBuffers *a0, CriMvFrameInfo const*a1, CriMvAlphaFrameInfo const*a2, CriError &a3);
-    static s64 CalcHandleWorkSize(CriMvEasyPlayer::Config &a0, CriError &a1);
+    static s32 CalcHandleWorkSize(CriMvEasyPlayer::Config &a0, CriError &a1);
     u64 Destroy(CriError &a0);
     s64 initializeHandleParameters();
-    s64 CalcPlaybackWorkSize(CriMvStreamingParameters const*a0, CriError &a1);
-    s64 GetStreamingParameters(CriMvStreamingParameters &a0, CriError &a1);
-    void SetPlaybackWork(void *a0, int a1, CriError &a2);
-    s64 SetMetaDataWorkAllocator(void * (*a0)(void *, unsigned int), void (*a1)(void *, void *), void *a2, CriMvMetaFlag a3);
+    s32 CalcPlaybackWorkSize(CriMvStreamingParameters const*a0, CriError &a1);
+    s32 GetStreamingParameters(CriMvStreamingParameters &a0, CriError &a1);
+    void SetPlaybackWork(void *a0, s32 a1, CriError &a2);
+    s64 SetMetaDataWorkAllocator(void * (*a0)(void *, u32), void (*a1)(void *, void *), void *a2, CriMvMetaFlag a3);
     void SetCuePointCallback(CriMvEasyPlayer *a0, void *a1, void *a2, CriError *a3);
     void SetStopCompleteCallback(void (*a0)(CriMvEasyPlayer *, void *), void *a1, CriError &a2);
     void ReleasePlaybackWork(CriError &a0);
-    static s64 crimveasy_SupplyPcmDataByFloat32(void *a0, unsigned int a1, float **a2, unsigned int a3);
-    static s64 crimveasy_SupplyPcmDataBySint16(void *a0, unsigned int a1, short **a2, unsigned int a3);
-    s32 ClearAudioBuffers32(unsigned int numBuffers, void **buffers, unsigned int numSamples);
-    s32 ClearAudioBuffers16(unsigned int numBuffers, void **buffers, unsigned int numSamples);
-    s64 crimveasy_SupplyExtraAudioDataBySint16(void *a0, unsigned int a1, short **a2, unsigned int a3);
+    static s64 crimveasy_SupplyPcmDataByFloat32(void *a0, u32 a1, f32 **a2, u32 a3);
+    static s64 crimveasy_SupplyPcmDataBySint16(void *a0, u32 a1, s16 **a2, u32 a3);
+    s32 ClearAudioBuffers32(u32 numBuffers, void **buffers, u32 numSamples);
+    s32 ClearAudioBuffers16(u32 numBuffers, void **buffers, u32 numSamples);
+    s64 crimveasy_SupplyExtraAudioDataBySint16(void *a0, u32 a1, s16 **a2, u32 a3);
     u64 Update(CriError &a0);
     s64 executeUpdate(CriError &a0);
     s64 supplyDataFromStreamer();
-    s64 isCompleteStopModules();
+    s32 isCompleteStopModules();
     s64 tryCleanupModules(CriMvPlyStatus a0);
     s64 executeFileOpenServer();
     s64 executeCuePointServer();
@@ -221,38 +221,38 @@ public:
     s64 surveilTerminationInput();
     s64 allocAndCreateModules();
     s64 crimveasy_SetSeekInfo();
-    s64 GetMasterTimer(CriError &a0);
-    s64 GetTime(unsigned long &a0, unsigned long &a1, CriError &a2);
+    s32 GetMasterTimer(CriError &a0);
+    s64 GetTime(u64 &a0, u64 &a1, CriError &a2);
     u64 freeAndDestroyModules();
     s64 SyncMasterTimer(CriError &a0);
-    s64 getAudioTime(unsigned long &a0, unsigned long &a1, unsigned long a2, unsigned long a3);
-    s64 ExecuteDecode(CriError &a0);
+    s64 getAudioTime(u64 &a0, u64 &a1, u64 a2, u64 a3);
+    s32 ExecuteDecode(CriError &a0);
     s64 SetFile(char const*a0, CriError &a1);
     u64 startInputAndDecoding();
     void Prepare(CriError &a0);
     void Start(CriError &a0);
     s64 Stop(CriError &a0);
-    u64 Pause(int a0, CriError &a1);
+    u64 Pause(s32 a0, CriError &a1);
     s64 SetMasterTimer(CriMvEasyPlayer::TimerType a0, CriError &a1);
     s64 SetMovieEventSyncMode(CriMvEasyPlayer::MovieEventSyncMode a0, CriError &a1);
-    s64 SetBufferingTime(float a0, CriError &a1);
-    s64 SetReloadThresholdTime(float a0, CriError &a1);
+    s64 SetBufferingTime(f32 a0, CriError &a1);
+    s64 SetReloadThresholdTime(f32 a0, CriError &a1);
     void GetInputBufferInfo(CriMvInputBufferInfo &a0, CriError &a1);
-    s64 GetMinBufferSize(CriError &a0);
-    s64 GetSeekPosition(CriError &a0);
-    void SetReadBufferSize(unsigned int a0, CriError &a1);
-    void GetUsrCapacityOfPictureSize(int *a0, int *a1);
-    void GetMaxMovieSize(unsigned int *a0, unsigned int *a1);
-    s64 PlaybackResourceAllocated() const;
-    s64 CanReusePlaybackResource(CriMvStreamingParameters const*a0) const;
+    s32 GetMinBufferSize(CriError &a0);
+    s32 GetSeekPosition(CriError &a0);
+    void SetReadBufferSize(u32 a0, CriError &a1);
+    void GetUsrCapacityOfPictureSize(s32 *a0, s32 *a1);
+    void GetMaxMovieSize(u32 *a0, u32 *a1);
+    s32 PlaybackResourceAllocated() const;
+    s32 CanReusePlaybackResource(CriMvStreamingParameters const*a0) const;
     s64 GetReusePlaybackResourceFlag() const;
-    s64 GetMovieInfo(CriMvStreamingParameters &a0, CriError &a1);
-    s64 attachAdditionalAudioInterface(CriMvSoundInterface *a0, int a1);
+    s32 GetMovieInfo(CriMvStreamingParameters &a0, CriError &a1);
+    s32 attachAdditionalAudioInterface(CriMvSoundInterface *a0, s32 a1);
     void DetachSubAudioInterface(CriError &a0);
     u64 GetSubAudioTrack(CriError &a0);
     void DetachExtraAudioInterface(CriError &a0);
-    s64 GetExtraAudioTrack(CriError &a0);
-    s64 IsCuePointCallbackSet(CriError &a0);
+    s32 GetExtraAudioTrack(CriError &a0);
+    s32 IsCuePointCallbackSet(CriError &a0);
     ~CriMvEasyPlayer();
 };
 SIZE_ASSERT(CriMvEasyPlayer, 2024);
@@ -460,7 +460,7 @@ OFFSET_ASSERT(CriMvSoundInterface, vtable, 0);
 /// Size 0x3A8.
 struct CriMvStreamingParameters
 {
-    u8 m_unk0[4]; ///< 0x0
+    s32 track_playable; ///< 0x0
     s32 bitrate_scale; ///< 0x4
     s32 bitrate_bits; ///< 0x8
     s32 max_audio_size; ///< 0xC
@@ -473,7 +473,8 @@ struct CriMvStreamingParameters
     s32 seek_flags; ///< 0x2C
     u8 m_unk30[4]; ///< 0x30
     s32 video_buf_size; ///< 0x34
-    u8 m_unk38[8]; ///< 0x38
+    s32 seek_offset; ///< 0x38
+    u8 m_unk3c[4]; ///< 0x3C
     s64 seek_pos; ///< 0x40
     u8 m_unk48[4]; ///< 0x48
     s32 num_text_streams; ///< 0x4C
@@ -482,7 +483,10 @@ struct CriMvStreamingParameters
     u8 m_unk5c[4]; ///< 0x5C
     s32 num_video_tracks; ///< 0x60
     s32 target_track; ///< 0x64
-    u8 m_unk68[780]; ///< 0x68
+    u8 m_unk68[768]; ///< 0x68
+    s32 video_size; ///< 0x368
+    u8 m_unk36c[4]; ///< 0x36C
+    s32 num_video_frames; ///< 0x370
     s32 has_alpha; ///< 0x374
     s32 max_alpha_size; ///< 0x378
     s32 max_text_size; ///< 0x37C
@@ -493,7 +497,7 @@ struct CriMvStreamingParameters
     s32 num_alpha_streams; ///< 0x3A4
 };
 SIZE_ASSERT(CriMvStreamingParameters, 936);
-OFFSET_ASSERT(CriMvStreamingParameters, m_unk0, 0);
+OFFSET_ASSERT(CriMvStreamingParameters, track_playable, 0);
 OFFSET_ASSERT(CriMvStreamingParameters, bitrate_scale, 4);
 OFFSET_ASSERT(CriMvStreamingParameters, bitrate_bits, 8);
 OFFSET_ASSERT(CriMvStreamingParameters, max_audio_size, 12);
@@ -506,7 +510,8 @@ OFFSET_ASSERT(CriMvStreamingParameters, m_unk24, 36);
 OFFSET_ASSERT(CriMvStreamingParameters, seek_flags, 44);
 OFFSET_ASSERT(CriMvStreamingParameters, m_unk30, 48);
 OFFSET_ASSERT(CriMvStreamingParameters, video_buf_size, 52);
-OFFSET_ASSERT(CriMvStreamingParameters, m_unk38, 56);
+OFFSET_ASSERT(CriMvStreamingParameters, seek_offset, 56);
+OFFSET_ASSERT(CriMvStreamingParameters, m_unk3c, 60);
 OFFSET_ASSERT(CriMvStreamingParameters, seek_pos, 64);
 OFFSET_ASSERT(CriMvStreamingParameters, m_unk48, 72);
 OFFSET_ASSERT(CriMvStreamingParameters, num_text_streams, 76);
@@ -516,6 +521,9 @@ OFFSET_ASSERT(CriMvStreamingParameters, m_unk5c, 92);
 OFFSET_ASSERT(CriMvStreamingParameters, num_video_tracks, 96);
 OFFSET_ASSERT(CriMvStreamingParameters, target_track, 100);
 OFFSET_ASSERT(CriMvStreamingParameters, m_unk68, 104);
+OFFSET_ASSERT(CriMvStreamingParameters, video_size, 872);
+OFFSET_ASSERT(CriMvStreamingParameters, m_unk36c, 876);
+OFFSET_ASSERT(CriMvStreamingParameters, num_video_frames, 880);
 OFFSET_ASSERT(CriMvStreamingParameters, has_alpha, 884);
 OFFSET_ASSERT(CriMvStreamingParameters, max_alpha_size, 888);
 OFFSET_ASSERT(CriMvStreamingParameters, max_text_size, 892);
@@ -527,10 +535,10 @@ OFFSET_ASSERT(CriMvStreamingParameters, num_alpha_streams, 932);
 
 extern "C" {
 u64 *criMvEasyPlayer_Create(CriMv *a0, s32 a1, s64 a2, s64 a3, s64 a4, s64 a5, u32 *a6);
-s64 criMvEasyPlayer_GetStatus(s64 a0, u32 *a1);
+s32 criMvEasyPlayer_GetStatus(s64 a0, u32 *a1);
 s64 criMvEasyPlayer_GetSubWave32(u64 a0, u32 a1, void **a2, u32 a3);
 s64 criMvEasyPlayer_Start(s64 a0, u32 *a1);
 s64 criMvEasyPlayer_AttachExtraAudio(CriMvEasyPlayer *a0, CriMvSoundInterface *a1, u32 *a2);
 s64 criMvEasyPlayer_AttachSubAudio(CriMvEasyPlayer *a0, CriMvSoundInterface *a1, u32 *a2);
-s64 criMv_ParseHexKey(s64 a0, s32 a1, u8 *a2);
+s32 criMv_ParseHexKey(s64 a0, s32 a1, u8 *a2);
 }

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/ImplDX11/NeedleResourceContainer.h"
 
 /// Size 0x48.
 typedef struct gameDeviceRenderDisplayParams_tag
@@ -56,7 +57,7 @@ class Renderer
 {
 public:
     // layout unknown: no IDB struct
-    s64 BuildDrawData(void **a0, unsigned int a1, needleDrawList_t *a2);
+    s64 BuildDrawData(void **a0, u32 a1, needleDrawList_t *a2);
 };
 } }
 
@@ -145,7 +146,7 @@ public:
     virtual s64 CallWithRefHeld();
     virtual s64 DevReturnZero4();
     virtual ~needleRenderContext();
-    needleRenderContext(unsigned int *a0);
+    needleRenderContext(u32 *a0);
     s64 DestroyAndFree();
 };
 SIZE_ASSERT(needleRenderContext, 170576);
@@ -161,7 +162,12 @@ typedef struct needleRenderContextImpl_tag
     s64 pVtable; ///< 0x0
     u8 unk8[8]; ///< 0x8
     s64 pRes; ///< 0x10
-    u8 unk18[170288]; ///< 0x18
+    u8 unk18[61592]; ///< 0x18
+    u64 pendingList; ///< 0xF0B0
+    u8 unkf0b8[400]; ///< 0xF0B8
+    needleBucketAllocator bucketAlloc; ///< 0xF248
+    u8 unk11978[8]; ///< 0x11978
+    s64 slotTable[12281]; ///< 0x11980
     s32 frameIndex; ///< 0x29948
     u8 unk2994c[4]; ///< 0x2994C
 } needleRenderContextImpl;
@@ -170,6 +176,11 @@ OFFSET_ASSERT(needleRenderContextImpl, pVtable, 0);
 OFFSET_ASSERT(needleRenderContextImpl, unk8, 8);
 OFFSET_ASSERT(needleRenderContextImpl, pRes, 16);
 OFFSET_ASSERT(needleRenderContextImpl, unk18, 24);
+OFFSET_ASSERT(needleRenderContextImpl, pendingList, 61616);
+OFFSET_ASSERT(needleRenderContextImpl, unkf0b8, 61624);
+OFFSET_ASSERT(needleRenderContextImpl, bucketAlloc, 62024);
+OFFSET_ASSERT(needleRenderContextImpl, unk11978, 72056);
+OFFSET_ASSERT(needleRenderContextImpl, slotTable, 72064);
 OFFSET_ASSERT(needleRenderContextImpl, frameIndex, 170312);
 OFFSET_ASSERT(needleRenderContextImpl, unk2994c, 170316);
 
@@ -181,7 +192,15 @@ typedef struct needleRenderContext_tag
     s64 pBuffer; ///< 0x10
     u8 unk18[4096]; ///< 0x18
     s16 curIndex; ///< 0x1018
-    u8 unk101a[166198]; ///< 0x101A
+    u8 unk101a[57494]; ///< 0x101A
+    u64 pendingList; ///< 0xF0B0
+    u8 unkf0b8[400]; ///< 0xF0B8
+    needleAllocatorInit allocator; ///< 0xF248
+    u8 unk118f0[136]; ///< 0x118F0
+    s64 bufferSet; ///< 0x11978
+    u8 unk11980[86152]; ///< 0x11980
+    u64 freeList; ///< 0x26A08
+    u8 unk26a10[12096]; ///< 0x26A10
     s64 numDraw; ///< 0x29950
     s64 numDispatch; ///< 0x29958
     s64 numClear; ///< 0x29960
@@ -222,6 +241,14 @@ OFFSET_ASSERT(needleRenderContext_t, pBuffer, 16);
 OFFSET_ASSERT(needleRenderContext_t, unk18, 24);
 OFFSET_ASSERT(needleRenderContext_t, curIndex, 4120);
 OFFSET_ASSERT(needleRenderContext_t, unk101a, 4122);
+OFFSET_ASSERT(needleRenderContext_t, pendingList, 61616);
+OFFSET_ASSERT(needleRenderContext_t, unkf0b8, 61624);
+OFFSET_ASSERT(needleRenderContext_t, allocator, 62024);
+OFFSET_ASSERT(needleRenderContext_t, unk118f0, 71920);
+OFFSET_ASSERT(needleRenderContext_t, bufferSet, 72056);
+OFFSET_ASSERT(needleRenderContext_t, unk11980, 72064);
+OFFSET_ASSERT(needleRenderContext_t, freeList, 158216);
+OFFSET_ASSERT(needleRenderContext_t, unk26a10, 158224);
 OFFSET_ASSERT(needleRenderContext_t, numDraw, 170320);
 OFFSET_ASSERT(needleRenderContext_t, numDispatch, 170328);
 OFFSET_ASSERT(needleRenderContext_t, numClear, 170336);
@@ -390,13 +417,13 @@ OFFSET_ASSERT(sub_1068590_ret_t, unk210, 528);
 OFFSET_ASSERT(sub_1068590_ret_t, unk218, 536);
 
 extern "C" {
-s64 j__ZN2hh6needle13CreateDisplayEPlPP17sub_1068590_ret_tP33gameDeviceRenderDisplayParams_tagS1_j(s64 *a1, sub_1068590_ret_t **a1_, gameDeviceRenderDisplayParams *a3, s64 *a4, u32 a5);
+s64 j__ZN2hh6needle13CreateDisplayEPlPP17sub_1068590_ret_tP33gameDeviceRenderDisplayParams_tagS1_j(s64 *a1, sub_1068590_ret_t **a2, gameDeviceRenderDisplayParams *a3, s64 *a4, u32 a5);
 }
 
 namespace hh { namespace needle { bool CompareDepthLess(needleSize16 *a0, needleSize16B *a1); } }
 namespace hh { namespace needle { bool ComparePointerLess(needlePointerKey *a0, needlePointerKeyB *a1); } }
-namespace hh { namespace needle { s64 CreateDisplay(long *a0, sub_1068590_ret_t **a1, gameDeviceRenderDisplayParams *a2, long *a3, unsigned int a4); } }
-namespace hh { namespace needle { s64 SetupRenderContextTargets(needleResource **a1, needleResource *a1_); } }
-namespace hh { namespace needle { s64 SetupRenderContextBuffers(long *a1, long a1_); } }
-namespace hh { namespace needle { s64(*(*(*ReleaseRenderContext(unsigned int *a1))))(u64); } }
+namespace hh { namespace needle { s64 CreateDisplay(s64 *a0, sub_1068590_ret_t **a1, gameDeviceRenderDisplayParams *a2, s64 *a3, u32 a4); } }
+namespace hh { namespace needle { s64 SetupRenderContextTargets(needleResource **a1, needleResource *a2); } }
+namespace hh { namespace needle { s64 SetupRenderContextBuffers(s64 *a1, s64 a2); } }
+namespace hh { namespace needle { s64(*(*(*ReleaseRenderContext(u32 *a1))))(u64); } }
 namespace hh { namespace needle { s64 ReleaseAllocatorSlots(needleBucketAllocator *a0); } }

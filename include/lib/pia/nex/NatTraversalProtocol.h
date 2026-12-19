@@ -15,7 +15,9 @@ public:
     s64 m_vptr; ///< 0x0
     u8 m_unk8[276]; ///< 0x8
     u8 m_isStarted; ///< 0x11C
-    u8 m_unk11d[259]; ///< 0x11D
+    u8 m_unk11d[3]; ///< 0x11D
+    nn::pia::transport::StationLocation m_targetLocation; ///< 0x120
+    nn::pia::transport::StationLocation m_relayLocation; ///< 0x1A0
     s32 m_asyncContext; ///< 0x220
     u8 m_unk224[52]; ///< 0x224
     s64 m_listPrev; ///< 0x258
@@ -51,7 +53,8 @@ public:
     u8 m_isInitialized; ///< 0x189C
     u8 m_unk189d[3]; ///< 0x189D
     s32 m_serviceConnectionId; ///< 0x18A0
-    u8 m_unk18a4[132]; ///< 0x18A4
+    u8 m_unk18a4[4]; ///< 0x18A4
+    nn::pia::transport::StationLocation m_probeLocation; ///< 0x18A8
     u8 m_hasDeadline; ///< 0x1928
     u8 m_unk1929[7]; ///< 0x1929
     s64 m_deadlineTick; ///< 0x1930
@@ -63,30 +66,30 @@ public:
     s64 CleanupNatTraversal();
     nn::pia::Result AddProbeRequest(nn::pia::nex::NatProbeRequest const&a0);
     s64 ClearNatTraversal(nn::pia::transport::StationLocation const&a0, bool a1);
-    u64 EraseProbeRequestByServiceConnectionId(unsigned int a0);
+    u64 EraseProbeRequestByServiceConnectionId(u32 a0);
     s64 AddProbe(nn::pia::transport::StationLocation const&a0, bool a1);
     s64 AddProbeRequest(nn::pia::transport::StationLocation const&a0);
     s64 ProcessProbeRequestReply(nn::pia::transport::StationLocation const&a0);
     s64 Dispatch();
     void ReceiveMessage(nn::pia::transport::ProtocolMessageReader const&a0);
-    s64 SendDummyPacket(nn::pia::transport::StationLocation const&a0, unsigned char a1, unsigned char a2);
+    s64 SendDummyPacket(nn::pia::transport::StationLocation const&a0, u8 a1, u8 a2);
     nn::pia::Result dispatchProbe(nn::pia::common::Time &a0);
-    s64 GetPeer2PeerPort(nn::pia::transport::StationLocation const&a0);
-    s64 SendProbeRequests();
+    s32 GetPeer2PeerPort(nn::pia::transport::StationLocation const&a0);
+    s32 SendProbeRequests();
     s64 SendProbes();
-    s64 SendProbe(nn::pia::nex::NatTraversalProtocol::ProbeType a0, nn::pia::transport::StationLocation const&a1, nn::pia::common::Time a2, unsigned char a3);
+    s64 SendProbe(nn::pia::nex::NatTraversalProtocol::ProbeType a0, nn::pia::transport::StationLocation const&a1, nn::pia::common::Time a2, u8 a3);
     s64 SendProbeRequest(nn::pia::transport::StationLocation a0, nn::pia::nex::NatProbeRequest const&a1);
     s64 ScheduleProbeRequest(nn::pia::nex::NatProbeRequest const&a0);
     s64 RelayProbeRequest(nn::pia::transport::StationLocation const&a0, nn::pia::transport::StationLocation const&a1);
-    nn::pia::Result SendMessage(nn::pia::common::StationAddress const&a0, void const*a1, unsigned int a2, bool a3, unsigned char a4);
-    s64 GetLatestStationLocation(nn::pia::transport::StationLocation const&a0, nn::pia::transport::StationLocation *a1);
+    nn::pia::Result SendMessage(nn::pia::common::StationAddress const&a0, void const*a1, u32 a2, bool a3, u8 a4);
+    s32 GetLatestStationLocation(nn::pia::transport::StationLocation const&a0, nn::pia::transport::StationLocation *a1);
     static s64 ReportNatPortDetection(nn::pia::Result *a0, nn::pia::nex::NatTraversalProtocol *a1);
     s64 CompletedNatPortDetection(nn::pia::Result a0);
     u64 StartServerKeepAlive();
     void StopServerKeepAlive();
     s64 FindProbe(nn::pia::transport::StationLocation *location);
     void ResetNextProbeTime();
-    nn::pia::Result GetTargetLocation(unsigned long a0, nn::pia::transport::StationLocation *a1);
+    nn::pia::Result GetTargetLocation(u64 a0, nn::pia::transport::StationLocation *a1);
     s64 Trace(nn::pia::common::TraceFlag const&a0) const;
     s64 GetProtocolType() const;
     s64 GetProtocolVersionNo() const;
@@ -97,6 +100,8 @@ OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_vptr, 0);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_unk8, 8);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_isStarted, 284);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_unk11d, 285);
+OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_targetLocation, 288);
+OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_relayLocation, 416);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_asyncContext, 544);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_unk224, 548);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_listPrev, 600);
@@ -133,11 +138,12 @@ OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_isInitialized, 6300);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_unk189d, 6301);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_serviceConnectionId, 6304);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_unk18a4, 6308);
+OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_probeLocation, 6312);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_hasDeadline, 6440);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_unk1929, 6441);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_deadlineTick, 6448);
 OFFSET_ASSERT(nn::pia::nex::NatTraversalProtocol, m_pNatTraverser, 6456);
 
 extern "C" {
-void piaNatTraverserStartupCore(s64 a0, nn::pia::nex::NatTraverser *a1, nn::pia::Result *a2);
+void piaNatTraverserStartupCore(nn::pia::nex::NatTraverser *a0, nn::pia::Result *a1, s64 a2);
 }

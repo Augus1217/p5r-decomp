@@ -23,13 +23,13 @@ public:
     s8 m_isLeaving; ///< 0x7C
     u8 m_unk7d[3]; ///< 0x7D
 
-    s64 RegisterExtraCallback(nn::pia::common::AsyncContext *a0);
-    s64 Startup(nn::pia::common::CallContext *a0);
+    s32 RegisterExtraCallback(nn::pia::common::AsyncContext *a0);
+    s32 Startup(nn::pia::common::CallContext *a0);
     s64 SendLeaveRequest();
     s64 WaitLeaveResponse();
     s64 StartDisconnectStations();
     s64 Finish();
-    static s64 SignalContexts(unsigned long a0);
+    static s64 SignalContexts(u64 a0);
 };
 } } }
 SIZE_ASSERT(nn::pia::session::LeaveMeshJob, 128);

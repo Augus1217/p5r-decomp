@@ -10,8 +10,8 @@ class CutsceneCmd_Unit_Cylinder : public CutsceneCmd_Unit_crdSet
 {
 public:
     virtual ~CutsceneCmd_Unit_Cylinder();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
     CutsceneCmd_Unit_Cylinder();
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_Cylinder, 192);

@@ -141,7 +141,7 @@ public:
     virtual s64 ActionEndInterrupt();
     virtual s64 ActionDispatch();
     virtual s64 ActionPrepare();
-    virtual bool IsTargetHero(long a0, btlBossIsTargetHeroArg *a1);
+    virtual bool IsTargetHero(s64 a0, btlBossIsTargetHeroArg *a1);
     virtual s64 IsExtensionCheckHoldUp();
     virtual s64 IsOccurrenceHoldUp();
     virtual s64 IsMiss();

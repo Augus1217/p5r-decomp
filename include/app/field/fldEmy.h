@@ -13,7 +13,7 @@ void fldEmyBaseInteractNop(void);
 void fldEmyBaseNopArg(s64 a0);
 void fldEmyBaseNopFrame(s64 a0);
 s64 fldGetZero(void);
-s64 fldEmyBaseCanRun(void);
+s32 fldEmyBaseCanRun(void);
 #ifdef __cplusplus
 }
 #endif

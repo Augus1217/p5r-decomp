@@ -8,7 +8,7 @@ class CriticalSection
 {
 public:
     // layout unknown: no IDB struct
-    CriticalSection(int a0);
+    CriticalSection(s32 a0);
     ~CriticalSection();
     s64 Lock();
     s64 Unlock();

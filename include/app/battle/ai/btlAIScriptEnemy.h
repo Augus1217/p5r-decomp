@@ -144,7 +144,7 @@ s64 btlAIScript_BTL_ITEM_STORAGE_SAVE(void);
 s64 btlAIScript_BTL_ITEM_STORAGE_LOAD(void);
 s64 btlAIScript_BTL_ITEM_STORAGE_CLEAR(void);
 s64 btlAIScript_BTL_ITEM_STORAGE_CHECK(void);
-f32 btlMulMatrix4(f32 *a1, _VmathMatrix4 *a1_, f32 *a3);
+f32 btlMulMatrix4(f32 *a1, _VmathMatrix4 *a2, f32 *a3);
 #ifdef __cplusplus
 btl::support::SupportBase *btlSupportCreateKind3(void);
 #else
@@ -172,21 +172,21 @@ bool btlCheckEnemySpecial(btl::Package *pPkg, btl::Package *a1);
 bool btlCheckEnemySpecial(void *pPkg, void *a1);
 #endif
 #ifdef __cplusplus
-s64 btlCheckEnemyListFlag1(s64 a0, btl::Package *a1);
+s32 btlCheckEnemyListFlag1(s64 a0, btl::Package *a1);
 #else
-s64 btlCheckEnemyListFlag1(s64 a0, void *a1);
+s32 btlCheckEnemyListFlag1(s64 a0, void *a1);
 #endif
-s64 btlCheckPlayerActionable(s64 a0, gameSupportMsgPackageView *a1);
+s32 btlCheckPlayerActionable(s64 a0, gameSupportMsgPackageView *a1);
 #ifdef __cplusplus
-s64 btlEncountGetLevelRank(long double a1, s64 a1_, btl::Package *a3);
+s32 btlEncountGetLevelRank(long double a1, s64 a2, btl::Package *a3);
 #else
-s64 btlEncountGetLevelRank(long double a1, s64 a1_, void *a3);
+s32 btlEncountGetLevelRank(long double a1, s64 a2, void *a3);
 #endif
-s64 btlUnitCompareLevel(u64 a0, datUnit *a1);
+s32 btlUnitCompareLevel(u64 a0, datUnit *a1);
 #ifdef __cplusplus
-s64 btlCountEnemyDead(s64 a0, btl::Package *a1);
+s32 btlCountEnemyDead(s64 a0, btl::Package *a1);
 #else
-s64 btlCountEnemyDead(s64 a0, void *a1);
+s32 btlCountEnemyDead(s64 a0, void *a1);
 #endif
 #ifdef __cplusplus
 u32 btlCountEnemyAboveLevel(btl::Package *pPkg, btlEncountChecker *a1);

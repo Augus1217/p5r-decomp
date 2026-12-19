@@ -42,12 +42,12 @@ OFFSET_ASSERT(fldMobObjectWork, pFilterInfo, 72);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldDngFilterCheck(fldMobObjectWork *a0);
-gfdTask *fldWeatherSet(gfdTask *a1, fldMobObjectExtWork *a1_, s64 a3);
+s32 fldDngFilterCheck(fldMobObjectWork *a0);
+gfdTask *fldWeatherSet(gfdTask *a1, fldMobObjectExtWork *a2, s64 a3);
 s64 fldWeatherSetPause(gfdTask *a0, char a1);
 void fldDngFilterSetVisible(gfdTask *id, char flag);
 void fldEffectDataRelease(fldEffectDataWork *a0);
-s64 fldLocalKfevtLoad(void);
+s32 fldLocalKfevtLoad(void);
 #ifdef __cplusplus
 }
 #endif

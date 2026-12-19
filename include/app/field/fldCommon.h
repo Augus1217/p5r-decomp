@@ -136,7 +136,7 @@ OFFSET_ASSERT(fldFieldInfo, unk4, 4);
 /// Size 0x60.
 typedef struct fldLocalAlertParam_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 gauge; ///< 0x0
     f32 posX; ///< 0x4
     f32 posY; ///< 0x8
     f32 posZ; ///< 0xC
@@ -146,9 +146,12 @@ typedef struct fldLocalAlertParam_tag
     s16 angle; ///< 0x14
     s16 delay; ///< 0x16
     s16 duration; ///< 0x18
-    u8 unk1a[8]; ///< 0x1A
+    u8 unk1a[6]; ///< 0x1A
+    u8 gaugeMin; ///< 0x20
+    u8 gaugeMax; ///< 0x21
     u8 chance; ///< 0x22
-    u8 unk23[13]; ///< 0x23
+    u8 unk23[12]; ///< 0x23
+    u8 subKind; ///< 0x2F
     u8 kind; ///< 0x30
     u8 alertBase; ///< 0x31
     s8 alertCur; ///< 0x32
@@ -161,14 +164,15 @@ typedef struct fldLocalAlertParam_tag
     s8 alertFlag; ///< 0x39
     s8 alertState; ///< 0x3A
     u8 kindBias; ///< 0x3B
-    u8 unk3c[3]; ///< 0x3C
+    u8 levelMin; ///< 0x3C
+    u8 levelTable[2]; ///< 0x3D
     u8 alertTime; ///< 0x3F
     u8 alertDecTable[24]; ///< 0x40
     u8 enabled; ///< 0x58
     u8 unk59[7]; ///< 0x59
 } fldLocalAlertParam;
 SIZE_ASSERT(fldLocalAlertParam, 96);
-OFFSET_ASSERT(fldLocalAlertParam, unk0, 0);
+OFFSET_ASSERT(fldLocalAlertParam, gauge, 0);
 OFFSET_ASSERT(fldLocalAlertParam, posX, 4);
 OFFSET_ASSERT(fldLocalAlertParam, posY, 8);
 OFFSET_ASSERT(fldLocalAlertParam, posZ, 12);
@@ -179,8 +183,11 @@ OFFSET_ASSERT(fldLocalAlertParam, angle, 20);
 OFFSET_ASSERT(fldLocalAlertParam, delay, 22);
 OFFSET_ASSERT(fldLocalAlertParam, duration, 24);
 OFFSET_ASSERT(fldLocalAlertParam, unk1a, 26);
+OFFSET_ASSERT(fldLocalAlertParam, gaugeMin, 32);
+OFFSET_ASSERT(fldLocalAlertParam, gaugeMax, 33);
 OFFSET_ASSERT(fldLocalAlertParam, chance, 34);
 OFFSET_ASSERT(fldLocalAlertParam, unk23, 35);
+OFFSET_ASSERT(fldLocalAlertParam, subKind, 47);
 OFFSET_ASSERT(fldLocalAlertParam, kind, 48);
 OFFSET_ASSERT(fldLocalAlertParam, alertBase, 49);
 OFFSET_ASSERT(fldLocalAlertParam, alertCur, 50);
@@ -193,7 +200,8 @@ OFFSET_ASSERT(fldLocalAlertParam, alertTimer, 56);
 OFFSET_ASSERT(fldLocalAlertParam, alertFlag, 57);
 OFFSET_ASSERT(fldLocalAlertParam, alertState, 58);
 OFFSET_ASSERT(fldLocalAlertParam, kindBias, 59);
-OFFSET_ASSERT(fldLocalAlertParam, unk3c, 60);
+OFFSET_ASSERT(fldLocalAlertParam, levelMin, 60);
+OFFSET_ASSERT(fldLocalAlertParam, levelTable, 61);
 OFFSET_ASSERT(fldLocalAlertParam, alertTime, 63);
 OFFSET_ASSERT(fldLocalAlertParam, alertDecTable, 64);
 OFFSET_ASSERT(fldLocalAlertParam, enabled, 88);
@@ -232,7 +240,7 @@ OFFSET_ASSERT(sub_A98820_ret_t, unk1a, 26);
 #ifdef __cplusplus
 extern "C" {
 #endif
-appResrcCullChunk *fldCmnFTDSetup(void *a1, s64 a1_);
+appResrcCullChunk *fldCmnFTDSetup(void *a1, s64 a2);
 gfdTask *fldCmnInitRead(gfdTask *parent);
 void *fldCmnInitReadUpdate(gfdTask *id, f32 deltaTime);
 void fldCmnInitReadShutdown(gfdTask *id);

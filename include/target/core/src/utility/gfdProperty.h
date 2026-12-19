@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/data/datUnit.h"
+#include "target/core/src/utility/gfdName.h"
 
 /// Size 0x28.
 typedef struct gfdPropertyChunk_tag
@@ -41,11 +42,15 @@ OFFSET_ASSERT(gfdProperty, ref, 28);
 /// Size 0x40.
 struct gfdProperty_tag_10_t
 {
-    u8 unk0[56]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    gfdName name; ///< 0x8
+    u8 unk20[24]; ///< 0x20
     s64 pNext; ///< 0x38
 };
 SIZE_ASSERT(gfdProperty_tag_10_t, 64);
 OFFSET_ASSERT(gfdProperty_tag_10_t, unk0, 0);
+OFFSET_ASSERT(gfdProperty_tag_10_t, name, 8);
+OFFSET_ASSERT(gfdProperty_tag_10_t, unk20, 32);
 OFFSET_ASSERT(gfdProperty_tag_10_t, pNext, 56);
 
 #ifdef __cplusplus
@@ -53,9 +58,9 @@ extern "C" {
 #endif
 void gfdPropertyRelease(gfdProperty *pProperty);
 gfdPropertyChunk *gfdPropertyFind(gfdProperty *pProperty, char *pName);
-s64 gfdPropertyCountNodes(gfdProperty *a1);
+s32 gfdPropertyCountNodes(gfdProperty *a1);
 gfdPropertyChunk *gfdPropertyStreamRead(gfdStream *a0);
-s64 gfdPropertyStreamWrite(gfdStream *a0, gfdProperty *a1);
+s32 gfdPropertyStreamWrite(gfdStream *a0, gfdProperty *a1);
 #ifdef __cplusplus
 }
 #endif

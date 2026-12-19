@@ -52,7 +52,7 @@ public:
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Cam_upshot();
     void GetTargetAction(btl::event::CutsceneCmdPackage *a0);
-    void Run(btl::event::CutsceneCmdPackage *a0, float a3);
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a3);
     void SetCameraData(btl::event::CutsceneCmdPackage *a_pPackage, gfw::Point3 const*a_pvPos, gfw::Point3 const*a_pvLookAt);
 };
 } }

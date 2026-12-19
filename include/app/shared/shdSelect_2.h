@@ -4,6 +4,17 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/camera/btlCamera.h"
+#include "app/shared/shdPersona.h"
+
+/// Size 0x8.
+typedef struct shdSelectColorIndex_tag
+{
+    s32 index; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} shdSelectColorIndex;
+SIZE_ASSERT(shdSelectColorIndex, 8);
+OFFSET_ASSERT(shdSelectColorIndex, index, 0);
+OFFSET_ASSERT(shdSelectColorIndex, unk4, 4);
 
 /// Size 0x988.
 typedef struct shdSelectDrawParam_tag
@@ -23,7 +34,8 @@ typedef struct shdSelectDrawParam_tag
     u8 unk26[6]; ///< 0x26
     f32 offsetX; ///< 0x2C
     _C3AD596546F8B2B617B3DDAC6587CCD2 offsetY; ///< 0x30
-    u8 unk34[188]; ///< 0x34
+    shdSelectColorIndex colorIndex; ///< 0x34
+    u8 unk3c[180]; ///< 0x3C
     s32 pending; ///< 0xF0
     f32 rateTimer; ///< 0xF4
     _4E71D63C2E7C212AB9418F9925A6CB5A offset; ///< 0xF8
@@ -38,7 +50,11 @@ typedef struct shdSelectDrawParam_tag
     f32 sizeX; ///< 0x13C
     f32 sizeY; ///< 0x140
     f32 angle; ///< 0x144
-    u8 unk148[1656]; ///< 0x148
+    u8 unk148[80]; ///< 0x148
+    f32 tweenTime; ///< 0x198
+    u8 unk19c[796]; ///< 0x19C
+    shdSelectColor colorEntry; ///< 0x4B8
+    u8 unk4c0[768]; ///< 0x4C0
     u8 enabled; ///< 0x7C0
     u8 unk7c1[15]; ///< 0x7C1
     f32 shiftX; ///< 0x7D0
@@ -121,7 +137,8 @@ OFFSET_ASSERT(shdSelectDrawParam, length, 36);
 OFFSET_ASSERT(shdSelectDrawParam, unk26, 38);
 OFFSET_ASSERT(shdSelectDrawParam, offsetX, 44);
 OFFSET_ASSERT(shdSelectDrawParam, offsetY, 48);
-OFFSET_ASSERT(shdSelectDrawParam, unk34, 52);
+OFFSET_ASSERT(shdSelectDrawParam, colorIndex, 52);
+OFFSET_ASSERT(shdSelectDrawParam, unk3c, 60);
 OFFSET_ASSERT(shdSelectDrawParam, pending, 240);
 OFFSET_ASSERT(shdSelectDrawParam, rateTimer, 244);
 OFFSET_ASSERT(shdSelectDrawParam, offset, 248);
@@ -137,6 +154,10 @@ OFFSET_ASSERT(shdSelectDrawParam, sizeX, 316);
 OFFSET_ASSERT(shdSelectDrawParam, sizeY, 320);
 OFFSET_ASSERT(shdSelectDrawParam, angle, 324);
 OFFSET_ASSERT(shdSelectDrawParam, unk148, 328);
+OFFSET_ASSERT(shdSelectDrawParam, tweenTime, 408);
+OFFSET_ASSERT(shdSelectDrawParam, unk19c, 412);
+OFFSET_ASSERT(shdSelectDrawParam, colorEntry, 1208);
+OFFSET_ASSERT(shdSelectDrawParam, unk4c0, 1216);
 OFFSET_ASSERT(shdSelectDrawParam, enabled, 1984);
 OFFSET_ASSERT(shdSelectDrawParam, unk7c1, 1985);
 OFFSET_ASSERT(shdSelectDrawParam, shiftX, 2000);

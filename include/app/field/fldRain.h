@@ -93,7 +93,7 @@ OFFSET_ASSERT(fldRainSyncData, unkd0, 228);
 extern "C" {
 #endif
 char fldRainReadSyncData(gfdTask *id);
-s64 fldRainCreate(gfdTask *a1, fldRainSpawnInfo *a1_);
+s64 fldRainCreate(gfdTask *a1, fldRainSpawnInfo *a2);
 void *fldRainProc(gfdTask *id, f32 deltaTime);
 s64 fldRainDraw(fldLightContext *a0);
 void fldRainShutdown(gfdTask *id);

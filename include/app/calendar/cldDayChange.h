@@ -48,7 +48,8 @@ OFFSET_ASSERT(cldDayHighlightDrawState, zoom, 2004);
 /// Size 0x58.
 typedef struct cldDayNumberDrawParam_tag
 {
-    u8 unk0[8]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    s32 drawFlags; ///< 0x4
     f32 posX; ///< 0x8
     f32 posY; ///< 0xC
     f32 alpha; ///< 0x10
@@ -72,6 +73,7 @@ typedef struct cldDayNumberDrawParam_tag
 } cldDayNumberDrawParam;
 SIZE_ASSERT(cldDayNumberDrawParam, 88);
 OFFSET_ASSERT(cldDayNumberDrawParam, unk0, 0);
+OFFSET_ASSERT(cldDayNumberDrawParam, drawFlags, 4);
 OFFSET_ASSERT(cldDayNumberDrawParam, posX, 8);
 OFFSET_ASSERT(cldDayNumberDrawParam, posY, 12);
 OFFSET_ASSERT(cldDayNumberDrawParam, alpha, 16);
@@ -92,6 +94,16 @@ OFFSET_ASSERT(cldDayNumberDrawParam, animTime, 72);
 OFFSET_ASSERT(cldDayNumberDrawParam, animRate, 76);
 OFFSET_ASSERT(cldDayNumberDrawParam, slideTime, 80);
 OFFSET_ASSERT(cldDayNumberDrawParam, holdTime, 84);
+
+/// Size 0x8.
+typedef struct cldDayState_tag
+{
+    s32 state; ///< 0x0
+    u32 cellId; ///< 0x4
+} cldDayState;
+SIZE_ASSERT(cldDayState, 8);
+OFFSET_ASSERT(cldDayState, state, 0);
+OFFSET_ASSERT(cldDayState, cellId, 4);
 
 /// Size 0x50.
 typedef struct cldGoodGaugeTaskParam_tag
@@ -218,7 +230,9 @@ typedef struct cldMainWork_tag
     f32 altWy; ///< 0xD4
     f32 altWz; ///< 0xD8
     f32 altWw; ///< 0xDC
-    u8 unke0[1752]; ///< 0xE0
+    u8 unke0[1052]; ///< 0xE0
+    cldDayState dayState; ///< 0x4FC
+    u8 unk504[692]; ///< 0x504
     s32 frame; ///< 0x7B8
     u8 ctrlFlags; ///< 0x7BC
     u8 unk7bd[15]; ///< 0x7BD
@@ -287,6 +301,8 @@ OFFSET_ASSERT(cldMainWork, altWy, 212);
 OFFSET_ASSERT(cldMainWork, altWz, 216);
 OFFSET_ASSERT(cldMainWork, altWw, 220);
 OFFSET_ASSERT(cldMainWork, unke0, 224);
+OFFSET_ASSERT(cldMainWork, dayState, 1276);
+OFFSET_ASSERT(cldMainWork, unk504, 1284);
 OFFSET_ASSERT(cldMainWork, frame, 1976);
 OFFSET_ASSERT(cldMainWork, ctrlFlags, 1980);
 OFFSET_ASSERT(cldMainWork, unk7bd, 1981);
@@ -427,7 +443,7 @@ OFFSET_ASSERT(cldPanelVisibleState, flags, 4);
 extern "C" {
 #endif
 void cldDrawDayHighlight(s64 a0, cldDayHighlightDrawState *a1);
-void cldUpdateMain(s64 a1, cldMainWork *a1_);
+void cldUpdateMain(s64 a1, cldMainWork *a2);
 s64 cldDrawGaugeNeedleFromInput(cldInputWork *a0);
 s64 cldUpdateInput(cldMainWork *a0);
 void cldDrawGaugeBand(cldMainWork *a0);
@@ -442,14 +458,14 @@ s64 cldGetSlideColor(cldMainWork *a0);
 s64 cldDrawYearTitle(cldMainWork *a0, s64 a1);
 s64 cldDrawEventIcon(cldMainWork *a0, s64 a1);
 cldHighlightWork *cldDrawHighlight(cldHighlightWork *result, s32 a1);
-s64 cldDrawNeedleQuad(f32 a1, f32 a1_, f32 a3, f32 a4, f32 a5);
+s64 cldDrawNeedleQuad(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5);
 void cldOverlayDraw(s64 a0, cldOverlayDrawState *a1);
 void cldPanelMapGetBlock(cldPanelMapBlockFlags *a0);
 s64 cldAlertRingStart(gfdTask *a0);
-s64 cldAlertRingUpdate(gfdTask *a1, f32 a1_);
+s64 cldAlertRingUpdate(gfdTask *a1, f32 a2);
 s64 cldAlertRingFree(gfdTask *a0);
-void cldCalcDayPos(f32 a1, f32 a1_, f32 a3, f32 a4, long double a5);
-void cldGetWeekdayColor(long double a1, f32 a1_, long double a3, f32 a4, long double a5);
+void cldCalcDayPos(f32 a1, f32 a2, f32 a3, f32 a4, long double a5);
+void cldGetWeekdayColor(long double a1, f32 a2, long double a3, f32 a4, long double a5);
 s64 cldPanelDrawRect(char r, char g, char b, f32 x, f32 y, long double unused, f32 alpha, f32 scale);
 void cldPanelInit(cldPanelInitState *a0);
 void cldDrawDayNumber(f32 *a0, cldDayNumberDrawParam *a1);
@@ -464,7 +480,7 @@ s64 cldHigawariScrollUpdate(cldHigawariScrollTaskState *a0, f32 a1, u32 a2, char
 void cldDrawPageRight(cldPageRightWork *a0);
 gfdTask *cldGoodGaugeInit(cldGoodGaugeTaskParam *a0);
 bool cldGoodGaugeIsReady(cldGoodGaugeTaskParam *a0);
-s64 cldSetDayWeather(s64 a1, s64 a1_);
+s64 cldSetDayWeather(s64 a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

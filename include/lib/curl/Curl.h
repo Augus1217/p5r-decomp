@@ -15,7 +15,7 @@ void *Curl_SigloCalloc(u64 a0, u64 a1);
 void *Curl_SigloAllocAligned(u64 a0, u64 a1);
 void Curl_SigloFreeBlock(void *p);
 s32 Curl_GetTotalThreadCount(void);
-u64 *Curl_SigloThreadContextConstructor(u64 a1, s64 a1_, s64 a3, s64 a4);
+u64 *Curl_SigloThreadContextConstructor(u64 a1, s64 a2, s64 a3, s64 a4);
 void Curl_SigloThreadEntryThunk(void *a0);
 void Curl_SigloThreadContextDestructor(Curl_SigloThreadContext *a0);
 Curl_SigloThreadGC *Curl_SigloThreadGCInitialize(void);

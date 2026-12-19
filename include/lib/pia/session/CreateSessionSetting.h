@@ -18,15 +18,15 @@ public:
 
     CreateSessionSetting();
     ~CreateSessionSetting();
-    void SetMinParticipantNum(unsigned short a0);
-    s64 GetMinParticipantNum() const;
-    s64 IsSetMinParticipantNum() const;
-    u64 SetMaxParticipantNum(unsigned short a0);
-    s64 GetMaxParticipantNum() const;
-    s64 IsSetMaxParticipantNum() const;
+    void SetMinParticipantNum(u16 a0);
+    s32 GetMinParticipantNum() const;
+    s32 IsSetMinParticipantNum() const;
+    u64 SetMaxParticipantNum(u16 a0);
+    s32 GetMaxParticipantNum() const;
+    s32 IsSetMaxParticipantNum() const;
     void Copy(nn::pia::session::CreateSessionSetting const&a0);
     void Reset();
-    void Trace(unsigned long a0) const;
+    void Trace(u64 a0) const;
 };
 } } }
 SIZE_ASSERT(nn::pia::session::CreateSessionSetting, 16);

@@ -15,9 +15,9 @@ public:
     s64 m_pStream; ///< 0x10
     s64 m_pTransport; ///< 0x18
 
-    u64 RouteMessage(nn::nex::Buffer *a0, nn::nex::InetAddress const*a1, unsigned short a2);
+    u64 RouteMessage(nn::nex::Buffer *a0, nn::nex::InetAddress const*a1, u16 a2);
     ~Router();
-    s64 HasRoute(nn::nex::InetAddress const*a0, nn::nex::InetAddress const*a1);
+    s32 HasRoute(nn::nex::InetAddress const*a0, nn::nex::InetAddress const*a1);
 };
 } }
 SIZE_ASSERT(nn::nex::Router, 32);

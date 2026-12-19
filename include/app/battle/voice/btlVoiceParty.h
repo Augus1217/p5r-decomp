@@ -18,10 +18,10 @@ public:
     virtual void PlayVoiceOnSwapIn(btl::Package *a0);
     virtual void PlayVoiceOnGuardBreak(btl::Package *a0);
     ~btlVoiceParty();
-    void PlayVoiceOnAction(int a0, btl::Package *a3);
+    void PlayVoiceOnAction(s32 a0, btl::Package *a3);
     void PlayVoiceOnTurnStart(btl::Package *a0);
-    s64 PlayVoiceOnSkillCast(btl::Package *a0, unsigned short a1, char a2);
-    void PlayVoiceOnSkillUse(btl::Package *a0, unsigned short a1, char a2, char a3);
+    s64 PlayVoiceOnSkillCast(btl::Package *a0, u16 a1, char a2);
+    void PlayVoiceOnSkillUse(btl::Package *a0, u16 a1, char a2, char a3);
     void PlayVoiceOnGuard();
     void PlayVoiceOnSupportResult(btl::Package *a0);
     void PlayVoiceOnEncounterStart(btl::Package *a0);
@@ -37,7 +37,7 @@ public:
     void PlayVoiceOnDown(btl::Package *a0);
     void PlayVoiceOnEncounterAdvantage(btl::Package *a0);
     void PlayVoiceOnEncounterDisadvantage(btl::Package *a0);
-    s64 PlayVoiceOnBadStatusInflict(btl::Package *a0, int a3);
+    s64 PlayVoiceOnBadStatusInflict(btl::Package *a0, s32 a3);
     void PlayVoiceOnItemUse(btl::Package *a0);
     void PlayVoiceOnEscapeSuccess(btl::Package *a0);
     void PlayVoiceOnEscapeFail(btl::Package *a0);

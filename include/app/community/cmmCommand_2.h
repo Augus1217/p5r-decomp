@@ -27,7 +27,7 @@ s64 cmmCommand_EVT_MOVIE_SEEK_SYNC(void);
 s64 cmmCommand_EVT_PAUSE_PADOK_DISABLE(void);
 s64 cmmCommand_EVT_BACKLOG_STOP(void);
 s64 fldScript_EVT_FAST_PROC_END_SYNC(void);
-s64 evtFileIsAsyncDisabled(void);
+s32 evtFileIsAsyncDisabled(void);
 #ifdef __cplusplus
 }
 #endif

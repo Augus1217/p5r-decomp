@@ -17,7 +17,7 @@ public:
     s64 m_maxLength; ///< 0x48
 
     ~KeyedChecksumAlgorithm();
-    s64 SetKey(nn::nex::Key const&a0);
+    s32 SetKey(nn::nex::Key const&a0);
     s64 IsReady() const;
     s64 KeyHasChanged();
     static s64 IsKeyChanged();

@@ -30,10 +30,10 @@ extern "C" {
 #endif
 void fclCombineQueryInit(fclCombineQueryWork *a0);
 s64 j_fclCmbMisc_SyncSearch(void);
-s64 fclCmbMisc_ReqSuggest(gfdTask *a1, s64 a1_, s64 a3);
+s64 fclCmbMisc_ReqSuggest(gfdTask *a1, s64 a2, s64 a3);
 void fclCombineSearchSyncUpdate(fclCombineSearchSync *a0);
 void **fclCmbMainTaskDestroy(gfdTask *a0);
-s64 fclCmbSearchCheckEnd(void);
+s32 fclCmbSearchCheckEnd(void);
 void fclCombineSearchListSort(datPersonaWork *result);
 #ifdef __cplusplus
 }

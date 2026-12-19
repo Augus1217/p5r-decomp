@@ -123,7 +123,8 @@ OFFSET_ASSERT(itfChatItemParam, unkf0, 240);
 /// Size 0x58.
 typedef struct itfChatItemPlayback_tag
 {
-    u8 unk0[2]; ///< 0x0
+    u8 playFlags; ///< 0x0
+    u8 unk1[1]; ///< 0x1
     u8 mode; ///< 0x2
     u8 dir; ///< 0x3
     s32 fromX; ///< 0x4
@@ -146,7 +147,8 @@ typedef struct itfChatItemPlayback_tag
     f32 blendEnd; ///< 0x54
 } itfChatItemPlayback;
 SIZE_ASSERT(itfChatItemPlayback, 88);
-OFFSET_ASSERT(itfChatItemPlayback, unk0, 0);
+OFFSET_ASSERT(itfChatItemPlayback, playFlags, 0);
+OFFSET_ASSERT(itfChatItemPlayback, unk1, 1);
 OFFSET_ASSERT(itfChatItemPlayback, mode, 2);
 OFFSET_ASSERT(itfChatItemPlayback, dir, 3);
 OFFSET_ASSERT(itfChatItemPlayback, fromX, 4);
@@ -198,6 +200,20 @@ OFFSET_ASSERT(itfChatMessageCreateWork, pList, 8);
 OFFSET_ASSERT(itfChatMessageCreateWork, unk10, 16);
 OFFSET_ASSERT(itfChatMessageCreateWork, pArg, 24);
 
+/// Size 0x10.
+typedef struct itfChatMessageRect_tag
+{
+    f32 width; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    f32 posZ; ///< 0xC
+} itfChatMessageRect;
+SIZE_ASSERT(itfChatMessageRect, 16);
+OFFSET_ASSERT(itfChatMessageRect, width, 0);
+OFFSET_ASSERT(itfChatMessageRect, posX, 4);
+OFFSET_ASSERT(itfChatMessageRect, posY, 8);
+OFFSET_ASSERT(itfChatMessageRect, posZ, 12);
+
 /// Size 0x320.
 typedef struct itfChatMessageState_tag
 {
@@ -229,20 +245,29 @@ typedef struct itfChatMessageState_tag
     f32 scaleZ; ///< 0x228
     f32 scaleW; ///< 0x22C
     s32 fadeTime; ///< 0x230
-    u8 unk234[128]; ///< 0x234
+    itfChatMessageRect rect; ///< 0x234
+    u8 unk244[112]; ///< 0x244
     s32 fontScaleX; ///< 0x2B4
     s64 fontScaleXY; ///< 0x2B8
     s32 fontScaleY; ///< 0x2C0
-    u8 unk2c4[16]; ///< 0x2C4
+    f32 fontFromScaleX; ///< 0x2C4
+    f32 field_2c8; ///< 0x2C8
+    f32 fontToScaleX; ///< 0x2CC
+    f32 field_2d0; ///< 0x2D0
     s32 sendScaleX; ///< 0x2D4
     s64 sendScaleXY; ///< 0x2D8
     s32 sendScaleY; ///< 0x2E0
-    u8 unk2e4[16]; ///< 0x2E4
+    f32 sendFromScaleX; ///< 0x2E4
+    f32 field_2e8; ///< 0x2E8
+    f32 sendToScaleX; ///< 0x2EC
+    f32 field_2f0; ///< 0x2F0
     s32 waitFrames; ///< 0x2F4
     s32 phaseFrame; ///< 0x2F8
     f32 timeLeft; ///< 0x2FC
     f32 timeTotal; ///< 0x300
-    u8 unk304[24]; ///< 0x304
+    u8 unk304[16]; ///< 0x304
+    f32 textWidth; ///< 0x314
+    f32 field_318; ///< 0x318
     s32 maxWidth; ///< 0x31C
 } itfChatMessageState;
 SIZE_ASSERT(itfChatMessageState, 800);
@@ -274,20 +299,29 @@ OFFSET_ASSERT(itfChatMessageState, scaleY, 548);
 OFFSET_ASSERT(itfChatMessageState, scaleZ, 552);
 OFFSET_ASSERT(itfChatMessageState, scaleW, 556);
 OFFSET_ASSERT(itfChatMessageState, fadeTime, 560);
-OFFSET_ASSERT(itfChatMessageState, unk234, 564);
+OFFSET_ASSERT(itfChatMessageState, rect, 564);
+OFFSET_ASSERT(itfChatMessageState, unk244, 580);
 OFFSET_ASSERT(itfChatMessageState, fontScaleX, 692);
 OFFSET_ASSERT(itfChatMessageState, fontScaleXY, 696);
 OFFSET_ASSERT(itfChatMessageState, fontScaleY, 704);
-OFFSET_ASSERT(itfChatMessageState, unk2c4, 708);
+OFFSET_ASSERT(itfChatMessageState, fontFromScaleX, 708);
+OFFSET_ASSERT(itfChatMessageState, field_2c8, 712);
+OFFSET_ASSERT(itfChatMessageState, fontToScaleX, 716);
+OFFSET_ASSERT(itfChatMessageState, field_2d0, 720);
 OFFSET_ASSERT(itfChatMessageState, sendScaleX, 724);
 OFFSET_ASSERT(itfChatMessageState, sendScaleXY, 728);
 OFFSET_ASSERT(itfChatMessageState, sendScaleY, 736);
-OFFSET_ASSERT(itfChatMessageState, unk2e4, 740);
+OFFSET_ASSERT(itfChatMessageState, sendFromScaleX, 740);
+OFFSET_ASSERT(itfChatMessageState, field_2e8, 744);
+OFFSET_ASSERT(itfChatMessageState, sendToScaleX, 748);
+OFFSET_ASSERT(itfChatMessageState, field_2f0, 752);
 OFFSET_ASSERT(itfChatMessageState, waitFrames, 756);
 OFFSET_ASSERT(itfChatMessageState, phaseFrame, 760);
 OFFSET_ASSERT(itfChatMessageState, timeLeft, 764);
 OFFSET_ASSERT(itfChatMessageState, timeTotal, 768);
 OFFSET_ASSERT(itfChatMessageState, unk304, 772);
+OFFSET_ASSERT(itfChatMessageState, textWidth, 788);
+OFFSET_ASSERT(itfChatMessageState, field_318, 792);
 OFFSET_ASSERT(itfChatMessageState, maxWidth, 796);
 
 /// Size 0x18.
@@ -329,65 +363,95 @@ typedef struct itfChatParticleList_tag
 {
     u8 unk0[1056]; ///< 0x0
     u8 isActive; ///< 0x420
-    u8 unk421[51]; ///< 0x421
+    u8 unk421[3]; ///< 0x421
+    u8 activeWork[48]; ///< 0x424
     u8 isUsed; ///< 0x454
-    u8 unk455[51]; ///< 0x455
+    u8 unk455[3]; ///< 0x455
+    u8 usedWork[48]; ///< 0x458
     u8 isReady; ///< 0x488
-    u8 unk489[51]; ///< 0x489
+    u8 unk489[3]; ///< 0x489
+    u8 readyWork[48]; ///< 0x48C
     u8 isFree; ///< 0x4BC
-    u8 unk4bd[51]; ///< 0x4BD
+    u8 unk4bd[3]; ///< 0x4BD
+    u8 freeWork[48]; ///< 0x4C0
     u8 isLocked; ///< 0x4F0
-    u8 unk4f1[51]; ///< 0x4F1
+    u8 unk4f1[3]; ///< 0x4F1
+    u8 lockedWork[48]; ///< 0x4F4
     u8 isPlaying; ///< 0x524
-    u8 unk525[51]; ///< 0x525
+    u8 unk525[3]; ///< 0x525
+    u8 playingWork[48]; ///< 0x528
     u8 isPaused; ///< 0x558
-    u8 unk559[51]; ///< 0x559
+    u8 unk559[3]; ///< 0x559
+    u8 pausedWork[48]; ///< 0x55C
     u8 isLooping; ///< 0x58C
-    u8 unk58d[51]; ///< 0x58D
+    u8 unk58d[3]; ///< 0x58D
+    u8 loopingWork[48]; ///< 0x590
     u8 isHidden; ///< 0x5C0
-    u8 unk5c1[51]; ///< 0x5C1
+    u8 unk5c1[3]; ///< 0x5C1
+    u8 hiddenWork[48]; ///< 0x5C4
     u8 isDone; ///< 0x5F4
-    u8 unk5f5[51]; ///< 0x5F5
+    u8 unk5f5[3]; ///< 0x5F5
+    u8 doneWork[48]; ///< 0x5F8
     u8 isSpawned; ///< 0x628
-    u8 unk629[51]; ///< 0x629
+    u8 unk629[3]; ///< 0x629
+    u8 spawnedWork[48]; ///< 0x62C
     u8 isQueued; ///< 0x65C
-    u8 unk65d[51]; ///< 0x65D
+    u8 unk65d[3]; ///< 0x65D
+    u8 queuedWork[48]; ///< 0x660
     u8 isDirty; ///< 0x690
-    u8 unk691[51]; ///< 0x691
+    u8 unk691[3]; ///< 0x691
+    u8 dirtyWork[48]; ///< 0x694
     u8 isValid; ///< 0x6C4
-    u8 unk6c5[51]; ///< 0x6C5
+    u8 unk6c5[3]; ///< 0x6C5
+    u8 validWork[48]; ///< 0x6C8
     u8 isPending; ///< 0x6F8
-    u8 unk6f9[51]; ///< 0x6F9
+    u8 unk6f9[3]; ///< 0x6F9
+    u8 pendingWork[48]; ///< 0x6FC
     u8 isBusy; ///< 0x72C
-    u8 unk72d[51]; ///< 0x72D
+    u8 unk72d[3]; ///< 0x72D
+    u8 busyWork[48]; ///< 0x730
     u8 isStopped; ///< 0x760
-    u8 unk761[51]; ///< 0x761
+    u8 unk761[3]; ///< 0x761
+    u8 stoppedWork[48]; ///< 0x764
     u8 isFading; ///< 0x794
-    u8 unk795[51]; ///< 0x795
+    u8 unk795[3]; ///< 0x795
+    u8 fadingWork[48]; ///< 0x798
     u8 isEmitting; ///< 0x7C8
-    u8 unk7c9[51]; ///< 0x7C9
+    u8 unk7c9[3]; ///< 0x7C9
+    u8 emittingWork[48]; ///< 0x7CC
     u8 isDead; ///< 0x7FC
-    u8 unk7fd[51]; ///< 0x7FD
+    u8 unk7fd[3]; ///< 0x7FD
+    u8 deadWork[48]; ///< 0x800
     u8 isVisible; ///< 0x830
-    u8 unk831[51]; ///< 0x831
+    u8 unk831[3]; ///< 0x831
+    u8 visibleWork[48]; ///< 0x834
     u8 isFrozen; ///< 0x864
-    u8 unk865[51]; ///< 0x865
+    u8 unk865[3]; ///< 0x865
+    u8 frozenWork[48]; ///< 0x868
     u8 isSelected; ///< 0x898
-    u8 unk899[51]; ///< 0x899
+    u8 unk899[3]; ///< 0x899
+    u8 selectedWork[48]; ///< 0x89C
     u8 isTimed; ///< 0x8CC
-    u8 unk8cd[51]; ///< 0x8CD
+    u8 unk8cd[3]; ///< 0x8CD
+    u8 timedWork[48]; ///< 0x8D0
     u8 isRepeat; ///< 0x900
-    u8 unk901[51]; ///< 0x901
+    u8 unk901[3]; ///< 0x901
+    u8 repeatWork[48]; ///< 0x904
     u8 isOneShot; ///< 0x934
-    u8 unk935[51]; ///< 0x935
+    u8 unk935[3]; ///< 0x935
+    u8 oneShotWork[48]; ///< 0x938
     u8 isAttached; ///< 0x968
-    u8 unk969[51]; ///< 0x969
+    u8 unk969[3]; ///< 0x969
+    u8 attachedWork[48]; ///< 0x96C
     u8 isMuted; ///< 0x99C
-    u8 unk99d[51]; ///< 0x99D
+    u8 unk99d[3]; ///< 0x99D
+    u8 mutedWork[48]; ///< 0x9A0
     u8 isRecycled; ///< 0x9D0
-    u8 unk9d1[51]; ///< 0x9D1
+    u8 unk9d1[3]; ///< 0x9D1
+    u8 recycledWork[48]; ///< 0x9D4
     u8 isCulled; ///< 0xA04
-    u8 unka05[51]; ///< 0xA05
+    u8 unka05[3]; ///< 0xA05
+    u8 culledWork[48]; ///< 0xA08
     s16 listId; ///< 0xA38
     s16 count; ///< 0xA3A
     s32 spawnTimer; ///< 0xA3C
@@ -396,64 +460,94 @@ SIZE_ASSERT(itfChatParticleList, 2624);
 OFFSET_ASSERT(itfChatParticleList, unk0, 0);
 OFFSET_ASSERT(itfChatParticleList, isActive, 1056);
 OFFSET_ASSERT(itfChatParticleList, unk421, 1057);
+OFFSET_ASSERT(itfChatParticleList, activeWork, 1060);
 OFFSET_ASSERT(itfChatParticleList, isUsed, 1108);
 OFFSET_ASSERT(itfChatParticleList, unk455, 1109);
+OFFSET_ASSERT(itfChatParticleList, usedWork, 1112);
 OFFSET_ASSERT(itfChatParticleList, isReady, 1160);
 OFFSET_ASSERT(itfChatParticleList, unk489, 1161);
+OFFSET_ASSERT(itfChatParticleList, readyWork, 1164);
 OFFSET_ASSERT(itfChatParticleList, isFree, 1212);
 OFFSET_ASSERT(itfChatParticleList, unk4bd, 1213);
+OFFSET_ASSERT(itfChatParticleList, freeWork, 1216);
 OFFSET_ASSERT(itfChatParticleList, isLocked, 1264);
 OFFSET_ASSERT(itfChatParticleList, unk4f1, 1265);
+OFFSET_ASSERT(itfChatParticleList, lockedWork, 1268);
 OFFSET_ASSERT(itfChatParticleList, isPlaying, 1316);
 OFFSET_ASSERT(itfChatParticleList, unk525, 1317);
+OFFSET_ASSERT(itfChatParticleList, playingWork, 1320);
 OFFSET_ASSERT(itfChatParticleList, isPaused, 1368);
 OFFSET_ASSERT(itfChatParticleList, unk559, 1369);
+OFFSET_ASSERT(itfChatParticleList, pausedWork, 1372);
 OFFSET_ASSERT(itfChatParticleList, isLooping, 1420);
 OFFSET_ASSERT(itfChatParticleList, unk58d, 1421);
+OFFSET_ASSERT(itfChatParticleList, loopingWork, 1424);
 OFFSET_ASSERT(itfChatParticleList, isHidden, 1472);
 OFFSET_ASSERT(itfChatParticleList, unk5c1, 1473);
+OFFSET_ASSERT(itfChatParticleList, hiddenWork, 1476);
 OFFSET_ASSERT(itfChatParticleList, isDone, 1524);
 OFFSET_ASSERT(itfChatParticleList, unk5f5, 1525);
+OFFSET_ASSERT(itfChatParticleList, doneWork, 1528);
 OFFSET_ASSERT(itfChatParticleList, isSpawned, 1576);
 OFFSET_ASSERT(itfChatParticleList, unk629, 1577);
+OFFSET_ASSERT(itfChatParticleList, spawnedWork, 1580);
 OFFSET_ASSERT(itfChatParticleList, isQueued, 1628);
 OFFSET_ASSERT(itfChatParticleList, unk65d, 1629);
+OFFSET_ASSERT(itfChatParticleList, queuedWork, 1632);
 OFFSET_ASSERT(itfChatParticleList, isDirty, 1680);
 OFFSET_ASSERT(itfChatParticleList, unk691, 1681);
+OFFSET_ASSERT(itfChatParticleList, dirtyWork, 1684);
 OFFSET_ASSERT(itfChatParticleList, isValid, 1732);
 OFFSET_ASSERT(itfChatParticleList, unk6c5, 1733);
+OFFSET_ASSERT(itfChatParticleList, validWork, 1736);
 OFFSET_ASSERT(itfChatParticleList, isPending, 1784);
 OFFSET_ASSERT(itfChatParticleList, unk6f9, 1785);
+OFFSET_ASSERT(itfChatParticleList, pendingWork, 1788);
 OFFSET_ASSERT(itfChatParticleList, isBusy, 1836);
 OFFSET_ASSERT(itfChatParticleList, unk72d, 1837);
+OFFSET_ASSERT(itfChatParticleList, busyWork, 1840);
 OFFSET_ASSERT(itfChatParticleList, isStopped, 1888);
 OFFSET_ASSERT(itfChatParticleList, unk761, 1889);
+OFFSET_ASSERT(itfChatParticleList, stoppedWork, 1892);
 OFFSET_ASSERT(itfChatParticleList, isFading, 1940);
 OFFSET_ASSERT(itfChatParticleList, unk795, 1941);
+OFFSET_ASSERT(itfChatParticleList, fadingWork, 1944);
 OFFSET_ASSERT(itfChatParticleList, isEmitting, 1992);
 OFFSET_ASSERT(itfChatParticleList, unk7c9, 1993);
+OFFSET_ASSERT(itfChatParticleList, emittingWork, 1996);
 OFFSET_ASSERT(itfChatParticleList, isDead, 2044);
 OFFSET_ASSERT(itfChatParticleList, unk7fd, 2045);
+OFFSET_ASSERT(itfChatParticleList, deadWork, 2048);
 OFFSET_ASSERT(itfChatParticleList, isVisible, 2096);
 OFFSET_ASSERT(itfChatParticleList, unk831, 2097);
+OFFSET_ASSERT(itfChatParticleList, visibleWork, 2100);
 OFFSET_ASSERT(itfChatParticleList, isFrozen, 2148);
 OFFSET_ASSERT(itfChatParticleList, unk865, 2149);
+OFFSET_ASSERT(itfChatParticleList, frozenWork, 2152);
 OFFSET_ASSERT(itfChatParticleList, isSelected, 2200);
 OFFSET_ASSERT(itfChatParticleList, unk899, 2201);
+OFFSET_ASSERT(itfChatParticleList, selectedWork, 2204);
 OFFSET_ASSERT(itfChatParticleList, isTimed, 2252);
 OFFSET_ASSERT(itfChatParticleList, unk8cd, 2253);
+OFFSET_ASSERT(itfChatParticleList, timedWork, 2256);
 OFFSET_ASSERT(itfChatParticleList, isRepeat, 2304);
 OFFSET_ASSERT(itfChatParticleList, unk901, 2305);
+OFFSET_ASSERT(itfChatParticleList, repeatWork, 2308);
 OFFSET_ASSERT(itfChatParticleList, isOneShot, 2356);
 OFFSET_ASSERT(itfChatParticleList, unk935, 2357);
+OFFSET_ASSERT(itfChatParticleList, oneShotWork, 2360);
 OFFSET_ASSERT(itfChatParticleList, isAttached, 2408);
 OFFSET_ASSERT(itfChatParticleList, unk969, 2409);
+OFFSET_ASSERT(itfChatParticleList, attachedWork, 2412);
 OFFSET_ASSERT(itfChatParticleList, isMuted, 2460);
 OFFSET_ASSERT(itfChatParticleList, unk99d, 2461);
+OFFSET_ASSERT(itfChatParticleList, mutedWork, 2464);
 OFFSET_ASSERT(itfChatParticleList, isRecycled, 2512);
 OFFSET_ASSERT(itfChatParticleList, unk9d1, 2513);
+OFFSET_ASSERT(itfChatParticleList, recycledWork, 2516);
 OFFSET_ASSERT(itfChatParticleList, isCulled, 2564);
 OFFSET_ASSERT(itfChatParticleList, unka05, 2565);
+OFFSET_ASSERT(itfChatParticleList, culledWork, 2568);
 OFFSET_ASSERT(itfChatParticleList, listId, 2616);
 OFFSET_ASSERT(itfChatParticleList, count, 2618);
 OFFSET_ASSERT(itfChatParticleList, spawnTimer, 2620);
@@ -529,7 +623,7 @@ u32 *itfChatPadInit(itfChatPad *a0);
 s64 itfChatPadBindButtons(void *a1);
 s64 itfChatCreate(void);
 s32 itfChatProc(s32 msg, ilist_s *pList, iitem_s *pItem, void *pExtra);
-s64 itfChatListItemCallback(s32 a1, s64 a1_, iitem_s *a3);
+s64 itfChatListItemCallback(s32 a1, s64 a2, iitem_s *a3);
 s64 itfChatBubbleUpdate(itfChat_s *a0, s32 a1, s32 a2, u32 a3, s32 a4, s64 a5);
 iitem_s *itfChatMessageCheckRepeat(itfChat_s *pChat, u32 msgID, u32 msgNo, u32 page);
 char itfChatDrawCheck(void);
@@ -539,11 +633,11 @@ s64 itfChatSetEntryId(s64 a0, s64 a1, itfChatEntry *a2);
 s64 itfChatLoadPhotoTexture(s64 a0, s64 a1, itfChatEntry *a2);
 void itfChatBubbleRandomShake(itfChatBubbleWork *a0);
 iitem_s *itfChatBubbleUpdateRear(itfChat_s *a1);
-s64 itfChatUpdateBubbles(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
-itfChatMessageState *itfChatMessageUpdate(itfChat_s *a1, s32 a1_, u32 a3, u32 a4, void *a5);
+s32 itfChatUpdateBubbles(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
+itfChatMessageState *itfChatMessageUpdate(itfChat_s *a1, s32 a2, u32 a3, u32 a4, void *a5);
 void itfChatMessageCreate(itfChatMessageCreateWork *a0, u32 a1);
 void itfChatClear(itfChat_s *pChat);
-s64 itfChatGetEnabledIdList(u16 *a1);
+s32 itfChatGetEnabledIdList(u16 *a1);
 s32 itfChatDrawCallEvent(u32 event);
 u32 itfChatDrawGetState(void);
 gfdTask *itfChatDrawConsumeFlag(gfdTask *a0);
@@ -555,7 +649,7 @@ gfdTask *itfChatDrawPolyRender(u32 a0, f32 a1);
 gfdTask *itfChatDrawGetPolyParam(itfChatPos *a0, u32 *a1);
 void itfChatEffectSetState(itfChatEffectStateView *a0, char a1);
 void itfChatSetEffectType(itfChatItemState *a0, char a1);
-s64 itfChatUpdateEffect(itfChatItemPlayback *a0);
+s32 itfChatUpdateEffect(itfChatItemPlayback *a0);
 void itfChatDrawGlyph(itfChatItemPlayback *a0, s16 a1, u16 a2, f32 a3, f64 a4, long double a5, f32 a6, long double a7, f32 a8);
 s64 itfChatDrawCalc(gfdTask *a0, long double a1);
 void **itfChatDrawRelease(gfdTask *a0);

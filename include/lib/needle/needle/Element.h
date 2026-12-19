@@ -227,4 +227,4 @@ OFFSET_ASSERT(needleDocumentInit, poolMax, 608);
 OFFSET_ASSERT(needleDocumentInit, unk264, 612);
 OFFSET_ASSERT(needleDocumentInit, poolNum, 636);
 
-namespace hh { namespace needle { s64 ScannerLoadBuffer(needleScanner *a0, unsigned char *a1, long a2); } }
+namespace hh { namespace needle { s32 ScannerLoadBuffer(needleScanner *a0, u8 *a1, s64 a2); } }

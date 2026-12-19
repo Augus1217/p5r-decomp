@@ -9,7 +9,7 @@ extern "C" {
 gfdTask *kosakaBoneTest(void *data);
 s64 cmbChallengeBattleUpdate(gfdTask *a1);
 s64 cmbChallengeBattleTaskFinish(gfdTask *a0);
-s64 cmbChallengeBattleIsFinished(void);
+s32 cmbChallengeBattleIsFinished(void);
 void cmbChallengeBattleRequestEnd(void);
 #ifdef __cplusplus
 }

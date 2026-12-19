@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/bullet/bltConvexConcaveCollisionAlgorithm.h"
+#include "app/bullet/bltConvexConcaveCollisionAlgorithm_types.h"
 #include "lib/bullet/BulletCollision/CollisionShapes/btConeShape.h"
 
 /// Size 0x40.
@@ -27,8 +27,8 @@ public:
     btConvexInternalShape base; ///< 0x0
 
     long double localGetSupportingVertexWithoutMargin(btVector3 const&a0) const;
-    s64 batchedUnitVectorGetSupportingVertexWithoutMargin(btVector3 const*a0, btVector3 *a1, int a2) const;
-    f32 calculateLocalInertia(float a0, btVector3 &a1) const;
+    s64 batchedUnitVectorGetSupportingVertexWithoutMargin(btVector3 const*a0, btVector3 *a1, s32 a2) const;
+    f32 calculateLocalInertia(f32 a0, btVector3 &a1) const;
     ~btPolyhedralConvexShape();
 };
 SIZE_ASSERT(btPolyhedralConvexShape, 64);

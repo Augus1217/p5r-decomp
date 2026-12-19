@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 
 /// Size 0x20.
 typedef struct gfdEPLPolygonTrackAssetSlot_tag
@@ -32,13 +33,17 @@ typedef struct gfdEPLPolygonTrackSetup_tag
 {
     s32 flags; ///< 0x0
     s32 count; ///< 0x4
-    u8 unk8[292]; ///< 0x8
+    u8 unk8[108]; ///< 0x8
+    gfdCurve4 curve; ///< 0x74
+    u8 unkd8[84]; ///< 0xD8
     s32 numPoint; ///< 0x12C
 } gfdEPLPolygonTrackSetup;
 SIZE_ASSERT(gfdEPLPolygonTrackSetup, 304);
 OFFSET_ASSERT(gfdEPLPolygonTrackSetup, flags, 0);
 OFFSET_ASSERT(gfdEPLPolygonTrackSetup, count, 4);
 OFFSET_ASSERT(gfdEPLPolygonTrackSetup, unk8, 8);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, curve, 116);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, unkd8, 216);
 OFFSET_ASSERT(gfdEPLPolygonTrackSetup, numPoint, 300);
 
 /// Size 0x438.
@@ -209,7 +214,7 @@ OFFSET_ASSERT(gfdEPLRibbonParam, mode, 452);
 extern "C" {
 #endif
 gfdEPLPolygonTrack *gfdEPLPolygonTrackCreate(u32 type, void *pParams);
-gfdEPLPolygonTrackState *gfdEPLPolygonTrackAlloc(u32 a1, gfdEPLPolygonTrackSetup *a1_);
+gfdEPLPolygonTrackState *gfdEPLPolygonTrackAlloc(u32 a1, gfdEPLPolygonTrackSetup *a2);
 void gfdEPLPolygonTrackRelease(gfdEPLPolygonTrack *pPolyTrack);
 gfdEPLPolygonTrack *gfdEPLPolygonTrackClone(gfdEPLPolygonTrack *pSrc);
 void gfdEPLPolygonTrackUpdate(gfdEPLPolygonTrack *pPolyTrack, f32 deltaTime);

@@ -247,8 +247,8 @@ u32 *shdSelectDeleteThis(void *a1);
 #endif
 u32 *shdSelectLoadHelpButtons(shdSelectMenu *a0);
 s64 shdSelectCalcItemUv(u64 a0, gfdTask *a1, u64 a2, shdSelectUvQuad *a3);
-s64 shdGenericSelectGetSubIndex(void);
-s64 shdGenericSelectGetIndex(void);
+s32 shdGenericSelectGetSubIndex(void);
+s32 shdGenericSelectGetIndex(void);
 f32 *shdSelectSetRectFromSprite(f32 *result, s32 a1, void **a3);
 u32 *shdSelectGenericInit(shdSelectGeneric *a0, shdSelectGenericParam *a1);
 s64 shdSelectGenericSetCursor(shdSelectGeneric *a0, s64 a1, s64 a2);

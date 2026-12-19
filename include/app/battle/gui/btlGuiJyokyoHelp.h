@@ -23,10 +23,10 @@ public:
 
     virtual ~JyokyoHelp();
     void Create(void *a0);
-    void Request(unsigned short genus, unsigned short id, unsigned int msgNo, unsigned int var1, unsigned int var2, float renderTime, float delayTime, char override, unsigned int flags);
+    void Request(u16 genus, u16 id, u32 msgNo, u32 var1, u32 var2, f32 renderTime, f32 delayTime, char override, u32 flags);
     void Cancel();
     u32 GetCurrentNo() const;
-    void Update(btl::Package *pkg, float deltaTime);
+    void Update(btl::Package *pkg, f32 deltaTime);
 };
 } }
 SIZE_ASSERT(btl::GUI::JyokyoHelp, 64);

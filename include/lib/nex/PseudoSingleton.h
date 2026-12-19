@@ -16,8 +16,8 @@ public:
     u8 m_unk19[7]; ///< 0x19
 
     ~PseudoSingleton();
-    PseudoSingleton(unsigned int a0);
-    s64 SetContextIfRequired(unsigned int a0);
+    PseudoSingleton(u32 a0);
+    s64 SetContextIfRequired(u32 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::PseudoSingleton, 32);

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "target/core/src/utility/gfdName.h"
 
 /// Size 0x50.
 typedef struct fldAreaWork_tag
@@ -35,12 +36,16 @@ OFFSET_ASSERT(fldHoldWork, pState, 72);
 typedef struct fldLightContext_tag
 {
     s64 pWorkSaved; ///< 0x0
-    u8 unk8[64]; ///< 0x8
+    u8 unk8[8]; ///< 0x8
+    gfdName name; ///< 0x10
+    u8 unk28[32]; ///< 0x28
     s64 pWork; ///< 0x48
 } fldLightContext;
 SIZE_ASSERT(fldLightContext, 80);
 OFFSET_ASSERT(fldLightContext, pWorkSaved, 0);
 OFFSET_ASSERT(fldLightContext, unk8, 8);
+OFFSET_ASSERT(fldLightContext, name, 16);
+OFFSET_ASSERT(fldLightContext, unk28, 40);
 OFFSET_ASSERT(fldLightContext, pWork, 72);
 
 /// Size 0x50.
@@ -88,13 +93,15 @@ typedef struct fldRainParticleTask_tag
 {
     u32 gridX; ///< 0x0
     u32 gridY; ///< 0x4
-    u8 unk8[8]; ///< 0x8
+    s32 flags; ///< 0x8
+    u8 unkc[4]; ///< 0xC
     s64 pBounds; ///< 0x10
 } fldRainParticleTask;
 SIZE_ASSERT(fldRainParticleTask, 24);
 OFFSET_ASSERT(fldRainParticleTask, gridX, 0);
 OFFSET_ASSERT(fldRainParticleTask, gridY, 4);
-OFFSET_ASSERT(fldRainParticleTask, unk8, 8);
+OFFSET_ASSERT(fldRainParticleTask, flags, 8);
+OFFSET_ASSERT(fldRainParticleTask, unkc, 12);
 OFFSET_ASSERT(fldRainParticleTask, pBounds, 16);
 
 /// Size 0x50.
@@ -185,9 +192,9 @@ s64 fldProcSetSaveLock(fldHoldWork *a0, char a1);
 s64 fldProcSetMenuEnable(fldMenuEnableWork *a0, char a1);
 void fldProcUpdateRain(fldProcRainWork *a0);
 void fldRainUpdate(fldRainParticleTask *a0);
-s64 fldProcParsePakEntries(gfdTask *a1);
-s64 fldSnowTaskCreate(gfdTask *a1, fldNpcList_t *a1_);
-s64 fldEnvTaskUpdate(gfdTask *a1, f32 a1_);
+s32 fldProcParsePakEntries(gfdTask *a1);
+s64 fldSnowTaskCreate(gfdTask *a1, fldNpcList_t *a2);
+s64 fldEnvTaskUpdate(gfdTask *a1, f32 a2);
 s64 fldRainDrawBatch(fldLightContext *a0);
 s64 fldProcFreeWork(gfdTask *a0);
 void fldProcSetSyncSlot(gfdTask *a0, s32 a1, fldSyncData *a2);
@@ -196,7 +203,7 @@ s64 fldProcSetSaveHold(fldSaveHoldWork *a0, char a1);
 s64 fldProcSetMenuFlag(fldMenuSubWork *a0, char a1);
 void fldSnowUpdateTask(fldSnowTask *a0);
 s64 fldSnowUpdate(s64 a1);
-s64 fldHeatIslandTaskCreate(gfdTask *a1, fldNpcList_t *a1_);
+s64 fldHeatIslandTaskCreate(gfdTask *a1, fldNpcList_t *a2);
 s64 fldWeatherEffectTaskUpdate(gfdTask *a1);
 s64 fldHeatIslandTaskDestroy(gfdTask *a0);
 bool fldProcCheckNotHeatIsland(fldAreaWork *a0);

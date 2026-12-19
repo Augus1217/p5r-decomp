@@ -40,7 +40,7 @@ s64 fclScript_CALL_WANTED_EXP_PANEL(void);
 s64 fclScript_CALL_WANTED_EXP_NO_WAIT(void);
 s64 fclScript_CALL_WANTED_EXP_BATTLE(void);
 s64 fclScript_CALL_WANTED_EXP_LEVELUP(void);
-s64 sndPersonaLevelUpSelect(sndPersonaLevelUpWork *a0);
+s32 sndPersonaLevelUpSelect(sndPersonaLevelUpWork *a0);
 void sndPersonaLevelUpDraw(s64 a0, sndPersonaLevelUpDrawWork *a1);
 #ifdef __cplusplus
 }

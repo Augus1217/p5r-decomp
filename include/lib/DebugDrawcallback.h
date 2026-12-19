@@ -8,8 +8,8 @@ class DebugDrawcallback
 {
 public:
     virtual ~DebugDrawcallback();
-    virtual s64 processTriangle(btVector3 *a0, int a1, int a2);
-    virtual s64 internalProcessTriangleIndex(btVector3 *a0, int a1, int a2);
+    virtual s64 processTriangle(btVector3 *a0, s32 a1, s32 a2);
+    virtual s64 internalProcessTriangleIndex(btVector3 *a0, s32 a1, s32 a2);
 };
 SIZE_ASSERT(DebugDrawcallback, 8);
 
@@ -66,7 +66,8 @@ typedef struct bulletIndexBuffer_tag
     u8 unkc[4]; ///< 0xC
     bulletIndexBuffer *pPrimary; ///< 0x10
     s8 isGrown; ///< 0x18
-    u8 unk19[15]; ///< 0x19
+    u8 unk19[7]; ///< 0x19
+    s64 pIndexData; ///< 0x20
     s32 hashMax; ///< 0x28
     u8 unk2c[4]; ///< 0x2C
     bulletIndexBuffer *pSecondary; ///< 0x30
@@ -83,6 +84,7 @@ OFFSET_ASSERT(bulletIndexBuffer, unkc, 12);
 OFFSET_ASSERT(bulletIndexBuffer, pPrimary, 16);
 OFFSET_ASSERT(bulletIndexBuffer, isGrown, 24);
 OFFSET_ASSERT(bulletIndexBuffer, unk19, 25);
+OFFSET_ASSERT(bulletIndexBuffer, pIndexData, 32);
 OFFSET_ASSERT(bulletIndexBuffer, hashMax, 40);
 OFFSET_ASSERT(bulletIndexBuffer, unk2c, 44);
 OFFSET_ASSERT(bulletIndexBuffer, pSecondary, 48);

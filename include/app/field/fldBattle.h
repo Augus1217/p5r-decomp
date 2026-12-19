@@ -65,17 +65,17 @@ __n128 fldBattleCopyFlagBlock(fldBattleFlagHost *a0, s64 a1);
 void fldBattleSetFlagBit(fldBattleFlagHost *a0, char a1);
 void fldBattleSetAtkFlag(fldBattleFlagTarget *a0);
 void fldBattleSetLockFlag(fldBattleFlagHost *a0, char a1);
-s64 fldBattleSetEndFlag(fldBattleState *a0);
+s32 fldBattleSetEndFlag(fldBattleState *a0);
 gfdTask *fldBtlEndEffCreate(u8 *a1);
 s64 swapScene(fldBattleFlagHost *a0, long double a1);
 void fldBtlEndEffShutdown(gfdTask *id);
 void fldBtlEndEffStart(void);
 char fldBtlEndEffCheckReady(void);
-s64 fldLocalSetupWaitUpdate(gfdTask *a0, u64 a1);
+s32 fldLocalSetupWaitUpdate(gfdTask *a0, u64 a1);
 s64 btlGetFieldInfoValue(void);
 s64 btlEncountGetInfoField10(void);
 s64 btlEncountGetInfoField11(void);
-s64 btlEncountGetInfoField11Copy(void);
+s32 btlEncountGetInfoField11Copy(void);
 s64 btlEncountGetInfoField12(void);
 #ifdef __cplusplus
 }

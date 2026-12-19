@@ -64,4 +64,4 @@ OFFSET_ASSERT(nn::nex::DataStoreReqGetInfo, m_unk48, 72);
 OFFSET_ASSERT(nn::nex::DataStoreReqGetInfo, m_pItems, 88);
 OFFSET_ASSERT(nn::nex::DataStoreReqGetInfo, m_pItemsEnd, 96);
 
-namespace nn { namespace nex { namespace DataStoreClient { s64 GetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a1, nn::nex::DataStoreRatingInfo *a2, unsigned long a3); } } }
+namespace nn { namespace nex { namespace DataStoreClient { s64 GetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a1, nn::nex::DataStoreRatingInfo *a2, u64 a3); } } }

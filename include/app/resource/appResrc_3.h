@@ -6,13 +6,13 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 appResrcIsNoMovie(void);
-s64 appResrcIsMcaFullBody(void);
-s64 appResrcIsMcaUpperBody(void);
+s32 appResrcIsNoMovie(void);
+s32 appResrcIsMcaFullBody(void);
+s32 appResrcIsMcaUpperBody(void);
 s64 appResrcIsMcaLowerBody(void);
 s64 appResrcIsMcaHair(void);
-s64 appResrcIsMcaFace(void);
-s64 appResrcIsMcaCostume(void);
+s32 appResrcIsMcaFace(void);
+s32 appResrcIsMcaCostume(void);
 void appResrcIdleUpdate(void);
 u32 appResrcCheckAnyInput(void);
 f64 fldEmyBaseTimerUpdateInput(void);

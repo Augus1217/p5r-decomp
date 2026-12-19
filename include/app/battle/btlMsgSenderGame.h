@@ -16,7 +16,7 @@ public:
     void NotifyDone();
     void NotifyCamera();
     void NotifyPrepare();
-    void NotifyIndexed(long a0);
+    void NotifyIndexed(s64 a0);
     void NotifyEnd();
     void NotifyResult();
     void Execute(btl::Package *a0);

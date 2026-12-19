@@ -220,7 +220,8 @@ OFFSET_ASSERT(fldBGObjSchCtx, pParam, 1688);
 typedef struct fldBGObjSchResult_tag
 {
     s32 state; ///< 0x0
-    u8 unk4[6]; ///< 0x4
+    u8 unk4[4]; ///< 0x4
+    s16 choiceId; ///< 0x8
     s8 subIdA; ///< 0xA
     s8 subIdB; ///< 0xB
     u8 unkc[4]; ///< 0xC
@@ -228,6 +229,7 @@ typedef struct fldBGObjSchResult_tag
 SIZE_ASSERT(fldBGObjSchResult, 16);
 OFFSET_ASSERT(fldBGObjSchResult, state, 0);
 OFFSET_ASSERT(fldBGObjSchResult, unk4, 4);
+OFFSET_ASSERT(fldBGObjSchResult, choiceId, 8);
 OFFSET_ASSERT(fldBGObjSchResult, subIdA, 10);
 OFFSET_ASSERT(fldBGObjSchResult, subIdB, 11);
 OFFSET_ASSERT(fldBGObjSchResult, unkc, 12);
@@ -507,7 +509,9 @@ typedef struct fldLocalMapWork_tag
     s16 itemId; ///< 0x1FE
     u8 unk200[16]; ///< 0x200
     appResrcUnit *pResUnit; ///< 0x210
-    u8 unk218[1048]; ///< 0x218
+    u8 unk218[832]; ///< 0x218
+    u8 entryBuf[64]; ///< 0x558
+    u8 unk598[152]; ///< 0x598
     s64 extra; ///< 0x630
 } fldLocalMapWork;
 SIZE_ASSERT(fldLocalMapWork, 1592);
@@ -521,6 +525,8 @@ OFFSET_ASSERT(fldLocalMapWork, itemId, 510);
 OFFSET_ASSERT(fldLocalMapWork, unk200, 512);
 OFFSET_ASSERT(fldLocalMapWork, pResUnit, 528);
 OFFSET_ASSERT(fldLocalMapWork, unk218, 536);
+OFFSET_ASSERT(fldLocalMapWork, entryBuf, 1368);
+OFFSET_ASSERT(fldLocalMapWork, unk598, 1432);
 OFFSET_ASSERT(fldLocalMapWork, extra, 1584);
 
 /// Size 0x50.
@@ -540,61 +546,61 @@ void fldBGObjCtrlInit(fldBGObjInitArg *a0);
 void fldBGObjReleaseRes(fldBGObjResHolder *a0);
 s64 fldBGObjCtrlRelease(fldBGObjCtrl_t *ctrl);
 s64 fldBGObjCtrlTaskUpdate(gfdTask *a0, f32 a1);
-void fldBGObjCtrlUpdate(void *a1, f32 a1_);
+void fldBGObjCtrlUpdate(void *a1, f32 a2);
 s64 fldBGObjUpdateMain(gfdTask *a0, long double a1);
-void fldBGObjUpdateSlide(s64 a1, s64 a1_, f32 a3);
+void fldBGObjUpdateSlide(s64 a1, s64 a2, f32 a3);
 s64 searchLightUpdate(fldBGObjBase *a0, long double a1);
 void fldBGObjCtrlPostUpdate(gfdTask *id, f32 deltaTime);
-fldBGObjDoorOpenStart_ret_t *fldBGObjDoorOpenStart(gfdTask *a1, appResrcUnit *a1_);
-fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask *a1, appResrcUnit *a1_);
-fldBGObjDoorOpenFadeStart_ret_t *fldBGObjDoorOpenFadeStart(gfdTask *a1, appResrcUnit *a1_);
-s64 fldBGObjGetDoorFlag(fldBGObjDoorWork *a0);
+fldBGObjDoorOpenStart_ret_t *fldBGObjDoorOpenStart(gfdTask *a1, appResrcUnit *a2);
+fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask *a1, appResrcUnit *a2);
+fldBGObjDoorOpenFadeStart_ret_t *fldBGObjDoorOpenFadeStart(gfdTask *a1, appResrcUnit *a2);
+s32 fldBGObjGetDoorFlag(fldBGObjDoorWork *a0);
 void fldBGObjSetDoorOpened(gfdTask *id, u32 uid);
 void fldBGObjSetDoorClose(gfdTask *id, u32 uid);
 s64 fldBGObjSearchUpdate(gfdTask *a0);
 s64 fldBGObjSetHitFlag(gfdTask *result, s32 a1, char a3);
-bool fldBGObjCheckHitEnable(gfdTask *a1, s32 a1_);
+bool fldBGObjCheckHitEnable(gfdTask *a1, s32 a2);
 s64 fldBGObjCheckDoorSelect(appResrcUnit *a0, appResrcUnit *a1, u64 a2);
-fldBGObjOrdDoorOpenStart_ret_t *fldBGObjOrdDoorOpenStart(gfdTask *a1, appResrcUnit *a1_);
-fldBGObj_A6F310_ret_t *fldBGObjStartDoorOpenArg(gfdTask *a1, s64 a1_, s16 a3, s16 a4);
-fldBGObj_A6F420_ret_t *fldBGObjStartDoorOpen(gfdTask *a1, s64 a1_);
+fldBGObjOrdDoorOpenStart_ret_t *fldBGObjOrdDoorOpenStart(gfdTask *a1, appResrcUnit *a2);
+fldBGObj_A6F310_ret_t *fldBGObjStartDoorOpenArg(gfdTask *a1, s64 a2, s16 a3, s16 a4);
+fldBGObj_A6F420_ret_t *fldBGObjStartDoorOpen(gfdTask *a1, s64 a2);
 fldBGObj_A6F500_ret_t *fldBGObjStartDoorOpenImd(gfdTask *a1);
 bool fldBGObjIsFixedKind(u64 *id);
-s64 fldBGObjSelectTBoxItem(fldBGObjTBoxInfo *a0);
+s32 fldBGObjSelectTBoxItem(fldBGObjTBoxInfo *a0);
 gfdTask *fldBGObjTBoxOpenStart(gfdTask *id, appResrcUnit *pRes);
-gfdTask *fldBGObjStartTBoxOpen(gfdTask *a1, s64 a1_);
-gfdTask *fldBGObjStartTBoxOpenSub(gfdTask *a1, s64 a1_);
-gfdTask *fldBGObjStartTBoxOpenAlt(gfdTask *a1, s64 a1_);
+gfdTask *fldBGObjStartTBoxOpen(gfdTask *a1, s64 a2);
+gfdTask *fldBGObjStartTBoxOpenSub(gfdTask *a1, s64 a2);
+gfdTask *fldBGObjStartTBoxOpenAlt(gfdTask *a1, s64 a2);
 s64 fldBGObjTBoxUpdateResult(gfdTask *a1);
-s64 fldBGObjTBoxGet(fldBGObjTBoxWork *a0, fldBGObjTBoxInfo *a1);
-__n128 fldBGObjSchItemGet(gfdTask *a1, s64 a1_, s64 a3, s64 a4);
+s32 fldBGObjTBoxGet(fldBGObjTBoxWork *a0, fldBGObjTBoxInfo *a1);
+__n128 fldBGObjSchItemGet(gfdTask *a1, s64 a2, s64 a3, s64 a4);
 void fldBGObjSetTBoxItem(fldLocalMapWork *a0, fldBGObjTBoxInfo *a1, u32 a2, u16 a3, char a4);
-s64 fldBGObjSchRollItems(gfdTask *a1, s64 a1_, u32 a3, u32 a4, u32 a5);
-s64 fldBGObjGetSchObjEnemy(gfdTask *a1, fldBGObjSchResult *a1_);
+s32 fldBGObjSchRollItems(gfdTask *a1, s64 a2, u32 a3, u32 a4, u32 a5);
+s64 fldBGObjGetSchObjEnemy(gfdTask *a1, fldBGObjSchResult *a2);
 void fldBGObjSetSchParam(s64 a0, fldBGObjSchSetupArg *a1, s16 a2, s32 a3, u32 *a4);
-s64 fldBGObjGetSchObjCoin(gfdTask *a1, u32 *a1_);
+s64 fldBGObjGetSchObjCoin(gfdTask *a1, u32 *a2);
 u16 *fldBGObjGetSchFixItem(fldBGObjFixItem *a0, u32 a1);
 void fldBGObjSetFixItem(fldBGObjFixItem *a0, u16 a1, s32 a2, char a3);
 bool fldBGObjIsTBox(u64 *obj);
-s64 fldBGObjCalcDoorPose(gfdTask *a0, appResrcUnit *a1, _VmathVector3 *a2, f32 *a3, char a4);
+s32 fldBGObjCalcDoorPose(gfdTask *a0, appResrcUnit *a1, _VmathVector3 *a2, f32 *a3, char a4);
 void fldBGObjFridgeOpenStart(gfdTask *id, appResrcUnit *pRes);
 s64 fldBGObjFridgeUpdate(gfdTask *id, long double deltaTime);
 void fldBGObjFridgeShutdown(gfdTask *id);
-s64 fldBGObjFridgeCheckOpenEnd(gfdTask *a1);
-s64 fldBGObjFridgeCloseStart(gfdTask *a1, char a1_);
-s64 fldBGObjFridgeCheckCloseEnd(gfdTask *a1);
+s32 fldBGObjFridgeCheckOpenEnd(gfdTask *a1);
+s64 fldBGObjFridgeCloseStart(gfdTask *a1, char a2);
+s32 fldBGObjFridgeCheckCloseEnd(gfdTask *a1);
 fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask *a1);
 gfdTask *fldBGObjButtonPushStart(gfdTask *a0, appResrcUnit *a1);
-gfdTask *fldBGObjSwitchOffStart(gfdTask *a1, s64 a1_);
-gfdTask *fldBGObjSwitchFailureStart(gfdTask *a1, s64 a1_);
-gfdTask *fldBGObjElevatorStart(gfdTask *a1, s64 a1_, s32 a3);
-gfdTask *fldBGObjOverturnTagStart(gfdTask *a1, s64 a1_);
-gfdTask *fldBGObjBreakWallStart(gfdTask *a1, s64 a1_);
+gfdTask *fldBGObjSwitchOffStart(gfdTask *a1, s64 a2);
+gfdTask *fldBGObjSwitchFailureStart(gfdTask *a1, s64 a2);
+gfdTask *fldBGObjElevatorStart(gfdTask *a1, s64 a2, s32 a3);
+gfdTask *fldBGObjOverturnTagStart(gfdTask *a1, s64 a2);
+gfdTask *fldBGObjBreakWallStart(gfdTask *a1, s64 a2);
 s64 fldBGObjStateUpdate(gfdTask *a1);
 s64 fldBGObjCtrlRelease_0(gfdTask *a0);
 s64 fldBGObjCheckHit(gfdTask *a0);
 s64 fldBGObjPitfallStart(gfdTask *a0, sub_FB7E00_ret_t_8_t *arg);
-s64 fldBGObjPitfallUpdate(gfdTask *a1, long double a1_);
+s64 fldBGObjPitfallUpdate(gfdTask *a1, long double a2);
 s64 fldBGObjFreeWorkData(gfdTask *a0);
 fldBgObj *fldBGObjSirenEnvAnimStart(gfdTask *a0, appResrcUnit *a1);
 s64 fldBGObjSirenEnvAnimUpdate(gfdTask *a1);
@@ -606,35 +612,35 @@ s64 fldBGObjUpdateSound(fldBGObjSoundCtx *a0, _VmathVector3 *a1);
 u64 fldBGObjAnimApplyList(fldBGObjAnimTask *a0);
 s64 fldBGObjAnimSetFirst(void);
 void fldBGObjSetFlagBit(fldBGObjRef *a0, char a1);
-s64 fldBGObjGetFlagBit(fldBGObjRef *a0, char a1);
-s64 fldBGObjRareSmnCtrl(gfdTask *a1, s32 *a1_);
-s64 fldBGObjPanelSE(gfdTask *a1, s64 a1_, s64 a3);
-s64 fldBGObjNoticeCheck(gfdTask *a1, u32 *a1_);
+s32 fldBGObjGetFlagBit(fldBGObjRef *a0, char a1);
+s64 fldBGObjRareSmnCtrl(gfdTask *a1, s32 *a2);
+s64 fldBGObjPanelSE(gfdTask *a1, s64 a2, s64 a3);
+s64 fldBGObjNoticeCheck(gfdTask *a1, u32 *a2);
 s64 fldBGObjReqSearchObject(gfdTask *result, char a1);
-s64 fldBGObjIsActive(fldBGObjCtx *a0);
+s32 fldBGObjIsActive(fldBGObjCtx *a0);
 void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag);
 f32 fldBGObjGetSearchRatio(gfdTask *a1);
 s64 clearCPosIcon(fldBGObjBase *a0);
 s64 fldBGObjUpdate(gfdTask *a1);
 s64 fldBGObjSetWireTarget(gfdTask *result, char a1);
-s64 fldBGObjGetMaxSlotValue(gfdTask *a1);
+s32 fldBGObjGetMaxSlotValue(gfdTask *a1);
 s64 fldBGObjCheckGimmickCameraEnable(s64 obj);
 void fldBGObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, bool enable);
 s64 fldBGObjAddHitIcon(gfdTask *result, s16 a1, s16 a3, s16 a4);
 s64 fldBGObjSetCPosIcon(gfdTask *result, u16 a1, char a3, f32 a4);
 s64 fldBGObjSetDoorHitType(gfdTask *result, u16 a1, u16 a3, u16 a4, u16 a5, u16 a6);
-s64 fldBGObjGetDoorInfo(gfdTask *a0, u16 a1, _VmathVector3 *a2, u16 *a3, u16 *a4);
+s32 fldBGObjGetDoorInfo(gfdTask *a0, u16 a1, _VmathVector3 *a2, u16 *a3, u16 *a4);
 char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos);
 s64 fldBGObjAddGmkCameraUid(gfdTask *result, s16 a1);
-s64 fldBGObjHasGmkCameraUid(gfdTask *a1, u16 a1_);
-s64 fldBGObjCheckSetFlag(gfdTask *a0);
+s32 fldBGObjHasGmkCameraUid(gfdTask *a1, u16 a2);
+s32 fldBGObjCheckSetFlag(gfdTask *a0);
 void *fldBGObjRecordFind(u32 group, u16 kind, u32 id, u32 *pCount);
-s64 fldBGObjSetSoundPause(gfdTask *a1, char a1_);
+s64 fldBGObjSetSoundPause(gfdTask *a1, char a2);
 void fldBGObjSetupSound(fldBGObjSound *sound, appResrcUnit *unit, s32 bank, s16 soundId, s32 slot);
 s64 fldBGObjMeshUpdateColor(gfdMesh *a0, fldBGObjMeshColorParam *a1);
-gfdTask *fldBGObjUpdate_0(fldMainWork_t *a1, long double a1_, long double a3);
+gfdTask *fldBGObjUpdate_0(fldMainWork_t *a1, long double a2, long double a3);
 long double fldBGObjGetSearchRatio_0(fldBGObjMainWorkView *a0, appResrcUnit *a1);
-void fldBGObjCalcCameraView(s64 a1, s64 a1_);
+void fldBGObjCalcCameraView(s64 a1, s64 a2);
 s64 gfdMatrix4Inverse_0(_VmathMatrix4 *a0, _VmathMatrix4 *a1);
 void fldBGObjInsertSearchPath(fldMainWork_t *a0, fldBGObjSearchPathList *a1, fldBGObjIntVec3 *a2, fldBGObjIntVec3 *a3, s32 a4, f32 a5);
 appResrcUnit *fldBGObjUpdateSoundPos(appResrcUnit *sound);
@@ -647,7 +653,7 @@ void fldBGObjTBoxGiveItems(fldBGObjTBoxOpenWork *a0);
 s64 setTBoxCutCamera(appResrcUnit *a0, u64 a1, long double a2);
 s64 fldBGObjButtonPushUpdate(gfdTask *id, long double deltaTime);
 s64 fldUnitRestoreUpdate(gfdTask *a0);
-s64 fldMainSummonTask(gfdTask *a1, long double a1_);
+s64 fldMainSummonTask(gfdTask *a1, long double a2);
 s64 fldUnitRestoreFree(gfdTask *a0);
 #ifdef __cplusplus
 }

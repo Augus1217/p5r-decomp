@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "lib/nex/EndPoint.h"
+#include "lib/nex/ProfilingUnit.h"
 
 namespace nn { namespace nex { 
 /// Size 0x28.
@@ -157,7 +158,7 @@ public:
     s64 m_pReceivedBits; ///< 0x200
     s64 m_isInitialized; ///< 0x208
     s64 m_isStreamOpen; ///< 0x210
-    u8 m_unk218[216]; ///< 0x218
+    nn::nex::ProfilingUnit m_profilingUnit; ///< 0x218
     s64 m_pSocketHandler; ///< 0x2F0
     s64 m_pInBuffer; ///< 0x2F8
     s64 m_pPayloadBuffer; ///< 0x300
@@ -223,37 +224,37 @@ public:
     s64 m_sentMapCount; ///< 0x4C0
 
     s64 GetReliableBufferPacketCount() const;
-    void GetReliableBufferPacketCounts(nn::nex::qVector<unsigned long>&a0) const;
-    u64 SetKeepAliveTimeout(unsigned int a0);
+    void GetReliableBufferPacketCounts(nn::nex::qVector<u64>&a0) const;
+    u64 SetKeepAliveTimeout(u32 a0);
     s64 StopPing();
     s64 StartPing();
-    s64 DecideMaxUserReliableSubStreams(unsigned short a0);
-    PRUDPEndPoint(nn::nex::ConnectionOrientedStream *a0, nn::nex::StationURL const*a1, nn::nex::LogicalClockTmpl<unsigned short, short>*a2, unsigned char a3);
+    s64 DecideMaxUserReliableSubStreams(u16 a0);
+    PRUDPEndPoint(nn::nex::ConnectionOrientedStream *a0, nn::nex::StationURL const*a1, nn::nex::LogicalClockTmpl<u16, s16>*a2, u8 a3);
     ~PRUDPEndPoint();
-    nn::nex::qResult _Connect(nn::nex::Buffer *a0, nn::nex::Buffer *a1, void (*a2)(nn::nex::EndPoint *, nn::nex::qResult, nn::nex::UserContext const*), nn::nex::UserContext const&a3, unsigned int a4);
+    nn::nex::qResult _Connect(nn::nex::Buffer *a0, nn::nex::Buffer *a1, void (*a2)(nn::nex::EndPoint *, nn::nex::qResult, nn::nex::UserContext const*), nn::nex::UserContext const&a3, u32 a4);
     s64 SendReliable(nn::nex::PacketOut *a0);
-    nn::nex::qResult _Disconnect(void (*a0)(nn::nex::EndPoint *, nn::nex::qResult, nn::nex::UserContext const*), nn::nex::UserContext const&a1, unsigned int a2);
-    s64 SendAggregateAck();
+    nn::nex::qResult _Disconnect(void (*a0)(nn::nex::EndPoint *, nn::nex::qResult, nn::nex::UserContext const*), nn::nex::UserContext const&a1, u32 a2);
+    s32 SendAggregateAck();
     nn::nex::qResult SendPacket(nn::nex::PacketOut *a0);
-    nn::nex::qResult Frag(nn::nex::Buffer *a0, unsigned int a1, unsigned long a2, nn::nex::PacketType a3, unsigned short a4, bool a5, unsigned int a6, unsigned char a7);
-    nn::nex::qResult _Send(nn::nex::Buffer *a0, unsigned int a1, bool a2, unsigned char a3, unsigned int a4);
+    nn::nex::qResult Frag(nn::nex::Buffer *a0, u32 a1, u64 a2, nn::nex::PacketType a3, u16 a4, bool a5, u32 a6, u8 a7);
+    nn::nex::qResult _Send(nn::nex::Buffer *a0, u32 a1, bool a2, u8 a3, u32 a4);
     s64 GetMaxPacketSize();
     nn::nex::qResult HandleSlidingWindowPushError();
-    s64 SendNextReliable(unsigned char a0);
-    s64 ComputeRetransmitTimeout(nn::nex::PacketOut const*a0);
-    s64 Defrag(nn::nex::PacketIn *a0);
+    s64 SendNextReliable(u8 a0);
+    s32 ComputeRetransmitTimeout(nn::nex::PacketOut const*a0);
+    s32 Defrag(nn::nex::PacketIn *a0);
     s64 HandlerDispatch(nn::nex::Buffer *a0, nn::nex::PacketIn *a1);
     s64 Dispatch(nn::nex::PacketIn *a0, nn::nex::Time a1);
-    s64 SendAggregateAck(nn::nex::Buffer *a0, unsigned short a1, unsigned char a2);
+    s64 SendAggregateAck(nn::nex::Buffer *a0, u16 a1, u8 a2);
     s64 SignalFaultEvent(nn::nex::NetFaultReason a0, bool a1);
     s64 ProcessFaultEvent(nn::nex::NetFaultReason a0);
     s64 SendResetDisconnectPacket();
     s64 SendACK(nn::nex::PacketIn *a0);
     s64 IsAnyPacketProcessed();
     s64 ServiceIncomingPacket(nn::nex::PacketIn *a0);
-    s64 PacketAcknowledged(nn::nex::Time const&a0, nn::nex::LogicalClockTmpl<unsigned short, short> const&a1, unsigned char a2);
+    s64 PacketAcknowledged(nn::nex::Time const&a0, nn::nex::LogicalClockTmpl<u16, s16> const&a1, u8 a2);
     s64 PacketAggregateAcknoledged(nn::nex::Packet *a0);
-    s64 ProcessPacketTimeout(nn::nex::PacketOut *packet, unsigned long *time);
+    s64 ProcessPacketTimeout(nn::nex::PacketOut *packet, u64 *time);
     s64 SetConnectionState(nn::nex::EndPoint::_ConnectionState a0);
     s64 CompleteIO(nn::nex::qResult a0);
     s64 ResetEndPointInfo();
@@ -266,7 +267,7 @@ public:
     s64 IsConnected();
     s64 PeerIsConnected();
     s64 PeerIsDisconnected();
-    void SetMaxSilenceTime(unsigned int a0);
+    void SetMaxSilenceTime(u32 a0);
     s64 GetKeepAliveTimeout();
     s64 GetMaxSilenceTime();
     void SetPeerConnected();
@@ -367,7 +368,7 @@ OFFSET_ASSERT(nn::nex::PRUDPEndPoint, m_unk1f9, 505);
 OFFSET_ASSERT(nn::nex::PRUDPEndPoint, m_pReceivedBits, 512);
 OFFSET_ASSERT(nn::nex::PRUDPEndPoint, m_isInitialized, 520);
 OFFSET_ASSERT(nn::nex::PRUDPEndPoint, m_isStreamOpen, 528);
-OFFSET_ASSERT(nn::nex::PRUDPEndPoint, m_unk218, 536);
+OFFSET_ASSERT(nn::nex::PRUDPEndPoint, m_profilingUnit, 536);
 OFFSET_ASSERT(nn::nex::PRUDPEndPoint, m_pSocketHandler, 752);
 OFFSET_ASSERT(nn::nex::PRUDPEndPoint, m_pInBuffer, 760);
 OFFSET_ASSERT(nn::nex::PRUDPEndPoint, m_pPayloadBuffer, 768);
@@ -438,7 +439,7 @@ class PacketIn
 {
 public:
     s64 m_vtbl; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_refCount; ///< 0x8
     u8 m_isProcessed; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
     s64 m_offset; ///< 0x10
@@ -469,9 +470,9 @@ public:
     u8 m_unka5[3]; ///< 0xAD
     s32 m_fields; ///< 0xB0
     u16 m_headerWord; ///< 0xB4
-    u8 m_unkae[1]; ///< 0xB6
+    u8 m_headerFlags; ///< 0xB6
     s8 m_streamType; ///< 0xB7
-    u8 m_unkb8[1]; ///< 0xB8
+    u8 m_streamOption; ///< 0xB8
     s8 m_streamMode; ///< 0xB9
     s16 m_seqNum; ///< 0xBA
     u8 m_unkbc[17]; ///< 0xBC
@@ -516,7 +517,7 @@ public:
 } }
 SIZE_ASSERT(nn::nex::PacketIn, 504);
 OFFSET_ASSERT(nn::nex::PacketIn, m_vtbl, 0);
-OFFSET_ASSERT(nn::nex::PacketIn, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::PacketIn, m_refCount, 8);
 OFFSET_ASSERT(nn::nex::PacketIn, m_isProcessed, 12);
 OFFSET_ASSERT(nn::nex::PacketIn, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::PacketIn, m_offset, 16);
@@ -545,9 +546,9 @@ OFFSET_ASSERT(nn::nex::PacketIn, m_checksum, 172);
 OFFSET_ASSERT(nn::nex::PacketIn, m_unka5, 173);
 OFFSET_ASSERT(nn::nex::PacketIn, m_fields, 176);
 OFFSET_ASSERT(nn::nex::PacketIn, m_headerWord, 180);
-OFFSET_ASSERT(nn::nex::PacketIn, m_unkae, 182);
+OFFSET_ASSERT(nn::nex::PacketIn, m_headerFlags, 182);
 OFFSET_ASSERT(nn::nex::PacketIn, m_streamType, 183);
-OFFSET_ASSERT(nn::nex::PacketIn, m_unkb8, 184);
+OFFSET_ASSERT(nn::nex::PacketIn, m_streamOption, 184);
 OFFSET_ASSERT(nn::nex::PacketIn, m_streamMode, 185);
 OFFSET_ASSERT(nn::nex::PacketIn, m_seqNum, 186);
 OFFSET_ASSERT(nn::nex::PacketIn, m_unkbc, 188);
@@ -592,7 +593,7 @@ class PacketOut
 {
 public:
     s64 m_vtbl; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_refCount; ///< 0x8
     u8 m_isQueued; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
     s64 m_bufferPos; ///< 0x10
@@ -623,9 +624,9 @@ public:
     u8 m_unka5[3]; ///< 0xAD
     s32 m_fields; ///< 0xB0
     u16 m_headerWord; ///< 0xB4
-    u8 m_unkae[1]; ///< 0xB6
+    u8 m_headerFlags; ///< 0xB6
     s8 m_streamType; ///< 0xB7
-    u8 m_unkb8[1]; ///< 0xB8
+    u8 m_streamOption; ///< 0xB8
     s8 m_streamFlags; ///< 0xB9
     s16 m_sequenceLow; ///< 0xBA
     u8 m_unkbc[17]; ///< 0xBC
@@ -680,15 +681,15 @@ public:
     s32 m_unk230; ///< 0x238
     u8 m_unk234[4]; ///< 0x23C
 
-    s64 SetInternalPayload(nn::nex::Buffer *a0);
-    PacketOut(nn::nex::PRUDPEndPoint *a0, nn::nex::PacketType a1, unsigned short a2, nn::nex::Buffer *a3, unsigned int a4);
+    s32 SetInternalPayload(nn::nex::Buffer *a0);
+    PacketOut(nn::nex::PRUDPEndPoint *a0, nn::nex::PacketType a1, u16 a2, nn::nex::Buffer *a3, u32 a4);
     ~PacketOut();
-    s64 ReadyToSend();
+    s32 ReadyToSend();
 };
 } }
 SIZE_ASSERT(nn::nex::PacketOut, 576);
 OFFSET_ASSERT(nn::nex::PacketOut, m_vtbl, 0);
-OFFSET_ASSERT(nn::nex::PacketOut, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::PacketOut, m_refCount, 8);
 OFFSET_ASSERT(nn::nex::PacketOut, m_isQueued, 12);
 OFFSET_ASSERT(nn::nex::PacketOut, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::PacketOut, m_bufferPos, 16);
@@ -717,9 +718,9 @@ OFFSET_ASSERT(nn::nex::PacketOut, m_checksum, 172);
 OFFSET_ASSERT(nn::nex::PacketOut, m_unka5, 173);
 OFFSET_ASSERT(nn::nex::PacketOut, m_fields, 176);
 OFFSET_ASSERT(nn::nex::PacketOut, m_headerWord, 180);
-OFFSET_ASSERT(nn::nex::PacketOut, m_unkae, 182);
+OFFSET_ASSERT(nn::nex::PacketOut, m_headerFlags, 182);
 OFFSET_ASSERT(nn::nex::PacketOut, m_streamType, 183);
-OFFSET_ASSERT(nn::nex::PacketOut, m_unkb8, 184);
+OFFSET_ASSERT(nn::nex::PacketOut, m_streamOption, 184);
 OFFSET_ASSERT(nn::nex::PacketOut, m_streamFlags, 185);
 OFFSET_ASSERT(nn::nex::PacketOut, m_sequenceLow, 186);
 OFFSET_ASSERT(nn::nex::PacketOut, m_unkbc, 188);
@@ -797,10 +798,10 @@ public:
     u8 m_unk64[4]; ///< 0x64
 
     s64 Purge();
-    s64 Push(nn::nex::PacketOut *a0);
+    s32 Push(nn::nex::PacketOut *a0);
     s64 GetNextToSend();
-    s64 GetPacket(nn::nex::LogicalClockTmpl<unsigned short, short> a0);
-    s64 Acknowledged(nn::nex::LogicalClockTmpl<unsigned short, short> a0, nn::nex::qMap<unsigned int, unsigned int>&a1);
+    s64 GetPacket(nn::nex::LogicalClockTmpl<u16, s16> a0);
+    s64 Acknowledged(nn::nex::LogicalClockTmpl<u16, s16> a0, nn::nex::qMap<u32, u32>&a1);
     ~SlidingWindow();
 };
 } }
@@ -839,7 +840,7 @@ public:
     s64 m_pPackets; ///< 0x40
     s64 m_pPacketsEnd; ///< 0x48
 
-    s64 CancelPacketTimeout(nn::nex::PacketOut *a0);
+    s32 CancelPacketTimeout(nn::nex::PacketOut *a0);
     s64 SchedulePacketTimeout(nn::nex::PacketOut *a0);
     s64 ServicePacketTimeouts(nn::nex::Time const&a0);
     s64 ForceSetPacketTimeouts(nn::nex::Time a0);

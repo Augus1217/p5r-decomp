@@ -66,26 +66,26 @@ public:
     s64 m_vtable; ///< 0x0
 
     ~DataStoreLogicServerClient();
-    s64 PostMetaBinary(nn::nex::ProtocolCallContext *a0, nn::nex::DataStorePreparePostParam const&a1, unsigned long *a2);
-    s64 PostMetaBinary(nn::nex::ProtocolCallContext *a0, unsigned long a1, nn::nex::DataStorePreparePostParam *a2);
-    s64 PostMetaBinariesWithDataId(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<std::__1::pair<unsigned long, nn::nex::DataStorePreparePostParam> > const&a1, bool a2, nn::nex::qVector<nn::nex::qResult>*a3);
-    s64 PostMetaBinaryWithDataIds(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<unsigned long> const&a1, nn::nex::DataStorePreparePostParam const&a2, bool a3, nn::nex::qVector<nn::nex::qResult>*a4);
-    s64 GetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a1, nn::nex::DataStoreRatingInfo *a2, unsigned long a3);
-    s64 GetRatings(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<> *a1, nn::nex::qVector<> *a2, nn::nex::qVector<> *a3, unsigned long a4);
+    s64 PostMetaBinary(nn::nex::ProtocolCallContext *a0, nn::nex::DataStorePreparePostParam const&a1, u64 *a2);
+    s64 PostMetaBinary(nn::nex::ProtocolCallContext *a0, u64 a1, nn::nex::DataStorePreparePostParam *a2);
+    s64 PostMetaBinariesWithDataId(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<std::__1::pair<u64, nn::nex::DataStorePreparePostParam> > const&a1, bool a2, nn::nex::qVector<nn::nex::qResult>*a3);
+    s64 PostMetaBinaryWithDataIds(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<u64> const&a1, nn::nex::DataStorePreparePostParam const&a2, bool a3, nn::nex::qVector<nn::nex::qResult>*a4);
+    s64 GetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a1, nn::nex::DataStoreRatingInfo *a2, u64 a3);
+    s64 GetRatings(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<> *a1, nn::nex::qVector<> *a2, nn::nex::qVector<> *a3, u64 a4);
     void ReceiveNewArrivedObjectsImpl();
     void GetObjectByInfoImpl();
-    s64 GetRatingWithLog(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a3, nn::nex::DataStoreRatingInfo *a4, nn::nex::DataStoreRatingLog *a5, unsigned long a6);
+    s64 GetRatingWithLog(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a3, nn::nex::DataStoreRatingInfo *a4, nn::nex::DataStoreRatingLog *a5, u64 a6);
     s64 UpdateProtocolsDefaultCredentials(nn::nex::Credentials *a0);
     s64 PrepareGetObject(nn::nex::ProtocolCallContext *a0, nn::nex::DataStorePrepareGetParam const&a1, nn::nex::DataStoreReqGetInfo *a2);
     s64 CreateExtraData(nn::nex::qVector<nn::nex::String>&a0) const;
     s64 PrepareGetObjectOrMetaBinary(nn::nex::ProtocolCallContext *a0, nn::nex::DataStorePrepareGetParamV1 const&a1, nn::nex::DataStoreReqGetInfoV1 *a2, nn::nex::DataStoreReqGetAdditionalMeta *a3);
-    s64 PostMetaBinaryWithDataId(nn::nex::ProtocolCallContext *a0, unsigned long a3, nn::nex::DataStorePreparePostParam *a4);
+    s64 PostMetaBinaryWithDataId(nn::nex::ProtocolCallContext *a0, u64 a3, nn::nex::DataStorePreparePostParam *a4);
     s64 DeleteObject(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreDeleteParam const&a1);
-    s64 DeleteObject(nn::nex::ProtocolCallContext *a0, unsigned long const&a1);
+    s64 DeleteObject(nn::nex::ProtocolCallContext *a0, u64 const&a1);
     s64 DeleteObjects(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<> *a3, char a4, nn::nex::qVector<> *a5);
-    s64 DeleteObject(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<unsigned long> const&a1, bool a2, nn::nex::qVector<nn::nex::qResult>*a3);
-    s64 ChangeMeta(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<unsigned long> const&a1, nn::nex::DataStoreChangeMetaParam const&a2, bool a3, nn::nex::qVector<nn::nex::qResult>*a4);
-    s64 ChangeMeta(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<unsigned long> const&a1, nn::nex::DataStoreChangeMetaParamV1 const&a2, bool a3, nn::nex::qVector<nn::nex::qResult>*a4);
+    s64 DeleteObject(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<u64> const&a1, bool a2, nn::nex::qVector<nn::nex::qResult>*a3);
+    s64 ChangeMeta(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<u64> const&a1, nn::nex::DataStoreChangeMetaParam const&a2, bool a3, nn::nex::qVector<nn::nex::qResult>*a4);
+    s64 ChangeMeta(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<u64> const&a1, nn::nex::DataStoreChangeMetaParamV1 const&a2, bool a3, nn::nex::qVector<nn::nex::qResult>*a4);
     s64 ChangeMeta(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<nn::nex::DataStoreChangeMetaParam> const&a1, bool a2, nn::nex::qVector<nn::nex::qResult>*a3);
     s64 ChangeMeta(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<nn::nex::DataStoreChangeMetaParamV1> const&a1, bool a2, nn::nex::qVector<nn::nex::qResult>*a3);
     s64 RateObject(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a3, nn::nex::DataStoreRateObjectParam *a4, nn::nex::DataStoreRatingInfo *a5);
@@ -94,14 +94,14 @@ public:
     s64 RateObjectsWithPosting(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<nn::nex::DataStoreRatingTarget> const&a1, nn::nex::qVector<nn::nex::DataStoreRateObjectParam> const&a2, nn::nex::qVector<nn::nex::DataStorePreparePostParam> const&a3, bool a4, nn::nex::qVector<nn::nex::DataStoreRatingInfo>*a5, nn::nex::qVector<nn::nex::qResult>*a6);
     s64 RateObjectsWithPosting(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<nn::nex::DataStoreRatingTarget> const&a1, nn::nex::DataStoreRateObjectParam const&a2, nn::nex::DataStorePreparePostParam const&a3, bool a4, nn::nex::qVector<nn::nex::DataStoreRatingInfo>*a5, nn::nex::qVector<nn::nex::qResult>*a6);
     s64 RateObjectWithPosting(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget const&a1, nn::nex::DataStoreRateObjectParam const&a2, nn::nex::DataStorePreparePostParam const&a3, nn::nex::DataStoreRatingInfo *a4);
-    s64 ResetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a3, unsigned long a4);
-    s64 ResetRating(nn::nex::ProtocolCallContext *a0, unsigned long const&a1);
+    s64 ResetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a3, u64 a4);
+    s64 ResetRating(nn::nex::ProtocolCallContext *a0, u64 const&a1);
     s64 ResetRatings(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<> *a3, char a4, nn::nex::qVector<> *a5);
-    s64 GetPersistenceInfo(nn::nex::ProtocolCallContext *a0, unsigned long a1, unsigned short a2, nn::nex::DataStorePersistenceInfo *a3);
-    bool GetPersistenceInfos(nn::nex::ProtocolCallContext *a0, unsigned long a3, nn::nex::qVector<> *a4, nn::nex::qVector<> *a5, nn::nex::qVector<> *a6);
-    s64 PerpetuateObject(nn::nex::ProtocolCallContext *a0, unsigned short a1, unsigned long a2, bool a3);
-    bool UnperpetuateObject(nn::nex::ProtocolCallContext *a0, unsigned short a3, bool a4);
-    bool GetPasswordInfo(nn::nex::ProtocolCallContext *a0, unsigned long a3, nn::nex::DataStorePasswordInfo *a4);
+    s64 GetPersistenceInfo(nn::nex::ProtocolCallContext *a0, u64 a1, u16 a2, nn::nex::DataStorePersistenceInfo *a3);
+    bool GetPersistenceInfos(nn::nex::ProtocolCallContext *a0, u64 a3, nn::nex::qVector<> *a4, nn::nex::qVector<> *a5, nn::nex::qVector<> *a6);
+    s64 PerpetuateObject(nn::nex::ProtocolCallContext *a0, u16 a1, u64 a2, bool a3);
+    bool UnperpetuateObject(nn::nex::ProtocolCallContext *a0, u16 a3, bool a4);
+    bool GetPasswordInfo(nn::nex::ProtocolCallContext *a0, u64 a3, nn::nex::DataStorePasswordInfo *a4);
     s64 GetMyPrincipalId() const;
     static s64 IsReady();
 };
@@ -145,10 +145,10 @@ public:
     u8 m_isFlagEnabled; ///< 0x70
     u8 m_unk71[7]; ///< 0x71
 
-    s64 PostMetaBinary(nn::nex::ProtocolCallContext *a0, unsigned long a1, nn::nex::DataStorePreparePostParam *a2);
-    s64 GetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a1, nn::nex::DataStoreRatingInfo *a2, unsigned long a3);
-    s64 GetRatings(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<> *a1, nn::nex::qVector<> *a2, nn::nex::qVector<> *a3, unsigned long a4);
-    s64 GetRatingWithLog(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a1, nn::nex::DataStoreRatingInfo *a2, nn::nex::DataStoreRatingLog *a3, unsigned long a4);
+    s64 PostMetaBinary(nn::nex::ProtocolCallContext *a0, u64 a1, nn::nex::DataStorePreparePostParam *a2);
+    s64 GetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a1, nn::nex::DataStoreRatingInfo *a2, u64 a3);
+    s64 GetRatings(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<> *a1, nn::nex::qVector<> *a2, nn::nex::qVector<> *a3, u64 a4);
+    s64 GetRatingWithLog(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a1, nn::nex::DataStoreRatingInfo *a2, nn::nex::DataStoreRatingLog *a3, u64 a4);
     s64 CallPrepareGetObject(nn::nex::ProtocolCallContext *a0, nn::nex::DataStorePrepareGetParam const&a1, nn::nex::DataStoreReqGetInfo *a2);
     s64 CallPrepareGetObjectV1(nn::nex::ProtocolCallContext *a0, nn::nex::DataStorePrepareGetParamV1 const&a1, nn::nex::DataStoreReqGetInfoV1 *a2);
     s64 CallPrepareGetObjectOrMetaBinary(nn::nex::ProtocolCallContext *a0, nn::nex::DataStorePrepareGetParam const&a1, nn::nex::DataStoreReqGetInfo *a2, nn::nex::DataStoreReqGetAdditionalMeta *a3);
@@ -156,65 +156,65 @@ public:
     s64 CallPreparePostObjectV1(nn::nex::ProtocolCallContext *a0, nn::nex::DataStorePreparePostParamV1 const&a1, nn::nex::DataStoreReqPostInfoV1 *a2);
     s64 CallCompletePostObject(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreCompletePostParam const&a1);
     s64 CallCompletePostObjectV1(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreCompletePostParamV1 const&a1);
-    s64 CallCompletePostObjects(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<unsigned long> const&a1);
-    s64 CallPostMetaBinary(nn::nex::ProtocolCallContext *a0, nn::nex::DataStorePreparePostParam const&a1, unsigned long *a2);
-    s64 CallPostMetaBinaryWithDataId(nn::nex::ProtocolCallContext *a0, unsigned long const&a1, nn::nex::DataStorePreparePostParam const&a2);
-    s64 CallPostMetaBinariesWithDataId(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<unsigned long> const&a1, nn::nex::qVector<nn::nex::DataStorePreparePostParam> const&a2, bool const&a3, nn::nex::qVector<nn::nex::qResult>*a4);
+    s64 CallCompletePostObjects(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<u64> const&a1);
+    s64 CallPostMetaBinary(nn::nex::ProtocolCallContext *a0, nn::nex::DataStorePreparePostParam const&a1, u64 *a2);
+    s32 CallPostMetaBinaryWithDataId(nn::nex::ProtocolCallContext *a0, u64 const&a1, nn::nex::DataStorePreparePostParam const&a2);
+    s32 CallPostMetaBinariesWithDataId(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<u64> const&a1, nn::nex::qVector<nn::nex::DataStorePreparePostParam> const&a2, bool const&a3, nn::nex::qVector<nn::nex::qResult>*a4);
     s64 CallPrepareUpdateObject(nn::nex::ProtocolCallContext *a0, nn::nex::DataStorePrepareUpdateParam const&a1, nn::nex::DataStoreReqUpdateInfo *a2);
     s64 CallCompleteUpdateObject(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreCompleteUpdateParam const&a1);
     s64 CallDeleteObject(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreDeleteParam const&a1);
-    s64 CallDeleteObjects(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<nn::nex::DataStoreDeleteParam> const&a1, bool const&a2, nn::nex::qVector<nn::nex::qResult>*a3);
+    s32 CallDeleteObjects(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<nn::nex::DataStoreDeleteParam> const&a1, bool const&a2, nn::nex::qVector<nn::nex::qResult>*a3);
     s64 CallChangeMeta(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreChangeMetaParam const&a1);
     s64 CallChangeMetaV1(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreChangeMetaParamV1 const&a1);
-    s64 CallChangeMetas(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<unsigned long> const&a1, nn::nex::qVector<nn::nex::DataStoreChangeMetaParam> const&a2, bool const&a3, nn::nex::qVector<nn::nex::qResult>*a4);
-    s64 CallChangeMetasV1(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<unsigned long> const&a1, nn::nex::qVector<nn::nex::DataStoreChangeMetaParamV1> const&a2, bool const&a3, nn::nex::qVector<nn::nex::qResult>*a4);
+    s32 CallChangeMetas(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<u64> const&a1, nn::nex::qVector<nn::nex::DataStoreChangeMetaParam> const&a2, bool const&a3, nn::nex::qVector<nn::nex::qResult>*a4);
+    s32 CallChangeMetasV1(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<u64> const&a1, nn::nex::qVector<nn::nex::DataStoreChangeMetaParamV1> const&a2, bool const&a3, nn::nex::qVector<nn::nex::qResult>*a4);
     s64 CallGetMeta(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreGetMetaParam const&a1, nn::nex::DataStoreMetaInfo *a2);
-    s64 CallGetMetas(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<unsigned long> const&a1, nn::nex::DataStoreGetMetaParam const&a2, nn::nex::qVector<nn::nex::DataStoreMetaInfo>*a3, nn::nex::qVector<nn::nex::qResult>*a4);
+    s64 CallGetMetas(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<u64> const&a1, nn::nex::DataStoreGetMetaParam const&a2, nn::nex::qVector<nn::nex::DataStoreMetaInfo>*a3, nn::nex::qVector<nn::nex::qResult>*a4);
     s64 CallGetMetasMultipleParam(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<nn::nex::DataStoreGetMetaParam> const&a1, nn::nex::qVector<nn::nex::DataStoreMetaInfo>*a2, nn::nex::qVector<nn::nex::qResult>*a3);
     s64 CallSearchObject(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreSearchParam const&a1, nn::nex::DataStoreSearchResult *a2);
     s64 CallSearchObjectLight(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreSearchParam const&a1, nn::nex::DataStoreSearchResult *a2);
     s64 CallGetNotificationUrl(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreGetNotificationUrlParam const&a1, nn::nex::DataStoreReqGetNotificationUrlInfo *a2);
     s64 CallGetNewArrivedNotifications(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreGetNewArrivedNotificationsParam const&a1, nn::nex::qVector<nn::nex::DataStoreNotification>*a2, bool *a3);
     s64 CallGetNewArrivedNotificationsV1(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreGetNewArrivedNotificationsParam const&a1, nn::nex::qVector<nn::nex::DataStoreNotificationV1>*a2, bool *a3);
-    s64 CallRateObject(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget const&a1, nn::nex::DataStoreRateObjectParam const&a2, bool const&a3, nn::nex::DataStoreRatingInfo *a4);
+    s32 CallRateObject(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget const&a1, nn::nex::DataStoreRateObjectParam const&a2, bool const&a3, nn::nex::DataStoreRatingInfo *a4);
     s64 CallRateObjects(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<nn::nex::DataStoreRatingTarget> const&a1, nn::nex::qVector<nn::nex::DataStoreRateObjectParam> const&a2, bool const&a3, bool const&a4, nn::nex::qVector<nn::nex::DataStoreRatingInfo>*a5, nn::nex::qVector<nn::nex::qResult>*a6);
     s64 CallRateObjectsWithPosting(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<nn::nex::DataStoreRatingTarget> const&a1, nn::nex::qVector<nn::nex::DataStoreRateObjectParam> const&a2, nn::nex::qVector<nn::nex::DataStorePreparePostParam> const&a3, bool const&a4, bool const&a5, nn::nex::qVector<nn::nex::DataStoreRatingInfo>*a6, nn::nex::qVector<nn::nex::qResult>*a7);
     u64 CallRateObjectWithPosting(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget const&a1, nn::nex::DataStoreRateObjectParam const&a2, nn::nex::DataStorePreparePostParam const&a3, bool const&a4, nn::nex::DataStoreRatingInfo *a5);
-    s64 CallGetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget const&a1, nn::nex::DataStoreRatingInfo *a2, unsigned long const&a3);
-    s64 CallGetRatings(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<unsigned long> const&a1, nn::nex::qVector<nn::nex::qVector<nn::nex::DataStoreRatingInfoWithSlot> >*a2, nn::nex::qVector<nn::nex::qResult>*a3, unsigned long const&a4);
-    s64 CallResetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget const&a1, unsigned long const&a2);
-    s64 CallResetRatings(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<unsigned long> const&a1, bool const&a2, nn::nex::qVector<nn::nex::qResult>*a3);
+    s32 CallGetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget const&a1, nn::nex::DataStoreRatingInfo *a2, u64 const&a3);
+    s32 CallGetRatings(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<u64> const&a1, nn::nex::qVector<nn::nex::qVector<nn::nex::DataStoreRatingInfoWithSlot> >*a2, nn::nex::qVector<nn::nex::qResult>*a3, u64 const&a4);
+    s32 CallResetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget const&a1, u64 const&a2);
+    s32 CallResetRatings(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<u64> const&a1, bool const&a2, nn::nex::qVector<nn::nex::qResult>*a3);
     s64 CallGetSpecificMeta(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreGetSpecificMetaParam const&a1, nn::nex::qVector<nn::nex::DataStoreSpecificMetaInfo>*a2);
     s64 CallGetSpecificMetaV1(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreGetSpecificMetaParamV1 const&a1, nn::nex::qVector<nn::nex::DataStoreSpecificMetaInfoV1>*a2);
     s64 CallTouchObject(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreTouchObjectParam const&a1);
-    s64 CallGetRatingWithLog(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget const&a1, nn::nex::DataStoreRatingInfo *a2, nn::nex::DataStoreRatingLog *a3, unsigned long const&a4);
-    u64 CallGetPersistenceInfo(nn::nex::ProtocolCallContext *a0, unsigned long const&a1, unsigned short const&a2, nn::nex::DataStorePersistenceInfo *a3);
-    s64 CallGetPersistenceInfos(nn::nex::ProtocolCallContext *a0, unsigned long const&a1, nn::nex::qVector<unsigned short> const&a2, nn::nex::qVector<nn::nex::DataStorePersistenceInfo>*a3, nn::nex::qVector<nn::nex::qResult>*a4);
-    u64 CallPerpetuateObject(nn::nex::ProtocolCallContext *a0, unsigned short const&a1, unsigned long const&a2, bool const&a3);
-    s64 CallUnperpetuateObject(nn::nex::ProtocolCallContext *a0, unsigned short const&a1, bool const&a2);
-    s64 CallGetPasswordInfo(nn::nex::ProtocolCallContext *a0, unsigned long const&a1, nn::nex::DataStorePasswordInfo *a2);
-    s64 CallGetPasswordInfos(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<unsigned long> const&a1, nn::nex::qVector<nn::nex::DataStorePasswordInfo>*a2, nn::nex::qVector<nn::nex::qResult>*a3);
-    s64 CallGetObjectInfos(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<unsigned long> const&a1, nn::nex::qVector<nn::nex::DataStoreReqGetInfo>*a2, nn::nex::qVector<nn::nex::qResult>*a3);
-    DataStoreProtocolClient(unsigned short a0);
+    s32 CallGetRatingWithLog(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget const&a1, nn::nex::DataStoreRatingInfo *a2, nn::nex::DataStoreRatingLog *a3, u64 const&a4);
+    u64 CallGetPersistenceInfo(nn::nex::ProtocolCallContext *a0, u64 const&a1, u16 const&a2, nn::nex::DataStorePersistenceInfo *a3);
+    s32 CallGetPersistenceInfos(nn::nex::ProtocolCallContext *a0, u64 const&a1, nn::nex::qVector<u16> const&a2, nn::nex::qVector<nn::nex::DataStorePersistenceInfo>*a3, nn::nex::qVector<nn::nex::qResult>*a4);
+    u64 CallPerpetuateObject(nn::nex::ProtocolCallContext *a0, u16 const&a1, u64 const&a2, bool const&a3);
+    s32 CallUnperpetuateObject(nn::nex::ProtocolCallContext *a0, u16 const&a1, bool const&a2);
+    s32 CallGetPasswordInfo(nn::nex::ProtocolCallContext *a0, u64 const&a1, nn::nex::DataStorePasswordInfo *a2);
+    s64 CallGetPasswordInfos(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<u64> const&a1, nn::nex::qVector<nn::nex::DataStorePasswordInfo>*a2, nn::nex::qVector<nn::nex::qResult>*a3);
+    s64 CallGetObjectInfos(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<u64> const&a1, nn::nex::qVector<nn::nex::DataStoreReqGetInfo>*a2, nn::nex::qVector<nn::nex::qResult>*a3);
+    DataStoreProtocolClient(u16 a0);
     void ExtractPreparePostObjectV1Result(nn::nex::ProtocolCallContext *a0);
     static void OnResponseIgnored();
     void ExtractCallBuffer(nn::nex::ProtocolCallContext *a0);
     void ExtractPrepareUpdateObjectResult(nn::nex::ProtocolCallContext *a0);
     s64 ExtractCallInfo(nn::nex::ProtocolCallContext *a0);
-    static void ExtractMetaInfoListResult(nn::nex::ByteStream *a1, nn::nex::ProtocolCallContext *a1_);
+    static void ExtractMetaInfoListResult(nn::nex::ByteStream *a1, nn::nex::ProtocolCallContext *a2);
     s64 ExtractCallRatingInfo(nn::nex::ProtocolCallContext *a0);
     void ExtractRatingListResult(nn::nex::ProtocolCallContext *a0);
     void ExtractBufferResult(nn::nex::ProtocolCallContext *a0);
-    static void ExtractNotificationListResult(nn::nex::Message *a1, nn::nex::ProtocolCallContext *a1_);
+    static void ExtractNotificationListResult(nn::nex::Message *a1, nn::nex::ProtocolCallContext *a2);
     u64 *ExtractUInt64Result(nn::nex::ProtocolCallContext *a0);
     static void DefaultNotify();
     s64 ExtractRatingResult(nn::nex::ProtocolCallContext *a0);
     void ExtractPreparePostObjectResult(nn::nex::ProtocolCallContext *a0);
     s64 ExtractPrepareGetObjectResult(nn::nex::ProtocolCallContext *a0);
     static void DefaultComplete();
-    static void ExtractListAndFlagResults(nn::nex::ByteStream *a1, nn::nex::ProtocolCallContext *a1_);
+    static void ExtractListAndFlagResults(nn::nex::ByteStream *a1, nn::nex::ProtocolCallContext *a2);
     void ExtractSpecificMetaInfoResults(nn::nex::ProtocolCallContext *a0);
-    static s64 ExtractPersistenceInfoResult(nn::nex::Message *a1, nn::nex::ProtocolCallContext *a1_);
+    static s64 ExtractPersistenceInfoResult(nn::nex::Message *a1, nn::nex::ProtocolCallContext *a2);
     void ExtractPersistenceInfoListResults(nn::nex::ProtocolCallContext *a0);
     static void DefaultReset();
     static void DefaultCancel();
@@ -227,12 +227,12 @@ public:
     void ExtractGetRatingsResult(nn::nex::ProtocolCallContext *a0);
     static void DefaultAbort();
     void ExtractRawResult(nn::nex::ProtocolCallContext *a0);
-    static s64 ExtractRatingInfo(nn::nex::Message *a1, nn::nex::ProtocolCallContext *a1_);
+    static s64 ExtractRatingInfo(nn::nex::Message *a1, nn::nex::ProtocolCallContext *a2);
     void ExtractGetRatingResult(nn::nex::ProtocolCallContext *a0);
     void ExtractCallResultPair(nn::nex::ProtocolCallContext *a0);
-    static void ExtractSearchResults(nn::nex::Message *a1, nn::nex::ProtocolCallContext *a1_);
+    static void ExtractSearchResults(nn::nex::Message *a1, nn::nex::ProtocolCallContext *a2);
     s64 ExtractCallSpecificResults(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);
-    static s64 ExtractKeyValueList(unsigned long a0, void *a1);
+    static s64 ExtractKeyValueList(u64 a0, void *a1);
     static s64 IsReady();
     s64 CreateResponder() const;
     void ExtractMetaInfoList(void *a0);
@@ -240,7 +240,7 @@ public:
     void ExtractSpecificMetaInfoList(void *a0);
     void ExtractPersistenceInfoList(void *a0);
     void ExtractRatingInfoList(void *a0);
-    static void ReserveKeyValueList(char **a1, unsigned long a1_);
+    static void ReserveKeyValueList(char **a1, u64 a2);
 };
 } }
 SIZE_ASSERT(nn::nex::DataStoreProtocolClient, 120);
@@ -303,7 +303,7 @@ class ProtocolCallContext
 {
 public:
     s64 m_vtbl; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_refCount; ///< 0x8
     u8 m_isAsync; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
     s64 m_state; ///< 0x10
@@ -316,7 +316,7 @@ public:
     s64 m_pCallback; ///< 0x40
     s64 m_pError; ///< 0x48
     s64 m_pUserData; ///< 0x50
-    u8 m_unk58[8]; ///< 0x58
+    s64 m_result; ///< 0x58
     s64 m_pDataBegin; ///< 0x60
     s64 m_pDataEnd; ///< 0x68
     s64 m_pSession; ///< 0x70
@@ -336,12 +336,12 @@ public:
     s64 SetCredentials(nn::nex::Credentials *a0);
     ~ProtocolCallContext();
     s64 BeginTransition(nn::nex::CallContext::State a0, nn::nex::qResult a1, bool a2);
-    s64 GetReturnValuePtr(unsigned int a0);
+    s64 GetReturnValuePtr(u32 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::ProtocolCallContext, 192);
 OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_vtbl, 0);
-OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_refCount, 8);
 OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_isAsync, 12);
 OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_state, 16);
@@ -354,7 +354,7 @@ OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_pResponse, 56);
 OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_pCallback, 64);
 OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_pError, 72);
 OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_pUserData, 80);
-OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_unk58, 88);
+OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_result, 88);
 OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_pDataBegin, 96);
 OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_pDataEnd, 104);
 OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_pSession, 112);

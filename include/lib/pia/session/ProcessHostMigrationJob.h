@@ -16,7 +16,8 @@ public:
     s64 m_pStepName; ///< 0x40
     u8 m_unk48[16]; ///< 0x48
     s64 m_deadlineTick; ///< 0x58
-    u8 m_unk60[8]; ///< 0x60
+    s32 m_timeoutMs; ///< 0x60
+    u8 m_unk64[4]; ///< 0x64
     s64 m_nextTick; ///< 0x68
     s64 m_lastTick; ///< 0x70
     s64 m_elapsedTick; ///< 0x78
@@ -74,7 +75,11 @@ public:
     u8 m_unkc2; ///< 0xD2
     u8 m_unkc3; ///< 0xD3
     u8 m_unkc4; ///< 0xD4
-    u8 m_unkc5[35]; ///< 0xD5
+    u8 m_unkc5[17]; ///< 0xD5
+    u16 m_maxAttempts; ///< 0xE6
+    s32 m_stationId; ///< 0xE8
+    s32 m_rankSerial; ///< 0xEC
+    u8 m_stationResults[8]; ///< 0xF0
     s64 m_unke8; ///< 0xF8
     u8 m_unkf0[16]; ///< 0x100
     s32 m_phase; ///< 0x110
@@ -83,10 +88,10 @@ public:
     u8 m_unk114[4]; ///< 0x124
 
     void Abort();
-    s64 FindStationIndex(unsigned long principalId);
-    nn::pia::transport::StationLocation *GetStationLocationByIndex(unsigned char stationIndex);
+    s64 FindStationIndex(u64 principalId);
+    nn::pia::transport::StationLocation *GetStationLocationByIndex(u8 stationIndex);
     ProcessHostMigrationJob();
-    static s64 StartJoinRequestProcess();
+    static s32 StartJoinRequestProcess();
     s64 SendGreetingMessage();
     s64 HostMigrationFailure();
     s64 WaitGreetingResponse();
@@ -94,17 +99,17 @@ public:
     s64 HostMigrationSuccess();
     s64 WaitNewHostGreeting();
     s64 FinishHostMigration();
-    void SetNewHostStationIndex(unsigned int stationIndex);
-    void SetNewHost(unsigned char stationIndex, char flag);
+    void SetNewHostStationIndex(u32 stationIndex);
+    void SetNewHost(u8 stationIndex, char flag);
     s64 CleanupStatus();
     s64 CleanupImpl();
     u64 Cleanup();
-    s64 StartupMulti(bool a0, unsigned char const*a1, unsigned int a2, unsigned int a3);
-    s64 StartupMultiImpl(bool a0, unsigned short a1);
-    nn::pia::Result MakeHostCandidateRanking(nn::pia::StationIndex a0, unsigned char *a1, unsigned int *a2, unsigned int *a3, bool a4);
-    nn::pia::Result GetRankDecision(unsigned char stationA, unsigned char stationB, bool *isLess, unsigned int *rankValue, unsigned int *rankSerial);
+    s32 StartupMulti(bool a0, u8 const*a1, u32 a2, u32 a3);
+    s64 StartupMultiImpl(bool a0, u16 a1);
+    nn::pia::Result MakeHostCandidateRanking(nn::pia::StationIndex a0, u8 *a1, u32 *a2, u32 *a3, bool a4);
+    nn::pia::Result GetRankDecision(u8 stationA, u8 stationB, bool *isLess, u32 *rankValue, u32 *rankSerial);
     s64 SetRankDecision(nn::pia::StationIndex a0, bool a1);
-    s64 GetStationIndexByPrincipalID(unsigned long a0);
+    s64 GetStationIndexByPrincipalID(u64 a0);
     s64 ResetState();
     s64 SetMonitoringData();
     static void DoNothing();
@@ -118,7 +123,8 @@ OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_resultCode, 56);
 OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_pStepName, 64);
 OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_unk48, 72);
 OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_deadlineTick, 88);
-OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_unk60, 96);
+OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_timeoutMs, 96);
+OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_unk64, 100);
 OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_nextTick, 104);
 OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_lastTick, 112);
 OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_elapsedTick, 120);
@@ -173,6 +179,10 @@ OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_unkc2, 210);
 OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_unkc3, 211);
 OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_unkc4, 212);
 OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_unkc5, 213);
+OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_maxAttempts, 230);
+OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_stationId, 232);
+OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_rankSerial, 236);
+OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_stationResults, 240);
 OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_unke8, 248);
 OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_unkf0, 256);
 OFFSET_ASSERT(nn::pia::session::ProcessHostMigrationJob, m_phase, 272);

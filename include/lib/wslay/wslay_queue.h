@@ -45,8 +45,8 @@ extern "C" {
 #endif
 u64 *wslay_queue_new(void);
 void wslay_queue_free(u64 *a1);
-s64 wslay_queue_push(u64 *a1, s64 a1_);
-s64 wslay_queue_push_front(u64 *a1, s64 a1_);
+s32 wslay_queue_push(u64 *a1, s64 a2);
+s32 wslay_queue_push_front(u64 *a1, s64 a2);
 void nnwebsocket_wslay_queue_pop(s64 a1);
 void *wslay_queue_top(wslay_queue *a0);
 void *wslay_queue_tail(wslay_queue *a0);

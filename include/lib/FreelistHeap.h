@@ -23,8 +23,8 @@ public:
 
     virtual const char *GetName();
     virtual ~FreelistHeap();
-    virtual s64 alloc(unsigned long a0, int a1) = 0;
-    virtual s64 allocTail(unsigned long a0, int a1) = 0;
+    virtual s64 alloc(u64 a0, s32 a1) = 0;
+    virtual s64 allocTail(u64 a0, s32 a1) = 0;
     virtual void free(void *a0) = 0;
     virtual s64 getTypeName() = 0;
     virtual bool contains(void const*a0) = 0;
@@ -38,7 +38,7 @@ public:
     s64 GetFreeSize();
     s64 forEachFreeBlock(void *a0);
     FreelistHeap(char const*a0);
-    s64 initialize(void *a0, unsigned long a1);
+    s64 initialize(void *a0, u64 a1);
     s64 getInfo(void *a0);
 };
 SIZE_ASSERT(FreelistHeap, 208);

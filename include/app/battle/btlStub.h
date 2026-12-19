@@ -41,7 +41,7 @@ void btlStubVoidA(s64 a0);
 s64 btlStubFalseD(void);
 void btlStubVoidB(s64 a0);
 s64 btlStubFalseE(void);
-s64 btlTruncToU16(s64 a1, s64 a1_);
+s64 btlTruncToU16(s64 a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

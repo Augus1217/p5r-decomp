@@ -8,7 +8,7 @@ extern "C" {
 #endif
 s32 gfdDeviceRenderGetScreenWidth(void);
 s32 gfdDeviceRenderGetScreenHeight(void);
-s64 j_gfdCameraWorldToScreenP3(s64 a1, s64 a1_, s64 a3);
+s64 j_gfdCameraWorldToScreenP3(s64 a1, s64 a2, s64 a3);
 #ifdef __cplusplus
 }
 #endif

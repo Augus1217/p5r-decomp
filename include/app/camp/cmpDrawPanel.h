@@ -103,6 +103,16 @@ public:
 SIZE_ASSERT(royalMypalaceRefCell, 8);
 #endif
 
+/// Size 0x8.
+typedef struct scrVideoTableEntry_tag
+{
+    s16 state; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+} scrVideoTableEntry;
+SIZE_ASSERT(scrVideoTableEntry, 8);
+OFFSET_ASSERT(scrVideoTableEntry, state, 0);
+OFFSET_ASSERT(scrVideoTableEntry, unk2, 2);
+
 /// Size 0x60.
 typedef struct subViewerPanelWork_tag
 {
@@ -124,7 +134,8 @@ OFFSET_ASSERT(subViewerPanelWork, pCountTable, 88);
 /// Size 0x28.
 struct sub_D860D0_ret_t
 {
-    u8 unk0[10]; ///< 0x0
+    u8 unk0[2]; ///< 0x0
+    scrVideoTableEntry videoEntry; ///< 0x2
     s8 videoSrc; ///< 0xA
     u8 unkb[17]; ///< 0xB
     s16 unk1c; ///< 0x1C
@@ -136,6 +147,7 @@ struct sub_D860D0_ret_t
 };
 SIZE_ASSERT(sub_D860D0_ret_t, 40);
 OFFSET_ASSERT(sub_D860D0_ret_t, unk0, 0);
+OFFSET_ASSERT(sub_D860D0_ret_t, videoEntry, 2);
 OFFSET_ASSERT(sub_D860D0_ret_t, videoSrc, 10);
 OFFSET_ASSERT(sub_D860D0_ret_t, unkb, 11);
 OFFSET_ASSERT(sub_D860D0_ret_t, unk1c, 28);
@@ -150,13 +162,13 @@ extern "C" {
 #endif
 void cmpDrawStampPanelGlobal(s64 a0, u16 a1, u16 a2, f32 a3, f32 a4);
 void cmpDrawStampPanel(cmpStampPanel *a0, u8 a1, u16 a2, u16 a3, f32 a4, f32 a5);
-void cmpDrawStampPanelMessage(s64 a1, s64 a1_, s64 a3, s64 a4, f64 a5);
-void cmpDrawStampPanelTitle(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, long double a6);
+void cmpDrawStampPanelMessage(s64 a1, s64 a2, s64 a3, s64 a4, f64 a5);
+void cmpDrawStampPanelTitle(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, long double a6);
 void cmpDrawNumberSprites(u32 a0, u8 a1, s32 a2, f32 a3, f32 a4, long double a5, f32 a6);
-void cmpDrawStampPanelSprite(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, long double a7);
-void cmpDrawStampPanelSpritePair(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f64 a7);
-s64 itfMenuDrawScreenScaleOn(u32 a1, u8 a1_, s32 a3, f32 a4, f32 a5, long double a6, long double a7);
-void cmpDrawStampPanelArea(s64 a1, s64 a1_, s64 a3, s64 a4, f64 a5);
+void cmpDrawStampPanelSprite(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, long double a7);
+void cmpDrawStampPanelSpritePair(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f64 a7);
+s64 itfMenuDrawScreenScaleOn(u32 a1, u8 a2, s32 a3, f32 a4, f32 a5, long double a6, long double a7);
+void cmpDrawStampPanelArea(s64 a1, s64 a2, s64 a3, s64 a4, f64 a5);
 s64 fclScript_MYP_CONF_OBJECT(void);
 fldSelectColorSet *fldSelectColorSetUpdate(void);
 s64 mypalaceMenuTaskUpdate(gfdTask *a0, long double a1);
@@ -167,25 +179,25 @@ s64 subViewerPanelTaskUpdate(gfdTask *a0);
 s64 mypalaceListTaskFree(gfdTask *a0);
 sub_D860D0_ret_t *msnDataGetVideoTable(void);
 s64 msnDataGetVideoInfo(s64 a1);
-s64 msnDataGetVideoTrackCount(s64 a1);
-s64 subVideoViewerGetListCount(s64 a1);
+s32 msnDataGetVideoTrackCount(s64 a1);
+s32 subVideoViewerGetListCount(s64 a1);
 s64 subVideoViewerGetListEntries(s64 a1);
-s64 msnSoundTrackGetCount(void);
+s32 msnSoundTrackGetCount(void);
 s64 msnDataGetSoundTable(void);
 s64 subMypGetEntryData(s64 a1);
-s64 subMypGetEntryLimit(s64 a1);
-s64 subMypGetListCount(s64 a1);
+s32 subMypGetEntryLimit(s64 a1);
+s32 subMypGetListCount(s64 a1);
 s64 subMypGetListEntries(s64 a1);
-s64 msnImageGetCount(void);
+s32 msnImageGetCount(void);
 s64 subGalleryGetListData(void);
 s64 msnItemTableGetEntry(s64 a1);
 s64 msnRecordTableGetRecord(s64 a1);
-s64 msnRecordTableGetRecordValue(s64 a1);
-s64 msnMypGetEntryValue(s64 a1);
+s32 msnRecordTableGetRecordValue(s64 a1);
+s32 msnMypGetEntryValue(s64 a1);
 s64 msnMypGetEntryData(s64 a1);
-s64 khDataGetEntryCount(void);
+s32 khDataGetEntryCount(void);
 s64 testMenuDraw(s64 a1);
-s64 khDataGetEntryKind(s64 a1);
+s32 khDataGetEntryKind(s64 a1);
 #ifdef __cplusplus
 }
 #endif

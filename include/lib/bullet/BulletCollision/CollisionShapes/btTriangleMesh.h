@@ -7,16 +7,80 @@
 class btTriangleMesh
 {
 public:
-    u8 m_unk8[232]; ///< 0x8
+    f32 scaleX; ///< 0x8
+    f32 field_c; ///< 0xC
+    f32 scaleZ; ///< 0x10
+    f32 field_14; ///< 0x14
+    u8 m_unk18[4]; ///< 0x18
+    s32 vertexNum; ///< 0x1C
+    s32 isLocked; ///< 0x20
+    u8 m_unk24[4]; ///< 0x24
+    void *pVertexBuffer; ///< 0x28
+    u8 isDirty; ///< 0x30
+    u8 m_unk31[15]; ///< 0x31
+    s32 indexNum; ///< 0x40
+    u8 m_unk44[40]; ///< 0x44
+    s32 meshNum; ///< 0x6C
+    u8 m_unk70[8]; ///< 0x70
+    s64 pMeshData; ///< 0x78
+    u8 ownsMeshData; ///< 0x80
+    u8 m_unk81[11]; ///< 0x81
+    s32 triNum; ///< 0x8C
+    u8 m_unk90[8]; ///< 0x90
+    s64 pIndexData; ///< 0x98
+    u8 ownsIndexData; ///< 0xA0
+    u8 m_unka1[23]; ///< 0xA1
+    s64 pColorData; ///< 0xB8
+    u8 ownsColorData; ///< 0xC0
+    u8 m_unkc1[23]; ///< 0xC1
+    s64 pAuxData; ///< 0xD8
+    u8 ownsAuxData; ///< 0xE0
+    u8 m_unke1[7]; ///< 0xE1
+    u8 use32BitIndices; ///< 0xE8
+    u8 use4ComponentVertices; ///< 0xE9
+    u8 m_unkea[2]; ///< 0xEA
+    s32 frameNum; ///< 0xEC
 
     virtual ~btTriangleMesh();
     btTriangleMesh(bool a0, bool a1);
-    s64 addTriangle(float *a0, float *a1, float *a2, char a3);
-    void preallocateVertices(int a0);
-    void preallocateIndices(int a0);
+    s64 addTriangle(f32 *a0, f32 *a1, f32 *a2, char a3);
+    void preallocateVertices(s32 a0);
+    void preallocateIndices(s32 a0);
 };
 SIZE_ASSERT(btTriangleMesh, 240);
-OFFSET_ASSERT(btTriangleMesh, m_unk8, 8);
+OFFSET_ASSERT(btTriangleMesh, scaleX, 8);
+OFFSET_ASSERT(btTriangleMesh, field_c, 12);
+OFFSET_ASSERT(btTriangleMesh, scaleZ, 16);
+OFFSET_ASSERT(btTriangleMesh, field_14, 20);
+OFFSET_ASSERT(btTriangleMesh, m_unk18, 24);
+OFFSET_ASSERT(btTriangleMesh, vertexNum, 28);
+OFFSET_ASSERT(btTriangleMesh, isLocked, 32);
+OFFSET_ASSERT(btTriangleMesh, m_unk24, 36);
+OFFSET_ASSERT(btTriangleMesh, pVertexBuffer, 40);
+OFFSET_ASSERT(btTriangleMesh, isDirty, 48);
+OFFSET_ASSERT(btTriangleMesh, m_unk31, 49);
+OFFSET_ASSERT(btTriangleMesh, indexNum, 64);
+OFFSET_ASSERT(btTriangleMesh, m_unk44, 68);
+OFFSET_ASSERT(btTriangleMesh, meshNum, 108);
+OFFSET_ASSERT(btTriangleMesh, m_unk70, 112);
+OFFSET_ASSERT(btTriangleMesh, pMeshData, 120);
+OFFSET_ASSERT(btTriangleMesh, ownsMeshData, 128);
+OFFSET_ASSERT(btTriangleMesh, m_unk81, 129);
+OFFSET_ASSERT(btTriangleMesh, triNum, 140);
+OFFSET_ASSERT(btTriangleMesh, m_unk90, 144);
+OFFSET_ASSERT(btTriangleMesh, pIndexData, 152);
+OFFSET_ASSERT(btTriangleMesh, ownsIndexData, 160);
+OFFSET_ASSERT(btTriangleMesh, m_unka1, 161);
+OFFSET_ASSERT(btTriangleMesh, pColorData, 184);
+OFFSET_ASSERT(btTriangleMesh, ownsColorData, 192);
+OFFSET_ASSERT(btTriangleMesh, m_unkc1, 193);
+OFFSET_ASSERT(btTriangleMesh, pAuxData, 216);
+OFFSET_ASSERT(btTriangleMesh, ownsAuxData, 224);
+OFFSET_ASSERT(btTriangleMesh, m_unke1, 225);
+OFFSET_ASSERT(btTriangleMesh, use32BitIndices, 232);
+OFFSET_ASSERT(btTriangleMesh, use4ComponentVertices, 233);
+OFFSET_ASSERT(btTriangleMesh, m_unkea, 234);
+OFFSET_ASSERT(btTriangleMesh, frameNum, 236);
 
 /// Size 0xF0.
 typedef struct bulletContactTracker_tag
@@ -73,7 +137,7 @@ OFFSET_ASSERT(bulletCountedOwner, pRefCount, 40);
 /// Size 0xF0.
 typedef struct bulletIndexStore_tag
 {
-    u8 unk0[40]; ///< 0x0
+    s16 indices[20]; ///< 0x0
     s64 pList; ///< 0x28
     u8 unk30[124]; ///< 0x30
     s32 count; ///< 0xAC
@@ -92,7 +156,7 @@ typedef struct bulletIndexStore_tag
     u8 unke9[7]; ///< 0xE9
 } bulletIndexStore;
 SIZE_ASSERT(bulletIndexStore, 240);
-OFFSET_ASSERT(bulletIndexStore, unk0, 0);
+OFFSET_ASSERT(bulletIndexStore, indices, 0);
 OFFSET_ASSERT(bulletIndexStore, pList, 40);
 OFFSET_ASSERT(bulletIndexStore, unk30, 48);
 OFFSET_ASSERT(bulletIndexStore, count, 172);
@@ -204,5 +268,5 @@ OFFSET_ASSERT(bulletTriangleMeshData, unke1, 225);
 
 extern "C" {
 s64 bulletIndexStoreAppend(bulletIndexStore *store, s32 index);
-s64 bulletVertexFindOrAdd(bulletContactTracker *tracker, f32 *point, char dedupe);
+s32 bulletVertexFindOrAdd(bulletContactTracker *tracker, f32 *point, char dedupe);
 }

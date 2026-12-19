@@ -26,7 +26,7 @@ public:
 
     virtual ~bulletIndexList();
     virtual s64 getClosestPoints();
-    bulletIndexList(long a0, long a1);
+    bulletIndexList(s64 a0, s64 a1);
 };
 SIZE_ASSERT(bulletIndexList, 24);
 OFFSET_ASSERT(bulletIndexList, m_pBegin, 8);

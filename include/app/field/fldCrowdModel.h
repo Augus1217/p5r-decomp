@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2.h"
+#include "app/battle/btlAction_2_types.h"
 
 /// Size 0x60.
 typedef struct fldCrowdBillBoard_tag
@@ -148,11 +148,11 @@ u32 fldMsgCtxGetId(fldMsgCtx *a0);
 void fldSpdStartMessage(s64 a0, fldSpdPlayerMessageStart *a1, u32 a2, u32 a3, u32 a4);
 gfdTask *fldMsgEnd(fldMsgEndCtx *a0);
 gfdTask *fldMenuEnd(fldSpdPlayerFlag *a0, char a1);
-s64 fldSpdUpdateMessage(fldSpdPlayerMessage *a0, u32 a1);
+s32 fldSpdUpdateMessage(fldSpdPlayerMessage *a0, u32 a1);
 void fldMsgUpdate(fldMsgUpdateCtx *ctx, char end, char closeMenu);
 s64 fldMsgGetString(fldMsgStrCtx *a0, u8 *a1, s64 a2);
 sub_E505C0_ret_t *fldSpdGetData(fldSpdPlayerData *a0);
-s64 fldSpdGetDataSize(fldSpdPlayerDataSize *a0);
+s32 fldSpdGetDataSize(fldSpdPlayerDataSize *a0);
 #ifdef __cplusplus
 }
 #endif

@@ -189,7 +189,11 @@ typedef struct fldPauseEndWork_tag
     s64 pTask; ///< 0x100
     u8 unk108[1320]; ///< 0x108
     s64 pPauseTask; ///< 0x630
-    u8 unk638[92252]; ///< 0x638
+    u8 unk638[80776]; ///< 0x638
+    s32 unitNum; ///< 0x141C0
+    u8 unk141c4[12]; ///< 0x141C4
+    fldUnitData *unitTable[1432]; ///< 0x141D0
+    u8 unk16e90[4]; ///< 0x16E90
     _98941AE0DA0456EEDF8DECB24F052F31 flags; ///< 0x16E94
     u8 unk16e96[2]; ///< 0x16E96
 } fldPauseEndWork;
@@ -199,17 +203,25 @@ OFFSET_ASSERT(fldPauseEndWork, pTask, 256);
 OFFSET_ASSERT(fldPauseEndWork, unk108, 264);
 OFFSET_ASSERT(fldPauseEndWork, pPauseTask, 1584);
 OFFSET_ASSERT(fldPauseEndWork, unk638, 1592);
+OFFSET_ASSERT(fldPauseEndWork, unitNum, 82368);
+OFFSET_ASSERT(fldPauseEndWork, unk141c4, 82372);
+OFFSET_ASSERT(fldPauseEndWork, unitTable, 82384);
+OFFSET_ASSERT(fldPauseEndWork, unk16e90, 93840);
 OFFSET_ASSERT(fldPauseEndWork, flags, 93844);
 OFFSET_ASSERT(fldPauseEndWork, unk16e96, 93846);
 
 /// Size 0x2A8.
 typedef struct fldPauseResumeWork_tag
 {
-    u8 unk0[672]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    s16 resumeFlags; ///< 0x4
+    u8 unk6[666]; ///< 0x6
     s64 pNpcRes; ///< 0x2A0
 } fldPauseResumeWork;
 SIZE_ASSERT(fldPauseResumeWork, 680);
 OFFSET_ASSERT(fldPauseResumeWork, unk0, 0);
+OFFSET_ASSERT(fldPauseResumeWork, resumeFlags, 4);
+OFFSET_ASSERT(fldPauseResumeWork, unk6, 6);
 OFFSET_ASSERT(fldPauseResumeWork, pNpcRes, 672);
 
 /// Size 0x1C0.
@@ -223,7 +235,9 @@ typedef struct fldPauseStartWork_tag
     s64 pCameraTask; ///< 0x100
     u8 unk108[40]; ///< 0x108
     s64 pRunTask; ///< 0x130
-    u8 unk138[128]; ///< 0x138
+    u8 unk138[72]; ///< 0x138
+    s32 unitNum; ///< 0x180
+    u8 unk184[52]; ///< 0x184
     s64 pExistTask; ///< 0x1B8
 } fldPauseStartWork;
 SIZE_ASSERT(fldPauseStartWork, 448);
@@ -236,6 +250,8 @@ OFFSET_ASSERT(fldPauseStartWork, pCameraTask, 256);
 OFFSET_ASSERT(fldPauseStartWork, unk108, 264);
 OFFSET_ASSERT(fldPauseStartWork, pRunTask, 304);
 OFFSET_ASSERT(fldPauseStartWork, unk138, 312);
+OFFSET_ASSERT(fldPauseStartWork, unitNum, 384);
+OFFSET_ASSERT(fldPauseStartWork, unk184, 388);
 OFFSET_ASSERT(fldPauseStartWork, pExistTask, 440);
 
 /// Size 0x17100.
@@ -351,7 +367,9 @@ typedef struct fldProcObjInteractWork_tag
     s64 pCheckTask; ///< 0x1B8
     u8 unk1c0[1136]; ///< 0x1C0
     s64 pRootTask; ///< 0x630
-    u8 unk638[92240]; ///< 0x638
+    u8 unk638[8248]; ///< 0x638
+    fldPCStealthWork stealthWork; ///< 0x2670
+    u8 unk31d3[81077]; ///< 0x31D3
     s64 pObjFlag; ///< 0x16E88
 } fldProcObjInteractWork;
 SIZE_ASSERT(fldProcObjInteractWork, 93840);
@@ -364,6 +382,8 @@ OFFSET_ASSERT(fldProcObjInteractWork, pCheckTask, 440);
 OFFSET_ASSERT(fldProcObjInteractWork, unk1c0, 448);
 OFFSET_ASSERT(fldProcObjInteractWork, pRootTask, 1584);
 OFFSET_ASSERT(fldProcObjInteractWork, unk638, 1592);
+OFFSET_ASSERT(fldProcObjInteractWork, stealthWork, 9840);
+OFFSET_ASSERT(fldProcObjInteractWork, unk31d3, 12755);
 OFFSET_ASSERT(fldProcObjInteractWork, pObjFlag, 93832);
 
 /// Size 0x638.
@@ -417,7 +437,9 @@ typedef struct fldProcTransformWork_tag
 {
     u8 unk0[1584]; ///< 0x0
     s64 pTask; ///< 0x630
-    u8 unk638[92232]; ///< 0x638
+    u8 unk638[8248]; ///< 0x638
+    fldPCStealthWork stealthWork; ///< 0x2670
+    u8 unk31d3[81069]; ///< 0x31D3
     s64 taskId; ///< 0x16E80
     s64 pResult; ///< 0x16E88
 } fldProcTransformWork;
@@ -425,6 +447,8 @@ SIZE_ASSERT(fldProcTransformWork, 93840);
 OFFSET_ASSERT(fldProcTransformWork, unk0, 0);
 OFFSET_ASSERT(fldProcTransformWork, pTask, 1584);
 OFFSET_ASSERT(fldProcTransformWork, unk638, 1592);
+OFFSET_ASSERT(fldProcTransformWork, stealthWork, 9840);
+OFFSET_ASSERT(fldProcTransformWork, unk31d3, 12755);
 OFFSET_ASSERT(fldProcTransformWork, taskId, 93824);
 OFFSET_ASSERT(fldProcTransformWork, pResult, 93832);
 
@@ -463,12 +487,12 @@ OFFSET_ASSERT(fldSubTask, pTask, 93832);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 procSetPause(gfdTask *a0, long double a1);
+s32 procSetPause(gfdTask *a0, long double a1);
 bool fldCheckExec(gfdTask *a0);
-s64 fldProcCheckEnd(gfdTask *a0);
+s32 fldProcCheckEnd(gfdTask *a0);
 s64 fldPanelDisableHide(gfdTask *result);
 bool fldCheckScnChangeReq(gfdTask *a0);
-s64 fldPCCheckSearchMode(gfdTask *a0);
+s32 fldPCCheckSearchMode(gfdTask *a0);
 s64 fldTaskSetFloatParam(gfdTask *result, f32 a1);
 s64 fldProcStartResidentScript3(s64 a1);
 char timerCheckEnd(fldMainWork_t *pWork);
@@ -482,17 +506,17 @@ char hitExec(fldMainWork_t *pWork);
 s64 fldProcUpdateSubTask(fldProcSubWork *a0);
 char npcExec(fldMainWork_t *pWork);
 s64 fldProcNpcCheckEnd(fldEventNpcWork *a0);
-s64 fldProcCheckDoorInteract(fldProcInteractWork *a0);
+s32 fldProcCheckDoorInteract(fldProcInteractWork *a0);
 s64 fldProcCheckDngEnd(fldProcDngWork *a0);
 char tboxExec(fldMainWork_t *pWork);
 s64 fldProcCheckLocalEnd(fldProcWork_t *a0);
 fldPos_t *fldProcStartSixSenseByHitPos(void *a0);
 s64 fldProcCheckCommonScriptEnd(fldProcCommonScriptWork *a0);
-s64 fldProcStartSixSenseScript(fldProcSixSenseWork *a0);
+s32 fldProcStartSixSenseScript(fldProcSixSenseWork *a0);
 s64 fldProcCheckCommonScriptDone(fldProcEventWork *a0);
-s64 fldProcStartSixSense(fldProcMainWorkView *a0);
+s32 fldProcStartSixSense(fldProcMainWorkView *a0);
 s64 j_fldLocalCheckEndCommonScript(s64 a1);
-s64 fldProcCheckSearchObject(void *a0);
+s32 fldProcCheckSearchObject(void *a0);
 s64 fldProcRouteCheckEnd(fldRouteWork *a0);
 char partyExec(fldMainWork_t *pWork);
 s64 fldProcPcCheckEndRelease(fldEventNpcWork *a0);
@@ -500,25 +524,25 @@ s64 fldProcReturnZero(void);
 s64 fldProcTaskCheckEnd(fldEventNpcWork *a0);
 char campExec(fldMainWork_t *pWork);
 char campCheckEnd(fldMainWork_t *pWork);
-s64 fldCmnScrStart(fldCmnScrWork *a0);
+s32 fldCmnScrStart(fldCmnScrWork *a0);
 s64 fldPanelRoadmapUpdate(fldPanelRoadmapMainView *a0);
-s64 fldLocalStartMenuScript(void *a0);
+s32 fldLocalStartMenuScript(void *a0);
 s64 fldProcResumeCheckEnd(fldPauseResumeWork *a0);
-s64 fldProcStartObjInteract(fldProcObjInteractWork *a0);
+s32 fldProcStartObjInteract(fldProcObjInteractWork *a0);
 s64 fldProcTaskCheckExist(fldSubTask *a0);
-s64 fldMissionStart(void *a0);
+s32 fldMissionStart(void *a0);
 s64 fldCmnScrEnd(fldCmnScrEndWork *a0);
-s64 fldMainCheckCoverStart(fldMainCoverOwner *a0);
+s32 fldMainCheckCoverStart(fldMainCoverOwner *a0);
 s64 fldProcSyncPause(s64 a1);
 s64 fldLocalResumeFromPause(fldLocalPauseWork *a0);
 s64 fldLocalSetMouseFromState(s64 a1);
-s64 fldPauseStart(fldPauseStartWork *a0);
+s32 fldPauseStart(fldPauseStartWork *a0);
 s64 fldPauseEnd(fldPauseEndWork *a0);
-s64 fldProcStartPCFadeOut(fldProcPCFadeWork *a0);
+s32 fldProcStartPCFadeOut(fldProcPCFadeWork *a0);
 s64 fldProcClearPCFade(s64 a1);
 gfdTask *fldProcStartTransform(fldProcTransformWork *a0);
 s64 fldProcWaitCheckEnd(fldSubTask *a0);
-s64 fldProcCheckSaveEnable(fldMainWork_t *a0);
+s32 fldProcCheckSaveEnable(fldMainWork_t *a0);
 s64 scrTurnUpdate(gfdTask *id, f32 deltaTime);
 void scrTurnShutdown(gfdTask *id);
 #ifdef __cplusplus

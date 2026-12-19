@@ -161,7 +161,7 @@ typedef struct fldLightCtrl_tag
     fldLightCtrlInputSecond *pInputSecond; ///< 0x20
     fldLightCtrlInputThird *pInputThird; ///< 0x28
     fldLightCtrlInputFourth *pInputFourth; ///< 0x30
-    u8 unk38[48]; ///< 0x38
+    fldInputHandle *pInputHandles[6]; ///< 0x38
     u8 enabled; ///< 0x68
     u8 pad_69[7]; ///< 0x69
 } fldLightCtrl_t;
@@ -173,7 +173,7 @@ OFFSET_ASSERT(fldLightCtrl_t, pInputFirst, 24);
 OFFSET_ASSERT(fldLightCtrl_t, pInputSecond, 32);
 OFFSET_ASSERT(fldLightCtrl_t, pInputThird, 40);
 OFFSET_ASSERT(fldLightCtrl_t, pInputFourth, 48);
-OFFSET_ASSERT(fldLightCtrl_t, unk38, 56);
+OFFSET_ASSERT(fldLightCtrl_t, pInputHandles, 56);
 OFFSET_ASSERT(fldLightCtrl_t, enabled, 104);
 
 /// Size 0x68.
@@ -310,11 +310,11 @@ s64 fldMenuTaskMain(gfdTask *a1);
 bool fldScrLightCtrlIsOver(gfdTask *a1);
 s64 fldScrLightCtrlGetValue(gfdTask *a1);
 void fldLightCtrlSetReady(fldLightCtrlHandle *a0);
-gfdAnimController *fldLightAddAnim(u16 a1, u8 a1_, u8 a3, s32 a4);
-s64 fldLightFindAnimUid(s64 a1, s64 a1_);
+gfdAnimController *fldLightAddAnim(u16 a1, u8 a2, u8 a3, s32 a4);
+s64 fldLightFindAnimUid(s64 a1, s64 a2);
 void fldLightGroupSetAnim(u8 group, s32 frame);
-fldMainWork_t *fldLightAddSource(u16 a1, f32 a1_, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
-fldMainWork_t *fldLightSetParams(s32 a1, s32 a1_, s32 a3);
+fldMainWork_t *fldLightAddSource(u16 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
+fldMainWork_t *fldLightSetParams(s32 a1, s32 a2, s32 a3);
 s64 fldLightGetTaskHead(void);
 void fldLightCameraInterp(fldMenuIcon *a0, char a1, char a2);
 #ifdef __cplusplus

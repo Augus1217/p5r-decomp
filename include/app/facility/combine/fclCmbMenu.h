@@ -37,7 +37,7 @@ extern "C" {
 sub_960054_ret_t *fclCmbMenuGetInputRef(s64 a1);
 ilist_s *fclCmbEntryListCreate(u64 a0);
 void fclCmbMenuSetCallback(fclTargetRef *a0, s32 a1, s64 a2, s64 a3, s32 a4);
-fclCmbMenuStart_ret_t *fclCmbMenuStart(gfdTask *a1, u32 a1_);
+fclCmbMenuStart_ret_t *fclCmbMenuStart(gfdTask *a1, u32 a2);
 s64 fclCmbListMain(gfdTask *a1);
 s64 fclMessageListTaskDestroy(gfdTask *a0);
 s64 fclCmbMenuSetCursorById(fclTargetRef *a0, s32 a1);

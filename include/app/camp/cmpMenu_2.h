@@ -44,12 +44,14 @@ OFFSET_ASSERT(cmpMenuResetState, state, 2);
 /// Size 0x30.
 typedef struct fldMessageDrawParam_tag
 {
-    u8 unk0[40]; ///< 0x0
+    u8 unk0[12]; ///< 0x0
+    s16 charCodes[14]; ///< 0xC
     s32 align; ///< 0x28
     s32 style; ///< 0x2C
 } fldMessageDrawParam;
 SIZE_ASSERT(fldMessageDrawParam, 48);
 OFFSET_ASSERT(fldMessageDrawParam, unk0, 0);
+OFFSET_ASSERT(fldMessageDrawParam, charCodes, 12);
 OFFSET_ASSERT(fldMessageDrawParam, align, 40);
 OFFSET_ASSERT(fldMessageDrawParam, style, 44);
 

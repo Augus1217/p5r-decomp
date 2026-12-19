@@ -19,7 +19,7 @@ typedef struct fldDashEffPart_tag
     f32 size; ///< 0x28
     u8 alpha; ///< 0x2C
     u8 alphaRange; ///< 0x2D
-    u8 unk2e[2]; ///< 0x2E
+    s16 partFlags; ///< 0x2E
 } fldDashEffPart;
 SIZE_ASSERT(fldDashEffPart, 48);
 OFFSET_ASSERT(fldDashEffPart, posX, 0);
@@ -35,13 +35,14 @@ OFFSET_ASSERT(fldDashEffPart, halfSize, 36);
 OFFSET_ASSERT(fldDashEffPart, size, 40);
 OFFSET_ASSERT(fldDashEffPart, alpha, 44);
 OFFSET_ASSERT(fldDashEffPart, alphaRange, 45);
-OFFSET_ASSERT(fldDashEffPart, unk2e, 46);
+OFFSET_ASSERT(fldDashEffPart, partFlags, 46);
 
 /// Size 0x1C.
 typedef struct fldDashQuad_tag
 {
     f32 deltaTime; ///< 0x0
-    u8 unk4[8]; ///< 0x4
+    u8 unk4[4]; ///< 0x4
+    u8 parts[4]; ///< 0x8
     f32 rate; ///< 0xC
     f32 initX; ///< 0x10
     f32 initY; ///< 0x14
@@ -50,6 +51,7 @@ typedef struct fldDashQuad_tag
 SIZE_ASSERT(fldDashQuad, 28);
 OFFSET_ASSERT(fldDashQuad, deltaTime, 0);
 OFFSET_ASSERT(fldDashQuad, unk4, 4);
+OFFSET_ASSERT(fldDashQuad, parts, 8);
 OFFSET_ASSERT(fldDashQuad, rate, 12);
 OFFSET_ASSERT(fldDashQuad, initX, 16);
 OFFSET_ASSERT(fldDashQuad, initY, 20);
@@ -59,7 +61,7 @@ OFFSET_ASSERT(fldDashQuad, scale, 24);
 extern "C" {
 #endif
 gfdTask *fldLocalDashFilterCreate(gfdTask *a1);
-s64 fldLocalBlurUpdate(gfdTask *a1, f32 a1_);
+s64 fldLocalBlurUpdate(gfdTask *a1, f32 a2);
 s64 fldLocalBlurFree(gfdTask *a0);
 s64 fldDashEffUpdate(gfdTask *a0);
 void fldLocalDashEffPartInit(fldDashEffPart *a0, f32 a1, f32 a2);

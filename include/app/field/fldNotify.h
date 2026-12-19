@@ -205,7 +205,7 @@ class gameSequenceState
 {
 public:
     // layout unknown: no IDB struct
-    gameSequenceState(long a0);
+    gameSequenceState(s64 a0);
 };
 #endif
 
@@ -213,25 +213,25 @@ public:
 extern "C" {
 #endif
 s64 fldNotifyWindowRequestClose(fldNotifyWindow *a0);
-s64 fldNotifyWindowGetState(fldNotifyWindow *a0);
+s32 fldNotifyWindowGetState(fldNotifyWindow *a0);
 s64 fldNotifyWindowSetItems(fldNotifyWindow *a0, u32 *a1);
 ilist_s *itfFontListCreate(u64 a0, u64 a1);
 s64 fldNotifyWindowOpen(fldNotifyWindow *a0);
 s64 fldNotifyWindowSetSelection(fldNotifyWindow *a0, u32 a1);
 s64 fldNotifyWindowSetMode(fldNotifyWindow *a0, s32 a1);
 s64 fldNotifyWindowReset(fldNotifyWindow *a0);
-s64 fldNotifyWindowGetResult(fldNotifyWindow *a0);
+s32 fldNotifyWindowGetResult(fldNotifyWindow *a0);
 s64 fldStaffRollMenuDraw(s64 a0, fldStaffRollMenu *a1);
 void fldStaffRollMenuDrawPanel(fldStaffRollMenu *a0);
-void fldStaffRollMenuDrawFrame(s64 a1, s64 a1_, s64 a3);
+void fldStaffRollMenuDrawFrame(s64 a1, s64 a2, s64 a3);
 void fldDrawQuadFrame(fldCameraMatrix *a0, s32 a1, char a2, f32 a3, f32 a4);
 s64 fldListItemsDraw(ilist_s *a0, u8 a1, u32 *a2, f32 a3, f32 a4, long double a5);
 s64 subSaveDataLoadStart(void);
 s64 fldSaveMessageTask(gfdTask *a0);
 s64 fldNotifyWindowTaskDestroy(gfdTask *a0);
 s64 subSaveDataLoadRequest(fldClearDataCheck *a0);
-s64 subSaveDataLoadIsDone(fldSaveDataLoadRef *a0);
-s64 appTitleSaveLoadSequenceUpdate(appTitleSaveLoadSeq *a0, gfdTask *a1, f32 a2);
+s32 subSaveDataLoadIsDone(fldSaveDataLoadRef *a0);
+s32 appTitleSaveLoadSequenceUpdate(appTitleSaveLoadSeq *a0, gfdTask *a1, f32 a2);
 s64 itfBuildStaffRollTable(void *a1);
 s64 j_gfdMemFree_18(s64 a1);
 #ifdef __cplusplus

@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAnimationEnemy_2.h"
-#include "app/battle/btlSoundBoss.h"
 
 namespace btl { namespace animation { 
 /// Size 0x228.
@@ -16,15 +16,15 @@ public:
     Boss_0x0D5(gfw::SmartPointer<btl::Unit> a0);
     ~Boss_0x0D5();
     s64 Start(char a0, char a1, long double a2, long double a3, long double a4);
-    s64 StartNoBlend(bool a0, bool a1, float a2, float a3, float a4);
+    s64 StartNoBlend(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
     bool IsDownEnd();
     virtual bool IsDown();
-    s64 StartBlend(bool a0, bool a1, float a2, float a3, float a4);
+    s64 StartBlend(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
     virtual s64 IsMoving();
     s64 IsKnockedOut();
-    s64 DownWait(float a0, float a3, char a4, float a5, char a6);
-    void MoveTo(char a0, gfw::Vec3 *a3, float a4, float a5);
-    s64 PlayAnimation(int a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
+    s64 DownWait(f32 a0, f32 a3, char a4, f32 a5, char a6);
+    void MoveTo(char a0, gfw::Vec3 *a3, f32 a4, f32 a5);
+    s64 PlayAnimation(s32 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
     void SetAnimSpeed();
 };
 } }

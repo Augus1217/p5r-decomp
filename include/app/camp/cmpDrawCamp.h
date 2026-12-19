@@ -143,17 +143,91 @@ OFFSET_ASSERT(cmpCampDrawState, scaleX, 3372);
 OFFSET_ASSERT(cmpCampDrawState, scaleY, 3376);
 OFFSET_ASSERT(cmpCampDrawState, unkd34, 3380);
 
+/// Size 0x20.
+typedef struct cmpDetailTabEntry_tag
+{
+    u8 tabFlags; ///< 0x0
+    u8 unk1[1]; ///< 0x1
+    s16 tabId; ///< 0x2
+    s16 tabIdx; ///< 0x4
+    u8 unk6[6]; ///< 0x6
+    f32 posX; ///< 0xC
+    u8 unk10[8]; ///< 0x10
+    f32 scale; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} cmpDetailTabEntry;
+SIZE_ASSERT(cmpDetailTabEntry, 32);
+OFFSET_ASSERT(cmpDetailTabEntry, tabFlags, 0);
+OFFSET_ASSERT(cmpDetailTabEntry, unk1, 1);
+OFFSET_ASSERT(cmpDetailTabEntry, tabId, 2);
+OFFSET_ASSERT(cmpDetailTabEntry, tabIdx, 4);
+OFFSET_ASSERT(cmpDetailTabEntry, unk6, 6);
+OFFSET_ASSERT(cmpDetailTabEntry, posX, 12);
+OFFSET_ASSERT(cmpDetailTabEntry, unk10, 16);
+OFFSET_ASSERT(cmpDetailTabEntry, scale, 24);
+OFFSET_ASSERT(cmpDetailTabEntry, unk1c, 28);
+
 /// Size 0x10.
 typedef struct cmpParticleEffectParams_tag
 {
-    u8 unk0[12]; ///< 0x0
+    s32 effectId; ///< 0x0
+    u8 unk4[8]; ///< 0x4
     s16 colorMode; ///< 0xC
     s16 count; ///< 0xE
 } cmpParticleEffectParams;
 SIZE_ASSERT(cmpParticleEffectParams, 16);
-OFFSET_ASSERT(cmpParticleEffectParams, unk0, 0);
+OFFSET_ASSERT(cmpParticleEffectParams, effectId, 0);
+OFFSET_ASSERT(cmpParticleEffectParams, unk4, 4);
 OFFSET_ASSERT(cmpParticleEffectParams, colorMode, 12);
 OFFSET_ASSERT(cmpParticleEffectParams, count, 14);
+
+/// Size 0x20.
+typedef struct cmpPartyPanelSlotEquip_tag
+{
+    s16 posX; ///< 0x0
+    s16 posY; ///< 0x2
+    u8 unk4[4]; ///< 0x4
+    s16 itemId; ///< 0x8
+    s16 unitIdx; ///< 0xA
+    u8 unkc[2]; ///< 0xC
+    s8 equipType; ///< 0xE
+    u8 unkf[1]; ///< 0xF
+    f32 offsetX; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    f32 scale; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} cmpPartyPanelSlotEquip;
+SIZE_ASSERT(cmpPartyPanelSlotEquip, 32);
+OFFSET_ASSERT(cmpPartyPanelSlotEquip, posX, 0);
+OFFSET_ASSERT(cmpPartyPanelSlotEquip, posY, 2);
+OFFSET_ASSERT(cmpPartyPanelSlotEquip, unk4, 4);
+OFFSET_ASSERT(cmpPartyPanelSlotEquip, itemId, 8);
+OFFSET_ASSERT(cmpPartyPanelSlotEquip, unitIdx, 10);
+OFFSET_ASSERT(cmpPartyPanelSlotEquip, unkc, 12);
+OFFSET_ASSERT(cmpPartyPanelSlotEquip, equipType, 14);
+OFFSET_ASSERT(cmpPartyPanelSlotEquip, unkf, 15);
+OFFSET_ASSERT(cmpPartyPanelSlotEquip, offsetX, 16);
+OFFSET_ASSERT(cmpPartyPanelSlotEquip, unk14, 20);
+OFFSET_ASSERT(cmpPartyPanelSlotEquip, scale, 24);
+OFFSET_ASSERT(cmpPartyPanelSlotEquip, unk1c, 28);
+
+/// Size 0x28.
+typedef struct cmpPartyPanelSlotFrame_tag
+{
+    f32 scale; ///< 0x0
+    f32 angle; ///< 0x4
+    u8 unk8[24]; ///< 0x8
+    s16 sprIdx; ///< 0x20
+    u8 unk22[2]; ///< 0x22
+    f32 pivotY; ///< 0x24
+} cmpPartyPanelSlotFrame;
+SIZE_ASSERT(cmpPartyPanelSlotFrame, 40);
+OFFSET_ASSERT(cmpPartyPanelSlotFrame, scale, 0);
+OFFSET_ASSERT(cmpPartyPanelSlotFrame, angle, 4);
+OFFSET_ASSERT(cmpPartyPanelSlotFrame, unk8, 8);
+OFFSET_ASSERT(cmpPartyPanelSlotFrame, sprIdx, 32);
+OFFSET_ASSERT(cmpPartyPanelSlotFrame, unk22, 34);
+OFFSET_ASSERT(cmpPartyPanelSlotFrame, pivotY, 36);
 
 /// Size 0x118.
 typedef struct cmpPartyPanel_tag
@@ -242,7 +316,14 @@ typedef struct cmpSlotWork_tag
     f32 valXC; ///< 0xD8
     f32 valYC; ///< 0xDC
     f32 valZC; ///< 0xE0
-    u8 unke4[876]; ///< 0xE4
+    u8 workBuf[48]; ///< 0xE4
+    u8 unk114[8]; ///< 0x114
+    f32 scaleA; ///< 0x11C
+    f32 field_120; ///< 0x120
+    u8 unk124[8]; ///< 0x124
+    f32 scaleB; ///< 0x12C
+    f32 field_130; ///< 0x130
+    u8 unk134[796]; ///< 0x134
     s64 unk450; ///< 0x450
     u8 unk458[24]; ///< 0x458
     s64 unk470; ///< 0x470
@@ -278,7 +359,14 @@ OFFSET_ASSERT(cmpSlotWork, unkd4, 212);
 OFFSET_ASSERT(cmpSlotWork, valXC, 216);
 OFFSET_ASSERT(cmpSlotWork, valYC, 220);
 OFFSET_ASSERT(cmpSlotWork, valZC, 224);
-OFFSET_ASSERT(cmpSlotWork, unke4, 228);
+OFFSET_ASSERT(cmpSlotWork, workBuf, 228);
+OFFSET_ASSERT(cmpSlotWork, unk114, 276);
+OFFSET_ASSERT(cmpSlotWork, scaleA, 284);
+OFFSET_ASSERT(cmpSlotWork, field_120, 288);
+OFFSET_ASSERT(cmpSlotWork, unk124, 292);
+OFFSET_ASSERT(cmpSlotWork, scaleB, 300);
+OFFSET_ASSERT(cmpSlotWork, field_130, 304);
+OFFSET_ASSERT(cmpSlotWork, unk134, 308);
 OFFSET_ASSERT(cmpSlotWork, unk450, 1104);
 OFFSET_ASSERT(cmpSlotWork, unk458, 1112);
 OFFSET_ASSERT(cmpSlotWork, unk470, 1136);
@@ -307,7 +395,9 @@ OFFSET_ASSERT(cmpSpriteEntry, scaleY, 28);
 typedef struct cmpTaskStateWork_tag
 {
     s16 num; ///< 0x0
-    u8 unk2[290]; ///< 0x2
+    u8 unk2[34]; ///< 0x2
+    cmpDetailTabEntry detailTab; ///< 0x24
+    u8 unk44[224]; ///< 0x44
     f32 elapsed; ///< 0x124
     f32 rate; ///< 0x128
     f32 duration; ///< 0x12C
@@ -317,6 +407,8 @@ typedef struct cmpTaskStateWork_tag
 SIZE_ASSERT(cmpTaskStateWork, 312);
 OFFSET_ASSERT(cmpTaskStateWork, num, 0);
 OFFSET_ASSERT(cmpTaskStateWork, unk2, 2);
+OFFSET_ASSERT(cmpTaskStateWork, detailTab, 36);
+OFFSET_ASSERT(cmpTaskStateWork, unk44, 68);
 OFFSET_ASSERT(cmpTaskStateWork, elapsed, 292);
 OFFSET_ASSERT(cmpTaskStateWork, rate, 296);
 OFFSET_ASSERT(cmpTaskStateWork, duration, 300);
@@ -342,9 +434,13 @@ typedef struct fldPanelStampSlot_tag
     f32 progress; ///< 0xC
     s32 progressRaw; ///< 0x10
     u8 isEnabled; ///< 0x14
-    u8 unk15[11]; ///< 0x15
+    u8 unk15[3]; ///< 0x15
+    f32 posX; ///< 0x18
+    f32 posY; ///< 0x1C
     s16 posMode; ///< 0x20
-    u8 unk22[54]; ///< 0x22
+    u8 unk22[6]; ///< 0x22
+    cmpPartyPanelSlotFrame frame; ///< 0x28
+    u8 unk50[8]; ///< 0x50
     f32 unk58; ///< 0x58
     s32 unk5c; ///< 0x5C
     f32 unk60; ///< 0x60
@@ -366,7 +462,11 @@ typedef struct fldPanelStampSlot_tag
     u8 unkd4[24]; ///< 0xD4
     f32 frameX; ///< 0xEC
     f32 frameY; ///< 0xF0
-    u8 unkf4[120]; ///< 0xF4
+    u8 unkf4[28]; ///< 0xF4
+    f32 basePosX; ///< 0x110
+    f32 basePosY; ///< 0x114
+    cmpPartyPanelSlotEquip equip; ///< 0x118
+    u8 unk138[52]; ///< 0x138
     f32 unk16c; ///< 0x16C
     s32 unk170; ///< 0x170
     f32 unk174; ///< 0x174
@@ -476,7 +576,11 @@ typedef struct fldPanelStampSlot_tag
     f32 unkb40; ///< 0xB40
     s32 unkb44; ///< 0xB44
     f32 unkb48; ///< 0xB48
-    u8 unkb4c[208]; ///< 0xB4C
+    u8 unkb4c[192]; ///< 0xB4C
+    f32 loopTime; ///< 0xC0C
+    f32 loopRate; ///< 0xC10
+    f32 loopDuration; ///< 0xC14
+    f32 rate; ///< 0xC18
     s16 unkc1c; ///< 0xC1C
     u8 unkc1e[14]; ///< 0xC1E
     f32 curX; ///< 0xC2C
@@ -522,8 +626,12 @@ OFFSET_ASSERT(fldPanelStampSlot, progress, 12);
 OFFSET_ASSERT(fldPanelStampSlot, progressRaw, 16);
 OFFSET_ASSERT(fldPanelStampSlot, isEnabled, 20);
 OFFSET_ASSERT(fldPanelStampSlot, unk15, 21);
+OFFSET_ASSERT(fldPanelStampSlot, posX, 24);
+OFFSET_ASSERT(fldPanelStampSlot, posY, 28);
 OFFSET_ASSERT(fldPanelStampSlot, posMode, 32);
 OFFSET_ASSERT(fldPanelStampSlot, unk22, 34);
+OFFSET_ASSERT(fldPanelStampSlot, frame, 40);
+OFFSET_ASSERT(fldPanelStampSlot, unk50, 80);
 OFFSET_ASSERT(fldPanelStampSlot, unk58, 88);
 OFFSET_ASSERT(fldPanelStampSlot, unk5c, 92);
 OFFSET_ASSERT(fldPanelStampSlot, unk60, 96);
@@ -546,6 +654,10 @@ OFFSET_ASSERT(fldPanelStampSlot, unkd4, 212);
 OFFSET_ASSERT(fldPanelStampSlot, frameX, 236);
 OFFSET_ASSERT(fldPanelStampSlot, frameY, 240);
 OFFSET_ASSERT(fldPanelStampSlot, unkf4, 244);
+OFFSET_ASSERT(fldPanelStampSlot, basePosX, 272);
+OFFSET_ASSERT(fldPanelStampSlot, basePosY, 276);
+OFFSET_ASSERT(fldPanelStampSlot, equip, 280);
+OFFSET_ASSERT(fldPanelStampSlot, unk138, 312);
 OFFSET_ASSERT(fldPanelStampSlot, unk16c, 364);
 OFFSET_ASSERT(fldPanelStampSlot, unk170, 368);
 OFFSET_ASSERT(fldPanelStampSlot, unk174, 372);
@@ -656,6 +768,10 @@ OFFSET_ASSERT(fldPanelStampSlot, unkb40, 2880);
 OFFSET_ASSERT(fldPanelStampSlot, unkb44, 2884);
 OFFSET_ASSERT(fldPanelStampSlot, unkb48, 2888);
 OFFSET_ASSERT(fldPanelStampSlot, unkb4c, 2892);
+OFFSET_ASSERT(fldPanelStampSlot, loopTime, 3084);
+OFFSET_ASSERT(fldPanelStampSlot, loopRate, 3088);
+OFFSET_ASSERT(fldPanelStampSlot, loopDuration, 3092);
+OFFSET_ASSERT(fldPanelStampSlot, rate, 3096);
 OFFSET_ASSERT(fldPanelStampSlot, unkc1c, 3100);
 OFFSET_ASSERT(fldPanelStampSlot, unkc1e, 3102);
 OFFSET_ASSERT(fldPanelStampSlot, curX, 3116);
@@ -708,9 +824,9 @@ SIZE_ASSERT(gameSkillObj, 8);
 extern "C" {
 #endif
 void cmpDrawTwoDigitNumber(s32 a0, u8 a1, u8 a2, u8 a3, s32 a4, u32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-f64 cmpDrawPlayerStatus(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8, f32 a9, f32 a10);
+f64 cmpDrawPlayerStatus(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8, f32 a9, f32 a10);
 f32 cmpDrawBulletCount(u32 a0, u8 a1, u32 a2, u16 a3, f32 a4, f32 a5, f32 a6);
-s64 cmpDrawEquipStats(s64 a1, s64 a1_, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8);
+s64 cmpDrawEquipStats(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 void cmpMenuSelectInit(fldPanelStampSlot *a0, u32 a1, u8 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 s64 cmpMenuSelectUpdate(fldPanelStampSlot *a0, u32 a1, u32 a2, u32 a3, u8 a4, u8 a5, f32 a6, f32 a7);
 void cmpPartyPanelDrawSlotStats(fldPanelStampSlot *a0, u32 a1, s32 a2, u8 a3, char a4, f32 a5, f32 a6);
@@ -722,8 +838,8 @@ void cmpCharDrawUpdate(cmpCharState *a0, char a1, char a2, char a3);
 s64 cmpCampDrawButton(cmpCampDrawState *a0, s64 a1, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8);
 void cmpCampDrawButtonMasked(cmpCampDrawLayout *a0, s16 a1, u8 a2, f32 a3, f32 a4, s64 a5, s64 a6, char a7);
 void cmpCampDrawCharacter(cmpCampDrawPose *a0, u32 a1, u8 a2, s16 a3, f32 a4, f32 a5, s64 a6, char a7, char a8, char a9);
-void cmpCharSpriteDraw(s32 a1, u8 a1_, u8 a3, u8 a4, s16 a5, char a6, s16 a7, char a8, f32 a9, f32 a10, long double a11, long double a12, f32 a13, long double a14, f32 a15, f32 a16, f32 a17, char a18);
-void cmpCampDrawUpdate(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f64 a9, f64 a10);
+void cmpCharSpriteDraw(s32 a1, u8 a2, u8 a3, u8 a4, s16 a5, char a6, s16 a7, char a8, f32 a9, f32 a10, long double a11, long double a12, f32 a13, long double a14, f32 a15, f32 a16, f32 a17, char a18);
+void cmpCampDrawUpdate(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f64 a9, f64 a10);
 cmpSlotWork *cmpSlotCreate(s16 a0, cmpSlotIds *a1);
 s64 j_gfdMemFree_0(s64 a1);
 void cmpSlotShuffle(cmpShuffle *a0, s32 a1);

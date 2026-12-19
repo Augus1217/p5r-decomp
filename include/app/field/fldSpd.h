@@ -114,7 +114,8 @@ OFFSET_ASSERT(fldCtx, pChild, 4272);
 /// Size 0x300.
 typedef struct fldObj_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
     s32 unk4; ///< 0x4
     u8 unk8[4]; ///< 0x8
     f32 unkc; ///< 0xC
@@ -157,7 +158,8 @@ typedef struct fldObj_tag
     s64 unk2f0; ///< 0x2F8
 } fldObj;
 SIZE_ASSERT(fldObj, 768);
-OFFSET_ASSERT(fldObj, unk0, 0);
+OFFSET_ASSERT(fldObj, flags, 0);
+OFFSET_ASSERT(fldObj, unk1, 1);
 OFFSET_ASSERT(fldObj, unk4, 4);
 OFFSET_ASSERT(fldObj, unk8, 8);
 OFFSET_ASSERT(fldObj, unkc, 12);
@@ -310,7 +312,7 @@ OFFSET_ASSERT(fldSpdObjectInit, parentIndex, 584);
 /// Size 0x348.
 typedef struct fldSpdObject_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x0
     s32 curFrame; ///< 0x4
     s32 frameBase; ///< 0x8
     f32 posX; ///< 0xC
@@ -367,7 +369,7 @@ typedef struct fldSpdObject_tag
     s64 pList; ///< 0x340
 } fldSpdObject;
 SIZE_ASSERT(fldSpdObject, 840);
-OFFSET_ASSERT(fldSpdObject, unk0, 0);
+OFFSET_ASSERT(fldSpdObject, flags, 0);
 OFFSET_ASSERT(fldSpdObject, curFrame, 4);
 OFFSET_ASSERT(fldSpdObject, frameBase, 8);
 OFFSET_ASSERT(fldSpdObject, posX, 12);
@@ -462,7 +464,8 @@ typedef struct fldSpdPlayerBody_tag
     s32 keyFrameNum; ///< 0x190
     u8 unk194[4]; ///< 0x194
     s64 pMaterialIndex; ///< 0x198
-    u8 unk1a0[2404]; ///< 0x1A0
+    u8 unk1a0[2400]; ///< 0x1A0
+    s32 flags; ///< 0xB00
     s32 dataIdx; ///< 0xB04
     s32 state; ///< 0xB08
     f32 posOffset; ///< 0xB0C
@@ -489,6 +492,7 @@ OFFSET_ASSERT(fldSpdPlayerBody, keyFrameNum, 400);
 OFFSET_ASSERT(fldSpdPlayerBody, unk194, 404);
 OFFSET_ASSERT(fldSpdPlayerBody, pMaterialIndex, 408);
 OFFSET_ASSERT(fldSpdPlayerBody, unk1a0, 416);
+OFFSET_ASSERT(fldSpdPlayerBody, flags, 2816);
 OFFSET_ASSERT(fldSpdPlayerBody, dataIdx, 2820);
 OFFSET_ASSERT(fldSpdPlayerBody, state, 2824);
 OFFSET_ASSERT(fldSpdPlayerBody, posOffset, 2828);
@@ -602,7 +606,7 @@ void fldSpdSetCallback(fldSpdPlayerCallbacks *a0, s64 a1, s64 a2, s64 a3, s64 a4
 s64 fldWorkSetLink(fldWork *a0, s64 a1);
 void fldSpdSetFlag10(fldSpdPlayerFlag *a0);
 void fldSpdSetFlag20(fldSpdPlayerFlag *a0);
-s64 fldSpdLoadUpdate(void *a0);
+s32 fldSpdLoadUpdate(void *a0);
 f32 fldSpdInitObject(fldSpdPlayerSetup *a0, fldSpdObjectInit *a1);
 void fldSpdStartAll(fldSpdPlayerBody *a0, s32 a1, s32 a2);
 void padResetTargetTaskID(gfdTask *TaskID);
@@ -615,7 +619,7 @@ void fldObjDrawChildren(fldCtx *ctx, fldObj *a1);
 void fldObjDraw(fldCtx *a0, fldObj *a1, char a2);
 void fldDrawLayers(fldCtx *a0);
 void fldSpdStartObject(fldSpdPlayerBody *a0, fldSpdObject *a1, u32 a2, s32 a3);
-s64 fldSpdCheckDone(fldSpdPlayerDone *a0);
+s32 fldSpdCheckDone(fldSpdPlayerDone *a0);
 bool fldSpdCheckBusy(fldSpdPlayerBusy *a0);
 void fldSpdEndAllAnim(fldSpdPlayerBody *a0);
 void fldSpdEndObjectAnim(fldSpdPlayerBody *a0, fldSpdObject *a1);

@@ -37,9 +37,9 @@ void criAtomSequence_FreeChildList(s64 a0, u32 a1);
 u32 *criAtomSequence_StopWithCueSheet(void *a0, u32 a1);
 u32 *criAtomSequence_StopByCueSheet(void *a0, s64 a1, u32 a2);
 s32 criAtomSequence_GetStatus(CriAtomExPlaybackInfoTag *a0);
-s64 criAtomSequence_CountPlaying(s64 a0, s64 a1, u32 *a2);
+s32 criAtomSequence_CountPlaying(s64 a0, s64 a1, u32 *a2);
 s32 criAtomSequence_GetPlaybackTime(CriAtomExPlaybackInfoTag *a0, s32 *a1);
-s64 criAtomSequence_FindPlaybackTime(s64 a0, s64 a1, u32 *a2, u64 *a3);
+s32 criAtomSequence_FindPlaybackTime(s64 a0, s64 a1, u32 *a2, u64 *a3);
 s64 criAtomSequence_GetPlayingFlag(s64 a0);
 void criAtomSequence_ActivatePlayList(void);
 void criAtomSequence_AddPlayingList2Track(s32 a0);
@@ -51,16 +51,16 @@ u32 *criAtomSequence_FindTrack(s64 a0, s32 a1);
 void criAtomSequencePlaybackInfo_OverwriteParameterFloat32(s64 a0, u16 a1, f32 a2);
 CriAtomSequenceTrackTag *criAtomSequenceBlock_GetFirstTrack(CriAtomSequenceBlockTag *a0);
 void criAtomSequenceBlock_MoveTrackItem(void *a0, void *a1);
-s64 criAtomSequenceTrack_AddAisacId(s64 a0, u16 a1);
+s32 criAtomSequenceTrack_AddAisacId(s64 a0, u16 a1);
 s64 criAtom_GetLinkedObject(u64 a0);
-s64 criAtomSequenceBlock_Execute(s64 a0, s64 a1, s64 a2, u64 *a3);
+s32 criAtomSequenceBlock_Execute(s64 a0, s64 a1, s64 a2, u64 *a3);
 bool criAtomSequenceBlock_UpdateChildren(s64 a0, s64 a1, u64 *a2);
 void criAtomSequenceBlock_Jump(s64 a0, CriAtomExPlaybackInfoTag *a1);
 s64 criAtomExCategory_ApplyParameters(u32 a0, s64 a1, s64 a2, s64 a3);
 s64 criAtomSequence_ProcessCommands(u64 a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, u64 a8, u32 a9);
 u64 *criAtomSequenceBlock_SetPlaybackTime(void *a0, s64 a1);
-s64 criAtomSequenceBlock_IsPlaying(s64 a0);
-s64 criAtomSequence_ApplyAisacGraphs(s64 a0, s64 a1, CriAtomCueSheetObjTag *a2, u32 a3, long double a4);
+s32 criAtomSequenceBlock_IsPlaying(s64 a0);
+s32 criAtomSequence_ApplyAisacGraphs(s64 a0, s64 a1, CriAtomCueSheetObjTag *a2, u32 a3, long double a4);
 s64 criAtom_StopPlayListItems(u64 a0, s32 a1, u32 a2);
 void criAtomExCue_StartSequenceTrack(s64 a0, s64 a1, u32 *a2, CriAtomBinaryReferenceType a3, s32 a4);
 void criAtom_CollectPlaybackInfoList(s64 a0, s64 a1, s64 a2);
@@ -78,9 +78,9 @@ s64 criAtom_StartPlaybackOnce(u64 a0, s64 a1, long double a2, f64 a3, long doubl
 u32 *criAtomExPlayback_ApplyPauseVolume(void *a0, s32 *a1, long double a2, long double a3);
 u32 *criAtomExPlayback_ApplyPauseVolumeWithFade(void *a0, s64 a1, long double a2, f64 a3, long double a4);
 void criAtomSequencePlayListItem_Tick(s64 a0, s32 a1);
-s64 criAtomSequenceBlock_CountActivePlayers(s64 a0);
+s32 criAtomSequenceBlock_CountActivePlayers(s64 a0);
 s64 criAtom_UseInstrument(s64 a0, s64 a1);
-s64 criAtomPlayer_CanUseInstrument(s64 a0);
+s32 criAtomPlayer_CanUseInstrument(s64 a0);
 #ifdef __cplusplus
 }
 #endif

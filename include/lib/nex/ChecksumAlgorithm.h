@@ -18,14 +18,14 @@ public:
     s32 m_index; ///< 0x18
     u8 m_unk1c[4]; ///< 0x1C
 
-    s64 AppendChecksum(nn::nex::Buffer *a0);
+    s32 AppendChecksum(nn::nex::Buffer *a0);
     u64 RemoveChecksum(nn::nex::Buffer *a0);
-    ReturnBuffer24 DeriveKey(nn::nex::Buffer const&a0, unsigned int a1);
-    ReturnBuffer24 DeriveKey(char const*a0, unsigned int a1);
-    s64 DeriveKey(nn::nex::CallContext *a0, nn::nex::ChecksumAlgorithm *a1, nn::nex::Buffer const&a2, unsigned int a3, nn::nex::Buffer const&a4, unsigned int a5, nn::nex::Key *a6, nn::nex::Job::JobType a7);
-    s64 DeriveKey(nn::nex::CallContext *a0, nn::nex::ChecksumAlgorithm *a1, char const*a2, unsigned int a3, unsigned long a4, unsigned int a5, nn::nex::Key *a6, nn::nex::Job::JobType a7);
+    ReturnBuffer24 DeriveKey(nn::nex::Buffer const&a0, u32 a1);
+    ReturnBuffer24 DeriveKey(char const*a0, u32 a1);
+    s32 DeriveKey(nn::nex::CallContext *a0, nn::nex::ChecksumAlgorithm *a1, nn::nex::Buffer const&a2, u32 a3, nn::nex::Buffer const&a4, u32 a5, nn::nex::Key *a6, nn::nex::Job::JobType a7);
+    s64 DeriveKey(nn::nex::CallContext *a0, nn::nex::ChecksumAlgorithm *a1, char const*a2, u32 a3, u64 a4, u32 a5, nn::nex::Key *a6, nn::nex::Job::JobType a7);
     static s64 IsReady();
-    s64 ComputeChecksumForTransport(unsigned char const*a0, unsigned long a1);
+    s64 ComputeChecksumForTransport(u8 const*a0, u64 a1);
 };
 } }
 SIZE_ASSERT(nn::nex::ChecksumAlgorithm, 32);

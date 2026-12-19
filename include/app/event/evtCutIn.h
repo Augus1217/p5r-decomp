@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
+#include "app/field/fldMisc.h"
 
 /// Size 0x1F30.
 typedef struct evtCutInAnimMeshState_tag
@@ -74,9 +76,10 @@ typedef struct evtCutInDrawWork_tag
     u8 unk1ed0[8]; ///< 0x1ED0
     s64 pSceneMesh; ///< 0x1ED8
     s64 pNode; ///< 0x1EE0
-    u8 unk1ee8[8]; ///< 0x1EE8
+    gfdCommonVec2 screenPos; ///< 0x1EE8
     f32 depth; ///< 0x1EF0
-    u8 unk1ef4[28]; ///< 0x1EF4
+    u8 unk1ef4[12]; ///< 0x1EF4
+    _VmathQuat rotateQuat; ///< 0x1F00
     u8 enabled; ///< 0x1F10
     u8 unk1f11[11]; ///< 0x1F11
     f32 timeScale; ///< 0x1F1C
@@ -98,9 +101,10 @@ OFFSET_ASSERT(evtCutInDrawWork, pScene, 7880);
 OFFSET_ASSERT(evtCutInDrawWork, unk1ed0, 7888);
 OFFSET_ASSERT(evtCutInDrawWork, pSceneMesh, 7896);
 OFFSET_ASSERT(evtCutInDrawWork, pNode, 7904);
-OFFSET_ASSERT(evtCutInDrawWork, unk1ee8, 7912);
+OFFSET_ASSERT(evtCutInDrawWork, screenPos, 7912);
 OFFSET_ASSERT(evtCutInDrawWork, depth, 7920);
 OFFSET_ASSERT(evtCutInDrawWork, unk1ef4, 7924);
+OFFSET_ASSERT(evtCutInDrawWork, rotateQuat, 7936);
 OFFSET_ASSERT(evtCutInDrawWork, enabled, 7952);
 OFFSET_ASSERT(evtCutInDrawWork, unk1f11, 7953);
 OFFSET_ASSERT(evtCutInDrawWork, timeScale, 7964);
@@ -127,7 +131,8 @@ typedef struct evtCutInFaceWork_tag
     u8 unk0[24]; ///< 0x0
     s32 blockIdx; ///< 0x18
     s32 entryIdx; ///< 0x1C
-    u8 unk20[7372]; ///< 0x20
+    u8 unk20[704]; ///< 0x20
+    u8 faceEntries[6668]; ///< 0x2E0
     f32 curFrame; ///< 0x1CEC
 } evtCutInFaceWork;
 SIZE_ASSERT(evtCutInFaceWork, 7408);
@@ -135,6 +140,7 @@ OFFSET_ASSERT(evtCutInFaceWork, unk0, 0);
 OFFSET_ASSERT(evtCutInFaceWork, blockIdx, 24);
 OFFSET_ASSERT(evtCutInFaceWork, entryIdx, 28);
 OFFSET_ASSERT(evtCutInFaceWork, unk20, 32);
+OFFSET_ASSERT(evtCutInFaceWork, faceEntries, 736);
 OFFSET_ASSERT(evtCutInFaceWork, curFrame, 7404);
 
 /// Size 0x44.
@@ -209,27 +215,27 @@ gfdTask *SearchCutInTaskID(u32 CutInID, s32 FrameID, s32 Index);
 void evtCutInStop(s32 FrameID, s32 Mode);
 void evtCutInStopMasked(s64 mask, s64 flags);
 void evtCutInRequestEndAll(void);
-s64 evtCutInIsAllIdle(void);
+s32 evtCutInIsAllIdle(void);
 char evtCutInCheckEnd(void);
 void evtCutInSetScaleType(s32 FrameID, s32 ScaleType);
 void evtCutInLipStart(s32 FrameID, s32 Flag);
 void evtCutInLipStop(s32 FrameID, s32 Flag);
 void evtCutInLipStopAll(void);
 void evtCutInRequestEPL(s32 FrameID, s32 ReqNo, s32 Mode);
-s64 evtCutInHasTask(s64 cutInId);
-s64 evtCutInIsBusy(void);
+s32 evtCutInHasTask(s64 cutInId);
+s32 evtCutInIsBusy(void);
 s64 cmmCommand_CUTIN_START(void);
-s64 evtCutInRequest(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9);
+s64 evtCutInRequest(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9);
 s64 cmmCommand_CUTIN_START2(void);
 s64 cmmCommand_CUTIN_START3(void);
 s64 cmmCommand_CUTIN_START4(void);
 s32 scrCommand_EVT_CUTIN_STOP(void);
-s64 evtCutInNormalizeType(s64 type);
+s32 evtCutInNormalizeType(s64 type);
 void evtCutInResetRate(void);
 s64 evtCutInTask(gfdTask *id, f32 deltaTime);
 void evtCutInShutdown(gfdTask *id);
-s64 SearchTableDataFromFrameID(evtCutInTableKey *a0, s64 a1);
-void MeshInit(void *a1, s64 a1_, s64 a3, s64 a4);
+s32 SearchTableDataFromFrameID(evtCutInTableKey *a0, s64 a1);
+void MeshInit(void *a1, s64 a2, s64 a3, s64 a4);
 void MeshSyncCallback(gfdMesh *pMesh, void *pUserData);
 void evtCutInDraw(s64 a0, evtCutInDrawWork *a1);
 void evtCutInClearDepth(u32 color, f32 depth);
@@ -237,7 +243,7 @@ void FaceDraw(evtCutInFaceCell *a0, evtCutInFaceWork *a1, s64 a3, s64 a4, f32 a5
 void DrawPrimSprite2D(f32 X, f32 Y, f32 Z, f32 CX, f32 CY, f32 Scale, f32 Angle, u32 RGBA, gfdTexture *pTex, gfdRect *pUV, u32 Prio);
 s64 evtCutInClearDepthFar(void);
 void evtCutInAnimUpdate(evtCutInAnimMeshState *a0, evtCutInAnimMesh *a1);
-s64 evtCutInCheckSkip(evtCutInSkipWork *a0);
+s32 evtCutInCheckSkip(evtCutInSkipWork *a0);
 #ifdef __cplusplus
 }
 #endif

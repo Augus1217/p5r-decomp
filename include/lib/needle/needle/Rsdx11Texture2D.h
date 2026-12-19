@@ -21,9 +21,15 @@ namespace hh { namespace needle {
 class Rsdx11Texture2D
 {
 public:
-    u8 m_unk8[16]; ///< 0x8
+    u8 m_unk8[8]; ///< 0x8
+    hh::needle::Resource *m_pResource; ///< 0x10
     u8 m_pHandle; ///< 0x18
-    u8 m_unk19[215]; ///< 0x19
+    u8 m_unk19[7]; ///< 0x19
+    s64 m_pAlloc; ///< 0x20
+    s64 m_pMemory; ///< 0x28
+    u8 m_unk30[176]; ///< 0x30
+    s64 m_pLink; ///< 0xE0
+    s64 m_pExtra; ///< 0xE8
     s64 m_pNode; ///< 0xF0
     s64 m_unkf8; ///< 0xF8
     u8 m_unk100[56]; ///< 0x100
@@ -42,8 +48,14 @@ public:
 } }
 SIZE_ASSERT(hh::needle::Rsdx11Texture2D, 312);
 OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_unk8, 8);
+OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pResource, 16);
 OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pHandle, 24);
 OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_unk19, 25);
+OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pAlloc, 32);
+OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pMemory, 40);
+OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_unk30, 48);
+OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pLink, 224);
+OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pExtra, 232);
 OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_pNode, 240);
 OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_unkf8, 248);
 OFFSET_ASSERT(hh::needle::Rsdx11Texture2D, m_unk100, 256);
@@ -182,4 +194,4 @@ OFFSET_ASSERT(nxGfxTextureSurface, pImpl, 248);
 OFFSET_ASSERT(nxGfxTextureSurface, unk100, 256);
 OFFSET_ASSERT(nxGfxTextureSurface, slot, 268);
 
-namespace hh { namespace needle { s64 nxGfxTextureMeasureSetup2d(nxGfxTextureMeasure2d *a0, nxGfxTextureDesc2d *a1); } }
+namespace hh { namespace needle { s32 nxGfxTextureMeasureSetup2d(nxGfxTextureMeasure2d *a0, nxGfxTextureDesc2d *a1); } }

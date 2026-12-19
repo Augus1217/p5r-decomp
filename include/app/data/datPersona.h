@@ -29,7 +29,9 @@ OFFSET_ASSERT(datPersonaCounterPair, high, 4);
 typedef struct datPersonaGrowthDelta_tag
 {
     u8 levelDelta; ///< 0x0
-    u8 unk1[129]; ///< 0x1
+    u8 unk1[1]; ///< 0x1
+    u8 learnedSkills[64]; ///< 0x2
+    u8 skillLevels[64]; ///< 0x42
     s16 statusFlags; ///< 0x82
     u8 strDelta; ///< 0x84
     u8 magDelta; ///< 0x85
@@ -41,6 +43,8 @@ typedef struct datPersonaGrowthDelta_tag
 SIZE_ASSERT(datPersonaGrowthDelta, 144);
 OFFSET_ASSERT(datPersonaGrowthDelta, levelDelta, 0);
 OFFSET_ASSERT(datPersonaGrowthDelta, unk1, 1);
+OFFSET_ASSERT(datPersonaGrowthDelta, learnedSkills, 2);
+OFFSET_ASSERT(datPersonaGrowthDelta, skillLevels, 66);
 OFFSET_ASSERT(datPersonaGrowthDelta, statusFlags, 130);
 OFFSET_ASSERT(datPersonaGrowthDelta, strDelta, 132);
 OFFSET_ASSERT(datPersonaGrowthDelta, magDelta, 133);
@@ -139,10 +143,10 @@ u16 datPersonaStockGetID(u16 playerID, u16 index);
 datPersonaWork *datPersonaStockGetWorkFromIndex(u16 playerID, s16 index);
 u16 datPersonaGetID(u16 playerID);
 datPersonaWork *datPersonaGetWork(u16 playerID);
-s64 datPersonaGetEquipId(s64 a1);
-s64 datPersonaGetAwakeningBaseId(s64 a1);
-s64 datPersonaGetAwakeningNextId(s64 a1);
-s64 datPersonaCheckAwakening(s64 a1);
+s32 datPersonaGetEquipId(s64 a1);
+s32 datPersonaGetAwakeningBaseId(s64 a1);
+s32 datPersonaGetAwakeningNextId(s64 a1);
+s32 datPersonaCheckAwakening(s64 a1);
 s64 datPersonaWorkEvolve(datPersonaWork *a0, u64 a1);
 s64 datPersonaWorkGetExp(datPersonaWork *a0);
 void datPersonaWorkSetDefault(datPersonaWork *pWork, u16 personaID);
@@ -155,28 +159,28 @@ s16 datPersonaWorkGetLevel(datPersonaWork *pWork);
 s16 datPersonaStockGetLevel(u16 playerID, u16 index);
 s64 datPersonaGetLevel(s64 a1);
 s64 datPersonaGetExp(s64 a1);
-s64 datPersonaWorkGetNextExp(datPersonaWork *a0);
+s32 datPersonaWorkGetNextExp(datPersonaWork *a0);
 s32 datPersonaGrowthGetExp(datPersonaWork *pWork, u16 level);
 s64 datPersonaGetNextExp(s64 a1);
 s64 datPersonaGetSkillList(s64 a1);
-s64 datPersonaGetSkillCount(datPersonaWork *a1);
-s64 datPersonaGetPlayerWork(s64 a1);
+s32 datPersonaGetSkillCount(datPersonaWork *a1);
+s32 datPersonaGetPlayerWork(s64 a1);
 void datPersonaSetStatusFlags(datPersonaStatusFlags *a0, s16 a1);
 s64 datPersonaCheckSkillFlag(void);
 s64 datPersonaResetCounters(void);
-void datPersonaSetSkillCounter(s64 a1, s64 a1_);
-s64 datPersonaSplitCounter(datPersonaCounterPair *pPair, s32 a1, s32 a3);
+void datPersonaSetSkillCounter(s64 a1, s64 a2);
+s32 datPersonaSplitCounter(datPersonaCounterPair *pPair, s32 a1, s32 a3);
 u16 datPersonaWorkGetNextSkillList(datPersonaWork *pWork, void *skill, void *level);
 char datPersonaIsAllyOnly(datPersonaWork *pWork);
-s64 datPersonaWorkGetSkillCount(datPersonaWork *a0);
+s32 datPersonaWorkGetSkillCount(datPersonaWork *a0);
 u32 datPersonaWorkGetAffinity(datPersonaWork *pWork, s16 attr);
 u32 datPersonaGetAffinity(u16 playerID, s16 attr);
-s64 datPersonaCalcAffinity(datPersonaWork *a1, u32 a1_, s16 a3, u8 *a4);
-s64 datPersonaWorkGetParam(datPersonaWork *a0, u16 a1);
+s32 datPersonaCalcAffinity(datPersonaWork *a1, u32 a2, s16 a3, u8 *a4);
+s32 datPersonaWorkGetParam(datPersonaWork *a0, u16 a1);
 u32 datPersonaWorkGetParam_1(datPersonaWork *a0, u32 paramOffset);
-s64 datPersonaWorkGetParamUp(datPersonaWork *a0, u16 a1);
-s64 datPersonaWorkGetSuccessionParamUp(datPersonaWork *a0, u16 a1);
-s64 datPersonaGetEquipParamUp(datPersonaWork *a1, u32 a1_);
+s32 datPersonaWorkGetParamUp(datPersonaWork *a0, u16 a1);
+s32 datPersonaWorkGetSuccessionParamUp(datPersonaWork *a0, u16 a1);
+s32 datPersonaGetEquipParamUp(datPersonaWork *a1, u32 a2);
 u32 datPersonaGetParam(u32 playerID, u32 paramOffset);
 u32 datPersonaWorkGetParam_0(datPersonaWork *a0, u16 a1);
 u32 datPersonaGetEquipParam(u32 unitNo, u16 index);
@@ -185,7 +189,7 @@ void datPersonaAddEquipIncenseParam(u32 unitNo, u16 index, s8 value);
 s32 datPersonaAddBaseParam(u32 unitNo, u16 index, s16 delta);
 s32 datPersonaWorkAddSuccessionParam(datPersonaWork *pWork, u16 index, s16 delta);
 u8 datPersonaGetRaceID(u16 personaID);
-s64 datPersonaSetDefault(s64 a1, s64 a1_);
+s64 datPersonaSetDefault(s64 a1, s64 a2);
 datPersonaWork *datPersonaStockAdd(u16 playerID, u16 personaID);
 s16 datPersonaStockSearch(u16 playerID, u16 personaID);
 char datPersonaStockEquipFromIndex(u16 playerID, s16 index);
@@ -198,28 +202,28 @@ char datPersonaStockRemoveFromID(u16 playerID, u16 personaID);
 char datPersonaStockRemoveFromIndex(u16 playerID, s16 index);
 u16 datPersonaStockGetEquipID(u16 playerID);
 char datPersonaStockEquipFromID(u16 playerID, u16 personaID);
-s64 datPersonaGetEquipID(s64 a1);
+s32 datPersonaGetEquipID(s64 a1);
 u16 datPersonaStockGetMax(u16 playerID);
 u16 datPersonaStockGetCount(u16 playerID);
 void datPersonaClear(u32 unitNo);
 void datPersonaStockSort(u16 playerID);
 s32 datPersonaWorkRemoveSkillId(datPersonaWork *a0, u16 skillId);
 char datPersonaWorkAddSkill(datPersonaWork *pWork, u16 skillID);
-s64 datPersonaCheckLevelUp(datPersonaWork *a0);
+s32 datPersonaCheckLevelUp(datPersonaWork *a0);
 u32 datPersonaWorkCalcExpGain(datPersonaWork *a1);
 void datPersonaWorkSetDefaultSkill(datPersonaWork *pWork);
 datPersonaWork *datPersonaWorkCompactSkills(datPersonaWork *a0);
-s64 datPersonaWorkReplaceSkill(datPersonaWork *a1, s16 a1_, s16 a3);
+s32 datPersonaWorkReplaceSkill(datPersonaWork *a1, s16 a2, s16 a3);
 s32 datPersonaWorkSearchSkill(datPersonaWork *pWork, u16 skillID);
-s64 datPersonaSkillSlotsSwap(datPersonaSkillSlots *pSlots, u16 skillA, u16 skillB);
+s32 datPersonaSkillSlotsSwap(datPersonaSkillSlots *pSlots, u16 skillA, u16 skillB);
 void shdPersonaWorkSetSkillId(s64 a0, u16 a1, s16 a2);
-s64 datPersonaCheckTableFlagHigh(datPersonaWork *a0);
-s64 fclCmbMiscCheckPersonaTableFlag(s64 a1);
-s64 fclCmbPersonaIsFlagged(s64 playerIndex, s16 slotIndex);
+s32 datPersonaCheckTableFlagHigh(datPersonaWork *a0);
+s32 fclCmbMiscCheckPersonaTableFlag(s64 a1);
+s32 fclCmbPersonaIsFlagged(s64 playerIndex, s16 slotIndex);
 char fclDrawVelvetBGSync(_fclDrawVelvetBGWork_t *pBGWork);
-s64 datPersonaIsAwakened(datPersonaWork *a1);
-s64 fclPersonaChkRegistFlag(s64 a1);
-s64 fclCmbPersonaIsBookRated(s64 personaId);
+s32 datPersonaIsAwakened(datPersonaWork *a1);
+s32 fclPersonaChkRegistFlag(s64 a1);
+s32 fclCmbPersonaIsBookRated(s64 personaId);
 #ifdef __cplusplus
 }
 #endif

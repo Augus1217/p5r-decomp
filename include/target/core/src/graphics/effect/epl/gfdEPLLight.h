@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLMesh.h"
 
 /// Size 0x98.
@@ -42,7 +43,7 @@ typedef struct gfdEPLLightSceneParams_tag
 {
     u8 unk0[12]; ///< 0x0
     f32 range; ///< 0xC
-    u8 unk10[8]; ///< 0x10
+    gfdEPLFadeRange fadeRange; ///< 0x10
     s32 colorA; ///< 0x18
     s32 colorB; ///< 0x1C
     s32 colorC; ///< 0x20
@@ -53,7 +54,7 @@ typedef struct gfdEPLLightSceneParams_tag
 SIZE_ASSERT(gfdEPLLightSceneParams, 48);
 OFFSET_ASSERT(gfdEPLLightSceneParams, unk0, 0);
 OFFSET_ASSERT(gfdEPLLightSceneParams, range, 12);
-OFFSET_ASSERT(gfdEPLLightSceneParams, unk10, 16);
+OFFSET_ASSERT(gfdEPLLightSceneParams, fadeRange, 16);
 OFFSET_ASSERT(gfdEPLLightSceneParams, colorA, 24);
 OFFSET_ASSERT(gfdEPLLightSceneParams, colorB, 28);
 OFFSET_ASSERT(gfdEPLLightSceneParams, colorC, 32);
@@ -134,7 +135,7 @@ gfdEPLLight *gfdEPLLightCreate(u32 type, void *pParams);
 void gfdEPLLightRelease(gfdEPLLight *pLight);
 gfdEPLLight *gfdEPLLightClone(gfdEPLLight *pSrc);
 void gfdEPLLightUpdate(gfdEPLLight *pLight, long double deltaTime);
-s64 gfdEPLLightRender(s64 a1, gfdEPLLightRenderContext *a1_, f64 a3);
+s64 gfdEPLLightRender(s64 a1, gfdEPLLightRenderContext *a2, f64 a3);
 void gfdEPLLightSetTransform(gfdEPLTransformRows *a0, _VmathMatrix4 *pMat);
 void gfdEPLLightSetScale(gfdEPLScaleBlock *a0, _VmathVector3 *pScl);
 void gfdEPLLightSetColor(gfdEPLLight *pLight, u32 color);

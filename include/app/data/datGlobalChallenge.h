@@ -83,7 +83,7 @@ OFFSET_ASSERT(datChallenge, awarda0, 160);
 extern "C" {
 #endif
 datChallenge *datGlobalChallengeInit(void);
-void datGlobalSetChallengeMax(s64 a1, s64 a1_);
+void datGlobalSetChallengeMax(s64 a1, s64 a2);
 u32 datGlobalGetChallengeValue(u32 id);
 void datGlobalSetChallengeFlag(u32 id, u16 flag);
 #ifdef __cplusplus

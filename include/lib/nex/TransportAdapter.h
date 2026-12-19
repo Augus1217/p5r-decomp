@@ -12,7 +12,7 @@ public:
     s64 GetLocalURLs(nn::nex::qList<nn::nex::StationURL>*a0);
     s64 SetNetworkInterfaceInfo(nn::nex::InterfaceInfo *a0);
     s64 SetLocalAddress(nn::nex::String const&a0);
-    s64 SetPortNumber(unsigned short a0);
+    s64 SetPortNumber(u16 a0);
     s64 ResolveAddress(nn::nex::CallContext *a0, nn::nex::StationURL *a1);
     s64 ReleaseAddress(nn::nex::StationURL const&a0);
     static s64 IsAvailable();

@@ -89,7 +89,7 @@ extern "C" {
 utlListWork_s *bltFieldManageCreate(bltFieldManage_t *a1);
 s64 bltFieldManageDestroy(bltFieldManage *a0);
 s64 bltFieldManageSetWorlds(bltFieldManageWorld *a0, bltCollisionWorld *a1, bltObjectWorld *a2, s64 a3);
-s64 bltFieldManageRemoveObject(bltFieldManage *a1, bltSystemFieldObject *a1_);
+s64 bltFieldManageRemoveObject(bltFieldManage *a1, bltSystemFieldObject *a2);
 }
 
 void bltFieldListDestructor(void *pData);

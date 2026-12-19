@@ -9,10 +9,10 @@ class btlVoiceUnit289 : public btlMsgDispatcher
 {
 public:
     ~btlVoiceUnit289();
-    void StartVoice(long a0, btl::Package *a1);
+    void StartVoice(s64 a0, btl::Package *a1);
     void EndVoice(btl::Package *a0);
     void PlayVoiceBySkill(btl::Package *a0);
-    s64 PlayVoiceBySkillFlag(long a0, long a1, char a2);
+    s64 PlayVoiceBySkillFlag(s64 a0, s64 a1, char a2);
     void OnBegin();
     void OnEnd();
     void OnCancel();

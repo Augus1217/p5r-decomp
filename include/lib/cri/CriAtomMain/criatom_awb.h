@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 u64 criAtomAwb_SetupWorkArea(s64 a0, s32 a1, s64 a2, s32 a3);
-s64 criAtomAwb_StartLoad(s64 a0);
+s32 criAtomAwb_StartLoad(s64 a0);
 void criAtomAwbCpkToc_DestroyEntity(CriAtomAwbTocObj *a0, s32 a1);
 s32 criAtomAwb_GetStatus(CriAtomAwbTag *a0);
 void criAtomAwb_Stop(CriAtomAwbTag *a0);

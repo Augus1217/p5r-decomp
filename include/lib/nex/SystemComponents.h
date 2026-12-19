@@ -9,7 +9,7 @@ class SystemComponents
 {
 public:
     s64 m_pVtable; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_refCount; ///< 0x8
     u8 m_isActive; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
     s64 m_name; ///< 0x10
@@ -33,7 +33,7 @@ public:
 } }
 SIZE_ASSERT(nn::nex::SystemComponents, 128);
 OFFSET_ASSERT(nn::nex::SystemComponents, m_pVtable, 0);
-OFFSET_ASSERT(nn::nex::SystemComponents, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::SystemComponents, m_refCount, 8);
 OFFSET_ASSERT(nn::nex::SystemComponents, m_isActive, 12);
 OFFSET_ASSERT(nn::nex::SystemComponents, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::SystemComponents, m_name, 16);

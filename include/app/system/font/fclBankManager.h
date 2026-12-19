@@ -85,25 +85,25 @@ s64 fclBankManagerCloseById(s64 a1);
 ilist_s *fclBankManagerNotOpen(void);
 void fclBankManagerCashClean(s32 effect);
 s32 fclBankManagerGetNum(void);
-s64 fclBankManagerHasEntry(s64 unitKey, s32 *pSlot);
+s32 fclBankManagerHasEntry(s64 unitKey, s32 *pSlot);
 u8 *fclBankManagerFindEntry(s32 unitKey, s32 mask, s32 *pSlot);
 s64 fclBankManagerFindUnitID(s32 unitKey, s32 *pUnitID);
-s64 fclBankManagerGetCurrentUnitID(void);
-s64 fclBankManagerCheckLoading(void);
+s32 fclBankManagerGetCurrentUnitID(void);
+s32 fclBankManagerCheckLoading(void);
 void *fclBankManagerCalc(gfdTask *id, f32 deltaTime);
 s32 fclBankManagerOPENSupply(fclBank_s *pBank);
 fclBank_s *fclBankManagerCheckUnitID(fclBank_s *pBank, s32 flag);
 s64 fclBankManagerUpdateIcons(bool phase);
 gfdTask *fclBackManagerStart(gfdTask *parent);
 void fclBankManagerReleaseFunc(gfdTask *id);
-s64 frFontBustupGetKey(s64 a1, s64 a1_, s64 a3);
+s32 frFontBustupGetKey(s64 a1, s64 a2, s64 a3);
 ilist_s *frFontBustupRequestAdd(s64 a0, s64 a1, s64 a2, s32 a3, s64 a4, s32 a5);
 s64 fclBankManagerAddBustupRequest(s64 a1);
-s64 itfMsgFindSlotIndex(s64 a1);
-s64 fclBankManagerGetCurrentUnitId(void);
+s32 itfMsgFindSlotIndex(s64 a1);
+s32 fclBankManagerGetCurrentUnitId(void);
 s64 fclBankManagerUpdateIconPos(itfBankManagerIcon *a0);
-s64 fclBankManagerAddChild(void *a1, s64 a1_);
-s64 fclBankManagerPruneChildren(itfBankManagerIconChildren *a1);
+s64 fclBankManagerAddChild(void *a1, s64 a2);
+s32 fclBankManagerPruneChildren(itfBankManagerIconChildren *a1);
 #ifdef __cplusplus
 }
 #endif

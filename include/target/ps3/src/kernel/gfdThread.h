@@ -42,15 +42,15 @@ OFFSET_ASSERT(gfdThreadState, unk1e9, 489);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdThreadCreateEx(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
+s64 gfdThreadCreateEx(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s64 gfdThJobRunCallback(gfdThJobCallback *a0);
 void gfdThreadRelease(gfdThreadObject *a0);
 void gfdThreadResume(gfdThreadState *a0);
 s64 gfdThreadJoin(void);
-s64 gfdThreadSetProcessor(s64 a1, s64 a1_);
+s64 gfdThreadSetProcessor(s64 a1, s64 a2);
 void gfdSleep(s32 us);
 void gfdYield(void);
-s64 gfdIsMainThread(void);
+s32 gfdIsMainThread(void);
 s64 gfdThreadSetMainThread(void);
 u8 *gfdScanIdentifier(gameScanner *a0, u8 *a1);
 s64 needleXmlScannerDecodeText(gameScanner *a0);

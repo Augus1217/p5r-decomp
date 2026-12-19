@@ -15,7 +15,8 @@ public:
     u16 m_minParticipants; ///< 0x12
     u16 m_participantCount; ///< 0x14
     u8 m_isOpen; ///< 0x16
-    u8 m_unk17[537]; ///< 0x17
+    u8 m_unk17[1]; ///< 0x17
+    s32 m_sessionDataTable[134]; ///< 0x18
     s32 m_sequenceId; ///< 0x230
     u8 m_isPublic; ///< 0x234
     u8 m_isJoinable; ///< 0x235
@@ -39,7 +40,7 @@ public:
     u8 m_unk26c[4]; ///< 0x26C
 
     void Destroy();
-    static s64 Clear(unsigned long a0);
+    static s64 Clear(u64 a0);
     NexSessionInfo();
     ~NexSessionInfo();
     void Clear();
@@ -50,23 +51,23 @@ public:
     s64 GetMinParticipantNum() const;
     s64 GetMaxParticipantNum() const;
     s64 IsOpened() const;
-    void SetGameMode(unsigned int a0);
-    void SetSessionId(unsigned int a0);
-    void SetCommunityId(unsigned int a0);
-    void SetCurrentParticipantNum(unsigned short a0);
-    void SetMinParticipantNum(unsigned short a0);
-    void SetMaxParticipantNum(unsigned short a0);
+    void SetGameMode(u32 a0);
+    void SetSessionId(u32 a0);
+    void SetCommunityId(u32 a0);
+    void SetCurrentParticipantNum(u16 a0);
+    void SetMinParticipantNum(u16 a0);
+    void SetMaxParticipantNum(u16 a0);
     void SetOpen(bool a0);
-    void SetAttribute(unsigned char a0, unsigned int a1);
-    s64 SetApplicationData(void const*a0, unsigned int a1);
-    nn::pia::Result GetApplicationData(void *a0, unsigned int a1) const;
+    void SetAttribute(u8 a0, u32 a1);
+    s64 SetApplicationData(void const*a0, u32 a1);
+    nn::pia::Result GetApplicationData(void *a0, u32 a1) const;
     s64 GetApplicationDataSize() const;
     void SetUserPasswordEnabled(bool a0);
     void SetSystemPasswordEnabled(bool a0);
     s64 SetSessionType(nn::pia::nex::SessionType a0, bool a1);
-    void SetHostPrincipalId(unsigned long a0);
-    static s64 SetOwnerContext(unsigned long a0, long a1);
-    void SetSelectionPriority(unsigned char a0);
+    void SetHostPrincipalId(u64 a0);
+    static s64 SetOwnerContext(u64 a0, s64 a1);
+    void SetSelectionPriority(u8 a0);
     void SetStartedTime(nn::pia::common::DateTime const&a0);
 };
 } } }
@@ -79,6 +80,7 @@ OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_minParticipants, 18);
 OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_participantCount, 20);
 OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_isOpen, 22);
 OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_unk17, 23);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_sessionDataTable, 24);
 OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_sequenceId, 560);
 OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_isPublic, 564);
 OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_isJoinable, 565);

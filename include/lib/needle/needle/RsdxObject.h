@@ -64,25 +64,25 @@ public:
 extern "C" {
 void j__ZN2nn2os5MutexD2Ev_0_3(nn::os::Mutex *a0);
 void j__ZN2nn2os5MutexD2Ev_0_4(nn::os::Mutex *a0);
-needleResource *nxOsCreateEvent(s32 a1, s32 a1_);
+needleResource *nxOsCreateEvent(s32 a1, s32 a2);
 s64 nxOsDestroyEvent(s64 a1);
 s32 nxOsSignalEvent(s64 a1);
 s32 nxOsWaitEvent(s64 a0, s32 a1);
 }
 
-namespace hh { namespace needle { u64 AtomicPushNode(unsigned long *head, unsigned long *node); } }
-namespace hh { namespace needle { u64 *FreeListPop(unsigned long *head); } }
-namespace hh { namespace needle { u64 AtomicExchange64(unsigned long *target, unsigned long value); } }
-namespace hh { namespace needle { u64 *AtomicListInit(unsigned long *head); } }
-namespace hh { namespace needle { u32 AtomicAndMask(unsigned int *pValue, unsigned int mask); } }
-namespace hh { namespace needle { u32 AtomicOrMask(unsigned int *pValue, unsigned int mask); } }
-namespace hh { namespace needle { s32 AtomicExchange(unsigned int *pValue, int a1); } }
-namespace hh { namespace needle { s32 AtomicCompareExchange(unsigned int *pValue, int a1, int a2); } }
-namespace hh { namespace needle { u32 CountTrailingZeros(unsigned int value); } }
-namespace hh { namespace needle { u32 CountBits(unsigned int value); } }
-namespace hh { namespace needle { void LogFlushHookedOutput(long a0); } }
+namespace hh { namespace needle { u64 AtomicPushNode(u64 *head, u64 *node); } }
+namespace hh { namespace needle { u64 *FreeListPop(u64 *head); } }
+namespace hh { namespace needle { u64 AtomicExchange64(u64 *target, u64 value); } }
+namespace hh { namespace needle { u64 *AtomicListInit(u64 *head); } }
+namespace hh { namespace needle { u32 AtomicAndMask(u32 *pValue, u32 mask); } }
+namespace hh { namespace needle { u32 AtomicOrMask(u32 *pValue, u32 mask); } }
+namespace hh { namespace needle { s32 AtomicExchange(u32 *pValue, s32 a1); } }
+namespace hh { namespace needle { s32 AtomicCompareExchange(u32 *pValue, s32 a1, s32 a2); } }
+namespace hh { namespace needle { u32 CountTrailingZeros(u32 value); } }
+namespace hh { namespace needle { u32 CountBits(u32 value); } }
+namespace hh { namespace needle { void LogFlushHookedOutput(s64 a0); } }
 namespace hh { namespace needle { void DebugPrint(char const*a0, ...); } }
-namespace hh { namespace needle { void AssertRaise(char const*file, unsigned int line, char const*function, char const*condition); } }
+namespace hh { namespace needle { void AssertRaise(char const*file, u32 line, char const*function, char const*condition); } }
 namespace hh { namespace needle { s64 InitializeMutex(nn::os::MutexType *pMutex, char recursive); } }
 namespace hh { namespace needle { s64 LockMutex(nn::os::MutexType *pMutex); } }
 namespace hh { namespace needle { s64 UnlockMutex(nn::os::MutexType *pMutex); } }
@@ -90,7 +90,7 @@ namespace hh { namespace needle { s64 InitializeRecursiveMutex(nn::os::MutexType
 namespace hh { namespace needle { s64 InitializeRecursiveMutex2(nn::os::MutexType *pMutex); } }
 namespace hh { namespace needle { s64 ReturnZero(); } }
 namespace hh { namespace needle { s64 HeapFreeDefault(void *a0); } }
-namespace hh { namespace needle { s64 ResourceReleaseRecursive(needleHandle *a0, int a1); } }
+namespace hh { namespace needle { s64 ResourceReleaseRecursive(needleHandle *a0, s32 a1); } }
 namespace hh { namespace needle { u32 GetRefCount(void *pRes); } }
 namespace hh { namespace needle { void ResourceRetain(needleResource *resource); } }
 namespace hh { namespace needle { void ResourceReleaseRefCheck(needleResource *resource); } }
@@ -99,7 +99,7 @@ namespace hh { namespace needle { u32 *TestAndSetFlagAt8(hh::needle::RsdxMemoryB
 namespace hh { namespace needle { s64 TestAndSetFlagAt0(needleAtomicFlag *a0); } }
 namespace hh { namespace needle { s64 ResourceAddRef(needleResource *resource); } }
 namespace hh { namespace needle { s64 CallVirtualThenDestroy(needleVirtualInterface *a0); } }
-namespace hh { namespace needle { s64 HeapGetOffset(long a1, long a1_); } }
-namespace hh { namespace needle { needleResource *HeapAllocDefault(long size); } }
-namespace hh { namespace needle { needleResource *HeapAlloc(long a1, long a1_); } }
+namespace hh { namespace needle { s64 HeapGetOffset(s64 a1, s64 a2); } }
+namespace hh { namespace needle { needleResource *HeapAllocDefault(s64 size); } }
+namespace hh { namespace needle { needleResource *HeapAlloc(s64 a1, s64 a2); } }
 namespace hh { namespace needle { s64 ReleaseObjectIfNotNull(needleRefObject *a0); } }

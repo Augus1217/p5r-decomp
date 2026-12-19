@@ -20,13 +20,15 @@ OFFSET_ASSERT(evtCommandArgSky, pWork, 56);
 /// Size 0x40.
 typedef struct evtCommandDataSky_tag
 {
-    u8 unk0[24]; ///< 0x0
+    u32 flags; ///< 0x0
+    u8 unk4[20]; ///< 0x4
     s32 stepNum; ///< 0x18
     u8 unk1c[28]; ///< 0x1C
     evtCommandParamSky *pParam; ///< 0x38
 } evtCommandDataSky;
 SIZE_ASSERT(evtCommandDataSky, 64);
-OFFSET_ASSERT(evtCommandDataSky, unk0, 0);
+OFFSET_ASSERT(evtCommandDataSky, flags, 0);
+OFFSET_ASSERT(evtCommandDataSky, unk4, 4);
 OFFSET_ASSERT(evtCommandDataSky, stepNum, 24);
 OFFSET_ASSERT(evtCommandDataSky, unk1c, 28);
 OFFSET_ASSERT(evtCommandDataSky, pParam, 56);

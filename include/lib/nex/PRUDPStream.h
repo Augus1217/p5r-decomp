@@ -3,6 +3,8 @@
 #include "types.h"
 #include "forward.h"
 #include "lib/nex/ConnectionOrientedStream.h"
+#include "lib/nex/CriticalSection.h"
+#include "lib/nex/PRUDPMessageV0.h"
 
 namespace nn { namespace nex { 
 /// Size 0x18.
@@ -13,8 +15,8 @@ public:
     s64 m_pRoot; ///< 0x8
     s64 m_size; ///< 0x10
 
-    s64 Add(nn::nex::PRUDPEndPoint *a0, unsigned char a1);
-    s64 Remove(nn::nex::InetAddress const&a0, unsigned char a1);
+    s64 Add(nn::nex::PRUDPEndPoint *a0, u8 a1);
+    s64 Remove(nn::nex::InetAddress const&a0, u8 a1);
 };
 } }
 SIZE_ASSERT(nn::nex::PRUDPEndPointMap, 24);
@@ -60,7 +62,7 @@ public:
     u8 m_isConnected; ///< 0xE0
     u8 m_unke1[3]; ///< 0xE1
     s32 m_sessionId; ///< 0xE4
-    u8 m_unke8[16]; ///< 0xE8
+    nn::nex::TransportSignatureGenerator m_signatureGenerator; ///< 0xE8
     s64 m_logicalClock; ///< 0xF8
     u16 m_sequenceBase; ///< 0x100
     u8 m_unk102[6]; ///< 0x102
@@ -77,11 +79,11 @@ public:
     s64 m_handlersRoot; ///< 0x158
     s64 m_handlersSize; ///< 0x160
     s64 m_pSocket; ///< 0x168
-    u8 m_unk170[72]; ///< 0x170
+    nn::nex::CriticalSection m_criticalSection; ///< 0x170
     u16 m_localPort; ///< 0x1B8
     u8 m_unk1ba[6]; ///< 0x1BA
 
-    s64 Send(unsigned short a0, unsigned char a1, nn::nex::PacketOut *a2, nn::nex::Key *a3);
+    s32 Send(u16 a0, u8 a1, nn::nex::PacketOut *a2, nn::nex::Key *a3);
     s64 ReleaseEndPoint(nn::nex::PRUDPEndPoint *a0);
     PRUDPStream(nn::nex::Stream::Type a0, nn::nex::RootTransport *a1);
     ~PRUDPStream();
@@ -91,35 +93,35 @@ public:
     s64 StopListen();
     s64 ResponsibleForURL(nn::nex::StationURL const*a0);
     s64 GetURLType();
-    s64 CreateEndPoint(nn::nex::StationURL const*a0, unsigned short a1, bool a2);
+    s64 CreateEndPoint(nn::nex::StationURL const*a0, u16 a1, bool a2);
     s64 OpenEndPoint(nn::nex::StationURL const*a0);
-    s64 OpenEndPoint(unsigned int a0);
+    s64 OpenEndPoint(u32 a0);
     s64 OpenEndPoint(nn::nex::EndPoint *a0);
     s64 CloseEndPoint(nn::nex::EndPoint *a0);
     s64 ForceCompleteIO();
     s64 ReleaseEndPointImpl(nn::nex::PRUDPEndPoint *a0);
-    s64 AddPIDEndPointAssociation(unsigned long a0, nn::nex::EndPoint *a1);
-    s64 RemovePIDEndPointAssociation(unsigned long a0, nn::nex::EndPoint *a1);
-    s64 FindEndPointByPID(unsigned long a0);
-    s64 AddCIDEndPointAssociation(unsigned int a0, nn::nex::EndPoint *a1);
-    s64 RemoveCIDEndPointAssociation(unsigned int a0, nn::nex::EndPoint *a1);
-    s64 FindEndPointByCID(unsigned int a0);
+    s64 AddPIDEndPointAssociation(u64 a0, nn::nex::EndPoint *a1);
+    s64 RemovePIDEndPointAssociation(u64 a0, nn::nex::EndPoint *a1);
+    s64 FindEndPointByPID(u64 a0);
+    s64 AddCIDEndPointAssociation(u32 a0, nn::nex::EndPoint *a1);
+    s64 RemoveCIDEndPointAssociation(u32 a0, nn::nex::EndPoint *a1);
+    s64 FindEndPointByCID(u32 a0);
     ReturnBuffer24 GetAllConnectionIDs() const;
     s64 GetEndPointNumber();
     ReturnBuffer24 SendBroadcast(nn::nex::StationURL *a0, nn::nex::Buffer *a1);
     nn::nex::qResult Send(nn::nex::StationURL *a0, nn::nex::Buffer *a1);
-    s64 IsCapable(unsigned int a0);
-    nn::nex::PRUDPEndPoint *ServiceConnectionRequest(nn::nex::InetAddress *address, nn::nex::Buffer *buffer, unsigned short port, unsigned char streamId, unsigned int transportType);
+    s64 IsCapable(u32 a0);
+    nn::nex::PRUDPEndPoint *ServiceConnectionRequest(nn::nex::InetAddress *address, nn::nex::Buffer *buffer, u16 port, u8 streamId, u32 transportType);
     s64 ServiceUserMsg(nn::nex::InetAddress *a0, nn::nex::Buffer *a1);
-    s64 CheckSignature(nn::nex::InetAddress *a0, unsigned short a1, unsigned char a2, nn::nex::Packet *a3);
-    s64 ReceiveIncomingPacket(unsigned short a0, unsigned char a1, nn::nex::Packet *a2);
+    s64 CheckSignature(nn::nex::InetAddress *a0, u16 a1, u8 a2, nn::nex::Packet *a3);
+    s64 ReceiveIncomingPacket(u16 a0, u8 a1, nn::nex::Packet *a2);
     s64 IsDuplicateReorderingPacket(nn::nex::Packet *a0);
     s64 CheckSocketStatus(nn::nex::Time const&a0);
     s64 ServiceTimeouts(nn::nex::Time const&a0);
     s64 DoWork(nn::nex::Time const*a0);
     void LockEndPointMap();
     void UnlockEndPointMap();
-    s64 SetMaxSilenceTimeAll(unsigned int a0);
+    s64 SetMaxSilenceTimeAll(u32 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::PRUDPStream, 448);
@@ -156,7 +158,7 @@ OFFSET_ASSERT(nn::nex::PRUDPStream, m_recvQueue, 216);
 OFFSET_ASSERT(nn::nex::PRUDPStream, m_isConnected, 224);
 OFFSET_ASSERT(nn::nex::PRUDPStream, m_unke1, 225);
 OFFSET_ASSERT(nn::nex::PRUDPStream, m_sessionId, 228);
-OFFSET_ASSERT(nn::nex::PRUDPStream, m_unke8, 232);
+OFFSET_ASSERT(nn::nex::PRUDPStream, m_signatureGenerator, 232);
 OFFSET_ASSERT(nn::nex::PRUDPStream, m_logicalClock, 248);
 OFFSET_ASSERT(nn::nex::PRUDPStream, m_sequenceBase, 256);
 OFFSET_ASSERT(nn::nex::PRUDPStream, m_unk102, 258);
@@ -173,6 +175,6 @@ OFFSET_ASSERT(nn::nex::PRUDPStream, m_handlersBeginNode, 336);
 OFFSET_ASSERT(nn::nex::PRUDPStream, m_handlersRoot, 344);
 OFFSET_ASSERT(nn::nex::PRUDPStream, m_handlersSize, 352);
 OFFSET_ASSERT(nn::nex::PRUDPStream, m_pSocket, 360);
-OFFSET_ASSERT(nn::nex::PRUDPStream, m_unk170, 368);
+OFFSET_ASSERT(nn::nex::PRUDPStream, m_criticalSection, 368);
 OFFSET_ASSERT(nn::nex::PRUDPStream, m_localPort, 440);
 OFFSET_ASSERT(nn::nex::PRUDPStream, m_unk1ba, 442);

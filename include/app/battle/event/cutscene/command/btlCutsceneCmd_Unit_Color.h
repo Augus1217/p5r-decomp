@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
 
 namespace btl { namespace event { 
 /// Size 0x8.
@@ -19,20 +20,9 @@ SIZE_ASSERT(btl::event::CutsceneCmd_CharaList, 8);
 
 namespace btl { namespace event { 
 /// Size 0x88.
-class CutsceneCmd_Unit_Color
+class CutsceneCmd_Unit_Color : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s32 m_Id; ///< 0x10
-    u8 m_unk14[4]; ///< 0x14
-    f32 m_fTime; ///< 0x18
-    u8 m_unk1c[8]; ///< 0x1C
-    u8 m_Flags; ///< 0x24
-    u8 m_unk25[11]; ///< 0x25
-    s64 m_spNode; ///< 0x30
-    s64 m_pList; ///< 0x38
-    s64 m_pNext; ///< 0x40
-    s64 m_pOwner; ///< 0x48
     u8 m_unk50[8]; ///< 0x50
     s32 m_Mode; ///< 0x58
     u8 m_unk5c[4]; ///< 0x5C
@@ -48,36 +38,14 @@ public:
     u8 m_unk84[4]; ///< 0x84
 
     virtual ~CutsceneCmd_Unit_Color();
-    virtual void Read(void *&a1, btl::event::CutsceneDataHeader const*a1_);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
-    virtual s64 AfterRun();
-    virtual s64 CutsceneCmd_Base_Run();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
     CutsceneCmd_Unit_Color();
     void ClearList();
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_Color, 136);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_unk8, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_Id, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_unk14, 20);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_fTime, 24);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_unk1c, 28);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_Flags, 36);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_unk25, 37);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_spNode, 48);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_pList, 56);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_pNext, 64);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_pOwner, 72);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_unk50, 80);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_Mode, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_unk5c, 92);

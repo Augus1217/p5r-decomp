@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/camp/cmpMisc.h"
 
 /// Size 0x30.
 struct BG_MASK
@@ -89,11 +90,15 @@ OFFSET_ASSERT(cmpBGChara, pTex, 32);
 /// Size 0x3A20.
 typedef struct cmpBGDrawWork_tag
 {
-    u8 unk0[14872]; ///< 0x0
+    u8 unk0[14640]; ///< 0x0
+    cmpMiscParamBlock paramBlock; ///< 0x3930
+    u8 unk3a00[24]; ///< 0x3A00
     s64 pTexture; ///< 0x3A18
 } cmpBGDrawWork;
 SIZE_ASSERT(cmpBGDrawWork, 14880);
 OFFSET_ASSERT(cmpBGDrawWork, unk0, 0);
+OFFSET_ASSERT(cmpBGDrawWork, paramBlock, 14640);
+OFFSET_ASSERT(cmpBGDrawWork, unk3a00, 14848);
 OFFSET_ASSERT(cmpBGDrawWork, pTexture, 14872);
 
 /// Size 0x50.
@@ -134,10 +139,42 @@ OFFSET_ASSERT(cmpBGHeroTexWork, flags, 1);
 OFFSET_ASSERT(cmpBGHeroTexWork, unk2, 2);
 OFFSET_ASSERT(cmpBGHeroTexWork, pChara, 14920);
 
+/// Size 0x10.
+typedef struct cmpBGLineKeyCos_tag
+{
+    s16 flags; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    f32 timer; ///< 0x4
+    f32 amp; ///< 0x8
+    f32 offset; ///< 0xC
+} cmpBGLineKeyCos;
+SIZE_ASSERT(cmpBGLineKeyCos, 16);
+OFFSET_ASSERT(cmpBGLineKeyCos, flags, 0);
+OFFSET_ASSERT(cmpBGLineKeyCos, unk2, 2);
+OFFSET_ASSERT(cmpBGLineKeyCos, timer, 4);
+OFFSET_ASSERT(cmpBGLineKeyCos, amp, 8);
+OFFSET_ASSERT(cmpBGLineKeyCos, offset, 12);
+
+/// Size 0x10.
+typedef struct cmpBGLineKeySin_tag
+{
+    s16 flags; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    f32 phase; ///< 0x4
+    f32 amp; ///< 0x8
+    f32 offset; ///< 0xC
+} cmpBGLineKeySin;
+SIZE_ASSERT(cmpBGLineKeySin, 16);
+OFFSET_ASSERT(cmpBGLineKeySin, flags, 0);
+OFFSET_ASSERT(cmpBGLineKeySin, unk2, 2);
+OFFSET_ASSERT(cmpBGLineKeySin, phase, 4);
+OFFSET_ASSERT(cmpBGLineKeySin, amp, 8);
+OFFSET_ASSERT(cmpBGLineKeySin, offset, 12);
+
 /// Size 0x2240.
 typedef struct cmpBGLineState_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 drawBits; ///< 0x0
     s32 frame; ///< 0x4
     s32 cnt; ///< 0x8
     f32 valX; ///< 0xC
@@ -163,12 +200,21 @@ typedef struct cmpBGLineState_tag
     f32 shadowR; ///< 0x5C
     f32 shadowG; ///< 0x60
     f32 shadowB; ///< 0x64
-    u8 unk68[8656]; ///< 0x68
+    u8 unk68[16]; ///< 0x68
+    u8 lineBufA[960]; ///< 0x78
+    u8 lineBufB[960]; ///< 0x438
+    u8 unk7f8[960]; ///< 0x7F8
+    u8 lineBufC[960]; ///< 0xBB8
+    u8 lineBufD[960]; ///< 0xF78
+    u8 unk1338[960]; ///< 0x1338
+    u8 lineBufE[960]; ///< 0x16F8
+    u8 lineBufF[960]; ///< 0x1AB8
+    u8 unk1e78[960]; ///< 0x1E78
     s32 flags; ///< 0x2238
     s32 prevFlags; ///< 0x223C
 } cmpBGLineState;
 SIZE_ASSERT(cmpBGLineState, 8768);
-OFFSET_ASSERT(cmpBGLineState, unk0, 0);
+OFFSET_ASSERT(cmpBGLineState, drawBits, 0);
 OFFSET_ASSERT(cmpBGLineState, frame, 4);
 OFFSET_ASSERT(cmpBGLineState, cnt, 8);
 OFFSET_ASSERT(cmpBGLineState, valX, 12);
@@ -195,6 +241,15 @@ OFFSET_ASSERT(cmpBGLineState, shadowR, 92);
 OFFSET_ASSERT(cmpBGLineState, shadowG, 96);
 OFFSET_ASSERT(cmpBGLineState, shadowB, 100);
 OFFSET_ASSERT(cmpBGLineState, unk68, 104);
+OFFSET_ASSERT(cmpBGLineState, lineBufA, 120);
+OFFSET_ASSERT(cmpBGLineState, lineBufB, 1080);
+OFFSET_ASSERT(cmpBGLineState, unk7f8, 2040);
+OFFSET_ASSERT(cmpBGLineState, lineBufC, 3000);
+OFFSET_ASSERT(cmpBGLineState, lineBufD, 3960);
+OFFSET_ASSERT(cmpBGLineState, unk1338, 4920);
+OFFSET_ASSERT(cmpBGLineState, lineBufE, 5880);
+OFFSET_ASSERT(cmpBGLineState, lineBufF, 6840);
+OFFSET_ASSERT(cmpBGLineState, unk1e78, 7800);
 OFFSET_ASSERT(cmpBGLineState, flags, 8760);
 OFFSET_ASSERT(cmpBGLineState, prevFlags, 8764);
 
@@ -226,7 +281,16 @@ typedef struct cmpBGLineWork_tag
     s32 stepA; ///< 0x5C
     s32 stepB; ///< 0x60
     s32 stepC; ///< 0x64
-    u8 unk68[8656]; ///< 0x68
+    u8 unk68[16]; ///< 0x68
+    u8 lineSrc0[960]; ///< 0x78
+    u8 lineDst0A[960]; ///< 0x438
+    u8 lineDst0B[960]; ///< 0x7F8
+    u8 lineSrc1[960]; ///< 0xBB8
+    u8 lineDst1A[960]; ///< 0xF78
+    u8 lineDst1B[960]; ///< 0x1338
+    u8 lineSrc2[960]; ///< 0x16F8
+    u8 lineDst2A[960]; ///< 0x1AB8
+    u8 lineDst2B[960]; ///< 0x1E78
     s32 length; ///< 0x2238
     s32 lengthMin; ///< 0x223C
     s32 lengthMax; ///< 0x2240
@@ -259,6 +323,15 @@ OFFSET_ASSERT(cmpBGLineWork, stepA, 92);
 OFFSET_ASSERT(cmpBGLineWork, stepB, 96);
 OFFSET_ASSERT(cmpBGLineWork, stepC, 100);
 OFFSET_ASSERT(cmpBGLineWork, unk68, 104);
+OFFSET_ASSERT(cmpBGLineWork, lineSrc0, 120);
+OFFSET_ASSERT(cmpBGLineWork, lineDst0A, 1080);
+OFFSET_ASSERT(cmpBGLineWork, lineDst0B, 2040);
+OFFSET_ASSERT(cmpBGLineWork, lineSrc1, 3000);
+OFFSET_ASSERT(cmpBGLineWork, lineDst1A, 3960);
+OFFSET_ASSERT(cmpBGLineWork, lineDst1B, 4920);
+OFFSET_ASSERT(cmpBGLineWork, lineSrc2, 5880);
+OFFSET_ASSERT(cmpBGLineWork, lineDst2A, 6840);
+OFFSET_ASSERT(cmpBGLineWork, lineDst2B, 7800);
 OFFSET_ASSERT(cmpBGLineWork, length, 8760);
 OFFSET_ASSERT(cmpBGLineWork, lengthMin, 8764);
 OFFSET_ASSERT(cmpBGLineWork, lengthMax, 8768);
@@ -507,7 +580,9 @@ typedef struct cmpBGWorkData_tag
     s64 lineKeys; ///< 0x1128
     s16 unk1128; ///< 0x1130
     s16 unk112a; ///< 0x1132
-    u8 unk112c[1440]; ///< 0x1134
+    u8 unk112c[632]; ///< 0x1134
+    cmpBGLineKeySin lineKeySin; ///< 0x13AC
+    u8 unk13bc[792]; ///< 0x13BC
     s32 lineCount; ///< 0x16D4
     s32 lineFrom; ///< 0x16D8
     s32 lineTo; ///< 0x16DC
@@ -534,6 +609,8 @@ OFFSET_ASSERT(cmpBGWorkData, lineKeys, 4392);
 OFFSET_ASSERT(cmpBGWorkData, unk1128, 4400);
 OFFSET_ASSERT(cmpBGWorkData, unk112a, 4402);
 OFFSET_ASSERT(cmpBGWorkData, unk112c, 4404);
+OFFSET_ASSERT(cmpBGWorkData, lineKeySin, 5036);
+OFFSET_ASSERT(cmpBGWorkData, unk13bc, 5052);
 OFFSET_ASSERT(cmpBGWorkData, lineCount, 5844);
 OFFSET_ASSERT(cmpBGWorkData, lineFrom, 5848);
 OFFSET_ASSERT(cmpBGWorkData, lineTo, 5852);
@@ -550,12 +627,17 @@ typedef struct cmpBGWork_tag
     s32 flags; ///< 0x0
     u8 unk4[20]; ///< 0x4
     s64 pTask; ///< 0x18
-    u8 unk20[38]; ///< 0x20
+    u8 unk20[12]; ///< 0x20
+    cmpBGTextureWork textureWork; ///< 0x2C
+    u8 unk3c[10]; ///< 0x3C
     s16 state; ///< 0x46
     u8 unk48[4320]; ///< 0x48
     s16 counter; ///< 0x1128
     s16 subCounter; ///< 0x112A
-    u8 unk112c[1280]; ///< 0x112C
+    cmpBGLineKeyCos lineKeyCosA; ///< 0x112C
+    u8 unk113c[624]; ///< 0x113C
+    cmpBGLineKeyCos lineKeyCosB; ///< 0x13AC
+    u8 unk13bc[624]; ///< 0x13BC
     u8 active; ///< 0x162C
     u8 unk162d[23]; ///< 0x162D
     f32 scrollX; ///< 0x1644
@@ -592,11 +674,16 @@ OFFSET_ASSERT(cmpBGWork_t, flags, 0);
 OFFSET_ASSERT(cmpBGWork_t, unk4, 4);
 OFFSET_ASSERT(cmpBGWork_t, pTask, 24);
 OFFSET_ASSERT(cmpBGWork_t, unk20, 32);
+OFFSET_ASSERT(cmpBGWork_t, textureWork, 44);
+OFFSET_ASSERT(cmpBGWork_t, unk3c, 60);
 OFFSET_ASSERT(cmpBGWork_t, state, 70);
 OFFSET_ASSERT(cmpBGWork_t, unk48, 72);
 OFFSET_ASSERT(cmpBGWork_t, counter, 4392);
 OFFSET_ASSERT(cmpBGWork_t, subCounter, 4394);
-OFFSET_ASSERT(cmpBGWork_t, unk112c, 4396);
+OFFSET_ASSERT(cmpBGWork_t, lineKeyCosA, 4396);
+OFFSET_ASSERT(cmpBGWork_t, unk113c, 4412);
+OFFSET_ASSERT(cmpBGWork_t, lineKeyCosB, 5036);
+OFFSET_ASSERT(cmpBGWork_t, unk13bc, 5052);
 OFFSET_ASSERT(cmpBGWork_t, active, 5676);
 OFFSET_ASSERT(cmpBGWork_t, unk162d, 5677);
 OFFSET_ASSERT(cmpBGWork_t, scrollX, 5700);
@@ -697,7 +784,7 @@ s64 cmpBGAnimeStartImd(s64 a1);
 char cmpBGSync(void);
 bool cmpBGCheckAnimeEnd(u8 step);
 s64 cmpBGGetTask(void);
-s64 cmpBGGetFlags(void);
+s32 cmpBGGetFlags(void);
 void cmpBGRenderMaskSet(void);
 s64 cmpBGDispatch(void);
 void cmpBGDrawPanel(f32 alpha);
@@ -708,7 +795,7 @@ s64 cmpBGGetModelPos(cmpBGModelPos *a0);
 s64 cmpBGSetRange(s64 a1);
 s64 cmpBGResetRange(void);
 gfdTask *cmpBGSetColorState(s32 state);
-s64 cmpBGHeroTexCheckDraw(void);
+s32 cmpBGHeroTexCheckDraw(void);
 void cmpBGHeroTexAlphaMaskStart(long double depth);
 s64 cmpBGBlendStateReset(void);
 gfdTask *cmpBGDrawCharaTexFront(long double a1);
@@ -723,8 +810,8 @@ gfdTask *cmpBGSetScreenTextureIfReady(gfdTask *a1);
 void cmpBGUpdateBlend(void);
 void cmpBGHeroNameDraw(u8 a0, f32 a1, long double a2, long double a3, f32 a4);
 s64 cmpBGGetWorkState(void);
-void cmpBGFadeDraw(u32 a1, long double a1_, f32 a3);
-void cmpBGTextureDraw(cmpBGTextureWork *a0, s32 a1, u8 a3, u8 a4, u8 a5, cmpBGTextureState *a5_, long double a7);
+void cmpBGFadeDraw(u32 a1, long double a2, f32 a3);
+void cmpBGTextureDraw(cmpBGTextureWork *a0, s32 a1, u8 a3, u8 a4, u8 a5, cmpBGTextureState *a6, long double a7);
 s64 cmpBGHeroNameBlendDraw(long double a1);
 void cmpBGDrawStar(u32 color, f32 x, f32 y, f32 z, f32 scale, f32 angle, f32 innerScale);
 s64 cmpBGCharaTexProc(gfdTask *a1);
@@ -734,8 +821,8 @@ void cmpBGNumberNodeInit(void *a0, cmpBGNumberFlags *a1);
 void cmpBGNumberMaskAnimeStart(cmpBgNumber_t *pData);
 char cmpBGOutAnimeStart(cmpBGWork_t *pWork);
 void cmpBGLineSet(cmpBGLineState *a0, u16 a1, u8 a2);
-void cmpBGLineCalcStraight(s64 a1, s64 a1_, s64 a3, f32 *a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-f32 cmpBGLineCalcArc(s64 a1, s64 a1_, s64 a3, f32 *a4, char a5, char a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s64 a15, s64 a16, cmpBGPoint *a16_, f32 a18, f32 a19, cmpBGPoint *a19_, cmpBGPoint *a20, f32 a22, f32 a23, f32 a24);
+void cmpBGLineCalcStraight(s64 a1, s64 a2, s64 a3, f32 *a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
+f32 cmpBGLineCalcArc(s64 a1, s64 a2, s64 a3, f32 *a4, char a5, char a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s64 a15, s64 a16, cmpBGPoint *a17, f32 a18, f32 a19, cmpBGPoint *a20, cmpBGPoint *a21, f32 a22, f32 a23, f32 a24);
 void cmpBGStarInit(cmpBGStarState *a0, u16 a1);
 void cmpBGLineInit(cmpBGLineWork *a0, u16 a1);
 void cmpBGNumberInit(cmpBGNumberColumn *a0, char a1, s32 a2, f32 a3, f32 a4, f32 a5, f32 a6);

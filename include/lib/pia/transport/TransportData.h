@@ -8,10 +8,10 @@ class MeshPacketWriter
 {
 public:
     // layout unknown: no IDB struct
-    nn::pia::Result Startup(long a0, long a1, long a2, unsigned int a3);
-    s64 Update(long a0);
+    nn::pia::Result Startup(s64 a0, s64 a1, s64 a2, u32 a3);
+    s64 Update(s64 a0);
     s64 SyncState();
-    nn::pia::Result Init(long a0, long a1, long a2, unsigned int a3);
+    nn::pia::Result Init(s64 a0, s64 a1, s64 a2, u32 a3);
 };
 } } }
 

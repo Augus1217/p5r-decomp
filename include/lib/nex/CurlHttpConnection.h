@@ -54,7 +54,7 @@ public:
         s64 m_bufferCount; ///< 0x10
         s64 m_pFreeList; ///< 0x18
 
-        s64 Add(void const*a0, unsigned long a1);
+        s64 Add(void const*a0, u64 a1);
     };
     class FixedBufferPool
     {
@@ -119,9 +119,9 @@ public:
 
     s64 SetThreadIndex();
     s64 Update();
-    static u64 WriteCallback(unsigned char *a1, long a1_, long a3, long a4);
-    static u64 ReadCallback(unsigned char *a1, long a1_, long a3, long a4);
-    s64 HeaderCallback(long a0, long a1, long a2);
+    static u64 WriteCallback(u8 *a1, s64 a2, s64 a3, s64 a4);
+    static u64 ReadCallback(u8 *a1, s64 a2, s64 a3, s64 a4);
+    s64 HeaderCallback(s64 a0, s64 a1, s64 a2);
     s64 SslContextCallback(nn::ssl::Context *a0);
     CurlHttpConnection();
     ~CurlHttpConnection();
@@ -129,25 +129,25 @@ public:
     nn::nex::qResult AddPostData(char const*a0, char const*a1);
     nn::nex::qResult AddPostData(nn::nex::String const&a0);
     nn::nex::qResult AddHeaderField(char const*a0, char const*a1);
-    s64 UseChunkedPost(unsigned long a0);
+    s64 UseChunkedPost(u64 a0);
     s64 CompleteChunkedPost();
     s64 SetupCurlParameter();
-    s64 SetSocketBuffers(int a0);
+    s64 SetSocketBuffers(s32 a0);
     s64 RunThread(void *a0);
     nn::nex::qResult ConnectAsync();
     nn::nex::qResult Cancel();
-    s64 GetStatusCode(int *a0) const;
-    nn::nex::qResult Read(unsigned char *a0, unsigned long *a1, unsigned long a2);
-    nn::nex::qResult WritePostChunk(unsigned char *a0, unsigned long a1);
+    s64 GetStatusCode(s32 *a0) const;
+    nn::nex::qResult Read(u8 *a0, u64 *a1, u64 a2);
+    nn::nex::qResult WritePostChunk(u8 *a0, u64 a1);
     s64 GetWritableSize() const;
     ReturnBuffer24 GetError() const;
     nn::nex::qResult IsReceivingHeaderCompleted() const;
     s64 IsFinished() const;
     s64 IsCompleteChunkedPost() const;
-    nn::nex::qResult AddFormData(char const*a0, void const*a1, unsigned long a2);
+    nn::nex::qResult AddFormData(char const*a0, void const*a1, u64 a2);
     s64 GetResponseHeader(char const*a0, nn::nex::String *a1) const;
     static s64 IsSupported();
-    void SetTransferBufferSize(unsigned long a0);
+    void SetTransferBufferSize(u64 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::CurlHttpConnection, 736);

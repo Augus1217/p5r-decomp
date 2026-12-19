@@ -44,7 +44,7 @@ s64 cslibArrayRelease(cslibArray *a0);
 s64 *cslibKeyHelpGetPrimaryList(s32 a1);
 s64 *cslibKeyHelpGetSecondaryList(s32 a1);
 appButtonGuideIdList *cslibKeyHelpGetTertiaryList(s32 a1);
-bool cslibKeyHelpContainsKey(s32 a1, s32 a1_);
+bool cslibKeyHelpContainsKey(s32 a1, s32 a2);
 bool cslibKeyHelpIsFlagSet(s32 a1);
 s64 cslibGetEmptyString(void);
 s64 cslibReturnZero(void);

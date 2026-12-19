@@ -149,8 +149,8 @@ OFFSET_ASSERT(fldPCDPosQuery, posZ, 8);
 extern "C" {
 #endif
 s64 fldCarCtrlGetFileName(s64 a1);
-s64 fldCarCtrlTask(s64 a1, void *a1_);
-s64 fldCarCtrlUpdate(gfdTask *a1, long double a1_);
+s64 fldCarCtrlTask(s64 a1, void *a2);
+s64 fldCarCtrlUpdate(gfdTask *a1, long double a2);
 void fldCarCtrlShutdown(gfdTask *id);
 void fldCarCtrlPause(fldCarObjectWork *a0, char a1);
 s64 fldCarCtrlSetBodyColor(gfdMesh *a0);

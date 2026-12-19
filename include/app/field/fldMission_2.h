@@ -146,7 +146,7 @@ typedef struct fldMissionListWork_tag
     s64 unk14c; ///< 0x158
     s64 unk154; ///< 0x160
     s64 baseScale; ///< 0x168
-    u8 unk170[4]; ///< 0x170
+    f32 scaleMin; ///< 0x170
     u8 pad_174[4]; ///< 0x174
     s64 zoomX; ///< 0x178
     s64 zoomY; ///< 0x180
@@ -158,9 +158,14 @@ typedef struct fldMissionListWork_tag
     f32 tintB; ///< 0x1A8
     u8 unk1ac_[12]; ///< 0x1AC
     s32 unk1a8; ///< 0x1B8
-    u8 unk1ac[28]; ///< 0x1BC
+    u8 unk1ac[12]; ///< 0x1BC
+    s32 velBits; ///< 0x1C8
+    u8 unk1cc_[12]; ///< 0x1CC
     s32 unk1c8; ///< 0x1D8
-    u8 unk1cc[204]; ///< 0x1DC
+    u8 unk1cc[188]; ///< 0x1DC
+    f32 homeScale; ///< 0x298
+    u8 unk29c_[8]; ///< 0x29C
+    f32 homeTime; ///< 0x2A4
     f32 homeX; ///< 0x2A8
     u8 unk29c[8]; ///< 0x2AC
     f32 unk2a4; ///< 0x2B4
@@ -205,7 +210,10 @@ typedef struct fldMissionListWork_tag
     s32 moveBits; ///< 0x628
     u8 unk62c_[12]; ///< 0x62C
     s32 unk628; ///< 0x638
-    u8 unk62c[204]; ///< 0x63C
+    u8 unk62c[188]; ///< 0x63C
+    f32 ctrlScale; ///< 0x6F8
+    u8 unk6fc_[8]; ///< 0x6FC
+    f32 ctrlTime; ///< 0x704
     f32 ctrlX; ///< 0x708
     u8 unk6fc[8]; ///< 0x70C
     f32 unk704; ///< 0x714
@@ -247,7 +255,7 @@ OFFSET_ASSERT(fldMissionListWork, speed, 336);
 OFFSET_ASSERT(fldMissionListWork, unk14c, 344);
 OFFSET_ASSERT(fldMissionListWork, unk154, 352);
 OFFSET_ASSERT(fldMissionListWork, baseScale, 360);
-OFFSET_ASSERT(fldMissionListWork, unk170, 368);
+OFFSET_ASSERT(fldMissionListWork, scaleMin, 368);
 OFFSET_ASSERT(fldMissionListWork, zoomX, 376);
 OFFSET_ASSERT(fldMissionListWork, zoomY, 384);
 OFFSET_ASSERT(fldMissionListWork, depth, 392);
@@ -259,8 +267,13 @@ OFFSET_ASSERT(fldMissionListWork, tintB, 424);
 OFFSET_ASSERT(fldMissionListWork, unk1ac_, 428);
 OFFSET_ASSERT(fldMissionListWork, unk1a8, 440);
 OFFSET_ASSERT(fldMissionListWork, unk1ac, 444);
+OFFSET_ASSERT(fldMissionListWork, velBits, 456);
+OFFSET_ASSERT(fldMissionListWork, unk1cc_, 460);
 OFFSET_ASSERT(fldMissionListWork, unk1c8, 472);
 OFFSET_ASSERT(fldMissionListWork, unk1cc, 476);
+OFFSET_ASSERT(fldMissionListWork, homeScale, 664);
+OFFSET_ASSERT(fldMissionListWork, unk29c_, 668);
+OFFSET_ASSERT(fldMissionListWork, homeTime, 676);
 OFFSET_ASSERT(fldMissionListWork, homeX, 680);
 OFFSET_ASSERT(fldMissionListWork, unk29c, 684);
 OFFSET_ASSERT(fldMissionListWork, unk2a4, 692);
@@ -306,6 +319,9 @@ OFFSET_ASSERT(fldMissionListWork, moveBits, 1576);
 OFFSET_ASSERT(fldMissionListWork, unk62c_, 1580);
 OFFSET_ASSERT(fldMissionListWork, unk628, 1592);
 OFFSET_ASSERT(fldMissionListWork, unk62c, 1596);
+OFFSET_ASSERT(fldMissionListWork, ctrlScale, 1784);
+OFFSET_ASSERT(fldMissionListWork, unk6fc_, 1788);
+OFFSET_ASSERT(fldMissionListWork, ctrlTime, 1796);
 OFFSET_ASSERT(fldMissionListWork, ctrlX, 1800);
 OFFSET_ASSERT(fldMissionListWork, unk6fc, 1804);
 OFFSET_ASSERT(fldMissionListWork, unk704, 1812);
@@ -395,9 +411,9 @@ OFFSET_ASSERT(fldSlideState, enabled, 2216);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldMissionListIsFinished(void);
+s32 fldMissionListIsFinished(void);
 s64 fldMissionListGetEntryCount(void);
-s64 fldMissionListIsVisible(void);
+s32 fldMissionListIsVisible(void);
 s64 fldMissionListPanelIsVisible(fldPanelMissionList *a0);
 void fldMissionListSetVisible(s64 a1);
 void fldMissionListPanelSetVisible(fldPanelMissionList *a0, char a1);
@@ -414,7 +430,7 @@ s64 fldToggleMode(fldPanelMissionListToggle *a0);
 void fldUpdateSlideFade(fldSlideState *a0, f32 a1);
 void fldMissionListPanelUpdateAnim(fldMissionListWork *a0, f32 a1);
 s64 fldUpdateEntryAnims(fldAnimWork *a0, f32 a1);
-void fldMissionListEntryUpdateAnim(void **a1, f32 a1_);
+void fldMissionListEntryUpdateAnim(void **a1, f32 a2);
 #ifdef __cplusplus
 }
 #endif

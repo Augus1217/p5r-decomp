@@ -2,8 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { namespace boss { 
 /// Size 0xE.
@@ -22,10 +21,7 @@ namespace btl { namespace boss {
 class MUSEUM : public btl::Boss
 {
 public:
-    s64 m_pHolder; ///< 0x8
-    s64 m_pListNode; ///< 0x10
-    s64 m_pListHead; ///< 0x18
-    s64 m_pMuseum; ///< 0x20
+    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
     u8 unk28[4]; ///< 0x28
     s32 m_StartRound; ///< 0x2C
     u8 m_1stInfoSupport; ///< 0x30
@@ -40,11 +36,12 @@ public:
     s64 m_pLinkPrev; ///< 0x68
     s64 m_pLinkNext; ///< 0x70
     s64 m_pEffectLink; ///< 0x78
-    s64 m_pFormation; ///< 0x80
+    btl::Formation *m_pFormation; ///< 0x80
     s8 m_IsSetup; ///< 0x88
     s8 m_IsBusy; ///< 0x89
     u8 m_IsStarted; ///< 0x8A
-    u8 unk8b[5]; ///< 0x8B
+    u8 unk8b[1]; ///< 0x8B
+    s32 m_Cursor; ///< 0x8C
     s32 m_Index; ///< 0x90
     s32 m_Count; ///< 0x94
 
@@ -54,14 +51,13 @@ public:
     virtual s64 TryActionEndTurn();
     virtual s64 GetBossFlag();
     virtual s64 Reset();
-    virtual bool GetFlag();
     virtual s64 GetResultFlag();
-    s64 SortOrder(long a0, btlBossUnitList *a1);
+    s64 SortOrder(s64 a0, btlBossUnitList *a1);
     virtual s64 ActionPrepare(btl::Package *a0, btl::Action *a1);
     virtual s64 ActionAIStart(btl::Package *a0, btl::Action *a1);
     virtual s64 ActionDispatch(btl::Package *a0, btl::Action *a1);
     virtual s64 IsRecoveryDown(btl::Package *a0, btl::Action *a1);
-    char IsChangeSkillExtensionAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Action> spAction, unsigned short skillID);
+    char IsChangeSkillExtensionAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Action> spAction, u16 skillID);
     void PhaseBeginning(btlBossMuseumPhaseBegin *a0);
     bool ActionStandby();
     bool ActionAIStart();
@@ -69,25 +65,23 @@ public:
     bool ActionAIEnd();
     bool IsLookingTargetOnCommandview();
     s64 ActionEndTurn(btl::Package *a0);
-    bool CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, btlBossMUSEUMSelectTargetsParam *a3, short a4);
+    bool CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, btlBossMUSEUMSelectTargetsParam *a3, s16 a4);
     s64 Update(btlBossMUSEUMActionBeginBoss *a0, btlBossMUSEUMActionBeginParam *a1);
-    void SetParam(long a0, btlBossMUSEUMActionEndParam *a1, btlBossMUSEUMSelectTargetsParam *a2);
-    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, float a2);
-    s64 Setup(btlBossMUSEUMUpdateTargetsBoss *a0, btlBossMUSEUMUpdateTargetsParam *a1, unsigned int a2);
-    void UnitUpdateControl(btlBossMUSEUMEffectTimerBoss *a0, btlBossMUSEUMEffectTimerParam *a1, float a2);
-    virtual void HoldUpResult(btl::Package *a0, unsigned int a1);
-    virtual s64 GetCollisionType(btl::Package *a0, btl::Action *a1, int a2);
+    void SetParam(s64 a0, btlBossMUSEUMActionEndParam *a1, btlBossMUSEUMSelectTargetsParam *a2);
+    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
+    s64 Setup(btlBossMUSEUMUpdateTargetsBoss *a0, btlBossMUSEUMUpdateTargetsParam *a1, u32 a2);
+    void UnitUpdateControl(btlBossMUSEUMEffectTimerBoss *a0, btlBossMUSEUMEffectTimerParam *a1, f32 a2);
+    virtual void HoldUpResult(btl::Package *a0, u32 a1);
+    virtual s64 GetCollisionType(btl::Package *a0, btl::Action *a1, s32 a2);
     s64 PlayInfoSupportCommand(btlBossMUSEUMSelectTargetsBoss *a0, btlBossMUSEUMSelectTargetsParam *a1);
     void CreateCutscene(btlBossMUSEUMTurnBeginBoss *a0);
     s64 GetEnemyId(btlBossMUSEUMTurnEndBoss *a0);
     s64 IsSequenceDone(btlBossMuseumFiberWork *a0);
+    bool GetFlag();
 };
 } }
 SIZE_ASSERT(btl::boss::MUSEUM, 152);
-OFFSET_ASSERT(btl::boss::MUSEUM, m_pHolder, 8);
-OFFSET_ASSERT(btl::boss::MUSEUM, m_pListNode, 16);
-OFFSET_ASSERT(btl::boss::MUSEUM, m_pListHead, 24);
-OFFSET_ASSERT(btl::boss::MUSEUM, m_pMuseum, 32);
+OFFSET_ASSERT(btl::boss::MUSEUM, m_spSequenceAnimation, 8);
 OFFSET_ASSERT(btl::boss::MUSEUM, unk28, 40);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_StartRound, 44);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_1stInfoSupport, 48);
@@ -107,6 +101,7 @@ OFFSET_ASSERT(btl::boss::MUSEUM, m_IsSetup, 136);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_IsBusy, 137);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_IsStarted, 138);
 OFFSET_ASSERT(btl::boss::MUSEUM, unk8b, 139);
+OFFSET_ASSERT(btl::boss::MUSEUM, m_Cursor, 140);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_Index, 144);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_Count, 148);
 
@@ -135,20 +130,22 @@ OFFSET_ASSERT(btlBossMUSEUMActionBeginBoss, pState, 304);
 /// Size 0xB0.
 typedef struct btlBossMUSEUMActionBeginParam_tag
 {
-    u8 unk0[48]; ///< 0x0
+    s32 paramList[12]; ///< 0x0
     s32 mode; ///< 0x30
     u8 unk34[36]; ///< 0x34
     s32 motionId; ///< 0x58
-    u8 unk5c[80]; ///< 0x5C
+    u8 unk5c[60]; ///< 0x5C
+    s16 motionIdList[10]; ///< 0x98
     s16 count; ///< 0xAC
     u8 unkae[2]; ///< 0xAE
 } btlBossMUSEUMActionBeginParam;
 SIZE_ASSERT(btlBossMUSEUMActionBeginParam, 176);
-OFFSET_ASSERT(btlBossMUSEUMActionBeginParam, unk0, 0);
+OFFSET_ASSERT(btlBossMUSEUMActionBeginParam, paramList, 0);
 OFFSET_ASSERT(btlBossMUSEUMActionBeginParam, mode, 48);
 OFFSET_ASSERT(btlBossMUSEUMActionBeginParam, unk34, 52);
 OFFSET_ASSERT(btlBossMUSEUMActionBeginParam, motionId, 88);
 OFFSET_ASSERT(btlBossMUSEUMActionBeginParam, unk5c, 92);
+OFFSET_ASSERT(btlBossMUSEUMActionBeginParam, motionIdList, 152);
 OFFSET_ASSERT(btlBossMUSEUMActionBeginParam, count, 172);
 OFFSET_ASSERT(btlBossMUSEUMActionBeginParam, unkae, 174);
 

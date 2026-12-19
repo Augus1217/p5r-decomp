@@ -13,7 +13,7 @@ public:
     virtual ~NexStationAddressMonitor();
     static s64 Create(nn::pia::common::HeapManager *a1);
     NexStationAddressMonitor();
-    nn::pia::Result ResolveStationAddress(long a0);
+    nn::pia::Result ResolveStationAddress(s64 a0);
 };
 } } }
 SIZE_ASSERT(nn::pia::nex::NexStationAddressMonitor, 112);

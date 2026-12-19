@@ -23,10 +23,10 @@ public:
     Gathering();
     u64 Reset();
     ~Gathering();
-    void SetParticipationPolicy(unsigned int a0, unsigned int a1);
-    s64 GetPolicyArgument() const;
+    void SetParticipationPolicy(u32 a0, u32 a1);
+    s32 GetPolicyArgument() const;
     s64 SetDescription(nn::nex::String const&a0);
-    void Trace(unsigned long a0) const;
+    void Trace(u64 a0) const;
 };
 } }
 SIZE_ASSERT(nn::nex::Gathering, 64);

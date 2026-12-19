@@ -6,9 +6,15 @@
 /// Size 0x538.
 typedef struct sprCrossWordBoardRows_tag
 {
-    u8 unk0[73]; ///< 0x0
+    u8 unk0[62]; ///< 0x0
+    s16 width; ///< 0x3E
+    s16 height; ///< 0x40
+    u8 unk42[7]; ///< 0x42
     u8 rowLastA; ///< 0x49
-    u8 unk4a[139]; ///< 0x4A
+    u8 unk4a[60]; ///< 0x4A
+    s16 cellX; ///< 0x86
+    s16 cellY; ///< 0x88
+    u8 cellTable[75]; ///< 0x8A
     u8 rowLastB; ///< 0xD5
     u8 unkd6[139]; ///< 0xD6
     u8 rowLastC; ///< 0x161
@@ -30,8 +36,14 @@ typedef struct sprCrossWordBoardRows_tag
 } sprCrossWordBoardRows;
 SIZE_ASSERT(sprCrossWordBoardRows, 1336);
 OFFSET_ASSERT(sprCrossWordBoardRows, unk0, 0);
+OFFSET_ASSERT(sprCrossWordBoardRows, width, 62);
+OFFSET_ASSERT(sprCrossWordBoardRows, height, 64);
+OFFSET_ASSERT(sprCrossWordBoardRows, unk42, 66);
 OFFSET_ASSERT(sprCrossWordBoardRows, rowLastA, 73);
 OFFSET_ASSERT(sprCrossWordBoardRows, unk4a, 74);
+OFFSET_ASSERT(sprCrossWordBoardRows, cellX, 134);
+OFFSET_ASSERT(sprCrossWordBoardRows, cellY, 136);
+OFFSET_ASSERT(sprCrossWordBoardRows, cellTable, 138);
 OFFSET_ASSERT(sprCrossWordBoardRows, rowLastB, 213);
 OFFSET_ASSERT(sprCrossWordBoardRows, unkd6, 214);
 OFFSET_ASSERT(sprCrossWordBoardRows, rowLastC, 353);
@@ -51,6 +63,20 @@ OFFSET_ASSERT(sprCrossWordBoardRows, unk4aa, 1194);
 OFFSET_ASSERT(sprCrossWordBoardRows, rowLastJ, 1333);
 OFFSET_ASSERT(sprCrossWordBoardRows, unk536, 1334);
 
+/// Size 0x8.
+typedef struct sprCrossWordChoice_tag
+{
+    s16 choiceIndex; ///< 0x0
+    u8 unk2[4]; ///< 0x2
+    s8 isSelected; ///< 0x6
+    u8 unk7[1]; ///< 0x7
+} sprCrossWordChoice;
+SIZE_ASSERT(sprCrossWordChoice, 8);
+OFFSET_ASSERT(sprCrossWordChoice, choiceIndex, 0);
+OFFSET_ASSERT(sprCrossWordChoice, unk2, 2);
+OFFSET_ASSERT(sprCrossWordChoice, isSelected, 6);
+OFFSET_ASSERT(sprCrossWordChoice, unk7, 7);
+
 /// Size 0xF60.
 typedef struct sprCrossWordBoard_tag
 {
@@ -58,7 +84,9 @@ typedef struct sprCrossWordBoard_tag
     s16 width; ///< 0x3E
     s16 height; ///< 0x40
     s16 cellNum; ///< 0x42
-    u8 unk44[2236]; ///< 0x44
+    u8 unk44[1408]; ///< 0x44
+    sprCrossWordChoice choice; ///< 0x5C4
+    u8 unk5cc[820]; ///< 0x5CC
     s64 pCells; ///< 0x900
     f32 posX; ///< 0x908
     f32 posY; ///< 0x90C
@@ -106,6 +134,8 @@ OFFSET_ASSERT(sprCrossWordBoard, width, 62);
 OFFSET_ASSERT(sprCrossWordBoard, height, 64);
 OFFSET_ASSERT(sprCrossWordBoard, cellNum, 66);
 OFFSET_ASSERT(sprCrossWordBoard, unk44, 68);
+OFFSET_ASSERT(sprCrossWordBoard, choice, 1476);
+OFFSET_ASSERT(sprCrossWordBoard, unk5cc, 1484);
 OFFSET_ASSERT(sprCrossWordBoard, pCells, 2304);
 OFFSET_ASSERT(sprCrossWordBoard, posX, 2312);
 OFFSET_ASSERT(sprCrossWordBoard, posY, 2316);
@@ -451,7 +481,7 @@ typedef struct sprCrossWordLayout_tag
     s8 gridEnabled; ///< 0xD72
     u8 unkd73_[1]; ///< 0xD73
     s32 gridPosX; ///< 0xD74
-    u8 unkcf8[4]; ///< 0xD78
+    f32 cellWidth; ///< 0xD78
     s32 unkcfc; ///< 0xD7C
     s32 gridOffset; ///< 0xD80
     u8 unkd04[4]; ///< 0xD84
@@ -766,7 +796,7 @@ OFFSET_ASSERT(sprCrossWordLayout, gridStyle, 3440);
 OFFSET_ASSERT(sprCrossWordLayout, gridEnabled, 3442);
 OFFSET_ASSERT(sprCrossWordLayout, unkd73_, 3443);
 OFFSET_ASSERT(sprCrossWordLayout, gridPosX, 3444);
-OFFSET_ASSERT(sprCrossWordLayout, unkcf8, 3448);
+OFFSET_ASSERT(sprCrossWordLayout, cellWidth, 3448);
 OFFSET_ASSERT(sprCrossWordLayout, unkcfc, 3452);
 OFFSET_ASSERT(sprCrossWordLayout, gridOffset, 3456);
 OFFSET_ASSERT(sprCrossWordLayout, unkd04, 3460);
@@ -837,7 +867,8 @@ typedef struct sprCrossWordTileAnim_tag
 {
     u8 unk0[24]; ///< 0x0
     f32 animTime; ///< 0x18
-    u8 unk1c[2156]; ///< 0x1C
+    u8 unk1c[1548]; ///< 0x1C
+    s64 tileSlots[76]; ///< 0x628
     s32 slotIdx; ///< 0x888
     s32 animState; ///< 0x88C
     s16 animIdx; ///< 0x890
@@ -849,6 +880,7 @@ SIZE_ASSERT(sprCrossWordTileAnim, 2200);
 OFFSET_ASSERT(sprCrossWordTileAnim, unk0, 0);
 OFFSET_ASSERT(sprCrossWordTileAnim, animTime, 24);
 OFFSET_ASSERT(sprCrossWordTileAnim, unk1c, 28);
+OFFSET_ASSERT(sprCrossWordTileAnim, tileSlots, 1576);
 OFFSET_ASSERT(sprCrossWordTileAnim, slotIdx, 2184);
 OFFSET_ASSERT(sprCrossWordTileAnim, animState, 2188);
 OFFSET_ASSERT(sprCrossWordTileAnim, animIdx, 2192);
@@ -1030,13 +1062,15 @@ OFFSET_ASSERT(sprCrossWordTileSet, pSlots, 72);
 /// Size 0xF58.
 typedef struct sprCrossWordWordCheck_tag
 {
-    u8 unk0[3880]; ///< 0x0
+    u8 unk0[73]; ///< 0x0
+    u8 checkRecords[3807]; ///< 0x49
     sprCrossWordCharWord *pCharWord; ///< 0xF28
     u8 unkf30[32]; ///< 0xF30
     sprCrossWordWordEntry *pWordEntry; ///< 0xF50
 } sprCrossWordWordCheck;
 SIZE_ASSERT(sprCrossWordWordCheck, 3928);
 OFFSET_ASSERT(sprCrossWordWordCheck, unk0, 0);
+OFFSET_ASSERT(sprCrossWordWordCheck, checkRecords, 73);
 OFFSET_ASSERT(sprCrossWordWordCheck, pCharWord, 3880);
 OFFSET_ASSERT(sprCrossWordWordCheck, unkf30, 3888);
 OFFSET_ASSERT(sprCrossWordWordCheck, pWordEntry, 3920);
@@ -1064,11 +1098,11 @@ s64 sprCrossWordTaskUpdate(gfdTask *a1);
 s64 subCrossWordTaskStart(s64 a1);
 f32 sprCrossWordInitBoard(sprCrossWordBoard *a0);
 void sprCrossWordMoveCursor(sprCrossWordCursor *a0, s32 a1, s32 a2);
-s64 sprCrossWordCheckCursorWord(sprCrossWordWordCheck *a0);
+s32 sprCrossWordCheckCursorWord(sprCrossWordWordCheck *a0);
 s64 sprCrossWordPlaceTile(sprCrossWordBoardRows *a1);
 s64 sprCrossWordCreateTileDrawTask(gfdTask *a0, sprCrossWordTileDrawParam *a1);
 s64 sprCrossWordUpdateTileAnim(sprCrossWordTileAnim *a0);
-s64 sprCrossWordPickRandomTile(s64 a0, sprCrossWordTileSet *a1);
+s32 sprCrossWordPickRandomTile(s64 a0, sprCrossWordTileSet *a1);
 f32 sprCrossWordInitTileLayout(sprCrossWordLayout *a0);
 void subCrossWordCellDraw(fldCrossWordState *a0, s16 a1, char a2, s16 a3, s32 a4, s32 a5, f32 a6, f32 a7);
 void subCrossWordDrawCell(fldCrossWordState *a0, u16 a1, char a2, s16 a3, s32 a4, s32 a5, f32 a6, f32 a7);

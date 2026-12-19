@@ -23,6 +23,14 @@ OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, rotY, 12);
 OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, rotZ, 16);
 OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, unk14, 20);
 
+/// Size 0x8.
+typedef struct gfdEPLObjectParticleMeshHandle_tag
+{
+    s64 pMesh; ///< 0x0
+} gfdEPLObjectParticleMeshHandle;
+SIZE_ASSERT(gfdEPLObjectParticleMeshHandle, 8);
+OFFSET_ASSERT(gfdEPLObjectParticleMeshHandle, pMesh, 0);
+
 /// Size 0x30.
 typedef struct gfdEPLObjectParticleRef_tag
 {
@@ -64,13 +72,17 @@ struct gfdEPLObjectParticle_tag_10_t
 {
     u8 unk0[8]; ///< 0x0
     s32 type; ///< 0x8
-    u8 unkc[28]; ///< 0xC
+    u8 unkc[16]; ///< 0xC
+    u32 randState; ///< 0x1C
+    u8 unk20[8]; ///< 0x20
     s64 pData; ///< 0x28
 };
 SIZE_ASSERT(gfdEPLObjectParticle_tag_10_t, 48);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_10_t, unk0, 0);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_10_t, type, 8);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_10_t, unkc, 12);
+OFFSET_ASSERT(gfdEPLObjectParticle_tag_10_t, randState, 28);
+OFFSET_ASSERT(gfdEPLObjectParticle_tag_10_t, unk20, 32);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_10_t, pData, 40);
 
 /// Size 0x10.
@@ -88,7 +100,7 @@ struct gfdEPLObjectParticle_tag_20_t
 {
     u8 unk0[32]; ///< 0x0
     s64 pNode; ///< 0x20
-    u8 unk28[8]; ///< 0x28
+    gfdEPLObjectParticleMeshHandle meshHandle; ///< 0x28
     s32 unk30; ///< 0x30
     s32 unk34; ///< 0x34
     s32 unk38; ///< 0x38
@@ -107,7 +119,7 @@ struct gfdEPLObjectParticle_tag_20_t
 SIZE_ASSERT(gfdEPLObjectParticle_tag_20_t, 136);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_20_t, unk0, 0);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_20_t, pNode, 32);
-OFFSET_ASSERT(gfdEPLObjectParticle_tag_20_t, unk28, 40);
+OFFSET_ASSERT(gfdEPLObjectParticle_tag_20_t, meshHandle, 40);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_20_t, unk30, 48);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_20_t, unk34, 52);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_20_t, unk38, 56);
@@ -134,13 +146,13 @@ OFFSET_ASSERT(gfdEPLObjectParticle_tag_28_t, pParams, 0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdEPLObjectParticleCreate(s64 a1, s64 a1_);
+s64 gfdEPLObjectParticleCreate(s64 a1, s64 a2);
 gfdEPLObjectParticle *gfdEPLObjectParticleAlloc(u32 type, gfdEPLObjectParticleCreateArgs *a1);
 void gfdEPLObjectParticleRelease(gfdEPLObjectParticle *pObjParticle);
 void gfdEPLObjectParticleReleasePartsHandle(gfdEPLObjectParticle *pObjParticle);
 gfdEPLObjectParticle *gfdEPLObjectParticleClone(gfdEPLObjectParticle *pSrc);
 s64 gfdEPLObjectParticleCreatePartsHandle(gfdEPLObjectParticle *a0);
-s64 gfdEPLObjectParticleUpdate(gfdEPLObjectParticle *a1, long double a1_);
+s64 gfdEPLObjectParticleUpdate(gfdEPLObjectParticle *a1, long double a2);
 u32 gfdEPLObjectParticleCalcColor(gfdCurve4 *curve, s32 seed, s32 index, f32 time, f32 life);
 void gfdEPLObjectParticleRender(u32 prioGrp, gfdEPLObjectParticle *pObjParticle);
 void gfdEPLObjectParticleSetTransform(gfdEPLObjectParticle *pObjParticle, _VmathMatrix4 *pMat);

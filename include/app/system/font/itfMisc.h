@@ -19,13 +19,13 @@ OFFSET_ASSERT(itfMiscLinkChain, unk10, 16);
 typedef struct itfMiscLinkHead_tag
 {
     s64 pFirst; ///< 0x0
-    u8 unk8[8]; ///< 0x8
+    s64 pCur; ///< 0x8
     s64 pNext; ///< 0x10
     s64 pLast; ///< 0x18
 } itfMiscLinkHead;
 SIZE_ASSERT(itfMiscLinkHead, 32);
 OFFSET_ASSERT(itfMiscLinkHead, pFirst, 0);
-OFFSET_ASSERT(itfMiscLinkHead, unk8, 8);
+OFFSET_ASSERT(itfMiscLinkHead, pCur, 8);
 OFFSET_ASSERT(itfMiscLinkHead, pNext, 16);
 OFFSET_ASSERT(itfMiscLinkHead, pLast, 24);
 

@@ -1181,12 +1181,12 @@ u16 *fldTripleEndianSwap(fldShortVector *a0);
 u16 *fldBigRecordEndianSwap(fldBigRecord *a0);
 u32 *fldLongEndianSwap(u32 *result);
 u32 *fldIntEndianSwap(u32 *result);
-s64 fldReturnZero(void);
+s32 fldReturnZero(void);
 void fldNop(void);
 void fldCrowdModelReadPauseCancel(void);
 void fldGayaEffectSet(s32 effect);
-s64 fldIsEventDay(s64 a1, s64 a1_);
-s64 fldLocalCheckCalendarEnable(s64 a1, s64 a1_, s64 a3, s64 a4);
+s32 fldIsEventDay(s64 a1, s64 a2);
+s32 fldLocalCheckCalendarEnable(s64 a1, s64 a2, s64 a3, s64 a4);
 #ifdef __cplusplus
 }
 #endif

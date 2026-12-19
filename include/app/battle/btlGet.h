@@ -11,7 +11,7 @@ s64 btlGetCountZero(void);
 s64 btlGetStateNone(void);
 s64 btlGetKindNone(void);
 s64 btlGetIndexNone(void);
-s64 btlPassThroughU32(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 btlPassThroughU32(s64 a1, s64 a2, s64 a3, s64 a4);
 void btlOnExitNoop(s64 a0);
 s64 btlIsAvailable(void);
 s64 btlGetInvalidId(void);

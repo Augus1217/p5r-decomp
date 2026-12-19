@@ -20,19 +20,19 @@ OFFSET_ASSERT(appResrcItemB, pItems, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 resrcNpcDayTableSync(void);
+s32 resrcNpcDayTableSync(void);
 s64 resrcNpcQuestGetNum(void);
 void resrcNpcQuestCollect(u32 *pIds, s32 *pIdCount, u8 *pKeys, u32 *pKeyCount);
 s64 resrcNpcQuestGetId(s32 index);
 s64 resrcNpcQuestTableRead(void);
-s64 resrcNpcQuestTableSync(void);
+s32 resrcNpcQuestTableSync(void);
 appResrcItemB *resrcCrowdUnitTableGet(s32 index);
 s64 resrcCrowdUnitTableRead(void);
 s64 resrcCrowdUnitTableSync(void);
 s64 resrcMobObjItemTableRead(void);
-s64 resrcMobObjItemTableSync(void);
+s32 resrcMobObjItemTableSync(void);
 s64 resrcAutoNpcTextureRead(void);
-s64 resrcAutoNpcTextureCheckPrepared(void);
+s32 resrcAutoNpcTextureCheckPrepared(void);
 gfdTexture *fldAutoNpcTextureGet(void);
 gfdTexture *fldAutoNpcKoudouTextureGet(void);
 u16 fldMobObjItemGet(s32 group, s32 kind, s32 index);

@@ -66,7 +66,7 @@ s64 btlResultBonusPsStart(gfdTask *a0);
 s64 btlResultBonusPs_run_update(btlResultBonusPsUpdateArg *a0, f32 a1, s64 a3, char *a4, s64 a5);
 s64 btlResultBonusPsFreeWork(gfdTask *a0);
 void btlResultBonusSetPhase(btlResultExitContext *a0);
-s64 btlResultBonusIsHidden(btlResultBonusStateArg *a0);
+s32 btlResultBonusIsHidden(btlResultBonusStateArg *a0);
 void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *a1);
 u32 *btlResultAddEvent(btlResultData_t *a0, s32 a1);
 #ifdef __cplusplus

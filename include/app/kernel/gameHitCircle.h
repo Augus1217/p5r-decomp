@@ -7,7 +7,7 @@
 typedef struct appHitCircleEntry_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pOnHit; ///< 0x18
+    void(*pOnHit)(gameHitCircleOwner *, void *); ///< 0x18
 } appHitCircleEntry;
 SIZE_ASSERT(appHitCircleEntry, 32);
 OFFSET_ASSERT(appHitCircleEntry, unk0, 0);
@@ -64,8 +64,8 @@ public:
 
     virtual ~gameHitCircle();
     virtual bool IsHit(gamePoint *a0);
-    virtual void Update(int *a0);
-    virtual s64 Draw(double a1);
+    virtual void Update(s32 *a0);
+    virtual s64 Draw(f64 a1);
 };
 SIZE_ASSERT(gameHitCircle, 80);
 OFFSET_ASSERT(gameHitCircle, m_pOwner, 8);

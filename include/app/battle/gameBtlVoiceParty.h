@@ -17,10 +17,10 @@ public:
     virtual void PlayVictoryVoice(btl::Package *a0);
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
     ~gameBtlVoiceParty();
-    void PlayAttackVoice(long a0, btl::Package *a1);
+    void PlayAttackVoice(s64 a0, btl::Package *a1);
     void PlayStartVoice(btl::Package *a0);
-    void PlaySkillVoice(btl::Package *a0, unsigned short a1);
-    s64 PlaySkillVoiceFlagged(btl::Package *a0, long a1, char a2);
+    void PlaySkillVoice(btl::Package *a0, u16 a1);
+    s64 PlaySkillVoiceFlagged(btl::Package *a0, s64 a1, char a2);
     void PlayHitVoice(btl::Package *a0);
     void OnTurnEnd();
     void PlayGuardVoice(btl::Package *a0);

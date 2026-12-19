@@ -12,7 +12,7 @@ public:
     s64 SetSslPrivateKeyFilePath(nn::nex::String const&a0);
     s64 SetReturnHttpStatusInterface(nn::nex::ReturnHttpStatusInterface *a0);
     s64 SetAdditionalHandshakeHeader(nn::nex::String const&a0);
-    s64 SetIpaddrPosXforwardedFor(int a0);
+    s64 SetIpaddrPosXforwardedFor(s32 a0);
     s64 GetIpaddrPosXforwardedFor();
 };
 } }

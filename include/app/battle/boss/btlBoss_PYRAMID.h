@@ -2,21 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
-#include "app/battle/btlAnimationPlayer.h"
-#include "app/battle/btlSoundBoss.h"
-
-namespace btl { namespace boss { 
-/// Size 0x20.
-union PYRAMID_8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-} }
-SIZE_ASSERT(btl::boss::PYRAMID_8_u, 32);
-OFFSET_ASSERT(btl::boss::PYRAMID_8_u, b, 0);
-OFFSET_ASSERT(btl::boss::PYRAMID_8_u, q, 0);
+#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { namespace boss { 
 /// Size 0x8.
@@ -63,7 +50,7 @@ namespace btl { namespace boss {
 class PYRAMID : public btl::Boss
 {
 public:
-    btl::boss::PYRAMID_8_u m_spSequenceAnimation; ///< 0x8
+    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
     s32 m_CommandPanelLayer; ///< 0x28
     s32 m_StartRound; ///< 0x2C
     u8 unk30[8]; ///< 0x30
@@ -75,18 +62,18 @@ public:
     btl::boss::PYRAMID_60_u m_spFloatingPath; ///< 0x60
     gfw::Vec3 m_FloatingPathOffset; ///< 0x80
     btl::boss::PYRAMID_90_u m_Actor; ///< 0x90
-    s64 m_pCutInTask; ///< 0xA0
+    gfdTask *m_pCutInTask; ///< 0xA0
     u8 m_IsStarted; ///< 0xA8
     u8 unka9[3]; ///< 0xA9
     s32 m_State; ///< 0xAC
 
     virtual ~PYRAMID();
-    virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, unsigned short a4);
-    virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
-    virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
-    virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
+    virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
+    virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual btl::CameraController *ResetPackage(btl::Package *a0);
-    virtual s64 UpdateUnit(btlBoss_PYRAMIDPackageUnit *a0, long a1);
+    virtual s64 UpdateUnit(btlBoss_PYRAMIDPackageUnit *a0, s64 a1);
     virtual s64 GetBossFlag();
     virtual s64 Clear();
     virtual bool IsCutinAllowed();
@@ -97,30 +84,30 @@ public:
     u16 *Initialize(btlBoss_PYRAMIDPackageInit *a0);
     virtual void Finalize(btl::Package *a0);
     void PhaseBeginning(btlBossPYRAMIDPackagePhase *a0);
-    s64 SortOrder(long a0, long a1);
+    s64 SortOrder(s64 a0, s64 a1);
     s64 ActionAIStart(btl::Package *a0, btlBossPYRAMIDPhaseUpdateWork *a1);
-    void Update(btl::Package *a0, long a1);
-    void AdjustEfficacy(long a0, long a1, btlBossPYRAMIDSelectWork *a2);
+    void Update(btl::Package *a0, s64 a1);
+    void AdjustEfficacy(s64 a0, s64 a1, btlBossPYRAMIDSelectWork *a2);
     virtual s64 ActionDispatch(btl::Package *a0, btl::Action *a1);
     virtual s64 ActionPrepare(btl::Package *a0, btl::Action *a1);
     s64 ActionStandby();
     btl::CameraController *HoldUpResult(btl::Package *a0);
     virtual s64 IsOccurrenceHoldUp(btl::Package *a0, gfw::SmartPointer<btl::AI> a1);
     virtual s64 IsMiss(btl::Package *a0, btl::Action *a1);
-    bool IsExtensionCheckHoldUp(long a0, btlBossPYRAMIDPhaseStartWork *a1);
+    bool IsExtensionCheckHoldUp(s64 a0, btlBossPYRAMIDPhaseStartWork *a1);
     virtual s64 IsRecoveryDown(btl::Package *a0, btl::Action *a1);
     bool IsRecoveryDown(btl::Package *pPackage, btlBossPYRAMIDConditionWork *a1);
-    char IsChangeSkillExtensionAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1, unsigned short skillID);
+    char IsChangeSkillExtensionAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1, u16 skillID);
     s64 SkillLookEmploy();
-    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, float a2);
-    s64 ActionFinish(long pkg, btlBossPYRAMIDActionWork *arg);
+    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
+    s64 ActionFinish(s64 pkg, btlBossPYRAMIDActionWork *arg);
     virtual s64 ActionEndTurn(btl::Package *a0, btl::Action *a1);
     s64 TryActionEndTurn(btlBossPYRAMIDPackageTimer *a0, btlBossPYRAMIDTimerWork *a1);
     s64 GetEnemyScale(btlBossPYRAMIDPackagePos *out, btlBossPYRAMIDPosWork *work);
-    bool SkillLookTarget(long a0, btlBossPYRAMIDTargetWork *a1);
+    bool SkillLookTarget(s64 a0, btlBossPYRAMIDTargetWork *a1);
     bool IsPersonaPreparationAppearance(btl::Package *a0, btlBoss_PYRAMIDUnitArg *a1);
     bool IsLookingTargetOnCommandview(btl::Package *pPackage, gfw::SmartPointer_btl::Action_ action);
-    virtual s64 UpdateLocation(gfw::Point3 *a0, gfw::Vec3 *a1, btl::Package *a2, btl::Unit *a3, float a4);
+    virtual s64 UpdateLocation(gfw::Point3 *a0, gfw::Vec3 *a1, btl::Package *a2, btl::Unit *a3, f32 a4);
     virtual void IsAttackMovable(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
     s64 GetHelperPosition(btlBossPYRAMIDPoint *a0, btlBossPyramidUnitRequest *a1);
     bool IsPlayerUnitPair();
@@ -630,17 +617,18 @@ OFFSET_ASSERT(btlBossPyramidUnitRequest, pLink, 40);
 OFFSET_ASSERT(btlBossPyramidUnitRequest, pActor, 48);
 
 namespace gfw { namespace SmartPointer_btl { 
-/// Size 0x8.
-class Action_
+/// Size 0x20.
+class Action_ : public gfw::SmartPointerBase
 {
 public:
-    virtual ~Action_();
+    btl::Action *m_p; ///< 0x18
 };
 } }
-SIZE_ASSERT(gfw::SmartPointer_btl::Action_, 8);
+SIZE_ASSERT(gfw::SmartPointer_btl::Action_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Action_, m_p, 24);
 
 extern "C" {
 s64 btlBossPyramidPlayEvent(btl::boss::PYRAMID *pThis, btl::Package *a1, u64 a2, u64 a3);
 void btlBossPyramidInvertMatrix(_VmathMatrix4 *pOut, const _VmathMatrix4 *pIn);
-f32 btlBossPyramidMultiplyMatrix(f32 *a1, _VmathMatrix4 *a1_, f32 *a3);
+f32 btlBossPyramidMultiplyMatrix(f32 *a1, _VmathMatrix4 *a2, f32 *a3);
 }

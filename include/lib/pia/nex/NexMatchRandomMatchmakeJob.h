@@ -34,7 +34,7 @@ public:
     s64 m_timeoutTick; ///< 0x158
     s64 m_retryTick; ///< 0x160
     s64 m_nextTick; ///< 0x168
-    u8 m_unk170[16]; ///< 0x170
+    s32 m_sessionIds[4]; ///< 0x170
     s32 m_sessionIdNum; ///< 0x180
     u8 m_isJoined; ///< 0x184
     u8 m_isOpenSession; ///< 0x185
@@ -68,8 +68,8 @@ public:
     s64 WaitLeaveMatchmakeSessionCompanions();
     s64 WaitLeaveBufferMatchmakeSession();
     s64 WaitLeaveCurrentMatchmakeSession();
-    s64 NoticeOwnerChangeEvent(unsigned int a0, unsigned long a1);
-    s64 FailIfIdMatches(int id);
+    s64 NoticeOwnerChangeEvent(u32 a0, u64 a1);
+    s64 FailIfIdMatches(s32 id);
     s64 WaitOwnerChange();
     s64 CleanupImpl();
     static void Trace();
@@ -102,7 +102,7 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchRandomMatchmakeJob, m_matchmakeScore, 336);
 OFFSET_ASSERT(nn::pia::nex::NexMatchRandomMatchmakeJob, m_timeoutTick, 344);
 OFFSET_ASSERT(nn::pia::nex::NexMatchRandomMatchmakeJob, m_retryTick, 352);
 OFFSET_ASSERT(nn::pia::nex::NexMatchRandomMatchmakeJob, m_nextTick, 360);
-OFFSET_ASSERT(nn::pia::nex::NexMatchRandomMatchmakeJob, m_unk170, 368);
+OFFSET_ASSERT(nn::pia::nex::NexMatchRandomMatchmakeJob, m_sessionIds, 368);
 OFFSET_ASSERT(nn::pia::nex::NexMatchRandomMatchmakeJob, m_sessionIdNum, 384);
 OFFSET_ASSERT(nn::pia::nex::NexMatchRandomMatchmakeJob, m_isJoined, 388);
 OFFSET_ASSERT(nn::pia::nex::NexMatchRandomMatchmakeJob, m_isOpenSession, 389);

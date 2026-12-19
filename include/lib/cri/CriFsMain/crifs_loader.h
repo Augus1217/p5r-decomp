@@ -6,8 +6,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 criFsLoader_CalculateWorkSize(u64 a0, s32 a1, u32 *a2);
-s64 criFsLoader_Initialize(u64 a0, s32 a1, char *a2, s32 a3);
+s32 criFsLoader_CalculateWorkSize(u64 a0, s32 a1, u32 *a2);
+s32 criFsLoader_Initialize(u64 a0, s32 a1, char *a2, s32 a3);
 s32 criFsLoader_Finalize(void);
 s32 *criFsLoader_DestroyPrimaryAll(void);
 s64 criFsLoader_DestroyObj(s64 a0, CriFsLoaderObjTag *a1);

@@ -46,7 +46,7 @@ public:
     void SetNextStepAtWaitLeaveBufferMatchmakeSession();
     s64 CleanupImpl();
     s64 Cleanup();
-    void Trace(unsigned long a0) const;
+    void Trace(u64 a0) const;
     s64 GetWaitHostMigrationTimeout() const;
 };
 } } }

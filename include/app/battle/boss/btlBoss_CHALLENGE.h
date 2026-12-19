@@ -24,14 +24,14 @@ public:
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
     virtual void CreateFormationFilename(char *a0, btl::Package *a1);
-    virtual s64 PhaseBeginning(long a0);
+    virtual s64 PhaseBeginning(s64 a0);
     virtual s64 NopUpdate();
     virtual s64 NopDraw();
     virtual s64 IsEnabled();
     virtual s64 PhaseBeginning_14();
     virtual s64 ActionStandby();
     virtual s64 NopInit();
-    virtual s64 ActionAIStart(long a0, btlActionHeroRef *a1);
+    virtual s64 ActionAIStart(s64 a0, btlActionHeroRef *a1);
     virtual s64 ActionAIStartForward();
     virtual s64 Update_19();
     virtual s64 NopFinish();
@@ -40,7 +40,7 @@ public:
     virtual s64 ActionEndTurn();
     virtual s64 ObjectCallIfFlag();
     virtual s64 ActionDispatch();
-    virtual void ActionPrepare(long a0, btl::action::Participate *a1);
+    virtual void ActionPrepare(s64 a0, btl::action::Participate *a1);
     virtual s64 Finalize();
     virtual s64 ApplyStage();
     virtual s64 ActionStandby_29();
@@ -99,7 +99,7 @@ public:
     virtual s64 CheckSkillTrigger();
     virtual s64 ReturnZeroF();
     virtual s64 IsEnemyActionTarget(btlActionTargetRef *a0);
-    virtual s64 GetEnemyActionValue(long a0, btlActionValueRef *a1);
+    virtual s64 GetEnemyActionValue(s64 a0, btlActionValueRef *a1);
     virtual s64 ReturnZeroI();
     virtual s64 NoopThisB();
     virtual s64 ReturnOne();
@@ -108,7 +108,7 @@ public:
     virtual s64 ReturnOneB();
     virtual s64 ReturnZeroL();
     virtual s64 ReturnOneC();
-    virtual bool IsEnemyFlagMatch(long a0, btlActionHeroRef *a1);
+    virtual bool IsEnemyFlagMatch(s64 a0, btlActionHeroRef *a1);
     virtual s64 ReturnZeroM();
     virtual s64 ReturnOneD();
     virtual bool IsFlagUnset();
@@ -316,7 +316,7 @@ class btlBossWideNodeList
 {
 public:
     virtual ~btlBossWideNodeList();
-    virtual s64 NewNode(long a0, long a3, long a4);
+    virtual s64 NewNode(s64 a0, s64 a3, s64 a4);
     virtual void FreeNode(void *a0);
 };
 SIZE_ASSERT(btlBossWideNodeList, 8);

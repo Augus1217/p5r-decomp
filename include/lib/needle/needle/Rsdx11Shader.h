@@ -11,7 +11,7 @@ public:
     virtual void Reset();
     virtual s64 GetResource();
     virtual ~Rsdx11Shader();
-    virtual s64 SetResource(long a0);
+    virtual s64 SetResource(s64 a0);
     virtual s64 GetAllocator();
 };
 } }

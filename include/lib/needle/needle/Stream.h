@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/ResourceArray.h"
 
 namespace hh { namespace needle { 
 /// Size 0x57898.
@@ -59,7 +60,7 @@ class Stream
 public:
     u8 m_unk8[8]; ///< 0x8
     hh::needle::Resource *m_pResource; ///< 0x10
-    u8 m_unk18[8]; ///< 0x18
+    s64 m_pCursor; ///< 0x18
     s64 m_pSource; ///< 0x20
     u8 m_unk28[2896]; ///< 0x28
     s64 m_pPending; ///< 0xB78
@@ -89,7 +90,7 @@ public:
 SIZE_ASSERT(hh::needle::Stream, 3072);
 OFFSET_ASSERT(hh::needle::Stream, m_unk8, 8);
 OFFSET_ASSERT(hh::needle::Stream, m_pResource, 16);
-OFFSET_ASSERT(hh::needle::Stream, m_unk18, 24);
+OFFSET_ASSERT(hh::needle::Stream, m_pCursor, 24);
 OFFSET_ASSERT(hh::needle::Stream, m_pSource, 32);
 OFFSET_ASSERT(hh::needle::Stream, m_unk28, 40);
 OFFSET_ASSERT(hh::needle::Stream, m_pPending, 2936);
@@ -116,7 +117,13 @@ namespace hh { namespace needle {
 class Table
 {
 public:
-    u8 m_unk8[24608]; ///< 0x8
+    u8 m_unk8[8]; ///< 0x8
+    needleRefBody m_RefFirst; ///< 0x10
+    u8 m_unk20[8184]; ///< 0x20
+    needleRefBody m_RefSecond; ///< 0x2018
+    u8 m_unk2028[8184]; ///< 0x2028
+    needleRefBody m_RefThird; ///< 0x4020
+    u8 m_unk4030[8184]; ///< 0x4030
 
     virtual s64 CallWithRefHeld();
     virtual s64 DevReturnZero4();
@@ -125,6 +132,12 @@ public:
 } }
 SIZE_ASSERT(hh::needle::Table, 24616);
 OFFSET_ASSERT(hh::needle::Table, m_unk8, 8);
+OFFSET_ASSERT(hh::needle::Table, m_RefFirst, 16);
+OFFSET_ASSERT(hh::needle::Table, m_unk20, 32);
+OFFSET_ASSERT(hh::needle::Table, m_RefSecond, 8216);
+OFFSET_ASSERT(hh::needle::Table, m_unk2028, 8232);
+OFFSET_ASSERT(hh::needle::Table, m_RefThird, 16416);
+OFFSET_ASSERT(hh::needle::Table, m_unk4030, 16432);
 
 /// Size 0x57898.
 typedef struct needleBindCompute_tag
@@ -507,14 +520,16 @@ OFFSET_ASSERT(needleBindVertex, slotMaskExt, 129094);
 /// Size 0x130.
 typedef struct needleBlendStateKey_tag
 {
-    u8 unk0[24]; ///< 0x0
+    needleBlendStateKey *pNext; ///< 0x0
+    u8 unk8[16]; ///< 0x8
     s64 pState; ///< 0x18
     u8 desc[264]; ///< 0x20
     s32 hash; ///< 0x128
     s32 isUsed; ///< 0x12C
 } needleBlendStateKey;
 SIZE_ASSERT(needleBlendStateKey, 304);
-OFFSET_ASSERT(needleBlendStateKey, unk0, 0);
+OFFSET_ASSERT(needleBlendStateKey, pNext, 0);
+OFFSET_ASSERT(needleBlendStateKey, unk8, 8);
 OFFSET_ASSERT(needleBlendStateKey, pState, 24);
 OFFSET_ASSERT(needleBlendStateKey, desc, 32);
 OFFSET_ASSERT(needleBlendStateKey, hash, 296);
@@ -533,11 +548,11 @@ OFFSET_ASSERT(needleBlobRef, pInfo, 8);
 /// Size 0x10.
 typedef struct needleCommandBuffer_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s64 keyValue; ///< 0x0
     s64 pBase; ///< 0x8
 } needleCommandBuffer;
 SIZE_ASSERT(needleCommandBuffer, 16);
-OFFSET_ASSERT(needleCommandBuffer, unk0, 0);
+OFFSET_ASSERT(needleCommandBuffer, keyValue, 0);
 OFFSET_ASSERT(needleCommandBuffer, pBase, 8);
 
 /// Size 0x3810.
@@ -966,52 +981,52 @@ OFFSET_ASSERT(needleViewDescEntry, flags, 36);
 OFFSET_ASSERT(needleViewDescEntry, typeId, 96);
 OFFSET_ASSERT(needleViewDescEntry, usageId, 97);
 
-namespace hh { namespace needle { sub_1068590_ret_t *CreateContextState(long a1, needleHandle *a1_, char a3); } }
+namespace hh { namespace needle { sub_1068590_ret_t *CreateContextState(s64 a1, needleHandle *a2, char a3); } }
 namespace hh { namespace needle { s64 SubmitRenderHandle(needleRenderTarget *a0, hh::needle::RsdxObject *a1); } }
-namespace hh { namespace needle { s64 ViewInfoInit(needleItemRef *info, needleItemHandle *object, unsigned int mipCount); } }
-namespace hh { namespace needle { s64 ViewInfoSetTextureView(long a0, hh::needle::HandlePair *a1, unsigned int a2); } }
-namespace hh { namespace needle { s64 ViewInfoSetRenderTargetView(long a0, hh::needle::HandlePair *a1, int a2); } }
-namespace hh { namespace needle { s64 ViewInfoSetDepthStencilView(long a0, hh::needle::HandlePair *a1, int a2); } }
-namespace hh { namespace needle { s64 ViewInfoSetDimension(long a1, long a1_); } }
+namespace hh { namespace needle { s64 ViewInfoInit(needleItemRef *info, needleItemHandle *object, u32 mipCount); } }
+namespace hh { namespace needle { s64 ViewInfoSetTextureView(s64 a0, hh::needle::HandlePair *a1, u32 a2); } }
+namespace hh { namespace needle { s64 ViewInfoSetRenderTargetView(s64 a0, hh::needle::HandlePair *a1, s32 a2); } }
+namespace hh { namespace needle { s64 ViewInfoSetDepthStencilView(s64 a0, hh::needle::HandlePair *a1, s32 a2); } }
+namespace hh { namespace needle { s64 ViewInfoSetDimension(s64 a1, s64 a2); } }
 namespace hh { namespace needle { s64 *MergeStateMasks(needleStateKey *a0, needleStateKeySrc *a1, needleStateKeyMask *a2, needleStateKeyPass *a3); } }
-namespace hh { namespace needle { void ContextFlushState(needleStateKeyReceiver *ctx, long device); } }
-namespace hh { namespace needle { void ApplyRenderState(needleCommandListStateBinding *ctx, long cmd, needleStateKeyNew *newKey); } }
-namespace hh { namespace needle { void ApplyBlendFactors(unsigned long *cache, long cmd, unsigned char isEnabled, unsigned char isAlphaToCoverage, char isSeparate, int srcColor, int dstColor, int colorOp, unsigned int srcAlpha, unsigned int dstAlpha, unsigned int alphaOp, needleBlendColor *blendColor); } }
+namespace hh { namespace needle { void ContextFlushState(needleStateKeyReceiver *ctx, s64 device); } }
+namespace hh { namespace needle { void ApplyRenderState(needleCommandListStateBinding *ctx, s64 cmd, needleStateKeyNew *newKey); } }
+namespace hh { namespace needle { void ApplyBlendFactors(u64 *cache, s64 cmd, u8 isEnabled, u8 isAlphaToCoverage, char isSeparate, s32 srcColor, s32 dstColor, s32 colorOp, u32 srcAlpha, u32 dstAlpha, u32 alphaOp, needleBlendColor *blendColor); } }
 namespace hh { namespace needle { u64 *BlendBitMask(needleStateKeyDst *pSrcA, needleStateKeyDst *pSrcB, needleStateKeyDst *pDst); } }
-namespace hh { namespace needle { s64 GetDepthStencilState(unsigned long *cache, needleDepthStencilDesc *desc); } }
-namespace hh { namespace needle { s64 GetBlendState(unsigned long *cache, needleBlendStateKey *key); } }
-namespace hh { namespace needle { void ContextBindVertexResources(needleBindVertex *ctx, long device, needleBindResources *resources, unsigned int passIndex, needleBindSourceVertex *source, long *outShader, unsigned long *unused, needleBindOutputVertex *output); } }
-namespace hh { namespace needle { void SetVertexCommandResources(needleVertexCommandList *a0, long a1, needleStageBindingSet *a2); } }
-namespace hh { namespace needle { u32 *SetVertexTableResources(long a0, needleStageBindState *a1, unsigned short *a2, needleVertexResourceTable *a3, unsigned short a4); } }
-namespace hh { namespace needle { u16 *UpdateStageSlotState(needleStageSlotState *a0, long a1, needleStageSlotArgs *a2); } }
+namespace hh { namespace needle { s64 GetDepthStencilState(u64 *cache, needleDepthStencilDesc *desc); } }
+namespace hh { namespace needle { s64 GetBlendState(u64 *cache, needleBlendStateKey *key); } }
+namespace hh { namespace needle { void ContextBindVertexResources(needleBindVertex *ctx, s64 device, needleBindResources *resources, u32 passIndex, needleBindSourceVertex *source, s64 *outShader, u64 *unused, needleBindOutputVertex *output); } }
+namespace hh { namespace needle { void SetVertexCommandResources(needleVertexCommandList *a0, s64 a1, needleStageBindingSet *a2); } }
+namespace hh { namespace needle { u32 *SetVertexTableResources(s64 a0, needleStageBindState *a1, u16 *a2, needleVertexResourceTable *a3, u16 a4); } }
+namespace hh { namespace needle { u16 *UpdateStageSlotState(needleStageSlotState *a0, s64 a1, needleStageSlotArgs *a2); } }
 namespace hh { namespace needle { s32 ExpressionEvaluate(void *a0); } }
-namespace hh { namespace needle { s64 FloatVectorArith(long op, hh::needle::RsdxObject *pA, hh::needle::RsdxObject *pB, hh::needle::RsdxObject *pResult); } }
+namespace hh { namespace needle { s64 FloatVectorArith(s64 op, hh::needle::RsdxObject *pA, hh::needle::RsdxObject *pB, hh::needle::RsdxObject *pResult); } }
 namespace hh { namespace needle { s64 LookupSamplerState(needleViewCache *ctx, needleViewDescEntry *desc); } }
-namespace hh { namespace needle { s64 GetSamplerState(unsigned long *cache, needleSamplerStateKey *key); } }
-namespace hh { namespace needle { s64 AddWordValue(needleBindUniformState *a0, unsigned long a1, unsigned int *a2, needleBindUniformDst *a3, unsigned char a4); } }
-namespace hh { namespace needle { __n128 AddBlobValue(needleBindTextureState *a0, unsigned long a1, needleBindTextureDesc *a2, needleBindTextureDst *a3, unsigned char a4); } }
-namespace hh { namespace needle { __n128 AddBlobValueChecked(needleBindSamplerState *a0, unsigned long a1, needleBindSamplerDesc *a2, needleBindSamplerDst *a3, unsigned char a4); } }
-namespace hh { namespace needle { void ContextBindPixelResources(needleBindPixel *ctx, long device, needleBindResources *resources, unsigned int passIndex, needleBindSourcePixel *source, long *outShader, unsigned long *unused, needleBindOutputPixel *output); } }
-namespace hh { namespace needle { void SetPixelCommandResources(needlePixelCommandList *a0, long a1, needleStageBindingSet *a2); } }
-namespace hh { namespace needle { u32 *SetPixelTableResources(long a0, needleStageBindState *a1, unsigned short *a2, needlePixelResourceTable *a3, unsigned short a4); } }
-namespace hh { namespace needle { void ContextBindComputeResources(needleBindCompute *ctx, long device, needleBindResources *resources, unsigned int passIndex, needleBindSourceCompute *source, long *outShader, unsigned long *unused, needleBindOutputCompute *output); } }
-namespace hh { namespace needle { void SetComputeCommandResources(needleComputeCommandList *a0, long a1, needleStageBindingSet *a2); } }
-namespace hh { namespace needle { u32 *SetComputeTableResources(long a0, needleStageBindState *a1, unsigned short *a2, needleComputeResourceTable *a3, unsigned short a4); } }
-namespace hh { namespace needle { bool ResourceUpdateVertexMask(needleBindMaskVertex *ctx, long device, needleBindMaskResourcesVertex *resources, unsigned int passIndex, needleBindMaskSourceVertex *source); } }
-namespace hh { namespace needle { bool ResourceUpdatePixelMask(needleBindMaskPixel *ctx, long device, needleBindMaskResourcesPixel *resources, unsigned char passIndex, needleBindMaskSourcePixel *source); } }
-namespace hh { namespace needle { bool ResourceUpdateComputeMask(needleBindMaskCompute *ctx, long device, needleBindMaskResourcesCompute *resources, unsigned char passIndex, needleBindMaskSourceCompute *source); } }
-namespace hh { namespace needle { void ApplyVertexStageBindings(needleBindVertex *a0, long a1, needleDrawResourceSet *a2, unsigned char a3, long *a4, needleDrawArgsVertex *a5, unsigned short a6); } }
-namespace hh { namespace needle { void ApplyPixelStageBindings(needleBindPixel *a0, long a1, needleDrawResourceSet *a2, unsigned char a3, long *a4, needleDrawArgsPixel *a5, unsigned short a6); } }
-namespace hh { namespace needle { void ApplyComputeStageBindings(needleBindCompute *a0, long a1, needleDrawResourceSet *a2, unsigned char a3, long *a4, needleDrawArgsCompute *a5, unsigned short a6); } }
-namespace hh { namespace needle { void UploadTextureRegion(needleCommandBuffer *a1, long pDevice, unsigned int face, unsigned int mip, long pData, int len); } }
-namespace hh { namespace needle { void ContextApplyProgram(needleStateKeyReceiver *ctx, long device, needleStateKeySrc *program); } }
+namespace hh { namespace needle { s64 GetSamplerState(u64 *cache, needleSamplerStateKey *key); } }
+namespace hh { namespace needle { s64 AddWordValue(needleBindUniformState *a0, u64 a1, u32 *a2, needleBindUniformDst *a3, u8 a4); } }
+namespace hh { namespace needle { __n128 AddBlobValue(needleBindTextureState *a0, u64 a1, needleBindTextureDesc *a2, needleBindTextureDst *a3, u8 a4); } }
+namespace hh { namespace needle { __n128 AddBlobValueChecked(needleBindSamplerState *a0, u64 a1, needleBindSamplerDesc *a2, needleBindSamplerDst *a3, u8 a4); } }
+namespace hh { namespace needle { void ContextBindPixelResources(needleBindPixel *ctx, s64 device, needleBindResources *resources, u32 passIndex, needleBindSourcePixel *source, s64 *outShader, u64 *unused, needleBindOutputPixel *output); } }
+namespace hh { namespace needle { void SetPixelCommandResources(needlePixelCommandList *a0, s64 a1, needleStageBindingSet *a2); } }
+namespace hh { namespace needle { u32 *SetPixelTableResources(s64 a0, needleStageBindState *a1, u16 *a2, needlePixelResourceTable *a3, u16 a4); } }
+namespace hh { namespace needle { void ContextBindComputeResources(needleBindCompute *ctx, s64 device, needleBindResources *resources, u32 passIndex, needleBindSourceCompute *source, s64 *outShader, u64 *unused, needleBindOutputCompute *output); } }
+namespace hh { namespace needle { void SetComputeCommandResources(needleComputeCommandList *a0, s64 a1, needleStageBindingSet *a2); } }
+namespace hh { namespace needle { u32 *SetComputeTableResources(s64 a0, needleStageBindState *a1, u16 *a2, needleComputeResourceTable *a3, u16 a4); } }
+namespace hh { namespace needle { bool ResourceUpdateVertexMask(needleBindMaskVertex *ctx, s64 device, needleBindMaskResourcesVertex *resources, u32 passIndex, needleBindMaskSourceVertex *source); } }
+namespace hh { namespace needle { bool ResourceUpdatePixelMask(needleBindMaskPixel *ctx, s64 device, needleBindMaskResourcesPixel *resources, u8 passIndex, needleBindMaskSourcePixel *source); } }
+namespace hh { namespace needle { bool ResourceUpdateComputeMask(needleBindMaskCompute *ctx, s64 device, needleBindMaskResourcesCompute *resources, u8 passIndex, needleBindMaskSourceCompute *source); } }
+namespace hh { namespace needle { void ApplyVertexStageBindings(needleBindVertex *a0, s64 a1, needleDrawResourceSet *a2, u8 a3, s64 *a4, needleDrawArgsVertex *a5, u16 a6); } }
+namespace hh { namespace needle { void ApplyPixelStageBindings(needleBindPixel *a0, s64 a1, needleDrawResourceSet *a2, u8 a3, s64 *a4, needleDrawArgsPixel *a5, u16 a6); } }
+namespace hh { namespace needle { void ApplyComputeStageBindings(needleBindCompute *a0, s64 a1, needleDrawResourceSet *a2, u8 a3, s64 *a4, needleDrawArgsCompute *a5, u16 a6); } }
+namespace hh { namespace needle { void UploadTextureRegion(needleCommandBuffer *a1, s64 pDevice, u32 face, u32 mip, s64 pData, s32 len); } }
+namespace hh { namespace needle { void ContextApplyProgram(needleStateKeyReceiver *ctx, s64 device, needleStateKeySrc *program); } }
 namespace hh { namespace needle { void ContextApplyDrawState(needleStateKeyReceiver *ctx, needleStateKeySrc *cmd); } }
-namespace hh { namespace needle { void ContextApplyDrawStateMasked(needleStateKeyReceiver *ctx, long **cmd); } }
-namespace hh { namespace needle { void ApplyEffectPointLight(needleBindState *a1, needleBindStateRef *a1_); } }
-namespace hh { namespace needle { void ApplyEffectSpotLight(needleDrawStateImpl *a1, needleDrawStateRef *a1_); } }
-namespace hh { namespace needle { s64 SetVertexResourceSlots(long a0, needleSlotCounts *a1, unsigned char *a2, long *a3, long a4); } }
-namespace hh { namespace needle { s64 SetPixelResourceSlots(long a0, needleSlotCounts *a1, unsigned char *a2, long *a3, long a4); } }
-namespace hh { namespace needle { s64 SetComputeResourceSlots(long a0, needleSlotCounts *a1, unsigned char *a2, long *a3, long a4); } }
-namespace hh { namespace needle { s64 FindOrAddHandleArray(long a0, long a1, needleHandleArrayKey *a2); } }
-namespace hh { namespace needle { s64 FindOrAddInputLayout(long a0, needleCreateContext *a1, needleBlobRef *a2); } }
-namespace hh { namespace needle { s64 FindOrAddShaderProgram(long a0, long a1, needleShaderProgramKey *a2); } }
+namespace hh { namespace needle { void ContextApplyDrawStateMasked(needleStateKeyReceiver *ctx, s64 **cmd); } }
+namespace hh { namespace needle { void ApplyEffectPointLight(needleBindState *a1, needleBindStateRef *a2); } }
+namespace hh { namespace needle { void ApplyEffectSpotLight(needleDrawStateImpl *a1, needleDrawStateRef *a2); } }
+namespace hh { namespace needle { s32 SetVertexResourceSlots(s64 a0, needleSlotCounts *a1, u8 *a2, s64 *a3, s64 a4); } }
+namespace hh { namespace needle { s32 SetPixelResourceSlots(s64 a0, needleSlotCounts *a1, u8 *a2, s64 *a3, s64 a4); } }
+namespace hh { namespace needle { s64 SetComputeResourceSlots(s64 a0, needleSlotCounts *a1, u8 *a2, s64 *a3, s64 a4); } }
+namespace hh { namespace needle { s64 FindOrAddHandleArray(s64 a0, s64 a1, needleHandleArrayKey *a2); } }
+namespace hh { namespace needle { s64 FindOrAddInputLayout(s64 a0, needleCreateContext *a1, needleBlobRef *a2); } }
+namespace hh { namespace needle { s64 FindOrAddShaderProgram(s64 a0, s64 a1, needleShaderProgramKey *a2); } }

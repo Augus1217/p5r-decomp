@@ -273,7 +273,7 @@ s64 gfdDevDrawCmdExec07(gfdDrawCmdClip *a0, s64 a1);
 s64 gfdDevDrawCmdExec08(gfdDrawCmdSizeParam *a0);
 s64 gfdDevDrawCmdExec09(gfdDrawCmdColorParam *a0);
 void gfdDeviceColorCorrectionEnable(s64 a0);
-s64 gfdDeviceColorCorrectionGetEnable(void);
+s32 gfdDeviceColorCorrectionGetEnable(void);
 #ifdef __cplusplus
 }
 #endif

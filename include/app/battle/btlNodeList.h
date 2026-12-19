@@ -3,11 +3,19 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
+typedef struct btlAICommandRefObject_tag
+{
+    s64 pVtbl; ///< 0x0
+} btlAICommandRefObject;
+SIZE_ASSERT(btlAICommandRefObject, 8);
+OFFSET_ASSERT(btlAICommandRefObject, pVtbl, 0);
+
 /// Size 0x30.
 typedef struct btlActionListItem_tag
 {
     s64 pNext; ///< 0x0
-    u8 unk8[8]; ///< 0x8
+    btlAICommandRefObject commandRef; ///< 0x8
     s64 pPrev; ///< 0x10
     s64 pGuiTalk; ///< 0x18
     btlAICommandListNode *pCommandNode; ///< 0x20
@@ -15,7 +23,7 @@ typedef struct btlActionListItem_tag
 } btlActionListItem;
 SIZE_ASSERT(btlActionListItem, 48);
 OFFSET_ASSERT(btlActionListItem, pNext, 0);
-OFFSET_ASSERT(btlActionListItem, unk8, 8);
+OFFSET_ASSERT(btlActionListItem, commandRef, 8);
 OFFSET_ASSERT(btlActionListItem, pPrev, 16);
 OFFSET_ASSERT(btlActionListItem, pGuiTalk, 24);
 OFFSET_ASSERT(btlActionListItem, pCommandNode, 32);
@@ -42,7 +50,7 @@ class btlBossNodeList
 {
 public:
     virtual ~btlBossNodeList();
-    virtual s64 CreateNode(long a0, long a3, long a4);
+    virtual s64 CreateNode(s64 a0, s64 a3, s64 a4);
     virtual void DestroyNode(void *a0);
 };
 SIZE_ASSERT(btlBossNodeList, 8);
@@ -190,7 +198,7 @@ class btlNodeList
 {
 public:
     virtual ~btlNodeList();
-    virtual s64 AllocNode(long a0, long a3, long a4);
+    virtual s64 AllocNode(s64 a0, s64 a3, s64 a4);
     virtual void FreeNode(void *a0);
 };
 SIZE_ASSERT(btlNodeList, 8);
@@ -416,7 +424,7 @@ class Action___
 {
 public:
     virtual ~Action___();
-    s64 NewItem(long a0, long a3, long a4);
+    s64 NewItem(s64 a0, s64 a3, s64 a4);
 };
 } } }
 SIZE_ASSERT(gfw::PointerList_gfw::SmartPointer_btl::Action___, 8);

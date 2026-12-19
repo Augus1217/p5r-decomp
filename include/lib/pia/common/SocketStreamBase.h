@@ -10,11 +10,11 @@ public:
     // layout unknown: no IDB struct
     s64 Destroy();
     s64 Delete();
-    s64 SetMode(int a0);
-    s64 SetState(int a0);
+    s64 SetMode(s32 a0);
+    s64 SetState(s32 a0);
     nn::pia::Result *GetSocketError(nn::pia::Result *retstr);
     ~SocketStreamBase();
     s64 Reset();
-    s64 IncrementCounter(unsigned char a0);
+    s32 IncrementCounter(u8 a0);
 };
 } } }

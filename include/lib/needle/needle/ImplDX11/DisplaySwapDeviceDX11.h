@@ -23,12 +23,12 @@ public:
     virtual s64 CallWithRefHeld();
     virtual s64 DevReturnZero4();
     virtual ~DisplaySwapDeviceDX11();
-    virtual s64 GetBuffer(unsigned int a0);
+    virtual s64 GetBuffer(u32 a0);
     virtual s64 GetStatus();
-    virtual s64 SetPresentInterval(int a0);
+    virtual s64 SetPresentInterval(s32 a0);
     virtual void OnReset();
     virtual bool Present();
-    virtual s64 Resize(unsigned int *a0, unsigned int *a1);
+    virtual s64 Resize(u32 *a0, u32 *a1);
 };
 } } }
 SIZE_ASSERT(hh::needle::ImplDX11::DisplaySwapDeviceDX11, 80);
@@ -47,7 +47,8 @@ OFFSET_ASSERT(hh::needle::ImplDX11::DisplaySwapDeviceDX11, m_pBackBuffer, 72);
 /// Size 0x26A8.
 typedef struct needleSwapChainStateCache_tag
 {
-    u8 unk0[9880]; ///< 0x0
+    u8 unk0[9872]; ///< 0x0
+    u64 nodeList; ///< 0x2690
     s32 peakCount; ///< 0x2698
     s32 peakSize; ///< 0x269C
     s32 pendingCount; ///< 0x26A0
@@ -55,10 +56,11 @@ typedef struct needleSwapChainStateCache_tag
 } needleSwapChainStateCache;
 SIZE_ASSERT(needleSwapChainStateCache, 9896);
 OFFSET_ASSERT(needleSwapChainStateCache, unk0, 0);
+OFFSET_ASSERT(needleSwapChainStateCache, nodeList, 9872);
 OFFSET_ASSERT(needleSwapChainStateCache, peakCount, 9880);
 OFFSET_ASSERT(needleSwapChainStateCache, peakSize, 9884);
 OFFSET_ASSERT(needleSwapChainStateCache, pendingCount, 9888);
 OFFSET_ASSERT(needleSwapChainStateCache, unk26a4, 9892);
 
-namespace hh { namespace needle { s64 CacheCollectRaw(long a1, char a1_); } }
+namespace hh { namespace needle { s64 CacheCollectRaw(s64 a1, char a2); } }
 namespace hh { namespace needle { s64 CacheCollect(needleSwapChainStateCache *a0, char a1); } }

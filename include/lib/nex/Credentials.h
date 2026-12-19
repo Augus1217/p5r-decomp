@@ -9,7 +9,8 @@ class Credentials
 {
 public:
     s64 m_vptr; ///< 0x0
-    u8 m_unk8[8]; ///< 0x8
+    u32 m_state; ///< 0x8
+    u8 m_unkc[4]; ///< 0xC
     s64 m_pOwner; ///< 0x10
     s32 m_status; ///< 0x18
     u8 m_unk1c[4]; ///< 0x1C
@@ -21,13 +22,14 @@ public:
     s64 m_pEndPointRef; ///< 0x80
     s64 m_pEndPoint; ///< 0x88
 
-    s64 GetConnection(unsigned short a0) const;
+    s64 GetConnection(u16 a0) const;
     ~Credentials();
 };
 } }
 SIZE_ASSERT(nn::nex::Credentials, 144);
 OFFSET_ASSERT(nn::nex::Credentials, m_vptr, 0);
-OFFSET_ASSERT(nn::nex::Credentials, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::Credentials, m_state, 8);
+OFFSET_ASSERT(nn::nex::Credentials, m_unkc, 12);
 OFFSET_ASSERT(nn::nex::Credentials, m_pOwner, 16);
 OFFSET_ASSERT(nn::nex::Credentials, m_status, 24);
 OFFSET_ASSERT(nn::nex::Credentials, m_unk1c, 28);

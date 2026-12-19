@@ -4,6 +4,7 @@
 #include "forward.h"
 #include "lib/nex/ComponentState.h"
 #include "lib/nex/ConnectionManager.h"
+#include "lib/nex/CriticalSection.h"
 #include "lib/nex/InetAddress.h"
 #include "lib/nex/RefCountedObject.h"
 #include "lib/nex/SendingInfo_types.h"
@@ -21,10 +22,10 @@ public:
     static s64 IsEnabled();
     s64 Decode(nn::nex::Packet *a0);
     s64 SetEncryptionKey(nn::nex::Key const&a0);
-    s64 SetReliableEncryptionKey(nn::nex::Key const&a0, unsigned char a1, unsigned char a2);
+    s64 SetReliableEncryptionKey(nn::nex::Key const&a0, u8 a1, u8 a2);
     s64 SetUnreliableEncryptionKey(nn::nex::Key const&a0);
     s64 GetEncryptionKey();
-    s64 DecideMaxUserReliableSubStreams(unsigned short a0);
+    s64 DecideMaxUserReliableSubStreams(u16 a0);
     s64 ReinitUserReliableSubStreams();
 };
 } }
@@ -53,7 +54,7 @@ class PseudoGlobalVariable
 {
 public:
     s64 m_vptr; ///< 0x0
-    u8 m_unk8[8]; ///< 0x8
+    s64 m_value; ///< 0x8
     s64 m_pEntries; ///< 0x10
     s64 m_bits; ///< 0x18
     s64 m_criticalSection; ///< 0x20
@@ -67,7 +68,7 @@ public:
     s64 m_count; ///< 0x60
     s64 m_header; ///< 0x68
     s64 m_index; ///< 0x70
-    u8 m_unk78[72]; ///< 0x78
+    nn::nex::CriticalSection field_78; ///< 0x78
     s64 m_maxRetries; ///< 0xC0
     s64 m_timeoutMs; ///< 0xC8
     s64 m_connectTimeoutMs; ///< 0xD0
@@ -102,7 +103,7 @@ public:
     s64 m_defaultCount; ///< 0x1A8
     s64 m_defaultHeader; ///< 0x1B0
     s64 m_defaultIndex; ///< 0x1B8
-    u8 m_unk1c0[72]; ///< 0x1C0
+    nn::nex::CriticalSection m_defaultCriticalSection; ///< 0x1C0
     s64 m_defaultMaxRetries; ///< 0x208
     s64 m_defaultTimeoutMs; ///< 0x210
     s64 m_defaultConnectTimeoutMs; ///< 0x218
@@ -128,15 +129,15 @@ public:
 
     u64 *AllocateContexts();
     void FreeContexts();
-    s64 SetContext(unsigned int index);
+    s64 SetContext(u32 index);
     s64 GetValue();
-    s64 SetValue(long value);
+    s64 SetValue(s64 value);
     nn::nex::PseudoGlobalVariable *Reset();
 };
 } }
 SIZE_ASSERT(nn::nex::PseudoGlobalVariable, 680);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_vptr, 0);
-OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_value, 8);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_pEntries, 16);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_bits, 24);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_criticalSection, 32);
@@ -150,7 +151,7 @@ OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_mode, 88);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_count, 96);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_header, 104);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_index, 112);
-OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_unk78, 120);
+OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, field_78, 120);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_maxRetries, 192);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_timeoutMs, 200);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_connectTimeoutMs, 208);
@@ -185,7 +186,7 @@ OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_defaultMode, 416);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_defaultCount, 424);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_defaultHeader, 432);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_defaultIndex, 440);
-OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_unk1c0, 448);
+OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_defaultCriticalSection, 448);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_defaultMaxRetries, 520);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_defaultTimeoutMs, 528);
 OFFSET_ASSERT(nn::nex::PseudoGlobalVariable, m_defaultConnectTimeoutMs, 536);

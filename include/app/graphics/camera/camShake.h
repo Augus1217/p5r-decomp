@@ -79,9 +79,9 @@ f32 gfdMatrix4Inverse_3(_VmathMatrix4 *a0, _VmathMatrix4 *a1);
 void camShakeStartEx(void);
 void camShakeStop(void);
 void camShakeSetAmplitude(f32 value);
-s64 camShakeGetType(void);
+s32 camShakeGetType(void);
 char camShakeIsPlay(void);
-s64 camShakeIsPause(void);
+s32 camShakeIsPause(void);
 void camShakeSetScale(f32 scale);
 void camShakeSetSpeed(f32 speed);
 f32 camShakeGetScale(void);
@@ -95,12 +95,12 @@ char camShakeRegidentResourceSync(void);
 void camShakeSceneViewCallback(void *scene, _VmathMatrix4 *pViewMatrix, void *userdata);
 void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTime, f32 fadeoutTime);
 void camShakeStopQuake(f32 fadeoutTime);
-s64 camShakeGetStackDepth(void);
+s32 camShakeGetStackDepth(void);
 s64 camShakeTaskUpdate(gfdTask *a1);
-s64 gameMovieArgCreate(s64 a1, s64 a1_);
+s64 gameMovieArgCreate(s64 a1, s64 a2);
 void gameMovieArgFree(gameMovieArg_t *a0);
-s64 fadeLoadTextures(sprTexLoad *a0);
-sub_CCB3B0_ret_t *fadeGetTextureSlot(s64 a1, s64 a1_);
+s32 fadeLoadTextures(sprTexLoad *a0);
+sub_CCB3B0_ret_t *fadeGetTextureSlot(s64 a1, s64 a2);
 void fadeDrawTexture(s32 a0, gameMovieArg_t *a1, s32 a2, u32 a3, f32 a4, f32 a5, f32 a6);
 #ifdef __cplusplus
 }

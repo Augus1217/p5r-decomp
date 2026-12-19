@@ -7,12 +7,14 @@
 /// Size 0x380.
 struct ResrcField_t
 {
-    u8 unk0[890]; ///< 0x0
+    u8 unk0[28]; ///< 0x0
+    u8 meshData[862]; ///< 0x1C
     s16 uidBase; ///< 0x37A
     u8 unk37c[4]; ///< 0x37C
 };
 SIZE_ASSERT(ResrcField_t, 896);
 OFFSET_ASSERT(ResrcField_t, unk0, 0);
+OFFSET_ASSERT(ResrcField_t, meshData, 28);
 OFFSET_ASSERT(ResrcField_t, uidBase, 890);
 OFFSET_ASSERT(ResrcField_t, unk37c, 892);
 
@@ -229,7 +231,8 @@ OFFSET_ASSERT(fldEnmySpawn_t, unk38, 56);
 /// Size 0x48.
 typedef struct fldFbnPos_tag
 {
-    u8 unk0[16]; ///< 0x0
+    s32 id; ///< 0x0
+    u8 unk4[12]; ///< 0x4
     s32 mapIdx; ///< 0x10
     s32 mapNum; ///< 0x14
     u8 unk18[8]; ///< 0x18
@@ -245,7 +248,8 @@ typedef struct fldFbnPos_tag
     u8 unk44[4]; ///< 0x44
 } fldFbnPos;
 SIZE_ASSERT(fldFbnPos, 72);
-OFFSET_ASSERT(fldFbnPos, unk0, 0);
+OFFSET_ASSERT(fldFbnPos, id, 0);
+OFFSET_ASSERT(fldFbnPos, unk4, 4);
 OFFSET_ASSERT(fldFbnPos, mapIdx, 16);
 OFFSET_ASSERT(fldFbnPos, mapNum, 20);
 OFFSET_ASSERT(fldFbnPos, unk18, 24);
@@ -534,13 +538,15 @@ typedef struct fldHitField_tag
 {
     s64 resId; ///< 0x0
     fldHitSet *field_8; ///< 0x8
-    u8 unk10[3160]; ///< 0x10
+    fldHitSet *field_10; ///< 0x10
+    u8 unk18[3152]; ///< 0x18
     s64 pPartsList; ///< 0xC68
 } fldHitField;
 SIZE_ASSERT(fldHitField, 3184);
 OFFSET_ASSERT(fldHitField, resId, 0);
 OFFSET_ASSERT(fldHitField, field_8, 8);
-OFFSET_ASSERT(fldHitField, unk10, 16);
+OFFSET_ASSERT(fldHitField, field_10, 16);
+OFFSET_ASSERT(fldHitField, unk18, 24);
 OFFSET_ASSERT(fldHitField, pPartsList, 3176);
 
 /// Size 0x30.
@@ -724,6 +730,18 @@ OFFSET_ASSERT(fldHitLineResult, hitZ, 40);
 OFFSET_ASSERT(fldHitLineResult, unk2c, 44);
 OFFSET_ASSERT(fldHitLineResult, isValid, 48);
 
+/// Size 0x10.
+typedef struct fldHitList_tag
+{
+    s32 num; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 pEntries; ///< 0x8
+} fldHitList;
+SIZE_ASSERT(fldHitList, 16);
+OFFSET_ASSERT(fldHitList, num, 0);
+OFFSET_ASSERT(fldHitList, unk4, 4);
+OFFSET_ASSERT(fldHitList, pEntries, 8);
+
 /// Size 0x3C.
 typedef struct fldHitMatrix_tag
 {
@@ -906,20 +924,23 @@ OFFSET_ASSERT(fldHitSearch, id, 31);
 typedef struct fldHitSetCtrl_tag
 {
     s64 pGroup; ///< 0x0
-    u8 unk8[876]; ///< 0x8
+    u8 unk8[28]; ///< 0x8
+    s32 animFlags[212]; ///< 0x24
     s16 num; ///< 0x374
     u8 pad_376[2]; ///< 0x376
 } fldHitSetCtrl;
 SIZE_ASSERT(fldHitSetCtrl, 888);
 OFFSET_ASSERT(fldHitSetCtrl, pGroup, 0);
 OFFSET_ASSERT(fldHitSetCtrl, unk8, 8);
+OFFSET_ASSERT(fldHitSetCtrl, animFlags, 36);
 OFFSET_ASSERT(fldHitSetCtrl, num, 884);
 
 /// Size 0x380.
 typedef struct fldHitSetCtx_tag
 {
     s64 pGroup; ///< 0x0
-    u8 unk8[720]; ///< 0x8
+    u8 unk8[20]; ///< 0x8
+    s32 animFlags[175]; ///< 0x1C
     s64 pResrc; ///< 0x2D8
     u8 unk2e0[148]; ///< 0x2E0
     s16 num; ///< 0x374
@@ -930,6 +951,7 @@ typedef struct fldHitSetCtx_tag
 SIZE_ASSERT(fldHitSetCtx, 896);
 OFFSET_ASSERT(fldHitSetCtx, pGroup, 0);
 OFFSET_ASSERT(fldHitSetCtx, unk8, 8);
+OFFSET_ASSERT(fldHitSetCtx, animFlags, 28);
 OFFSET_ASSERT(fldHitSetCtx, pResrc, 728);
 OFFSET_ASSERT(fldHitSetCtx, unk2e0, 736);
 OFFSET_ASSERT(fldHitSetCtx, num, 884);
@@ -940,13 +962,17 @@ OFFSET_ASSERT(fldHitSetCtx, count, 890);
 typedef struct fldHitSet_tag
 {
     s64 pPart; ///< 0x0
-    u8 unk8[876]; ///< 0x8
+    u8 unk8[656]; ///< 0x8
+    fldHitList *pHitLists[27]; ///< 0x298
+    u8 unk370[4]; ///< 0x370
     s16 num; ///< 0x374
     u8 unk376[2]; ///< 0x376
 } fldHitSet;
 SIZE_ASSERT(fldHitSet, 888);
 OFFSET_ASSERT(fldHitSet, pPart, 0);
 OFFSET_ASSERT(fldHitSet, unk8, 8);
+OFFSET_ASSERT(fldHitSet, pHitLists, 664);
+OFFSET_ASSERT(fldHitSet, unk370, 880);
 OFFSET_ASSERT(fldHitSet, num, 884);
 OFFSET_ASSERT(fldHitSet, unk376, 886);
 
@@ -1155,7 +1181,8 @@ OFFSET_ASSERT(fldPosTable, count, 0);
 /// Size 0x40.
 typedef struct fldStealsObj_tag
 {
-    u8 unk0[16]; ///< 0x0
+    s32 objFlags; ///< 0x0
+    u8 unk4[12]; ///< 0x4
     s32 scaleX; ///< 0x10
     s32 scaleY; ///< 0x14
     s32 scaleZ; ///< 0x18
@@ -1168,7 +1195,8 @@ typedef struct fldStealsObj_tag
     s64 pHolder; ///< 0x38
 } fldStealsObj_t;
 SIZE_ASSERT(fldStealsObj_t, 64);
-OFFSET_ASSERT(fldStealsObj_t, unk0, 0);
+OFFSET_ASSERT(fldStealsObj_t, objFlags, 0);
+OFFSET_ASSERT(fldStealsObj_t, unk4, 4);
 OFFSET_ASSERT(fldStealsObj_t, scaleX, 16);
 OFFSET_ASSERT(fldStealsObj_t, scaleY, 20);
 OFFSET_ASSERT(fldStealsObj_t, scaleZ, 24);
@@ -1213,15 +1241,15 @@ fldEditObj_t *fldEditObjectGet(void *pObj, u32 index);
 void fldEditObjTransform(fldEditObjId *a0, _VmathMatrix4 *pTm);
 u32 *fldCPosGetDataNum(u32 *result);
 fldCPos_t *fldCPosGet(void *pPos, u32 index);
-s64 fldHitFlagGet(s64 table, s64 index);
+s32 fldHitFlagGet(s64 table, s64 index);
 bool fldHitCheckAttrFlag(s64 pAttrTbl, u32 index);
 void fldCPosTransform(u32 *pTable, fldCPosMatrix *pMatrix);
 s32 fldHitGetFlagNumber(u32 *pTable, u8 flag, s32 *pNumber);
 u32 *fldCPosObjectGetDataNum(u32 *result);
 fldCPosObj_t *fldCPosObjectGet(void *pObj, u32 index);
-s64 fldHitGetFloor(u32 *a1, u32 *a1_, f32 *a3, f32 a4, s64 a7, fldHitFloorResult *a5);
+s32 fldHitGetFloor(u32 *a1, u32 *a2, f32 *a3, f32 a4, s64 a7, fldHitFloorResult *a5);
 fldHitInfo_t *fldHitGetInfoById(fldHitInfo *pList, u16 id);
-s64 fldHitCheckCylinder(u64 a0, u64 a1, u64 a2, _VmathVector3 *a3, u64 a4, long double a5, long double a6);
+s32 fldHitCheckCylinder(u64 a0, u64 a1, u64 a2, _VmathVector3 *a3, u64 a4, long double a5, long double a6);
 bool fldHitGetPosInfo(u32 *a0, u32 *a1, u16 a2, fldHitPosResult *a3);
 bool fldHitGetEntryPos(s32 *a0, u32 a1, u32 *a2, fldHitEntryPosResult *a3);
 s32 fldHitGetDataNum(u32 *pTable);
@@ -1247,40 +1275,40 @@ void fldGimmickObjectSetupCollis(fldGimmickObj_t *pObj);
 void fldHitVertexSetTransform(u32 *a0, fldHitMatrix *a1);
 s64 fldHitTableEntryCheckFlag(s64 a1);
 char hitTableCheckFlag(fldHitTable_t *pTbl);
-fldHitCheck_point_ret_t *fldHitCheckPointList(u32 *a1, s64 a1_, _VmathVector3 *a3, s64 a4, long double a5);
+fldHitCheck_point_ret_t *fldHitCheckPointList(u32 *a1, s64 a2, _VmathVector3 *a3, s64 a4, long double a5);
 s64 fldHitCheckPointListFirst(u32 *a0, s64 a1, _VmathVector3 *a2, s64 a3, long double a4);
 s64 fldHitCheckSegment(u32 *a0, s64 a1, _VmathVector3 *a2, _VmathVector3 *a3, f32 *a4, u32 *a5, long double a6);
 fldHitCheck_point_ret_t *fldHitCheck_point(u64 a0, u64 a1, u64 a2, _VmathVector3 *a3, u64 a4, long double a5);
-s64 fldHitBoxCheckFaceDir(fldHitBox *a0, _VmathVector3 *a1, _VmathVector3 *a2);
-s64 fldHitDoorCheck_point(fldHitDoorSet *a0, _VmathVector3 *a1, _VmathVector3 *a3, fldHitDoorResult *a3_, long double a5, long double a6, long double a7, long double a8, long double a9);
-s64 checkDoorHierarchyRecursive(gfdNode *a0, _VmathVector3 *a1, _VmathVector3 *a2);
+s32 fldHitBoxCheckFaceDir(fldHitBox *a0, _VmathVector3 *a1, _VmathVector3 *a2);
+s32 fldHitDoorCheck_point(fldHitDoorSet *a0, _VmathVector3 *a1, _VmathVector3 *a3, fldHitDoorResult *a4, long double a5, long double a6, long double a7, long double a8, long double a9);
+s32 checkDoorHierarchyRecursive(gfdNode *a0, _VmathVector3 *a1, _VmathVector3 *a2);
 bool fldHitBoxCheck(fldHitBoxSet *a0, f32 *a1, f32 *a2, char a3, fldHitBoxHit *a4);
 char fldHitGimmickRayCheck_point(ResrcFieldMng_t *pRes, _VmathVector3 *pPos, _VmathVector3 *pVec, f32 height, fldHitGimmickRayResult *pResult);
 bool fldHitCheckSegment_0(fldHitFieldResource *a0, _VmathVector3 *a1, _VmathVector3 *a2, f32 a3);
 bool fldHitFindObjByPos(fldHitFieldResource *a0, f32 *a1, s64 a2, u32 **a3);
 bool fldHitCheckLineClosest(fldHitFieldResource *a0, _VmathVector3 *a1, _VmathVector3 *a2);
 bool fldHitFindRayObj(fldHitFieldResource *a0, f32 *a1, f64 a2, s64 a3, s64 *a4);
-s64 fldHitFindObj(fldHitContext *a0, f32 *a1, f32 *a2, appResrcUnit **a3);
+s32 fldHitFindObj(fldHitContext *a0, f32 *a1, f32 *a2, appResrcUnit **a3);
 s64 fldHitSetConnectBit(appResrcFieldObjRef **ppObj, bool set);
 s32 fldHitEncountFieldCheckPart_point(fldHitSet *a0, _VmathVector3 *pPos, _VmathVector3 *pVec);
 char fldHitFixedCameraCheckPart_point(fldHitSet *a0, _VmathVector3 *pPos, _VmathVector3 *pVec, fldHitFixedCameraResult_t *a3);
 bool fldHitGroupRayCheck(fldHitSet *a0, _VmathVector3 *a1, s64 a2, u32 *a3);
-s64 fldHitGroupAnimCheck(fldHitSetCtrl *a0, fldHitAnimPos *a1, s64 a2, s32 a3);
+s32 fldHitGroupAnimCheck(fldHitSetCtrl *a0, fldHitAnimPos *a1, s64 a2, s32 a3);
 void fldHitSetCtxUpdate(fldHitSetCtx *a0, char a1);
 gfdTaskHandle *fldHitObjectAnim(fldHitObject *a0, char a1, u8 a3, u8 a4, char a5, u16 a6, char a7, f32 a8);
 void fldHitApplyState(fldHitSetCtx *a0, s16 a1, u16 a2, u16 a3, u16 a4);
 void fldHitSetCtrlClearIds(fldHitSetCtrl *a0);
 s64 fldHitSetCtrlKillTasks(fldHitSetCtrl *a0);
 s32 fldHitObjectAnimGetDefaultAnim(ResrcField_t *pRes, s32 mesh_idx, s32 major, s32 minor, s32 uid);
-s64 fldHitFloorCheck_point(fldHitField *a0, _VmathVector3 *a1);
-s64 fldHitFloorCheckPart_point(fldHitSet *a0, _VmathVector3 *a1);
+s32 fldHitFloorCheck_point(fldHitField *a0, _VmathVector3 *a1);
+s32 fldHitFloorCheckPart_point(fldHitSet *a0, _VmathVector3 *a1);
 char fldHitActionCheckPart_point(fldHitSet *a0, _VmathVector3 *pPos, _VmathVector3 *pVec, fldHitRayResult *a3);
 u16 *fldHitVertexSetAdd(fldHitVertexSet *pSet, fldHitVertex *pSlots);
-s64 fldHitStateCheckPart_point(fldHitSet *a0, _VmathVector3 *a1);
+s32 fldHitStateCheckPart_point(fldHitSet *a0, _VmathVector3 *a1);
 char fldHitSwingObjCheckPart_point(fldHitSwingCtx *a0, _VmathVector3 *pPos, _VmathVector3 *pVec, fldHitSwingPart *a3);
 bool fldHitAnimCheckEnd(appResrcUnit **pUnit);
-s64 fldHitCheckLine(fldHitWork *a0, f32 *a1, f32 *a2, fldHitLineResult *a3, f32 a4);
-s64 fldHitSetCheckLine(fldHitSet *a0, _VmathVector3 *a1, f32 a2);
+s32 fldHitCheckLine(fldHitWork *a0, f32 *a1, f32 *a2, fldHitLineResult *a3, f32 a4);
+s32 fldHitSetCheckLine(fldHitSet *a0, _VmathVector3 *a1, f32 a2);
 void fldHitDebugRenderArc(fldHitArcPos *pos, s32 color, f32 radius, f32 startAngle, f32 endAngle);
 s64 objanimUpdate(gfdTask *id, f32 deltaTime);
 #ifdef __cplusplus

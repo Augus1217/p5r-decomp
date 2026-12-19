@@ -10,7 +10,7 @@ void criAtomSoundVoice_SetMaxPitch(f32 a0);
 s32 criAtomSoundVoice_SetGroupInfo(s32 a0, s32 *a1);
 CriAtomSoundVoiceObjTag *criAtomSoundVoice_AllocateVoice(CriAtomSoundPacketP2VTag *a0, CriAtomSoundSlotTag *a1, CriAtomParameter2ObjTag *a2, void *a3);
 s64 criAtomSoundVoice_UpdateParameter(s64 a0, CriAtomParameter2ObjTag *a1, s64 a2);
-s64 criAtomSoundVoice_SetupVirtualize(s64 a0, CriAtomParameter2ObjTag *a1);
+s32 criAtomSoundVoice_SetupVirtualize(s64 a0, CriAtomParameter2ObjTag *a1);
 s64 criAtomSoundVoice_AllocatePlayer(u32 *a0, u32 a1, u32 a2);
 s64 criAtomSoundVoice_AttachPlayer(u64 a0, s64 a1);
 void criAtomSoundVoice_FreeVoice(CriAtomSoundVoiceObjTag *a0);
@@ -26,10 +26,10 @@ s64 criAtomEx_SetHeap(u64 a0);
 void *criAtomSoundVoice_ApplyVoiceParameter(s64 a0, CriAtomParameter2ObjTag *a1, f32 *a2);
 void criAtom_NoOp(void);
 CriAtomSoundGroupInfoTag *criAtomSoundVoice_ReleasePlayer(s64 a0);
-s64 criAtomSoundVoice_CheckParameterUpdate(s64 a0, CriAtomParameter2ObjTag *a1, s32 a2);
+s32 criAtomSoundVoice_CheckParameterUpdate(s64 a0, CriAtomParameter2ObjTag *a1, s32 a2);
 s64 criAtomSoundVoice_ApplyParameters(s64 a0, CriAtomParameter2ObjTag *a1, s64 a2, u32 a3, u32 a4);
-s64 criAtomSoundVoice_UpdatePlayerParameters(s64 a0, CriAtomParameter2ObjTag *a1, s64 a2, char a3, s32 a4);
-s64 criAtomSoundVoice_CheckVirtualize(s64 a0, f32 a1);
+s32 criAtomSoundVoice_UpdatePlayerParameters(s64 a0, CriAtomParameter2ObjTag *a1, s64 a2, char a3, s32 a4);
+s32 criAtomSoundVoice_CheckVirtualize(s64 a0, f32 a1);
 s64 criAtom_SetAllocator(u64 a0);
 #ifdef __cplusplus
 }

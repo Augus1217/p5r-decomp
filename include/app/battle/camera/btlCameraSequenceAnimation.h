@@ -17,7 +17,7 @@ public:
     u8 m_unka4[12]; ///< 0xA4
 
     virtual ~CameraSequenceAnimation();
-    virtual bool Update(float a0);
+    virtual bool Update(f32 a0);
     virtual s64 GetLerpX();
     virtual s64 GetLerpY();
     virtual s64 GetLerpZ();
@@ -25,10 +25,10 @@ public:
     virtual bool IsFinished();
     virtual f32 GetElapsed();
     virtual long double GetDuration();
-    CameraSequenceAnimation(datCameraAnimationTable const*a_pAnimTable, int a_sequenceNum);
-    s32 GetCurrentCamaraIndex(float a_timeRate) const;
+    CameraSequenceAnimation(datCameraAnimationTable const*a_pAnimTable, s32 a_sequenceNum);
+    s32 GetCurrentCamaraIndex(f32 a_timeRate) const;
     s32 GetCurrentCamaraIndex() const;
-    long double GetPartialDuration(int a0);
+    long double GetPartialDuration(s32 a0);
 };
 }
 SIZE_ASSERT(btl::CameraSequenceAnimation, 176);
@@ -57,13 +57,15 @@ namespace btl {
 struct CameraSequenceAnimation_90_t_28_t_0_t
 {
     s64 field_0; ///< 0x0
-    u8 unk8[64]; ///< 0x8
+    u8 unk8[56]; ///< 0x8
+    s64 m_pfnGetTime; ///< 0x40
     s64 m_pfnGetValue; ///< 0x48
 };
 }
 SIZE_ASSERT(btl::CameraSequenceAnimation_90_t_28_t_0_t, 80);
 OFFSET_ASSERT(btl::CameraSequenceAnimation_90_t_28_t_0_t, field_0, 0);
 OFFSET_ASSERT(btl::CameraSequenceAnimation_90_t_28_t_0_t, unk8, 8);
+OFFSET_ASSERT(btl::CameraSequenceAnimation_90_t_28_t_0_t, m_pfnGetTime, 64);
 OFFSET_ASSERT(btl::CameraSequenceAnimation_90_t_28_t_0_t, m_pfnGetValue, 72);
 
 /// Size 0x8.

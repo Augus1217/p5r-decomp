@@ -22,12 +22,12 @@ char gfdTaskExist(gfdTask *id);
 gfdTask *gfdTaskFindByName(char *pStr);
 gfdTask *gfdTaskFindByUID(u64 uid);
 void gfdTaskReleaseFinished(void);
-void gfdTaskUpdate(s64 a1, long double a1_);
+void gfdTaskUpdate(s64 a1, long double a2);
 void gfdTaskRunAll(void);
 void gfdTaskInitialize(void);
 void gfdTaskRelease(void);
 u32 gfdTaskGetState(gfdTask *a0);
-s64 gfdSystemIsReady(void);
+s32 gfdSystemIsReady(void);
 gfdTask *gfdTaskSetFlag(gfdTask *result, s32 a1, char a3);
 #ifdef __cplusplus
 }

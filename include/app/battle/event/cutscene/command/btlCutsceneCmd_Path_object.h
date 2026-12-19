@@ -26,11 +26,11 @@ public:
 
     virtual ~CutsceneCmd_Path_object();
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual void RunStandstill(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual void RunStandstill(btl::event::CutsceneCmdPackage *a0, f32 a1);
     CutsceneCmd_Path_object();
     void Read(void **a0, btl::event::CutsceneDataHeader *a3);
     void Load();
-    static void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    static void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Path_object, 208);
@@ -98,7 +98,8 @@ typedef struct btlCutsceneCmdPathObject_tag
     btlCutsceneCmdPathCurveHolder *pCurveHolder; ///< 0x70
     s64 pStage; ///< 0x78
     s32 curveType; ///< 0x80
-    u8 unk84[16]; ///< 0x84
+    u8 unk84[12]; ///< 0x84
+    f32 rotateX; ///< 0x90
     f32 rotateY; ///< 0x94
     s32 rotateZ; ///< 0x98
     s32 rotateW; ///< 0x9C
@@ -129,6 +130,7 @@ OFFSET_ASSERT(btlCutsceneCmdPathObject, pCurveHolder, 112);
 OFFSET_ASSERT(btlCutsceneCmdPathObject, pStage, 120);
 OFFSET_ASSERT(btlCutsceneCmdPathObject, curveType, 128);
 OFFSET_ASSERT(btlCutsceneCmdPathObject, unk84, 132);
+OFFSET_ASSERT(btlCutsceneCmdPathObject, rotateX, 144);
 OFFSET_ASSERT(btlCutsceneCmdPathObject, rotateY, 148);
 OFFSET_ASSERT(btlCutsceneCmdPathObject, rotateZ, 152);
 OFFSET_ASSERT(btlCutsceneCmdPathObject, rotateW, 156);

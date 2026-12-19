@@ -44,7 +44,7 @@ extern "C" {
 #endif
 resrcNpcModelTbl_t *resrcNpcModelTableGet(s32 index);
 void resrcNpcModelTableFree(void);
-s64 resrcNpcModelTableRead(void);
+s32 resrcNpcModelTableRead(void);
 #ifdef __cplusplus
 }
 #endif

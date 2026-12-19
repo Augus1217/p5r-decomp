@@ -8,12 +8,14 @@ typedef struct appResrcHold_tag
 {
     u8 unk0[16]; ///< 0x0
     u8 stat; ///< 0x10
-    u8 unk11[7]; ///< 0x11
+    u8 unk11[3]; ///< 0x11
+    u32 holdId; ///< 0x14
 } appResrcHold;
 SIZE_ASSERT(appResrcHold, 24);
 OFFSET_ASSERT(appResrcHold, unk0, 0);
 OFFSET_ASSERT(appResrcHold, stat, 16);
 OFFSET_ASSERT(appResrcHold, unk11, 17);
+OFFSET_ASSERT(appResrcHold, holdId, 20);
 
 #ifdef __cplusplus
 /// Size 0x10.
@@ -38,12 +40,12 @@ s64 appCueTableInit(void);
 s64 appCueTableUpdateFlags(appResrcHold *a0);
 s64 appCueTableApplyCue(appResrcHold *a0, s64 a1, s64 a3);
 void datCollectionFlagUpdate(fldCrowdUnitPartList *a0, s32 a1);
-void datCollectionFlagUpdateByName(s64 a1, s64 a1_);
+void datCollectionFlagUpdateByName(s64 a1, s64 a2);
 u32 *subCheckMessageStart(gfdTask *a0);
 s64 subCheckMessageUpdate(gfdTask *a0);
 s64 gameFreeWorkDataAndClear(gfdTask *a0);
-s64 subAudienceIsActive(void);
-s64 subAudienceIsReady(void);
+s32 subAudienceIsActive(void);
+s32 subAudienceIsReady(void);
 #ifdef __cplusplus
 }
 #endif

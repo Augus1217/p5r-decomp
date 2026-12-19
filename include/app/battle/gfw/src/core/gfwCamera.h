@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/gfw/src/core/gfwNode.h"
+#include "app/battle/btlAction_types.h"
 
 namespace gfw { 
 /// Size 0x150.
@@ -14,23 +14,23 @@ public:
 
     virtual ~Camera();
     Camera();
-    void CopyCurrentSceneCamera(unsigned int no);
+    void CopyCurrentSceneCamera(u32 no);
     void SetViewTransform(_VmathMatrix4 *a0);
     void SetViewTransform(gfw::Point3 const&eye, gfw::Point3 const&target, gfw::Vec3 const&up);
     void GetViewTransform() const;
-    void SetNearClipPlane(float fClip);
+    void SetNearClipPlane(f32 fClip);
     f32 GetNearClipPlane();
-    void SetFarClipPlane(float fClip);
+    void SetFarClipPlane(f32 fClip);
     f32 GetFarClipPlane() const;
-    void SetAspect(float fAspect);
+    void SetAspect(f32 fAspect);
     f32 GetAspect() const;
-    void SetFovy(float fFovy);
+    void SetFovy(f32 fFovy);
     f32 GetFovy() const;
-    void SetRoll(float fRoll);
+    void SetRoll(f32 fRoll);
     f32 GetRoll();
     f32 CalcScreenPosition(gfw::Point3 const&a0) const;
     s64 CalcScreenPositionNotEC(gfw::Point3 const&a1) const;
-    f32 CalcWorldPosition(gfw::Point2 const&a0, float a1) const;
+    f32 CalcWorldPosition(gfw::Point2 const&a0, f32 a1) const;
 };
 }
 SIZE_ASSERT(gfw::Camera, 336);

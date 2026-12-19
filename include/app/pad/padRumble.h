@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 padRumbleSetEnabled(s64 a1, s64 a1_);
+s64 padRumbleSetEnabled(s64 a1, s64 a2);
 void padRumbleStartL(s32 PadNo, s32 Power, s32 Frame, s32 WaitFrame, s32 Num, s32 TotalFrame);
 void padRumbleStopS(s32 PadNo);
 void padRumbleStartS(s32 PadNo, s32 Frame, s32 WaitFrame, s32 Num, s32 TotalFrame);

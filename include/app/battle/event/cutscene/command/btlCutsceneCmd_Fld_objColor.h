@@ -27,11 +27,11 @@ public:
     u8 m_unk64[4]; ///< 0x64
 
     virtual ~CutsceneCmd_Fld_objColor();
-    virtual void Read(void *&a1, btl::event::CutsceneDataHeader const*a1_);
+    virtual void Read(void *&a1, btl::event::CutsceneDataHeader const*a2);
     virtual s64 Load();
     virtual s64 IsReady();
     virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     virtual s64 AfterRun();
     virtual s64 CutsceneCmd_Base_Run();
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);

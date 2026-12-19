@@ -21,8 +21,8 @@ public:
     virtual ~btlCurve();
     s64 CreateFromMaxSplineFileAsync(char const*a0);
     char Sync() const;
-    char FindPosition(float fRatio, gfw::Point3 *pvPos, gfw::Vec3 *pvTangent) const;
-    char FindPositionRev(float a_fRatio, gfw::Point3 *a_pvPos, gfw::Vec3 *a_pvTangent) const;
+    char FindPosition(f32 fRatio, gfw::Point3 *pvPos, gfw::Vec3 *pvTangent) const;
+    char FindPositionRev(f32 a_fRatio, gfw::Point3 *a_pvPos, gfw::Vec3 *a_pvTangent) const;
     void SetLoop(char a_bEnable);
 };
 }

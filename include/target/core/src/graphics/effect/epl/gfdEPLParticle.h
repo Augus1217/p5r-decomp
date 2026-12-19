@@ -39,7 +39,9 @@ typedef struct gfdEPLParticleParams_tag
     f32 emitLimit; ///< 0x40
     f32 emitBase; ///< 0x44
     f32 emitRate; ///< 0x48
-    u8 unk4c[276]; ///< 0x4C
+    u8 unk4c[272]; ///< 0x4C
+    u8 isActive; ///< 0x15C
+    u8 unk15d[3]; ///< 0x15D
     f32 startSpeed; ///< 0x160
     u8 unk164[12]; ///< 0x164
     f32 rndMinA; ///< 0x170
@@ -75,6 +77,8 @@ OFFSET_ASSERT(gfdEPLParticleParams, emitLimit, 64);
 OFFSET_ASSERT(gfdEPLParticleParams, emitBase, 68);
 OFFSET_ASSERT(gfdEPLParticleParams, emitRate, 72);
 OFFSET_ASSERT(gfdEPLParticleParams, unk4c, 76);
+OFFSET_ASSERT(gfdEPLParticleParams, isActive, 348);
+OFFSET_ASSERT(gfdEPLParticleParams, unk15d, 349);
 OFFSET_ASSERT(gfdEPLParticleParams, startSpeed, 352);
 OFFSET_ASSERT(gfdEPLParticleParams, unk164, 356);
 OFFSET_ASSERT(gfdEPLParticleParams, rndMinA, 368);

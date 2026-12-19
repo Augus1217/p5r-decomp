@@ -52,34 +52,38 @@ OFFSET_ASSERT(fldAnim, blendIn, 100);
 /// Size 0xC0.
 typedef struct fldCaptureWork_tag
 {
-    u8 unk0[184]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    s32 workFlags; ///< 0x10
+    u8 unk14[164]; ///< 0x14
     s64 pTexture; ///< 0xB8
 } fldCaptureWork;
 SIZE_ASSERT(fldCaptureWork, 192);
 OFFSET_ASSERT(fldCaptureWork, unk0, 0);
+OFFSET_ASSERT(fldCaptureWork, workFlags, 16);
+OFFSET_ASSERT(fldCaptureWork, unk14, 20);
 OFFSET_ASSERT(fldCaptureWork, pTexture, 184);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 gfdTask *fldPanelWindowSetIndex(u64 a0);
-void fldPanelWindowSetNames(s64 a1, s64 a1_);
+void fldPanelWindowSetNames(s64 a1, s64 a2);
 gfdTask *fldPanelStart(u64 a0, u64 a1);
-void fldPanelMngChangeState(s32 a1, s32 *a1_);
+void fldPanelMngChangeState(s32 a1, s32 *a2);
 s64 fldPanelWindowWaitLoad(gfdTask *a1);
 s64 fldPanelWindowTaskEnd(gfdTask *a0);
-s64 fldPnlMngIsReady(void);
+s32 fldPnlMngIsReady(void);
 gfdTask *fldPanelMngStepBack(u64 a0);
 gfdTask *fldPanelMngOpen(void);
-s64 fldPnlMngCanOpenMenu(void);
-s64 fldPanelMngCheckNotExist(void);
+s32 fldPnlMngCanOpenMenu(void);
+s32 fldPanelMngCheckNotExist(void);
 bool fldPanelMngCanSync(void);
-s64 fldPanelIsIdle(void);
-s64 fldPnlMngExists(void);
+s32 fldPanelIsIdle(void);
+s32 fldPnlMngExists(void);
 gfdTask *fldPnlMngIsTransitioning(void);
 s64 j_fldSelectSlotPendingCheck(void);
 bool fldPanelMngIsActive(void);
-s64 fldPanelMngCanDraw(void);
+s32 fldPanelMngCanDraw(void);
 gfdTask *fldPanelWindowSetPos(fldModelInfo *a0);
 gfdTask *fldPanelWindowSetHidden(char a1);
 gfdTask *fldPanelWindowIsVisible(void);

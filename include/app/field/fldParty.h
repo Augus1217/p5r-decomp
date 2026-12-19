@@ -3,6 +3,8 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/field/anim/fldAnimCtrl.h"
+#include "app/field/fldFSM.h"
 
 /// Size 0xA0.
 typedef struct alyPosData_tag
@@ -91,13 +93,17 @@ typedef struct fldBGObjTaskWork_tag
 {
     u8 unk0[248]; ///< 0x0
     s64 pTask; ///< 0xF8
-    u8 unk100[416]; ///< 0x100
+    u8 unk100[64]; ///< 0x100
+    s64 unit; ///< 0x140
+    u8 unk148[344]; ///< 0x148
     s64 pResrc; ///< 0x2A0
 } fldBGObjTaskWork;
 SIZE_ASSERT(fldBGObjTaskWork, 680);
 OFFSET_ASSERT(fldBGObjTaskWork, unk0, 0);
 OFFSET_ASSERT(fldBGObjTaskWork, pTask, 248);
 OFFSET_ASSERT(fldBGObjTaskWork, unk100, 256);
+OFFSET_ASSERT(fldBGObjTaskWork, unit, 320);
+OFFSET_ASSERT(fldBGObjTaskWork, unk148, 328);
 OFFSET_ASSERT(fldBGObjTaskWork, pResrc, 672);
 
 /// Size 0x50.
@@ -1647,13 +1653,23 @@ typedef struct fldPartyMainWorkView_tag
     s64 pTask; ///< 0xF8
     u8 unk100[416]; ///< 0x100
     s64 pResrc; ///< 0x2A0
-    u8 unk2a8[14696]; ///< 0x2A8
+    u8 unk2a8[9160]; ///< 0x2A8
+    fldUnit_t partyUnit; ///< 0x2670
+    u8 unk2d70[2096]; ///< 0x2D70
+    fldPartySlot slotFirst; ///< 0x35A0
+    u8 unk3840[976]; ///< 0x3840
     s64 pSlotFirst; ///< 0x3C10
-    u8 unk3c18[1656]; ///< 0x3C18
+    u8 unk3c18[8]; ///< 0x3C18
+    fldPartySlot slotSecond; ///< 0x3C20
+    u8 unk3ec0[976]; ///< 0x3EC0
     s64 pSlotSecond; ///< 0x4290
-    u8 unk4298[1656]; ///< 0x4298
+    u8 unk4298[8]; ///< 0x4298
+    fldPartySlot slotThird; ///< 0x42A0
+    u8 unk4540[976]; ///< 0x4540
     s64 pSlotThird; ///< 0x4910
-    u8 unk4918[1656]; ///< 0x4918
+    u8 unk4918[8]; ///< 0x4918
+    fldPartySlot slotFourth; ///< 0x4920
+    u8 unk4bc0[976]; ///< 0x4BC0
     s64 pSlotFourth; ///< 0x4F90
 } fldPartyMainWorkView;
 SIZE_ASSERT(fldPartyMainWorkView, 20376);
@@ -1662,12 +1678,22 @@ OFFSET_ASSERT(fldPartyMainWorkView, pTask, 248);
 OFFSET_ASSERT(fldPartyMainWorkView, unk100, 256);
 OFFSET_ASSERT(fldPartyMainWorkView, pResrc, 672);
 OFFSET_ASSERT(fldPartyMainWorkView, unk2a8, 680);
+OFFSET_ASSERT(fldPartyMainWorkView, partyUnit, 9840);
+OFFSET_ASSERT(fldPartyMainWorkView, unk2d70, 11632);
+OFFSET_ASSERT(fldPartyMainWorkView, slotFirst, 13728);
+OFFSET_ASSERT(fldPartyMainWorkView, unk3840, 14400);
 OFFSET_ASSERT(fldPartyMainWorkView, pSlotFirst, 15376);
 OFFSET_ASSERT(fldPartyMainWorkView, unk3c18, 15384);
+OFFSET_ASSERT(fldPartyMainWorkView, slotSecond, 15392);
+OFFSET_ASSERT(fldPartyMainWorkView, unk3ec0, 16064);
 OFFSET_ASSERT(fldPartyMainWorkView, pSlotSecond, 17040);
 OFFSET_ASSERT(fldPartyMainWorkView, unk4298, 17048);
+OFFSET_ASSERT(fldPartyMainWorkView, slotThird, 17056);
+OFFSET_ASSERT(fldPartyMainWorkView, unk4540, 17728);
 OFFSET_ASSERT(fldPartyMainWorkView, pSlotThird, 18704);
 OFFSET_ASSERT(fldPartyMainWorkView, unk4918, 18712);
+OFFSET_ASSERT(fldPartyMainWorkView, slotFourth, 18720);
+OFFSET_ASSERT(fldPartyMainWorkView, unk4bc0, 19392);
 OFFSET_ASSERT(fldPartyMainWorkView, pSlotFourth, 20368);
 
 /// Size 0x678.
@@ -1688,14 +1714,34 @@ OFFSET_ASSERT(fldPartyMember, flags, 1506);
 OFFSET_ASSERT(fldPartyMember, unk5e4, 1508);
 OFFSET_ASSERT(fldPartyMember, pTurn, 1648);
 
+/// Size 0x678.
+typedef struct fldPartySlotUnit_tag
+{
+    u8 unk0[1600]; ///< 0x0
+    fldFSM_t fsm; ///< 0x640
+    s64 pState; ///< 0x670
+} fldPartySlotUnit;
+SIZE_ASSERT(fldPartySlotUnit, 1656);
+OFFSET_ASSERT(fldPartySlotUnit, unk0, 0);
+OFFSET_ASSERT(fldPartySlotUnit, fsm, 1600);
+OFFSET_ASSERT(fldPartySlotUnit, pState, 1648);
+
 /// Size 0x141C8.
 typedef struct fldPartyMgr_tag
 {
-    u8 unk0[82372]; ///< 0x0
+    u8 unk0[9840]; ///< 0x0
+    fldUnit_t pcUnit; ///< 0x2670
+    u8 unk2d70[2096]; ///< 0x2D70
+    fldPartySlotUnit slotUnits; ///< 0x35A0
+    u8 unk3c18[66988]; ///< 0x3C18
     s32 count; ///< 0x141C4
 } fldPartyMgr;
 SIZE_ASSERT(fldPartyMgr, 82376);
 OFFSET_ASSERT(fldPartyMgr, unk0, 0);
+OFFSET_ASSERT(fldPartyMgr, pcUnit, 9840);
+OFFSET_ASSERT(fldPartyMgr, unk2d70, 11632);
+OFFSET_ASSERT(fldPartyMgr, slotUnits, 13728);
+OFFSET_ASSERT(fldPartyMgr, unk3c18, 15384);
 OFFSET_ASSERT(fldPartyMgr, count, 82372);
 
 /// Size 0x678.
@@ -1719,12 +1765,14 @@ OFFSET_ASSERT(fldPartyMoveUnit, pState, 1648);
 /// Size 0x608.
 typedef struct fldPartyMoveWork_tag
 {
-    u8 unk0[1536]; ///< 0x0
+    u8 unk0[1520]; ///< 0x0
+    _VmathVector3 orientation; ///< 0x5F0
     f32 moveSpd; ///< 0x600
     u8 unk604[4]; ///< 0x604
 } fldPartyMoveWork;
 SIZE_ASSERT(fldPartyMoveWork, 1544);
 OFFSET_ASSERT(fldPartyMoveWork, unk0, 0);
+OFFSET_ASSERT(fldPartyMoveWork, orientation, 1520);
 OFFSET_ASSERT(fldPartyMoveWork, moveSpd, 1536);
 OFFSET_ASSERT(fldPartyMoveWork, unk604, 1540);
 
@@ -2168,16 +2216,6 @@ SIZE_ASSERT(fldPartySearchWork, 256);
 OFFSET_ASSERT(fldPartySearchWork, unk0, 0);
 OFFSET_ASSERT(fldPartySearchWork, pTask, 248);
 
-/// Size 0x678.
-typedef struct fldPartySlotUnit_tag
-{
-    u8 unk0[1648]; ///< 0x0
-    s64 pState; ///< 0x670
-} fldPartySlotUnit;
-SIZE_ASSERT(fldPartySlotUnit, 1656);
-OFFSET_ASSERT(fldPartySlotUnit, unk0, 0);
-OFFSET_ASSERT(fldPartySlotUnit, pState, 1648);
-
 /// Size 0x3028.
 typedef struct fldPartyStateWork_tag
 {
@@ -2185,7 +2223,9 @@ typedef struct fldPartyStateWork_tag
     u8 flags; ///< 0x5E2
     u8 unk5e3[41]; ///< 0x5E3
     s32 stateCount; ///< 0x60C
-    u8 unk610[10768]; ///< 0x610
+    u8 unk610[48]; ///< 0x610
+    fldFSM_t fsm; ///< 0x640
+    u8 unk670[10672]; ///< 0x670
     s64 unk3020; ///< 0x3020
 } fldPartyStateWork;
 SIZE_ASSERT(fldPartyStateWork, 12328);
@@ -2194,6 +2234,8 @@ OFFSET_ASSERT(fldPartyStateWork, flags, 1506);
 OFFSET_ASSERT(fldPartyStateWork, unk5e3, 1507);
 OFFSET_ASSERT(fldPartyStateWork, stateCount, 1548);
 OFFSET_ASSERT(fldPartyStateWork, unk610, 1552);
+OFFSET_ASSERT(fldPartyStateWork, fsm, 1600);
+OFFSET_ASSERT(fldPartyStateWork, unk670, 1648);
 OFFSET_ASSERT(fldPartyStateWork, unk3020, 12320);
 
 /// Size 0x134.
@@ -2442,21 +2484,25 @@ OFFSET_ASSERT(fldPartyUnit, flags, 1506);
 /// Size 0x678.
 typedef struct fldPtyInfo_tag
 {
-    u8 unk0[1508]; ///< 0x0
+    u8 unk0[304]; ///< 0x0
+    fldAnimCtrlUserState animCtrlUserState; ///< 0x130
+    u8 unk228[956]; ///< 0x228
     s32 slot; ///< 0x5E4
     u8 unk5e8[72]; ///< 0x5E8
     s64 taskId; ///< 0x630
     s64 pTask; ///< 0x638
-    u8 unk640[48]; ///< 0x640
+    fldFSM_t fsm; ///< 0x640
     s64 pCoverTarget; ///< 0x670
 } fldPtyInfo_t;
 SIZE_ASSERT(fldPtyInfo_t, 1656);
 OFFSET_ASSERT(fldPtyInfo_t, unk0, 0);
+OFFSET_ASSERT(fldPtyInfo_t, animCtrlUserState, 304);
+OFFSET_ASSERT(fldPtyInfo_t, unk228, 552);
 OFFSET_ASSERT(fldPtyInfo_t, slot, 1508);
 OFFSET_ASSERT(fldPtyInfo_t, unk5e8, 1512);
 OFFSET_ASSERT(fldPtyInfo_t, taskId, 1584);
 OFFSET_ASSERT(fldPtyInfo_t, pTask, 1592);
-OFFSET_ASSERT(fldPtyInfo_t, unk640, 1600);
+OFFSET_ASSERT(fldPtyInfo_t, fsm, 1600);
 OFFSET_ASSERT(fldPtyInfo_t, pCoverTarget, 1648);
 
 #ifdef __cplusplus
@@ -2471,7 +2517,7 @@ s64 fldPartyUpdateUnitMoves(fldPCParty *a0, long double a1);
 void checkStateHit(s64 a0, fldPartyStateWork *a1);
 void fldPartyMoveUpdate(fldBGObjTaskWork *a0, s64 a1, f32 a3);
 s64 fldPartyAnimUpdate(gfdTask *a0, long double a1);
-s64 fldPartyGetActiveOrder(gfdTask *a1, s64 a1_);
+s64 fldPartyGetActiveOrder(gfdTask *a1, s64 a2);
 void fldPartyGetStandardPos(gfdTask *id, _VmathVector3 *pBasePos, _VmathQuat *pBaseRot, s32 index, long double ofsRad, _VmathVector3 *pPos);
 s64 getStandardPos(u64 a0, _VmathVector3 *a1, _VmathQuat *a2, u64 a3, u64 a4, u64 a5, _VmathVector3 *a6, long double a7);
 s64 fldPartySetStdPos(gfdTask *a0);
@@ -2480,7 +2526,7 @@ void fldPartySetStopState(fldPtyInfo_t *pPtyInfo);
 s64 fldPartyMoveStandardPos(gfdTask *a1);
 s64 fldPartySetLinePos(gfdTask *a1);
 s64 fldPartyForceApproach(gfdTask *a0);
-s64 getLeaveDir(s64 a1, s64 a1_, f32 *a3, _VmathVector3 *a4);
+s32 getLeaveDir(s64 a1, s64 a2, f32 *a3, _VmathVector3 *a4);
 void fldPartyForceHide(gfdTask *id, char flag);
 void fldPartyUpdateFlags(fldPartyPC *a0, char a1);
 u16 *fldPartyClearCoverState(gfdTask *a1);
@@ -2489,7 +2535,7 @@ u16 *fldPartySyncCoverState(gfdTask *a1);
 void fldPartyReqFrameOut(gfdTask *id);
 s64 fldPartySetFsmDefault(gfdTask *a1);
 s64 fldPartyFsmRestart(gfdTask *a1);
-s64 fldPartyCheckUnitStateHit(gfdTask *a1, s32 a1_);
+s64 fldPartyCheckUnitStateHit(gfdTask *a1, s32 a2);
 s64 fldPartyCheckStateHit(gfdTask *a0);
 void fldPartySetWalkOnly(fldPartyUnit *a0);
 void fldPartySetCrouchOnly(fldPartyUnitCrouch *a0);
@@ -2497,27 +2543,27 @@ s64 fldPartyUpdateNearBGHit(gfdTask *a1);
 s64 fldPartyAdvanceBGObj(gfdTask *a1);
 void fldPartySetUnitAttach(fldPartyUnitAttach *a0, char a1);
 bool fldPartyIsAttached(fldPartyUnitStatus *a0);
-s64 fldPartyCheckStopState(s64 a1);
-s64 fldPartyCheckHideState(s64 a1);
+s32 fldPartyCheckStopState(s64 a1);
+s32 fldPartyCheckHideState(s64 a1);
 void fldPartySetPause(fldPartyUnitPause *a0, char a1);
-s64 fldPartyIsPaused(fldPartyUnitPaused *a0);
+s32 fldPartyIsPaused(fldPartyUnitPaused *a0);
 s64 fldPartySetCoverLookAt(fldPartyCoverState *a0);
 s64 fldPartyGetFoundEnemyType(fldPartyUnitEnemy *a0);
 s64 fldPartySetActive(gfdTask *a0, u64 a1);
 bool fldPartyIsActive(gfdTask *a1);
 s32 fldPartyCheckTalk(gfdTask *id);
-s64 fldPartyTalkStart(gfdTask *a1, gfdTask *a1_, s16 a3);
+s64 fldPartyTalkStart(gfdTask *a1, gfdTask *a2, s16 a3);
 s64 fldPartyTalkUpdate(gfdTask *id, f32 deltaTime);
 s64 fldPartyTalkShutdown(gfdTask *a0);
 gfdTask *fldPartyInStart(gfdTask *a1);
-s64 fldPartyInRun(gfdTask *a1, long double a1_);
+s64 fldPartyInRun(gfdTask *a1, long double a2);
 s64 fldPartyInRelease(gfdTask *a0);
-s64 fldPartyCPosUpdate(gfdTask *a1);
+s32 fldPartyCPosUpdate(gfdTask *a1);
 s64 fldPartyFindLockUnit(fldMainWork_t *a0, fldPartyLockUnit *a1);
 void fldPartyInfoSwap(fldPtyInfo_t *pPtyInfoA, fldPtyInfo_t *pPtyInfoB);
 s64 fldPartyAddUnit(gfdTask *a0, appResrcUnit *a1, u32 a2);
 s64 fldPartyBufReset(gfdTask *a1);
-s64 fldPartySetMeshCulled(gfdTask *a1, char a1_);
+s64 fldPartySetMeshCulled(gfdTask *a1, char a2);
 s64 fldPartyInfoSetRes(gfdTask *a1, appResrcUnit *pResrc, u32 a3);
 void fldPartyDungeonMaskSet(u8 *pMask, char doSetup);
 char fldMaskCheckOBB(fldMaskData_t *pData, _VmathVector3 *pEye, collisOBB_t *pObb);
@@ -2587,18 +2633,18 @@ s64 fldPartyNoopRun(void);
 s64 fldPartyUpdateMoveState(fldPartyMoveWork *a0);
 s64 fldPartyNoopUpdate(void);
 s64 fldPartyCheckPCBusy(fldPartyPCWork *a0);
-s64 searchCPos(fldPartyMainWorkView *a0, fldPartyAllyUnitView *a1);
-s64 checkAvoid(s64 a1, fldUnit_t *a1_);
+s32 searchCPos(fldPartyMainWorkView *a0, fldPartyAllyUnitView *a1);
+s32 checkAvoid(s64 a1, fldUnit_t *a2);
 char checkCPosAssign(fldMainWork_t *pWork, fldCPos_t *pCPos);
-s64 fldPartyCheckLockOnEnemyClear(fldMainWork_t *work, fldPartyLockOnParam *a1, _VmathVector3 *a2, _VmathVector3 *a3);
+s32 fldPartyCheckLockOnEnemyClear(fldMainWork_t *work, fldPartyLockOnParam *a1, _VmathVector3 *a2, _VmathVector3 *a3);
 bool fldPartyCheckRayHit(appResrcUnit *a0, _VmathVector3 *a1, _VmathVector3 *a2);
 __n128 fldPartyCalcTurnVec(fldMainWork_t *work, _VmathVector3 *a1, f32 a2);
 void fldPartySelectMoveSpd(fldPartyMoveWork *a0);
-s64 fldPartyFindRepopPos(fldPartyFindEntry *a0, fldPartyAllyUnitView *a1);
-s64 fldPartyFindNearHit(fldMainWork_t *work, fldUnit_t *unit, s32 *pHitType, _VmathVector3 *a3);
-s64 checkNearUnit(fldPartyMgr *a0, u64 a1, _VmathVector3 *a2, u64 a3);
+s32 fldPartyFindRepopPos(fldPartyFindEntry *a0, fldPartyAllyUnitView *a1);
+s32 fldPartyFindNearHit(fldMainWork_t *work, fldUnit_t *unit, s32 *pHitType, _VmathVector3 *a3);
+s32 checkNearUnit(fldPartyMgr *a0, u64 a1, _VmathVector3 *a2, u64 a3);
 char checkCoverEnd(fldMainWork_t *pWork, fldPtyInfo_t *pPtyInfo);
-s64 fldPartyCollectActiveUnits(u64 *a1, u64 *a1_);
+s32 fldPartyCollectActiveUnits(u64 *a1, u64 *a2);
 __n128 fldPartyAdjustStandardPos(fldMainWork_t *work, fldCrowdTargetPosExt *a1, _VmathVector3 *a2, u16 unitId);
 #ifdef __cplusplus
 }

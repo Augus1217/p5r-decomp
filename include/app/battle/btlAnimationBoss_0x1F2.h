@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAnimationEnemy_2.h"
-#include "app/battle/btlSoundBoss.h"
 
 namespace btl { 
 /// Size 0x6C8.
@@ -61,7 +61,7 @@ public:
     virtual bool IsProvoke() = 0;
     virtual s64 ExistsProvoke() = 0;
     virtual s64 GetDownLength() = 0;
-    virtual s64 DownWait(char a0, char a1, long double a2, double a3, long double a4) = 0;
+    virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4) = 0;
     virtual s64 StandUp(char a0, long double a3, long double a4) = 0;
     virtual s64 MoveTo(char a0, gfw::Vec3 *a3, long double a4, long double a5) = 0;
     virtual void OnUpdate() = 0;
@@ -69,11 +69,11 @@ public:
     ~Boss_0x1F2();
     s64 IsActionable();
     s64 IsLoopState();
-    void Damage(char a0, char a1, long double a2, float a3, long double a4);
-    void DamageDefault(bool a0, bool a1, float a2, float a3, float a4);
+    void Damage(char a0, char a1, long double a2, f32 a3, long double a4);
+    void DamageDefault(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
     virtual bool IsDown();
     bool ExistsDown();
-    void DamageSimple(char a0, char a1, float a2, float a3, float a4);
+    void DamageSimple(char a0, char a1, f32 a2, f32 a3, f32 a4);
     virtual bool IsDamage();
     void StartGuard();
     void StartKnockback();
@@ -81,7 +81,7 @@ public:
     void StartKnockbackLoop();
     bool IsKnockbackLoop();
     void StartKnockbackEnd();
-    void Attack(float a0, float a1, float a2, long a3, char a4, char a5);
+    void Attack(f32 a0, f32 a1, f32 a2, s64 a3, char a4, char a5);
     bool IsRun();
     s64 StartRun();
     f32 GetPlaySpeed();
@@ -91,17 +91,17 @@ public:
     bool IsGuardEnd();
     void StartCounter();
     f32 GetCounterLength();
-    void SkillBegin(char a0, float a1, float a2, float a3);
-    void SkillChant(char a0, float a1, float a2, float a3);
-    void SkillShot(char a0, float a1, float a2, float a3);
-    void SkillWait(char a0, float a1, float a2, float a3);
-    void SkillEnd(char a0, float a1, float a2, float a3);
-    void Provoke(char a0, char a1, float a2, float a3);
-    void Death(char a0, char a1, float a2, float a3);
+    void SkillBegin(char a0, f32 a1, f32 a2, f32 a3);
+    void SkillChant(char a0, f32 a1, f32 a2, f32 a3);
+    void SkillShot(char a0, f32 a1, f32 a2, f32 a3);
+    void SkillWait(char a0, f32 a1, f32 a2, f32 a3);
+    void SkillEnd(char a0, f32 a1, f32 a2, f32 a3);
+    void Provoke(char a0, char a1, f32 a2, f32 a3);
+    void Death(char a0, char a1, f32 a2, f32 a3);
     bool IsDeathAnim();
-    void Dodge(long a0, char a1, long double a2, long double a3);
+    void Dodge(s64 a0, char a1, long double a2, long double a3);
     bool IsGetUp();
-    void PlayDefault(unsigned int a0, char a1, char a2, long a3, char a4, char a5, long double a6, long double a7, long double a8);
+    void PlayDefault(u32 a0, char a1, char a2, s64 a3, char a4, char a5, long double a6, long double a7, long double a8);
     gfdAnimController *EnsureBaseAnimation();
     s64 HasGetUpAnimation();
 };

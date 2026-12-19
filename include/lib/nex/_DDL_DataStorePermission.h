@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/qBuffer.h"
 
 namespace nn { namespace nex { 
 /// Size 0x20.
@@ -82,7 +83,7 @@ namespace nn { namespace nex {
 class _DDL_DataStorePersistenceTarget
 {
 public:
-    u8 m_unk0[8]; ///< 0x0
+    s64 m_pVtable; ///< 0x0
     u8 m_persistenceType; ///< 0x8
     u8 m_unk9[7]; ///< 0x9
     s64 m_ownerId; ///< 0x10
@@ -94,7 +95,7 @@ public:
 };
 } }
 SIZE_ASSERT(nn::nex::_DDL_DataStorePersistenceTarget, 32);
-OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceTarget, m_unk0, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceTarget, m_pVtable, 0);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceTarget, m_persistenceType, 8);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceTarget, m_unk9, 9);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceTarget, m_ownerId, 16);
@@ -108,7 +109,9 @@ class _DDL_DataStorePrepareGetParam
 public:
     u8 m_unk0[8]; ///< 0x0
     u8 m_kind; ///< 0x8
-    u8 m_unk9[63]; ///< 0x9
+    u8 m_unk9[23]; ///< 0x9
+    nn::nex::_DDL_DataStorePersistenceTarget m_persistenceTarget; ///< 0x20
+    u8 m_unk40[8]; ///< 0x40
     s64 m_stringsBegin; ///< 0x48
     s64 m_stringsEnd; ///< 0x50
 
@@ -119,6 +122,8 @@ SIZE_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, 88);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, m_unk0, 0);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, m_kind, 8);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, m_persistenceTarget, 32);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, m_unk40, 64);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, m_stringsBegin, 72);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, m_stringsEnd, 80);
 
@@ -154,7 +159,8 @@ public:
     char *m_pStr; ///< 0x28
     s64 m_strCap; ///< 0x30
     u16 m_slot; ///< 0x38
-    u8 m_unk3a[62]; ///< 0x3A
+    u8 m_unk3a[6]; ///< 0x3A
+    nn::nex::qBuffer m_qBuffer; ///< 0x40
     s64 m_permissions; ///< 0x78
     u8 m_isPublic; ///< 0x80
     u8 m_isLocked; ///< 0x81
@@ -191,7 +197,7 @@ public:
 
     s64 operator=(nn::nex::_DDL_DataStorePreparePostParam const&a0);
     static s64 Add(nn::nex::Message *a0, nn::nex::_DDL_DataStorePreparePostParam const&a1);
-    void CopyEntries(long a0, long a1);
+    void CopyEntries(s64 a0, s64 a1);
     _DDL_DataStorePreparePostParam(nn::nex::_DDL_DataStorePreparePostParam const&a0);
 };
 } }
@@ -207,6 +213,7 @@ OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_pStr, 40);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_strCap, 48);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_slot, 56);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_unk3a, 58);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_qBuffer, 64);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_permissions, 120);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_isPublic, 128);
 OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_isLocked, 129);

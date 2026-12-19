@@ -2,12 +2,14 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/bullet/bltConvexConcaveCollisionAlgorithm_types.h"
+#include "lib/bullet/BulletCollision/NarrowPhaseCollision/btConvexCast.h"
 
 class btTriangleConvexcastCallback
 {
 public:
     // layout unknown: no IDB struct
-    void processTriangle(btVector3 *a0, int a1, int a2);
+    void processTriangle(btVector3 *a0, s32 a1, s32 a2);
     ~btTriangleConvexcastCallback();
 };
 
@@ -16,9 +18,9 @@ class btTriangleRaycastCallback
 {
 public:
     virtual ~btTriangleRaycastCallback();
-    virtual void processTriangle(btVector3 *a0, int a1, int a2);
+    virtual void processTriangle(btVector3 *a0, s32 a1, s32 a2);
     virtual void vf3() = 0;
-    btTriangleRaycastCallback(btVector3 const&a0, btVector3 const&a1, unsigned int a2);
+    btTriangleRaycastCallback(btVector3 const&a0, btVector3 const&a1, u32 a2);
 };
 SIZE_ASSERT(btTriangleRaycastCallback, 8);
 
@@ -29,7 +31,7 @@ public:
     virtual ~bulletAbstractInterface();
     virtual void processTriangle(u32 a0, u32 a1);
     virtual void vf3() = 0;
-    bulletAbstractInterface(long a0, unsigned long *a1, unsigned long *a2, unsigned long *a3, float a4);
+    bulletAbstractInterface(s64 a0, u64 *a1, u64 *a2, u64 *a3, f32 a4);
 };
 SIZE_ASSERT(bulletAbstractInterface, 8);
 
@@ -100,7 +102,10 @@ typedef struct gameConvexCastState_tag
 {
     s64 pVtbl; ///< 0x0
     s64 pShape; ///< 0x8
-    u8 unk10[192]; ///< 0x10
+    u8 unk10[64]; ///< 0x10
+    bulletOriginVec origin; ///< 0x50
+    bltRotMatrix rotMatrix; ///< 0x90
+    u8 unkbc[20]; ///< 0xBC
     f32 maxDist; ///< 0xD0
     f32 margin; ///< 0xD4
 } gameConvexCastState;
@@ -108,6 +113,9 @@ SIZE_ASSERT(gameConvexCastState, 216);
 OFFSET_ASSERT(gameConvexCastState, pVtbl, 0);
 OFFSET_ASSERT(gameConvexCastState, pShape, 8);
 OFFSET_ASSERT(gameConvexCastState, unk10, 16);
+OFFSET_ASSERT(gameConvexCastState, origin, 80);
+OFFSET_ASSERT(gameConvexCastState, rotMatrix, 144);
+OFFSET_ASSERT(gameConvexCastState, unkbc, 188);
 OFFSET_ASSERT(gameConvexCastState, maxDist, 208);
 OFFSET_ASSERT(gameConvexCastState, margin, 212);
 

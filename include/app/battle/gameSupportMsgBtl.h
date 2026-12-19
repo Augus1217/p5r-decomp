@@ -8,7 +8,7 @@ class btlLinkList
 {
 public:
     virtual ~btlLinkList();
-    virtual s64 AllocNode(long a0, long a3, long a4);
+    virtual s64 AllocNode(s64 a0, s64 a3, s64 a4);
     virtual void FreeNode(void *a0);
 };
 SIZE_ASSERT(btlLinkList, 8);
@@ -41,7 +41,7 @@ public:
     // layout unknown: no IDB struct
     s64 PushMsg();
     s64 PushMsgRand();
-    s64 TryInfoSupport(btlSupportCheckCtx *a0, unsigned short a1);
+    s64 TryInfoSupport(btlSupportCheckCtx *a0, u16 a1);
 };
 
 /// Size 0x10.
@@ -71,7 +71,7 @@ class btlWideNodeList
 {
 public:
     virtual ~btlWideNodeList();
-    virtual s64 AllocNode(long a0, long a3, long a4);
+    virtual s64 AllocNode(s64 a0, s64 a3, s64 a4);
     virtual void FreeNode(void *a0);
 };
 SIZE_ASSERT(btlWideNodeList, 8);
@@ -80,10 +80,10 @@ class gameSupportMsgBtl
 {
 public:
     // layout unknown: no IDB struct
-    s64 PushSupportMsg(btlSupportMsgCtx *a0, short a1);
+    s64 PushSupportMsg(btlSupportMsgCtx *a0, s16 a1);
     s64 CheckPartySupport908(btlSupportCheckCtx *a0);
     s64 CheckPartySupport909(btlSupportCheckCtx *a0);
-    s64 CheckPartySupport918(btlSupportCheckCtx *a0, unsigned short a1);
+    s64 CheckPartySupport918(btlSupportCheckCtx *a0, u16 a1);
     s64 SelectParticipateSupport86(btlSupportSelectCtx *a0, btl::action::Participate *a1);
     s64 SelectParticipateSupport87(btlSupportSelectCtx *a0, btl::action::Participate *a1);
     s64 SelectParticipateSupport88(btlSupportSelectCtx *a0, btl::action::Participate *a1);

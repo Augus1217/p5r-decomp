@@ -342,29 +342,29 @@ public:
     s64 m_unk1c; ///< 0x28
     u8 m_unk24[4]; ///< 0x30
 
-    s64 CheckRequiredVersion(int a0, int a1);
-    static s64 GetImageFormat(nn::gfx::ImageFormat a0);
-    static s64 GetImageTarget(nn::gfx::ImageDimension a0);
-    s64 GetDepthFunction(nn::gfx::ComparisonFunction a0);
-    s64 GetStencilOperation(nn::gfx::StencilOperation a0);
-    s64 GetStencilFunction(nn::gfx::ComparisonFunction a0);
-    s64 GetBlendEquation(nn::gfx::BlendFunction a0);
-    s64 GetBlendFunction(nn::gfx::BlendFactor a0);
-    s64 GetLogicOperation(nn::gfx::LogicOperation a0);
-    s64 GetDrawPrimitive(nn::gfx::PrimitiveTopology a0);
-    s64 GetShaderStage(nn::gfx::ShaderStage a0);
-    static s64 GetShaderStageBits(int a0);
-    s64 GetIndexFormat(nn::gfx::IndexFormat a0);
+    s64 CheckRequiredVersion(s32 a0, s32 a1);
+    static s32 GetImageFormat(nn::gfx::ImageFormat a0);
+    static s32 GetImageTarget(nn::gfx::ImageDimension a0);
+    s32 GetDepthFunction(nn::gfx::ComparisonFunction a0);
+    s32 GetStencilOperation(nn::gfx::StencilOperation a0);
+    s32 GetStencilFunction(nn::gfx::ComparisonFunction a0);
+    s32 GetBlendEquation(nn::gfx::BlendFunction a0);
+    s32 GetBlendFunction(nn::gfx::BlendFactor a0);
+    s32 GetLogicOperation(nn::gfx::LogicOperation a0);
+    s32 GetDrawPrimitive(nn::gfx::PrimitiveTopology a0);
+    s32 GetShaderStage(nn::gfx::ShaderStage a0);
+    static s32 GetShaderStageBits(s32 a0);
+    s32 GetIndexFormat(nn::gfx::IndexFormat a0);
     s64 GetBufferAddress(nn::gfx::GpuAddress a0);
     s64 SetupScanBufferTextureInfo(nn::gfx::TextureInfo *a0, nn::gfx::SwapChainInfo const&a1);
-    static s64 GetCounterType(nn::gfx::QueryTarget a0);
-    s64 GetDeviceFeature(NVNdevice const*a0);
+    static s32 GetCounterType(nn::gfx::QueryTarget a0);
+    s32 GetDeviceFeature(NVNdevice const*a0);
     s64 ConvertToNvnMemoryPoolBuilder(NVNmemoryPoolBuilder *a0, nn::gfx::MemoryPoolInfo const&a1);
     s64 ConvertToNvnTextureBuilder(NVNtextureBuilder *a0, nn::gfx::TextureInfo const&a1);
     s64 ConvertToNvnSamplerBuilder(NVNsamplerBuilder *a0, nn::gfx::SamplerInfo const&a1);
     s64 GetFirstScanBufferIndex();
     s64 InitializeNvnWindow(NVNwindow *a0, NVNwindowBuilder *a1, void *a2);
-    static s64 SetPackagedTextureDataImpl(NVNtextureBuilder *a0, nn::gfx::detail::MemoryPoolImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >*a1, long a2, unsigned long a3);
+    static s64 SetPackagedTextureDataImpl(NVNtextureBuilder *a0, nn::gfx::detail::MemoryPoolImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >*a1, s64 a2, u64 a3);
     s64 SetTextureViewFormat(NVNtextureView *a0, NVNformat a1, NVNtexture const*a2);
 };
 } } }
@@ -532,7 +532,7 @@ public:
     s32 m_bufferCount; ///< 0x198
     u8 m_unk19c[4]; ///< 0x19C
 
-    s64 GetScanBufferViews(long *a0, int a3);
+    s64 GetScanBufferViews(s64 *a0, s32 a3);
 };
 } } }
 SIZE_ASSERT(nn::gfx::detail::SwapChainImpl, 416);

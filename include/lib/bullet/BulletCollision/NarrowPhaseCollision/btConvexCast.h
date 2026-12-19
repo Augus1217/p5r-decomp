@@ -28,7 +28,7 @@ public:
     public:
         // layout unknown: no IDB struct
         ~CastResult();
-        void DebugDraw(float a0);
+        void DebugDraw(f32 a0);
         void drawCoordSystem(btTransform const&a0);
     };
     ~btConvexCast();
@@ -38,7 +38,7 @@ class btContinuousConvexCollision
 {
 public:
     // layout unknown: no IDB struct
-    s64 calcTimeOfImpact(btTransform const&a0, btTransform const&a1, btTransform const&a2, btTransform const&a3, btConvexCast::CastResult &a4);
+    s32 calcTimeOfImpact(btTransform const&a0, btTransform const&a1, btTransform const&a2, btTransform const&a3, btConvexCast::CastResult &a4);
 };
 
 /// Size 0x40.
@@ -132,7 +132,7 @@ OFFSET_ASSERT(bulletGjkResult, unkbc, 188);
 /// Size 0x28.
 typedef struct needleResourceTable_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 bias; ///< 0x0
     f32 weight; ///< 0x4
     s64 pEntries; ///< 0x8
     s64 pAllocator; ///< 0x10
@@ -140,7 +140,7 @@ typedef struct needleResourceTable_tag
     s64 pPool; ///< 0x20
 } needleResourceTable;
 SIZE_ASSERT(needleResourceTable, 40);
-OFFSET_ASSERT(needleResourceTable, unk0, 0);
+OFFSET_ASSERT(needleResourceTable, bias, 0);
 OFFSET_ASSERT(needleResourceTable, weight, 4);
 OFFSET_ASSERT(needleResourceTable, pEntries, 8);
 OFFSET_ASSERT(needleResourceTable, pAllocator, 16);

@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/DateTime.h"
+#include "lib/nex/StationURL.h"
 
 namespace nn { namespace nex { 
 /// Size 0x520.
@@ -35,7 +37,7 @@ public:
     s64 m_hostBufferSize; ///< 0x128
     s64 m_pOutput; ///< 0x130
     s64 m_callContext; ///< 0x138
-    u8 m_unk140[4]; ///< 0x140
+    u32 m_isInitialized; ///< 0x140
     u8 m_isRunning; ///< 0x144
     u8 m_unk145[3]; ///< 0x145
     s64 m_loginState; ///< 0x148
@@ -71,18 +73,20 @@ public:
     s32 m_resultCode; ///< 0x2A0
     u8 m_unk2a4[20]; ///< 0x2A4
     s64 m_dataBuffer; ///< 0x2B8
-    u8 m_unk2c0[4]; ///< 0x2C0
+    u32 m_isDone; ///< 0x2C0
     u8 m_isCanceled; ///< 0x2C4
     u8 m_unk2c5[43]; ///< 0x2C5
     s64 m_pBackEndServices; ///< 0x2F0
-    u8 m_unk2f8[112]; ///< 0x2F8
+    nn::nex::StationURL m_stationUrl; ///< 0x2F8
     s64 m_connectionData; ///< 0x368
     u8 m_isValid; ///< 0x370
-    u8 m_unk371[119]; ///< 0x371
+    u8 m_unk371[7]; ///< 0x371
+    nn::nex::StationURL m_remoteStationUrl; ///< 0x378
     s64 m_pendingList; ///< 0x3E8
     s64 m_pendingListTail; ///< 0x3F0
     s64 m_pFirstPending; ///< 0x3F8
-    u8 m_unk400[120]; ///< 0x400
+    nn::nex::StationURL m_hostStationUrl; ///< 0x400
+    nn::nex::DateTime m_timestamp; ///< 0x470
     s64 m_pResultOut; ///< 0x478
     s64 m_pErrorMessage; ///< 0x480
     s64 m_pContextObject; ///< 0x488
@@ -100,7 +104,7 @@ public:
     s64 m_cancelHandler; ///< 0x510
     s64 m_completeHandler; ///< 0x518
 
-    JobBackEndServicesLogin(unsigned int a0, nn::nex::BackEndServices *a1, nn::nex::qResult *a2, nn::nex::String const&a3, char const*a4, char const*a5, unsigned short a6, char const*a7, nn::nex::Credentials **a8, nn::nex::String *a9, nn::nex::AnyObjectHolder<nn::nex::Data, nn::nex::String>*a10, int a11, nn::nex::StreamManager * (*a12)(), unsigned int (*a13)(bool), unsigned short (*a14)(bool));
+    JobBackEndServicesLogin(u32 a0, nn::nex::BackEndServices *a1, nn::nex::qResult *a2, nn::nex::String const&a3, char const*a4, char const*a5, u16 a6, char const*a7, nn::nex::Credentials **a8, nn::nex::String *a9, nn::nex::AnyObjectHolder<nn::nex::Data, nn::nex::String>*a10, s32 a11, nn::nex::StreamManager * (*a12)(), u32 (*a13)(bool), u16 (*a14)(bool));
     s64 ValidateArguments();
     ~JobBackEndServicesLogin();
     s64 ConnectToAuthenticationService();
@@ -147,7 +151,7 @@ OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_pHostBuffer, 288);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_hostBufferSize, 296);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_pOutput, 304);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_callContext, 312);
-OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_unk140, 320);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_isInitialized, 320);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_isRunning, 324);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_unk145, 325);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_loginState, 328);
@@ -183,18 +187,20 @@ OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_pServerConfig, 664);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_resultCode, 672);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_unk2a4, 676);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_dataBuffer, 696);
-OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_unk2c0, 704);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_isDone, 704);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_isCanceled, 708);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_unk2c5, 709);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_pBackEndServices, 752);
-OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_unk2f8, 760);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_stationUrl, 760);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_connectionData, 872);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_isValid, 880);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_unk371, 881);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_remoteStationUrl, 888);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_pendingList, 1000);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_pendingListTail, 1008);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_pFirstPending, 1016);
-OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_unk400, 1024);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_hostStationUrl, 1024);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_timestamp, 1136);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_pResultOut, 1144);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_pErrorMessage, 1152);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogin, m_pContextObject, 1160);

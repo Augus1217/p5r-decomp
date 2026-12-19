@@ -30,7 +30,7 @@ struct btlUnitList_fields
     s32 m_Flags; ///< 0x2C
     u8 m_unk38[16]; ///< 0x30
     s64 m_pRecordList; ///< 0x40
-    u8 m_unk50[8]; ///< 0x48
+    s64 m_Entry; ///< 0x48
     s64 m_pLast; ///< 0x50
     s32 m_RecordNum; ///< 0x58
     u8 m_unk64[12]; ///< 0x5C
@@ -53,7 +53,7 @@ OFFSET_ASSERT(btlUnitList_fields, m_unk32, 42);
 OFFSET_ASSERT(btlUnitList_fields, m_Flags, 44);
 OFFSET_ASSERT(btlUnitList_fields, m_unk38, 48);
 OFFSET_ASSERT(btlUnitList_fields, m_pRecordList, 64);
-OFFSET_ASSERT(btlUnitList_fields, m_unk50, 72);
+OFFSET_ASSERT(btlUnitList_fields, m_Entry, 72);
 OFFSET_ASSERT(btlUnitList_fields, m_pLast, 80);
 OFFSET_ASSERT(btlUnitList_fields, m_RecordNum, 88);
 OFFSET_ASSERT(btlUnitList_fields, m_unk64, 92);

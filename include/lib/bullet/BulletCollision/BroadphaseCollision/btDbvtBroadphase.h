@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/BroadphaseAabbTester.h"
+#include "lib/bullet/BulletCollision/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver.h"
 
 /// Size 0x10.
 typedef struct bltDbvtAabbCallback_tag
@@ -36,11 +38,15 @@ OFFSET_ASSERT(bltDbvtBoundsMin, minCoord, 8);
 /// Size 0x28.
 typedef struct bltDbvtBoundsQuery_tag
 {
-    u8 unk0[36]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    gameVec3Ref center; ///< 0x8
+    u8 unk18[12]; ///< 0x18
     f32 radius; ///< 0x24
 } bltDbvtBoundsQuery;
 SIZE_ASSERT(bltDbvtBoundsQuery, 40);
 OFFSET_ASSERT(bltDbvtBoundsQuery, unk0, 0);
+OFFSET_ASSERT(bltDbvtBoundsQuery, center, 8);
+OFFSET_ASSERT(bltDbvtBoundsQuery, unk18, 24);
 OFFSET_ASSERT(bltDbvtBoundsQuery, radius, 36);
 
 /// Size 0x10.
@@ -68,7 +74,8 @@ public:
     s64 m_pPrealloc; ///< 0x48
     u8 m_unk50[12]; ///< 0x50
     s32 m_numProxies; ///< 0x5C
-    u8 m_unk60[56]; ///< 0x60
+    u8 m_unk60[40]; ///< 0x60
+    s64 field_88[2]; ///< 0x88
     s64 m_pCache; ///< 0x98
     s64 m_pDispatcher; ///< 0xA0
     u8 m_unka8[4]; ///< 0xA8
@@ -112,6 +119,7 @@ OFFSET_ASSERT(bltDbvtBroadphase, m_pPrealloc, 72);
 OFFSET_ASSERT(bltDbvtBroadphase, m_unk50, 80);
 OFFSET_ASSERT(bltDbvtBroadphase, m_numProxies, 92);
 OFFSET_ASSERT(bltDbvtBroadphase, m_unk60, 96);
+OFFSET_ASSERT(bltDbvtBroadphase, field_88, 136);
 OFFSET_ASSERT(bltDbvtBroadphase, m_pCache, 152);
 OFFSET_ASSERT(bltDbvtBroadphase, m_pDispatcher, 160);
 OFFSET_ASSERT(bltDbvtBroadphase, m_unka8, 168);
@@ -136,7 +144,8 @@ OFFSET_ASSERT(bltDbvtBroadphase, m_unkdf, 223);
 typedef struct bltDbvtBroadphaseData_tag
 {
     s64 pVtbl; ///< 0x0
-    u8 unk8[128]; ///< 0x8
+    btDbvt dynamicSet; ///< 0x8
+    btDbvt fixedSet; ///< 0x48
     s64 pRoot; ///< 0x88
     s64 pFree; ///< 0x90
     s64 pLeaves; ///< 0x98
@@ -154,7 +163,8 @@ typedef struct bltDbvtBroadphaseData_tag
 } bltDbvtBroadphaseData;
 SIZE_ASSERT(bltDbvtBroadphaseData, 224);
 OFFSET_ASSERT(bltDbvtBroadphaseData, pVtbl, 0);
-OFFSET_ASSERT(bltDbvtBroadphaseData, unk8, 8);
+OFFSET_ASSERT(bltDbvtBroadphaseData, dynamicSet, 8);
+OFFSET_ASSERT(bltDbvtBroadphaseData, fixedSet, 72);
 OFFSET_ASSERT(bltDbvtBroadphaseData, pRoot, 136);
 OFFSET_ASSERT(bltDbvtBroadphaseData, pFree, 144);
 OFFSET_ASSERT(bltDbvtBroadphaseData, pLeaves, 152);
@@ -174,7 +184,9 @@ OFFSET_ASSERT(bltDbvtBroadphaseData, unkdd, 221);
 typedef struct bltDbvtBroadphaseInstance_tag
 {
     s64 pVtbl; ///< 0x0
-    u8 unk8[152]; ///< 0x8
+    gameDynamicTree dynamicTree; ///< 0x8
+    gameDynamicTree fixedTree; ///< 0x48
+    u8 unk88[24]; ///< 0x88
     s64 pPairCache; ///< 0xA0
     u8 unka8[52]; ///< 0xA8
     u8 ownsPairCache; ///< 0xDC
@@ -182,7 +194,9 @@ typedef struct bltDbvtBroadphaseInstance_tag
 } bltDbvtBroadphaseInstance;
 SIZE_ASSERT(bltDbvtBroadphaseInstance, 224);
 OFFSET_ASSERT(bltDbvtBroadphaseInstance, pVtbl, 0);
-OFFSET_ASSERT(bltDbvtBroadphaseInstance, unk8, 8);
+OFFSET_ASSERT(bltDbvtBroadphaseInstance, dynamicTree, 8);
+OFFSET_ASSERT(bltDbvtBroadphaseInstance, fixedTree, 72);
+OFFSET_ASSERT(bltDbvtBroadphaseInstance, unk88, 136);
 OFFSET_ASSERT(bltDbvtBroadphaseInstance, pPairCache, 160);
 OFFSET_ASSERT(bltDbvtBroadphaseInstance, unka8, 168);
 OFFSET_ASSERT(bltDbvtBroadphaseInstance, ownsPairCache, 220);
@@ -195,7 +209,8 @@ typedef struct bltDbvtBroadphaseState_tag
     s64 pDbvt; ///< 0x8
     u8 unk10[56]; ///< 0x10
     s64 pDbvtAlt; ///< 0x48
-    u8 unk50[88]; ///< 0x50
+    u8 unk50[56]; ///< 0x50
+    s64 stageRoots[4]; ///< 0x88
     f32 aabbMargin; ///< 0xA8
     s32 stepCount; ///< 0xAC
     u8 unkb0[20]; ///< 0xB0
@@ -212,6 +227,7 @@ OFFSET_ASSERT(bltDbvtBroadphaseState, pDbvt, 8);
 OFFSET_ASSERT(bltDbvtBroadphaseState, unk10, 16);
 OFFSET_ASSERT(bltDbvtBroadphaseState, pDbvtAlt, 72);
 OFFSET_ASSERT(bltDbvtBroadphaseState, unk50, 80);
+OFFSET_ASSERT(bltDbvtBroadphaseState, stageRoots, 136);
 OFFSET_ASSERT(bltDbvtBroadphaseState, aabbMargin, 168);
 OFFSET_ASSERT(bltDbvtBroadphaseState, stepCount, 172);
 OFFSET_ASSERT(bltDbvtBroadphaseState, unkb0, 176);
@@ -298,7 +314,7 @@ public:
 
     virtual ~btDbvtBroadphase();
     btDbvtBroadphase(btOverlappingPairCache *a0);
-    s64 createProxy(btVector3 const&a0, btVector3 const&a1, int a2, void *a3, short a4, short a5, btDispatcher *a6, void *a7);
+    s64 createProxy(btVector3 const&a0, btVector3 const&a1, s32 a2, void *a3, s16 a4, s16 a5, btDispatcher *a6, void *a7);
     s64 destroyProxy(btBroadphaseProxy *a0, btDispatcher *a1);
     void getAabb(btBroadphaseProxy *a0, btVector3 &a1, btVector3 &a2) const;
     void rayTest(btVector3 const&a0, btVector3 const&a1, btBroadphaseRayCallback &a2, btVector3 const&a3, btVector3 const&a4);
@@ -366,7 +382,8 @@ typedef struct gameSimState_tag
     s64 dbvtDynamic; ///< 0x48
     u8 unk50[12]; ///< 0x50
     s32 timerReload; ///< 0x5C
-    u8 unk60[56]; ///< 0x60
+    u8 unk60[40]; ///< 0x60
+    s64 pHandles[2]; ///< 0x88
     s64 pNode; ///< 0x98
     s64 pImpl; ///< 0xA0
     u8 unka8[4]; ///< 0xA8
@@ -395,6 +412,7 @@ OFFSET_ASSERT(gameSimState, dbvtDynamic, 72);
 OFFSET_ASSERT(gameSimState, unk50, 80);
 OFFSET_ASSERT(gameSimState, timerReload, 92);
 OFFSET_ASSERT(gameSimState, unk60, 96);
+OFFSET_ASSERT(gameSimState, pHandles, 136);
 OFFSET_ASSERT(gameSimState, pNode, 152);
 OFFSET_ASSERT(gameSimState, pImpl, 160);
 OFFSET_ASSERT(gameSimState, unka8, 168);
@@ -424,13 +442,17 @@ OFFSET_ASSERT(gameTreeCallback, pVtbl, 0);
 /// Size 0x30.
 typedef struct gameTreeWalkState_tag
 {
-    u8 unk0[36]; ///< 0x0
+    void *pEntries; ///< 0x0
+    u8 isInit; ///< 0x8
+    u8 unk9[27]; ///< 0x9
     s32 count; ///< 0x24
     s32 capacity; ///< 0x28
     u8 unk2c[4]; ///< 0x2C
 } gameTreeWalkState;
 SIZE_ASSERT(gameTreeWalkState, 48);
-OFFSET_ASSERT(gameTreeWalkState, unk0, 0);
+OFFSET_ASSERT(gameTreeWalkState, pEntries, 0);
+OFFSET_ASSERT(gameTreeWalkState, isInit, 8);
+OFFSET_ASSERT(gameTreeWalkState, unk9, 9);
 OFFSET_ASSERT(gameTreeWalkState, count, 36);
 OFFSET_ASSERT(gameTreeWalkState, capacity, 40);
 OFFSET_ASSERT(gameTreeWalkState, unk2c, 44);

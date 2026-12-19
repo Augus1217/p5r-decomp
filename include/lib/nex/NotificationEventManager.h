@@ -40,8 +40,8 @@ public:
     s64 Clone() const;
     s64 RegisterNotificationEventHandler(nn::nex::NotificationEventHandler *a0);
     s64 UnregisterNotificationEventHandler(nn::nex::NotificationEventHandler *a0);
-    s64 ProcessNotificationEvent(unsigned long a0, unsigned int a1, nn::nex::NotificationEvent const&a2);
-    s64 IsEventValid(nn::nex::NotificationEvent const&a0);
+    s64 ProcessNotificationEvent(u64 a0, u32 a1, nn::nex::NotificationEvent const&a2);
+    s32 IsEventValid(nn::nex::NotificationEvent const&a0);
 };
 } }
 SIZE_ASSERT(nn::nex::NotificationEventManager, 208);

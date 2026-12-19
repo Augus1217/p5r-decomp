@@ -17,8 +17,8 @@ public:
     s64 Clean();
     Relay();
     ~Relay();
-    s64 HasRelay(nn::nex::InetAddress const*a0, nn::nex::InetAddress const*a1);
-    u64 RelayMessage(nn::nex::Buffer *a0, nn::nex::InetAddress const*a1, unsigned short a2);
+    s32 HasRelay(nn::nex::InetAddress const*a0, nn::nex::InetAddress const*a1);
+    u64 RelayMessage(nn::nex::Buffer *a0, nn::nex::InetAddress const*a1, u16 a2);
 };
 } }
 SIZE_ASSERT(nn::nex::Relay, 24);

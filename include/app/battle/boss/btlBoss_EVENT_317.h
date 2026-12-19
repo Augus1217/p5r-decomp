@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { namespace boss { 
 /// Size 0x8.
@@ -11,13 +11,13 @@ class EVENT_317 : public btl::Boss
 public:
     virtual ~EVENT_317();
     virtual void Initialize(btl::Package *a0);
-    virtual bool IsChangeSkillExtensionAnimation(btl::Package *pkg, void *spAction, unsigned short skillId);
-    virtual s64 Setup(long a0, btlBossInvisibleRequest *a1, unsigned int a2);
+    virtual bool IsChangeSkillExtensionAnimation(btl::Package *pkg, void *spAction, u16 skillId);
+    virtual s64 Setup(s64 a0, btlBossInvisibleRequest *a1, u32 a2);
     virtual void PhaseBeginning(btl::Package *a0);
-    void ActionPrepare(long a0, btlBossActionPrepare *a1);
+    void ActionPrepare(s64 a0, btlBossActionPrepare *a1);
     s64 ActionAIStart(btlBossPackageCamera *a0, btl::CameraController *a1);
     s64 ActionFinish(btl::Package *pkg, btlBossOrder *order);
-    bool ActionReinforcement(long a0, btlBossActionData *a1);
+    bool ActionReinforcement(s64 a0, btlBossActionData *a1);
     void ActionEndTurn(btl::Package *a0);
     bool IsOwnEnemy(btl::Package *pkg);
     void CreateCutscene(btlBossPackageActions *pkg);

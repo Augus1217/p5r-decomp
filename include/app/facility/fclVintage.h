@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/camp/cmpDrawBuffers.h"
 
 /// Size 0x928.
 typedef struct fclShopArcanaDrawWork_tag
@@ -101,12 +102,15 @@ typedef struct fclVintageShopDrawState_tag
     u8 unk14[4]; ///< 0x14
     f32 scrollX; ///< 0x18
     f32 scrollY; ///< 0x1C
-    u8 unk20[188]; ///< 0x20
+    cmpDrawQuadParamSet drawQuad; ///< 0x20
+    u8 unkb8[36]; ///< 0xB8
     s32 unkdc; ///< 0xDC
     f32 unke0; ///< 0xE0
     u8 unke4[8]; ///< 0xE4
     s32 phase; ///< 0xEC
-    u8 unkf0[2184]; ///< 0xF0
+    u8 unkf0[148]; ///< 0xF0
+    f32 scrollTarget; ///< 0x184
+    u8 unk188[2032]; ///< 0x188
     s32 step; ///< 0x978
 } fclVintageShopDrawState;
 SIZE_ASSERT(fclVintageShopDrawState, 2428);
@@ -120,12 +124,15 @@ OFFSET_ASSERT(fclVintageShopDrawState, unk12, 18);
 OFFSET_ASSERT(fclVintageShopDrawState, unk14, 20);
 OFFSET_ASSERT(fclVintageShopDrawState, scrollX, 24);
 OFFSET_ASSERT(fclVintageShopDrawState, scrollY, 28);
-OFFSET_ASSERT(fclVintageShopDrawState, unk20, 32);
+OFFSET_ASSERT(fclVintageShopDrawState, drawQuad, 32);
+OFFSET_ASSERT(fclVintageShopDrawState, unkb8, 184);
 OFFSET_ASSERT(fclVintageShopDrawState, unkdc, 220);
 OFFSET_ASSERT(fclVintageShopDrawState, unke0, 224);
 OFFSET_ASSERT(fclVintageShopDrawState, unke4, 228);
 OFFSET_ASSERT(fclVintageShopDrawState, phase, 236);
 OFFSET_ASSERT(fclVintageShopDrawState, unkf0, 240);
+OFFSET_ASSERT(fclVintageShopDrawState, scrollTarget, 388);
+OFFSET_ASSERT(fclVintageShopDrawState, unk188, 392);
 OFFSET_ASSERT(fclVintageShopDrawState, step, 2424);
 
 /// Size 0x980.
@@ -171,7 +178,7 @@ OFFSET_ASSERT(fclVintageShopDrawWork, unk97c, 2428);
 /// Size 0xF2C.
 typedef struct fclVintageShopItemListWork_tag
 {
-    u8 unk0[2468]; ///< 0x0
+    s16 itemList[1234]; ///< 0x0
     s16 itemId; ///< 0x9A4
     u8 unk9a6[2]; ///< 0x9A6
     s32 totalPrice; ///< 0x9A8
@@ -186,7 +193,7 @@ typedef struct fclVintageShopItemListWork_tag
     u8 pad_f2a[2]; ///< 0xF2A
 } fclVintageShopItemListWork;
 SIZE_ASSERT(fclVintageShopItemListWork, 3884);
-OFFSET_ASSERT(fclVintageShopItemListWork, unk0, 0);
+OFFSET_ASSERT(fclVintageShopItemListWork, itemList, 0);
 OFFSET_ASSERT(fclVintageShopItemListWork, itemId, 2468);
 OFFSET_ASSERT(fclVintageShopItemListWork, unk9a6, 2470);
 OFFSET_ASSERT(fclVintageShopItemListWork, totalPrice, 2472);
@@ -224,21 +231,35 @@ OFFSET_ASSERT(fclVintageShopNumSelectPanel, posY, 4524);
 /// Size 0x10C8.
 typedef struct fclVintageShopParticleWork_tag
 {
-    u8 unk0[4256]; ///< 0x0
+    u8 unk0[4116]; ///< 0x0
+    f32 posZ; ///< 0x1014
+    u8 unk1018[128]; ///< 0x1018
+    f32 speedFactor; ///< 0x1098
+    s32 timer; ///< 0x109C
     s32 lifetime; ///< 0x10A0
     u8 unk10a4[4]; ///< 0x10A4
     s32 maxDist; ///< 0x10A8
-    u8 unk10ac[16]; ///< 0x10AC
+    f32 spawnMinX; ///< 0x10AC
+    f32 field_10b0; ///< 0x10B0
+    f32 spawnMinY; ///< 0x10B4
+    f32 field_10b8; ///< 0x10B8
     s32 baseSize; ///< 0x10BC
     u8 unk10c0[4]; ///< 0x10C0
     s32 speed; ///< 0x10C4
 } fclVintageShopParticleWork;
 SIZE_ASSERT(fclVintageShopParticleWork, 4296);
 OFFSET_ASSERT(fclVintageShopParticleWork, unk0, 0);
+OFFSET_ASSERT(fclVintageShopParticleWork, posZ, 4116);
+OFFSET_ASSERT(fclVintageShopParticleWork, unk1018, 4120);
+OFFSET_ASSERT(fclVintageShopParticleWork, speedFactor, 4248);
+OFFSET_ASSERT(fclVintageShopParticleWork, timer, 4252);
 OFFSET_ASSERT(fclVintageShopParticleWork, lifetime, 4256);
 OFFSET_ASSERT(fclVintageShopParticleWork, unk10a4, 4260);
 OFFSET_ASSERT(fclVintageShopParticleWork, maxDist, 4264);
-OFFSET_ASSERT(fclVintageShopParticleWork, unk10ac, 4268);
+OFFSET_ASSERT(fclVintageShopParticleWork, spawnMinX, 4268);
+OFFSET_ASSERT(fclVintageShopParticleWork, field_10b0, 4272);
+OFFSET_ASSERT(fclVintageShopParticleWork, spawnMinY, 4276);
+OFFSET_ASSERT(fclVintageShopParticleWork, field_10b8, 4280);
 OFFSET_ASSERT(fclVintageShopParticleWork, baseSize, 4284);
 OFFSET_ASSERT(fclVintageShopParticleWork, unk10c0, 4288);
 OFFSET_ASSERT(fclVintageShopParticleWork, speed, 4292);
@@ -422,18 +443,18 @@ f32 fclShopArcanaDraw(fclShopArcanaWork *a0, fclShopArcanaDrawWork *a1, u8 a2);
 s64 fclVintageShopUpdate(gfdTask *a1);
 s64 fclVintageShopEnd(gfdTask *a0);
 s64 fclVintageShopStart(void);
-s64 fclVintageShopGetResult(void);
+s32 fclVintageShopGetResult(void);
 s64 fclVintageShopGetSellNum(void);
-s64 fclVintageShopBuildItemList(fclVintageShopItemListWork *a0);
+s32 fclVintageShopBuildItemList(fclVintageShopItemListWork *a0);
 s64 fclVintageShopAkumaTaskUpdate(gfdTask *a1);
 s64 fclVintageShopRelease(gfdTask *a0);
 s64 fclVintageShopDrawMain(s64 a0, fclVintageShopDrawWork *a1);
-s64 fclVintageShopAnimUpdate(fclPsTitleAnimWork *a0);
+s32 fclVintageShopAnimUpdate(fclPsTitleAnimWork *a0);
 void fclVintageShopGetSlotOffset(fclVintageShopDrawState *a0, s32 a1, char a2, fclVintageShopQuadOffset *a3);
 void fclVintageShopDrawFrame(fclVintageShopDrawState *a0, fclVintageShopDrawParam *a1, u32 a2, s32 a3);
-s64 fclVintageShopDrawNameLabel(s64 a1, f32 a1_, f32 a3, f32 a4);
+s64 fclVintageShopDrawNameLabel(s64 a1, f32 a2, f32 a3, f32 a4);
 void fclVintageShopDrawSlotList(fclVintageShopDrawState *a0, s32 a1);
-s64 fclVintageShopUpdateSlide(fclVintageShopSlideWork *a0);
+s32 fclVintageShopUpdateSlide(fclVintageShopSlideWork *a0);
 void fclVintageShopUpdateSlideLoop(fclVintageShopSlideLoopWork *a0);
 void fclVintageShopUpdateParticles(fclVintageShopParticleWork *a0);
 void fclVintageShopInitKeyHelp(void);

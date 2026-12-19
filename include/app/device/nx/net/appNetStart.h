@@ -41,11 +41,11 @@ public:
     f32 m_Speed; ///< 0xB4
 
     virtual ~appNetStart();
-    virtual s64 Start(int a0, appNetStartParam *a1);
+    virtual s64 Start(s32 a0, appNetStartParam *a1);
     virtual s64 IsReady();
     virtual s64 IsDone();
     virtual s64 Disconnect();
-    virtual s64 Setup(int a0, long a1, long a2, long a3, long a4, long a5);
+    virtual s64 Setup(s32 a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
     virtual s64 IsConnected();
     virtual s64 Connect();
     virtual s64 GetResult();
@@ -190,6 +190,6 @@ OFFSET_ASSERT(nxNetConnectTarget, holdSec, 180);
 extern "C" {
 s64 nxNetUpdateSession(nxNetConnectTarget *a0, s32 a1);
 s64 netRankingFinishRequest(needleLoadRequest *a0);
-s64 netRankingGetEntries(netRankingQuery *a0);
-s64 netRankingSubmitScore(netRankingSubmit *a0);
+s32 netRankingGetEntries(netRankingQuery *a0);
+s32 netRankingSubmitScore(netRankingSubmit *a0);
 }

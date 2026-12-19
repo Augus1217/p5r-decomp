@@ -12,7 +12,7 @@ public:
     u8 m_unk14[4]; ///< 0x14
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(void *a0, unsigned long a1);
+    virtual s64 SetBuffer(void *a0, u64 a1);
     virtual s64 GetValue();
     virtual u64 GetRecordSize();
     virtual bool HasEntry();
@@ -29,7 +29,8 @@ class appSaveBlockTableExtra
 {
 public:
     s32 m_unk8; ///< 0x8
-    u8 m_unkc[1556]; ///< 0xC
+    u8 m_unkc[4]; ///< 0xC
+    s64 field_10[194]; ///< 0x10
     s64 m_pNext; ///< 0x620
     s64 m_pPrev; ///< 0x628
     s32 m_unk630; ///< 0x630
@@ -235,14 +236,15 @@ public:
     virtual s64 dtor_del();
     virtual s64 Reset();
     virtual u64 GetCount();
-    virtual s64 GetEntry(long a0);
-    virtual s64 FindEntry(long a0);
+    virtual s64 GetEntry(s64 a0);
+    virtual s64 FindEntry(s64 a0);
     appSaveBlockTableExtra();
     ~appSaveBlockTableExtra();
 };
 SIZE_ASSERT(appSaveBlockTableExtra, 3896);
 OFFSET_ASSERT(appSaveBlockTableExtra, m_unk8, 8);
 OFFSET_ASSERT(appSaveBlockTableExtra, m_unkc, 12);
+OFFSET_ASSERT(appSaveBlockTableExtra, field_10, 16);
 OFFSET_ASSERT(appSaveBlockTableExtra, m_pNext, 1568);
 OFFSET_ASSERT(appSaveBlockTableExtra, m_pPrev, 1576);
 OFFSET_ASSERT(appSaveBlockTableExtra, m_unk630, 1584);
@@ -637,7 +639,7 @@ public:
     u8 m_unk464[4]; ///< 0x464
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(void *a0, unsigned long a1);
+    virtual s64 SetBuffer(void *a0, u64 a1);
     virtual s64 GetValue();
     virtual u64 GetSize();
     virtual bool Store();

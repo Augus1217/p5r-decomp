@@ -12,7 +12,7 @@ public:
     u8 m_unk14[4]; ///< 0x14
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(void *a0, unsigned long a1);
+    virtual s64 SetBuffer(void *a0, u64 a1);
     virtual s64 GetValue();
     virtual u64 GetSize();
     virtual bool IsValid();
@@ -62,6 +62,6 @@ OFFSET_ASSERT(appTitleKeyRight, pKey, 0);
 
 extern "C" {
 s64 appDeviceCompareTitleKey(appTitleKeyLeft *a0, appTitleKeyRight *a1);
-s64 appSaveDataGetSystemVersion(s64 a1, s64 a1_);
+s32 appSaveDataGetSystemVersion(s64 a1, s64 a2);
 s64 appSaveDataGetSystemSizeByVersion(s64 a1);
 }

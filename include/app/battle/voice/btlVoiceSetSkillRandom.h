@@ -10,10 +10,10 @@ class btlVoiceSetSkillRandom : public btlMsgDispatcher
 public:
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
     ~btlVoiceSetSkillRandom();
-    void PlayBattleStart(long a0, btl::Package *a1);
+    void PlayBattleStart(s64 a0, btl::Package *a1);
     void PlayAttack(btl::Package *a0);
-    void PlaySkillUse(btl::Package *a0, short a1);
-    s64 PlaySkillUseFlagged(long a0, long a1, char a2);
+    void PlaySkillUse(btl::Package *a0, s16 a1);
+    s64 PlaySkillUseFlagged(s64 a0, s64 a1, char a2);
     void PlayHit(btl::Package *a0);
     void PlayHitHeavy(btl::Package *a0);
     virtual void OnReset();

@@ -2,18 +2,14 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { namespace boss { 
 /// Size 0xF0.
 class COUNCIL0 : public btl::Boss
 {
 public:
-    s64 m_BaseState; ///< 0x8
-    s64 m_BaseFlags; ///< 0x10
-    btl::boss::COUNCIL0_18_t *m_pBaseList; ///< 0x18
-    s64 m_BaseCountA; ///< 0x20
+    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
     s64 m_BaseCountB; ///< 0x28
     s32 m_BasePhase; ///< 0x30
     u8 m_BasePad[4]; ///< 0x34
@@ -22,8 +18,8 @@ public:
     btl::boss::COUNCIL0_48_t *m_pCameraAnimNext; ///< 0x48
     s64 m_pCameraAnim; ///< 0x50
     u8 m_PanelLayer[8]; ///< 0x58
-    s64 m_pPakFilePrimary; ///< 0x60
-    s64 m_pPakFileSecondary; ///< 0x68
+    soundWidgetPakFile *m_pPakFilePrimary; ///< 0x60
+    soundWidgetPakFile *m_pPakFileSecondary; ///< 0x68
     s64 m_CameraWorkA; ///< 0x70
     s64 m_CameraWorkB; ///< 0x78
     btl::boss::COUNCIL0_80_t *m_pCameraWork; ///< 0x80
@@ -46,43 +42,40 @@ public:
 
     virtual ~COUNCIL0();
     virtual void Initialize(btl::Package *a0);
-    virtual s64 IsPersonaPreparationAppearance(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
-    virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, unsigned short a4);
+    virtual s64 IsPersonaPreparationAppearance(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
     virtual s64 GetBossFlag();
-    virtual bool IsOwnEnemy(btlBossCouncil0SceneRequest *a0);
     virtual s64 GetHelperPosition(btlBossCouncil0Position *a0, btlBossCouncil0PositionTarget *a1);
     void Load(btl::Package *a0, char a1);
     bool IsReady();
     gfw::Node *CreateFormationFilename(btl::Package *a0);
-    s64 SortOrder(long a0, btlBossUnitList *a1);
+    s64 SortOrder(s64 a0, btlBossUnitList *a1);
     virtual void PhaseBeginning(btl::Package *a0);
     s64 PhaseBeginning();
     s64 Update(btlBossCouncil0ResrcRequest *a0);
     virtual s64 ActionStandby(btl::Package *a0, btl::Action *a1);
-    void Update(long delta, btlBossCouncil0StateTarget *a1);
+    void Update(s64 delta, btlBossCouncil0StateTarget *a1);
     void ActionEndTurn(btl::Package *a0, gfw::SmartPointer<> *a1);
     s64 TryActionEndTurn(btlBossCouncil0InterruptRequest *a0, btlBossCouncil0InterruptFlags *a1);
-    s64 IsSwitchToChantSkillExtensionAnimation(long a0, btlBossCouncil0ChantArg *a1, unsigned short a2);
-    s64 IsChangeSkillExtensionAnimation(long a0, btlBossCouncil0ChangeArg *a1, unsigned short a2);
-    s64 ChangeSkillExtensionAnimation(long a0, btlBossCouncil0ChangeAnimArg *a1, short a2);
-    long double GetSkillShotTiming(long a0, btlBossCouncil0ShotTimingArg *a1, unsigned short a2);
+    s64 IsSwitchToChantSkillExtensionAnimation(s64 a0, btlBossCouncil0ChantArg *a1, u16 a2);
+    s64 IsChangeSkillExtensionAnimation(s64 a0, btlBossCouncil0ChangeArg *a1, u16 a2);
+    s64 ChangeSkillExtensionAnimation(s64 a0, btlBossCouncil0ChangeAnimArg *a1, s16 a2);
+    long double GetSkillShotTiming(s64 a0, btlBossCouncil0ShotTimingArg *a1, u16 a2);
     bool Update(btlBossCouncil0AffectRequest *a0);
-    s64 CalculateCamera(btl::Package *a0, btlBossCouncil0CameraArg *a3, int a4, float a5);
+    s64 CalculateCamera(btl::Package *a0, btlBossCouncil0CameraArg *a3, s32 a4, f32 a5);
     s64 Start(btlBossCouncil0CylinderRequest *a0);
     s64 GetEnemyScale(btlBossCouncil0CylinderShape *a0, btlBossCouncil0CylinderAnim *a3);
-    bool IsLookingTargetOnCommandview(long a0, btlBossCouncil0LookTargetRequest *a1);
-    bool SkillLookTarget(long a0, btlBossCouncil0TargetRequest *a1);
+    bool IsLookingTargetOnCommandview(s64 a0, btlBossCouncil0LookTargetRequest *a1);
+    bool SkillLookTarget(s64 a0, btlBossCouncil0TargetRequest *a1);
     s64 PlayInfoSupportCommand(btlBossCouncil0CommandRequest *a0, btlBossCouncil0CommandTarget *a1);
     s64 IsPlayerUnitPair(btlBossCouncil0TargetRequest *a0, btlBossCouncil0TargetRequest *a1);
     void CreateCutscene(btlBossCOUNCIL0Cutscene *a0);
     void UpdatePackage(btl::Package *a0, btlBossCouncil0CameraUnit *a1);
+    bool IsOwnEnemy(btlBossCouncil0SceneRequest *a0);
 };
 } }
 SIZE_ASSERT(btl::boss::COUNCIL0, 240);
-OFFSET_ASSERT(btl::boss::COUNCIL0, m_BaseState, 8);
-OFFSET_ASSERT(btl::boss::COUNCIL0, m_BaseFlags, 16);
-OFFSET_ASSERT(btl::boss::COUNCIL0, m_pBaseList, 24);
-OFFSET_ASSERT(btl::boss::COUNCIL0, m_BaseCountA, 32);
+OFFSET_ASSERT(btl::boss::COUNCIL0, m_spSequenceAnimation, 8);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_BaseCountB, 40);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_BasePhase, 48);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_BasePad, 52);
@@ -112,18 +105,6 @@ OFFSET_ASSERT(btl::boss::COUNCIL0, m_pTextureActorNext, 216);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_pTextureActor, 224);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_VisibleRequest, 232);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_TailPad, 236);
-
-namespace btl { namespace boss { 
-/// Size 0x10.
-struct COUNCIL0_18_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 m_Value; ///< 0x8
-};
-} }
-SIZE_ASSERT(btl::boss::COUNCIL0_18_t, 16);
-OFFSET_ASSERT(btl::boss::COUNCIL0_18_t, unk0, 0);
-OFFSET_ASSERT(btl::boss::COUNCIL0_18_t, m_Value, 8);
 
 namespace btl { namespace boss { 
 /// Size 0x10.
@@ -203,7 +184,7 @@ class CameraEdit
 public:
     // layout unknown: no IDB struct
     s32 FiberEntry(void *a0);
-    s64 Execute(btl::Package *a0, float a1);
+    s64 Execute(btl::Package *a0, f32 a1);
 };
 } }
 

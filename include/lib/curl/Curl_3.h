@@ -17,11 +17,11 @@ OFFSET_ASSERT(MD5_context, state, 8);
 extern "C" {
 #endif
 s64 Curl_ssl_md5sum_init(void);
-u64 curl_sslVersionString(void *a1, u64 a1_);
-s64 Curl_ssl_set_opt(s64 a1, u32 a1_);
-s64 Curl_ssl_set_param(s64 a1, u32 a1_, s64 a3);
-s64 Curl_ssl_get_info(s64 a1, u32 a1_);
-s64 Curl_ssl_set_hook(s64 a1, u32 a1_);
+u64 curl_sslVersionString(void *a1, u64 a2);
+s64 Curl_ssl_set_opt(s64 a1, u32 a2);
+s64 Curl_ssl_set_param(s64 a1, u32 a2, s64 a3);
+s64 Curl_ssl_get_info(s64 a1, u32 a2);
+s64 Curl_ssl_set_hook(s64 a1, u32 a2);
 MD5_context *Curl_md5_init(MD5_context *ctx);
 void Curl_md5_update(MD5_context *ctx, const void *data, size_t len);
 #ifdef __cplusplus

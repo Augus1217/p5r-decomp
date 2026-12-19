@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 /// Size 0x80.
 struct btlBossActorBody_t
@@ -93,7 +93,7 @@ public:
     virtual s64 PhaseBeginning();
     virtual s64 NopReset();
     virtual s64 NopInit();
-    virtual s64 ActionAIStart(long a0, btlBossActionData *pArg);
+    virtual s64 ActionAIStart(s64 a0, btlBossActionData *pArg);
     virtual s64 ActionAIStartDefault();
     virtual s64 Update();
     virtual void OnPause();
@@ -102,7 +102,7 @@ public:
     virtual void OnEnter();
     virtual s64 ObjectCallIfFlag();
     virtual s64 NopStop();
-    virtual s64 CheckEnemy(long a0, btlBossActionData *a1);
+    virtual s64 CheckEnemy(s64 a0, btlBossActionData *a1);
     virtual s64 Finalize();
     virtual s64 ApplyStage();
     virtual s64 ActionStandby();
@@ -125,11 +125,11 @@ public:
     virtual s64 CreateSkillBEDEffectAndSEFilename();
     virtual s64 IsLookingTargetOnCommandview();
     virtual s64 NopClear();
-    virtual s64 TryTarget(long a0, btlAISelectAnchor *a1);
-    virtual bool IsTargetable(long a0, btlBossTargetBodyArg *a1, unsigned short a2);
-    virtual gfw::Fiber *WaitMotion(btlBossWaitArg *a0, btlBossActorArg *a1, short a2);
+    virtual s64 TryTarget(s64 a0, btlAISelectAnchor *a1);
+    virtual bool IsTargetable(s64 a0, btlBossTargetBodyArg *a1, u16 a2);
+    virtual gfw::Fiber *WaitMotion(btlBossWaitArg *a0, btlBossActorArg *a1, s16 a2);
     virtual s64 IsShowChantEffect();
-    virtual f32 GetHitValue(long a0, btlBossHitArg *a1, short a2);
+    virtual f32 GetHitValue(s64 a0, btlBossHitArg *a1, s16 a2);
     virtual s64 IsLoadExtension();
     virtual s64 NopTick();
     virtual s64 OnEnterNoop();
@@ -138,7 +138,7 @@ public:
     virtual s64 IsSpecialActionEnabled();
     virtual s64 GetKindNone();
     virtual s64 GetIndexNone();
-    virtual s64 AddEnemyFlag(long a0, btlBossFlagArg *a1, unsigned int a2);
+    virtual s64 AddEnemyFlag(s64 a0, btlBossFlagArg *a1, u32 a2);
     virtual s64 OnExitNoop();
     virtual s64 IsAvailable();
     virtual s64 GetInvalidId();

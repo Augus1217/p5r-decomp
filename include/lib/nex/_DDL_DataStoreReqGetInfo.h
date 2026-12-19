@@ -11,7 +11,8 @@ class _DDL_DataStoreReqGetInfo
 {
 public:
     s64 m_pVtbl; ///< 0x0
-    u8 m_unk8[8]; ///< 0x8
+    u8 m_flags; ///< 0x8
+    u8 m_unk9[7]; ///< 0x9
     s64 m_name; ///< 0x10
     s8 m_nameInline; ///< 0x18
     u8 m_unk19[15]; ///< 0x19
@@ -19,7 +20,9 @@ public:
     s64 m_nameCapacity; ///< 0x30
     s64 m_head; ///< 0x38
     s64 m_tail; ///< 0x40
-    u8 m_unk48[16]; ///< 0x48
+    u8 m_unk48[8]; ///< 0x48
+    s32 m_dataSize; ///< 0x50
+    u8 m_unk54[4]; ///< 0x54
     s64 m_data; ///< 0x58
     s64 m_dataEnd; ///< 0x60
 
@@ -30,7 +33,8 @@ public:
 } }
 SIZE_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, 104);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_pVtbl, 0);
-OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_flags, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_unk9, 9);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_name, 16);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_nameInline, 24);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_unk19, 25);
@@ -39,6 +43,8 @@ OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_nameCapacity, 48);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_head, 56);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_tail, 64);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_unk48, 72);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_dataSize, 80);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_unk54, 84);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_data, 88);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfo, m_dataEnd, 96);
 

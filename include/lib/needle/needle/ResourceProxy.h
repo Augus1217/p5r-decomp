@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nn/gfx/detail/BufferImpl.h"
+#include "lib/nn/gfx/detail/Nvn.h"
 
 namespace hh { namespace needle { 
 /// Size 0xC0.
@@ -259,13 +261,17 @@ OFFSET_ASSERT(needleFrameEndState, pOwner, 16);
 typedef struct needleGfxResource_tag
 {
     s64 vtable; ///< 0x0
-    u8 unk8[168]; ///< 0x8
+    u8 unk8[80]; ///< 0x8
+    nn::gfx::detail::BufferImpl<>buffer; ///< 0x58
+    u8 unka0[16]; ///< 0xA0
     s32 isOwned; ///< 0xB0
     u8 unkb4[4]; ///< 0xB4
 } needleGfxResource;
 SIZE_ASSERT(needleGfxResource, 184);
 OFFSET_ASSERT(needleGfxResource, vtable, 0);
 OFFSET_ASSERT(needleGfxResource, unk8, 8);
+OFFSET_ASSERT(needleGfxResource, buffer, 88);
+OFFSET_ASSERT(needleGfxResource, unka0, 160);
 OFFSET_ASSERT(needleGfxResource, isOwned, 176);
 OFFSET_ASSERT(needleGfxResource, unkb4, 180);
 
@@ -320,7 +326,7 @@ typedef struct needleResourceDesc_tag
     u8 accessFlags; ///< 0x24
     u8 unk25[3]; ///< 0x25
     s32 stride; ///< 0x28
-    u8 unk2c[4]; ///< 0x2C
+    char flagBytes[4]; ///< 0x2C
     s64 baseAddr; ///< 0x30
     s64 byteOffset; ///< 0x38
     u8 unk40[8]; ///< 0x40
@@ -335,7 +341,7 @@ OFFSET_ASSERT(needleResourceDesc, unk19, 25);
 OFFSET_ASSERT(needleResourceDesc, accessFlags, 36);
 OFFSET_ASSERT(needleResourceDesc, unk25, 37);
 OFFSET_ASSERT(needleResourceDesc, stride, 40);
-OFFSET_ASSERT(needleResourceDesc, unk2c, 44);
+OFFSET_ASSERT(needleResourceDesc, flagBytes, 44);
 OFFSET_ASSERT(needleResourceDesc, baseAddr, 48);
 OFFSET_ASSERT(needleResourceDesc, byteOffset, 56);
 OFFSET_ASSERT(needleResourceDesc, unk40, 64);
@@ -377,9 +383,13 @@ typedef struct needleResource_tag
     s64 pOwner; ///< 0xE8
     s64 pFreeNext; ///< 0xF0
     s64 pFreePrev; ///< 0xF8
-    u8 unk100[20]; ///< 0x100
+    u8 unk100[8]; ///< 0x100
+    s32 width; ///< 0x108
+    s32 height; ///< 0x10C
+    s32 depth; ///< 0x110
     s32 numMips; ///< 0x114
-    u8 unk118[8]; ///< 0x118
+    s32 layerNum; ///< 0x118
+    u8 unk11c[4]; ///< 0x11C
     s32 format; ///< 0x120
     s32 dimension; ///< 0x124
     s32 samples; ///< 0x128
@@ -398,9 +408,19 @@ typedef struct needleResource_tag
     s64 maxSize; ///< 0x1D0
     s64 entry; ///< 0x1D8
     s64 arg; ///< 0x1E0
-    u8 unk1e8[14600]; ///< 0x1E8
+    u8 unk1e8[208]; ///< 0x1E8
+    nn::gfx::detail::MemoryPoolImpl<>heapPool; ///< 0x2B8
+    u8 unk3d0[8]; ///< 0x3D0
+    nn::gfx::detail::MemoryPoolImpl<>tempPool; ///< 0x3D8
+    u8 unk4f0[8]; ///< 0x4F0
+    nn::gfx::detail::MemoryPoolImpl<>gpuPool; ///< 0x4F8
+    u8 unk610[13536]; ///< 0x610
     s64 pSync; ///< 0x3AF0
-    u8 unk3af8[6056]; ///< 0x3AF8
+    u8 unk3af8[5440]; ///< 0x3AF8
+    nn::gfx::detail::MemoryPoolImpl<>uploadPool; ///< 0x5038
+    u8 unk5150[8]; ///< 0x5150
+    nn::gfx::detail::MemoryPoolImpl<>readbackPool; ///< 0x5158
+    u8 unk5270[48]; ///< 0x5270
     s32 state; ///< 0x52A0
     u8 unk52a4[4]; ///< 0x52A4
 } needleResource;
@@ -439,8 +459,12 @@ OFFSET_ASSERT(needleResource, pOwner, 232);
 OFFSET_ASSERT(needleResource, pFreeNext, 240);
 OFFSET_ASSERT(needleResource, pFreePrev, 248);
 OFFSET_ASSERT(needleResource, unk100, 256);
+OFFSET_ASSERT(needleResource, width, 264);
+OFFSET_ASSERT(needleResource, height, 268);
+OFFSET_ASSERT(needleResource, depth, 272);
 OFFSET_ASSERT(needleResource, numMips, 276);
-OFFSET_ASSERT(needleResource, unk118, 280);
+OFFSET_ASSERT(needleResource, layerNum, 280);
+OFFSET_ASSERT(needleResource, unk11c, 284);
 OFFSET_ASSERT(needleResource, format, 288);
 OFFSET_ASSERT(needleResource, dimension, 292);
 OFFSET_ASSERT(needleResource, samples, 296);
@@ -460,8 +484,18 @@ OFFSET_ASSERT(needleResource, maxSize, 464);
 OFFSET_ASSERT(needleResource, entry, 472);
 OFFSET_ASSERT(needleResource, arg, 480);
 OFFSET_ASSERT(needleResource, unk1e8, 488);
+OFFSET_ASSERT(needleResource, heapPool, 696);
+OFFSET_ASSERT(needleResource, unk3d0, 976);
+OFFSET_ASSERT(needleResource, tempPool, 984);
+OFFSET_ASSERT(needleResource, unk4f0, 1264);
+OFFSET_ASSERT(needleResource, gpuPool, 1272);
+OFFSET_ASSERT(needleResource, unk610, 1552);
 OFFSET_ASSERT(needleResource, pSync, 15088);
 OFFSET_ASSERT(needleResource, unk3af8, 15096);
+OFFSET_ASSERT(needleResource, uploadPool, 20536);
+OFFSET_ASSERT(needleResource, unk5150, 20816);
+OFFSET_ASSERT(needleResource, readbackPool, 20824);
+OFFSET_ASSERT(needleResource, unk5270, 21104);
 OFFSET_ASSERT(needleResource, state, 21152);
 OFFSET_ASSERT(needleResource, unk52a4, 21156);
 
@@ -540,7 +574,7 @@ typedef struct needleSamplerDesc_tag
     f32 unk48; ///< 0x34
     u8 unk4c[4]; ///< 0x38
     f32 unk50; ///< 0x3C
-    u8 unk54[4]; ///< 0x40
+    s32 rtIndex; ///< 0x40
     s32 flags; ///< 0x44
     u8 unk5c[4]; ///< 0x48
     s32 unk60; ///< 0x4C
@@ -563,7 +597,7 @@ OFFSET_ASSERT(needleSamplerDesc, lodClampBits, 48);
 OFFSET_ASSERT(needleSamplerDesc, unk48, 52);
 OFFSET_ASSERT(needleSamplerDesc, unk4c, 56);
 OFFSET_ASSERT(needleSamplerDesc, unk50, 60);
-OFFSET_ASSERT(needleSamplerDesc, unk54, 64);
+OFFSET_ASSERT(needleSamplerDesc, rtIndex, 64);
 OFFSET_ASSERT(needleSamplerDesc, flags, 68);
 OFFSET_ASSERT(needleSamplerDesc, unk5c, 72);
 OFFSET_ASSERT(needleSamplerDesc, unk60, 76);
@@ -665,28 +699,28 @@ OFFSET_ASSERT(needleTextureStreamDesc, unk19, 25);
 OFFSET_ASSERT(needleTextureStreamDesc, remainNum, 72);
 OFFSET_ASSERT(needleTextureStreamDesc, unk4c, 76);
 
-namespace hh { namespace needle { s64 nxGfxTextureResourceCreate1d(long a0, needleGpuBufferSlice *a1, unsigned long *a2, long *a3); } }
-namespace hh { namespace needle { s64 nxGfxTextureResourceCreate2d(long a0, needleTextureGfxDesc *a1, unsigned long *a2, long *a3); } }
-namespace hh { namespace needle { s64 nxGfxTextureResourceCreate3d(long a0, needleRenderArea *a1, unsigned long *a2, long *a3); } }
-namespace hh { namespace needle { s64 nxGfxShaderResourceViewCreate(needleTextureLoader *a0, needleTextureStreamDesc *a1, unsigned int *a2, needleResource **a3); } }
-namespace hh { namespace needle { s64 nxGfxUnorderedAccessViewCreate(needleDeviceHandle *a0, needleResourceDesc *a1, unsigned int *a2, needleResource **a3); } }
-namespace hh { namespace needle { s64 nxGfxRenderTargetViewCreate(long a0, needleDrawParams_t *a1, unsigned int *a2, needleResource **a3); } }
-namespace hh { namespace needle { s64 nxGfxDepthStencilViewCreate(long a0, needleDispatchParams_t *a1, unsigned int *a2, needleResource **a3); } }
-namespace hh { namespace needle { s64 CreateInputLayoutDevice(long a1, long a1_, unsigned int a3, long a4, long a5, needleResource **a6); } }
+namespace hh { namespace needle { s32 nxGfxTextureResourceCreate1d(s64 a0, needleGpuBufferSlice *a1, u64 *a2, s64 *a3); } }
+namespace hh { namespace needle { s32 nxGfxTextureResourceCreate2d(s64 a0, needleTextureGfxDesc *a1, u64 *a2, s64 *a3); } }
+namespace hh { namespace needle { s32 nxGfxTextureResourceCreate3d(s64 a0, needleRenderArea *a1, u64 *a2, s64 *a3); } }
+namespace hh { namespace needle { s32 nxGfxShaderResourceViewCreate(needleTextureLoader *a0, needleTextureStreamDesc *a1, u32 *a2, needleResource **a3); } }
+namespace hh { namespace needle { s32 nxGfxUnorderedAccessViewCreate(needleDeviceHandle *a0, needleResourceDesc *a1, u32 *a2, needleResource **a3); } }
+namespace hh { namespace needle { s32 nxGfxRenderTargetViewCreate(s64 a0, needleDrawParams_t *a1, u32 *a2, needleResource **a3); } }
+namespace hh { namespace needle { s32 nxGfxDepthStencilViewCreate(s64 a0, needleDispatchParams_t *a1, u32 *a2, needleResource **a3); } }
+namespace hh { namespace needle { s64 CreateInputLayoutDevice(s64 a1, s64 a2, u32 a3, s64 a4, s64 a5, needleResource **a6); } }
 namespace hh { namespace needle { s64 ShaderBucketsEnable(needleRsdxDevice11RendererCore *pCore); } }
 namespace hh { namespace needle { s64 ShaderBucketsDisable(needleFrameEndState *a0); } }
 namespace hh { namespace needle { void ShaderBucketsFlush(needleRsdxDevice11RendererCore *pCore); } }
-namespace hh { namespace needle { bool ShaderBucketCreateDefault(needleStageBuildCs *a0, unsigned int **a1, long *a2, unsigned int a3, needleResource **a4); } }
-namespace hh { namespace needle { bool ShaderBucketCreateSecond(needleStageBuildPs *a0, unsigned int **a1, long *a2, unsigned int a3, needleResource **a4); } }
-namespace hh { namespace needle { bool ShaderResourceCreateAlt(needleStageBuildVs *a0, unsigned int **a1, long *a2, unsigned int a3, needleResource **a4); } }
-namespace hh { namespace needle { s64 nxGfxBlendStateCreate(long a0, needleBlendStateDesc *a1, needleResource **a2); } }
-namespace hh { namespace needle { s64 nxGfxDepthStencilStateCreate(long a0, needleDepthStencilDesc *a1, needleResource **a2); } }
-namespace hh { namespace needle { s64 CreateStateObject(long a1, unsigned int *a1_, needleResource **a3); } }
+namespace hh { namespace needle { bool ShaderBucketCreateDefault(needleStageBuildCs *a0, u32 **a1, s64 *a2, u32 a3, needleResource **a4); } }
+namespace hh { namespace needle { bool ShaderBucketCreateSecond(needleStageBuildPs *a0, u32 **a1, s64 *a2, u32 a3, needleResource **a4); } }
+namespace hh { namespace needle { bool ShaderResourceCreateAlt(needleStageBuildVs *a0, u32 **a1, s64 *a2, u32 a3, needleResource **a4); } }
+namespace hh { namespace needle { s64 nxGfxBlendStateCreate(s64 a0, needleBlendStateDesc *a1, needleResource **a2); } }
+namespace hh { namespace needle { s64 nxGfxDepthStencilStateCreate(s64 a0, needleDepthStencilDesc *a1, needleResource **a2); } }
+namespace hh { namespace needle { s64 CreateStateObject(s64 a1, u32 *a2, needleResource **a3); } }
 namespace hh { namespace needle { s64 nxGfxSamplerCreate(needleDevice *a0, needleSamplerDesc *a1, needleResource **a2); } }
-namespace hh { namespace needle { s64 CreateDevice(needleResource **a1, long *a1_, needleResource **a3, unsigned int a4, needleQueueParams *a5, needleDeviceParams *a6); } }
-namespace hh { namespace needle { s64 CreateCommandQueue(netWrapperItemList *a0, needleResource **a1, long a2, unsigned int a3, int *a4, unsigned int a5, unsigned int a6); } }
-namespace hh { namespace needle { s64 GpuAllocatorAlloc(needleGpuAllocator *allocator, unsigned int poolIndex, unsigned int size, needleGpuBufferSlice *slice); } }
+namespace hh { namespace needle { s32 CreateDevice(needleResource **a1, s64 *a2, needleResource **a3, u32 a4, needleQueueParams *a5, needleDeviceParams *a6); } }
+namespace hh { namespace needle { s64 CreateCommandQueue(netWrapperItemList *a0, needleResource **a1, s64 a2, u32 a3, s32 *a4, u32 a5, u32 a6); } }
+namespace hh { namespace needle { s64 GpuAllocatorAlloc(needleGpuAllocator *allocator, u32 poolIndex, u32 size, needleGpuBufferSlice *slice); } }
 namespace hh { namespace needle { s64 GpuAllocatorGetOwnerPtr(needleGpuAllocatorRef *a0); } }
-namespace hh { namespace needle { s64 CreateDynamicBuffer(needleObjectPool *a0, long a1, needleResource **a2); } }
+namespace hh { namespace needle { s32 CreateDynamicBuffer(needleObjectPool *a0, s64 a1, needleResource **a2); } }
 namespace hh { namespace needle { s64 DeviceIsSupported(); } }
 namespace hh { namespace needle { s64 nxGfxBufferDestruct(needleGfxResource *a0); } }

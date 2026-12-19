@@ -478,12 +478,12 @@ OFFSET_ASSERT(fldProcStateVf9, flags, 624);
 /// Size 0x18.
 typedef struct fldProcTaskQueueEvent_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s64 pEvent; ///< 0x0
     s64 pNext; ///< 0x8
     s64 pPrev; ///< 0x10
 } fldProcTaskQueueEvent;
 SIZE_ASSERT(fldProcTaskQueueEvent, 24);
-OFFSET_ASSERT(fldProcTaskQueueEvent, unk0, 0);
+OFFSET_ASSERT(fldProcTaskQueueEvent, pEvent, 0);
 OFFSET_ASSERT(fldProcTaskQueueEvent, pNext, 8);
 OFFSET_ASSERT(fldProcTaskQueueEvent, pPrev, 16);
 
@@ -855,9 +855,9 @@ s64 fldProcBattleRelease(fldProcBattle_t *a0);
 s64 fldProcBattleRelease(void *a0);
 #endif
 #ifdef __cplusplus
-void fldProcBtlRequestRandomVoice(long double a1, s64 a1_, btl::Package *a3);
+void fldProcBtlRequestRandomVoice(long double a1, s64 a2, btl::Package *a3);
 #else
-void fldProcBtlRequestRandomVoice(long double a1, s64 a1_, void *a3);
+void fldProcBtlRequestRandomVoice(long double a1, s64 a2, void *a3);
 #endif
 #ifdef __cplusplus
 s64 fldProcRequestTaskId53(fldProcBattle_t *a0);

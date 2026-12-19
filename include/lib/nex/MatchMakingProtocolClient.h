@@ -14,15 +14,15 @@ public:
     u8 m_isEnabled; ///< 0x70
     u8 m_unk71[7]; ///< 0x71
 
-    u64 CallUnregisterGathering(nn::nex::ProtocolCallContext *a0, bool *a1, unsigned int const&a2);
-    s64 CallMigrateGatheringOwnership(nn::nex::ProtocolCallContext *a0, unsigned int const&a1, nn::nex::qList<unsigned long> const&a2, bool const&a3);
-    u64 CallUpdateSessionHost(nn::nex::ProtocolCallContext *a0, unsigned int const&a1, bool const&a2);
-    s64 CallGetSessionURLs(nn::nex::ProtocolCallContext *a0, unsigned int const&a1, nn::nex::qList<nn::nex::StationURL>*a2);
+    u64 CallUnregisterGathering(nn::nex::ProtocolCallContext *a0, bool *a1, u32 const&a2);
+    s32 CallMigrateGatheringOwnership(nn::nex::ProtocolCallContext *a0, u32 const&a1, nn::nex::qList<u64> const&a2, bool const&a3);
+    u64 CallUpdateSessionHost(nn::nex::ProtocolCallContext *a0, u32 const&a1, bool const&a2);
+    s32 CallGetSessionURLs(nn::nex::ProtocolCallContext *a0, u32 const&a1, nn::nex::qList<nn::nex::StationURL>*a2);
     void ProtoReturn_GetSessionUrls(nn::nex::Message *pMessage, nn::nex::ProtocolCallContext *pContext);
     s64 ProtoReturn_UpdateSessionHost(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);
     s64 ProtoReturn_MigrateGatheringOwnership(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);
     s64 ExtractCallSpecificResults(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);
-    MatchMakingProtocolClient(unsigned short a0);
+    MatchMakingProtocolClient(u16 a0);
     ~MatchMakingProtocolClient();
     s64 CreateResponder() const;
 };

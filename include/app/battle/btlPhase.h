@@ -2,11 +2,11 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlPackage_types.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/gfw/src/system/gfwFiber.h"
 
 extern "C" {
-s64 btlPhaseLoadFiberEntryThunk(s64 a1, s64 a1_);
+s64 btlPhaseLoadFiberEntryThunk(s64 a1, s64 a2);
 s64 btlPhasePhackFiberEntry(s64 a0, btl::Package *x1_0);
 s64 btlPhasePhackFiberEntryThunk(s64 a0, btl::Package *a1);
 s64 btlPhasePhackUpdate(s64 a0, s64 a1, gfw::SmartPointer<> *a2);
@@ -19,20 +19,20 @@ s64 btlPhaseDiscoverUpdate(s64 a0, s64 a1, gfw::SmartPointer<> *a2);
 s64 btlPhaseTensionFiberEntry(s64 a0, btl::Package *a1);
 s64 btlPhaseTensionFiberEntryThunk(s64 a0, btl::Package *a1);
 s64 btlPhaseTensionUpdate(s64 a0, s64 a1, gfw::SmartPointer<> *a2);
-s64 btlPhaseHoldUpTransitionFiberEntryThunk(s64 a1, s64 a1_);
+s64 btlPhaseHoldUpTransitionFiberEntryThunk(s64 a1, s64 a2);
 s64 btlPhaseShelterFiberEntry(void *pThis, btlPhaseShelterPackage *pPackage);
 s64 btlPhaseShelterFiberEntryThunk(s64 a0, btlPhaseShelterPackage *a1);
-s64 btlPhaseAllyEscapeFiberEntryThunk(s64 a1, s64 a1_);
+s64 btlPhaseAllyEscapeFiberEntryThunk(s64 a1, s64 a2);
 s64 btlPhaseAnnihilationRemoveEnemiesFiberEntry(s64 x0_0, btl::Package *a1);
 s64 btlPhaseAnnihilationRemoveEnemiesFiberEntryThunk(s64 a0, btl::Package *a1);
 void btlPhaseResultFinish(s64 a0, s64 a1, btlPackageBase *a2);
 void btlPhaseResultWaitPersonaLvUp(s64 a0, s64 a1, btlPhaseLvUpPackage *a2);
-void btlPhaseResultExitAnim(s64 a1, gfdTask *a1_, btlPackageWork *a3);
-s64 btlPhaseVictoryFiberEntryThunk(s64 a1, s64 a1_);
+void btlPhaseResultExitAnim(s64 a1, gfdTask *a2, btlPackageWork *a3);
+s64 btlPhaseVictoryFiberEntryThunk(s64 a1, s64 a2);
 s64 btlPhaseAnnihilationFiberEntry(btlPhaseAnnihilation_t *a0, btlPhaseAnnihilationPackage *a1);
 s64 btlPhaseAnnihilationFiberEntryThunk(s64 a0, btlPhaseAnnihilationPackage *a1);
-s64 btlPhaseInterruptionFiberEntryThunk(s64 a1, s64 a1_);
-s64 btlPhaseFinalizeIsActionEnd(btlPhaseFinalizeWork *a0);
+s64 btlPhaseInterruptionFiberEntryThunk(s64 a1, s64 a2);
+s32 btlPhaseFinalizeIsActionEnd(btlPhaseFinalizeWork *a0);
 s64 btlPhaseChallengeVictoryFiberEntry(s64 a0, btlPhaseChallengePackage *a1);
 s64 btlPhaseChallengeVictoryFiberEntryThunk(s64 a0, btlPhaseChallengePackage *a1);
 s64 btlPhaseExecuteFiber(s64 a0, btl::Package *a1, gfw::SmartPointer<> *a2);

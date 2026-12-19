@@ -94,11 +94,11 @@ OFFSET_ASSERT(nxHidVibrationCtx, lastLevel, 112);
 extern "C" {
 #endif
 s64 nxHidInitialize(void);
-s64 nxHidReadNpad(s32 a0, nxHidNpadState *a1);
+s32 nxHidReadNpad(s32 a0, nxHidNpadState *a1);
 void nxHidSetupVibration(nxHidVibrationCtx *a0, s32 a1, char a2);
 s64 nxHidFinalize(void);
 s64 nxHidReadPads(u32 a0, nxHidPadReport *a1, s32 *a2);
-s64 nxHidWriteVibration(s64 a1, s64 a1_, s64 a3);
+s64 nxHidWriteVibration(s64 a1, s64 a2, s64 a3);
 #ifdef __cplusplus
 s64 nxHidGetMotionValue0(gfdHidMotion *a0);
 #else
@@ -115,7 +115,7 @@ s64 nxHidGetPadStyle(s64 a1);
 s64 gfdDevReturnZero0(void);
 s64 nxHidUpdate(void);
 s64 nxHidGetTouchCount(s64 a1);
-s64 nxHidGetTouchValue(s64 a1, s64 a1_);
+s64 nxHidGetTouchValue(s64 a1, s64 a2);
 s64 nxHidGetTouchScreenWidth(s64 a1);
 s64 nxHidGetTouchScreenHeight(s64 a1);
 #ifdef __cplusplus

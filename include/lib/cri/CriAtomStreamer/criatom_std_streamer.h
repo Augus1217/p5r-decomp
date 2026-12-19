@@ -69,7 +69,7 @@ void criAtomStdStreamer_UpdateBuffer(CriAtomStdStreamerTag *a0);
 s64 criAtomStdStreamer_completeClose(s64 a0);
 void criAtomStdStreamer_StartRead(s64 a0);
 void criAtomStdStreamer_ReadEnd(s64 a0);
-s64 criAtom_CalculateWorkSize_0(void);
+s32 criAtom_CalculateWorkSize_0(void);
 void criAtom_InitializeStreamerManager(void *a0, s32 a1);
 #ifdef __cplusplus
 }

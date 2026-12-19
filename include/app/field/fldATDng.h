@@ -9,7 +9,8 @@ struct ResrcFieldMng_t
     s64 typeTag; ///< 0x0
     u8 unk8[704]; ///< 0x8
     s64 pNext; ///< 0x2C8
-    u8 unk2d0[2456]; ///< 0x2D0
+    appResrcUnit *field_2d0; ///< 0x2D0
+    u8 unk2d8[2448]; ///< 0x2D8
     s64 pBoxTable; ///< 0xC68
     u8 unkc70[2648]; ///< 0xC70
     s64 pBuf; ///< 0x16C8
@@ -25,7 +26,8 @@ SIZE_ASSERT(ResrcFieldMng_t, 30776);
 OFFSET_ASSERT(ResrcFieldMng_t, typeTag, 0);
 OFFSET_ASSERT(ResrcFieldMng_t, unk8, 8);
 OFFSET_ASSERT(ResrcFieldMng_t, pNext, 712);
-OFFSET_ASSERT(ResrcFieldMng_t, unk2d0, 720);
+OFFSET_ASSERT(ResrcFieldMng_t, field_2d0, 720);
+OFFSET_ASSERT(ResrcFieldMng_t, unk2d8, 728);
 OFFSET_ASSERT(ResrcFieldMng_t, pBoxTable, 3176);
 OFFSET_ASSERT(ResrcFieldMng_t, unkc70, 3184);
 OFFSET_ASSERT(ResrcFieldMng_t, pBuf, 5832);
@@ -54,11 +56,11 @@ extern "C" {
 #endif
 s32 fldATDngCheckAreaChangePartsNo(u16 no);
 s64 fldLocalCheckKind204(s64 kind);
-s64 fldLocalCheckKind160(s64 kind);
+s32 fldLocalCheckKind160(s64 kind);
 void fldLocalNop_0(void);
 appResrcItemA *fldATDngTBoxCreate(ResrcFieldMng_t *pResFldMng);
 s64 j_gfdMemFree_5(s64 a1);
-s64 appResrcGetTboxModelId(s64 a1, s64 a1_);
+s32 appResrcGetTboxModelId(s64 a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/CriticalSection.h"
 
 namespace nn { namespace nex { 
 /// Size 0x108.
@@ -17,7 +18,9 @@ public:
     s32 m_timeout; ///< 0x28
     u8 m_unk2c[12]; ///< 0x2C
     s64 m_pBuffer; ///< 0x38
-    u8 m_unk40[112]; ///< 0x40
+    u8 m_unk40[32]; ///< 0x40
+    nn::nex::CriticalSection m_lock; ///< 0x60
+    u8 m_unka8[8]; ///< 0xA8
     s32 m_minSize; ///< 0xB0
     u8 m_unkb4[4]; ///< 0xB4
     s32 m_maxSize; ///< 0xB8
@@ -28,8 +31,8 @@ public:
 
     ~StreamSettings();
     s64 SetKey(nn::nex::String const&a0);
-    void SetKeepAliveTimeout(unsigned int a0);
-    nn::nex::qResult SetMaxSilenceTime(unsigned int a0);
+    void SetKeepAliveTimeout(u32 a0);
+    nn::nex::qResult SetMaxSilenceTime(u32 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::StreamSettings, 264);
@@ -43,6 +46,8 @@ OFFSET_ASSERT(nn::nex::StreamSettings, m_timeout, 40);
 OFFSET_ASSERT(nn::nex::StreamSettings, m_unk2c, 44);
 OFFSET_ASSERT(nn::nex::StreamSettings, m_pBuffer, 56);
 OFFSET_ASSERT(nn::nex::StreamSettings, m_unk40, 64);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_lock, 96);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_unka8, 168);
 OFFSET_ASSERT(nn::nex::StreamSettings, m_minSize, 176);
 OFFSET_ASSERT(nn::nex::StreamSettings, m_unkb4, 180);
 OFFSET_ASSERT(nn::nex::StreamSettings, m_maxSize, 184);

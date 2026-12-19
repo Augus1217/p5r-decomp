@@ -84,7 +84,7 @@ typedef struct fclAwardViewerMouseWork_tag
     fclAwardOwnerAllocator *pOwnerAllocator; ///< 0x8
     fclAwardBindingList *pBindingList; ///< 0x10
     s64 listCount; ///< 0x18
-    u8 unk20[8]; ///< 0x20
+    s64 listMax; ///< 0x20
     fclAwardListAllocator *pListAllocator; ///< 0x28
     s64 pViewItems; ///< 0x30
     fclAwardScrollBar *pScrollBar; ///< 0x38
@@ -95,7 +95,7 @@ OFFSET_ASSERT(fclAwardViewerMouseWork, unk0, 0);
 OFFSET_ASSERT(fclAwardViewerMouseWork, pOwnerAllocator, 8);
 OFFSET_ASSERT(fclAwardViewerMouseWork, pBindingList, 16);
 OFFSET_ASSERT(fclAwardViewerMouseWork, listCount, 24);
-OFFSET_ASSERT(fclAwardViewerMouseWork, unk20, 32);
+OFFSET_ASSERT(fclAwardViewerMouseWork, listMax, 32);
 OFFSET_ASSERT(fclAwardViewerMouseWork, pListAllocator, 40);
 OFFSET_ASSERT(fclAwardViewerMouseWork, pViewItems, 48);
 OFFSET_ASSERT(fclAwardViewerMouseWork, pScrollBar, 56);
@@ -642,7 +642,7 @@ typedef struct subAwardGetView_tag
     f32 timer; ///< 0x8
     u8 unkc[6]; ///< 0xC
     s16 nameIndex; ///< 0x12
-    u8 unk14[164]; ///< 0x14
+    u16 nameIds[82]; ///< 0x14
     s64 pSprite; ///< 0xB8
     fldAwardDrawArg *pTexture; ///< 0xC0
     s32 state; ///< 0xC8
@@ -665,7 +665,7 @@ typedef struct subAwardGetView_tag
     f32 rotX; ///< 0x11C
     f32 rotY; ///< 0x120
     f32 rotZ; ///< 0x124
-    u8 unk128[4]; ///< 0x128
+    s32 animFrame; ///< 0x128
     f32 elapsedTime; ///< 0x12C
 } subAwardGetView;
 SIZE_ASSERT(subAwardGetView, 304);
@@ -673,7 +673,7 @@ OFFSET_ASSERT(subAwardGetView, unk0, 0);
 OFFSET_ASSERT(subAwardGetView, timer, 8);
 OFFSET_ASSERT(subAwardGetView, unkc, 12);
 OFFSET_ASSERT(subAwardGetView, nameIndex, 18);
-OFFSET_ASSERT(subAwardGetView, unk14, 20);
+OFFSET_ASSERT(subAwardGetView, nameIds, 20);
 OFFSET_ASSERT(subAwardGetView, pSprite, 184);
 OFFSET_ASSERT(subAwardGetView, pTexture, 192);
 OFFSET_ASSERT(subAwardGetView, state, 200);
@@ -696,7 +696,7 @@ OFFSET_ASSERT(subAwardGetView, unk114, 276);
 OFFSET_ASSERT(subAwardGetView, rotX, 284);
 OFFSET_ASSERT(subAwardGetView, rotY, 288);
 OFFSET_ASSERT(subAwardGetView, rotZ, 292);
-OFFSET_ASSERT(subAwardGetView, unk128, 296);
+OFFSET_ASSERT(subAwardGetView, animFrame, 296);
 OFFSET_ASSERT(subAwardGetView, elapsedTime, 300);
 
 #ifdef __cplusplus
@@ -704,14 +704,14 @@ extern "C" {
 #endif
 s64 msnWindowTaskStart(gfdTask *a0, s32 a1, s32 a2);
 s64 msnWindowTaskUpdate(gfdTask *a0, f32 a1);
-s64 msnWindowTaskCheckExist(void);
+s32 msnWindowTaskCheckExist(void);
 s64 msnWindowTaskDraw(s64 a0, msnWindowDraw *a1);
-f64 msnWindowDrawBackground(s64 a1, f32 a1_, f32 a3);
+f64 msnWindowDrawBackground(s64 a1, f32 a2, f32 a3);
 void msnWindowDrawNameFrame(s32 a0, msnWindowDrawWork *a1, f32 a2);
 f32 msnWindowDrawIcon(msnWindowDrawWork *a0, f32 a1, f32 a2);
 s64 mypAwardAnnounceStart(void);
 s64 mypAwardScheduleUpdate(void);
-s64 fldOptionUpdateUnlockFlags(void);
+s32 fldOptionUpdateUnlockFlags(void);
 s64 royalMypalaceInfoUpdate(gfdTask *a0, f32 a1);
 s64 subAwardAnnounceTaskExit(gfdTask *a0);
 gfdTask *subAwardAnnounceCheckExist(void);

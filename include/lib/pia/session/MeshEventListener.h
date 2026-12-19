@@ -27,10 +27,10 @@ public:
     virtual void vf0();
     virtual void vf1();
     virtual s64 NoticeEvent(nn::pia::mesh::MeshEventListener::MeshEvent const&a0);
-    s64 DeleteStation(unsigned int a0);
+    s64 DeleteStation(u32 a0);
     MeshEventListener();
     ~MeshEventListener();
-    nn::pia::Result RemoveStationId(unsigned long a0);
+    nn::pia::Result RemoveStationId(u64 a0);
 };
 } } }
 SIZE_ASSERT(nn::pia::session::MeshEventListener, 8);

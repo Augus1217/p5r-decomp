@@ -7,9 +7,9 @@ class btManifoldResult
 {
 public:
     // layout unknown: no IDB struct
-    s64 setShapeIdentifiersA(int a0, int a1);
-    s64 setShapeIdentifiersB(int a0, int a1);
-    void addContactPoint(btVector3 const&a0, btVector3 const&a1, float a2);
+    s64 setShapeIdentifiersA(s32 a0, s32 a1);
+    s64 setShapeIdentifiersB(s32 a0, s32 a1);
+    void addContactPoint(btVector3 const&a0, btVector3 const&a1, f32 a2);
     ~btManifoldResult();
 };
 

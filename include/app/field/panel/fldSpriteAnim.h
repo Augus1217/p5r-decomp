@@ -139,7 +139,7 @@ typedef struct fldSceneTask_tag
     f32 accY; ///< 0x224
     f32 accZ; ///< 0x228
     f32 accW; ///< 0x22C
-    u8 unk230[2]; ///< 0x230
+    u16 bitFlags; ///< 0x230
     s16 moveState; ///< 0x232
     u8 pad_234[4]; ///< 0x234
 } fldSceneTask;
@@ -215,7 +215,7 @@ OFFSET_ASSERT(fldSceneTask, accX, 544);
 OFFSET_ASSERT(fldSceneTask, accY, 548);
 OFFSET_ASSERT(fldSceneTask, accZ, 552);
 OFFSET_ASSERT(fldSceneTask, accW, 556);
-OFFSET_ASSERT(fldSceneTask, unk230, 560);
+OFFSET_ASSERT(fldSceneTask, bitFlags, 560);
 OFFSET_ASSERT(fldSceneTask, moveState, 562);
 
 /// Size 0x234.

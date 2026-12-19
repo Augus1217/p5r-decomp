@@ -3,6 +3,16 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
+typedef struct gfdColorKey_tag
+{
+    s32 flags; ///< 0x0
+    f32 value; ///< 0x4
+} gfdColorKey;
+SIZE_ASSERT(gfdColorKey, 8);
+OFFSET_ASSERT(gfdColorKey, flags, 0);
+OFFSET_ASSERT(gfdColorKey, value, 4);
+
 /// Size 0x16C.
 typedef struct gfdEPLParticleResource_tag
 {
@@ -38,7 +48,9 @@ typedef struct gfdEPLParticleResource_tag
     f32 unke4; ///< 0xE4
     f32 colorKeyCur; ///< 0xE8
     f32 unkec; ///< 0xEC
-    u8 unkf0[64]; ///< 0xF0
+    gfdColorKey colorKeyStart; ///< 0xF0
+    gfdColorKey colorKeyEnd; ///< 0xF8
+    u8 unk100[48]; ///< 0x100
     s32 unk130; ///< 0x130
     s32 unk134; ///< 0x134
     f32 unk138; ///< 0x138
@@ -86,7 +98,9 @@ OFFSET_ASSERT(gfdEPLParticleResource, colorKeyBase, 224);
 OFFSET_ASSERT(gfdEPLParticleResource, unke4, 228);
 OFFSET_ASSERT(gfdEPLParticleResource, colorKeyCur, 232);
 OFFSET_ASSERT(gfdEPLParticleResource, unkec, 236);
-OFFSET_ASSERT(gfdEPLParticleResource, unkf0, 240);
+OFFSET_ASSERT(gfdEPLParticleResource, colorKeyStart, 240);
+OFFSET_ASSERT(gfdEPLParticleResource, colorKeyEnd, 248);
+OFFSET_ASSERT(gfdEPLParticleResource, unk100, 256);
 OFFSET_ASSERT(gfdEPLParticleResource, unk130, 304);
 OFFSET_ASSERT(gfdEPLParticleResource, unk134, 308);
 OFFSET_ASSERT(gfdEPLParticleResource, unk138, 312);

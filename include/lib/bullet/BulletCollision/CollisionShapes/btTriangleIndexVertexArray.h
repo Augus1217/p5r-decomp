@@ -7,16 +7,16 @@ class btTriangleIndexVertexArray
 {
 public:
     // layout unknown: no IDB struct
-    static void unLockVertexBase(int a0);
-    void unLockReadOnlyVertexBase(int a0) const;
+    static void unLockVertexBase(s32 a0);
+    void unLockReadOnlyVertexBase(s32 a0) const;
     s64 getNumSubParts() const;
     ~btTriangleIndexVertexArray();
-    s64 getLockedVertexIndexBase(unsigned char **a0, int &a1, PHY_ScalarType &a2, int &a3, unsigned char **a4, int &a5, int &a6, PHY_ScalarType &a7, int a8);
-    s64 getLockedReadOnlyVertexIndexBase(unsigned char const**a0, int &a1, PHY_ScalarType &a2, int &a3, unsigned char const**a4, int &a5, int &a6, PHY_ScalarType &a7, int a8) const;
+    s64 getLockedVertexIndexBase(u8 **a0, s32 &a1, PHY_ScalarType &a2, s32 &a3, u8 **a4, s32 &a5, s32 &a6, PHY_ScalarType &a7, s32 a8);
+    s64 getLockedReadOnlyVertexIndexBase(u8 const**a0, s32 &a1, PHY_ScalarType &a2, s32 &a3, u8 const**a4, s32 &a5, s32 &a6, PHY_ScalarType &a7, s32 a8) const;
     bool hasPremadeAabb() const;
     s64 setPremadeAabb(btVector3 const&a0, btVector3 const&a1) const;
     s64 getPremadeAabb(btVector3 *a0, btVector3 *a1) const;
-    void preallocateVertices(int a0);
+    void preallocateVertices(s32 a0);
 };
 
 /// Size 0x38.

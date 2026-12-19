@@ -48,12 +48,12 @@ OFFSET_ASSERT(fldCullingTable, count, 64);
 /// Size 0x808.
 typedef struct fldEnemyPathWork_tag
 {
-    u8 unk0[2048]; ///< 0x0
+    fldCell *cells[256]; ///< 0x0
     s32 pathIndex; ///< 0x800
     u8 unk804[4]; ///< 0x804
 } fldEnemyPathWork;
 SIZE_ASSERT(fldEnemyPathWork, 2056);
-OFFSET_ASSERT(fldEnemyPathWork, unk0, 0);
+OFFSET_ASSERT(fldEnemyPathWork, cells, 0);
 OFFSET_ASSERT(fldEnemyPathWork, pathIndex, 2048);
 OFFSET_ASSERT(fldEnemyPathWork, unk804, 2052);
 
@@ -253,7 +253,8 @@ OFFSET_ASSERT(fldMapHandleResult, state, 11);
 typedef struct fldMapHandle_tag
 {
     fldMapHandleResult *pResult; ///< 0x0
-    u8 unk8[16]; ///< 0x8
+    fldMapHandleResult resultData; ///< 0x8
+    u8 unk14[4]; ///< 0x14
     s64 pCellBuf; ///< 0x18
     s64 pIdx; ///< 0x20
     s64 pPair; ///< 0x28
@@ -271,7 +272,8 @@ typedef struct fldMapHandle_tag
 } fldMapHandle;
 SIZE_ASSERT(fldMapHandle, 80);
 OFFSET_ASSERT(fldMapHandle, pResult, 0);
-OFFSET_ASSERT(fldMapHandle, unk8, 8);
+OFFSET_ASSERT(fldMapHandle, resultData, 8);
+OFFSET_ASSERT(fldMapHandle, unk14, 20);
 OFFSET_ASSERT(fldMapHandle, pCellBuf, 24);
 OFFSET_ASSERT(fldMapHandle, pIdx, 32);
 OFFSET_ASSERT(fldMapHandle, pPair, 40);
@@ -301,11 +303,13 @@ OFFSET_ASSERT(fldMapMaskRef, scaleIndex, 8);
 /// Size 0xC.
 typedef struct fldMapPosXYZ_tag
 {
-    u8 unk0[8]; ///< 0x0
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
     f32 posZ; ///< 0x8
 } fldMapPosXYZ;
 SIZE_ASSERT(fldMapPosXYZ, 12);
-OFFSET_ASSERT(fldMapPosXYZ, unk0, 0);
+OFFSET_ASSERT(fldMapPosXYZ, posX, 0);
+OFFSET_ASSERT(fldMapPosXYZ, posY, 4);
 OFFSET_ASSERT(fldMapPosXYZ, posZ, 8);
 
 /// Size 0xC.
@@ -502,17 +506,17 @@ u32 fldMapGetCellZ(fldMapScaleRef *a0, _VmathVector3 *a1);
 void fldMapSetGridPos(fldMapGrid *a0, fldMapVector *a1, s16 a2, s16 a3);
 void fldMapGridCnvWorldPosREAL(fldMap_t *pMap, _VmathVector3 *pPos, f32 gridX, f32 gridZ);
 void fldMapCalcGridPos(fldMapAttributeWork *a0, fldMapVector *a1, s16 a2, s16 a3);
-s64 fldMapGetGridX(fldMapGridX *a0, f32 *a1);
+s32 fldMapGetGridX(fldMapGridX *a0, f32 *a1);
 s64 fldMapGetGridZ(fldMapGridZ *a0, fldMapPosZ *a1);
 u32 fldMapWorldPosCnvMaskX(fldMapScaleRefX *a0, f32 *a1);
 u32 fldMapWorldPosCnvMaskZ(fldMapScaleRefZ *a0, fldMapPosXYZ *a1);
 sub_AE7610_ret_t *fldMapFindCell(s64 *a0, _VmathVector3 *a1, f64 a2, f64 a3, f64 a4, f64 a5, f64 a6, f32 a7);
-s64 fldMapGetCellIndex(s64 *a0, _VmathVector3 *a1);
-s64 fldMapPartsGetIdxFromPos(s64 *a0, _VmathVector3 *a1);
+s32 fldMapGetCellIndex(s64 *a0, _VmathVector3 *a1);
+s32 fldMapPartsGetIdxFromPos(s64 *a0, _VmathVector3 *a1);
 void fldMapUnitCnvMaskPos(fldMapScaleRef *a0, fldMapUnitGridPos *a1, u8 *a2, u8 *a3);
 void fldMapMaskSetEnableEx(u64 *a0, s32 a1, s64 a2, u8 a3, char a4);
-u64 fldMapMaskCheckEnableEx(u64 *pMask, s32 x, s64 unused, u8 z);
-u64 fldMapMaskCheckEnableFromLocateOfsEx(fldMapMaskRef *a0, s16 a1, s16 a2, s32 a3, s64 a4, char a5);
+u32 fldMapMaskCheckEnableEx(u64 *pMask, s32 x, s64 unused, u8 z);
+u32 fldMapMaskCheckEnableFromLocateOfsEx(fldMapMaskRef *a0, s16 a1, s16 a2, s32 a3, s64 a4, char a5);
 void fldMapFootsInit(fldMapFoots_t *pFoots, _VmathVector3 *pPos, _VmathQuat *pRot);
 s64 fldMapFootsUpdate(fldMapState *a0, _VmathVector3 *a1, _VmathQuat *a2, f32 a3);
 s64 fldPCAddBreadCrumb(fldBreadCrumbWork *a0, _VmathVector3 *a1, _VmathQuat *a2);
@@ -522,8 +526,8 @@ void fldWorkReset(u32 *a0);
 void fldMapMaskFill(void *a0, fldCullingTable *a1);
 s64 fldMapSearchRouteByPos(u64 a0, u64 a1, _VmathVector3 *a2, _VmathVector3 *a3);
 void fldMapMakeWallGrid(char *a0, void *a1, char a2);
-s64 fldMapSearchPath(fldCell **nodes, u8 *walls, fldMapRouteBest *best, fldMapRoute *route, u16 *dist, fldMapCell *cur, fldMapCell *goal, s32 step);
-s64 fldEnemyFindNearCell(fldEnemyPathWork *a0, _VmathVector3 *a1, fldPanelAssistPos2D *a2);
+s32 fldMapSearchPath(fldCell **nodes, u8 *walls, fldMapRouteBest *best, fldMapRoute *route, u16 *dist, fldMapCell *cur, fldMapCell *goal, s32 step);
+s32 fldEnemyFindNearCell(fldEnemyPathWork *a0, _VmathVector3 *a1, fldPanelAssistPos2D *a2);
 s64 fldMapFindFarthestCell(u64 a0, _VmathVector3 *a1, u64 a2);
 s64 fldMapFindRoute(s64 a0, _VmathVector3 *a1);
 fldMapCellEntry *fldMapGetCellNode(void *a0, u8 a1, u8 a2, u8 a3);

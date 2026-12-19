@@ -2,6 +2,10 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/DateTime.h"
+#include "lib/nex/String.h"
+#include "lib/nex/_DDL_DataStorePermission.h"
+#include "lib/nex/qBuffer.h"
 
 /// Size 0xB8.
 typedef struct appNetStartTimer_tag
@@ -63,7 +67,8 @@ typedef struct netDataStorePostJob_tag
     s64 pBuf; ///< 0x28
     s64 bufSize; ///< 0x30
     s16 keepNum; ///< 0x38
-    u8 unk3a[62]; ///< 0x3A
+    u8 unk3a[6]; ///< 0x3A
+    nn::nex::qBuffer postBuffer; ///< 0x40
     s64 permission; ///< 0x78
     s16 permMode; ///< 0x80
     u8 unk82[6]; ///< 0x82
@@ -105,6 +110,7 @@ OFFSET_ASSERT(netDataStorePostJob, pBuf, 40);
 OFFSET_ASSERT(netDataStorePostJob, bufSize, 48);
 OFFSET_ASSERT(netDataStorePostJob, keepNum, 56);
 OFFSET_ASSERT(netDataStorePostJob, unk3a, 58);
+OFFSET_ASSERT(netDataStorePostJob, postBuffer, 64);
 OFFSET_ASSERT(netDataStorePostJob, permission, 120);
 OFFSET_ASSERT(netDataStorePostJob, permMode, 128);
 OFFSET_ASSERT(netDataStorePostJob, unk82, 130);
@@ -139,28 +145,40 @@ typedef struct netDataStorePostParam_tag
 {
     u8 unk0[12]; ///< 0x0
     s32 numRetry; ///< 0xC
-    u8 unk10[40]; ///< 0x10
+    nn::nex::String name; ///< 0x10
     s16 startIndex; ///< 0x38
-    u8 unk3a[142]; ///< 0x3A
+    u8 unk3a[6]; ///< 0x3A
+    nn::nex::qBuffer dataBuf; ///< 0x40
+    nn::nex::_DDL_DataStorePermission permission; ///< 0x78
+    u8 unk98[8]; ///< 0x98
+    nn::nex::_DDL_DataStorePermission delPermission; ///< 0xA0
+    u8 unkc0[8]; ///< 0xC0
     s32 timeout; ///< 0xC8
     s16 maxNum; ///< 0xCC
     u8 unkce[2]; ///< 0xCE
     s32 sortKey; ///< 0xD0
-    u8 unkd4[68]; ///< 0xD4
+    u8 unkd4[52]; ///< 0xD4
+    nn::nex::_DDL_DataStorePersistenceInitParam persistenceInitParam; ///< 0x108
     s64 pCurNode; ///< 0x118
     s64 pNextNode; ///< 0x120
 } netDataStorePostParam;
 SIZE_ASSERT(netDataStorePostParam, 296);
 OFFSET_ASSERT(netDataStorePostParam, unk0, 0);
 OFFSET_ASSERT(netDataStorePostParam, numRetry, 12);
-OFFSET_ASSERT(netDataStorePostParam, unk10, 16);
+OFFSET_ASSERT(netDataStorePostParam, name, 16);
 OFFSET_ASSERT(netDataStorePostParam, startIndex, 56);
 OFFSET_ASSERT(netDataStorePostParam, unk3a, 58);
+OFFSET_ASSERT(netDataStorePostParam, dataBuf, 64);
+OFFSET_ASSERT(netDataStorePostParam, permission, 120);
+OFFSET_ASSERT(netDataStorePostParam, unk98, 152);
+OFFSET_ASSERT(netDataStorePostParam, delPermission, 160);
+OFFSET_ASSERT(netDataStorePostParam, unkc0, 192);
 OFFSET_ASSERT(netDataStorePostParam, timeout, 200);
 OFFSET_ASSERT(netDataStorePostParam, maxNum, 204);
 OFFSET_ASSERT(netDataStorePostParam, unkce, 206);
 OFFSET_ASSERT(netDataStorePostParam, sortKey, 208);
 OFFSET_ASSERT(netDataStorePostParam, unkd4, 212);
+OFFSET_ASSERT(netDataStorePostParam, persistenceInitParam, 264);
 OFFSET_ASSERT(netDataStorePostParam, pCurNode, 280);
 OFFSET_ASSERT(netDataStorePostParam, pNextNode, 288);
 
@@ -204,7 +222,11 @@ typedef struct netDataStoreSearchParam_tag
     s64 pU64End; ///< 0x38
     u8 unk40[8]; ///< 0x40
     s16 lastIndex; ///< 0x48
-    u8 unk4a[38]; ///< 0x4A
+    u8 unk4a[6]; ///< 0x4A
+    nn::nex::DateTime minCreated; ///< 0x50
+    nn::nex::DateTime maxCreated; ///< 0x58
+    nn::nex::DateTime minUpdated; ///< 0x60
+    nn::nex::DateTime maxUpdated; ///< 0x68
     s32 offset; ///< 0x70
     u8 unk74[4]; ///< 0x74
     void *pBegin; ///< 0x78
@@ -236,6 +258,10 @@ OFFSET_ASSERT(netDataStoreSearchParam, pU64End, 56);
 OFFSET_ASSERT(netDataStoreSearchParam, unk40, 64);
 OFFSET_ASSERT(netDataStoreSearchParam, lastIndex, 72);
 OFFSET_ASSERT(netDataStoreSearchParam, unk4a, 74);
+OFFSET_ASSERT(netDataStoreSearchParam, minCreated, 80);
+OFFSET_ASSERT(netDataStoreSearchParam, maxCreated, 88);
+OFFSET_ASSERT(netDataStoreSearchParam, minUpdated, 96);
+OFFSET_ASSERT(netDataStoreSearchParam, maxUpdated, 104);
 OFFSET_ASSERT(netDataStoreSearchParam, offset, 112);
 OFFSET_ASSERT(netDataStoreSearchParam, unk74, 116);
 OFFSET_ASSERT(netDataStoreSearchParam, pBegin, 120);
@@ -429,21 +455,21 @@ public:
 SIZE_ASSERT(netWrapperRecord, 8);
 
 extern "C" {
-s64 netDataStoreSearchObjects(netDataStoreSearchClient *a0, s64 a1, s16 a2, u64 *a3);
-s64 netDataStoreUploadObject(netDataStoreUploadClient *a0, s64 a1, s64 a2, s32 a3);
-s64 netDataStoreTrimObjects(netDataStoreTrimClient *a0, s32 a1, s64 a2, s32 a3);
-s64 netDataStoreFindFreeSlot(netDataStoreTrimClient *a0);
-s64 netDataStorePostObject(netDataStoreTrimClient *a0, s16 a1, s64 a2, s32 a3);
+s32 netDataStoreSearchObjects(netDataStoreSearchClient *a0, s64 a1, s16 a2, u64 *a3);
+s32 netDataStoreUploadObject(netDataStoreUploadClient *a0, s64 a1, s64 a2, s32 a3);
+s32 netDataStoreTrimObjects(netDataStoreTrimClient *a0, s32 a1, s64 a2, s32 a3);
+s32 netDataStoreFindFreeSlot(netDataStoreTrimClient *a0);
+s32 netDataStorePostObject(netDataStoreTrimClient *a0, s16 a1, s64 a2, s32 a3);
 s64 netNexSessionCreate(netNexSessionHolder *a0, netNexSessionParam *a1);
-s64 netDataStoreFetchObject(netDataStoreFetchClient *a0, s64 a1, s64 a2);
-s64 netDataStoreDeleteObject(netDataStoreDeleteClient *a0, s64 a1);
+s32 netDataStoreFetchObject(netDataStoreFetchClient *a0, s64 a1, s64 a2);
+s32 netDataStoreDeleteObject(netDataStoreDeleteClient *a0, s64 a1);
 s64 netDataStorePostJobDestroy(netDataStorePostJob *a0, void *a1);
 s64 netDataStoreSearchParamInit(netDataStoreSearchParam *a0);
 u64 *netVectorU64Assign(hh::needle::HandlePair *a0, char *a1, char *a2);
 u64 *netVectorU16Assign(netVectorU16 *a0, char *a1, char *a2);
 s64 netDataStorePostParamInit(netDataStorePostParam *a0);
-s64 netDataStorePostJobDelete(netDataStorePostJob *a1, void *a1_);
-s64 netDataStorePostJobFree(netDataStorePostJob *a1, void *a1_);
+s64 netDataStorePostJobDelete(netDataStorePostJob *a1, void *a2);
+s64 netDataStorePostJobFree(netDataStorePostJob *a1, void *a2);
 void nxNetStubNop(void);
 u64 *netDataStoreRatingParamListAssign(netDataStoreRatingList *a0, u64 *a1);
 void netMapNodeFree(s64 result, nn::nex::MemoryManager **********a1);

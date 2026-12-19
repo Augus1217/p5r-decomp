@@ -8,9 +8,9 @@ extern "C" {
 #endif
 void gfdDevMemSet(void *p, s32 c, u32 size);
 void gfdDevMemSetZero(void *p, u32 size);
-s64 gfdDevMemCopy(s64 a1, s64 a1_, s64 a3);
+s64 gfdDevMemCopy(s64 a1, s64 a2, s64 a3);
 void gfdDevMemMove(void *d, void *s, u32 size);
-s64 gfdDevMemCompare(s64 a1, s64 a1_, s64 a3);
+s64 gfdDevMemCompare(s64 a1, s64 a2, s64 a3);
 #ifdef __cplusplus
 }
 #endif

@@ -9,7 +9,9 @@ class CreateMeshJob
 {
 public:
     s64 m_pVtable; ///< 0x0
-    u8 m_unk8[80]; ///< 0x8
+    u8 m_unk8[64]; ///< 0x8
+    u8 m_isStarted; ///< 0x48
+    u8 m_unk49[15]; ///< 0x49
     s64 m_pAsyncContext; ///< 0x58
 
     void Destroy();
@@ -25,6 +27,8 @@ public:
 SIZE_ASSERT(nn::pia::mesh::CreateMeshJob, 96);
 OFFSET_ASSERT(nn::pia::mesh::CreateMeshJob, m_pVtable, 0);
 OFFSET_ASSERT(nn::pia::mesh::CreateMeshJob, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::mesh::CreateMeshJob, m_isStarted, 72);
+OFFSET_ASSERT(nn::pia::mesh::CreateMeshJob, m_unk49, 73);
 OFFSET_ASSERT(nn::pia::mesh::CreateMeshJob, m_pAsyncContext, 88);
 
 namespace nn { namespace pia { namespace session { 

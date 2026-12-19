@@ -112,11 +112,15 @@ OFFSET_ASSERT(sprButtonEntryList, pLoader, 24);
 /// Size 0xA0.
 typedef struct sprMainSpriteSetEntry_tag
 {
-    u8 unk0[156]; ///< 0x0
+    u8 unk0[64]; ///< 0x0
+    s32 key; ///< 0x40
+    u8 unk44[88]; ///< 0x44
     s32 unk9c; ///< 0x9C
 } sprMainSpriteSetEntry;
 SIZE_ASSERT(sprMainSpriteSetEntry, 160);
 OFFSET_ASSERT(sprMainSpriteSetEntry, unk0, 0);
+OFFSET_ASSERT(sprMainSpriteSetEntry, key, 64);
+OFFSET_ASSERT(sprMainSpriteSetEntry, unk44, 68);
 OFFSET_ASSERT(sprMainSpriteSetEntry, unk9c, 156);
 
 /// Size 0xA0.
@@ -166,14 +170,14 @@ extern "C" {
 #endif
 bool sprMainIsSpriteSetReady(sprMainSpriteSet *a0);
 void subButtonEntryListAppend(s64 a0, char *a1, sprButtonEntryList *a2, sprButtonEntryList *a3);
-s64 sprMainFindSpriteIndex(sprMainSpriteSet *a0, s64 a1, s32 a2);
-void sprMainGetSpriteSetEntry(sprMainSpriteSet *a1, s64 a1_, s64 a3);
+s32 sprMainFindSpriteIndex(sprMainSpriteSet *a0, s64 a1, s32 a2);
+void sprMainGetSpriteSetEntry(sprMainSpriteSet *a1, s64 a2, s64 a3);
 s64 subButtonInfoLoadTaskUpdate(long double a1);
 void subButtonInfoLoadTaskEnd(void);
 void subButtonDrawInit(sprButtonDraw *a0);
 void subButtonDrawNoop(void);
 void subButtonDrawReset(sprButtonDraw *a0);
-s64 fldMouseWorkRectGetFlag(fldMouseWorkRect *a0);
+s32 fldMouseWorkRectGetFlag(fldMouseWorkRect *a0);
 void sprButtonDrawSetFlag(sprButtonDraw *a0, char a1);
 void fldMouseWorkItemSetFlag(fldMouseWorkItem *a0);
 void cmpButtonDrawStateReset(fldButtonDrawState *a0);

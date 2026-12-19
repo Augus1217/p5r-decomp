@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/data/datUnit.h"
+#include "target/core/src/utility/gfdName.h"
 
 /// Size 0x38.
 typedef struct gfdMorphController_tag
@@ -51,13 +52,15 @@ OFFSET_ASSERT(gfdMorphTarget_tag_0_t, pData, 16);
 /// Size 0x30.
 typedef struct gfdMorphWeightStream_tag
 {
-    u8 unk0[32]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    gfdName name; ///< 0x8
     s32 numWeights; ///< 0x20
     u8 unk24[4]; ///< 0x24
     s64 pBuffer; ///< 0x28
 } gfdMorphWeightStream;
 SIZE_ASSERT(gfdMorphWeightStream, 48);
 OFFSET_ASSERT(gfdMorphWeightStream, unk0, 0);
+OFFSET_ASSERT(gfdMorphWeightStream, name, 8);
 OFFSET_ASSERT(gfdMorphWeightStream, numWeights, 32);
 OFFSET_ASSERT(gfdMorphWeightStream, unk24, 36);
 OFFSET_ASSERT(gfdMorphWeightStream, pBuffer, 40);
@@ -72,7 +75,7 @@ s32 gfdMorphControllerStreamWrite(gfdStream *pStream, gfdMorphWeightStream *a1);
 s64 gfdMorphTargetRelease(gfdMorphTarget *a0);
 s64 gfdMorphTargetSetInitialShape(gfdMorphTarget *a0, u64 a1, u64 a2, u64 a3);
 gfdMorphTarget *gfdMorphTargetStreamRead(gfdStream *a0);
-s64 gfdMorphTargetStreamWrite(gfdStream *a0, gfdMorphTarget *a1);
+s32 gfdMorphTargetStreamWrite(gfdStream *a0, gfdMorphTarget *a1);
 s64 gfdMorphTargetAddRef(gfdMorphTarget *a0);
 #ifdef __cplusplus
 }

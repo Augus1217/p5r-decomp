@@ -2,6 +2,34 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/camp/cmpUi.h"
+#include "app/field/fldGallery.h"
+
+/// Size 0x10.
+typedef struct fclVideoViewerItemFlags_tag
+{
+    s8 isFocused; ///< 0x0
+    u8 unk1[10]; ///< 0x1
+    u8 isHidden; ///< 0xB
+    u8 unkc[4]; ///< 0xC
+} fclVideoViewerItemFlags;
+SIZE_ASSERT(fclVideoViewerItemFlags, 16);
+OFFSET_ASSERT(fclVideoViewerItemFlags, isFocused, 0);
+OFFSET_ASSERT(fclVideoViewerItemFlags, unk1, 1);
+OFFSET_ASSERT(fclVideoViewerItemFlags, isHidden, 11);
+OFFSET_ASSERT(fclVideoViewerItemFlags, unkc, 12);
+
+/// Size 0x30.
+typedef struct fclVideoViewerKeyEntry_tag
+{
+    s32 iconIndex; ///< 0x0
+    u8 unk4[40]; ///< 0x4
+    f32 iconScale; ///< 0x2C
+} fclVideoViewerKeyEntry;
+SIZE_ASSERT(fclVideoViewerKeyEntry, 48);
+OFFSET_ASSERT(fclVideoViewerKeyEntry, iconIndex, 0);
+OFFSET_ASSERT(fclVideoViewerKeyEntry, unk4, 4);
+OFFSET_ASSERT(fclVideoViewerKeyEntry, iconScale, 44);
 
 /// Size 0x4168.
 typedef struct fclVideoViewerDrawState_tag
@@ -13,18 +41,23 @@ typedef struct fclVideoViewerDrawState_tag
     s16 col; ///< 0xC
     s16 tabIndex; ///< 0xE
     s16 row; ///< 0x10
-    u8 unk12[12270]; ///< 0x12
+    u8 unk12[11984]; ///< 0x12
+    fclVideoViewerItemFlags itemFlags; ///< 0x2EE2
+    u8 unk2ef2[270]; ///< 0x2EF2
     u8 isBusy; ///< 0x3000
     u8 isShown; ///< 0x3001
     u8 isReset; ///< 0x3002
     u8 unk3003[13]; ///< 0x3003
     s64 pEntries; ///< 0x3010
-    u8 unk3018[768]; ///< 0x3018
+    subBackdropWork backdrop; ///< 0x3018
+    u8 unk3058[704]; ///< 0x3058
     f32 posX; ///< 0x3318
     f32 posY; ///< 0x331C
     f32 offsetX; ///< 0x3320
     f32 offsetY; ///< 0x3324
-    u8 unk3328[3004]; ///< 0x3328
+    u8 unk3328[2472]; ///< 0x3328
+    subInfoBoxMode infoBox; ///< 0x3CD0
+    u8 unk3cdc[520]; ///< 0x3CDC
     f32 iconX; ///< 0x3EE4
     f32 iconY; ///< 0x3EE8
     f32 frameX; ///< 0x3EEC
@@ -41,7 +74,8 @@ typedef struct fclVideoViewerDrawState_tag
     f32 barY; ///< 0x3F18
     f32 markX; ///< 0x3F1C
     f32 markY; ///< 0x3F20
-    u8 unk3f24[116]; ///< 0x3F24
+    fclVideoViewerKeyEntry keyEntry; ///< 0x3F24
+    u8 unk3f54[68]; ///< 0x3F54
     f32 slideStart; ///< 0x3F98
     f32 slideLen; ///< 0x3F9C
     u8 unk3fa0[4]; ///< 0x3FA0
@@ -101,17 +135,22 @@ OFFSET_ASSERT(fclVideoViewerDrawState, col, 12);
 OFFSET_ASSERT(fclVideoViewerDrawState, tabIndex, 14);
 OFFSET_ASSERT(fclVideoViewerDrawState, row, 16);
 OFFSET_ASSERT(fclVideoViewerDrawState, unk12, 18);
+OFFSET_ASSERT(fclVideoViewerDrawState, itemFlags, 12002);
+OFFSET_ASSERT(fclVideoViewerDrawState, unk2ef2, 12018);
 OFFSET_ASSERT(fclVideoViewerDrawState, isBusy, 12288);
 OFFSET_ASSERT(fclVideoViewerDrawState, isShown, 12289);
 OFFSET_ASSERT(fclVideoViewerDrawState, isReset, 12290);
 OFFSET_ASSERT(fclVideoViewerDrawState, unk3003, 12291);
 OFFSET_ASSERT(fclVideoViewerDrawState, pEntries, 12304);
-OFFSET_ASSERT(fclVideoViewerDrawState, unk3018, 12312);
+OFFSET_ASSERT(fclVideoViewerDrawState, backdrop, 12312);
+OFFSET_ASSERT(fclVideoViewerDrawState, unk3058, 12376);
 OFFSET_ASSERT(fclVideoViewerDrawState, posX, 13080);
 OFFSET_ASSERT(fclVideoViewerDrawState, posY, 13084);
 OFFSET_ASSERT(fclVideoViewerDrawState, offsetX, 13088);
 OFFSET_ASSERT(fclVideoViewerDrawState, offsetY, 13092);
 OFFSET_ASSERT(fclVideoViewerDrawState, unk3328, 13096);
+OFFSET_ASSERT(fclVideoViewerDrawState, infoBox, 15568);
+OFFSET_ASSERT(fclVideoViewerDrawState, unk3cdc, 15580);
 OFFSET_ASSERT(fclVideoViewerDrawState, iconX, 16100);
 OFFSET_ASSERT(fclVideoViewerDrawState, iconY, 16104);
 OFFSET_ASSERT(fclVideoViewerDrawState, frameX, 16108);
@@ -128,7 +167,8 @@ OFFSET_ASSERT(fclVideoViewerDrawState, barX, 16148);
 OFFSET_ASSERT(fclVideoViewerDrawState, barY, 16152);
 OFFSET_ASSERT(fclVideoViewerDrawState, markX, 16156);
 OFFSET_ASSERT(fclVideoViewerDrawState, markY, 16160);
-OFFSET_ASSERT(fclVideoViewerDrawState, unk3f24, 16164);
+OFFSET_ASSERT(fclVideoViewerDrawState, keyEntry, 16164);
+OFFSET_ASSERT(fclVideoViewerDrawState, unk3f54, 16212);
 OFFSET_ASSERT(fclVideoViewerDrawState, slideStart, 16280);
 OFFSET_ASSERT(fclVideoViewerDrawState, slideLen, 16284);
 OFFSET_ASSERT(fclVideoViewerDrawState, unk3fa0, 16288);
@@ -187,13 +227,56 @@ typedef struct fclVideoViewerWork_tag
     s32 scale; ///< 0x8
     u8 unkc[16]; ///< 0xC
     s32 frameCount; ///< 0x1C
-    u8 unk20[16052]; ///< 0x20
+    u8 unk20[11992]; ///< 0x20
+    fldViewRange rangeMain; ///< 0x2EF8
+    fldViewRange rangeSub; ///< 0x2F10
+    fldViewRange rangeFrame; ///< 0x2F28
+    fldViewRange rangeIcon; ///< 0x2F40
+    fldViewRange rangeBg; ///< 0x2F58
+    fldViewRange rangeCursor; ///< 0x2F70
+    fldViewRange rangeLeft; ///< 0x2F88
+    fldViewRange rangeRight; ///< 0x2FA0
+    fldViewRange rangeUp; ///< 0x2FB8
+    fldViewRange rangeDown; ///< 0x2FD0
+    fldViewRange rangeExtra; ///< 0x2FE8
+    u8 unk3000[24]; ///< 0x3000
+    fldGalleryCursor cursor; ///< 0x3018
+    u8 unk3060[712]; ///< 0x3060
+    subGalleryBlockParam blockParam; ///< 0x3328
+    subGalleryBlockLayout blockLayout; ///< 0x3378
+    fclGalleryList galleryList; ///< 0x33C8
+    u8 unk3d10[256]; ///< 0x3D10
+    cmpParticleParam particleParam; ///< 0x3E10
+    u8 unk3ecc[8]; ///< 0x3ECC
     s32 state; ///< 0x3ED4
     s64 size; ///< 0x3ED8
     s32 alpha; ///< 0x3EE0
-    u8 unk3ee4[308]; ///< 0x3EE4
+    f32 homeX; ///< 0x3EE4
+    f32 field_3ee8; ///< 0x3EE8
+    f32 leftX; ///< 0x3EEC
+    f32 field_3ef0; ///< 0x3EF0
+    f32 rightX; ///< 0x3EF4
+    f32 field_3ef8; ///< 0x3EF8
+    f32 bottomX; ///< 0x3EFC
+    f32 field_3f00; ///< 0x3F00
+    f32 topX; ///< 0x3F04
+    f32 field_3f08; ///< 0x3F08
+    f32 centerX; ///< 0x3F0C
+    f32 field_3f10; ///< 0x3F10
+    f32 edgeX; ///< 0x3F14
+    f32 field_3f18; ///< 0x3F18
+    f32 cornerX; ///< 0x3F1C
+    f32 field_3f20; ///< 0x3F20
+    u8 unk3f24[108]; ///< 0x3F24
+    fclGalleryScroll scroll; ///< 0x3F90
+    u8 unk3fd8[64]; ///< 0x3FD8
     s64 timer; ///< 0x4018
-    u8 unk4020[268]; ///< 0x4020
+    fclGalleryPanel panel; ///< 0x4020
+    u8 unk4068[64]; ///< 0x4068
+    fldGalleryFrame frameMain; ///< 0x40A8
+    u8 unk40c0[16]; ///< 0x40C0
+    fldGalleryFrame frameSub; ///< 0x40D0
+    u8 unk40e8[68]; ///< 0x40E8
     s8 isActive; ///< 0x412C
     u8 unk412d[3]; ///< 0x412D
     s64 velX; ///< 0x4130
@@ -207,12 +290,55 @@ OFFSET_ASSERT(fclVideoViewerWork, scale, 8);
 OFFSET_ASSERT(fclVideoViewerWork, unkc, 12);
 OFFSET_ASSERT(fclVideoViewerWork, frameCount, 28);
 OFFSET_ASSERT(fclVideoViewerWork, unk20, 32);
+OFFSET_ASSERT(fclVideoViewerWork, rangeMain, 12024);
+OFFSET_ASSERT(fclVideoViewerWork, rangeSub, 12048);
+OFFSET_ASSERT(fclVideoViewerWork, rangeFrame, 12072);
+OFFSET_ASSERT(fclVideoViewerWork, rangeIcon, 12096);
+OFFSET_ASSERT(fclVideoViewerWork, rangeBg, 12120);
+OFFSET_ASSERT(fclVideoViewerWork, rangeCursor, 12144);
+OFFSET_ASSERT(fclVideoViewerWork, rangeLeft, 12168);
+OFFSET_ASSERT(fclVideoViewerWork, rangeRight, 12192);
+OFFSET_ASSERT(fclVideoViewerWork, rangeUp, 12216);
+OFFSET_ASSERT(fclVideoViewerWork, rangeDown, 12240);
+OFFSET_ASSERT(fclVideoViewerWork, rangeExtra, 12264);
+OFFSET_ASSERT(fclVideoViewerWork, unk3000, 12288);
+OFFSET_ASSERT(fclVideoViewerWork, cursor, 12312);
+OFFSET_ASSERT(fclVideoViewerWork, unk3060, 12384);
+OFFSET_ASSERT(fclVideoViewerWork, blockParam, 13096);
+OFFSET_ASSERT(fclVideoViewerWork, blockLayout, 13176);
+OFFSET_ASSERT(fclVideoViewerWork, galleryList, 13256);
+OFFSET_ASSERT(fclVideoViewerWork, unk3d10, 15632);
+OFFSET_ASSERT(fclVideoViewerWork, particleParam, 15888);
+OFFSET_ASSERT(fclVideoViewerWork, unk3ecc, 16076);
 OFFSET_ASSERT(fclVideoViewerWork, state, 16084);
 OFFSET_ASSERT(fclVideoViewerWork, size, 16088);
 OFFSET_ASSERT(fclVideoViewerWork, alpha, 16096);
-OFFSET_ASSERT(fclVideoViewerWork, unk3ee4, 16100);
+OFFSET_ASSERT(fclVideoViewerWork, homeX, 16100);
+OFFSET_ASSERT(fclVideoViewerWork, field_3ee8, 16104);
+OFFSET_ASSERT(fclVideoViewerWork, leftX, 16108);
+OFFSET_ASSERT(fclVideoViewerWork, field_3ef0, 16112);
+OFFSET_ASSERT(fclVideoViewerWork, rightX, 16116);
+OFFSET_ASSERT(fclVideoViewerWork, field_3ef8, 16120);
+OFFSET_ASSERT(fclVideoViewerWork, bottomX, 16124);
+OFFSET_ASSERT(fclVideoViewerWork, field_3f00, 16128);
+OFFSET_ASSERT(fclVideoViewerWork, topX, 16132);
+OFFSET_ASSERT(fclVideoViewerWork, field_3f08, 16136);
+OFFSET_ASSERT(fclVideoViewerWork, centerX, 16140);
+OFFSET_ASSERT(fclVideoViewerWork, field_3f10, 16144);
+OFFSET_ASSERT(fclVideoViewerWork, edgeX, 16148);
+OFFSET_ASSERT(fclVideoViewerWork, field_3f18, 16152);
+OFFSET_ASSERT(fclVideoViewerWork, cornerX, 16156);
+OFFSET_ASSERT(fclVideoViewerWork, field_3f20, 16160);
+OFFSET_ASSERT(fclVideoViewerWork, unk3f24, 16164);
+OFFSET_ASSERT(fclVideoViewerWork, scroll, 16272);
+OFFSET_ASSERT(fclVideoViewerWork, unk3fd8, 16344);
 OFFSET_ASSERT(fclVideoViewerWork, timer, 16408);
-OFFSET_ASSERT(fclVideoViewerWork, unk4020, 16416);
+OFFSET_ASSERT(fclVideoViewerWork, panel, 16416);
+OFFSET_ASSERT(fclVideoViewerWork, unk4068, 16488);
+OFFSET_ASSERT(fclVideoViewerWork, frameMain, 16552);
+OFFSET_ASSERT(fclVideoViewerWork, unk40c0, 16576);
+OFFSET_ASSERT(fclVideoViewerWork, frameSub, 16592);
+OFFSET_ASSERT(fclVideoViewerWork, unk40e8, 16616);
 OFFSET_ASSERT(fclVideoViewerWork, isActive, 16684);
 OFFSET_ASSERT(fclVideoViewerWork, unk412d, 16685);
 OFFSET_ASSERT(fclVideoViewerWork, velX, 16688);
@@ -229,6 +355,24 @@ SIZE_ASSERT(fldMypalaceModelHandle, 17);
 OFFSET_ASSERT(fldMypalaceModelHandle, unk0, 0);
 OFFSET_ASSERT(fldMypalaceModelHandle, flags, 16);
 
+/// Size 0x150.
+typedef struct fldMypalaceMovieHeader_tag
+{
+    s16 frameCount; ///< 0x0
+    u8 unk2[20]; ///< 0x2
+    s16 loopCount; ///< 0x16
+    u8 unk18[308]; ///< 0x18
+    u8 playState; ///< 0x14C
+    u8 unk14d[3]; ///< 0x14D
+} fldMypalaceMovieHeader;
+SIZE_ASSERT(fldMypalaceMovieHeader, 336);
+OFFSET_ASSERT(fldMypalaceMovieHeader, frameCount, 0);
+OFFSET_ASSERT(fldMypalaceMovieHeader, unk2, 2);
+OFFSET_ASSERT(fldMypalaceMovieHeader, loopCount, 22);
+OFFSET_ASSERT(fldMypalaceMovieHeader, unk18, 24);
+OFFSET_ASSERT(fldMypalaceMovieHeader, playState, 332);
+OFFSET_ASSERT(fldMypalaceMovieHeader, unk14d, 333);
+
 /// Size 0x3F90.
 typedef struct fldMypalaceMovieWork_tag
 {
@@ -243,15 +387,22 @@ typedef struct fldMypalaceMovieWork_tag
     s16 lastIdx; ///< 0x14
     u8 unk16[6]; ///< 0x16
     s32 selIdx; ///< 0x1C
-    u8 unk20[396]; ///< 0x20
+    u8 unk20[108]; ///< 0x20
+    f32 fadeVolume; ///< 0x8C
+    u8 unk90[284]; ///< 0x90
     f32 subVolume; ///< 0x1AC
     u8 unk1b0[12]; ///< 0x1B0
     s8 isPlaying; ///< 0x1BC
     u8 unk1bd[5549]; ///< 0x1BD
     s16 imageCount; ///< 0x176A
-    u8 unk176c[6308]; ///< 0x176C
+    u8 unk176c[5962]; ///< 0x176C
+    fldMypalaceMovieHeader header; ///< 0x2EB6
+    u8 unk3006[10]; ///< 0x3006
     s64 pImageTable; ///< 0x3010
-    u8 unk3018[1128]; ///< 0x3018
+    fldViewLayout layout; ///< 0x3018
+    u8 unk3060[872]; ///< 0x3060
+    fldViewFadeParam galleryParam; ///< 0x33C8
+    u8 unk3474[12]; ///< 0x3474
     s64 pMovieData; ///< 0x3480
     u8 unk3488[144]; ///< 0x3488
     s64 pMovieSlot; ///< 0x3518
@@ -276,14 +427,21 @@ OFFSET_ASSERT(fldMypalaceMovieWork, lastIdx, 20);
 OFFSET_ASSERT(fldMypalaceMovieWork, unk16, 22);
 OFFSET_ASSERT(fldMypalaceMovieWork, selIdx, 28);
 OFFSET_ASSERT(fldMypalaceMovieWork, unk20, 32);
+OFFSET_ASSERT(fldMypalaceMovieWork, fadeVolume, 140);
+OFFSET_ASSERT(fldMypalaceMovieWork, unk90, 144);
 OFFSET_ASSERT(fldMypalaceMovieWork, subVolume, 428);
 OFFSET_ASSERT(fldMypalaceMovieWork, unk1b0, 432);
 OFFSET_ASSERT(fldMypalaceMovieWork, isPlaying, 444);
 OFFSET_ASSERT(fldMypalaceMovieWork, unk1bd, 445);
 OFFSET_ASSERT(fldMypalaceMovieWork, imageCount, 5994);
 OFFSET_ASSERT(fldMypalaceMovieWork, unk176c, 5996);
+OFFSET_ASSERT(fldMypalaceMovieWork, header, 11958);
+OFFSET_ASSERT(fldMypalaceMovieWork, unk3006, 12294);
 OFFSET_ASSERT(fldMypalaceMovieWork, pImageTable, 12304);
-OFFSET_ASSERT(fldMypalaceMovieWork, unk3018, 12312);
+OFFSET_ASSERT(fldMypalaceMovieWork, layout, 12312);
+OFFSET_ASSERT(fldMypalaceMovieWork, unk3060, 12384);
+OFFSET_ASSERT(fldMypalaceMovieWork, galleryParam, 13256);
+OFFSET_ASSERT(fldMypalaceMovieWork, unk3474, 13428);
 OFFSET_ASSERT(fldMypalaceMovieWork, pMovieData, 13440);
 OFFSET_ASSERT(fldMypalaceMovieWork, unk3488, 13448);
 OFFSET_ASSERT(fldMypalaceMovieWork, pMovieSlot, 13592);
@@ -337,7 +495,11 @@ OFFSET_ASSERT(fldMypalaceViewHandle, isReady, 16);
 typedef struct fldMypalaceViewRefs_tag
 {
     s64 pVtbl; ///< 0x0
-    u8 unk8[8]; ///< 0x8
+#ifdef __cplusplus
+    utlAllocator *pAlloc; ///< 0x8
+#else
+    void *pAlloc; ///< 0x8
+#endif
     s64 pNodeBase; ///< 0x10
     s64 pRefMain; ///< 0x18
     u8 unk20[16]; ///< 0x20
@@ -349,7 +511,7 @@ typedef struct fldMypalaceViewRefs_tag
 } fldMypalaceViewRefs;
 SIZE_ASSERT(fldMypalaceViewRefs, 88);
 OFFSET_ASSERT(fldMypalaceViewRefs, pVtbl, 0);
-OFFSET_ASSERT(fldMypalaceViewRefs, unk8, 8);
+OFFSET_ASSERT(fldMypalaceViewRefs, pAlloc, 8);
 OFFSET_ASSERT(fldMypalaceViewRefs, pNodeBase, 16);
 OFFSET_ASSERT(fldMypalaceViewRefs, pRefMain, 24);
 OFFSET_ASSERT(fldMypalaceViewRefs, unk20, 32);
@@ -359,12 +521,48 @@ OFFSET_ASSERT(fldMypalaceViewRefs, pRefAux, 64);
 OFFSET_ASSERT(fldMypalaceViewRefs, pRefExtra, 72);
 OFFSET_ASSERT(fldMypalaceViewRefs, pRefLast, 80);
 
+/// Size 0x10.
+typedef struct fldRainDirVec_tag
+{
+    f32 dirBase; ///< 0x0
+    f32 dirX; ///< 0x4
+    f32 dirY; ///< 0x8
+    f32 dirZ; ///< 0xC
+} fldRainDirVec;
+SIZE_ASSERT(fldRainDirVec, 16);
+OFFSET_ASSERT(fldRainDirVec, dirBase, 0);
+OFFSET_ASSERT(fldRainDirVec, dirX, 4);
+OFFSET_ASSERT(fldRainDirVec, dirY, 8);
+OFFSET_ASSERT(fldRainDirVec, dirZ, 12);
+
 /// Size 0x3328.
 typedef struct fldMypalace_tag
 {
-    u8 unk0[12304]; ///< 0x0
+    u8 unk0[80]; ///< 0x0
+    fldScrollState scrollState; ///< 0x50
+    fldSlotTable slotTable; ///< 0xA0
+    fldToggle toggle; ///< 0x9A8
+    u8 unk9a9[703]; ///< 0x9A9
+    fldMotion motionA; ///< 0xC68
+    fldMotion motionB; ///< 0xCAC
+    u8 unkcf0[8]; ///< 0xCF0
+    fldMotion motionC; ///< 0xCF8
+    fldMotion motionD; ///< 0xD3C
+    fldPairedValue pairedValueA; ///< 0xD80
+    fldPairedValue pairedValueB; ///< 0xD94
+    fldPairedValue pairedValueC; ///< 0xDA8
+    fldGalleryPulse pulseA; ///< 0xDBC
+    fldGalleryPulse pulseB; ///< 0xDE0
+    u8 unke04[4]; ///< 0xE04
+    fldRainDirVec rainDirVec; ///< 0xE08
+    u8 unke18[8696]; ///< 0xE18
     s64 pEntries; ///< 0x3010
-    u8 unk3018[768]; ///< 0x3018
+    fldTimedValue timedValue; ///< 0x3018
+    u8 unk3054[12]; ///< 0x3054
+    fldTweenTimer tweenTimer; ///< 0x3060
+    u8 unk3070[216]; ///< 0x3070
+    fldTweenState tweenState; ///< 0x3148
+    u8 unk3238[224]; ///< 0x3238
     f32 posX; ///< 0x3318
     f32 posY; ///< 0x331C
     f32 velX; ///< 0x3320
@@ -372,8 +570,30 @@ typedef struct fldMypalace_tag
 } fldMypalace;
 SIZE_ASSERT(fldMypalace, 13096);
 OFFSET_ASSERT(fldMypalace, unk0, 0);
+OFFSET_ASSERT(fldMypalace, scrollState, 80);
+OFFSET_ASSERT(fldMypalace, slotTable, 160);
+OFFSET_ASSERT(fldMypalace, toggle, 2472);
+OFFSET_ASSERT(fldMypalace, unk9a9, 2473);
+OFFSET_ASSERT(fldMypalace, motionA, 3176);
+OFFSET_ASSERT(fldMypalace, motionB, 3244);
+OFFSET_ASSERT(fldMypalace, unkcf0, 3312);
+OFFSET_ASSERT(fldMypalace, motionC, 3320);
+OFFSET_ASSERT(fldMypalace, motionD, 3388);
+OFFSET_ASSERT(fldMypalace, pairedValueA, 3456);
+OFFSET_ASSERT(fldMypalace, pairedValueB, 3476);
+OFFSET_ASSERT(fldMypalace, pairedValueC, 3496);
+OFFSET_ASSERT(fldMypalace, pulseA, 3516);
+OFFSET_ASSERT(fldMypalace, pulseB, 3552);
+OFFSET_ASSERT(fldMypalace, unke04, 3588);
+OFFSET_ASSERT(fldMypalace, rainDirVec, 3592);
+OFFSET_ASSERT(fldMypalace, unke18, 3608);
 OFFSET_ASSERT(fldMypalace, pEntries, 12304);
-OFFSET_ASSERT(fldMypalace, unk3018, 12312);
+OFFSET_ASSERT(fldMypalace, timedValue, 12312);
+OFFSET_ASSERT(fldMypalace, unk3054, 12372);
+OFFSET_ASSERT(fldMypalace, tweenTimer, 12384);
+OFFSET_ASSERT(fldMypalace, unk3070, 12400);
+OFFSET_ASSERT(fldMypalace, tweenState, 12616);
+OFFSET_ASSERT(fldMypalace, unk3238, 12856);
 OFFSET_ASSERT(fldMypalace, posX, 13080);
 OFFSET_ASSERT(fldMypalace, posY, 13084);
 OFFSET_ASSERT(fldMypalace, velX, 13088);
@@ -541,11 +761,15 @@ OFFSET_ASSERT(fldVideoViewerDrawParam, unk4, 4);
 typedef struct fldVideoViewerImageEntry_tag
 {
     s16 type; ///< 0x0
-    u8 unk2[10]; ///< 0x2
+    u8 unk2[6]; ///< 0x2
+    u16 movieId; ///< 0x8
+    u8 unka[2]; ///< 0xA
 } fldVideoViewerImageEntry;
 SIZE_ASSERT(fldVideoViewerImageEntry, 12);
 OFFSET_ASSERT(fldVideoViewerImageEntry, type, 0);
 OFFSET_ASSERT(fldVideoViewerImageEntry, unk2, 2);
+OFFSET_ASSERT(fldVideoViewerImageEntry, movieId, 8);
+OFFSET_ASSERT(fldVideoViewerImageEntry, unka, 10);
 
 /// Size 0x3900.
 typedef struct fldVideoViewerImageWork_tag
@@ -557,13 +781,15 @@ typedef struct fldVideoViewerImageWork_tag
     s16 nextIndex; ///< 0x10
     u8 unk12[2]; ///< 0x12
     s16 savedIndex; ///< 0x14
-    u8 unk16[28]; ///< 0x16
+    u8 unk16[10]; ///< 0x16
+    s16 imageIds[9]; ///< 0x20
     s16 scrollPos; ///< 0x32
     s16 scrollMax; ///< 0x34
     u8 unk36[12242]; ///< 0x36
     s64 startTick; ///< 0x3008
     s64 pImageEntries; ///< 0x3010
-    u8 unk3018[2276]; ///< 0x3018
+    fldViewLayout viewLayout; ///< 0x3018
+    u8 unk3060[2204]; ///< 0x3060
     s32 ringHead; ///< 0x38FC
 } fldVideoViewerImageWork;
 SIZE_ASSERT(fldVideoViewerImageWork, 14592);
@@ -575,12 +801,14 @@ OFFSET_ASSERT(fldVideoViewerImageWork, nextIndex, 16);
 OFFSET_ASSERT(fldVideoViewerImageWork, unk12, 18);
 OFFSET_ASSERT(fldVideoViewerImageWork, savedIndex, 20);
 OFFSET_ASSERT(fldVideoViewerImageWork, unk16, 22);
+OFFSET_ASSERT(fldVideoViewerImageWork, imageIds, 32);
 OFFSET_ASSERT(fldVideoViewerImageWork, scrollPos, 50);
 OFFSET_ASSERT(fldVideoViewerImageWork, scrollMax, 52);
 OFFSET_ASSERT(fldVideoViewerImageWork, unk36, 54);
 OFFSET_ASSERT(fldVideoViewerImageWork, startTick, 12296);
 OFFSET_ASSERT(fldVideoViewerImageWork, pImageEntries, 12304);
-OFFSET_ASSERT(fldVideoViewerImageWork, unk3018, 12312);
+OFFSET_ASSERT(fldVideoViewerImageWork, viewLayout, 12312);
+OFFSET_ASSERT(fldVideoViewerImageWork, unk3060, 12384);
 OFFSET_ASSERT(fldVideoViewerImageWork, ringHead, 14588);
 
 /// Size 0x58.
@@ -729,7 +957,7 @@ extern "C" {
 s64 fldVideoViewerStart(void);
 s64 fldVideoViewerUpdate(fldLightContext *a0, f32 a1);
 s64 fldNpcDataTaskDestroy(gfdTask *a0);
-s64 fldVideoViewerIsReady(void);
+s32 fldVideoViewerIsReady(void);
 void fldEvtFileSetFlag(s64 a0);
 void fldEvtFileRelease(void);
 s64 evtFileEventUpdate(gfdTask *a0);
@@ -741,7 +969,7 @@ u32 *fldMypalaceCreateSelectView(fldMypalaceSelectView *a0, f32 *a1, u32 a2);
 u32 *fldVideoViewerMouseInit(fldVideoViewerMouseWork *a0);
 void fldMypalaceInitVideoViewer(fldVideoViewer *a0);
 s64 fldVideoViewerSetTexture(fldVideoViewer *a0, s64 a1, s64 a2);
-s64 fldVideoViewerBindSwitches(void *a1, s64 a1_, s64 a3);
+s64 fldVideoViewerBindSwitches(void *a1, s64 a2, s64 a3);
 void subMypalaceUpdate(fldMypalace *a0, f32 a1);
 void subVideoViewerWorkInit(fclVideoViewerWork *a0);
 s64 subVideoViewerStart(void);

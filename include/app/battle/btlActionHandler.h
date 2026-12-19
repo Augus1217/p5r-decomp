@@ -21,7 +21,7 @@ public:
     void SendTarget(btl::Package *a0);
     void SendEscape(btl::Package *a0);
     void SendFlee(btl::Package *a0);
-    void SendLinkCmd(long a0, long a3);
+    void SendLinkCmd(s64 a0, s64 a3);
     void SendHelp(btl::Package *a0);
     void SendTalk(btl::Package *a0);
     void SendSpecial(btl::Package *a0);
@@ -32,7 +32,7 @@ public:
     void SendTargetByID(btl::Package *a0);
     void SendOrder(btl::Package *a0);
     void ParticipateAction(btl::Package *a0);
-    void SendCancel(long a0);
+    void SendCancel(s64 a0);
 };
 SIZE_ASSERT(btlActionHandler, 8);
 

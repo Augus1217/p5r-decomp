@@ -134,7 +134,7 @@ public:
         u8 m_PrevShown; ///< 0x100
         u8 m_unk101[7]; ///< 0x101
 
-        void Update(float deltaTime);
+        void Update(f32 deltaTime);
     };
     btl::Unit_8_t *m_pWork; ///< 0x8
     void *m_pFutureWork; ///< 0x10
@@ -171,7 +171,9 @@ public:
     s32 m_Depth; ///< 0x158
     u8 unk15c[4]; ///< 0x15C
     s32 m_Phase; ///< 0x160
-    u8 unk164[12]; ///< 0x164
+    u8 unk164[4]; ///< 0x164
+    s32 m_StateBits; ///< 0x168
+    u8 unk164_[4]; ///< 0x16C
     s64 m_pEffectLink; ///< 0x170
     btl::Unit_178_t *m_pLinkHead; ///< 0x178
     btl::Unit_180_t *m_pLinkNode; ///< 0x180
@@ -208,7 +210,10 @@ public:
     f32 m_PrevViewX; ///< 0x21C
     u8 unk218[8]; ///< 0x220
     f32 m_PrevViewY; ///< 0x228
-    u8 unk224[16]; ///< 0x22C
+    f32 m_Ease; ///< 0x22C
+    f32 field_230; ///< 0x230
+    f32 m_Stiffness; ///< 0x234
+    f32 field_238; ///< 0x238
     f32 m_Alpha; ///< 0x23C
     s32 m_Max; ///< 0x240
     f32 m_Fade; ///< 0x244
@@ -219,7 +224,7 @@ public:
 
     virtual ~Unit();
     btl::Unit *Create(datUnit *a0, char a1, char a2);
-    void SetCollision(int type);
+    void SetCollision(s32 type);
     char IsReady() const;
     void SetHPGauge(btl::Package *pkg, void *handle);
     long double GetCollisionCenter() const;
@@ -228,25 +233,25 @@ public:
     void GetCollisionOffset() const;
     u64 *GetCollisionBottomOffset() const;
     long double GetCollisionRadius() const;
-    char IsCollision(btl::Unit *trgUnit, gfw::Point3 const&trgCenter, float space) const;
-    char IsCollision(gfw::Point3 const&ownCenter, btl::Unit *trgUnit, gfw::Point3 const&trgCenter, float space) const;
-    s64 UpdateEffects(btl::Package *a0, float a1);
-    void UpdateControl(btl::Package *pkg, float deltaTime);
+    char IsCollision(btl::Unit *trgUnit, gfw::Point3 const&trgCenter, f32 space) const;
+    char IsCollision(gfw::Point3 const&ownCenter, btl::Unit *trgUnit, gfw::Point3 const&trgCenter, f32 space) const;
+    s64 UpdateEffects(btl::Package *a0, f32 a1);
+    void UpdateControl(btl::Package *pkg, f32 deltaTime);
     long double GetCenterPosition();
-    s64 AddDamageEffect(btl::Package *a0, int a1);
-    s64 AddDamageMoney(btlPackageMoney *a0, unsigned int a1, int a2);
+    s64 AddDamageEffect(btl::Package *a0, s32 a1);
+    s64 AddDamageMoney(btlPackageMoney *a0, u32 a1, s32 a2);
     u32 *SetHitFlag(char a0, char a1);
     s64 UpdateEndTurnGauge(btlPackageEndTurn *a0, char a1);
-    s64 UpdateAttackGauge(btlPackageAttack *a0, int a1, int a2);
-    s64 IsGaugeReady(btlPackageGauge *a0, char a1);
+    s64 UpdateAttackGauge(btlPackageAttack *a0, s32 a1, s32 a2);
+    s32 IsGaugeReady(btlPackageGauge *a0, char a1);
     s64 ResetGauge();
     s64 UpdateGaugeEffect(btl::Package *a0, btlUnitEffectArg *a1);
     u64 *SetActorNodeOwner();
     u64 *GetBoundingSphere(btl::Package *a0, btl::Package *a1);
     gfdLight *CreateLight();
-    void SetLightDirection(float a0, float a1, float a2);
-    void SetLightAmbient(float a0, float a1, float a2, float a3);
-    void SetLightDiffuse(float a0, float a1, float a2, float a3);
+    void SetLightDirection(f32 a0, f32 a1, f32 a2);
+    void SetLightAmbient(f32 a0, f32 a1, f32 a2, f32 a3);
+    void SetLightDiffuse(f32 a0, f32 a1, f32 a2, f32 a3);
 };
 }
 SIZE_ASSERT(btl::Unit, 608);
@@ -286,6 +291,8 @@ OFFSET_ASSERT(btl::Unit, m_Depth, 344);
 OFFSET_ASSERT(btl::Unit, unk15c, 348);
 OFFSET_ASSERT(btl::Unit, m_Phase, 352);
 OFFSET_ASSERT(btl::Unit, unk164, 356);
+OFFSET_ASSERT(btl::Unit, m_StateBits, 360);
+OFFSET_ASSERT(btl::Unit, unk164_, 364);
 OFFSET_ASSERT(btl::Unit, m_pEffectLink, 368);
 OFFSET_ASSERT(btl::Unit, m_pLinkHead, 376);
 OFFSET_ASSERT(btl::Unit, m_pLinkNode, 384);
@@ -322,7 +329,10 @@ OFFSET_ASSERT(btl::Unit, unk20a, 530);
 OFFSET_ASSERT(btl::Unit, m_PrevViewX, 540);
 OFFSET_ASSERT(btl::Unit, unk218, 544);
 OFFSET_ASSERT(btl::Unit, m_PrevViewY, 552);
-OFFSET_ASSERT(btl::Unit, unk224, 556);
+OFFSET_ASSERT(btl::Unit, m_Ease, 556);
+OFFSET_ASSERT(btl::Unit, field_230, 560);
+OFFSET_ASSERT(btl::Unit, m_Stiffness, 564);
+OFFSET_ASSERT(btl::Unit, field_238, 568);
 OFFSET_ASSERT(btl::Unit, m_Alpha, 572);
 OFFSET_ASSERT(btl::Unit, m_Max, 576);
 OFFSET_ASSERT(btl::Unit, m_Fade, 580);
@@ -529,7 +539,8 @@ typedef struct btlCutsceneUnitView_tag
     btlUnitRotator *pRotator; ///< 0x50
     u8 unk58[24]; ///< 0x58
     s64 unk70; ///< 0x70
-    u8 unk78[145]; ///< 0x78
+    u8 unk78[144]; ///< 0x78
+    u8 bitFlags; ///< 0x108
     s8 flags; ///< 0x109
     u8 unk10a[70]; ///< 0x10A
 } btlCutsceneUnitView;
@@ -542,6 +553,7 @@ OFFSET_ASSERT(btlCutsceneUnitView, pRotator, 80);
 OFFSET_ASSERT(btlCutsceneUnitView, unk58, 88);
 OFFSET_ASSERT(btlCutsceneUnitView, unk70, 112);
 OFFSET_ASSERT(btlCutsceneUnitView, unk78, 120);
+OFFSET_ASSERT(btlCutsceneUnitView, bitFlags, 264);
 OFFSET_ASSERT(btlCutsceneUnitView, flags, 265);
 OFFSET_ASSERT(btlCutsceneUnitView, unk10a, 266);
 
@@ -888,15 +900,15 @@ OFFSET_ASSERT(datEncountTable, extraData2b, 43);
 
 extern "C" {
 s64 btlUnitReleaseActor(btl::Unit *a0);
-s64 btlUnitIsNineFlag(s64 a1);
+s32 btlUnitIsNineFlag(s64 a1);
 void btlUnitCopyRef(btlUnitRef *a0, btlUnitRef *a1);
 f32 btlUnitGetHomeX(btl::Unit *a0);
 void btlUnitUpdateRotation(btlCutsceneUnitView *a0, s64 a1, long double a2);
 long double j__ZN3btl4Unit17GetCenterPositionEv(btl::Unit *a0);
 bool btlUnitCanBeHit(datUnit *a0);
-s64 btlUnitGetSkillList(long double a0, btl::Unit *a1);
-s64 btlEnemySetupEntry(s64 a1, s64 a1_);
-void btlEnemySetup(btlEnemyUnit *a1, btlEnemySetupSource *a1_);
+s32 btlUnitGetSkillList(long double a0, btl::Unit *a1);
+s64 btlEnemySetupEntry(s64 a1, s64 a2);
+void btlEnemySetup(btlEnemyUnit *a1, btlEnemySetupSource *a2);
 datEncountTable *btlEncountBonus(btlEncountBonus_t *a0, btlEncountBonusSource *a1);
 datEncountTable *btlEncountBonusAdd(btlEncountBonus_t *a0, btlEncountBonusAddSource *a1);
 datEncountTable *btlEncountSlot(btlEncountSlot_t *a0, btlEncountSlotSource *a1);

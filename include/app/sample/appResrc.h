@@ -59,9 +59,9 @@ typedef struct appResrcTexDispShake_tag
 {
     f32 blendX; ///< 0x0
     f32 blendY; ///< 0x4
-    u8 unk8[4]; ///< 0x8
+    f32 shakeFrom; ///< 0x8
     f32 blendStart; ///< 0xC
-    u8 unk10[4]; ///< 0x10
+    f32 shakeTo; ///< 0x10
     f32 blendWave; ///< 0x14
     f32 shakeCount; ///< 0x18
     f32 blendRate; ///< 0x1C
@@ -70,9 +70,9 @@ typedef struct appResrcTexDispShake_tag
 SIZE_ASSERT(appResrcTexDispShake, 36);
 OFFSET_ASSERT(appResrcTexDispShake, blendX, 0);
 OFFSET_ASSERT(appResrcTexDispShake, blendY, 4);
-OFFSET_ASSERT(appResrcTexDispShake, unk8, 8);
+OFFSET_ASSERT(appResrcTexDispShake, shakeFrom, 8);
 OFFSET_ASSERT(appResrcTexDispShake, blendStart, 12);
-OFFSET_ASSERT(appResrcTexDispShake, unk10, 16);
+OFFSET_ASSERT(appResrcTexDispShake, shakeTo, 16);
 OFFSET_ASSERT(appResrcTexDispShake, blendWave, 20);
 OFFSET_ASSERT(appResrcTexDispShake, shakeCount, 24);
 OFFSET_ASSERT(appResrcTexDispShake, blendRate, 28);
@@ -94,7 +94,7 @@ extern "C" {
 s64 appResrcTexDispStart(gfdTask *a0, s32 a1, s32 a2);
 s64 appResrcTexDispTaskUpdate(gfdTask *a0);
 s64 appResrcTexDispTaskExit(gfdTask *a0);
-s64 appResrcTexDispIsReady(s64 a1);
+s32 appResrcTexDispIsReady(s64 a1);
 void appResrcTexDispFadeStart(u32 a0, s32 a1, s32 a2, s32 a3);
 void appResrcTexDispStartLowPriority(u32 a0, s32 a1, s32 a2, s32 a3);
 void appResrcTexDispFree(u32 a0, s32 a1);

@@ -129,12 +129,24 @@ OFFSET_ASSERT(itfMsgEffectPanelList, slot28Used, 2028);
 OFFSET_ASSERT(itfMsgEffectPanelList, unk7ed, 2029);
 OFFSET_ASSERT(itfMsgEffectPanelList, slot29Used, 2100);
 
+/// Size 0x3.
+typedef struct itfMsgPanelKeyIndex_tag
+{
+    u8 keyIndexA; ///< 0x0
+    u8 keyIndexB; ///< 0x1
+    u8 keyIndexC; ///< 0x2
+} itfMsgPanelKeyIndex;
+SIZE_ASSERT(itfMsgPanelKeyIndex, 3);
+OFFSET_ASSERT(itfMsgPanelKeyIndex, keyIndexA, 0);
+OFFSET_ASSERT(itfMsgPanelKeyIndex, keyIndexB, 1);
+OFFSET_ASSERT(itfMsgPanelKeyIndex, keyIndexC, 2);
+
 /// Size 0x80.
 typedef struct itfMsgPanelBlendState_tag
 {
     u8 unk0[112]; ///< 0x0
     u8 blendMode; ///< 0x70
-    u8 unk71[3]; ///< 0x71
+    itfMsgPanelKeyIndex keyIndex; ///< 0x71
     s32 blendStep; ///< 0x74
     s32 blendCount; ///< 0x78
     f32 blendAlpha; ///< 0x7C
@@ -142,7 +154,7 @@ typedef struct itfMsgPanelBlendState_tag
 SIZE_ASSERT(itfMsgPanelBlendState, 128);
 OFFSET_ASSERT(itfMsgPanelBlendState, unk0, 0);
 OFFSET_ASSERT(itfMsgPanelBlendState, blendMode, 112);
-OFFSET_ASSERT(itfMsgPanelBlendState, unk71, 113);
+OFFSET_ASSERT(itfMsgPanelBlendState, keyIndex, 113);
 OFFSET_ASSERT(itfMsgPanelBlendState, blendStep, 116);
 OFFSET_ASSERT(itfMsgPanelBlendState, blendCount, 120);
 OFFSET_ASSERT(itfMsgPanelBlendState, blendAlpha, 124);
@@ -168,7 +180,7 @@ typedef struct itfMsgPanelCornerState_tag
     f32 dw; ///< 0x3C
     u8 unk40[176]; ///< 0x40
     u8 mode; ///< 0xF0
-    u8 unkf1[3]; ///< 0xF1
+    itfMsgPanelKeyIndex keyIndex; ///< 0xF1
     s32 fadeStep; ///< 0xF4
     s32 fadeCount; ///< 0xF8
     f32 fadeAlpha; ///< 0xFC
@@ -224,7 +236,7 @@ OFFSET_ASSERT(itfMsgPanelCornerState, dz, 56);
 OFFSET_ASSERT(itfMsgPanelCornerState, dw, 60);
 OFFSET_ASSERT(itfMsgPanelCornerState, unk40, 64);
 OFFSET_ASSERT(itfMsgPanelCornerState, mode, 240);
-OFFSET_ASSERT(itfMsgPanelCornerState, unkf1, 241);
+OFFSET_ASSERT(itfMsgPanelCornerState, keyIndex, 241);
 OFFSET_ASSERT(itfMsgPanelCornerState, fadeStep, 244);
 OFFSET_ASSERT(itfMsgPanelCornerState, fadeCount, 248);
 OFFSET_ASSERT(itfMsgPanelCornerState, fadeAlpha, 252);
@@ -260,18 +272,6 @@ OFFSET_ASSERT(itfMsgPanelCornerState, lx, 368);
 OFFSET_ASSERT(itfMsgPanelCornerState, ly, 372);
 OFFSET_ASSERT(itfMsgPanelCornerState, lz, 376);
 OFFSET_ASSERT(itfMsgPanelCornerState, lw, 380);
-
-/// Size 0x3.
-typedef struct itfMsgPanelKeyIndex_tag
-{
-    u8 keyIndexA; ///< 0x0
-    u8 keyIndexB; ///< 0x1
-    u8 keyIndexC; ///< 0x2
-} itfMsgPanelKeyIndex;
-SIZE_ASSERT(itfMsgPanelKeyIndex, 3);
-OFFSET_ASSERT(itfMsgPanelKeyIndex, keyIndexA, 0);
-OFFSET_ASSERT(itfMsgPanelKeyIndex, keyIndexB, 1);
-OFFSET_ASSERT(itfMsgPanelKeyIndex, keyIndexC, 2);
 
 /// Size 0x310.
 typedef struct itfMsgPanelKeyState_tag
@@ -680,17 +680,21 @@ OFFSET_ASSERT(itfMsgPanelKeyState, pSrc, 780);
 /// Size 0xD0.
 typedef struct itfMsgPanelScaledState_tag
 {
-    u8 unk0[192]; ///< 0x0
+    u8 unk0[140]; ///< 0x0
+    f32 scale; ///< 0x8C
+    u8 unk90[48]; ///< 0x90
     u8 state; ///< 0xC0
-    u8 unkc1[3]; ///< 0xC1
+    itfMsgPanelKeyIndex keyIndex; ///< 0xC1
     s32 step; ///< 0xC4
     s32 stepCount; ///< 0xC8
     f32 timer; ///< 0xCC
 } itfMsgPanelScaledState;
 SIZE_ASSERT(itfMsgPanelScaledState, 208);
 OFFSET_ASSERT(itfMsgPanelScaledState, unk0, 0);
+OFFSET_ASSERT(itfMsgPanelScaledState, scale, 140);
+OFFSET_ASSERT(itfMsgPanelScaledState, unk90, 144);
 OFFSET_ASSERT(itfMsgPanelScaledState, state, 192);
-OFFSET_ASSERT(itfMsgPanelScaledState, unkc1, 193);
+OFFSET_ASSERT(itfMsgPanelScaledState, keyIndex, 193);
 OFFSET_ASSERT(itfMsgPanelScaledState, step, 196);
 OFFSET_ASSERT(itfMsgPanelScaledState, stepCount, 200);
 OFFSET_ASSERT(itfMsgPanelScaledState, timer, 204);
@@ -1092,7 +1096,7 @@ void itfMsgPanelPickKeyIndices(itfMsgPanelKeyIndex *a0, char a1);
 void itfMsgPanelBlendCornerKeys(itfMsgPanelCornerState *a0, f32 a1);
 void itfMsgPanelBlendScaledKeys(itfMsgPanelScaledState *a0, f32 a1);
 void itfMsgEffectPanelStart(itfMsgEffectPanelList *a0, f32 a1, f32 a2);
-s64 itfMsgWindowAnimUpdate(itfMsgWindowAnimState *a0);
+s32 itfMsgWindowAnimUpdate(itfMsgWindowAnimState *a0);
 void itfSelectWindowDraw(s64 a0, itfSelectWindowDraw_t *a1);
 void itfSelectPieceNextPattern(itfSelectPieceTable *a0, f32 a1);
 void itfSelectPieceUpdate(itfSelectPiece *a0, f32 a1, f32 a2);

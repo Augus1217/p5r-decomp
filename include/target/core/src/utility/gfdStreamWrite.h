@@ -148,7 +148,7 @@ OFFSET_ASSERT(gfdTrack, id, 0);
 /// Size 0x28.
 typedef struct gfdTransform_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 posW; ///< 0x0
     f32 posX; ///< 0x4
     f32 posY; ///< 0x8
     f32 posZ; ///< 0xC
@@ -160,7 +160,7 @@ typedef struct gfdTransform_tag
     f32 scaleY; ///< 0x24
 } gfdTransform;
 SIZE_ASSERT(gfdTransform, 40);
-OFFSET_ASSERT(gfdTransform, unk0, 0);
+OFFSET_ASSERT(gfdTransform, posW, 0);
 OFFSET_ASSERT(gfdTransform, posX, 4);
 OFFSET_ASSERT(gfdTransform, posY, 8);
 OFFSET_ASSERT(gfdTransform, posZ, 12);
@@ -188,45 +188,45 @@ OFFSET_ASSERT(gfdVec3Key, z, 12);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdStreamReadTransform(gfdStream *a1, f32 *a1_);
-s64 gfdStreamWriteTransform(gfdStream *a1, f32 *a1_);
+void gfdStreamReadTransform(gfdStream *a1, f32 *a2);
+s64 gfdStreamWriteTransform(gfdStream *a1, f32 *a2);
 f32 gfdTransformAngleDist(gfdTransform *a, gfdTransform *b);
-void gfdStreamReadPose(gfdStream *a1, f32 *a1_);
-s64 gfdStreamWritePose(gfdStream *a0, gfdPose *a1);
+void gfdStreamReadPose(gfdStream *a1, f32 *a2);
+s32 gfdStreamWritePose(gfdStream *a0, gfdPose *a1);
 f32 gfdPoseDistance(gfdPose *a, gfdPose *b);
-void gfdStreamReadVec3(gfdStream *a1, f32 *a1_);
-s64 gfdStreamWriteVec3(gfdStream *a1, f32 *a1_);
+void gfdStreamReadVec3(gfdStream *a1, f32 *a2);
+s64 gfdStreamWriteVec3(gfdStream *a1, f32 *a2);
 f32 gfdVec3Compare(gfdEPLVector3 *a, gfdEPLVector3 *b);
-void gfdStreamReadVec4(gfdStream *a1, f32 *a1_);
-s64 gfdStreamWriteVec4(gfdStream *a1, f32 *a1_);
+void gfdStreamReadVec4(gfdStream *a1, f32 *a2);
+s64 gfdStreamWriteVec4(gfdStream *a1, f32 *a2);
 f32 gfdFadeRectCompare(gfdFadeRect *a, gfdFadeRect *b);
-void gfdStreamReadScalar(gfdStream *a1, f32 *a1_);
-s64 gfdStreamWriteScalar(gfdStream *a1, f32 *a1_);
+void gfdStreamReadScalar(gfdStream *a1, f32 *a2);
+s64 gfdStreamWriteScalar(gfdStream *a1, f32 *a2);
 f32 gfdFloatAbsDiff(f32 *a, f32 *b);
-void gfdStreamReadFloat5(gfdStream *a1, f32 *a1_);
-s64 gfdStreamWriteFloat5(gfdStream *a1, f32 *a1_);
+void gfdStreamReadFloat5(gfdStream *a1, f32 *a2);
+s64 gfdStreamWriteFloat5(gfdStream *a1, f32 *a2);
 f32 gfdValue5Compare(gfdFadeParams *a, gfdFadeParams *b);
 u32 *gfdWordCopy(u32 *dst, u32 *src);
-void gfdStreamReadFloatOut(gfdStream *a1, f32 *a1_);
-s64 gfdStreamWriteFloatOut(gfdStream *a1, f32 *a1_);
+void gfdStreamReadFloatOut(gfdStream *a1, f32 *a2);
+s64 gfdStreamWriteFloatOut(gfdStream *a1, f32 *a2);
 f32 gfdFloatAbsDelta(f32 *a, f32 *b);
 void gfdTrackApply(gfdTrack *a0, gfdTrackSource *a1, s64 a2, f32 a3);
-s64 gfdStreamReadRecord(gfdStream *a1, gfdStreamRecord *a1_);
-s64 gfdStreamWritePoseFlagged(gfdStream *a1, u32 *a1_);
+s64 gfdStreamReadRecord(gfdStream *a1, gfdStreamRecord *a2);
+s64 gfdStreamWritePoseFlagged(gfdStream *a1, u32 *a2);
 f32 gfdPoseDistanceOffset(void *a, void *b);
 void gfdTweenUpdate(gfdAnimationLight *a0, gfdAnimationLight *a1, f32 *a2, f32 a3);
-s64 gfdTweenRead(gfdStream *a1, gfdAnimationLight *a1_);
-s64 gfdTweenWrite(gfdStream *a1, f32 *a1_);
+s64 gfdTweenRead(gfdStream *a1, gfdAnimationLight *a2);
+s64 gfdTweenWrite(gfdStream *a1, f32 *a2);
 f32 gfdVec3EqualDist(gfdVec3Key *a, gfdVec3Key *b);
 void gfdEaseUpdate(f32 *a0, f32 *a1, gfdEaseGoal *a2, f32 a3);
-s64 gfdStreamReadFlaggedFloat(gfdStream *a1, gfdAnimationShape *a1_);
-s64 gfdStreamWriteFlaggedFloat(gfdStream *a1, f32 *a1_);
+s64 gfdStreamReadFlaggedFloat(gfdStream *a1, gfdAnimationShape *a2);
+s64 gfdStreamWriteFlaggedFloat(gfdStream *a1, f32 *a2);
 f32 gfdFloatDist(gfdFloatFrom *a0, gfdFloatTo *a1);
 s32 *gfdIdTableCopy(gfdIdTable *dst, gfdIdTable *src);
-void gfdStreamReadFloats(gfdStream *a1, f32 *a1_);
-s64 gfdStreamWriteFloats(gfdStream *a1, f32 *a1_);
+void gfdStreamReadFloats(gfdStream *a1, f32 *a2);
+s64 gfdStreamWriteFloats(gfdStream *a1, f32 *a2);
 f64 gfdGetFloatMax(void);
-s64 gfdMemCopyRecord(s64 a1, s64 a1_);
+s64 gfdMemCopyRecord(s64 a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

@@ -15,7 +15,7 @@ s64 criAdec_SetInputSj(u64 a0, s64 a1);
 s64 criAdec_SetOutputSj(u64 a0, u32 a1, s64 a2);
 u64 *criAdec_Start(void *a0);
 u64 *criAdec_Stop(void *a0);
-s64 criAdec_GetStatus(u64 *a0);
+s32 criAdec_GetStatus(u64 *a0);
 u64 *criAdec_Execute(void *a0);
 s64 criAdec_TerminateSupply(u64 a0);
 u64 *criAdec_InsertHeader(void *a0);

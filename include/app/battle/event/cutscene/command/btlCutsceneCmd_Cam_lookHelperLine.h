@@ -10,7 +10,9 @@ class CutsceneCmd_Cam_lookHelperLine
 public:
     u8 m_unk8[8]; ///< 0x8
     s32 m_CmdType; ///< 0x10
-    u8 m_unk14[140]; ///< 0x14
+    u8 m_unk14[16]; ///< 0x14
+    u8 m_Flags; ///< 0x24
+    u8 m_unk25[123]; ///< 0x25
     btl::event::CutsceneCmdPackage *m_pPackage; ///< 0xA0
     u8 m_ResourceIds[8]; ///< 0xA8
     s64 m_NodeIndices; ///< 0xB0
@@ -26,7 +28,7 @@ public:
     virtual s64 Load();
     virtual s64 IsReady();
     virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     virtual s64 AfterRun();
     virtual s64 CutsceneCmd_Base_Run();
     virtual s64 Reset();
@@ -43,6 +45,8 @@ SIZE_ASSERT(btl::event::CutsceneCmd_Cam_lookHelperLine, 208);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_lookHelperLine, m_unk8, 8);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_lookHelperLine, m_CmdType, 16);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_lookHelperLine, m_unk14, 20);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_lookHelperLine, m_Flags, 36);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_lookHelperLine, m_unk25, 37);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_lookHelperLine, m_pPackage, 160);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_lookHelperLine, m_ResourceIds, 168);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_lookHelperLine, m_NodeIndices, 176);

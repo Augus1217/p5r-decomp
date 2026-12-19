@@ -19,7 +19,7 @@ public:
     virtual void processCollision(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3);
     virtual f32 calculateTimeOfImpact(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3);
     virtual s64 getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *>&a0);
-    btConvexPlaneCollisionAlgorithm(btPersistentManifold *a0, btCollisionAlgorithmConstructionInfo const&a1, btCollisionObject *a2, btCollisionObject *a3, bool a4, int a5, int a6);
+    btConvexPlaneCollisionAlgorithm(btPersistentManifold *a0, btCollisionAlgorithmConstructionInfo const&a1, btCollisionObject *a2, btCollisionObject *a3, bool a4, s32 a5, s32 a6);
     void collideSingleContact(btQuaternion const&a0, btCollisionObject *a1, btCollisionObject *a2, btDispatcherInfo const&a3, btManifoldResult *a4);
 };
 SIZE_ASSERT(btConvexPlaneCollisionAlgorithm, 8);

@@ -49,7 +49,7 @@ s64 fldSoundPlayOffset(appResrcUnit *a0, appResrcUnit *a1, char *a2, char *a3, f
 s64 fldSoundStop(appResrcUnit *a0, s64 a1);
 s64 fldSoundEnvStopCue(appResrcUnit *a0, u16 a1, u16 a2);
 s64 fldNpcSeTranslateUpdate(appResrcUnit *a0, s16 a1);
-s64 fldSoundEnvSourceUpdate(appResrcUnit *a0, appResrcUnit *a1);
+s32 fldSoundEnvSourceUpdate(appResrcUnit *a0, appResrcUnit *a1);
 fldCurve_t *fldCurveSetWorldLine(fldNodeAllocOps *a0, s32 *a1, appResrcUnit *a2);
 #ifdef __cplusplus
 }

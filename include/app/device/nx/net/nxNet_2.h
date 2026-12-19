@@ -14,8 +14,8 @@ public:
     virtual s64 NetTextBufferClear();
     virtual void Trace();
     virtual void NetPiaStringSetCharsWide();
-    virtual s64 Encode(int *a0, errMsgWire *a1, unsigned int a2, nn::pia::Result *a3);
-    virtual s64 Decode(errMsgLongIn *a0, unsigned int a1, nn::pia::Result *a2);
+    virtual s64 Encode(s32 *a0, errMsgWire *a1, u32 a2, nn::pia::Result *a3);
+    virtual s64 Decode(errMsgLongIn *a0, u32 a1, nn::pia::Result *a2);
     virtual s64 GetEncodedSize();
 };
 SIZE_ASSERT(ErrMsgLong, 8);
@@ -32,8 +32,8 @@ public:
     virtual s64 NetRecordClear();
     virtual void Trace();
     virtual void NetStringBufSet();
-    virtual s64 Encode(int *a0, errMsgWire *a1, unsigned int a2, nn::pia::Result *a3);
-    virtual s64 Decode(errMsgMediumIn *a0, unsigned int a1, nn::pia::Result *a2);
+    virtual s64 Encode(s32 *a0, errMsgWire *a1, u32 a2, nn::pia::Result *a3);
+    virtual s64 Decode(errMsgMediumIn *a0, u32 a1, nn::pia::Result *a2);
     virtual s64 GetEncodedSize();
 };
 SIZE_ASSERT(ErrMsgMedium, 8);
@@ -50,8 +50,8 @@ public:
     virtual s64 NetQueueStateInit();
     virtual void Trace();
     virtual void NetPiaStringSetChars();
-    virtual s64 Encode(int *a0, errMsgWire *a1, unsigned int a2, nn::pia::Result *a3);
-    virtual s64 Decode(errMsgShortIn *a0, unsigned int a1, nn::pia::Result *a2);
+    virtual s64 Encode(s32 *a0, errMsgWire *a1, u32 a2, nn::pia::Result *a3);
+    virtual s64 Decode(errMsgShortIn *a0, u32 a1, nn::pia::Result *a2);
     virtual s64 GetEncodedSize();
 };
 SIZE_ASSERT(ErrMsgShort, 8);
@@ -641,7 +641,8 @@ OFFSET_ASSERT(nxNetClearedRecord, unk89, 137);
 /// Size 0x20.
 typedef struct nxNetPiaStringBuffer_tag
 {
-    u8 unk0[16]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    u8 chars[8]; ///< 0x8
     s32 capacity; ///< 0x10
     s32 length; ///< 0x14
     s32 encoding; ///< 0x18
@@ -649,6 +650,7 @@ typedef struct nxNetPiaStringBuffer_tag
 } nxNetPiaStringBuffer;
 SIZE_ASSERT(nxNetPiaStringBuffer, 32);
 OFFSET_ASSERT(nxNetPiaStringBuffer, unk0, 0);
+OFFSET_ASSERT(nxNetPiaStringBuffer, chars, 8);
 OFFSET_ASSERT(nxNetPiaStringBuffer, capacity, 16);
 OFFSET_ASSERT(nxNetPiaStringBuffer, length, 20);
 OFFSET_ASSERT(nxNetPiaStringBuffer, encoding, 24);
@@ -738,34 +740,34 @@ s64 nxNetQueueStateInit(nxNetQueueState *a0);
 void *nxNetTextBufferClear(s64 a1);
 void nxNetEmptyFuncB(void);
 s64 nxNetDeleteThunkA(void *a1);
-s64 nxNetPiaStringSetChars(nxNetPiaStringBuffer *a1, nxNetPiaStringSource *a1_, u32 a3, s32 a4, s64 a5);
+s64 nxNetPiaStringSetChars(nxNetPiaStringBuffer *a1, nxNetPiaStringSource *a2, u32 a3, s32 a4, s64 a5);
 void nxNetEmptyFuncC(void);
 s64 nxNetDeleteAdjustedThisA(s64 a1);
-s64 nxNetCallVf6AdjustedThisA(s64 a1, errMsgWire *a1_, errMsgWire *a3, u32 a4, s64 x8_0);
-s64 nxNetCallVf7AdjustedThis(s64 a1, errMsgShortIn *a1_, u32 a3, s64 x8_0);
+s64 nxNetCallVf6AdjustedThisA(s64 a1, errMsgWire *a2, errMsgWire *a3, u32 a4, s64 x8_0);
+s64 nxNetCallVf7AdjustedThis(s64 a1, errMsgShortIn *a2, u32 a3, s64 x8_0);
 s64 nxNetPiaStringGetSize(s64 a1);
 void nxNetEmptyFuncD(void);
 s64 nxNetDeleteThunkB(void *a1);
-s64 nxNetPiaStringSetCharsWide(nxNetPiaStringBuffer *a1, nxNetPiaStringSourceWide *a1_, u32 a3, s32 a4, s64 a5);
+s64 nxNetPiaStringSetCharsWide(nxNetPiaStringBuffer *a1, nxNetPiaStringSourceWide *a2, u32 a3, s32 a4, s64 a5);
 void nxNetEmptyFuncE(void);
 s64 nxNetDeleteAdjustedThisB(s64 a1);
-s64 nxNetCallVf6AdjustedThisB(s64 a1, errMsgWire *a1_, errMsgWire *a3, u32 a4, s64 x8_0);
-s64 nxNetBaseVf7Thunk(s64 a1, errMsgLongIn *a1_, u32 a3, s64 x8_0);
+s64 nxNetCallVf6AdjustedThisB(s64 a1, errMsgWire *a2, errMsgWire *a3, u32 a4, s64 x8_0);
+s64 nxNetBaseVf7Thunk(s64 a1, errMsgLongIn *a2, u32 a3, s64 x8_0);
 s64 nxNetPiaStringGetLengthThunk(s64 a1);
 s64 nxNetRecordClear(nxNetClearedRecord *a0);
 s64 nxNetDeleteThunk(void *a1);
-s64 nxNetStringBufSet(nxNetPiaStringBuffer *a1, nxNetStringChars *a1_, u32 a3, s32 a4, s64 a5);
+s64 nxNetStringBufSet(nxNetPiaStringBuffer *a1, nxNetStringChars *a2, u32 a3, s32 a4, s64 a5);
 void nxNetNop(void);
 s64 nxNetDeleteAdjustedThunk(s64 a1);
-s64 nxNetStringVf6Thunk(s64 a1, errMsgWire *a1_, errMsgWire *a3, u32 a4, s64 x8_0);
-s64 nxNetStringVf7Thunk(s64 a1, errMsgMediumIn *a1_, u32 a3, s64 x8_0);
+s64 nxNetStringVf6Thunk(s64 a1, errMsgWire *a2, errMsgWire *a3, u32 a4, s64 x8_0);
+s64 nxNetStringVf7Thunk(s64 a1, errMsgMediumIn *a2, u32 a3, s64 x8_0);
 s64 nxNetPiaStringGetBytesSizeThunk(s64 a1);
 s64 nxNetAllocatorInit(void);
 s64 nxNetSessionManagerInit(void);
 s64 nxNetSessionManagerCreate(void);
 void nxNetSessionInit(s64 a0);
 s64 netSessionUpdate(appNetPeerList_t *a1);
-s64 nxNetSessionRegisterEvents(appNetPeerList_t *a0);
+s32 nxNetSessionRegisterEvents(appNetPeerList_t *a0);
 s64 nxNetSessionInfoInit(netSessionCreateParam *a0);
 s64 nxNetSessionInfoDestroy(u64 *a1);
 s64 nxNetPiaObjectDestroyThunk(s64 a1);

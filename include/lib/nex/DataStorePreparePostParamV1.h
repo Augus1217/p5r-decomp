@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/_DDL_DataStorePreparePostParam.h"
 
 namespace nn { namespace nex { 
 /// Size 0xF0.
@@ -11,7 +12,9 @@ public:
     s64 m_vtable; ///< 0x0
     u8 m_unk8[8]; ///< 0x8
     s64 m_pOwner; ///< 0x10
-    u8 m_unk18[168]; ///< 0x18
+    u8 m_unk18[16]; ///< 0x18
+    nn::nex::DataStoreProtocolClient m_protocol; ///< 0x28
+    u8 m_unka0[32]; ///< 0xA0
     s32 m_retryCount; ///< 0xC0
     u8 m_isCached; ///< 0xC4
     u8 m_unkc5[3]; ///< 0xC5
@@ -22,17 +25,17 @@ public:
     s64 m_pAuthContext; ///< 0xE0
     s64 m_pConnection; ///< 0xE8
 
-    s64 PostMetaBinary(nn::nex::ProtocolCallContext *a0, unsigned long a1, nn::nex::DataStorePreparePostParam *a2);
-    nn::nex::qResult ReceiveNewArrivedObjects(nn::nex::ProtocolCallContext *pContext, unsigned char const*pDataId, nn::nex::qVector<> *pObjectListeners, nn::nex::DataStoreApiVersionTraits::TReceiveNewArrivedObjectsEventListener *pListener, bool *pNewArrival);
-    ReturnBuffer24 ReceiveNewArrivedObjectsV0Wrapper(nn::nex::ProtocolCallContext *a0, unsigned char *a1, long **a2, nn::nex::DataStoreApiVersionTraits::TReceiveNewArrivedObjectsEventListener *a3, bool *a4);
-    s64 GetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a1, nn::nex::DataStoreRatingInfo *a2, unsigned long a3);
-    s64 GetRatings(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<> *a1, nn::nex::qVector<> *a2, nn::nex::qVector<> *a3, unsigned long a4);
-    s64 ReceiveNewArrivedObjectsImpl(nn::nex::CallContext *a0, long a3, long a4, long a5);
-    s64 GetObjectByInfoImpl(nn::nex::CallContext *a0, long a3, long a4, long a5);
-    s64 GetRatingWithLog(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a3, nn::nex::DataStoreRatingInfo *a4, nn::nex::DataStoreRatingLog *a5, unsigned long a6);
-    void GetObjectByInfo(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreReqGetInfo *a3, void *a4, unsigned long a5, unsigned long *a6);
+    s64 PostMetaBinary(nn::nex::ProtocolCallContext *a0, u64 a1, nn::nex::DataStorePreparePostParam *a2);
+    nn::nex::qResult ReceiveNewArrivedObjects(nn::nex::ProtocolCallContext *pContext, u8 const*pDataId, nn::nex::qVector<> *pObjectListeners, nn::nex::DataStoreApiVersionTraits::TReceiveNewArrivedObjectsEventListener *pListener, bool *pNewArrival);
+    ReturnBuffer24 ReceiveNewArrivedObjectsV0Wrapper(nn::nex::ProtocolCallContext *a0, u8 *a1, s64 **a2, nn::nex::DataStoreApiVersionTraits::TReceiveNewArrivedObjectsEventListener *a3, bool *a4);
+    s64 GetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a1, nn::nex::DataStoreRatingInfo *a2, u64 a3);
+    s64 GetRatings(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<> *a1, nn::nex::qVector<> *a2, nn::nex::qVector<> *a3, u64 a4);
+    s64 ReceiveNewArrivedObjectsImpl(nn::nex::CallContext *a0, s64 a3, s64 a4, s64 a5);
+    s64 GetObjectByInfoImpl(nn::nex::CallContext *a0, s64 a3, s64 a4, s64 a5);
+    s64 GetRatingWithLog(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a3, nn::nex::DataStoreRatingInfo *a4, nn::nex::DataStoreRatingLog *a5, u64 a6);
+    void GetObjectByInfo(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreReqGetInfo *a3, void *a4, u64 a5, u64 *a6);
     s64 RateObject(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a3, nn::nex::DataStoreRateObjectParam *a4, nn::nex::DataStoreRatingInfo *a5);
-    s64 ResetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a3, unsigned long a4);
+    s64 ResetRating(nn::nex::ProtocolCallContext *a0, nn::nex::DataStoreRatingTarget *a3, u64 a4);
     s64 ResetRatings(nn::nex::ProtocolCallContext *a0, nn::nex::qVector<> *a3, char a4, nn::nex::qVector<> *a5);
     void GetObjectByInfoV1Wrapper(void *a0);
 };
@@ -42,6 +45,8 @@ OFFSET_ASSERT(nn::nex::DataStoreClientTemplate, m_vtable, 0);
 OFFSET_ASSERT(nn::nex::DataStoreClientTemplate, m_unk8, 8);
 OFFSET_ASSERT(nn::nex::DataStoreClientTemplate, m_pOwner, 16);
 OFFSET_ASSERT(nn::nex::DataStoreClientTemplate, m_unk18, 24);
+OFFSET_ASSERT(nn::nex::DataStoreClientTemplate, m_protocol, 40);
+OFFSET_ASSERT(nn::nex::DataStoreClientTemplate, m_unka0, 160);
 OFFSET_ASSERT(nn::nex::DataStoreClientTemplate, m_retryCount, 192);
 OFFSET_ASSERT(nn::nex::DataStoreClientTemplate, m_isCached, 196);
 OFFSET_ASSERT(nn::nex::DataStoreClientTemplate, m_unkc5, 197);

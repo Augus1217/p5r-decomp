@@ -87,9 +87,9 @@ extern "C" {
 void cmpMenuTaskInit(cmpMenuBase *a0, s64 a1);
 s64 cmpMenuBaseFinalize(cmpMenuBase *a0);
 #ifdef __cplusplus
-s64 cmpMenuTaskStartStub(cmpMenuTaskHead *a1, s64 a1_, s64 a3);
+s64 cmpMenuTaskStartStub(cmpMenuTaskHead *a1, s64 a2, s64 a3);
 #else
-s64 cmpMenuTaskStartStub(void *a1, s64 a1_, s64 a3);
+s64 cmpMenuTaskStartStub(void *a1, s64 a2, s64 a3);
 #endif
 void cmpMenuTaskStart(cmpMenuTask *a0, char *a1, cmpMenuInitParam *a2);
 void cmpMenuLayoutSet(cmpMenuLayout *a0, u32 a1);

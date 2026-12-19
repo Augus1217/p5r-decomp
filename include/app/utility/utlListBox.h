@@ -123,7 +123,7 @@ utlListBoxItemWork_s *utlListBoxSetItemDataString(utlListBoxHandle *a0, s64 a1, 
 s64 utlListBoxSetItemDataBool(utlListBoxHandle *a0, s64 a1, char a2);
 utlListBoxItemWork_s *utlListBoxSetItemDataInt(utlListBoxHandle *a0, s64 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 utlListBoxItemWork_s *utlListBoxSetItemDataFloat(utlListBoxHandle *a0, s64 a1, f32 a2, f32 a3, f32 a4);
-s64 utlListBoxGetItemDataValueInt(utlListBoxHandle *a0, s64 a1);
+s32 utlListBoxGetItemDataValueInt(utlListBoxHandle *a0, s64 a1);
 s64 utlListBoxSetItemUserData(utlListBoxHandle *a0, s64 a1, s64 a2);
 void gfdWidgetComboBoxRender(gfdRect *prio, void *pComboBox, gfdRect *pOwnerRect, gfdRect *pOwnRect);
 void utlListBoxGetItemDataString(void *a0, utlListBoxTextArg *a1);

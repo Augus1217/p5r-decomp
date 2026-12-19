@@ -21,7 +21,7 @@ public:
     virtual s64 DeviceIsEnabled();
     virtual ~RsdxMemoryBlock();
     virtual s64 ReturnZero();
-    virtual needleResource *Allocate(int a0, long a1, unsigned int a2);
+    virtual needleResource *Allocate(s32 a0, s64 a1, u32 a2);
     virtual void Reset();
     RsdxMemoryBlock();
 };

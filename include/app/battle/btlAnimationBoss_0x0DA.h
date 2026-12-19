@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAnimationEnemy_2.h"
-#include "app/battle/btlSoundBoss.h"
 
 namespace btl { namespace animation { 
 /// Size 0x228.
@@ -20,7 +20,7 @@ public:
     s64 PlayActionAnimDefault(bool a0, bool a1);
     bool IsDeathAnimEnd();
     s64 IsDeathAnimPlaying();
-    u32 *PlayActionAnimBlend(bool a0, bool a1, float a2, float a3, float a4);
+    u32 *PlayActionAnimBlend(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
     bool IsGuardState();
     void PlayIdleAnim();
     bool IsMoveState();
@@ -31,12 +31,12 @@ public:
     bool IsVictoryState();
     void PlayTurnAnim();
     f64 GetTurnAnimLength();
-    s64 Death(char a0, char a1, long double a2, long double a3, double a4, long double a5);
+    s64 Death(char a0, char a1, long double a2, long double a3, f64 a4, long double a5);
     bool IsDeathState();
     u32 *DownWait(char a0, char a1);
-    s64 PlayDownAnim(char a0, long a1, long double a2, long double a3);
+    s64 PlayDownAnim(char a0, s64 a1, long double a2, long double a3);
     s64 IsDownState();
-    s64 PlayIndexedAnim(int a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
+    s64 PlayIndexedAnim(s32 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
     void UpdateAnimBlend();
 };
 } }

@@ -6,9 +6,12 @@
 /// Size 0xCC.
 typedef struct fldPanelTimer_tag
 {
-    u8 unk0[40]; ///< 0x0
+    u8 unk0[28]; ///< 0x0
+    u8 scaleXTween[8]; ///< 0x1C
+    u8 unk24[4]; ///< 0x24
     s32 scaleX; ///< 0x28
-    u8 unk2c[12]; ///< 0x2C
+    u8 scaleYTween[8]; ///< 0x2C
+    u8 unk34[4]; ///< 0x34
     s32 scaleY; ///< 0x38
     u8 unk3c[4]; ///< 0x3C
     s32 speed; ///< 0x40
@@ -32,8 +35,11 @@ typedef struct fldPanelTimer_tag
 } fldPanelTimer;
 SIZE_ASSERT(fldPanelTimer, 204);
 OFFSET_ASSERT(fldPanelTimer, unk0, 0);
+OFFSET_ASSERT(fldPanelTimer, scaleXTween, 28);
+OFFSET_ASSERT(fldPanelTimer, unk24, 36);
 OFFSET_ASSERT(fldPanelTimer, scaleX, 40);
-OFFSET_ASSERT(fldPanelTimer, unk2c, 44);
+OFFSET_ASSERT(fldPanelTimer, scaleYTween, 44);
+OFFSET_ASSERT(fldPanelTimer, unk34, 52);
 OFFSET_ASSERT(fldPanelTimer, scaleY, 56);
 OFFSET_ASSERT(fldPanelTimer, unk3c, 60);
 OFFSET_ASSERT(fldPanelTimer, speed, 64);
@@ -63,9 +69,9 @@ void timerShutdown(gfdTask *id);
 char fldPanelTimerSetupSync(void);
 void fldPanelTimerDestroy(void);
 char fldPanelTimerGetExist(void);
-s64 fldPanelTimerGetVisible(void);
+s32 fldPanelTimerGetVisible(void);
 void fldPanelTimerSetVisible(char visible);
-s64 fldPanelTimerGetPause(void);
+s32 fldPanelTimerGetPause(void);
 void fldPanelTimerSetPause(char pause);
 s32 fldPanelTimerGetTime(void);
 void fldPanelTimerSetTime(s32 sec);

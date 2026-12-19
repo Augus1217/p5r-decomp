@@ -19,10 +19,11 @@ struct gfdChipAllocCore_ret_t
     gfdChipAllocCore_ret_t_0_t *pAsset; ///< 0x0
     gfdChipAllocCore_ret_t_8_t *pHandle; ///< 0x8
     s64 refCount; ///< 0x10
-    u8 unk18[4]; ///< 0x18
+    s32 key; ///< 0x18
     s32 kind; ///< 0x1C
     s32 mode; ///< 0x20
-    u8 unk24[12]; ///< 0x24
+    u8 unk24[4]; ///< 0x24
+    s64 pNamedNodes; ///< 0x28
     s32 maxVal; ///< 0x30
     u8 unk34[4]; ///< 0x34
     s64 pObject; ///< 0x38
@@ -38,10 +39,11 @@ SIZE_ASSERT(gfdChipAllocCore_ret_t, 88);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, pAsset, 0);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, pHandle, 8);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, refCount, 16);
-OFFSET_ASSERT(gfdChipAllocCore_ret_t, unk18, 24);
+OFFSET_ASSERT(gfdChipAllocCore_ret_t, key, 24);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, kind, 28);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, mode, 32);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, unk24, 36);
+OFFSET_ASSERT(gfdChipAllocCore_ret_t, pNamedNodes, 40);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, maxVal, 48);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, unk34, 52);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, pObject, 56);
@@ -94,9 +96,9 @@ struct sub_FB7E00_ret_t
 {
     appResrcCmrData *pCmrData; ///< 0x0
     sub_FB7E00_ret_t_8_t *pDataPtr; ///< 0x8
-    u8 unk10[2]; ///< 0x10
+    s16 idA; ///< 0x10
     s16 codeA; ///< 0x12
-    u8 unk14[2]; ///< 0x14
+    s16 idB; ///< 0x14
     s16 codeB; ///< 0x16
     sub_FB7E00_ret_t_18_t *pCacheInfo; ///< 0x18
     sub_FB7E00_ret_t_20_t *pCacheRes; ///< 0x20
@@ -133,7 +135,9 @@ struct sub_FB7E00_ret_t
     s64 pHiz; ///< 0x1E8
     u8 unk1f0[1008]; ///< 0x1F0
     s64 pResrc; ///< 0x5E0
-    u8 unk5e8[3628]; ///< 0x5E8
+    u8 unk5e8[848]; ///< 0x5E8
+    u8 copyBuf[64]; ///< 0x938
+    u8 unk978[2716]; ///< 0x978
     s16 flags; ///< 0x1414
     u8 unk1416[9778]; ///< 0x1416
     s64 pTask; ///< 0x3A48
@@ -144,9 +148,9 @@ struct sub_FB7E00_ret_t
 SIZE_ASSERT(sub_FB7E00_ret_t, 15968);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pCmrData, 0);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pDataPtr, 8);
-OFFSET_ASSERT(sub_FB7E00_ret_t, unk10, 16);
+OFFSET_ASSERT(sub_FB7E00_ret_t, idA, 16);
 OFFSET_ASSERT(sub_FB7E00_ret_t, codeA, 18);
-OFFSET_ASSERT(sub_FB7E00_ret_t, unk14, 20);
+OFFSET_ASSERT(sub_FB7E00_ret_t, idB, 20);
 OFFSET_ASSERT(sub_FB7E00_ret_t, codeB, 22);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pCacheInfo, 24);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pCacheRes, 32);
@@ -184,6 +188,8 @@ OFFSET_ASSERT(sub_FB7E00_ret_t, pHiz, 488);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk1f0, 496);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pResrc, 1504);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk5e8, 1512);
+OFFSET_ASSERT(sub_FB7E00_ret_t, copyBuf, 2360);
+OFFSET_ASSERT(sub_FB7E00_ret_t, unk978, 2424);
 OFFSET_ASSERT(sub_FB7E00_ret_t, flags, 5140);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk1416, 5142);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pTask, 14920);
@@ -324,9 +330,9 @@ OFFSET_ASSERT(sub_FB7E00_ret_t_C8_t, unk7740, 30528);
 extern "C" {
 #endif
 gfdMemAllocCore_ret_t *gfdMemAllocCore(s64 a1);
-sub_FB7DE0_ret_t *j_gfdRsdxHeapAllocAlign(s64 a1, s64 a1_);
-s64 gfdMemRealloc(s64 a1, s64 a1_);
-sub_FB7E00_ret_t *gfdMemCalloc(s64 a1, s64 a1_);
+sub_FB7DE0_ret_t *j_gfdRsdxHeapAllocAlign(s64 a1, s64 a2);
+s64 gfdMemRealloc(s64 a1, s64 a2);
+sub_FB7E00_ret_t *gfdMemCalloc(s64 a1, s64 a2);
 void gfdMemFree(void *p);
 gfdChipAllocCore_ret_t *gfdChipAllocCore(u32 size, u32 hint, char *pFILE, u32 LINE);
 void gfdChipFree(void *p);

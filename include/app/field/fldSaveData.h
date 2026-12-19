@@ -49,10 +49,10 @@ extern "C" {
 void fldSaveDataStoreCallParam(fldStoreParam *a0);
 bool fldScriptIsTemporary(fldScriptTemporary *a0);
 void fldScriptSetTemporary(fldScriptTemporary *a0);
-s64 fldSaveCallParamPack(s64 a1, s64 a1_, s64 a3);
+s64 fldSaveCallParamPack(s64 a1, s64 a2, s64 a3);
 u8 *fldSaveDataLoadCallParam(u32 version, u32 id, u8 *pPtr);
-s64 fldSaveCallTempParamPack(s64 a1, s64 a1_, s64 a3);
-s64 fldSaveCallTempParamUnpack(s64 a1, s64 a1_, s64 a3);
+s64 fldSaveCallTempParamPack(s64 a1, s64 a2, s64 a3);
+s64 fldSaveCallTempParamUnpack(s64 a1, s64 a2, s64 a3);
 #ifdef __cplusplus
 }
 #endif

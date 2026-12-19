@@ -290,7 +290,8 @@ OFFSET_ASSERT(fldSpdParentObject, pKeys, 424);
 /// Size 0x58.
 typedef struct fldSpdParentTransform_tag
 {
-    u8 unk0[32]; ///< 0x0
+    s32 flags; ///< 0x0
+    u8 unk4[28]; ///< 0x4
     f32 offsetX; ///< 0x20
     f32 offsetY; ///< 0x24
     u8 unk28[16]; ///< 0x28
@@ -305,7 +306,8 @@ typedef struct fldSpdParentTransform_tag
     f64 unk4f; ///< 0x50
 } fldSpdParentTransform;
 SIZE_ASSERT(fldSpdParentTransform, 88);
-OFFSET_ASSERT(fldSpdParentTransform, unk0, 0);
+OFFSET_ASSERT(fldSpdParentTransform, flags, 0);
+OFFSET_ASSERT(fldSpdParentTransform, unk4, 4);
 OFFSET_ASSERT(fldSpdParentTransform, offsetX, 32);
 OFFSET_ASSERT(fldSpdParentTransform, offsetY, 36);
 OFFSET_ASSERT(fldSpdParentTransform, unk28, 40);
@@ -361,7 +363,8 @@ typedef struct shdParticleUpdateParam0_tag
 {
     s32 isActive; ///< 0x0
     f32 elapsed; ///< 0x4
-    u8 unk8[156]; ///< 0x8
+    u8 unk8[28]; ///< 0x8
+    u8 animTable[128]; ///< 0x24
     f32 duration; ///< 0xA4
     s32 frameStart; ///< 0xA8
     s32 frameCur; ///< 0xAC
@@ -373,6 +376,7 @@ SIZE_ASSERT(shdParticleUpdateParam0, 188);
 OFFSET_ASSERT(shdParticleUpdateParam0, isActive, 0);
 OFFSET_ASSERT(shdParticleUpdateParam0, elapsed, 4);
 OFFSET_ASSERT(shdParticleUpdateParam0, unk8, 8);
+OFFSET_ASSERT(shdParticleUpdateParam0, animTable, 36);
 OFFSET_ASSERT(shdParticleUpdateParam0, duration, 164);
 OFFSET_ASSERT(shdParticleUpdateParam0, frameStart, 168);
 OFFSET_ASSERT(shdParticleUpdateParam0, frameCur, 172);
@@ -477,7 +481,7 @@ void fldSpdSetObjectAnim(fldSpdPlayerBody *a0, fldSpdObject *a1, s32 a2, s32 a3)
 void fldObjDrawByType(fldDrawCtx *a0, fldObjInst *a1, void *a2, long double a3, long double a4);
 s64 *fldSpriteSetup(f32 *a0, fldSpriteEntry *a1, s64 *a2, s32 a3, u32 a4, char a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void fldPrimDrawMesh(fldPair *a0, s64 a1, s32 a2, fldTint *a3, s64 a4, u32 a5, char a6, char a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, char a14);
-s64 shdConvertItemId(s64 a1);
+s32 shdConvertItemId(s64 a1);
 void shdPersonaEffectInit(shdPersonaEffect *a0, s64 a1);
 s64 shdParticleUpdate(shdParticleUpdateParam0 *a0, f32 *a1, char a2);
 void shdSpriteEntryGet(s64 a0, u16 a1, shdSpriteEntryGetParam2 *a2);

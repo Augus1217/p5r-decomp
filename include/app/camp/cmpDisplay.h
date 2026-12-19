@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/camp/cmpCommuCard.h"
 
 /// Size 0x18.
 typedef struct cmpDisplayResolution_tag
@@ -64,11 +65,13 @@ typedef struct cmpInfoWork_tag
     u8 unk2[4]; ///< 0x2
     s16 stepIndex; ///< 0x6
     s16 altIndex; ///< 0x8
-    u8 unka[10]; ///< 0xA
+    s16 workIndex[5]; ///< 0xA
     s16 stepCount; ///< 0x14
     u8 unk16[2]; ///< 0x16
     s64 spriteHandle; ///< 0x18
-    u8 unk20[108]; ///< 0x20
+    u8 unk20[104]; ///< 0x20
+    s16 blendFlags; ///< 0x88
+    u8 unk8a[2]; ///< 0x8A
     u8 paused; ///< 0x8C
     u8 unk8d[3]; ///< 0x8D
     f32 rateCur; ///< 0x90
@@ -118,7 +121,12 @@ typedef struct cmpInfoWork_tag
     s16 drawFlags; ///< 0x130
     u8 unk132[2]; ///< 0x132
     s32 rowIndex; ///< 0x134
-    u8 unk138[140]; ///< 0x138
+    u8 unk138[20]; ///< 0x138
+    f32 blendVal; ///< 0x14C
+    cmpInfoPairWork blendWork; ///< 0x150
+    u8 unk158[20]; ///< 0x158
+    f32 alphaBase; ///< 0x16C
+    u8 unk170[84]; ///< 0x170
     u8 isScroll; ///< 0x1C4
     u8 unk1c5[3]; ///< 0x1C5
     f32 fadeCur; ///< 0x1C8
@@ -147,7 +155,8 @@ typedef struct cmpInfoWork_tag
     f32 offsetX; ///< 0x2D4
     f32 offsetY; ///< 0x2D8
     u8 lockIndex; ///< 0x2DC
-    u8 unk2dd[5]; ///< 0x2DD
+    u8 unk2dd[3]; ///< 0x2DD
+    s16 wipeFlags; ///< 0x2E0
     u8 isWipe; ///< 0x2E2
     u8 unk2e3[1]; ///< 0x2E3
     f32 wipeCur; ///< 0x2E4
@@ -163,11 +172,13 @@ OFFSET_ASSERT(cmpInfoWork, flags, 0);
 OFFSET_ASSERT(cmpInfoWork, unk2, 2);
 OFFSET_ASSERT(cmpInfoWork, stepIndex, 6);
 OFFSET_ASSERT(cmpInfoWork, altIndex, 8);
-OFFSET_ASSERT(cmpInfoWork, unka, 10);
+OFFSET_ASSERT(cmpInfoWork, workIndex, 10);
 OFFSET_ASSERT(cmpInfoWork, stepCount, 20);
 OFFSET_ASSERT(cmpInfoWork, unk16, 22);
 OFFSET_ASSERT(cmpInfoWork, spriteHandle, 24);
 OFFSET_ASSERT(cmpInfoWork, unk20, 32);
+OFFSET_ASSERT(cmpInfoWork, blendFlags, 136);
+OFFSET_ASSERT(cmpInfoWork, unk8a, 138);
 OFFSET_ASSERT(cmpInfoWork, paused, 140);
 OFFSET_ASSERT(cmpInfoWork, unk8d, 141);
 OFFSET_ASSERT(cmpInfoWork, rateCur, 144);
@@ -218,6 +229,11 @@ OFFSET_ASSERT(cmpInfoWork, drawFlags, 304);
 OFFSET_ASSERT(cmpInfoWork, unk132, 306);
 OFFSET_ASSERT(cmpInfoWork, rowIndex, 308);
 OFFSET_ASSERT(cmpInfoWork, unk138, 312);
+OFFSET_ASSERT(cmpInfoWork, blendVal, 332);
+OFFSET_ASSERT(cmpInfoWork, blendWork, 336);
+OFFSET_ASSERT(cmpInfoWork, unk158, 344);
+OFFSET_ASSERT(cmpInfoWork, alphaBase, 364);
+OFFSET_ASSERT(cmpInfoWork, unk170, 368);
 OFFSET_ASSERT(cmpInfoWork, isScroll, 452);
 OFFSET_ASSERT(cmpInfoWork, unk1c5, 453);
 OFFSET_ASSERT(cmpInfoWork, fadeCur, 456);
@@ -247,6 +263,7 @@ OFFSET_ASSERT(cmpInfoWork, offsetX, 724);
 OFFSET_ASSERT(cmpInfoWork, offsetY, 728);
 OFFSET_ASSERT(cmpInfoWork, lockIndex, 732);
 OFFSET_ASSERT(cmpInfoWork, unk2dd, 733);
+OFFSET_ASSERT(cmpInfoWork, wipeFlags, 736);
 OFFSET_ASSERT(cmpInfoWork, isWipe, 738);
 OFFSET_ASSERT(cmpInfoWork, unk2e3, 739);
 OFFSET_ASSERT(cmpInfoWork, wipeCur, 740);

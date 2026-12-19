@@ -16,18 +16,18 @@ OFFSET_ASSERT(fldMapPos_t, minor, 2);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldMapTableValueGet(s64 a1);
-s64 fldMapGetLocalTableValue(s64 a1);
-s64 fldMapGetNpcRefId(s64 a1, s64 a1_);
-s64 fldMapGetEntryRecord(s64 a1, s64 a1_);
-s64 fldMapGetNpcRefFlag(s16 a0, s16 a1);
-s64 fldMapGetNpcRefValue(s64 a1, s64 a1_);
+s32 fldMapTableValueGet(s64 a1);
+s32 fldMapGetLocalTableValue(s64 a1);
+s32 fldMapGetNpcRefId(s64 a1, s64 a2);
+s64 fldMapGetEntryRecord(s64 a1, s64 a2);
+s32 fldMapGetNpcRefFlag(s16 a0, s16 a1);
+s32 fldMapGetNpcRefValue(s64 a1, s64 a2);
 s64 itfStartTutorialMain(gfdTask *a0, s16 a1, s16 a2);
 s64 itfMesManagerLoadTask(gfdTask *a0);
 s64 itfFreeTutorialMain(gfdTask *a0);
 s64 itfIsTutorialMainEnded(void);
-s64 itfMesManagerGetTutorialRight(void);
-s64 itfMesManagerGetTutorialLeft(void);
+s32 itfMesManagerGetTutorialRight(void);
+s32 itfMesManagerGetTutorialLeft(void);
 void itfNextIdSet(s64 a0);
 s64 itfNextIdAlloc(void);
 s64 fclScript_CALL_TUTORIAL(void);

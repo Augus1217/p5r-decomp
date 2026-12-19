@@ -10,7 +10,7 @@ public:
     u8 m_unk8[184]; ///< 0x8
 
     virtual ~btlDebugPanel();
-    btlDebugPanel(unsigned long *a0);
+    btlDebugPanel(u64 *a0);
 };
 SIZE_ASSERT(btlDebugPanel, 192);
 OFFSET_ASSERT(btlDebugPanel, m_unk8, 8);

@@ -107,9 +107,9 @@ OFFSET_ASSERT(needleInputLayoutEntry, unk138, 312);
 OFFSET_ASSERT(needleInputLayoutEntry, hash, 320);
 OFFSET_ASSERT(needleInputLayoutEntry, unk144, 324);
 
-namespace hh { namespace needle { s64 GetCameraParameter(long a1, long tag); } }
-namespace hh { namespace needle { s64 GetCameraParameterVariant(long a1, long tag); } }
-namespace hh { namespace needle { void SetCameraName(long a1, char const*pName); } }
+namespace hh { namespace needle { s64 GetCameraParameter(s64 a1, s64 tag); } }
+namespace hh { namespace needle { s64 GetCameraParameterVariant(s64 a1, s64 tag); } }
+namespace hh { namespace needle { void SetCameraName(s64 a1, char const*pName); } }
 namespace hh { namespace needle { s64 GetCameraCount(); } }
 namespace hh { namespace needle { s64 CreateRenderSurfaceObject(needleBufferFactory *device, needleBufferInitData *desc); } }
 namespace hh { namespace needle { s64 ReleaseInputLayoutEntry(needleInputLayoutEntry *a0); } }

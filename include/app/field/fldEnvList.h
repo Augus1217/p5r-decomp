@@ -61,11 +61,11 @@ OFFSET_ASSERT(fldRecord, size, 12);
 extern "C" {
 #endif
 u16 *fldLocalSwapEnvHeader(fldEnvHeader *h);
-s64 fldEnvParamCalcDivBase(s64 a1, s64 a1_, s64 a3);
+s32 fldEnvParamCalcDivBase(s64 a1, s64 a2, s64 a3);
 s64 fldLocalFindEnvCell(u16 *cell, u16 *pos, u16 *out);
 u16 *fldLocalSwapEventHeader(fldEventHeader *h);
 void fldEnvListGetSphereNumber(u16 *pMajor, u16 *pMinor, char weather, u8 a3, u8 season);
-s64 fldLocalLookupFlagKey(const char *name);
+s32 fldLocalLookupFlagKey(const char *name);
 u16 *fldLocalSwapRecord(fldRecord *r);
 #ifdef __cplusplus
 }

@@ -236,7 +236,8 @@ OFFSET_ASSERT(fldMissionAcceEffect, unkdf4, 3584);
 /// Size 0x1BA0.
 typedef struct fldMissionAcceList_tag
 {
-    u8 unk0[8]; ///< 0x0
+    u32 num; ///< 0x0
+    u8 order[4]; ///< 0x4
     s64 indexList; ///< 0x8
     u8 unk10[4]; ///< 0x10
     s32 flags; ///< 0x14
@@ -245,15 +246,27 @@ typedef struct fldMissionAcceList_tag
     s64 targetPos; ///< 0x28
     s64 targetSize; ///< 0x30
     s64 curPos; ///< 0x38
-    u8 unk40[3180]; ///< 0x40
+    u8 unk40[152]; ///< 0x40
+    f32 valueTable; ///< 0xD8
+    u8 unkdc[3016]; ///< 0xDC
+    f32 scaleBaseCur; ///< 0xCA4
+    f32 field_ca8; ///< 0xCA8
     s32 scaleBase; ///< 0xCAC
-    u8 unkcb0[28]; ///< 0xCB0
+    u8 unkcb0[20]; ///< 0xCB0
+    f32 scaleIconCur; ///< 0xCC4
+    f32 field_cc8; ///< 0xCC8
     s32 scaleIcon; ///< 0xCCC
-    u8 unkcd0[28]; ///< 0xCD0
+    u8 unkcd0[20]; ///< 0xCD0
+    f32 scaleTextCur; ///< 0xCE4
+    f32 field_ce8; ///< 0xCE8
     s32 scaleText; ///< 0xCEC
-    u8 unkcf0[28]; ///< 0xCF0
+    u8 unkcf0[20]; ///< 0xCF0
+    f32 scaleBarCur; ///< 0xD04
+    f32 field_d08; ///< 0xD08
     s32 scaleBar; ///< 0xD0C
-    u8 unkd10[28]; ///< 0xD10
+    u8 unkd10[20]; ///< 0xD10
+    f32 scaleFrameCur; ///< 0xD24
+    f32 field_d28; ///< 0xD28
     s32 scaleFrame; ///< 0xD2C
     u8 unkd30[8]; ///< 0xD30
     u8 isSelected; ///< 0xD38
@@ -271,21 +284,24 @@ typedef struct fldMissionAcceList_tag
     s32 lockState; ///< 0xD80
     f32 slideStart; ///< 0xD84
     f32 slideEnd; ///< 0xD88
-    u8 unkd8c[8]; ///< 0xD8C
+    f32 dragFromX; ///< 0xD8C
+    f32 field_d90; ///< 0xD90
     f32 dragX; ///< 0xD94
     s32 dragDone; ///< 0xD98
     f32 dragY; ///< 0xD9C
     s32 dragLock; ///< 0xDA0
     f32 dragStart; ///< 0xDA4
     f32 dragEnd; ///< 0xDA8
-    u8 unkdac[8]; ///< 0xDAC
+    f32 moveFromX; ///< 0xDAC
+    f32 field_db0; ///< 0xDB0
     f32 moveX; ///< 0xDB4
     s32 moveDone; ///< 0xDB8
     f32 moveY; ///< 0xDBC
     s32 moveLock; ///< 0xDC0
     f32 moveStart; ///< 0xDC4
     f32 moveEnd; ///< 0xDC8
-    u8 unkdcc[8]; ///< 0xDCC
+    f32 scrollFromX; ///< 0xDCC
+    f32 field_dd0; ///< 0xDD0
     f32 scrollX; ///< 0xDD4
     s32 scrollDone; ///< 0xDD8
     f32 scrollY; ///< 0xDDC
@@ -310,7 +326,8 @@ typedef struct fldMissionAcceList_tag
     s64 unk1b98; ///< 0x1B98
 } fldMissionAcceList;
 SIZE_ASSERT(fldMissionAcceList, 7072);
-OFFSET_ASSERT(fldMissionAcceList, unk0, 0);
+OFFSET_ASSERT(fldMissionAcceList, num, 0);
+OFFSET_ASSERT(fldMissionAcceList, order, 4);
 OFFSET_ASSERT(fldMissionAcceList, indexList, 8);
 OFFSET_ASSERT(fldMissionAcceList, unk10, 16);
 OFFSET_ASSERT(fldMissionAcceList, flags, 20);
@@ -320,14 +337,26 @@ OFFSET_ASSERT(fldMissionAcceList, targetPos, 40);
 OFFSET_ASSERT(fldMissionAcceList, targetSize, 48);
 OFFSET_ASSERT(fldMissionAcceList, curPos, 56);
 OFFSET_ASSERT(fldMissionAcceList, unk40, 64);
+OFFSET_ASSERT(fldMissionAcceList, valueTable, 216);
+OFFSET_ASSERT(fldMissionAcceList, unkdc, 220);
+OFFSET_ASSERT(fldMissionAcceList, scaleBaseCur, 3236);
+OFFSET_ASSERT(fldMissionAcceList, field_ca8, 3240);
 OFFSET_ASSERT(fldMissionAcceList, scaleBase, 3244);
 OFFSET_ASSERT(fldMissionAcceList, unkcb0, 3248);
+OFFSET_ASSERT(fldMissionAcceList, scaleIconCur, 3268);
+OFFSET_ASSERT(fldMissionAcceList, field_cc8, 3272);
 OFFSET_ASSERT(fldMissionAcceList, scaleIcon, 3276);
 OFFSET_ASSERT(fldMissionAcceList, unkcd0, 3280);
+OFFSET_ASSERT(fldMissionAcceList, scaleTextCur, 3300);
+OFFSET_ASSERT(fldMissionAcceList, field_ce8, 3304);
 OFFSET_ASSERT(fldMissionAcceList, scaleText, 3308);
 OFFSET_ASSERT(fldMissionAcceList, unkcf0, 3312);
+OFFSET_ASSERT(fldMissionAcceList, scaleBarCur, 3332);
+OFFSET_ASSERT(fldMissionAcceList, field_d08, 3336);
 OFFSET_ASSERT(fldMissionAcceList, scaleBar, 3340);
 OFFSET_ASSERT(fldMissionAcceList, unkd10, 3344);
+OFFSET_ASSERT(fldMissionAcceList, scaleFrameCur, 3364);
+OFFSET_ASSERT(fldMissionAcceList, field_d28, 3368);
 OFFSET_ASSERT(fldMissionAcceList, scaleFrame, 3372);
 OFFSET_ASSERT(fldMissionAcceList, unkd30, 3376);
 OFFSET_ASSERT(fldMissionAcceList, isSelected, 3384);
@@ -345,21 +374,24 @@ OFFSET_ASSERT(fldMissionAcceList, unkd7c, 3452);
 OFFSET_ASSERT(fldMissionAcceList, lockState, 3456);
 OFFSET_ASSERT(fldMissionAcceList, slideStart, 3460);
 OFFSET_ASSERT(fldMissionAcceList, slideEnd, 3464);
-OFFSET_ASSERT(fldMissionAcceList, unkd8c, 3468);
+OFFSET_ASSERT(fldMissionAcceList, dragFromX, 3468);
+OFFSET_ASSERT(fldMissionAcceList, field_d90, 3472);
 OFFSET_ASSERT(fldMissionAcceList, dragX, 3476);
 OFFSET_ASSERT(fldMissionAcceList, dragDone, 3480);
 OFFSET_ASSERT(fldMissionAcceList, dragY, 3484);
 OFFSET_ASSERT(fldMissionAcceList, dragLock, 3488);
 OFFSET_ASSERT(fldMissionAcceList, dragStart, 3492);
 OFFSET_ASSERT(fldMissionAcceList, dragEnd, 3496);
-OFFSET_ASSERT(fldMissionAcceList, unkdac, 3500);
+OFFSET_ASSERT(fldMissionAcceList, moveFromX, 3500);
+OFFSET_ASSERT(fldMissionAcceList, field_db0, 3504);
 OFFSET_ASSERT(fldMissionAcceList, moveX, 3508);
 OFFSET_ASSERT(fldMissionAcceList, moveDone, 3512);
 OFFSET_ASSERT(fldMissionAcceList, moveY, 3516);
 OFFSET_ASSERT(fldMissionAcceList, moveLock, 3520);
 OFFSET_ASSERT(fldMissionAcceList, moveStart, 3524);
 OFFSET_ASSERT(fldMissionAcceList, moveEnd, 3528);
-OFFSET_ASSERT(fldMissionAcceList, unkdcc, 3532);
+OFFSET_ASSERT(fldMissionAcceList, scrollFromX, 3532);
+OFFSET_ASSERT(fldMissionAcceList, field_dd0, 3536);
 OFFSET_ASSERT(fldMissionAcceList, scrollX, 3540);
 OFFSET_ASSERT(fldMissionAcceList, scrollDone, 3544);
 OFFSET_ASSERT(fldMissionAcceList, scrollY, 3548);
@@ -386,9 +418,11 @@ OFFSET_ASSERT(fldMissionAcceList, unk1b98, 7064);
 /// Size 0x120.
 typedef struct fldMissionAcceText_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s16 starFlags; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    f32 animCur; ///< 0x4
     f32 animTimer; ///< 0x8
-    u8 unkc[4]; ///< 0xC
+    f32 fadeCur; ///< 0xC
     f32 fadeTimer; ///< 0x10
     f32 valueCur; ///< 0x14
     f32 valueRate; ///< 0x18
@@ -421,7 +455,8 @@ typedef struct fldMissionAcceText_tag
     f32 dropEnd; ///< 0xF0
     f32 dropAlpha; ///< 0xF4
     f32 dropFrom; ///< 0xF8
-    u8 unkfc[4]; ///< 0xFC
+    s16 scaleFlags; ///< 0xFC
+    u8 unkfe[2]; ///< 0xFE
     f32 scaleCur; ///< 0x100
     f32 scaleTime; ///< 0x104
     f32 scaleOut; ///< 0x108
@@ -432,9 +467,11 @@ typedef struct fldMissionAcceText_tag
     f32 offsetTo; ///< 0x11C
 } fldMissionAcceText;
 SIZE_ASSERT(fldMissionAcceText, 288);
-OFFSET_ASSERT(fldMissionAcceText, unk0, 0);
+OFFSET_ASSERT(fldMissionAcceText, starFlags, 0);
+OFFSET_ASSERT(fldMissionAcceText, unk2, 2);
+OFFSET_ASSERT(fldMissionAcceText, animCur, 4);
 OFFSET_ASSERT(fldMissionAcceText, animTimer, 8);
-OFFSET_ASSERT(fldMissionAcceText, unkc, 12);
+OFFSET_ASSERT(fldMissionAcceText, fadeCur, 12);
 OFFSET_ASSERT(fldMissionAcceText, fadeTimer, 16);
 OFFSET_ASSERT(fldMissionAcceText, valueCur, 20);
 OFFSET_ASSERT(fldMissionAcceText, valueRate, 24);
@@ -467,7 +504,8 @@ OFFSET_ASSERT(fldMissionAcceText, dropRate, 236);
 OFFSET_ASSERT(fldMissionAcceText, dropEnd, 240);
 OFFSET_ASSERT(fldMissionAcceText, dropAlpha, 244);
 OFFSET_ASSERT(fldMissionAcceText, dropFrom, 248);
-OFFSET_ASSERT(fldMissionAcceText, unkfc, 252);
+OFFSET_ASSERT(fldMissionAcceText, scaleFlags, 252);
+OFFSET_ASSERT(fldMissionAcceText, unkfe, 254);
 OFFSET_ASSERT(fldMissionAcceText, scaleCur, 256);
 OFFSET_ASSERT(fldMissionAcceText, scaleTime, 260);
 OFFSET_ASSERT(fldMissionAcceText, scaleOut, 264);
@@ -491,9 +529,12 @@ typedef struct fldMissionAcceWidget_tag
     u8 unkfc[12]; ///< 0xFC
     s64 tintInit; ///< 0x108
     s32 alphaInit; ///< 0x110
-    u8 unk114[8]; ///< 0x114
+    f32 alphaCur; ///< 0x114
+    f32 field_118; ///< 0x118
     s32 alphaTarget; ///< 0x11C
-    u8 unk120[1920]; ///< 0x120
+    u8 unk120[28]; ///< 0x120
+    f32 tintTable; ///< 0x13C
+    u8 unk140[1888]; ///< 0x140
     s64 unk8a0; ///< 0x8A0
 } fldMissionAcceWidget;
 SIZE_ASSERT(fldMissionAcceWidget, 2216);
@@ -508,9 +549,12 @@ OFFSET_ASSERT(fldMissionAcceWidget, scaleTarget, 248);
 OFFSET_ASSERT(fldMissionAcceWidget, unkfc, 252);
 OFFSET_ASSERT(fldMissionAcceWidget, tintInit, 264);
 OFFSET_ASSERT(fldMissionAcceWidget, alphaInit, 272);
-OFFSET_ASSERT(fldMissionAcceWidget, unk114, 276);
+OFFSET_ASSERT(fldMissionAcceWidget, alphaCur, 276);
+OFFSET_ASSERT(fldMissionAcceWidget, field_118, 280);
 OFFSET_ASSERT(fldMissionAcceWidget, alphaTarget, 284);
 OFFSET_ASSERT(fldMissionAcceWidget, unk120, 288);
+OFFSET_ASSERT(fldMissionAcceWidget, tintTable, 316);
+OFFSET_ASSERT(fldMissionAcceWidget, unk140, 320);
 OFFSET_ASSERT(fldMissionAcceWidget, unk8a0, 2208);
 
 /// Size 0x14.
@@ -667,10 +711,10 @@ s64 fldMissionAcceTextUpdate(fldMissionAcceText *a0, char a1);
 s64 fldMissionAcceEffectUpdate(u32 *a1);
 f32 fldMissionAcceEffectInit(fldMissionAcceEffect *a0, char a1);
 s64 fldMissionAcceListInit(fldMissionAcceList *a0);
-void fldPanelStampPartsDraw(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, f32 a6, f32 a7, f64 a8, f32 a9, f32 a10, f32 a11);
+void fldPanelStampPartsDraw(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, f32 a6, f32 a7, f64 a8, f32 a9, f32 a10, f32 a11);
 __n128 fldPanelStampPartsDrawAll(fldPanelStampPartsParam *a0, char a1, s32 a2, u32 a3, u8 a4, char a5, long double a6, long double a7, long double a8, f32 a9, f32 a10, f32 a11);
 void fldMissionAcceQuadUpdate(fldQuad *a0);
-s64 fldPanelCircleDraw(s64 a1, s64 a1_, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+s64 fldPanelCircleDraw(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void fldPanelStampPartDraw(s64 a0, s32 a1, u32 a2, u8 a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
 s64 fldPanelInstKillStart(gfdTask *a0, s64 a1);
 s64 fldPanelInstKillResultUpdate(gfdTask *a0, long double a1);

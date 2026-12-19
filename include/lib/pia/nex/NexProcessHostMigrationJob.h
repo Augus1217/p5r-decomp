@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/pia/nex/NexMatchmakeSession.h"
 
 namespace nn { namespace pia { namespace nex { 
 /// Size 0x220.
@@ -64,7 +65,7 @@ public:
     s8 m_peerEpoch; ///< 0xE4
     u8 m_unke5[3]; ///< 0xE5
     s32 m_stationMask; ///< 0xE8
-    u8 m_unkec[4]; ///< 0xEC
+    u32 field_ec; ///< 0xEC
     s8 m_isPeerReady; ///< 0xF0
     s8 m_isPeerJoined; ///< 0xF1
     s8 m_isPeerLeft; ///< 0xF2
@@ -100,7 +101,8 @@ public:
     s32 m_subState; ///< 0x110
     u8 m_unk114[4]; ///< 0x114
     s64 m_pCallContext; ///< 0x118
-    u8 m_unk120[48]; ///< 0x120
+    nn::pia::common::AsyncContext m_asyncContext; ///< 0x120
+    u8 m_unk148[8]; ///< 0x148
     s64 m_resendTick; ///< 0x150
     s32 m_rank; ///< 0x158
     u8 m_unk15c[4]; ///< 0x15C
@@ -108,7 +110,7 @@ public:
     s32 m_stationCount; ///< 0x168
     u8 m_unk16c[4]; ///< 0x16C
     s64 m_pBuffer; ///< 0x170
-    u8 m_unk178[128]; ///< 0x178
+    s32 m_stationIdList[32]; ///< 0x178
     u8 m_isMigrating; ///< 0x1F8
     u8 m_isSessionLost; ///< 0x1F9
     u8 m_unk1fa[6]; ///< 0x1FA
@@ -122,10 +124,10 @@ public:
     NexProcessHostMigrationJob();
     ~NexProcessHostMigrationJob();
     s64 Delete();
-    s64 StartupImpl(bool a0, unsigned char a1);
+    s64 StartupImpl(bool a0, u8 a1);
     s64 PrepareForBecomingHost();
     s64 WaitAfterPrepareForBecomingHost();
-    s64 StartupMultiImpl(bool a0, unsigned short a1);
+    s64 StartupMultiImpl(bool a0, u16 a1);
     s64 NexSendRankDecision();
     s64 NexWaitRankDecision();
     s64 NexGetMatchMakingClientHost();
@@ -133,19 +135,19 @@ public:
     s64 NexWaitMatchMakingClientHost();
     s64 NexCheckOldHostDisconnection();
     s64 StopResendingAll();
-    s64 StopResending(unsigned char slot);
+    s64 StopResending(u8 slot);
     s64 CheckWhetherReselectNewHost();
     s64 PreprocessForSendingMigrationFinish();
     s64 UpdateSessionOpenStatus();
     s64 WaitUpdateSessionOpenStatus();
     s64 NexWaitCheckOldHostDisconnection();
     s64 IsFatalErrorOccur();
-    void CheckWhetherNewHostIsUnknown(unsigned long a0);
+    void CheckWhetherNewHostIsUnknown(u64 a0);
     s64 NexCheckMatchMakingClientHostIsUpdated();
     s64 NexWaitMatchMakingClientHostIsUpdated();
     s64 IsValidHostMigrationSetting();
     s64 CleanupImpl();
-    void Trace(unsigned long a0) const;
+    void Trace(u64 a0) const;
 };
 } } }
 SIZE_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, 544);
@@ -205,7 +207,7 @@ OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_peerPort, 227);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_peerEpoch, 228);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_unke5, 229);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_stationMask, 232);
-OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_unkec, 236);
+OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, field_ec, 236);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_isPeerReady, 240);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_isPeerJoined, 241);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_isPeerLeft, 242);
@@ -241,7 +243,8 @@ OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_isPeerError, 271);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_subState, 272);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_unk114, 276);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_pCallContext, 280);
-OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_unk120, 288);
+OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_asyncContext, 288);
+OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_unk148, 328);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_resendTick, 336);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_rank, 344);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_unk15c, 348);
@@ -249,7 +252,7 @@ OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_startTick, 352);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_stationCount, 360);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_unk16c, 364);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_pBuffer, 368);
-OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_unk178, 376);
+OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_stationIdList, 376);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_isMigrating, 504);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_isSessionLost, 505);
 OFFSET_ASSERT(nn::pia::nex::NexProcessHostMigrationJob, m_unk1fa, 506);

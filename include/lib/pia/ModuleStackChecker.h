@@ -8,7 +8,7 @@ class ModuleStackChecker
 {
 public:
     // layout unknown: no IDB struct
-    static nn::pia::Result Register(int a0);
+    static nn::pia::Result Register(s32 a0);
     nn::pia::Result Unregister(nn::pia::ModuleType a0);
 };
 } }

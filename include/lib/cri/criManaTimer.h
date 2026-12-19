@@ -21,7 +21,7 @@ s64 criAtomVoice_SetFlag(void *voice, char flag);
 s64 criAtomVoice_UnsupportedNotify(void);
 s64 criAtomVoice_UnsupportedReport(void);
 void criAtomVoice_Trap(void);
-s64 criAtomVoice_GetHandleWorkSize(void);
+s32 criAtomVoice_GetHandleWorkSize(void);
 u32 *criManaTimer_Create(void *a0, s32 a1);
 void criManaTimer_Start(s64 a0);
 void criManaTimer_Destroy(void);

@@ -52,7 +52,9 @@ typedef struct itfMesManagerPanel_tag
     f32 angle; ///< 0x1C
     u8 unk20[8]; ///< 0x20
     u8 isVisible; ///< 0x28
-    u8 unk29[103]; ///< 0x29
+    u8 unk29[3]; ///< 0x29
+    itfMesManagerCursor_t cursor; ///< 0x2C
+    u8 unk5c[52]; ///< 0x5C
     f32 offsetX; ///< 0x90
     f32 offsetY; ///< 0x94
     f32 offsetZ; ///< 0x98
@@ -75,6 +77,8 @@ OFFSET_ASSERT(itfMesManagerPanel, angle, 28);
 OFFSET_ASSERT(itfMesManagerPanel, unk20, 32);
 OFFSET_ASSERT(itfMesManagerPanel, isVisible, 40);
 OFFSET_ASSERT(itfMesManagerPanel, unk29, 41);
+OFFSET_ASSERT(itfMesManagerPanel, cursor, 44);
+OFFSET_ASSERT(itfMesManagerPanel, unk5c, 92);
 OFFSET_ASSERT(itfMesManagerPanel, offsetX, 144);
 OFFSET_ASSERT(itfMesManagerPanel, offsetY, 148);
 OFFSET_ASSERT(itfMesManagerPanel, offsetZ, 152);
@@ -208,7 +212,9 @@ typedef struct itfMesManagerTutorial_tag
     f32 posY; ///< 0x10
     u8 unk14[16]; ///< 0x14
     f32 angle; ///< 0x24
-    u8 unk28[124]; ///< 0x28
+    u8 unk28[8]; ///< 0x28
+    itfMesManagerCursor_t cursor; ///< 0x30
+    u8 unk60[68]; ///< 0x60
     f32 dirX; ///< 0xA4
     f32 dirY; ///< 0xA8
     f32 dirZ; ///< 0xAC
@@ -229,6 +235,8 @@ OFFSET_ASSERT(itfMesManagerTutorial, posY, 16);
 OFFSET_ASSERT(itfMesManagerTutorial, unk14, 20);
 OFFSET_ASSERT(itfMesManagerTutorial, angle, 36);
 OFFSET_ASSERT(itfMesManagerTutorial, unk28, 40);
+OFFSET_ASSERT(itfMesManagerTutorial, cursor, 48);
+OFFSET_ASSERT(itfMesManagerTutorial, unk60, 96);
 OFFSET_ASSERT(itfMesManagerTutorial, dirX, 164);
 OFFSET_ASSERT(itfMesManagerTutorial, dirY, 168);
 OFFSET_ASSERT(itfMesManagerTutorial, dirZ, 172);
@@ -362,7 +370,7 @@ s64 itfTimeLimitUpdate(gfdTask *a0);
 void itfTimeLimitDestroy(gfdTask *a0);
 void itfMesSignalSetPending(itfMesSignalWork *a0);
 bool itfMesSignalCheckFlag(itfMesSignalFlagWork *a0);
-s64 itfMesSignalGetValue(itfMesSignalValueWork *a0, u16 *a1);
+s32 itfMesSignalGetValue(itfMesSignalValueWork *a0, u16 *a1);
 void itfMesSignalSetType(itfMesSignalTypeWork *a0, s16 a1);
 void itfMesSignalSetId(itfMesSignalIdWork *a0);
 bool itfMesSignalCheckPos(itfMesSignalPosWork *a0);

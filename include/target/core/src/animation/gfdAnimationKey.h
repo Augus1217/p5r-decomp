@@ -672,7 +672,7 @@ typedef struct gfdKeySeekState_tag
     f32 posX; ///< 0x4
     f32 posY; ///< 0x8
     f32 posZ; ///< 0xC
-    u8 unk10[4]; ///< 0x10
+    f32 posW; ///< 0x10
     f32 targetX; ///< 0x14
     f32 targetY; ///< 0x18
     f32 targetZ; ///< 0x1C
@@ -686,7 +686,7 @@ OFFSET_ASSERT(gfdKeySeekState, flags, 0);
 OFFSET_ASSERT(gfdKeySeekState, posX, 4);
 OFFSET_ASSERT(gfdKeySeekState, posY, 8);
 OFFSET_ASSERT(gfdKeySeekState, posZ, 12);
-OFFSET_ASSERT(gfdKeySeekState, unk10, 16);
+OFFSET_ASSERT(gfdKeySeekState, posW, 16);
 OFFSET_ASSERT(gfdKeySeekState, targetX, 20);
 OFFSET_ASSERT(gfdKeySeekState, targetY, 24);
 OFFSET_ASSERT(gfdKeySeekState, targetZ, 28);
@@ -825,22 +825,22 @@ extern "C" {
 void gfdKeyListInitialize(gfdKeyList *pKeyList, u32 type);
 void gfdKeyListFinalize(gfdKeyList *pKeyList);
 void gfdKeyListStreamRead(gfdStream *pStream, gfdKeyList *pKeyList);
-s64 gfdKeyListStreamWrite(gfdStream *a0, gfdKeyList *a1);
+s32 gfdKeyListStreamWrite(gfdStream *a0, gfdKeyList *a1);
 void gfdKeyNodeMakeKeySeek(gfdKeySeekState *a0, u32 *a1, long double a3);
-void gfdAnimSampleMerge(gfdAnimSample *a1, gfdAnimSampleSource *a1_);
-s32 *gfdAnimSampleCopy(gfdAnimSample *a1, gfdAnimSample *a1_);
+void gfdAnimSampleMerge(gfdAnimSample *a1, gfdAnimSampleSource *a2);
+s32 *gfdAnimSampleCopy(gfdAnimSample *a1, gfdAnimSample *a2);
 void gfdBlendStateLerp(gfdBlendState *a0, gfdBlendKey *a1, f32 *a2, f32 a3);
-void gfdTransformSlerp(gfdTransform *a1, gfdTransformFrom *a1_, gfdTransformTo *a3, f32 a4);
-void gfdPosRotSlerp(gfdPosRot *a1, gfdTransformFrom *a1_, gfdTransformTo *a3, f32 a4);
-f32 gfdFloatLerp(f32 *a1, f32 *a1_, f32 *a3, f32 a4);
+void gfdTransformSlerp(gfdTransform *a1, gfdTransformFrom *a2, gfdTransformTo *a3, f32 a4);
+void gfdPosRotSlerp(gfdPosRot *a1, gfdTransformFrom *a2, gfdTransformTo *a3, f32 a4);
+f32 gfdFloatLerp(f32 *a1, f32 *a2, f32 *a3, f32 a4);
 void gfdAnimationSlerpNode(gfdAnimationNode *a0, f32 *a1, f32 *a2, f32 a3);
 __n128 gfdAnimTrackEvaluate(u32 *a0, gfdAnimTrackState *a1, f32 a2);
-void gfdAnimKeyBlockMerge(gfdAnimKeyBlock *a1, gfdAnimKeyBlockSource *a1_);
-s32 *gfdAnimKeyBlockCopy(gfdAnimKeyBlock *a1, gfdAnimKeyBlock *a1_);
+void gfdAnimKeyBlockMerge(gfdAnimKeyBlock *a1, gfdAnimKeyBlockSource *a2);
+s32 *gfdAnimKeyBlockCopy(gfdAnimKeyBlock *a1, gfdAnimKeyBlock *a2);
 f32 gfdFloatKeyBlockLerp(gfdFloatKeyBlock *a0, f32 *a1, f32 *a2, f32 a3);
-f32 gfdVec3Lerp(gfdVec3 *a1, gfdVec3 *a1_, gfdVec3 *a3, f32 a4);
-f32 gfdFadeRectLerp(gfdFadeRect *a1, gfdFadeRect *a1_, gfdFadeRect *a3, f32 a4);
-f32 gfdFadeParamsLerp(gfdFadeParams *a1, gfdFadeParams *a1_, gfdFadeParams *a3, f32 a4);
+f32 gfdVec3Lerp(gfdVec3 *a1, gfdVec3 *a2, gfdVec3 *a3, f32 a4);
+f32 gfdFadeRectLerp(gfdFadeRect *a1, gfdFadeRect *a2, gfdFadeRect *a3, f32 a4);
+f32 gfdFadeParamsLerp(gfdFadeParams *a1, gfdFadeParams *a2, gfdFadeParams *a3, f32 a4);
 f32 gfdAnimationBlendMaterial(gfdAnimationMaterial *a0, f32 *a1, f32 *a2, f32 a3);
 __n128 gfdKeyTrackEvaluate(u32 *out, gfdKeyTrack *track, f32 t);
 void gfdFlagIntCopyOnce(u32 *a0, gfdFlagInt *a1);

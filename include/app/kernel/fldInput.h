@@ -56,13 +56,17 @@ typedef struct cmpButtonBinding_tag
 {
     u8 unk0[16]; ///< 0x0
     s8 isValid; ///< 0x10
-    u8 unk11[35]; ///< 0x11
+    u8 unk11[3]; ///< 0x11
+    u32 bindData; ///< 0x14
+    u8 unk18[28]; ///< 0x18
     s32 bindingId; ///< 0x34
 } cmpButtonBinding;
 SIZE_ASSERT(cmpButtonBinding, 56);
 OFFSET_ASSERT(cmpButtonBinding, unk0, 0);
 OFFSET_ASSERT(cmpButtonBinding, isValid, 16);
 OFFSET_ASSERT(cmpButtonBinding, unk11, 17);
+OFFSET_ASSERT(cmpButtonBinding, bindData, 20);
+OFFSET_ASSERT(cmpButtonBinding, unk18, 24);
 OFFSET_ASSERT(cmpButtonBinding, bindingId, 52);
 
 /// Size 0x44.
@@ -80,7 +84,11 @@ typedef struct fldInputHandle_tag
 {
     u8 unk0[16]; ///< 0x0
     s8 isBound; ///< 0x10
-    u8 unk11[47]; ///< 0x11
+    u8 unk11[3]; ///< 0x11
+    u32 keyBind; ///< 0x14
+    u8 unk18[28]; ///< 0x18
+    s32 mode; ///< 0x34
+    u8 unk38[8]; ///< 0x38
     s32 flags; ///< 0x40
     u8 unk44[4]; ///< 0x44
 } fldInputHandle;
@@ -88,6 +96,10 @@ SIZE_ASSERT(fldInputHandle, 72);
 OFFSET_ASSERT(fldInputHandle, unk0, 0);
 OFFSET_ASSERT(fldInputHandle, isBound, 16);
 OFFSET_ASSERT(fldInputHandle, unk11, 17);
+OFFSET_ASSERT(fldInputHandle, keyBind, 20);
+OFFSET_ASSERT(fldInputHandle, unk18, 24);
+OFFSET_ASSERT(fldInputHandle, mode, 52);
+OFFSET_ASSERT(fldInputHandle, unk38, 56);
 OFFSET_ASSERT(fldInputHandle, flags, 64);
 OFFSET_ASSERT(fldInputHandle, unk44, 68);
 
@@ -101,7 +113,7 @@ void fldInputEntryClearFlagBit(fldInputEntry *a0, char a1);
 void fldInputHandleDisable(fldInputHandle *a0);
 void fldInputHandleSetEnable(fldInputHandle *a0, char a1);
 bool appInputStateTestButton(appInputState *a0, s32 a1);
-s64 appInputSwitchGetBit(appInputSwitch *a0, char a1);
+s32 appInputSwitchGetBit(appInputSwitch *a0, char a1);
 void appInputHandleSetBit(appInputHandle *a0, char a1, char a2);
 void appEmptyFuncA(s64 a0);
 void appEmptyFuncB(s64 a0);

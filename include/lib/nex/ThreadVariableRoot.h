@@ -17,7 +17,7 @@ public:
     u64 GetThreadID();
     s64 ResetValues();
     s64 ClearValue();
-    s64 ClearValue(unsigned long a0);
+    s64 ClearValue(u64 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::ThreadVariableRoot, 24);

@@ -15,9 +15,9 @@ public:
     virtual void PlayDownVoice(btl::Package *a0);
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
     ~gameBtlVoiceAlternateBattle();
-    void PlayStartVoice(long a0, btl::Package *a3);
-    void PlayMessageVoice(btl::Package *a0, short a1);
-    s64 PlayMessageVoiceFlag(long a0, long a1, char a2);
+    void PlayStartVoice(s64 a0, btl::Package *a3);
+    void PlayMessageVoice(btl::Package *a0, s16 a1);
+    s64 PlayMessageVoiceFlag(s64 a0, s64 a1, char a2);
     virtual void PlayDamageVoice(btl::Package *a0);
     virtual void OnIdle();
     void PlayHealVoice(btl::Package *a0);

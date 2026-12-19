@@ -9,27 +9,29 @@ typedef struct gfdCmdBufferBlock_tag
     u8 unk0[32]; ///< 0x0
     sub_F97050_ret_t_20_t *posX; ///< 0x20
     sub_F97050_ret_t_28_t *posY; ///< 0x28
-    u8 unk30[12]; ///< 0x30
+    f32 vtxX; ///< 0x30
+    f32 vtxY; ///< 0x34
+    f32 vtxZ; ///< 0x38
     s32 colorArgb; ///< 0x3C
-    u8 unk40[2]; ///< 0x40
+    s16 texUPacked; ///< 0x40
     s16 cmdTexU; ///< 0x42
     f32 texU; ///< 0x44
-    u8 unk48[2]; ///< 0x48
+    s16 texHeightPacked; ///< 0x48
     s16 cmdTexH; ///< 0x4A
     s32 texHeight; ///< 0x4C
     f32 vtxLeft; ///< 0x50
     s32 vtxTop; ///< 0x54
-    u8 unk58[2]; ///< 0x58
+    s16 texVPacked; ///< 0x58
     s16 cmdTexV; ///< 0x5A
     s32 texV; ///< 0x5C
     f32 vtxRight; ///< 0x60
     f32 vtxBottom; ///< 0x64
-    u8 unk68[2]; ///< 0x68
+    s16 colorBPacked; ///< 0x68
     s16 cmdColorB; ///< 0x6A
     s32 colorB; ///< 0x6C
     f32 scaleX; ///< 0x70
     f32 scaleY; ///< 0x74
-    u8 unk78[2]; ///< 0x78
+    s16 colorCPacked; ///< 0x78
     s16 cmdColorC; ///< 0x7A
     s32 colorC; ///< 0x7C
     f32 offX; ///< 0x80
@@ -292,27 +294,29 @@ SIZE_ASSERT(gfdCmdBufferBlock, 1152);
 OFFSET_ASSERT(gfdCmdBufferBlock, unk0, 0);
 OFFSET_ASSERT(gfdCmdBufferBlock, posX, 32);
 OFFSET_ASSERT(gfdCmdBufferBlock, posY, 40);
-OFFSET_ASSERT(gfdCmdBufferBlock, unk30, 48);
+OFFSET_ASSERT(gfdCmdBufferBlock, vtxX, 48);
+OFFSET_ASSERT(gfdCmdBufferBlock, vtxY, 52);
+OFFSET_ASSERT(gfdCmdBufferBlock, vtxZ, 56);
 OFFSET_ASSERT(gfdCmdBufferBlock, colorArgb, 60);
-OFFSET_ASSERT(gfdCmdBufferBlock, unk40, 64);
+OFFSET_ASSERT(gfdCmdBufferBlock, texUPacked, 64);
 OFFSET_ASSERT(gfdCmdBufferBlock, cmdTexU, 66);
 OFFSET_ASSERT(gfdCmdBufferBlock, texU, 68);
-OFFSET_ASSERT(gfdCmdBufferBlock, unk48, 72);
+OFFSET_ASSERT(gfdCmdBufferBlock, texHeightPacked, 72);
 OFFSET_ASSERT(gfdCmdBufferBlock, cmdTexH, 74);
 OFFSET_ASSERT(gfdCmdBufferBlock, texHeight, 76);
 OFFSET_ASSERT(gfdCmdBufferBlock, vtxLeft, 80);
 OFFSET_ASSERT(gfdCmdBufferBlock, vtxTop, 84);
-OFFSET_ASSERT(gfdCmdBufferBlock, unk58, 88);
+OFFSET_ASSERT(gfdCmdBufferBlock, texVPacked, 88);
 OFFSET_ASSERT(gfdCmdBufferBlock, cmdTexV, 90);
 OFFSET_ASSERT(gfdCmdBufferBlock, texV, 92);
 OFFSET_ASSERT(gfdCmdBufferBlock, vtxRight, 96);
 OFFSET_ASSERT(gfdCmdBufferBlock, vtxBottom, 100);
-OFFSET_ASSERT(gfdCmdBufferBlock, unk68, 104);
+OFFSET_ASSERT(gfdCmdBufferBlock, colorBPacked, 104);
 OFFSET_ASSERT(gfdCmdBufferBlock, cmdColorB, 106);
 OFFSET_ASSERT(gfdCmdBufferBlock, colorB, 108);
 OFFSET_ASSERT(gfdCmdBufferBlock, scaleX, 112);
 OFFSET_ASSERT(gfdCmdBufferBlock, scaleY, 116);
-OFFSET_ASSERT(gfdCmdBufferBlock, unk78, 120);
+OFFSET_ASSERT(gfdCmdBufferBlock, colorCPacked, 120);
 OFFSET_ASSERT(gfdCmdBufferBlock, cmdColorC, 122);
 OFFSET_ASSERT(gfdCmdBufferBlock, colorC, 124);
 OFFSET_ASSERT(gfdCmdBufferBlock, offX, 128);
@@ -574,22 +578,24 @@ OFFSET_ASSERT(gfdCmdBufferBlock, vtx29Color, 1148);
 /// Size 0x70.
 typedef struct gfdGpuRingBuffer_tag
 {
-    u8 unk0[24]; ///< 0x0
+    s64 frameHeads[3]; ///< 0x0
     s64 head; ///< 0x18
     s64 tail; ///< 0x20
     s64 end; ///< 0x28
     s32 pendingCount; ///< 0x30
-    u8 unk34[52]; ///< 0x34
+    u8 unk34[4]; ///< 0x34
+    s64 frameSizes[6]; ///< 0x38
     s32 frameIndex; ///< 0x68
     u8 unk6c[4]; ///< 0x6C
 } gfdGpuRingBuffer;
 SIZE_ASSERT(gfdGpuRingBuffer, 112);
-OFFSET_ASSERT(gfdGpuRingBuffer, unk0, 0);
+OFFSET_ASSERT(gfdGpuRingBuffer, frameHeads, 0);
 OFFSET_ASSERT(gfdGpuRingBuffer, head, 24);
 OFFSET_ASSERT(gfdGpuRingBuffer, tail, 32);
 OFFSET_ASSERT(gfdGpuRingBuffer, end, 40);
 OFFSET_ASSERT(gfdGpuRingBuffer, pendingCount, 48);
 OFFSET_ASSERT(gfdGpuRingBuffer, unk34, 52);
+OFFSET_ASSERT(gfdGpuRingBuffer, frameSizes, 56);
 OFFSET_ASSERT(gfdGpuRingBuffer, frameIndex, 104);
 OFFSET_ASSERT(gfdGpuRingBuffer, unk6c, 108);
 
@@ -628,7 +634,7 @@ extern "C" {
 #endif
 gfdCmdBufferBlock *gfdCmdBufferAlloc(gfdCmdBuffer *a0, s32 a1);
 void gfdGpuRingBufferAdvance(gfdGpuRingBuffer *a0);
-s64 gfdGpuRingBufferCreate(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 gfdGpuRingBufferCreate(s64 a1, s64 a2, s64 a3, s64 a4);
 #ifdef __cplusplus
 }
 #endif

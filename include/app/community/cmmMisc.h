@@ -61,7 +61,9 @@ OFFSET_ASSERT(cmmMiscCameraSetArg, pList, 80);
 /// Size 0x328.
 typedef struct cmmMiscEffectSprite_tag
 {
-    u8 unk0[768]; ///< 0x0
+    u8 unk0[252]; ///< 0x0
+    f32 effectParam; ///< 0xFC
+    u8 unk100[512]; ///< 0x100
     btlEffectSpriteLink *pSpriteLink; ///< 0x300
     u8 unk308[16]; ///< 0x308
     s32 activeSlot; ///< 0x318
@@ -70,6 +72,8 @@ typedef struct cmmMiscEffectSprite_tag
 } cmmMiscEffectSprite;
 SIZE_ASSERT(cmmMiscEffectSprite, 808);
 OFFSET_ASSERT(cmmMiscEffectSprite, unk0, 0);
+OFFSET_ASSERT(cmmMiscEffectSprite, effectParam, 252);
+OFFSET_ASSERT(cmmMiscEffectSprite, unk100, 256);
 OFFSET_ASSERT(cmmMiscEffectSprite, pSpriteLink, 768);
 OFFSET_ASSERT(cmmMiscEffectSprite, unk308, 776);
 OFFSET_ASSERT(cmmMiscEffectSprite, activeSlot, 792);
@@ -79,11 +83,13 @@ OFFSET_ASSERT(cmmMiscEffectSprite, alpha, 804);
 /// Size 0x6.
 struct cmmMisc_8696D0_ret_t
 {
-    u8 unk0[4]; ///< 0x0
+    u16 recordId; ///< 0x0
+    u16 condLevel; ///< 0x2
     s16 unk4; ///< 0x4
 };
 SIZE_ASSERT(cmmMisc_8696D0_ret_t, 6);
-OFFSET_ASSERT(cmmMisc_8696D0_ret_t, unk0, 0);
+OFFSET_ASSERT(cmmMisc_8696D0_ret_t, recordId, 0);
+OFFSET_ASSERT(cmmMisc_8696D0_ret_t, condLevel, 2);
 OFFSET_ASSERT(cmmMisc_8696D0_ret_t, unk4, 4);
 
 /// Size 0x8.
@@ -168,22 +174,22 @@ char *cmmGetMailOrder_Name(u32 index);
 void *cmmMiscGetIndexEntry(u32 index);
 u16 cmmGetInviteID(void);
 u16 cmmGetFixInviteID(void);
-s64 cmmFindMaxLvNo(s64 a1);
+s32 cmmFindMaxLvNo(s64 a1);
 char cmmFormatGetArcana(u16 id);
 s16 cmmGetIDtoPS(s16 cmmID);
 s32 cmmGetPSID(u16 cmmID, u8 level, s32 index);
 s32 cmmChkArcana(s16 rcID);
-s64 cmmMiscRemapArcana(s64 a1);
+s32 cmmMiscRemapArcana(s64 a1);
 s32 cmmMiscResolveId(s16 id);
 s32 cmmChkPromise(s32 day);
 s32 cmmGetNextPromiseDay(s32 now);
 s32 cmmGetIDCall(s32 idx, s32 month, s32 day);
 void cmmMiscClearRecordCount(u16 a0);
-s64 cmmMiscSetRecordCount(s64 a1, s64 a1_);
+s64 cmmMiscSetRecordCount(s64 a1, s64 a2);
 s64 cmmMiscCountUpReverseDay(void);
 void cmmMiscNoop(void);
-cmmSearchExecEventNo_ret_t *cmmSearchExecEventNo(s64 a1, s64 a1_);
-s64 cmmFormatGetMemberID(s64 a1, s64 a1_);
+cmmSearchExecEventNo_ret_t *cmmSearchExecEventNo(s64 a1, s64 a2);
+s32 cmmFormatGetMemberID(s64 a1, s64 a2);
 char cmmChkLover(u16 cmmID);
 u32 cmmGetLoverHigh(void);
 void cmmMiscSetEventFlag(u32 a0);
@@ -196,15 +202,15 @@ s32 cmmMoChkDayReceive(void);
 u32 cmmMoGetMoney(s32 type, u32 days, s32 idx);
 s32 cmmMoSetItem(void);
 s64 cmmMiscReadBook(s64 bookId, s64 delta);
-s64 cmmMiscSearchBook(s32 a1, u32 a1_, s32 a3, s64 a4);
+s64 cmmMiscSearchBook(s32 a1, u32 a2, s32 a3, s64 a4);
 void *cmmGetDataEntry(u16 index);
 u32 cmmGetDataCount(void);
 cmmPairEntry *cmmGetPairEntry(s64 a1);
 char *cmmGetNameEx(s16 id);
 s64 cmmMiscGetFunctionHelpBmd(void);
-s64 cmmFlagTableGetCount(void);
+s32 cmmFlagTableGetCount(void);
 sub_86B2B0_ret_t *cmmFlagTableGetEntries(void);
-s64 cmmPairGetRecordValue(s64 a1);
+s32 cmmPairGetRecordValue(s64 a1);
 s64 itfCharPickGetRecord(s64 a1);
 s32 cmmChkIndexValid(u32 index);
 sub_86B330_ret_t *cmmGetEntry(s64 a1);

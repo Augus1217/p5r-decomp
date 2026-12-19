@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void *criAfxI3DL2Reverb_GetDescriptor(void);
 const char *criAfxI3DL2Reverb_GetName(void);
-s64 criAfxI3DL2Reverb_CalcWorkSize(u32 *config);
+s32 criAfxI3DL2Reverb_CalcWorkSize(u32 *config);
 u32 *criAfxI3DL2Reverb_Create(u32 *config, s64 work, s32 maxWorkSize);
 f32 criAfxI3DL2Reverb_UpdateParameter(s64 reverb);
 void criAfxDistortion_Init(void);

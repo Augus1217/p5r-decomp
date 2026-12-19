@@ -2,17 +2,18 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/bullet/bltConvexConcaveCollisionAlgorithm.h"
-#include "lib/bullet/BulletCollision/CollisionDispatch/btCollisionWorld.h"
+#include "app/bullet/bltConvexConcaveCollisionAlgorithm_types.h"
 
 /// Size 0x10.
 typedef struct bltBroadphaseRef_tag
 {
-    u8 unk0[8]; ///< 0x0
+    u32 mutex; ///< 0x0
+    u8 unk4[4]; ///< 0x4
     s64 pBroadphase; ///< 0x8
 } bltBroadphaseRef;
 SIZE_ASSERT(bltBroadphaseRef, 16);
-OFFSET_ASSERT(bltBroadphaseRef, unk0, 0);
+OFFSET_ASSERT(bltBroadphaseRef, mutex, 0);
+OFFSET_ASSERT(bltBroadphaseRef, unk4, 4);
 OFFSET_ASSERT(bltBroadphaseRef, pBroadphase, 8);
 
 /// Size 0x8.
@@ -57,12 +58,12 @@ public:
     virtual s64 AddChara(bltWorldCharaRequest *a0);
     virtual s64 RemoveChara(bltWorldCharaRequest *a0);
     virtual void AddAction(bltObject *pObj);
-    virtual bltObject *CreateSphere(float radius, gfdNode *pNode);
+    virtual bltObject *CreateSphere(f32 radius, gfdNode *pNode);
     virtual bltObject *CreateBox(_VmathVector3 *pElems, gfdNode *pNode);
     virtual s64 CreateCylinder(s64 a0, f32 a1, f32 a2);
-    virtual bltObject *CreateCapsule(float height, float width, gfdNode *pNode);
-    virtual void CollisionUpdate(float deltaTime);
-    virtual void CollisionRender(unsigned int a0, gfdRGBA *a1);
+    virtual bltObject *CreateCapsule(f32 height, f32 width, gfdNode *pNode);
+    virtual void CollisionUpdate(f32 deltaTime);
+    virtual void CollisionRender(u32 a0, gfdRGBA *a1);
     virtual void CollisionCheck();
     virtual s64 CollisionPreAdjustAll();
     virtual s64 CollisionAdjust();
@@ -73,7 +74,7 @@ public:
     void ExecuteCallback();
     char CheckReyHit(btCollisionObject *pObject, btVector3 *startPos, btVector3 *endPos, btCollisionWorld::ClosestRayResultCallback *pResultCallback);
     static void RayTestSingle(btTransform const&rayFromTrans, btTransform const&rayToTrans, btCollisionObject *collisionObject, btCollisionShape const*collisionShape, btTransform const&colObjWorldTransform, btCollisionWorld::RayResultCallback &resultCallback);
-    char CheckCapsuleHit(btVector3 *startPos, btVector3 *endPos, float radius, bltObject *pBltObject, btCollisionWorld::ClosestConvexResultCallback *pResultCallback);
+    char CheckCapsuleHit(btVector3 *startPos, btVector3 *endPos, f32 radius, bltObject *pBltObject, btCollisionWorld::ClosestConvexResultCallback *pResultCallback);
 };
 SIZE_ASSERT(bltCollisionWorld, 104);
 OFFSET_ASSERT(bltCollisionWorld, colWorld, 8);
@@ -191,8 +192,8 @@ public:
     u8 m_unk74[4]; ///< 0x74
 
     virtual ~bltTriangleRayCastCallback();
-    virtual void ProcessTriangle(float *a0);
-    virtual s64 CastRay(float *a0, int a1, int a2, float a3);
+    virtual void ProcessTriangle(f32 *a0);
+    virtual s64 CastRay(f32 *a0, s32 a1, s32 a2, f32 a3);
 };
 SIZE_ASSERT(bltTriangleRayCastCallback, 120);
 OFFSET_ASSERT(bltTriangleRayCastCallback, m_FromX, 8);
@@ -300,6 +301,6 @@ OFFSET_ASSERT(btTransform, m_origin, 48);
 
 extern "C" {
 s64 **bltNearCallbackProcessPair(s64 **a0, bltWorldDispatcher *a1, s64 a2);
-s64 bltWorldHasObject(bltWorldPair *a0, s64 a1);
-s64 bltWorldSegmentAabbHit(btVector3 *a0, btVector3 *a1, f32 *a2, f32 *a3, f32 *a4, unsigned __int128 *a5);
+s32 bltWorldHasObject(bltWorldPair *a0, s64 a1);
+s32 bltWorldSegmentAabbHit(btVector3 *a0, btVector3 *a1, f32 *a2, f32 *a3, f32 *a4, unsigned __int128 *a5);
 }

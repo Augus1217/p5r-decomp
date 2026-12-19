@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/qResult.h"
 
 namespace nn { namespace nex { 
 /// Size 0xE8.
@@ -24,13 +25,14 @@ public:
     s32 m_messageType; ///< 0xB8
     u8 m_unkbc[4]; ///< 0xBC
     s32 m_callId; ///< 0xC0
-    u8 m_unkc4[28]; ///< 0xC4
+    u8 m_unkc4[4]; ///< 0xC4
+    nn::nex::qResult m_result; ///< 0xC8
     s64 m_pCallContext; ///< 0xE0
 
     JobProcessProtocolMessage(nn::nex::ProtocolRequestBrokerInterface *a0, nn::nex::EndPoint *a1, nn::nex::Buffer *a2);
     ~JobProcessProtocolMessage();
     s64 Execute();
-    s64 Trace(unsigned long a0);
+    s64 Trace(u64 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::JobProcessProtocolMessage, 232);
@@ -51,4 +53,5 @@ OFFSET_ASSERT(nn::nex::JobProcessProtocolMessage, m_messageType, 184);
 OFFSET_ASSERT(nn::nex::JobProcessProtocolMessage, m_unkbc, 188);
 OFFSET_ASSERT(nn::nex::JobProcessProtocolMessage, m_callId, 192);
 OFFSET_ASSERT(nn::nex::JobProcessProtocolMessage, m_unkc4, 196);
+OFFSET_ASSERT(nn::nex::JobProcessProtocolMessage, m_result, 200);
 OFFSET_ASSERT(nn::nex::JobProcessProtocolMessage, m_pCallContext, 224);

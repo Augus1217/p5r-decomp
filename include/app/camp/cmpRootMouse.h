@@ -52,14 +52,14 @@ s64 cmpPersonaMouseWorkDestroy(void *a1);
 #endif
 s64 cmpTaskRefGetChild(s64 result, u64 *a1);
 gfdTask *cmpMainGetWork(cmpMainTask_t *a0);
-void cmpRootSetRect(f32 a1, f32 a1_, f32 a3, f32 a4, f32 a5);
-void cmpRootInit(s16 a1, s16 a1_, s16 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, s64 a11, s64 a12, s64 a13, s64 a14, s64 a15, s64 a16, s32 a17);
-s64 cmpRootSetAlphaThunk(long double a1, long double a1_, long double a3, long double a4, long double a5);
+void cmpRootSetRect(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5);
+void cmpRootInit(s16 a1, s16 a2, s16 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, s64 a11, s64 a12, s64 a13, s64 a14, s64 a15, s64 a16, s32 a17);
+s64 cmpRootSetAlphaThunk(long double a1, long double a2, long double a3, long double a4, long double a5);
 void cmpRootDrawBackPages(void);
 void cmpRootDrawPages(void);
 void cmpPersonaPageDraw(void);
 void cmpMainDrawKeyHelpFlag(void);
-s64 cmpRootUpdateFade(u32 *a1);
+s32 cmpRootUpdateFade(u32 *a1);
 #ifdef __cplusplus
 }
 #endif

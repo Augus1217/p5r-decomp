@@ -10,8 +10,8 @@ class CutsceneCmd_Cam_unitMove : public CutsceneCmd_Unit_crdSet
 {
 public:
     virtual ~CutsceneCmd_Cam_unitMove();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
     CutsceneCmd_Cam_unitMove();
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_unitMove, 192);
@@ -58,7 +58,9 @@ typedef struct btlCutsceneCamUnitMoveState_tag
     s32 unk10; ///< 0x10
     u8 unk14[4]; ///< 0x14
     f32 speed; ///< 0x18
-    u8 unk1c[36]; ///< 0x1C
+    u8 unk1c[8]; ///< 0x1C
+    s32 flags; ///< 0x24
+    u8 unk28[24]; ///< 0x28
     btlCutsceneCamUnitMoveAreaRefNode *pAreaRef; ///< 0x40
     s64 areaData; ///< 0x48
     u8 unk50[16]; ///< 0x50
@@ -86,6 +88,8 @@ OFFSET_ASSERT(btlCutsceneCamUnitMoveState, unk10, 16);
 OFFSET_ASSERT(btlCutsceneCamUnitMoveState, unk14, 20);
 OFFSET_ASSERT(btlCutsceneCamUnitMoveState, speed, 24);
 OFFSET_ASSERT(btlCutsceneCamUnitMoveState, unk1c, 28);
+OFFSET_ASSERT(btlCutsceneCamUnitMoveState, flags, 36);
+OFFSET_ASSERT(btlCutsceneCamUnitMoveState, unk28, 40);
 OFFSET_ASSERT(btlCutsceneCamUnitMoveState, pAreaRef, 64);
 OFFSET_ASSERT(btlCutsceneCamUnitMoveState, areaData, 72);
 OFFSET_ASSERT(btlCutsceneCamUnitMoveState, unk50, 80);

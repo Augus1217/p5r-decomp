@@ -23,7 +23,7 @@ public:
     virtual void Cancel(btl::Package *pkg);
     virtual void Update(btl::Package *pkg) = 0;
     Interpreter();
-    s64 ReleaseEntry(btl::Package *a0);
+    s32 ReleaseEntry(btl::Package *a0);
     ~Interpreter();
 };
 } }

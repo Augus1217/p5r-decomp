@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/system/itfSelect.h"
 
 /// Size 0x8.
 struct _DIRECT_LINE
@@ -41,6 +42,20 @@ OFFSET_ASSERT(FontReqExParam_t, FontOfsAngle, 84);
 OFFSET_ASSERT(FontReqExParam_t, DIRECT_LINE, 340);
 OFFSET_ASSERT(FontReqExParam_t, ONE_LINE_OTHER, 420);
 
+/// Size 0x8.
+typedef struct itfMsgSlotState_tag
+{
+    s8 state; ///< 0x0
+    u8 unk1[2]; ///< 0x1
+    u8 slotIndex; ///< 0x3
+    u8 unk4[4]; ///< 0x4
+} itfMsgSlotState;
+SIZE_ASSERT(itfMsgSlotState, 8);
+OFFSET_ASSERT(itfMsgSlotState, state, 0);
+OFFSET_ASSERT(itfMsgSlotState, unk1, 1);
+OFFSET_ASSERT(itfMsgSlotState, slotIndex, 3);
+OFFSET_ASSERT(itfMsgSlotState, unk4, 4);
+
 /// Size 0x16F8.
 struct itfMsgProcedureGetData_ret_t
 {
@@ -49,7 +64,9 @@ struct itfMsgProcedureGetData_ret_t
     u8 unk8[4]; ///< 0x8
     s32 slotId; ///< 0xC
     s16 unk10; ///< 0x10
-    u8 unk12[34]; ///< 0x12
+    u8 unk12[26]; ///< 0x12
+    f32 originX; ///< 0x2C
+    f32 originY; ///< 0x30
     u8 pad_34[4]; ///< 0x34
     s64 posX; ///< 0x38
     s64 vtxPosA; ///< 0x40
@@ -75,9 +92,11 @@ struct itfMsgProcedureGetData_ret_t
     f32 unk210; ///< 0x214
     f32 unk214; ///< 0x218
     f32 unk218; ///< 0x21C
-    u8 unk21c[152]; ///< 0x220
+    u8 unk21c[148]; ///< 0x220
+    s32 pose; ///< 0x2B4
     s32 unk2b4; ///< 0x2B8
-    u8 unk2b8[1280]; ///< 0x2BC
+    u8 unk2b8[152]; ///< 0x2BC
+    f32 field_354[282]; ///< 0x354
     f32 unk7b8; ///< 0x7BC
     f32 unk7bc; ///< 0x7C0
     f32 unk7c0; ///< 0x7C4
@@ -85,7 +104,13 @@ struct itfMsgProcedureGetData_ret_t
     f32 unk7c8; ///< 0x7CC
     f32 unk7cc; ///< 0x7D0
     f32 unk7d0; ///< 0x7D4
-    u8 unk7d4[3864]; ///< 0x7D8
+    u8 unk7d4[1944]; ///< 0x7D8
+    itfSelectEffect selectEffect; ///< 0xF70
+    u8 unkfa4[264]; ///< 0xFA4
+    itfSelectEffect selectEffectSub; ///< 0x10AC
+    u8 unk10e0[1148]; ///< 0x10E0
+    itfMsgSlotState slotState; ///< 0x155C
+    u8 unk1564[396]; ///< 0x1564
     s32 unk16ec; ///< 0x16F0
     u8 pad_16f4[4]; ///< 0x16F4
 };
@@ -96,6 +121,8 @@ OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk8, 8);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, slotId, 12);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk10, 16);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk12, 18);
+OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, originX, 44);
+OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, originY, 48);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, posX, 56);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, vtxPosA, 64);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, vtxHalfA, 72);
@@ -121,8 +148,10 @@ OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk210, 532);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk214, 536);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk218, 540);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk21c, 544);
+OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, pose, 692);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk2b4, 696);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk2b8, 700);
+OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, field_354, 852);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk7b8, 1980);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk7bc, 1984);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk7c0, 1988);
@@ -131,6 +160,12 @@ OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk7c8, 1996);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk7cc, 2000);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk7d0, 2004);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk7d4, 2008);
+OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, selectEffect, 3952);
+OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unkfa4, 4004);
+OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, selectEffectSub, 4268);
+OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk10e0, 4320);
+OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, slotState, 5468);
+OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk1564, 5476);
 OFFSET_ASSERT(itfMsgProcedureGetData_ret_t, unk16ec, 5872);
 
 #ifdef __cplusplus
@@ -149,19 +184,19 @@ s32 itfMsgProcedureCALL_CREATE(s32 id);
 void itfMesMngChangeWindowType(s32 id, s32 type, s32 alpha);
 s32 itfMsgProcedureCALL_SET_DATA(s32 id);
 s64 itfMsgProcedureCALL_DRAW(s64 a1);
-s64 itfMsgProcedureCALL_WINDOW_OPEN(s64 a1);
+s32 itfMsgProcedureCALL_WINDOW_OPEN(s64 a1);
 s64 itfMsgProcedureCALL_WINDOW_WAIT(s64 a1);
-s64 itfMsgProcedureCALL_WINDOW_CLOSE(s64 a1);
+s32 itfMsgProcedureCALL_WINDOW_CLOSE(s64 a1);
 s32 itfMsgProcedureCALL_WINDOW_CLS(s32 id);
 s32 itfMsgProcedureCALL_WINDOW_MESSAGE_CREATE(s32 id);
 s32 itfMsgProcedureCALL_SELECT_CREATE(s32 id);
 s32 itfMsgProcedureCALL_SELECT_MESSAGE_CREATE(s32 id);
-s64 itfMsgProcedureCALL_SELECT_OPEN(s64 a1);
+s32 itfMsgProcedureCALL_SELECT_OPEN(s64 a1);
 s64 itfMsgProcedureCALL_SELECT_WAIT(s64 a1);
-s64 itfMsgProcedureCALL_SELECT_CLOSE(s64 a1);
-s64 itfMsgProcedureCALL_PARAGRAPH_OPEN(s64 a1);
+s32 itfMsgProcedureCALL_SELECT_CLOSE(s64 a1);
+s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s64 a1);
 s64 itfMsgProcedureCALL_PARAGRAPH_WAIT(s64 a1);
-s64 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s64 a1);
+s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s64 a1);
 void itfMsgProcedureCALL_SET_FONT_SELECT_EXPARAM(s32 id, FontReqExParam_t *pExParam, s32 select);
 itfMsgProcedureGetData_ret_t *itfMsgProcedureGetData(s32 id);
 void itfMsgProcedureSetData(s32 id, void *pData);

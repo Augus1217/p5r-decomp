@@ -130,7 +130,7 @@ typedef struct gfdLensFlare_tag
     f32 rectW; ///< 0x38
     f32 rectH; ///< 0x3C
     f32 angle; ///< 0x40
-    u8 unk44[4]; ///< 0x44
+    s32 packedColor; ///< 0x44
     f32 colorR; ///< 0x48
     f32 colorG; ///< 0x4C
     f32 colorB; ///< 0x50
@@ -161,7 +161,7 @@ OFFSET_ASSERT(gfdLensFlare, rectY, 52);
 OFFSET_ASSERT(gfdLensFlare, rectW, 56);
 OFFSET_ASSERT(gfdLensFlare, rectH, 60);
 OFFSET_ASSERT(gfdLensFlare, angle, 64);
-OFFSET_ASSERT(gfdLensFlare, unk44, 68);
+OFFSET_ASSERT(gfdLensFlare, packedColor, 68);
 OFFSET_ASSERT(gfdLensFlare, colorR, 72);
 OFFSET_ASSERT(gfdLensFlare, colorG, 76);
 OFFSET_ASSERT(gfdLensFlare, colorB, 80);
@@ -182,7 +182,7 @@ gfdLensFlare *gfdLensFlareCreate(u32 temp);
 void gfdLensFlareRelease(gfdLensFlare *lensFlare);
 void gfdLensFlareRelease_0(gfdLensFlareReleaseWork *flare);
 void gfdLensFlareRender(u32 prio, gfdLensFlare *pLensFlare);
-f32 *gfdLensFlareReadDepth(s64 a1, f32 **a1_);
+f32 *gfdLensFlareReadDepth(s64 a1, f32 **a2);
 void gfdLensFlareRenderGlowCircle(u32 prio, gfdCommonVec2 *pPosition, f32 scale, u32 color, f32 radius, f32 splitRate, f32 splitAlpha);
 void gfdLensFlareSetLightPosition(gfdLensFlare *pLensFlare, _VmathPoint3 *pPos);
 void gfdLensFlareSetLightColor(gfdLensFlare *pLensFlare, gfdRGBA *pColor);
@@ -192,7 +192,7 @@ void gfdLensFlareSetParam(gfdLensFlareCreateWork *a0, s32 a1);
 void gfdLensFlarePartsSetEnable(gfdLensFlareParts *a0, char a1);
 void gfdLensFlarePartsSetBit1(gfdLensFlareParts *a0, char a1);
 void gfdLensFlarePartsSetBit2(gfdLensFlareParts *a0, char a1);
-void gfdLensFlarePartsRenderSetActive(gfdLensFlarePartsRender *a1, char a1_);
+void gfdLensFlarePartsRenderSetActive(gfdLensFlarePartsRender *a1, char a2);
 #ifdef __cplusplus
 }
 #endif

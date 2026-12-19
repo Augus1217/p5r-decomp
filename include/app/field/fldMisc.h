@@ -60,24 +60,24 @@ OFFSET_ASSERT(fldDataPtr_t, unkc, 12);
 /// Size 0xC.
 typedef struct fldEnvFadeIn_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 fadeAlpha; ///< 0x0
     f32 fadeTimer; ///< 0x4
     s32 fadeValue; ///< 0x8
 } fldEnvFadeIn;
 SIZE_ASSERT(fldEnvFadeIn, 12);
-OFFSET_ASSERT(fldEnvFadeIn, unk0, 0);
+OFFSET_ASSERT(fldEnvFadeIn, fadeAlpha, 0);
 OFFSET_ASSERT(fldEnvFadeIn, fadeTimer, 4);
 OFFSET_ASSERT(fldEnvFadeIn, fadeValue, 8);
 
 /// Size 0xC.
 typedef struct fldEnvFadeOut_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 fadeAlpha; ///< 0x0
     f32 fadeTimer; ///< 0x4
     s32 fadeValue; ///< 0x8
 } fldEnvFadeOut;
 SIZE_ASSERT(fldEnvFadeOut, 12);
-OFFSET_ASSERT(fldEnvFadeOut, unk0, 0);
+OFFSET_ASSERT(fldEnvFadeOut, fadeAlpha, 0);
 OFFSET_ASSERT(fldEnvFadeOut, fadeTimer, 4);
 OFFSET_ASSERT(fldEnvFadeOut, fadeValue, 8);
 
@@ -85,7 +85,8 @@ OFFSET_ASSERT(fldEnvFadeOut, fadeValue, 8);
 typedef struct fldLocalAstFacilEntry_tag
 {
     s16 facilId; ///< 0x0
-    u8 unk2[26]; ///< 0x2
+    u8 unk2[22]; ///< 0x2
+    s32 weekdayMask; ///< 0x18
     s16 startDate; ///< 0x1C
     s16 endDate; ///< 0x1E
     s16 itemId; ///< 0x20
@@ -108,6 +109,7 @@ typedef struct fldLocalAstFacilEntry_tag
 SIZE_ASSERT(fldLocalAstFacilEntry, 92);
 OFFSET_ASSERT(fldLocalAstFacilEntry, facilId, 0);
 OFFSET_ASSERT(fldLocalAstFacilEntry, unk2, 2);
+OFFSET_ASSERT(fldLocalAstFacilEntry, weekdayMask, 24);
 OFFSET_ASSERT(fldLocalAstFacilEntry, startDate, 28);
 OFFSET_ASSERT(fldLocalAstFacilEntry, endDate, 30);
 OFFSET_ASSERT(fldLocalAstFacilEntry, itemId, 32);
@@ -130,7 +132,9 @@ OFFSET_ASSERT(fldLocalAstFacilEntry, rangeMax, 88);
 /// Size 0x50.
 typedef struct fldMiscAlertEffParam_tag
 {
-    u8 unk0[60]; ///< 0x0
+    u8 unk0[52]; ///< 0x0
+    f32 scaleX; ///< 0x34
+    f32 field_38; ///< 0x38
     s32 scale; ///< 0x3C
     u8 unk40[8]; ///< 0x40
     s16 flags; ///< 0x48
@@ -138,6 +142,8 @@ typedef struct fldMiscAlertEffParam_tag
 } fldMiscAlertEffParam;
 SIZE_ASSERT(fldMiscAlertEffParam, 80);
 OFFSET_ASSERT(fldMiscAlertEffParam, unk0, 0);
+OFFSET_ASSERT(fldMiscAlertEffParam, scaleX, 52);
+OFFSET_ASSERT(fldMiscAlertEffParam, field_38, 56);
 OFFSET_ASSERT(fldMiscAlertEffParam, scale, 60);
 OFFSET_ASSERT(fldMiscAlertEffParam, unk40, 64);
 OFFSET_ASSERT(fldMiscAlertEffParam, flags, 72);
@@ -443,7 +449,7 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible);
 void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag);
 void fldMiscNodeVisible(gfdNode *pNode, char visible);
 void fldMiscMeshCulled(gfdMesh *pMesh, char culled);
-void fldMiscObjectHierarchySet(s64 a1, s64 a1_);
+void fldMiscObjectHierarchySet(s64 a1, s64 a2);
 gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting);
 s64 meshHierarchyCollisionSetting(gfdNode *a0, char a1, u64 *a2, s64 a3);
 s64 fldMiscGetCameraCollisObj(gfdMesh *a0, char a1);
@@ -452,7 +458,7 @@ gfdMesh *fldMiscCreateCoverMesh(gfdMesh *pMesh, gfdNode *pNode);
 void fldMiscRemoveCoverMesh(gfdMesh *pMesh);
 void fldMiscMeshResetEffect(gfdMesh *pMesh);
 s64 fldMiscMeshClearAnimEffect(gfdMesh *a0);
-void fldMiscSetMeshEffectSpeed(gfdMesh *a1, f32 a1_);
+void fldMiscSetMeshEffectSpeed(gfdMesh *a1, f32 a2);
 s64 fldMiscMeshEffectExecFunc(gfdMesh *a0, u64 a1, u64 a2);
 s64 fldMiscMeshSetLight(gfdMesh *a0, gfdLight *a1);
 s64 fldMiscLightContainerSet(fldMiscScene *a0, gfdLight *a1);
@@ -486,7 +492,7 @@ void fldMatrix4GetYAxis(_VmathVector3 *pDst, _VmathMatrix4 *pMtx);
 void fldMatrix4GetZAxis(_VmathVector3 *pDst, _VmathMatrix4 *pMtx);
 void fldMatrix4GetPos(_VmathVector3 *pDst, _VmathMatrix4 *pMtx);
 s64 fldMatrix4GetRot(_VmathQuat *a0, _VmathMatrix4 *a1);
-f32 fldMiscRotateVec3(f32 *a1, _VmathMatrix4 *a1_, f32 *a3);
+f32 fldMiscRotateVec3(f32 *a1, _VmathMatrix4 *a2, f32 *a3);
 void fldMiscTransformPoint(fldMiscPointResult *out, fldMiscTransform *m, fldMiscVec3 *in);
 s64 fldVec3MakeOrientation(_VmathVector3 *a0, _VmathQuat *a1);
 void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 *pSrc1);
@@ -494,9 +500,9 @@ long double fldMiscGetLengthXZ(fldMiscVec3 *a0, f64 a1, long double a2);
 void fldQuatMakeFromEuler(_VmathQuat *pDst, f32 pitch, f32 yaw, f32 roll);
 void fldQuatSquad(f32 *a0, f32 *a1, f32 *a2, f32 *a3, f32 *a4, f32 a5, long double a6, long double a7, long double a8);
 void fldMiscQuatSlerp(fldSplineCtrl *a0, fldQuatRaw *a1, fldSplineCtrl *a2, f32 a3);
-s64 fldMiscColorLerp(s64 from, s64 to, f32 t);
+s32 fldMiscColorLerp(s64 from, s64 to, f32 t);
 void fldMiscRGBAFloatLerpHSL(gfdRGBAFloat *a0, gfdRGBAFloat *a1, gfdRGBAFloat *a2, f32 a3);
-__n128 fldMiscRGBAFloatToHSL(gfdRGBAFloat *a1, gfdHSL *a1_);
+__n128 fldMiscRGBAFloatToHSL(gfdRGBAFloat *a1, gfdHSL *a2);
 s64 fldMiscHSLToRGBAFloat(u64 a0, gfdRGBAFloat *a1);
 fldRingBuf_t *fldRingBufCreate(u32 size, u32 count);
 s64 j_gfdMemFree_14(s64 a1);
@@ -504,7 +510,7 @@ u32 *fldRingBufReset(fldRingBuf_t *result);
 fldBreadCrumb *fldMiscRingBufGetDataPtr(fldRingBuf_t *a0, u64 a1);
 u16 fldMiscRingBufGetAssign(fldRingBuf_t *a0);
 fldMiscPosEntry *fldRingBufAddData(fldRingBuf_t *a0);
-s64 fldDataPtrCreate(s64 a1, s64 a1_);
+s64 fldDataPtrCreate(s64 a1, s64 a2);
 fldDataPtr_t *fldDataPtrClone(fldDataPtr_t *pDataPtr);
 void fldDataPtrRelease(fldDataPtr_t *pDataPtr);
 s32 *fldReqFileRead(char *a0);
@@ -525,7 +531,7 @@ s64 fldAlertEffSetSpeed(gfdTask *a0, f32 a1);
 s64 fldTaskSetVisible(gfdTask *result, char a1);
 u16 *fldAstFacilFindEntry(u16 a1);
 s64 fldLocalAstFacilCheckAvailable(fldLocalAstFacilEntry *a0);
-s64 fldAstFacilCheckAvailableById(s64 a1);
+s32 fldAstFacilCheckAvailableById(s64 a1);
 void fldEnvFadeCalc(fldEnvFadeIn *a0, fldEnvFadeOut *a1);
 void fldQuatSquadCtrlPoint(fldSquadQuat *out, fldSquadQuat *q0, fldSquadQuat *q1, fldSquadCtrl *q2);
 #ifdef __cplusplus

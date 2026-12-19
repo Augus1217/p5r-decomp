@@ -106,26 +106,26 @@ public:
     s32 out_bus; ///< 0x3B8
     u8 m_unk3b4[4]; ///< 0x3BC
 
-    s64 Initialize();
+    s32 Initialize();
     s64 ExecuteServer(void *a0);
-    s64 CalculateNumSamplesPerPacket(float a0, float a1);
+    s32 CalculateNumSamplesPerPacket(f32 a0, f32 a1);
     CriManaSoundAtomVoice();
-    s64 SetupVoiceConfig(CriAtomVoiceConfigTag *a0, unsigned int a1, unsigned int a2, unsigned int a3);
-    s64 SetupAtomVoiceInternal(CriAtomVoiceConfigTag *a0, int a1, short a2);
+    s64 SetupVoiceConfig(CriAtomVoiceConfigTag *a0, u32 a1, u32 a2, u32 a3);
+    s64 SetupAtomVoiceInternal(CriAtomVoiceConfigTag *a0, s32 a1, s16 a2);
     s64 CleanupAtomVoiceInternal();
-    s64 SetupAutoPanning(unsigned int a0);
+    s64 SetupAutoPanning(u32 a0);
     s64 GetStatus();
-    s64 GetTime(unsigned long &a0, unsigned long &a1);
+    s64 GetTime(u64 &a0, u64 &a1);
     void Play();
     void Stop();
-    void SetPaused(int paused);
+    void SetPaused(s32 paused);
     s64 ResetParameters();
-    s64 SetSendLevel(int a0, CriAtomSpeakerIdTag a1, float a2);
-    s64 SetBusSendLevelByIndex(unsigned int busIndex, float level);
-    s64 SetBusSendLevel(char const*busName, float level);
+    s64 SetSendLevel(s32 a0, CriAtomSpeakerIdTag a1, f32 a2);
+    s64 SetBusSendLevelByIndex(u32 busIndex, f32 level);
+    s64 SetBusSendLevel(char const*busName, f32 level);
     s64 ResetBusSendLevels();
     s64 SetSoundRendererType(CriAtomSoundRendererTypeTag a0);
-    s64 SetupVoice(void *voiceHandle, unsigned int sampleRate, unsigned int numChannels);
+    s64 SetupVoice(void *voiceHandle, u32 sampleRate, u32 numChannels);
     void Decode();
     void Destroy();
 };

@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 criFsStmIo_GetWorkSize(void);
+s32 criFsStmIo_GetWorkSize(void);
 CriFsStmIoTag *criFsStmIo_Create(void *a0, void *a1, s32 a2);
 void criFsStmIo_Destroy(CriFsStmIoTag *a0);
 void criFsStmIo_SetFileInfo(CriFsStmIoTag *a0, void *a1, char *a2);
@@ -21,9 +21,9 @@ s64 criFsStmIo_GetReadSize(CriFsStmIoTag *a0);
 s64 criFsStmIo_Execute(s32 *a0);
 s32 criFsStmIo_GetStatus(CriFsStmIoTag *a0);
 u64 *criFs_InitRequest(void *a0, s32 a1, s64 a2, s64 a3);
-s64 criFs_GetMinObjectSize(void);
-s64 criFs_GetExtraWorkSize(void);
-s64 criFs_Nop(void);
+s32 criFs_GetMinObjectSize(void);
+s32 criFs_GetExtraWorkSize(void);
+s32 criFs_Nop(void);
 #ifdef __cplusplus
 }
 #endif

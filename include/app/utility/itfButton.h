@@ -8,45 +8,55 @@ typedef struct appButtonPakTable_tag
 {
     s64 pObject; ///< 0x0
     s64 pHeader; ///< 0x8
-    u8 unk10[8]; ///< 0x10
+    s32 textLocked; ///< 0x10
+    u8 unk14[4]; ///< 0x14
     utlButtonPakTextEntry *pTextEntry; ///< 0x18
     s64 pTextData; ///< 0x20
     s64 textNum; ///< 0x28
-    u8 unk30[8]; ///< 0x30
+    s32 iconLocked; ///< 0x30
+    u8 unk34[4]; ///< 0x34
     utlButtonPakIconEntry *pIconEntry; ///< 0x38
     s64 pIconData; ///< 0x40
     s64 iconNum; ///< 0x48
-    u8 unk50[8]; ///< 0x50
+    s32 padLocked; ///< 0x50
+    u8 unk54[4]; ///< 0x54
     utlButtonPakPadEntry *pPadEntry; ///< 0x58
     s64 pPadData; ///< 0x60
     s64 padNum; ///< 0x68
-    u8 unk70[8]; ///< 0x70
+    s32 cursorLocked; ///< 0x70
+    u8 unk74[4]; ///< 0x74
     utlButtonPakCursorEntry *pCursorEntry; ///< 0x78
     s64 pCursorData; ///< 0x80
     s64 cursorNum; ///< 0x88
-    u8 unk90[8]; ///< 0x90
+    s32 helpLocked; ///< 0x90
+    u8 unk94[4]; ///< 0x94
     utlButtonPakHelpEntry *pHelpEntry; ///< 0x98
 } appButtonPakTable;
 SIZE_ASSERT(appButtonPakTable, 160);
 OFFSET_ASSERT(appButtonPakTable, pObject, 0);
 OFFSET_ASSERT(appButtonPakTable, pHeader, 8);
-OFFSET_ASSERT(appButtonPakTable, unk10, 16);
+OFFSET_ASSERT(appButtonPakTable, textLocked, 16);
+OFFSET_ASSERT(appButtonPakTable, unk14, 20);
 OFFSET_ASSERT(appButtonPakTable, pTextEntry, 24);
 OFFSET_ASSERT(appButtonPakTable, pTextData, 32);
 OFFSET_ASSERT(appButtonPakTable, textNum, 40);
-OFFSET_ASSERT(appButtonPakTable, unk30, 48);
+OFFSET_ASSERT(appButtonPakTable, iconLocked, 48);
+OFFSET_ASSERT(appButtonPakTable, unk34, 52);
 OFFSET_ASSERT(appButtonPakTable, pIconEntry, 56);
 OFFSET_ASSERT(appButtonPakTable, pIconData, 64);
 OFFSET_ASSERT(appButtonPakTable, iconNum, 72);
-OFFSET_ASSERT(appButtonPakTable, unk50, 80);
+OFFSET_ASSERT(appButtonPakTable, padLocked, 80);
+OFFSET_ASSERT(appButtonPakTable, unk54, 84);
 OFFSET_ASSERT(appButtonPakTable, pPadEntry, 88);
 OFFSET_ASSERT(appButtonPakTable, pPadData, 96);
 OFFSET_ASSERT(appButtonPakTable, padNum, 104);
-OFFSET_ASSERT(appButtonPakTable, unk70, 112);
+OFFSET_ASSERT(appButtonPakTable, cursorLocked, 112);
+OFFSET_ASSERT(appButtonPakTable, unk74, 116);
 OFFSET_ASSERT(appButtonPakTable, pCursorEntry, 120);
 OFFSET_ASSERT(appButtonPakTable, pCursorData, 128);
 OFFSET_ASSERT(appButtonPakTable, cursorNum, 136);
-OFFSET_ASSERT(appButtonPakTable, unk90, 144);
+OFFSET_ASSERT(appButtonPakTable, helpLocked, 144);
+OFFSET_ASSERT(appButtonPakTable, unk94, 148);
 OFFSET_ASSERT(appButtonPakTable, pHelpEntry, 152);
 
 /// Size 0x5568.
@@ -77,15 +87,51 @@ OFFSET_ASSERT(appButtonResources, pPakSystem, 21840);
 OFFSET_ASSERT(appButtonResources, pPakTemp, 21848);
 OFFSET_ASSERT(appButtonResources, pPakExtra, 21856);
 
+/// Size 0xC8.
+typedef struct fldIconTextureRow_tag
+{
+    void *pTexBase; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    s64 pTexFront; ///< 0x20
+    u8 unk28[24]; ///< 0x28
+    s64 pTexBack; ///< 0x40
+    u8 unk48[24]; ///< 0x48
+    s64 pTexLeft; ///< 0x60
+    u8 unk68[24]; ///< 0x68
+    s64 pTexRight; ///< 0x80
+    u8 unk88[24]; ///< 0x88
+    s64 pTexUp; ///< 0xA0
+    u8 unka8[24]; ///< 0xA8
+    s64 pInput; ///< 0xC0
+} fldIconTextureRow;
+SIZE_ASSERT(fldIconTextureRow, 200);
+OFFSET_ASSERT(fldIconTextureRow, pTexBase, 0);
+OFFSET_ASSERT(fldIconTextureRow, unk8, 8);
+OFFSET_ASSERT(fldIconTextureRow, pTexFront, 32);
+OFFSET_ASSERT(fldIconTextureRow, unk28, 40);
+OFFSET_ASSERT(fldIconTextureRow, pTexBack, 64);
+OFFSET_ASSERT(fldIconTextureRow, unk48, 72);
+OFFSET_ASSERT(fldIconTextureRow, pTexLeft, 96);
+OFFSET_ASSERT(fldIconTextureRow, unk68, 104);
+OFFSET_ASSERT(fldIconTextureRow, pTexRight, 128);
+OFFSET_ASSERT(fldIconTextureRow, unk88, 136);
+OFFSET_ASSERT(fldIconTextureRow, pTexUp, 160);
+OFFSET_ASSERT(fldIconTextureRow, unka8, 168);
+OFFSET_ASSERT(fldIconTextureRow, pInput, 192);
+
 /// Size 0x48C0.
 typedef struct fldIconTable_tag
 {
-    u8 unk0[18616]; ///< 0x0
+    u8 unk0[24]; ///< 0x0
+    fldIconTextureRow rows; ///< 0x18
+    u8 unke0[18392]; ///< 0xE0
     s32 state; ///< 0x48B8
     u8 unk48bc[4]; ///< 0x48BC
 } fldIconTable;
 SIZE_ASSERT(fldIconTable, 18624);
 OFFSET_ASSERT(fldIconTable, unk0, 0);
+OFFSET_ASSERT(fldIconTable, rows, 24);
+OFFSET_ASSERT(fldIconTable, unke0, 224);
 OFFSET_ASSERT(fldIconTable, state, 18616);
 OFFSET_ASSERT(fldIconTable, unk48bc, 18620);
 
@@ -102,11 +148,15 @@ SIZE_ASSERT(gameButtonResource, 8);
 /// Size 0x5610.
 typedef struct itfButtonWork_tag
 {
-    u8 unk0[22028]; ///< 0x0
+    u8 unk0[21784]; ///< 0x0
+    appPakFileList *pPakFileList[30]; ///< 0x5518
+    u8 unk5608[4]; ///< 0x5608
     s32 state; ///< 0x560C
 } itfButtonWork;
 SIZE_ASSERT(itfButtonWork, 22032);
 OFFSET_ASSERT(itfButtonWork, unk0, 0);
+OFFSET_ASSERT(itfButtonWork, pPakFileList, 21784);
+OFFSET_ASSERT(itfButtonWork, unk5608, 22024);
 OFFSET_ASSERT(itfButtonWork, state, 22028);
 
 /// Size 0x10.
@@ -255,9 +305,11 @@ OFFSET_ASSERT(utlButtonPakTextEntry, unk0, 0);
 /// Size 0x5610.
 typedef struct utlButtonResource_tag
 {
-    u8 unk0[21800]; ///< 0x0
+    u8 unk0[21784]; ///< 0x0
+    soundWidgetPakFile *pPakFiles[2]; ///< 0x5518
     s64 pPakData; ///< 0x5528
-    u8 unk5530[32]; ///< 0x5530
+    u8 unk5530[16]; ///< 0x5530
+    soundWidgetPakFile *pSubPakFiles[2]; ///< 0x5540
     s64 pTexInfo; ///< 0x5550
     u8 unk5558[176]; ///< 0x5558
     s32 loadCounter; ///< 0x5608
@@ -265,8 +317,10 @@ typedef struct utlButtonResource_tag
 } utlButtonResource;
 SIZE_ASSERT(utlButtonResource, 22032);
 OFFSET_ASSERT(utlButtonResource, unk0, 0);
+OFFSET_ASSERT(utlButtonResource, pPakFiles, 21784);
 OFFSET_ASSERT(utlButtonResource, pPakData, 21800);
 OFFSET_ASSERT(utlButtonResource, unk5530, 21808);
+OFFSET_ASSERT(utlButtonResource, pSubPakFiles, 21824);
 OFFSET_ASSERT(utlButtonResource, pTexInfo, 21840);
 OFFSET_ASSERT(utlButtonResource, unk5558, 21848);
 OFFSET_ASSERT(utlButtonResource, loadCounter, 22024);
@@ -276,8 +330,8 @@ OFFSET_ASSERT(utlButtonResource, loadState, 22028);
 extern "C" {
 #endif
 bool itfButtonIsSetAvailable(u32 a0);
-s64 sprMainGetCameraTableValue(s64 a1);
-s64 sprMainNormalizeKind(s64 a1);
+s32 sprMainGetCameraTableValue(s64 a1);
+s32 sprMainNormalizeKind(s64 a1);
 #ifdef __cplusplus
 s64 subButtonResourceGet(sprButtonResource *a0);
 #else
@@ -296,15 +350,15 @@ void itfButtonCreateTextures(itfButtonWork *a0);
 bool itfButtonCheckTexturesPrepared(itfButtonWork *a0);
 void itfButtonSetTextureSizes(itfButtonWork *a0);
 s64 subButtonResourceTaskGet(s64 a1);
-s64 utlButtonMakeDdsNameFull(s64 a1, s64 a1_, s64 a3);
-s64 utlButtonMakeNamePair(s64 a1, s64 a1_, s64 a3);
-s64 utlButtonMakeDdsName(s64 a1, s64 a1_);
-s64 utlButtonMakeName(s64 a1, s64 a1_);
+s64 utlButtonMakeDdsNameFull(s64 a1, s64 a2, s64 a3);
+s64 utlButtonMakeNamePair(s64 a1, s64 a2, s64 a3);
+s64 utlButtonMakeDdsName(s64 a1, s64 a2);
+s64 utlButtonMakeName(s64 a1, s64 a2);
 const char *itfButtonGetPakName(u32 a0);
-s64 utlButtonGetGroupIndex22(s64 a1);
-s64 utlButtonGetGroupIndex10(s64 a1);
+s32 utlButtonGetGroupIndex22(s64 a1);
+s32 utlButtonGetGroupIndex10(s64 a1);
 const char *itfButtonGetTexInfoName(u32 a0);
-s64 btnReplaceMakeTexPath(s64 a1, s64 a1_, s64 a3);
+s64 btnReplaceMakeTexPath(s64 a1, s64 a2, s64 a3);
 s64 utlButtonMakeReplaceName(s64 a1);
 s64 sprMainFieldIconTableDestroy(void);
 s64 itfFieldIconUpdate(void);

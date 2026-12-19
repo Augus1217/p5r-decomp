@@ -28,7 +28,7 @@ public:
     void SetNextStepAtSetupLocalPlayerInfoImpl();
     s64 StartMonitoringServerAddressResolution();
     s64 CompleteProcess();
-    void GetDefaultPorts(long a0, unsigned short *a1, unsigned short *a2);
+    void GetDefaultPorts(s64 a0, u16 *a1, u16 *a2);
     static s64 IsRetryable();
     static s64 IsCancelable();
     static s64 IsResumable();

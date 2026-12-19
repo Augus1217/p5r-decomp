@@ -65,15 +65,15 @@ public:
 
     virtual void SaveDataNop();
     virtual s64 dtor_del();
-    virtual bool IsMatch(long a0, unsigned long a1);
+    virtual bool IsMatch(s64 a0, u64 a1);
     virtual s64 GetSize();
-    virtual s64 Read(appBlobBuf *a0);
+    virtual s32 Read(appBlobBuf *a0);
     virtual s64 Dispatch();
     virtual void Pack();
-    virtual s64 Seal();
+    virtual s32 Seal();
     virtual s64 Unseal();
     virtual s64 ObjectReset();
-    appDevicePacket(long a0);
+    appDevicePacket(s64 a0);
     ~appDevicePacket();
 };
 SIZE_ASSERT(appDevicePacket, 40);
@@ -111,7 +111,7 @@ OFFSET_ASSERT(appResrcMoviePacket, pUpdateCb, 32);
 
 extern "C" {
 s64 appDeviceUpdateIfReady(appDeviceObject *a0);
-s64 appDevicePackBuffer(appDevicePacket *a0, appDeviceCallWriter *a1);
-s64 appSaveDataReadV45(s64 a0, appSaveReadState *a1);
+s32 appDevicePackBuffer(appDevicePacket *a0, appDeviceCallWriter *a1);
+s32 appSaveDataReadV45(s64 a0, appSaveReadState *a1);
 s64 appDeviceExportRecord(appExportRecordWriter *a0, u32 *a1);
 }

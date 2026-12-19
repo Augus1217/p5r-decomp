@@ -98,11 +98,11 @@ OFFSET_ASSERT(gfdTlsfFreeBlock, nextFree, 24);
 /// Size 0x24.
 typedef struct gfdTlsfHead_tag
 {
-    u8 unk0[32]; ///< 0x0
+    s32 slBitmap[8]; ///< 0x0
     s32 flBitmap; ///< 0x20
 } gfdTlsfHead;
 SIZE_ASSERT(gfdTlsfHead, 36);
-OFFSET_ASSERT(gfdTlsfHead, unk0, 0);
+OFFSET_ASSERT(gfdTlsfHead, slBitmap, 0);
 OFFSET_ASSERT(gfdTlsfHead, flBitmap, 32);
 
 /// Size 0x19A0.
@@ -111,7 +111,8 @@ typedef struct gfdTlsfPool_tag
     u8 unk0[16]; ///< 0x0
     s64 pSelf; ///< 0x10
     s64 pPool; ///< 0x18
-    u8 unk20[8]; ///< 0x20
+    s32 flBitmap; ///< 0x20
+    u8 unk24[4]; ///< 0x24
     s64 usedSize; ///< 0x28
     s64 maxUsed; ///< 0x30
     s64 allocCount; ///< 0x38
@@ -133,7 +134,8 @@ SIZE_ASSERT(gfdTlsfPool, 6560);
 OFFSET_ASSERT(gfdTlsfPool, unk0, 0);
 OFFSET_ASSERT(gfdTlsfPool, pSelf, 16);
 OFFSET_ASSERT(gfdTlsfPool, pPool, 24);
-OFFSET_ASSERT(gfdTlsfPool, unk20, 32);
+OFFSET_ASSERT(gfdTlsfPool, flBitmap, 32);
+OFFSET_ASSERT(gfdTlsfPool, unk24, 36);
 OFFSET_ASSERT(gfdTlsfPool, usedSize, 40);
 OFFSET_ASSERT(gfdTlsfPool, maxUsed, 48);
 OFFSET_ASSERT(gfdTlsfPool, allocCount, 56);
@@ -164,10 +166,10 @@ OFFSET_ASSERT(sub_FAE3B0_ret_t, entryData, 40);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdRenderOtLinkNamedCommand(s64 a1, s64 a1_);
+s64 gfdRenderOtLinkNamedCommand(s64 a1, s64 a2);
 void gfdRenderOtLink(u32 prio, gfdRenderOt *pOt);
 void gfdRenderOtSkip(u32 a0, u32 a1, s32 a2);
-sub_FAE3B0_ret_t *gfdRenderGetEntry(s64 a1, s64 a1_);
+sub_FAE3B0_ret_t *gfdRenderGetEntry(s64 a1, s64 a2);
 void gfdRenderSetEntryHead(s64 a0, s64 a1);
 void gfdRenderSetEntryTail(s64 a0, s64 a1);
 void gfdRenderSetEntryFlags(s64 a0, s32 a1);

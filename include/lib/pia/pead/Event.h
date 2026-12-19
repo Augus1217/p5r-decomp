@@ -17,6 +17,6 @@ public:
 }
 
 extern "C" {
-s64 criBit_PopCount(u32 a0);
+s32 criBit_PopCount(u32 a0);
 s64 criBit_FindNthSetBit(s32 a0, s32 a1);
 }

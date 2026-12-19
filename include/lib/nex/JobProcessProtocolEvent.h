@@ -13,7 +13,7 @@ public:
     s64 m_pEvent; ///< 0x70
 
     ~JobProcessProtocolEvent();
-    s64 Trace(unsigned long a0);
+    s64 Trace(u64 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::JobProcessProtocolEvent, 120);

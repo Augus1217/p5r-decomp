@@ -13,7 +13,7 @@ public:
     u8 m_isFinalized; ///< 0x10
     u8 m_unk11[7]; ///< 0x11
     s64 m_pHashAlgorithm; ///< 0x18
-    u8 m_unk20[4]; ///< 0x20
+    u32 m_refCount; ///< 0x20
     u8 m_isReady; ///< 0x24
     u8 m_unk25[3]; ///< 0x25
     s64 m_keyBegin; ///< 0x28
@@ -25,9 +25,9 @@ public:
     static s64 GetDigestSize();
     MD5ChecksumWithKey();
     ~MD5ChecksumWithKey();
-    s64 ComputeChecksum(unsigned char const**a0, unsigned long const*a1, unsigned long a2, nn::nex::SignatureBytes &a3);
+    s64 ComputeChecksum(u8 const**a0, u64 const*a1, u64 a2, nn::nex::SignatureBytes &a3);
     s64 ComputeChecksum(nn::nex::Buffer const&a0, nn::nex::Buffer *a1);
-    s64 ComputeChecksumForTransportArray(unsigned char const**a0, unsigned long const*a1, unsigned long a2);
+    s64 ComputeChecksumForTransportArray(u8 const**a0, u64 const*a1, u64 a2);
 };
 } }
 SIZE_ASSERT(nn::nex::MD5ChecksumWithKey, 80);
@@ -36,7 +36,7 @@ OFFSET_ASSERT(nn::nex::MD5ChecksumWithKey, m_length, 8);
 OFFSET_ASSERT(nn::nex::MD5ChecksumWithKey, m_isFinalized, 16);
 OFFSET_ASSERT(nn::nex::MD5ChecksumWithKey, m_unk11, 17);
 OFFSET_ASSERT(nn::nex::MD5ChecksumWithKey, m_pHashAlgorithm, 24);
-OFFSET_ASSERT(nn::nex::MD5ChecksumWithKey, m_unk20, 32);
+OFFSET_ASSERT(nn::nex::MD5ChecksumWithKey, m_refCount, 32);
 OFFSET_ASSERT(nn::nex::MD5ChecksumWithKey, m_isReady, 36);
 OFFSET_ASSERT(nn::nex::MD5ChecksumWithKey, m_unk25, 37);
 OFFSET_ASSERT(nn::nex::MD5ChecksumWithKey, m_keyBegin, 40);
@@ -50,6 +50,6 @@ class Sha1
 {
 public:
     // layout unknown: no IDB struct
-    u64 GenerateHash(void *a0, unsigned long a1, void const*a2, unsigned long a3);
+    u64 GenerateHash(void *a0, u64 a1, void const*a2, u64 a3);
 };
 } }

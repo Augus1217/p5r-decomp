@@ -2,17 +2,21 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldMisc.h"
 
 /// Size 0x1498.
 typedef struct fldEnvScene_tag
 {
     u8 unk0[2592]; ///< 0x0
     s32 clearColor; ///< 0xA20
-    u8 unka24[396]; ///< 0xA24
+    u8 unka24[12]; ///< 0xA24
+    u8 envLightTable[384]; ///< 0xA30
     u8 lightIndep; ///< 0xBB0
     u8 unkbb1[3]; ///< 0xBB1
     s32 lightMode; ///< 0xBB4
-    u8 unkbb8[48]; ///< 0xBB8
+    gfdRGBAFloat lightColorA; ///< 0xBB8
+    gfdRGBAFloat lightColorB; ///< 0xBC8
+    gfdRGBAFloat lightColorC; ///< 0xBD8
     f32 fadeA; ///< 0xBE8
     f32 fadeB; ///< 0xBEC
     f32 lerpA; ///< 0xBF0
@@ -34,12 +38,12 @@ typedef struct fldEnvScene_tag
     u8 unkc39[3]; ///< 0xC39
     f32 fogDensity; ///< 0xC3C
     f32 fogFalloff; ///< 0xC40
-    u8 unkc44[16]; ///< 0xC44
+    gfdRGBAFloat fogColor; ///< 0xC44
     u8 heightFogOn; ///< 0xC54
     u8 unkc55[3]; ///< 0xC55
     s32 heightFogIdx; ///< 0xC58
     s32 heightFogCurve; ///< 0xC5C
-    u8 unkc60[16]; ///< 0xC60
+    gfdRGBAFloat heightFogColor; ///< 0xC60
     u8 hdrOn; ///< 0xC70
     u8 unkc71[3]; ///< 0xC71
     u8 hdrMode; ///< 0xC74
@@ -114,11 +118,15 @@ typedef struct fldEnvScene_tag
     u8 unkd74[8]; ///< 0xD78
     u32 colorTo; ///< 0xD80
     s32 unkd80; ///< 0xD84
-    u8 unkd84[396]; ///< 0xD88
+    u8 unkd84[392]; ///< 0xD88
+    u8 lightSrcIndep; ///< 0xF10
+    u8 unkf11_[3]; ///< 0xF11
     u8 lightSrcMode; ///< 0xF14
     u8 unkf11[3]; ///< 0xF15
     s32 lightSrcColor; ///< 0xF18
-    u8 unkf18[44]; ///< 0xF1C
+    u8 unkf18[12]; ///< 0xF1C
+    gfdRGBAFloat lightSrcColorB; ///< 0xF28
+    gfdRGBAFloat lightSrcColorC; ///< 0xF38
     f32 srcLerpStart; ///< 0xF48
     f32 srcFade; ///< 0xF4C
     f32 srcLerpA; ///< 0xF50
@@ -228,7 +236,13 @@ typedef struct fldEnvScene_tag
     u32 colorFrom; ///< 0x10E0
     u8 unk10e4_[8]; ///< 0x10E4
     s32 unk10e0; ///< 0x10EC
-    u8 unk10e4[452]; ///< 0x10F0
+    u8 unk10e4[392]; ///< 0x10F0
+    gfdRGBAFloat fromColorA; ///< 0x1278
+    gfdRGBAFloat fromColorB; ///< 0x1288
+    gfdRGBAFloat fromColorC; ///< 0x1298
+    f32 fromLerpStart; ///< 0x12A8
+    f32 fromFade; ///< 0x12AC
+    f32 fromLerpA; ///< 0x12B0
     f32 envBlendA; ///< 0x12B4
     f32 envBlendB; ///< 0x12B8
     f32 envBlendC; ///< 0x12BC
@@ -242,7 +256,9 @@ typedef struct fldEnvScene_tag
     u8 unk1304_[4]; ///< 0x1304
     f32 unk12fc; ///< 0x1308
     f32 unk1300; ///< 0x130C
-    u8 unk1304[48]; ///< 0x1310
+    u8 unk1304[16]; ///< 0x1310
+    gfdRGBAFloat heightFogFromColor; ///< 0x1320
+    u8 unk1330[16]; ///< 0x1330
     f32 hdrExposureCur; ///< 0x1340
     f32 hdrToneCur; ///< 0x1344
     f32 hdrExposureMid; ///< 0x1348
@@ -332,10 +348,13 @@ SIZE_ASSERT(fldEnvScene, 5272);
 OFFSET_ASSERT(fldEnvScene, unk0, 0);
 OFFSET_ASSERT(fldEnvScene, clearColor, 2592);
 OFFSET_ASSERT(fldEnvScene, unka24, 2596);
+OFFSET_ASSERT(fldEnvScene, envLightTable, 2608);
 OFFSET_ASSERT(fldEnvScene, lightIndep, 2992);
 OFFSET_ASSERT(fldEnvScene, unkbb1, 2993);
 OFFSET_ASSERT(fldEnvScene, lightMode, 2996);
-OFFSET_ASSERT(fldEnvScene, unkbb8, 3000);
+OFFSET_ASSERT(fldEnvScene, lightColorA, 3000);
+OFFSET_ASSERT(fldEnvScene, lightColorB, 3016);
+OFFSET_ASSERT(fldEnvScene, lightColorC, 3032);
 OFFSET_ASSERT(fldEnvScene, fadeA, 3048);
 OFFSET_ASSERT(fldEnvScene, fadeB, 3052);
 OFFSET_ASSERT(fldEnvScene, lerpA, 3056);
@@ -357,12 +376,12 @@ OFFSET_ASSERT(fldEnvScene, fogMode, 3128);
 OFFSET_ASSERT(fldEnvScene, unkc39, 3129);
 OFFSET_ASSERT(fldEnvScene, fogDensity, 3132);
 OFFSET_ASSERT(fldEnvScene, fogFalloff, 3136);
-OFFSET_ASSERT(fldEnvScene, unkc44, 3140);
+OFFSET_ASSERT(fldEnvScene, fogColor, 3140);
 OFFSET_ASSERT(fldEnvScene, heightFogOn, 3156);
 OFFSET_ASSERT(fldEnvScene, unkc55, 3157);
 OFFSET_ASSERT(fldEnvScene, heightFogIdx, 3160);
 OFFSET_ASSERT(fldEnvScene, heightFogCurve, 3164);
-OFFSET_ASSERT(fldEnvScene, unkc60, 3168);
+OFFSET_ASSERT(fldEnvScene, heightFogColor, 3168);
 OFFSET_ASSERT(fldEnvScene, hdrOn, 3184);
 OFFSET_ASSERT(fldEnvScene, unkc71, 3185);
 OFFSET_ASSERT(fldEnvScene, hdrMode, 3188);
@@ -436,10 +455,14 @@ OFFSET_ASSERT(fldEnvScene, unkd74, 3448);
 OFFSET_ASSERT(fldEnvScene, colorTo, 3456);
 OFFSET_ASSERT(fldEnvScene, unkd80, 3460);
 OFFSET_ASSERT(fldEnvScene, unkd84, 3464);
+OFFSET_ASSERT(fldEnvScene, lightSrcIndep, 3856);
+OFFSET_ASSERT(fldEnvScene, unkf11_, 3857);
 OFFSET_ASSERT(fldEnvScene, lightSrcMode, 3860);
 OFFSET_ASSERT(fldEnvScene, unkf11, 3861);
 OFFSET_ASSERT(fldEnvScene, lightSrcColor, 3864);
 OFFSET_ASSERT(fldEnvScene, unkf18, 3868);
+OFFSET_ASSERT(fldEnvScene, lightSrcColorB, 3880);
+OFFSET_ASSERT(fldEnvScene, lightSrcColorC, 3896);
 OFFSET_ASSERT(fldEnvScene, srcLerpStart, 3912);
 OFFSET_ASSERT(fldEnvScene, srcFade, 3916);
 OFFSET_ASSERT(fldEnvScene, srcLerpA, 3920);
@@ -547,6 +570,12 @@ OFFSET_ASSERT(fldEnvScene, colorFrom, 4320);
 OFFSET_ASSERT(fldEnvScene, unk10e4_, 4324);
 OFFSET_ASSERT(fldEnvScene, unk10e0, 4332);
 OFFSET_ASSERT(fldEnvScene, unk10e4, 4336);
+OFFSET_ASSERT(fldEnvScene, fromColorA, 4728);
+OFFSET_ASSERT(fldEnvScene, fromColorB, 4744);
+OFFSET_ASSERT(fldEnvScene, fromColorC, 4760);
+OFFSET_ASSERT(fldEnvScene, fromLerpStart, 4776);
+OFFSET_ASSERT(fldEnvScene, fromFade, 4780);
+OFFSET_ASSERT(fldEnvScene, fromLerpA, 4784);
 OFFSET_ASSERT(fldEnvScene, envBlendA, 4788);
 OFFSET_ASSERT(fldEnvScene, envBlendB, 4792);
 OFFSET_ASSERT(fldEnvScene, envBlendC, 4796);
@@ -561,6 +590,8 @@ OFFSET_ASSERT(fldEnvScene, unk1304_, 4868);
 OFFSET_ASSERT(fldEnvScene, unk12fc, 4872);
 OFFSET_ASSERT(fldEnvScene, unk1300, 4876);
 OFFSET_ASSERT(fldEnvScene, unk1304, 4880);
+OFFSET_ASSERT(fldEnvScene, heightFogFromColor, 4896);
+OFFSET_ASSERT(fldEnvScene, unk1330, 4912);
 OFFSET_ASSERT(fldEnvScene, hdrExposureCur, 4928);
 OFFSET_ASSERT(fldEnvScene, hdrToneCur, 4932);
 OFFSET_ASSERT(fldEnvScene, hdrExposureMid, 4936);
@@ -654,19 +685,19 @@ s64 monotoneUpdate(gfdTask *a0, long double a1);
 void fldEnvSceneApply(fldEnvScene *a0, char a1, f32 a2);
 s64 fldEnvReqChange(gfdTask *a0, u64 a1, u64 a2, long double a3);
 bool fldEnemyIsEnvSynced(gfdTask *a1);
-void CreateClipParam(gfdTask *a1, s64 a1_, long double a3);
-__n128 fldEnvGetNowParam(gfdTask *a1, s64 a1_);
+void CreateClipParam(gfdTask *a1, s64 a2, long double a3);
+__n128 fldEnvGetNowParam(gfdTask *a1, s64 a2);
 s64 fldBgLightUpdate(gfdTask *a0, u64 a1);
-__n128 fldLocalCopyAlertColor(gfdTask *a1, s64 a1_);
-s64 setHDRCore(gfdTask *a1, s64 a1_);
-s64 fldLocalCheckWorkFlagBit(gfdTask *a1, u32 a1_);
-__n128 fldLocalCopyEnvParam(gfdTask *a1, s64 a1_);
+__n128 fldLocalCopyAlertColor(gfdTask *a1, s64 a2);
+s64 setHDRCore(gfdTask *a1, s64 a2);
+s32 fldLocalCheckWorkFlagBit(gfdTask *a1, u32 a2);
+__n128 fldLocalCopyEnvParam(gfdTask *a1, s64 a2);
 void fldEnvSetMonotone(gfdTask *id, char flag);
 s64 fldMainSetSearchEffect(gfdTask *result, char a1);
-s64 fldEnvCheckMonotone(gfdTask *a1);
+s32 fldEnvCheckMonotone(gfdTask *a1);
 f32 fldBgLightGetFade(gfdTask *a1);
 s64 fldEnemyStartEnvTask(gfdTask *a1);
-s64 fldEnemyEnvUpdate(gfdTask *a1, f32 a1_);
+s64 fldEnemyEnvUpdate(gfdTask *a1, f32 a2);
 #ifdef __cplusplus
 }
 #endif

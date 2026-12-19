@@ -47,20 +47,20 @@ public:
 
     s64 PrepareToConnect();
     s64 AddSocket(nn::nex::InetAddress const&a0, nn::nex::SharedPtr<nn::nex::SocketDriver::Socket> const&a1);
-    s64 PrepareToListen(unsigned long a0);
+    s64 PrepareToListen(u64 a0);
     s64 AcquireAcceptedSocket(nn::nex::InetAddress const&a0);
     s64 ReleaseAcceptedSocket(nn::nex::InetAddress const&a0);
-    s64 SendDatagram(unsigned char const*a0, unsigned long a1, nn::nex::InetAddress const&a2);
-    s64 ReceiveDatagram(unsigned char *a0, unsigned long a1, unsigned long *a2, nn::nex::InetAddress *a3, nn::nex::SocketDriver::_SocketFlag a4);
+    s64 SendDatagram(u8 const*a0, u64 a1, nn::nex::InetAddress const&a2);
+    s32 ReceiveDatagram(u8 *a0, u64 a1, u64 *a2, nn::nex::InetAddress *a3, nn::nex::SocketDriver::_SocketFlag a4);
     s64 RemoveSocketCompletely(nn::nex::SharedPtr<nn::nex::SocketDriver::Socket> a0);
-    s64 UpdateReceivableSockets(unsigned int a0);
-    s64 ReceiveDatagramFromOneSocket(nn::nex::SharedPtr<nn::nex::SocketDriver::Socket> const&a0, unsigned char *a1, unsigned long a2, unsigned long *a3, nn::nex::InetAddress *a4, nn::nex::SocketDriver::_SocketFlag a5);
+    s64 UpdateReceivableSockets(u32 a0);
+    s32 ReceiveDatagramFromOneSocket(nn::nex::SharedPtr<nn::nex::SocketDriver::Socket> const&a0, u8 *a1, u64 a2, u64 *a3, nn::nex::InetAddress *a4, nn::nex::SocketDriver::_SocketFlag a5);
     ReturnBuffer24 FindReceivingInfo(nn::nex::SharedPtr<nn::nex::SocketDriver::Socket> const&a0);
     s64 ProcessRemovedSocket();
     s64 MoveToClosedSocket(nn::nex::SendingInfo const&a0, nn::nex::ReceivingInfo const&a1);
     s64 PurgeClosedSocket();
     ~ConnectionOrientedSocketManager();
-    s64 *FindSocketInfo(long a0);
+    s64 *FindSocketInfo(s64 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::ConnectionOrientedSocketManager, 280);
@@ -123,19 +123,19 @@ public:
     s64 m_pInterface; ///< 0xC8
     s64 m_pManager; ///< 0xD0
 
-    Socket(nn::nex::TransportProtocol::Type a0, unsigned int a1);
+    Socket(nn::nex::TransportProtocol::Type a0, u32 a1);
     ~Socket();
     s64 Close();
     s64 Open();
     s64 Bind(nn::nex::InetAddress *a0, bool a1);
     s64 ProcessDriverSocketResult(nn::nex::SocketDriver::_Result a0, nn::nex::IOCompletionContext *a1);
-    s64 Connect(nn::nex::InetAddress const&a0);
+    s32 Connect(nn::nex::InetAddress const&a0);
     s64 Listen();
     s64 GetAddress();
     s64 Shutdown();
-    s64 Send(unsigned char const*a0, unsigned long a1, nn::nex::InetAddress const&a2);
+    s32 Send(u8 const*a0, u64 a1, nn::nex::InetAddress const&a2);
     s64 Send(nn::nex::Buffer const&a0, nn::nex::InetAddress const&a1);
-    s64 RecvImpl(unsigned char *a0, unsigned long a1, unsigned long *a2, nn::nex::InetAddress *a3, nn::nex::SocketDriver::_SocketFlag a4);
+    s32 RecvImpl(u8 *a0, u64 a1, u64 *a2, nn::nex::InetAddress *a3, nn::nex::SocketDriver::_SocketFlag a4);
     s64 Recv(nn::nex::Buffer *a0, nn::nex::InetAddress *a1);
     s64 RecvNonBlock(nn::nex::Buffer *a0, nn::nex::InetAddress *a1);
 };

@@ -2,8 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlPackage_types.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 #ifdef __cplusplus
 namespace btl { 
@@ -37,9 +36,9 @@ public:
 
     virtual ~ScriptCommand();
     s32 AddList(gfw::SmartPointer<btl::event::Cutscene> pScene);
-    void RemoveList(int handle);
-    btl::ScriptCommand::stCutScene *GetList(int handle);
-    void CreateCutSceneList(gfw::PointerList<gfw::SmartPointer<btl::Action> > const&a0, gfw::PointerList<gfw::SmartPointer<btl::Action> >*a1, int a2);
+    void RemoveList(s32 handle);
+    btl::ScriptCommand::stCutScene *GetList(s32 handle);
+    void CreateCutSceneList(gfw::PointerList<gfw::SmartPointer<btl::Action> > const&a0, gfw::PointerList<gfw::SmartPointer<btl::Action> >*a1, s32 a2);
 };
 }
 SIZE_ASSERT(btl::ScriptCommand, 40);
@@ -66,7 +65,7 @@ class btlCutsceneList
 {
 public:
     virtual ~btlCutsceneList();
-    virtual s64 NewNode(long a0, long a3, long a4);
+    virtual s64 NewNode(s64 a0, s64 a3, s64 a4);
     virtual void FreeNode(void *a0);
 };
 SIZE_ASSERT(btlCutsceneList, 8);
@@ -126,17 +125,17 @@ public:
     class CutscenePlayer_;
     class Cutscene_;
     class Area_;
-    /// Size 0x8.
-    class CutscenePlayer_
+    /// Size 0x20.
+    class CutscenePlayer_ : public gfw::SmartPointerBase
     {
     public:
-        virtual ~CutscenePlayer_();
+        btl::event::CutscenePlayer *m_p; ///< 0x18
     };
-    /// Size 0x8.
-    class Cutscene_
+    /// Size 0x20.
+    class Cutscene_ : public gfw::SmartPointerBase
     {
     public:
-        virtual ~Cutscene_();
+        btl::event::Cutscene *m_p; ///< 0x18
     };
     /// Size 0x8.
     class Area_
@@ -163,8 +162,10 @@ OFFSET_ASSERT(gfw::SmartPointer_btl::event, m_pStrRep, 32);
 OFFSET_ASSERT(gfw::SmartPointer_btl::event, m_pAllocator, 40);
 OFFSET_ASSERT(gfw::SmartPointer_btl::event, m_pfnAllocNode, 48);
 OFFSET_ASSERT(gfw::SmartPointer_btl::event, m_pParent, 56);
-SIZE_ASSERT(gfw::SmartPointer_btl::event::CutscenePlayer_, 8);
-SIZE_ASSERT(gfw::SmartPointer_btl::event::Cutscene_, 8);
+SIZE_ASSERT(gfw::SmartPointer_btl::event::CutscenePlayer_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::event::CutscenePlayer_, m_p, 24);
+SIZE_ASSERT(gfw::SmartPointer_btl::event::Cutscene_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::event::Cutscene_, m_p, 24);
 SIZE_ASSERT(gfw::SmartPointer_btl::event::Area_, 8);
 #endif
 

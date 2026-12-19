@@ -12,21 +12,21 @@ public:
     u8 m_isReady; ///< 0x8
     s8 m_isClosed; ///< 0x9
     u8 m_unka[6]; ///< 0xA
-    s64 m_pBuffer; ///< 0x10
+    nn::nex::Buffer *m_pBuffer; ///< 0x10
     s64 m_position; ///< 0x18
 
     ByteStream();
     ByteStream(nn::nex::Buffer *a0);
     ~ByteStream();
     void Clear();
-    s64 SetLength(unsigned long a0);
-    s64 AppendRaw(unsigned char const*a0, unsigned long a1);
-    u64 ExtractRaw(unsigned char *a0, unsigned long a1);
+    s64 SetLength(u64 a0);
+    s64 AppendRaw(u8 const*a0, u64 a1);
+    u64 ExtractRaw(u8 *a0, u64 a1);
     s64 Extract(nn::nex::Time *a0);
     void operator<<(nn::nex::Buffer const&a0);
     void operator<<(bool const&a0);
     void operator>>(bool &a0);
-    s64 ReadBuffer(long a0);
+    s64 ReadBuffer(s64 a0);
     s64 ExtractDataStoreKey(void *a0);
     void ExtractCallBuffer(nn::nex::ProtocolCallContext *a0);
     static void OnResponseIgnored();
@@ -52,4 +52,4 @@ struct TimeValue
 SIZE_ASSERT(nn::nex::TimeValue, 8);
 OFFSET_ASSERT(nn::nex::TimeValue, m_Value, 0);
 
-namespace nn { namespace nex { namespace BufferWriter { s64 WriteUInt64(unsigned long *a0); } } }
+namespace nn { namespace nex { namespace BufferWriter { s64 WriteUInt64(u64 *a0); } } }

@@ -16,7 +16,8 @@ OFFSET_ASSERT(btlActionTalkNode, pUnit, 8);
 /// Size 0x60.
 typedef struct btlBossActionContext_tag
 {
-    u8 unk0[8]; ///< 0x0
+    u32 flags; ///< 0x0
+    u8 unk4[4]; ///< 0x4
     s16 num; ///< 0x8
     u8 unka[30]; ///< 0xA
     btlBossActionTargetLink *pTargetLink; ///< 0x28
@@ -27,7 +28,8 @@ typedef struct btlBossActionContext_tag
     btlBossActionInfo *pAction; ///< 0x58
 } btlBossActionContext;
 SIZE_ASSERT(btlBossActionContext, 96);
-OFFSET_ASSERT(btlBossActionContext, unk0, 0);
+OFFSET_ASSERT(btlBossActionContext, flags, 0);
+OFFSET_ASSERT(btlBossActionContext, unk4, 4);
 OFFSET_ASSERT(btlBossActionContext, num, 8);
 OFFSET_ASSERT(btlBossActionContext, unka, 10);
 OFFSET_ASSERT(btlBossActionContext, pTargetLink, 40);
@@ -140,7 +142,7 @@ public:
     virtual s64 SetActionFlags(btlBossActionListArg *a0);
     virtual s64 IsReady();
     virtual s64 Update();
-    virtual s64 ApplyDamage(btlBossDamageArg *a0, long a1, btlBossActionArg *a2);
+    virtual s64 ApplyDamage(btlBossDamageArg *a0, s64 a1, btlBossActionArg *a2);
     virtual s64 NopPause();
     virtual s64 NopResume();
     virtual void HandleAction(btl::Package *x1_0, btlBossActionArg *a1);
@@ -158,7 +160,7 @@ public:
     virtual s64 ActionEndInterrupt();
     virtual s64 ActionDispatch();
     virtual s64 ActionPrepare();
-    virtual s64 IsTargetEnemy(long a0, btlBossActionArg *a1);
+    virtual s64 IsTargetEnemy(s64 a0, btlBossActionArg *a1);
     virtual s64 IsExtensionCheckHoldUp();
     virtual s64 IsOccurrenceHoldUp();
     virtual s64 IsMiss();

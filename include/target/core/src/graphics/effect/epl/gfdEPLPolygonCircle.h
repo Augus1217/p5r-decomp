@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 
 /// Size 0x28.
 typedef struct gfdEPLPolygonCircleAllocParams_tag
@@ -25,7 +26,8 @@ typedef struct gfdEPLPolygonCircleFillLoadData_tag
 {
     u8 unk0[36]; ///< 0x0
     f32 scale; ///< 0x24
-    u8 unk28[84]; ///< 0x28
+    gfdCurve fillCurve; ///< 0x28
+    u8 unk40[60]; ///< 0x40
     s16 curveKind; ///< 0x7C
     u8 unk7e[2]; ///< 0x7E
     s32 fillMode; ///< 0x80
@@ -45,7 +47,8 @@ typedef struct gfdEPLPolygonCircleFillLoadData_tag
 SIZE_ASSERT(gfdEPLPolygonCircleFillLoadData, 232);
 OFFSET_ASSERT(gfdEPLPolygonCircleFillLoadData, unk0, 0);
 OFFSET_ASSERT(gfdEPLPolygonCircleFillLoadData, scale, 36);
-OFFSET_ASSERT(gfdEPLPolygonCircleFillLoadData, unk28, 40);
+OFFSET_ASSERT(gfdEPLPolygonCircleFillLoadData, fillCurve, 40);
+OFFSET_ASSERT(gfdEPLPolygonCircleFillLoadData, unk40, 64);
 OFFSET_ASSERT(gfdEPLPolygonCircleFillLoadData, curveKind, 124);
 OFFSET_ASSERT(gfdEPLPolygonCircleFillLoadData, unk7e, 126);
 OFFSET_ASSERT(gfdEPLPolygonCircleFillLoadData, fillMode, 128);
@@ -79,7 +82,12 @@ typedef struct gfdEPLPolygonCircleHoopData_tag
     f32 posX; ///< 0x28
     f32 posY; ///< 0x2C
     f32 posZ; ///< 0x30
-    u8 unk34[392]; ///< 0x34
+    gfdCurve curve; ///< 0x34
+    u8 unk4c[60]; ///< 0x4C
+    gfdEPLFadeRange fadeRange; ///< 0x88
+    gfdCurve4 alphaCurve; ///< 0x90
+    gfdCurve4 sizeCurve; ///< 0xF4
+    gfdCurve4 angleCurve; ///< 0x158
     f32 innerRadius; ///< 0x1BC
     f32 outerRadius; ///< 0x1C0
     u8 unk1c4[4]; ///< 0x1C4
@@ -89,7 +97,12 @@ OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, unk0, 0);
 OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, posX, 40);
 OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, posY, 44);
 OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, posZ, 48);
-OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, unk34, 52);
+OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, curve, 52);
+OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, unk4c, 76);
+OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, fadeRange, 136);
+OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, alphaCurve, 144);
+OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, sizeCurve, 244);
+OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, angleCurve, 344);
 OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, innerRadius, 444);
 OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, outerRadius, 448);
 OFFSET_ASSERT(gfdEPLPolygonCircleHoopData, unk1c4, 452);
@@ -122,7 +135,12 @@ typedef struct gfdEPLPolygonCircleTrackLoadData_tag
     s32 phase; ///< 0xA4
     u8 unka8[4]; ///< 0xA8
     s32 delay; ///< 0xAC
-    u8 unkb0[68]; ///< 0xB0
+    u8 unkb0[4]; ///< 0xB0
+    f32 keyTimeA; ///< 0xB4
+    f32 field_b8; ///< 0xB8
+    f32 keyTimeB; ///< 0xBC
+    f32 field_c0; ///< 0xC0
+    u8 unkc4[48]; ///< 0xC4
     f32 colorR; ///< 0xF4
     f32 colorG; ///< 0xF8
     f32 colorB; ///< 0xFC
@@ -159,6 +177,11 @@ OFFSET_ASSERT(gfdEPLPolygonCircleTrackLoadData, phase, 164);
 OFFSET_ASSERT(gfdEPLPolygonCircleTrackLoadData, unka8, 168);
 OFFSET_ASSERT(gfdEPLPolygonCircleTrackLoadData, delay, 172);
 OFFSET_ASSERT(gfdEPLPolygonCircleTrackLoadData, unkb0, 176);
+OFFSET_ASSERT(gfdEPLPolygonCircleTrackLoadData, keyTimeA, 180);
+OFFSET_ASSERT(gfdEPLPolygonCircleTrackLoadData, field_b8, 184);
+OFFSET_ASSERT(gfdEPLPolygonCircleTrackLoadData, keyTimeB, 188);
+OFFSET_ASSERT(gfdEPLPolygonCircleTrackLoadData, field_c0, 192);
+OFFSET_ASSERT(gfdEPLPolygonCircleTrackLoadData, unkc4, 196);
 OFFSET_ASSERT(gfdEPLPolygonCircleTrackLoadData, colorR, 244);
 OFFSET_ASSERT(gfdEPLPolygonCircleTrackLoadData, colorG, 248);
 OFFSET_ASSERT(gfdEPLPolygonCircleTrackLoadData, colorB, 252);
@@ -174,7 +197,8 @@ typedef struct gfdEPLPolygonCircleTrackSaveData_tag
     u8 unk0[36]; ///< 0x0
     f32 posX; ///< 0x24
     f32 posY; ///< 0x28
-    u8 unk2c[200]; ///< 0x2C
+    gfdCurve4 posCurve; ///< 0x2C
+    gfdCurve4 colorCurve; ///< 0x90
     f32 colorR; ///< 0xF4
     f32 colorG; ///< 0xF8
     f32 colorB; ///< 0xFC
@@ -185,7 +209,8 @@ SIZE_ASSERT(gfdEPLPolygonCircleTrackSaveData, 264);
 OFFSET_ASSERT(gfdEPLPolygonCircleTrackSaveData, unk0, 0);
 OFFSET_ASSERT(gfdEPLPolygonCircleTrackSaveData, posX, 36);
 OFFSET_ASSERT(gfdEPLPolygonCircleTrackSaveData, posY, 40);
-OFFSET_ASSERT(gfdEPLPolygonCircleTrackSaveData, unk2c, 44);
+OFFSET_ASSERT(gfdEPLPolygonCircleTrackSaveData, posCurve, 44);
+OFFSET_ASSERT(gfdEPLPolygonCircleTrackSaveData, colorCurve, 144);
 OFFSET_ASSERT(gfdEPLPolygonCircleTrackSaveData, colorR, 244);
 OFFSET_ASSERT(gfdEPLPolygonCircleTrackSaveData, colorG, 248);
 OFFSET_ASSERT(gfdEPLPolygonCircleTrackSaveData, colorB, 252);
@@ -275,7 +300,7 @@ s32 gfdEPLPolygonCircleFillStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleFi
 void gfdEPLPolygonCircleHoopSeek(gfdEPLPolygonCircle *pPolyCircle, void *p, f32 time);
 void gfdEPLPolygonCircleHoopStreamRead(gfdStream *pStream, gfdEPLPolygonCircleHoopData *a1);
 s32 gfdEPLPolygonCircleHoopStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleHoopData *a1);
-s64 gfdEPLPolygonCircleCreate(s64 a1, s64 a1_);
+s64 gfdEPLPolygonCircleCreate(s64 a1, s64 a2);
 gfdEPLPolygonCircle *gfdEPLPolygonCircleAlloc(u32 type, gfdEPLPolygonCircleAllocParams *a1);
 void gfdEPLPolygonCircleRelease(gfdEPLPolygonCircle *pPolyCircle);
 gfdEPLPolygonCircle *gfdEPLPolygonCircleClone(gfdEPLPolygonCircle *pSrc);

@@ -22,7 +22,7 @@ public:
     s64 m_pHostJob; ///< 0x10
     s64 m_pTransport; ///< 0x18
     s64 m_pConnection; ///< 0x20
-    s64 m_pSyncTable; ///< 0x28
+    nn::pia::mesh::DestroyMeshJob *m_pSyncTable; ///< 0x28
     s64 m_pMonitor; ///< 0x30
     s64 m_pLocalStation; ///< 0x38
     s64 m_pRemoteStation; ///< 0x40
@@ -40,11 +40,12 @@ public:
     u8 m_unk8c[4]; ///< 0x8C
     s64 m_pProtocolInfo; ///< 0x90
     u16 m_stationCount; ///< 0x98
-    u8 m_unk9a[2]; ///< 0x9A
+    u8 m_flag9a; ///< 0x9A
+    u8 m_expectedNetState; ///< 0x9B
     s8 m_netState; ///< 0x9C
     u8 m_unk9d[3]; ///< 0x9D
     s32 m_state; ///< 0xA0
-    u8 m_unka4[4]; ///< 0xA4
+    s32 m_paramIndex; ///< 0xA4
     s32 m_flags; ///< 0xA8
     u8 m_isEnabled; ///< 0xAC
     u8 m_unkad[1]; ///< 0xAD
@@ -55,7 +56,7 @@ public:
     s32 m_selfIndex; ///< 0xBC
     s64 m_pSessionData; ///< 0xC0
     s64 m_startTime; ///< 0xC8
-    u8 m_unkd0[1]; ///< 0xD0
+    u8 m_isSetup; ///< 0xD0
     s8 m_isPending; ///< 0xD1
     u8 m_unkd2[6]; ///< 0xD2
     s32 m_asyncState; ///< 0xD8
@@ -129,7 +130,7 @@ public:
     void CleanupJobs();
     nn::pia::Result CreateMesh(nn::pia::common::AsyncContext *a0);
     void CreateMeshAsync();
-    s64 IsCreateMeshCompleted();
+    s32 IsCreateMeshCompleted();
     void GetCreateMeshResult();
     nn::pia::Result DestroyMesh(nn::pia::common::AsyncContext *a0, nn::pia::session::Mesh::DisconnectReason a3);
     nn::pia::Result DestroyMeshAsync();
@@ -138,14 +139,14 @@ public:
     nn::pia::Result LeaveMeshAsync();
     void GetLeaveMeshResult();
     void CheckConnectionError() const;
-    s64 GetHostStationIndex();
-    s64 IsProcessingKickout(unsigned char a0) const;
+    s32 GetHostStationIndex();
+    s64 IsProcessingKickout(u8 a0) const;
     s64 GetProcessHostMigrationJobPtr();
     s64 GetKickoutManageJobPtr();
     s64 GetProcessDestroyMeshJobPtr();
     s64 GetProcessUpdateMeshJobPtr();
-    s64 IsClientRelayEnabled() const;
-    s64 SetStartTime(unsigned long *time);
+    s32 IsClientRelayEnabled() const;
+    s64 SetStartTime(u64 *time);
     s64 GetRelayRouteManager();
     s64 GetResendingMessageManager();
     s64 GetStationIdTable();
@@ -177,11 +178,12 @@ OFFSET_ASSERT(nn::pia::mesh::Mesh, m_sessionId, 136);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_unk8c, 140);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_pProtocolInfo, 144);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_stationCount, 152);
-OFFSET_ASSERT(nn::pia::mesh::Mesh, m_unk9a, 154);
+OFFSET_ASSERT(nn::pia::mesh::Mesh, m_flag9a, 154);
+OFFSET_ASSERT(nn::pia::mesh::Mesh, m_expectedNetState, 155);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_netState, 156);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_unk9d, 157);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_state, 160);
-OFFSET_ASSERT(nn::pia::mesh::Mesh, m_unka4, 164);
+OFFSET_ASSERT(nn::pia::mesh::Mesh, m_paramIndex, 164);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_flags, 168);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_isEnabled, 172);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_unkad, 173);
@@ -192,7 +194,7 @@ OFFSET_ASSERT(nn::pia::mesh::Mesh, m_unkb1, 177);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_selfIndex, 188);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_pSessionData, 192);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_startTime, 200);
-OFFSET_ASSERT(nn::pia::mesh::Mesh, m_unkd0, 208);
+OFFSET_ASSERT(nn::pia::mesh::Mesh, m_isSetup, 208);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_isPending, 209);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_unkd2, 210);
 OFFSET_ASSERT(nn::pia::mesh::Mesh, m_asyncState, 216);

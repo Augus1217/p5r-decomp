@@ -52,7 +52,7 @@ public:
     virtual void OnEvent(btl::Package *a0, btlBossActionData *a1);
     virtual s64 RunEvent();
     virtual s64 NopStop();
-    virtual void PrepareTarget(long a0, btlBossActionData *a1);
+    virtual void PrepareTarget(s64 a0, btlBossActionData *a1);
     virtual s64 Finalize();
     virtual s64 ApplyStage();
     virtual s64 ActionStandby();

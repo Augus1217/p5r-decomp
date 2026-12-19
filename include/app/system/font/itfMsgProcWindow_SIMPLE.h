@@ -2,19 +2,52 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/system/shared/shdOt.h"
+
+/// Size 0x20.
+typedef struct itfMsgSimpleTimerEntry_tag
+{
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    f32 stepTimer; ///< 0x4
+    f32 stepTime; ///< 0x8
+    f32 timerCur; ///< 0xC
+    f32 waitTime; ///< 0x10
+    f32 elapsed; ///< 0x14
+    f32 prevElapsed; ///< 0x18
+    f32 duration; ///< 0x1C
+} itfMsgSimpleTimerEntry;
+SIZE_ASSERT(itfMsgSimpleTimerEntry, 32);
+OFFSET_ASSERT(itfMsgSimpleTimerEntry, flags, 0);
+OFFSET_ASSERT(itfMsgSimpleTimerEntry, unk1, 1);
+OFFSET_ASSERT(itfMsgSimpleTimerEntry, stepTimer, 4);
+OFFSET_ASSERT(itfMsgSimpleTimerEntry, stepTime, 8);
+OFFSET_ASSERT(itfMsgSimpleTimerEntry, timerCur, 12);
+OFFSET_ASSERT(itfMsgSimpleTimerEntry, waitTime, 16);
+OFFSET_ASSERT(itfMsgSimpleTimerEntry, elapsed, 20);
+OFFSET_ASSERT(itfMsgSimpleTimerEntry, prevElapsed, 24);
+OFFSET_ASSERT(itfMsgSimpleTimerEntry, duration, 28);
 
 /// Size 0x16F0.
 typedef struct _itfMsgProcMsgSimpleWork_tag
 {
-    u8 unk0[12]; ///< 0x0
+    f32 selectPos[3]; ///< 0x0
     s32 selectMode; ///< 0xC
-    u8 unk10[5852]; ///< 0x10
+    u8 unk10[24]; ///< 0x10
+    itfMsgRect rect; ///< 0x28
+    u8 unk38[3504]; ///< 0x38
+    itfMsgSimpleTimerEntry timerEntry; ///< 0xDE8
+    u8 selectData[2276]; ///< 0xE08
     s32 num; ///< 0x16EC
 } itfMsgProcMsgSimpleWork_t;
 SIZE_ASSERT(itfMsgProcMsgSimpleWork_t, 5872);
-OFFSET_ASSERT(itfMsgProcMsgSimpleWork_t, unk0, 0);
+OFFSET_ASSERT(itfMsgProcMsgSimpleWork_t, selectPos, 0);
 OFFSET_ASSERT(itfMsgProcMsgSimpleWork_t, selectMode, 12);
 OFFSET_ASSERT(itfMsgProcMsgSimpleWork_t, unk10, 16);
+OFFSET_ASSERT(itfMsgProcMsgSimpleWork_t, rect, 40);
+OFFSET_ASSERT(itfMsgProcMsgSimpleWork_t, unk38, 56);
+OFFSET_ASSERT(itfMsgProcMsgSimpleWork_t, timerEntry, 3560);
+OFFSET_ASSERT(itfMsgProcMsgSimpleWork_t, selectData, 3592);
 OFFSET_ASSERT(itfMsgProcMsgSimpleWork_t, num, 5868);
 
 /// Size 0x26A4.
@@ -35,7 +68,7 @@ typedef struct itfMsgProcWindowSimpleWork_tag
     s32 lineY; ///< 0xAC
     f32 lineRot; ///< 0xB0
     f32 angleOffset; ///< 0xB4
-    u8 unkb8[4]; ///< 0xB8
+    s32 workFlags; ///< 0xB8
     f32 timerCur; ///< 0xBC
     f32 rateFrom; ///< 0xC0
     f32 timerMax; ///< 0xC4
@@ -45,7 +78,8 @@ typedef struct itfMsgProcWindowSimpleWork_tag
     f32 slidePos; ///< 0xD4
     f32 slideFrom; ///< 0xD8
     f32 slideTarget; ///< 0xDC
-    u8 unke0[4]; ///< 0xE0
+    s16 stateFlags; ///< 0xE0
+    u8 unke2[2]; ///< 0xE2
     f32 curVal; ///< 0xE4
     f32 nextVal; ///< 0xE8
     s32 velXSaved; ///< 0xEC
@@ -68,7 +102,8 @@ typedef struct itfMsgProcWindowSimpleWork_tag
     u8 animState; ///< 0x130
     u8 unk131[71]; ///< 0x131
     f32 angleBase; ///< 0x178
-    u8 unk17c[260]; ///< 0x17C
+    u8 unk17c[68]; ///< 0x17C
+    u8 blendKeyTable[192]; ///< 0x1C0
     f32 panelKey0; ///< 0x280
     f32 panelKey1; ///< 0x284
     f32 panelKey2; ///< 0x288
@@ -355,7 +390,8 @@ typedef struct itfMsgProcWindowSimpleWork_tag
     f32 fadeToH; ///< 0x6EC
     u8 unk6f0[72]; ///< 0x6F0
     f32 tween; ///< 0x738
-    u8 unk73c[252]; ///< 0x73C
+    u8 unk73c[60]; ///< 0x73C
+    u8 blendKeyTableB[192]; ///< 0x778
     f32 cornerA; ///< 0x838
     f32 cornerB; ///< 0x83C
     f32 cornerC; ///< 0x840
@@ -372,7 +408,9 @@ typedef struct itfMsgProcWindowSimpleWork_tag
     f32 cornerN; ///< 0x86C
     f32 cornerO; ///< 0x870
     f32 cornerP; ///< 0x874
-    u8 unk878[180]; ///< 0x878
+    u8 unk878[4]; ///< 0x878
+    f32 centerX; ///< 0x87C
+    u8 unk880[172]; ///< 0x880
     f32 blendTimer; ///< 0x92C
     f32 blendCur; ///< 0x930
     f32 blendEnd; ///< 0x934
@@ -419,7 +457,8 @@ typedef struct itfMsgProcWindowSimpleWork_tag
     f32 wipeEnd; ///< 0xB30
     s32 zoomTimer; ///< 0xB34
     f32 zoomEnd; ///< 0xB38
-    u8 unkb3c[172]; ///< 0xB3C
+    u8 unkb3c[4]; ///< 0xB3C
+    u8 labelAnimKeys[168]; ///< 0xB40
     f32 labelAlpha; ///< 0xBE8
     f32 labelScale; ///< 0xBEC
     f32 labelAlphaFrom; ///< 0xBF0
@@ -454,7 +493,9 @@ typedef struct itfMsgProcWindowSimpleWork_tag
     f32 hudSlotN; ///< 0x14D0
     f32 hudSlotO; ///< 0x14D4
     f32 hudSlotP; ///< 0x14D8
-    u8 unk14dc[132]; ///< 0x14DC
+    u8 unk14dc[4]; ///< 0x14DC
+    f32 hudOffset; ///< 0x14E0
+    u8 unk14e4[124]; ///< 0x14E4
     f32 hudTimer; ///< 0x1560
     f32 hudRate; ///< 0x1564
     f32 hudEnd; ///< 0x1568
@@ -510,7 +551,7 @@ OFFSET_ASSERT(itfMsgProcWindowSimpleWork, lineX, 168);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, lineY, 172);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, lineRot, 176);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, angleOffset, 180);
-OFFSET_ASSERT(itfMsgProcWindowSimpleWork, unkb8, 184);
+OFFSET_ASSERT(itfMsgProcWindowSimpleWork, workFlags, 184);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, timerCur, 188);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, rateFrom, 192);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, timerMax, 196);
@@ -520,7 +561,8 @@ OFFSET_ASSERT(itfMsgProcWindowSimpleWork, blendTo, 208);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, slidePos, 212);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, slideFrom, 216);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, slideTarget, 220);
-OFFSET_ASSERT(itfMsgProcWindowSimpleWork, unke0, 224);
+OFFSET_ASSERT(itfMsgProcWindowSimpleWork, stateFlags, 224);
+OFFSET_ASSERT(itfMsgProcWindowSimpleWork, unke2, 226);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, curVal, 228);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, nextVal, 232);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, velXSaved, 236);
@@ -544,6 +586,7 @@ OFFSET_ASSERT(itfMsgProcWindowSimpleWork, animState, 304);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, unk131, 305);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, angleBase, 376);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, unk17c, 380);
+OFFSET_ASSERT(itfMsgProcWindowSimpleWork, blendKeyTable, 448);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, panelKey0, 640);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, panelKey1, 644);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, panelKey2, 648);
@@ -831,6 +874,7 @@ OFFSET_ASSERT(itfMsgProcWindowSimpleWork, fadeToH, 1772);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, unk6f0, 1776);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, tween, 1848);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, unk73c, 1852);
+OFFSET_ASSERT(itfMsgProcWindowSimpleWork, blendKeyTableB, 1912);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, cornerA, 2104);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, cornerB, 2108);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, cornerC, 2112);
@@ -848,6 +892,8 @@ OFFSET_ASSERT(itfMsgProcWindowSimpleWork, cornerN, 2156);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, cornerO, 2160);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, cornerP, 2164);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, unk878, 2168);
+OFFSET_ASSERT(itfMsgProcWindowSimpleWork, centerX, 2172);
+OFFSET_ASSERT(itfMsgProcWindowSimpleWork, unk880, 2176);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, blendTimer, 2348);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, blendCur, 2352);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, blendEnd, 2356);
@@ -895,6 +941,7 @@ OFFSET_ASSERT(itfMsgProcWindowSimpleWork, wipeEnd, 2864);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, zoomTimer, 2868);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, zoomEnd, 2872);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, unkb3c, 2876);
+OFFSET_ASSERT(itfMsgProcWindowSimpleWork, labelAnimKeys, 2880);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, labelAlpha, 3048);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, labelScale, 3052);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, labelAlphaFrom, 3056);
@@ -930,6 +977,8 @@ OFFSET_ASSERT(itfMsgProcWindowSimpleWork, hudSlotN, 5328);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, hudSlotO, 5332);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, hudSlotP, 5336);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, unk14dc, 5340);
+OFFSET_ASSERT(itfMsgProcWindowSimpleWork, hudOffset, 5344);
+OFFSET_ASSERT(itfMsgProcWindowSimpleWork, unk14e4, 5348);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, hudTimer, 5472);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, hudRate, 5476);
 OFFSET_ASSERT(itfMsgProcWindowSimpleWork, hudEnd, 5480);
@@ -994,7 +1043,7 @@ OFFSET_ASSERT(itfPosition, posY, 4);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 itfMsgProcedure_SIMPLE(void *a1, s64 a1_);
+s64 itfMsgProcedure_SIMPLE(void *a1, s64 a2);
 bool itfMsgProcWindowSimpleUpdate(s32 a0, itfMsgProcWindowSimpleWork *a1);
 s32 updateMsgWindow_SIMPLE_SELECT(s32 id, itfMsgProcMsgSimpleWork_t *pWork);
 void itfMsgProcSetSelectFontExParam_SIMPLE(s32 id, FontReqExParam_t *pExParam, s32 select);

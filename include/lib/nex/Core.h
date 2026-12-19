@@ -9,7 +9,7 @@ class Core
 {
 public:
     s64 m_pVtable; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_isReady; ///< 0x8
     u8 m_isInitialized; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
     s64 m_pScheduler; ///< 0x10
@@ -43,7 +43,7 @@ public:
 } }
 SIZE_ASSERT(nn::nex::Core, 128);
 OFFSET_ASSERT(nn::nex::Core, m_pVtable, 0);
-OFFSET_ASSERT(nn::nex::Core, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::Core, m_isReady, 8);
 OFFSET_ASSERT(nn::nex::Core, m_isInitialized, 12);
 OFFSET_ASSERT(nn::nex::Core, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::Core, m_pScheduler, 16);

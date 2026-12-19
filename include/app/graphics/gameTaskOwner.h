@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/Rsdx/source/HeapMemory/Allocator/hhRsdxMemoryMain.h"
 
 /// Size 0x8.
 typedef struct appPreviewRequestEntry_tag
@@ -29,19 +30,23 @@ typedef struct appTaskOwner_tag
     u8 unk10[32]; ///< 0x10
     s64 zeroHandle; ///< 0x30
     s64 zeroSerial; ///< 0x38
-    u8 unk40[8]; ///< 0x40
+    s32 firstState; ///< 0x40
+    u8 unk44[4]; ///< 0x44
     fldTaskOwnerEntryFirst *pEntryFirst; ///< 0x48
     s64 firstHandle; ///< 0x50
     s64 firstSerial; ///< 0x58
-    u8 unk60[8]; ///< 0x60
+    s32 secondState; ///< 0x60
+    u8 unk64[4]; ///< 0x64
     fldTaskOwnerEntrySecond *pEntrySecond; ///< 0x68
     s64 secondHandle; ///< 0x70
     s64 secondSerial; ///< 0x78
-    u8 unk80[8]; ///< 0x80
+    s32 thirdState; ///< 0x80
+    u8 unk84[4]; ///< 0x84
     fldTaskOwnerEntryThird *pEntryThird; ///< 0x88
     s64 thirdHandle; ///< 0x90
     s64 thirdSerial; ///< 0x98
-    u8 unka0[8]; ///< 0xA0
+    s32 fourthState; ///< 0xA0
+    u8 unka4[4]; ///< 0xA4
     fldTaskOwnerEntryFourth *pEntryFourth; ///< 0xA8
 } appTaskOwner;
 SIZE_ASSERT(appTaskOwner, 176);
@@ -50,19 +55,23 @@ OFFSET_ASSERT(appTaskOwner, unk8, 8);
 OFFSET_ASSERT(appTaskOwner, unk10, 16);
 OFFSET_ASSERT(appTaskOwner, zeroHandle, 48);
 OFFSET_ASSERT(appTaskOwner, zeroSerial, 56);
-OFFSET_ASSERT(appTaskOwner, unk40, 64);
+OFFSET_ASSERT(appTaskOwner, firstState, 64);
+OFFSET_ASSERT(appTaskOwner, unk44, 68);
 OFFSET_ASSERT(appTaskOwner, pEntryFirst, 72);
 OFFSET_ASSERT(appTaskOwner, firstHandle, 80);
 OFFSET_ASSERT(appTaskOwner, firstSerial, 88);
-OFFSET_ASSERT(appTaskOwner, unk60, 96);
+OFFSET_ASSERT(appTaskOwner, secondState, 96);
+OFFSET_ASSERT(appTaskOwner, unk64, 100);
 OFFSET_ASSERT(appTaskOwner, pEntrySecond, 104);
 OFFSET_ASSERT(appTaskOwner, secondHandle, 112);
 OFFSET_ASSERT(appTaskOwner, secondSerial, 120);
-OFFSET_ASSERT(appTaskOwner, unk80, 128);
+OFFSET_ASSERT(appTaskOwner, thirdState, 128);
+OFFSET_ASSERT(appTaskOwner, unk84, 132);
 OFFSET_ASSERT(appTaskOwner, pEntryThird, 136);
 OFFSET_ASSERT(appTaskOwner, thirdHandle, 144);
 OFFSET_ASSERT(appTaskOwner, thirdSerial, 152);
-OFFSET_ASSERT(appTaskOwner, unka0, 160);
+OFFSET_ASSERT(appTaskOwner, fourthState, 160);
+OFFSET_ASSERT(appTaskOwner, unka4, 164);
 OFFSET_ASSERT(appTaskOwner, pEntryFourth, 168);
 
 /// Size 0x118.
@@ -202,12 +211,16 @@ OFFSET_ASSERT(gameAllocator, pVtbl, 0);
 /// Size 0x80.
 typedef struct gameIconTextureSetCtx_tag
 {
-    u8 unk0[112]; ///< 0x0
+    u8 unk0[80]; ///< 0x0
+    needleSlotScanState slotScanState; ///< 0x50
+    u8 unk68[8]; ///< 0x68
     s64 pEntries; ///< 0x70
     s64 refCount; ///< 0x78
 } gameIconTextureSetCtx;
 SIZE_ASSERT(gameIconTextureSetCtx, 128);
 OFFSET_ASSERT(gameIconTextureSetCtx, unk0, 0);
+OFFSET_ASSERT(gameIconTextureSetCtx, slotScanState, 80);
+OFFSET_ASSERT(gameIconTextureSetCtx, unk68, 104);
 OFFSET_ASSERT(gameIconTextureSetCtx, pEntries, 112);
 OFFSET_ASSERT(gameIconTextureSetCtx, refCount, 120);
 
@@ -225,11 +238,11 @@ typedef struct gamePreviewCtx_tag
     u8 unk60[16]; ///< 0x60
     s64 pEntries; ///< 0x70
     s64 entryNum; ///< 0x78
-    u8 unk80[8]; ///< 0x80
+    s64 entryUsedNum; ///< 0x80
     gameAllocator *pAllocator; ///< 0x88
     s64 pSlots; ///< 0x90
     s64 slotNum; ///< 0x98
-    u8 unka0[8]; ///< 0xA0
+    s64 slotUsedNum; ///< 0xA0
     gameAllocatorAux *pAllocatorAux; ///< 0xA8
     s64 entryIndex; ///< 0xB0
     s64 entryMax; ///< 0xB8
@@ -246,11 +259,11 @@ OFFSET_ASSERT(gamePreviewCtx, unk58, 88);
 OFFSET_ASSERT(gamePreviewCtx, unk60, 96);
 OFFSET_ASSERT(gamePreviewCtx, pEntries, 112);
 OFFSET_ASSERT(gamePreviewCtx, entryNum, 120);
-OFFSET_ASSERT(gamePreviewCtx, unk80, 128);
+OFFSET_ASSERT(gamePreviewCtx, entryUsedNum, 128);
 OFFSET_ASSERT(gamePreviewCtx, pAllocator, 136);
 OFFSET_ASSERT(gamePreviewCtx, pSlots, 144);
 OFFSET_ASSERT(gamePreviewCtx, slotNum, 152);
-OFFSET_ASSERT(gamePreviewCtx, unka0, 160);
+OFFSET_ASSERT(gamePreviewCtx, slotUsedNum, 160);
 OFFSET_ASSERT(gamePreviewCtx, pAllocatorAux, 168);
 OFFSET_ASSERT(gamePreviewCtx, entryIndex, 176);
 OFFSET_ASSERT(gamePreviewCtx, entryMax, 184);
@@ -336,7 +349,7 @@ OFFSET_ASSERT(itfPreviewRequest, slotId, 4);
 extern "C" {
 #endif
 void fldIconTextureSetRequestEnd(fldIconTextureSetEnd *a0);
-s64 gameIconPreviewCtxFlushIfValid(s64 a1, s64 a1_);
+s64 gameIconPreviewCtxFlushIfValid(s64 a1, s64 a2);
 s64 gameIconTextureSetReleaseUnused(gameIconTextureSetCtx *a0);
 s64 gameIconPreviewCtxFlushQueue(void *a1);
 void itfPreviewDraw(gamePreviewCtx *a0, s32 *a1);

@@ -52,7 +52,7 @@ public:
     virtual s64 OnEvent();
     virtual s64 RunEvent();
     virtual s64 NopStop();
-    virtual s64 PrepareTarget(long a0, btlBossActionData *a1);
+    virtual s64 PrepareTarget(s64 a0, btlBossActionData *a1);
     virtual s64 Finalize();
     virtual s64 ApplyStage();
     virtual s64 ActionStandby();

@@ -14,16 +14,16 @@ public:
     u8 m_outputMode; ///< 0x13
     u8 m_unk14[4]; ///< 0x14
 
-    s64 StartString(char *a0, unsigned int a1);
-    s64 StartPrefixes(char *a0, unsigned int a1);
+    s64 StartString(char *a0, u32 a1);
+    s64 StartPrefixes(char *a0, u32 a1);
     static void AddPrefixes();
-    s64 EndPrefixes(char *a0, unsigned int a1);
-    s64 AddIndent(char *a0, unsigned int a1);
-    s64 AddMessage(char *a0, unsigned int a1, char const*a2, char const*a3, char const*a4, std::__va_list a5);
-    s64 EndString(char *a0, unsigned int a1);
+    s64 EndPrefixes(char *a0, u32 a1);
+    s64 AddIndent(char *a0, u32 a1);
+    s64 AddMessage(char *a0, u32 a1, char const*a2, char const*a3, char const*a4, std::__va_list a5);
+    s64 EndString(char *a0, u32 a1);
     u64 ShowDateTime(bool a0);
-    void IncreaseIndent(unsigned int a0);
-    void DecreaseIndent(unsigned int a0);
+    void IncreaseIndent(u32 a0);
+    void DecreaseIndent(u32 a0);
     ~OutputFormat();
 };
 } }

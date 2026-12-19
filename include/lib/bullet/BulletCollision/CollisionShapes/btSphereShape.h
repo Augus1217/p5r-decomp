@@ -42,13 +42,13 @@ public:
     f32 m_Margin; ///< 0x38
 
     f32 localGetSupportingVertexWithoutMargin(btVector3 const&a0) const;
-    s64 batchedUnitVectorGetSupportingVertexWithoutMargin(btVector3 const*a0, btVector3 *a1, int a2) const;
+    s64 batchedUnitVectorGetSupportingVertexWithoutMargin(btVector3 const*a0, btVector3 *a1, s32 a2) const;
     f32 localGetSupportingVertex(btVector3 const&a0) const;
     virtual f32 getAabb(btTransform const&a0, btVector3 &a1, btVector3 &a2) const;
-    virtual void calculateLocalInertia(float a0, btVector3 &a1) const;
+    virtual void calculateLocalInertia(f32 a0, btVector3 &a1) const;
     ~btSphereShape();
     virtual const char *getName() const;
-    virtual f32 setMargin(float a0);
+    virtual f32 setMargin(f32 a0);
     f32 getMargin() const;
 };
 SIZE_ASSERT(btSphereShape, 64);

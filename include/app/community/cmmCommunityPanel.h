@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2.h"
+#include "app/battle/btlAction_2_types.h"
 
 /// Size 0x928.
 typedef struct cmmCommunityPanelDrawArg_tag
@@ -10,7 +10,7 @@ typedef struct cmmCommunityPanelDrawArg_tag
     u32 memberId; ///< 0x0
     u8 unk4[16]; ///< 0x4
     s32 page; ///< 0x14
-    u8 unk18[144]; ///< 0x18
+    s16 slotData[72]; ///< 0x18
     s32 slotIdx; ///< 0xA8
     u8 unkac[28]; ///< 0xAC
     s32 flags; ///< 0xC8
@@ -45,7 +45,7 @@ SIZE_ASSERT(cmmCommunityPanelDrawArg, 2344);
 OFFSET_ASSERT(cmmCommunityPanelDrawArg, memberId, 0);
 OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk4, 4);
 OFFSET_ASSERT(cmmCommunityPanelDrawArg, page, 20);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk18, 24);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, slotData, 24);
 OFFSET_ASSERT(cmmCommunityPanelDrawArg, slotIdx, 168);
 OFFSET_ASSERT(cmmCommunityPanelDrawArg, unkac, 172);
 OFFSET_ASSERT(cmmCommunityPanelDrawArg, flags, 200);
@@ -100,7 +100,8 @@ typedef struct cmmCommunityPanel_tag
     s32 unka8; ///< 0xA8
     u8 unkac[20]; ///< 0xAC
     s32 unkc0; ///< 0xC0
-    u8 unkc4[5]; ///< 0xC4
+    u8 unkc4[4]; ///< 0xC4
+    u8 flagBits; ///< 0xC8
     s8 flags; ///< 0xC9
     u8 unkca[2]; ///< 0xCA
     u8 bgKind; ///< 0xCC
@@ -200,6 +201,7 @@ OFFSET_ASSERT(cmmCommunityPanel, unka8, 168);
 OFFSET_ASSERT(cmmCommunityPanel, unkac, 172);
 OFFSET_ASSERT(cmmCommunityPanel, unkc0, 192);
 OFFSET_ASSERT(cmmCommunityPanel, unkc4, 196);
+OFFSET_ASSERT(cmmCommunityPanel, flagBits, 200);
 OFFSET_ASSERT(cmmCommunityPanel, flags, 201);
 OFFSET_ASSERT(cmmCommunityPanel, unkca, 202);
 OFFSET_ASSERT(cmmCommunityPanel, bgKind, 204);
@@ -500,7 +502,7 @@ void cmmCommunityPanelDrawArcana(u16 a0, u8 a1, f32 a2, f32 a3, f32 a4, f32 a5, 
 void cmmCommunityPanelDrawNamePlate(s64 a0, u8 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void cmmMiscDrawHMojiSprite(s64 a0, cmmMiscHMojiDraw *a1);
 void cmmCommunityPanelDrawEx(s64 a0, cmmCommunityPanel *a1, __n128 a2, long double a3, long double a4, long double a5);
-s64 cmmEventCheckKeyframesDone(cmmEventOpenLongWork *a0);
+s32 cmmEventCheckKeyframesDone(cmmEventOpenLongWork *a0);
 void fldDrawFieldOverlay(__n128 a0, long double a1, long double a2, long double a3, void *a4, fldOverlayDrawWork *a5);
 void fldDrawFadeTexture(s64 a0, fldFadeTextureWork *a1);
 void fldCameraApplyUnitView(fldCameraUnitSource *a0, fldCameraViewState *a1);

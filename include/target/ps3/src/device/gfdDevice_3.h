@@ -60,7 +60,7 @@ typedef struct gfdDeviceUserInfo_tag
 {
     s64 pData; ///< 0x0
     s64 size; ///< 0x8
-    u8 unk10[24]; ///< 0x10
+    char name[24]; ///< 0x10
     s8 isValid; ///< 0x28
     u8 unk29[15]; ///< 0x29
     s64 id; ///< 0x38
@@ -70,7 +70,7 @@ typedef struct gfdDeviceUserInfo_tag
 SIZE_ASSERT(gfdDeviceUserInfo, 80);
 OFFSET_ASSERT(gfdDeviceUserInfo, pData, 0);
 OFFSET_ASSERT(gfdDeviceUserInfo, size, 8);
-OFFSET_ASSERT(gfdDeviceUserInfo, unk10, 16);
+OFFSET_ASSERT(gfdDeviceUserInfo, name, 16);
 OFFSET_ASSERT(gfdDeviceUserInfo, isValid, 40);
 OFFSET_ASSERT(gfdDeviceUserInfo, unk29, 41);
 OFFSET_ASSERT(gfdDeviceUserInfo, id, 56);
@@ -120,7 +120,7 @@ typedef struct gfdDeviceUserSortList_tag
 {
     s64 first; ///< 0x0
     s64 second; ///< 0x8
-    u8 unk10[8]; ///< 0x10
+    s64 countFirst; ///< 0x10
     s64 third; ///< 0x18
     s64 fourth; ///< 0x20
     s64 fifth; ///< 0x28
@@ -130,7 +130,7 @@ typedef struct gfdDeviceUserSortList_tag
     s64 ninth; ///< 0x48
     void *pHead; ///< 0x50
     s64 tenth; ///< 0x58
-    u8 unk60[8]; ///< 0x60
+    s64 countSecond; ///< 0x60
     s64 eleventh; ///< 0x68
     s64 twelfth; ///< 0x70
     s64 thirteenth; ///< 0x78
@@ -150,7 +150,7 @@ typedef struct gfdDeviceUserSortList_tag
     s64 twentyFifth; ///< 0xE8
     void *pEnd; ///< 0xF0
     s64 twentySixth; ///< 0xF8
-    u8 unk100[8]; ///< 0x100
+    s64 countThird; ///< 0x100
     s64 twentySeventh; ///< 0x108
     s64 twentyEighth; ///< 0x110
     s64 twentyNinth; ///< 0x118
@@ -162,7 +162,7 @@ typedef struct gfdDeviceUserSortList_tag
 SIZE_ASSERT(gfdDeviceUserSortList, 320);
 OFFSET_ASSERT(gfdDeviceUserSortList, first, 0);
 OFFSET_ASSERT(gfdDeviceUserSortList, second, 8);
-OFFSET_ASSERT(gfdDeviceUserSortList, unk10, 16);
+OFFSET_ASSERT(gfdDeviceUserSortList, countFirst, 16);
 OFFSET_ASSERT(gfdDeviceUserSortList, third, 24);
 OFFSET_ASSERT(gfdDeviceUserSortList, fourth, 32);
 OFFSET_ASSERT(gfdDeviceUserSortList, fifth, 40);
@@ -172,7 +172,7 @@ OFFSET_ASSERT(gfdDeviceUserSortList, eighth, 64);
 OFFSET_ASSERT(gfdDeviceUserSortList, ninth, 72);
 OFFSET_ASSERT(gfdDeviceUserSortList, pHead, 80);
 OFFSET_ASSERT(gfdDeviceUserSortList, tenth, 88);
-OFFSET_ASSERT(gfdDeviceUserSortList, unk60, 96);
+OFFSET_ASSERT(gfdDeviceUserSortList, countSecond, 96);
 OFFSET_ASSERT(gfdDeviceUserSortList, eleventh, 104);
 OFFSET_ASSERT(gfdDeviceUserSortList, twelfth, 112);
 OFFSET_ASSERT(gfdDeviceUserSortList, thirteenth, 120);
@@ -192,7 +192,7 @@ OFFSET_ASSERT(gfdDeviceUserSortList, twentyFourth, 224);
 OFFSET_ASSERT(gfdDeviceUserSortList, twentyFifth, 232);
 OFFSET_ASSERT(gfdDeviceUserSortList, pEnd, 240);
 OFFSET_ASSERT(gfdDeviceUserSortList, twentySixth, 248);
-OFFSET_ASSERT(gfdDeviceUserSortList, unk100, 256);
+OFFSET_ASSERT(gfdDeviceUserSortList, countThird, 256);
 OFFSET_ASSERT(gfdDeviceUserSortList, twentySeventh, 264);
 OFFSET_ASSERT(gfdDeviceUserSortList, twentyEighth, 272);
 OFFSET_ASSERT(gfdDeviceUserSortList, twentyNinth, 280);
@@ -206,7 +206,8 @@ typedef struct gfdDeviceUserSortValue_tag
 {
     s64 key; ///< 0x0
     s64 sortKey; ///< 0x8
-    u8 unk10[8]; ///< 0x10
+    s32 priority; ///< 0x10
+    u8 unk14[4]; ///< 0x14
     s64 valueA; ///< 0x18
     s64 valueB; ///< 0x20
     s64 valueC; ///< 0x28
@@ -218,7 +219,8 @@ typedef struct gfdDeviceUserSortValue_tag
 SIZE_ASSERT(gfdDeviceUserSortValue, 80);
 OFFSET_ASSERT(gfdDeviceUserSortValue, key, 0);
 OFFSET_ASSERT(gfdDeviceUserSortValue, sortKey, 8);
-OFFSET_ASSERT(gfdDeviceUserSortValue, unk10, 16);
+OFFSET_ASSERT(gfdDeviceUserSortValue, priority, 16);
+OFFSET_ASSERT(gfdDeviceUserSortValue, unk14, 20);
 OFFSET_ASSERT(gfdDeviceUserSortValue, valueA, 24);
 OFFSET_ASSERT(gfdDeviceUserSortValue, valueB, 32);
 OFFSET_ASSERT(gfdDeviceUserSortValue, valueC, 40);
@@ -235,7 +237,7 @@ s64 gfdDeviceUserInitialize(gfdDeviceUserConfig *a0);
 s64 gfdDeviceUserRelease(void);
 s64 gfdDeviceUserUpdate(void);
 bool gfdDeviceUserGetSelected(gfdEPLPolygonRender *a0);
-s64 gfdDeviceUserGetInfo(s32 a0, gfdDeviceUserInfo *a1);
+s32 gfdDeviceUserGetInfo(s32 a0, gfdDeviceUserInfo *a1);
 s64 nxAccountInitialize(gfdDeviceUserList *a0);
 s64 gfdDevAbortStub(s64 a1);
 s64 gfdDeviceUserListIntrosort(void *a0, char *a1);

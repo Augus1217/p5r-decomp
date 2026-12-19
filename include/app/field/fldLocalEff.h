@@ -52,13 +52,13 @@ OFFSET_ASSERT(fldFlashbackState, unk24, 36);
 #ifdef __cplusplus
 extern "C" {
 #endif
-__n128 fldLocalResCopyOut(gfdTask *a1, s64 a1_);
-__n128 fldLocalResCopyIn(gfdTask *a1, u16 *a1_);
+__n128 fldLocalResCopyOut(gfdTask *a1, s64 a2);
+__n128 fldLocalResCopyIn(gfdTask *a1, u16 *a2);
 void fldFlashbackInit(fldFlashbackState *a0);
 void fldModelSetMeshFlags(s64 unused, appResrcUnit *pModel);
 s64 fldTextureTaskUpdate(gfdTask *a1);
 gfdTask *fldGhostFilterStart(gfdTask *a1);
-s64 fldVltFilterTaskUpdate(gfdTask *a1, f32 a1_);
+s64 fldVltFilterTaskUpdate(gfdTask *a1, f32 a2);
 void fldGhostFilterFree(gfdTask *a0);
 void fldLocalEffHandleStart(fldEffHandle *a0);
 void fldLocalEffHandleEnd(fldEffHandle *a0);

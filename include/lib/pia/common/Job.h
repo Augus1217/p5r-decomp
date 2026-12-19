@@ -24,14 +24,14 @@ public:
     s64 Reset(bool a0);
     u64 Ready(bool a0);
     s64 Resume(bool a0);
-    s64 GetJobState();
+    s32 GetJobState();
     bool IsActive();
     bool IsRunning();
     s64 Execute(bool a0);
     nn::pia::Result GetResult();
     s64 ClearResult();
     static void DoNothing();
-    static s64 Clear(unsigned long a0);
+    static s64 Clear(u64 a0);
 };
 } } }
 SIZE_ASSERT(nn::pia::common::Job, 24);
@@ -50,13 +50,13 @@ public:
     class Step
     {
     public:
-        u8 m_unk0[8]; ///< 0x0
+        s64 m_pVtbl; ///< 0x0
         s64 m_pContext; ///< 0x8
         s64 m_arg; ///< 0x10
         s64 m_pStepName; ///< 0x18
 
         ~Step();
-        void Trace(unsigned long a0) const;
+        void Trace(u64 a0) const;
     };
     s64 m_pVtable; ///< 0x0
     u8 m_unk8[32]; ///< 0x8
@@ -74,8 +74,8 @@ public:
     s64 Construct();
     StepSequenceJob();
     s64 ExecuteCore();
-    s64 WaitForCompletion(unsigned int a0);
-    s64 SetOwner(long owner);
+    s64 WaitForCompletion(u32 a0);
+    s64 SetOwner(s64 owner);
     void *Reset();
     nn::pia::common::AsyncContext *Cancel();
     void *Destroy(void *a0);
@@ -93,7 +93,7 @@ OFFSET_ASSERT(nn::pia::common::StepSequenceJob, m_unk49, 73);
 OFFSET_ASSERT(nn::pia::common::StepSequenceJob, m_isStarted, 76);
 OFFSET_ASSERT(nn::pia::common::StepSequenceJob, m_unk4d, 77);
 SIZE_ASSERT(nn::pia::common::StepSequenceJob::Step, 32);
-OFFSET_ASSERT(nn::pia::common::StepSequenceJob::Step, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::common::StepSequenceJob::Step, m_pVtbl, 0);
 OFFSET_ASSERT(nn::pia::common::StepSequenceJob::Step, m_pContext, 8);
 OFFSET_ASSERT(nn::pia::common::StepSequenceJob::Step, m_arg, 16);
 OFFSET_ASSERT(nn::pia::common::StepSequenceJob::Step, m_pStepName, 24);

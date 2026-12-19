@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlStruct.h"
 
 /// Size 0x11.
 typedef struct itfInputBinding_tag
@@ -133,7 +134,8 @@ class itfPanelMapObject_tag
 {
 public:
     itfPanelMapObjectSlot *pSlot; ///< 0x8
-    u8 unk10[72]; ///< 0x10
+    btlSwitchList switchList; ///< 0x10
+    u8 unk18[64]; ///< 0x18
     s64 pRefObject; ///< 0x58
     itfInputBinding *pBinding; ///< 0x60
     void *pBindingList; ///< 0x68
@@ -143,7 +145,8 @@ public:
 };
 SIZE_ASSERT(itfPanelMapObject, 120);
 OFFSET_ASSERT(itfPanelMapObject, pSlot, 8);
-OFFSET_ASSERT(itfPanelMapObject, unk10, 16);
+OFFSET_ASSERT(itfPanelMapObject, switchList, 16);
+OFFSET_ASSERT(itfPanelMapObject, unk18, 24);
 OFFSET_ASSERT(itfPanelMapObject, pRefObject, 88);
 OFFSET_ASSERT(itfPanelMapObject, pBinding, 96);
 OFFSET_ASSERT(itfPanelMapObject, pBindingList, 104);
@@ -224,13 +227,14 @@ typedef struct itfPanelMapWork_tag
     f32 unk30; ///< 0x30
     u8 unk34[4]; ///< 0x34
     s64 unk38; ///< 0x38
-    u8 unk40[13568]; ///< 0x40
+    u8 unk40[11264]; ///< 0x40
+    u8 poseTable[2304]; ///< 0x2C40
     s32 moveStep; ///< 0x3540
     f32 animValue; ///< 0x3544
     f32 animTarget; ///< 0x3548
     u8 unk354c[4]; ///< 0x354C
     s32 maxIndex; ///< 0x3550
-    u8 unk3554[164]; ///< 0x3554
+    f32 animTable[41]; ///< 0x3554
     s64 pCallback; ///< 0x35F8
     s64 callbackArg; ///< 0x3600
 } itfPanelMapWork;
@@ -253,12 +257,13 @@ OFFSET_ASSERT(itfPanelMapWork, unk30, 48);
 OFFSET_ASSERT(itfPanelMapWork, unk34, 52);
 OFFSET_ASSERT(itfPanelMapWork, unk38, 56);
 OFFSET_ASSERT(itfPanelMapWork, unk40, 64);
+OFFSET_ASSERT(itfPanelMapWork, poseTable, 11328);
 OFFSET_ASSERT(itfPanelMapWork, moveStep, 13632);
 OFFSET_ASSERT(itfPanelMapWork, animValue, 13636);
 OFFSET_ASSERT(itfPanelMapWork, animTarget, 13640);
 OFFSET_ASSERT(itfPanelMapWork, unk354c, 13644);
 OFFSET_ASSERT(itfPanelMapWork, maxIndex, 13648);
-OFFSET_ASSERT(itfPanelMapWork, unk3554, 13652);
+OFFSET_ASSERT(itfPanelMapWork, animTable, 13652);
 OFFSET_ASSERT(itfPanelMapWork, pCallback, 13816);
 OFFSET_ASSERT(itfPanelMapWork, callbackArg, 13824);
 
@@ -284,17 +289,17 @@ OFFSET_ASSERT(sub_F00610_ret_t_0_t, unk10, 16);
 extern "C" {
 #endif
 void itfPanelMapItemPose(itfPanelMapWork *a0, s32 a1, s32 a2, s32 a3, f32 *a4);
-s64 itfSelectParticleTaskStart(s64 a1, s64 a1_);
+s64 itfSelectParticleTaskStart(s64 a1, s64 a2);
 s64 itfSelectParticleTaskUpdate(gfdTask *a0);
 void **itfTaskFinish(gfdTask *a0);
-s64 itfPanelMapGetEnabled(void);
+s32 itfPanelMapGetEnabled(void);
 void itfPanelMapRequestOpen(itfPanelMapRef *a0);
 bool itfPanelMapRefCheckOverflow(itfPanelMapRef *a0);
 void itfPanelMapSetSelectIndex(itfPanelMapRef *a0, s32 a1, s32 a2);
 s64 itfPanelMapRefSetFrame(itfPanelMapRef *a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 s64 itfPanelMapRefSetSelect(itfPanelMapRef *a0, s32 a1, s32 a2);
 void itfPanelMapRequestClose(itfPanelMapRef *a0);
-s64 itfPanelMapSelectTaskAbsent(void);
+s32 itfPanelMapSelectTaskAbsent(void);
 s64 itfPanelMapSetSelectNo(itfPanelMapRef *a0, s32 a1);
 #ifdef __cplusplus
 s64 itfMsgProgWindowCreate(itfPanelMapObject *a0);

@@ -112,7 +112,7 @@ OFFSET_ASSERT(gfdResource, pAsset, 16);
 extern "C" {
 #endif
 void gfdEPLTexturePrepare(gfdEPLTexture *pEPT);
-s64 gfdGridGetCellPos(gfdEPLBoardGridParam *a0, gfdEPLBoardTiming *a1, f32 a2);
+s32 gfdGridGetCellPos(gfdEPLBoardGridParam *a0, gfdEPLBoardTiming *a1, f32 a2);
 s64 gfdResourceLoad(s64 path, u32 arg);
 s64 gfdResourceStreamRead(gfdStream *a1);
 void gfdResourceFree(gfdResource *resource);

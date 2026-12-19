@@ -42,21 +42,22 @@ OFFSET_ASSERT(evtMiscWaitRecordTarget, pRecord, 56);
 /// Size 0x90.
 typedef struct evtTaskState_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 taskHandle; ///< 0x0
     f32 timer; ///< 0x4
-    u8 unk8[1]; ///< 0x8
+    u8 isActive; ///< 0x8
     s8 isInited; ///< 0x9
     s8 mode; ///< 0xA
     s8 state; ///< 0xB
-    u8 unkc[1]; ///< 0xC
+    u8 tickCount; ///< 0xC
     s8 flags; ///< 0xD
-    u8 unke[6]; ///< 0xE
+    u8 unke[2]; ///< 0xE
+    f32 calcStart; ///< 0x10
     f32 texAttrB; ///< 0x14
     f32 fromA; ///< 0x18
     f32 fromB; ///< 0x1C
     f32 texAttrC; ///< 0x20
     f32 fromD; ///< 0x24
-    u8 unk28[4]; ///< 0x28
+    f32 valueBuf; ///< 0x28
     f32 texAttrD; ///< 0x2C
     f32 toA; ///< 0x30
     f32 toB; ///< 0x34
@@ -70,21 +71,22 @@ typedef struct evtTaskState_tag
     s64 moverHandle; ///< 0x88
 } evtTaskState;
 SIZE_ASSERT(evtTaskState, 144);
-OFFSET_ASSERT(evtTaskState, unk0, 0);
+OFFSET_ASSERT(evtTaskState, taskHandle, 0);
 OFFSET_ASSERT(evtTaskState, timer, 4);
-OFFSET_ASSERT(evtTaskState, unk8, 8);
+OFFSET_ASSERT(evtTaskState, isActive, 8);
 OFFSET_ASSERT(evtTaskState, isInited, 9);
 OFFSET_ASSERT(evtTaskState, mode, 10);
 OFFSET_ASSERT(evtTaskState, state, 11);
-OFFSET_ASSERT(evtTaskState, unkc, 12);
+OFFSET_ASSERT(evtTaskState, tickCount, 12);
 OFFSET_ASSERT(evtTaskState, flags, 13);
 OFFSET_ASSERT(evtTaskState, unke, 14);
+OFFSET_ASSERT(evtTaskState, calcStart, 16);
 OFFSET_ASSERT(evtTaskState, texAttrB, 20);
 OFFSET_ASSERT(evtTaskState, fromA, 24);
 OFFSET_ASSERT(evtTaskState, fromB, 28);
 OFFSET_ASSERT(evtTaskState, texAttrC, 32);
 OFFSET_ASSERT(evtTaskState, fromD, 36);
-OFFSET_ASSERT(evtTaskState, unk28, 40);
+OFFSET_ASSERT(evtTaskState, valueBuf, 40);
 OFFSET_ASSERT(evtTaskState, texAttrD, 44);
 OFFSET_ASSERT(evtTaskState, toA, 48);
 OFFSET_ASSERT(evtTaskState, toB, 52);
@@ -116,7 +118,8 @@ OFFSET_ASSERT(evtTask, pTaskState, 56);
 /// Size 0x52.
 typedef struct evtTextureState_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
     u8 isPlaying; ///< 0x4
     u8 isLooping; ///< 0x5
     s16 playIndex; ///< 0x6
@@ -129,7 +132,8 @@ typedef struct evtTextureState_tag
     u8 pad_51[1]; ///< 0x51
 } evtTextureState;
 SIZE_ASSERT(evtTextureState, 82);
-OFFSET_ASSERT(evtTextureState, unk0, 0);
+OFFSET_ASSERT(evtTextureState, flags, 0);
+OFFSET_ASSERT(evtTextureState, unk1, 1);
 OFFSET_ASSERT(evtTextureState, isPlaying, 4);
 OFFSET_ASSERT(evtTextureState, isLooping, 5);
 OFFSET_ASSERT(evtTextureState, playIndex, 6);

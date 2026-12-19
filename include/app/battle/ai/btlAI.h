@@ -2,8 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlPackage_types.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 #ifdef __cplusplus
 namespace btl { 
@@ -96,10 +95,10 @@ public:
     virtual s64 IsLoaded() const;
     AI();
     static u32 GetRand();
-    static s64 GetRand(unsigned int a1);
+    static s64 GetRand(u32 a1);
     static btl::AI *Create(datUnit *pWork);
-    s64 MakeCorrespondList(gfw::PointerList<gfw::SmartPointer<btl::Action> >&a0, btl::Package const*a1, gfw::SmartPointer<btl::Action> a2, unsigned char a3, unsigned char a4, unsigned int a5, char a6);
-    static s64 MakeCorrespondList(gfw::PointerList<gfw::SmartPointer<btl::Action> >&a0, btl::Package const*a1, gfw::SmartPointer<btl::Action> a2, btl::AI::Command a3, unsigned int a4, char a5, char a6);
+    s64 MakeCorrespondList(gfw::PointerList<gfw::SmartPointer<btl::Action> >&a0, btl::Package const*a1, gfw::SmartPointer<btl::Action> a2, u8 a3, u8 a4, u32 a5, char a6);
+    static s64 MakeCorrespondList(gfw::PointerList<gfw::SmartPointer<btl::Action> >&a0, btl::Package const*a1, gfw::SmartPointer<btl::Action> a2, btl::AI::Command a3, u32 a4, char a5, char a6);
 };
 }
 SIZE_ASSERT(btl::AI, 352);
@@ -418,7 +417,7 @@ OFFSET_ASSERT(btlSkillOutputWork, pData, 24);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlActionCheckSkillResult(btlSkillInputWork *a0, btlSkillOutputWork *a1);
+s32 btlActionCheckSkillResult(btlSkillInputWork *a0, btlSkillOutputWork *a1);
 void btlAiMakeCorrespondListStart(btlAiCorrespondOwner *a0, btlAISelectAnchor *a1, u16 a2);
 void btlAiSelectSkillTarget(btlAiTargetWork *a0);
 #ifdef __cplusplus
@@ -426,5 +425,5 @@ void btlAiSelectSkillTarget(btlAiTargetWork *a0);
 #endif
 
 #ifdef __cplusplus
-namespace btl { namespace ai { namespace Base { s64 IsSkipped(); } } }
+namespace btl { namespace ai { namespace Base { s32 IsSkipped(); } } }
 #endif

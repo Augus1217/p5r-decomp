@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/device/pakFileExt.h"
 
 /// Size 0x40.
 typedef struct evtCacheNode_tag
@@ -42,7 +43,10 @@ typedef struct evtFileCacheManager_tag
 {
     void *pBuffer; ///< 0x0
     s32 slotCount; ///< 0x8
-    u8 unkc[100]; ///< 0xC
+    u8 unkc[4]; ///< 0xC
+    evtListHead activeList; ///< 0x10
+    evtListHead unusedList; ///< 0x30
+    evtListHead cachedList; ///< 0x50
     s64 usedSize; ///< 0x70
     s64 sizeLimit; ///< 0x78
     s64 pSource; ///< 0x80
@@ -51,6 +55,9 @@ SIZE_ASSERT(evtFileCacheManager, 136);
 OFFSET_ASSERT(evtFileCacheManager, pBuffer, 0);
 OFFSET_ASSERT(evtFileCacheManager, slotCount, 8);
 OFFSET_ASSERT(evtFileCacheManager, unkc, 12);
+OFFSET_ASSERT(evtFileCacheManager, activeList, 16);
+OFFSET_ASSERT(evtFileCacheManager, unusedList, 48);
+OFFSET_ASSERT(evtFileCacheManager, cachedList, 80);
 OFFSET_ASSERT(evtFileCacheManager, usedSize, 112);
 OFFSET_ASSERT(evtFileCacheManager, sizeLimit, 120);
 OFFSET_ASSERT(evtFileCacheManager, pSource, 128);
@@ -58,7 +65,9 @@ OFFSET_ASSERT(evtFileCacheManager, pSource, 128);
 /// Size 0x88.
 typedef struct evtFileCache_tag
 {
-    u8 unk0[48]; ///< 0x0
+    u32 mutex; ///< 0x0
+    u8 unk4[12]; ///< 0x4
+    evtListHead listHead; ///< 0x10
     s64 pEntryHead; ///< 0x30
     u8 unk38[24]; ///< 0x38
     s64 pSlot; ///< 0x50
@@ -68,7 +77,9 @@ typedef struct evtFileCache_tag
     s64 pHeap; ///< 0x80
 } evtFileCache;
 SIZE_ASSERT(evtFileCache, 136);
-OFFSET_ASSERT(evtFileCache, unk0, 0);
+OFFSET_ASSERT(evtFileCache, mutex, 0);
+OFFSET_ASSERT(evtFileCache, unk4, 4);
+OFFSET_ASSERT(evtFileCache, listHead, 16);
 OFFSET_ASSERT(evtFileCache, pEntryHead, 48);
 OFFSET_ASSERT(evtFileCache, unk38, 56);
 OFFSET_ASSERT(evtFileCache, pSlot, 80);

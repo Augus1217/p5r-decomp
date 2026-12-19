@@ -17,9 +17,9 @@ public:
     s32 m_isStarted; ///< 0x180
     s32 m_listNodeOffset; ///< 0x184
 
-    static s64 GetCoreNumber();
-    BackgroundScheduler(int a0, nn::pia::common::CriticalSection *a1);
-    s64 Dispatch(pead::Thread *a0, long a1);
+    static s32 GetCoreNumber();
+    BackgroundScheduler(s32 a0, nn::pia::common::CriticalSection *a1);
+    s64 Dispatch(pead::Thread *a0, s64 a1);
     ~BackgroundScheduler();
     s64 EntryJob(nn::pia::common::Job *a0);
     s64 ResetJob(nn::pia::common::Job *a0);

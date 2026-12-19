@@ -2,6 +2,10 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/CriticalSection.h"
+#include "lib/nex/PacketBufferManager.h"
+#include "lib/nex/PseudoSingleton.h"
+#include "lib/nex/RC4Encryption.h"
 
 namespace nn { namespace nex { 
 /// Size 0x4A0.
@@ -9,9 +13,11 @@ class Network
 {
 public:
     s64 m_pVtable; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_isInitialized; ///< 0x8
     u8 m_isRunning; ///< 0xC
-    u8 m_unkd[115]; ///< 0xD
+    u8 m_unkd[11]; ///< 0xD
+    nn::nex::CriticalSection m_guard; ///< 0x18
+    nn::nex::PseudoSingleton m_instance; ///< 0x60
     s64 m_engine; ///< 0x80
     s64 m_criticalSection; ///< 0x88
     u8 m_unk90[64]; ///< 0x90
@@ -19,7 +25,7 @@ public:
     s64 m_listTail; ///< 0xD8
     s64 m_waitCount; ///< 0xE0
     s64 m_pSocket; ///< 0xE8
-    u8 m_unkf0[112]; ///< 0xF0
+    nn::nex::PacketBufferManager m_packetBuffers; ///< 0xF0
     s64 m_connectivityManager; ///< 0x160
     u8 m_unk168[20]; ///< 0x168
     s16 m_initFlags; ///< 0x17C
@@ -33,7 +39,8 @@ public:
     s64 m_messageHolder; ///< 0x1A0
     s64 m_pClient; ///< 0x1A8
     s64 m_pSession; ///< 0x1B0
-    u8 m_unk1b8[664]; ///< 0x1B8
+    nn::nex::RC4Encryption m_cipher; ///< 0x1B8
+    u8 m_unk410[64]; ///< 0x410
     s64 m_pChecksum; ///< 0x450
     s64 m_pAlgorithm; ///< 0x458
     s64 m_pSendQueue; ///< 0x460
@@ -50,14 +57,16 @@ public:
     s64 AddLocalURL(nn::nex::StationURL const&a0);
     s64 RemoveLocalURL(nn::nex::StationURL const&a0);
     s64 ReplaceLocalURL(nn::nex::StationURL const&a0);
-    s64 ReplaceLocalURL(nn::nex::StationURL const&a0, nn::nex::StationURL const&a1);
+    s32 ReplaceLocalURL(nn::nex::StationURL const&a0, nn::nex::StationURL const&a1);
 };
 } }
 SIZE_ASSERT(nn::nex::Network, 1184);
 OFFSET_ASSERT(nn::nex::Network, m_pVtable, 0);
-OFFSET_ASSERT(nn::nex::Network, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::Network, m_isInitialized, 8);
 OFFSET_ASSERT(nn::nex::Network, m_isRunning, 12);
 OFFSET_ASSERT(nn::nex::Network, m_unkd, 13);
+OFFSET_ASSERT(nn::nex::Network, m_guard, 24);
+OFFSET_ASSERT(nn::nex::Network, m_instance, 96);
 OFFSET_ASSERT(nn::nex::Network, m_engine, 128);
 OFFSET_ASSERT(nn::nex::Network, m_criticalSection, 136);
 OFFSET_ASSERT(nn::nex::Network, m_unk90, 144);
@@ -65,7 +74,7 @@ OFFSET_ASSERT(nn::nex::Network, m_listHead, 208);
 OFFSET_ASSERT(nn::nex::Network, m_listTail, 216);
 OFFSET_ASSERT(nn::nex::Network, m_waitCount, 224);
 OFFSET_ASSERT(nn::nex::Network, m_pSocket, 232);
-OFFSET_ASSERT(nn::nex::Network, m_unkf0, 240);
+OFFSET_ASSERT(nn::nex::Network, m_packetBuffers, 240);
 OFFSET_ASSERT(nn::nex::Network, m_connectivityManager, 352);
 OFFSET_ASSERT(nn::nex::Network, m_unk168, 360);
 OFFSET_ASSERT(nn::nex::Network, m_initFlags, 380);
@@ -79,7 +88,8 @@ OFFSET_ASSERT(nn::nex::Network, m_pTransport, 408);
 OFFSET_ASSERT(nn::nex::Network, m_messageHolder, 416);
 OFFSET_ASSERT(nn::nex::Network, m_pClient, 424);
 OFFSET_ASSERT(nn::nex::Network, m_pSession, 432);
-OFFSET_ASSERT(nn::nex::Network, m_unk1b8, 440);
+OFFSET_ASSERT(nn::nex::Network, m_cipher, 440);
+OFFSET_ASSERT(nn::nex::Network, m_unk410, 1040);
 OFFSET_ASSERT(nn::nex::Network, m_pChecksum, 1104);
 OFFSET_ASSERT(nn::nex::Network, m_pAlgorithm, 1112);
 OFFSET_ASSERT(nn::nex::Network, m_pSendQueue, 1120);

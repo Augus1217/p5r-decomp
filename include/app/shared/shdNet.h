@@ -158,13 +158,13 @@ OFFSET_ASSERT(shdNetScrAnimPair, pObjSub, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 shdNetScrStartConnect(s64 a1, s64 a1_, s64 a3);
+s32 shdNetScrStartConnect(s64 a1, s64 a2, s64 a3);
 s64 shdNetScrUpdate(gfdTask *a0, f32 a1);
 s64 shdNetScrDelete(gfdTask *a0);
-s64 shdNetScrGetResult(void);
+s32 shdNetScrGetResult(void);
 void shdNetScrRequestEnd(void);
-s64 shdNetScrStartSession(s64 a1, s64 a1_);
-s64 shdNetScrCheckResult(void);
+s32 shdNetScrStartSession(s64 a1, s64 a2);
+s32 shdNetScrCheckResult(void);
 void shdNewsPaperHandleClose(void);
 utlListNodeWork_s *shdNetScrShowResultAnim(char a0, shdNetScrAnimPair *a1, char a2);
 utlListNodeWork_s *shdNetScrHideWaitAnim(char msgId, utlListWork_s ***pObjs, char skipMsg);

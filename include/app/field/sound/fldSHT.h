@@ -26,8 +26,8 @@ void *fldShtLineGetDataNum(void *pTable, u32 index);
 u32 *fldShtRemovePickupData(u32 *result, fldShtType a1);
 u32 *fldSndLineListGetCount(u32 *result);
 s64 fldShtGetConfigData(appResrcFileHeader *a0, s64 a1);
-gfdMemAllocCore_ret_t *appResrcBgEnvPointDataCreate(u32 *a1, s32 a1_);
-gfdMemAllocCore_ret_t *initResrc(u32 *a1, s32 a1_);
+gfdMemAllocCore_ret_t *appResrcBgEnvPointDataCreate(u32 *a1, s32 a2);
+gfdMemAllocCore_ret_t *initResrc(u32 *a1, s32 a2);
 #ifdef __cplusplus
 }
 #endif

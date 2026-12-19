@@ -14,16 +14,17 @@ public:
     s64 m_pModuleData; ///< 0x30
     s64 m_pRequest; ///< 0x38
     s64 m_pStepName; ///< 0x40
-    u8 m_unk48[24]; ///< 0x48
+    u8 m_unk48[16]; ///< 0x48
+    s64 m_startTick; ///< 0x58
     s32 m_retryCount; ///< 0x60
-    u8 m_unk64[4]; ///< 0x64
+    u32 m_flags; ///< 0x64
     s64 m_pAsyncContext; ///< 0x68
     s64 m_pStation; ///< 0x70
 
     void *Delete(void *a0);
     ConnectStationJob();
     ~ConnectStationJob();
-    s64 Startup(nn::pia::common::AsyncContext *a0, nn::pia::mesh::MeshStation *a1, nn::pia::transport::StationLocation const&a2, bool a3, int a4);
+    s64 Startup(nn::pia::common::AsyncContext *a0, nn::pia::mesh::MeshStation *a1, nn::pia::transport::StationLocation const&a2, bool a3, s32 a4);
     nn::pia::Result StartupImpl(nn::pia::common::AsyncContext *a0, nn::pia::mesh::MeshStation *a1, nn::pia::transport::StationLocation const&a2, bool a3);
     s64 Update();
     bool SendRequest();
@@ -42,7 +43,8 @@ OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_pModuleData, 48);
 OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_pRequest, 56);
 OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_pStepName, 64);
 OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_unk48, 72);
+OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_startTick, 88);
 OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_retryCount, 96);
-OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_unk64, 100);
+OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_flags, 100);
 OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_pAsyncContext, 104);
 OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_pStation, 112);

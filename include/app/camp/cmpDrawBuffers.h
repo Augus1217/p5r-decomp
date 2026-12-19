@@ -104,7 +104,7 @@ OFFSET_ASSERT(cmpDrawQuadParamSet, unk94, 148);
 /// Size 0x20.
 typedef struct cmpDrawQuadVertexUv_tag
 {
-    u8 unk0[1]; ///< 0x0
+    u8 colorA; ///< 0x0
     s8 colorR; ///< 0x1
     s8 colorG; ///< 0x2
     s8 colorB; ///< 0x3
@@ -117,7 +117,7 @@ typedef struct cmpDrawQuadVertexUv_tag
     f32 uvHeight; ///< 0x1C
 } cmpDrawQuadVertexUv;
 SIZE_ASSERT(cmpDrawQuadVertexUv, 32);
-OFFSET_ASSERT(cmpDrawQuadVertexUv, unk0, 0);
+OFFSET_ASSERT(cmpDrawQuadVertexUv, colorA, 0);
 OFFSET_ASSERT(cmpDrawQuadVertexUv, colorR, 1);
 OFFSET_ASSERT(cmpDrawQuadVertexUv, colorG, 2);
 OFFSET_ASSERT(cmpDrawQuadVertexUv, colorB, 3);
@@ -326,7 +326,7 @@ void cmpEntryInit(cmpEntry *a0, char a1);
 void cmpQuadBufferSetQuad(cmpQuadBuffer *a0, u32 a1, u32 *a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void cmpMarkDirty(u32 *a0);
 void cmpQuadBufferFlush(cmpQuadRenderBatch *a0, u32 a1);
-s64 wpeSplineCreate(s64 a1, s64 a1_);
+s64 wpeSplineCreate(s64 a1, s64 a2);
 void wpeFreeBuffers(void **a1);
 s64 wpeSplineGetPoint(wpeSplinePoint *a0, fldVec2Dir *a1, wpeSplineData *a2, f32 a3);
 #ifdef __cplusplus

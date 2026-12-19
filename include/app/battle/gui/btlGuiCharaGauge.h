@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { 
 /// Size 0x20.
@@ -75,17 +75,19 @@ public:
     f32 unk18c; ///< 0x18C
     f32 unk190; ///< 0x190
     f32 unk194; ///< 0x194
-    u8 unk198[184]; ///< 0x198
+    s16 m_bToggle; ///< 0x198
+    u8 unk192[2]; ///< 0x19A
+    f32 m_RandTable[45]; ///< 0x19C
 
     virtual ~CharaGauge();
-    virtual void Update(btl::Package *pkg, float deltaTime);
-    virtual void Render(btl::Package *pkg, unsigned int maxnum);
-    CharaGauge(gfw::SmartPointer<> *a0, unsigned long a1);
+    virtual void Update(btl::Package *pkg, f32 deltaTime);
+    virtual void Render(btl::Package *pkg, u32 maxnum);
+    CharaGauge(gfw::SmartPointer<> *a0, u64 a1);
     f32 Initialize();
     s64 SetDefault();
-    void SetGaugeScale(float val);
-    s64 SetScale(float a0);
-    s64 Render(btl::Package *a0, gfw::PointerList<> *a1, unsigned long a2, unsigned long a3, unsigned long a4, unsigned long a5, float a6);
+    void SetGaugeScale(f32 val);
+    s64 SetScale(f32 a0);
+    s64 Render(btl::Package *a0, gfw::PointerList<> *a1, u64 a2, u64 a3, u64 a4, u64 a5, f32 a6);
 };
 }
 SIZE_ASSERT(btl::CharaGauge, 592);
@@ -143,21 +145,25 @@ OFFSET_ASSERT(btl::CharaGauge, unk188, 392);
 OFFSET_ASSERT(btl::CharaGauge, unk18c, 396);
 OFFSET_ASSERT(btl::CharaGauge, unk190, 400);
 OFFSET_ASSERT(btl::CharaGauge, unk194, 404);
-OFFSET_ASSERT(btl::CharaGauge, unk198, 408);
+OFFSET_ASSERT(btl::CharaGauge, m_bToggle, 408);
+OFFSET_ASSERT(btl::CharaGauge, unk192, 410);
+OFFSET_ASSERT(btl::CharaGauge, m_RandTable, 412);
 
 namespace btl { 
 /// Size 0x18.
 class CharaGaugeManager
 {
 public:
-    u8 m_unk0[16]; ///< 0x0
+    s64 m_pVftable; ///< 0x0
+    u8 m_unk8[8]; ///< 0x8
     s64 m_pUnitList; ///< 0x10
 
     void SetTurnChara(gfw::SmartPointer<btl::Action> a0);
 };
 }
 SIZE_ASSERT(btl::CharaGaugeManager, 24);
-OFFSET_ASSERT(btl::CharaGaugeManager, m_unk0, 0);
+OFFSET_ASSERT(btl::CharaGaugeManager, m_pVftable, 0);
+OFFSET_ASSERT(btl::CharaGaugeManager, m_unk8, 8);
 OFFSET_ASSERT(btl::CharaGaugeManager, m_pUnitList, 16);
 
 /// Size 0x10.
@@ -297,7 +303,7 @@ OFFSET_ASSERT(btlGuiCharaGaugeUnitNode, unk8, 8);
 extern "C" {
 void btlGuiCharaGaugeSetPosUpChara(btlGuiCharaGaugeUnitList *a0);
 void btlGuiCharaGaugeSetPosDownChara(btlGuiCharaGaugeUnitList *a0);
-s64 btlGuiCharaGaugeIsAffinityWeak(s64 a0, btlGuiCharaGaugeSkillPanel *pPanel, u16 a2, btlGuiCharaGaugeHpNode *a3, char a4);
-s64 btlGuiCharaGaugeIsAffinityTechnical(s64 a0, s64 a1, u16 a2, btlGuiCharaGaugeSpNode *a3, char a4);
+s32 btlGuiCharaGaugeIsAffinityWeak(s64 a0, btlGuiCharaGaugeSkillPanel *pPanel, u16 a2, btlGuiCharaGaugeHpNode *a3, char a4);
+s32 btlGuiCharaGaugeIsAffinityTechnical(s64 a0, s64 a1, u16 a2, btlGuiCharaGaugeSpNode *a3, char a4);
 void btlDrawFullscreenQuad(u8 blendMode);
 }

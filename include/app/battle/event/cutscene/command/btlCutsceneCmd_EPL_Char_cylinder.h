@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_EPL.h"
 
 namespace btl { namespace event { 
@@ -18,8 +18,8 @@ public:
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     CutsceneCmd_EPL_Char_cylinder();
     ~CutsceneCmd_EPL_Char_cylinder();
-    void Run(btl::event::CutsceneCmdPackage *a0, float a1);
-    static gfw::Point3 ComputeCharaPos(btl::event::CutsceneCmdPackage *a_pPackage, gfw::SmartPointer<btl::event::Area> a1, float a_fRange, float a_fHeight, float a_fRotDeg);
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
+    static gfw::Point3 ComputeCharaPos(btl::event::CutsceneCmdPackage *a_pPackage, gfw::SmartPointer<btl::event::Area> a1, f32 a_fRange, f32 a_fHeight, f32 a_fRotDeg);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, 192);

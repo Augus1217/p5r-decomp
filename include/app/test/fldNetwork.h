@@ -39,9 +39,9 @@ public:
 extern "C" {
 #endif
 s64 fldNetworkResetKhFlag(void);
-s64 fldNetworkSocialAverageUpdate(s32 *a1);
+s32 fldNetworkSocialAverageUpdate(s32 *a1);
 s64 fldNetworkResetKhWork(void);
-s64 fldNetworkSocialListUpdate(void *a0, u32 *a1, s64 a2);
+s32 fldNetworkSocialListUpdate(void *a0, u32 *a1, s64 a2);
 u8 *datNetNewsPaperSetAfterSchoolAction(u8 a1);
 s64 datNetNewsPaperSetNightAction(s64 a1);
 s64 netNewsPaperSetAnswerSelectNum(s64 a1);

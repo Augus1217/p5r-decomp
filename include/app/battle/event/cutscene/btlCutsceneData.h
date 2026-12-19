@@ -18,7 +18,7 @@ public:
 
     virtual ~CutsceneData();
     CutsceneData();
-    btl::event::CutsceneCmd_Base *GetData(int a_nIndex);
+    btl::event::CutsceneCmd_Base *GetData(s32 a_nIndex);
     void ReadData(void const*a_pData);
     static btl::event::CutsceneCmd_Base *CreateCmd(btl::event::CutsceneCmdType a0);
     s64 GetFilePath();

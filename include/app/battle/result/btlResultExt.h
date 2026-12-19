@@ -31,7 +31,7 @@ OFFSET_ASSERT(btlResultFadeUpdateParam, pResultArg, 40);
 extern "C" {
 #endif
 gfdTask *btlResultExitBegin(btlResultExitContext *a0);
-s64 btlResultIsAnimDone(btlResultAnimTask *a0);
+s32 btlResultIsAnimDone(btlResultAnimTask *a0);
 s64 btlResultFadeUpdate(s64 mode, btlResultFadeUpdateParam *arg);
 #ifdef __cplusplus
 }

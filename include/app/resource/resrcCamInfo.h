@@ -166,7 +166,8 @@ typedef struct resrcCamInfo_tag
     f32 limitZ; ///< 0x168
     u8 unk16c[4]; ///< 0x16C
     s32 limitBits; ///< 0x170
-    u8 unk174[76]; ///< 0x174
+    u8 unk174[12]; ///< 0x174
+    resrcCamInfoMatrixOut matrixOut; ///< 0x180
     f32 dampX; ///< 0x1C0
     f32 dampY; ///< 0x1C4
     f32 dampZ; ///< 0x1C8
@@ -251,6 +252,7 @@ OFFSET_ASSERT(resrcCamInfo, limitZ, 360);
 OFFSET_ASSERT(resrcCamInfo, unk16c, 364);
 OFFSET_ASSERT(resrcCamInfo, limitBits, 368);
 OFFSET_ASSERT(resrcCamInfo, unk174, 372);
+OFFSET_ASSERT(resrcCamInfo, matrixOut, 384);
 OFFSET_ASSERT(resrcCamInfo, dampX, 448);
 OFFSET_ASSERT(resrcCamInfo, dampY, 452);
 OFFSET_ASSERT(resrcCamInfo, dampZ, 456);

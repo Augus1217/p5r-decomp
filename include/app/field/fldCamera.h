@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/camera/btlCamera.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_DOF.h"
@@ -179,7 +179,15 @@ typedef struct fldCameraFollowWork_tag
     s32 frameCount; ///< 0x20
     u8 unk24[4]; ///< 0x24
     f32 rateScale; ///< 0x28
-    u8 unk2c[36]; ///< 0x2C
+    u8 unk2c[4]; ///< 0x2C
+    f32 baseDist; ///< 0x30
+    f32 baseHeight; ///< 0x34
+    f32 basePitch; ///< 0x38
+    f32 baseYaw; ///< 0x3C
+    f32 baseRoll; ///< 0x40
+    f32 baseFov; ///< 0x44
+    f32 baseRate; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
     s64 pTarget; ///< 0x50
     s64 pNode; ///< 0x58
     f32 posX; ///< 0x60
@@ -231,7 +239,7 @@ typedef struct fldCameraFollowWork_tag
     f32 heightAdd; ///< 0x120
     f32 heightSmooth; ///< 0x124
     f32 heightSmoothTgt; ///< 0x128
-    u8 unk12c[4]; ///< 0x12C
+    _C3AD596546F8B2B617B3DDAC6587CCD2 field_12c; ///< 0x12C
     f32 zoomOffset; ///< 0x130
     u8 unk134[12]; ///< 0x134
     f32 slopeGain; ///< 0x140
@@ -336,7 +344,8 @@ typedef struct fldCameraFollowWork_tag
     _C3AD596546F8B2B617B3DDAC6587CCD2 endX; ///< 0x3C0
     _C3AD596546F8B2B617B3DDAC6587CCD2 endY; ///< 0x3C4
     _C3AD596546F8B2B617B3DDAC6587CCD2 endZ; ///< 0x3C8
-    u8 unk3cc[36]; ///< 0x3CC
+    u8 unk3cc[20]; ///< 0x3CC
+    _VmathVector3 rotVec; ///< 0x3E0
     s32 zoomType; ///< 0x3F0
     f32 rollAccum; ///< 0x3F4
     f32 turnCur; ///< 0x3F8
@@ -360,7 +369,8 @@ typedef struct fldCameraFollowWork_tag
     f32 prevYaw; ///< 0x44C
     s32 rawFlags; ///< 0x450
     _B6733AC314D88DA0C444A622E59D68DE ctrlFlags; ///< 0x454
-    u8 unk458[24]; ///< 0x458
+    u8 unk458[8]; ///< 0x458
+    _VmathVector3 offsetVec; ///< 0x460
     s32 shakeState; ///< 0x470
     f32 shakeOffsetX; ///< 0x474
     s32 shakeStep; ///< 0x478
@@ -424,6 +434,14 @@ OFFSET_ASSERT(fldCameraFollowWork, frameCount, 32);
 OFFSET_ASSERT(fldCameraFollowWork, unk24, 36);
 OFFSET_ASSERT(fldCameraFollowWork, rateScale, 40);
 OFFSET_ASSERT(fldCameraFollowWork, unk2c, 44);
+OFFSET_ASSERT(fldCameraFollowWork, baseDist, 48);
+OFFSET_ASSERT(fldCameraFollowWork, baseHeight, 52);
+OFFSET_ASSERT(fldCameraFollowWork, basePitch, 56);
+OFFSET_ASSERT(fldCameraFollowWork, baseYaw, 60);
+OFFSET_ASSERT(fldCameraFollowWork, baseRoll, 64);
+OFFSET_ASSERT(fldCameraFollowWork, baseFov, 68);
+OFFSET_ASSERT(fldCameraFollowWork, baseRate, 72);
+OFFSET_ASSERT(fldCameraFollowWork, unk4c, 76);
 OFFSET_ASSERT(fldCameraFollowWork, pTarget, 80);
 OFFSET_ASSERT(fldCameraFollowWork, pNode, 88);
 OFFSET_ASSERT(fldCameraFollowWork, posX, 96);
@@ -475,7 +493,7 @@ OFFSET_ASSERT(fldCameraFollowWork, heightSaved, 284);
 OFFSET_ASSERT(fldCameraFollowWork, heightAdd, 288);
 OFFSET_ASSERT(fldCameraFollowWork, heightSmooth, 292);
 OFFSET_ASSERT(fldCameraFollowWork, heightSmoothTgt, 296);
-OFFSET_ASSERT(fldCameraFollowWork, unk12c, 300);
+OFFSET_ASSERT(fldCameraFollowWork, field_12c, 300);
 OFFSET_ASSERT(fldCameraFollowWork, zoomOffset, 304);
 OFFSET_ASSERT(fldCameraFollowWork, unk134, 308);
 OFFSET_ASSERT(fldCameraFollowWork, slopeGain, 320);
@@ -581,6 +599,7 @@ OFFSET_ASSERT(fldCameraFollowWork, endX, 960);
 OFFSET_ASSERT(fldCameraFollowWork, endY, 964);
 OFFSET_ASSERT(fldCameraFollowWork, endZ, 968);
 OFFSET_ASSERT(fldCameraFollowWork, unk3cc, 972);
+OFFSET_ASSERT(fldCameraFollowWork, rotVec, 992);
 OFFSET_ASSERT(fldCameraFollowWork, zoomType, 1008);
 OFFSET_ASSERT(fldCameraFollowWork, rollAccum, 1012);
 OFFSET_ASSERT(fldCameraFollowWork, turnCur, 1016);
@@ -605,6 +624,7 @@ OFFSET_ASSERT(fldCameraFollowWork, prevYaw, 1100);
 OFFSET_ASSERT(fldCameraFollowWork, rawFlags, 1104);
 OFFSET_ASSERT(fldCameraFollowWork, ctrlFlags, 1108);
 OFFSET_ASSERT(fldCameraFollowWork, unk458, 1112);
+OFFSET_ASSERT(fldCameraFollowWork, offsetVec, 1120);
 OFFSET_ASSERT(fldCameraFollowWork, shakeState, 1136);
 OFFSET_ASSERT(fldCameraFollowWork, shakeOffsetX, 1140);
 OFFSET_ASSERT(fldCameraFollowWork, shakeStep, 1144);
@@ -713,7 +733,7 @@ OFFSET_ASSERT(fldCameraInterpParam_t, flag, 76);
 /// Size 0x68.
 typedef struct fldCameraInterpStartArg_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 baseX; ///< 0x0
     f32 baseY; ///< 0x4
     f32 baseZ; ///< 0x8
     u8 unkc[4]; ///< 0xC
@@ -740,7 +760,7 @@ typedef struct fldCameraInterpStartArg_tag
     u8 unk64[4]; ///< 0x64
 } fldCameraInterpStartArg;
 SIZE_ASSERT(fldCameraInterpStartArg, 104);
-OFFSET_ASSERT(fldCameraInterpStartArg, unk0, 0);
+OFFSET_ASSERT(fldCameraInterpStartArg, baseX, 0);
 OFFSET_ASSERT(fldCameraInterpStartArg, baseY, 4);
 OFFSET_ASSERT(fldCameraInterpStartArg, baseZ, 8);
 OFFSET_ASSERT(fldCameraInterpStartArg, unkc, 12);
@@ -809,7 +829,9 @@ typedef struct fldCameraPointWork_tag
     f32 posX; ///< 0x60
     f32 posY; ///< 0x64
     f32 posZ; ///< 0x68
-    u8 unk6c[356]; ///< 0x6C
+    u8 unk6c[68]; ///< 0x6C
+    _VmathVector3 dirVec; ///< 0xB0
+    u8 unkc0[272]; ///< 0xC0
     s32 mode; ///< 0x1D0
     f32 speed; ///< 0x1D4
     f32 timeFrames; ///< 0x1D8
@@ -856,6 +878,8 @@ OFFSET_ASSERT(fldCameraPointWork, posX, 96);
 OFFSET_ASSERT(fldCameraPointWork, posY, 100);
 OFFSET_ASSERT(fldCameraPointWork, posZ, 104);
 OFFSET_ASSERT(fldCameraPointWork, unk6c, 108);
+OFFSET_ASSERT(fldCameraPointWork, dirVec, 176);
+OFFSET_ASSERT(fldCameraPointWork, unkc0, 192);
 OFFSET_ASSERT(fldCameraPointWork, mode, 464);
 OFFSET_ASSERT(fldCameraPointWork, speed, 468);
 OFFSET_ASSERT(fldCameraPointWork, timeFrames, 472);
@@ -922,7 +946,8 @@ typedef struct fldCameraRatioArg_tag
     f32 dirX; ///< 0x10
     f32 dirY; ///< 0x14
     f32 dirZ; ///< 0x18
-    u8 unk1c[20]; ///< 0x1C
+    u8 unk1c[4]; ///< 0x1C
+    _VmathVector3 modVec; ///< 0x20
     f32 posX; ///< 0x30
     f32 posY; ///< 0x34
     f32 posZ; ///< 0x38
@@ -937,6 +962,7 @@ OFFSET_ASSERT(fldCameraRatioArg, dirX, 16);
 OFFSET_ASSERT(fldCameraRatioArg, dirY, 20);
 OFFSET_ASSERT(fldCameraRatioArg, dirZ, 24);
 OFFSET_ASSERT(fldCameraRatioArg, unk1c, 28);
+OFFSET_ASSERT(fldCameraRatioArg, modVec, 32);
 OFFSET_ASSERT(fldCameraRatioArg, posX, 48);
 OFFSET_ASSERT(fldCameraRatioArg, posY, 52);
 OFFSET_ASSERT(fldCameraRatioArg, posZ, 56);
@@ -983,7 +1009,8 @@ OFFSET_ASSERT(fldCameraVec2, unkc, 12);
 typedef struct fldCamera_tag
 {
     s64 unk0; ///< 0x0
-    u8 unk8[8]; ///< 0x8
+    u8 unk8[4]; ///< 0x8
+    s32 field_c; ///< 0xC
     s32 mode; ///< 0x10
     s32 unk14; ///< 0x14
     u8 unk18[8]; ///< 0x18
@@ -1243,6 +1270,7 @@ typedef struct fldCamera_tag
 SIZE_ASSERT(fldCamera_t, 1472);
 OFFSET_ASSERT(fldCamera_t, unk0, 0);
 OFFSET_ASSERT(fldCamera_t, unk8, 8);
+OFFSET_ASSERT(fldCamera_t, field_c, 12);
 OFFSET_ASSERT(fldCamera_t, mode, 16);
 OFFSET_ASSERT(fldCamera_t, unk14, 20);
 OFFSET_ASSERT(fldCamera_t, unk18, 24);
@@ -1516,13 +1544,25 @@ struct gfdTask_tag_48_t_58_t
 {
     u8 unk0[16]; ///< 0x0
     u8 unk10; ///< 0x10
-    u8 unk11[55]; ///< 0x11
+    u8 unk11[15]; ///< 0x11
+    s32 flags; ///< 0x20
+    u8 isEnabled; ///< 0x24
+    u8 unk25[19]; ///< 0x25
+    u32 lightId; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    u8 slotList[8]; ///< 0x40
     s64 pMainWork; ///< 0x48
 };
 SIZE_ASSERT(gfdTask_tag_48_t_58_t, 80);
 OFFSET_ASSERT(gfdTask_tag_48_t_58_t, unk0, 0);
 OFFSET_ASSERT(gfdTask_tag_48_t_58_t, unk10, 16);
 OFFSET_ASSERT(gfdTask_tag_48_t_58_t, unk11, 17);
+OFFSET_ASSERT(gfdTask_tag_48_t_58_t, flags, 32);
+OFFSET_ASSERT(gfdTask_tag_48_t_58_t, isEnabled, 36);
+OFFSET_ASSERT(gfdTask_tag_48_t_58_t, unk25, 37);
+OFFSET_ASSERT(gfdTask_tag_48_t_58_t, lightId, 56);
+OFFSET_ASSERT(gfdTask_tag_48_t_58_t, unk3c, 60);
+OFFSET_ASSERT(gfdTask_tag_48_t_58_t, slotList, 64);
 OFFSET_ASSERT(gfdTask_tag_48_t_58_t, pMainWork, 72);
 
 /// Size 0x60.
@@ -1608,13 +1648,17 @@ OFFSET_ASSERT(pointCtrl_t, unk8c, 140);
 /// Size 0xC0.
 struct pointCtrl_tag_0_t
 {
-    u8 unk0[92]; ///< 0x0
+    u8 unk0[32]; ///< 0x0
+    _VmathVector3 pos; ///< 0x20
+    u8 transform[44]; ///< 0x30
     f32 speed; ///< 0x5C
     u8 unk60[92]; ///< 0x60
     s32 unkbc; ///< 0xBC
 };
 SIZE_ASSERT(pointCtrl_tag_0_t, 192);
 OFFSET_ASSERT(pointCtrl_tag_0_t, unk0, 0);
+OFFSET_ASSERT(pointCtrl_tag_0_t, pos, 32);
+OFFSET_ASSERT(pointCtrl_tag_0_t, transform, 48);
 OFFSET_ASSERT(pointCtrl_tag_0_t, speed, 92);
 OFFSET_ASSERT(pointCtrl_tag_0_t, unk60, 96);
 OFFSET_ASSERT(pointCtrl_tag_0_t, unkbc, 188);
@@ -1624,7 +1668,7 @@ extern "C" {
 #endif
 gfdTask *fldCameraCreate(gfdTask *parent, gfdCamera *pCamera);
 s64 gfdMatrix4Inverse_1(_VmathMatrix4 *a0, _VmathMatrix4 *a1);
-s64 fldCameraUpdate_0(gfdTask *a1, f32 a1_);
+s64 fldCameraUpdate_0(gfdTask *a1, f32 a2);
 void fldCameraShutdown(gfdTask *id);
 s64 fldCameraSetZoomLevel(gfdTask *result, s32 a1);
 s64 fldCameraPreset(gfdTask *a0, u64 a1);
@@ -1638,9 +1682,9 @@ void fldCameraSetLockState(gfdTask *id, char flag);
 void fldCameraControlUpdate(gfdTask *id);
 void fldCameraLockDelay(gfdTask *id, u32 count);
 void fldCameraClearLockStore(gfdTask *id);
-s64 fldCameraCheckLock(gfdTask *a1);
+s32 fldCameraCheckLock(gfdTask *a1);
 void fldCameraSetInputLockState(gfdTask *id, char flag);
-s64 fldCameraGetInputLockCount(gfdTask *a1);
+s32 fldCameraGetInputLockCount(gfdTask *a1);
 void fldCameraSetRealTime(gfdTask *id, char flag);
 void fldCameraSetBehindLockState(gfdTask *id, char flag);
 gfdTask *fldCameraSetScale_0(gfdTask *result, f32 a1);
@@ -1656,7 +1700,7 @@ long double fldCameraGetNowPitchAngle(gfdTask *a0);
 f32 fldCameraGetNowRollAngle(gfdTask *id);
 f32 fldCameraGetOffsetZ(gfdTask *a1);
 f32 fldCameraGetOffsetY(gfdTask *a1);
-s64 fldCameraCheckBusy(gfdTask *a1);
+s32 fldCameraCheckBusy(gfdTask *a1);
 char fldCameraCheckMove(gfdTask *id);
 gfdTask *fldCameraSetHeightOffset(gfdTask *result, f32 a1);
 s64 fldCameraInitTargetPosWork(gfdTask *a0, _VmathVector3 *a1);
@@ -1694,10 +1738,10 @@ void slopeCorrectUpdate(fldCameraInitWork *a0, u32 *a1, f32 a3, f32 a4, f32 a5);
 void fldCameraSolveRotate(gfdTask *a1);
 s32 fldCameraGetMode(gfdTask *a0);
 s64 fldCameraPresetLoad(gfdTask *result, s32 a1);
-f32 fldCameraPresetRotateSet(gfdTask *a1, s32 a1_);
-f32 fldCameraPresetValueGet(gfdTask *a1, s32 a1_);
-f32 fldCameraPresetSpeedGet(gfdTask *a1, s32 a1_);
-f32 fldCameraPresetTimeGet(gfdTask *a1, s32 a1_);
+f32 fldCameraPresetRotateSet(gfdTask *a1, s32 a2);
+f32 fldCameraPresetValueGet(gfdTask *a1, s32 a2);
+f32 fldCameraPresetSpeedGet(gfdTask *a1, s32 a2);
+f32 fldCameraPresetTimeGet(gfdTask *a1, s32 a2);
 gfdTask *fldCameraPresetTargetGet(gfdTask *result, fldCameraPresetTarget *a1, s32 a3);
 void fldCameraResetTargetPos(gfdTask *id);
 s64 fldCameraStateSave(gfdTask *result);
@@ -1708,7 +1752,7 @@ s64 fldCameraSmoothDefaultSet(gfdTask *a0);
 s64 fldCameraStateReset(gfdTask *result);
 void fldCameraSetModeLerp(gfdTask *id, s32 mode);
 s64 fldCameraSetLerp(gfdTask *a0);
-void modeInitialize(s64 a1, long double a1_);
+void modeInitialize(s64 a1, long double a2);
 s32 fldCameraModeGet(gfdTask *a0);
 void fldCameraResetCollisParam(gfdTask *id);
 s32 fldCameraLerpActiveGet(gfdTask *a1);
@@ -1731,16 +1775,16 @@ s64 fldCameraSetPresetFar(gfdTask *result);
 s64 fldCameraSetPresetNear(gfdTask *result);
 s64 fldCameraSetCollisOfsYEnable(gfdTask *result, char a1);
 s64 fldCameraSetFlagBit23(gfdTask *result, char a1);
-f32 fldCameraCalcPitchPos(gfdTask *a1, fldCameraPosOut *a1_, f32 a3, long double a4);
+f32 fldCameraCalcPitchPos(gfdTask *a1, fldCameraPosOut *a2, f32 a3, long double a4);
 s64 fldCameraSetFixCollis(gfdTask *result, char a1);
 s64 fldCameraSetFlagBit1(gfdTask *result, char a1);
-s64 fldCameraCalcDirQuat(gfdTask *a1, _VmathQuat *a1_);
+s32 fldCameraCalcDirQuat(gfdTask *a1, _VmathQuat *a2);
 s64 fldCameraSetFixedPos(gfdTask *result, u32 *a1);
 void fldCameraSetLookAtPos(gfdTask *id, _VmathVector3 *pPos);
 s64 fldCameraSetBlendRate(gfdTask *result, f32 a1);
 s64 fldCameraSetLookAtCollis(gfdTask *result, char a1);
 s64 fldCameraSetFixedValue(gfdTask *result, f32 a1);
-s64 fldCameraIsFixed(gfdTask *a1);
+s32 fldCameraIsFixed(gfdTask *a1);
 f32 fldCameraGetFixedValue(gfdTask *a1);
 s64 fldCameraSetInputEnable(gfdTask *result, char a1);
 void fldCameraSetDoorValue(fldCameraDoorValueTarget *a0, f32 a1);
@@ -1748,13 +1792,13 @@ void fldCameraSetDoorFlagBit0(fldCameraDoorFlagBit0Owner *a0, char a1);
 void fldCameraSetDoorFlagBit1(fldCameraDoorFlagBit1Owner *a0, char a1);
 char fldCameraCheckEndDoorControl(gfdTask *id);
 s64 fldCameraSetPosAndTarget(gfdTask *result, u32 *a1, u32 *a3);
-s64 fldCameraGetChanceState(gfdTask *a1);
+s32 fldCameraGetChanceState(gfdTask *a1);
 f32 fldCameraGetShakeSpeed(gfdTask *a1);
 f32 fldCameraGetShakeScale(gfdTask *a1);
-s64 fldCameraShakeStart(gfdTask *a1, s32 a1_);
-s64 fldCameraShakeSetSpeed(gfdTask *a1, f32 a1_);
-s64 fldCameraShakeSetScale(gfdTask *a1, f32 a1_);
-s64 fldCameraShakeSetPreset(gfdTask *a1, u32 a1_);
+s64 fldCameraShakeStart(gfdTask *a1, s32 a2);
+s64 fldCameraShakeSetSpeed(gfdTask *a1, f32 a2);
+s64 fldCameraShakeSetScale(gfdTask *a1, f32 a2);
+s64 fldCameraShakeSetPreset(gfdTask *a1, u32 a2);
 s64 fldCameraSetShake(gfdTask *a0, u64 a1);
 s64 fldCameraSetLock(gfdTask *result, char a1);
 void fldCameraFollowControl(fldCameraFollowWork *a0, long double a1);

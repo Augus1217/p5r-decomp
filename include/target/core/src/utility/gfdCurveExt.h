@@ -16,7 +16,12 @@ typedef struct gfdCurveSetLoaded_tag
     s64 ctrlIn; ///< 0x20
     u8 unk28[48]; ///< 0x28
     s16 curveTypeB; ///< 0x58
-    u8 unk5a[82]; ///< 0x5A
+    u8 unk5a[18]; ///< 0x5A
+    f32 bezierC1X; ///< 0x6C
+    f32 field_70; ///< 0x70
+    f32 bezierC2X; ///< 0x74
+    f32 field_78; ///< 0x78
+    u8 unk7c[48]; ///< 0x7C
     s16 curveTypeC; ///< 0xAC
     u8 unkae[2]; ///< 0xAE
     s64 timeA; ///< 0xB0
@@ -47,6 +52,11 @@ OFFSET_ASSERT(gfdCurveSetLoaded, ctrlIn, 32);
 OFFSET_ASSERT(gfdCurveSetLoaded, unk28, 40);
 OFFSET_ASSERT(gfdCurveSetLoaded, curveTypeB, 88);
 OFFSET_ASSERT(gfdCurveSetLoaded, unk5a, 90);
+OFFSET_ASSERT(gfdCurveSetLoaded, bezierC1X, 108);
+OFFSET_ASSERT(gfdCurveSetLoaded, field_70, 112);
+OFFSET_ASSERT(gfdCurveSetLoaded, bezierC2X, 116);
+OFFSET_ASSERT(gfdCurveSetLoaded, field_78, 120);
+OFFSET_ASSERT(gfdCurveSetLoaded, unk7c, 124);
 OFFSET_ASSERT(gfdCurveSetLoaded, curveTypeC, 172);
 OFFSET_ASSERT(gfdCurveSetLoaded, unkae, 174);
 OFFSET_ASSERT(gfdCurveSetLoaded, timeA, 176);

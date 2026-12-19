@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/gui/btlGuiSystem.h"
 
 namespace btl { 
@@ -37,8 +37,8 @@ public:
     plgHandle_t *m_pPlg; ///< 0x60
 
     virtual ~guiCooperate();
-    virtual void Update(btl::Package *a0, float a1);
-    guiCooperate(gfw::SmartPointer<btl::Action> a0, unsigned int type);
+    virtual void Update(btl::Package *a0, f32 a1);
+    guiCooperate(gfw::SmartPointer<btl::Action> a0, u32 type);
     u32 GetLabel(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1);
     s64 RenderButtons(btl::Package *a0);
 };

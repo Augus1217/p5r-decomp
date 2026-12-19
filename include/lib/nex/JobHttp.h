@@ -25,11 +25,11 @@ public:
     s64 m_pUserData; ///< 0x108
 
     ~JobHttp();
-    nn::nex::qResult Initialize(unsigned int a0, nn::nex::String const&a1, nn::nex::HttpConnection::Method a2, nn::nex::HttpEventListener *a3, unsigned long a4);
+    nn::nex::qResult Initialize(u32 a0, nn::nex::String const&a1, nn::nex::HttpConnection::Method a2, nn::nex::HttpEventListener *a3, u64 a4);
     s64 StepHttp();
     nn::nex::qResult PrepareHttp();
     nn::nex::qResult ProceedReceivedBuffer();
-    static void Finish(nn::nex::Job *a1, long *a1_);
+    static void Finish(nn::nex::Job *a1, s64 *a2);
 };
 } }
 SIZE_ASSERT(nn::nex::JobHttp, 272);

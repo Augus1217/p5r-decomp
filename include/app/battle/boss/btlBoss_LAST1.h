@@ -2,14 +2,15 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { namespace boss { 
 /// Size 0xA8.
 class LAST1 : public btl::Boss
 {
 public:
-    u8 m_unk8[56]; ///< 0x8
+    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
+    u8 m_unk28[24]; ///< 0x28
     void *m_pNode; ///< 0x40
     btlSmartPtrLink *m_pLink; ///< 0x48
     void *m_pCameraAnim; ///< 0x50
@@ -59,31 +60,32 @@ public:
     void ActionFinish(btl::Package *x1_0, btl::Order *a1);
     void ActionEndTurn(btl::Package *a0, btlBossActionData *a1);
     void PhaseUpdate(btlPackageHeadBegin *a0);
-    bool IsChangeSkillExtensionAnimation(long a0, btlActionRefIsChange *a1);
-    s64 IsSwitchToChantSkillExtensionAnimation(long a0, btlAISelectAnchor *a1);
+    bool IsChangeSkillExtensionAnimation(s64 a0, btlActionRefIsChange *a1);
+    s64 IsSwitchToChantSkillExtensionAnimation(s64 a0, btlAISelectAnchor *a1);
     void ChangeSkillExtensionAnimation(btlPackageHeadSkillAnim *a0, btlActionRefChange *a1, void *a2);
-    void GetSkillShotTiming(btl::Package *a0, btlBossLast1ShotTimingAction *a1, unsigned short a2);
+    void GetSkillShotTiming(btl::Package *a0, btlBossLast1ShotTimingAction *a1, u16 a2);
     datEnemyCylinder *Start(btlBossLast1CollisionCylinder *a0);
-    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, float a2);
-    void UnitUpdateControl(btlBossLast1UnitControlPackage *a0, btlBossLast1UnitControlHandle *a1, float a2);
-    void UpdateLocation(btlBossLast1LocationPoint *point, long vec, btlBossLast1LocationPackage *package, btlBossLast1LocationUnit *unit);
-    s64 Hit(long a0, btlBossLast1AttackMovableAction *a1);
-    s64 GetBlendTime(btlBossLast1BlendUnit *a0, float *a1);
+    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
+    void UnitUpdateControl(btlBossLast1UnitControlPackage *a0, btlBossLast1UnitControlHandle *a1, f32 a2);
+    void UpdateLocation(btlBossLast1LocationPoint *point, s64 vec, btlBossLast1LocationPackage *package, btlBossLast1LocationUnit *unit);
+    s64 Hit(s64 a0, btlBossLast1AttackMovableAction *a1);
+    s64 GetBlendTime(btlBossLast1BlendUnit *a0, f32 *a1);
     bool IsRecoveryDown(btlBossLast1RecoveryPackage *a0);
     s64 PlayInfoSupportCommand(btlPackageInfoSupport *a0, btlBossLast1InfoSupportAction *a1);
-    s64 GetFormationData(btlBossLast1FormationData *a0, long a1, short a2, unsigned short a3);
+    s64 GetFormationData(btlBossLast1FormationData *a0, s64 a1, s16 a2, u16 a3);
     void CreateCutscene(btlBossLast1CutscenePackage *package);
-    bool CreateSkillBEDEffectAndSEFilename(char *pBEDFname, char *pAcbFname, btl::Package *pPackage, void *a5, unsigned short skillID);
+    bool CreateSkillBEDEffectAndSEFilename(char *pBEDFname, char *pAcbFname, btl::Package *pPackage, void *a5, u16 skillID);
     s64 GetHelperPosition(btlCameraEye *a0, btlBossPyramidVf80Args *a1);
     void IsAttackMovable(btlBoss_PyramidVf112Args *a0, btlBoss_PyramidVf112UnitArgs *a1);
-    s64 AffectSkillEfficacy(btlBoss_PyramidVf116Args *a0, btlBoss_PyramidVf116UnitArgs *a1, unsigned int a2);
-    f32 CheckPackage(btl::Package *a0, long a1);
-    s64 IsResult(float *a0, btl::Package *a1, btlBossResultQuery *a2, int a3);
+    s64 AffectSkillEfficacy(btlBoss_PyramidVf116Args *a0, btlBoss_PyramidVf116UnitArgs *a1, u32 a2);
+    f32 CheckPackage(btl::Package *a0, s64 a1);
+    s64 IsResult(f32 *a0, btl::Package *a1, btlBossResultQuery *a2, s32 a3);
     s64 GetEnemyId(btl::Package *package);
 };
 } }
 SIZE_ASSERT(btl::boss::LAST1, 168);
-OFFSET_ASSERT(btl::boss::LAST1, m_unk8, 8);
+OFFSET_ASSERT(btl::boss::LAST1, m_spSequenceAnimation, 8);
+OFFSET_ASSERT(btl::boss::LAST1, m_unk28, 40);
 OFFSET_ASSERT(btl::boss::LAST1, m_pNode, 64);
 OFFSET_ASSERT(btl::boss::LAST1, m_pLink, 72);
 OFFSET_ASSERT(btl::boss::LAST1, m_pCameraAnim, 80);

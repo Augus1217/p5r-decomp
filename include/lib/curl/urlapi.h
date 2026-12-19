@@ -11,8 +11,8 @@ Curl_URL *curl_url(void);
 void curl_url_cleanup(Curl_URL *a0);
 void url_free_parts(void **a1);
 void **curl_url_dup(s64 a1);
-s64 curl_url_get(char **a1, s32 a1_, void **a3, u32 a4);
-s64 curl_url_set(void **a1, s32 a1_, char *a3, u32 a4);
+s32 curl_url_get(char **a1, s32 a2, void **a3, u32 a4);
+s32 curl_url_set(void **a1, s32 a2, char *a3, u32 a4);
 #ifdef __cplusplus
 }
 #endif

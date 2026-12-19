@@ -8,7 +8,7 @@ extern "C" {
 #endif
 u64 *criAtomExBeatSync_Initialize(s32 count, s64 workBuf);
 void criAtomExBeatSync_Finalize(void);
-s64 criAtomExBeatSync_GetNumInfos(void);
+s32 criAtomExBeatSync_GetNumInfos(void);
 s32 criAtomExBeatSyncInfo_GetMaxInfos(void);
 CriAtomExBeatSyncInfoTag *criAtomExBeatSync_AllocateInfo(void);
 void criAtomExBeatSync_FreeInfo(CriAtomExBeatSyncInfoTag *a0);

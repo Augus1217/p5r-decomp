@@ -6,7 +6,9 @@
 /// Size 0x90.
 typedef struct gfdFiberHandle_tag
 {
-    u8 unk0[96]; ///< 0x0
+    u8 unk0[88]; ///< 0x0
+    s32 flags; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
     s64 unk60; ///< 0x60
     s64 unk68; ///< 0x68
     s64 pUserData; ///< 0x70
@@ -17,6 +19,8 @@ typedef struct gfdFiberHandle_tag
 } gfdFiberHandle;
 SIZE_ASSERT(gfdFiberHandle, 144);
 OFFSET_ASSERT(gfdFiberHandle, unk0, 0);
+OFFSET_ASSERT(gfdFiberHandle, flags, 88);
+OFFSET_ASSERT(gfdFiberHandle, unk5c, 92);
 OFFSET_ASSERT(gfdFiberHandle, unk60, 96);
 OFFSET_ASSERT(gfdFiberHandle, unk68, 104);
 OFFSET_ASSERT(gfdFiberHandle, pUserData, 112);
@@ -64,7 +68,7 @@ OFFSET_ASSERT(gfdFiberWorkerPayload, value, 128);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdFiberCreate(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 gfdFiberCreate(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 gfdFiberWorkerEntry(gfdFiberWorkerArg *a0);
 void gfdFiberRelease(gfdFiberHandle *a0);
 void gfdFiberJoin(gfdFiberHandle *a0, u32 *a1);
@@ -73,7 +77,7 @@ void gfdFiberListClear(void);
 void gfdFiberSchedulerRelease(void);
 s64 gfdFiberSchedulerRun(void);
 bool fldIsSysFlagSet(void);
-s64 nxFsOpenFile(s64 a1, s64 a1_);
+s64 nxFsOpenFile(s64 a1, s64 a2);
 void nxFsCloseFile(u64 *a1);
 #ifdef __cplusplus
 }

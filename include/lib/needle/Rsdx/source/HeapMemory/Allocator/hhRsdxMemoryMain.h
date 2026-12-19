@@ -6,31 +6,31 @@
 /// Size 0x8.
 typedef struct appBlobResult_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 resultValue; ///< 0x0
     s32 value; ///< 0x4
 } appBlobResult;
 SIZE_ASSERT(appBlobResult, 8);
-OFFSET_ASSERT(appBlobResult, unk0, 0);
+OFFSET_ASSERT(appBlobResult, resultValue, 0);
 OFFSET_ASSERT(appBlobResult, value, 4);
 
 /// Size 0x8.
 typedef struct appBlobValue_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 packedValue; ///< 0x0
     s32 value; ///< 0x4
 } appBlobValue;
 SIZE_ASSERT(appBlobValue, 8);
-OFFSET_ASSERT(appBlobValue, unk0, 0);
+OFFSET_ASSERT(appBlobValue, packedValue, 0);
 OFFSET_ASSERT(appBlobValue, value, 4);
 
 /// Size 0x8.
 typedef struct appEdge_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 x; ///< 0x0
     f32 y; ///< 0x4
 } appEdge;
 SIZE_ASSERT(appEdge, 8);
-OFFSET_ASSERT(appEdge, unk0, 0);
+OFFSET_ASSERT(appEdge, x, 0);
 OFFSET_ASSERT(appEdge, y, 4);
 
 /// Size 0x20.
@@ -52,31 +52,31 @@ OFFSET_ASSERT(appKeyboardButton, pNext, 24);
 /// Size 0x8.
 typedef struct appVec2Dir_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 dirX; ///< 0x0
     f32 dirY; ///< 0x4
 } appVec2Dir;
 SIZE_ASSERT(appVec2Dir, 8);
-OFFSET_ASSERT(appVec2Dir, unk0, 0);
+OFFSET_ASSERT(appVec2Dir, dirX, 0);
 OFFSET_ASSERT(appVec2Dir, dirY, 4);
 
 /// Size 0x8.
 typedef struct appVec2Offset_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 offsetX; ///< 0x0
     f32 offsetY; ///< 0x4
 } appVec2Offset;
 SIZE_ASSERT(appVec2Offset, 8);
-OFFSET_ASSERT(appVec2Offset, unk0, 0);
+OFFSET_ASSERT(appVec2Offset, offsetX, 0);
 OFFSET_ASSERT(appVec2Offset, offsetY, 4);
 
 /// Size 0x8.
 typedef struct appVec2_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 x; ///< 0x0
     f32 y; ///< 0x4
 } appVec2;
 SIZE_ASSERT(appVec2, 8);
-OFFSET_ASSERT(appVec2, unk0, 0);
+OFFSET_ASSERT(appVec2, x, 0);
 OFFSET_ASSERT(appVec2, y, 4);
 
 /// Size 0x28.
@@ -358,11 +358,15 @@ OFFSET_ASSERT(needleBindParam, unk24, 36);
 /// Size 0x128.
 typedef struct needleBlockPool_tag
 {
-    u8 unk0[288]; ///< 0x0
+    u8 unk0[128]; ///< 0x0
+    u64 freeList; ///< 0x80
+    u8 unk88[152]; ///< 0x88
     s64 capacity; ///< 0x120
 } needleBlockPool;
 SIZE_ASSERT(needleBlockPool, 296);
 OFFSET_ASSERT(needleBlockPool, unk0, 0);
+OFFSET_ASSERT(needleBlockPool, freeList, 128);
+OFFSET_ASSERT(needleBlockPool, unk88, 136);
 OFFSET_ASSERT(needleBlockPool, capacity, 288);
 
 /// Size 0x668.
@@ -551,12 +555,14 @@ OFFSET_ASSERT(needleHeapNoIntrusiveState, pBlockTop, 72);
 /// Size 0x708.
 typedef struct needleHeapProxyAlloc_tag
 {
-    u8 unk0[1792]; ///< 0x0
+    u8 unk0[152]; ///< 0x0
+    needleChunkAllocator chunkAllocator; ///< 0x98
     s32 allocCount; ///< 0x700
     s32 freeCount; ///< 0x704
 } needleHeapProxyAlloc;
 SIZE_ASSERT(needleHeapProxyAlloc, 1800);
 OFFSET_ASSERT(needleHeapProxyAlloc, unk0, 0);
+OFFSET_ASSERT(needleHeapProxyAlloc, chunkAllocator, 152);
 OFFSET_ASSERT(needleHeapProxyAlloc, allocCount, 1792);
 OFFSET_ASSERT(needleHeapProxyAlloc, freeCount, 1796);
 
@@ -607,12 +613,18 @@ OFFSET_ASSERT(needleHeapRegionInfo, flags, 288);
 /// Size 0x118.
 typedef struct needleHeapRegion_tag
 {
-    u8 unk0[264]; ///< 0x0
+    u64 header; ///< 0x0
+    u8 unk8[120]; ///< 0x8
+    u64 freeList; ///< 0x80
+    u8 unk88[128]; ///< 0x88
     s64 base; ///< 0x108
     s64 size; ///< 0x110
 } needleHeapRegion;
 SIZE_ASSERT(needleHeapRegion, 280);
-OFFSET_ASSERT(needleHeapRegion, unk0, 0);
+OFFSET_ASSERT(needleHeapRegion, header, 0);
+OFFSET_ASSERT(needleHeapRegion, unk8, 8);
+OFFSET_ASSERT(needleHeapRegion, freeList, 128);
+OFFSET_ASSERT(needleHeapRegion, unk88, 136);
 OFFSET_ASSERT(needleHeapRegion, base, 264);
 OFFSET_ASSERT(needleHeapRegion, size, 272);
 
@@ -760,80 +772,86 @@ typedef struct rsdxHeapSizeOwner_tag
 SIZE_ASSERT(rsdxHeapSizeOwner, 8);
 OFFSET_ASSERT(rsdxHeapSizeOwner, pOps, 0);
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s64 RsdxHeapAlloc(rsdxHeapAllocOwner *a0, s64 a1);
 s64 RsdxHeapAllocAlign_0(rsdxHeapAllocOwner *hHeap, s64 size, u32 align);
 s64 RsdxHeapFree(rsdxHeapFreeOwner *a0, u64 a1);
 s64 RsdxHeapSize(rsdxHeapSizeOwner *a0, u64 a1);
+#ifdef __cplusplus
 }
+#endif
 
-namespace hh { namespace needle { f32 LerpFloat(float const*pA, float const*pB, float t); } }
+#ifdef __cplusplus
+namespace hh { namespace needle { f32 LerpFloat(f32 const*pA, f32 const*pB, f32 t); } }
 namespace hh { namespace needle { f32 Vec2Dot(appVec2Offset *a0, appVec2Dir *a1); } }
 namespace hh { namespace needle { f32 Vec2Cross(appEdge *a0, appVec2 *a1); } }
-namespace hh { namespace needle { u64 *ListClearNodes(unsigned long *result); } }
+namespace hh { namespace needle { u64 *ListClearNodes(u64 *result); } }
 namespace hh { namespace needle { s64 ListUnlink(needleListHeader *list, needleListLink *node); } }
-namespace hh { namespace needle { u64 *ListInsertTail(needleListHeader *list, needleListLink *pos, long unused, needleListLink *node); } }
-namespace hh { namespace needle { s64 SlotFindNextUsed(needleSlotTable const*pTable, long startIndex); } }
-namespace hh { namespace needle { needleSlotEntry *SlotGetEntry(unsigned long *a0, long a1); } }
-namespace hh { namespace needle { u64 *SlotTableInit(needleGpuBufferSlice *a0, long a1); } }
+namespace hh { namespace needle { u64 *ListInsertTail(needleListHeader *list, needleListLink *pos, s64 unused, needleListLink *node); } }
+namespace hh { namespace needle { s64 SlotFindNextUsed(needleSlotTable const*pTable, s64 startIndex); } }
+namespace hh { namespace needle { needleSlotEntry *SlotGetEntry(u64 *a0, s64 a1); } }
+namespace hh { namespace needle { u64 *SlotTableInit(needleGpuBufferSlice *a0, s64 a1); } }
 namespace hh { namespace needle { s64 SlotTableFree(appKeyboardButton *a0); } }
 namespace hh { namespace needle { s64 SlotFindFirstUsed(needleSlotScanState *a0); } }
-namespace hh { namespace needle { void SlotTableNoOpStart(long a0); } }
-namespace hh { namespace needle { void SlotTableNoOpEnd(long a0); } }
-namespace hh { namespace needle { s64 SlotGetValue(unsigned long *a1, long a1_, long a3); } }
-namespace hh { namespace needle { s64 *SlotTableSet(needleGpuBufferSlice *a0, unsigned long a1, long a2); } }
-namespace hh { namespace needle { void *SlotTableFind(needleSlotTable const*pTable, unsigned long key); } }
-namespace hh { namespace needle { bool SlotTableContains(needleSlotTable const*pTable, unsigned long key); } }
-namespace hh { namespace needle { s64 *SlotTableErase(hh::needle::HandlePair *a0, long a1, unsigned long a2); } }
-namespace hh { namespace needle { u32 *ByteSwapArray32(appBlobResult *a0, appBlobValue *a1, int a2); } }
-namespace hh { namespace needle { u16 *ByteSwapArray16(needleDstWordPair *a0, needleSrcWordPair *a1, int a2); } }
-namespace hh { namespace needle { s64 Crc32Update(unsigned char *a1, long a1_, unsigned int a3); } }
+namespace hh { namespace needle { void SlotTableNoOpStart(s64 a0); } }
+namespace hh { namespace needle { void SlotTableNoOpEnd(s64 a0); } }
+namespace hh { namespace needle { s64 SlotGetValue(u64 *a1, s64 a2, s64 a3); } }
+namespace hh { namespace needle { s64 *SlotTableSet(needleGpuBufferSlice *a0, u64 a1, s64 a2); } }
+namespace hh { namespace needle { void *SlotTableFind(needleSlotTable const*pTable, u64 key); } }
+namespace hh { namespace needle { bool SlotTableContains(needleSlotTable const*pTable, u64 key); } }
+namespace hh { namespace needle { s64 *SlotTableErase(hh::needle::HandlePair *a0, s64 a1, u64 a2); } }
+namespace hh { namespace needle { u32 *ByteSwapArray32(appBlobResult *a0, appBlobValue *a1, s32 a2); } }
+namespace hh { namespace needle { u16 *ByteSwapArray16(needleDstWordPair *a0, needleSrcWordPair *a1, s32 a2); } }
+namespace hh { namespace needle { s32 Crc32Update(u8 *a1, s64 a2, u32 a3); } }
 namespace hh { namespace needle { void HeapInitSystemMemoryManager(); } }
-namespace hh { namespace needle { s64 HeapGetAllocatorProxy(int a0); } }
-namespace hh { namespace needle { s64 HeapAllocAligned(unsigned int index, long size, unsigned int align); } }
-namespace hh { namespace needle { void HeapSampleFree(int heapIndex); } }
-namespace hh { namespace needle { void HeapFreeHooked(int heapIndex, void *pMem); } }
-namespace hh { namespace needle { s32 HeapGetStat(int heapIndex, unsigned long *a1, unsigned long *pValue1, unsigned long *pValue2); } }
-namespace hh { namespace needle { void HeapSetStat(int heapIndex, long a1, long a3); } }
-namespace hh { namespace needle { s64 HeapGetControlBufferSize(long a0); } }
+namespace hh { namespace needle { s64 HeapGetAllocatorProxy(s32 a0); } }
+namespace hh { namespace needle { s64 HeapAllocAligned(u32 index, s64 size, u32 align); } }
+namespace hh { namespace needle { void HeapSampleFree(s32 heapIndex); } }
+namespace hh { namespace needle { void HeapFreeHooked(s32 heapIndex, void *pMem); } }
+namespace hh { namespace needle { s32 HeapGetStat(s32 heapIndex, u64 *a1, u64 *pValue1, u64 *pValue2); } }
+namespace hh { namespace needle { void HeapSetStat(s32 heapIndex, s64 a1, s64 a3); } }
+namespace hh { namespace needle { s32 HeapGetControlBufferSize(s64 a0); } }
 namespace hh { namespace needle { u64 *HeapCreateDefaultAllocator(needleHeapConfig *config, needleHeapMeasureInfo *info, char flags); } }
-namespace hh { namespace needle { s64 HeapCreateAllocator(int flags, needleHeapConfig *config, needleHeapMeasureInfo *info); } }
-namespace hh { namespace needle { s64 ChunkAlloc(long a0, long a1, unsigned int a2); } }
-namespace hh { namespace needle { s64 HeapFreeTiny(needleHeapAllocator *allocator, unsigned long ptr); } }
+namespace hh { namespace needle { s64 HeapCreateAllocator(s32 flags, needleHeapConfig *config, needleHeapMeasureInfo *info); } }
+namespace hh { namespace needle { s64 ChunkAlloc(s64 a0, s64 a1, u32 a2); } }
+namespace hh { namespace needle { s64 HeapFreeTiny(needleHeapAllocator *allocator, u64 ptr); } }
 namespace hh { namespace needle { s64 ChunkGetSize(void *pMutex, void *pMem); } }
-namespace hh { namespace needle { void *ChunkAllocCopy(needleChunkPool *pPool, long a1, unsigned long a3, unsigned int a4); } }
-namespace hh { namespace needle { s64 AllocatorHandleTask(needleTaskAllocator *pAlloc, int a1, long pArg); } }
-namespace hh { namespace needle { u64 HeapAddTinyChunk(needleTinyHeap *heap, long base, long size, char flags); } }
-namespace hh { namespace needle { void *ChunkAllocPool(needleChunkPool *a0, long a1, unsigned int a2); } }
-namespace hh { namespace needle { s64 HeapAllocTiny(needleChunkAllocator *a0, long a1, long a2); } }
-namespace hh { namespace needle { void HeapMakeAllocHeader(long buckets, long chunk, un__int64 prevSize, long allocSize); } }
-namespace hh { namespace needle { void HeapSetHeaderLinks(void *a0, long a1, long a2, long a3, long a4, int a5); } }
-namespace hh { namespace needle { u64 MemoryTinyAllocHeader(long a0, needleHeapChunkHeader *a1); } }
-namespace hh { namespace needle { void HeapInitNoIntrusive(needleHeapAllocator *allocator, long name, int flags); } }
-namespace hh { namespace needle { u64 MemoryNointrusiveAlloc(hhRsdxMemoryNointrusive *a0, long a1, unsigned int a2); } }
-namespace hh { namespace needle { s64 MemoryHeapProxyFree(hhRsdxMemoryHeapProxy *a0, unsigned long a1); } }
-namespace hh { namespace needle { s64 MemoryNointrusiveGetSeparateHeader(hhRsdxMemoryNointrusive *a0, unsigned long a1); } }
-namespace hh { namespace needle { u64 MemoryNointrusivePageAllocCopy(hhRsdxMemoryNointrusivePage *a0, unsigned long a1, unsigned long a2, unsigned int a3); } }
-namespace hh { namespace needle { s64 AllocatorHandleInfo(needleTaskAllocator *pAlloc, int a1, needleAllocInfo *pInfo); } }
-namespace hh { namespace needle { void MemoryNointrusiveHeapInit(needleHeapNoIntrusiveState *a0, unsigned long a1, long a2); } }
-namespace hh { namespace needle { void *AllocatorAllocAligned(needleTaskAllocator *pAlloc, long a1, long a3, char a4); } }
-namespace hh { namespace needle { u64 *MemoryFreeMapGetFreeHeader(needleBindParam *a0, unsigned long a1, long a2); } }
-namespace hh { namespace needle { s64 MemoryViewRemoveFreeHeader(hhRsdxMemoryNointrusiveView *a0, hhRsdxMemoryFreeHeader *a1); } }
+namespace hh { namespace needle { void *ChunkAllocCopy(needleChunkPool *pPool, s64 a1, u64 a3, u32 a4); } }
+namespace hh { namespace needle { s64 AllocatorHandleTask(needleTaskAllocator *pAlloc, s32 a1, s64 pArg); } }
+namespace hh { namespace needle { u64 HeapAddTinyChunk(needleTinyHeap *heap, s64 base, s64 size, char flags); } }
+namespace hh { namespace needle { void *ChunkAllocPool(needleChunkPool *a0, s64 a1, u32 a2); } }
+namespace hh { namespace needle { s64 HeapAllocTiny(needleChunkAllocator *a0, s64 a1, s64 a2); } }
+namespace hh { namespace needle { void HeapMakeAllocHeader(s64 buckets, s64 chunk, un__int64 prevSize, s64 allocSize); } }
+namespace hh { namespace needle { void HeapSetHeaderLinks(void *a0, s64 a1, s64 a2, s64 a3, s64 a4, s32 a5); } }
+namespace hh { namespace needle { u64 MemoryTinyAllocHeader(s64 a0, needleHeapChunkHeader *a1); } }
+namespace hh { namespace needle { void HeapInitNoIntrusive(needleHeapAllocator *allocator, s64 name, s32 flags); } }
+namespace hh { namespace needle { u64 MemoryNointrusiveAlloc(hhRsdxMemoryNointrusive *a0, s64 a1, u32 a2); } }
+namespace hh { namespace needle { s64 MemoryHeapProxyFree(hhRsdxMemoryHeapProxy *a0, u64 a1); } }
+namespace hh { namespace needle { s64 MemoryNointrusiveGetSeparateHeader(hhRsdxMemoryNointrusive *a0, u64 a1); } }
+namespace hh { namespace needle { u64 MemoryNointrusivePageAllocCopy(hhRsdxMemoryNointrusivePage *a0, u64 a1, u64 a2, u32 a3); } }
+namespace hh { namespace needle { s64 AllocatorHandleInfo(needleTaskAllocator *pAlloc, s32 a1, needleAllocInfo *pInfo); } }
+namespace hh { namespace needle { void MemoryNointrusiveHeapInit(needleHeapNoIntrusiveState *a0, u64 a1, s64 a2); } }
+namespace hh { namespace needle { void *AllocatorAllocAligned(needleTaskAllocator *pAlloc, s64 a1, s64 a3, char a4); } }
+namespace hh { namespace needle { u64 *MemoryFreeMapGetFreeHeader(needleBindParam *a0, u64 a1, s64 a2); } }
+namespace hh { namespace needle { s32 MemoryViewRemoveFreeHeader(hhRsdxMemoryNointrusiveView *a0, hhRsdxMemoryFreeHeader *a1); } }
 namespace hh { namespace needle { needleResource *MemoryCacheAllocHeader(hhRsdxMemoryNointrusiveCache *a0); } }
 namespace hh { namespace needle { void MemoryLinkPrevBlock(hhRsdxMemoryNointrusiveLink *a0, hhRsdxMemoryLinkHeader *a1, hhRsdxMemoryLinkHeader *a2); } }
 namespace hh { namespace needle { void MemoryFreeMapAddHeader(hhRsdxMemoryNointrusiveFreeMap *a0, hhRsdxMemoryFreeHeader *a1); } }
-namespace hh { namespace needle { void MemoryNointrusiveHeapFree(hhRsdxMemoryNointrusiveHeap *a0, unsigned long a1); } }
-namespace hh { namespace needle { s64 MemoryGetHeaderFromOffset(hhRsdxMemoryNointrusiveOffset *a0, unsigned long a1); } }
+namespace hh { namespace needle { void MemoryNointrusiveHeapFree(hhRsdxMemoryNointrusiveHeap *a0, u64 a1); } }
+namespace hh { namespace needle { s64 MemoryGetHeaderFromOffset(hhRsdxMemoryNointrusiveOffset *a0, u64 a1); } }
 namespace hh { namespace needle { void MemoryRemoveAdrHeader(hhRsdxMemoryNointrusiveAdr *a0, hhRsdxMemoryHeader *a1); } }
-namespace hh { namespace needle { void MemoryGetInfo(hhRsdxMemoryNointrusiveInfo *a0, unsigned int *a1, unsigned int *a2, unsigned long *a3, unsigned long *a4, unsigned long *a5, unsigned long *a6, unsigned long *a7); } }
-namespace hh { namespace needle { u64 HeapInitFixPool(needleHeapFixPool *pool, long name, char flags); } }
-namespace hh { namespace needle { u64 *BlockPoolPop(needleBlockPool *pool, unsigned long size, unsigned int align); } }
-namespace hh { namespace needle { u64 *HeapProxyGetBlockData(needleHeapRegion *a0, unsigned long *a1); } }
-namespace hh { namespace needle { s64 HeapProxyFindUserData(needleHeapRegionInfo *a0, unsigned long a1); } }
+namespace hh { namespace needle { void MemoryGetInfo(hhRsdxMemoryNointrusiveInfo *a0, u32 *a1, u32 *a2, u64 *a3, u64 *a4, u64 *a5, u64 *a6, u64 *a7); } }
+namespace hh { namespace needle { u64 HeapInitFixPool(needleHeapFixPool *pool, s64 name, char flags); } }
+namespace hh { namespace needle { u64 *BlockPoolPop(needleBlockPool *pool, u64 size, u32 align); } }
+namespace hh { namespace needle { u64 *HeapProxyGetBlockData(needleHeapRegion *a0, u64 *a1); } }
+namespace hh { namespace needle { s64 HeapProxyFindUserData(needleHeapRegionInfo *a0, u64 a1); } }
 namespace hh { namespace needle { s64 HeapProxyReturnZeroA(); } }
 namespace hh { namespace needle { s64 HeapProxyReturnZeroB(); } }
 namespace hh { namespace needle { s64 HeapCreateUserAllocator(needleHeapConfig *config, needleHeapMeasureInfo *info); } }
-namespace hh { namespace needle { void HeapProxySetUserData(needleHeapProxyAlloc *a0, long a1, unsigned int a2); } }
-namespace hh { namespace needle { void HeapProxyFree(needleHeapProxy *a0, unsigned long a1); } }
-namespace hh { namespace needle { s64 HeapProxyReallocCopy(needleHeapProxyAlloc *a0, unsigned long a1, unsigned long a2, unsigned int a3); } }
-namespace hh { namespace needle { s64 HeapProxyWalkBlocks(needleTaskAllocator *a0, int a1, long a2); } }
+namespace hh { namespace needle { void HeapProxySetUserData(needleHeapProxyAlloc *a0, s64 a1, u32 a2); } }
+namespace hh { namespace needle { void HeapProxyFree(needleHeapProxy *a0, u64 a1); } }
+namespace hh { namespace needle { s64 HeapProxyReallocCopy(needleHeapProxyAlloc *a0, u64 a1, u64 a2, u32 a3); } }
+namespace hh { namespace needle { s64 HeapProxyWalkBlocks(needleTaskAllocator *a0, s32 a1, s64 a2); } }
+#endif

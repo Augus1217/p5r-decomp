@@ -25,7 +25,7 @@ public:
     virtual f32 SetExecute(btl::event::CutsceneExecute *a0);
     CutsceneCmd_BCDPlay();
     char IsReady() const;
-    void Run(btl::event::CutsceneCmdPackage *a_pPackage, float a_fElapsedTime);
+    void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     void Load();
 };
 } }

@@ -23,7 +23,8 @@ typedef struct fldCaptureRender_tag
     u8 unk28[412]; ///< 0x28
     u8 pad_1c4[4]; ///< 0x1C4
     s64 unk1c4; ///< 0x1C8
-    u8 unk1cc[4]; ///< 0x1D0
+    s16 flags; ///< 0x1D0
+    u8 unk1d2[2]; ///< 0x1D2
     s8 isActive; ///< 0x1D4
     u8 unk1d5[3]; ///< 0x1D5
     u8 unk1d4; ///< 0x1D8
@@ -36,7 +37,8 @@ OFFSET_ASSERT(fldCaptureRender_t, unk10, 16);
 OFFSET_ASSERT(fldCaptureRender_t, pMeshDup, 32);
 OFFSET_ASSERT(fldCaptureRender_t, unk28, 40);
 OFFSET_ASSERT(fldCaptureRender_t, unk1c4, 456);
-OFFSET_ASSERT(fldCaptureRender_t, unk1cc, 464);
+OFFSET_ASSERT(fldCaptureRender_t, flags, 464);
+OFFSET_ASSERT(fldCaptureRender_t, unk1d2, 466);
 OFFSET_ASSERT(fldCaptureRender_t, isActive, 468);
 OFFSET_ASSERT(fldCaptureRender_t, unk1d5, 469);
 OFFSET_ASSERT(fldCaptureRender_t, unk1d4, 472);

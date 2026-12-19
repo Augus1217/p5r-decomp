@@ -18,14 +18,14 @@ public:
     virtual s64 CallWithRefHeld();
     virtual s64 DevReturnZero4();
     virtual ~ShaderMaterialContainerDX11Impl();
-    virtual s64 QueryResource(unsigned long a0);
-    virtual s64 QueryResource(unsigned long a0) const;
+    virtual s64 QueryResource(u64 a0);
+    virtual s64 QueryResource(u64 a0) const;
     virtual void OnReset();
     virtual s64 DevReturnZero5();
     virtual s64 DevReturnZero6();
     virtual u64 *CreatePass();
     virtual s64 Lookup(needleKey *a0);
-    virtual s64 Load(needleContextTable **a0, unsigned int a1);
+    virtual s64 Load(needleContextTable **a0, u32 a1);
     virtual void Resolve(needleSlotRef *a0, needleAccessKey *a1, needleResult *a2);
 };
 } } }
@@ -110,7 +110,7 @@ typedef struct needleContextTable_tag
     s64 tableLimit; ///< 0xA0
     u8 unka8[536]; ///< 0xA8
     s64 slotMask; ///< 0x2C0
-    u8 unk2c8[4104]; ///< 0x2C8
+    s64 slotValues[513]; ///< 0x2C8
     s64 pSlotData; ///< 0x12D0
     s64 pSlotInfo; ///< 0x12D8
     s64 pSlotDesc; ///< 0x12E0
@@ -130,7 +130,7 @@ OFFSET_ASSERT(needleContextTable, tableOffset, 152);
 OFFSET_ASSERT(needleContextTable, tableLimit, 160);
 OFFSET_ASSERT(needleContextTable, unka8, 168);
 OFFSET_ASSERT(needleContextTable, slotMask, 704);
-OFFSET_ASSERT(needleContextTable, unk2c8, 712);
+OFFSET_ASSERT(needleContextTable, slotValues, 712);
 OFFSET_ASSERT(needleContextTable, pSlotData, 4816);
 OFFSET_ASSERT(needleContextTable, pSlotInfo, 4824);
 OFFSET_ASSERT(needleContextTable, pSlotDesc, 4832);
@@ -150,4 +150,4 @@ SIZE_ASSERT(needleResult, 16);
 OFFSET_ASSERT(needleResult, status, 0);
 OFFSET_ASSERT(needleResult, code_, 8);
 
-namespace hh { namespace needle { s64 ConstantBufferSync(needleConstantBufferSet *set, needleBufferFactoryDevice *device, unsigned int slot, int enable); } }
+namespace hh { namespace needle { s64 ConstantBufferSync(needleConstantBufferSet *set, needleBufferFactoryDevice *device, u32 slot, s32 enable); } }

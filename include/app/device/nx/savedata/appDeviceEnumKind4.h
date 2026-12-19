@@ -74,8 +74,8 @@ public:
     virtual s64 dtor_del();
     virtual s64 ClearEntries();
     virtual s32 GetCount();
-    virtual s64 GetEntry(int a0);
-    virtual s64 FindEntry(unsigned int a0);
+    virtual s64 GetEntry(s32 a0);
+    virtual s64 FindEntry(u32 a0);
     appDeviceEnumKind4();
     ~appDeviceEnumKind4();
 };
@@ -143,14 +143,6 @@ OFFSET_ASSERT(appDeviceEnumKind4, m_pItemNinth, 400);
 OFFSET_ASSERT(appDeviceEnumKind4, m_unk198, 408);
 OFFSET_ASSERT(appDeviceEnumKind4, m_unk19c, 412);
 
-class appSaveSwapRecord
-{
-public:
-    // layout unknown: no IDB struct
-    bool Write();
-    s64 Swap();
-};
-
 /// Size 0x18.
 class gameDeviceSaveCmd
 {
@@ -160,12 +152,12 @@ public:
     u8 m_unk14[4]; ///< 0x14
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(long a0, unsigned long a1);
+    virtual s64 SetBuffer(s64 a0, u64 a1);
     virtual s64 GetValue();
     virtual s64 GetBlockSize();
     virtual bool Process();
     virtual bool Write();
-    virtual s64 Swap();
+    virtual bool Swap();
 };
 SIZE_ASSERT(gameDeviceSaveCmd, 24);
 OFFSET_ASSERT(gameDeviceSaveCmd, m_pData, 8);

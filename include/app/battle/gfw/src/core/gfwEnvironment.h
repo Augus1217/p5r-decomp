@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldMisc.h"
 
 /// Size 0x2E0.
 typedef struct btlBattleStatusAnimState_tag
@@ -138,11 +139,19 @@ class Environment
 public:
     s64 m_pVtbl; ///< 0x0
     s64 m_pState; ///< 0x8
-    u8 m_unk10[112]; ///< 0x10
+    u8 m_unk10[8]; ///< 0x10
+    gfdRGBAFloat field_18; ///< 0x18
+    gfdRGBAFloat field_28; ///< 0x28
+    gfdRGBAFloat m_ColorC; ///< 0x38
+    u8 m_unk48[56]; ///< 0x48
     s32 m_CellX; ///< 0x80
     s32 m_CellY; ///< 0x84
     s32 m_CellZ; ///< 0x88
-    u8 m_unk8c[372]; ///< 0x8C
+    u8 m_unk8c[268]; ///< 0x8C
+    gfdRGBAFloat m_ColorD; ///< 0x198
+    gfdRGBAFloat m_ColorE; ///< 0x1A8
+    gfdRGBAFloat m_ColorF; ///< 0x1B8
+    u8 m_unk1c8[56]; ///< 0x1C8
     s32 m_GridX; ///< 0x200
     s32 m_GridY; ///< 0x204
     s32 m_GridZ; ///< 0x208
@@ -538,7 +547,7 @@ public:
     f32 m_vignetteTimer; ///< 0x9E4
     f32 m_vignetteLast; ///< 0x9E8
     f32 m_vignetteSaved; ///< 0x9EC
-    u8 m_unk9f0[4]; ///< 0x9F0
+    f32 m_Level; ///< 0x9F0
     f32 m_Pri; ///< 0x9F4
     f32 m_Key; ///< 0x9F8
     f32 m_MaskValue; ///< 0x9FC
@@ -671,17 +680,25 @@ public:
 
     void Apply();
     void RestoreEPLLight();
-    void Update(float deltaTime);
+    void Update(f32 deltaTime);
 };
 }
 SIZE_ASSERT(gfw::Environment, 22184);
 OFFSET_ASSERT(gfw::Environment, m_pVtbl, 0);
 OFFSET_ASSERT(gfw::Environment, m_pState, 8);
 OFFSET_ASSERT(gfw::Environment, m_unk10, 16);
+OFFSET_ASSERT(gfw::Environment, field_18, 24);
+OFFSET_ASSERT(gfw::Environment, field_28, 40);
+OFFSET_ASSERT(gfw::Environment, m_ColorC, 56);
+OFFSET_ASSERT(gfw::Environment, m_unk48, 72);
 OFFSET_ASSERT(gfw::Environment, m_CellX, 128);
 OFFSET_ASSERT(gfw::Environment, m_CellY, 132);
 OFFSET_ASSERT(gfw::Environment, m_CellZ, 136);
 OFFSET_ASSERT(gfw::Environment, m_unk8c, 140);
+OFFSET_ASSERT(gfw::Environment, m_ColorD, 408);
+OFFSET_ASSERT(gfw::Environment, m_ColorE, 424);
+OFFSET_ASSERT(gfw::Environment, m_ColorF, 440);
+OFFSET_ASSERT(gfw::Environment, m_unk1c8, 456);
 OFFSET_ASSERT(gfw::Environment, m_GridX, 512);
 OFFSET_ASSERT(gfw::Environment, m_GridY, 516);
 OFFSET_ASSERT(gfw::Environment, m_GridZ, 520);
@@ -1077,7 +1094,7 @@ OFFSET_ASSERT(gfw::Environment, m_vignetteFlag, 2528);
 OFFSET_ASSERT(gfw::Environment, m_vignetteTimer, 2532);
 OFFSET_ASSERT(gfw::Environment, m_vignetteLast, 2536);
 OFFSET_ASSERT(gfw::Environment, m_vignetteSaved, 2540);
-OFFSET_ASSERT(gfw::Environment, m_unk9f0, 2544);
+OFFSET_ASSERT(gfw::Environment, m_Level, 2544);
 OFFSET_ASSERT(gfw::Environment, m_Pri, 2548);
 OFFSET_ASSERT(gfw::Environment, m_Key, 2552);
 OFFSET_ASSERT(gfw::Environment, m_MaskValue, 2556);

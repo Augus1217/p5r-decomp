@@ -26,7 +26,7 @@ public:
     s64 CreateNexMatchDestroySessionJob();
     void *DestroyNexMatchDestroySessionJob(void *job);
     s64 CreateNexMatchUpdateSessionSettingJob();
-    s64 Create(unsigned long a0);
+    s64 Create(u64 a0);
     static s64 Cleanup(nn::pia::ModuleType a0);
     s64 GetHeap(nn::pia::ModuleType a0);
     u64 GetHeap();

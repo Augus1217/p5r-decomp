@@ -117,15 +117,15 @@ iitem_s *mesAssistGetSpriteSecond(s32 a1);
 s64 mesAssistGetEntry(s64 a1);
 s32 mesSyncSpriteMessageAssist(void);
 void mesSetDataMessageAssist(void *pData);
-s64 mesAssistRequest(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
-s64 mesAssistRequestSimple(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 mesAssistRequest(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
+s64 mesAssistRequestSimple(s64 a1, s64 a2, s64 a3, s64 a4);
 s32 mesChkStateMessageAssist(void);
 s32 mesChkStateMessageAssistEx(s32 speakerID, s32 Index);
 void mesResetMessageAssist(void);
 s64 mesAssistListResetSprite_NOTACTIVE(ilist_s **a1);
 void mesStopMessageAssist(void);
-s64 itfMsgFindAssistIndex(s64 a1, s64 a1_);
-s64 itfMsgGetAssistId(s64 a1);
+s32 itfMsgFindAssistIndex(s64 a1, s64 a2);
+s32 itfMsgGetAssistId(s64 a1);
 #ifdef __cplusplus
 }
 #endif

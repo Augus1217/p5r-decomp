@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0x20.
 class btlActionList_tag
@@ -26,7 +27,9 @@ typedef struct btlAuthenticCommandPanelPlacement_tag
     u8 unk0[7668]; ///< 0x0
     f32 posX; ///< 0x1DF4
     f32 posY; ///< 0x1DF8
-    u8 unk1dfc[40]; ///< 0x1DFC
+    u8 unk1dfc[16]; ///< 0x1DFC
+    s32 rotateParam; ///< 0x1E0C
+    u8 unk1e10[20]; ///< 0x1E10
     f32 rotation; ///< 0x1E24
 } btlAuthenticCommandPanelPlacement;
 SIZE_ASSERT(btlAuthenticCommandPanelPlacement, 7720);
@@ -34,6 +37,8 @@ OFFSET_ASSERT(btlAuthenticCommandPanelPlacement, unk0, 0);
 OFFSET_ASSERT(btlAuthenticCommandPanelPlacement, posX, 7668);
 OFFSET_ASSERT(btlAuthenticCommandPanelPlacement, posY, 7672);
 OFFSET_ASSERT(btlAuthenticCommandPanelPlacement, unk1dfc, 7676);
+OFFSET_ASSERT(btlAuthenticCommandPanelPlacement, rotateParam, 7692);
+OFFSET_ASSERT(btlAuthenticCommandPanelPlacement, unk1e10, 7696);
 OFFSET_ASSERT(btlAuthenticCommandPanelPlacement, rotation, 7716);
 
 /// Size 0x10.
@@ -88,7 +93,10 @@ typedef struct btlCommandRequest_tag
     u8 unk88[80]; ///< 0x88
     gfw::SmartPointerBase_10_t *spResult; ///< 0xD8
     void *pPanelRef; ///< 0xE0
-    u8 unke8[388]; ///< 0xE8
+    u8 unke8[32]; ///< 0xE8
+    btlSmartPointerNode spScreen; ///< 0x108
+    btlSmartPointerNode spCalcScreen; ///< 0x128
+    u8 unk148[292]; ///< 0x148
     u8 pad_26c[4]; ///< 0x26C
     s64 flags; ///< 0x270
     s32 unk274; ///< 0x278
@@ -105,6 +113,9 @@ OFFSET_ASSERT(btlCommandRequest, unk88, 136);
 OFFSET_ASSERT(btlCommandRequest, spResult, 216);
 OFFSET_ASSERT(btlCommandRequest, pPanelRef, 224);
 OFFSET_ASSERT(btlCommandRequest, unke8, 232);
+OFFSET_ASSERT(btlCommandRequest, spScreen, 264);
+OFFSET_ASSERT(btlCommandRequest, spCalcScreen, 296);
+OFFSET_ASSERT(btlCommandRequest, unk148, 328);
 OFFSET_ASSERT(btlCommandRequest, flags, 624);
 OFFSET_ASSERT(btlCommandRequest, unk274, 632);
 

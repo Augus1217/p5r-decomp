@@ -160,10 +160,10 @@ SIZE_ASSERT(gameDartsRankRef, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclDartsBatonTouchStart(s64 a1, s64 a1_);
+s64 fclDartsBatonTouchStart(s64 a1, s64 a2);
 s64 fclDartsBatonTouchUpdate(gfdTask *a0, long double a1);
 s64 fclScript_START_DARTS_BATONTOUCH(void);
-s64 fclDartsBatonTouchUpdateTweens(s64 a1, f64 a1_);
+s64 fclDartsBatonTouchUpdateTweens(s64 a1, f64 a2);
 s64 fclDartsRankDraw(s64 a0, fclDartsRankDrawState *a1);
 #ifdef __cplusplus
 }

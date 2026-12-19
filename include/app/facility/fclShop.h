@@ -177,7 +177,7 @@ OFFSET_ASSERT(fclShopSelectNode, fnFree, 24);
 /// Size 0x1C8.
 typedef struct fclShopSelectNumWork_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s64 handleId; ///< 0x0
     void *pBinding; ///< 0x8
     u8 unk10[17]; ///< 0x10
     s8 isActive; ///< 0x21
@@ -188,7 +188,7 @@ typedef struct fclShopSelectNumWork_tag
     s64 index; ///< 0x1C0
 } fclShopSelectNumWork;
 SIZE_ASSERT(fclShopSelectNumWork, 456);
-OFFSET_ASSERT(fclShopSelectNumWork, unk0, 0);
+OFFSET_ASSERT(fclShopSelectNumWork, handleId, 0);
 OFFSET_ASSERT(fclShopSelectNumWork, pBinding, 8);
 OFFSET_ASSERT(fclShopSelectNumWork, unk10, 16);
 OFFSET_ASSERT(fclShopSelectNumWork, isActive, 33);
@@ -240,7 +240,7 @@ typedef struct fclShopSelectTaskWork_tag
     u8 unk30[240]; ///< 0x30
     fclShopSelectBindingSlot *pSlots; ///< 0x120
     s64 slotNum; ///< 0x128
-    u8 unk130[8]; ///< 0x130
+    s64 handleId; ///< 0x130
     fclShopSelectArrayAllocator *pAllocator; ///< 0x138
     u8 unk140[216]; ///< 0x140
     s32 state; ///< 0x218
@@ -258,7 +258,7 @@ OFFSET_ASSERT(fclShopSelectTaskWork, pRefs, 40);
 OFFSET_ASSERT(fclShopSelectTaskWork, unk30, 48);
 OFFSET_ASSERT(fclShopSelectTaskWork, pSlots, 288);
 OFFSET_ASSERT(fclShopSelectTaskWork, slotNum, 296);
-OFFSET_ASSERT(fclShopSelectTaskWork, unk130, 304);
+OFFSET_ASSERT(fclShopSelectTaskWork, handleId, 304);
 OFFSET_ASSERT(fclShopSelectTaskWork, pAllocator, 312);
 OFFSET_ASSERT(fclShopSelectTaskWork, unk140, 320);
 OFFSET_ASSERT(fclShopSelectTaskWork, state, 536);
@@ -276,7 +276,7 @@ s64 fclWeaponTopTagSetScale(fclWeaponTopTag *a0, f32 a1);
 u32 *fclShopSelectBuyInit(fclShopSelectBuyWork *a0, _fclShopBaseWork_t *a1);
 u32 *fclShopSelectSellInit(fclShopSelectSellWork *a0, _fclShopBaseWork_t *a1);
 u32 *fclShopSelectLayoutInit(u32 *a0, _fclShopBaseWork_t *a1);
-s64 fclShopListCursorUpdate(fclShopListCursor *a0);
+s32 fclShopListCursorUpdate(fclShopListCursor *a0);
 u32 *fclShopSelectListInit(u32 *a0, _fclShopBaseWork_t *a1);
 s64 fclShopSelectNumCursorGuideInit(fclShopSelectNumWork *a0, _fclShopBaseWork_t *a1);
 u32 *fclShopSelectConfirmInit(fclShopSelectConfirmWork *a0);

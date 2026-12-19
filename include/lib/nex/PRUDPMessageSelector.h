@@ -21,8 +21,8 @@ public:
     s64 CalcSignature(nn::nex::Packet *a0, nn::nex::PRUDPMessageInterface::SignatureMethod a1, nn::nex::Key const*a2, nn::nex::Stream::Type a3, nn::nex::TransportSignatureGenerator *a4, nn::nex::SignatureBytes const*a5, nn::nex::SignatureBytes &a6);
     s64 DecideSignatureMethod(nn::nex::Packet const*a0, nn::nex::Stream::Type a1, bool a2);
     s64 CalcExpectedSignature(nn::nex::Packet const*a0, nn::nex::PRUDPMessageInterface::SignatureMethod a1, nn::nex::Key const*a2, nn::nex::TransportSignatureGenerator *a3, nn::nex::SignatureBytes const*a4, nn::nex::SignatureBytes &a5);
-    s64 Unpack(nn::nex::ByteStream *a0, nn::nex::PacketIn *a1, unsigned long *a2);
-    s64 FastUnpack(nn::nex::ByteStream *a0, nn::nex::PacketIn *a1, unsigned long *a2);
+    s64 Unpack(nn::nex::ByteStream *a0, nn::nex::PacketIn *a1, u64 *a2);
+    s64 FastUnpack(nn::nex::ByteStream *a0, nn::nex::PacketIn *a1, u64 *a2);
     s64 Pack(nn::nex::PacketOut *a0, nn::nex::ByteStream *a1);
 };
 } }

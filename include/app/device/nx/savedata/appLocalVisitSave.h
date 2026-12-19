@@ -7,17 +7,17 @@
 class appLocalVisitSave
 {
 public:
-    s64 m_pData; ///< 0x8
+    u32 *m_pData; ///< 0x8
     s32 m_Count; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
     virtual s64 ResetTarget();
-    virtual s64 Init(long a0, unsigned long a1);
+    virtual s64 Init(s64 a0, u64 a1);
     virtual s64 GetValue();
     virtual s64 GetSize();
     virtual bool Save();
     virtual bool Load();
-    virtual u32 *ByteSwap();
+    virtual bool ByteSwap();
 };
 SIZE_ASSERT(appLocalVisitSave, 24);
 OFFSET_ASSERT(appLocalVisitSave, m_pData, 8);

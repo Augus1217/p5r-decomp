@@ -73,9 +73,9 @@ s64 fldEmyBaseCheckSearchFsmState(void *a1);
 #endif
 s64 fldEmyMiscCheckAttackHitWindow(s64 a1);
 #ifdef __cplusplus
-s64 fldEmyBaseReleaseUnitTask(fldEmyBaseStateUnit *a1, char a1_);
+s64 fldEmyBaseReleaseUnitTask(fldEmyBaseStateUnit *a1, char a2);
 #else
-s64 fldEmyBaseReleaseUnitTask(void *a1, char a1_);
+s64 fldEmyBaseReleaseUnitTask(void *a1, char a2);
 #endif
 s64 fldEmyMiscCheckBaseState(s64 a1);
 #ifdef __cplusplus
@@ -88,7 +88,7 @@ s64 fldEnemyChaseRoute(fldEnemyChaseWork *a0, f32 a1);
 s64 fldEmyMiscEndApproach(s64 a1);
 s64 fldEmyBaseGetUnitTransState(fldEnemyTransUnit *a0);
 s64 fldEmyDeathSeStart(gfdTask *a1);
-s64 fldEmyDeathSeUpdate(gfdTask *a1, f32 a1_);
+s64 fldEmyDeathSeUpdate(gfdTask *a1, f32 a2);
 s64 fldEmyDeathSeFree(gfdTask *a0);
 _VmathQuat *fldLocalSetFlagPosition(_VmathQuat *result, char a1);
 #ifdef __cplusplus

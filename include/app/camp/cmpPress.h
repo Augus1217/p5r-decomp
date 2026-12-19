@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/camp/cmpDrawBuffers.h"
+#include "app/graphics/sprite/sprMainButton.h"
 
 /// Size 0x20.
 typedef struct cmpPressAnyInputSlot_tag
@@ -45,7 +47,7 @@ typedef struct cmpPressAnyWork_tag
     s64 pRefCounted; ///< 0x730
     cmpPressAnyRefList *pRefList; ///< 0x738
     s64 refNum; ///< 0x740
-    u8 unk748[8]; ///< 0x748
+    s64 trackedRef; ///< 0x748
     cmpPressAnyInputSource *pInputSource; ///< 0x750
 } cmpPressAnyWork;
 SIZE_ASSERT(cmpPressAnyWork, 1880);
@@ -53,28 +55,28 @@ OFFSET_ASSERT(cmpPressAnyWork, unk0, 0);
 OFFSET_ASSERT(cmpPressAnyWork, pRefCounted, 1840);
 OFFSET_ASSERT(cmpPressAnyWork, pRefList, 1848);
 OFFSET_ASSERT(cmpPressAnyWork, refNum, 1856);
-OFFSET_ASSERT(cmpPressAnyWork, unk748, 1864);
+OFFSET_ASSERT(cmpPressAnyWork, trackedRef, 1864);
 OFFSET_ASSERT(cmpPressAnyWork, pInputSource, 1872);
 
 /// Size 0x30.
 typedef struct fldPressAnyFadeState_tag
 {
-    u8 unk0[2]; ///< 0x0
+    u16 flags; ///< 0x0
     s16 index; ///< 0x2
     u8 unk4[4]; ///< 0x4
     s64 pAnimTable; ///< 0x8
     s64 pMesh; ///< 0x10
-    u8 unk18[20]; ///< 0x18
+    s16 animIds[10]; ///< 0x18
     s16 count; ///< 0x2C
     s16 maxCount; ///< 0x2E
 } fldPressAnyFadeState;
 SIZE_ASSERT(fldPressAnyFadeState, 48);
-OFFSET_ASSERT(fldPressAnyFadeState, unk0, 0);
+OFFSET_ASSERT(fldPressAnyFadeState, flags, 0);
 OFFSET_ASSERT(fldPressAnyFadeState, index, 2);
 OFFSET_ASSERT(fldPressAnyFadeState, unk4, 4);
 OFFSET_ASSERT(fldPressAnyFadeState, pAnimTable, 8);
 OFFSET_ASSERT(fldPressAnyFadeState, pMesh, 16);
-OFFSET_ASSERT(fldPressAnyFadeState, unk18, 24);
+OFFSET_ASSERT(fldPressAnyFadeState, animIds, 24);
 OFFSET_ASSERT(fldPressAnyFadeState, count, 44);
 OFFSET_ASSERT(fldPressAnyFadeState, maxCount, 46);
 
@@ -100,9 +102,12 @@ typedef struct fldPressAnyPanelArray_tag
     s64 pSlotH; ///< 0x98
     s64 pSlotI; ///< 0xA0
     s64 pObject; ///< 0xA8
-    u8 unkb0[120]; ///< 0xB0
+    cmpUiAnimObjectState *pCursorAnim; ///< 0xB0
+    u8 unkb8[8]; ///< 0xB8
+    cmpUiAnimObjectState *pSlotAnims[13]; ///< 0xC0
     s64 pFlags; ///< 0x128
-    u8 unk130[6]; ///< 0x130
+    s32 animFlags; ///< 0x130
+    u16 stepMode; ///< 0x134
     s16 stepIdx; ///< 0x136
     s16 isOpen; ///< 0x138
     u8 unk13a[6]; ///< 0x13A
@@ -121,7 +126,10 @@ typedef struct fldPressAnyPanelArray_tag
     s32 optFlags; ///< 0x4F0
     u8 unk4f4[4]; ///< 0x4F4
     s64 pEnv; ///< 0x4F8
-    u8 unk500[544]; ///< 0x500
+    u8 unk500[472]; ///< 0x500
+    fldButtonDrawState btnDrawStateA; ///< 0x6D8
+    fldButtonDrawState btnDrawStateB; ///< 0x6F8
+    u8 unk718[8]; ///< 0x718
     gfdTexture *pTexture; ///< 0x720
     s64 pSoundPlayer; ///< 0x728
 } fldPressAnyPanelArray;
@@ -145,9 +153,12 @@ OFFSET_ASSERT(fldPressAnyPanelArray, pSlotG, 144);
 OFFSET_ASSERT(fldPressAnyPanelArray, pSlotH, 152);
 OFFSET_ASSERT(fldPressAnyPanelArray, pSlotI, 160);
 OFFSET_ASSERT(fldPressAnyPanelArray, pObject, 168);
-OFFSET_ASSERT(fldPressAnyPanelArray, unkb0, 176);
+OFFSET_ASSERT(fldPressAnyPanelArray, pCursorAnim, 176);
+OFFSET_ASSERT(fldPressAnyPanelArray, unkb8, 184);
+OFFSET_ASSERT(fldPressAnyPanelArray, pSlotAnims, 192);
 OFFSET_ASSERT(fldPressAnyPanelArray, pFlags, 296);
-OFFSET_ASSERT(fldPressAnyPanelArray, unk130, 304);
+OFFSET_ASSERT(fldPressAnyPanelArray, animFlags, 304);
+OFFSET_ASSERT(fldPressAnyPanelArray, stepMode, 308);
 OFFSET_ASSERT(fldPressAnyPanelArray, stepIdx, 310);
 OFFSET_ASSERT(fldPressAnyPanelArray, isOpen, 312);
 OFFSET_ASSERT(fldPressAnyPanelArray, unk13a, 314);
@@ -167,6 +178,9 @@ OFFSET_ASSERT(fldPressAnyPanelArray, optFlags, 1264);
 OFFSET_ASSERT(fldPressAnyPanelArray, unk4f4, 1268);
 OFFSET_ASSERT(fldPressAnyPanelArray, pEnv, 1272);
 OFFSET_ASSERT(fldPressAnyPanelArray, unk500, 1280);
+OFFSET_ASSERT(fldPressAnyPanelArray, btnDrawStateA, 1752);
+OFFSET_ASSERT(fldPressAnyPanelArray, btnDrawStateB, 1784);
+OFFSET_ASSERT(fldPressAnyPanelArray, unk718, 1816);
 OFFSET_ASSERT(fldPressAnyPanelArray, pTexture, 1824);
 OFFSET_ASSERT(fldPressAnyPanelArray, pSoundPlayer, 1832);
 
@@ -270,7 +284,10 @@ typedef struct fldPressAnyPanelSet_tag
     s32 unk4f0; ///< 0x4F0
     u8 unk4f4[4]; ///< 0x4F4
     s64 unk4f8; ///< 0x4F8
-    u8 unk500[544]; ///< 0x500
+    u8 unk500[472]; ///< 0x500
+    fldButtonDrawState buttonDrawStateA; ///< 0x6D8
+    fldButtonDrawState buttonDrawStateB; ///< 0x6F8
+    u8 unk718[8]; ///< 0x718
     s64 unk720; ///< 0x720
     s64 unk728; ///< 0x728
 } fldPressAnyPanelSet;
@@ -373,8 +390,23 @@ OFFSET_ASSERT(fldPressAnyPanelSet, unk4f0, 1264);
 OFFSET_ASSERT(fldPressAnyPanelSet, unk4f4, 1268);
 OFFSET_ASSERT(fldPressAnyPanelSet, unk4f8, 1272);
 OFFSET_ASSERT(fldPressAnyPanelSet, unk500, 1280);
+OFFSET_ASSERT(fldPressAnyPanelSet, buttonDrawStateA, 1752);
+OFFSET_ASSERT(fldPressAnyPanelSet, buttonDrawStateB, 1784);
+OFFSET_ASSERT(fldPressAnyPanelSet, unk718, 1816);
 OFFSET_ASSERT(fldPressAnyPanelSet, unk720, 1824);
 OFFSET_ASSERT(fldPressAnyPanelSet, unk728, 1832);
+
+/// Size 0x18.
+typedef struct gfdEPLPolygonState_tag
+{
+    u8 elapsed[16]; ///< 0x0
+    f32 angle; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} gfdEPLPolygonState;
+SIZE_ASSERT(gfdEPLPolygonState, 24);
+OFFSET_ASSERT(gfdEPLPolygonState, elapsed, 0);
+OFFSET_ASSERT(gfdEPLPolygonState, angle, 16);
+OFFSET_ASSERT(gfdEPLPolygonState, unk14, 20);
 
 /// Size 0x30.
 typedef struct gfdExportCameraSource_tag
@@ -413,16 +445,26 @@ typedef struct gfdUiAnimDrawWork_tag
     s64 pStateMain; ///< 0xA0
     s64 pEntryRing; ///< 0xA8
     s64 pStateSub; ///< 0xB0
-    u8 unkb8[40]; ///< 0xB8
+    u8 unkb8[8]; ///< 0xB8
+    cmpPanelSearchObjAnimEntry *entryList[4]; ///< 0xC0
     s64 pStampFirst; ///< 0xE0
     s64 pStampSecond; ///< 0xE8
     u8 unkf0[1040]; ///< 0xF0
     f32 posX; ///< 0x500
     f32 posY; ///< 0x504
-    u8 unk508[416]; ///< 0x508
+    u8 unk508[8]; ///< 0x508
+    gfdEPLPolygonState polygonState; ///< 0x510
+    u8 unk528[8]; ///< 0x528
+    cmpDrawQuadParamSet quadParamA; ///< 0x530
+    u8 unk5c8[36]; ///< 0x5C8
+    cmpDrawQuadParamSet quadParamB; ///< 0x5EC
+    u8 unk684[36]; ///< 0x684
     s64 pSprite; ///< 0x6A8
     void *pSpriteList; ///< 0x6B0
-    u8 unk6b8[104]; ///< 0x6B8
+    u8 unk6b8[32]; ///< 0x6B8
+    appScaleSource scaleSrcA; ///< 0x6D8
+    appScaleSource scaleSrcB; ///< 0x6F8
+    u8 unk718[8]; ///< 0x718
     s64 pTexture; ///< 0x720
     u8 unk728[16]; ///< 0x728
     gfdUiAnimDrawSlot *pSlot; ///< 0x738
@@ -446,15 +488,25 @@ OFFSET_ASSERT(gfdUiAnimDrawWork, pStateMain, 160);
 OFFSET_ASSERT(gfdUiAnimDrawWork, pEntryRing, 168);
 OFFSET_ASSERT(gfdUiAnimDrawWork, pStateSub, 176);
 OFFSET_ASSERT(gfdUiAnimDrawWork, unkb8, 184);
+OFFSET_ASSERT(gfdUiAnimDrawWork, entryList, 192);
 OFFSET_ASSERT(gfdUiAnimDrawWork, pStampFirst, 224);
 OFFSET_ASSERT(gfdUiAnimDrawWork, pStampSecond, 232);
 OFFSET_ASSERT(gfdUiAnimDrawWork, unkf0, 240);
 OFFSET_ASSERT(gfdUiAnimDrawWork, posX, 1280);
 OFFSET_ASSERT(gfdUiAnimDrawWork, posY, 1284);
 OFFSET_ASSERT(gfdUiAnimDrawWork, unk508, 1288);
+OFFSET_ASSERT(gfdUiAnimDrawWork, polygonState, 1296);
+OFFSET_ASSERT(gfdUiAnimDrawWork, unk528, 1320);
+OFFSET_ASSERT(gfdUiAnimDrawWork, quadParamA, 1328);
+OFFSET_ASSERT(gfdUiAnimDrawWork, unk5c8, 1480);
+OFFSET_ASSERT(gfdUiAnimDrawWork, quadParamB, 1516);
+OFFSET_ASSERT(gfdUiAnimDrawWork, unk684, 1668);
 OFFSET_ASSERT(gfdUiAnimDrawWork, pSprite, 1704);
 OFFSET_ASSERT(gfdUiAnimDrawWork, pSpriteList, 1712);
 OFFSET_ASSERT(gfdUiAnimDrawWork, unk6b8, 1720);
+OFFSET_ASSERT(gfdUiAnimDrawWork, scaleSrcA, 1752);
+OFFSET_ASSERT(gfdUiAnimDrawWork, scaleSrcB, 1784);
+OFFSET_ASSERT(gfdUiAnimDrawWork, unk718, 1816);
 OFFSET_ASSERT(gfdUiAnimDrawWork, pTexture, 1824);
 OFFSET_ASSERT(gfdUiAnimDrawWork, unk728, 1832);
 OFFSET_ASSERT(gfdUiAnimDrawWork, pSlot, 1848);
@@ -466,10 +518,10 @@ extern "C" {
 s64 cmpPressAnyTaskCreate(gfdTask *a0);
 s64 cmpPressAnyTaskUpdate(gfdTask *x0_0, long double a1);
 s64 cmpPanelTaskFree(gfdTask *a0);
-s64 cmpTitleTaskKill(gfdTask *a1);
+s32 cmpTitleTaskKill(gfdTask *a1);
 s64 fldReturnZeroCallback(void);
 s64 cmpPressAnySkipBindingSet(cmpPressAnyWork *a0, s64 a1);
-void cmpPressAnyPanelSetState(fldPressAnyPanelArray *a1, u16 a1_);
+void cmpPressAnyPanelSetState(fldPressAnyPanelArray *a1, u16 a2);
 u32 *cmpPressAnyMenuBindingSet(cmpPressAnyWork *a0);
 s64 fldForwardCall(s64 a1);
 s64 cmpUiAnimDrawQuads(s64 a0, gfdUiAnimDrawWork *a1);
@@ -479,7 +531,7 @@ s64 cmpPressAnyPanelHide(fldPressAnyPanelSet *a0);
 void cmpPressAnyObjectHide(s64 a1);
 void fldPressAnyFadeSetAnim(gfdAnimController *result, s16 a1, s32 a3);
 void cmpPressAnyAnimUpdate(void *a0);
-s64 fldPressAnyFadeUpdate(fldPressAnyFadeState *a0);
+s32 fldPressAnyFadeUpdate(fldPressAnyFadeState *a0);
 void gfdSceneApplyExportCamera(gfdExportCameraSource *a0, f32 *a1);
 u32 *cmpUiAnimBuildQuadList(gfdUiAnimDrawWork *a0);
 void cmpUiAnimSetFade(gfdUiAnimDrawWork *a0, u16 a1, u8 a2, f32 a3, f32 a4);

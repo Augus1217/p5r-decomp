@@ -27,12 +27,12 @@ void gfdEnvironmentSetParam(u32 *a0);
 void gfdEnvironmentPhysicsApplyScene(gfdEnvironmentPhysics *pEnvPhysics);
 void gfdEnvironmentClearColorApplyScene(u32 clearColor);
 s64 gfdEnvironmentAcquireScene(gfdEnvironment *a0);
-gfdEnvironment *gfdEnvironmentLoad(s64 a1, s64 a1_);
+gfdEnvironment *gfdEnvironmentLoad(s64 a1, s64 a2);
 gfdEnvironment *gfdEnvironmentLoadAsyncFromFile(char *pFilename);
 void gfdEnvironmentLoadAsyncFromFileJob(gfdJobWork *pWork);
 bool gfdEnvironmentCheckPrepared(gfdEnvironmentObject *a0);
 char gfdEnvironmentStreamReadInside(gfdStream *pStream, gfdEnvironment *pEnv);
-s64 gfdEnvironmentCopy(s64 a1, s64 a1_);
+s64 gfdEnvironmentCopy(s64 a1, s64 a2);
 f32 gfdFadeNearGet(void);
 f32 gfdFadeFarGet(void);
 #ifdef __cplusplus

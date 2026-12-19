@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2.h"
+#include "app/battle/btlAction_2_types.h"
 
 /// Size 0x16F0.
 typedef struct resrcSoundActor_tag
@@ -65,7 +65,8 @@ OFFSET_ASSERT(resrcSoundBgEnvPlayer, pSndPlayer, 128);
 /// Size 0x48.
 typedef struct resrcSoundBgEnvPoint_tag
 {
-    u8 unk0[16]; ///< 0x0
+    u8 flags; ///< 0x0
+    u8 unk1[15]; ///< 0x1
     f32 posX; ///< 0x10
     f32 posY; ///< 0x14
     f32 posZ; ///< 0x18
@@ -82,7 +83,8 @@ typedef struct resrcSoundBgEnvPoint_tag
     u8 pad_45[3]; ///< 0x45
 } resrcSoundBgEnvPoint;
 SIZE_ASSERT(resrcSoundBgEnvPoint, 72);
-OFFSET_ASSERT(resrcSoundBgEnvPoint, unk0, 0);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, flags, 0);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, unk1, 1);
 OFFSET_ASSERT(resrcSoundBgEnvPoint, posX, 16);
 OFFSET_ASSERT(resrcSoundBgEnvPoint, posY, 20);
 OFFSET_ASSERT(resrcSoundBgEnvPoint, posZ, 24);
@@ -111,12 +113,14 @@ OFFSET_ASSERT(resrcSoundEnv2, pOwner, 72);
 typedef struct resrcSoundEnvField_tag
 {
     resrcSoundNpcModel *field_0; ///< 0x0
-    u8 unk8[3168]; ///< 0x8
+    resrcSoundNpcModel *field_8; ///< 0x8
+    u8 unk10[3160]; ///< 0x10
     s64 pPartsList; ///< 0xC68
 } resrcSoundEnvField;
 SIZE_ASSERT(resrcSoundEnvField, 3184);
 OFFSET_ASSERT(resrcSoundEnvField, field_0, 0);
-OFFSET_ASSERT(resrcSoundEnvField, unk8, 8);
+OFFSET_ASSERT(resrcSoundEnvField, field_8, 8);
+OFFSET_ASSERT(resrcSoundEnvField, unk10, 16);
 OFFSET_ASSERT(resrcSoundEnvField, pPartsList, 3176);
 
 /// Size 0x10.
@@ -269,6 +273,22 @@ SIZE_ASSERT(resrcSoundHold, 600);
 OFFSET_ASSERT(resrcSoundHold, unk0, 0);
 OFFSET_ASSERT(resrcSoundHold, pSndPlayer, 592);
 
+/// Size 0x18.
+typedef struct resrcSoundItemArray_tag
+{
+    u8 unk0[4]; ///< 0x0
+    s32 element; ///< 0x4
+    s32 count; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 buffer; ///< 0x10
+} resrcSoundItemArray;
+SIZE_ASSERT(resrcSoundItemArray, 24);
+OFFSET_ASSERT(resrcSoundItemArray, unk0, 0);
+OFFSET_ASSERT(resrcSoundItemArray, element, 4);
+OFFSET_ASSERT(resrcSoundItemArray, count, 8);
+OFFSET_ASSERT(resrcSoundItemArray, unkc, 12);
+OFFSET_ASSERT(resrcSoundItemArray, buffer, 16);
+
 /// Size 0xC.
 typedef struct resrcSoundListenerPos_tag
 {
@@ -284,12 +304,16 @@ OFFSET_ASSERT(resrcSoundListenerPos, posZ, 8);
 /// Size 0x378.
 typedef struct resrcSoundNpcModel_tag
 {
-    u8 unk0[884]; ///< 0x0
+    u8 unk0[24]; ///< 0x0
+    resrcSoundItemArray *pItems[107]; ///< 0x18
+    u8 unk370[4]; ///< 0x370
     s16 subCount; ///< 0x374
     u8 unk376[2]; ///< 0x376
 } resrcSoundNpcModel;
 SIZE_ASSERT(resrcSoundNpcModel, 888);
 OFFSET_ASSERT(resrcSoundNpcModel, unk0, 0);
+OFFSET_ASSERT(resrcSoundNpcModel, pItems, 24);
+OFFSET_ASSERT(resrcSoundNpcModel, unk370, 880);
 OFFSET_ASSERT(resrcSoundNpcModel, subCount, 884);
 OFFSET_ASSERT(resrcSoundNpcModel, unk376, 886);
 
@@ -308,7 +332,7 @@ extern "C" {
 #endif
 s32 resrcSoundGetPartyMotionSeBankID(s32 searchid);
 char resrcSoundFreePartyMotionSeBankID(s32 bankid);
-s64 resrcSoundGetEnemyMotionSeBankID(s64 a1, s64 a1_);
+s32 resrcSoundGetEnemyMotionSeBankID(s64 a1, s64 a2);
 s64 resrcSoundSlotAddRef(s64 a1);
 s32 resrcSoundFreeEnemyMotionSeBankId(s32 bankId);
 void resrcSoundCreatePlayer(appResrcUnit *pRes, s32 playerID, s32 type, s32 bank);
@@ -338,7 +362,7 @@ void resrcSoundBgEnvPlayUpdate_pntHit(resrcSoundBgEnvPoint *a0, s64 a1, f32 *a2,
 void resrcSoundBgEnvPlayUpdate_lineHit(resrcSoundBgEnvLine *a0, s32 dataIndex, _VmathVector3 *pListenerPos, _VmathVector3 *pListenerDir, char force_stop);
 s64 resrcSoundBgEnvPlayUpdatePlayerHit(resrcSoundBgEnvPlayer *a0, resrcSoundBgEnvPoint *a1, resrcSoundListenerPos *a2, s64 a3, char a4);
 s64 resrcSoundSeStopById(resrcSoundHoldStop *a0, s32 a1, s32 a2, char *a3, char *a4);
-s64 resrcSoundSePlayById(resrcSoundHoldPlay *a0, s32 a1, s32 a2, char *a3, char *a4);
+s32 resrcSoundSePlayById(resrcSoundHoldPlay *a0, s32 a1, s32 a2, char *a3, char *a4);
 s64 resrcSndBgenvTaskCreate(gfdTask *a0, resrcSoundPlayerRef *a1);
 s64 bgenvUpdate(gfdTask *a0, f32 a1);
 void bgenvShutdown(gfdTask *id);

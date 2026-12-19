@@ -297,6 +297,16 @@ SIZE_ASSERT(itfMesManagerCountWork, 16);
 OFFSET_ASSERT(itfMesManagerCountWork, unk0, 0);
 OFFSET_ASSERT(itfMesManagerCountWork, pResource, 8);
 
+/// Size 0x8.
+typedef struct itfMesManagerFadeState_tag
+{
+    s32 mode; ///< 0x0
+    s32 state; ///< 0x4
+} itfMesManagerFadeState;
+SIZE_ASSERT(itfMesManagerFadeState, 8);
+OFFSET_ASSERT(itfMesManagerFadeState, mode, 0);
+OFFSET_ASSERT(itfMesManagerFadeState, state, 4);
+
 /// Size 0x50.
 typedef struct itfMesManagerFlagWork_tag
 {
@@ -549,11 +559,15 @@ OFFSET_ASSERT(itfMesManagerRequest, resultCode, 1492);
 /// Size 0x1C.
 typedef struct itfMesManagerResource_tag
 {
-    u8 unk0[24]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    itfMesManagerFadeState fadeStates[2]; ///< 0x4
+    u8 unk14[4]; ///< 0x14
     s32 num; ///< 0x18
 } itfMesManagerResource;
 SIZE_ASSERT(itfMesManagerResource, 28);
 OFFSET_ASSERT(itfMesManagerResource, unk0, 0);
+OFFSET_ASSERT(itfMesManagerResource, fadeStates, 4);
+OFFSET_ASSERT(itfMesManagerResource, unk14, 20);
 OFFSET_ASSERT(itfMesManagerResource, num, 24);
 
 /// Size 0x48.
@@ -733,11 +747,11 @@ OFFSET_ASSERT(itfMsgProcedure_s, unk44, 68);
 extern "C" {
 #endif
 u64 itfMesManagerTaskUpdate(itfMesManagerTaskWork *a0, s32 a1, long double a2);
-s64 itfBacklogDrawDateIcon(s64 a1, s64 a1_, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
-s64 itfMsgDrawOutlinePoly(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
-s64 itfMesManagerDrawMessageFrame(s64 a1, f32 a1_, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
-void itfMesManagerDrawSelectFrame(s32 a1, s32 a1_, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-s64 itfMsgSetSprite(sprWork_s *a1, s32 a1_, s32 a3, u32 a4, char a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
+s64 itfBacklogDrawDateIcon(s64 a1, s64 a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
+s64 itfMsgDrawOutlinePoly(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+s64 itfMesManagerDrawMessageFrame(s64 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+void itfMesManagerDrawSelectFrame(s32 a1, s32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
+s64 itfMsgSetSprite(sprWork_s *a1, s32 a2, s32 a3, u32 a4, char a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
 void itfBacklogDrawWindow(s64 a0, itfBacklogDrawWork *a1);
 void itfChatDrawWindow(s64 a0, itfChatDrawState *a1);
 char *itfMesManagerGetOffsetPtr(u32 *pOffset);
@@ -746,7 +760,7 @@ void itfMesManagerSetRef(u32 *a0, s64 *a1);
 u32 *itfMesManagerReleaseRef(itfMesManagerWork *a0);
 s64 itfMesManagerGetListPtr(s64 a1);
 u32 *itfMesManagerReleaseRefs(itfMesManagerRefList *a0);
-s64 itfMesManagerCreateSelectInput(void *a1, s64 a1_);
+s64 itfMesManagerCreateSelectInput(void *a1, s64 a2);
 s64 itfMesManagerUpdateSelectItemQuads(itfMesManagerRequestWork *a0);
 void itfMesManagerUpdateSelectSlotRects(itfMesManagerRequestWork *a0);
 void itfMesManagerSetSelectRect(itfMesManagerSelectDraw *a0, s32 a1, f32 *a2, f32 a3, f32 a4, f32 a5);
@@ -754,19 +768,19 @@ void itfMesManagerUpdateRequestPos(itfMesManagerRequestPosWork *a0, f32 a1, f32 
 void itfMesManagerSetKeyhelpRect(u32 *a0, s32 a1, itfMesManagerQuad *a2, f32 a3, f32 a4);
 s32 itfMesMngMessage(void);
 s64 itfMesManagerBeginWindow(u32 a0, s16 a1, s32 a2);
-s64 itfMesMngRequestMessage(s64 a1, void *a1_, s64 a3);
+s32 itfMesMngRequestMessage(s64 a1, void *a2, s64 a3);
 s32 itfMesMngMessage_SYSTEM(void);
 void itfMesMngMarkBitStat(s32 id, u32 flag);
 void itfMesMngMsgWndCls(s32 msgid);
 void itfMesMngClearBitStat(s32 id, u32 flag);
 s32 itfMesMngMessage_TUTORIAL(void);
-s64 itfMesManagerStartTutorial(u32 a0, itfMesManagerRequest *a1, u32 a2, s32 a3, s32 a4);
+s32 itfMesManagerStartTutorial(u32 a0, itfMesManagerRequest *a1, u32 a2, s32 a3, s32 a4);
 s64 scrCommand_MSG_PERFORMANCE(void);
 s64 scrCommand_MSG_TRIVIA(void);
 s32 itfMesMngMessage_SELECT(void);
 void itfMesManagerSetSelectNo(u32 slot, s32 a1);
 s32 itfMesMngRequestSelect(s32 id, s32 select);
-s64 itfMesManagerFlagUpdate(s64 a1, s64 a1_);
+s64 itfMesManagerFlagUpdate(s64 a1, s64 a2);
 void itfMesMngRequestSelectRelease(s32 id);
 s32 itfMesMngMessage_CAPTION(void);
 s32 itfMesMngMessage_MIND(void);
@@ -804,9 +818,9 @@ void itfMesMngPadModeOff(u32 Mode);
 s32 itfMesMngInitialize(itfMesManager *a0);
 Instance_t *itfMesMngCreateHandle(itfMesBlockHeader *a0);
 char itfMesMngExistID(s32 id);
-s64 itfMesMngResourceGetSize(s64 a1);
+s32 itfMesMngResourceGetSize(s64 a1);
 s64 itfMesMngResourceGetData(s64 a1);
-s64 itfMesManagerGetMessageCount(s64 a1, s64 a1_);
+s32 itfMesManagerGetMessageCount(s64 a1, s64 a2);
 s32 itfGetMessageNo_DATA(itfMesMessageRef *a0);
 void itfMesMngRelease(s32 id);
 void DestructFlow(itfMesFlow *a0);
@@ -823,11 +837,11 @@ void ReadytoMessage(Instance_t *pinst);
 s32 itfMesManagerIsChatVisible(void);
 char itfMesMngChatDrawCheck(void);
 s64 itfMesManagerCreateRequest(s64 a1);
-frFontLineHead *GetFontHandleUnitEx(s64 a1, u32 *a1_, s32 a3, u32 a4, s32 a5, s32 a6, s32 a7, s32 a8, char a9, u8 a10);
-s64 itfMesManagerUpdateRequest(s64 a1, s64 a1_, s64 a3);
+frFontLineHead *GetFontHandleUnitEx(s64 a1, u32 *a2, s32 a3, u32 a4, s32 a5, s32 a6, s32 a7, s32 a8, char a9, u8 a10);
+s64 itfMesManagerUpdateRequest(s64 a1, s64 a2, s64 a3);
 s64 itfMesMngSetMesPosition(s32 slot, s32 x, s32 y);
 u32 itfMesMngGetStat(s32 id);
-s64 itfMesManagerGetStatus(s32 slot);
+s32 itfMesManagerGetStatus(s32 slot);
 void itfMesMngSetVarImmediate(s32 id, s32 index, char *pstr);
 void itfMesMngSetVarINT32Immediate(s32 id, s32 index, s32 value);
 u8 *itfMesMngGetDataPtrImmediate(s32 id, s32 message, s32 page);
@@ -841,7 +855,7 @@ s32 itfMesMngGetStatManager(void);
 void itfMesManagerSetSkip(s64 a0, u32 a1);
 void itfMesManagerSetSkipCurrent(s64 a0);
 u32 itfGetMessageNo(s32 id);
-s64 itfMesManagerGetSlotLineCount(s64 a1);
+s32 itfMesManagerGetSlotLineCount(s64 a1);
 _FRQ *itfMesMngGetMessageFont(s32 id);
 _FRQ *itfMesMngGetSpeakerFont(s32 id);
 _FRQ *itfMesMngGetSelectFont(s32 id);
@@ -852,26 +866,26 @@ _FRQ *itfCreateFontFromIndexEx(f32 x, f32 y, f32 z, u32 rgba, s32 style, s32 col
 _FRQ *itfFontDraw(f32 x, f32 y, f32 z, u32 rgba, s32 style, s32 colno, s32 State, s32 id, s32 message);
 _FRQ *itfFontDrawRotate(f32 x, f32 y, f32 z, u32 rgba, f32 rot, s32 style, s32 colno, s32 State, s32 id, s32 message);
 _FRQ *itfFontDrawOT(f32 x, f32 y, f32 z, u32 rgba, s32 style, s32 colno, s32 State, s32 id, s32 message, shdOt_t *ot);
-s64 itfMessageSpeakerDraw(u32 a1, s32 a1_, u8 a3, char a4, s32 a5, u32 a6, f32 *a7, f32 a8, f32 a9, f32 a10);
-s64 itfMesManagerGetRequest(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6);
-s64 itfMesManagerSetRequestPos(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
+s64 itfMessageSpeakerDraw(u32 a1, s32 a2, u8 a3, char a4, s32 a5, u32 a6, f32 *a7, f32 a8, f32 a9, f32 a10);
+s64 itfMesManagerGetRequest(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
+s64 itfMesManagerSetRequestPos(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
 s64 itfMesManagerExecTag(u32 slot, u32 page, s64 a3, s64 a4);
-s64 itfMesManagerSearchTag(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6);
-s64 itfMesManagerSearchMessageTag(s64 a1, s64 a1_, s64 a3, s64 a4);
+s32 itfMesManagerSearchTag(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
+s32 itfMesManagerSearchMessageTag(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 itfMesManagerTagCallbackTrue(void);
-_FRQ *itfMesManagerCreateFrame(s64 a1, s64 a1_, u32 a3, char a4, u32 a5, u32 a6, s32 a7, void(*a12)(s32 *, u64, s64), f32 s0_0, f32 a10, f32 s2_0, s64 arg0, s64 a13, s64 a11);
-_FRQ *itfMesManagerCreateFrameTagSearch(u32 a1, u32 a1_, u32 a3, char a4, u32 a5, u32 a6, s32 a7, s64 a8, f32 a9, f32 a10, f32 a11);
+_FRQ *itfMesManagerCreateFrame(s64 a1, s64 a2, u32 a3, char a4, u32 a5, u32 a6, s32 a7, void(*a12)(s32 *, u64, s64), f32 s0_0, f32 a10, f32 s2_0, s64 arg0, s64 a13, s64 a11);
+_FRQ *itfMesManagerCreateFrameTagSearch(u32 a1, u32 a2, u32 a3, char a4, u32 a5, u32 a6, s32 a7, s64 a8, f32 a9, f32 a10, f32 a11);
 char itfMessageDraw_TAGSearchCallback(u8 *pMsg, s32 eCode, void *callback_userdata);
 s32 itfMesMngGetStringLength(s32 id, s32 Index, s32 page);
 s32 itfMessageCountLine(s32 id, s32 Index, s32 page);
-s64 itfMesManagerAdvanceMessage(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, f32 a10, f32 a11, f32 a12);
-itfMesManager_EE5360_ret_t *itfMesManagerCreateRequestColor(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f64 a9, f64 a10, f64 a11);
+s64 itfMesManagerAdvanceMessage(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, f32 a10, f32 a11, f32 a12);
+itfMesManager_EE5360_ret_t *itfMesManagerCreateRequestColor(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f64 a9, f64 a10, f64 a11);
 s64 *itfMesManagerCreateFontHandle(itfMesManagerCountWork *a0, u32 a1, u32 a2, u32 a3, u32 a4, f32 a5, f32 a6, f32 a7);
-s64 itfMesManagerCountSelectLine(s64 a1, s64 a1_, s64 a3);
-_FRQ *itfMesManagerCreateMessageRequest(u32 a1, u32 a1_, u32 a3, char a4, u32 a5, u32 a6, s32 a7, f32 a8, f32 a9, f32 a10);
+s64 itfMesManagerCountSelectLine(s64 a1, s64 a2, s64 a3);
+_FRQ *itfMesManagerCreateMessageRequest(u32 a1, u32 a2, u32 a3, char a4, u32 a5, u32 a6, s32 a7, f32 a8, f32 a9, f32 a10);
 s64 itfMesManagerCopyText(s64 a0, s32 a1, void *a2);
-s64 itfMesManagerGetMessageWidth(u32 a1, u8 a1_, s32 a3, char a4, u32 a5, u32 a6, u32 a7, f32 a8, f32 a9, f32 a10);
-_FRQ *itfMesManagerCreateFrameDefault(u32 a1, u32 a1_, u32 a3, char a4, u32 a5, u32 a6, s32 a7, f32 a8, f32 a9, f32 a10);
+s32 itfMesManagerGetMessageWidth(u32 a1, u8 a2, s32 a3, char a4, u32 a5, u32 a6, u32 a7, f32 a8, f32 a9, f32 a10);
+_FRQ *itfMesManagerCreateFrameDefault(u32 a1, u32 a2, u32 a3, char a4, u32 a5, u32 a6, s32 a7, f32 a8, f32 a9, f32 a10);
 void itfCommitVarTable(s32 id);
 s64 j_itfMesManagerSetFontGameData(s64 a1);
 void itfMesManagerReplaceLines(void *a0, void *a1);
@@ -880,7 +894,7 @@ s64 itfMsgChangeFontColor(itfMesManagerPage *a0, s32 a1, s32 a2, char a3);
 s64 itfMsgChangeFontColorVertex(itfMesManagerPage *a0, s32 a1, s32 a2, s32 a3);
 s64 itfMesManagerSetDrawSpeed(s64 slot, s64 speed);
 void itfMesManagerSetSuspend(s64 a0);
-s64 itfMesManagerCanAdvance(s64 slot);
+s32 itfMesManagerCanAdvance(s64 slot);
 void itfMesManagerSetMesLock(void);
 void itfMesManagerClearMesLock(void);
 s64 itfMesManagerClearBacklog(void);
@@ -907,35 +921,35 @@ s32 itfMesMngCloseChatWindow(void);
 s64 scrCommand_CHAT_WND_CLS_WAIT(void);
 s64 scrCommand_CHAT_MSG(void);
 s64 scrCommand_CHAT_SEL(void);
-void itfMesMngSetSpeakerName(s64 a1, s64 a1_, s64 a3);
+void itfMesMngSetSpeakerName(s64 a1, s64 a2, s64 a3);
 void itfMsgChangeFontColorVertexExceptColorTag(_FRQ *pfont, u32 select, u32 lines, u32 selectColor, u32 notSelectColor);
 long double fclBankManagerGetSelectLineWidth(itfBankManagerLineHead *a0, s32 a1, s32 a2);
 void itfMesManagerSetCurrentId(s64 a0);
 s64 itfMesManagerSetSlotValue(s64 slot, s64 value);
-s64 itfMesManagerSetSlotParams(s64 a1, s64 a1_, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7);
-s64 itfMesManagerSetSlotEntry(s64 a1, s64 a1_, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8);
-s64 itfMesManagerCheckBustupTag(s64 a1, s64 a1_);
-s64 frFontBustupCheckCommand(s64 a1, s64 a1_);
-s64 itfMesManagerCountMessage(s64 a1, s64 a1_);
+s64 itfMesManagerSetSlotParams(s64 a1, s64 a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+s64 itfMesManagerSetSlotEntry(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8);
+s32 itfMesManagerCheckBustupTag(s64 a1, s64 a2);
+s64 frFontBustupCheckCommand(s64 a1, s64 a2);
+s32 itfMesManagerCountMessage(s64 a1, s64 a2);
 s64 itfMesManagerGetActiveMask(void);
-s64 itfMesManagerHasFlaggedNode(void);
+s32 itfMesManagerHasFlaggedNode(void);
 void itfMesManagerSetLoadIndex(s64 a0);
-s64 frFontGetMesManagerFlag(void);
+s32 frFontGetMesManagerFlag(void);
 void itfMsgSetSkipMode(s64 a0);
 void itfMsgSetTimeLimit(s64 a0, s32 a1);
 void itfMsgClearTimeLimit(s64 a0);
-s64 frFontSearchTag(s32 id, s32 index, s32 a3);
+s32 frFontSearchTag(s32 id, s32 index, s32 a3);
 s64 itfMesManagerDrawBacklogEntry(void);
 void itfMesManagerEnableBacklogDraw(void);
 void itfMsgSetNetWaitAnim(s64 a0);
 void itfMsgHideNetWaitAnim(void);
 void itfMsgSetNetWaitMode(s64 a0);
 void itfMsgResetNetWaitMode(void);
-s64 itfMsgHasMatchingEntry(void);
-s64 itfMesManagerGetInputFlags(itfMesManagerTextWork *a0, u32 a1, itfMesManagerPosParam *a2);
-s64 itfMesManagerUpdateSelectInput(itfMesManagerTextWork *a0, u32 a1);
-s64 itfMesManagerSetAnimation(u64 a0, itfMesManagerRectParam *a1);
-s64 itfMesManagerGetNthClearBitIndex(s64 a1, s64 a1_);
+s32 itfMsgHasMatchingEntry(void);
+s32 itfMesManagerGetInputFlags(itfMesManagerTextWork *a0, u32 a1, itfMesManagerPosParam *a2);
+s32 itfMesManagerUpdateSelectInput(itfMesManagerTextWork *a0, u32 a1);
+s32 itfMesManagerSetAnimation(u64 a0, itfMesManagerRectParam *a1);
+s32 itfMesManagerGetNthClearBitIndex(s64 a1, s64 a2);
 void itfMsgLinkPoolInit(itfSelectMenu *a0, void *a1, s32 a2, s64 a3);
 #ifdef __cplusplus
 }

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldProcHeat.h"
 
 /// Size 0x10.
 typedef struct fclButtonSpriteParam_tag
@@ -16,11 +17,33 @@ OFFSET_ASSERT(fclButtonSpriteParam, buttonKind, 14);
 /// Size 0x170.
 typedef struct fclCmbEquipListWork_tag
 {
-    u8 unk0[360]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    gfdTask *pMenuTask; ///< 0x8
+    u8 unk10[16]; ///< 0x10
+    s64 pData; ///< 0x20
+    u8 unk28[24]; ///< 0x28
+    s64 field_40; ///< 0x40
+    u8 unk48[24]; ///< 0x48
+    u64 *ppSlots; ///< 0x60
+    u8 unk68[12]; ///< 0x68
+    s32 mode; ///< 0x74
+    s64 pDetailParam; ///< 0x78
+    u8 unk80[232]; ///< 0x80
     fldCmbEquipListParam *pParam; ///< 0x168
 } fclCmbEquipListWork;
 SIZE_ASSERT(fclCmbEquipListWork, 368);
 OFFSET_ASSERT(fclCmbEquipListWork, unk0, 0);
+OFFSET_ASSERT(fclCmbEquipListWork, pMenuTask, 8);
+OFFSET_ASSERT(fclCmbEquipListWork, unk10, 16);
+OFFSET_ASSERT(fclCmbEquipListWork, pData, 32);
+OFFSET_ASSERT(fclCmbEquipListWork, unk28, 40);
+OFFSET_ASSERT(fclCmbEquipListWork, field_40, 64);
+OFFSET_ASSERT(fclCmbEquipListWork, unk48, 72);
+OFFSET_ASSERT(fclCmbEquipListWork, ppSlots, 96);
+OFFSET_ASSERT(fclCmbEquipListWork, unk68, 104);
+OFFSET_ASSERT(fclCmbEquipListWork, mode, 116);
+OFFSET_ASSERT(fclCmbEquipListWork, pDetailParam, 120);
+OFFSET_ASSERT(fclCmbEquipListWork, unk80, 128);
 OFFSET_ASSERT(fclCmbEquipListWork, pParam, 360);
 
 #ifdef __cplusplus
@@ -433,7 +456,10 @@ OFFSET_ASSERT(fldCmbCellDrawItem, rotation, 24);
 /// Size 0x1B0.
 typedef struct fldCmbCellDrawWork_tag
 {
-    u8 unk0[360]; ///< 0x0
+    datPersonaWork *field_0; ///< 0x0
+    u8 unk8[48]; ///< 0x8
+    s64 pDrawWork; ///< 0x38
+    u8 unk40[296]; ///< 0x40
     s64 pPersonaSet; ///< 0x168
     u8 unk170[24]; ///< 0x170
     s64 pBlend; ///< 0x188
@@ -443,7 +469,10 @@ typedef struct fldCmbCellDrawWork_tag
     s64 pSlide; ///< 0x1A8
 } fldCmbCellDrawWork;
 SIZE_ASSERT(fldCmbCellDrawWork, 432);
-OFFSET_ASSERT(fldCmbCellDrawWork, unk0, 0);
+OFFSET_ASSERT(fldCmbCellDrawWork, field_0, 0);
+OFFSET_ASSERT(fldCmbCellDrawWork, unk8, 8);
+OFFSET_ASSERT(fldCmbCellDrawWork, pDrawWork, 56);
+OFFSET_ASSERT(fldCmbCellDrawWork, unk40, 64);
 OFFSET_ASSERT(fldCmbCellDrawWork, pPersonaSet, 360);
 OFFSET_ASSERT(fldCmbCellDrawWork, unk170, 368);
 OFFSET_ASSERT(fldCmbCellDrawWork, pBlend, 392);
@@ -475,12 +504,16 @@ OFFSET_ASSERT(fldCmbItemListParam, index, 32);
 /// Size 0x48.
 typedef struct fldWipeSlideWork_tag
 {
-    u8 unk0[64]; ///< 0x0
+    u8 unk0[24]; ///< 0x0
+    fldNpcList_t npcList; ///< 0x18
+    u8 unk20[32]; ///< 0x20
     f32 posX; ///< 0x40
     f32 posY; ///< 0x44
 } fldWipeSlideWork;
 SIZE_ASSERT(fldWipeSlideWork, 72);
 OFFSET_ASSERT(fldWipeSlideWork, unk0, 0);
+OFFSET_ASSERT(fldWipeSlideWork, npcList, 24);
+OFFSET_ASSERT(fldWipeSlideWork, unk20, 32);
 OFFSET_ASSERT(fldWipeSlideWork, posX, 64);
 OFFSET_ASSERT(fldWipeSlideWork, posY, 68);
 
@@ -512,55 +545,55 @@ extern "C" {
 void fclCmbRootDrawIconPanel(fclIconInfo *a0, u32 a1, s64 a2, f32 a3, f32 a4);
 s64 fclCombineHomeWipeStart(s64 a1);
 void fclFadeRectDraw(fclFadeWork *a0, u8 *a1, u32 a2);
-void fclCmbRootSetMaskStencil(s64 a1, s64 a1_, s64 a3);
-s64 fclCmbRootDrawRingStrip(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8);
+void fclCmbRootSetMaskStencil(s64 a1, s64 a2, s64 a3);
+s64 fclCmbRootDrawRingStrip(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8);
 s64 fclMeshLoadTask(gfdTask *a1);
 s64 fclCmbRootDrawMenuMain(fclCmbRootDrawMenu *a0, gfdMesh *a1);
 void fclCmbSlotOffsetApplyList1(fclCmbSlotLayout *a0);
 void fclCmbSlotOffsetApplyList2(fclCmbSlotLayout *a0);
-void fclWipeListStartIn(s64 a1, f32 a1_);
-void fclWipeListStartOut(s64 a1, f32 a1_);
-void fclWipeListStartRandom(s64 a1, f32 a1_);
-void fclCmbCellWipeSlideOut(s64 a1, f32 a1_);
-void fclCmbCellWipeSlideInOut(s64 a1, f32 a1_);
-void fclCmbCellWipeFadeOut(s64 a1, f32 a1_);
+void fclWipeListStartIn(s64 a1, f32 a2);
+void fclWipeListStartOut(s64 a1, f32 a2);
+void fclWipeListStartRandom(s64 a1, f32 a2);
+void fclCmbCellWipeSlideOut(s64 a1, f32 a2);
+void fclCmbCellWipeSlideInOut(s64 a1, f32 a2);
+void fclCmbCellWipeFadeOut(s64 a1, f32 a2);
 void fldWipeStartSlide(fldWipeSlideWork *a0, f32 a1);
 void fldWipeStartSlideMirror(fldWipeSlideWork *a0, f32 a1);
-void fclCmbRootMoversStartWipeIn(s64 a1, f32 a1_);
-void fclCmbRootMoversStartWipeOut(s64 a1, f32 a1_);
-void fclCmbRootSpreadRandomStart(s64 a1, f32 a1_);
-s64 fclUiListStartFadeWipes(s64 a1, s64 a1_, f32 a3);
+void fclCmbRootMoversStartWipeIn(s64 a1, f32 a2);
+void fclCmbRootMoversStartWipeOut(s64 a1, f32 a2);
+void fclCmbRootSpreadRandomStart(s64 a1, f32 a2);
+s64 fclUiListStartFadeWipes(s64 a1, s64 a2, f32 a3);
 sprWork_s *fclIconSpriteInit(u32 a0, fclIconInfo *a1, char a2, u32 a3, s64 a4, f32 a5, f32 a6);
 void fclButtonSpriteInit(u32 a0, fclButtonSpriteParam *a1, s16 a2, u32 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void fclElectListCreate(fclListPanel *a0, fclElectListParam *a1);
 u32 *fclElectMouseWorkCreate(fclElectMouseWork *a0, s32 a1, fclElectMouseParam *a2);
-s64 fclCmbRootItemIsVisible(s64 itemId);
-s64 fclCmbElectStart(s64 a1, s64 a1_);
+s32 fclCmbRootItemIsVisible(s64 itemId);
+s64 fclCmbElectStart(s64 a1, s64 a2);
 s64 fclCmbRandomListSetCreate(void);
 s64 fclCmbMiscDrawEquipPersonaList(gfdTask *a1);
-s64 fclCmbElectCheckEnd(void);
+s32 fclCmbElectCheckEnd(void);
 void fclCombineDrawItem(fclCombineWork *a0, s32 a1);
-s64 fclCmbListCheckInput(fclCmbListInputWork *a0, s32 a1, s32 *a2);
+s32 fclCmbListCheckInput(fclCmbListInputWork *a0, s32 a1, s32 *a2);
 utlListNodeWork_s *fclCmbListWipeStartMain(fclCmbListWipeWork *a0, char a1);
 utlListNodeWork_s *fclCmbListWipeStartSub(fclCmbListWipeWork *a0, char a1);
 s64 fclCmbRootSetItemHelpMessage(fclCmbItemHelpTaskRef *a0, u16 a1);
-s64 fclCmbRootGetPersonaRewardItem(datPersonaWork *a0);
+s32 fclCmbRootGetPersonaRewardItem(datPersonaWork *a0);
 void fclCmbRootDrawItemCell(s64 a0, fldCmbCellDrawWork *a1);
 void fclCombineUpdateFadeWipes(utlListWork_s ***a1);
 void fclCmbRootDrawStencilMask(void);
 void fclCmbRootDrawPersonaItemIcon(char a0, char a1, s32 a2, u32 a3, fclCmbEquipListWork *a4, s64 a5, long double a6, long double a7, long double a8, long double a9);
 void fclCmbRootDrawItemEquipEntry(s32 a0, char a1, s32 a2, fclCmbItemListWork *a3, s64 a4, long double a5, long double a6, long double a7);
 s64 fclCmbRootDrawItemDetail(s32 a0, u32 a1, u32 a2, s64 *a3, s64 a4, long double a5, long double a6, long double a7, long double a8);
-s64 fclCmbRootDrawEquipOwner(s32 a1, s32 a1_, s32 a3, void *a4, f32 a5, long double a6, long double a7);
+s64 fclCmbRootDrawEquipOwner(s32 a1, s32 a2, s32 a3, void *a4, f32 a5, long double a6, long double a7);
 void fclEquipDrawAttack(s32 a0, u32 a1, u16 a2, s32 a3, utlListWork_s ***a4, s64 a5, f32 a6, f32 a7, long double a8, f32 a9, long double a10, f32 a11);
 void fclEquipDrawDefense(s32 a0, u32 a1, u16 a2, s32 a3, utlListWork_s ***a4, s64 a5, f32 a6, f32 a7, long double a8, f32 a9, long double a10, f32 a11);
 void fclEquipDrawBulletMax(s32 a0, s32 a1, u16 a2, s64 a3, f32 a4, f32 a5, long double a6, f32 a7, long double a8, f32 a9);
 void fclEquipDrawBonusOffset(s32 a0, u8 a1, s16 a2, s64 a3, f32 a4, f32 a5, long double a6, f32 a7, long double a8, f32 a9, f32 a10);
 void fclEquipDrawBonus(s32 a0, u8 a1, s16 a2, s64 a3, f32 a4, f32 a5, long double a6, f32 a7, long double a8);
-void fclEquipDrawCompareArrow(char a1, s32 a1_, utlListWork_s ***a3, void *a4, f32 a5, f32 a6, long double a7, f32 a8, long double a9);
+void fclEquipDrawCompareArrow(char a1, s32 a2, utlListWork_s ***a3, void *a4, f32 a5, f32 a6, long double a7, f32 a8, long double a9);
 void fclCmbRootDrawItemNumber(u32 a0, u32 a1, u16 a2, s64 a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9);
-void fclCmbRootDrawEquipStatAttack(s32 a1, s32 a1_, u16 a3, s32 a4, utlListWork_s ***a5, void *a6, f32 a7, f32 a8, long double a9, f32 a10, long double a11, f32 a12);
-void fclCmbRootDrawEquipStatDefense(s32 a1, s32 a1_, u16 a3, s32 a4, utlListWork_s ***a5, void *a6, f32 a7, f32 a8, long double a9, f32 a10, long double a11, f32 a12);
+void fclCmbRootDrawEquipStatAttack(s32 a1, s32 a2, u16 a3, s32 a4, utlListWork_s ***a5, void *a6, f32 a7, f32 a8, long double a9, f32 a10, long double a11, f32 a12);
+void fclCmbRootDrawEquipStatDefense(s32 a1, s32 a2, u16 a3, s32 a4, utlListWork_s ***a5, void *a6, f32 a7, f32 a8, long double a9, f32 a10, long double a11, f32 a12);
 s64 fclCmbRootDrawItemEquipMenu(s64 a0, fclCmbRootItemMenuWork *a1);
 #ifdef __cplusplus
 }

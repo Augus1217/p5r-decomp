@@ -46,7 +46,7 @@ public:
     virtual s64 Load();
     virtual s64 IsReady();
     virtual s64 Update();
-    virtual void ApplyCommand(btlBossCommandOwnerLite *a0, long a1, btlBossActionContext *a2);
+    virtual void ApplyCommand(btlBossCommandOwnerLite *a0, s64 a1, btlBossActionContext *a2);
     virtual s64 NopPause();
     virtual void StartScript();
     virtual s64 EndScript(btlBossEndOwnerLite *a0, btlBossActionData *a1);

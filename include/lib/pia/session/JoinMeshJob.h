@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/pia/transport/ReliableSlidingWindow.h"
 
 namespace nn { namespace pia { namespace session { 
 /// Size 0xC8.
@@ -15,11 +16,11 @@ public:
     s64 m_pStepName; ///< 0x40
     u8 m_unk48[16]; ///< 0x48
     s64 m_pAsyncContext; ///< 0x58
-    s64 m_pRequestContext; ///< 0x60
+    nn::pia::common::AsyncContext *m_pRequestContext; ///< 0x60
     s32 m_resendId; ///< 0x68
     u16 m_stationCount; ///< 0x6C
     u16 m_maxStationCount; ///< 0x6E
-    s64 m_pStations; ///< 0x70
+    nn::pia::transport::StationLocation *m_pStations; ///< 0x70
     s64 m_pStationStates; ///< 0x78
     s64 m_pStationPorts; ///< 0x80
     u8 m_isLocalReady; ///< 0x88
@@ -49,14 +50,14 @@ public:
     s64 SetupLocalStation();
     s64 StartConnectingToHost();
     u64 CheckContextCallCancelled();
-    s64 CheckTransportConnectionStatus();
+    s32 CheckTransportConnectionStatus();
     s64 SendJoinRequest();
     s64 WaitRequestAck();
     u64 CheckConnectionStateWithHostStation();
     s64 AnalyzeJoinResponse();
     s64 WaitJoinResponse();
-    s64 SetStationDataList(unsigned char const*a0, unsigned int a1);
-    s64 UpdateLocalAndHostInformation(nn::pia::StationIndex a0, nn::pia::StationIndex a1);
+    s32 SetStationDataList(u8 const*a0, u32 a1);
+    s32 UpdateLocalAndHostInformation(nn::pia::StationIndex a0, nn::pia::StationIndex a1);
     s64 WaitAllConnection();
     s64 StartDisconnectStations();
 };

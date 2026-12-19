@@ -73,7 +73,8 @@ typedef struct fldMenuItem_tag
     s32 index; ///< 0x30
     u8 isActive; ///< 0x34
     u8 isVisible; ///< 0x35
-    u8 unk36[3]; ///< 0x36
+    u8 unk36[2]; ///< 0x36
+    u8 itemFlags; ///< 0x38
     s8 subFlags; ///< 0x39
     u8 unk3a[1]; ///< 0x3A
     s8 lockFlags; ///< 0x3B
@@ -99,6 +100,7 @@ OFFSET_ASSERT(fldMenuItem, index, 48);
 OFFSET_ASSERT(fldMenuItem, isActive, 52);
 OFFSET_ASSERT(fldMenuItem, isVisible, 53);
 OFFSET_ASSERT(fldMenuItem, unk36, 54);
+OFFSET_ASSERT(fldMenuItem, itemFlags, 56);
 OFFSET_ASSERT(fldMenuItem, subFlags, 57);
 OFFSET_ASSERT(fldMenuItem, unk3a, 58);
 OFFSET_ASSERT(fldMenuItem, lockFlags, 59);
@@ -142,17 +144,17 @@ void fldDrawMenuItem(s64 a0, fldMenuItem *a1);
 s64 fldSpriteDraw(sprWork_s *pSprite, s64 animId, s64 initFlags, s64 drawPrio, s64 posMode, f32 x, f32 y, f64 rotDeg, f64 scale);
 bool fldCanDrawMenu(void);
 gfdNode *fldMeshCalcScreenBox(gfdMesh *a0);
-f32 fldMatrix4Mul(f32 *a1, _VmathMatrix4 *a1_, f32 *a3);
+f32 fldMatrix4Mul(f32 *a1, _VmathMatrix4 *a2, f32 *a3);
 void fldDrawScreenTexture(long double a0, f64 a1, f64 a2, f64 a3, f64 a4, long double a5, s64 a6, cmpDetailPageTexture *a7);
 s64 evtSoundGetListEnd(void);
 s64 evtSoundMakeLsdPath(s64 a1);
-s64 evtSoundRequestSetup(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
-s64 evtSoundRequestSetupFlags(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6);
+s64 evtSoundRequestSetup(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
+s64 evtSoundRequestSetupFlags(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 char evtSoundSyncSetup(void);
 void evtSoundRelease(s64 a1);
 s64 evtSoundStopAll(void);
 sndAppPlayer *evtSoundFadeOutMainPlayer(u64 a0);
-s64 evtSoundStopSE(s64 a1, s64 a1_);
+s64 evtSoundStopSE(s64 a1, s64 a2);
 s64 evtSoundStopBGM(s32 fadeTime);
 s64 evtSoundFadeOutPlayers(s64 a1);
 void evtSoundStopVoice(u32 a0);

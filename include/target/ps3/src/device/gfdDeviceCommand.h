@@ -52,21 +52,21 @@ OFFSET_ASSERT(gfdEPLWindJobHeader, pSetupJob, 0);
 /// Size 0x80.
 typedef struct gfdEPLWindResource_tag
 {
-    u8 unk0[120]; ///< 0x0
+    gfdEPLWindJobHeader *pJobHeaders[15]; ///< 0x0
     s64 pNext; ///< 0x78
 } gfdEPLWindResource;
 SIZE_ASSERT(gfdEPLWindResource, 128);
-OFFSET_ASSERT(gfdEPLWindResource, unk0, 0);
+OFFSET_ASSERT(gfdEPLWindResource, pJobHeaders, 0);
 OFFSET_ASSERT(gfdEPLWindResource, pNext, 120);
 
 /// Size 0x28.
 typedef struct gfdEplDevCmdArgs_tag
 {
-    u8 unk0[32]; ///< 0x0
+    s64 *pSlots[4]; ///< 0x0
     s64 cmdParam; ///< 0x20
 } gfdEplDevCmdArgs;
 SIZE_ASSERT(gfdEplDevCmdArgs, 40);
-OFFSET_ASSERT(gfdEplDevCmdArgs, unk0, 0);
+OFFSET_ASSERT(gfdEplDevCmdArgs, pSlots, 0);
 OFFSET_ASSERT(gfdEplDevCmdArgs, cmdParam, 32);
 
 /// Size 0xA0.
@@ -104,11 +104,11 @@ OFFSET_ASSERT(gfdEplPolygonCircleSlot, pDrawJob, 0);
 /// Size 0x80.
 typedef struct gfdEplPolygonFlashInstance_tag
 {
-    u8 unk0[120]; ///< 0x0
+    s64 *pSlots[15]; ///< 0x0
     s64 pVertexBuf; ///< 0x78
 } gfdEplPolygonFlashInstance;
 SIZE_ASSERT(gfdEplPolygonFlashInstance, 128);
-OFFSET_ASSERT(gfdEplPolygonFlashInstance, unk0, 0);
+OFFSET_ASSERT(gfdEplPolygonFlashInstance, pSlots, 0);
 OFFSET_ASSERT(gfdEplPolygonFlashInstance, pVertexBuf, 120);
 
 /// Size 0x450.
@@ -145,13 +145,17 @@ OFFSET_ASSERT(gfdEplTrackData, unk4a9, 1193);
 typedef struct gfdResources_tag
 {
     s64 pMem; ///< 0x0
-    u8 unk8[48]; ///< 0x8
+    u8 unk8[16]; ///< 0x8
+    u32 mutex; ///< 0x18
+    u8 unk1c[28]; ///< 0x1C
     u8 isReady; ///< 0x38
     u8 unk39[7]; ///< 0x39
 } gfdResources;
 SIZE_ASSERT(gfdResources, 64);
 OFFSET_ASSERT(gfdResources, pMem, 0);
 OFFSET_ASSERT(gfdResources, unk8, 8);
+OFFSET_ASSERT(gfdResources, mutex, 24);
+OFFSET_ASSERT(gfdResources, unk1c, 28);
 OFFSET_ASSERT(gfdResources, isReady, 56);
 OFFSET_ASSERT(gfdResources, unk39, 57);
 
@@ -168,21 +172,21 @@ OFFSET_ASSERT(gfdTextureArgPkt, texture, 8);
 /// Size 0x80.
 typedef struct gfdThJobEPLGlitterJob_tag
 {
-    u8 unk0[120]; ///< 0x0
+    s64 *pResList[15]; ///< 0x0
     s64 pExtra; ///< 0x78
 } gfdThJobEPLGlitterJob;
 SIZE_ASSERT(gfdThJobEPLGlitterJob, 128);
-OFFSET_ASSERT(gfdThJobEPLGlitterJob, unk0, 0);
+OFFSET_ASSERT(gfdThJobEPLGlitterJob, pResList, 0);
 OFFSET_ASSERT(gfdThJobEPLGlitterJob, pExtra, 120);
 
 /// Size 0x80.
 typedef struct gfdThJobEPLThunderJob_tag
 {
-    u8 unk0[120]; ///< 0x0
+    gfdThJobEPLThunderResHandle *pResHandles[15]; ///< 0x0
     s64 pGeometry; ///< 0x78
 } gfdThJobEPLThunderJob;
 SIZE_ASSERT(gfdThJobEPLThunderJob, 128);
-OFFSET_ASSERT(gfdThJobEPLThunderJob, unk0, 0);
+OFFSET_ASSERT(gfdThJobEPLThunderJob, pResHandles, 0);
 OFFSET_ASSERT(gfdThJobEPLThunderJob, pGeometry, 120);
 
 /// Size 0x8.
@@ -229,7 +233,8 @@ typedef struct gfdThJobMaterialCtx_tag
     u8 isResident; ///< 0xFC
     u8 isRenderable; ///< 0xFD
     u8 isShadowCaster; ///< 0xFE
-    u8 unkff[5]; ///< 0xFF
+    u8 unkff[1]; ///< 0xFF
+    s32 flagMask; ///< 0x100
     s16 matFlags; ///< 0x104
     u8 modeA; ///< 0x106
     u8 modeB; ///< 0x107
@@ -242,7 +247,8 @@ typedef struct gfdThJobMaterialCtx_tag
     s16 shortA; ///< 0x10E
     s16 shortB; ///< 0x110
     s16 shortC; ///< 0x112
-    u8 unk114[812]; ///< 0x114
+    u8 unk114[76]; ///< 0x114
+    u8 matTable[736]; ///< 0x160
     s32 matId; ///< 0x440
     s32 matSub; ///< 0x444
     u8 unk448[8]; ///< 0x448
@@ -283,6 +289,7 @@ OFFSET_ASSERT(gfdThJobMaterialCtx, isResident, 252);
 OFFSET_ASSERT(gfdThJobMaterialCtx, isRenderable, 253);
 OFFSET_ASSERT(gfdThJobMaterialCtx, isShadowCaster, 254);
 OFFSET_ASSERT(gfdThJobMaterialCtx, unkff, 255);
+OFFSET_ASSERT(gfdThJobMaterialCtx, flagMask, 256);
 OFFSET_ASSERT(gfdThJobMaterialCtx, matFlags, 260);
 OFFSET_ASSERT(gfdThJobMaterialCtx, modeA, 262);
 OFFSET_ASSERT(gfdThJobMaterialCtx, modeB, 263);
@@ -296,6 +303,7 @@ OFFSET_ASSERT(gfdThJobMaterialCtx, shortA, 270);
 OFFSET_ASSERT(gfdThJobMaterialCtx, shortB, 272);
 OFFSET_ASSERT(gfdThJobMaterialCtx, shortC, 274);
 OFFSET_ASSERT(gfdThJobMaterialCtx, unk114, 276);
+OFFSET_ASSERT(gfdThJobMaterialCtx, matTable, 352);
 OFFSET_ASSERT(gfdThJobMaterialCtx, matId, 1088);
 OFFSET_ASSERT(gfdThJobMaterialCtx, matSub, 1092);
 OFFSET_ASSERT(gfdThJobMaterialCtx, unk448, 1096);
@@ -421,7 +429,7 @@ s64 gfdDevCmdMakeGeometryRenderResVariantA(void);
 gfdResBuffer *gfdDevCmdMakeGeometryPrepareRes(gfdResources *pResources, gfdGeometry *pGeometry, u32 frameID);
 s64 gfdDevCmdMakeGeometryRenderResVariantB(void);
 void gfdDevCmdMakeMaterialPkt(gfdThJobMaterialCtx **a0, gfdThJobMaterialPkt *a1, char a2);
-s64 gfdDevCmdCreateMaterialPkt(s64 a1, s64 a1_);
+s64 gfdDevCmdCreateMaterialPkt(s64 a1, s64 a2);
 bool gfdDevCmdMakeResetMaterialPkt(s64 *a0, gfdThJobResetPkt *a1, long double a2);
 u64 *gfdDevCmdCreateResetMaterialPkt(s64 a0, gfdThJobResetPkt *a1);
 u64 gfdDevCmdMakeImmediateRenderPrimitivePkt(gfdCmdBuffer *a0, u8 a1, s32 a2, s64 a3, s32 a4, s32 a5, const char *a6);
@@ -429,11 +437,11 @@ u64 gfdDevCmdMakeImmediateRenderIndexedPrimitivePkt(gfdCmdBuffer *a0, u8 a1, s32
 void *gfdDevCmdMakeSetAlphaFuncPkt(gfdCmdBuffer *pCmdBuffer, s32 stage, gfdTextureArgPkt *pTexture);
 void *gfdDevCmdMakeSetBlendFuncPkt(gfdCmdBuffer *pCmdBuffer, u16 srcColor, u16 dstColor, u16 srcAlpha, u16 dstAlpha);
 void *gfdDevCmdMakeSetBlendOpPkt(gfdCmdBuffer *pCmdBuffer, u16 color, u16 alpha);
-s64 gfdDevCmdMakeSetBlendModePkt(s64 a1, s64 a1_);
-s64 gfdDevCmdMakeSetBlendModeAltPkt(s64 a1, s64 a1_);
+s64 gfdDevCmdMakeSetBlendModePkt(s64 a1, s64 a2);
+s64 gfdDevCmdMakeSetBlendModeAltPkt(s64 a1, s64 a2);
 s64 gfdDevCmdMakeNullPkt(gfdCmdBuffer *a0);
 u64 gfdDevCmdMakeSetAlphaTestPkt(gfdCmdBuffer *a0, s16 a1, char a2);
-s64 gfdDevCmdMakeSetColorMaskPkt(s64 a1, s64 a1_);
+s64 gfdDevCmdMakeSetColorMaskPkt(s64 a1, s64 a2);
 void *gfdDevCmdMakeSetStencilTestEnablePkt(gfdCmdBuffer *pCmdBuffer, char enable);
 void *gfdDevCmdMakeSetStencilOpPkt(gfdCmdBuffer *pCmdBuffer, u32 fail, u32 depthFail, u32 depthPass);
 void *gfdDevCmdMakeSetStencilFuncPkt(gfdCmdBuffer *pCmdBuffer, u32 func, u8 ref, u8 mask);
@@ -443,15 +451,15 @@ s64 gfdDevCmdAllocEPLPolygonFlashRes(void);
 void gfdDevCmdMakeEPLPolygonFlashRes(s64 *a0, gfdEplPolygonFlashInstance *a1, u64 a2, s32 a3);
 s64 gfdDevCmdAllocEPLPolygonCircleRes(void);
 s64 gfdDevCmdUpdateEPLPolygonCircleRes(gfdEplPolygonCircleSlot *a0, gfdEplPolygonCircleInstance *a1, s32 a2, u64 a3, s32 a4);
-s64 gfdDevCmdAllocEPLPolygonThunderRes(s64 a1, gfdEPLPolygonThunder *a1_);
+s64 gfdDevCmdAllocEPLPolygonThunderRes(s64 a1, gfdEPLPolygonThunder *a2);
 s64 gfdDevCmdUpdateEPLPolygonThunderRes(gfdThJobEPLThunderResHandle *a0, gfdThJobEPLThunderJob *a1, u64 a2, u32 a3, s32 a4, s32 a5);
 u64 *gfdDevCmdAllocEPLPolygonTrackRes(s64 a0, gfdEplTrackAllocArgs *a1);
 void gfdDevCmdUpdateEPLPolygonTrackRes(gfdEPLTrackJobHeader *a0, gfdEPLTrackResource *a1, u64 a2, u64 a3);
-s64 gfdDevCmdAllocEPLPolygonWindRes(s64 a1, gfdEPLPolygonWind *a1_);
+s64 gfdDevCmdAllocEPLPolygonWindRes(s64 a1, gfdEPLPolygonWind *a2);
 s64 gfdDevCmdUpdateEPLPolygonWindRes(gfdEPLWindJobHeader *a0, gfdEPLWindResource *a1, u64 a2, u32 a3, s32 a4, s32 a5);
 s64 gfdDevCmdAllocEPLPolygonBoardRes(void);
 void gfdDevCmdUpdateEPLPolygonBoardRes(s64 *a0, gfdEPLPolygonRes *a1, s32 a2, u64 a3);
-s64 gfdDevCmdAllocEPLPolygonGlitterRes(s64 a1, gfdEPLPolygonGlitter *a1_);
+s64 gfdDevCmdAllocEPLPolygonGlitterRes(s64 a1, gfdEPLPolygonGlitter *a2);
 void gfdDevCmdUpdateEPLPolygonGlitterRes(s64 *a0, gfdThJobEPLGlitterJob *a1, u64 a2, u32 a3);
 #ifdef __cplusplus
 }

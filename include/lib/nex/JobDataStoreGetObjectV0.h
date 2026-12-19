@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/CallContext.h"
 
 namespace nn { namespace nex { 
 /// Size 0x320.
@@ -20,7 +21,9 @@ struct JobDataStoreGetObject
     s32 m_ownerType; ///< 0xE0
     u8 m_unke4[12]; ///< 0xE4
     s64 m_pParam; ///< 0xF0
-    u8 m_unkf8[200]; ///< 0xF8
+    u8 m_unkf8[8]; ///< 0xF8
+    nn::nex::CallContext m_callContext; ///< 0x100
+    u8 m_unk190[48]; ///< 0x190
     s64 m_pItemSet; ///< 0x1C0
     u8 m_unk1c8[4]; ///< 0x1C8
     s32 m_count; ///< 0x1CC
@@ -86,6 +89,8 @@ OFFSET_ASSERT(nn::nex::JobDataStoreGetObject, m_ownerType, 224);
 OFFSET_ASSERT(nn::nex::JobDataStoreGetObject, m_unke4, 228);
 OFFSET_ASSERT(nn::nex::JobDataStoreGetObject, m_pParam, 240);
 OFFSET_ASSERT(nn::nex::JobDataStoreGetObject, m_unkf8, 248);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetObject, m_callContext, 256);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetObject, m_unk190, 400);
 OFFSET_ASSERT(nn::nex::JobDataStoreGetObject, m_pItemSet, 448);
 OFFSET_ASSERT(nn::nex::JobDataStoreGetObject, m_unk1c8, 456);
 OFFSET_ASSERT(nn::nex::JobDataStoreGetObject, m_count, 460);
@@ -141,10 +146,10 @@ class _DDL_DataStoreReqGetAdditionalMeta
 public:
     // layout unknown: no IDB struct
     ~_DDL_DataStoreReqGetAdditionalMeta();
-    s64 Extract(long a0);
+    s64 Extract(s64 a0);
 };
 } }
 
 namespace nn { namespace nex { namespace JobDataStoreGetObjectV0 { s64 Destroy(nn::nex::JobDataStoreGetObject *a1); } } }
-namespace nn { namespace nex { namespace JobDataStoreGetObjectV0 { ReturnBuffer24 Initialize(int a0, long a1, long a2, int a3, char a4, long a5, long a6, long a7, int a8, int a9, long a10, long a11, long a12, long a13, char a14, long a15, long a16); } } }
-namespace nn { namespace nex { namespace JobDataStoreGetObjectV0 { void Complete(long *a0); } } }
+namespace nn { namespace nex { namespace JobDataStoreGetObjectV0 { ReturnBuffer24 Initialize(s32 a0, s64 a1, s64 a2, s32 a3, char a4, s64 a5, s64 a6, s64 a7, s32 a8, s32 a9, s64 a10, s64 a11, s64 a12, s64 a13, char a14, s64 a15, s64 a16); } } }
+namespace nn { namespace nex { namespace JobDataStoreGetObjectV0 { void Complete(s64 *a0); } } }

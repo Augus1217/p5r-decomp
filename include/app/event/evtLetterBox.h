@@ -118,7 +118,7 @@ gfdTask *evtLetterBoxRequestEnter(char a1);
 char evtLetterBoxCheckIn(void);
 void evtLetterBoxRequestOut(char a_bValidAnim);
 char evtLetterBoxCheckOut(void);
-s64 evtLetterBoxGetState(void);
+s32 evtLetterBoxGetState(void);
 s32 evtLetterBoxScript_LETTER_BOX_IN_START(void);
 s32 evtLetterBoxScript_LETTER_BOX_IN_SYNC(void);
 s32 evtLetterBoxScript_LETTER_BOX_OUT_START(void);

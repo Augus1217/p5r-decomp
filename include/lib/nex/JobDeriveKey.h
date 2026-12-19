@@ -10,7 +10,7 @@ class JobDeriveKey
 {
 public:
     s64 m_vtable; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_isRunning; ///< 0x8
     u8 m_isInitialized; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
     s64 m_pDataBuffer; ///< 0x10
@@ -32,7 +32,7 @@ public:
     s32 m_keyGeneration; ///< 0x64
     s64 m_pSource; ///< 0x68
     s64 m_keyBuffer; ///< 0x70
-    u8 m_unk78[4]; ///< 0x78
+    u32 m_isFinished; ///< 0x78
     u8 m_isDerived; ///< 0x7C
     u8 m_unk7d[3]; ///< 0x7D
     s64 m_pDerivedKey; ///< 0x80
@@ -42,7 +42,7 @@ public:
     u8 m_isComplete; ///< 0xA0
     u8 m_unka1[7]; ///< 0xA1
     s64 m_outBuffer; ///< 0xA8
-    u8 m_unkb0[4]; ///< 0xB0
+    u32 m_isStopped; ///< 0xB0
     s8 m_isReady; ///< 0xB4
     u8 m_unkb5[3]; ///< 0xB5
     s64 m_pData; ///< 0xB8
@@ -61,10 +61,10 @@ public:
     u8 m_unkf8[4]; ///< 0xF8
     u8 pad_fc[4]; ///< 0xFC
     s64 m_userId; ///< 0x100
-    u8 m_unk100[8]; ///< 0x108
+    void *m_pKey; ///< 0x108
     s64 m_pContext; ///< 0x110
 
-    JobDeriveKey(nn::nex::Job::JobType a0, unsigned int a1, nn::nex::ChecksumAlgorithm *a2, nn::nex::Buffer const*a3, unsigned int a4, nn::nex::Buffer const*a5, unsigned int a6, nn::nex::Key *a7);
+    JobDeriveKey(nn::nex::Job::JobType a0, u32 a1, nn::nex::ChecksumAlgorithm *a2, nn::nex::Buffer const*a3, u32 a4, nn::nex::Buffer const*a5, u32 a6, nn::nex::Key *a7);
     ~JobDeriveKey();
     s64 Execute();
     s64 CompleteJob(nn::nex::Key const&a0);
@@ -72,7 +72,7 @@ public:
 } }
 SIZE_ASSERT(nn::nex::JobDeriveKey, 280);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_vtable, 0);
-OFFSET_ASSERT(nn::nex::JobDeriveKey, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::JobDeriveKey, m_isRunning, 8);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_isInitialized, 12);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_pDataBuffer, 16);
@@ -94,7 +94,7 @@ OFFSET_ASSERT(nn::nex::JobDeriveKey, m_unk62, 98);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_keyGeneration, 100);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_pSource, 104);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_keyBuffer, 112);
-OFFSET_ASSERT(nn::nex::JobDeriveKey, m_unk78, 120);
+OFFSET_ASSERT(nn::nex::JobDeriveKey, m_isFinished, 120);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_isDerived, 124);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_unk7d, 125);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_pDerivedKey, 128);
@@ -104,7 +104,7 @@ OFFSET_ASSERT(nn::nex::JobDeriveKey, m_outputSize, 152);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_isComplete, 160);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_unka1, 161);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_outBuffer, 168);
-OFFSET_ASSERT(nn::nex::JobDeriveKey, m_unkb0, 176);
+OFFSET_ASSERT(nn::nex::JobDeriveKey, m_isStopped, 176);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_isReady, 180);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_unkb5, 181);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_pData, 184);
@@ -120,5 +120,5 @@ OFFSET_ASSERT(nn::nex::JobDeriveKey, m_unke8, 236);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_pOutput, 240);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_unkf8, 248);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_userId, 256);
-OFFSET_ASSERT(nn::nex::JobDeriveKey, m_unk100, 264);
+OFFSET_ASSERT(nn::nex::JobDeriveKey, m_pKey, 264);
 OFFSET_ASSERT(nn::nex::JobDeriveKey, m_pContext, 272);

@@ -34,7 +34,7 @@ public:
     virtual s64 PhaseBeginning();
     virtual s64 NopReset();
     virtual s64 NopInit();
-    virtual s64 OnParticipate(long a0, btl::action::Participate *a1);
+    virtual s64 OnParticipate(s64 a0, btl::action::Participate *a1);
     virtual s64 Boss_IsReady();
     virtual s64 Update();
     virtual s64 OnDamageCalc(btlBossSaeDamageArg *a0, btlBossSaeDamageArg2 *a1, btl::action::Participate *a2);
@@ -53,7 +53,7 @@ public:
     virtual s64 SetSkillLastAffect();
     virtual s64 ActionEndTurn();
     virtual s64 IsTurnEnd(btlBossSaeTurnParam *a0, btl::action::Participate *a1);
-    virtual datUnit **SelectAction(long a0, btlBossActionContext *a1);
+    virtual datUnit **SelectAction(s64 a0, btlBossActionContext *a1);
     virtual s64 ActionPrepare();
     virtual s64 ActionReinforcement();
     virtual s64 IsExtensionCheckHoldUp();

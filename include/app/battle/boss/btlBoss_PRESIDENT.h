@@ -2,10 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlAction_types.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
-#include "app/battle/gfw/src/core/gfwNode.h"
 
 namespace btl { 
 /// Size 0x40.
@@ -40,10 +39,7 @@ namespace btl { namespace boss {
 class PRESIDENT : public btl::Boss
 {
 public:
-    s64 m_unk8; ///< 0x8
-    s64 m_unk10; ///< 0x10
-    s64 m_unk18; ///< 0x18
-    s64 m_unk20; ///< 0x20
+    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
     s64 m_unk28; ///< 0x28
     s32 m_unk30; ///< 0x30
     u8 m_unk34[4]; ///< 0x34
@@ -69,39 +65,36 @@ public:
     virtual void Initialize(btl::Package *a0);
     virtual void ResetPhase(btlBossPresidentInitCtx *a0);
     virtual void PhaseUpdate(btl::Package *a0);
-    virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, unsigned short a4);
-    virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
-    virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
+    virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
+    virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual s64 GetBossFlag();
-    virtual bool GetFlag();
-    virtual void Update(btl::Package *a0, float a1);
-    void ActionPrepare(long a0, btlBossPresidentSetupState *a1);
-    s64 SortOrder(long a0, long a1);
+    virtual void Update(btl::Package *a0, f32 a1);
+    void ActionPrepare(s64 a0, btlBossPresidentSetupState *a1);
+    s64 SortOrder(s64 a0, s64 a1);
     virtual void PhaseBeginning(btl::Package *a0);
     virtual s64 ActionStandby(btl::Package *a0, btl::Action *a1);
     void ActionAIStart();
     void IsReady();
-    void Update(long a0, btlBossPresidentTurnFrame *a1);
+    void Update(s64 a0, btlBossPresidentTurnFrame *a1);
     void ActionEndTurn(btlBossPresidentMergeCtx *a0, btlBossPresidentUnitState *a1);
     s64 TryActionEndTurn(btl::Package *a0, btlBossPresidentUnitState *a1);
-    virtual s64 SortOrder(btl::Package *a0);
-    char IsChangeSkillExtensionAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1, unsigned short skillID);
-    virtual s64 Summon(btl::Package *a0, btl::AI *a1);
-    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, float a2);
-    virtual void GetFormationData(btl::FormationData &a0, btl::Package *a1, short a2, unsigned short a3);
+    virtual s32 SortOrder(btl::Package *a0);
+    char IsChangeSkillExtensionAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1, u16 skillID);
+    virtual s32 Summon(btl::Package *pPackage, btl::AI *pAI);
+    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
+    virtual void GetFormationData(btl::FormationData &a0, btl::Package *a1, s16 a2, u16 a3);
     s64 GetEnemyScale(btlBossPresidentCameraCtx *out, btlBossPresidentCameraTarget *target);
-    void Update(long a0, long a1, btlBossPresidentHitArgA *a2, btlBossPresidentHitArgB *a3, int a4);
+    void Update(s64 a0, s64 a1, btlBossPresidentHitArgA *a2, btlBossPresidentHitArgB *a3, s32 a4);
     s64 PlayInfoSupportCommand(btl::Package *a0, btlBossPresidentStartParam *a1);
     void CreateCutscene(btlBossPresidentEndCtx *a0);
     s64 GetEnemyId(btlBossPresidentQueryCtx *a0);
     void SetState(btlBossPresidentNotifyCtx *a0);
+    void GetFlag();
 };
 } }
 SIZE_ASSERT(btl::boss::PRESIDENT, 136);
-OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk8, 8);
-OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk10, 16);
-OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk18, 24);
-OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk20, 32);
+OFFSET_ASSERT(btl::boss::PRESIDENT, m_spSequenceAnimation, 8);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk28, 40);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk30, 48);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk34, 52);
@@ -122,12 +115,23 @@ OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk71, 113);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk74, 120);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk7c, 128);
 
+/// Size 0x10.
+typedef struct btlBossPresidentListNode_tag
+{
+    u8 pNext[8]; ///< 0x0
+    s64 pValue; ///< 0x8
+} btlBossPresidentListNode;
+SIZE_ASSERT(btlBossPresidentListNode, 16);
+OFFSET_ASSERT(btlBossPresidentListNode, pNext, 0);
+OFFSET_ASSERT(btlBossPresidentListNode, pValue, 8);
+
 /// Size 0x128.
 typedef struct btlBossPresidentCameraCtrl_tag
 {
     u8 unk0[48]; ///< 0x0
     s32 mode; ///< 0x30
-    u8 unk34[92]; ///< 0x34
+    u8 unk34[76]; ///< 0x34
+    btlBossPresidentListNode listNode; ///< 0x80
     s64 pList; ///< 0x90
     s64 pCamera; ///< 0x98
     u8 unka0[16]; ///< 0xA0
@@ -143,6 +147,7 @@ SIZE_ASSERT(btlBossPresidentCameraCtrl, 296);
 OFFSET_ASSERT(btlBossPresidentCameraCtrl, unk0, 0);
 OFFSET_ASSERT(btlBossPresidentCameraCtrl, mode, 48);
 OFFSET_ASSERT(btlBossPresidentCameraCtrl, unk34, 52);
+OFFSET_ASSERT(btlBossPresidentCameraCtrl, listNode, 128);
 OFFSET_ASSERT(btlBossPresidentCameraCtrl, pList, 144);
 OFFSET_ASSERT(btlBossPresidentCameraCtrl, pCamera, 152);
 OFFSET_ASSERT(btlBossPresidentCameraCtrl, unka0, 160);
@@ -187,7 +192,8 @@ OFFSET_ASSERT(btlBossPresidentCameraLink_t, pNext, 8);
 /// Size 0x340.
 typedef struct btlBossPresidentCameraPackage_tag
 {
-    u8 unk0[56]; ///< 0x0
+    u8 unk0[40]; ///< 0x0
+    btlBossPresidentListNode listNode; ///< 0x28
     s64 pTargetLink; ///< 0x38
     s64 pMatrix; ///< 0x40
     u8 unk48[144]; ///< 0x48
@@ -201,6 +207,7 @@ typedef struct btlBossPresidentCameraPackage_tag
 } btlBossPresidentCameraPackage;
 SIZE_ASSERT(btlBossPresidentCameraPackage, 832);
 OFFSET_ASSERT(btlBossPresidentCameraPackage, unk0, 0);
+OFFSET_ASSERT(btlBossPresidentCameraPackage, listNode, 40);
 OFFSET_ASSERT(btlBossPresidentCameraPackage, pTargetLink, 56);
 OFFSET_ASSERT(btlBossPresidentCameraPackage, pMatrix, 64);
 OFFSET_ASSERT(btlBossPresidentCameraPackage, unk48, 72);

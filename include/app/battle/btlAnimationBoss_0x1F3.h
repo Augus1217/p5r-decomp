@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAnimationEnemy_2.h"
-#include "app/battle/btlSoundBoss.h"
 
 namespace btl { namespace animation { 
 /// Size 0x228.
@@ -17,11 +17,11 @@ public:
     virtual bool IsReady();
     s64 Idle(char a0, char a1);
     s64 IdleNoBlend(bool a0, bool a1);
-    s64 Dodge(long a0, char a1, char a2);
+    s64 Dodge(s64 a0, char a1, char a2);
     virtual bool IsDodge();
     s64 Damage(char a0, long double a1, long double a2);
     virtual bool IsDamage();
-    s64 PlayDefault(long a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
+    s64 PlayDefault(s64 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
     void EnsureBaseAnimation();
 };
 } }

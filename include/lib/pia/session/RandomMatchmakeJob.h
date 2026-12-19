@@ -41,7 +41,7 @@ public:
     ~RandomMatchmakeJob();
     nn::pia::Result Startup(nn::pia::common::AsyncContext *a0, nn::pia::session::JoinRandomSessionSetting const*a1);
     u64 StartMatchmake();
-    s64 CheckErrorOccurred();
+    s32 CheckErrorOccurred();
     s64 ProcessFailure();
     s64 CreateMesh();
     s64 WaitCreateMesh();
@@ -49,7 +49,7 @@ public:
     s64 WaitGetStationConnection();
     s64 JoinMesh();
     s64 WaitJoinMesh();
-    s64 CheckContextCallCancelled();
+    s32 CheckContextCallCancelled();
     s64 LeaveMesh();
     s64 WaitLeaveMesh();
     s64 WaitSendFailureMonitoringData();
@@ -64,8 +64,8 @@ public:
     s64 Cleanup();
     void Nop();
     s64 GetJoinSessionStateForDebug() const;
-    s64 NoticeOwnerChangeEvent(unsigned int a0, unsigned long a1);
-    s64 NoticeUnregisterEvent(unsigned int a0);
+    s64 NoticeOwnerChangeEvent(u32 a0, u64 a1);
+    s64 NoticeUnregisterEvent(u32 a0);
 };
 } } }
 SIZE_ASSERT(nn::pia::session::RandomMatchmakeJob, 336);

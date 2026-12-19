@@ -10,11 +10,11 @@ typedef struct itfSparkWork_tag
     f32 elapsedTime; ///< 0x4
     f32 angle; ///< 0x8
     f32 scale; ///< 0xC
-    u8 unk10[4]; ///< 0x10
+    f32 blendVal; ///< 0x10
     f32 blendFrom; ///< 0x14
     f32 blendCur; ///< 0x18
     f32 lastVal; ///< 0x1C
-    u8 unk20[4]; ///< 0x20
+    f32 blendTo; ///< 0x20
     f32 speed; ///< 0x24
 } itfSparkWork;
 SIZE_ASSERT(itfSparkWork, 40);
@@ -22,11 +22,11 @@ OFFSET_ASSERT(itfSparkWork, index, 0);
 OFFSET_ASSERT(itfSparkWork, elapsedTime, 4);
 OFFSET_ASSERT(itfSparkWork, angle, 8);
 OFFSET_ASSERT(itfSparkWork, scale, 12);
-OFFSET_ASSERT(itfSparkWork, unk10, 16);
+OFFSET_ASSERT(itfSparkWork, blendVal, 16);
 OFFSET_ASSERT(itfSparkWork, blendFrom, 20);
 OFFSET_ASSERT(itfSparkWork, blendCur, 24);
 OFFSET_ASSERT(itfSparkWork, lastVal, 28);
-OFFSET_ASSERT(itfSparkWork, unk20, 32);
+OFFSET_ASSERT(itfSparkWork, blendTo, 32);
 OFFSET_ASSERT(itfSparkWork, speed, 36);
 
 /// Size 0x25C.
@@ -66,8 +66,8 @@ extern "C" {
 void itfMsgSetFontAngleLayout(s32 a0);
 f32 itfTweenUpdate(itfTweenWork *a0);
 void itfMsgSystemFontLayout(s32 a0);
-s64 itfSparkUpdate(itfSparkWork *a0, f32 a1);
-s64 itfMsgWindowUpdate(s64 id);
+s32 itfSparkUpdate(itfSparkWork *a0, f32 a1);
+s32 itfMsgWindowUpdate(s64 id);
 u32 *itfMsgStyleSetAlt(s32 a0, itfMsgStyle *a1);
 s64 itfMsgRepeatScaleSet(s64 flags);
 void itfWaitAnimShow(s64 a0);

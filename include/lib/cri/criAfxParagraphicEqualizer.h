@@ -17,7 +17,7 @@ u32 *criAfx_ApplyParameters(void *a0);
 s64 criAfx_GetCounts(u64 a0, u32 *a1, u32 *a2);
 void *criAfxParagraphicEqualizer_GetDescriptor(void);
 const char *criAfxChannelSplitEqualizer_GetName(void);
-s64 criAfxParagraphicEqualizer_CalculateWorkSize(s32 *a0);
+s32 criAfxParagraphicEqualizer_CalculateWorkSize(s32 *a0);
 f32 *criAfxParagraphicEqualizer_Initialize(s32 *config, s64 work, s32 workSize);
 u32 *criAfxParagraphicEqualizer_ResetParameters(void *a0);
 u32 *criAfx_Finalize(void *a0);

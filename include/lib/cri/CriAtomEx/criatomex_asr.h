@@ -15,7 +15,7 @@ void criAtomExAsrRack_SetBusVolume(s32 a0, s32 a1, long double a2);
 s64 criAtomExAsrRack_SetBusPan3dValues(s64 a0, s64 a1, f32 a2, f32 a3, f32 a4);
 void criAtomExAsrRack_GetBusPan3dValues(s32 a0, s32 a1, f32 *a2, f32 *a3, f32 *a4);
 void criAtomExAsrRack_SetBusSendLevel(s32 a0, s32 a1, s32 a2, long double a3);
-s64 criAtomExAsr_CalculateWorkSizeForDspBusSetting(s32 asrId, CriAtomConfigObjTag *config);
+s32 criAtomExAsr_CalculateWorkSizeForDspBusSetting(s32 asrId, CriAtomConfigObjTag *config);
 void criAtomExAsr_SetBusConfigFromBusInfo(s32 a0, s32 a1, CriAtomExAcfDspBusInfoTag *a2, CriAsrBusDspConfig *a3);
 void criAtomExAsrRack_AttachDspBusSettingInternal(s32 a0, CriAtomConfigObjTag *a1, CriAtomExAcfDspSettingInfoTag *a2, s32 a3);
 CriAsrTag *criAtomExAsrRack_DetachDspBusSettingInternal(s32 a0);

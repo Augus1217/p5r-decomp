@@ -71,7 +71,8 @@ typedef struct fldMarukiWipeRes_tag
     s64 pNameAux; ///< 0x18
     s64 pMesh; ///< 0x20
     s64 pNode; ///< 0x28
-    u8 unk30[8]; ///< 0x30
+    s32 flags; ///< 0x30
+    u8 unk34[4]; ///< 0x34
     s64 pTex; ///< 0x38
     u8 unk40[32]; ///< 0x40
     s64 pAnim; ///< 0x60
@@ -94,7 +95,8 @@ OFFSET_ASSERT(fldMarukiWipeRes, pName, 16);
 OFFSET_ASSERT(fldMarukiWipeRes, pNameAux, 24);
 OFFSET_ASSERT(fldMarukiWipeRes, pMesh, 32);
 OFFSET_ASSERT(fldMarukiWipeRes, pNode, 40);
-OFFSET_ASSERT(fldMarukiWipeRes, unk30, 48);
+OFFSET_ASSERT(fldMarukiWipeRes, flags, 48);
+OFFSET_ASSERT(fldMarukiWipeRes, unk34, 52);
 OFFSET_ASSERT(fldMarukiWipeRes, pTex, 56);
 OFFSET_ASSERT(fldMarukiWipeRes, unk40, 64);
 OFFSET_ASSERT(fldMarukiWipeRes, pAnim, 96);
@@ -119,7 +121,8 @@ typedef struct fldMarukiWipeRun_tag
     s64 pRenderTex; ///< 0x18
     s64 pMesh; ///< 0x20
     s64 pNode; ///< 0x28
-    u8 unk30[8]; ///< 0x30
+    s32 stateFlags; ///< 0x30
+    u8 unk34[4]; ///< 0x34
     s64 pTex; ///< 0x38
     u8 dofOn; ///< 0x40
     u8 unk41[3]; ///< 0x41
@@ -142,7 +145,8 @@ OFFSET_ASSERT(fldMarukiWipeRun, unk10, 16);
 OFFSET_ASSERT(fldMarukiWipeRun, pRenderTex, 24);
 OFFSET_ASSERT(fldMarukiWipeRun, pMesh, 32);
 OFFSET_ASSERT(fldMarukiWipeRun, pNode, 40);
-OFFSET_ASSERT(fldMarukiWipeRun, unk30, 48);
+OFFSET_ASSERT(fldMarukiWipeRun, stateFlags, 48);
+OFFSET_ASSERT(fldMarukiWipeRun, unk34, 52);
 OFFSET_ASSERT(fldMarukiWipeRun, pTex, 56);
 OFFSET_ASSERT(fldMarukiWipeRun, dofOn, 64);
 OFFSET_ASSERT(fldMarukiWipeRun, unk41, 65);
@@ -228,14 +232,15 @@ typedef struct fldPanelTwinSceneWork_tag
     u8 unk0[32]; ///< 0x0
     s64 pMesh; ///< 0x20
     s64 pNode; ///< 0x28
-    u8 unk30[48]; ///< 0x30
+    s32 flags; ///< 0x30
+    u8 unk34[44]; ///< 0x34
     s64 pAnimState; ///< 0x60
     s64 pAnimTarget; ///< 0x68
     s64 pAnimIn; ///< 0x70
     s64 pAnimOut; ///< 0x78
     s64 pAnimHold; ///< 0x80
     s64 pAnimEnd; ///< 0x88
-    u8 unk90[48]; ///< 0x90
+    cmpUiAnimObjectState *pAnimStates[6]; ///< 0x90
     s16 drawFlags; ///< 0xC0
     u8 unkc2[2]; ///< 0xC2
     u8 isVisible; ///< 0xC4
@@ -247,14 +252,15 @@ SIZE_ASSERT(fldPanelTwinSceneWork, 208);
 OFFSET_ASSERT(fldPanelTwinSceneWork, unk0, 0);
 OFFSET_ASSERT(fldPanelTwinSceneWork, pMesh, 32);
 OFFSET_ASSERT(fldPanelTwinSceneWork, pNode, 40);
-OFFSET_ASSERT(fldPanelTwinSceneWork, unk30, 48);
+OFFSET_ASSERT(fldPanelTwinSceneWork, flags, 48);
+OFFSET_ASSERT(fldPanelTwinSceneWork, unk34, 52);
 OFFSET_ASSERT(fldPanelTwinSceneWork, pAnimState, 96);
 OFFSET_ASSERT(fldPanelTwinSceneWork, pAnimTarget, 104);
 OFFSET_ASSERT(fldPanelTwinSceneWork, pAnimIn, 112);
 OFFSET_ASSERT(fldPanelTwinSceneWork, pAnimOut, 120);
 OFFSET_ASSERT(fldPanelTwinSceneWork, pAnimHold, 128);
 OFFSET_ASSERT(fldPanelTwinSceneWork, pAnimEnd, 136);
-OFFSET_ASSERT(fldPanelTwinSceneWork, unk90, 144);
+OFFSET_ASSERT(fldPanelTwinSceneWork, pAnimStates, 144);
 OFFSET_ASSERT(fldPanelTwinSceneWork, drawFlags, 192);
 OFFSET_ASSERT(fldPanelTwinSceneWork, unkc2, 194);
 OFFSET_ASSERT(fldPanelTwinSceneWork, isVisible, 196);
@@ -267,7 +273,9 @@ typedef struct fldScreenCapture_tag
     u8 unk0[16]; ///< 0x0
     s64 pTexture; ///< 0x10
     s64 pTextureAux; ///< 0x18
-    u8 unk20[162]; ///< 0x20
+    u8 unk20[160]; ///< 0x20
+    u8 flags; ///< 0xC0
+    u8 unkc1[1]; ///< 0xC1
     u8 pad_c2[6]; ///< 0xC2
 } fldScreenCapture;
 SIZE_ASSERT(fldScreenCapture, 200);
@@ -275,6 +283,8 @@ OFFSET_ASSERT(fldScreenCapture, unk0, 0);
 OFFSET_ASSERT(fldScreenCapture, pTexture, 16);
 OFFSET_ASSERT(fldScreenCapture, pTextureAux, 24);
 OFFSET_ASSERT(fldScreenCapture, unk20, 32);
+OFFSET_ASSERT(fldScreenCapture, flags, 192);
+OFFSET_ASSERT(fldScreenCapture, unkc1, 193);
 
 /// Size 0x50.
 typedef struct fldSoundHolderOwner_tag

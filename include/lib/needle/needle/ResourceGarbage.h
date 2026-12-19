@@ -17,6 +17,7 @@ OFFSET_ASSERT(gfdGfxHandle, unk1, 1);
 OFFSET_ASSERT(gfdGfxHandle, valid, 88);
 OFFSET_ASSERT(gfdGfxHandle, unk5c, 92);
 
+#ifdef __cplusplus
 namespace hh { namespace needle { 
 /// Size 0x20.
 class ResourceGarbage
@@ -36,6 +37,7 @@ SIZE_ASSERT(hh::needle::ResourceGarbage, 32);
 OFFSET_ASSERT(hh::needle::ResourceGarbage, m_pResource, 8);
 OFFSET_ASSERT(hh::needle::ResourceGarbage, m_pResourceList, 16);
 OFFSET_ASSERT(hh::needle::ResourceGarbage, m_pGarbageList, 24);
+#endif
 
 /// Size 0x68.
 typedef struct needleGfxBuffer_tag
@@ -155,25 +157,31 @@ SIZE_ASSERT(needleResourceView, 80);
 OFFSET_ASSERT(needleResourceView, unk0, 0);
 OFFSET_ASSERT(needleResourceView, pResource, 72);
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s64 needleGfxBufferInit(needleGfxBuffer *a0);
+#ifdef __cplusplus
 }
+#endif
 
-namespace hh { namespace needle { void *SystemMemoryAlloc(unsigned long size, unsigned long align); } }
+#ifdef __cplusplus
+namespace hh { namespace needle { void *SystemMemoryAlloc(u64 size, u64 align); } }
 namespace hh { namespace needle { void SystemMemoryFree(void *p); } }
 namespace hh { namespace needle { void HeapInitMeasureInfo(needleHeapMeasureInfo *info); } }
-namespace hh { namespace needle { void GetAllocatableMemorySize(unsigned long *pSizeOut); } }
-namespace hh { namespace needle { u64 HeapTakeSize(unsigned long *pRemain, unsigned long size); } }
-namespace hh { namespace needle { u64 HeapReserveSize(needleHeapReserveState *state, long size); } }
-namespace hh { namespace needle { u64 AllocateAlignedMemory(unsigned long size); } }
+namespace hh { namespace needle { void GetAllocatableMemorySize(u64 *pSizeOut); } }
+namespace hh { namespace needle { u64 HeapTakeSize(u64 *pRemain, u64 size); } }
+namespace hh { namespace needle { u64 HeapReserveSize(needleHeapReserveState *state, s64 size); } }
+namespace hh { namespace needle { u64 AllocateAlignedMemory(u64 size); } }
 namespace hh { namespace needle { s64 HeapInitMutex(needleHeapMutex *lock); } }
 namespace hh { namespace needle { s64 HeapLinkNode(needleHeapListNode *node, needleHeapRegistry *registry); } }
 namespace hh { namespace needle { s64 HeapProxySetUnkFlag(needleGpuDevice_t *a0, char a1); } }
 namespace hh { namespace needle { s64 HeapProxyIsUnkFlag(needleGpuDeviceGet_t *a0); } }
-namespace hh { namespace needle { s64 HeapProxySetUnkValue(needleGpuDeviceSet_t *a0, int a1); } }
-namespace hh { namespace needle { s64 HeapProxySetupRange(needleHeapProxyRender *a0, int a1, long a2, char a3, char a4); } }
-namespace hh { namespace needle { s64 CreateContext(needleHandlePool *a0, long a1, needleResource **a2); } }
-namespace hh { namespace needle { s64 InitContext(netWrapperItemList *a0, unsigned int *a1); } }
+namespace hh { namespace needle { s64 HeapProxySetUnkValue(needleGpuDeviceSet_t *a0, s32 a1); } }
+namespace hh { namespace needle { s64 HeapProxySetupRange(needleHeapProxyRender *a0, s32 a1, s64 a2, char a3, char a4); } }
+namespace hh { namespace needle { s32 CreateContext(needleHandlePool *a0, s64 a1, needleResource **a2); } }
+namespace hh { namespace needle { s64 InitContext(netWrapperItemList *a0, u32 *a1); } }
 namespace hh { namespace needle { s64 nxGfxBufferDestroy(gfdGfxHandle *a0); } }
 namespace hh { namespace needle { void nxGfxBufferFinalize(gfdGfxHandle *a0); } }
 namespace hh { namespace needle { void *BufferMap(needleResourceView *pBuffer); } }
+#endif

@@ -12,7 +12,7 @@ public:
     void PlayVoiceAction();
     void PlayVoiceDamage();
     void PlayVoiceSkill();
-    s64 PlayVoiceSkillEx(long a0, long a1, char a2);
+    s64 PlayVoiceSkillEx(s64 a0, s64 a1, char a2);
     void PlayVoiceCritical();
     void PlayVoiceWeak();
     void PlayVoiceGuard();

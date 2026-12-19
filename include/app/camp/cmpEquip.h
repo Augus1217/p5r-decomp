@@ -2,6 +2,59 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/camp/cmpMisc.h"
+#include "app/camp/cmpSeqBase.h"
+#include "app/camp/cmpStateBase.h"
+
+/// Size 0x8.
+typedef struct cmpEquipItemIds_tag
+{
+    s16 equipId; ///< 0x0
+    s16 itemId; ///< 0x2
+    s16 subItemId; ///< 0x4
+    s16 equipType; ///< 0x6
+} cmpEquipItemIds;
+SIZE_ASSERT(cmpEquipItemIds, 8);
+OFFSET_ASSERT(cmpEquipItemIds, equipId, 0);
+OFFSET_ASSERT(cmpEquipItemIds, itemId, 2);
+OFFSET_ASSERT(cmpEquipItemIds, subItemId, 4);
+OFFSET_ASSERT(cmpEquipItemIds, equipType, 6);
+
+/// Size 0x40.
+typedef struct cmpEquipBackPageAnim_tag
+{
+    s32 flags; ///< 0x0
+    u8 unk4[12]; ///< 0x4
+    f32 rateFrom; ///< 0x10
+    f32 rateTo; ///< 0x14
+    f32 rateTime; ///< 0x18
+    f32 offsetX; ///< 0x1C
+    f32 offsetY; ///< 0x20
+    f32 scaleX; ///< 0x24
+    f32 scaleY; ///< 0x28
+    u8 isDone; ///< 0x2C
+    u8 unk2d[3]; ///< 0x2D
+    f32 fromX; ///< 0x30
+    f32 ampY; ///< 0x34
+    f32 fromScaleX; ///< 0x38
+    f32 fromScaleY; ///< 0x3C
+} cmpEquipBackPageAnim;
+SIZE_ASSERT(cmpEquipBackPageAnim, 64);
+OFFSET_ASSERT(cmpEquipBackPageAnim, flags, 0);
+OFFSET_ASSERT(cmpEquipBackPageAnim, unk4, 4);
+OFFSET_ASSERT(cmpEquipBackPageAnim, rateFrom, 16);
+OFFSET_ASSERT(cmpEquipBackPageAnim, rateTo, 20);
+OFFSET_ASSERT(cmpEquipBackPageAnim, rateTime, 24);
+OFFSET_ASSERT(cmpEquipBackPageAnim, offsetX, 28);
+OFFSET_ASSERT(cmpEquipBackPageAnim, offsetY, 32);
+OFFSET_ASSERT(cmpEquipBackPageAnim, scaleX, 36);
+OFFSET_ASSERT(cmpEquipBackPageAnim, scaleY, 40);
+OFFSET_ASSERT(cmpEquipBackPageAnim, isDone, 44);
+OFFSET_ASSERT(cmpEquipBackPageAnim, unk2d, 45);
+OFFSET_ASSERT(cmpEquipBackPageAnim, fromX, 48);
+OFFSET_ASSERT(cmpEquipBackPageAnim, ampY, 52);
+OFFSET_ASSERT(cmpEquipBackPageAnim, fromScaleX, 56);
+OFFSET_ASSERT(cmpEquipBackPageAnim, fromScaleY, 60);
 
 /// Size 0x1B228.
 struct _cmp_equip_draw_type
@@ -18,11 +71,16 @@ struct _cmp_equip_draw_type
     s16 unk30; ///< 0x30
     u8 unk32[2]; ///< 0x32
     s16 unk34; ///< 0x34
-    u8 unk36[20]; ///< 0x36
+    cmpMiscMemberList equipList; ///< 0x36
+    u8 unk3e[12]; ///< 0x3E
     s16 memberNum; ///< 0x4A
-    u8 unk4c[12288]; ///< 0x4C
+    u8 unk4c[20]; ///< 0x4C
+    f32 scrollPos; ///< 0x60
+    u8 unk64[12264]; ///< 0x64
     s16 limitIdx; ///< 0x304C
-    u8 unk304e[114]; ///< 0x304E
+    u8 unk304e[4]; ///< 0x304E
+    cmpEquipItemIds equipItemIds; ///< 0x3052
+    u8 unk305a[102]; ///< 0x305A
     u8 seqFront; ///< 0x30C0
     u8 unk30c1[31]; ///< 0x30C1
     u8 seqBack; ///< 0x30E0
@@ -52,7 +110,11 @@ struct _cmp_equip_draw_type
     u8 seqBar; ///< 0x3220
     u8 unk3221[31]; ///< 0x3221
     u8 seqHighlight; ///< 0x3240
-    u8 unk3241[115]; ///< 0x3241
+    u8 unk3241[31]; ///< 0x3241
+    _cmpSeqBase_t seqAnim; ///< 0x3260
+    _cmpStateBase_t stateMain; ///< 0x3280
+    _cmpStateBase_t stateSub; ///< 0x3298
+    u8 unk32b0[4]; ///< 0x32B0
     s32 unk32b4; ///< 0x32B4
     s32 unk32b8; ///< 0x32B8
     u8 unk32bc[16]; ///< 0x32BC
@@ -64,7 +126,9 @@ struct _cmp_equip_draw_type
     s32 unk3300; ///< 0x3300
     u8 unk3304[20]; ///< 0x3304
     s32 unk3318; ///< 0x3318
-    u8 unk331c[40]; ///< 0x331C
+    u8 unk331c[12]; ///< 0x331C
+    _cmpStateBase_t stateExtra; ///< 0x3328
+    u8 unk3340[4]; ///< 0x3340
     f32 unk3344; ///< 0x3344
     u8 unk3348[24]; ///< 0x3348
     s32 needRefresh; ///< 0x3360
@@ -76,7 +140,18 @@ struct _cmp_equip_draw_type
     f32 fadeTimer; ///< 0x338C
     u8 unk3390[40]; ///< 0x3390
     f32 blinkTimer; ///< 0x33B8
-    u8 unk33bc[652]; ///< 0x33BC
+    u8 unk33bc[4]; ///< 0x33BC
+    cmpEquipBackPageAnim backPageAnim; ///< 0x33C0
+    u8 animBuf0[64]; ///< 0x3400
+    u8 animBuf1[64]; ///< 0x3440
+    u8 animBuf2[64]; ///< 0x3480
+    u8 animBuf3[64]; ///< 0x34C0
+    u8 animBuf4[64]; ///< 0x3500
+    u8 animBuf5[64]; ///< 0x3540
+    u8 animBuf6[64]; ///< 0x3580
+    u8 animBuf7[64]; ///< 0x35C0
+    u8 animBuf8[64]; ///< 0x3600
+    u8 unk3640[8]; ///< 0x3640
     f32 unk3648; ///< 0x3648
     s32 waitTime; ///< 0x364C
     u8 unk3650[56]; ///< 0x3650
@@ -143,7 +218,8 @@ struct _cmp_equip_draw_type
     u8 unk3968[24]; ///< 0x3968
     f32 unk3980; ///< 0x3980
     f32 unk3984; ///< 0x3984
-    u8 unk3988[712]; ///< 0x3988
+    u8 unk3988[16]; ///< 0x3988
+    u8 workBuf[696]; ///< 0x3998
     f32 unk3c50; ///< 0x3C50
     u8 unk3c54[4]; ///< 0x3C54
     f32 unk3c58; ///< 0x3C58
@@ -159,7 +235,8 @@ struct _cmp_equip_draw_type
     u8 unk3cd0[24]; ///< 0x3CD0
     f32 unk3ce8; ///< 0x3CE8
     f32 unk3cec; ///< 0x3CEC
-    u8 unk3cf0[272]; ///< 0x3CF0
+    u8 unk3cf0[16]; ///< 0x3CF0
+    u8 slotData[256]; ///< 0x3D00
     s32 unk3e00; ///< 0x3E00
     s32 unk3e04; ///< 0x3E04
     s32 unk3e08; ///< 0x3E08
@@ -204,11 +281,16 @@ OFFSET_ASSERT(_cmp_equip_draw_type, unk2e, 46);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk30, 48);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk32, 50);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk34, 52);
-OFFSET_ASSERT(_cmp_equip_draw_type, unk36, 54);
+OFFSET_ASSERT(_cmp_equip_draw_type, equipList, 54);
+OFFSET_ASSERT(_cmp_equip_draw_type, unk3e, 62);
 OFFSET_ASSERT(_cmp_equip_draw_type, memberNum, 74);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk4c, 76);
+OFFSET_ASSERT(_cmp_equip_draw_type, scrollPos, 96);
+OFFSET_ASSERT(_cmp_equip_draw_type, unk64, 100);
 OFFSET_ASSERT(_cmp_equip_draw_type, limitIdx, 12364);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk304e, 12366);
+OFFSET_ASSERT(_cmp_equip_draw_type, equipItemIds, 12370);
+OFFSET_ASSERT(_cmp_equip_draw_type, unk305a, 12378);
 OFFSET_ASSERT(_cmp_equip_draw_type, seqFront, 12480);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk30c1, 12481);
 OFFSET_ASSERT(_cmp_equip_draw_type, seqBack, 12512);
@@ -239,6 +321,10 @@ OFFSET_ASSERT(_cmp_equip_draw_type, seqBar, 12832);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3221, 12833);
 OFFSET_ASSERT(_cmp_equip_draw_type, seqHighlight, 12864);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3241, 12865);
+OFFSET_ASSERT(_cmp_equip_draw_type, seqAnim, 12896);
+OFFSET_ASSERT(_cmp_equip_draw_type, stateMain, 12928);
+OFFSET_ASSERT(_cmp_equip_draw_type, stateSub, 12952);
+OFFSET_ASSERT(_cmp_equip_draw_type, unk32b0, 12976);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk32b4, 12980);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk32b8, 12984);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk32bc, 12988);
@@ -251,6 +337,8 @@ OFFSET_ASSERT(_cmp_equip_draw_type, unk3300, 13056);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3304, 13060);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3318, 13080);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk331c, 13084);
+OFFSET_ASSERT(_cmp_equip_draw_type, stateExtra, 13096);
+OFFSET_ASSERT(_cmp_equip_draw_type, unk3340, 13120);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3344, 13124);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3348, 13128);
 OFFSET_ASSERT(_cmp_equip_draw_type, needRefresh, 13152);
@@ -263,6 +351,17 @@ OFFSET_ASSERT(_cmp_equip_draw_type, fadeTimer, 13196);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3390, 13200);
 OFFSET_ASSERT(_cmp_equip_draw_type, blinkTimer, 13240);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk33bc, 13244);
+OFFSET_ASSERT(_cmp_equip_draw_type, backPageAnim, 13248);
+OFFSET_ASSERT(_cmp_equip_draw_type, animBuf0, 13312);
+OFFSET_ASSERT(_cmp_equip_draw_type, animBuf1, 13376);
+OFFSET_ASSERT(_cmp_equip_draw_type, animBuf2, 13440);
+OFFSET_ASSERT(_cmp_equip_draw_type, animBuf3, 13504);
+OFFSET_ASSERT(_cmp_equip_draw_type, animBuf4, 13568);
+OFFSET_ASSERT(_cmp_equip_draw_type, animBuf5, 13632);
+OFFSET_ASSERT(_cmp_equip_draw_type, animBuf6, 13696);
+OFFSET_ASSERT(_cmp_equip_draw_type, animBuf7, 13760);
+OFFSET_ASSERT(_cmp_equip_draw_type, animBuf8, 13824);
+OFFSET_ASSERT(_cmp_equip_draw_type, unk3640, 13888);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3648, 13896);
 OFFSET_ASSERT(_cmp_equip_draw_type, waitTime, 13900);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3650, 13904);
@@ -330,6 +429,7 @@ OFFSET_ASSERT(_cmp_equip_draw_type, unk3968, 14696);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3980, 14720);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3984, 14724);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3988, 14728);
+OFFSET_ASSERT(_cmp_equip_draw_type, workBuf, 14744);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3c50, 15440);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3c54, 15444);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3c58, 15448);
@@ -346,6 +446,7 @@ OFFSET_ASSERT(_cmp_equip_draw_type, unk3cd0, 15568);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3ce8, 15592);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3cec, 15596);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3cf0, 15600);
+OFFSET_ASSERT(_cmp_equip_draw_type, slotData, 15616);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3e00, 15872);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3e04, 15876);
 OFFSET_ASSERT(_cmp_equip_draw_type, unk3e08, 15880);
@@ -425,12 +526,27 @@ OFFSET_ASSERT(cmpEquipActItemState, selectIndex, 13240);
 OFFSET_ASSERT(cmpEquipActItemState, selectedItem, 13244);
 OFFSET_ASSERT(cmpEquipActItemState, unk33be, 13246);
 
+/// Size 0x340.
+typedef struct cmpEquipArrangeState_tag
+{
+    s16 index; ///< 0x0
+    u8 unk2[826]; ///< 0x2
+    s16 state; ///< 0x33C
+    u8 unk33e[2]; ///< 0x33E
+} cmpEquipArrangeState;
+SIZE_ASSERT(cmpEquipArrangeState, 832);
+OFFSET_ASSERT(cmpEquipArrangeState, index, 0);
+OFFSET_ASSERT(cmpEquipArrangeState, unk2, 2);
+OFFSET_ASSERT(cmpEquipArrangeState, state, 828);
+OFFSET_ASSERT(cmpEquipArrangeState, unk33e, 830);
+
 /// Size 0x3E48.
 typedef struct cmpEquipArrange_tag
 {
     u8 unk0[46]; ///< 0x0
     s16 index; ///< 0x2E
-    u8 unk30[13148]; ///< 0x30
+    u8 unk30[12316]; ///< 0x30
+    cmpEquipArrangeState arrangeState; ///< 0x304C
     s32 count; ///< 0x338C
     s16 itemId; ///< 0x3390
     u8 unk3392[2710]; ///< 0x3392
@@ -447,6 +563,7 @@ SIZE_ASSERT(cmpEquipArrange, 15944);
 OFFSET_ASSERT(cmpEquipArrange, unk0, 0);
 OFFSET_ASSERT(cmpEquipArrange, index, 46);
 OFFSET_ASSERT(cmpEquipArrange, unk30, 48);
+OFFSET_ASSERT(cmpEquipArrange, arrangeState, 12364);
 OFFSET_ASSERT(cmpEquipArrange, count, 13196);
 OFFSET_ASSERT(cmpEquipArrange, itemId, 13200);
 OFFSET_ASSERT(cmpEquipArrange, unk3392, 13202);
@@ -478,7 +595,8 @@ typedef struct cmpEquipDestroyState_tag
 {
     u8 unk0[32]; ///< 0x0
     s32 state; ///< 0x20
-    u8 unk24[38]; ///< 0x24
+    u8 unk24[18]; ///< 0x24
+    u16 destroyIds[10]; ///< 0x36
     s16 listCount; ///< 0x4A
     u8 unk4c[4]; ///< 0x4C
 } cmpEquipDestroyState;
@@ -486,6 +604,7 @@ SIZE_ASSERT(cmpEquipDestroyState, 80);
 OFFSET_ASSERT(cmpEquipDestroyState, unk0, 0);
 OFFSET_ASSERT(cmpEquipDestroyState, state, 32);
 OFFSET_ASSERT(cmpEquipDestroyState, unk24, 36);
+OFFSET_ASSERT(cmpEquipDestroyState, destroyIds, 54);
 OFFSET_ASSERT(cmpEquipDestroyState, listCount, 74);
 OFFSET_ASSERT(cmpEquipDestroyState, unk4c, 76);
 
@@ -677,7 +796,11 @@ typedef struct cmpEquipGun_tag
     u8 unk0[42]; ///< 0x0
     s16 slotIndex; ///< 0x2A
     s16 slotStep; ///< 0x2C
-    u8 unk2e[15906]; ///< 0x2E
+    u8 unk2e[12690]; ///< 0x2E
+    _cmpSeqBase_t seqBase; ///< 0x31C0
+    u8 unk31e0[352]; ///< 0x31E0
+    _cmpStateBase_t stateBase; ///< 0x3340
+    u8 unk3358[2808]; ///< 0x3358
     f32 aimAX; ///< 0x3E50
     f32 aimAY; ///< 0x3E54
     f32 aimBX; ///< 0x3E58
@@ -692,6 +815,10 @@ OFFSET_ASSERT(cmpEquipGun, unk0, 0);
 OFFSET_ASSERT(cmpEquipGun, slotIndex, 42);
 OFFSET_ASSERT(cmpEquipGun, slotStep, 44);
 OFFSET_ASSERT(cmpEquipGun, unk2e, 46);
+OFFSET_ASSERT(cmpEquipGun, seqBase, 12736);
+OFFSET_ASSERT(cmpEquipGun, unk31e0, 12768);
+OFFSET_ASSERT(cmpEquipGun, stateBase, 13120);
+OFFSET_ASSERT(cmpEquipGun, unk3358, 13144);
 OFFSET_ASSERT(cmpEquipGun, aimAX, 15952);
 OFFSET_ASSERT(cmpEquipGun, aimAY, 15956);
 OFFSET_ASSERT(cmpEquipGun, aimBX, 15960);
@@ -770,7 +897,8 @@ typedef struct cmpEquipItemHelpState_tag
 {
     u8 unk0[14]; ///< 0x0
     s16 slotIndex; ///< 0xE
-    u8 unk10[13156]; ///< 0x10
+    u8 unk10[14]; ///< 0x10
+    u16 dataTable[6571]; ///< 0x1E
     f32 moveValue; ///< 0x3374
     u8 unk3378[4]; ///< 0x3378
     s16 cursorCol; ///< 0x337C
@@ -790,6 +918,7 @@ SIZE_ASSERT(cmpEquipItemHelpState, 15928);
 OFFSET_ASSERT(cmpEquipItemHelpState, unk0, 0);
 OFFSET_ASSERT(cmpEquipItemHelpState, slotIndex, 14);
 OFFSET_ASSERT(cmpEquipItemHelpState, unk10, 16);
+OFFSET_ASSERT(cmpEquipItemHelpState, dataTable, 30);
 OFFSET_ASSERT(cmpEquipItemHelpState, moveValue, 13172);
 OFFSET_ASSERT(cmpEquipItemHelpState, unk3378, 13176);
 OFFSET_ASSERT(cmpEquipItemHelpState, cursorCol, 13180);
@@ -834,7 +963,8 @@ OFFSET_ASSERT(cmpEquipPage, animTime, 12812);
 /// Size 0x12.
 typedef struct cmpEquipPanel_tag
 {
-    u8 unk0[2]; ///< 0x0
+    u8 field_0; ///< 0x0
+    u8 unk1[1]; ///< 0x1
     s8 cellA; ///< 0x2
     u8 unk3[1]; ///< 0x3
     s8 cellB; ///< 0x4
@@ -852,7 +982,8 @@ typedef struct cmpEquipPanel_tag
     s16 flags; ///< 0x10
 } cmpEquipPanel;
 SIZE_ASSERT(cmpEquipPanel, 18);
-OFFSET_ASSERT(cmpEquipPanel, unk0, 0);
+OFFSET_ASSERT(cmpEquipPanel, field_0, 0);
+OFFSET_ASSERT(cmpEquipPanel, unk1, 1);
 OFFSET_ASSERT(cmpEquipPanel, cellA, 2);
 OFFSET_ASSERT(cmpEquipPanel, unk3, 3);
 OFFSET_ASSERT(cmpEquipPanel, cellB, 4);
@@ -913,12 +1044,12 @@ extern "C" {
 s32 cmpEquipGetEquipID(s32 id);
 void cmpInitCampEquip(_cmp_equip_draw_type *cmpEquipDraw);
 void cmpEquipCreateItemList(_cmp_equip_draw_type *cmpEquipDraw);
-s64 cmpEquipSyncOnce(cmpEquipSync *a0);
+s32 cmpEquipSyncOnce(cmpEquipSync *a0);
 void cmpEquipDrawBackPage(_cmp_equip_draw_type *cmpEquipDraw);
 char cmpCampEquipDraw(cmpRootEquipPage *a0);
 void cmpEquipDrawPage(_cmp_equip_draw_type *cmpEquipDraw);
 void cmpEquipDrawFrontPage(_cmp_equip_draw_type *cmpEquipDraw);
-s64 cmpEquipSetSlotValue(void *a0, s32 slot, s32 a2);
+s32 cmpEquipSetSlotValue(void *a0, s32 slot, s32 a2);
 datItemBag *cmpEquipTakeItemId(cmpEquipItemCursor *a0);
 void cmpEquipResetCursorState(cmpEquipCursor *a0);
 void cmpEquipResetEquipState(cmpEquipEquipState *a0);
@@ -936,8 +1067,8 @@ s64 cmpEquipGetDataRef(void);
 void cmpEquipGetBackGroundData(_cmp_equip_type *pEquip, gfdCommonVec2 *pPos, gfdCommonVec2 *pSize, f32 *pRot, u8 *pAlpha);
 void cmpEquipGetPcListBGData(cmpEquipPcListState *a0, f32 *a1, f32 *a3, f32 *a4, f32 *a5, u8 *a6, f32 *a7, char *a8, f32 *a9, f32 *a10);
 void cmpEquipGetDrawParams(cmpEquipPage *a0, f32 *a1, f32 *a2, u8 *a3);
-void cmpEquipDrawItemPanel(u32 a1, _item_disp_type *a1_, long double a3, f32 a4, long double a5, long double a6);
-s64 cmpEquipDrawEquip(u16 a1, u32 a1_, u32 a3, u8 a4, s16 a5, f32 a6, f32 a7, long double a8, long double a9);
+void cmpEquipDrawItemPanel(u32 a1, _item_disp_type *a2, long double a3, f32 a4, long double a5, long double a6);
+s64 cmpEquipDrawEquip(u16 a1, u32 a2, u32 a3, u8 a4, s16 a5, f32 a6, f32 a7, long double a8, long double a9);
 void cmpEquipAddAnimEntry(cmpEquipDrawItem *a0, s16 a1, cmpEquipPanel *a2, f32 a3, f32 a4);
 void cmpEquipDrawItemHelp(u32 a0, cmpEquipItemRow *a1, char a2, cmpEquipItemHelpState *a3, long double a4, long double a5);
 f32 cmpDrawCount(u8 a0, u16 a1, sprWork_s *work, f32 a3, f32 a4);

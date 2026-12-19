@@ -30,8 +30,8 @@ OFFSET_ASSERT(appResrcTable, pEntries, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 appResrcTableGetEntryId(appResrcTable *a0, u16 a1);
-s64 appResrcTableGetEntryResId(appPCDObjDefTable *a0, u16 a1);
+s32 appResrcTableGetEntryId(appResrcTable *a0, u16 a1);
+s32 appResrcTableGetEntryResId(appPCDObjDefTable *a0, u16 a1);
 u8 appResrcGetAnimId(appPCDObjDefTable *pObjDef, u16 a1);
 u8 appResrcGetAnimRandom(appPCDObjDefTable *pObjDef, u16 a1);
 u8 appResrcGetVisible_0(appPCDObjDefTable *pObjDef, u16 a1);
@@ -45,7 +45,7 @@ s32 appResrcGetPlaceRotY(appPCDObjDefTable *pObjDef, u16 a1);
 s32 appResrcGetPlaceRotZ(appPCDObjDefTable *pObjDef, u16 a1);
 u16 appResrcFieldObjGetFullId(appPCDObjDefTable *a0, u16 a1);
 f32 appResrcGetPlaceScale(appPCDObjDefTable *a0, u16 a1, f32 a2);
-s64 fldEnemyCheckEncountSkip(void);
+s32 fldEnemyCheckEncountSkip(void);
 #ifdef __cplusplus
 }
 #endif

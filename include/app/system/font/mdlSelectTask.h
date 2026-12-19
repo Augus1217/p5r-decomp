@@ -51,8 +51,8 @@ s64 mdlSelectJobUpdate(mdlSelectJob *a0);
 void itfTaskFreeWork(gfdTask *a0);
 void itfObjectsRelease(itfSceneObjects *a0);
 s64 itfSelectTaskSetFlag(s32 index);
-s64 itfSelectTaskIsReady(s32 index);
-s64 itfSelectTaskGetResult(s32 index);
+s32 itfSelectTaskIsReady(s32 index);
+s32 itfSelectTaskGetResult(s32 index);
 #ifdef __cplusplus
 }
 #endif

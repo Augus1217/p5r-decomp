@@ -87,8 +87,8 @@ public:
     s64 Initialize();
     s64 ClientWaitLeaveMesh();
     void Cleanup();
-    nn::pia::Result StartKickout(unsigned char a0, nn::pia::mesh::KickoutManageJob::KickoutReason a1);
-    s64 SetLeaveEventStationIndex(unsigned char a0);
+    nn::pia::Result StartKickout(u8 a0, nn::pia::mesh::KickoutManageJob::KickoutReason a1);
+    s64 SetLeaveEventStationIndex(u8 a0);
     void Trace(nn::pia::common::TraceFlag const&a0) const;
     s64 SetKickoutFlag();
     s64 KickoutFromNetwork(nn::pia::common::StationAddress const&a0);

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/ImplDX11/NeedleResourceContainer.h"
 
 /// Size 0x8.
 typedef struct appKeyboardButtonHeap_tag
@@ -66,21 +67,22 @@ typedef struct appKeyboard_tag
     appKeyboardRawHeap *pRawHeap; ///< 0x48
     s64 pIndexBuf; ///< 0x50
     s64 indexCount; ///< 0x58
-    u8 unk60[8]; ///< 0x60
+    s64 indexAlloc; ///< 0x60
     appKeyboardIndexHeap *pIndexHeap; ///< 0x68
     s64 pRecordBuf; ///< 0x70
     s64 recordCount; ///< 0x78
-    u8 unk80[8]; ///< 0x80
+    s64 recordAlloc; ///< 0x80
     appKeyboardRecordHeap *pRecordHeap; ///< 0x88
     s64 pStateBuf; ///< 0x90
     s64 stateCount; ///< 0x98
-    u8 unka0[8]; ///< 0xA0
+    s64 stateAlloc; ///< 0xA0
     appKeyboardStateHeap *pStateHeap; ///< 0xA8
     s64 pButtonBuf; ///< 0xB0
     s64 buttonCount; ///< 0xB8
-    u8 unkc0[8]; ///< 0xC0
+    s64 buttonAlloc; ///< 0xC0
     appKeyboardButtonHeap *pButtonHeap; ///< 0xC8
-    u8 unkd0[64]; ///< 0xD0
+    needleGpuBufferSlice indexSlotBuf; ///< 0xD0
+    needleGpuBufferSlice stateSlotBuf; ///< 0xF0
     u8 initialized; ///< 0x110
     u8 pad_111[7]; ///< 0x111
 } appKeyboard;
@@ -97,21 +99,22 @@ OFFSET_ASSERT(appKeyboard, pBufLimit, 64);
 OFFSET_ASSERT(appKeyboard, pRawHeap, 72);
 OFFSET_ASSERT(appKeyboard, pIndexBuf, 80);
 OFFSET_ASSERT(appKeyboard, indexCount, 88);
-OFFSET_ASSERT(appKeyboard, unk60, 96);
+OFFSET_ASSERT(appKeyboard, indexAlloc, 96);
 OFFSET_ASSERT(appKeyboard, pIndexHeap, 104);
 OFFSET_ASSERT(appKeyboard, pRecordBuf, 112);
 OFFSET_ASSERT(appKeyboard, recordCount, 120);
-OFFSET_ASSERT(appKeyboard, unk80, 128);
+OFFSET_ASSERT(appKeyboard, recordAlloc, 128);
 OFFSET_ASSERT(appKeyboard, pRecordHeap, 136);
 OFFSET_ASSERT(appKeyboard, pStateBuf, 144);
 OFFSET_ASSERT(appKeyboard, stateCount, 152);
-OFFSET_ASSERT(appKeyboard, unka0, 160);
+OFFSET_ASSERT(appKeyboard, stateAlloc, 160);
 OFFSET_ASSERT(appKeyboard, pStateHeap, 168);
 OFFSET_ASSERT(appKeyboard, pButtonBuf, 176);
 OFFSET_ASSERT(appKeyboard, buttonCount, 184);
-OFFSET_ASSERT(appKeyboard, unkc0, 192);
+OFFSET_ASSERT(appKeyboard, buttonAlloc, 192);
 OFFSET_ASSERT(appKeyboard, pButtonHeap, 200);
-OFFSET_ASSERT(appKeyboard, unkd0, 208);
+OFFSET_ASSERT(appKeyboard, indexSlotBuf, 208);
+OFFSET_ASSERT(appKeyboard, stateSlotBuf, 240);
 OFFSET_ASSERT(appKeyboard, initialized, 272);
 
 /// Size 0x20.
@@ -139,13 +142,13 @@ typedef struct appU32Array_tag
 {
     s64 pData; ///< 0x0
     s64 count; ///< 0x8
-    u8 unk10[8]; ///< 0x10
+    s64 capacity; ///< 0x10
     appU32ArrayAllocator *pAllocator; ///< 0x18
 } appU32Array;
 SIZE_ASSERT(appU32Array, 32);
 OFFSET_ASSERT(appU32Array, pData, 0);
 OFFSET_ASSERT(appU32Array, count, 8);
-OFFSET_ASSERT(appU32Array, unk10, 16);
+OFFSET_ASSERT(appU32Array, capacity, 16);
 OFFSET_ASSERT(appU32Array, pAllocator, 24);
 
 /// Size 0x60.
@@ -308,7 +311,7 @@ public:
 
     virtual s64 dtor();
     virtual s64 Destroy();
-    gameKeyboard(long a0);
+    gameKeyboard(s64 a0);
     ~gameKeyboard();
 };
 SIZE_ASSERT(gameKeyboard, 280);
@@ -357,24 +360,24 @@ OFFSET_ASSERT(gfdTextureSlotTable, limit, 184);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdTextureSlotBindAll(s64 a1, s64 a1_, s64 a3);
+s64 gfdTextureSlotBindAll(s64 a1, s64 a2, s64 a3);
 s64 fldIconTableCreateTextures(s64 a1);
-s64 fldIconTableCheckPrepared(s64 a1);
-s64 gfdTextureSlotBind(s64 a1, s64 a1_, s64 a3, s64 a4);
+s32 fldIconTableCheckPrepared(s64 a1);
+s64 gfdTextureSlotBind(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 itfConfigButtonTaskGet(void);
 s64 itfFieldIconProcess(s64 a1);
 s64 utlOwnedPtrReset(fldPanelCallbackOwner *a0);
-s64 gfdTextureSlotGetIndex(s64 a1);
+s32 gfdTextureSlotGetIndex(s64 a1);
 s64 appInputCollectSlotModes(appU32Array *a0, s32 a1);
 void gameIconTextureContextUpdate(void);
 s64 gameIconTextureSetDestroy(void);
-s64 gameIconTextureSetDraw(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 gameIconTextureSetDraw(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 fldIconTextureSetCheckEmpty(void);
 s64 fldIconTextureSetRelease(appKeyboard *a0);
 s64 gameIconPreviewQueuePushById(gameIconTextureWork *a0, s64 a1);
-s64 gameIconTextureSetHasId(s64 a1, s64 a1_);
+s64 gameIconTextureSetHasId(s64 a1, s64 a2);
 s64 gameIconPreviewQueuePushByShortId(gameIconTextureWork *a0, s64 a1);
-s64 gameIconTextureSetHasShortId(s64 a1, s64 a1_);
+s64 gameIconTextureSetHasShortId(s64 a1, s64 a2);
 void gameIconTextureSetUpdate(void *a0, u32 a1);
 bool fldIconTextureSetIsReady(fldIconTextureSet *a0);
 s64 gameIconTextureSetGetTextures(gameIconTextureSet *a0, u32 a1, s32 a2);

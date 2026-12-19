@@ -3,10 +3,25 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
+typedef struct fldAssistTranslate_tag
+{
+    f32 transX; ///< 0x0
+    f32 transY; ///< 0x4
+    f32 transZ; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fldAssistTranslate;
+SIZE_ASSERT(fldAssistTranslate, 16);
+OFFSET_ASSERT(fldAssistTranslate, transX, 0);
+OFFSET_ASSERT(fldAssistTranslate, transY, 4);
+OFFSET_ASSERT(fldAssistTranslate, transZ, 8);
+OFFSET_ASSERT(fldAssistTranslate, unkc, 12);
+
 /// Size 0x1030.
 typedef struct fldMoveSet_tag
 {
-    u8 unk0[12]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    s32 stateFlags; ///< 0x8
     s16 isActive; ///< 0xC
     s16 mode; ///< 0xE
     s16 subType; ///< 0x10
@@ -18,7 +33,8 @@ typedef struct fldMoveSet_tag
     s32 state; ///< 0x4F4
     s64 timer; ///< 0x4F8
     s64 scaleBase; ///< 0x500
-    u8 unk508[12]; ///< 0x508
+    u8 unk508[8]; ///< 0x508
+    f32 posX; ///< 0x510
     f32 posY; ///< 0x514
     s32 offset; ///< 0x518
     u8 unk51c[4]; ///< 0x51C
@@ -32,7 +48,9 @@ typedef struct fldMoveSet_tag
     s32 count; ///< 0x548
     u8 unk54c[4]; ///< 0x54C
     s64 pMeshRes; ///< 0x550
-    u8 unk558[104]; ///< 0x558
+    u8 unk558[40]; ///< 0x558
+    fldAssistTranslate translate; ///< 0x580
+    u8 unk590[48]; ///< 0x590
     s64 pNodeRes; ///< 0x5C0
     u8 unk5c8[480]; ///< 0x5C8
     f32 screenBlend; ///< 0x7A8
@@ -57,7 +75,7 @@ typedef struct fldMoveSet_tag
     s64 offsetD; ///< 0x818
     s64 countA; ///< 0x820
     s64 unk824; ///< 0x828
-    u8 unk82c[4]; ///< 0x830
+    f32 sizeC; ///< 0x830
     u8 pad_834[4]; ///< 0x834
     s64 sizeA; ///< 0x838
     s64 sizeB; ///< 0x840
@@ -90,7 +108,11 @@ typedef struct fldMoveSet_tag
     s32 partB; ///< 0xA04
     u8 unka08_[12]; ///< 0xA08
     s32 unka04; ///< 0xA14
-    u8 unka08[100]; ///< 0xA18
+    u8 unka08[84]; ///< 0xA18
+    f32 rangeMinA; ///< 0xA6C
+    f32 field_a70; ///< 0xA70
+    f32 rangeMinB; ///< 0xA74
+    f32 field_a78; ///< 0xA78
     u8 pad_a7c[4]; ///< 0xA7C
     s64 unka6c; ///< 0xA80
     s64 unka74; ///< 0xA88
@@ -248,6 +270,7 @@ typedef struct fldMoveSet_tag
 } fldMoveSet;
 SIZE_ASSERT(fldMoveSet, 4144);
 OFFSET_ASSERT(fldMoveSet, unk0, 0);
+OFFSET_ASSERT(fldMoveSet, stateFlags, 8);
 OFFSET_ASSERT(fldMoveSet, isActive, 12);
 OFFSET_ASSERT(fldMoveSet, mode, 14);
 OFFSET_ASSERT(fldMoveSet, subType, 16);
@@ -260,6 +283,7 @@ OFFSET_ASSERT(fldMoveSet, state, 1268);
 OFFSET_ASSERT(fldMoveSet, timer, 1272);
 OFFSET_ASSERT(fldMoveSet, scaleBase, 1280);
 OFFSET_ASSERT(fldMoveSet, unk508, 1288);
+OFFSET_ASSERT(fldMoveSet, posX, 1296);
 OFFSET_ASSERT(fldMoveSet, posY, 1300);
 OFFSET_ASSERT(fldMoveSet, offset, 1304);
 OFFSET_ASSERT(fldMoveSet, unk51c, 1308);
@@ -274,6 +298,8 @@ OFFSET_ASSERT(fldMoveSet, count, 1352);
 OFFSET_ASSERT(fldMoveSet, unk54c, 1356);
 OFFSET_ASSERT(fldMoveSet, pMeshRes, 1360);
 OFFSET_ASSERT(fldMoveSet, unk558, 1368);
+OFFSET_ASSERT(fldMoveSet, translate, 1408);
+OFFSET_ASSERT(fldMoveSet, unk590, 1424);
 OFFSET_ASSERT(fldMoveSet, pNodeRes, 1472);
 OFFSET_ASSERT(fldMoveSet, unk5c8, 1480);
 OFFSET_ASSERT(fldMoveSet, screenBlend, 1960);
@@ -297,7 +323,7 @@ OFFSET_ASSERT(fldMoveSet, offsetC, 2064);
 OFFSET_ASSERT(fldMoveSet, offsetD, 2072);
 OFFSET_ASSERT(fldMoveSet, countA, 2080);
 OFFSET_ASSERT(fldMoveSet, unk824, 2088);
-OFFSET_ASSERT(fldMoveSet, unk82c, 2096);
+OFFSET_ASSERT(fldMoveSet, sizeC, 2096);
 OFFSET_ASSERT(fldMoveSet, sizeA, 2104);
 OFFSET_ASSERT(fldMoveSet, sizeB, 2112);
 OFFSET_ASSERT(fldMoveSet, radius, 2120);
@@ -328,6 +354,10 @@ OFFSET_ASSERT(fldMoveSet, partB, 2564);
 OFFSET_ASSERT(fldMoveSet, unka08_, 2568);
 OFFSET_ASSERT(fldMoveSet, unka04, 2580);
 OFFSET_ASSERT(fldMoveSet, unka08, 2584);
+OFFSET_ASSERT(fldMoveSet, rangeMinA, 2668);
+OFFSET_ASSERT(fldMoveSet, field_a70, 2672);
+OFFSET_ASSERT(fldMoveSet, rangeMinB, 2676);
+OFFSET_ASSERT(fldMoveSet, field_a78, 2680);
 OFFSET_ASSERT(fldMoveSet, unka6c, 2688);
 OFFSET_ASSERT(fldMoveSet, unka74, 2696);
 OFFSET_ASSERT(fldMoveSet, unka7c, 2704);
@@ -480,7 +510,8 @@ typedef struct fldPanelAssistEffect_tag
     f32 timeMax; ///< 0xC
     f32 ease; ///< 0x10
     f32 frameTime; ///< 0x14
-    u8 unk18[12]; ///< 0x18
+    u8 unk18[8]; ///< 0x18
+    f32 blendA; ///< 0x20
     f32 blendB; ///< 0x24
     f32 blend; ///< 0x28
     u8 unk2c[4]; ///< 0x2C
@@ -504,6 +535,7 @@ OFFSET_ASSERT(fldPanelAssistEffect, timeMax, 12);
 OFFSET_ASSERT(fldPanelAssistEffect, ease, 16);
 OFFSET_ASSERT(fldPanelAssistEffect, frameTime, 20);
 OFFSET_ASSERT(fldPanelAssistEffect, unk18, 24);
+OFFSET_ASSERT(fldPanelAssistEffect, blendA, 32);
 OFFSET_ASSERT(fldPanelAssistEffect, blendB, 36);
 OFFSET_ASSERT(fldPanelAssistEffect, blend, 40);
 OFFSET_ASSERT(fldPanelAssistEffect, unk2c, 44);
@@ -543,7 +575,8 @@ typedef struct fldPanelStampTaskWork_tag
     f32 assistX; ///< 0x7A0
     f32 assistY; ///< 0x7A4
     f32 assistScale; ///< 0x7A8
-    u8 unk7ac[1808]; ///< 0x7AC
+    u8 unk7ac[1804]; ///< 0x7AC
+    s32 stateFlags; ///< 0xEB8
     s16 slotIdx; ///< 0xEBC
     s16 spriteIdx; ///< 0xEBE
     s64 pTexture; ///< 0xEC0
@@ -587,6 +620,7 @@ OFFSET_ASSERT(fldPanelStampTaskWork, assistX, 1952);
 OFFSET_ASSERT(fldPanelStampTaskWork, assistY, 1956);
 OFFSET_ASSERT(fldPanelStampTaskWork, assistScale, 1960);
 OFFSET_ASSERT(fldPanelStampTaskWork, unk7ac, 1964);
+OFFSET_ASSERT(fldPanelStampTaskWork, stateFlags, 3768);
 OFFSET_ASSERT(fldPanelStampTaskWork, slotIdx, 3772);
 OFFSET_ASSERT(fldPanelStampTaskWork, spriteIdx, 3774);
 OFFSET_ASSERT(fldPanelStampTaskWork, pTexture, 3776);

@@ -40,6 +40,14 @@ OFFSET_ASSERT(gfdAnimControllerNeckInfo, posY, 36);
 OFFSET_ASSERT(gfdAnimControllerNeckInfo, posZ, 40);
 OFFSET_ASSERT(gfdAnimControllerNeckInfo, posW, 44);
 
+/// Size 0x8.
+typedef struct gfdAnimControllerNodeLink_tag
+{
+    s64 pNode; ///< 0x0
+} gfdAnimControllerNodeLink;
+SIZE_ASSERT(gfdAnimControllerNodeLink, 8);
+OFFSET_ASSERT(gfdAnimControllerNodeLink, pNode, 0);
+
 /// Size 0x10.
 typedef struct gfdAnimControllerSlot_tag
 {
@@ -173,7 +181,9 @@ OFFSET_ASSERT(gfdAnimController_tag_2A8_t, poseW, 44);
 /// Size 0x408.
 struct gfdAnimController_tag_8_t
 {
-    u8 unk0[40]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    gfdAnimControllerNodeLink nodeLink; ///< 0x8
+    u8 unk10[24]; ///< 0x10
     gfdAnimController_tag_8_t_28_t *unk28; ///< 0x28
     u8 unk30[976]; ///< 0x30
     s32 seqMask; ///< 0x400
@@ -181,6 +191,8 @@ struct gfdAnimController_tag_8_t
 };
 SIZE_ASSERT(gfdAnimController_tag_8_t, 1032);
 OFFSET_ASSERT(gfdAnimController_tag_8_t, unk0, 0);
+OFFSET_ASSERT(gfdAnimController_tag_8_t, nodeLink, 8);
+OFFSET_ASSERT(gfdAnimController_tag_8_t, unk10, 16);
 OFFSET_ASSERT(gfdAnimController_tag_8_t, unk28, 40);
 OFFSET_ASSERT(gfdAnimController_tag_8_t, unk30, 48);
 OFFSET_ASSERT(gfdAnimController_tag_8_t, seqMask, 1024);
@@ -233,7 +245,7 @@ void gfdAnimControllerSetLoop(gfdAnimController *pAnimCtrl, u32 track, char b);
 s64 gfdAnimControllerResume(gfdAnimController *a0);
 s64 gfdAnimControllerPause(gfdAnimController *a0);
 char gfdAnimControllerCheckActive(gfdAnimController *pAnimCtrl, u32 track);
-s64 gfdAnimControllerCheckLoop(gfdAnimController *a1, u32 a1_);
+s64 gfdAnimControllerCheckLoop(gfdAnimController *a1, u32 a2);
 bool gfdAnimControllerCheckEnd(gfdAnimController *a0, u32 a1);
 char gfdAnimControllerCheckPause(gfdAnimController *pAnimCtrl);
 char gfdAnimControllerCheckBlend(gfdAnimController *pAnimCtrl, u32 track);
@@ -247,19 +259,19 @@ char gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl);
 char gfdAnimControllerGetTranslation(gfdAnimController *pAnimCtrl, long double deltaTime, _VmathVector3 *pTranslate, _VmathQuat *pRotate);
 char gfdAnimControllerGetBlendingTranslation(gfdAnimController *pAnimCtrl, f32 deltaTime, _VmathVector3 *pTranslate, _VmathQuat *pRotate);
 char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim);
-f32 gfdAnimControllerGetBaseAnimationTime(gfdAnimController *a1, u32 a1_);
-gfdItemArray *gfdAnimControllerReleaseBaseRange(gfdAnimController *a1, s32 a1_, s32 a3);
-gfdItemArray *gfdAnimControllerReleaseBaseRangeAsync(gfdAnimController *a1, s32 a1_, s32 a3);
-gfdItemArray *gfdAnimControllerReleaseAdditionalRange(gfdAnimController *a1, s32 a1_, s32 a3);
-gfdItemArray *gfdAnimControllerReleaseAdditionalRangeAsync(gfdAnimController *a1, s32 a1_, s32 a3);
-s64 gfdAnimControllerSetNeck(gfdAnimController *a1, gfdAnimControllerNeckInfo *a1_);
+f32 gfdAnimControllerGetBaseAnimationTime(gfdAnimController *a1, u32 a2);
+gfdItemArray *gfdAnimControllerReleaseBaseRange(gfdAnimController *a1, s32 a2, s32 a3);
+gfdItemArray *gfdAnimControllerReleaseBaseRangeAsync(gfdAnimController *a1, s32 a2, s32 a3);
+gfdItemArray *gfdAnimControllerReleaseAdditionalRange(gfdAnimController *a1, s32 a2, s32 a3);
+gfdItemArray *gfdAnimControllerReleaseAdditionalRangeAsync(gfdAnimController *a1, s32 a2, s32 a3);
+s64 gfdAnimControllerSetNeck(gfdAnimController *a1, gfdAnimControllerNeckInfo *a2);
 s64 gfdMeshCreateAnimInterpolator(s64 a1);
 s64 gfdAnimControllerLoadStream(gfdAnimControllerLoad *a0);
-s64 gfdAnimControllerCreateStreamAsync(s64 a1, s64 a1_);
+s64 gfdAnimControllerCreateStreamAsync(s64 a1, s64 a2);
 s64 gfdAnimControllerCreateFileAsync(s64 a1);
 s64 gfdAnimControllerLoadJob(gfdJobWork *a0);
 bool gfdAnimControllerIsReady(gfdMesh *a0);
-void gfdAnimControllerStreamRead(gfdStream *a1, gfdAnimController *a1_, s64 a3);
+void gfdAnimControllerStreamRead(gfdStream *a1, gfdAnimController *a2, s64 a3);
 s32 gfdAnimControllerStreamWrite(gfdStream *pStream, gfdAnimController *pAnimCtrl);
 #ifdef __cplusplus
 }

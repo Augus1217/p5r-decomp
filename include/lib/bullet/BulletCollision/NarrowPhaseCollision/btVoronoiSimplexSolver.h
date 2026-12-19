@@ -54,12 +54,12 @@ OFFSET_ASSERT(bltDispatcherSlotTable, pLast, 200);
 /// Size 0x10.
 typedef struct bulletCopyPairA_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 crossX; ///< 0x0
     f32 crossZ; ///< 0x4
     s64 id; ///< 0x8
 } bulletCopyPairA;
 SIZE_ASSERT(bulletCopyPairA, 16);
-OFFSET_ASSERT(bulletCopyPairA, unk0, 0);
+OFFSET_ASSERT(bulletCopyPairA, crossX, 0);
 OFFSET_ASSERT(bulletCopyPairA, crossZ, 4);
 OFFSET_ASSERT(bulletCopyPairA, id, 8);
 
@@ -77,7 +77,9 @@ OFFSET_ASSERT(bulletCopyPairB, id, 8);
 typedef struct gameColorMatchState_tag
 {
     s32 colorMode; ///< 0x0
-    u8 unk4[288]; ///< 0x4
+    u8 unk4[4]; ///< 0x4
+    f32 value; ///< 0x8
+    u8 unkc[280]; ///< 0xC
     f32 colorR; ///< 0x124
     f32 colorG; ///< 0x128
     f32 colorB; ///< 0x12C
@@ -87,6 +89,8 @@ typedef struct gameColorMatchState_tag
 SIZE_ASSERT(gameColorMatchState, 312);
 OFFSET_ASSERT(gameColorMatchState, colorMode, 0);
 OFFSET_ASSERT(gameColorMatchState, unk4, 4);
+OFFSET_ASSERT(gameColorMatchState, value, 8);
+OFFSET_ASSERT(gameColorMatchState, unkc, 12);
 OFFSET_ASSERT(gameColorMatchState, colorR, 292);
 OFFSET_ASSERT(gameColorMatchState, colorG, 296);
 OFFSET_ASSERT(gameColorMatchState, colorB, 300);
@@ -96,24 +100,24 @@ OFFSET_ASSERT(gameColorMatchState, epsSq, 308);
 /// Size 0x10.
 typedef struct gameEntryFrom_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 x; ///< 0x0
     f32 posX; ///< 0x4
     s64 value; ///< 0x8
 } gameEntryFrom;
 SIZE_ASSERT(gameEntryFrom, 16);
-OFFSET_ASSERT(gameEntryFrom, unk0, 0);
+OFFSET_ASSERT(gameEntryFrom, x, 0);
 OFFSET_ASSERT(gameEntryFrom, posX, 4);
 OFFSET_ASSERT(gameEntryFrom, value, 8);
 
 /// Size 0x10.
 typedef struct gameEntryMid_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 x; ///< 0x0
     f32 posX; ///< 0x4
     s64 value; ///< 0x8
 } gameEntryMid;
 SIZE_ASSERT(gameEntryMid, 16);
-OFFSET_ASSERT(gameEntryMid, unk0, 0);
+OFFSET_ASSERT(gameEntryMid, x, 0);
 OFFSET_ASSERT(gameEntryMid, posX, 4);
 OFFSET_ASSERT(gameEntryMid, value, 8);
 
@@ -138,12 +142,12 @@ OFFSET_ASSERT(gameEntryStack, unk591, 1425);
 /// Size 0x10.
 typedef struct gameEntryTo_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 x; ///< 0x0
     f32 posX; ///< 0x4
     s64 value; ///< 0x8
 } gameEntryTo;
 SIZE_ASSERT(gameEntryTo, 16);
-OFFSET_ASSERT(gameEntryTo, unk0, 0);
+OFFSET_ASSERT(gameEntryTo, x, 0);
 OFFSET_ASSERT(gameEntryTo, posX, 4);
 OFFSET_ASSERT(gameEntryTo, value, 8);
 
@@ -151,7 +155,8 @@ OFFSET_ASSERT(gameEntryTo, value, 8);
 typedef struct gameSimplexSolverState_tag
 {
     s32 iterCount; ///< 0x0
-    u8 unk4[301]; ///< 0x4
+    u8 unk4[288]; ///< 0x4
+    char scratchBuf[13]; ///< 0x124
     u8 hasHit; ///< 0x131
     s16 simplexNum; ///< 0x132
     u8 unk134[4]; ///< 0x134
@@ -169,6 +174,7 @@ typedef struct gameSimplexSolverState_tag
 SIZE_ASSERT(gameSimplexSolverState, 360);
 OFFSET_ASSERT(gameSimplexSolverState, iterCount, 0);
 OFFSET_ASSERT(gameSimplexSolverState, unk4, 4);
+OFFSET_ASSERT(gameSimplexSolverState, scratchBuf, 292);
 OFFSET_ASSERT(gameSimplexSolverState, hasHit, 305);
 OFFSET_ASSERT(gameSimplexSolverState, simplexNum, 306);
 OFFSET_ASSERT(gameSimplexSolverState, unk134, 308);
@@ -196,21 +202,21 @@ OFFSET_ASSERT(gameStateRecordOut, value, 8);
 /// Size 0x10.
 typedef struct gameStateRecord_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 x; ///< 0x0
     f32 y; ///< 0x4
     s64 dot; ///< 0x8
 } gameStateRecord;
 SIZE_ASSERT(gameStateRecord, 16);
-OFFSET_ASSERT(gameStateRecord, unk0, 0);
+OFFSET_ASSERT(gameStateRecord, x, 0);
 OFFSET_ASSERT(gameStateRecord, y, 4);
 OFFSET_ASSERT(gameStateRecord, dot, 8);
 
 extern "C" {
 s32 *bulletEntryStackPush(gameEntryStack *stack, gameEntryFrom *from, gameEntryTo *to, gameEntryMid *mid);
 s64 bulletTriangleClosestPoint_0(s64 unusedArg, gameVec3Ref *point, f32 *triA, f32 *triB, f32 *triC, s64 closest);
-s64 bulletTetrahedronClosestPoint_0(s64 unusedArg, f32 *point, gameVec3Ref *p0, gameVec3Ref *p1, gameVec3Ref *p2, gameVec3Ref *p3, s64 closest);
+s32 bulletTetrahedronClosestPoint_0(s64 unusedArg, f32 *point, gameVec3Ref *p0, gameVec3Ref *p1, gameVec3Ref *p2, gameVec3Ref *p3, s64 closest);
 bool bulletBodyStateSave(s64 body, gameStateRecord *record);
-s64 bulletColorMatch(gameColorMatchState *state, needleBlendColor *color);
+s32 bulletColorMatch(gameColorMatchState *state, needleBlendColor *color);
 s64 bulletBodyStateStore(s64 body, gameStateRecordOut *record);
 bool bulletCopyPairs(s64 body, bulletCopyPairA *pairA, bulletCopyPairB *pairB);
 }

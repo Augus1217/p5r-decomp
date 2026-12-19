@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAnimationEnemy_2.h"
-#include "app/battle/btlSoundBoss.h"
 
 namespace btl { 
 /// Size 0x678.
@@ -63,24 +63,24 @@ public:
     ~Boss_0x0F4_F5();
     virtual bool IsBusy();
     s64 IsAttackState();
-    s64 Damage(bool a0, bool a1, float a2, float a3, float a4);
+    s64 Damage(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
     virtual bool IsDamage();
     s64 GetDamageTime();
-    s64 Move(char a0, long a1, long double a2, long double a3);
-    s64 Step(char a0, long double a1, long double a2, double a3, long double a4);
+    s64 Move(char a0, s64 a1, long double a2, long double a3);
+    s64 Step(char a0, long double a1, long double a2, f64 a3, long double a4);
     bool IsStepEnabled();
     void GetActionEndTime();
-    s64 SkillBegin(char a0, float a1, float a2, float a3);
-    s64 SkillChant(char a0, float a1, float a2, float a3);
-    s64 SkillShot(char a0, float a1, float a2, float a3);
-    s64 SkillWait(char a0, float a1, float a2, float a3);
-    s64 SkillEnd(char a0, float a1, float a2, float a3);
-    s64 Provoke(char a0, char a1, float a2, float a3, float a4, float a5);
-    s64 Death(char a0, float a1, float a2);
-    s64 Revival(char a0, float a1, float a2, float a3, float a4);
-    s64 PlayExtraA(char a0, float a1, float a2, float a3, float a4);
-    s64 PlayExtraB(char a0, float a1, float a2, float a3, float a4);
-    s64 PlayIndexed(int a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
+    s64 SkillBegin(char a0, f32 a1, f32 a2, f32 a3);
+    s64 SkillChant(char a0, f32 a1, f32 a2, f32 a3);
+    s64 SkillShot(char a0, f32 a1, f32 a2, f32 a3);
+    s64 SkillWait(char a0, f32 a1, f32 a2, f32 a3);
+    s64 SkillEnd(char a0, f32 a1, f32 a2, f32 a3);
+    s64 Provoke(char a0, char a1, f32 a2, f32 a3, f32 a4, f32 a5);
+    s64 Death(char a0, f32 a1, f32 a2);
+    s64 Revival(char a0, f32 a1, f32 a2, f32 a3, f32 a4);
+    s64 PlayExtraA(char a0, f32 a1, f32 a2, f32 a3, f32 a4);
+    s64 PlayExtraB(char a0, f32 a1, f32 a2, f32 a3, f32 a4);
+    s64 PlayIndexed(s32 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
     void OnReset();
     void OnFinish();
 };
@@ -94,7 +94,7 @@ class Boss_0x1D0 : public Enemy
 public:
     Boss_0x1D0(gfw::SmartPointer<btl::Unit> a0);
     ~Boss_0x1D0();
-    s64 PlayMotion(long a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
+    s64 PlayMotion(s64 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
 };
 } }
 SIZE_ASSERT(btl::animation::Boss_0x1D0, 552);

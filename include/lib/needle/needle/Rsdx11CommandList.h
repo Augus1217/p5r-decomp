@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/Rsdx11CoreCommon.h"
 
 namespace hh { namespace needle { 
 class Rsdx11CommandList
@@ -31,11 +32,19 @@ OFFSET_ASSERT(needleCommandAllocator, pCmdBuffer, 232);
 /// Size 0xF0.
 typedef struct needleCommandBufferState_tag
 {
-    u8 unk0[232]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    s64 pMappedList; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    needleAllocatorRecord mappedRecord; ///< 0x20
+    u8 unk28[192]; ///< 0x28
     s64 pCmdBuffer; ///< 0xE8
 } needleCommandBufferState;
 SIZE_ASSERT(needleCommandBufferState, 240);
 OFFSET_ASSERT(needleCommandBufferState, unk0, 0);
+OFFSET_ASSERT(needleCommandBufferState, pMappedList, 16);
+OFFSET_ASSERT(needleCommandBufferState, unk18, 24);
+OFFSET_ASSERT(needleCommandBufferState, mappedRecord, 32);
+OFFSET_ASSERT(needleCommandBufferState, unk28, 40);
 OFFSET_ASSERT(needleCommandBufferState, pCmdBuffer, 232);
 
 /// Size 0xF0.
@@ -116,11 +125,11 @@ OFFSET_ASSERT(nxGfxCommandList, unk8, 8);
 OFFSET_ASSERT(nxGfxCommandList, state, 16);
 OFFSET_ASSERT(nxGfxCommandList, unk11, 17);
 
-namespace hh { namespace needle { s64 HandleMyOutOfCommandCallback(needleGfxCommandBuffer *pCommandBuffer, unsigned long *pArgs); } }
-namespace hh { namespace needle { s64 HandleMyOutOfControlCallback(needleGfxControlCommandBuffer *a0, unsigned long *a1); } }
+namespace hh { namespace needle { s64 HandleMyOutOfCommandCallback(needleGfxCommandBuffer *pCommandBuffer, u64 *pArgs); } }
+namespace hh { namespace needle { s64 HandleMyOutOfControlCallback(needleGfxControlCommandBuffer *a0, u64 *a1); } }
 namespace hh { namespace needle { s64 nxGfxCommandListBegin(needleCommandListHeader *a0); } }
 namespace hh { namespace needle { s64 nxGfxCommandListEnd(needleCommandBufferState *a0); } }
-namespace hh { namespace needle { s64 *CreateCommandList(long a1); } }
-namespace hh { namespace needle { s64 nxGfxCommandListHandleOutOfCommandMemory(needleCommandAllocator *a0, unsigned long *a1); } }
-namespace hh { namespace needle { s64 nxGfxCommandListHandleOutOfControlMemory(needleCommandAllocator *a0, unsigned long *a1); } }
-namespace hh { namespace needle { s64 CommandListDispatch(needleCommandListDispatch *pCommandList, unsigned int bufferIndex); } }
+namespace hh { namespace needle { s64 *CreateCommandList(s64 a1); } }
+namespace hh { namespace needle { s64 nxGfxCommandListHandleOutOfCommandMemory(needleCommandAllocator *a0, u64 *a1); } }
+namespace hh { namespace needle { s64 nxGfxCommandListHandleOutOfControlMemory(needleCommandAllocator *a0, u64 *a1); } }
+namespace hh { namespace needle { s64 CommandListDispatch(needleCommandListDispatch *pCommandList, u32 bufferIndex); } }

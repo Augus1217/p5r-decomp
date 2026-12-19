@@ -2,19 +2,14 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
 
 namespace btl { namespace event { 
 /// Size 0xD0.
-class CutsceneCmd_Cam_move
+class CutsceneCmd_Cam_move : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s32 m_Kind; ///< 0x10
-    u8 m_unk14[4]; ///< 0x14
-    f32 m_unk18; ///< 0x18
-    u8 m_unk1c[8]; ///< 0x1C
-    s8 m_Flags; ///< 0x24
-    u8 m_unk25[59]; ///< 0x25
+    u8 m_unk50[16]; ///< 0x50
     f32 m_OriginX; ///< 0x60
     f32 m_OriginY; ///< 0x64
     f32 m_OriginZ; ///< 0x68
@@ -43,31 +38,15 @@ public:
     u8 m_unkc4[12]; ///< 0xC4
 
     virtual ~CutsceneCmd_Cam_move();
-    virtual void Read(void *&a0, btl::event::CutsceneDataHeader const*a3);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a3);
-    virtual void AfterRun(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 CutsceneCmd_Base_Run();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual s64 AfterRun(btl::event::CutsceneCmdPackage *a0);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
     CutsceneCmd_Cam_move();
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a3);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_move, 208);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_move, m_unk8, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_move, m_Kind, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_move, m_unk14, 20);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_move, m_unk18, 24);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_move, m_unk1c, 28);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_move, m_Flags, 36);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_move, m_unk25, 37);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_move, m_unk50, 80);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_move, m_OriginX, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_move, m_OriginY, 100);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_move, m_OriginZ, 104);

@@ -16,7 +16,7 @@ s64 cmmCommand_SET_INVITE_WORK(void);
 s64 cmmCommand_GET_INVITE_WORK(void);
 s64 cmmCommand_GET_INVITE_CORP_MAX(void);
 s64 cmmCommand_GET_CONQUEST_DUNGEON(void);
-s64 setRiskMeshLevel(s32 *a1, s32 *a1_, s32 a3);
+s64 setRiskMeshLevel(s32 *a1, s32 *a2, s32 a3);
 s64 cmmCommand_GET_DUNGEON_INVITE_CHAT(void);
 s64 cmmChatInviteStart(void);
 s64 cmmChatInviteLoad(void);

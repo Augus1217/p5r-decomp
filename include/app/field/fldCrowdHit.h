@@ -45,7 +45,7 @@ s64 fldCrowdHitStep(gfdTask *a1);
 s64 fldCrowdHitFreeWork(gfdTask *a0);
 void fldUnitApplyRequestFlags(fldUnitRequest *a0);
 gfdTask *fldLocalSetPartyStop(char *a1);
-s64 fldTaskUpdate(gfdTask *a1, f32 a1_);
+s64 fldTaskUpdate(gfdTask *a1, f32 a2);
 void fldShopEffFree(fldShopEffFreeArgs *a0);
 void fldSchObjResetByState(fldSchObjStateRecord *a0);
 gfdTask *fldMyPalaceEnterStart(void);

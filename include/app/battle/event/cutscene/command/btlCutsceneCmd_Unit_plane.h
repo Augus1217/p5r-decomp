@@ -31,7 +31,7 @@ public:
     CutsceneCmd_Unit_plane();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
     void Load();
-    void Run(btl::event::CutsceneCmdPackage *package, float a3);
+    void Run(btl::event::CutsceneCmdPackage *package, f32 a3);
     s64 RunStandstill(btl::event::CutsceneCmdPackage *a0);
 };
 } }

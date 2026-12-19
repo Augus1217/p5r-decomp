@@ -25,7 +25,7 @@ public:
     virtual void EntryEffect();
     CutsceneCmd_EPL_Char_helper();
     char IsReady() const;
-    static s64 Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    static s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, 224);

@@ -11,10 +11,10 @@ public:
     u8 m_unk8[8]; ///< 0x8
 
     virtual ~Texture();
-    s64 Create(unsigned int a0, unsigned int a1, unsigned int a2);
+    s64 Create(u32 a0, u32 a1, u32 a2);
     char IsReady() const;
-    void SetFilter(unsigned char min, unsigned char mag);
-    void SetWrap(unsigned char s, unsigned char t);
+    void SetFilter(u8 min, u8 mag);
+    void SetWrap(u8 s, u8 t);
 };
 }
 SIZE_ASSERT(gfw::Texture, 16);
@@ -31,6 +31,6 @@ OFFSET_ASSERT(gfwTextureObject, pVtbl, 0);
 OFFSET_ASSERT(gfwTextureObject, pName, 8);
 
 extern "C" {
-s64 gfwTextureCreate(s64 a1, s64 a1_);
+s64 gfwTextureCreate(s64 a1, s64 a2);
 void btlActorSetName(btlSmartPointerNode *a0, char *a1);
 }

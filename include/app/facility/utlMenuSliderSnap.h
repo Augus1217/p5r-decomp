@@ -115,15 +115,16 @@ typedef struct fldSelectCursorObject_tag
     s64 pVtable; ///< 0x0
     appMenuSliderSnapCallback *pCallback; ///< 0x8
     s8 isEnabled; ///< 0x10
-    u8 unk11[7]; ///< 0x11
+    u8 unk11[3]; ///< 0x11
+    u32 snapWork; ///< 0x14
     s64 pBuffer; ///< 0x18
     s64 itemNum; ///< 0x20
-    u8 unk28[8]; ///< 0x28
+    s64 curItem; ///< 0x28
     appMenuSliderSnapDeleter *pDeleter; ///< 0x30
     appMenuSliderSnapPartRef *pPartRef; ///< 0x38
     utlScrollBarPoint *pScrollPoint; ///< 0x40
     s64 pointNum; ///< 0x48
-    u8 unk50[8]; ///< 0x50
+    s64 curPoint; ///< 0x50
     appMenuSliderSnapHolder *pHolder; ///< 0x58
     appMenuSliderSnapTargetRef *pTargetRef; ///< 0x60
     f32 snapPos; ///< 0x68
@@ -140,14 +141,15 @@ OFFSET_ASSERT(fldSelectCursorObject, pVtable, 0);
 OFFSET_ASSERT(fldSelectCursorObject, pCallback, 8);
 OFFSET_ASSERT(fldSelectCursorObject, isEnabled, 16);
 OFFSET_ASSERT(fldSelectCursorObject, unk11, 17);
+OFFSET_ASSERT(fldSelectCursorObject, snapWork, 20);
 OFFSET_ASSERT(fldSelectCursorObject, pBuffer, 24);
 OFFSET_ASSERT(fldSelectCursorObject, itemNum, 32);
-OFFSET_ASSERT(fldSelectCursorObject, unk28, 40);
+OFFSET_ASSERT(fldSelectCursorObject, curItem, 40);
 OFFSET_ASSERT(fldSelectCursorObject, pDeleter, 48);
 OFFSET_ASSERT(fldSelectCursorObject, pPartRef, 56);
 OFFSET_ASSERT(fldSelectCursorObject, pScrollPoint, 64);
 OFFSET_ASSERT(fldSelectCursorObject, pointNum, 72);
-OFFSET_ASSERT(fldSelectCursorObject, unk50, 80);
+OFFSET_ASSERT(fldSelectCursorObject, curPoint, 80);
 OFFSET_ASSERT(fldSelectCursorObject, pHolder, 88);
 OFFSET_ASSERT(fldSelectCursorObject, pTargetRef, 96);
 OFFSET_ASSERT(fldSelectCursorObject, snapPos, 104);
@@ -182,13 +184,14 @@ public:
     f32 m_unk74; ///< 0x74
     f32 m_PosX; ///< 0x78
     f32 m_PosY; ///< 0x7C
-    u8 m_unk80[8]; ///< 0x80
+    f32 m_OffsetX; ///< 0x80
+    f32 m_OffsetY; ///< 0x84
     s64 m_unk88; ///< 0x88
 
     virtual void dtor();
     virtual void Delete();
-    virtual s64 GetPart(long a0);
-    virtual s64 GetPartWith(long a0);
+    virtual s64 GetPart(s64 a0);
+    virtual s64 GetPartWith(s64 a0);
     virtual void OnEvent(utlEvent *a0);
     ~utlMenuSliderSnap();
 };
@@ -211,7 +214,8 @@ OFFSET_ASSERT(utlMenuSliderSnap, m_Max, 112);
 OFFSET_ASSERT(utlMenuSliderSnap, m_unk74, 116);
 OFFSET_ASSERT(utlMenuSliderSnap, m_PosX, 120);
 OFFSET_ASSERT(utlMenuSliderSnap, m_PosY, 124);
-OFFSET_ASSERT(utlMenuSliderSnap, m_unk80, 128);
+OFFSET_ASSERT(utlMenuSliderSnap, m_OffsetX, 128);
+OFFSET_ASSERT(utlMenuSliderSnap, m_OffsetY, 132);
 OFFSET_ASSERT(utlMenuSliderSnap, m_unk88, 136);
 #endif
 
@@ -297,10 +301,11 @@ typedef struct utlScrollBarPos_tag
 {
     u8 unk0[16]; ///< 0x0
     s8 isEnabled; ///< 0x10
-    u8 unk11[7]; ///< 0x11
+    u8 unk11[3]; ///< 0x11
+    u32 refCount; ///< 0x14
     s64 pPoints; ///< 0x18
     s64 pointNum; ///< 0x20
-    u8 unk28[8]; ///< 0x28
+    s64 pendingPointNum; ///< 0x28
     utlScrollBarPointAllocator *pAllocator; ///< 0x30
     utlScrollBarItem *pItem; ///< 0x38
     u8 unk40[72]; ///< 0x40
@@ -311,9 +316,10 @@ SIZE_ASSERT(utlScrollBarPos, 144);
 OFFSET_ASSERT(utlScrollBarPos, unk0, 0);
 OFFSET_ASSERT(utlScrollBarPos, isEnabled, 16);
 OFFSET_ASSERT(utlScrollBarPos, unk11, 17);
+OFFSET_ASSERT(utlScrollBarPos, refCount, 20);
 OFFSET_ASSERT(utlScrollBarPos, pPoints, 24);
 OFFSET_ASSERT(utlScrollBarPos, pointNum, 32);
-OFFSET_ASSERT(utlScrollBarPos, unk28, 40);
+OFFSET_ASSERT(utlScrollBarPos, pendingPointNum, 40);
 OFFSET_ASSERT(utlScrollBarPos, pAllocator, 48);
 OFFSET_ASSERT(utlScrollBarPos, pItem, 56);
 OFFSET_ASSERT(utlScrollBarPos, unk40, 64);
@@ -325,7 +331,9 @@ typedef struct utlScrollBarValue_tag
 {
     u8 unk0[16]; ///< 0x0
     s8 isVisible; ///< 0x10
-    u8 unk11[87]; ///< 0x11
+    u8 unk11[3]; ///< 0x11
+    u32 refCount; ///< 0x14
+    u8 unk18[80]; ///< 0x18
     f32 value; ///< 0x68
     f32 rangeMin; ///< 0x6C
     u8 unk70[4]; ///< 0x70
@@ -337,6 +345,8 @@ SIZE_ASSERT(utlScrollBarValue, 128);
 OFFSET_ASSERT(utlScrollBarValue, unk0, 0);
 OFFSET_ASSERT(utlScrollBarValue, isVisible, 16);
 OFFSET_ASSERT(utlScrollBarValue, unk11, 17);
+OFFSET_ASSERT(utlScrollBarValue, refCount, 20);
+OFFSET_ASSERT(utlScrollBarValue, unk18, 24);
 OFFSET_ASSERT(utlScrollBarValue, value, 104);
 OFFSET_ASSERT(utlScrollBarValue, rangeMin, 108);
 OFFSET_ASSERT(utlScrollBarValue, unk70, 112);

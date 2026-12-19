@@ -38,7 +38,7 @@ public:
     virtual s64 NopStart();
     virtual s64 ObjectCallIfFlag();
     virtual s64 NopStop();
-    virtual void BuildTargetList(long a0, btlBossActionData *a1);
+    virtual void BuildTargetList(s64 a0, btlBossActionData *a1);
     virtual s64 Finalize();
     virtual s64 ApplyStage();
     virtual s64 ActionStandby();
@@ -61,7 +61,7 @@ public:
     virtual s64 CreateSkillBEDEffectAndSEFilename();
     virtual s64 IsLookingTargetOnCommandview();
     virtual s64 NopClear();
-    virtual s64 HasValidTarget(long a0, btlAISelectAnchor *a1);
+    virtual s64 HasValidTarget(s64 a0, btlAISelectAnchor *a1);
     virtual bool IsTargetValid();
     virtual void ClearTargets();
     virtual s64 IsShowChantEffect();
@@ -74,7 +74,7 @@ public:
     virtual s64 GetTargetLimit();
     virtual s64 GetKindNone();
     virtual s64 GetIndexNone();
-    virtual s64 AddTargetFlags(long a0, btlBossFlagQueryArg *a1, unsigned int a2);
+    virtual s64 AddTargetFlags(s64 a0, btlBossFlagQueryArg *a1, u32 a2);
     virtual s64 OnExitNoop();
     virtual s64 IsAvailable();
     virtual s64 GetInvalidId();
@@ -97,7 +97,7 @@ public:
     virtual s64 ReturnZeroE();
     virtual s64 ReturnZeroF();
     virtual s64 ReturnZeroG();
-    virtual s64 GetTargetPriority(long a0, btlBossResultQueryArg *a1);
+    virtual s64 GetTargetPriority(s64 a0, btlBossResultQueryArg *a1);
     virtual s64 ReturnZeroI();
     virtual s64 NoopThisB();
     virtual s64 ReturnOne();

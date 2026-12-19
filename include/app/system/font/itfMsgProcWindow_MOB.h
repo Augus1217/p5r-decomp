@@ -30,7 +30,7 @@ OFFSET_ASSERT(itfMsgProcMsgMobWork_t, MsgAngle, 32);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 itfMsgProcedure_MOB(void *a1, s64 a1_);
+s64 itfMsgProcedure_MOB(void *a1, s64 a2);
 void itfMsgProcSettingMessage_MOB(s32 id, itfMsgProcMsgMobWork_t *pWork);
 s64 j_gfdMemFree_21(s64 a1);
 void drawMsgWindowCallback_MOB(void *pData, void *pUserData);

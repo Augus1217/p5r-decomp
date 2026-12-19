@@ -29,18 +29,18 @@ void Curl_conncache_unlock(Curl_easy *a0);
 u64 Curl_conncache_size(Curl_easy *a0);
 s64 Curl_conncache_bundle_size(Curl_easy **a1);
 connectbundle *Curl_conncache_find_bundle(connectdata *a0, conncache *a1);
-s64 Curl_bundle_key_string(s64 a1, char *a1_);
+s64 Curl_bundle_key_string(s64 a1, char *a2);
 s32 Curl_conncache_add_conn(conncache *a0, connectdata *a1);
 void Curl_bundle_destroy(connectbundle *a0);
 curl_hash_element *Curl_conncache_remove_conn(curl_hash_element *result, u64 *a1, char a3);
-curl_llist *Curl_bundle_remove_conn(s64 a1, s64 a1_);
-s64 Curl_conncache_foreach(Curl_easy *a1, curl_hash *a1_, s64 a3, u32(*a4)(s64, s64));
+curl_llist *Curl_bundle_remove_conn(s64 a1, s64 a2);
+s32 Curl_conncache_foreach(Curl_easy *a1, curl_hash *a2, s64 a3, u32(*a4)(s64, s64));
 bool Curl_conncache_return_conn(Curl_easy **a1);
 Curl_easy **Curl_conncache_extract_oldest(Curl_easy *a1);
-u64 *Curl_conncache_extract_bundle(s64 a1, s64 a1_);
+u64 *Curl_conncache_extract_bundle(s64 a1, s64 a2);
 void Curl_conncache_close_all_connections(conncache *a0);
 connectdata *Curl_conncache_find_first_connection(conncache *a0);
-void Curl_conn_clear_bundle(s64 a1, s64 a1_);
+void Curl_conn_clear_bundle(s64 a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

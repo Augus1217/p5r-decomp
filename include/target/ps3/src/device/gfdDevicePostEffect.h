@@ -151,31 +151,31 @@ typedef struct gfdDeviceGaussWeights_tag
     f32 offsetZ; ///< 0x8
     s32 offsetW; ///< 0xC
     f32 weightA; ///< 0x10
-    u8 unk14[4]; ///< 0x14
+    f32 weightARaw; ///< 0x14
     f32 weightAScale; ///< 0x18
     s32 weightAHi; ///< 0x1C
     f32 weightB; ///< 0x20
-    u8 unk24[4]; ///< 0x24
+    f32 weightBRaw; ///< 0x24
     f32 weightBScale; ///< 0x28
     s32 weightBHi; ///< 0x2C
     f32 weightC; ///< 0x30
-    u8 unk34[4]; ///< 0x34
+    f32 weightCRaw; ///< 0x34
     f32 weightCScale; ///< 0x38
     s32 weightCHi; ///< 0x3C
     f32 weightD; ///< 0x40
-    u8 unk44[4]; ///< 0x44
+    f32 weightDRaw; ///< 0x44
     f32 weightDScale; ///< 0x48
     s32 weightDHi; ///< 0x4C
     f32 weightE; ///< 0x50
-    u8 unk54[4]; ///< 0x54
+    f32 weightERaw; ///< 0x54
     f32 weightEScale; ///< 0x58
     s32 weightEHi; ///< 0x5C
     f32 weightF; ///< 0x60
-    u8 unk64[4]; ///< 0x64
+    f32 weightFRaw; ///< 0x64
     f32 weightFScale; ///< 0x68
     s32 weightFHi; ///< 0x6C
     f32 weightG; ///< 0x70
-    u8 unk74[4]; ///< 0x74
+    f32 weightGRaw; ///< 0x74
     f32 weightGScale; ///< 0x78
     s32 weightGHi; ///< 0x7C
     s32 weightALo; ///< 0x80
@@ -208,31 +208,31 @@ OFFSET_ASSERT(gfdDeviceGaussWeights, offsetY, 4);
 OFFSET_ASSERT(gfdDeviceGaussWeights, offsetZ, 8);
 OFFSET_ASSERT(gfdDeviceGaussWeights, offsetW, 12);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightA, 16);
-OFFSET_ASSERT(gfdDeviceGaussWeights, unk14, 20);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightARaw, 20);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightAScale, 24);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightAHi, 28);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightB, 32);
-OFFSET_ASSERT(gfdDeviceGaussWeights, unk24, 36);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightBRaw, 36);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightBScale, 40);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightBHi, 44);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightC, 48);
-OFFSET_ASSERT(gfdDeviceGaussWeights, unk34, 52);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightCRaw, 52);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightCScale, 56);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightCHi, 60);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightD, 64);
-OFFSET_ASSERT(gfdDeviceGaussWeights, unk44, 68);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightDRaw, 68);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightDScale, 72);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightDHi, 76);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightE, 80);
-OFFSET_ASSERT(gfdDeviceGaussWeights, unk54, 84);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightERaw, 84);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightEScale, 88);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightEHi, 92);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightF, 96);
-OFFSET_ASSERT(gfdDeviceGaussWeights, unk64, 100);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightFRaw, 100);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightFScale, 104);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightFHi, 108);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightG, 112);
-OFFSET_ASSERT(gfdDeviceGaussWeights, unk74, 116);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightGRaw, 116);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightGScale, 120);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightGHi, 124);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightALo, 128);
@@ -303,23 +303,23 @@ s64 gfdDeviceDOFInitialize(void);
 void gfdDeviceDOFEnable(s64 a0, char a1);
 void gfdShaderRelease(void);
 void gfdDevicePostEffectRelease(void);
-void gfdDeviceHDRInitBlurWeights(s64 a1, s64 a1_, s64 a3, s64 a4, f32 a5);
+void gfdDeviceHDRInitBlurWeights(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5);
 void gfdDeviceHDRSetStarFilterParams(u32 a0, f32 a1, f32 a2, f32 a3);
 void gfdDeviceHDRInitGaussBlurKernel(s64 a0, u32 a1, gfdDeviceGaussKernel *a2, gfdDeviceGaussWeights *a3, f32 a4, f32 a5);
 s64 gfdDeviceHDRFiltering(s64 a1);
 void gfdDeviceHDRStarFiltering(char a0);
-s64 gfdDeviceHDRGetEnable(void);
+s32 gfdDeviceHDRGetEnable(void);
 void gfdDeviceHDRSetParams(gfdDeviceHDRParams *pParams);
 void gfdDeviceHDRGetParams(gfdDeviceHDRParams *pParams);
 void gfdDeviceSetFade(f32 a1);
 f32 gfdDeviceGetFade(void);
 f64 gfdDeviceGetTimeScale(void);
 s64 gfdPostEffectFiltering(void);
-s64 gfdDevicePostEffectIsBloomEnabled(void);
+s32 gfdDevicePostEffectIsBloomEnabled(void);
 s64 gfdDeviceDOFSetParams(gfdDeviceDofSetParams *a0);
 void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *a0);
-void gfdDeviceOUTLINEFiltering(s64 a1, s64 a1_, s64 a3);
-s64 gfdDeviceRenderDisableStencilTest(void);
+void gfdDeviceOUTLINEFiltering(s64 a1, s64 a2, s64 a3);
+s32 gfdDeviceRenderDisableStencilTest(void);
 #ifdef __cplusplus
 }
 #endif

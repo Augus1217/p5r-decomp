@@ -8,7 +8,7 @@ extern "C" {
 #endif
 bool fldLocalCheckCoverEnable(gfdTask *a1);
 s64 fldLocalSearchUnit(gfdTask *a1);
-s64 fldEnemyCheckAnyAlert(gfdTask *a1);
+s32 fldEnemyCheckAnyAlert(gfdTask *a1);
 s64 fldLocalStopTimer(gfdTask *result);
 s64 fldLocalUpdateEncount(gfdTask *a0);
 #ifdef __cplusplus

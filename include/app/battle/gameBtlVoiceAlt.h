@@ -13,10 +13,10 @@ public:
     virtual void OnFinish();
     virtual void OnIdle();
     ~gameBtlVoiceAlt();
-    void PlayVoiceEnter(long a0, btl::Package *a3);
+    void PlayVoiceEnter(s64 a0, btl::Package *a3);
     void PlayVoiceAdvantage(btl::Package *a0);
-    void PlayVoiceSkill(btl::Package *a0, unsigned short a1);
-    s64 PlayVoiceSkillWithFlag(long a0, long a1, char a2);
+    void PlayVoiceSkill(btl::Package *a0, u16 a1);
+    s64 PlayVoiceSkillWithFlag(s64 a0, s64 a1, char a2);
     void PlayVoiceAttack(btl::Package *a0);
     void PlayVoiceMiss(btl::Package *a0);
     void OnTurnEnd();

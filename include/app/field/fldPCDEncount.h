@@ -6,14 +6,14 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldPCDEncountIndexNoneGet(void);
-s64 fldPCDIndexNoneGet(void);
-s64 fldEnemyGetEncountMode(void);
-s64 fldPCDZeroGet(void);
-s64 fldPCDItemAttachStub(void);
-s64 fldPCDInfoResSetupStub(void);
-s64 fldMiscReturnTrue(void);
-s64 fldNoop(void);
+s32 fldPCDEncountIndexNoneGet(void);
+s32 fldPCDIndexNoneGet(void);
+s32 fldEnemyGetEncountMode(void);
+s32 fldPCDZeroGet(void);
+s32 fldPCDItemAttachStub(void);
+s32 fldPCDInfoResSetupStub(void);
+s32 fldMiscReturnTrue(void);
+s32 fldNoop(void);
 #ifdef __cplusplus
 }
 #endif

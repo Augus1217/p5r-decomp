@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/data/datPersona.h"
 
 /// Size 0x18.
 typedef struct fclCmbListAllocNode_tag
@@ -118,11 +119,15 @@ OFFSET_ASSERT(fclCombineSuggestContext, pEntry, 8);
 /// Size 0x94.
 typedef struct fclCombineSuggestEntry_tag
 {
-    u8 unk0[144]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    datPersonaWork personaWork; ///< 0x4
+    u8 unk34[92]; ///< 0x34
     s32 bonusExp; ///< 0x90
 } fclCombineSuggestEntry;
 SIZE_ASSERT(fclCombineSuggestEntry, 148);
 OFFSET_ASSERT(fclCombineSuggestEntry, unk0, 0);
+OFFSET_ASSERT(fclCombineSuggestEntry, personaWork, 4);
+OFFSET_ASSERT(fclCombineSuggestEntry, unk34, 52);
 OFFSET_ASSERT(fclCombineSuggestEntry, bonusExp, 144);
 
 /// Size 0x18.
@@ -184,10 +189,10 @@ OFFSET_ASSERT(fclMainTypeSetTarget, pLink, 0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclCmbSuggestListUpdate(datPersonaWork *a0);
+s32 fclCmbSuggestListUpdate(datPersonaWork *a0);
 s64 fclCmbRootEnter(fclCmbSuggestClearWork *a0);
 void fclCmbSuggestSelectRandom(fclCmbSuggestParam *a0);
-s64 fclCombineSuggestUpdate(fclCombineSuggestEntry *a0, fclCombineSuggestSlot *a1, fclCombineSuggestContext *a2);
+s32 fclCombineSuggestUpdate(fclCombineSuggestEntry *a0, fclCombineSuggestSlot *a1, fclCombineSuggestContext *a2);
 void fclCmbListViewCreate(fclCmbListView *a0, s16 a1);
 void fclCmbTabViewCreate(fclCmbTabView *a0);
 #ifdef __cplusplus

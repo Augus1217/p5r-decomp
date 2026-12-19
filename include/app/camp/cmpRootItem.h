@@ -8,13 +8,13 @@ typedef struct cmpHandleLinkWork_tag
 {
     u8 unk0[8]; ///< 0x0
     s64 pKeyBinding; ///< 0x8
-    u8 unk10[4]; ///< 0x10
+    f32 pos; ///< 0x10
     f32 offset; ///< 0x14
 } cmpHandleLinkWork;
 SIZE_ASSERT(cmpHandleLinkWork, 24);
 OFFSET_ASSERT(cmpHandleLinkWork, unk0, 0);
 OFFSET_ASSERT(cmpHandleLinkWork, pKeyBinding, 8);
-OFFSET_ASSERT(cmpHandleLinkWork, unk10, 16);
+OFFSET_ASSERT(cmpHandleLinkWork, pos, 16);
 OFFSET_ASSERT(cmpHandleLinkWork, offset, 20);
 
 /// Size 0x18.
@@ -87,7 +87,7 @@ extern "C" {
 #endif
 f32 *cmpRootItemAddCenteredQuad(cmpRootItemQuadSource *a0, f32 a1, f32 a2, s64 *pResult);
 f32 *cmpRootItemAddOffsetQuad(cmpRootItemQuadSource *a0, f32 a1, f32 a2, f32 a3, f32 a4, s64 *pResult);
-f32 *cmpMakeCircleBinding(fldSwitchBinding_t **a1, f32 a1_, f32 a3, s64 a4, s32 a5);
+f32 *cmpMakeCircleBinding(fldSwitchBinding_t **a1, f32 a2, f32 a3, s64 a4, s32 a5);
 void cmpRootInitStateInit(cmpRootInitState *a0);
 void cmpRootSlotSetValue(cmpRootSlot *a0, s64 *a1, s32 a2);
 f32 *cmpHandleLinkMove(cmpHandleLinkWork *a0, f32 *a1);

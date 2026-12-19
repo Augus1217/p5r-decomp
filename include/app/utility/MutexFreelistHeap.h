@@ -21,8 +21,8 @@ class MutexFreelistHeap
 public:
     virtual const char *GetName();
     virtual ~MutexFreelistHeap();
-    virtual s64 alloc(unsigned long a0, int a1);
-    virtual s64 allocTail(unsigned long a0, int a1);
+    virtual s64 alloc(u64 a0, s32 a1);
+    virtual s64 allocTail(u64 a0, s32 a1);
     virtual s64 free(void *a0);
     virtual s64 getTypeName();
     virtual bool contains(u64 a0);

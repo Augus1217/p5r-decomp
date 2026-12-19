@@ -41,7 +41,7 @@ public:
     virtual s64 deSerializeDouble(s64 a0);
     virtual s64 loadDoubleData(bulletOptimizedBvhDoubleData *a0);
     btOptimizedBvh();
-    s64 serializeInPlace(void *a0, unsigned int a1, bool a2) const;
+    s64 serializeInPlace(void *a0, u32 a1, bool a2) const;
 };
 SIZE_ASSERT(btOptimizedBvh, 120);
 OFFSET_ASSERT(btOptimizedBvh, m_AabbMinX, 8);
@@ -77,7 +77,7 @@ public:
     // layout unknown: no IDB struct
     ~btQuantizedBvh();
     s64 reportAabbOverlappingNodex(btNodeOverlapCallback *a0, btVector3 const&a1, btVector3 const&a2) const;
-    bool serialize(void *a0, unsigned int a1, bool a2) const;
+    bool serialize(void *a0, u32 a1, bool a2) const;
     s64 deSerializeDouble(btQuantizedBvhDoubleData &a0);
     const char *serialize(void *a0, btSerializer *a1) const;
     s32 calculateSerializeBufferSizeNew() const;
@@ -634,20 +634,20 @@ OFFSET_ASSERT(bulletUpdateState, unk41, 65);
 /// Size 0x10.
 typedef struct needleBlendColor_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 colorA; ///< 0x0
     f32 colorR; ///< 0x4
     f32 colorG; ///< 0x8
     f32 colorB; ///< 0xC
 } needleBlendColor;
 SIZE_ASSERT(needleBlendColor, 16);
-OFFSET_ASSERT(needleBlendColor, unk0, 0);
+OFFSET_ASSERT(needleBlendColor, colorA, 0);
 OFFSET_ASSERT(needleBlendColor, colorR, 4);
 OFFSET_ASSERT(needleBlendColor, colorG, 8);
 OFFSET_ASSERT(needleBlendColor, colorB, 12);
 
 extern "C" {
-s64 bulletBvhSplitAxis(bulletQuantizedBvhData *a0, s32 begin, s32 end);
-s64 bulletBvhPartition(bulletQuantizedBvhData *a0, s32 a1, s32 a2, s32 a3);
+s32 bulletBvhSplitAxis(bulletQuantizedBvhData *a0, s32 begin, s32 end);
+s32 bulletBvhPartition(bulletQuantizedBvhData *a0, s32 a1, s32 a2, s32 a3);
 s64 bulletBvhNodeMergeAabb(bulletQuantizedBvhCursor *a0, s32 nodeIndex, needleBlendColor *min, needleBlendColor *max);
 s64 bulletIndexArrayAppendNode(bulletIndexArray *a0, s32 nodeIndex, s32 childIndex);
 s64 bulletOverlapPairsReport(bulletOverlapPairs *a0, bulletPairCallback *callback, bulletQuantizedAabb *aabbMin, bulletQuantizedAabb *aabbMax);

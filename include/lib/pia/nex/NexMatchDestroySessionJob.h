@@ -8,7 +8,8 @@ namespace nn { namespace pia { namespace nex {
 class NexMatchDestroySessionJob
 {
 public:
-    u8 m_unk0[48]; ///< 0x0
+    s64 field_0; ///< 0x0
+    u8 m_unk8[40]; ///< 0x8
     s64 m_pStep; ///< 0x30
     s64 m_pCallContext; ///< 0x38
     s64 m_pStepName; ///< 0x40
@@ -30,7 +31,8 @@ public:
 };
 } } }
 SIZE_ASSERT(nn::pia::nex::NexMatchDestroySessionJob, 104);
-OFFSET_ASSERT(nn::pia::nex::NexMatchDestroySessionJob, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::nex::NexMatchDestroySessionJob, field_0, 0);
+OFFSET_ASSERT(nn::pia::nex::NexMatchDestroySessionJob, m_unk8, 8);
 OFFSET_ASSERT(nn::pia::nex::NexMatchDestroySessionJob, m_pStep, 48);
 OFFSET_ASSERT(nn::pia::nex::NexMatchDestroySessionJob, m_pCallContext, 56);
 OFFSET_ASSERT(nn::pia::nex::NexMatchDestroySessionJob, m_pStepName, 64);

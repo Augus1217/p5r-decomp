@@ -2,8 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlPackage_types.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 #ifdef __cplusplus
 namespace btl { 
@@ -18,7 +17,7 @@ public:
     u8 m_ReSortAction[32]; ///< 0x68
 
     virtual ~Order();
-    void GetAction(unsigned int order) const;
+    void GetAction(u32 order) const;
     void GetStandbyHead() const;
     void AddStandbyHead(gfw::SmartPointer<btl::Action> spAction);
     void AddStandbyTail(gfw::SmartPointer<btl::Action> spAction);

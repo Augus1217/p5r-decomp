@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/DateTime.h"
 
 namespace nn { namespace nex { 
 /// Size 0xD8.
@@ -34,16 +35,17 @@ public:
     s64 m_pBuffer; ///< 0xA8
     s64 m_pBufferEnd; ///< 0xB0
     s64 m_pBufferCap; ///< 0xB8
-    u8 m_unkc0[16]; ///< 0xC0
+    nn::nex::DateTime m_createdTime; ///< 0xC0
+    nn::nex::DateTime m_updatedTime; ///< 0xC8
     s32 m_relatedSessionCount; ///< 0xD0
     s32 m_currentParticipantNum; ///< 0xD4
 
     PersistentGathering();
     void Reset();
     s64 SetPersistentGatheringType(nn::nex::PersistentGatheringType::PersistentGatheringType a0);
-    s64 GetPersistentGatheringType() const;
-    void SetAttribute(unsigned int a0, unsigned int a1);
-    s64 GetAttribute(unsigned int a0) const;
+    s32 GetPersistentGatheringType() const;
+    void SetAttribute(u32 a0, u32 a1);
+    s32 GetAttribute(u32 a0) const;
     ~PersistentGathering();
 };
 } }
@@ -74,6 +76,7 @@ OFFSET_ASSERT(nn::nex::PersistentGathering, m_pIdsCap, 160);
 OFFSET_ASSERT(nn::nex::PersistentGathering, m_pBuffer, 168);
 OFFSET_ASSERT(nn::nex::PersistentGathering, m_pBufferEnd, 176);
 OFFSET_ASSERT(nn::nex::PersistentGathering, m_pBufferCap, 184);
-OFFSET_ASSERT(nn::nex::PersistentGathering, m_unkc0, 192);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_createdTime, 192);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_updatedTime, 200);
 OFFSET_ASSERT(nn::nex::PersistentGathering, m_relatedSessionCount, 208);
 OFFSET_ASSERT(nn::nex::PersistentGathering, m_currentParticipantNum, 212);

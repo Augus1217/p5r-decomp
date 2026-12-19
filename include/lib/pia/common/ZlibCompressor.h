@@ -21,16 +21,16 @@ public:
     s32 m_level; ///< 0x40
     u8 m_unk44[4]; ///< 0x44
 
-    s64 myAlloc(void *a0, unsigned int a1, unsigned int a2);
+    s64 myAlloc(void *a0, u32 a1, u32 a2);
     s64 myFree(void *a0, void *a1);
     ZlibCompressor();
     ~ZlibCompressor();
-    void Initialize(void *a0, unsigned int a1);
+    void Initialize(void *a0, u32 a1);
     void Finalize();
-    void Startup(unsigned char *a0, unsigned int a1, int a2, int a3, int a4);
+    void Startup(u8 *a0, u32 a1, s32 a2, s32 a3, s32 a4);
     void Cleanup();
-    nn::pia::Result Deflate(unsigned char const*a0, unsigned int a1);
-    nn::pia::Result *Finish(nn::pia::Result *a0, nn::pia::common::ZlibCompressor *a1, unsigned int *a2);
+    nn::pia::Result Deflate(u8 const*a0, u32 a1);
+    nn::pia::Result *Finish(nn::pia::Result *a0, nn::pia::common::ZlibCompressor *a1, u32 *a2);
 };
 } } }
 SIZE_ASSERT(nn::pia::common::ZlibCompressor, 72);

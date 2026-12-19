@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldFont.h"
 
 /// Size 0x8.
 typedef struct fldCellSpan_tag
@@ -32,7 +33,9 @@ typedef struct fldCrossWordState_tag
     u8 unk3c[2]; ///< 0x3C
     s16 cellX; ///< 0x3E
     s16 cellY; ///< 0x40
-    u8 unk42[1494]; ///< 0x42
+    u8 unk42[1426]; ///< 0x42
+    fldPanelStampEntry stampEntry; ///< 0x5D4
+    u8 unk5dc[60]; ///< 0x5DC
     s64 pData; ///< 0x618
     s64 pRectColor; ///< 0x620
     u8 unk628[668]; ///< 0x628
@@ -401,6 +404,8 @@ OFFSET_ASSERT(fldCrossWordState, unk3c, 60);
 OFFSET_ASSERT(fldCrossWordState, cellX, 62);
 OFFSET_ASSERT(fldCrossWordState, cellY, 64);
 OFFSET_ASSERT(fldCrossWordState, unk42, 66);
+OFFSET_ASSERT(fldCrossWordState, stampEntry, 1492);
+OFFSET_ASSERT(fldCrossWordState, unk5dc, 1500);
 OFFSET_ASSERT(fldCrossWordState, pData, 1560);
 OFFSET_ASSERT(fldCrossWordState, pRectColor, 1568);
 OFFSET_ASSERT(fldCrossWordState, unk628, 1576);
@@ -808,7 +813,7 @@ void fldCrossWordCursorDraw(fldCrossWordState *a0, char a1, char a2, char a3, f3
 void fldCrossWordCellDraw(fldCrossWordView *a0, s64 a1, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, f32 a8, f32 a9);
 void itfCrossWordCharDraw(itfCrossWordCharState *a0, s16 a1, u16 a2, u16 a3, s32 a4, s16 a5, s16 a6, f32 a7, f32 a8);
 f32 fldCrossWordBoardDraw(fldCrossWordState *a0, f32 a1, f32 a2);
-f32 fldCrossWordSlotUpdate(s64 a1, s64 a1_);
+f32 fldCrossWordSlotUpdate(s64 a1, s64 a2);
 void fldCrossWordSlotTimerUpdate(fldCrossWordState *a0, s16 a1);
 void subCrossWordDrawButtons(fldCrossWordState *a0, s16 a1);
 s64 fldDrawEffectTaskUpdate(gfdTask *a1);

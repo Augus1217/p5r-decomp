@@ -34,7 +34,7 @@ public:
     CutsceneCmd_Path();
     void Load();
     char IsReady() const;
-    void Run(btl::event::CutsceneCmdPackage *a0, float a3);
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a3);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Path, 136);

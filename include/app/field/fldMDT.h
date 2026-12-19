@@ -28,11 +28,11 @@ OFFSET_ASSERT(fldLookupResult, pageSub, 14);
 /// Size 0x8.
 typedef struct fldMmtMapPosition_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 posX; ///< 0x0
     s32 flags; ///< 0x4
 } fldMmtMapPosition;
 SIZE_ASSERT(fldMmtMapPosition, 8);
-OFFSET_ASSERT(fldMmtMapPosition, unk0, 0);
+OFFSET_ASSERT(fldMmtMapPosition, posX, 0);
 OFFSET_ASSERT(fldMmtMapPosition, flags, 4);
 
 #ifdef __cplusplus

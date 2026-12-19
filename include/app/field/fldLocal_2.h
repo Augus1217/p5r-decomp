@@ -2,12 +2,23 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/field/fldUnitEnemy.h"
+#include "app/battle/btlAction_types.h"
+
+/// Size 0x8.
+typedef struct fldLocalEnvSlot_tag
+{
+    s64 pLightRes; ///< 0x0
+} fldLocalEnvSlot;
+SIZE_ASSERT(fldLocalEnvSlot, 8);
+OFFSET_ASSERT(fldLocalEnvSlot, pLightRes, 0);
 
 /// Size 0x1E8.
 typedef struct fldEnvSlot_tag
 {
-    u8 unk0[248]; ///< 0x0
+    u8 unk0[168]; ///< 0x0
+    fldLocalEnvSlot localEnvA; ///< 0xA8
+    fldLocalEnvSlot localEnvB; ///< 0xB0
+    u8 unkb8[64]; ///< 0xB8
     s64 pTask; ///< 0xF8
     u8 unk100[88]; ///< 0x100
     s64 taskRunKey; ///< 0x158
@@ -17,6 +28,9 @@ typedef struct fldEnvSlot_tag
 } fldEnvSlot;
 SIZE_ASSERT(fldEnvSlot, 488);
 OFFSET_ASSERT(fldEnvSlot, unk0, 0);
+OFFSET_ASSERT(fldEnvSlot, localEnvA, 168);
+OFFSET_ASSERT(fldEnvSlot, localEnvB, 176);
+OFFSET_ASSERT(fldEnvSlot, unkb8, 184);
 OFFSET_ASSERT(fldEnvSlot, pTask, 248);
 OFFSET_ASSERT(fldEnvSlot, unk100, 256);
 OFFSET_ASSERT(fldEnvSlot, taskRunKey, 344);
@@ -197,7 +211,7 @@ void fldLocalReleaseTextureList(fldMainWork_t *pWork);
 void fldLocalStartBGSetup(fldMainWork_t *pWork);
 s64 fldLocalBGSetupUpdate(gfdTask *id, f32 deltaTime);
 void fldLocalBGSetupShutdown(gfdTask *id);
-s64 fldLocalCheckDungeonFlag_1(fldMainWorkView1E8A *a0);
+s32 fldLocalCheckDungeonFlag_1(fldMainWorkView1E8A *a0);
 void fldLocalAttachCulled(appResrcUnit *pRes, char visible);
 s64 fldLocalSwapResrc(appResrcUnit *a0, appResrcUnit *a1, u64 a2);
 appResrcUnit *fldLocalLoadResrc(appResrcUnit *result, u64 *a1, s16 a3);
@@ -205,9 +219,9 @@ s64 fldLocalSetEnvIndex(fldEnvSlot *a0);
 void fldLocalUpdateDarkZoneLight(fldLocalLightWork *a0, char a1);
 char fldLocalSyncBGSetup(fldMainWork_t *pWork);
 void fldLocalSetFlag(fldFlagObj *a0, char a1);
-s64 fldLocalCheckStateFlag_0(fldStateObj *a0);
+s32 fldLocalCheckStateFlag_0(fldStateObj *a0);
 s64 fldLocalGetTaskState(fldTaskHolder *holder);
-s64 fldTestPointInCellObb(fldLocalObj *a0, _VmathVector3 *a1);
+s32 fldTestPointInCellObb(fldLocalObj *a0, _VmathVector3 *a1);
 void fldLocalIterInit(fldLocalIter *iter, s64 root);
 fldLocalEntry *fldLocalIterGetEntry(fldLocalIter *iter);
 bool fldLocalIterIsEnd(fldObjIterCursor *a0);

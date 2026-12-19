@@ -57,7 +57,7 @@ extern "C" {
 void fldFSMInit(fldFSM_t *pFSM, void *pTable, u16 count, void *pData);
 void fldFSMSetData(fldFSMWork *a0, s64 a1);
 void fldFSMSetState(fldFSM_t *pFSM, u16 state);
-s64 fldFsmGetState(fldFSM_t *a1);
+s32 fldFsmGetState(fldFSM_t *a1);
 s64 fldFsmGetPreState(fldFSM_t *a1);
 bool fldFSMTranslation(fldFsmCtrl *a0);
 s32 fldFSMUpdate(fldFSM_t *pFSM, long double deltaTime);

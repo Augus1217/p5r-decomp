@@ -11,9 +11,9 @@ class FileServerClient
 public:
     virtual ~FileServerClient();
     FileServerClient();
-    nn::nex::qResult ApiImpl(nn::nex::CallContext *a0, nn::nex::String const&a1, nn::nex::HttpEventListener *a2, nn::nex::HttpConnection::Method a3, unsigned long a4);
-    s64 GetObject(nn::nex::CallContext *a0, nn::nex::String const&a1, nn::nex::HttpEventListener *a2, unsigned long a3);
-    s64 PostObject(nn::nex::CallContext *a0, nn::nex::String const&a1, nn::nex::HttpEventListener *a2, unsigned long a3);
+    nn::nex::qResult ApiImpl(nn::nex::CallContext *a0, nn::nex::String const&a1, nn::nex::HttpEventListener *a2, nn::nex::HttpConnection::Method a3, u64 a4);
+    s64 GetObject(nn::nex::CallContext *a0, nn::nex::String const&a1, nn::nex::HttpEventListener *a2, u64 a3);
+    s64 PostObject(nn::nex::CallContext *a0, nn::nex::String const&a1, nn::nex::HttpEventListener *a2, u64 a3);
 };
 } }
 SIZE_ASSERT(nn::nex::FileServerClient, 8);

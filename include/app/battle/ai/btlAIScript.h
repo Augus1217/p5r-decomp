@@ -11,7 +11,7 @@ class Script : public btl::AI
 public:
     u8 unk160[24]; ///< 0x160
     gfdTask *m_pTask; ///< 0x178
-    s64 m_pPakFile; ///< 0x180
+    PAK_FILE *m_pPakFile; ///< 0x180
     s64 m_pScriptData; ///< 0x188
     s64 m_pFilename; ///< 0x190
     s32 m_scrState; ///< 0x198

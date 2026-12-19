@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/DateTime.h"
 
 namespace nn { namespace nex { 
 /// Size 0x128.
@@ -43,7 +44,7 @@ public:
     s64 m_pTreeRoot; ///< 0xD8
     s64 m_treeSize; ///< 0xE0
     s64 m_pTreeEnd; ///< 0xE8
-    u8 m_unkf0[8]; ///< 0xF0
+    nn::nex::DateTime m_createdTime; ///< 0xF0
     s64 m_description; ///< 0xF8
     s8 m_isFull; ///< 0x100
     u8 m_unk101[15]; ///< 0x101
@@ -56,13 +57,13 @@ public:
 
     MatchmakeSession();
     void Reset();
-    void SetGameMode(unsigned int a0);
-    void SetAttribute(unsigned int a0, unsigned int a1);
-    s64 SetApplicationBuffer(nn::nex::qVector<unsigned char> const&a0);
+    void SetGameMode(u32 a0);
+    void SetAttribute(u32 a0, u32 a1);
+    s64 SetApplicationBuffer(nn::nex::qVector<u8> const&a0);
     void SetOpenParticipation(bool a0);
-    s64 GetAttribute(unsigned int a0) const;
-    s64 SetProgressScore(unsigned char a0);
-    s64 SetCodeword(nn::nex::String const&a0);
+    s32 GetAttribute(u32 a0) const;
+    s64 SetProgressScore(u8 a0);
+    s32 SetCodeword(nn::nex::String const&a0);
 };
 } }
 SIZE_ASSERT(nn::nex::MatchmakeSession, 296);
@@ -101,7 +102,7 @@ OFFSET_ASSERT(nn::nex::MatchmakeSession, m_unkd1, 209);
 OFFSET_ASSERT(nn::nex::MatchmakeSession, m_pTreeRoot, 216);
 OFFSET_ASSERT(nn::nex::MatchmakeSession, m_treeSize, 224);
 OFFSET_ASSERT(nn::nex::MatchmakeSession, m_pTreeEnd, 232);
-OFFSET_ASSERT(nn::nex::MatchmakeSession, m_unkf0, 240);
+OFFSET_ASSERT(nn::nex::MatchmakeSession, m_createdTime, 240);
 OFFSET_ASSERT(nn::nex::MatchmakeSession, m_description, 248);
 OFFSET_ASSERT(nn::nex::MatchmakeSession, m_isFull, 256);
 OFFSET_ASSERT(nn::nex::MatchmakeSession, m_unk101, 257);
@@ -120,7 +121,7 @@ public:
     u8 m_unk0[24]; ///< 0x0
     s64 m_pStringConversion; ///< 0x18
 
-    s64 ValidateCodeword(nn::nex::String const&a0);
+    s32 ValidateCodeword(nn::nex::String const&a0);
 };
 } }
 SIZE_ASSERT(nn::nex::MatchmakingUtil, 32);

@@ -28,7 +28,7 @@ public:
 
     virtual ~appNetDevice();
     virtual s64 IsPending();
-    virtual s64 ShowError(long a0, int a1);
+    virtual s64 ShowError(s64 a0, s32 a1);
     virtual s64 IsDone();
     virtual s64 IsIdle();
     virtual s64 IsActive();
@@ -197,7 +197,7 @@ typedef struct nxNetSessionNgsLogin_tag
 {
     u8 unk0[56]; ///< 0x0
     s64 pContext; ///< 0x38
-    u8 unk40[3080]; ///< 0x40
+    char loginBuf[3080]; ///< 0x40
     s64 pNgsFacade; ///< 0xC48
     u8 unkc50[80]; ///< 0xC50
     u8 hasError; ///< 0xCA0
@@ -206,7 +206,7 @@ typedef struct nxNetSessionNgsLogin_tag
 SIZE_ASSERT(nxNetSessionNgsLogin, 3240);
 OFFSET_ASSERT(nxNetSessionNgsLogin, unk0, 0);
 OFFSET_ASSERT(nxNetSessionNgsLogin, pContext, 56);
-OFFSET_ASSERT(nxNetSessionNgsLogin, unk40, 64);
+OFFSET_ASSERT(nxNetSessionNgsLogin, loginBuf, 64);
 OFFSET_ASSERT(nxNetSessionNgsLogin, pNgsFacade, 3144);
 OFFSET_ASSERT(nxNetSessionNgsLogin, unkc50, 3152);
 OFFSET_ASSERT(nxNetSessionNgsLogin, hasError, 3232);
@@ -255,15 +255,15 @@ gfdMemAllocCore_ret_t *netThreadUpdate(s64 a1);
 u64 *nxNetWaitLogin(nxNetLoginWait *a0);
 void netShutdown(appNetWork *a0);
 s64 nxNetLogout(void *a0, s32 a1);
-s64 nxNetUpdateLogin(nxNetSessionLogin *a0);
+s32 nxNetUpdateLogin(nxNetSessionLogin *a0);
 s64 nxNetInitNetwork(void);
-s64 nxNetEnsureAccount(needleLinkedObject *a0);
-s64 nxNetInitPiaSession(nxNetSessionPia *a0);
-s64 nxNetCreateNgsFacade(nxNetSessionNgs *a0);
+s32 nxNetEnsureAccount(needleLinkedObject *a0);
+s32 nxNetInitPiaSession(nxNetSessionPia *a0);
+s32 nxNetCreateNgsFacade(nxNetSessionNgs *a0);
 s64 nxNetInitPiaTrace(nxNetSessionTrace *a0);
 void nxNetEmptyFuncA(void);
 s64 nxNetHeapAlloc(s64 a1);
 s64 nxNetHeapFree(s64 a1);
-s64 nxNetLoginNgs(nxNetSessionNgsLogin *a0);
+s32 nxNetLoginNgs(nxNetSessionNgsLogin *a0);
 void nxNetButtonGuideUpdate(void);
 }

@@ -54,7 +54,7 @@ public:
     u8 m_unk34[4]; ///< 0x34
     s64 m_offset; ///< 0x38
 
-    void ParseValue(nn::nex::rapidjson::GenericStringStream<> *a0, long a3, long double a4, long double a5);
+    void ParseValue(nn::nex::rapidjson::GenericStringStream<> *a0, s64 a3, long double a4, long double a5);
 };
 } } }
 SIZE_ASSERT(nn::nex::rapidjson::GenericReader, 64);
@@ -105,7 +105,7 @@ namespace nn { namespace nex { namespace rapidjson {
 template <class T0>
 struct UTF8
 {
-    s64 m_pStream; ///< 0x0
+    nn::nex::rapidjson::internal::Stack *m_pStream; ///< 0x0
     s32 m_count; ///< 0x8
     u8 m_unkc[4]; ///< 0xC
 };
@@ -120,7 +120,7 @@ namespace nn { namespace nex { namespace rapidjson { namespace internal {
 struct Stack
 {
     s64 m_pAllocator; ///< 0x0
-    u8 m_unk8[8]; ///< 0x8
+    s64 m_pOwnAllocator; ///< 0x8
     s64 m_pBegin; ///< 0x10
     s64 m_pTop; ///< 0x18
     s64 m_pEnd; ///< 0x20
@@ -128,7 +128,7 @@ struct Stack
 } } } }
 SIZE_ASSERT(nn::nex::rapidjson::internal::Stack, 40);
 OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_pAllocator, 0);
-OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_pOwnAllocator, 8);
 OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_pBegin, 16);
 OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_pTop, 24);
 OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_pEnd, 32);

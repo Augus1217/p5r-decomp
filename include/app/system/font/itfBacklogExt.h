@@ -3,6 +3,26 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x30.
+typedef struct itfBacklogTextPos_tag
+{
+    u8 align; ///< 0x0
+    u8 valign; ///< 0x1
+    u8 unk2[26]; ///< 0x2
+    f32 baseY; ///< 0x1C
+    u8 unk20[8]; ///< 0x20
+    f32 posX; ///< 0x28
+    f32 posY; ///< 0x2C
+} itfBacklogTextPos;
+SIZE_ASSERT(itfBacklogTextPos, 48);
+OFFSET_ASSERT(itfBacklogTextPos, align, 0);
+OFFSET_ASSERT(itfBacklogTextPos, valign, 1);
+OFFSET_ASSERT(itfBacklogTextPos, unk2, 2);
+OFFSET_ASSERT(itfBacklogTextPos, baseY, 28);
+OFFSET_ASSERT(itfBacklogTextPos, unk20, 32);
+OFFSET_ASSERT(itfBacklogTextPos, posX, 40);
+OFFSET_ASSERT(itfBacklogTextPos, posY, 44);
+
 /// Size 0x1150.
 typedef struct itfBacklogDrawContext_tag
 {
@@ -64,7 +84,19 @@ typedef struct itfBacklogDrawContext_tag
     s8 isActive; ///< 0x192
     u8 unk193[13]; ///< 0x193
     u8 unk1a0; ///< 0x1A0
-    u8 unk1a1[551]; ///< 0x1A1
+    u8 unk1a1[67]; ///< 0x1A1
+    f32 posX; ///< 0x1E4
+    f32 posXBase; ///< 0x1E8
+    u8 unk1ec[24]; ///< 0x1EC
+    f32 scrollYStore; ///< 0x204
+    f32 sinScrollY; ///< 0x208
+    f32 cosScrollY; ///< 0x20C
+    u8 unk210[2]; ///< 0x210
+    s16 curCharIdx; ///< 0x212
+    u8 unk214[18]; ///< 0x214
+    s16 charCount; ///< 0x226
+    itfBacklogTextPos textPos; ///< 0x228
+    u8 unk258[368]; ///< 0x258
     f32 unk3c8; ///< 0x3C8
     u8 unk3cc[4]; ///< 0x3CC
     f32 unk3d0; ///< 0x3D0
@@ -164,6 +196,18 @@ OFFSET_ASSERT(itfBacklogDrawContext, isActive, 402);
 OFFSET_ASSERT(itfBacklogDrawContext, unk193, 403);
 OFFSET_ASSERT(itfBacklogDrawContext, unk1a0, 416);
 OFFSET_ASSERT(itfBacklogDrawContext, unk1a1, 417);
+OFFSET_ASSERT(itfBacklogDrawContext, posX, 484);
+OFFSET_ASSERT(itfBacklogDrawContext, posXBase, 488);
+OFFSET_ASSERT(itfBacklogDrawContext, unk1ec, 492);
+OFFSET_ASSERT(itfBacklogDrawContext, scrollYStore, 516);
+OFFSET_ASSERT(itfBacklogDrawContext, sinScrollY, 520);
+OFFSET_ASSERT(itfBacklogDrawContext, cosScrollY, 524);
+OFFSET_ASSERT(itfBacklogDrawContext, unk210, 528);
+OFFSET_ASSERT(itfBacklogDrawContext, curCharIdx, 530);
+OFFSET_ASSERT(itfBacklogDrawContext, unk214, 532);
+OFFSET_ASSERT(itfBacklogDrawContext, charCount, 550);
+OFFSET_ASSERT(itfBacklogDrawContext, textPos, 552);
+OFFSET_ASSERT(itfBacklogDrawContext, unk258, 600);
 OFFSET_ASSERT(itfBacklogDrawContext, unk3c8, 968);
 OFFSET_ASSERT(itfBacklogDrawContext, unk3cc, 972);
 OFFSET_ASSERT(itfBacklogDrawContext, unk3d0, 976);
@@ -216,7 +260,7 @@ OFFSET_ASSERT(itfBacklogDrawList_t, pList, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 itfBacklogDrawOT_Callback(s64 a1, itfBacklogDrawContext *a1_);
+s64 itfBacklogDrawOT_Callback(s64 a1, itfBacklogDrawContext *a2);
 void itfBacklogDrawItem(itfBacklogDrawList_t *a0, s32 a1, s32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 #ifdef __cplusplus
 }

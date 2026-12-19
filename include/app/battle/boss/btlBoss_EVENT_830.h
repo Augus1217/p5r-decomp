@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlNodeList.h"
 
 namespace btl { namespace boss { 
 class EVENT_830
@@ -75,12 +76,14 @@ OFFSET_ASSERT(btlPhaseDiedCutsceneListEntry, unk8, 8);
 typedef struct btlPhaseDiedCutsceneList_tag
 {
     btlPhaseDiedCutsceneCmd *pCmd; ///< 0x0
-    u8 unk8[48]; ///< 0x8
+    gfw::SmartPointer_btl::GuiTalk_ spCutscene; ///< 0x8
+    u8 unk10[40]; ///< 0x10
     btlPhaseDiedCutsceneListEntry *pEntry; ///< 0x38
 } btlPhaseDiedCutsceneList;
 SIZE_ASSERT(btlPhaseDiedCutsceneList, 64);
 OFFSET_ASSERT(btlPhaseDiedCutsceneList, pCmd, 0);
-OFFSET_ASSERT(btlPhaseDiedCutsceneList, unk8, 8);
+OFFSET_ASSERT(btlPhaseDiedCutsceneList, spCutscene, 8);
+OFFSET_ASSERT(btlPhaseDiedCutsceneList, unk10, 16);
 OFFSET_ASSERT(btlPhaseDiedCutsceneList, pEntry, 56);
 
 /// Size 0x9B8.
@@ -178,13 +181,15 @@ OFFSET_ASSERT(btlPhaseDiedRecord, unk20, 32);
 /// Size 0x10.
 typedef struct btlPhaseListNode_tag
 {
-    u8 unk0[2]; ///< 0x0
+    u8 unk0[1]; ///< 0x0
+    u8 listFlags; ///< 0x1
     s8 flags; ///< 0x2
     u8 unk3[5]; ///< 0x3
     s64 pData; ///< 0x8
 } btlPhaseListNode;
 SIZE_ASSERT(btlPhaseListNode, 16);
 OFFSET_ASSERT(btlPhaseListNode, unk0, 0);
+OFFSET_ASSERT(btlPhaseListNode, listFlags, 1);
 OFFSET_ASSERT(btlPhaseListNode, flags, 2);
 OFFSET_ASSERT(btlPhaseListNode, unk3, 3);
 OFFSET_ASSERT(btlPhaseListNode, pData, 8);

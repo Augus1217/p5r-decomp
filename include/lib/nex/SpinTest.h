@@ -9,8 +9,8 @@ class SpinTest
 public:
     // layout unknown: no IDB struct
     void LeaveOnTimeout();
-    s64 SpinOnce(char const*a0, unsigned int a1, char const*a2);
-    SpinTest(unsigned int a0, unsigned int a1);
+    s32 SpinOnce(char const*a0, u32 a1, char const*a2);
+    SpinTest(u32 a0, u32 a1);
     ~SpinTest();
     s64 GetRemainingTime();
 };

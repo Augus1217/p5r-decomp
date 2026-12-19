@@ -15,8 +15,8 @@ public:
     NexRelayStationAddressMonitor();
     nn::pia::Result UpdateStationAddresses();
     nn::pia::Result Update();
-    nn::pia::Result UpdateConnectionInfo(long a0);
-    nn::pia::Result RequestRelayConnection(long a0, unsigned int a1, nn::pia::common::InetAddress *a2, unsigned int a3);
+    nn::pia::Result UpdateConnectionInfo(s64 a0);
+    nn::pia::Result RequestRelayConnection(s64 a0, u32 a1, nn::pia::common::InetAddress *a2, u32 a3);
 };
 } } }
 SIZE_ASSERT(nn::pia::nex::NexRelayStationAddressMonitor, 1256);
@@ -30,5 +30,5 @@ namespace nn { namespace pia { namespace common { s64 IsNotSupported(); } } }
 namespace nn { namespace pia { namespace common { s64 IsDisconnected(); } } }
 namespace nn { namespace pia { namespace common { nn::pia::Result GetSuccessResult(); } } }
 namespace nn { namespace pia { namespace nex { nn::pia::Result GetSuccessResult(); } } }
-namespace nn { namespace pia { namespace common { nn::pia::Result ForwardResult(long a0); } } }
+namespace nn { namespace pia { namespace common { nn::pia::Result ForwardResult(s64 a0); } } }
 namespace nn { namespace pia { namespace common { s64 IsEnabled(); } } }

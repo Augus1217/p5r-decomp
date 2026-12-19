@@ -7,17 +7,17 @@
 class appSaveScrTrophyTableSub
 {
 public:
-    s64 m_pBuffer; ///< 0x8
+    datGlobalTrophyRecord *m_pBuffer; ///< 0x8
     s32 m_Id; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(long a0, unsigned long a1);
+    virtual s64 SetBuffer(s64 a0, u64 a1);
     virtual s64 GetValue();
     virtual u64 GetRecordSize();
     virtual bool Store();
     virtual bool Load();
-    virtual s64 Process();
+    virtual bool Process();
 };
 SIZE_ASSERT(appSaveScrTrophyTableSub, 24);
 OFFSET_ASSERT(appSaveScrTrophyTableSub, m_pBuffer, 8);

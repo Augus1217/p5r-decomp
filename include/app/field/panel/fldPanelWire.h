@@ -3,6 +3,9 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/camp/cmpDrawBuffers.h"
+#include "app/camp/cmpUi.h"
+#include "app/field/fldMission_3.h"
 
 /// Size 0x78.
 typedef struct fldDngCounterHudState_tag
@@ -349,10 +352,48 @@ OFFSET_ASSERT(fldPanelRender, pSprMain, 216);
 OFFSET_ASSERT(fldPanelRender, unke0, 224);
 OFFSET_ASSERT(fldPanelRender, pRectColor, 232);
 
+/// Size 0x68.
+typedef struct fldPanelToolWinRectSet_tag
+{
+    f32 maxVal; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    f32 curVal; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 speed; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    f32 altMax; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 altCur; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    f32 altSpeed; ///< 0x28
+    u8 unk2c[44]; ///< 0x2C
+    f32 lastVal; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
+    s32 lastMode; ///< 0x60
+    u8 unk64[4]; ///< 0x64
+} fldPanelToolWinRectSet;
+SIZE_ASSERT(fldPanelToolWinRectSet, 104);
+OFFSET_ASSERT(fldPanelToolWinRectSet, maxVal, 0);
+OFFSET_ASSERT(fldPanelToolWinRectSet, unk4, 4);
+OFFSET_ASSERT(fldPanelToolWinRectSet, curVal, 8);
+OFFSET_ASSERT(fldPanelToolWinRectSet, unkc, 12);
+OFFSET_ASSERT(fldPanelToolWinRectSet, speed, 16);
+OFFSET_ASSERT(fldPanelToolWinRectSet, unk14, 20);
+OFFSET_ASSERT(fldPanelToolWinRectSet, altMax, 24);
+OFFSET_ASSERT(fldPanelToolWinRectSet, unk1c, 28);
+OFFSET_ASSERT(fldPanelToolWinRectSet, altCur, 32);
+OFFSET_ASSERT(fldPanelToolWinRectSet, unk24, 36);
+OFFSET_ASSERT(fldPanelToolWinRectSet, altSpeed, 40);
+OFFSET_ASSERT(fldPanelToolWinRectSet, unk2c, 44);
+OFFSET_ASSERT(fldPanelToolWinRectSet, lastVal, 88);
+OFFSET_ASSERT(fldPanelToolWinRectSet, unk5c, 92);
+OFFSET_ASSERT(fldPanelToolWinRectSet, lastMode, 96);
+OFFSET_ASSERT(fldPanelToolWinRectSet, unk64, 100);
+
 /// Size 0x1130.
 typedef struct fldPanelToolWinDrawParam_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 partIdx; ///< 0x0
     u8 flags; ///< 0x4
     u8 unk5[43]; ///< 0x5
     s64 pSprite; ///< 0x30
@@ -374,7 +415,8 @@ typedef struct fldPanelToolWinDrawParam_tag
     f32 quadY0; ///< 0x94
     f32 quadX1; ///< 0x98
     f32 quadY1; ///< 0x9C
-    u8 unka0[16]; ///< 0xA0
+    cmpDrawQuadOffset quadOffset2; ///< 0xA0
+    cmpDrawQuadOffset quadOffset3; ///< 0xA8
     u8 toggle; ///< 0xB0
     u8 isOff; ///< 0xB1
     u8 prevToggle; ///< 0xB2
@@ -389,7 +431,11 @@ typedef struct fldPanelToolWinDrawParam_tag
     u8 unkd2[2]; ///< 0xD2
     _C3AD596546F8B2B617B3DDAC6587CCD2 cursorRow; ///< 0xD4
     s32 cursorCol; ///< 0xD8
-    u8 unkdc[528]; ///< 0xDC
+    s16 field_dc; ///< 0xDC
+    u8 unkde[250]; ///< 0xDE
+    cmpParticleParam particleParam; ///< 0x1D8
+    u8 unk294[68]; ///< 0x294
+    u8 itemActiveFlags[20]; ///< 0x2D8
     f32 frames; ///< 0x2EC
     u8 unk2f0[8]; ///< 0x2F0
     s32 prevX; ///< 0x2F8
@@ -424,7 +470,7 @@ typedef struct fldPanelToolWinDrawParam_tag
     f32 angleSpan; ///< 0x464
     u8 unk468[44]; ///< 0x468
     f32 progress; ///< 0x494
-    u8 unk498[20]; ///< 0x498
+    f32 rateTable[5]; ///< 0x498
     f32 progTime; ///< 0x4AC
     u8 unk4b0[20]; ///< 0x4B0
     s32 curIdx; ///< 0x4C4
@@ -433,10 +479,15 @@ typedef struct fldPanelToolWinDrawParam_tag
     u8 isDirty; ///< 0x4DC
     u8 unk4dd[79]; ///< 0x4DD
     f32 fadeAlpha; ///< 0x52C
-    u8 unk530[112]; ///< 0x530
+    u8 unk530[76]; ///< 0x530
+    f32 elemAlphas[9]; ///< 0x57C
     u8 hasFocus; ///< 0x5A0
     u8 isEnabled; ///< 0x5A1
-    u8 unk5a2[234]; ///< 0x5A2
+    u8 unk5a2[10]; ///< 0x5A2
+    fldPanelToolWinRectSet rectSet; ///< 0x5AC
+    u8 unk614[44]; ///< 0x614
+    fldMissionAcceFade acceFade; ///< 0x640
+    u8 unk678[20]; ///< 0x678
     f32 rotation; ///< 0x68C
     u8 unk690[20]; ///< 0x690
     f32 shadeR; ///< 0x6A4
@@ -482,16 +533,20 @@ typedef struct fldPanelToolWinDrawParam_tag
     f32 labelX; ///< 0xEE8
     u8 unkeec[140]; ///< 0xEEC
     f32 labelOffsetX; ///< 0xF78
-    u8 unkf7c[140]; ///< 0xF7C
+    u8 unkf7c[100]; ///< 0xF7C
+    s32 zoomInState; ///< 0xFE0
+    u8 unkfe4[36]; ///< 0xFE4
     f32 zoomIn; ///< 0x1008
-    u8 unk100c[140]; ///< 0x100C
+    u8 unk100c[100]; ///< 0x100C
+    s32 zoomOutState; ///< 0x1070
+    u8 unk1074[36]; ///< 0x1074
     f32 zoomOut; ///< 0x1098
     u8 unk109c[140]; ///< 0x109C
     f32 zoomMove; ///< 0x1128
     u8 unk112c[4]; ///< 0x112C
 } fldPanelToolWinDrawParam;
 SIZE_ASSERT(fldPanelToolWinDrawParam, 4400);
-OFFSET_ASSERT(fldPanelToolWinDrawParam, unk0, 0);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, partIdx, 0);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, flags, 4);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, unk5, 5);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, pSprite, 48);
@@ -513,7 +568,8 @@ OFFSET_ASSERT(fldPanelToolWinDrawParam, quadX0, 144);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, quadY0, 148);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, quadX1, 152);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, quadY1, 156);
-OFFSET_ASSERT(fldPanelToolWinDrawParam, unka0, 160);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, quadOffset2, 160);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, quadOffset3, 168);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, toggle, 176);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, isOff, 177);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, prevToggle, 178);
@@ -528,7 +584,11 @@ OFFSET_ASSERT(fldPanelToolWinDrawParam, curPage, 208);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, unkd2, 210);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, cursorRow, 212);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, cursorCol, 216);
-OFFSET_ASSERT(fldPanelToolWinDrawParam, unkdc, 220);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, field_dc, 220);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unkde, 222);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, particleParam, 472);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk294, 660);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, itemActiveFlags, 728);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, frames, 748);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, unk2f0, 752);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, prevX, 760);
@@ -563,7 +623,7 @@ OFFSET_ASSERT(fldPanelToolWinDrawParam, unk450, 1104);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, angleSpan, 1124);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, unk468, 1128);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, progress, 1172);
-OFFSET_ASSERT(fldPanelToolWinDrawParam, unk498, 1176);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, rateTable, 1176);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, progTime, 1196);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, unk4b0, 1200);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, curIdx, 1220);
@@ -573,9 +633,14 @@ OFFSET_ASSERT(fldPanelToolWinDrawParam, isDirty, 1244);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, unk4dd, 1245);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, fadeAlpha, 1324);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, unk530, 1328);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, elemAlphas, 1404);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, hasFocus, 1440);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, isEnabled, 1441);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, unk5a2, 1442);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, rectSet, 1452);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk614, 1556);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, acceFade, 1600);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk678, 1656);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, rotation, 1676);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, unk690, 1680);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, shadeR, 1700);
@@ -622,8 +687,12 @@ OFFSET_ASSERT(fldPanelToolWinDrawParam, labelX, 3816);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, unkeec, 3820);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, labelOffsetX, 3960);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, unkf7c, 3964);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, zoomInState, 4064);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unkfe4, 4068);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, zoomIn, 4104);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, unk100c, 4108);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, zoomOutState, 4208);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk1074, 4212);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, zoomOut, 4248);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, unk109c, 4252);
 OFFSET_ASSERT(fldPanelToolWinDrawParam, zoomMove, 4392);
@@ -684,7 +753,11 @@ typedef struct fldPanelToolWinMain_tag
     s64 ratioX; ///< 0x318
     s64 ratioY; ///< 0x320
     s64 unk324; ///< 0x328
-    u8 unk32c[6168]; ///< 0x330
+    u8 unk32c[3248]; ///< 0x330
+    fldMissionAcceTween tweenA; ///< 0xFE0
+    fldMissionAcceTween tweenB; ///< 0x1070
+    fldMissionAcceTween tweenC; ///< 0x1100
+    u8 unk1190[2488]; ///< 0x1190
     u32 msgSetId; ///< 0x1B48
     s32 unk1b48; ///< 0x1B4C
 } fldPanelToolWinMain;
@@ -727,6 +800,10 @@ OFFSET_ASSERT(fldPanelToolWinMain, ratioX, 792);
 OFFSET_ASSERT(fldPanelToolWinMain, ratioY, 800);
 OFFSET_ASSERT(fldPanelToolWinMain, unk324, 808);
 OFFSET_ASSERT(fldPanelToolWinMain, unk32c, 816);
+OFFSET_ASSERT(fldPanelToolWinMain, tweenA, 4064);
+OFFSET_ASSERT(fldPanelToolWinMain, tweenB, 4208);
+OFFSET_ASSERT(fldPanelToolWinMain, tweenC, 4352);
+OFFSET_ASSERT(fldPanelToolWinMain, unk1190, 4496);
 OFFSET_ASSERT(fldPanelToolWinMain, msgSetId, 6984);
 OFFSET_ASSERT(fldPanelToolWinMain, unk1b48, 6988);
 
@@ -1283,7 +1360,9 @@ OFFSET_ASSERT(fldScreenPos, fade, 12);
 /// Size 0x94.
 typedef struct fldWorldPos_tag
 {
-    u8 unk0[16]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    fldEdgePos edgePos; ///< 0x4
+    u8 unkc[4]; ///< 0xC
     f32 posX; ///< 0x10
     f32 posY; ///< 0x14
     f32 posZ; ///< 0x18
@@ -1293,6 +1372,8 @@ typedef struct fldWorldPos_tag
 } fldWorldPos;
 SIZE_ASSERT(fldWorldPos, 148);
 OFFSET_ASSERT(fldWorldPos, unk0, 0);
+OFFSET_ASSERT(fldWorldPos, edgePos, 4);
+OFFSET_ASSERT(fldWorldPos, unkc, 12);
 OFFSET_ASSERT(fldWorldPos, posX, 16);
 OFFSET_ASSERT(fldWorldPos, posY, 20);
 OFFSET_ASSERT(fldWorldPos, posZ, 24);
@@ -1316,13 +1397,13 @@ void fldPanelDraw(long double a0, s64 a1, fldPanelRender *a2);
 sub_C4F740_ret_t *fldPanelTipCreate(gfdTask *a0);
 s64 fldPanelCoinUpdate(gfdTask *Flag, f32 a1);
 s64 fldPanelTipDestroy(gfdTask *a0);
-s64 fldDataIsIdle(void);
+s32 fldDataIsIdle(void);
 void fldPanelCoinReset(void);
-void fldPanelCoinSetEnable(s64 a1, s64 a1_);
-void fldPanelSetVisibleFlag_0(s64 a1, s64 a1_);
+void fldPanelCoinSetEnable(s64 a1, s64 a2);
+void fldPanelSetVisibleFlag_0(s64 a1, s64 a2);
 void fldPanelApplyVisible(fldPanelCoin *a0, char a1);
 void fldPanelApplyEnable(fldPanelEnable *a0, char a1);
-void fldPanelSetReadyFlag(s64 a1, s64 a1_);
+void fldPanelSetReadyFlag(s64 a1, s64 a2);
 void fldDngCounterHudDraw(s64 a0, fldDngCounterHudState *a1);
 s64 fldMenuRelease(fldMenu_t *menu);
 void fldMenuUpdateInput(u32 *a0, fldPanelToolWinMain *a1);
@@ -1330,26 +1411,26 @@ s64 fldMenuBuildToolDetail(fldMenu_t *menu);
 void btlMenuSetupToolWindow(fldMenu_t *a1);
 s64 fldMenuBuildSimple(fldMenu_t *menu);
 s64 fldInputBindSwitchEntry(fldPanelToolWinHeader *a0, s64 a1, s64 a3);
-s64 fldInputBindSwitchList(void *a1, s64 a1_, s64 a3);
+s64 fldInputBindSwitchList(void *a1, s64 a2, s64 a3);
 s64 fldInputListInitHelp(fldMenu_t *a0, s64 a1, s64 a2);
 s64 fldInputListInitRects(fldMenu_t *a0, s64 a1, s64 a2);
 void fldPanelWireDrawMesh(s64 a0, s64 a1, s32 a2, s64 a3, s32 a4, s32 a5, __n128 a6, f32 a7, f32 a8);
 void fldPanelSpriteGridDraw(sprWork_s *a0, s32 a1, s32 a2, s64 a3, s32 a4, s32 a5, s32 a6, s32 a7, __n128 a8, f32 a9, f32 a10, f32 a11);
-s64 datFontIconDrawRotated(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5, f32 a6);
-s64 fldPanelToolWindowCreate(gfdTask *a1, s32 a1_);
-s64 fldPanelToolWindowUpdate(gfdTask *a1, long double a1_);
+s64 datFontIconDrawRotated(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6);
+s64 fldPanelToolWindowCreate(gfdTask *a1, s32 a2);
+s64 fldPanelToolWindowUpdate(gfdTask *a1, long double a2);
 void **fldPanelToolWindowDestroy(gfdTask *a0);
-s64 fldToolIsActive(void);
+s32 fldToolIsActive(void);
 void fldToolRequestEnd(void);
 void fldToolEffectStart(void);
-s64 fldToolIsEnded(void);
+s32 fldToolIsEnded(void);
 void fldToolSetYesNoResult(s64 a0);
-s64 fldElementIdZero(void);
-s64 fldItemIdGet(void);
+s32 fldElementIdZero(void);
+s32 fldItemIdGet(void);
 s64 fldItemCheckAvailable(void);
 s64 fldCreateNumGet(void);
 s64 fldItemCreate(void);
-s64 scrScriptProcessGetToolAccount(void);
+s32 scrScriptProcessGetToolAccount(void);
 void scrScriptProcessSetToolDrawFlag(s64 a0);
 s64 fldBonusNumRoll(s64 tableId, s64 slot);
 #ifdef __cplusplus
@@ -1358,7 +1439,7 @@ u32 *fldPanelWireDelete(fldPanelWire *a0);
 u32 *fldPanelWireDelete(void *a0);
 #endif
 s64 fldPanelWireDataGet(void);
-void fldAnimStateUpdate(fldAnimState *a1, f32 a1_);
+void fldAnimStateUpdate(fldAnimState *a1, f32 a2);
 void fldRampStateUpdate(fldRampState *a0, f32 a1);
 void fldRampBankUpdate(fldRampBank *a0, long double a1);
 void fldRampChannelUpdate(fldRampChannel *a0, long double a1);
@@ -1371,21 +1452,21 @@ void fldPanelWireViewDrawStampQuad(fldPanelWireView *a0, s32 a1, s32 a2, long do
 void fldPanelWireViewDrawSpriteFade(fldPanelWireView *a0, u32 a1, long double a2);
 void fldPanelWireDraw_0(fldPanelWireView *a1, s64 layer, f32 dx, f32 dy, f32 a5, f32 x0, f32 y0, f32 x1, f32 y1);
 gfdTask *fldPanelWireCreate(gfdTask *a0);
-s64 fldWipeTexLoadUpdate(gfdTask *a1, f32 a1_);
+s64 fldWipeTexLoadUpdate(gfdTask *a1, f32 a2);
 s64 fldDrawWorkFree(gfdTask *a0);
-s64 fldPanelWireIsIdle(void);
+s32 fldPanelWireIsIdle(void);
 s64 fldPanelWireAddPoint(u64 a0, _VmathVector3 *a1);
 gfdTask *fldPanelClearWireFlag(u16 id);
 gfdTask *fldPanelWireTakeInput(void);
 gfdTask *fldPanelWireSetFlag(char a1);
 gfdTask *fldPanelWireSetValue(f32 a1);
 s64 fldWorldPosToScreen(fldWorldPos *a0, fldScreenPos *a1);
-s64 fldScreenPosClamp(fldEdgePos *a1, fldPair *a1_, char a3);
-void fldMatrixMul(fldCameraMatrix *a1, fldCameraMatrix *a1_, fldHitResult *a3);
+s64 fldScreenPosClamp(fldEdgePos *a1, fldPair *a2, char a3);
+void fldMatrixMul(fldCameraMatrix *a1, fldCameraMatrix *a2, fldHitResult *a3);
 s64 fldPanelWireUpdateDraw(s64 a0, fldPanelWireDrawWork *a1);
 void fldDrawEntryList(s64 a0, gfdTexture *a1, __n128 a2, long double a3, f32 a4, f32 a5, f32 a6);
 gfdTask *fldPanelWireCreate_0(gfdTask *a0);
-s64 fldPanelWireDraw(gfdTask *a1, f32 a1_);
+s64 fldPanelWireDraw(gfdTask *a1, f32 a2);
 s64 fldPanelWireDestroy(gfdTask *a0);
 bool fldPanelWireIsActive(gfdTask *a1);
 f32 fldPanelTargetNodeInit(gfdTask *a0, _VmathVector3 *a1);

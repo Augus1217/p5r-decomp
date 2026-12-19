@@ -39,8 +39,8 @@ class Buffer
 {
 public:
     // layout unknown: no IDB struct
-    u64 SetDataAndCapacity(void *a0, unsigned long a1);
-    u64 SetRange(int a0, int a1);
+    u64 SetDataAndCapacity(void *a0, u64 a1);
+    u64 SetRange(s32 a0, s32 a1);
     Buffer();
     ~Buffer();
     s64 Base() const;
@@ -53,7 +53,7 @@ class Decoder
 {
 public:
     // layout unknown: no IDB struct
-    Decoder(movie::DecoderType a0, movie::DecoderOutputFormat a1, movie::DecoderMode a2, int a3);
+    Decoder(movie::DecoderType a0, movie::DecoderOutputFormat a1, movie::DecoderMode a2, s32 a3);
 };
 }
 
@@ -65,8 +65,8 @@ public:
     s64 Clear();
     MediaData();
     ~MediaData();
-    s64 FindRect(char const*a0, int *a1, int *a2, int *a3, int *a4) const;
-    s64 FindInt32(char const*a0, int *a1) const;
+    s64 FindRect(char const*a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4) const;
+    s64 FindInt32(char const*a0, s32 *a1) const;
 };
 }
 
@@ -90,8 +90,8 @@ class Md5Impl
 public:
     // layout unknown: no IDB struct
     u64 Initialize();
-    u64 Update(void const*a0, unsigned long a1);
-    u64 GetHash(void *a0, unsigned long a1);
+    u64 Update(void const*a0, u64 a1);
+    u64 GetHash(void *a0, u64 a1);
     ~Md5Impl();
 };
 } } }
@@ -189,14 +189,14 @@ class StandardAllocator
 {
 public:
     // layout unknown: no IDB struct
-    u64 Initialize(void *a0, unsigned long a1);
+    u64 Initialize(void *a0, u64 a1);
     u64 Free(void *a0);
-    u64 Allocate(unsigned long a0);
+    u64 Allocate(u64 a0);
     u64 Finalize();
     StandardAllocator();
-    u64 Reallocate(void *a0, unsigned long a1);
-    u64 Initialize(void *a0, unsigned long a1, bool a2);
-    u64 Allocate(unsigned long a0, unsigned long a1);
+    u64 Reallocate(void *a0, u64 a1);
+    u64 Initialize(void *a0, u64 a1, bool a2);
+    u64 Allocate(u64 a0, u64 a1);
 };
 } }
 
@@ -205,8 +205,8 @@ class ProfanityFilter
 {
 public:
     // layout unknown: no IDB struct
-    u64 Initialize(void *a0, unsigned long a1);
-    u64 MaskProfanityWordsInText(int *a0, char16_t *a1, unsigned int a2);
+    u64 Initialize(void *a0, u64 a1);
+    u64 MaskProfanityWordsInText(s32 *a0, char16_t *a1, u32 a2);
     u64 Finalize();
     ProfanityFilter();
     ~ProfanityFilter();
@@ -230,7 +230,7 @@ public:
     enum SslVersion : u32
     {
     };
-    s64 ImportServerPki(unsigned long *a0, char const*a1, unsigned int a2, nn::ssl::CertificateFormat a3);
+    s64 ImportServerPki(u64 *a0, char const*a1, u32 a2, nn::ssl::CertificateFormat a3);
     s64 Create(nn::ssl::Context::SslVersion a0);
 };
 } }
@@ -282,7 +282,7 @@ class ios_base
 public:
     // layout unknown: no IDB struct
     u64 getloc() const;
-    static u64 clear(unsigned int a0);
+    static u64 clear(u32 a0);
 };
 } }
 
@@ -308,11 +308,13 @@ OFFSET_ASSERT(sub_1316D10_ret_t, unk58, 88);
 /// Size 0x18.
 struct sub_1316D10_ret_t_0_t
 {
-    u8 unk0[16]; ///< 0x0
+    s64 object; ///< 0x0
+    u8 unk8[8]; ///< 0x8
     s64 unk10; ///< 0x10
 };
 SIZE_ASSERT(sub_1316D10_ret_t_0_t, 24);
-OFFSET_ASSERT(sub_1316D10_ret_t_0_t, unk0, 0);
+OFFSET_ASSERT(sub_1316D10_ret_t_0_t, object, 0);
+OFFSET_ASSERT(sub_1316D10_ret_t_0_t, unk8, 8);
 OFFSET_ASSERT(sub_1316D10_ret_t_0_t, unk10, 16);
 
 /// Size 0x108.

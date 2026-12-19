@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/ResourceGarbage.h"
 
 /// Size 0x20.
 typedef struct gfdGfxReleaseEntry_tag
@@ -38,7 +39,8 @@ OFFSET_ASSERT(gfdGfxResource, m_unk8, 8);
 typedef struct gfdGfxResourceData_tag
 {
     s64 pVtable; ///< 0x0
-    u8 unk8[104]; ///< 0x8
+    gfdGfxHandle gfxHandle; ///< 0x8
+    u8 unk68[8]; ///< 0x68
     gfdGfxReleaser *pReleaser; ///< 0x70
     s64 pMemory; ///< 0x78
     u8 unk80[16]; ///< 0x80
@@ -47,7 +49,8 @@ typedef struct gfdGfxResourceData_tag
 } gfdGfxResourceData;
 SIZE_ASSERT(gfdGfxResourceData, 152);
 OFFSET_ASSERT(gfdGfxResourceData, pVtable, 0);
-OFFSET_ASSERT(gfdGfxResourceData, unk8, 8);
+OFFSET_ASSERT(gfdGfxResourceData, gfxHandle, 8);
+OFFSET_ASSERT(gfdGfxResourceData, unk68, 104);
 OFFSET_ASSERT(gfdGfxResourceData, pReleaser, 112);
 OFFSET_ASSERT(gfdGfxResourceData, pMemory, 120);
 OFFSET_ASSERT(gfdGfxResourceData, unk80, 128);
@@ -56,7 +59,7 @@ OFFSET_ASSERT(gfdGfxResourceData, heapId, 144);
 /// Size 0x54.
 struct gfdGpuBufferAlloc_ret_t
 {
-    u8 unk0[4]; ///< 0x0
+    s32 slot; ///< 0x0
     s32 offset; ///< 0x4
     s32 size; ///< 0x8
     s32 scaleU; ///< 0xC
@@ -79,7 +82,7 @@ struct gfdGpuBufferAlloc_ret_t
     s32 bufferId; ///< 0x50
 };
 SIZE_ASSERT(gfdGpuBufferAlloc_ret_t, 84);
-OFFSET_ASSERT(gfdGpuBufferAlloc_ret_t, unk0, 0);
+OFFSET_ASSERT(gfdGpuBufferAlloc_ret_t, slot, 0);
 OFFSET_ASSERT(gfdGpuBufferAlloc_ret_t, offset, 4);
 OFFSET_ASSERT(gfdGpuBufferAlloc_ret_t, size, 8);
 OFFSET_ASSERT(gfdGpuBufferAlloc_ret_t, scaleU, 12);
@@ -104,7 +107,7 @@ OFFSET_ASSERT(gfdGpuBufferAlloc_ret_t, bufferId, 80);
 /// Size 0x60.
 typedef struct gfdGpuBufferAllocator_tag
 {
-    u8 unk0[24]; ///< 0x0
+    s64 buffers[3]; ///< 0x0
     s64 allocBegin; ///< 0x18
     s64 allocEnd; ///< 0x20
     s64 allocTop; ///< 0x28
@@ -118,7 +121,7 @@ typedef struct gfdGpuBufferAllocator_tag
     u8 unk5c[4]; ///< 0x5C
 } gfdGpuBufferAllocator;
 SIZE_ASSERT(gfdGpuBufferAllocator, 96);
-OFFSET_ASSERT(gfdGpuBufferAllocator, unk0, 0);
+OFFSET_ASSERT(gfdGpuBufferAllocator, buffers, 0);
 OFFSET_ASSERT(gfdGpuBufferAllocator, allocBegin, 24);
 OFFSET_ASSERT(gfdGpuBufferAllocator, allocEnd, 32);
 OFFSET_ASSERT(gfdGpuBufferAllocator, allocTop, 40);
@@ -191,7 +194,7 @@ extern "C" {
 #endif
 gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBuffer *a0, s64 a1);
 void gfdGpuBufferRingNext(gfdGpuBufferAllocator *a0, s32 a1);
-s64 gfdGpuBufferRingCreate(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 gfdGpuBufferRingCreate(s64 a1, s64 a2, s64 a3, s64 a4);
 void gfdGpuBufferRingRelease(gfdGpuBufferRef **a1);
 s64 gfdGpuBufferLock(void);
 s64 gfdGpuBufferUnlock(void);

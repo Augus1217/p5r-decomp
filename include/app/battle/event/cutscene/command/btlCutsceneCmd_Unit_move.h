@@ -2,23 +2,13 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
 
 namespace btl { namespace event { 
 /// Size 0xC0.
-class CutsceneCmd_Unit_move
+class CutsceneCmd_Unit_move : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s32 m_State; ///< 0x10
-    u8 m_unk14[4]; ///< 0x14
-    f32 m_Time; ///< 0x18
-    u8 m_unk1c[8]; ///< 0x1C
-    s8 m_Flags; ///< 0x24
-    u8 m_unk25[11]; ///< 0x25
-    s64 m_pVtbl; ///< 0x30
-    gameSupportMsgAllocator *m_pAllocator; ///< 0x38
-    btlSmartPointerNode *m_pNode; ///< 0x40
-    void *m_pBuffer; ///< 0x48
     u8 m_unk50[16]; ///< 0x50
     f32 m_DestX; ///< 0x60
     f32 m_DestY; ///< 0x64
@@ -39,35 +29,14 @@ public:
     u8 m_unkb8[8]; ///< 0xB8
 
     virtual ~CutsceneCmd_Unit_move();
-    virtual void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
-    virtual void AfterRun(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 CutsceneCmd_Base_Run();
+    virtual s64 AfterRun(btl::event::CutsceneCmdPackage *a0);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
     CutsceneCmd_Unit_move();
+    void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_move, 192);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_unk8, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_State, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_unk14, 20);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_Time, 24);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_unk1c, 28);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_Flags, 36);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_unk25, 37);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_pVtbl, 48);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_pAllocator, 56);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_pNode, 64);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_pBuffer, 72);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_unk50, 80);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_DestX, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_move, m_DestY, 100);

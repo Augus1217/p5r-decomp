@@ -18,8 +18,8 @@ public:
 
     virtual ~MessageUI();
     virtual void Initialize();
-    MessageUI(sprWork_s *a0, char const*a1, float a2);
-    s64 Update(float a0);
+    MessageUI(sprWork_s *a0, char const*a1, f32 a2);
+    s64 Update(f32 a0);
     void Render(btl::Package *pkg);
 };
 }
@@ -69,9 +69,9 @@ public:
     u8 unke8[8]; ///< 0xE8
 
     virtual ~SkillName();
-    virtual void Update(btl::Package *a0, float a1);
+    virtual void Update(btl::Package *a0, f32 a1);
     virtual void Initialize();
-    SkillName(sprWork_s *a0, btl::AI::Command a1, unsigned int a2, unsigned int a3, float a4);
+    SkillName(sprWork_s *a0, btl::AI::Command a1, u32 a2, u32 a3, f32 a4);
     static void Render(btl::Package *a1);
 };
 }

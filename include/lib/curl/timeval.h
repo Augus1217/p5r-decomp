@@ -17,8 +17,8 @@ OFFSET_ASSERT(timeval, tv_usec, 8);
 extern "C" {
 #endif
 timeval Curl_now(void);
-s64 Curl_timediff(s32 a1, s32 a1_, s32 a3, s32 a4);
-s64 Curl_timediff_us(s32 a1, s32 a1_, s32 a3, s32 a4);
+s32 Curl_timediff(s32 a1, s32 a2, s32 a3, s32 a4);
+s32 Curl_timediff_us(s32 a1, s32 a2, s32 a3, s32 a4);
 #ifdef __cplusplus
 }
 #endif

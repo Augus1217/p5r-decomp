@@ -34,7 +34,7 @@ namespace nn { namespace gfx {
 /// Size 0x10.
 struct GpuAddress
 {
-    s64 m_pBuffer; ///< 0x0
+    nn::gfx::detail::Nvn *m_pBuffer; ///< 0x0
     s64 m_offset; ///< 0x8
 };
 } }
@@ -120,12 +120,12 @@ public:
     s64 m_pParent; ///< 0xD0
     s64 m_recordedCount; ///< 0xD8
 
-    s64 Dispatch(int a0, long a3, long a4);
-    s64 SetTextureSampler(unsigned int a0, unsigned int a3, unsigned int *a4, unsigned int *a5);
-    s64 SetTextureView(unsigned int a0, unsigned int a3, unsigned int *a4);
-    s64 SetImageView(unsigned int a0, unsigned int a3, unsigned int *a4);
-    s64 SetConstantBuffer(nn::gfx::ShaderStage a0, unsigned int a3, nn::gfx::GpuAddress *a4, long a5);
-    s64 SetStorageBuffer(nn::gfx::ShaderStage a0, unsigned int a3, nn::gfx::GpuAddress *a4, long a5);
+    s64 Dispatch(s32 a0, s64 a3, s64 a4);
+    s64 SetTextureSampler(u32 a0, u32 a3, u32 *a4, u32 *a5);
+    s64 SetTextureView(u32 a0, u32 a3, u32 *a4);
+    s64 SetImageView(u32 a0, u32 a3, u32 *a4);
+    s64 SetConstantBuffer(nn::gfx::ShaderStage a0, u32 a3, nn::gfx::GpuAddress *a4, s64 a5);
+    s64 SetStorageBuffer(nn::gfx::ShaderStage a0, u32 a3, nn::gfx::GpuAddress *a4, s64 a5);
 };
 } } }
 SIZE_ASSERT(nn::gfx::detail::CommandBufferImpl, 224);

@@ -8,7 +8,7 @@ class AcquireNsaIdTokenClient
 {
 public:
     // layout unknown: no IDB struct
-    s64 AcquireNsaIdToken(nn::nex::CallContext *a0, nn::account::UserHandle const*a1, nn::nex::String *a2, unsigned long *a3, nn::Result *a4, unsigned int a5);
+    s64 AcquireNsaIdToken(nn::nex::CallContext *a0, nn::account::UserHandle const*a1, nn::nex::String *a2, u64 *a3, nn::Result *a4, u32 a5);
     ~AcquireNsaIdTokenClient();
 };
 } }
@@ -43,7 +43,9 @@ public:
     s64 m_userName; ///< 0x198
     u8 m_unk1a0[80]; ///< 0x1A0
     s64 m_password; ///< 0x1F0
-    u8 m_unk1f8[48]; ///< 0x1F8
+    u8 m_unk1f8[32]; ///< 0x1F8
+    u64 m_userId; ///< 0x218
+    u8 m_unk220[8]; ///< 0x220
     s32 m_result; ///< 0x228
     u8 m_unk22c[4]; ///< 0x22C
     s64 m_pUserHandle; ///< 0x230
@@ -81,6 +83,8 @@ OFFSET_ASSERT(nn::nex::JobSigloLogin, m_userName, 408);
 OFFSET_ASSERT(nn::nex::JobSigloLogin, m_unk1a0, 416);
 OFFSET_ASSERT(nn::nex::JobSigloLogin, m_password, 496);
 OFFSET_ASSERT(nn::nex::JobSigloLogin, m_unk1f8, 504);
+OFFSET_ASSERT(nn::nex::JobSigloLogin, m_userId, 536);
+OFFSET_ASSERT(nn::nex::JobSigloLogin, m_unk220, 544);
 OFFSET_ASSERT(nn::nex::JobSigloLogin, m_result, 552);
 OFFSET_ASSERT(nn::nex::JobSigloLogin, m_unk22c, 556);
 OFFSET_ASSERT(nn::nex::JobSigloLogin, m_pUserHandle, 560);

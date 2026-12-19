@@ -28,20 +28,20 @@ public:
 
         ~BerkeleySocket();
         s64 Open(nn::nex::TransportProtocol::Type a0);
-        s64 Bind(unsigned short &a0);
-        s64 RecvFrom(unsigned char *a0, unsigned long a1, nn::nex::SocketDriver::InetAddress *a2, unsigned long *a3, nn::nex::SocketDriver::_SocketFlag a4);
-        s64 SendTo(unsigned char const*a0, unsigned long a1, nn::nex::SocketDriver::InetAddress const&a2, unsigned long *a3);
+        s64 Bind(u16 &a0);
+        s64 RecvFrom(u8 *a0, u64 a1, nn::nex::SocketDriver::InetAddress *a2, u64 *a3, nn::nex::SocketDriver::_SocketFlag a4);
+        s64 SendTo(u8 const*a0, u64 a1, nn::nex::SocketDriver::InetAddress const&a2, u64 *a3);
         s64 Connect(nn::nex::SocketDriver::InetAddress const&a0);
         s64 RunConnectThread(nn::nex::BerkeleySocketDriver::BerkeleySocket *a0);
         s64 Listen();
         s64 IsListening() const;
         s64 Accept(nn::nex::SocketDriver::InetAddress *a0, nn::nex::SocketDriver::Socket **a1);
-        s64 Recv(unsigned char *a0, unsigned long a1, unsigned long *a2, nn::nex::SocketDriver::_SocketFlag a3);
-        s64 Send(unsigned char const*a0, unsigned long a1, unsigned long *a2);
+        s64 Recv(u8 *a0, u64 a1, u64 *a2, nn::nex::SocketDriver::_SocketFlag a3);
+        s64 Send(u8 const*a0, u64 a1, u64 *a2);
         s64 Close();
         s64 CloseForTest();
         s64 Shutdown();
-        s64 SetTTL(unsigned char a0);
+        s64 SetTTL(u8 a0);
         s64 IsAcceptedSocket() const;
         s64 IsReady();
         s64 GetRawSocketHandle() const;
@@ -50,14 +50,14 @@ public:
     s32 m_socketFd; ///< 0x0
     s32 m_socketType; ///< 0x4
 
-    nn::nex::BerkeleySocketDriver *GetPeerAddress(nn::nex::InetAddress *a0, unsigned int a3, unsigned int *a4);
+    nn::nex::BerkeleySocketDriver *GetPeerAddress(nn::nex::InetAddress *a0, u32 a3, u32 *a4);
     u64 GetSendMultiPort();
-    s64 StaticPoll(nn::nex::SocketDriver::PollInfo *a0, unsigned int a1, unsigned int a2);
-    s64 StaticShutdown(int a0);
+    s64 StaticPoll(nn::nex::SocketDriver::PollInfo *a0, u32 a1, u32 a2);
+    s32 StaticShutdown(s32 a0);
     static s64 IsSupported();
     s64 Create();
     s64 Delete(nn::nex::SocketDriver::Socket *a0);
-    s64 Poll(nn::nex::SocketDriver::PollInfo *a0, unsigned int a1, unsigned int a2);
+    s64 Poll(nn::nex::SocketDriver::PollInfo *a0, u32 a1, u32 a2);
     ~BerkeleySocketDriver();
 };
 } }

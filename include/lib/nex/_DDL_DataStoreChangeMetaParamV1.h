@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/qBuffer.h"
 
 namespace nn { namespace nex { 
 /// Size 0xE8.
@@ -9,7 +10,8 @@ class _DDL_DataStoreChangeMetaParamV1
 {
 public:
     s64 m_pVtbl; ///< 0x0
-    u8 m_unk8[8]; ///< 0x8
+    u8 m_persistenceType; ///< 0x8
+    u8 m_unk9[7]; ///< 0x9
     s64 m_pSharedData; ///< 0x10
     s32 m_size; ///< 0x18
     u8 m_unk1c[4]; ///< 0x1C
@@ -35,7 +37,8 @@ public:
     s64 m_keysEnd; ///< 0x88
     s64 m_pQBuffer; ///< 0x90
     s16 m_count; ///< 0x98
-    u8 m_unk9a[62]; ///< 0x9A
+    u8 m_unk9a[6]; ///< 0x9A
+    nn::nex::qBuffer m_qBuffer; ///< 0xA0
     s64 m_items; ///< 0xD8
     s64 m_itemsEnd; ///< 0xE0
 
@@ -47,7 +50,8 @@ public:
 } }
 SIZE_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, 232);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_pVtbl, 0);
-OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_persistenceType, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_unk9, 9);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_pSharedData, 16);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_size, 24);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_unk1c, 28);
@@ -74,6 +78,7 @@ OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_keysEnd, 136);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_pQBuffer, 144);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_count, 152);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_unk9a, 154);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_qBuffer, 160);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_items, 216);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaParamV1, m_itemsEnd, 224);
 

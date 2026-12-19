@@ -279,11 +279,13 @@ OFFSET_ASSERT(gfdDeviceObjectBody, pNext, 536);
 /// Size 0x18.
 typedef struct gfdDeviceRenderBuffer_tag
 {
-    u8 unk0[16]; ///< 0x0
+    u8 unk0[12]; ///< 0x0
+    s32 refCount; ///< 0xC
     s64 pResBuffer; ///< 0x10
 } gfdDeviceRenderBuffer;
 SIZE_ASSERT(gfdDeviceRenderBuffer, 24);
 OFFSET_ASSERT(gfdDeviceRenderBuffer, unk0, 0);
+OFFSET_ASSERT(gfdDeviceRenderBuffer, refCount, 12);
 OFFSET_ASSERT(gfdDeviceRenderBuffer, pResBuffer, 16);
 
 /// Size 0x40.
@@ -419,7 +421,8 @@ typedef struct gfdDeviceRenderImDataBuffer_tag
     s32 vertexCount; ///< 0x18
     u8 unk1c[12]; ///< 0x1C
     gfdDeviceRenderImDataHandle *pHandle; ///< 0x28
-    u8 unk30[28]; ///< 0x30
+    u8 unk30[24]; ///< 0x30
+    s32 flags; ///< 0x48
     u8 pad_4c[4]; ///< 0x4C
 } gfdDeviceRenderImDataBuffer;
 SIZE_ASSERT(gfdDeviceRenderImDataBuffer, 80);
@@ -430,6 +433,7 @@ OFFSET_ASSERT(gfdDeviceRenderImDataBuffer, vertexCount, 24);
 OFFSET_ASSERT(gfdDeviceRenderImDataBuffer, unk1c, 28);
 OFFSET_ASSERT(gfdDeviceRenderImDataBuffer, pHandle, 40);
 OFFSET_ASSERT(gfdDeviceRenderImDataBuffer, unk30, 48);
+OFFSET_ASSERT(gfdDeviceRenderImDataBuffer, flags, 72);
 
 /// Size 0x8.
 typedef struct gfdDeviceRenderImDataHandle_tag
@@ -442,7 +446,7 @@ OFFSET_ASSERT(gfdDeviceRenderImDataHandle, packedState, 0);
 /// Size 0x28.
 typedef struct gfdDeviceRenderIndexBuffer_tag
 {
-    u8 unk0[16]; ///< 0x0
+    s64 indices[2]; ///< 0x0
     s64 pData; ///< 0x10
     u8 unk18[4]; ///< 0x18
     u8 flags; ///< 0x1C
@@ -451,7 +455,7 @@ typedef struct gfdDeviceRenderIndexBuffer_tag
     u8 unk24[4]; ///< 0x24
 } gfdDeviceRenderIndexBuffer;
 SIZE_ASSERT(gfdDeviceRenderIndexBuffer, 40);
-OFFSET_ASSERT(gfdDeviceRenderIndexBuffer, unk0, 0);
+OFFSET_ASSERT(gfdDeviceRenderIndexBuffer, indices, 0);
 OFFSET_ASSERT(gfdDeviceRenderIndexBuffer, pData, 16);
 OFFSET_ASSERT(gfdDeviceRenderIndexBuffer, unk18, 24);
 OFFSET_ASSERT(gfdDeviceRenderIndexBuffer, flags, 28);
@@ -770,7 +774,7 @@ OFFSET_ASSERT(gfdDeviceRenderTextureMipInfo, levels, 20);
 /// Size 0xC0.
 typedef struct gfdDeviceRenderTextureObject_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s64 objectId; ///< 0x0
     s64 pBuffer; ///< 0x8
     s64 pBufferNext; ///< 0x10
     s64 pView; ///< 0x18
@@ -792,7 +796,7 @@ typedef struct gfdDeviceRenderTextureObject_tag
     s64 pOwner; ///< 0xB8
 } gfdDeviceRenderTextureObject;
 SIZE_ASSERT(gfdDeviceRenderTextureObject, 192);
-OFFSET_ASSERT(gfdDeviceRenderTextureObject, unk0, 0);
+OFFSET_ASSERT(gfdDeviceRenderTextureObject, objectId, 0);
 OFFSET_ASSERT(gfdDeviceRenderTextureObject, pBuffer, 8);
 OFFSET_ASSERT(gfdDeviceRenderTextureObject, pBufferNext, 16);
 OFFSET_ASSERT(gfdDeviceRenderTextureObject, pView, 24);
@@ -1020,14 +1024,16 @@ OFFSET_ASSERT(gfdDeviceRenderVertexFormatDesc, unkbc, 188);
 /// Size 0x10.
 typedef struct gfdDeviceRenderVertexWriteParams_tag
 {
-    u8 unk0[3]; ///< 0x0
+    u8 packedX; ///< 0x0
+    u8 unk1[2]; ///< 0x1
     s8 writeMode; ///< 0x3
     s32 scaleX; ///< 0x4
     s32 scaleY; ///< 0x8
     s32 scaleZ; ///< 0xC
 } gfdDeviceRenderVertexWriteParams;
 SIZE_ASSERT(gfdDeviceRenderVertexWriteParams, 16);
-OFFSET_ASSERT(gfdDeviceRenderVertexWriteParams, unk0, 0);
+OFFSET_ASSERT(gfdDeviceRenderVertexWriteParams, packedX, 0);
+OFFSET_ASSERT(gfdDeviceRenderVertexWriteParams, unk1, 1);
 OFFSET_ASSERT(gfdDeviceRenderVertexWriteParams, writeMode, 3);
 OFFSET_ASSERT(gfdDeviceRenderVertexWriteParams, scaleX, 4);
 OFFSET_ASSERT(gfdDeviceRenderVertexWriteParams, scaleY, 8);
@@ -1328,10 +1334,10 @@ s64 gfdDeviceObjectDelete(gfdDeviceShaderVertex *a0);
 s64 gfdDeviceObjectDelete(void *a0);
 #endif
 s64 gfdDevShaderStateGetCachedObject(gfdShaderStateCache *a0, s64 a1);
-s64 gfdDevShaderStateBindCachedObject(s64 a1, s64 a1_);
-s64 gfdDeviceRenderDrawColorQuad(f32 a1, f32 a1_, f32 a3, f32 a4);
-s64 gfdDevGetPostEffectWidth(void);
-s64 gfdDevGetPostEffectHeight(void);
+s64 gfdDevShaderStateBindCachedObject(s64 a1, s64 a2);
+s64 gfdDeviceRenderDrawColorQuad(f32 a1, f32 a2, f32 a3, f32 a4);
+s32 gfdDevGetPostEffectWidth(void);
+s32 gfdDevGetPostEffectHeight(void);
 s64 gfdDeviceRenderInitialize(gfdRenderInitParams *a0, u32 *a1);
 f32 gfdDeviceRenderGetScreenWidthScale(void);
 f32 gfdDeviceRenderGetScreenHeightScale(void);
@@ -1342,7 +1348,7 @@ s64 gfdDeviceRenderSetTextureBiasByPool(gfdDeviceRenderTexture *a0, u8 *a1);
 s64 gfdDeviceRenderSetup(s64 a1);
 void gfdDeviceRenderSetClearColor(gfdRGB *pRGB);
 s64 gfdDeviceRenderRelease(void);
-s64 gfdDeviceRenderSetScissor(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 gfdDeviceRenderSetScissor(s64 a1, s64 a2, s64 a3, s64 a4);
 void gfdDeviceRenderCapture(gfdDeviceRenderCaptureState *a0, char a1);
 s64 gfdDeviceRenderDrawFullscreenSurface(void);
 void gfdDeviceRenderSwap(void);
@@ -1351,51 +1357,51 @@ s64 gfdDeviceRenderFrameBegin(s64 a1);
 void gfdDeviceRenderSetViewportDefaultState(void);
 void gfdDeviceRenderSetCameraConstants(s32 a0);
 s64 gfdDeviceRenderPresent(s64 a1);
-s64 gfdDeviceRenderFrameSetupTargets(s64 a1);
+s32 gfdDeviceRenderFrameSetupTargets(s64 a1);
 void gfdDeviceRenderSetCameraMatrixA(gfdRenderCamera *a0);
 int32x4_t *gfdDeviceRenderSetTransformWorld(int32x4_t *result);
 void gfdDeviceRenderRestoreDefaultTargets(void);
 s64 gfdDeviceRenderClearDefault(s64 a1);
-void gfdDeviceRenderClearImpl(s64 a1, s64 a1_, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+void gfdDeviceRenderClearImpl(s64 a1, s64 a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 s64 gfdDeviceRenderClearSurface(s64 a1);
-s64 gfdDeviceRenderShadowPre(s64 a1);
+s32 gfdDeviceRenderShadowPre(s64 a1);
 void gfdDeviceRenderCalcViewMatrix(gfdDeviceRenderMatrix4 *a0, gfdDeviceRenderMatrix4 *a1, gfdDeviceRenderCameraMatrix *a2);
 s64 gfdDeviceRenderShadowPost(void);
-s64 gfdDeviceRenderShadowBegin(s64 a1, s64 a1_);
+s32 gfdDeviceRenderShadowBegin(s64 a1, s64 a2);
 s64 j_gfdShaderClear(void);
-s64 gfdDeviceRenderReturnTrue(void);
+s32 gfdDeviceRenderReturnTrue(void);
 void gfdDeviceRenderNop(void);
-s64 gfdDeviceRenderReflectionBegin(s64 a1);
+s32 gfdDeviceRenderReflectionBegin(s64 a1);
 s64 gfdDeviceRenderReflectionEnd(s64 a1);
-s64 gfdDeviceAvailableDeferredRendering(void);
+s32 gfdDeviceAvailableDeferredRendering(void);
 gfdCmdBuffer *gfdGetCurrentCmdBuffer(void);
-s64 gfdDeviceGetWidthB(void);
-s64 gfdDeviceRenderGetDisplayHeight(void);
+s32 gfdDeviceGetWidthB(void);
+s32 gfdDeviceRenderGetDisplayHeight(void);
 f32 gfdDeviceRenderGetViewportScaleX(void);
 f32 gfdDeviceRenderGetViewportScaleY(void);
 f32 gfdDeviceRenderGetScreenScaleX(void);
 f32 gfdDeviceRenderGetScreenScaleY(void);
-s64 gfdDeviceRenderIsScreenScaleEnabled(void);
+s32 gfdDeviceRenderIsScreenScaleEnabled(void);
 void gfdDeviceRenderGetClearColor(gfdRGB *pRGB);
 void gfdDeviceRenderSetCameraMatrixB(gfdRenderCamera *a0);
 s64 *gfdDeviceRenderUploadTransposedMatrix(s64 a0, gfdDeviceRenderUploadMatrix *a1);
 void gfdDeviceRenderSetConstantColor(unsigned __int128 *a1);
-s64 gfdDeviceRenderCreateIndexBuffer(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 gfdDeviceRenderCreateIndexBuffer(s64 a1, s64 a2, s64 a3, s64 a4);
 void gfdDeviceRenderReleaseIndexBuffer(gfdDeviceRenderBuffer *a0);
 s64 gfdDeviceRenderCloneIndexBuffer(s64 a1);
 void *gfdDeviceRenderLockIndexBuffer(gfdDeviceRenderIndexBuffer *a0, u32 flags);
 void gfdDeviceRenderUnlockIndexBuffer(void *pIndexBuffer);
 u32 gfdDeviceRenderGetVertexStride(u32 fvf, u32 usage);
-s64 gfdDeviceRenderBuildVertexFormat(gfdDeviceRenderVertexFormatDesc *a0, gfdDeviceRenderGeometryData *a1, s64 a2);
-s64 gfdDeviceRenderCreateVertexBuffer(s64 a1, s64 a1_, s64 a3, s64 a4);
+s32 gfdDeviceRenderBuildVertexFormat(gfdDeviceRenderVertexFormatDesc *a0, gfdDeviceRenderGeometryData *a1, s64 a2);
+s64 gfdDeviceRenderCreateVertexBuffer(s64 a1, s64 a2, s64 a3, s64 a4);
 void gfdDeviceRenderReleaseVertexBuffer(gfdDeviceRenderVertexBuffer *a0);
 s64 gfdDeviceRenderCloneVertexBuffer(s64 a1);
 gfdDeviceRenderLockVertexBuffer_ret_t *gfdDeviceRenderLockVertexBuffer(gfdDeviceVertexBufferInfo *a0, s32 a1);
 void gfdDeviceRenderSetFogColor(void);
 void gfdDeviceRenderNop1(void);
-s64 gfdJobReEnqueue(void *func, gfdJobWork *pWork);
+s32 gfdJobReEnqueue(void *func, gfdJobWork *pWork);
 void gfdDeviceRenderTransferImDataToVertexBuffer(gfdDeviceRenderImDataBuffer *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, s64 a6);
-void gfdDeviceRenderTransferVertexBufferToImData(gfdDeviceRenderVertexWriteParams *a1, f32 **a1_);
+void gfdDeviceRenderTransferVertexBufferToImData(gfdDeviceRenderVertexWriteParams *a1, f32 **a2);
 void *gfdDeviceRenderCreateSkinBuffer(s32 numVertices, u32 fvf);
 void gfdDeviceRenderReleaseSkinBuffer(gfdDeviceRenderGpuBufferRef *a0);
 void gfdDeviceRenderTransferImDataToSkinBuffer(gfdDeviceRenderSkinBuffer *a0, s32 a1, s32 a2, s64 a3, u8 *a4);
@@ -1405,30 +1411,30 @@ s64 *gfdDeviceRenderCreateShaderStateCopy(gfdDeviceTextureHandleInfo *a0);
 void gfdDeviceRenderReleaseTexture(gfdTextureDevice *a0);
 s32 gfdDeviceRenderGetTextureWidth(gfdDeviceRenderTextureInfo *a0);
 s32 gfdDeviceRenderGetTextureHeight(gfdDeviceRenderTextureDesc *a0);
-s64 gfdDeviceRenderGetTextureMipLevels(gfdDeviceRenderTextureResource *a0);
+s32 gfdDeviceRenderGetTextureMipLevels(gfdDeviceRenderTextureResource *a0);
 bool gfdDeviceRenderIsMaterialType8Or9(gfdDeviceRenderMaterialResource *a0);
 s64 *gfdDeviceRenderCreateTextureObject(gfdDeviceRenderTextureSource *a0, u32 *a1, s32 a2, s32 a3);
 void gfdDeviceRenderReleaseTextureObject(gfdDeviceRenderTextureObject *a0);
 void gfdDeviceRenderNop2(void);
-s64 gfdDeviceRenderTextureStreamWrite(void);
-s64 gfdDeviceRenderGetInstanceImageType(void);
+s32 gfdDeviceRenderTextureStreamWrite(void);
+s32 gfdDeviceRenderGetInstanceImageType(void);
 s64 gfdDeviceRenderCreateInstanceImage(void *a0, u32 a1, s32 a2, s64 a3, u32 *a4);
 void gfdDeviceRenderReleaseInstanceImage(void *pDevImage);
 s64 gfdDeviceRenderPreProcess(void);
-s64 gfdDeviceRenderRippleFlareFilteringOtCallback(s64 a1, s64 a1_);
-s64 gfdDeviceRenderOUTLINEFilteringOtCallback(s64 a1, s64 a1_);
+s64 gfdDeviceRenderRippleFlareFilteringOtCallback(s64 a1, s64 a2);
+s64 gfdDeviceRenderOUTLINEFilteringOtCallback(s64 a1, s64 a2);
 s64 gfdDeviceRenderPostProcess(void);
 s64 gfdDeviceRenderPostEffectBeginOtCallback(void);
 void gfdDeviceRenderFXAAOtCallback(void);
 void gfdDeviceRenderFXAAOtPostCallback(void);
-s64 gfdDeviceRenderHDRFilteringOtCallback(s64 a1, s64 a1_);
+s64 gfdDeviceRenderHDRFilteringOtCallback(s64 a1, s64 a2);
 void gfdDeviceRenderHDRFilteringOtPostCallback(void);
 s64 gfdDeviceRenderColorCorrectionOtCallback(void);
 s64 gfdDeviceRenderPostEffectFilteringOtCallback(void);
 void gfdDeviceRenderPostEffectFilteringOtPostCallback(void);
 s64 gfdDeviceRenderPostProcessMode3OtCallback(void);
 s64 gfdDeviceRenderPostProcessMode4OtCallback(void);
-void gfdDeviceRenderDrawListsExecute(s64 a1, s32 a1_);
+void gfdDeviceRenderDrawListsExecute(s64 a1, s32 a2);
 s64 gfdDeviceRenderPostEffectEndOtCallback(void);
 s32 gfdDeviceRenderSetState(s32 a0);
 s64 gfdDeviceRenderSetStateOPAQUE(s64 a1);
@@ -1458,9 +1464,9 @@ void gfdDeviceRenderCalcSpotLightMatrix(f32 *a0, s32 a1, u8 *a2, gfdDeviceRender
 void gfdDeviceRenderCalcPointLightMatrix(gfdDeviceRenderPointLightParams *a0, s32 a1, f32 *a2, char a3, f32 a4);
 s64 gfdDeviceRenderDrawLightVolume(gfdDeviceRenderLightVolume *a0, char a1);
 void gfdDeviceRenderPackLightData(gfdDeviceRenderPackedLight *a0, f32 *a1, gfdDeviceRenderLightSource *a2, f32 *a3);
-s64 gfdDeviceRenderUploadLightData(s64 a1, s64 a1_, s64 a3);
-void gfdDeviceRenderSetLightConstant(u32 a1, s64 a1_, unsigned __int128 *a3);
-s64 gfdDeviceRenderReturn8(void);
+s64 gfdDeviceRenderUploadLightData(s64 a1, s64 a2, s64 a3);
+void gfdDeviceRenderSetLightConstant(u32 a1, s64 a2, unsigned __int128 *a3);
+s32 gfdDeviceRenderReturn8(void);
 void gfdDeviceRenderSetFullscreenRenderClearColor(gfdRGB *pColor);
 void gfdDeviceRenderSetFullscreenRenderClearMode(u8 mode);
 s64 gfdDeviceRenderBeginFullscreenRenderTexture(gfdFullscreenTexture *a0);
@@ -1474,23 +1480,23 @@ s64 gfdDeviceRenderAllocZeroWord(void);
 s64 j_gfdMemFree_22(s64 a1);
 f32 gfdDeviceRenderGetFloatField0(gfdDeviceRenderFloat *a0);
 void gfdDeviceRenderSetGamma(f32 a1);
-s64 gfdDeviceSetRenderSize(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 gfdDeviceSetRenderSize(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 gfdDeviceRenderResizeTargets(void);
 void gfdDeviceRenderCreateDepthSurface(gfdDeviceRenderDepthSurface *a0, s32 a1, u32 a2, s32 a3, char a4, char a5);
-s64 gfdDeviceRenderLinkSetFloatConstant(s64 a1, f32 a1_);
-void gfdDeviceRenderSetFloatConstantOtCallback(s64 a1, u32 *a1_);
+s64 gfdDeviceRenderLinkSetFloatConstant(s64 a1, f32 a2);
+void gfdDeviceRenderSetFloatConstantOtCallback(s64 a1, u32 *a2);
 s64 gfdDevHizCreate(void);
 void gfdDevHizRelease(gfdTexture ***a1);
 s64 gfdDevHizRequestUpdate(s64 a1);
 void gfdDeviceRenderDepthCopyOtCallback(s64 a0, gfdDepthCopyWork *a1);
 f32 gfdDeviceRenderHeightMapGetHeight(void *a0, u16 a1, u32 a2, u32 a3);
-s64 gfdDeviceRenderHeightMapGetCount(void);
+s32 gfdDeviceRenderHeightMapGetCount(void);
 void gfdDeviceRenderHeightMapGetSize(void *a0, u16 a1, u32 *a2, u32 *a3);
 s64 gfdDevCmdSetDebugMarker(s64 result);
-s64 gfdDeviceRenderGetBaseWidth(void);
-s64 gfdDeviceRenderGetBaseHeight(void);
-s64 gfdTexturePoolListParse(s64 a1, s64 a1_);
-bool gfdMatchWildcard(u8 *a1, u8 *a1_);
+s32 gfdDeviceRenderGetBaseWidth(void);
+s32 gfdDeviceRenderGetBaseHeight(void);
+s64 gfdTexturePoolListParse(s64 a1, s64 a2);
+bool gfdMatchWildcard(u8 *a1, u8 *a2);
 #ifdef __cplusplus
 }
 #endif

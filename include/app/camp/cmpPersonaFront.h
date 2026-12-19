@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/camp/cmpDrawBuffers.h"
 
 /// Size 0xAC0.
 typedef struct btlRoster_tag
@@ -206,7 +207,8 @@ typedef struct btlSway_tag
     u8 unk8[4]; ///< 0x8
     f32 gravity; ///< 0xC
     f32 damping; ///< 0x10
-    u8 unk14[16]; ///< 0x14
+    u8 unk14[4]; ///< 0x14
+    u8 boneData[12]; ///< 0x18
     s32 scale; ///< 0x24
     u8 unk28[8]; ///< 0x28
     s32 frame; ///< 0x30
@@ -221,6 +223,7 @@ OFFSET_ASSERT(btlSway, unk8, 8);
 OFFSET_ASSERT(btlSway, gravity, 12);
 OFFSET_ASSERT(btlSway, damping, 16);
 OFFSET_ASSERT(btlSway, unk14, 20);
+OFFSET_ASSERT(btlSway, boneData, 24);
 OFFSET_ASSERT(btlSway, scale, 36);
 OFFSET_ASSERT(btlSway, unk28, 40);
 OFFSET_ASSERT(btlSway, frame, 48);
@@ -230,7 +233,8 @@ OFFSET_ASSERT(btlSway, unk34, 52);
 typedef struct cmpDrawEffectState_tag
 {
     s32 flags; ///< 0x0
-    u8 unk4[28]; ///< 0x4
+    u8 unk4[24]; ///< 0x4
+    f32 delayTimer; ///< 0x1C
     f32 delayLen; ///< 0x20
     u8 phase; ///< 0x24
     u8 unk25[3]; ///< 0x25
@@ -262,7 +266,7 @@ typedef struct cmpDrawEffectState_tag
     f32 cycleTime; ///< 0x84
     f32 cycleLen; ///< 0x88
     s32 mask; ///< 0x8C
-    u8 unk90[4]; ///< 0x90
+    f32 holdTimer; ///< 0x90
     f32 holdLen; ///< 0x94
     u8 unk98[4]; ///< 0x98
     f32 timeCur; ///< 0x9C
@@ -277,6 +281,7 @@ typedef struct cmpDrawEffectState_tag
 SIZE_ASSERT(cmpDrawEffectState, 188);
 OFFSET_ASSERT(cmpDrawEffectState, flags, 0);
 OFFSET_ASSERT(cmpDrawEffectState, unk4, 4);
+OFFSET_ASSERT(cmpDrawEffectState, delayTimer, 28);
 OFFSET_ASSERT(cmpDrawEffectState, delayLen, 32);
 OFFSET_ASSERT(cmpDrawEffectState, phase, 36);
 OFFSET_ASSERT(cmpDrawEffectState, unk25, 37);
@@ -308,7 +313,7 @@ OFFSET_ASSERT(cmpDrawEffectState, unk81, 129);
 OFFSET_ASSERT(cmpDrawEffectState, cycleTime, 132);
 OFFSET_ASSERT(cmpDrawEffectState, cycleLen, 136);
 OFFSET_ASSERT(cmpDrawEffectState, mask, 140);
-OFFSET_ASSERT(cmpDrawEffectState, unk90, 144);
+OFFSET_ASSERT(cmpDrawEffectState, holdTimer, 144);
 OFFSET_ASSERT(cmpDrawEffectState, holdLen, 148);
 OFFSET_ASSERT(cmpDrawEffectState, unk98, 152);
 OFFSET_ASSERT(cmpDrawEffectState, timeCur, 156);
@@ -323,7 +328,7 @@ OFFSET_ASSERT(cmpDrawEffectState, unkb8, 184);
 /// Size 0xA18.
 typedef struct cmpFrontPage_tag
 {
-    u8 unk0[2]; ///< 0x0
+    s16 flags; ///< 0x0
     s16 numRows; ///< 0x2
     s16 frameCount; ///< 0x4
     s16 index; ///< 0x6
@@ -341,7 +346,8 @@ typedef struct cmpFrontPage_tag
     s32 offsetZ; ///< 0x30
     f32 initScale; ///< 0x34
     f32 speedY; ///< 0x38
-    u8 unk3c[204]; ///< 0x3C
+    cmpDrawQuadParamSet quadParam; ///< 0x3C
+    u8 unkd4[52]; ///< 0xD4
     s64 pTask; ///< 0x108
     u8 resetId; ///< 0x110
     u8 unk111[179]; ///< 0x111
@@ -418,7 +424,7 @@ typedef struct cmpFrontPage_tag
     u8 pad_a11[7]; ///< 0xA11
 } cmpFrontPage;
 SIZE_ASSERT(cmpFrontPage, 2584);
-OFFSET_ASSERT(cmpFrontPage, unk0, 0);
+OFFSET_ASSERT(cmpFrontPage, flags, 0);
 OFFSET_ASSERT(cmpFrontPage, numRows, 2);
 OFFSET_ASSERT(cmpFrontPage, frameCount, 4);
 OFFSET_ASSERT(cmpFrontPage, index, 6);
@@ -436,7 +442,8 @@ OFFSET_ASSERT(cmpFrontPage, rate, 40);
 OFFSET_ASSERT(cmpFrontPage, offsetZ, 48);
 OFFSET_ASSERT(cmpFrontPage, initScale, 52);
 OFFSET_ASSERT(cmpFrontPage, speedY, 56);
-OFFSET_ASSERT(cmpFrontPage, unk3c, 60);
+OFFSET_ASSERT(cmpFrontPage, quadParam, 60);
+OFFSET_ASSERT(cmpFrontPage, unkd4, 212);
 OFFSET_ASSERT(cmpFrontPage, pTask, 264);
 OFFSET_ASSERT(cmpFrontPage, resetId, 272);
 OFFSET_ASSERT(cmpFrontPage, unk111, 273);
@@ -653,7 +660,7 @@ OFFSET_ASSERT(cmpPersonaSlotTable, unk3c, 64);
 /// Size 0x34.
 typedef struct fldCameraTarget_tag
 {
-    u8 unk0[2]; ///< 0x0
+    s16 flags; ///< 0x0
     s16 num; ///< 0x2
     s16 lastIdx; ///< 0x4
     s16 idx; ///< 0x6
@@ -662,11 +669,12 @@ typedef struct fldCameraTarget_tag
     f32 offY; ///< 0xC
     u8 unk10[20]; ///< 0x10
     f32 dist; ///< 0x24
-    u8 unk28[8]; ///< 0x28
+    f32 offX; ///< 0x28
+    f32 offZ; ///< 0x2C
     f32 height; ///< 0x30
 } fldCameraTarget;
 SIZE_ASSERT(fldCameraTarget, 52);
-OFFSET_ASSERT(fldCameraTarget, unk0, 0);
+OFFSET_ASSERT(fldCameraTarget, flags, 0);
 OFFSET_ASSERT(fldCameraTarget, num, 2);
 OFFSET_ASSERT(fldCameraTarget, lastIdx, 4);
 OFFSET_ASSERT(fldCameraTarget, idx, 6);
@@ -675,7 +683,8 @@ OFFSET_ASSERT(fldCameraTarget, unka, 10);
 OFFSET_ASSERT(fldCameraTarget, offY, 12);
 OFFSET_ASSERT(fldCameraTarget, unk10, 16);
 OFFSET_ASSERT(fldCameraTarget, dist, 36);
-OFFSET_ASSERT(fldCameraTarget, unk28, 40);
+OFFSET_ASSERT(fldCameraTarget, offX, 40);
+OFFSET_ASSERT(fldCameraTarget, offZ, 44);
 OFFSET_ASSERT(fldCameraTarget, height, 48);
 
 /// Size 0x18.
@@ -701,7 +710,7 @@ extern "C" {
 #endif
 u32 *cmpPersonaPnlOpen(cmpPersonaPnl *a0, s16 a1);
 u32 *cmpPersonaPnlRelease(cmpPersonaPnl *a0);
-s64 cmpPersonaEffectCreate(s64 a1, s64 a1_);
+s64 cmpPersonaEffectCreate(s64 a1, s64 a2);
 void cmpSetPersonaSlotInfo(cmpPersonaSlotTable *table, u16 a1, u16 a2, char a3, char a4, char a5);
 s64 j_gfdMemFree_1(s64 a1);
 void cmpFrontPageReset(cmpFrontPage *a0);
@@ -711,7 +720,7 @@ void cmpFrontPageSetIndex(cmpFrontPage *a0, u16 a1);
 void cmpFrontSlotSetLocked(u16 *a0, char a1);
 void cmpInitPersonaSlot(cmpPersonaSlotTable *a0, u16 a1, char a2);
 void cmpFrontSlotSetCode(s64 a0, u16 a1, s16 a2, char a3);
-s64 cmpFrontSlotGetCode(s64 a1, s64 a1_);
+s32 cmpFrontSlotGetCode(s64 a1, s64 a2);
 void cmpPersonaListEntryReset(s64 a0, u16 a1);
 void cmpItemSetPageOffset(s64 a0, u16 a1, char a2, f32 a3, f32 a4);
 void cmpStatusPageLocalUpdate(cmpFrontPage *a0, s64 a1, s64 a2, s64 a3, long double a4, long double a5);
@@ -720,25 +729,25 @@ void cmpParticleEffectUpdate(cmpParticleEffectState *a0, char a1, __n128 a2);
 void cmpPersonaListFrameDraw(cmpPersonaListFrameParam *a0, u8 a1, long double a2, long double a3);
 void cmpPersonaListDrawName(cmpFrontPage *a0, u32 a1, u32 a2, u8 a3, f32 a4, f32 a5);
 void cmpDrawFrontPagePersonaRow(cmpFrontPage *a0, u32 a1, u32 a2, u32 a3, u32 a4, u8 a5, f32 a6, f32 a7, long double a8);
-s64 btlFrontPageUpdate(s64 a1, s64 a1_, s64 a3, s64 a4, long double a5, long double a6);
+s64 btlFrontPageUpdate(s64 a1, s64 a2, s64 a3, s64 a4, long double a5, long double a6);
 btlSway *btlCreateSway(s64 a1);
-s64 stCombineSetPersonaEntry(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6);
+s64 stCombineSetPersonaEntry(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 void btlInitRoster(btlRoster *a0);
 void cmpCombineCursorSetIndex(btlRoster *a0, u16 a1);
 void btlSetLockFlag(u16 *a0, char a1);
-s64 btlGetLockFlag(u8 *a1);
+s32 btlGetLockFlag(u8 *a1);
 void btlSetCurrentSlot(btlRoster *a0, u16 a1);
 void btlSetSlotTiming(s64 a0, u16 a1, char a2, f32 a3, f32 a4);
 void cmpPersonaListDrawEffect(fldCameraTarget *a0, u8 a1, __n128 a2, long double a3);
 void cmpPersonaListDrawAll(fldCameraTarget *a0, u8 a1, long double a2, long double a3);
 void cmpPersonaListDrawEntryName(fldCameraTarget *a0, u32 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6);
 void cmpDrawFrontPagePersonaRowAlt(fldCameraTarget *a0, u32 a1, u32 a2, u32 a3, u32 a4, u8 a5, char a6, char a7, f32 a8, f32 a9, long double a10);
-s64 cmpCameraTargetFrameFill(s64 a1, s64 a1_, long double a3, long double a4);
+s64 cmpCameraTargetFrameFill(s64 a1, s64 a2, long double a3, long double a4);
 void cmpCameraTargetFrameDraw(fldCameraTarget *a0, u32 a1, u8 a2, u32 a3, void *a4, char a5, long double a6, long double a7, long double a8);
 void cmpCameraTargetIconDraw(fldCameraTarget *a0, u8 a1, long double a2, long double a3, long double a4);
 f32 cmpIconDrawRotated(fldCameraTarget *a0, u32 a1, u8 a2, f32 a3, f32 a4, long double a5);
 void cmpFrameListDraw(cmpFrontPage *a0, u32 a1, s32 a2, s32 a3, u32 a4, u8 a5, char a6, f32 a7, f32 a8, f32 a9);
-gfdIm2DVertex *cmpFrameOutlineVertexSet(gfdIm2DVertex *a1, s32 *a1_, s64 a3, u32 a4, f32 a5);
+gfdIm2DVertex *cmpFrameOutlineVertexSet(gfdIm2DVertex *a1, s32 *a2, s64 a3, u32 a4, f32 a5);
 f32 cmpDrawPersonaEntry(u32 a0, u8 a1, u32 a2, u8 a3, char a4, char a5, char a6, char a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void cmpCardDrawSprite(cmpPersonaCard *a0, u32 a1, u8 a2, char a3, f32 a4, f32 a5, long double a6, f32 a7, f32 a8);
 void cmpPersonaListDrawFrame(fldCameraTarget *a0, u32 a1, s32 a2, s32 a3, u32 a4, u8 a5, f32 a6, f32 a7, f32 a8);

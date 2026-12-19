@@ -246,7 +246,8 @@ typedef struct mdlLookAtSyncWork_tag
     s32 lastAngle; ///< 0x34
     s64 pNodeRef; ///< 0x38
     s32 helperId; ///< 0x40
-    u8 unk44[261]; ///< 0x44
+    u8 unk44[140]; ///< 0x44
+    u8 motionParam[121]; ///< 0xD0
     u8 altSyncFlag; ///< 0x149
     u8 unk14a[6]; ///< 0x14A
     s32 altMode; ///< 0x150
@@ -279,9 +280,12 @@ typedef struct mdlLookAtSyncWork_tag
     s32 tailLastAngle; ///< 0x3C4
     s64 pTailNodeRef; ///< 0x3C8
     s32 tailHelperId; ///< 0x3D0
-    u8 unk3d4[320]; ///< 0x3D4
+    u8 unk3d4[252]; ///< 0x3D4
+    f32 motionTime; ///< 0x4D0
+    u8 unk4d4[64]; ///< 0x4D4
     s32 sharedFlags; ///< 0x514
-    u8 unk518[4]; ///< 0x518
+    u8 motionFlags; ///< 0x518
+    u8 unk519[3]; ///< 0x519
     u8 pad_51c[4]; ///< 0x51C
 } mdlLookAtSyncWork;
 SIZE_ASSERT(mdlLookAtSyncWork, 1312);
@@ -297,6 +301,7 @@ OFFSET_ASSERT(mdlLookAtSyncWork, lastAngle, 52);
 OFFSET_ASSERT(mdlLookAtSyncWork, pNodeRef, 56);
 OFFSET_ASSERT(mdlLookAtSyncWork, helperId, 64);
 OFFSET_ASSERT(mdlLookAtSyncWork, unk44, 68);
+OFFSET_ASSERT(mdlLookAtSyncWork, motionParam, 208);
 OFFSET_ASSERT(mdlLookAtSyncWork, altSyncFlag, 329);
 OFFSET_ASSERT(mdlLookAtSyncWork, unk14a, 330);
 OFFSET_ASSERT(mdlLookAtSyncWork, altMode, 336);
@@ -330,8 +335,11 @@ OFFSET_ASSERT(mdlLookAtSyncWork, tailLastAngle, 964);
 OFFSET_ASSERT(mdlLookAtSyncWork, pTailNodeRef, 968);
 OFFSET_ASSERT(mdlLookAtSyncWork, tailHelperId, 976);
 OFFSET_ASSERT(mdlLookAtSyncWork, unk3d4, 980);
+OFFSET_ASSERT(mdlLookAtSyncWork, motionTime, 1232);
+OFFSET_ASSERT(mdlLookAtSyncWork, unk4d4, 1236);
 OFFSET_ASSERT(mdlLookAtSyncWork, sharedFlags, 1300);
-OFFSET_ASSERT(mdlLookAtSyncWork, unk518, 1304);
+OFFSET_ASSERT(mdlLookAtSyncWork, motionFlags, 1304);
+OFFSET_ASSERT(mdlLookAtSyncWork, unk519, 1305);
 
 /// Size 0x1EA8.
 struct mdlLookAtWork_s
@@ -497,7 +505,8 @@ struct mdlLookAtWork_s
     u8 unk4c8[72]; ///< 0x4C8
     s32 physCount; ///< 0x510
     s32 lastResult; ///< 0x514
-    u8 unk518[56]; ///< 0x518
+    s32 flags; ///< 0x518
+    u8 unk51c[52]; ///< 0x51C
     s64 pExtraMover; ///< 0x550
     u8 unk558[4]; ///< 0x558
     s32 physEnabled; ///< 0x55C
@@ -694,7 +703,8 @@ OFFSET_ASSERT(mdlLookAtWork_s, pMesh, 1216);
 OFFSET_ASSERT(mdlLookAtWork_s, unk4c8, 1224);
 OFFSET_ASSERT(mdlLookAtWork_s, physCount, 1296);
 OFFSET_ASSERT(mdlLookAtWork_s, lastResult, 1300);
-OFFSET_ASSERT(mdlLookAtWork_s, unk518, 1304);
+OFFSET_ASSERT(mdlLookAtWork_s, flags, 1304);
+OFFSET_ASSERT(mdlLookAtWork_s, unk51c, 1308);
 OFFSET_ASSERT(mdlLookAtWork_s, pExtraMover, 1360);
 OFFSET_ASSERT(mdlLookAtWork_s, unk558, 1368);
 OFFSET_ASSERT(mdlLookAtWork_s, physEnabled, 1372);

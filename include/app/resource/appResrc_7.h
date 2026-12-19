@@ -15,9 +15,9 @@ OFFSET_ASSERT(appResrcHoldItem, resId, 0);
 extern "C" {
 #endif
 void appResrcCalendarUpdate(void);
-s64 appResrcGetCalDay(void);
-s64 appResrcGetMode(void);
-s64 appResrcTestTimeFlag(u32 *a1);
+s32 appResrcGetCalDay(void);
+s32 appResrcGetMode(void);
+s32 appResrcTestTimeFlag(u32 *a1);
 bool appResrcTestWeatherFlag(u32 *a1);
 s64 appResrcCreateHoldArray(void);
 s64 appResrcFindHoldItem(appResrcUnit *a0);

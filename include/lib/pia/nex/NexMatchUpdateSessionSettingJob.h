@@ -20,14 +20,18 @@ public:
     s32 m_sessionId; ///< 0x90
     u8 m_unk94[4]; ///< 0x94
     s64 m_pMatchmakeSession; ///< 0x98
-    u8 m_unka0[544]; ///< 0xA0
+    s64 m_settingKey; ///< 0xA0
+    s64 m_settingValue; ///< 0xA8
+    s64 m_settingFlags; ///< 0xB0
+    s16 m_updateFlags; ///< 0xB8
+    u8 m_unkba[518]; ///< 0xBA
     s32 m_updateResult; ///< 0x2C0
     u8 m_isUpdated; ///< 0x2C4
     u8 m_unk2c5[3]; ///< 0x2C5
 
     void *Construct();
     ~NexMatchUpdateSessionSettingJob();
-    nn::pia::Result StartupImpl(unsigned int a0, nn::pia::session::IMatchmakeSession *a1, nn::pia::session::UpdateSessionSetting const*a2, bool a3);
+    nn::pia::Result StartupImpl(u32 a0, nn::pia::session::IMatchmakeSession *a1, nn::pia::session::UpdateSessionSetting const*a2, bool a3);
     s64 UpdateApplicationData();
     s64 UpdateAttributes();
     s64 ModifyAttribute();
@@ -53,7 +57,11 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchUpdateSessionSettingJob, m_unk64, 100);
 OFFSET_ASSERT(nn::pia::nex::NexMatchUpdateSessionSettingJob, m_sessionId, 144);
 OFFSET_ASSERT(nn::pia::nex::NexMatchUpdateSessionSettingJob, m_unk94, 148);
 OFFSET_ASSERT(nn::pia::nex::NexMatchUpdateSessionSettingJob, m_pMatchmakeSession, 152);
-OFFSET_ASSERT(nn::pia::nex::NexMatchUpdateSessionSettingJob, m_unka0, 160);
+OFFSET_ASSERT(nn::pia::nex::NexMatchUpdateSessionSettingJob, m_settingKey, 160);
+OFFSET_ASSERT(nn::pia::nex::NexMatchUpdateSessionSettingJob, m_settingValue, 168);
+OFFSET_ASSERT(nn::pia::nex::NexMatchUpdateSessionSettingJob, m_settingFlags, 176);
+OFFSET_ASSERT(nn::pia::nex::NexMatchUpdateSessionSettingJob, m_updateFlags, 184);
+OFFSET_ASSERT(nn::pia::nex::NexMatchUpdateSessionSettingJob, m_unkba, 186);
 OFFSET_ASSERT(nn::pia::nex::NexMatchUpdateSessionSettingJob, m_updateResult, 704);
 OFFSET_ASSERT(nn::pia::nex::NexMatchUpdateSessionSettingJob, m_isUpdated, 708);
 OFFSET_ASSERT(nn::pia::nex::NexMatchUpdateSessionSettingJob, m_unk2c5, 709);

@@ -14,7 +14,7 @@ public:
     s64 m_pRoot; ///< 0xD8
     s64 m_size; ///< 0xE0
 
-    s64 ProcessNotificationEvent(unsigned long a0, unsigned int a1, nn::nex::NotificationEvent const&a2);
+    s64 ProcessNotificationEvent(u64 a0, u32 a1, nn::nex::NotificationEvent const&a2);
     s64 DispatchProtocolMessage(nn::nex::Message *a0, nn::nex::Message *a1, bool *a2, nn::nex::EndPoint *a3);
     s64 RegisterGlobalNotificationEventManager(nn::nex::NotificationEventManager *a0);
     s64 UnregisterGlobalNotificationEventManager(nn::nex::NotificationEventManager *a0);

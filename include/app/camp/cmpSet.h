@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/camp/cmpDrawBuffers.h"
 
 #ifdef __cplusplus
 /// Size 0x8.
@@ -33,7 +34,7 @@ public:
 
     virtual u32 *dtor();
     virtual u32 *Destroy();
-    appLoadTaskRunner(long a0);
+    appLoadTaskRunner(s64 a0);
 };
 SIZE_ASSERT(appLoadTaskRunner, 104);
 OFFSET_ASSERT(appLoadTaskRunner, m_pQueue, 8);
@@ -56,7 +57,8 @@ typedef struct cmpCharState_tag
     u8 pcId[24]; ///< 0x0
     s64 pOwner; ///< 0x18
     f32 rotCur; ///< 0x20
-    u8 unk24[8]; ///< 0x24
+    u8 unk24[4]; ///< 0x24
+    s32 startFrame; ///< 0x28
     s32 frameNo; ///< 0x2C
     f32 elapsed; ///< 0x30
     f32 targetTime; ///< 0x34
@@ -73,7 +75,8 @@ typedef struct cmpCharState_tag
     f32 rot; ///< 0x60
     u8 unk64[128]; ///< 0x64
     u8 transitioning; ///< 0xE4
-    u8 unke5[7]; ///< 0xE5
+    u8 unke5[3]; ///< 0xE5
+    f32 transitionTimer; ///< 0xE8
     f32 transitionTime; ///< 0xEC
     s64 baseScale; ///< 0xF0
     s16 hp; ///< 0xF8
@@ -92,6 +95,7 @@ OFFSET_ASSERT(cmpCharState, pcId, 0);
 OFFSET_ASSERT(cmpCharState, pOwner, 24);
 OFFSET_ASSERT(cmpCharState, rotCur, 32);
 OFFSET_ASSERT(cmpCharState, unk24, 36);
+OFFSET_ASSERT(cmpCharState, startFrame, 40);
 OFFSET_ASSERT(cmpCharState, frameNo, 44);
 OFFSET_ASSERT(cmpCharState, elapsed, 48);
 OFFSET_ASSERT(cmpCharState, targetTime, 52);
@@ -109,6 +113,7 @@ OFFSET_ASSERT(cmpCharState, rot, 96);
 OFFSET_ASSERT(cmpCharState, unk64, 100);
 OFFSET_ASSERT(cmpCharState, transitioning, 228);
 OFFSET_ASSERT(cmpCharState, unke5, 229);
+OFFSET_ASSERT(cmpCharState, transitionTimer, 232);
 OFFSET_ASSERT(cmpCharState, transitionTime, 236);
 OFFSET_ASSERT(cmpCharState, baseScale, 240);
 OFFSET_ASSERT(cmpCharState, hp, 248);
@@ -151,11 +156,13 @@ OFFSET_ASSERT(cmpInputSlot, pInput, 184);
 /// Size 0x48290.
 typedef struct cmpItemUserSelectData_tag
 {
-    u8 unk0[295566]; ///< 0x0
+    u8 unk0[295546]; ///< 0x0
+    s16 selEntries[10]; ///< 0x4827A
     s16 selected; ///< 0x4828E
 } cmpItemUserSelectData;
 SIZE_ASSERT(cmpItemUserSelectData, 295568);
 OFFSET_ASSERT(cmpItemUserSelectData, unk0, 0);
+OFFSET_ASSERT(cmpItemUserSelectData, selEntries, 295546);
 OFFSET_ASSERT(cmpItemUserSelectData, selected, 295566);
 
 /// Size 0x8.
@@ -285,14 +292,18 @@ OFFSET_ASSERT(cmpPageScroll, unka, 10);
 /// Size 0x18.
 typedef struct cmpRefObject_tag
 {
-    u8 unk0[16]; ///< 0x0
+    u32 handleId; ///< 0x0
+    u8 unk4[12]; ///< 0x4
     u8 refFlags; ///< 0x10
-    u8 unk11[7]; ///< 0x11
+    u8 unk11[3]; ///< 0x11
+    u32 refCount; ///< 0x14
 } cmpRefObject;
 SIZE_ASSERT(cmpRefObject, 24);
-OFFSET_ASSERT(cmpRefObject, unk0, 0);
+OFFSET_ASSERT(cmpRefObject, handleId, 0);
+OFFSET_ASSERT(cmpRefObject, unk4, 4);
 OFFSET_ASSERT(cmpRefObject, refFlags, 16);
 OFFSET_ASSERT(cmpRefObject, unk11, 17);
+OFFSET_ASSERT(cmpRefObject, refCount, 20);
 
 /// Size 0x18.
 typedef struct cmpSequenceLinkRef_tag
@@ -364,7 +375,7 @@ typedef struct cmpSequence_tag
     cmpSequenceRef *pRef; ///< 0x10
     s64 pSlots; ///< 0x18
     s64 pSubArg; ///< 0x20
-    u8 unk28[8]; ///< 0x28
+    s64 packedRef; ///< 0x28
     cmpSequenceStepRefs *pStepRefs; ///< 0x30
 } cmpSequence;
 SIZE_ASSERT(cmpSequence, 56);
@@ -373,7 +384,7 @@ OFFSET_ASSERT(cmpSequence, pLinkRefs, 8);
 OFFSET_ASSERT(cmpSequence, pRef, 16);
 OFFSET_ASSERT(cmpSequence, pSlots, 24);
 OFFSET_ASSERT(cmpSequence, pSubArg, 32);
-OFFSET_ASSERT(cmpSequence, unk28, 40);
+OFFSET_ASSERT(cmpSequence, packedRef, 40);
 OFFSET_ASSERT(cmpSequence, pStepRefs, 48);
 
 /// Size 0x6CA.
@@ -421,12 +432,14 @@ OFFSET_ASSERT(cmpSkillRefs, pRefSlot, 88);
 /// Size 0x248.
 typedef struct cmpSkillTargetList_tag
 {
-    u8 unk0[580]; ///< 0x0
+    u8 unk0[560]; ///< 0x0
+    s16 targetList[10]; ///< 0x230
     s16 targetCount; ///< 0x244
     u8 unk246[2]; ///< 0x246
 } cmpSkillTargetList;
 SIZE_ASSERT(cmpSkillTargetList, 584);
 OFFSET_ASSERT(cmpSkillTargetList, unk0, 0);
+OFFSET_ASSERT(cmpSkillTargetList, targetList, 560);
 OFFSET_ASSERT(cmpSkillTargetList, targetCount, 580);
 OFFSET_ASSERT(cmpSkillTargetList, unk246, 582);
 
@@ -575,12 +588,12 @@ OFFSET_ASSERT(fldPanelStampFlag, unk15, 21);
 /// Size 0x8.
 typedef struct fldPanelStampRange_tag
 {
-    u8 unk0[2]; ///< 0x0
+    s16 modelNo; ///< 0x0
     s16 value; ///< 0x2
     u8 unk4[4]; ///< 0x4
 } fldPanelStampRange;
 SIZE_ASSERT(fldPanelStampRange, 8);
-OFFSET_ASSERT(fldPanelStampRange, unk0, 0);
+OFFSET_ASSERT(fldPanelStampRange, modelNo, 0);
 OFFSET_ASSERT(fldPanelStampRange, value, 2);
 OFFSET_ASSERT(fldPanelStampRange, unk4, 4);
 
@@ -775,7 +788,9 @@ typedef struct fldYesNoMenuDrawWork_tag
     f32 offsetX; ///< 0xE8
     u8 unkec[8]; ///< 0xEC
     f32 offsetY; ///< 0xF4
-    u8 unkf8[444]; ///< 0xF8
+    u8 unkf8[8]; ///< 0xF8
+    cmpDrawQuadParamSet quadParam; ///< 0x100
+    u8 unk198[284]; ///< 0x198
     f32 scale; ///< 0x2B4
     u8 unk2b8[52]; ///< 0x2B8
     u8 isActive; ///< 0x2EC
@@ -807,6 +822,8 @@ OFFSET_ASSERT(fldYesNoMenuDrawWork, offsetX, 232);
 OFFSET_ASSERT(fldYesNoMenuDrawWork, unkec, 236);
 OFFSET_ASSERT(fldYesNoMenuDrawWork, offsetY, 244);
 OFFSET_ASSERT(fldYesNoMenuDrawWork, unkf8, 248);
+OFFSET_ASSERT(fldYesNoMenuDrawWork, quadParam, 256);
+OFFSET_ASSERT(fldYesNoMenuDrawWork, unk198, 408);
 OFFSET_ASSERT(fldYesNoMenuDrawWork, scale, 692);
 OFFSET_ASSERT(fldYesNoMenuDrawWork, unk2b8, 696);
 OFFSET_ASSERT(fldYesNoMenuDrawWork, isActive, 748);
@@ -862,9 +879,9 @@ OFFSET_ASSERT(shdPersonaTaskFlags, pFlagBits, 72);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmpGetUnitAccessorySkill(s64 a1);
+s32 cmpGetUnitAccessorySkill(s64 a1);
 s64 datGetPlayerOperation(s64 playerId);
-s64 datSetPlayerOperation(s64 a1, s64 a1_);
+s64 datSetPlayerOperation(s64 a1, s64 a2);
 s64 cmpGetUnitObservation(s64 a1);
 s64 cmpGetUnitBulletMax(s64 a1);
 s64 cmpGetUnitState(s64 a1);
@@ -872,8 +889,8 @@ s64 cmpClearChallengeExt(void);
 void datSwapChallengeExt(s64 a0);
 s64 gameChallengeExtCopyOut(s64 dst);
 s64 gameChallengeExtCopyIn(s64 src);
-s64 cmpSetChallengeFlag(s64 a1, s64 a1_, s64 a3);
-s64 cmpMiscCheckChallengeFlag(s64 a1, s64 a1_);
+s64 cmpSetChallengeFlag(s64 a1, s64 a2, s64 a3);
+s32 cmpMiscCheckChallengeFlag(s64 a1, s64 a2);
 u32 *fldProcOkMenuInit(fldSelectHolder *a0);
 u32 *fldYesNoMenuOpen(fldYesNoMenuOpenParam *a0);
 s64 gameMsgPanelTaskStart(s64 a1);
@@ -898,18 +915,18 @@ u32 *criatomplayerpool_search_free_player_0(cmpSequence *a0, const char *a1, gam
 #else
 u32 *criatomplayerpool_search_free_player_0(cmpSequence *a0, const char *a1, void *a2, char a3);
 #endif
-s64 cmpItemUserSelect(s64 a1, cmpItemUserSelectData *a1_, s64 a3);
+s64 cmpItemUserSelect(s64 a1, cmpItemUserSelectData *a2, s64 a3);
 #ifdef __cplusplus
 s64 cmpBattleUserSelect(cmpSequence *sequence, gameRainTexture_t *select);
 #else
 s64 cmpBattleUserSelect(cmpSequence *sequence, void *select);
 #endif
 u32 *cmpSequenceReleaseRef(cmpSequenceState_t *a0);
-f32 cmpSequenceGetRef(cmpSequence *a1, u64 *a1_);
+f32 cmpSequenceGetRef(cmpSequence *a1, u64 *a2);
 void cmpInputListCancel(cmpInputList *a0);
 void cmpInputListRelease(cmpInputList *a0);
 void cmpInputSlotRelease(cmpInputSlot *slot, char cancel);
-s64 cmpSequenceStep(utlListCtrlWork_s *a0, u32 *a1, s64 a2, cmpSequenceState_t *a3, s32 a4, char a5);
+s32 cmpSequenceStep(utlListCtrlWork_s *a0, u32 *a1, s64 a2, cmpSequenceState_t *a3, s32 a4, char a5);
 u32 *cmpSkillListCreate(s64 *a0, cmpSkillListInput *a1);
 s64 cmpSkillGetRef(cmpSkillRefSource *a0, u64 *pResult);
 s64 cmpGetSkillSlot(cmpSkillRefs *refs);

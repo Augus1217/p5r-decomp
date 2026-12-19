@@ -13,7 +13,7 @@ public:
     s32 m_capacity; ///< 0xC
     s64 m_pItems; ///< 0x10
 
-    static s64 Create(nn::pia::common::HeapManager *a0, unsigned int a1);
+    static s64 Create(nn::pia::common::HeapManager *a0, u32 a1);
     ~NexCommunityInfoList();
     void Destroy();
     s64 GetArray();
@@ -22,9 +22,9 @@ public:
     s64 GetEnd();
     s64 GetCount();
     s64 GetAllocCount();
-    static s64 Reset(unsigned long a0);
-    s64 GetElement(int index);
-    NexCommunityInfoList(unsigned char count);
+    static s64 Reset(u64 a0);
+    s64 GetElement(s32 index);
+    NexCommunityInfoList(u8 count);
     s64 Begin() const;
     s64 Begin();
     s64 End() const;

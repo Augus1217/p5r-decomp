@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldFSM.h"
 
 /// Size 0x118.
 typedef struct fldEmyBaseAppearState_tag
@@ -164,13 +165,15 @@ OFFSET_ASSERT(fldEmyBaseWaitState, elapsedTime, 240);
 /// Size 0x6A0.
 typedef struct fldEnemyEmyWalk_tag
 {
-    u8 unk0[1640]; ///< 0x0
+    u8 unk0[1592]; ///< 0x0
+    fldFSM_t fsm; ///< 0x638
     s64 pBase; ///< 0x668
     u8 unk670[40]; ///< 0x670
     s64 pLayout; ///< 0x698
 } fldEnemyEmyWalk;
 SIZE_ASSERT(fldEnemyEmyWalk, 1696);
 OFFSET_ASSERT(fldEnemyEmyWalk, unk0, 0);
+OFFSET_ASSERT(fldEnemyEmyWalk, fsm, 1592);
 OFFSET_ASSERT(fldEnemyEmyWalk, pBase, 1640);
 OFFSET_ASSERT(fldEnemyEmyWalk, unk670, 1648);
 OFFSET_ASSERT(fldEnemyEmyWalk, pLayout, 1688);

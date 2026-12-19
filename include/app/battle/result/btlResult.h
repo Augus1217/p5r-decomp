@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/result/btlResultData.h"
 
 /// Size 0x50.
 typedef struct btlResultDetailArg_tag
@@ -103,7 +104,9 @@ typedef struct btlResultWork_tag
     u8 bFinished; ///< 0xE9
     u8 unkea[6]; ///< 0xEA
     s32 resultCount; ///< 0xF0
-    u8 unkf4[3868]; ///< 0xF4
+    u8 unkf4[3400]; ///< 0xF4
+    btlResultData_t eventData; ///< 0xE3C
+    u8 unke94[380]; ///< 0xE94
     u8 bNoInput; ///< 0x1010
     u8 bAutoSkip; ///< 0x1011
     u8 unk1012[6]; ///< 0x1012
@@ -133,16 +136,38 @@ OFFSET_ASSERT(btlResultWork_t, bFinished, 233);
 OFFSET_ASSERT(btlResultWork_t, unkea, 234);
 OFFSET_ASSERT(btlResultWork_t, resultCount, 240);
 OFFSET_ASSERT(btlResultWork_t, unkf4, 244);
+OFFSET_ASSERT(btlResultWork_t, eventData, 3644);
+OFFSET_ASSERT(btlResultWork_t, unke94, 3732);
 OFFSET_ASSERT(btlResultWork_t, bNoInput, 4112);
 OFFSET_ASSERT(btlResultWork_t, bAutoSkip, 4113);
 OFFSET_ASSERT(btlResultWork_t, unk1012, 4114);
+
+/// Size 0x8.
+typedef struct btlTacticsCursorPos_tag
+{
+    u8 isValid; ///< 0x0
+    u8 unk1[1]; ///< 0x1
+    s16 posX; ///< 0x2
+    u8 unk4[2]; ///< 0x4
+    s16 posY; ///< 0x6
+} btlTacticsCursorPos;
+SIZE_ASSERT(btlTacticsCursorPos, 8);
+OFFSET_ASSERT(btlTacticsCursorPos, isValid, 0);
+OFFSET_ASSERT(btlTacticsCursorPos, unk1, 1);
+OFFSET_ASSERT(btlTacticsCursorPos, posX, 2);
+OFFSET_ASSERT(btlTacticsCursorPos, unk4, 4);
+OFFSET_ASSERT(btlTacticsCursorPos, posY, 6);
 
 /// Size 0xD08.
 struct sub_677A50_ret_t
 {
     u8 unk0[4]; ///< 0x0
     s32 startExp; ///< 0x4
-    u8 unk8[1742]; ///< 0x8
+    u8 unk8[56]; ///< 0x8
+    u8 personaParamUp; ///< 0x40
+    u8 unk41[1547]; ///< 0x41
+    btlTacticsCursorPos lvUpEntry; ///< 0x64C
+    u8 unk654[130]; ///< 0x654
     u8 unk6d6; ///< 0x6D6
     u8 unk6d7[1519]; ///< 0x6D7
     s16 bonusPoint; ///< 0xCC6
@@ -153,6 +178,10 @@ SIZE_ASSERT(sub_677A50_ret_t, 3336);
 OFFSET_ASSERT(sub_677A50_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_677A50_ret_t, startExp, 4);
 OFFSET_ASSERT(sub_677A50_ret_t, unk8, 8);
+OFFSET_ASSERT(sub_677A50_ret_t, personaParamUp, 64);
+OFFSET_ASSERT(sub_677A50_ret_t, unk41, 65);
+OFFSET_ASSERT(sub_677A50_ret_t, lvUpEntry, 1612);
+OFFSET_ASSERT(sub_677A50_ret_t, unk654, 1620);
 OFFSET_ASSERT(sub_677A50_ret_t, unk6d6, 1750);
 OFFSET_ASSERT(sub_677A50_ret_t, unk6d7, 1751);
 OFFSET_ASSERT(sub_677A50_ret_t, bonusPoint, 3270);
@@ -186,28 +215,28 @@ gfdTask *btlResultCreate(gfdTask *a_parentTaskID, btlResultParam_t *a_pParam);
 s64 btlResultUpdate(gfdTask *id, f32 deltaTime);
 s64 btlResultShutdown(gfdTask *a0);
 void btlResultLoad(gfdTask *a_taskID);
-s64 btlResultLoadSync(btlResultTaskContext *a0);
+s32 btlResultLoadSync(btlResultTaskContext *a0);
 bool btlResultIsExitState(btlResultState *a0);
 s64 btlResultReleaseEntry(btlResultTaskContext *a0);
 char btlResultExitAnimRequest(gfdTask *a_taskID);
 void btlResultSetupNextSeq(btlResultWork_t *a_pWork);
-s64 btlResultIsReleased(btlResultReleasedQuery *a0);
+s32 btlResultIsReleased(btlResultReleasedQuery *a0);
 void btlResultRelease(btlResultReleasedQuery *a0);
-s64 btlResultGetDetailState(btlResultDetailArg *a0);
-s64 btlResultGetDetailIndex(gfdTask *a1);
+s32 btlResultGetDetailState(btlResultDetailArg *a0);
+s32 btlResultGetDetailIndex(gfdTask *a1);
 bool btlResultHasDetail(gfdTask *a1);
 bool btlResultHasMsgData(gfdTask *a1);
-s64 btlResultGetMsgState(gfdTask *a1);
+s32 btlResultGetMsgState(gfdTask *a1);
 sub_677A50_ret_t *btlResultGetLvUpState(gfdTask *a1);
 btlResultData_t *btlResultGetData(gfdTask *a_taskID);
 datPersonaWork *btlResultGetPersonaWork(gfdTask *a1);
 char btlResultGetMsgID(gfdTask *a_taskID);
 s64 btlResultTaskStart(gfdTask *a1);
 bool btlResultTaskIsBusy(gfdTask *a1);
-sub_677AF0_ret_t *btlResultGetPlayerMesh(gfdTask *a1, u32 a1_);
-s64 btlResultGetPartyMesh(gfdTask *a1, u32 a1_);
-gfdNode *btlResultGetPlayerNode(gfdTask *a1, u32 a1_);
-gfdNode *btlResultGetPartyNode(gfdTask *a1, u32 a1_);
+sub_677AF0_ret_t *btlResultGetPlayerMesh(gfdTask *a1, u32 a2);
+s64 btlResultGetPartyMesh(gfdTask *a1, u32 a2);
+gfdNode *btlResultGetPlayerNode(gfdTask *a1, u32 a2);
+gfdNode *btlResultGetPartyNode(gfdTask *a1, u32 a2);
 s64 btlResultGetBannerMesh(gfdTask *a1);
 gfdNode *btlResultGetBannerNode(gfdTask *a1);
 s64 btlResultGetExpMesh(gfdTask *a1);
@@ -218,15 +247,15 @@ s64 btlResultGetBonusMesh(gfdTask *a1);
 s64 btlResultGetBonusIconMesh(gfdTask *a1);
 s64 btlResultGetFrameMesh(gfdTask *a1);
 s64 btlResultSetLevelUpMesh(gfdTask *result, s64 a1, u32 a3);
-s64 btlResultGetLevelUpMesh(gfdTask *a1, u32 a1_);
+s64 btlResultGetLevelUpMesh(gfdTask *a1, u32 a2);
 s64 btlResultGetSprite(gfdTask *a1);
 s64 btlResultGetBackPlateHandle(gfdTask *a1);
 s64 btlResultGetPrimHandleA(gfdTask *a1);
 s64 btlResultGetPrimHandleB(gfdTask *a1);
-sub_677C20_ret_t *btlResultGetModel(gfdTask *a1, u32 a1_);
-gfdNode *btlResultGetModelNode(gfdTask *a1, u32 a1_);
+sub_677C20_ret_t *btlResultGetModel(gfdTask *a1, u32 a2);
+gfdNode *btlResultGetModelNode(gfdTask *a1, u32 a2);
 s64 btlResultLvUpSetFlag(gfdTask *result);
-s64 btlResultLvUpGetFlag(gfdTask *a1);
+s32 btlResultLvUpGetFlag(gfdTask *a1);
 void btlResultExitFadeStart(void);
 void *btlResultExitFadeProc(gfdTask *id, f32 deltaTime);
 s64 btlResultExitFadeShutdown(gfdTask *a0);

@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/bullet/bltConvexConcaveCollisionAlgorithm.h"
+#include "app/bullet/bltConvexConcaveCollisionAlgorithm_types.h"
 #include "lib/bullet/BulletCollision/BroadphaseCollision/btAxisSweep3.h"
 
 /// Size 0x48.
@@ -18,11 +18,11 @@ public:
     virtual f32 getAabb(btTransform const&a0, btVector3 &a1, btVector3 &a2) const = 0;
     virtual f32 setLocalScaling(btVector3 const&a0) = 0;
     virtual s64 getLocalScaling() const = 0;
-    virtual void calculateLocalInertia(float a0, btVector3 &a1) const = 0;
+    virtual void calculateLocalInertia(f32 a0, btVector3 &a1) const = 0;
     virtual const char *getName() const = 0;
     virtual s64 processAllTriangles(btTriangleCallback *a0, btVector3 const&a1, btVector3 const&a2) const = 0;
     virtual long double localGetSupportingVertex(btVector3 const&a0) const;
-    virtual s64 BatchedUnitVectorGetSupportingVertexWithoutMargin(btVector3 const*a0, btVector3 *a1, int a2);
+    virtual s64 BatchedUnitVectorGetSupportingVertexWithoutMargin(btVector3 const*a0, btVector3 *a1, s32 a2);
     btTriangleMeshShape(btStridingMeshInterface *a0);
 };
 SIZE_ASSERT(btTriangleMeshShape, 72);

@@ -16,11 +16,11 @@ public:
 
     virtual ~guiSystem();
     virtual void Initialize(btl::Package *pkg);
-    virtual void Update(btl::Package *a0, float a1);
+    virtual void Update(btl::Package *a0, f32 a1);
     virtual void Update_4(f32 a0);
     virtual void Render(btl::Package *pkg);
-    guiSystem(unsigned int type);
-    char IsEqual(unsigned int type);
+    guiSystem(u32 type);
+    char IsEqual(u32 type);
 };
 }
 SIZE_ASSERT(btl::guiSystem, 16);

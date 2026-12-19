@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/calendar/cldScene.h"
 
 /// Size 0x42.
 typedef struct itfGaugeLevelsBase_tag
@@ -36,7 +37,9 @@ OFFSET_ASSERT(itfGaugeLevelsBase, levelKind, 65);
 /// Size 0x90.
 typedef struct itfGaugeLevelsFull_tag
 {
-    u8 unk0[65]; ///< 0x0
+    u8 unk0[55]; ///< 0x0
+    u8 gaugeIdx; ///< 0x37
+    u8 unk38[9]; ///< 0x38
     u8 colorR; ///< 0x41
     u8 colorG; ///< 0x42
     u8 colorB; ///< 0x43
@@ -79,6 +82,8 @@ typedef struct itfGaugeLevelsFull_tag
 } itfGaugeLevelsFull;
 SIZE_ASSERT(itfGaugeLevelsFull, 144);
 OFFSET_ASSERT(itfGaugeLevelsFull, unk0, 0);
+OFFSET_ASSERT(itfGaugeLevelsFull, gaugeIdx, 55);
+OFFSET_ASSERT(itfGaugeLevelsFull, unk38, 56);
 OFFSET_ASSERT(itfGaugeLevelsFull, colorR, 65);
 OFFSET_ASSERT(itfGaugeLevelsFull, colorG, 66);
 OFFSET_ASSERT(itfGaugeLevelsFull, colorB, 67);
@@ -168,9 +173,14 @@ OFFSET_ASSERT(itfGaugeLevelsLong, blendMax, 83);
 /// Size 0x5F0.
 typedef struct itfGaugeSource_tag
 {
-    u8 unk0[56]; ///< 0x0
+    u8 unk0[40]; ///< 0x0
+    u8 stateFlags; ///< 0x28
+    u8 unk29[3]; ///< 0x29
+    s32 optionFlags; ///< 0x2C
+    u8 unk30[8]; ///< 0x30
     s32 stage; ///< 0x38
-    u8 unk3c[1244]; ///< 0x3C
+    u8 unk3c[237]; ///< 0x3C
+    u8 slotData[1007]; ///< 0x129
     s32 enabled; ///< 0x518
     s32 prevState; ///< 0x51C
     s32 prevLevel; ///< 0x520
@@ -209,8 +219,13 @@ typedef struct itfGaugeSource_tag
 } itfGaugeSource;
 SIZE_ASSERT(itfGaugeSource, 1520);
 OFFSET_ASSERT(itfGaugeSource, unk0, 0);
+OFFSET_ASSERT(itfGaugeSource, stateFlags, 40);
+OFFSET_ASSERT(itfGaugeSource, unk29, 41);
+OFFSET_ASSERT(itfGaugeSource, optionFlags, 44);
+OFFSET_ASSERT(itfGaugeSource, unk30, 48);
 OFFSET_ASSERT(itfGaugeSource, stage, 56);
 OFFSET_ASSERT(itfGaugeSource, unk3c, 60);
+OFFSET_ASSERT(itfGaugeSource, slotData, 297);
 OFFSET_ASSERT(itfGaugeSource, enabled, 1304);
 OFFSET_ASSERT(itfGaugeSource, prevState, 1308);
 OFFSET_ASSERT(itfGaugeSource, prevLevel, 1312);
@@ -258,20 +273,30 @@ OFFSET_ASSERT(itfMenuInitParam, initArg, 8);
 /// Size 0x578.
 typedef struct itfMenuInitSlotTable_tag
 {
-    u8 unk0[44]; ///< 0x0
+    u8 unk0[40]; ///< 0x0
+    u8 slotFlags; ///< 0x28
+    u8 unk29[3]; ///< 0x29
     u8 tableFlags; ///< 0x2C
     u8 unk2d[99]; ///< 0x2D
     s32 fileNum; ///< 0x90
-    u8 unk94[180]; ///< 0x94
+    u8 unk94[4]; ///< 0x94
+    fldModelInfo fileModelInfo; ///< 0x98
+    u8 unka0[168]; ///< 0xA0
     s32 itemNum; ///< 0x148
-    u8 unk14c[180]; ///< 0x14C
+    u8 unk14c[4]; ///< 0x14C
+    fldModelInfo itemModelInfo; ///< 0x150
+    u8 unk158[168]; ///< 0x158
     s32 patchNum; ///< 0x200
-    u8 unk204[180]; ///< 0x204
+    u8 unk204[4]; ///< 0x204
+    fldModelInfo patchModelInfo; ///< 0x208
+    u8 unk210[168]; ///< 0x210
     s32 entryNum; ///< 0x2B8
-    u8 unk2bc[660]; ///< 0x2BC
+    u8 unk2bc[4]; ///< 0x2BC
+    fldModelInfo entryModelInfo; ///< 0x2C0
+    u8 unk2c8[648]; ///< 0x2C8
     s32 pageIdx; ///< 0x550
     s32 initMode; ///< 0x554
-    u8 unk558[4]; ///< 0x558
+    u32 initCount; ///< 0x558
     s32 targetId; ///< 0x55C
     s64 pHead; ///< 0x560
     s64 pTail; ///< 0x568
@@ -279,19 +304,29 @@ typedef struct itfMenuInitSlotTable_tag
 } itfMenuInitSlotTable;
 SIZE_ASSERT(itfMenuInitSlotTable, 1400);
 OFFSET_ASSERT(itfMenuInitSlotTable, unk0, 0);
+OFFSET_ASSERT(itfMenuInitSlotTable, slotFlags, 40);
+OFFSET_ASSERT(itfMenuInitSlotTable, unk29, 41);
 OFFSET_ASSERT(itfMenuInitSlotTable, tableFlags, 44);
 OFFSET_ASSERT(itfMenuInitSlotTable, unk2d, 45);
 OFFSET_ASSERT(itfMenuInitSlotTable, fileNum, 144);
 OFFSET_ASSERT(itfMenuInitSlotTable, unk94, 148);
+OFFSET_ASSERT(itfMenuInitSlotTable, fileModelInfo, 152);
+OFFSET_ASSERT(itfMenuInitSlotTable, unka0, 160);
 OFFSET_ASSERT(itfMenuInitSlotTable, itemNum, 328);
 OFFSET_ASSERT(itfMenuInitSlotTable, unk14c, 332);
+OFFSET_ASSERT(itfMenuInitSlotTable, itemModelInfo, 336);
+OFFSET_ASSERT(itfMenuInitSlotTable, unk158, 344);
 OFFSET_ASSERT(itfMenuInitSlotTable, patchNum, 512);
 OFFSET_ASSERT(itfMenuInitSlotTable, unk204, 516);
+OFFSET_ASSERT(itfMenuInitSlotTable, patchModelInfo, 520);
+OFFSET_ASSERT(itfMenuInitSlotTable, unk210, 528);
 OFFSET_ASSERT(itfMenuInitSlotTable, entryNum, 696);
 OFFSET_ASSERT(itfMenuInitSlotTable, unk2bc, 700);
+OFFSET_ASSERT(itfMenuInitSlotTable, entryModelInfo, 704);
+OFFSET_ASSERT(itfMenuInitSlotTable, unk2c8, 712);
 OFFSET_ASSERT(itfMenuInitSlotTable, pageIdx, 1360);
 OFFSET_ASSERT(itfMenuInitSlotTable, initMode, 1364);
-OFFSET_ASSERT(itfMenuInitSlotTable, unk558, 1368);
+OFFSET_ASSERT(itfMenuInitSlotTable, initCount, 1368);
 OFFSET_ASSERT(itfMenuInitSlotTable, targetId, 1372);
 OFFSET_ASSERT(itfMenuInitSlotTable, pHead, 1376);
 OFFSET_ASSERT(itfMenuInitSlotTable, pTail, 1384);
@@ -305,13 +340,17 @@ typedef struct itfMenuInitWork_tag
     s64 pHeader; ///< 0x8
     s32 headerNum; ///< 0x10
     s32 headerOfs; ///< 0x14
-    u8 unk18[168]; ///< 0x18
+    u8 unk18[112]; ///< 0x18
+    s32 countTable[14]; ///< 0x88
     s32 slotNum; ///< 0xC0
-    u8 unkc4[56]; ///< 0xC4
+    s32 limitTable[14]; ///< 0xC4
     s32 cursorPos; ///< 0xFC
     s32 mirrorIdx; ///< 0x100
     s32 initMode; ///< 0x104
-    u8 unk108[32]; ///< 0x108
+    s64 pCurrent; ///< 0x108
+    s64 pHead; ///< 0x110
+    s64 pTail; ///< 0x118
+    s64 pNext; ///< 0x120
 } itfMenuInitWork;
 SIZE_ASSERT(itfMenuInitWork, 296);
 OFFSET_ASSERT(itfMenuInitWork, unk0, 0);
@@ -320,19 +359,24 @@ OFFSET_ASSERT(itfMenuInitWork, pHeader, 8);
 OFFSET_ASSERT(itfMenuInitWork, headerNum, 16);
 OFFSET_ASSERT(itfMenuInitWork, headerOfs, 20);
 OFFSET_ASSERT(itfMenuInitWork, unk18, 24);
+OFFSET_ASSERT(itfMenuInitWork, countTable, 136);
 OFFSET_ASSERT(itfMenuInitWork, slotNum, 192);
-OFFSET_ASSERT(itfMenuInitWork, unkc4, 196);
+OFFSET_ASSERT(itfMenuInitWork, limitTable, 196);
 OFFSET_ASSERT(itfMenuInitWork, cursorPos, 252);
 OFFSET_ASSERT(itfMenuInitWork, mirrorIdx, 256);
 OFFSET_ASSERT(itfMenuInitWork, initMode, 260);
-OFFSET_ASSERT(itfMenuInitWork, unk108, 264);
+OFFSET_ASSERT(itfMenuInitWork, pCurrent, 264);
+OFFSET_ASSERT(itfMenuInitWork, pHead, 272);
+OFFSET_ASSERT(itfMenuInitWork, pTail, 280);
+OFFSET_ASSERT(itfMenuInitWork, pNext, 288);
 
 /// Size 0x520.
 typedef struct itfMenuPageParam_tag
 {
     u8 unk0[40]; ///< 0x0
     s32 flags; ///< 0x28
-    u8 unk2c[1260]; ///< 0x2C
+    u8 unk2c[272]; ///< 0x2C
+    u8 entries[988]; ///< 0x13C
     s32 itemNum; ///< 0x518
     u8 unk51c[4]; ///< 0x51C
 } itfMenuPageParam;
@@ -340,13 +384,14 @@ SIZE_ASSERT(itfMenuPageParam, 1312);
 OFFSET_ASSERT(itfMenuPageParam, unk0, 0);
 OFFSET_ASSERT(itfMenuPageParam, flags, 40);
 OFFSET_ASSERT(itfMenuPageParam, unk2c, 44);
+OFFSET_ASSERT(itfMenuPageParam, entries, 316);
 OFFSET_ASSERT(itfMenuPageParam, itemNum, 1304);
 OFFSET_ASSERT(itfMenuPageParam, unk51c, 1308);
 
 /// Size 0xE0.
 typedef struct itfWeightAddendExt_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 wgtA; ///< 0x0
     f32 extAa; ///< 0x4
     f32 extAb; ///< 0x8
     f32 extAc; ///< 0xC
@@ -404,7 +449,7 @@ typedef struct itfWeightAddendExt_tag
     u8 unkdc[4]; ///< 0xDC
 } itfWeightAddendExt;
 SIZE_ASSERT(itfWeightAddendExt, 224);
-OFFSET_ASSERT(itfWeightAddendExt, unk0, 0);
+OFFSET_ASSERT(itfWeightAddendExt, wgtA, 0);
 OFFSET_ASSERT(itfWeightAddendExt, extAa, 4);
 OFFSET_ASSERT(itfWeightAddendExt, extAb, 8);
 OFFSET_ASSERT(itfWeightAddendExt, extAc, 12);
@@ -464,7 +509,7 @@ OFFSET_ASSERT(itfWeightAddendExt, unkdc, 220);
 /// Size 0xC8.
 typedef struct itfWeightAddend_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 partA; ///< 0x0
     f32 addAa; ///< 0x4
     f32 addAb; ///< 0x8
     f32 addAc; ///< 0xC
@@ -516,7 +561,7 @@ typedef struct itfWeightAddend_tag
     f32 addBw; ///< 0xC4
 } itfWeightAddend;
 SIZE_ASSERT(itfWeightAddend, 200);
-OFFSET_ASSERT(itfWeightAddend, unk0, 0);
+OFFSET_ASSERT(itfWeightAddend, partA, 0);
 OFFSET_ASSERT(itfWeightAddend, addAa, 4);
 OFFSET_ASSERT(itfWeightAddend, addAb, 8);
 OFFSET_ASSERT(itfWeightAddend, addAc, 12);
@@ -792,26 +837,26 @@ OFFSET_ASSERT(itfWeightSum, partAX, 196);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 itfMenuInitTask(u32 *a1, void *a1_, u32 a3);
+s64 itfMenuInitTask(u32 *a1, void *a2, u32 a3);
 s64 itfMenuInitWorkBuild(itfMenuInitWork *a0, itfMenuInitSlotTable *a1, u32 a2);
 s64 itfMenuInitSlotFlagsBuild(u32 *a0, itfMenuInitSlotTable *a1, u32 a2);
 void itfMenuPageUpdate(u32 *a0, itfGaugeSource *a1, u32 a2, char a3);
-s64 itfMenuGaugeCollectSlots(itfGaugeSource *a0, itfMenuInitParam *a1, s32 a2, s32 a3, s32 a4);
+s32 itfMenuGaugeCollectSlots(itfGaugeSource *a0, itfMenuInitParam *a1, s32 a2, s32 a3, s32 a4);
 s64 itfGaugeLevelsBuild(itfGaugeSource *a0, u32 a1, s32 *a2);
 s64 itfGaugeLevelsBuildBase(itfGaugeSource *a0, u32 a1, itfGaugeLevelsBase *a2);
 s64 itfGaugeLevelsBuildLong(itfGaugeSource *a0, u32 a1, itfGaugeLevelsLong *a2);
-s64 itfGaugeGetActiveLevel(s64 a1);
+s32 itfGaugeGetActiveLevel(s64 a1);
 s64 itfGaugeLevelsBuildFull(u32 *a0, u32 a1, itfGaugeLevelsFull *a2);
-s64 itfMenuGaugeInfer(u32 *a0, void *a1, itfMenuPageParam *a2, void *a3);
+s32 itfMenuGaugeInfer(u32 *a0, void *a1, itfMenuPageParam *a2, void *a3);
 bool itfMenuGaugeFindSlots(itfGaugeSource *a0, u32 a1, u32 a2, s32 *a3, u64 *a4);
 s64 itfRoyalCardLevelCopy(u64 *a0, void *a1, void *a2);
 void itfWeightTableAdd(itfWeightSum *a0, itfWeightSum *a1, itfWeightAddend *a2);
 void itfWeightTableAddExt(itfWeightSumExt *a0, itfWeightSumExt *a1, itfWeightAddendExt *a2);
 void itfWeightTableSoftmax(itfWeightSumExt *a0);
-s64 itfMenuPageDraw(s64 a1, s64 a1_, s64 a3);
+s64 itfMenuPageDraw(s64 a1, s64 a2, s64 a3);
 s64 itfMenuMainCheckReady(void);
-s64 itfFormatIdName(s64 a1, s64 a1_);
-s64 itfRoyalCardGetTableOffset(s64 a1);
+s64 itfFormatIdName(s64 a1, s64 a2);
+s32 itfRoyalCardGetTableOffset(s64 a1);
 #ifdef __cplusplus
 }
 #endif

@@ -43,13 +43,13 @@ OFFSET_ASSERT(fldObjectMoveWork, pTarget, 64);
 extern "C" {
 #endif
 s64 fldCrowdLayoutLoadFileF(void);
-s64 fldCrowdLayoutLoadFileE(s64 a1, s64 a1_, s64 a3, s64 a4);
-s64 fldCrowdLayoutReadSync(void *a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6);
+s64 fldCrowdLayoutLoadFileE(s64 a1, s64 a2, s64 a3, s64 a4);
+s32 fldCrowdLayoutReadSync(void *a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 void fldCrowdLayoutFree(fldObjectMoveWork *a0);
 void fldCrowdUnitStartRemove(char *a0, f32 a1);
 s64 fldCrowdLayoutCurveFree(gfdTask *a0, f32 a1);
 s64 fldFreeWorkDataB(gfdTask *a0);
-s64 fldHitGetCount(fldHitCountList *a0);
+s32 fldHitGetCount(fldHitCountList *a0);
 s64 fldHitGetEntry(fldHitCountList *a0, s64 a1, s64 a2, s32 a3);
 void *fldCrowdUnitGetParam(void *pBase);
 s32 *fldCrowdUnitGetFlagCode(s32 *result);

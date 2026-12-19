@@ -65,13 +65,13 @@ extern "C" {
 #endif
 void btlGuiInputDisable(btlGuiInput *a0);
 void btlGuiInputEnable(btlGuiInput *a0);
-s64 btlGaugePanelFlush(s64 a1, s64 a1_, s64 a3);
-s64 btlPanelInputDisable(s64 a1, s64 a1_);
-s64 btlPanelInputEnable(s64 a1, s64 a1_);
+s64 btlGaugePanelFlush(s64 a1, s64 a2, s64 a3);
+s64 btlPanelInputDisable(s64 a1, s64 a2);
+s64 btlPanelInputEnable(s64 a1, s64 a2);
 s64 btlPartyGaugeStart(gfdTask *a1);
-s64 btlPartyGaugeUpdate(gfdTask *a1, long double a1_);
+s64 btlPartyGaugeUpdate(gfdTask *a1, long double a2);
 s64 btlPartyGaugeTaskEnd(gfdTask *a0);
-s64 btlGetCharaGaugeValue(btlGaugeList *a0, s64 a1);
+s32 btlGetCharaGaugeValue(btlGaugeList *a0, s64 a1);
 s64 btlGetCharaGaugeMax(btlGaugeList *a0, s64 a1);
 s64 btlGaugeStep(btlPartyGauge *a0, btlGaugeValue *a1, datUnit *a2, long double a3);
 #ifdef __cplusplus

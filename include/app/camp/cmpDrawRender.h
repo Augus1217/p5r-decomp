@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/camp/cmpDrawBuffers.h"
 
 /// Size 0x10.
 typedef struct cmpConfigSliderValue_tag
@@ -18,7 +19,8 @@ OFFSET_ASSERT(cmpConfigSliderValue, lastValue, 12);
 /// Size 0x40.
 typedef struct cmpDrawFadeState_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
     f32 timeCur; ///< 0x4
     f32 timeFrom; ///< 0x8
     f32 timeLen; ///< 0xC
@@ -35,7 +37,8 @@ typedef struct cmpDrawFadeState_tag
     f32 alpha; ///< 0x3C
 } cmpDrawFadeState;
 SIZE_ASSERT(cmpDrawFadeState, 64);
-OFFSET_ASSERT(cmpDrawFadeState, unk0, 0);
+OFFSET_ASSERT(cmpDrawFadeState, flags, 0);
+OFFSET_ASSERT(cmpDrawFadeState, unk1, 1);
 OFFSET_ASSERT(cmpDrawFadeState, timeCur, 4);
 OFFSET_ASSERT(cmpDrawFadeState, timeFrom, 8);
 OFFSET_ASSERT(cmpDrawFadeState, timeLen, 12);
@@ -67,7 +70,8 @@ typedef struct cmpDrawFrameState_tag
     f32 unk1040; ///< 0x1040
     f32 unk1044; ///< 0x1044
     f32 unk1048; ///< 0x1048
-    u8 unk104c[188]; ///< 0x104C
+    cmpDrawQuadParamSet quadParamSet; ///< 0x104C
+    u8 unk10e4[36]; ///< 0x10E4
     f32 timeCur; ///< 0x1108
     f32 timeLen; ///< 0x110C
     f32 shiftX; ///< 0x1110
@@ -90,7 +94,8 @@ OFFSET_ASSERT(cmpDrawFrameState, unk103c, 4156);
 OFFSET_ASSERT(cmpDrawFrameState, unk1040, 4160);
 OFFSET_ASSERT(cmpDrawFrameState, unk1044, 4164);
 OFFSET_ASSERT(cmpDrawFrameState, unk1048, 4168);
-OFFSET_ASSERT(cmpDrawFrameState, unk104c, 4172);
+OFFSET_ASSERT(cmpDrawFrameState, quadParamSet, 4172);
+OFFSET_ASSERT(cmpDrawFrameState, unk10e4, 4324);
 OFFSET_ASSERT(cmpDrawFrameState, timeCur, 4360);
 OFFSET_ASSERT(cmpDrawFrameState, timeLen, 4364);
 OFFSET_ASSERT(cmpDrawFrameState, shiftX, 4368);
@@ -226,7 +231,9 @@ typedef struct cmpEquipListWork_tag
     u8 locked; ///< 0xAE
     u8 marked; ///< 0xAF
     f32 duration; ///< 0xB0
-    u8 unkb4[120]; ///< 0xB4
+    u8 unkb4[84]; ///< 0xB4
+    f32 animParam; ///< 0x108
+    u8 unk10c[32]; ///< 0x10C
     s8 blendA; ///< 0x12C
     s8 blendB; ///< 0x12D
     u8 unk12e[31]; ///< 0x12E
@@ -284,6 +291,8 @@ OFFSET_ASSERT(cmpEquipListWork, locked, 174);
 OFFSET_ASSERT(cmpEquipListWork, marked, 175);
 OFFSET_ASSERT(cmpEquipListWork, duration, 176);
 OFFSET_ASSERT(cmpEquipListWork, unkb4, 180);
+OFFSET_ASSERT(cmpEquipListWork, animParam, 264);
+OFFSET_ASSERT(cmpEquipListWork, unk10c, 268);
 OFFSET_ASSERT(cmpEquipListWork, blendA, 300);
 OFFSET_ASSERT(cmpEquipListWork, blendB, 301);
 OFFSET_ASSERT(cmpEquipListWork, unk12e, 302);
@@ -358,7 +367,7 @@ extern "C" {
 #endif
 void cmpDrawFadeUpdate(cmpDrawFadeState *a0);
 void cmpDrawPanelRender(cmpDrawPanelState *a0, u16 a1, u32 a3, u8 a4, char a5, char a6, f64 a7, f32 a8, f32 a9);
-f32 cmpStatusPanelDraw(u32 a1, u32 a1_, u32 a3, u32 a4, u32 a5, u8 a6, u16 a7, u16 a8, long double a9, long double a10, long double a11, long double a12, f32 a13, f32 a14, f32 a15, f32 a16, s64 a17, char a18, char a19, f32 a20, f32 a21);
+f32 cmpStatusPanelDraw(u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u8 a6, u16 a7, u16 a8, long double a9, long double a10, long double a11, long double a12, f32 a13, f32 a14, f32 a15, f32 a16, s64 a17, char a18, char a19, f32 a20, f32 a21);
 void cmpDrawFrameRender(cmpDrawFrameState *a0, u8 a1, u8 a2, long double a3);
 s64 cmpDrawEffectSprRender(s32 a0, u8 a1, u8 a2, u8 a3, s16 a4, s32 a5, s16 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14);
 void cmpMenuItemDraw(u8 a0, u8 a1, cmpMenuItem *a2, s32 a3, char a4, f32 a5, f32 a6, cmpConfigSliderValue *a7, f32 a8);
@@ -366,8 +375,8 @@ f32 cmpDrawNumber3Render(u8 a0, u32 a1, f32 a2, f32 a3, f32 a4, s64 a5, char a6)
 void cmpStatusDraw(u32 a0, u32 a1, u8 a2, u16 a3, u16 a4, f32 a5, f32 a6, long double a7, f32 a8, f32 a9);
 f32 cmpDrawNumber3Alt(u32 a0, u32 a1, u8 a2, u16 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 f32 cmpDrawStatBoxRender(u8 a0, u16 a1, u16 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7, f32 a8, f32 a9, long double a10);
-f64 cmpDrawNumber3Small(s64 a1, s64 a1_, s64 a3, s64 a4, f32 a5, f32 a6);
-f64 cmpDrawNumber3Plain(s64 a1, s64 a1_, s64 a3, s64 a4, f32 a5, f32 a6);
+f64 cmpDrawNumber3Small(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5, f32 a6);
+f64 cmpDrawNumber3Plain(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5, f32 a6);
 void cmpDrawStatBoxGauge(u32 a0, u32 a1, u8 a2, u16 a3, u16 a4, f32 a5, f32 a6, f32 a7);
 f32 cmpDrawStatBoxPlainRender(u8 a0, u16 a1, u16 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7, f32 a8, f32 a9);
 void cmpStatusPageDraw(u8 a0, f32 a1, f32 a2, f32 a3, f32 a4, long double a5);
@@ -375,7 +384,7 @@ void cmpStatusPentagonDraw(void *a0, u8 a1, cmpStatusRectWork *a2, cmpStatusFlag
 void cmpStatBoxCalcRankPoints(s64 a0, void *a1);
 void cmpDrawCountBadgeRender(s32 a0, u8 a1, u8 a2, u8 a3, u8 a4, f32 a5, f32 a6, f32 a7);
 s64 cmpNumberDraw(s32 a0, u8 a1, u8 a2, u8 a3, s32 a4, f32 a5, f32 a6);
-s64 royalCampPointupSpdUpdate(gfdTask *a1, __n128 a1_);
+s64 royalCampPointupSpdUpdate(gfdTask *a1, __n128 a2);
 s64 cmpPanelSearchTaskExit(gfdTask *a0);
 void cmpEquipListDraw(s64 a0, cmpEquipListWork *a1);
 void cmpDrawIconRender(s64 a0, cmpDrawIconParam *a1);

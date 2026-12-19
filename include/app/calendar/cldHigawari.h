@@ -534,6 +534,26 @@ OFFSET_ASSERT(cldFadeItem, unk50, 100);
 OFFSET_ASSERT(cldFadeItem, unk54, 104);
 OFFSET_ASSERT(cldFadeItem, unk58, 108);
 
+/// Size 0x18.
+typedef struct cldFallingItemB_tag
+{
+    s32 scale; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    f32 posX; ///< 0x8
+    f32 posY; ///< 0xC
+    s32 state; ///< 0x10
+    u8 isDone; ///< 0x14
+    u8 unk15[3]; ///< 0x15
+} cldFallingItemB;
+SIZE_ASSERT(cldFallingItemB, 24);
+OFFSET_ASSERT(cldFallingItemB, scale, 0);
+OFFSET_ASSERT(cldFallingItemB, unk4, 4);
+OFFSET_ASSERT(cldFallingItemB, posX, 8);
+OFFSET_ASSERT(cldFallingItemB, posY, 12);
+OFFSET_ASSERT(cldFallingItemB, state, 16);
+OFFSET_ASSERT(cldFallingItemB, isDone, 20);
+OFFSET_ASSERT(cldFallingItemB, unk15, 21);
+
 /// Size 0x4498.
 typedef struct cldHigawariWorkTail_tag
 {
@@ -547,6 +567,56 @@ OFFSET_ASSERT(cldHigawariWorkTail, unk0, 0);
 OFFSET_ASSERT(cldHigawariWorkTail, curValue, 17548);
 OFFSET_ASSERT(cldHigawariWorkTail, targetValue, 17552);
 OFFSET_ASSERT(cldHigawariWorkTail, stepRate, 17556);
+
+/// Size 0x40.
+typedef struct cldMonthLabelItem_tag
+{
+    s32 state; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s32 timer; ///< 0x8
+    f32 startVal; ///< 0xC
+    f32 field_10; ///< 0x10
+    s32 labelX; ///< 0x14
+    s32 prevX; ///< 0x18
+    s32 nextX; ///< 0x1C
+    s32 labelY; ///< 0x20
+    s32 prevY; ///< 0x24
+    s32 nextY; ///< 0x28
+    s32 labelW; ///< 0x2C
+    s32 prevW; ///< 0x30
+    s32 nextW; ///< 0x34
+    u8 unk38[2]; ///< 0x38
+    u8 enabled; ///< 0x3A
+    u8 unk3b[5]; ///< 0x3B
+} cldMonthLabelItem;
+SIZE_ASSERT(cldMonthLabelItem, 64);
+OFFSET_ASSERT(cldMonthLabelItem, state, 0);
+OFFSET_ASSERT(cldMonthLabelItem, unk4, 4);
+OFFSET_ASSERT(cldMonthLabelItem, timer, 8);
+OFFSET_ASSERT(cldMonthLabelItem, startVal, 12);
+OFFSET_ASSERT(cldMonthLabelItem, field_10, 16);
+OFFSET_ASSERT(cldMonthLabelItem, labelX, 20);
+OFFSET_ASSERT(cldMonthLabelItem, prevX, 24);
+OFFSET_ASSERT(cldMonthLabelItem, nextX, 28);
+OFFSET_ASSERT(cldMonthLabelItem, labelY, 32);
+OFFSET_ASSERT(cldMonthLabelItem, prevY, 36);
+OFFSET_ASSERT(cldMonthLabelItem, nextY, 40);
+OFFSET_ASSERT(cldMonthLabelItem, labelW, 44);
+OFFSET_ASSERT(cldMonthLabelItem, prevW, 48);
+OFFSET_ASSERT(cldMonthLabelItem, nextW, 52);
+OFFSET_ASSERT(cldMonthLabelItem, unk38, 56);
+OFFSET_ASSERT(cldMonthLabelItem, enabled, 58);
+OFFSET_ASSERT(cldMonthLabelItem, unk3b, 59);
+
+/// Size 0x8.
+typedef struct cldSceneBitFlags_tag
+{
+    s16 flags; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+} cldSceneBitFlags;
+SIZE_ASSERT(cldSceneBitFlags, 8);
+OFFSET_ASSERT(cldSceneBitFlags, flags, 0);
+OFFSET_ASSERT(cldSceneBitFlags, unk2, 2);
 
 /// Size 0x7E20.
 typedef struct cldHigawariWork_tag
@@ -589,7 +659,22 @@ typedef struct cldHigawariWork_tag
     s32 uiBaseScale; ///< 0xC8
     u8 unkcc_[8]; ///< 0xCC
     s32 unkc8; ///< 0xD4
-    u8 unkcc[6188]; ///< 0xD8
+    u8 unkcc[3980]; ///< 0xD8
+    cldFallingItemB fallingItem; ///< 0x1064
+    u8 unk107c[2116]; ///< 0x107C
+    u8 stateData; ///< 0x18C0
+    u8 unk18c1[3]; ///< 0x18C1
+    s32 stateMode; ///< 0x18C4
+    f32 statePosX; ///< 0x18C8
+    f32 statePosY; ///< 0x18CC
+    s64 pStateObj; ///< 0x18D0
+    s64 pStateSub; ///< 0x18D8
+    s64 pStateData; ///< 0x18E0
+    s64 pStateWork; ///< 0x18E8
+    s32 stateFrame; ///< 0x18F0
+    u8 unk18f4[4]; ///< 0x18F4
+    s64 pStateAnim; ///< 0x18F8
+    s32 stateFlags; ///< 0x1900
     u8 pad_1904[4]; ///< 0x1904
     s64 camScale; ///< 0x1908
     s64 camZoom; ///< 0x1910
@@ -605,20 +690,24 @@ typedef struct cldHigawariWork_tag
     u8 unk1948[4]; ///< 0x1958
     s32 mapTime; ///< 0x195C
     s32 mapRate; ///< 0x1960
-    u8 unk1964[8]; ///< 0x1964
+    f32 mapPosX; ///< 0x1964
+    f32 field_1968; ///< 0x1968
     s32 mapScale; ///< 0x196C
     s32 mapAlpha; ///< 0x1970
     s32 mapGain; ///< 0x1974
     u8 unk1978[4]; ///< 0x1978
     s32 unk196c; ///< 0x197C
-    u8 unk1970[440]; ///< 0x1980
+    u8 unk1970[312]; ///< 0x1980
+    cldFadeItem fadeItem; ///< 0x1AB8
+    u8 unk1b28[16]; ///< 0x1B28
     f32 cellX; ///< 0x1B38
     f32 cellY; ///< 0x1B3C
     u8 unk1b40[3840]; ///< 0x1B40
     s32 dragLimit; ///< 0x2A40
     u8 unk2a44_[12]; ///< 0x2A44
     s32 unk2a40; ///< 0x2A50
-    u8 unk2a44[3628]; ///< 0x2A54
+    u8 unk2a44[2124]; ///< 0x2A54
+    u8 cellPairArray[1504]; ///< 0x32A0
     s64 gridSpan; ///< 0x3880
     s64 unk3878; ///< 0x3888
     s32 unk3880; ///< 0x3890
@@ -646,16 +735,24 @@ typedef struct cldHigawariWork_tag
     s64 itemAlpha; ///< 0x3B78
     s64 dayCells; ///< 0x3B80
     s32 unk3b78; ///< 0x3B88
-    u8 unk3b7c[2412]; ///< 0x3B8C
+    u8 unk3b7c[2296]; ///< 0x3B8C
+    cldMonthLabelItem monthLabel; ///< 0x4484
+    u8 unk44c4[36]; ///< 0x44C4
+    s64 pMonthPrev; ///< 0x44E8
+    s64 pMonthNext; ///< 0x44F0
     s64 pExtra; ///< 0x44F8
     s64 pOverlay; ///< 0x4500
     s64 overlayIndex; ///< 0x4508
     s64 unk4500; ///< 0x4510
     u8 unk4508[76]; ///< 0x4518
     s32 isPending; ///< 0x4564
-    u8 unk4568[240]; ///< 0x4568
+    u8 unk4568[72]; ///< 0x4568
+    cldSceneBitFlags sceneBits; ///< 0x45B0
+    u8 unk45b8[160]; ///< 0x45B8
     s64 unk4648; ///< 0x4658
-    u8 unk4650[14248]; ///< 0x4660
+    u8 unk4650[14208]; ///< 0x4660
+    cldSceneBitFlags sceneBitsSub; ///< 0x7DE0
+    u8 unk7de8[32]; ///< 0x7DE8
     s64 unk7df8; ///< 0x7E08
     u8 unk7e00[8]; ///< 0x7E10
     s64 unk7e08; ///< 0x7E18
@@ -696,6 +793,21 @@ OFFSET_ASSERT(cldHigawariWork, uiBaseScale, 200);
 OFFSET_ASSERT(cldHigawariWork, unkcc_, 204);
 OFFSET_ASSERT(cldHigawariWork, unkc8, 212);
 OFFSET_ASSERT(cldHigawariWork, unkcc, 216);
+OFFSET_ASSERT(cldHigawariWork, fallingItem, 4196);
+OFFSET_ASSERT(cldHigawariWork, unk107c, 4220);
+OFFSET_ASSERT(cldHigawariWork, stateData, 6336);
+OFFSET_ASSERT(cldHigawariWork, unk18c1, 6337);
+OFFSET_ASSERT(cldHigawariWork, stateMode, 6340);
+OFFSET_ASSERT(cldHigawariWork, statePosX, 6344);
+OFFSET_ASSERT(cldHigawariWork, statePosY, 6348);
+OFFSET_ASSERT(cldHigawariWork, pStateObj, 6352);
+OFFSET_ASSERT(cldHigawariWork, pStateSub, 6360);
+OFFSET_ASSERT(cldHigawariWork, pStateData, 6368);
+OFFSET_ASSERT(cldHigawariWork, pStateWork, 6376);
+OFFSET_ASSERT(cldHigawariWork, stateFrame, 6384);
+OFFSET_ASSERT(cldHigawariWork, unk18f4, 6388);
+OFFSET_ASSERT(cldHigawariWork, pStateAnim, 6392);
+OFFSET_ASSERT(cldHigawariWork, stateFlags, 6400);
 OFFSET_ASSERT(cldHigawariWork, camScale, 6408);
 OFFSET_ASSERT(cldHigawariWork, camZoom, 6416);
 OFFSET_ASSERT(cldHigawariWork, blendAlpha, 6424);
@@ -710,13 +822,16 @@ OFFSET_ASSERT(cldHigawariWork, hideFlags, 6480);
 OFFSET_ASSERT(cldHigawariWork, unk1948, 6488);
 OFFSET_ASSERT(cldHigawariWork, mapTime, 6492);
 OFFSET_ASSERT(cldHigawariWork, mapRate, 6496);
-OFFSET_ASSERT(cldHigawariWork, unk1964, 6500);
+OFFSET_ASSERT(cldHigawariWork, mapPosX, 6500);
+OFFSET_ASSERT(cldHigawariWork, field_1968, 6504);
 OFFSET_ASSERT(cldHigawariWork, mapScale, 6508);
 OFFSET_ASSERT(cldHigawariWork, mapAlpha, 6512);
 OFFSET_ASSERT(cldHigawariWork, mapGain, 6516);
 OFFSET_ASSERT(cldHigawariWork, unk1978, 6520);
 OFFSET_ASSERT(cldHigawariWork, unk196c, 6524);
 OFFSET_ASSERT(cldHigawariWork, unk1970, 6528);
+OFFSET_ASSERT(cldHigawariWork, fadeItem, 6840);
+OFFSET_ASSERT(cldHigawariWork, unk1b28, 6952);
 OFFSET_ASSERT(cldHigawariWork, cellX, 6968);
 OFFSET_ASSERT(cldHigawariWork, cellY, 6972);
 OFFSET_ASSERT(cldHigawariWork, unk1b40, 6976);
@@ -724,6 +839,7 @@ OFFSET_ASSERT(cldHigawariWork, dragLimit, 10816);
 OFFSET_ASSERT(cldHigawariWork, unk2a44_, 10820);
 OFFSET_ASSERT(cldHigawariWork, unk2a40, 10832);
 OFFSET_ASSERT(cldHigawariWork, unk2a44, 10836);
+OFFSET_ASSERT(cldHigawariWork, cellPairArray, 12960);
 OFFSET_ASSERT(cldHigawariWork, gridSpan, 14464);
 OFFSET_ASSERT(cldHigawariWork, unk3878, 14472);
 OFFSET_ASSERT(cldHigawariWork, unk3880, 14480);
@@ -752,6 +868,10 @@ OFFSET_ASSERT(cldHigawariWork, itemAlpha, 15224);
 OFFSET_ASSERT(cldHigawariWork, dayCells, 15232);
 OFFSET_ASSERT(cldHigawariWork, unk3b78, 15240);
 OFFSET_ASSERT(cldHigawariWork, unk3b7c, 15244);
+OFFSET_ASSERT(cldHigawariWork, monthLabel, 17540);
+OFFSET_ASSERT(cldHigawariWork, unk44c4, 17604);
+OFFSET_ASSERT(cldHigawariWork, pMonthPrev, 17640);
+OFFSET_ASSERT(cldHigawariWork, pMonthNext, 17648);
 OFFSET_ASSERT(cldHigawariWork, pExtra, 17656);
 OFFSET_ASSERT(cldHigawariWork, pOverlay, 17664);
 OFFSET_ASSERT(cldHigawariWork, overlayIndex, 17672);
@@ -759,33 +879,79 @@ OFFSET_ASSERT(cldHigawariWork, unk4500, 17680);
 OFFSET_ASSERT(cldHigawariWork, unk4508, 17688);
 OFFSET_ASSERT(cldHigawariWork, isPending, 17764);
 OFFSET_ASSERT(cldHigawariWork, unk4568, 17768);
+OFFSET_ASSERT(cldHigawariWork, sceneBits, 17840);
+OFFSET_ASSERT(cldHigawariWork, unk45b8, 17848);
 OFFSET_ASSERT(cldHigawariWork, unk4648, 18008);
 OFFSET_ASSERT(cldHigawariWork, unk4650, 18016);
+OFFSET_ASSERT(cldHigawariWork, sceneBitsSub, 32224);
+OFFSET_ASSERT(cldHigawariWork, unk7de8, 32232);
 OFFSET_ASSERT(cldHigawariWork, unk7df8, 32264);
 OFFSET_ASSERT(cldHigawariWork, unk7e00, 32272);
 OFFSET_ASSERT(cldHigawariWork, unk7e08, 32280);
 
+/// Size 0x8.
+typedef struct cldParticleSlotHeader_tag
+{
+    u8 inUse; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+} cldParticleSlotHeader;
+SIZE_ASSERT(cldParticleSlotHeader, 8);
+OFFSET_ASSERT(cldParticleSlotHeader, inUse, 0);
+OFFSET_ASSERT(cldParticleSlotHeader, unk1, 1);
+
+/// Size 0x8.
+typedef struct cldShuffleOrder_tag
+{
+    u8 unk0[2]; ///< 0x0
+    s16 first; ///< 0x2
+    s16 second; ///< 0x4
+    s16 third; ///< 0x6
+} cldShuffleOrder;
+SIZE_ASSERT(cldShuffleOrder, 8);
+OFFSET_ASSERT(cldShuffleOrder, unk0, 0);
+OFFSET_ASSERT(cldShuffleOrder, first, 2);
+OFFSET_ASSERT(cldShuffleOrder, second, 4);
+OFFSET_ASSERT(cldShuffleOrder, third, 6);
+
 /// Size 0x1644.
 typedef struct cldShootingStarSet_tag
 {
-    u8 unk0[64]; ///< 0x0
+    u8 unk0[2]; ///< 0x0
+    s16 spawnKinds[31]; ///< 0x2
     s16 spawnMax; ///< 0x40
     s16 spawnIndex; ///< 0x42
-    u8 unk44[16]; ///< 0x44
+    cldShuffleOrder shuffleOrder; ///< 0x44
+    s16 shuffleCursor; ///< 0x4C
+    u8 unk4e[2]; ///< 0x4E
+    s16 shuffleEntry1; ///< 0x50
+    s16 shuffleEntry2; ///< 0x52
     s32 fixScale; ///< 0x54
     s16 spawnMode; ///< 0x58
-    u8 unk5a[5602]; ///< 0x5A
+    u8 unk5a[58]; ///< 0x5A
+    cldParticleSlotHeader slotHeaderA; ///< 0x94
+    u8 unk9c[5480]; ///< 0x9C
+    cldParticleSlotHeader slotHeaderB; ///< 0x1604
+    u8 unk160c[48]; ///< 0x160C
     f32 spawnTimer; ///< 0x163C
     f32 spawnInterval; ///< 0x1640
 } cldShootingStarSet;
 SIZE_ASSERT(cldShootingStarSet, 5700);
 OFFSET_ASSERT(cldShootingStarSet, unk0, 0);
+OFFSET_ASSERT(cldShootingStarSet, spawnKinds, 2);
 OFFSET_ASSERT(cldShootingStarSet, spawnMax, 64);
 OFFSET_ASSERT(cldShootingStarSet, spawnIndex, 66);
-OFFSET_ASSERT(cldShootingStarSet, unk44, 68);
+OFFSET_ASSERT(cldShootingStarSet, shuffleOrder, 68);
+OFFSET_ASSERT(cldShootingStarSet, shuffleCursor, 76);
+OFFSET_ASSERT(cldShootingStarSet, unk4e, 78);
+OFFSET_ASSERT(cldShootingStarSet, shuffleEntry1, 80);
+OFFSET_ASSERT(cldShootingStarSet, shuffleEntry2, 82);
 OFFSET_ASSERT(cldShootingStarSet, fixScale, 84);
 OFFSET_ASSERT(cldShootingStarSet, spawnMode, 88);
 OFFSET_ASSERT(cldShootingStarSet, unk5a, 90);
+OFFSET_ASSERT(cldShootingStarSet, slotHeaderA, 148);
+OFFSET_ASSERT(cldShootingStarSet, unk9c, 156);
+OFFSET_ASSERT(cldShootingStarSet, slotHeaderB, 5636);
+OFFSET_ASSERT(cldShootingStarSet, unk160c, 5644);
 OFFSET_ASSERT(cldShootingStarSet, spawnTimer, 5692);
 OFFSET_ASSERT(cldShootingStarSet, spawnInterval, 5696);
 
@@ -857,12 +1023,12 @@ void cldHigawariInitClouds(s64 a0);
 void cldHigawariInitCloudPiece(s64 a0, s32 a1, char a2, s32 a3);
 void cldHigawariInitDayCell(cldDayCellLayout *a0, s32 a1, s32 a2);
 utlListNodeWork_s *cldHigawariStartNodeAnim(utlListNodeWork_s *result, s16 a1);
-void cldHigawariSpawnStars(s64 a1, s64 a1_);
+void cldHigawariSpawnStars(s64 a1, s64 a2);
 void cldHigawariShuffleOrder(cldShootingStarSet *a0);
 s16 *cldHigawariAllocParticle(cldShootingStarSet *a0);
-s64 cldHigawariUpdateDays(cldHigawariWork *a0);
-s64 cldFadeItemUpdate(cldFadeItem *a0, u32 a1, u32 a2);
-s64 cldHigawariFadeUpdate(cldHigawariWorkTail *a0);
+s32 cldHigawariUpdateDays(cldHigawariWork *a0);
+s32 cldFadeItemUpdate(cldFadeItem *a0, u32 a1, u32 a2);
+s32 cldHigawariFadeUpdate(cldHigawariWorkTail *a0);
 void cldHigawariResetLayout(cldHigawariWork *a0, char a1);
 utlListNodeWork_s *cldHigawariStartHeaderAnim(utlListNodeWork_s *result);
 #ifdef __cplusplus

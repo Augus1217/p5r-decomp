@@ -17,7 +17,7 @@ public:
     virtual ~CutsceneCmd_EPL_Coordinate();
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     CutsceneCmd_EPL_Coordinate();
-    static s64 Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    static s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_EPL_Coordinate, 192);
@@ -38,7 +38,7 @@ public:
     u8 m_Active; ///< 0x82
     u8 unk83[21]; ///< 0x83
     s64 m_pNode; ///< 0x98
-    s64 m_pEffect; ///< 0xA0
+    gfw::Effect *m_pEffect; ///< 0xA0
     u8 m_Enabled; ///< 0xA8
     u8 unka9[7]; ///< 0xA9
     s32 m_TranslateX; ///< 0xB0

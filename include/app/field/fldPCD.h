@@ -135,13 +135,13 @@ OFFSET_ASSERT(fldPCDRange, freeRange, 4);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldPCDGetFlagByKey(fldPCDFlagTable *pTable, u16 key);
+s32 fldPCDGetFlagByKey(fldPCDFlagTable *pTable, u16 key);
 s64 fldPCDGetFileNameFromNo(char *buf, u16 no1, u16 no2);
 s64 fldPCDGetFileName(char *buf, u16 no1, u16 no2, u16 no3);
 fldPCDHandle_t *fldPCDHandleCreate(void *pData);
 void fldPCDHandleDestroy(fldPCDHandle_t *pHandle);
 fldPCDHandle_t *fldPCDHandleClone(fldPCDHandle_t *pSrc);
-s64 fldPCDTypeGet(u32 *pType);
+s32 fldPCDTypeGet(u32 *pType);
 f32 fldPCDGetFreeRange(fldPCDRange *a0);
 fldCurve_t *fldPCDGetCurveData(fldPCDHandle_t *pHandle);
 fldCurve_t *fldPCDGetTgtCurveData(fldPCDHandle_t *pHandle);
@@ -153,12 +153,12 @@ s64 fldPCDObjectTableNameFormat(char *pBuf, u16 areaNo, u16 mapNo);
 s64 fldLocalFtdRecordArrayCreate(s64 a1);
 s64 j_gfdMemFree_11(s64 a1);
 void fldPCDObjDefTableSetState(appPCDObjDefTable *a0, char a1);
-s64 fldPCDObjectIdGet(u16 *pId);
+s32 fldPCDObjectIdGet(u16 *pId);
 bool fldObjDefCheckEnable(appPCDObjDefTable *a0, u16 a1);
-s64 fldPCDObjectKindGet(appPCDObjKindTable *a0, u16 a1);
-s64 fldPCDObjectDefValueGet(appPCDObjDefTable *a0, u16 a1);
-s64 fldPCDObjectStatGet(appPCDObjStatTable *a0, u16 a1);
-s64 fldPCDObjectParamGet(appPCDObjParamTable *a0, u16 a1);
+s32 fldPCDObjectKindGet(appPCDObjKindTable *a0, u16 a1);
+s32 fldPCDObjectDefValueGet(appPCDObjDefTable *a0, u16 a1);
+s32 fldPCDObjectStatGet(appPCDObjStatTable *a0, u16 a1);
+s32 fldPCDObjectParamGet(appPCDObjParamTable *a0, u16 a1);
 #ifdef __cplusplus
 }
 #endif

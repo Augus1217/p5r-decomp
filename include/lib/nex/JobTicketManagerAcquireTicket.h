@@ -23,11 +23,11 @@ public:
     s64 m_ticketId; ///< 0x150
     u8 m_unk158[48]; ///< 0x158
     s64 m_buffer; ///< 0x188
-    u8 m_unk190[4]; ///< 0x190
+    u32 m_isFinished; ///< 0x190
     u8 m_isAcquired; ///< 0x194
     u8 m_unk195[3]; ///< 0x195
 
-    JobTicketManagerAcquireTicket(unsigned int a0, nn::nex::TicketManager *a1, unsigned long a2, unsigned long a3, nn::nex::SharedPtr<nn::nex::Ticket>*a4);
+    JobTicketManagerAcquireTicket(u32 a0, nn::nex::TicketManager *a1, u64 a2, u64 a3, nn::nex::SharedPtr<nn::nex::Ticket>*a4);
     s64 PrepareCall();
     ~JobTicketManagerAcquireTicket();
     s64 CompleteJob(nn::nex::CallContext::State a0);
@@ -49,6 +49,6 @@ OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_unke0, 224);
 OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_ticketId, 336);
 OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_unk158, 344);
 OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_buffer, 392);
-OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_unk190, 400);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_isFinished, 400);
 OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_isAcquired, 404);
 OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_unk195, 405);

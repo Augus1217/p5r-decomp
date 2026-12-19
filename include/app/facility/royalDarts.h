@@ -3,6 +3,8 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/camp/cmpDrawBuffers.h"
+#include "app/utility/utlTableInfo.h"
 
 /// Size 0x8.
 typedef struct fclBgRingPos_tag
@@ -63,7 +65,8 @@ typedef struct fclDartsMainState_tag
     s32 state; ///< 0x4
     u8 unk8[36]; ///< 0x8
     s32 hitCount; ///< 0x2C
-    u8 unk30[600]; ///< 0x30
+    u8 unk30[48]; ///< 0x30
+    gfdMesh *pMeshes[69]; ///< 0x60
     s32 throwIdx; ///< 0x288
     u8 unk28c[32]; ///< 0x28C
     s32 remainPts; ///< 0x2AC
@@ -109,7 +112,8 @@ typedef struct fclDartsMainState_tag
     _C3AD596546F8B2B617B3DDAC6587CCD2 aimSpin; ///< 0x3C8
     u8 unk3cc[4]; ///< 0x3CC
     _C3AD596546F8B2B617B3DDAC6587CCD2 aimAngle; ///< 0x3D0
-    u8 unk3d4[2832]; ///< 0x3D4
+    u8 unk3d4[2608]; ///< 0x3D4
+    u8 slotStates[224]; ///< 0xE04
     _98941AE0DA0456EEDF8DECB24F052F31 flags; ///< 0xEE4
     u8 isInit; ///< 0xEE6
     u8 unkee7[1]; ///< 0xEE7
@@ -124,7 +128,9 @@ typedef struct fclDartsMainState_tag
     f32 aimScreenY; ///< 0xF58
     u8 unkf5c[4]; ///< 0xF5C
     _C3AD596546F8B2B617B3DDAC6587CCD2 throwTimer; ///< 0xF60
-    u8 unkf64[369]; ///< 0xF64
+    u8 unkf64[20]; ///< 0xF64
+    f32 playerTimer[87]; ///< 0xF78
+    u8 unk10d4[1]; ///< 0x10D4
     u8 isDemo; ///< 0x10D5
     u8 unk10d6[1]; ///< 0x10D6
     u8 hudState; ///< 0x10D7
@@ -160,11 +166,13 @@ typedef struct fclDartsMainState_tag
     _C3AD596546F8B2B617B3DDAC6587CCD2 aimX; ///< 0x1C60
     _C3AD596546F8B2B617B3DDAC6587CCD2 aimY; ///< 0x1C64
     _C3AD596546F8B2B617B3DDAC6587CCD2 aimTimer; ///< 0x1C68
-    u8 unk1c6c[44]; ///< 0x1C6C
+    u8 unk1c6c[8]; ///< 0x1C6C
+    f32 comboTimer[9]; ///< 0x1C74
     s32 dartsLeft; ///< 0x1C98
     u8 unk1c9c[20]; ///< 0x1C9C
     f32 idleTime; ///< 0x1CB0
-    u8 unk1cb4[8]; ///< 0x1CB4
+    u8 unk1cb4[1]; ///< 0x1CB4
+    u8 hitFlags[7]; ///< 0x1CB5
     s32 curSegId; ///< 0x1CBC
     u8 unk1cc0[8]; ///< 0x1CC0
     s32 throwCount; ///< 0x1CC8
@@ -247,6 +255,7 @@ OFFSET_ASSERT(fclDartsMainState, state, 4);
 OFFSET_ASSERT(fclDartsMainState, unk8, 8);
 OFFSET_ASSERT(fclDartsMainState, hitCount, 44);
 OFFSET_ASSERT(fclDartsMainState, unk30, 48);
+OFFSET_ASSERT(fclDartsMainState, pMeshes, 96);
 OFFSET_ASSERT(fclDartsMainState, throwIdx, 648);
 OFFSET_ASSERT(fclDartsMainState, unk28c, 652);
 OFFSET_ASSERT(fclDartsMainState, remainPts, 684);
@@ -293,6 +302,7 @@ OFFSET_ASSERT(fclDartsMainState, aimSpin, 968);
 OFFSET_ASSERT(fclDartsMainState, unk3cc, 972);
 OFFSET_ASSERT(fclDartsMainState, aimAngle, 976);
 OFFSET_ASSERT(fclDartsMainState, unk3d4, 980);
+OFFSET_ASSERT(fclDartsMainState, slotStates, 3588);
 OFFSET_ASSERT(fclDartsMainState, flags, 3812);
 OFFSET_ASSERT(fclDartsMainState, isInit, 3814);
 OFFSET_ASSERT(fclDartsMainState, unkee7, 3815);
@@ -308,6 +318,8 @@ OFFSET_ASSERT(fclDartsMainState, aimScreenY, 3928);
 OFFSET_ASSERT(fclDartsMainState, unkf5c, 3932);
 OFFSET_ASSERT(fclDartsMainState, throwTimer, 3936);
 OFFSET_ASSERT(fclDartsMainState, unkf64, 3940);
+OFFSET_ASSERT(fclDartsMainState, playerTimer, 3960);
+OFFSET_ASSERT(fclDartsMainState, unk10d4, 4308);
 OFFSET_ASSERT(fclDartsMainState, isDemo, 4309);
 OFFSET_ASSERT(fclDartsMainState, unk10d6, 4310);
 OFFSET_ASSERT(fclDartsMainState, hudState, 4311);
@@ -344,10 +356,12 @@ OFFSET_ASSERT(fclDartsMainState, aimX, 7264);
 OFFSET_ASSERT(fclDartsMainState, aimY, 7268);
 OFFSET_ASSERT(fclDartsMainState, aimTimer, 7272);
 OFFSET_ASSERT(fclDartsMainState, unk1c6c, 7276);
+OFFSET_ASSERT(fclDartsMainState, comboTimer, 7284);
 OFFSET_ASSERT(fclDartsMainState, dartsLeft, 7320);
 OFFSET_ASSERT(fclDartsMainState, unk1c9c, 7324);
 OFFSET_ASSERT(fclDartsMainState, idleTime, 7344);
 OFFSET_ASSERT(fclDartsMainState, unk1cb4, 7348);
+OFFSET_ASSERT(fclDartsMainState, hitFlags, 7349);
 OFFSET_ASSERT(fclDartsMainState, curSegId, 7356);
 OFFSET_ASSERT(fclDartsMainState, unk1cc0, 7360);
 OFFSET_ASSERT(fclDartsMainState, throwCount, 7368);
@@ -515,7 +529,9 @@ typedef struct fclDartsMain_tag
     f32 basePosY; ///< 0x3C8
     u8 unk3cc[4]; ///< 0x3CC
     f32 angle; ///< 0x3D0
-    u8 unk3d4[1136]; ///< 0x3D4
+    u8 unk3d4[48]; ///< 0x3D4
+    fclDartsBoardSegment boardSegment; ///< 0x404
+    u8 unk424[1056]; ///< 0x424
     f32 sampleXa; ///< 0x844
     f32 sampleYa; ///< 0x848
     f32 sampleXb; ///< 0x84C
@@ -524,7 +540,8 @@ typedef struct fclDartsMain_tag
     f32 sampleYc; ///< 0x858
     f32 sampleXd; ///< 0x85C
     f32 sampleYd; ///< 0x860
-    u8 unk864[1520]; ///< 0x864
+    u8 unk864[1440]; ///< 0x864
+    u8 segFlags[80]; ///< 0xE04
     u8 isActive; ///< 0xE54
     u8 isPolyLast; ///< 0xE55
     u8 unke56[80]; ///< 0xE56
@@ -543,7 +560,11 @@ typedef struct fclDartsMain_tag
     u8 isHitC; ///< 0xEC2
     u8 unkec3[1]; ///< 0xEC3
     f32 ringSize; ///< 0xEC4
-    u8 unkec8[29]; ///< 0xEC8
+    u8 unkec8[8]; ///< 0xEC8
+    utlFloatValue angleA; ///< 0xED0
+    utlFloatValue angleB; ///< 0xED4
+    u8 unked8[12]; ///< 0xED8
+    u8 field_ee4; ///< 0xEE4
     u8 unkee5; ///< 0xEE5
     u8 isEnabled; ///< 0xEE6
     u8 unkee7[1]; ///< 0xEE7
@@ -568,7 +589,8 @@ typedef struct fclDartsMain_tag
     s32 scale; ///< 0x10D0
     u8 unk10d4[12]; ///< 0x10D4
     s32 unk10e0; ///< 0x10E0
-    u8 unk10e4[2248]; ///< 0x10E4
+    u8 unk10e4[32]; ///< 0x10E4
+    u8 rowBuf[2216]; ///< 0x1104
     s32 drawTimer; ///< 0x19AC
     s8 isBusy; ///< 0x19B0
     u8 unk19b1[3]; ///< 0x19B1
@@ -674,7 +696,8 @@ typedef struct fclDartsMain_tag
     f32 unk1c14; ///< 0x1C14
     u8 unk1c18[24]; ///< 0x1C18
     f32 unk1c30; ///< 0x1C30
-    u8 unk1c34[20]; ///< 0x1C34
+    u8 unk1c34[16]; ///< 0x1C34
+    f32 velocity; ///< 0x1C44
     s64 speedLimit; ///< 0x1C48
     s32 damping; ///< 0x1C50
     u8 unk1c54[4]; ///< 0x1C54
@@ -691,7 +714,11 @@ typedef struct fclDartsMain_tag
     s32 selIdx; ///< 0x1CA8
     s32 selPrev; ///< 0x1CAC
     f32 scrollPos; ///< 0x1CB0
-    u8 unk1cb4[8]; ///< 0x1CB4
+    u8 isPending; ///< 0x1CB4
+    u8 unk1cb5[1]; ///< 0x1CB5
+    u8 canStart; ///< 0x1CB6
+    u8 canFinish; ///< 0x1CB7
+    u8 playerDone[4]; ///< 0x1CB8
     s32 unk1cbc; ///< 0x1CBC
     s32 aimRing; ///< 0x1CC0
     s32 aimSub; ///< 0x1CC4
@@ -721,15 +748,15 @@ typedef struct fclDartsMain_tag
     f32 trailYOlder; ///< 0x1D24
     f32 trailXOldest; ///< 0x1D28
     f32 trailYOldest; ///< 0x1D2C
-    u8 unk1d30[4]; ///< 0x1D30
+    f32 trailXNow; ///< 0x1D30
     f32 trailYStart; ///< 0x1D34
-    u8 unk1d38[4]; ///< 0x1D38
+    f32 trailXNext; ///< 0x1D38
     f32 trailXStart; ///< 0x1D3C
-    u8 unk1d40[4]; ///< 0x1D40
+    f32 trailXThen; ///< 0x1D40
     f32 trailYEnd; ///< 0x1D44
-    u8 unk1d48[4]; ///< 0x1D48
+    f32 trailXPast; ///< 0x1D48
     f32 trailXEnd; ///< 0x1D4C
-    u8 unk1d50[4]; ///< 0x1D50
+    f32 trailXRoot; ///< 0x1D50
     f32 trailYRoot; ///< 0x1D54
     f32 anchorX; ///< 0x1D58
     f32 anchorY; ///< 0x1D5C
@@ -898,6 +925,8 @@ OFFSET_ASSERT(fclDartsMain, basePosY, 968);
 OFFSET_ASSERT(fclDartsMain, unk3cc, 972);
 OFFSET_ASSERT(fclDartsMain, angle, 976);
 OFFSET_ASSERT(fclDartsMain, unk3d4, 980);
+OFFSET_ASSERT(fclDartsMain, boardSegment, 1028);
+OFFSET_ASSERT(fclDartsMain, unk424, 1060);
 OFFSET_ASSERT(fclDartsMain, sampleXa, 2116);
 OFFSET_ASSERT(fclDartsMain, sampleYa, 2120);
 OFFSET_ASSERT(fclDartsMain, sampleXb, 2124);
@@ -907,6 +936,7 @@ OFFSET_ASSERT(fclDartsMain, sampleYc, 2136);
 OFFSET_ASSERT(fclDartsMain, sampleXd, 2140);
 OFFSET_ASSERT(fclDartsMain, sampleYd, 2144);
 OFFSET_ASSERT(fclDartsMain, unk864, 2148);
+OFFSET_ASSERT(fclDartsMain, segFlags, 3588);
 OFFSET_ASSERT(fclDartsMain, isActive, 3668);
 OFFSET_ASSERT(fclDartsMain, isPolyLast, 3669);
 OFFSET_ASSERT(fclDartsMain, unke56, 3670);
@@ -926,6 +956,10 @@ OFFSET_ASSERT(fclDartsMain, isHitC, 3778);
 OFFSET_ASSERT(fclDartsMain, unkec3, 3779);
 OFFSET_ASSERT(fclDartsMain, ringSize, 3780);
 OFFSET_ASSERT(fclDartsMain, unkec8, 3784);
+OFFSET_ASSERT(fclDartsMain, angleA, 3792);
+OFFSET_ASSERT(fclDartsMain, angleB, 3796);
+OFFSET_ASSERT(fclDartsMain, unked8, 3800);
+OFFSET_ASSERT(fclDartsMain, field_ee4, 3812);
 OFFSET_ASSERT(fclDartsMain, unkee5, 3813);
 OFFSET_ASSERT(fclDartsMain, isEnabled, 3814);
 OFFSET_ASSERT(fclDartsMain, unkee7, 3815);
@@ -951,6 +985,7 @@ OFFSET_ASSERT(fclDartsMain, scale, 4304);
 OFFSET_ASSERT(fclDartsMain, unk10d4, 4308);
 OFFSET_ASSERT(fclDartsMain, unk10e0, 4320);
 OFFSET_ASSERT(fclDartsMain, unk10e4, 4324);
+OFFSET_ASSERT(fclDartsMain, rowBuf, 4356);
 OFFSET_ASSERT(fclDartsMain, drawTimer, 6572);
 OFFSET_ASSERT(fclDartsMain, isBusy, 6576);
 OFFSET_ASSERT(fclDartsMain, unk19b1, 6577);
@@ -1057,6 +1092,7 @@ OFFSET_ASSERT(fclDartsMain, unk1c14, 7188);
 OFFSET_ASSERT(fclDartsMain, unk1c18, 7192);
 OFFSET_ASSERT(fclDartsMain, unk1c30, 7216);
 OFFSET_ASSERT(fclDartsMain, unk1c34, 7220);
+OFFSET_ASSERT(fclDartsMain, velocity, 7236);
 OFFSET_ASSERT(fclDartsMain, speedLimit, 7240);
 OFFSET_ASSERT(fclDartsMain, damping, 7248);
 OFFSET_ASSERT(fclDartsMain, unk1c54, 7252);
@@ -1073,7 +1109,11 @@ OFFSET_ASSERT(fclDartsMain, unk1ca4, 7332);
 OFFSET_ASSERT(fclDartsMain, selIdx, 7336);
 OFFSET_ASSERT(fclDartsMain, selPrev, 7340);
 OFFSET_ASSERT(fclDartsMain, scrollPos, 7344);
-OFFSET_ASSERT(fclDartsMain, unk1cb4, 7348);
+OFFSET_ASSERT(fclDartsMain, isPending, 7348);
+OFFSET_ASSERT(fclDartsMain, unk1cb5, 7349);
+OFFSET_ASSERT(fclDartsMain, canStart, 7350);
+OFFSET_ASSERT(fclDartsMain, canFinish, 7351);
+OFFSET_ASSERT(fclDartsMain, playerDone, 7352);
 OFFSET_ASSERT(fclDartsMain, unk1cbc, 7356);
 OFFSET_ASSERT(fclDartsMain, aimRing, 7360);
 OFFSET_ASSERT(fclDartsMain, aimSub, 7364);
@@ -1103,15 +1143,15 @@ OFFSET_ASSERT(fclDartsMain, trailXOlder, 7456);
 OFFSET_ASSERT(fclDartsMain, trailYOlder, 7460);
 OFFSET_ASSERT(fclDartsMain, trailXOldest, 7464);
 OFFSET_ASSERT(fclDartsMain, trailYOldest, 7468);
-OFFSET_ASSERT(fclDartsMain, unk1d30, 7472);
+OFFSET_ASSERT(fclDartsMain, trailXNow, 7472);
 OFFSET_ASSERT(fclDartsMain, trailYStart, 7476);
-OFFSET_ASSERT(fclDartsMain, unk1d38, 7480);
+OFFSET_ASSERT(fclDartsMain, trailXNext, 7480);
 OFFSET_ASSERT(fclDartsMain, trailXStart, 7484);
-OFFSET_ASSERT(fclDartsMain, unk1d40, 7488);
+OFFSET_ASSERT(fclDartsMain, trailXThen, 7488);
 OFFSET_ASSERT(fclDartsMain, trailYEnd, 7492);
-OFFSET_ASSERT(fclDartsMain, unk1d48, 7496);
+OFFSET_ASSERT(fclDartsMain, trailXPast, 7496);
 OFFSET_ASSERT(fclDartsMain, trailXEnd, 7500);
-OFFSET_ASSERT(fclDartsMain, unk1d50, 7504);
+OFFSET_ASSERT(fclDartsMain, trailXRoot, 7504);
 OFFSET_ASSERT(fclDartsMain, trailYRoot, 7508);
 OFFSET_ASSERT(fclDartsMain, anchorX, 7512);
 OFFSET_ASSERT(fclDartsMain, anchorY, 7516);
@@ -1203,6 +1243,24 @@ OFFSET_ASSERT(fclDartsMembListContext, pView, 8);
 OFFSET_ASSERT(fclDartsMembListContext, unk10, 16);
 OFFSET_ASSERT(fclDartsMembListContext, pRefObj, 72);
 
+/// Size 0x28.
+typedef struct fclDartsMembListPos_tag
+{
+    f32 offsetX; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    f32 offsetY; ///< 0xC
+    u8 unk10[20]; ///< 0x10
+    u8 col; ///< 0x24
+    u8 unk25[3]; ///< 0x25
+} fclDartsMembListPos;
+SIZE_ASSERT(fclDartsMembListPos, 40);
+OFFSET_ASSERT(fclDartsMembListPos, offsetX, 0);
+OFFSET_ASSERT(fclDartsMembListPos, unk4, 4);
+OFFSET_ASSERT(fclDartsMembListPos, offsetY, 12);
+OFFSET_ASSERT(fclDartsMembListPos, unk10, 16);
+OFFSET_ASSERT(fclDartsMembListPos, col, 36);
+OFFSET_ASSERT(fclDartsMembListPos, unk25, 37);
+
 /// Size 0x938.
 typedef struct fclDartsMembListDrawParam_tag
 {
@@ -1218,7 +1276,10 @@ typedef struct fclDartsMembListDrawParam_tag
     u8 unk14[4]; ///< 0x14
     f32 fade; ///< 0x18
     _C3AD596546F8B2B617B3DDAC6587CCD2 fadeVal; ///< 0x1C
-    u8 unk20[2320]; ///< 0x20
+    cmpDrawQuadParamSet particleParam; ///< 0x20
+    u8 unkb8[968]; ///< 0xB8
+    fclDartsMembListPos membListPos; ///< 0x480
+    u8 unk4a8[1160]; ///< 0x4A8
     s64 pColor; ///< 0x930
 } fclDartsMembListDrawParam;
 SIZE_ASSERT(fclDartsMembListDrawParam, 2360);
@@ -1234,7 +1295,10 @@ OFFSET_ASSERT(fclDartsMembListDrawParam, cellY, 18);
 OFFSET_ASSERT(fclDartsMembListDrawParam, unk14, 20);
 OFFSET_ASSERT(fclDartsMembListDrawParam, fade, 24);
 OFFSET_ASSERT(fclDartsMembListDrawParam, fadeVal, 28);
-OFFSET_ASSERT(fclDartsMembListDrawParam, unk20, 32);
+OFFSET_ASSERT(fclDartsMembListDrawParam, particleParam, 32);
+OFFSET_ASSERT(fclDartsMembListDrawParam, unkb8, 184);
+OFFSET_ASSERT(fclDartsMembListDrawParam, membListPos, 1152);
+OFFSET_ASSERT(fclDartsMembListDrawParam, unk4a8, 1192);
 OFFSET_ASSERT(fclDartsMembListDrawParam, pColor, 2352);
 
 /// Size 0x938.
@@ -1254,7 +1318,9 @@ typedef struct fclDartsMembListState_tag
     f32 unk1c; ///< 0x1C
     u8 unk20[204]; ///< 0x20
     s32 layoutIdx; ///< 0xEC
-    u8 unkf0[2112]; ///< 0xF0
+    u8 unkf0[148]; ///< 0xF0
+    f32 scrollPos; ///< 0x184
+    u8 unk188[1960]; ///< 0x188
     s64 unk930; ///< 0x930
 } fclDartsMembListState;
 SIZE_ASSERT(fclDartsMembListState, 2360);
@@ -1273,6 +1339,8 @@ OFFSET_ASSERT(fclDartsMembListState, unk1c, 28);
 OFFSET_ASSERT(fclDartsMembListState, unk20, 32);
 OFFSET_ASSERT(fclDartsMembListState, layoutIdx, 236);
 OFFSET_ASSERT(fclDartsMembListState, unkf0, 240);
+OFFSET_ASSERT(fclDartsMembListState, scrollPos, 388);
+OFFSET_ASSERT(fclDartsMembListState, unk188, 392);
 OFFSET_ASSERT(fclDartsMembListState, unk930, 2352);
 
 /// Size 0x18.
@@ -1614,7 +1682,8 @@ typedef struct shdDartsCameraWork_tag
     u8 hasShake; ///< 0xEC0
     u8 hasZoom; ///< 0xEC1
     u8 hasRoll; ///< 0xEC2
-    u8 unkec3[35]; ///< 0xEC3
+    u8 unkec3[5]; ///< 0xEC3
+    u8 flags[30]; ///< 0xEC8
     u8 isLocked; ///< 0xEE6
     u8 unkee7[5]; ///< 0xEE7
     s32 frame; ///< 0xEEC
@@ -1688,6 +1757,7 @@ OFFSET_ASSERT(shdDartsCameraWork, hasShake, 3776);
 OFFSET_ASSERT(shdDartsCameraWork, hasZoom, 3777);
 OFFSET_ASSERT(shdDartsCameraWork, hasRoll, 3778);
 OFFSET_ASSERT(shdDartsCameraWork, unkec3, 3779);
+OFFSET_ASSERT(shdDartsCameraWork, flags, 3784);
 OFFSET_ASSERT(shdDartsCameraWork, isLocked, 3814);
 OFFSET_ASSERT(shdDartsCameraWork, unkee7, 3815);
 OFFSET_ASSERT(shdDartsCameraWork, frame, 3820);
@@ -1739,20 +1809,22 @@ OFFSET_ASSERT(subDartsIrisView, alpha, 20);
 /// Size 0xC.
 typedef struct subDartsMembEffectWork_tag
 {
-    u8 unk0[1]; ///< 0x0
+    u8 value; ///< 0x0
     s8 posX; ///< 0x1
     s8 posY; ///< 0x2
-    u8 unk3[2]; ///< 0x3
+    u8 unk3[1]; ///< 0x3
+    u8 start; ///< 0x4
     s8 kind; ///< 0x5
     s8 level; ///< 0x6
     u8 unk7[1]; ///< 0x7
     s32 count; ///< 0x8
 } subDartsMembEffectWork;
 SIZE_ASSERT(subDartsMembEffectWork, 12);
-OFFSET_ASSERT(subDartsMembEffectWork, unk0, 0);
+OFFSET_ASSERT(subDartsMembEffectWork, value, 0);
 OFFSET_ASSERT(subDartsMembEffectWork, posX, 1);
 OFFSET_ASSERT(subDartsMembEffectWork, posY, 2);
 OFFSET_ASSERT(subDartsMembEffectWork, unk3, 3);
+OFFSET_ASSERT(subDartsMembEffectWork, start, 4);
 OFFSET_ASSERT(subDartsMembEffectWork, kind, 5);
 OFFSET_ASSERT(subDartsMembEffectWork, level, 6);
 OFFSET_ASSERT(subDartsMembEffectWork, unk7, 7);
@@ -1839,31 +1911,31 @@ OFFSET_ASSERT(subDartsModeMenuView, selectedLine, 20);
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 *subDartsRefsSet(u32 **a1, s64 *a1_);
+u32 *subDartsRefsSet(u32 **a1, s64 *a2);
 s64 subDartsInputBind(fclDartsObject *a0);
-s64 subDartsSwitchBind(void *a1, s64 a1_);
+s64 subDartsSwitchBind(void *a1, s64 a2);
 s64 subDartsObjectInit(fclDartsObject *a0);
-s64 subDartsSwitchListUpdate(void *a1, s64 a1_, s64 a3);
+s64 subDartsSwitchListUpdate(void *a1, s64 a2, s64 a3);
 s64 subDartsViewItemsSet(fclDartsObject *a0, s64 a1, s64 a2);
 void subDartsHandlesRelease(fclDartsHandleList *a0, s32 a1);
 s64 subDartsMainTaskUpdate(gfdTask *a0);
 s64 subDartsRenderTaskDestroy(gfdTask *a0);
 void subDartsStartResrc(appResrcUnit *a0, s64 a1, s32 a2, s32 a3);
 void subDartsStart(appResrcUnit *a0, s32 a1, s32 a2);
-s64 subDartsStartFinished(void);
-s64 subDartsFinishRequest(void);
+s32 subDartsStartFinished(void);
+s32 subDartsFinishRequest(void);
 gfdTask *subDartsPlaySetup(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 gfdTask *subDartsPlayRoundSetup(s32 a0, s32 a1, s32 a2);
 gfdTask *subDartsLoopCountAdd(void);
 gfdTask *subDartsLoopCountGet(void);
-s64 subDartsStateIsDone(void);
+s32 subDartsStateIsDone(void);
 gfdTask *subDartsRoundGet(void);
 void royalBilliardsGetState(s64 a0, s32 a1);
-s64 subDartsCheckBust(void);
+s32 subDartsCheckBust(void);
 gfdTask *subDartsCheckNpcFinish(s32 a1);
 gfdTask *subDartsSetFinishMode(void);
 s64 royalBilliardsGetMode(void);
-s64 royalBilliardsSetMode(s64 a1, s64 a1_);
+s64 royalBilliardsSetMode(s64 a1, s64 a2);
 gfdTask *subDartsGetChallengeHighRank(void);
 s64 subDartsModeMenuDraw(s64 a0, subDartsModeMenuView *a1);
 s64 dartsMainUpdateTask(gfdTask *a0);
@@ -1879,49 +1951,49 @@ void subDartsUpdateHitFlags(fclDartsMain *a0);
 void subDartsCalcDartLanding(fclDartsMain *a0);
 bool subDartsUpdateScoreIntro(fclDartsMain *a0);
 void subDartsUpdateOrbitPos(fclDartsMain *a0, f32 a1, f32 a2, f32 a3);
-s64 subDartsUpdateScoreFade(fclDartsMain *a0, s32 a1);
+s32 subDartsUpdateScoreFade(fclDartsMain *a0, s32 a1);
 s64 subDartsCalcReactionId(fclDartsMain *a0);
 void subDartsInitAnimTable(fclDartsMain *a0);
 void subDartsUpdateScoreRowAlpha(fclDartsMain *a0);
 s64 subDartsShowCommentMessage(fclDartsMain *a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 bool subDartsCheckSegmentHit(fclDartsBoardSegment *a0, fclBgRingPos *a1);
 s64 subDartsDrawPolygon(fclDartsPolygonParts *a0, s32 a1, s32 a2);
-s64 subDartsDrawTargetCell(fclDartsMain *a0, f32 *a1, s32 a2, s32 a3);
+s32 subDartsDrawTargetCell(fclDartsMain *a0, f32 *a1, s32 a2, s32 a3);
 s64 subDartsSetRenderState(void);
 void subDartsDrawFrameShape(f32 a0, f32 a1, s32 a2, u8 a3);
-void subDartsDrawRing(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
-s64 subDartsDrawCircleOutline(s64 a1, s64 a1_, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
-void subDartsDrawRect(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+void subDartsDrawRing(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+s64 subDartsDrawCircleOutline(s64 a1, s64 a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
+void subDartsDrawRect(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 u32 *fldDartsMembListInitInput(fldDartsMembListInput *a0, subDartsMembPickState *a1);
 s64 subDartsMembListCreateBinding(fclDartsMembListContext *a0, s64 a1, s64 a3);
 s64 subDartsMembListUpdateTask(gfdTask *a0);
 s64 subDartsAddMembTaskDestroy(gfdTask *a0);
 void subDartsMembListStart(u64 a0, s32 a1);
-s64 subDartsMembListGetResult(void);
+s32 subDartsMembListGetResult(void);
 void subDartsAddMembStart(s64 a0);
 s64 subDartsAddMembTaskUpdate(gfdTask *a1);
 s64 subDartsAddMembTaskFreeWork(void);
-s64 subDartsGetPlayerId(s64 a1);
+s32 subDartsGetPlayerId(s64 a1);
 s64 royalDartsInit(s64 a1);
-s64 royalDartsEnd(void);
+s32 royalDartsEnd(void);
 void subDartsRequestRelease(void);
 s64 royalDartsUpdate(gfdTask *a1);
 void subDartsMembListDrawParamUpdate(subDartsMembListDrawParam_t *a0);
 s64 subDartsMembListDraw(s64 a0, fclDartsMembListDrawParam *a1);
-s64 subDartsMembEffectUpdate(subDartsMembEffectWork *a0);
+s32 subDartsMembEffectUpdate(subDartsMembEffectWork *a0);
 void subDartsMembListDrawEntries(fclDartsMembListState *a0, s32 a1, f32 a2, f32 a3);
 void subDartsMembListGetLayout(fclDartsMembListState *a0, s32 a1, char a2, fclVintageShopQuadOffset *a3);
 void subDartsMembPickRandom(subDartsMembPickState *a0, s32 a1, u32 a2);
-s64 subDartsMembIsAvailable(s64 a1);
+s32 subDartsMembIsAvailable(s64 a1);
 s64 subDartsWipeStartTaskUpdate(gfdTask *a0);
 s64 subDartsIrisTaskDestroy(gfdTask *a0);
 s64 subDartsIrisTaskUpdate(gfdTask *a1);
 s64 subDartsWorkFree(gfdTask *a0);
 void subDartsWipeStartTaskCreate(s32 a0);
 gfdTask *subDartsWipeSetMode(s32 a0);
-s64 subDartsWipeFinished(void);
+s32 subDartsWipeFinished(void);
 gfdTask *subDartsWipeRequestEnd(void);
-s64 subDartsWipeIsFinished(void);
+s32 subDartsWipeIsFinished(void);
 s64 subDartsIrisDraw(s64 a0, subDartsIrisView *a1);
 s64 subTableInit(fldTableSet *a0);
 s64 sndPtrSetClear(sndPtrTableWork *pWork);

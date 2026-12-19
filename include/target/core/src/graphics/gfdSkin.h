@@ -30,7 +30,7 @@ OFFSET_ASSERT(gfdSkin, pBuffer, 0);
 extern "C" {
 #endif
 gfdSkin *gfdSkinCreate(s32 numVertices, u32 fvf);
-void gfdSkinTransferImData(void **a1, s32 a1_, s32 a3, s64 a4, u8 *a5);
+void gfdSkinTransferImData(void **a1, s32 a2, s32 a3, s64 a4, u8 *a5);
 void gfdSkinRelease(gfdSkin *pSkin);
 gfdSkinBoneObject *gfdSkinBoneObjectCreate(s32 a0);
 void gfdSkinBoneObjectRelease(gfdSkinBoneObject *pSkinBoneObj);

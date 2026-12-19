@@ -6,10 +6,10 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldProcFadeIsDone(void);
+s32 fldProcFadeIsDone(void);
 void fldProcWantedPointSetStart(void);
-s64 fldProcWantedPointGetNone(void);
-s64 fldProcWantedPointGetDefault(void);
+s32 fldProcWantedPointGetNone(void);
+s32 fldProcWantedPointGetDefault(void);
 void fldProcWantedPointAddStub(void);
 void fldProcWantedPointSetEnd(void);
 #ifdef __cplusplus

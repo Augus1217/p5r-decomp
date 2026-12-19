@@ -11,12 +11,12 @@ class NexNatTraverser
 public:
     s64 m_pVtable; ///< 0x0
     u8 m_unk8[16]; ///< 0x8
-    s64 m_pProtocol; ///< 0x18
+    nn::pia::nex::NatTraversalTimeList *m_pProtocol; ///< 0x18
     u8 m_unk20[568]; ///< 0x20
     s64 m_pHandler; ///< 0x258
 
     ~NexNatTraverser();
-    static s64 Startup(nn::pia::nex::NatTraverser *a0, nn::pia::common::AsyncContext *a1, char a2, unsigned short a3, unsigned short a4, unsigned short a5, nn::pia::common::InetAddress *a6);
+    static s64 Startup(nn::pia::nex::NatTraverser *a0, nn::pia::common::AsyncContext *a1, char a2, u16 a3, u16 a4, u16 a5, nn::pia::common::InetAddress *a6);
     s64 Cleanup();
     nn::pia::Result StartupNatTraversal();
     s64 ReportNatProperties();

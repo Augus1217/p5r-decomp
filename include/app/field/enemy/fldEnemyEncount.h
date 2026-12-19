@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/field/fldFSM.h"
 #include "app/field/fldMisc.h"
 
 /// Size 0x190.
@@ -197,7 +198,8 @@ typedef struct fldEnemyEncountBattleSync_tag
     f32 scaleW; ///< 0x16C
     u8 unk170[144]; ///< 0x170
     s64 pUnit; ///< 0x200
-    u8 unk208[2]; ///< 0x208
+    u8 syncFlags; ///< 0x208
+    u8 unk209[1]; ///< 0x209
     s16 state; ///< 0x20A
     u8 unk20c[8]; ///< 0x20C
     f32 stateTime; ///< 0x214
@@ -241,7 +243,8 @@ OFFSET_ASSERT(fldEnemyEncountBattleSync, scaleZ, 360);
 OFFSET_ASSERT(fldEnemyEncountBattleSync, scaleW, 364);
 OFFSET_ASSERT(fldEnemyEncountBattleSync, unk170, 368);
 OFFSET_ASSERT(fldEnemyEncountBattleSync, pUnit, 512);
-OFFSET_ASSERT(fldEnemyEncountBattleSync, unk208, 520);
+OFFSET_ASSERT(fldEnemyEncountBattleSync, syncFlags, 520);
+OFFSET_ASSERT(fldEnemyEncountBattleSync, unk209, 521);
 OFFSET_ASSERT(fldEnemyEncountBattleSync, state, 522);
 OFFSET_ASSERT(fldEnemyEncountBattleSync, unk20c, 524);
 OFFSET_ASSERT(fldEnemyEncountBattleSync, stateTime, 532);
@@ -1042,13 +1045,17 @@ typedef struct fldEnemyEntry_tag
 {
     u8 unk0[1533]; ///< 0x0
     u8 flags; ///< 0x5FD
-    u8 unk5fe[154]; ///< 0x5FE
+    u8 unk5fe[58]; ///< 0x5FE
+    fldFSM_t fsm; ///< 0x638
+    u8 unk668[48]; ///< 0x668
     s64 paramPtr; ///< 0x698
 } fldEnemyEntry;
 SIZE_ASSERT(fldEnemyEntry, 1696);
 OFFSET_ASSERT(fldEnemyEntry, unk0, 0);
 OFFSET_ASSERT(fldEnemyEntry, flags, 1533);
 OFFSET_ASSERT(fldEnemyEntry, unk5fe, 1534);
+OFFSET_ASSERT(fldEnemyEntry, fsm, 1592);
+OFFSET_ASSERT(fldEnemyEntry, unk668, 1640);
 OFFSET_ASSERT(fldEnemyEntry, paramPtr, 1688);
 
 /// Size 0x10A8.
@@ -1161,7 +1168,7 @@ void loadEPL(fldEmyEncWork_t *pWork, s32 type, gfdTask *parent);
 s64 fldEnemyEncountUpdateCount(fldMainWork_t *a0);
 void fldEnemyEncountBlurUpdatePanel(fldEnemyEncountBlur *a0);
 s64 fldEmyFootStepCreate(gfdTask *a1);
-s64 fldEnemySoundUpdate(gfdTask *a1, f32 a1_);
+s64 fldEnemySoundUpdate(gfdTask *a1, f32 a2);
 s64 fldEmyFootStepShutdown(gfdTask *a0);
 s64 fldLocalSetUnitSnd(gfdTask *result, char a1);
 s64 fldEnemyGetSoundId(u64 **unit);

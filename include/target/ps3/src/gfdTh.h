@@ -163,12 +163,14 @@ OFFSET_ASSERT(gfdThJobMatrixOut, m33, 60);
 /// Size 0x20.
 typedef struct gfdThJobParam_tag
 {
-    u8 unk0[16]; ///< 0x0
+    void *pJob; ///< 0x0
+    u8 unk8[8]; ///< 0x8
     gfdThJobListArg *pListArg; ///< 0x10
     gfdThJobTailArg *pTailArg; ///< 0x18
 } gfdThJobParam;
 SIZE_ASSERT(gfdThJobParam, 32);
-OFFSET_ASSERT(gfdThJobParam, unk0, 0);
+OFFSET_ASSERT(gfdThJobParam, pJob, 0);
+OFFSET_ASSERT(gfdThJobParam, unk8, 8);
 OFFSET_ASSERT(gfdThJobParam, pListArg, 16);
 OFFSET_ASSERT(gfdThJobParam, pTailArg, 24);
 
@@ -208,7 +210,7 @@ s64 *gfdThJobEPLPolygonTrackGeometryUpdate_0(gfdThJobPolygonArgs *a0);
 s64 *gfdThJobEPLPolygonGlitterGeometryUpdate(gfdThJobPolygonArgs *a0);
 s64 gfdThJobEPLDirectionalParticleCreateJobData(void);
 void gfdThJobEPLDirectionalParticleReleaseJobData(void);
-s64 gfdThJobEPLCurveSampleRandom(gfdCurve4 *a0, s32 a1, s32 a2, f32 a3, f32 a4);
+s32 gfdThJobEPLCurveSampleRandom(gfdCurve4 *a0, s32 a1, s32 a2, f32 a3, f32 a4);
 void gfdThJobMatrixMultiply(gfdThJobMatrixIn *a0, gfdThJobMatrixIn *a1, gfdThJobMatrixOut *a2);
 void gfdThJobEPLParticleUpdateSetup(gfdEPLParticleUpdateSetup *a0, gfdEPLParticle *pParticle);
 s64 *gfdThJobEPLPolygonThunderGeometryUpdate(gfdEplJobArgs *a0);
@@ -216,7 +218,7 @@ s64 *gfdThJobEPLPolygonCircleGeometryUpdate(gfdEplJobArgs *a0);
 s64 *gfdThJobEPLPolygonFlashGeometryUpdate(gfdEplJobArgs *a0);
 s64 gfdEPLParticleCreateNull(void);
 void gfdEPLParticleReleaseNull(void);
-s64 gfdThJobEPLCurveSample(gfdCurve4 *a0, s32 a1, s32 a2, f32 a3, f32 a4);
+s32 gfdThJobEPLCurveSample(gfdCurve4 *a0, s32 a1, s32 a2, f32 a3, f32 a4);
 void gfdThJobMatrixMultiplyEPL(gfdEplMatrixIn *a0, gfdEplMatrixIn *a1, gfdEplMatrixOut *a2);
 void gfdThJobEPLPolygonBoardBehaviorUpdateSetup(gfdJob *pJob, gfdEPLPolygonBoard *pPolyBoard, f32 deltaTime);
 #ifdef __cplusplus

@@ -14,7 +14,7 @@ public:
     virtual s64 CopyTo(appDeviceParam *a0);
     virtual void Reset();
     virtual s64 Destroy();
-    virtual s64 Dispatch(unsigned long *a0);
+    virtual s64 Dispatch(u64 *a0);
 };
 SIZE_ASSERT(appDeviceBackup, 24);
 OFFSET_ASSERT(appDeviceBackup, m_pCallback, 8);
@@ -42,12 +42,12 @@ public:
     virtual s64 SaveDataPackCheckRead();
     virtual s64 SaveDataPackCheckWritten();
     virtual s64 ObjectReset();
-    appDeviceRoot(long a0);
+    appDeviceRoot(s64 a0);
 };
 SIZE_ASSERT(appDeviceRoot, 8);
 
 extern "C" {
-s64 appDeviceLoadHandlerRunB(s64 a0, appSaveReadState *a1);
+s32 appDeviceLoadHandlerRunB(s64 a0, appSaveReadState *a1);
 s64 appDeviceLoadBlockCopyFixup(appDeviceLoadTargetFixupRef *a0, u32 *a1);
 void appDeviceNop(s64 a0);
 }

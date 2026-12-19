@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlPackage_types.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { 
 /// Size 0x70.
@@ -21,20 +21,20 @@ public:
 
     virtual ~InfoSupport();
     s64 UpdateTaskList(btlGuiChallengePackage *a0);
-    s64 RequestMessage(unsigned int a0, unsigned int a1, unsigned int a2, float a3, char a4, unsigned short a5);
-    s64 Cancel(btl::InfoSupport::Type a0, unsigned short a1);
+    s64 RequestMessage(u32 a0, u32 a1, u32 a2, f32 a3, char a4, u16 a5);
+    s64 Cancel(btl::InfoSupport::Type a0, u16 a1);
     void StopMessage();
     char IsEmptyTask() const;
     u32 GetCurrentMessageNo() const;
-    void UpdateTask(btl::Package *pkg, float delayTime);
+    void UpdateTask(btl::Package *pkg, f32 delayTime);
     void UpdateTurn(btl::Package *pkg);
     void PushMsg();
     void PushMsgFlagged();
-    void FindMsg(btlSupportMsgCtx *ctx, short a1);
+    void FindMsg(btlSupportMsgCtx *ctx, s16 a1);
     s64 GetRate();
     s64 CheckParty(btlSupportCheckCtx *a0);
     s64 CheckPartyMember(btlSupportCheckCtx *a0);
-    s64 CheckChance(btlSupportCheckCtx *a0, unsigned short a1);
+    s64 CheckChance(btlSupportCheckCtx *a0, u16 a1);
     s64 SelectTarget(btlSupportSelectCtx *a0, btl::action::Participate *a3);
     s64 SelectEncount(btlSupportSelectCtx *a0, btl::action::Participate *a3);
     s64 SelectRandomFire(btlSupportSelectCtx *a0, btl::action::Participate *a3);

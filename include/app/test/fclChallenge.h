@@ -2,6 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
+#include "app/camp/cmpUi.h"
+#include "app/data/datPersona.h"
 
 /// Size 0xC70.
 typedef struct appResrcFieldMngObjs_tag
@@ -496,11 +499,11 @@ typedef struct fclChallengeSelState_tag
     s64 pAnimEntryLast; ///< 0x60
     s64 pStampAnim; ///< 0x68
     s64 pAnimEntryAux; ///< 0x70
-    u8 unk78[24]; ///< 0x78
+    cmpUiAnimObjectState *pObjStateSel[3]; ///< 0x78
     s64 pAnimEntryAlt; ///< 0x90
-    u8 unk98[40]; ///< 0x98
+    cmpPanelSearchObjAnimEntry *pPanelRow[5]; ///< 0x98
     s64 pAnimEntryTail; ///< 0xC0
-    u8 unkc8[80]; ///< 0xC8
+    cmpPanelSearchObjAnimEntry *pPanelCol[10]; ///< 0xC8
     s64 pFadeTimer; ///< 0x118
     s64 pObjStateAlt; ///< 0x120
     s64 pObjStateTail; ///< 0x128
@@ -561,7 +564,12 @@ typedef struct fclChallengeSelState_tag
     u8 unk58c[184]; ///< 0x58C
     f32 blendValue; ///< 0x644
     f32 blendTarget; ///< 0x648
-    u8 unk64c[260]; ///< 0x64C
+    gfdCommonVec2 drawOffset; ///< 0x64C
+    u8 unk654[24]; ///< 0x654
+    gfdCommonVec2 drawOffsetSel; ///< 0x66C
+    u8 unk674[24]; ///< 0x674
+    cmpParticleParam particleParams; ///< 0x68C
+    u8 unk748[8]; ///< 0x748
     s32 requestId; ///< 0x750
     u8 unk754[4]; ///< 0x754
 } fclChallengeSelState;
@@ -586,11 +594,11 @@ OFFSET_ASSERT(fclChallengeSelState, pObjStateLast, 88);
 OFFSET_ASSERT(fclChallengeSelState, pAnimEntryLast, 96);
 OFFSET_ASSERT(fclChallengeSelState, pStampAnim, 104);
 OFFSET_ASSERT(fclChallengeSelState, pAnimEntryAux, 112);
-OFFSET_ASSERT(fclChallengeSelState, unk78, 120);
+OFFSET_ASSERT(fclChallengeSelState, pObjStateSel, 120);
 OFFSET_ASSERT(fclChallengeSelState, pAnimEntryAlt, 144);
-OFFSET_ASSERT(fclChallengeSelState, unk98, 152);
+OFFSET_ASSERT(fclChallengeSelState, pPanelRow, 152);
 OFFSET_ASSERT(fclChallengeSelState, pAnimEntryTail, 192);
-OFFSET_ASSERT(fclChallengeSelState, unkc8, 200);
+OFFSET_ASSERT(fclChallengeSelState, pPanelCol, 200);
 OFFSET_ASSERT(fclChallengeSelState, pFadeTimer, 280);
 OFFSET_ASSERT(fclChallengeSelState, pObjStateAlt, 288);
 OFFSET_ASSERT(fclChallengeSelState, pObjStateTail, 296);
@@ -651,7 +659,12 @@ OFFSET_ASSERT(fclChallengeSelState, particleParam, 1416);
 OFFSET_ASSERT(fclChallengeSelState, unk58c, 1420);
 OFFSET_ASSERT(fclChallengeSelState, blendValue, 1604);
 OFFSET_ASSERT(fclChallengeSelState, blendTarget, 1608);
-OFFSET_ASSERT(fclChallengeSelState, unk64c, 1612);
+OFFSET_ASSERT(fclChallengeSelState, drawOffset, 1612);
+OFFSET_ASSERT(fclChallengeSelState, unk654, 1620);
+OFFSET_ASSERT(fclChallengeSelState, drawOffsetSel, 1644);
+OFFSET_ASSERT(fclChallengeSelState, unk674, 1652);
+OFFSET_ASSERT(fclChallengeSelState, particleParams, 1676);
+OFFSET_ASSERT(fclChallengeSelState, unk748, 1864);
 OFFSET_ASSERT(fclChallengeSelState, requestId, 1872);
 OFFSET_ASSERT(fclChallengeSelState, unk754, 1876);
 
@@ -705,18 +718,20 @@ typedef struct fclChallengeSelWork_tag
     s16 scrollDir; ///< 0x336
     u8 unk338[16]; ///< 0x338
     s64 pTask; ///< 0x348
-    u8 unk350[48]; ///< 0x350
+    datPersonaWork personaWork; ///< 0x350
     s64 pSwapSeq; ///< 0x380
     s64 pTexture; ///< 0x388
     s16 statusFlags; ///< 0x390
-    u8 unk392[8]; ///< 0x392
+    u8 unk392[6]; ///< 0x392
+    s16 selFlags; ///< 0x398
     s16 focusIndex; ///< 0x39A
     u8 unk39c[4]; ///< 0x39C
     s64 pMenuList; ///< 0x3A0
     s64 pMesh; ///< 0x3A8
     u8 unk3b0[304]; ///< 0x3B0
     s16 rowCount; ///< 0x4E0
-    u8 unk4e2[354]; ///< 0x4E2
+    u8 unk4e2[166]; ///< 0x4E2
+    cmpParticleParam scrollParticle; ///< 0x588
     f32 posX; ///< 0x644
     f32 posY; ///< 0x648
     f32 unk64c; ///< 0x64C
@@ -787,11 +802,12 @@ OFFSET_ASSERT(fclChallengeSelWork, unk218, 536);
 OFFSET_ASSERT(fclChallengeSelWork, scrollDir, 822);
 OFFSET_ASSERT(fclChallengeSelWork, unk338, 824);
 OFFSET_ASSERT(fclChallengeSelWork, pTask, 840);
-OFFSET_ASSERT(fclChallengeSelWork, unk350, 848);
+OFFSET_ASSERT(fclChallengeSelWork, personaWork, 848);
 OFFSET_ASSERT(fclChallengeSelWork, pSwapSeq, 896);
 OFFSET_ASSERT(fclChallengeSelWork, pTexture, 904);
 OFFSET_ASSERT(fclChallengeSelWork, statusFlags, 912);
 OFFSET_ASSERT(fclChallengeSelWork, unk392, 914);
+OFFSET_ASSERT(fclChallengeSelWork, selFlags, 920);
 OFFSET_ASSERT(fclChallengeSelWork, focusIndex, 922);
 OFFSET_ASSERT(fclChallengeSelWork, unk39c, 924);
 OFFSET_ASSERT(fclChallengeSelWork, pMenuList, 928);
@@ -799,6 +815,7 @@ OFFSET_ASSERT(fclChallengeSelWork, pMesh, 936);
 OFFSET_ASSERT(fclChallengeSelWork, unk3b0, 944);
 OFFSET_ASSERT(fclChallengeSelWork, rowCount, 1248);
 OFFSET_ASSERT(fclChallengeSelWork, unk4e2, 1250);
+OFFSET_ASSERT(fclChallengeSelWork, scrollParticle, 1416);
 OFFSET_ASSERT(fclChallengeSelWork, posX, 1604);
 OFFSET_ASSERT(fclChallengeSelWork, posY, 1608);
 OFFSET_ASSERT(fclChallengeSelWork, unk64c, 1612);
@@ -1009,11 +1026,11 @@ u32 *fldHelpBindingsRelease(gameImageViewerListenerData *a0);
 u32 *fclChallengeSelCopyBindings(fclChallengeSelBindingList *a0, fclChallengeSelBindingSource *a1);
 void fclChallengeSelSetInputMode(u32 *a0, u32 a1);
 u32 *fclChallengeSelBindLevelInput(fclChallengeSelInputWork *a0);
-s64 fldHelpKeyBindingsCreate(void *a1, s64 a1_);
+s64 fldHelpKeyBindingsCreate(void *a1, s64 a2);
 u32 *fldHelpArrowBindingsCreate(fclChallengeSelInputWork *a0);
 s64 fldHelpSelectViewCreate(fclChallengeSelInputWork *a0);
 void fclChallengeSelCreate(void);
-s64 fclChallengeSelUpdate(gfdTask *a1, f32 a1_);
+s64 fclChallengeSelUpdate(gfdTask *a1, f32 a2);
 s64 cmbChallengeBattleMenuClose(void);
 gfdTask *testMenuShutdown(cmbChallengeBattleMenuBody *a0, char a1);
 s64 fclScript_CALL_CHALLENGE_BTL_SEL(void);
@@ -1026,8 +1043,8 @@ void fclChallengeSelAttachMesh(gfdAnimController *a0, fclChallengeSelMeshSet *a1
 s64 fclChallengeSelHideGeometry(void *a1);
 utlListNodeWork_s *fclChallengeSelShowHeader(fclChallengeSelWork *a0, char a1);
 void fclChallengeSelShowTabPanel(fclChallengeSelWork *a0, char a1);
-void fclChallengeSelShowPanelFade(s64 a1, s64 a1_);
-void fclChallengeSelShowPanelSlide(s64 a1, s64 a1_);
+void fclChallengeSelShowPanelFade(s64 a1, s64 a2);
+void fclChallengeSelShowPanelSlide(s64 a1, s64 a2);
 utlListNodeWork_s *fclChallengeSelHideHeader(fclChallengeSelWork *a0);
 void fclChallengeSelHidePanelSlide(s64 a1);
 void fclChallengeSelHidePanelFade(s64 a1);
@@ -1035,7 +1052,7 @@ void fclChallengeSelHidePanelAlpha(s64 a1);
 utlListNodeWork_s *fclChallengeSelHideStampList(fclChallengeSelWork *a0, s16 a1);
 void fclChallengeSelHideAwardPanels(fclChallengeSelWork *a0, s64 a1);
 utlListNodeWork_s *fclChallengeSelHideRecordPanels(fclChallengeSelWork *a0, s16 a1);
-s64 fclChallengeSelSetRankAnim(s64 a1, s64 a1_);
+s64 fclChallengeSelSetRankAnim(s64 a1, s64 a2);
 utlListNodeWork_s *fclChallengeSelShowRecordPanels(void *a0, s16 a1);
 void fclChallengeSelShowHelpPanel(fclChallengeSelWork *a0);
 void fclChallengeSelSetStampRot(s64 a1);
@@ -1047,16 +1064,16 @@ s64 fclChallengeSelFadeOutPanel(s64 a1);
 f32 khModelSelectAnimGetDuration(fclChallengeSelWork *a0, u16 a1);
 s64 fclChallengeSelInitStampAnim(s64 a1);
 utlListNodeWork_s *fclChallengeSelInitTitleAnim(fclChallengeSelWork *a0);
-void fclChallengeSelSetListAnim(s64 a1, s64 a1_, s64 a3, s64 a4);
-s64 cmpUiAnimItemSetSelected(s64 a1, s64 a1_);
+void fclChallengeSelSetListAnim(s64 a1, s64 a2, s64 a3, s64 a4);
+s64 cmpUiAnimItemSetSelected(s64 a1, s64 a2);
 utlListNodeWork_s *cmpUiAnimGroupFadeOut(cmpUiAnimObjectState **a1);
 void khSetRandomOffsets(fclChallengeSelParticleWork *a0);
-s64 fclChallengeSelChangeSelection(fclChallengeSelWork *a0, u16 a1, u32 a2);
-s64 fclChallengeSelCheckPageInput(fclChallengeSelWork *a0, s16 a1);
+s32 fclChallengeSelChangeSelection(fclChallengeSelWork *a0, u16 a1, u32 a2);
+s32 fclChallengeSelCheckPageInput(fclChallengeSelWork *a0, s16 a1);
 void gfdSceneSyncCameraNode(gfdSceneSyncCameraContext *a0);
 void fldAnimalNodeSyncTransform(gfdMesh *a0, fldUnitAnimalNode *a1);
-s64 fclChallengeSelSetFlickerAnim(s64 a1, s64 a1_);
-s64 fclChallengeSelSetScatterAnim(s64 a1, s64 a1_);
+s64 fclChallengeSelSetFlickerAnim(s64 a1, s64 a2);
+s64 fclChallengeSelSetScatterAnim(s64 a1, s64 a2);
 void fclChallengeSelShowCursorEntry(fclChallengeSelDrawWork *a0, f32 a1, f32 a3);
 void fclChallengeSelDrawRecordRow(fclChallengeSelDrawWork *a0, u32 *a1, long double a2);
 void cmpPanelSearchObjDrawBlend(void *a0, f32 a1, f32 a2, f32 a3, f32 a4);

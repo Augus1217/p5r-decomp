@@ -3,7 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/ai/btlAI.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { namespace ai { 
 /// Size 0x1A8.
@@ -11,21 +11,25 @@ class XlsTable : public btl::AI
 {
 public:
     u8 m_IgnoreTarget; ///< 0x160
-    u8 m_unk161[71]; ///< 0x161
+    u8 m_unk161[55]; ///< 0x161
+    u8 m_IsInitialized; ///< 0x198
+    u8 m_SlotFlags[15]; ///< 0x199
 
     virtual ~XlsTable();
     virtual s64 GetType() const = 0;
     XlsTable();
     void btlAITableStart(btl::Package *pkg);
     btlAIResult *btlAICheckSequence(gfw::SmartPointer<btl::Action> a0, datAIXls_Check_t const*a1);
-    s64 btlAISetTarget(gfw::SmartPointer<btl::Action> a0, unsigned int a1);
-    char btlAICheckConditional(gfw::SmartPointer<btl::Action> a0, unsigned int chara, unsigned int conditional);
-    void btlAISetSkill(gfw::SmartPointer<btl::Action> a0, short actionId);
+    s64 btlAISetTarget(gfw::SmartPointer<btl::Action> a0, u32 a1);
+    char btlAICheckConditional(gfw::SmartPointer<btl::Action> a0, u32 chara, u32 conditional);
+    void btlAISetSkill(gfw::SmartPointer<btl::Action> a0, s16 actionId);
 };
 } }
 SIZE_ASSERT(btl::ai::XlsTable, 424);
 OFFSET_ASSERT(btl::ai::XlsTable, m_IgnoreTarget, 352);
 OFFSET_ASSERT(btl::ai::XlsTable, m_unk161, 353);
+OFFSET_ASSERT(btl::ai::XlsTable, m_IsInitialized, 408);
+OFFSET_ASSERT(btl::ai::XlsTable, m_SlotFlags, 409);
 
 /// Size 0x18.
 typedef struct btlAIActionHandle_tag

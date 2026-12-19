@@ -1,0 +1,9 @@
+#ifndef NEW_H
+#define NEW_H
+
+#include "types.h"
+
+inline void *operator new(u64, void *p) noexcept { return p; }
+inline void *operator new[](u64, void *p) noexcept { return p; }
+
+#endif

@@ -42,7 +42,7 @@ extern "C" {
 void cmmGolfButtonEventStart(s64 a0, s32 a1, s32 a2, s32 a3);
 s64 cmmGolfButtonEventUpdate(gfdTask *a0);
 s64 cmmGolfButtonTaskDestroy(gfdTask *a0);
-s64 cmmGolfButtonEventGetState(void);
+s32 cmmGolfButtonEventGetState(void);
 void cmmGolfButtonEventDraw(s64 a0, cmmGolfButtonDrawWork *a1);
 #ifdef __cplusplus
 }

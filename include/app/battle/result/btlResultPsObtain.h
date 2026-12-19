@@ -104,7 +104,7 @@ extern "C" {
 s64 btlResultPsObtainStart(gfdTask *a0);
 s64 btlResultPSUpdate(gfdTask *id, f32 deltaTime);
 s64 btlResultPSShutdown(gfdTask *a0);
-s64 btlResultPsObtainCheckExist(btlResultPsObtainTask *a0);
+s32 btlResultPsObtainCheckExist(btlResultPsObtainTask *a0);
 void btlResultPS_run_render(s64 a0, btlResultPsRenderArg *a1);
 #ifdef __cplusplus
 }

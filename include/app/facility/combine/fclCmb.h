@@ -64,13 +64,13 @@ extern "C" {
 s64 evtTaskPushEntry(evtTaskCombine *a0, s32 a1, u16 a2);
 bool evtTaskIsEntryFull(evtTaskCombine *a0);
 bool evtTaskIsDone(gfdTask *task);
-s64 evtTaskStartCombineAct(gfdTask *a1, s32 a1_, s32 a3);
+s64 evtTaskStartCombineAct(gfdTask *a1, s32 a2, s32 a3);
 s64(*evtTaskUpdateCombine(gfdTask *a1))(void);
 s64 fclCmbTaskFree(gfdTask *a0);
 s64 fclCmbPrepareStart(s64 id);
 s64 fclCmbPrepareUpdate(gfdTask *a1);
 s64 fclCmbPrepareFree(gfdTask *a0);
-s64 fclCmbTaskGetIndex(fclCmbTaskRef *a0);
+s32 fclCmbTaskGetIndex(fclCmbTaskRef *a0);
 gfdTask *fclCmbTaskGetState(gfdTask *task);
 gfdTask *fclCombineTaskSetReadyFlag(gfdTask *result);
 s64 fclCmbPrepareTaskFind(void);

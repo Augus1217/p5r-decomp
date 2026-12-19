@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 
 /// Size 0x10C.
 typedef struct gfdEPLAngleParam_tag
@@ -169,9 +170,11 @@ typedef struct gfdEPLSpriteFileSave_tag
     u8 unk0[32]; ///< 0x0
     f32 scaleX; ///< 0x20
     f32 scaleY; ///< 0x24
-    u8 unk28[200]; ///< 0x28
+    gfdCurve4 scaleCurve; ///< 0x28
+    gfdCurve4 speedCurve; ///< 0x8C
     f32 speed; ///< 0xF0
-    u8 unkf4[16]; ///< 0xF4
+    gfdRange speedRange; ///< 0xF4
+    gfdRange alphaRange; ///< 0xFC
     f32 alpha; ///< 0x104
     s32 flags; ///< 0x108
 } gfdEPLSpriteFileSave;
@@ -179,9 +182,11 @@ SIZE_ASSERT(gfdEPLSpriteFileSave, 268);
 OFFSET_ASSERT(gfdEPLSpriteFileSave, unk0, 0);
 OFFSET_ASSERT(gfdEPLSpriteFileSave, scaleX, 32);
 OFFSET_ASSERT(gfdEPLSpriteFileSave, scaleY, 36);
-OFFSET_ASSERT(gfdEPLSpriteFileSave, unk28, 40);
+OFFSET_ASSERT(gfdEPLSpriteFileSave, scaleCurve, 40);
+OFFSET_ASSERT(gfdEPLSpriteFileSave, speedCurve, 140);
 OFFSET_ASSERT(gfdEPLSpriteFileSave, speed, 240);
-OFFSET_ASSERT(gfdEPLSpriteFileSave, unkf4, 244);
+OFFSET_ASSERT(gfdEPLSpriteFileSave, speedRange, 244);
+OFFSET_ASSERT(gfdEPLSpriteFileSave, alphaRange, 252);
 OFFSET_ASSERT(gfdEPLSpriteFileSave, alpha, 260);
 OFFSET_ASSERT(gfdEPLSpriteFileSave, flags, 264);
 
@@ -191,7 +196,8 @@ typedef struct gfdEPLSpriteFile_tag
     u8 unk0[32]; ///< 0x0
     s32 scaleX; ///< 0x20
     f32 scaleY; ///< 0x24
-    u8 unk28[200]; ///< 0x28
+    gfdCurve4 scaleCurve; ///< 0x28
+    gfdCurve4 alphaCurve; ///< 0x8C
     f32 speed; ///< 0xF0
     u8 pad_f4[4]; ///< 0xF4
     void *pRange; ///< 0xF8
@@ -204,7 +210,8 @@ SIZE_ASSERT(gfdEPLSpriteFile, 272);
 OFFSET_ASSERT(gfdEPLSpriteFile, unk0, 0);
 OFFSET_ASSERT(gfdEPLSpriteFile, scaleX, 32);
 OFFSET_ASSERT(gfdEPLSpriteFile, scaleY, 36);
-OFFSET_ASSERT(gfdEPLSpriteFile, unk28, 40);
+OFFSET_ASSERT(gfdEPLSpriteFile, scaleCurve, 40);
+OFFSET_ASSERT(gfdEPLSpriteFile, alphaCurve, 140);
 OFFSET_ASSERT(gfdEPLSpriteFile, speed, 240);
 OFFSET_ASSERT(gfdEPLSpriteFile, pRange, 248);
 OFFSET_ASSERT(gfdEPLSpriteFile, unkfc, 256);

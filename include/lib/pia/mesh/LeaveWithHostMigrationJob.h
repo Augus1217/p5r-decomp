@@ -18,13 +18,14 @@ public:
     s64 m_timeoutTick; ///< 0x60
     u8 m_unk68[5]; ///< 0x68
     u8 m_isHost; ///< 0x6D
-    u8 m_unk6e[32]; ///< 0x6E
+    bool m_isSent; ///< 0x6E
+    u8 m_unk6f[31]; ///< 0x6F
     u8 m_isMigrating; ///< 0x8E
     u8 m_unk8f[1]; ///< 0x8F
     s32 m_stationId; ///< 0x90
     u8 m_unk94[4]; ///< 0x94
 
-    static s64 HandleNexError(unsigned long a0, long a1);
+    static s64 HandleNexError(u64 a0, s64 a1);
     s64 Delete();
     static s64 FindNewHostStation();
     ~LeaveWithHostMigrationJob();
@@ -50,7 +51,8 @@ OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_pAsyncContext, 88);
 OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_timeoutTick, 96);
 OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_unk68, 104);
 OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_isHost, 109);
-OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_unk6e, 110);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_isSent, 110);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_unk6f, 111);
 OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_isMigrating, 142);
 OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_unk8f, 143);
 OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_stationId, 144);

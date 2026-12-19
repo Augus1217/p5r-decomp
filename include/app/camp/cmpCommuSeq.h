@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
+#include "app/camp/cmpStateBase.h"
 
 /// Size 0x10.
 typedef struct cmpCommuEntryList_tag
@@ -35,13 +37,15 @@ OFFSET_ASSERT(cmpCommuFade, unk18, 24);
 OFFSET_ASSERT(cmpCommuFade, state, 28);
 
 /// Size 0x1DA.
-typedef struct cmpCommuListCursorWork_tag
+typedef struct PACKED cmpCommuListCursorWork_tag
 {
     u8 unk0[36]; ///< 0x0
     s16 curIdx; ///< 0x24
     s16 scrollOffset; ///< 0x26
     s16 scrollBase; ///< 0x28
-    u8 unk2a[430]; ///< 0x2A
+    u8 unk2a[310]; ///< 0x2A
+    _cmpStateBase_t listState; ///< 0x160
+    u8 unk178[96]; ///< 0x178
     s16 pageIdx; ///< 0x1D8
 } cmpCommuListCursorWork;
 SIZE_ASSERT(cmpCommuListCursorWork, 474);
@@ -50,6 +54,8 @@ OFFSET_ASSERT(cmpCommuListCursorWork, curIdx, 36);
 OFFSET_ASSERT(cmpCommuListCursorWork, scrollOffset, 38);
 OFFSET_ASSERT(cmpCommuListCursorWork, scrollBase, 40);
 OFFSET_ASSERT(cmpCommuListCursorWork, unk2a, 42);
+OFFSET_ASSERT(cmpCommuListCursorWork, listState, 352);
+OFFSET_ASSERT(cmpCommuListCursorWork, unk178, 376);
 OFFSET_ASSERT(cmpCommuListCursorWork, pageIdx, 472);
 
 /// Size 0x30.
@@ -71,9 +77,13 @@ OFFSET_ASSERT(cmpCommuQuestSelAlt, unk2a, 42);
 OFFSET_ASSERT(cmpCommuQuestSelAlt, altIdx, 46);
 
 /// Size 0x1DA.
-typedef struct cmpCommuSeqInput_tag
+typedef struct PACKED cmpCommuSeqInput_tag
 {
-    u8 unk0[36]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    gfdCommonVec2 cursorPos; ///< 0x4
+    u8 unkc[2]; ///< 0xC
+    u16 holdTimer; ///< 0xE
+    u8 unk10[20]; ///< 0x10
     s16 row; ///< 0x24
     s16 cursorX; ///< 0x26
     s16 cursorY; ///< 0x28
@@ -82,6 +92,10 @@ typedef struct cmpCommuSeqInput_tag
 } cmpCommuSeqInput;
 SIZE_ASSERT(cmpCommuSeqInput, 474);
 OFFSET_ASSERT(cmpCommuSeqInput, unk0, 0);
+OFFSET_ASSERT(cmpCommuSeqInput, cursorPos, 4);
+OFFSET_ASSERT(cmpCommuSeqInput, unkc, 12);
+OFFSET_ASSERT(cmpCommuSeqInput, holdTimer, 14);
+OFFSET_ASSERT(cmpCommuSeqInput, unk10, 16);
 OFFSET_ASSERT(cmpCommuSeqInput, row, 36);
 OFFSET_ASSERT(cmpCommuSeqInput, cursorX, 38);
 OFFSET_ASSERT(cmpCommuSeqInput, cursorY, 40);
@@ -615,9 +629,9 @@ extern "C" {
 #endif
 void cmpCommuSortEntriesByFlag(cmpCommuEntryList *a0);
 void cmpCommuSortEntriesByRank(cmpCommuEntryList *a0);
-s32 cmpCommuCompareOrder(s16 *a1, s16 *a1_);
+s32 cmpCommuCompareOrder(s16 *a1, s16 *a2);
 void cmpCommuSetState(cmpCommuState *a0, s32 a1);
-s64 cmpCommuUpdateSeqs(cmpCommuFade *a0);
+s32 cmpCommuUpdateSeqs(cmpCommuFade *a0);
 s64 cmpCommuListSetCursorIndex(cmpCommuListCursorWork *a0, u32 a1, u32 a2);
 s64 cmpCommuUpdateQuestSlotB(cmpCommuQuestSelAlt *a0);
 void cmpSkillListDraw(s64 a0, cmpSkillListDrawState *a1);

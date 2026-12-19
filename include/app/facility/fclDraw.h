@@ -66,8 +66,8 @@ OFFSET_ASSERT(itfMsgFontQueue, unk1c, 28);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fclDrawSprRenderBlend(void *a1, s32 a1_, s32 a3, char a4, char a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14);
-void cmpDrawBlendedSprite(sprWork_s *a1, s32 a1_, s32 a3, char a4, char a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
+void fclDrawSprRenderBlend(void *a1, s32 a2, s32 a3, char a4, char a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14);
+void cmpDrawBlendedSprite(sprWork_s *a1, s32 a2, s32 a3, char a4, char a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
 void fclDrawSprRenderColored(s64 a0, s32 a1, fclDrawSprColor *a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void fclDrawSprRenderColoredFlip(s64 a0, s32 a1, fclDrawSprColor *a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void fclDrawFileDelete(void *pFile);
@@ -76,7 +76,7 @@ s64 itfMsgFontSetPos(f32 a0, f32 a1, s64 a2);
 s64 itfMsgFontSetPosCenter(_FRQ *a0, f32 a1, f32 a2);
 s64 itfMessageGetBacklogCount(itfMesRect *a0, void *a1);
 f32 itfMsgFontGetLineOffset(itfMsgFontQueue *a0);
-s64 itfMsgFontSetSize(s64 a1, s64 a1_);
+s64 itfMsgFontSetSize(s64 a1, s64 a2);
 f32 itfMsgFontGetStrWidth(_FRQ *a1);
 f32 itfMsgFontGetCharWidth(itfMsgFontHandle *a0);
 f32 fclBankManagerGetFontWidth(_FRQ *a0, s64 a1, s32 a2);
@@ -86,7 +86,7 @@ void fclDrawFontDrawEx(f32 x, f32 y, f32 depth, u32 col, f32 rotate, char no, ch
 void fclDrawTextSetJitter(s64 a0, fclDrawTextJitter *a1, long double a2);
 s64 fclDrawFontRotated(s32 a0, char a1, u8 a2, s64 a3, u32 a4, void *a5, f32 a6, f32 a7, long double a8, f32 a9);
 void fclDrawFontDraw_UTF8(long double x, long double y, long double depth, u32 col, char no, char style, char *pStr, s32 flag, u32 data);
-s64 fclDrawFontDrawWidth(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f32 a9, f32 a10, f64 a11, f64 a12);
+s64 fclDrawFontDrawWidth(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f32 a9, f32 a10, f64 a11, f64 a12);
 _FRQ *itfFontDrawScaled(f32 x, f32 y, f32 z, u32 rgba, s32 style, s32 colno, s32 State, s32 id, s32 message);
 #ifdef __cplusplus
 }

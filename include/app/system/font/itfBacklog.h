@@ -2,8 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAction_types.h"
+#include "app/camp/cmpDrawBuffers.h"
 
 /// Size 0x1D8.
 typedef struct itfBacklogAddState_tag
@@ -186,7 +187,7 @@ typedef struct itfBacklogEntryWork_tag
     itfBacklogHeap *pHeap; ///< 0x8
     itfBacklogItemArray *pItemArray; ///< 0x10
     s64 itemCount; ///< 0x18
-    u8 unk20[8]; ///< 0x20
+    s64 itemFlags; ///< 0x20
     itfBacklogAllocator *pAllocator; ///< 0x28
     s64 pRefCounted; ///< 0x30
     s64 pRefSelect; ///< 0x38
@@ -201,7 +202,7 @@ OFFSET_ASSERT(itfBacklogEntryWork, pVtbl, 0);
 OFFSET_ASSERT(itfBacklogEntryWork, pHeap, 8);
 OFFSET_ASSERT(itfBacklogEntryWork, pItemArray, 16);
 OFFSET_ASSERT(itfBacklogEntryWork, itemCount, 24);
-OFFSET_ASSERT(itfBacklogEntryWork, unk20, 32);
+OFFSET_ASSERT(itfBacklogEntryWork, itemFlags, 32);
 OFFSET_ASSERT(itfBacklogEntryWork, pAllocator, 40);
 OFFSET_ASSERT(itfBacklogEntryWork, pRefCounted, 48);
 OFFSET_ASSERT(itfBacklogEntryWork, pRefSelect, 56);
@@ -246,7 +247,9 @@ typedef struct itfBacklogInitLayout_tag
     s32 lineId; ///< 0x4
     s32 lineIdx; ///< 0x8
     s32 lineType; ///< 0xC
-    u8 unk10[408]; ///< 0x10
+    u8 unk10[4]; ///< 0x10
+    u8 lineFlags; ///< 0x14
+    u8 unk15[403]; ///< 0x15
     s32 selectIdx; ///< 0x1A8
     u8 unk1ac[4]; ///< 0x1AC
     s32 lineMax; ///< 0x1B0
@@ -268,6 +271,8 @@ OFFSET_ASSERT(itfBacklogInitLayout, lineId, 4);
 OFFSET_ASSERT(itfBacklogInitLayout, lineIdx, 8);
 OFFSET_ASSERT(itfBacklogInitLayout, lineType, 12);
 OFFSET_ASSERT(itfBacklogInitLayout, unk10, 16);
+OFFSET_ASSERT(itfBacklogInitLayout, lineFlags, 20);
+OFFSET_ASSERT(itfBacklogInitLayout, unk15, 21);
 OFFSET_ASSERT(itfBacklogInitLayout, selectIdx, 424);
 OFFSET_ASSERT(itfBacklogInitLayout, unk1ac, 428);
 OFFSET_ASSERT(itfBacklogInitLayout, lineMax, 432);
@@ -388,7 +393,9 @@ typedef struct itfBacklogListParam_tag
     f32 scrollOffset; ///< 0x40
     u8 unk44[4]; ///< 0x44
     f32 alpha; ///< 0x48
-    u8 unk4c[196]; ///< 0x4C
+    u8 unk4c[8]; ///< 0x4C
+    cmpDrawQuadParamSet drawParam; ///< 0x54
+    u8 unkec[36]; ///< 0xEC
     s16 visFlags; ///< 0x110
     u8 unk112[6]; ///< 0x112
     f32 timer; ///< 0x118
@@ -424,6 +431,8 @@ OFFSET_ASSERT(itfBacklogListParam, scrollOffset, 64);
 OFFSET_ASSERT(itfBacklogListParam, unk44, 68);
 OFFSET_ASSERT(itfBacklogListParam, alpha, 72);
 OFFSET_ASSERT(itfBacklogListParam, unk4c, 76);
+OFFSET_ASSERT(itfBacklogListParam, drawParam, 84);
+OFFSET_ASSERT(itfBacklogListParam, unkec, 236);
 OFFSET_ASSERT(itfBacklogListParam, visFlags, 272);
 OFFSET_ASSERT(itfBacklogListParam, unk112, 274);
 OFFSET_ASSERT(itfBacklogListParam, timer, 280);
@@ -801,12 +810,12 @@ void itfBacklogSetStopFlag(s64 a0);
 s64 itfBacklogTaskUpdate(itfBacklogTask_t *a0, f32 a1);
 void **itfBacklogTaskDestroy(gfdTask *a0);
 s64 itfBacklogDrawList(s64 a0, itfBacklogListParam *a1);
-s64 itfBacklogDrawOutlinePoly(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8, f32 a9, f32 a10);
-s64 itfBacklogSetSpriteCentered(sprWork_s *a1, s32 a1_, u32 a3, u32 a4, f32 a5, f32 a6, f32 a7);
-s64 itfBacklogSetSpriteScaled(sprWork_s *a1, s32 a1_, s32 a3, u32 a4, char a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+s64 itfBacklogDrawOutlinePoly(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8, f32 a9, f32 a10);
+s64 itfBacklogSetSpriteCentered(sprWork_s *a1, s32 a2, u32 a3, u32 a4, f32 a5, f32 a6, f32 a7);
+s64 itfBacklogSetSpriteScaled(sprWork_s *a1, s32 a2, s32 a3, u32 a4, char a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 s64 itfBacklogDrawKeyhelpButton(itfBacklogScrollWork *a0, char a1, char a2, char a3, s32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void itfCursorSwitchEntryInit(void);
-s64 itfBacklogScrollUpdate(s32 a1, s64 a1_, iitem_s *a3);
+s64 itfBacklogScrollUpdate(s32 a1, s64 a2, iitem_s *a3);
 s64 itfBacklogDrawTaskCreate(void);
 s64 itfBacklogAddMessage(itfMenuListParam *a0, s32 a1, s32 a2, s32 a3, s32 a4, s64 a5);
 iitem_s *itfBacklogMessageCheckRepeat(itfBacklogCreateWork *a0);
@@ -815,12 +824,12 @@ s64 itfChatReadTagParam(s64 a0, s32 a1, itfChatEntry *a2);
 void itfBacklogRebuildLast(itfBacklogCreateWork *a0);
 itfBacklogAddState *itfBacklogAddEntry(itfBacklogCreateWork *a0, s32 a1, u32 a2, u32 a3, void *a4);
 itfBacklogRepeatItem *itfBacklogTrimRepeat(itfBacklogCreateWork *a0, s32 a1);
-void itfOverlayDraw(s64 a1, f32 a1_);
+void itfOverlayDraw(s64 a1, f32 a2);
 s64 itfBacklogSelectionUpdate(fldLightContext *a0, f32 a1);
 s64 itfBacklogDestroy(gfdTask *a0);
 s64 itfBacklogDraw(s64 a0, itfBacklogDrawTaskState *a1);
-s64 itfPrimDrawQuadList(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8);
-s64 itfSpriteSetupScaled(sprWork_s *a1, s32 a1_, s32 a3, u32 a4, char a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+s64 itfPrimDrawQuadList(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8);
+s64 itfSpriteSetupScaled(sprWork_s *a1, s32 a2, s32 a3, u32 a4, char a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 #ifdef __cplusplus
 }
 #endif

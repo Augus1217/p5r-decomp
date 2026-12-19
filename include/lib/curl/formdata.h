@@ -40,7 +40,7 @@ extern "C" {
 #endif
 s32 curl_formadd(curl_httppost **a0, curl_httppost **a1, ...);
 s32 Curl_getformdata(SessionHandle *a0, FormData **a1, curl_httppost *a2, char *a3, s64 *a4);
-s64 curl_mime_namel(curl_mimepart_s *a1, const char *a1_, size_t a3);
+s32 curl_mime_namel(curl_mimepart_s *a1, const char *a2, size_t a3);
 #ifdef __cplusplus
 }
 #endif

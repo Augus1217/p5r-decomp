@@ -19,7 +19,7 @@ bool criAtomSoundPlayer_IsInUse(s64 a0);
 s64 criAtom_AddWaveSlot(s64 a0, s64 a1, s32 a2);
 CriAtomSoundSlotTag *criAtom_AppendSlot(s64 a0);
 s64 criAtom_AddSlotWithFlag(s64 a0, s64 a1, s32 a2);
-s64 criAtom_AddAwbSlot(s64 a0, CriAtomAwbTag *a1, s32 a2);
+s32 criAtom_AddAwbSlot(s64 a0, CriAtomAwbTag *a1, s32 a2);
 #ifdef __cplusplus
 }
 #endif

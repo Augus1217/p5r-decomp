@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 criAfxVirtualSurround_CalcWorkSize(s32 *config);
+s32 criAfxVirtualSurround_CalcWorkSize(s32 *config);
 u64 criAfxVirtualSurround_Create(s32 *config, s64 work, s32 maxWorkSize);
 void criAfxVirtualSurround_Destroy(s64 a0);
 u64 *criAfxVirtualSurround_Init(s32 *config, s64 work);

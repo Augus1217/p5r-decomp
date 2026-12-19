@@ -26,11 +26,11 @@ OFFSET_ASSERT(fldLocalCorpNpcEntry, posZ, 24);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldLocalGetCorpNpcEntry(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
+s64 fldLocalGetCorpNpcEntry(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 fldNpcCom_t *fldNpcCorpFindEntry(u32 a0, u16 a1, u16 a2, u16 a3, fldLocalCorpNpcEntry *a4);
-s64 fldLocalFindCorpNpcEntry(s64 a1);
-s64 fldLocalFindCorpNpcEntryEx(s64 a1, s64 a1_);
-s64 fldNpcAllocCopy(s64 a1, s64 a1_);
+s32 fldLocalFindCorpNpcEntry(s64 a1);
+s32 fldLocalFindCorpNpcEntryEx(s64 a1, s64 a2);
+s64 fldNpcAllocCopy(s64 a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

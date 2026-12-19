@@ -18,7 +18,7 @@ OFFSET_ASSERT(Curl_async, os_specific, 32);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 Curl_resolverNoop(void);
+s32 Curl_resolverNoop(void);
 s32 Curl_resolver_init(Curl_easy *a0, void **a1);
 void j_Curl_SigloFree_0(void *a1);
 s32 Curl_resolver_duphandle(Curl_easy *a0, void **a1, void *a2);

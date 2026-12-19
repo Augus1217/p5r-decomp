@@ -42,7 +42,7 @@ public:
     s32 m_Flags; ///< 0x34
     u8 m_unk38[16]; ///< 0x38
     s64 m_pRecordList; ///< 0x48
-    u8 m_unk50[8]; ///< 0x50
+    s64 m_Entry; ///< 0x50
     s64 m_pLast; ///< 0x58
     s32 m_RecordNum; ///< 0x60
     u8 m_unk64[12]; ///< 0x64
@@ -141,9 +141,9 @@ public:
     virtual s64 SelectAllyDying();
     virtual s64 SelectAllyDown();
     virtual s64 SelectCommand();
-    virtual s64 CheckSupport(btlActionWorkHeader *a0, unsigned long *a1);
+    virtual s64 CheckSupport(btlActionWorkHeader *a0, u64 *a1);
     virtual s64 SelectEnemyDead();
-    virtual bool CheckActionUnit(fldFieldState *a0, unsigned short a1, unsigned short a2);
+    virtual bool CheckActionUnit(fldFieldState *a0, u16 a1, u16 a2);
     virtual s64 PushMsgWeak();
     virtual s64 PushMsgCritical();
 };
@@ -163,7 +163,7 @@ OFFSET_ASSERT(btlUnitList, m_unk32, 50);
 OFFSET_ASSERT(btlUnitList, m_Flags, 52);
 OFFSET_ASSERT(btlUnitList, m_unk38, 56);
 OFFSET_ASSERT(btlUnitList, m_pRecordList, 72);
-OFFSET_ASSERT(btlUnitList, m_unk50, 80);
+OFFSET_ASSERT(btlUnitList, m_Entry, 80);
 OFFSET_ASSERT(btlUnitList, m_pLast, 88);
 OFFSET_ASSERT(btlUnitList, m_RecordNum, 96);
 OFFSET_ASSERT(btlUnitList, m_unk64, 100);

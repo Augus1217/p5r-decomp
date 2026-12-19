@@ -47,14 +47,14 @@ public:
     u8 m_unk124[4]; ///< 0x124
 
     s64 operator<<(char const*a0);
-    s64 operator<<(unsigned long a0);
+    s64 operator<<(u64 a0);
     StringStream();
     ~StringStream();
     s64 GetLength() const;
     s64 Clear();
-    u64 StreamNumber(unsigned char a0);
-    u64 StreamNumber(unsigned int a0);
-    s64 StreamNumber(int a0);
+    u64 StreamNumber(u8 a0);
+    u64 StreamNumber(u32 a0);
+    s64 StreamNumber(s32 a0);
     s64 operator<<(void const*a0);
 };
 } }

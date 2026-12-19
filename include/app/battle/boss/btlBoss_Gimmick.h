@@ -2,14 +2,14 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { namespace boss { 
 class Gimmick
 {
 public:
     // layout unknown: no IDB struct
-    s64 CheckSkill(long a0, btlGimmickCheckArg *a1);
+    s64 CheckSkill(s64 a0, btlGimmickCheckArg *a1);
     s64 RunEffect(btl::Package *a0, btlGimmickEffectArg *a1);
     static s64 IsLookingTargetOnCommandview(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
     static s64 IsAttackMovable(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
@@ -130,5 +130,5 @@ OFFSET_ASSERT(btlNodeList_t, pHead, 8);
 
 extern "C" {
 void btlListSwapNode(btlNodeList_t *a0, btlNodeKeyA *a1, btlNodeKeyB *a2);
-void btlResidentDataLoadEnemy0497Effects(void *a1, void *a1_);
+void btlResidentDataLoadEnemy0497Effects(void *a1, void *a2);
 }

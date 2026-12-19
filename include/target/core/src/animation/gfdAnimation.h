@@ -80,18 +80,21 @@ OFFSET_ASSERT(gfdAnimInterpolator, dirty, 1148);
 /// Size 0x34.
 struct gfdAnimInterpolator_tag_410_t
 {
-    u8 unk0[48]; ///< 0x0
+    f32 value; ///< 0x0
+    u8 unk4[44]; ///< 0x4
     s32 unk30; ///< 0x30
 };
 SIZE_ASSERT(gfdAnimInterpolator_tag_410_t, 52);
-OFFSET_ASSERT(gfdAnimInterpolator_tag_410_t, unk0, 0);
+OFFSET_ASSERT(gfdAnimInterpolator_tag_410_t, value, 0);
+OFFSET_ASSERT(gfdAnimInterpolator_tag_410_t, unk4, 4);
 OFFSET_ASSERT(gfdAnimInterpolator_tag_410_t, unk30, 48);
 
 /// Size 0xFC.
 struct gfdAnimInterpolator_tag_428_t
 {
     s32 materialData; ///< 0x0
-    u8 unk4[124]; ///< 0x4
+    u8 unk4[120]; ///< 0x4
+    s32 value; ///< 0x7C
     s32 unk80; ///< 0x80
     s32 unk84; ///< 0x84
     s32 unk88; ///< 0x88
@@ -124,6 +127,7 @@ struct gfdAnimInterpolator_tag_428_t
 SIZE_ASSERT(gfdAnimInterpolator_tag_428_t, 252);
 OFFSET_ASSERT(gfdAnimInterpolator_tag_428_t, materialData, 0);
 OFFSET_ASSERT(gfdAnimInterpolator_tag_428_t, unk4, 4);
+OFFSET_ASSERT(gfdAnimInterpolator_tag_428_t, value, 124);
 OFFSET_ASSERT(gfdAnimInterpolator_tag_428_t, unk80, 128);
 OFFSET_ASSERT(gfdAnimInterpolator_tag_428_t, unk84, 132);
 OFFSET_ASSERT(gfdAnimInterpolator_tag_428_t, unk88, 136);
@@ -156,23 +160,33 @@ OFFSET_ASSERT(gfdAnimInterpolator_tag_428_t, unkf8, 248);
 /// Size 0x18.
 struct gfdAnimInterpolator_tag_440_t
 {
-    u8 unk0[20]; ///< 0x0
+    s32 shapeId; ///< 0x0
+    s32 shapeValue; ///< 0x4
+    u8 unk8[12]; ///< 0x8
     s32 unk14; ///< 0x14
 };
 SIZE_ASSERT(gfdAnimInterpolator_tag_440_t, 24);
-OFFSET_ASSERT(gfdAnimInterpolator_tag_440_t, unk0, 0);
+OFFSET_ASSERT(gfdAnimInterpolator_tag_440_t, shapeId, 0);
+OFFSET_ASSERT(gfdAnimInterpolator_tag_440_t, shapeValue, 4);
+OFFSET_ASSERT(gfdAnimInterpolator_tag_440_t, unk8, 8);
 OFFSET_ASSERT(gfdAnimInterpolator_tag_440_t, unk14, 20);
 
 /// Size 0x1C.
 struct gfdAnimInterpolator_tag_458_t
 {
-    u8 unk0[16]; ///< 0x0
+    f32 distance; ///< 0x0
+    f32 fovy; ///< 0x4
+    f32 roll; ///< 0x8
+    u8 unkc[4]; ///< 0xC
     s32 unk10; ///< 0x10
     f32 unk14; ///< 0x14
     f32 unk18; ///< 0x18
 };
 SIZE_ASSERT(gfdAnimInterpolator_tag_458_t, 28);
-OFFSET_ASSERT(gfdAnimInterpolator_tag_458_t, unk0, 0);
+OFFSET_ASSERT(gfdAnimInterpolator_tag_458_t, distance, 0);
+OFFSET_ASSERT(gfdAnimInterpolator_tag_458_t, fovy, 4);
+OFFSET_ASSERT(gfdAnimInterpolator_tag_458_t, roll, 8);
+OFFSET_ASSERT(gfdAnimInterpolator_tag_458_t, unkc, 12);
 OFFSET_ASSERT(gfdAnimInterpolator_tag_458_t, unk10, 16);
 OFFSET_ASSERT(gfdAnimInterpolator_tag_458_t, unk14, 20);
 OFFSET_ASSERT(gfdAnimInterpolator_tag_458_t, unk18, 24);
@@ -258,14 +272,14 @@ OFFSET_ASSERT(gfdAnimation_tag_18_t, pItemArray, 0);
 /// Size 0x20.
 struct gfdAnimation_tag_20_t
 {
-    u8 unk0[4]; ///< 0x0
+    f32 value; ///< 0x0
     f32 weight; ///< 0x4
     s64 pBaseAnim; ///< 0x8
     s64 pChildAnim; ///< 0x10
     s64 pNextAnim; ///< 0x18
 };
 SIZE_ASSERT(gfdAnimation_tag_20_t, 32);
-OFFSET_ASSERT(gfdAnimation_tag_20_t, unk0, 0);
+OFFSET_ASSERT(gfdAnimation_tag_20_t, value, 0);
 OFFSET_ASSERT(gfdAnimation_tag_20_t, weight, 4);
 OFFSET_ASSERT(gfdAnimation_tag_20_t, pBaseAnim, 8);
 OFFSET_ASSERT(gfdAnimation_tag_20_t, pChildAnim, 16);
@@ -291,7 +305,7 @@ void gfdAnimInterpolatorActivateAnimation(gfdAnimInterpolator *pAnimInterp, u32 
 s64 gfdAnimationInterpolate(gfdAnimInterpolator *result, gfdAnimInterpolator *a1, gfdAnimInterpolator *a3, long double a4);
 void gfdAnimInterpolatorUpdate(gfdAnimInterpolator *pAnimInterp, long double deltaTime, u32 updateTypes);
 void gfdAnimInterpolatorSetCurrentTime(gfdAnimInterpolator *pAnimInterp, u32 seqNo, f32 time);
-f32 gfdAnimationGetSequenceTime(s64 a1, s64 a1_);
+f32 gfdAnimationGetSequenceTime(s64 a1, s64 a2);
 void gfdAnimInterpolatorSetFrequency(gfdAnimInterpolator *pAnimInterp, u32 seqNo, f32 frequency);
 void gfdAnimInterpolatorSetSequenceWeight(gfdAnimInterpolator *pAnimInterp, u32 seqNo, f32 value);
 f32 gfdAnimInterpolatorGetSequenceWeight(gfdAnimInterpolator *pAnimInterp, u32 seqNo);

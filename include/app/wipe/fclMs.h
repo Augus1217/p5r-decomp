@@ -18,18 +18,18 @@ extern "C" {
 #endif
 sub_985830_ret_t *fclShopGetRecordEntry(s64 a1);
 s64 fclMsShopFlagGetPtr(s64 a1);
-s64 fclMsShopTableGetCount(void);
+s32 fclMsShopTableGetCount(void);
 s64 fclMsShopTableGetEntryData(s64 a1);
-s64 wpeTableCount(void);
+s32 wpeTableCount(void);
 s64 fclMsShopTableGetItemData(s64 a1);
 s64 fldGetEntryCount(void);
-s64 fldFindEntryIndex(s64 key);
+s32 fldFindEntryIndex(s64 key);
 s64 nameEntryGetSlotPtr(s64 a1);
-s64 fclNameEntryGetFieldValue(void);
+s32 fclNameEntryGetFieldValue(void);
 s64 fclShopGetPriceType1(s64 a1);
 s64 fclShopGetPriceType2(s64 a1);
 s64 fclShopGetPriceType9(s64 a1);
-s64 fclMenuInputUpdate(utlListCtrlWork_s *a0, u64 a1, u64 a2);
+s32 fclMenuInputUpdate(utlListCtrlWork_s *a0, u64 a1, u64 a2);
 #ifdef __cplusplus
 }
 #endif

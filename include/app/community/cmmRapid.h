@@ -36,7 +36,7 @@ extern "C" {
 void cmmRapidButtonEventStart(s64 a0, s32 a1, s32 a2, s32 a3);
 s64 cmmRapidButtonTaskUpdate(gfdTask *a0, f32 a1);
 s64 cmmRapidButtonTaskDestroy(gfdTask *a0);
-s64 cmmRapidButtonEventGetState(void);
+s32 cmmRapidButtonEventGetState(void);
 void cmmRapidButtonDraw(s64 a0, cmmRapidButtonDrawWork *a1);
 #ifdef __cplusplus
 }

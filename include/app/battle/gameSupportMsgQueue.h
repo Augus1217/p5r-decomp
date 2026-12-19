@@ -121,13 +121,13 @@ class gameSupportMsgQueue
 {
 public:
     // layout unknown: no IDB struct
-    void ApplyPackage(long a0, btl::Package *a1);
+    void ApplyPackage(s64 a0, btl::Package *a1);
     s64 CreateMarkedAlt();
     void Nop();
     void AddEnemyNode(gameSupportMsgAddEnemyNodeArg *a0, gameSupportMsgAddEnemyNodeUnitArg *a1);
     s64 AddRandNode(gameSupportMsgAddRandNodeArg *a0);
     s64 AddUniqueNode();
-    s64 AddModeNode(long a0, short a1);
+    s64 AddModeNode(s64 a0, s16 a1);
     s64 AddPairNode(gameSupportMsgAddPairNodeArg *a0);
     s64 AddDuoNode(gameSupportMsgAddDuoNodeArg *a0);
     s64 AddOnceNode(gameSupportMsgAddOnceNodeArg *a0);
@@ -135,7 +135,7 @@ public:
     s64 NewNode();
     s64 SelectFormation(btl::Package *a0, datUnit *a1);
     s64 AddCoinNode();
-    s64 RunActions(gameSupportMsgRunActionsArg *a0, unsigned int a1, long a2, btlAISelectAnchor *a3);
+    s64 RunActions(gameSupportMsgRunActionsArg *a0, u32 a1, s64 a2, btlAISelectAnchor *a3);
     s64 AddChoiceNode();
     s64 AddPickNode();
     s64 AddStepNode();

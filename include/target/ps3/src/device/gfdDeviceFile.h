@@ -18,7 +18,7 @@ OFFSET_ASSERT(gfdDevFileDef, unk4, 4);
 /// Size 0x48.
 typedef struct gfdDevFileEntry_tag
 {
-    u8 unk0[2]; ///< 0x0
+    s16 flags; ///< 0x0
     s16 status; ///< 0x2
     u8 unk4[4]; ///< 0x4
     s64 pName; ///< 0x8
@@ -26,13 +26,14 @@ typedef struct gfdDevFileEntry_tag
     s64 ownerId; ///< 0x18
     s32 fileOffset; ///< 0x20
     s32 fileSize; ///< 0x24
-    u8 unk28[8]; ///< 0x28
+    s32 refCount; ///< 0x28
+    s32 useCount; ///< 0x2C
     s64 slot; ///< 0x30
     s64 pPrev; ///< 0x38
     s64 pNext; ///< 0x40
 } gfdDevFileEntry;
 SIZE_ASSERT(gfdDevFileEntry, 72);
-OFFSET_ASSERT(gfdDevFileEntry, unk0, 0);
+OFFSET_ASSERT(gfdDevFileEntry, flags, 0);
 OFFSET_ASSERT(gfdDevFileEntry, status, 2);
 OFFSET_ASSERT(gfdDevFileEntry, unk4, 4);
 OFFSET_ASSERT(gfdDevFileEntry, pName, 8);
@@ -40,7 +41,8 @@ OFFSET_ASSERT(gfdDevFileEntry, handle, 16);
 OFFSET_ASSERT(gfdDevFileEntry, ownerId, 24);
 OFFSET_ASSERT(gfdDevFileEntry, fileOffset, 32);
 OFFSET_ASSERT(gfdDevFileEntry, fileSize, 36);
-OFFSET_ASSERT(gfdDevFileEntry, unk28, 40);
+OFFSET_ASSERT(gfdDevFileEntry, refCount, 40);
+OFFSET_ASSERT(gfdDevFileEntry, useCount, 44);
 OFFSET_ASSERT(gfdDevFileEntry, slot, 48);
 OFFSET_ASSERT(gfdDevFileEntry, pPrev, 56);
 OFFSET_ASSERT(gfdDevFileEntry, pNext, 64);
@@ -69,7 +71,7 @@ s64 gfdDevFileExist(void);
 void gfdDevFileUpdate(void);
 void gfdFiberSchedulerInitialize(void);
 s64 gfdDevFileSystemRelease(void);
-gfdDevFileEntry *gfdDevFileDefaultRelease(u8 *a1, s64 a1_, s32 a3, s32 a4);
+gfdDevFileEntry *gfdDevFileDefaultRelease(u8 *a1, s64 a2, s32 a3, s32 a4);
 void gfdDevFileReleaseDefault(gfdDevFileReleaseReq *a0);
 s64 gfdDevFileGetDataDefault(gfdOptionalRef *a0, u32 *a1);
 void gfdDevFileDefaultSync(gfdDevFileDef *pFile);

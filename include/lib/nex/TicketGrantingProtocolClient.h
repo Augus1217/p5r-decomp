@@ -15,17 +15,23 @@ public:
     s64 m_writePos; ///< 0x18
     u8 m_unk20[40]; ///< 0x20
     u16 m_port; ///< 0x48
-    u8 m_unk4a[22]; ///< 0x4A
+    u8 m_unk4a[6]; ///< 0x4A
+    s64 m_sendSeqId; ///< 0x50
+    s64 m_recvSeqId; ///< 0x58
     u8 m_flags; ///< 0x60
-    u8 m_unk61[15]; ///< 0x61
+    u8 m_unk61[7]; ///< 0x61
+    s64 m_lastSendTime; ///< 0x68
     u8 m_isEnabled; ///< 0x70
-    u8 m_unk71[23]; ///< 0x71
+    u8 m_unk71[7]; ///< 0x71
+    s64 m_lastRecvTime; ///< 0x78
+    s32 m_retryCount; ///< 0x80
+    u8 m_unk84[4]; ///< 0x84
     s64 m_pPendingCall; ///< 0x88
 
-    TicketGrantingProtocolClient(unsigned short protocolId);
+    TicketGrantingProtocolClient(u16 protocolId);
     s64 ProtoReturn_RequestTicket(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);
     s64 ProtoReturn_ValidateAndRequestTicketWithParam(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);
-    s64 CallValidateAndRequestTicketWithParam(nn::nex::ProtocolCallContext *a0, nn::nex::ValidateAndRequestTicketParam const&a1, nn::nex::ValidateAndRequestTicketResult *a2);
+    s32 CallValidateAndRequestTicketWithParam(nn::nex::ProtocolCallContext *a0, nn::nex::ValidateAndRequestTicketParam const&a1, nn::nex::ValidateAndRequestTicketResult *a2);
     s64 ExtractCallSpecificResults(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);
     ~TicketGrantingProtocolClient();
     s64 CreateResponder() const;
@@ -40,10 +46,16 @@ OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_writePos, 24);
 OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_unk20, 32);
 OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_port, 72);
 OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_unk4a, 74);
+OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_sendSeqId, 80);
+OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_recvSeqId, 88);
 OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_flags, 96);
 OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_unk61, 97);
+OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_lastSendTime, 104);
 OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_isEnabled, 112);
 OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_unk71, 113);
+OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_lastRecvTime, 120);
+OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_retryCount, 128);
+OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_unk84, 132);
 OFFSET_ASSERT(nn::nex::TicketGrantingProtocolClient, m_pPendingCall, 136);
 
 namespace nn { namespace nex { 

@@ -6,13 +6,13 @@
 /// Size 0x8.
 typedef struct fldDngPosRec_tag
 {
-    u8 unk0[1]; ///< 0x0
+    u8 tileX; ///< 0x0
     u8 flags; ///< 0x1
     u8 mode; ///< 0x2
     u8 unk3[5]; ///< 0x3
 } fldDngPosRec;
 SIZE_ASSERT(fldDngPosRec, 8);
-OFFSET_ASSERT(fldDngPosRec, unk0, 0);
+OFFSET_ASSERT(fldDngPosRec, tileX, 0);
 OFFSET_ASSERT(fldDngPosRec, flags, 1);
 OFFSET_ASSERT(fldDngPosRec, mode, 2);
 OFFSET_ASSERT(fldDngPosRec, unk3, 3);
@@ -51,12 +51,18 @@ OFFSET_ASSERT(fldFontStrStartPos, y, 4);
 typedef struct fldPanelStampEntry_tag
 {
     s16 id; ///< 0x0
-    u8 unk2[5]; ///< 0x2
+    u8 flags; ///< 0x2
+    u8 unk3[1]; ///< 0x3
+    u16 itemId; ///< 0x4
+    u8 tboxId; ///< 0x6
     s8 index; ///< 0x7
 } fldPanelStampEntry;
 SIZE_ASSERT(fldPanelStampEntry, 8);
 OFFSET_ASSERT(fldPanelStampEntry, id, 0);
-OFFSET_ASSERT(fldPanelStampEntry, unk2, 2);
+OFFSET_ASSERT(fldPanelStampEntry, flags, 2);
+OFFSET_ASSERT(fldPanelStampEntry, unk3, 3);
+OFFSET_ASSERT(fldPanelStampEntry, itemId, 4);
+OFFSET_ASSERT(fldPanelStampEntry, tboxId, 6);
 OFFSET_ASSERT(fldPanelStampEntry, index, 7);
 
 #ifdef __cplusplus

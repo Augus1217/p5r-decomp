@@ -17,7 +17,7 @@ OFFSET_ASSERT(WildcardData, m_unk4, 4);
 extern "C" {
 #endif
 s32 Curl_wildcard_init(WildcardData *a0);
-void wildcard_free(s64 a1, void **a1_);
+void wildcard_free(s64 a1, void **a2);
 void Curl_wildcard_dtor(WildcardData *a0);
 #ifdef __cplusplus
 }

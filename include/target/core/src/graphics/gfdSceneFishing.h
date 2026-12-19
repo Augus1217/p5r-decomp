@@ -4,6 +4,8 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/camera/btlCamera.h"
+#include "app/utility/utlListCtrl.h"
+#include "target/core/src/math/gfdMath.h"
 
 /// Size 0x30.
 typedef struct fldFishingRodLink_tag
@@ -93,7 +95,12 @@ typedef struct gfdFishing_tag
     s32 soundId; ///< 0x14C8
     u8 unk14cc[1]; ///< 0x14CC
     u8 isStarted; ///< 0x14CD
-    u8 unk14ce[1762]; ///< 0x14CE
+    u8 unk14ce[34]; ///< 0x14CE
+    f32 linePos; ///< 0x14F0
+    u8 unk14f4[104]; ///< 0x14F4
+    f32 bobPos; ///< 0x155C
+    u8 unk1560[720]; ///< 0x1560
+    f32 waveBuffer[224]; ///< 0x1830
     f32 elapsed; ///< 0x1BB0
     u8 unk1bb4[60]; ///< 0x1BB4
     f32 holdTime; ///< 0x1BF0
@@ -116,7 +123,8 @@ typedef struct gfdFishing_tag
     f32 targetB; ///< 0x1C78
     f32 targetC; ///< 0x1C7C
     f32 jitter; ///< 0x1C80
-    u8 unk1c84[32]; ///< 0x1C84
+    gfdRandState randState; ///< 0x1C84
+    u8 unk1c94[16]; ///< 0x1C94
     s32 lastIndex; ///< 0x1CA4
     s32 lastSlot; ///< 0x1CA8
     u8 unk1cac[4]; ///< 0x1CAC
@@ -183,6 +191,11 @@ OFFSET_ASSERT(gfdFishing, soundId, 5320);
 OFFSET_ASSERT(gfdFishing, unk14cc, 5324);
 OFFSET_ASSERT(gfdFishing, isStarted, 5325);
 OFFSET_ASSERT(gfdFishing, unk14ce, 5326);
+OFFSET_ASSERT(gfdFishing, linePos, 5360);
+OFFSET_ASSERT(gfdFishing, unk14f4, 5364);
+OFFSET_ASSERT(gfdFishing, bobPos, 5468);
+OFFSET_ASSERT(gfdFishing, unk1560, 5472);
+OFFSET_ASSERT(gfdFishing, waveBuffer, 6192);
 OFFSET_ASSERT(gfdFishing, elapsed, 7088);
 OFFSET_ASSERT(gfdFishing, unk1bb4, 7092);
 OFFSET_ASSERT(gfdFishing, holdTime, 7152);
@@ -205,7 +218,8 @@ OFFSET_ASSERT(gfdFishing, targetA, 7284);
 OFFSET_ASSERT(gfdFishing, targetB, 7288);
 OFFSET_ASSERT(gfdFishing, targetC, 7292);
 OFFSET_ASSERT(gfdFishing, jitter, 7296);
-OFFSET_ASSERT(gfdFishing, unk1c84, 7300);
+OFFSET_ASSERT(gfdFishing, randState, 7300);
+OFFSET_ASSERT(gfdFishing, unk1c94, 7316);
 OFFSET_ASSERT(gfdFishing, lastIndex, 7332);
 OFFSET_ASSERT(gfdFishing, lastSlot, 7336);
 OFFSET_ASSERT(gfdFishing, unk1cac, 7340);
@@ -451,11 +465,15 @@ OFFSET_ASSERT(gfdSceneNodeState, deltaTime, 5300);
 typedef struct gfdSceneState_tag
 {
     s64 pMesh; ///< 0x0
-    u8 unk8[2488]; ///< 0x8
+    u8 unk8[620]; ///< 0x8
+    u8 nodeStates[1868]; ///< 0x274
     s32 slotId; ///< 0x9C0
     u8 unk9c4[20]; ///< 0x9C4
     s32 slotValue; ///< 0x9D8
-    u8 unk9dc[2272]; ///< 0x9DC
+    u8 unk9dc[152]; ///< 0x9DC
+    utlListCtrlWork_s listWork; ///< 0xA74
+    u8 unkab0[12]; ///< 0xAB0
+    u8 workBuffer[2048]; ///< 0xABC
     s32 phase; ///< 0x12BC
     u8 unk12c0[2392]; ///< 0x12C0
     s32 mode; ///< 0x1C18
@@ -464,10 +482,14 @@ typedef struct gfdSceneState_tag
 SIZE_ASSERT(gfdSceneState, 7200);
 OFFSET_ASSERT(gfdSceneState, pMesh, 0);
 OFFSET_ASSERT(gfdSceneState, unk8, 8);
+OFFSET_ASSERT(gfdSceneState, nodeStates, 628);
 OFFSET_ASSERT(gfdSceneState, slotId, 2496);
 OFFSET_ASSERT(gfdSceneState, unk9c4, 2500);
 OFFSET_ASSERT(gfdSceneState, slotValue, 2520);
 OFFSET_ASSERT(gfdSceneState, unk9dc, 2524);
+OFFSET_ASSERT(gfdSceneState, listWork, 2676);
+OFFSET_ASSERT(gfdSceneState, unkab0, 2736);
+OFFSET_ASSERT(gfdSceneState, workBuffer, 2748);
 OFFSET_ASSERT(gfdSceneState, phase, 4796);
 OFFSET_ASSERT(gfdSceneState, unk12c0, 4800);
 OFFSET_ASSERT(gfdSceneState, mode, 7192);

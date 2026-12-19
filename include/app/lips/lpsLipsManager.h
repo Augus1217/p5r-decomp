@@ -50,7 +50,9 @@ struct lpsLipsInfo_t
     s32 fileId; ///< 0x48
     u8 unk4c[4]; ///< 0x4C
     s64 pTask; ///< 0x50
-    u8 unk58[68]; ///< 0x58
+    u8 unk58[60]; ///< 0x58
+    f32 playRate; ///< 0x94
+    f32 field_98; ///< 0x98
     s32 frameTime; ///< 0x9C
 };
 SIZE_ASSERT(lpsLipsInfo_t, 160);
@@ -63,6 +65,8 @@ OFFSET_ASSERT(lpsLipsInfo_t, fileId, 72);
 OFFSET_ASSERT(lpsLipsInfo_t, unk4c, 76);
 OFFSET_ASSERT(lpsLipsInfo_t, pTask, 80);
 OFFSET_ASSERT(lpsLipsInfo_t, unk58, 88);
+OFFSET_ASSERT(lpsLipsInfo_t, playRate, 148);
+OFFSET_ASSERT(lpsLipsInfo_t, field_98, 152);
 OFFSET_ASSERT(lpsLipsInfo_t, frameTime, 156);
 
 /// Size 0xA0.
@@ -73,7 +77,9 @@ typedef struct lpsLipsInfo_tag
     s32 dataSize; ///< 0x10
     u8 unk14[52]; ///< 0x14
     s32 dataNo; ///< 0x48
-    u8 unk4c[80]; ///< 0x4C
+    u8 unk4c[72]; ///< 0x4C
+    f32 playRate; ///< 0x94
+    f32 field_98; ///< 0x98
     s32 frameTime; ///< 0x9C
 } lpsLipsInfo;
 SIZE_ASSERT(lpsLipsInfo, 160);
@@ -83,6 +89,8 @@ OFFSET_ASSERT(lpsLipsInfo, dataSize, 16);
 OFFSET_ASSERT(lpsLipsInfo, unk14, 20);
 OFFSET_ASSERT(lpsLipsInfo, dataNo, 72);
 OFFSET_ASSERT(lpsLipsInfo, unk4c, 76);
+OFFSET_ASSERT(lpsLipsInfo, playRate, 148);
+OFFSET_ASSERT(lpsLipsInfo, field_98, 152);
 OFFSET_ASSERT(lpsLipsInfo, frameTime, 156);
 
 /// Size 0xA8.
@@ -158,10 +166,10 @@ s64 lpsLipsInfoInit(lpsLipsInfo *a0, s64 a1, s32 a2);
 lpsLipsData_t *lpsLipsCreateData(lpsLipsInfo_t *pLipsInfo, s32 DataNo, f32 SltVolume);
 lpsLips_CE7A70_ret_t *lpsLipsGetCurrentInfo(void);
 void lpsLipsFreeFile(lpsLipsInfo_t *pLipsInfo);
-s64 lpsLipsInfoGetDataNo(lpsLipsInfoDataNo *a0);
+s32 lpsLipsInfoGetDataNo(lpsLipsInfoDataNo *a0);
 gfdMesh *lpsLipsSetCallbackFunc(void *a0, s32 a1, void *a2, gfdMesh *a3);
 s64 lpsPlayerTask(gfdTask *a1);
-s64 lpsLipsCallbackFunc(s64 a1, s64 a1_);
+s64 lpsLipsCallbackFunc(s64 a1, s64 a2);
 s64 lpsLipsMeshCallbackCall(appResrcUnit *a0, appResrcUnit *a1);
 s64 lpsLipsStop(lpsLipsInfoPlayState *a0);
 void ModelCallbackFunc(lpsLipsPlayInfo *a0, gfdMesh *a1, appResrcUnit *a2);

@@ -17,7 +17,7 @@ OFFSET_ASSERT(fldPhysicsObjWork, pObjList, 672);
 extern "C" {
 #endif
 void activatePhysicsObjectFromPos(fldMainWork_t *pWork, fldBGBit_t *pBit, _VmathVector3 *pPos, bltHitAttr_t *pAttr);
-s64 bltActivatePhysicsObject(fldPhysicsObjWork *a0, s64 a1);
+s32 bltActivatePhysicsObject(fldPhysicsObjWork *a0, s64 a1);
 #ifdef __cplusplus
 }
 #endif

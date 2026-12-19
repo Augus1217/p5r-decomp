@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/pia/nex/NexMatchmakeSession.h"
+#include "lib/pia/transport/ReliableSlidingWindow.h"
 
 namespace nn { namespace pia { namespace nex { 
 /// Size 0x178.
@@ -15,7 +17,8 @@ public:
     s64 m_pDebugName; ///< 0x40
     u8 m_unk48[24]; ///< 0x48
     s32 m_state; ///< 0x60
-    u8 m_unk64[172]; ///< 0x64
+    u8 m_unk64[44]; ///< 0x64
+    nn::pia::transport::StationLocation m_stationLocation; ///< 0x90
     s32 m_stage; ///< 0x110
     s32 m_sessionId; ///< 0x114
     u8 m_isStarted; ///< 0x118
@@ -25,12 +28,13 @@ public:
     u8 m_isSessionOpen; ///< 0x11C
     u8 m_isRequested; ///< 0x11D
     u8 m_retryCount; ///< 0x11E
-    u8 m_unk11f[25]; ///< 0x11F
+    u8 m_unk11f[1]; ///< 0x11F
+    nn::pia::Result m_joinResult; ///< 0x120
     s64 m_pSession; ///< 0x138
     s64 m_timeoutTick; ///< 0x140
     s64 m_retryTick; ///< 0x148
     s64 m_notifyTick; ///< 0x150
-    u8 m_unk158[16]; ///< 0x158
+    s32 m_sessionIdList[4]; ///< 0x158
     s32 m_sessionIdCount; ///< 0x168
     u8 m_isLeaveDone; ///< 0x16C
     u8 m_unk16d[3]; ///< 0x16D
@@ -60,8 +64,8 @@ public:
     s64 WaitLeaveMatchmakeSessionCompanions();
     s64 WaitLeaveBufferMatchmakeSession();
     s64 WaitLeaveCurrentMatchmakeSession();
-    void NoticeOwnerChangeEvent(unsigned int a0, unsigned long a1);
-    s64 FailOnNotice(int id);
+    void NoticeOwnerChangeEvent(u32 a0, u64 a1);
+    s64 FailOnNotice(s32 id);
     s64 WaitForRetryJoinMesh();
     void CleanupImpl();
 };
@@ -75,6 +79,7 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_pDebugName, 64);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_unk48, 72);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_state, 96);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_unk64, 100);
+OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_stationLocation, 144);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_stage, 272);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_sessionId, 276);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_isStarted, 280);
@@ -85,11 +90,12 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_isSessionOpen, 284);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_isRequested, 285);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_retryCount, 286);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_unk11f, 287);
+OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_joinResult, 288);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_pSession, 312);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_timeoutTick, 320);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_retryTick, 328);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_notifyTick, 336);
-OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_unk158, 344);
+OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_sessionIdList, 344);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_sessionIdCount, 360);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_isLeaveDone, 364);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJoinSessionJob, m_unk16d, 365);

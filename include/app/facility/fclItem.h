@@ -16,17 +16,34 @@ OFFSET_ASSERT(_bgRing1Work_t, unk0, 0);
 OFFSET_ASSERT(_bgRing1Work_t, isActive, 24);
 OFFSET_ASSERT(_bgRing1Work_t, unk19, 25);
 
+/// Size 0x12D0.
+typedef struct fclItemCaptureFlags_tag
+{
+    s16 stateBits; ///< 0x0
+    u8 unk2[4810]; ///< 0x2
+    s16 flags; ///< 0x12CC
+    u8 unk12ce[2]; ///< 0x12CE
+} fclItemCaptureFlags;
+SIZE_ASSERT(fclItemCaptureFlags, 4816);
+OFFSET_ASSERT(fclItemCaptureFlags, stateBits, 0);
+OFFSET_ASSERT(fclItemCaptureFlags, unk2, 2);
+OFFSET_ASSERT(fclItemCaptureFlags, flags, 4812);
+OFFSET_ASSERT(fclItemCaptureFlags, unk12ce, 4814);
+
 /// Size 0x172E8.
 struct _fclItemWork_t
 {
     s64 pTask; ///< 0x0
-    u8 unk8[92]; ///< 0x8
+    u8 unk8[8]; ///< 0x8
+    s16 flags; ///< 0x10
+    u8 unk12[82]; ///< 0x12
     s32 subState; ///< 0x64
     u8 unk68[8]; ///< 0x68
     s32 timer; ///< 0x70
     u8 unk74[72]; ///< 0x74
     u8 isActive; ///< 0xBC
-    u8 unkbd[2879]; ///< 0xBD
+    u8 unkbd[19]; ///< 0xBD
+    u8 slotItems[2860]; ///< 0xD0
     u8 isReady; ///< 0xBFC
     u8 unkbfd[8143]; ///< 0xBFD
     f32 waitTime; ///< 0x2BCC
@@ -64,7 +81,11 @@ struct _fclItemWork_t
     s32 retryCount; ///< 0x34A4
     u8 unk34a8[2]; ///< 0x34A8
     u8 isLoaded; ///< 0x34AA
-    u8 unk34ab[43277]; ///< 0x34AB
+    u8 unk34ab[34665]; ///< 0x34AB
+    fclItemCaptureFlags captureFlags; ///< 0xBC14
+    u8 unkcee4[4]; ///< 0xCEE4
+    u8 clearBuf[8]; ///< 0xCEE8
+    u8 unkcef0[3784]; ///< 0xCEF0
     s64 pTexture; ///< 0xDDB8
     u8 unkddc0[32864]; ///< 0xDDC0
     s64 unk15e20; ///< 0x15E20
@@ -78,12 +99,15 @@ struct _fclItemWork_t
 SIZE_ASSERT(_fclItemWork_t, 94952);
 OFFSET_ASSERT(_fclItemWork_t, pTask, 0);
 OFFSET_ASSERT(_fclItemWork_t, unk8, 8);
+OFFSET_ASSERT(_fclItemWork_t, flags, 16);
+OFFSET_ASSERT(_fclItemWork_t, unk12, 18);
 OFFSET_ASSERT(_fclItemWork_t, subState, 100);
 OFFSET_ASSERT(_fclItemWork_t, unk68, 104);
 OFFSET_ASSERT(_fclItemWork_t, timer, 112);
 OFFSET_ASSERT(_fclItemWork_t, unk74, 116);
 OFFSET_ASSERT(_fclItemWork_t, isActive, 188);
 OFFSET_ASSERT(_fclItemWork_t, unkbd, 189);
+OFFSET_ASSERT(_fclItemWork_t, slotItems, 208);
 OFFSET_ASSERT(_fclItemWork_t, isReady, 3068);
 OFFSET_ASSERT(_fclItemWork_t, unkbfd, 3069);
 OFFSET_ASSERT(_fclItemWork_t, waitTime, 11212);
@@ -122,6 +146,10 @@ OFFSET_ASSERT(_fclItemWork_t, retryCount, 13476);
 OFFSET_ASSERT(_fclItemWork_t, unk34a8, 13480);
 OFFSET_ASSERT(_fclItemWork_t, isLoaded, 13482);
 OFFSET_ASSERT(_fclItemWork_t, unk34ab, 13483);
+OFFSET_ASSERT(_fclItemWork_t, captureFlags, 48148);
+OFFSET_ASSERT(_fclItemWork_t, unkcee4, 52964);
+OFFSET_ASSERT(_fclItemWork_t, clearBuf, 52968);
+OFFSET_ASSERT(_fclItemWork_t, unkcef0, 52976);
 OFFSET_ASSERT(_fclItemWork_t, pTexture, 56760);
 OFFSET_ASSERT(_fclItemWork_t, unkddc0, 56768);
 OFFSET_ASSERT(_fclItemWork_t, unk15e20, 89632);
@@ -234,6 +262,18 @@ OFFSET_ASSERT(fclItemBgColor, colorG, 2);
 OFFSET_ASSERT(fclItemBgColor, colorB, 3);
 OFFSET_ASSERT(fclItemBgColor, unk4, 4);
 
+/// Size 0x8.
+typedef struct fclItemBgShowFlag_tag
+{
+    u8 show; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    f32 time; ///< 0x4
+} fclItemBgShowFlag;
+SIZE_ASSERT(fclItemBgShowFlag, 8);
+OFFSET_ASSERT(fclItemBgShowFlag, show, 0);
+OFFSET_ASSERT(fclItemBgShowFlag, unk1, 1);
+OFFSET_ASSERT(fclItemBgShowFlag, time, 4);
+
 /// Size 0xBBB8.
 typedef struct fclItemBgDrawWork_tag
 {
@@ -245,7 +285,9 @@ typedef struct fclItemBgDrawWork_tag
     u8 unk68[12]; ///< 0x68
     s16 curIndex; ///< 0x74
     u8 dirty; ///< 0x76
-    u8 unk77[11139]; ///< 0x77
+    u8 unk77[8617]; ///< 0x77
+    fclItemBgShowFlag showFlag; ///< 0x2220
+    u8 unk2228[2514]; ///< 0x2228
     s16 cycleIndex; ///< 0x2BFA
     s16 prevCycleIndex; ///< 0x2BFC
     u8 unk2bfe[36790]; ///< 0x2BFE
@@ -261,6 +303,8 @@ OFFSET_ASSERT(fclItemBgDrawWork, unk68, 104);
 OFFSET_ASSERT(fclItemBgDrawWork, curIndex, 116);
 OFFSET_ASSERT(fclItemBgDrawWork, dirty, 118);
 OFFSET_ASSERT(fclItemBgDrawWork, unk77, 119);
+OFFSET_ASSERT(fclItemBgDrawWork, showFlag, 8736);
+OFFSET_ASSERT(fclItemBgDrawWork, unk2228, 8744);
 OFFSET_ASSERT(fclItemBgDrawWork, cycleIndex, 11258);
 OFFSET_ASSERT(fclItemBgDrawWork, prevCycleIndex, 11260);
 OFFSET_ASSERT(fclItemBgDrawWork, unk2bfe, 11262);
@@ -286,6 +330,156 @@ SIZE_ASSERT(fclItemListEntry, 80);
 OFFSET_ASSERT(fclItemListEntry, unk0, 0);
 OFFSET_ASSERT(fclItemListEntry, pShopInfo, 72);
 
+/// Size 0x60.
+typedef struct fclItemRandomFlagSet_tag
+{
+    s32 flagCount; ///< 0x0
+    u8 randFlagA; ///< 0x4
+    u8 randFlagB; ///< 0x5
+    u8 randFlagC; ///< 0x6
+    u8 randFlagD; ///< 0x7
+    u8 randFlagE; ///< 0x8
+    u8 randFlagF; ///< 0x9
+    u8 randFlagG; ///< 0xA
+    u8 randFlagH; ///< 0xB
+    u8 randFlagI; ///< 0xC
+    u8 randFlagJ; ///< 0xD
+    u8 randFlagK; ///< 0xE
+    u8 randFlagL; ///< 0xF
+    u8 randFlagM; ///< 0x10
+    u8 randFlagN; ///< 0x11
+    u8 randFlagO; ///< 0x12
+    u8 randFlagP; ///< 0x13
+    u8 randFlagQ; ///< 0x14
+    u8 randFlagR; ///< 0x15
+    u8 randFlagS; ///< 0x16
+    u8 randFlagT; ///< 0x17
+    u8 randFlagU; ///< 0x18
+    u8 randFlagV; ///< 0x19
+    u8 randFlagW; ///< 0x1A
+    u8 randFlagX; ///< 0x1B
+    u8 randFlagY; ///< 0x1C
+    u8 randFlagZ; ///< 0x1D
+    u8 randFlagAA; ///< 0x1E
+    u8 randFlagAB; ///< 0x1F
+    u8 randFlagAC; ///< 0x20
+    u8 randFlagAD; ///< 0x21
+    u8 randFlagAE; ///< 0x22
+    u8 zeroFlagA; ///< 0x23
+    u8 zeroFlagB; ///< 0x24
+    u8 zeroFlagC; ///< 0x25
+    u8 zeroFlagD; ///< 0x26
+    u8 zeroFlagE; ///< 0x27
+    u8 zeroFlagF; ///< 0x28
+    u8 zeroFlagG; ///< 0x29
+    u8 zeroFlagH; ///< 0x2A
+    u8 zeroFlagI; ///< 0x2B
+    u8 zeroFlagJ; ///< 0x2C
+    u8 zeroFlagK; ///< 0x2D
+    u8 zeroFlagL; ///< 0x2E
+    u8 zeroFlagM; ///< 0x2F
+    u8 zeroFlagN; ///< 0x30
+    u8 zeroFlagO; ///< 0x31
+    u8 zeroFlagP; ///< 0x32
+    u8 zeroFlagQ; ///< 0x33
+    u8 zeroFlagR; ///< 0x34
+    u8 zeroFlagS; ///< 0x35
+    u8 zeroFlagT; ///< 0x36
+    u8 zeroFlagU; ///< 0x37
+    u8 zeroFlagV; ///< 0x38
+    u8 zeroFlagW; ///< 0x39
+    u8 zeroFlagX; ///< 0x3A
+    u8 zeroFlagY; ///< 0x3B
+    u8 zeroFlagZ; ///< 0x3C
+    u8 zeroFlagAA; ///< 0x3D
+    u8 zeroFlagAB; ///< 0x3E
+    u8 zeroFlagAC; ///< 0x3F
+    u8 zeroFlagAD; ///< 0x40
+    u8 zeroFlagAE; ///< 0x41
+    s16 randIdx; ///< 0x42
+    s32 elapsed; ///< 0x44
+    f32 fadeTime; ///< 0x48
+    s16 prevIdx; ///< 0x4C
+    s16 nextIdx; ///< 0x4E
+    s32 state; ///< 0x50
+    f32 timeLimit; ///< 0x54
+    s16 reqNum; ///< 0x58
+    u8 unk5a[6]; ///< 0x5A
+} fclItemRandomFlagSet;
+SIZE_ASSERT(fclItemRandomFlagSet, 96);
+OFFSET_ASSERT(fclItemRandomFlagSet, flagCount, 0);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagA, 4);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagB, 5);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagC, 6);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagD, 7);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagE, 8);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagF, 9);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagG, 10);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagH, 11);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagI, 12);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagJ, 13);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagK, 14);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagL, 15);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagM, 16);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagN, 17);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagO, 18);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagP, 19);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagQ, 20);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagR, 21);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagS, 22);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagT, 23);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagU, 24);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagV, 25);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagW, 26);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagX, 27);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagY, 28);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagZ, 29);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagAA, 30);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagAB, 31);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagAC, 32);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagAD, 33);
+OFFSET_ASSERT(fclItemRandomFlagSet, randFlagAE, 34);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagA, 35);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagB, 36);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagC, 37);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagD, 38);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagE, 39);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagF, 40);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagG, 41);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagH, 42);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagI, 43);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagJ, 44);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagK, 45);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagL, 46);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagM, 47);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagN, 48);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagO, 49);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagP, 50);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagQ, 51);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagR, 52);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagS, 53);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagT, 54);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagU, 55);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagV, 56);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagW, 57);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagX, 58);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagY, 59);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagZ, 60);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagAA, 61);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagAB, 62);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagAC, 63);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagAD, 64);
+OFFSET_ASSERT(fclItemRandomFlagSet, zeroFlagAE, 65);
+OFFSET_ASSERT(fclItemRandomFlagSet, randIdx, 66);
+OFFSET_ASSERT(fclItemRandomFlagSet, elapsed, 68);
+OFFSET_ASSERT(fclItemRandomFlagSet, fadeTime, 72);
+OFFSET_ASSERT(fclItemRandomFlagSet, prevIdx, 76);
+OFFSET_ASSERT(fclItemRandomFlagSet, nextIdx, 78);
+OFFSET_ASSERT(fclItemRandomFlagSet, state, 80);
+OFFSET_ASSERT(fclItemRandomFlagSet, timeLimit, 84);
+OFFSET_ASSERT(fclItemRandomFlagSet, reqNum, 88);
+OFFSET_ASSERT(fclItemRandomFlagSet, unk5a, 90);
+
 /// Size 0x34F8.
 typedef struct fclItemListWork_tag
 {
@@ -296,7 +490,9 @@ typedef struct fclItemListWork_tag
     s16 stateFlags; ///< 0x20
     u8 unk22[10]; ///< 0x22
     s16 mode; ///< 0x2C
-    u8 unk2e[13438]; ///< 0x2E
+    u8 unk2e[7326]; ///< 0x2E
+    fclItemRandomFlagSet randomFlagSet; ///< 0x1CCC
+    u8 unk1d2c[6016]; ///< 0x1D2C
     s32 cursorState; ///< 0x34AC
     s32 cursorIndex; ///< 0x34B0
     u8 cursorVisible; ///< 0x34B4
@@ -336,6 +532,8 @@ OFFSET_ASSERT(fclItemListWork, stateFlags, 32);
 OFFSET_ASSERT(fclItemListWork, unk22, 34);
 OFFSET_ASSERT(fclItemListWork, mode, 44);
 OFFSET_ASSERT(fclItemListWork, unk2e, 46);
+OFFSET_ASSERT(fclItemListWork, randomFlagSet, 7372);
+OFFSET_ASSERT(fclItemListWork, unk1d2c, 7468);
 OFFSET_ASSERT(fclItemListWork, cursorState, 13484);
 OFFSET_ASSERT(fclItemListWork, cursorIndex, 13488);
 OFFSET_ASSERT(fclItemListWork, cursorVisible, 13492);
@@ -421,16 +619,38 @@ OFFSET_ASSERT(fclItemMoneyDrawState, unk0, 0);
 OFFSET_ASSERT(fclItemMoneyDrawState, flags, 16);
 OFFSET_ASSERT(fclItemMoneyDrawState, unk12, 18);
 
+/// Size 0x18.
+typedef struct fclItemParticle_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    s32 scale; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 lifetime; ///< 0x10
+    f32 angle; ///< 0x14
+} fclItemParticle;
+SIZE_ASSERT(fclItemParticle, 24);
+OFFSET_ASSERT(fclItemParticle, posX, 0);
+OFFSET_ASSERT(fclItemParticle, posY, 4);
+OFFSET_ASSERT(fclItemParticle, scale, 8);
+OFFSET_ASSERT(fclItemParticle, unkc, 12);
+OFFSET_ASSERT(fclItemParticle, lifetime, 16);
+OFFSET_ASSERT(fclItemParticle, angle, 20);
+
 /// Size 0xBC20.
 typedef struct fclItemParticleWork_tag
 {
-    u8 unk0[48152]; ///< 0x0
+    u8 unk0[20]; ///< 0x0
+    fclItemParticle particle; ///< 0x14
+    u8 unk2c[48108]; ///< 0x2C
     s32 particleHeader; ///< 0xBC18
     u8 unkbc1c[2]; ///< 0xBC1C
     s16 particleCount; ///< 0xBC1E
 } fclItemParticleWork;
 SIZE_ASSERT(fclItemParticleWork, 48160);
 OFFSET_ASSERT(fclItemParticleWork, unk0, 0);
+OFFSET_ASSERT(fclItemParticleWork, particle, 20);
+OFFSET_ASSERT(fclItemParticleWork, unk2c, 44);
 OFFSET_ASSERT(fclItemParticleWork, particleHeader, 48152);
 OFFSET_ASSERT(fclItemParticleWork, unkbc1c, 48156);
 OFFSET_ASSERT(fclItemParticleWork, particleCount, 48158);
@@ -762,11 +982,97 @@ SIZE_ASSERT(fclItemUpperDrawSlot, 80);
 OFFSET_ASSERT(fclItemUpperDrawSlot, unk0, 0);
 OFFSET_ASSERT(fclItemUpperDrawSlot, pListState, 72);
 
+/// Size 0xD4.
+typedef struct fclTopCursorEntry_tag
+{
+    f32 basePosX; ///< 0x0
+    f32 basePosY; ///< 0x4
+    f32 baseSizeX; ///< 0x8
+    f32 baseSizeY; ///< 0xC
+    u8 baseColorR; ///< 0x10
+    u8 baseColorG; ///< 0x11
+    u8 baseColorB; ///< 0x12
+    u8 unk13[29]; ///< 0x13
+    f32 focusPosX; ///< 0x30
+    f32 focusPosY; ///< 0x34
+    f32 focusSizeX; ///< 0x38
+    f32 focusSizeY; ///< 0x3C
+    u8 focusColorR; ///< 0x40
+    u8 focusColorG; ///< 0x41
+    u8 focusColorB; ///< 0x42
+    u8 unk43[29]; ///< 0x43
+    f32 selectPosX; ///< 0x60
+    f32 selectPosY; ///< 0x64
+    f32 selectSizeX; ///< 0x68
+    f32 selectSizeY; ///< 0x6C
+    u8 selectColorR; ///< 0x70
+    u8 selectColorG; ///< 0x71
+    u8 selectColorB; ///< 0x72
+    u8 unk73[29]; ///< 0x73
+    f32 activePosX; ///< 0x90
+    f32 activePosY; ///< 0x94
+    f32 activeSizeX; ///< 0x98
+    f32 activeSizeY; ///< 0x9C
+    u8 activeColorR; ///< 0xA0
+    u8 activeColorG; ///< 0xA1
+    u8 activeColorB; ///< 0xA2
+    u8 unka3[29]; ///< 0xA3
+    f32 dimPosX; ///< 0xC0
+    f32 dimPosY; ///< 0xC4
+    f32 dimSizeX; ///< 0xC8
+    f32 dimSizeY; ///< 0xCC
+    u8 dimColorR; ///< 0xD0
+    u8 dimColorG; ///< 0xD1
+    u8 dimColorB; ///< 0xD2
+    u8 pad_d3[1]; ///< 0xD3
+} fclTopCursorEntry;
+SIZE_ASSERT(fclTopCursorEntry, 212);
+OFFSET_ASSERT(fclTopCursorEntry, basePosX, 0);
+OFFSET_ASSERT(fclTopCursorEntry, basePosY, 4);
+OFFSET_ASSERT(fclTopCursorEntry, baseSizeX, 8);
+OFFSET_ASSERT(fclTopCursorEntry, baseSizeY, 12);
+OFFSET_ASSERT(fclTopCursorEntry, baseColorR, 16);
+OFFSET_ASSERT(fclTopCursorEntry, baseColorG, 17);
+OFFSET_ASSERT(fclTopCursorEntry, baseColorB, 18);
+OFFSET_ASSERT(fclTopCursorEntry, unk13, 19);
+OFFSET_ASSERT(fclTopCursorEntry, focusPosX, 48);
+OFFSET_ASSERT(fclTopCursorEntry, focusPosY, 52);
+OFFSET_ASSERT(fclTopCursorEntry, focusSizeX, 56);
+OFFSET_ASSERT(fclTopCursorEntry, focusSizeY, 60);
+OFFSET_ASSERT(fclTopCursorEntry, focusColorR, 64);
+OFFSET_ASSERT(fclTopCursorEntry, focusColorG, 65);
+OFFSET_ASSERT(fclTopCursorEntry, focusColorB, 66);
+OFFSET_ASSERT(fclTopCursorEntry, unk43, 67);
+OFFSET_ASSERT(fclTopCursorEntry, selectPosX, 96);
+OFFSET_ASSERT(fclTopCursorEntry, selectPosY, 100);
+OFFSET_ASSERT(fclTopCursorEntry, selectSizeX, 104);
+OFFSET_ASSERT(fclTopCursorEntry, selectSizeY, 108);
+OFFSET_ASSERT(fclTopCursorEntry, selectColorR, 112);
+OFFSET_ASSERT(fclTopCursorEntry, selectColorG, 113);
+OFFSET_ASSERT(fclTopCursorEntry, selectColorB, 114);
+OFFSET_ASSERT(fclTopCursorEntry, unk73, 115);
+OFFSET_ASSERT(fclTopCursorEntry, activePosX, 144);
+OFFSET_ASSERT(fclTopCursorEntry, activePosY, 148);
+OFFSET_ASSERT(fclTopCursorEntry, activeSizeX, 152);
+OFFSET_ASSERT(fclTopCursorEntry, activeSizeY, 156);
+OFFSET_ASSERT(fclTopCursorEntry, activeColorR, 160);
+OFFSET_ASSERT(fclTopCursorEntry, activeColorG, 161);
+OFFSET_ASSERT(fclTopCursorEntry, activeColorB, 162);
+OFFSET_ASSERT(fclTopCursorEntry, unka3, 163);
+OFFSET_ASSERT(fclTopCursorEntry, dimPosX, 192);
+OFFSET_ASSERT(fclTopCursorEntry, dimPosY, 196);
+OFFSET_ASSERT(fclTopCursorEntry, dimSizeX, 200);
+OFFSET_ASSERT(fclTopCursorEntry, dimSizeY, 204);
+OFFSET_ASSERT(fclTopCursorEntry, dimColorR, 208);
+OFFSET_ASSERT(fclTopCursorEntry, dimColorG, 209);
+OFFSET_ASSERT(fclTopCursorEntry, dimColorB, 210);
+
 /// Size 0x2E00.
 typedef struct fclItemUpperUiState_tag
 {
     fclItemUpperDrawSlot *pDrawSlot; ///< 0x0
-    u8 unk8[9]; ///< 0x8
+    u8 unk8[8]; ///< 0x8
+    u8 uiFlags; ///< 0x10
     s8 panelFlags; ///< 0x11
     u8 unk12[6]; ///< 0x12
     f32 timer; ///< 0x18
@@ -778,13 +1084,18 @@ typedef struct fclItemUpperUiState_tag
     s32 animTime; ///< 0x70
     s16 phase; ///< 0x74
     u8 isReady; ///< 0x76
-    u8 unk77[11649]; ///< 0x77
+    u8 unk77[11165]; ///< 0x77
+    fclTopCursorEntry topCursorCur; ///< 0x2C14
+    u8 unk2ce8[28]; ///< 0x2CE8
+    fclTopCursorEntry topCursorPrev; ///< 0x2D04
+    u8 unk2dd8[32]; ///< 0x2DD8
     f32 scrollTime; ///< 0x2DF8
     u8 pad_2dfc[4]; ///< 0x2DFC
 } fclItemUpperUiState;
 SIZE_ASSERT(fclItemUpperUiState, 11776);
 OFFSET_ASSERT(fclItemUpperUiState, pDrawSlot, 0);
 OFFSET_ASSERT(fclItemUpperUiState, unk8, 8);
+OFFSET_ASSERT(fclItemUpperUiState, uiFlags, 16);
 OFFSET_ASSERT(fclItemUpperUiState, panelFlags, 17);
 OFFSET_ASSERT(fclItemUpperUiState, unk12, 18);
 OFFSET_ASSERT(fclItemUpperUiState, timer, 24);
@@ -797,6 +1108,10 @@ OFFSET_ASSERT(fclItemUpperUiState, animTime, 112);
 OFFSET_ASSERT(fclItemUpperUiState, phase, 116);
 OFFSET_ASSERT(fclItemUpperUiState, isReady, 118);
 OFFSET_ASSERT(fclItemUpperUiState, unk77, 119);
+OFFSET_ASSERT(fclItemUpperUiState, topCursorCur, 11284);
+OFFSET_ASSERT(fclItemUpperUiState, unk2ce8, 11496);
+OFFSET_ASSERT(fclItemUpperUiState, topCursorPrev, 11524);
+OFFSET_ASSERT(fclItemUpperUiState, unk2dd8, 11736);
 OFFSET_ASSERT(fclItemUpperUiState, scrollTime, 11768);
 
 /// Size 0x8.
@@ -929,91 +1244,6 @@ OFFSET_ASSERT(fclTopCursorDrawWork, mode, 474);
 OFFSET_ASSERT(fclTopCursorDrawWork, unk1dc, 476);
 OFFSET_ASSERT(fclTopCursorDrawWork, pSpr, 2424);
 
-/// Size 0xD4.
-typedef struct fclTopCursorEntry_tag
-{
-    f32 basePosX; ///< 0x0
-    f32 basePosY; ///< 0x4
-    f32 baseSizeX; ///< 0x8
-    f32 baseSizeY; ///< 0xC
-    u8 baseColorR; ///< 0x10
-    u8 baseColorG; ///< 0x11
-    u8 baseColorB; ///< 0x12
-    u8 unk13[29]; ///< 0x13
-    f32 focusPosX; ///< 0x30
-    f32 focusPosY; ///< 0x34
-    f32 focusSizeX; ///< 0x38
-    f32 focusSizeY; ///< 0x3C
-    u8 focusColorR; ///< 0x40
-    u8 focusColorG; ///< 0x41
-    u8 focusColorB; ///< 0x42
-    u8 unk43[29]; ///< 0x43
-    f32 selectPosX; ///< 0x60
-    f32 selectPosY; ///< 0x64
-    f32 selectSizeX; ///< 0x68
-    f32 selectSizeY; ///< 0x6C
-    u8 selectColorR; ///< 0x70
-    u8 selectColorG; ///< 0x71
-    u8 selectColorB; ///< 0x72
-    u8 unk73[29]; ///< 0x73
-    f32 activePosX; ///< 0x90
-    f32 activePosY; ///< 0x94
-    f32 activeSizeX; ///< 0x98
-    f32 activeSizeY; ///< 0x9C
-    u8 activeColorR; ///< 0xA0
-    u8 activeColorG; ///< 0xA1
-    u8 activeColorB; ///< 0xA2
-    u8 unka3[29]; ///< 0xA3
-    f32 dimPosX; ///< 0xC0
-    f32 dimPosY; ///< 0xC4
-    f32 dimSizeX; ///< 0xC8
-    f32 dimSizeY; ///< 0xCC
-    u8 dimColorR; ///< 0xD0
-    u8 dimColorG; ///< 0xD1
-    u8 dimColorB; ///< 0xD2
-    u8 pad_d3[1]; ///< 0xD3
-} fclTopCursorEntry;
-SIZE_ASSERT(fclTopCursorEntry, 212);
-OFFSET_ASSERT(fclTopCursorEntry, basePosX, 0);
-OFFSET_ASSERT(fclTopCursorEntry, basePosY, 4);
-OFFSET_ASSERT(fclTopCursorEntry, baseSizeX, 8);
-OFFSET_ASSERT(fclTopCursorEntry, baseSizeY, 12);
-OFFSET_ASSERT(fclTopCursorEntry, baseColorR, 16);
-OFFSET_ASSERT(fclTopCursorEntry, baseColorG, 17);
-OFFSET_ASSERT(fclTopCursorEntry, baseColorB, 18);
-OFFSET_ASSERT(fclTopCursorEntry, unk13, 19);
-OFFSET_ASSERT(fclTopCursorEntry, focusPosX, 48);
-OFFSET_ASSERT(fclTopCursorEntry, focusPosY, 52);
-OFFSET_ASSERT(fclTopCursorEntry, focusSizeX, 56);
-OFFSET_ASSERT(fclTopCursorEntry, focusSizeY, 60);
-OFFSET_ASSERT(fclTopCursorEntry, focusColorR, 64);
-OFFSET_ASSERT(fclTopCursorEntry, focusColorG, 65);
-OFFSET_ASSERT(fclTopCursorEntry, focusColorB, 66);
-OFFSET_ASSERT(fclTopCursorEntry, unk43, 67);
-OFFSET_ASSERT(fclTopCursorEntry, selectPosX, 96);
-OFFSET_ASSERT(fclTopCursorEntry, selectPosY, 100);
-OFFSET_ASSERT(fclTopCursorEntry, selectSizeX, 104);
-OFFSET_ASSERT(fclTopCursorEntry, selectSizeY, 108);
-OFFSET_ASSERT(fclTopCursorEntry, selectColorR, 112);
-OFFSET_ASSERT(fclTopCursorEntry, selectColorG, 113);
-OFFSET_ASSERT(fclTopCursorEntry, selectColorB, 114);
-OFFSET_ASSERT(fclTopCursorEntry, unk73, 115);
-OFFSET_ASSERT(fclTopCursorEntry, activePosX, 144);
-OFFSET_ASSERT(fclTopCursorEntry, activePosY, 148);
-OFFSET_ASSERT(fclTopCursorEntry, activeSizeX, 152);
-OFFSET_ASSERT(fclTopCursorEntry, activeSizeY, 156);
-OFFSET_ASSERT(fclTopCursorEntry, activeColorR, 160);
-OFFSET_ASSERT(fclTopCursorEntry, activeColorG, 161);
-OFFSET_ASSERT(fclTopCursorEntry, activeColorB, 162);
-OFFSET_ASSERT(fclTopCursorEntry, unka3, 163);
-OFFSET_ASSERT(fclTopCursorEntry, dimPosX, 192);
-OFFSET_ASSERT(fclTopCursorEntry, dimPosY, 196);
-OFFSET_ASSERT(fclTopCursorEntry, dimSizeX, 200);
-OFFSET_ASSERT(fclTopCursorEntry, dimSizeY, 204);
-OFFSET_ASSERT(fclTopCursorEntry, dimColorR, 208);
-OFFSET_ASSERT(fclTopCursorEntry, dimColorG, 209);
-OFFSET_ASSERT(fclTopCursorEntry, dimColorB, 210);
-
 #ifdef __cplusplus
 /// Size 0x8.
 class gameWipeEffect
@@ -1028,13 +1258,13 @@ SIZE_ASSERT(gameWipeEffect, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclItemCheckEquipBonus(s64 a1);
-s64 fclWeaponHasSkill(u64 itemId);
+s32 fclItemCheckEquipBonus(s64 a1);
+s32 fclWeaponHasSkill(u64 itemId);
 void fclWeaponDrawBonusText(u32 a0, u8 a1, u32 a2, u8 a3, s32 a4, s32 a5, u16 a6, f32 a7, f32 a8, long double a9, f32 a10);
-void fclItemGetSortKey(u32 a1, s32 a1_, s32 a3, u16 a4, f32 a5, f32 a6, long double a7, long double a8);
-void fclWeaponDrawBonusFront(u32 a1, s32 a1_, s32 a3, u16 a4, f32 a5, f32 a6, long double a7);
+void fclItemGetSortKey(u32 a1, s32 a2, s32 a3, u16 a4, f32 a5, f32 a6, long double a7, long double a8);
+void fclWeaponDrawBonusFront(u32 a1, s32 a2, s32 a3, u16 a4, f32 a5, f32 a6, long double a7);
 void fclWeaponDrawLabel(u32 a0, s32 a1, s32 a2, u16 a3, f32 a4, f32 a5, long double a6, f32 a7);
-s64 fclEquipBonusDraw(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f32 a9, f32 a10, f64 a11, f32 a12);
+s32 fclEquipBonusDraw(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f32 a9, f32 a10, f64 a11, f32 a12);
 s64 fclItemStartEx(gfdTask *a1);
 s64 fclItemAnimStart(fclItemAnimWork *a0);
 bool fclItemCheckAnimEnd(fclItemMenuTask *a0);
@@ -1060,13 +1290,13 @@ void fclItemCaptureMaskStart(_fclItemWork_t *pWork);
 void fclItemBgDotInit(s64 a1);
 void fclItemParticleInit(fclItemParticleWork *a0, u16 a1);
 void fclItemDrawUpperUi(s64 a0, fclItemUpperUiState *a1);
-s64 fclItemMoneyBaseDraw(s64 a1, fclItemMoneyDrawState *a1_);
+s64 fclItemMoneyBaseDraw(s64 a1, fclItemMoneyDrawState *a2);
 s64 fclItemBGDrawHigh(fclItemBgDrawWork *a0);
 void curtainPolyDraw(fclItemBgColor *a0, fclItemBgColor *a1, f32 a2, f32 a3, f32 a4, f32 a5);
 void BgRingAlphaDraw(_bgRing1Work_t *pRing, s32 parts, s16 in_Time, s16 max_Time, s16 num);
 void fclItemUpdateBgWordColor(fclItemBgWordFadeWork *a0, s32 a1, s32 a2, s32 a3);
-void fclItemBgWordRingDraw(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
-void fclItemBGRing(void *a1, s64 a1_, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+void fclItemBgWordRingDraw(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
+void fclItemBGRing(void *a1, s64 a2, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void fclItemBgCurveRingDraw(void *a0, s32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, s64 a8, s16 a9, char a10);
 void fclBgCircleDraw(s64 a0, s16 a1, void *a2, void *a3, void *a4, void *a5, char a6, f32 a7);
 void fclBgRingFillDraw(s64 a0, s64 a1, void *a2, s32 a3, char a4, void *a5, s16 a6, u16 a7, f32 a8, char a9);

@@ -27,9 +27,9 @@ s64 fclShopBaseGetSlotRecord(s64 a1);
 s64 fclShopBaseGetTradeRecord(s64 a1);
 s64 fclCmbGetCommonDataEntry(s64 a1);
 ilist_s *fclShopBaseCreateHelpList(u64 a0);
-s64 fclShopBaseCheckItemListed(s64 a1);
-s64 fclCheckHiddenItem(s64 a1);
-s64 fclCommonCheckHelp(s64 a1);
+s32 fclShopBaseCheckItemListed(s64 a1);
+s32 fclCheckHiddenItem(s64 a1);
+s32 fclCommonCheckHelp(s64 a1);
 void *fclShopBaseGetBookBonusTable(void);
 void *fclShopBaseGetCardTradeTable(void);
 sub_984A10_ret_t *fclGetMaterialTradeTable(void);
@@ -38,7 +38,7 @@ s64 fclShopBaseGetMarketTable(s64 a1);
 void *fclShopBaseGetSpecialTable(void);
 u32 fclShopBaseGetDefaultItemId(void);
 s64 fclShopBaseGetTableEntry(s64 a1);
-s64 fclShopBaseGetTableFlag(s64 a1);
+s32 fclShopBaseGetTableFlag(s64 a1);
 #ifdef __cplusplus
 }
 #endif

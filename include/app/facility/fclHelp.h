@@ -68,16 +68,16 @@ extern "C" {
 #endif
 s32 fclHelpInitialize(s32 msg_type, char *pdata);
 void fclHelpRelease(s32 msg_type);
-s64 fclHelpDrawEx(u32 a1, s32 a1_, s32 a3, s32 a4, u32 a5, f32 a6, f32 a7, long double a8);
-s64 fclHelpDrawItemFont(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f64 a7);
+s64 fclHelpDrawEx(u32 a1, s32 a2, s32 a3, s32 a4, u32 a5, f32 a6, f32 a7, long double a8);
+s64 fclHelpDrawItemFont(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f64 a7);
 s32 fclHelpDrawExRotate(f32 x, f32 y, f32 z, u32 rgba, f32 rot, s32 style, s32 colno, s32 State, s32 type, s32 index);
 void fclHelpCreateStepFont(s32 a0, s32 a1, s32 a2, u32 a3, fclHelpStepFont *a4);
 void HelpMessageDraw(s32 index, f32 x, f32 y, f32 z, u32 rgba, s32 style, s32 colno, char type);
-s64 fclHelpDrawEx_SetStep(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f32 a9, f32 a10, f64 a11, f32 a12);
+s64 fclHelpDrawEx_SetStep(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f32 a9, f32 a10, f64 a11, f32 a12);
 s32 fclHelpDraw_SetStep(f32 x, f32 y, f32 z, u32 rgba, s32 style, s32 colno, s32 type, s32 index, u32 step);
 s32 fclHelpDrawRotate_SetStep(f32 x, f32 y, f32 z, u32 rgba, f32 rot, s32 style, s32 colno, s32 type, s32 index, u32 step);
 s64 fclHelpDrawItemFontEx(u32 a0, s32 a1, s32 a2, s32 a3, u32 a4, fclHelpItemFontPos *a5, f32 a6, f32 a7, long double a8);
-s64 fclHelpQueueItemFontTask(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, f32 a8, f32 a9, f32 a10);
+s64 fclHelpQueueItemFontTask(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, f32 a8, f32 a9, f32 a10);
 void fclHelpDrawItemFontTask(s64 a0, fclHelpItemFontTask *a1, f64 a2, f64 a3, long double a4);
 #ifdef __cplusplus
 }

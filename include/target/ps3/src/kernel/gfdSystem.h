@@ -35,10 +35,10 @@ void gfdLocalTime(gfdTime *pTime);
 s64 nxOsGetAvailableCoreMask(void);
 s32 gfdAtomicIncrement(s32 *ptr);
 s32 gfdAtomicDecrement(s32 *ptr);
-s64 gfdAtomicAdd(void *a1, s64 a1_);
-s64 gfdAtomicAddressAdd(void *a1, s64 a1_);
-s64 gfdAtomicOr(void *a1, s64 a1_);
-s64 gfdAtomicAnd(void *a1, s64 a1_);
+s32 gfdAtomicAdd(void *a1, s64 a2);
+s64 gfdAtomicAddressAdd(void *a1, s64 a2);
+s64 gfdAtomicOr(void *a1, s64 a2);
+s64 gfdAtomicAnd(void *a1, s64 a2);
 void gfdMutexInitialize(u32 *pMutex);
 void gfdMutexRelease(u32 *pMutex);
 void gfdMutexLock(u32 *pMutex);
@@ -49,7 +49,7 @@ s64 j__ZN2nn2os5MutexD2Ev_0_0(s64 a1);
 void gfdRecursiveMutexLock(u32 *pMutex);
 void gfdRecursiveMutexUnlock(u32 *pMutex);
 u32 *gfdSemaphoreCreate(s32 initial_val, s32 max_val);
-s64 gfdSemaphoreWait(s64 a1, s64 a1_);
+s64 gfdSemaphoreWait(s64 a1, s64 a2);
 s64 gfdSemaphorePost(void *a0, s32 a1);
 #ifdef __cplusplus
 }

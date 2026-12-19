@@ -20,13 +20,13 @@ OFFSET_ASSERT(cmmMiscCountText, total, 12);
 #ifdef __cplusplus
 extern "C" {
 #endif
-cmmMiscCountText *cmmMiscAddCount(s64 a1, s32 a1_);
+cmmMiscCountText *cmmMiscAddCount(s64 a1, s32 a2);
 u32 cmmMiscGetCount(s64 id);
 void cmmMiscSetComplete(u32 a0);
 u8 cmmMiscGetComplete(s64 id);
-s64 cmmMiscCheckMember(s64 format);
-s64 cmmIdCheckFlag(s64 a1);
-s64 cmmFuncGetEnableState(s64 a1);
+s32 cmmMiscCheckMember(s64 format);
+s32 cmmIdCheckFlag(s64 a1);
+s32 cmmFuncGetEnableState(s64 a1);
 s64 cmmFuncIsEnable(s64 a1);
 #ifdef __cplusplus
 }

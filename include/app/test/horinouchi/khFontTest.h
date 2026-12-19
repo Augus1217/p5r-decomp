@@ -3,13 +3,15 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/test/fclName.h"
 
 /// Size 0x5E28.
 typedef struct _chatMessWindow_tag
 {
     u8 unk0[4]; ///< 0x0
     s16 state; ///< 0x4
-    u8 unk6[1414]; ///< 0x6
+    u8 unk6[1106]; ///< 0x6
+    s16 pageData[154]; ///< 0x458
     s32 pageIdx; ///< 0x58C
     u8 unk590[1320]; ///< 0x590
     s64 pCurEntry; ///< 0xAB8
@@ -30,7 +32,8 @@ typedef struct _chatMessWindow_tag
     f32 scrollY; ///< 0xB00
     f32 scrollW; ///< 0xB04
     f32 scrollH; ///< 0xB08
-    u8 unkb0c[8]; ///< 0xB0C
+    f32 scrollDestX; ///< 0xB0C
+    f32 field_b10; ///< 0xB10
     s32 scrollBase; ///< 0xB14
     s64 slotFlags; ///< 0xB18
     s64 touchPos; ///< 0xB20
@@ -68,6 +71,7 @@ SIZE_ASSERT(chatMessWindow_t, 24104);
 OFFSET_ASSERT(chatMessWindow_t, unk0, 0);
 OFFSET_ASSERT(chatMessWindow_t, state, 4);
 OFFSET_ASSERT(chatMessWindow_t, unk6, 6);
+OFFSET_ASSERT(chatMessWindow_t, pageData, 1112);
 OFFSET_ASSERT(chatMessWindow_t, pageIdx, 1420);
 OFFSET_ASSERT(chatMessWindow_t, unk590, 1424);
 OFFSET_ASSERT(chatMessWindow_t, pCurEntry, 2744);
@@ -88,7 +92,8 @@ OFFSET_ASSERT(chatMessWindow_t, scrollX, 2812);
 OFFSET_ASSERT(chatMessWindow_t, scrollY, 2816);
 OFFSET_ASSERT(chatMessWindow_t, scrollW, 2820);
 OFFSET_ASSERT(chatMessWindow_t, scrollH, 2824);
-OFFSET_ASSERT(chatMessWindow_t, unkb0c, 2828);
+OFFSET_ASSERT(chatMessWindow_t, scrollDestX, 2828);
+OFFSET_ASSERT(chatMessWindow_t, field_b10, 2832);
 OFFSET_ASSERT(chatMessWindow_t, scrollBase, 2836);
 OFFSET_ASSERT(chatMessWindow_t, slotFlags, 2840);
 OFFSET_ASSERT(chatMessWindow_t, touchPos, 2848);
@@ -121,6 +126,62 @@ OFFSET_ASSERT(chatMessWindow_t, unk5ae8, 23272);
 OFFSET_ASSERT(chatMessWindow_t, unk5b20, 23328);
 OFFSET_ASSERT(chatMessWindow_t, unk5b28, 23336);
 OFFSET_ASSERT(chatMessWindow_t, unk5e20, 24096);
+
+/// Size 0x8.
+typedef struct cmpPanelCursorIndex_tag
+{
+    u8 unk0[2]; ///< 0x0
+    s16 indexX; ///< 0x2
+    u8 unk4[2]; ///< 0x4
+    s16 indexY; ///< 0x6
+} cmpPanelCursorIndex;
+SIZE_ASSERT(cmpPanelCursorIndex, 8);
+OFFSET_ASSERT(cmpPanelCursorIndex, unk0, 0);
+OFFSET_ASSERT(cmpPanelCursorIndex, indexX, 2);
+OFFSET_ASSERT(cmpPanelCursorIndex, unk4, 4);
+OFFSET_ASSERT(cmpPanelCursorIndex, indexY, 6);
+
+/// Size 0x38.
+typedef struct cmpPanelHighlightRange_tag
+{
+    f32 rangeValue; ///< 0x0
+    u8 unk4[20]; ///< 0x4
+    f32 rangeStart; ///< 0x18
+    u8 unk1c[20]; ///< 0x1C
+    f32 rangeEnd; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+} cmpPanelHighlightRange;
+SIZE_ASSERT(cmpPanelHighlightRange, 56);
+OFFSET_ASSERT(cmpPanelHighlightRange, rangeValue, 0);
+OFFSET_ASSERT(cmpPanelHighlightRange, unk4, 4);
+OFFSET_ASSERT(cmpPanelHighlightRange, rangeStart, 24);
+OFFSET_ASSERT(cmpPanelHighlightRange, unk1c, 28);
+OFFSET_ASSERT(cmpPanelHighlightRange, rangeEnd, 48);
+OFFSET_ASSERT(cmpPanelHighlightRange, unk34, 52);
+
+/// Size 0x48.
+typedef struct cmpPanelItemFade_tag
+{
+    f32 fadeValue; ///< 0x0
+    f32 fadeStart; ///< 0x4
+    f32 fadeEnd; ///< 0x8
+    u8 unkc[32]; ///< 0xC
+    f32 posX; ///< 0x2C
+    f32 posY; ///< 0x30
+    u8 unk34[12]; ///< 0x34
+    f32 alpha; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+} cmpPanelItemFade;
+SIZE_ASSERT(cmpPanelItemFade, 72);
+OFFSET_ASSERT(cmpPanelItemFade, fadeValue, 0);
+OFFSET_ASSERT(cmpPanelItemFade, fadeStart, 4);
+OFFSET_ASSERT(cmpPanelItemFade, fadeEnd, 8);
+OFFSET_ASSERT(cmpPanelItemFade, unkc, 12);
+OFFSET_ASSERT(cmpPanelItemFade, posX, 44);
+OFFSET_ASSERT(cmpPanelItemFade, posY, 48);
+OFFSET_ASSERT(cmpPanelItemFade, unk34, 52);
+OFFSET_ASSERT(cmpPanelItemFade, alpha, 64);
+OFFSET_ASSERT(cmpPanelItemFade, unk44, 68);
 
 /// Size 0x20.
 typedef struct evtCmdTableAllocEntry_tag
@@ -159,7 +220,7 @@ typedef struct evtCmdTableModelRotateTask_tag
     evtCmdTableObjFactory *pFactory; ///< 0x8
     evtCmdTableRefSlot *pItems; ///< 0x10
     s64 itemCount; ///< 0x18
-    u8 unk20[8]; ///< 0x20
+    s64 state; ///< 0x20
     evtCmdTableAllocator *pAllocator; ///< 0x28
     s64 pModel; ///< 0x30
 } evtCmdTableModelRotateTask;
@@ -168,7 +229,7 @@ OFFSET_ASSERT(evtCmdTableModelRotateTask, taskId, 0);
 OFFSET_ASSERT(evtCmdTableModelRotateTask, pFactory, 8);
 OFFSET_ASSERT(evtCmdTableModelRotateTask, pItems, 16);
 OFFSET_ASSERT(evtCmdTableModelRotateTask, itemCount, 24);
-OFFSET_ASSERT(evtCmdTableModelRotateTask, unk20, 32);
+OFFSET_ASSERT(evtCmdTableModelRotateTask, state, 32);
 OFFSET_ASSERT(evtCmdTableModelRotateTask, pAllocator, 40);
 OFFSET_ASSERT(evtCmdTableModelRotateTask, pModel, 48);
 
@@ -249,11 +310,15 @@ typedef struct fldAreaTextDraw_tag
     f32 unk10c; ///< 0x10C
     f32 unk110; ///< 0x110
     f32 unk114; ///< 0x114
-    u8 unk118[16]; ///< 0x118
+    u8 unk118[4]; ///< 0x118
+    s32 textFlags; ///< 0x11C
+    u8 unk120[8]; ///< 0x120
     f32 colorR; ///< 0x128
     f32 colorG; ///< 0x12C
     f32 colorB; ///< 0x130
-    u8 unk134[16]; ///< 0x134
+    u8 unk134[4]; ///< 0x134
+    s32 edgeFlags; ///< 0x138
+    u8 unk13c[8]; ///< 0x13C
     f32 edgeR; ///< 0x144
     f32 edgeG; ///< 0x148
     f32 edgeB; ///< 0x14C
@@ -337,10 +402,14 @@ OFFSET_ASSERT(fldAreaTextDraw, unk10c, 268);
 OFFSET_ASSERT(fldAreaTextDraw, unk110, 272);
 OFFSET_ASSERT(fldAreaTextDraw, unk114, 276);
 OFFSET_ASSERT(fldAreaTextDraw, unk118, 280);
+OFFSET_ASSERT(fldAreaTextDraw, textFlags, 284);
+OFFSET_ASSERT(fldAreaTextDraw, unk120, 288);
 OFFSET_ASSERT(fldAreaTextDraw, colorR, 296);
 OFFSET_ASSERT(fldAreaTextDraw, colorG, 300);
 OFFSET_ASSERT(fldAreaTextDraw, colorB, 304);
 OFFSET_ASSERT(fldAreaTextDraw, unk134, 308);
+OFFSET_ASSERT(fldAreaTextDraw, edgeFlags, 312);
+OFFSET_ASSERT(fldAreaTextDraw, unk13c, 316);
 OFFSET_ASSERT(fldAreaTextDraw, edgeR, 324);
 OFFSET_ASSERT(fldAreaTextDraw, edgeG, 328);
 OFFSET_ASSERT(fldAreaTextDraw, edgeB, 332);
@@ -464,7 +533,10 @@ typedef struct khFontTestCameraUpdateWork_tag
     f32 posX; ///< 0x108
     u8 unk10c_[12]; ///< 0x10C
     f32 unk108; ///< 0x118
-    u8 unk10c[1152]; ///< 0x11C
+    u8 unk10c[1136]; ///< 0x11C
+    s32 rowIdx; ///< 0x58C
+    s32 colIdx; ///< 0x590
+    u8 unk594_[8]; ///< 0x594
     s32 unk58c; ///< 0x59C
     s32 unk590; ///< 0x5A0
     u8 unk594[1660]; ///< 0x5A4
@@ -515,6 +587,9 @@ OFFSET_ASSERT(khFontTestCameraUpdateWork, posX, 264);
 OFFSET_ASSERT(khFontTestCameraUpdateWork, unk10c_, 268);
 OFFSET_ASSERT(khFontTestCameraUpdateWork, unk108, 280);
 OFFSET_ASSERT(khFontTestCameraUpdateWork, unk10c, 284);
+OFFSET_ASSERT(khFontTestCameraUpdateWork, rowIdx, 1420);
+OFFSET_ASSERT(khFontTestCameraUpdateWork, colIdx, 1424);
+OFFSET_ASSERT(khFontTestCameraUpdateWork, unk594_, 1428);
 OFFSET_ASSERT(khFontTestCameraUpdateWork, unk58c, 1436);
 OFFSET_ASSERT(khFontTestCameraUpdateWork, unk590, 1440);
 OFFSET_ASSERT(khFontTestCameraUpdateWork, unk594, 1444);
@@ -582,7 +657,9 @@ typedef struct khFontTestDrawListWork_tag
     s16 drawType; ///< 0x78
     u8 unk7a[62]; ///< 0x7A
     s64 pSprite; ///< 0xB8
-    u8 unkc0[1228]; ///< 0xC0
+    s16 field_c0; ///< 0xC0
+    u8 unkc2[918]; ///< 0xC2
+    s16 slotFlags[154]; ///< 0x458
     s32 index; ///< 0x58C
     u8 unk590[4]; ///< 0x590
     s16 slotIdA; ///< 0x594
@@ -641,7 +718,9 @@ OFFSET_ASSERT(khFontTestDrawListWork, unk74, 116);
 OFFSET_ASSERT(khFontTestDrawListWork, drawType, 120);
 OFFSET_ASSERT(khFontTestDrawListWork, unk7a, 122);
 OFFSET_ASSERT(khFontTestDrawListWork, pSprite, 184);
-OFFSET_ASSERT(khFontTestDrawListWork, unkc0, 192);
+OFFSET_ASSERT(khFontTestDrawListWork, field_c0, 192);
+OFFSET_ASSERT(khFontTestDrawListWork, unkc2, 194);
+OFFSET_ASSERT(khFontTestDrawListWork, slotFlags, 1112);
 OFFSET_ASSERT(khFontTestDrawListWork, index, 1420);
 OFFSET_ASSERT(khFontTestDrawListWork, unk590, 1424);
 OFFSET_ASSERT(khFontTestDrawListWork, slotIdA, 1428);
@@ -848,7 +927,10 @@ typedef struct khFontTestMenuInputWork_tag
     u8 isDirty; ///< 0x3C
     u8 unk3d[3]; ///< 0x3D
     s32 lastSelIdx; ///< 0x40
-    u8 unk44[16]; ///< 0x44
+    f32 marginX; ///< 0x44
+    f32 field_48; ///< 0x48
+    f32 marginY; ///< 0x4C
+    f32 field_50; ///< 0x50
     s32 frameCount; ///< 0x54
     u8 isLocked; ///< 0x58
     u8 unk59[3]; ///< 0x59
@@ -882,14 +964,17 @@ typedef struct khFontTestMenuInputWork_tag
     s16 isPending; ///< 0x2E6
     u8 unk2e8[22]; ///< 0x2E8
     s16 hasItem; ///< 0x2FE
-    u8 unk300[598]; ///< 0x300
+    u16 field_300; ///< 0x300
+    u8 unk302[342]; ///< 0x302
+    s16 wordList[127]; ///< 0x458
     s16 wordIdx; ///< 0x556
-    u8 unk558[48]; ///< 0x558
+    u8 unk558[8]; ///< 0x558
+    s16 stepKinds[20]; ///< 0x560
     s16 stepCount; ///< 0x588
     u8 unk58a[2]; ///< 0x58A
     s32 stage; ///< 0x58C
     s32 savedStage; ///< 0x590
-    u8 unk594[32]; ///< 0x594
+    s16 optionWords[16]; ///< 0x594
     s16 hitCount; ///< 0x5B4
     u8 unk5b6[1]; ///< 0x5B6
     u8 isOn; ///< 0x5B7
@@ -931,7 +1016,12 @@ typedef struct khFontTestMenuInputWork_tag
     s64 boundsC; ///< 0xA10
     _055B979D277805594691668546E814ED boundsD; ///< 0xA18
     s32 hitWidth; ///< 0xA20
-    u8 unka24[24]; ///< 0xA24
+    f32 pivotX; ///< 0xA24
+    f32 field_a28; ///< 0xA28
+    f32 pivotY; ///< 0xA2C
+    f32 field_a30; ///< 0xA30
+    f32 pivotZ; ///< 0xA34
+    f32 field_a38; ///< 0xA38
     s32 dimX; ///< 0xA3C
     s64 dimY; ///< 0xA40
     s64 dimZ; ///< 0xA48
@@ -1033,7 +1123,10 @@ OFFSET_ASSERT(khFontTestMenuInputWork, scrollIdx, 56);
 OFFSET_ASSERT(khFontTestMenuInputWork, isDirty, 60);
 OFFSET_ASSERT(khFontTestMenuInputWork, unk3d, 61);
 OFFSET_ASSERT(khFontTestMenuInputWork, lastSelIdx, 64);
-OFFSET_ASSERT(khFontTestMenuInputWork, unk44, 68);
+OFFSET_ASSERT(khFontTestMenuInputWork, marginX, 68);
+OFFSET_ASSERT(khFontTestMenuInputWork, field_48, 72);
+OFFSET_ASSERT(khFontTestMenuInputWork, marginY, 76);
+OFFSET_ASSERT(khFontTestMenuInputWork, field_50, 80);
 OFFSET_ASSERT(khFontTestMenuInputWork, frameCount, 84);
 OFFSET_ASSERT(khFontTestMenuInputWork, isLocked, 88);
 OFFSET_ASSERT(khFontTestMenuInputWork, unk59, 89);
@@ -1067,14 +1160,17 @@ OFFSET_ASSERT(khFontTestMenuInputWork, unk2dc, 732);
 OFFSET_ASSERT(khFontTestMenuInputWork, isPending, 742);
 OFFSET_ASSERT(khFontTestMenuInputWork, unk2e8, 744);
 OFFSET_ASSERT(khFontTestMenuInputWork, hasItem, 766);
-OFFSET_ASSERT(khFontTestMenuInputWork, unk300, 768);
+OFFSET_ASSERT(khFontTestMenuInputWork, field_300, 768);
+OFFSET_ASSERT(khFontTestMenuInputWork, unk302, 770);
+OFFSET_ASSERT(khFontTestMenuInputWork, wordList, 1112);
 OFFSET_ASSERT(khFontTestMenuInputWork, wordIdx, 1366);
 OFFSET_ASSERT(khFontTestMenuInputWork, unk558, 1368);
+OFFSET_ASSERT(khFontTestMenuInputWork, stepKinds, 1376);
 OFFSET_ASSERT(khFontTestMenuInputWork, stepCount, 1416);
 OFFSET_ASSERT(khFontTestMenuInputWork, unk58a, 1418);
 OFFSET_ASSERT(khFontTestMenuInputWork, stage, 1420);
 OFFSET_ASSERT(khFontTestMenuInputWork, savedStage, 1424);
-OFFSET_ASSERT(khFontTestMenuInputWork, unk594, 1428);
+OFFSET_ASSERT(khFontTestMenuInputWork, optionWords, 1428);
 OFFSET_ASSERT(khFontTestMenuInputWork, hitCount, 1460);
 OFFSET_ASSERT(khFontTestMenuInputWork, unk5b6, 1462);
 OFFSET_ASSERT(khFontTestMenuInputWork, isOn, 1463);
@@ -1116,7 +1212,12 @@ OFFSET_ASSERT(khFontTestMenuInputWork, boundsB, 2568);
 OFFSET_ASSERT(khFontTestMenuInputWork, boundsC, 2576);
 OFFSET_ASSERT(khFontTestMenuInputWork, boundsD, 2584);
 OFFSET_ASSERT(khFontTestMenuInputWork, hitWidth, 2592);
-OFFSET_ASSERT(khFontTestMenuInputWork, unka24, 2596);
+OFFSET_ASSERT(khFontTestMenuInputWork, pivotX, 2596);
+OFFSET_ASSERT(khFontTestMenuInputWork, field_a28, 2600);
+OFFSET_ASSERT(khFontTestMenuInputWork, pivotY, 2604);
+OFFSET_ASSERT(khFontTestMenuInputWork, field_a30, 2608);
+OFFSET_ASSERT(khFontTestMenuInputWork, pivotZ, 2612);
+OFFSET_ASSERT(khFontTestMenuInputWork, field_a38, 2616);
 OFFSET_ASSERT(khFontTestMenuInputWork, dimX, 2620);
 OFFSET_ASSERT(khFontTestMenuInputWork, dimY, 2624);
 OFFSET_ASSERT(khFontTestMenuInputWork, dimZ, 2632);
@@ -1300,7 +1401,8 @@ OFFSET_ASSERT(khFontTestMouseWork, prevMode, 184);
 /// Size 0x468.
 typedef struct khFontTestNewCheckWork_tag
 {
-    u8 unk0[1112]; ///< 0x0
+    u8 unk0[872]; ///< 0x0
+    u16 optionIds[120]; ///< 0x368
     s16 numFirst; ///< 0x458
     s16 numSecond; ///< 0x45A
     s16 numThird; ///< 0x45C
@@ -1311,6 +1413,7 @@ typedef struct khFontTestNewCheckWork_tag
 } khFontTestNewCheckWork;
 SIZE_ASSERT(khFontTestNewCheckWork, 1128);
 OFFSET_ASSERT(khFontTestNewCheckWork, unk0, 0);
+OFFSET_ASSERT(khFontTestNewCheckWork, optionIds, 872);
 OFFSET_ASSERT(khFontTestNewCheckWork, numFirst, 1112);
 OFFSET_ASSERT(khFontTestNewCheckWork, numSecond, 1114);
 OFFSET_ASSERT(khFontTestNewCheckWork, numThird, 1116);
@@ -1464,7 +1567,12 @@ typedef struct khFontTestPalaceMakerWork_tag
     s16 active; ///< 0x27A
     u8 unk27c[2]; ///< 0x27C
     s16 ready; ///< 0x27E
-    u8 unk280[780]; ///< 0x280
+    u8 unk280[4]; ///< 0x280
+    cmpPanelCursorIndex cursorA; ///< 0x284
+    u8 unk28c[40]; ///< 0x28C
+    cmpPanelCursorIndex cursorB; ///< 0x2B4
+    u8 unk2bc[2]; ///< 0x2BC
+    s16 itemGrid[359]; ///< 0x2BE
     s32 rowIdx; ///< 0x58C
     s32 colIdx; ///< 0x590
     s16 itemIdA; ///< 0x594
@@ -1488,7 +1596,9 @@ typedef struct khFontTestPalaceMakerWork_tag
     u8 unk5b9[23]; ///< 0x5B9
     f32 curX; ///< 0x5D0
     f32 curY; ///< 0x5D4
-    u8 unk5d8[48]; ///< 0x5D8
+    u8 unk5d8[28]; ///< 0x5D8
+    f32 curScale; ///< 0x5F4
+    u8 unk5f8[16]; ///< 0x5F8
     f32 maxX; ///< 0x608
     f32 maxY; ///< 0x60C
     u8 unk610[30]; ///< 0x610
@@ -1547,17 +1657,30 @@ typedef struct khFontTestPalaceMakerWork_tag
     u8 unk72c[4]; ///< 0x72C
     f32 scrollPos; ///< 0x730
     f32 scrollSpeed; ///< 0x734
-    u8 unk738[67]; ///< 0x738
+    fclNameEntryBlendValue nameBlendA; ///< 0x738
+    u8 unk740[24]; ///< 0x740
+    fclNameEntryBlendValue nameBlendB; ///< 0x758
+    u8 unk760[27]; ///< 0x760
     u8 isBusy; ///< 0x77B
     u8 unk77c[4]; ///< 0x77C
     f32 anchorX; ///< 0x780
     f32 anchorY; ///< 0x784
-    u8 unk788[67]; ///< 0x788
+    fclNameEntryBlendValue nameBlendC; ///< 0x788
+    fclNameEntryBlendValue nameBlendD; ///< 0x790
+    u8 unk798[16]; ///< 0x798
+    fclNameEntryBlendValue nameBlendE; ///< 0x7A8
+    fclNameEntryBlendValue nameBlendF; ///< 0x7B0
+    u8 unk7b8[19]; ///< 0x7B8
     u8 isWaiting; ///< 0x7CB
     u8 unk7cc[4]; ///< 0x7CC
     f32 moveX; ///< 0x7D0
     f32 moveY; ///< 0x7D4
-    u8 unk7d8[528]; ///< 0x7D8
+    cmpPanelItemFade itemFade; ///< 0x7D8
+    u8 unk820[340]; ///< 0x820
+    f32 popTime; ///< 0x974
+    u8 unk978[40]; ///< 0x978
+    cmpPanelHighlightRange highlightRange; ///< 0x9A0
+    u8 unk9d8[16]; ///< 0x9D8
     f32 popCur; ///< 0x9E8
     u8 unk9ec[4]; ///< 0x9EC
     f32 valueCur; ///< 0x9F0
@@ -1567,7 +1690,8 @@ typedef struct khFontTestPalaceMakerWork_tag
     f32 popEnd; ///< 0xA20
     u8 unka24[4]; ///< 0xA24
     f32 valueMax; ///< 0xA28
-    u8 unka2c[44]; ///< 0xA2C
+    fclNameEntryBlendValue nameBlendG; ///< 0xA2C
+    u8 unka34[36]; ///< 0xA34
     u8 isFocused; ///< 0xA58
     u8 isPressed; ///< 0xA59
     u8 unka5a[6]; ///< 0xA5A
@@ -1577,7 +1701,8 @@ typedef struct khFontTestPalaceMakerWork_tag
     f32 pulseBase; ///< 0xAD0
     f32 pulseTimer; ///< 0xAD4
     u8 isPulsing; ///< 0xAD8
-    u8 unkad9[51]; ///< 0xAD9
+    u8 unkad9[3]; ///< 0xAD9
+    f32 blendRates[12]; ///< 0xADC
     f32 blendA; ///< 0xB0C
     f32 blendB; ///< 0xB10
     f32 blendC; ///< 0xB14
@@ -1617,7 +1742,8 @@ typedef struct khFontTestPalaceMakerWork_tag
     s32 lastStage; ///< 0xBE0
     u8 unkbe4[12]; ///< 0xBE4
     f32 unkbf0; ///< 0xBF0
-    u8 unkbf4[20]; ///< 0xBF4
+    u8 unkbf4[4]; ///< 0xBF4
+    f32 rateList[4]; ///< 0xBF8
     f32 waitTimer; ///< 0xC08
     u8 unkc0c[4]; ///< 0xC0C
     s32 isLoaded; ///< 0xC10
@@ -1684,6 +1810,11 @@ OFFSET_ASSERT(khFontTestPalaceMakerWork, active, 634);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk27c, 636);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, ready, 638);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk280, 640);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, cursorA, 644);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk28c, 652);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, cursorB, 692);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk2bc, 700);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, itemGrid, 702);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, rowIdx, 1420);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, colIdx, 1424);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, itemIdA, 1428);
@@ -1708,6 +1839,8 @@ OFFSET_ASSERT(khFontTestPalaceMakerWork, unk5b9, 1465);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, curX, 1488);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, curY, 1492);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk5d8, 1496);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, curScale, 1524);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk5f8, 1528);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, maxX, 1544);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, maxY, 1548);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk610, 1552);
@@ -1766,17 +1899,30 @@ OFFSET_ASSERT(khFontTestPalaceMakerWork, timer, 1832);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk72c, 1836);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, scrollPos, 1840);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, scrollSpeed, 1844);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, unk738, 1848);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, nameBlendA, 1848);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk740, 1856);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, nameBlendB, 1880);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk760, 1888);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, isBusy, 1915);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk77c, 1916);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, anchorX, 1920);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, anchorY, 1924);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, unk788, 1928);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, nameBlendC, 1928);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, nameBlendD, 1936);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk798, 1944);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, nameBlendE, 1960);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, nameBlendF, 1968);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk7b8, 1976);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, isWaiting, 1995);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk7cc, 1996);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, moveX, 2000);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, moveY, 2004);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, unk7d8, 2008);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, itemFade, 2008);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk820, 2080);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, popTime, 2420);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk978, 2424);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, highlightRange, 2464);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unk9d8, 2520);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, popCur, 2536);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unk9ec, 2540);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, valueCur, 2544);
@@ -1786,7 +1932,8 @@ OFFSET_ASSERT(khFontTestPalaceMakerWork, unka08, 2568);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, popEnd, 2592);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unka24, 2596);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, valueMax, 2600);
-OFFSET_ASSERT(khFontTestPalaceMakerWork, unka2c, 2604);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, nameBlendG, 2604);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, unka34, 2612);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, isFocused, 2648);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, isPressed, 2649);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unka5a, 2650);
@@ -1797,6 +1944,7 @@ OFFSET_ASSERT(khFontTestPalaceMakerWork, pulseBase, 2768);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, pulseTimer, 2772);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, isPulsing, 2776);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unkad9, 2777);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, blendRates, 2780);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, blendA, 2828);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, blendB, 2832);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, blendC, 2836);
@@ -1837,6 +1985,7 @@ OFFSET_ASSERT(khFontTestPalaceMakerWork, lastStage, 3040);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unkbe4, 3044);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unkbf0, 3056);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unkbf4, 3060);
+OFFSET_ASSERT(khFontTestPalaceMakerWork, rateList, 3064);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, waitTimer, 3080);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, unkc0c, 3084);
 OFFSET_ASSERT(khFontTestPalaceMakerWork, isLoaded, 3088);
@@ -1869,10 +2018,27 @@ OFFSET_ASSERT(khFontTestParticleCtx, unk80, 128);
 OFFSET_ASSERT(khFontTestParticleCtx, timer, 3020);
 OFFSET_ASSERT(khFontTestParticleCtx, timerMax, 3024);
 
+/// Size 0x10.
+typedef struct khFontTestParticleSlot_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    s32 timer; ///< 0x8
+    f32 posZ; ///< 0xC
+} khFontTestParticleSlot;
+SIZE_ASSERT(khFontTestParticleSlot, 16);
+OFFSET_ASSERT(khFontTestParticleSlot, posX, 0);
+OFFSET_ASSERT(khFontTestParticleSlot, posY, 4);
+OFFSET_ASSERT(khFontTestParticleSlot, timer, 8);
+OFFSET_ASSERT(khFontTestParticleSlot, posZ, 12);
+
 /// Size 0xB8.
 typedef struct khFontTestParticleSetInit_tag
 {
-    u8 unk0[160]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    khFontTestParticleSlot slot; ///< 0x10
+    u8 unk20[100]; ///< 0x20
+    u8 entryBuf[28]; ///< 0x84
     f32 scale; ///< 0xA0
     u8 pad_a4[4]; ///< 0xA4
     s64 startTime; ///< 0xA8
@@ -1881,6 +2047,9 @@ typedef struct khFontTestParticleSetInit_tag
 } khFontTestParticleSetInit;
 SIZE_ASSERT(khFontTestParticleSetInit, 184);
 OFFSET_ASSERT(khFontTestParticleSetInit, unk0, 0);
+OFFSET_ASSERT(khFontTestParticleSetInit, slot, 16);
+OFFSET_ASSERT(khFontTestParticleSetInit, unk20, 32);
+OFFSET_ASSERT(khFontTestParticleSetInit, entryBuf, 132);
 OFFSET_ASSERT(khFontTestParticleSetInit, scale, 160);
 OFFSET_ASSERT(khFontTestParticleSetInit, startTime, 168);
 OFFSET_ASSERT(khFontTestParticleSetInit, endTime, 176);
@@ -1889,7 +2058,9 @@ OFFSET_ASSERT(khFontTestParticleSetInit, unkb0, 180);
 /// Size 0xB4.
 typedef struct khFontTestParticleSet_tag
 {
-    u8 unk0[160]; ///< 0x0
+    u8 unk0[132]; ///< 0x0
+    f32 alpha; ///< 0x84
+    u8 unk88[24]; ///< 0x88
     f32 scale; ///< 0xA0
     s32 startFrame; ///< 0xA4
     s32 endFrame; ///< 0xA8
@@ -1898,6 +2069,8 @@ typedef struct khFontTestParticleSet_tag
 } khFontTestParticleSet;
 SIZE_ASSERT(khFontTestParticleSet, 180);
 OFFSET_ASSERT(khFontTestParticleSet, unk0, 0);
+OFFSET_ASSERT(khFontTestParticleSet, alpha, 132);
+OFFSET_ASSERT(khFontTestParticleSet, unk88, 136);
 OFFSET_ASSERT(khFontTestParticleSet, scale, 160);
 OFFSET_ASSERT(khFontTestParticleSet, startFrame, 164);
 OFFSET_ASSERT(khFontTestParticleSet, endFrame, 168);
@@ -1927,11 +2100,15 @@ OFFSET_ASSERT(khFontTestPreviewCameraWork, rotY, 52);
 /// Size 0x28.
 typedef struct khFontTestPreviewData_tag
 {
-    u8 unk0[32]; ///< 0x0
+    u8 unk0[24]; ///< 0x0
+    s32 flags; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
     khFontTestPreviewGlyph *unk20; ///< 0x20
 } khFontTestPreviewData;
 SIZE_ASSERT(khFontTestPreviewData, 40);
 OFFSET_ASSERT(khFontTestPreviewData, unk0, 0);
+OFFSET_ASSERT(khFontTestPreviewData, flags, 24);
+OFFSET_ASSERT(khFontTestPreviewData, unk1c, 28);
 OFFSET_ASSERT(khFontTestPreviewData, unk20, 32);
 
 /// Size 0x11.
@@ -1974,7 +2151,8 @@ typedef struct khFontTestPreviewSlideWork_tag
     f32 offsetY; ///< 0x30
     u8 unk34[4]; ///< 0x34
     f32 timer; ///< 0x38
-    u8 unk3c[8]; ///< 0x3C
+    u8 unk3c[4]; ///< 0x3C
+    s32 flags; ///< 0x40
 } khFontTestPreviewSlideWork;
 SIZE_ASSERT(khFontTestPreviewSlideWork, 68);
 OFFSET_ASSERT(khFontTestPreviewSlideWork, unk0, 0);
@@ -1985,6 +2163,7 @@ OFFSET_ASSERT(khFontTestPreviewSlideWork, offsetY, 48);
 OFFSET_ASSERT(khFontTestPreviewSlideWork, unk34, 52);
 OFFSET_ASSERT(khFontTestPreviewSlideWork, timer, 56);
 OFFSET_ASSERT(khFontTestPreviewSlideWork, unk3c, 60);
+OFFSET_ASSERT(khFontTestPreviewSlideWork, flags, 64);
 
 /// Size 0xC38.
 typedef struct khFontTestPreviewUpdateWork_tag
@@ -2304,7 +2483,7 @@ void fldMyPalaceMedalSetDelta(s64 a1);
 gfdTask *itfMedalTaskStartCount(s32 a1);
 gfdTask *subMypalaceMedalResetAnim(void);
 void fldMedalTaskRequestEnd(void);
-s64 fldMenuCalcDigitOffset(fldMenuPanelAnim *a0, f32 a1);
+s32 fldMenuCalcDigitOffset(fldMenuPanelAnim *a0, f32 a1);
 s64 fldMypNpcUnreadTaskStart(void);
 gfdTask *subFindUnreadTask(void);
 gfdTask *subNpcUnreadSetFlag(void);
@@ -2378,7 +2557,7 @@ s64 khPalaceMakerCreateSelectItems(khFontTestMouseWork *a0, s64 a1, s64 a2);
 #else
 s64 khPalaceMakerCreateSelectItems(void *a0, s64 a1, s64 a2);
 #endif
-s64 khPalaceMakerAddSwitchBindings(void *a1, s64 a1_, s64 a3);
+s64 khPalaceMakerAddSwitchBindings(void *a1, s64 a2, s64 a3);
 gfdTask *khFontCreateTest(gfdTask *proc);
 #ifdef __cplusplus
 khFontTest_DBACA0_ret_t *khFontTestCreate(khFontTestAllocator *a0);
@@ -2399,8 +2578,8 @@ s64 khFontTestBuildItemLists(void *a0, u32 a1);
 void khFontTestUpdateParticles(khFontTestParticleCtx *a0, khFontTestParticleSet *a1);
 s64 khFontTestDrawPanel(s64 a0, khFontTestPalaceMakerWork *a1);
 s64 khFontTestDrawMenu(s64 a0, khFontTestPalaceMakerWork *a1);
-s64 khFontTestHasPurchasableItem(khFontTestPurchaseCheckWork *a0);
-s64 khFontTestHasNewItem(khFontTestNewCheckWork *a0);
+s32 khFontTestHasPurchasableItem(khFontTestPurchaseCheckWork *a0);
+s32 khFontTestHasNewItem(khFontTestNewCheckWork *a0);
 void khFontTestUpdatePreviewItem(khFontTestPreviewUpdateWork *a0, u16 a1);
 void khFontTestUpdateCamera(khFontTestCameraUpdateWork *a0, khFontTestCameraSource *a1);
 void khFontTestUpdateFadeTimers(void *a0, s64 a1);
@@ -2415,7 +2594,7 @@ void khFontTestDrawMedalPoly(khFontTestPalaceMakerWork *a0);
 void cmpPanelDrawMedalWindow(khFontTestPalaceMakerWork *a0);
 void cmpPanelDrawListWindow(khFontTestPalaceMakerWork *a0);
 void khFontTestDrawMedalMask(khFontTestPalaceMakerWork *a0, char a1);
-void cmpDrawPolyMaskBlend(gfdCommonVec2 *a1, gfdCommonVec2 *a1_, u8 a3, u8 a4, u8 a5, u8 a6, s32 a7, u8 a8, f32 a9, f32 a10, f32 a11, f32 a12, u8 a13, u8 a14);
+void cmpDrawPolyMaskBlend(gfdCommonVec2 *a1, gfdCommonVec2 *a2, u8 a3, u8 a4, u8 a5, u8 a6, s32 a7, u8 a8, f32 a9, f32 a10, f32 a11, f32 a12, u8 a13, u8 a14);
 void khFontTestDrawRotatedMessage(khFontTestPalaceMakerWork *a0);
 void khFontTestDrawItemList(khFontTestPalaceMakerWork *a0);
 _FRQ *khFontTestDrawItemDetail(khFontTestPalaceMakerWork *a0);

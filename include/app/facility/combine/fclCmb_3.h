@@ -247,22 +247,22 @@ OFFSET_ASSERT(fclStateRef, pState, 72);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclCmbModelCreate(s64 a1, s64 a1_, s64 a3);
+s64 fclCmbModelCreate(s64 a1, s64 a2, s64 a3);
 void fclCmbFlagsSet(fclCmbFlagsWork *a0);
-s64 fclCmbModelCheckReady(fclStateRef *a0);
+s32 fclCmbModelCheckReady(fclStateRef *a0);
 s64 fclCmbFlagResultGet(fclMeshRef *a0);
-s64 fclCmbModelGetParam(fclPersonaRef *a0);
+s32 fclCmbModelGetParam(fclPersonaRef *a0);
 s64 fclCmbModelPlay(fclTargetRef *a0, u64 a1, _VmathVector3 *a2, _VmathVector3 *a3, _VmathQuat *a4);
 void fclCmbModelAttach(fclCmbModelTaskRef *a0, u32 a1);
 s64 fclCmbModelDetach(gfdTask *a0);
-s64 fclCmbModelUpdate(gfdTask *a1, f32 a1_);
+s64 fclCmbModelUpdate(gfdTask *a1, f32 a2);
 s64 fclCmbModelDestroy(gfdTask *a0);
 u32 *fclCmbPublicViewCreate(fclModelPair *a0, u32 **a1, s32 a2, s32 a3);
-s64 fclCmbPublicStart(s64 a1, s64 a1_);
+s64 fclCmbPublicStart(s64 a1, s64 a2);
 s64 fclCmbPersonaListDrawMain(gfdTask *a1);
-s64 fclCmbPublicCheckEnd(void);
+s32 fclCmbPublicCheckEnd(void);
 void fclCmbResetState(void);
-s64 fclCmbCardListCheckInput(fclCmbCardListInputWork *a0, s32 a1);
+s32 fclCmbCardListCheckInput(fclCmbCardListInputWork *a0, s32 a1);
 void fclCmbPersonaListLoad(fclCmbPersonaList *a0);
 #ifdef __cplusplus
 }

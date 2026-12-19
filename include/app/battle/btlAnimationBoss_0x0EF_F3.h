@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAnimationEnemy_2.h"
-#include "app/battle/btlSoundBoss.h"
 
 namespace btl { namespace animation { 
 /// Size 0x228.
@@ -17,16 +17,16 @@ public:
     virtual bool IsDown() = 0;
     virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3) = 0;
     virtual s64 ExistsProvoke() = 0;
-    virtual void Death(float blend, char override, float startTime, char blendTrans) = 0;
+    virtual void Death(f32 blend, char override, f32 startTime, char blendTrans) = 0;
     virtual bool IsDeath() = 0;
-    virtual void Revival(float a0, char a1, float a2) = 0;
+    virtual void Revival(f32 a0, char a1, f32 a2) = 0;
     virtual gfdAnimController *GetAnimController() = 0;
     Boss_0x0EF_F3(gfw::SmartPointer<btl::Unit> a0);
     ~Boss_0x0EF_F3();
     s64 IsStateInVariantMask();
     s64 ApplyAnimation(char a0, char a1, long double a2, long double a3, long double a4);
-    s64 ApplyAnimationAlt(bool a0, bool a1, float a2, float a3, float a4);
-    s64 PlayFaceMotion(int a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
+    s64 ApplyAnimationAlt(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
+    s64 PlayFaceMotion(s32 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
     void UpdateAnim();
 };
 } }

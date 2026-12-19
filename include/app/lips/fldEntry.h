@@ -6,7 +6,8 @@
 /// Size 0xE8.
 typedef struct fldEntryButtonDraw_tag
 {
-    u8 unk0[12]; ///< 0x0
+    s16 flags; ///< 0x0
+    u8 unk2[10]; ///< 0x2
     f32 scaleX; ///< 0xC
     f32 rotDeg; ///< 0x10
     u8 alpha; ///< 0x14
@@ -40,7 +41,8 @@ typedef struct fldEntryButtonDraw_tag
     s64 pSpr; ///< 0xE0
 } fldEntryButtonDraw_t;
 SIZE_ASSERT(fldEntryButtonDraw_t, 232);
-OFFSET_ASSERT(fldEntryButtonDraw_t, unk0, 0);
+OFFSET_ASSERT(fldEntryButtonDraw_t, flags, 0);
+OFFSET_ASSERT(fldEntryButtonDraw_t, unk2, 2);
 OFFSET_ASSERT(fldEntryButtonDraw_t, scaleX, 12);
 OFFSET_ASSERT(fldEntryButtonDraw_t, rotDeg, 16);
 OFFSET_ASSERT(fldEntryButtonDraw_t, alpha, 20);
@@ -100,9 +102,9 @@ OFFSET_ASSERT(fldEntryPosition, posY, 4);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void lpsSprDrawCenter(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
+void lpsSprDrawCenter(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
 s64 loadingIconInit(void);
-s64 lpsLoadingIconUpdate(s64 a1, f32 a1_, s64 a3, char *a4, s64 a5);
+s64 lpsLoadingIconUpdate(s64 a1, f32 a2, s64 a3, char *a4, s64 a5);
 s64 fldStubReturn(void);
 s64 loadingIconShow(void);
 void loadingIconShowDelayed(void);

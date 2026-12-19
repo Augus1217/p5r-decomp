@@ -50,7 +50,7 @@ public:
     s64 m_unk2978; ///< 0x2978
 
     virtual ~bulletCollisionAlgorithm();
-    virtual void processCollision(long a0, long a1, bulletSphereTriangleResult *a2, gameContactPointBuffer *a3) = 0;
+    virtual void processCollision(s64 a0, s64 a1, bulletSphereTriangleResult *a2, gameContactPointBuffer *a3) = 0;
     virtual f32 CalculateTimeOfImpact(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3) = 0;
     virtual s64 getAllContactManifolds(gameManifoldArray *a0) = 0;
 };

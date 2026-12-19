@@ -26,13 +26,13 @@ public:
         u8 m_unk259[7]; ///< 0x259
 
         ~ClientWebSocket();
-        s64 Bind(unsigned short &a0);
+        s64 Bind(u16 &a0);
         s64 Connect(nn::nex::SocketDriver::InetAddress const&a0);
         s64 IsConnected();
         s64 IsListening() const;
         s64 IsReady();
-        s64 Recv(unsigned char *a0, unsigned long a1, unsigned long *a2, nn::nex::SocketDriver::_SocketFlag a3);
-        s64 Send(unsigned char *buf, unsigned long len, unsigned long *pSent);
+        s64 Recv(u8 *a0, u64 a1, u64 *a2, nn::nex::SocketDriver::_SocketFlag a3);
+        s64 Send(u8 *buf, u64 len, u64 *pSent);
         s64 Close();
         s64 Shutdown();
         s64 IsOpen();
@@ -53,7 +53,7 @@ public:
     static s64 IsSupported();
     s64 Create();
     s64 Delete(nn::nex::SocketDriver::Socket *a0);
-    s64 Poll(nn::nex::SocketDriver::PollInfo *a0, unsigned int a1, unsigned int a2);
+    s64 Poll(nn::nex::SocketDriver::PollInfo *a0, u32 a1, u32 a2);
     ~ClientWebSocketDriver();
     void SetSslAllowSelfSignedCerts(bool a0);
     s64 GetSslAllowSelfSignedCerts();

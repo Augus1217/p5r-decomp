@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/data/datPersona.h"
+#include "app/facility/combine/fclCombineMiscEx.h"
 
 /// Size 0x58.
 struct _fclCombineWork_t
@@ -125,9 +127,12 @@ typedef struct fclCombineConfWork_tag
 {
     s64 pTask; ///< 0x0
     s64 pSubTask; ///< 0x8
-    u8 unk10[1324]; ///< 0x10
+    u8 unk10[932]; ///< 0x10
+    fclCmbSkillInfo skillInfo; ///< 0x3B4
     s32 pendingNum; ///< 0x53C
-    u8 unk540[160]; ///< 0x540
+    u8 unk540[28]; ///< 0x540
+    fclCmbMiscEntries entryInfo; ///< 0x55C
+    u8 unk5ac[52]; ///< 0x5AC
     s32 state; ///< 0x5E0
     u8 unk5e4[4]; ///< 0x5E4
     s64 pUserData; ///< 0x5E8
@@ -140,8 +145,11 @@ SIZE_ASSERT(fclCombineConfWork, 1912);
 OFFSET_ASSERT(fclCombineConfWork, pTask, 0);
 OFFSET_ASSERT(fclCombineConfWork, pSubTask, 8);
 OFFSET_ASSERT(fclCombineConfWork, unk10, 16);
+OFFSET_ASSERT(fclCombineConfWork, skillInfo, 948);
 OFFSET_ASSERT(fclCombineConfWork, pendingNum, 1340);
 OFFSET_ASSERT(fclCombineConfWork, unk540, 1344);
+OFFSET_ASSERT(fclCombineConfWork, entryInfo, 1372);
+OFFSET_ASSERT(fclCombineConfWork, unk5ac, 1452);
 OFFSET_ASSERT(fclCombineConfWork, state, 1504);
 OFFSET_ASSERT(fclCombineConfWork, unk5e4, 1508);
 OFFSET_ASSERT(fclCombineConfWork, pUserData, 1512);
@@ -160,7 +168,9 @@ typedef struct fclCombineResultCursorWork_tag
     s8 flagBits; ///< 0x1C
     u8 unk1d[7]; ///< 0x1D
     u8 unk24; ///< 0x24
-    u8 unk25[95]; ///< 0x25
+    u8 unk25[43]; ///< 0x25
+    u8 emptyFlagBuf[5]; ///< 0x50
+    u8 unk55[47]; ///< 0x55
     s32 unk84; ///< 0x84
     u8 unk88[36]; ///< 0x88
     s32 unkac; ///< 0xAC
@@ -266,6 +276,8 @@ OFFSET_ASSERT(fclCombineResultCursorWork, flagBits, 28);
 OFFSET_ASSERT(fclCombineResultCursorWork, unk1d, 29);
 OFFSET_ASSERT(fclCombineResultCursorWork, unk24, 36);
 OFFSET_ASSERT(fclCombineResultCursorWork, unk25, 37);
+OFFSET_ASSERT(fclCombineResultCursorWork, emptyFlagBuf, 80);
+OFFSET_ASSERT(fclCombineResultCursorWork, unk55, 85);
 OFFSET_ASSERT(fclCombineResultCursorWork, unk84, 132);
 OFFSET_ASSERT(fclCombineResultCursorWork, unk88, 136);
 OFFSET_ASSERT(fclCombineResultCursorWork, unkac, 172);
@@ -363,21 +375,29 @@ OFFSET_ASSERT(fclCombineResultCursorWork, unk7fc, 2048);
 /// Size 0x600.
 typedef struct fclCombineResultDrawWork_tag
 {
-    u8 unk0[1344]; ///< 0x0
+    u8 unk0[948]; ///< 0x0
+    _fclPsSkillData_t psSkillData; ///< 0x3B4
+    u8 unk53c[4]; ///< 0x53C
     s16 listCount; ///< 0x540
     s16 listCursor; ///< 0x542
     s16 listScroll; ///< 0x544
-    u8 unk546[162]; ///< 0x546
+    u8 unk546[22]; ///< 0x546
+    fclCmbMiscSkillSuccessionEntry skillList; ///< 0x55C
+    u8 unk564[132]; ///< 0x564
     s64 pDrawTask; ///< 0x5E8
     s64 pDrawSprite; ///< 0x5F0
     s64 pDrawCell; ///< 0x5F8
 } fclCombineResultDrawWork;
 SIZE_ASSERT(fclCombineResultDrawWork, 1536);
 OFFSET_ASSERT(fclCombineResultDrawWork, unk0, 0);
+OFFSET_ASSERT(fclCombineResultDrawWork, psSkillData, 948);
+OFFSET_ASSERT(fclCombineResultDrawWork, unk53c, 1340);
 OFFSET_ASSERT(fclCombineResultDrawWork, listCount, 1344);
 OFFSET_ASSERT(fclCombineResultDrawWork, listCursor, 1346);
 OFFSET_ASSERT(fclCombineResultDrawWork, listScroll, 1348);
 OFFSET_ASSERT(fclCombineResultDrawWork, unk546, 1350);
+OFFSET_ASSERT(fclCombineResultDrawWork, skillList, 1372);
+OFFSET_ASSERT(fclCombineResultDrawWork, unk564, 1380);
 OFFSET_ASSERT(fclCombineResultDrawWork, pDrawTask, 1512);
 OFFSET_ASSERT(fclCombineResultDrawWork, pDrawSprite, 1520);
 OFFSET_ASSERT(fclCombineResultDrawWork, pDrawCell, 1528);
@@ -390,14 +410,18 @@ typedef struct fclCombineResultTaskState_tag
     s64 pStatusTask; ///< 0x10
     s32 state; ///< 0x18
     u8 flags; ///< 0x1C
-    u8 unk1d[1311]; ///< 0x1D
+    u8 unk1d[3]; ///< 0x1D
+    datPersonaWork persona; ///< 0x20
+    u8 unk50[868]; ///< 0x50
+    fclCmbSkillInfo skillInfo; ///< 0x3B4
     s32 moneyCost; ///< 0x53C
     s16 listCount; ///< 0x540
     s16 listCursor; ///< 0x542
     s16 listScroll; ///< 0x544
     u8 unk546[18]; ///< 0x546
     s32 scrollStep; ///< 0x558
-    u8 unk55c[132]; ///< 0x55C
+    fclCmbMiscEntries miscEntries; ///< 0x55C
+    u8 unk5ac[52]; ///< 0x5AC
     s32 resultMode; ///< 0x5E0
     u8 unk5e4[4]; ///< 0x5E4
     s64 callbackArg; ///< 0x5E8
@@ -410,13 +434,17 @@ OFFSET_ASSERT(fclCombineResultTaskState, pStatusTask, 16);
 OFFSET_ASSERT(fclCombineResultTaskState, state, 24);
 OFFSET_ASSERT(fclCombineResultTaskState, flags, 28);
 OFFSET_ASSERT(fclCombineResultTaskState, unk1d, 29);
+OFFSET_ASSERT(fclCombineResultTaskState, persona, 32);
+OFFSET_ASSERT(fclCombineResultTaskState, unk50, 80);
+OFFSET_ASSERT(fclCombineResultTaskState, skillInfo, 948);
 OFFSET_ASSERT(fclCombineResultTaskState, moneyCost, 1340);
 OFFSET_ASSERT(fclCombineResultTaskState, listCount, 1344);
 OFFSET_ASSERT(fclCombineResultTaskState, listCursor, 1346);
 OFFSET_ASSERT(fclCombineResultTaskState, listScroll, 1348);
 OFFSET_ASSERT(fclCombineResultTaskState, unk546, 1350);
 OFFSET_ASSERT(fclCombineResultTaskState, scrollStep, 1368);
-OFFSET_ASSERT(fclCombineResultTaskState, unk55c, 1372);
+OFFSET_ASSERT(fclCombineResultTaskState, miscEntries, 1372);
+OFFSET_ASSERT(fclCombineResultTaskState, unk5ac, 1452);
 OFFSET_ASSERT(fclCombineResultTaskState, resultMode, 1504);
 OFFSET_ASSERT(fclCombineResultTaskState, unk5e4, 1508);
 OFFSET_ASSERT(fclCombineResultTaskState, callbackArg, 1512);
@@ -467,7 +495,7 @@ OFFSET_ASSERT(fclCombineRootFlagWork, pFlagState, 72);
 /// Size 0x94.
 typedef struct fclCombineSlotAData_tag
 {
-    u8 unk0[6]; ///< 0x0
+    s16 slotParams[3]; ///< 0x0
     s16 slotHp; ///< 0x6
     u8 slotAtk; ///< 0x8
     u8 unk9[1]; ///< 0x9
@@ -494,7 +522,7 @@ typedef struct fclCombineSlotAData_tag
     s32 bonusExp; ///< 0x90
 } fclCombineSlotAData;
 SIZE_ASSERT(fclCombineSlotAData, 148);
-OFFSET_ASSERT(fclCombineSlotAData, unk0, 0);
+OFFSET_ASSERT(fclCombineSlotAData, slotParams, 0);
 OFFSET_ASSERT(fclCombineSlotAData, slotHp, 6);
 OFFSET_ASSERT(fclCombineSlotAData, slotAtk, 8);
 OFFSET_ASSERT(fclCombineSlotAData, unk9, 9);
@@ -577,7 +605,9 @@ struct sub_96CE30_ret_t
 {
     u8 unk0[8]; ///< 0x0
     s64 pTask; ///< 0x8
-    u8 unk10[1488]; ///< 0x10
+    u8 unk10[16]; ///< 0x10
+    datPersonaWork personaWork; ///< 0x20
+    u8 unk50[1424]; ///< 0x50
     s32 menuState; ///< 0x5E0
     u8 pad_5e4[4]; ///< 0x5E4
 };
@@ -585,20 +615,22 @@ SIZE_ASSERT(sub_96CE30_ret_t, 1512);
 OFFSET_ASSERT(sub_96CE30_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_96CE30_ret_t, pTask, 8);
 OFFSET_ASSERT(sub_96CE30_ret_t, unk10, 16);
+OFFSET_ASSERT(sub_96CE30_ret_t, personaWork, 32);
+OFFSET_ASSERT(sub_96CE30_ret_t, unk50, 80);
 OFFSET_ASSERT(sub_96CE30_ret_t, menuState, 1504);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void fclCombineLowSpreadUpdate(_fclCombineWork_t *pWork);
-void fclCombineSearchListStableSortByRace(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6);
-void fclCombineSearchListMergeSortByRace(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
-void fclCombineSearchListMergeInPlaceByRace(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
-s64 fclCombineSearchListRotate(s64 a1, s64 a1_, s64 a3);
-void fclCombineSearchListStableSortByLevel(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6);
-void fclCombineSearchListMergeSortByLevel(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
-void fclCombineSearchListMergeInPlaceByLevel(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
-s64 fclCmbMainListCheckInput(gfdTask **a1, s32 a1_);
+void fclCombineSearchListStableSortByRace(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
+void fclCombineSearchListMergeSortByRace(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
+void fclCombineSearchListMergeInPlaceByRace(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
+s64 fclCombineSearchListRotate(s64 a1, s64 a2, s64 a3);
+void fclCombineSearchListStableSortByLevel(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
+void fclCombineSearchListMergeSortByLevel(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
+void fclCombineSearchListMergeInPlaceByLevel(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
+s32 fclCmbMainListCheckInput(gfdTask **a1, s32 a2);
 s64 fclCombineResultStartMessage(fclCmbSuggestClearWork *a0);
 s64 fclCombineResultSetSelectState(fclCmbSuggestParam *a0);
 void fclCmbRootDrawSpreadPersonaSlot(s32 a0, s32 a1, datPersonaWork *a2, s64 a3, fclCmbRootSpreadTaskRef *a4, s64 a5, long double a6, long double a7, long double a8, long double a9, long double a10);
@@ -623,7 +655,7 @@ u32 *fclCmbRootCreateInputDokubou(fclCmbMenuInput *a0);
 u32 *fclCmbRootCreateInputList(fclCmbMenuInput *a0);
 sub_96CE30_ret_t *fclCmbGetTaskWork(gfdTask *a1);
 s64 fclCombineSetWorkArgs(gfdTask *result, s64 a1, s64 a3, s64 a4);
-s64 fclCmbRootGetListLayoutIndex(void);
+s32 fclCmbRootGetListLayoutIndex(void);
 void fclCombineRootSetHideFlag(fclCombineRootFlagWork *a0, char a1);
 s64 fclCombineWorkSetHideFlag(gfdTask *result, char a1);
 #ifdef __cplusplus

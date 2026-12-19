@@ -23,7 +23,7 @@ void Curl_hostcache_prune(Curl_easy *a0);
 Curl_dns_entry *Curl_fetch_addr(connectdata *a0, char *a1, s32 a2);
 Curl_dns_entry *fetch_addr(connectdata *a0, char *a1, s32 a2);
 Curl_dns_entry *Curl_cache_addr(SessionHandle *a0, Curl_addrinfo *a1, char *a2, s32 a3);
-s64 create_hostcache_id(const char *a1, s32 a1_, char *a3);
+s64 create_hostcache_id(const char *a1, s32 a2, char *a3);
 s32 Curl_resolv(connectdata *a0, char *a1, s32 a2, Curl_dns_entry **a3);
 s32 Curl_resolv_check(connectdata *a0, Curl_dns_entry **a1);
 s32 Curl_resolv_timeout(connectdata *a0, char *a1, s32 a2, Curl_dns_entry **a3, s64 a4);

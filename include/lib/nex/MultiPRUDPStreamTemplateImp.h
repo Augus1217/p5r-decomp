@@ -20,9 +20,9 @@ public:
     ~MultiPRUDPStreamTemplateImp();
     s64 GetVersion();
     s64 VersionNegotiation(nn::nex::Packet *a0, nn::nex::Packet *a1);
-    s64 CalcSendConnectionSignature(nn::nex::Packet *a0, nn::nex::TransportSignatureGenerator *a1, unsigned char a2, nn::nex::SignatureBytes *a3);
-    s64 CheckSignature(nn::nex::InetAddress *a0, unsigned short a1, unsigned char a2, nn::nex::Packet *a3, nn::nex::Key *a4, nn::nex::TransportSignatureGenerator *a5, nn::nex::SignatureBytes *a6, nn::nex::PRUDPMessageInterface::SignatureMethod a7);
-    s64 GetSendConnectionSignature(nn::nex::Packet *a0, nn::nex::TransportSignatureGenerator *a1, unsigned char a2, nn::nex::SignatureBytes *a3);
+    s64 CalcSendConnectionSignature(nn::nex::Packet *a0, nn::nex::TransportSignatureGenerator *a1, u8 a2, nn::nex::SignatureBytes *a3);
+    s64 CheckSignature(nn::nex::InetAddress *a0, u16 a1, u8 a2, nn::nex::Packet *a3, nn::nex::Key *a4, nn::nex::TransportSignatureGenerator *a5, nn::nex::SignatureBytes *a6, nn::nex::PRUDPMessageInterface::SignatureMethod a7);
+    s64 GetSendConnectionSignature(nn::nex::Packet *a0, nn::nex::TransportSignatureGenerator *a1, u8 a2, nn::nex::SignatureBytes *a3);
     s64 ServiceTimeouts(nn::nex::Time const&a0);
     s64 SetTransportProtocolType(nn::nex::TransportProtocol::Type a0);
     s64 GetStreamType();

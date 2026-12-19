@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldMission_3.h"
 
 /// Size 0x690.
 typedef struct fldEffectWork_tag
@@ -20,7 +21,18 @@ typedef struct fldEffectWork_tag
     u8 pad_2c[4]; ///< 0x2C
     s64 ids; ///< 0x30
     s32 tween; ///< 0x38
-    u8 unk38[1584]; ///< 0x3C
+    u8 unk38[140]; ///< 0x3C
+    fldMissionAcceTween acceTween0; ///< 0xC8
+    fldMissionAcceTween acceTween1; ///< 0x158
+    fldMissionAcceTween acceTween2; ///< 0x1E8
+    fldMissionAcceTween acceTween3; ///< 0x278
+    fldMissionAcceTween acceTween4; ///< 0x308
+    fldMissionAcceTween acceTween5; ///< 0x398
+    fldMissionAcceTween acceTween6; ///< 0x428
+    fldMissionAcceTween acceTween7; ///< 0x4B8
+    fldMissionAcceTween acceTween8; ///< 0x548
+    fldMissionAcceTween acceTween9; ///< 0x5D8
+    f32 scaleX; ///< 0x668
     u8 pad_66c[4]; ///< 0x66C
     s64 uvScale; ///< 0x670
     s64 tileScale; ///< 0x678
@@ -43,6 +55,17 @@ OFFSET_ASSERT(fldEffectWork, state, 40);
 OFFSET_ASSERT(fldEffectWork, ids, 48);
 OFFSET_ASSERT(fldEffectWork, tween, 56);
 OFFSET_ASSERT(fldEffectWork, unk38, 60);
+OFFSET_ASSERT(fldEffectWork, acceTween0, 200);
+OFFSET_ASSERT(fldEffectWork, acceTween1, 344);
+OFFSET_ASSERT(fldEffectWork, acceTween2, 488);
+OFFSET_ASSERT(fldEffectWork, acceTween3, 632);
+OFFSET_ASSERT(fldEffectWork, acceTween4, 776);
+OFFSET_ASSERT(fldEffectWork, acceTween5, 920);
+OFFSET_ASSERT(fldEffectWork, acceTween6, 1064);
+OFFSET_ASSERT(fldEffectWork, acceTween7, 1208);
+OFFSET_ASSERT(fldEffectWork, acceTween8, 1352);
+OFFSET_ASSERT(fldEffectWork, acceTween9, 1496);
+OFFSET_ASSERT(fldEffectWork, scaleX, 1640);
 OFFSET_ASSERT(fldEffectWork, uvScale, 1648);
 OFFSET_ASSERT(fldEffectWork, tileScale, 1656);
 OFFSET_ASSERT(fldEffectWork, alpha, 1664);

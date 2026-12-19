@@ -9,6 +9,6 @@ class WatermarkManager
 public:
     // layout unknown: no IDB struct
     WatermarkManager();
-    s64 GetWatermark(int a0);
+    s64 GetWatermark(s32 a0);
 };
 } } }

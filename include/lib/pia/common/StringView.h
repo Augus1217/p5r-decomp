@@ -21,6 +21,6 @@ OFFSET_ASSERT(nn::pia::mesh::MeshJob, m_unk8, 8);
 
 namespace nn { namespace pia { namespace common { namespace StringView { void Noop(); } } } }
 namespace nn { namespace pia { namespace common { namespace StringView { s64 DeleteThunk(); } } } }
-namespace nn { namespace pia { namespace common { namespace MessageView { nn::pia::Result Serialize(long a0, unsigned int *a1, unsigned int a2); } } } }
-namespace nn { namespace pia { namespace common { namespace MessageView { nn::pia::Result Deserialize(unsigned int *a0, unsigned int a1); } } } }
+namespace nn { namespace pia { namespace common { namespace MessageView { nn::pia::Result Serialize(s64 a0, u32 *a1, u32 a2); } } } }
+namespace nn { namespace pia { namespace common { namespace MessageView { nn::pia::Result Deserialize(u32 *a0, u32 a1); } } } }
 namespace nn { namespace pia { namespace common { namespace StringView { s64 GetSerializedSize(); } } } }

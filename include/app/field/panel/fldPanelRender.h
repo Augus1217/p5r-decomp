@@ -6,7 +6,8 @@
 /// Size 0x3B8.
 typedef struct fldPanelGauge_tag
 {
-    u8 unk0[44]; ///< 0x0
+    u8 unk0[40]; ///< 0x0
+    s32 mode; ///< 0x28
     s32 state; ///< 0x2C
     u8 unk30[88]; ///< 0x30
     s64 pOwner; ///< 0x88
@@ -48,6 +49,7 @@ typedef struct fldPanelGauge_tag
 } fldPanelGauge;
 SIZE_ASSERT(fldPanelGauge, 952);
 OFFSET_ASSERT(fldPanelGauge, unk0, 0);
+OFFSET_ASSERT(fldPanelGauge, mode, 40);
 OFFSET_ASSERT(fldPanelGauge, state, 44);
 OFFSET_ASSERT(fldPanelGauge, unk30, 48);
 OFFSET_ASSERT(fldPanelGauge, pOwner, 136);

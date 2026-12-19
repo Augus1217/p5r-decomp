@@ -50,7 +50,7 @@ s64 btlResultItemStart(gfdTask *a0);
 s64 btlResultItemUpdate(gfdTask *id, f32 deltaTime);
 void btlResultItemShutdown(gfdTask *id);
 void btlResultItemUpdateMode(btlResultItemStruct *a0);
-s64 btlResultItemIsActive(btlResultItemStruct *a0);
+s32 btlResultItemIsActive(btlResultItemStruct *a0);
 void btlResultItemRender(void *a_pData, btlResultItemRenderArg *a1);
 #ifdef __cplusplus
 }

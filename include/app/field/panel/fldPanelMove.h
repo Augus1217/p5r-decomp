@@ -2,15 +2,22 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/camp/cmpUi.h"
+#include "app/field/fldEnemyLocal.h"
+#include "app/kernel/appInput.h"
+#include "app/utility/utlCallback.h"
 
 /// Size 0x96F0.
 typedef struct cmpCollectionTaskWork_tag
 {
-    u8 unk0[128]; ///< 0x0
+    u8 unk0[56]; ///< 0x0
+    fldMenuCallbackSet callbackSet; ///< 0x38
     u8 flags; ///< 0x80
     u8 unk81[1]; ///< 0x81
     s16 viewFlags; ///< 0x82
-    u8 unk84[37956]; ///< 0x84
+    u8 unk84[272]; ///< 0x84
+    cmpParticleParam particleParam; ///< 0x194
+    u8 unk250[37496]; ///< 0x250
     s64 pSlider; ///< 0x94C8
     u8 unk94d0[536]; ///< 0x94D0
     s16 cursorIndex; ///< 0x96E8
@@ -18,10 +25,13 @@ typedef struct cmpCollectionTaskWork_tag
 } cmpCollectionTaskWork;
 SIZE_ASSERT(cmpCollectionTaskWork, 38640);
 OFFSET_ASSERT(cmpCollectionTaskWork, unk0, 0);
+OFFSET_ASSERT(cmpCollectionTaskWork, callbackSet, 56);
 OFFSET_ASSERT(cmpCollectionTaskWork, flags, 128);
 OFFSET_ASSERT(cmpCollectionTaskWork, unk81, 129);
 OFFSET_ASSERT(cmpCollectionTaskWork, viewFlags, 130);
 OFFSET_ASSERT(cmpCollectionTaskWork, unk84, 132);
+OFFSET_ASSERT(cmpCollectionTaskWork, particleParam, 404);
+OFFSET_ASSERT(cmpCollectionTaskWork, unk250, 592);
 OFFSET_ASSERT(cmpCollectionTaskWork, pSlider, 38088);
 OFFSET_ASSERT(cmpCollectionTaskWork, unk94d0, 38096);
 OFFSET_ASSERT(cmpCollectionTaskWork, cursorIndex, 38632);
@@ -50,13 +60,13 @@ typedef struct fldPanelCallbackOwner_tag
 {
     s64 pItems; ///< 0x0
     s64 itemNum; ///< 0x8
-    u8 unk10[8]; ///< 0x10
+    s64 itemState; ///< 0x10
     fldPanelCallbackEntry *pEntry; ///< 0x18
 } fldPanelCallbackOwner;
 SIZE_ASSERT(fldPanelCallbackOwner, 32);
 OFFSET_ASSERT(fldPanelCallbackOwner, pItems, 0);
 OFFSET_ASSERT(fldPanelCallbackOwner, itemNum, 8);
-OFFSET_ASSERT(fldPanelCallbackOwner, unk10, 16);
+OFFSET_ASSERT(fldPanelCallbackOwner, itemState, 16);
 OFFSET_ASSERT(fldPanelCallbackOwner, pEntry, 24);
 
 /// Size 0x20.
@@ -82,7 +92,9 @@ OFFSET_ASSERT(fldPanelCursorNextRequest, code_, 0);
 /// Size 0xA198.
 typedef struct fldPanelCursorNextWork_tag
 {
-    u8 unk0[130]; ///< 0x0
+    u8 unk0[56]; ///< 0x0
+    fldMenuCallbackSet callbackSet; ///< 0x38
+    u8 unk80[2]; ///< 0x80
     s16 flags; ///< 0x82
     u8 unk84[41212]; ///< 0x84
     s16 stampCount; ///< 0xA180
@@ -93,6 +105,8 @@ typedef struct fldPanelCursorNextWork_tag
 } fldPanelCursorNextWork;
 SIZE_ASSERT(fldPanelCursorNextWork, 41368);
 OFFSET_ASSERT(fldPanelCursorNextWork, unk0, 0);
+OFFSET_ASSERT(fldPanelCursorNextWork, callbackSet, 56);
+OFFSET_ASSERT(fldPanelCursorNextWork, unk80, 128);
 OFFSET_ASSERT(fldPanelCursorNextWork, flags, 130);
 OFFSET_ASSERT(fldPanelCursorNextWork, unk84, 132);
 OFFSET_ASSERT(fldPanelCursorNextWork, stampCount, 41344);
@@ -112,7 +126,9 @@ OFFSET_ASSERT(fldPanelCursorPrevRequest, code_, 0);
 /// Size 0xA198.
 typedef struct fldPanelCursorPrevWork_tag
 {
-    u8 unk0[130]; ///< 0x0
+    u8 unk0[56]; ///< 0x0
+    fldMenuCallbackSet callbackSet; ///< 0x38
+    u8 unk80[2]; ///< 0x80
     s16 flags; ///< 0x82
     u8 unk84[38700]; ///< 0x84
     s16 slotCount; ///< 0x97B0
@@ -125,6 +141,8 @@ typedef struct fldPanelCursorPrevWork_tag
 } fldPanelCursorPrevWork;
 SIZE_ASSERT(fldPanelCursorPrevWork, 41368);
 OFFSET_ASSERT(fldPanelCursorPrevWork, unk0, 0);
+OFFSET_ASSERT(fldPanelCursorPrevWork, callbackSet, 56);
+OFFSET_ASSERT(fldPanelCursorPrevWork, unk80, 128);
 OFFSET_ASSERT(fldPanelCursorPrevWork, flags, 130);
 OFFSET_ASSERT(fldPanelCursorPrevWork, unk84, 132);
 OFFSET_ASSERT(fldPanelCursorPrevWork, slotCount, 38832);
@@ -146,7 +164,9 @@ OFFSET_ASSERT(fldPanelPagePrevRequest, status, 0);
 /// Size 0xA198.
 typedef struct fldPanelPagePrevWork_tag
 {
-    u8 unk0[130]; ///< 0x0
+    u8 unk0[56]; ///< 0x0
+    fldMenuCallbackSet callbackSet; ///< 0x38
+    u8 unk80[2]; ///< 0x80
     s16 flags; ///< 0x82
     u8 unk84[38700]; ///< 0x84
     s16 active; ///< 0x97B0
@@ -159,6 +179,8 @@ typedef struct fldPanelPagePrevWork_tag
 } fldPanelPagePrevWork;
 SIZE_ASSERT(fldPanelPagePrevWork, 41368);
 OFFSET_ASSERT(fldPanelPagePrevWork, unk0, 0);
+OFFSET_ASSERT(fldPanelPagePrevWork, callbackSet, 56);
+OFFSET_ASSERT(fldPanelPagePrevWork, unk80, 128);
 OFFSET_ASSERT(fldPanelPagePrevWork, flags, 130);
 OFFSET_ASSERT(fldPanelPagePrevWork, unk84, 132);
 OFFSET_ASSERT(fldPanelPagePrevWork, active, 38832);
@@ -172,7 +194,9 @@ OFFSET_ASSERT(fldPanelPagePrevWork, pAux, 41360);
 /// Size 0x94E0.
 typedef struct fldPanelSlotSelectContext_tag
 {
-    u8 unk0[130]; ///< 0x0
+    u8 unk0[56]; ///< 0x0
+    fldMenuCallbackSet callbackSet; ///< 0x38
+    u8 unk80[2]; ///< 0x80
     s16 stateFlags; ///< 0x82
     u8 unk84[588]; ///< 0x84
     s16 slotIdx; ///< 0x2D0
@@ -183,7 +207,7 @@ typedef struct fldPanelSlotSelectContext_tag
     u32 entryId; ///< 0xCA4
     u8 unkca8[8]; ///< 0xCA8
     s64 listNum; ///< 0xCB0
-    u8 unkcb8[8]; ///< 0xCB8
+    fldListLocalNode listNode; ///< 0xCB8
     u64 *pObj; ///< 0xCC0
     u8 unkcc8[34784]; ///< 0xCC8
     fldPersonaStatusPanelState *pPersonaStatus; ///< 0x94A8
@@ -193,6 +217,8 @@ typedef struct fldPanelSlotSelectContext_tag
 } fldPanelSlotSelectContext;
 SIZE_ASSERT(fldPanelSlotSelectContext, 38112);
 OFFSET_ASSERT(fldPanelSlotSelectContext, unk0, 0);
+OFFSET_ASSERT(fldPanelSlotSelectContext, callbackSet, 56);
+OFFSET_ASSERT(fldPanelSlotSelectContext, unk80, 128);
 OFFSET_ASSERT(fldPanelSlotSelectContext, stateFlags, 130);
 OFFSET_ASSERT(fldPanelSlotSelectContext, unk84, 132);
 OFFSET_ASSERT(fldPanelSlotSelectContext, slotIdx, 720);
@@ -203,7 +229,7 @@ OFFSET_ASSERT(fldPanelSlotSelectContext, unk488, 1160);
 OFFSET_ASSERT(fldPanelSlotSelectContext, entryId, 3236);
 OFFSET_ASSERT(fldPanelSlotSelectContext, unkca8, 3240);
 OFFSET_ASSERT(fldPanelSlotSelectContext, listNum, 3248);
-OFFSET_ASSERT(fldPanelSlotSelectContext, unkcb8, 3256);
+OFFSET_ASSERT(fldPanelSlotSelectContext, listNode, 3256);
 OFFSET_ASSERT(fldPanelSlotSelectContext, pObj, 3264);
 OFFSET_ASSERT(fldPanelSlotSelectContext, unkcc8, 3272);
 OFFSET_ASSERT(fldPanelSlotSelectContext, pPersonaStatus, 38056);
@@ -222,16 +248,28 @@ OFFSET_ASSERT(fldPanelStampResetRequest, mode, 0);
 /// Size 0x96F0.
 typedef struct fldPanelStampResetWork_tag
 {
-    u8 unk0[130]; ///< 0x0
+    u8 unk0[56]; ///< 0x0
+    fldMenuCallbackSet callbackSet; ///< 0x38
+    u8 unk80[2]; ///< 0x80
     s16 flags; ///< 0x82
-    u8 unk84[38500]; ///< 0x84
+    u8 unk84[12804]; ///< 0x84
+#ifdef __cplusplus
+    gameSlotPool slotPool; ///< 0x3288
+#else
+    u8 slotPool[8]; ///< 0x3288
+#endif
+    u8 unk3290[25688]; ///< 0x3290
     s16 state; ///< 0x96E8
     u8 unk96ea[6]; ///< 0x96EA
 } fldPanelStampResetWork;
 SIZE_ASSERT(fldPanelStampResetWork, 38640);
 OFFSET_ASSERT(fldPanelStampResetWork, unk0, 0);
+OFFSET_ASSERT(fldPanelStampResetWork, callbackSet, 56);
+OFFSET_ASSERT(fldPanelStampResetWork, unk80, 128);
 OFFSET_ASSERT(fldPanelStampResetWork, flags, 130);
 OFFSET_ASSERT(fldPanelStampResetWork, unk84, 132);
+OFFSET_ASSERT(fldPanelStampResetWork, slotPool, 12936);
+OFFSET_ASSERT(fldPanelStampResetWork, unk3290, 12944);
 OFFSET_ASSERT(fldPanelStampResetWork, state, 38632);
 OFFSET_ASSERT(fldPanelStampResetWork, unk96ea, 38634);
 
@@ -246,15 +284,27 @@ OFFSET_ASSERT(fldPanelStateARequest, reqCode, 0);
 /// Size 0x94E8.
 typedef struct fldPanelStateAWork_tag
 {
-    u8 unk0[130]; ///< 0x0
+    u8 unk0[56]; ///< 0x0
+    fldMenuCallbackSet callbackSet; ///< 0x38
+    u8 unk80[2]; ///< 0x80
     s16 flags; ///< 0x82
-    u8 unk84[37980]; ///< 0x84
+    u8 unk84[12804]; ///< 0x84
+#ifdef __cplusplus
+    gameSlotPool slotPool; ///< 0x3288
+#else
+    u8 slotPool[8]; ///< 0x3288
+#endif
+    u8 unk3290[25168]; ///< 0x3290
     s64 pEntry; ///< 0x94E0
 } fldPanelStateAWork;
 SIZE_ASSERT(fldPanelStateAWork, 38120);
 OFFSET_ASSERT(fldPanelStateAWork, unk0, 0);
+OFFSET_ASSERT(fldPanelStateAWork, callbackSet, 56);
+OFFSET_ASSERT(fldPanelStateAWork, unk80, 128);
 OFFSET_ASSERT(fldPanelStateAWork, flags, 130);
 OFFSET_ASSERT(fldPanelStateAWork, unk84, 132);
+OFFSET_ASSERT(fldPanelStateAWork, slotPool, 12936);
+OFFSET_ASSERT(fldPanelStateAWork, unk3290, 12944);
 OFFSET_ASSERT(fldPanelStateAWork, pEntry, 38112);
 
 /// Size 0x4.
@@ -268,13 +318,17 @@ OFFSET_ASSERT(fldPanelStateBRequest, reqCode, 0);
 /// Size 0x94F0.
 typedef struct fldPanelStateBWork_tag
 {
-    u8 unk0[130]; ///< 0x0
+    u8 unk0[56]; ///< 0x0
+    fldMenuCallbackSet callbackSet; ///< 0x38
+    u8 unk80[2]; ///< 0x80
     s16 flags; ///< 0x82
     u8 unk84[37988]; ///< 0x84
     s64 pEntry; ///< 0x94E8
 } fldPanelStateBWork;
 SIZE_ASSERT(fldPanelStateBWork, 38128);
 OFFSET_ASSERT(fldPanelStateBWork, unk0, 0);
+OFFSET_ASSERT(fldPanelStateBWork, callbackSet, 56);
+OFFSET_ASSERT(fldPanelStateBWork, unk80, 128);
 OFFSET_ASSERT(fldPanelStateBWork, flags, 130);
 OFFSET_ASSERT(fldPanelStateBWork, unk84, 132);
 OFFSET_ASSERT(fldPanelStateBWork, pEntry, 38120);
@@ -290,13 +344,17 @@ OFFSET_ASSERT(fldPanelStateCRequest, reqCode, 0);
 /// Size 0x94A8.
 typedef struct fldPanelStateCWork_tag
 {
-    u8 unk0[130]; ///< 0x0
+    u8 unk0[56]; ///< 0x0
+    fldMenuCallbackSet callbackSet; ///< 0x38
+    u8 unk80[2]; ///< 0x80
     s16 flags; ///< 0x82
     u8 unk84[37916]; ///< 0x84
     s64 pState; ///< 0x94A0
 } fldPanelStateCWork;
 SIZE_ASSERT(fldPanelStateCWork, 38056);
 OFFSET_ASSERT(fldPanelStateCWork, unk0, 0);
+OFFSET_ASSERT(fldPanelStateCWork, callbackSet, 56);
+OFFSET_ASSERT(fldPanelStateCWork, unk80, 128);
 OFFSET_ASSERT(fldPanelStateCWork, flags, 130);
 OFFSET_ASSERT(fldPanelStateCWork, unk84, 132);
 OFFSET_ASSERT(fldPanelStateCWork, pState, 38048);
@@ -306,19 +364,19 @@ extern "C" {
 #endif
 void fldPanelJumpTableDispatchA(s64 a0, fldPanelCallbackOwner *a1, s32 a2);
 void fldPanelJumpTableDispatchB(s64 a0, fldPanelCallbackOwner *a1, s32 a2);
-s64 cmpCollectionTaskEvent(cmpCollectionTaskWork *a1, fldTaskEvent *a1_, s64 a3);
+s64 cmpCollectionTaskEvent(cmpCollectionTaskWork *a1, fldTaskEvent *a2, s64 a3);
 void fldPanelStateSetC(fldPanelStateCWork *a0, fldPanelStateCRequest *a1, s64 a2);
 void fldPanelStateSetA(fldPanelStateAWork *a0, fldPanelStateARequest *a1, s64 a2);
 void fldButtonGuideIconLoadStep(fldButtonGuideIconTask *a0, s32 *a1, s64 a2);
 void fldPanelStampTableReset(fldPanelStampResetWork *a0, fldPanelStampResetRequest *a1, s64 a2);
-void fldPanelSlotSelect(s32 *a1, fldPanelSlotSelectContext *a1_, s64 a3);
-void fldPanelSlotSelectB(s32 *a1, fldPanelSlotSelectContext *a1_, s64 a3);
-void fldPanelSlotSelectC(s32 *a1, fldPanelSlotSelectContext *a1_, s64 a3);
+void fldPanelSlotSelect(s32 *a1, fldPanelSlotSelectContext *a2, s64 a3);
+void fldPanelSlotSelectB(s32 *a1, fldPanelSlotSelectContext *a2, s64 a3);
+void fldPanelSlotSelectC(s32 *a1, fldPanelSlotSelectContext *a2, s64 a3);
 void fldPanelCursorMovePrev(fldPanelCursorPrevWork *a0, fldPanelCursorPrevRequest *a1, s64 a2);
 void fldPanelCursorMoveNext(fldPanelCursorNextWork *a0, fldPanelCursorNextRequest *a1, s64 a2);
 void fldPanelPageMovePrev(fldPanelPagePrevWork *a0, fldPanelPagePrevRequest *a1, s64 a2);
 void fldPanelStateSetB(fldPanelStateBWork *a0, fldPanelStateBRequest *a1, s64 a2);
-void evtAutoSaveStepRun(s32 *a1, s64 *a1_, s64 a3);
+void evtAutoSaveStepRun(s32 *a1, s64 *a2, s64 a3);
 s64 utlMemberFuncInvoke(s64 a0, char **a1, void *a2);
 s64 cmpTaskRunWork(gfdTask *a1);
 s64 *cmpTaskResetWork(gfdTask *a0);

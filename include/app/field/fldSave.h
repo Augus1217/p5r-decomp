@@ -11,7 +11,10 @@ typedef struct fldBurst_tag
     u8 pad_4[4]; ///< 0x4
     s64 maxLife; ///< 0x8
     s32 initParams; ///< 0x10
-    u8 unk10[96]; ///< 0x14
+    u8 unk10[28]; ///< 0x14
+    u8 initData[32]; ///< 0x30
+    u8 workData[32]; ///< 0x50
+    u8 unk70[4]; ///< 0x70
     u8 pad_74[4]; ///< 0x74
     s64 spawnPos; ///< 0x78
     f32 posX; ///< 0x80
@@ -36,6 +39,9 @@ OFFSET_ASSERT(fldBurst, type, 2);
 OFFSET_ASSERT(fldBurst, maxLife, 8);
 OFFSET_ASSERT(fldBurst, initParams, 16);
 OFFSET_ASSERT(fldBurst, unk10, 20);
+OFFSET_ASSERT(fldBurst, initData, 48);
+OFFSET_ASSERT(fldBurst, workData, 80);
+OFFSET_ASSERT(fldBurst, unk70, 112);
 OFFSET_ASSERT(fldBurst, spawnPos, 120);
 OFFSET_ASSERT(fldBurst, posX, 128);
 OFFSET_ASSERT(fldBurst, posY, 132);
@@ -75,7 +81,7 @@ OFFSET_ASSERT(fldClearDataCheck, pData, 72);
 /// Size 0xE8.
 typedef struct fldEffectColorWork_tag
 {
-    u8 unk0[2]; ///< 0x0
+    s16 state; ///< 0x0
     s16 voiceIndex; ///< 0x2
     f32 timer; ///< 0x4
     f32 startValue; ///< 0x8
@@ -131,7 +137,7 @@ typedef struct fldEffectColorWork_tag
     f32 unkb0; ///< 0xE4
 } fldEffectColorWork;
 SIZE_ASSERT(fldEffectColorWork, 232);
-OFFSET_ASSERT(fldEffectColorWork, unk0, 0);
+OFFSET_ASSERT(fldEffectColorWork, state, 0);
 OFFSET_ASSERT(fldEffectColorWork, voiceIndex, 2);
 OFFSET_ASSERT(fldEffectColorWork, timer, 4);
 OFFSET_ASSERT(fldEffectColorWork, startValue, 8);
@@ -194,6 +200,82 @@ public:
 SIZE_ASSERT(fldGameMode, 8);
 #endif
 
+/// Size 0xB4.
+typedef struct fldRotSpriteDrawParam_tag
+{
+    u8 unk0[2]; ///< 0x0
+    s16 index; ///< 0x2
+    u8 unk4[12]; ///< 0x4
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    f32 baseX; ///< 0x1C
+    s32 color; ///< 0x20
+    f32 velY; ///< 0x24
+    f32 velX; ///< 0x28
+    f32 colorG; ///< 0x2C
+    u8 unk30[64]; ///< 0x30
+    f32 colorR; ///< 0x70
+    f32 colorA; ///< 0x74
+    u8 unk78[8]; ///< 0x78
+    f32 pivotX; ///< 0x80
+    f32 timeY; ///< 0x84
+    u8 unk88[24]; ///< 0x88
+    f32 timeX; ///< 0xA0
+    u8 unka4[12]; ///< 0xA4
+    f32 colorB; ///< 0xB0
+} fldRotSpriteDrawParam;
+SIZE_ASSERT(fldRotSpriteDrawParam, 180);
+OFFSET_ASSERT(fldRotSpriteDrawParam, unk0, 0);
+OFFSET_ASSERT(fldRotSpriteDrawParam, index, 2);
+OFFSET_ASSERT(fldRotSpriteDrawParam, unk4, 4);
+OFFSET_ASSERT(fldRotSpriteDrawParam, posX, 16);
+OFFSET_ASSERT(fldRotSpriteDrawParam, posY, 20);
+OFFSET_ASSERT(fldRotSpriteDrawParam, posZ, 24);
+OFFSET_ASSERT(fldRotSpriteDrawParam, baseX, 28);
+OFFSET_ASSERT(fldRotSpriteDrawParam, color, 32);
+OFFSET_ASSERT(fldRotSpriteDrawParam, velY, 36);
+OFFSET_ASSERT(fldRotSpriteDrawParam, velX, 40);
+OFFSET_ASSERT(fldRotSpriteDrawParam, colorG, 44);
+OFFSET_ASSERT(fldRotSpriteDrawParam, unk30, 48);
+OFFSET_ASSERT(fldRotSpriteDrawParam, colorR, 112);
+OFFSET_ASSERT(fldRotSpriteDrawParam, colorA, 116);
+OFFSET_ASSERT(fldRotSpriteDrawParam, unk78, 120);
+OFFSET_ASSERT(fldRotSpriteDrawParam, pivotX, 128);
+OFFSET_ASSERT(fldRotSpriteDrawParam, timeY, 132);
+OFFSET_ASSERT(fldRotSpriteDrawParam, unk88, 136);
+OFFSET_ASSERT(fldRotSpriteDrawParam, timeX, 160);
+OFFSET_ASSERT(fldRotSpriteDrawParam, unka4, 164);
+OFFSET_ASSERT(fldRotSpriteDrawParam, colorB, 176);
+
+/// Size 0x44.
+typedef struct fldIcon_tag
+{
+    u8 flags; ///< 0x0
+    u8 unk1[19]; ///< 0x1
+    f32 posX; ///< 0x14
+    f32 posY; ///< 0x18
+    u8 unk1c[16]; ///< 0x1C
+    f32 scaleX; ///< 0x2C
+    f32 scaleY; ///< 0x30
+    f32 offsetX; ///< 0x34
+    f32 offsetY; ///< 0x38
+    f32 clipX; ///< 0x3C
+    f32 clipY; ///< 0x40
+} fldIcon;
+SIZE_ASSERT(fldIcon, 68);
+OFFSET_ASSERT(fldIcon, flags, 0);
+OFFSET_ASSERT(fldIcon, unk1, 1);
+OFFSET_ASSERT(fldIcon, posX, 20);
+OFFSET_ASSERT(fldIcon, posY, 24);
+OFFSET_ASSERT(fldIcon, unk1c, 28);
+OFFSET_ASSERT(fldIcon, scaleX, 44);
+OFFSET_ASSERT(fldIcon, scaleY, 48);
+OFFSET_ASSERT(fldIcon, offsetX, 52);
+OFFSET_ASSERT(fldIcon, offsetY, 56);
+OFFSET_ASSERT(fldIcon, clipX, 60);
+OFFSET_ASSERT(fldIcon, clipY, 64);
+
 /// Size 0x4C0.
 typedef struct fldHud_tag
 {
@@ -205,7 +287,13 @@ typedef struct fldHud_tag
     u8 unk2c[12]; ///< 0x2C
     f32 posX; ///< 0x38
     f32 posY; ///< 0x3C
-    u8 unk40[780]; ///< 0x40
+    u8 unk40[156]; ///< 0x40
+    fldRotSpriteDrawParam spriteFront; ///< 0xDC
+    fldRotSpriteDrawParam spriteMid; ///< 0x190
+    fldRotSpriteDrawParam spriteBack; ///< 0x244
+    fldIcon icon; ///< 0x2F8
+    s32 stateFlags; ///< 0x33C
+    u8 unk340[12]; ///< 0x340
     f32 alpha; ///< 0x34C
     s32 drawParam; ///< 0x350
     f32 unk354; ///< 0x354
@@ -256,6 +344,12 @@ OFFSET_ASSERT(fldHud, unk2c, 44);
 OFFSET_ASSERT(fldHud, posX, 56);
 OFFSET_ASSERT(fldHud, posY, 60);
 OFFSET_ASSERT(fldHud, unk40, 64);
+OFFSET_ASSERT(fldHud, spriteFront, 220);
+OFFSET_ASSERT(fldHud, spriteMid, 400);
+OFFSET_ASSERT(fldHud, spriteBack, 580);
+OFFSET_ASSERT(fldHud, icon, 760);
+OFFSET_ASSERT(fldHud, stateFlags, 828);
+OFFSET_ASSERT(fldHud, unk340, 832);
 OFFSET_ASSERT(fldHud, alpha, 844);
 OFFSET_ASSERT(fldHud, drawParam, 848);
 OFFSET_ASSERT(fldHud, unk354, 852);
@@ -296,34 +390,6 @@ OFFSET_ASSERT(fldHud, expMax, 1192);
 OFFSET_ASSERT(fldHud, unk4ac, 1196);
 OFFSET_ASSERT(fldHud, pSprite, 1208);
 
-/// Size 0x44.
-typedef struct fldIcon_tag
-{
-    u8 flags; ///< 0x0
-    u8 unk1[19]; ///< 0x1
-    f32 posX; ///< 0x14
-    f32 posY; ///< 0x18
-    u8 unk1c[16]; ///< 0x1C
-    f32 scaleX; ///< 0x2C
-    f32 scaleY; ///< 0x30
-    f32 offsetX; ///< 0x34
-    f32 offsetY; ///< 0x38
-    f32 clipX; ///< 0x3C
-    f32 clipY; ///< 0x40
-} fldIcon;
-SIZE_ASSERT(fldIcon, 68);
-OFFSET_ASSERT(fldIcon, flags, 0);
-OFFSET_ASSERT(fldIcon, unk1, 1);
-OFFSET_ASSERT(fldIcon, posX, 20);
-OFFSET_ASSERT(fldIcon, posY, 24);
-OFFSET_ASSERT(fldIcon, unk1c, 28);
-OFFSET_ASSERT(fldIcon, scaleX, 44);
-OFFSET_ASSERT(fldIcon, scaleY, 48);
-OFFSET_ASSERT(fldIcon, offsetX, 52);
-OFFSET_ASSERT(fldIcon, offsetY, 56);
-OFFSET_ASSERT(fldIcon, clipX, 60);
-OFFSET_ASSERT(fldIcon, clipY, 64);
-
 /// Size 0x18.
 typedef struct fldOkMenuFactoryParam_tag
 {
@@ -341,54 +407,6 @@ typedef struct fldProcOkMenuFactory_tag
 } fldProcOkMenuFactory;
 SIZE_ASSERT(fldProcOkMenuFactory, 8);
 OFFSET_ASSERT(fldProcOkMenuFactory, pParam, 0);
-
-/// Size 0xB4.
-typedef struct fldRotSpriteDrawParam_tag
-{
-    u8 unk0[2]; ///< 0x0
-    s16 index; ///< 0x2
-    u8 unk4[12]; ///< 0x4
-    f32 posX; ///< 0x10
-    f32 posY; ///< 0x14
-    f32 posZ; ///< 0x18
-    f32 baseX; ///< 0x1C
-    s32 color; ///< 0x20
-    f32 velY; ///< 0x24
-    f32 velX; ///< 0x28
-    f32 colorG; ///< 0x2C
-    u8 unk30[64]; ///< 0x30
-    f32 colorR; ///< 0x70
-    f32 colorA; ///< 0x74
-    u8 unk78[8]; ///< 0x78
-    f32 pivotX; ///< 0x80
-    f32 timeY; ///< 0x84
-    u8 unk88[24]; ///< 0x88
-    f32 timeX; ///< 0xA0
-    u8 unka4[12]; ///< 0xA4
-    f32 colorB; ///< 0xB0
-} fldRotSpriteDrawParam;
-SIZE_ASSERT(fldRotSpriteDrawParam, 180);
-OFFSET_ASSERT(fldRotSpriteDrawParam, unk0, 0);
-OFFSET_ASSERT(fldRotSpriteDrawParam, index, 2);
-OFFSET_ASSERT(fldRotSpriteDrawParam, unk4, 4);
-OFFSET_ASSERT(fldRotSpriteDrawParam, posX, 16);
-OFFSET_ASSERT(fldRotSpriteDrawParam, posY, 20);
-OFFSET_ASSERT(fldRotSpriteDrawParam, posZ, 24);
-OFFSET_ASSERT(fldRotSpriteDrawParam, baseX, 28);
-OFFSET_ASSERT(fldRotSpriteDrawParam, color, 32);
-OFFSET_ASSERT(fldRotSpriteDrawParam, velY, 36);
-OFFSET_ASSERT(fldRotSpriteDrawParam, velX, 40);
-OFFSET_ASSERT(fldRotSpriteDrawParam, colorG, 44);
-OFFSET_ASSERT(fldRotSpriteDrawParam, unk30, 48);
-OFFSET_ASSERT(fldRotSpriteDrawParam, colorR, 112);
-OFFSET_ASSERT(fldRotSpriteDrawParam, colorA, 116);
-OFFSET_ASSERT(fldRotSpriteDrawParam, unk78, 120);
-OFFSET_ASSERT(fldRotSpriteDrawParam, pivotX, 128);
-OFFSET_ASSERT(fldRotSpriteDrawParam, timeY, 132);
-OFFSET_ASSERT(fldRotSpriteDrawParam, unk88, 136);
-OFFSET_ASSERT(fldRotSpriteDrawParam, timeX, 160);
-OFFSET_ASSERT(fldRotSpriteDrawParam, unka4, 164);
-OFFSET_ASSERT(fldRotSpriteDrawParam, colorB, 176);
 
 /// Size 0x18.
 typedef struct fldSelectHolder_tag
@@ -484,15 +502,15 @@ OFFSET_ASSERT(sub_CACF00_ret_t_38_t, unk1c, 28);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdMemAllocCore_ret_t *appResrcBgEnvLineDataCreate(u32 *a1, s32 a1_);
+gfdMemAllocCore_ret_t *appResrcBgEnvLineDataCreate(u32 *a1, s32 a2);
 u32 *fldSndEnvListGetCount(u32 *result);
-sub_CACF00_ret_t *fldSndEnvListGetItem(s64 a1, s64 a1_);
+sub_CACF00_ret_t *fldSndEnvListGetItem(s64 a1, s64 a2);
 u32 *gameTableFindByKey(u32 *table, s32 key);
 u32 *gameTableFindRecord(u32 *table, s32 key);
 u32 *gameRefGetTarget(u32 *ref);
 resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index);
 u32 *gameTableFindEntry(u32 *table, s32 key);
-s64 fldLocalCheckEnvSoundMask(s64 a1);
+s32 fldLocalCheckEnvSoundMask(s64 a1);
 bool resrcSoundBgEnvCheckFlag(s32 *pFlags);
 bool gameCondCheckMask(s32 *cond);
 bool gameCondCheckMaskAlt(s32 *cond);
@@ -500,30 +518,30 @@ s64 fldClearDataCheckStart(void);
 s64 fldSaveMessageTaskUpdate(gfdTask *a1);
 s64 fldSaveMessageTaskDestroy(gfdTask *a0);
 s64 fldClearDataCheckFinish(fldClearDataCheck *a0);
-s64 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0);
+s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0);
 void fldSwitchKeysSetup(fldSelectHolder *a0);
 u32 *fldFictionSelectCreate(fldSelectHolder *a0);
-s64 fldTitleFictionTaskUpdate(gfdTask *a1, long double a1_);
+s64 fldTitleFictionTaskUpdate(gfdTask *a1, long double a2);
 s64 fldEventSpriteTaskDestroy(gfdTask *a0);
 s64 fclScript_CALL_FICTION_DRAW(void);
 void fldHudDraw(s64 a0, fldHud *a1);
 void fldSparkInit(fldSpark *a0);
 void fldBurstInit(fldBurst *a0, s16 a1);
-s64 fldEffectUpdate_2(fldEffectColorWork *a0);
+s32 fldEffectUpdate_2(fldEffectColorWork *a0);
 void fldRotSpriteDraw(fldRotSpriteDrawParam *a0, s64 a1);
 void fldIconDraw(fldIcon *a0, s64 a1, __n128 a2, f32 a3);
 s64 fldSaveDataCheckNone(void);
 s64 fldSaveMessageReset(void);
-s64 fldSaveMessageIsReady(void);
-s64 campAlwaysTrue(void);
-s64 campMenuAlwaysTrue(void);
+s32 fldSaveMessageIsReady(void);
+s32 campAlwaysTrue(void);
+s32 campMenuAlwaysTrue(void);
 void campNop(void);
 s64 gameNewGameSetup(void);
 s64 cmpCampStateCommit(void);
 s64 cmpNewGamePreserveState(void);
 s64 datClearInheritData(void);
 s64 campGetLoadStatus(void);
-s64 cldGetGameLoadFlag(void);
+s32 cldGetGameLoadFlag(void);
 void cldSetGameLoadFlag(s64 a0);
 void gameDataLoadSetup(void);
 #ifdef __cplusplus

@@ -187,7 +187,7 @@ void evtLocalStoreArgs(void *a0, evtStoreCtx *a1, u8 a2);
 s64 evtCommandRequestModelAlpha(evtCommandRunContext *a0);
 bool evtCommandUpdateModelAlpha(evtCommandRunContext *a0);
 void evtMiscDestroyMoverHandle(evtMiscMoverOwner *a0);
-s64 evtFileParamInit_MODEL_ALPHA(evtFileWork_s *a1, evtCommandArgModelAlphaInit *a1_);
+s64 evtFileParamInit_MODEL_ALPHA(evtFileWork_s *a1, evtCommandArgModelAlphaInit *a2);
 s64 evtMiscReadModelAlphaParam(evtMiscModelAlphaCmdWork *a0, void *a1, s64 a2);
 s64 evtMiscWriteModelAlphaParam(void *a0, evtMiscModelAlphaSource *a1, u8 a2);
 char evtCommandRequest_MODEL_SET_DIRECT(evtCommandWork_s *work);

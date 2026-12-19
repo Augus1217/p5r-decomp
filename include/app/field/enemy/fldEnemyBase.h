@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldFSM.h"
 
 /// Size 0x6B0.
 typedef struct fldEmyBaseAppearUnit_tag
@@ -9,7 +10,8 @@ typedef struct fldEmyBaseAppearUnit_tag
     s64 greetId; ///< 0x0
     u8 unk8[1488]; ///< 0x8
     s64 pRes; ///< 0x5D8
-    u8 unk5e0[136]; ///< 0x5E0
+    u8 unk5e0[88]; ///< 0x5E0
+    fldFSM_t fsm; ///< 0x638
     s64 pWork; ///< 0x668
     u8 unk670[56]; ///< 0x670
     f32 randX; ///< 0x6A8
@@ -20,6 +22,7 @@ OFFSET_ASSERT(fldEmyBaseAppearUnit, greetId, 0);
 OFFSET_ASSERT(fldEmyBaseAppearUnit, unk8, 8);
 OFFSET_ASSERT(fldEmyBaseAppearUnit, pRes, 1496);
 OFFSET_ASSERT(fldEmyBaseAppearUnit, unk5e0, 1504);
+OFFSET_ASSERT(fldEmyBaseAppearUnit, fsm, 1592);
 OFFSET_ASSERT(fldEmyBaseAppearUnit, pWork, 1640);
 OFFSET_ASSERT(fldEmyBaseAppearUnit, unk670, 1648);
 OFFSET_ASSERT(fldEmyBaseAppearUnit, randX, 1704);
@@ -395,11 +398,13 @@ OFFSET_ASSERT(fldEmyBaseTimer, timer, 84);
 /// Size 0x670.
 typedef struct fldEmyBaseUnit_tag
 {
-    u8 unk0[1640]; ///< 0x0
+    u8 unk0[1592]; ///< 0x0
+    fldFSM_t fsm; ///< 0x638
     s64 pWork; ///< 0x668
 } fldEmyBaseUnit;
 SIZE_ASSERT(fldEmyBaseUnit, 1648);
 OFFSET_ASSERT(fldEmyBaseUnit, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseUnit, fsm, 1592);
 OFFSET_ASSERT(fldEmyBaseUnit, pWork, 1640);
 
 /// Size 0x54.
@@ -481,8 +486,8 @@ void fldEmyBaseUpdateStopTimer(fldEmyBaseStopState *a0, f32 a1);
 void fldEmyBaseGreetUpdate(fldEmyBaseEntity *entity, f32 dt);
 s32 fldEmyBasePathExit(fldUnit_t *pData);
 s64 fldEmyBasePathTrans(fldUnit_t *a1);
-s64 fldEmyBaseIsSighted(fldEmyBaseSight *a0);
-s64 fldEmyBaseCheckTrans(fldMainWork_t *a0, fldUnit_t *a1, fldEmyBaseUnit *a2);
+s32 fldEmyBaseIsSighted(fldEmyBaseSight *a0);
+s32 fldEmyBaseCheckTrans(fldMainWork_t *a0, fldUnit_t *a1, fldEmyBaseUnit *a2);
 s32 fldEmyBaseAreaEntry(fldEnemyBaseObj *a0);
 s32 fldEmyBaseAreaRun(fldEmyBaseAreaCtx *a0, long double deltaTime);
 s32 fldEmyBaseAreaExit(fldUnit_t *pData);
@@ -499,12 +504,12 @@ s32 fldEmyBaseFindTrans(fldEmyBaseInitUnit *a0);
 s32 fldEmyBaseHearEntry(fldUnit_t *pData);
 s32 fldEmyBaseHearRun(fldEmyBaseInitUnit *a0, f32 deltaTime);
 s32 fldEmyBaseHearExit(fldEmyBaseUnit *a0);
-s64 lookAtUpdate(fldUnit_t *a1);
+s32 lookAtUpdate(fldUnit_t *a1);
 s64 fldEmyBaseInitHitAttr(fldEmyBaseInitUnit *a0);
 s64 fldEmyBaseAreaTrans(fldEmyBaseAreaTransCtx *a0, f32 a1);
 s64 fldEmyBaseNop(void);
-s64 fldEmyBaseGetTransState(fldEmyBaseInitUnit *a0);
-s64 fldEmyBaseCheckApproachPos(fldEmyBaseApproachUnit *a0);
+s32 fldEmyBaseGetTransState(fldEmyBaseInitUnit *a0);
+s32 fldEmyBaseCheckApproachPos(fldEmyBaseApproachUnit *a0);
 s64 fldEmyBaseInStart(fldUnit_t *unit);
 s64 fldEmyBaseNoopUpdate(void);
 s64 fldEmyBaseNoopDraw(void);
@@ -514,7 +519,7 @@ s64 fldEmyBaseNoopEnter(void);
 s64 fldEmyBaseShow(fldEmyBaseShowUnit *a0);
 s64 fldEmyBaseSummonTrans(fldEmyBaseUnit *a0);
 s64 fldEmyBaseMove(fldUnit_t *unit);
-s64 fldEmyBaseCheckNearBG(fldMainWork_t *work, _VmathVector3 *a1);
+s32 fldEmyBaseCheckNearBG(fldMainWork_t *work, _VmathVector3 *a1);
 s64 fldEmyBaseUpdateInOut(fldEmyBaseInOutUnit *a0, f32 a1);
 void fldEmyBaseStartAppearEffect(fldEmyBaseEffectWork *a0, fldUnit_t *a1, u32 a2);
 s32 fldEmyBaseInExit(fldEmyBaseInitUnit *a0);

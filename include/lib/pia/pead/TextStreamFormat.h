@@ -65,7 +65,7 @@ class StringUtil
 public:
     // layout unknown: no IDB struct
     static s64 InitStaticStrings();
-    s64 vsnprintf(char *a0, unsigned long a1, char const*a2, std::__va_list a3);
+    s32 vsnprintf(char *a0, u64 a1, char const*a2, std::__va_list a3);
 };
 }
 
@@ -82,14 +82,14 @@ public:
 
     ~TextStreamFormat();
     static s64 InitStaticObject();
-    static s64 ParseU64(unsigned long *value, pead::StreamSrc *src, int base);
-    s64 ParseS64(pead::StreamSrc *a0, int a1);
-    static s64 ParseU32(unsigned int *value, pead::StreamSrc *src, int base);
-    static s64 ParseS32(int *value, pead::StreamSrc *src, int base);
-    static s64 ParseU16(unsigned short *value, pead::StreamSrc *src, int base);
-    static s64 ParseS16(short *value, pead::StreamSrc *src, int base);
-    static s64 ParseU8(unsigned char *value, pead::StreamSrc *src, int base);
-    static s64 ParseS8(signed char *value, pead::StreamSrc *src, int base);
+    static s64 ParseU64(u64 *value, pead::StreamSrc *src, s32 base);
+    s64 ParseS64(pead::StreamSrc *a0, s32 a1);
+    static s64 ParseU32(u32 *value, pead::StreamSrc *src, s32 base);
+    static s64 ParseS32(s32 *value, pead::StreamSrc *src, s32 base);
+    static s64 ParseU16(u16 *value, pead::StreamSrc *src, s32 base);
+    static s64 ParseS16(s16 *value, pead::StreamSrc *src, s32 base);
+    static s64 ParseU8(u8 *value, pead::StreamSrc *src, s32 base);
+    static s64 ParseS8(s8 *value, pead::StreamSrc *src, s32 base);
     TextStreamFormat();
     s64 readU8(pead::StreamSrc *a0, pead::Endian::Types a1);
     s64 getNextData_(pead::StreamSrc *a0);
@@ -101,24 +101,24 @@ public:
     s64 readS32(pead::StreamSrc *a0, pead::Endian::Types a1);
     s64 readS64(pead::StreamSrc *a0, pead::Endian::Types a1);
     s64 readF32(pead::StreamSrc *a0, pead::Endian::Types a1);
-    s64 readString(pead::StreamSrc *a0, pead::BufferedSafeStringBase<char>*a1, unsigned int a2);
-    s64 readBit(pead::StreamSrc *a0, void *a1, unsigned int a2);
-    s64 readMemBlock(pead::StreamSrc *a0, void *a1, unsigned int a2);
-    s64 writeU8(pead::StreamSrc *a0, pead::Endian::Types a1, unsigned char a2);
-    s64 writeU16(pead::StreamSrc *a0, pead::Endian::Types a1, unsigned short a2);
-    s64 writeU32(pead::StreamSrc *a0, pead::Endian::Types a1, unsigned int a2);
-    s64 writeU64(pead::StreamSrc *a0, pead::Endian::Types a1, unsigned long a2);
-    s64 writeS8(pead::StreamSrc *a0, pead::Endian::Types a1, signed char a2);
-    s64 writeS16(pead::StreamSrc *a0, pead::Endian::Types a1, short a2);
-    s64 writeS32(pead::StreamSrc *a0, pead::Endian::Types a1, int a2);
-    s64 writeS64(pead::StreamSrc *a0, pead::Endian::Types a1, long a2);
-    s64 writeF32(pead::StreamSrc *a0, pead::Endian::Types a1, float a2);
-    s64 writeBit(pead::StreamSrc *a0, void const*a1, unsigned int a2);
-    s64 writeString(pead::StreamSrc *a0, pead::SafeStringBase<char> const&a1, unsigned int a2);
-    s64 writeMemBlock(pead::StreamSrc *a0, void const*a1, unsigned int a2);
+    s64 readString(pead::StreamSrc *a0, pead::BufferedSafeStringBase<char>*a1, u32 a2);
+    s64 readBit(pead::StreamSrc *a0, void *a1, u32 a2);
+    s64 readMemBlock(pead::StreamSrc *a0, void *a1, u32 a2);
+    s64 writeU8(pead::StreamSrc *a0, pead::Endian::Types a1, u8 a2);
+    s64 writeU16(pead::StreamSrc *a0, pead::Endian::Types a1, u16 a2);
+    s64 writeU32(pead::StreamSrc *a0, pead::Endian::Types a1, u32 a2);
+    s64 writeU64(pead::StreamSrc *a0, pead::Endian::Types a1, u64 a2);
+    s64 writeS8(pead::StreamSrc *a0, pead::Endian::Types a1, s8 a2);
+    s64 writeS16(pead::StreamSrc *a0, pead::Endian::Types a1, s16 a2);
+    s64 writeS32(pead::StreamSrc *a0, pead::Endian::Types a1, s32 a2);
+    s64 writeS64(pead::StreamSrc *a0, pead::Endian::Types a1, s64 a2);
+    s64 writeF32(pead::StreamSrc *a0, pead::Endian::Types a1, f32 a2);
+    s64 writeBit(pead::StreamSrc *a0, void const*a1, u32 a2);
+    s64 writeString(pead::StreamSrc *a0, pead::SafeStringBase<char> const&a1, u32 a2);
+    s64 writeMemBlock(pead::StreamSrc *a0, void const*a1, u32 a2);
     s64 writeDecorationText(pead::StreamSrc *a0, pead::SafeStringBase<char> const&a1);
-    s64 ReadByte(long a0);
-    s64 skip(pead::StreamSrc *a0, unsigned int a1);
+    s64 ReadByte(s64 a0);
+    s64 skip(pead::StreamSrc *a0, u32 a1);
     s64 rewind(pead::StreamSrc *a0);
     s64 flush(pead::StreamSrc *a0);
     static s64 InitStaticBuffer();

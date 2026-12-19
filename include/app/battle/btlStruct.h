@@ -24,13 +24,17 @@ typedef struct btlArgQuery_tag
 {
     u8 unk0[16]; ///< 0x0
     s8 isQueried; ///< 0x10
-    u8 unk11[175]; ///< 0x11
+    u8 unk11[3]; ///< 0x11
+    u32 queryMask; ///< 0x14
+    u8 unk18[168]; ///< 0x18
     s32 queryResult; ///< 0xC0
 } btlArgQuery;
 SIZE_ASSERT(btlArgQuery, 196);
 OFFSET_ASSERT(btlArgQuery, unk0, 0);
 OFFSET_ASSERT(btlArgQuery, isQueried, 16);
 OFFSET_ASSERT(btlArgQuery, unk11, 17);
+OFFSET_ASSERT(btlArgQuery, queryMask, 20);
+OFFSET_ASSERT(btlArgQuery, unk18, 24);
 OFFSET_ASSERT(btlArgQuery, queryResult, 192);
 
 /// Size 0x100.
@@ -273,7 +277,8 @@ typedef struct btlInputCtrl_tag
     s64 arrayNum; ///< 0x70
     u8 unk78[16]; ///< 0x78
     btlInputCtrlBody *pBody; ///< 0x88
-    u8 unk90[88]; ///< 0x90
+    s64 bindState; ///< 0x90
+    u8 unk98[80]; ///< 0x98
     s64 pRefHandle; ///< 0xE8
     s64 pRefSub; ///< 0xF0
     void *pSwitchList; ///< 0xF8
@@ -307,7 +312,8 @@ OFFSET_ASSERT(btlInputCtrl, pArray, 104);
 OFFSET_ASSERT(btlInputCtrl, arrayNum, 112);
 OFFSET_ASSERT(btlInputCtrl, unk78, 120);
 OFFSET_ASSERT(btlInputCtrl, pBody, 136);
-OFFSET_ASSERT(btlInputCtrl, unk90, 144);
+OFFSET_ASSERT(btlInputCtrl, bindState, 144);
+OFFSET_ASSERT(btlInputCtrl, unk98, 152);
 OFFSET_ASSERT(btlInputCtrl, pRefHandle, 232);
 OFFSET_ASSERT(btlInputCtrl, pRefSub, 240);
 OFFSET_ASSERT(btlInputCtrl, pSwitchList, 248);
@@ -496,11 +502,13 @@ OFFSET_ASSERT(btlSpriteSlotHandleArg, pSlots, 136);
 /// Size 0x90.
 typedef struct btlSpriteSlotRectArg_tag
 {
-    u8 unk0[136]; ///< 0x0
+    f32 posX; ///< 0x0
+    u8 unk4[132]; ///< 0x4
     s64 pSlots; ///< 0x88
 } btlSpriteSlotRectArg;
 SIZE_ASSERT(btlSpriteSlotRectArg, 144);
-OFFSET_ASSERT(btlSpriteSlotRectArg, unk0, 0);
+OFFSET_ASSERT(btlSpriteSlotRectArg, posX, 0);
+OFFSET_ASSERT(btlSpriteSlotRectArg, unk4, 4);
 OFFSET_ASSERT(btlSpriteSlotRectArg, pSlots, 136);
 
 /// Size 0x10.
@@ -652,7 +660,8 @@ public:
     gameBattleAllocator *m_pAllocator; ///< 0x60
     gameBattleRefPair *m_pPairs; ///< 0x68
     s64 m_pairNum; ///< 0x70
-    u8 m_unk78[8]; ///< 0x78
+    s32 m_arrayUsedNum; ///< 0x78
+    u8 m_unk7c[4]; ///< 0x7C
     gameBattleArrayAllocator *m_pArrayAllocator; ///< 0x80
     s64 m_pBuffer; ///< 0x88
     s64 m_bufNum; ///< 0x90
@@ -697,7 +706,8 @@ OFFSET_ASSERT(gameBattle, m_unk5c, 92);
 OFFSET_ASSERT(gameBattle, m_pAllocator, 96);
 OFFSET_ASSERT(gameBattle, m_pPairs, 104);
 OFFSET_ASSERT(gameBattle, m_pairNum, 112);
-OFFSET_ASSERT(gameBattle, m_unk78, 120);
+OFFSET_ASSERT(gameBattle, m_arrayUsedNum, 120);
+OFFSET_ASSERT(gameBattle, m_unk7c, 124);
 OFFSET_ASSERT(gameBattle, m_pArrayAllocator, 128);
 OFFSET_ASSERT(gameBattle, m_pBuffer, 136);
 OFFSET_ASSERT(gameBattle, m_bufNum, 144);
@@ -774,7 +784,9 @@ struct gfdTask_tag_50_t_18_t
 {
     u8 unk0[16]; ///< 0x0
     u8 isVisible; ///< 0x10
-    u8 unk11[15]; ///< 0x11
+    u8 unk11[3]; ///< 0x11
+    u32 iconWorkRef; ///< 0x14
+    u8 unk18[8]; ///< 0x18
     u8 unk20; ///< 0x20
     u8 unk21[15]; ///< 0x21
     s32 iconState; ///< 0x30
@@ -785,6 +797,8 @@ SIZE_ASSERT(gfdTask_tag_50_t_18_t, 72);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t, unk0, 0);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t, isVisible, 16);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t, unk11, 17);
+OFFSET_ASSERT(gfdTask_tag_50_t_18_t, iconWorkRef, 20);
+OFFSET_ASSERT(gfdTask_tag_50_t_18_t, unk18, 24);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t, unk20, 32);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t, unk21, 33);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t, iconState, 48);
@@ -896,7 +910,7 @@ s64 btlRushInputEnable(btlRushInput *a0);
 s64 btlRushInputDisable(btlRushInputRef *a0);
 s64 btlStructBindGuardInputs(btlInputCtrl *a0);
 u32 *btlStructInitSelect(btlInputCtrl *a0, s32 a1, s32 a2, f32 *a3);
-s64 btlArgTestButtonState(btlItfMesState *a0, s32 a1);
+s32 btlArgTestButtonState(btlItfMesState *a0, s32 a1);
 void btlArgSetListValue(btlArgBindList *a0, s64 a1);
 u32 *btlStructRebuildBindings(btlInputCtrl *a0);
 u32 *btlOrderBindSwitch(btlGuiAuthenticCommandListInsert *a0, s32 a1);
@@ -910,7 +924,7 @@ s64 btlStructBindConfirmChangeInputs(btlInputCtrl *a0);
 u32 *btlStructBindConfirmInputs(btlInputCtrl *a0);
 void btlScrollSetPos(s64 base, s32 index, f32 x, f32 y);
 u32 *btlArgSetInputHandle(btlGuiTaskNode *a0);
-s64 btlArgSetStateChanged(btlArgState *a0, s32 a1);
+s32 btlArgSetStateChanged(btlArgState *a0, s32 a1);
 void btlInitSwitchTable(void);
 gfdTask *_FLog(gfdTask_tag_50_t_18_t **a1);
 u32 *itfMesManagerRefDestroy(btlTalkTaskObj *a0);

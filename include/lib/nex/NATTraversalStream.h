@@ -23,7 +23,7 @@ public:
 
     ~NATTraversalStream();
     s64 DoWork(nn::nex::Time const*a0);
-    s64 ReceiveIncomingMsg(nn::nex::InetAddress const&a0, nn::nex::Stream::Type a1, unsigned char a2, nn::nex::Buffer *a3, nn::nex::Time a4, unsigned short a5);
+    s64 ReceiveIncomingMsg(nn::nex::InetAddress const&a0, nn::nex::Stream::Type a1, u8 a2, nn::nex::Buffer *a3, nn::nex::Time a4, u16 a5);
 };
 } }
 SIZE_ASSERT(nn::nex::NATTraversalStream, 88);

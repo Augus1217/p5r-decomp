@@ -367,7 +367,7 @@ typedef struct cmpSwitchList_tag
     s64 pSource; ///< 0x8
     s64 pBindings; ///< 0x10
     s64 count; ///< 0x18
-    u8 unk20[8]; ///< 0x20
+    s64 state; ///< 0x20
     s64 pHandler; ///< 0x28
     s64 pRef; ///< 0x30
 } cmpSwitchList;
@@ -376,7 +376,7 @@ OFFSET_ASSERT(cmpSwitchList, unk0, 0);
 OFFSET_ASSERT(cmpSwitchList, pSource, 8);
 OFFSET_ASSERT(cmpSwitchList, pBindings, 16);
 OFFSET_ASSERT(cmpSwitchList, count, 24);
-OFFSET_ASSERT(cmpSwitchList, unk20, 32);
+OFFSET_ASSERT(cmpSwitchList, state, 32);
 OFFSET_ASSERT(cmpSwitchList, pHandler, 40);
 OFFSET_ASSERT(cmpSwitchList, pRef, 48);
 

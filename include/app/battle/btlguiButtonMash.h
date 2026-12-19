@@ -11,7 +11,9 @@ class guiButtonMash : public guiSystem
 public:
     f32 m_unk10; ///< 0x10
     f32 m_unk14; ///< 0x14
-    u8 m_unk18[6]; ///< 0x18
+    u8 m_unk18[4]; ///< 0x18
+    u8 m_Active; ///< 0x1C
+    u8 m_Held; ///< 0x1D
     u8 m_unk1e; ///< 0x1E
     u8 m_unk1f[1]; ///< 0x1F
     f32 m_Sway; ///< 0x20
@@ -45,7 +47,7 @@ public:
 
     virtual ~guiButtonMash();
     guiButtonMash();
-    s64 Update(float a0);
+    s64 Update(f32 a0);
     virtual void Render(btl::Package *pkg);
 };
 }
@@ -53,6 +55,8 @@ SIZE_ASSERT(btl::guiButtonMash, 144);
 OFFSET_ASSERT(btl::guiButtonMash, m_unk10, 16);
 OFFSET_ASSERT(btl::guiButtonMash, m_unk14, 20);
 OFFSET_ASSERT(btl::guiButtonMash, m_unk18, 24);
+OFFSET_ASSERT(btl::guiButtonMash, m_Active, 28);
+OFFSET_ASSERT(btl::guiButtonMash, m_Held, 29);
 OFFSET_ASSERT(btl::guiButtonMash, m_unk1e, 30);
 OFFSET_ASSERT(btl::guiButtonMash, m_unk1f, 31);
 OFFSET_ASSERT(btl::guiButtonMash, m_Sway, 32);
@@ -183,5 +187,5 @@ OFFSET_ASSERT(btlGuiButtonMashLayout, index, 136);
 OFFSET_ASSERT(btlGuiButtonMashLayout, unk8c, 140);
 
 extern "C" {
-gfw::Actor *btlCommandPanelDraw2D(f32 a1, f32 a1_, f32 a3, long double a4, s64 a5, btlGuiButtonMashDrawContext *a5_, char a7, char a8);
+gfw::Actor *btlCommandPanelDraw2D(f32 a1, f32 a2, f32 a3, long double a4, s64 a5, btlGuiButtonMashDrawContext *a6, char a7, char a8);
 }

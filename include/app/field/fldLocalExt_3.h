@@ -8,7 +8,9 @@ typedef struct fldBanner_tag
 {
     u8 unk0[8]; ///< 0x0
     s64 pTexture; ///< 0x8
-    u8 unk10[70]; ///< 0x10
+    u8 unk10[28]; ///< 0x10
+    s32 bannerFlags; ///< 0x2C
+    u8 unk30[38]; ///< 0x30
     u8 mode; ///< 0x56
     u8 unk57[5]; ///< 0x57
     f32 rate; ///< 0x5C
@@ -19,6 +21,8 @@ SIZE_ASSERT(fldBanner, 112);
 OFFSET_ASSERT(fldBanner, unk0, 0);
 OFFSET_ASSERT(fldBanner, pTexture, 8);
 OFFSET_ASSERT(fldBanner, unk10, 16);
+OFFSET_ASSERT(fldBanner, bannerFlags, 44);
+OFFSET_ASSERT(fldBanner, unk30, 48);
 OFFSET_ASSERT(fldBanner, mode, 86);
 OFFSET_ASSERT(fldBanner, unk57, 87);
 OFFSET_ASSERT(fldBanner, rate, 92);
@@ -62,12 +66,12 @@ OFFSET_ASSERT(fldTransition, pRectColor, 104);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldLocalMypShortCutUpdate(gfdTask *a1, long double a1_);
+s64 fldLocalMypShortCutUpdate(gfdTask *a1, long double a2);
 s64 fldPanelTextureDestroy(gfdTask *a0);
 void fldLocalWorkSetFlagStop(s64 a0);
-s64 fldLocalWorkIsFlagSet(s64 a1);
+s32 fldLocalWorkIsFlagSet(s64 a1);
 void fldLocalWorkSetFlagStopEx(s64 a0);
-s64 fldIsDataDone(s64 a1);
+s32 fldIsDataDone(s64 a1);
 void fldLocalWorkSetRequest(s64 a0, s32 a1, s32 a2, char a3);
 void fldDrawTransition(s64 a0, fldTransition *a1);
 void fldDrawBanner(s64 a0, fldBanner *a1);

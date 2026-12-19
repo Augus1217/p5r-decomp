@@ -25,11 +25,11 @@ public:
     u8 m_unk53[1]; ///< 0x53
     s32 m_resultCode; ///< 0x54
 
-    ObjectThreadRoot(nn::nex::String const&a0, unsigned int a1);
+    ObjectThreadRoot(nn::nex::String const&a0, u32 a1);
     s64 ObjectThreadProc(void *a0);
-    u64 Launch(unsigned long a0);
+    u64 Launch(u64 a0);
     s64 LaunchImpl();
-    s64 Wait(unsigned int a0);
+    s64 Wait(u32 a0);
     s64 ReadyToRun();
     ~ObjectThreadRoot();
 };

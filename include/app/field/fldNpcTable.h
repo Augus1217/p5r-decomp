@@ -72,6 +72,18 @@ OFFSET_ASSERT(fldNpcCom_t, personal_angle, 160);
 OFFSET_ASSERT(fldNpcCom_t, npcTxtIdx, 164);
 
 /// Size 0x10.
+typedef struct fldNpcGrayTblPack_tag
+{
+    u16 key; ///< 0x0
+    u8 unk2[10]; ///< 0x2
+    s32 value; ///< 0xC
+} fldNpcGrayTblPack;
+SIZE_ASSERT(fldNpcGrayTblPack, 16);
+OFFSET_ASSERT(fldNpcGrayTblPack, key, 0);
+OFFSET_ASSERT(fldNpcGrayTblPack, unk2, 2);
+OFFSET_ASSERT(fldNpcGrayTblPack, value, 12);
+
+/// Size 0x10.
 struct fldNpcGrayTblSelectTable_ret_t
 {
     u8 unk0[12]; ///< 0x0
@@ -105,15 +117,19 @@ OFFSET_ASSERT(fldNpcTableExtra, pData, 120);
 /// Size 0x64.
 typedef struct fldNpcTimeWork_tag
 {
-    u8 unk0[14]; ///< 0x0
+    u16 packId; ///< 0x0
+    u8 unk2[12]; ///< 0x2
     s16 timeNum; ///< 0xE
-    u8 unk10[82]; ///< 0x10
+    fldNpcGrayTblPack grayTbl; ///< 0x10
+    u8 unk20[66]; ///< 0x20
     s16 unitId; ///< 0x62
 } fldNpcTimeWork;
 SIZE_ASSERT(fldNpcTimeWork, 100);
-OFFSET_ASSERT(fldNpcTimeWork, unk0, 0);
+OFFSET_ASSERT(fldNpcTimeWork, packId, 0);
+OFFSET_ASSERT(fldNpcTimeWork, unk2, 2);
 OFFSET_ASSERT(fldNpcTimeWork, timeNum, 14);
-OFFSET_ASSERT(fldNpcTimeWork, unk10, 16);
+OFFSET_ASSERT(fldNpcTimeWork, grayTbl, 16);
+OFFSET_ASSERT(fldNpcTimeWork, unk20, 32);
 OFFSET_ASSERT(fldNpcTimeWork, unitId, 98);
 
 #ifdef __cplusplus
@@ -131,16 +147,16 @@ s64 fldNpcTableGetExtMask(fldNpcTableExtra *a0);
 s64 fldNpcWeekdayBit(s64 a1);
 s64 fldNpcTimeBits(s64 a1);
 s64 fldNpcModeBit(s64 a1);
-fldNpcGrayTblSelectTable_ret_t *fldNpcGrayTblSelectTable(s64 a1, s64 a1_);
+fldNpcGrayTblSelectTable_ret_t *fldNpcGrayTblSelectTable(s64 a1, s64 a2);
 u16 *fldNpcGrayTblCurrentPackPtr(fldNpcTimeWork *a0, s32 a1, u16 *a2, s32 a3);
 u64 fldNpcTblGetCount(void *a0);
 char fldNpcCorpSyncTable(void);
 gfdTask *fldNpcCorpInitRead(gfdTask *parent);
 s64 initReadUpdate(gfdTask *a1);
 s64 fldNpcFreeWorkDataA(gfdTask *a0);
-s64 fldNpcGetData(void);
+s32 fldNpcGetData(void);
 fldNpcCom_t *fldNpcCorpGetTable(s32 index, u16 month, u16 day, u16 tim, u16 major, u16 minor, u16 sub);
-s64 fldGetNextState(s64 a1);
+s32 fldGetNextState(s64 a1);
 #ifdef __cplusplus
 }
 #endif

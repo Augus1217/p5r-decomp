@@ -42,10 +42,10 @@ gfdTask *btlFindTask(u64 a0);
 gfdTask *btlInitRead(gfdTask *parent);
 gfdTask *btlSetTaskFlag(u64 a0);
 s64 btlSetEncountStart(gfdTask *a0);
-s64 btlIsEncountSynced(gfdTask *a0);
+s32 btlIsEncountSynced(gfdTask *a0);
 s64 btlSetEncountFadeIn(gfdTask *a0);
-s64 btlIsEncountFadeInDone(gfdTask *a0);
-s64 btlIsFieldResourceReleasable(gfdTask *a1);
+s32 btlIsEncountFadeInDone(gfdTask *a0);
+s32 btlIsFieldResourceReleasable(gfdTask *a1);
 s64 btlSetFieldHold(gfdTask *result);
 s64 btlIsFieldBattleFlag(gfdTask *a0);
 void btlCreateEventWipeTexture(void);
@@ -61,8 +61,8 @@ s64 btlSaveDataExport(u32 version, s64 a1, s64 dst);
 s64 btlSaveDataImport(u32 version, s64 a1, s64 src);
 }
 
-s64 battleUpdate(gfdTask *a0, float a1);
+s64 battleUpdate(gfdTask *a0, f32 a1);
 void *battleRender(gfdTask *id);
 void battleShutdown(gfdTask *id);
-s64 btlInitReadUpdate(gfdTask *id, float deltaTime);
+s64 btlInitReadUpdate(gfdTask *id, f32 deltaTime);
 void btlInitReadShutdown(gfdTask *id);

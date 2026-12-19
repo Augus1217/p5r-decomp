@@ -38,7 +38,8 @@ typedef struct fclCmbDetailListInputWork_tag
 {
     fclCmbDetailListInputState *pState; ///< 0x0
     s64 pTask; ///< 0x8
-    u8 unk10[2096]; ///< 0x10
+    u8 unk10[320]; ///< 0x10
+    u8 entryBuf[1776]; ///< 0x150
     s16 num; ///< 0x840
     u8 unk842[14]; ///< 0x842
     fclCmbDetailListInputParam *pParam; ///< 0x850
@@ -52,6 +53,7 @@ SIZE_ASSERT(fclCmbDetailListInputWork, 2168);
 OFFSET_ASSERT(fclCmbDetailListInputWork, pState, 0);
 OFFSET_ASSERT(fclCmbDetailListInputWork, pTask, 8);
 OFFSET_ASSERT(fclCmbDetailListInputWork, unk10, 16);
+OFFSET_ASSERT(fclCmbDetailListInputWork, entryBuf, 336);
 OFFSET_ASSERT(fclCmbDetailListInputWork, num, 2112);
 OFFSET_ASSERT(fclCmbDetailListInputWork, unk842, 2114);
 OFFSET_ASSERT(fclCmbDetailListInputWork, pParam, 2128);
@@ -85,7 +87,7 @@ class fclCmbKeyHelp
 {
 public:
     u8 m_unk8[16]; ///< 0x8
-    s64 m_pWork; ///< 0x18
+    fclKeyHelpWork *m_pWork; ///< 0x18
 
     virtual ~fclCmbKeyHelp();
     virtual s64 CombineGetLabel();
@@ -233,7 +235,9 @@ typedef struct fclCmbRootPersonaList_tag
 {
     u8 unk0[8]; ///< 0x0
     s64 pTask; ///< 0x8
-    u8 unk10[2120]; ///< 0x10
+    u8 unk10[24]; ///< 0x10
+    s32 slotNum; ///< 0x28
+    u8 unk2c[2092]; ///< 0x2C
     fclCmbRootPersonaListParam *pParam; ///< 0x858
     fclCmbRootPersonaSlotList *pSlotList; ///< 0x860
     s64 pFadeList; ///< 0x868
@@ -242,6 +246,8 @@ SIZE_ASSERT(fclCmbRootPersonaList, 2160);
 OFFSET_ASSERT(fclCmbRootPersonaList, unk0, 0);
 OFFSET_ASSERT(fclCmbRootPersonaList, pTask, 8);
 OFFSET_ASSERT(fclCmbRootPersonaList, unk10, 16);
+OFFSET_ASSERT(fclCmbRootPersonaList, slotNum, 40);
+OFFSET_ASSERT(fclCmbRootPersonaList, unk2c, 44);
 OFFSET_ASSERT(fclCmbRootPersonaList, pParam, 2136);
 OFFSET_ASSERT(fclCmbRootPersonaList, pSlotList, 2144);
 OFFSET_ASSERT(fclCmbRootPersonaList, pFadeList, 2152);
@@ -269,12 +275,14 @@ OFFSET_ASSERT(fclCmbRootSlotNotifyParam, unk10, 16);
 /// Size 0x40.
 typedef struct fclCmbRootSlotNotify_tag
 {
-    u8 unk0[48]; ///< 0x0
+    f32 timer; ///< 0x0
+    u8 unk4[44]; ///< 0x4
     fclCmbRootSlotNotifyParam *pEntries; ///< 0x30
     s64 entryCount; ///< 0x38
 } fclCmbRootSlotNotify_t;
 SIZE_ASSERT(fclCmbRootSlotNotify_t, 64);
-OFFSET_ASSERT(fclCmbRootSlotNotify_t, unk0, 0);
+OFFSET_ASSERT(fclCmbRootSlotNotify_t, timer, 0);
+OFFSET_ASSERT(fclCmbRootSlotNotify_t, unk4, 4);
 OFFSET_ASSERT(fclCmbRootSlotNotify_t, pEntries, 48);
 OFFSET_ASSERT(fclCmbRootSlotNotify_t, entryCount, 56);
 
@@ -291,11 +299,11 @@ OFFSET_ASSERT(fclCmbRootSlotTable, unk10, 16);
 /// Size 0x10.
 typedef struct fclCmbRootSlotTaskRef_tag
 {
-    u8 unk0[8]; ///< 0x0
+    gfdTask *pGfdTask; ///< 0x0
     s64 pTask; ///< 0x8
 } fclCmbRootSlotTaskRef;
 SIZE_ASSERT(fclCmbRootSlotTaskRef, 16);
-OFFSET_ASSERT(fclCmbRootSlotTaskRef, unk0, 0);
+OFFSET_ASSERT(fclCmbRootSlotTaskRef, pGfdTask, 0);
 OFFSET_ASSERT(fclCmbRootSlotTaskRef, pTask, 8);
 
 /// Size 0x24.
@@ -599,7 +607,7 @@ typedef struct fclKeyHelpWork_tag
     s64 pRefObject; ///< 0x28
     fclKeyHelpBindingSlot *pBindings; ///< 0x30
     s64 bindingCount; ///< 0x38
-    u8 unk40[8]; ///< 0x40
+    s64 currentIndex; ///< 0x40
     fclKeyHelpBindingAllocator *pBindingAllocator; ///< 0x48
 } fclKeyHelpWork;
 SIZE_ASSERT(fclKeyHelpWork, 80);
@@ -612,7 +620,7 @@ OFFSET_ASSERT(fclKeyHelpWork, unk24, 36);
 OFFSET_ASSERT(fclKeyHelpWork, pRefObject, 40);
 OFFSET_ASSERT(fclKeyHelpWork, pBindings, 48);
 OFFSET_ASSERT(fclKeyHelpWork, bindingCount, 56);
-OFFSET_ASSERT(fclKeyHelpWork, unk40, 64);
+OFFSET_ASSERT(fclKeyHelpWork, currentIndex, 64);
 OFFSET_ASSERT(fclKeyHelpWork, pBindingAllocator, 72);
 
 /// Size 0x11.
@@ -865,19 +873,19 @@ extern "C" {
 #endif
 void fclCombineSetupList(fclListPanelState *a0, fclListSetup *a1);
 s64 fclCombineClearStockFlag(void);
-s64 fclCmbGallStart(s64 a1, s64 a1_);
+s64 fclCmbGallStart(s64 a1, s64 a2);
 u32 *btlResultFriendSuggest_run_update(gfdTask *a0);
 char fclCmbCpdCheckEnd(void);
 s64 fclCmbRootDrawPersonaSlotList(fclCmbRootPersonaList *a0, s32 a1);
-s64 fclCmbSlotListCheckInput(fclCmbSlotListInputWork *a0, s32 a1);
-s64 fclCombineFindPersonaIndex(fclCombineSlots *a0, s32 a1);
-s64 fclCmbSuggestClearFlags(fclCmbSuggestClearWork *a0);
+s32 fclCmbSlotListCheckInput(fclCmbSlotListInputWork *a0, s32 a1);
+s32 fclCombineFindPersonaIndex(fclCombineSlots *a0, s32 a1);
+s32 fclCmbSuggestClearFlags(fclCmbSuggestClearWork *a0);
 s64 fclCmbSuggestResultEnd(fclCmbSuggestClearWork *a0);
 s64 fclCmbSuggestApplyParam(fclCmbSuggestParam *a0);
 void fclCombineSetupScrollList(fclListScroll *a0, s16 a1);
-s64 fclCmbHighSpreadStart(s64 a1, s64 a1_);
+s64 fclCmbHighSpreadStart(s64 a1, s64 a2);
 void fclCombineHighSpreadStart(fclCombineHighSpreadArg *a0);
-s64 fclCmbHighSpreadCheckEnd(void);
+s32 fclCmbHighSpreadCheckEnd(void);
 u32 *fclCmbScrollListUpdate(void *a0, long double a1);
 s64 fclCombineStateGetMsgId(fclCmbSuggestClearWork *a0);
 s64 fclCombineSetStateIdle(fclCmbSuggestParam *a0);
@@ -893,11 +901,11 @@ s64 fclCombineGetLabel(void);
 void fclCombineInitData(void);
 u32 *fclCombineSetupDetailList(fclListPanel *a0, fclDetailSetup *a1);
 u32 *fclCombineSetupRankList(fclListPanel *a0, fclDetailSetup *a1);
-s64 fclCmbLowSpreadStart(s64 a1, s64 a1_);
+s64 fclCmbLowSpreadStart(s64 a1, s64 a2);
 u32 *fclCombinePersonaListUpdate(gfdTask *a1);
-s64 fclCmbLowSpreadCheckEnd(void);
+s32 fclCmbLowSpreadCheckEnd(void);
 void fclCmbRootDrawPersonaList(fclCmbRootListWork *a0, s32 a1);
-s64 fclCmbDetailListCheckInput(fclCmbDetailListInputWork *a0, u32 a1);
+s32 fclCmbDetailListCheckInput(fclCmbDetailListInputWork *a0, u32 a1);
 s64 fclCombineStateGetMsgIdSub(fclCmbSuggestClearWork *a0);
 s64 fclCombineSetStateEnd(fclCmbSuggestParam *a0);
 #ifdef __cplusplus

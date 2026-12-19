@@ -46,7 +46,7 @@ public:
     virtual s64 Load();
     virtual s64 IsReady();
     virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     virtual s64 AfterRun();
     virtual s64 CutsceneCmd_Base_Run();
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
@@ -57,7 +57,7 @@ public:
     virtual s64 AfterCall_14();
     virtual void ReadBaseData();
     CutsceneCmd_Unit_Helper();
-    s64 GetHelperMatrix(gfw::Matrix4 *a0, unsigned int a1, long a2);
+    s32 GetHelperMatrix(gfw::Matrix4 *a0, u32 a1, s64 a2);
     void SelectQuatAxis();
 };
 } }

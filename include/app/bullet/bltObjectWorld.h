@@ -10,7 +10,7 @@ class bltObjectWorld : public bltCollisionWorld
 public:
     virtual ~bltObjectWorld();
     virtual void Initialize();
-    virtual void CollisionUpdate(float deltaTime);
+    virtual void CollisionUpdate(f32 deltaTime);
     virtual s64 CollisionAdjust();
     bltObjectWorld();
     void calcAdjustObjectExtra(btPersistentManifold *pPm);

@@ -9,14 +9,14 @@ extern "C" {
 s64 j_criNcVoiceAsr_GetAmbisonicRackId(void);
 CriNcVoiceInterfaceTag *criNcVoiceAsr_GetInterface(void);
 s64 criNcAsr_CalculateWorkSize(s64 a0);
-s64 criNcAsrRack_CalculateWorkSize(u32 *config);
+s32 criNcAsrRack_CalculateWorkSize(u32 *config);
 s64 criNcAsr_Initialize(s64 a0, s64 a1);
 CriNcAsrRackTag *criNcAsrRack_Create(CriNcAsrRackConfigTag *a0, void *a1, s32 a2);
 void criNcAsrRack_DestroyAll(void);
 void criNcAsrRack_Destroy(s64 a0);
 s64 criNcAsr_GetHandle(s32 a0);
 CriAsrTag *criNcVoiceAsr_GetAsrHn(s32 a0);
-s64 criNcVoiceAsr_GetState(s32 a0);
+s32 criNcVoiceAsr_GetState(s32 a0);
 u64 criNcVoiceAsr_GetLatency(s32 a0);
 s64 criNcVoiceAsr_GetAmbisonicRackId(void);
 bool criNcVoiceAsr_IsValid(u32 a0);

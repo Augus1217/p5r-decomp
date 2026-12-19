@@ -28,7 +28,7 @@ public:
     s64 m_pConfig; ///< 0x58
 
     s64 Queue(nn::nex::Buffer *a0, nn::nex::InetAddress const&a1);
-    s64 GetHead(nn::nex::Buffer **a0, nn::nex::InetAddress *a1);
+    s32 GetHead(nn::nex::Buffer **a0, nn::nex::InetAddress *a1);
     s64 Dequeue(nn::nex::Buffer *a0);
     ~NetworkEmulator();
 };
@@ -55,7 +55,7 @@ class PacketBufferPacketIn
 {
 public:
     s64 m_vtable; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_refCount; ///< 0x8
     u8 m_isReady; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
     s64 m_sequenceId; ///< 0x10
@@ -112,13 +112,13 @@ public:
     s32 m_unk1e8; ///< 0x1F0
     u8 m_unk1ec[4]; ///< 0x1F4
 
-    PacketBufferPacketIn(unsigned long a0);
+    PacketBufferPacketIn(u64 a0);
     ~PacketBufferPacketIn();
 };
 } }
 SIZE_ASSERT(nn::nex::PacketBufferPacketIn, 504);
 OFFSET_ASSERT(nn::nex::PacketBufferPacketIn, m_vtable, 0);
-OFFSET_ASSERT(nn::nex::PacketBufferPacketIn, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::PacketBufferPacketIn, m_refCount, 8);
 OFFSET_ASSERT(nn::nex::PacketBufferPacketIn, m_isReady, 12);
 OFFSET_ASSERT(nn::nex::PacketBufferPacketIn, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::PacketBufferPacketIn, m_sequenceId, 16);

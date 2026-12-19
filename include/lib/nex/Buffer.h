@@ -23,24 +23,24 @@ public:
     u8 m_unk33[4]; ///< 0x34
     s8 m_key; ///< 0x38
 
-    u64 AppendData(void const*a0, unsigned long a1, unsigned long a2);
-    s64 operator[](unsigned long a0);
+    u64 AppendData(void const*a0, u64 a1, u64 a2);
+    s64 operator[](u64 a0);
     s64 operator=(nn::nex::Buffer const&a0);
-    void Reserve(unsigned long size);
+    void Reserve(u64 size);
     s64 GetDefaultBufferSize();
-    void Initialize(unsigned long a0, unsigned char a1);
-    u64 AllocateDataBuffer(unsigned long a0);
+    void Initialize(u64 a0, u8 a1);
+    u64 AllocateDataBuffer(u64 a0);
     Buffer(nn::nex::Buffer const&a0);
     Buffer(nn::nex::String const&a0);
     ~Buffer();
-    void SetHeadShiftSize(unsigned long a0);
-    s64 GetAllocateSize(unsigned long a0, unsigned long a1);
+    void SetHeadShiftSize(u64 a0);
+    s64 GetAllocateSize(u64 a0, u64 a1);
     void operator+=(nn::nex::Buffer const&a0);
-    s64 AttemptExpand(unsigned long a0);
+    s32 AttemptExpand(u64 a0);
     void Swap(nn::nex::Buffer &a0);
-    s64 AppendCheckSum(unsigned char a0);
+    s64 AppendCheckSum(u8 a0);
     void StripCheckSum();
-    s64 IsCheckSumValid(unsigned char a0);
+    s32 IsCheckSumValid(u8 a0);
     nn::nex::String ToString() const;
 };
 } }

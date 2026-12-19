@@ -27,6 +27,22 @@ typedef struct fclMypalaceViewRef_tag
 SIZE_ASSERT(fclMypalaceViewRef, 8);
 OFFSET_ASSERT(fclMypalaceViewRef, pVtbl, 0);
 
+/// Size 0x8.
+typedef struct fclSkillEntryCompare_tag
+{
+    s16 entryId; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    s16 sortSub; ///< 0x4
+    s8 flags; ///< 0x6
+    u8 unk7[1]; ///< 0x7
+} fclSkillEntryCompare;
+SIZE_ASSERT(fclSkillEntryCompare, 8);
+OFFSET_ASSERT(fclSkillEntryCompare, entryId, 0);
+OFFSET_ASSERT(fclSkillEntryCompare, unk2, 2);
+OFFSET_ASSERT(fclSkillEntryCompare, sortSub, 4);
+OFFSET_ASSERT(fclSkillEntryCompare, flags, 6);
+OFFSET_ASSERT(fclSkillEntryCompare, unk7, 7);
+
 #ifdef __cplusplus
 /// Size 0x8.
 class fclSoundViewerAllocator_tag
@@ -292,7 +308,8 @@ typedef struct fldMypalaceDrawView_tag
     s64 pAnimEntry; ///< 0x138
     u8 unk140[16]; ///< 0x140
     s64 pAnimEntryAlt; ///< 0x150
-    u8 unk158[1272]; ///< 0x158
+    u8 unk158[48]; ///< 0x158
+    u8 entryList[1224]; ///< 0x188
     s64 pSprWork; ///< 0x650
 } fldMypalaceDrawView;
 SIZE_ASSERT(fldMypalaceDrawView, 1624);
@@ -304,6 +321,7 @@ OFFSET_ASSERT(fldMypalaceDrawView, pAnimEntry, 312);
 OFFSET_ASSERT(fldMypalaceDrawView, unk140, 320);
 OFFSET_ASSERT(fldMypalaceDrawView, pAnimEntryAlt, 336);
 OFFSET_ASSERT(fldMypalaceDrawView, unk158, 344);
+OFFSET_ASSERT(fldMypalaceDrawView, entryList, 392);
 OFFSET_ASSERT(fldMypalaceDrawView, pSprWork, 1616);
 
 /// Size 0x1CA8.
@@ -768,7 +786,9 @@ typedef struct subSoundViewerListWork_tag
     s64 unk130; ///< 0x130
     u8 unk138[24]; ///< 0x138
     s64 unk150; ///< 0x150
-    u8 unk158[1248]; ///< 0x158
+    u8 unk158[50]; ///< 0x158
+    fclSkillEntryCompare entry; ///< 0x18A
+    u8 unk192[1190]; ///< 0x192
     s16 trackCount; ///< 0x638
     u8 unk63a[6]; ///< 0x63A
     s64 pBgmTable; ///< 0x640
@@ -788,6 +808,8 @@ OFFSET_ASSERT(subSoundViewerListWork, unk130, 304);
 OFFSET_ASSERT(subSoundViewerListWork, unk138, 312);
 OFFSET_ASSERT(subSoundViewerListWork, unk150, 336);
 OFFSET_ASSERT(subSoundViewerListWork, unk158, 344);
+OFFSET_ASSERT(subSoundViewerListWork, entry, 394);
+OFFSET_ASSERT(subSoundViewerListWork, unk192, 402);
 OFFSET_ASSERT(subSoundViewerListWork, trackCount, 1592);
 OFFSET_ASSERT(subSoundViewerListWork, unk63a, 1594);
 OFFSET_ASSERT(subSoundViewerListWork, pBgmTable, 1600);
@@ -802,7 +824,8 @@ typedef struct subSoundViewerPageWork_tag
     s64 pObjLeft; ///< 0xA0
     s64 pObjCenter; ///< 0xA8
     s64 pObjRight; ///< 0xB0
-    u8 unkb8[112]; ///< 0xB8
+    u8 unkb8[56]; ///< 0xB8
+    cmpUiAnimObjectState *pObjStates[7]; ///< 0xF0
     s64 pObjTitle; ///< 0x128
     u8 unk130[8]; ///< 0x130
     s64 pIndexTable; ///< 0x138
@@ -818,6 +841,7 @@ OFFSET_ASSERT(subSoundViewerPageWork, pObjLeft, 160);
 OFFSET_ASSERT(subSoundViewerPageWork, pObjCenter, 168);
 OFFSET_ASSERT(subSoundViewerPageWork, pObjRight, 176);
 OFFSET_ASSERT(subSoundViewerPageWork, unkb8, 184);
+OFFSET_ASSERT(subSoundViewerPageWork, pObjStates, 240);
 OFFSET_ASSERT(subSoundViewerPageWork, pObjTitle, 296);
 OFFSET_ASSERT(subSoundViewerPageWork, unk130, 304);
 OFFSET_ASSERT(subSoundViewerPageWork, pIndexTable, 312);
@@ -860,7 +884,7 @@ s64 subMusicPlayerInitListBindings(fldDrawList *a0);
 s64 subMusicPlayerInitYesNoBindings(fldDrawList *a0);
 s64 subMenuDraw(fldDrawList *a0);
 void subMusicPlayerUpdateSelectColors(fclMusicPlayerSelectState *a0);
-s64 fldSwitchBindingListAdd(void *a1, s64 a1_, s64 a3);
+s64 fldSwitchBindingListAdd(void *a1, s64 a2, s64 a3);
 s64 fldInputListInitMenu(fldDrawList *a0, s64 a1, s64 a2);
 s64 fldInputListInitSlots(fldDrawList *a0, s64 a1, s64 a2);
 s64 subSoundViewerResrcTaskUpdate(gfdTask *a0);
@@ -873,22 +897,22 @@ void fldMypalaceViewInit(fldMypalaceView *a0, u16 a1);
 void subSoundViewerCountTracks(fclSoundViewerCountWork *a0);
 void subSoundViewerBuildTrackList(subSoundViewerListWork *a0);
 utlListNodeWork_s *subSoundViewerPlaySelected(fclSoundViewerPlayWork *a0);
-s64 fldMypalaceDrawSoundViewer(s64 a1, fldMypalaceSoundViewerParam *a1_);
+s64 fldMypalaceDrawSoundViewer(s64 a1, fldMypalaceSoundViewerParam *a2);
 void subAreaParamInit(s64 a0, fldAreaParam *a1);
 void fldMypalaceResetUiAnim(fldMypalaceView *a0);
-void fldMypalaceMakeRotation(s64 a1, s64 a1_, s64 a3, s64 a4);
-s64 subAreaListSort(utlListNodeWork_s *a1, u16 a1_, s32 a3);
+void fldMypalaceMakeRotation(s64 a1, s64 a2, s64 a3, s64 a4);
+s32 subAreaListSort(utlListNodeWork_s *a1, u16 a2, s32 a3);
 utlListNodeWork_s *subAreaListAdd(utlListNodeWork_s *result, s16 a1, s16 a3);
 utlListNodeWork_s *subAreaListFind(utlListNodeWork_s *result);
 utlListNodeWork_s *subSoundViewerPageEnter(subSoundViewerPageWork *a0, s16 a1);
 utlListNodeWork_s *subSoundViewerNoteSpawn(subSoundViewerTrackWork *a0, s16 a1);
 s64 subSoundViewerNoteLaunch(s64 a1);
 void fldMypalaceDrawSoundQuadBlend(s64 a0, fldPanelBarWork *a1, fldPanelBarWork *a2, long double a3, long double a4, f32 a5);
-void fldMypalaceDrawSoundQuad(s64 a1, s64 a1_, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f64 a8, f64 a9);
+void fldMypalaceDrawSoundQuad(s64 a1, s64 a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f64 a8, f64 a9);
 s64 fldMypalaceDrawListView(fldMypalaceListView *a0, s64 a1, f32 a2, f32 a3);
 void fldMypalaceDrawListEntry(fldMypalaceDrawView *a0, u16 a1, fldMypalaceDrawParam *a2, s64 a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8);
 void fldMypalaceDrawListItem(f32 *a0, u8 a1, fldMypalaceListParam *a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
-void subAreaTick(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+void subAreaTick(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 #ifdef __cplusplus
 }
 #endif

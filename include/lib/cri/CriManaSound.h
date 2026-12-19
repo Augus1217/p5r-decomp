@@ -14,6 +14,6 @@ public:
 };
 
 extern "C" {
-s64 criManaSound_CalculateWorkSize(s32 a0, u32 a1);
-s64 criManaSound_CalculateAtomExWorkSize(void);
+s32 criManaSound_CalculateWorkSize(s32 a0, u32 a1);
+s32 criManaSound_CalculateAtomExWorkSize(void);
 }

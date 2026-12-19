@@ -27,10 +27,10 @@ public:
 
     HighLevelStream(nn::nex::Stream::Type a0, nn::nex::RootTransport *a1);
     ~HighLevelStream();
-    s64 Listen(unsigned char a0);
-    s64 ReceiveIncomingPacket(unsigned short a0, unsigned char a1, nn::nex::Packet *a2);
-    s64 ReceiveIncomingMsg(nn::nex::InetAddress const&a0, nn::nex::Stream::Type a1, unsigned char a2, nn::nex::Buffer *a3, nn::nex::Time a4, unsigned short a5);
-    nn::nex::qResult Send(nn::nex::InetAddress const&a0, nn::nex::Stream::Type a1, unsigned char a2, nn::nex::Buffer *a3, unsigned char a4, unsigned short a5);
+    s64 Listen(u8 a0);
+    s64 ReceiveIncomingPacket(u16 a0, u8 a1, nn::nex::Packet *a2);
+    s64 ReceiveIncomingMsg(nn::nex::InetAddress const&a0, nn::nex::Stream::Type a1, u8 a2, nn::nex::Buffer *a3, nn::nex::Time a4, u16 a5);
+    nn::nex::qResult Send(nn::nex::InetAddress const&a0, nn::nex::Stream::Type a1, u8 a2, nn::nex::Buffer *a3, u8 a4, u16 a5);
     s64 DoWork(nn::nex::Time const*a0);
 };
 } }
@@ -57,7 +57,7 @@ class PacketBufferPacketOut
 {
 public:
     s64 m_vtable; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_refCount; ///< 0x8
     u8 m_isReady; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
     s64 m_sequenceId; ///< 0x10
@@ -127,13 +127,13 @@ public:
     s32 m_unk230; ///< 0x238
     u8 m_unk234[4]; ///< 0x23C
 
-    PacketBufferPacketOut(nn::nex::PRUDPEndPoint *a0, nn::nex::PacketType a1, unsigned short a2, nn::nex::Buffer *a3, unsigned int a4);
+    PacketBufferPacketOut(nn::nex::PRUDPEndPoint *a0, nn::nex::PacketType a1, u16 a2, nn::nex::Buffer *a3, u32 a4);
     ~PacketBufferPacketOut();
 };
 } }
 SIZE_ASSERT(nn::nex::PacketBufferPacketOut, 576);
 OFFSET_ASSERT(nn::nex::PacketBufferPacketOut, m_vtable, 0);
-OFFSET_ASSERT(nn::nex::PacketBufferPacketOut, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::PacketBufferPacketOut, m_refCount, 8);
 OFFSET_ASSERT(nn::nex::PacketBufferPacketOut, m_isReady, 12);
 OFFSET_ASSERT(nn::nex::PacketBufferPacketOut, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::PacketBufferPacketOut, m_sequenceId, 16);

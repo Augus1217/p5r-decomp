@@ -8,8 +8,8 @@ class RandomNumberGenerator
 {
 public:
     // layout unknown: no IDB struct
-    void SetRandomNumberSeed(unsigned int a0);
-    s64 GetRandomNumber(unsigned int a0);
+    void SetRandomNumberSeed(u32 a0);
+    s32 GetRandomNumber(u32 a0);
     RandomNumberGenerator();
     ~RandomNumberGenerator();
 };

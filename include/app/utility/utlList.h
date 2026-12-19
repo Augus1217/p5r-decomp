@@ -73,11 +73,12 @@ struct utlListNodeGetData_ret_t
 {
     utlListNodeGetData_ret_t_0_t *pOps; ///< 0x0
     utlListNodeGetData_ret_t_8_t *pPakFile; ///< 0x8
-    u8 unk10[4]; ///< 0x10
+    f32 stateFlags; ///< 0x10
     s32 kind; ///< 0x14
     u8 unk18[1]; ///< 0x18
     s8 isReady; ///< 0x19
-    u8 unk1a[6]; ///< 0x1A
+    u8 unk1a[2]; ///< 0x1A
+    s32 entryFlags; ///< 0x1C
     utlListNodeGetData_ret_t_20_t *pBody; ///< 0x20
     s64 velocity; ///< 0x28
     utlListNodeGetData_ret_t_30_t *pObject; ///< 0x30
@@ -143,11 +144,12 @@ struct utlListNodeGetData_ret_t
 SIZE_ASSERT(utlListNodeGetData_ret_t, 440);
 OFFSET_ASSERT(utlListNodeGetData_ret_t, pOps, 0);
 OFFSET_ASSERT(utlListNodeGetData_ret_t, pPakFile, 8);
-OFFSET_ASSERT(utlListNodeGetData_ret_t, unk10, 16);
+OFFSET_ASSERT(utlListNodeGetData_ret_t, stateFlags, 16);
 OFFSET_ASSERT(utlListNodeGetData_ret_t, kind, 20);
 OFFSET_ASSERT(utlListNodeGetData_ret_t, unk18, 24);
 OFFSET_ASSERT(utlListNodeGetData_ret_t, isReady, 25);
 OFFSET_ASSERT(utlListNodeGetData_ret_t, unk1a, 26);
+OFFSET_ASSERT(utlListNodeGetData_ret_t, entryFlags, 28);
 OFFSET_ASSERT(utlListNodeGetData_ret_t, pBody, 32);
 OFFSET_ASSERT(utlListNodeGetData_ret_t, velocity, 40);
 OFFSET_ASSERT(utlListNodeGetData_ret_t, pObject, 48);
@@ -349,10 +351,10 @@ struct utlListNodeWork_s
     s32 m_ID; ///< 0x0
     s32 m_Index; ///< 0x4
     s32 m_Value; ///< 0x8
-    u8 m_unkc[4]; ///< 0xC
+    s32 m_TrackNo; ///< 0xC
     void *m_pData; ///< 0x10
     s32 m_DataSize; ///< 0x18
-    u8 m_unk1c[4]; ///< 0x1C
+    s32 m_Flags; ///< 0x1C
     void *m_fnDestructor; ///< 0x20
     void *m_pPrev; ///< 0x28
     utlListNodeWork_s_30_t *m_pNext; ///< 0x30
@@ -361,10 +363,10 @@ SIZE_ASSERT(utlListNodeWork_s, 56);
 OFFSET_ASSERT(utlListNodeWork_s, m_ID, 0);
 OFFSET_ASSERT(utlListNodeWork_s, m_Index, 4);
 OFFSET_ASSERT(utlListNodeWork_s, m_Value, 8);
-OFFSET_ASSERT(utlListNodeWork_s, m_unkc, 12);
+OFFSET_ASSERT(utlListNodeWork_s, m_TrackNo, 12);
 OFFSET_ASSERT(utlListNodeWork_s, m_pData, 16);
 OFFSET_ASSERT(utlListNodeWork_s, m_DataSize, 24);
-OFFSET_ASSERT(utlListNodeWork_s, m_unk1c, 28);
+OFFSET_ASSERT(utlListNodeWork_s, m_Flags, 28);
 OFFSET_ASSERT(utlListNodeWork_s, m_fnDestructor, 32);
 OFFSET_ASSERT(utlListNodeWork_s, m_pPrev, 40);
 OFFSET_ASSERT(utlListNodeWork_s, m_pNext, 48);
@@ -440,7 +442,7 @@ utlListNodeWork_s *utlListNodeGetNext(utlListNodeWork_s *a0);
 utlListNodeGetData_ret_t *utlListNodeGetData(utlListNodeWork_s *a_pNode);
 u32 utlListNodeGetID(utlListNodeWork_s *a_pNode);
 s32 utlListNodeGetIndex(utlListNodeWork_s *a_pNode);
-s64 utlListNodeGetValue(utlListNodeValue *a0);
+s32 utlListNodeGetValue(utlListNodeValue *a0);
 void utlListNodeSetValue(utlListNodeWork_s *a_pNode, u32 a_Value);
 utlListWork_s *utlListCreateHandleMemHint(u64 a0);
 utlListWork_s *utlListCreateHandle(void);
@@ -460,7 +462,7 @@ utlListGetNodeDataFromID_ret_t *utlListGetNodeDataFromID(utlListWork_s *a_hList,
 utlListGetNodeDataFromIndex_ret_t *utlListGetNodeDataFromIndex(utlListWork_s *a_hList, s32 a_NodeIndex);
 utlListNodeWork_s *utlListGetNodeFromValue(utlListWork_s *a_hList, u32 a_NodeValue);
 utlList_F2D140_ret_t *utlListGetNodeDataFromValue(utlListWork_s *a0, u64 a1);
-utlListNodeWork_s *utlListGetNodeFromData(utlListWork_s *a1, s64 a1_);
+utlListNodeWork_s *utlListGetNodeFromData(utlListWork_s *a1, s64 a2);
 s64 utlListMoveNode(utlListWork_s *a0, utlListNodeWork_s *a1, s32 a2);
 s64 utlListSortNodeAllByInsertionSort(utlListWork_s *a0, u64 a1);
 #ifdef __cplusplus

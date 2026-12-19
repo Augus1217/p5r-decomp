@@ -10,15 +10,15 @@ class QueuingSocket
 {
 public:
     s64 m_vptr; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_closeState; ///< 0x8
     s8 m_isClosed; ///< 0xC
     u8 m_unkd[43]; ///< 0xD
     s64 m_outBuffer; ///< 0x38
-    u8 m_unk40[4]; ///< 0x40
+    u32 m_sendState; ///< 0x40
     s8 m_isSending; ///< 0x44
     u8 m_unk45[43]; ///< 0x45
     s64 m_inBuffer; ///< 0x70
-    u8 m_unk78[4]; ///< 0x78
+    u32 m_recvState; ///< 0x78
     s8 m_isReceiving; ///< 0x7C
     u8 m_unk7d[11]; ///< 0x7D
     s64 m_pContext; ///< 0x88
@@ -64,11 +64,11 @@ public:
     u8 m_isConnected; ///< 0x1E8
     u8 m_unk1e9[7]; ///< 0x1E9
 
-    s64 RecvAndQueueIncomingBuffer(unsigned int a0);
+    s64 RecvAndQueueIncomingBuffer(u32 a0);
     s64 RetransmitFromHistoryPacketQueue(nn::nex::PacketQueue *a0, nn::nex::qChain *a1, u16 a2);
     s64 CreateBufferFromPacketQueue(nn::nex::PacketQueue *a0, nn::nex::qChain *a1, u32 a2);
     s64 DequeueAndSendOutgoingBuffer();
-    QueuingSocket(nn::nex::TransportProtocol::Type a0, nn::nex::RootTransport *a1, unsigned int a2);
+    QueuingSocket(nn::nex::TransportProtocol::Type a0, nn::nex::RootTransport *a1, u32 a2);
     ~QueuingSocket();
     s64 Bind(nn::nex::InetAddress *a0, bool a1);
     s64 Send(nn::nex::Buffer const&a0, nn::nex::InetAddress const&a1);
@@ -82,15 +82,15 @@ public:
 } }
 SIZE_ASSERT(nn::nex::QueuingSocket, 496);
 OFFSET_ASSERT(nn::nex::QueuingSocket, m_vptr, 0);
-OFFSET_ASSERT(nn::nex::QueuingSocket, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::QueuingSocket, m_closeState, 8);
 OFFSET_ASSERT(nn::nex::QueuingSocket, m_isClosed, 12);
 OFFSET_ASSERT(nn::nex::QueuingSocket, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::QueuingSocket, m_outBuffer, 56);
-OFFSET_ASSERT(nn::nex::QueuingSocket, m_unk40, 64);
+OFFSET_ASSERT(nn::nex::QueuingSocket, m_sendState, 64);
 OFFSET_ASSERT(nn::nex::QueuingSocket, m_isSending, 68);
 OFFSET_ASSERT(nn::nex::QueuingSocket, m_unk45, 69);
 OFFSET_ASSERT(nn::nex::QueuingSocket, m_inBuffer, 112);
-OFFSET_ASSERT(nn::nex::QueuingSocket, m_unk78, 120);
+OFFSET_ASSERT(nn::nex::QueuingSocket, m_recvState, 120);
 OFFSET_ASSERT(nn::nex::QueuingSocket, m_isReceiving, 124);
 OFFSET_ASSERT(nn::nex::QueuingSocket, m_unk7d, 125);
 OFFSET_ASSERT(nn::nex::QueuingSocket, m_pContext, 136);
@@ -144,11 +144,11 @@ struct qChain
     /// Size 0x8.
     struct iterator
     {
-        s64 m_pNode; ///< 0x0
+        ReturnBuffer24 *m_pNode; ///< 0x0
     };
     s64 m_pVtbl; ///< 0x0
-    s64 m_pLeft; ///< 0x8
-    s64 m_pRight; ///< 0x10
+    nn::nex::qChain *m_pLeft; ///< 0x8
+    nn::nex::qChain *m_pRight; ///< 0x10
     s64 m_pParent; ///< 0x18
     s64 m_refCount; ///< 0x20
 };

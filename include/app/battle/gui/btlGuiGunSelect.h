@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/gui/btlGuiSystem.h"
 
 namespace btl { 
@@ -15,7 +15,7 @@ public:
     s64 m_pEntry; ///< 0x20
     btl::guiGunSelect_28_t *m_pGroup; ///< 0x28
     btl::guiGunSelect_30_t *m_pWork; ///< 0x30
-    s64 m_pCursor; ///< 0x38
+    btl::TargetCursor *m_pCursor; ///< 0x38
     btl::guiGunSelect_40_t *m_pCallback; ///< 0x40
     u8 m_Ready; ///< 0x48
     u8 m_unk49[7]; ///< 0x49
@@ -437,7 +437,8 @@ public:
     s64 m_Hold; ///< 0x8C0
     s64 m_Scale; ///< 0x8C8
     s32 m_Timeout; ///< 0x8D0
-    u8 m_unk8c8[8]; ///< 0x8D4
+    u8 m_unk8c8[4]; ///< 0x8D4
+    f32 m_ScaleX; ///< 0x8D8
     u8 pad_8dc[4]; ///< 0x8DC
     s64 m_Ctx; ///< 0x8E0
     s64 m_Target; ///< 0x8E8
@@ -452,13 +453,13 @@ public:
 
     virtual ~guiGunSelect();
     virtual void Initialize(btl::Package *pkg);
-    virtual void Update(btl::Package *a0, float a1);
+    virtual void Update(btl::Package *a0, f32 a1);
     virtual void Render(btl::Package *pkg);
     guiGunSelect(gfw::SmartPointer<btl::Action> spAction);
     static u16 GetGunSkill(gfw::SmartPointer<btl::Action> a0);
     void SetFinished();
-    s64 IsGunSelectAvailable(btl::Package *a0, int a1);
-    void SetRect(float a0, float a1, float a2, float a3);
+    s64 IsGunSelectAvailable(btl::Package *a0, s32 a1);
+    void SetRect(f32 a0, f32 a1, f32 a2, f32 a3);
     gfw::PointerList<> *GetTarget();
     s64 Update(btl::Package *a0);
 };
@@ -889,6 +890,7 @@ OFFSET_ASSERT(btl::guiGunSelect, m_Hold, 2240);
 OFFSET_ASSERT(btl::guiGunSelect, m_Scale, 2248);
 OFFSET_ASSERT(btl::guiGunSelect, m_Timeout, 2256);
 OFFSET_ASSERT(btl::guiGunSelect, m_unk8c8, 2260);
+OFFSET_ASSERT(btl::guiGunSelect, m_ScaleX, 2264);
 OFFSET_ASSERT(btl::guiGunSelect, m_Ctx, 2272);
 OFFSET_ASSERT(btl::guiGunSelect, m_Target, 2280);
 OFFSET_ASSERT(btl::guiGunSelect, m_Hover, 2288);
@@ -1117,7 +1119,9 @@ typedef struct btlGuiGunSelectObj_tag
     s32 num; ///< 0x68
     u8 unk6c[20]; ///< 0x6C
     s16 targetId; ///< 0x80
-    u8 unk82[2062]; ///< 0x82
+    u8 unk82[18]; ///< 0x82
+    f32 timer; ///< 0x94
+    u8 unk98[2040]; ///< 0x98
     s32 count; ///< 0x890
     u8 unk894[8]; ///< 0x894
     u8 enabled; ///< 0x89C
@@ -1142,6 +1146,8 @@ OFFSET_ASSERT(btlGuiGunSelectObj, num, 104);
 OFFSET_ASSERT(btlGuiGunSelectObj, unk6c, 108);
 OFFSET_ASSERT(btlGuiGunSelectObj, targetId, 128);
 OFFSET_ASSERT(btlGuiGunSelectObj, unk82, 130);
+OFFSET_ASSERT(btlGuiGunSelectObj, timer, 148);
+OFFSET_ASSERT(btlGuiGunSelectObj, unk98, 152);
 OFFSET_ASSERT(btlGuiGunSelectObj, count, 2192);
 OFFSET_ASSERT(btlGuiGunSelectObj, unk894, 2196);
 OFFSET_ASSERT(btlGuiGunSelectObj, enabled, 2204);
@@ -1186,7 +1192,9 @@ OFFSET_ASSERT(btlGuiGunSelect, unk894, 2196);
 /// Size 0x954.
 typedef struct btlNodeOffset_tag
 {
-    u8 unk0[2192]; ///< 0x0
+    u8 unk0[152]; ///< 0x0
+    f32 offsetTime; ///< 0x98
+    u8 unk9c[2036]; ///< 0x9C
     s32 frame; ///< 0x890
     u8 unk894[56]; ///< 0x894
     f32 offX; ///< 0x8CC
@@ -1221,6 +1229,8 @@ typedef struct btlNodeOffset_tag
 } btlNodeOffset;
 SIZE_ASSERT(btlNodeOffset, 2388);
 OFFSET_ASSERT(btlNodeOffset, unk0, 0);
+OFFSET_ASSERT(btlNodeOffset, offsetTime, 152);
+OFFSET_ASSERT(btlNodeOffset, unk9c, 156);
 OFFSET_ASSERT(btlNodeOffset, frame, 2192);
 OFFSET_ASSERT(btlNodeOffset, unk894, 2196);
 OFFSET_ASSERT(btlNodeOffset, offX, 2252);
@@ -1266,11 +1276,15 @@ OFFSET_ASSERT(btlNodeScene, pRoot, 40);
 /// Size 0x894.
 typedef struct btlNodeWave_tag
 {
-    u8 unk0[2192]; ///< 0x0
+    u8 unk0[152]; ///< 0x0
+    f32 waveTime; ///< 0x98
+    u8 unk9c[2036]; ///< 0x9C
     s32 phase; ///< 0x890
 } btlNodeWave;
 SIZE_ASSERT(btlNodeWave, 2196);
 OFFSET_ASSERT(btlNodeWave, unk0, 0);
+OFFSET_ASSERT(btlNodeWave, waveTime, 152);
+OFFSET_ASSERT(btlNodeWave, unk9c, 156);
 OFFSET_ASSERT(btlNodeWave, phase, 2192);
 
 extern "C" {

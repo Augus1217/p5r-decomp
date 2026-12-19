@@ -16,10 +16,10 @@ public:
     s64 m_keyCount; ///< 0x30
     s64 m_pAllocator; ///< 0x38
 
-    s64 RetrieveKey(unsigned long a0, char const*a1, nn::nex::Key *a2);
-    s64 RetrieveKey(unsigned long a0, nn::nex::Buffer const&a1, nn::nex::Key *a2);
-    s64 AddKey(unsigned long a0, char const*a1, nn::nex::Key const&a2);
-    s64 AddKey(unsigned long a0, nn::nex::Buffer const&a1, nn::nex::Key const&a2);
+    s32 RetrieveKey(u64 a0, char const*a1, nn::nex::Key *a2);
+    s32 RetrieveKey(u64 a0, nn::nex::Buffer const&a1, nn::nex::Key *a2);
+    s64 AddKey(u64 a0, char const*a1, nn::nex::Key const&a2);
+    s64 AddKey(u64 a0, nn::nex::Buffer const&a1, nn::nex::Key const&a2);
 };
 } }
 SIZE_ASSERT(nn::nex::KeyCache, 64);

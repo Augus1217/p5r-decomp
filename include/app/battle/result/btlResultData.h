@@ -6,13 +6,15 @@
 /// Size 0xD08.
 typedef struct btlResultCalcWork_tag
 {
-    u8 unk0[3270]; ///< 0x0
+    s32 growthData[817]; ///< 0x0
+    u8 unkcc4[2]; ///< 0xCC4
     s16 maxLevel; ///< 0xCC6
     u8 unkcc8[62]; ///< 0xCC8
     s16 bonusValue; ///< 0xD06
 } btlResultCalcWork;
 SIZE_ASSERT(btlResultCalcWork, 3336);
-OFFSET_ASSERT(btlResultCalcWork, unk0, 0);
+OFFSET_ASSERT(btlResultCalcWork, growthData, 0);
+OFFSET_ASSERT(btlResultCalcWork, unkcc4, 3268);
 OFFSET_ASSERT(btlResultCalcWork, maxLevel, 3270);
 OFFSET_ASSERT(btlResultCalcWork, unkcc8, 3272);
 OFFSET_ASSERT(btlResultCalcWork, bonusValue, 3334);

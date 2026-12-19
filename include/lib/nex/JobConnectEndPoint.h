@@ -3,7 +3,11 @@
 #include "types.h"
 #include "forward.h"
 #include "lib/nex/CallContext.h"
+#include "lib/nex/InetAddress.h"
+#include "lib/nex/StepSequenceJob.h"
+#include "lib/nex/SystemComponent.h"
 #include "lib/nex/WorkerThreads.h"
+#include "lib/nex/qResult.h"
 
 namespace nn { namespace nex { 
 /// Size 0x350.
@@ -14,20 +18,20 @@ public:
     nn::nex::JobConnectEndPoint *m_pLink; ///< 0x8
     u8 m_unk10[136]; ///< 0x10
     s64 m_bufferSize; ///< 0x98
-    u8 m_unka0[32]; ///< 0xA0
+    nn::nex::SystemComponent::Use m_componentUse; ///< 0xA0
     s64 m_pTransport; ///< 0xC0
-    u8 m_unkc8[24]; ///< 0xC8
+    nn::nex::qResult m_result; ///< 0xC8
     s64 m_pConnectionManager; ///< 0xE0
     s64 m_routeHandle; ///< 0xE8
     s32 m_resultCode; ///< 0xF0
     u8 m_unkf4[4]; ///< 0xF4
     s64 m_pNext; ///< 0xF8
-    s64 m_pPrev; ///< 0x100
+    nn::nex::StepSequenceJob::Step *m_pPrev; ///< 0x100
     s64 m_pendingCount; ///< 0x108
     s32 m_state; ///< 0x110
     u8 m_unk114[4]; ///< 0x114
     s64 m_callContext; ///< 0x118
-    u8 m_unk120[4]; ///< 0x120
+    u32 m_isStarted; ///< 0x120
     u8 m_isConnected; ///< 0x124
     u8 m_unk125[3]; ///< 0x125
     s64 m_pendingJob; ///< 0x128
@@ -40,14 +44,14 @@ public:
     s64 m_pListener; ///< 0x158
     s64 m_pUserData; ///< 0x160
     s64 m_pCallback; ///< 0x168
-    u8 m_unk170[24]; ///< 0x170
+    nn::nex::qResult m_connectResult; ///< 0x170
     s64 m_pSendBuffer; ///< 0x188
     s32 m_sendLength; ///< 0x190
     u8 m_unk194[4]; ///< 0x194
     s64 m_pRecvBuffer; ///< 0x198
     s64 m_recvLength; ///< 0x1A0
     s64 m_resendContext; ///< 0x1A8
-    u8 m_unk1b0[4]; ///< 0x1B0
+    u32 m_isOpen; ///< 0x1B0
     u8 m_isReady; ///< 0x1B4
     u8 m_unk1b5[3]; ///< 0x1B5
     s64 m_pDelegate; ///< 0x1B8
@@ -60,7 +64,7 @@ public:
     s64 m_pRouteTable; ///< 0x1E8
     s64 m_pStationMap; ///< 0x1F0
     s64 m_pSessionKey; ///< 0x1F8
-    u8 m_unk200[24]; ///< 0x200
+    nn::nex::qResult m_authResult; ///< 0x200
     s64 m_pAuthTicket; ///< 0x218
     s32 m_authState; ///< 0x220
     u8 m_unk224[4]; ///< 0x224
@@ -76,10 +80,11 @@ public:
     s64 m_pOwnerList; ///< 0x268
     s64 m_pTimer; ///< 0x270
     u8 m_isRoutable; ///< 0x278
-    u8 m_unk279[151]; ///< 0x279
+    u8 m_unk279[7]; ///< 0x279
+    nn::nex::InetAddress m_address; ///< 0x280
     u16 m_portNumber; ///< 0x310
     u8 m_unk312[6]; ///< 0x312
-    s64 m_pStationUrlNode; ///< 0x318
+    nn::nex::StationURL *m_pStationUrlNode; ///< 0x318
     u8 m_isEnabled; ///< 0x320
     u8 m_isInitialized; ///< 0x321
     u8 m_unk322[6]; ///< 0x322
@@ -89,7 +94,7 @@ public:
     s64 m_pBufferPos; ///< 0x340
     s64 m_pContext; ///< 0x348
 
-    JobConnectEndPoint(nn::nex::Job::JobType a0, nn::nex::ConnectionManager *a1, unsigned int a2, nn::nex::Buffer *a3, nn::nex::Buffer *a4, nn::nex::qList<nn::nex::StationURL> const&a5, nn::nex::EndPoint **a6, unsigned int a7, bool a8);
+    JobConnectEndPoint(nn::nex::Job::JobType a0, nn::nex::ConnectionManager *a1, u32 a2, nn::nex::Buffer *a3, nn::nex::Buffer *a4, nn::nex::qList<nn::nex::StationURL> const&a5, nn::nex::EndPoint **a6, u32 a7, bool a8);
     s64 TryDirectConnect();
     s64 TryConnectViaRouting();
     s64 ConnectionFailed();
@@ -99,8 +104,8 @@ public:
     s64 TestSuspendedJobState();
     s64 CheckExceptions();
     s64 ConnectionCancelled();
-    s64 ConnectionFailed(long *a0, long *a1);
-    s64 ConnectionAborted(long a0, long *a1);
+    s64 ConnectionFailed(s64 *a0, s64 *a1);
+    s64 ConnectionAborted(s64 a0, s64 *a1);
     s64 SelectConnectionTechnique();
     s64 TestCurrentURL();
     s64 IsRoutedURL(nn::nex::StationURL &a0);
@@ -113,7 +118,7 @@ public:
     s64 SetFinalState(nn::nex::CallContext::State a0, nn::nex::qResult a1);
     s64 CancelJob();
     s64 ProcessInTermination();
-    s64 Trace(unsigned long a0);
+    s64 Trace(u64 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::JobConnectEndPoint, 848);
@@ -121,9 +126,9 @@ OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_vtable, 0);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pLink, 8);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unk10, 16);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_bufferSize, 152);
-OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unka0, 160);
+OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_componentUse, 160);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pTransport, 192);
-OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unkc8, 200);
+OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_result, 200);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pConnectionManager, 224);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_routeHandle, 232);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_resultCode, 240);
@@ -134,7 +139,7 @@ OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pendingCount, 264);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_state, 272);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unk114, 276);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_callContext, 280);
-OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unk120, 288);
+OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_isStarted, 288);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_isConnected, 292);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unk125, 293);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pendingJob, 296);
@@ -147,14 +152,14 @@ OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pRemoteEndPoint, 336);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pListener, 344);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pUserData, 352);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pCallback, 360);
-OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unk170, 368);
+OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_connectResult, 368);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pSendBuffer, 392);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_sendLength, 400);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unk194, 404);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pRecvBuffer, 408);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_recvLength, 416);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_resendContext, 424);
-OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unk1b0, 432);
+OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_isOpen, 432);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_isReady, 436);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unk1b5, 437);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pDelegate, 440);
@@ -167,7 +172,7 @@ OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_keepAliveTimer, 480);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pRouteTable, 488);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pStationMap, 496);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pSessionKey, 504);
-OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unk200, 512);
+OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_authResult, 512);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pAuthTicket, 536);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_authState, 544);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unk224, 548);
@@ -184,6 +189,7 @@ OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pOwnerList, 616);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pTimer, 624);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_isRoutable, 632);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unk279, 633);
+OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_address, 640);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_portNumber, 784);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_unk312, 786);
 OFFSET_ASSERT(nn::nex::JobConnectEndPoint, m_pStationUrlNode, 792);

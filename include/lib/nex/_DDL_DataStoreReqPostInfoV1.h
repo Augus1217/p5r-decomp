@@ -26,7 +26,7 @@ public:
     s64 m_pEnd; ///< 0x70
 
     ~_DDL_DataStoreReqPostInfoV1();
-    static s64 Extract(unsigned long a0, long a1);
+    static s64 Extract(u64 a0, s64 a1);
     s64 Delete();
     s64 Destroy();
 };

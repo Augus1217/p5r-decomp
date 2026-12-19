@@ -2,8 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
+#ifdef __cplusplus
 namespace btl { namespace event { 
 /// Size 0x20.
 union CutsceneCmd_Base_28_u
@@ -15,7 +16,9 @@ union CutsceneCmd_Base_28_u
 SIZE_ASSERT(btl::event::CutsceneCmd_Base_28_u, 32);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Base_28_u, b, 0);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Base_28_u, q, 0);
+#endif
 
+#ifdef __cplusplus
 namespace btl { namespace event { 
 /// Size 0x50.
 class CutsceneCmd_Base
@@ -40,17 +43,17 @@ public:
     virtual s64 AfterRun(btl::event::CutsceneCmdPackage *a0);
     virtual s64 Run();
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual void RunStandstill(btl::event::CutsceneCmdPackage *a0, float a1);
-    virtual bool IsFinished(float a0);
+    virtual void RunStandstill(btl::event::CutsceneCmdPackage *a0, f32 a1);
+    virtual bool IsFinished(f32 a0);
     virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);
-    virtual char IsEnd(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual char IsEnd(btl::event::CutsceneCmdPackage *a0, f32 a1);
     virtual void OnAfterCall();
     virtual void ReadBaseData(void *&a_pData);
-    CutsceneCmd_Base(unsigned int a0, char *a1, int a2);
-    void SetLife(float a_fTime);
+    CutsceneCmd_Base(u32 a0, char *a1, s32 a2);
+    void SetLife(f32 a_fTime);
     void SetAreaPtr(gfw::SmartPointer<btl::event::Area> a0);
     static void GetProcessUnitFromArea(btl::event::CutsceneCmdPackage const*a_pPackage, gfw::SmartPointer<btl::event::Area> a1, gfw::PointerList<gfw::SmartPointer<btl::Action> >*a_pList);
-    static s64 MakeCylinder(gfw::PointerList<gfw::SmartPointer<btl::Action> > const&a0, btl::Cylinder *a1, char a2);
+    static s32 MakeCylinder(gfw::PointerList<gfw::SmartPointer<btl::Action> > const&a0, btl::Cylinder *a1, char a2);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Base, 80);
@@ -63,6 +66,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Base, m_fFadeOutTime, 32);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Base, m_flg, 36);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Base, m_spArea, 40);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Base, m_sFilePath, 72);
+#endif
 
 /// Size 0x20.
 typedef struct btlCutsceneAreaPtrLink_tag
@@ -195,14 +199,22 @@ SIZE_ASSERT(btlCutsceneCmdHandleNode_t, 16);
 OFFSET_ASSERT(btlCutsceneCmdHandleNode_t, header, 0);
 OFFSET_ASSERT(btlCutsceneCmdHandleNode_t, pNext, 8);
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void btlEventCmdListMergeOwned(btlSmartPointerNode *a0, btlSmartPointerNode *a1);
-s64 btlCutsceneCmdBaseGetDamageType(u8 *a1);
-s64 btlCutsceneCmdBaseGetAttackType(u8 *a1);
+s32 btlCutsceneCmdBaseGetDamageType(u8 *a1);
+s32 btlCutsceneCmdBaseGetAttackType(u8 *a1);
 bool btlCutsceneCmdBaseIsReady(btlCutsceneCmdBaseReadyState *a0);
+#ifdef __cplusplus
 void btlCutsceneCmdBaseGetLastAction(btl::event::CutsceneCmdPackage *a0, btlCutsceneCmdHandleList *a1, u64 *a2);
+#else
+void btlCutsceneCmdBaseGetLastAction(void *a0, btlCutsceneCmdHandleList *a1, u64 *a2);
+#endif
 void btlCutsceneCmdSetKindBase(u8 *a0, char a1);
 void btlCutsceneCmdSetKindSub(u8 *a0, char a1);
 void btlCutsceneCmdSetKindLook(u8 *a0, char a1);
 void btlEventStringStripTimestamp(char **ppString);
+#ifdef __cplusplus
 }
+#endif

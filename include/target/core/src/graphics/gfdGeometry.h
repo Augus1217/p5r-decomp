@@ -482,7 +482,11 @@ struct gfdGeometry_tag_60_t
     s64 field_0; ///< 0x0
     s16 alphaFunc; ///< 0x8
     s16 alphaRef; ///< 0xA
-    u8 unkc[66]; ///< 0xC
+    u8 unkc[12]; ///< 0xC
+    s64 pPass; ///< 0x18
+    u8 unk20[32]; ///< 0x20
+    s32 refCount; ///< 0x40
+    u8 unk44[10]; ///< 0x44
     s8 mode; ///< 0x4E
     u8 unk4f[3]; ///< 0x4F
     s8 matFlags; ///< 0x52
@@ -499,6 +503,10 @@ OFFSET_ASSERT(gfdGeometry_tag_60_t, field_0, 0);
 OFFSET_ASSERT(gfdGeometry_tag_60_t, alphaFunc, 8);
 OFFSET_ASSERT(gfdGeometry_tag_60_t, alphaRef, 10);
 OFFSET_ASSERT(gfdGeometry_tag_60_t, unkc, 12);
+OFFSET_ASSERT(gfdGeometry_tag_60_t, pPass, 24);
+OFFSET_ASSERT(gfdGeometry_tag_60_t, unk20, 32);
+OFFSET_ASSERT(gfdGeometry_tag_60_t, refCount, 64);
+OFFSET_ASSERT(gfdGeometry_tag_60_t, unk44, 68);
 OFFSET_ASSERT(gfdGeometry_tag_60_t, mode, 78);
 OFFSET_ASSERT(gfdGeometry_tag_60_t, unk4f, 79);
 OFFSET_ASSERT(gfdGeometry_tag_60_t, matFlags, 82);
@@ -543,7 +551,7 @@ void gfdGeometryCreateCommandBuffer(gfdGeometry *pGeometry);
 void gfdGeometryPrepare(gfdGeometry *pGeometry);
 void gfdGeometrySetup(gfdGeometry *pGeometry);
 void gfdGeometryRender(u32 prioGrp, gfdGeometry *pGeometry);
-s64 gfdGeometryRenderStateSimple(s64 a1, u8 *a1_);
+s64 gfdGeometryRenderStateSimple(s64 a1, u8 *a2);
 s64 gfdGeometryRenderStateSet(s64 a0, gfdGeometryRenderStateKey *a1);
 void gfdGeometrySetVisible(gfdGeometry *pGeometry, char visible);
 bool gfdGeometryIsVisible(appResrcGeometry *a0);

@@ -2,9 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlOrder.h"
-#include "app/battle/btlPackage_types.h"
-#include "app/battle/btlSoundBoss.h"
 
 namespace btl { 
 /// Size 0x30.
@@ -78,7 +77,7 @@ public:
 
     virtual ~CommandPanel();
     virtual void Initialize();
-    virtual void Update(btl::Package *a0, float a1);
+    virtual void Update(btl::Package *a0, f32 a1);
     CommandPanel(gfw::SmartPointer<btl::Action> a0, btl::Order::Turn a1);
     void CreateAuthenticCommand(btl::Package *pkg);
     void Render(btl::Package *pkg);
@@ -177,7 +176,7 @@ typedef struct btlCommandPanelState_tag
     btlCommandPanelStateTail *pTail; ///< 0x28
     s64 pLayer; ///< 0x30
     s64 pEffectLink; ///< 0x38
-    u8 unk40[8]; ///< 0x40
+    s64 listLink; ///< 0x40
     s32 activeNum; ///< 0x48
     u8 unk4c[4]; ///< 0x4C
     u8 isActive; ///< 0x50
@@ -199,7 +198,7 @@ OFFSET_ASSERT(btlCommandPanelState, pAction, 32);
 OFFSET_ASSERT(btlCommandPanelState, pTail, 40);
 OFFSET_ASSERT(btlCommandPanelState, pLayer, 48);
 OFFSET_ASSERT(btlCommandPanelState, pEffectLink, 56);
-OFFSET_ASSERT(btlCommandPanelState, unk40, 64);
+OFFSET_ASSERT(btlCommandPanelState, listLink, 64);
 OFFSET_ASSERT(btlCommandPanelState, activeNum, 72);
 OFFSET_ASSERT(btlCommandPanelState, unk4c, 76);
 OFFSET_ASSERT(btlCommandPanelState, isActive, 80);

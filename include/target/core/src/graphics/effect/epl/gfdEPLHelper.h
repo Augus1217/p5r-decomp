@@ -105,7 +105,7 @@ void gfdEPLHelperRelease(gfdEPLHelper *pHelper);
 gfdEPLHelper *gfdEPLHelperClone(gfdEPLHelper *pSrc);
 s64 gfdMeshAttachAll(gfdMesh *a0, u64 a1);
 void gfdEPLHelperUpdate(gfdEPLHelper *pHelper, long double deltaTime);
-s64 gfdEPLHelperRender(s64 a1, gfdEPLHelperRenderContext *a1_, f64 a3);
+s64 gfdEPLHelperRender(s64 a1, gfdEPLHelperRenderContext *a2, f64 a3);
 void gfdEPLHelperSetTransform(gfdEPLHelper *pHelper, _VmathMatrix4 *pMat);
 void gfdEPLHelperSetScale(gfdEPLHelper *pHelper, _VmathVector3 *pScl);
 void gfdEPLHelperSetColor(gfdEPLHelper *pHelper, u32 color);
@@ -120,7 +120,7 @@ void gfdEPLHelperSetParameter(gfdEPLHelper *pHelper, void *pParams);
 void *gfdEPLHelperGetParameter(gfdEPLHelper *pHelper);
 void gfdEPLHelperApplyKey(gfdEPLHelper *pHelper, void *pKey);
 void gfdEPLHelperSetDirty(gfdEPLHelper *pHelper);
-s64 gfdEPLDirectionalParticleAlloc(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 gfdEPLDirectionalParticleAlloc(s64 a1, s64 a2, s64 a3, s64 a4);
 #ifdef __cplusplus
 }
 #endif

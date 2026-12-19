@@ -61,7 +61,8 @@ typedef struct btlAuthenticCommandDraw_tag
     f32 sizeY; ///< 0x1C4
     u8 unk1c8[4]; ///< 0x1C8
     u8 isDrawn; ///< 0x1CC
-    u8 unk1cd[119]; ///< 0x1CD
+    u8 unk1cd[27]; ///< 0x1CD
+    u8 visibleFlags[92]; ///< 0x1E8
     f32 alpha; ///< 0x244
     u8 unk248[4]; ///< 0x248
     f32 scaleY; ///< 0x24C
@@ -152,6 +153,7 @@ OFFSET_ASSERT(btlAuthenticCommandDraw, sizeY, 452);
 OFFSET_ASSERT(btlAuthenticCommandDraw, unk1c8, 456);
 OFFSET_ASSERT(btlAuthenticCommandDraw, isDrawn, 460);
 OFFSET_ASSERT(btlAuthenticCommandDraw, unk1cd, 461);
+OFFSET_ASSERT(btlAuthenticCommandDraw, visibleFlags, 488);
 OFFSET_ASSERT(btlAuthenticCommandDraw, alpha, 580);
 OFFSET_ASSERT(btlAuthenticCommandDraw, unk248, 584);
 OFFSET_ASSERT(btlAuthenticCommandDraw, scaleY, 588);

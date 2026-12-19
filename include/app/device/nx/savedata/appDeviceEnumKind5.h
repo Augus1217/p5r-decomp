@@ -86,8 +86,8 @@ public:
     virtual s64 dtor_del();
     virtual s64 ClearEntries();
     virtual s32 GetCount();
-    virtual s64 GetEntry(int a0);
-    virtual s64 FindEntry(unsigned int a0);
+    virtual s64 GetEntry(s32 a0);
+    virtual s64 FindEntry(u32 a0);
     appDeviceEnumKind5();
     ~appDeviceEnumKind5();
 };
@@ -176,7 +176,7 @@ public:
     u8 m_unk14[4]; ///< 0x14
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(long a0, unsigned long a1);
+    virtual s64 SetBuffer(s64 a0, u64 a1);
     virtual s64 GetValue();
     virtual s64 GetBlockSize();
     virtual bool Process();

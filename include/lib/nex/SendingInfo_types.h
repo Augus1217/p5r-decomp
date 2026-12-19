@@ -40,7 +40,7 @@ public:
         s64 IsListening() const;
         s64 IsBound();
         s64 IsOpen();
-        s64 SetTTL(unsigned char a0);
+        s64 SetTTL(u8 a0);
         s64 GetRawSocketHandle() const;
         s64 GetClassNameString() const;
         ~Socket();
@@ -53,7 +53,7 @@ public:
         s32 m_events; ///< 0xC
     };
     s64 CanUseGetAllReceivableSockets() const;
-    s64 GetAllReceivableSockets(nn::nex::SocketDriver::Socket **a0, unsigned long a1, unsigned int a2);
+    s64 GetAllReceivableSockets(nn::nex::SocketDriver::Socket **a0, u64 a1, u32 a2);
 };
 } }
 SIZE_ASSERT(nn::nex::SocketDriver::InetAddress, 16);

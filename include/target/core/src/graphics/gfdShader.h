@@ -29,13 +29,15 @@ OFFSET_ASSERT(gfdMaterialShaderHash, pNode, 48);
 /// Size 0x38.
 typedef struct gfdShaderFragmentEntry_tag
 {
-    u8 unk0[32]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    u8 keyHash[28]; ///< 0x4
     s64 pDevFragment; ///< 0x20
     s64 devState; ///< 0x28
     s64 pDevData; ///< 0x30
 } gfdShaderFragmentEntry;
 SIZE_ASSERT(gfdShaderFragmentEntry, 56);
 OFFSET_ASSERT(gfdShaderFragmentEntry, unk0, 0);
+OFFSET_ASSERT(gfdShaderFragmentEntry, keyHash, 4);
 OFFSET_ASSERT(gfdShaderFragmentEntry, pDevFragment, 32);
 OFFSET_ASSERT(gfdShaderFragmentEntry, devState, 40);
 OFFSET_ASSERT(gfdShaderFragmentEntry, pDevData, 48);
@@ -141,11 +143,13 @@ OFFSET_ASSERT(gfdShaderObjectBlock, offset, 32);
 /// Size 0x28.
 typedef struct gfdShaderRequest_tag
 {
-    u8 unk0[32]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    u8 keyHash[28]; ///< 0x4
     s64 offset; ///< 0x20
 } gfdShaderRequest;
 SIZE_ASSERT(gfdShaderRequest, 40);
 OFFSET_ASSERT(gfdShaderRequest, unk0, 0);
+OFFSET_ASSERT(gfdShaderRequest, keyHash, 4);
 OFFSET_ASSERT(gfdShaderRequest, offset, 32);
 
 /// Size 0x40.
@@ -157,7 +161,8 @@ typedef struct gfdShaderVertexEntry_tag
     s32 texcoordOut; ///< 0x18
     s32 flagD; ///< 0x1C
     s64 offset; ///< 0x20
-    u8 unk28[8]; ///< 0x28
+    s32 refCount; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
     s64 pPrev; ///< 0x30
     s64 pNext; ///< 0x38
 } gfdShaderVertexEntry;
@@ -168,23 +173,28 @@ OFFSET_ASSERT(gfdShaderVertexEntry, unk6, 6);
 OFFSET_ASSERT(gfdShaderVertexEntry, texcoordOut, 24);
 OFFSET_ASSERT(gfdShaderVertexEntry, flagD, 28);
 OFFSET_ASSERT(gfdShaderVertexEntry, offset, 32);
-OFFSET_ASSERT(gfdShaderVertexEntry, unk28, 40);
+OFFSET_ASSERT(gfdShaderVertexEntry, refCount, 40);
+OFFSET_ASSERT(gfdShaderVertexEntry, unk2c, 44);
 OFFSET_ASSERT(gfdShaderVertexEntry, pPrev, 48);
 OFFSET_ASSERT(gfdShaderVertexEntry, pNext, 56);
 
 /// Size 0x40.
 typedef struct gfdShaderVertexObject_tag
 {
-    u8 unk0[32]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    u8 keyHash[28]; ///< 0x4
     s64 pDevVertex; ///< 0x20
-    u8 unk28[8]; ///< 0x28
+    s32 refCount; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
     s64 devState; ///< 0x30
     s64 pDevData; ///< 0x38
 } gfdShaderVertexObject;
 SIZE_ASSERT(gfdShaderVertexObject, 64);
 OFFSET_ASSERT(gfdShaderVertexObject, unk0, 0);
+OFFSET_ASSERT(gfdShaderVertexObject, keyHash, 4);
 OFFSET_ASSERT(gfdShaderVertexObject, pDevVertex, 32);
-OFFSET_ASSERT(gfdShaderVertexObject, unk28, 40);
+OFFSET_ASSERT(gfdShaderVertexObject, refCount, 40);
+OFFSET_ASSERT(gfdShaderVertexObject, unk2c, 44);
 OFFSET_ASSERT(gfdShaderVertexObject, devState, 48);
 OFFSET_ASSERT(gfdShaderVertexObject, pDevData, 56);
 
@@ -249,8 +259,8 @@ extern "C" {
 void gfdShaderInitialize(void);
 s64 *gfdShaderVertexCreateFromID(gfdShaderID *a1);
 s64 *gfdShaderFragmentCreateFromID(gfdShaderID *a1);
-s64 gfdShaderAllocCallback(s64 a1, s64 a1_);
-s64 gfdShaderFreeCallback(s64 a1, s64 a1_);
+s64 gfdShaderAllocCallback(s64 a1, s64 a2);
+s64 gfdShaderFreeCallback(s64 a1, s64 a2);
 void gfdShaderVertexRelease(gfdShaderVertexEntry *entry);
 void gfdShaderInstanceRelease(gfdShaderInstance *a0);
 void gfdShaderClear(void);

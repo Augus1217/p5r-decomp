@@ -176,7 +176,7 @@ typedef struct needleBumpArena_tag
     s64 pData; ///< 0x18
     s64 pCapacityRef; ///< 0x20
     s64 pFormats; ///< 0x28
-    u8 unk30[80]; ///< 0x30
+    s64 sortFuncs[10]; ///< 0x30
     u8 unk80; ///< 0x80
     u8 unk81[7]; ///< 0x81
 } needleBumpArena;
@@ -187,7 +187,7 @@ OFFSET_ASSERT(needleBumpArena, capacity, 16);
 OFFSET_ASSERT(needleBumpArena, pData, 24);
 OFFSET_ASSERT(needleBumpArena, pCapacityRef, 32);
 OFFSET_ASSERT(needleBumpArena, pFormats, 40);
-OFFSET_ASSERT(needleBumpArena, unk30, 48);
+OFFSET_ASSERT(needleBumpArena, sortFuncs, 48);
 OFFSET_ASSERT(needleBumpArena, unk80, 128);
 OFFSET_ASSERT(needleBumpArena, unk81, 129);
 
@@ -250,11 +250,13 @@ OFFSET_ASSERT(needleDrawState, pBindE, 168);
 /// Size 0x188.
 typedef struct needleFrameCommandQueue_tag
 {
-    u8 unk0[388]; ///< 0x0
+    u8 unk0[384]; ///< 0x0
+    u32 headIndex; ///< 0x180
     s32 count; ///< 0x184
 } needleFrameCommandQueue;
 SIZE_ASSERT(needleFrameCommandQueue, 392);
 OFFSET_ASSERT(needleFrameCommandQueue, unk0, 0);
+OFFSET_ASSERT(needleFrameCommandQueue, headIndex, 384);
 OFFSET_ASSERT(needleFrameCommandQueue, count, 388);
 
 /// Size 0x8.
@@ -273,7 +275,7 @@ OFFSET_ASSERT(needleHashBytes, rest, 2);
 typedef struct needleLinkedObject_tag
 {
     s64 pVtable; ///< 0x0
-    u8 unk8[8]; ///< 0x8
+    char storage[8]; ///< 0x8
     s64 userHandle; ///< 0x10
     s64 pKey; ///< 0x18
     s64 pValue; ///< 0x20
@@ -282,7 +284,7 @@ typedef struct needleLinkedObject_tag
 } needleLinkedObject;
 SIZE_ASSERT(needleLinkedObject, 56);
 OFFSET_ASSERT(needleLinkedObject, pVtable, 0);
-OFFSET_ASSERT(needleLinkedObject, unk8, 8);
+OFFSET_ASSERT(needleLinkedObject, storage, 8);
 OFFSET_ASSERT(needleLinkedObject, userHandle, 16);
 OFFSET_ASSERT(needleLinkedObject, pKey, 24);
 OFFSET_ASSERT(needleLinkedObject, pValue, 32);
@@ -354,23 +356,23 @@ OFFSET_ASSERT(needleLookupCountRange, unk14, 20);
 /// Size 0x78.
 typedef struct needleLookupCountSource_tag
 {
-    u8 unk0[104]; ///< 0x0
+    s32 symbolOffsets[26]; ///< 0x0
     s64 pBits; ///< 0x68
     s64 pCounts; ///< 0x70
 } needleLookupCountSource;
 SIZE_ASSERT(needleLookupCountSource, 120);
-OFFSET_ASSERT(needleLookupCountSource, unk0, 0);
+OFFSET_ASSERT(needleLookupCountSource, symbolOffsets, 0);
 OFFSET_ASSERT(needleLookupCountSource, pBits, 104);
 OFFSET_ASSERT(needleLookupCountSource, pCounts, 112);
 
 /// Size 0x8.
 typedef struct needleLookupCount_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 offset; ///< 0x0
     s32 mask; ///< 0x4
 } needleLookupCount;
 SIZE_ASSERT(needleLookupCount, 8);
-OFFSET_ASSERT(needleLookupCount, unk0, 0);
+OFFSET_ASSERT(needleLookupCount, offset, 0);
 OFFSET_ASSERT(needleLookupCount, mask, 4);
 
 /// Size 0x28.
@@ -452,7 +454,7 @@ OFFSET_ASSERT(needleLookupRange, unka, 10);
 /// Size 0x38.
 typedef struct needleLookupSetupSource_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s64 pPayload; ///< 0x0
     s64 pData; ///< 0x8
     s64 pIndex; ///< 0x10
     s64 pKeys; ///< 0x18
@@ -461,7 +463,7 @@ typedef struct needleLookupSetupSource_tag
     s64 pBounds; ///< 0x30
 } needleLookupSetupSource;
 SIZE_ASSERT(needleLookupSetupSource, 56);
-OFFSET_ASSERT(needleLookupSetupSource, unk0, 0);
+OFFSET_ASSERT(needleLookupSetupSource, pPayload, 0);
 OFFSET_ASSERT(needleLookupSetupSource, pData, 8);
 OFFSET_ASSERT(needleLookupSetupSource, pIndex, 16);
 OFFSET_ASSERT(needleLookupSetupSource, pKeys, 24);
@@ -532,11 +534,11 @@ OFFSET_ASSERT(needleNamedParamKey, unk24, 36);
 /// Size 0x10.
 typedef struct needlePipelineStateCache_tag
 {
-    u8 unk0[8]; ///< 0x0
+    needlePipelineStateCache *pNext; ///< 0x0
     s64 pOwner; ///< 0x8
 } needlePipelineStateCache;
 SIZE_ASSERT(needlePipelineStateCache, 16);
-OFFSET_ASSERT(needlePipelineStateCache, unk0, 0);
+OFFSET_ASSERT(needlePipelineStateCache, pNext, 0);
 OFFSET_ASSERT(needlePipelineStateCache, pOwner, 8);
 
 /// Size 0x10.
@@ -614,13 +616,15 @@ OFFSET_ASSERT(needleRenderState, unk94, 148);
 typedef struct needleSamplerCache_tag
 {
     s64 states; ///< 0x0
-    u8 unk8[4112]; ///< 0x8
+    s64 field_8; ///< 0x8
+    u8 unk10[4104]; ///< 0x10
     u8 isComparison; ///< 0x1018
     u8 unk1019[7]; ///< 0x1019
 } needleSamplerCache;
 SIZE_ASSERT(needleSamplerCache, 4128);
 OFFSET_ASSERT(needleSamplerCache, states, 0);
-OFFSET_ASSERT(needleSamplerCache, unk8, 8);
+OFFSET_ASSERT(needleSamplerCache, field_8, 8);
+OFFSET_ASSERT(needleSamplerCache, unk10, 16);
 OFFSET_ASSERT(needleSamplerCache, isComparison, 4120);
 OFFSET_ASSERT(needleSamplerCache, unk1019, 4121);
 
@@ -805,7 +809,8 @@ typedef struct needleStageBuildResult_tag
     s32 stageMask; ///< 0x4
     u8 unk8[40]; ///< 0x8
     s32 entryIndex; ///< 0x30
-    u8 unk34[356]; ///< 0x34
+    u32 entryCount; ///< 0x34
+    u8 unk38[352]; ///< 0x38
     s64 pOutput; ///< 0x198
 } needleStageBuildResult;
 SIZE_ASSERT(needleStageBuildResult, 416);
@@ -813,7 +818,8 @@ OFFSET_ASSERT(needleStageBuildResult, unk0, 0);
 OFFSET_ASSERT(needleStageBuildResult, stageMask, 4);
 OFFSET_ASSERT(needleStageBuildResult, unk8, 8);
 OFFSET_ASSERT(needleStageBuildResult, entryIndex, 48);
-OFFSET_ASSERT(needleStageBuildResult, unk34, 52);
+OFFSET_ASSERT(needleStageBuildResult, entryCount, 52);
+OFFSET_ASSERT(needleStageBuildResult, unk38, 56);
 OFFSET_ASSERT(needleStageBuildResult, pOutput, 408);
 
 /// Size 0x70.
@@ -821,7 +827,9 @@ typedef struct needleStageContext_tag
 {
     u8 bitOffset; ///< 0x0
     u8 unk4; ///< 0x1
-    u8 unk8[96]; ///< 0x2
+    u8 unk8[2]; ///< 0x2
+    s32 bitBase; ///< 0x4
+    u8 unk8_[90]; ///< 0x8
     u8 pad_62[6]; ///< 0x62
     s64 pBitWords; ///< 0x68
 } needleStageContext;
@@ -829,6 +837,8 @@ SIZE_ASSERT(needleStageContext, 112);
 OFFSET_ASSERT(needleStageContext, bitOffset, 0);
 OFFSET_ASSERT(needleStageContext, unk4, 1);
 OFFSET_ASSERT(needleStageContext, unk8, 2);
+OFFSET_ASSERT(needleStageContext, bitBase, 4);
+OFFSET_ASSERT(needleStageContext, unk8_, 8);
 OFFSET_ASSERT(needleStageContext, pBitWords, 104);
 
 /// Size 0x10.
@@ -844,11 +854,11 @@ OFFSET_ASSERT(needleStageDesc, pData, 8);
 /// Size 0x10.
 typedef struct needleStageHeader_tag
 {
-    u8 unk0[8]; ///< 0x0
+    u64 headerBits; ///< 0x0
     s64 pData; ///< 0x8
 } needleStageHeader;
 SIZE_ASSERT(needleStageHeader, 16);
-OFFSET_ASSERT(needleStageHeader, unk0, 0);
+OFFSET_ASSERT(needleStageHeader, headerBits, 0);
 OFFSET_ASSERT(needleStageHeader, pData, 8);
 
 /// Size 0x10.
@@ -1055,7 +1065,7 @@ typedef struct needleStateOutput_tag
     s64 pKeyHashStart; ///< 0x10
     s64 pCountsStart; ///< 0x18
     s64 pHashStart; ///< 0x20
-    u8 unk28[8]; ///< 0x28
+    s64 cursor; ///< 0x28
     s64 pHashes; ///< 0x30
     s64 pStateIds; ///< 0x38
     s64 pKeyHashes; ///< 0x40
@@ -1067,7 +1077,7 @@ OFFSET_ASSERT(needleStateOutput, pHeader, 8);
 OFFSET_ASSERT(needleStateOutput, pKeyHashStart, 16);
 OFFSET_ASSERT(needleStateOutput, pCountsStart, 24);
 OFFSET_ASSERT(needleStateOutput, pHashStart, 32);
-OFFSET_ASSERT(needleStateOutput, unk28, 40);
+OFFSET_ASSERT(needleStateOutput, cursor, 40);
 OFFSET_ASSERT(needleStateOutput, pHashes, 48);
 OFFSET_ASSERT(needleStateOutput, pStateIds, 56);
 OFFSET_ASSERT(needleStateOutput, pKeyHashes, 64);
@@ -1162,88 +1172,88 @@ s64 needleFree(s64 a1);
 }
 
 namespace hh { namespace needle { void PipelineStateBuild(needleDeviceTable *a0, needleSlotRef *a1); } }
-namespace hh { namespace needle { u64 *MergeStateMask(needleStageHeader *a0, needleStageInput *a1, long a2, needleStageDesc *a3); } }
-namespace hh { namespace needle { u32 *BuildStageStateFirst(needleStateBuilder *a0, needleStateOutput *a1, unsigned int a2, unsigned long *a3, unsigned long *a4, unsigned short *a5, long a6); } }
-namespace hh { namespace needle { u32 *BuildStageStateSecond(needleStateBuilder *a0, needleStateOutput *a1, unsigned int a2, unsigned long *a3, unsigned long *a4, needleStageOffsetsPs *a5, long a6); } }
-namespace hh { namespace needle { u32 *BuildStageStateThird(needleStateBuilder *a0, needleStateOutput *a1, unsigned int a2, unsigned long *a3, unsigned long *a4, needleStageOffsetsCs *a5, long a6); } }
-namespace hh { namespace needle { u64 StateCacheLookup(needleStateContext *a0, unsigned long *a1, unsigned int a2, unsigned long *a3, unsigned long *a4, unsigned char a5); } }
-namespace hh { namespace needle { u64 StateCacheInsert(needleStateHashCache *cache, unsigned long *outRef, needleStateCacheEntry *entry, unsigned int slot); } }
-namespace hh { namespace needle { u64 *StateObjectCreate(needleStateCacheHeader *cache, needleStateCacheSlot *slot, long *context); } }
-namespace hh { namespace needle { u16 *CopyParamBlock(needleStageSlotState *a0, long a1, long *a2); } }
-namespace hh { namespace needle { u64 GetParamBlockSize(needleStageSlotState *a0, unsigned long *a1); } }
-namespace hh { namespace needle { u32 *UpdateStateRunFirst(long a0, needleStateRunFirst *a1, unsigned long *a2, unsigned char *a3, unsigned char *a4, unsigned long *a5, unsigned long *a6, unsigned long *a7, needleStateScale *a8); } }
-namespace hh { namespace needle { u32 *UpdateStateRunSecond(long a0, needleStateRunSecond *a1, unsigned long *a2, unsigned char *a3, unsigned char *a4, unsigned long *a5, unsigned long *a6, unsigned long *a7); } }
-namespace hh { namespace needle { u32 *UpdateStateRunThird(long a0, needleStateRunThird *a1, unsigned long *a2, unsigned char *a3, unsigned char *a4, unsigned long *a5, unsigned long *a6, unsigned long *a7); } }
+namespace hh { namespace needle { u64 *MergeStateMask(needleStageHeader *a0, needleStageInput *a1, s64 a2, needleStageDesc *a3); } }
+namespace hh { namespace needle { u32 *BuildStageStateFirst(needleStateBuilder *a0, needleStateOutput *a1, u32 a2, u64 *a3, u64 *a4, u16 *a5, s64 a6); } }
+namespace hh { namespace needle { u32 *BuildStageStateSecond(needleStateBuilder *a0, needleStateOutput *a1, u32 a2, u64 *a3, u64 *a4, needleStageOffsetsPs *a5, s64 a6); } }
+namespace hh { namespace needle { u32 *BuildStageStateThird(needleStateBuilder *a0, needleStateOutput *a1, u32 a2, u64 *a3, u64 *a4, needleStageOffsetsCs *a5, s64 a6); } }
+namespace hh { namespace needle { u64 StateCacheLookup(needleStateContext *a0, u64 *a1, u32 a2, u64 *a3, u64 *a4, u8 a5); } }
+namespace hh { namespace needle { u64 StateCacheInsert(needleStateHashCache *cache, u64 *outRef, needleStateCacheEntry *entry, u32 slot); } }
+namespace hh { namespace needle { u64 *StateObjectCreate(needleStateCacheHeader *cache, needleStateCacheSlot *slot, s64 *context); } }
+namespace hh { namespace needle { u16 *CopyParamBlock(needleStageSlotState *a0, s64 a1, s64 *a2); } }
+namespace hh { namespace needle { u64 GetParamBlockSize(needleStageSlotState *a0, u64 *a1); } }
+namespace hh { namespace needle { u32 *UpdateStateRunFirst(s64 a0, needleStateRunFirst *a1, u64 *a2, u8 *a3, u8 *a4, u64 *a5, u64 *a6, u64 *a7, needleStateScale *a8); } }
+namespace hh { namespace needle { u32 *UpdateStateRunSecond(s64 a0, needleStateRunSecond *a1, u64 *a2, u8 *a3, u8 *a4, u64 *a5, u64 *a6, u64 *a7); } }
+namespace hh { namespace needle { u32 *UpdateStateRunThird(s64 a0, needleStateRunThird *a1, u64 *a2, u8 *a3, u8 *a4, u64 *a5, u64 *a6, u64 *a7); } }
 namespace hh { namespace needle { s64 LookupSamplerStateCached(needleSamplerCache *cache, needleViewDescEntry *desc); } }
-namespace hh { namespace needle { s64 ResizeBuffer(needleContextTable *a0, unsigned int a1); } }
+namespace hh { namespace needle { s64 ResizeBuffer(needleContextTable *a0, u32 a1); } }
 namespace hh { namespace needle { s64 AllocParamBuffers(needleDrawState *a0); } }
-namespace hh { namespace needle { u64 *InitRefArray(unsigned long *a1); } }
-namespace hh { namespace needle { u64 *ConstantBufferBuildBatch(needlePipelineStateCache *a0, long a1, long a2, hh::needle::HandlePair *a3, long a4, long a5, int a6, unsigned int a7); } }
-namespace hh { namespace needle { u16 *ConstantBufferCopyValues(needleStageSlotState *a0, long a1, long *a2); } }
-namespace hh { namespace needle { u64 ConstantBufferGetSize(needleStageSlotState *a0, unsigned long *a1); } }
-namespace hh { namespace needle { u16 *CopyParamBlockShared(needleStageSlotState *a0, long a1, long *a2); } }
-namespace hh { namespace needle { u64 CalcMaxResourceSize(needleStageSlotState *a0, unsigned long *a1); } }
-namespace hh { namespace needle { s64 LookupTableBuild(long a0, unsigned long *a1, hh::needle::HandlePair *a2, long a3, needleShaderCounts *a4); } }
-namespace hh { namespace needle { s32 *LookupTableSearch(needleStageSetupState *a0, needleStageContext *a1, long a2, needleShaderLayout *a3); } }
-namespace hh { namespace needle { void LookupTableSort(needleStageBuildResult *a0, hh::needle::HandlePair *a1, unsigned long *a2, long a3, unsigned long *a4, long a5); } }
+namespace hh { namespace needle { u64 *InitRefArray(u64 *a1); } }
+namespace hh { namespace needle { u64 *ConstantBufferBuildBatch(needlePipelineStateCache *a0, s64 a1, s64 a2, hh::needle::HandlePair *a3, s64 a4, s64 a5, s32 a6, u32 a7); } }
+namespace hh { namespace needle { u16 *ConstantBufferCopyValues(needleStageSlotState *a0, s64 a1, s64 *a2); } }
+namespace hh { namespace needle { u64 ConstantBufferGetSize(needleStageSlotState *a0, u64 *a1); } }
+namespace hh { namespace needle { u16 *CopyParamBlockShared(needleStageSlotState *a0, s64 a1, s64 *a2); } }
+namespace hh { namespace needle { u64 CalcMaxResourceSize(needleStageSlotState *a0, u64 *a1); } }
+namespace hh { namespace needle { s64 LookupTableBuild(s64 a0, u64 *a1, hh::needle::HandlePair *a2, s64 a3, needleShaderCounts *a4); } }
+namespace hh { namespace needle { s32 *LookupTableSearch(needleStageSetupState *a0, needleStageContext *a1, s64 a2, needleShaderLayout *a3); } }
+namespace hh { namespace needle { void LookupTableSort(needleStageBuildResult *a0, hh::needle::HandlePair *a1, u64 *a2, s64 a3, u64 *a4, s64 a5); } }
 namespace hh { namespace needle { s64 LookupTableReset(needleStageBuffer *a0, needleStageOutput *a1); } }
-namespace hh { namespace needle { u64 *LookupTableFill(needleSlotTable *a0, needleLookupSource *a1, long a2); } }
-namespace hh { namespace needle { s64 LookupTableFillExtra(long a0, needleLookupExtra *a1, long *a2, long a3, needleLookupRange *a4); } }
-namespace hh { namespace needle { s64 LookupTableFinish(needleArena *a0, hh::needle::HandlePair *a1, unsigned int a2, needleLookupSource *a3); } }
-namespace hh { namespace needle { s32 *LookupTableCount(needleLookupCount *a0, needleLookupCountSource *a1, needleLookupCountParam *a2, needleLookupCountRange *a3, unsigned char a4); } }
-namespace hh { namespace needle { void LookupTableLink(long a0, needleLookupLinkSource *a1, long a2, unsigned int a3, needleSlotTable *a4, hh::needle::HandlePair *a5, needleLookupLinkRange *a6, unsigned char a7); } }
-namespace hh { namespace needle { u64 LookupTableMerge(needleStageSlotState *a0, unsigned long *a1); } }
-namespace hh { namespace needle { u32 *WriteSlotCommands(unsigned int *a0, needleSlotTable *a1, needleSlotRanges *a2, unsigned char a3); } }
-namespace hh { namespace needle { s32 LookupTableGetSize(int a0, int a1, long a2); } }
-namespace hh { namespace needle { s64 LookupTableGetEntry(long a0, needleLookupSource *a1, needleShaderInfo *a2); } }
-namespace hh { namespace needle { u16 *LookupTableAdd(unsigned short *a0, long a1, unsigned int *a2, unsigned int *a3, needleLookupSource *a4, int *a5); } }
-namespace hh { namespace needle { u32 *WriteSlotMaskCommands(needleSlotRange *a0, unsigned int *a1, long a2, unsigned int a3, unsigned int a4); } }
-namespace hh { namespace needle { s64 LookupTableRemove(unsigned int *a1); } }
-namespace hh { namespace needle { s64 LookupTableClear(long a0, long a1); } }
+namespace hh { namespace needle { u64 *LookupTableFill(needleSlotTable *a0, needleLookupSource *a1, s64 a2); } }
+namespace hh { namespace needle { s64 LookupTableFillExtra(s64 a0, needleLookupExtra *a1, s64 *a2, s64 a3, needleLookupRange *a4); } }
+namespace hh { namespace needle { s32 LookupTableFinish(needleArena *a0, hh::needle::HandlePair *a1, u32 a2, needleLookupSource *a3); } }
+namespace hh { namespace needle { s32 *LookupTableCount(needleLookupCount *a0, needleLookupCountSource *a1, needleLookupCountParam *a2, needleLookupCountRange *a3, u8 a4); } }
+namespace hh { namespace needle { void LookupTableLink(s64 a0, needleLookupLinkSource *a1, s64 a2, u32 a3, needleSlotTable *a4, hh::needle::HandlePair *a5, needleLookupLinkRange *a6, u8 a7); } }
+namespace hh { namespace needle { u64 LookupTableMerge(needleStageSlotState *a0, u64 *a1); } }
+namespace hh { namespace needle { u32 *WriteSlotCommands(u32 *a0, needleSlotTable *a1, needleSlotRanges *a2, u8 a3); } }
+namespace hh { namespace needle { s32 LookupTableGetSize(s32 a0, s32 a1, s64 a2); } }
+namespace hh { namespace needle { s64 LookupTableGetEntry(s64 a0, needleLookupSource *a1, needleShaderInfo *a2); } }
+namespace hh { namespace needle { u16 *LookupTableAdd(u16 *a0, s64 a1, u32 *a2, u32 *a3, needleLookupSource *a4, s32 *a5); } }
+namespace hh { namespace needle { u32 *WriteSlotMaskCommands(needleSlotRange *a0, u32 *a1, s64 a2, u32 a3, u32 a4); } }
+namespace hh { namespace needle { s64 LookupTableRemove(u32 *a1); } }
+namespace hh { namespace needle { s64 LookupTableClear(s64 a0, s64 a1); } }
 namespace hh { namespace needle { s64 LookupTableCopy(hh::needle::HandlePair *a0, needleLookupCopySource *a1); } }
-namespace hh { namespace needle { u64 LookupTableSetup(needleLookupSetup *a0, needleLookupSetupSource *a1, hh::needle::HandlePair *a2, long a3, int a4); } }
+namespace hh { namespace needle { u64 LookupTableSetup(needleLookupSetup *a0, needleLookupSetupSource *a1, hh::needle::HandlePair *a2, s64 a3, s32 a4); } }
 namespace hh { namespace needle { s64 BufferReserve(hh::needle::ResourceList *a0); } }
 namespace hh { namespace needle { s64 BufferAllocate(needleBuffer *a0); } }
-namespace hh { namespace needle { s64 BufferGrow(needleViewObjectDesc *a0, unsigned long *a1, needleBuffer *a2); } }
+namespace hh { namespace needle { s64 BufferGrow(needleViewObjectDesc *a0, u64 *a1, needleBuffer *a2); } }
 namespace hh { namespace needle { s64 ResourceSlotInit(needleScratchBufferInit *a0); } }
 namespace hh { namespace needle { u64 *ResourceSlotRelease(needleScratchBufferRelease *a0); } }
-namespace hh { namespace needle { s64 ResourceSlotTableAddRef(long a1, long a1_, long a3); } }
+namespace hh { namespace needle { s64 ResourceSlotTableAddRef(s64 a1, s64 a2, s64 a3); } }
 namespace hh { namespace needle { s64 ResourceSlotTableAlloc(needleResourceSlotTable *a0); } }
 namespace hh { namespace needle { u64 *RenderStateReset(needleRenderState *a0); } }
-namespace hh { namespace needle { s64 ViewportInit(needleViewport *a0, int a1, int a2); } }
+namespace hh { namespace needle { s64 ViewportInit(needleViewport *a0, s32 a1, s32 a2); } }
 namespace hh { namespace needle { u64 *ClipRectReset(needleShaderStateKey *a0); } }
-namespace hh { namespace needle { u64 *ColorWriteMaskSet(unsigned long *result, char a1, char a3, char a4, char a5); } }
-namespace hh { namespace needle { u64 *BlendStateSet(unsigned long *result, char a1, char a3, char a4, char a5, char a6, char a7, char a8); } }
-namespace hh { namespace needle { s64 CalcHash(needleHashBytes *a0, long a1); } }
-namespace hh { namespace needle { u32 ComputeHash(needleShaderKey *data, unsigned long size); } }
+namespace hh { namespace needle { u64 *ColorWriteMaskSet(u64 *result, char a1, char a3, char a4, char a5); } }
+namespace hh { namespace needle { u64 *BlendStateSet(u64 *result, char a1, char a3, char a4, char a5, char a6, char a7, char a8); } }
+namespace hh { namespace needle { s32 CalcHash(needleHashBytes *a0, s64 a1); } }
+namespace hh { namespace needle { u32 ComputeHash(needleShaderKey *data, u64 size); } }
 namespace hh { namespace needle { s64 GetParamBufferSize(); } }
 namespace hh { namespace needle { u64 *InitArena(needleBumpArena *arena, char isEmpty); } }
 namespace hh { namespace needle { s64 RenderStateCopy(needleResourceArena *a0, needleArenaParent *a1, char a2); } }
 namespace hh { namespace needle { s64 *RenderStateLinkClear(needleArenaView *a0); } }
 namespace hh { namespace needle { s64 *RenderStateFree(needleRenderStateNode *a0); } }
-namespace hh { namespace needle { u32 *GrowArena(needleBumpArena *arena, unsigned long size); } }
+namespace hh { namespace needle { u32 *GrowArena(needleBumpArena *arena, u64 size); } }
 namespace hh { namespace needle { u64 *PopSmallBlock(); } }
-namespace hh { namespace needle { void PoolFreeBlock(long a0); } }
-namespace hh { namespace needle { s64 ConstantBufferPoolInit(unsigned int a1); } }
-namespace hh { namespace needle { s64 FreeSmallBlocks(unsigned int count); } }
-namespace hh { namespace needle { s64 VertexBufferPoolInit(unsigned int a1); } }
-namespace hh { namespace needle { s64 FreeLargeBlocks(unsigned int count); } }
-namespace hh { namespace needle { u64 *ChunkReaderInit(hh::needle::HandlePair *a0, long a1, long a2); } }
-namespace hh { namespace needle { s64 ChunkReaderReadChunk(hh::needle::HandlePair *a0, unsigned long *a1, unsigned long *a2, unsigned long *a3); } }
-namespace hh { namespace needle { s64 ReaderReadOffset(hh::needle::HandlePair *reader, unsigned long *outOffset); } }
-namespace hh { namespace needle { s64 ReaderReadString(hh::needle::HandlePair *reader, char const**outString); } }
-namespace hh { namespace needle { s64 ReaderReadUInt32(hh::needle::HandlePair *reader, unsigned int *outValue); } }
-namespace hh { namespace needle { s64 ChunkReaderReadSize(hh::needle::HandlePair *a0, unsigned long *a1); } }
-namespace hh { namespace needle { s64 ChunkReaderReadBlock(hh::needle::HandlePair *a0, unsigned long *a1, unsigned long *a2); } }
-namespace hh { namespace needle { bool ReaderHasBytes(hh::needle::HandlePair *reader, unsigned long limit); } }
-namespace hh { namespace needle { s64 FrameCommandQueuePush(needleFrameCommandQueue *a0, long a1, long a2); } }
+namespace hh { namespace needle { void PoolFreeBlock(s64 a0); } }
+namespace hh { namespace needle { s64 ConstantBufferPoolInit(u32 a1); } }
+namespace hh { namespace needle { s64 FreeSmallBlocks(u32 count); } }
+namespace hh { namespace needle { s64 VertexBufferPoolInit(u32 a1); } }
+namespace hh { namespace needle { s64 FreeLargeBlocks(u32 count); } }
+namespace hh { namespace needle { u64 *ChunkReaderInit(hh::needle::HandlePair *a0, s64 a1, s64 a2); } }
+namespace hh { namespace needle { s32 ChunkReaderReadChunk(hh::needle::HandlePair *a0, u64 *a1, u64 *a2, u64 *a3); } }
+namespace hh { namespace needle { s32 ReaderReadOffset(hh::needle::HandlePair *reader, u64 *outOffset); } }
+namespace hh { namespace needle { s32 ReaderReadString(hh::needle::HandlePair *reader, char const**outString); } }
+namespace hh { namespace needle { s32 ReaderReadUInt32(hh::needle::HandlePair *reader, u32 *outValue); } }
+namespace hh { namespace needle { s32 ChunkReaderReadSize(hh::needle::HandlePair *a0, u64 *a1); } }
+namespace hh { namespace needle { s32 ChunkReaderReadBlock(hh::needle::HandlePair *a0, u64 *a1, u64 *a2); } }
+namespace hh { namespace needle { bool ReaderHasBytes(hh::needle::HandlePair *reader, u64 limit); } }
+namespace hh { namespace needle { s64 FrameCommandQueuePush(needleFrameCommandQueue *a0, s64 a1, s64 a2); } }
 namespace hh { namespace needle { s64 AddRef(needleLock *pObject); } }
 namespace hh { namespace needle { s64 *UnlinkListNode(needleRefBody *a0); } }
 namespace hh { namespace needle { s64 InsertListNode(needleListHead *a0, needleListNode *a1); } }
-namespace hh { namespace needle { s64 HeapGetPlacement(long a1, long a1_); } }
-namespace hh { namespace needle { needleAllocBlock *HeapAllocChecked(long a1, long a1_); } }
-namespace hh { namespace needle { s64 FreeMemory(long a1); } }
-namespace hh { namespace needle { hh::needle::RsdxObject *CreateRefHandle(long a1); } }
-namespace hh { namespace needle { u64 *FindOrAddBlob(needleHashBytes *a1, unsigned long a1_); } }
+namespace hh { namespace needle { s64 HeapGetPlacement(s64 a1, s64 a2); } }
+namespace hh { namespace needle { needleAllocBlock *HeapAllocChecked(s64 a1, s64 a2); } }
+namespace hh { namespace needle { s64 FreeMemory(s64 a1); } }
+namespace hh { namespace needle { hh::needle::RsdxObject *CreateRefHandle(s64 a1); } }
+namespace hh { namespace needle { u64 *FindOrAddBlob(needleHashBytes *a1, u64 a2); } }
 namespace hh { namespace needle { s64 ReleaseBlobEntry(needleCacheEntryRef *a0); } }
-namespace hh { namespace needle { s64 FindOrAddName(unsigned char *a0, needleNamedParamKey *a1); } }
+namespace hh { namespace needle { s64 FindOrAddName(u8 *a0, needleNamedParamKey *a1); } }

@@ -74,7 +74,7 @@ public:
     virtual void ActionEndTurn(btl::Package *a0);
     virtual s64 TryActionEndTurn();
     virtual s64 ActionDispatch();
-    virtual void ActionPrepare(long a0, btlBossActionData *a1);
+    virtual void ActionPrepare(s64 a0, btlBossActionData *a1);
     virtual s64 Finalize();
     virtual s64 ApplyStage();
     virtual s64 ActionStandby_29();
@@ -114,7 +114,7 @@ public:
     virtual s64 UpdateLocation();
     virtual s64 IsAttackMovable();
     virtual s64 GetInvalidId();
-    virtual s64 GetFormationData(void *a0, long a1, short a2, unsigned short a3);
+    virtual s64 GetFormationData(void *a0, s64 a1, s16 a2, u16 a3);
     virtual s64 GetInvalidCollisionType();
     virtual s64 AffectSkillEfficacy();
     virtual s64 GetModeNone();
@@ -133,7 +133,7 @@ public:
     virtual s64 ConsumeMainUnitFlag(btlBossMainUnitFlagQuery *a0);
     virtual s64 ReturnZeroF();
     virtual s64 ReturnZeroG();
-    virtual s64 GetUnitReplaceId(long a0, btlBossReplaceIdQuery *a1);
+    virtual s64 GetUnitReplaceId(s64 a0, btlBossReplaceIdQuery *a1);
     virtual s64 ReturnZeroI();
     virtual s64 NoopThisB();
     virtual s64 ReturnOne();
@@ -146,8 +146,8 @@ public:
     virtual s64 ReturnZeroM();
     virtual s64 ReturnOneD();
     virtual bool IsFlagUnset();
-    virtual void GetLoopEffectList(btlBossActionData *a0, unsigned long *a1);
-    virtual void GetLoopEffectListB(btlBossActionData *a0, unsigned long *a1);
+    virtual void GetLoopEffectList(btlBossActionData *a0, u64 *a1);
+    virtual void GetLoopEffectListB(btlBossActionData *a0, u64 *a1);
     virtual void AddTrackedUnit1();
     virtual void AddTrackedUnit2();
     virtual void AddTrackedUnit3();

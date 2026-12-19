@@ -10,11 +10,11 @@ public:
     // layout unknown: no IDB struct
     ~SecurityContextManager();
     s64 GetInstance();
-    void Push(unsigned long a0, unsigned int a1, unsigned int a2, unsigned short a3);
+    void Push(u64 a0, u32 a1, u32 a2, u16 a3);
     s64 Pop();
     s64 StaticGetCurrentPID();
     s64 StaticGetCurrentCID();
-    s64 GetCurrentAddress() const;
-    s64 GetCurrentPort() const;
+    s32 GetCurrentAddress() const;
+    s32 GetCurrentPort() const;
 };
 } }

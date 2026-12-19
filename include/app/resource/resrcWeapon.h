@@ -34,19 +34,19 @@ OFFSET_ASSERT(appResrcItemD, unk8, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-appResrcItemD *resrcWeaponGetTable(s64 a1, s64 a1_);
-appResrcItemC *resrcWeaponGetGunTable(s64 a1, s64 a1_);
+appResrcItemD *resrcWeaponGetTable(s64 a1, s64 a2);
+appResrcItemC *resrcWeaponGetGunTable(s64 a1, s64 a2);
 u16 resrcWeaponConvertSwordId(u16 item_id);
 u16 resrcWeaponConvertGunId(u16 item_id);
-s64 resrcWeaponGetItemTypeLow(s64 a1);
-s64 resrcWeaponGetItemTypeHigh(s64 a1);
-s64 resrcWeaponGetModelId(s64 a1);
-s64 resrcWeaponGetWeaponHand(s64 a1);
-s64 resrcWeaponGetGunHand(s64 a1);
+s32 resrcWeaponGetItemTypeLow(s64 a1);
+s32 resrcWeaponGetItemTypeHigh(s64 a1);
+s32 resrcWeaponGetModelId(s64 a1);
+s32 resrcWeaponGetWeaponHand(s64 a1);
+s32 resrcWeaponGetGunHand(s64 a1);
 void resrcWeaponTableRead(void);
 char resrcWeaponTableReadSync(void);
 void resrcWeaponGunTableRead(void);
-s64 resrcWeaponGunTableReadSync(void);
+s32 resrcWeaponGunTableReadSync(void);
 #ifdef __cplusplus
 }
 #endif

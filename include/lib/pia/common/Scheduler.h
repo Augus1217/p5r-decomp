@@ -30,8 +30,8 @@ public:
 
     static nn::pia::Result CreateInstance();
     u64 DestroyInstance();
-    Scheduler(int a0);
-    u64 Dispatch(unsigned int a0);
+    Scheduler(s32 a0);
+    u64 Dispatch(u32 a0);
     s64 EntryJob(nn::pia::common::Job *a0, bool a1);
     s64 EntryJobNext(nn::pia::common::Job *a0);
     u64 ResetJob(nn::pia::common::Job *a0);

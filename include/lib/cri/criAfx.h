@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 criAfx_CalculateWorkSize(u32 *a0);
+s32 criAfx_CalculateWorkSize(u32 *a0);
 u64 criAfx_Create(u32 *a0, s64 a1, s32 a2);
 s64 criAfx_InitParameters(u64 a0);
 void *criAfx_ClearBuffer(s64 a0);

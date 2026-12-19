@@ -79,7 +79,7 @@ OFFSET_ASSERT(gfdEPLPolygonGlitter_tag_A0_t, pParams, 0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdEPLPolygonGlitterCreate(s64 a1, s64 a1_);
+s64 gfdEPLPolygonGlitterCreate(s64 a1, s64 a2);
 gfdEPLPolygonGlitter *gfdEPLPolygonGlitterAlloc(u32 type, void *pParams);
 s64 gfdEPLPolygonGlitterRelease(gfdEPLPolygonGlitter *a0);
 gfdEPLPolygonGlitter *gfdEPLPolygonGlitterClone(gfdEPLPolygonGlitter *pSrc);

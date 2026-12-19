@@ -64,7 +64,7 @@ typedef struct gfdCurve_tag
     f32 range; ///< 0x8
     f32 startTime; ///< 0xC
     f32 time; ///< 0x10
-    u8 unk14[4]; ///< 0x14
+    f32 points; ///< 0x14
 } gfdCurve;
 SIZE_ASSERT(gfdCurve, 24);
 OFFSET_ASSERT(gfdCurve, type, 0);
@@ -73,7 +73,7 @@ OFFSET_ASSERT(gfdCurve, value, 4);
 OFFSET_ASSERT(gfdCurve, range, 8);
 OFFSET_ASSERT(gfdCurve, startTime, 12);
 OFFSET_ASSERT(gfdCurve, time, 16);
-OFFSET_ASSERT(gfdCurve, unk14, 20);
+OFFSET_ASSERT(gfdCurve, points, 20);
 
 /// Size 0x8.
 typedef struct gfdEPLFadeRange_tag

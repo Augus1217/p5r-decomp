@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/pia/nex/NexMatchmakeSession.h"
 
 namespace nn { namespace pia { namespace nex { 
 /// Size 0x98.
@@ -18,7 +19,8 @@ public:
     s64 m_pStepName; ///< 0x40
     u8 m_unk48[16]; ///< 0x48
     s64 m_pAsyncContext; ///< 0x58
-    u8 m_unk60[48]; ///< 0x60
+    nn::pia::common::AsyncContext m_asyncContext; ///< 0x60
+    u8 m_unk88[8]; ///< 0x88
     s64 m_pMatchmakeSession; ///< 0x90
 
     static nn::pia::nex::NexMatchCommunityManagementJob *Create(nn::pia::common::HeapManager *heapManager);
@@ -43,10 +45,10 @@ public:
     nn::pia::Result UpdateCommunityStartupImpl(nn::pia::session::UpdateCommunitySetting const*a0);
     s64 UpdateCommunity();
     s64 WaitUpdateCommunity();
-    nn::pia::Result DestroyCommunityStartupImpl(unsigned int a0);
+    nn::pia::Result DestroyCommunityStartupImpl(u32 a0);
     s64 DestroyCommunity();
     s64 WaitSessionReady();
-    nn::pia::Result LeaveCommunityStartupImpl(unsigned int a0);
+    nn::pia::Result LeaveCommunityStartupImpl(u32 a0);
     s64 LeaveCommunity();
     s64 WaitSessionIdle();
     s64 Cleanup();
@@ -64,5 +66,6 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_pCallContext, 56);
 OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_pStepName, 64);
 OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_unk48, 72);
 OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_pAsyncContext, 88);
-OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_unk60, 96);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_asyncContext, 96);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_unk88, 136);
 OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_pMatchmakeSession, 144);

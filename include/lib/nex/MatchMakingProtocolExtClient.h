@@ -14,8 +14,8 @@ public:
     u8 m_isEnabled; ///< 0x70
     u8 m_unk71[7]; ///< 0x71
 
-    u64 CallEndParticipation(nn::nex::ProtocolCallContext *a0, bool *a1, unsigned int const&a2, nn::nex::String const&a3);
-    MatchMakingProtocolExtClient(unsigned short a0);
+    u64 CallEndParticipation(nn::nex::ProtocolCallContext *a0, bool *a1, u32 const&a2, nn::nex::String const&a3);
+    MatchMakingProtocolExtClient(u16 a0);
     s64 ExtractCallSpecificResults(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);
     ~MatchMakingProtocolExtClient();
     s64 CreateResponder() const;

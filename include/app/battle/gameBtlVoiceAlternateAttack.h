@@ -9,10 +9,10 @@ class gameBtlVoiceAlternateAttack : public btlMsgDispatcher
 {
 public:
     ~gameBtlVoiceAlternateAttack();
-    void OnBattleStart(long a0, btl::Package *a1);
+    void OnBattleStart(s64 a0, btl::Package *a1);
     virtual void OnBattleEnd();
-    void OnMessage(btl::Package *a0, short a3);
-    s64 OnMessageFlag(btl::Package *a0, short a1, char a2);
+    void OnMessage(btl::Package *a0, s16 a3);
+    s64 OnMessageFlag(btl::Package *a0, s16 a1, char a2);
     void OnDamage(btl::Package *a0);
     void OnCritical(btl::Package *a0);
     void OnWeakness();

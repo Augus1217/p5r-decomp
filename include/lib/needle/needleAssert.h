@@ -140,11 +140,11 @@ OFFSET_ASSERT(needleListt, pTail, 48);
 /// Size 0x10.
 typedef struct needleNodet_tag
 {
-    u8 unk0[8]; ///< 0x0
+    needleNodet *pNext; ///< 0x0
     s64 size; ///< 0x8
 } needleNodet;
 SIZE_ASSERT(needleNodet, 16);
-OFFSET_ASSERT(needleNodet, unk0, 0);
+OFFSET_ASSERT(needleNodet, pNext, 0);
 OFFSET_ASSERT(needleNodet, size, 8);
 
 /// Size 0x20.
@@ -243,13 +243,13 @@ extern "C" {
 s64 needleAssertFail(s64 result, u32 a1, s64 a3, const char *a4, ...);
 }
 
-namespace hh { namespace needle { void HeapSetDefault(long a0); } }
-namespace hh { namespace needle { s64 AllocParserNode(long a1); } }
-namespace hh { namespace needle { s64 FreeParserNode(long result); } }
-namespace hh { namespace needle { s64 nxOsAssertWrite(nxOsAssertHandler *a0, long a1, long a2, long a3, long a4, needleGpuBufferSlice *a5); } }
+namespace hh { namespace needle { void HeapSetDefault(s64 a0); } }
+namespace hh { namespace needle { s64 AllocParserNode(s64 a1); } }
+namespace hh { namespace needle { s64 FreeParserNode(s64 result); } }
+namespace hh { namespace needle { s64 nxOsAssertWrite(nxOsAssertHandler *a0, s64 a1, s64 a2, s64 a3, s64 a4, needleGpuBufferSlice *a5); } }
 namespace hh { namespace needle { u64 HeapGetMaxFreeSize(needleHeapt *a0); } }
-namespace hh { namespace needle { s64 HeapAllocBlock(needleHeapBlockt *a0, needleNodet *a1, long a2, long a3); } }
-namespace hh { namespace needle { void TlsfBlockInsertOrdered(needleTlsfHeap *a0, long a1); } }
+namespace hh { namespace needle { s64 HeapAllocBlock(needleHeapBlockt *a0, needleNodet *a1, s64 a2, s64 a3); } }
+namespace hh { namespace needle { void TlsfBlockInsertOrdered(needleTlsfHeap *a0, s64 a1); } }
 namespace hh { namespace needle { s64 TlsfBlockTreeInsert(needleTlsfTreeHeap *a0, needleBlockt *a1, needleTlsfTreeNode *a2); } }
 namespace hh { namespace needle { s64 FreeListInsert(needleFreeListtree *a0, needleBlockt *a1, needleListt *a2); } }
 namespace hh { namespace needle { s64 FreeListRemove(needleBlocklisttree *a0, needleBlockNodet *a1); } }

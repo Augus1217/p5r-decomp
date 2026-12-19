@@ -92,18 +92,18 @@ OFFSET_ASSERT(fclFlagSetRecord, flags, 2288);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclCmbRootCheckSubTaskEnd(gfdTask *a0);
+s32 fclCmbRootCheckSubTaskEnd(gfdTask *a0);
 s64 fclCmbRootStart(gfdTask *a0);
-s64 fclCmbRootMain(gfdTask *a1, f32 a1_);
-s64 fclCmbRootGetBlinkColor(gfdTask *a0);
+s64 fclCmbRootMain(gfdTask *a1, f32 a2);
+s32 fclCmbRootGetBlinkColor(gfdTask *a0);
 char fclCmbRootCheckEnd(void);
 s64 fclCmbRootGetDrawTarget(void);
-gfdTask *fclCmbGetTaskChild(gfdTask *a1, s32 a1_);
-s64 fclCmbTaskGetHandle(gfdTask *a1, s32 a1_);
+gfdTask *fclCmbGetTaskChild(gfdTask *a1, s32 a2);
+s64 fclCmbTaskGetHandle(gfdTask *a1, s32 a2);
 fclCmbRootCombineData *fclCmbRootGetCombineData(gfdTask *a1);
 void fclWorkSetFlag(fclFlagSetHost *a0);
 s64 fclWorkClearFlag(fclFlagClearHost *a0);
-s64 fclTaskGetBlendColor(gfdTask *result);
+s32 fclTaskGetBlendColor(gfdTask *result);
 s64 fclMenuHideResrc(gfdTask *a0);
 s64 fclMenuShowResrc(gfdTask *result);
 void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData);

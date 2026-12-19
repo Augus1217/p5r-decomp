@@ -22,16 +22,16 @@ public:
     u64 IsSameAddressPortAndServiceConnectionId(nn::pia::transport::StationLocation const&a0, nn::pia::transport::StationLocation const&a1);
     NatProbeList();
     ~NatProbeList();
-    s64 AddProbe(nn::pia::nex::NatProbe const&a0);
+    s32 AddProbe(nn::pia::nex::NatProbe const&a0);
     s64 RemoveDifferentServiceConnectionIdAndSameAddressPortProbes(nn::pia::transport::StationLocation const&a0);
     s64 FindByAddressPortAndServiceConnectionId(nn::pia::transport::StationLocation const&a0);
     s64 FindByAddressAndServiceConnectionId(nn::pia::transport::StationLocation const&a0);
-    s64 FindByServiceConnectionId(unsigned int a0);
-    u64 ProcessProbe(nn::pia::transport::StationLocation const&a0, unsigned char a1);
+    s64 FindByServiceConnectionId(u32 a0);
+    u64 ProcessProbe(nn::pia::transport::StationLocation const&a0, u8 a1);
     s64 RemoveSameServiceConnectionIdOtherProbes(nn::pia::transport::StationLocation const&a0);
-    s64 ProcessProbeReply(nn::pia::transport::StationLocation const&a0, nn::pia::common::Time a1, unsigned char a2);
+    s64 ProcessProbeReply(nn::pia::transport::StationLocation const&a0, nn::pia::common::Time a1, u8 a2);
     s64 RemoveSameConnectionIdAndServiceConnectionIdProbes(nn::pia::transport::StationLocation const&a0);
-    s64 RemoveProbesByServiceConnectionId(unsigned int a0);
+    s64 RemoveProbesByServiceConnectionId(u32 a0);
 };
 } } }
 SIZE_ASSERT(nn::pia::nex::NatProbeList, 56);

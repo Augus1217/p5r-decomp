@@ -19,7 +19,7 @@ extern "C" {
 void gfdDeviceEffectInitializeVertexIndices(void);
 void gfdDeviceEffectReleaseVertexIndices(void);
 gfdDevice_FC4ED0_ret_t *gfdDevGetEPLVertexBuffer(s64 a1);
-s64 gfdDevGetEPLVertexStride(s64 a1);
+s32 gfdDevGetEPLVertexStride(s64 a1);
 u32 gfdDeviceEPLParticleGetVertexSize(u32 number, u32 fvf);
 u32 gfdDeviceEPLPolygonFlashGetVertexSize(u32 number, u32 fvf);
 u32 gfdDeviceEPLPolygonCircleGetVertexSize(u32 type, u32 split, u32 fvf);

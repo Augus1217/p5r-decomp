@@ -23,8 +23,8 @@ public:
     f64 unk66; ///< 0x90
     f64 unk67; ///< 0x98
 
-    void Load(void **reader, unsigned int *version);
-    void Update(btl::event::CutsceneCmdPackage *a0, float a1);
+    void Load(void **reader, u32 *version);
+    void Update(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Env_color, 160);
@@ -234,11 +234,11 @@ public:
     u8 m_PlayIdPad[4]; ///< 0x5C
 
     virtual ~CutsceneCmd_Snd_play();
-    virtual void Read(void *&a1, btl::event::CutsceneDataHeader const*a1_);
+    virtual void Read(void *&a1, btl::event::CutsceneDataHeader const*a2);
     virtual s64 Load();
     virtual s64 IsReady();
     virtual s64 IsCallAlready();
-    virtual s64 Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     virtual s64 AfterRun();
     virtual s64 CutsceneCmd_Base_Run();
     virtual s64 Reset();
@@ -278,7 +278,7 @@ public:
     virtual s64 Load();
     virtual s64 IsReady();
     virtual s64 IsCallAlready();
-    virtual s64 Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     virtual s64 AfterRun();
     virtual s64 CutsceneCmd_Base_Run();
     virtual s64 Reset();

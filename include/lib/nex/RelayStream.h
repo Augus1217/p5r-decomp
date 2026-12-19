@@ -19,7 +19,7 @@ public:
     s64 m_pSendHandler; ///< 0x50
 
     s64 BuildRelayPacket(nn::nex::Buffer *a0, nn::nex::RelayType a1);
-    s64 ReceiveIncomingPacket(unsigned short a0, unsigned char a1, nn::nex::Packet *a2);
+    s64 ReceiveIncomingPacket(u16 a0, u8 a1, nn::nex::Packet *a2);
     s64 DoWork(nn::nex::Time const*a0);
     ~RelayStream();
 };

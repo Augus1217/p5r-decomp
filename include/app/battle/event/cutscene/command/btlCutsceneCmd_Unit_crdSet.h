@@ -2,21 +2,14 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlStruct.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
 
 namespace btl { namespace event { 
 /// Size 0xC0.
-class CutsceneCmd_Unit_crdSet
+class CutsceneCmd_Unit_crdSet : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s32 m_Id; ///< 0x10
-    u8 m_unk14[4]; ///< 0x14
-    f32 m_unk18; ///< 0x18
-    u8 m_unk1c[8]; ///< 0x1C
-    u8 m_Flags; ///< 0x24
-    u8 m_unk25[27]; ///< 0x25
-    void *m_pNode; ///< 0x40
-    s64 m_pOwner; ///< 0x48
     u8 m_unk50[16]; ///< 0x50
     s32 m_PosX; ///< 0x60
     s32 m_PosY; ///< 0x64
@@ -36,33 +29,13 @@ public:
     u8 m_unkb4[12]; ///< 0xB4
 
     virtual ~CutsceneCmd_Unit_crdSet();
-    virtual void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
-    virtual s64 AfterRun();
-    virtual s64 CutsceneCmd_Base_Run();
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
     CutsceneCmd_Unit_crdSet();
+    void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, 192);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_unk8, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_Id, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_unk14, 20);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_unk18, 24);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_unk1c, 28);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_Flags, 36);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_unk25, 37);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_pNode, 64);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_pOwner, 72);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_unk50, 80);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_PosX, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_PosY, 100);
@@ -126,12 +99,12 @@ typedef struct btlCutsceneCamUnitBaseResetThis_tag
     u8 unk50[32]; ///< 0x50
     btlCutsceneCmdCamUnitBasePointList *pPointList; ///< 0x70
     s64 pListHead; ///< 0x78
-    u8 unk80[8]; ///< 0x80
+    btlNaviTalkListLink listLink; ///< 0x80
     s32 num; ///< 0x88
     u8 unk8c[4]; ///< 0x8C
     btlCutsceneCmdCamUnitBaseActionList *pActionList; ///< 0x90
     s64 pActionHead; ///< 0x98
-    u8 unka0[8]; ///< 0xA0
+    btlNaviTalkListLink actionLink; ///< 0xA0
     s32 actionNum; ///< 0xA8
     u8 pad_ac[4]; ///< 0xAC
 } btlCutsceneCamUnitBaseResetThis;
@@ -144,12 +117,12 @@ OFFSET_ASSERT(btlCutsceneCamUnitBaseResetThis, areaData, 72);
 OFFSET_ASSERT(btlCutsceneCamUnitBaseResetThis, unk50, 80);
 OFFSET_ASSERT(btlCutsceneCamUnitBaseResetThis, pPointList, 112);
 OFFSET_ASSERT(btlCutsceneCamUnitBaseResetThis, pListHead, 120);
-OFFSET_ASSERT(btlCutsceneCamUnitBaseResetThis, unk80, 128);
+OFFSET_ASSERT(btlCutsceneCamUnitBaseResetThis, listLink, 128);
 OFFSET_ASSERT(btlCutsceneCamUnitBaseResetThis, num, 136);
 OFFSET_ASSERT(btlCutsceneCamUnitBaseResetThis, unk8c, 140);
 OFFSET_ASSERT(btlCutsceneCamUnitBaseResetThis, pActionList, 144);
 OFFSET_ASSERT(btlCutsceneCamUnitBaseResetThis, pActionHead, 152);
-OFFSET_ASSERT(btlCutsceneCamUnitBaseResetThis, unka0, 160);
+OFFSET_ASSERT(btlCutsceneCamUnitBaseResetThis, actionLink, 160);
 OFFSET_ASSERT(btlCutsceneCamUnitBaseResetThis, actionNum, 168);
 
 /// Size 0x10.

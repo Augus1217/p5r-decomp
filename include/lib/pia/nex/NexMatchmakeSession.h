@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/pia/nex/NexSessionInfo.h"
 #include "lib/pia/transport/ReliableSlidingWindow.h"
 
 namespace nn { namespace nex { 
@@ -14,7 +15,7 @@ public:
     u8 m_unk9[7]; ///< 0x9
     s64 m_params; ///< 0x10
 
-    s64 GetTotalScore(unsigned int *a0) const;
+    s32 GetTotalScore(u32 *a0) const;
     s64 SetCountryCode(nn::nex::String const&a0);
     ~MatchmakeParam();
 };
@@ -38,7 +39,7 @@ public:
     Result(nn::pia::Result const&a0);
     s64 operator=(nn::pia::Result const&a0);
     ReturnBuffer24 Translate(nn::err::ErrorResultVariant *a0);
-    s64 MakeErrorCode() const;
+    s32 MakeErrorCode() const;
     bool IsHigherLevel(nn::pia::Result *other);
     void SetExternalErrorCode(nn::err::ErrorResultVariant const&a0);
     static nn::pia::Result Ok();
@@ -66,7 +67,7 @@ public:
     AsyncContext();
     void Reset();
     void RegisterCompletionCallback(void (*a0)(nn::pia::Result, void *), void *a1);
-    s64 InitiateCall();
+    s32 InitiateCall();
     s64 SignalSuccess(nn::pia::Result a0);
     s64 SignalFailure(nn::pia::Result a0);
     u64 SignalCancel();
@@ -110,11 +111,11 @@ public:
     s64 m_pHandler; ///< 0xA0
     s64 m_pSessionParam; ///< 0xA8
     s64 m_pMatchmakeParam; ///< 0xB0
-    s64 m_pAutoMatchmakeParam; ///< 0xB8
+    nn::nex::AutoMatchmakeParam *m_pAutoMatchmakeParam; ///< 0xB8
     s64 m_pCreateParam; ///< 0xC0
     s64 m_pJoinParam; ///< 0xC8
     s64 m_pUpdateParam; ///< 0xD0
-    s64 m_pPersistentGathering; ///< 0xD8
+    nn::nex::PersistentGathering *m_pPersistentGathering; ///< 0xD8
     s64 m_pEventQueue; ///< 0xE0
     s64 m_pSession; ///< 0xE8
     s64 m_pTimerList; ///< 0xF0
@@ -142,7 +143,7 @@ public:
     s32 m_retryCount; ///< 0x2CC
     s64 m_createTime; ///< 0x2D0
     s64 m_timeoutTick; ///< 0x2D8
-    u8 m_unk2e0[624]; ///< 0x2E0
+    nn::pia::nex::NexSessionInfo m_sessionInfo; ///< 0x2E0
     s32 m_sequenceId; ///< 0x550
     u16 m_flags; ///< 0x554
     u8 m_unk556[2]; ///< 0x556
@@ -152,7 +153,7 @@ public:
 
     static nn::pia::nex::NexMatchmakeSession *Create(nn::pia::common::HeapManager *heapManager);
     void *Destroy(void *a0);
-    static s64 IsSessionInfoReady();
+    static s32 IsSessionInfoReady();
     static void Reset();
     NexMatchmakeSession();
     ~NexMatchmakeSession();
@@ -164,107 +165,107 @@ public:
     s64 GetBrowsedCommunityResult();
     nn::pia::Result GetSessionInfo(nn::pia::session::ISessionInfo *a0);
     s64 GetSessionInfoPtr();
-    s64 IsMatchmakeHost() const;
+    s32 IsMatchmakeHost() const;
     nn::pia::Result RandomMatchmakeSession(nn::pia::common::AsyncContext *a0);
-    s64 WaitRandomMatchmakeSession(unsigned int *a0, bool *a1);
+    s64 WaitRandomMatchmakeSession(u32 *a0, bool *a1);
     s64 UnregisterSearchCriteria();
     s64 CopyMatchmakeSessionToSessionInfo(nn::nex::MatchmakeSession const*a0, nn::pia::nex::NexSessionInfo *a1);
-    nn::pia::Result RandomMatchmakeSessionWithTeam(nn::pia::common::AsyncContext *a0, unsigned long *a1, unsigned short a2, unsigned int a3);
-    s64 WaitRandomMatchmakeSessionWithTeam(unsigned int *a0, bool *a1);
-    nn::pia::Result RequestSessionInfo(nn::pia::common::AsyncContext *a0, unsigned int a1);
+    nn::pia::Result RandomMatchmakeSessionWithTeam(nn::pia::common::AsyncContext *a0, u64 *a1, u16 a2, u32 a3);
+    s32 WaitRandomMatchmakeSessionWithTeam(u32 *a0, bool *a1);
+    nn::pia::Result RequestSessionInfo(nn::pia::common::AsyncContext *a0, u32 a1);
     s64 WaitRequestSessionInfo();
-    nn::pia::Result RequestSessionInfoWithoutPermission(nn::pia::common::AsyncContext *a0, unsigned int a1);
-    s64 WaitRequestSessionInfoWithoutPermission();
+    nn::pia::Result RequestSessionInfoWithoutPermission(nn::pia::common::AsyncContext *a0, u32 a1);
+    s32 WaitRequestSessionInfoWithoutPermission();
     nn::pia::Result BrowseMatchmakeSession(nn::pia::common::AsyncContext *a0);
     s64 WaitBrowseMatchmakeSession();
     nn::pia::Result CreateMatchmakeSession(nn::pia::common::AsyncContext *a0);
-    s64 WaitCreateMatchmakeSession(unsigned int *a0);
-    nn::pia::Result CreateMatchmakeSessionWithTeam(nn::pia::common::AsyncContext *a0, unsigned long *a1, unsigned short a2, unsigned int a3);
-    s64 WaitCreateMatchmakeSessionWithTeam(unsigned int *a0);
-    nn::pia::Result OpenParticipate(nn::pia::common::AsyncContext *a0, unsigned int a1);
+    s64 WaitCreateMatchmakeSession(u32 *a0);
+    nn::pia::Result CreateMatchmakeSessionWithTeam(nn::pia::common::AsyncContext *a0, u64 *a1, u16 a2, u32 a3);
+    s32 WaitCreateMatchmakeSessionWithTeam(u32 *a0);
+    nn::pia::Result OpenParticipate(nn::pia::common::AsyncContext *a0, u32 a1);
     s64 WaitOpenParticipate();
-    nn::pia::Result CloseParticipate(nn::pia::common::AsyncContext *a0, unsigned int a1);
+    nn::pia::Result CloseParticipate(nn::pia::common::AsyncContext *a0, u32 a1);
     s64 WaitCloseParticipate();
-    nn::pia::Result GenerateSystemPassword(nn::pia::common::AsyncContext *a0, unsigned int a1);
-    s64 WaitGenerateSystemPassword();
-    nn::pia::Result ClearSystemPassword(nn::pia::common::AsyncContext *a0, unsigned int a1);
-    s64 WaitClearSystemPassword();
-    nn::pia::Result GetStationLocation(nn::pia::common::AsyncContext *a0, unsigned int a1);
+    nn::pia::Result GenerateSystemPassword(nn::pia::common::AsyncContext *a0, u32 a1);
+    s32 WaitGenerateSystemPassword();
+    nn::pia::Result ClearSystemPassword(nn::pia::common::AsyncContext *a0, u32 a1);
+    s32 WaitClearSystemPassword();
+    nn::pia::Result GetStationLocation(nn::pia::common::AsyncContext *a0, u32 a1);
     s64 WaitGetStationLocation(nn::pia::transport::StationLocation *a0);
-    nn::pia::Result JoinMatchmakeSession(nn::pia::common::AsyncContext *a0, unsigned int a1);
+    nn::pia::Result JoinMatchmakeSession(nn::pia::common::AsyncContext *a0, u32 a1);
     s64 WaitJoinMatchmakeSession();
-    nn::pia::Result JoinMatchmakeSessionWithTeam(nn::pia::common::AsyncContext *a0, unsigned int a1, unsigned long *a2, unsigned short a3, unsigned int a4);
-    s64 WaitJoinMatchmakeSessionWithTeam();
-    nn::pia::Result LeaveMatchmakeSession(nn::pia::common::AsyncContext *a0, unsigned int a1);
+    nn::pia::Result JoinMatchmakeSessionWithTeam(nn::pia::common::AsyncContext *a0, u32 a1, u64 *a2, u16 a3, u32 a4);
+    s32 WaitJoinMatchmakeSessionWithTeam();
+    nn::pia::Result LeaveMatchmakeSession(nn::pia::common::AsyncContext *a0, u32 a1);
     s64 WaitLeaveMatchmakeSession();
-    void LeaveMatchmakeSessionCompanion(nn::pia::common::AsyncContext *a0, unsigned int a1, unsigned long a2);
+    void LeaveMatchmakeSessionCompanion(nn::pia::common::AsyncContext *a0, u32 a1, u64 a2);
     u64 WaitLeaveMatchmakeSessionCompanion();
-    nn::pia::Result UnregisterMatchmakeSession(nn::pia::common::AsyncContext *a0, unsigned int a1);
+    nn::pia::Result UnregisterMatchmakeSession(nn::pia::common::AsyncContext *a0, u32 a1);
     s64 WaitUnregisterMatchmakeSession();
-    nn::pia::Result ModifyAttribute(nn::pia::common::AsyncContext *a0, unsigned int a1, unsigned int a2, unsigned int a3);
-    s64 WaitModifyAttribute();
-    nn::pia::Result UpdateAttributes(nn::pia::common::AsyncContext *a0, unsigned int a1, unsigned int *a2);
-    s64 WaitUpdateAttributes();
-    nn::pia::Result MigrateMatchmakeSessionOwner(nn::pia::common::AsyncContext *a0, unsigned int a1, unsigned long *a2, unsigned short a3);
-    s64 WaitMigrateMatchmakeSessionOwner();
-    nn::pia::Result UpdateApplicationData(unsigned int *a0, unsigned int a1, long a2, unsigned int a3);
-    nn::pia::Result UpdateSelectionPriority(unsigned int a0, unsigned char a1);
-    s64 IsUpdatableSelectionPriority(unsigned char a0);
+    nn::pia::Result ModifyAttribute(nn::pia::common::AsyncContext *a0, u32 a1, u32 a2, u32 a3);
+    s32 WaitModifyAttribute();
+    nn::pia::Result UpdateAttributes(nn::pia::common::AsyncContext *a0, u32 a1, u32 *a2);
+    s32 WaitUpdateAttributes();
+    nn::pia::Result MigrateMatchmakeSessionOwner(nn::pia::common::AsyncContext *a0, u32 a1, u64 *a2, u16 a3);
+    s32 WaitMigrateMatchmakeSessionOwner();
+    nn::pia::Result UpdateApplicationData(u32 *a0, u32 a1, s64 a2, u32 a3);
+    nn::pia::Result UpdateSelectionPriority(u32 a0, u8 a1);
+    s64 IsUpdatableSelectionPriority(u8 a0);
     nn::pia::Result ReflectSettingToMatchmakeSession(nn::pia::session::CreateSessionSetting const*a0, bool a1);
-    s64 ConvertSessionTypeToMatchmakeSystemType(nn::pia::nex::SessionType a0);
+    s32 ConvertSessionTypeToMatchmakeSystemType(nn::pia::nex::SessionType a0);
     void ReflectCreateSetting(nn::pia::session::CreateSessionSetting const*a0, bool a1);
     nn::pia::Result ReflectJoinRandomSetting(nn::pia::session::JoinRandomSessionSetting const*a0, bool a1);
-    nn::pia::Result AppendSearchCriteria(long a0);
+    nn::pia::Result AppendSearchCriteria(s64 a0);
     void ReflectJoinSetting(nn::pia::session::JoinSessionSetting const*a0);
     nn::pia::Result ReflectUpdateSetting(nn::pia::session::UpdateSessionSetting const*a0, bool a1);
     nn::pia::Result ReflectCreateCommunitySetting(nn::pia::nex::NexCreateCommunitySetting const*a0);
     nn::pia::Result ReflectJoinCommunitySetting(nn::pia::nex::NexJoinCommunitySetting const*a0);
     nn::pia::Result ReflectUpdateCommunitySetting(nn::pia::nex::NexUpdateCommunitySetting const*a0);
-    s64 WaitUpdateSessionSetting();
+    s32 WaitUpdateSessionSetting();
     nn::pia::Result CreateCommunity(nn::pia::common::AsyncContext *a0);
-    s64 WaitCreateCommunity();
+    s32 WaitCreateCommunity();
     nn::pia::Result JoinCommunity(nn::pia::common::AsyncContext *a0);
-    s64 WaitJoinCommunity();
+    s32 WaitJoinCommunity();
     nn::pia::Result UpdateCommunity(nn::pia::common::AsyncContext *a0);
-    s64 WaitUpdateCommunity();
+    s32 WaitUpdateCommunity();
     s64 CopyFoundPersistentGatheringToBrowsedCommunityInfoList(nn::nex::PersistentGathering const*a0, nn::pia::nex::NexCommunityInfo *a1);
-    void ReflectCommunityIdList(unsigned int const*a0, unsigned int a1);
-    s64 ConvertGatheringIdToPersistentGatheringCode(unsigned int a0);
-    s64 ConvertPersistentGatheringCodeToGatheringId(unsigned long a0);
+    void ReflectCommunityIdList(u32 const*a0, u32 a1);
+    s64 ConvertGatheringIdToPersistentGatheringCode(u32 a0);
+    s64 ConvertPersistentGatheringCodeToGatheringId(u64 a0);
     nn::pia::Result FindCommunityByGatheringId(nn::pia::common::AsyncContext *a0);
-    s64 WaitFindCommunityByGatheringId();
-    nn::pia::Result FindCommunityByParticipant(nn::pia::common::AsyncContext *a0, unsigned long a1, unsigned int a2, unsigned int a3);
-    s64 WaitFindCommunityByParticipant();
-    nn::pia::Result FindOfficialCommunity(nn::pia::common::AsyncContext *a0, bool a1, unsigned int a2, unsigned int a3);
-    s64 WaitFindOfficialCommunity();
-    nn::pia::Result FindCommunityByOwner(nn::pia::common::AsyncContext *a0, unsigned long a1, unsigned int a2, unsigned int a3);
-    s64 WaitFindCommunityByOwner();
+    s32 WaitFindCommunityByGatheringId();
+    nn::pia::Result FindCommunityByParticipant(nn::pia::common::AsyncContext *a0, u64 a1, u32 a2, u32 a3);
+    s32 WaitFindCommunityByParticipant();
+    nn::pia::Result FindOfficialCommunity(nn::pia::common::AsyncContext *a0, bool a1, u32 a2, u32 a3);
+    s32 WaitFindOfficialCommunity();
+    nn::pia::Result FindCommunityByOwner(nn::pia::common::AsyncContext *a0, u64 a1, u32 a2, u32 a3);
+    s32 WaitFindCommunityByOwner();
     nn::pia::Result FindSessionByOwner(nn::pia::common::AsyncContext *a0, nn::pia::nex::NexSessionSearchCriteriaOwner const&a1);
-    s64 WaitFindSessionByOwner();
+    s32 WaitFindSessionByOwner();
     nn::pia::Result FindSessionByParticipant(nn::pia::common::AsyncContext *a0, nn::pia::nex::NexSessionSearchCriteriaParticipant const&a1);
-    s64 WaitFindSessionByParticipant();
+    s32 WaitFindSessionByParticipant();
     nn::pia::Result FindSessionBySessionId(nn::pia::common::AsyncContext *a0, nn::pia::nex::NexSessionSearchCriteriaSessionId const&a1);
-    s64 WaitFindSessionBySessionId();
-    nn::pia::Result UpdateMatchmakeSessionHost(unsigned int a0);
-    s64 ConvertSelectionMethodToMatchmakeSelectionMethod(nn::pia::nex::SelectionMethod a0);
-    s64 SetMatchmakeOwnerUniqueId(unsigned long a0);
-    s64 IsRandomMatchmakeScoreAvailable() const;
-    s64 GetRandomMatchmakeScore() const;
-    s64 IsProcessingJoinMatchmakeSession() const;
-    void SetTemporaryOwnerChangeEvent(unsigned int a0, unsigned long a1);
-    nn::pia::Result SetMatchmakeSessionKey(unsigned char const*a0, unsigned int a1);
-    static s64 SetGameMode(unsigned long a0, int a1);
-    s64 GetSearchEntry(unsigned int index);
-    s64 GetAttributeEntry(unsigned int index);
+    s32 WaitFindSessionBySessionId();
+    nn::pia::Result UpdateMatchmakeSessionHost(u32 a0);
+    s32 ConvertSelectionMethodToMatchmakeSelectionMethod(nn::pia::nex::SelectionMethod a0);
+    s64 SetMatchmakeOwnerUniqueId(u64 a0);
+    s32 IsRandomMatchmakeScoreAvailable() const;
+    s32 GetRandomMatchmakeScore() const;
+    s32 IsProcessingJoinMatchmakeSession() const;
+    void SetTemporaryOwnerChangeEvent(u32 a0, u64 a1);
+    nn::pia::Result SetMatchmakeSessionKey(u8 const*a0, u32 a1);
+    static s64 SetGameMode(u64 a0, s32 a1);
+    s64 GetSearchEntry(u32 index);
+    s64 GetAttributeEntry(u32 index);
     u32 GetSearchCount();
-    s64 GetSessionEntry(unsigned int index);
-    s64 GetCriteriaEntry(unsigned int index);
+    s64 GetSessionEntry(u32 index);
+    s64 GetCriteriaEntry(u32 index);
     u32 GetSessionCount();
-    nn::pia::Result ConvertSearchCriteria(long a0, nn::pia::common::InetAddress *a1, long a2);
-    nn::pia::Result SetCreateSessionSetting(long a0);
-    nn::pia::Result SetSearchCriteria(unsigned int index, nn::pia::session::SessionSearchCriteria *criteria);
+    nn::pia::Result ConvertSearchCriteria(s64 a0, nn::pia::common::InetAddress *a1, s64 a2);
+    nn::pia::Result SetCreateSessionSetting(s64 a0);
+    nn::pia::Result SetSearchCriteria(u32 index, nn::pia::session::SessionSearchCriteria *criteria);
     s64 GetOwner();
-    s64 GetCriteria(unsigned char index);
+    s64 GetCriteria(u8 index);
     s64 GetSetCount();
     s64 RunMatchmakeStep();
 };
@@ -326,7 +327,7 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchmakeSession, m_unk2c9, 713);
 OFFSET_ASSERT(nn::pia::nex::NexMatchmakeSession, m_retryCount, 716);
 OFFSET_ASSERT(nn::pia::nex::NexMatchmakeSession, m_createTime, 720);
 OFFSET_ASSERT(nn::pia::nex::NexMatchmakeSession, m_timeoutTick, 728);
-OFFSET_ASSERT(nn::pia::nex::NexMatchmakeSession, m_unk2e0, 736);
+OFFSET_ASSERT(nn::pia::nex::NexMatchmakeSession, m_sessionInfo, 736);
 OFFSET_ASSERT(nn::pia::nex::NexMatchmakeSession, m_sequenceId, 1360);
 OFFSET_ASSERT(nn::pia::nex::NexMatchmakeSession, m_flags, 1364);
 OFFSET_ASSERT(nn::pia::nex::NexMatchmakeSession, m_unk556, 1366);

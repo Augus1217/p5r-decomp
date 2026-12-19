@@ -36,16 +36,16 @@ public:
     void operator=(char const*a0);
     u64 DeleteContent();
     static u64 IsEqual(char const*a0, char const*a1);
-    s64 operator<(nn::nex::String const&a0) const;
+    s32 operator<(nn::nex::String const&a0) const;
     s64 operator+=(nn::nex::String const&a0);
-    ReturnBuffer24 Truncate(unsigned long a0) const;
+    ReturnBuffer24 Truncate(u64 a0) const;
     s64 GetLength() const;
-    u64 Reserve(unsigned long a0);
+    u64 Reserve(u64 a0);
     void SetStringToPreReservedBuffer(char const*a0);
-    s64 FindSubstringCase(char const*a0, int a1) const;
-    s64 FindSubstringNoCase(char const*a0) const;
+    s32 FindSubstringCase(char const*a0, s32 a1) const;
+    s32 FindSubstringNoCase(char const*a0) const;
     s64 ToUInt64() const;
-    String(char const*a0, long a3, char const*a4, long a5);
+    String(char const*a0, s64 a3, char const*a4, s64 a5);
     void Swap(nn::nex::String &a0);
 };
 } }
@@ -81,9 +81,9 @@ public:
     u8 m_unk3[5]; ///< 0x3
 
     u64 GetNeedWideCharBufferSize(char const*a0);
-    u64 ByteArrayToBase64(unsigned char const*a0, unsigned long a1, char *a2, unsigned long *a3);
-    s64 StringToHex(char const*a0, unsigned char *a1, unsigned long a2);
-    s64 HexToString(unsigned char const*a0, char *a1, unsigned long a2);
+    u64 ByteArrayToBase64(u8 const*a0, u64 a1, char *a2, u64 *a3);
+    s64 StringToHex(char const*a0, u8 *a1, u64 a2);
+    s64 HexToString(u8 const*a0, char *a1, u64 a2);
 };
 } }
 SIZE_ASSERT(nn::nex::StringConversion, 8);
@@ -102,4 +102,4 @@ SIZE_ASSERT(sub_1316C70_ret_t, 104);
 OFFSET_ASSERT(sub_1316C70_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_1316C70_ret_t, dirty, 103);
 
-namespace nn { namespace nex { char *StringCopyN(char *a0, unsigned long a1); } }
+namespace nn { namespace nex { char *StringCopyN(char *a0, u64 a1); } }

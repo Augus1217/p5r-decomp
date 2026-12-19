@@ -156,7 +156,7 @@ public:
 
     virtual ~fclRootSentinel();
     virtual s64 GetInfo();
-    fclRootSentinel(long a0);
+    fclRootSentinel(s64 a0);
 };
 SIZE_ASSERT(fclRootSentinel, 32);
 OFFSET_ASSERT(fclRootSentinel, m_pTarget, 8);

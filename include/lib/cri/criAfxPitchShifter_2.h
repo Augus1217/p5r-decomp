@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 const char *criAfxPitchShifter_GetName(void);
-s64 criAfxPitchShifter_CalcWorkSize(u32 *config);
+s32 criAfxPitchShifter_CalcWorkSize(u32 *config);
 u64 criAfxPitchShifter_Create(u32 *config, s64 work, s32 maxWorkSize);
 void criAfxPitchShifter_UpdateParameter(s64 pitchShifter);
 void criAfxPitchShifter_Finalize(void);

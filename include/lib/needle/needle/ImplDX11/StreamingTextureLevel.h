@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/ImplDX11/NeedleResourceContainer.h"
 
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x98.
@@ -254,30 +255,30 @@ OFFSET_ASSERT(needleShaderSet, pShaders, 264);
 /// Size 0x60.
 typedef struct needleSortArray_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s64 keyA; ///< 0x0
     s64 valA; ///< 0x8
     s64 valB; ///< 0x10
-    u8 unk18[8]; ///< 0x18
+    hh::needle::HandlePair keyB; ///< 0x18
     s64 valC; ///< 0x20
     s64 valD; ///< 0x28
-    u8 unk30[8]; ///< 0x30
+    hh::needle::HandlePair keyC; ///< 0x30
     s64 valE; ///< 0x38
     s64 valF; ///< 0x40
-    u8 unk48[8]; ///< 0x48
+    hh::needle::HandlePair keyD; ///< 0x48
     s64 valG; ///< 0x50
     s64 valH; ///< 0x58
 } needleSortArray;
 SIZE_ASSERT(needleSortArray, 96);
-OFFSET_ASSERT(needleSortArray, unk0, 0);
+OFFSET_ASSERT(needleSortArray, keyA, 0);
 OFFSET_ASSERT(needleSortArray, valA, 8);
 OFFSET_ASSERT(needleSortArray, valB, 16);
-OFFSET_ASSERT(needleSortArray, unk18, 24);
+OFFSET_ASSERT(needleSortArray, keyB, 24);
 OFFSET_ASSERT(needleSortArray, valC, 32);
 OFFSET_ASSERT(needleSortArray, valD, 40);
-OFFSET_ASSERT(needleSortArray, unk30, 48);
+OFFSET_ASSERT(needleSortArray, keyC, 48);
 OFFSET_ASSERT(needleSortArray, valE, 56);
 OFFSET_ASSERT(needleSortArray, valF, 64);
-OFFSET_ASSERT(needleSortArray, unk48, 72);
+OFFSET_ASSERT(needleSortArray, keyD, 72);
 OFFSET_ASSERT(needleSortArray, valG, 80);
 OFFSET_ASSERT(needleSortArray, valH, 88);
 
@@ -402,7 +403,8 @@ typedef struct needleTgaSource_tag
 {
     s64 pData; ///< 0x0
     s64 size; ///< 0x8
-    u8 unk10[12]; ///< 0x10
+    u8 hasAlpha; ///< 0x10
+    u8 unk11[11]; ///< 0x11
     s32 width; ///< 0x1C
     s32 height; ///< 0x20
     s32 pixelFormat; ///< 0x24
@@ -424,7 +426,8 @@ typedef struct needleTgaSource_tag
 SIZE_ASSERT(needleTgaSource, 136);
 OFFSET_ASSERT(needleTgaSource, pData, 0);
 OFFSET_ASSERT(needleTgaSource, size, 8);
-OFFSET_ASSERT(needleTgaSource, unk10, 16);
+OFFSET_ASSERT(needleTgaSource, hasAlpha, 16);
+OFFSET_ASSERT(needleTgaSource, unk11, 17);
 OFFSET_ASSERT(needleTgaSource, width, 28);
 OFFSET_ASSERT(needleTgaSource, height, 32);
 OFFSET_ASSERT(needleTgaSource, pixelFormat, 36);
@@ -443,42 +446,42 @@ OFFSET_ASSERT(needleTgaSource, unk68, 104);
 OFFSET_ASSERT(needleTgaSource, unk80, 128);
 OFFSET_ASSERT(needleTgaSource, unk81, 129);
 
-namespace hh { namespace needle { void GcmAddressToOffsetFromMember(long a1); } }
-namespace hh { namespace needle { s64(*(*(*ReleaseRefFromOwner(long a1))))(u64); } }
+namespace hh { namespace needle { void GcmAddressToOffsetFromMember(s64 a1); } }
+namespace hh { namespace needle { s64(*(*(*ReleaseRefFromOwner(s64 a1))))(u64); } }
 namespace hh { namespace needle { s64 SortSpan(s64 pBegin, char *pEnd, s64(*(*pCmp))(s64 *, s64 *)); } }
-namespace hh { namespace needle { s64 Sort4Comparator(hh::needle::HandlePair *a1, hh::needle::HandlePair *a1_, hh::needle::HandlePair *a3, hh::needle::HandlePair *a4, s64(*(*pCmp))(s64 *, s64 *)); } }
+namespace hh { namespace needle { s64 Sort4Comparator(hh::needle::HandlePair *a1, hh::needle::HandlePair *a2, hh::needle::HandlePair *a3, hh::needle::HandlePair *a4, s64(*(*pCmp))(s64 *, s64 *)); } }
 namespace hh { namespace needle { s64 SortInsertion(hh::needle::HandlePair *pBegin, s64 *pEnd, s64(*(*pCmp))(s64 *, s64 *)); } }
 namespace hh { namespace needle { bool SortBucket(needleSortArray *pBegin, s64 *pEnd, s64(*(*pCmp))(s64 *, s64 *)); } }
-namespace hh { namespace needle { s64 FindSurfaceFormatInfo(int a0); } }
-namespace hh { namespace needle { s32 *FindSurfaceFormat(int a1); } }
+namespace hh { namespace needle { s64 FindSurfaceFormatInfo(s32 a0); } }
+namespace hh { namespace needle { s32 *FindSurfaceFormat(s32 a1); } }
 namespace hh { namespace needle { bool IsDx10Header(needleSurfaceDescHeader *a0); } }
-namespace hh { namespace needle { bool ImplDX11LoadFromMem(needleGraphicsDevice *a0, int a1, int a2, int a3, unsigned int a4, unsigned int a5, char a6, long a7, needleResource **a8); } }
-namespace hh { namespace needle { s64 ImplDX11LoadTexture(long a0, unsigned long *a1, needleTextureResource *a2, int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8, unsigned int a9, unsigned int a10, unsigned int a11, unsigned int a12, int a13, char a14, unsigned int **a15, needleResource **a16); } }
+namespace hh { namespace needle { bool ImplDX11LoadFromMem(needleGraphicsDevice *a0, s32 a1, s32 a2, s32 a3, u32 a4, u32 a5, char a6, s64 a7, needleResource **a8); } }
+namespace hh { namespace needle { s32 ImplDX11LoadTexture(s64 a0, u64 *a1, needleTextureResource *a2, s32 a3, u32 a4, u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 a10, u32 a11, u32 a12, s32 a13, char a14, u32 **a15, needleResource **a16); } }
 namespace hh { namespace needle { s64 GetDdsFormat(needlePixelFormat *a0); } }
-namespace hh { namespace needle { bool IsDDSHeader(unsigned int *a1, unsigned long a1_); } }
-namespace hh { namespace needle { s64 CreateSurfaceDesc(long a0, needleTextureCreateInfo *a1); } }
-namespace hh { namespace needle { __n128 GetSurfaceDesc(long a0, needleSurfaceDesc *a1); } }
-namespace hh { namespace needle { s64 SurfaceDescFromTextureInfo(long a1, long a1_, long a3, int a4, int a5, int a6, char a7); } }
-namespace hh { namespace needle { s64 ParseSurfaceDesc(needleSurfaceSource *a0, long a1); } }
-namespace hh { namespace needle { s64 CreateTextureFromData(needleTextureViewBuilder *ctx, long data, unsigned long size, unsigned int width, unsigned int height, unsigned int depth, int format, char isCube, __int128 out); } }
-namespace hh { namespace needle { bool IsPNGFileHeader(long a1, long a1_); } }
-namespace hh { namespace needle { s64 CreateTextureFromTga(long device, long data, long size, int a4, int a5, int a6, int a7, char flag, __int128 out); } }
-namespace hh { namespace needle { s64 ParseTga(needleImageBuffers *buffers, needleTgaSource *source, needleImageInfo *info); } }
-namespace hh { namespace needle { void SetViewports(needleDeviceContext *a1, long a1_, int a3); } }
-namespace hh { namespace needle { void SetScissorRects(long a1, long a1_, unsigned int a3); } }
-namespace hh { namespace needle { needleResource *CreateInputLayout(long a0, needleLayoutObject *a1, needleLayoutSource *a2); } }
+namespace hh { namespace needle { bool IsDDSHeader(u32 *a1, u64 a2); } }
+namespace hh { namespace needle { s64 CreateSurfaceDesc(s64 a0, needleTextureCreateInfo *a1); } }
+namespace hh { namespace needle { __n128 GetSurfaceDesc(s64 a0, needleSurfaceDesc *a1); } }
+namespace hh { namespace needle { s32 SurfaceDescFromTextureInfo(s64 a1, s64 a2, s64 a3, s32 a4, s32 a5, s32 a6, char a7); } }
+namespace hh { namespace needle { s32 ParseSurfaceDesc(needleSurfaceSource *a0, s64 a1); } }
+namespace hh { namespace needle { s32 CreateTextureFromData(needleTextureViewBuilder *ctx, s64 data, u64 size, u32 width, u32 height, u32 depth, s32 format, char isCube, __int128 out); } }
+namespace hh { namespace needle { bool IsPNGFileHeader(s64 a1, s64 a2); } }
+namespace hh { namespace needle { s32 CreateTextureFromTga(s64 device, s64 data, s64 size, s32 a4, s32 a5, s32 a6, s32 a7, char flag, __int128 out); } }
+namespace hh { namespace needle { s32 ParseTga(needleImageBuffers *buffers, needleTgaSource *source, needleImageInfo *info); } }
+namespace hh { namespace needle { void SetViewports(needleDeviceContext *a1, s64 a2, s32 a3); } }
+namespace hh { namespace needle { void SetScissorRects(s64 a1, s64 a2, u32 a3); } }
+namespace hh { namespace needle { needleResource *CreateInputLayout(s64 a0, needleLayoutObject *a1, needleLayoutSource *a2); } }
 namespace hh { namespace needle { s64 DrawStateCreate(needleStateDescInit *owner); } }
-namespace hh { namespace needle { s64 *DrawStateDestroy(long **ppState); } }
-namespace hh { namespace needle { s64 ResetScratchArenas(long unused, needleKey *state); } }
-namespace hh { namespace needle { u64 *CommandContextCreate(hh::needle::HandlePair *arena, long owner); } }
-namespace hh { namespace needle { void NullFunc(long a0); } }
-namespace hh { namespace needle { s64(*(*(*ReleaseBindingTables(long ***result))))(u64); } }
-namespace hh { namespace needle { s64(*(*(*ReleaseBindingSet(long a1))))(u64); } }
+namespace hh { namespace needle { s64 *DrawStateDestroy(s64 **ppState); } }
+namespace hh { namespace needle { s64 ResetScratchArenas(s64 unused, needleKey *state); } }
+namespace hh { namespace needle { u64 *CommandContextCreate(hh::needle::HandlePair *arena, s64 owner); } }
+namespace hh { namespace needle { void NullFunc(s64 a0); } }
+namespace hh { namespace needle { s64(*(*(*ReleaseBindingTables(s64 ***result))))(u64); } }
+namespace hh { namespace needle { s64(*(*(*ReleaseBindingSet(s64 a1))))(u64); } }
 namespace hh { namespace needle { s64 BuildModelResource(needleInputLayoutFactory *ctx, needleInputLayoutParams *source); } }
 namespace hh { namespace needle { s64 BindingArraysAlloc(needleResourceTable *arrays, hh::needle::HandlePair *arena, needleBuildOutput *desc); } }
-namespace hh { namespace needle { void ShaderVertexRegister(long **table, unsigned int index, int flags, needleShaderSet *set); } }
-namespace hh { namespace needle { void ShaderPixelRegister(long **table, unsigned int index, int flags, needleShaderSet *set); } }
-namespace hh { namespace needle { void ShaderComputeRegister(long **table, unsigned int index, int flags, needleShaderSet *set); } }
-namespace hh { namespace needle { u32 *WriteVertexShaderCommands(needleShaderPassBuilder *a0, long a1, unsigned int a2, int a3, needleBuildTarget *a4, unsigned int *a5, unsigned int *a6); } }
-namespace hh { namespace needle { u32 *WritePixelShaderCommands(needleShaderPassBuilder *a0, needleBuildInputVertex *a1, unsigned int a2, int a3, needleShaderSet *a4, unsigned int *a5, unsigned int *a6); } }
-namespace hh { namespace needle { u32 *WriteComputeShaderCommands(needleShaderPassBuilder *a0, needleBuildInputIndex *a1, unsigned int a2, int a3, needleShaderSet *a4, unsigned int *a5, unsigned int *a6); } }
+namespace hh { namespace needle { void ShaderVertexRegister(s64 **table, u32 index, s32 flags, needleShaderSet *set); } }
+namespace hh { namespace needle { void ShaderPixelRegister(s64 **table, u32 index, s32 flags, needleShaderSet *set); } }
+namespace hh { namespace needle { void ShaderComputeRegister(s64 **table, u32 index, s32 flags, needleShaderSet *set); } }
+namespace hh { namespace needle { u32 *WriteVertexShaderCommands(needleShaderPassBuilder *a0, s64 a1, u32 a2, s32 a3, needleBuildTarget *a4, u32 *a5, u32 *a6); } }
+namespace hh { namespace needle { u32 *WritePixelShaderCommands(needleShaderPassBuilder *a0, needleBuildInputVertex *a1, u32 a2, s32 a3, needleShaderSet *a4, u32 *a5, u32 *a6); } }
+namespace hh { namespace needle { u32 *WriteComputeShaderCommands(needleShaderPassBuilder *a0, needleBuildInputIndex *a1, u32 a2, s32 a3, needleShaderSet *a4, u32 *a5, u32 *a6); } }

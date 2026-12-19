@@ -57,9 +57,9 @@ OFFSET_ASSERT(fldMainSummonExitWork, flags, 240);
 extern "C" {
 #endif
 #ifdef __cplusplus
-s64 fldEnemySetTaskSpeed(fldEmyBaseStateUnit *a1, f32 a1_);
+s64 fldEnemySetTaskSpeed(fldEmyBaseStateUnit *a1, f32 a2);
 #else
-s64 fldEnemySetTaskSpeed(void *a1, f32 a1_);
+s64 fldEnemySetTaskSpeed(void *a1, f32 a2);
 #endif
 s64 findTrans(fldEnemyTransUnit *a0);
 s64 fldEnemyGetStatus(fldEnemyTransUnit *a0);

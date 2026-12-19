@@ -278,7 +278,7 @@ public:
     s32 m_BroadphaseIndex; ///< 0xF4
     s32 m_HitCount; ///< 0xF8
     s32 m_ExtraFlags; ///< 0xFC
-    u8 m_unk100[8]; ///< 0x100
+    s64 m_pOwner; ///< 0x100
     s32 m_IslandId; ///< 0x108
     s32 m_CollideWithGroup; ///< 0x10C
     s32 m_CollideWithMask; ///< 0x110
@@ -291,7 +291,7 @@ public:
     virtual const char *serialize(void *a0, btSerializer *a1) const;
     virtual s64 serializeSingleObject(btSerializer *a0) const;
     btCollisionObject();
-    s64 setActivationState(int a0);
+    s64 setActivationState(s32 a0);
 };
 SIZE_ASSERT(btCollisionObject, 280);
 OFFSET_ASSERT(btCollisionObject, m_WorldXfmA, 8);
@@ -351,7 +351,7 @@ OFFSET_ASSERT(btCollisionObject, m_Index, 240);
 OFFSET_ASSERT(btCollisionObject, m_BroadphaseIndex, 244);
 OFFSET_ASSERT(btCollisionObject, m_HitCount, 248);
 OFFSET_ASSERT(btCollisionObject, m_ExtraFlags, 252);
-OFFSET_ASSERT(btCollisionObject, m_unk100, 256);
+OFFSET_ASSERT(btCollisionObject, m_pOwner, 256);
 OFFSET_ASSERT(btCollisionObject, m_IslandId, 264);
 OFFSET_ASSERT(btCollisionObject, m_CollideWithGroup, 268);
 OFFSET_ASSERT(btCollisionObject, m_CollideWithMask, 272);

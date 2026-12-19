@@ -23,9 +23,9 @@ public:
     s32 m_state; ///< 0x58
     u8 m_unk5c[4]; ///< 0x5C
 
-    s64 ParseDocument(nn::nex::rapidjson::GenericDocument<nn::nex::rapidjson::UTF8<char>, nn::nex::rapidjson::MemoryPoolAllocator<nn::nex::RapidJsonNexAllocator>, nn::nex::RapidJsonNexAllocator>&a0, char const*a1);
-    s64 ParseBool(nn::nex::rapidjson::GenericDocument<nn::nex::rapidjson::UTF8<char>, nn::nex::rapidjson::MemoryPoolAllocator<nn::nex::RapidJsonNexAllocator>, nn::nex::RapidJsonNexAllocator> const&a0, nn::nex::rapidjson::GenericValue<nn::nex::rapidjson::UTF8<char>, nn::nex::rapidjson::MemoryPoolAllocator<nn::nex::RapidJsonNexAllocator> > const&a1, char const*a2, bool *a3);
-    s64 ParseInt(nn::nex::rapidjson::GenericDocument<nn::nex::rapidjson::UTF8<char>, nn::nex::rapidjson::MemoryPoolAllocator<nn::nex::RapidJsonNexAllocator>, nn::nex::RapidJsonNexAllocator> const&a0, nn::nex::rapidjson::GenericValue<nn::nex::rapidjson::UTF8<char>, nn::nex::rapidjson::MemoryPoolAllocator<nn::nex::RapidJsonNexAllocator> > const&a1, char const*a2, int *a3);
+    s32 ParseDocument(nn::nex::rapidjson::GenericDocument<nn::nex::rapidjson::UTF8<char>, nn::nex::rapidjson::MemoryPoolAllocator<nn::nex::RapidJsonNexAllocator>, nn::nex::RapidJsonNexAllocator>&a0, char const*a1);
+    s32 ParseBool(nn::nex::rapidjson::GenericDocument<nn::nex::rapidjson::UTF8<char>, nn::nex::rapidjson::MemoryPoolAllocator<nn::nex::RapidJsonNexAllocator>, nn::nex::RapidJsonNexAllocator> const&a0, nn::nex::rapidjson::GenericValue<nn::nex::rapidjson::UTF8<char>, nn::nex::rapidjson::MemoryPoolAllocator<nn::nex::RapidJsonNexAllocator> > const&a1, char const*a2, bool *a3);
+    s32 ParseInt(nn::nex::rapidjson::GenericDocument<nn::nex::rapidjson::UTF8<char>, nn::nex::rapidjson::MemoryPoolAllocator<nn::nex::RapidJsonNexAllocator>, nn::nex::RapidJsonNexAllocator> const&a0, nn::nex::rapidjson::GenericValue<nn::nex::rapidjson::UTF8<char>, nn::nex::rapidjson::MemoryPoolAllocator<nn::nex::RapidJsonNexAllocator> > const&a1, char const*a2, s32 *a3);
 };
 } }
 SIZE_ASSERT(nn::nex::RapidJsonUtil, 96);

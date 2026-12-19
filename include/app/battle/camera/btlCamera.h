@@ -3,8 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/boss/btlBoss_TEACHER.h"
-#include "app/battle/btlAction_2.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 /// Size 0x8.
 union _4E71D63C2E7C212AB9418F9925A6CB5A
@@ -20,6 +19,16 @@ OFFSET_ASSERT(_4E71D63C2E7C212AB9418F9925A6CB5A, i32, 0);
 OFFSET_ASSERT(_4E71D63C2E7C212AB9418F9925A6CB5A, f32_, 0);
 OFFSET_ASSERT(_4E71D63C2E7C212AB9418F9925A6CB5A, i64, 0);
 
+/// Size 0x10.
+typedef struct btlBossMUSEUMEncounterEntry_tag
+{
+    void *pNext; ///< 0x0
+    s64 pLink; ///< 0x8
+} btlBossMUSEUMEncounterEntry;
+SIZE_ASSERT(btlBossMUSEUMEncounterEntry, 16);
+OFFSET_ASSERT(btlBossMUSEUMEncounterEntry, pNext, 0);
+OFFSET_ASSERT(btlBossMUSEUMEncounterEntry, pLink, 8);
+
 #ifdef __cplusplus
 namespace btl { 
 /// Size 0x230.
@@ -30,21 +39,24 @@ public:
     {
     };
     s64 m_pVtbl; ///< 0x0
-    u8 m_unk8[2]; ///< 0x8
+    u8 m_StateFlags; ///< 0x8
+    u8 m_unk9[1]; ///< 0x9
     s8 m_Index; ///< 0xA
     s8 m_Bits; ///< 0xB
     u8 m_unkc[20]; ///< 0xC
     s64 m_pLink; ///< 0x20
-    s64 m_pCameraNode; ///< 0x28
+    gfw::Camera *m_pCameraNode; ///< 0x28
     u8 m_unk30[4]; ///< 0x30
     s32 m_State; ///< 0x34
     gameSupportMsgAllocator *m_pRefObj; ///< 0x38
     f32 m_PosX; ///< 0x40
     f32 m_PosY; ///< 0x44
     f32 m_PosZ; ///< 0x48
-    u8 m_unk4c[8]; ///< 0x4C
+    u8 m_unk4c[4]; ///< 0x4C
+    f32 m_Yaw; ///< 0x50
     f32 m_Pitch; ///< 0x54
-    u8 m_unk58[8]; ///< 0x58
+    f32 m_Roll; ///< 0x58
+    u8 m_unk5c[4]; ///< 0x5C
     f32 m_Angle; ///< 0x60
     f32 m_Blend; ///< 0x64
     s32 m_Mode; ///< 0x68
@@ -54,7 +66,7 @@ public:
     u8 m_unk80[16]; ///< 0x80
     s64 m_pRef; ///< 0x90
     s64 m_pTarget; ///< 0x98
-    u8 m_unka0[16]; ///< 0xA0
+    btlBossMUSEUMEncounterEntry m_Encounter; ///< 0xA0
     s64 m_pList; ///< 0xB0
     s64 m_pSource; ///< 0xB8
     u8 m_unkc0[24]; ///< 0xC0
@@ -63,7 +75,7 @@ public:
     s32 m_UnitRefLo; ///< 0xE8
     s32 m_UnitRefHi; ///< 0xEC
     s64 m_UnitRefBackup; ///< 0xF0
-    s64 m_pUnitRef; ///< 0xF8
+    btl::Unit *m_pUnitRef; ///< 0xF8
     s16 m_TableId; ///< 0x100
     u8 m_unk102[6]; ///< 0x102
     s32 m_Flags; ///< 0x108
@@ -98,36 +110,37 @@ public:
     void Continue();
     void ClearPlayerInvisible();
     void Cancel();
-    void StopFrame(unsigned int frame);
+    void StopFrame(u32 frame);
     s64 AABBIntersect();
-    void InvisibleUnit(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1, gfw::Point3 const*p0, gfw::Point3 const*p1, float area, unsigned int flags);
-    void VisibleUnitAll(btl::Package *pkg, unsigned int flags);
-    void InvisibleCloseToCamera(btl::Package *pkg, float area);
-    void CalculateChangeview(btl::Package *a0, float a3);
-    void CalculateChantview(btl::Package *pkg, float deltaTime);
-    void CalculateCommandview(btl::Package *a0, float a1);
-    void CalculateCriticalview(btl::Package *a0, float a3);
-    void CalculateEncountview(btl::Package *a0, float a3);
-    void CalculateFormationview(btl::Package *a0, float a3);
-    void CalculateHoldUpview(btl::Package *a0, float a3);
-    void CalculateIncludeCameraSkillview(btl::Package *pkg, float deltaTime);
-    void CalculateMoveview(btl::Package *pkg, float deltaTime);
-    void CalculateOneShotview(btl::Package *a0, float a1);
-    void CalculateOverview(btl::Package *pkg, float deltaTime);
-    void CalculatePersonaview(btl::Package *a0, float a3);
-    void CalculatePlayerSingleSkillview(btl::Package *pkg, float deltaTime);
-    void CalculatePlayerSingleTargetview(btl::Package *pkg, float deltaTime);
-    void CalculatePrepareview(btl::Package *pkg, float deltaTime);
-    s64 CalculateRandomFireview(btl::Package *a0, float a1);
-    void CalculateSingleTargetSkillview(btl::Package *pkg, float deltaTime);
-    void CalculateStatusview(btl::Package *pkg, float deltaTime);
-    void CalculateTargetview(btl::Package *pkg, float deltaTime);
-    void CalculateVictoryview(btl::Package *pkg, float deltaTime);
+    void InvisibleUnit(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1, gfw::Point3 const*p0, gfw::Point3 const*p1, f32 area, u32 flags);
+    void VisibleUnitAll(btl::Package *pkg, u32 flags);
+    void InvisibleCloseToCamera(btl::Package *pkg, f32 area);
+    void CalculateChangeview(btl::Package *a0, f32 a3);
+    void CalculateChantview(btl::Package *pkg, f32 deltaTime);
+    void CalculateCommandview(btl::Package *a0, f32 a1);
+    void CalculateCriticalview(btl::Package *a0, f32 a3);
+    void CalculateEncountview(btl::Package *a0, f32 a3);
+    void CalculateFormationview(btl::Package *a0, f32 a3);
+    void CalculateHoldUpview(btl::Package *a0, f32 a3);
+    void CalculateIncludeCameraSkillview(btl::Package *pkg, f32 deltaTime);
+    void CalculateMoveview(btl::Package *pkg, f32 deltaTime);
+    void CalculateOneShotview(btl::Package *a0, f32 a1);
+    void CalculateOverview(btl::Package *pkg, f32 deltaTime);
+    void CalculatePersonaview(btl::Package *a0, f32 a3);
+    void CalculatePlayerSingleSkillview(btl::Package *pkg, f32 deltaTime);
+    void CalculatePlayerSingleTargetview(btl::Package *pkg, f32 deltaTime);
+    void CalculatePrepareview(btl::Package *pkg, f32 deltaTime);
+    s64 CalculateRandomFireview(btl::Package *a0, f32 a1);
+    void CalculateSingleTargetSkillview(btl::Package *pkg, f32 deltaTime);
+    void CalculateStatusview(btl::Package *pkg, f32 deltaTime);
+    void CalculateTargetview(btl::Package *pkg, f32 deltaTime);
+    void CalculateVictoryview(btl::Package *pkg, f32 deltaTime);
 };
 }
 SIZE_ASSERT(btl::CameraController, 560);
 OFFSET_ASSERT(btl::CameraController, m_pVtbl, 0);
-OFFSET_ASSERT(btl::CameraController, m_unk8, 8);
+OFFSET_ASSERT(btl::CameraController, m_StateFlags, 8);
+OFFSET_ASSERT(btl::CameraController, m_unk9, 9);
 OFFSET_ASSERT(btl::CameraController, m_Index, 10);
 OFFSET_ASSERT(btl::CameraController, m_Bits, 11);
 OFFSET_ASSERT(btl::CameraController, m_unkc, 12);
@@ -140,8 +153,10 @@ OFFSET_ASSERT(btl::CameraController, m_PosX, 64);
 OFFSET_ASSERT(btl::CameraController, m_PosY, 68);
 OFFSET_ASSERT(btl::CameraController, m_PosZ, 72);
 OFFSET_ASSERT(btl::CameraController, m_unk4c, 76);
+OFFSET_ASSERT(btl::CameraController, m_Yaw, 80);
 OFFSET_ASSERT(btl::CameraController, m_Pitch, 84);
-OFFSET_ASSERT(btl::CameraController, m_unk58, 88);
+OFFSET_ASSERT(btl::CameraController, m_Roll, 88);
+OFFSET_ASSERT(btl::CameraController, m_unk5c, 92);
 OFFSET_ASSERT(btl::CameraController, m_Angle, 96);
 OFFSET_ASSERT(btl::CameraController, m_Blend, 100);
 OFFSET_ASSERT(btl::CameraController, m_Mode, 104);
@@ -151,7 +166,7 @@ OFFSET_ASSERT(btl::CameraController, m_pPrev, 120);
 OFFSET_ASSERT(btl::CameraController, m_unk80, 128);
 OFFSET_ASSERT(btl::CameraController, m_pRef, 144);
 OFFSET_ASSERT(btl::CameraController, m_pTarget, 152);
-OFFSET_ASSERT(btl::CameraController, m_unka0, 160);
+OFFSET_ASSERT(btl::CameraController, m_Encounter, 160);
 OFFSET_ASSERT(btl::CameraController, m_pList, 176);
 OFFSET_ASSERT(btl::CameraController, m_pSource, 184);
 OFFSET_ASSERT(btl::CameraController, m_unkc0, 192);
@@ -260,21 +275,24 @@ public:
     s32 m_State; ///< 0x120
     u8 m_unk124[4]; ///< 0x124
     s32 m_AvoidanceRank; ///< 0x128
-    u8 m_unk12c[40]; ///< 0x12C
+    u8 m_unk12c[36]; ///< 0x12C
+    f32 m_CurrentX; ///< 0x150
     f32 m_StartX; ///< 0x154
     f32 m_StartY; ///< 0x158
     u8 m_unk15c[4]; ///< 0x15C
     f32 m_StartZ; ///< 0x160
     f32 m_EndX; ///< 0x164
     f32 m_EndY; ///< 0x168
-    u8 m_unk16c[8]; ///< 0x16C
+    u8 m_unk16c[4]; ///< 0x16C
+    f32 m_CurrentY; ///< 0x170
     f32 m_StartPitch; ///< 0x174
     f32 m_StartYaw; ///< 0x178
     u8 m_unk17c[4]; ///< 0x17C
     f32 m_EndZ; ///< 0x180
     f32 m_EndPitch; ///< 0x184
     f32 m_EndYaw; ///< 0x188
-    u8 m_unk18c[8]; ///< 0x18C
+    u8 m_unk18c[4]; ///< 0x18C
+    f32 m_CurrentDist; ///< 0x190
     f32 m_StartDist; ///< 0x194
     f32 m_StartDolly; ///< 0x198
     u8 m_unk19c[4]; ///< 0x19C
@@ -304,31 +322,31 @@ public:
 
     virtual ~Usually();
     virtual s64 Draw(btl::Package *a0, long double a1);
-    virtual void Update(btl::Package *a0, float a1);
+    virtual void Update(btl::Package *a0, f32 a1);
     s64 SetFlag40000();
     s64 SetFlag20010000();
     s64 ClearFlag80();
     s64 ClearFlag40000();
     s64 SetFlag4000000();
     s64 SetFlag8000000();
-    s64 SetStopFrame(int a0);
-    void UpdateCamera(long *a0, btlCameraUpdateTarget *a1);
-    s64 CalculateApproachView(btl::Package *a0, float a1);
-    s64 CalculateAttackView(btl::Package *a0, float a1);
-    s64 CalculateCombinationView(btl::Package *a0, float a1);
-    s64 CalculateOrbitView(btl::Package *a0, float a1);
-    void ApplyViewOffset(float a0, gfw::Camera *a1);
-    s64 CalculateUnitView(btl::Package *a0, float a1);
-    s64 CalculateUnitFocusView(btl::Package *a0, float a1);
-    s64 CalculateFixedView(btl::Package *a0, float a1);
-    s64 CalculateEventView(btl::Package *a0, float a1);
-    s64 CalculateDirectionView(btl::Package *a0, float a1);
-    f32 UpdateInterpolation(float a0);
-    s64 CalculateFormationView(btl::Package *a0, float a1);
-    s64 CalculateSkillview(btl::Package *a0, float a1);
-    s64 CalculateEnemyview(btl::Package *a0, float a1);
+    s64 SetStopFrame(s32 a0);
+    void UpdateCamera(s64 *a0, btlCameraUpdateTarget *a1);
+    s64 CalculateApproachView(btl::Package *a0, f32 a1);
+    s64 CalculateAttackView(btl::Package *a0, f32 a1);
+    s64 CalculateCombinationView(btl::Package *a0, f32 a1);
+    s64 CalculateOrbitView(btl::Package *a0, f32 a1);
+    void ApplyViewOffset(f32 a0, gfw::Camera *a1);
+    s64 CalculateUnitView(btl::Package *a0, f32 a1);
+    s64 CalculateUnitFocusView(btl::Package *a0, f32 a1);
+    s64 CalculateFixedView(btl::Package *a0, f32 a1);
+    s64 CalculateEventView(btl::Package *a0, f32 a1);
+    s64 CalculateDirectionView(btl::Package *a0, f32 a1);
+    f32 UpdateInterpolation(f32 a0);
+    s64 CalculateFormationView(btl::Package *a0, f32 a1);
+    s64 CalculateSkillview(btl::Package *a0, f32 a1);
+    s64 CalculateEnemyview(btl::Package *a0, f32 a1);
     void CalculateUnitview();
-    s64 CalculateWholeview(btl::Package *a0, float a1);
+    s64 CalculateWholeview(btl::Package *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::camera::Usually, 576);
@@ -368,6 +386,7 @@ OFFSET_ASSERT(btl::camera::Usually, m_State, 288);
 OFFSET_ASSERT(btl::camera::Usually, m_unk124, 292);
 OFFSET_ASSERT(btl::camera::Usually, m_AvoidanceRank, 296);
 OFFSET_ASSERT(btl::camera::Usually, m_unk12c, 300);
+OFFSET_ASSERT(btl::camera::Usually, m_CurrentX, 336);
 OFFSET_ASSERT(btl::camera::Usually, m_StartX, 340);
 OFFSET_ASSERT(btl::camera::Usually, m_StartY, 344);
 OFFSET_ASSERT(btl::camera::Usually, m_unk15c, 348);
@@ -375,6 +394,7 @@ OFFSET_ASSERT(btl::camera::Usually, m_StartZ, 352);
 OFFSET_ASSERT(btl::camera::Usually, m_EndX, 356);
 OFFSET_ASSERT(btl::camera::Usually, m_EndY, 360);
 OFFSET_ASSERT(btl::camera::Usually, m_unk16c, 364);
+OFFSET_ASSERT(btl::camera::Usually, m_CurrentY, 368);
 OFFSET_ASSERT(btl::camera::Usually, m_StartPitch, 372);
 OFFSET_ASSERT(btl::camera::Usually, m_StartYaw, 376);
 OFFSET_ASSERT(btl::camera::Usually, m_unk17c, 380);
@@ -382,6 +402,7 @@ OFFSET_ASSERT(btl::camera::Usually, m_EndZ, 384);
 OFFSET_ASSERT(btl::camera::Usually, m_EndPitch, 388);
 OFFSET_ASSERT(btl::camera::Usually, m_EndYaw, 392);
 OFFSET_ASSERT(btl::camera::Usually, m_unk18c, 396);
+OFFSET_ASSERT(btl::camera::Usually, m_CurrentDist, 400);
 OFFSET_ASSERT(btl::camera::Usually, m_StartDist, 404);
 OFFSET_ASSERT(btl::camera::Usually, m_StartDolly, 408);
 OFFSET_ASSERT(btl::camera::Usually, m_unk19c, 412);
@@ -590,16 +611,6 @@ OFFSET_ASSERT(btl::camera::Usually_B8_t_30_t_48_t, unk8, 8);
 #endif
 
 /// Size 0x10.
-typedef struct btlActionListNode1002_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pNext; ///< 0x8
-} btlActionListNode1002;
-SIZE_ASSERT(btlActionListNode1002, 16);
-OFFSET_ASSERT(btlActionListNode1002, unk0, 0);
-OFFSET_ASSERT(btlActionListNode1002, pNext, 8);
-
-/// Size 0x10.
 struct btlCameraArg505B18218t28_t
 {
     u8 unk0[8]; ///< 0x0
@@ -615,7 +626,12 @@ typedef struct btlCameraControllerState_tag
     s64 pVtbl; ///< 0x0
     u8 unk8[3]; ///< 0x8
     u8 flags; ///< 0xB
-    u8 unkc[36]; ///< 0xC
+    u8 unkc[4]; ///< 0xC
+#ifdef __cplusplus
+    gfw::SmartPointer<>spAction; ///< 0x10
+#else
+    u8 spAction[32]; ///< 0x10
+#endif
     s32 cameraType; ///< 0x30
     u8 unk34[44]; ///< 0x34
     s64 loopCount; ///< 0x60
@@ -627,6 +643,7 @@ OFFSET_ASSERT(btlCameraControllerState, pVtbl, 0);
 OFFSET_ASSERT(btlCameraControllerState, unk8, 8);
 OFFSET_ASSERT(btlCameraControllerState, flags, 11);
 OFFSET_ASSERT(btlCameraControllerState, unkc, 12);
+OFFSET_ASSERT(btlCameraControllerState, spAction, 16);
 OFFSET_ASSERT(btlCameraControllerState, cameraType, 48);
 OFFSET_ASSERT(btlCameraControllerState, unk34, 52);
 OFFSET_ASSERT(btlCameraControllerState, loopCount, 96);
@@ -916,9 +933,9 @@ SIZE_ASSERT(gfw::SmartPointer_btl::Menu_, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlCameraIsEnabled(btlCameraState *a0);
+s32 btlCameraIsEnabled(btlCameraState *a0);
 void btlCameraBuildUnitRotations(s64 a0, btlCameraUnitSet *a1, btlCameraTarget_t *a2, char a3, char a4);
-s64 btlCameraResetUnitRotations(s64 a0, btlCameraSkillPackage *a1);
+s32 btlCameraResetUnitRotations(s64 a0, btlCameraSkillPackage *a1);
 #ifdef __cplusplus
 }
 #endif

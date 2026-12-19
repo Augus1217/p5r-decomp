@@ -137,28 +137,11 @@ SIZE_ASSERT(cmpCampSystemRefs, 72);
 OFFSET_ASSERT(cmpCampSystemRefs, unk0, 0);
 OFFSET_ASSERT(cmpCampSystemRefs, pItem, 64);
 
-/// Size 0xF68.
-typedef struct cmpCampSystemWork_tag
-{
-    u8 unk0[36]; ///< 0x0
-    s32 state; ///< 0x24
-    u8 unk28[160]; ///< 0x28
-    s64 pTask; ///< 0xC8
-    u8 unkd0[3728]; ///< 0xD0
-    s64 pDrawTask; ///< 0xF60
-} cmpCampSystemWork;
-SIZE_ASSERT(cmpCampSystemWork, 3944);
-OFFSET_ASSERT(cmpCampSystemWork, unk0, 0);
-OFFSET_ASSERT(cmpCampSystemWork, state, 36);
-OFFSET_ASSERT(cmpCampSystemWork, unk28, 40);
-OFFSET_ASSERT(cmpCampSystemWork, pTask, 200);
-OFFSET_ASSERT(cmpCampSystemWork, unkd0, 208);
-OFFSET_ASSERT(cmpCampSystemWork, pDrawTask, 3936);
-
 /// Size 0x38.
 typedef struct cmpSystemMeshWork_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s16 flags; ///< 0x0
+    u8 unk2[6]; ///< 0x2
     s64 pParent; ///< 0x8
     s64 pMeshHigh; ///< 0x10
     s64 pMeshAlt; ///< 0x18
@@ -167,13 +150,36 @@ typedef struct cmpSystemMeshWork_tag
     s64 pNode; ///< 0x30
 } cmpSystemMeshWork;
 SIZE_ASSERT(cmpSystemMeshWork, 56);
-OFFSET_ASSERT(cmpSystemMeshWork, unk0, 0);
+OFFSET_ASSERT(cmpSystemMeshWork, flags, 0);
+OFFSET_ASSERT(cmpSystemMeshWork, unk2, 2);
 OFFSET_ASSERT(cmpSystemMeshWork, pParent, 8);
 OFFSET_ASSERT(cmpSystemMeshWork, pMeshHigh, 16);
 OFFSET_ASSERT(cmpSystemMeshWork, pMeshAlt, 24);
 OFFSET_ASSERT(cmpSystemMeshWork, pMeshLow, 32);
 OFFSET_ASSERT(cmpSystemMeshWork, pObject, 40);
 OFFSET_ASSERT(cmpSystemMeshWork, pNode, 48);
+
+/// Size 0xF68.
+typedef struct cmpCampSystemWork_tag
+{
+    u8 unk0[36]; ///< 0x0
+    s32 state; ///< 0x24
+    u8 unk28[160]; ///< 0x28
+    s64 pTask; ///< 0xC8
+    u8 unkd0[3440]; ///< 0xD0
+    cmpSystemMeshWork systemMesh; ///< 0xE40
+    u8 unke78[232]; ///< 0xE78
+    s64 pDrawTask; ///< 0xF60
+} cmpCampSystemWork;
+SIZE_ASSERT(cmpCampSystemWork, 3944);
+OFFSET_ASSERT(cmpCampSystemWork, unk0, 0);
+OFFSET_ASSERT(cmpCampSystemWork, state, 36);
+OFFSET_ASSERT(cmpCampSystemWork, unk28, 40);
+OFFSET_ASSERT(cmpCampSystemWork, pTask, 200);
+OFFSET_ASSERT(cmpCampSystemWork, unkd0, 208);
+OFFSET_ASSERT(cmpCampSystemWork, systemMesh, 3648);
+OFFSET_ASSERT(cmpCampSystemWork, unke78, 3704);
+OFFSET_ASSERT(cmpCampSystemWork, pDrawTask, 3936);
 
 #ifdef __cplusplus
 extern "C" {

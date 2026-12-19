@@ -179,7 +179,7 @@ OFFSET_ASSERT(appSaveDataUiBinding, isActive, 16);
 /// Size 0x148.
 typedef struct appSaveDataUiWork_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s64 pVtable; ///< 0x0
     appSaveDataUiAllocator *pAllocator; ///< 0x8
     u8 unk10[8]; ///< 0x10
     s64 pRefObj; ///< 0x18
@@ -193,7 +193,7 @@ typedef struct appSaveDataUiWork_tag
     s64 pRefCountedNext; ///< 0x140
 } appSaveDataUiWork;
 SIZE_ASSERT(appSaveDataUiWork, 328);
-OFFSET_ASSERT(appSaveDataUiWork, unk0, 0);
+OFFSET_ASSERT(appSaveDataUiWork, pVtable, 0);
 OFFSET_ASSERT(appSaveDataUiWork, pAllocator, 8);
 OFFSET_ASSERT(appSaveDataUiWork, unk10, 16);
 OFFSET_ASSERT(appSaveDataUiWork, pRefObj, 24);
@@ -838,12 +838,13 @@ OFFSET_ASSERT(fldSpdPlayerDone, state, 2824);
 /// Size 0x2E8.
 typedef struct saveDataIO2MenuItem_tag
 {
-    u8 unk0[47]; ///< 0x0
+    u32 obj; ///< 0x0
+    u8 unk4[43]; ///< 0x4
     u8 savedFlag; ///< 0x2F
     u8 unk30[100]; ///< 0x30
     s32 displayValue; ///< 0x94
     s32 mode; ///< 0x98
-    u8 unk9c[260]; ///< 0x9C
+    char nameBuf[260]; ///< 0x9C
     s64 pItemInfo; ///< 0x1A0
     s64 pOption; ///< 0x1A8
     u8 unk1b0[8]; ///< 0x1B0
@@ -852,12 +853,13 @@ typedef struct saveDataIO2MenuItem_tag
     s64 pParentItem; ///< 0x2E0
 } saveDataIO2MenuItem;
 SIZE_ASSERT(saveDataIO2MenuItem, 744);
-OFFSET_ASSERT(saveDataIO2MenuItem, unk0, 0);
+OFFSET_ASSERT(saveDataIO2MenuItem, obj, 0);
+OFFSET_ASSERT(saveDataIO2MenuItem, unk4, 4);
 OFFSET_ASSERT(saveDataIO2MenuItem, savedFlag, 47);
 OFFSET_ASSERT(saveDataIO2MenuItem, unk30, 48);
 OFFSET_ASSERT(saveDataIO2MenuItem, displayValue, 148);
 OFFSET_ASSERT(saveDataIO2MenuItem, mode, 152);
-OFFSET_ASSERT(saveDataIO2MenuItem, unk9c, 156);
+OFFSET_ASSERT(saveDataIO2MenuItem, nameBuf, 156);
 OFFSET_ASSERT(saveDataIO2MenuItem, pItemInfo, 416);
 OFFSET_ASSERT(saveDataIO2MenuItem, pOption, 424);
 OFFSET_ASSERT(saveDataIO2MenuItem, unk1b0, 432);
@@ -884,7 +886,8 @@ typedef struct saveDataIO2MenuState_tag
     u8 savedFlagB; ///< 0xBEA
     u8 objShownA; ///< 0xBEB
     u8 objShownB; ///< 0xBEC
-    u8 unkbed[483]; ///< 0xBED
+    u8 unkbed[7]; ///< 0xBED
+    u8 slots[476]; ///< 0xBF4
     s32 subState; ///< 0xDD0
     u8 pad_dd4[4]; ///< 0xDD4
 } saveDataIO2MenuState;
@@ -906,6 +909,7 @@ OFFSET_ASSERT(saveDataIO2MenuState, savedFlagB, 3050);
 OFFSET_ASSERT(saveDataIO2MenuState, objShownA, 3051);
 OFFSET_ASSERT(saveDataIO2MenuState, objShownB, 3052);
 OFFSET_ASSERT(saveDataIO2MenuState, unkbed, 3053);
+OFFSET_ASSERT(saveDataIO2MenuState, slots, 3060);
 OFFSET_ASSERT(saveDataIO2MenuState, subState, 3536);
 
 #ifdef __cplusplus
@@ -913,28 +917,28 @@ extern "C" {
 #endif
 u32 *appSaveDataUiFreeRefs(appDeviceKeyMenuRefs *a0);
 u32 *appSaveDataUiInit(appSaveDataUiWork *a0);
-void appSaveDataUiSetSlotQuad(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5);
+void appSaveDataUiSetSlotQuad(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5);
 gfdTaskHandle *appSaveDataUiSaveStart(s32 a0);
 s64 appSaveDataUiSaveUpdate(s64 a0, f32 a1);
 void saveRelease(gfdTask *id);
-s64 appMenuDialogIsDone(appMenuDialog *a0);
-s64 appMenuDialogGetResult(appMenuDialog *a0);
+s32 appMenuDialogIsDone(appMenuDialog *a0);
+s32 appMenuDialogGetResult(appMenuDialog *a0);
 void appMenuDialogSetConsumed(appMenuDialog *a0);
 void appMemoryCardSetCursor(appMemoryCardCursorOwner *a0, s32 a1);
 void appMemoryCardSetPage(appMemoryCardPageOwner *a0, s32 a1);
 gfdTaskHandle *appSaveDataUiLoadStart(s32 a0);
 s64 appSaveDataUiLoadUpdate(s64 a0, f32 a1);
 void loadRelease(gfdTask *id);
-s64 appTitleLoadIsDone(appTitleLoad *a0);
-s64 appTitleLoadGetResult(appTitleLoad *a0);
+s32 appTitleLoadIsDone(appTitleLoad *a0);
+s32 appTitleLoadGetResult(appTitleLoad *a0);
 void appTitleLoadSetConsumed(appTitleLoad *a0);
 void appMemoryCardSetTitleCursor(appMemoryCardTitleCursorOwner *a0, s32 a1);
 void appMemoryCardSetTitlePage(appMemoryCardPageOwner *a0, s32 a1);
-s64 appStorageGetSaveSlotSize(void);
+s32 appStorageGetSaveSlotSize(void);
 s64 appMemoryCardGetBufferSize(void);
 s64 appSaveDataCreateBuffer(u32 *a1);
 s64 appSaveDataLoadBuffer(u32 *a1);
-s64 appSaveSlotSelectLatest(appSaveSlotSelectState *a0, s32 *a1, u32 *a2, char a3, appSaveSlotCounts *a4);
+s32 appSaveSlotSelectLatest(appSaveSlotSelectState *a0, s32 *a1, u32 *a2, char a3, appSaveSlotCounts *a4);
 bool appSaveMenuCheckItemEnabled(appSaveMenuState *a0, appSaveMenuItem *a1);
 s64 saveDataIO2UpdateItemValue(saveDataIO2MenuState *a0, saveDataIO2MenuItem *a1);
 s64 appSaveMenuCalcCursorMove(appSaveMenuNavState *a0, appSaveMenuNavItem *a1, s32 a2, s32 a3);
@@ -942,7 +946,7 @@ s64 appSaveMenuDrawSlotSprite(appSaveMenuSpriteState *a0, appSaveMenuSpriteItem 
 s64 appSaveMenuInitSlotFlags(appSaveMenuSlotState *a0, u32 *a1, char a2);
 f32 appSaveMenuDrawSpriteRing(appSaveMenuSpriteState *a0, appSaveMenuSpriteItem *a1, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7);
 void appSaveDataUiDrawSlotQuads(s64 a0, appSaveUiDrawCtx *a1);
-void appSaveUiDrawKeyHelpChildren(s64 a1, fldSpdPlayerDone *a1_);
+void appSaveUiDrawKeyHelpChildren(s64 a1, fldSpdPlayerDone *a2);
 void appSaveDataUiDrawSlotQuadsLate(s64 a0, appSaveUiDrawCtx *a1);
 void evtHelpTextInit(void);
 s64 evtSystemSaveDataTaskStart(void);
@@ -954,8 +958,8 @@ s64 evtAutoSaveStartChecked(void);
 gfdTaskHandle *appSystemSaveDataReadStart(void);
 gfdTaskHandle *appSystemSaveDataWriteStart(void);
 void appDrawDialSetup(char a1);
-s64 appKeysGetResultState(appKeysDialog *a0);
-s64 appMemoryCardGetWorkSize(void);
+s32 appKeysGetResultState(appKeysDialog *a0);
+s32 appMemoryCardGetWorkSize(void);
 s64 appSaveDataCreateSystemBuffer(u32 *a1);
 s64 appSaveDataLoadSystemBuffer(u32 *a1);
 #ifdef __cplusplus

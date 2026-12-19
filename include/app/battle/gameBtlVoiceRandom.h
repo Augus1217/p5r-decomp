@@ -10,10 +10,10 @@ class gameBtlVoiceRandom : public btlMsgDispatcher
 public:
     virtual void OnFinish();
     ~gameBtlVoiceRandom();
-    void PlayStartVoice(long a0, btl::Package *a3);
+    void PlayStartVoice(s64 a0, btl::Package *a3);
     void PlayReadyVoice(btl::Package *a0);
-    void PlayDamageVoice(btl::Package *a0, short a3);
-    s64 PlayDamageVoiceFlag(long a0, long a1, char a2);
+    void PlayDamageVoice(btl::Package *a0, s16 a3);
+    s64 PlayDamageVoiceFlag(s64 a0, s64 a1, char a2);
     void PlayWeakVoice(btl::Package *a0);
     virtual void OnIdle();
     virtual void OnReset();

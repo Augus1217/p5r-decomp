@@ -6,9 +6,11 @@
 /// Size 0x48.
 typedef struct appDeviceAppPack_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u8 unk0[2]; ///< 0x0
+    s16 playTime; ///< 0x2
     s16 level; ///< 0x4
-    u8 unk6[6]; ///< 0x6
+    u8 unk6[2]; ///< 0x6
+    s32 playInfo; ///< 0x8
     s8 day; ///< 0xC
     s8 difficulty; ///< 0xD
     s8 month; ///< 0xE
@@ -19,15 +21,17 @@ typedef struct appDeviceAppPack_tag
     s64 nameD; ///< 0x28
     s64 nameE; ///< 0x30
     s64 nameF; ///< 0x38
-    u8 unk40[1]; ///< 0x40
+    u8 place; ///< 0x40
     s8 status; ///< 0x41
     s16 dataSize; ///< 0x42
     u8 pad_44[4]; ///< 0x44
 } appDeviceAppPack;
 SIZE_ASSERT(appDeviceAppPack, 72);
 OFFSET_ASSERT(appDeviceAppPack, unk0, 0);
+OFFSET_ASSERT(appDeviceAppPack, playTime, 2);
 OFFSET_ASSERT(appDeviceAppPack, level, 4);
 OFFSET_ASSERT(appDeviceAppPack, unk6, 6);
+OFFSET_ASSERT(appDeviceAppPack, playInfo, 8);
 OFFSET_ASSERT(appDeviceAppPack, day, 12);
 OFFSET_ASSERT(appDeviceAppPack, difficulty, 13);
 OFFSET_ASSERT(appDeviceAppPack, month, 14);
@@ -38,7 +42,7 @@ OFFSET_ASSERT(appDeviceAppPack, nameC, 32);
 OFFSET_ASSERT(appDeviceAppPack, nameD, 40);
 OFFSET_ASSERT(appDeviceAppPack, nameE, 48);
 OFFSET_ASSERT(appDeviceAppPack, nameF, 56);
-OFFSET_ASSERT(appDeviceAppPack, unk40, 64);
+OFFSET_ASSERT(appDeviceAppPack, place, 64);
 OFFSET_ASSERT(appDeviceAppPack, status, 65);
 OFFSET_ASSERT(appDeviceAppPack, dataSize, 66);
 
@@ -170,7 +174,8 @@ OFFSET_ASSERT(appStorageSlotLoadTask, pWork, 72);
 /// Size 0x20.
 typedef struct appStorageSlotLoadWork_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
     s32 state; ///< 0x4
     s32 entryIdx; ///< 0x8
     u8 unkc[4]; ///< 0xC
@@ -178,7 +183,8 @@ typedef struct appStorageSlotLoadWork_tag
     appStorageSlotLoadEntry *pEntry; ///< 0x18
 } appStorageSlotLoadWork;
 SIZE_ASSERT(appStorageSlotLoadWork, 32);
-OFFSET_ASSERT(appStorageSlotLoadWork, unk0, 0);
+OFFSET_ASSERT(appStorageSlotLoadWork, flags, 0);
+OFFSET_ASSERT(appStorageSlotLoadWork, unk1, 1);
 OFFSET_ASSERT(appStorageSlotLoadWork, state, 4);
 OFFSET_ASSERT(appStorageSlotLoadWork, entryIdx, 8);
 OFFSET_ASSERT(appStorageSlotLoadWork, unkc, 12);
@@ -228,7 +234,8 @@ OFFSET_ASSERT(appStorageSlotSaveTask, pWork, 72);
 /// Size 0x20.
 typedef struct appStorageSlotSaveWork_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
     s32 state; ///< 0x4
     s32 entryIdx; ///< 0x8
     u8 unkc[4]; ///< 0xC
@@ -236,7 +243,8 @@ typedef struct appStorageSlotSaveWork_tag
     appStorageSlotSaveEntry *pEntry; ///< 0x18
 } appStorageSlotSaveWork;
 SIZE_ASSERT(appStorageSlotSaveWork, 32);
-OFFSET_ASSERT(appStorageSlotSaveWork, unk0, 0);
+OFFSET_ASSERT(appStorageSlotSaveWork, flags, 0);
+OFFSET_ASSERT(appStorageSlotSaveWork, unk1, 1);
 OFFSET_ASSERT(appStorageSlotSaveWork, state, 4);
 OFFSET_ASSERT(appStorageSlotSaveWork, entryIdx, 8);
 OFFSET_ASSERT(appStorageSlotSaveWork, unkc, 12);
@@ -325,8 +333,8 @@ extern "C" {
 s64 appStorageDeviceCreate(s64 a1);
 appStorageDeviceGetUserData_ret_t *appStorageDeviceGetUserData(appStorageDevice_s *pDevice);
 s64 appStorageDataGetPtr(appStorageData *a0);
-s64 appStorageDataGetSize(appStorageData *a0);
-s64 appStorageTaskGetState(u32 *a1);
+s32 appStorageDataGetSize(appStorageData *a0);
+s32 appStorageTaskGetState(u32 *a1);
 s64 appStorageTaskGetData(s64 a1);
 void appStorageTaskSetData(appStorageTaskResult *result, s64 pBuffer, s32 size);
 s64 appStorageTaskSetResult(s64 result, s32 a1);
@@ -336,27 +344,27 @@ void appStorageStartup(s32 type);
 s32 appStorageStartupSync(void);
 void appStorageShutdown(s32 type);
 s32 appStorageShutdownSync(void);
-s64 appStorageSlotCreateEx(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 appStorageSlotCreateEx(s64 a1, s64 a2, s64 a3, s64 a4);
 appStorageSlotHandle_s *appStorageSlotCreate(u64 a0, u64 a1);
 void appStorageSlotRelease(appStorageSlotHandle_s *hSlot);
-s64 appStorageSlotSync(appStorageSlotHandle_s *a0);
+s32 appStorageSlotSync(appStorageSlotHandle_s *a0);
 gfdTask *appStorageSlotCancel(appStorageSlotHandle_s *a0);
-s64 appStorageSlotCheckReady(appStorageSlotHandle_s *a0, u64 a1);
+s32 appStorageSlotCheckReady(appStorageSlotHandle_s *a0, u64 a1);
 sub_8AB2F0_ret_t *appStorageSlotGetPtr(appStorageSlotHandle_s *a0, u64 a1);
-s64 appStorageSlotGetNo(appStorageSlotHandle_s *a0, u64 a1);
-s64 appStorageSlotGetSlotNum(appStorageSlotHandle_s *a0);
+s32 appStorageSlotGetNo(appStorageSlotHandle_s *a0, u64 a1);
+s32 appStorageSlotGetSlotNum(appStorageSlotHandle_s *a0);
 gfdTask *appStorageWrite(u32 formatID, u16 slotNo);
 s64 appStorageWriteCalc(gfdTask *id, long double time);
 s64 appStorageFreeWorkData(gfdTask *a0);
-s64 appStorageWriteSync(appStorageWriteTaskParam *a0);
+s32 appStorageWriteSync(appStorageWriteTaskParam *a0);
 void appStorageWriteEnd(appStorageWriteTaskParam *a0);
 gfdTask *appStorageRead(u32 formatID, u16 slotNo);
 s64 appStorageReadCalc(gfdTask *id, f32 time);
 void appStorageReadRelease(gfdTask *id);
-s64 appStorageReadSync(appResrcFieldTexTask *a0);
+s32 appStorageReadSync(appResrcFieldTexTask *a0);
 s64 appStorageReadExtract(appResrcFieldTexTask *a0);
 void appStorageReadEnd(appResrcFieldTexTask *a0);
-s64 appStorageListWorkRelease(s32 a1, ilist_s *a1_);
+s64 appStorageListWorkRelease(s32 a1, ilist_s *a2);
 s64 appStorageMountCalc(gfdTask *a1);
 s64 appFreeWorkDataA(gfdTask *a0);
 s64 appStorageStartupCalc(gfdTask *a1);
@@ -367,14 +375,14 @@ s64 appStorageSlotSaveCalc(appStorageSlotSaveTask *a0);
 void appStorageSlotEraseRelease(appStorageSlotEraseReleaseTask *a0);
 s64 appStorageSlotEraseCalc(appStorageSlotEraseTask *a0);
 void appFreeBuffer48(appFreeBufferTask *a0);
-s64 appSaveDataCreateBufferEx(s64 a1, u32 *a1_);
-s64 appSaveDataParseBufferAndRefresh(s64 a1, s64 a1_, s64 a3);
-s64 appSaveDataCreateSystemBufferEx(s64 a1, u32 *a1_);
-s64 gameBufferReleaseFromPayload(s64 a1, s64 a1_, s64 a3);
+s64 appSaveDataCreateBufferEx(s64 a1, u32 *a2);
+s64 appSaveDataParseBufferAndRefresh(s64 a1, s64 a2, s64 a3);
+s64 appSaveDataCreateSystemBufferEx(s64 a1, u32 *a2);
+s64 gameBufferReleaseFromPayload(s64 a1, s64 a2, s64 a3);
 s64 pack_global_save_data(datSaveHeader *a0);
 s64 appSaveDataPackGlobal(void);
 s64 saveDataCreatePack(u32 a0, s32 a1, appDeviceAppPack *a2);
-s64 appTaskGetInterface(s64 a1, s64 a1_, s64 a3);
+s64 appTaskGetInterface(s64 a1, s64 a2, s64 a3);
 void memcardInitialize(void);
 s64 appStorageTaskProcSystem(appStorageTask *a0);
 s64 appStorageTaskProcSave(appStorageTask *a0);

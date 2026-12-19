@@ -52,12 +52,16 @@ OFFSET_ASSERT(bulletBasisRows, unk3c, 60);
 /// Size 0x1C8.
 typedef struct bulletContextSlot_tag
 {
-    u8 unk0[440]; ///< 0x0
+    u8 unk0[144]; ///< 0x0
+    u8 contextBuf[20]; ///< 0x90
+    u8 unka4[276]; ///< 0xA4
     s64 pCache; ///< 0x1B8
     s64 pPoints; ///< 0x1C0
 } bulletContextSlot;
 SIZE_ASSERT(bulletContextSlot, 456);
 OFFSET_ASSERT(bulletContextSlot, unk0, 0);
+OFFSET_ASSERT(bulletContextSlot, contextBuf, 144);
+OFFSET_ASSERT(bulletContextSlot, unka4, 164);
 OFFSET_ASSERT(bulletContextSlot, pCache, 440);
 OFFSET_ASSERT(bulletContextSlot, pPoints, 448);
 
@@ -144,11 +148,11 @@ OFFSET_ASSERT(bulletPenPointOut, penPoint, 8);
 /// Size 0x10.
 typedef struct bulletSnapshotTail_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s64 snapshotData; ///< 0x0
     s64 tailData; ///< 0x8
 } bulletSnapshotTail;
 SIZE_ASSERT(bulletSnapshotTail, 16);
-OFFSET_ASSERT(bulletSnapshotTail, unk0, 0);
+OFFSET_ASSERT(bulletSnapshotTail, snapshotData, 0);
 OFFSET_ASSERT(bulletSnapshotTail, tailData, 8);
 
 /// Size 0x90.
@@ -210,13 +214,15 @@ OFFSET_ASSERT(bulletVectorOut, unkc, 12);
 /// Size 0x1C8.
 typedef struct gameBulletIndexStack_tag
 {
-    u8 unk0[440]; ///< 0x0
+    u8 unk0[408]; ///< 0x0
+    s64 indices[4]; ///< 0x198
     s32 top; ///< 0x1B8
     u8 unk1bc[4]; ///< 0x1BC
     s64 pData; ///< 0x1C0
 } gameBulletIndexStack;
 SIZE_ASSERT(gameBulletIndexStack, 456);
 OFFSET_ASSERT(gameBulletIndexStack, unk0, 0);
+OFFSET_ASSERT(gameBulletIndexStack, indices, 408);
 OFFSET_ASSERT(gameBulletIndexStack, top, 440);
 OFFSET_ASSERT(gameBulletIndexStack, unk1bc, 444);
 OFFSET_ASSERT(gameBulletIndexStack, pData, 448);
@@ -251,7 +257,8 @@ typedef struct gameBulletNode_tag
     f32 posZ; ///< 0x8
     u8 unkc[4]; ///< 0xC
     f32 dist; ///< 0x10
-    u8 unk14[52]; ///< 0x14
+    u8 unk14[4]; ///< 0x14
+    gameBulletPoint *pPoints[6]; ///< 0x18
     s64 pPrev; ///< 0x48
     s64 pNext; ///< 0x50
     u8 unk58[3]; ///< 0x58
@@ -265,6 +272,7 @@ OFFSET_ASSERT(gameBulletNode, posZ, 8);
 OFFSET_ASSERT(gameBulletNode, unkc, 12);
 OFFSET_ASSERT(gameBulletNode, dist, 16);
 OFFSET_ASSERT(gameBulletNode, unk14, 20);
+OFFSET_ASSERT(gameBulletNode, pPoints, 24);
 OFFSET_ASSERT(gameBulletNode, pPrev, 72);
 OFFSET_ASSERT(gameBulletNode, pNext, 80);
 OFFSET_ASSERT(gameBulletNode, unk58, 88);
@@ -392,15 +400,15 @@ OFFSET_ASSERT(needleInputLayoutParams, pData, 32);
 OFFSET_ASSERT(needleInputLayoutParams, unk24, 36);
 
 extern "C" {
-s64 bulletGjkEpaSupportSolve(s64 ctx, bulletBasisRows *shapeA, s64 unused1, bulletBasisRows *shapeB, u64 *solver, s64 out);
-s64 bulletSimplexSolve(s64 work, bulletStateSnapshot *snapshot, bulletSnapshotTail *tail);
-s64 bulletGjkEpaPenDepthSolve(s64 ctx, bulletBasisRows *shapeA, s64 unused1, bulletBasisRows *shapeB, gameVec3Ref *dir, s64 out, char flag);
-s64 bulletContextSlotSolve(s32 *result, bulletContextSlot *slot, gameVec3Ref *dir);
+s32 bulletGjkEpaSupportSolve(s64 ctx, bulletBasisRows *shapeA, s64 unused1, bulletBasisRows *shapeB, u64 *solver, s64 out);
+s32 bulletSimplexSolve(s64 work, bulletStateSnapshot *snapshot, bulletSnapshotTail *tail);
+s32 bulletGjkEpaPenDepthSolve(s64 ctx, bulletBasisRows *shapeA, s64 unused1, bulletBasisRows *shapeB, gameVec3Ref *dir, s64 out, char flag);
+s32 bulletContextSlotSolve(s32 *result, bulletContextSlot *slot, gameVec3Ref *dir);
 long double bulletTriangleClosestPoint(gameVec3Ref *a, gameVec3Ref *b, gameVec3Ref *c, bulletVectorOut *out, u32 *face, long double point, long double dist);
 long double bulletTetrahedronClosestPoint(gameVec3Ref *p0, gameVec3Ref *p1, gameVec3Ref *p2, gameVec3Ref *p3, bulletIndexVector *weights, u32 *face, long double point, long double dist);
 f32 bulletHullPlaneSupport(bulletHullState *hull, gameVec3Ref *dir, bulletHullPlane *plane);
 long double bulletHullSupportValue(gameBulletStepState *state, gameVec3Ref *dir);
-s64 bulletIndexStackTraverse(gameBulletIndexStack *stack);
+s32 bulletIndexStackTraverse(gameBulletIndexStack *stack);
 s64 bulletNodePoolActivate(gameBulletNodePool *pool, gameBulletPoint *p0, gameBulletPoint *p1, gameBulletPoint *p2, char keepNegative);
-s64 bulletPairPoolCollide(gameBulletPairPool *pool, s64 pairId, gameBulletPoint *a, gameBulletNode *node, u32 index, needleInputLayoutParams *out);
+s32 bulletPairPoolCollide(gameBulletPairPool *pool, s64 pairId, gameBulletPoint *a, gameBulletNode *node, u32 index, needleInputLayoutParams *out);
 }

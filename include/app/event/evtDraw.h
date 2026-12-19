@@ -57,7 +57,7 @@ typedef struct evtDialDraw_tag
     f32 fade; ///< 0x7C
     f32 fadeFrom; ///< 0x80
     f32 fadeTo; ///< 0x84
-    u8 unk88[40]; ///< 0x88
+    f32 slotValues[10]; ///< 0x88
     s32 slotIdx; ///< 0xB0
     u8 active; ///< 0xB4
     u8 unkb5[3]; ///< 0xB5
@@ -99,7 +99,7 @@ OFFSET_ASSERT(evtDialDraw, unk74, 116);
 OFFSET_ASSERT(evtDialDraw, fade, 124);
 OFFSET_ASSERT(evtDialDraw, fadeFrom, 128);
 OFFSET_ASSERT(evtDialDraw, fadeTo, 132);
-OFFSET_ASSERT(evtDialDraw, unk88, 136);
+OFFSET_ASSERT(evtDialDraw, slotValues, 136);
 OFFSET_ASSERT(evtDialDraw, slotIdx, 176);
 OFFSET_ASSERT(evtDialDraw, active, 180);
 OFFSET_ASSERT(evtDialDraw, unkb5, 181);
@@ -199,7 +199,7 @@ extern "C" {
 s64 evtReadIconStart(void);
 s64 evtReadIconUpdate(gfdTask *a0);
 s64 gameFreeWorkDataA(gfdTask *a0);
-s64 evtDrawDialUpdate(gfdTask *a1, f32 a1_);
+s64 evtDrawDialUpdate(gfdTask *a1, f32 a2);
 s64 evtFreeWorkDataA(gfdTask *a0);
 void evtDialArgRandomize(evtDialRandomLayout *a0);
 gfdTask *evtDrawDialRefresh(void);

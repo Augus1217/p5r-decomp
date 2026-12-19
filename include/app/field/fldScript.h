@@ -159,7 +159,7 @@ OFFSET_ASSERT(fldScriptUnits, pResUnitY, 61120);
 extern "C" {
 #endif
 gfdTask *fldScriptStart(s32 priority, void *pData, u32 size, s32 no);
-s64 fldScriptPollEnd(fldScriptManagerWork *a0);
+s32 fldScriptPollEnd(fldScriptManagerWork *a0);
 void fldScriptDeceaseScrStart(void);
 s64 taskKillDelayedUpdate(gfdTask *id, f32 deltaTime);
 void fldScriptGetIniFileName(char *pFileName, s32 major, s32 minor);
@@ -684,7 +684,7 @@ s64 fldScript_FLD_ROADMAP_UPDATE(void);
 s32 fldScript_FLD_CAMERA_LOCK_INTERP(void);
 s32 fldScript_FLD_CAMERA_LOCK_SYNC_INTERP(void);
 s32 fldScript_FLD_EFFECT_START(void);
-s64 fldScriptGetFirstMissingTask(fldMainWork_t *a0);
+s32 fldScriptGetFirstMissingTask(fldMainWork_t *a0);
 s32 fldScript_FLD_EFFECT_BANK_LOAD(void);
 s32 fldScript_FLD_EFFECT_BANK_SYNC(void);
 s32 fldScript_FLD_EFFECT_BANK_FREE(void);

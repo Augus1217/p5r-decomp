@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void *criAfxReverb_GetDescriptor(void);
 const char *criAfxReverb_GetName(void);
-s64 criAfxReverb_CalcWorkSize(u32 *config);
+s32 criAfxReverb_CalcWorkSize(u32 *config);
 s64 criAfx_NextPrime(u32 sampleCount, f32 scale);
 u64 criAfxReverb_Create(s64 config, s64 work, s32 maxWorkSize);
 void criAfxReverb_UpdateParameter(s64 reverb);

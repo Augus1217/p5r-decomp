@@ -198,7 +198,7 @@ struct evtCtrlWork_s
     s64 pCamera; ///< 0x8
     s64 pFile; ///< 0x10
     s64 pList; ///< 0x18
-    u8 unk20[4]; ///< 0x20
+    s32 flags; ///< 0x20
     f32 timeOffset; ///< 0x24
     s32 curFrame; ///< 0x28
     s32 prevFrame; ///< 0x2C
@@ -217,7 +217,7 @@ OFFSET_ASSERT(evtCtrlWork_s, pSelf, 0);
 OFFSET_ASSERT(evtCtrlWork_s, pCamera, 8);
 OFFSET_ASSERT(evtCtrlWork_s, pFile, 16);
 OFFSET_ASSERT(evtCtrlWork_s, pList, 24);
-OFFSET_ASSERT(evtCtrlWork_s, unk20, 32);
+OFFSET_ASSERT(evtCtrlWork_s, flags, 32);
 OFFSET_ASSERT(evtCtrlWork_s, timeOffset, 36);
 OFFSET_ASSERT(evtCtrlWork_s, curFrame, 40);
 OFFSET_ASSERT(evtCtrlWork_s, prevFrame, 44);
@@ -244,22 +244,22 @@ char evtCtrlResetEvent(evtCtrlWork_s *a_hCtrl);
 s32 evtCtrlUpdateEvent(s32 *a_pFrame, evtCtrlWork_s *a_hCtrl);
 s32 evtCtrlUpdateEventCore(s32 *a_pFrame, evtCtrlWork_s *a_hCtrl);
 void evtCtrlUpdateObject(evtCtrlWork_s *a_hCtrl);
-s64 evtCtrlUpdateEventFrame(u32 *a1, evtCtrlFrameRequest *a1_, s32 TotalFrame);
+s64 evtCtrlUpdateEventFrame(u32 *a1, evtCtrlFrameRequest *a2, s32 TotalFrame);
 utlListNodeWork_s *evtCtrlRenderEvent(utlListNodeWork_s *result);
 f32 evtCtrlGetTimeScale(void);
-s64 evtCtrlUpdateValidRequest(s64 a1, evtCtrlValidateArg *a1_, s64 a3);
+s64 evtCtrlUpdateValidRequest(s64 a1, evtCtrlValidateArg *a2, s64 a3);
 evtCtrlLocalData *evtCtrlGetLocalData(evtCtrlCommand *a0);
-s64 evtCtrlHasChapterSkip(evtCtrlChapter *pChapter);
+s32 evtCtrlHasChapterSkip(evtCtrlChapter *pChapter);
 utlListNodeWork_s *evtCtrlGetNextChapterFrame(s32 *a0, evtCtrlChapter *a1);
 utlListNodeWork_s *evtCtrlRequestChapterSkip(u32 *a0, evtCtrlChapterRef *a1);
-s64 evtCtrlIsChapterSkipped(evtCtrlCommandRef *a0);
+s32 evtCtrlIsChapterSkipped(evtCtrlCommandRef *a0);
 void evtCtrlSetMessageWait(evtCtrlMessage *a0, char a1, s32 a2);
 void evtCtrlUpdateCommand(evtCtrlWork_s *a_hCtrl, u32 a_TargetCommandType);
 void evtCtrlSetLocalHold(evtCtrlEventRef *a0);
 void evtCtrlSetMoviePause(evtCtrlCommand *a0, char a1, char a2);
 void evtCtrlUpdateMessageCommand(evtCtrlMessage *a0, char a1);
 s64 evtCtrlGetMovieMov308PlayerId(evtCtrlMovieAssetArg *a0);
-u16 *evtMiscSearchFadeInfo(u16 a1, u16 a1_);
+u16 *evtMiscSearchFadeInfo(u16 a1, u16 a2);
 #ifdef __cplusplus
 }
 #endif

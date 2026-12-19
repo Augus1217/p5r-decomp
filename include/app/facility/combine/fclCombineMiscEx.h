@@ -9,7 +9,8 @@ struct _fclCmbSearchWork_t
 {
     u8 unk0[52]; ///< 0x0
     s16 flags; ///< 0x34
-    u8 unk36[51917]; ///< 0x36
+    u8 unk36[25982]; ///< 0x36
+    u8 spreadRules[25935]; ///< 0x65B4
     u8 searchState; ///< 0xCB03
     u8 unkcb04[8]; ///< 0xCB04
     s16 spreadIdA; ///< 0xCB0C
@@ -20,6 +21,7 @@ SIZE_ASSERT(_fclCmbSearchWork_t, 51992);
 OFFSET_ASSERT(_fclCmbSearchWork_t, unk0, 0);
 OFFSET_ASSERT(_fclCmbSearchWork_t, flags, 52);
 OFFSET_ASSERT(_fclCmbSearchWork_t, unk36, 54);
+OFFSET_ASSERT(_fclCmbSearchWork_t, spreadRules, 26036);
 OFFSET_ASSERT(_fclCmbSearchWork_t, searchState, 51971);
 OFFSET_ASSERT(_fclCmbSearchWork_t, unkcb04, 51972);
 OFFSET_ASSERT(_fclCmbSearchWork_t, spreadIdA, 51980);
@@ -99,12 +101,14 @@ OFFSET_ASSERT(_fclSearchQuery_t, skillID, 10);
 /// Size 0x188.
 typedef struct fclCmbCombineInfo_tag
 {
-    u8 unk0[388]; ///< 0x0
+    u16 skillEntryFlags; ///< 0x0
+    u8 unk2[386]; ///< 0x2
     u8 state; ///< 0x184
     u8 unk185[3]; ///< 0x185
 } fclCmbCombineInfo;
 SIZE_ASSERT(fclCmbCombineInfo, 392);
-OFFSET_ASSERT(fclCmbCombineInfo, unk0, 0);
+OFFSET_ASSERT(fclCmbCombineInfo, skillEntryFlags, 0);
+OFFSET_ASSERT(fclCmbCombineInfo, unk2, 2);
 OFFSET_ASSERT(fclCmbCombineInfo, state, 388);
 OFFSET_ASSERT(fclCmbCombineInfo, unk185, 389);
 
@@ -198,6 +202,22 @@ OFFSET_ASSERT(fclSkillEntryBuffer, sortKey, 0);
 OFFSET_ASSERT(fclSkillEntryBuffer, skillId, 4);
 OFFSET_ASSERT(fclSkillEntryBuffer, sortSub, 6);
 
+/// Size 0x10.
+typedef struct fclSkillEntryInsertSrc_tag
+{
+    u8 unk0[6]; ///< 0x0
+    s16 cursor; ///< 0x6
+    s16 rank; ///< 0x8
+    s16 group; ///< 0xA
+    u8 unkc[4]; ///< 0xC
+} fclSkillEntryInsertSrc;
+SIZE_ASSERT(fclSkillEntryInsertSrc, 16);
+OFFSET_ASSERT(fclSkillEntryInsertSrc, unk0, 0);
+OFFSET_ASSERT(fclSkillEntryInsertSrc, cursor, 6);
+OFFSET_ASSERT(fclSkillEntryInsertSrc, rank, 8);
+OFFSET_ASSERT(fclSkillEntryInsertSrc, group, 10);
+OFFSET_ASSERT(fclSkillEntryInsertSrc, unkc, 12);
+
 /// Size 0x8.
 typedef struct fclSkillEntryRunHead_tag
 {
@@ -231,13 +251,15 @@ typedef struct fclSkillSuccessionList_tag
 {
     u8 unk0[4]; ///< 0x0
     s16 entryId; ///< 0x4
-    u8 unk6[72]; ///< 0x6
+    fclSkillEntryInsertSrc insertSrc; ///< 0x6
+    u8 unk16[56]; ///< 0x16
     s16 unk4e; ///< 0x4E
 } fclSkillSuccessionList;
 SIZE_ASSERT(fclSkillSuccessionList, 80);
 OFFSET_ASSERT(fclSkillSuccessionList, unk0, 0);
 OFFSET_ASSERT(fclSkillSuccessionList, entryId, 4);
-OFFSET_ASSERT(fclSkillSuccessionList, unk6, 6);
+OFFSET_ASSERT(fclSkillSuccessionList, insertSrc, 6);
+OFFSET_ASSERT(fclSkillSuccessionList, unk16, 22);
 OFFSET_ASSERT(fclSkillSuccessionList, unk4e, 78);
 
 #ifdef __cplusplus
@@ -259,16 +281,16 @@ s32 fclCmbMisc_GetRaceIDTable(void **pArray, u8 raceID);
 void fclCmbMisc_CreatePsSkillData(_fclPsSkillData_t *pData, datPersonaWork *pPsResult, void **pPsList, s32 num);
 void fclCmbMisc_ReleasePsSkillData(_fclPsSkillData_t *pData);
 s64 fclCmbMiscGetArgFlag(fclCmbCombineInfo *a0);
-u32 fclCmbMiscGetPsSkillEntryFlag(u16 *a1, datPersonaWork *a1_);
+u32 fclCmbMiscGetPsSkillEntryFlag(u16 *a1, datPersonaWork *a2);
 bool fclCmbMiscCheckPsSkillSuccession(fclCmbSkillInfo *a0);
-s64 fclCmbMiscFindItemByBattleData(s64 a1);
+s32 fclCmbMiscFindItemByBattleData(s64 a1);
 char fclCmbMisc_RegisterSkcBook(s16 itemID);
-s16 *fclCmbMiscCreateSkillSuccessionList(fclCmbMiscSkillSuccessionEntry *a1, datPersonaWork *a1_, void **a3, s32 a4);
+s16 *fclCmbMiscCreateSkillSuccessionList(fclCmbMiscSkillSuccessionEntry *a1, datPersonaWork *a2, void **a3, s32 a4);
 s64 fclCmbMiscResetResult(s64 a1);
 bool fclCmbMiscHasEntries(fclCmbMiscEntries *a0);
 void fclCmbMisc_SetSkcBookHandle(_fclSkcBookWork_t *pHandle);
 void fclCmbMisc_InitSkcBook(void);
-s64 fclCmbMiscBookGetStatus(s64 a1);
+s32 fclCmbMiscBookGetStatus(s64 a1);
 s32 fclCmbMisc_CopyBookData(datPersonaWork *pPsWork, s16 psID);
 u32 fclCmbMisc_GetBookDrawOut(datPersonaWork *pPsWork);
 s32 fclCmbMisc_CreateSourceList(void *pPsList);
@@ -278,7 +300,7 @@ void fclCmbMiscSymMerge(char *a0, char *a1, char *a2, s64 a3, s64 a4, s64 a5, fc
 void fclSkillEntrySortRange(fclSkillSuccessionList *a0, void *a1, s64 a2, s64 a3, void *a4, s64 a5);
 void fclSkillEntrySortCopy(fclSkillSuccessionList *a0, void *a1, s64 a2, s64 a3, fclSkillEntryTemp *a4);
 s16 *fclSkillEntryMergeInplace(s16 *a0, fclSkillEntryRunHead *a1, s16 *a2, s64 a3, s64 a4, s64 a5, fclSkillEntryBuffer *a6, s64 a7);
-s64 fclCmbMiscTableLoad(void *a1, s64 a1_);
+s64 fclCmbMiscTableLoad(void *a1, s64 a2);
 s64 fclGetTypeEntry(s64 a1);
 #ifdef __cplusplus
 }

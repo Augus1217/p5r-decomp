@@ -69,13 +69,15 @@ typedef struct fldCrowdUnitPartList_tag
     s8 partId; ///< 0x0
     u8 unk1[15]; ///< 0x1
     u8 isEnabled; ///< 0x10
-    u8 unk11[7]; ///< 0x11
+    u8 unk11[3]; ///< 0x11
+    u32 partState; ///< 0x14
 } fldCrowdUnitPartList;
 SIZE_ASSERT(fldCrowdUnitPartList, 24);
 OFFSET_ASSERT(fldCrowdUnitPartList, partId, 0);
 OFFSET_ASSERT(fldCrowdUnitPartList, unk1, 1);
 OFFSET_ASSERT(fldCrowdUnitPartList, isEnabled, 16);
 OFFSET_ASSERT(fldCrowdUnitPartList, unk11, 17);
+OFFSET_ASSERT(fldCrowdUnitPartList, partState, 20);
 
 /// Size 0x20.
 typedef struct fldCrowdUnitPartPos_tag
@@ -98,22 +100,22 @@ s64 appResrcSysGetWork(void);
 void appKeyHelpWorkInit(appKeyHelpWork_t *a0);
 void appStubNopArg(s64 a0);
 void appBoolSet(u8 *a0, char a1);
-s64 appBoolGet(u8 *a1);
+s32 appBoolGet(u8 *a1);
 void appKeyHelpSetEnable(appKeyHelpWork_t *a0, char a1);
-s64 appResrcSysGetBindFlag(void);
-s64 appResrcSysGetCheckFlag(void);
-s64 appResrcSysGetMovieFlag(void);
-s64 appResrcSysGetVoiceLanguage(void);
-s64 appResrcSysGetBlockValue(void);
+s32 appResrcSysGetBindFlag(void);
+s32 appResrcSysGetCheckFlag(void);
+s32 appResrcSysGetMovieFlag(void);
+s32 appResrcSysGetVoiceLanguage(void);
+s32 appResrcSysGetBlockValue(void);
 void appKeyHelpSetActive(appKeyHelpWork_t *a0, char a1);
-s64 fldResrcGetUnk10(fldCrowdUnitPartList *a0);
+s32 fldResrcGetUnk10(fldCrowdUnitPartList *a0);
 void appParamSet(appKeyHelpWork_t *a0, s32 a1, f32 a2, f32 a3);
 void fldResrcGetCoord(fldCrowdUnitPartPos *a0, u32 *a1, u32 *a2, u32 *a3);
-s64 appResrcIsLoading(void);
+s32 appResrcIsLoading(void);
 void evtArg0SetWaitFlag(evtSaveTaskWaitFlag *a0, char a1);
-s64 appResrcIsFlagAOn(void);
+s32 appResrcIsFlagAOn(void);
 void evtArg0SetDoneFlag(evtSaveTaskDoneFlag *a0, char a1);
-s64 appResrcIsFlagBOn(void);
+s32 appResrcIsFlagBOn(void);
 #ifdef __cplusplus
 }
 #endif

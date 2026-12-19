@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2.h"
+#include "app/battle/btlAction_2_types.h"
 
 /// Size 0x11.
 typedef struct fldDngSlotFlag_tag
@@ -580,7 +580,7 @@ typedef struct fldScrPasscodeTask_tag
     u8 unk0[8]; ///< 0x0
     fldScrPasscodeHeap *pHeap; ///< 0x8
     s64 pRefObj; ///< 0x10
-    u8 unk18[96]; ///< 0x18
+    utlRefCounted2 *refObjs[12]; ///< 0x18
     fldScrPasscodeKeyCancel *pKeyCancel; ///< 0x78
     fldScrPasscodeKeyDecide *pKeyDecide; ///< 0x80
     u8 isDone; ///< 0x88
@@ -590,7 +590,7 @@ SIZE_ASSERT(fldScrPasscodeTask, 144);
 OFFSET_ASSERT(fldScrPasscodeTask, unk0, 0);
 OFFSET_ASSERT(fldScrPasscodeTask, pHeap, 8);
 OFFSET_ASSERT(fldScrPasscodeTask, pRefObj, 16);
-OFFSET_ASSERT(fldScrPasscodeTask, unk18, 24);
+OFFSET_ASSERT(fldScrPasscodeTask, refObjs, 24);
 OFFSET_ASSERT(fldScrPasscodeTask, pKeyCancel, 120);
 OFFSET_ASSERT(fldScrPasscodeTask, pKeyDecide, 128);
 OFFSET_ASSERT(fldScrPasscodeTask, isDone, 136);
@@ -655,7 +655,7 @@ typedef struct fldScrPuzzleTask_tag
     s64 pRefObj; ///< 0x10
     fldScrPuzzlePanelList *pPanelList; ///< 0x18
     s64 flags; ///< 0x20
-    u8 unk28[8]; ///< 0x28
+    s64 syncState; ///< 0x28
     fldScrPuzzleAllocator *pAllocator; ///< 0x30
     fldScrKeyHelpLRot *pKeyHelpLRot; ///< 0x38
     fldScrKeyHelpRRot *pKeyHelpRRot; ///< 0x40
@@ -671,7 +671,7 @@ OFFSET_ASSERT(fldScrPuzzleTask, pHeap, 8);
 OFFSET_ASSERT(fldScrPuzzleTask, pRefObj, 16);
 OFFSET_ASSERT(fldScrPuzzleTask, pPanelList, 24);
 OFFSET_ASSERT(fldScrPuzzleTask, flags, 32);
-OFFSET_ASSERT(fldScrPuzzleTask, unk28, 40);
+OFFSET_ASSERT(fldScrPuzzleTask, syncState, 40);
 OFFSET_ASSERT(fldScrPuzzleTask, pAllocator, 48);
 OFFSET_ASSERT(fldScrPuzzleTask, pKeyHelpLRot, 56);
 OFFSET_ASSERT(fldScrPuzzleTask, pKeyHelpRRot, 64);
@@ -842,7 +842,8 @@ typedef struct fldTelop_tag
     s32 velX; ///< 0xD0
     f32 velY; ///< 0xD4
     s64 unkd4; ///< 0xD8
-    u8 unkdc[44]; ///< 0xE0
+    u8 unkdc[40]; ///< 0xE0
+    f32 fadeAlpha; ///< 0x108
     u8 pad_10c[4]; ///< 0x10C
     s64 fadeInTime; ///< 0x110
     s64 size; ///< 0x118
@@ -887,6 +888,7 @@ OFFSET_ASSERT(fldTelop, velX, 208);
 OFFSET_ASSERT(fldTelop, velY, 212);
 OFFSET_ASSERT(fldTelop, unkd4, 216);
 OFFSET_ASSERT(fldTelop, unkdc, 224);
+OFFSET_ASSERT(fldTelop, fadeAlpha, 264);
 OFFSET_ASSERT(fldTelop, fadeInTime, 272);
 OFFSET_ASSERT(fldTelop, size, 280);
 OFFSET_ASSERT(fldTelop, pivot, 288);
@@ -900,8 +902,8 @@ u32 *fldScrPuzzleSetCount(fldScrPuzzleTask *a0, s32 a1);
 u32 *fldDngWorkRelease(fldDngWork *work);
 s64 fldInputUpdateSlotsShort(fldInputSlotsShort *pInput);
 void fldInputSetAllEnable(u32 *a0, char a1);
-s64 fldScrPuzzleTaskStart(s64 a1, s64 a1_);
-s64 fldUpdate(gfdTask *a1, f32 a1_);
+s64 fldScrPuzzleTaskStart(s64 a1, s64 a2);
+s64 fldUpdate(gfdTask *a1, f32 a2);
 gfdTask *fldScrPuzzleTaskFind(void);
 s64 fldScrPuzzleParamCmd(s32 cmd, s32 arg, s32 index, s32 value, s32 *pResult);
 s64 fldObjGetTypeKey(void);
@@ -912,10 +914,10 @@ u32 *fldRefWorkRelease(fldRefWorkSlotTable *a0);
 s64 fldInputUpdatePair(fldInputPair *pInput);
 void fldInputSetPairEnable(u32 *a0, char a1);
 u32 *fldInputHandlesRelease(fldInputHandles *handles, char enable);
-s64 fldScrPasscodeTaskStart(s64 a1, s64 a1_, s64 a3);
+s64 fldScrPasscodeTaskStart(s64 a1, s64 a2, s64 a3);
 s64 fldPasscodeUpdate(gfdTask *a1);
 s64 fldPasscodeFree(gfdTask *a0);
-s64 fldScrPasscodeGetResult(void);
+s32 fldScrPasscodeGetResult(void);
 gfdTask *fldScrPasscodeSetDone(void);
 s64 fldTenkeyCtrl(s32 mode, s32 op, u32 index);
 s64 fldRefObjGetTypeKey(void);

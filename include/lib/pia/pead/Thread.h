@@ -25,7 +25,7 @@ public:
     u8 m_unk8[24]; ///< 0x8
     s64 m_lock; ///< 0x20
     s64 m_name; ///< 0x28
-    u8 m_unk30[80]; ///< 0x30
+    pead::MessageQueue m_messageQueue; ///< 0x30
     s32 m_stackSize; ///< 0x80
     u8 m_unk84[4]; ///< 0x84
     s64 m_node; ///< 0x88
@@ -38,13 +38,13 @@ public:
     u8 m_unkbc[4]; ///< 0xBC
     s64 m_pWaitObject; ///< 0xC0
     s64 m_state; ///< 0xC8
-    s64 m_pNativeThread; ///< 0xD0
+    nn::os::ThreadType *m_pNativeThread; ///< 0xD0
     s64 m_pStack; ///< 0xD8
     s64 m_pOwner; ///< 0xE0
     s32 m_priority; ///< 0xE8
     u8 m_unkec[4]; ///< 0xEC
 
-    Thread(pead::SafeStringBase<char> const&a0, pead::Heap *a1, int a2, pead::MessageQueue::BlockType a3, long a4, int a5, int a6);
+    Thread(pead::SafeStringBase<char> const&a0, pead::Heap *a1, s32 a2, pead::MessageQueue::BlockType a3, s64 a4, s32 a5, s32 a6);
     s64 ninThreadFunc_(void *a0);
     ~Thread();
     void waitDone();
@@ -52,7 +52,7 @@ public:
     void yield();
     s64 start();
     s64 getStackCheckStartAddress_() const;
-    void setPriority(int a0);
+    void setPriority(s32 a0);
     s64 getPriority() const;
     s64 setAffinity(pead::CoreIdMask const&a0);
     void CreateMainThread(pead::Heap *a0);
@@ -63,7 +63,7 @@ public:
     s64 getStackSize() const;
     s64 DispatchMessages();
     s64 calcStackUsedSizePeak() const;
-    s64 sendMessage(long a0, pead::MessageQueue::BlockType a1);
+    s64 sendMessage(s64 a0, pead::MessageQueue::BlockType a1);
     s64 recvMessage(pead::MessageQueue::BlockType a0);
     void quit(bool a0);
     void Quit(bool wait);
@@ -75,7 +75,7 @@ OFFSET_ASSERT(pead::Thread, m_vtable, 0);
 OFFSET_ASSERT(pead::Thread, m_unk8, 8);
 OFFSET_ASSERT(pead::Thread, m_lock, 32);
 OFFSET_ASSERT(pead::Thread, m_name, 40);
-OFFSET_ASSERT(pead::Thread, m_unk30, 48);
+OFFSET_ASSERT(pead::Thread, m_messageQueue, 48);
 OFFSET_ASSERT(pead::Thread, m_stackSize, 128);
 OFFSET_ASSERT(pead::Thread, m_unk84, 132);
 OFFSET_ASSERT(pead::Thread, m_node, 136);

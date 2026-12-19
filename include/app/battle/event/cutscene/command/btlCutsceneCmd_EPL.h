@@ -53,7 +53,7 @@ public:
     CutsceneCmd_EPL();
     void Load();
     char IsReady() const;
-    static s64 Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    static s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     void RemoveEPL(btl::event::CutsceneCmdPackage *a_pPackage);
     void AddEPL(btl::event::CutsceneCmdPackage *a0);
     s64 ExitFromExternal(btl::event::CutsceneCmdPackage *a0);
@@ -105,7 +105,7 @@ public:
     u8 unk60[34]; ///< 0x60
     u8 m_IsActive; ///< 0x82
     u8 unk83[29]; ///< 0x83
-    s64 m_pEffect; ///< 0xA0
+    gfw::Effect *m_pEffect; ///< 0xA0
     u8 m_IsInited; ///< 0xA8
     u8 unka9[7]; ///< 0xA9
 

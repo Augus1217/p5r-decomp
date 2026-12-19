@@ -56,7 +56,8 @@ OFFSET_ASSERT(cmpDrawAnimNum, slideBegin, 348);
 /// Size 0x170.
 typedef struct cmpDrawAnimPos_tag
 {
-    u8 unk0[72]; ///< 0x0
+    u8 unk0[68]; ///< 0x0
+    f32 animCur; ///< 0x44
     f32 animTimer; ///< 0x48
     u8 unk4c[4]; ///< 0x4C
     f32 posX; ///< 0x50
@@ -84,6 +85,7 @@ typedef struct cmpDrawAnimPos_tag
 } cmpDrawAnimPos;
 SIZE_ASSERT(cmpDrawAnimPos, 368);
 OFFSET_ASSERT(cmpDrawAnimPos, unk0, 0);
+OFFSET_ASSERT(cmpDrawAnimPos, animCur, 68);
 OFFSET_ASSERT(cmpDrawAnimPos, animTimer, 72);
 OFFSET_ASSERT(cmpDrawAnimPos, unk4c, 76);
 OFFSET_ASSERT(cmpDrawAnimPos, posX, 80);
@@ -116,7 +118,7 @@ typedef struct cmpGaugeParam_tag
     u8 unk4[32]; ///< 0x4
     s32 initVal; ///< 0x24
     s32 maxVal; ///< 0x28
-    u8 unk2c[4]; ///< 0x2C
+    f32 animTimer; ///< 0x2C
     f32 speed; ///< 0x30
     f32 curVal; ///< 0x34
     f32 rate; ///< 0x38
@@ -187,7 +189,7 @@ OFFSET_ASSERT(cmpGaugeParam, kind, 2);
 OFFSET_ASSERT(cmpGaugeParam, unk4, 4);
 OFFSET_ASSERT(cmpGaugeParam, initVal, 36);
 OFFSET_ASSERT(cmpGaugeParam, maxVal, 40);
-OFFSET_ASSERT(cmpGaugeParam, unk2c, 44);
+OFFSET_ASSERT(cmpGaugeParam, animTimer, 44);
 OFFSET_ASSERT(cmpGaugeParam, speed, 48);
 OFFSET_ASSERT(cmpGaugeParam, curVal, 52);
 OFFSET_ASSERT(cmpGaugeParam, rate, 56);
@@ -259,7 +261,7 @@ typedef struct fclMoneyPanelState_tag
     s16 itemId; ///< 0x4
     u8 unk6[26]; ///< 0x6
     s32 money; ///< 0x20
-    u8 unk24[4]; ///< 0x24
+    f32 curAnimTime; ///< 0x24
     f32 animTime; ///< 0x28
     f32 digitDraw; ///< 0x2C
     f32 unk30; ///< 0x30
@@ -314,7 +316,7 @@ OFFSET_ASSERT(fclMoneyPanelState, state, 2);
 OFFSET_ASSERT(fclMoneyPanelState, itemId, 4);
 OFFSET_ASSERT(fclMoneyPanelState, unk6, 6);
 OFFSET_ASSERT(fclMoneyPanelState, money, 32);
-OFFSET_ASSERT(fclMoneyPanelState, unk24, 36);
+OFFSET_ASSERT(fclMoneyPanelState, curAnimTime, 36);
 OFFSET_ASSERT(fclMoneyPanelState, animTime, 40);
 OFFSET_ASSERT(fclMoneyPanelState, digitDraw, 44);
 OFFSET_ASSERT(fclMoneyPanelState, unk30, 48);
@@ -365,43 +367,43 @@ OFFSET_ASSERT(fclMoneyPanelState, isEnabled, 374);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmpDrawSprGetHeight(s64 a1, s64 a1_);
+s64 cmpDrawSprGetHeight(s64 a1, s64 a2);
 void cmpMiscSpriteDraw(sprWork_s *a0, s32 a1, s32 a2, u8 a3, u8 a4, u8 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
 void j_cmpDrawScreenSprite(sprWork_s *result, s32 a1, s32 a3, u8 a4, u8 a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
 void cmpDrawSprRenderCenterBase(sprWork_s *pSprM, s32 sprNo, f32 x, f32 y, f32 depth, u8 red, u8 green, u8 blue, u8 alpha, f32 scaleX, f32 scaleY, f32 mX, f32 mY, f32 rotate);
 void cmpDrawSprRotateRenderThunk(sprWork_s *a0, s32 a1, char a2, u8 a3, u8 a4, u8 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
-void cmpSpriteDrawQuadEntry(s64 a1, s32 a1_, cmpQuadCoords *a3, s32 a4, u8 a5, u8 a6, u8 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
-void cmpSpriteDrawQuadMirrorEntry(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
-void cmpSpriteDrawIndexedEntry(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
-void cmpDrawSprBlendRender(sprWork_s *a1, s32 a1_, s32 a3, char a4, char a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
-s64 cmpMsgFontSetPos(f32 a1, f32 a1_, long double a3, s64 a4);
+void cmpSpriteDrawQuadEntry(s64 a1, s32 a2, cmpQuadCoords *a3, s32 a4, u8 a5, u8 a6, u8 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
+void cmpSpriteDrawQuadMirrorEntry(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+void cmpSpriteDrawIndexedEntry(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
+void cmpDrawSprBlendRender(sprWork_s *a1, s32 a2, s32 a3, char a4, char a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
+s64 cmpMsgFontSetPos(f32 a1, f32 a2, long double a3, s64 a4);
 s64 cmpMesRectDraw(f32 *a0, _FRQ *a1);
 s64 cmpMeasureTextEntry(s64 a1);
-s64 cmpMiscDrawString(u32 a1, char a1_, char a3, char *a4, s32 a5, u32 a6, f32 a7, f32 a8, long double a9);
+s64 cmpMiscDrawString(u32 a1, char a2, char a3, char *a4, s32 a5, u32 a6, f32 a7, f32 a8, long double a9);
 s64 cmpDrawFontDraw(u32 a0, char a1, char a2, char *a3, s32 a4, u32 a5, f32 a6, f32 a7, long double a8, f32 a9);
-s64 j_fclDrawTextSetJitter(s64 a1, s64 a1_, long double a3);
-s64 j_fclDrawFontRotated(s32 a1, char a1_, u8 a3, s64 a4, u32 a5, void *a6, f32 a7, f32 a8, long double a9, f32 a10);
+s64 j_fclDrawTextSetJitter(s64 a1, s64 a2, long double a3);
+s64 j_fclDrawFontRotated(s32 a1, char a2, u8 a3, s64 a4, u32 a5, void *a6, f32 a7, f32 a8, long double a9, f32 a10);
 _FRQ *j_itfFontDrawScaled(f32 x, f32 y, f32 z, u32 rgba, s32 style, s32 colno, s32 State, s32 id, s32 message);
-s64 cmpGetItemSpriteIdA(s64 a1);
-s64 cmpGetItemSpriteIdB(s64 a1);
-s64 cmpItemSpriteId(s64 a1);
-s64 cmpItemRowIndex(s64 a1);
-s64 cmpDrawItemSprites(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, f32 a10, f32 a11, f64 a12, f64 a13, f64 a14, f64 a15, f64 a16, f64 a17);
-void cmpDrawItemIcon(sprWork_s *a1, u32 a1_, s32 a3, u8 a4, u8 a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, long double a11, long double a12, long double a13, long double a14);
-void cmpDrawItemPair(sprWork_s *a1, u32 a1_, s32 a3, u8 a4, u8 a5, s32 a6, u8 a7, u8 a8, f32 a9, f32 a10, long double a11, long double a12, long double a13, long double a14, u8 a15);
+s32 cmpGetItemSpriteIdA(s64 a1);
+s32 cmpGetItemSpriteIdB(s64 a1);
+s32 cmpItemSpriteId(s64 a1);
+s32 cmpItemRowIndex(s64 a1);
+s64 cmpDrawItemSprites(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, f32 a10, f32 a11, f64 a12, f64 a13, f64 a14, f64 a15, f64 a16, f64 a17);
+void cmpDrawItemIcon(sprWork_s *a1, u32 a2, s32 a3, u8 a4, u8 a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, long double a11, long double a12, long double a13, long double a14);
+void cmpDrawItemPair(sprWork_s *a1, u32 a2, s32 a3, u8 a4, u8 a5, s32 a6, u8 a7, u8 a8, f32 a9, f32 a10, long double a11, long double a12, long double a13, long double a14, u8 a15);
 void cmpSpriteDraw(s32 a0, u8 a1, u8 a2, u8 a3, s16 a4, s16 a5, s16 a6, f32 a7, f32 a8, long double a9, f32 a10);
-void cmpDrawFontIcon(char a1, char a1_, char a3, char a4, s16 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
+void cmpDrawFontIcon(char a1, char a2, char a3, char a4, s16 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
 void cmpGaugeDraw(s64 a0, cmpGaugeParam *a1);
 s64 cmpMoneyDrawUpdate(gfdTask *a1);
 s64 cmpSprTaskFree(gfdTask *a0);
 void fclCmpMoneyDrawStart(s64 a1);
-s64 cmpDrawAnimPosUpdate(cmpDrawAnimPos *a0);
-s64 cmpDrawAnimNumUpdate(cmpDrawAnimNum *a0);
+s32 cmpDrawAnimPosUpdate(cmpDrawAnimPos *a0);
+s32 cmpDrawAnimNumUpdate(cmpDrawAnimNum *a0);
 gfdTask *fclCmpMoneyDrawSetNormal(u64 a0);
 s32 cmpChangeMoney(s32 delta, s32 waitForPanel, s32 kind);
 gfdTask *fclCmpMoneyDrawSetClose(void);
 gfdTask *fclMoneyPanelRequestClose(void);
-s64 fclCmpMoneyDrawIsEnded(void);
+s32 fclCmpMoneyDrawIsEnded(void);
 void fclMoneyPanelDraw(s64 a0, fclMoneyPanelState *a1);
 s64 fclMoneyPanelUpdate(gfdTask *a1);
 s64 fclMoneyPanelDestroy(gfdTask *a0);

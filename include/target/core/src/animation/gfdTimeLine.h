@@ -60,7 +60,7 @@ gfdTimeLine *gfdTimeLineClone(gfdTimeLine *pSrc, gfdItemArray *pSrcObjArray, gfd
 void gfdTimeLineSeekKey(gfdTimeLine *a0, long double a1);
 f32 gfdTimeLineGetDuration(gfdTimeLine *pTimeLine);
 s64 gfdTimeLineStreamRead(gfdStream *a0, gfdItemArray *a1);
-s64 gfdTimeLineStreamWrite(gfdStream *a0, gfdTimeLine *a1, gfdItemArray *a2);
+s32 gfdTimeLineStreamWrite(gfdStream *a0, gfdTimeLine *a1, gfdItemArray *a2);
 #ifdef __cplusplus
 }
 #endif

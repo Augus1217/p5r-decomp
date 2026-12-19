@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/_DDL_DataStorePreparePostParam.h"
+#include "lib/nex/_DDL_DataStoreReqUpdateInfo.h"
 
 namespace nn { namespace nex { 
 class JobDataStoreReceiveNewArrivedObjectsV1
@@ -35,7 +37,7 @@ public:
     u8 m_unke4[4]; ///< 0xE4
     s64 m_pName; ///< 0xE8
     s64 m_pExtraData; ///< 0xF0
-    u8 m_unkf8[192]; ///< 0xF8
+    nn::nex::ProtocolCallContext m_callContext; ///< 0xF8
     s64 m_pItemTable; ///< 0x1B8
     u8 m_isPrivate; ///< 0x1C0
     u8 m_unk1c1[7]; ///< 0x1C1
@@ -45,17 +47,19 @@ public:
     s64 m_timestamp; ///< 0x1D8
     s64 m_pBegin; ///< 0x1E0
     s64 m_pEnd; ///< 0x1E8
-    u8 m_unk1f0[136]; ///< 0x1F0
+    u8 m_unk1f0[8]; ///< 0x1F0
+    nn::nex::_DDL_DataStoreReqUpdateInfo m_reqUpdateInfo; ///< 0x1F8
+    u8 m_unk270[8]; ///< 0x270
     s64 m_pCursor; ///< 0x278
     s64 m_pCursorEnd; ///< 0x280
     u8 m_unk288[24]; ///< 0x288
     s64 m_pBuffer; ///< 0x2A0
 
     s64 Destroy();
-    nn::nex::qResult Initialize(int a0, long a1, long a2, unsigned int a3, char a4, long a5, char const*a6, unsigned long *a7, long a8, unsigned char *a9);
+    nn::nex::qResult Initialize(s32 a0, s64 a1, s64 a2, u32 a3, char a4, s64 a5, char const*a6, u64 *a7, s64 a8, u8 *a9);
     ~JobDataStoreUpdateObject();
-    nn::nex::qResult Initialize(unsigned int a0, nn::nex::DataStoreLogicServerClientInterface *a1, nn::nex::DataStorePrepareUpdateParam const&a2, unsigned int a3, bool a4, unsigned long a5, unsigned long a6, unsigned long a7, unsigned int a8, int a9, nn::nex::DataStorePostObjectEventListener *a10, unsigned long a11, unsigned char const*a12, bool a13);
-    s64 Complete(long *a0);
+    nn::nex::qResult Initialize(u32 a0, nn::nex::DataStoreLogicServerClientInterface *a1, nn::nex::DataStorePrepareUpdateParam const&a2, u32 a3, bool a4, u64 a5, u64 a6, u64 a7, u32 a8, s32 a9, nn::nex::DataStorePostObjectEventListener *a10, u64 a11, u8 const*a12, bool a13);
+    s64 Complete(s64 *a0);
 };
 } }
 SIZE_ASSERT(nn::nex::JobDataStoreUpdateObject, 680);
@@ -76,7 +80,7 @@ OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_ownerType, 224);
 OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_unke4, 228);
 OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_pName, 232);
 OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_pExtraData, 240);
-OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_unkf8, 248);
+OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_callContext, 248);
 OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_pItemTable, 440);
 OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_isPrivate, 448);
 OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_unk1c1, 449);
@@ -87,9 +91,11 @@ OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_timestamp, 472);
 OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_pBegin, 480);
 OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_pEnd, 488);
 OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_unk1f0, 496);
+OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_reqUpdateInfo, 504);
+OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_unk270, 624);
 OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_pCursor, 632);
 OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_pCursorEnd, 640);
 OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_unk288, 648);
 OFFSET_ASSERT(nn::nex::JobDataStoreUpdateObject, m_pBuffer, 672);
 
-namespace nn { namespace nex { namespace JobDataStoreReceiveNewArrivedObjectsV0 { void Complete(long *a0); } } }
+namespace nn { namespace nex { namespace JobDataStoreReceiveNewArrivedObjectsV0 { void Complete(s64 *a0); } } }

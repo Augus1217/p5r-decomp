@@ -23,12 +23,12 @@ public:
     s64 Destroy();
     void Open(char *a0);
     void Close();
-    s64 Read(unsigned char *a0, long a1);
+    s64 Read(u8 *a0, s64 a1);
     s64 GetOpenStatus();
     s64 GetReadStatus();
     s64 GetCloseStatus();
     s64 GetReadSize();
-    s64 Seek(long a0, CriMvFileReaderInterface::SeekOrigin a1);
+    s64 Seek(s64 a0, CriMvFileReaderInterface::SeekOrigin a1);
     s64 GetFileSize();
     ~CriMvEasyFileReaderMem();
 };

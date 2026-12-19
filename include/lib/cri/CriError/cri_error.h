@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *criErr_GetMessage(s64 a1, s64 a1_, s64 a3);
+void *criErr_GetMessage(s64 a1, s64 a2, s64 a3);
 const char *criErr_ConvertIdToMessage(const char *a0, u32 a1, u32 a2, s64 a3, u32 a4);
 void criErr_SetCallback(void *a0);
 void criErr_Notify(s32 a0, s64 a1);

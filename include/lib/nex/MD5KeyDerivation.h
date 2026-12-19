@@ -21,12 +21,12 @@ public:
     s32 m_keyLength; ///< 0xC
 
     ~MD5KeyDerivation();
-    ReturnBuffer24 CreateKey(unsigned long a0, char const*a1);
+    ReturnBuffer24 CreateKey(u64 a0, char const*a1);
     ReturnBuffer24 InitializeKey(char const*a0);
-    ReturnBuffer24 FinalizeKey(unsigned long a0, nn::nex::Key const&a1);
-    s64 CreateKey(nn::nex::CallContext *a0, unsigned long a1, char const*a2, nn::nex::Key *a3);
+    ReturnBuffer24 FinalizeKey(u64 a0, nn::nex::Key const&a1);
+    s64 CreateKey(nn::nex::CallContext *a0, u64 a1, char const*a2, nn::nex::Key *a3);
     s64 InitializeKey(nn::nex::CallContext *a0, char const*a1, nn::nex::Key *a2);
-    s64 FinalizeKey(nn::nex::CallContext *a0, unsigned long a1, nn::nex::Key const&a2, nn::nex::Key *a3);
+    s64 FinalizeKey(nn::nex::CallContext *a0, u64 a1, nn::nex::Key const&a2, nn::nex::Key *a3);
 };
 } }
 SIZE_ASSERT(nn::nex::MD5KeyDerivation, 16);

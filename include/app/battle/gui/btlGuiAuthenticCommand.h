@@ -3,11 +3,11 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/ai/btlAI.h"
-#include "app/battle/btlAnimationPlayer.h"
-#include "app/battle/btlPackage_types.h"
-#include "app/battle/btlSoundBoss.h"
-#include "app/battle/gui/btlGui.h"
+#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlAction_types.h"
+#include "app/battle/btlAuthenticCommand.h"
 #include "app/battle/gui/btlGuiCommandPanel.h"
+#include "app/utility/utlListCtrl.h"
 
 namespace btl { 
 /// Size 0x2680.
@@ -195,7 +195,21 @@ public:
     f32 m_Rate; ///< 0x14D8
     f32 m_Fade; ///< 0x14DC
     s32 m_Intensity; ///< 0x14E0
-    u8 m_unk14e4[376]; ///< 0x14E4
+    u8 m_unk14e4[2]; ///< 0x14E4
+    u8 m_UiFlags; ///< 0x14E6
+    u8 m_bVisible; ///< 0x14E7
+    u8 m_bHold; ///< 0x14E8
+    u8 m_unk14e9[4]; ///< 0x14E9
+    u8 m_GunState; ///< 0x14ED
+    u8 m_unk14ee[1]; ///< 0x14EE
+    u8 m_ListState; ///< 0x14EF
+    utlListCtrlWork_s field_14f0; ///< 0x14F0
+    utlListCtrlWork_s field_152c; ///< 0x152C
+    utlListCtrlWork_s field_1568; ///< 0x1568
+    utlListCtrlWork_s m_TabList; ///< 0x15A4
+    utlListCtrlWork_s m_SubList; ///< 0x15E0
+    utlListCtrlWork_s m_CorrespondList; ///< 0x161C
+    u32 m_SelectedIndex; ///< 0x1658
     s32 m_ListCursor; ///< 0x165C
     s32 m_PrevListCursor; ///< 0x1660
     s32 m_SavedListCursor; ///< 0x1664
@@ -210,7 +224,7 @@ public:
     s32 m_Started; ///< 0x1684
     s16 m_UnitId; ///< 0x1688
     u8 m_unk168a[6]; ///< 0x168A
-    s64 m_pStatusTask; ///< 0x1690
+    gfdTask *m_pStatusTask; ///< 0x1690
     s8 m_bReady; ///< 0x1698
     u8 m_unk1699[3]; ///< 0x1699
     s32 m_CursorBackup; ///< 0x169C
@@ -227,7 +241,9 @@ public:
     s32 m_ListNum; ///< 0x16C0
     u8 m_unk16c4[4]; ///< 0x16C4
     s8 m_bInit; ///< 0x16C8
-    u8 m_unk16c9[123]; ///< 0x16C9
+    u8 m_unk16c9[3]; ///< 0x16C9
+    utlListCtrlWork_s field_16cc; ///< 0x16CC
+    utlListCtrlWork_s m_MenuList; ///< 0x1708
     s32 m_OperationId; ///< 0x1744
     s32 m_MenuCursor; ///< 0x1748
     u8 m_unk174c[4]; ///< 0x174C
@@ -245,39 +261,39 @@ public:
     s32 m_ActionLinkIndex; ///< 0x17A8
     u8 m_unk17ac[12]; ///< 0x17AC
     btlGuiTalkCommandTarget *m_pTalkTarget; ///< 0x17B8
-    s64 m_pTalkNode; ///< 0x17C0
-    s64 m_pTopMesh; ///< 0x17C8
-    s64 m_pTopNode; ///< 0x17D0
+    gfdNode *m_pTalkNode; ///< 0x17C0
+    gfdMesh *m_pTopMesh; ///< 0x17C8
+    gfdNode *m_pTopNode; ///< 0x17D0
     u8 m_unk17d8[1]; ///< 0x17D8
     s8 m_ReverseFlags; ///< 0x17D9
     u8 m_unk17da[1]; ///< 0x17DA
     s8 m_bReverseAnim; ///< 0x17DB
     u8 m_unk17dc[4]; ///< 0x17DC
     btlGuiTalkCommandTarget *m_pTargetMesh; ///< 0x17E0
-    s64 m_pGunPrimaryNode; ///< 0x17E8
-    s64 m_pGunPrimaryMesh; ///< 0x17F0
-    s64 m_pGunSecondaryNode; ///< 0x17F8
-    s64 m_pGunMesh; ///< 0x1800
-    s64 m_pGunNode; ///< 0x1808
-    s64 m_pMenuMesh; ///< 0x1810
-    s64 m_pSubMesh; ///< 0x1818
-    s64 m_pSubNode; ///< 0x1820
-    s64 m_pMenuNode; ///< 0x1828
-    s64 m_pCursorMesh; ///< 0x1830
-    s64 m_pCameraNode; ///< 0x1838
+    gfdNode *m_pGunPrimaryNode; ///< 0x17E8
+    gfdMesh *m_pGunPrimaryMesh; ///< 0x17F0
+    gfdNode *m_pGunSecondaryNode; ///< 0x17F8
+    gfdMesh *m_pGunMesh; ///< 0x1800
+    gfdNode *m_pGunNode; ///< 0x1808
+    gfdMesh *m_pMenuMesh; ///< 0x1810
+    gfdMesh *m_pSubMesh; ///< 0x1818
+    gfdNode *m_pSubNode; ///< 0x1820
+    gfdNode *m_pMenuNode; ///< 0x1828
+    gfdMesh *m_pCursorMesh; ///< 0x1830
+    gfdNode *m_pCameraNode; ///< 0x1838
     btlAuthenticCommandState_t *m_pWinMesh; ///< 0x1840
-    s64 m_pAimNode; ///< 0x1848
+    gfdNode *m_pAimNode; ///< 0x1848
     btlGuiTalkCommandTarget *m_pTalkMesh; ///< 0x1850
-    s64 m_pViewNode; ///< 0x1858
-    s64 m_pSideMesh; ///< 0x1860
-    s64 m_pSideNode; ///< 0x1868
-    s64 m_pBackMesh; ///< 0x1870
+    gfdNode *m_pViewNode; ///< 0x1858
+    gfdMesh *m_pSideMesh; ///< 0x1860
+    gfdNode *m_pSideNode; ///< 0x1868
+    gfdMesh *m_pBackMesh; ///< 0x1870
     s64 m_pBackNode; ///< 0x1878
-    s64 m_pFrontMesh; ///< 0x1880
-    s64 m_pFrontNode; ///< 0x1888
-    s64 m_pLineMesh; ///< 0x1890
-    s64 m_pLineNode; ///< 0x1898
-    s64 m_pShadowMesh; ///< 0x18A0
+    gfdMesh *m_pFrontMesh; ///< 0x1880
+    gfdNode *m_pFrontNode; ///< 0x1888
+    gfdMesh *m_pLineMesh; ///< 0x1890
+    gfdNode *m_pLineNode; ///< 0x1898
+    gfdMesh *m_pShadowMesh; ///< 0x18A0
     s64 m_pShadowNode; ///< 0x18A8
     s64 m_pText; ///< 0x18B0
     btlAuthenticCommandQueue *m_pQueue; ///< 0x18B8
@@ -304,7 +320,8 @@ public:
     f32 m_ShakeScaleZ; ///< 0x1918
     s32 m_ScrollPos; ///< 0x191C
     s64 m_pPending; ///< 0x1920
-    u8 m_unk1928[236]; ///< 0x1928
+    u8 m_unk1928[128]; ///< 0x1928
+    f32 m_RotTable[27]; ///< 0x19A8
     f32 m_Swing; ///< 0x1A14
     u8 m_unk1a18[4]; ///< 0x1A18
     s32 m_Pick; ///< 0x1A1C
@@ -332,7 +349,10 @@ public:
     u8 m_unk1a76[6]; ///< 0x1A76
     s32 m_Dirty; ///< 0x1A7C
     f32 m_SwayAmp; ///< 0x1A80
-    u8 m_unk1a84[20]; ///< 0x1A84
+    u8 m_unk1a84[2]; ///< 0x1A84
+    u8 m_bPlaying; ///< 0x1A86
+    u8 m_unk1a87[4]; ///< 0x1A87
+    u8 m_FlagTable[13]; ///< 0x1A8B
     s64 m_pAnim; ///< 0x1A98
     s64 m_pPlgHandle; ///< 0x1AA0
     s64 m_pPlgRect; ///< 0x1AA8
@@ -479,7 +499,8 @@ public:
     f32 m_LastValue; ///< 0x1EA8
     s32 m_Value; ///< 0x1EAC
     s32 m_TargetValue; ///< 0x1EB0
-    u8 m_unk1eb4[520]; ///< 0x1EB4
+    btlPanelSlotTable m_PanelSlot; ///< 0x1EB4
+    btlPanelSlotTable m_PanelSlotSub; ///< 0x1FB8
     s8 m_bSegOn; ///< 0x20BC
     s8 m_bPhaseRun; ///< 0x20BD
     u8 m_unk20be[2]; ///< 0x20BE
@@ -548,7 +569,8 @@ public:
     f32 m_TextOffsetY; ///< 0x21D0
     f32 m_Ratio; ///< 0x21D4
     f32 m_Gain; ///< 0x21D8
-    u8 m_unk21dc[12]; ///< 0x21DC
+    u8 m_unk21dc[8]; ///< 0x21DC
+    f32 m_Zoom; ///< 0x21E4
     f32 m_Coef; ///< 0x21E8
     f32 m_Blend; ///< 0x21EC
     s64 m_Link; ///< 0x21F0
@@ -606,7 +628,20 @@ public:
     s32 m_Mode; ///< 0x23C0
     u8 m_unk23c4[8]; ///< 0x23C4
     s32 m_SrcValue; ///< 0x23CC
-    u8 m_unk23d0[424]; ///< 0x23D0
+    u8 m_unk23d0[20]; ///< 0x23D0
+    f32 field_23e4; ///< 0x23E4
+    f32 field_23e8; ///< 0x23E8
+    u8 m_unk23ec[8]; ///< 0x23EC
+    f32 m_PivotX; ///< 0x23F4
+    f32 m_PivotY; ///< 0x23F8
+    u8 m_unk23fc[8]; ///< 0x23FC
+    f32 m_OriginX; ///< 0x2404
+    f32 m_OriginY; ///< 0x2408
+    u8 m_unk240c[8]; ///< 0x240C
+    f32 m_ClipX; ///< 0x2414
+    f32 m_ClipY; ///< 0x2418
+    u8 m_unk241c[4]; ///< 0x241C
+    gfdNode *m_NodeTable[43]; ///< 0x2420
     s32 m_StepRate; ///< 0x2578
     u8 m_unk257c[4]; ///< 0x257C
     s64 m_pHierarchy; ///< 0x2580
@@ -640,143 +675,143 @@ public:
     u8 m_unk2670[16]; ///< 0x2670
 
     virtual ~AuthenticCommand();
-    virtual s64 Update(btl::Package *a0, float a1);
+    virtual s64 Update(btl::Package *a0, f32 a1);
     virtual s64 Render(btl::Package *a0);
     virtual void Initialize(btl::Package *pkg);
     AuthenticCommand(btl::Package *a0, gfw::SmartPointer<> *a1);
-    s64 IsCommandAvailable(btl::Package *a0);
+    s32 IsCommandAvailable(btl::Package *a0);
     btlAuthenticCommandStateEntry *GetFuncStackEntry();
-    s64 ExecuteCommand(btl::AI::Command a0, unsigned int a1);
+    s64 ExecuteCommand(btl::AI::Command a0, u32 a1);
     bool IsPanelAvailable(btl::Package *a0);
-    void SetTarget(btl::Package *pkg, unsigned int skillid);
+    void SetTarget(btl::Package *pkg, u32 skillid);
     void CreateHeroChangeList(btl::Package *pkg, gfw::PointerList<gfw::SmartPointer<btl::Action> >*correspondList);
     void CreateSkillList();
-    void CreatePersonaList(unsigned short a0);
+    void CreatePersonaList(u16 a0);
     void CreateItemList(btl::Package *a0);
     void PushPrevFunc();
     void PopPrevFunc();
-    s64 IsTopPanelAvailable(btl::Package *a0);
+    s32 IsTopPanelAvailable(btl::Package *a0);
     char IsTargetTakeOver(gfw::SmartPointer<btl::Action> a0);
     s64 IsCtrlTopAvailable(btl::Package *a0);
     bool IsChange(btl::Package *a0);
     bool CanChangeOrder(btl::Package *a0);
-    s64 UpdateOrderInput(btl::Package *a0);
-    s64 IsItem(btl::Package *a0);
+    s32 UpdateOrderInput(btl::Package *a0);
+    s32 IsItem(btl::Package *a0);
     bool IsExcess(btl::Package *a0);
-    s64 IsTargetEffective(btl::Package *a0, long a1, gfw::PointerList<> *a2, unsigned int a3, char a4);
-    s64 CheckItemTargetsUsable(void *work, unsigned int itemId, bool isItem);
-    s64 CheckItemTargetsExcess(void *work, unsigned int itemId, bool isItem);
-    bool IsTargetListEmpty(btl::Package *a0, int a1);
+    s32 IsTargetEffective(btl::Package *a0, s64 a1, gfw::PointerList<> *a2, u32 a3, char a4);
+    s32 CheckItemTargetsUsable(void *work, u32 itemId, bool isItem);
+    s32 CheckItemTargetsExcess(void *work, u32 itemId, bool isItem);
+    bool IsTargetListEmpty(btl::Package *a0, s32 a1);
     bool GunPanelON(btl::Package *a0);
     bool IsTargetSelectAvailable(btl::Package *a0);
     bool IsCommandMenuAvailable(btl::Package *a0);
     char IsNoTarget(btl::Package *pkg);
     bool IsSkillMenuAvailable(btl::Package *a0);
     void SetInfomation(btl::Package *pkg);
-    s64 CheckWeakSkillFromAction(btlGuiAuthenticCommandActionTarget *a0, btlGuiAuthenticCommandActionSource *a1, unsigned short *a2, unsigned short *a3, bool *a4);
-    char CheckSkillUsable(gfw::SmartPointer<btl::Action> a0, unsigned short skillid);
-    s64 CheckSkillAffinity(btlGuiAuthenticCommandActionRef *a0, unsigned short a1);
-    char CheckWeakSkill(gfw::SmartPointer<btl::Action> a0, unsigned short skillid);
-    bool IsWeakSkillFromAction(btlGuiAuthenticCommandActionTarget *a0, unsigned short a1);
-    void ReverseAnimation(btl::Package *pkg, float deltaTime);
+    s32 CheckWeakSkillFromAction(btlGuiAuthenticCommandActionTarget *a0, btlGuiAuthenticCommandActionSource *a1, u16 *a2, u16 *a3, bool *a4);
+    char CheckSkillUsable(gfw::SmartPointer<btl::Action> a0, u16 skillid);
+    s32 CheckSkillAffinity(btlGuiAuthenticCommandActionRef *a0, u16 a1);
+    char CheckWeakSkill(gfw::SmartPointer<btl::Action> a0, u16 skillid);
+    bool IsWeakSkillFromAction(btlGuiAuthenticCommandActionTarget *a0, u16 a1);
+    void ReverseAnimation(btl::Package *pkg, f32 deltaTime);
     static void CallbackTopMesh(gfdMesh *pMesh, void *a1);
     static void CallbackGunMesh(gfdMesh *pMesh, void *userdata);
     void Reset();
-    s64 RenderCtrlPanel(btl::Package *a0, btlGuiAuthenticCommandRenderParam *a1, long a2, long a3, long a4);
+    s64 RenderCtrlPanel(btl::Package *a0, btlGuiAuthenticCommandRenderParam *a1, s64 a2, s64 a3, s64 a4);
     void ClosePanel(btl::Package *package);
     void PanelOFF(btl::Package *pkg);
-    void GetEulerFromMatrix(float const*a0, float *a1, btlGuiAuthenticCommandVector *a2);
+    void GetEulerFromMatrix(f32 const*a0, f32 *a1, btlGuiAuthenticCommandVector *a2);
     void PanelON(btl::Package *pkg);
     void GunPanelOFF(btl::Package *pkg);
     void TopPanelVisible(btl::Package *pkg);
-    void SetScale(float *a0, float a1);
+    void SetScale(f32 *a0, f32 a1);
     void InitTargetList(btl::Package *pkg);
     s64 UpdateGunSelect(btl::Package *a0);
     btl::guiSystem *StartGunSelect(btl::Package *a0);
     u64 *RenderDefaultNode(btl::Package *a0);
     u64 *RenderSavedNode();
-    void RenderStateNode(long a0);
-    s64 RenderPartyList(btl::Package *a0, float a1);
-    void RenderUnitWindow(btl::Package *a0, datUnit *a1, float *a2, char a3, char a4, char a5);
+    void RenderStateNode(s64 a0);
+    s64 RenderPartyList(btl::Package *a0, f32 a1);
+    void RenderUnitWindow(btl::Package *a0, datUnit *a1, f32 *a2, char a3, char a4, char a5);
     u64 *RenderSkillHelp(btl::Package *a0);
-    s64 RenderSkillList(btl::Package *a0, unsigned long a1);
-    void DrawCommandItem(btl::Package *a0, unsigned int a1, unsigned int a2, char a3);
-    void UpdateHeroPanel(unsigned int a0);
-    void UpdateOtherPanel(unsigned int a0);
+    s64 RenderSkillList(btl::Package *a0, u64 a1);
+    void DrawCommandItem(btl::Package *a0, u32 a1, u32 a2, char a3);
+    void UpdateHeroPanel(u32 a0);
+    void UpdateOtherPanel(u32 a0);
     void ResetCtrlTop();
     void HideIntroNodes(btl::Package *a0);
-    void DrawSkillCursor(float x, long double a3, float y, long double a5, unsigned char r, unsigned char g, unsigned char b, char alpha, short index, short first, short last);
-    btlGuiAuthenticCommand_5DCDB4_ret_t *RenderSkillFrame(btl::Package *a0, float *a1, bool a2);
+    void DrawSkillCursor(f32 x, long double a3, f32 y, long double a5, u8 r, u8 g, u8 b, char alpha, s16 index, s16 first, s16 last);
+    btlGuiAuthenticCommand_5DCDB4_ret_t *RenderSkillFrame(btl::Package *a0, f32 *a1, bool a2);
     bool IsIntroDone();
     void UpdateCommandMaterials(btl::Package *a0);
     gfw::Actor *UpdateSynchroActor(btl::Package *a0);
-    void DrawCommandLine(long a0, int a1);
-    void DrawCurrentCommandLine(long a0, int a1);
+    void DrawCommandLine(s64 a0, s32 a1);
+    void DrawCurrentCommandLine(s64 a0, s32 a1);
     void InitState_Attack(btl::Package *pkg);
-    void MainState_Attack(btl::Package *a0, float a1);
+    void MainState_Attack(btl::Package *a0, f32 a1);
     void InitState_Gun(btl::Package *pkg);
-    void MainState_Gun(btl::Package *a0, float a1);
+    void MainState_Gun(btl::Package *a0, f32 a1);
     btl::Gui *RenderState_Gun(btl::Package *a0);
     gfdTask *InitGun(btlGuiAuthenticCommandPanelParam *a0);
-    void MainState_PersonaState(btl::Package *pkg, float deltaTime);
+    void MainState_PersonaState(btl::Package *pkg, f32 deltaTime);
     s64 CheckSkillFlag();
-    void MainState_Skill(btl::Package *a0, float a1);
+    void MainState_Skill(btl::Package *a0, f32 a1);
     void RenderState_Skill(btl::Package *pkg);
     gfdTask *UpdateCommandState(btl::Package *a0);
-    void MainState_Target(btl::Package *a0, float a1);
+    void MainState_Target(btl::Package *a0, f32 a1);
     s64 UpdateGunPanel(btl::Package *a0);
     gfdTask *CreatePanel(btl::Package *a0);
-    s64 MainState_Order(btl::Package *a0, float a1);
+    s64 MainState_Order(btl::Package *a0, f32 a1);
     s64 MainState_Order(btl::Package *a0);
     gfdTask *RenderOrderList(btl::Package *a0);
-    void MainState_Item(btl::Package *a0, float a1);
+    void MainState_Item(btl::Package *a0, f32 a1);
     void RenderSkillListHelp(btl::Package *a0);
-    void MainState_Analyze(btl::Package *pkg, float deltaTime);
+    void MainState_Analyze(btl::Package *pkg, f32 deltaTime);
     void InitState_TakeOver(btl::Package *pkg);
-    void MainState_TakeOver(btl::Package *pkg, float deltaTime);
+    void MainState_TakeOver(btl::Package *pkg, f32 deltaTime);
     void RenderDamageUp(btl::Package *a0);
     s64 UpdateTargetInput(btl::Package *a0);
     void InitState_CtrlTop(btl::Package *pkg);
-    void UpdateGunCommand(btl::Package *a0, float a1);
+    void UpdateGunCommand(btl::Package *a0, f32 a1);
     void RenderGunPanel(btl::Package *a0);
     void RenderState_CtrlTop(btl::Package *pkg);
-    s64 UpdatePersonaStatus(btl::Package *a0, float a1);
-    s64 UpdateConfirm(btl::Package *a0, float a1);
-    void *UpdateSkillSelect(btl::Package *a0, float a1);
+    s64 UpdatePersonaStatus(btl::Package *a0, f32 a1);
+    s64 UpdateConfirm(btl::Package *a0, f32 a1);
+    void *UpdateSkillSelect(btl::Package *a0, f32 a1);
     gfdTask *InitTopPanel(btl::Package *a0);
     s64 RenderTopPanel(btl::Package *a0);
     void InitState_Change(btl::Package *pkg);
-    void MainState_Change(btl::Package *pkg, float deltaTime);
-    void MainState_HeroChange(btl::Package *pkg, float deltaTime);
+    void MainState_Change(btl::Package *pkg, f32 deltaTime);
+    void MainState_HeroChange(btl::Package *pkg, f32 deltaTime);
     s64 UpdateCommandInput(btl::Package *a0);
-    void UpdateHoldInput(btlGuiAuthenticCommandUpdateArg *a0, float a1);
+    void UpdateHoldInput(btlGuiAuthenticCommandUpdateArg *a0, f32 a1);
     void RenderState_ConfirmChange(btl::Package *pkg);
     void InitState_HeroChange(btl::Package *pkg);
     s64 RenderCommandList(btl::Package *package);
     void InitState_Load(btl::Package *pkg);
-    static void MainState_Load(btl::Package *a0, float a1);
+    static void MainState_Load(btl::Package *a0, f32 a1);
     s64 InitState_Navi(btl::Package *a0);
     s64 InitStatePersonaStatus(btl::Package *a0);
     void InitState_Tactics(btl::Package *pkg);
-    void MainStatePersonaStatus(btl::Package *a0, float a1);
-    void MainState_SelectRush(btl::Package *pkg, float deltaTime);
+    void MainStatePersonaStatus(btl::Package *a0, f32 a1);
+    void MainState_SelectRush(btl::Package *pkg, f32 deltaTime);
     void InitStateTargetSelect(btl::Package *a0);
-    void MainStateTargetSelect(btl::Package *a0, float a1);
+    void MainStateTargetSelect(btl::Package *a0, f32 a1);
     void InitStateTakeOverSelect(btl::Package *a0);
-    void MainState_Invisible(btl::Package *pkg, float deltaTime);
-    s64 MainStateExecuteWait(float a0);
-    s64 CalcScreen(btlCommandRequest *a0, BtlList *a1, int a2);
+    void MainState_Invisible(btl::Package *pkg, f32 deltaTime);
+    s64 MainStateExecuteWait(f32 a0);
+    s64 CalcScreen(btlCommandRequest *a0, BtlList *a1, s32 a2);
     gfdTask *InitStateTargetCamera(btlCommandRequest *a0);
     s64 MainStateTakeOver(btl::Package *a0, long double a1);
     void *RenderStateTargetSelect(btl::Package *a0);
-    void SelectPersona(long a0);
+    void SelectPersona(s64 a0);
     s64 RenderStateYesNo(btl::Package *a0);
-    s64 CanUseItem(btl::Package *a0, unsigned int a1);
+    s32 CanUseItem(btl::Package *a0, u32 a1);
     s64 LayoutPanelSingle(btlAuthenticCommandPanelPlacement *a0);
-    s64 LayoutPanelMulti(float *a0);
-    void UpdatePanelEffect(btl::Package *a0, btlPanelSlotTable *a1, int a2);
+    s64 LayoutPanelMulti(f32 *a0);
+    void UpdatePanelEffect(btl::Package *a0, btlPanelSlotTable *a1, s32 a2);
     s64 GetPanelLayer();
-    u64 *RenderPanelEffect(btlPanelEffectParam *a0, btlPointF *a1, long a2);
+    u64 *RenderPanelEffect(btlPanelEffectParam *a0, btlPointF *a1, s64 a2);
     s64 RenderPanel(btlPanelEffectParam *a0);
     void RenderPanelRing();
 };
@@ -914,6 +949,20 @@ OFFSET_ASSERT(btl::AuthenticCommand, m_Rate, 5336);
 OFFSET_ASSERT(btl::AuthenticCommand, m_Fade, 5340);
 OFFSET_ASSERT(btl::AuthenticCommand, m_Intensity, 5344);
 OFFSET_ASSERT(btl::AuthenticCommand, m_unk14e4, 5348);
+OFFSET_ASSERT(btl::AuthenticCommand, m_UiFlags, 5350);
+OFFSET_ASSERT(btl::AuthenticCommand, m_bVisible, 5351);
+OFFSET_ASSERT(btl::AuthenticCommand, m_bHold, 5352);
+OFFSET_ASSERT(btl::AuthenticCommand, m_unk14e9, 5353);
+OFFSET_ASSERT(btl::AuthenticCommand, m_GunState, 5357);
+OFFSET_ASSERT(btl::AuthenticCommand, m_unk14ee, 5358);
+OFFSET_ASSERT(btl::AuthenticCommand, m_ListState, 5359);
+OFFSET_ASSERT(btl::AuthenticCommand, field_14f0, 5360);
+OFFSET_ASSERT(btl::AuthenticCommand, field_152c, 5420);
+OFFSET_ASSERT(btl::AuthenticCommand, field_1568, 5480);
+OFFSET_ASSERT(btl::AuthenticCommand, m_TabList, 5540);
+OFFSET_ASSERT(btl::AuthenticCommand, m_SubList, 5600);
+OFFSET_ASSERT(btl::AuthenticCommand, m_CorrespondList, 5660);
+OFFSET_ASSERT(btl::AuthenticCommand, m_SelectedIndex, 5720);
 OFFSET_ASSERT(btl::AuthenticCommand, m_ListCursor, 5724);
 OFFSET_ASSERT(btl::AuthenticCommand, m_PrevListCursor, 5728);
 OFFSET_ASSERT(btl::AuthenticCommand, m_SavedListCursor, 5732);
@@ -946,6 +995,8 @@ OFFSET_ASSERT(btl::AuthenticCommand, m_ListNum, 5824);
 OFFSET_ASSERT(btl::AuthenticCommand, m_unk16c4, 5828);
 OFFSET_ASSERT(btl::AuthenticCommand, m_bInit, 5832);
 OFFSET_ASSERT(btl::AuthenticCommand, m_unk16c9, 5833);
+OFFSET_ASSERT(btl::AuthenticCommand, field_16cc, 5836);
+OFFSET_ASSERT(btl::AuthenticCommand, m_MenuList, 5896);
 OFFSET_ASSERT(btl::AuthenticCommand, m_OperationId, 5956);
 OFFSET_ASSERT(btl::AuthenticCommand, m_MenuCursor, 5960);
 OFFSET_ASSERT(btl::AuthenticCommand, m_unk174c, 5964);
@@ -1023,6 +1074,7 @@ OFFSET_ASSERT(btl::AuthenticCommand, m_ShakeScaleZ, 6424);
 OFFSET_ASSERT(btl::AuthenticCommand, m_ScrollPos, 6428);
 OFFSET_ASSERT(btl::AuthenticCommand, m_pPending, 6432);
 OFFSET_ASSERT(btl::AuthenticCommand, m_unk1928, 6440);
+OFFSET_ASSERT(btl::AuthenticCommand, m_RotTable, 6568);
 OFFSET_ASSERT(btl::AuthenticCommand, m_Swing, 6676);
 OFFSET_ASSERT(btl::AuthenticCommand, m_unk1a18, 6680);
 OFFSET_ASSERT(btl::AuthenticCommand, m_Pick, 6684);
@@ -1051,6 +1103,9 @@ OFFSET_ASSERT(btl::AuthenticCommand, m_unk1a76, 6774);
 OFFSET_ASSERT(btl::AuthenticCommand, m_Dirty, 6780);
 OFFSET_ASSERT(btl::AuthenticCommand, m_SwayAmp, 6784);
 OFFSET_ASSERT(btl::AuthenticCommand, m_unk1a84, 6788);
+OFFSET_ASSERT(btl::AuthenticCommand, m_bPlaying, 6790);
+OFFSET_ASSERT(btl::AuthenticCommand, m_unk1a87, 6791);
+OFFSET_ASSERT(btl::AuthenticCommand, m_FlagTable, 6795);
 OFFSET_ASSERT(btl::AuthenticCommand, m_pAnim, 6808);
 OFFSET_ASSERT(btl::AuthenticCommand, m_pPlgHandle, 6816);
 OFFSET_ASSERT(btl::AuthenticCommand, m_pPlgRect, 6824);
@@ -1197,7 +1252,8 @@ OFFSET_ASSERT(btl::AuthenticCommand, m_bRandStop, 7847);
 OFFSET_ASSERT(btl::AuthenticCommand, m_LastValue, 7848);
 OFFSET_ASSERT(btl::AuthenticCommand, m_Value, 7852);
 OFFSET_ASSERT(btl::AuthenticCommand, m_TargetValue, 7856);
-OFFSET_ASSERT(btl::AuthenticCommand, m_unk1eb4, 7860);
+OFFSET_ASSERT(btl::AuthenticCommand, m_PanelSlot, 7860);
+OFFSET_ASSERT(btl::AuthenticCommand, m_PanelSlotSub, 8120);
 OFFSET_ASSERT(btl::AuthenticCommand, m_bSegOn, 8380);
 OFFSET_ASSERT(btl::AuthenticCommand, m_bPhaseRun, 8381);
 OFFSET_ASSERT(btl::AuthenticCommand, m_unk20be, 8382);
@@ -1267,6 +1323,7 @@ OFFSET_ASSERT(btl::AuthenticCommand, m_TextOffsetY, 8656);
 OFFSET_ASSERT(btl::AuthenticCommand, m_Ratio, 8660);
 OFFSET_ASSERT(btl::AuthenticCommand, m_Gain, 8664);
 OFFSET_ASSERT(btl::AuthenticCommand, m_unk21dc, 8668);
+OFFSET_ASSERT(btl::AuthenticCommand, m_Zoom, 8676);
 OFFSET_ASSERT(btl::AuthenticCommand, m_Coef, 8680);
 OFFSET_ASSERT(btl::AuthenticCommand, m_Blend, 8684);
 OFFSET_ASSERT(btl::AuthenticCommand, m_Link, 8688);
@@ -1325,6 +1382,19 @@ OFFSET_ASSERT(btl::AuthenticCommand, m_Mode, 9152);
 OFFSET_ASSERT(btl::AuthenticCommand, m_unk23c4, 9156);
 OFFSET_ASSERT(btl::AuthenticCommand, m_SrcValue, 9164);
 OFFSET_ASSERT(btl::AuthenticCommand, m_unk23d0, 9168);
+OFFSET_ASSERT(btl::AuthenticCommand, field_23e4, 9188);
+OFFSET_ASSERT(btl::AuthenticCommand, field_23e8, 9192);
+OFFSET_ASSERT(btl::AuthenticCommand, m_unk23ec, 9196);
+OFFSET_ASSERT(btl::AuthenticCommand, m_PivotX, 9204);
+OFFSET_ASSERT(btl::AuthenticCommand, m_PivotY, 9208);
+OFFSET_ASSERT(btl::AuthenticCommand, m_unk23fc, 9212);
+OFFSET_ASSERT(btl::AuthenticCommand, m_OriginX, 9220);
+OFFSET_ASSERT(btl::AuthenticCommand, m_OriginY, 9224);
+OFFSET_ASSERT(btl::AuthenticCommand, m_unk240c, 9228);
+OFFSET_ASSERT(btl::AuthenticCommand, m_ClipX, 9236);
+OFFSET_ASSERT(btl::AuthenticCommand, m_ClipY, 9240);
+OFFSET_ASSERT(btl::AuthenticCommand, m_unk241c, 9244);
+OFFSET_ASSERT(btl::AuthenticCommand, m_NodeTable, 9248);
 OFFSET_ASSERT(btl::AuthenticCommand, m_StepRate, 9592);
 OFFSET_ASSERT(btl::AuthenticCommand, m_unk257c, 9596);
 OFFSET_ASSERT(btl::AuthenticCommand, m_pHierarchy, 9600);
@@ -1767,6 +1837,18 @@ SIZE_ASSERT(btlAuthenticCommandSpChain, 16);
 OFFSET_ASSERT(btlAuthenticCommandSpChain, unk0, 0);
 OFFSET_ASSERT(btlAuthenticCommandSpChain, unk8, 8);
 
+/// Size 0x8.
+typedef struct btlAuthenticCommandSpFlags_tag
+{
+    _B6733AC314D88DA0C444A622E59D68DE flags; ///< 0x0
+    _98941AE0DA0456EEDF8DECB24F052F31 mode; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+} btlAuthenticCommandSpFlags;
+SIZE_ASSERT(btlAuthenticCommandSpFlags, 8);
+OFFSET_ASSERT(btlAuthenticCommandSpFlags, flags, 0);
+OFFSET_ASSERT(btlAuthenticCommandSpFlags, mode, 4);
+OFFSET_ASSERT(btlAuthenticCommandSpFlags, unk6, 6);
+
 /// Size 0x20.
 typedef struct btlAuthenticCommandSpHolder_tag
 {
@@ -1842,16 +1924,19 @@ public:
     s64 m_pNext; ///< 0x7E8
     s32 m_Count; ///< 0x7F0
     u8 unk7f4[924]; ///< 0x7F4
-    s64 m_pVoice; ///< 0xB90
+    btlVoiceWork *m_pVoice; ///< 0xB90
     u8 unkb98[2300]; ///< 0xB98
     s32 m_Mode; ///< 0x1494
-    u8 unk1498[452]; ///< 0x1498
+    u8 unk1498[148]; ///< 0x1498
+    utlListCtrlWork_s m_ListCtrl; ///< 0x152C
+    u8 unk1568[244]; ///< 0x1568
     s32 m_CursorIndex; ///< 0x165C
     u8 unk1660[36]; ///< 0x1660
     s32 m_Phase; ///< 0x1684
     u8 unk1688[20]; ///< 0x1688
     s32 m_Result; ///< 0x169C
-    u8 unk16a0[240]; ///< 0x16A0
+    btlAuthenticCommandSpFlags m_SpFlags; ///< 0x16A0
+    u8 unk16a8[232]; ///< 0x16A8
     s64 m_pAnim; ///< 0x1790
     s64 m_pTail; ///< 0x1798
     s64 m_pEntry; ///< 0x17A0
@@ -1873,12 +1958,15 @@ OFFSET_ASSERT(btlAuthenticCommandState, m_pVoice, 2960);
 OFFSET_ASSERT(btlAuthenticCommandState, unkb98, 2968);
 OFFSET_ASSERT(btlAuthenticCommandState, m_Mode, 5268);
 OFFSET_ASSERT(btlAuthenticCommandState, unk1498, 5272);
+OFFSET_ASSERT(btlAuthenticCommandState, m_ListCtrl, 5420);
+OFFSET_ASSERT(btlAuthenticCommandState, unk1568, 5480);
 OFFSET_ASSERT(btlAuthenticCommandState, m_CursorIndex, 5724);
 OFFSET_ASSERT(btlAuthenticCommandState, unk1660, 5728);
 OFFSET_ASSERT(btlAuthenticCommandState, m_Phase, 5764);
 OFFSET_ASSERT(btlAuthenticCommandState, unk1688, 5768);
 OFFSET_ASSERT(btlAuthenticCommandState, m_Result, 5788);
-OFFSET_ASSERT(btlAuthenticCommandState, unk16a0, 5792);
+OFFSET_ASSERT(btlAuthenticCommandState, m_SpFlags, 5792);
+OFFSET_ASSERT(btlAuthenticCommandState, unk16a8, 5800);
 OFFSET_ASSERT(btlAuthenticCommandState, m_pAnim, 6032);
 OFFSET_ASSERT(btlAuthenticCommandState, m_pTail, 6040);
 OFFSET_ASSERT(btlAuthenticCommandState, m_pEntry, 6048);
@@ -1911,12 +1999,14 @@ OFFSET_ASSERT(btlAuthenticCommandState_t, pRoot, 40);
 typedef struct btlAuthenticCommandTable_tag
 {
     btlAuthenticCommandTable *pNext; ///< 0x0
-    u8 unk8[24]; ///< 0x8
+    s64 node; ///< 0x8
+    u8 unk10[16]; ///< 0x10
     btl::AuthenticCommand_16B0_t_20_t *unk20; ///< 0x20
 } btlAuthenticCommandTable;
 SIZE_ASSERT(btlAuthenticCommandTable, 40);
 OFFSET_ASSERT(btlAuthenticCommandTable, pNext, 0);
-OFFSET_ASSERT(btlAuthenticCommandTable, unk8, 8);
+OFFSET_ASSERT(btlAuthenticCommandTable, node, 8);
+OFFSET_ASSERT(btlAuthenticCommandTable, unk10, 16);
 OFFSET_ASSERT(btlAuthenticCommandTable, unk20, 32);
 
 /// Size 0x1AE0.
@@ -3230,6 +3320,32 @@ SIZE_ASSERT(btlMeshVisibleWork, 2600);
 OFFSET_ASSERT(btlMeshVisibleWork, body, 0);
 OFFSET_ASSERT(btlMeshVisibleWork, pEffect, 2592);
 
+/// Size 0x10.
+typedef struct btlOrderSelection_tag
+{
+    u8 isFadeStart; ///< 0x0
+    u8 isFadeMid; ///< 0x1
+    u8 isFadeLate; ///< 0x2
+    u8 isFadeEnd; ///< 0x3
+    u8 unk4[1]; ///< 0x4
+    s8 isActive; ///< 0x5
+    s8 isFading; ///< 0x6
+    u8 isSelected; ///< 0x7
+    u8 isBlink; ///< 0x8
+    u8 unk9[7]; ///< 0x9
+} btlOrderSelection;
+SIZE_ASSERT(btlOrderSelection, 16);
+OFFSET_ASSERT(btlOrderSelection, isFadeStart, 0);
+OFFSET_ASSERT(btlOrderSelection, isFadeMid, 1);
+OFFSET_ASSERT(btlOrderSelection, isFadeLate, 2);
+OFFSET_ASSERT(btlOrderSelection, isFadeEnd, 3);
+OFFSET_ASSERT(btlOrderSelection, unk4, 4);
+OFFSET_ASSERT(btlOrderSelection, isActive, 5);
+OFFSET_ASSERT(btlOrderSelection, isFading, 6);
+OFFSET_ASSERT(btlOrderSelection, isSelected, 7);
+OFFSET_ASSERT(btlOrderSelection, isBlink, 8);
+OFFSET_ASSERT(btlOrderSelection, unk9, 9);
+
 /// Size 0x1D58.
 typedef struct btlOrderState_tag
 {
@@ -3303,7 +3419,11 @@ typedef struct btlOrderState_tag
     f32 scrollPos; ///< 0x14B0
     u8 unk14b4[44]; ///< 0x14B4
     f32 fadeScale; ///< 0x14E0
-    u8 unk14e4[396]; ///< 0x14E4
+    u8 unk14e4[2]; ///< 0x14E4
+    btlOrderSelection selection; ///< 0x14E6
+    u8 unk14f6[174]; ///< 0x14F6
+    utlListCtrlWork_s listCtrl; ///< 0x15A4
+    u8 unk15e0[144]; ///< 0x15E0
     s32 selectedIndex; ///< 0x1670
     u8 unk1674[476]; ///< 0x1674
     s64 pMesh; ///< 0x1850
@@ -3392,6 +3512,10 @@ OFFSET_ASSERT(btlOrderState, scrollPos, 5296);
 OFFSET_ASSERT(btlOrderState, unk14b4, 5300);
 OFFSET_ASSERT(btlOrderState, fadeScale, 5344);
 OFFSET_ASSERT(btlOrderState, unk14e4, 5348);
+OFFSET_ASSERT(btlOrderState, selection, 5350);
+OFFSET_ASSERT(btlOrderState, unk14f6, 5366);
+OFFSET_ASSERT(btlOrderState, listCtrl, 5540);
+OFFSET_ASSERT(btlOrderState, unk15e0, 5600);
 OFFSET_ASSERT(btlOrderState, selectedIndex, 5744);
 OFFSET_ASSERT(btlOrderState, unk1674, 5748);
 OFFSET_ASSERT(btlOrderState, pMesh, 6224);
@@ -3517,7 +3641,7 @@ void btlGuiAuthenticCommandSaveRectOffset(s64 a0, s64 a1, u32 a2, s32 a3, s32 a4
 void btlGuiAuthenticCommandRestoreRectOffset(s64 a0, s64 a1, u32 a2, s32 a3, s32 a4);
 s64 btlGuiAuthenticCommandCallPackageFunc(s64 a0, btl::Package *a1);
 void btlGuiAuthenticCommandDrawRotatedRect(s64 result, u8 a1, u8 a3, u8 a4, char a5, char a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14);
-s64 btlGuiAuthenticCommandSetSpriteAtNode(long double a1, s64 a1_, btl::Package *a3, u32 a4, btlGuiAuthenticCommandText *a4_, s64 a6);
+s64 btlGuiAuthenticCommandSetSpriteAtNode(long double a1, s64 a2, btl::Package *a3, u32 a4, btlGuiAuthenticCommandText *a5, s64 a6);
 void btlGuiAuthenticCommandDrawOutlinedQuad(s64 a0, btlGuiAuthenticCommandQuadPoints *a1, s32 a2, u8 a3, u8 a4, u8 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
 u16 *btlGuiAuthenticCommandSortItemsBuffered(u16 *result, u16 *a1, s64 a3, u64 a4, u16 *a5, s64 a6);
 u16 *btlGuiAuthenticCommandMergeSortItems(u16 *result, u16 *a1, s64 a3, u64 a4, u16 *a5);
@@ -3528,8 +3652,8 @@ void btlAuthenticCommandOnDestroy(btlAuthenticCommand *pCommand);
 void btlAuthenticCommandOnEnter(btlAuthenticCommand *pCommand);
 void btlAuthenticCommandOnLeave(btlAuthenticCommand *pCommand);
 void btlAuthenticCommandOnReset(btlAuthenticCommand *pCommand);
-f32 btlAuthenticCommandInvertMatrix(f32 *a1, _VmathMatrix4 *a1_);
-f32 btlAuthenticCommandMultiplyMatrix(f32 *a1, f32 *a1_, _VmathMatrix4 *a3);
+f32 btlAuthenticCommandInvertMatrix(f32 *a1, _VmathMatrix4 *a2);
+f32 btlAuthenticCommandMultiplyMatrix(f32 *a1, f32 *a2, _VmathMatrix4 *a3);
 gfdTask *btlAuthenticCommandInitBlend(btlAuthenticCommand *pCommand, btlAuthenticCommandBlendList *a1);
 gfdTask *btlAuthenticCommandUpdateMeshVisible(btlAuthenticCommand *a0, btlMeshVisibleWork *a1);
 void criAtomPlayer_AttachDsp(CriAtomPlayerTag *player, void *config, CriAtomDspInterfaceTag *dsp_if, void *work, s32 work_size);
@@ -3555,10 +3679,10 @@ void btlNoopFuncB(s64 a0);
 s64 btlAuthenticCommandSelectTarget(btlAuthenticCommandTargetWork *a0, btl::Package *a1);
 s64 btlAuthenticCommandResetVoice(btlAuthenticCommandVoiceWork *a0);
 void btlNoopFuncC(s64 a0);
-s64 btlSetPackageFlagOn(s64 a1, s64 a1_);
+s64 btlSetPackageFlagOn(s64 a1, s64 a2);
 s64 btlAuthenticCommandRenderTactics(btlAuthenticCommandTacticsWork *a0, btl::Package *a1);
 char *btlGuiSetCommandDrawEnable(btlCmd610188 *a0, btlGuiScopeOwner *a1);
 s64 btlGuiUpdateCommandMesh(btlCmd610440 *a0, s64 a1);
-s64 btlGuiRushPromptRender(s64 a1, s64 a1_);
+s64 btlGuiRushPromptRender(s64 a1, s64 a2);
 void btlGuiUpdateCommandPanel(btl::AuthenticCommand *a0);
 }

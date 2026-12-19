@@ -2,10 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/camera/btlCamera.h"
-#include "app/battle/datChallenge.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_DOF.h"
 
 /// Size 0x8.
@@ -137,7 +136,16 @@ typedef struct fclNameEntryBoardWork_tag
     s32 width; ///< 0x240
     u8 unk244[12]; ///< 0x244
     s32 height; ///< 0x250
-    u8 unk254[80]; ///< 0x254
+    u8 unk254[40]; ///< 0x254
+    f32 field_27c; ///< 0x27C
+    f32 field_280; ///< 0x280
+    f32 field_284; ///< 0x284
+    f32 field_288; ///< 0x288
+    f32 field_28c; ///< 0x28C
+    f32 field_290; ///< 0x290
+    f32 field_294; ///< 0x294
+    f32 field_298; ///< 0x298
+    u8 unk29c[8]; ///< 0x29C
     f32 anchorX; ///< 0x2A4
     f32 anchorY; ///< 0x2A8
     u8 align; ///< 0x2AC
@@ -154,7 +162,9 @@ typedef struct fclNameEntryBoardWork_tag
     u8 unk33c[8]; ///< 0x33C
     f32 scaleX; ///< 0x344
     f32 scaleY; ///< 0x348
-    u8 unk34c[48]; ///< 0x34C
+    u8 unk34c[16]; ///< 0x34C
+    gfdCommonVec2 origin; ///< 0x35C
+    u8 unk364[24]; ///< 0x364
     f32 minWidth; ///< 0x37C
     f32 minHeight; ///< 0x380
     u8 unk384[100]; ///< 0x384
@@ -234,9 +244,19 @@ typedef struct fclNameEntryBoardWork_tag
     u8 unk65c[8]; ///< 0x65C
     f32 progW; ///< 0x664
     f32 endW; ///< 0x668
-    u8 unk66c[88]; ///< 0x66C
+    u8 unk66c[64]; ///< 0x66C
+    f32 cellSizeX; ///< 0x6AC
+    f32 field_6b0; ///< 0x6B0
+    f32 cellStepX; ///< 0x6B4
+    f32 field_6b8; ///< 0x6B8
+    u8 unk6bc[8]; ///< 0x6BC
     s32 isDirty; ///< 0x6C4
-    u8 unk6c8[60]; ///< 0x6C8
+    u8 unk6c8[36]; ///< 0x6C8
+    f32 charSizeX; ///< 0x6EC
+    f32 field_6f0; ///< 0x6F0
+    f32 charStepX; ///< 0x6F4
+    f32 field_6f8; ///< 0x6F8
+    u8 unk6fc[8]; ///< 0x6FC
     s32 needRedraw; ///< 0x704
     u8 unk708[68]; ///< 0x708
     _C3AD596546F8B2B617B3DDAC6587CCD2 animFromX; ///< 0x74C
@@ -254,17 +274,36 @@ typedef struct fclNameEntryBoardWork_tag
     u8 unk79c[8]; ///< 0x79C
     _C3AD596546F8B2B617B3DDAC6587CCD2 holdTimer; ///< 0x7A4
     f32 holdMax; ///< 0x7A8
-    u8 unk7ac[48]; ///< 0x7AC
+    u8 unk7ac[32]; ///< 0x7AC
+    f32 slideFromX; ///< 0x7CC
+    f32 field_7d0; ///< 0x7D0
+    f32 slideToX; ///< 0x7D4
+    f32 field_7d8; ///< 0x7D8
     s32 prevStep; ///< 0x7DC
     s64 baseScale; ///< 0x7E0
     f32 cellPosX; ///< 0x7E8
-    u8 unk7ec[24]; ///< 0x7EC
+    f32 normOffX; ///< 0x7EC
+    f32 field_7f0; ///< 0x7F0
+    f32 selOffX; ///< 0x7F4
+    f32 field_7f8; ///< 0x7F8
+    f32 animOffX; ///< 0x7FC
+    f32 field_800; ///< 0x800
     s32 cellMode; ///< 0x804
     f32 cellPosY; ///< 0x808
-    u8 unk80c[24]; ///< 0x80C
+    f32 leftOffX; ///< 0x80C
+    f32 field_810; ///< 0x810
+    f32 rightOffX; ///< 0x814
+    f32 field_818; ///< 0x818
+    f32 edgeOffX; ///< 0x81C
+    f32 field_820; ///< 0x820
     s32 cellCount; ///< 0x824
     f32 cellPosZ; ///< 0x828
-    u8 unk82c[24]; ///< 0x82C
+    f32 fullOffX; ///< 0x82C
+    f32 field_830; ///< 0x830
+    f32 maxOffX; ///< 0x834
+    f32 field_838; ///< 0x838
+    f32 extOffX; ///< 0x83C
+    f32 field_840; ///< 0x840
     s32 cellFlag; ///< 0x844
     f32 cellPosW; ///< 0x848
     u8 unk84c[1132]; ///< 0x84C
@@ -282,7 +321,8 @@ typedef struct fclNameEntryBoardWork_tag
     s32 curStep; ///< 0x1EC8
     u8 unk1ecc[4]; ///< 0x1ECC
     s16 isOn; ///< 0x1ED0
-    u8 unk1ed2[2566]; ///< 0x1ED2
+    u8 unk1ed2[1542]; ///< 0x1ED2
+    u16 nameBuf[512]; ///< 0x24D8
     s16 inputHold; ///< 0x28D8
     s16 inputPress; ///< 0x28DA
     s16 inputRelease; ///< 0x28DC
@@ -454,6 +494,15 @@ OFFSET_ASSERT(fclNameEntryBoardWork, width, 576);
 OFFSET_ASSERT(fclNameEntryBoardWork, unk244, 580);
 OFFSET_ASSERT(fclNameEntryBoardWork, height, 592);
 OFFSET_ASSERT(fclNameEntryBoardWork, unk254, 596);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_27c, 636);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_280, 640);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_284, 644);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_288, 648);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_28c, 652);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_290, 656);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_294, 660);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_298, 664);
+OFFSET_ASSERT(fclNameEntryBoardWork, unk29c, 668);
 OFFSET_ASSERT(fclNameEntryBoardWork, anchorX, 676);
 OFFSET_ASSERT(fclNameEntryBoardWork, anchorY, 680);
 OFFSET_ASSERT(fclNameEntryBoardWork, align, 684);
@@ -471,6 +520,8 @@ OFFSET_ASSERT(fclNameEntryBoardWork, unk33c, 828);
 OFFSET_ASSERT(fclNameEntryBoardWork, scaleX, 836);
 OFFSET_ASSERT(fclNameEntryBoardWork, scaleY, 840);
 OFFSET_ASSERT(fclNameEntryBoardWork, unk34c, 844);
+OFFSET_ASSERT(fclNameEntryBoardWork, origin, 860);
+OFFSET_ASSERT(fclNameEntryBoardWork, unk364, 868);
 OFFSET_ASSERT(fclNameEntryBoardWork, minWidth, 892);
 OFFSET_ASSERT(fclNameEntryBoardWork, minHeight, 896);
 OFFSET_ASSERT(fclNameEntryBoardWork, unk384, 900);
@@ -551,8 +602,18 @@ OFFSET_ASSERT(fclNameEntryBoardWork, unk65c, 1628);
 OFFSET_ASSERT(fclNameEntryBoardWork, progW, 1636);
 OFFSET_ASSERT(fclNameEntryBoardWork, endW, 1640);
 OFFSET_ASSERT(fclNameEntryBoardWork, unk66c, 1644);
+OFFSET_ASSERT(fclNameEntryBoardWork, cellSizeX, 1708);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_6b0, 1712);
+OFFSET_ASSERT(fclNameEntryBoardWork, cellStepX, 1716);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_6b8, 1720);
+OFFSET_ASSERT(fclNameEntryBoardWork, unk6bc, 1724);
 OFFSET_ASSERT(fclNameEntryBoardWork, isDirty, 1732);
 OFFSET_ASSERT(fclNameEntryBoardWork, unk6c8, 1736);
+OFFSET_ASSERT(fclNameEntryBoardWork, charSizeX, 1772);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_6f0, 1776);
+OFFSET_ASSERT(fclNameEntryBoardWork, charStepX, 1780);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_6f8, 1784);
+OFFSET_ASSERT(fclNameEntryBoardWork, unk6fc, 1788);
 OFFSET_ASSERT(fclNameEntryBoardWork, needRedraw, 1796);
 OFFSET_ASSERT(fclNameEntryBoardWork, unk708, 1800);
 OFFSET_ASSERT(fclNameEntryBoardWork, animFromX, 1868);
@@ -571,16 +632,35 @@ OFFSET_ASSERT(fclNameEntryBoardWork, unk79c, 1948);
 OFFSET_ASSERT(fclNameEntryBoardWork, holdTimer, 1956);
 OFFSET_ASSERT(fclNameEntryBoardWork, holdMax, 1960);
 OFFSET_ASSERT(fclNameEntryBoardWork, unk7ac, 1964);
+OFFSET_ASSERT(fclNameEntryBoardWork, slideFromX, 1996);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_7d0, 2000);
+OFFSET_ASSERT(fclNameEntryBoardWork, slideToX, 2004);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_7d8, 2008);
 OFFSET_ASSERT(fclNameEntryBoardWork, prevStep, 2012);
 OFFSET_ASSERT(fclNameEntryBoardWork, baseScale, 2016);
 OFFSET_ASSERT(fclNameEntryBoardWork, cellPosX, 2024);
-OFFSET_ASSERT(fclNameEntryBoardWork, unk7ec, 2028);
+OFFSET_ASSERT(fclNameEntryBoardWork, normOffX, 2028);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_7f0, 2032);
+OFFSET_ASSERT(fclNameEntryBoardWork, selOffX, 2036);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_7f8, 2040);
+OFFSET_ASSERT(fclNameEntryBoardWork, animOffX, 2044);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_800, 2048);
 OFFSET_ASSERT(fclNameEntryBoardWork, cellMode, 2052);
 OFFSET_ASSERT(fclNameEntryBoardWork, cellPosY, 2056);
-OFFSET_ASSERT(fclNameEntryBoardWork, unk80c, 2060);
+OFFSET_ASSERT(fclNameEntryBoardWork, leftOffX, 2060);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_810, 2064);
+OFFSET_ASSERT(fclNameEntryBoardWork, rightOffX, 2068);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_818, 2072);
+OFFSET_ASSERT(fclNameEntryBoardWork, edgeOffX, 2076);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_820, 2080);
 OFFSET_ASSERT(fclNameEntryBoardWork, cellCount, 2084);
 OFFSET_ASSERT(fclNameEntryBoardWork, cellPosZ, 2088);
-OFFSET_ASSERT(fclNameEntryBoardWork, unk82c, 2092);
+OFFSET_ASSERT(fclNameEntryBoardWork, fullOffX, 2092);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_830, 2096);
+OFFSET_ASSERT(fclNameEntryBoardWork, maxOffX, 2100);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_838, 2104);
+OFFSET_ASSERT(fclNameEntryBoardWork, extOffX, 2108);
+OFFSET_ASSERT(fclNameEntryBoardWork, field_840, 2112);
 OFFSET_ASSERT(fclNameEntryBoardWork, cellFlag, 2116);
 OFFSET_ASSERT(fclNameEntryBoardWork, cellPosW, 2120);
 OFFSET_ASSERT(fclNameEntryBoardWork, unk84c, 2124);
@@ -599,6 +679,7 @@ OFFSET_ASSERT(fclNameEntryBoardWork, curStep, 7880);
 OFFSET_ASSERT(fclNameEntryBoardWork, unk1ecc, 7884);
 OFFSET_ASSERT(fclNameEntryBoardWork, isOn, 7888);
 OFFSET_ASSERT(fclNameEntryBoardWork, unk1ed2, 7890);
+OFFSET_ASSERT(fclNameEntryBoardWork, nameBuf, 9432);
 OFFSET_ASSERT(fclNameEntryBoardWork, inputHold, 10456);
 OFFSET_ASSERT(fclNameEntryBoardWork, inputPress, 10458);
 OFFSET_ASSERT(fclNameEntryBoardWork, inputRelease, 10460);
@@ -685,7 +766,8 @@ typedef struct fclNameEntryCellWork_tag
 {
     u8 unk0[36]; ///< 0x0
     u8 isValid; ///< 0x24
-    u8 unk25[10419]; ///< 0x25
+    u8 unk25[9395]; ///< 0x25
+    s16 charCodes[512]; ///< 0x24D8
     s16 cellCode; ///< 0x28D8
     s16 cellStateA; ///< 0x28DA
     s16 cellStateB; ///< 0x28DC
@@ -712,6 +794,7 @@ SIZE_ASSERT(fclNameEntryCellWork, 11552);
 OFFSET_ASSERT(fclNameEntryCellWork, unk0, 0);
 OFFSET_ASSERT(fclNameEntryCellWork, isValid, 36);
 OFFSET_ASSERT(fclNameEntryCellWork, unk25, 37);
+OFFSET_ASSERT(fclNameEntryCellWork, charCodes, 9432);
 OFFSET_ASSERT(fclNameEntryCellWork, cellCode, 10456);
 OFFSET_ASSERT(fclNameEntryCellWork, cellStateA, 10458);
 OFFSET_ASSERT(fclNameEntryCellWork, cellStateB, 10460);
@@ -737,13 +820,17 @@ OFFSET_ASSERT(fclNameEntryCellWork, isFinished, 11548);
 /// Size 0xAC.
 typedef struct fclNameEntryCursorLayout_tag
 {
-    u8 unk0[160]; ///< 0x0
+    u8 unk0[132]; ///< 0x0
+    f32 cursorOffX; ///< 0x84
+    u8 unk88[24]; ///< 0x88
     f32 cursorScale; ///< 0xA0
     f32 posFrom; ///< 0xA4
     f32 posTo; ///< 0xA8
 } fclNameEntryCursorLayout;
 SIZE_ASSERT(fclNameEntryCursorLayout, 172);
 OFFSET_ASSERT(fclNameEntryCursorLayout, unk0, 0);
+OFFSET_ASSERT(fclNameEntryCursorLayout, cursorOffX, 132);
+OFFSET_ASSERT(fclNameEntryCursorLayout, unk88, 136);
 OFFSET_ASSERT(fclNameEntryCursorLayout, cursorScale, 160);
 OFFSET_ASSERT(fclNameEntryCursorLayout, posFrom, 164);
 OFFSET_ASSERT(fclNameEntryCursorLayout, posTo, 168);
@@ -860,37 +947,61 @@ typedef struct fclNameEntryWork_tag
     _C3AD596546F8B2B617B3DDAC6587CCD2 posY; ///< 0x278
     u8 unk27c[32]; ///< 0x27C
     s32 pendingCount; ///< 0x29C
-    u8 unk2a0[484]; ///< 0x2A0
+    u8 unk2a0[468]; ///< 0x2A0
+    f32 scaleStartX; ///< 0x474
+    f32 field_478; ///< 0x478
+    f32 scaleEndX; ///< 0x47C
+    f32 field_480; ///< 0x480
     u8 isMarked; ///< 0x484
     u8 unk485[3]; ///< 0x485
     s64 scaleVec; ///< 0x488
     s64 scale; ///< 0x490
     u8 isShown; ///< 0x498
-    u8 unk499[19]; ///< 0x499
+    u8 unk499[3]; ///< 0x499
+    f32 sizeStartX; ///< 0x49C
+    f32 field_4a0; ///< 0x4A0
+    f32 sizeEndX; ///< 0x4A4
+    f32 field_4a8; ///< 0x4A8
     u8 isLit; ///< 0x4AC
     u8 unk4ad[3]; ///< 0x4AD
     s64 sizeVec; ///< 0x4B0
     s64 zoom; ///< 0x4B8
     u8 isPlaying; ///< 0x4C0
-    u8 unk4c1[19]; ///< 0x4C1
+    u8 unk4c1[3]; ///< 0x4C1
+    f32 offsetStartX; ///< 0x4C4
+    f32 field_4c8; ///< 0x4C8
+    f32 offsetEndX; ///< 0x4CC
+    f32 field_4d0; ///< 0x4D0
     u8 isFaded; ///< 0x4D4
     u8 unk4d5[3]; ///< 0x4D5
     s64 offsetVec; ///< 0x4D8
     s64 speed; ///< 0x4E0
     u8 isBlinking; ///< 0x4E8
-    u8 unk4e9[19]; ///< 0x4E9
+    u8 unk4e9[3]; ///< 0x4E9
+    f32 stepStartX; ///< 0x4EC
+    f32 field_4f0; ///< 0x4F0
+    f32 stepEndX; ///< 0x4F4
+    f32 field_4f8; ///< 0x4F8
     u8 isHighlight; ///< 0x4FC
     u8 unk4fd[3]; ///< 0x4FD
     s64 stepVec; ///< 0x500
     s64 weight; ///< 0x508
     u8 isSticky; ///< 0x510
-    u8 unk511[19]; ///< 0x511
+    u8 unk511[3]; ///< 0x511
+    f32 dirStartX; ///< 0x514
+    f32 field_518; ///< 0x518
+    f32 dirEndX; ///< 0x51C
+    f32 field_520; ///< 0x520
     u8 isPinned; ///< 0x524
     u8 unk525[3]; ///< 0x525
     s64 dirVec; ///< 0x528
     s64 gain; ///< 0x530
     u8 isRolled; ///< 0x538
-    u8 unk539[59]; ///< 0x539
+    u8 unk539[43]; ///< 0x539
+    f32 slotStartX; ///< 0x564
+    f32 field_568; ///< 0x568
+    f32 slotEndX; ///< 0x56C
+    f32 field_570; ///< 0x570
     u8 isOpen; ///< 0x574
     u8 unk575[143]; ///< 0x575
     s32 slotState; ///< 0x604
@@ -900,14 +1011,34 @@ typedef struct fclNameEntryWork_tag
     s32 slotIndex; ///< 0x644
     u8 unk648[28]; ///< 0x648
     s32 slotCount; ///< 0x664
-    u8 unk668[92]; ///< 0x668
+    u8 unk668[68]; ///< 0x668
+    f32 hitAreaStartX; ///< 0x6AC
+    f32 field_6b0; ///< 0x6B0
+    f32 hitAreaEndX; ///< 0x6B4
+    f32 field_6b8; ///< 0x6B8
+    u8 unk6bc[8]; ///< 0x6BC
     s32 hitCount; ///< 0x6C4
     f32 progress; ///< 0x6C8
-    u8 unk6cc[56]; ///< 0x6CC
+    u8 unk6cc[32]; ///< 0x6CC
+    f32 focusBoundX; ///< 0x6EC
+    f32 field_6f0; ///< 0x6F0
+    f32 focusBoundEndX; ///< 0x6F4
+    f32 field_6f8; ///< 0x6F8
+    u8 unk6fc[8]; ///< 0x6FC
     s32 focusIndex; ///< 0x704
-    u8 unk708[92]; ///< 0x708
+    u8 unk708[68]; ///< 0x708
+    f32 scrollBoundX; ///< 0x74C
+    f32 field_750; ///< 0x750
+    f32 scrollBoundEndX; ///< 0x754
+    f32 field_758; ///< 0x758
+    u8 unk75c[8]; ///< 0x75C
     s32 scrollPos; ///< 0x764
-    u8 unk768[60]; ///< 0x768
+    u8 unk768[36]; ///< 0x768
+    f32 cursorBoundX; ///< 0x78C
+    f32 field_790; ///< 0x790
+    f32 cursorBoundEndX; ///< 0x794
+    f32 field_798; ///< 0x798
+    u8 unk79c[8]; ///< 0x79C
     s32 cursorPos; ///< 0x7A4
     u8 unk7a8[1246]; ///< 0x7A8
     u8 statusBits; ///< 0xC86
@@ -925,7 +1056,8 @@ typedef struct fclNameEntryWork_tag
     s32 rangeCount; ///< 0x1EC8
     u8 unk1ecc[4]; ///< 0x1ECC
     s16 frameLeft; ///< 0x1ED0
-    u8 unk1ed2[516]; ///< 0x1ED2
+    u8 unk1ed2[512]; ///< 0x1ED2
+    s16 colViewIds[2]; ///< 0x20D2
     s16 curSlot; ///< 0x20D6
     u8 unk20d8[512]; ///< 0x20D8
     s32 rowView; ///< 0x22D8
@@ -1061,36 +1193,60 @@ OFFSET_ASSERT(fclNameEntryWork, posY, 632);
 OFFSET_ASSERT(fclNameEntryWork, unk27c, 636);
 OFFSET_ASSERT(fclNameEntryWork, pendingCount, 668);
 OFFSET_ASSERT(fclNameEntryWork, unk2a0, 672);
+OFFSET_ASSERT(fclNameEntryWork, scaleStartX, 1140);
+OFFSET_ASSERT(fclNameEntryWork, field_478, 1144);
+OFFSET_ASSERT(fclNameEntryWork, scaleEndX, 1148);
+OFFSET_ASSERT(fclNameEntryWork, field_480, 1152);
 OFFSET_ASSERT(fclNameEntryWork, isMarked, 1156);
 OFFSET_ASSERT(fclNameEntryWork, unk485, 1157);
 OFFSET_ASSERT(fclNameEntryWork, scaleVec, 1160);
 OFFSET_ASSERT(fclNameEntryWork, scale, 1168);
 OFFSET_ASSERT(fclNameEntryWork, isShown, 1176);
 OFFSET_ASSERT(fclNameEntryWork, unk499, 1177);
+OFFSET_ASSERT(fclNameEntryWork, sizeStartX, 1180);
+OFFSET_ASSERT(fclNameEntryWork, field_4a0, 1184);
+OFFSET_ASSERT(fclNameEntryWork, sizeEndX, 1188);
+OFFSET_ASSERT(fclNameEntryWork, field_4a8, 1192);
 OFFSET_ASSERT(fclNameEntryWork, isLit, 1196);
 OFFSET_ASSERT(fclNameEntryWork, unk4ad, 1197);
 OFFSET_ASSERT(fclNameEntryWork, sizeVec, 1200);
 OFFSET_ASSERT(fclNameEntryWork, zoom, 1208);
 OFFSET_ASSERT(fclNameEntryWork, isPlaying, 1216);
 OFFSET_ASSERT(fclNameEntryWork, unk4c1, 1217);
+OFFSET_ASSERT(fclNameEntryWork, offsetStartX, 1220);
+OFFSET_ASSERT(fclNameEntryWork, field_4c8, 1224);
+OFFSET_ASSERT(fclNameEntryWork, offsetEndX, 1228);
+OFFSET_ASSERT(fclNameEntryWork, field_4d0, 1232);
 OFFSET_ASSERT(fclNameEntryWork, isFaded, 1236);
 OFFSET_ASSERT(fclNameEntryWork, unk4d5, 1237);
 OFFSET_ASSERT(fclNameEntryWork, offsetVec, 1240);
 OFFSET_ASSERT(fclNameEntryWork, speed, 1248);
 OFFSET_ASSERT(fclNameEntryWork, isBlinking, 1256);
 OFFSET_ASSERT(fclNameEntryWork, unk4e9, 1257);
+OFFSET_ASSERT(fclNameEntryWork, stepStartX, 1260);
+OFFSET_ASSERT(fclNameEntryWork, field_4f0, 1264);
+OFFSET_ASSERT(fclNameEntryWork, stepEndX, 1268);
+OFFSET_ASSERT(fclNameEntryWork, field_4f8, 1272);
 OFFSET_ASSERT(fclNameEntryWork, isHighlight, 1276);
 OFFSET_ASSERT(fclNameEntryWork, unk4fd, 1277);
 OFFSET_ASSERT(fclNameEntryWork, stepVec, 1280);
 OFFSET_ASSERT(fclNameEntryWork, weight, 1288);
 OFFSET_ASSERT(fclNameEntryWork, isSticky, 1296);
 OFFSET_ASSERT(fclNameEntryWork, unk511, 1297);
+OFFSET_ASSERT(fclNameEntryWork, dirStartX, 1300);
+OFFSET_ASSERT(fclNameEntryWork, field_518, 1304);
+OFFSET_ASSERT(fclNameEntryWork, dirEndX, 1308);
+OFFSET_ASSERT(fclNameEntryWork, field_520, 1312);
 OFFSET_ASSERT(fclNameEntryWork, isPinned, 1316);
 OFFSET_ASSERT(fclNameEntryWork, unk525, 1317);
 OFFSET_ASSERT(fclNameEntryWork, dirVec, 1320);
 OFFSET_ASSERT(fclNameEntryWork, gain, 1328);
 OFFSET_ASSERT(fclNameEntryWork, isRolled, 1336);
 OFFSET_ASSERT(fclNameEntryWork, unk539, 1337);
+OFFSET_ASSERT(fclNameEntryWork, slotStartX, 1380);
+OFFSET_ASSERT(fclNameEntryWork, field_568, 1384);
+OFFSET_ASSERT(fclNameEntryWork, slotEndX, 1388);
+OFFSET_ASSERT(fclNameEntryWork, field_570, 1392);
 OFFSET_ASSERT(fclNameEntryWork, isOpen, 1396);
 OFFSET_ASSERT(fclNameEntryWork, unk575, 1397);
 OFFSET_ASSERT(fclNameEntryWork, slotState, 1540);
@@ -1101,13 +1257,33 @@ OFFSET_ASSERT(fclNameEntryWork, slotIndex, 1604);
 OFFSET_ASSERT(fclNameEntryWork, unk648, 1608);
 OFFSET_ASSERT(fclNameEntryWork, slotCount, 1636);
 OFFSET_ASSERT(fclNameEntryWork, unk668, 1640);
+OFFSET_ASSERT(fclNameEntryWork, hitAreaStartX, 1708);
+OFFSET_ASSERT(fclNameEntryWork, field_6b0, 1712);
+OFFSET_ASSERT(fclNameEntryWork, hitAreaEndX, 1716);
+OFFSET_ASSERT(fclNameEntryWork, field_6b8, 1720);
+OFFSET_ASSERT(fclNameEntryWork, unk6bc, 1724);
 OFFSET_ASSERT(fclNameEntryWork, hitCount, 1732);
 OFFSET_ASSERT(fclNameEntryWork, progress, 1736);
 OFFSET_ASSERT(fclNameEntryWork, unk6cc, 1740);
+OFFSET_ASSERT(fclNameEntryWork, focusBoundX, 1772);
+OFFSET_ASSERT(fclNameEntryWork, field_6f0, 1776);
+OFFSET_ASSERT(fclNameEntryWork, focusBoundEndX, 1780);
+OFFSET_ASSERT(fclNameEntryWork, field_6f8, 1784);
+OFFSET_ASSERT(fclNameEntryWork, unk6fc, 1788);
 OFFSET_ASSERT(fclNameEntryWork, focusIndex, 1796);
 OFFSET_ASSERT(fclNameEntryWork, unk708, 1800);
+OFFSET_ASSERT(fclNameEntryWork, scrollBoundX, 1868);
+OFFSET_ASSERT(fclNameEntryWork, field_750, 1872);
+OFFSET_ASSERT(fclNameEntryWork, scrollBoundEndX, 1876);
+OFFSET_ASSERT(fclNameEntryWork, field_758, 1880);
+OFFSET_ASSERT(fclNameEntryWork, unk75c, 1884);
 OFFSET_ASSERT(fclNameEntryWork, scrollPos, 1892);
 OFFSET_ASSERT(fclNameEntryWork, unk768, 1896);
+OFFSET_ASSERT(fclNameEntryWork, cursorBoundX, 1932);
+OFFSET_ASSERT(fclNameEntryWork, field_790, 1936);
+OFFSET_ASSERT(fclNameEntryWork, cursorBoundEndX, 1940);
+OFFSET_ASSERT(fclNameEntryWork, field_798, 1944);
+OFFSET_ASSERT(fclNameEntryWork, unk79c, 1948);
 OFFSET_ASSERT(fclNameEntryWork, cursorPos, 1956);
 OFFSET_ASSERT(fclNameEntryWork, unk7a8, 1960);
 OFFSET_ASSERT(fclNameEntryWork, statusBits, 3206);
@@ -1126,6 +1302,7 @@ OFFSET_ASSERT(fclNameEntryWork, rangeCount, 7880);
 OFFSET_ASSERT(fclNameEntryWork, unk1ecc, 7884);
 OFFSET_ASSERT(fclNameEntryWork, frameLeft, 7888);
 OFFSET_ASSERT(fclNameEntryWork, unk1ed2, 7890);
+OFFSET_ASSERT(fclNameEntryWork, colViewIds, 8402);
 OFFSET_ASSERT(fclNameEntryWork, curSlot, 8406);
 OFFSET_ASSERT(fclNameEntryWork, unk20d8, 8408);
 OFFSET_ASSERT(fclNameEntryWork, rowView, 8920);
@@ -1273,7 +1450,10 @@ typedef struct khNameEntryDrawWork_tag
     u8 unkc2[6]; ///< 0xC2
     s32 timeLimit; ///< 0xC8
     u8 active; ///< 0xCC
-    u8 unkcd[407]; ///< 0xCD
+    u8 unkcd[3]; ///< 0xCD
+    fclNameEntryCursorLayout cursorLayout; ///< 0xD0
+    u8 unk17c[60]; ///< 0x17C
+    fclNameEntryCursorLayout cursorLayoutSub; ///< 0x1B8
     s32 selIndex; ///< 0x264
     s32 subIndex; ///< 0x268
     s32 prevSelIndex; ///< 0x26C
@@ -1413,7 +1593,8 @@ typedef struct khNameEntryDrawWork_tag
     s32 stopFlag; ///< 0x644
     u8 unk648[28]; ///< 0x648
     s32 doneFlag; ///< 0x664
-    u8 unk668[1564]; ///< 0x668
+    u8 unk668[1500]; ///< 0x668
+    s32 fadeWeights[16]; ///< 0xC44
     s16 prevMask; ///< 0xC84
     s16 pressMask; ///< 0xC86
     s16 curMask; ///< 0xC88
@@ -1432,7 +1613,8 @@ typedef struct khNameEntryDrawWork_tag
     s16 slotH; ///< 0x20E4
     s16 slotI; ///< 0x20E6
     s16 slotJ; ///< 0x20E8
-    u8 unk20ea[2030]; ///< 0x20EA
+    u8 unk20ea[1006]; ///< 0x20EA
+    u8 slotBuf[1024]; ///< 0x24D8
     _E5436A9DEB19F11343FF266A8D0CFE2D slotPackA; ///< 0x28D8
     _E5436A9DEB19F11343FF266A8D0CFE2D slotPackB; ///< 0x28E0
     _E5436A9DEB19F11343FF266A8D0CFE2D slotPackC; ///< 0x28E8
@@ -1505,6 +1687,9 @@ OFFSET_ASSERT(khNameEntryDrawWork, unkc2, 194);
 OFFSET_ASSERT(khNameEntryDrawWork, timeLimit, 200);
 OFFSET_ASSERT(khNameEntryDrawWork, active, 204);
 OFFSET_ASSERT(khNameEntryDrawWork, unkcd, 205);
+OFFSET_ASSERT(khNameEntryDrawWork, cursorLayout, 208);
+OFFSET_ASSERT(khNameEntryDrawWork, unk17c, 380);
+OFFSET_ASSERT(khNameEntryDrawWork, cursorLayoutSub, 440);
 OFFSET_ASSERT(khNameEntryDrawWork, selIndex, 612);
 OFFSET_ASSERT(khNameEntryDrawWork, subIndex, 616);
 OFFSET_ASSERT(khNameEntryDrawWork, prevSelIndex, 620);
@@ -1645,6 +1830,7 @@ OFFSET_ASSERT(khNameEntryDrawWork, stopFlag, 1604);
 OFFSET_ASSERT(khNameEntryDrawWork, unk648, 1608);
 OFFSET_ASSERT(khNameEntryDrawWork, doneFlag, 1636);
 OFFSET_ASSERT(khNameEntryDrawWork, unk668, 1640);
+OFFSET_ASSERT(khNameEntryDrawWork, fadeWeights, 3140);
 OFFSET_ASSERT(khNameEntryDrawWork, prevMask, 3204);
 OFFSET_ASSERT(khNameEntryDrawWork, pressMask, 3206);
 OFFSET_ASSERT(khNameEntryDrawWork, curMask, 3208);
@@ -1664,6 +1850,7 @@ OFFSET_ASSERT(khNameEntryDrawWork, slotH, 8420);
 OFFSET_ASSERT(khNameEntryDrawWork, slotI, 8422);
 OFFSET_ASSERT(khNameEntryDrawWork, slotJ, 8424);
 OFFSET_ASSERT(khNameEntryDrawWork, unk20ea, 8426);
+OFFSET_ASSERT(khNameEntryDrawWork, slotBuf, 9432);
 OFFSET_ASSERT(khNameEntryDrawWork, slotPackA, 10456);
 OFFSET_ASSERT(khNameEntryDrawWork, slotPackB, 10464);
 OFFSET_ASSERT(khNameEntryDrawWork, slotPackC, 10472);
@@ -1699,7 +1886,7 @@ OFFSET_ASSERT(khNameEntryDrawWork, unk318a, 12682);
 extern "C" {
 #endif
 void fclNameEntryInitInput(fclCmbMenuInput *a0);
-s64 fclNameEntryCountInputChars(s32 *a1, s32 a1_, u32 *a3);
+s64 fclNameEntryCountInputChars(s32 *a1, s32 a2, u32 *a3);
 void fclNameEntryConvertText(fclNameEntryTextTransform *a0, u8 a1, u8 a2, u8 a3, u8 a4, long double a5, long double a6, long double a7, long double a8, long double a9, long double a10);
 s64 fclNameEntryReleaseResources(void);
 s64 fclNameEntryStart(s64 a1);
@@ -1710,13 +1897,13 @@ s64 fclNameEntryStartCheck(void);
 char existNameEntry(void);
 void fclNameEntryResetParticles(fclNameEntryParticleWork *a0);
 void fclNameEntryRun(khNameEntryDrawWork *a0);
-s64 fclNameEntryGetState(s64 a1, s64 a1_);
+s64 fclNameEntryGetState(s64 a1, s64 a2);
 void fclNameEntryInit(void *a0, char a1);
 s64 fclNameEntryUpdateSwkbdCells(fclNameEntryWork *a0);
 void fclNameEntryDrawCursor(fclNameEntryCursorLayout *a0);
 void fclNameEntryDraw(void *a0);
-s64 nameEntryCheckName(void *a0);
-s64 fclNameEntryPushInputChar(s64 a1, s64 a1_);
+s32 nameEntryCheckName(void *a0);
+s64 fclNameEntryPushInputChar(s64 a1, s64 a2);
 void fclNameEntrySetCharCell(fclNameEntryCellWork *a0, s16 a1, s32 a2);
 s64 softwareKeyboardThreadFunc(void);
 void fclNameEntryResetCells(s64 a0, s64 a1, s64 a2, s32 a3);

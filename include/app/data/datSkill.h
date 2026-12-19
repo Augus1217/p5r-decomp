@@ -195,16 +195,16 @@ char datSkillIsValid(datSkillEfficacy *pEfficacy);
 u32 datSkillCheckSupportEffectiveness(datUnit *pUnit, u32 support);
 s64 datSkillCalcEfficacyMultiple(datSkillAttackContext *a0, datSkillAttackTarget *a1, u32 a3, u32 a4, datSkillConditionFlags *a5);
 char datSkillIsNormalAttack(u32 skillID);
-s64 datSkillCanApplyBad(s64 a0, datUnit *a1, datUnit *a2, u32 a3, u32 a4, u32 a5);
+s32 datSkillCanApplyBad(s64 a0, datUnit *a1, datUnit *a2, u32 a3, u32 a4, u32 a5);
 char datSkillIsDrain(u16 skillID, u8 type);
 u32 datSkillCheckEffectiveness(datUnit *pTarget, datSkillEfficacy *pEfficacy, char full);
 char datSkillAffect(datUnit *pTarget, datSkillEfficacy *pEfficacy, u32 index);
 s64 datSkillHasConditionFlagA(s64 skillId);
 s64 datSkillHasConditionFlagB(s64 skillId);
-s64 datSkillIsExtraEffectGroup(s64 skillId);
-s64 datSkillHasSupport(s64 skillId);
+s32 datSkillIsExtraEffectGroup(s64 skillId);
+s32 datSkillHasSupport(s64 skillId);
 bool datSkillHasNoCondition(u16 skillId);
-s64 datSkillIsHealing(s64 a1, s64 a1_);
+s32 datSkillIsHealing(s64 a1, s64 a2);
 char datSkillIsDamage(u32 skillID, u8 type);
 char datSkillIsFixDamage(u16 skillID, u8 type);
 bool datSkillIsBadStatus(u16 skillId);
@@ -216,9 +216,9 @@ u8 datSkillGetTargetType(u32 skillID);
 u8 datSkillGetTargetArea(u32 skillID);
 u8 datSkillGetTargetRule(u32 skillID);
 bool datSkillIsSupport(u16 skillId);
-s64 datUnitCanReceiveTechnical(datUnit *a0, u64 a1);
+s32 datUnitCanReceiveTechnical(datUnit *a0, u64 a1);
 bool datSkillMatchArg(datSkillMatchCondition *a0, u16 a1);
-u32 *datUnitFindTechnicalAilment(datUnit *a1, u32 a1_);
+u32 *datUnitFindTechnicalAilment(datUnit *a1, u32 a2);
 #ifdef __cplusplus
 }
 #endif

@@ -8,7 +8,7 @@ struct Curl_addrinfo
 {
     u8 m_unk0[4]; ///< 0x0
     s32 ai_family; ///< 0x4
-    u8 m_unk8[4]; ///< 0x8
+    s32 ai_flags; ///< 0x8
     s32 ai_protocol; ///< 0xC
     s32 ai_addrlen; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
@@ -18,7 +18,7 @@ struct Curl_addrinfo
 SIZE_ASSERT(Curl_addrinfo, 40);
 OFFSET_ASSERT(Curl_addrinfo, m_unk0, 0);
 OFFSET_ASSERT(Curl_addrinfo, ai_family, 4);
-OFFSET_ASSERT(Curl_addrinfo, m_unk8, 8);
+OFFSET_ASSERT(Curl_addrinfo, ai_flags, 8);
 OFFSET_ASSERT(Curl_addrinfo, ai_protocol, 12);
 OFFSET_ASSERT(Curl_addrinfo, ai_addrlen, 16);
 OFFSET_ASSERT(Curl_addrinfo, m_unk14, 20);

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/enemy/fldEnemyEncountPanel.h"
 
 #ifdef __cplusplus
 /// Size 0x8.
@@ -99,7 +100,7 @@ typedef struct shdCameraState_tag
     s64 rangeMin; ///< 0x150
     s64 frameCount; ///< 0x158
     s32 smoothRate; ///< 0x160
-    u8 unk15c[4]; ///< 0x164
+    f32 smoothFactor; ///< 0x164
     s32 smoothTime; ///< 0x168
     f32 eyeBaseX; ///< 0x16C
     u8 unk170[4]; ///< 0x170
@@ -127,7 +128,7 @@ typedef struct shdCameraState_tag
     s32 camFlags; ///< 0x1E0
     s32 camMode; ///< 0x1E4
     s32 pitchRate; ///< 0x1E8
-    u8 unk1e4[4]; ///< 0x1EC
+    f32 pitchScale; ///< 0x1EC
     s32 pivotRate; ///< 0x1F0
     f32 pivotBaseX; ///< 0x1F4
     u8 unk1f8[4]; ///< 0x1F8
@@ -246,35 +247,43 @@ typedef struct shdCameraState_tag
     s64 unk3fc; ///< 0x418
     u8 unk404[4]; ///< 0x420
     s32 unk408; ///< 0x424
-    u8 unk40c[104]; ///< 0x428
+    u8 unk40c[72]; ///< 0x428
+    fldCameraParam paramA; ///< 0x470
     s32 layerA; ///< 0x490
     u8 unk494_[24]; ///< 0x494
     s32 unk490; ///< 0x4AC
-    u8 unk494[104]; ///< 0x4B0
+    u8 unk494[72]; ///< 0x4B0
+    fldCameraParam paramB; ///< 0x4F8
     s32 layerB; ///< 0x518
     u8 unk51c_[24]; ///< 0x51C
     s32 unk518; ///< 0x534
-    u8 unk51c[104]; ///< 0x538
+    u8 unk51c[72]; ///< 0x538
+    fldCameraParam paramC; ///< 0x580
     s32 layerC; ///< 0x5A0
     u8 unk5a4_[24]; ///< 0x5A4
     s32 unk5a0; ///< 0x5BC
-    u8 unk5a4[104]; ///< 0x5C0
+    u8 unk5a4[72]; ///< 0x5C0
+    fldCameraParam paramD; ///< 0x608
     s32 layerD; ///< 0x628
     u8 unk62c_[24]; ///< 0x62C
     s32 unk628; ///< 0x644
-    u8 unk62c[104]; ///< 0x648
+    u8 unk62c[72]; ///< 0x648
+    fldCameraParam paramE; ///< 0x690
     s32 layerE; ///< 0x6B0
     u8 unk6b4_[24]; ///< 0x6B4
     s32 unk6b0; ///< 0x6CC
-    u8 unk6b4[104]; ///< 0x6D0
+    u8 unk6b4[72]; ///< 0x6D0
+    fldCameraParam paramF; ///< 0x718
     s32 layerF; ///< 0x738
     u8 unk73c_[24]; ///< 0x73C
     s32 unk738; ///< 0x754
-    u8 unk73c[104]; ///< 0x758
+    u8 unk73c[72]; ///< 0x758
+    fldCameraParam paramG; ///< 0x7A0
     s32 layerG; ///< 0x7C0
     u8 unk7c4_[24]; ///< 0x7C4
     s32 unk7c0; ///< 0x7DC
-    u8 unk7c4[104]; ///< 0x7E0
+    u8 unk7c4[72]; ///< 0x7E0
+    fldCameraParam paramH; ///< 0x828
     s32 layerH; ///< 0x848
     u8 unk84c_[4]; ///< 0x84C
     s32 presetSlot; ///< 0x850
@@ -328,7 +337,9 @@ typedef struct shdCameraState_tag
     s32 unka34; ///< 0xA50
     u8 unka38[12]; ///< 0xA54
     u32 stateCount; ///< 0xA60
-    u8 unka64[16]; ///< 0xA64
+    u8 unka64[8]; ///< 0xA64
+    f32 fadeRate; ///< 0xA6C
+    f32 field_a70; ///< 0xA70
     s16 sortKey; ///< 0xA74
     s8 slotIndex; ///< 0xA76
     u8 unka77_[1]; ///< 0xA77
@@ -341,12 +352,15 @@ typedef struct shdCameraState_tag
     u8 unka77[1]; ///< 0xA93
     s32 zoomMax; ///< 0xA94
     s32 fovMax; ///< 0xA98
-    u8 unka9c[8]; ///< 0xA9C
+    f32 zoomSpeed; ///< 0xA9C
+    f32 baseScale; ///< 0xAA0
     s32 biasX; ///< 0xAA4
     s32 biasY; ///< 0xAA8
     s32 biasZ; ///< 0xAAC
     s8 pivotMode; ///< 0xAB0
-    u8 unkab1[15]; ///< 0xAB1
+    u8 unkab1[1]; ///< 0xAB1
+    u8 pivotSlot; ///< 0xAB2
+    u8 unkab3_[13]; ///< 0xAB3
     s32 lockFlags; ///< 0xAC0
     u8 unkac4_[10]; ///< 0xAC4
     u8 unkab2; ///< 0xACE
@@ -386,7 +400,7 @@ OFFSET_ASSERT(shdCameraState, scaleZ, 328);
 OFFSET_ASSERT(shdCameraState, rangeMin, 336);
 OFFSET_ASSERT(shdCameraState, frameCount, 344);
 OFFSET_ASSERT(shdCameraState, smoothRate, 352);
-OFFSET_ASSERT(shdCameraState, unk15c, 356);
+OFFSET_ASSERT(shdCameraState, smoothFactor, 356);
 OFFSET_ASSERT(shdCameraState, smoothTime, 360);
 OFFSET_ASSERT(shdCameraState, eyeBaseX, 364);
 OFFSET_ASSERT(shdCameraState, unk170, 368);
@@ -414,7 +428,7 @@ OFFSET_ASSERT(shdCameraState, unk1c8, 464);
 OFFSET_ASSERT(shdCameraState, camFlags, 480);
 OFFSET_ASSERT(shdCameraState, camMode, 484);
 OFFSET_ASSERT(shdCameraState, pitchRate, 488);
-OFFSET_ASSERT(shdCameraState, unk1e4, 492);
+OFFSET_ASSERT(shdCameraState, pitchScale, 492);
 OFFSET_ASSERT(shdCameraState, pivotRate, 496);
 OFFSET_ASSERT(shdCameraState, pivotBaseX, 500);
 OFFSET_ASSERT(shdCameraState, unk1f8, 504);
@@ -529,34 +543,42 @@ OFFSET_ASSERT(shdCameraState, unk3fc, 1048);
 OFFSET_ASSERT(shdCameraState, unk404, 1056);
 OFFSET_ASSERT(shdCameraState, unk408, 1060);
 OFFSET_ASSERT(shdCameraState, unk40c, 1064);
+OFFSET_ASSERT(shdCameraState, paramA, 1136);
 OFFSET_ASSERT(shdCameraState, layerA, 1168);
 OFFSET_ASSERT(shdCameraState, unk494_, 1172);
 OFFSET_ASSERT(shdCameraState, unk490, 1196);
 OFFSET_ASSERT(shdCameraState, unk494, 1200);
+OFFSET_ASSERT(shdCameraState, paramB, 1272);
 OFFSET_ASSERT(shdCameraState, layerB, 1304);
 OFFSET_ASSERT(shdCameraState, unk51c_, 1308);
 OFFSET_ASSERT(shdCameraState, unk518, 1332);
 OFFSET_ASSERT(shdCameraState, unk51c, 1336);
+OFFSET_ASSERT(shdCameraState, paramC, 1408);
 OFFSET_ASSERT(shdCameraState, layerC, 1440);
 OFFSET_ASSERT(shdCameraState, unk5a4_, 1444);
 OFFSET_ASSERT(shdCameraState, unk5a0, 1468);
 OFFSET_ASSERT(shdCameraState, unk5a4, 1472);
+OFFSET_ASSERT(shdCameraState, paramD, 1544);
 OFFSET_ASSERT(shdCameraState, layerD, 1576);
 OFFSET_ASSERT(shdCameraState, unk62c_, 1580);
 OFFSET_ASSERT(shdCameraState, unk628, 1604);
 OFFSET_ASSERT(shdCameraState, unk62c, 1608);
+OFFSET_ASSERT(shdCameraState, paramE, 1680);
 OFFSET_ASSERT(shdCameraState, layerE, 1712);
 OFFSET_ASSERT(shdCameraState, unk6b4_, 1716);
 OFFSET_ASSERT(shdCameraState, unk6b0, 1740);
 OFFSET_ASSERT(shdCameraState, unk6b4, 1744);
+OFFSET_ASSERT(shdCameraState, paramF, 1816);
 OFFSET_ASSERT(shdCameraState, layerF, 1848);
 OFFSET_ASSERT(shdCameraState, unk73c_, 1852);
 OFFSET_ASSERT(shdCameraState, unk738, 1876);
 OFFSET_ASSERT(shdCameraState, unk73c, 1880);
+OFFSET_ASSERT(shdCameraState, paramG, 1952);
 OFFSET_ASSERT(shdCameraState, layerG, 1984);
 OFFSET_ASSERT(shdCameraState, unk7c4_, 1988);
 OFFSET_ASSERT(shdCameraState, unk7c0, 2012);
 OFFSET_ASSERT(shdCameraState, unk7c4, 2016);
+OFFSET_ASSERT(shdCameraState, paramH, 2088);
 OFFSET_ASSERT(shdCameraState, layerH, 2120);
 OFFSET_ASSERT(shdCameraState, unk84c_, 2124);
 OFFSET_ASSERT(shdCameraState, presetSlot, 2128);
@@ -611,6 +633,8 @@ OFFSET_ASSERT(shdCameraState, unka34, 2640);
 OFFSET_ASSERT(shdCameraState, unka38, 2644);
 OFFSET_ASSERT(shdCameraState, stateCount, 2656);
 OFFSET_ASSERT(shdCameraState, unka64, 2660);
+OFFSET_ASSERT(shdCameraState, fadeRate, 2668);
+OFFSET_ASSERT(shdCameraState, field_a70, 2672);
 OFFSET_ASSERT(shdCameraState, sortKey, 2676);
 OFFSET_ASSERT(shdCameraState, slotIndex, 2678);
 OFFSET_ASSERT(shdCameraState, unka77_, 2679);
@@ -623,12 +647,15 @@ OFFSET_ASSERT(shdCameraState, unka76, 2706);
 OFFSET_ASSERT(shdCameraState, unka77, 2707);
 OFFSET_ASSERT(shdCameraState, zoomMax, 2708);
 OFFSET_ASSERT(shdCameraState, fovMax, 2712);
-OFFSET_ASSERT(shdCameraState, unka9c, 2716);
+OFFSET_ASSERT(shdCameraState, zoomSpeed, 2716);
+OFFSET_ASSERT(shdCameraState, baseScale, 2720);
 OFFSET_ASSERT(shdCameraState, biasX, 2724);
 OFFSET_ASSERT(shdCameraState, biasY, 2728);
 OFFSET_ASSERT(shdCameraState, biasZ, 2732);
 OFFSET_ASSERT(shdCameraState, pivotMode, 2736);
 OFFSET_ASSERT(shdCameraState, unkab1, 2737);
+OFFSET_ASSERT(shdCameraState, pivotSlot, 2738);
+OFFSET_ASSERT(shdCameraState, unkab3_, 2739);
 OFFSET_ASSERT(shdCameraState, lockFlags, 2752);
 OFFSET_ASSERT(shdCameraState, unkac4_, 2756);
 OFFSET_ASSERT(shdCameraState, unkab2, 2766);
@@ -650,7 +677,7 @@ OFFSET_ASSERT(shdCameraState, unk18d0, 6384);
 /// Size 0x70.
 typedef struct shdMaskRectDrawParam0_tag
 {
-    u8 unk0[20]; ///< 0x0
+    s32 flags[5]; ///< 0x0
     f32 posX; ///< 0x14
     f32 posY; ///< 0x18
     u8 unk1c[16]; ///< 0x1C
@@ -664,7 +691,7 @@ typedef struct shdMaskRectDrawParam0_tag
     f32 sizeY; ///< 0x6C
 } shdMaskRectDrawParam0;
 SIZE_ASSERT(shdMaskRectDrawParam0, 112);
-OFFSET_ASSERT(shdMaskRectDrawParam0, unk0, 0);
+OFFSET_ASSERT(shdMaskRectDrawParam0, flags, 0);
 OFFSET_ASSERT(shdMaskRectDrawParam0, posX, 20);
 OFFSET_ASSERT(shdMaskRectDrawParam0, posY, 24);
 OFFSET_ASSERT(shdMaskRectDrawParam0, unk1c, 28);
@@ -845,13 +872,13 @@ OFFSET_ASSERT(shdPersonaStockAddArg, addLuck, 136);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 shdPersonaPanelDraw(s64 a1, shdPersonaPanelDrawParam1 *a1_);
+s64 shdPersonaPanelDraw(s64 a1, shdPersonaPanelDrawParam1 *a2);
 s64 shdScreenScaleModeRestore(void);
 void shdCameraStateSet(shdCameraState *a0, u8 a1);
 void shdCameraMoveUpdate(shdCameraMove *a0, f32 a1);
 s64 shdRenderStateReset(void);
 void shdMaskRectDraw(shdMaskRectDrawParam0 *a0, shdMaskRectDrawParam1 *a1, s64 a2);
-void shdRotatedRectVertexSet(s64 a1, s64 a1_, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+void shdRotatedRectVertexSet(s64 a1, s64 a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 long double shdMeshCloneSetup(shdMeshSetup *a0, u16 a1, s64 a2, gfdMesh *a3);
 s64 shdPersonaWorkApplyStockArg(datPersonaWork *a0, shdPersonaStockAddArg *a1);
 s64 shdPersonaStockListUpdate(gfdTask *a1);

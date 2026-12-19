@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlPackage_types.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlStruct.h"
 
 extern "C" {
 void btlPackageFreeTextureArray(btlPackageTextureHolder *a0);
@@ -21,7 +21,7 @@ void btlPackageCutsceneRefAssign(btlPackageSmartRef *a0, btlPackageSmartRef *a1)
 void btlPackageSkillRefAssign(btlPackageSmartRef *a0, btlPackageSmartRef *a1);
 void btlPackageTimelineRefAssign(btlPackageSmartRef *a0, btlPackageSmartRef *a1);
 void btlPackageAnimationRefAssign(btlPackageSmartRef *a0, btlPackageSmartRef *a1);
-s64 btlPackageHasReinforcementUnit(btl::Package *pThis);
+s32 btlPackageHasReinforcementUnit(btl::Package *pThis);
 u16 btlPackageSelectReinforcementUnitId(btlPackageReinforcePicker *a0);
 void btlPackageBossRefAssign(btlPackageSmartRef *a0, btlPackageSmartRef *a1);
 void btlPackageInitUnitSlots(btlBossDestroyView *a0);
@@ -36,15 +36,15 @@ bool btlMissionListIsReady(btlMissionReadOwner *a0);
 s64 btlDataGetByIndex(void);
 s64 btlCutEffectAdd(btlCutEffectOwner *a0, gfw::SmartPointer<> *a1);
 s64 btlActionListAdd(btlActionOwner *a0, gfw::SmartPointer<> *a1);
-s64 btlStageEntryListUpdate(btlStageEntryList *a1, bool a1_);
+s64 btlStageEntryListUpdate(btlStageEntryList *a1, bool a2);
 s64 btlResrcSlotSet(btlResrcSlotTable *a0, appResrcUnit *a1, s32 a2);
 void btlActorSetCulled(btlPackageWork *a0, char a1);
-s64 btlEventIsSpecial(btlPackageSpCameraView *a0);
-s64 btlPartyChooseFusion(btlFusionOwner *a0);
+s32 btlEventIsSpecial(btlPackageSpCameraView *a0);
+s32 btlPartyChooseFusion(btlFusionOwner *a0);
 btl::Action *btlPhaseLoadUnit(btlPhaseLoad *a0, s64 a1);
 void btlActionResetAI(btlActionResetWork *a0, s32 a1);
 s64 btlShowtimeWipeEffectCreate(btl::Package *a0);
 sub_41D830_ret_t *btlUnitFindRanked(btlRankOwner *a0);
-s64 btlIsFlagSetEither(void);
+s32 btlIsFlagSetEither(void);
 s32 soundManagerChkBgmPlay(btl::Package *a0);
 }

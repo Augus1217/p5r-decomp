@@ -378,8 +378,8 @@ public:
     virtual s64 dtor_del();
     virtual s64 ClearEntries();
     virtual s32 GetCount();
-    virtual s64 GetEntry(int a0);
-    virtual s64 FindEntry(unsigned int a0);
+    virtual s64 GetEntry(s32 a0);
+    virtual s64 FindEntry(u32 a0);
     appDeviceEnumKind6();
     ~appDeviceEnumKind6();
 };
@@ -633,9 +633,9 @@ OFFSET_ASSERT(appDeviceEnumKind6Layout, pSubM, 520);
 OFFSET_ASSERT(appDeviceEnumKind6Layout, typeM, 528);
 
 extern "C" {
-s64 appSaveDataCheckSystemVersion(s64 a1, s64 a1_, s64 a3);
-s64 appSaveDataConvertSystem(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
-s64 appSaveDataGetConvertedSystemSize(s64 a1, s64 a1_, s64 a3);
-s64 appDeviceByteSwapSmallBlock(s64 a1, u32 *a1_);
-s64 appDeviceByteSwapLargeBlock(s64 a1, u32 *a1_);
+s32 appSaveDataCheckSystemVersion(s64 a1, s64 a2, s64 a3);
+s64 appSaveDataConvertSystem(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
+s64 appSaveDataGetConvertedSystemSize(s64 a1, s64 a2, s64 a3);
+s64 appDeviceByteSwapSmallBlock(s64 a1, u32 *a2);
+s64 appDeviceByteSwapLargeBlock(s64 a1, u32 *a2);
 }

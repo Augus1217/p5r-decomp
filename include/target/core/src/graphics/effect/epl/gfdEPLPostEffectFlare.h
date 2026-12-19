@@ -44,18 +44,36 @@ OFFSET_ASSERT(gfdEPLPostEffectParamsState, pPending, 56);
 /// Size 0x58.
 typedef struct gfdEPLPostEffectParams_tag
 {
-    u8 unk0[32]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    f32 colorR; ///< 0x4
+    f32 field_8; ///< 0x8
+    f32 colorB; ///< 0xC
+    f32 field_10; ///< 0x10
+    u8 unk14[8]; ///< 0x14
+    f32 strength; ///< 0x1C
     s32 index; ///< 0x20
-    u8 unk24[44]; ///< 0x24
+    u8 unk24[32]; ///< 0x24
+    f32 centerX; ///< 0x44
+    f32 field_48; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
     s32 scale; ///< 0x50
-    u8 unk54[4]; ///< 0x54
+    f32 angle; ///< 0x54
 } gfdEPLPostEffectParams;
 SIZE_ASSERT(gfdEPLPostEffectParams, 88);
 OFFSET_ASSERT(gfdEPLPostEffectParams, unk0, 0);
+OFFSET_ASSERT(gfdEPLPostEffectParams, colorR, 4);
+OFFSET_ASSERT(gfdEPLPostEffectParams, field_8, 8);
+OFFSET_ASSERT(gfdEPLPostEffectParams, colorB, 12);
+OFFSET_ASSERT(gfdEPLPostEffectParams, field_10, 16);
+OFFSET_ASSERT(gfdEPLPostEffectParams, unk14, 20);
+OFFSET_ASSERT(gfdEPLPostEffectParams, strength, 28);
 OFFSET_ASSERT(gfdEPLPostEffectParams, index, 32);
 OFFSET_ASSERT(gfdEPLPostEffectParams, unk24, 36);
+OFFSET_ASSERT(gfdEPLPostEffectParams, centerX, 68);
+OFFSET_ASSERT(gfdEPLPostEffectParams, field_48, 72);
+OFFSET_ASSERT(gfdEPLPostEffectParams, unk4c, 76);
 OFFSET_ASSERT(gfdEPLPostEffectParams, scale, 80);
-OFFSET_ASSERT(gfdEPLPostEffectParams, unk54, 84);
+OFFSET_ASSERT(gfdEPLPostEffectParams, angle, 84);
 
 /// Size 0x68.
 typedef struct gfdEPLPostEffectRender_tag

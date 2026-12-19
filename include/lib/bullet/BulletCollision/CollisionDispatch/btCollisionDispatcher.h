@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/bullet/BulletCollision/NarrowPhaseCollision/btPersistentManifold.h"
 
 /// Size 0xD0.
 typedef struct bltBodyShape_tag
@@ -234,12 +235,16 @@ OFFSET_ASSERT(bltOverlappingPairCacheIface, pVtable, 0);
 /// Size 0x4A0.
 typedef struct bltPersistentManifold_tag
 {
-    u8 unk0[1176]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    bltWorldManifoldPoint points; ///< 0x8
+    u8 unk80[1048]; ///< 0x80
     s32 contactNum; ///< 0x498
     u8 unk49c[4]; ///< 0x49C
 } bltPersistentManifold;
 SIZE_ASSERT(bltPersistentManifold, 1184);
 OFFSET_ASSERT(bltPersistentManifold, unk0, 0);
+OFFSET_ASSERT(bltPersistentManifold, points, 8);
+OFFSET_ASSERT(bltPersistentManifold, unk80, 128);
 OFFSET_ASSERT(bltPersistentManifold, contactNum, 1176);
 OFFSET_ASSERT(bltPersistentManifold, unk49c, 1180);
 
@@ -259,7 +264,9 @@ class btCollisionDispatcher
 public:
     u8 m_unk8[12]; ///< 0x8
     s32 m_DispatcherFlags; ///< 0x14
-    u8 m_unk18[10600]; ///< 0x18
+    u8 m_unk18[200]; ///< 0x18
+    s64 m_NearCallback; ///< 0xE0
+    u8 m_unke8[10392]; ///< 0xE8
 
     virtual ~btCollisionDispatcher();
     virtual s64 findAlgorithm(btCollisionObject *a0, btCollisionObject *a1, btPersistentManifold *a2);
@@ -270,18 +277,20 @@ public:
     virtual bool needsResponse(btCollisionObject *a0, btCollisionObject *a1);
     virtual s64 dispatchAllCollisionPairs(btOverlappingPairCache *a0, btDispatcherInfo const&a1, btDispatcher *a2);
     virtual s64 getNumManifolds() const;
-    virtual s64 getManifoldByIndexInternal(int a0);
+    virtual s64 getManifoldByIndexInternal(s32 a0);
     virtual s64 getInternalManifoldPointer();
-    virtual u64 *allocateCollisionAlgorithm(int a0);
+    virtual u64 *allocateCollisionAlgorithm(s32 a0);
     virtual s64 freeCollisionAlgorithm(void *a0);
     btCollisionDispatcher(btCollisionConfiguration *a0);
     static void defaultNearCallback(btBroadphasePair &pair, btCollisionDispatcher &dispatcher, btDispatcherInfo const&info);
-    s64 registerCollisionCreateFunc(int proxyType0, int proxyType1, btCollisionAlgorithmCreateFunc *createFunc);
+    s64 registerCollisionCreateFunc(s32 proxyType0, s32 proxyType1, btCollisionAlgorithmCreateFunc *createFunc);
 };
 SIZE_ASSERT(btCollisionDispatcher, 10624);
 OFFSET_ASSERT(btCollisionDispatcher, m_unk8, 8);
 OFFSET_ASSERT(btCollisionDispatcher, m_DispatcherFlags, 20);
 OFFSET_ASSERT(btCollisionDispatcher, m_unk18, 24);
+OFFSET_ASSERT(btCollisionDispatcher, m_NearCallback, 224);
+OFFSET_ASSERT(btCollisionDispatcher, m_unke8, 232);
 
 class btCollisionPairCallback
 {

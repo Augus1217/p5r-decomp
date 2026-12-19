@@ -13,7 +13,7 @@ public:
     f32 m_ElapsedTime; ///< 0x10
     f32 m_FadeTime; ///< 0x14
     f32 m_FadeDelay; ///< 0x18
-    u8 m_unk1c[4]; ///< 0x1C
+    f32 m_Alpha; ///< 0x1C
     f32 m_PrevX; ///< 0x20
     f32 m_PrevY; ///< 0x24
     f32 m_PrevZ; ///< 0x28
@@ -34,7 +34,7 @@ public:
     virtual ~ScreenFade();
     virtual char IsRunning() const;
     ScreenFade();
-    void Update(float deltaTime);
+    void Update(f32 deltaTime);
 };
 }
 SIZE_ASSERT(btl::ScreenFade, 112);
@@ -43,7 +43,7 @@ OFFSET_ASSERT(btl::ScreenFade, m_IsActive, 12);
 OFFSET_ASSERT(btl::ScreenFade, m_ElapsedTime, 16);
 OFFSET_ASSERT(btl::ScreenFade, m_FadeTime, 20);
 OFFSET_ASSERT(btl::ScreenFade, m_FadeDelay, 24);
-OFFSET_ASSERT(btl::ScreenFade, m_unk1c, 28);
+OFFSET_ASSERT(btl::ScreenFade, m_Alpha, 28);
 OFFSET_ASSERT(btl::ScreenFade, m_PrevX, 32);
 OFFSET_ASSERT(btl::ScreenFade, m_PrevY, 36);
 OFFSET_ASSERT(btl::ScreenFade, m_PrevZ, 40);

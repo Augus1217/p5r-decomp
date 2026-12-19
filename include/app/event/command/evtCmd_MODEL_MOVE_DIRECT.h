@@ -15,7 +15,8 @@ typedef struct evtMoveDirectFileInput_tag
     s32 fromZ; ///< 0x18
     s32 dirX; ///< 0x1C
     s32 dirY; ///< 0x20
-    u8 unk24[16]; ///< 0x24
+    s32 dirZ; ///< 0x24
+    u8 unk28[12]; ///< 0x28
     s32 speed; ///< 0x34
     s32 startTime; ///< 0x38
     s32 endTime; ///< 0x3C
@@ -44,7 +45,8 @@ OFFSET_ASSERT(evtMoveDirectFileInput, fromY, 20);
 OFFSET_ASSERT(evtMoveDirectFileInput, fromZ, 24);
 OFFSET_ASSERT(evtMoveDirectFileInput, dirX, 28);
 OFFSET_ASSERT(evtMoveDirectFileInput, dirY, 32);
-OFFSET_ASSERT(evtMoveDirectFileInput, unk24, 36);
+OFFSET_ASSERT(evtMoveDirectFileInput, dirZ, 36);
+OFFSET_ASSERT(evtMoveDirectFileInput, unk28, 40);
 OFFSET_ASSERT(evtMoveDirectFileInput, speed, 52);
 OFFSET_ASSERT(evtMoveDirectFileInput, startTime, 56);
 OFFSET_ASSERT(evtMoveDirectFileInput, endTime, 60);

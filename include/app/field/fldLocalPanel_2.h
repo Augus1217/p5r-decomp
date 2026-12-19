@@ -2,15 +2,18 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldFont.h"
 
 /// Size 0x88.
 typedef struct fldFooterPanel_tag
 {
-    u8 unk0[128]; ///< 0x0
+    u8 unk0[120]; ///< 0x0
+    u8 entryIndices[8]; ///< 0x78
     s64 pNext; ///< 0x80
 } fldFooterPanel;
 SIZE_ASSERT(fldFooterPanel, 136);
 OFFSET_ASSERT(fldFooterPanel, unk0, 0);
+OFFSET_ASSERT(fldFooterPanel, entryIndices, 120);
 OFFSET_ASSERT(fldFooterPanel, pNext, 128);
 
 /// Size 0x14.
@@ -34,7 +37,7 @@ typedef struct fldLocalEffectWork_tag
     u8 unk14[4]; ///< 0x14
     s64 userData; ///< 0x18
     s64 lastValue; ///< 0x20
-    u8 unk28[4]; ///< 0x28
+    s32 modeFlags; ///< 0x28
     s32 maxCount; ///< 0x2C
     u8 unk30[4]; ///< 0x30
     s32 phase; ///< 0x34
@@ -43,7 +46,9 @@ typedef struct fldLocalEffectWork_tag
     u8 unk50[48]; ///< 0x50
     s64 pSprite; ///< 0x80
     s64 pEntries; ///< 0x88
-    u8 unk90[400]; ///< 0x90
+    u8 unk90[4]; ///< 0x90
+    fldPanelStampEntry stampEntries; ///< 0x94
+    u8 randOffsets[388]; ///< 0x9C
     s32 entryCount; ///< 0x220
     s16 flags; ///< 0x224
     u8 unk226[2]; ///< 0x226
@@ -73,7 +78,7 @@ OFFSET_ASSERT(fldLocalEffectWork, stateBits, 16);
 OFFSET_ASSERT(fldLocalEffectWork, unk14, 20);
 OFFSET_ASSERT(fldLocalEffectWork, userData, 24);
 OFFSET_ASSERT(fldLocalEffectWork, lastValue, 32);
-OFFSET_ASSERT(fldLocalEffectWork, unk28, 40);
+OFFSET_ASSERT(fldLocalEffectWork, modeFlags, 40);
 OFFSET_ASSERT(fldLocalEffectWork, maxCount, 44);
 OFFSET_ASSERT(fldLocalEffectWork, unk30, 48);
 OFFSET_ASSERT(fldLocalEffectWork, phase, 52);
@@ -83,6 +88,8 @@ OFFSET_ASSERT(fldLocalEffectWork, unk50, 80);
 OFFSET_ASSERT(fldLocalEffectWork, pSprite, 128);
 OFFSET_ASSERT(fldLocalEffectWork, pEntries, 136);
 OFFSET_ASSERT(fldLocalEffectWork, unk90, 144);
+OFFSET_ASSERT(fldLocalEffectWork, stampEntries, 148);
+OFFSET_ASSERT(fldLocalEffectWork, randOffsets, 156);
 OFFSET_ASSERT(fldLocalEffectWork, entryCount, 544);
 OFFSET_ASSERT(fldLocalEffectWork, flags, 548);
 OFFSET_ASSERT(fldLocalEffectWork, unk226, 550);
@@ -182,7 +189,7 @@ typedef struct fldLocalMenuInput_tag
     fldLocalMenuInputHandle *pHandle; ///< 0x8
     fldLocalMenuInputSwitches *pSwitches; ///< 0x10
     s64 counter; ///< 0x18
-    u8 unk20[8]; ///< 0x20
+    s64 counterBits; ///< 0x20
     fldLocalMenuInputRef *pRef; ///< 0x28
     u8 unk30[40]; ///< 0x30
     s64 pInputHandle; ///< 0x58
@@ -198,7 +205,7 @@ OFFSET_ASSERT(fldLocalMenuInput, pOps, 0);
 OFFSET_ASSERT(fldLocalMenuInput, pHandle, 8);
 OFFSET_ASSERT(fldLocalMenuInput, pSwitches, 16);
 OFFSET_ASSERT(fldLocalMenuInput, counter, 24);
-OFFSET_ASSERT(fldLocalMenuInput, unk20, 32);
+OFFSET_ASSERT(fldLocalMenuInput, counterBits, 32);
 OFFSET_ASSERT(fldLocalMenuInput, pRef, 40);
 OFFSET_ASSERT(fldLocalMenuInput, unk30, 48);
 OFFSET_ASSERT(fldLocalMenuInput, pInputHandle, 88);
@@ -602,10 +609,10 @@ void fldPanelGlowDrawQuadOutline(fldPanelGlow *a0, fldQuad *a1, s32 a2, u8 a3, u
 s64 fldLocalMenuCursorUpdateMatch(fldLocalMenuCursorWork *a0);
 gfdTask *fldPanelMsgSelStart(s32 msgId, s32 arg1, s32 arg2, s32 arg3);
 void fldFlagsClear(void);
-s64 fldPanelRoadmapDrawUpdate(gfdTask *a1, f32 a1_);
+s64 fldPanelRoadmapDrawUpdate(gfdTask *a1, f32 a2);
 void fldLocalEffectUpdate(fldLocalEffectWork *a0);
 f32 fldLocalMenuListInit(fldLocalMenuListState *a0, void *a1);
-s64 fldPanelMsgSelIsDone(void);
+s32 fldPanelMsgSelIsDone(void);
 #ifdef __cplusplus
 }
 #endif

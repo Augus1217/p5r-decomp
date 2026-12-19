@@ -16,7 +16,7 @@ public:
     s64 RegisterNotificationEventHandler(nn::nex::NotificationEventHandler *a0);
     s64 UnregisterNotificationEventHandler(nn::nex::NotificationEventHandler *a0);
     s64 ReplaceURL(nn::nex::ProtocolCallContext *a0, nn::nex::StationURL const&a1, nn::nex::StationURL const&a2);
-    s64 SendReport(unsigned int a0, void const*a1, unsigned int a2);
+    s64 SendReport(u32 a0, void const*a1, u32 a2);
     s64 IsConnected() const;
     ~NgsBridgeImp();
 };

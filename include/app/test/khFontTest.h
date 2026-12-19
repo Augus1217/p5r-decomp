@@ -32,20 +32,20 @@ OFFSET_ASSERT(gameByteSwapRecord, offset, 24);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 khFontTestGetItemSubId(s64 a1);
-s64 khFontTestGetItemCategory(s64 a1);
-s64 khMypalaceGetEntryFlag(s64 a1);
-s64 khFontTestGetItemKind(s64 a1);
+s32 khFontTestGetItemSubId(s64 a1);
+s32 khFontTestGetItemCategory(s64 a1);
+s32 khMypalaceGetEntryFlag(s64 a1);
+s32 khFontTestGetItemKind(s64 a1);
 s64 khFontTestGetItemPrice(s64 a1);
 s64 subAreaGetName(s64 a1);
-s64 msnOrnamentGetCount(void);
+s32 msnOrnamentGetCount(void);
 s64 msnSubTableGetEntry(s64 a1);
 s64 gameDataGetWeaponOrnamentInfo(s64 a1);
-s64 msnAwardGetCount(void);
-s64 msnAwardGetKind(s64 a1);
-s64 msnDataGetAwardValue(s64 a1);
-s64 awardGetTargetCount(s64 a1);
-s64 awardGetCondType(s64 a1);
+s32 msnAwardGetCount(void);
+s32 msnAwardGetKind(s64 a1);
+s32 msnDataGetAwardValue(s64 a1);
+s32 awardGetTargetCount(s64 a1);
+s32 awardGetCondType(s64 a1);
 s64 subAwardGetName(s64 a1);
 s64 subMypTableTaskStart(gfdTask *a0);
 s64 subMypTableLoadProc(void *a0);

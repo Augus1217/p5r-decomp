@@ -30,7 +30,7 @@ public:
     virtual s64 Load();
     virtual s64 IsReady();
     virtual s64 Update();
-    virtual s64 OnParticipate(btlBossSkillWatchParticipate *a0, long a1, btl::action::Participate *a2);
+    virtual s64 OnParticipate(btlBossSkillWatchParticipate *a0, s64 a1, btl::action::Participate *a2);
     virtual s64 NopPause();
     virtual s64 NopResume();
     virtual s64 OnTargetUnit();

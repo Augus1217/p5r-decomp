@@ -23,7 +23,7 @@ public:
     virtual void Load();
     virtual char IsReady() const;
     virtual s64 IsCallAlready();
-    virtual appResrcUnit *Run(btl::event::CutsceneCmdPackage *result, float a1);
+    virtual appResrcUnit *Run(btl::event::CutsceneCmdPackage *result, f32 a1);
     virtual s64 AfterRun();
     virtual s64 CutsceneCmd_Base_Run();
     virtual s64 Reset(btl::event::CutsceneCmdPackage *a0);

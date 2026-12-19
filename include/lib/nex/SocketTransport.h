@@ -3,6 +3,8 @@
 #include "types.h"
 #include "forward.h"
 #include "lib/nex/ConnectionOrientedStream.h"
+#include "lib/nex/InetAddress.h"
+#include "lib/nex/ProfilingUnit.h"
 
 namespace nn { namespace nex { 
 /// Size 0x568.
@@ -47,7 +49,7 @@ public:
     s64 m_pNetwork; ///< 0x1D8
     u8 m_unk1e0[208]; ///< 0x1E0
     s64 m_pSendQueue; ///< 0x2B0
-    s64 m_pSpecialJob; ///< 0x2B8
+    nn::nex::Job *m_pSpecialJob; ///< 0x2B8
     u8 m_unk2c0[8]; ///< 0x2C0
     s64 m_pQueueBegin; ///< 0x2C8
     s64 m_pQueueEnd; ///< 0x2D0
@@ -66,7 +68,7 @@ public:
     s64 m_pLastNode; ///< 0x340
     s64 m_pCurrentNode; ///< 0x348
     s64 m_activeCount; ///< 0x350
-    u8 m_unk358[216]; ///< 0x358
+    nn::nex::ProfilingUnit m_profilingUnit; ///< 0x358
     s32 m_status; ///< 0x430
     u8 m_unk434[4]; ///< 0x434
     s64 m_router; ///< 0x438
@@ -74,15 +76,16 @@ public:
     u8 m_unk442[6]; ///< 0x442
     s64 m_pDataStream; ///< 0x448
     s64 m_pStream; ///< 0x450
-    u8 m_unk458[8]; ///< 0x458
+    s64 m_relay; ///< 0x458
     s64 m_pRelayStream; ///< 0x460
     u8 m_hasRelay; ///< 0x468
     u8 m_isRegistered; ///< 0x469
-    u8 m_unk46a[158]; ///< 0x46A
+    u8 m_unk46a[14]; ///< 0x46A
+    nn::nex::InetAddress m_address; ///< 0x478
     s64 m_deadline; ///< 0x508
     s64 m_pTransportBuffer; ///< 0x510
     s64 m_buffer; ///< 0x518
-    u8 m_unk520[4]; ///< 0x520
+    u32 m_readyState; ///< 0x520
     u8 m_isReady; ///< 0x524
     u8 m_unk525[11]; ///< 0x525
     s64 m_timer; ///< 0x530
@@ -98,42 +101,42 @@ public:
     u8 pad_55c[4]; ///< 0x55C
     s64 m_unk558; ///< 0x560
 
-    s64 IsEnabled();
+    s32 IsEnabled();
     SocketTransport();
     ~SocketTransport();
     s64 TerminateTransport();
     nn::nex::qResult Initialize();
     s64 StartTransport();
-    s64 BindSocket(unsigned short a0, unsigned short *a1, nn::nex::TransportProtocol::Type a2, bool a3, bool a4, bool a5);
-    s64 Connect(nn::nex::StationURL const*a0, nn::nex::TransportProtocol::Type a1, unsigned short a2);
+    s32 BindSocket(u16 a0, u16 *a1, nn::nex::TransportProtocol::Type a2, bool a3, bool a4, bool a5);
+    s64 Connect(nn::nex::StationURL const*a0, nn::nex::TransportProtocol::Type a1, u16 a2);
     s64 GetSocket(nn::nex::SocketTransport::ProtocolAndPort const&a0);
-    s64 OpenSocket(unsigned short a0, unsigned short *a1, bool a2, nn::nex::TransportProtocol::Type a3, bool a4, bool a5, bool a6, bool a7);
-    s64 OpenUdpSocket(unsigned short a0, unsigned short *a1);
-    s64 NotifyCreateEndPoint(nn::nex::TransportProtocol::Type a0, unsigned short a1, nn::nex::InetAddress const&a2);
-    s64 NotifyDeleteEndPoint(nn::nex::TransportProtocol::Type a0, unsigned short a1, nn::nex::InetAddress const&a2);
+    s64 OpenSocket(u16 a0, u16 *a1, bool a2, nn::nex::TransportProtocol::Type a3, bool a4, bool a5, bool a6, bool a7);
+    s64 OpenUdpSocket(u16 a0, u16 *a1);
+    s64 NotifyCreateEndPoint(nn::nex::TransportProtocol::Type a0, u16 a1, nn::nex::InetAddress const&a2);
+    s64 NotifyDeleteEndPoint(nn::nex::TransportProtocol::Type a0, u16 a1, nn::nex::InetAddress const&a2);
     s64 CloseSocket();
-    s64 CloseUdpSocket(unsigned short a0);
-    s64 CloseSocket(nn::nex::TransportProtocol::Type a0, unsigned short a1);
+    s64 CloseUdpSocket(u16 a0);
+    s64 CloseSocket(nn::nex::TransportProtocol::Type a0, u16 a1);
     s64 GetListenPortLocalUrls(nn::nex::qList<nn::nex::StationURL>*a0);
     s64 GetNbListeningPorts();
-    s64 GetTransportStatus(nn::nex::TransportProtocol::Type a0, unsigned short a1);
-    s64 Send(nn::nex::TransportProtocol::Type a0, unsigned short a1, nn::nex::Stream::Type a2, unsigned char a3, unsigned char a4, nn::nex::PacketOut *a5, bool a6);
+    s64 GetTransportStatus(nn::nex::TransportProtocol::Type a0, u16 a1);
+    s64 Send(nn::nex::TransportProtocol::Type a0, u16 a1, nn::nex::Stream::Type a2, u8 a3, u8 a4, nn::nex::PacketOut *a5, bool a6);
     nn::nex::qResult Send(nn::nex::TransportProtocol::Type a0, nn::nex::StationURL *a1, nn::nex::Buffer *a2);
     s64 FillPacketQueueFromBuffer(nn::nex::QueuingSocket *a0, nn::nex::Buffer *a1, nn::nex::InetAddress const*a2);
-    s64 Receive(nn::nex::TransportProtocol::Type a0, unsigned short a1, nn::nex::Buffer *a2, nn::nex::InetAddress const*a3);
+    s64 Receive(nn::nex::TransportProtocol::Type a0, u16 a1, nn::nex::Buffer *a2, nn::nex::InetAddress const*a3);
     s64 GetRouter();
     s64 TransportJobMethod(nn::nex::Time a0);
     s64 DeliverIncoming(nn::nex::Time const&a0);
     s64 DeliverOutgoing(nn::nex::Time const&a0);
     s64 DeliverIncomingBuffer();
-    s64 DeliverOutgoingBuffer(nn::nex::QueuingSocket *a0, nn::nex::Buffer *a1, nn::nex::InetAddress const&a2, unsigned short a3);
-    s64 RouteRelaySendMultiMessage(nn::nex::Buffer *a0, unsigned short a1);
+    s64 DeliverOutgoingBuffer(nn::nex::QueuingSocket *a0, nn::nex::Buffer *a1, nn::nex::InetAddress const&a2, u16 a3);
+    s32 RouteRelaySendMultiMessage(nn::nex::Buffer *a0, u16 a1);
     s64 GetPacketQueueSize() const;
     s64 GetEstimatedPacketQueueMemoryUsage() const;
     s64 ClearPacketInPacketBufferPool();
     s64 GetRelay();
     void StopTransportThreadImpl();
-    s64 InsertBindingEntry(unsigned long a0, unsigned long *a1);
+    s64 InsertBindingEntry(u64 a0, u64 *a1);
 };
 } }
 SIZE_ASSERT(nn::nex::SocketTransport, 1384);
@@ -173,7 +176,7 @@ OFFSET_ASSERT(nn::nex::SocketTransport, m_pFirstNode, 824);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_pLastNode, 832);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_pCurrentNode, 840);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_activeCount, 848);
-OFFSET_ASSERT(nn::nex::SocketTransport, m_unk358, 856);
+OFFSET_ASSERT(nn::nex::SocketTransport, m_profilingUnit, 856);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_status, 1072);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_unk434, 1076);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_router, 1080);
@@ -181,15 +184,16 @@ OFFSET_ASSERT(nn::nex::SocketTransport, m_streamState, 1088);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_unk442, 1090);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_pDataStream, 1096);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_pStream, 1104);
-OFFSET_ASSERT(nn::nex::SocketTransport, m_unk458, 1112);
+OFFSET_ASSERT(nn::nex::SocketTransport, m_relay, 1112);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_pRelayStream, 1120);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_hasRelay, 1128);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_isRegistered, 1129);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_unk46a, 1130);
+OFFSET_ASSERT(nn::nex::SocketTransport, m_address, 1144);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_deadline, 1288);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_pTransportBuffer, 1296);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_buffer, 1304);
-OFFSET_ASSERT(nn::nex::SocketTransport, m_unk520, 1312);
+OFFSET_ASSERT(nn::nex::SocketTransport, m_readyState, 1312);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_isReady, 1316);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_unk525, 1317);
 OFFSET_ASSERT(nn::nex::SocketTransport, m_timer, 1328);

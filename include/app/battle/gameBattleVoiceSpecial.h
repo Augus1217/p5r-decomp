@@ -9,13 +9,13 @@ class gameBattleVoiceSpecial : public btlMsgDispatcher
 {
 public:
     virtual void PlayTurnStartVoice(btl::Package *a0);
-    virtual void PlaySkillVoice(btl::Package *a0, short a1);
+    virtual void PlaySkillVoice(btl::Package *a0, s16 a1);
     virtual void PlayDodgeVoice(btl::Package *a0);
     virtual void PlayDownVoice(btl::Package *a0);
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
     ~gameBattleVoiceSpecial();
-    void PlayStartVoice(long a0, btl::Package *a1);
-    s64 PlaySkillVoiceEx(long a0, long a1, char a2);
+    void PlayStartVoice(s64 a0, btl::Package *a1);
+    s64 PlaySkillVoiceEx(s64 a0, s64 a1, char a2);
     virtual void PlayDamageVoice(btl::Package *a0);
     void PlayDamageHeavyVoice(btl::Package *a0);
     void OnDamageEnd();

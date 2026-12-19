@@ -3,6 +3,8 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/field/fldGallery.h"
+#include "app/field/fldMission_3.h"
 
 /// Size 0x754.
 typedef struct fclAwardCursorLayout_tag
@@ -199,15 +201,21 @@ typedef struct fclAwardViewerDrawState_tag
     f32 frameX; ///< 0x1190
     u8 unk1194[4]; ///< 0x1194
     f32 frameY; ///< 0x1198
-    u8 unk119c[292]; ///< 0x119C
+    u8 unk119c[252]; ///< 0x119C
+    s32 menuStateA; ///< 0x1298
+    u8 unk129c[36]; ///< 0x129C
     f32 scaleA; ///< 0x12C0
     u8 unk12c4[140]; ///< 0x12C4
     f32 colorA; ///< 0x1350
-    u8 unk1354[140]; ///< 0x1354
+    u8 unk1354[100]; ///< 0x1354
+    s32 menuStateB; ///< 0x13B8
+    u8 unk13bc[36]; ///< 0x13BC
     f32 scaleB; ///< 0x13E0
     u8 unk13e4[140]; ///< 0x13E4
     f32 colorB; ///< 0x1470
-    u8 unk1474[140]; ///< 0x1474
+    u8 unk1474[100]; ///< 0x1474
+    s32 menuStateC; ///< 0x14D8
+    u8 unk14dc[36]; ///< 0x14DC
     f32 scaleC; ///< 0x1500
     u8 unk1504[140]; ///< 0x1504
     f32 colorC; ///< 0x1590
@@ -215,7 +223,11 @@ typedef struct fclAwardViewerDrawState_tag
     f32 scaleD; ///< 0x1620
     u8 unk1624[140]; ///< 0x1624
     f32 colorD; ///< 0x16B0
-    u8 unk16b4[1656]; ///< 0x16B4
+    u8 unk16b4[388]; ///< 0x16B4
+    subGalleryViewParam galleryParam; ///< 0x1838
+    u8 unk18b4[1084]; ///< 0x18B4
+    s32 menuStateD; ///< 0x1CF0
+    u8 unk1cf4[56]; ///< 0x1CF4
     f32 sizeX; ///< 0x1D2C
     f32 sizeY; ///< 0x1D30
     u8 pad_1d34[4]; ///< 0x1D34
@@ -352,14 +364,20 @@ OFFSET_ASSERT(fclAwardViewerDrawState, frameX, 4496);
 OFFSET_ASSERT(fclAwardViewerDrawState, unk1194, 4500);
 OFFSET_ASSERT(fclAwardViewerDrawState, frameY, 4504);
 OFFSET_ASSERT(fclAwardViewerDrawState, unk119c, 4508);
+OFFSET_ASSERT(fclAwardViewerDrawState, menuStateA, 4760);
+OFFSET_ASSERT(fclAwardViewerDrawState, unk129c, 4764);
 OFFSET_ASSERT(fclAwardViewerDrawState, scaleA, 4800);
 OFFSET_ASSERT(fclAwardViewerDrawState, unk12c4, 4804);
 OFFSET_ASSERT(fclAwardViewerDrawState, colorA, 4944);
 OFFSET_ASSERT(fclAwardViewerDrawState, unk1354, 4948);
+OFFSET_ASSERT(fclAwardViewerDrawState, menuStateB, 5048);
+OFFSET_ASSERT(fclAwardViewerDrawState, unk13bc, 5052);
 OFFSET_ASSERT(fclAwardViewerDrawState, scaleB, 5088);
 OFFSET_ASSERT(fclAwardViewerDrawState, unk13e4, 5092);
 OFFSET_ASSERT(fclAwardViewerDrawState, colorB, 5232);
 OFFSET_ASSERT(fclAwardViewerDrawState, unk1474, 5236);
+OFFSET_ASSERT(fclAwardViewerDrawState, menuStateC, 5336);
+OFFSET_ASSERT(fclAwardViewerDrawState, unk14dc, 5340);
 OFFSET_ASSERT(fclAwardViewerDrawState, scaleC, 5376);
 OFFSET_ASSERT(fclAwardViewerDrawState, unk1504, 5380);
 OFFSET_ASSERT(fclAwardViewerDrawState, colorC, 5520);
@@ -368,6 +386,10 @@ OFFSET_ASSERT(fclAwardViewerDrawState, scaleD, 5664);
 OFFSET_ASSERT(fclAwardViewerDrawState, unk1624, 5668);
 OFFSET_ASSERT(fclAwardViewerDrawState, colorD, 5808);
 OFFSET_ASSERT(fclAwardViewerDrawState, unk16b4, 5812);
+OFFSET_ASSERT(fclAwardViewerDrawState, galleryParam, 6200);
+OFFSET_ASSERT(fclAwardViewerDrawState, unk18b4, 6324);
+OFFSET_ASSERT(fclAwardViewerDrawState, menuStateD, 7408);
+OFFSET_ASSERT(fclAwardViewerDrawState, unk1cf4, 7412);
 OFFSET_ASSERT(fclAwardViewerDrawState, sizeX, 7468);
 OFFSET_ASSERT(fclAwardViewerDrawState, sizeY, 7472);
 
@@ -609,7 +631,9 @@ typedef struct fclAwardViewerState_tag
     u8 unka84[136]; ///< 0xA84
     f32 stampX; ///< 0xB0C
     f32 stampY; ///< 0xB10
-    u8 unkb14[116]; ///< 0xB14
+    u8 unkb14[76]; ///< 0xB14
+    s32 selectState; ///< 0xB60
+    u8 unkb64[36]; ///< 0xB64
     f32 fadeTimer; ///< 0xB88
     u8 unkb8c[160]; ///< 0xB8C
     f32 waveX; ///< 0xC2C
@@ -734,6 +758,8 @@ OFFSET_ASSERT(fclAwardViewerState, unka84, 2692);
 OFFSET_ASSERT(fclAwardViewerState, stampX, 2828);
 OFFSET_ASSERT(fclAwardViewerState, stampY, 2832);
 OFFSET_ASSERT(fclAwardViewerState, unkb14, 2836);
+OFFSET_ASSERT(fclAwardViewerState, selectState, 2912);
+OFFSET_ASSERT(fclAwardViewerState, unkb64, 2916);
 OFFSET_ASSERT(fclAwardViewerState, fadeTimer, 2952);
 OFFSET_ASSERT(fclAwardViewerState, unkb8c, 2956);
 OFFSET_ASSERT(fclAwardViewerState, waveX, 3116);
@@ -802,7 +828,9 @@ typedef struct fldAwardTabLayoutCopy_tag
     f32 unk3c; ///< 0x3C
     u8 unk40[4]; ///< 0x40
     u8 dirty; ///< 0x44
-    u8 unk45[43]; ///< 0x45
+    u8 unk45[3]; ///< 0x45
+    s32 missionTween; ///< 0x48
+    u8 unk4c[36]; ///< 0x4C
     f32 lerpT; ///< 0x70
     u8 unk74[108]; ///< 0x74
     f32 startX; ///< 0xE0
@@ -843,6 +871,8 @@ OFFSET_ASSERT(fldAwardTabLayoutCopy, unk3c, 60);
 OFFSET_ASSERT(fldAwardTabLayoutCopy, unk40, 64);
 OFFSET_ASSERT(fldAwardTabLayoutCopy, dirty, 68);
 OFFSET_ASSERT(fldAwardTabLayoutCopy, unk45, 69);
+OFFSET_ASSERT(fldAwardTabLayoutCopy, missionTween, 72);
+OFFSET_ASSERT(fldAwardTabLayoutCopy, unk4c, 76);
 OFFSET_ASSERT(fldAwardTabLayoutCopy, lerpT, 112);
 OFFSET_ASSERT(fldAwardTabLayoutCopy, unk74, 116);
 OFFSET_ASSERT(fldAwardTabLayoutCopy, startX, 224);
@@ -957,16 +987,21 @@ typedef struct fldAwardViewerDrawWork_tag
     s32 layoutId; ///< 0x0
     u8 unk4[8]; ///< 0x4
     s32 curIdx; ///< 0xC
-    u8 unk10[7080]; ///< 0x10
+    u8 unk10[7072]; ///< 0x10
+    s64 startPos; ///< 0x1BB0
     s32 startX; ///< 0x1BB8
-    u8 unk1bbc[8]; ///< 0x1BBC
+    u8 unk1bbc[4]; ///< 0x1BBC
+    f32 startScale; ///< 0x1BC0
     f32 startSpd; ///< 0x1BC4
     s32 startY; ///< 0x1BC8
     u8 unk1bcc[12]; ///< 0x1BCC
     s64 pAnim; ///< 0x1BD8
     s64 pSound; ///< 0x1BE0
     s64 pEffect; ///< 0x1BE8
-    u8 unk1bf0[164]; ///< 0x1BF0
+    u8 unk1bf0[8]; ///< 0x1BF0
+    fldMissionAcceTween acceTween; ///< 0x1BF8
+    u8 unk1c88[8]; ///< 0x1C88
+    f32 curPos; ///< 0x1C90
     f32 curSpd; ///< 0x1C94
     s32 curX; ///< 0x1C98
     u8 unk1c9c[4]; ///< 0x1C9C
@@ -977,7 +1012,8 @@ typedef struct fldAwardViewerDrawWork_tag
     f32 destX; ///< 0x1CB0
     f32 destY; ///< 0x1CB4
     f32 destZ; ///< 0x1CB8
-    u8 unk1cbc[8]; ///< 0x1CBC
+    u8 unk1cbc[4]; ///< 0x1CBC
+    f32 curScale; ///< 0x1CC0
     f32 moveSpd; ///< 0x1CC4
     s32 curY; ///< 0x1CC8
     u8 unk1ccc[4]; ///< 0x1CCC
@@ -995,8 +1031,10 @@ OFFSET_ASSERT(fldAwardViewerDrawWork, layoutId, 0);
 OFFSET_ASSERT(fldAwardViewerDrawWork, unk4, 4);
 OFFSET_ASSERT(fldAwardViewerDrawWork, curIdx, 12);
 OFFSET_ASSERT(fldAwardViewerDrawWork, unk10, 16);
+OFFSET_ASSERT(fldAwardViewerDrawWork, startPos, 7088);
 OFFSET_ASSERT(fldAwardViewerDrawWork, startX, 7096);
 OFFSET_ASSERT(fldAwardViewerDrawWork, unk1bbc, 7100);
+OFFSET_ASSERT(fldAwardViewerDrawWork, startScale, 7104);
 OFFSET_ASSERT(fldAwardViewerDrawWork, startSpd, 7108);
 OFFSET_ASSERT(fldAwardViewerDrawWork, startY, 7112);
 OFFSET_ASSERT(fldAwardViewerDrawWork, unk1bcc, 7116);
@@ -1004,6 +1042,9 @@ OFFSET_ASSERT(fldAwardViewerDrawWork, pAnim, 7128);
 OFFSET_ASSERT(fldAwardViewerDrawWork, pSound, 7136);
 OFFSET_ASSERT(fldAwardViewerDrawWork, pEffect, 7144);
 OFFSET_ASSERT(fldAwardViewerDrawWork, unk1bf0, 7152);
+OFFSET_ASSERT(fldAwardViewerDrawWork, acceTween, 7160);
+OFFSET_ASSERT(fldAwardViewerDrawWork, unk1c88, 7304);
+OFFSET_ASSERT(fldAwardViewerDrawWork, curPos, 7312);
 OFFSET_ASSERT(fldAwardViewerDrawWork, curSpd, 7316);
 OFFSET_ASSERT(fldAwardViewerDrawWork, curX, 7320);
 OFFSET_ASSERT(fldAwardViewerDrawWork, unk1c9c, 7324);
@@ -1015,6 +1056,7 @@ OFFSET_ASSERT(fldAwardViewerDrawWork, destX, 7344);
 OFFSET_ASSERT(fldAwardViewerDrawWork, destY, 7348);
 OFFSET_ASSERT(fldAwardViewerDrawWork, destZ, 7352);
 OFFSET_ASSERT(fldAwardViewerDrawWork, unk1cbc, 7356);
+OFFSET_ASSERT(fldAwardViewerDrawWork, curScale, 7360);
 OFFSET_ASSERT(fldAwardViewerDrawWork, moveSpd, 7364);
 OFFSET_ASSERT(fldAwardViewerDrawWork, curY, 7368);
 OFFSET_ASSERT(fldAwardViewerDrawWork, unk1ccc, 7372);
@@ -1246,12 +1288,12 @@ void subAwardViewerDrawEffects(sprWork_s *result, s32 a1, s32 *a3, s64 a4);
 void subIconLayoutDraw(f32 *a0, sprWork_s *a1, itfIconLayout *a2, u32 a3, s32 a4, char a5, f32 a6);
 s64 subMypCmnWindowCreate(void);
 s64 subMypCmnWindowReset(void);
-s64 fldMypalaceCheckReady(void);
+s32 fldMypalaceCheckReady(void);
 s64 subViewerPanelOpen(void);
 utlListNodeWork_s *subViewerPanelSetState(utlListNodeWork_s *result, u16 a1);
 s64 subViewerPanelSetItem(fldGalleryItemState *a0);
 s64 subViewerPanelClose(void);
-s64 subMypCmnWindowCheckAnimEnd(void);
+s32 subMypCmnWindowCheckAnimEnd(void);
 void subMypCmnWindowClose(void);
 s64 khFontTestSetSwitchCursor(s64 a1);
 void subMypCmnWindowSetScrollDir(s16 scrollDir);

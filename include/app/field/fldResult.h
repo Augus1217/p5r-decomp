@@ -195,7 +195,8 @@ typedef struct fldResultSession_tag
     u8 unk45; ///< 0x45
     u8 unk46[6]; ///< 0x46
     f32 unk4c; ///< 0x4C
-    u8 unk50[104]; ///< 0x50
+    u8 unk50[48]; ///< 0x50
+    s32 missionTweens[14]; ///< 0x80
     s32 unkb8; ///< 0xB8
     s32 unkbc; ///< 0xBC
     s64 unkc0; ///< 0xC0
@@ -206,7 +207,9 @@ typedef struct fldResultSession_tag
     u8 unkd5; ///< 0xD5
     u8 unkd6[6]; ///< 0xD6
     f32 unkdc; ///< 0xDC
-    u8 unke0[104]; ///< 0xE0
+    u8 unke0[48]; ///< 0xE0
+    s32 missionTweenB; ///< 0x110
+    u8 unk114[52]; ///< 0x114
     s32 unk148; ///< 0x148
     s32 unk14c; ///< 0x14C
     s64 unk150; ///< 0x150
@@ -217,7 +220,9 @@ typedef struct fldResultSession_tag
     u8 unk165; ///< 0x165
     u8 unk166[6]; ///< 0x166
     f32 unk16c; ///< 0x16C
-    u8 unk170[104]; ///< 0x170
+    u8 unk170[48]; ///< 0x170
+    s32 missionTweenC; ///< 0x1A0
+    u8 unk1a4[52]; ///< 0x1A4
     s32 unk1d8; ///< 0x1D8
     s32 unk1dc; ///< 0x1DC
     s64 unk1e0; ///< 0x1E0
@@ -249,6 +254,7 @@ OFFSET_ASSERT(fldResultSession, unk45, 69);
 OFFSET_ASSERT(fldResultSession, unk46, 70);
 OFFSET_ASSERT(fldResultSession, unk4c, 76);
 OFFSET_ASSERT(fldResultSession, unk50, 80);
+OFFSET_ASSERT(fldResultSession, missionTweens, 128);
 OFFSET_ASSERT(fldResultSession, unkb8, 184);
 OFFSET_ASSERT(fldResultSession, unkbc, 188);
 OFFSET_ASSERT(fldResultSession, unkc0, 192);
@@ -260,6 +266,8 @@ OFFSET_ASSERT(fldResultSession, unkd5, 213);
 OFFSET_ASSERT(fldResultSession, unkd6, 214);
 OFFSET_ASSERT(fldResultSession, unkdc, 220);
 OFFSET_ASSERT(fldResultSession, unke0, 224);
+OFFSET_ASSERT(fldResultSession, missionTweenB, 272);
+OFFSET_ASSERT(fldResultSession, unk114, 276);
 OFFSET_ASSERT(fldResultSession, unk148, 328);
 OFFSET_ASSERT(fldResultSession, unk14c, 332);
 OFFSET_ASSERT(fldResultSession, unk150, 336);
@@ -271,6 +279,8 @@ OFFSET_ASSERT(fldResultSession, unk165, 357);
 OFFSET_ASSERT(fldResultSession, unk166, 358);
 OFFSET_ASSERT(fldResultSession, unk16c, 364);
 OFFSET_ASSERT(fldResultSession, unk170, 368);
+OFFSET_ASSERT(fldResultSession, missionTweenC, 416);
+OFFSET_ASSERT(fldResultSession, unk1a4, 420);
 OFFSET_ASSERT(fldResultSession, unk1d8, 472);
 OFFSET_ASSERT(fldResultSession, unk1dc, 476);
 OFFSET_ASSERT(fldResultSession, unk1e0, 480);

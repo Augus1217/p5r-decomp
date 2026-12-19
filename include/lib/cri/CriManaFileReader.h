@@ -15,7 +15,7 @@ public:
     s64 file_size; ///< 0x28
     s64 data_size; ///< 0x30
     s64 copied_size; ///< 0x38
-    u8 m_unk40[8]; ///< 0x40
+    s64 read_pos; ///< 0x40
     s32 load_state; ///< 0x48
     s32 read_state; ///< 0x4C
     s32 close_state; ///< 0x50
@@ -44,18 +44,18 @@ public:
     s64 Create(_criheap_struct *a0);
     s64 Destroy();
     s64 Open(char *a0);
-    s64 Read(unsigned char *a0, long a1);
+    s64 Read(u8 *a0, s64 a1);
     s64 Close();
     s64 GetOpenStatus();
     s64 UpdateReadState();
     s64 UpdateOpenState();
     s64 GetReadSize();
-    s64 Seek(long a0, CriMvFileReaderInterface::SeekOrigin a1);
+    s64 Seek(s64 a0, CriMvFileReaderInterface::SeekOrigin a1);
     s64 GetFileSize();
-    s64 ExecuteAsyncIO(int a0);
+    s64 ExecuteAsyncIO(s32 a0);
     s64 DoOpenAsync(char *a0);
     s64 IsIoRequestQueued();
-    s64 GetStatus();
+    s32 GetStatus();
     void SetDataSrcToUserBinderByPath(void *a0);
     ~CriManaFileReader();
 };
@@ -68,7 +68,7 @@ OFFSET_ASSERT(CriManaFileReader, loader, 32);
 OFFSET_ASSERT(CriManaFileReader, file_size, 40);
 OFFSET_ASSERT(CriManaFileReader, data_size, 48);
 OFFSET_ASSERT(CriManaFileReader, copied_size, 56);
-OFFSET_ASSERT(CriManaFileReader, m_unk40, 64);
+OFFSET_ASSERT(CriManaFileReader, read_pos, 64);
 OFFSET_ASSERT(CriManaFileReader, load_state, 72);
 OFFSET_ASSERT(CriManaFileReader, read_state, 76);
 OFFSET_ASSERT(CriManaFileReader, close_state, 80);

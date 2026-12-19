@@ -24,7 +24,7 @@ public:
     s64 Cleanup();
     s64 SetCurrentSessionOpenStatus(nn::pia::session::Session::SessionOpenStatus a0);
     s64 SetBufferSessionOpenStatus(nn::pia::session::Session::SessionOpenStatus a0);
-    void Trace(unsigned long a0) const;
+    void Trace(u64 a0) const;
 };
 } } }
 SIZE_ASSERT(nn::pia::session::UpdateSessionSettingJob, 152);

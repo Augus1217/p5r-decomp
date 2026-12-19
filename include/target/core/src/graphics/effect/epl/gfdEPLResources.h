@@ -61,8 +61,8 @@ extern "C" {
 #endif
 gfdEPLMaterialCreate_ret_t *gfdEPLMaterialCreate(gfdAsset *a0);
 void gfdEPLMaterialRelease(gfdAsset **a1);
-gfdAsset **gfdEPLMaterialClone(gfdAsset **a1, u32 a1_, char *a3, u32 a4);
-s64 gfdEPLMaterialGetAssetType(u32 **a1);
+gfdAsset **gfdEPLMaterialClone(gfdAsset **a1, u32 a2, char *a3, u32 a4);
+s32 gfdEPLMaterialGetAssetType(u32 **a1);
 gfdEPLParameter *gfdEPLParameterCreate(void *pData, s32 size);
 void gfdEPLParameterRelease(gfdEPLParameter *pParam);
 void *gfdEPLLoadPointer(void **ppValue);

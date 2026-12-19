@@ -16,7 +16,7 @@ public:
     void PlayEncounterVoice();
     void PlayStartVoice();
     void PlaySkillVoiceCase();
-    s64 PlaySkillVoice(long a0, long a1, char a2);
+    s64 PlaySkillVoice(s64 a0, s64 a1, char a2);
     void OnAttackEnd();
     void PlayWeaknessVoice(btl::Package *a0);
     void PlayMissVoice(btl::Package *a0);

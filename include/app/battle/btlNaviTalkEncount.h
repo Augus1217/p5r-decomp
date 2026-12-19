@@ -4,7 +4,6 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/btlUnitList.h"
-#include "app/field/fldUnitEnemy.h"
 
 /// Size 0x2C0.
 typedef struct btlNaviTalkCueActionPackage_tag
@@ -266,16 +265,16 @@ public:
     void RequestBattleStart(btl::Package *a0, char a1, long double a2);
     s64 RequestRandomCue(btlNaviTalkRandomCuePackage *a0);
     s64 RequestCueByMode(btlNaviTalkCueByModePackage *a0);
-    void RequestCueByFlag(btlNaviTalkCueByFlagPackage *a0, btlNaviTalkCueByFlagParam *a1, short a2, __n128 a3);
-    void RequestUnitJoin(fldFieldState *a0, btlNaviTalkUnitJoinParam *a1, short a2);
-    void RequestCueByUnit(btlNaviTalkCueByUnitPackage *a0, btlNaviTalkCueByUnitParam *a1, short a2, __n128 a3);
+    void RequestCueByFlag(btlNaviTalkCueByFlagPackage *a0, btlNaviTalkCueByFlagParam *a1, s16 a2, __n128 a3);
+    void RequestUnitJoin(fldFieldState *a0, btlNaviTalkUnitJoinParam *a1, s16 a2);
+    void RequestCueByUnit(btlNaviTalkCueByUnitPackage *a0, btlNaviTalkCueByUnitParam *a1, s16 a2, __n128 a3);
     s64 RequestCueSimple(btlNaviTalkCueSimplePackage *a0);
     void RequestCueTarget(btlNaviTalkCueTargetPackage *a0, btlNaviTalkCueTargetParam *a1);
-    void RequestCueSkill(long a0, btlNaviTalkCueSkillParam *a1);
-    s64 RequestCueAction(long a0, long a1);
+    void RequestCueSkill(s64 a0, btlNaviTalkCueSkillParam *a1);
+    s64 RequestCueAction(s64 a0, s64 a1);
     void OnReset();
-    void RequestCueResult(btl::Package *a0, long a1, short a2, long double a3);
-    void RequestCueMember(btl::Package *a0, btlNaviTalkCueMemberParam *a1, unsigned short a2);
+    void RequestCueResult(btl::Package *a0, s64 a1, s16 a2, long double a3);
+    void RequestCueMember(btl::Package *a0, btlNaviTalkCueMemberParam *a1, u16 a2);
     s64 RequestCueAilment(btlNaviTalkCueAilmentPackage *a0);
     void RequestCueDamage(btlNaviTalkCueDamagePackage *a0, btlNaviTalkCueDamageParam *a1);
     void RequestCueHeal(btlNaviTalkCueHealPackage *a0, btlNaviTalkCueHealParam *a1);

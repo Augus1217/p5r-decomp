@@ -11,7 +11,7 @@ public:
     InterfaceTable();
     ~InterfaceTable();
     s64 Query();
-    s64 GetNbInterface();
-    s64 operator[](unsigned int a0);
+    s32 GetNbInterface();
+    s64 operator[](u32 a0);
 };
 } }

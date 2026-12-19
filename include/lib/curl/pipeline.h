@@ -6,7 +6,14 @@
 /// Size 0x1100.
 struct SessionHandle
 {
-    u8 m_unk0[200]; ///< 0x0
+    u8 m_unk0[16]; ///< 0x0
+    s64 pfn_conn; ///< 0x10
+    u8 m_unk18[24]; ///< 0x18
+    void *p_realloc_buf; ///< 0x30
+    void *p_old_buf; ///< 0x38
+    u8 m_unk40[24]; ///< 0x40
+    s64 p_conn_data; ///< 0x58
+    u8 m_unk60[104]; ///< 0x60
     s64 dnscache; ///< 0xC8
     s32 phase; ///< 0xD0
     u8 m_unkd4[20]; ///< 0xD4
@@ -72,7 +79,7 @@ struct SessionHandle
     s64 formget_fn; ///< 0x798
     s64 hostCache; ///< 0x7A0
     s64 sockAddr; ///< 0x7A8
-    u8 m_unk7b0[8]; ///< 0x7B0
+    s64 sock_addr_size; ///< 0x7B0
     s64 retryTicks; ///< 0x7B8
     s64 connectTimeout; ///< 0x7C0
     s64 connectTimeoutMs; ///< 0x7C8
@@ -199,6 +206,13 @@ struct SessionHandle
 };
 SIZE_ASSERT(SessionHandle, 4352);
 OFFSET_ASSERT(SessionHandle, m_unk0, 0);
+OFFSET_ASSERT(SessionHandle, pfn_conn, 16);
+OFFSET_ASSERT(SessionHandle, m_unk18, 24);
+OFFSET_ASSERT(SessionHandle, p_realloc_buf, 48);
+OFFSET_ASSERT(SessionHandle, p_old_buf, 56);
+OFFSET_ASSERT(SessionHandle, m_unk40, 64);
+OFFSET_ASSERT(SessionHandle, p_conn_data, 88);
+OFFSET_ASSERT(SessionHandle, m_unk60, 96);
 OFFSET_ASSERT(SessionHandle, dnscache, 200);
 OFFSET_ASSERT(SessionHandle, phase, 208);
 OFFSET_ASSERT(SessionHandle, m_unkd4, 212);
@@ -264,7 +278,7 @@ OFFSET_ASSERT(SessionHandle, interleave_fn, 1936);
 OFFSET_ASSERT(SessionHandle, formget_fn, 1944);
 OFFSET_ASSERT(SessionHandle, hostCache, 1952);
 OFFSET_ASSERT(SessionHandle, sockAddr, 1960);
-OFFSET_ASSERT(SessionHandle, m_unk7b0, 1968);
+OFFSET_ASSERT(SessionHandle, sock_addr_size, 1968);
 OFFSET_ASSERT(SessionHandle, retryTicks, 1976);
 OFFSET_ASSERT(SessionHandle, connectTimeout, 1984);
 OFFSET_ASSERT(SessionHandle, connectTimeoutMs, 1992);

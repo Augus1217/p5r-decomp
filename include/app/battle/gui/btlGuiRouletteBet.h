@@ -2,7 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlNodeList.h"
 #include "app/battle/gui/btlGuiSystem.h"
 
 namespace btl { 
@@ -96,7 +97,8 @@ public:
     s64 m_GlowFrame; ///< 0x3F8
     s64 m_GlowCtx; ///< 0x400
     s64 m_pTexGlow; ///< 0x408
-    u8 unk410[24]; ///< 0x410
+    u8 unk410[8]; ///< 0x410
+    u8 m_pNodes[16]; ///< 0x418
     s64 m_pOwner; ///< 0x428
     s64 m_SpTalk; ///< 0x430
     btl::guiRouletteBet_438_t *m_pBetSlot; ///< 0x438
@@ -116,10 +118,10 @@ public:
     u8 unk47b[5]; ///< 0x47B
 
     virtual ~guiRouletteBet();
-    virtual void Update(btl::Package *a0, float a1);
+    virtual void Update(btl::Package *a0, f32 a1);
     guiRouletteBet(gfw::SmartPointer<btl::Action> spAction);
-    s64 PlayCutscene(btlGuiRouletteBetScene *a0, unsigned int a1, float a2);
-    s64 SelectCancel();
+    s64 PlayCutscene(btlGuiRouletteBetScene *a0, u32 a1, f32 a2);
+    s32 SelectCancel();
     s64 Update(btl::Package *a0);
 };
 }
@@ -187,6 +189,7 @@ OFFSET_ASSERT(btl::guiRouletteBet, m_GlowFrame, 1016);
 OFFSET_ASSERT(btl::guiRouletteBet, m_GlowCtx, 1024);
 OFFSET_ASSERT(btl::guiRouletteBet, m_pTexGlow, 1032);
 OFFSET_ASSERT(btl::guiRouletteBet, unk410, 1040);
+OFFSET_ASSERT(btl::guiRouletteBet, m_pNodes, 1048);
 OFFSET_ASSERT(btl::guiRouletteBet, m_pOwner, 1064);
 OFFSET_ASSERT(btl::guiRouletteBet, m_SpTalk, 1072);
 OFFSET_ASSERT(btl::guiRouletteBet, m_pBetSlot, 1080);
@@ -268,12 +271,14 @@ OFFSET_ASSERT(btlGuiRouletteBetSceneLink, pNext, 8);
 typedef struct btlGuiRouletteBetSceneList_tag
 {
     btlGuiRouletteBetSceneHead *pHead; ///< 0x0
-    u8 unk8[48]; ///< 0x8
+    gfw::SmartPointer_btl::GuiTalk_ pCutscene; ///< 0x8
+    u8 unk10[40]; ///< 0x10
     btlGuiRouletteBetSceneTail *pTail; ///< 0x38
 } btlGuiRouletteBetSceneList;
 SIZE_ASSERT(btlGuiRouletteBetSceneList, 64);
 OFFSET_ASSERT(btlGuiRouletteBetSceneList, pHead, 0);
-OFFSET_ASSERT(btlGuiRouletteBetSceneList, unk8, 8);
+OFFSET_ASSERT(btlGuiRouletteBetSceneList, pCutscene, 8);
+OFFSET_ASSERT(btlGuiRouletteBetSceneList, unk10, 16);
 OFFSET_ASSERT(btlGuiRouletteBetSceneList, pTail, 56);
 
 /// Size 0x10.

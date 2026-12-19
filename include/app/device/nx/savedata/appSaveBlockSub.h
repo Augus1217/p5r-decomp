@@ -12,7 +12,7 @@ public:
     u8 m_unk14[4]; ///< 0x14
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(long a0, unsigned long a1);
+    virtual s64 SetBuffer(s64 a0, u64 a1);
     virtual s64 GetValue();
     virtual s64 GetRecordSize();
     virtual bool Store();
@@ -225,7 +225,7 @@ public:
     u8 m_unk464[4]; ///< 0x464
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(void *a0, unsigned long a1);
+    virtual s64 SetBuffer(void *a0, u64 a1);
     virtual s64 GetValue();
     virtual u64 GetSize();
     virtual bool Store();

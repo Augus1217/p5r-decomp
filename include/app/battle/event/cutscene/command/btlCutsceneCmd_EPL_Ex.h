@@ -36,7 +36,7 @@ public:
     CutsceneCmd_EPL_Ex();
     ~CutsceneCmd_EPL_Ex();
     void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
-    static s64 Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    static s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_EPL_Ex, 200);

@@ -47,7 +47,7 @@ void cmpReleaseSlotA(void);
 s64 cmpLogoDrawTaskCreate(gfdTask *a0);
 s64 campSequenceUpdate(gfdTask *a1);
 s64 cmpLogoDrawTaskFree(gfdTask *a0, long double a1);
-s64 cmpLogoDrawTaskKill(gfdTask *a1);
+s32 cmpLogoDrawTaskKill(gfdTask *a1);
 s64 cmpLogoSceneDetach(void);
 void cmpLogoStageDraw(s64 a0, cmpLogoStage *a1);
 void gfdSceneSyncExportCamera(gfdSceneSyncExportCameraContext *a0);

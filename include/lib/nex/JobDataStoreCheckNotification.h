@@ -52,12 +52,12 @@ public:
 
     ~JobDataStoreCheckNotification();
     s64 Destroy();
-    nn::nex::qResult Initialize(long a0, long a1, long a2, long a3, nn::nex::String *a4, long a5, long a6, long a7, unsigned long a8, long a9, long a10, unsigned char *a11, long a12);
-    s64 Complete(long *a0);
+    nn::nex::qResult Initialize(s64 a0, s64 a1, s64 a2, s64 a3, nn::nex::String *a4, s64 a5, s64 a6, s64 a7, u64 a8, s64 a9, s64 a10, u8 *a11, s64 a12);
+    s64 Complete(s64 *a0);
     s64 StepWaitingFileServerCheckNotificationFile();
     s64 PrepareRequest(nn::nex::HttpConnection *a0);
-    void ProcessResponseHeader(nn::nex::HttpConnection *a0, int a1);
-    s64 ProcessResponse(unsigned char const*a0, unsigned long a1);
+    void ProcessResponseHeader(nn::nex::HttpConnection *a0, s32 a1);
+    s64 ProcessResponse(u8 const*a0, u64 a1);
 };
 } }
 SIZE_ASSERT(nn::nex::JobDataStoreCheckNotification, 688);

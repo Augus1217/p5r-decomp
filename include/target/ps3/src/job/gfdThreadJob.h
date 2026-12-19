@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 
 /// Size 0x218.
 typedef struct gfdEPLBehaviorResource_tag
@@ -14,7 +15,10 @@ typedef struct gfdEPLBehaviorResource_tag
     f32 unk14; ///< 0x14
     f32 unk18; ///< 0x18
     f32 unk1c; ///< 0x1C
-    u8 unk20[208]; ///< 0x20
+    u8 unk20[4]; ///< 0x20
+    gfdCurve4 colorCurve; ///< 0x24
+    gfdCurve4 alphaCurve; ///< 0x88
+    u8 unkec[4]; ///< 0xEC
     f32 unkf0; ///< 0xF0
     f32 unkf4; ///< 0xF4
     f32 unkf8; ///< 0xF8
@@ -63,6 +67,9 @@ OFFSET_ASSERT(gfdEPLBehaviorResource, unk14, 20);
 OFFSET_ASSERT(gfdEPLBehaviorResource, unk18, 24);
 OFFSET_ASSERT(gfdEPLBehaviorResource, unk1c, 28);
 OFFSET_ASSERT(gfdEPLBehaviorResource, unk20, 32);
+OFFSET_ASSERT(gfdEPLBehaviorResource, colorCurve, 36);
+OFFSET_ASSERT(gfdEPLBehaviorResource, alphaCurve, 136);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unkec, 236);
 OFFSET_ASSERT(gfdEPLBehaviorResource, unkf0, 240);
 OFFSET_ASSERT(gfdEPLBehaviorResource, unkf4, 244);
 OFFSET_ASSERT(gfdEPLBehaviorResource, unkf8, 248);
@@ -561,12 +568,16 @@ OFFSET_ASSERT(gfdThJobDesc, mode, 32);
 /// Size 0x78.
 typedef struct gfdThJobEPLBoardParam_tag
 {
-    u8 unk0[108]; ///< 0x0
+    void *pJob; ///< 0x0
+    gfdEPLWindJobHeader *pEntries[12]; ///< 0x8
+    s32 entryNum; ///< 0x68
     s32 flags; ///< 0x6C
     gfdThJobEplBoardArg *pArg; ///< 0x70
 } gfdThJobEPLBoardParam;
 SIZE_ASSERT(gfdThJobEPLBoardParam, 120);
-OFFSET_ASSERT(gfdThJobEPLBoardParam, unk0, 0);
+OFFSET_ASSERT(gfdThJobEPLBoardParam, pJob, 0);
+OFFSET_ASSERT(gfdThJobEPLBoardParam, pEntries, 8);
+OFFSET_ASSERT(gfdThJobEPLBoardParam, entryNum, 104);
 OFFSET_ASSERT(gfdThJobEPLBoardParam, flags, 108);
 OFFSET_ASSERT(gfdThJobEPLBoardParam, pArg, 112);
 
@@ -616,7 +627,8 @@ OFFSET_ASSERT(gfdThJobEplBoardGeometryRef, materialPacket, 8);
 /// Size 0x88.
 typedef struct gfdThJobEplParticleVelocityState_tag
 {
-    u8 unk0[120]; ///< 0x0
+    u8 unk0[20]; ///< 0x0
+    gfdCurve4 curve; ///< 0x14
     f32 alpha; ///< 0x78
     f32 velMin; ///< 0x7C
     f32 velMax; ///< 0x80
@@ -624,6 +636,7 @@ typedef struct gfdThJobEplParticleVelocityState_tag
 } gfdThJobEplParticleVelocityState;
 SIZE_ASSERT(gfdThJobEplParticleVelocityState, 136);
 OFFSET_ASSERT(gfdThJobEplParticleVelocityState, unk0, 0);
+OFFSET_ASSERT(gfdThJobEplParticleVelocityState, curve, 20);
 OFFSET_ASSERT(gfdThJobEplParticleVelocityState, alpha, 120);
 OFFSET_ASSERT(gfdThJobEplParticleVelocityState, velMin, 124);
 OFFSET_ASSERT(gfdThJobEplParticleVelocityState, velMax, 128);
@@ -642,7 +655,8 @@ OFFSET_ASSERT(gfdThJobListLink, pNext, 48);
 /// Size 0xC0.
 typedef struct gfdThJobMeshNode_tag
 {
-    u8 unk0[164]; ///< 0x0
+    u8 unk0[160]; ///< 0x0
+    f32 offsetX; ///< 0xA0
     f32 offsetY; ///< 0xA4
     s32 offsetZ; ///< 0xA8
     u8 unkac[4]; ///< 0xAC
@@ -653,6 +667,7 @@ typedef struct gfdThJobMeshNode_tag
 } gfdThJobMeshNode;
 SIZE_ASSERT(gfdThJobMeshNode, 192);
 OFFSET_ASSERT(gfdThJobMeshNode, unk0, 0);
+OFFSET_ASSERT(gfdThJobMeshNode, offsetX, 160);
 OFFSET_ASSERT(gfdThJobMeshNode, offsetY, 164);
 OFFSET_ASSERT(gfdThJobMeshNode, offsetZ, 168);
 OFFSET_ASSERT(gfdThJobMeshNode, unkac, 172);
@@ -692,7 +707,9 @@ typedef struct gfdThJobMesh_tag
     s64 pSlots; ///< 0x8
     u8 unk10[4]; ///< 0x10
     s32 flags; ///< 0x14
-    u8 unk18[16]; ///< 0x18
+    u8 unk18[8]; ///< 0x18
+    s32 meshFlags; ///< 0x20
+    u8 unk24[4]; ///< 0x24
     gfdThJobMeshNode *pNode; ///< 0x28
     u8 unk30[64]; ///< 0x30
     gfdThJobMeshSkin *pSkin; ///< 0x70
@@ -709,6 +726,8 @@ OFFSET_ASSERT(gfdThJobMesh, pSlots, 8);
 OFFSET_ASSERT(gfdThJobMesh, unk10, 16);
 OFFSET_ASSERT(gfdThJobMesh, flags, 20);
 OFFSET_ASSERT(gfdThJobMesh, unk18, 24);
+OFFSET_ASSERT(gfdThJobMesh, meshFlags, 32);
+OFFSET_ASSERT(gfdThJobMesh, unk24, 36);
 OFFSET_ASSERT(gfdThJobMesh, pNode, 40);
 OFFSET_ASSERT(gfdThJobMesh, unk30, 48);
 OFFSET_ASSERT(gfdThJobMesh, pSkin, 112);
@@ -841,7 +860,8 @@ typedef struct gfdThJobUpdateData_tag
     u8 unk58[4]; ///< 0x58
     f32 seed; ///< 0x5C
     f32 timer; ///< 0x60
-    u8 unk64[8]; ///< 0x64
+    u32 randState; ///< 0x64
+    u8 unk68[4]; ///< 0x68
     s32 flags; ///< 0x6C
     u8 unk70[40]; ///< 0x70
     s64 pOutput; ///< 0x98
@@ -853,7 +873,8 @@ OFFSET_ASSERT(gfdThJobUpdateData, num, 84);
 OFFSET_ASSERT(gfdThJobUpdateData, unk58, 88);
 OFFSET_ASSERT(gfdThJobUpdateData, seed, 92);
 OFFSET_ASSERT(gfdThJobUpdateData, timer, 96);
-OFFSET_ASSERT(gfdThJobUpdateData, unk64, 100);
+OFFSET_ASSERT(gfdThJobUpdateData, randState, 100);
+OFFSET_ASSERT(gfdThJobUpdateData, unk68, 104);
 OFFSET_ASSERT(gfdThJobUpdateData, flags, 108);
 OFFSET_ASSERT(gfdThJobUpdateData, unk70, 112);
 OFFSET_ASSERT(gfdThJobUpdateData, pOutput, 152);
@@ -941,7 +962,7 @@ s64 gfdThJobEPLPolygonGlitterBehaviorUpdate(gfdEplWindBehaviorTask *a0);
 void gfdThJobEPLPolygonGlitterSinCosGeometryUpdate(gfdEffectRenderJob *a1);
 s64 gfdThJobEPLPolygonWindSpiralBehaviorUpdate(gfdEplWindBehaviorTask *a0);
 void gfdThJobEPLPolygonWindSpiralGeometryUpdate(gfdEffectRenderJob *a1);
-void gfdEPLKeyframeEvaluate(gfdEPLKeyframeOut *a1, gfdEPLBehaviorResource *a1_, f32 a3, f32 a4);
+void gfdEPLKeyframeEvaluate(gfdEPLKeyframeOut *a1, gfdEPLBehaviorResource *a2, f32 a3, f32 a4);
 void gfdEPLParticleUpdateBehaviorA(gfdEPLBehaviorStateA *a0, f32 *a1, f32 a2, f32 a3);
 void gfdEPLParticleUpdateBehaviorB(gfdEPLBehaviorStateB *a0, gfdEPLBehaviorResource *a1, f32 a2, f32 a3);
 void gfdEPLParticleUpdateBehaviorC(gfdEPLBehaviorStateC *a0, gfdEPLBehaviorResource *a1, f32 a2, f32 a3);
@@ -974,7 +995,7 @@ s64 gfdThJobEPLPolygonBoardOblongGeometryEPDUpdate(gfdThJobEplBoardGeometryRef *
 void gfdThJobEmitterUpdate(gfdThJobEmitterTick *desc);
 s64 gfdThJobEPLPolygonBoardOblongGeometryEPTUpdate(gfdThJobEplBoardGeometryRef *a0);
 s64 gfdThJobEPLPolygonBoardSquareGeometryEPTUpdate(gfdThJobEplBoardGeometryRef *a0);
-s64 gfdThJobEPLParticleInitVelocity(gfdThJobEplParticleVelocityState *a0, s32 a1, s32 a2, f32 a3, f32 a4);
+s32 gfdThJobEPLParticleInitVelocity(gfdThJobEplParticleVelocityState *a0, s32 a1, s32 a2, f32 a3, f32 a4);
 void gfdThJobMaterialUpdate(gfdJobWork *pWork, gfdGeometry *pGeometry);
 void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1);
 void *gfdThJobGeometryCreateJobData(gfdGeometry *pGeometry);

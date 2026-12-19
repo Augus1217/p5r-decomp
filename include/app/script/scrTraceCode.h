@@ -19,7 +19,8 @@ typedef struct scrCodeIfContext_tag
     u8 unk0[40]; ///< 0x0
     s32 codePointer; ///< 0x28
     s32 stackCount; ///< 0x2C
-    u8 unk30[432]; ///< 0x30
+    u8 unk30[48]; ///< 0x30
+    s64 stack[48]; ///< 0x60
     scrCodeIfBranch *pBranch; ///< 0x1E0
     u8 unk1e8[16]; ///< 0x1E8
     s64 pBranchTable; ///< 0x1F8
@@ -30,6 +31,7 @@ OFFSET_ASSERT(scrCodeIfContext, unk0, 0);
 OFFSET_ASSERT(scrCodeIfContext, codePointer, 40);
 OFFSET_ASSERT(scrCodeIfContext, stackCount, 44);
 OFFSET_ASSERT(scrCodeIfContext, unk30, 48);
+OFFSET_ASSERT(scrCodeIfContext, stack, 96);
 OFFSET_ASSERT(scrCodeIfContext, pBranch, 480);
 OFFSET_ASSERT(scrCodeIfContext, unk1e8, 488);
 OFFSET_ASSERT(scrCodeIfContext, pBranchTable, 504);
@@ -38,12 +40,12 @@ OFFSET_ASSERT(scrCodeIfContext, pCodeWords, 512);
 /// Size 0x30.
 typedef struct scrCodeNotContext_tag
 {
-    u8 unk0[40]; ///< 0x0
+    s64 stack[5]; ///< 0x0
     s32 codePointer; ///< 0x28
     s32 stackCount; ///< 0x2C
 } scrCodeNotContext;
 SIZE_ASSERT(scrCodeNotContext, 48);
-OFFSET_ASSERT(scrCodeNotContext, unk0, 0);
+OFFSET_ASSERT(scrCodeNotContext, stack, 0);
 OFFSET_ASSERT(scrCodeNotContext, codePointer, 40);
 OFFSET_ASSERT(scrCodeNotContext, stackCount, 44);
 
@@ -200,19 +202,19 @@ OFFSET_ASSERT(scrTaskWork_s_248_t, taskId, 184);
 /// Size 0x30.
 typedef struct scrTraceCodeCounter_tag
 {
-    u8 unk0[40]; ///< 0x0
+    s64 values[5]; ///< 0x0
     s32 count; ///< 0x28
     s32 lastValue; ///< 0x2C
 } scrTraceCodeCounter;
 SIZE_ASSERT(scrTraceCodeCounter, 48);
-OFFSET_ASSERT(scrTraceCodeCounter, unk0, 0);
+OFFSET_ASSERT(scrTraceCodeCounter, values, 0);
 OFFSET_ASSERT(scrTraceCodeCounter, count, 40);
 OFFSET_ASSERT(scrTraceCodeCounter, lastValue, 44);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 scrTraceCode(scrTaskWork_s *a0);
+s32 scrTraceCode(scrTaskWork_s *a0);
 s32 scrGetIntPara(s32 n);
 f32 scrGetFloatPara(s32 n);
 char *scrGetStrPara(s32 n);

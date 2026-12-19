@@ -29,11 +29,11 @@ public:
     s64 RegisterPrototype(nn::nex::Gathering *a0);
     ~MatchMakingClient();
     s64 UpdateProtocolsDefaultCredentials(nn::nex::Credentials *a0);
-    s64 UnregisterGathering(nn::nex::ProtocolCallContext *a0, unsigned int a1);
-    s64 EndParticipation(nn::nex::ProtocolCallContext *a0, unsigned int a1, nn::nex::String const&a2);
-    s64 MigrateGatheringOwnership(nn::nex::ProtocolCallContext *a0, unsigned int a1, nn::nex::qList<unsigned long> const&a2);
-    s64 UpdateSessionHost(nn::nex::ProtocolCallContext *a0, unsigned int a1, bool a2);
-    s64 GetSessionURLs(nn::nex::ProtocolCallContext *a0, unsigned int a1, nn::nex::qList<nn::nex::StationURL>*a2);
+    s32 UnregisterGathering(nn::nex::ProtocolCallContext *a0, u32 a1);
+    s32 EndParticipation(nn::nex::ProtocolCallContext *a0, u32 a1, nn::nex::String const&a2);
+    s32 MigrateGatheringOwnership(nn::nex::ProtocolCallContext *a0, u32 a1, nn::nex::qList<u64> const&a2);
+    s32 UpdateSessionHost(nn::nex::ProtocolCallContext *a0, u32 a1, bool a2);
+    s32 GetSessionURLs(nn::nex::ProtocolCallContext *a0, u32 a1, nn::nex::qList<nn::nex::StationURL>*a2);
 };
 } }
 SIZE_ASSERT(nn::nex::MatchMakingClient, 8);

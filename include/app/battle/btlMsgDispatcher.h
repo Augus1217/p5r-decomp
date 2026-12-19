@@ -13,20 +13,20 @@ public:
     btlMsgDispatcherEntry *m_pEntry; ///< 0x20
     u8 m_unk20[2]; ///< 0x28
     s16 m_Index; ///< 0x2A
-    u8 m_unk2c[4]; ///< 0x2C
+    s32 m_Flags; ///< 0x2C
     s16 m_Phase; ///< 0x30
     s16 m_Count; ///< 0x32
     u8 m_unk34[4]; ///< 0x34
 
     virtual ~btlMsgDispatcher();
-    virtual void PlayEncounterVoice(long a0, btl::Package *a1);
+    virtual void PlayEncounterVoice(s64 a0, btl::Package *a1);
     virtual void PlayVoiceOnSelectTarget(btl::Package *a0);
     virtual void PlayVoiceOnOneMore(btl::Package *a0);
     virtual void PlayVoiceOnAllOutAttack(btl::Package *a0);
     virtual void PlayVoiceOnBatonPass(btl::Package *a0);
     virtual void PlayTurnStartVoice(btl::Package *a0);
-    virtual void PlaySkillVoice(btl::Package *a0, short a1);
-    virtual s64 PlaySkillVoiceFlag(long a0, long a1, char a2);
+    virtual void PlaySkillVoice(btl::Package *a0, s16 a1);
+    virtual s64 PlaySkillVoiceFlag(s64 a0, s64 a1, char a2);
     virtual void PlayAttackVoice(btl::Package *a0);
     virtual void PlayCriticalVoice(btl::Package *a0);
     virtual void OnTurnStart();
@@ -132,7 +132,7 @@ OFFSET_ASSERT(btlMsgDispatcher, m_unk18, 24);
 OFFSET_ASSERT(btlMsgDispatcher, m_pEntry, 32);
 OFFSET_ASSERT(btlMsgDispatcher, m_unk20, 40);
 OFFSET_ASSERT(btlMsgDispatcher, m_Index, 42);
-OFFSET_ASSERT(btlMsgDispatcher, m_unk2c, 44);
+OFFSET_ASSERT(btlMsgDispatcher, m_Flags, 44);
 OFFSET_ASSERT(btlMsgDispatcher, m_Phase, 48);
 OFFSET_ASSERT(btlMsgDispatcher, m_Count, 50);
 OFFSET_ASSERT(btlMsgDispatcher, m_unk34, 52);

@@ -20,15 +20,15 @@ s64 btlResultMeshBillboardStatic(gfdMesh *a0);
 gfdNode *btlResultPlaceLevelUpMesh(gfdMesh *a0, btlResultLevelUpPlateWork *a1);
 s64 btlResultMeshBillboardOffsetXY(gfdMesh *a0, btlResultMeshPosXY *a1);
 gfdTask *btlResultSceneryCreate(gfdTask *a_parentTaskID);
-s64 btlResultTaskUpdate(gfdTask *a1, f32 a1_);
+s64 btlResultTaskUpdate(gfdTask *a1, f32 a2);
 s64 btlResultSceneryFree(gfdTask *a0);
 s64 btlResultLayoutSetup(btlResultMainTask *a0);
 bool btlResultIsPhaseDone(btlResultContext *a0);
 s64 btlResultPersonaSetup(btlResultPersonaTask *a0);
 bool btlResultIsPhaseIdle(btlResultContext *a0);
 s64 btlResultGetPsValue(btlResultContext *a0);
-s64 btlResultGetPsLevel(btlResultContext *a0);
-s64 btlResultGetRank(btlResultContext *a0);
+s32 btlResultGetPsLevel(btlResultContext *a0);
+s32 btlResultGetRank(btlResultContext *a0);
 void btlResultClearFlag(btlResultPersonaTask *a0);
 void btlResultSetTutorialFlag(btlResultPersonaTask *a0, char a1);
 s64 btlResultGetTutorialSeen(void);
@@ -39,7 +39,7 @@ void btlResultItemCalloutDraw(btlResultCommonWork *a0, s32 a1, f32 *a2);
 void btlResultDrawLevelUp(btlResultLevelUpWork *a0);
 gfdMesh *btlResultSyncMeshCallbacks(btlResultCommonWork *a0);
 void btlResultCameraProjectPoint(gfdCamera *a0, f32 *a1, f32 *a2, char a3);
-void btlResultMat4Multiply(btlMatrix44 *a1, resrcCamInfoMatrix *a1_, btlMatrix44 *a3);
+void btlResultMat4Multiply(btlMatrix44 *a1, resrcCamInfoMatrix *a2, btlMatrix44 *a3);
 void btlResultItemIconDraw(btlResultCommonWork *a0, f32 *a1, s32 a2, s16 a3, u32 a4, u32 a5, f32 a6);
 #ifdef __cplusplus
 }

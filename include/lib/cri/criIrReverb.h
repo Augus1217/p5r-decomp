@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 criIrReverb_CalculateWorkSize(s64 a0);
+s32 criIrReverb_CalculateWorkSize(s64 a0);
 u32 *criIrReverb_Create(s64 a0, void *a1, s32 a2);
 void criIrReverb_Destroy(u32 *a0);
 u64 criIrReverb_Reset(u32 *a0);

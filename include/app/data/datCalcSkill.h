@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 datCalcChallengeAward(u32 id, s32 index);
+s32 datCalcChallengeAward(u32 id, s32 index);
 s32 datRunCalculation(u32 calc, datUnit *pAtk, datUnit *pDef, u16 skillID, u32 type);
 void datCalcSkillDamage(void);
 void datCalcSkillDamageCrit(void);

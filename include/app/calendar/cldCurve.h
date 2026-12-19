@@ -84,7 +84,8 @@ typedef struct cldMenuTrack_tag
     s64 curPos; ///< 0x10
     s64 prevPos; ///< 0x18
     s64 scale; ///< 0x20
-    u8 unk24[8]; ///< 0x28
+    u8 unk24[4]; ///< 0x28
+    f32 defScale; ///< 0x2C
     s64 unk2c; ///< 0x30
 } cldMenuTrack;
 SIZE_ASSERT(cldMenuTrack, 56);
@@ -94,6 +95,7 @@ OFFSET_ASSERT(cldMenuTrack, curPos, 16);
 OFFSET_ASSERT(cldMenuTrack, prevPos, 24);
 OFFSET_ASSERT(cldMenuTrack, scale, 32);
 OFFSET_ASSERT(cldMenuTrack, unk24, 40);
+OFFSET_ASSERT(cldMenuTrack, defScale, 44);
 OFFSET_ASSERT(cldMenuTrack, unk2c, 48);
 
 /// Size 0x988.
@@ -400,7 +402,7 @@ s64 cldCurveStepLinear(cldCurveTrack *a0, s64 a1, s16 a2, f32 a3);
 s64 cldMenuTrackReset(cldMenuTrack *a0, f32 a1);
 s64 cldCurveStepQuad(cldCurveTrack *a0, s64 a1, s16 a2, f32 a3);
 s64 cldTimelineUpdate(cldTimeline *a0, s64 a1, s16 a2, f32 a3);
-s64 cldDrawMonthGrid(s64 a1, cldMonthGridArg *a1_);
+s64 cldDrawMonthGrid(s64 a1, cldMonthGridArg *a2);
 #ifdef __cplusplus
 }
 #endif

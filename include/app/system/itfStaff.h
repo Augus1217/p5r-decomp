@@ -91,12 +91,12 @@ OFFSET_ASSERT(sub_CBBD80_ret_t, pTexture, 8);
 extern "C" {
 #endif
 s64 itfStaffRollTableGetString(itfStaffRollStringTable *a0, s32 a1);
-s64 itfStaffRollTableGetEntryCount(itfStaffRollCountTable *a0);
-s64 itfStaffRollTableGetCode(itfStaffRollCodeTable *a0, s32 a1);
-s64 itfStaffRollTableGetLineCount(u32 *a1);
-s64 itfStaffRollTableGetSplitLine(itfStaffRollCodeTable *a0);
+s32 itfStaffRollTableGetEntryCount(itfStaffRollCountTable *a0);
+s32 itfStaffRollTableGetCode(itfStaffRollCodeTable *a0, s32 a1);
+s32 itfStaffRollTableGetLineCount(u32 *a1);
+s32 itfStaffRollTableGetSplitLine(itfStaffRollCodeTable *a0);
 void itfStaffRollResourcesInit(itfStaffRollResources_t *a0, s16 a1);
-s64 itfStaffRollResourcesIsDone(void);
+s32 itfStaffRollResourcesIsDone(void);
 void itfStaffRollResourcesFree(void);
 s64 itfStaffRollLoadUpdate(void);
 s64 itfStaffRollGetTable(void);
@@ -106,24 +106,24 @@ s64 itfStaffRollResourcesGetExtraTexture(void);
 s64 itfStaffRollGetRectColor(void);
 s64 itfStaffRollEffectInit(itfStaffRollEffect *a0, s16 a1);
 void itfFreeStaffRollBuffers(void);
-void itfStaffRollInitScroll(f32 a1, f32 a1_);
+void itfStaffRollInitScroll(f32 a1, f32 a2);
 void itfStaffRollEffectDisable(void);
-s64 itfStaffRollEffectIsDone(void);
+s32 itfStaffRollEffectIsDone(void);
 s64 itfStaffRollUpdate(void);
 void itfStaffRollDraw(void);
 void itfStaffRollEffectSetFlag(s64 a0);
-s64 itfFontDrawString(s64 a1, s64 a1_, s64 a3, s64 a4, f32 a5, f32 a6);
-s64 itfFontDrawStringEx(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, f32 a6, f32 a7);
-void itfStaffRollDrawTexturePoly(s64 a1, char a1_, u32 a3, u8 a4, s32 a5, f32 a6, f32 a7);
+s64 itfFontDrawString(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5, f32 a6);
+s64 itfFontDrawStringEx(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, f32 a6, f32 a7);
+void itfStaffRollDrawTexturePoly(s64 a1, char a2, u32 a3, u8 a4, s32 a5, f32 a6, f32 a7);
 s64 itfStaffRollTaskStart(gfdTask *a0, char a1, char a2);
-s64 itfStaffRollTaskIsRunning(void);
+s32 itfStaffRollTaskIsRunning(void);
 s64 cmmCommand_CALL_STAFF_ROLL(void);
 s64 itfStaffRollTaskStartDefault(gfdTask *a0);
-s64 itfStaffRollProcGetFlag(void);
+s32 itfStaffRollProcGetFlag(void);
 s64 itfStaffRollTaskStartSnapshotA(gfdTask *a0);
 s64 itfStaffRollTaskStartSnapshotB(gfdTask *a0);
 s64 subFlagsSave(gfdTask *task);
-s64 subFlagsRestore(void);
+s32 subFlagsRestore(void);
 #ifdef __cplusplus
 }
 #endif

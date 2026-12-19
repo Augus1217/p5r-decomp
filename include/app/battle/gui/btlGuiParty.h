@@ -519,12 +519,14 @@ typedef struct datCharaGaugeState_tag
 {
     u8 unk0[9]; ///< 0x0
     u8 enabled; ///< 0x9
-    u8 unka[6]; ///< 0xA
+    u8 unka[2]; ///< 0xA
+    f32 spValue; ///< 0xC
 } datCharaGaugeState;
 SIZE_ASSERT(datCharaGaugeState, 16);
 OFFSET_ASSERT(datCharaGaugeState, unk0, 0);
 OFFSET_ASSERT(datCharaGaugeState, enabled, 9);
 OFFSET_ASSERT(datCharaGaugeState, unka, 10);
+OFFSET_ASSERT(datCharaGaugeState, spValue, 12);
 
 #ifdef __cplusplus
 extern "C" {

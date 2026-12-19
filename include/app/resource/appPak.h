@@ -64,8 +64,8 @@ OFFSET_ASSERT(appResrcModel2, pExtFlags, 1224);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 j_readReqPakFile(s64 a1, s64 a1_);
-s64 j_pakFileRequestOpenDefault(s64 a1, s64 a1_);
+s64 j_readReqPakFile(s64 a1, s64 a2);
+s64 j_pakFileRequestOpenDefault(s64 a1, s64 a2);
 s64 appPakRequestCreate(s64 a1);
 s64 appPakRequestCreateSync(s64 a1);
 bool appPakRequestCheckReady(s64 *a1);

@@ -2,6 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/camp/cmpSeqBase.h"
+#include "app/camp/cmpStateBase.h"
+#include "app/camp/cmpUi.h"
 
 /// Size 0x58.
 typedef struct cmpCampMainWork_tag
@@ -87,7 +90,8 @@ typedef struct cmpFloatItem_tag
 {
     u8 unk0[36]; ///< 0x0
     s32 stateFlags; ///< 0x24
-    u8 unk28[8]; ///< 0x28
+    u8 unk28[4]; ///< 0x28
+    f32 animTimer; ///< 0x2C
     f32 inDuration; ///< 0x30
     f32 outDuration; ///< 0x34
     u8 unk38[3592]; ///< 0x38
@@ -108,6 +112,7 @@ SIZE_ASSERT(cmpFloatItem, 3936);
 OFFSET_ASSERT(cmpFloatItem, unk0, 0);
 OFFSET_ASSERT(cmpFloatItem, stateFlags, 36);
 OFFSET_ASSERT(cmpFloatItem, unk28, 40);
+OFFSET_ASSERT(cmpFloatItem, animTimer, 44);
 OFFSET_ASSERT(cmpFloatItem, inDuration, 48);
 OFFSET_ASSERT(cmpFloatItem, outDuration, 52);
 OFFSET_ASSERT(cmpFloatItem, unk38, 56);
@@ -158,12 +163,19 @@ OFFSET_ASSERT(cmpListMenuViewInit, unk2c, 44);
 /// Size 0x350.
 typedef struct cmpListMenuWork_tag
 {
-    u8 unk0[32]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    s32 menuFlags; ///< 0x8
+    s32 ownerId; ///< 0xC
+    s32 drawFlags; ///< 0x10
+    s32 itemOffset; ///< 0x14
+    s32 pageOffset; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
     s32 state; ///< 0x20
     u8 unk24[4]; ///< 0x24
     s64 pItems; ///< 0x28
     s32 itemCount; ///< 0x30
-    u8 unk34[196]; ///< 0x34
+    u8 unk34[8]; ///< 0x34
+    cmpParticleParam particleParam; ///< 0x3C
     s32 isReady; ///< 0xF8
     u8 unkfc[4]; ///< 0xFC
     s64 frameTimer; ///< 0x100
@@ -266,11 +278,18 @@ typedef struct cmpListMenuWork_tag
 } cmpListMenuWork;
 SIZE_ASSERT(cmpListMenuWork, 848);
 OFFSET_ASSERT(cmpListMenuWork, unk0, 0);
+OFFSET_ASSERT(cmpListMenuWork, menuFlags, 8);
+OFFSET_ASSERT(cmpListMenuWork, ownerId, 12);
+OFFSET_ASSERT(cmpListMenuWork, drawFlags, 16);
+OFFSET_ASSERT(cmpListMenuWork, itemOffset, 20);
+OFFSET_ASSERT(cmpListMenuWork, pageOffset, 24);
+OFFSET_ASSERT(cmpListMenuWork, unk1c, 28);
 OFFSET_ASSERT(cmpListMenuWork, state, 32);
 OFFSET_ASSERT(cmpListMenuWork, unk24, 36);
 OFFSET_ASSERT(cmpListMenuWork, pItems, 40);
 OFFSET_ASSERT(cmpListMenuWork, itemCount, 48);
 OFFSET_ASSERT(cmpListMenuWork, unk34, 52);
+OFFSET_ASSERT(cmpListMenuWork, particleParam, 60);
 OFFSET_ASSERT(cmpListMenuWork, isReady, 248);
 OFFSET_ASSERT(cmpListMenuWork, unkfc, 252);
 OFFSET_ASSERT(cmpListMenuWork, frameTimer, 256);
@@ -375,9 +394,15 @@ typedef struct cmpSeq_tag
     u8 unk1c[4]; ///< 0x1C
     s32 mode; ///< 0x20
     s32 flags; ///< 0x24
-    u8 unk28[12]; ///< 0x28
+    u8 unk28[8]; ///< 0x28
+    f32 duration; ///< 0x30
     s32 frameNum; ///< 0x34
-    u8 unk38[128]; ///< 0x38
+    s16 seqIdx; ///< 0x38
+    u8 unk3a[6]; ///< 0x3A
+    _cmpSeqBase_t seqBaseA; ///< 0x40
+    _cmpSeqBase_t seqBaseB; ///< 0x60
+    _cmpSeqBase_t seqBaseC; ///< 0x80
+    _cmpStateBase_t stateBase; ///< 0xA0
     s16 frame; ///< 0xB8
     u8 unkba[10]; ///< 0xBA
     s16 maxFrame; ///< 0xC4
@@ -392,7 +417,8 @@ typedef struct cmpSeq_tag
     s32 active; ///< 0xE8
     u8 unkec[12]; ///< 0xEC
     f32 time; ///< 0xF8
-    u8 unkfc[376]; ///< 0xFC
+    cmpParticleParam particleCount; ///< 0xFC
+    cmpParticleParam particleParam; ///< 0x1B8
     u8 pad_274[4]; ///< 0x274
     s64 pivotX; ///< 0x278
     f32 pivotY; ///< 0x280
@@ -415,7 +441,8 @@ typedef struct cmpSeq_tag
     s64 unk2b4; ///< 0x2C0
     u8 unk2bc[8]; ///< 0x2C8
     s32 refY; ///< 0x2D0
-    u8 unk2d4[8]; ///< 0x2D4
+    f32 scrollTarget; ///< 0x2D4
+    f32 field_2d8; ///< 0x2D8
     s32 offsetA; ///< 0x2DC
     s64 viewIdx; ///< 0x2E0
     s64 scrollX; ///< 0x2E8
@@ -424,7 +451,9 @@ typedef struct cmpSeq_tag
     s32 curveData; ///< 0x2F4
     f32 unk2ec; ///< 0x2F8
     f32 unk2f0; ///< 0x2FC
-    u8 unk2f4[2868]; ///< 0x300
+    u8 unk2f4[948]; ///< 0x300
+    u8 curveBuf[960]; ///< 0x6B4
+    u8 sampleBuf[960]; ///< 0xA74
     f32 rotX; ///< 0xE34
     f32 rotY; ///< 0xE38
     f32 rotZ; ///< 0xE3C
@@ -457,8 +486,14 @@ OFFSET_ASSERT(cmpSeq, unk1c, 28);
 OFFSET_ASSERT(cmpSeq, mode, 32);
 OFFSET_ASSERT(cmpSeq, flags, 36);
 OFFSET_ASSERT(cmpSeq, unk28, 40);
+OFFSET_ASSERT(cmpSeq, duration, 48);
 OFFSET_ASSERT(cmpSeq, frameNum, 52);
-OFFSET_ASSERT(cmpSeq, unk38, 56);
+OFFSET_ASSERT(cmpSeq, seqIdx, 56);
+OFFSET_ASSERT(cmpSeq, unk3a, 58);
+OFFSET_ASSERT(cmpSeq, seqBaseA, 64);
+OFFSET_ASSERT(cmpSeq, seqBaseB, 96);
+OFFSET_ASSERT(cmpSeq, seqBaseC, 128);
+OFFSET_ASSERT(cmpSeq, stateBase, 160);
 OFFSET_ASSERT(cmpSeq, frame, 184);
 OFFSET_ASSERT(cmpSeq, unkba, 186);
 OFFSET_ASSERT(cmpSeq, maxFrame, 196);
@@ -473,7 +508,8 @@ OFFSET_ASSERT(cmpSeq, alpha, 228);
 OFFSET_ASSERT(cmpSeq, active, 232);
 OFFSET_ASSERT(cmpSeq, unkec, 236);
 OFFSET_ASSERT(cmpSeq, time, 248);
-OFFSET_ASSERT(cmpSeq, unkfc, 252);
+OFFSET_ASSERT(cmpSeq, particleCount, 252);
+OFFSET_ASSERT(cmpSeq, particleParam, 440);
 OFFSET_ASSERT(cmpSeq, pivotX, 632);
 OFFSET_ASSERT(cmpSeq, pivotY, 640);
 OFFSET_ASSERT(cmpSeq, pivotZ, 644);
@@ -493,7 +529,8 @@ OFFSET_ASSERT(cmpSeq, boundsC, 696);
 OFFSET_ASSERT(cmpSeq, unk2b4, 704);
 OFFSET_ASSERT(cmpSeq, unk2bc, 712);
 OFFSET_ASSERT(cmpSeq, refY, 720);
-OFFSET_ASSERT(cmpSeq, unk2d4, 724);
+OFFSET_ASSERT(cmpSeq, scrollTarget, 724);
+OFFSET_ASSERT(cmpSeq, field_2d8, 728);
 OFFSET_ASSERT(cmpSeq, offsetA, 732);
 OFFSET_ASSERT(cmpSeq, viewIdx, 736);
 OFFSET_ASSERT(cmpSeq, scrollX, 744);
@@ -503,6 +540,8 @@ OFFSET_ASSERT(cmpSeq, curveData, 756);
 OFFSET_ASSERT(cmpSeq, unk2ec, 760);
 OFFSET_ASSERT(cmpSeq, unk2f0, 764);
 OFFSET_ASSERT(cmpSeq, unk2f4, 768);
+OFFSET_ASSERT(cmpSeq, curveBuf, 1716);
+OFFSET_ASSERT(cmpSeq, sampleBuf, 2676);
 OFFSET_ASSERT(cmpSeq, rotX, 3636);
 OFFSET_ASSERT(cmpSeq, rotY, 3640);
 OFFSET_ASSERT(cmpSeq, rotZ, 3644);
@@ -605,7 +644,8 @@ OFFSET_ASSERT(cmpStatusDetailState, pValues, 64);
 /// Size 0xE40.
 typedef struct cmpSystemCursorWork_tag
 {
-    u8 unk0[196]; ///< 0x0
+    u8 unk0[58]; ///< 0x0
+    s16 cursorTable[69]; ///< 0x3A
     s16 scrollDir; ///< 0xC4
     u8 unkc6[50]; ///< 0xC6
     f32 scrollPos; ///< 0xF8
@@ -632,6 +672,7 @@ typedef struct cmpSystemCursorWork_tag
 } cmpSystemCursorWork;
 SIZE_ASSERT(cmpSystemCursorWork, 3648);
 OFFSET_ASSERT(cmpSystemCursorWork, unk0, 0);
+OFFSET_ASSERT(cmpSystemCursorWork, cursorTable, 58);
 OFFSET_ASSERT(cmpSystemCursorWork, scrollDir, 196);
 OFFSET_ASSERT(cmpSystemCursorWork, unkc6, 198);
 OFFSET_ASSERT(cmpSystemCursorWork, scrollPos, 248);
@@ -689,13 +730,17 @@ OFFSET_ASSERT(cmpSystemSeqFlagSource, pFlag, 72);
 /// Size 0xE68.
 typedef struct cmpSystemSeqMeshSet_tag
 {
-    u8 unk0[3664]; ///< 0x0
+    u8 unk0[3648]; ///< 0x0
+    u8 flags; ///< 0xE40
+    u8 unke41[15]; ///< 0xE41
     s64 pMeshA; ///< 0xE50
     s64 pMeshB; ///< 0xE58
     s64 pMeshC; ///< 0xE60
 } cmpSystemSeqMeshSet;
 SIZE_ASSERT(cmpSystemSeqMeshSet, 3688);
 OFFSET_ASSERT(cmpSystemSeqMeshSet, unk0, 0);
+OFFSET_ASSERT(cmpSystemSeqMeshSet, flags, 3648);
+OFFSET_ASSERT(cmpSystemSeqMeshSet, unke41, 3649);
 OFFSET_ASSERT(cmpSystemSeqMeshSet, pMeshA, 3664);
 OFFSET_ASSERT(cmpSystemSeqMeshSet, pMeshB, 3672);
 OFFSET_ASSERT(cmpSystemSeqMeshSet, pMeshC, 3680);
@@ -713,11 +758,13 @@ OFFSET_ASSERT(cmpSystemSeqOnceState, isDone, 28);
 /// Size 0x18.
 typedef struct cmpSystemSeqRefCopy_tag
 {
-    u8 unk0[16]; ///< 0x0
+    f32 slotPos; ///< 0x0
+    u8 unk4[12]; ///< 0x4
     cmpSystemSeqRefNode *pNode; ///< 0x10
 } cmpSystemSeqRefCopy;
 SIZE_ASSERT(cmpSystemSeqRefCopy, 24);
-OFFSET_ASSERT(cmpSystemSeqRefCopy, unk0, 0);
+OFFSET_ASSERT(cmpSystemSeqRefCopy, slotPos, 0);
+OFFSET_ASSERT(cmpSystemSeqRefCopy, unk4, 4);
 OFFSET_ASSERT(cmpSystemSeqRefCopy, pNode, 16);
 
 /// Size 0x18.
@@ -797,12 +844,12 @@ s64 cmpListMenuTaskUpdate(gfdTask *a1);
 s64 cmpSystemSeqStoryFinish(gfdTask *a0);
 s64 cmpSystemSeqGetFlagBit0(cmpSystemSeqFlagSource *a0);
 s64 cmpSystemSeqGetFlagBit1(cmpSystemSeqFlagPair *a0);
-s64 cmpSystemSeqHasFlaggedSlot(void);
+s32 cmpSystemSeqHasFlaggedSlot(void);
 s64 cmpListMenuItemsInit(cmpListMenuWork *a0);
 s64 cmpListMenuSetState(cmpListMenuWork *a0, s32 a1);
-s64 cmpListMenuStartOpen(cmpListMenuWork *a0);
+s32 cmpListMenuStartOpen(cmpListMenuWork *a0);
 s64 cmpListMenuSetIndex(cmpListMenuWork *a0, s32 a1, u32 a2);
-s64 cmpListMenuIsEnabled(void);
+s32 cmpListMenuIsEnabled(void);
 void cmpFreeBuffer28(cmpListMenuWork *a0);
 s64 cmpListMenuSelectItemPlay(cmpListMenuWork *a0);
 s64 cmpListMenuCheckSelectDone(void);
@@ -811,7 +858,7 @@ u32 *cmpSystemSeqStoryTaskDestroy(cmpSystemSeqStoryObject *a0);
 s64 cmpSystemSeqStoryTaskFree(cmpSystemSeqStoryObject *a0);
 s64 cmpSystemSeqStoryGetTypeInfo(void);
 void cmpEquipDetailDraw(s64 a0, cmpEquipDetailWork *a1);
-s64 cmpListMenuUpdate(u32 *a0, u8 *a1, u32 *a2, cmpCampMainWork *a3);
+s32 cmpListMenuUpdate(u32 *a0, u8 *a1, u32 *a2, cmpCampMainWork *a3);
 void cmpSkillObjectInit(cmpSkillObjectWork *a0, s64 a1);
 f32 *cmpSystemSeqGetSlotPosition(f32 *result, u32 a1, s32 *a3);
 sprWork_s *cmpRootSystemMenuInit(cmpRootMenuHost *a0, s32 *a1);
@@ -820,9 +867,9 @@ s64 cmpSystemSeqRetainArgRef(cmpSystemSeqRefCopy *a0, u64 *pResult);
 sprWork_s *cmpSystemSeqInit(cmpSeq *a0, s32 a1, cmpSystemSeqArgs *a2);
 s64 cmpSeqSetState(cmpSeq *a0, s32 a1);
 s64 cmpSystemSetCursorIndex(cmpSystemCursorWork *a0, s32 a1, s16 a2);
-s64 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *a0);
-s64 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0);
-s64 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0);
+s32 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *a0);
+s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0);
+s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0);
 void cmpFloatItemUpdate(cmpFloatItem *a0);
 #ifdef __cplusplus
 void cmpStatusTabUpdate(cmpPersonaMouseWork *a1);
@@ -835,9 +882,9 @@ bool cmpPersonaMouseWorkIsFinished(cmpPersonaMouseWork *a1);
 bool cmpPersonaMouseWorkIsFinished(void *a1);
 #endif
 #ifdef __cplusplus
-void cmpStatusDetailUpdate(cmpPersonaMouseWork *a1, cmpStatusDetailState *a1_);
+void cmpStatusDetailUpdate(cmpPersonaMouseWork *a1, cmpStatusDetailState *a2);
 #else
-void cmpStatusDetailUpdate(void *a1, cmpStatusDetailState *a1_);
+void cmpStatusDetailUpdate(void *a1, cmpStatusDetailState *a2);
 #endif
 #ifdef __cplusplus
 }

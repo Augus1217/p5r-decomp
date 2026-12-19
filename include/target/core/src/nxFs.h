@@ -191,7 +191,7 @@ typedef struct nxFsMountSave_tag
     u8 unk8[4]; ///< 0x8
     s32 openFlags; ///< 0xC
     u8 flags; ///< 0x10
-    u8 unk11[15]; ///< 0x11
+    char pathBuf[15]; ///< 0x11
     s64 pPath; ///< 0x20
 } nxFsMountSave;
 SIZE_ASSERT(nxFsMountSave, 40);
@@ -199,7 +199,7 @@ OFFSET_ASSERT(nxFsMountSave, pVtbl, 0);
 OFFSET_ASSERT(nxFsMountSave, unk8, 8);
 OFFSET_ASSERT(nxFsMountSave, openFlags, 12);
 OFFSET_ASSERT(nxFsMountSave, flags, 16);
-OFFSET_ASSERT(nxFsMountSave, unk11, 17);
+OFFSET_ASSERT(nxFsMountSave, pathBuf, 17);
 OFFSET_ASSERT(nxFsMountSave, pPath, 32);
 
 extern "C" {
@@ -207,6 +207,6 @@ u64 *nxFsSaveDataRequestA(gfdSaveDataHandle *a0, gfdSaveDataRequest *a1);
 u64 *nxFsSaveDataRequestB(gfdSaveDataHandle *a0, gfdSaveDataRequestAlt *a1);
 void gfdDeviceSaveVectorGrow(gfdHizSurfaceSet *a0);
 s64 nxFsSaveDataRequestDestroy(s64 a1);
-s64 nxFsMountSaveData(gfdSaveDataHandle *a0, nxFsMountSave *a1);
-void nxFsJoinSavePath(u8 *a1, u8 *a1_, s64 a3);
+s32 nxFsMountSaveData(gfdSaveDataHandle *a0, nxFsMountSave *a1);
+void nxFsJoinSavePath(u8 *a1, u8 *a2, s64 a3);
 }

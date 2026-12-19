@@ -13,14 +13,66 @@ SIZE_ASSERT(fldCaptureDraw_t, 5680);
 OFFSET_ASSERT(fldCaptureDraw_t, unk0, 0);
 OFFSET_ASSERT(fldCaptureDraw_t, handle, 5672);
 
+/// Size 0x30.
+typedef struct fldCaptureLink_tag
+{
+    f32 posX; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s32 translate; ///< 0x8
+    u8 unkc[28]; ///< 0xC
+    f32 posY; ///< 0x28
+    f32 angleBase; ///< 0x2C
+} fldCaptureLink;
+SIZE_ASSERT(fldCaptureLink, 48);
+OFFSET_ASSERT(fldCaptureLink, posX, 0);
+OFFSET_ASSERT(fldCaptureLink, unk4, 4);
+OFFSET_ASSERT(fldCaptureLink, translate, 8);
+OFFSET_ASSERT(fldCaptureLink, unkc, 12);
+OFFSET_ASSERT(fldCaptureLink, posY, 40);
+OFFSET_ASSERT(fldCaptureLink, angleBase, 44);
+
+/// Size 0xF8.
+typedef struct fldCaptureSide_tag
+{
+    u8 unk0[56]; ///< 0x0
+    fldCaptureLink captureLink; ///< 0x38
+    f32 timer; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+    s32 enabled; ///< 0x70
+    u8 unk74[100]; ///< 0x74
+    u8 sideBuf[24]; ///< 0xD8
+    s32 active; ///< 0xF0
+    u8 unkf4[4]; ///< 0xF4
+} fldCaptureSide;
+SIZE_ASSERT(fldCaptureSide, 248);
+OFFSET_ASSERT(fldCaptureSide, unk0, 0);
+OFFSET_ASSERT(fldCaptureSide, captureLink, 56);
+OFFSET_ASSERT(fldCaptureSide, timer, 104);
+OFFSET_ASSERT(fldCaptureSide, unk6c, 108);
+OFFSET_ASSERT(fldCaptureSide, enabled, 112);
+OFFSET_ASSERT(fldCaptureSide, unk74, 116);
+OFFSET_ASSERT(fldCaptureSide, sideBuf, 216);
+OFFSET_ASSERT(fldCaptureSide, active, 240);
+OFFSET_ASSERT(fldCaptureSide, unkf4, 244);
+
 /// Size 0x1630.
 typedef struct fldCapture_tag
 {
-    u8 unk0[5672]; ///< 0x0
+    s32 flags; ///< 0x0
+    u8 unk4[60]; ///< 0x4
+    fldCaptureSide sideA; ///< 0x40
+    u8 unk138[8]; ///< 0x138
+    fldCaptureSide sideB; ///< 0x140
+    u8 unk238[5104]; ///< 0x238
     s64 pTexture; ///< 0x1628
 } fldCapture;
 SIZE_ASSERT(fldCapture, 5680);
-OFFSET_ASSERT(fldCapture, unk0, 0);
+OFFSET_ASSERT(fldCapture, flags, 0);
+OFFSET_ASSERT(fldCapture, unk4, 4);
+OFFSET_ASSERT(fldCapture, sideA, 64);
+OFFSET_ASSERT(fldCapture, unk138, 312);
+OFFSET_ASSERT(fldCapture, sideB, 320);
+OFFSET_ASSERT(fldCapture, unk238, 568);
 OFFSET_ASSERT(fldCapture, pTexture, 5672);
 
 /// Size 0x19.

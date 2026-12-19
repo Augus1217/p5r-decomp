@@ -2,16 +2,34 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/camp/cmpSeqBase.h"
+#include "app/camp/cmpStateBase.h"
+#include "app/camp/cmpUi.h"
 
 /// Size 0xD10.
 struct _cmp_commu_draw_type
 {
     u8 unk0[28]; ///< 0x0
     s32 mode; ///< 0x1C
-    u8 unk20[608]; ///< 0x20
+    u8 unk20[16]; ///< 0x20
+    _cmpSeqBase_t seqBg; ///< 0x30
+    _cmpSeqBase_t seqChar; ///< 0x50
+    _cmpSeqBase_t seqMsg; ///< 0x70
+    _cmpSeqBase_t seqChoice; ///< 0x90
+    _cmpSeqBase_t seqCursor; ///< 0xB0
+    _cmpSeqBase_t seqHighlight; ///< 0xD0
+    _cmpSeqBase_t seqEffect; ///< 0xF0
+    _cmpSeqBase_t seqResult; ///< 0x110
+    _cmpStateBase_t stateMain; ///< 0x130
+    _cmpStateBase_t stateChar; ///< 0x148
+    _cmpStateBase_t stateChoice; ///< 0x160
+    _cmpStateBase_t stateEffect; ///< 0x178
+    _cmpStateBase_t stateResult; ///< 0x190
+    u8 unk1a8[216]; ///< 0x1A8
     s16 entryIdx; ///< 0x280
     s16 entryBase; ///< 0x282
-    u8 unk284[2692]; ///< 0x284
+    u16 field_284; ///< 0x284
+    u8 unk286[2690]; ///< 0x286
     s32 lastResult; ///< 0xD08
     u8 unkd0c[4]; ///< 0xD0C
 };
@@ -19,20 +37,37 @@ SIZE_ASSERT(_cmp_commu_draw_type, 3344);
 OFFSET_ASSERT(_cmp_commu_draw_type, unk0, 0);
 OFFSET_ASSERT(_cmp_commu_draw_type, mode, 28);
 OFFSET_ASSERT(_cmp_commu_draw_type, unk20, 32);
+OFFSET_ASSERT(_cmp_commu_draw_type, seqBg, 48);
+OFFSET_ASSERT(_cmp_commu_draw_type, seqChar, 80);
+OFFSET_ASSERT(_cmp_commu_draw_type, seqMsg, 112);
+OFFSET_ASSERT(_cmp_commu_draw_type, seqChoice, 144);
+OFFSET_ASSERT(_cmp_commu_draw_type, seqCursor, 176);
+OFFSET_ASSERT(_cmp_commu_draw_type, seqHighlight, 208);
+OFFSET_ASSERT(_cmp_commu_draw_type, seqEffect, 240);
+OFFSET_ASSERT(_cmp_commu_draw_type, seqResult, 272);
+OFFSET_ASSERT(_cmp_commu_draw_type, stateMain, 304);
+OFFSET_ASSERT(_cmp_commu_draw_type, stateChar, 328);
+OFFSET_ASSERT(_cmp_commu_draw_type, stateChoice, 352);
+OFFSET_ASSERT(_cmp_commu_draw_type, stateEffect, 376);
+OFFSET_ASSERT(_cmp_commu_draw_type, stateResult, 400);
+OFFSET_ASSERT(_cmp_commu_draw_type, unk1a8, 424);
 OFFSET_ASSERT(_cmp_commu_draw_type, entryIdx, 640);
 OFFSET_ASSERT(_cmp_commu_draw_type, entryBase, 642);
-OFFSET_ASSERT(_cmp_commu_draw_type, unk284, 644);
+OFFSET_ASSERT(_cmp_commu_draw_type, field_284, 644);
+OFFSET_ASSERT(_cmp_commu_draw_type, unk286, 646);
 OFFSET_ASSERT(_cmp_commu_draw_type, lastResult, 3336);
 OFFSET_ASSERT(_cmp_commu_draw_type, unkd0c, 3340);
 
 /// Size 0x1DA.
-typedef struct cmpCommuCursorWork_tag
+typedef struct PACKED cmpCommuCursorWork_tag
 {
     u8 unk0[36]; ///< 0x0
     s16 listIdx; ///< 0x24
     s16 scrollPos; ///< 0x26
     s16 scrollBase; ///< 0x28
-    u8 unk2a[430]; ///< 0x2A
+    u8 unk2a[310]; ///< 0x2A
+    _cmpStateBase_t state; ///< 0x160
+    u8 unk178[96]; ///< 0x178
     s16 rowNum; ///< 0x1D8
 } cmpCommuCursorWork;
 SIZE_ASSERT(cmpCommuCursorWork, 474);
@@ -41,6 +76,8 @@ OFFSET_ASSERT(cmpCommuCursorWork, listIdx, 36);
 OFFSET_ASSERT(cmpCommuCursorWork, scrollPos, 38);
 OFFSET_ASSERT(cmpCommuCursorWork, scrollBase, 40);
 OFFSET_ASSERT(cmpCommuCursorWork, unk2a, 42);
+OFFSET_ASSERT(cmpCommuCursorWork, state, 352);
+OFFSET_ASSERT(cmpCommuCursorWork, unk178, 376);
 OFFSET_ASSERT(cmpCommuCursorWork, rowNum, 472);
 
 /// Size 0x36E8.
@@ -61,7 +98,8 @@ typedef struct cmpCommuDrawWork_tag
     s16 rankNum; ///< 0x1D0
     u8 unk1d2[6]; ///< 0x1D2
     s16 prevEntryNum; ///< 0x1D8
-    u8 unk1da[198]; ///< 0x1DA
+    u8 unk1da[10]; ///< 0x1DA
+    cmpParticleParam particleParam; ///< 0x1E4
     u8 isSorted; ///< 0x2A0
     u8 unk2a1[35]; ///< 0x2A1
     s32 dispMode; ///< 0x2C4
@@ -105,7 +143,11 @@ typedef struct cmpCommuDrawWork_tag
     u8 unk3f0[348]; ///< 0x3F0
     s32 isEnd; ///< 0x54C
     s64 pEffect; ///< 0x550
-    u8 unk558[396]; ///< 0x558
+    u8 unk558[12]; ///< 0x558
+    cmpParticleParam particleParam2; ///< 0x564
+    cmpParticleParam burstParticleParam; ///< 0x620
+    f32 portraitPosX; ///< 0x6DC
+    f32 field_6e0; ///< 0x6E0
     s32 maxDist; ///< 0x6E4
     u8 isWait; ///< 0x6E8
     u8 unk6e9[3]; ///< 0x6E9
@@ -139,6 +181,7 @@ OFFSET_ASSERT(cmpCommuDrawWork, rankNum, 464);
 OFFSET_ASSERT(cmpCommuDrawWork, unk1d2, 466);
 OFFSET_ASSERT(cmpCommuDrawWork, prevEntryNum, 472);
 OFFSET_ASSERT(cmpCommuDrawWork, unk1da, 474);
+OFFSET_ASSERT(cmpCommuDrawWork, particleParam, 484);
 OFFSET_ASSERT(cmpCommuDrawWork, isSorted, 672);
 OFFSET_ASSERT(cmpCommuDrawWork, unk2a1, 673);
 OFFSET_ASSERT(cmpCommuDrawWork, dispMode, 708);
@@ -183,6 +226,10 @@ OFFSET_ASSERT(cmpCommuDrawWork, unk3f0, 1008);
 OFFSET_ASSERT(cmpCommuDrawWork, isEnd, 1356);
 OFFSET_ASSERT(cmpCommuDrawWork, pEffect, 1360);
 OFFSET_ASSERT(cmpCommuDrawWork, unk558, 1368);
+OFFSET_ASSERT(cmpCommuDrawWork, particleParam2, 1380);
+OFFSET_ASSERT(cmpCommuDrawWork, burstParticleParam, 1568);
+OFFSET_ASSERT(cmpCommuDrawWork, portraitPosX, 1756);
+OFFSET_ASSERT(cmpCommuDrawWork, field_6e0, 1760);
 OFFSET_ASSERT(cmpCommuDrawWork, maxDist, 1764);
 OFFSET_ASSERT(cmpCommuDrawWork, isWait, 1768);
 OFFSET_ASSERT(cmpCommuDrawWork, unk6e9, 1769);
@@ -629,12 +676,12 @@ void cmpCampCommuDrawLineup(void *pData);
 s64 cmpCommuWorkInit(cmpCommuDrawWork *a0);
 void cmpCommuInitSpark(cmpCommuSpark *a0);
 char cmpChgActionCampCommu(_cmp_commu_draw_type *cmpCommuDraw, s32 Action);
-s64 cmpCommuSetCursorIndex(cmpCommuCursorWork *a0, s32 a1, u32 a2);
+s32 cmpCommuSetCursorIndex(cmpCommuCursorWork *a0, s32 a1, u32 a2);
 void cmpCommuQuestWorkSetEffect(cmpCommuQuestWork *a0, char a1);
 s64 cmpCommuResetEntryA(cmpCommuEntry *a0);
 s64 cmpCommuResetEntryB(cmpCommuEntry *a0);
 s64 cmpCommuUpdateQuestSlot(cmpCommuQuestSel *a0);
-s64 cmpCommuTryLatch(cmpCommuLatch *a0);
+s32 cmpCommuTryLatch(cmpCommuLatch *a0);
 void cmpUpdateForceCampCommu(cmpForceCampCommuWork *a0);
 char cmpAnimSyncCampCommu(_cmp_commu_draw_type *cmpCommuDraw);
 void cmpDestroyCampCommu(cmpCommuWork *a0);

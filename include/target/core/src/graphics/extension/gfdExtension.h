@@ -9,13 +9,13 @@ typedef struct gfdExtensionDesc_tag
 {
     u8 unk0[24]; ///< 0x0
     s32 key; ///< 0x18
-    s32 unk1c; ///< 0x1C
+    s32 kind; ///< 0x1C
     s32 flags; ///< 0x20
 } gfdExtensionDesc;
 SIZE_ASSERT(gfdExtensionDesc, 36);
 OFFSET_ASSERT(gfdExtensionDesc, unk0, 0);
 OFFSET_ASSERT(gfdExtensionDesc, key, 24);
-OFFSET_ASSERT(gfdExtensionDesc, unk1c, 28);
+OFFSET_ASSERT(gfdExtensionDesc, kind, 28);
 OFFSET_ASSERT(gfdExtensionDesc, flags, 32);
 
 /// Size 0x10.
@@ -113,13 +113,13 @@ gfdExtension *gfdExtensionStreamRead(gfdStream *pStream);
 s32 gfdExtensionStreamWrite(gfdStream *pStream, gfdExtension *pExtension);
 void gfdExtensionDestroy(gfdExtensionHead *a1);
 s64 j_gfdChipFree_0(s64 a1);
-u32 *gfdExtensionDescCreate(gfdExtensionDesc *a1, u32 a1_, char *a3, u32 a4);
+u32 *gfdExtensionDescCreate(gfdExtensionDesc *a1, u32 a2, char *a3, u32 a4);
 s64 gfdExtensionDescRead(gfdStream *a1);
-s64 gfdExtensionDescWrite(gfdStream *a1, u32 *a1_);
+s64 gfdExtensionDescWrite(gfdStream *a1, u32 *a2);
 s64 j_gfdChipFree_1(s64 a1);
 u32 *gfdExtensionPairCreate(gfdExtensionPair *a0, u32 a1, char *a2, u32 a3);
 s64 gfdExtensionValueRead(gfdStream *a1);
-s64 gfdExtensionValueWrite(gfdStream *a1, gfdExtensionValue *a1_);
+s64 gfdExtensionValueWrite(gfdStream *a1, gfdExtensionValue *a2);
 #ifdef __cplusplus
 }
 #endif

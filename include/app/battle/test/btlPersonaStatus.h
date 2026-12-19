@@ -51,7 +51,7 @@ void btlPsStatusShutdown(gfdTask *id);
 s64 j_gfdTaskKill(gfdTask *a1);
 s64 btlPersonaStatusStart(btlPersonaStatusHolder *a0, s64 a1, s64 a3, s64 a4);
 char btlPersonaStatusCheckRun(gfdTask *id);
-s64 btlPersonaStatusGetCurrentPsID(btlPersonaStatusHolder *a0);
+s32 btlPersonaStatusGetCurrentPsID(btlPersonaStatusHolder *a0);
 void btlPersonaStatusSetFlagA(btlPersonaStatusHolder *a0, char a1);
 void btlPersonaStatusSetFlagB(btlPersonaStatusHolder *a0, char a1);
 char btlPersonaStatusCheckExist(void);

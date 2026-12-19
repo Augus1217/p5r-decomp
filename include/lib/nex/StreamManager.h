@@ -10,14 +10,14 @@ class StreamManager
 {
 public:
     s64 m_pVtable; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_refCount; ///< 0x8
     u8 m_isStarted; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
     s64 m_pTransport; ///< 0x10
     s64 m_pClient; ///< 0x18
     s64 m_pScheduler; ///< 0x20
     s64 m_pNetwork; ///< 0x28
-    s64 m_pConnectionManager; ///< 0x30
+    nn::nex::ConnectionManager *m_pConnectionManager; ///< 0x30
     u8 m_isInitialized; ///< 0x38
     u8 m_unk39[7]; ///< 0x39
     s64 m_pRootTransport; ///< 0x40
@@ -31,10 +31,10 @@ public:
     s64 SetStreamKey();
     ~StreamManager();
     u64 Cleanup();
-    s64 Initialize(unsigned short a0, unsigned char a1, unsigned int a2);
-    u64 InitializeImpl(unsigned short a0, unsigned char a1, unsigned int a2);
+    s32 Initialize(u16 a0, u8 a1, u32 a2);
+    u64 InitializeImpl(u16 a0, u8 a1, u32 a2);
     s64 Terminate();
-    s64 IsTerminated() const;
+    s32 IsTerminated() const;
     s64 AssociateSecureStream(nn::nex::ConnectionOrientedStream *a0, bool (*a1)(nn::nex::UserContext const&, nn::nex::Buffer *, nn::nex::Buffer *, nn::nex::EndPoint *));
     s64 SetSandboxAccessKey(nn::nex::String const&a0);
     u64 SetProtocolRequestBroker(nn::nex::ProtocolRequestBrokerInterface *a0);
@@ -43,7 +43,7 @@ public:
 } }
 SIZE_ASSERT(nn::nex::StreamManager, 104);
 OFFSET_ASSERT(nn::nex::StreamManager, m_pVtable, 0);
-OFFSET_ASSERT(nn::nex::StreamManager, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::StreamManager, m_refCount, 8);
 OFFSET_ASSERT(nn::nex::StreamManager, m_isStarted, 12);
 OFFSET_ASSERT(nn::nex::StreamManager, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::StreamManager, m_pTransport, 16);

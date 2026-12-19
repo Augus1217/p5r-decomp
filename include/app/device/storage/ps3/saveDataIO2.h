@@ -30,10 +30,10 @@ OFFSET_ASSERT(saveDataSummary, unkf, 15);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cnv_data_to_header(s64 a1, s64 a1_, saveDataSummary *a2);
-s64 utlUtf8GetCharLength(s64 a1);
-s64 utlUtf8CopyChar(s64 a1, s32 a1_, u8 *a3);
-s64 saveDataBuildHeaderFromInfoShort(nxSavedataBlock *a0, s64 a1);
+s64 cnv_data_to_header(s64 a1, s64 a2, saveDataSummary *a3);
+s32 utlUtf8GetCharLength(s64 a1);
+s32 utlUtf8CopyChar(s64 a1, s32 a2, u8 *a3);
+s32 saveDataBuildHeaderFromInfoShort(nxSavedataBlock *a0, s64 a1);
 #ifdef __cplusplus
 }
 #endif

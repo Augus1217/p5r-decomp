@@ -234,11 +234,11 @@ class btSequentialImpulseConstraintSolver
 public:
     // layout unknown: no IDB struct
     ~btSequentialImpulseConstraintSolver();
-    f32 solveGroupCacheFriendlySetup(btCollisionObject **a0, int a1, btPersistentManifold **a2, int a3, btTypedConstraint **a4, int a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8);
-    void solveGroupCacheFriendlySplitImpulseIterations(btCollisionObject **a0, int a1, btPersistentManifold **a2, int a3, btTypedConstraint **a4, int a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8);
-    f32 solveGroupCacheFriendlyIterations(btCollisionObject **a0, int a1, btPersistentManifold **a2, int a3, btTypedConstraint **a4, int a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8);
-    f32 solveGroupCacheFriendlyFinish(btCollisionObject **a0, int a1, btPersistentManifold **a2, int a3, btTypedConstraint **a4, int a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8);
-    f32 solveGroup(btCollisionObject **a0, int a1, btPersistentManifold **a2, int a3, btTypedConstraint **a4, int a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8, btDispatcher *a9);
+    f32 solveGroupCacheFriendlySetup(btCollisionObject **a0, s32 a1, btPersistentManifold **a2, s32 a3, btTypedConstraint **a4, s32 a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8);
+    void solveGroupCacheFriendlySplitImpulseIterations(btCollisionObject **a0, s32 a1, btPersistentManifold **a2, s32 a3, btTypedConstraint **a4, s32 a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8);
+    f32 solveGroupCacheFriendlyIterations(btCollisionObject **a0, s32 a1, btPersistentManifold **a2, s32 a3, btTypedConstraint **a4, s32 a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8);
+    f32 solveGroupCacheFriendlyFinish(btCollisionObject **a0, s32 a1, btPersistentManifold **a2, s32 a3, btTypedConstraint **a4, s32 a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8);
+    f32 solveGroup(btCollisionObject **a0, s32 a1, btPersistentManifold **a2, s32 a3, btTypedConstraint **a4, s32 a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8, btDispatcher *a9);
     s64 reset();
 };
 
@@ -811,14 +811,18 @@ OFFSET_ASSERT(bulletVector4, w, 12);
 /// Size 0x4A0.
 typedef struct bulletWorldState_tag
 {
-    u8 unk0[1160]; ///< 0x0
+    f32 contactList; ///< 0x0
+    u8 unk4[128]; ///< 0x4
+    u8 contactBuf[1028]; ///< 0x84
     s64 pStateA; ///< 0x488
     s64 pStateB; ///< 0x490
     s32 contactCount; ///< 0x498
     u8 unk49c[4]; ///< 0x49C
 } bulletWorldState;
 SIZE_ASSERT(bulletWorldState, 1184);
-OFFSET_ASSERT(bulletWorldState, unk0, 0);
+OFFSET_ASSERT(bulletWorldState, contactList, 0);
+OFFSET_ASSERT(bulletWorldState, unk4, 4);
+OFFSET_ASSERT(bulletWorldState, contactBuf, 132);
 OFFSET_ASSERT(bulletWorldState, pStateA, 1160);
 OFFSET_ASSERT(bulletWorldState, pStateB, 1168);
 OFFSET_ASSERT(bulletWorldState, contactCount, 1176);

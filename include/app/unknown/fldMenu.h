@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/utility/utlCallback.h"
 
 #ifdef __cplusplus
 /// Size 0x8.
@@ -49,7 +50,7 @@ class appSaveDataWriteThread
 public:
     virtual ~appSaveDataWriteThread();
     virtual s64 Update();
-    appSaveDataWriteThread(long a0, int a1, long a2, char *a3);
+    appSaveDataWriteThread(s64 a0, s32 a1, s64 a2, char *a3);
 };
 SIZE_ASSERT(appSaveDataWriteThread, 8);
 #endif
@@ -67,13 +68,17 @@ typedef struct fldMenuChildTaskState_tag
 {
     u8 unk0[169]; ///< 0x0
     u8 flags; ///< 0xA9
-    u8 unkaa[86]; ///< 0xAA
+    u8 unkaa[6]; ///< 0xAA
+    fldMenuCallbackSet callbackSet; ///< 0xB0
+    u8 unkf8[8]; ///< 0xF8
     s64 pChild; ///< 0x100
 } fldMenuChildTaskState;
 SIZE_ASSERT(fldMenuChildTaskState, 264);
 OFFSET_ASSERT(fldMenuChildTaskState, unk0, 0);
 OFFSET_ASSERT(fldMenuChildTaskState, flags, 169);
 OFFSET_ASSERT(fldMenuChildTaskState, unkaa, 170);
+OFFSET_ASSERT(fldMenuChildTaskState, callbackSet, 176);
+OFFSET_ASSERT(fldMenuChildTaskState, unkf8, 248);
 OFFSET_ASSERT(fldMenuChildTaskState, pChild, 256);
 
 /// Size 0x128.
@@ -126,7 +131,9 @@ typedef struct fldMenuListTask_tag
     u8 unk0[169]; ///< 0x0
     u8 flags; ///< 0xA9
     u8 mode; ///< 0xAA
-    u8 unkab[93]; ///< 0xAB
+    u8 unkab[5]; ///< 0xAB
+    fldMenuCallbackSet callbackSet; ///< 0xB0
+    u8 unkf8[16]; ///< 0xF8
     s32 cursor; ///< 0x108
     u8 unk10c[20]; ///< 0x10C
     s32 optionPage; ///< 0x120
@@ -139,6 +146,8 @@ OFFSET_ASSERT(fldMenuListTask, unk0, 0);
 OFFSET_ASSERT(fldMenuListTask, flags, 169);
 OFFSET_ASSERT(fldMenuListTask, mode, 170);
 OFFSET_ASSERT(fldMenuListTask, unkab, 171);
+OFFSET_ASSERT(fldMenuListTask, callbackSet, 176);
+OFFSET_ASSERT(fldMenuListTask, unkf8, 248);
 OFFSET_ASSERT(fldMenuListTask, cursor, 264);
 OFFSET_ASSERT(fldMenuListTask, unk10c, 268);
 OFFSET_ASSERT(fldMenuListTask, optionPage, 288);
@@ -151,7 +160,8 @@ typedef struct fldMenuTaskPak_tag
 {
     u8 unk0[170]; ///< 0x0
     u8 flags; ///< 0xAA
-    u8 unkab[77]; ///< 0xAB
+    u8 unkab[5]; ///< 0xAB
+    fldMenuCallbackSet callbackSet; ///< 0xB0
     s64 pPakFile; ///< 0xF8
     u8 unk100[8]; ///< 0x100
     s32 loadState; ///< 0x108
@@ -161,6 +171,7 @@ SIZE_ASSERT(fldMenuTaskPak, 272);
 OFFSET_ASSERT(fldMenuTaskPak, unk0, 0);
 OFFSET_ASSERT(fldMenuTaskPak, flags, 170);
 OFFSET_ASSERT(fldMenuTaskPak, unkab, 171);
+OFFSET_ASSERT(fldMenuTaskPak, callbackSet, 176);
 OFFSET_ASSERT(fldMenuTaskPak, pPakFile, 248);
 OFFSET_ASSERT(fldMenuTaskPak, unk100, 256);
 OFFSET_ASSERT(fldMenuTaskPak, loadState, 264);
@@ -248,12 +259,12 @@ extern "C" {
 void fldMenuTaskStart(fldMenuTask *a0, s32 a1, s64 a2, s64 a3);
 void fldNearEnemyHolderTaskEventProc(fldNearEnemyHolder *a0, fldTaskEventCode *a1, s64 a2);
 void fldNearEnemyHolderTaskUpdate(s64 a0);
-s64 fldMenuTaskIsClosed(fldMenuTaskState *a0);
-s64 fldMenuTaskGetResult(fldMenuTaskResult *a0);
+s32 fldMenuTaskIsClosed(fldMenuTaskState *a0);
+s32 fldMenuTaskGetResult(fldMenuTaskResult *a0);
 s64 fldMenuChildCreate(fldMenuChildTask *a0);
-s64 fldMenuTaskEventProc(fldMenuTaskPak *a1, fldTaskEvent *a1_, s64 a3);
+s64 fldMenuTaskEventProc(fldMenuTaskPak *a1, fldTaskEvent *a2, s64 a3);
 void fldMenuChildTaskUpdate(fldMenuChildTaskState *a0, fldMenuChildEvent *a1, s64 a2);
-s64 fldMenuListTaskEventProc(fldMenuListTask *a1, fldTaskEvent *a1_, s64 a3);
+s64 fldMenuListTaskEventProc(fldMenuListTask *a1, fldTaskEvent *a2, s64 a3);
 s64 fldCallMemberFuncPtr(s64 a0, char **a1, void *a2);
 void fldTaskEventGetResult(u32 *x1_0, s64 a1);
 #ifdef __cplusplus

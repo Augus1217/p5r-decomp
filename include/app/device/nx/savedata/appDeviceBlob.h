@@ -24,15 +24,15 @@ class appDeviceBlob
 {
 public:
     virtual ~appDeviceBlob();
-    virtual bool MatchId(long a0, unsigned long a1);
+    virtual bool MatchId(s64 a0, u64 a1);
     virtual s64 GetSize();
-    virtual s64 Load(appBlobBuf *a0);
+    virtual s32 Load(appBlobBuf *a0);
     virtual s64 Visit();
     virtual s64 SaveDataPackIsItemsReady();
-    virtual s64 Pack();
+    virtual s32 Pack();
     virtual s64 Unpack();
     virtual s64 ObjectReset();
-    appDeviceBlob(long a0);
+    appDeviceBlob(s64 a0);
 };
 SIZE_ASSERT(appDeviceBlob, 8);
 
@@ -65,8 +65,8 @@ SIZE_ASSERT(appSerialNodeRef, 8);
 OFFSET_ASSERT(appSerialNodeRef, pPacket, 0);
 
 extern "C" {
-s64 appDeviceCheckMagic(s64 a1, s64 a1_, s64 a3);
+s32 appDeviceCheckMagic(s64 a1, s64 a2, s64 a3);
 s64 appSerialListGetSize(appSaveArchiveSystem *a0);
 s64 appSerialNodeCommitIfReady(appSerialNodeRef *a0);
-s64 appSerialListWrite(appDeviceBlob *a0, appBlobCallback *a1);
+s32 appSerialListWrite(appDeviceBlob *a0, appBlobCallback *a1);
 }

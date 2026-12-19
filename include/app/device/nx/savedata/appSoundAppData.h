@@ -7,17 +7,17 @@
 class appSoundAppData
 {
 public:
-    s64 m_pBuffer; ///< 0x8
+    u8 *m_pBuffer; ///< 0x8
     s32 m_SlotId; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(void *a0, unsigned long a1);
+    virtual s64 SetBuffer(void *a0, u64 a1);
     virtual s64 GetValue();
     virtual s64 GetSize();
     virtual bool Load();
     virtual bool Store();
-    virtual s64 Prepare();
+    virtual bool Prepare();
 };
 SIZE_ASSERT(appSoundAppData, 24);
 OFFSET_ASSERT(appSoundAppData, m_pBuffer, 8);

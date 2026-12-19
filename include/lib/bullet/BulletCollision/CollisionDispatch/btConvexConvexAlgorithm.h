@@ -31,7 +31,7 @@ class btPerturbedContactResult
 {
 public:
     // layout unknown: no IDB struct
-    s64 addContactPoint(btVector3 const&a0, btVector3 const&a1, float a2);
+    s64 addContactPoint(btVector3 const&a0, btVector3 const&a1, f32 a2);
 };
 
 /// Size 0x180.
@@ -267,7 +267,9 @@ OFFSET_ASSERT(gameConvexSweepA, unk114, 276);
 /// Size 0x118.
 typedef struct gameConvexSweepB_tag
 {
-    u8 unk0[56]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    f32 value; ///< 0x8
+    u8 unkc[44]; ///< 0xC
     f32 startX; ///< 0x38
     f32 startY; ///< 0x3C
     f32 startZ; ///< 0x40
@@ -285,6 +287,8 @@ typedef struct gameConvexSweepB_tag
 } gameConvexSweepB;
 SIZE_ASSERT(gameConvexSweepB, 280);
 OFFSET_ASSERT(gameConvexSweepB, unk0, 0);
+OFFSET_ASSERT(gameConvexSweepB, value, 8);
+OFFSET_ASSERT(gameConvexSweepB, unkc, 12);
 OFFSET_ASSERT(gameConvexSweepB, startX, 56);
 OFFSET_ASSERT(gameConvexSweepB, startY, 60);
 OFFSET_ASSERT(gameConvexSweepB, startZ, 64);

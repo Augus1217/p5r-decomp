@@ -8,8 +8,8 @@ extern "C" {
 #endif
 void criAtom_SetInitializationType(s32 a0);
 s32 criAtom_GetInitializationType(void);
-s64 criAtom_CalculateWorkSize_1(u64 *config);
-s64 criAtom_CalculateWorkSize(CriAtomConfigTag *config);
+s32 criAtom_CalculateWorkSize_1(u64 *config);
+s32 criAtom_CalculateWorkSize(CriAtomConfigTag *config);
 s32 criAtom_InitializeInternal(CriAtomConfigTag *a0, s32 a1, void *a2, s32 a3);
 void criAtom_FinalizeInternal(void);
 void *criAtom_AllocateMemory(u32 a0);
@@ -24,11 +24,11 @@ s64 criAtom_SetUserMallocFunction(s64 a1);
 void criAtom_Lock(void);
 void criAtom_Unlock(void);
 bool criAtom_IsAllocatorSet(void);
-s64 criAtom_SetUserFreeFunction(s64 a1, s64 a1_);
+s64 criAtom_SetUserFreeFunction(s64 a1, s64 a2);
 void *criAtom_AllocateWork(void *a0, s32 a1, s32 a2, void **a3);
 void criAtom_FreeWork(void *pWork);
 void criAtom_SetAudioFrameStartCallbackForMana(void *a0, void *a1);
-s64 criAtom_GetState(void);
+s32 criAtom_GetState(void);
 f32 criAtom_GetServerFrequency(void);
 u32 criAtom_GetChannelMapping(s32 a0);
 s64 criAtom_StopVibration(void);

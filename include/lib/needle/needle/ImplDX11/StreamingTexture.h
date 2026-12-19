@@ -37,12 +37,14 @@ public:
     s64 m_pNext; ///< 0x458
     s64 m_pParent; ///< 0x460
     s64 m_pResource; ///< 0x468
-    u8 m_unk470[336]; ///< 0x470
+    s64 m_pSource; ///< 0x470
+    u8 m_unk478[24]; ///< 0x478
+    u8 m_ResourceTable[304]; ///< 0x490
     s32 m_Index; ///< 0x5C0
     s32 m_Used; ///< 0x5C4
     s32 m_Offset; ///< 0x5C8
     u8 m_unk5cc[4]; ///< 0x5CC
-    s64 m_pPendingResource; ///< 0x5D0
+    hh::needle::Resource *m_pPendingResource; ///< 0x5D0
     u8 m_unk5d8[8]; ///< 0x5D8
     s64 m_pNode; ///< 0x5E0
     u8 m_unk5e8[13568]; ///< 0x5E8
@@ -57,10 +59,10 @@ public:
     virtual s64 CallWithRefHeld();
     virtual s64 DevReturnZero4();
     virtual ~StreamingTexture();
-    virtual s64 Load(char *a0, unsigned long a1);
-    virtual s64 RequestLevel(long a0, long a1, unsigned int a2);
-    virtual s64 SetLevelMask(int a0);
-    virtual void Update(unsigned long *a0);
+    virtual s64 Load(char *a0, u64 a1);
+    virtual s64 RequestLevel(s64 a0, s64 a1, u32 a2);
+    virtual s64 SetLevelMask(s32 a0);
+    virtual void Update(u64 *a0);
     virtual s64 UpdateState();
     virtual s64 OnReset();
     virtual void OnRelease();
@@ -97,7 +99,9 @@ OFFSET_ASSERT(hh::needle::ImplDX11::StreamingTexture, m_pPrev, 1104);
 OFFSET_ASSERT(hh::needle::ImplDX11::StreamingTexture, m_pNext, 1112);
 OFFSET_ASSERT(hh::needle::ImplDX11::StreamingTexture, m_pParent, 1120);
 OFFSET_ASSERT(hh::needle::ImplDX11::StreamingTexture, m_pResource, 1128);
-OFFSET_ASSERT(hh::needle::ImplDX11::StreamingTexture, m_unk470, 1136);
+OFFSET_ASSERT(hh::needle::ImplDX11::StreamingTexture, m_pSource, 1136);
+OFFSET_ASSERT(hh::needle::ImplDX11::StreamingTexture, m_unk478, 1144);
+OFFSET_ASSERT(hh::needle::ImplDX11::StreamingTexture, m_ResourceTable, 1168);
 OFFSET_ASSERT(hh::needle::ImplDX11::StreamingTexture, m_Index, 1472);
 OFFSET_ASSERT(hh::needle::ImplDX11::StreamingTexture, m_Used, 1476);
 OFFSET_ASSERT(hh::needle::ImplDX11::StreamingTexture, m_Offset, 1480);

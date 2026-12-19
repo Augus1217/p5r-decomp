@@ -66,11 +66,13 @@ OFFSET_ASSERT(fclMenuListSlots, pRootObj, 16);
 /// Size 0x50.
 typedef struct fclTargetRef_tag
 {
-    u8 unk0[72]; ///< 0x0
+    fclShopSelectArrowWork *pArrowWork; ///< 0x0
+    u8 unk8[64]; ///< 0x8
     s64 pData; ///< 0x48
 } fclTargetRef;
 SIZE_ASSERT(fclTargetRef, 80);
-OFFSET_ASSERT(fclTargetRef, unk0, 0);
+OFFSET_ASSERT(fclTargetRef, pArrowWork, 0);
+OFFSET_ASSERT(fclTargetRef, unk8, 8);
 OFFSET_ASSERT(fclTargetRef, pData, 72);
 
 #ifdef __cplusplus
@@ -79,8 +81,8 @@ extern "C" {
 gfdTask *fclCmbStartScriptTarget(fclCmbScriptTarget *a0, s32 a1);
 s64 fclCmbMenuListDraw(s64 a0, fclMenuListDraw *a1);
 s64 fclCmbGetCombineFlag(void);
-s64 fclCmbMiscCheckPersonaFlagClear(s64 a1);
-s64 fclCmbMiscCanCombine(s64 a1);
+s32 fclCmbMiscCheckPersonaFlagClear(s64 a1);
+s32 fclCmbMiscCanCombine(s64 a1);
 s64 fclCmbFileTaskStart(void);
 s64 fclCmbMiscLoadTask(gfdTask *a1);
 s64 fclCmbMiscUnloadTask(gfdTask *a0);
@@ -91,10 +93,10 @@ s64 fclTargetRefGetPak(fclTargetRef *a0, s32 a1);
 s64 fclCmbMiscGetTargetPtr(fclTargetRef *a0, s32 a1);
 s64 fclCmbTargetGetPakFile(fclTargetRef *a0, s32 a1, char *a2);
 void fclCmbTargetSetSlotValue(fclTargetRef *a0, s32 a1, s32 a2);
-s64 fclCmbTargetGetSlotValue(fclTargetRef *a0, s32 a1);
+s32 fclCmbTargetGetSlotValue(fclTargetRef *a0, s32 a1);
 s64 fclCmbRootTargetAdvance(fclTargetRef *a0);
-s64 fclCmbInputCheckButton(s64 a1, s64 a1_, s64 a3);
-s64 fclMenuGetInputEnable(s64 a1);
+s32 fclCmbInputCheckButton(s64 a1, s64 a2, s64 a3);
+s32 fclMenuGetInputEnable(s64 a1);
 void fclMenuInputEnableTableClear(void);
 #ifdef __cplusplus
 }

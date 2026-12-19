@@ -24,17 +24,17 @@ public:
     s32 m_entryCount; ///< 0x5F4
 
     ~ResendingMessageManager();
-    nn::pia::Result Initialize(unsigned int a0);
+    nn::pia::Result Initialize(u32 a0);
     s64 Finalize();
     nn::pia::Result Startup(nn::pia::mesh::MeshPacketWriter *a0);
     void *Clear();
     nn::pia::Result Dispatch();
-    nn::pia::Result SetSendMessageByStationAddress(unsigned int *a0, unsigned char const*a1, unsigned int a2, nn::pia::common::StationAddress const&a3, nn::pia::transport::ProtocolId a4, long a5);
-    nn::pia::Result SetSendMessageCommon(unsigned int *a0, unsigned char const*a1, unsigned int a2, nn::pia::transport::ProtocolId a3, bool a4, long a5, unsigned int *a6);
-    nn::pia::Result SetSendMessageByStationIndex(unsigned int *a0, unsigned char const*a1, unsigned int a2, unsigned char a3, nn::pia::transport::ProtocolId a4, bool a5, long a6);
-    s64 CheckNowResending(unsigned int a0) const;
-    s64 ExtractAckIdFromMessage(unsigned char const*a0, unsigned int a1) const;
-    s64 StopResending(unsigned int a0);
+    nn::pia::Result SetSendMessageByStationAddress(u32 *a0, u8 const*a1, u32 a2, nn::pia::common::StationAddress const&a3, nn::pia::transport::ProtocolId a4, s64 a5);
+    nn::pia::Result SetSendMessageCommon(u32 *a0, u8 const*a1, u32 a2, nn::pia::transport::ProtocolId a3, bool a4, s64 a5, u32 *a6);
+    nn::pia::Result SetSendMessageByStationIndex(u32 *a0, u8 const*a1, u32 a2, u8 a3, nn::pia::transport::ProtocolId a4, bool a5, s64 a6);
+    s32 CheckNowResending(u32 a0) const;
+    s32 ExtractAckIdFromMessage(u8 const*a0, u32 a1) const;
+    s64 StopResending(u32 a0);
     static u64 *SetInterval(nn::pia::common::TimeSpan *a0);
 };
 } } }

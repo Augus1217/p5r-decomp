@@ -37,7 +37,7 @@ public:
     virtual s64 ExecuteActionScript(btl::Package *a0, btl::action::Participate *a1);
     virtual s64 IsReady();
     virtual s64 Update();
-    virtual void ApplyDamage(btlBossLast1DeadAction *a0, long a1, btl::action::Participate *a2);
+    virtual void ApplyDamage(btlBossLast1DeadAction *a0, s64 a1, btl::action::Participate *a2);
     virtual s64 NopPause();
     virtual u32 *ExecuteActionList(btl::Package *a0, btl::action::Participate *a1);
     virtual s64 NopStart();
@@ -66,7 +66,7 @@ public:
     virtual s64 CreateSkillBEDEffectAndSEFilename();
     virtual s64 IsLookingTargetOnCommandview();
     virtual s64 NopClear();
-    virtual s64 IsTargetValid(long a0, btlAISelectAnchor *a1);
+    virtual s64 IsTargetValid(s64 a0, btlAISelectAnchor *a1);
     virtual s64 CheckTargetValid();
     virtual void OnEnd();
     virtual s64 IsShowChantEffect();
@@ -79,7 +79,7 @@ public:
     virtual s64 GetMode();
     virtual s64 GetKindNone();
     virtual s64 GetIndexNone();
-    virtual s64 GetTargetFlagBits(long a0, btlBossTargetFlagArg *a1, unsigned int a2);
+    virtual s64 GetTargetFlagBits(s64 a0, btlBossTargetFlagArg *a1, u32 a2);
     virtual s64 OnExitNoop();
     virtual s64 IsAvailable();
     virtual s64 GetInvalidId();
@@ -102,7 +102,7 @@ public:
     virtual s64 ReturnZeroE();
     virtual s64 ReturnZeroF();
     virtual s64 ReturnZeroG();
-    virtual s64 GetUnitStatusCode(long a0, btlBossTargetStateArg *a1);
+    virtual s64 GetUnitStatusCode(s64 a0, btlBossTargetStateArg *a1);
     virtual s64 ReturnZeroI();
     virtual s64 NoopThisB();
     virtual s64 ReturnOne();

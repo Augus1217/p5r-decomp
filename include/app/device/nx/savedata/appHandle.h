@@ -47,7 +47,7 @@ public:
     virtual s64 vf7() = 0;
     virtual s64 vf8() = 0;
     virtual s64 ObjectReset();
-    appDevice(long a0);
+    appDevice(s64 a0);
 };
 SIZE_ASSERT(appDevice, 8);
 
@@ -114,7 +114,7 @@ public:
     s64 m_pHandle; ///< 0x8
 
     virtual s64 ResetTarget();
-    virtual s64 Set(long a0, long a1);
+    virtual s64 Set(s64 a0, s64 a1);
     virtual s64 GetValue();
     virtual s64 IsReady();
     virtual s64 IsEnabled();
@@ -149,6 +149,6 @@ s64 appEntrySortCompare(appEntrySortLhs *a0, appEntrySortRhs *a1);
 void appSaveBufferInit(appBlobBuf *a0);
 void appSaveDataNop(void);
 s64 appObjectReset(appDeviceObj *a0);
-s64 appSaveDataCheckMagicBe(s64 a1, s64 a1_, s64 a3);
+s32 appSaveDataCheckMagicBe(s64 a1, s64 a2, s64 a3);
 s64 appSaveArchiveCalcSizeCompact(appSaveArchiveCompact *a0);
 }

@@ -2,19 +2,14 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
 
 namespace btl { namespace event { 
 /// Size 0x98.
-class CutsceneCmd_Env_correct
+class CutsceneCmd_Env_correct : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s32 m_Id; ///< 0x10
-    u8 m_unk14[4]; ///< 0x14
-    f32 m_Time; ///< 0x18
-    u8 m_unk1c[8]; ///< 0x1C
-    s8 m_Flags; ///< 0x24
-    u8 m_unk25[51]; ///< 0x25
+    u8 m_unk50[8]; ///< 0x50
     s64 m_ColorParams; ///< 0x58
     s64 m_Scale; ///< 0x60
     f32 m_Brightness; ///< 0x68
@@ -32,30 +27,13 @@ public:
 
     virtual ~CutsceneCmd_Env_correct();
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
-    virtual s64 AfterRun();
-    virtual s64 CutsceneCmd_Base_Run();
-    virtual s64 Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void vf15();
+    virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Env_correct();
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Env_correct, 152);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_unk8, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_Id, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_unk14, 20);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_Time, 24);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_unk1c, 28);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_Flags, 36);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_unk25, 37);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_unk50, 80);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_ColorParams, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_Scale, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_Brightness, 104);

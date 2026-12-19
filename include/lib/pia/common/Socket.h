@@ -14,18 +14,18 @@ public:
     u8 m_unk9[3]; ///< 0x9
     s32 m_index; ///< 0xC
 
-    nn::pia::Result SendWithTtl(long a0, unsigned int a1, long a2, unsigned int a3);
+    nn::pia::Result SendWithTtl(s64 a0, u32 a1, s64 a2, u32 a3);
     Socket();
     ~Socket();
     nn::pia::Result Open(nn::socket::Family a0, nn::socket::Type a1, nn::socket::Protocol a2);
     void Close();
-    void Bind(nn::pia::common::InetAddress const&a0, int a1, bool a2);
-    static nn::pia::Result SetReuseAddress(int *a0, char a1);
-    nn::pia::Result SetBroadcast(int a0);
-    static nn::pia::Result SetTtl(int *a0, unsigned char a1);
-    static nn::pia::Result RecvFrom(int *a0, void *a1, int a2, long a3, long a4, unsigned int *a5);
-    nn::pia::Result SendTo(void *a0, int a1, long a2, unsigned int *a3);
-    s64 GetAddressInfo(char const*a0, char const*a1, nn::socket::Family a2, nn::pia::common::InetAddress *a3, nn::pia::common::InetAddress *a4);
+    void Bind(nn::pia::common::InetAddress const&a0, s32 a1, bool a2);
+    static nn::pia::Result SetReuseAddress(s32 *a0, char a1);
+    nn::pia::Result SetBroadcast(s32 a0);
+    static nn::pia::Result SetTtl(s32 *a0, u8 a1);
+    static nn::pia::Result RecvFrom(s32 *a0, void *a1, s32 a2, s64 a3, s64 a4, u32 *a5);
+    nn::pia::Result SendTo(void *a0, s32 a1, s64 a2, u32 *a3);
+    s32 GetAddressInfo(char const*a0, char const*a1, nn::socket::Family a2, nn::pia::common::InetAddress *a3, nn::pia::common::InetAddress *a4);
     void Nop();
 };
 } } }

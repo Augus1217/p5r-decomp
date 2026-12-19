@@ -32,7 +32,8 @@ typedef struct fldPanelMmtEffDrawParam_tag
     f32 rotX; ///< 0x44
     f32 rotY; ///< 0x48
     f32 rotZ; ///< 0x4C
-    u8 unk50[344]; ///< 0x50
+    u8 unk50[324]; ///< 0x50
+    f32 ofsTable[5]; ///< 0x194
     f32 posX; ///< 0x1A8
     u8 unk1ac[8]; ///< 0x1AC
     f32 scale; ///< 0x1B4
@@ -40,15 +41,19 @@ typedef struct fldPanelMmtEffDrawParam_tag
     f32 baseY; ///< 0x1C0
     u8 unk1c4[120]; ///< 0x1C4
     f32 accum; ///< 0x23C
-    u8 unk240[112]; ///< 0x240
+    u8 unk240[36]; ///< 0x240
+    u32 entryTable[19]; ///< 0x264
     s32 idx; ///< 0x2B0
-    u8 unk2b4[72]; ///< 0x2B4
+    u8 unk2b4[36]; ///< 0x2B4
+    u32 rowTable[9]; ///< 0x2D8
     s32 listIdx; ///< 0x2FC
     u8 unk300[484]; ///< 0x300
     f32 rateAcc; ///< 0x4E4
-    u8 unk4e8[112]; ///< 0x4E8
+    u8 unk4e8[36]; ///< 0x4E8
+    u32 auxTable[19]; ///< 0x50C
     s32 auxIdx; ///< 0x558
-    u8 unk55c[72]; ///< 0x55C
+    u8 unk55c[36]; ///< 0x55C
+    u32 subRowTable[9]; ///< 0x580
     s32 rowIdx; ///< 0x5A4
 } fldPanelMmtEffDrawParam;
 SIZE_ASSERT(fldPanelMmtEffDrawParam, 1448);
@@ -69,6 +74,7 @@ OFFSET_ASSERT(fldPanelMmtEffDrawParam, rotX, 68);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, rotY, 72);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, rotZ, 76);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, unk50, 80);
+OFFSET_ASSERT(fldPanelMmtEffDrawParam, ofsTable, 404);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, posX, 424);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, unk1ac, 428);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, scale, 436);
@@ -77,14 +83,18 @@ OFFSET_ASSERT(fldPanelMmtEffDrawParam, baseY, 448);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, unk1c4, 452);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, accum, 572);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, unk240, 576);
+OFFSET_ASSERT(fldPanelMmtEffDrawParam, entryTable, 612);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, idx, 688);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, unk2b4, 692);
+OFFSET_ASSERT(fldPanelMmtEffDrawParam, rowTable, 728);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, listIdx, 764);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, unk300, 768);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, rateAcc, 1252);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, unk4e8, 1256);
+OFFSET_ASSERT(fldPanelMmtEffDrawParam, auxTable, 1292);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, auxIdx, 1368);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, unk55c, 1372);
+OFFSET_ASSERT(fldPanelMmtEffDrawParam, subRowTable, 1408);
 OFFSET_ASSERT(fldPanelMmtEffDrawParam, rowIdx, 1444);
 
 /// Size 0x168.
@@ -204,7 +214,8 @@ typedef struct fldPanelMmtEffMain_tag
     f32 unk1b4; ///< 0x1B4
     u8 unk1b8[8]; ///< 0x1B8
     f32 unk1c0; ///< 0x1C0
-    u8 unk1c4[120]; ///< 0x1C4
+    u8 unk1c4[8]; ///< 0x1C4
+    u8 slotStates[112]; ///< 0x1CC
     f32 unk23c; ///< 0x23C
     u8 unk240[36]; ///< 0x240
     u8 pad_264[4]; ///< 0x264
@@ -272,6 +283,7 @@ OFFSET_ASSERT(fldPanelMmtEffMain, unk1b4, 436);
 OFFSET_ASSERT(fldPanelMmtEffMain, unk1b8, 440);
 OFFSET_ASSERT(fldPanelMmtEffMain, unk1c0, 448);
 OFFSET_ASSERT(fldPanelMmtEffMain, unk1c4, 452);
+OFFSET_ASSERT(fldPanelMmtEffMain, slotStates, 460);
 OFFSET_ASSERT(fldPanelMmtEffMain, unk23c, 572);
 OFFSET_ASSERT(fldPanelMmtEffMain, unk240, 576);
 OFFSET_ASSERT(fldPanelMmtEffMain, rangeA, 616);
@@ -372,12 +384,12 @@ void fldPanelSearchObjTimerStart(void);
 void fldPanelSearchObjTimerStop(void);
 void fldPanelCloseWindow(void);
 s64 fldPanelSearchObjStub(void);
-s64 fldPanelMmtEffDraw(s64 a1, fldPanelMmtEffDrawParam *a1_);
+s64 fldPanelMmtEffDraw(s64 a1, fldPanelMmtEffDrawParam *a2);
 gfdTask *fldPanelSuisenCreate(gfdTask *a0, u64 a1);
-s64 fldPanelMmtEffUpdate(gfdTask *a1, f32 a1_);
+s64 fldPanelMmtEffUpdate(gfdTask *a1, f32 a2);
 s64 fldPanelSuisenDestroy(gfdTask *a0);
 bool fldPanelSearchObjTaskIsState1(gfdTask *result);
-s64 fldPanelMmtEffCheckEnd(fldPanelMmtEffEntryArray *a0);
+s32 fldPanelMmtEffCheckEnd(fldPanelMmtEffEntryArray *a0);
 s64 fldPanelSearchObjTaskSetFlag(gfdTask *a0, u64 a1);
 s64 fldTaskGetSprStatus(gfdTask *result);
 s64 fldPanelMmtEffReset(gfdTask *a0);

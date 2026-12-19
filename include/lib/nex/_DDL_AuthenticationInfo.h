@@ -44,9 +44,9 @@ public:
     s64 m_pContext; ///< 0xF8
     u8 m_unk100[4]; ///< 0x100
     s32 m_timeout; ///< 0x104
-    s64 m_pAsyncContext; ///< 0x108
+    nn::account::AsyncContext *m_pAsyncContext; ///< 0x108
 
-    void StepLoadNsaIdToken(long a0);
+    void StepLoadNsaIdToken(s64 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::JobAcquireNsaIdToken, 272);

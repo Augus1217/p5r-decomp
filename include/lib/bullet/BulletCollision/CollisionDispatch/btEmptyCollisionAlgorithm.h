@@ -73,6 +73,6 @@ public:
     virtual s64 setShapeIdentifiersA(s32 a0, s32 a1);
     virtual s64 setShapeIdentifiersB(s32 a0, s32 a1);
     virtual void addContactPoint(f32 *a0, f32 a1);
-    bulletContactAdder(unsigned long *a0, unsigned long *a1);
+    bulletContactAdder(u64 *a0, u64 *a1);
 };
 SIZE_ASSERT(bulletContactAdder, 8);

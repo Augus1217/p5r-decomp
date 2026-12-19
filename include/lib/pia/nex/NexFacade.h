@@ -66,10 +66,10 @@ public:
     u8 m_unke4[4]; ///< 0xEC
     s64 m_pAuthContext; ///< 0xF0
     s64 m_pSessionContext; ///< 0xF8
-    s64 m_pStepSequence; ///< 0x100
+    nn::pia::common::StepSequenceJob *m_pStepSequence; ///< 0x100
     s64 m_pServiceClient; ///< 0x108
     s64 m_pStorageClient; ///< 0x110
-    s64 m_pCallContext; ///< 0x118
+    nn::nex::CallContext *m_pCallContext; ///< 0x118
     s64 m_isReady; ///< 0x120
     u8 m_stationLocation; ///< 0x128
     u8 m_unk121[127]; ///< 0x129
@@ -80,8 +80,8 @@ public:
     s64 m_pCallback; ///< 0x1C0
     s64 m_pContext; ///< 0x1C8
 
-    nn::pia::Result CheckPacketGatheringId(long a0);
-    nn::pia::Result FilterReceivedPacket(long a0);
+    nn::pia::Result CheckPacketGatheringId(s64 a0);
+    nn::pia::Result FilterReceivedPacket(s64 a0);
     nn::pia::Result ConvertNexStationUrlListToStationLocation(nn::nex::qList<nn::nex::StationURL> const&a0, nn::pia::transport::StationLocation *a1);
     s64 ConvertNexStationUrlToStationLocation(nn::nex::StationURL const&a0, nn::pia::transport::StationLocation *a1);
     s64 ConvertInetAddressToNexInetAddress(nn::pia::common::InetAddress const&a0, nn::nex::InetAddress *a1);
@@ -96,12 +96,12 @@ public:
     nn::pia::Result Bind(nn::pia::nex::NexFacade::LoginInfo const&a0);
     u64 Unbind();
     s64 GetLocalPrincipalId() const;
-    s64 IsRelayServiceEnabled() const;
-    s64 IsRelayReady();
-    s64 GetRelayFlag();
+    s32 IsRelayServiceEnabled() const;
+    s32 IsRelayReady();
+    s32 GetRelayFlag();
     nn::pia::Result Startup();
     u64 Cleanup();
-    s64 IsStartNatSessionCompleted() const;
+    s32 IsStartNatSessionCompleted() const;
     nn::pia::Result GetStartNatSessionResult() const;
     s64 CompletedNatServerAddressResolution();
     s64 CompleteStartNatSession();
@@ -109,8 +109,8 @@ public:
     nn::pia::Result FindLocalStationLocation(nn::pia::transport::StationLocation *location);
     s64 IsSameStationLocation(nn::pia::transport::StationLocation *other);
     void Nop();
-    void UpdateGatheringID(unsigned int a0);
-    s64 GetNatPropertyMapping() const;
+    void UpdateGatheringID(u32 a0);
+    s32 GetNatPropertyMapping() const;
     s64 RegisterNexNotificationEventHandler4Pia(nn::nex::NotificationEventHandler *a0);
     s64 UnregisterNexNotificationEventHandler4Pia(nn::nex::NotificationEventHandler *a0);
     void SetPersistentGatheringCodeKey();
@@ -121,30 +121,30 @@ public:
     s64 GetReservedPort() const;
     s64 NotifyProbeRequest(nn::pia::transport::StationLocation const&a0);
     s64 GetLocalServiceConnectionId() const;
-    s64 ReportNatTraversalResultToNgs(unsigned int a0, bool a1, unsigned int a2);
+    s64 ReportNatTraversalResultToNgs(u32 a0, bool a1, u32 a2);
     s64 ReportNatPropertiesToNgs();
     s64 RelayProbeRequest(nn::pia::transport::StationLocation const&a0, nn::pia::transport::StationLocation const&a1);
     s64 IsTraversed(nn::pia::transport::StationLocation const&a0) const;
-    s64 IsTraversed(unsigned int a0) const;
+    s64 IsTraversed(u32 a0) const;
     s64 UpdateRelayTable();
     s64 GetRelayServerAddress() const;
     u64 NotifyLeave(nn::pia::transport::StationLocation const&a0, bool a1, bool a2);
-    s64 NotifyLeave(unsigned long a0, bool a1, bool a2);
+    s64 NotifyLeave(u64 a0, bool a1, bool a2);
     s64 IsChangedLocalLocation() const;
     s64 CheckLatestStationLocation(nn::pia::transport::StationLocation &a0);
     s64 ResetProbeStatus(nn::pia::transport::StationLocation const&a0, bool a1);
     s64 ReportNatTraversalResult(nn::pia::transport::StationLocation const&a0, nn::pia::Result a1, bool a2);
-    nn::pia::Result StartLoginNgs(nn::nex::CallContext *a0, long a1, int a2);
-    nn::pia::Result LoginNgs(nn::nex::NgsFacade **a0, int a1);
+    nn::pia::Result StartLoginNgs(nn::nex::CallContext *a0, s64 a1, s32 a2);
+    nn::pia::Result LoginNgs(nn::nex::NgsFacade **a0, s32 a1);
     nn::pia::Result StartLogoutNgs(nn::nex::CallContext *a0, nn::nex::NgsFacade **a1);
     nn::pia::Result LogoutNgs(nn::nex::NgsFacade **a0);
-    void RegisterCheckParticipationCallback(bool (*a0)(unsigned int, unsigned long));
+    void RegisterCheckParticipationCallback(bool (*a0)(u32, u64));
     void UnregisterCheckParticipationCallback();
     void SetNatTraverserLocation(nn::pia::transport::StationLocation *a0);
-    static s64 SetContext(unsigned long a0, long a1);
-    static s64 ClearContext(unsigned long a0);
+    static s64 SetContext(u64 a0, s64 a1);
+    static s64 ClearContext(u64 a0);
     nn::pia::Result MarkNatSessionPending();
-    nn::pia::Result SetNatSessionHandle(long a0);
+    nn::pia::Result SetNatSessionHandle(s64 a0);
 };
 } } }
 SIZE_ASSERT(nn::pia::nex::NexFacade, 464);
@@ -235,7 +235,7 @@ public:
     s64 m_pVtable; ///< 0x0
     u8 m_unk8[80]; ///< 0x8
     s64 m_pResult; ///< 0x58
-    s64 m_pCallContext; ///< 0x60
+    nn::nex::CallContext *m_pCallContext; ///< 0x60
     s64 m_pBackEnd; ///< 0x68
     u8 m_isLoggedIn; ///< 0x70
     u8 m_unk71[7]; ///< 0x71
@@ -259,5 +259,5 @@ void j_j__ZN2nn3pia6common3JobD1Ev(nn::pia::common::Job *a0);
 }
 
 namespace nn { namespace pia { namespace session { s64 CanJoinMesh(); } } }
-namespace nn { namespace pia { namespace nex { nn::pia::Result ConvertNgsLoginResult(nn::nex::NgsFacade *a0, long a1); } } }
+namespace nn { namespace pia { namespace nex { nn::pia::Result ConvertNgsLoginResult(nn::nex::NgsFacade *a0, s64 a1); } } }
 namespace nn { namespace pia { namespace nex { s64 InitializeInetAddresses(); } } }

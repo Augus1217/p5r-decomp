@@ -11,7 +11,7 @@ public:
     virtual ~btGjkPairDetector();
     virtual void getClosestPointsNonVirtual(btDiscreteCollisionDetectorInterface::ClosestPointInput const&a0, btDiscreteCollisionDetectorInterface::Result &a1, btIDebugDraw *a2);
     btGjkPairDetector(btConvexShape const*a0, btConvexShape const*a1, btVoronoiSimplexSolver *a2, btConvexPenetrationDepthSolver *a3);
-    btGjkPairDetector(long a0, long a1, int a2, int a3, long a4, long a5, float a6, float a7);
+    btGjkPairDetector(s64 a0, s64 a1, s32 a2, s32 a3, s64 a4, s64 a5, f32 a6, f32 a7);
 };
 SIZE_ASSERT(btGjkPairDetector, 8);
 

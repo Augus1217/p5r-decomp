@@ -32,7 +32,8 @@ OFFSET_ASSERT(gfdPrimRect, height, 12);
 /// Size 0x10.
 typedef struct gfdPrimVertexColors_tag
 {
-    u8 unk0[2]; ///< 0x0
+    u8 alpha; ///< 0x0
+    u8 red; ///< 0x1
     s8 green; ///< 0x2
     s8 blue; ///< 0x3
     s32 colorA; ///< 0x4
@@ -40,7 +41,8 @@ typedef struct gfdPrimVertexColors_tag
     s32 colorC; ///< 0xC
 } gfdPrimVertexColors;
 SIZE_ASSERT(gfdPrimVertexColors, 16);
-OFFSET_ASSERT(gfdPrimVertexColors, unk0, 0);
+OFFSET_ASSERT(gfdPrimVertexColors, alpha, 0);
+OFFSET_ASSERT(gfdPrimVertexColors, red, 1);
 OFFSET_ASSERT(gfdPrimVertexColors, green, 2);
 OFFSET_ASSERT(gfdPrimVertexColors, blue, 3);
 OFFSET_ASSERT(gfdPrimVertexColors, colorA, 4);

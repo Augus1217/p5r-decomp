@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/gui/btlGuiSystem.h"
 
 namespace btl { 
@@ -20,7 +21,9 @@ public:
     f32 m_unk30; ///< 0x30
     f32 m_unk34; ///< 0x34
     u8 m_Active; ///< 0x38
-    u8 m_unk39[11]; ///< 0x39
+    u8 m_unk39[3]; ///< 0x39
+    u32 m_Frame; ///< 0x3C
+    u32 m_Limit; ///< 0x40
     s32 m_unk44; ///< 0x44
     s32 m_unk48; ///< 0x48
     s32 m_unk4c; ///< 0x4C
@@ -69,11 +72,11 @@ public:
     s32 m_Opacity; ///< 0x214
 
     virtual ~guiAmmo();
-    virtual void Update(btl::Package *a0, float a1);
+    virtual void Update(btl::Package *a0, f32 a1);
     guiAmmo();
     virtual void Render(btl::Package *pkg);
-    s64 RenderBars(btl::Package *a0, int a1, float *a2, float a3);
-    s64 RenderIcons(btl::Package *a0, long a1, btlPointF *a2, long double a3);
+    s64 RenderBars(btl::Package *a0, s32 a1, f32 *a2, f32 a3);
+    s64 RenderIcons(btl::Package *a0, s64 a1, btlPointF *a2, long double a3);
 };
 }
 SIZE_ASSERT(btl::guiAmmo, 536);
@@ -89,6 +92,8 @@ OFFSET_ASSERT(btl::guiAmmo, m_unk30, 48);
 OFFSET_ASSERT(btl::guiAmmo, m_unk34, 52);
 OFFSET_ASSERT(btl::guiAmmo, m_Active, 56);
 OFFSET_ASSERT(btl::guiAmmo, m_unk39, 57);
+OFFSET_ASSERT(btl::guiAmmo, m_Frame, 60);
+OFFSET_ASSERT(btl::guiAmmo, m_Limit, 64);
 OFFSET_ASSERT(btl::guiAmmo, m_unk44, 68);
 OFFSET_ASSERT(btl::guiAmmo, m_unk48, 72);
 OFFSET_ASSERT(btl::guiAmmo, m_unk4c, 76);
@@ -199,7 +204,9 @@ typedef struct btlGuiAmmoData_tag
     s32 ammoCount; ///< 0x44
     s32 shotCount; ///< 0x48
     s32 reloadCount; ///< 0x4C
-    u8 unk50[52]; ///< 0x50
+    u8 unk50[4]; ///< 0x50
+    btlGuiAmmoBullet bullet; ///< 0x54
+    u8 unk74[16]; ///< 0x74
     u8 param0Flag; ///< 0x84
     u8 param1Flag; ///< 0x85
     u8 param2Flag; ///< 0x86
@@ -207,7 +214,8 @@ typedef struct btlGuiAmmoData_tag
     f32 param0Angle; ///< 0x94
     f32 param1Angle; ///< 0x98
     f32 param2Angle; ///< 0x9C
-    u8 unka0[88]; ///< 0xA0
+    u8 unka0[56]; ///< 0xA0
+    gfw::SmartPointer<>pAction; ///< 0xD8
     s32 ammoIds; ///< 0xF8
     s32 ammoPickA; ///< 0xFC
     s32 ammoPickB; ///< 0x100
@@ -240,6 +248,8 @@ OFFSET_ASSERT(btlGuiAmmoData, ammoCount, 68);
 OFFSET_ASSERT(btlGuiAmmoData, shotCount, 72);
 OFFSET_ASSERT(btlGuiAmmoData, reloadCount, 76);
 OFFSET_ASSERT(btlGuiAmmoData, unk50, 80);
+OFFSET_ASSERT(btlGuiAmmoData, bullet, 84);
+OFFSET_ASSERT(btlGuiAmmoData, unk74, 116);
 OFFSET_ASSERT(btlGuiAmmoData, param0Flag, 132);
 OFFSET_ASSERT(btlGuiAmmoData, param1Flag, 133);
 OFFSET_ASSERT(btlGuiAmmoData, param2Flag, 134);
@@ -248,6 +258,7 @@ OFFSET_ASSERT(btlGuiAmmoData, param0Angle, 148);
 OFFSET_ASSERT(btlGuiAmmoData, param1Angle, 152);
 OFFSET_ASSERT(btlGuiAmmoData, param2Angle, 156);
 OFFSET_ASSERT(btlGuiAmmoData, unka0, 160);
+OFFSET_ASSERT(btlGuiAmmoData, pAction, 216);
 OFFSET_ASSERT(btlGuiAmmoData, ammoIds, 248);
 OFFSET_ASSERT(btlGuiAmmoData, ammoPickA, 252);
 OFFSET_ASSERT(btlGuiAmmoData, ammoPickB, 256);
@@ -401,12 +412,14 @@ OFFSET_ASSERT(btlGuiAmmoWork, unk174, 372);
 /// Size 0x44.
 typedef struct btlGuiAmmo_tag
 {
-    u8 unk0[60]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    f32 angles[11]; ///< 0x10
     s32 maxNum; ///< 0x3C
     s32 curNum; ///< 0x40
 } btlGuiAmmo;
 SIZE_ASSERT(btlGuiAmmo, 68);
 OFFSET_ASSERT(btlGuiAmmo, unk0, 0);
+OFFSET_ASSERT(btlGuiAmmo, angles, 16);
 OFFSET_ASSERT(btlGuiAmmo, maxNum, 60);
 OFFSET_ASSERT(btlGuiAmmo, curNum, 64);
 

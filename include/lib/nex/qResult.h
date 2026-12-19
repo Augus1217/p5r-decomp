@@ -12,14 +12,14 @@ public:
     s64 m_pFile; ///< 0x8
     s64 m_line; ///< 0x10
 
-    s64 GetFacility() const;
+    s32 GetFacility() const;
     qResult();
-    qResult(int const&a0);
+    qResult(s32 const&a0);
     qResult(bool const&a0);
-    s64 Equals(int const&a0) const;
-    s64 Equals(bool const&a0) const;
+    s32 Equals(s32 const&a0) const;
+    s32 Equals(bool const&a0) const;
     void operator=(bool const&a0);
-    void operator=(int const&a0);
+    void operator=(s32 const&a0);
     s64 operator=(nn::nex::qResult const&a0);
     s64 GetNnResult() const;
 };

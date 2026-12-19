@@ -8,14 +8,14 @@ class UnitTracker
 {
 public:
     // layout unknown: no IDB struct
-    void AddTrackedUnit1(btlBossActionData *a0, unsigned long *a1);
-    void AddTrackedUnit2(btlBossActionData *a0, unsigned long *a1);
-    void AddTrackedUnit3(btlBossActionData *a0, unsigned long *a1);
-    void AddTrackedUnit4(btlBossActionData *a0, unsigned long *a1);
-    s64 UpdateTrackedPackages(long a0, btlBossOrder *a1);
+    void AddTrackedUnit1(btlBossActionData *a0, u64 *a1);
+    void AddTrackedUnit2(btlBossActionData *a0, u64 *a1);
+    void AddTrackedUnit3(btlBossActionData *a0, u64 *a1);
+    void AddTrackedUnit4(btlBossActionData *a0, u64 *a1);
+    s64 UpdateTrackedPackages(s64 a0, btlBossOrder *a1);
     bool IsCameraAllowed(btlBossEnemyUnit *a0);
     static s64 GetCameraMode();
-    s64 CalculateCamera(btl::Package *a0, btl::CameraController *a1, int a2, float a3);
+    s64 CalculateCamera(btl::Package *a0, btl::CameraController *a1, s32 a2, f32 a3);
 };
 } }
 

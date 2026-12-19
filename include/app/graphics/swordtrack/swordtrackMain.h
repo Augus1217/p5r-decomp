@@ -104,7 +104,7 @@ s64 SwordtrackShutdownTask_0(gfdTask *a0);
 s64 *swordtrackMainGetDataClone(swordtrackMainWork2 *a0, s32 *a1);
 void swordtrackMainExit(gfdTask *task);
 void swordtrackMainSetFlag(swordtrackMainWork *a0, char a1);
-s64 swordtrackMainGetFlag(swordtrackMainHandle *a0);
+s32 swordtrackMainGetFlag(swordtrackMainHandle *a0);
 __n128 swordtrackMainGetSnapshot(swordtrackMainSnapshot *a0, u8 *a1);
 __n128 swordtrackMainGetTableValue(swordtrackMainIndex *a0, s64 a1);
 s64 ListDestructor(s64 a1);

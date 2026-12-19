@@ -3,10 +3,35 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
+typedef struct cldAlertSlot_tag
+{
+    s32 state; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    u8 isUsed; ///< 0xC
+    u8 unkd[3]; ///< 0xD
+} cldAlertSlot;
+SIZE_ASSERT(cldAlertSlot, 16);
+OFFSET_ASSERT(cldAlertSlot, state, 0);
+OFFSET_ASSERT(cldAlertSlot, unk4, 4);
+OFFSET_ASSERT(cldAlertSlot, isUsed, 12);
+OFFSET_ASSERT(cldAlertSlot, unkd, 13);
+
+/// Size 0x8.
+typedef struct cldCellPair_tag
+{
+    s32 state; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} cldCellPair;
+SIZE_ASSERT(cldCellPair, 8);
+OFFSET_ASSERT(cldCellPair, state, 0);
+OFFSET_ASSERT(cldCellPair, unk4, 4);
+
 /// Size 0x810.
 typedef struct cldAlertWork_tag
 {
-    u8 unk0[8]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    s32 stateFlags; ///< 0x4
     s32 flags; ///< 0x8
     u8 unkc[28]; ///< 0xC
     s64 pendingTime; ///< 0x28
@@ -17,16 +42,47 @@ typedef struct cldAlertWork_tag
     s32 prevValue; ///< 0x54
     s32 phase; ///< 0x58
     s32 prevPhase; ///< 0x5C
-    u8 unk60[1152]; ///< 0x60
+    u8 unk60[128]; ///< 0x60
+    cldAlertSlot slotQueue; ///< 0xE0
+    u8 unkf0[1008]; ///< 0xF0
     s32 queueHead; ///< 0x4E0
     s32 queueTail; ///< 0x4E4
     u8 unk4e8[4]; ///< 0x4E8
     s32 timeScale; ///< 0x4EC
-    u8 unk4f0[4]; ///< 0x4F0
+    f32 frameTime; ///< 0x4F0
     s32 mode; ///< 0x4F4
     s32 state; ///< 0x4F8
     s32 doneFlags; ///< 0x4FC
-    u8 unk500[696]; ///< 0x500
+    u8 unk500[16]; ///< 0x500
+    cldCellPair curCellPair; ///< 0x510
+    u8 stepBuf0[24]; ///< 0x518
+    u8 stepBuf1[24]; ///< 0x530
+    u8 stepBuf2[24]; ///< 0x548
+    u8 stepBuf3[24]; ///< 0x560
+    u8 stepBuf4[24]; ///< 0x578
+    u8 stepBuf5[24]; ///< 0x590
+    u8 stepBuf6[24]; ///< 0x5A8
+    u8 stepBuf7[24]; ///< 0x5C0
+    u8 stepBuf8[24]; ///< 0x5D8
+    u8 stepBuf9[24]; ///< 0x5F0
+    u8 stepBuf10[24]; ///< 0x608
+    u8 stepBuf11[24]; ///< 0x620
+    u8 stepBuf12[24]; ///< 0x638
+    u8 stepBuf13[24]; ///< 0x650
+    u8 stepBuf14[24]; ///< 0x668
+    u8 stepBuf15[24]; ///< 0x680
+    u8 stepBuf16[24]; ///< 0x698
+    u8 stepBuf17[24]; ///< 0x6B0
+    u8 stepBuf18[24]; ///< 0x6C8
+    u8 stepBuf19[24]; ///< 0x6E0
+    u8 stepBuf20[24]; ///< 0x6F8
+    u8 stepBuf21[24]; ///< 0x710
+    u8 stepBuf22[24]; ///< 0x728
+    u8 stepBuf23[24]; ///< 0x740
+    u8 stepBuf24[24]; ///< 0x758
+    u8 stepBuf25[24]; ///< 0x770
+    u8 stepBuf26[24]; ///< 0x788
+    u8 stepBuf27[24]; ///< 0x7A0
     s32 stepCount; ///< 0x7B8
     s8 isActive; ///< 0x7BC
     u8 unk7bd[23]; ///< 0x7BD
@@ -45,6 +101,7 @@ typedef struct cldAlertWork_tag
 } cldAlertWork;
 SIZE_ASSERT(cldAlertWork, 2064);
 OFFSET_ASSERT(cldAlertWork, unk0, 0);
+OFFSET_ASSERT(cldAlertWork, stateFlags, 4);
 OFFSET_ASSERT(cldAlertWork, flags, 8);
 OFFSET_ASSERT(cldAlertWork, unkc, 12);
 OFFSET_ASSERT(cldAlertWork, pendingTime, 40);
@@ -56,15 +113,46 @@ OFFSET_ASSERT(cldAlertWork, prevValue, 84);
 OFFSET_ASSERT(cldAlertWork, phase, 88);
 OFFSET_ASSERT(cldAlertWork, prevPhase, 92);
 OFFSET_ASSERT(cldAlertWork, unk60, 96);
+OFFSET_ASSERT(cldAlertWork, slotQueue, 224);
+OFFSET_ASSERT(cldAlertWork, unkf0, 240);
 OFFSET_ASSERT(cldAlertWork, queueHead, 1248);
 OFFSET_ASSERT(cldAlertWork, queueTail, 1252);
 OFFSET_ASSERT(cldAlertWork, unk4e8, 1256);
 OFFSET_ASSERT(cldAlertWork, timeScale, 1260);
-OFFSET_ASSERT(cldAlertWork, unk4f0, 1264);
+OFFSET_ASSERT(cldAlertWork, frameTime, 1264);
 OFFSET_ASSERT(cldAlertWork, mode, 1268);
 OFFSET_ASSERT(cldAlertWork, state, 1272);
 OFFSET_ASSERT(cldAlertWork, doneFlags, 1276);
 OFFSET_ASSERT(cldAlertWork, unk500, 1280);
+OFFSET_ASSERT(cldAlertWork, curCellPair, 1296);
+OFFSET_ASSERT(cldAlertWork, stepBuf0, 1304);
+OFFSET_ASSERT(cldAlertWork, stepBuf1, 1328);
+OFFSET_ASSERT(cldAlertWork, stepBuf2, 1352);
+OFFSET_ASSERT(cldAlertWork, stepBuf3, 1376);
+OFFSET_ASSERT(cldAlertWork, stepBuf4, 1400);
+OFFSET_ASSERT(cldAlertWork, stepBuf5, 1424);
+OFFSET_ASSERT(cldAlertWork, stepBuf6, 1448);
+OFFSET_ASSERT(cldAlertWork, stepBuf7, 1472);
+OFFSET_ASSERT(cldAlertWork, stepBuf8, 1496);
+OFFSET_ASSERT(cldAlertWork, stepBuf9, 1520);
+OFFSET_ASSERT(cldAlertWork, stepBuf10, 1544);
+OFFSET_ASSERT(cldAlertWork, stepBuf11, 1568);
+OFFSET_ASSERT(cldAlertWork, stepBuf12, 1592);
+OFFSET_ASSERT(cldAlertWork, stepBuf13, 1616);
+OFFSET_ASSERT(cldAlertWork, stepBuf14, 1640);
+OFFSET_ASSERT(cldAlertWork, stepBuf15, 1664);
+OFFSET_ASSERT(cldAlertWork, stepBuf16, 1688);
+OFFSET_ASSERT(cldAlertWork, stepBuf17, 1712);
+OFFSET_ASSERT(cldAlertWork, stepBuf18, 1736);
+OFFSET_ASSERT(cldAlertWork, stepBuf19, 1760);
+OFFSET_ASSERT(cldAlertWork, stepBuf20, 1784);
+OFFSET_ASSERT(cldAlertWork, stepBuf21, 1808);
+OFFSET_ASSERT(cldAlertWork, stepBuf22, 1832);
+OFFSET_ASSERT(cldAlertWork, stepBuf23, 1856);
+OFFSET_ASSERT(cldAlertWork, stepBuf24, 1880);
+OFFSET_ASSERT(cldAlertWork, stepBuf25, 1904);
+OFFSET_ASSERT(cldAlertWork, stepBuf26, 1928);
+OFFSET_ASSERT(cldAlertWork, stepBuf27, 1952);
 OFFSET_ASSERT(cldAlertWork, stepCount, 1976);
 OFFSET_ASSERT(cldAlertWork, isActive, 1980);
 OFFSET_ASSERT(cldAlertWork, unk7bd, 1981);
@@ -106,7 +194,7 @@ void cldAlertPlaceFadeSet(s32 flags, s32 kind);
 s32 cldAlertIsPaused(void);
 void cldAlertSetKeep(s32 flags);
 void cldAlertResetCursor(void);
-s64 cldGetWantedLevel(void);
+s32 cldGetWantedLevel(void);
 void cldAlertSetSpecial(u32 a0);
 s32 cldAlertIsSpecial(void);
 void cldWantedSetAlertValue(s64 a0);

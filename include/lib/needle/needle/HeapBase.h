@@ -16,8 +16,8 @@ public:
 
     virtual const char *GetName();
     virtual ~HeapBase();
-    virtual s64 alloc(unsigned long a0, int a1) = 0;
-    virtual s64 allocTail(unsigned long a0, int a1) = 0;
+    virtual s64 alloc(u64 a0, s32 a1) = 0;
+    virtual s64 allocTail(u64 a0, s32 a1) = 0;
     virtual void free(void *a0) = 0;
     virtual s64 getTypeName() = 0;
     virtual bool contains(void const*a0) = 0;
@@ -43,7 +43,7 @@ public:
     virtual void OnIdle();
     virtual s64 IsVerifying();
     virtual s64 vf29();
-    HeapBase(unsigned char *a0);
+    HeapBase(u8 *a0);
     void SetName(char const*a0);
 };
 } }
@@ -135,20 +135,22 @@ typedef struct needleNameTable_tag
 {
     s64 pEntries; ///< 0x0
     s32 entrySize; ///< 0x8
-    u8 unkc[12]; ///< 0xC
+    u8 unkc[4]; ///< 0xC
+    s64 listHead; ///< 0x10
 } needleNameTable_t;
 SIZE_ASSERT(needleNameTable_t, 24);
 OFFSET_ASSERT(needleNameTable_t, pEntries, 0);
 OFFSET_ASSERT(needleNameTable_t, entrySize, 8);
 OFFSET_ASSERT(needleNameTable_t, unkc, 12);
+OFFSET_ASSERT(needleNameTable_t, listHead, 16);
 
 namespace hh { namespace needle { s64 *TlsfSizeClassCount(); } }
 namespace hh { namespace needle { s64 *FreelistBlockCount(); } }
 namespace hh { namespace needle { u64 *ListClear(needleListHeader *list); } }
 namespace hh { namespace needle { void NameTableSetName(needleNameTable_t *table, char const*name); } }
-namespace hh { namespace needle { u64 *NameTableFind(needleNameAllocator *a1, long name); } }
+namespace hh { namespace needle { u64 *NameTableFind(needleNameAllocator *a1, s64 name); } }
 namespace hh { namespace needle { s64 NameTableRelease(needleNameAllocator *a1); } }
-namespace hh { namespace needle { void TlsfListRemove(long a0); } }
-namespace hh { namespace needle { void HeapAllocLog(long a0, long a1, long a2, int a3); } }
-namespace hh { namespace needle { void TlsfBlockUnlink(long a0, long a1, long a2); } }
-namespace hh { namespace needle { char *NameTableSearchList(needleListHeader *list, long name); } }
+namespace hh { namespace needle { void TlsfListRemove(s64 a0); } }
+namespace hh { namespace needle { void HeapAllocLog(s64 a0, s64 a1, s64 a2, s32 a3); } }
+namespace hh { namespace needle { void TlsfBlockUnlink(s64 a0, s64 a1, s64 a2); } }
+namespace hh { namespace needle { char *NameTableSearchList(needleListHeader *list, s64 name); } }

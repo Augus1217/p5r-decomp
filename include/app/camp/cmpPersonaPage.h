@@ -84,7 +84,7 @@ extern "C" {
 #endif
 void cmpPersonaPanelUpdate(void *a0);
 void cmpPartyPageDraw(void *a0, u8 a1, f32 a2, f32 a3, long double a4);
-f32 cmpPartyPageUpdate(cmpPartyRowWork *a1, s16 a1_, u32 a3, u8 a4, f32 a5, f32 a6, f32 a7);
+f32 cmpPartyPageUpdate(cmpPartyRowWork *a1, s16 a2, u32 a3, u8 a4, f32 a5, f32 a6, f32 a7);
 #ifdef __cplusplus
 void cmpPartyPageInput(cmpPersonaMouseWork *a1);
 #else
@@ -96,9 +96,9 @@ void cmpPersonaDetailDraw(void *a0);
 void cmpPersonaDetailUpdate(cmpPartyPageWork *a0);
 void cmpPartyDetailUpdateBlend(cmpPartyDetailWork *a0);
 #ifdef __cplusplus
-s64 cmpRootPageContentDraw(cmpPersonaMouseWork *a1);
+s32 cmpRootPageContentDraw(cmpPersonaMouseWork *a1);
 #else
-s64 cmpRootPageContentDraw(void *a1);
+s32 cmpRootPageContentDraw(void *a1);
 #endif
 #ifdef __cplusplus
 }

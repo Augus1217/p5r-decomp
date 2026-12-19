@@ -27,7 +27,7 @@ public:
     CreateSessionJob();
     ~CreateSessionJob();
     s64 MeshStartup();
-    static s64 CheckSessionFailure(nn::pia::Result *result);
+    static s32 CheckSessionFailure(nn::pia::Result *result);
     s64 SignalMonitoringFailure();
     s64 CreateMesh();
     s64 WaitCreateMesh();
@@ -37,7 +37,7 @@ public:
     s64 SetMatchmakeStatus(nn::pia::session::Session::MatchmakeStatus a0);
     s64 SetConnectionStatus(nn::pia::session::Session::ConnectionStatus a0, nn::pia::session::Session::DisconnectReason a1, nn::pia::Result a2);
     s64 Cleanup();
-    void Trace(unsigned long a0) const;
+    void Trace(u64 a0) const;
 };
 } } }
 SIZE_ASSERT(nn::pia::session::CreateSessionJob, 104);

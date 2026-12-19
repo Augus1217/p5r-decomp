@@ -67,12 +67,14 @@ typedef struct fldResultView_tag
     s64 pSprite; ///< 0x88
     s64 pRectColor; ///< 0x90
     fldResultViewItem *pItem; ///< 0x98
-    u8 unka0[1]; ///< 0xA0
+    u8 colorA; ///< 0xA0
     s8 colorR; ///< 0xA1
     u8 colorB; ///< 0xA2
     u8 unka3[1]; ///< 0xA3
     s32 animCount; ///< 0xA4
-    u8 unka8[12]; ///< 0xA8
+    u8 unka8[8]; ///< 0xA8
+    u8 flags; ///< 0xB0
+    u8 unkb1[3]; ///< 0xB1
     s32 itemIndex; ///< 0xB4
     s32 mode; ///< 0xB8
     u8 unkbc[92]; ///< 0xBC
@@ -91,7 +93,8 @@ typedef struct fldResultView_tag
     f32 pulseScale; ///< 0x1B8
     f32 prevScale; ///< 0x1BC
     s32 state; ///< 0x1C0
-    u8 unk1c4[1684]; ///< 0x1C4
+    u8 unk1c4[4]; ///< 0x1C4
+    u8 itemFlags[1680]; ///< 0x1C8
     f32 alpha; ///< 0x858
     f32 iconScale; ///< 0x85C
 } fldResultView;
@@ -108,12 +111,14 @@ OFFSET_ASSERT(fldResultView, unk60, 96);
 OFFSET_ASSERT(fldResultView, pSprite, 136);
 OFFSET_ASSERT(fldResultView, pRectColor, 144);
 OFFSET_ASSERT(fldResultView, pItem, 152);
-OFFSET_ASSERT(fldResultView, unka0, 160);
+OFFSET_ASSERT(fldResultView, colorA, 160);
 OFFSET_ASSERT(fldResultView, colorR, 161);
 OFFSET_ASSERT(fldResultView, colorB, 162);
 OFFSET_ASSERT(fldResultView, unka3, 163);
 OFFSET_ASSERT(fldResultView, animCount, 164);
 OFFSET_ASSERT(fldResultView, unka8, 168);
+OFFSET_ASSERT(fldResultView, flags, 176);
+OFFSET_ASSERT(fldResultView, unkb1, 177);
 OFFSET_ASSERT(fldResultView, itemIndex, 180);
 OFFSET_ASSERT(fldResultView, mode, 184);
 OFFSET_ASSERT(fldResultView, unkbc, 188);
@@ -133,6 +138,7 @@ OFFSET_ASSERT(fldResultView, pulseScale, 440);
 OFFSET_ASSERT(fldResultView, prevScale, 444);
 OFFSET_ASSERT(fldResultView, state, 448);
 OFFSET_ASSERT(fldResultView, unk1c4, 452);
+OFFSET_ASSERT(fldResultView, itemFlags, 456);
 OFFSET_ASSERT(fldResultView, alpha, 2136);
 OFFSET_ASSERT(fldResultView, iconScale, 2140);
 
@@ -140,7 +146,7 @@ OFFSET_ASSERT(fldResultView, iconScale, 2140);
 extern "C" {
 #endif
 void fldDrawPanel(s64 a0, fldResultView *view);
-s64 fldDrawEntryText(fldResultView *a0, f32 *a1, f32 a2);
+s32 fldDrawEntryText(fldResultView *a0, f32 *a1, f32 a2);
 void fldDrawRotatedQuad(fldResultView *a0, char a1, f32 a2, f32 a3, f32 a4);
 void fldResultViewDrawTitle(fldResultView *a0, u8 a1, f32 a2, f32 a3);
 void fldResultViewDrawNumberStamp(fldResultView *a0, u8 a1, f32 a2, f32 a3);

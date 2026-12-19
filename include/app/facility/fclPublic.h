@@ -3,6 +3,38 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/camp/cmpDrawBuffers.h"
+#include "app/camp/cmpUi.h"
+
+/// Size 0x58.
+typedef struct fclBgRingParam_tag
+{
+    u8 enabled; ///< 0x0
+    u8 unk1[15]; ///< 0x1
+    f32 posX; ///< 0x10
+    u8 unk14[8]; ///< 0x14
+    f32 posY; ///< 0x1C
+    u8 unk20[8]; ///< 0x20
+    f32 angle; ///< 0x28
+    u8 unk2c[24]; ///< 0x2C
+    f32 scale; ///< 0x44
+    u8 unk48[8]; ///< 0x48
+    f32 rate; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+} fclBgRingParam;
+SIZE_ASSERT(fclBgRingParam, 88);
+OFFSET_ASSERT(fclBgRingParam, enabled, 0);
+OFFSET_ASSERT(fclBgRingParam, unk1, 1);
+OFFSET_ASSERT(fclBgRingParam, posX, 16);
+OFFSET_ASSERT(fclBgRingParam, unk14, 20);
+OFFSET_ASSERT(fclBgRingParam, posY, 28);
+OFFSET_ASSERT(fclBgRingParam, unk20, 32);
+OFFSET_ASSERT(fclBgRingParam, angle, 40);
+OFFSET_ASSERT(fclBgRingParam, unk2c, 44);
+OFFSET_ASSERT(fclBgRingParam, scale, 68);
+OFFSET_ASSERT(fclBgRingParam, unk48, 72);
+OFFSET_ASSERT(fclBgRingParam, rate, 80);
+OFFSET_ASSERT(fclBgRingParam, unk54, 84);
 
 /// Size 0x970.
 typedef struct fclPsTitleAnimWork_tag
@@ -245,7 +277,10 @@ typedef struct fclPublicShopDetailView_tag
     u8 stockOffset; ///< 0x13
     u8 unk14[178]; ///< 0x14
     s16 shopIndex; ///< 0xC6
-    u8 unkc8[2428]; ///< 0xC8
+    u8 unkc8[740]; ///< 0xC8
+    u8 isStocked; ///< 0x3AC
+    u8 unk3ad[463]; ///< 0x3AD
+    u8 stockData[1224]; ///< 0x57C
     s16 stockCount; ///< 0xA44
     u8 unka46[2638]; ///< 0xA46
     s32 money; ///< 0x1494
@@ -258,6 +293,9 @@ OFFSET_ASSERT(fclPublicShopDetailView, stockOffset, 19);
 OFFSET_ASSERT(fclPublicShopDetailView, unk14, 20);
 OFFSET_ASSERT(fclPublicShopDetailView, shopIndex, 198);
 OFFSET_ASSERT(fclPublicShopDetailView, unkc8, 200);
+OFFSET_ASSERT(fclPublicShopDetailView, isStocked, 940);
+OFFSET_ASSERT(fclPublicShopDetailView, unk3ad, 941);
+OFFSET_ASSERT(fclPublicShopDetailView, stockData, 1404);
 OFFSET_ASSERT(fclPublicShopDetailView, stockCount, 2628);
 OFFSET_ASSERT(fclPublicShopDetailView, unka46, 2630);
 OFFSET_ASSERT(fclPublicShopDetailView, money, 5268);
@@ -294,6 +332,34 @@ OFFSET_ASSERT(fclPublicShopPageWork, isDirty, 38);
 OFFSET_ASSERT(fclPublicShopPageWork, unk27, 39);
 OFFSET_ASSERT(fclPublicShopPageWork, fadeTimer, 5772);
 
+/// Size 0x98.
+typedef struct fclPublicShopStockDrawPos_tag
+{
+    u8 unk0[16]; ///< 0x0
+    f32 offsetX; ///< 0x10
+    u8 unk14[8]; ///< 0x14
+    f32 offsetY; ///< 0x1C
+    u8 unk20[76]; ///< 0x20
+    f32 posX; ///< 0x6C
+    u8 unk70[8]; ///< 0x70
+    f32 posY; ///< 0x78
+    u8 unk7c[20]; ///< 0x7C
+    u8 layer; ///< 0x90
+    u8 unk91[7]; ///< 0x91
+} fclPublicShopStockDrawPos;
+SIZE_ASSERT(fclPublicShopStockDrawPos, 152);
+OFFSET_ASSERT(fclPublicShopStockDrawPos, unk0, 0);
+OFFSET_ASSERT(fclPublicShopStockDrawPos, offsetX, 16);
+OFFSET_ASSERT(fclPublicShopStockDrawPos, unk14, 20);
+OFFSET_ASSERT(fclPublicShopStockDrawPos, offsetY, 28);
+OFFSET_ASSERT(fclPublicShopStockDrawPos, unk20, 32);
+OFFSET_ASSERT(fclPublicShopStockDrawPos, posX, 108);
+OFFSET_ASSERT(fclPublicShopStockDrawPos, unk70, 112);
+OFFSET_ASSERT(fclPublicShopStockDrawPos, posY, 120);
+OFFSET_ASSERT(fclPublicShopStockDrawPos, unk7c, 124);
+OFFSET_ASSERT(fclPublicShopStockDrawPos, layer, 144);
+OFFSET_ASSERT(fclPublicShopStockDrawPos, unk91, 145);
+
 /// Size 0x938.
 typedef struct fclPublicShopStockDrawWork_tag
 {
@@ -307,7 +373,7 @@ typedef struct fclPublicShopStockDrawWork_tag
     u8 unk10[8]; ///< 0x10
     f32 drawX; ///< 0x18
     _C3AD596546F8B2B617B3DDAC6587CCD2 drawXBits; ///< 0x1C
-    u8 unk20[188]; ///< 0x20
+    cmpParticleParam particleParam; ///< 0x20
     s32 cursor; ///< 0xDC
     f32 moveTimer; ///< 0xE0
     _C3AD596546F8B2B617B3DDAC6587CCD2 speed; ///< 0xE4
@@ -323,7 +389,16 @@ typedef struct fclPublicShopStockDrawWork_tag
     f32 originX; ///< 0x128
     f32 originY; ///< 0x12C
     f32 angle; ///< 0x130
-    u8 unk134[1656]; ///< 0x134
+    fclBgRingParam bgRingParam; ///< 0x134
+    u8 unk18c[648]; ///< 0x18C
+    fclPublicShopStockDrawPos drawPos0; ///< 0x414
+    u8 unk4ac[32]; ///< 0x4AC
+    fclPublicShopStockDrawPos drawPos1; ///< 0x4CC
+    u8 unk564[32]; ///< 0x564
+    fclPublicShopStockDrawPos drawPos2; ///< 0x584
+    u8 unk61c[32]; ///< 0x61C
+    fclPublicShopStockDrawPos drawPos3; ///< 0x63C
+    u8 unk6d4[216]; ///< 0x6D4
     u8 isVisible; ///< 0x7AC
     u8 unk7ad[15]; ///< 0x7AD
     f32 marginX; ///< 0x7BC
@@ -389,7 +464,7 @@ OFFSET_ASSERT(fclPublicShopStockDrawWork, rowIndex, 12);
 OFFSET_ASSERT(fclPublicShopStockDrawWork, unk10, 16);
 OFFSET_ASSERT(fclPublicShopStockDrawWork, drawX, 24);
 OFFSET_ASSERT(fclPublicShopStockDrawWork, drawXBits, 28);
-OFFSET_ASSERT(fclPublicShopStockDrawWork, unk20, 32);
+OFFSET_ASSERT(fclPublicShopStockDrawWork, particleParam, 32);
 OFFSET_ASSERT(fclPublicShopStockDrawWork, cursor, 220);
 OFFSET_ASSERT(fclPublicShopStockDrawWork, moveTimer, 224);
 OFFSET_ASSERT(fclPublicShopStockDrawWork, speed, 228);
@@ -405,7 +480,16 @@ OFFSET_ASSERT(fclPublicShopStockDrawWork, offsetY, 292);
 OFFSET_ASSERT(fclPublicShopStockDrawWork, originX, 296);
 OFFSET_ASSERT(fclPublicShopStockDrawWork, originY, 300);
 OFFSET_ASSERT(fclPublicShopStockDrawWork, angle, 304);
-OFFSET_ASSERT(fclPublicShopStockDrawWork, unk134, 308);
+OFFSET_ASSERT(fclPublicShopStockDrawWork, bgRingParam, 308);
+OFFSET_ASSERT(fclPublicShopStockDrawWork, unk18c, 396);
+OFFSET_ASSERT(fclPublicShopStockDrawWork, drawPos0, 1044);
+OFFSET_ASSERT(fclPublicShopStockDrawWork, unk4ac, 1196);
+OFFSET_ASSERT(fclPublicShopStockDrawWork, drawPos1, 1228);
+OFFSET_ASSERT(fclPublicShopStockDrawWork, unk564, 1380);
+OFFSET_ASSERT(fclPublicShopStockDrawWork, drawPos2, 1412);
+OFFSET_ASSERT(fclPublicShopStockDrawWork, unk61c, 1564);
+OFFSET_ASSERT(fclPublicShopStockDrawWork, drawPos3, 1596);
+OFFSET_ASSERT(fclPublicShopStockDrawWork, unk6d4, 1748);
 OFFSET_ASSERT(fclPublicShopStockDrawWork, isVisible, 1964);
 OFFSET_ASSERT(fclPublicShopStockDrawWork, unk7ad, 1965);
 OFFSET_ASSERT(fclPublicShopStockDrawWork, marginX, 1980);
@@ -473,7 +557,8 @@ typedef struct fclPublicShopStockWork_tag
     u8 unk10[8]; ///< 0x10
     f32 drawX; ///< 0x18
     f32 drawY; ///< 0x1C
-    u8 unk20[188]; ///< 0x20
+    cmpDrawQuadParamSet quadParam; ///< 0x20
+    u8 unkb8[36]; ///< 0xB8
     s32 unkdc; ///< 0xDC
     f32 unke0; ///< 0xE0
     u8 unke4[8]; ///< 0xE4
@@ -488,7 +573,9 @@ typedef struct fclPublicShopStockWork_tag
     f32 unk128; ///< 0x128
     f32 unk12c; ///< 0x12C
     f32 unk130; ///< 0x130
-    u8 unk134[1656]; ///< 0x134
+    u8 unk134[80]; ///< 0x134
+    f32 alpha; ///< 0x184
+    u8 unk188[1572]; ///< 0x188
     u8 unk7ac; ///< 0x7AC
     u8 unk7ad[15]; ///< 0x7AD
     f32 unk7bc; ///< 0x7BC
@@ -554,7 +641,8 @@ OFFSET_ASSERT(fclPublicShopStockWork, unkc, 12);
 OFFSET_ASSERT(fclPublicShopStockWork, unk10, 16);
 OFFSET_ASSERT(fclPublicShopStockWork, drawX, 24);
 OFFSET_ASSERT(fclPublicShopStockWork, drawY, 28);
-OFFSET_ASSERT(fclPublicShopStockWork, unk20, 32);
+OFFSET_ASSERT(fclPublicShopStockWork, quadParam, 32);
+OFFSET_ASSERT(fclPublicShopStockWork, unkb8, 184);
 OFFSET_ASSERT(fclPublicShopStockWork, unkdc, 220);
 OFFSET_ASSERT(fclPublicShopStockWork, unke0, 224);
 OFFSET_ASSERT(fclPublicShopStockWork, unke4, 228);
@@ -570,6 +658,8 @@ OFFSET_ASSERT(fclPublicShopStockWork, unk128, 296);
 OFFSET_ASSERT(fclPublicShopStockWork, unk12c, 300);
 OFFSET_ASSERT(fclPublicShopStockWork, unk130, 304);
 OFFSET_ASSERT(fclPublicShopStockWork, unk134, 308);
+OFFSET_ASSERT(fclPublicShopStockWork, alpha, 388);
+OFFSET_ASSERT(fclPublicShopStockWork, unk188, 392);
 OFFSET_ASSERT(fclPublicShopStockWork, unk7ac, 1964);
 OFFSET_ASSERT(fclPublicShopStockWork, unk7ad, 1965);
 OFFSET_ASSERT(fclPublicShopStockWork, unk7bc, 1980);
@@ -775,11 +865,13 @@ typedef struct fldShopInit_tag
     u8 unk14b0[152]; ///< 0x14B0
     s64 scrollPos; ///< 0x1548
     s32 posX; ///< 0x1550
-    u8 unk1554[8]; ///< 0x1554
+    f32 scaleX; ///< 0x1554
+    f32 field_1558; ///< 0x1558
     s32 posY; ///< 0x155C
     s64 pivot; ///< 0x1560
     s32 halfSize; ///< 0x1568
-    u8 unk156c[8]; ///< 0x156C
+    f32 blendRate; ///< 0x156C
+    f32 field_1570; ///< 0x1570
     s32 timeScale; ///< 0x1574
     f32 slotPosX; ///< 0x1578
     f32 slotPosY; ///< 0x157C
@@ -810,11 +902,13 @@ OFFSET_ASSERT(fldShopInit, initPos, 5288);
 OFFSET_ASSERT(fldShopInit, unk14b0, 5296);
 OFFSET_ASSERT(fldShopInit, scrollPos, 5448);
 OFFSET_ASSERT(fldShopInit, posX, 5456);
-OFFSET_ASSERT(fldShopInit, unk1554, 5460);
+OFFSET_ASSERT(fldShopInit, scaleX, 5460);
+OFFSET_ASSERT(fldShopInit, field_1558, 5464);
 OFFSET_ASSERT(fldShopInit, posY, 5468);
 OFFSET_ASSERT(fldShopInit, pivot, 5472);
 OFFSET_ASSERT(fldShopInit, halfSize, 5480);
-OFFSET_ASSERT(fldShopInit, unk156c, 5484);
+OFFSET_ASSERT(fldShopInit, blendRate, 5484);
+OFFSET_ASSERT(fldShopInit, field_1570, 5488);
 OFFSET_ASSERT(fldShopInit, timeScale, 5492);
 OFFSET_ASSERT(fldShopInit, slotPosX, 5496);
 OFFSET_ASSERT(fldShopInit, slotPosY, 5500);
@@ -844,7 +938,10 @@ typedef struct fldShopItems_tag
     u8 unk8a[58]; ///< 0x8A
     s16 itemNum; ///< 0xC4
     s16 shopId; ///< 0xC6
-    u8 unkc8[5068]; ///< 0xC8
+    u8 unkc8[680]; ///< 0xC8
+    s16 stockCount; ///< 0x370
+    u8 unk372[522]; ///< 0x372
+    u8 itemTable[3864]; ///< 0x57C
     s32 stockNum; ///< 0x1494
 } fldShopItems;
 SIZE_ASSERT(fldShopItems, 5272);
@@ -854,6 +951,9 @@ OFFSET_ASSERT(fldShopItems, unk8a, 138);
 OFFSET_ASSERT(fldShopItems, itemNum, 196);
 OFFSET_ASSERT(fldShopItems, shopId, 198);
 OFFSET_ASSERT(fldShopItems, unkc8, 200);
+OFFSET_ASSERT(fldShopItems, stockCount, 880);
+OFFSET_ASSERT(fldShopItems, unk372, 882);
+OFFSET_ASSERT(fldShopItems, itemTable, 1404);
 OFFSET_ASSERT(fldShopItems, stockNum, 5268);
 
 /// Size 0x15C8.
@@ -950,16 +1050,16 @@ extern "C" {
 f32 *fclPublicShopStockTitleQuadUpdate(f32 *result, s32 a1, void **a3);
 f32 *fclPublicShopStockLayoutQuadUpdate(f32 *result, s32 a1, void **a3);
 s64 fldProcCalendarUpdate(gfdTask *a1);
-void callFldViewLauncher(s64 a1, s64 a1_);
-s64 fldPublicShopCall(void);
-s64 fclPublicShopTvGetState(void);
+void callFldViewLauncher(s64 a1, s64 a2);
+s32 fldPublicShopCall(void);
+s32 fclPublicShopTvGetState(void);
 s64 fldPublicShopIsRunning(void);
 s64 fclPublicShopGetBuyTypeNum(s64 a1);
-s64 fclPublicShopGetItemId(s64 a1, s64 a1_);
-s64 fclPublicShopGetItemBuyNum(s64 a1, s64 a1_);
-s64 fclPublicShopCheckSetItem(s64 a1, s64 a1_);
+s32 fclPublicShopGetItemId(s64 a1, s64 a2);
+s64 fclPublicShopGetItemBuyNum(s64 a1, s64 a2);
+s32 fclPublicShopCheckSetItem(s64 a1, s64 a2);
 s64 fclShopBaseGetPackState(s64 a1);
-s64 fclShopBaseGetPackItemId(s64 a1, s64 a1_);
+s64 fclShopBaseGetPackItemId(s64 a1, s64 a2);
 fclPublicShopBuy *fclPublicShopBuyItemCopy(void);
 void fclShopBaseBuyItemBagIn(void);
 fclShopResult *fclPublicShopStockAdd(s32 choice, u16 itemId, s32 delta);
@@ -968,19 +1068,19 @@ fclShopResult *fclPublicShopDiscountSet(s32 choice, u16 itemId, s32 value);
 s64 fclPublicShopCheckStock(s64 choice);
 s64 fclPublicShopUpdate(void);
 s64 fldObjectGetRoot(void);
-s64 fldShopUpdateCount(fldShopState *a0);
+s32 fldShopUpdateCount(fldShopState *a0);
 void fclShopSignDraw(s64 a0, fclShopSignDraw_t *a1);
 void fldShopCalcStock(fldShopItems *a0);
 s64 fclPsTitleUpdate(gfdTask *a0);
 s64 fclPsTitleTaskFree(gfdTask *a0);
 void fclPublicShopStockDraw(s64 a0, fclPublicShopStockDrawWork *a1);
-s64 fclPsTitleAnimUpdate(fclPsTitleAnimWork *a0);
+s32 fclPsTitleAnimUpdate(fclPsTitleAnimWork *a0);
 void fclPublicShopStockGetQuadOffset(fclPublicShopStockWork *a0, s32 a1, char a2, fclVintageShopQuadOffset *a3);
 void fclPublicShopStockBgDraw(fclPublicShopStockWork *a0, fclPublicShopPageWork *a1, u32 a2, s32 a3);
 void fclPublicShopDrawStockItem(fclPublicShopDetailWork *a0, fclPublicShopDetailView *a1, s32 a2, u8 a3, f32 a4, f32 a5);
 void fclPublicShopTitleDraw(fclPublicShopTitleWork *a0, u8 a1, f32 a2, f32 a3, f32 a4);
 void fclPublicShopStockItemQuadDraw(fclPublicShopStockWork *a0, s32 a1);
-s64 fldShopUpdateAnim(fldShopAnim *a0);
+s32 fldShopUpdateAnim(fldShopAnim *a0);
 void fldShopInitAnim(fldShopInit *a0);
 void fclShopSwitchInit(void);
 #ifdef __cplusplus

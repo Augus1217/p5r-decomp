@@ -109,7 +109,7 @@ OFFSET_ASSERT(lpsLicenseViewWork, unk70, 112);
 /// Size 0x10.
 typedef struct lpsQuadUvIndices_tag
 {
-    u8 unk0[2]; ///< 0x0
+    s16 uvF; ///< 0x0
     s16 uvA; ///< 0x2
     s16 uvB; ///< 0x4
     s16 uvC; ///< 0x6
@@ -118,7 +118,7 @@ typedef struct lpsQuadUvIndices_tag
     u8 unkc[4]; ///< 0xC
 } lpsQuadUvIndices;
 SIZE_ASSERT(lpsQuadUvIndices, 16);
-OFFSET_ASSERT(lpsQuadUvIndices, unk0, 0);
+OFFSET_ASSERT(lpsQuadUvIndices, uvF, 0);
 OFFSET_ASSERT(lpsQuadUvIndices, uvA, 2);
 OFFSET_ASSERT(lpsQuadUvIndices, uvB, 4);
 OFFSET_ASSERT(lpsQuadUvIndices, uvC, 6);
@@ -170,7 +170,7 @@ OFFSET_ASSERT(lpsTaskOwner, pEntry, 0);
 extern "C" {
 #endif
 s64 itfLicenseTaskStart(void);
-s64 itfLicenseTaskExist(void);
+s32 itfLicenseTaskExist(void);
 s64 itfLicenseTextureUpdate(void);
 void itfLicenseListClearRequest(void);
 s64 itfLicenseTaskUpdate(gfdTask *a0, long double a1);

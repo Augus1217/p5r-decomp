@@ -22,6 +22,6 @@ public:
 }
 
 namespace nn { namespace pia { namespace common { s64 ClearCommonData(); } } }
-namespace nn { namespace pia { namespace common { nn::pia::Result SetAlignedSize(unsigned int *a0, int a1); } } }
+namespace nn { namespace pia { namespace common { nn::pia::Result SetAlignedSize(u32 *a0, s32 a1); } } }
 namespace nn { namespace pia { namespace common { namespace Config { nn::pia::Result Create(); } } } }
 namespace nn { namespace pia { namespace common { void ClearConfig(); } } }

@@ -32,6 +32,6 @@ s64 needleInitMutexArray(s64 a1);
 void needleDestroyMutexArray(s64 a1);
 }
 
-namespace hh { namespace needle { void ReleaseNoop(long a0); } }
-namespace hh { namespace needle { void LockShard(long a0); } }
-namespace hh { namespace needle { s64 UnlockShard(long index); } }
+namespace hh { namespace needle { void ReleaseNoop(s64 a0); } }
+namespace hh { namespace needle { void LockShard(s64 a0); } }
+namespace hh { namespace needle { s64 UnlockShard(s64 index); } }

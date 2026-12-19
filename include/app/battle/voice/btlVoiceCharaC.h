@@ -13,8 +13,8 @@ public:
     ~btlVoiceCharaC();
     void PlayEventVoice();
     void PlayStartVoice();
-    void PlaySkillVoice(btl::Package *a0, unsigned short a1);
-    s64 PlaySkillVoiceEx(btl::Package *a0, unsigned short a1, bool a2);
+    void PlaySkillVoice(btl::Package *a0, u16 a1);
+    s64 PlaySkillVoiceEx(btl::Package *a0, u16 a1, bool a2);
     virtual void PlayDamageVoice(btl::Package *a0);
     void PlayHeavyDamageVoice(btl::Package *a0);
     void OnDamageEnd();

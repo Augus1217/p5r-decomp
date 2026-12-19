@@ -6,7 +6,9 @@
 /// Size 0x210.
 typedef struct fldEffectInitParticle_tag
 {
-    u8 unk0[32]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x4
+    u8 unk8[24]; ///< 0x8
     s32 worldX; ///< 0x20
     s32 worldY; ///< 0x24
     s32 worldZ; ///< 0x28
@@ -74,6 +76,8 @@ typedef struct fldEffectInitParticle_tag
 } fldEffectInitParticle;
 SIZE_ASSERT(fldEffectInitParticle, 528);
 OFFSET_ASSERT(fldEffectInitParticle, unk0, 0);
+OFFSET_ASSERT(fldEffectInitParticle, flags, 4);
+OFFSET_ASSERT(fldEffectInitParticle, unk8, 8);
 OFFSET_ASSERT(fldEffectInitParticle, worldX, 32);
 OFFSET_ASSERT(fldEffectInitParticle, worldY, 36);
 OFFSET_ASSERT(fldEffectInitParticle, worldZ, 40);

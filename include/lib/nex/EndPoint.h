@@ -46,8 +46,8 @@ public:
 
     EndPoint(nn::nex::ConnectionOrientedStream *a0, nn::nex::StationURL const*a1);
     ~EndPoint();
-    s64 SetConnectionID(unsigned int a0);
-    s64 SetPrincipalID(unsigned long a0);
+    s64 SetConnectionID(u32 a0);
+    s64 SetPrincipalID(u64 a0);
     s64 UnregisterEventHandler();
     nn::nex::qResult RegisterEventHandler(nn::nex::EndPointEventHandler *a0);
     s64 SignalFaultEvent(nn::nex::NetFaultReason a0, bool a1);

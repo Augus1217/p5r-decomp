@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAnimationEnemy_2.h"
-#include "app/battle/btlSoundBoss.h"
 
 namespace btl { namespace animation { 
 /// Size 0x228.
@@ -12,14 +12,14 @@ class Boss_0x1F6_F7 : public Enemy
 public:
     virtual s64 IsIdle() = 0;
     virtual s64 IsActionBusy() = 0;
-    virtual s64 PlayAttack(long double a0, long double a1, long double a2, long a3, char a4, char a5) = 0;
+    virtual s64 PlayAttack(long double a0, long double a1, long double a2, s64 a3, char a4, char a5) = 0;
     virtual bool IsAttack() = 0;
     virtual s64 GetAttackTime() = 0;
     virtual f32 GetSpeedScale() = 0;
     virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3) = 0;
     virtual bool IsSkillBegin() = 0;
     virtual bool IsSkillChant() = 0;
-    virtual void SkillChantReturn(float a0, float a1, char a2, float a3) = 0;
+    virtual void SkillChantReturn(f32 a0, f32 a1, char a2, f32 a3) = 0;
     virtual s64 SkillShot(char a0) = 0;
     virtual bool IsSkillShot() = 0;
     virtual s64 SkillWait(char a0) = 0;
@@ -28,7 +28,7 @@ public:
     virtual bool IsProvoke() = 0;
     virtual s64 ExistsProvoke() = 0;
     virtual bool IsDeath() = 0;
-    virtual s64 DownWait(char a0, char a1, long double a2, double a3, long double a4) = 0;
+    virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4) = 0;
     virtual s64 MoveTo(char a0, gfw::Vec3 *a3, long double a4, long double a5) = 0;
     Boss_0x1F6_F7(gfw::SmartPointer<btl::Unit> a0);
     ~Boss_0x1F6_F7();
@@ -65,19 +65,19 @@ public:
     void PlayCounter();
     void PlayCounterEnd();
     bool IsDownStart();
-    s64 Down(long a0, char a1);
+    s64 Down(s64 a0, char a1);
     s64 ExistsDown();
     s64 CancelDown();
     s64 SkillBegin(char a0);
     s64 SkillChant(char a0);
-    s64 Provoke(char a0, char a1, long double a2, long double a3, double a4, long double a5);
+    s64 Provoke(char a0, char a1, long double a2, long double a3, f64 a4, long double a5);
     s64 Death(char a0, char a1, long double a2, long double a3);
-    s64 Revival(char a0, long double a1, long double a2, double a3, long double a4);
-    s64 Knockback(long a0, char a1, long double a2, long double a3, double a4, long double a5);
+    s64 Revival(char a0, long double a1, long double a2, f64 a3, long double a4);
+    s64 Knockback(s64 a0, char a1, long double a2, long double a3, f64 a4, long double a5);
     s64 ExistsKnockback();
     s64 DownLoop(char a0, long double a1, long double a2);
     bool IsMoveDown();
-    s64 PlayMotion(long a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
+    s64 PlayMotion(s64 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
     void OnMotionStart();
     void OnMotionEnd();
     s64 ExistsDeath();

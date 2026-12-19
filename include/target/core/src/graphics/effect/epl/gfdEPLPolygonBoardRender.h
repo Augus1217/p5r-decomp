@@ -6,7 +6,9 @@
 /// Size 0xA0.
 typedef struct gfdEPLMotion_tag
 {
-    u8 unk0[100]; ///< 0x0
+    u8 unk0[92]; ///< 0x0
+    u32 randState; ///< 0x5C
+    u8 unk60[4]; ///< 0x60
     s32 flags; ///< 0x64
     u8 unk68[40]; ///< 0x68
     s64 pState; ///< 0x90
@@ -14,6 +16,8 @@ typedef struct gfdEPLMotion_tag
 } gfdEPLMotion;
 SIZE_ASSERT(gfdEPLMotion, 160);
 OFFSET_ASSERT(gfdEPLMotion, unk0, 0);
+OFFSET_ASSERT(gfdEPLMotion, randState, 92);
+OFFSET_ASSERT(gfdEPLMotion, unk60, 96);
 OFFSET_ASSERT(gfdEPLMotion, flags, 100);
 OFFSET_ASSERT(gfdEPLMotion, unk68, 104);
 OFFSET_ASSERT(gfdEPLMotion, pState, 144);
@@ -32,7 +36,8 @@ typedef struct gfdEPLPolygonInstance_tag
     s32 frame; ///< 0x60
     s32 flags; ///< 0x64
     gfdEplPolygonRef *pClip; ///< 0x68
-    u8 unk70[32]; ///< 0x70
+    void *pVertexBuffer; ///< 0x70
+    s64 *pSlotData[3]; ///< 0x78
     gfdEplPolygonParam *pState; ///< 0x90
     u8 pParams[888]; ///< 0x98
     u8 isActive; ///< 0x410
@@ -49,7 +54,8 @@ OFFSET_ASSERT(gfdEPLPolygonInstance, unk54, 84);
 OFFSET_ASSERT(gfdEPLPolygonInstance, frame, 96);
 OFFSET_ASSERT(gfdEPLPolygonInstance, flags, 100);
 OFFSET_ASSERT(gfdEPLPolygonInstance, pClip, 104);
-OFFSET_ASSERT(gfdEPLPolygonInstance, unk70, 112);
+OFFSET_ASSERT(gfdEPLPolygonInstance, pVertexBuffer, 112);
+OFFSET_ASSERT(gfdEPLPolygonInstance, pSlotData, 120);
 OFFSET_ASSERT(gfdEPLPolygonInstance, pState, 144);
 OFFSET_ASSERT(gfdEPLPolygonInstance, pParams, 152);
 OFFSET_ASSERT(gfdEPLPolygonInstance, isActive, 1040);

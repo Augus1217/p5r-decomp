@@ -155,5 +155,5 @@ OFFSET_ASSERT(btlEplBody, isFinished, 32);
 
 extern "C" {
 void btlCutsceneEplUpdate(btlCutsceneEpl *a0, btl::Package **a1);
-s64 btlCutsceneEplGetUnitCenter(btlCutsceneEpl *a0, btl::event::CutsceneCmdPackage *a1, gfw::Node *a2);
+s32 btlCutsceneEplGetUnitCenter(btlCutsceneEpl *a0, btl::event::CutsceneCmdPackage *a1, gfw::Node *a2);
 }

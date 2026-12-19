@@ -83,9 +83,15 @@ public:
     u8 m_unk22c[44]; ///< 0x22C
     s64 m_Pos; ///< 0x258
     s64 m_Scale; ///< 0x260
-    u8 m_unk268[24]; ///< 0x268
+    u8 m_unk268[4]; ///< 0x268
+    f32 m_PosX; ///< 0x26C
+    f32 field_270; ///< 0x270
+    f32 m_PosY; ///< 0x274
+    f32 field_278; ///< 0x278
+    u8 m_unk27c[4]; ///< 0x27C
     s32 m_Width; ///< 0x280
-    u8 m_unk284[8]; ///< 0x284
+    f32 m_Speed; ///< 0x284
+    f32 field_288; ///< 0x288
     s32 m_Ratio; ///< 0x28C
     u8 m_unk290[8]; ///< 0x290
     s32 m_Work; ///< 0x298
@@ -118,7 +124,7 @@ public:
     virtual ~guiChallenge();
     virtual void Initialize(btl::Package *pkg);
     guiChallenge();
-    s64 Update(btlGuiChallengePackage *a0, float a1);
+    s64 Update(btlGuiChallengePackage *a0, f32 a1);
     void Update(btl::Package *a0);
 };
 }
@@ -198,8 +204,14 @@ OFFSET_ASSERT(btl::guiChallenge, m_unk22c, 556);
 OFFSET_ASSERT(btl::guiChallenge, m_Pos, 600);
 OFFSET_ASSERT(btl::guiChallenge, m_Scale, 608);
 OFFSET_ASSERT(btl::guiChallenge, m_unk268, 616);
+OFFSET_ASSERT(btl::guiChallenge, m_PosX, 620);
+OFFSET_ASSERT(btl::guiChallenge, field_270, 624);
+OFFSET_ASSERT(btl::guiChallenge, m_PosY, 628);
+OFFSET_ASSERT(btl::guiChallenge, field_278, 632);
+OFFSET_ASSERT(btl::guiChallenge, m_unk27c, 636);
 OFFSET_ASSERT(btl::guiChallenge, m_Width, 640);
-OFFSET_ASSERT(btl::guiChallenge, m_unk284, 644);
+OFFSET_ASSERT(btl::guiChallenge, m_Speed, 644);
+OFFSET_ASSERT(btl::guiChallenge, field_288, 648);
 OFFSET_ASSERT(btl::guiChallenge, m_Ratio, 652);
 OFFSET_ASSERT(btl::guiChallenge, m_unk290, 656);
 OFFSET_ASSERT(btl::guiChallenge, m_Work, 664);

@@ -12,9 +12,9 @@ public:
     u8 m_unk4[4]; ///< 0x4
 
     u64 ConvertToNetworkErrorCode(nn::nex::qResult const&a0);
-    u64 ConvertToNetworkErrorCode(unsigned int a0);
+    u64 ConvertToNetworkErrorCode(u32 a0);
     u64 ConvertToErrorCodeStruct(nn::nex::qResult const&a0);
-    u64 ConvertToErrorCodeStruct(unsigned int a0);
+    u64 ConvertToErrorCodeStruct(u32 a0);
 };
 } }
 SIZE_ASSERT(nn::nex::ErrorCodeConverter, 8);
@@ -27,7 +27,7 @@ class ErrorCodeConverterInner
 public:
     // layout unknown: no IDB struct
     u64 ConvertToErrorCode(nn::nex::qResult const&a0);
-    s64 ConvertToErrorCode(unsigned int a0);
+    s32 ConvertToErrorCode(u32 a0);
 };
 } }
 

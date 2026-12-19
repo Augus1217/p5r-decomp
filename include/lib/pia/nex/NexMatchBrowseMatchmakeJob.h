@@ -30,7 +30,7 @@ public:
     s64 WaitFindSessionBySessionId();
     s64 BrowseMatchmake();
     s64 WaitBrowseMatchmake();
-    nn::pia::Result StartupImpl(nn::pia::session::IMatchmakeSession *a0, unsigned int a1);
+    nn::pia::Result StartupImpl(nn::pia::session::IMatchmakeSession *a0, u32 a1);
     s64 WaitRequestSessionInfo();
     s64 Cleanup();
     static void Trace();

@@ -3,28 +3,50 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
+typedef struct btlFormationSlotState_tag
+{
+    s64 slotId; ///< 0x0
+    u8 isActive; ///< 0x8
+    u8 unk9[7]; ///< 0x9
+} btlFormationSlotState;
+SIZE_ASSERT(btlFormationSlotState, 16);
+OFFSET_ASSERT(btlFormationSlotState, slotId, 0);
+OFFSET_ASSERT(btlFormationSlotState, isActive, 8);
+OFFSET_ASSERT(btlFormationSlotState, unk9, 9);
+
 namespace btl { 
 /// Size 0x15C20.
 class Formation
 {
 public:
     struct Type;
-    u8 m_unk8[89112]; ///< 0x8
+    u8 field_8; ///< 0x8
+    u8 m_unk9[2]; ///< 0x9
+    u8 field_b; ///< 0xB
+    u8 m_unkc[4]; ///< 0xC
+    u8 field_10[89088]; ///< 0x10
+    btlFormationSlotState field_15c10; ///< 0x15C10
 
     virtual ~Formation();
     Formation();
     void Reset();
     void Load(char const*a0);
-    static s32 GetScaleType(float radius, float top);
-    static s32 GetScaleTypeByTop(float top);
-    s64 CreateDefaultPlayerData(gfw::ObjectList<btl::FormationData>&a0, btl::Package *a1, btl::Formation::Type a2, unsigned int a3);
-    void CreateDefaultEnemyData(gfw::ObjectList<btl::FormationData>&a0, btl::Package *a1, btl::Formation::Type a2, unsigned int a3);
-    s64 Recalculation(btl::Package *a0, btl::Formation::Type a1, char a2);
-    btlFormationUnit *GetUnusedPlayerFormationUnit(int *pOutIndex);
+    static s32 GetScaleType(f32 radius, f32 top);
+    static s32 GetScaleTypeByTop(f32 top);
+    s64 CreateDefaultPlayerData(gfw::ObjectList<btl::FormationData>&a0, btl::Package *a1, btl::Formation::Type a2, u32 a3);
+    void CreateDefaultEnemyData(gfw::ObjectList<btl::FormationData>&a0, btl::Package *a1, btl::Formation::Type a2, u32 a3);
+    s32 Recalculation(btl::Package *a0, btl::Formation::Type a1, char a2);
+    btlFormationUnit *GetUnusedPlayerFormationUnit(s32 *pOutIndex);
 };
 }
 SIZE_ASSERT(btl::Formation, 89120);
-OFFSET_ASSERT(btl::Formation, m_unk8, 8);
+OFFSET_ASSERT(btl::Formation, field_8, 8);
+OFFSET_ASSERT(btl::Formation, m_unk9, 9);
+OFFSET_ASSERT(btl::Formation, field_b, 11);
+OFFSET_ASSERT(btl::Formation, m_unkc, 12);
+OFFSET_ASSERT(btl::Formation, field_10, 16);
+OFFSET_ASSERT(btl::Formation, field_15c10, 89104);
 
 /// Size 0x8.
 class btlBossActorList
@@ -32,7 +54,7 @@ class btlBossActorList
 public:
     virtual void FormationUnitListNodeDtor();
     virtual void dtor_del();
-    virtual s64 CreateNode(long a0, long a3, long a4);
+    virtual s64 CreateNode(s64 a0, s64 a3, s64 a4);
     virtual void DestroyNode(btlBossActorNode *a0);
     ~btlBossActorList();
 };
@@ -135,24 +157,6 @@ typedef struct btlFormationList_tag
 SIZE_ASSERT(btlFormationList, 16);
 OFFSET_ASSERT(btlFormationList, pVtbl, 0);
 OFFSET_ASSERT(btlFormationList, pHead, 8);
-
-/// Size 0x15C20.
-typedef struct btlFormationLoadedTable_tag
-{
-    u8 unk0[8]; ///< 0x0
-    u8 isLoaded; ///< 0x8
-    u8 unk9[89095]; ///< 0x9
-    s64 loadedIdx; ///< 0x15C10
-    u8 isDirty; ///< 0x15C18
-    u8 unk15c19[7]; ///< 0x15C19
-} btlFormationLoadedTable;
-SIZE_ASSERT(btlFormationLoadedTable, 89120);
-OFFSET_ASSERT(btlFormationLoadedTable, unk0, 0);
-OFFSET_ASSERT(btlFormationLoadedTable, isLoaded, 8);
-OFFSET_ASSERT(btlFormationLoadedTable, unk9, 9);
-OFFSET_ASSERT(btlFormationLoadedTable, loadedIdx, 89104);
-OFFSET_ASSERT(btlFormationLoadedTable, isDirty, 89112);
-OFFSET_ASSERT(btlFormationLoadedTable, unk15c19, 89113);
 
 /// Size 0x1C8.
 typedef struct btlFormationPack_tag
@@ -436,6 +440,28 @@ OFFSET_ASSERT(btlFormationPack, slotNum, 450);
 OFFSET_ASSERT(btlFormationPack, groupId, 452);
 OFFSET_ASSERT(btlFormationPack, groupNum, 454);
 
+/// Size 0x15C20.
+typedef struct btlFormationLoadedTable_tag
+{
+    u8 unk0[8]; ///< 0x0
+    u8 isLoaded; ///< 0x8
+    u8 unk9[7]; ///< 0x9
+    btlFormationPack formationPack; ///< 0x10
+    u8 unk1d8[88632]; ///< 0x1D8
+    s64 loadedIdx; ///< 0x15C10
+    u8 isDirty; ///< 0x15C18
+    u8 unk15c19[7]; ///< 0x15C19
+} btlFormationLoadedTable;
+SIZE_ASSERT(btlFormationLoadedTable, 89120);
+OFFSET_ASSERT(btlFormationLoadedTable, unk0, 0);
+OFFSET_ASSERT(btlFormationLoadedTable, isLoaded, 8);
+OFFSET_ASSERT(btlFormationLoadedTable, unk9, 9);
+OFFSET_ASSERT(btlFormationLoadedTable, formationPack, 16);
+OFFSET_ASSERT(btlFormationLoadedTable, unk1d8, 472);
+OFFSET_ASSERT(btlFormationLoadedTable, loadedIdx, 89104);
+OFFSET_ASSERT(btlFormationLoadedTable, isDirty, 89112);
+OFFSET_ASSERT(btlFormationLoadedTable, unk15c19, 89113);
+
 /// Size 0x990.
 typedef struct btlFormationPackage_tag
 {
@@ -475,17 +501,17 @@ OFFSET_ASSERT(btlFormationUnit, radius, 4);
 extern "C" {
 void btlFormationInit(void *a0, char *a1);
 void btlFormationCalcEncountPos(btlFormationData *a0, btl::Package *a1, btlFormationEncountRef *a2, s32 a4, s32 a5, s16 a6, s32 a7, long double Aspect, f64 a9, f64 a10, f64 a11, f64 a12, f32 a13, f32 a14);
-s64 btlFormationGetEnemyCameraData(btlFormationFlags *a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, s32 a5, s32 a6, u32 a7);
+s32 btlFormationGetEnemyCameraData(btlFormationFlags *a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, s32 a5, s32 a6, u32 a7);
 void btlFormationUnitListNodeDtor(btlBossActorList *a0);
 s64 btlFormationGetAvoidanceRank(s64 a0, btl::Package *a1, s32 a2, u32 a3);
 s64 btlFormationClearEscapeFlag(btlFormationData *a0, u16 a1, u32 a2);
-s64 btlFormationGetCameraData(btlDebugFormationWork *a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 a5);
+s32 btlFormationGetCameraData(btlDebugFormationWork *a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 a5);
 void btlWorkBuildTable(btlFormationSetup *a0, gfw::PointerList<> *a1);
-s64 btlWorkSwitchSelect(s64 a1, s64 a1_);
+s32 btlWorkSwitchSelect(s64 a1, s64 a2);
 void btlCameraShakeStart(btlCameraShake *a0, f32 a1, f32 a2);
 f32 btlWorkSelectEntry(btlCameraShake *a0, btl::Package *a1);
 }
 
 void _FormationLoadFileJob(gfdJobWork *pWork);
 void _FormationLoadDataJob(gfdJobWork *pWork);
-void _FormationLoad(btlFormationPack *pPack, void *pBFL, int size);
+void _FormationLoad(btlFormationPack *pPack, void *pBFL, s32 size);

@@ -99,14 +99,14 @@ OFFSET_ASSERT(fldCullingOcclusionBox, marginZ, 72);
 typedef struct fldCullingScene_tag
 {
     s64 header; ///< 0x0
-    u8 unk8[3168]; ///< 0x8
+    u64 *gridTable[396]; ///< 0x8
     s64 pSet; ///< 0xC68
     u8 unkc70[27648]; ///< 0xC70
     s64 pBgMng; ///< 0x7870
 } fldCullingScene;
 SIZE_ASSERT(fldCullingScene, 30840);
 OFFSET_ASSERT(fldCullingScene, header, 0);
-OFFSET_ASSERT(fldCullingScene, unk8, 8);
+OFFSET_ASSERT(fldCullingScene, gridTable, 8);
 OFFSET_ASSERT(fldCullingScene, pSet, 3176);
 OFFSET_ASSERT(fldCullingScene, unkc70, 3184);
 OFFSET_ASSERT(fldCullingScene, pBgMng, 30832);
@@ -154,7 +154,7 @@ void fldCullingSetFlag(void);
 char getProjOBB(collisOBB_t *pDst, collisOBB_t *pSrc, _VmathVector3 *pLightVec, fldCullingLightPlane *a3);
 void fldCullingNop(void);
 void objectHierarchyCulling(fldMaskData_t *pMask, fldMaskObject_t *pMaskObj, _VmathVector3 *pEye, _VmathVector3 *pLightVec, _VmathVector3 *pFootPos, char checkEnable, char shadowEnable);
-s64 fldCullingBoxOcclusionTest(fldCullingOcclusionBox *a0, f32 a1, f32 a2);
+s32 fldCullingBoxOcclusionTest(fldCullingOcclusionBox *a0, f32 a1, f32 a2);
 s64 fldCullingResrcSetPaused(appResrcUnit *a0, u64 a1);
 #ifdef __cplusplus
 }

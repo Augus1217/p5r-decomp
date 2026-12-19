@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/bullet/bltConvexConcaveCollisionAlgorithm.h"
+#include "app/bullet/bltConvexConcaveCollisionAlgorithm_types.h"
 
 class BroadphaseAabbTester
 {
@@ -22,7 +22,7 @@ public:
     public:
         // layout unknown: no IDB struct
         ~ICollide();
-        static s64 Process(btDbvtNode const*a0, float a1);
+        static s64 Process(btDbvtNode const*a0, f32 a1);
         static s64 Descent(btDbvtNode const*a0);
         static s64 AllLeaves(btDbvtNode const*a0);
         static void Process(btDbvtNode const*a0, btDbvtNode const*a1);
@@ -38,11 +38,11 @@ public:
     btDbvt();
     s64 remove(btDbvtNode *a0);
     s64 clear();
-    s64 optimizeIncremental(int passes);
-    u64 *insert(needleGpuBufferSlice *a0, long a1);
+    s64 optimizeIncremental(s32 passes);
+    u64 *insert(needleGpuBufferSlice *a0, s64 a1);
     s64 update(needleLoadRequest *a0, needleGpuBufferSlice *a1, needleGpuBufferSlice *a2);
-    s64 update(long leaf, float *volume, float *velocity, float margin);
-    s64 remove(long leaf);
+    s32 update(s64 leaf, f32 *volume, f32 *velocity, f32 margin);
+    s64 remove(s64 leaf);
 };
 SIZE_ASSERT(btDbvt, 64);
 OFFSET_ASSERT(btDbvt, m_root, 0);

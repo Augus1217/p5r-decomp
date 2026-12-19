@@ -125,7 +125,8 @@ typedef struct cmmMinigameHud_tag
     u8 unk14[12]; ///< 0x14
     s32 count; ///< 0x20
     s32 limit; ///< 0x24
-    u8 unk28[36]; ///< 0x28
+    u8 unk28[4]; ///< 0x28
+    s32 valueList[8]; ///< 0x2C
     s32 blinkTimer; ///< 0x4C
     s64 pSprWork; ///< 0x50
     u8 unk58[4]; ///< 0x58
@@ -139,6 +140,7 @@ OFFSET_ASSERT(cmmMinigameHud, unk14, 20);
 OFFSET_ASSERT(cmmMinigameHud, count, 32);
 OFFSET_ASSERT(cmmMinigameHud, limit, 36);
 OFFSET_ASSERT(cmmMinigameHud, unk28, 40);
+OFFSET_ASSERT(cmmMinigameHud, valueList, 44);
 OFFSET_ASSERT(cmmMinigameHud, blinkTimer, 76);
 OFFSET_ASSERT(cmmMinigameHud, pSprWork, 80);
 OFFSET_ASSERT(cmmMinigameHud, unk58, 88);
@@ -149,7 +151,8 @@ typedef struct fclBilliardsTechRankWork_tag
 {
     u8 unk0[4]; ///< 0x0
     f32 unk4; ///< 0x4
-    u8 unk8[184]; ///< 0x8
+    u8 unk8[48]; ///< 0x8
+    u8 rateTable[136]; ///< 0x38
     f32 scale; ///< 0xC0
     f32 prevPos; ///< 0xC4
     f32 curPos; ///< 0xC8
@@ -197,6 +200,7 @@ SIZE_ASSERT(fclBilliardsTechRankWork, 336);
 OFFSET_ASSERT(fclBilliardsTechRankWork, unk0, 0);
 OFFSET_ASSERT(fclBilliardsTechRankWork, unk4, 4);
 OFFSET_ASSERT(fclBilliardsTechRankWork, unk8, 8);
+OFFSET_ASSERT(fclBilliardsTechRankWork, rateTable, 56);
 OFFSET_ASSERT(fclBilliardsTechRankWork, scale, 192);
 OFFSET_ASSERT(fclBilliardsTechRankWork, prevPos, 196);
 OFFSET_ASSERT(fclBilliardsTechRankWork, curPos, 200);
@@ -430,13 +434,21 @@ typedef struct sprAllocator_tag
 SIZE_ASSERT(sprAllocator, 8);
 OFFSET_ASSERT(sprAllocator, pSlot, 0);
 
+/// Size 0x8.
+typedef struct sprCrossWordHandlePtr_tag
+{
+    s64 pCell; ///< 0x0
+} sprCrossWordHandlePtr;
+SIZE_ASSERT(sprCrossWordHandlePtr, 8);
+OFFSET_ASSERT(sprCrossWordHandlePtr, pCell, 0);
+
 /// Size 0x3F8.
 typedef struct sprCrossWordSetup_tag
 {
     s64 pVtbl; ///< 0x0
     sprAllocator *pAllocator; ///< 0x8
     s64 pRefObj; ///< 0x10
-    u8 unk18[960]; ///< 0x18
+    fldInputHandle *inputHandles[120]; ///< 0x18
     sprKeyHelpDelete *pHelpDelete; ///< 0x3D8
     sprKeyHelpReset *pHelpReset; ///< 0x3E0
     sprKeyHelpCancel *pHelpCancel; ///< 0x3E8
@@ -446,7 +458,7 @@ SIZE_ASSERT(sprCrossWordSetup, 1016);
 OFFSET_ASSERT(sprCrossWordSetup, pVtbl, 0);
 OFFSET_ASSERT(sprCrossWordSetup, pAllocator, 8);
 OFFSET_ASSERT(sprCrossWordSetup, pRefObj, 16);
-OFFSET_ASSERT(sprCrossWordSetup, unk18, 24);
+OFFSET_ASSERT(sprCrossWordSetup, inputHandles, 24);
 OFFSET_ASSERT(sprCrossWordSetup, pHelpDelete, 984);
 OFFSET_ASSERT(sprCrossWordSetup, pHelpReset, 992);
 OFFSET_ASSERT(sprCrossWordSetup, pHelpCancel, 1000);
@@ -728,7 +740,8 @@ typedef struct sprObject_tag
     s64 pOps; ///< 0x0
     u8 unk8[8]; ///< 0x8
     s64 pRefCount; ///< 0x10
-    u8 unk18[800]; ///< 0x18
+    sprCrossWordHandlePtr pHandle; ///< 0x18
+    u8 unk20[792]; ///< 0x20
     sprRefObject *pRef; ///< 0x338
     sprObjectStateSlot *pStateSlot; ///< 0x340
     sprObjectFlagSlot *pFlagSlot; ///< 0x348
@@ -758,7 +771,8 @@ SIZE_ASSERT(sprObject, 1016);
 OFFSET_ASSERT(sprObject, pOps, 0);
 OFFSET_ASSERT(sprObject, unk8, 8);
 OFFSET_ASSERT(sprObject, pRefCount, 16);
-OFFSET_ASSERT(sprObject, unk18, 24);
+OFFSET_ASSERT(sprObject, pHandle, 24);
+OFFSET_ASSERT(sprObject, unk20, 32);
 OFFSET_ASSERT(sprObject, pRef, 824);
 OFFSET_ASSERT(sprObject, pStateSlot, 832);
 OFFSET_ASSERT(sprObject, pFlagSlot, 840);
@@ -798,23 +812,23 @@ OFFSET_ASSERT(sprRefObject, refCount, 16);
 extern "C" {
 #endif
 void royalBilliardsInit(void);
-s64 fclBilliardsResultIsEnded(void);
+s32 fclBilliardsResultIsEnded(void);
 void royalBilliardsUpdate(void);
-s64 fclBilliardsMainIsEnded(void);
+s32 fclBilliardsMainIsEnded(void);
 s64 royalBilliardsEnd(void);
 u32 *fclTecRankInitInput(fclListPanel *a0);
 s64 fclBilliardsTechRankUpdate(gfdTask *a0);
 void fclTecRankStart(char a0);
-s64 fclTecRankCheckEnd(void);
+s32 fclTecRankCheckEnd(void);
 void fclBilliardsTechRankAnimUpdate(fclBilliardsTechRankWork *a0);
 s64 fldMenuHeaderDraw(s64 a0, fldMenuHeader *a1);
 void fldMenuButtonDraw(fldMenuButton *a0);
 f32 fldMenuButtonSlotDraw(cmmButtonDraw *a0);
 f32 cmmDrawButtonSprite(cmmButtonDraw *a0);
-s64 cmmCommandButtonStart(s64 a1, s64 a1_, s64 a3, s64 a4);
-s64 cmmMinigameUpdate(gfdTask *a1, f32 a1_);
+s64 cmmCommandButtonStart(s64 a1, s64 a2, s64 a3, s64 a4);
+s64 cmmMinigameUpdate(gfdTask *a1, f32 a2);
 s64 cmmMinigameTaskFree(gfdTask *a0);
-s64 cmmCommandButtonGetResult(void);
+s32 cmmCommandButtonGetResult(void);
 void cmmMinigameHudDraw(s64 a0, cmmMinigameHud *a1);
 u32 *fldRefCountedArrayRelease(u32 **a1);
 u32 *subCrossWordArgSetup(sprCrossWordSetup *a0);

@@ -131,15 +131,19 @@ OFFSET_ASSERT(datAnalyze, testedBits, 2260);
 typedef struct datGlobalCalendarBlob_tag
 {
     s16 calYear; ///< 0x0
-    u8 unk2[2]; ///< 0x2
+    u8 time[1]; ///< 0x2
+    u8 nextTimeFlag[1]; ///< 0x3
     s16 calDay; ///< 0x4
-    u8 unk6[2]; ///< 0x6
+    u8 nextTime[1]; ///< 0x6
+    u8 unk7[1]; ///< 0x7
 } datGlobalCalendarBlob;
 SIZE_ASSERT(datGlobalCalendarBlob, 8);
 OFFSET_ASSERT(datGlobalCalendarBlob, calYear, 0);
-OFFSET_ASSERT(datGlobalCalendarBlob, unk2, 2);
+OFFSET_ASSERT(datGlobalCalendarBlob, time, 2);
+OFFSET_ASSERT(datGlobalCalendarBlob, nextTimeFlag, 3);
 OFFSET_ASSERT(datGlobalCalendarBlob, calDay, 4);
-OFFSET_ASSERT(datGlobalCalendarBlob, unk6, 6);
+OFFSET_ASSERT(datGlobalCalendarBlob, nextTime, 6);
+OFFSET_ASSERT(datGlobalCalendarBlob, unk7, 7);
 
 /// Size 0x80.
 typedef struct datGlobalChallengeRecord_tag
@@ -370,9 +374,10 @@ OFFSET_ASSERT(datGlobalHeroNamePart, nameChrT, 19);
 /// Size 0x190.
 typedef struct datGlobalNameBlock_tag
 {
-    u8 unk0[155]; ///< 0x0
+    u8 unk0[104]; ///< 0x0
+    char nameText[51]; ///< 0x68
     u8 initFlag; ///< 0x9B
-    u8 unk9c[51]; ///< 0x9C
+    char readingText[51]; ///< 0x9C
     u8 readyFlag; ///< 0xCF
     u8 unkd0[184]; ///< 0xD0
     u8 langId; ///< 0x188
@@ -381,8 +386,9 @@ typedef struct datGlobalNameBlock_tag
 } datGlobalNameBlock;
 SIZE_ASSERT(datGlobalNameBlock, 400);
 OFFSET_ASSERT(datGlobalNameBlock, unk0, 0);
+OFFSET_ASSERT(datGlobalNameBlock, nameText, 104);
 OFFSET_ASSERT(datGlobalNameBlock, initFlag, 155);
-OFFSET_ASSERT(datGlobalNameBlock, unk9c, 156);
+OFFSET_ASSERT(datGlobalNameBlock, readingText, 156);
 OFFSET_ASSERT(datGlobalNameBlock, readyFlag, 207);
 OFFSET_ASSERT(datGlobalNameBlock, unkd0, 208);
 OFFSET_ASSERT(datGlobalNameBlock, langId, 392);
@@ -406,9 +412,9 @@ typedef struct datGlobalName_tag
 {
     u8 unk0[103]; ///< 0x0
     u8 pendingFlag; ///< 0x67
-    u8 unk68[51]; ///< 0x68
+    char nameFirst[51]; ///< 0x68
     u8 dirtyFlag; ///< 0x9B
-    u8 unk9c[51]; ///< 0x9C
+    char nameSecond[51]; ///< 0x9C
     u8 readyFlag; ///< 0xCF
     u8 unkd0[8]; ///< 0xD0
     s64 unkd8; ///< 0xD8
@@ -425,7 +431,7 @@ typedef struct datGlobalName_tag
     f32 unk130; ///< 0x130
     f32 unk134; ///< 0x134
     s32 unk138; ///< 0x138
-    u8 unk13c[60]; ///< 0x13C
+    char convSrcBuf[60]; ///< 0x13C
     s32 unk178; ///< 0x178
     u8 unk17c[4]; ///< 0x17C
     f32 unk180; ///< 0x180
@@ -438,9 +444,9 @@ typedef struct datGlobalName_tag
 SIZE_ASSERT(datGlobalName, 400);
 OFFSET_ASSERT(datGlobalName, unk0, 0);
 OFFSET_ASSERT(datGlobalName, pendingFlag, 103);
-OFFSET_ASSERT(datGlobalName, unk68, 104);
+OFFSET_ASSERT(datGlobalName, nameFirst, 104);
 OFFSET_ASSERT(datGlobalName, dirtyFlag, 155);
-OFFSET_ASSERT(datGlobalName, unk9c, 156);
+OFFSET_ASSERT(datGlobalName, nameSecond, 156);
 OFFSET_ASSERT(datGlobalName, readyFlag, 207);
 OFFSET_ASSERT(datGlobalName, unkd0, 208);
 OFFSET_ASSERT(datGlobalName, unkd8, 216);
@@ -457,7 +463,7 @@ OFFSET_ASSERT(datGlobalName, unk12c, 300);
 OFFSET_ASSERT(datGlobalName, unk130, 304);
 OFFSET_ASSERT(datGlobalName, unk134, 308);
 OFFSET_ASSERT(datGlobalName, unk138, 312);
-OFFSET_ASSERT(datGlobalName, unk13c, 316);
+OFFSET_ASSERT(datGlobalName, convSrcBuf, 316);
 OFFSET_ASSERT(datGlobalName, unk178, 376);
 OFFSET_ASSERT(datGlobalName, unk17c, 380);
 OFFSET_ASSERT(datGlobalName, unk180, 384);
@@ -480,7 +486,8 @@ typedef struct datGlobalPartyRecord_tag
     s16 memberExp; ///< 0xE
     s16 memberFlags; ///< 0x10
     s16 memberSlot; ///< 0x12
-    u8 unk14[4]; ///< 0x14
+    u16 memberStat; ///< 0x14
+    u8 unk16[2]; ///< 0x16
 } datGlobalPartyRecord;
 SIZE_ASSERT(datGlobalPartyRecord, 24);
 OFFSET_ASSERT(datGlobalPartyRecord, memberNum, 0);
@@ -493,7 +500,8 @@ OFFSET_ASSERT(datGlobalPartyRecord, memberMaxSp, 12);
 OFFSET_ASSERT(datGlobalPartyRecord, memberExp, 14);
 OFFSET_ASSERT(datGlobalPartyRecord, memberFlags, 16);
 OFFSET_ASSERT(datGlobalPartyRecord, memberSlot, 18);
-OFFSET_ASSERT(datGlobalPartyRecord, unk14, 20);
+OFFSET_ASSERT(datGlobalPartyRecord, memberStat, 20);
+OFFSET_ASSERT(datGlobalPartyRecord, unk16, 22);
 
 /// Size 0x10.
 typedef struct datGlobalPcParam_tag
@@ -503,7 +511,8 @@ typedef struct datGlobalPcParam_tag
     s16 maxVal; ///< 0x4
     s16 stepVal; ///< 0x6
     s16 limitVal; ///< 0x8
-    u8 unka[6]; ///< 0xA
+    u16 baseVal; ///< 0xA
+    u8 unkc[4]; ///< 0xC
 } datGlobalPcParam;
 SIZE_ASSERT(datGlobalPcParam, 16);
 OFFSET_ASSERT(datGlobalPcParam, defVal, 0);
@@ -511,7 +520,8 @@ OFFSET_ASSERT(datGlobalPcParam, minVal, 2);
 OFFSET_ASSERT(datGlobalPcParam, maxVal, 4);
 OFFSET_ASSERT(datGlobalPcParam, stepVal, 6);
 OFFSET_ASSERT(datGlobalPcParam, limitVal, 8);
-OFFSET_ASSERT(datGlobalPcParam, unka, 10);
+OFFSET_ASSERT(datGlobalPcParam, baseVal, 10);
+OFFSET_ASSERT(datGlobalPcParam, unkc, 12);
 
 /// Size 0x48.
 typedef struct datGlobalPlayerBuffer_tag
@@ -522,6 +532,16 @@ typedef struct datGlobalPlayerBuffer_tag
 SIZE_ASSERT(datGlobalPlayerBuffer, 72);
 OFFSET_ASSERT(datGlobalPlayerBuffer, unk0, 0);
 OFFSET_ASSERT(datGlobalPlayerBuffer, savedId, 70);
+
+/// Size 0x8.
+typedef struct datGlobalPlayerTail_tag
+{
+    s16 tailFlags; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+} datGlobalPlayerTail;
+SIZE_ASSERT(datGlobalPlayerTail, 8);
+OFFSET_ASSERT(datGlobalPlayerTail, tailFlags, 0);
+OFFSET_ASSERT(datGlobalPlayerTail, unk2, 2);
 
 /// Size 0xD0.
 typedef struct datGlobalRecordCopy_tag
@@ -552,16 +572,18 @@ OFFSET_ASSERT(datGlobalRecord, unkc8, 200);
 /// Size 0xC8.
 typedef struct datGlobalSaveRecord_tag
 {
-    u8 unk0[198]; ///< 0x0
+    u8 unk0[56]; ///< 0x0
+    char saveDataBuf[142]; ///< 0x38
     u8 langId; ///< 0xC6
     u8 regionId; ///< 0xC7
 } datGlobalSaveRecord;
 SIZE_ASSERT(datGlobalSaveRecord, 200);
 OFFSET_ASSERT(datGlobalSaveRecord, unk0, 0);
+OFFSET_ASSERT(datGlobalSaveRecord, saveDataBuf, 56);
 OFFSET_ASSERT(datGlobalSaveRecord, langId, 198);
 OFFSET_ASSERT(datGlobalSaveRecord, regionId, 199);
 
-/// Size 0x70.
+/// Size 0x88.
 typedef struct datGlobalTrophyRecord_tag
 {
     u8 kind; ///< 0x0
@@ -569,25 +591,45 @@ typedef struct datGlobalTrophyRecord_tag
     u8 state; ///< 0x2
     u8 rank; ///< 0x3
     u8 level; ///< 0x4
-    u8 unk5[101]; ///< 0x5
+    u8 titleBuf[100]; ///< 0x5
+    u8 unk69[1]; ///< 0x69
     s16 score; ///< 0x6A
     u8 progress; ///< 0x6C
     u8 achieved; ///< 0x6D
     u8 hidden; ///< 0x6E
     u8 shown; ///< 0x6F
+    u8 unk70[4]; ///< 0x70
+    u8 field_74; ///< 0x74
+    u8 field_75; ///< 0x75
+    u8 unk76[4]; ///< 0x76
+    u8 field_7a; ///< 0x7A
+    u8 unk7b[1]; ///< 0x7B
+    s16 field_7c; ///< 0x7C
+    u8 unk7e[2]; ///< 0x7E
+    u64 field_80; ///< 0x80
 } datGlobalTrophyRecord;
-SIZE_ASSERT(datGlobalTrophyRecord, 112);
+SIZE_ASSERT(datGlobalTrophyRecord, 136);
 OFFSET_ASSERT(datGlobalTrophyRecord, kind, 0);
 OFFSET_ASSERT(datGlobalTrophyRecord, unk1, 1);
 OFFSET_ASSERT(datGlobalTrophyRecord, state, 2);
 OFFSET_ASSERT(datGlobalTrophyRecord, rank, 3);
 OFFSET_ASSERT(datGlobalTrophyRecord, level, 4);
-OFFSET_ASSERT(datGlobalTrophyRecord, unk5, 5);
+OFFSET_ASSERT(datGlobalTrophyRecord, titleBuf, 5);
+OFFSET_ASSERT(datGlobalTrophyRecord, unk69, 105);
 OFFSET_ASSERT(datGlobalTrophyRecord, score, 106);
 OFFSET_ASSERT(datGlobalTrophyRecord, progress, 108);
 OFFSET_ASSERT(datGlobalTrophyRecord, achieved, 109);
 OFFSET_ASSERT(datGlobalTrophyRecord, hidden, 110);
 OFFSET_ASSERT(datGlobalTrophyRecord, shown, 111);
+OFFSET_ASSERT(datGlobalTrophyRecord, unk70, 112);
+OFFSET_ASSERT(datGlobalTrophyRecord, field_74, 116);
+OFFSET_ASSERT(datGlobalTrophyRecord, field_75, 117);
+OFFSET_ASSERT(datGlobalTrophyRecord, unk76, 118);
+OFFSET_ASSERT(datGlobalTrophyRecord, field_7a, 122);
+OFFSET_ASSERT(datGlobalTrophyRecord, unk7b, 123);
+OFFSET_ASSERT(datGlobalTrophyRecord, field_7c, 124);
+OFFSET_ASSERT(datGlobalTrophyRecord, unk7e, 126);
+OFFSET_ASSERT(datGlobalTrophyRecord, field_80, 128);
 
 /// Size 0x10.
 struct datGlobal_8812F0_ret_t
@@ -605,13 +647,13 @@ OFFSET_ASSERT(datGlobal_8812F0_ret_t, slotList, 12);
 /// Size 0x20.
 struct datGlobal_882400_ret_t
 {
-    u8 unk0[8]; ///< 0x0
+    s64 sessionId; ///< 0x0
     s64 pNewsHead; ///< 0x8
     s64 pNewsNext; ///< 0x10
     s64 pNewsData; ///< 0x18
 };
 SIZE_ASSERT(datGlobal_882400_ret_t, 32);
-OFFSET_ASSERT(datGlobal_882400_ret_t, unk0, 0);
+OFFSET_ASSERT(datGlobal_882400_ret_t, sessionId, 0);
 OFFSET_ASSERT(datGlobal_882400_ret_t, pNewsHead, 8);
 OFFSET_ASSERT(datGlobal_882400_ret_t, pNewsNext, 16);
 OFFSET_ASSERT(datGlobal_882400_ret_t, pNewsData, 24);
@@ -772,18 +814,22 @@ OFFSET_ASSERT(fldStamp, unk64, 100);
 typedef struct scrTrophy_tag
 {
     s8 kind; ///< 0x0
-    u8 unk1[127]; ///< 0x1
+    u8 unk1[105]; ///< 0x1
+    datGlobalPlayerTail playerTail; ///< 0x6A
+    u8 unk72[14]; ///< 0x72
     u64 request; ///< 0x80
 } scrTrophy;
 SIZE_ASSERT(scrTrophy, 136);
 OFFSET_ASSERT(scrTrophy, kind, 0);
 OFFSET_ASSERT(scrTrophy, unk1, 1);
+OFFSET_ASSERT(scrTrophy, playerTail, 106);
+OFFSET_ASSERT(scrTrophy, unk72, 114);
 OFFSET_ASSERT(scrTrophy, request, 128);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 datGlobalRecordCopy(s64 a1, s64 a1_);
+s64 datGlobalRecordCopy(s64 a1, s64 a2);
 void datGlobalRecordInit(datGlobalRecord *a0, u8 *a1);
 void datGlobalRecordFromName(datGlobalRecordCopy_t *a0, datGlobalNameSrc *a1);
 void datGlobalNameLoad(datGlobalNameBlock *a0, datGlobalSaveRecord *a1);
@@ -799,11 +845,11 @@ datAnalyze *datGetAnalyze(void);
 u32 datGetMoney(void);
 void datSetMoney(u32 money);
 u32 datAddMoney(s32 add);
-s64 datPersonaBookGetFlag(s64 a1);
+s32 datPersonaBookGetFlag(s64 a1);
 void datRegistPersonaBook(datPersonaWork *pWork);
 void datClearPersonaBook(void);
 datPersonaWork *datGetPersonaBook(u16 id);
-s64 datGlobalIsLangCompatible(s64 a1);
+s32 datGlobalIsLangCompatible(s64 a1);
 const char *datGlobalGetLastName(void);
 s64 datGlobalGetFirstName(void);
 s64 datGlobalGetSecondName(void);
@@ -812,13 +858,13 @@ s64 datGlobalGetSaveSecondName(void);
 void datSetHeroName(datGlobalHeroNamePart *pFirst, datGlobalHeroNamePart *pLast, const char *pName);
 s64 datGlobalGetHeroNamePtr(void);
 s64 datGlobalGetHeroNameText(void);
-s64 datGlobalSetNameEntry(s64 a1, s64 a1_);
+s64 datGlobalSetNameEntry(s64 a1, s64 a2);
 s64 datGlobalBackup(void);
 s64 datGlobalRestore(s64 a1);
-s64 datGlobalIsSlotFlagClear(void);
-s64 datGlobalGetLangId(void);
-s64 datGlobalIsSlotFlagClear2(void);
-s64 datGlobalGetSlotLangId(void);
+s32 datGlobalIsSlotFlagClear(void);
+s32 datGlobalGetLangId(void);
+s32 datGlobalIsSlotFlagClear2(void);
+s32 datGlobalGetSlotLangId(void);
 cmpQuestWork *datGlobalGetQuestWork(void);
 fclPublicShopStock *datGlobalGetPublicShopStock(void);
 fclPublicShopBuy *datGlobalGetPublicShopBuy(void);
@@ -829,16 +875,16 @@ fldStamp *datGlobalGetStamp(void);
 scrTrophy *datGlobalGetTrophy(void);
 s64 datGlobalGetSkillCardCopy(void);
 s64 datGlobalGetChallengeExt(void);
-s64 datGlobalGetPlayTime(void);
+s32 datGlobalGetPlayTime(void);
 void datGlobalSetPlayTime(s64 a0);
 s32 datGlobalGetUnitFirstWord(datUnit *a0);
-void datGlobalSetUnitFirstWord(datUnit *a1, s16 a1_);
+void datGlobalSetUnitFirstWord(datUnit *a1, s16 a2);
 s32 datGlobalGetUnitSecondWord(datUnit *a0);
-void datGlobalSetUnitSecondWord(datUnit *a1, s16 a1_);
-s64 datGlobalGetMiscWord(void);
+void datGlobalSetUnitSecondWord(datUnit *a1, s16 a2);
+s32 datGlobalGetMiscWord(void);
 void datGlobalSetMiscWord(s64 a0);
 void datGlobalSetMiscDwordFirst(s64 a0);
-s64 datGlobalGetMiscDwordSecond(void);
+s32 datGlobalGetMiscDwordSecond(void);
 void datGlobalSetMiscDwordSecond(s64 a0);
 s64 datGlobalClearMiscSaveData(void);
 s64 datGlobalGetNetAction(void);
@@ -861,7 +907,7 @@ datGlobal_882400_ret_t *datGlobalGetNetNewsPaper(void);
 fclArbeitWork *datGetArbeit(void);
 bool datGlobalGetNpcBit(s32 id);
 void datGlobalSetNpcBit(s32 id, bool on);
-s64 datGlobalGetNpcQuest(s32 index);
+s32 datGlobalGetNpcQuest(s32 index);
 void datGlobalNpcQuestStart(s32 id);
 void datGlobalNpcQuestEnd(s32 id);
 void datClearCounterAll(void);
@@ -869,9 +915,9 @@ s64 datGlobalStorePlayer(u32 version, s16 slot, u8 *dst);
 s64 datGlobalLoadPlayer(u32 a0, s16 a1, datGlobalPlayerBuffer *a2);
 u16 *datGlobalStoreParty(u32 version, s16 slot, datGlobalPartyRecord *dst);
 u16 *datGlobalLoadParty(u32 version, s16 slot, datGlobalPartyRecord *src);
-s64 datGlobalStoreItemBag(u32 version, s16 slot, u8 *dst);
+u8 *datGlobalStoreItemBag(u32 version, s16 slot, u8 *dst);
 void datGlobalSwapItemBag(u8 *bag);
-s64 datGlobalLoadItemBag(u32 version, s16 slot, u8 *src);
+u8 *datGlobalLoadItemBag(u32 version, s16 slot, u8 *src);
 s64 datGlobalStoreItemBagPad(u32 version, s16 flags, void *pStream);
 s64 datGlobalLoadItemBagPad(u32 version, s16 flags, void *pStream);
 s64 datGlobalStoreFlag(u32 version, s16 flags, void *pStream);
@@ -885,15 +931,15 @@ s64 datGlobalStoreAnalyze(u32 version, s16 flags, void *pStream);
 void datGlobalSwapAnalyze(s64 a0);
 s64 datGlobalLoadAnalyze(u32 version, s16 flags, void *pStream);
 u16 *datGlobalStoreCalendar(u32 version, s16 flags, datGlobalCalendarBlob *pBlob);
-s64 datGlobalLoadCalendar(u32 version, s16 flags, void *pStream);
-s64 datGlobalStoreShop(u32 version, s16 flags, void *pStream);
+u8 *datGlobalLoadCalendar(u32 version, s16 flags, void *pStream);
+u8 *datGlobalStoreShop(u32 version, s16 flags, void *pStream);
 s64 datGlobalShopDataLoad(u32 version, s16 flags, s64 buf);
 s64 datGlobalCmmWorkStore(u32 version, s16 flags, s64 buf);
 u16 *datGlobalCmmWorkLoad(u32 version, s16 flags, u16 *buf);
 u16 *datGlobalPcParamStore(u32 version, s16 flags, datGlobalPcParam *buf);
 s64 datGlobalPcParamLoad(u32 version, s16 flags, s64 buf);
 s64 datGlobalHeroNameStore(u32 version, s16 flags, s64 buf);
-s64 datGlobalLoad(s64 a1, s64 a1_, s64 a3);
+s64 datGlobalLoad(u32 version, u32 index, s64 buf);
 u16 *datGlobalQuestStore(u32 version, s16 flags, u16 *buf);
 s64 datGlobalQuestLoad(u32 version, s16 flags, s64 buf);
 s16 datPCGetPcParam(s16 id, s16 type);
@@ -902,9 +948,9 @@ s16 datPCCnvPcParamLv(s16 type, s16 param);
 u32 datGlobalPcParamExpSum(s16 pcId, s32 count);
 u32 datGlobalPcParamExpSumExceptLast(s16 pcId, s32 count);
 void datPCSetPcParam(s16 id, s16 type, s16 num);
-s64 datStore_shop(s64 a1, s64 a1_, s64 a3);
-s64 datLoad_shop(s64 a1, s64 a1_, s64 a3);
-s64 datGlobalConvertLegacyShopStock(s64 a1, s64 a1_);
+s64 datStore_shop(s64 a1, s64 a2, s64 a3);
+s64 datLoad_shop(s64 a1, s64 a2, s64 a3);
+s64 datGlobalConvertLegacyShopStock(s64 a1, s64 a2);
 s64 datGlobalFclShopBuyStore(u32 version, s16 flags, s64 buf);
 s64 datGlobalFclShopBuyLoad(u32 version, s16 flags, s64 buf);
 s64 datGlobalSchedulerStore(u32 version, s16 flags, s64 buf);
@@ -922,18 +968,18 @@ s64 datGlobalFldLocalStore(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalFldLocalLoad(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalPlayTimeStore(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalPlayTimeLoad(u32 saveVersion, s16 flags, void *pBuf);
-s64 datGlobalCmmCommonStore(u32 saveVersion, s16 flags, void *pBuf);
-s64 datGlobalCmmCommonLoad(u32 saveVersion, s16 flags, void *pBuf);
+u8 *datGlobalCmmCommonStore(u32 saveVersion, s16 flags, void *pBuf);
+u8 *datGlobalCmmCommonLoad(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalNetNewsPaperStore(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalNetNewsPaperLoad(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalFclArbeitStore(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalFclArbeitLoad(u32 saveVersion, s16 flags, void *pBuf);
-s64 datGlobalScrTrophyStore(u32 saveVersion, s16 flags, void *pBuf);
+u8 *datGlobalScrTrophyStore(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalScrTrophyLoad(u32 a0, s16 a1, datGlobalTrophyRecord *a2);
 s64 datGlobalFclSkillCardStore(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalFclSkillCardLoad(u32 saveVersion, s16 flags, void *pBuf);
-s64 datStoreChallengeExt(s64 a1, s64 a1_, s64 a3);
-s64 datLoadChallengeExt(s64 a1, s64 a1_, s64 a3);
+s64 datStoreChallengeExt(s64 a1, s64 a2, s64 a3);
+s64 datLoadChallengeExt(s64 a1, s64 a2, s64 a3);
 s64 datGlobalMiscSaveStore(u32 saveVersion, s16 flags, void *pBuf);
 void datGlobalMiscSaveSwap(s64 a0);
 s64 datGlobalMiscSaveLoad(u32 a0, s16 a1, void *a2);

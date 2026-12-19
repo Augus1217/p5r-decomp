@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/system/font/itfMesManager.h"
 
 /// Size 0x448.
 typedef struct itfEffect_tag
@@ -33,7 +34,8 @@ typedef struct itfEffect_tag
     u8 weightE; ///< 0x11C
     u8 weightF; ///< 0x11D
     u8 weightG; ///< 0x11E
-    u8 unk11f[81]; ///< 0x11F
+    u8 unk11f[1]; ///< 0x11F
+    u8 trackList[80]; ///< 0x120
     f32 alpha; ///< 0x170
     u8 unk174[24]; ///< 0x174
     f32 curScale; ///< 0x18C
@@ -48,7 +50,8 @@ typedef struct itfEffect_tag
     f32 blendRate; ///< 0x1C4
     u8 unk1c8[24]; ///< 0x1C8
     f32 blendTarget; ///< 0x1E0
-    u8 unk1e4[112]; ///< 0x1E4
+    u8 unk1e4[56]; ///< 0x1E4
+    u8 curveData[56]; ///< 0x21C
     u8 weightSum; ///< 0x254
     u8 flagA; ///< 0x255
     u8 flagB; ///< 0x256
@@ -56,7 +59,8 @@ typedef struct itfEffect_tag
     u8 flagD; ///< 0x258
     u8 flagE; ///< 0x259
     u8 flagF; ///< 0x25A
-    u8 unk25b[53]; ///< 0x25B
+    u8 unk25b[29]; ///< 0x25B
+    s16 trackFlags[12]; ///< 0x278
     f32 prevPosX; ///< 0x290
     f32 prevPosY; ///< 0x294
     f32 prevPosZ; ///< 0x298
@@ -74,7 +78,8 @@ typedef struct itfEffect_tag
     f32 dstRotY; ///< 0x2DC
     f32 dstZ; ///< 0x2E0
     f32 dstRotZ; ///< 0x2E4
-    u8 unk2e8[48]; ///< 0x2E8
+    u8 unk2e8[24]; ///< 0x2E8
+    u8 easeParams[24]; ///< 0x300
     f32 angleX; ///< 0x318
     f32 angleY; ///< 0x31C
     f32 angleZ; ///< 0x320
@@ -152,6 +157,7 @@ OFFSET_ASSERT(itfEffect, weightE, 284);
 OFFSET_ASSERT(itfEffect, weightF, 285);
 OFFSET_ASSERT(itfEffect, weightG, 286);
 OFFSET_ASSERT(itfEffect, unk11f, 287);
+OFFSET_ASSERT(itfEffect, trackList, 288);
 OFFSET_ASSERT(itfEffect, alpha, 368);
 OFFSET_ASSERT(itfEffect, unk174, 372);
 OFFSET_ASSERT(itfEffect, curScale, 396);
@@ -167,6 +173,7 @@ OFFSET_ASSERT(itfEffect, blendRate, 452);
 OFFSET_ASSERT(itfEffect, unk1c8, 456);
 OFFSET_ASSERT(itfEffect, blendTarget, 480);
 OFFSET_ASSERT(itfEffect, unk1e4, 484);
+OFFSET_ASSERT(itfEffect, curveData, 540);
 OFFSET_ASSERT(itfEffect, weightSum, 596);
 OFFSET_ASSERT(itfEffect, flagA, 597);
 OFFSET_ASSERT(itfEffect, flagB, 598);
@@ -175,6 +182,7 @@ OFFSET_ASSERT(itfEffect, flagD, 600);
 OFFSET_ASSERT(itfEffect, flagE, 601);
 OFFSET_ASSERT(itfEffect, flagF, 602);
 OFFSET_ASSERT(itfEffect, unk25b, 603);
+OFFSET_ASSERT(itfEffect, trackFlags, 632);
 OFFSET_ASSERT(itfEffect, prevPosX, 656);
 OFFSET_ASSERT(itfEffect, prevPosY, 660);
 OFFSET_ASSERT(itfEffect, prevPosZ, 664);
@@ -193,6 +201,7 @@ OFFSET_ASSERT(itfEffect, dstRotY, 732);
 OFFSET_ASSERT(itfEffect, dstZ, 736);
 OFFSET_ASSERT(itfEffect, dstRotZ, 740);
 OFFSET_ASSERT(itfEffect, unk2e8, 744);
+OFFSET_ASSERT(itfEffect, easeParams, 768);
 OFFSET_ASSERT(itfEffect, angleX, 792);
 OFFSET_ASSERT(itfEffect, angleY, 796);
 OFFSET_ASSERT(itfEffect, angleZ, 800);
@@ -266,7 +275,9 @@ typedef struct itfGreeting_tag
     s16 drawType; ///< 0xB6
     u8 unkb8[28]; ///< 0xB8
     f32 fillRatio; ///< 0xD4
-    u8 unkd8[120]; ///< 0xD8
+    u8 unkd8[16]; ///< 0xD8
+    f32 fillMax; ///< 0xE8
+    u8 unkec[100]; ///< 0xEC
     u8 isShown; ///< 0x150
     u8 unk151[15]; ///< 0x151
     f32 scaleXFirst; ///< 0x160
@@ -296,6 +307,8 @@ OFFSET_ASSERT(itfGreeting, drawType, 182);
 OFFSET_ASSERT(itfGreeting, unkb8, 184);
 OFFSET_ASSERT(itfGreeting, fillRatio, 212);
 OFFSET_ASSERT(itfGreeting, unkd8, 216);
+OFFSET_ASSERT(itfGreeting, fillMax, 232);
+OFFSET_ASSERT(itfGreeting, unkec, 236);
 OFFSET_ASSERT(itfGreeting, isShown, 336);
 OFFSET_ASSERT(itfGreeting, unk151, 337);
 OFFSET_ASSERT(itfGreeting, scaleXFirst, 352);
@@ -361,7 +374,10 @@ typedef struct itfMesWindowWork_tag
     f32 scroll; ///< 0x90
     f32 scrollTarget; ///< 0x94
     s32 cursor; ///< 0x98
-    u8 unk9c[960]; ///< 0x9C
+    u8 unk9c[36]; ///< 0x9C
+    f32 alpha; ///< 0xC0
+    u8 unkc4[440]; ///< 0xC4
+    u8 animEntries[480]; ///< 0x27C
     f32 rectX; ///< 0x45C
     f32 rectY; ///< 0x460
     f32 rectW; ///< 0x464
@@ -409,6 +425,9 @@ OFFSET_ASSERT(itfMesWindowWork, scroll, 144);
 OFFSET_ASSERT(itfMesWindowWork, scrollTarget, 148);
 OFFSET_ASSERT(itfMesWindowWork, cursor, 152);
 OFFSET_ASSERT(itfMesWindowWork, unk9c, 156);
+OFFSET_ASSERT(itfMesWindowWork, alpha, 192);
+OFFSET_ASSERT(itfMesWindowWork, unkc4, 196);
+OFFSET_ASSERT(itfMesWindowWork, animEntries, 636);
 OFFSET_ASSERT(itfMesWindowWork, rectX, 1116);
 OFFSET_ASSERT(itfMesWindowWork, rectY, 1120);
 OFFSET_ASSERT(itfMesWindowWork, rectW, 1124);
@@ -541,7 +560,8 @@ typedef struct itfMsgProcWin_tag
     f32 cornerYE; ///< 0x184
     f32 cornerYF; ///< 0x188
     f32 cornerYG; ///< 0x18C
-    u8 unk190[308]; ///< 0x190
+    u8 unk190[28]; ///< 0x190
+    f32 alphas[70]; ///< 0x1AC
     f32 unk2c4; ///< 0x2C4
     f32 unk2c8; ///< 0x2C8
     f32 unk2cc; ///< 0x2CC
@@ -596,6 +616,7 @@ OFFSET_ASSERT(itfMsgProcWin, cornerYE, 388);
 OFFSET_ASSERT(itfMsgProcWin, cornerYF, 392);
 OFFSET_ASSERT(itfMsgProcWin, cornerYG, 396);
 OFFSET_ASSERT(itfMsgProcWin, unk190, 400);
+OFFSET_ASSERT(itfMsgProcWin, alphas, 428);
 OFFSET_ASSERT(itfMsgProcWin, unk2c4, 708);
 OFFSET_ASSERT(itfMsgProcWin, unk2c8, 712);
 OFFSET_ASSERT(itfMsgProcWin, unk2cc, 716);
@@ -716,16 +737,23 @@ typedef struct itfMsgWindowSimpleWork_tag
     f32 angle; ///< 0x20
     f32 originX; ///< 0x24
     f32 originY; ///< 0x28
-    u8 unk2c[144]; ///< 0x2C
+    u8 unk2c[136]; ///< 0x2C
+    s16 flags; ///< 0xB4
+    u8 unkb6[2]; ///< 0xB6
+    f32 fadeCur; ///< 0xB8
     f32 fadeTime; ///< 0xBC
-    u8 unkc0[4]; ///< 0xC0
+    f32 timerCur; ///< 0xC0
     f32 timerTarget; ///< 0xC4
     f32 valCur; ///< 0xC8
     f32 valRate; ///< 0xCC
     f32 valTarget; ///< 0xD0
     f32 valBlend; ///< 0xD4
     u8 doneFirst; ///< 0xD8
-    u8 unkd9[19]; ///< 0xD9
+    u8 unkd9[3]; ///< 0xD9
+    f32 calcVal; ///< 0xDC
+    u8 unke0[4]; ///< 0xE0
+    f32 calcTarget; ///< 0xE4
+    f32 sinScale; ///< 0xE8
     f32 progA; ///< 0xEC
     u8 doneA; ///< 0xF0
     u8 unkf1[3]; ///< 0xF1
@@ -769,7 +797,9 @@ typedef struct itfMsgWindowSimpleWork_tag
     f32 calcTargetF; ///< 0x174
     f32 blendF; ///< 0x178
     f32 progG; ///< 0x17C
-    u8 unk180[52]; ///< 0x180
+    u8 unk180[48]; ///< 0x180
+    u8 stateBits; ///< 0x1B0
+    u8 unk1b1[3]; ///< 0x1B1
     f32 calcCurG; ///< 0x1B4
     f32 calcTargetG; ///< 0x1B8
     f32 blendCur; ///< 0x1BC
@@ -788,8 +818,11 @@ OFFSET_ASSERT(itfMsgWindowSimpleWork, angle, 32);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, originX, 36);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, originY, 40);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, unk2c, 44);
+OFFSET_ASSERT(itfMsgWindowSimpleWork, flags, 180);
+OFFSET_ASSERT(itfMsgWindowSimpleWork, unkb6, 182);
+OFFSET_ASSERT(itfMsgWindowSimpleWork, fadeCur, 184);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, fadeTime, 188);
-OFFSET_ASSERT(itfMsgWindowSimpleWork, unkc0, 192);
+OFFSET_ASSERT(itfMsgWindowSimpleWork, timerCur, 192);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, timerTarget, 196);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, valCur, 200);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, valRate, 204);
@@ -797,6 +830,10 @@ OFFSET_ASSERT(itfMsgWindowSimpleWork, valTarget, 208);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, valBlend, 212);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, doneFirst, 216);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, unkd9, 217);
+OFFSET_ASSERT(itfMsgWindowSimpleWork, calcVal, 220);
+OFFSET_ASSERT(itfMsgWindowSimpleWork, unke0, 224);
+OFFSET_ASSERT(itfMsgWindowSimpleWork, calcTarget, 228);
+OFFSET_ASSERT(itfMsgWindowSimpleWork, sinScale, 232);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, progA, 236);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, doneA, 240);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, unkf1, 241);
@@ -841,6 +878,8 @@ OFFSET_ASSERT(itfMsgWindowSimpleWork, calcTargetF, 372);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, blendF, 376);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, progG, 380);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, unk180, 384);
+OFFSET_ASSERT(itfMsgWindowSimpleWork, stateBits, 432);
+OFFSET_ASSERT(itfMsgWindowSimpleWork, unk1b1, 433);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, calcCurG, 436);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, calcTargetG, 440);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, blendCur, 444);
@@ -849,6 +888,20 @@ OFFSET_ASSERT(itfMsgWindowSimpleWork, blendTo, 452);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, blend2Cur, 456);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, blend2From, 460);
 OFFSET_ASSERT(itfMsgWindowSimpleWork, blend2To, 464);
+
+/// Size 0x20.
+typedef struct itfParticleEmitterC_tag
+{
+    s8 isReady; ///< 0x0
+    u8 unk1[23]; ///< 0x1
+    u8 enabled; ///< 0x18
+    u8 unk19[7]; ///< 0x19
+} itfParticleEmitterC;
+SIZE_ASSERT(itfParticleEmitterC, 32);
+OFFSET_ASSERT(itfParticleEmitterC, isReady, 0);
+OFFSET_ASSERT(itfParticleEmitterC, unk1, 1);
+OFFSET_ASSERT(itfParticleEmitterC, enabled, 24);
+OFFSET_ASSERT(itfParticleEmitterC, unk19, 25);
 
 /// Size 0xDF4.
 typedef struct itfPose_tag
@@ -949,7 +1002,9 @@ typedef struct itfSbmCutinLoad_tag
     u8 pad_8c[4]; ///< 0x8C
     s64 ctrlFlags; ///< 0x90
     s64 unk94; ///< 0x98
-    u8 unk9c[980]; ///< 0xA0
+    u8 unk9c[976]; ///< 0xA0
+    s16 loadFlags; ///< 0x470
+    u8 unk472_[2]; ///< 0x472
     s16 unk470; ///< 0x474
     u8 unk472[6]; ///< 0x476
     u8 pad_47c[4]; ///< 0x47C
@@ -988,6 +1043,8 @@ OFFSET_ASSERT(itfSbmCutinLoad, offsetY, 136);
 OFFSET_ASSERT(itfSbmCutinLoad, ctrlFlags, 144);
 OFFSET_ASSERT(itfSbmCutinLoad, unk94, 152);
 OFFSET_ASSERT(itfSbmCutinLoad, unk9c, 160);
+OFFSET_ASSERT(itfSbmCutinLoad, loadFlags, 1136);
+OFFSET_ASSERT(itfSbmCutinLoad, unk472_, 1138);
 OFFSET_ASSERT(itfSbmCutinLoad, unk470, 1140);
 OFFSET_ASSERT(itfSbmCutinLoad, unk472, 1142);
 OFFSET_ASSERT(itfSbmCutinLoad, unk478, 1152);
@@ -1002,7 +1059,9 @@ typedef struct itfSelectOneItem_tag
     f32 posY; ///< 0x38
     u8 unk3c[632]; ///< 0x3C
     s32 entryCount; ///< 0x2B4
-    u8 unk2b8[3560]; ///< 0x2B8
+    u8 unk2b8[3244]; ///< 0x2B8
+    f32 animTime; ///< 0xF64
+    u8 unkf68[312]; ///< 0xF68
     f32 offsetX; ///< 0x10A0
     f32 offsetY; ///< 0x10A4
 } itfSelectOneItem;
@@ -1015,34 +1074,170 @@ OFFSET_ASSERT(itfSelectOneItem, posY, 56);
 OFFSET_ASSERT(itfSelectOneItem, unk3c, 60);
 OFFSET_ASSERT(itfSelectOneItem, entryCount, 692);
 OFFSET_ASSERT(itfSelectOneItem, unk2b8, 696);
+OFFSET_ASSERT(itfSelectOneItem, animTime, 3940);
+OFFSET_ASSERT(itfSelectOneItem, unkf68, 3944);
 OFFSET_ASSERT(itfSelectOneItem, offsetX, 4256);
 OFFSET_ASSERT(itfSelectOneItem, offsetY, 4260);
 
 /// Size 0x2B8.
 typedef struct itfSelectView_tag
 {
-    u8 unk0[692]; ///< 0x0
+    u8 unk0[12]; ///< 0x0
+    s32 itemIndex; ///< 0xC
+    u8 unk10[36]; ///< 0x10
+    f32 posX; ///< 0x34
+    f32 posY; ///< 0x38
+    u8 unk3c[632]; ///< 0x3C
     s32 entryCount; ///< 0x2B4
 } itfSelectView;
 SIZE_ASSERT(itfSelectView, 696);
 OFFSET_ASSERT(itfSelectView, unk0, 0);
+OFFSET_ASSERT(itfSelectView, itemIndex, 12);
+OFFSET_ASSERT(itfSelectView, unk10, 16);
+OFFSET_ASSERT(itfSelectView, posX, 52);
+OFFSET_ASSERT(itfSelectView, posY, 56);
+OFFSET_ASSERT(itfSelectView, unk3c, 60);
 OFFSET_ASSERT(itfSelectView, entryCount, 692);
 
 /// Size 0x2B8.
 typedef struct itfSelect_tag
 {
-    u8 unk0[692]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    itfMesManagerQuad quadAmp; ///< 0x4
+    itfMesManagerQuad quadVal; ///< 0x24
+    f32 moveCur; ///< 0x44
+    f32 moveStart; ///< 0x48
+    f32 moveTgt; ///< 0x4C
+    f32 moveOfs; ///< 0x50
+    f32 blendAlpha; ///< 0x54
+    f32 blendRate; ///< 0x58
+    u8 unk5c[344]; ///< 0x5C
+    s32 bgState; ///< 0x1B4
+    u8 unk1b8[4]; ///< 0x1B8
+    f32 bgPosX; ///< 0x1BC
+    f32 bgScale; ///< 0x1C0
+    f32 field_1c4; ///< 0x1C4
+    u8 unk1c8[4]; ///< 0x1C8
+    s32 iconState; ///< 0x1CC
+    u8 unk1d0[4]; ///< 0x1D0
+    s32 iconFlag; ///< 0x1D4
+    f32 iconPosX; ///< 0x1D8
+    f32 iconPosY; ///< 0x1DC
+    f32 iconScale; ///< 0x1E0
+    f32 field_1e4; ///< 0x1E4
+    f32 iconAlpha; ///< 0x1E8
+    s32 textState; ///< 0x1EC
+    f32 textPosX; ///< 0x1F0
+    s32 textFlag; ///< 0x1F4
+    f32 textPosY; ///< 0x1F8
+    f32 textShadowY; ///< 0x1FC
+    f32 textScale; ///< 0x200
+    f32 field_204; ///< 0x204
+    f32 textAlpha; ///< 0x208
+    s32 cursorState; ///< 0x20C
+    f32 cursorPosX; ///< 0x210
+    s32 cursorFlag; ///< 0x214
+    f32 cursorPosY; ///< 0x218
+    f32 cursorShadowY; ///< 0x21C
+    f32 cursorScale; ///< 0x220
+    f32 field_224; ///< 0x224
+    f32 cursorAlpha; ///< 0x228
+    s32 frameState; ///< 0x22C
+    f32 framePosX; ///< 0x230
+    s32 frameFlag; ///< 0x234
+    f32 framePosY; ///< 0x238
+    f32 frameShadowY; ///< 0x23C
+    f32 frameScale; ///< 0x240
+    f32 field_244; ///< 0x244
+    f32 frameAlpha; ///< 0x248
+    s32 valState; ///< 0x24C
+    f32 valPos; ///< 0x250
+    u8 isDone; ///< 0x254
+    u8 unk255[3]; ///< 0x255
+    f32 stepCur; ///< 0x258
+    f32 stepMax; ///< 0x25C
+    f32 stepTgt; ///< 0x260
+    f32 stepAlpha; ///< 0x264
+    f32 stepT; ///< 0x268
+    itfParticleEmitterC emitter; ///< 0x26C
+    f32 timer; ///< 0x28C
+    f32 timerMax; ///< 0x290
+    f32 fadeAlpha; ///< 0x294
+    f32 fadeT; ///< 0x298
+    u8 unk29c[24]; ///< 0x29C
     s32 entryCount; ///< 0x2B4
 } itfSelect;
 SIZE_ASSERT(itfSelect, 696);
 OFFSET_ASSERT(itfSelect, unk0, 0);
+OFFSET_ASSERT(itfSelect, quadAmp, 4);
+OFFSET_ASSERT(itfSelect, quadVal, 36);
+OFFSET_ASSERT(itfSelect, moveCur, 68);
+OFFSET_ASSERT(itfSelect, moveStart, 72);
+OFFSET_ASSERT(itfSelect, moveTgt, 76);
+OFFSET_ASSERT(itfSelect, moveOfs, 80);
+OFFSET_ASSERT(itfSelect, blendAlpha, 84);
+OFFSET_ASSERT(itfSelect, blendRate, 88);
+OFFSET_ASSERT(itfSelect, unk5c, 92);
+OFFSET_ASSERT(itfSelect, bgState, 436);
+OFFSET_ASSERT(itfSelect, unk1b8, 440);
+OFFSET_ASSERT(itfSelect, bgPosX, 444);
+OFFSET_ASSERT(itfSelect, bgScale, 448);
+OFFSET_ASSERT(itfSelect, field_1c4, 452);
+OFFSET_ASSERT(itfSelect, unk1c8, 456);
+OFFSET_ASSERT(itfSelect, iconState, 460);
+OFFSET_ASSERT(itfSelect, unk1d0, 464);
+OFFSET_ASSERT(itfSelect, iconFlag, 468);
+OFFSET_ASSERT(itfSelect, iconPosX, 472);
+OFFSET_ASSERT(itfSelect, iconPosY, 476);
+OFFSET_ASSERT(itfSelect, iconScale, 480);
+OFFSET_ASSERT(itfSelect, field_1e4, 484);
+OFFSET_ASSERT(itfSelect, iconAlpha, 488);
+OFFSET_ASSERT(itfSelect, textState, 492);
+OFFSET_ASSERT(itfSelect, textPosX, 496);
+OFFSET_ASSERT(itfSelect, textFlag, 500);
+OFFSET_ASSERT(itfSelect, textPosY, 504);
+OFFSET_ASSERT(itfSelect, textShadowY, 508);
+OFFSET_ASSERT(itfSelect, textScale, 512);
+OFFSET_ASSERT(itfSelect, field_204, 516);
+OFFSET_ASSERT(itfSelect, textAlpha, 520);
+OFFSET_ASSERT(itfSelect, cursorState, 524);
+OFFSET_ASSERT(itfSelect, cursorPosX, 528);
+OFFSET_ASSERT(itfSelect, cursorFlag, 532);
+OFFSET_ASSERT(itfSelect, cursorPosY, 536);
+OFFSET_ASSERT(itfSelect, cursorShadowY, 540);
+OFFSET_ASSERT(itfSelect, cursorScale, 544);
+OFFSET_ASSERT(itfSelect, field_224, 548);
+OFFSET_ASSERT(itfSelect, cursorAlpha, 552);
+OFFSET_ASSERT(itfSelect, frameState, 556);
+OFFSET_ASSERT(itfSelect, framePosX, 560);
+OFFSET_ASSERT(itfSelect, frameFlag, 564);
+OFFSET_ASSERT(itfSelect, framePosY, 568);
+OFFSET_ASSERT(itfSelect, frameShadowY, 572);
+OFFSET_ASSERT(itfSelect, frameScale, 576);
+OFFSET_ASSERT(itfSelect, field_244, 580);
+OFFSET_ASSERT(itfSelect, frameAlpha, 584);
+OFFSET_ASSERT(itfSelect, valState, 588);
+OFFSET_ASSERT(itfSelect, valPos, 592);
+OFFSET_ASSERT(itfSelect, isDone, 596);
+OFFSET_ASSERT(itfSelect, unk255, 597);
+OFFSET_ASSERT(itfSelect, stepCur, 600);
+OFFSET_ASSERT(itfSelect, stepMax, 604);
+OFFSET_ASSERT(itfSelect, stepTgt, 608);
+OFFSET_ASSERT(itfSelect, stepAlpha, 612);
+OFFSET_ASSERT(itfSelect, stepT, 616);
+OFFSET_ASSERT(itfSelect, emitter, 620);
+OFFSET_ASSERT(itfSelect, timer, 652);
+OFFSET_ASSERT(itfSelect, timerMax, 656);
+OFFSET_ASSERT(itfSelect, fadeAlpha, 660);
+OFFSET_ASSERT(itfSelect, fadeT, 664);
+OFFSET_ASSERT(itfSelect, unk29c, 668);
 OFFSET_ASSERT(itfSelect, entryCount, 692);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void itfMsgWinBackStart(void);
-s64 itfMsgFadeUpdate(s64 a1, s64 a1_, s64 a3, s64 a4, f32 a5);
+s64 itfMsgFadeUpdate(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5);
 void itfMsgFadeReset(void);
 s64 itfMsgGetTask(void);
 s64 itfMsgUpdateState(void);
@@ -1052,15 +1247,15 @@ s64 itfMsgSetEnabled(s64 enabled);
 void itfMsgSetOwner(s64 a0);
 void itfMsgResetOwner(void);
 void itfSbmCutinTextureLoad(itfSbmCutinLoad *a0);
-s64 itfSbmCutinAnimUpdate(itfSbmCutinAnim *a0);
+s32 itfSbmCutinAnimUpdate(itfSbmCutinAnim *a0);
 void itfSbmCutinVoiceUpdate(itfSbmCutinDraw *a0, f32 a1);
-s64 itfMsgDrawDimmed(s64 a1, s64 a1_);
+s64 itfMsgDrawDimmed(s64 a1, s64 a2);
 s64 itfMsgWaitTexture(gfdTask *a1);
 s64 itfMsgTaskFree(gfdTask *a0);
 void itfMsgDrawAnimWindow(itfMesWindowWork *a0, f32 a1, f32 a2, f32 a3, f32 a4);
 void itfMsgDrawIfVisible(s64 a0, itfMesWindowWork *a1);
 s64 itfMsgDrawFade(void);
-s64 itfMsgProcedure_ASSIST(s64 a1, void *a1_);
+s64 itfMsgProcedure_ASSIST(s64 a1, void *a2);
 void itfMsgAssistQueueDraw(s32 a0, u64 *a1);
 u32 *itfMsgSetId(s32 slot, s32 id, s32 value);
 void itfSetMode(s64 a0);
@@ -1074,10 +1269,10 @@ f32 itfEffectSpawn(itfMsgEffect *a0);
 s64 itfEffectDraw(gfdTask *a1);
 s64 itfEffectFree(gfdTask *a0);
 s64 itfMsgProcedureGreetingCall(void *a0, void *a1);
-s64 itfEffectUpdate(itfEffect *a0);
+s32 itfEffectUpdate(itfEffect *a0);
 void itfMsgSpeakerFontInit(s32 a0, itfMsgSpeakerInit *a1);
 s64 itfMsgSetGreetingArgs(s64 msg, s32 value, s16 pos, s16 greetingId, char flag);
-s64 itfMsgSpeakerFontInitOffset(s64 a1, f32 a1_, f32 a3);
+s64 itfMsgSpeakerFontInitOffset(s64 a1, f32 a2, f32 a3);
 gfdTask *itfGreetingTaskClose(void);
 u32 itfGreetingGetValue(void);
 void itfMsgProcWinDrawItem(itfMsgProcWin *a0, s32 a1, char a2, f32 a3, f32 a4);
@@ -1086,13 +1281,13 @@ s64 j_gfdMemFree_20(s64 a1);
 void itfEffectUpdateMotion(itfEffect *a0);
 f32 itfSlotPoseCalc(itfPose *a0, s32 a1, s32 a2, f32 *a3);
 bool itfMsgProcedureMindCall(void *a0, s32 a1);
-s64 itfMsgWindowSimpleUpdate(s32 a0, itfMsgWindowSimpleWork *a1);
-s64 itfSelectUpdate(s32 a0, itfSelect *a1);
+s32 itfMsgWindowSimpleUpdate(s32 a0, itfMsgWindowSimpleWork *a1);
+s32 itfSelectUpdate(s32 a0, itfSelect *a1);
 u32 *itfMsgStyleLoad(s32 a0, itfMsgStyle *a1);
 void itfStateClear(void);
 void itfMsgDrawRotated(s64 layer, f32 alpha);
 u32 *itfMsgSetGreetingFlag(s32 msg);
-s64 itfGreetingGetPos(itfSpritePivot *a0);
+s32 itfGreetingGetPos(itfSpritePivot *a0);
 void itfGreetingDraw(s64 a0, itfGreeting *a1);
 void itfGreetingDrawQuad(itfGreetingAnim *a0, s32 a1, char a2, s16 a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8);
 void itfWaveUpdate(itfMesManagerQuad *a0);

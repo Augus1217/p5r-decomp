@@ -2,12 +2,14 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlPackage_types.h"
+#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlAction_types.h"
+#include "app/field/fldMisc.h"
 
 /// Size 0x38.
 typedef struct datLocalWork_tag
 {
-    u8 unk0[20]; ///< 0x0
+    s16 slotVars[10]; ///< 0x0
     s32 flags; ///< 0x14
     u8 status; ///< 0x18
     u8 mode; ///< 0x19
@@ -26,7 +28,7 @@ typedef struct datLocalWork_tag
     s32 saveTime; ///< 0x34
 } datLocalWork;
 SIZE_ASSERT(datLocalWork, 56);
-OFFSET_ASSERT(datLocalWork, unk0, 0);
+OFFSET_ASSERT(datLocalWork, slotVars, 0);
 OFFSET_ASSERT(datLocalWork, flags, 20);
 OFFSET_ASSERT(datLocalWork, status, 24);
 OFFSET_ASSERT(datLocalWork, mode, 25);
@@ -195,7 +197,14 @@ typedef struct fldLocalAlertColor_tag
 {
     s64 pSetup; ///< 0x0
     s64 pWork; ///< 0x8
-    u8 unk10[544]; ///< 0x10
+    u8 unk10[8]; ///< 0x10
+    gfdRGBAFloat curColor; ///< 0x18
+    gfdRGBAFloat targetColor; ///< 0x28
+    gfdRGBAFloat baseColor; ///< 0x38
+    u8 unk48[336]; ///< 0x48
+    gfdRGBAFloat pulseColor; ///< 0x198
+    gfdRGBAFloat workColor; ///< 0x1A8
+    u8 unk1b8[120]; ///< 0x1B8
     s32 colorR; ///< 0x230
     u8 unk234[24]; ///< 0x234
     s32 colorG; ///< 0x24C
@@ -207,7 +216,7 @@ typedef struct fldLocalAlertColor_tag
     s32 pulseMin; ///< 0x2D0
     u8 pad_2d4[4]; ///< 0x2D4
     s64 unk2d4; ///< 0x2D8
-    u8 unk2dc[4]; ///< 0x2E0
+    f32 pulseValue; ///< 0x2E0
     u8 pad_2e4[4]; ///< 0x2E4
     s64 pulseMax; ///< 0x2E8
     s32 unk2e8; ///< 0x2F0
@@ -217,6 +226,13 @@ SIZE_ASSERT(fldLocalAlertColor, 872);
 OFFSET_ASSERT(fldLocalAlertColor, pSetup, 0);
 OFFSET_ASSERT(fldLocalAlertColor, pWork, 8);
 OFFSET_ASSERT(fldLocalAlertColor, unk10, 16);
+OFFSET_ASSERT(fldLocalAlertColor, curColor, 24);
+OFFSET_ASSERT(fldLocalAlertColor, targetColor, 40);
+OFFSET_ASSERT(fldLocalAlertColor, baseColor, 56);
+OFFSET_ASSERT(fldLocalAlertColor, unk48, 72);
+OFFSET_ASSERT(fldLocalAlertColor, pulseColor, 408);
+OFFSET_ASSERT(fldLocalAlertColor, workColor, 424);
+OFFSET_ASSERT(fldLocalAlertColor, unk1b8, 440);
 OFFSET_ASSERT(fldLocalAlertColor, colorR, 560);
 OFFSET_ASSERT(fldLocalAlertColor, unk234, 564);
 OFFSET_ASSERT(fldLocalAlertColor, colorG, 588);
@@ -227,7 +243,7 @@ OFFSET_ASSERT(fldLocalAlertColor, unk26c, 620);
 OFFSET_ASSERT(fldLocalAlertColor, pulseStep, 712);
 OFFSET_ASSERT(fldLocalAlertColor, pulseMin, 720);
 OFFSET_ASSERT(fldLocalAlertColor, unk2d4, 728);
-OFFSET_ASSERT(fldLocalAlertColor, unk2dc, 736);
+OFFSET_ASSERT(fldLocalAlertColor, pulseValue, 736);
 OFFSET_ASSERT(fldLocalAlertColor, pulseMax, 744);
 OFFSET_ASSERT(fldLocalAlertColor, unk2e8, 752);
 OFFSET_ASSERT(fldLocalAlertColor, unk2ec, 756);
@@ -267,6 +283,20 @@ typedef struct fldLocalAnimHitWork_tag
 SIZE_ASSERT(fldLocalAnimHitWork, 488);
 OFFSET_ASSERT(fldLocalAnimHitWork, unk0, 0);
 OFFSET_ASSERT(fldLocalAnimHitWork, flags, 480);
+
+/// Size 0x378.
+typedef struct fldLocalArea_tag
+{
+    s64 flags; ///< 0x0
+    u8 unk8[878]; ///< 0x8
+    u8 cellX; ///< 0x376
+    u8 cellY; ///< 0x377
+} fldLocalArea;
+SIZE_ASSERT(fldLocalArea, 888);
+OFFSET_ASSERT(fldLocalArea, flags, 0);
+OFFSET_ASSERT(fldLocalArea, unk8, 8);
+OFFSET_ASSERT(fldLocalArea, cellX, 886);
+OFFSET_ASSERT(fldLocalArea, cellY, 887);
 
 /// Size 0x20.
 typedef struct fldLocalAtdngParam_tag
@@ -311,14 +341,14 @@ OFFSET_ASSERT(fldLocalBGMWork, flags, 480);
 /// Size 0x78.
 typedef struct fldLocalCPosCursor_tag
 {
-    u8 unk0[112]; ///< 0x0
+    fldLocalArea *pAreas[14]; ///< 0x0
     s16 idx; ///< 0x70
     s16 flags; ///< 0x72
     s16 num; ///< 0x74
     u8 unk76[2]; ///< 0x76
 } fldLocalCPosCursor;
 SIZE_ASSERT(fldLocalCPosCursor, 120);
-OFFSET_ASSERT(fldLocalCPosCursor, unk0, 0);
+OFFSET_ASSERT(fldLocalCPosCursor, pAreas, 0);
 OFFSET_ASSERT(fldLocalCPosCursor, idx, 112);
 OFFSET_ASSERT(fldLocalCPosCursor, flags, 114);
 OFFSET_ASSERT(fldLocalCPosCursor, num, 116);
@@ -385,7 +415,9 @@ typedef struct fldLocalCameraControl_tag
     u8 unk108[232]; ///< 0x108
     s16 state; ///< 0x1F0
     s16 subState; ///< 0x1F2
-    u8 unk1f4[13132]; ///< 0x1F4
+    u8 unk1f4[9340]; ///< 0x1F4
+    fldUnit_t unit; ///< 0x2670
+    u8 unk2d70[2000]; ///< 0x2D70
     s32 skipCamera; ///< 0x3540
     u8 pad_3544[4]; ///< 0x3544
 } fldLocalCameraControl;
@@ -396,6 +428,8 @@ OFFSET_ASSERT(fldLocalCameraControl, unk108, 264);
 OFFSET_ASSERT(fldLocalCameraControl, state, 496);
 OFFSET_ASSERT(fldLocalCameraControl, subState, 498);
 OFFSET_ASSERT(fldLocalCameraControl, unk1f4, 500);
+OFFSET_ASSERT(fldLocalCameraControl, unit, 9840);
+OFFSET_ASSERT(fldLocalCameraControl, unk2d70, 11632);
 OFFSET_ASSERT(fldLocalCameraControl, skipCamera, 13632);
 
 /// Size 0x2C0.
@@ -569,7 +603,7 @@ OFFSET_ASSERT(fldLocalHitPointWork, pNext, 1760);
 /// Size 0x1C.
 typedef struct fldLocalIdList_tag
 {
-    u8 unk0[20]; ///< 0x0
+    s16 ids[10]; ///< 0x0
     u8 flags; ///< 0x14
     s8 subNo; ///< 0x15
     s8 subIndex; ///< 0x16
@@ -578,7 +612,7 @@ typedef struct fldLocalIdList_tag
     s16 count; ///< 0x1A
 } fldLocalIdList;
 SIZE_ASSERT(fldLocalIdList, 28);
-OFFSET_ASSERT(fldLocalIdList, unk0, 0);
+OFFSET_ASSERT(fldLocalIdList, ids, 0);
 OFFSET_ASSERT(fldLocalIdList, flags, 20);
 OFFSET_ASSERT(fldLocalIdList, subNo, 21);
 OFFSET_ASSERT(fldLocalIdList, subIndex, 22);
@@ -728,6 +762,18 @@ OFFSET_ASSERT(fldLocalMouseWorkA, unitC, 17056);
 OFFSET_ASSERT(fldLocalMouseWorkA, unk42a8, 17064);
 OFFSET_ASSERT(fldLocalMouseWorkA, unitD, 18720);
 
+/// Size 0x8.
+typedef struct fldLocalRgbaPair_tag
+{
+    s32 id; ///< 0x0
+    u16 color; ///< 0x4
+    s16 alpha; ///< 0x6
+} fldLocalRgbaPair;
+SIZE_ASSERT(fldLocalRgbaPair, 8);
+OFFSET_ASSERT(fldLocalRgbaPair, id, 0);
+OFFSET_ASSERT(fldLocalRgbaPair, color, 4);
+OFFSET_ASSERT(fldLocalRgbaPair, alpha, 6);
+
 /// Size 0x670.
 typedef struct fldLocalMouseWork_tag
 {
@@ -746,7 +792,9 @@ typedef struct fldLocalMouseWork_tag
     fldEplIdleHandle *pIdleHandle; ///< 0x4D8
     fldEplHitHandle *pHitHandle; ///< 0x4E0
     fldEplFadeHandle *pFadeHandle; ///< 0x4E8
-    u8 unk4f0[376]; ///< 0x4F0
+    u8 unk4f0[352]; ///< 0x4F0
+    fldLocalRgbaPair rgbaPair; ///< 0x650
+    u8 unk658[16]; ///< 0x658
     fldEplCheckHandle *pCheckHandle; ///< 0x668
 } fldLocalMouseWork;
 SIZE_ASSERT(fldLocalMouseWork, 1648);
@@ -766,6 +814,8 @@ OFFSET_ASSERT(fldLocalMouseWork, pIdleHandle, 1240);
 OFFSET_ASSERT(fldLocalMouseWork, pHitHandle, 1248);
 OFFSET_ASSERT(fldLocalMouseWork, pFadeHandle, 1256);
 OFFSET_ASSERT(fldLocalMouseWork, unk4f0, 1264);
+OFFSET_ASSERT(fldLocalMouseWork, rgbaPair, 1616);
+OFFSET_ASSERT(fldLocalMouseWork, unk658, 1624);
 OFFSET_ASSERT(fldLocalMouseWork, pCheckHandle, 1640);
 
 /// Size 0x1E8.
@@ -1062,11 +1112,13 @@ OFFSET_ASSERT(fldLocalTaskPair, pResultTask, 408);
 /// Size 0x100.
 typedef struct fldLocalTaskWork_tag
 {
-    u8 unk0[248]; ///< 0x0
+    u8 unk0[136]; ///< 0x0
+    u8 workBuf[112]; ///< 0x88
     s64 pResSync; ///< 0xF8
 } fldLocalTaskWork;
 SIZE_ASSERT(fldLocalTaskWork, 256);
 OFFSET_ASSERT(fldLocalTaskWork, unk0, 0);
+OFFSET_ASSERT(fldLocalTaskWork, workBuf, 136);
 OFFSET_ASSERT(fldLocalTaskWork, pResSync, 248);
 
 /// Size 0x2.
@@ -1383,16 +1435,16 @@ extern "C" {
 s64 fldLocalTaskFreeWork(gfdTask *a0);
 void fclNameEntryInitWork(u64 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void fclNameEntryUpdateWork(u64 a0, s32 a1, s32 a2, s32 a3, s32 a4);
-s64 fldMainIsKeyFreeBootDone(void);
+s32 fldMainIsKeyFreeBootDone(void);
 void fclNameEntryFreeWork(u32 *a0, u32 *a1, u32 *a2, u32 *a3);
 void fldLocalInitATDng(void);
-fldLocalParamFlags *fldLocalCheckParamBit0(s64 a1, s64 a1_, s64 a3);
-fldLocalParamFlags *fldLocalCheckParamBit1(s64 a1, s64 a1_, s64 a3);
-fldLocalParamFlags *fldLocalCheckParamBit2(s64 a1, s64 a1_, s64 a3);
+fldLocalParamFlags *fldLocalCheckParamBit0(s64 a1, s64 a2, s64 a3);
+fldLocalParamFlags *fldLocalCheckParamBit1(s64 a1, s64 a2, s64 a3);
+fldLocalParamFlags *fldLocalCheckParamBit2(s64 a1, s64 a2, s64 a3);
 s64 fldLocalLoadEventSound(s64 a1);
-s64 fldLocalCheckEventSoundLoaded(void);
+s32 fldLocalCheckEventSoundLoaded(void);
 void fldLocalSndFileFree(void);
-fldLocalKfEvtInfo *fldLocalGetKfEvtInfo(u16 a1, u16 a1_, u8 a3, s16 *a4, u8 *a5, u8 *a6);
+fldLocalKfEvtInfo *fldLocalGetKfEvtInfo(u16 a1, u16 a2, u8 a3, s16 *a4, u8 *a5, u8 *a6);
 s64 ikedaWipeTest2(gfdTask *a0);
 s64 fldLocalPakTaskFree(gfdTask *a0);
 s64 fldLocalCallField(fldMainParam_t *a0);
@@ -1432,16 +1484,16 @@ void fldLocalBackupStatusFlags(void);
 void fldLocalSyncStatusMode(void);
 char fldLocalCheckSupportMsgEnable(void);
 void fldLocalSetSupportMsgEnable(char flag);
-s64 fldLocalCheckStatusBit2(void);
+s32 fldLocalCheckStatusBit2(void);
 void fldLocalSetStatusBit2(s64 a0);
-s64 fldLocalGetStatusBit3(void);
+s32 fldLocalGetStatusBit3(void);
 void fldLocalSetPauseFlag(s64 a0);
 s64 fldLocalCheckDngFlag(void);
 void fldLocalSetStatusBit4(s64 a0);
 void fldLocalSetStatusBit5(s64 a0);
-s64 fldLocalGetCameraFarMode(void);
+s32 fldLocalGetCameraFarMode(void);
 void fldLocalSetCameraFarMode(s64 a0);
-s64 fldLocalCheckEncountFlag(void);
+s32 fldLocalCheckEncountFlag(void);
 void fldLocalSetEncountFlag(s32 isSet);
 fldSaveCallParam_t *fldLocalGetSaveCallParam(void);
 fldSaveCallParam_t *fldLocalTempParamGet(void);
@@ -1458,36 +1510,36 @@ char fldLocalCheckAnimHitFlag(u32 no);
 void fldLocalClearAnimHitFlag(void);
 void fldLocalAddIconId(s32 iconId);
 void fldLocalRemoveIconId(s32 iconId);
-s64 fldLocalIsInIdTable(u32 id);
+s32 fldLocalIsInIdTable(u32 id);
 void fldLocalClearIdTable(void);
 fldLocalIdList *fldLocalGetIdList(void);
 s32 fldLocalCheckDungeonFlag_0(s32 flagId);
 s64 fldLocalClearCounter(void);
-s64 fldLocalGetBtlFlagA(void);
+s32 fldLocalGetBtlFlagA(void);
 void fldLocalSetPreLoadMap(s64 a0);
-s64 fldLocalGetBtlFlagB(void);
+s32 fldLocalGetBtlFlagB(void);
 void fldLocalSetPreLoadEvt(s64 a0);
-s64 fldLocalGetPreloadA(void);
+s32 fldLocalGetPreloadA(void);
 void fldLocalSetPreLoadAtdng(s64 a0);
-s64 fldLocalGetPreloadB(void);
+s32 fldLocalGetPreloadB(void);
 void fldLocalSetPreLoadScript(s64 a0);
-s64 fldLocalGetBtlFlagC(void);
+s32 fldLocalGetBtlFlagC(void);
 void fldLocalSetPreLoadSub(s64 a0);
-s64 fldLocalGetBtlFlagD(void);
+s32 fldLocalGetBtlFlagD(void);
 void fldLocalSetPreLoadBattle(s64 a0);
 void fldLocalSetCameraFlag(s32 flags);
 void fldLocalResetDataFlag(void);
-s64 fldLocalGetOverrideValue(void);
+s32 fldLocalGetOverrideValue(void);
 datLocalWork *fldLocalSetOverrideValue(u8 value);
-s64 fldLocalGetGlobalMode(void);
+s32 fldLocalGetGlobalMode(void);
 datLocalWork *fldLocalSetGlobalMode(u8 mode);
 s64 fldLocalGetModeByte(void);
 void fldLocalSetSaveCounter(u8 counter);
-s64 fldLocalGetFlag(void);
+s32 fldLocalGetFlag(void);
 void fldLocalSetUpdateMode(u8 mode);
 fldLocalVecBuf *fldLocalGetVecBuf(void);
 void fldLocalSetFieldState(u8 state);
-s64 fldLocalGetSavedValue(void);
+s32 fldLocalGetSavedValue(void);
 void fldLocalSetSavedValue(s64 a0);
 s64 fldLocalGetMenuValue(void);
 void fldLocalSetCheckResult(s64 a0);
@@ -1498,27 +1550,27 @@ s64 fldLocalGetFieldWork(void);
 s64 fldLocalGetEnemyBlock(void);
 s64 fldLocalClearWorkTable(void);
 char fldLocalCheckTaskExist(gfdTask *id, u64 uid);
-s64 fldLocalGetStateWord(void);
-s64 fldLocalGetFootStepType(void);
+s32 fldLocalGetStateWord(void);
+s32 fldLocalGetFootStepType(void);
 void fldLocalSetBGMNo(u16 no);
-s64 fldLocalGetFootStepSubType(void);
+s32 fldLocalGetFootStepSubType(void);
 void fldLocalSetSubNo(u16 no);
-s64 fldLocalGetFootStepFlag(void);
+s32 fldLocalGetFootStepFlag(void);
 void fldLocalSetParamWord(s64 a0);
-s64 fldLocalCheckCld(s64 a1, s64 a1_);
-s64 fldLocalGetWeather(s64 a1, s64 a1_);
+s64 fldLocalCheckCld(s64 a1, s64 a2);
+s64 fldLocalGetWeather(s64 a1, s64 a2);
 char fldLocalGetNowWeather(void);
 s64 fldLocalGetWeather_0(void);
-s64 fldLocalCheckSpecialType(s64 a1);
-s64 fldLocalCheckBGMTimeOver(void);
+s32 fldLocalCheckSpecialType(s64 a1);
+s32 fldLocalCheckBGMTimeOver(void);
 s64 fldLocalGetAlertValue_1(void);
 s64 fldLocalUpdateAlertEff(fldLocalAlert *a0);
 void fldLocalSetAlertColor(fldLocalResChgUser *a0, fldLocalAlertColor *a1);
 gfdTask *fldLocalReleaseTasks(fldLocalTaskPair *arg);
 gfdTask *fldLocalReleaseFlagTasks(fldLocalTaskPair *arg, char set);
-s64 fldLocalSetAlertValue(s32 value);
+s32 fldLocalSetAlertValue(s32 value);
 s64 fldLocalSetAlertCounter(s32 high, s32 value);
-s64 fldLocalSetPcState(s64 state);
+s32 fldLocalSetPcState(s64 state);
 s64 fldLocalGetAlertValue(s64 a1);
 f32 fldLocalGetAlertRate(void);
 s32 fldLocalGetEnemyLevel(void);
@@ -1547,67 +1599,67 @@ void fldLocalSetPcPoseByIndex(fldMainWork_t *a0, u32 a1);
 void fldLocalStorePoseBuf(fldMainWork_t *pWork);
 void fldLocalLoadPoseBuf(fldMainWork_t *pWork);
 s64 fldLocalGetEnemyLayout(s64 a1);
-s64 fldLocalGetSymbolIndex(s64 symbolNo);
+s32 fldLocalGetSymbolIndex(s64 symbolNo);
 datLocalWork *fldLocalUpdateRange(s16 index);
 bool fldLocalMakeATDngParam(fldLocalAtdngParam *a0, u32 a1, u16 a2);
 fldLocalInfo18 *fldLocalGetATDngPack(s64 a0, s64 a1);
-s64 fldLocalCheckATDngFloorOpen(s64 a1, s64 a1_);
+s32 fldLocalCheckATDngFloorOpen(s64 a1, s64 a2);
 s64 fldLocalInitState(void);
 s64 fldLocalResetDungeon(void);
 char fldLocalResetATDngBuf(fldMainWork_t *pWork);
-s64 fldLocalCheckDngTraverse(s64 a1);
-s64 fldLocalGetDngRecordFlag(s64 a1, s64 a1_);
-s64 fldLocalSetupATDng(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, s64 a10, s64 a11, s64 a12, s64 a13);
-s64 fldLocalCheckDungeonFlag(fldMainWork_t *a0);
+s32 fldLocalCheckDngTraverse(s64 a1);
+s32 fldLocalGetDngRecordFlag(s64 a1, s64 a2);
+s64 fldLocalSetupATDng(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, s64 a10, s64 a11, s64 a12, s64 a13);
+s32 fldLocalCheckDungeonFlag(fldMainWork_t *a0);
 s64 fldLocalRetryATDng(void);
 s64 fldLocalResetDngState(void);
-s64 fldLocalGetDngId(u32 index);
+s32 fldLocalGetDngId(u32 index);
 void fldLocalNoop_0(void);
-s64 fldLocalCheckATDungeon(fldLocalMainWorkView *a0);
-s64 fldLocalCheckATDngFloorBit3(s64 a1, s64 a1_);
-s64 fldCmnGetATDngPack(s64 a1);
+s32 fldLocalCheckATDungeon(fldLocalMainWorkView *a0);
+s64 fldLocalCheckATDngFloorBit3(s64 a1, s64 a2);
+s32 fldCmnGetATDngPack(s64 a1);
 bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *a0);
-s64 fldLocalCheckDngRecordFlags(s64 a1, s64 a1_);
-s64 fldLocalCheckDungeonEntryFlag(s64 a1, s64 a1_);
-s64 fldLocalCheckDungeonFirstFree(s64 a1, s64 a1_);
-s64 fldLocalGetATDngQuestNo(s64 a1, s64 a1_);
-s64 fldLocalCheckATDngFloorQuestDone(s64 a1, s64 a1_);
-s64 fldLocalSearchATDngQuestFloor(s16 a1, u16 *a1_, u16 *a3);
-s64 fldLocalSearchATDngQuestFloorNext(u16 *a1, u16 *a1_);
-s64 fldLocalSearchATDngNearQuestFloor(s64 a1, s64 a1_);
-s64 fldLocalSearchATDngQuestFloorFromTop(s16 a1, u16 *a1_, u16 *a3);
-s64 fldLocalSearchATDngQuestFloorFromPack10(s16 a1, u16 *a1_, u16 *a3);
-s64 fldLocalCheckATDngRangeUsed(s64 a1);
-s64 fldLocalCheckATDngInRange(s64 a1, s64 a1_);
-s64 fldLocalCountATDngDoneQuest(s64 a1);
+s32 fldLocalCheckDngRecordFlags(s64 a1, s64 a2);
+s32 fldLocalCheckDungeonEntryFlag(s64 a1, s64 a2);
+s32 fldLocalCheckDungeonFirstFree(s64 a1, s64 a2);
+s32 fldLocalGetATDngQuestNo(s64 a1, s64 a2);
+s32 fldLocalCheckATDngFloorQuestDone(s64 a1, s64 a2);
+s64 fldLocalSearchATDngQuestFloor(s16 a1, u16 *a2, u16 *a3);
+s64 fldLocalSearchATDngQuestFloorNext(u16 *a1, u16 *a2);
+s32 fldLocalSearchATDngNearQuestFloor(s64 a1, s64 a2);
+s64 fldLocalSearchATDngQuestFloorFromTop(s16 a1, u16 *a2, u16 *a3);
+s64 fldLocalSearchATDngQuestFloorFromPack10(s16 a1, u16 *a2, u16 *a3);
+s32 fldLocalCheckATDngRangeUsed(s64 a1);
+s32 fldLocalCheckATDngInRange(s64 a1, s64 a2);
+s32 fldLocalCountATDngDoneQuest(s64 a1);
 s32 fldLocalCheckATDngAreaDir(fldMainWork_t *pWork);
-s64 fldLocalCheckATDngQuestHit(fldATDngQuestCheckWork *a0, fldATDngQuestCheckKey *a1);
-s64 fldLocalGetDngSubRouteParam_0(fldLocalMainWorkView *a0);
+s32 fldLocalCheckATDngQuestHit(fldATDngQuestCheckWork *a0, fldATDngQuestCheckKey *a1);
+s32 fldLocalGetDngSubRouteParam_0(fldLocalMainWorkView *a0);
 long double fldLocalGetDngSubRouteTime(fldLocalMainWorkView *a0);
 s64 fldLocalAdjustPosToParts(fldLocalCtx *a0, _VmathVector3 *a1, _VmathVector3 *a2);
-s64 fldLocalUpdateEntryOrder(s64 a1, s64 a1_);
-s64 fldLocalIsTBox(s64 a1);
-s64 fldLocalCheckDngSubRouteBit(fldMainWork_t *a0, char a1);
+s64 fldLocalUpdateEntryOrder(s64 a1, s64 a2);
+s32 fldLocalIsTBox(s64 a1);
+s32 fldLocalCheckDngSubRouteBit(fldMainWork_t *a0, char a1);
 bool fldLocalCheckDngSubRouteEnter(fldLocalMainWorkView *a0);
 s64 fldLocalCheckHitKind(s64 hitKind);
-s64 fldLocalCheckSearchModeEnable(void);
+s32 fldLocalCheckSearchModeEnable(void);
 void fldLocalNoop(void);
 f32 fldLocalGetScaleDefault(void);
 f32 fldLocalGetRateDefault(void);
 s32 fldLocalGetNearBGResrc(fldMainWork_t *pWork, void *pResBuf, _VmathVector3 *pPos);
 s32 fldLocalGetNearRangeBGResrc(fldMainWork_t *pWork, fldLocalNearRange *a1, _VmathVector3 *pPos, f32 range);
-s64 fldLocalGetPosResrcList(fldLocalCtx *a0, appResrcUnit **a1, _VmathVector3 *a2);
+s32 fldLocalGetPosResrcList(fldLocalCtx *a0, appResrcUnit **a1, _VmathVector3 *a2);
 s32 fldLocalGetEventHit(fldLocalEventHitProbeWork *a0);
 s32 fldLocalGetEventHitTxtNo(fldLocalEventHitWork *a0);
 s64 fldLocalGetEventWork(s64 a1);
-s64 fldLocalCheckStateHit(fldLocalCtx *a0, _VmathVector3 *a1);
-s64 fldLocalCheckEventHit(fldMainWork_t *a0, fldLocalIntPos *a1, f32 *a2);
-s64 fldLocalCheckPointObjHit(u64 a0, _VmathVector3 *a1, fldLocalIntPos *a2);
+s32 fldLocalCheckStateHit(fldLocalCtx *a0, _VmathVector3 *a1);
+s32 fldLocalCheckEventHit(fldMainWork_t *a0, fldLocalIntPos *a1, f32 *a2);
+s32 fldLocalCheckPointObjHit(u64 a0, _VmathVector3 *a1, fldLocalIntPos *a2);
 bool fldLocalCheckPointHit(fldLocalHitPointWork *a0, _VmathVector3 *a1, bool filtered);
-s64 fldLocalCheckPointBlocked(fldLocalCtx *a0, _VmathVector3 *a1, s32 *a2);
+s32 fldLocalCheckPointBlocked(fldLocalCtx *a0, _VmathVector3 *a1, s32 *a2);
 s64 fldLocalCheckPoint(s64 a0, _VmathVector3 *a1);
 s64 fldLocalCheckPointFiltered(s64 a0, _VmathVector3 *a1);
-s64 fldLocalCheckSegmentBlocked(fldMainWork_t *a0, _VmathVector3 *a1, _VmathVector3 *a2);
+s32 fldLocalCheckSegmentBlocked(fldMainWork_t *a0, _VmathVector3 *a1, _VmathVector3 *a2);
 char fldLocalCheckOKOnly(fldMainWork_t *pWork);
 void fldLocalSetOKOnly(fldMainWork_t *pWork, char flag);
 bool fldLocalCheckStateFlag(fldLocalState_t *a0);
@@ -1618,9 +1670,9 @@ u32 fldLocalGetCPosId(fldLocalCPosCursor *cursor);
 bool fldLocalCheckCPosLoopEnd(fldLocalCPosRange *a0);
 void fldLocalNextCPosLoop(fldCPosLoop_t *pLoop);
 void fldLocalResetCPosLoop(fldLocalCPosStart *a0);
-s64 fldLocalGetState(fldLocalStateWork *a0);
+s32 fldLocalGetState(fldLocalStateWork *a0);
 s64 fldLocalGetCamMode(fldLocalCamModeWork *a0);
-s64 fldLocalCheckHoldPhase(s64 a1);
+s32 fldLocalCheckHoldPhase(s64 a1);
 s64 fldLocalUpdateCamera(fldLocalCameraControl *a0);
 s64 fldLocalGetPhysicsSystem(fldLocalPhysicsOwner *a0);
 _VmathVector3 *fldLocalGetPCTranslation(fldMainWork_t *pWork);
@@ -1644,8 +1696,8 @@ void fldLocalPurgeAllyResrc(fldMainWork_t *pWork);
 s64 fldLocalReleaseResrcExcept(fldLocalTaskWork *a0, appResrcUnit *a1);
 void fldLocalReleaseResrc(fldMainWork_t *pWork);
 void fldLocalPCInfoResSetup(fldMainWork_t *pWork);
-s64 fldLocalGetUseState(s64 a1);
-s64 fldLocalCheckUnitHideCondition(s64 a1, s64 a1_);
+s32 fldLocalGetUseState(s64 a1);
+s32 fldLocalCheckUnitHideCondition(s64 a1, s64 a2);
 void fldLocalPCInfoSetup(fldMainWork_t *pWork);
 void fldLocalPCInfoResRelease(fldMainWork_t *pWork);
 void fldLocalPartyInfoResSetup(fldMainWork_t *pWork, s32 index);
@@ -1661,7 +1713,7 @@ void fldLocalSetEncountData(fldMainWork_t *pWork, fldEncountData_t *pData, u32 e
 void fldLocalGetBFieldBGID(fldMainWork_t *pWork, s32 encNo, u16 *pMajor, u16 *pMinor);
 s64 fldLocalGetBFieldEnvID(fldMainWork_t *work, s32 bfieldId, s16 *major, s16 *minor, u16 *flag);
 u32 fldLocalGetEnemyLayoutValue(s64 index);
-s64 fldLocalGetEncountLevel(fldMainWork_t *a0);
+s32 fldLocalGetEncountLevel(fldMainWork_t *a0);
 s64 fldLocalSetEncountLevel(fldMainWork_t *a0, u64 a1);
 void fldLocalSetFadeDisable_0(fldLocalFadeDisableWork *a0);
 void fldLocalSetFadeDisable(fldLocalFadeWork *a0);
@@ -1673,7 +1725,7 @@ void fldLocalSetEmyEncountCmdWait(fldTaskWork *a0);
 void fldLocalSetEmyEncountCmdStop(fldTaskWork *a0);
 void fldLocalSetCallEventSetup(fldLocalEventWork *a0);
 s64 fldLocalClearBattleResFlag(fldMainWork_t *result);
-s64 fldLocalCheckPaused(fldMainWorkView1E5 *a0);
+s32 fldLocalCheckPaused(fldMainWorkView1E5 *a0);
 void fldLocalSetPadLock(fldLocalPadLockWork *a0, char a1);
 void fldLocalStartResidentScript(fldMainWork_t *pWork, s32 index);
 char fldLocalCheckEndResidentScript(fldMainWork_t *pWork);
@@ -1683,23 +1735,23 @@ bool fldLocalIsCrsFadeEnded(fldMainWork_t *a0);
 s64 fldLocalPushScrSkipTask(fldLocalScrSkipWork *a0, gfdTask *a1);
 s64 fldLocalPopScrSkipTask(fldLocalCmnScrWork *a0);
 void fldLocalPopCmnScrStack(fldLocalCmnScrWork *pWork);
-s64 fldLocalIsScrSkip(fldLocalCmnScrWork *a0);
+s32 fldLocalIsScrSkip(fldLocalCmnScrWork *a0);
 void fldLocalSetEncountSymbol(fldLocalSymbolWork *a0);
-s64 fldLocalGetPartyList(fldMainParam_t *a1, u16 *a1_);
-s64 fldLocalCheckPartyChange(fldMainWork_t *a0, fldMainParam_t *a1);
-s64 fldLocalChooseReporterPartner(fldLocalReporterWork *a0);
+s32 fldLocalGetPartyList(fldMainParam_t *a1, u16 *a2);
+s32 fldLocalCheckPartyChange(fldMainWork_t *a0, fldMainParam_t *a1);
+s32 fldLocalChooseReporterPartner(fldLocalReporterWork *a0);
 s64 fldLocalGetMemberList(u16 *pIds);
-s64 fldLocalGetRandomMemberReporter(fldLocalMemberReporterWork *a0);
+s32 fldLocalGetRandomMemberReporter(fldLocalMemberReporterWork *a0);
 void fldLocalRecoverPartyRate(f32 a0, f32 a1);
 s64 fldLocalAddPartyHpSp(s32 hp, s32 sp);
-s64 fldLocalGetCartalkMembers(u16 *pList);
+s32 fldLocalGetCartalkMembers(u16 *pList);
 s64 fldLocalSetPartyBadStatus(bool isSet);
 s64 fldLocalReloadPartyUnits(fldLocalMouseWorkA *a0, char a1);
 s64 fldLocalSetMouseMode(fldLocalMouseWork *a0, char a1);
-s64 fldLocalGetRandomTopLevelPcId(void);
-s64 fldLocalCheckDungeonSetup(s64 a1);
+s32 fldLocalGetRandomTopLevelPcId(void);
+s32 fldLocalCheckDungeonSetup(s64 a1);
 void fldLocalRefreshWeather(void);
-s64 fldLocalUpdateRotateSound(gfdTask *a1, f32 a1_);
+s64 fldLocalUpdateRotateSound(gfdTask *a1, f32 a2);
 s64 fldLocalDestroyTask(gfdTask *a0);
 s64 fldLocalSetCarEngineSeEnable(gfdTask *result, char a1);
 s64 j_cldGetSeason(s64 a1);

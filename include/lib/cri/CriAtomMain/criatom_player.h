@@ -6,11 +6,27 @@
 /// Size 0xB98.
 struct CriAtomPlayerTag
 {
-    u8 unk0[2960]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    s32 is_playing; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    s32 max_frame; ///< 0xC
+    s32 play_state; ///< 0x10
+    s32 frame_no; ///< 0x14
+    u8 unk18[8]; ///< 0x18
+    s64 p_memory; ///< 0x20
+    _CriCodec *codec_list[365]; ///< 0x28
     s64 voice; ///< 0xB90
 };
 SIZE_ASSERT(CriAtomPlayerTag, 2968);
 OFFSET_ASSERT(CriAtomPlayerTag, unk0, 0);
+OFFSET_ASSERT(CriAtomPlayerTag, is_playing, 4);
+OFFSET_ASSERT(CriAtomPlayerTag, unk8, 8);
+OFFSET_ASSERT(CriAtomPlayerTag, max_frame, 12);
+OFFSET_ASSERT(CriAtomPlayerTag, play_state, 16);
+OFFSET_ASSERT(CriAtomPlayerTag, frame_no, 20);
+OFFSET_ASSERT(CriAtomPlayerTag, unk18, 24);
+OFFSET_ASSERT(CriAtomPlayerTag, p_memory, 32);
+OFFSET_ASSERT(CriAtomPlayerTag, codec_list, 40);
 OFFSET_ASSERT(CriAtomPlayerTag, voice, 2960);
 
 #ifdef __cplusplus
@@ -52,9 +68,9 @@ s32 criAtomPlayer_GetStatus(CriAtomPlayerTag *a0);
 s64 criAtomPlayer_GetPlaybackTime(s64 a0);
 s32 criAtomPlayer_GetFormatInfo(CriAtomPlayerTag *a0, CriAtomFormatInfoTag *a1);
 s32 criAtomPlayer_GetNumPlayedSamples(CriAtomPlayerTag *a0, s64 *a1, s32 *a2);
-s64 criAtomPlayer_GetPlaybackSamples(s64 a0, s64 *a1, s32 *a2);
+s32 criAtomPlayer_GetPlaybackSamples(s64 a0, s64 *a1, s32 *a2);
 s64 criAtomPlayer_GetPlaybackPosition(s64 a0, s64 *a1, char *a2);
-s64 criAtomPlayer_GetVoicePlaybackSamples(s64 a0, u64 *a1, s32 *a2);
+s32 criAtomPlayer_GetVoicePlaybackSamples(s64 a0, u64 *a1, s32 *a2);
 void criAtomPlayer_SetDecodeLatency(CriAtomPlayerTag *a0, s32 a1);
 void criAtomPlayer_SetVolume(CriAtomPlayerTag *a0, f32 a1);
 s32 criAtomPlayer_GetStreamerStatus(CriAtomPlayerTag *a0);
@@ -83,13 +99,13 @@ void criatomplayer_prep_loop_proc_pfm(CriAtomPlayerTag *a0);
 s64 criAtomPlayer_SetWaveAwb(CriAtomPlayerTag *player, u32 id);
 void criatomplayer_switch_playback_mode(CriAtomPlayerTag *a0);
 s64 criAtomPlayer_StopPlayback(CriAtomPlayerTag *player);
-s64 criAtomPlayer_ProcessPacket(s64 a0);
+s32 criAtomPlayer_ProcessPacket(s64 a0);
 void criAtomPlayer_SetPreviousData(s64 a0, CriAtomPlayerTag *a1);
 s64 criAtomPlayer_AlignSeekPosition(u32 *a0, s64 a1);
 s64 criAtomPlayer_AcquireHandle(CriAtomPlayerTag *player);
 s64 criAtomPlayer_SetWaveAwbToc(CriAtomPlayerTag *player, CriAtomAwbTag *awb, u32 id, s32 offset);
-s64 criAtomPlayer_SetWaveIdUnsafe(CriAtomPlayerTag *player, CriAtomAwbTag *awb, u32 id, s32 offset);
-s64 criAtomPlayer_StartStreamer(CriAtomPlayerTag *player);
+s32 criAtomPlayer_SetWaveIdUnsafe(CriAtomPlayerTag *player, CriAtomAwbTag *awb, u32 id, s32 offset);
+s32 criAtomPlayer_StartStreamer(CriAtomPlayerTag *player);
 s64 criAtomPlayer_UpdatePlaybackState(s64 a0);
 u32 *criAtomPlayer_ReleaseHandle(CriAtomPlayerTag *player);
 s64 criAtomPlayer_FlushPackets(CriAtomPlayerTag *player);
@@ -102,7 +118,7 @@ u64 *criAtomPlayer_HandleEvent(void *a0, s32 a1);
 s64 criAtomPlayer_ApplySeek(CriAtomPlayerTag *player, s64 a1);
 u32 *criAtomPlayer_AttachWave(CriAtomPlayerTag *player, s64 binder, s64 a3, s32 a4, s64 a5, s64 a6);
 s64 criAtomPlayer_ResetPlaybackState(u64 a0);
-s64 criAtomVoice_GetWorkSizeOverhead(void);
+s32 criAtomVoice_GetWorkSizeOverhead(void);
 s64 criAtomVoice_InitializeMaxNumber(s64 a0, s64 a1);
 void criAtomVoice_FinalizeMaxNumber(void);
 #ifdef __cplusplus

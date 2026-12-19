@@ -20,7 +20,7 @@ public:
     u8 m_unk31[7]; ///< 0x31
 
     MembershipInfo();
-    s64 ParseFromTicket(nn::nex::Ticket const&a0, unsigned int a1);
+    s64 ParseFromTicket(nn::nex::Ticket const&a0, u32 a1);
 };
 } }
 SIZE_ASSERT(nn::nex::MembershipInfo, 56);

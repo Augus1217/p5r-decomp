@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlPackage_types.h"
+#include "app/battle/btlAction_2_types.h"
 
 /// Size 0x8.
 typedef struct btlGuiAuthenticCommandFlags_tag
@@ -51,7 +51,7 @@ class btlItemList
 {
 public:
     virtual ~btlItemList();
-    virtual s64 CreateNode(long a0, long a3, long a4);
+    virtual s64 CreateNode(s64 a0, s64 a3, s64 a4);
     virtual void DeleteNode(btlItemHead *a0);
 };
 SIZE_ASSERT(btlItemList, 8);

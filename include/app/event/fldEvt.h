@@ -21,7 +21,7 @@ OFFSET_ASSERT(btlSoundFadeCommandData, pFadeMode, 56);
 typedef struct evtCaptureParamOutput_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pArgValues; ///< 0x38
+    u32 *pArgValues; ///< 0x38
 } evtCaptureParamOutput_t;
 SIZE_ASSERT(evtCaptureParamOutput_t, 64);
 OFFSET_ASSERT(evtCaptureParamOutput_t, unk0, 0);
@@ -101,7 +101,7 @@ typedef struct fldEvtCmdParam_tag
     u8 unk0[8]; ///< 0x0
     s16 state; ///< 0x8
     u8 unka[46]; ///< 0xA
-    s64 pParam; ///< 0x38
+    void *pParam; ///< 0x38
 } fldEvtCmdParam;
 SIZE_ASSERT(fldEvtCmdParam, 64);
 OFFSET_ASSERT(fldEvtCmdParam, unk0, 0);
@@ -178,19 +178,19 @@ extern "C" {
 #endif
 s64 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *a0);
 void fldEvtCmdTableFlagInit(s64 a0, fldEvtCmdParam *a1);
-s64 fldEvtCmdTableFlagRead(fldEvtCmdParam *a0, void *a1, s64 a2);
+void fldEvtCmdTableFlagRead(fldEvtCmdParam *a0, void *a1, u8 a2);
 void fldEvtCmdTableFlagWrite(void *a0, fldEvtTableFlagWriteParam *a1, u8 a2);
 s64 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *a0);
 void fldEvtCmdCameraOrbitInit(s64 a0, fldEvtCmdParam *a1);
-s64 fldEvtCmdCameraOrbitLoad(fldEvtCmdParam *a0, void *a1, s64 a2);
+void fldEvtCmdCameraOrbitLoad(fldEvtCmdParam *a0, void *a1, u8 a2);
 void fldEvtCmdCameraOrbitSave(void *a0, fldEvtCmdOrbitSaveParam *a1, u8 a2);
 s64 fldSoundFadeOutCommand(fldSoundFadeWork *a0);
 void fldEvtCmdArgInitIndex(s64 a0, fldEvtCmdParam *a1);
-s64 evtParamInputUInt(evtCmdWork *a0, void *a1, s64 a2);
+void evtParamInputUInt(evtCmdWork *a0, void *a1, u8 a2);
 void evtParamOutputUInt(void *a0, evtParamOutputUInt_t *a1, u8 a2);
 s64 evtFreeActionApplyResrc(evtModelCommand *a0);
 void evtCaptureReset(s64 a0, evtCmdWork *a1);
-s64 evtCaptureParamInput(evtCmdWork *a0, void *a1, s64 a2);
+void evtCaptureParamInput(evtCmdWork *a0, void *a1, u8 a2);
 void evtCaptureParamOutput(void *a0, evtCaptureParamOutput_t *a1, u8 a2);
 #ifdef __cplusplus
 }

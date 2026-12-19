@@ -2,6 +2,10 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/camp/cmpMisc.h"
+#include "app/camp/cmpSeqBase.h"
+#include "app/camp/cmpStateBase.h"
+#include "app/camp/cmpUi.h"
 
 /// Size 0x37E8.
 struct _cmp_skill_draw_type
@@ -16,16 +20,42 @@ struct _cmp_skill_draw_type
     u8 unk2c[4]; ///< 0x2C
     s16 prevSeqIdx; ///< 0x30
     s16 prevSeqSub; ///< 0x32
-    u8 unk34[552]; ///< 0x34
+    u8 unk34[4]; ///< 0x34
+    _cmpSeqBase_t seqMain; ///< 0x38
+    _cmpSeqBase_t seqPanel; ///< 0x58
+    _cmpSeqBase_t seqCursor; ///< 0x78
+    _cmpSeqBase_t seqIcon; ///< 0x98
+    _cmpSeqBase_t seqInfo; ///< 0xB8
+    _cmpSeqBase_t seqFade; ///< 0xD8
+    _cmpSeqBase_t seqOpen; ///< 0xF8
+    _cmpSeqBase_t seqClose; ///< 0x118
+    _cmpSeqBase_t seqIdle; ///< 0x138
+    _cmpStateBase_t mainState; ///< 0x158
+    _cmpStateBase_t panelState; ///< 0x170
+    _cmpStateBase_t cursorState; ///< 0x188
+    _cmpStateBase_t iconState; ///< 0x1A0
+    u8 unk1b8[24]; ///< 0x1B8
+    _cmpStateBase_t infoState; ///< 0x1D0
+    u8 unk1e8[24]; ///< 0x1E8
+    _cmpStateBase_t fadeState; ///< 0x200
+    _cmpStateBase_t openState; ///< 0x218
+    _cmpStateBase_t closeState; ///< 0x230
+    s16 skillIds[10]; ///< 0x248
     s16 entryNum; ///< 0x25C
     u8 unk25e[2]; ///< 0x25E
     s16 stockSkillId; ///< 0x260
     s16 skillId; ///< 0x262
     u8 unk264[1148]; ///< 0x264
     s16 cursorIdx; ///< 0x6E0
-    u8 unk6e2[34]; ///< 0x6E2
+    u8 unk6e2[18]; ///< 0x6E2
+    f32 animTimer; ///< 0x6F4
+    f32 field_6f8; ///< 0x6F8
+    f32 animTimerEnd; ///< 0x6FC
+    f32 field_700; ///< 0x700
     s32 pending; ///< 0x704
-    u8 unk708[496]; ///< 0x708
+    u8 unk708[116]; ///< 0x708
+    cmpParticleParam particleParam; ///< 0x77C
+    u8 unk838[192]; ///< 0x838
     s64 pSkillSeq; ///< 0x8F8
     u8 unk900[140]; ///< 0x900
     f32 alpha; ///< 0x98C
@@ -46,6 +76,26 @@ OFFSET_ASSERT(_cmp_skill_draw_type, unk2c, 44);
 OFFSET_ASSERT(_cmp_skill_draw_type, prevSeqIdx, 48);
 OFFSET_ASSERT(_cmp_skill_draw_type, prevSeqSub, 50);
 OFFSET_ASSERT(_cmp_skill_draw_type, unk34, 52);
+OFFSET_ASSERT(_cmp_skill_draw_type, seqMain, 56);
+OFFSET_ASSERT(_cmp_skill_draw_type, seqPanel, 88);
+OFFSET_ASSERT(_cmp_skill_draw_type, seqCursor, 120);
+OFFSET_ASSERT(_cmp_skill_draw_type, seqIcon, 152);
+OFFSET_ASSERT(_cmp_skill_draw_type, seqInfo, 184);
+OFFSET_ASSERT(_cmp_skill_draw_type, seqFade, 216);
+OFFSET_ASSERT(_cmp_skill_draw_type, seqOpen, 248);
+OFFSET_ASSERT(_cmp_skill_draw_type, seqClose, 280);
+OFFSET_ASSERT(_cmp_skill_draw_type, seqIdle, 312);
+OFFSET_ASSERT(_cmp_skill_draw_type, mainState, 344);
+OFFSET_ASSERT(_cmp_skill_draw_type, panelState, 368);
+OFFSET_ASSERT(_cmp_skill_draw_type, cursorState, 392);
+OFFSET_ASSERT(_cmp_skill_draw_type, iconState, 416);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk1b8, 440);
+OFFSET_ASSERT(_cmp_skill_draw_type, infoState, 464);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk1e8, 488);
+OFFSET_ASSERT(_cmp_skill_draw_type, fadeState, 512);
+OFFSET_ASSERT(_cmp_skill_draw_type, openState, 536);
+OFFSET_ASSERT(_cmp_skill_draw_type, closeState, 560);
+OFFSET_ASSERT(_cmp_skill_draw_type, skillIds, 584);
 OFFSET_ASSERT(_cmp_skill_draw_type, entryNum, 604);
 OFFSET_ASSERT(_cmp_skill_draw_type, unk25e, 606);
 OFFSET_ASSERT(_cmp_skill_draw_type, stockSkillId, 608);
@@ -53,8 +103,14 @@ OFFSET_ASSERT(_cmp_skill_draw_type, skillId, 610);
 OFFSET_ASSERT(_cmp_skill_draw_type, unk264, 612);
 OFFSET_ASSERT(_cmp_skill_draw_type, cursorIdx, 1760);
 OFFSET_ASSERT(_cmp_skill_draw_type, unk6e2, 1762);
+OFFSET_ASSERT(_cmp_skill_draw_type, animTimer, 1780);
+OFFSET_ASSERT(_cmp_skill_draw_type, field_6f8, 1784);
+OFFSET_ASSERT(_cmp_skill_draw_type, animTimerEnd, 1788);
+OFFSET_ASSERT(_cmp_skill_draw_type, field_700, 1792);
 OFFSET_ASSERT(_cmp_skill_draw_type, pending, 1796);
 OFFSET_ASSERT(_cmp_skill_draw_type, unk708, 1800);
+OFFSET_ASSERT(_cmp_skill_draw_type, particleParam, 1916);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk838, 2104);
 OFFSET_ASSERT(_cmp_skill_draw_type, pSkillSeq, 2296);
 OFFSET_ASSERT(_cmp_skill_draw_type, unk900, 2304);
 OFFSET_ASSERT(_cmp_skill_draw_type, alpha, 2444);
@@ -280,11 +336,16 @@ typedef struct cmpSkillWork_tag
 {
     u8 unk0[28]; ///< 0x0
     s32 activeIdx; ///< 0x1C
-    u8 unk20[572]; ///< 0x20
+    u8 unk20[552]; ///< 0x20
+    cmpMiscMemberList memberList; ///< 0x248
+    u8 unk250[12]; ///< 0x250
     s16 memberListId; ///< 0x25C
     u8 unk25e[1190]; ///< 0x25E
     s32 phase; ///< 0x704
-    u8 unk708[496]; ///< 0x708
+    u8 unk708[116]; ///< 0x708
+    cmpParticleParam flashParam; ///< 0x77C
+    u8 unk838[4]; ///< 0x838
+    cmpParticleParam particleParam; ///< 0x83C
     s64 pCampChar; ///< 0x8F8
     u8 unk900[140]; ///< 0x900
     f32 fadeAlpha; ///< 0x98C
@@ -297,10 +358,15 @@ SIZE_ASSERT(cmpSkillWork, 14312);
 OFFSET_ASSERT(cmpSkillWork, unk0, 0);
 OFFSET_ASSERT(cmpSkillWork, activeIdx, 28);
 OFFSET_ASSERT(cmpSkillWork, unk20, 32);
+OFFSET_ASSERT(cmpSkillWork, memberList, 584);
+OFFSET_ASSERT(cmpSkillWork, unk250, 592);
 OFFSET_ASSERT(cmpSkillWork, memberListId, 604);
 OFFSET_ASSERT(cmpSkillWork, unk25e, 606);
 OFFSET_ASSERT(cmpSkillWork, phase, 1796);
 OFFSET_ASSERT(cmpSkillWork, unk708, 1800);
+OFFSET_ASSERT(cmpSkillWork, flashParam, 1916);
+OFFSET_ASSERT(cmpSkillWork, unk838, 2104);
+OFFSET_ASSERT(cmpSkillWork, particleParam, 2108);
 OFFSET_ASSERT(cmpSkillWork, pCampChar, 2296);
 OFFSET_ASSERT(cmpSkillWork, unk900, 2304);
 OFFSET_ASSERT(cmpSkillWork, fadeAlpha, 2444);
@@ -375,7 +441,8 @@ typedef struct cmpSkill_tag
     s32 unk18c; ///< 0x1A4
     s32 unk190; ///< 0x1A8
     s32 unk194; ///< 0x1AC
-    u8 unk198[40]; ///< 0x1B0
+    u8 unk198[32]; ///< 0x1B0
+    cmpStateBaseWork stateBaseWork; ///< 0x1D0
     s32 mode; ///< 0x1D8
     u8 unk1dc_[20]; ///< 0x1DC
     s32 unk1d8; ///< 0x1F0
@@ -520,6 +587,7 @@ OFFSET_ASSERT(cmpSkill, unk18c, 420);
 OFFSET_ASSERT(cmpSkill, unk190, 424);
 OFFSET_ASSERT(cmpSkill, unk194, 428);
 OFFSET_ASSERT(cmpSkill, unk198, 432);
+OFFSET_ASSERT(cmpSkill, stateBaseWork, 464);
 OFFSET_ASSERT(cmpSkill, mode, 472);
 OFFSET_ASSERT(cmpSkill, unk1dc_, 476);
 OFFSET_ASSERT(cmpSkill, unk1d8, 496);
@@ -608,22 +676,22 @@ u32 *cmpInitCampSkill(cmpSkillWork *a0, s64 a1);
 void cmpSkillCreateSkillList(_cmp_skill_draw_type *cmpSkillDraw);
 char cmpChgActionCampSkill(_cmp_skill_draw_type *cmpSkillDraw, char Action);
 char cmpChgCursorCampSkill(_cmp_skill_draw_type *cmpSkillDraw, s32 type, s32 num);
-s64 cmpSkillTryLock(cmpSkillOnce *a0);
+s32 cmpSkillTryLock(cmpSkillOnce *a0);
 void cmpSkillUpdate(cmpSkill *a0);
 #ifdef __cplusplus
-void cmpSkillPageDrawItems(cmpPersonaMouseWork *a1, __n128 a1_);
+void cmpSkillPageDrawItems(cmpPersonaMouseWork *a1, __n128 a2);
 #else
-void cmpSkillPageDrawItems(void *a1, __n128 a1_);
+void cmpSkillPageDrawItems(void *a1, __n128 a2);
 #endif
 #ifdef __cplusplus
-s64 cmpSkillPageDrawHelp(cmpPersonaMouseWork *a1);
+s32 cmpSkillPageDrawHelp(cmpPersonaMouseWork *a1);
 #else
-s64 cmpSkillPageDrawHelp(void *a1);
+s32 cmpSkillPageDrawHelp(void *a1);
 #endif
 #ifdef __cplusplus
-void cmpSkillListPageDraw(cmpPersonaMouseWork *a1, cmpSkillListDraw_t *a1_);
+void cmpSkillListPageDraw(cmpPersonaMouseWork *a1, cmpSkillListDraw_t *a2);
 #else
-void cmpSkillListPageDraw(void *a1, cmpSkillListDraw_t *a1_);
+void cmpSkillListPageDraw(void *a1, cmpSkillListDraw_t *a2);
 #endif
 void cmpSkillResetUseState(cmpSkillUseState *a0);
 void cmpSkillResetCursor(cmpSkillCursor *a0);

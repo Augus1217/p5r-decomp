@@ -28,13 +28,13 @@ typedef struct fldMeshNode_tag
 {
     s64 pMesh; ///< 0x0
     s64 pNode; ///< 0x8
-    u8 unk10[4]; ///< 0x10
+    s32 flags; ///< 0x10
     u8 pad_14[4]; ///< 0x14
 } fldMeshNode;
 SIZE_ASSERT(fldMeshNode, 24);
 OFFSET_ASSERT(fldMeshNode, pMesh, 0);
 OFFSET_ASSERT(fldMeshNode, pNode, 8);
-OFFSET_ASSERT(fldMeshNode, unk10, 16);
+OFFSET_ASSERT(fldMeshNode, flags, 16);
 
 /// Size 0x93.
 typedef struct fldStageDone_tag
@@ -66,44 +66,58 @@ typedef struct fldStagePrep_tag
     u8 unk0[8]; ///< 0x0
     s64 pMesh; ///< 0x8
     s64 pNode; ///< 0x10
-    u8 unk18[8]; ///< 0x18
+    s32 meshFlags; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
     s64 pSubMesh; ///< 0x20
     s64 pSubNode; ///< 0x28
-    u8 unk30[8]; ///< 0x30
+    s32 subMeshFlags; ///< 0x30
+    u8 unk34[4]; ///< 0x34
     s64 pEpl; ///< 0x38
     s64 pEplNode; ///< 0x40
-    u8 unk48[76]; ///< 0x48
+    u8 eplFlags; ///< 0x48
+    u8 unk49[73]; ///< 0x49
+    u8 stateFlags; ///< 0x92
+    u8 unk93[1]; ///< 0x93
     u8 pad_94[4]; ///< 0x94
 } fldStagePrep;
 SIZE_ASSERT(fldStagePrep, 152);
 OFFSET_ASSERT(fldStagePrep, unk0, 0);
 OFFSET_ASSERT(fldStagePrep, pMesh, 8);
 OFFSET_ASSERT(fldStagePrep, pNode, 16);
-OFFSET_ASSERT(fldStagePrep, unk18, 24);
+OFFSET_ASSERT(fldStagePrep, meshFlags, 24);
+OFFSET_ASSERT(fldStagePrep, unk1c, 28);
 OFFSET_ASSERT(fldStagePrep, pSubMesh, 32);
 OFFSET_ASSERT(fldStagePrep, pSubNode, 40);
-OFFSET_ASSERT(fldStagePrep, unk30, 48);
+OFFSET_ASSERT(fldStagePrep, subMeshFlags, 48);
+OFFSET_ASSERT(fldStagePrep, unk34, 52);
 OFFSET_ASSERT(fldStagePrep, pEpl, 56);
 OFFSET_ASSERT(fldStagePrep, pEplNode, 64);
-OFFSET_ASSERT(fldStagePrep, unk48, 72);
+OFFSET_ASSERT(fldStagePrep, eplFlags, 72);
+OFFSET_ASSERT(fldStagePrep, unk49, 73);
+OFFSET_ASSERT(fldStagePrep, stateFlags, 146);
+OFFSET_ASSERT(fldStagePrep, unk93, 147);
 
 /// Size 0x98.
 typedef struct fldStageRes_tag
 {
     s64 pName; ///< 0x0
-    u8 unk8[48]; ///< 0x8
+    fldMeshNode meshNode; ///< 0x8
+    fldMeshNode subMeshNode; ///< 0x20
     s64 pEpl; ///< 0x38
     s64 pNode; ///< 0x40
-    u8 unk48[74]; ///< 0x48
+    s32 nodeFlags; ///< 0x48
+    u8 unk4c[70]; ///< 0x4C
     s16 flags; ///< 0x92
     u8 pad_94[4]; ///< 0x94
 } fldStageRes;
 SIZE_ASSERT(fldStageRes, 152);
 OFFSET_ASSERT(fldStageRes, pName, 0);
-OFFSET_ASSERT(fldStageRes, unk8, 8);
+OFFSET_ASSERT(fldStageRes, meshNode, 8);
+OFFSET_ASSERT(fldStageRes, subMeshNode, 32);
 OFFSET_ASSERT(fldStageRes, pEpl, 56);
 OFFSET_ASSERT(fldStageRes, pNode, 64);
-OFFSET_ASSERT(fldStageRes, unk48, 72);
+OFFSET_ASSERT(fldStageRes, nodeFlags, 72);
+OFFSET_ASSERT(fldStageRes, unk4c, 76);
 OFFSET_ASSERT(fldStageRes, flags, 146);
 
 /// Size 0x98.
@@ -112,13 +126,16 @@ typedef struct fldStageRun_tag
     s64 pTexture; ///< 0x0
     s64 pMesh; ///< 0x8
     s64 pNode; ///< 0x10
-    u8 unk18[8]; ///< 0x18
+    s32 mainFlags; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
     s64 pSubMesh; ///< 0x20
     s64 pSubNode; ///< 0x28
-    u8 unk30[8]; ///< 0x30
+    u8 subFlags; ///< 0x30
+    u8 unk31[7]; ///< 0x31
     s64 pEpl; ///< 0x38
     s64 pRootNode; ///< 0x40
-    u8 unk48[8]; ///< 0x48
+    u8 eplFlags; ///< 0x48
+    u8 unk49[7]; ///< 0x49
     s32 loopPhase; ///< 0x50
     f32 loopLen; ///< 0x54
     f32 loopDelay; ///< 0x58
@@ -144,13 +161,16 @@ SIZE_ASSERT(fldStageRun, 152);
 OFFSET_ASSERT(fldStageRun, pTexture, 0);
 OFFSET_ASSERT(fldStageRun, pMesh, 8);
 OFFSET_ASSERT(fldStageRun, pNode, 16);
-OFFSET_ASSERT(fldStageRun, unk18, 24);
+OFFSET_ASSERT(fldStageRun, mainFlags, 24);
+OFFSET_ASSERT(fldStageRun, unk1c, 28);
 OFFSET_ASSERT(fldStageRun, pSubMesh, 32);
 OFFSET_ASSERT(fldStageRun, pSubNode, 40);
-OFFSET_ASSERT(fldStageRun, unk30, 48);
+OFFSET_ASSERT(fldStageRun, subFlags, 48);
+OFFSET_ASSERT(fldStageRun, unk31, 49);
 OFFSET_ASSERT(fldStageRun, pEpl, 56);
 OFFSET_ASSERT(fldStageRun, pRootNode, 64);
-OFFSET_ASSERT(fldStageRun, unk48, 72);
+OFFSET_ASSERT(fldStageRun, eplFlags, 72);
+OFFSET_ASSERT(fldStageRun, unk49, 73);
 OFFSET_ASSERT(fldStageRun, loopPhase, 80);
 OFFSET_ASSERT(fldStageRun, loopLen, 84);
 OFFSET_ASSERT(fldStageRun, loopDelay, 88);

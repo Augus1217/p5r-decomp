@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
+#include "app/field/fldFSM.h"
 
 /// Size 0x670.
 typedef struct fldEmyBaseCreateTask_tag
@@ -28,11 +30,13 @@ OFFSET_ASSERT(fldEmyBaseCreateTask, pBase, 1640);
 /// Size 0x670.
 typedef struct fldEmyBaseOwner_tag
 {
-    u8 unk0[1640]; ///< 0x0
+    u8 unk0[1592]; ///< 0x0
+    fldFSM_t fsm; ///< 0x638
     s64 pTask; ///< 0x668
 } fldEmyBaseOwner;
 SIZE_ASSERT(fldEmyBaseOwner, 1648);
 OFFSET_ASSERT(fldEmyBaseOwner, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseOwner, fsm, 1592);
 OFFSET_ASSERT(fldEmyBaseOwner, pTask, 1640);
 
 /// Size 0x670.
@@ -40,7 +44,8 @@ typedef struct fldEmyChaseUnit_tag
 {
     u8 unk0[1496]; ///< 0x0
     s64 pTask; ///< 0x5D8
-    u8 unk5e0[80]; ///< 0x5E0
+    u8 unk5e0[64]; ///< 0x5E0
+    _VmathVector3 moveDir; ///< 0x620
     f32 walkSpd; ///< 0x630
     u8 unk634[52]; ///< 0x634
     s64 pWork; ///< 0x668
@@ -49,6 +54,7 @@ SIZE_ASSERT(fldEmyChaseUnit, 1648);
 OFFSET_ASSERT(fldEmyChaseUnit, unk0, 0);
 OFFSET_ASSERT(fldEmyChaseUnit, pTask, 1496);
 OFFSET_ASSERT(fldEmyChaseUnit, unk5e0, 1504);
+OFFSET_ASSERT(fldEmyChaseUnit, moveDir, 1568);
 OFFSET_ASSERT(fldEmyChaseUnit, walkSpd, 1584);
 OFFSET_ASSERT(fldEmyChaseUnit, unk634, 1588);
 OFFSET_ASSERT(fldEmyChaseUnit, pWork, 1640);
@@ -146,14 +152,14 @@ bool fldEmyAltCheckSearchFsmState(void *a1);
 #endif
 s64 fldMainNoop(void);
 #ifdef __cplusplus
-s64 fldEnemyTaskReleaseWithFlag(fldEmyBaseStateUnit *a1, char a1_);
+s64 fldEnemyTaskReleaseWithFlag(fldEmyBaseStateUnit *a1, char a2);
 #else
-s64 fldEnemyTaskReleaseWithFlag(void *a1, char a1_);
+s64 fldEnemyTaskReleaseWithFlag(void *a1, char a2);
 #endif
 void fldMainSetVectors(fldMainSetVectorsTask *a0, u32 *a1, u32 *a2);
 s64 fldMainCheckWaitEnd(fldMainCheckWaitTask *a0);
 s64 fldEnemyEnterPath(fldEmyBaseOwner *a0);
-s64 j_fldEmyBasePathRun(s64 a1, long double a1_);
+s64 j_fldEmyBasePathRun(s64 a1, long double a2);
 s64 fldEnemyExitPath(fldEmyBaseOwner *a0);
 s64 j_fldEmyBasePathTrans(s64 a1);
 s64 fldMainClearState(fldMainClearStateTask *a0);

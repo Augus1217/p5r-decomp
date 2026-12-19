@@ -11,8 +11,8 @@ public:
     s64 m_timestamp; ///< 0x0
 
     ReturnBuffer24 GetTime();
-    ReturnBuffer24 ConvertTimeoutToDeadline(unsigned int a0);
-    s64 ConvertDeadlineToTimeout(nn::nex::Time a0);
+    ReturnBuffer24 ConvertTimeoutToDeadline(u32 a0);
+    s32 ConvertDeadlineToTimeout(nn::nex::Time a0);
 };
 } }
 SIZE_ASSERT(nn::nex::Time, 8);

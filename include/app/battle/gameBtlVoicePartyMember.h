@@ -10,10 +10,10 @@ class gameBtlVoicePartyMember : public btlMsgDispatcher
 public:
     virtual void PlayVictoryVoice(btl::Package *a0);
     ~gameBtlVoicePartyMember();
-    void PlayEventVoice(long a0, btl::Package *a3);
+    void PlayEventVoice(s64 a0, btl::Package *a3);
     void PlayStartVoice(btl::Package *a0);
-    s64 PlayMessageVoice(btl::Package *a0, short a3);
-    s64 PlayMessageVoiceFlag(long a0, long a1, char a2);
+    s64 PlayMessageVoice(btl::Package *a0, s16 a3);
+    s64 PlayMessageVoiceFlag(s64 a0, s64 a1, char a2);
     virtual void PlayDamageVoice(btl::Package *a0);
     virtual void PlayDownVoice(btl::Package *a0);
     void ResetVoice();

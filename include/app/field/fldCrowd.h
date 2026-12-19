@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/camera/btlCamera.h"
 
@@ -205,7 +205,8 @@ OFFSET_ASSERT(fldCrowdObjUnload, pParts, 144);
 typedef struct fldCrowdObj_tag
 {
     s32 unk0; ///< 0x0
-    u8 unk4[2]; ///< 0x4
+    u8 objFlags; ///< 0x4
+    u8 unk5[1]; ///< 0x5
     s8 flags; ///< 0x6
     u8 unk7[17]; ///< 0x7
     f32 unk18; ///< 0x18
@@ -252,7 +253,8 @@ typedef struct fldCrowdObj_tag
 } fldCrowdObj;
 SIZE_ASSERT(fldCrowdObj, 264);
 OFFSET_ASSERT(fldCrowdObj, unk0, 0);
-OFFSET_ASSERT(fldCrowdObj, unk4, 4);
+OFFSET_ASSERT(fldCrowdObj, objFlags, 4);
+OFFSET_ASSERT(fldCrowdObj, unk5, 5);
 OFFSET_ASSERT(fldCrowdObj, flags, 6);
 OFFSET_ASSERT(fldCrowdObj, unk7, 7);
 OFFSET_ASSERT(fldCrowdObj, unk18, 24);
@@ -348,7 +350,9 @@ OFFSET_ASSERT(fldModelListHead, isLinked, 8);
 /// Size 0x98.
 typedef struct fldModelNode_tag
 {
-    u8 unk0[72]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    u8 flags; ///< 0x4
+    u8 unk5[67]; ///< 0x5
     s32 partCount; ///< 0x48
     u8 unk4c[4]; ///< 0x4C
     s64 pNode; ///< 0x50
@@ -357,6 +361,8 @@ typedef struct fldModelNode_tag
 } fldModelNode;
 SIZE_ASSERT(fldModelNode, 152);
 OFFSET_ASSERT(fldModelNode, unk0, 0);
+OFFSET_ASSERT(fldModelNode, flags, 4);
+OFFSET_ASSERT(fldModelNode, unk5, 5);
 OFFSET_ASSERT(fldModelNode, partCount, 72);
 OFFSET_ASSERT(fldModelNode, unk4c, 76);
 OFFSET_ASSERT(fldModelNode, pNode, 80);
@@ -571,9 +577,9 @@ void fldCrowdObjUpdate(fldCrowdMng *a0);
 void fldModelListUpdate(fldUnitAnimalAction *a0);
 s64 fldModelCompareDepth(fldSortKey *a0, fldSortKeyRef *a1);
 s64 *fldModelCreate(fldModelInfo *a0, s64 a1);
-s64 fldModelSetFlag(fldUnitAnimalSlot *a0);
-s64 fldCrowdObjRequest(fldCrowdObjLoad *a0);
-s64 fldCrowdObjSetup(fldCrowdObj *a0, s64 a1);
+s32 fldModelSetFlag(fldUnitAnimalSlot *a0);
+s32 fldCrowdObjRequest(fldCrowdObjLoad *a0);
+s32 fldCrowdObjSetup(fldCrowdObj *a0, s64 a1);
 void fldVecTableGetEntry(s64 a0, s32 a1, fldSpdKeyFrames *a2);
 s64 fldModelSetScale(fldUnitAnimalTimer *a0, _VmathVector3 *a1);
 void fldModelNop(s64 a0, s32 a1);

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 void criAtomExPlayback_Finalize(void);
-s64 criAtomExPlayback_GetCount(void);
+s32 criAtomExPlayback_GetCount(void);
 CriAtomExPlaybackInfoTag *criAtomExPlaybackInfo_AllocateInfo(CriAtomExPlayerParameter *a0, char *a1);
 void criAtomExPlaybackInfo_FreeInfo(CriAtomExPlaybackInfoTag *a0);
 void criAtomExPlaybackInfo_RemovePlayingCueOfCategories(void *a0);

@@ -16,9 +16,9 @@ public:
     ~PRUDPStreamTemplateImp();
     s64 GetVersion();
     s64 VersionNegotiation(nn::nex::Packet *a0, nn::nex::Packet *a1);
-    s64 CalcSendConnectionSignature(nn::nex::Packet *a0, nn::nex::TransportSignatureGenerator *a1, unsigned char a2, nn::nex::SignatureBytes *a3);
-    s64 GetSendConnectionSignature(nn::nex::Packet *a0, nn::nex::TransportSignatureGenerator *a1, unsigned char a2, nn::nex::SignatureBytes *a3);
-    s64 CheckSignature(nn::nex::InetAddress *a0, unsigned short a1, unsigned char a2, nn::nex::Packet *a3, nn::nex::Key *a4, nn::nex::TransportSignatureGenerator *a5, nn::nex::SignatureBytes *a6, nn::nex::PRUDPMessageInterface::SignatureMethod a7);
+    s64 CalcSendConnectionSignature(nn::nex::Packet *a0, nn::nex::TransportSignatureGenerator *a1, u8 a2, nn::nex::SignatureBytes *a3);
+    s64 GetSendConnectionSignature(nn::nex::Packet *a0, nn::nex::TransportSignatureGenerator *a1, u8 a2, nn::nex::SignatureBytes *a3);
+    s64 CheckSignature(nn::nex::InetAddress *a0, u16 a1, u8 a2, nn::nex::Packet *a3, nn::nex::Key *a4, nn::nex::TransportSignatureGenerator *a5, nn::nex::SignatureBytes *a6, nn::nex::PRUDPMessageInterface::SignatureMethod a7);
     s64 GetStreamType();
 };
 } }
@@ -34,20 +34,22 @@ class Packet
 {
 public:
     s64 m_vtable; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_refCount; ///< 0x8
     s8 m_isSent; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
     s64 m_pNext; ///< 0x10
     s64 m_pPrev; ///< 0x18
     u8 m_unk20[32]; ///< 0x20
     s8 m_streamIndex; ///< 0x40
-    u8 m_unk41[2]; ///< 0x41
+    u8 m_unk41[1]; ///< 0x41
+    u8 m_streamType; ///< 0x42
     s8 m_ctrlFlags; ///< 0x43
-    u8 m_unk44[1]; ///< 0x44
+    u8 m_port; ///< 0x44
     s8 m_option; ///< 0x45
     u8 m_unk46[18]; ///< 0x46
     s64 m_payloadSize; ///< 0x58
-    u8 m_unk60[16]; ///< 0x60
+    s16 m_packetType; ///< 0x60
+    u8 m_unk62[14]; ///< 0x62
     s16 m_seqId; ///< 0x70
     u8 m_unk72[30]; ///< 0x72
     s64 m_connectionId; ///< 0x90
@@ -62,7 +64,9 @@ public:
     s16 m_headerSize; ///< 0xAC
     u8 m_unkae[30]; ///< 0xAE
     s8 m_isEnabled; ///< 0xCC
-    u8 m_unkcd[35]; ///< 0xCD
+    u8 m_unkcd[3]; ///< 0xCD
+    s32 m_optionFlags; ///< 0xD0
+    u8 m_unkd4[28]; ///< 0xD4
     s64 m_pEndpoint; ///< 0xF0
     u8 m_unkf8[2]; ///< 0xF8
     s16 m_protoType; ///< 0xFA
@@ -81,7 +85,7 @@ public:
 } }
 SIZE_ASSERT(nn::nex::Packet, 320);
 OFFSET_ASSERT(nn::nex::Packet, m_vtable, 0);
-OFFSET_ASSERT(nn::nex::Packet, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::Packet, m_refCount, 8);
 OFFSET_ASSERT(nn::nex::Packet, m_isSent, 12);
 OFFSET_ASSERT(nn::nex::Packet, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::Packet, m_pNext, 16);
@@ -89,12 +93,14 @@ OFFSET_ASSERT(nn::nex::Packet, m_pPrev, 24);
 OFFSET_ASSERT(nn::nex::Packet, m_unk20, 32);
 OFFSET_ASSERT(nn::nex::Packet, m_streamIndex, 64);
 OFFSET_ASSERT(nn::nex::Packet, m_unk41, 65);
+OFFSET_ASSERT(nn::nex::Packet, m_streamType, 66);
 OFFSET_ASSERT(nn::nex::Packet, m_ctrlFlags, 67);
-OFFSET_ASSERT(nn::nex::Packet, m_unk44, 68);
+OFFSET_ASSERT(nn::nex::Packet, m_port, 68);
 OFFSET_ASSERT(nn::nex::Packet, m_option, 69);
 OFFSET_ASSERT(nn::nex::Packet, m_unk46, 70);
 OFFSET_ASSERT(nn::nex::Packet, m_payloadSize, 88);
-OFFSET_ASSERT(nn::nex::Packet, m_unk60, 96);
+OFFSET_ASSERT(nn::nex::Packet, m_packetType, 96);
+OFFSET_ASSERT(nn::nex::Packet, m_unk62, 98);
 OFFSET_ASSERT(nn::nex::Packet, m_seqId, 112);
 OFFSET_ASSERT(nn::nex::Packet, m_unk72, 114);
 OFFSET_ASSERT(nn::nex::Packet, m_connectionId, 144);
@@ -110,6 +116,8 @@ OFFSET_ASSERT(nn::nex::Packet, m_headerSize, 172);
 OFFSET_ASSERT(nn::nex::Packet, m_unkae, 174);
 OFFSET_ASSERT(nn::nex::Packet, m_isEnabled, 204);
 OFFSET_ASSERT(nn::nex::Packet, m_unkcd, 205);
+OFFSET_ASSERT(nn::nex::Packet, m_optionFlags, 208);
+OFFSET_ASSERT(nn::nex::Packet, m_unkd4, 212);
 OFFSET_ASSERT(nn::nex::Packet, m_pEndpoint, 240);
 OFFSET_ASSERT(nn::nex::Packet, m_unkf8, 248);
 OFFSET_ASSERT(nn::nex::Packet, m_protoType, 250);

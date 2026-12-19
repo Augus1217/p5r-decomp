@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/qResult.h"
 
 namespace nn { namespace nex { 
 /// Size 0x158.
@@ -18,7 +19,7 @@ public:
     s64 m_pStreamManager; ///< 0xB8
     s64 m_pStream; ///< 0xC0
     s64 m_callContext; ///< 0xC8
-    u8 m_unkd0[4]; ///< 0xD0
+    u32 m_isAborted; ///< 0xD0
     u8 m_isDone; ///< 0xD4
     u8 m_unkd5[3]; ///< 0xD5
     s64 m_pResponse; ///< 0xD8
@@ -31,14 +32,14 @@ public:
     s64 m_pCallback; ///< 0x108
     s64 m_pCredentials; ///< 0x110
     s64 m_pOptions; ///< 0x118
-    u8 m_unk120[24]; ///< 0x120
+    nn::nex::qResult m_result; ///< 0x120
     s64 m_deadline; ///< 0x138
     s32 m_errorCount; ///< 0x140
     u8 m_unk144[4]; ///< 0x144
     s64 m_pResultOut; ///< 0x148
     s64 m_pServiceInfo; ///< 0x150
 
-    JobBackEndServicesLogout(unsigned int a0, nn::nex::BackEndServices *a1, nn::nex::Credentials *a2);
+    JobBackEndServicesLogout(u32 a0, nn::nex::BackEndServices *a1, nn::nex::Credentials *a2);
     ~JobBackEndServicesLogout();
     s64 MarkCredentialsInvalid();
     s64 ProcessSecConnDisconnectionResult();
@@ -57,7 +58,7 @@ OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pClient, 176);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pStreamManager, 184);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pStream, 192);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_callContext, 200);
-OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_unkd0, 208);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_isAborted, 208);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_isDone, 212);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_unkd5, 213);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pResponse, 216);
@@ -70,7 +71,7 @@ OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pEndPoint, 256);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pCallback, 264);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pCredentials, 272);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pOptions, 280);
-OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_unk120, 288);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_result, 288);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_deadline, 312);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_errorCount, 320);
 OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_unk144, 324);

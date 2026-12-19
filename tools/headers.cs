@@ -1979,10 +1979,11 @@ sealed partial class Emitter
     /// The parameter list of a prototype ("s32 a0, T *p") and its types alone, null when a type cannot be written.
     static readonly Dictionary<string, string> DemangledBuiltin = new(StringComparer.Ordinal)
     {
-        ["void"] = "void", ["bool"] = "bool", ["char"] = "char", ["signed char"] = "signed char", ["unsigned char"] = "unsigned char",
-        ["short"] = "short", ["unsigned short"] = "unsigned short", ["int"] = "int", ["unsigned int"] = "unsigned int",
-        ["long"] = "long", ["unsigned long"] = "unsigned long", ["long long"] = "long long",
-        ["unsigned long long"] = "unsigned long long", ["float"] = "float", ["double"] = "double",
+        // the project typedefs are these exact types, so the mangled names stay the same; char and long long are not
+        ["void"] = "void", ["bool"] = "bool", ["char"] = "char", ["signed char"] = "s8", ["unsigned char"] = "u8",
+        ["short"] = "s16", ["unsigned short"] = "u16", ["int"] = "s32", ["unsigned int"] = "u32",
+        ["long"] = "s64", ["unsigned long"] = "u64", ["long long"] = "long long",
+        ["unsigned long long"] = "unsigned long long", ["float"] = "f32", ["double"] = "f64",
         ["long double"] = "long double", ["wchar_t"] = "wchar_t", ["char16_t"] = "char16_t", ["char32_t"] = "char32_t",
         ["__int128"] = "__int128", ["unsigned __int128"] = "unsigned __int128", ["decltype(nullptr)"] = "decltype(nullptr)",
     };
@@ -2253,8 +2254,8 @@ sealed partial class Emitter
                 return null;
             string name = i < idaNames.Count && args.Count == idaNames.Count ? idaNames[i] : "";
             if (!IsName(name) || typeNames.Contains(name) || globals.Contains(name) || !used.Add(name))
-                for (name = "a" + i; !used.Add(name);)
-                    name += "_";
+                for (int k = i; !used.Add(name = "a" + k);)
+                    k++;
             parts.Add(type.Contains("(*)") ? type.Replace("(*)", "(*" + name + ")")
                       : type + (type.EndsWith('*') || type.EndsWith('&') ? "" : " ") + name);
             types.Add(type);
@@ -2284,8 +2285,8 @@ sealed partial class Emitter
             if (!decl.Declared)
                 return null;
             if (!IsName(name) || typeNames.Contains(name) || globals.Contains(name) || !used.Add(name))
-                for (name = "a" + index; !used.Add(name);)
-                    name += "_";
+                for (int k = index; !used.Add(name = "a" + k);)
+                    k++;
             parts.Add(decl.Declare(name));
             types.Add(decl.Declare(""));
             index++;

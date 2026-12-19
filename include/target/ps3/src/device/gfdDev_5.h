@@ -30,8 +30,8 @@ OFFSET_ASSERT(gfdIdTriple, pState, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdDevReturnZero2(void);
-s64 gfdDevReturnZero3(void);
+s32 gfdDevReturnZero2(void);
+s32 gfdDevReturnZero3(void);
 void gfdDevNop4(void);
 void gfdDevNop5(void);
 void gfdDevInitIdTriple(gfdIdTriple *a1);

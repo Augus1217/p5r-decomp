@@ -103,12 +103,14 @@ OFFSET_ASSERT(gfdDevShaderConstants, pBuffer, 152);
 /// Size 0x4E8.
 typedef struct gfdDevShaderRefList_tag
 {
-    u8 unk0[1248]; ///< 0x0
+    u8 unk0[224]; ///< 0x0
+    s64 refs[128]; ///< 0xE0
     s32 refNum; ///< 0x4E0
     u8 unk4e4[4]; ///< 0x4E4
 } gfdDevShaderRefList;
 SIZE_ASSERT(gfdDevShaderRefList, 1256);
 OFFSET_ASSERT(gfdDevShaderRefList, unk0, 0);
+OFFSET_ASSERT(gfdDevShaderRefList, refs, 224);
 OFFSET_ASSERT(gfdDevShaderRefList, refNum, 1248);
 OFFSET_ASSERT(gfdDevShaderRefList, unk4e4, 1252);
 
@@ -402,7 +404,8 @@ typedef struct gfdDeviceRenderContext_tag
     f32 invScale; ///< 0x2CC
     u8 unk2d0[44]; ///< 0x2D0
     f32 unk2fc; ///< 0x2FC
-    u8 unk300[160]; ///< 0x300
+    u8 savedState[80]; ///< 0x300
+    u8 prevSavedState[80]; ///< 0x350
     s32 stateFlags; ///< 0x3A0
     gfdRenderContextBuffer buffer; ///< 0x3A4
     s64 unk5e0; ///< 0x5E0
@@ -433,7 +436,8 @@ OFFSET_ASSERT(gfdDeviceRenderContext, slotMask, 712);
 OFFSET_ASSERT(gfdDeviceRenderContext, invScale, 716);
 OFFSET_ASSERT(gfdDeviceRenderContext, unk2d0, 720);
 OFFSET_ASSERT(gfdDeviceRenderContext, unk2fc, 764);
-OFFSET_ASSERT(gfdDeviceRenderContext, unk300, 768);
+OFFSET_ASSERT(gfdDeviceRenderContext, savedState, 768);
+OFFSET_ASSERT(gfdDeviceRenderContext, prevSavedState, 848);
 OFFSET_ASSERT(gfdDeviceRenderContext, stateFlags, 928);
 OFFSET_ASSERT(gfdDeviceRenderContext, buffer, 932);
 OFFSET_ASSERT(gfdDeviceRenderContext, unk5e0, 1504);
@@ -540,17 +544,21 @@ SIZE_ASSERT(gfdDeviceRenderStateObject, 8);
 /// Size 0x24.
 typedef struct gfdDeviceRenderStateParams_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 minFilter; ///< 0x0
     s32 stateKey; ///< 0x4
-    u8 unk8[12]; ///< 0x8
+    s32 magFilter; ///< 0x8
+    s32 mipFilter; ///< 0xC
+    s32 wrapMode; ///< 0x10
     s32 stateMode; ///< 0x14
     u8 unk18[8]; ///< 0x18
     s32 value; ///< 0x20
 } gfdDeviceRenderStateParams;
 SIZE_ASSERT(gfdDeviceRenderStateParams, 36);
-OFFSET_ASSERT(gfdDeviceRenderStateParams, unk0, 0);
+OFFSET_ASSERT(gfdDeviceRenderStateParams, minFilter, 0);
 OFFSET_ASSERT(gfdDeviceRenderStateParams, stateKey, 4);
-OFFSET_ASSERT(gfdDeviceRenderStateParams, unk8, 8);
+OFFSET_ASSERT(gfdDeviceRenderStateParams, magFilter, 8);
+OFFSET_ASSERT(gfdDeviceRenderStateParams, mipFilter, 12);
+OFFSET_ASSERT(gfdDeviceRenderStateParams, wrapMode, 16);
 OFFSET_ASSERT(gfdDeviceRenderStateParams, stateMode, 20);
 OFFSET_ASSERT(gfdDeviceRenderStateParams, unk18, 24);
 OFFSET_ASSERT(gfdDeviceRenderStateParams, value, 32);
@@ -648,12 +656,14 @@ OFFSET_ASSERT(gfdDeviceTextureBody, elemSize, 184);
 /// Size 0xB8.
 typedef struct gfdDeviceTextureHeaderEx_tag
 {
-    u8 unk0[176]; ///< 0x0
+    u8 unk0[128]; ///< 0x0
+    s64 lodTable[6]; ///< 0x80
     s32 flags; ///< 0xB0
     s32 refCount; ///< 0xB4
 } gfdDeviceTextureHeaderEx;
 SIZE_ASSERT(gfdDeviceTextureHeaderEx, 184);
 OFFSET_ASSERT(gfdDeviceTextureHeaderEx, unk0, 0);
+OFFSET_ASSERT(gfdDeviceTextureHeaderEx, lodTable, 128);
 OFFSET_ASSERT(gfdDeviceTextureHeaderEx, flags, 176);
 OFFSET_ASSERT(gfdDeviceTextureHeaderEx, refCount, 180);
 
@@ -829,7 +839,7 @@ void gfdDevConstantStateSetScreenParams(gfdDeviceRenderContext *a0, f32 a1, f32 
 void gfdDevCmdClearGeometryRes(gfdDevCmdGeometryResState *a0);
 void gfdDevCmdSelectSkinBuffers(gfdDevSkinBuffers *a0, s64 a1, s64 a2, s32 a3, s32 a4, s64 a5, s32 a6);
 s64 gfdDevCmdBindSkinnedGeometry(s64 a0, gfdDevSkinBuffers *a1);
-s64 gfdDeviceRenderLookupFormatByte(s64 a1);
+s32 gfdDeviceRenderLookupFormatByte(s64 a1);
 s64 gfdDevTextureStateCreate(void);
 void gfdDevStateBlockClear(gfdDeviceRenderContext *a0);
 s64 j_gfdMemFree_26(s64 a1);
@@ -841,7 +851,7 @@ void gfdDevTextureStateApply(gfdDeviceRenderContext *a0, void *a1);
 void gfdDevTextureStateSetTexture(gfdDeviceRenderContext *a0, u32 a1, s64 *a2);
 void gfdDevTextureStateSetSampler(gfdDeviceRenderStateSet *a0, u32 a1, gfdDeviceRenderStateParams *a2);
 s64 gfdDevBindShaderConstants(gfdDevShaderConstants *a0);
-s64 gfdDevFrameResourceAdd(s64 a1, s64 a1_, s64 a3);
+s64 gfdDevFrameResourceAdd(s64 a1, s64 a2, s64 a3);
 s64 gfdDevFrameResourceReleaseAll(s64 a1);
 void gfdDevSetRenderTargetTexture(u32 a0, gfdExtensionPair *a1);
 void gfdDevSetRenderTarget(u32 a0, gfdDeviceSurfaceTexture *a1);

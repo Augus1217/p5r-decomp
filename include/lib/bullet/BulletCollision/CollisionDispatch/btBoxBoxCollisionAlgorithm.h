@@ -25,7 +25,7 @@ public:
 class bulletConvexHull : public btActivatingCollisionAlgorithm
 {
 public:
-    bulletConvexHull(long a0, unsigned long *a1, long a2, long a3);
+    bulletConvexHull(s64 a0, u64 *a1, s64 a2, s64 a3);
 };
 SIZE_ASSERT(bulletConvexHull, 10624);
 

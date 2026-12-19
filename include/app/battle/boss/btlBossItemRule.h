@@ -260,12 +260,12 @@ public:
     virtual s64 BossProsecutorCalcEfficacy();
     virtual s64 SetSkillLastAffect();
     virtual s64 ActionEndTurn();
-    virtual s64 CheckItemUse(long a0, btlBossActionContext *a3);
+    virtual s64 CheckItemUse(s64 a0, btlBossActionContext *a3);
     virtual s64 ActionDispatch();
     virtual s64 ActionPrepare();
     virtual s64 ActionReinforcement();
     virtual s64 IsExtensionCheckHoldUp();
-    virtual s64 IsEnemyTarget(long a0, btlBossActionData *a1);
+    virtual s64 IsEnemyTarget(s64 a0, btlBossActionData *a1);
     virtual s64 IsMiss();
     virtual s64 IsRecoveryDown();
     virtual s64 IsPersonaPreparationAppearance();

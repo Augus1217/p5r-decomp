@@ -24,7 +24,7 @@ s64 movieViewerCheckTask(void);
 s64 movieViewerUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime);
 void scrMovieViewerTaskDell(gfdTask *a0);
 gfdTask *scrMovieViewerRequestEnd(void);
-s32 sprMoviePlayStartArg(s32 a1, sprMoviePlayParam *a1_);
+s32 sprMoviePlayStartArg(s32 a1, sprMoviePlayParam *a2);
 #ifdef __cplusplus
 }
 #endif

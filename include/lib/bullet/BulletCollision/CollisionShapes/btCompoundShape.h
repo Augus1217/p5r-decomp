@@ -12,8 +12,8 @@ public:
     void *m_userPointer; ///< 0x10
 
     virtual ~btCollisionShape();
-    f32 getBoundingSphere(btVector3 &a0, float &a1) const;
-    f32 getContactBreakingThreshold(float a0) const;
+    f32 getBoundingSphere(btVector3 &a0, f32 &a1) const;
+    f32 getContactBreakingThreshold(f32 a0) const;
     f32 getAngularMotionDisc() const;
     const char *serialize(void *a0, btSerializer *a1) const;
     s64 serializeSingleShape(btSerializer *a0) const;

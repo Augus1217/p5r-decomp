@@ -108,19 +108,19 @@ OFFSET_ASSERT(appSaveBlockData, unk13c, 316);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldProcOptionTableSave(s64 a1, s64 a1_, s64 a3);
+s64 fldProcOptionTableSave(s64 a1, s64 a2, s64 a3);
 u16 *fldProcOptionTableSwapEndian(appSaveBlockData *a0);
-s64 fldProcOptionTableLoad(s64 a1, s64 a1_, s64 a3);
-s64 fldProcOptionPointSave(s64 a1, s64 a1_, s64 a3);
-s64 fldProcOptionPointLoad(s64 a1, s64 a1_, s64 a3);
-s64 gameSaveHeaderWrite(s64 a1, s64 a1_, s64 a3);
-s64 gameSaveHeaderRead(s64 a1, s64 a1_, s64 a3);
-s64 gameSaveSystemWrite(s64 a1, s64 a1_, s64 a3);
-s64 gameSaveSystemRead(s64 a1, s64 a1_, s64 a3);
-s64 gameSaveSystemExtWrite(s64 a1, s64 a1_, s64 a3);
+s64 fldProcOptionTableLoad(s64 a1, s64 a2, s64 a3);
+s64 fldProcOptionPointSave(s64 a1, s64 a2, s64 a3);
+s64 fldProcOptionPointLoad(s64 a1, s64 a2, s64 a3);
+s64 gameSaveHeaderWrite(s64 a1, s64 a2, s64 a3);
+s64 gameSaveHeaderRead(s64 a1, s64 a2, s64 a3);
+s64 gameSaveSystemWrite(s64 a1, s64 a2, s64 a3);
+s64 gameSaveSystemRead(s64 a1, s64 a2, s64 a3);
+s64 gameSaveSystemExtWrite(s64 a1, s64 a2, s64 a3);
 void gameSaveSystemExtSwap(u32 *a0);
-s64 gameSaveSystemExtRead(s64 a1, s64 a1_, s64 a3);
-s64 gameSaveTableWrite(s64 a1, s64 a1_, s64 a3);
+s64 gameSaveSystemExtRead(s64 a1, s64 a2, s64 a3);
+s64 gameSaveTableWrite(s64 a1, s64 a2, s64 a3);
 #ifdef __cplusplus
 }
 #endif

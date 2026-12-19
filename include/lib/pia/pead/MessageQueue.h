@@ -16,11 +16,11 @@ public:
 
     MessageQueue();
     ~MessageQueue();
-    void allocate(int a0, pead::Heap *a1);
+    void allocate(s32 a0, pead::Heap *a1);
     u64 free();
-    static void Send(nn::os::MessageQueueType *a0, unsigned long a1, int a2);
+    static void Send(nn::os::MessageQueueType *a0, u64 a1, s32 a2);
     s64 pop(pead::MessageQueue::BlockType a0);
-    static void Jam(nn::os::MessageQueueType *a0, unsigned long a1, int a2);
+    static void Jam(nn::os::MessageQueueType *a0, u64 a1, s32 a2);
 };
 }
 SIZE_ASSERT(pead::MessageQueue, 80);

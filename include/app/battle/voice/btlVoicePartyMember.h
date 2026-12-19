@@ -11,12 +11,12 @@ public:
     virtual void PlayPainVoice(btl::Package *a0);
     virtual s64 PlayPersonaVoice(btl::Package *a0);
     ~btlVoicePartyMember();
-    void PlayStartVoice(int a0, btl::Package *a1);
+    void PlayStartVoice(s32 a0, btl::Package *a1);
     void PlayEscapeVoice(btl::Package *a0);
     void PlayLevelUpVoice(btl::Package *a0);
     virtual void PlayVictoryVoice(btl::Package *a0);
-    s64 PlaySkillCastVoice(btl::Package *a0, long a1, char a2);
-    s64 PlaySkillVoice(btl::Package *a0, long a3);
+    s64 PlaySkillCastVoice(btl::Package *a0, s64 a1, char a2);
+    s64 PlaySkillVoice(btl::Package *a0, s64 a3);
     virtual void PlayDodgeVoice(btl::Package *a0);
     void PlayCounterVoice(btl::Package *a0);
     void PlayFieldVoice(btl::Package *a0);

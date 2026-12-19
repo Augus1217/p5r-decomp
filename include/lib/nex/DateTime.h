@@ -12,18 +12,18 @@ public:
 
     DateTime();
     DateTime(nn::nex::DateTime const&a0);
-    DateTime(unsigned short a0, unsigned char a1, unsigned char a2, unsigned char a3, unsigned char a4, unsigned char a5);
+    DateTime(u16 a0, u8 a1, u8 a2, u8 a3, u8 a4, u8 a5);
     s64 operator=(nn::nex::DateTime const&a0);
     s64 operator-(nn::nex::DateTime const&a0) const;
     s64 ToEpochTime() const;
     s64 GetYear() const;
-    s64 GetMonth() const;
-    s64 GetDay() const;
-    s64 GetHour() const;
-    s64 GetMinute() const;
-    s64 GetSecond() const;
-    s64 IsValid() const;
-    s64 IsNever() const;
+    s32 GetMonth() const;
+    s32 GetDay() const;
+    s32 GetHour() const;
+    s32 GetMinute() const;
+    s32 GetSecond() const;
+    s32 IsValid() const;
+    s32 IsNever() const;
     s64 GetSystemTime(nn::nex::DateTime &a0);
 };
 } }

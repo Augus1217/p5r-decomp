@@ -2,8 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
 
 #ifdef __cplusplus
@@ -18,7 +17,7 @@ public:
     f32 m_MinHeight; ///< 0x18
     u8 m_unk1c[4]; ///< 0x1C
 
-    s64 Make(gfw::PointerList<gfw::SmartPointer<btl::Action> > const&a0, btl::Cylinder *a1, char a2, char a3);
+    s32 Make(gfw::PointerList<gfw::SmartPointer<btl::Action> > const&a0, btl::Cylinder *a1, char a2, char a3);
 };
 }
 SIZE_ASSERT(btl::Cylinder, 32);
@@ -27,20 +26,6 @@ OFFSET_ASSERT(btl::Cylinder, m_Radius, 16);
 OFFSET_ASSERT(btl::Cylinder, m_Height, 20);
 OFFSET_ASSERT(btl::Cylinder, m_MinHeight, 24);
 OFFSET_ASSERT(btl::Cylinder, m_unk1c, 28);
-#endif
-
-#ifdef __cplusplus
-namespace btl { namespace boss { 
-/// Size 0x20.
-union TEACHER_8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-} }
-SIZE_ASSERT(btl::boss::TEACHER_8_u, 32);
-OFFSET_ASSERT(btl::boss::TEACHER_8_u, b, 0);
-OFFSET_ASSERT(btl::boss::TEACHER_8_u, q, 0);
 #endif
 
 #ifdef __cplusplus
@@ -77,7 +62,7 @@ namespace btl { namespace boss {
 class TEACHER : public btl::Boss
 {
 public:
-    btl::boss::TEACHER_8_u m_spSequenceAnimation; ///< 0x8
+    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
     btl::boss::TEACHER_28_u m_Key; ///< 0x28
     s64 m_pAiNode; ///< 0x40
     btl::boss::TEACHER_48_t *m_pTarget; ///< 0x48
@@ -101,9 +86,9 @@ public:
     virtual void Initialize(btl::Package *a0);
     virtual void PhaseUpdate(btl::Package *a0);
     virtual s64 IsLookingTargetOnCommandview(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
-    virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
-    virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
-    virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
+    virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual btl::CameraController *ResetPackage(btl::Package *a0);
     virtual s64 GetBossFlag();
     virtual bool GetPhase();
@@ -111,7 +96,7 @@ public:
     void PhaseBeginning();
     virtual s64 ApplyStage(btl::Package *a0);
     s64 Update(btlBossTeacherStateCtx *a0);
-    void ActionPrepare(long a0, btlBossTeacherEventCtx *a1);
+    void ActionPrepare(s64 a0, btlBossTeacherEventCtx *a1);
     char CheckExistTrophy(btl::Package *pkg);
     virtual s64 ActionStandby(btl::Package *a0, btl::Action *a1);
     s64 ActionAIStart(btl::Package *a0);
@@ -123,21 +108,21 @@ public:
     bool ActionReinforcement();
     void ActionEndTurn(btl::Package *package);
     virtual s64 ActionEndTurn(btl::Package *a0, btl::Action *a1);
-    s64 TryActionEndTurn(long a0, long a3);
+    s64 TryActionEndTurn(s64 a0, s64 a3);
     virtual s64 ActionDispatch(btl::Package *a0, btl::Action *a1);
-    virtual s64 SkillLookTarget(btl::Package *a0, btl::Action *a1, unsigned short a2);
-    void UnitUpdateControl(btl::Package *pkg, gfw::SmartPointer<btl::Unit> a1, float deltaTime);
-    char IsChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a4);
-    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, float a2);
+    virtual s64 SkillLookTarget(btl::Package *a0, btl::Action *a1, u16 a2);
+    void UnitUpdateControl(btl::Package *pkg, gfw::SmartPointer<btl::Unit> a1, f32 deltaTime);
+    char IsChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a4);
+    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
     virtual void GetCameraCollision(btl::Cylinder *a0, btl::Package *a1, btl::Unit const*a2);
     s64 Start(btlBossTeacherCalcCtx *a0);
     s64 GetEnemyScale(btlBossTeacherPosCtx *out, btlBossTeacherPosUnit *unit);
     s64 GetHelperPosition(btlBossTeacherRotCtx *out, btlBossTeacherRotUnit *unit);
-    virtual s64 AffectSkillEfficacy(btl::Package *a1, gfw::SmartPointer<btl::Action> a1_, datSkillEfficacy const*a3, unsigned int a4);
+    virtual s64 AffectSkillEfficacy(btl::Package *a1, gfw::SmartPointer<btl::Action> a2, datSkillEfficacy const*a3, u32 a4);
     virtual s64 PlayInfoSupport_Command(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
     void CreateCutscene(btlBossTeacherResetCtx *ctx);
-    s64 ReadState(unsigned int *a0, long a1);
-    void SetState(long a0);
+    s64 ReadState(u32 *a0, s64 a1);
+    void SetState(s64 a0);
     s64 GetEnemyId(btlBossTeacherReleaseCtx *a0);
     s64 IsSequenceDone(btlBossTeacherFinishCtx *a0);
 };
@@ -390,12 +375,12 @@ OFFSET_ASSERT(btlBossTeacherResetUnit, pData, 32);
 /// Size 0xC.
 typedef struct btlBossTeacherRotCtx_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 rotY; ///< 0x0
     f32 rotX; ///< 0x4
     s32 rotZ; ///< 0x8
 } btlBossTeacherRotCtx;
 SIZE_ASSERT(btlBossTeacherRotCtx, 12);
-OFFSET_ASSERT(btlBossTeacherRotCtx, unk0, 0);
+OFFSET_ASSERT(btlBossTeacherRotCtx, rotY, 0);
 OFFSET_ASSERT(btlBossTeacherRotCtx, rotX, 4);
 OFFSET_ASSERT(btlBossTeacherRotCtx, rotZ, 8);
 
@@ -518,7 +503,7 @@ OFFSET_ASSERT(btlBossTeacherUpdateCtx, pSetupAction, 24);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void btlResidentDataLoadEnemy0497Actors(void *a1, void *a1_);
+void btlResidentDataLoadEnemy0497Actors(void *a1, void *a2);
 #ifdef __cplusplus
 }
 #endif

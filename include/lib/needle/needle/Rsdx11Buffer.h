@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/RsdxMemoryBlock.h"
+#include "lib/needle/needleGet.h"
 
 namespace hh { namespace needle { 
 /// Size 0xC8.
@@ -17,7 +19,7 @@ public:
     virtual void DeviceEnd();
     virtual s64 DeviceIsEnabled();
     virtual ~Rsdx11Buffer();
-    virtual s64 SetResource(long a0);
+    virtual s64 SetResource(s64 a0);
 };
 } }
 SIZE_ASSERT(hh::needle::Rsdx11Buffer, 200);
@@ -55,11 +57,15 @@ OFFSET_ASSERT(needleDrawCommand, pSource, 64);
 /// Size 0x2E8.
 typedef struct needleDrawFrame_tag
 {
-    u8 unk0[464]; ///< 0x0
+    u8 unk0[160]; ///< 0x0
+    needleResourceSubmitter2 submitter2A; ///< 0xA0
+    u8 unka8[296]; ///< 0xA8
     s64 pBuf; ///< 0x1D0
-    u8 unk1d8[48]; ///< 0x1D8
+    needleResourceSubmitter1 submitter1; ///< 0x1D8
+    u8 unk1e0[40]; ///< 0x1E0
     s64 pBufAlt; ///< 0x208
-    u8 unk210[48]; ///< 0x210
+    needleResourceSubmitter2 submitter2B; ///< 0x210
+    u8 unk218[40]; ///< 0x218
     s64 pResult; ///< 0x240
     u8 unk248[112]; ///< 0x248
     u8 flags; ///< 0x2B8
@@ -68,10 +74,14 @@ typedef struct needleDrawFrame_tag
 } needleDrawFrame;
 SIZE_ASSERT(needleDrawFrame, 744);
 OFFSET_ASSERT(needleDrawFrame, unk0, 0);
+OFFSET_ASSERT(needleDrawFrame, submitter2A, 160);
+OFFSET_ASSERT(needleDrawFrame, unka8, 168);
 OFFSET_ASSERT(needleDrawFrame, pBuf, 464);
-OFFSET_ASSERT(needleDrawFrame, unk1d8, 472);
+OFFSET_ASSERT(needleDrawFrame, submitter1, 472);
+OFFSET_ASSERT(needleDrawFrame, unk1e0, 480);
 OFFSET_ASSERT(needleDrawFrame, pBufAlt, 520);
-OFFSET_ASSERT(needleDrawFrame, unk210, 528);
+OFFSET_ASSERT(needleDrawFrame, submitter2B, 528);
+OFFSET_ASSERT(needleDrawFrame, unk218, 536);
 OFFSET_ASSERT(needleDrawFrame, pResult, 576);
 OFFSET_ASSERT(needleDrawFrame, unk248, 584);
 OFFSET_ASSERT(needleDrawFrame, flags, 696);
@@ -81,7 +91,13 @@ OFFSET_ASSERT(needleDrawFrame, allocSize, 736);
 /// Size 0x2E8.
 typedef struct needleGfxDevice_tag
 {
-    u8 unk0[696]; ///< 0x0
+    u8 unk0[160]; ///< 0x0
+    hh::needle::RsdxMemoryBlock memoryBlockA; ///< 0xA0
+    u8 unkd0[264]; ///< 0xD0
+    hh::needle::RsdxMemoryBlock memoryBlockB; ///< 0x1D8
+    u8 unk208[8]; ///< 0x208
+    hh::needle::RsdxMemoryBlock memoryBlockC; ///< 0x210
+    u8 unk240[120]; ///< 0x240
     u8 isEnabled; ///< 0x2B8
     u8 unk2b9[3]; ///< 0x2B9
     s32 width; ///< 0x2BC
@@ -97,6 +113,12 @@ typedef struct needleGfxDevice_tag
 } needleGfxDevice;
 SIZE_ASSERT(needleGfxDevice, 744);
 OFFSET_ASSERT(needleGfxDevice, unk0, 0);
+OFFSET_ASSERT(needleGfxDevice, memoryBlockA, 160);
+OFFSET_ASSERT(needleGfxDevice, unkd0, 208);
+OFFSET_ASSERT(needleGfxDevice, memoryBlockB, 472);
+OFFSET_ASSERT(needleGfxDevice, unk208, 520);
+OFFSET_ASSERT(needleGfxDevice, memoryBlockC, 528);
+OFFSET_ASSERT(needleGfxDevice, unk240, 576);
 OFFSET_ASSERT(needleGfxDevice, isEnabled, 696);
 OFFSET_ASSERT(needleGfxDevice, unk2b9, 697);
 OFFSET_ASSERT(needleGfxDevice, width, 700);
@@ -110,8 +132,8 @@ OFFSET_ASSERT(needleGfxDevice, flags, 728);
 OFFSET_ASSERT(needleGfxDevice, unk2dc, 732);
 OFFSET_ASSERT(needleGfxDevice, memorySize, 736);
 
-namespace hh { namespace needle { s64 nxGfxBufferResourceCreate(long a0, needleBufferDesc *a1, unsigned long *a2, needleResource **a3); } }
-namespace hh { namespace needle { u64 *ProcessDrawCommand(needleDrawCommand *a0, long a1, char a2); } }
+namespace hh { namespace needle { s32 nxGfxBufferResourceCreate(s64 a0, needleBufferDesc *a1, u64 *a2, needleResource **a3); } }
+namespace hh { namespace needle { u64 *ProcessDrawCommand(needleDrawCommand *a0, s64 a1, char a2); } }
 namespace hh { namespace needle { void SetupGfxDeviceState(needleGfxDevice *a0, needleGfxSetupInfo *a1, char a2); } }
 namespace hh { namespace needle { s64 nxOsCommandBufferSetup(needleDrawFrame *a0); } }
-namespace hh { namespace needle { void nxGfxTextureBuilderSetup(long a1, long a1_, unsigned char *a3, char a4); } }
+namespace hh { namespace needle { void nxGfxTextureBuilderSetup(s64 a1, s64 a2, u8 *a3, char a4); } }

@@ -64,7 +64,8 @@ typedef struct cmpParticleParam_tag
 {
     s32 state; ///< 0x0
     s32 timer; ///< 0x4
-    u8 unk8[36]; ///< 0x8
+    u8 unk8[28]; ///< 0x8
+    u8 rangePairs[8]; ///< 0x24
     f32 unk2c; ///< 0x2C
     f32 unk30; ///< 0x30
     u8 unk34[24]; ///< 0x34
@@ -88,6 +89,7 @@ SIZE_ASSERT(cmpParticleParam, 188);
 OFFSET_ASSERT(cmpParticleParam, state, 0);
 OFFSET_ASSERT(cmpParticleParam, timer, 4);
 OFFSET_ASSERT(cmpParticleParam, unk8, 8);
+OFFSET_ASSERT(cmpParticleParam, rangePairs, 36);
 OFFSET_ASSERT(cmpParticleParam, unk2c, 44);
 OFFSET_ASSERT(cmpParticleParam, unk30, 48);
 OFFSET_ASSERT(cmpParticleParam, unk34, 52);
@@ -110,7 +112,8 @@ OFFSET_ASSERT(cmpParticleParam, duration, 184);
 /// Size 0x68.
 typedef struct cmpUiAnimObjectState_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s16 flags; ///< 0x0
+    u8 unk2[6]; ///< 0x2
     s64 pendingList; ///< 0x8
     s64 activeList; ///< 0x10
     s64 freeList; ///< 0x18
@@ -131,7 +134,8 @@ typedef struct cmpUiAnimObjectState_tag
     s32 keyTimeW; ///< 0x64
 } cmpUiAnimObjectState;
 SIZE_ASSERT(cmpUiAnimObjectState, 104);
-OFFSET_ASSERT(cmpUiAnimObjectState, unk0, 0);
+OFFSET_ASSERT(cmpUiAnimObjectState, flags, 0);
+OFFSET_ASSERT(cmpUiAnimObjectState, unk2, 2);
 OFFSET_ASSERT(cmpUiAnimObjectState, pendingList, 8);
 OFFSET_ASSERT(cmpUiAnimObjectState, activeList, 16);
 OFFSET_ASSERT(cmpUiAnimObjectState, freeList, 24);
@@ -179,7 +183,7 @@ void cmpFlagSet(s32 *a0, s32 a1, char a2);
 s64 j_cmpUiAnimFinish(s64 a1);
 utlListNodeWork_s *cmpUiAnimSyncEndPos(cmpUiAnimObjectState *a0);
 void cmpUiAnimUpdate(cmpUiAnimObjectState *a0, f32 a1);
-s64 cmpUiAnimIsIdle(cmpPanelSearchObjAnimHandle *a0);
+s32 cmpUiAnimIsIdle(cmpPanelSearchObjAnimHandle *a0);
 f32 cmpUiAnimSetPos(s32 a0, s32 a1, cmpUiAnimObjectState *a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, long double a8);
 s64 *cmpUiAnimKeyFrameCreate(s64 a0, u32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
 void cmpUiAnimSetScale(s32 a0, s32 a1, cmpUiAnimObjectState *a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);

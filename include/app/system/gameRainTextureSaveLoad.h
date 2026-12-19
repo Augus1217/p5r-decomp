@@ -2,11 +2,14 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/utility/utlCallback.h"
 
 /// Size 0x88.
 typedef struct appDeviceSaveLoadMessage_tag
 {
-    u8 unk0[100]; ///< 0x0
+    u8 unk0[24]; ///< 0x0
+    fldMenuCallbackSet callback; ///< 0x18
+    u8 unk60[4]; ///< 0x60
     s32 msgType; ///< 0x64
     u8 unk68[16]; ///< 0x68
     s64 pPakFile; ///< 0x78
@@ -15,6 +18,8 @@ typedef struct appDeviceSaveLoadMessage_tag
 } appDeviceSaveLoadMessage;
 SIZE_ASSERT(appDeviceSaveLoadMessage, 136);
 OFFSET_ASSERT(appDeviceSaveLoadMessage, unk0, 0);
+OFFSET_ASSERT(appDeviceSaveLoadMessage, callback, 24);
+OFFSET_ASSERT(appDeviceSaveLoadMessage, unk60, 96);
 OFFSET_ASSERT(appDeviceSaveLoadMessage, msgType, 100);
 OFFSET_ASSERT(appDeviceSaveLoadMessage, unk68, 104);
 OFFSET_ASSERT(appDeviceSaveLoadMessage, pPakFile, 120);
@@ -61,7 +66,8 @@ typedef struct fldSaveMessageModeTask_tag
 {
     u8 unk0[16]; ///< 0x0
     u8 flags; ///< 0x10
-    u8 unk11[79]; ///< 0x11
+    u8 unk11[7]; ///< 0x11
+    fldMenuCallbackSet callbackSet; ///< 0x18
     s32 mode; ///< 0x60
     u8 unk64[4]; ///< 0x64
     s32 waitFlag; ///< 0x68
@@ -75,6 +81,7 @@ SIZE_ASSERT(fldSaveMessageModeTask, 136);
 OFFSET_ASSERT(fldSaveMessageModeTask, unk0, 0);
 OFFSET_ASSERT(fldSaveMessageModeTask, flags, 16);
 OFFSET_ASSERT(fldSaveMessageModeTask, unk11, 17);
+OFFSET_ASSERT(fldSaveMessageModeTask, callbackSet, 24);
 OFFSET_ASSERT(fldSaveMessageModeTask, mode, 96);
 OFFSET_ASSERT(fldSaveMessageModeTask, unk64, 100);
 OFFSET_ASSERT(fldSaveMessageModeTask, waitFlag, 104);
@@ -89,7 +96,9 @@ typedef struct fldSaveMessageRetryTask_tag
 {
     u8 unk0[16]; ///< 0x0
     u8 flags; ///< 0x10
-    u8 unk11[87]; ///< 0x11
+    u8 unk11[7]; ///< 0x11
+    fldMenuCallbackSet callbackSet; ///< 0x18
+    u8 unk60[8]; ///< 0x60
     s32 waitFlag; ///< 0x68
     u8 unk6c[12]; ///< 0x6C
     s64 pPakFile; ///< 0x78
@@ -101,6 +110,8 @@ SIZE_ASSERT(fldSaveMessageRetryTask, 136);
 OFFSET_ASSERT(fldSaveMessageRetryTask, unk0, 0);
 OFFSET_ASSERT(fldSaveMessageRetryTask, flags, 16);
 OFFSET_ASSERT(fldSaveMessageRetryTask, unk11, 17);
+OFFSET_ASSERT(fldSaveMessageRetryTask, callbackSet, 24);
+OFFSET_ASSERT(fldSaveMessageRetryTask, unk60, 96);
 OFFSET_ASSERT(fldSaveMessageRetryTask, waitFlag, 104);
 OFFSET_ASSERT(fldSaveMessageRetryTask, unk6c, 108);
 OFFSET_ASSERT(fldSaveMessageRetryTask, pPakFile, 120);
@@ -122,7 +133,7 @@ class gameRainTextureSaveLoad
 {
 public:
     virtual ~gameRainTextureSaveLoad();
-    virtual s64 Start(int a0, int a1, int a2, long a3);
+    virtual s64 Start(s32 a0, s32 a1, s32 a2, s64 a3);
     virtual s64 Update();
     virtual s64 IsDone();
     gameRainTextureSaveLoad(fldSubArg *a0);
@@ -178,7 +189,7 @@ _FRQ *itfFileSizeMessageSet(itfFileSizeTask *a0);
 void fldSaveMessageRetryTaskUpdate(fldSaveMessageRetryTask *a0, fldSaveMessageEvent *a1, s64 a2);
 void fldSaveMessageNoRetryTaskUpdate(fldSaveMessageRetryTask *a0, fldSaveMessageSimpleEvent *a1, s64 a2);
 void fldSaveMessageModeTaskUpdate(fldSaveMessageModeTask *a0, fldSaveMessageModeEvent *a1, s64 a2);
-void fldStringFormat(s64 a1, s64 a1_, ...);
+void fldStringFormat(s64 a1, s64 a2, ...);
 s64 fldCallMemberFunc(s64 a0, char **a1, void *a2);
 void fldSaveTaskDefaultUpdate(u32 *x1_0, s64 a1);
 #ifdef __cplusplus

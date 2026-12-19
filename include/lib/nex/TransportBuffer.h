@@ -14,7 +14,7 @@ public:
     s32 m_refCount; ///< 0x50
     u8 m_unk54[4]; ///< 0x54
 
-    TransportBuffer(unsigned long a0, unsigned long a1);
+    TransportBuffer(u64 a0, u64 a1);
     ~TransportBuffer();
 };
 } }

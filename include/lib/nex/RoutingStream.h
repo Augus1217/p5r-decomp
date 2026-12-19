@@ -28,7 +28,7 @@ public:
 
     s64 BuildRoutingPacket(nn::nex::Buffer *a0, nn::nex::PacketType a1, nn::nex::InetAddress const&a2);
     RoutingStream();
-    s64 ReceiveIncomingPacket(unsigned short a0, unsigned char a1, nn::nex::Packet *a2);
+    s64 ReceiveIncomingPacket(u16 a0, u8 a1, nn::nex::Packet *a2);
     s64 ExtractPayloadInfo(nn::nex::Buffer *a0, nn::nex::InetAddress *a1, nn::nex::Buffer &a2);
     u64 CleanHostRoutingHistory();
     s64 DoWork(nn::nex::Time const*a0);

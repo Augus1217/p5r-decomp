@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { 
 /// Size 0x2D0.
@@ -42,11 +42,11 @@ public:
     s64 m_spLink; ///< 0xB0
     s64 m_pFrameLink; ///< 0xB8
     s64 m_pEffectSlot; ///< 0xC0
-    s64 m_pDrawable; ///< 0xC8
+    gfw::Effect *m_pDrawable; ///< 0xC8
     s64 m_spBlend; ///< 0xD0
     s64 m_pPosWork; ///< 0xD8
     s64 m_pCallbackSlot; ///< 0xE0
-    s64 m_pUpdatable; ///< 0xE8
+    gfw::Effect *m_pUpdatable; ///< 0xE8
     s64 m_spMotion; ///< 0xF0
     s64 m_pCmdSlot; ///< 0xF8
     s64 m_pTargetSlot; ///< 0x100
@@ -121,7 +121,7 @@ public:
     u8 m_IsEnd; ///< 0x1A4
     u8 unk1a5[3]; ///< 0x1A5
     s64 m_spGuiRef; ///< 0x1A8
-    s64 m_pAnimWork; ///< 0x1B0
+    btlTalkAnimWork *m_pAnimWork; ///< 0x1B0
     s64 m_pStepSlot; ///< 0x1B8
     s64 m_pNode; ///< 0x1C0
     u8 m_IsLoaded; ///< 0x1C8
@@ -151,7 +151,7 @@ public:
     s64 m_spText; ///< 0x260
     s64 m_pLinkSlot; ///< 0x268
     btl::Talk_270_t *m_pChildSlot; ///< 0x270
-    s64 m_pSceneNode; ///< 0x278
+    gfw::Node *m_pSceneNode; ///< 0x278
     u8 m_IsAttached; ///< 0x280
     u8 unk281[3]; ///< 0x281
     s32 m_Money; ///< 0x284
@@ -172,49 +172,49 @@ public:
 
     void SetActionPtr(btl::Package *pkg);
     static gfdTask *CreateEnTalk(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1, gfw::SmartPointer<btl::Action> a2, char bauto);
-    void SetState(btl::Package *a0, unsigned int a1);
+    void SetState(btl::Package *a0, u32 a1);
     char IsTutorialTalk();
     ~Talk();
     char IsSurrenderTalk();
     void InitStepRun();
     void Load();
-    s64 IsLoadComplete();
+    s32 IsLoadComplete();
     void CleanUp();
     void Initialize();
     void SelectTalkKind();
     u32 GetTargetID();
-    void SetScriptResult(int a0);
-    void UpdateMessageEffect(float a0);
-    void GatherItems(unsigned int num);
+    void SetScriptResult(s32 a0);
+    void UpdateMessageEffect(f32 a0);
+    void GatherItems(u32 num);
     bool IsTalkFlagsClear();
-    void PlayCutScene(unsigned int num);
+    void PlayCutScene(u32 num);
     btl::event::CutscenePlayer *ResetCutScene(btl::Package *a0);
     void ResetEffect(btl::Package *a0);
-    void UpdateCutScene(btl::Package *pkg, float deltaTime);
+    void UpdateCutScene(btl::Package *pkg, f32 deltaTime);
     void GetTarget();
-    void SetObtainItemData(int money, int comitem, int card);
-    void SetMessageParam(int a0, int a1);
-    void ObtainItemData(unsigned int state);
+    void SetObtainItemData(s32 money, s32 comitem, s32 card);
+    void SetMessageParam(s32 a0, s32 a1);
+    void ObtainItemData(u32 state);
     char CheckInfoData();
-    void SetSelectMask(btl::Package *pkg, unsigned int mask);
+    void SetSelectMask(btl::Package *pkg, u32 mask);
     void SetDouble();
-    void SetCoop(int a0);
-    u64 *PlayVoice(int a0);
-    void SetItem(int a0);
-    void SetItemRare(int a0);
-    s64 GetItem();
-    s64 GetItemRare();
-    s64 HasItem();
-    s64 HasItemRare();
+    void SetCoop(s32 a0);
+    u64 *PlayVoice(s32 a0);
+    void SetItem(s32 a0);
+    void SetItemRare(s32 a0);
+    s32 GetItem();
+    s32 GetItemRare();
+    s32 HasItem();
+    s32 HasItemRare();
     void AddWanted();
     void ResetDungeonMatchTimer();
     bool IsDungeonMatchTimeout();
-    void SetWeatherItem(int a0);
-    void MainState_CheckGui(btl::Package *pkg, float deltaTime);
-    void MainState_End(btl::Package *pkg, float deltaTime);
-    void MainState_MessageEnd(btl::Package *pkg, float deltaTime);
-    void UpdateMainState(btl::Package *a0, float a1);
-    void MainState_PersonaGet(btl::Package *pkg, float deltaTime);
+    void SetWeatherItem(s32 a0);
+    void MainState_CheckGui(btl::Package *pkg, f32 deltaTime);
+    void MainState_End(btl::Package *pkg, f32 deltaTime);
+    void MainState_MessageEnd(btl::Package *pkg, f32 deltaTime);
+    void UpdateMainState(btl::Package *a0, f32 a1);
+    void MainState_PersonaGet(btl::Package *pkg, f32 deltaTime);
 };
 }
 SIZE_ASSERT(btl::Talk, 720);
@@ -401,7 +401,9 @@ struct Talk_0_t
     u8 unk280[176]; ///< 0x280
     gfw::SmartPointerBase_10_t *m_pRefBase; ///< 0x330
     btl::Gui *m_pGui; ///< 0x338
-    u8 unk340[1736]; ///< 0x340
+    u8 unk340[64]; ///< 0x340
+    btlTalkItemCounter m_ItemCounter; ///< 0x380
+    u8 unk390[1656]; ///< 0x390
     btl::Talk_0_t_A08_t *m_pListNode; ///< 0xA08
 };
 }
@@ -425,6 +427,8 @@ OFFSET_ASSERT(btl::Talk_0_t, unk280, 640);
 OFFSET_ASSERT(btl::Talk_0_t, m_pRefBase, 816);
 OFFSET_ASSERT(btl::Talk_0_t, m_pGui, 824);
 OFFSET_ASSERT(btl::Talk_0_t, unk340, 832);
+OFFSET_ASSERT(btl::Talk_0_t, m_ItemCounter, 896);
+OFFSET_ASSERT(btl::Talk_0_t, unk390, 912);
 OFFSET_ASSERT(btl::Talk_0_t, m_pListNode, 2568);
 
 namespace btl { 
@@ -699,6 +703,16 @@ OFFSET_ASSERT(btl::Talk_2B0_t, unk8, 8);
 OFFSET_ASSERT(btl::Talk_2B0_t, m_Id, 20);
 OFFSET_ASSERT(btl::Talk_2B0_t, m_pPakFile, 24);
 
+/// Size 0x18.
+typedef struct btlTalkAnimWork_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 pAnim; ///< 0x10
+} btlTalkAnimWork;
+SIZE_ASSERT(btlTalkAnimWork, 24);
+OFFSET_ASSERT(btlTalkAnimWork, unk0, 0);
+OFFSET_ASSERT(btlTalkAnimWork, pAnim, 16);
+
 /// Size 0x2A1.
 typedef struct btlTalkDouble_tag
 {
@@ -863,7 +877,7 @@ typedef struct btlTalkEffectWork_tag
     u8 unk68[232]; ///< 0x68
     btlTalkEffectWorkRef *pEffectRef; ///< 0x150
     s64 pRefChain; ///< 0x158
-    u8 unk160[8]; ///< 0x160
+    s64 pEffectData; ///< 0x160
     s32 refCount; ///< 0x168
     u8 unk16c[104]; ///< 0x16C
     u8 active; ///< 0x1D4
@@ -881,7 +895,7 @@ OFFSET_ASSERT(btlTalkEffectWork, pRefHead, 96);
 OFFSET_ASSERT(btlTalkEffectWork, unk68, 104);
 OFFSET_ASSERT(btlTalkEffectWork, pEffectRef, 336);
 OFFSET_ASSERT(btlTalkEffectWork, pRefChain, 344);
-OFFSET_ASSERT(btlTalkEffectWork, unk160, 352);
+OFFSET_ASSERT(btlTalkEffectWork, pEffectData, 352);
 OFFSET_ASSERT(btlTalkEffectWork, refCount, 360);
 OFFSET_ASSERT(btlTalkEffectWork, unk16c, 364);
 OFFSET_ASSERT(btlTalkEffectWork, active, 468);
@@ -1264,6 +1278,16 @@ OFFSET_ASSERT(btlTalkTalk, unka4, 164);
 OFFSET_ASSERT(btlTalkTalk, talkFlags, 488);
 OFFSET_ASSERT(btlTalkTalk, unk1ec, 492);
 
+/// Size 0x28.
+typedef struct btlTalkTargetList_tag
+{
+    u8 unk0[32]; ///< 0x0
+    s64 pListHead; ///< 0x20
+} btlTalkTargetList;
+SIZE_ASSERT(btlTalkTargetList, 40);
+OFFSET_ASSERT(btlTalkTargetList, unk0, 0);
+OFFSET_ASSERT(btlTalkTargetList, pListHead, 32);
+
 /// Size 0x1D8.
 typedef struct btlTalkTargetState_tag
 {
@@ -1272,7 +1296,8 @@ typedef struct btlTalkTargetState_tag
     s64 pSceneState; ///< 0x20
     u8 unk28[48]; ///< 0x28
     s64 pRefNode; ///< 0x58
-    u8 unk60[372]; ///< 0x60
+    btlTalkTargetList targetList; ///< 0x60
+    u8 unk88[332]; ///< 0x88
     u8 bHasTarget; ///< 0x1D4
     u8 unk1d5[3]; ///< 0x1D5
 } btlTalkTargetState;
@@ -1282,7 +1307,8 @@ OFFSET_ASSERT(btlTalkTargetState, unk8, 8);
 OFFSET_ASSERT(btlTalkTargetState, pSceneState, 32);
 OFFSET_ASSERT(btlTalkTargetState, unk28, 40);
 OFFSET_ASSERT(btlTalkTargetState, pRefNode, 88);
-OFFSET_ASSERT(btlTalkTargetState, unk60, 96);
+OFFSET_ASSERT(btlTalkTargetState, targetList, 96);
+OFFSET_ASSERT(btlTalkTargetState, unk88, 136);
 OFFSET_ASSERT(btlTalkTargetState, bHasTarget, 468);
 OFFSET_ASSERT(btlTalkTargetState, unk1d5, 469);
 
@@ -1308,7 +1334,11 @@ typedef struct btlTalk_tag
     s64 pUnitRef; ///< 0x60
     u8 unk68[60]; ///< 0x68
     u8 isActive; ///< 0xA4
-    u8 unka5[203]; ///< 0xA5
+    u8 unka5[11]; ///< 0xA5
+    gfw::SmartPointer<>pendingEffect; ///< 0xB0
+    gfw::SmartPointer<>activeEffect; ///< 0xD0
+    gfw::SmartPointer<>doneEffect; ///< 0xF0
+    u8 unk110[96]; ///< 0x110
     s64 pStepHead; ///< 0x170
     s64 pStepTail; ///< 0x178
     s64 pRunHead; ///< 0x180
@@ -1335,6 +1365,10 @@ OFFSET_ASSERT(btlTalk, pUnitRef, 96);
 OFFSET_ASSERT(btlTalk, unk68, 104);
 OFFSET_ASSERT(btlTalk, isActive, 164);
 OFFSET_ASSERT(btlTalk, unka5, 165);
+OFFSET_ASSERT(btlTalk, pendingEffect, 176);
+OFFSET_ASSERT(btlTalk, activeEffect, 208);
+OFFSET_ASSERT(btlTalk, doneEffect, 240);
+OFFSET_ASSERT(btlTalk, unk110, 272);
 OFFSET_ASSERT(btlTalk, pStepHead, 368);
 OFFSET_ASSERT(btlTalk, pStepTail, 376);
 OFFSET_ASSERT(btlTalk, pRunHead, 384);
@@ -1357,21 +1391,24 @@ OFFSET_ASSERT(btlTalk, unkce8, 3304);
 /// Size 0x3950.
 typedef struct gfdTaskDrawData_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 taskState; ///< 0x0
     s32 mode; ///< 0x4
-    u8 unk8[8]; ///< 0x8
+    appResrcUnit *pResrcUnit; ///< 0x8
     s64 texRef; ///< 0x10
     s32 drawFlags; ///< 0x18
     s32 stateFlags; ///< 0x1C
-    u8 unk20[4]; ///< 0x20
+    s16 cmdNum; ///< 0x20
+    u8 unk22[2]; ///< 0x22
     s32 kind; ///< 0x24
     u32 num; ///< 0x28
     u8 unk2c[4]; ///< 0x2C
     s64 pSrc; ///< 0x30
     s32 drawMode; ///< 0x38
-    u8 unk3c[228]; ///< 0x3C
+    u8 unk3c[224]; ///< 0x3C
+    f32 distMin; ///< 0x11C
     s32 cullMode; ///< 0x120
-    u8 unk124[8]; ///< 0x124
+    f32 distMax; ///< 0x124
+    f32 field_128; ///< 0x128
     s32 speed; ///< 0x12C
     s64 maskA; ///< 0x130
     s64 maskB; ///< 0x138
@@ -1410,21 +1447,24 @@ typedef struct gfdTaskDrawData_tag
     gfdTaskDrawPayload *unk3948; ///< 0x3948
 } gfdTaskDrawData;
 SIZE_ASSERT(gfdTaskDrawData, 14672);
-OFFSET_ASSERT(gfdTaskDrawData, unk0, 0);
+OFFSET_ASSERT(gfdTaskDrawData, taskState, 0);
 OFFSET_ASSERT(gfdTaskDrawData, mode, 4);
-OFFSET_ASSERT(gfdTaskDrawData, unk8, 8);
+OFFSET_ASSERT(gfdTaskDrawData, pResrcUnit, 8);
 OFFSET_ASSERT(gfdTaskDrawData, texRef, 16);
 OFFSET_ASSERT(gfdTaskDrawData, drawFlags, 24);
 OFFSET_ASSERT(gfdTaskDrawData, stateFlags, 28);
-OFFSET_ASSERT(gfdTaskDrawData, unk20, 32);
+OFFSET_ASSERT(gfdTaskDrawData, cmdNum, 32);
+OFFSET_ASSERT(gfdTaskDrawData, unk22, 34);
 OFFSET_ASSERT(gfdTaskDrawData, kind, 36);
 OFFSET_ASSERT(gfdTaskDrawData, num, 40);
 OFFSET_ASSERT(gfdTaskDrawData, unk2c, 44);
 OFFSET_ASSERT(gfdTaskDrawData, pSrc, 48);
 OFFSET_ASSERT(gfdTaskDrawData, drawMode, 56);
 OFFSET_ASSERT(gfdTaskDrawData, unk3c, 60);
+OFFSET_ASSERT(gfdTaskDrawData, distMin, 284);
 OFFSET_ASSERT(gfdTaskDrawData, cullMode, 288);
-OFFSET_ASSERT(gfdTaskDrawData, unk124, 292);
+OFFSET_ASSERT(gfdTaskDrawData, distMax, 292);
+OFFSET_ASSERT(gfdTaskDrawData, field_128, 296);
 OFFSET_ASSERT(gfdTaskDrawData, speed, 300);
 OFFSET_ASSERT(gfdTaskDrawData, maskA, 304);
 OFFSET_ASSERT(gfdTaskDrawData, maskB, 312);
@@ -1502,12 +1542,12 @@ void btlTalkAdvanceTalkState(btlTalkStateRef *a0);
 bool btlTalkIsPreemptive(btlTalkStateRef *a0);
 u32 btlTalkGetPreemptFlag(btlTalkStateRef *a0);
 void btlTalkResetTalkState(btlTalkStateRef *a0);
-u32 btlTalkExecTalkEntry(gfdTask *a1, btlTalkSmartRef *a1_);
+u32 btlTalkExecTalkEntry(gfdTask *a1, btlTalkSmartRef *a2);
 u32 btlTalkFindTalkEntry(btlTalkEntryList *a0, btlTalkFindQuery *a1);
-void btlTalkRequestIconEffect(gfdTask *a1, s64 a1_, btlTalkSmartRef *a2);
+void btlTalkRequestIconEffect(gfdTask *a1, s64 a2, btlTalkSmartRef *a3);
 btlTalkEffectWork *btlTalkPlayIconEffect(btlTalkEffectWork *a0, s32 a1, gfw::SmartPointer<> *a2);
 u32 btlTalkGetState(gfdTask *a1);
-void btlTalkSetState(gfdTask *a1, u32 a1_);
+void btlTalkSetState(gfdTask *a1, u32 a2);
 u32 btlTalkGetDataId(gfdTask *a1);
 s64 btlTalkGetTalkRef(gfdTask *result, u64 *a1);
 void btlTalkListClear(btlTalkList *a1);
@@ -1520,8 +1560,8 @@ void btlTalkNoYouNop(void);
 s64 btlTalkUpdate(btl::Talk *a0);
 void btlTalkListDestroy(btlTalkList *a1);
 btlTalkLocalTask *btlTalkAllocLocalTask(void);
-void btlTalkDeleteListNode(s64 a1, void *a1_);
+void btlTalkDeleteListNode(s64 a1, void *a2);
 }
 
-s64 TaskUpdate(gfdTask *id, float deltaTime);
+s64 TaskUpdate(gfdTask *id, f32 deltaTime);
 void TaskShutdown(gfdTask *id);

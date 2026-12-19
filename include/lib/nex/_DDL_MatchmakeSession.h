@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/DateTime.h"
 
 namespace nn { namespace nex { 
 /// Size 0x148.
@@ -52,7 +53,7 @@ public:
     s64 m_pTreeRoot; ///< 0xD8
     s64 m_pTreeHead; ///< 0xE0
     s64 m_treeSize; ///< 0xE8
-    u8 m_unkf0[8]; ///< 0xF0
+    nn::nex::DateTime m_createdTime; ///< 0xF0
     s64 m_name; ///< 0xF8
     s8 m_nameInline; ///< 0x100
     u8 m_unk101[15]; ///< 0x101
@@ -127,7 +128,7 @@ OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unkd1, 209);
 OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pTreeRoot, 216);
 OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pTreeHead, 224);
 OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_treeSize, 232);
-OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unkf0, 240);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_createdTime, 240);
 OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_name, 248);
 OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_nameInline, 256);
 OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unk101, 257);

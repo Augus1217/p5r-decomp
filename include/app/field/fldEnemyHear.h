@@ -394,9 +394,11 @@ OFFSET_ASSERT(fldEnemyEncountUnit, pWork, 1640);
 /// Size 0x104.
 typedef struct fldEnemyLocal_tag
 {
-    u8 unk0[12]; ///< 0x0
+    s16 sightFlags; ///< 0x0
+    u8 unk2[10]; ///< 0x2
     f32 timer; ///< 0xC
-    u8 unk10[4]; ///< 0x10
+    s16 noticeFlags; ///< 0x10
+    u8 unk12[2]; ///< 0x12
     f32 randOffset; ///< 0x14
     s16 mode; ///< 0x18
     u8 unk1a[214]; ///< 0x1A
@@ -407,9 +409,11 @@ typedef struct fldEnemyLocal_tag
     f32 searchTime; ///< 0x100
 } fldEnemyLocal;
 SIZE_ASSERT(fldEnemyLocal, 260);
-OFFSET_ASSERT(fldEnemyLocal, unk0, 0);
+OFFSET_ASSERT(fldEnemyLocal, sightFlags, 0);
+OFFSET_ASSERT(fldEnemyLocal, unk2, 2);
 OFFSET_ASSERT(fldEnemyLocal, timer, 12);
-OFFSET_ASSERT(fldEnemyLocal, unk10, 16);
+OFFSET_ASSERT(fldEnemyLocal, noticeFlags, 16);
+OFFSET_ASSERT(fldEnemyLocal, unk12, 18);
 OFFSET_ASSERT(fldEnemyLocal, randOffset, 20);
 OFFSET_ASSERT(fldEnemyLocal, mode, 24);
 OFFSET_ASSERT(fldEnemyLocal, unk1a, 26);
@@ -525,9 +529,9 @@ typedef struct fldWordFlagState_tag
 extern "C" {
 #endif
 #ifdef __cplusplus
-s64 fldEnemyTaskRelease(fldEmyBaseStateUnit *a1, char a1_);
+s64 fldEnemyTaskRelease(fldEmyBaseStateUnit *a1, char a2);
 #else
-s64 fldEnemyTaskRelease(void *a1, char a1_);
+s64 fldEnemyTaskRelease(void *a1, char a2);
 #endif
 s64 findTrans_0(fldEnemyTransUnit *a0);
 s64 fldEnemyCheckPcRange(fldEnemyTransUnit *a0);

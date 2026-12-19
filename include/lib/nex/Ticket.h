@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/DateTime.h"
+#include "lib/nex/Key.h"
 
 namespace nn { namespace nex { 
 /// Size 0xB8.
@@ -14,12 +16,15 @@ public:
     u8 m_unk9[7]; ///< 0x9
     s64 m_listNode; ///< 0x10
     s64 m_pValid; ///< 0x18
-    u8 m_unk20[8]; ///< 0x20
+    s64 m_keySize; ///< 0x20
     s8 m_isOwned; ///< 0x28
-    u8 m_unk29[31]; ///< 0x29
+    u8 m_unk29[7]; ///< 0x29
+    u8 m_isReady; ///< 0x30
+    u8 m_unk31[23]; ///< 0x31
     s64 m_principalId; ///< 0x48
     s64 m_sessionKey; ///< 0x50
-    u8 m_unk58[48]; ///< 0x58
+    nn::nex::Key m_key; ///< 0x58
+    nn::nex::DateTime m_expireTime; ///< 0x80
     s32 m_sequenceId; ///< 0x88
     s32 m_sessionId; ///< 0x8C
     s64 m_text; ///< 0x90
@@ -42,11 +47,11 @@ public:
     s64 m_pBuffer; ///< 0xA8
     s64 m_bufferSize; ///< 0xB0
 
-    Ticket(nn::nex::Buffer const&a0, unsigned long a1);
-    Ticket(nn::nex::Buffer *a0, long a3, long a4, long a5, nn::nex::DateTime *a6, int a7, int a8, long a9);
+    Ticket(nn::nex::Buffer const&a0, u64 a1);
+    Ticket(nn::nex::Buffer *a0, s64 a3, s64 a4, s64 a5, nn::nex::DateTime *a6, s32 a7, s32 a8, s64 a9);
     ~Ticket();
     s64 Decrypt(nn::nex::KerberosEncryption *a0, nn::nex::Key const&a1);
-    s64 IsValid() const;
+    s32 IsValid() const;
 };
 } }
 SIZE_ASSERT(nn::nex::Ticket, 184);
@@ -56,12 +61,15 @@ OFFSET_ASSERT(nn::nex::Ticket, m_isValid, 8);
 OFFSET_ASSERT(nn::nex::Ticket, m_unk9, 9);
 OFFSET_ASSERT(nn::nex::Ticket, m_listNode, 16);
 OFFSET_ASSERT(nn::nex::Ticket, m_pValid, 24);
-OFFSET_ASSERT(nn::nex::Ticket, m_unk20, 32);
+OFFSET_ASSERT(nn::nex::Ticket, m_keySize, 32);
 OFFSET_ASSERT(nn::nex::Ticket, m_isOwned, 40);
 OFFSET_ASSERT(nn::nex::Ticket, m_unk29, 41);
+OFFSET_ASSERT(nn::nex::Ticket, m_isReady, 48);
+OFFSET_ASSERT(nn::nex::Ticket, m_unk31, 49);
 OFFSET_ASSERT(nn::nex::Ticket, m_principalId, 72);
 OFFSET_ASSERT(nn::nex::Ticket, m_sessionKey, 80);
-OFFSET_ASSERT(nn::nex::Ticket, m_unk58, 88);
+OFFSET_ASSERT(nn::nex::Ticket, m_key, 88);
+OFFSET_ASSERT(nn::nex::Ticket, m_expireTime, 128);
 OFFSET_ASSERT(nn::nex::Ticket, m_sequenceId, 136);
 OFFSET_ASSERT(nn::nex::Ticket, m_sessionId, 140);
 OFFSET_ASSERT(nn::nex::Ticket, m_text, 144);

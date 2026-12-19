@@ -24,7 +24,7 @@ extern "C" {
 gfdTask *fldPadLogTaskCreate(gfdTask *parent);
 s64 fldEmyBasePadLogUpdate(gfdTask *a1);
 s64 fldFreeWorkDataA(gfdTask *a0);
-s64 fldEmyBasePadSeqMatch(fldLightContext *a0, void *a1, s32 a2);
+s32 fldEmyBasePadSeqMatch(fldLightContext *a0, void *a1, s32 a2);
 void fldPadLogHistoryClear(gfdTask *id);
 #ifdef __cplusplus
 s64 fldEmyBaseAlloc(fldDataObject *a0, s64 a1);

@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldCarCtrl.h"
+#include "app/field/fldProcHeat.h"
 
 /// Size 0x8.
 typedef struct fldPair_tag
@@ -79,11 +81,13 @@ OFFSET_ASSERT(fldPanelLmapFrameStyle, isVisible, 32);
 /// Size 0x1A40.
 typedef struct fldPanelLmapFrameWork_tag
 {
-    u8 unk0[6716]; ///< 0x0
+    u8 unk0[6712]; ///< 0x0
+    f32 prevTimer; ///< 0x1A38
     f32 timer; ///< 0x1A3C
 } fldPanelLmapFrameWork;
 SIZE_ASSERT(fldPanelLmapFrameWork, 6720);
 OFFSET_ASSERT(fldPanelLmapFrameWork, unk0, 0);
+OFFSET_ASSERT(fldPanelLmapFrameWork, prevTimer, 6712);
 OFFSET_ASSERT(fldPanelLmapFrameWork, timer, 6716);
 
 /// Size 0x1AF8.
@@ -104,7 +108,9 @@ typedef struct fldPanelLmapIconSetA_tag
     f32 progress; ///< 0x1688
     u8 unk168c[900]; ///< 0x168C
     s32 iconId; ///< 0x1A10
-    u8 unk1a14[224]; ///< 0x1A14
+    u8 unk1a14[12]; ///< 0x1A14
+    fldNpcList_t npcList; ///< 0x1A20
+    u8 unk1a28[204]; ///< 0x1A28
     s32 flags; ///< 0x1AF4
 } fldPanelLmapIconSetA;
 SIZE_ASSERT(fldPanelLmapIconSetA, 6904);
@@ -124,6 +130,8 @@ OFFSET_ASSERT(fldPanelLmapIconSetA, progress, 5768);
 OFFSET_ASSERT(fldPanelLmapIconSetA, unk168c, 5772);
 OFFSET_ASSERT(fldPanelLmapIconSetA, iconId, 6672);
 OFFSET_ASSERT(fldPanelLmapIconSetA, unk1a14, 6676);
+OFFSET_ASSERT(fldPanelLmapIconSetA, npcList, 6688);
+OFFSET_ASSERT(fldPanelLmapIconSetA, unk1a28, 6696);
 OFFSET_ASSERT(fldPanelLmapIconSetA, flags, 6900);
 
 /// Size 0x1AF8.
@@ -148,7 +156,9 @@ typedef struct fldPanelLmapIconSetB_tag
     f32 progress; ///< 0x1688
     u8 unk168c[900]; ///< 0x168C
     s32 iconId; ///< 0x1A10
-    u8 unk1a14[224]; ///< 0x1A14
+    u8 unk1a14[12]; ///< 0x1A14
+    fldNpcList_t npcList; ///< 0x1A20
+    u8 unk1a28[204]; ///< 0x1A28
     s32 flags; ///< 0x1AF4
 } fldPanelLmapIconSetB;
 SIZE_ASSERT(fldPanelLmapIconSetB, 6904);
@@ -172,12 +182,16 @@ OFFSET_ASSERT(fldPanelLmapIconSetB, progress, 5768);
 OFFSET_ASSERT(fldPanelLmapIconSetB, unk168c, 5772);
 OFFSET_ASSERT(fldPanelLmapIconSetB, iconId, 6672);
 OFFSET_ASSERT(fldPanelLmapIconSetB, unk1a14, 6676);
+OFFSET_ASSERT(fldPanelLmapIconSetB, npcList, 6688);
+OFFSET_ASSERT(fldPanelLmapIconSetB, unk1a28, 6696);
 OFFSET_ASSERT(fldPanelLmapIconSetB, flags, 6900);
 
 /// Size 0x1AF8.
 typedef struct fldPanelLmapIconSetC_tag
 {
-    u8 unk0[2432]; ///< 0x0
+    u8 unk0[28]; ///< 0x0
+    s32 state; ///< 0x1C
+    u8 unk20[2400]; ///< 0x20
     s64 pSprite; ///< 0x980
     u8 unk988[68]; ///< 0x988
     s32 index; ///< 0x9CC
@@ -192,13 +206,17 @@ typedef struct fldPanelLmapIconSetC_tag
     u8 isEnabled; ///< 0x14C8
     u8 unk14c9[447]; ///< 0x14C9
     f32 progress; ///< 0x1688
-    u8 unk168c[900]; ///< 0x168C
+    u8 unk168c[472]; ///< 0x168C
+    f32 drawParam; ///< 0x1864
+    u8 unk1868[424]; ///< 0x1868
     s32 iconId; ///< 0x1A10
     u8 unk1a14[224]; ///< 0x1A14
     s32 flags; ///< 0x1AF4
 } fldPanelLmapIconSetC;
 SIZE_ASSERT(fldPanelLmapIconSetC, 6904);
 OFFSET_ASSERT(fldPanelLmapIconSetC, unk0, 0);
+OFFSET_ASSERT(fldPanelLmapIconSetC, state, 28);
+OFFSET_ASSERT(fldPanelLmapIconSetC, unk20, 32);
 OFFSET_ASSERT(fldPanelLmapIconSetC, pSprite, 2432);
 OFFSET_ASSERT(fldPanelLmapIconSetC, unk988, 2440);
 OFFSET_ASSERT(fldPanelLmapIconSetC, index, 2508);
@@ -214,6 +232,8 @@ OFFSET_ASSERT(fldPanelLmapIconSetC, isEnabled, 5320);
 OFFSET_ASSERT(fldPanelLmapIconSetC, unk14c9, 5321);
 OFFSET_ASSERT(fldPanelLmapIconSetC, progress, 5768);
 OFFSET_ASSERT(fldPanelLmapIconSetC, unk168c, 5772);
+OFFSET_ASSERT(fldPanelLmapIconSetC, drawParam, 6244);
+OFFSET_ASSERT(fldPanelLmapIconSetC, unk1868, 6248);
 OFFSET_ASSERT(fldPanelLmapIconSetC, iconId, 6672);
 OFFSET_ASSERT(fldPanelLmapIconSetC, unk1a14, 6676);
 OFFSET_ASSERT(fldPanelLmapIconSetC, flags, 6900);
@@ -221,12 +241,26 @@ OFFSET_ASSERT(fldPanelLmapIconSetC, flags, 6900);
 /// Size 0x188.
 typedef struct fldPanelLmapMarkerParam_tag
 {
-    u8 unk0[384]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    fldInputHandle *pInputHandles[46]; ///< 0x10
     s64 pSprite; ///< 0x180
 } fldPanelLmapMarkerParam;
 SIZE_ASSERT(fldPanelLmapMarkerParam, 392);
 OFFSET_ASSERT(fldPanelLmapMarkerParam, unk0, 0);
+OFFSET_ASSERT(fldPanelLmapMarkerParam, pInputHandles, 16);
 OFFSET_ASSERT(fldPanelLmapMarkerParam, pSprite, 384);
+
+/// Size 0x1C0.
+typedef struct fldPanelLmapPinFadeState_tag
+{
+    f32 fadeAlpha; ///< 0x0
+    u8 unk4[440]; ///< 0x4
+    s32 ownerId; ///< 0x1BC
+} fldPanelLmapPinFadeState;
+SIZE_ASSERT(fldPanelLmapPinFadeState, 448);
+OFFSET_ASSERT(fldPanelLmapPinFadeState, fadeAlpha, 0);
+OFFSET_ASSERT(fldPanelLmapPinFadeState, unk4, 4);
+OFFSET_ASSERT(fldPanelLmapPinFadeState, ownerId, 444);
 
 /// Size 0x24.
 typedef struct fldPanelLmapRectA_tag
@@ -359,12 +393,18 @@ typedef struct fldPanelLmapSpriteRect_tag
 {
     f32 posX; ///< 0x0
     f32 posY; ///< 0x4
-    u8 unk8[28]; ///< 0x8
+    fldPCDPosQuery pos; ///< 0x8
+    s32 colorA; ///< 0x14
+    u8 unk18[8]; ///< 0x18
+    s32 rectX; ///< 0x20
 } fldPanelLmapSpriteRect;
 SIZE_ASSERT(fldPanelLmapSpriteRect, 36);
 OFFSET_ASSERT(fldPanelLmapSpriteRect, posX, 0);
 OFFSET_ASSERT(fldPanelLmapSpriteRect, posY, 4);
-OFFSET_ASSERT(fldPanelLmapSpriteRect, unk8, 8);
+OFFSET_ASSERT(fldPanelLmapSpriteRect, pos, 8);
+OFFSET_ASSERT(fldPanelLmapSpriteRect, colorA, 20);
+OFFSET_ASSERT(fldPanelLmapSpriteRect, unk18, 24);
+OFFSET_ASSERT(fldPanelLmapSpriteRect, rectX, 32);
 
 /// Size 0x14.
 typedef struct fldPanelLmapSpriteSetAExtra_tag
@@ -375,6 +415,28 @@ typedef struct fldPanelLmapSpriteSetAExtra_tag
 SIZE_ASSERT(fldPanelLmapSpriteSetAExtra, 20);
 OFFSET_ASSERT(fldPanelLmapSpriteSetAExtra, unk0, 0);
 OFFSET_ASSERT(fldPanelLmapSpriteSetAExtra, slotOffset, 16);
+
+/// Size 0x28.
+typedef struct fldRoadmapDigitParam_tag
+{
+    f32 matD; ///< 0x0
+    f32 matA; ///< 0x4
+    u8 unk8[8]; ///< 0x8
+    f32 matB; ///< 0x10
+    f32 matC; ///< 0x14
+    u8 unk18[8]; ///< 0x18
+    f32 transX; ///< 0x20
+    f32 transY; ///< 0x24
+} fldRoadmapDigitParam;
+SIZE_ASSERT(fldRoadmapDigitParam, 40);
+OFFSET_ASSERT(fldRoadmapDigitParam, matD, 0);
+OFFSET_ASSERT(fldRoadmapDigitParam, matA, 4);
+OFFSET_ASSERT(fldRoadmapDigitParam, unk8, 8);
+OFFSET_ASSERT(fldRoadmapDigitParam, matB, 16);
+OFFSET_ASSERT(fldRoadmapDigitParam, matC, 20);
+OFFSET_ASSERT(fldRoadmapDigitParam, unk18, 24);
+OFFSET_ASSERT(fldRoadmapDigitParam, transX, 32);
+OFFSET_ASSERT(fldRoadmapDigitParam, transY, 36);
 
 /// Size 0x5040.
 typedef struct fldPanelLmapSpriteSetA_tag
@@ -409,7 +471,10 @@ typedef struct fldPanelLmapSpriteSetA_tag
     f32 fadeRatio; ///< 0x1688
     u8 unk168c[1128]; ///< 0x168C
     s32 flags; ///< 0x1AF4
-    u8 unk1af8[13576]; ///< 0x1AF8
+    u8 unk1af8[13464]; ///< 0x1AF8
+    fldRoadmapDigitParam digitParam; ///< 0x4F90
+    u8 unk4fb8[68]; ///< 0x4FB8
+    s32 slotIndex; ///< 0x4FFC
     s32 itemId; ///< 0x5000
     u8 unk5004[12]; ///< 0x5004
     s32 slotId; ///< 0x5010
@@ -448,6 +513,9 @@ OFFSET_ASSERT(fldPanelLmapSpriteSetA, fadeRatio, 5768);
 OFFSET_ASSERT(fldPanelLmapSpriteSetA, unk168c, 5772);
 OFFSET_ASSERT(fldPanelLmapSpriteSetA, flags, 6900);
 OFFSET_ASSERT(fldPanelLmapSpriteSetA, unk1af8, 6904);
+OFFSET_ASSERT(fldPanelLmapSpriteSetA, digitParam, 20368);
+OFFSET_ASSERT(fldPanelLmapSpriteSetA, unk4fb8, 20408);
+OFFSET_ASSERT(fldPanelLmapSpriteSetA, slotIndex, 20476);
 OFFSET_ASSERT(fldPanelLmapSpriteSetA, itemId, 20480);
 OFFSET_ASSERT(fldPanelLmapSpriteSetA, unk5004, 20484);
 OFFSET_ASSERT(fldPanelLmapSpriteSetA, slotId, 20496);
@@ -467,7 +535,9 @@ OFFSET_ASSERT(fldPanelLmapSpriteSetBExtra, slotOffset, 16);
 /// Size 0x5040.
 typedef struct fldPanelLmapSpriteSetB_tag
 {
-    u8 unk0[48]; ///< 0x0
+    u8 unk0[28]; ///< 0x0
+    s32 state; ///< 0x1C
+    u8 unk20[16]; ///< 0x20
     s16 spriteIdA; ///< 0x30
     s16 spriteIdB; ///< 0x32
     s16 spriteIdC; ///< 0x34
@@ -497,11 +567,15 @@ typedef struct fldPanelLmapSpriteSetB_tag
     f32 fadeRatio; ///< 0x1688
     u8 unk168c[1128]; ///< 0x168C
     s32 flags; ///< 0x1AF4
-    u8 unk1af8[13632]; ///< 0x1AF8
+    u8 unk1af8[13148]; ///< 0x1AF8
+    fldPanelLmapPinFadeState pinFade; ///< 0x4E54
+    u8 unk5014[36]; ///< 0x5014
     fldPanelLmapSpriteSetBExtra *pExtra; ///< 0x5038
 } fldPanelLmapSpriteSetB;
 SIZE_ASSERT(fldPanelLmapSpriteSetB, 20544);
 OFFSET_ASSERT(fldPanelLmapSpriteSetB, unk0, 0);
+OFFSET_ASSERT(fldPanelLmapSpriteSetB, state, 28);
+OFFSET_ASSERT(fldPanelLmapSpriteSetB, unk20, 32);
 OFFSET_ASSERT(fldPanelLmapSpriteSetB, spriteIdA, 48);
 OFFSET_ASSERT(fldPanelLmapSpriteSetB, spriteIdB, 50);
 OFFSET_ASSERT(fldPanelLmapSpriteSetB, spriteIdC, 52);
@@ -532,6 +606,8 @@ OFFSET_ASSERT(fldPanelLmapSpriteSetB, fadeRatio, 5768);
 OFFSET_ASSERT(fldPanelLmapSpriteSetB, unk168c, 5772);
 OFFSET_ASSERT(fldPanelLmapSpriteSetB, flags, 6900);
 OFFSET_ASSERT(fldPanelLmapSpriteSetB, unk1af8, 6904);
+OFFSET_ASSERT(fldPanelLmapSpriteSetB, pinFade, 20052);
+OFFSET_ASSERT(fldPanelLmapSpriteSetB, unk5014, 20500);
 OFFSET_ASSERT(fldPanelLmapSpriteSetB, pExtra, 20536);
 
 /// Size 0x14.
@@ -579,7 +655,11 @@ typedef struct fldPanelLmapSpriteSetC_tag
     f32 fade; ///< 0x1688
     u8 unk168c[1128]; ///< 0x168C
     s32 flags; ///< 0x1AF4
-    u8 unk1af8[13576]; ///< 0x1AF8
+    u8 unk1af8[13152]; ///< 0x1AF8
+    f32 itemParam; ///< 0x4E58
+    u8 unk4e5c[260]; ///< 0x4E5C
+    fldPanelLmapSpriteColor spriteColor; ///< 0x4F60
+    u8 unk4f88[120]; ///< 0x4F88
     s32 itemId; ///< 0x5000
     u8 unk5004[60]; ///< 0x5004
     fldPanelLmapSpriteSetCExtra *pExtra; ///< 0x5040
@@ -618,6 +698,10 @@ OFFSET_ASSERT(fldPanelLmapSpriteSetC, fade, 5768);
 OFFSET_ASSERT(fldPanelLmapSpriteSetC, unk168c, 5772);
 OFFSET_ASSERT(fldPanelLmapSpriteSetC, flags, 6900);
 OFFSET_ASSERT(fldPanelLmapSpriteSetC, unk1af8, 6904);
+OFFSET_ASSERT(fldPanelLmapSpriteSetC, itemParam, 20056);
+OFFSET_ASSERT(fldPanelLmapSpriteSetC, unk4e5c, 20060);
+OFFSET_ASSERT(fldPanelLmapSpriteSetC, spriteColor, 20320);
+OFFSET_ASSERT(fldPanelLmapSpriteSetC, unk4f88, 20360);
 OFFSET_ASSERT(fldPanelLmapSpriteSetC, itemId, 20480);
 OFFSET_ASSERT(fldPanelLmapSpriteSetC, unk5004, 20484);
 OFFSET_ASSERT(fldPanelLmapSpriteSetC, pExtra, 20544);
@@ -663,11 +747,13 @@ OFFSET_ASSERT(fldPanelLmapStateCell, index, 16);
 /// Size 0x14.
 typedef struct fldPanelLmapStateMarker_tag
 {
-    u8 unk0[16]; ///< 0x0
+    s32 field_0; ///< 0x0
+    u8 unk4[12]; ///< 0x4
     s32 index; ///< 0x10
 } fldPanelLmapStateMarker;
 SIZE_ASSERT(fldPanelLmapStateMarker, 20);
-OFFSET_ASSERT(fldPanelLmapStateMarker, unk0, 0);
+OFFSET_ASSERT(fldPanelLmapStateMarker, field_0, 0);
+OFFSET_ASSERT(fldPanelLmapStateMarker, unk4, 4);
 OFFSET_ASSERT(fldPanelLmapStateMarker, index, 16);
 
 /// Size 0x10.
@@ -685,7 +771,8 @@ typedef struct fldPanelLmapState_tag
 {
     u8 unk0[20]; ///< 0x0
     f32 phase; ///< 0x14
-    u8 unk18[8]; ///< 0x18
+    u8 unk18[4]; ///< 0x18
+    s32 state; ///< 0x1C
     s16 unk20; ///< 0x20
     u8 unk22[6]; ///< 0x22
     s16 entryIndex; ///< 0x28
@@ -764,7 +851,9 @@ typedef struct fldPanelLmapState_tag
     f32 angle; ///< 0x18B0
     u8 unk18b4[12]; ///< 0x18B4
     f32 spacing; ///< 0x18C0
-    u8 unk18c4[64]; ///< 0x18C4
+    u8 unk18c4[12]; ///< 0x18C4
+    fldPanelLmapSpriteColor drawColor; ///< 0x18D0
+    u8 unk18f8[12]; ///< 0x18F8
     s8 isActive; ///< 0x1904
     u8 unk1905[11]; ///< 0x1905
     s8 stateBits; ///< 0x1910
@@ -777,13 +866,21 @@ typedef struct fldPanelLmapState_tag
     f32 unk19e4; ///< 0x19E4
     f32 unk19e8; ///< 0x19E8
     f32 unk19ec; ///< 0x19EC
-    u8 unk19f0[260]; ///< 0x19F0
+    u8 unk19f0[192]; ///< 0x19F0
+    fldPanelLmapSpriteColor iconColor; ///< 0x1AB0
+    u8 unk1ad8[28]; ///< 0x1AD8
     s32 flags; ///< 0x1AF4
     s32 unk1af8; ///< 0x1AF8
     s32 unk1afc; ///< 0x1AFC
-    u8 unk1b00[13568]; ///< 0x1B00
+    u8 unk1b00[13144]; ///< 0x1B00
+    f32 itemParam; ///< 0x4E58
+    u8 unk4e5c[212]; ///< 0x4E5C
+    fldPanelLmapSpriteTransform spriteTransform; ///< 0x4F30
+    u8 unk4f5c[164]; ///< 0x4F5C
     s32 itemId; ///< 0x5000
-    u8 unk5004[52]; ///< 0x5004
+    u8 unk5004[12]; ///< 0x5004
+    fldNpcList_t npcList; ///< 0x5010
+    u8 unk5018[32]; ///< 0x5018
     fldPanelLmapStateCell *pCell; ///< 0x5038
     fldPanelLmapStateMarker *pMarker; ///< 0x5040
     s64 unk5048; ///< 0x5048
@@ -794,6 +891,7 @@ SIZE_ASSERT(fldPanelLmapState, 20648);
 OFFSET_ASSERT(fldPanelLmapState, unk0, 0);
 OFFSET_ASSERT(fldPanelLmapState, phase, 20);
 OFFSET_ASSERT(fldPanelLmapState, unk18, 24);
+OFFSET_ASSERT(fldPanelLmapState, state, 28);
 OFFSET_ASSERT(fldPanelLmapState, unk20, 32);
 OFFSET_ASSERT(fldPanelLmapState, unk22, 34);
 OFFSET_ASSERT(fldPanelLmapState, entryIndex, 40);
@@ -873,6 +971,8 @@ OFFSET_ASSERT(fldPanelLmapState, angle, 6320);
 OFFSET_ASSERT(fldPanelLmapState, unk18b4, 6324);
 OFFSET_ASSERT(fldPanelLmapState, spacing, 6336);
 OFFSET_ASSERT(fldPanelLmapState, unk18c4, 6340);
+OFFSET_ASSERT(fldPanelLmapState, drawColor, 6352);
+OFFSET_ASSERT(fldPanelLmapState, unk18f8, 6392);
 OFFSET_ASSERT(fldPanelLmapState, isActive, 6404);
 OFFSET_ASSERT(fldPanelLmapState, unk1905, 6405);
 OFFSET_ASSERT(fldPanelLmapState, stateBits, 6416);
@@ -886,12 +986,20 @@ OFFSET_ASSERT(fldPanelLmapState, unk19e4, 6628);
 OFFSET_ASSERT(fldPanelLmapState, unk19e8, 6632);
 OFFSET_ASSERT(fldPanelLmapState, unk19ec, 6636);
 OFFSET_ASSERT(fldPanelLmapState, unk19f0, 6640);
+OFFSET_ASSERT(fldPanelLmapState, iconColor, 6832);
+OFFSET_ASSERT(fldPanelLmapState, unk1ad8, 6872);
 OFFSET_ASSERT(fldPanelLmapState, flags, 6900);
 OFFSET_ASSERT(fldPanelLmapState, unk1af8, 6904);
 OFFSET_ASSERT(fldPanelLmapState, unk1afc, 6908);
 OFFSET_ASSERT(fldPanelLmapState, unk1b00, 6912);
+OFFSET_ASSERT(fldPanelLmapState, itemParam, 20056);
+OFFSET_ASSERT(fldPanelLmapState, unk4e5c, 20060);
+OFFSET_ASSERT(fldPanelLmapState, spriteTransform, 20272);
+OFFSET_ASSERT(fldPanelLmapState, unk4f5c, 20316);
 OFFSET_ASSERT(fldPanelLmapState, itemId, 20480);
 OFFSET_ASSERT(fldPanelLmapState, unk5004, 20484);
+OFFSET_ASSERT(fldPanelLmapState, npcList, 20496);
+OFFSET_ASSERT(fldPanelLmapState, unk5018, 20504);
 OFFSET_ASSERT(fldPanelLmapState, pCell, 20536);
 OFFSET_ASSERT(fldPanelLmapState, pMarker, 20544);
 OFFSET_ASSERT(fldPanelLmapState, unk5048, 20552);
@@ -901,7 +1009,7 @@ OFFSET_ASSERT(fldPanelLmapState, pColor, 20640);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldPanelLmapDrawMarkers(s64 a1, fldPanelLmapMarkerParam *a1_);
+void fldPanelLmapDrawMarkers(s64 a1, fldPanelLmapMarkerParam *a2);
 void fldPanelLmapDrawMarkerSprite(fldPanelLmapSpriteSetA *a0, u32 a1, fldPair *a2, fldModelInfo *a3, fldPair *a4);
 void fldPanelLmapDrawFlashQuad(fldPair *a0, u8 a1);
 f32 fldPanelLmapDrawIconOutline(fldPanelLmapIconSetA *a0, s32 a1, fldPair *a2, fldPair *a3, u32 a4, s32 a5);
@@ -930,11 +1038,11 @@ s64 fldPanelLmapDrawAreaName(fldPanelLmapState *a0, fldPCDPosQuery *a1, long dou
 u64 fldPanelLmapDrawAreaText(fldPanelLmapState *a0, fldPCDPosQuery *a1);
 void fldPanelLmapDrawFrameOutline(fldPanelLmapFrameWork *a0, s32 a1, fldPanelLmapFrameStyle *a2);
 void fldPanelLmapFillScreenBlend(void);
-void fldPanelLmapDrawQuadFeather(f32 *a1, s32 a1_, char a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
-s64 fldPanelLmapGetNpcIconId(s64 a1, s64 a1_);
-s64 fldPanelLmapIsAreaFlagSet(s64 a1);
-s64 fldPanelLmapIsAreaEventAvailable(s64 a1, s64 a1_);
-s64 fldPanelLmapDrawSpriteOffset(s64 a1, s64 a1_, s64 a3, s64 a4, f32 a5, f32 a6);
+void fldPanelLmapDrawQuadFeather(f32 *a1, s32 a2, char a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
+s32 fldPanelLmapGetNpcIconId(s64 a1, s64 a2);
+s32 fldPanelLmapIsAreaFlagSet(s64 a1);
+s32 fldPanelLmapIsAreaEventAvailable(s64 a1, s64 a2);
+s64 fldPanelLmapDrawSpriteOffset(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5, f32 a6);
 #ifdef __cplusplus
 }
 #endif

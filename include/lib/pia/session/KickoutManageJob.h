@@ -24,7 +24,7 @@ public:
     u8 m_isActive; ///< 0x198
     u8 m_unk199[7]; ///< 0x199
 
-    s64 StartupClient(nn::pia::session::KickoutManageJob::KickoutReason a0);
+    s32 StartupClient(nn::pia::session::KickoutManageJob::KickoutReason a0);
     s64 ClientFinalize();
     s64 ClientStartLeaveMesh();
 };

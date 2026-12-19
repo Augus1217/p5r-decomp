@@ -14,7 +14,7 @@ public:
     void *m_pArg; ///< 0x18
 
     virtual ~Fiber();
-    static gfw::Fiber *Create(gfw::FiberProcedure *pProcedure, void *pArg, int stackSize);
+    static gfw::Fiber *Create(gfw::FiberProcedure *pProcedure, void *pArg, s32 stackSize);
     static void Switch();
     char IsExit() const;
 };

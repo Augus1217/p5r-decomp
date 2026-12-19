@@ -14,6 +14,24 @@ OFFSET_ASSERT(cmpArbetiButton, unk0, 0);
 OFFSET_ASSERT(cmpArbetiButton, state, 192);
 
 /// Size 0x18.
+typedef struct cmpArbetiKey_tag
+{
+    f32 unk0; ///< 0x0
+    f32 unk4; ///< 0x4
+    u8 unk8[8]; ///< 0x8
+    u8 isPressed; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    u32 keyParam; ///< 0x14
+} cmpArbetiKey;
+SIZE_ASSERT(cmpArbetiKey, 24);
+OFFSET_ASSERT(cmpArbetiKey, unk0, 0);
+OFFSET_ASSERT(cmpArbetiKey, unk4, 4);
+OFFSET_ASSERT(cmpArbetiKey, unk8, 8);
+OFFSET_ASSERT(cmpArbetiKey, isPressed, 16);
+OFFSET_ASSERT(cmpArbetiKey, unk11, 17);
+OFFSET_ASSERT(cmpArbetiKey, keyParam, 20);
+
+/// Size 0x18.
 typedef struct cmpArbetiSelect_tag
 {
     u8 unk0[16]; ///< 0x0
@@ -69,10 +87,10 @@ typedef struct cmpCalendarState_tag
     u8 unk0[8]; ///< 0x0
     cmpInputSource *pInputSource; ///< 0x8
     s64 pRefCounted; ///< 0x10
-    u8 unk18[336]; ///< 0x18
+    fldScrKeyBinding *pKeyBindings[42]; ///< 0x18
     cmpKeyHelpR *pKeyHelpR; ///< 0x168
     cmpKeyHelpL *pKeyHelpL; ///< 0x170
-    u8 unk178[48]; ///< 0x178
+    cmpArbetiKey *pArbetiKeys[6]; ///< 0x178
     s32 selIndex; ///< 0x1A8
     u8 pad_1ac[4]; ///< 0x1AC
 } cmpCalendarState;
@@ -80,10 +98,10 @@ SIZE_ASSERT(cmpCalendarState, 432);
 OFFSET_ASSERT(cmpCalendarState, unk0, 0);
 OFFSET_ASSERT(cmpCalendarState, pInputSource, 8);
 OFFSET_ASSERT(cmpCalendarState, pRefCounted, 16);
-OFFSET_ASSERT(cmpCalendarState, unk18, 24);
+OFFSET_ASSERT(cmpCalendarState, pKeyBindings, 24);
 OFFSET_ASSERT(cmpCalendarState, pKeyHelpR, 360);
 OFFSET_ASSERT(cmpCalendarState, pKeyHelpL, 368);
-OFFSET_ASSERT(cmpCalendarState, unk178, 376);
+OFFSET_ASSERT(cmpCalendarState, pArbetiKeys, 376);
 OFFSET_ASSERT(cmpCalendarState, selIndex, 424);
 
 /// Size 0x1B74.
@@ -274,11 +292,11 @@ void cmpNameFormat(char *pBuf, s64 size, const char *pFmt, ...);
 u32 *cmpCampQuestRelease(cmpCampQuestState *a0);
 bool cmpPersonaStatusCheck(cmpPersonaStatus *a0, s32 a1);
 bool cmpPersonaPanelCheck(cmpPersonaPanel *a0);
-s64 cmpCalendarDayGet(cmpCalendarDay *a0, u32 *a1, cmpCalendarDayInfo *a2);
-s64 cmpArbetiSelectGet(cmpArbetiSelect *a0, u32 *a1);
+s32 cmpCalendarDayGet(cmpCalendarDay *a0, u32 *a1, cmpCalendarDayInfo *a2);
+s32 cmpArbetiSelectGet(cmpArbetiSelect *a0, u32 *a1);
 u32 *cmpCalendarDaySet(u32 *a0, cmpCalendarDate *a1);
 void cmpQuestCalendarUpdatePanelRefs(u32 *a0, cmpCalendarSubWork *a1);
-s64 cmpCalendarDateLess(s64 a1, s64 a1_, s64 a3, s64 a4);
+s32 cmpCalendarDateLess(s64 a1, s64 a2, s64 a3, s64 a4);
 #ifdef __cplusplus
 }
 #endif

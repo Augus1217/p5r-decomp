@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/qBuffer.h"
 
 namespace nn { namespace nex { 
 /// Size 0xD8.
@@ -23,7 +24,8 @@ public:
     u8 m_unk6a[6]; ///< 0x6A
     s64 m_pBegin; ///< 0x70
     s64 m_pEnd; ///< 0x78
-    u8 m_unk80[72]; ///< 0x80
+    u8 m_unk80[16]; ///< 0x80
+    nn::nex::qBuffer m_metaBuffer; ///< 0x90
     s64 m_pPrev; ///< 0xC8
     s64 m_pNext; ///< 0xD0
 
@@ -49,5 +51,6 @@ OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaCompareParam, m_unk6a, 106);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaCompareParam, m_pBegin, 112);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaCompareParam, m_pEnd, 120);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaCompareParam, m_unk80, 128);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaCompareParam, m_metaBuffer, 144);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaCompareParam, m_pPrev, 200);
 OFFSET_ASSERT(nn::nex::_DDL_DataStoreChangeMetaCompareParam, m_pNext, 208);

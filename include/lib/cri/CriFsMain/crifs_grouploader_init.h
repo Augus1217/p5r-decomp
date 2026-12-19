@@ -13,7 +13,7 @@ s32 criFsGroupLoader_Finalize(void);
 void criFsGroupLoader_DestroyAll(void);
 s64 criFs_DestroyGroupLoader(s64 a0, void *a1);
 s64 criFs_DestroyLoaderItem(s64 a0, s64 a1);
-s64 criFs_CalculateManagerWorkSize(s64 a0);
+s32 criFs_CalculateManagerWorkSize(s64 a0);
 #ifdef __cplusplus
 }
 #endif

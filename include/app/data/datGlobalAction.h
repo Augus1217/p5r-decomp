@@ -12,7 +12,7 @@ u8 datGetCustomType(s64 id);
 s64 datGlobalClearNetAction(void);
 void datGlobalByteSwap(s64 a0);
 void datGlobalSetNetActionToday(char slot, u8 value);
-s64 datGlobalGetNetActionDay(u32 day, u32 month, char slot);
+s32 datGlobalGetNetActionDay(u32 day, u32 month, char slot);
 s32 datGlobalApplyForcedParty(void *pEncount);
 #ifdef __cplusplus
 }

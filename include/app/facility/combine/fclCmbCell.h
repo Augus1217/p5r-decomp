@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/facility/combine/fclCmbRootSprite.h"
 #include "app/facility/fclCombine.h"
 
 /// Size 0xA.
@@ -348,6 +349,14 @@ SIZE_ASSERT(fclCmbCellSlotEntryList, 24);
 OFFSET_ASSERT(fclCmbCellSlotEntryList, unk0, 0);
 OFFSET_ASSERT(fclCmbCellSlotEntryList, pData, 16);
 
+/// Size 0x8.
+typedef struct fclCmbCellSlotEntry_tag
+{
+    s64 pWords; ///< 0x0
+} fclCmbCellSlotEntry;
+SIZE_ASSERT(fclCmbCellSlotEntry, 8);
+OFFSET_ASSERT(fclCmbCellSlotEntry, pWords, 0);
+
 /// Size 0x24.
 typedef struct fclCmbCellStateEntry_tag
 {
@@ -378,9 +387,12 @@ typedef struct fclCmbCellState_tag
     u8 unk0[8]; ///< 0x0
     s64 pTask; ///< 0x8
     s64 pSkillTask; ///< 0x10
-    u8 unk18[20]; ///< 0x18
+    u8 unk18[16]; ///< 0x18
+    s32 cellFlags; ///< 0x28
     s32 phase; ///< 0x2C
-    u8 unk30[304]; ///< 0x30
+    u8 unk30[24]; ///< 0x30
+    fclCmbCellSlotEntry slotEntry; ///< 0x48
+    u8 unk50[272]; ///< 0x50
     s16 entryNum; ///< 0x160
     u8 unk162[14]; ///< 0x162
     fclCmbCellStateEntry *pEntry; ///< 0x170
@@ -396,8 +408,11 @@ OFFSET_ASSERT(fclCmbCellState, unk0, 0);
 OFFSET_ASSERT(fclCmbCellState, pTask, 8);
 OFFSET_ASSERT(fclCmbCellState, pSkillTask, 16);
 OFFSET_ASSERT(fclCmbCellState, unk18, 24);
+OFFSET_ASSERT(fclCmbCellState, cellFlags, 40);
 OFFSET_ASSERT(fclCmbCellState, phase, 44);
 OFFSET_ASSERT(fclCmbCellState, unk30, 48);
+OFFSET_ASSERT(fclCmbCellState, slotEntry, 72);
+OFFSET_ASSERT(fclCmbCellState, unk50, 80);
 OFFSET_ASSERT(fclCmbCellState, entryNum, 352);
 OFFSET_ASSERT(fclCmbCellState, unk162, 354);
 OFFSET_ASSERT(fclCmbCellState, pEntry, 368);
@@ -464,7 +479,9 @@ typedef struct fclCmbCell_tag
     u8 unk2c[12]; ///< 0x29
     u8 pad_35[3]; ///< 0x35
     f32 timer; ///< 0x38
-    u8 unk3c[1204]; ///< 0x3C
+    u8 unk3c[428]; ///< 0x3C
+    fclCmbCellNode node; ///< 0x1E8
+    u8 unk200[752]; ///< 0x200
     s32 timerAcc; ///< 0x4F0
     u8 unk4f4[4]; ///< 0x4F4
 } fclCmbCell;
@@ -474,6 +491,8 @@ OFFSET_ASSERT(fclCmbCell, flags, 40);
 OFFSET_ASSERT(fclCmbCell, unk2c, 41);
 OFFSET_ASSERT(fclCmbCell, timer, 56);
 OFFSET_ASSERT(fclCmbCell, unk3c, 60);
+OFFSET_ASSERT(fclCmbCell, node, 488);
+OFFSET_ASSERT(fclCmbCell, unk200, 512);
 OFFSET_ASSERT(fclCmbCell, timerAcc, 1264);
 OFFSET_ASSERT(fclCmbCell, unk4f4, 1268);
 
@@ -653,10 +672,10 @@ extern "C" {
 #endif
 u32 *fclCmbCellListCreate(fclCmbCellListEntryWork *a0, s16 a1);
 void fclCmbPersonaListCreate(fclCmbPersonaListWork *a0, fclCmbPersonaListParam *a1);
-s64 fclCmbCellListCheckInput(utlListCtrlWork_s *a1, u32 *a1_, u32 *a3, gfdTask **a4);
+s32 fclCmbCellListCheckInput(utlListCtrlWork_s *a1, u32 *a2, u32 *a3, gfdTask **a4);
 bool fclCmbListHasMany(fclCmbListRef *a0);
 s64 fclCmbCellStart(s64 a1);
-s64 fclCmbCellMainUpdate(gfdTask *a1, long double a1_);
+s64 fclCmbCellMainUpdate(gfdTask *a1, long double a2);
 void fclCmbCellClearDrawFlag(fclCmbListRef *a0);
 s64 fclCmbCellErase(void);
 void fclCmbCellDrawMain(s64 a0, fclCmbCellDrawWork *a1);
@@ -665,14 +684,14 @@ void fclCmbCellCounterDraw(s64 a0, fclCmbCellCounterWork *a1);
 s64 fclCmbCellDrawPersonaSlots(fclCmbCellSlotDrawWork *a0);
 s64 fclCmbCellUpdateState(appResrcUnit *a0, u64 a1, u64 a2, fclCmbCell *a3);
 void RequestMenu(fclCmbCellWork_t *pWork, s32 TableNo);
-s64 fclCmbCellConfirmCombine(fclCmbCellState *a0, char a1);
-utlListNodeWork_s *fclCmbCellStartListWipe(utlListNodeWork_s *a1, s32 a1_);
-s64 fclCmbCellCheckLists(fclCmbCellWork *a0);
-s64 fclCmbCellListUpdate(fclCmbCellListTaskWork *a0);
-utlListNodeWork_s *fclCmbCellStartPanelWipe(utlListWork_s ***a1, s32 a1_);
+s32 fclCmbCellConfirmCombine(fclCmbCellState *a0, char a1);
+utlListNodeWork_s *fclCmbCellStartListWipe(utlListNodeWork_s *a1, s32 a2);
+s32 fclCmbCellCheckLists(fclCmbCellWork *a0);
+s32 fclCmbCellListUpdate(fclCmbCellListTaskWork *a0);
+utlListNodeWork_s *fclCmbCellStartPanelWipe(utlListWork_s ***a1, s32 a2);
 void fclCmbCellFadeMoveStart(fclFadeWork *a0, char a1, f32 a2, f32 a3, f32 a4);
 void fclCmbCellFadeAlphaStart(fclFadeWork *a0, char a1);
-s64 fclCmbCellRandIndex(s64 a1);
+s32 fclCmbCellRandIndex(s64 a1);
 f32 fclCmbCellDrawItemIcon(s16 a0, u32 a1, u32 a2, u32 a3, f32 a4, f32 a5, long double a6, f32 a7);
 s64 Callback(s64 a0, fclCmbTalkArg *a1, s32 a2, s32 a3, s32 a4, u32 a5);
 void fclCmbCellConsumeItems(fclCmbCellState *a0, u32 a1);

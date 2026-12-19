@@ -36,7 +36,11 @@ OFFSET_ASSERT(btlFlagState, isSet, 56);
 /// Size 0x9E8.
 typedef struct btlGaugeAnimSet_tag
 {
-    u8 unk0[180]; ///< 0x0
+    s64 slotRangeA; ///< 0x0
+    u8 unk8[50]; ///< 0x8
+    u8 isStarted; ///< 0x3A
+    u8 unk3b[101]; ///< 0x3B
+    u8 valueTable[20]; ///< 0xA0
     u8 ready; ///< 0xB4
     u8 unkb5[7]; ///< 0xB5
     s32 state; ///< 0xBC
@@ -53,7 +57,11 @@ typedef struct btlGaugeAnimSet_tag
     u8 unk9e5[3]; ///< 0x9E5
 } btlGaugeAnimSet;
 SIZE_ASSERT(btlGaugeAnimSet, 2536);
-OFFSET_ASSERT(btlGaugeAnimSet, unk0, 0);
+OFFSET_ASSERT(btlGaugeAnimSet, slotRangeA, 0);
+OFFSET_ASSERT(btlGaugeAnimSet, unk8, 8);
+OFFSET_ASSERT(btlGaugeAnimSet, isStarted, 58);
+OFFSET_ASSERT(btlGaugeAnimSet, unk3b, 59);
+OFFSET_ASSERT(btlGaugeAnimSet, valueTable, 160);
 OFFSET_ASSERT(btlGaugeAnimSet, ready, 180);
 OFFSET_ASSERT(btlGaugeAnimSet, unkb5, 181);
 OFFSET_ASSERT(btlGaugeAnimSet, state, 188);
@@ -198,7 +206,9 @@ typedef struct btlStateData_tag
 {
     u8 unk0[9]; ///< 0x0
     u8 state; ///< 0x9
-    u8 unka[47]; ///< 0xA
+    u8 unka[2]; ///< 0xA
+    u8 workBuf[24]; ///< 0xC
+    u8 unk24[21]; ///< 0x24
     u8 unk39; ///< 0x39
     u8 unk3a[966]; ///< 0x3A
     s32 unk400; ///< 0x400
@@ -209,6 +219,8 @@ SIZE_ASSERT(btlStateData, 3364);
 OFFSET_ASSERT(btlStateData, unk0, 0);
 OFFSET_ASSERT(btlStateData, state, 9);
 OFFSET_ASSERT(btlStateData, unka, 10);
+OFFSET_ASSERT(btlStateData, workBuf, 12);
+OFFSET_ASSERT(btlStateData, unk24, 36);
 OFFSET_ASSERT(btlStateData, unk39, 57);
 OFFSET_ASSERT(btlStateData, unk3a, 58);
 OFFSET_ASSERT(btlStateData, unk400, 1024);
@@ -249,7 +261,7 @@ void btlCharaGaugeAdd(void);
 void btlCharaGaugeRemove(void);
 void btlCharaGaugeChange(void);
 void btlGaugeSlotStart(btlState *a0, s64 a1);
-s64 btlGaugeAnimate(btlGaugeAnimSet *a1, f32 a1_);
+s64 btlGaugeAnimate(btlGaugeAnimSet *a1, f32 a2);
 void btlGaugeEndTurn(btlGaugeRef *a0);
 void btlPanelSetActive(btlState *a0, char a1);
 s64 btlPanelIsActive(btlPanelQueryArg *a0);

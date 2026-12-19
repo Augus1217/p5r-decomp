@@ -14,7 +14,7 @@ void criMemoryAllocator_Free(_CriMemoryAllocatorObj *a0, void *a1);
 bool criMemoryAllocator_IsValid(void **allocator);
 u64 *criAtomEx_CreateTaggedObject(void *a0, s32 a1);
 void criAtomEx_NoOp(void);
-s64 criAtomExRng_GetNextValue(u32 *a0);
+s32 criAtomExRng_GetNextValue(u32 *a0);
 u32 *criAtomExRng_InitState(void *a0, u32 a1);
 #ifdef __cplusplus
 }

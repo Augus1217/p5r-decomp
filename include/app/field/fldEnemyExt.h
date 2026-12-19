@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldFSM.h"
 
 /// Size 0x5C.
 typedef struct fldEnemyHoldStatus_tag
@@ -66,13 +67,15 @@ typedef struct fldUnitTurnTarget_tag
 {
     u8 unk0[280]; ///< 0x0
     f32 turnSpeed; ///< 0x118
-    u8 unk11c[1356]; ///< 0x11C
+    u8 unk11c[1308]; ///< 0x11C
+    fldFSM_t fsm; ///< 0x638
     s64 pEmyBase; ///< 0x668
 } fldUnitTurnTarget;
 SIZE_ASSERT(fldUnitTurnTarget, 1648);
 OFFSET_ASSERT(fldUnitTurnTarget, unk0, 0);
 OFFSET_ASSERT(fldUnitTurnTarget, turnSpeed, 280);
 OFFSET_ASSERT(fldUnitTurnTarget, unk11c, 284);
+OFFSET_ASSERT(fldUnitTurnTarget, fsm, 1592);
 OFFSET_ASSERT(fldUnitTurnTarget, pEmyBase, 1640);
 
 #ifdef __cplusplus

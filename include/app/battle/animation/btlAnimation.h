@@ -2,8 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlPackage_types.h"
+#include "app/battle/btlAction_2_types.h"
 
+#ifdef __cplusplus
 namespace btl { 
 /// Size 0x20.
 union Animation_8_u
@@ -15,7 +16,9 @@ union Animation_8_u
 SIZE_ASSERT(btl::Animation_8_u, 32);
 OFFSET_ASSERT(btl::Animation_8_u, b, 0);
 OFFSET_ASSERT(btl::Animation_8_u, q, 0);
+#endif
 
+#ifdef __cplusplus
 namespace btl { 
 /// Size 0x1F8.
 class Animation
@@ -50,15 +53,15 @@ public:
     void *m_pFacial; ///< 0x1F0
 
     virtual ~Animation();
-    virtual void Wait(float blend, char override, float startTime, char blendTrans);
+    virtual void Wait(f32 blend, char override, f32 startTime, char blendTrans);
     virtual bool CanAct() = 0;
     virtual s64 IsStateInMask() = 0;
     virtual s64 PlayIdle(char a0, char a1, long double a2, long double a3, long double a4) = 0;
     virtual s64 IsIdle() = 0;
-    virtual s64 PlayIdleSimple(char a0, char a1, float a2, float a3, float a4) = 0;
+    virtual s64 PlayIdleSimple(char a0, char a1, f32 a2, f32 a3, f32 a4) = 0;
     virtual bool IsIdleReady() = 0;
     virtual bool HasAnim() = 0;
-    virtual s64 PlayDown(bool a0, bool a1, float a2, float a3, float a4) = 0;
+    virtual s64 PlayDown(bool a0, bool a1, f32 a2, f32 a3, f32 a4) = 0;
     virtual bool IsDown() = 0;
     virtual s64 SetStateDown() = 0;
     virtual bool IsDamage() = 0;
@@ -76,7 +79,7 @@ public:
     virtual void Counter() = 0;
     virtual bool IsCounter() = 0;
     virtual void Defend() = 0;
-    virtual s64 PlayAttack(long double a0, long double a1, long double a2, long a3, char a4, char a5) = 0;
+    virtual s64 PlayAttack(long double a0, long double a1, long double a2, s64 a3, char a4, char a5) = 0;
     virtual bool IsAttack() = 0;
     virtual s64 GetAttackTime() = 0;
     virtual f32 GetSpeedScale() = 0;
@@ -93,15 +96,15 @@ public:
     virtual void Down() = 0;
     virtual void DownEnd() = 0;
     virtual bool IsDown_() = 0;
-    virtual s64 Stand(long a0, char a3) = 0;
+    virtual s64 Stand(s64 a0, char a3) = 0;
     virtual s64 IsRecovering() = 0;
     virtual s64 GetBackStepDistance() = 0;
     virtual bool IsBackStep() = 0;
-    virtual s64 SkillBegin(float a0, float a1, char a2, float a3) = 0;
+    virtual s64 SkillBegin(f32 a0, f32 a1, char a2, f32 a3) = 0;
     virtual bool IsSkillBegin() = 0;
-    virtual s64 SkillChant(float a0, float a1, char a2, float a3) = 0;
+    virtual s64 SkillChant(f32 a0, f32 a1, char a2, f32 a3) = 0;
     virtual bool IsSkillChant() = 0;
-    virtual void SkillChantReturn(float a0, float a1, char a2, float a3) = 0;
+    virtual void SkillChantReturn(f32 a0, f32 a1, char a2, f32 a3) = 0;
     virtual s64 SkillShot(char a0) = 0;
     virtual bool IsSkillShot() = 0;
     virtual s64 SkillWait(char a0) = 0;
@@ -111,50 +114,50 @@ public:
     virtual bool IsItem() = 0;
     virtual void Persona() = 0;
     virtual bool IsPersona() = 0;
-    virtual s64 Provoke(float a0, char a1, float a2, char a3) = 0;
+    virtual s64 Provoke(f32 a0, char a1, f32 a2, char a3) = 0;
     virtual bool IsProvoke() = 0;
     virtual s64 ExistsProvoke() = 0;
     virtual void Guard() = 0;
     virtual s64 IsGuard_() = 0;
-    virtual void Death(float blend, char override, float startTime, char blendTrans) = 0;
+    virtual void Death(f32 blend, char override, f32 startTime, char blendTrans) = 0;
     virtual bool IsDeath() = 0;
-    virtual void Revival(float a0, char a1, float a2) = 0;
+    virtual void Revival(f32 a0, char a1, f32 a2) = 0;
     virtual void Victory() = 0;
     virtual void VictoryAlone() = 0;
     virtual void VictoryWait() = 0;
-    virtual s64 DownLarge(float a0, gfw::Vec3 const*a1, bool a2, float a3) = 0;
+    virtual s64 DownLarge(f32 a0, gfw::Vec3 const*a1, bool a2, f32 a3) = 0;
     virtual s64 GetDownLength() = 0;
-    virtual s64 DownWait(char a0, char a1, long double a2, double a3, long double a4) = 0;
+    virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4) = 0;
     virtual s64 StandUp(char a0, long double a3, long double a4) = 0;
     virtual bool IsStandUp() = 0;
     virtual s64 MoveTo(char a0, gfw::Vec3 *a3, long double a4, long double a5) = 0;
     virtual bool IsBlowAway() = 0;
-    virtual void Avoid(char a0, float a1, float a2) = 0;
-    virtual void AvoidEnd(char a0, float a1, float a2) = 0;
+    virtual void Avoid(char a0, f32 a1, f32 a2) = 0;
+    virtual void AvoidEnd(char a0, f32 a1, f32 a2) = 0;
     virtual void Damage() = 0;
     virtual void DamageLarge() = 0;
     virtual void PlayGuardAnim() = 0;
-    virtual void GuardDamage(bool a0, float a1, float a2) = 0;
-    virtual void Recover(bool a0, float a1, float a2) = 0;
-    virtual void RecoverLarge(bool a0, bool a1, float a2, float a3) = 0;
-    virtual void RecoverEnd(float a0, float a1) = 0;
+    virtual void GuardDamage(bool a0, f32 a1, f32 a2) = 0;
+    virtual void Recover(bool a0, f32 a1, f32 a2) = 0;
+    virtual void RecoverLarge(bool a0, bool a1, f32 a2, f32 a3) = 0;
+    virtual void RecoverEnd(f32 a0, f32 a1) = 0;
     virtual bool IsBusy() = 0;
-    virtual void SkillBegin(bool a0, float a1, float a2) = 0;
+    virtual void SkillBegin(bool a0, f32 a1, f32 a2) = 0;
     virtual bool IsDamaged() = 0;
-    virtual void SkillChant(bool a0, float a1, float a2) = 0;
+    virtual void SkillChant(bool a0, f32 a1, f32 a2) = 0;
     virtual bool IsTacticsPrepareWait() = 0;
-    virtual void SkillShot(bool a0, float a1, float a2) = 0;
+    virtual void SkillShot(bool a0, f32 a1, f32 a2) = 0;
     virtual bool IsDead() = 0;
-    virtual void SkillWait(bool a0, float a1, float a2) = 0;
+    virtual void SkillWait(bool a0, f32 a1, f32 a2) = 0;
     virtual bool IsKnockedDown() = 0;
-    virtual void SkillEnd(bool a0, float a1, float a2) = 0;
+    virtual void SkillEnd(bool a0, f32 a1, f32 a2) = 0;
     virtual bool IsSkillEnd() = 0;
     virtual void GuardExtension() = 0;
     virtual bool IsStunned() = 0;
     virtual s64 IsMoving() = 0;
     virtual void PersonaCall() = 0;
-    virtual void SkillChantReturn(bool a0, float a1, float a2, float a3) = 0;
-    virtual void PlayDeathAnim(bool a0, float a1, float a2) = 0;
+    virtual void SkillChantReturn(bool a0, f32 a1, f32 a2, f32 a3) = 0;
+    virtual void PlayDeathAnim(bool a0, f32 a1, f32 a2) = 0;
     virtual void Resurrect() = 0;
     virtual void VictoryPose() = 0;
     virtual void VictoryLoop() = 0;
@@ -176,8 +179,8 @@ public:
     virtual void PlayFaceAnimEnd(char a0) = 0;
     virtual s64 IsIdleMotion() = 0;
     virtual void PlayFaceAnimLast(char a0) = 0;
-    virtual void PlayFaceAnimSelectA(int a0) = 0;
-    virtual void PlayFaceAnimSelectB(int a0) = 0;
+    virtual void PlayFaceAnimSelectA(s32 a0) = 0;
+    virtual void PlayFaceAnimSelectB(s32 a0) = 0;
     virtual void PlayFaceAnimSelectC() = 0;
     virtual s64 IsFaceAnimMidCheck() = 0;
     virtual void PlayFaceAnimSimpleB() = 0;
@@ -186,14 +189,14 @@ public:
     virtual void PlayFaceAnimSimpleE() = 0;
     virtual void PlayFaceAnimArg() = 0;
     virtual s64 IsSkillMotion() = 0;
-    virtual s64 PlayMotion(int a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5) = 0;
+    virtual s64 PlayMotion(s32 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5) = 0;
     virtual void PlayFaceAnimSimpleF() = 0;
     virtual s64 IsFaceAnimSimpleF() = 0;
     virtual void PlayFaceAnimSimpleG() = 0;
     virtual s64 IsFaceAnimSimpleG() = 0;
     virtual void PlayFaceAnimId12() = 0;
     virtual void PlayFaceAnimId80() = 0;
-    virtual void FaceReset(float a0, char a1) = 0;
+    virtual void FaceReset(f32 a0, char a1) = 0;
     virtual void ResetFaceFlagA() = 0;
     virtual void ResetFaceFlagB() = 0;
     virtual void PlayFaceParamA() = 0;
@@ -235,14 +238,14 @@ public:
     virtual s64 AnimationSetScaledTime(s64 a0, f32 a1);
     virtual s64 AnimationDisableEntries();
     virtual s64 AnimationDisableExtraEntries();
-    virtual s64 Set(unsigned int a0, float a1, float a2, char a3, char a4, char a5, gfw::Vec3 const&a6, char a7, char a8, float a9, char a10);
-    virtual void Additional(unsigned short track, unsigned int no, float blend, float speed, char loop, char override, float startTime, float weight);
+    virtual s64 Set(u32 a0, f32 a1, f32 a2, char a3, char a4, char a5, gfw::Vec3 const&a6, char a7, char a8, f32 a9, char a10);
+    virtual void Additional(u16 track, u32 no, f32 blend, f32 speed, char loop, char override, f32 startTime, f32 weight);
     virtual s64 AnimationAddEntry(char a0, f32 a1);
-    virtual f32 GetDistance(unsigned int no);
+    virtual f32 GetDistance(u32 no);
     virtual long double AnimationUpdateActor(u32 a0);
     virtual s64 AnimationGetFirstValue();
     virtual s64 AnimationGetNo();
-    virtual s64 GetAdditionalNo(unsigned short a0);
+    virtual s64 GetAdditionalNo(u16 a0);
     virtual f32 GetCurrentTime();
     virtual f32 GetDuration();
     virtual long double GetAdditionalAnimationCurrentTime();
@@ -252,12 +255,12 @@ public:
     virtual char IsEnd();
     virtual char IsLoop();
     virtual void SetLoop(char b);
-    virtual void SetSpeed(float speed);
+    virtual void SetSpeed(f32 speed);
     virtual f32 AnimationGetSpeed();
-    virtual char ExistsAnimation(unsigned int no) const;
+    virtual char ExistsAnimation(u32 no) const;
     virtual s64 AnimationGetCount();
     virtual s64 AnimationHasEntry(s64 a0);
-    virtual void Update(btl::Package *pkg, float deltaTime);
+    virtual void Update(btl::Package *pkg, f32 deltaTime);
     virtual s64 IsValid() const;
     virtual s64 SetValid(char a0);
     virtual s64 SwitchExtensionWait();
@@ -291,6 +294,7 @@ SIZE_ASSERT(btl::Animation::HitTiming, 36);
 OFFSET_ASSERT(btl::Animation::HitTiming, m_Time, 0);
 OFFSET_ASSERT(btl::Animation::HitTiming, m_Count, 32);
 OFFSET_ASSERT(btl::Animation::HitTiming, m_unk21, 33);
+#endif
 
 /// Size 0xE8.
 typedef struct btlAnimPlayback_tag
@@ -307,11 +311,16 @@ OFFSET_ASSERT(btlAnimPlayback, pRequest, 224);
 /// Size 0x8.
 typedef struct btlAnimRequest_tag
 {
+#ifdef __cplusplus
     btlAnimationSlot *pSlot; ///< 0x0
+#else
+    void *pSlot; ///< 0x0
+#endif
 } btlAnimRequest;
 SIZE_ASSERT(btlAnimRequest, 8);
 OFFSET_ASSERT(btlAnimRequest, pSlot, 0);
 
+#ifdef __cplusplus
 /// Size 0x1F8.
 class btlAnimation
 {
@@ -358,6 +367,7 @@ OFFSET_ASSERT(btlAnimation, m_SwitchExtensionWait, 488);
 OFFSET_ASSERT(btlAnimation, m_SwitchExtensionDownWait, 489);
 OFFSET_ASSERT(btlAnimation, m_unk1ea, 490);
 OFFSET_ASSERT(btlAnimation, m_pFacial, 496);
+#endif
 
 /// Size 0x28.
 typedef struct btlAnimationActorHolder_tag
@@ -585,7 +595,11 @@ OFFSET_ASSERT(btlAnimationDurationHolder, pList, 32);
 /// Size 0x30.
 typedef struct btlAnimationDurationList_tag
 {
+#ifdef __cplusplus
     gfw::Actor *pActor; ///< 0x0
+#else
+    void *pActor; ///< 0x0
+#endif
     u8 unk8[32]; ///< 0x8
     btlAnimationDurationNode *pHead; ///< 0x28
 } btlAnimationDurationList;
@@ -681,16 +695,19 @@ OFFSET_ASSERT(btlAnimationNoList, pHead, 56);
 OFFSET_ASSERT(btlAnimationNoList, unk40, 64);
 OFFSET_ASSERT(btlAnimationNoList, count, 84);
 
+#ifdef __cplusplus
 /// Size 0x8.
 class btlAnimationNodeList
 {
 public:
     virtual ~btlAnimationNodeList();
-    virtual s64 CreateNode(long a0, long a3, long a4);
+    virtual s64 CreateNode(s64 a0, s64 a3, s64 a4);
     virtual void DestroyNode(void *a0);
 };
 SIZE_ASSERT(btlAnimationNodeList, 8);
+#endif
 
+#ifdef __cplusplus
 /// Size 0x20.
 class btlAnimationNodeListData_tag
 {
@@ -705,7 +722,9 @@ SIZE_ASSERT(btlAnimationNodeListData, 32);
 OFFSET_ASSERT(btlAnimationNodeListData, pHead, 8);
 OFFSET_ASSERT(btlAnimationNodeListData, unk10, 16);
 OFFSET_ASSERT(btlAnimationNodeListData, unk18, 24);
+#endif
 
+#ifdef __cplusplus
 /// Size 0x688.
 class btlAnimationNode_tag
 {
@@ -726,7 +745,9 @@ OFFSET_ASSERT(btlAnimationNode, unk18, 24);
 OFFSET_ASSERT(btlAnimationNode, isActive, 414);
 OFFSET_ASSERT(btlAnimationNode, unk19f, 415);
 OFFSET_ASSERT(btlAnimationNode, pTick, 1664);
+#endif
 
+#ifdef __cplusplus
 /// Size 0x688.
 class btlAnimationSlot_tag
 {
@@ -749,6 +770,7 @@ OFFSET_ASSERT(btlAnimationSlot, unk30, 48);
 OFFSET_ASSERT(btlAnimationSlot, isActive, 414);
 OFFSET_ASSERT(btlAnimationSlot, unk19f, 415);
 OFFSET_ASSERT(btlAnimationSlot, pTick, 1664);
+#endif
 
 /// Size 0x28.
 typedef struct btlAnimationSpeedHolder_tag
@@ -763,7 +785,11 @@ OFFSET_ASSERT(btlAnimationSpeedHolder, pList, 32);
 /// Size 0x30.
 typedef struct btlAnimationSpeedList_tag
 {
+#ifdef __cplusplus
     gfw::Actor *pActor; ///< 0x0
+#else
+    void *pActor; ///< 0x0
+#endif
     u8 unk8[32]; ///< 0x8
     btlAnimationSpeedNode *pHead; ///< 0x28
 } btlAnimationSpeedList;
@@ -795,7 +821,11 @@ OFFSET_ASSERT(btlAnimationSpeedObj, speed, 484);
 /// Size 0x8.
 typedef struct btlAnimationTarget_tag
 {
+#ifdef __cplusplus
     btlAnimationNode *pNode; ///< 0x0
+#else
+    void *pNode; ///< 0x0
+#endif
 } btlAnimationTarget;
 SIZE_ASSERT(btlAnimationTarget, 8);
 OFFSET_ASSERT(btlAnimationTarget, pNode, 0);
@@ -850,7 +880,9 @@ typedef struct btlAnimationValueTable_tag
 SIZE_ASSERT(btlAnimationValueTable, 8);
 OFFSET_ASSERT(btlAnimationValueTable, pData, 0);
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s64 btlAnimationAddEntry(btlAnimationEntryList *a0, char a1, f32 a2);
 long double btlAnimationUpdateActor(btlAnimationActorHolder *a0, u32 a1);
 s64 btlAnimationGetFirstValue(btlAnimationValueList *a0);
@@ -859,18 +891,24 @@ long double btlAnimationGetAdditionalDuration(btlAnimationDurationHolder *a0, u1
 long double btlAnimationGetAdditionalSpeed(btlAnimationSpeedHolder *a0, u16 a1);
 s64 btlAnimationDisableEntries(btlAnimationDisableList *a0);
 s64 btlAnimationDisableExtraEntries(btlAnimationDisableExtraList *a0);
-u8 btlAnimationGetFlag(s64 a1, u32 a1_);
-s64 btlAnimationSetFlag(s64 a1, u32 a1_, u8 a3);
+u8 btlAnimationGetFlag(s64 a1, u32 a2);
+s64 btlAnimationSetFlag(s64 a1, u32 a2, u8 a3);
 f32 btlAnimationGetScaledValue(btlAnimationValueTable *a0, u32 a1, u8 a2);
-s64 btlAnimationSetValue(s64 a1, u32 a1_, u8 a3, f32 a4);
-f64 btlAnimationGetTime(s64 a1, u32 a1_);
-s64 btlAnimationSetTime(s64 a1, u32 a1_, f32 a3);
+s64 btlAnimationSetValue(s64 a1, u32 a2, u8 a3, f32 a4);
+f64 btlAnimationGetTime(s64 a1, u32 a2);
+s64 btlAnimationSetTime(s64 a1, u32 a2, f32 a3);
 f32 btlAnimationGetScaledTime(btlAnimationTimeTable *a0, u32 a1);
-s64 btlAnimationSetScaledTime(s64 a1, u32 a1_, f32 a3);
+s64 btlAnimationSetScaledTime(s64 a1, u32 a2, f32 a3);
 f32 btlAnimationGetSpeed(btlAnimationSpeedObj *a0);
 s64 btlAnimationGetCount(btlAnimationCountObj *a0);
-s64 btlAnimationHasEntry(s64 a1, u32 a1_);
+s64 btlAnimationHasEntry(s64 a1, u32 a2);
+#ifdef __cplusplus
 u64 *btlAnimationClampMove(u64 *a0, u64 a1, gfw::Vec3 *a2, gfw::Vec3 *a3);
+#else
+u64 *btlAnimationClampMove(u64 *a0, u64 a1, void *a2, void *a3);
+#endif
 u32 *btlAnimationPlayRandom(btlAnimationTarget *a0, btlAnimPlayback *a1, long double a2);
 u32 *btlAnimationPlayPathMove(btlAnimRequest *a0, btlAnimPlayback *a1, long double a2);
+#ifdef __cplusplus
 }
+#endif

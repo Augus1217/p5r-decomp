@@ -123,7 +123,7 @@ OFFSET_ASSERT(fldOverlayTexture, pTexture, 392);
 /// Size 0x190.
 typedef struct fldPanelTransitionPieceWork_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x0
     s16 pieceId; ///< 0x4
     u8 pieceType; ///< 0x6
     u8 unk7[5]; ///< 0x7
@@ -219,7 +219,7 @@ typedef struct fldPanelTransitionPieceWork_tag
     s64 pName; ///< 0x188
 } fldPanelTransitionPieceWork;
 SIZE_ASSERT(fldPanelTransitionPieceWork, 400);
-OFFSET_ASSERT(fldPanelTransitionPieceWork, unk0, 0);
+OFFSET_ASSERT(fldPanelTransitionPieceWork, flags, 0);
 OFFSET_ASSERT(fldPanelTransitionPieceWork, pieceId, 4);
 OFFSET_ASSERT(fldPanelTransitionPieceWork, pieceType, 6);
 OFFSET_ASSERT(fldPanelTransitionPieceWork, unk7, 7);

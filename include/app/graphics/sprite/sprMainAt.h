@@ -81,7 +81,7 @@ s64 sprMainInitSpriteAtShiftX(sprWork_s *a0, s32 a1, sprVec2 *a2, u32 a3, char a
 s64 sprMainInitSpriteAtScaled(sprWork_s *a0, s32 a1, sprVec2 *a2, u32 a3, sprVec2 *a4, char a5, long double a6);
 s64 sprMainInitSpriteAtScaledBase(sprWork_s *a0, s32 a1, sprVec2 *a2, u32 a3, sprVec2 *a4, long double a5, long double a6);
 s64 sprMainInitSpriteAtScaledRot(sprWork_s *a0, s32 a1, sprVec2 *a2, u32 a3, sprVec2 *a4, long double a5, f32 a6);
-s64 btlEffectScaleUpdate(btlGaugeEffect *a0);
+s32 btlEffectScaleUpdate(btlGaugeEffect *a0);
 void btlSlotRandomize(btlSlotRand *a0);
 #ifdef __cplusplus
 }

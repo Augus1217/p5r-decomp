@@ -59,7 +59,9 @@ typedef struct fldEventWork_tag
     s64 unk128; ///< 0x128
     u8 unk130[176]; ///< 0x130
     s64 flags; ///< 0x1E0
-    u8 unk1e8[184]; ///< 0x1E8
+    u8 unk1e8[112]; ///< 0x1E8
+    u8 stateFlags; ///< 0x258
+    u8 unk259[71]; ///< 0x259
     s64 pScriptManager; ///< 0x2A0
 } fldEventWork;
 SIZE_ASSERT(fldEventWork, 680);
@@ -73,6 +75,8 @@ OFFSET_ASSERT(fldEventWork, unk128, 296);
 OFFSET_ASSERT(fldEventWork, unk130, 304);
 OFFSET_ASSERT(fldEventWork, flags, 480);
 OFFSET_ASSERT(fldEventWork, unk1e8, 488);
+OFFSET_ASSERT(fldEventWork, stateFlags, 600);
+OFFSET_ASSERT(fldEventWork, unk259, 601);
 OFFSET_ASSERT(fldEventWork, pScriptManager, 672);
 
 /// Size 0x1C0.
@@ -104,7 +108,8 @@ typedef struct fldMainAnimEntry_tag
     f32 posX; ///< 0x8
     f32 posY; ///< 0xC
     f32 posZ; ///< 0x10
-    u8 unk14[28]; ///< 0x14
+    u8 unk14[12]; ///< 0x14
+    s32 cueIds[4]; ///< 0x20
     s16 mode; ///< 0x30
     u8 unk32[2]; ///< 0x32
     f32 startTime; ///< 0x34
@@ -121,6 +126,7 @@ OFFSET_ASSERT(fldMainAnimEntry, posX, 8);
 OFFSET_ASSERT(fldMainAnimEntry, posY, 12);
 OFFSET_ASSERT(fldMainAnimEntry, posZ, 16);
 OFFSET_ASSERT(fldMainAnimEntry, unk14, 20);
+OFFSET_ASSERT(fldMainAnimEntry, cueIds, 32);
 OFFSET_ASSERT(fldMainAnimEntry, mode, 48);
 OFFSET_ASSERT(fldMainAnimEntry, unk32, 50);
 OFFSET_ASSERT(fldMainAnimEntry, startTime, 52);
@@ -328,35 +334,35 @@ s64 fldMainFadeOutRequest(s64 a1);
 char *fldMainFadeSyncTaskStart(fldFadeSync *a0);
 s64 fldLocalResumeAfterFade(gfdTask *a1);
 s64 fldMainRequestMapFade(fldMainFadeState *a0, fldMainParam_t *a1, fldMainFadeKey *a2);
-s64 fldMainSyncToTopCheck(s64 a1, s64 a1_);
-s64 fldMainSyncReadyCheck(s64 a1, s64 a1_);
+s64 fldMainSyncToTopCheck(s64 a1, s64 a2);
+s64 fldMainSyncReadyCheck(s64 a1, s64 a2);
 void fldMainSetMesMode(fldMainWork_t *a0, char a1);
 void fldMainSetPause(fldPauseWork *a0, char a1);
 void fldMenuSetLock(fldMenuWork *pWork, s64 lock);
 void fldBacklogSetLock(fldBacklogWork *pWork, s64 lock);
 void fldEventSkipCheck(fldEventWork *a0);
 gfdTask *fldMainReleaseResources(gfdTask *result);
-s64 fldLocalGetEncountRate(void);
+s32 fldLocalGetEncountRate(void);
 gfdTask *fldEnemyEncountStartWarning(fldEnemyEncountPanel *a0);
 s64 fldLocalPollEvent(gfdTask *a1);
 void fldMainBufferFree(fldMainBuffer *a0);
 void fldEmyBaseTimerAddSec(s32 a0, f32 a1);
-void fldMainVisitRecord(s64 a1, s64 a1_);
+void fldMainVisitRecord(s64 a1, s64 a2);
 sub_ADF2C0_ret_t *fldMainGetVisit(s64 a1);
 void fldMainCounterIncrement(void);
 void fldLocalVisitStateTimeSet(s32 time);
-s64 fldLocalGetATDngFloorStateFlags(s64 a1, s64 a1_);
+s32 fldLocalGetATDngFloorStateFlags(s64 a1, s64 a2);
 fldMainCreateCore_ret_t *fldMainCreateCore(gfdTask *a0, fldMainParam_t *a1);
 gfdTask *fldMainGetReadyFieldTask(void);
 void fldMainSceneVisible(char visible);
 gfdTask *fldMainSetNpcFrequency(f32 a0);
 gfdTask *fldMainFieldSetMode(u64 a0);
-s64 fldMainCheckScriptEnd(fldEventWork *a0);
+s32 fldMainCheckScriptEnd(fldEventWork *a0);
 void fldMainDetachPlayerScene(s64 a1);
 void fldMainFieldRefresh(void);
 gfdTask *fldMainFieldGetState(void);
 char fldMainCheckTraestUse(void);
-s64 fldMainCheckItemUse(u32 itemId);
+s32 fldMainCheckItemUse(u32 itemId);
 s64 j_fldLocalGetMenuValue(void);
 gfdTask *fldMainUpdateFieldState(void);
 s64 j_fldLocalGetMenuValue_0(void);
@@ -369,9 +375,9 @@ void fldMainSetBattleSkipFlag(void);
 void fldMainApplyBattleEndAlert(void);
 s64 fldMainSceneUpdate(fldMainFieldRef *a0);
 s64 fldMainSaveStateReset(void);
-s64 fldMainIsBtlEndReady(void);
+s32 fldMainIsBtlEndReady(void);
 void fldMainReqPreLoad(void);
-s64 fldMainEnvParamGet(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 fldMainEnvParamGet(s64 a1, s64 a2, s64 a3, s64 a4);
 gfdTask *fldMainStartEnvTask(u64 a0, u64 a1, u64 a2, u64 a3);
 s64 fldMainIntroFieldStart(void);
 s64 fldMainEnsureResource(void);
@@ -379,36 +385,36 @@ void fldMainUpdateUnitState(void);
 gfdTask *fldMainStayUpdate(s16 a1);
 gfdTask *fldMainSetPlayerUnitFlag(void);
 gfdTask *fldMainGetWorkSubTask(void);
-s64 fldMainGetNpcTransform(fldNpcPos *pos, _VmathVector3 *a1);
+s32 fldMainGetNpcTransform(fldNpcPos *pos, _VmathVector3 *a1);
 s16 fldMainGetMajorID(void);
 s16 fldMainGetMinorID(void);
 char fldMainGetNowWeather(void);
 s64 j_fldLocalGetWeather_0(void);
 s64 j_fldLocalGetModeByte(void);
-s64 fldMainGetDataFlag(void);
+s32 fldMainGetDataFlag(void);
 void fldMainSetDataFlag(u8 a0);
 gfdTask *fldMainSetCameraLock(char a1);
 void fldMainPanelSetEnable(char a1);
 s64 fldMainGetEnvValue(void);
-s64 fldMainPanelUpdate(void);
+s32 fldMainPanelUpdate(void);
 gfdTask *fldMainPanelSetEnable_0(char a1);
-s64 fldMainGetFadeType(s64 a1, s64 a1_);
-s64 fldMainCheckFieldTableEnable(s64 a1, s64 a1_);
+s64 fldMainGetFadeType(s64 a1, s64 a2);
+s32 fldMainCheckFieldTableEnable(s64 a1, s64 a2);
 s64 j_fldLocalGetAlertValue_1(void);
 gfdTask *fldMainStartResChg(void);
 void fldMainGetEnvParam(fldEnvParam_t *pParam, u16 major, u16 minor);
-s64 fldMainGetEnvParamNow(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 fldMainGetEnvParamNow(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 fldMainGetEnvParamDiv(fldMainEnvParam *a0, u16 a1, u16 a2, u8 a3, s16 a4, u8 a5);
 void fldMainGetSphereNumber(u16 *pMajor, u16 *pMinor);
 char fldMainCheckOutdoor(u16 major, u16 minor);
-s64 fldMainCheckFieldTable(s64 a1, s64 a1_);
-s64 fldMainCheckSubTable16Enable(s64 a1, s64 a1_);
+s64 fldMainCheckFieldTable(s64 a1, s64 a2);
+s32 fldMainCheckSubTable16Enable(s64 a1, s64 a2);
 s64 fldMainDngMapIdCheck(s64 a1);
-s64 fldMainCheckPlaceIdRange(s64 a1);
-s64 fldMainIsAreaResId(s64 areaId);
-s64 fldMainSearchSubTable18(s64 a1, s64 a1_);
-s64 fldMainSearchSubTable17(s64 a1, s64 a1_);
-s64 fldMainCheckIdPairRange(s64 a1, s64 a1_);
+s32 fldMainCheckPlaceIdRange(s64 a1);
+s32 fldMainIsAreaResId(s64 areaId);
+s64 fldMainSearchSubTable18(s64 a1, s64 a2);
+s64 fldMainSearchSubTable17(s64 a1, s64 a2);
+s32 fldMainCheckIdPairRange(s64 a1, s64 a2);
 s64 fldMainSetVecBuf(const void *src);
 s64 j_fldLocalSetSavedValue(s64 a1);
 gfdCamera *fldMainGetFieldCamera(appResrcUnit *pRes);
@@ -432,7 +438,7 @@ fldScriptFixItem *j_fldLocalGetFieldWork(void);
 void fldMainPauseLoopSync(char a0);
 s64 fldMainWaitResrcLoad(void);
 void fldMainSetFieldFlag(bool flag);
-s64 fldMainSetFieldFlagChecked(bool flag);
+s32 fldMainSetFieldFlagChecked(bool flag);
 gfdTask *fldMainMuteSound(void);
 gfdTask *fldMainSndRestore(void);
 void fldMainSetDngFilterFade(char a0);
@@ -443,13 +449,13 @@ gfdTask *fldMainTakeFieldFlag(void);
 void fldMainResrcVisibleSet(s64 visible);
 u32 fldMainGetCategoryValue(s64 category);
 u32 fldMainGetSlotValue(s64 unused, u32 slot);
-s64 fldMainIsFlagOff(void);
-s64 fldEditObjectGet_0(s64 a1, s64 a1_);
+s32 fldMainIsFlagOff(void);
+s32 fldEditObjectGet_0(s64 a1, s64 a2);
 void cldDateDrawDisp(s32 flag);
 gfdTask *fldMainGetFieldWork(void);
 s64 fldMainFieldStartDefault(void);
 s64 fldMainBackupFieldLoad(void);
-s64 fldMainLastCallEmptyCheck(void);
+s32 fldMainLastCallEmptyCheck(void);
 void fldMainUpdateFieldTask_0(s64 value);
 s64 fldMainNpcResrcHintArrayGet(void);
 gfdTask *fldMainFindSpecialTask(void);

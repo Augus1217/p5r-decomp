@@ -15,7 +15,7 @@ public:
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Cam_rotZ();
-    void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     void RunStandstill(btl::event::CutsceneCmdPackage *a0);
 };
 } }

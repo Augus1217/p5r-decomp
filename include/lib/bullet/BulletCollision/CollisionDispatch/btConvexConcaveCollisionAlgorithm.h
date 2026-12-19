@@ -2,7 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/bullet/bltConvexConcaveCollisionAlgorithm_types.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm.h"
+#include "lib/bullet/BulletCollision/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver.h"
 
 /// Size 0x78.
 typedef struct bltBulletConvexConcaveAlgo_tag
@@ -29,13 +31,15 @@ typedef struct bltConvexConcaveCollisionGameState_tag
 {
     u8 unk0[16]; ///< 0x0
     u8 active; ///< 0x10
-    u8 unk11[95]; ///< 0x11
+    u8 unk11[7]; ///< 0x11
+    gameTimedMotion motion; ///< 0x18
     s64 userState; ///< 0x70
 } bltConvexConcaveCollisionGameState;
 SIZE_ASSERT(bltConvexConcaveCollisionGameState, 120);
 OFFSET_ASSERT(bltConvexConcaveCollisionGameState, unk0, 0);
 OFFSET_ASSERT(bltConvexConcaveCollisionGameState, active, 16);
 OFFSET_ASSERT(bltConvexConcaveCollisionGameState, unk11, 17);
+OFFSET_ASSERT(bltConvexConcaveCollisionGameState, motion, 24);
 OFFSET_ASSERT(bltConvexConcaveCollisionGameState, userState, 112);
 
 /// Size 0x18.
@@ -53,12 +57,18 @@ OFFSET_ASSERT(bltConvexConcaveTimeOfImpactBase, unk11, 17);
 /// Size 0xD0.
 typedef struct bltLocalTriangleSphereCastState_tag
 {
-    u8 unk0[200]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    bulletBasisRows basis; ///< 0x8
+    bulletOriginVec origin; ///< 0x48
+    u8 unk88[64]; ///< 0x88
     s32 closestFraction; ///< 0xC8
     f32 closestDist; ///< 0xCC
 } bltLocalTriangleSphereCastState;
 SIZE_ASSERT(bltLocalTriangleSphereCastState, 208);
 OFFSET_ASSERT(bltLocalTriangleSphereCastState, unk0, 0);
+OFFSET_ASSERT(bltLocalTriangleSphereCastState, basis, 8);
+OFFSET_ASSERT(bltLocalTriangleSphereCastState, origin, 72);
+OFFSET_ASSERT(bltLocalTriangleSphereCastState, unk88, 136);
 OFFSET_ASSERT(bltLocalTriangleSphereCastState, closestFraction, 200);
 OFFSET_ASSERT(bltLocalTriangleSphereCastState, closestDist, 204);
 
@@ -93,7 +103,7 @@ class btConvexTriangleCallback
 public:
     // layout unknown: no IDB struct
     ~btConvexTriangleCallback();
-    static void processTriangle(btVector3 *a0, int a1, int a2);
+    static void processTriangle(btVector3 *a0, s32 a1, s32 a2);
 };
 
 /// Size 0x78.
@@ -181,7 +191,7 @@ OFFSET_ASSERT(gameConvexTriangleState, pUser, 88);
 /// Size 0x30.
 typedef struct needleViewParams_tag
 {
-    u8 unk0[8]; ///< 0x0
+    void *pResource; ///< 0x0
     s64 flags; ///< 0x8
     s64 origin; ///< 0x10
     s64 mode; ///< 0x18
@@ -189,7 +199,7 @@ typedef struct needleViewParams_tag
     s64 clipRect; ///< 0x28
 } needleViewParams;
 SIZE_ASSERT(needleViewParams, 48);
-OFFSET_ASSERT(needleViewParams, unk0, 0);
+OFFSET_ASSERT(needleViewParams, pResource, 0);
 OFFSET_ASSERT(needleViewParams, flags, 8);
 OFFSET_ASSERT(needleViewParams, origin, 16);
 OFFSET_ASSERT(needleViewParams, mode, 24);

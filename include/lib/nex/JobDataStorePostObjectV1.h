@@ -58,7 +58,7 @@ public:
     u8 m_isEmpty; ///< 0x640
     u8 m_unk641[7]; ///< 0x641
 
-    void Process(long *result);
+    void Process(s64 *result);
 };
 } }
 SIZE_ASSERT(nn::nex::JobDataStoreReceiveNewArrivedObjects, 1608);
@@ -112,6 +112,6 @@ OFFSET_ASSERT(nn::nex::JobDataStoreReceiveNewArrivedObjects, m_pAltSource, 1592)
 OFFSET_ASSERT(nn::nex::JobDataStoreReceiveNewArrivedObjects, m_isEmpty, 1600);
 OFFSET_ASSERT(nn::nex::JobDataStoreReceiveNewArrivedObjects, m_unk641, 1601);
 
-namespace nn { namespace nex { namespace JobDataStorePostObjectV1 { nn::nex::qResult Initialize(int a0, long a1, nn::nex::_DDL_DataStorePreparePostParam *a2, int a3, char a4, long a5, long a6, long a7, int a8, int a9, long a10, long a11, long a12, void const*a13, char a14); } } }
-namespace nn { namespace nex { namespace JobDataStorePostObjectV1 { void Complete(long *a0); } } }
-namespace nn { namespace nex { namespace JobDataStorePostObjectV1 { nn::nex::qResult Destroy(int a0, long a1, long a2, unsigned int a3, char a4, long a5, char const*a6, unsigned long *a7, long a8, unsigned char *a9); } } }
+namespace nn { namespace nex { namespace JobDataStorePostObjectV1 { nn::nex::qResult Initialize(s32 a0, s64 a1, nn::nex::_DDL_DataStorePreparePostParam *a2, s32 a3, char a4, s64 a5, s64 a6, s64 a7, s32 a8, s32 a9, s64 a10, s64 a11, s64 a12, void const*a13, char a14); } } }
+namespace nn { namespace nex { namespace JobDataStorePostObjectV1 { void Complete(s64 *a0); } } }
+namespace nn { namespace nex { namespace JobDataStorePostObjectV1 { nn::nex::qResult Destroy(s32 a0, s64 a1, s64 a2, u32 a3, char a4, s64 a5, char const*a6, u64 *a7, s64 a8, u8 *a9); } } }

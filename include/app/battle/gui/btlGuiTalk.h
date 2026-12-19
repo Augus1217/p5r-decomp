@@ -42,7 +42,7 @@ public:
     s64 m_SpEffect; ///< 0x88
     s64 m_pLinkNode; ///< 0x90
     btl::guiTalk_98_t *m_pSpGui; ///< 0x98
-    s64 m_pEffect; ///< 0xA0
+    gfw::Effect *m_pEffect; ///< 0xA0
     u8 m_bBusy; ///< 0xA8
     u8 unka9[7]; ///< 0xA9
     s64 m_pCtrl; ///< 0xB0
@@ -74,7 +74,8 @@ public:
     f32 m_timeD; ///< 0x128
     f32 m_scaleA; ///< 0x12C
     f32 m_offsetA; ///< 0x130
-    u8 unk12c[8]; ///< 0x134
+    f32 m_BaseA; ///< 0x134
+    f32 field_138; ///< 0x138
     f32 m_scaleB; ///< 0x13C
     f32 m_offsetB; ///< 0x140
     f32 m_scaleC; ///< 0x144
@@ -86,18 +87,18 @@ public:
 
     virtual ~guiTalk();
     virtual void Initialize(btl::Package *pkg);
-    virtual void Update(btl::Package *a0, float a1);
+    virtual void Update(btl::Package *a0, f32 a1);
     guiTalk();
     s64 SetExit();
     s64 Reset();
     void CreateEnemyTargeteList(btl::Package *pkg);
     s64 StartEnemyTalk(btl::Package *a0, gfw::SmartPointer<> *a1);
-    void AddItem(int a0);
+    void AddItem(s32 a0);
     void SetAmmoAction(btlGuiTalkSetAmmoArg *a0);
     void ClearAmmoAction();
     s64 ShowEnemyTalk(btl::Package *a0, btlGuiTalkShowEnemyArg *a1);
     s64 UpdateTargetPosition(btl::Package *a0, btlGuiTalkTargetParam *a1);
-    s64 ChooseEnemyTalkId(btl::Package *a0, btlGuiTalkChooseEnemyArg *a1);
+    s32 ChooseEnemyTalkId(btl::Package *a0, btlGuiTalkChooseEnemyArg *a1);
     virtual void Render(btl::Package *pkg);
 };
 }
@@ -167,7 +168,8 @@ OFFSET_ASSERT(btl::guiTalk, m_timeC, 292);
 OFFSET_ASSERT(btl::guiTalk, m_timeD, 296);
 OFFSET_ASSERT(btl::guiTalk, m_scaleA, 300);
 OFFSET_ASSERT(btl::guiTalk, m_offsetA, 304);
-OFFSET_ASSERT(btl::guiTalk, unk12c, 308);
+OFFSET_ASSERT(btl::guiTalk, m_BaseA, 308);
+OFFSET_ASSERT(btl::guiTalk, field_138, 312);
 OFFSET_ASSERT(btl::guiTalk, m_scaleB, 316);
 OFFSET_ASSERT(btl::guiTalk, m_offsetB, 320);
 OFFSET_ASSERT(btl::guiTalk, m_scaleC, 324);
@@ -239,12 +241,12 @@ namespace btl {
 /// Size 0x10.
 struct guiTalk_18_t_0_t
 {
-    u8 unk0[8]; ///< 0x0
+    gfw::SmartPointerBase *m_pFunc; ///< 0x0
     s64 m_pHandler; ///< 0x8
 };
 }
 SIZE_ASSERT(btl::guiTalk_18_t_0_t, 16);
-OFFSET_ASSERT(btl::guiTalk_18_t_0_t, unk0, 0);
+OFFSET_ASSERT(btl::guiTalk_18_t_0_t, m_pFunc, 0);
 OFFSET_ASSERT(btl::guiTalk_18_t_0_t, m_pHandler, 8);
 
 namespace btl { 

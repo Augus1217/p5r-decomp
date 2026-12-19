@@ -22,14 +22,14 @@ OFFSET_ASSERT(fclEndianRecord, index, 138);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclRecordSwapEndianA(fclEndianRecord *a0);
-s64 fclRecordSwapEndianB(fclEndianRecord *a0);
-s64 fclRecordSwapEndianC(fclEndianRecord *a0);
-s64 fclRecordSwapEndianD(fclEndianRecord *a0);
-s64 fclRecordSwapEndianE(fclEndianRecord *a0);
-s64 fclRecordSwapEndianF(fclEndianRecord *a0);
-s64 fclRecordSwapEndianG(fclEndianRecord *a0);
-s64 fclRecordSwapEndianH(fclEndianRecord *a0);
+void fclRecordSwapEndianA(fclEndianRecord *pRecord);
+void fclRecordSwapEndianB(fclEndianRecord *pRecord);
+void fclRecordSwapEndianC(fclEndianRecord *pRecord);
+void fclRecordSwapEndianD(fclEndianRecord *pRecord);
+void fclRecordSwapEndianE(fclEndianRecord *pRecord);
+void fclRecordSwapEndianF(fclEndianRecord *pRecord);
+void fclRecordSwapEndianG(fclEndianRecord *pRecord);
+void fclRecordSwapEndianH(fclEndianRecord *pRecord);
 #ifdef __cplusplus
 }
 #endif

@@ -13,7 +13,7 @@ s64 evtCmdTypeInfoGetSecond(void);
 s64 evtCmdTypeInfoGetThird(void);
 s64 evtCmdTypeInfoGetFourth(void);
 s64 evtCmdTypeInfoGetFifth(void);
-s64 evtReadU32Ptr(u32 *p);
+s32 evtReadU32Ptr(u32 *p);
 s64 evtCmdTypeInfoGetSixth(void);
 s64 evtCmdTypeInfoGetSeventh(void);
 s64 evtCmdTypeInfoGetEighth(void);

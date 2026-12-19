@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/bullet/bltConvexConcaveCollisionAlgorithm.h"
+#include "app/bullet/bltConvexConcaveCollisionAlgorithm_types.h"
 #include "lib/bullet/BulletCollision/BroadphaseCollision/btAxisSweep3.h"
 
 /// Size 0x20.
@@ -10,7 +10,7 @@ class bulletCollisionShape : public bulletConvexInternalShape
 {
 public:
     virtual void localGetSupportingVertexWithoutMargin(btVector3 const&a1) const = 0;
-    virtual void batchedUnitVectorGetSupportingVertexWithoutMargin(btVector3 const*a0, btVector3 *a1, int a2) const = 0;
+    virtual void batchedUnitVectorGetSupportingVertexWithoutMargin(btVector3 const*a0, btVector3 *a1, s32 a2) const = 0;
     virtual void vf18(s64 a0, s64 a1) = 0;
     virtual s64 getNumPreferredPenetrationDirections() = 0;
     virtual void getPreferredPenetrationDirection(s32 a0, btVector3 *a1) = 0;

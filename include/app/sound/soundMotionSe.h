@@ -6,11 +6,11 @@
 /// Size 0x8.
 typedef struct appPakSlotRank_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 rank; ///< 0x0
     s32 value; ///< 0x4
 } appPakSlotRank;
 SIZE_ASSERT(appPakSlotRank, 8);
-OFFSET_ASSERT(appPakSlotRank, unk0, 0);
+OFFSET_ASSERT(appPakSlotRank, rank, 0);
 OFFSET_ASSERT(appPakSlotRank, value, 4);
 
 /// Size 0x38.

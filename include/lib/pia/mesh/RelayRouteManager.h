@@ -9,7 +9,7 @@ class RelayRouteManager
 {
 public:
     s64 m_pWeights; ///< 0x0
-    s64 m_pTable; ///< 0x8
+    nn::pia::common::HeapManager *m_pTable; ///< 0x8
     s64 m_pCounts; ///< 0x10
     s64 m_pNodeIds; ///< 0x18
     s64 m_pAdjacent; ///< 0x20
@@ -31,33 +31,33 @@ public:
     static s64 GetMinRelayCount();
     RelayRouteManager();
     ~RelayRouteManager();
-    nn::pia::Result Initialize(unsigned int a0, bool a1);
+    nn::pia::Result Initialize(u32 a0, bool a1);
     void Finalize();
-    s64 AssignRelayNum(unsigned int a0, long a1);
-    s64 SearchRelayNum(unsigned int a0, unsigned int *a1);
-    s64 TryAssignRelayNum(unsigned char a0, unsigned char a1, unsigned int a2);
-    s64 AssignRelayNumRow(unsigned char a0, unsigned int a1);
-    s64 *UpdateRelayCandidates(unsigned int a0, unsigned int a1);
-    s64 FindReplaceableRelayNum(unsigned char a0, int a1, unsigned short a2, unsigned short a3);
-    s64 TryAssignHeaviestRelay(unsigned int a0);
-    s64 TryAssignMostUsedRelay(unsigned int a0);
-    nn::pia::Result CalculateRelayNum(long a0, int a1, int a2, unsigned int *a3, unsigned char a4, long a5);
+    s64 AssignRelayNum(u32 a0, s64 a1);
+    s32 SearchRelayNum(u32 a0, u32 *a1);
+    s32 TryAssignRelayNum(u8 a0, u8 a1, u32 a2);
+    s32 AssignRelayNumRow(u8 a0, u32 a1);
+    s64 *UpdateRelayCandidates(u32 a0, u32 a1);
+    s64 FindReplaceableRelayNum(u8 a0, s32 a1, u16 a2, u16 a3);
+    s32 TryAssignHeaviestRelay(u32 a0);
+    s32 TryAssignMostUsedRelay(u32 a0);
+    nn::pia::Result CalculateRelayNum(s64 a0, s32 a1, s32 a2, u32 *a3, u8 a4, s64 a5);
     void Trace(nn::pia::common::TraceFlag const&a0) const;
-    nn::pia::Result WriteRelayRouteDirectionsToBuffer(unsigned char *a0, unsigned int a1, unsigned int *a2) const;
-    nn::pia::Result ReadRelayRouteDirectionsFromBuffer(unsigned char const*a0, unsigned int a1);
-    s64 GetRelayRouteDirectionsSize() const;
-    void GetRelayRoute(unsigned char a0, unsigned char a1, unsigned char *a2) const;
-    void SetRelayRoute(unsigned char a0, unsigned char a1, unsigned char a2);
-    void GetDestStationList(unsigned char a0, unsigned char a1, unsigned int *a2) const;
-    nn::pia::Result GetDirectStationList(unsigned char a0, unsigned int *a1) const;
-    void SetRttMax(unsigned short a0);
-    void SetRelayNumMax(unsigned short a0);
-    static s64 ReleaseRelayNum(unsigned long a0, unsigned int a1);
-    void SearchRefugeRelayRoute(unsigned char a0);
+    nn::pia::Result WriteRelayRouteDirectionsToBuffer(u8 *a0, u32 a1, u32 *a2) const;
+    nn::pia::Result ReadRelayRouteDirectionsFromBuffer(u8 const*a0, u32 a1);
+    s32 GetRelayRouteDirectionsSize() const;
+    void GetRelayRoute(u8 a0, u8 a1, u8 *a2) const;
+    void SetRelayRoute(u8 a0, u8 a1, u8 a2);
+    void GetDestStationList(u8 a0, u8 a1, u32 *a2) const;
+    nn::pia::Result GetDirectStationList(u8 a0, u32 *a1) const;
+    void SetRttMax(u16 a0);
+    void SetRelayNumMax(u16 a0);
+    static s64 ReleaseRelayNum(u64 a0, u32 a1);
+    void SearchRefugeRelayRoute(u8 a0);
     nn::pia::mesh::RelayRouteManager *InitializeRouteTable();
-    bool IsMutualRelayRoute(unsigned char a0, unsigned char a3);
-    nn::pia::Result GetRelayRoute(unsigned char a0, unsigned char a3, unsigned char *a4);
-    nn::pia::Result GetReachableStationMask(unsigned char a0, unsigned int *a3);
+    bool IsMutualRelayRoute(u8 a0, u8 a3);
+    nn::pia::Result GetRelayRoute(u8 a0, u8 a3, u8 *a4);
+    nn::pia::Result GetReachableStationMask(u8 a0, u32 *a3);
 };
 } } }
 SIZE_ASSERT(nn::pia::mesh::RelayRouteManager, 88);

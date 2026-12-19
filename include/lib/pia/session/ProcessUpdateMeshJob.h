@@ -40,10 +40,41 @@ public:
     s32 m_timeoutMs; ///< 0x70
     u8 m_unk74[4]; ///< 0x74
     s64 m_pAsyncContexts; ///< 0x78
-    u8 m_unk80[32]; ///< 0x80
+    u8 m_stationSlot0; ///< 0x80
+    u8 m_stationSlot1; ///< 0x81
+    u8 m_stationSlot2; ///< 0x82
+    u8 m_stationSlot3; ///< 0x83
+    u8 m_stationSlot4; ///< 0x84
+    u8 m_stationSlot5; ///< 0x85
+    u8 m_stationSlot6; ///< 0x86
+    u8 m_stationSlot7; ///< 0x87
+    u8 m_stationSlot8; ///< 0x88
+    u8 m_stationSlot9; ///< 0x89
+    u8 m_stationSlot10; ///< 0x8A
+    u8 m_stationSlot11; ///< 0x8B
+    u8 m_stationSlot12; ///< 0x8C
+    u8 m_stationSlot13; ///< 0x8D
+    u8 m_stationSlot14; ///< 0x8E
+    u8 m_stationSlot15; ///< 0x8F
+    u8 m_stationSlot16; ///< 0x90
+    u8 m_stationSlot17; ///< 0x91
+    u8 m_stationSlot18; ///< 0x92
+    u8 m_stationSlot19; ///< 0x93
+    u8 m_stationSlot20; ///< 0x94
+    u8 m_stationSlot21; ///< 0x95
+    u8 m_stationSlot22; ///< 0x96
+    u8 m_stationSlot23; ///< 0x97
+    u8 m_stationSlot24; ///< 0x98
+    u8 m_stationSlot25; ///< 0x99
+    u8 m_stationSlot26; ///< 0x9A
+    u8 m_stationSlot27; ///< 0x9B
+    u8 m_stationSlot28; ///< 0x9C
+    u8 m_stationSlot29; ///< 0x9D
+    u8 m_stationSlot30; ///< 0x9E
+    u8 m_stationSlot31; ///< 0x9F
     u16 m_stationNum; ///< 0xA0
     u8 m_unka2[6]; ///< 0xA2
-    s64 m_pStationLocations; ///< 0xA8
+    nn::pia::transport::StationLocation *m_pStationLocations; ///< 0xA8
     s64 m_pStationStatus; ///< 0xB0
     s64 m_pStationPort; ///< 0xB8
     s64 m_pPeerLocations; ///< 0xC0
@@ -71,21 +102,21 @@ public:
     static s64 Delete();
     static u64 *Create(nn::pia::common::HeapManager *heap);
     ProcessUpdateMeshJob();
-    s64 Update(unsigned char *message, unsigned int size, char calcTimeLimit);
-    s64 ReceiveUpdate(unsigned char *message, unsigned int size);
+    s32 Update(u8 *message, u32 size, char calcTimeLimit);
+    s32 ReceiveUpdate(u8 *message, u32 size);
     void CalcTimeLimit(bool a0);
-    s64 UpdateMesh();
+    s32 UpdateMesh();
     s64 WaitDirectConnection();
     s64 WaitConnectionResult();
     s64 UpdateFailed();
-    s64 GetUsableContextIndex() const;
-    void UpdateConnectionResult(unsigned int a0, char a1, char a2);
+    s32 GetUsableContextIndex() const;
+    void UpdateConnectionResult(u32 a0, char a1, char a2);
     s64 SendConnectionReport();
     s64 CheckConnectionAll();
     s64 WaitLeaveMesh();
     s64 Reset();
-    s64 UpdateStationDataList(unsigned char const*a0, unsigned int a1, bool a2);
-    s64 UpdateDataTakeover(unsigned short a0);
+    s32 UpdateStationDataList(u8 const*a0, u32 a1, bool a2);
+    s64 UpdateDataTakeover(u16 a0);
     s64 ClearStationIndex(nn::pia::StationIndex a0);
     void ResetStationState();
     void InitializeMonitoringDataVar();
@@ -108,7 +139,38 @@ OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_expireTick, 104);
 OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_timeoutMs, 112);
 OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_unk74, 116);
 OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_pAsyncContexts, 120);
-OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_unk80, 128);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot0, 128);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot1, 129);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot2, 130);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot3, 131);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot4, 132);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot5, 133);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot6, 134);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot7, 135);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot8, 136);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot9, 137);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot10, 138);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot11, 139);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot12, 140);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot13, 141);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot14, 142);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot15, 143);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot16, 144);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot17, 145);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot18, 146);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot19, 147);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot20, 148);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot21, 149);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot22, 150);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot23, 151);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot24, 152);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot25, 153);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot26, 154);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot27, 155);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot28, 156);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot29, 157);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot30, 158);
+OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationSlot31, 159);
 OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_stationNum, 160);
 OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_unka2, 162);
 OFFSET_ASSERT(nn::pia::session::ProcessUpdateMeshJob, m_pStationLocations, 168);

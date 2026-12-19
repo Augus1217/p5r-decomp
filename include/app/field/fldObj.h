@@ -118,9 +118,9 @@ s64 fldObjEnsureSlotH(void *a0);
 #endif
 s64 fldObjSpawnFlagged(btlFieldProcOwner *a0);
 #ifdef __cplusplus
-void fldObjApplyPackage(long double a1, s64 a1_, btl::Package *a3);
+void fldObjApplyPackage(long double a1, s64 a2, btl::Package *a3);
 #else
-void fldObjApplyPackage(long double a1, s64 a1_, void *a3);
+void fldObjApplyPackage(long double a1, s64 a2, void *a3);
 #endif
 #ifdef __cplusplus
 s64 fldObjCreateMarkedAlt(btlFieldObjectGame *a0);

@@ -194,10 +194,10 @@ fclCmbWipeWork *evtWipeCreate_0(utlListWork_s **a1);
 void fldPanelSearchObjAnimSetDestroy(fldPanelSearchObjAnimSet *pAnimSet);
 utlListNodeWork_s *fclListFinishTailMovers(utlListWork_s **a1);
 bool utlMoverUpdateEasedOffset(s64 a0, void *a1, s32 a2);
-void fclCmbWipeListSetNowTime(utlListWork_s **a1, f32 a1_);
+void fclCmbWipeListSetNowTime(utlListWork_s **a1, f32 a2);
 bool fclWipeListIsEmpty(utlListWork_s **a1);
 void fclWipeCreateMove(s32 a0, s32 a1, char a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7, long double a8, long double a9);
-char *evtWipeCreate(utlListWork_s **a1, u32 a1_, s32 a3, s32 a4, char a5, f32 a6, f32 a7);
+char *evtWipeCreate(utlListWork_s **a1, u32 a2, s32 a3, s32 a4, char a5, f32 a6, f32 a7);
 void fclCmbWipeCreateMove(s32 a0, s32 a1, char a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void fclWipeCreateScale(s32 a0, s32 a1, char a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void fclWipeCreateAlpha(s32 a0, s32 a1, char a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7);
@@ -205,12 +205,12 @@ void fclCmbWipeFadeCreate(s32 a0, s32 a1, char a2, utlListWork_s **a3, f32 a4, f
 f32 fclCmbDrawRotatedRect(s64 a0, s32 a1, u32 a2, u32 a3, f32 a4, f32 a5, long double a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 s64 fclCmbParticleWorkCreate(void);
 s64 fclListCtrlSoundUpdate(fclListCtrlSound *a0, s64 a1, s64 a2);
-s64 fclListCtrlStateUpdate(fclListCtrlState *a0, s64 a1, s64 a3, s64 a4, s64 a5);
+s32 fclListCtrlStateUpdate(fclListCtrlState *a0, s64 a1, s64 a3, s64 a4, s64 a5);
 s64 fclListCtrlSoundUpdateTask(fclListCtrlSound *a0, s64 a1, s64 a2, s64 a3);
 utlListNodeWork_s *fclListNodeReset(utlListNodeWork_s *result, s32 a1);
 void fclStateSlotSetId(fclStateSlot *a0, s32 a1);
 void fclCmbFadeSetTarget(char a0, fclCmbRootEffectWork *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
-s64 fclFadeSetDefault(s64 a1, s64 a1_, f64 a3, f64 a4, f64 a5);
+s64 fclFadeSetDefault(s64 a1, s64 a2, f64 a3, f64 a4, f64 a5);
 #ifdef __cplusplus
 }
 #endif

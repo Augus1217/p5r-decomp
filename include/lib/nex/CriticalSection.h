@@ -19,7 +19,7 @@ public:
     s32 m_flags; ///< 0x3C
     s64 m_pOwnerThread; ///< 0x40
 
-    CriticalSection(unsigned int a0, bool a1);
+    CriticalSection(u32 a0, bool a1);
     CriticalSection(nn::nex::CriticalSection const&a0);
     ~CriticalSection();
     void Enter();

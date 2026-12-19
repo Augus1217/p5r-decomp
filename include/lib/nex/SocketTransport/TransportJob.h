@@ -10,16 +10,16 @@ namespace nn { namespace nex {
 class EndPointUniqueID
 {
 public:
-    nn::nex::InetAddress m_unk0; ///< 0x0
-    u8 m_unk90; ///< 0x90
+    nn::nex::InetAddress m_address; ///< 0x0
+    u8 m_ctrlFlags; ///< 0x90
     u8 m_unk91[7]; ///< 0x91
 
-    s64 operator<(nn::nex::EndPointUniqueID const&a0) const;
+    s32 operator<(nn::nex::EndPointUniqueID const&a0) const;
 };
 } }
 SIZE_ASSERT(nn::nex::EndPointUniqueID, 152);
-OFFSET_ASSERT(nn::nex::EndPointUniqueID, m_unk0, 0);
-OFFSET_ASSERT(nn::nex::EndPointUniqueID, m_unk90, 144);
+OFFSET_ASSERT(nn::nex::EndPointUniqueID, m_address, 0);
+OFFSET_ASSERT(nn::nex::EndPointUniqueID, m_ctrlFlags, 144);
 OFFSET_ASSERT(nn::nex::EndPointUniqueID, m_unk91, 145);
 
 namespace std { namespace __1 { namespace __tree_const_iterator_std { namespace __1 { namespace __value_type_nn { namespace nex { namespace EndPointUniqueID_nn { namespace nex { namespace PRUDPEndPoint_ptr__std { namespace __1 { namespace __tree_node_std { namespace __1 { namespace __value_type_nn { namespace nex { namespace EndPointUniqueID_nn { namespace nex { 

@@ -16,7 +16,7 @@ public:
     ~BrowseMatchmakeJob();
     s64 SignalSuccess();
     s64 Cleanup();
-    void Trace(unsigned long a0) const;
+    void Trace(u64 a0) const;
 };
 } } }
 SIZE_ASSERT(nn::pia::session::BrowseMatchmakeJob, 96);

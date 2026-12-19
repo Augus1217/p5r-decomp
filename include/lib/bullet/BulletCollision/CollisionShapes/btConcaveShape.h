@@ -11,7 +11,7 @@ public:
     btCollisionShape base; ///< 0x0
     f32 m_collisionMargin; ///< 0x18
 
-    s64 setMargin(float a0);
+    s64 setMargin(f32 a0);
     f32 getMargin() const;
     ~btConcaveShape();
 };

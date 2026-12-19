@@ -17,8 +17,8 @@ public:
     s64 m_pRootTransport; ///< 0x28
 
     ~TransportStreamManager();
-    s64 UnregisterStream(nn::nex::Stream::Type a0, unsigned char a1);
-    u64 RegisterStream(nn::nex::Stream *a0, unsigned char a1, unsigned char *a2);
+    s32 UnregisterStream(nn::nex::Stream::Type a0, u8 a1);
+    u64 RegisterStream(nn::nex::Stream *a0, u8 a1, u8 *a2);
     s64 GetStream(nn::nex::VirtualPort const&a0);
     s64 DemuxIncomingPacket(nn::nex::Packet *a0);
 };

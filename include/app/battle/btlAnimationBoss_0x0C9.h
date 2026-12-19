@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAnimationEnemy_2.h"
-#include "app/battle/btlSoundBoss.h"
 
 namespace btl { namespace animation { 
 /// Size 0x228.
@@ -19,7 +19,7 @@ public:
     Boss_0x0C9(gfw::SmartPointer<btl::Unit> a0);
     ~Boss_0x0C9();
     s64 StartMotion(char a0, char a1, long double a2, long double a3, long double a4);
-    s64 StartMotionNoBlend(bool a0, bool a3, float a4, float a5, float a6);
+    s64 StartMotionNoBlend(bool a0, bool a3, f32 a4, f32 a5, f32 a6);
     virtual s64 IsStandby();
     s64 HasDeathMotion();
     s64 StartMotionDefault(bool a0, bool a1);
@@ -31,8 +31,8 @@ public:
     void PlayActionMotion();
     f32 GetActionMotionLength();
     s64 Provoke(char a0, char a1, long double a2, long double a3);
-    s64 Death(char a0, char a1, long double a2, long double a3, double a4, long double a5);
-    s64 PlayMotionByKind(int a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
+    s64 Death(char a0, char a1, long double a2, long double a3, f64 a4, long double a5);
+    s64 PlayMotionByKind(s32 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
     void UpdateMotion();
     void UpdateMotionController();
 };

@@ -51,7 +51,8 @@ typedef struct gfdJobQueueCtx_tag
     u8 unk24[52]; ///< 0x24
     s64 pSignalEvent; ///< 0x58
     s64 pWaitEvent; ///< 0x60
-    u8 unk68[32]; ///< 0x68
+    u32 mutex; ///< 0x68
+    u8 unk6c[28]; ///< 0x6C
     s32 state; ///< 0x88
     u8 unk8c[4]; ///< 0x8C
     s64 pEntries; ///< 0x90
@@ -70,7 +71,8 @@ OFFSET_ASSERT(gfdJobQueueCtx, writeIndex, 32);
 OFFSET_ASSERT(gfdJobQueueCtx, unk24, 36);
 OFFSET_ASSERT(gfdJobQueueCtx, pSignalEvent, 88);
 OFFSET_ASSERT(gfdJobQueueCtx, pWaitEvent, 96);
-OFFSET_ASSERT(gfdJobQueueCtx, unk68, 104);
+OFFSET_ASSERT(gfdJobQueueCtx, mutex, 104);
+OFFSET_ASSERT(gfdJobQueueCtx, unk6c, 108);
 OFFSET_ASSERT(gfdJobQueueCtx, state, 136);
 OFFSET_ASSERT(gfdJobQueueCtx, unk8c, 140);
 OFFSET_ASSERT(gfdJobQueueCtx, pEntries, 144);
@@ -84,7 +86,9 @@ OFFSET_ASSERT(gfdJobQueueCtx, unkac, 172);
 typedef struct gfdJobQueue_tag
 {
     s32 readIndex; ///< 0x0
-    u8 unk4[28]; ///< 0x4
+    u8 unk4[12]; ///< 0x4
+    u32 pending; ///< 0x10
+    u8 unk14[12]; ///< 0x14
     s32 writeIndex; ///< 0x20
     u8 unk24[52]; ///< 0x24
     s64 pWorkEvent; ///< 0x58
@@ -97,6 +101,8 @@ typedef struct gfdJobQueue_tag
 SIZE_ASSERT(gfdJobQueue, 160);
 OFFSET_ASSERT(gfdJobQueue, readIndex, 0);
 OFFSET_ASSERT(gfdJobQueue, unk4, 4);
+OFFSET_ASSERT(gfdJobQueue, pending, 16);
+OFFSET_ASSERT(gfdJobQueue, unk14, 20);
 OFFSET_ASSERT(gfdJobQueue, writeIndex, 32);
 OFFSET_ASSERT(gfdJobQueue, unk24, 36);
 OFFSET_ASSERT(gfdJobQueue, pWorkEvent, 88);
@@ -112,7 +118,7 @@ extern "C" {
 s64 gfdJobQueueRunOne(gfdJobQueue *a0);
 s64 gfdJobQueueRunOneById(s64 a1);
 s64 gfdJobQueueInitialize(void);
-gfdJobQueueCtx *gfdJobQueueCreate(const char *a1, u32 a1_, s32 a3, u32 *a4);
+gfdJobQueueCtx *gfdJobQueueCreate(const char *a1, u32 a2, s32 a3, u32 *a4);
 void gfdNavGenerateShutdownTask(gfdTask *id);
 void gfdDeviceJobSyncPort(s32 a0);
 s64 gfdDeviceJobSyncPortAll(void);

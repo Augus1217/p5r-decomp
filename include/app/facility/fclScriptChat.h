@@ -54,13 +54,15 @@ SIZE_ASSERT(appSaveJob, 8);
 /// Size 0x40C.
 typedef struct cmpItemListText_tag
 {
-    u8 unk0[48]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    s16 entryIds[22]; ///< 0x4
     s32 fontStyle; ///< 0x30
     u8 unk34[980]; ///< 0x34
     s32 frameType; ///< 0x408
 } cmpItemListText;
 SIZE_ASSERT(cmpItemListText, 1036);
 OFFSET_ASSERT(cmpItemListText, unk0, 0);
+OFFSET_ASSERT(cmpItemListText, entryIds, 4);
 OFFSET_ASSERT(cmpItemListText, fontStyle, 48);
 OFFSET_ASSERT(cmpItemListText, unk34, 52);
 OFFSET_ASSERT(cmpItemListText, frameType, 1032);
@@ -68,11 +70,13 @@ OFFSET_ASSERT(cmpItemListText, frameType, 1032);
 /// Size 0x38.
 typedef struct cmpItemList_tag
 {
-    u8 unk0[52]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    s16 entryIds[24]; ///< 0x4
     f32 posY; ///< 0x34
 } cmpItemList;
 SIZE_ASSERT(cmpItemList, 56);
 OFFSET_ASSERT(cmpItemList, unk0, 0);
+OFFSET_ASSERT(cmpItemList, entryIds, 4);
 OFFSET_ASSERT(cmpItemList, posY, 52);
 
 /// Size 0x2188.
@@ -220,6 +224,7 @@ extern "C" {
 s64 fclScript_CALL_CHAT_READ_UN_READ(void);
 s64 fclScript_CHAT_RESERVE_END(void);
 s64 fclScript_CHAT_ALL_CLEAR(void);
+extern s32 itfChatEventId __attribute__((visibility("hidden")));
 s64 fclScript_CHAT_GET_ARRIVAL_MONTH(void);
 s64 fclScript_CHAT_GET_ARRIVAL_DAY(void);
 s64 cmmCommand_CHAT_GET_ARRIVAL_TIME(void);
@@ -231,10 +236,10 @@ s64 fclScript_CHAT_CHECK_HOLD(void);
 s64 fclScript_CHAT_GET_UNREAD_NUM(void);
 s64 fclScript_CHAT_GET_JOIN_ID(void);
 s64 fclScript_CHAT_RESET_DIRECT(void);
-void fclChatShowOptions(s64 a1, s64 a1_);
+void fclChatShowOptions(s64 a1, s64 a2);
 s64 itfChatTaskUpdate(gfdTask *Wrap);
 s64 cmpChatShdTaskDestroy(gfdTask *a0);
-s64 cmpChatPanelUpdateSlide(fldChatPanelWork *a0);
+s32 cmpChatPanelUpdateSlide(fldChatPanelWork *a0);
 u32 *fldSelectMenuInitMouseInput(fldSelectMenuContext *a0, gfdTask *a1);
 s64 fclSelectMenuStart(gfdTask *a0);
 s64 fclSelectMenuUpdate(gfdTask *a1);
@@ -243,10 +248,10 @@ s64 fclScript_CALL_ARBEIT_BOOK(void);
 s64 fclScript_DIRECT_SUBSCRIBE_ARBEIT(void);
 s64 fclScript_CHECK_SUBSCRIBE_ARBEIT(void);
 s64 fclScript_CHECK_ENABLE_ARBEIT(void);
-s64 cmpNameDrawCenter(s64 a1, s32 a1_, s32 a3, u8 a4, f32 a5, f32 a6, long double a7);
+s64 cmpNameDrawCenter(s64 a1, s32 a2, s32 a3, u8 a4, f32 a5, f32 a6, long double a7);
 void cmpListDrawFlagIcon(cmpItemList *a0, s32 a1, f32 a2, f32 a3, long double a4, s64 a5, u8 a6, s64 a7);
 _FRQ *cmpListDrawText(cmpItemListText *a0, s32 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6);
-f32 cmpTextDrawRotated(f32 a1, f32 a1_, long double a3, f32 a4, s64 a5, s32 a6, u8 a7);
+f32 cmpTextDrawRotated(f32 a1, f32 a2, long double a3, f32 a4, s64 a5, s32 a6, u8 a7);
 #ifdef __cplusplus
 }
 #endif

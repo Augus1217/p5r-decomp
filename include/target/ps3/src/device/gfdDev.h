@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
 /// Size 0x10.
 typedef struct gfdAlphaTestCmd_tag
@@ -204,11 +205,23 @@ OFFSET_ASSERT(gfdDevCmdWorldArgs, pTriple, 8);
 /// Size 0x30.
 typedef struct gfdDrawArgList_tag
 {
-    u8 unk0[40]; ///< 0x0
+    u32 index; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 pVertexData; ///< 0x8
+    u8 unk10[12]; ///< 0x10
+    u32 indexCount; ///< 0x1C
+    u32 vertexCount; ///< 0x20
+    s32 baseVertex; ///< 0x24
     gfdDrawIndexTable *pIndexTable; ///< 0x28
 } gfdDrawArgList;
 SIZE_ASSERT(gfdDrawArgList, 48);
-OFFSET_ASSERT(gfdDrawArgList, unk0, 0);
+OFFSET_ASSERT(gfdDrawArgList, index, 0);
+OFFSET_ASSERT(gfdDrawArgList, unk4, 4);
+OFFSET_ASSERT(gfdDrawArgList, pVertexData, 8);
+OFFSET_ASSERT(gfdDrawArgList, unk10, 16);
+OFFSET_ASSERT(gfdDrawArgList, indexCount, 28);
+OFFSET_ASSERT(gfdDrawArgList, vertexCount, 32);
+OFFSET_ASSERT(gfdDrawArgList, baseVertex, 36);
 OFFSET_ASSERT(gfdDrawArgList, pIndexTable, 40);
 
 /// Size 0x10.
@@ -234,7 +247,22 @@ OFFSET_ASSERT(gfdDrawIndexTable, pEntries, 400);
 /// Size 0x1C0.
 typedef struct gfdMaterialSlot_tag
 {
-    u8 unk0[432]; ///< 0x0
+    u8 unk0[224]; ///< 0x0
+    s16 slotType; ///< 0xE0
+    u8 unke2[26]; ///< 0xE2
+    u8 isAlphaTest; ///< 0xFC
+    u8 isAlphaBlend; ///< 0xFD
+    u8 unkfe[2]; ///< 0xFE
+    s32 renderFlags; ///< 0x100
+    u8 unk104[8]; ///< 0x104
+    u8 texCoordIndex; ///< 0x10C
+    u8 unk10d[1]; ///< 0x10D
+    u16 texNum; ///< 0x10E
+    s16 alphaRef; ///< 0x110
+    u16 alphaFunc; ///< 0x112
+    u8 unk114[108]; ///< 0x114
+    gfdPreviewRef previewRef; ///< 0x180
+    u8 unk188[40]; ///< 0x188
     gfdMaterialTextureRef *unk1b0; ///< 0x1B0
     u8 unk1b8[4]; ///< 0x1B8
     u8 unk1bc; ///< 0x1BC
@@ -244,6 +272,21 @@ typedef struct gfdMaterialSlot_tag
 } gfdMaterialSlot;
 SIZE_ASSERT(gfdMaterialSlot, 448);
 OFFSET_ASSERT(gfdMaterialSlot, unk0, 0);
+OFFSET_ASSERT(gfdMaterialSlot, slotType, 224);
+OFFSET_ASSERT(gfdMaterialSlot, unke2, 226);
+OFFSET_ASSERT(gfdMaterialSlot, isAlphaTest, 252);
+OFFSET_ASSERT(gfdMaterialSlot, isAlphaBlend, 253);
+OFFSET_ASSERT(gfdMaterialSlot, unkfe, 254);
+OFFSET_ASSERT(gfdMaterialSlot, renderFlags, 256);
+OFFSET_ASSERT(gfdMaterialSlot, unk104, 260);
+OFFSET_ASSERT(gfdMaterialSlot, texCoordIndex, 268);
+OFFSET_ASSERT(gfdMaterialSlot, unk10d, 269);
+OFFSET_ASSERT(gfdMaterialSlot, texNum, 270);
+OFFSET_ASSERT(gfdMaterialSlot, alphaRef, 272);
+OFFSET_ASSERT(gfdMaterialSlot, alphaFunc, 274);
+OFFSET_ASSERT(gfdMaterialSlot, unk114, 276);
+OFFSET_ASSERT(gfdMaterialSlot, previewRef, 384);
+OFFSET_ASSERT(gfdMaterialSlot, unk188, 392);
 OFFSET_ASSERT(gfdMaterialSlot, unk1b0, 432);
 OFFSET_ASSERT(gfdMaterialSlot, unk1b8, 440);
 OFFSET_ASSERT(gfdMaterialSlot, unk1bc, 444);

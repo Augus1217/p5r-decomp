@@ -36,7 +36,7 @@ public:
     u8 unk3a[6]; ///< 0x42
 
     virtual ~guiHPGauge();
-    virtual void Update(btl::Package *pkg, float deltaTime);
+    virtual void Update(btl::Package *pkg, f32 deltaTime);
     virtual void Render(btl::Package *pkg);
     guiHPGauge(datUnit *pUnit);
 };

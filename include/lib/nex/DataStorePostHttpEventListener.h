@@ -34,7 +34,7 @@ public:
 
     ~DataStorePostHttpEventListener();
     s64 PrepareRequest(nn::nex::HttpConnection *a0);
-    s64 PostChunkedBuffer(nn::nex::HttpConnection *a0, unsigned char *a1, unsigned long a2, bool *a3);
+    s64 PostChunkedBuffer(nn::nex::HttpConnection *a0, u8 *a1, u64 a2, bool *a3);
 };
 } }
 SIZE_ASSERT(nn::nex::DataStorePostHttpEventListener, 160);

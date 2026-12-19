@@ -39,10 +39,58 @@ typedef struct fldRainHandle_tag
 SIZE_ASSERT(fldRainHandle, 8);
 OFFSET_ASSERT(fldRainHandle, pData, 0);
 
+/// Size 0xD0.
+typedef struct fldRainParticle_tag
+{
+    f32 posX; ///< 0x0
+    s32 texIndex; ///< 0x4
+    f32 posY; ///< 0x8
+    f32 sizeX; ///< 0xC
+    f32 sizeY; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    f32 velX; ///< 0x18
+    f32 velY; ///< 0x1C
+    f32 velZ; ///< 0x20
+    u8 unk24[140]; ///< 0x24
+    s32 startTime; ///< 0xB0
+    f32 phase; ///< 0xB4
+    s16 linkIndex; ///< 0xB8
+    u8 slot; ///< 0xBA
+    u8 layer; ///< 0xBB
+    f32 lifeTime; ///< 0xBC
+    f32 lifeMax; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+    u8 flags; ///< 0xC8
+    u8 unkc9[7]; ///< 0xC9
+} fldRainParticle;
+SIZE_ASSERT(fldRainParticle, 208);
+OFFSET_ASSERT(fldRainParticle, posX, 0);
+OFFSET_ASSERT(fldRainParticle, texIndex, 4);
+OFFSET_ASSERT(fldRainParticle, posY, 8);
+OFFSET_ASSERT(fldRainParticle, sizeX, 12);
+OFFSET_ASSERT(fldRainParticle, sizeY, 16);
+OFFSET_ASSERT(fldRainParticle, unk14, 20);
+OFFSET_ASSERT(fldRainParticle, velX, 24);
+OFFSET_ASSERT(fldRainParticle, velY, 28);
+OFFSET_ASSERT(fldRainParticle, velZ, 32);
+OFFSET_ASSERT(fldRainParticle, unk24, 36);
+OFFSET_ASSERT(fldRainParticle, startTime, 176);
+OFFSET_ASSERT(fldRainParticle, phase, 180);
+OFFSET_ASSERT(fldRainParticle, linkIndex, 184);
+OFFSET_ASSERT(fldRainParticle, slot, 186);
+OFFSET_ASSERT(fldRainParticle, layer, 187);
+OFFSET_ASSERT(fldRainParticle, lifeTime, 188);
+OFFSET_ASSERT(fldRainParticle, lifeMax, 192);
+OFFSET_ASSERT(fldRainParticle, unkc4, 196);
+OFFSET_ASSERT(fldRainParticle, flags, 200);
+OFFSET_ASSERT(fldRainParticle, unkc9, 201);
+
 /// Size 0x146A8.
 typedef struct fldRainParticleBlock_tag
 {
-    u8 unk0[83488]; ///< 0x0
+    u8 unk0[144]; ///< 0x0
+    fldRainParticle particle; ///< 0x90
+    u8 unk160[83136]; ///< 0x160
     f32 boundMinX; ///< 0x14620
     s32 boundMinY; ///< 0x14624
     f32 boundMinZ; ///< 0x14628
@@ -63,6 +111,8 @@ typedef struct fldRainParticleBlock_tag
 } fldRainParticleBlock;
 SIZE_ASSERT(fldRainParticleBlock, 83624);
 OFFSET_ASSERT(fldRainParticleBlock, unk0, 0);
+OFFSET_ASSERT(fldRainParticleBlock, particle, 144);
+OFFSET_ASSERT(fldRainParticleBlock, unk160, 352);
 OFFSET_ASSERT(fldRainParticleBlock, boundMinX, 83488);
 OFFSET_ASSERT(fldRainParticleBlock, boundMinY, 83492);
 OFFSET_ASSERT(fldRainParticleBlock, boundMinZ, 83496);

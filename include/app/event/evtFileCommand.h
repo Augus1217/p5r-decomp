@@ -36,15 +36,15 @@ OFFSET_ASSERT(appResrcEvt, pParam, 32);
 /// Size 0x50.
 typedef struct evtCmdParam_tag
 {
-    u8 unk0[2]; ///< 0x0
+    s16 value; ///< 0x0
     s16 mode; ///< 0x2
-    u8 unk4[1]; ///< 0x4
+    u8 paramA; ///< 0x4
     s8 camKind; ///< 0x5
-    u8 unk6[1]; ///< 0x6
+    u8 paramB; ///< 0x6
     s8 camMode; ///< 0x7
-    u8 unk8[1]; ///< 0x8
+    u8 paramC; ///< 0x8
     s8 camSub; ///< 0x9
-    u8 unka[1]; ///< 0xA
+    u8 paramD; ///< 0xA
     s8 camLevel; ///< 0xB
     s32 index; ///< 0xC
     s32 posX; ///< 0x10
@@ -65,15 +65,15 @@ typedef struct evtCmdParam_tag
     s32 subMode; ///< 0x4C
 } evtCmdParam;
 SIZE_ASSERT(evtCmdParam, 80);
-OFFSET_ASSERT(evtCmdParam, unk0, 0);
+OFFSET_ASSERT(evtCmdParam, value, 0);
 OFFSET_ASSERT(evtCmdParam, mode, 2);
-OFFSET_ASSERT(evtCmdParam, unk4, 4);
+OFFSET_ASSERT(evtCmdParam, paramA, 4);
 OFFSET_ASSERT(evtCmdParam, camKind, 5);
-OFFSET_ASSERT(evtCmdParam, unk6, 6);
+OFFSET_ASSERT(evtCmdParam, paramB, 6);
 OFFSET_ASSERT(evtCmdParam, camMode, 7);
-OFFSET_ASSERT(evtCmdParam, unk8, 8);
+OFFSET_ASSERT(evtCmdParam, paramC, 8);
 OFFSET_ASSERT(evtCmdParam, camSub, 9);
-OFFSET_ASSERT(evtCmdParam, unka, 10);
+OFFSET_ASSERT(evtCmdParam, paramD, 10);
 OFFSET_ASSERT(evtCmdParam, camLevel, 11);
 OFFSET_ASSERT(evtCmdParam, index, 12);
 OFFSET_ASSERT(evtCmdParam, posX, 16);
@@ -214,13 +214,15 @@ OFFSET_ASSERT(evtFileModelWriteParam, pParam, 56);
 /// Size 0x1E8.
 typedef struct evtFileSlotList_tag
 {
-    u8 unk0[280]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    s32 slotFrames[68]; ///< 0x8
     s32 curFrame; ///< 0x118
     u8 unk11c[196]; ///< 0x11C
     s64 taskUid; ///< 0x1E0
 } evtFileSlotList;
 SIZE_ASSERT(evtFileSlotList, 488);
 OFFSET_ASSERT(evtFileSlotList, unk0, 0);
+OFFSET_ASSERT(evtFileSlotList, slotFrames, 8);
 OFFSET_ASSERT(evtFileSlotList, curFrame, 280);
 OFFSET_ASSERT(evtFileSlotList, unk11c, 284);
 OFFSET_ASSERT(evtFileSlotList, taskUid, 480);

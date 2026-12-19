@@ -7,11 +7,11 @@
 typedef struct fclCmbMiscSortEntry_tag
 {
     s32 sortKey; ///< 0x0
-    u8 unk4[4]; ///< 0x4
+    s32 sortValue; ///< 0x4
 } fclCmbMiscSortEntry;
 SIZE_ASSERT(fclCmbMiscSortEntry, 8);
 OFFSET_ASSERT(fclCmbMiscSortEntry, sortKey, 0);
-OFFSET_ASSERT(fclCmbMiscSortEntry, unk4, 4);
+OFFSET_ASSERT(fclCmbMiscSortEntry, sortValue, 4);
 
 /// Size 0x10.
 typedef struct fclCmbPageCounter_tag
@@ -140,7 +140,9 @@ typedef struct fclCmbRootEffectWork_tag
     u8 unke0[24]; ///< 0xE0
     f32 pointDX; ///< 0xF8
     f32 pointDY; ///< 0xFC
-    u8 unk100[48]; ///< 0x100
+    u8 unk100[40]; ///< 0x100
+    f32 particleTimer; ///< 0x128
+    u8 unk12c[4]; ///< 0x12C
 } fclCmbRootEffectWork;
 SIZE_ASSERT(fclCmbRootEffectWork, 304);
 OFFSET_ASSERT(fclCmbRootEffectWork, colorIdx, 0);
@@ -168,6 +170,8 @@ OFFSET_ASSERT(fclCmbRootEffectWork, unke0, 224);
 OFFSET_ASSERT(fclCmbRootEffectWork, pointDX, 248);
 OFFSET_ASSERT(fclCmbRootEffectWork, pointDY, 252);
 OFFSET_ASSERT(fclCmbRootEffectWork, unk100, 256);
+OFFSET_ASSERT(fclCmbRootEffectWork, particleTimer, 296);
+OFFSET_ASSERT(fclCmbRootEffectWork, unk12c, 300);
 
 /// Size 0x28.
 typedef struct fclCmbRootItemLabel_tag
@@ -238,7 +242,9 @@ OFFSET_ASSERT(fclCmbRootLists, pListSub, 968);
 /// Size 0x60.
 typedef struct fclCmbRootMaskQuadParam_tag
 {
-    u8 unk0[80]; ///< 0x0
+    u8 unk0[60]; ///< 0x0
+    f32 angle; ///< 0x3C
+    u8 unk40[16]; ///< 0x40
     f32 posX; ///< 0x50
     f32 posY; ///< 0x54
     f32 scale; ///< 0x58
@@ -246,6 +252,8 @@ typedef struct fclCmbRootMaskQuadParam_tag
 } fclCmbRootMaskQuadParam;
 SIZE_ASSERT(fclCmbRootMaskQuadParam, 96);
 OFFSET_ASSERT(fclCmbRootMaskQuadParam, unk0, 0);
+OFFSET_ASSERT(fclCmbRootMaskQuadParam, angle, 60);
+OFFSET_ASSERT(fclCmbRootMaskQuadParam, unk40, 64);
 OFFSET_ASSERT(fclCmbRootMaskQuadParam, posX, 80);
 OFFSET_ASSERT(fclCmbRootMaskQuadParam, posY, 84);
 OFFSET_ASSERT(fclCmbRootMaskQuadParam, scale, 88);
@@ -297,9 +305,10 @@ typedef struct fclCmbRootPersonaDrawInfo_tag
     s8 isRegistered; ///< 0x24
     s8 isSelected; ///< 0x25
     u8 unk28; ///< 0x26
-    u8 unk29[5]; ///< 0x27
+    u8 unk29[1]; ///< 0x27
+    f32 offsetX; ///< 0x28
     f32 offsetY; ///< 0x2C
-    u8 unk30[8]; ///< 0x30
+    sprWork_s *pSprite; ///< 0x30
     s64 scale; ///< 0x38
     f32 posX; ///< 0x40
     f32 posY; ///< 0x44
@@ -308,7 +317,9 @@ typedef struct fclCmbRootPersonaDrawInfo_tag
     u8 unk50; ///< 0x4E
     u8 unk51[63]; ///< 0x4F
     u8 unk90; ///< 0x8E
-    u8 unk91[7]; ///< 0x8F
+    u8 unk91[1]; ///< 0x8F
+    f32 alpha; ///< 0x90
+    u8 unk94[2]; ///< 0x94
     u8 pad_96[2]; ///< 0x96
 } fclCmbRootPersonaDrawInfo;
 SIZE_ASSERT(fclCmbRootPersonaDrawInfo, 152);
@@ -324,8 +335,9 @@ OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, isRegistered, 36);
 OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, isSelected, 37);
 OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, unk28, 38);
 OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, unk29, 39);
+OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, offsetX, 40);
 OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, offsetY, 44);
-OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, unk30, 48);
+OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, pSprite, 48);
 OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, scale, 56);
 OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, posX, 64);
 OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, posY, 68);
@@ -335,6 +347,8 @@ OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, unk50, 78);
 OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, unk51, 79);
 OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, unk90, 142);
 OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, unk91, 143);
+OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, alpha, 144);
+OFFSET_ASSERT(fclCmbRootPersonaDrawInfo, unk94, 148);
 
 /// Size 0x20.
 typedef struct fclCmbRootQuadOffset_tag
@@ -404,7 +418,8 @@ typedef struct fclCmbRootSlot_tag
     u8 unk8[20]; ///< 0x8
     f32 alpha; ///< 0x1C
     f32 activeBits; ///< 0x20
-    u8 unk24[4]; ///< 0x24
+    u8 isActive; ///< 0x24
+    u8 unk25[3]; ///< 0x25
     s32 selectedId; ///< 0x28
     u8 unk2c[100]; ///< 0x2C
     u8 unk90; ///< 0x90
@@ -423,7 +438,8 @@ OFFSET_ASSERT(fclCmbRootSlot, slotType, 4);
 OFFSET_ASSERT(fclCmbRootSlot, unk8, 8);
 OFFSET_ASSERT(fclCmbRootSlot, alpha, 28);
 OFFSET_ASSERT(fclCmbRootSlot, activeBits, 32);
-OFFSET_ASSERT(fclCmbRootSlot, unk24, 36);
+OFFSET_ASSERT(fclCmbRootSlot, isActive, 36);
+OFFSET_ASSERT(fclCmbRootSlot, unk25, 37);
 OFFSET_ASSERT(fclCmbRootSlot, selectedId, 40);
 OFFSET_ASSERT(fclCmbRootSlot, unk2c, 44);
 OFFSET_ASSERT(fclCmbRootSlot, unk90, 144);
@@ -488,13 +504,15 @@ typedef struct fclKeyHelpIconList_tag
 {
     s64 pIcons; ///< 0x0
     s64 count; ///< 0x8
-    u8 unk10[8]; ///< 0x10
+    s32 currentIndex; ///< 0x10
+    u8 unk14[4]; ///< 0x14
     s64 pAllocator; ///< 0x18
 } fclKeyHelpIconList;
 SIZE_ASSERT(fclKeyHelpIconList, 32);
 OFFSET_ASSERT(fclKeyHelpIconList, pIcons, 0);
 OFFSET_ASSERT(fclKeyHelpIconList, count, 8);
-OFFSET_ASSERT(fclKeyHelpIconList, unk10, 16);
+OFFSET_ASSERT(fclKeyHelpIconList, currentIndex, 16);
+OFFSET_ASSERT(fclKeyHelpIconList, unk14, 20);
 OFFSET_ASSERT(fclKeyHelpIconList, pAllocator, 24);
 
 /// Size 0x2C.
@@ -538,7 +556,7 @@ OFFSET_ASSERT(fclMenuInputSlot, unk10, 16);
 /// Size 0x3D8.
 typedef struct fclMenuInputWork_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x0
     s32 unk4; ///< 0x4
     u8 unk8[20]; ///< 0x8
     f32 unk1c; ///< 0x1C
@@ -552,7 +570,7 @@ typedef struct fclMenuInputWork_tag
     u8 unk3d0[8]; ///< 0x3D0
 } fclMenuInputWork;
 SIZE_ASSERT(fclMenuInputWork, 984);
-OFFSET_ASSERT(fclMenuInputWork, unk0, 0);
+OFFSET_ASSERT(fclMenuInputWork, flags, 0);
 OFFSET_ASSERT(fclMenuInputWork, unk4, 4);
 OFFSET_ASSERT(fclMenuInputWork, unk8, 8);
 OFFSET_ASSERT(fclMenuInputWork, unk1c, 28);
@@ -568,7 +586,8 @@ OFFSET_ASSERT(fclMenuInputWork, unk3d0, 976);
 /// Size 0x20.
 typedef struct fclShopItemDrawWork_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s32 flags; ///< 0x0
+    u8 unk4[4]; ///< 0x4
     s32 frame; ///< 0x8
     u8 unkc[8]; ///< 0xC
     f32 alpha; ///< 0x14
@@ -576,7 +595,8 @@ typedef struct fclShopItemDrawWork_tag
     f32 fadeIn; ///< 0x1C
 } fclShopItemDrawWork;
 SIZE_ASSERT(fclShopItemDrawWork, 32);
-OFFSET_ASSERT(fclShopItemDrawWork, unk0, 0);
+OFFSET_ASSERT(fclShopItemDrawWork, flags, 0);
+OFFSET_ASSERT(fclShopItemDrawWork, unk4, 4);
 OFFSET_ASSERT(fclShopItemDrawWork, frame, 8);
 OFFSET_ASSERT(fclShopItemDrawWork, unkc, 12);
 OFFSET_ASSERT(fclShopItemDrawWork, alpha, 20);
@@ -633,14 +653,14 @@ OFFSET_ASSERT(sub_93CB40_ret_t, count, 64);
 extern "C" {
 #endif
 void fclCmbRootAddMaskQuad(s64 a0, void *a1, void *a2, s64 a3, s32 a4, fclCmbRootMaskQuadParam *a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, s64 a12, u32 a13);
-s64 fclCmbRootMaskQuadAdd(s64 a1, s64 a1_, fclCmbMiscSortEntry *a2, s64 a4, s64 a5, s64 a6, s64 a7, f64 a8, f64 a9, f64 a10, f64 a11);
+s64 fclCmbRootMaskQuadAdd(s64 a1, s64 a2, fclCmbMiscSortEntry *a3, s64 a4, s64 a5, s64 a6, s64 a7, f64 a8, f64 a9, f64 a10, f64 a11);
 void fclCmbSelectWorkInit(fclCmbSelectWork *a0, s32 a1, s32 a2);
 __n128 fclPersonaNameLength(datPersonaWork *a0);
-s64 fclCmbRootGetPersonaColor(s64 a1, s64 a1_, s64 a3);
-utlListNodeWork_s *fclLayoutInit(void *a1, s32 a1_, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7, s64 a8, s32 a9);
+s32 fclCmbRootGetPersonaColor(s64 a1, s64 a2, s64 a3);
+utlListNodeWork_s *fclLayoutInit(void *a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7, s64 a8, s32 a9);
 void fclCmbLayoutGetSlotPos(void *a0, s32 a1, s32 a2, f32 *a3, f32 *a4, f32 *a5, f32 *a6);
 utlListNodeWork_s *fclCmbRootDrawBlendQuad(void *a0, u32 a1, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, s64 a10, s32 a11, fclCmbRootQuadOffset *a12);
-s64 fclCmbRootDrawLevelNumber(u32 a1, s32 a1_, char a3, char a4, sprWork_s *a5, u32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, f32 a15);
+s64 fclCmbRootDrawLevelNumber(u32 a1, s32 a2, char a3, char a4, sprWork_s *a5, u32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, f32 a15);
 s64 fclCmbRootNumberDraw(s64 a0, char a1, s32 a2, s32 a3, sprWork_s *a4, sprWork_s *a5, u32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14);
 void fclCmbRootDrawPersonaEntry(u32 a0, u32 a1, u32 a2, char a3, s32 a4, fclCmbRootPersonaDrawInfo *a5, sprWork_s *a6, u32 a7, long double a8, long double a9, long double a10, f32 a11, long double a12, long double a13, f32 a14);
 void fclCmbRootDrawEquipMarkPacket(s64 a0, fclCmbRootSlotDrawParam *a1);
@@ -651,25 +671,25 @@ s64 fclCmbRootDrawEmptySlot(u32 a0, s32 a1, sprWork_s *a2, u32 a3, f32 a4, f32 a
 sub_93CB40_ret_t *fclCmbEffectPoolCreate(void);
 void fclCmbListPoolDestroy(u64 *a1);
 void fclUiListResetAll(s64 a0);
-void fclCmbCallFuncTable(s64 a1, s64 a1_);
-s64 fclCmbRootSpreadWipeStart(s64 a1, s64 a1_, s64 a3);
+void fclCmbCallFuncTable(s64 a1, s64 a2);
+s64 fclCmbRootSpreadWipeStart(s64 a1, s64 a2, s64 a3);
 void fclCmbRootSpreadRandomize(void *a0, s64 a1, f32 a2);
-s64 fclCmbRootSpreadMoversStart(s64 a1, s64 a1_, s64 a3, f32 a4);
-s64 fclCmbRootMoversIsEmpty(s64 a1);
-void fclUiListFinishAnim(s64 a1, s64 a1_);
+s64 fclCmbRootSpreadMoversStart(s64 a1, s64 a2, s64 a3, f32 a4);
+s32 fclCmbRootMoversIsEmpty(s64 a1);
+void fclUiListFinishAnim(s64 a1, s64 a2);
 void fclCmbRootMoversWaitIdle(s64 a1);
-utlListNodeWork_s *fclUiListStartFade(s64 a1, s64 a1_, s32 a3, f32 a4);
+utlListNodeWork_s *fclUiListStartFade(s64 a1, s64 a2, s32 a3, f32 a4);
 void fclCmbRootSetSlotMove(u32 a0, s64 a1, s32 a2, f32 a3, f32 a4);
 void fclCmbRootMoverReset(u32 a0, s64 a1);
-s64 fclCmbRootGetSlotMoveState(s64 a1, s64 a1_);
+s32 fclCmbRootGetSlotMoveState(s64 a1, s64 a2);
 void fclCmbRootMoverSetPos(s64 a0, s32 a1, fclCmbRootMoverPosInput *a2);
-s64 fclCmbRootGetPersonaNameColor(s64 a1, s64 a1_, s64 a3);
-s64 fclCmbRootGetPersonaLevelColor(s64 a1, s64 a1_, s64 a3);
-s64 fclCmbRootGetPersonaShadowColor(s64 a1, s64 a1_);
-void fclCmbRootSlotMaskDraw(u32 a1, u32 a1_, s32 a3, s64 a4, fclCmbRootEffectWork *a5, char a6, u32 a7, void *a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14);
-void fclCmbRootDrawSlotCursor(u32 a1, s32 a1_, s64 a3, fclCmbRootEffectWork *a4, char a5, u32 a6, void *a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
-void fclCmbRootDrawSlotEffect(s32 a1, s32 a1_, s32 a3, s64 a4, fclCmbRootEffectWork *a5, char a6, u32 a7, void *a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14);
-void fclCmbRootSlotListFrameDraw(s32 a1, s64 a1_, fclCmbRootEffectWork *a3, char a4, u32 a5, void *a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
+s32 fclCmbRootGetPersonaNameColor(s64 a1, s64 a2, s64 a3);
+s64 fclCmbRootGetPersonaLevelColor(s64 a1, s64 a2, s64 a3);
+s32 fclCmbRootGetPersonaShadowColor(s64 a1, s64 a2);
+void fclCmbRootSlotMaskDraw(u32 a1, u32 a2, s32 a3, s64 a4, fclCmbRootEffectWork *a5, char a6, u32 a7, void *a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14);
+void fclCmbRootDrawSlotCursor(u32 a1, s32 a2, s64 a3, fclCmbRootEffectWork *a4, char a5, u32 a6, void *a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
+void fclCmbRootDrawSlotEffect(s32 a1, s32 a2, s32 a3, s64 a4, fclCmbRootEffectWork *a5, char a6, u32 a7, void *a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14);
+void fclCmbRootSlotListFrameDraw(s32 a1, s64 a2, fclCmbRootEffectWork *a3, char a4, u32 a5, void *a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
 void fclCmbRootDrawSlotFrame(s64 result, s32 a1, s64 a3, u32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void fclCmbRootDrawPlayerStatus(u32 a0, s32 a1, u32 a2, s64 a3);
 void fclUiSetPosFromTable(s64 a0, s32 a1, s32 a2);
@@ -684,9 +704,9 @@ s64 fclCmbJumpStub(void);
 void fclCmbRootLineDrawSparks(fclCmbRootLine *a0, u32 a1, s32 a2, u32 a3, s64 a4, f32 a5);
 s64 fclCmbThreeListWorkCreate(void);
 void fclListGroupDestroy(fldListGroupWork *a0);
-s64 fclCmbRootGetNextEquipPlayer(u32 a0, void *a1, s32 a2);
-s64 fclCmbItemGetEquipPlayer(s64 itemId);
-void fclCmbRootDrawSlotIcon(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f32 a9, f32 a10, f64 a11);
+s32 fclCmbRootGetNextEquipPlayer(u32 a0, void *a1, s32 a2);
+s32 fclCmbItemGetEquipPlayer(s64 itemId);
+void fclCmbRootDrawSlotIcon(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f32 a9, f32 a10, f64 a11);
 void fclCmbListGroupSetWipe(fldListGroupWork *a0, s32 a1);
 s64 fclCmbRootDrawEquipSlot(s32 a0, char a1, fclCmbRootCursorParam *a2, u32 a3, s64 a4, f32 a5, f32 a6, long double a7);
 f32 *fclCmbSpriteSetNo(fldCmbSprite *a0, s32 a1, s32 a2);
@@ -696,7 +716,7 @@ void fclCmbRootWorkDestroy(fclCmbRootLists *a0);
 utlListNodeWork_s *fclCmbHelpMessageSetIndex(utlListNodeWork_s *result, s32 a1, char a3);
 f32 *fclCmbRootSlotDraw(fclCmbRootSlot *a0, u32 a1, s64 a2, f32 *a3, f32 a4, f32 a5, f32 a6);
 s64 fclMenuUpdateInput(fclMenuInputWork *a0, char a1);
-s64 fclKeyHelpBuildIconList(fclKeyHelpIconList *a0, s32 a1);
+s32 fclKeyHelpBuildIconList(fclKeyHelpIconList *a0, s32 a1);
 s64 fclCmbRootWorkCreate(void);
 void fclCmbRootListsDestroy(utlListWork_s ***lists);
 void fclCmbRootDrawViewWipeStart(fclCmbRootDrawView *a0);

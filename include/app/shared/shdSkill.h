@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
+#include "app/field/debug/fldPrimitive.h"
 
 /// Size 0x54D.
 typedef struct shdPersonaCheckFlagHolder_tag
@@ -23,22 +25,38 @@ SIZE_ASSERT(shdPersonaEffectList, 110);
 OFFSET_ASSERT(shdPersonaEffectList, unk0, 0);
 OFFSET_ASSERT(shdPersonaEffectList, entryCount, 108);
 
+/// Size 0x8.
+typedef struct shdPersonaPanelEntry_tag
+{
+    s16 id; ///< 0x0
+    u8 unk2[4]; ///< 0x2
+    s16 nextId; ///< 0x6
+} shdPersonaPanelEntry;
+SIZE_ASSERT(shdPersonaPanelEntry, 8);
+OFFSET_ASSERT(shdPersonaPanelEntry, id, 0);
+OFFSET_ASSERT(shdPersonaPanelEntry, unk2, 2);
+OFFSET_ASSERT(shdPersonaPanelEntry, nextId, 6);
+
 /// Size 0x232.
 typedef struct shdPersonaPanelWorkEx_tag
 {
-    u8 unk0[108]; ///< 0x0
+    u16 state; ///< 0x0
+    u8 unk2[106]; ///< 0x2
     s16 count; ///< 0x6C
     u8 unk6e[4]; ///< 0x6E
     s16 index; ///< 0x72
-    u8 unk74[444]; ///< 0x74
+    u8 unk74[380]; ///< 0x74
+    s16 idList[32]; ///< 0x1F0
     s16 frames; ///< 0x230
 } shdPersonaPanelWorkEx;
 SIZE_ASSERT(shdPersonaPanelWorkEx, 562);
-OFFSET_ASSERT(shdPersonaPanelWorkEx, unk0, 0);
+OFFSET_ASSERT(shdPersonaPanelWorkEx, state, 0);
+OFFSET_ASSERT(shdPersonaPanelWorkEx, unk2, 2);
 OFFSET_ASSERT(shdPersonaPanelWorkEx, count, 108);
 OFFSET_ASSERT(shdPersonaPanelWorkEx, unk6e, 110);
 OFFSET_ASSERT(shdPersonaPanelWorkEx, index, 114);
 OFFSET_ASSERT(shdPersonaPanelWorkEx, unk74, 116);
+OFFSET_ASSERT(shdPersonaPanelWorkEx, idList, 496);
 OFFSET_ASSERT(shdPersonaPanelWorkEx, frames, 560);
 
 /// Size 0x54E.
@@ -48,7 +66,11 @@ typedef struct shdPersonaPanelWork_tag
     s16 index; ///< 0x4
     u8 unk6[102]; ///< 0x6
     s16 count; ///< 0x6C
-    u8 unk6e[1247]; ///< 0x6E
+    u8 unk6e[4]; ///< 0x6E
+    shdPersonaPanelEntry entry; ///< 0x72
+    u8 unk7a[448]; ///< 0x7A
+    shdPersonaPanelEntry subEntry; ///< 0x23A
+    u8 unk242[779]; ///< 0x242
     u8 pad_54d[1]; ///< 0x54D
 } shdPersonaPanelWork;
 SIZE_ASSERT(shdPersonaPanelWork, 1358);
@@ -57,6 +79,10 @@ OFFSET_ASSERT(shdPersonaPanelWork, index, 4);
 OFFSET_ASSERT(shdPersonaPanelWork, unk6, 6);
 OFFSET_ASSERT(shdPersonaPanelWork, count, 108);
 OFFSET_ASSERT(shdPersonaPanelWork, unk6e, 110);
+OFFSET_ASSERT(shdPersonaPanelWork, entry, 114);
+OFFSET_ASSERT(shdPersonaPanelWork, unk7a, 122);
+OFFSET_ASSERT(shdPersonaPanelWork, subEntry, 570);
+OFFSET_ASSERT(shdPersonaPanelWork, unk242, 578);
 
 /// Size 0x650.
 typedef struct shdPersonaParamPanel_tag
@@ -113,11 +139,17 @@ OFFSET_ASSERT(shdPersonaSkillList2, listNum, 108);
 /// Size 0x232.
 typedef struct shdPersonaSkillList_tag
 {
-    u8 unk0[560]; ///< 0x0
+    u8 unk0[114]; ///< 0x0
+    shdPersonaPanelEntry entries; ///< 0x72
+    u8 unk7a[374]; ///< 0x7A
+    s16 slots[32]; ///< 0x1F0
     s16 skillCount; ///< 0x230
 } shdPersonaSkillList;
 SIZE_ASSERT(shdPersonaSkillList, 562);
 OFFSET_ASSERT(shdPersonaSkillList, unk0, 0);
+OFFSET_ASSERT(shdPersonaSkillList, entries, 114);
+OFFSET_ASSERT(shdPersonaSkillList, unk7a, 122);
+OFFSET_ASSERT(shdPersonaSkillList, slots, 496);
 OFFSET_ASSERT(shdPersonaSkillList, skillCount, 560);
 
 /// Size 0x96B8.
@@ -136,7 +168,8 @@ typedef struct shdPersonaSkillWindow_tag
     s64 pFrameRes; ///< 0xFB8
     s64 pListRes; ///< 0xFC0
     s32 listCount; ///< 0xFC8
-    u8 unkfcc[8]; ///< 0xFCC
+    f32 baseScaleX; ///< 0xFCC
+    f32 field_fd0; ///< 0xFD0
     s32 scale; ///< 0xFD4
     s64 selId; ///< 0xFD8
     u8 unkfe0[8]; ///< 0xFE0
@@ -145,7 +178,8 @@ typedef struct shdPersonaSkillWindow_tag
     s64 pSoundRes; ///< 0xFF8
     s64 pCallback; ///< 0x1000
     s32 frameNo; ///< 0x1008
-    u8 unk100c[8]; ///< 0x100C
+    f32 frameScaleX; ///< 0x100C
+    f32 field_1010; ///< 0x1010
     s32 alpha; ///< 0x1014
     s64 pOwner; ///< 0x1018
     u8 unk1020[8]; ///< 0x1020
@@ -162,7 +196,12 @@ typedef struct shdPersonaSkillWindow_tag
     u8 unk106c[16]; ///< 0x106C
     s32 colorMask; ///< 0x107C
     s16 selIdx; ///< 0x1080
-    u8 unk1082[98]; ///< 0x1082
+    u8 unk1082[34]; ///< 0x1082
+    f32 anchorX; ///< 0x10A4
+    f32 field_10a8; ///< 0x10A8
+    f32 anchorY; ///< 0x10AC
+    f32 field_10b0; ///< 0x10B0
+    u8 unk10b4[48]; ///< 0x10B4
     s32 cursorRow; ///< 0x10E4
     s64 offsetXY; ///< 0x10E8
     s32 depth; ///< 0x10F0
@@ -247,7 +286,8 @@ typedef struct shdPersonaSkillWindow_tag
     u8 unk1328[8]; ///< 0x1328
     s64 pTextFx; ///< 0x1330
     s64 pTextSnd; ///< 0x1338
-    u8 unk1340[27424]; ///< 0x1340
+    u8 workBuf[1216]; ///< 0x1340
+    u8 unk1800[26208]; ///< 0x1800
     s64 unk7e60; ///< 0x7E60
     u8 unk7e68[136]; ///< 0x7E68
     s64 unk7ef0; ///< 0x7EF0
@@ -328,7 +368,8 @@ OFFSET_ASSERT(shdPersonaSkillWindow, pIconRes, 4016);
 OFFSET_ASSERT(shdPersonaSkillWindow, pFrameRes, 4024);
 OFFSET_ASSERT(shdPersonaSkillWindow, pListRes, 4032);
 OFFSET_ASSERT(shdPersonaSkillWindow, listCount, 4040);
-OFFSET_ASSERT(shdPersonaSkillWindow, unkfcc, 4044);
+OFFSET_ASSERT(shdPersonaSkillWindow, baseScaleX, 4044);
+OFFSET_ASSERT(shdPersonaSkillWindow, field_fd0, 4048);
 OFFSET_ASSERT(shdPersonaSkillWindow, scale, 4052);
 OFFSET_ASSERT(shdPersonaSkillWindow, selId, 4056);
 OFFSET_ASSERT(shdPersonaSkillWindow, unkfe0, 4064);
@@ -337,7 +378,8 @@ OFFSET_ASSERT(shdPersonaSkillWindow, pFontRes, 4080);
 OFFSET_ASSERT(shdPersonaSkillWindow, pSoundRes, 4088);
 OFFSET_ASSERT(shdPersonaSkillWindow, pCallback, 4096);
 OFFSET_ASSERT(shdPersonaSkillWindow, frameNo, 4104);
-OFFSET_ASSERT(shdPersonaSkillWindow, unk100c, 4108);
+OFFSET_ASSERT(shdPersonaSkillWindow, frameScaleX, 4108);
+OFFSET_ASSERT(shdPersonaSkillWindow, field_1010, 4112);
 OFFSET_ASSERT(shdPersonaSkillWindow, alpha, 4116);
 OFFSET_ASSERT(shdPersonaSkillWindow, pOwner, 4120);
 OFFSET_ASSERT(shdPersonaSkillWindow, unk1020, 4128);
@@ -355,6 +397,11 @@ OFFSET_ASSERT(shdPersonaSkillWindow, unk106c, 4204);
 OFFSET_ASSERT(shdPersonaSkillWindow, colorMask, 4220);
 OFFSET_ASSERT(shdPersonaSkillWindow, selIdx, 4224);
 OFFSET_ASSERT(shdPersonaSkillWindow, unk1082, 4226);
+OFFSET_ASSERT(shdPersonaSkillWindow, anchorX, 4260);
+OFFSET_ASSERT(shdPersonaSkillWindow, field_10a8, 4264);
+OFFSET_ASSERT(shdPersonaSkillWindow, anchorY, 4268);
+OFFSET_ASSERT(shdPersonaSkillWindow, field_10b0, 4272);
+OFFSET_ASSERT(shdPersonaSkillWindow, unk10b4, 4276);
 OFFSET_ASSERT(shdPersonaSkillWindow, cursorRow, 4324);
 OFFSET_ASSERT(shdPersonaSkillWindow, offsetXY, 4328);
 OFFSET_ASSERT(shdPersonaSkillWindow, depth, 4336);
@@ -439,7 +486,8 @@ OFFSET_ASSERT(shdPersonaSkillWindow, pTextAnim, 4896);
 OFFSET_ASSERT(shdPersonaSkillWindow, unk1328, 4904);
 OFFSET_ASSERT(shdPersonaSkillWindow, pTextFx, 4912);
 OFFSET_ASSERT(shdPersonaSkillWindow, pTextSnd, 4920);
-OFFSET_ASSERT(shdPersonaSkillWindow, unk1340, 4928);
+OFFSET_ASSERT(shdPersonaSkillWindow, workBuf, 4928);
+OFFSET_ASSERT(shdPersonaSkillWindow, unk1800, 6144);
 OFFSET_ASSERT(shdPersonaSkillWindow, unk7e60, 32352);
 OFFSET_ASSERT(shdPersonaSkillWindow, unk7e68, 32360);
 OFFSET_ASSERT(shdPersonaSkillWindow, unk7ef0, 32496);
@@ -789,7 +837,7 @@ typedef struct shdSkillEffect2_tag
     u8 unk1066[2]; ///< 0x109E
     s32 unk1068; ///< 0x10A0
     s32 phase; ///< 0x10A4
-    u8 unk10a8[4]; ///< 0x10A8
+    f32 field_10a8; ///< 0x10A8
     s32 unk1074; ///< 0x10AC
     s64 fadeIn; ///< 0x10B0
     s16 unk1080; ///< 0x10B8
@@ -797,7 +845,9 @@ typedef struct shdSkillEffect2_tag
     s32 fadeOut; ///< 0x10DC
     s64 dataWeight; ///< 0x10E0
     s32 unk10b0; ///< 0x10E8
-    u8 unk10b4[56]; ///< 0x10EC
+    f32 field_10ec; ///< 0x10EC
+    f32 field_10f0; ///< 0x10F0
+    u8 unk10f4[48]; ///< 0x10F4
     s32 rangeIdx; ///< 0x1124
     s64 rangeVec; ///< 0x1128
     f32 lerpFrom; ///< 0x1130
@@ -1028,7 +1078,7 @@ OFFSET_ASSERT(shdSkillEffect2, countC, 4252);
 OFFSET_ASSERT(shdSkillEffect2, unk1066, 4254);
 OFFSET_ASSERT(shdSkillEffect2, unk1068, 4256);
 OFFSET_ASSERT(shdSkillEffect2, phase, 4260);
-OFFSET_ASSERT(shdSkillEffect2, unk10a8, 4264);
+OFFSET_ASSERT(shdSkillEffect2, field_10a8, 4264);
 OFFSET_ASSERT(shdSkillEffect2, unk1074, 4268);
 OFFSET_ASSERT(shdSkillEffect2, fadeIn, 4272);
 OFFSET_ASSERT(shdSkillEffect2, unk1080, 4280);
@@ -1036,7 +1086,9 @@ OFFSET_ASSERT(shdSkillEffect2, unk1082, 4282);
 OFFSET_ASSERT(shdSkillEffect2, fadeOut, 4316);
 OFFSET_ASSERT(shdSkillEffect2, dataWeight, 4320);
 OFFSET_ASSERT(shdSkillEffect2, unk10b0, 4328);
-OFFSET_ASSERT(shdSkillEffect2, unk10b4, 4332);
+OFFSET_ASSERT(shdSkillEffect2, field_10ec, 4332);
+OFFSET_ASSERT(shdSkillEffect2, field_10f0, 4336);
+OFFSET_ASSERT(shdSkillEffect2, unk10f4, 4340);
 OFFSET_ASSERT(shdSkillEffect2, rangeIdx, 4388);
 OFFSET_ASSERT(shdSkillEffect2, rangeVec, 4392);
 OFFSET_ASSERT(shdSkillEffect2, lerpFrom, 4400);
@@ -1108,9 +1160,14 @@ typedef struct shdSkillEffectState_tag
     u8 unk1082_[2]; ///< 0x1082
     s32 timer; ///< 0x1084
     s16 unk1080; ///< 0x1088
-    u8 unk1082[90]; ///< 0x108A
+    u8 unk1082[26]; ///< 0x108A
+    f32 fadeStart; ///< 0x10A4
+    f32 field_10a8; ///< 0x10A8
+    f32 fadeEnd; ///< 0x10AC
+    f32 field_10b0; ///< 0x10B0
+    u8 unk10b4[48]; ///< 0x10B4
     s32 tick; ///< 0x10E4
-    u8 unk10e8[4]; ///< 0x10E8
+    f32 weight; ///< 0x10E8
     s32 unk10e4; ///< 0x10EC
     s64 speed; ///< 0x10F0
     s32 unk10f0; ///< 0x10F8
@@ -1167,8 +1224,13 @@ OFFSET_ASSERT(shdSkillEffectState, unk1082_, 4226);
 OFFSET_ASSERT(shdSkillEffectState, timer, 4228);
 OFFSET_ASSERT(shdSkillEffectState, unk1080, 4232);
 OFFSET_ASSERT(shdSkillEffectState, unk1082, 4234);
+OFFSET_ASSERT(shdSkillEffectState, fadeStart, 4260);
+OFFSET_ASSERT(shdSkillEffectState, field_10a8, 4264);
+OFFSET_ASSERT(shdSkillEffectState, fadeEnd, 4268);
+OFFSET_ASSERT(shdSkillEffectState, field_10b0, 4272);
+OFFSET_ASSERT(shdSkillEffectState, unk10b4, 4276);
 OFFSET_ASSERT(shdSkillEffectState, tick, 4324);
-OFFSET_ASSERT(shdSkillEffectState, unk10e8, 4328);
+OFFSET_ASSERT(shdSkillEffectState, weight, 4328);
 OFFSET_ASSERT(shdSkillEffectState, unk10e4, 4332);
 OFFSET_ASSERT(shdSkillEffectState, speed, 4336);
 OFFSET_ASSERT(shdSkillEffectState, unk10f0, 4344);
@@ -1203,11 +1265,16 @@ typedef struct shdSkillEffect_tag
     s32 frame; ///< 0x11A0
     f32 dispX; ///< 0x11A4
     f32 dispY; ///< 0x11A8
-    u8 unk11ac[16]; ///< 0x11AC
+    f32 boundX; ///< 0x11AC
+    f32 field_11b0; ///< 0x11B0
+    f32 boundY; ///< 0x11B4
+    f32 field_11b8; ///< 0x11B8
     s32 loopNum; ///< 0x11BC
     s64 scale; ///< 0x11C0
     s32 alpha; ///< 0x11C8
-    u8 unk11cc[16]; ///< 0x11CC
+    f32 scaleX; ///< 0x11CC
+    f32 field_11d0; ///< 0x11D0
+    u8 unk11d4[8]; ///< 0x11D4
     s16 visible; ///< 0x11DC
     u8 unk11de[2]; ///< 0x11DE
     s64 pOwner; ///< 0x11E0
@@ -1232,7 +1299,8 @@ typedef struct shdSkillEffect_tag
     s64 pMaterial; ///< 0x1270
     s64 pMesh; ///< 0x1278
     s32 kind; ///< 0x1280
-    u8 unk1284[8]; ///< 0x1284
+    f32 zoomX; ///< 0x1284
+    f32 field_1288; ///< 0x1288
     s32 alphaMul; ///< 0x128C
     s64 pStack; ///< 0x1290
     u8 unk1298[8]; ///< 0x1298
@@ -1241,7 +1309,8 @@ typedef struct shdSkillEffect_tag
     s64 pCallback; ///< 0x12B0
     s64 pContext; ///< 0x12B8
     s32 phase; ///< 0x12C0
-    u8 unk12c4[8]; ///< 0x12C4
+    f32 zoomY; ///< 0x12C4
+    f32 field_12c8; ///< 0x12C8
     s32 rate; ///< 0x12CC
     s64 pExtra; ///< 0x12D0
     u8 unk12d8[8]; ///< 0x12D8
@@ -1279,11 +1348,16 @@ OFFSET_ASSERT(shdSkillEffect, timer, 4510);
 OFFSET_ASSERT(shdSkillEffect, frame, 4512);
 OFFSET_ASSERT(shdSkillEffect, dispX, 4516);
 OFFSET_ASSERT(shdSkillEffect, dispY, 4520);
-OFFSET_ASSERT(shdSkillEffect, unk11ac, 4524);
+OFFSET_ASSERT(shdSkillEffect, boundX, 4524);
+OFFSET_ASSERT(shdSkillEffect, field_11b0, 4528);
+OFFSET_ASSERT(shdSkillEffect, boundY, 4532);
+OFFSET_ASSERT(shdSkillEffect, field_11b8, 4536);
 OFFSET_ASSERT(shdSkillEffect, loopNum, 4540);
 OFFSET_ASSERT(shdSkillEffect, scale, 4544);
 OFFSET_ASSERT(shdSkillEffect, alpha, 4552);
-OFFSET_ASSERT(shdSkillEffect, unk11cc, 4556);
+OFFSET_ASSERT(shdSkillEffect, scaleX, 4556);
+OFFSET_ASSERT(shdSkillEffect, field_11d0, 4560);
+OFFSET_ASSERT(shdSkillEffect, unk11d4, 4564);
 OFFSET_ASSERT(shdSkillEffect, visible, 4572);
 OFFSET_ASSERT(shdSkillEffect, unk11de, 4574);
 OFFSET_ASSERT(shdSkillEffect, pOwner, 4576);
@@ -1308,7 +1382,8 @@ OFFSET_ASSERT(shdSkillEffect, pPalette, 4712);
 OFFSET_ASSERT(shdSkillEffect, pMaterial, 4720);
 OFFSET_ASSERT(shdSkillEffect, pMesh, 4728);
 OFFSET_ASSERT(shdSkillEffect, kind, 4736);
-OFFSET_ASSERT(shdSkillEffect, unk1284, 4740);
+OFFSET_ASSERT(shdSkillEffect, zoomX, 4740);
+OFFSET_ASSERT(shdSkillEffect, field_1288, 4744);
 OFFSET_ASSERT(shdSkillEffect, alphaMul, 4748);
 OFFSET_ASSERT(shdSkillEffect, pStack, 4752);
 OFFSET_ASSERT(shdSkillEffect, unk1298, 4760);
@@ -1317,7 +1392,8 @@ OFFSET_ASSERT(shdSkillEffect, pEvent, 4776);
 OFFSET_ASSERT(shdSkillEffect, pCallback, 4784);
 OFFSET_ASSERT(shdSkillEffect, pContext, 4792);
 OFFSET_ASSERT(shdSkillEffect, phase, 4800);
-OFFSET_ASSERT(shdSkillEffect, unk12c4, 4804);
+OFFSET_ASSERT(shdSkillEffect, zoomY, 4804);
+OFFSET_ASSERT(shdSkillEffect, field_12c8, 4808);
 OFFSET_ASSERT(shdSkillEffect, rate, 4812);
 OFFSET_ASSERT(shdSkillEffect, pExtra, 4816);
 OFFSET_ASSERT(shdSkillEffect, unk12d8, 4824);
@@ -1375,21 +1451,33 @@ typedef struct shdSkillListDrawDispDataParam10_tag
     u8 isVisible; ///< 0x6F
     u8 unk70[448]; ///< 0x70
     s16 mode; ///< 0x230
-    u8 unk232[786]; ///< 0x232
+    u8 unk232[22]; ///< 0x232
+    f32 rowPosX; ///< 0x248
+    u8 unk24c[28]; ///< 0x24C
+    f32 rowPosY; ///< 0x268
+    u8 unk26c[728]; ///< 0x26C
     f32 offsetX; ///< 0x544
     f32 offsetY; ///< 0x548
     u8 particleEnable; ///< 0x54C
-    u8 unk54d[1947]; ///< 0x54D
+    u8 unk54d[3]; ///< 0x54D
+    shdSpriteQuadDrawParam0 spriteQuad; ///< 0x550
+    u8 unk5e4[292]; ///< 0x5E4
+    shdSpriteQuadDrawParam0 altSpriteQuad; ///< 0x708
+    u8 unk79c[1356]; ///< 0x79C
     s16 flags; ///< 0xCE8
     u8 unkcea[34]; ///< 0xCEA
     f32 marginX; ///< 0xD0C
     u8 unkd10[8]; ///< 0xD10
     f32 marginY; ///< 0xD18
-    u8 unkd1c[256]; ///< 0xD1C
+    u8 unkd1c[8]; ///< 0xD1C
+    gfdCommonVec2 marginVec; ///< 0xD24
+    u8 unkd2c[240]; ///< 0xD2C
     f32 iconX; ///< 0xE1C
     u8 unke20[8]; ///< 0xE20
     f32 iconY; ///< 0xE28
-    u8 unke2c[780]; ///< 0xE2C
+    u8 unke2c[8]; ///< 0xE2C
+    gfdCommonVec2 basePos; ///< 0xE34
+    u8 unke3c[764]; ///< 0xE3C
     f32 baseX; ///< 0x1138
     f32 baseY; ///< 0x113C
 } shdSkillListDrawDispDataParam10;
@@ -1399,20 +1487,32 @@ OFFSET_ASSERT(shdSkillListDrawDispDataParam10, isVisible, 111);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unk70, 112);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, mode, 560);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unk232, 562);
+OFFSET_ASSERT(shdSkillListDrawDispDataParam10, rowPosX, 584);
+OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unk24c, 588);
+OFFSET_ASSERT(shdSkillListDrawDispDataParam10, rowPosY, 616);
+OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unk26c, 620);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, offsetX, 1348);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, offsetY, 1352);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, particleEnable, 1356);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unk54d, 1357);
+OFFSET_ASSERT(shdSkillListDrawDispDataParam10, spriteQuad, 1360);
+OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unk5e4, 1508);
+OFFSET_ASSERT(shdSkillListDrawDispDataParam10, altSpriteQuad, 1800);
+OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unk79c, 1948);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, flags, 3304);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unkcea, 3306);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, marginX, 3340);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unkd10, 3344);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, marginY, 3352);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unkd1c, 3356);
+OFFSET_ASSERT(shdSkillListDrawDispDataParam10, marginVec, 3364);
+OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unkd2c, 3372);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, iconX, 3612);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unke20, 3616);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, iconY, 3624);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unke2c, 3628);
+OFFSET_ASSERT(shdSkillListDrawDispDataParam10, basePos, 3636);
+OFFSET_ASSERT(shdSkillListDrawDispDataParam10, unke3c, 3644);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, baseX, 4408);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam10, baseY, 4412);
 
@@ -1427,6 +1527,16 @@ SIZE_ASSERT(shdSkillListDrawDispDataParam15, 8);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam15, unk0, 0);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam15, count, 2);
 OFFSET_ASSERT(shdSkillListDrawDispDataParam15, unk4, 4);
+
+/// Size 0x8.
+typedef struct shdSkillListDrawDispDataWork374_tag
+{
+    s16 id; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+} shdSkillListDrawDispDataWork374;
+SIZE_ASSERT(shdSkillListDrawDispDataWork374, 8);
+OFFSET_ASSERT(shdSkillListDrawDispDataWork374, id, 0);
+OFFSET_ASSERT(shdSkillListDrawDispDataWork374, unk2, 2);
 
 /// Size 0x80.
 typedef struct shdSkillListInfo_tag
@@ -1503,15 +1613,23 @@ OFFSET_ASSERT(shdSkillListSlots, slotEnableMask, 111);
 /// Size 0x232.
 typedef struct shdSkillList_tag
 {
-    u8 unk0[108]; ///< 0x0
+    u16 listId; ///< 0x0
+    u8 unk2[106]; ///< 0x2
     s16 flags; ///< 0x6C
-    u8 unk6e[450]; ///< 0x6E
+    u8 unk6e[4]; ///< 0x6E
+    shdPersonaPanelEntry panelEntry; ///< 0x72
+    u8 unk7a[374]; ///< 0x7A
+    s16 slotIds[32]; ///< 0x1F0
     s16 remaining; ///< 0x230
 } shdSkillList;
 SIZE_ASSERT(shdSkillList, 562);
-OFFSET_ASSERT(shdSkillList, unk0, 0);
+OFFSET_ASSERT(shdSkillList, listId, 0);
+OFFSET_ASSERT(shdSkillList, unk2, 2);
 OFFSET_ASSERT(shdSkillList, flags, 108);
 OFFSET_ASSERT(shdSkillList, unk6e, 110);
+OFFSET_ASSERT(shdSkillList, panelEntry, 114);
+OFFSET_ASSERT(shdSkillList, unk7a, 122);
+OFFSET_ASSERT(shdSkillList, slotIds, 496);
 OFFSET_ASSERT(shdSkillList, remaining, 560);
 
 /// Size 0x1148.
@@ -1647,13 +1765,19 @@ typedef struct shdSkillMenuWork_tag
     s64 pageX; ///< 0xF40
     s64 pageY; ///< 0xF48
     s64 pageW; ///< 0xF50
-    u8 unkf44[12]; ///< 0xF58
+    u8 unkf44[4]; ///< 0xF58
+    f32 pageStartX; ///< 0xF5C
+    f32 field_f60; ///< 0xF60
     s32 pageSlideX; ///< 0xF64
     s64 pageH; ///< 0xF68
     s64 pageAlpha; ///< 0xF70
     s64 pageSpeedX; ///< 0xF78
     s32 pageSlideY; ///< 0xF80
-    u8 unkf84[20]; ///< 0xF84
+    f32 dirX; ///< 0xF84
+    f32 field_f88; ///< 0xF88
+    f32 dirY; ///< 0xF8C
+    f32 field_f90; ///< 0xF90
+    f32 dirZ; ///< 0xF94
     s64 listX; ///< 0xF98
     s64 listScroll; ///< 0xFA0
     s64 listCursor; ///< 0xFA8
@@ -1701,7 +1825,8 @@ typedef struct shdSkillMenuWork_tag
     s8 iconSubColorG; ///< 0x1079
     s8 iconColorB; ///< 0x107A
     s8 iconColorR; ///< 0x107B
-    u8 unk107c[2]; ///< 0x107C
+    u8 unk107c[1]; ///< 0x107C
+    u8 iconFlags; ///< 0x107D
     s8 iconSubColorR; ///< 0x107E
     s8 iconColorG; ///< 0x107F
     s16 footScrollState; ///< 0x1080
@@ -1717,7 +1842,7 @@ typedef struct shdSkillMenuWork_tag
     s16 iconAlpha; ///< 0x10A0
     s16 unk1082; ///< 0x10A2
     f32 iconAngle; ///< 0x10A4
-    u8 unk10a8[4]; ///< 0x10A8
+    f32 scaleBaseW; ///< 0x10A8
     s32 unk108c; ///< 0x10AC
     f32 scaleBaseX; ///< 0x10B0
     f32 scaleBaseY; ///< 0x10B4
@@ -1732,7 +1857,7 @@ typedef struct shdSkillMenuWork_tag
     s16 particleY; ///< 0x10E0
     s16 unk10c2; ///< 0x10E2
     f32 particleScaleStart; ///< 0x10E4
-    u8 unk10e8[4]; ///< 0x10E8
+    f32 particleScaleEnd; ///< 0x10E8
     s32 particleTimer; ///< 0x10EC
     f32 particleSpeedX; ///< 0x10F0
     f32 particleSpeedY; ///< 0x10F4
@@ -1880,12 +2005,18 @@ OFFSET_ASSERT(shdSkillMenuWork, pageX, 3904);
 OFFSET_ASSERT(shdSkillMenuWork, pageY, 3912);
 OFFSET_ASSERT(shdSkillMenuWork, pageW, 3920);
 OFFSET_ASSERT(shdSkillMenuWork, unkf44, 3928);
+OFFSET_ASSERT(shdSkillMenuWork, pageStartX, 3932);
+OFFSET_ASSERT(shdSkillMenuWork, field_f60, 3936);
 OFFSET_ASSERT(shdSkillMenuWork, pageSlideX, 3940);
 OFFSET_ASSERT(shdSkillMenuWork, pageH, 3944);
 OFFSET_ASSERT(shdSkillMenuWork, pageAlpha, 3952);
 OFFSET_ASSERT(shdSkillMenuWork, pageSpeedX, 3960);
 OFFSET_ASSERT(shdSkillMenuWork, pageSlideY, 3968);
-OFFSET_ASSERT(shdSkillMenuWork, unkf84, 3972);
+OFFSET_ASSERT(shdSkillMenuWork, dirX, 3972);
+OFFSET_ASSERT(shdSkillMenuWork, field_f88, 3976);
+OFFSET_ASSERT(shdSkillMenuWork, dirY, 3980);
+OFFSET_ASSERT(shdSkillMenuWork, field_f90, 3984);
+OFFSET_ASSERT(shdSkillMenuWork, dirZ, 3988);
 OFFSET_ASSERT(shdSkillMenuWork, listX, 3992);
 OFFSET_ASSERT(shdSkillMenuWork, listScroll, 4000);
 OFFSET_ASSERT(shdSkillMenuWork, listCursor, 4008);
@@ -1931,6 +2062,7 @@ OFFSET_ASSERT(shdSkillMenuWork, iconSubColorG, 4217);
 OFFSET_ASSERT(shdSkillMenuWork, iconColorB, 4218);
 OFFSET_ASSERT(shdSkillMenuWork, iconColorR, 4219);
 OFFSET_ASSERT(shdSkillMenuWork, unk107c, 4220);
+OFFSET_ASSERT(shdSkillMenuWork, iconFlags, 4221);
 OFFSET_ASSERT(shdSkillMenuWork, iconSubColorR, 4222);
 OFFSET_ASSERT(shdSkillMenuWork, iconColorG, 4223);
 OFFSET_ASSERT(shdSkillMenuWork, footScrollState, 4224);
@@ -1946,7 +2078,7 @@ OFFSET_ASSERT(shdSkillMenuWork, iconSpeedY, 4252);
 OFFSET_ASSERT(shdSkillMenuWork, iconAlpha, 4256);
 OFFSET_ASSERT(shdSkillMenuWork, unk1082, 4258);
 OFFSET_ASSERT(shdSkillMenuWork, iconAngle, 4260);
-OFFSET_ASSERT(shdSkillMenuWork, unk10a8, 4264);
+OFFSET_ASSERT(shdSkillMenuWork, scaleBaseW, 4264);
 OFFSET_ASSERT(shdSkillMenuWork, unk108c, 4268);
 OFFSET_ASSERT(shdSkillMenuWork, scaleBaseX, 4272);
 OFFSET_ASSERT(shdSkillMenuWork, scaleBaseY, 4276);
@@ -1961,7 +2093,7 @@ OFFSET_ASSERT(shdSkillMenuWork, particleX, 4312);
 OFFSET_ASSERT(shdSkillMenuWork, particleY, 4320);
 OFFSET_ASSERT(shdSkillMenuWork, unk10c2, 4322);
 OFFSET_ASSERT(shdSkillMenuWork, particleScaleStart, 4324);
-OFFSET_ASSERT(shdSkillMenuWork, unk10e8, 4328);
+OFFSET_ASSERT(shdSkillMenuWork, particleScaleEnd, 4328);
 OFFSET_ASSERT(shdSkillMenuWork, particleTimer, 4332);
 OFFSET_ASSERT(shdSkillMenuWork, particleSpeedX, 4336);
 OFFSET_ASSERT(shdSkillMenuWork, particleSpeedY, 4340);
@@ -2020,12 +2152,83 @@ OFFSET_ASSERT(shdSkillNextList, num, 548);
 /// Size 0x1140.
 typedef struct shdSkillPanelFrameDrawParam1_tag
 {
-    u8 unk0[1348]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    s16 kind; ///< 0x4
+    u8 unk6[22]; ///< 0x6
+    f32 outerX; ///< 0x1C
+    f32 outerY; ///< 0x20
+    u8 unk24[8]; ///< 0x24
+    u8 stateFlags; ///< 0x2C
+    u8 unk2d[19]; ///< 0x2D
+    u16 spriteId; ///< 0x40
+    s16 rowIdx; ///< 0x42
+    s16 angleIdx; ///< 0x44
+    u8 unk46[22]; ///< 0x46
+    u8 isFocused; ///< 0x5C
+    u8 unk5d[15]; ///< 0x5D
+    u16 cellNum; ///< 0x6C
+    u8 enableMask; ///< 0x6E
+    u8 activeMask; ///< 0x6F
+    u8 unk70[2]; ///< 0x70
+    u16 itemIdx; ///< 0x72
+    u8 unk74[4]; ///< 0x74
+    f32 dispX; ///< 0x78
+    u8 unk7c[2]; ///< 0x7C
+    u16 cursorIdx; ///< 0x7E
+    u8 unk80[28]; ///< 0x80
+    u8 isShown; ///< 0x9C
+    u8 unk9d[39]; ///< 0x9D
+    f32 sizeX; ///< 0xC4
+    u8 unkc8[8]; ///< 0xC8
+    f32 sizeY; ///< 0xD0
+    u8 unkd4[8]; ///< 0xD4
+    u8 isSelectable; ///< 0xDC
+    u8 unkdd[15]; ///< 0xDD
+    f32 extraX; ///< 0xEC
+    u8 unkf0[8]; ///< 0xF0
+    f32 extraY; ///< 0xF8
+    u8 unkfc[32]; ///< 0xFC
+    u8 isHidden; ///< 0x11C
+    u8 unk11d[39]; ///< 0x11D
+    f32 scale; ///< 0x144
+    u8 unk148[20]; ///< 0x148
+    u8 isDimmed; ///< 0x15C
+    u8 unk15d[15]; ///< 0x15D
+    f32 frameX; ///< 0x16C
+    u8 unk170[8]; ///< 0x170
+    f32 frameY; ///< 0x178
+    u8 unk17c[32]; ///< 0x17C
+    u8 isBlink; ///< 0x19C
+    u8 unk19d[15]; ///< 0x19D
+    f32 timer; ///< 0x1AC
+    u8 unk1b0[8]; ///< 0x1B0
+    f32 delay; ///< 0x1B8
+    u8 unk1bc[8]; ///< 0x1BC
+    f32 lerpT; ///< 0x1C4
+    u8 unk1c8[40]; ///< 0x1C8
+    shdSkillListDrawDispDataWork374 dispData; ///< 0x1F0
+    u8 unk1f8[56]; ///< 0x1F8
+    u16 subNum; ///< 0x230
+    u8 unk232[8]; ///< 0x232
+    s16 subIdx; ///< 0x23A
+    u8 unk23c[44]; ///< 0x23C
+    f32 fadeAlpha; ///< 0x268
+    u8 unk26c[8]; ///< 0x26C
+    f32 curX; ///< 0x274
+    u8 unk278[16]; ///< 0x278
+    f32 curY; ///< 0x288
+    f32 curZ; ///< 0x28C
+    u8 unk290[692]; ///< 0x290
     f32 posX; ///< 0x544
     f32 posY; ///< 0x548
-    u8 unk54c[1948]; ///< 0x54C
+    u8 dispMode; ///< 0x54C
+    u8 unk54d[371]; ///< 0x54D
+    u8 cellFlags[1576]; ///< 0x6C0
     u8 flags; ///< 0xCE8
-    u8 unkce9[35]; ///< 0xCE9
+    u8 listFlags; ///< 0xCE9
+    u8 unkcea[8]; ///< 0xCEA
+    s16 rotIdx; ///< 0xCF2
+    u8 cellOn[24]; ///< 0xCF4
     f32 offsetX; ///< 0xD0C
     u8 unkd10[8]; ///< 0xD10
     f32 offsetY; ///< 0xD18
@@ -2044,21 +2247,29 @@ typedef struct shdSkillPanelFrameDrawParam1_tag
     f32 innerX; ///< 0xD94
     u8 unkd98[8]; ///< 0xD98
     f32 innerY; ///< 0xDA0
-    u8 unkda4[120]; ///< 0xDA4
+    u8 unkda4[8]; ///< 0xDA4
+    gfdCommonVec2 pivot; ///< 0xDAC
+    u8 unkdb4[104]; ///< 0xDB4
     f32 indentX; ///< 0xE1C
     u8 unke20[8]; ///< 0xE20
     f32 indentY; ///< 0xE28
-    u8 unke2c[120]; ///< 0xE2C
+    u8 unke2c[8]; ///< 0xE2C
+    gfdCommonVec2 subPos; ///< 0xE34
+    u8 unke3c[104]; ///< 0xE3C
     f32 textX; ///< 0xEA4
     u8 unkea8[8]; ///< 0xEA8
     f32 textY; ///< 0xEB0
-    u8 unkeb4[104]; ///< 0xEB4
+    u8 unkeb4[8]; ///< 0xEB4
+    gfdCommonVec2 gaugePos; ///< 0xEBC
+    u8 unkec4[88]; ///< 0xEC4
     s8 isActive; ///< 0xF1C
     u8 unkf1d[15]; ///< 0xF1D
     f32 barX; ///< 0xF2C
     u8 unkf30[8]; ///< 0xF30
     f32 barY; ///< 0xF38
-    u8 unkf3c[104]; ///< 0xF3C
+    u8 unkf3c[8]; ///< 0xF3C
+    shdSpriteQuadDrawParam1 spriteQuad; ///< 0xF44
+    u8 unkf64[64]; ///< 0xF64
     s8 isLocked; ///< 0xFA4
     u8 unkfa5[15]; ///< 0xFA5
     f32 iconX; ///< 0xFB4
@@ -2099,11 +2310,82 @@ typedef struct shdSkillPanelFrameDrawParam1_tag
 } shdSkillPanelFrameDrawParam1;
 SIZE_ASSERT(shdSkillPanelFrameDrawParam1, 4416);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk0, 0);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, kind, 4);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk6, 6);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, outerX, 28);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, outerY, 32);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk24, 36);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, stateFlags, 44);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk2d, 45);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, spriteId, 64);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, rowIdx, 66);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, angleIdx, 68);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk46, 70);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, isFocused, 92);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk5d, 93);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, cellNum, 108);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, enableMask, 110);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, activeMask, 111);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk70, 112);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, itemIdx, 114);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk74, 116);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, dispX, 120);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk7c, 124);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, cursorIdx, 126);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk80, 128);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, isShown, 156);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk9d, 157);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, sizeX, 196);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkc8, 200);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, sizeY, 208);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkd4, 212);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, isSelectable, 220);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkdd, 221);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, extraX, 236);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkf0, 240);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, extraY, 248);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkfc, 252);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, isHidden, 284);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk11d, 285);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, scale, 324);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk148, 328);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, isDimmed, 348);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk15d, 349);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, frameX, 364);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk170, 368);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, frameY, 376);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk17c, 380);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, isBlink, 412);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk19d, 413);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, timer, 428);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk1b0, 432);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, delay, 440);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk1bc, 444);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, lerpT, 452);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk1c8, 456);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, dispData, 496);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk1f8, 504);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, subNum, 560);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk232, 562);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, subIdx, 570);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk23c, 572);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, fadeAlpha, 616);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk26c, 620);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, curX, 628);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk278, 632);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, curY, 648);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, curZ, 652);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk290, 656);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, posX, 1348);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, posY, 1352);
-OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk54c, 1356);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, dispMode, 1356);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unk54d, 1357);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, cellFlags, 1728);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, flags, 3304);
-OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkce9, 3305);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, listFlags, 3305);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkcea, 3306);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, rotIdx, 3314);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, cellOn, 3316);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, offsetX, 3340);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkd10, 3344);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, offsetY, 3352);
@@ -2123,20 +2405,28 @@ OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, innerX, 3476);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkd98, 3480);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, innerY, 3488);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkda4, 3492);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, pivot, 3500);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkdb4, 3508);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, indentX, 3612);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unke20, 3616);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, indentY, 3624);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unke2c, 3628);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, subPos, 3636);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unke3c, 3644);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, textX, 3748);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkea8, 3752);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, textY, 3760);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkeb4, 3764);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, gaugePos, 3772);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkec4, 3780);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, isActive, 3868);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkf1d, 3869);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, barX, 3884);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkf30, 3888);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, barY, 3896);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkf3c, 3900);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, spriteQuad, 3908);
+OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkf64, 3940);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, isLocked, 4004);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, unkfa5, 4005);
 OFFSET_ASSERT(shdSkillPanelFrameDrawParam1, iconX, 4020);
@@ -2260,7 +2550,8 @@ typedef struct shdSkillSelectWork_tag
     s32 timer; ///< 0x1170
     u8 unk1174[16]; ///< 0x1174
     s16 cellIdx; ///< 0x1184
-    u8 unk1186[14]; ///< 0x1186
+    u8 unk1186[10]; ///< 0x1186
+    f32 progress; ///< 0x1190
     f32 duration; ///< 0x1194
     s32 soundId; ///< 0x1198
     s16 scrollMain; ///< 0x119C
@@ -2268,7 +2559,8 @@ typedef struct shdSkillSelectWork_tag
     s64 cursorPos; ///< 0x11A0
     s64 offsetVec; ///< 0x11A8
     s32 moveSpd; ///< 0x11B0
-    u8 unk11b4[8]; ///< 0x11B4
+    f32 slideX; ///< 0x11B4
+    f32 slideY; ///< 0x11B8
     s32 moveTime; ///< 0x11BC
     s64 scaleX; ///< 0x11C0
     s32 alpha; ///< 0x11C8
@@ -2282,12 +2574,13 @@ typedef struct shdSkillSelectWork_tag
     u8 unk11ec[4]; ///< 0x11EC
     s64 hold; ///< 0x11F0
     s64 pending; ///< 0x11F8
-    u8 unk1200[4]; ///< 0x1200
+    f32 scaleVal; ///< 0x1200
     s32 ratioX; ///< 0x1204
     s32 ratioY; ///< 0x1208
-    u8 unk120c[4]; ///< 0x120C
+    f32 pulseScale; ///< 0x120C
     s32 idle; ///< 0x1210
-    u8 unk1214[8]; ///< 0x1214
+    f32 fallY; ///< 0x1214
+    f32 field_1218; ///< 0x1218
     s16 scrollTitle; ///< 0x121C
     s16 titleMode; ///< 0x121E
     s64 posVec; ///< 0x1220
@@ -2302,7 +2595,10 @@ typedef struct shdSkillSelectWork_tag
     s16 descMode; ///< 0x125E
     s64 descPos; ///< 0x1260
     s32 gap; ///< 0x1268
-    u8 unk126c[48]; ///< 0x126C
+    u8 unk126c[24]; ///< 0x126C
+    f32 dimScale; ///< 0x1284
+    f32 field_1288; ///< 0x1288
+    u8 unk128c[16]; ///< 0x128C
     s16 scrollIcon; ///< 0x129C
     s16 iconMode; ///< 0x129E
     s64 iconPos; ///< 0x12A0
@@ -2348,6 +2644,7 @@ OFFSET_ASSERT(shdSkillSelectWork, timer, 4464);
 OFFSET_ASSERT(shdSkillSelectWork, unk1174, 4468);
 OFFSET_ASSERT(shdSkillSelectWork, cellIdx, 4484);
 OFFSET_ASSERT(shdSkillSelectWork, unk1186, 4486);
+OFFSET_ASSERT(shdSkillSelectWork, progress, 4496);
 OFFSET_ASSERT(shdSkillSelectWork, duration, 4500);
 OFFSET_ASSERT(shdSkillSelectWork, soundId, 4504);
 OFFSET_ASSERT(shdSkillSelectWork, scrollMain, 4508);
@@ -2355,7 +2652,8 @@ OFFSET_ASSERT(shdSkillSelectWork, phase, 4510);
 OFFSET_ASSERT(shdSkillSelectWork, cursorPos, 4512);
 OFFSET_ASSERT(shdSkillSelectWork, offsetVec, 4520);
 OFFSET_ASSERT(shdSkillSelectWork, moveSpd, 4528);
-OFFSET_ASSERT(shdSkillSelectWork, unk11b4, 4532);
+OFFSET_ASSERT(shdSkillSelectWork, slideX, 4532);
+OFFSET_ASSERT(shdSkillSelectWork, slideY, 4536);
 OFFSET_ASSERT(shdSkillSelectWork, moveTime, 4540);
 OFFSET_ASSERT(shdSkillSelectWork, scaleX, 4544);
 OFFSET_ASSERT(shdSkillSelectWork, alpha, 4552);
@@ -2369,12 +2667,13 @@ OFFSET_ASSERT(shdSkillSelectWork, zoom, 4584);
 OFFSET_ASSERT(shdSkillSelectWork, unk11ec, 4588);
 OFFSET_ASSERT(shdSkillSelectWork, hold, 4592);
 OFFSET_ASSERT(shdSkillSelectWork, pending, 4600);
-OFFSET_ASSERT(shdSkillSelectWork, unk1200, 4608);
+OFFSET_ASSERT(shdSkillSelectWork, scaleVal, 4608);
 OFFSET_ASSERT(shdSkillSelectWork, ratioX, 4612);
 OFFSET_ASSERT(shdSkillSelectWork, ratioY, 4616);
-OFFSET_ASSERT(shdSkillSelectWork, unk120c, 4620);
+OFFSET_ASSERT(shdSkillSelectWork, pulseScale, 4620);
 OFFSET_ASSERT(shdSkillSelectWork, idle, 4624);
-OFFSET_ASSERT(shdSkillSelectWork, unk1214, 4628);
+OFFSET_ASSERT(shdSkillSelectWork, fallY, 4628);
+OFFSET_ASSERT(shdSkillSelectWork, field_1218, 4632);
 OFFSET_ASSERT(shdSkillSelectWork, scrollTitle, 4636);
 OFFSET_ASSERT(shdSkillSelectWork, titleMode, 4638);
 OFFSET_ASSERT(shdSkillSelectWork, posVec, 4640);
@@ -2390,6 +2689,9 @@ OFFSET_ASSERT(shdSkillSelectWork, descMode, 4702);
 OFFSET_ASSERT(shdSkillSelectWork, descPos, 4704);
 OFFSET_ASSERT(shdSkillSelectWork, gap, 4712);
 OFFSET_ASSERT(shdSkillSelectWork, unk126c, 4716);
+OFFSET_ASSERT(shdSkillSelectWork, dimScale, 4740);
+OFFSET_ASSERT(shdSkillSelectWork, field_1288, 4744);
+OFFSET_ASSERT(shdSkillSelectWork, unk128c, 4748);
 OFFSET_ASSERT(shdSkillSelectWork, scrollIcon, 4764);
 OFFSET_ASSERT(shdSkillSelectWork, iconMode, 4766);
 OFFSET_ASSERT(shdSkillSelectWork, iconPos, 4768);
@@ -2468,11 +2770,13 @@ OFFSET_ASSERT(shdSkillTopList, num, 484);
 /// Size 0x226.
 typedef struct shdSkillTopNextList_tag
 {
-    u8 unk0[548]; ///< 0x0
+    u8 unk0[484]; ///< 0x0
+    s16 entryIds[32]; ///< 0x1E4
     s16 num; ///< 0x224
 } shdSkillTopNextList;
 SIZE_ASSERT(shdSkillTopNextList, 550);
 OFFSET_ASSERT(shdSkillTopNextList, unk0, 0);
+OFFSET_ASSERT(shdSkillTopNextList, entryIds, 484);
 OFFSET_ASSERT(shdSkillTopNextList, num, 548);
 
 /// Size 0x88.
@@ -2488,12 +2792,12 @@ typedef struct shdSkillTweenWork_tag
     f32 valueB; ///< 0x1C
     f32 fromB; ///< 0x20
     f32 toB; ///< 0x24
-    u8 unk28[4]; ///< 0x28
+    f32 curX; ///< 0x28
     f32 curY; ///< 0x2C
     f32 valueC; ///< 0x30
-    u8 unk34[4]; ///< 0x34
+    f32 curZ; ///< 0x34
     f32 curW; ///< 0x38
-    u8 unk3c[4]; ///< 0x3C
+    f32 curV; ///< 0x3C
     f32 curU; ///< 0x40
     f32 valueD; ///< 0x44
     f32 fromX; ///< 0x48
@@ -2504,12 +2808,12 @@ typedef struct shdSkillTweenWork_tag
     f32 fromV; ///< 0x5C
     f32 fromU; ///< 0x60
     f32 fromD; ///< 0x64
-    u8 unk68[4]; ///< 0x68
+    f32 toX; ///< 0x68
     f32 toY; ///< 0x6C
     f32 toC; ///< 0x70
-    u8 unk74[4]; ///< 0x74
+    f32 toZ; ///< 0x74
     f32 toW; ///< 0x78
-    u8 unk7c[4]; ///< 0x7C
+    f32 toV; ///< 0x7C
     f32 toU; ///< 0x80
     f32 toD; ///< 0x84
 } shdSkillTweenWork;
@@ -2524,12 +2828,12 @@ OFFSET_ASSERT(shdSkillTweenWork, toA, 24);
 OFFSET_ASSERT(shdSkillTweenWork, valueB, 28);
 OFFSET_ASSERT(shdSkillTweenWork, fromB, 32);
 OFFSET_ASSERT(shdSkillTweenWork, toB, 36);
-OFFSET_ASSERT(shdSkillTweenWork, unk28, 40);
+OFFSET_ASSERT(shdSkillTweenWork, curX, 40);
 OFFSET_ASSERT(shdSkillTweenWork, curY, 44);
 OFFSET_ASSERT(shdSkillTweenWork, valueC, 48);
-OFFSET_ASSERT(shdSkillTweenWork, unk34, 52);
+OFFSET_ASSERT(shdSkillTweenWork, curZ, 52);
 OFFSET_ASSERT(shdSkillTweenWork, curW, 56);
-OFFSET_ASSERT(shdSkillTweenWork, unk3c, 60);
+OFFSET_ASSERT(shdSkillTweenWork, curV, 60);
 OFFSET_ASSERT(shdSkillTweenWork, curU, 64);
 OFFSET_ASSERT(shdSkillTweenWork, valueD, 68);
 OFFSET_ASSERT(shdSkillTweenWork, fromX, 72);
@@ -2540,12 +2844,12 @@ OFFSET_ASSERT(shdSkillTweenWork, fromW, 88);
 OFFSET_ASSERT(shdSkillTweenWork, fromV, 92);
 OFFSET_ASSERT(shdSkillTweenWork, fromU, 96);
 OFFSET_ASSERT(shdSkillTweenWork, fromD, 100);
-OFFSET_ASSERT(shdSkillTweenWork, unk68, 104);
+OFFSET_ASSERT(shdSkillTweenWork, toX, 104);
 OFFSET_ASSERT(shdSkillTweenWork, toY, 108);
 OFFSET_ASSERT(shdSkillTweenWork, toC, 112);
-OFFSET_ASSERT(shdSkillTweenWork, unk74, 116);
+OFFSET_ASSERT(shdSkillTweenWork, toZ, 116);
 OFFSET_ASSERT(shdSkillTweenWork, toW, 120);
-OFFSET_ASSERT(shdSkillTweenWork, unk7c, 124);
+OFFSET_ASSERT(shdSkillTweenWork, toV, 124);
 OFFSET_ASSERT(shdSkillTweenWork, toU, 128);
 OFFSET_ASSERT(shdSkillTweenWork, toD, 132);
 
@@ -2559,42 +2863,42 @@ s64 shdSkillEffectInit(shdSkillEffectState *a0);
 void shdSkillEffectUpdate(shdSkillEffect2 *a0);
 void shdSkillEffectUpdateEnd(shdSkillEffect2 *a0, long double a1);
 void shdSkillEffectSetSlot(shdSkillDispWork *a0, s16 a1);
-s64 shdSkillMenuUpdate(shdSkillMenuWork *a0);
-s64 shdSkillTweenUpdate(shdSkillTweenWork *a0);
-s64 shdSkillScrollUpdate(shdSkillScrollWork *a0);
-s64 shdSkillParticleUpdate(shdSkillParticleWork *a0);
+s32 shdSkillMenuUpdate(shdSkillMenuWork *a0);
+s32 shdSkillTweenUpdate(shdSkillTweenWork *a0);
+s32 shdSkillScrollUpdate(shdSkillScrollWork *a0);
+s32 shdSkillParticleUpdate(shdSkillParticleWork *a0);
 void shdSkillEffectStart(shdSkillEffect *a0, s16 a1, s16 a2, s32 a3);
 void shdSkillEffectStartEx(shdSkillEffect *a0, s16 a1, s16 a2, s32 a3);
 void shdSkillPersonaSetSlot(shdSkillDispListWork *a0, s16 a1);
-s64 shdSkillSelectUpdate(shdSkillSelectWork *a0);
+s32 shdSkillSelectUpdate(shdSkillSelectWork *a0);
 void shdSkillListInitDispData(shdPersonaSkillList3 *skill_list);
 void shdPersonaSkillWindowInit(shdPersonaSkillWindow *a0);
 void shdPersonaParamPanelAnim(shdPersonaParamPanel *a0);
 void shdSkillListSetSlotEnable(shdSkillListSlots *a0, s16 a1, char a2);
 void shdSkillListDrawDispDataByMode(s64 a0, long double a1, long double a2, f64 a3, long double a4, long double a5, long double a6, s64 a7, s64 a8, s64 a9, s64 a10, u16 *a11);
-void shdSkillListDrawDispData(long double a1, long double a1_, long double a3, long double a4, long double a5, u32 a6, u8 *x1_0, s64 a8, char a9, f32 *x4_0, shdSkillListDrawDispDataParam10 *a10, char a12, char a13, char a14, char a15, shdSkillListDrawDispDataParam15 *a15_, sprWork_s *a17);
+void shdSkillListDrawDispData(long double a1, long double a2, long double a3, long double a4, long double a5, u32 a6, u8 *x1_0, s64 a8, char a9, f32 *x4_0, shdSkillListDrawDispDataParam10 *a10, char a12, char a13, char a14, char a15, shdSkillListDrawDispDataParam15 *a16, sprWork_s *a17);
 sprWork_s *shdSkillIconSpriteDraw(sprWork_s *a0, char a1, f32 *a2, shdSkillIconSpriteDrawParam3 *a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void shdSkillDrawIcon(u32 a0, u16 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
-s64 shdSkillDrawQueue(s64 a1, s64 a1_, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
+s64 shdSkillDrawQueue(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void shdSkillIconTaskDraw(f64 a0, f64 a1, long double a2, s64 a3, shdSkillIconDraw *a4);
 void shdSkillDrawInfoPanel(u8 a0, u32 a1, u16 a2, u32 a3, datPersonaWork *a4, long double a5, long double a6, long double a7, s64 a8, f32 *a9, char a10);
 f32 shdSkillDrawNumber(s64 a0, s32 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6);
-s64 shdPersonaPanelUpdateCursor(shdPersonaPanelData *a0, char a1, char a2, char a3, char a4, char a5, shdPersonaStatusFlashState *a6);
+s32 shdPersonaPanelUpdateCursor(shdPersonaPanelData *a0, char a1, char a2, char a3, char a4, char a5, shdPersonaStatusFlashState *a6);
 void shdPersonaSetCheckFlag(shdPersonaCheckFlagHolder *a0, char a1);
 void shdPersonaSetFlag(shdPersonaPanelData *a0, char a1);
-s64 shdPersonaPanelGetWork(shdPersonaPanelWork *a0);
+s32 shdPersonaPanelGetWork(shdPersonaPanelWork *a0);
 s16 shdSkillListGetCursorFromSkillID(shdSkillCursorList *skill_list, u16 skillID);
-s64 shdSkillListGetCount(shdSkillDispEntry *a0);
+s32 shdSkillListGetCount(shdSkillDispEntry *a0);
 u16 *shdSkillListSkillInsert(shdSkillList *a0, u16 a1, char a2);
 void shdPersonaSkillListSetSkillId(shdPersonaSkillList *a0, u16 a1, u16 a2);
 u16 *shdPersonaPanelWorkReplaceSkill(shdPersonaPanelWorkEx *a0, u16 a1, u16 a2, char a3);
 void shdSkillSwapSlotId(s64 a0, u16 a1, shdSkillSlotTable *a2);
-s64 shdSkillListGetNextCount(shdSkillNextList *a0);
-s64 shdSkillListGetTopCount(shdSkillTopList *a0);
+s32 shdSkillListGetNextCount(shdSkillNextList *a0);
+s32 shdSkillListGetTopCount(shdSkillTopList *a0);
 void shdSkillListTopNextSkillDelete(shdSkillTopNextList *a0);
 void shdPersonaSkillShuffleSelect(shdPersonaSkillList2 *a0, void *a1, void *a2);
 s64 shdPersonaSkillEffectSetParam(shdPersonaEffectList *a0, s16 a1, s16 a2, char a3);
-s64 shdPersonaSkillEffectUpdate(shdPersonaEffectList *a0);
+s32 shdPersonaSkillEffectUpdate(shdPersonaEffectList *a0);
 void shdSkillPanelFrameDraw(u8 a0, shdSkillPanelFrameDrawParam1 *a1, f32 a2, f32 a3, f32 a4);
 void shdSkillListDrawCursorGlow(u8 a0, u8 *a1, s64 a2, shdSkillPanelFrameParam3 *a3, f32 a4, f32 a5);
 void shdSkillListDrawNumber(u32 a0, u32 a1, s64 a2, char a3, f32 a4, f32 a5);

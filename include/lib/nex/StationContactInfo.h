@@ -9,7 +9,7 @@ class StationContactInfo
 {
 public:
     s64 m_pVtable; ///< 0x0
-    u8 m_unk8[8]; ///< 0x8
+    nn::nex::StationContactInfo *m_pLink; ///< 0x8
     s64 m_pStationUrl; ///< 0x10
     s64 m_listNext; ///< 0x18
     s64 m_listPrev; ///< 0x20
@@ -22,7 +22,7 @@ public:
 } }
 SIZE_ASSERT(nn::nex::StationContactInfo, 48);
 OFFSET_ASSERT(nn::nex::StationContactInfo, m_pVtable, 0);
-OFFSET_ASSERT(nn::nex::StationContactInfo, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::StationContactInfo, m_pLink, 8);
 OFFSET_ASSERT(nn::nex::StationContactInfo, m_pStationUrl, 16);
 OFFSET_ASSERT(nn::nex::StationContactInfo, m_listNext, 24);
 OFFSET_ASSERT(nn::nex::StationContactInfo, m_listPrev, 32);

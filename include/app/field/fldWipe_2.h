@@ -7,12 +7,16 @@
 typedef struct fldCaptureTexture_tag
 {
     s64 pTexture; ///< 0x0
-    u8 unk8[238]; ///< 0x8
+    u8 unk8[236]; ///< 0x8
+    u8 texFlags; ///< 0xF4
+    u8 unkf5[1]; ///< 0xF5
     u8 pad_f6[2]; ///< 0xF6
 } fldCaptureTexture;
 SIZE_ASSERT(fldCaptureTexture, 248);
 OFFSET_ASSERT(fldCaptureTexture, pTexture, 0);
 OFFSET_ASSERT(fldCaptureTexture, unk8, 8);
+OFFSET_ASSERT(fldCaptureTexture, texFlags, 244);
+OFFSET_ASSERT(fldCaptureTexture, unkf5, 245);
 
 /// Size 0xE4.
 typedef struct fldDrawTaskWork_tag
@@ -53,7 +57,9 @@ typedef struct fldMypalaceWipe_tag
     s64 pSrcTex; ///< 0x30
     s64 pDstTex; ///< 0x38
     s64 pMask; ///< 0x40
-    u8 unk48[544]; ///< 0x48
+    u8 unk48[56]; ///< 0x48
+    u8 workBuf[6]; ///< 0x80
+    u8 unk86[482]; ///< 0x86
     s64 pOwner; ///< 0x268
 } fldMypalaceWipe;
 SIZE_ASSERT(fldMypalaceWipe, 624);
@@ -64,6 +70,8 @@ OFFSET_ASSERT(fldMypalaceWipe, pSrcTex, 48);
 OFFSET_ASSERT(fldMypalaceWipe, pDstTex, 56);
 OFFSET_ASSERT(fldMypalaceWipe, pMask, 64);
 OFFSET_ASSERT(fldMypalaceWipe, unk48, 72);
+OFFSET_ASSERT(fldMypalaceWipe, workBuf, 128);
+OFFSET_ASSERT(fldMypalaceWipe, unk86, 134);
 OFFSET_ASSERT(fldMypalaceWipe, pOwner, 616);
 
 /// Size 0x6.
@@ -135,7 +143,7 @@ typedef struct fldSlotObj_tag
     u8 unk100[4]; ///< 0x10C
     s32 linkMode; ///< 0x110
     s32 linkPhase; ///< 0x114
-    u8 unk10c[4]; ///< 0x118
+    f32 centerX; ///< 0x118
     s32 unk110; ///< 0x11C
     s32 pieceFourthBits; ///< 0x120
     u8 pad_124[4]; ///< 0x124
@@ -190,7 +198,7 @@ typedef struct fldSlotObj_tag
     s32 phase; ///< 0x238
     u8 pad_23c[4]; ///< 0x23C
     s64 pieceSeventhBits; ///< 0x240
-    u8 unk22c[4]; ///< 0x248
+    f32 pieceSeventhScaleXY; ///< 0x248
     s32 unk230; ///< 0x24C
     u8 unk234[4]; ///< 0x250
     s32 pieceSeventhDelay; ///< 0x254
@@ -283,7 +291,7 @@ OFFSET_ASSERT(fldSlotObj, linkSlot, 264);
 OFFSET_ASSERT(fldSlotObj, unk100, 268);
 OFFSET_ASSERT(fldSlotObj, linkMode, 272);
 OFFSET_ASSERT(fldSlotObj, linkPhase, 276);
-OFFSET_ASSERT(fldSlotObj, unk10c, 280);
+OFFSET_ASSERT(fldSlotObj, centerX, 280);
 OFFSET_ASSERT(fldSlotObj, unk110, 284);
 OFFSET_ASSERT(fldSlotObj, pieceFourthBits, 288);
 OFFSET_ASSERT(fldSlotObj, pieceFourthOffset, 296);
@@ -334,7 +342,7 @@ OFFSET_ASSERT(fldSlotObj, mode, 560);
 OFFSET_ASSERT(fldSlotObj, unk21c, 564);
 OFFSET_ASSERT(fldSlotObj, phase, 568);
 OFFSET_ASSERT(fldSlotObj, pieceSeventhBits, 576);
-OFFSET_ASSERT(fldSlotObj, unk22c, 584);
+OFFSET_ASSERT(fldSlotObj, pieceSeventhScaleXY, 584);
 OFFSET_ASSERT(fldSlotObj, unk230, 588);
 OFFSET_ASSERT(fldSlotObj, unk234, 592);
 OFFSET_ASSERT(fldSlotObj, pieceSeventhDelay, 596);
@@ -393,11 +401,13 @@ OFFSET_ASSERT(fldWave, phase, 4);
 /// Size 0x300.
 typedef struct fldWipeCaptureState_tag
 {
-    u8 unk0[760]; ///< 0x0
+    u8 stateFlags; ///< 0x0
+    u8 unk1[759]; ///< 0x1
     s64 captureTexture; ///< 0x2F8
 } fldWipeCaptureState;
 SIZE_ASSERT(fldWipeCaptureState, 768);
-OFFSET_ASSERT(fldWipeCaptureState, unk0, 0);
+OFFSET_ASSERT(fldWipeCaptureState, stateFlags, 0);
+OFFSET_ASSERT(fldWipeCaptureState, unk1, 1);
 OFFSET_ASSERT(fldWipeCaptureState, captureTexture, 760);
 
 /// Size 0x38.
@@ -666,8 +676,8 @@ void fldWipeRender(s64 unused, fldWipe *wipe);
 s64 fldRenderStateReset(void);
 void fldScreenTextureDraw_0(gfdTexture *a0, char a1);
 void fldWipeGridDraw(s64 a0, u8 a1, gfdTexture *a2, fldWipeRender_t *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-u64 *fldWipeMorganaUpdate(s16 *a1, s64 a1_, f32 a3, char *a4, s64 a5);
-s64 fldCardTexturePoll(fldWipeMorgana *a0);
+u64 *fldWipeMorganaUpdate(s16 *a1, s64 a2, f32 a3, char *a4, s64 a5);
+s32 fldCardTexturePoll(fldWipeMorgana *a0);
 void fldWipeObjRelease(fldWipeObj *a0);
 bool fldRefIsSet(fldRef *a0);
 s64 fldGameDataGetEntry(s64 index);

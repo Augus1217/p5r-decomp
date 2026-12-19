@@ -16,12 +16,12 @@ public:
     virtual s64 CallWithRefHeld();
     virtual s64 DevReturnZero4();
     virtual ~PredicationObjectContainerDX11();
-    virtual s64 QueryResource(unsigned long a0);
-    virtual s64 QueryResource(unsigned long a0) const;
+    virtual s64 QueryResource(u64 a0);
+    virtual s64 QueryResource(u64 a0) const;
     virtual s64 DevNop6();
     virtual s64 DevReturnZero5();
     virtual s64 DevReturnZero6();
-    virtual s64 CopyRange(int a0, int a1, long a2);
+    virtual s64 CopyRange(s32 a0, s32 a1, s64 a2);
 };
 } } }
 SIZE_ASSERT(hh::needle::ImplDX11::PredicationObjectContainerDX11, 32);

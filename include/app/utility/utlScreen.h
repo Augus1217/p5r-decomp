@@ -28,19 +28,19 @@ OFFSET_ASSERT(utlSpriteQuad, y3, 28);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 utlScreenDrawPrimitive(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
-s64 utlScreenDrawIndexedPrimitive(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
-s64 utlScreenDrawIndexedPrimitiveTex(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
-s64 utlScreenDrawTriangle(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-s64 utlScreenDrawRectCenter(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+s64 utlScreenDrawPrimitive(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
+s64 utlScreenDrawIndexedPrimitive(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
+s64 utlScreenDrawIndexedPrimitiveTex(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
+s64 utlScreenDrawTriangle(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
+s64 utlScreenDrawRectCenter(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void utlScreenDrawQuad(utlSpriteQuad *a0, s32 a1, s32 a2, f32 a3);
 void utlScreenDrawQuadPoints(s32 a0, s32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void utlScreenDrawQuadAntialias(utlSpriteQuad *a0, s32 a1, s32 a2, f32 a3);
 void utlScreenDrawQuadAntialiasPoints(s32 a0, s32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
 void utlScreenDrawQuadOutline(s32 a0, s32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-s64 utlScreenDrawPolyline(s64 a1, void *a1_, s64 a3, s64 a4, s64 a5, f32 a6);
+s64 utlScreenDrawPolyline(s64 a1, void *a2, s64 a3, s64 a4, s64 a5, f32 a6);
 void utlRectDrawFullScreen(s64 a0, long double a1);
-void utlScreenDrawPrimRect(s64 a1, u32 a1_, u32 a3, u32 a4, s32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
+void utlScreenDrawPrimRect(s64 a1, u32 a2, u32 a3, u32 a4, s32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
 #ifdef __cplusplus
 }
 #endif

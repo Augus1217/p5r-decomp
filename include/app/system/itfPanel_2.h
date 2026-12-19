@@ -33,7 +33,8 @@ typedef struct itfPanelMapItems_tag
     u8 unk0[12]; ///< 0x0
     s32 selectedIndex; ///< 0xC
     s32 visibleCount; ///< 0x10
-    u8 unk14[13628]; ///< 0x14
+    u8 unk14[11308]; ///< 0x14
+    u8 itemFlags[2320]; ///< 0x2C40
     s32 itemCount; ///< 0x3550
     u8 itemRates[4]; ///< 0x3554
 } itfPanelMapItems;
@@ -42,20 +43,21 @@ OFFSET_ASSERT(itfPanelMapItems, unk0, 0);
 OFFSET_ASSERT(itfPanelMapItems, selectedIndex, 12);
 OFFSET_ASSERT(itfPanelMapItems, visibleCount, 16);
 OFFSET_ASSERT(itfPanelMapItems, unk14, 20);
+OFFSET_ASSERT(itfPanelMapItems, itemFlags, 11328);
 OFFSET_ASSERT(itfPanelMapItems, itemCount, 13648);
 OFFSET_ASSERT(itfPanelMapItems, itemRates, 13652);
 
 /// Size 0x3554.
 typedef struct itfSelectPieceList_tag
 {
-    u8 unk0[12]; ///< 0x0
+    f32 animValues[3]; ///< 0x0
     s32 index; ///< 0xC
     s32 base; ///< 0x10
     u8 unk14[13628]; ///< 0x14
     s32 entryNum; ///< 0x3550
 } itfSelectPieceList;
 SIZE_ASSERT(itfSelectPieceList, 13652);
-OFFSET_ASSERT(itfSelectPieceList, unk0, 0);
+OFFSET_ASSERT(itfSelectPieceList, animValues, 0);
 OFFSET_ASSERT(itfSelectPieceList, index, 12);
 OFFSET_ASSERT(itfSelectPieceList, base, 16);
 OFFSET_ASSERT(itfSelectPieceList, unk14, 20);
@@ -83,7 +85,7 @@ extern "C" {
 void drawMsgWindowCallback_SIMPLE_SELECT_WARNING(void *pData, itfMsgWarningWork *a1);
 void itfMsgWindowSimpleDraw(s64 a0, itfMsgWindowList_t *a1);
 void itfMsgSelectTimeBarDraw(s64 a0, itfSelectTimeBar *a1);
-s64 itfSelectPieceListUpdate(itfSelectPieceList *a0, s32 a1);
+s32 itfSelectPieceListUpdate(itfSelectPieceList *a0, s32 a1);
 void itfPanelMapUpdate(s64 a0, itfPanelMapWork *a1);
 void itfPanelMapBoxDraw(s64 result, s32 a1, u32 a3, u8 a4, u8 a5, char a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void itfPanelMapItemText(itfPanelMapItems *a0, s32 a1, s32 a2, f32 a3, f32 a4);

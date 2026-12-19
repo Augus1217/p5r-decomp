@@ -2,16 +2,39 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldProcHeat.h"
+
+/// Size 0x8.
+typedef struct appResrcResIdRef_tag
+{
+    s16 resId; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+} appResrcResIdRef;
+SIZE_ASSERT(appResrcResIdRef, 8);
+OFFSET_ASSERT(appResrcResIdRef, resId, 0);
+OFFSET_ASSERT(appResrcResIdRef, unk2, 2);
+
+/// Size 0x8.
+typedef struct evtFileMagic_tag
+{
+    s16 magic; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+} evtFileMagic;
+SIZE_ASSERT(evtFileMagic, 8);
+OFFSET_ASSERT(evtFileMagic, magic, 0);
+OFFSET_ASSERT(evtFileMagic, unk2, 2);
 
 /// Size 0x10.
 typedef struct fldFbnFile_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s32 magic; ///< 0x0
+    u8 unk4[4]; ///< 0x4
     s32 count; ///< 0x8
     u8 unkc[4]; ///< 0xC
 } fldFbnFile;
 SIZE_ASSERT(fldFbnFile, 16);
-OFFSET_ASSERT(fldFbnFile, unk0, 0);
+OFFSET_ASSERT(fldFbnFile, magic, 0);
+OFFSET_ASSERT(fldFbnFile, unk4, 4);
 OFFSET_ASSERT(fldFbnFile, count, 8);
 OFFSET_ASSERT(fldFbnFile, unkc, 12);
 
@@ -19,13 +42,13 @@ OFFSET_ASSERT(fldFbnFile, unkc, 12);
 typedef struct fldFbnMaskHeader_tag
 {
     s32 magic; ///< 0x0
-    u8 unk4[4]; ///< 0x4
+    s32 flags; ///< 0x4
     s32 count; ///< 0x8
     u8 unkc[4]; ///< 0xC
 } fldFbnMaskHeader;
 SIZE_ASSERT(fldFbnMaskHeader, 16);
 OFFSET_ASSERT(fldFbnMaskHeader, magic, 0);
-OFFSET_ASSERT(fldFbnMaskHeader, unk4, 4);
+OFFSET_ASSERT(fldFbnMaskHeader, flags, 4);
 OFFSET_ASSERT(fldFbnMaskHeader, count, 8);
 OFFSET_ASSERT(fldFbnMaskHeader, unkc, 12);
 
@@ -57,6 +80,46 @@ OFFSET_ASSERT(fldMaskData_t, unk2c, 44);
 OFFSET_ASSERT(fldMaskData_t, pVertBuf, 48);
 OFFSET_ASSERT(fldMaskData_t, frameCount, 56);
 
+/// Size 0x8.
+typedef struct itfBustupTaskTail_tag
+{
+    s16 timer; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    u8 state; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+} itfBustupTaskTail;
+SIZE_ASSERT(itfBustupTaskTail, 8);
+OFFSET_ASSERT(itfBustupTaskTail, timer, 0);
+OFFSET_ASSERT(itfBustupTaskTail, unk2, 2);
+OFFSET_ASSERT(itfBustupTaskTail, state, 4);
+OFFSET_ASSERT(itfBustupTaskTail, unk5, 5);
+
+/// Size 0x60.
+typedef struct itfBustupTaskSlotFlags_tag
+{
+    s8 isActive; ///< 0x0
+    u8 unk1[27]; ///< 0x1
+    u8 isShown; ///< 0x1C
+    u8 unk1d[27]; ///< 0x1D
+    u8 isDone; ///< 0x38
+    u8 unk39[15]; ///< 0x39
+    u8 isBusy; ///< 0x48
+    u8 unk49[15]; ///< 0x49
+    u8 isLocked; ///< 0x58
+    u8 unk59[7]; ///< 0x59
+} itfBustupTaskSlotFlags;
+SIZE_ASSERT(itfBustupTaskSlotFlags, 96);
+OFFSET_ASSERT(itfBustupTaskSlotFlags, isActive, 0);
+OFFSET_ASSERT(itfBustupTaskSlotFlags, unk1, 1);
+OFFSET_ASSERT(itfBustupTaskSlotFlags, isShown, 28);
+OFFSET_ASSERT(itfBustupTaskSlotFlags, unk1d, 29);
+OFFSET_ASSERT(itfBustupTaskSlotFlags, isDone, 56);
+OFFSET_ASSERT(itfBustupTaskSlotFlags, unk39, 57);
+OFFSET_ASSERT(itfBustupTaskSlotFlags, isBusy, 72);
+OFFSET_ASSERT(itfBustupTaskSlotFlags, unk49, 73);
+OFFSET_ASSERT(itfBustupTaskSlotFlags, isLocked, 88);
+OFFSET_ASSERT(itfBustupTaskSlotFlags, unk59, 89);
+
 /// Size 0x9A0.
 struct gfdMemAllocCore_ret_t
 {
@@ -86,9 +149,12 @@ struct gfdMemAllocCore_ret_t
     gfdMemAllocCore_ret_t_A0_t *unka0; ///< 0xA0
     u8 unka8[8]; ///< 0xA8
     s32 unkb0; ///< 0xB0
-    u8 unkb4[76]; ///< 0xB4
+    u8 unkb4[22]; ///< 0xB4
+    appResrcResIdRef resIdRef; ///< 0xCA
+    u8 unkd2[46]; ///< 0xD2
     s64 unk100; ///< 0x100
-    u8 unk108[68]; ///< 0x108
+    u8 unk108[64]; ///< 0x108
+    s32 refCount; ///< 0x148
     s32 flags; ///< 0x14C
     u8 unk150[112]; ///< 0x150
     f32 unk1c0; ///< 0x1C0
@@ -96,7 +162,9 @@ struct gfdMemAllocCore_ret_t
     f32 unk1c8; ///< 0x1C8
     s32 unk1cc; ///< 0x1CC
     s32 unk1d0; ///< 0x1D0
-    u8 unk1d4[212]; ///< 0x1D4
+    u8 unk1d4[28]; ///< 0x1D4
+    fldNpcList_t npcList; ///< 0x1F0
+    u8 unk1f8[176]; ///< 0x1F8
     gfdMemAllocCore_ret_t_2A8_t *unk2a8; ///< 0x2A8
     u8 unk2b0[6]; ///< 0x2B0
     u8 unk2b6; ///< 0x2B6
@@ -133,7 +201,13 @@ struct gfdMemAllocCore_ret_t
     s16 unk2f4; ///< 0x2F4
     u8 unk2f6[206]; ///< 0x2F6
     s32 extraFlags; ///< 0x3C4
-    u8 unk3c8[1018]; ///< 0x3C8
+    u8 unk3c8[160]; ///< 0x3C8
+    itfBustupTaskTail bustupTail; ///< 0x468
+    u8 unk470[172]; ///< 0x470
+    itfBustupTaskSlotFlags bustupSlotFlags; ///< 0x51C
+    u8 unk57c[372]; ///< 0x57C
+    evtFileMagic fileMagic; ///< 0x6F0
+    u8 unk6f8[202]; ///< 0x6F8
     u8 unk7c2; ///< 0x7C2
     u8 unk7c3[1]; ///< 0x7C3
     s16 unk7c4; ///< 0x7C4
@@ -167,7 +241,10 @@ struct gfdMemAllocCore_ret_t
     s16 unk7fc; ///< 0x7FC
     s16 unk7fe; ///< 0x7FE
     s16 unk800; ///< 0x800
-    u8 unk802[406]; ///< 0x802
+    u8 unk802[246]; ///< 0x802
+    s64 pResult; ///< 0x8F8
+    s64 packedFlags; ///< 0x900
+    u8 unk908[144]; ///< 0x908
     s32 state; ///< 0x998
     u8 pad_99c[4]; ///< 0x99C
 };
@@ -199,8 +276,11 @@ OFFSET_ASSERT(gfdMemAllocCore_ret_t, unka0, 160);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unka8, 168);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unkb0, 176);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unkb4, 180);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, resIdRef, 202);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, unkd2, 210);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk100, 256);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk108, 264);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, refCount, 328);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, flags, 332);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk150, 336);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk1c0, 448);
@@ -209,6 +289,8 @@ OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk1c8, 456);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk1cc, 460);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk1d0, 464);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk1d4, 468);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, npcList, 496);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk1f8, 504);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk2a8, 680);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk2b0, 688);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk2b6, 694);
@@ -246,6 +328,12 @@ OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk2f4, 756);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk2f6, 758);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, extraFlags, 964);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk3c8, 968);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, bustupTail, 1128);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk470, 1136);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, bustupSlotFlags, 1308);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk57c, 1404);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, fileMagic, 1776);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk6f8, 1784);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk7c2, 1986);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk7c3, 1987);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk7c4, 1988);
@@ -280,6 +368,9 @@ OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk7fc, 2044);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk7fe, 2046);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk800, 2048);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk802, 2050);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, pResult, 2296);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, packedFlags, 2304);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t, unk908, 2312);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t, state, 2456);
 
 /// Size 0x40.
@@ -528,14 +619,14 @@ OFFSET_ASSERT(gfdMemAllocCore_ret_t_88_t_0_t, unk30, 48);
 /// Size 0x40.
 struct gfdMemAllocCore_ret_t_8_t
 {
-    gfdMemAllocCore_ret_t_8_t_0_t *unk0; ///< 0x0
+    gfdMemAllocCore_ret_t_8_t_0_t *pNext; ///< 0x0
     gfdMemAllocCore_ret_t_0_t *pList; ///< 0x8
     u8 unk10[40]; ///< 0x10
     s32 unk38; ///< 0x38
     u8 pad_3c[4]; ///< 0x3C
 };
 SIZE_ASSERT(gfdMemAllocCore_ret_t_8_t, 64);
-OFFSET_ASSERT(gfdMemAllocCore_ret_t_8_t, unk0, 0);
+OFFSET_ASSERT(gfdMemAllocCore_ret_t_8_t, pNext, 0);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t_8_t, pList, 8);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t_8_t, unk10, 16);
 OFFSET_ASSERT(gfdMemAllocCore_ret_t_8_t, unk38, 56);
@@ -598,28 +689,28 @@ s32 appResrcFormatKfEventPath(char *pPath, u16 fieldId, u16 eventId, u16 eventNo
 void fldFbnGetDungeonPartsFileName(char *pFileName, u16 major, u16 minor);
 void fldFdsGetFileName(char *pFileName, u16 major, u16 minor);
 s32 *appResrcExternAnimParse(const void *pData, s32 size);
-s64 *appResrcNpcDataParse(u32 *a1, s32 a1_);
+s64 *appResrcNpcDataParse(u32 *a1, s32 a2);
 s32 *appResrcMotionListParse(const void *pData, s32 size);
 s32 *appResrcMotionListParse2(const void *pData, s32 size);
-void *fldFbnLoadPosData(u32 *a1, s32 a1_);
-s64 *fldFbnLoadEnemySpawn(u32 *a1, s32 a1_);
+void *fldFbnLoadPosData(u32 *a1, s32 a2);
+s64 *fldFbnLoadEnemySpawn(u32 *a1, s32 a2);
 fldMaskData_t *fldFbnGetMaskData(fldFbnMaskHeader *a0, s32 dataSize);
-gfdMemAllocCore_ret_t *fldFbnLoadHitData(u32 *a1, s32 a1_);
-s64 *fldFbnLoadTableA(u32 *a1, s32 a1_);
-s64 *fldFbnLoadTableB(u32 *a1, s32 a1_);
-s64 *fldFbnLoadNaviTable(u32 *a1, s32 a1_);
-s64 *fldFbnLoadTableC(u32 *a1, s32 a1_);
+gfdMemAllocCore_ret_t *fldFbnLoadHitData(u32 *a1, s32 a2);
+s64 *fldFbnLoadTableA(u32 *a1, s32 a2);
+s64 *fldFbnLoadTableB(u32 *a1, s32 a2);
+s64 *fldFbnLoadNaviTable(u32 *a1, s32 a2);
+s64 *fldFbnLoadTableC(u32 *a1, s32 a2);
 gfdMemAllocCore_ret_t *fldFbnGetEnmyPathData(fldFbnFile *a0, s32 a1);
 gfdMemAllocCore_ret_t *fldFbnGetNpcData(fldFbnFile *a0, s32 a1);
 s64 *fldFbnGetStealsObjectData(fldFbnFile *a0, s32 a1);
 s64 *fldFbnGetStealsData(fldFbnFile *a0, s32 a1);
 gfdMemAllocCore_ret_t *fldFbnGetLightPathData(fldFbnFile *a0, s32 a1);
-s64 *fldFbnLoadObjectTable(u32 *a1, s32 a1_);
-s64 *fldFbnLoadLightPath(u32 *a1, s32 a1_);
+s64 *fldFbnLoadObjectTable(u32 *a1, s32 a2);
+s64 *fldFbnLoadLightPath(u32 *a1, s32 a2);
 fldFbnPos *fldFbnGetPosList(u32 *pBuf, s32 size);
 f32 fldFbnGetHitList(u32 *pBuf, s32 size);
-fldMaskData_t *fldFbnCloneData(fldMaskData_t *a1, s32 a1_);
-void fldFbnRemovePickupData(s64 a1, s64 a1_);
+fldMaskData_t *fldFbnCloneData(fldMaskData_t *a1, s32 a2);
+void fldFbnRemovePickupData(s64 a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

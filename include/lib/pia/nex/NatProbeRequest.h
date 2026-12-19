@@ -10,7 +10,7 @@ class NatProbeRequest
 {
 public:
     s64 m_vptr; ///< 0x0
-    u8 m_unk8[128]; ///< 0x8
+    nn::pia::transport::StationLocation m_targetLocation; ///< 0x8
     u16 m_flags; ///< 0x88
     u8 m_unk8a[6]; ///< 0x8A
     s64 m_pLocation; ///< 0x90
@@ -25,7 +25,7 @@ public:
 } } }
 SIZE_ASSERT(nn::pia::nex::NatProbeRequest, 160);
 OFFSET_ASSERT(nn::pia::nex::NatProbeRequest, m_vptr, 0);
-OFFSET_ASSERT(nn::pia::nex::NatProbeRequest, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::nex::NatProbeRequest, m_targetLocation, 8);
 OFFSET_ASSERT(nn::pia::nex::NatProbeRequest, m_flags, 136);
 OFFSET_ASSERT(nn::pia::nex::NatProbeRequest, m_unk8a, 138);
 OFFSET_ASSERT(nn::pia::nex::NatProbeRequest, m_pLocation, 144);

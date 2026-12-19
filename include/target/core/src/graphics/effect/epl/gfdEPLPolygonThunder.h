@@ -83,7 +83,7 @@ OFFSET_ASSERT(gfdEPLPolygonThunder_tag_A0_t, pParams, 0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdEPLPolygonThunderCreate(s64 a1, s64 a1_);
+s64 gfdEPLPolygonThunderCreate(s64 a1, s64 a2);
 gfdEPLPolygonThunder *gfdEPLPolygonThunderAlloc(u32 type, gfdEPLPolygonThunderSetup *a1);
 void gfdEPLPolygonThunderRelease(gfdEPLPolygonThunder *pPolyThunder);
 gfdEPLPolygonThunder *gfdEPLPolygonThunderClone(gfdEPLPolygonThunder *pSrc);

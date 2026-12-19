@@ -51,14 +51,16 @@ OFFSET_ASSERT(gfdEplJobParamEntry, pParamData, 8);
 /// Size 0x20.
 typedef struct gfdEplJobParam_tag
 {
-    u8 unk0[12]; ///< 0x0
+    void *pJob; ///< 0x0
+    f32 scale; ///< 0x8
     u8 isEnabled; ///< 0xC
     u8 unkd[3]; ///< 0xD
     gfdEplJobEntry *pJobEntry; ///< 0x10
     gfdEplJobParamEntry *pParamEntry; ///< 0x18
 } gfdEplJobParam;
 SIZE_ASSERT(gfdEplJobParam, 32);
-OFFSET_ASSERT(gfdEplJobParam, unk0, 0);
+OFFSET_ASSERT(gfdEplJobParam, pJob, 0);
+OFFSET_ASSERT(gfdEplJobParam, scale, 8);
 OFFSET_ASSERT(gfdEplJobParam, isEnabled, 12);
 OFFSET_ASSERT(gfdEplJobParam, unkd, 13);
 OFFSET_ASSERT(gfdEplJobParam, pJobEntry, 16);
@@ -99,7 +101,7 @@ void gfdDevUploadConstantArrays(gfdRenderFrameData *a0, gfdRenderFrameData *a1);
 s64 gfdDeviceRenderDrawGamma(gfdExtensionPair *a0, s64 a1, f32 a2);
 s64 *(*(*gfdCrowdJobSetup(s64 *(*(*result))(gfdEplJobArgs *), s64 *(*a1)(gfdEplJobArgs *))))(gfdEplJobArgs *);
 s64 *gfdCrowdJobUpdate(gfdEplJobArgs *a0);
-s64 gfdFloatDiffToInt(f32 *a1, f32 *a1_);
+s64 gfdFloatDiffToInt(f32 *a1, f32 *a2);
 #ifdef __cplusplus
 }
 #endif

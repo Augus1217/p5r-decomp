@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "lib/needle/needle/Scanner.h"
+#include "lib/needle/needle_1004ef0.h"
 
 namespace hh { namespace needle { 
 /// Size 0x68.
@@ -41,7 +42,9 @@ typedef struct needleElementScanAttr_tag
 {
     s64 pObject; ///< 0x0
     s64 pScanner; ///< 0x8
-    u8 unk10[72]; ///< 0x10
+    u8 unk10[8]; ///< 0x10
+    gameScanner scanner; ///< 0x18
+    u8 unk30[40]; ///< 0x30
     s32 state; ///< 0x58
     u8 unk5c[4]; ///< 0x5C
 } needleElementScanAttr;
@@ -49,6 +52,8 @@ SIZE_ASSERT(needleElementScanAttr, 96);
 OFFSET_ASSERT(needleElementScanAttr, pObject, 0);
 OFFSET_ASSERT(needleElementScanAttr, pScanner, 8);
 OFFSET_ASSERT(needleElementScanAttr, unk10, 16);
+OFFSET_ASSERT(needleElementScanAttr, scanner, 24);
+OFFSET_ASSERT(needleElementScanAttr, unk30, 48);
 OFFSET_ASSERT(needleElementScanAttr, state, 88);
 OFFSET_ASSERT(needleElementScanAttr, unk5c, 92);
 
@@ -66,7 +71,9 @@ OFFSET_ASSERT(needleLookupArgs, pContext, 96);
 typedef struct needleScanner_tag
 {
     s64 vtable; ///< 0x0
-    u8 unk8[32]; ///< 0x8
+    gameScanner scanner; ///< 0x8
+    s32 scanFlags; ///< 0x20
+    u8 unk24[4]; ///< 0x24
     s64 pParseNode; ///< 0x28
     s64 rootStack; ///< 0x30
     s64 pRootNext; ///< 0x38
@@ -110,7 +117,9 @@ typedef struct needleScanner_tag
 } needleScanner;
 SIZE_ASSERT(needleScanner, 640);
 OFFSET_ASSERT(needleScanner, vtable, 0);
-OFFSET_ASSERT(needleScanner, unk8, 8);
+OFFSET_ASSERT(needleScanner, scanner, 8);
+OFFSET_ASSERT(needleScanner, scanFlags, 32);
+OFFSET_ASSERT(needleScanner, unk24, 36);
 OFFSET_ASSERT(needleScanner, pParseNode, 40);
 OFFSET_ASSERT(needleScanner, rootStack, 48);
 OFFSET_ASSERT(needleScanner, pRootNext, 56);
@@ -168,7 +177,7 @@ typedef struct needleXmlTagMatch_tag
 SIZE_ASSERT(needleXmlTagMatch, 8);
 OFFSET_ASSERT(needleXmlTagMatch, pVtbl, 0);
 
-namespace hh { namespace needle { char *ScanAttrib(needleScanner *pScanner, char const*pText, int flags); } }
-namespace hh { namespace needle { s64 LookupScannerValue(needleLookupArgs *a0, long a1, long a2); } }
-namespace hh { namespace needle { u64 *FindOrCreateScannerNode(hh::needle::Attribute *a0, long a1); } }
+namespace hh { namespace needle { char *ScanAttrib(needleScanner *pScanner, char const*pText, s32 flags); } }
+namespace hh { namespace needle { s64 LookupScannerValue(needleLookupArgs *a0, s64 a1, s64 a2); } }
+namespace hh { namespace needle { u64 *FindOrCreateScannerNode(hh::needle::Attribute *a0, s64 a1); } }
 namespace hh { namespace needle { u8 *ParseDirective(needleElementScanAttr *a0, char *a1); } }

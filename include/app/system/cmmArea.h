@@ -44,7 +44,7 @@ OFFSET_ASSERT(itfCharPickDrawParam, sizeLevel, 56);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 itfMesManagerIsReady(void);
+s32 itfMesManagerIsReady(void);
 void cmmAreaNameDispStart(s64 a0, s32 a1);
 s64 itfCharPickTaskUpdate(gfdTask *a1);
 s64 cmmAreaNameDispEnd(gfdTask *a0);

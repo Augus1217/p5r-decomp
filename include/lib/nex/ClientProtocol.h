@@ -31,9 +31,9 @@ public:
     s64 IsAKindOf(char const*a0) const;
     s64 EnforceDeclareSysComponentMacro();
     s64 GetProtocolType() const;
-    ClientProtocol(unsigned int a0);
+    ClientProtocol(u32 a0);
     s64 SendOverLocalLoopback(nn::nex::ProtocolCallContext *a0, nn::nex::Message *a1);
-    s64 SendRMCMessage(nn::nex::ProtocolCallContext *a0, nn::nex::Message *a1);
+    s32 SendRMCMessage(nn::nex::ProtocolCallContext *a0, nn::nex::Message *a1);
     s64 ProcessResponse(nn::nex::Message *a0, nn::nex::EndPoint *a1);
     s64 SetDefaultCredentials(nn::nex::Credentials *a0);
     ~ClientProtocol();

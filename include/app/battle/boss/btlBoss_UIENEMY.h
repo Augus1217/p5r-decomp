@@ -101,7 +101,7 @@ public:
     virtual s64 Summon(btl::Package *a0, btlEncountSetup *a1);
     virtual s64 OnUpdateNoop();
     virtual s64 GetResultNone();
-    virtual void PlayEventScene(btlPackageEventView *a0, int a1);
+    virtual void PlayEventScene(btlPackageEventView *a0, s32 a1);
     virtual s64 GetCollisionType(s64 a0, s64 a1, s64 a2);
     virtual s64 ReturnZero();
     virtual s64 ReturnZeroB();

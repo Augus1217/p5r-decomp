@@ -39,7 +39,7 @@ typedef struct fldHudDrawWork_tag
     s16 mode; ///< 0x2C
     s16 frameIdx; ///< 0x2E
     s16 targetIdx; ///< 0x30
-    u8 unk32[18]; ///< 0x32
+    s16 animIds[9]; ///< 0x32
     f32 alpha; ///< 0x44
     s16 active; ///< 0x48
     u8 unk4a[2]; ///< 0x4A
@@ -58,7 +58,7 @@ OFFSET_ASSERT(fldHudDrawWork, progress, 40);
 OFFSET_ASSERT(fldHudDrawWork, mode, 44);
 OFFSET_ASSERT(fldHudDrawWork, frameIdx, 46);
 OFFSET_ASSERT(fldHudDrawWork, targetIdx, 48);
-OFFSET_ASSERT(fldHudDrawWork, unk32, 50);
+OFFSET_ASSERT(fldHudDrawWork, animIds, 50);
 OFFSET_ASSERT(fldHudDrawWork, alpha, 68);
 OFFSET_ASSERT(fldHudDrawWork, active, 72);
 OFFSET_ASSERT(fldHudDrawWork, unk4a, 74);
@@ -73,7 +73,7 @@ extern "C" {
 char *cmmMemoryGameStart(cmmMemoryGameParam *a0);
 s64 cmmMemoryGameEventUpdate(gfdTask *a0, f32 a1);
 s64 cmmMemoryGameEventEnd(gfdTask *a0);
-s64 cmmMemoryGameGetState(void);
+s32 cmmMemoryGameGetState(void);
 void fldDrawHudOverlay(s64 a0, fldHudDrawWork *a1);
 long double cmmMemoryKeyframeEvaluate(char *a0, s64 a1, u16 a2, f32 a3);
 s64 fldBattingTaskUpdate(s64 a0, f32 a1);

@@ -107,14 +107,16 @@ typedef struct fldSlideObj_tag
     u8 unk18[88]; ///< 0x18
     s64 pMesh; ///< 0x70
     s64 pChildNode; ///< 0x78
-    u8 unk80[32]; ///< 0x80
+    s32 flags; ///< 0x80
+    u8 unk84[28]; ///< 0x84
     s64 pMeshObj; ///< 0xA0
     s64 pNode; ///< 0xA8
     f32 elapsed; ///< 0xB0
     u8 unkb4[4]; ///< 0xB4
     f32 baseTime; ///< 0xB8
     f32 alpha; ///< 0xBC
-    u8 unkc0[10]; ///< 0xC0
+    u8 unkc0[8]; ///< 0xC0
+    s16 ctrlFlags; ///< 0xC8
     s16 state; ///< 0xCA
     s16 frameCount; ///< 0xCC
     u8 pad_ce[2]; ///< 0xCE
@@ -127,7 +129,8 @@ OFFSET_ASSERT(fldSlideObj, pCamera, 16);
 OFFSET_ASSERT(fldSlideObj, unk18, 24);
 OFFSET_ASSERT(fldSlideObj, pMesh, 112);
 OFFSET_ASSERT(fldSlideObj, pChildNode, 120);
-OFFSET_ASSERT(fldSlideObj, unk80, 128);
+OFFSET_ASSERT(fldSlideObj, flags, 128);
+OFFSET_ASSERT(fldSlideObj, unk84, 132);
 OFFSET_ASSERT(fldSlideObj, pMeshObj, 160);
 OFFSET_ASSERT(fldSlideObj, pNode, 168);
 OFFSET_ASSERT(fldSlideObj, elapsed, 176);
@@ -135,6 +138,7 @@ OFFSET_ASSERT(fldSlideObj, unkb4, 180);
 OFFSET_ASSERT(fldSlideObj, baseTime, 184);
 OFFSET_ASSERT(fldSlideObj, alpha, 188);
 OFFSET_ASSERT(fldSlideObj, unkc0, 192);
+OFFSET_ASSERT(fldSlideObj, ctrlFlags, 200);
 OFFSET_ASSERT(fldSlideObj, state, 202);
 OFFSET_ASSERT(fldSlideObj, frameCount, 204);
 
@@ -147,10 +151,12 @@ typedef struct fldSlideRes_tag
     u8 unk18[88]; ///< 0x18
     s64 pMesh; ///< 0x70
     s64 pNode; ///< 0x78
-    u8 unk80[32]; ///< 0x80
+    s32 flags; ///< 0x80
+    u8 unk84[28]; ///< 0x84
     s64 pMeshObj; ///< 0xA0
     s64 pNodeChild; ///< 0xA8
-    u8 unkb0[26]; ///< 0xB0
+    u8 unkb0[24]; ///< 0xB0
+    s16 ctrlFlags; ///< 0xC8
     u8 pad_ca[6]; ///< 0xCA
 } fldSlideRes;
 SIZE_ASSERT(fldSlideRes, 208);
@@ -160,10 +166,12 @@ OFFSET_ASSERT(fldSlideRes, pName, 16);
 OFFSET_ASSERT(fldSlideRes, unk18, 24);
 OFFSET_ASSERT(fldSlideRes, pMesh, 112);
 OFFSET_ASSERT(fldSlideRes, pNode, 120);
-OFFSET_ASSERT(fldSlideRes, unk80, 128);
+OFFSET_ASSERT(fldSlideRes, flags, 128);
+OFFSET_ASSERT(fldSlideRes, unk84, 132);
 OFFSET_ASSERT(fldSlideRes, pMeshObj, 160);
 OFFSET_ASSERT(fldSlideRes, pNodeChild, 168);
 OFFSET_ASSERT(fldSlideRes, unkb0, 176);
+OFFSET_ASSERT(fldSlideRes, ctrlFlags, 200);
 
 #ifdef __cplusplus
 extern "C" {

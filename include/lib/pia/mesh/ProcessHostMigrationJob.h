@@ -37,11 +37,11 @@ public:
     u8 m_unkc3[5]; ///< 0xD3
 
     ~ProcessHostMigrationJob();
-    s64 Startup(bool a0, unsigned char a1);
-    void DisconnectStation(unsigned int a0);
+    s32 Startup(bool a0, u8 a1);
+    void DisconnectStation(u32 a0);
     s64 NotifyOldHost();
-    s64 SetOldHostStation(unsigned char a0, unsigned long a1);
-    s64 UpdateStationStatus();
+    s64 SetOldHostStation(u8 a0, u64 a1);
+    s32 UpdateStationStatus();
     static void DoNothing();
     static s64 GetResultOk();
 };

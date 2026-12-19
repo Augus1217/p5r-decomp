@@ -2,9 +2,11 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAction_types.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlNodeList.h"
 #include "app/battle/gui/btlGuiSystem.h"
+#include "app/utility/utlListCtrl.h"
 
 namespace btl { 
 /// Size 0x258.
@@ -131,7 +133,7 @@ public:
     u8 unk1d4[132]; ///< 0x1D4
 
     virtual ~guiOrder();
-    virtual void Update(btl::Package *a0, float a1);
+    virtual void Update(btl::Package *a0, f32 a1);
     guiOrder(gfw::SmartPointer<btl::Action> a0, gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a1);
     void CalcRandItem();
     u32 GetLabel(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1);
@@ -479,7 +481,7 @@ typedef struct btlGuiOrder_tag
     s32 inputBindId; ///< 0x48
     u8 unk4c[4]; ///< 0x4C
     s32 state; ///< 0x50
-    u8 unk54[60]; ///< 0x54
+    utlListCtrlWork_s listCtrl; ///< 0x54
     s32 index; ///< 0x90
     u8 isReady; ///< 0x94
     u8 unk95[11]; ///< 0x95
@@ -496,7 +498,8 @@ typedef struct btlGuiOrder_tag
     s64 pHandler; ///< 0x110
     u8 unk118[24]; ///< 0x118
     s64 pCondition; ///< 0x130
-    u8 unk138[16]; ///< 0x138
+    gfw::SmartPointer_btl::GuiTalk_ spTalk; ///< 0x138
+    u8 unk140[8]; ///< 0x140
     s64 pActionHead; ///< 0x148
     s64 pCutscene; ///< 0x150
     u8 unk158[8]; ///< 0x158
@@ -530,7 +533,7 @@ OFFSET_ASSERT(btlGuiOrder, unk40, 64);
 OFFSET_ASSERT(btlGuiOrder, inputBindId, 72);
 OFFSET_ASSERT(btlGuiOrder, unk4c, 76);
 OFFSET_ASSERT(btlGuiOrder, state, 80);
-OFFSET_ASSERT(btlGuiOrder, unk54, 84);
+OFFSET_ASSERT(btlGuiOrder, listCtrl, 84);
 OFFSET_ASSERT(btlGuiOrder, index, 144);
 OFFSET_ASSERT(btlGuiOrder, isReady, 148);
 OFFSET_ASSERT(btlGuiOrder, unk95, 149);
@@ -547,7 +550,8 @@ OFFSET_ASSERT(btlGuiOrder, unkd8, 216);
 OFFSET_ASSERT(btlGuiOrder, pHandler, 272);
 OFFSET_ASSERT(btlGuiOrder, unk118, 280);
 OFFSET_ASSERT(btlGuiOrder, pCondition, 304);
-OFFSET_ASSERT(btlGuiOrder, unk138, 312);
+OFFSET_ASSERT(btlGuiOrder, spTalk, 312);
+OFFSET_ASSERT(btlGuiOrder, unk140, 320);
 OFFSET_ASSERT(btlGuiOrder, pActionHead, 328);
 OFFSET_ASSERT(btlGuiOrder, pCutscene, 336);
 OFFSET_ASSERT(btlGuiOrder, unk158, 344);

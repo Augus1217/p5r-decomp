@@ -13,7 +13,7 @@ public:
     s64 quit(bool a0);
     s64 waitDone();
     s64 quitAndDestroySingleThread(bool a0);
-    s64 setPriority(int a0);
-    s64 calc_(long a0);
+    s64 setPriority(s32 a0);
+    s64 calc_(s64 a0);
 };
 }

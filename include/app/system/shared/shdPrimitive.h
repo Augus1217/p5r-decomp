@@ -132,22 +132,22 @@ extern "C" {
 #endif
 u32 shdPrimCurrentRenderPrio(void);
 void shdRenderState2DPresetPrio(u32 prio);
-s64 shdPrimRectangle2D(u32 a1, u32 *a1_, gfdRect *a3, char a4, f32 a5);
+s64 shdPrimRectangle2D(u32 a1, u32 *a2, gfdRect *a3, char a4, f32 a5);
 s64 shdPrimRectangle2DCurrentPrio(u32 *color, gfdRect *a1, u64 a2, long double a3);
 void shdPrimRectangle2DOT(gfdRGBA *pRGBA, gfdRect *pRect, f32 z, char state_on, shdOt_t *pOt);
 void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *a1);
 void shdPrimSprite2D_native(u32 prio, gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on);
 void shdPrimSprite2D(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on);
-s64 shdIm2DRenderPrimitive_native(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6);
+s64 shdIm2DRenderPrimitive_native(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 void shdIm2DRenderPrimitive(u8 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, gfdTexture *pTexture);
-s64 shdIm2DRenderPrimitiveOT(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6);
+s64 shdIm2DRenderPrimitiveOT(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 void shdIm2DRenderPrimitiveOT_func(s64 a0, shdPrimitiveOtDrawData *a1);
-s64 j_gfdIm2DRenderPrimitiveG4(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
+s64 j_gfdIm2DRenderPrimitiveG4(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 void shdIm2DRenderPrimitiveG4(u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, u32 flags);
 void shdIm2DRenderPrimitiveG4OT_func(s64 a0, shdPrimitiveG4DrawData *a1);
-s64 shdIm2DRenderIndexedPrimitive_native(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9);
+s64 shdIm2DRenderIndexedPrimitive_native(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9);
 void shdIm2DRenderIndexedPrimitive(u8 primType, gfdIm2DVertex *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u32 flags, gfdTexture *pTexture);
-s64 shdIm2DRenderIndexedPrimitiveOT(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
+s64 shdIm2DRenderIndexedPrimitiveOT(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
 void shdIm2DRenderIndexedPrimitiveG4OT(u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u32 flags, shdOt_t *pOt);
 void shdIm2DRenderIndexedPrimitiveOT_func(s64 a0, shdPrimitiveIndexedOtDrawData *a1);
 void shdIm2DRenderIndexedPrimitiveG4_native(u32 prio, u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u32 flags);

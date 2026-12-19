@@ -35,7 +35,8 @@ OFFSET_ASSERT(fldMenuCallbackSet, retain, 64);
 /// Size 0x20.
 typedef struct utlCallRecord_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u8 pFunc; ///< 0x0
+    u8 unk1[3]; ///< 0x1
     f32 minTime; ///< 0x4
     s64 uvOffset; ///< 0x8
     s64 callback; ///< 0x10
@@ -44,7 +45,8 @@ typedef struct utlCallRecord_tag
     f32 maxTime; ///< 0x1C
 } utlCallRecord;
 SIZE_ASSERT(utlCallRecord, 32);
-OFFSET_ASSERT(utlCallRecord, unk0, 0);
+OFFSET_ASSERT(utlCallRecord, pFunc, 0);
+OFFSET_ASSERT(utlCallRecord, unk1, 1);
 OFFSET_ASSERT(utlCallRecord, minTime, 4);
 OFFSET_ASSERT(utlCallRecord, uvOffset, 8);
 OFFSET_ASSERT(utlCallRecord, callback, 16);
@@ -129,9 +131,9 @@ extern "C" {
 void utlCallbackSetInit(fldMenuCallbackSet *a0, s64 a1, fldMenuCallbackSet *a2, char a3);
 bool utlCallbackSetDrain(fldMenuCallbackSet *a0, s64 a1);
 void utlCallbackSetDestroy(fldMenuCallbackSet *a0, s64 a1);
-void utlCallbackSetRun(fldMenuCallbackSet *a0, s64 a1);
+void utlCallbackSetRun(fldMenuCallbackSet *a0, void *a1, utlCallRecord *a2);
 s64 utlCallbackSetAssign(fldMenuCallbackSet *a0, void *a1, utlCallRecord *a2);
-void utlCallbackSetCopyTo(fldMenuCallbackSet *a1, utlCallbackSlot *a1_);
+void utlCallbackSetCopyTo(fldMenuCallbackSet *a1, utlCallbackSlot *a2);
 void utlMenuCallbackClear(fldMenuCallbackSet *a0);
 void utlCallbackSetCopy(utlCallbackSlot *a0, fldMenuCallbackSet *a1);
 void utlTaskResultInitContinue(utlTaskResult *a1);

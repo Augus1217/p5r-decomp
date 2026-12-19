@@ -249,6 +249,6 @@ namespace nn { namespace gfx { namespace ViewSwizzle { u32 *SetDefault(); } } }
 namespace nn { namespace gfx { namespace CopyRegion { s64 SetDefault(); } } }
 namespace nn { namespace gfx { namespace CopyInfo { s64 SetDefault(); } } }
 namespace nn { namespace gfx { namespace detail { void ReferVersionSymbol(); } } }
-namespace nn { namespace gfx { namespace detail { s64 CalculateRowSize(unsigned int a0, nn::gfx::ChannelFormat a1); } } }
-namespace nn { namespace gfx { namespace detail { s64 GetImageDimension(nn::gfx::ImageStorageDimension a0, bool a1, bool a2); } } }
-namespace nn { namespace gfx { namespace detail { s64 CalculateMemoryAlignment(nn::gfx::detail::DeviceImpl<> *a1, void const*a1_); } } }
+namespace nn { namespace gfx { namespace detail { s64 CalculateRowSize(u32 a0, nn::gfx::ChannelFormat a1); } } }
+namespace nn { namespace gfx { namespace detail { s32 GetImageDimension(nn::gfx::ImageStorageDimension a0, bool a1, bool a2); } } }
+namespace nn { namespace gfx { namespace detail { s64 CalculateMemoryAlignment(nn::gfx::detail::DeviceImpl<> *a1, void const*a2); } } }

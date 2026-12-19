@@ -32,7 +32,7 @@ class InstanceTable
 {
 public:
     // layout unknown: no IDB struct
-    s64 AddInstance(nn::nex::InstanceControl *a0, unsigned int a1, unsigned int a2);
+    s32 AddInstance(nn::nex::InstanceControl *a0, u32 a1, u32 a2);
     ~InstanceTable();
 };
 } }

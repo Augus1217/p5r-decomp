@@ -27,7 +27,7 @@ void appSaveDataRainDelete(nxSavedata *a0);
 #else
 void appSaveDataRainDelete(void *a0);
 #endif
-s64 appSaveDataCallMember(s64 a1, char **a1_, s64 a3);
+s64 appSaveDataCallMember(s64 a1, char **a2, s64 a3);
 utlTaskResult appSaveDataTaskResult(s64 a0, u32 *a1);
 #ifdef __cplusplus
 void appSaveDataHeaderDestroy(nxSavedata *a0);
@@ -51,9 +51,9 @@ void appSaveDataHeaderReadRun(nxSavedata *a0);
 void appSaveDataHeaderReadRun(void *a0);
 #endif
 #ifdef __cplusplus
-s64 appSaveDataTaskIsDone(nxSavedata *a0);
+s32 appSaveDataTaskIsDone(nxSavedata *a0);
 #else
-s64 appSaveDataTaskIsDone(void *a0);
+s32 appSaveDataTaskIsDone(void *a0);
 #endif
 #ifdef __cplusplus
 s64 appSaveDataReadRoyalDataBegin(nxSavedata *a0);
@@ -66,7 +66,7 @@ void appSaveDataHeaderReadInit(nxSavedata *a0, s64 a1, s32 a3, s64 a4, char *thr
 void appSaveDataHeaderReadInit(void *a0, s64 a1, s32 a3, s64 a4, char *threadName);
 #endif
 void appSaveDataTaskDestroy(s64 a1);
-s64 appSaveDataMsgDispatch(s64 a1, char **a1_, s64 a3);
+s64 appSaveDataMsgDispatch(s64 a1, char **a2, s64 a3);
 sub_FB7E00_ret_t *appAllocZeroed(s64 a1);
 void appFreeIfSet(void *a1);
 s64 appVerifyResultInit(s64 result);

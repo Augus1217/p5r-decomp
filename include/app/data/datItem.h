@@ -56,12 +56,12 @@ u8 datItemGetMaterialBagNumber(u16 id);
 u8 datItemGetSkillcardBagNumber(u16 id);
 u8 datItemGetCostumeBagNumber(u16 id);
 u8 datItemGetGunBagNumber(u16 id);
-s64 datSetItemTableValue(s64 a1, s64 a1_, s64 a3);
+s64 datSetItemTableValue(s64 a1, s64 a2, s64 a3);
 datItemBag *datItemSetWeaponBagNumber(u16 id, u8 num, u8 max);
 datItemBag *datItemSetArmorBagNumber(u16 id, u8 num, u8 max);
 datItemBag *datItemSetAccessoryBagNumber(u16 id, u8 num, u8 max);
 datItemBag *datItemSetConsumableBagNumber(u16 id, u8 num, u8 max);
-s64 datItemSetEventBagNumber(s64 a1, s64 a1_, s64 a3);
+s64 datItemSetEventBagNumber(s64 a1, s64 a2, s64 a3);
 datItemBag *datItemSetMaterialBagNumber(u16 id, u8 num, u8 max);
 datItemBag *datItemSetSkillcardBagNumber(u16 id, u8 num, u8 max);
 datItemBag *datItemSetCostumeBagNumber(u16 id, u8 num, u8 max);
@@ -72,7 +72,7 @@ u8 datItemGetFlag(u16 id);
 void datItemGetIDList(u16 *ids, u16 *count);
 void datItemClearFlag(u16 id);
 datItemBag *datItemRemoveID(u16 id);
-s64 datItemMakeID(s64 a1, s64 a1_);
+s32 datItemMakeID(s64 a1, s64 a2);
 s64 datItemCallTypeFunc(u16 type);
 u16 datItemGetCategoryFromID(u16 id);
 u16 datItemGetIndexFromID(u16 id);
@@ -144,24 +144,24 @@ s64 datItemCallParamFuncA(s64 a1);
 s64 datItemArmorGetResistExt(s64 a1);
 s64 datItemCallParamFuncB(s64 a1);
 s64 datItemArmorGetEvade(s64 a1);
-s64 datEquipItemGetBonus(s64 a1);
+s32 datEquipItemGetBonus(s64 a1);
 #ifdef __cplusplus
-s64 datItemGetWeaponParam(datItemParamRef *a1, s64 a1_);
+s64 datItemGetWeaponParam(datItemParamRef *a1, s64 a2);
 #else
-s64 datItemGetWeaponParam(void *a1, s64 a1_);
+s64 datItemGetWeaponParam(void *a1, s64 a2);
 #endif
 #ifdef __cplusplus
-s64 datItemGetArmorParam(datItemParamRef *a1, s64 a1_);
+s64 datItemGetArmorParam(datItemParamRef *a1, s64 a2);
 #else
-s64 datItemGetArmorParam(void *a1, s64 a1_);
+s64 datItemGetArmorParam(void *a1, s64 a2);
 #endif
 #ifdef __cplusplus
-s64 datItemGetAccessoryParam(datItemParamRef *a1, s64 a1_);
+s64 datItemGetAccessoryParam(datItemParamRef *a1, s64 a2);
 #else
-s64 datItemGetAccessoryParam(void *a1, s64 a1_);
+s64 datItemGetAccessoryParam(void *a1, s64 a2);
 #endif
-s64 datItemGunGetParam(s64 a1, s64 a1_);
-s64 datItemGunGetSkill(s64 a1, s64 a1_);
+s64 datItemGunGetParam(s64 a1, s64 a2);
+s32 datItemGunGetSkill(s64 a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

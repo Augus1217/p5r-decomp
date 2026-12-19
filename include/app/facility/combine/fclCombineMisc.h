@@ -103,11 +103,15 @@ OFFSET_ASSERT(fclCmbMiscIdSource, pIdTable, 8);
 /// Size 0x68.
 typedef struct fclCmbMiscPersonaSlot_tag
 {
-    u8 unk0[100]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    datPersonaWork personaWork; ///< 0x4
+    u8 unk34[48]; ///< 0x34
     s32 slotIdx; ///< 0x64
 } fclCmbMiscPersonaSlot;
 SIZE_ASSERT(fclCmbMiscPersonaSlot, 104);
 OFFSET_ASSERT(fclCmbMiscPersonaSlot, unk0, 0);
+OFFSET_ASSERT(fclCmbMiscPersonaSlot, personaWork, 4);
+OFFSET_ASSERT(fclCmbMiscPersonaSlot, unk34, 52);
 OFFSET_ASSERT(fclCmbMiscPersonaSlot, slotIdx, 100);
 
 /// Size 0x4.
@@ -188,7 +192,7 @@ struct fclHighSpread_s
     s32 flags; ///< 0x0
     u8 unk4[4]; ///< 0x4
     s64 pData; ///< 0x8
-    u8 unk10[96]; ///< 0x10
+    s64 pEntries[12]; ///< 0x10
     s32 activeMask; ///< 0x70
     s32 usedSize; ///< 0x74
     s32 entryNum; ///< 0x78
@@ -198,7 +202,7 @@ SIZE_ASSERT(fclHighSpread_s, 128);
 OFFSET_ASSERT(fclHighSpread_s, flags, 0);
 OFFSET_ASSERT(fclHighSpread_s, unk4, 4);
 OFFSET_ASSERT(fclHighSpread_s, pData, 8);
-OFFSET_ASSERT(fclHighSpread_s, unk10, 16);
+OFFSET_ASSERT(fclHighSpread_s, pEntries, 16);
 OFFSET_ASSERT(fclHighSpread_s, activeMask, 112);
 OFFSET_ASSERT(fclHighSpread_s, usedSize, 116);
 OFFSET_ASSERT(fclHighSpread_s, entryNum, 120);
@@ -253,68 +257,68 @@ datPersonaTable *fclCmbMisc_GetFormat(s16 id);
 s32 fclCmbMisc_GetHighSpread(fclHighSpread_s *pHighSpread, s32 type, s32 index, fclCmbPersonaRefTable *a3);
 s32 fclCmbMisc_ChkCombineLift(u16 PersonaID);
 void fclCmbMiscSetHighSpreadArg(fclCmbHighSpreadList *a0, s64 a1);
-s64 cmmCreate(s64 a1, s64 a1_);
-s64 fclCmbMiscGetBonusExp(void);
-s64 fclCmbMiscGetCombineExp(s32 a1, u32 a1_, u32 *a3);
-s64 fclCmbMiscGetExpRate(s64 a1, s64 a1_);
-s64 fclCmbMiscGetResultRate(s64 a1, s64 a1_);
-s64 fclCmbMiscEmptyCheck(void);
-s64 fclCmbMiscEmptyUpdate(void);
+s32 cmmCreate(s64 a1, s64 a2);
+s32 fclCmbMiscGetBonusExp(void);
+s32 fclCmbMiscGetCombineExp(s32 a1, u32 a2, u32 *a3);
+s32 fclCmbMiscGetExpRate(s64 a1, s64 a2);
+s32 fclCmbMiscGetResultRate(s64 a1, s64 a2);
+s32 fclCmbMiscEmptyCheck(void);
+s32 fclCmbMiscEmptyUpdate(void);
 s32 fclCmbMisc_GetPersonaWork(void *pStock);
-s64 fclCmbMiscGetRaceLevelValue(s64 a1);
-s64 fclCmbMiscSearchUpperRacePersona(s64 a1, s64 a1_, s64 a3);
-s64 fclCmbMiscSearchLowerRacePersona(s64 a1, s64 a1_, s64 a3);
+s32 fclCmbMiscGetRaceLevelValue(s64 a1);
+s32 fclCmbMiscSearchUpperRacePersona(s64 a1, s64 a2, s64 a3);
+s32 fclCmbMiscSearchLowerRacePersona(s64 a1, s64 a2, s64 a3);
 u8 fclCmbMisc_SpreadCombine(datPersonaWork *pPersonaWork, s32 type, void **pWork);
-s64 fclCmbMiscGetTableNum(s64 a1);
-s64 fclCmbMisc_NormalSpreadCombine(datPersonaWork *a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5);
+s32 fclCmbMiscGetTableNum(s64 a1);
+s32 fclCmbMisc_NormalSpreadCombine(datPersonaWork *a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5);
 u8 fclCmbMisc_SPSpreadCombine(datPersonaWork *pPersonaWork, s32 type, u16 *pPersonaID, s32 num);
 s64 fclCmbMiscGetSkillLimit(s64 a1);
 ilist_s *fclCmbMisc_SkillSuccessionList(datPersonaWork *pPersonaWork, void **pWork, s32 num, s32 *pSCNum);
 s64 fclCmbMiscFreeSkillList(ilist_s *a0);
 s64 fclCmbMisc_SkillSuccession(datPersonaWork *pPersonaWork, void **pWork, s32 num);
-s64 fclCmbMiscAddSkillSuccession(ilist_s *a0, u64 a1, u64 a2);
+s32 fclCmbMiscAddSkillSuccession(ilist_s *a0, u64 a1, u64 a2);
 s64 fclCmbMiscFreeSkillSuccessionList(ilist_s *a0);
 s32 fclCmbMisc_FixSpreadCombine(fclPersonaWork_s *pfclWork, s32 Type, void **pWork);
-s64 fclCmbMiscEmptyEnd(void);
-s64 fclCmbMiscCheckAccident(s64 a1);
-s64 fclCmbMiscCheckLiftFlag(s64 a1, s64 a1_);
-s64 fclCmbMiscSetAccidentPersona(fclCmbMiscPersonaSlot *a0, fclCmbMiscPersonaSlot *a1);
-s64 fclCmbMiscListAccidentPersona(s64 a1, s64 a1_, s64 a3, s64 a4);
+s32 fclCmbMiscEmptyEnd(void);
+s32 fclCmbMiscCheckAccident(s64 a1);
+s32 fclCmbMiscCheckLiftFlag(s64 a1, s64 a2);
+s32 fclCmbMiscSetAccidentPersona(fclCmbMiscPersonaSlot *a0, fclCmbMiscPersonaSlot *a1);
+s32 fclCmbMiscListAccidentPersona(s64 a1, s64 a2, s64 a3, s64 a4);
 s32 fclCmdMisc_SetSpreadCombine_Accident(fclPersonaWork_s *pDstWork, fclPersonaWork_s *pSrcWork);
-s64 fclCmbMiscChkPersonaRate(u64 a0, datPersonaWork *a1, u64 a2, u64 a3);
-s64 fclCmbMiscCheckPersonaFlagTop(datPersonaWork *a0);
+s32 fclCmbMiscChkPersonaRate(u64 a0, datPersonaWork *a1, u64 a2, u64 a3);
+s32 fclCmbMiscCheckPersonaFlagTop(datPersonaWork *a0);
 s64 fclCmbMisc_GetFormat_0(s64 a1);
 bool fclCmbMiscChkSpreadRate(u8 *flags, s16 count);
 bool fclCmbMiscChkTargetRate(u8 *flags);
-s64 fclCmbMiscSetSamePersonaCombine(fclCmbMiscPersonaSlot *a0, fclCmbMiscPersonaSlot *a1);
+s32 fclCmbMiscSetSamePersonaCombine(fclCmbMiscPersonaSlot *a0, fclCmbMiscPersonaSlot *a1);
 fclCmbMiscRate *fclCmbMiscGetRateTable(void);
 void fclCmbMiscAddGrowthParams(void *a0, s16 a1);
-bool fclCombineCmbBonusUpdate(datPersonaWork *a1, u16 *a1_);
-s64 fclCmbMiscSlotIsEmpty(s64 a1, s64 a1_);
-s64 fclCmbMiscGetSpreadRate(void);
-s64 fclCmbMiscLowSpreadUpdate(gfdTask *a0, u64 a1);
-s64 fclCmbMiscLowSpreadCheck(gfdTask *a0, u64 a1);
-s64 fclCmbMiscStartResultMessage(s64 a1, s64 a1_);
+bool fclCombineCmbBonusUpdate(datPersonaWork *a1, u16 *a2);
+s32 fclCmbMiscSlotIsEmpty(s64 a1, s64 a2);
+s32 fclCmbMiscGetSpreadRate(void);
+s32 fclCmbMiscLowSpreadUpdate(gfdTask *a0, u64 a1);
+s32 fclCmbMiscLowSpreadCheck(gfdTask *a0, u64 a1);
+s32 fclCmbMiscStartResultMessage(s64 a1, s64 a2);
 s64 fclCmbMiscAccidentUpdate(s64 a1);
 s64 fclCmbMiscEndTask(s64 a1);
 s64 j_IsFadeEnd(void);
-s64 fclCmbMiscSetSpecialCombine(fclCmbMiscPersonaSlot *a0, u16 *a1, fclCmbMiscPersonaSlot *a2, void *a3, s16 a4);
-s64 fclCmbMiscListSpreadPersona(s64 a1, s64 a1_, s64 a3, s64 a4);
+s32 fclCmbMiscSetSpecialCombine(fclCmbMiscPersonaSlot *a0, u16 *a1, fclCmbMiscPersonaSlot *a2, void *a3, s16 a4);
+s32 fclCmbMiscListSpreadPersona(s64 a1, s64 a2, s64 a3, s64 a4);
 void fclCmbMiscSetCount(fclCmbMiscPersonaSlot *a0, s16 a1);
 void fclCmbMiscAddEntry(fclCmbMiscEntryList *a0, s32 a1, s16 a2);
 s64 fclCmbMiscSkillPick(datPersonaWork *a0, u64 a1, u64 a2, u64 a3);
 s64 fclCmbMiscSkillPickByRule(datPersonaWork *a0, u64 a1, u64 a2, u64 a3);
-s64 fclCmbMiscGetPersonaFlagState(s64 a1, s64 a1_);
+s32 fclCmbMiscGetPersonaFlagState(s64 a1, s64 a2);
 s32 fclCmbMisc_SpreadExection(fclPersonaWork_s *fclWork, void **pWork, s32 num);
 s64 fclCmbMiscApplyParamsUp(datPersonaWork *a0);
 s64 fclCmbMiscSetFlag(datPersonaWork *a0, u64 a1);
 s32 fclCmbMisc_GetPersonaBookRate(void);
 s32 fclCmbMisc_SpreadTrial(fclPersonaWork_s *fclWork, void **pWork, s32 num);
-s64 fclCmbMiscMatchMask(fclCmbMiscCombineCond *a0, s16 a1, u16 *a2, s32 a3);
-s64 fclCmbMiscGetHighSpreadValue(s64 a1);
-s64 fclCmbMiscGetHighSpreadId(fclCmbMiscSpreadRef *a0);
-s64 fclCmbMiscCollectIds(fclCmbMiscIdSource *a0, u16 *a1);
-s64 fclCmbMiscRollOutcome(void);
+s32 fclCmbMiscMatchMask(fclCmbMiscCombineCond *a0, s16 a1, u16 *a2, s32 a3);
+s32 fclCmbMiscGetHighSpreadValue(s64 a1);
+s32 fclCmbMiscGetHighSpreadId(fclCmbMiscSpreadRef *a0);
+s32 fclCmbMiscCollectIds(fclCmbMiscIdSource *a0, u16 *a1);
+s32 fclCmbMiscRollOutcome(void);
 s64 fclCmbMiscAddCombineGrowth(fclCmbMiscGrowthAdd *a0, u8 *a1);
 s64 fclCmbMiscIncCount(void);
 void fclCmbMiscEmptyCallback(void);
@@ -322,34 +326,34 @@ void fclCmbMiscEmptyHook(void);
 char fclCombineChkSkillSelect(void);
 f32 fclCmbMiscGetRateScale(void);
 s64 fclCmbMiscGetBonusRateTable(void);
-s64 fclCmbMiscGetSuggestNum(void);
-s64 fclCmbMiscGetSuggestId(s64 a1);
-s64 fclCmbMiscGetPersonaIdCount(void);
-s64 fclCmbMiscGetPersonaId(s64 a1);
+s32 fclCmbMiscGetSuggestNum(void);
+s32 fclCmbMiscGetSuggestId(s64 a1);
+s32 fclCmbMiscGetPersonaIdCount(void);
+s32 fclCmbMiscGetPersonaId(s64 a1);
 datPersonaWork *fclCmbMiscFindReadyPersona(void);
 void fclCmbMiscSetCounter(s64 value);
 s64 fclCmbMiscGetCombineGlobal(void);
-s64 fclCmbMiscGetPersonaCreateValue(s64 a1);
-s64 fclCmbMiscGetRandomSkill(s64 a1);
-s64 fclCmbMiscGetItemList(void *a0);
+s32 fclCmbMiscGetPersonaCreateValue(s64 a1);
+s32 fclCmbMiscGetRandomSkill(s64 a1);
+s32 fclCmbMiscGetItemList(void *a0);
 u32 *fclCmbMiscFindRecordByID(u16 a1);
 s64 fclCmbMiscStartPending(void);
 s64 fclCmbMiscGetPendingValue(void);
 void fclCmbMiscSetSelectedId(s64 a1);
 s64 fclCmbMiscResetCounters(void);
-s64 fclCmbMiscGetParamCount(s64 a1);
-s64 fclCmbMiscGetParamTotal(s64 a1);
+s32 fclCmbMiscGetParamCount(s64 a1);
+s32 fclCmbMiscGetParamTotal(s64 a1);
 s64 fclCmbMiscUpdateEveryMorning(void);
 void fclCmbMiscFlushParamBonus(u8 *a0);
-s64 fclCmbMiscGetEntryItemId(s64 a1);
-s64 fclCmbMiscGetEntryAltItemId(s64 a1);
-s64 fclCmbMiscGetEntryWeight(s64 a1);
-s64 fclCmbMiscGetLevelSkills(s32 a1, u32 *a1_);
+s32 fclCmbMiscGetEntryItemId(s64 a1);
+s32 fclCmbMiscGetEntryAltItemId(s64 a1);
+s32 fclCmbMiscGetEntryWeight(s64 a1);
+s32 fclCmbMiscGetLevelSkills(s32 a1, u32 *a2);
 s64 fclCmbMiscGetSparePersonaId(datPersonaWork *a0);
 s64 fclCmbMiscEquipNextPersona(datPersonaWork *a0);
-s64 fclCmbMisc_GetPersonaBook(s64 a1, s64 a1_);
+s64 fclCmbMisc_GetPersonaBook(s64 a1, s64 a2);
 s64 fclCmbMisc_WritePersonaBook(datPersonaWork *a0);
-s64 fclCmbMisc_ComparePersonaBook(datPersonaWork *a0);
+s32 fclCmbMisc_ComparePersonaBook(datPersonaWork *a0);
 s64 fclCmbMiscCopyState(s64 a1);
 void fclCmbMiscSetStockFlag(s64 a0, char a1);
 #ifdef __cplusplus

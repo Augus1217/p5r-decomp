@@ -2,8 +2,10 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/pia/nex/NexMatchmakeSession.h"
 #include "lib/pia/session/Session.h"
 #include "lib/pia/session/SessionProtocol.h"
+#include "lib/pia/transport/ReliableSlidingWindow.h"
 
 namespace nn { namespace pia { namespace nex { 
 /// Size 0x320.
@@ -17,7 +19,8 @@ public:
     s64 m_pDebugName; ///< 0x40
     u8 m_unk48[16]; ///< 0x48
     s64 m_pAsyncContext; ///< 0x58
-    u8 m_unk60[48]; ///< 0x60
+    nn::pia::common::AsyncContext m_asyncContext; ///< 0x60
+    u8 m_unk88[8]; ///< 0x88
     s32 m_state; ///< 0x90
     s32 m_role; ///< 0x94
     s32 m_phase; ///< 0x98
@@ -47,7 +50,8 @@ public:
     u8 m_unk120[8]; ///< 0x120
     s64 m_beginTick; ///< 0x128
     u8 m_stage; ///< 0x130
-    u8 m_unk131[135]; ///< 0x131
+    u8 m_unk131[7]; ///< 0x131
+    nn::pia::transport::StationLocation m_stationLocation; ///< 0x138
     s64 m_meshTick; ///< 0x1B8
     s64 m_leaveTick; ///< 0x1C0
     s64 m_sessionTick; ///< 0x1C8
@@ -123,15 +127,15 @@ public:
     nn::pia::Result StartupLeaveJointSessionImpl();
     nn::pia::Result StartupDestroyJointSessionImpl();
     s64 CallDestroySessionEvent();
-    nn::pia::Result StartupPassiveProcessImpl(nn::pia::session::Session::ProcessType a0, nn::pia::session::SessionProtocol::MessageType a1, unsigned long const*a2, unsigned short a3, unsigned long a4);
-    nn::pia::Result ReceiveNextSessionIdImpl(nn::pia::session::Session::ProcessType a0, unsigned int a1, unsigned char const*a2, unsigned char a3, unsigned long a4);
-    nn::pia::Result ReceiveLeaveInvitationImpl(nn::pia::session::Session::ProcessType a0, unsigned long const*a1, unsigned short a2, unsigned long a3);
-    nn::pia::Result ReceiveLeaveMeshInvitationImpl(nn::pia::session::Session::ProcessType a0, unsigned long a1);
-    nn::pia::Result ReceiveCompletionResponseImpl(nn::pia::session::Session::ProcessType a0, unsigned long a1);
-    s64 NoticeHostChangeEventImpl(unsigned long a0);
-    s64 NoticeOwnerChangeEventImpl(unsigned int a0, unsigned long a1);
-    s64 NoticeUnregisterEventImpl(unsigned int a0);
-    s64 NoticeLeaveEventImpl(unsigned int a0, unsigned long a1);
+    nn::pia::Result StartupPassiveProcessImpl(nn::pia::session::Session::ProcessType a0, nn::pia::session::SessionProtocol::MessageType a1, u64 const*a2, u16 a3, u64 a4);
+    nn::pia::Result ReceiveNextSessionIdImpl(nn::pia::session::Session::ProcessType a0, u32 a1, u8 const*a2, u8 a3, u64 a4);
+    nn::pia::Result ReceiveLeaveInvitationImpl(nn::pia::session::Session::ProcessType a0, u64 const*a1, u16 a2, u64 a3);
+    nn::pia::Result ReceiveLeaveMeshInvitationImpl(nn::pia::session::Session::ProcessType a0, u64 a1);
+    nn::pia::Result ReceiveCompletionResponseImpl(nn::pia::session::Session::ProcessType a0, u64 a1);
+    s64 NoticeHostChangeEventImpl(u64 a0);
+    s64 NoticeOwnerChangeEventImpl(u32 a0, u64 a1);
+    s64 NoticeUnregisterEventImpl(u32 a0);
+    s64 NoticeLeaveEventImpl(u32 a0, u64 a1);
     s64 ProcessFailure();
     s64 StartLeaveMesh();
     s64 CloseMatchmakeSession();
@@ -212,7 +216,8 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_pUserData, 56);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_pDebugName, 64);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_unk48, 72);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_pAsyncContext, 88);
-OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_unk60, 96);
+OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_asyncContext, 96);
+OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_unk88, 136);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_state, 144);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_role, 148);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_phase, 152);
@@ -243,6 +248,7 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_unk120, 288);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_beginTick, 296);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_stage, 304);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_unk131, 305);
+OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_stationLocation, 312);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_meshTick, 440);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_leaveTick, 448);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_sessionTick, 456);

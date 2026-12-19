@@ -9,7 +9,8 @@ namespace nn { namespace pia { namespace mesh {
 class IdentificationInfo
 {
 public:
-    u8 m_unk0[8]; ///< 0x0
+    u32 m_applicationId; ///< 0x0
+    u8 m_unk4[4]; ///< 0x4
     s32 m_addrFamily; ///< 0x8
     u8 m_unkc[276]; ///< 0xC
     s64 m_name; ///< 0x120
@@ -77,7 +78,17 @@ public:
     s8 m_subtitleNul; ///< 0x420
     u8 m_unk421[7]; ///< 0x421
     s64 m_tag; ///< 0x428
-    u8 m_unk430[80]; ///< 0x430
+    s64 m_pListBase; ///< 0x430
+    s32 m_listCapacity; ///< 0x438
+    u8 m_unk43c[12]; ///< 0x43C
+    s64 m_pListHead; ///< 0x448
+    s64 m_pListNode0; ///< 0x450
+    s64 m_pListNode1; ///< 0x458
+    s64 m_pListNode2; ///< 0x460
+    s64 m_pListNode3; ///< 0x468
+    s64 m_pListNode4; ///< 0x470
+    u8 m_isListReady; ///< 0x478
+    u8 m_unk479[7]; ///< 0x479
     u8 m_type; ///< 0x480
     u8 m_subType; ///< 0x481
     u8 m_region; ///< 0x482
@@ -96,7 +107,8 @@ public:
 };
 } } }
 SIZE_ASSERT(nn::pia::mesh::IdentificationInfo, 1200);
-OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_applicationId, 0);
+OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_unk4, 4);
 OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_addrFamily, 8);
 OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_unkc, 12);
 OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_name, 288);
@@ -164,7 +176,17 @@ OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_subtitleBufE, 1048);
 OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_subtitleNul, 1056);
 OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_unk421, 1057);
 OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_tag, 1064);
-OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_unk430, 1072);
+OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_pListBase, 1072);
+OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_listCapacity, 1080);
+OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_unk43c, 1084);
+OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_pListHead, 1096);
+OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_pListNode0, 1104);
+OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_pListNode1, 1112);
+OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_pListNode2, 1120);
+OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_pListNode3, 1128);
+OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_pListNode4, 1136);
+OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_isListReady, 1144);
+OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_unk479, 1145);
 OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_type, 1152);
 OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_subType, 1153);
 OFFSET_ASSERT(nn::pia::mesh::IdentificationInfo, m_region, 1154);
@@ -230,13 +252,13 @@ public:
     u64 ClearIdentificationInfo(nn::pia::mesh::IdentificationInfo *a0);
     ~IdentificationInfoTable();
     void Finalize();
-    nn::pia::Result Initialize(unsigned short a0);
+    nn::pia::Result Initialize(u16 a0);
     s64 SetLocalIdentificationInfo(nn::pia::mesh::IdentificationInfo const*a0);
     nn::pia::Result GetLocalIdentificationInfo(nn::pia::mesh::IdentificationInfo *a0);
     s64 ClearLocalIdentificationInfo();
-    nn::pia::Result GetIdentificationInfo(unsigned long a0, nn::pia::mesh::IdentificationInfo *a1);
-    nn::pia::Result GetPlayerCount(nn::pia::transport::Station const*a0, unsigned char *a1);
-    nn::pia::Result GetParticipantCount(nn::pia::transport::Station const*a0, unsigned char *a1);
+    nn::pia::Result GetIdentificationInfo(u64 a0, nn::pia::mesh::IdentificationInfo *a1);
+    nn::pia::Result GetPlayerCount(nn::pia::transport::Station const*a0, u8 *a1);
+    nn::pia::Result GetParticipantCount(nn::pia::transport::Station const*a0, u8 *a1);
 };
 } } }
 SIZE_ASSERT(nn::pia::mesh::IdentificationInfoTable, 1248);

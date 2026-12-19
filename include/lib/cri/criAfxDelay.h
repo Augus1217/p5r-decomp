@@ -9,9 +9,9 @@ extern "C" {
 const char *criAfxDelay_GetName(void);
 const char *criAfxMultiTapDelay_GetName(void);
 const char *criAfxEcho_GetName(void);
-s64 criAfxDelay_CalcWorkSize(u32 *config);
-s64 criAfxChorus_CalcWorkSize(u32 *config);
-s64 criAfxMultiTapDelay_CalcWorkSize(u32 *config);
+s32 criAfxDelay_CalcWorkSize(u32 *config);
+s32 criAfxChorus_CalcWorkSize(u32 *config);
+s32 criAfxMultiTapDelay_CalcWorkSize(u32 *config);
 u64 criAfxDelay_Create(s64 config, s64 work, s32 maxWorkSize);
 s64 criAfxDelay_UpdateParameter(s64 delay);
 u32 *criAfxMultiTapDelay_Create(s64 config, s64 work, s32 maxWorkSize);

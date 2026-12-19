@@ -137,41 +137,63 @@ OFFSET_ASSERT(gfdEPLBehaviorEmitter, pMatrix, 56);
 /// Size 0x174.
 typedef struct gfdEPLBehaviorFloatRangeParams_tag
 {
-    u8 unk0[368]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    gfdRange rangeA; ///< 0x8
+    gfdRange rangeB; ///< 0x10
+    gfdRange rangeC; ///< 0x18
+    gfdRange rangeD; ///< 0x20
+    u8 unk28[328]; ///< 0x28
     f32 rangeScale; ///< 0x170
 } gfdEPLBehaviorFloatRangeParams;
 SIZE_ASSERT(gfdEPLBehaviorFloatRangeParams, 372);
 OFFSET_ASSERT(gfdEPLBehaviorFloatRangeParams, unk0, 0);
+OFFSET_ASSERT(gfdEPLBehaviorFloatRangeParams, rangeA, 8);
+OFFSET_ASSERT(gfdEPLBehaviorFloatRangeParams, rangeB, 16);
+OFFSET_ASSERT(gfdEPLBehaviorFloatRangeParams, rangeC, 24);
+OFFSET_ASSERT(gfdEPLBehaviorFloatRangeParams, rangeD, 32);
+OFFSET_ASSERT(gfdEPLBehaviorFloatRangeParams, unk28, 40);
 OFFSET_ASSERT(gfdEPLBehaviorFloatRangeParams, rangeScale, 368);
 
 /// Size 0x174.
 typedef struct gfdEPLBehaviorFloatRangeSaveParams_tag
 {
-    u8 unk0[368]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    gfdRange rangeA; ///< 0x8
+    gfdRange rangeB; ///< 0x10
+    gfdRange rangeC; ///< 0x18
+    gfdRange rangeD; ///< 0x20
+    u8 unk28[328]; ///< 0x28
     f32 rangeScale; ///< 0x170
 } gfdEPLBehaviorFloatRangeSaveParams;
 SIZE_ASSERT(gfdEPLBehaviorFloatRangeSaveParams, 372);
 OFFSET_ASSERT(gfdEPLBehaviorFloatRangeSaveParams, unk0, 0);
+OFFSET_ASSERT(gfdEPLBehaviorFloatRangeSaveParams, rangeA, 8);
+OFFSET_ASSERT(gfdEPLBehaviorFloatRangeSaveParams, rangeB, 16);
+OFFSET_ASSERT(gfdEPLBehaviorFloatRangeSaveParams, rangeC, 24);
+OFFSET_ASSERT(gfdEPLBehaviorFloatRangeSaveParams, rangeD, 32);
+OFFSET_ASSERT(gfdEPLBehaviorFloatRangeSaveParams, unk28, 40);
 OFFSET_ASSERT(gfdEPLBehaviorFloatRangeSaveParams, rangeScale, 368);
 
 /// Size 0x1A0.
 typedef struct gfdEPLBehaviorPairParams_tag
 {
-    u8 unk0[376]; ///< 0x0
+    u8 unk0[368]; ///< 0x0
+    gfdRange rangeA; ///< 0x170
     void *pRange; ///< 0x178
-    u8 unk180[8]; ///< 0x180
+    gfdRange rangeB; ///< 0x180
     f32 baseValue; ///< 0x188
-    u8 unk18c[8]; ///< 0x18C
+    gfdRange rangeC; ///< 0x18C
     f32 spreadValue; ///< 0x194
     f32 randomValue; ///< 0x198
     s32 flags; ///< 0x19C
 } gfdEPLBehaviorPairParams;
 SIZE_ASSERT(gfdEPLBehaviorPairParams, 416);
 OFFSET_ASSERT(gfdEPLBehaviorPairParams, unk0, 0);
+OFFSET_ASSERT(gfdEPLBehaviorPairParams, rangeA, 368);
 OFFSET_ASSERT(gfdEPLBehaviorPairParams, pRange, 376);
-OFFSET_ASSERT(gfdEPLBehaviorPairParams, unk180, 384);
+OFFSET_ASSERT(gfdEPLBehaviorPairParams, rangeB, 384);
 OFFSET_ASSERT(gfdEPLBehaviorPairParams, baseValue, 392);
-OFFSET_ASSERT(gfdEPLBehaviorPairParams, unk18c, 396);
+OFFSET_ASSERT(gfdEPLBehaviorPairParams, rangeC, 396);
 OFFSET_ASSERT(gfdEPLBehaviorPairParams, spreadValue, 404);
 OFFSET_ASSERT(gfdEPLBehaviorPairParams, randomValue, 408);
 OFFSET_ASSERT(gfdEPLBehaviorPairParams, flags, 412);
@@ -179,15 +201,21 @@ OFFSET_ASSERT(gfdEPLBehaviorPairParams, flags, 412);
 /// Size 0x198.
 typedef struct gfdEPLBehaviorPairSaveParams_tag
 {
-    u8 unk0[392]; ///< 0x0
+    u8 unk0[368]; ///< 0x0
+    gfdRange rangeA; ///< 0x170
+    gfdRange rangeB; ///< 0x178
+    gfdRange rangeC; ///< 0x180
     f32 baseValue; ///< 0x188
-    u8 unk18c[8]; ///< 0x18C
+    gfdRange rangeD; ///< 0x18C
     f32 spreadValue; ///< 0x194
 } gfdEPLBehaviorPairSaveParams;
 SIZE_ASSERT(gfdEPLBehaviorPairSaveParams, 408);
 OFFSET_ASSERT(gfdEPLBehaviorPairSaveParams, unk0, 0);
+OFFSET_ASSERT(gfdEPLBehaviorPairSaveParams, rangeA, 368);
+OFFSET_ASSERT(gfdEPLBehaviorPairSaveParams, rangeB, 376);
+OFFSET_ASSERT(gfdEPLBehaviorPairSaveParams, rangeC, 384);
 OFFSET_ASSERT(gfdEPLBehaviorPairSaveParams, baseValue, 392);
-OFFSET_ASSERT(gfdEPLBehaviorPairSaveParams, unk18c, 396);
+OFFSET_ASSERT(gfdEPLBehaviorPairSaveParams, rangeD, 396);
 OFFSET_ASSERT(gfdEPLBehaviorPairSaveParams, spreadValue, 404);
 
 /// Size 0x168.
@@ -195,15 +223,18 @@ typedef struct gfdEPLBehaviorParamsStream_tag
 {
     u8 unk0[64]; ///< 0x0
     f32 rateBase; ///< 0x40
-    u8 unk44[112]; ///< 0x44
+    gfdRange rateRange; ///< 0x44
+    u8 unk4c[4]; ///< 0x4C
+    gfdCurve4 rateCurve; ///< 0x50
     f32 speedBase; ///< 0xB4
-    u8 unkb8[8]; ///< 0xB8
+    gfdEPLFadeRange speedFade; ///< 0xB8
     f32 speedRandom; ///< 0xC0
     s32 emitMode; ///< 0xC4
-    u8 unkc8[100]; ///< 0xC8
+    gfdCurve4 speedCurve; ///< 0xC8
     f32 scaleBase; ///< 0x12C
     f32 scaleRandom; ///< 0x130
-    u8 unk134[16]; ///< 0x134
+    gfdRange scaleRange; ///< 0x134
+    gfdRange alphaRange; ///< 0x13C
     f32 alphaBase; ///< 0x144
     s32 colorMode; ///< 0x148
     s32 loopCount; ///< 0x14C
@@ -217,15 +248,18 @@ typedef struct gfdEPLBehaviorParamsStream_tag
 SIZE_ASSERT(gfdEPLBehaviorParamsStream, 360);
 OFFSET_ASSERT(gfdEPLBehaviorParamsStream, unk0, 0);
 OFFSET_ASSERT(gfdEPLBehaviorParamsStream, rateBase, 64);
-OFFSET_ASSERT(gfdEPLBehaviorParamsStream, unk44, 68);
+OFFSET_ASSERT(gfdEPLBehaviorParamsStream, rateRange, 68);
+OFFSET_ASSERT(gfdEPLBehaviorParamsStream, unk4c, 76);
+OFFSET_ASSERT(gfdEPLBehaviorParamsStream, rateCurve, 80);
 OFFSET_ASSERT(gfdEPLBehaviorParamsStream, speedBase, 180);
-OFFSET_ASSERT(gfdEPLBehaviorParamsStream, unkb8, 184);
+OFFSET_ASSERT(gfdEPLBehaviorParamsStream, speedFade, 184);
 OFFSET_ASSERT(gfdEPLBehaviorParamsStream, speedRandom, 192);
 OFFSET_ASSERT(gfdEPLBehaviorParamsStream, emitMode, 196);
-OFFSET_ASSERT(gfdEPLBehaviorParamsStream, unkc8, 200);
+OFFSET_ASSERT(gfdEPLBehaviorParamsStream, speedCurve, 200);
 OFFSET_ASSERT(gfdEPLBehaviorParamsStream, scaleBase, 300);
 OFFSET_ASSERT(gfdEPLBehaviorParamsStream, scaleRandom, 304);
-OFFSET_ASSERT(gfdEPLBehaviorParamsStream, unk134, 308);
+OFFSET_ASSERT(gfdEPLBehaviorParamsStream, scaleRange, 308);
+OFFSET_ASSERT(gfdEPLBehaviorParamsStream, alphaRange, 316);
 OFFSET_ASSERT(gfdEPLBehaviorParamsStream, alphaBase, 324);
 OFFSET_ASSERT(gfdEPLBehaviorParamsStream, colorMode, 328);
 OFFSET_ASSERT(gfdEPLBehaviorParamsStream, loopCount, 332);
@@ -277,13 +311,19 @@ OFFSET_ASSERT(gfdEPLBehaviorParticle, sizeBase, 60);
 /// Size 0x194.
 typedef struct gfdEPLBehaviorRangeParams_tag
 {
-    u8 unk0[392]; ///< 0x0
+    u8 unk0[368]; ///< 0x0
+    gfdRange rangeA; ///< 0x170
+    gfdRange rangeB; ///< 0x178
+    gfdRange rangeC; ///< 0x180
     f32 baseValue; ///< 0x188
     f32 rangeValue; ///< 0x18C
     s32 mode; ///< 0x190
 } gfdEPLBehaviorRangeParams;
 SIZE_ASSERT(gfdEPLBehaviorRangeParams, 404);
 OFFSET_ASSERT(gfdEPLBehaviorRangeParams, unk0, 0);
+OFFSET_ASSERT(gfdEPLBehaviorRangeParams, rangeA, 368);
+OFFSET_ASSERT(gfdEPLBehaviorRangeParams, rangeB, 376);
+OFFSET_ASSERT(gfdEPLBehaviorRangeParams, rangeC, 384);
 OFFSET_ASSERT(gfdEPLBehaviorRangeParams, baseValue, 392);
 OFFSET_ASSERT(gfdEPLBehaviorRangeParams, rangeValue, 396);
 OFFSET_ASSERT(gfdEPLBehaviorRangeParams, mode, 400);
@@ -291,11 +331,17 @@ OFFSET_ASSERT(gfdEPLBehaviorRangeParams, mode, 400);
 /// Size 0x18C.
 typedef struct gfdEPLBehaviorRangeSaveParams_tag
 {
-    u8 unk0[392]; ///< 0x0
+    u8 unk0[368]; ///< 0x0
+    gfdRange rangeA; ///< 0x170
+    gfdRange rangeB; ///< 0x178
+    gfdRange rangeC; ///< 0x180
     f32 baseValue; ///< 0x188
 } gfdEPLBehaviorRangeSaveParams;
 SIZE_ASSERT(gfdEPLBehaviorRangeSaveParams, 396);
 OFFSET_ASSERT(gfdEPLBehaviorRangeSaveParams, unk0, 0);
+OFFSET_ASSERT(gfdEPLBehaviorRangeSaveParams, rangeA, 368);
+OFFSET_ASSERT(gfdEPLBehaviorRangeSaveParams, rangeB, 376);
+OFFSET_ASSERT(gfdEPLBehaviorRangeSaveParams, rangeC, 384);
 OFFSET_ASSERT(gfdEPLBehaviorRangeSaveParams, baseValue, 392);
 
 /// Size 0x1A0.
@@ -450,7 +496,9 @@ typedef struct gfdEPLBehaviorSubSpawner_tag
     f32 emitRate; ///< 0x40
     f32 emitBase; ///< 0x44
     f32 emitStep; ///< 0x48
-    u8 unk4c[276]; ///< 0x4C
+    u8 unk4c[272]; ///< 0x4C
+    u8 flags; ///< 0x15C
+    u8 unk15d[3]; ///< 0x15D
     f32 spawnRadius; ///< 0x160
     u8 unk164[12]; ///< 0x164
     f32 posBase; ///< 0x170
@@ -486,6 +534,8 @@ OFFSET_ASSERT(gfdEPLBehaviorSubSpawner, emitRate, 64);
 OFFSET_ASSERT(gfdEPLBehaviorSubSpawner, emitBase, 68);
 OFFSET_ASSERT(gfdEPLBehaviorSubSpawner, emitStep, 72);
 OFFSET_ASSERT(gfdEPLBehaviorSubSpawner, unk4c, 76);
+OFFSET_ASSERT(gfdEPLBehaviorSubSpawner, flags, 348);
+OFFSET_ASSERT(gfdEPLBehaviorSubSpawner, unk15d, 349);
 OFFSET_ASSERT(gfdEPLBehaviorSubSpawner, spawnRadius, 352);
 OFFSET_ASSERT(gfdEPLBehaviorSubSpawner, unk164, 356);
 OFFSET_ASSERT(gfdEPLBehaviorSubSpawner, posBase, 368);
@@ -564,7 +614,8 @@ typedef struct gfdEmitterParamsRot_tag
     f32 axisZx; ///< 0x20
     f32 axisZy; ///< 0x24
     f32 axisZz; ///< 0x28
-    u8 unk2c[8]; ///< 0x2C
+    u8 unk2c[4]; ///< 0x2C
+    f32 posX; ///< 0x30
     f32 startTime; ///< 0x34
     s32 timeOffset; ///< 0x38
     u8 unk3c[4]; ///< 0x3C
@@ -599,6 +650,7 @@ OFFSET_ASSERT(gfdEmitterParamsRot, axisZx, 32);
 OFFSET_ASSERT(gfdEmitterParamsRot, axisZy, 36);
 OFFSET_ASSERT(gfdEmitterParamsRot, axisZz, 40);
 OFFSET_ASSERT(gfdEmitterParamsRot, unk2c, 44);
+OFFSET_ASSERT(gfdEmitterParamsRot, posX, 48);
 OFFSET_ASSERT(gfdEmitterParamsRot, startTime, 52);
 OFFSET_ASSERT(gfdEmitterParamsRot, timeOffset, 56);
 OFFSET_ASSERT(gfdEmitterParamsRot, unk3c, 60);
@@ -672,7 +724,7 @@ OFFSET_ASSERT(gfdParticleRot, rangeB, 60);
 extern "C" {
 #endif
 f32 gfdEPLBehaviorScaleState(gfdEmitterScale *a0, f32 a1);
-void gfdEmitterBatchRotSpawn(gfdEmitterBatchRot *a1, u32 a1_, f32 a3);
+void gfdEmitterBatchRotSpawn(gfdEmitterBatchRot *a1, u32 a2, f32 a3);
 void gfdParticleRotInit(gfdParticleRot *a0, gfdEmitterParamsRot *a1, u32 *a2, f32 a3);
 void gfdEPLBehaviorReadRangeParams(gfdStream *a0, gfdEPLBehaviorRangeParams *a1);
 s64 gfdEPLBehaviorWriteRangeParams(gfdStream *pStream, gfdEPLBehaviorRangeSaveParams *pParams);

@@ -73,7 +73,7 @@ public:
     virtual void EndScript(btl::Package *a0, btlBossScriptContext *a1);
     virtual s64 ObjectCallIfFlag();
     virtual s64 NopStop();
-    virtual void CreateActor(long a0, btlBossActionData *a1);
+    virtual void CreateActor(s64 a0, btlBossActionData *a1);
     virtual s64 Finalize();
     virtual s64 ApplyStage();
     virtual s64 ActionStandby();

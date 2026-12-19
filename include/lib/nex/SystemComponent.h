@@ -26,7 +26,7 @@ public:
         ~Use();
     };
     s64 m_pVtable; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_refCount; ///< 0x8
     u8 m_isActive; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
     s64 m_name; ///< 0x10
@@ -41,11 +41,11 @@ public:
     ~SystemComponent();
     s64 Initialize();
     s64 Terminate();
-    nn::nex::qResult WaitForTerminatedState(unsigned int a0);
+    nn::nex::qResult WaitForTerminatedState(u32 a0);
     u64 SetName(nn::nex::String const&a0);
     s64 ValidTransition(nn::nex::SystemComponent::_State a0);
     s64 UseIsAllowed();
-    bool TryWaitForTerminatedState(unsigned int timeout);
+    bool TryWaitForTerminatedState(u32 timeout);
     s64 StateTransition(nn::nex::SystemComponent::_State a0);
     s64 OnInitialize();
     s64 OnTerminate();
@@ -59,7 +59,7 @@ public:
 } }
 SIZE_ASSERT(nn::nex::SystemComponent, 72);
 OFFSET_ASSERT(nn::nex::SystemComponent, m_pVtable, 0);
-OFFSET_ASSERT(nn::nex::SystemComponent, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::SystemComponent, m_refCount, 8);
 OFFSET_ASSERT(nn::nex::SystemComponent, m_isActive, 12);
 OFFSET_ASSERT(nn::nex::SystemComponent, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::SystemComponent, m_name, 16);

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0x10.
 typedef struct cmpFieldObjectHandle_tag
@@ -40,11 +41,13 @@ SIZE_ASSERT(cmpGameObjectSlot, 8);
 OFFSET_ASSERT(cmpGameObjectSlot, pHandle, 0);
 
 /// Size 0x3A.
-typedef struct cmpItemSequenceCtrl_tag
+typedef struct PACKED cmpItemSequenceCtrl_tag
 {
-    u8 unk0[14]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    gfdCommonVec2 pTask; ///< 0x4
+    u16 pSeqState; ///< 0xC
     s16 active; ///< 0xE
-    u8 unk10[32]; ///< 0x10
+    u16 slotIndices[16]; ///< 0x10
     s16 row; ///< 0x30
     s16 column; ///< 0x32
     u8 unk34[2]; ///< 0x34
@@ -53,8 +56,10 @@ typedef struct cmpItemSequenceCtrl_tag
 } cmpItemSequenceCtrl;
 SIZE_ASSERT(cmpItemSequenceCtrl, 58);
 OFFSET_ASSERT(cmpItemSequenceCtrl, unk0, 0);
+OFFSET_ASSERT(cmpItemSequenceCtrl, pTask, 4);
+OFFSET_ASSERT(cmpItemSequenceCtrl, pSeqState, 12);
 OFFSET_ASSERT(cmpItemSequenceCtrl, active, 14);
-OFFSET_ASSERT(cmpItemSequenceCtrl, unk10, 16);
+OFFSET_ASSERT(cmpItemSequenceCtrl, slotIndices, 16);
 OFFSET_ASSERT(cmpItemSequenceCtrl, row, 48);
 OFFSET_ASSERT(cmpItemSequenceCtrl, column, 50);
 OFFSET_ASSERT(cmpItemSequenceCtrl, unk34, 52);
@@ -338,8 +343,8 @@ OFFSET_ASSERT(cmpSystemSeqStorySlot, pHandle, 0);
 extern "C" {
 #endif
 s64 cmpItemSequence(s32 *a0, u8 *a1, cmpItemSequenceCtrl *a2, cmpItemSeqState *a3, long double a4);
-s64 cmpItemPreUse(s32 *mode, _cmp_item_draw_type *item_menu);
-s64 cmpItemSeqCategoryJump(_cmp_item_draw_type *a0, _cmp_item_draw_type *a1);
+s32 cmpItemPreUse(s32 *mode, _cmp_item_draw_type *item_menu);
+s32 cmpItemSeqCategoryJump(_cmp_item_draw_type *a0, _cmp_item_draw_type *a1);
 s32 cmpExecItem(s16 userIdx, _cmp_item_draw_type *tgtIdx, _cmp_item_draw_type *item_menu);
 void cmpItemLRChg(_cmp_item_draw_type *item_menu, s32 *mode);
 #ifdef __cplusplus

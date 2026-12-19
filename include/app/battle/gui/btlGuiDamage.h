@@ -31,7 +31,7 @@ public:
     btl::Damage_80_t *m_pLinkTail; ///< 0x80
     btl::Damage_88_t *m_pLinkNext; ///< 0x88
     s64 m_pMesh; ///< 0x90
-    s64 m_pNode; ///< 0x98
+    gfdNode *m_pNode; ///< 0x98
     f32 m_Elapsed; ///< 0xA0
     f32 m_Timer; ///< 0xA4
     f32 m_Phase; ///< 0xA8
@@ -78,7 +78,8 @@ public:
     u8 m_unk126[2]; ///< 0x126
     f32 m_OffsetY; ///< 0x128
     f32 m_OffsetX; ///< 0x12C
-    u8 m_unk130[8]; ///< 0x130
+    u8 m_unk130[4]; ///< 0x130
+    f32 m_RandAmp; ///< 0x134
     f32 m_ShakeX; ///< 0x138
     f32 m_ShakeY; ///< 0x13C
     f32 m_ShakeZ; ///< 0x140
@@ -104,7 +105,7 @@ public:
     u8 m_unk1b0[16]; ///< 0x1B0
     f32 m_Alpha; ///< 0x1C0
     f32 m_PulseOffset; ///< 0x1C4
-    u8 m_unk1c8[4]; ///< 0x1C8
+    f32 m_Span; ///< 0x1C8
     f32 m_Brightness; ///< 0x1CC
     f32 m_SizeX; ///< 0x1D0
     f32 m_SizeY; ///< 0x1D4
@@ -130,7 +131,7 @@ public:
     s32 m_Pivot; ///< 0x228
     f32 m_Damping; ///< 0x22C
     f32 m_Decay; ///< 0x230
-    u8 m_unk234[4]; ///< 0x234
+    f32 m_Drag; ///< 0x234
     f32 m_Limit; ///< 0x238
     u8 m_unk23c[4]; ///< 0x23C
     f32 m_PhaseSpeed; ///< 0x240
@@ -145,15 +146,15 @@ public:
 
     virtual ~Damage();
     virtual s64 SetVisible(char a0);
-    virtual void Update(btl::Package *a0, float a1);
+    virtual void Update(btl::Package *a0, f32 a1);
     virtual void Initialize();
     Damage(sprWork_s *hSprite);
-    void SetHit(_VmathPoint3 *a0, int a1, bool a2, bool a3);
+    void SetHit(_VmathPoint3 *a0, s32 a1, bool a2, bool a3);
     void SetGaugeMode();
     void EnableGaugeAnim();
     void HideGauge();
-    void SetSizeType(int a0);
-    void SetScreenOffset(float a0, float a1);
+    void SetSizeType(s32 a0);
+    void SetScreenOffset(f32 a0, f32 a1);
     void SetBadStatus();
     void EnableCriticalFlag();
     s64 SetDodge(_VmathPoint3 *a0, btl::Package *a1);
@@ -175,7 +176,7 @@ public:
     void NumberRender(btl::Package *a0);
     void GaugeRender(btl::Package *a0);
     void DamageRenderDeadSplit(btl::Package *pkg);
-    void SetSpriteVertices(btlDamageSpriteCtx *a0, btlDamageSpriteParam *a1, btlPointF *a2, float *a3, btlDamageSpriteList *a4, btlDamageSpriteState *a5, int a6, float a7);
+    void SetSpriteVertices(btlDamageSpriteCtx *a0, btlDamageSpriteParam *a1, btlPointF *a2, f32 *a3, btlDamageSpriteList *a4, btlDamageSpriteState *a5, s32 a6, f32 a7);
 };
 }
 SIZE_ASSERT(btl::Damage, 616);
@@ -249,6 +250,7 @@ OFFSET_ASSERT(btl::Damage, m_unk126, 294);
 OFFSET_ASSERT(btl::Damage, m_OffsetY, 296);
 OFFSET_ASSERT(btl::Damage, m_OffsetX, 300);
 OFFSET_ASSERT(btl::Damage, m_unk130, 304);
+OFFSET_ASSERT(btl::Damage, m_RandAmp, 308);
 OFFSET_ASSERT(btl::Damage, m_ShakeX, 312);
 OFFSET_ASSERT(btl::Damage, m_ShakeY, 316);
 OFFSET_ASSERT(btl::Damage, m_ShakeZ, 320);
@@ -274,7 +276,7 @@ OFFSET_ASSERT(btl::Damage, m_PulseSpeed, 428);
 OFFSET_ASSERT(btl::Damage, m_unk1b0, 432);
 OFFSET_ASSERT(btl::Damage, m_Alpha, 448);
 OFFSET_ASSERT(btl::Damage, m_PulseOffset, 452);
-OFFSET_ASSERT(btl::Damage, m_unk1c8, 456);
+OFFSET_ASSERT(btl::Damage, m_Span, 456);
 OFFSET_ASSERT(btl::Damage, m_Brightness, 460);
 OFFSET_ASSERT(btl::Damage, m_SizeX, 464);
 OFFSET_ASSERT(btl::Damage, m_SizeY, 468);
@@ -300,7 +302,7 @@ OFFSET_ASSERT(btl::Damage, m_Extent, 544);
 OFFSET_ASSERT(btl::Damage, m_Pivot, 552);
 OFFSET_ASSERT(btl::Damage, m_Damping, 556);
 OFFSET_ASSERT(btl::Damage, m_Decay, 560);
-OFFSET_ASSERT(btl::Damage, m_unk234, 564);
+OFFSET_ASSERT(btl::Damage, m_Drag, 564);
 OFFSET_ASSERT(btl::Damage, m_Limit, 568);
 OFFSET_ASSERT(btl::Damage, m_unk23c, 572);
 OFFSET_ASSERT(btl::Damage, m_PhaseSpeed, 576);
@@ -329,7 +331,7 @@ namespace btl {
 class Damage_68_t
 {
 public:
-    s64 m_pUnit; ///< 0x8
+    datUnit *m_pUnit; ///< 0x8
     u8 unk10[256]; ///< 0x10
     s64 m_pHpGauge; ///< 0x110
 
@@ -815,7 +817,7 @@ class btlNodeHandle
 {
 public:
     virtual ~btlNodeHandle();
-    virtual s64 NewItem(long a0, long a3, long a4);
+    virtual s64 NewItem(s64 a0, s64 a3, s64 a4);
     virtual void DeleteItem(void *a0);
 };
 SIZE_ASSERT(btlNodeHandle, 8);
@@ -840,7 +842,7 @@ class btlNodeOwnerList
 {
 public:
     virtual ~btlNodeOwnerList();
-    virtual s64 NewNode(long a0, long a3, long a4);
+    virtual s64 NewNode(s64 a0, s64 a3, s64 a4);
     virtual void FreeNode(void *a0);
 };
 SIZE_ASSERT(btlNodeOwnerList, 8);

@@ -10,7 +10,9 @@ class CutsceneCmd_Gui_damagePanel
 public:
     u8 m_unk8[8]; ///< 0x8
     s32 m_Id; ///< 0x10
-    u8 m_unk14[28]; ///< 0x14
+    u8 m_unk14[16]; ///< 0x14
+    s32 m_Flags; ///< 0x24
+    u8 m_unk28[8]; ///< 0x28
     s64 m_spNode; ///< 0x30
     void *m_pLink; ///< 0x38
     btlCutsceneCmdLink *m_pLinkTail; ///< 0x40
@@ -26,7 +28,7 @@ public:
     virtual s64 Load();
     virtual s64 IsReady();
     virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     virtual s64 AfterRun();
     virtual s64 CutsceneCmd_Base_Run();
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
@@ -43,6 +45,8 @@ SIZE_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, 104);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_unk8, 8);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_Id, 16);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_unk14, 20);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_Flags, 36);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_unk28, 40);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_spNode, 48);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_pLink, 56);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_pLinkTail, 64);

@@ -2,8 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlPackage_types.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace gfw { 
 /// Size 0x8.
@@ -117,14 +116,14 @@ public:
     virtual ~Route();
     btl::Route::Node *Add(gfw::SmartPointer<btl::Unit> a0);
     s64 Remove(btlRouteUnitRef *a0);
-    s64 IsCrossCell(float *a0, float *a1);
-    char CheckCollision(gfw::Vec2 const&start, gfw::Vec2 const&end, float space);
-    s64 IsCrossLink(float *a0, btlRouteLineQuery *a1);
-    s64 GatherVisibleCells(float *a0, float a1);
-    void UpdateAllCells(float space);
+    s32 IsCrossCell(f32 *a0, f32 *a1);
+    char CheckCollision(gfw::Vec2 const&start, gfw::Vec2 const&end, f32 space);
+    s32 IsCrossLink(f32 *a0, btlRouteLineQuery *a1);
+    s64 GatherVisibleCells(f32 *a0, f32 a1);
+    void UpdateAllCells(f32 space);
     char UpdateNode(btl::Route::Node *pNode);
-    s64 CreateSmoothPath(btl::Route::Path *a0, float a1);
-    char CreatePath(btl::Route::Path *pPath, gfw::Vec2 &start, gfw::Vec2 &end, float space);
+    s64 CreateSmoothPath(btl::Route::Path *a0, f32 a1);
+    char CreatePath(btl::Route::Path *pPath, gfw::Vec2 &start, gfw::Vec2 &end, f32 space);
 };
 }
 SIZE_ASSERT(btl::Route, 9768);
@@ -179,7 +178,7 @@ class btlBossNodeListBoss
 {
 public:
     virtual ~btlBossNodeListBoss();
-    virtual s64 CreateNode(long a0, long a3, long a4);
+    virtual s64 CreateNode(s64 a0, s64 a3, s64 a4);
     virtual void DestroyNode(btlBossNode *a0);
 };
 SIZE_ASSERT(btlBossNodeListBoss, 8);
@@ -217,28 +216,36 @@ public:
     s32 m_formationId; ///< 0x28
     s32 m_subId; ///< 0x2C
     f32 m_scale; ///< 0x30
-    u8 m_unk34[12]; ///< 0x34
+    u8 m_unk34[4]; ///< 0x34
+    btlBossSlot m_SlotA; ///< 0x38
     f32 m_posX; ///< 0x40
     f32 m_posY; ///< 0x44
-    u8 m_unk48[1608]; ///< 0x48
+    u8 m_unk48[1600]; ///< 0x48
+    btlBossSlot m_SlotB; ///< 0x688
     f32 m_targetX; ///< 0x690
     f32 m_targetY; ///< 0x694
-    u8 m_unk698[1608]; ///< 0x698
+    u8 m_unk698[1600]; ///< 0x698
+    btlBossSlot m_SlotC; ///< 0xCD8
     f32 m_homeX; ///< 0xCE0
     f32 m_homeY; ///< 0xCE4
-    u8 m_unkce8[1608]; ///< 0xCE8
+    u8 m_unkce8[1600]; ///< 0xCE8
+    btlBossSlot m_SlotD; ///< 0x1328
     f32 m_pivotX; ///< 0x1330
     f32 m_pivotY; ///< 0x1334
-    u8 m_unk1338[1632]; ///< 0x1338
+    u8 m_unk1338[1600]; ///< 0x1338
+    btlBossSlot m_SlotE; ///< 0x1978
+    u8 m_unk1980[24]; ///< 0x1980
     s32 m_lowerLimit; ///< 0x1998
-    u8 m_unk199c[1612]; ///< 0x199C
+    u8 m_unk199c[1580]; ///< 0x199C
+    btlBossSlot m_SlotF; ///< 0x1FC8
+    u8 m_unk1fd0[24]; ///< 0x1FD0
     s32 m_upperLimit; ///< 0x1FE8
     u8 m_unk1fec[1580]; ///< 0x1FEC
     s64 m_pExtra; ///< 0x2618
     s64 m_pSub; ///< 0x2620
 
     virtual ~btlBossSlotFormation();
-    btlBossSlotFormation(int a0, int a1);
+    btlBossSlotFormation(s32 a0, s32 a1);
 };
 SIZE_ASSERT(btlBossSlotFormation, 9768);
 OFFSET_ASSERT(btlBossSlotFormation, m_pHandler, 8);
@@ -250,20 +257,28 @@ OFFSET_ASSERT(btlBossSlotFormation, m_formationId, 40);
 OFFSET_ASSERT(btlBossSlotFormation, m_subId, 44);
 OFFSET_ASSERT(btlBossSlotFormation, m_scale, 48);
 OFFSET_ASSERT(btlBossSlotFormation, m_unk34, 52);
+OFFSET_ASSERT(btlBossSlotFormation, m_SlotA, 56);
 OFFSET_ASSERT(btlBossSlotFormation, m_posX, 64);
 OFFSET_ASSERT(btlBossSlotFormation, m_posY, 68);
 OFFSET_ASSERT(btlBossSlotFormation, m_unk48, 72);
+OFFSET_ASSERT(btlBossSlotFormation, m_SlotB, 1672);
 OFFSET_ASSERT(btlBossSlotFormation, m_targetX, 1680);
 OFFSET_ASSERT(btlBossSlotFormation, m_targetY, 1684);
 OFFSET_ASSERT(btlBossSlotFormation, m_unk698, 1688);
+OFFSET_ASSERT(btlBossSlotFormation, m_SlotC, 3288);
 OFFSET_ASSERT(btlBossSlotFormation, m_homeX, 3296);
 OFFSET_ASSERT(btlBossSlotFormation, m_homeY, 3300);
 OFFSET_ASSERT(btlBossSlotFormation, m_unkce8, 3304);
+OFFSET_ASSERT(btlBossSlotFormation, m_SlotD, 4904);
 OFFSET_ASSERT(btlBossSlotFormation, m_pivotX, 4912);
 OFFSET_ASSERT(btlBossSlotFormation, m_pivotY, 4916);
 OFFSET_ASSERT(btlBossSlotFormation, m_unk1338, 4920);
+OFFSET_ASSERT(btlBossSlotFormation, m_SlotE, 6520);
+OFFSET_ASSERT(btlBossSlotFormation, m_unk1980, 6528);
 OFFSET_ASSERT(btlBossSlotFormation, m_lowerLimit, 6552);
 OFFSET_ASSERT(btlBossSlotFormation, m_unk199c, 6556);
+OFFSET_ASSERT(btlBossSlotFormation, m_SlotF, 8136);
+OFFSET_ASSERT(btlBossSlotFormation, m_unk1fd0, 8144);
 OFFSET_ASSERT(btlBossSlotFormation, m_upperLimit, 8168);
 OFFSET_ASSERT(btlBossSlotFormation, m_unk1fec, 8172);
 OFFSET_ASSERT(btlBossSlotFormation, m_pExtra, 9752);

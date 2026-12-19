@@ -44,11 +44,15 @@ OFFSET_ASSERT(bulletHitRecord, unk41, 65);
 /// Size 0xC0.
 typedef struct bulletNodePool_tag
 {
-    u8 unk0[12]; ///< 0x0
+    u8 unk0[8]; ///< 0x0
+    f32 minY; ///< 0x8
     f32 minX; ///< 0xC
-    u8 unk10[12]; ///< 0x10
+    f32 minZ; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    f32 maxY; ///< 0x18
     f32 maxX; ///< 0x1C
-    u8 unk20[8]; ///< 0x20
+    f32 maxZ; ///< 0x20
+    u8 unk24[4]; ///< 0x24
     f32 cellScaleX; ///< 0x28
     f32 cellScaleY; ///< 0x2C
     f32 cellScaleZ; ///< 0x30
@@ -66,10 +70,14 @@ typedef struct bulletNodePool_tag
 } bulletNodePool;
 SIZE_ASSERT(bulletNodePool, 192);
 OFFSET_ASSERT(bulletNodePool, unk0, 0);
+OFFSET_ASSERT(bulletNodePool, minY, 8);
 OFFSET_ASSERT(bulletNodePool, minX, 12);
-OFFSET_ASSERT(bulletNodePool, unk10, 16);
+OFFSET_ASSERT(bulletNodePool, minZ, 16);
+OFFSET_ASSERT(bulletNodePool, unk14, 20);
+OFFSET_ASSERT(bulletNodePool, maxY, 24);
 OFFSET_ASSERT(bulletNodePool, maxX, 28);
-OFFSET_ASSERT(bulletNodePool, unk20, 32);
+OFFSET_ASSERT(bulletNodePool, maxZ, 32);
+OFFSET_ASSERT(bulletNodePool, unk24, 36);
 OFFSET_ASSERT(bulletNodePool, cellScaleX, 40);
 OFFSET_ASSERT(bulletNodePool, cellScaleY, 44);
 OFFSET_ASSERT(bulletNodePool, cellScaleZ, 48);

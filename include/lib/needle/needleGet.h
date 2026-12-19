@@ -18,8 +18,8 @@ public:
     s64 CreateConstantBuffer(needleBufferLookupDesc *a0);
     s64 CreateInputLayout(needleInputLayoutDesc *a0);
     s64 InitStateDesc(needleStateDescInit *a0);
-    u64 *CreatePipelineState(needleRenderContextView *a0, long *a1, long a2, long a3, int a4, unsigned int a5);
-    s64 *CalcPlacementLayout(long a0, unsigned int a1, needleShaderAllocInfo *a2);
+    u64 *CreatePipelineState(needleRenderContextView *a0, s64 *a1, s64 a2, s64 a3, s32 a4, u32 a5);
+    s64 *CalcPlacementLayout(s64 a0, u32 a1, needleShaderAllocInfo *a2);
 };
 } }
 
@@ -199,16 +199,16 @@ extern "C" {
 s64 needleGetSurfaceFormatInfo(s64 a0);
 }
 
-namespace hh { namespace needle { s64 ResourceSubmitIndex2(needleResourceSubmitter2 *a0, long a1, long a2); } }
-namespace hh { namespace needle { s64 ResourceSubmitIndex1(needleResourceSubmitter1 *a0, long a1, long a2); } }
-namespace hh { namespace needle { s64 FindSurfaceFormatIndex(int a1, unsigned char *a1_, unsigned char *a3); } }
-namespace hh { namespace needle { s32 MapVertexFormat(int a0); } }
-namespace hh { namespace needle { s64 CreateRenderTargets(needleRenderContextTargets *a0, long a1, int a2, int a3); } }
-namespace hh { namespace needle { s64 CreateSamplerState(long device, needleSamplerCreateInfo *info, needleResource **outState); } }
-namespace hh { namespace needle { s64 BuildSurfaceFormatInfo(long a0, needleTextureObject *a1, needleTextureExtent *a2); } }
-namespace hh { namespace needle { s64(*(*(*ContextCreateTexture(long a1, long *a1_, needleViewParams *a3))))(u64); } }
-namespace hh { namespace needle { s64(*(*(*CreateDepthStencilTarget(long a1, unsigned int **a1_, unsigned int **a3))))(u64); } }
-namespace hh { namespace needle { s64 ContextCreateBuffer(long a1, long *a1_, unsigned char *a3); } }
-namespace hh { namespace needle { s64 CreateTexture(long a1, long *a1_, unsigned char *a3); } }
-namespace hh { namespace needle { s64 CreateRenderTarget(long a1, needleResource **a1_, needleResource **a3); } }
-namespace hh { namespace needle { s64 CreateShaderResourceViewWrapped(long a1, needleResource **a1_, needleResource **a3); } }
+namespace hh { namespace needle { s64 ResourceSubmitIndex2(needleResourceSubmitter2 *a0, s64 a1, s64 a2); } }
+namespace hh { namespace needle { s64 ResourceSubmitIndex1(needleResourceSubmitter1 *a0, s64 a1, s64 a2); } }
+namespace hh { namespace needle { s64 FindSurfaceFormatIndex(s32 a1, u8 *a2, u8 *a3); } }
+namespace hh { namespace needle { s32 MapVertexFormat(s32 a0); } }
+namespace hh { namespace needle { s64 CreateRenderTargets(needleRenderContextTargets *a0, s64 a1, s32 a2, s32 a3); } }
+namespace hh { namespace needle { s64 CreateSamplerState(s64 device, needleSamplerCreateInfo *info, needleResource **outState); } }
+namespace hh { namespace needle { s64 BuildSurfaceFormatInfo(s64 a0, needleTextureObject *a1, needleTextureExtent *a2); } }
+namespace hh { namespace needle { s64(*(*(*ContextCreateTexture(s64 a1, s64 *a2, needleViewParams *a3))))(u64); } }
+namespace hh { namespace needle { s64(*(*(*CreateDepthStencilTarget(s64 a1, u32 **a2, u32 **a3))))(u64); } }
+namespace hh { namespace needle { s64 ContextCreateBuffer(s64 a1, s64 *a2, u8 *a3); } }
+namespace hh { namespace needle { s64 CreateTexture(s64 a1, s64 *a2, u8 *a3); } }
+namespace hh { namespace needle { s64 CreateRenderTarget(s64 a1, needleResource **a2, needleResource **a3); } }
+namespace hh { namespace needle { s64 CreateShaderResourceViewWrapped(s64 a1, needleResource **a2, needleResource **a3); } }

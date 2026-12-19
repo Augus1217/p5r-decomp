@@ -3,7 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
-#include "app/bullet/bltConvexConcaveCollisionAlgorithm.h"
+#include "app/bullet/bltConvexConcaveCollisionAlgorithm_types.h"
 #include "app/field/fldMisc.h"
 
 /// Size 0xF8.
@@ -84,8 +84,8 @@ public:
     void SetCollisionFlagStaticObject();
     void AdjustSaveVec();
     s64 ExecuteCallback();
-    void CollisionRender(unsigned int prio, gfdRGBA *pRGBA);
-    void LocalCollisionRender(unsigned int prio, gfdRGBA *pRGBA, btCollisionObject *pObject);
+    void CollisionRender(u32 prio, gfdRGBA *pRGBA);
+    void LocalCollisionRender(u32 prio, gfdRGBA *pRGBA, btCollisionObject *pObject);
 };
 SIZE_ASSERT(bltObject, 1328);
 OFFSET_ASSERT(bltObject, pFieldTriangle, 0);
@@ -132,7 +132,9 @@ OFFSET_ASSERT(bltObject, pSavedNode, 1320);
 /// Size 0xF4.
 typedef struct bltObjectAdjustState_tag
 {
-    u8 unk0[80]; ///< 0x0
+    u8 unk0[28]; ///< 0x0
+    f32 angle; ///< 0x1C
+    u8 unk20[48]; ///< 0x20
     f32 startX; ///< 0x50
     u8 unk54[4]; ///< 0x54
     f32 startY; ///< 0x58
@@ -145,6 +147,8 @@ typedef struct bltObjectAdjustState_tag
 } bltObjectAdjustState;
 SIZE_ASSERT(bltObjectAdjustState, 244);
 OFFSET_ASSERT(bltObjectAdjustState, unk0, 0);
+OFFSET_ASSERT(bltObjectAdjustState, angle, 28);
+OFFSET_ASSERT(bltObjectAdjustState, unk20, 32);
 OFFSET_ASSERT(bltObjectAdjustState, startX, 80);
 OFFSET_ASSERT(bltObjectAdjustState, unk54, 84);
 OFFSET_ASSERT(bltObjectAdjustState, startY, 88);
@@ -288,7 +292,7 @@ void bltObjectCalcOffsetVector(s64 a1, bltObjectOffsetVec *out, bltObjectScaleVe
 void bltFloorCacheReset(bltObjectCollisionState *a0);
 s64 bltFloorCacheAdd(bltFloorCache *a0, f32 *a1);
 void bltFloorCacheClampPos(bltObjectAdjustState *a0, f32 *a1);
-f32 *bltRotMatrixToQuat(bltRotMatrix *a1, bltQuat *a1_);
+f32 *bltRotMatrixToQuat(bltRotMatrix *a1, bltQuat *a2);
 }
 
 void gfdMatrix4Mul(_VmathMatrix4 *result, _VmathMatrix4 const*mat0, _VmathMatrix4 const*mat1);

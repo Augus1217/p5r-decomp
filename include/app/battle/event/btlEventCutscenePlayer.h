@@ -42,13 +42,13 @@ public:
     virtual char IsReady() const;
     virtual void Start() const;
     virtual char IsEnd() const;
-    virtual s64 Update(btl::Package *a_pkg, float a_deltaTime);
+    virtual s64 Update(btl::Package *a_pkg, f32 a_deltaTime);
     void Stop() const;
     char IsPlay() const;
     f32 GetTotalTime() const;
     f32 GetElapsedTime() const;
     void Reset(btl::Package *a_pkg);
-    s64 IsCutsceneEnd();
+    s32 IsCutsceneEnd();
 };
 } }
 SIZE_ASSERT(btl::event::CutscenePlayer, 80);

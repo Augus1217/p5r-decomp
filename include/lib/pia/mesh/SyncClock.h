@@ -16,4 +16,4 @@ public:
 };
 } } }
 
-namespace nn { namespace pia { namespace mesh { s64 IsSyncClockEnabled(); } } }
+namespace nn { namespace pia { namespace mesh { s32 IsSyncClockEnabled(); } } }

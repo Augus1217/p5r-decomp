@@ -100,7 +100,7 @@ typedef struct fldAnimCtrl_tag
     f32 animEndOffset; ///< 0x24
     s8 cbKind; ///< 0x28
     s8 animMode; ///< 0x29
-    u8 unk2a[2]; ///< 0x2A
+    s16 ctrlFlags; ///< 0x2A
     f32 playRate; ///< 0x2C
     u8 unk30[4]; ///< 0x30
     u32 resAnimIdx; ///< 0x34
@@ -167,7 +167,7 @@ OFFSET_ASSERT(fldAnimCtrl_t, unk20, 32);
 OFFSET_ASSERT(fldAnimCtrl_t, animEndOffset, 36);
 OFFSET_ASSERT(fldAnimCtrl_t, cbKind, 40);
 OFFSET_ASSERT(fldAnimCtrl_t, animMode, 41);
-OFFSET_ASSERT(fldAnimCtrl_t, unk2a, 42);
+OFFSET_ASSERT(fldAnimCtrl_t, ctrlFlags, 42);
 OFFSET_ASSERT(fldAnimCtrl_t, playRate, 44);
 OFFSET_ASSERT(fldAnimCtrl_t, unk30, 48);
 OFFSET_ASSERT(fldAnimCtrl_t, resAnimIdx, 52);
@@ -223,7 +223,9 @@ OFFSET_ASSERT(fldAnimCtrl_t, unk120, 288);
 /// Size 0x3C.
 struct fldAnimCtrl_tag_48_t
 {
-    u8 unk0[32]; ///< 0x0
+    u8 unk0[28]; ///< 0x0
+    u8 slotIdx; ///< 0x1C
+    u8 unk1d[3]; ///< 0x1D
     s16 unk20; ///< 0x20
     u8 unk22[6]; ///< 0x22
     s32 unk28; ///< 0x28
@@ -237,6 +239,8 @@ struct fldAnimCtrl_tag_48_t
 };
 SIZE_ASSERT(fldAnimCtrl_tag_48_t, 60);
 OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk0, 0);
+OFFSET_ASSERT(fldAnimCtrl_tag_48_t, slotIdx, 28);
+OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk1d, 29);
 OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk20, 32);
 OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk22, 34);
 OFFSET_ASSERT(fldAnimCtrl_tag_48_t, unk28, 40);
@@ -255,13 +259,14 @@ typedef struct fldUnitAnimCtrl_tag
     s16 animId; ///< 0x8
     u8 unka[2]; ///< 0xA
     s32 startFrame; ///< 0xC
-    u8 unk10[4]; ///< 0x10
+    s32 playFlags; ///< 0x10
     f32 blendStart; ///< 0x14
     f32 blendEnd; ///< 0x18
     u8 ctrlMode; ///< 0x1C
     u8 unk1d[1]; ///< 0x1D
     s16 frameOffset; ///< 0x1E
-    u8 unk20[12]; ///< 0x20
+    u8 unk20[10]; ///< 0x20
+    s16 animFlags; ///< 0x2A
     f32 curTime; ///< 0x2C
     f32 playSpeed; ///< 0x30
     s32 animIndex; ///< 0x34
@@ -277,7 +282,8 @@ typedef struct fldUnitAnimCtrl_tag
     u8 unka4[12]; ///< 0xA4
     s64 prevPosXY; ///< 0xB0
     s32 prevZ; ///< 0xB8
-    u8 unkbc[8]; ///< 0xBC
+    u8 unkbc[4]; ///< 0xBC
+    f32 curX; ///< 0xC0
     s32 curY; ///< 0xC4
     s32 curZ; ///< 0xC8
     u8 unkcc[4]; ///< 0xCC
@@ -318,13 +324,14 @@ OFFSET_ASSERT(fldUnitAnimCtrl, pResrcUnit, 0);
 OFFSET_ASSERT(fldUnitAnimCtrl, animId, 8);
 OFFSET_ASSERT(fldUnitAnimCtrl, unka, 10);
 OFFSET_ASSERT(fldUnitAnimCtrl, startFrame, 12);
-OFFSET_ASSERT(fldUnitAnimCtrl, unk10, 16);
+OFFSET_ASSERT(fldUnitAnimCtrl, playFlags, 16);
 OFFSET_ASSERT(fldUnitAnimCtrl, blendStart, 20);
 OFFSET_ASSERT(fldUnitAnimCtrl, blendEnd, 24);
 OFFSET_ASSERT(fldUnitAnimCtrl, ctrlMode, 28);
 OFFSET_ASSERT(fldUnitAnimCtrl, unk1d, 29);
 OFFSET_ASSERT(fldUnitAnimCtrl, frameOffset, 30);
 OFFSET_ASSERT(fldUnitAnimCtrl, unk20, 32);
+OFFSET_ASSERT(fldUnitAnimCtrl, animFlags, 42);
 OFFSET_ASSERT(fldUnitAnimCtrl, curTime, 44);
 OFFSET_ASSERT(fldUnitAnimCtrl, playSpeed, 48);
 OFFSET_ASSERT(fldUnitAnimCtrl, animIndex, 52);
@@ -341,6 +348,7 @@ OFFSET_ASSERT(fldUnitAnimCtrl, unka4, 164);
 OFFSET_ASSERT(fldUnitAnimCtrl, prevPosXY, 176);
 OFFSET_ASSERT(fldUnitAnimCtrl, prevZ, 184);
 OFFSET_ASSERT(fldUnitAnimCtrl, unkbc, 188);
+OFFSET_ASSERT(fldUnitAnimCtrl, curX, 192);
 OFFSET_ASSERT(fldUnitAnimCtrl, curY, 196);
 OFFSET_ASSERT(fldUnitAnimCtrl, curZ, 200);
 OFFSET_ASSERT(fldUnitAnimCtrl, unkcc, 204);
@@ -385,26 +393,26 @@ void fldAnimCtrlSetUserData(fldAnimCtrlUserState *a0, s64 a1);
 s64 fldAnimCtrlSetPriority(fldAnimCtrlSlot *a0, s16 a1);
 s64 fldAnimCtrlSetState(fldAnimCtrl_t *a0, u16 a1);
 u16 fldAnimCtrlGetState(fldAnimCtrl_t *pAnimCtrl);
-s64 fldAnimCtrlUpdate(fldAnimCtrl_t *a0, long double a1);
-s64 fldAnimCtrlUpdateStateTime(fldAnimCtrl_t *a0, u16 *a1, long double a2);
-s64 fldAnimCtrlSetFromTable(fldAnimCtrl_t *a0);
-s64 fldAnimCtrlFindEntryID(fldAnimCtrl_t *a0);
+s32 fldAnimCtrlUpdate(fldAnimCtrl_t *a0, long double a1);
+s32 fldAnimCtrlUpdateStateTime(fldAnimCtrl_t *a0, u16 *a1, long double a2);
+s32 fldAnimCtrlSetFromTable(fldAnimCtrl_t *a0);
+s32 fldAnimCtrlFindEntryID(fldAnimCtrl_t *a0);
 s64 fldAnimCtrlGetEntryValue(fldAnimCtrlTable *a0, s32 a1);
-s64 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *a0);
+s32 fldAnimCtrlGetStateFlag(fldAnimCtrl_t *a0);
 fldUnitAnimCtrl *setAnimation(fldUnitAnimCtrl *result);
 char fldAnimCtrlCalcParamRatio(fldAnimCtrl_t *pAnimCtrl, f32 deltaTime);
 s64 fldAnimCtrlSetMoveRatio(fldAnimCtrl_t *a0, f32 a1);
 s64 fldAnimCtrlSetRotRatio(fldAnimCtrl_t *a0, f32 a1);
-s64 fldAnimCtrlGetCondID(fldAnimCtrlCondition *a0);
-s64 fldAnimCtrlGetAnimID(fldAnimCtrl_t *a0);
+s32 fldAnimCtrlGetCondID(fldAnimCtrlCondition *a0);
+s32 fldAnimCtrlGetAnimID(fldAnimCtrl_t *a0);
 f32 fldAnimCtrlGetCondScale(fldAnimCtrlCondParam *a0);
-s64 fldAnimCtrlGetMoveKind(fldAnimCtrl_t *a0);
-s64 fldAnimCtrlGetRotKind(fldAnimCtrl_t *a0);
+s32 fldAnimCtrlGetMoveKind(fldAnimCtrl_t *a0);
+s32 fldAnimCtrlGetRotKind(fldAnimCtrl_t *a0);
 void fldAnimCtrlSetMulSpeed(fldAnimCtrl_t *pAnimCtrl, f32 speed);
 f32 fldAnimCtrlGetSpeed(fldAnimCtrlSpeed *a0);
 char fldAnimCtrlCheckLock(fldAnimCtrl_t *pAnimCtrl);
 char fldAnimCtrlCheckAnimationEnd(fldAnimCtrl_t *pAnimCtrl);
-s64 fldAnimCtrlGetTrackSlotCount(fldAnimCtrl_t *a0);
+s32 fldAnimCtrlGetTrackSlotCount(fldAnimCtrl_t *a0);
 char fldAnimCtrlCalcTranslation(fldAnimCtrl_t *pAnimCtrl, f32 deltaTime);
 #ifdef __cplusplus
 }

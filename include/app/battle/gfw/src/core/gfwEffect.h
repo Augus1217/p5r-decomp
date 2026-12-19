@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/gfw/src/core/gfwNode.h"
+#include "app/battle/btlAction_types.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
 
 /// Size 0x1C.
@@ -160,17 +160,17 @@ public:
     u8 m_unk162[14]; ///< 0x162
 
     virtual ~Effect();
-    static gfw::Effect *Create(void *pData, unsigned int size, char waitForEnd);
+    static gfw::Effect *Create(void *pData, u32 size, char waitForEnd);
     char IsAnimationEnd() const;
     void SetSize(gfw::Vec3 const&scale);
     char IsVisible() const;
-    s64 FadeIn(float a0);
-    s64 FadeOut(float a0);
+    s64 FadeIn(f32 a0);
+    s64 FadeOut(f32 a0);
     void SetCulled(char cull);
     void SetRealTime(char b);
     char IsRealTime() const;
     void Reset();
-    void Update(float deltaTime);
+    void Update(f32 deltaTime);
     static gfw::Effect *StreamRead(gfdStream *pStream);
 };
 }
@@ -197,9 +197,9 @@ OFFSET_ASSERT(gfw::Effect::Fade, m_unkd, 13);
 
 extern "C" {
 gfw::Effect *gfwEffectCreate(u64 a0, u64 a1);
-gfw::Effect *gfwEffectClone(gfw::Effect *a1, char a1_);
+gfw::Effect *gfwEffectClone(gfw::Effect *a1, char a2);
 bool gfwEffectIsReady(gfw::Effect *a1);
-s64 btlResrcUnitCreate(u32 a1, s16 a1_, u8 a3);
+s64 btlResrcUnitCreate(u32 a1, s16 a2, u8 a3);
 void btlBattleStatusSet(btlEnvParam *a0, btlEnvParamValue *a1);
 void btlBattleStatusSave(u32 *a0, btlEnvParamValue *a1);
 }

@@ -15,7 +15,7 @@ public:
     virtual s64 CopyTo(appDeviceParam *a0);
     virtual void Reset();
     virtual s64 Free();
-    virtual s64 Invoke(unsigned long *a0);
+    virtual s64 Invoke(u64 *a0);
 };
 SIZE_ASSERT(appDeviceTicket, 24);
 OFFSET_ASSERT(appDeviceTicket, m_pHandler, 8);
@@ -34,6 +34,6 @@ public:
     virtual s64 SaveDataPackCheckRead();
     virtual s64 SaveDataPackCheckWritten();
     virtual s64 ObjectReset();
-    appDeviceUnit(long a0);
+    appDeviceUnit(s64 a0);
 };
 SIZE_ASSERT(appDeviceUnit, 8);

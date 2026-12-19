@@ -76,7 +76,7 @@ public:
     virtual s64 SetPending();
     virtual s64 Poll();
     virtual s64 IsReady();
-    virtual s64 GetRandomPeer(unsigned long *a0);
+    virtual s64 GetRandomPeer(u64 *a0);
     virtual s64 GetStationNumber();
     virtual s64 IsConnected();
     virtual void Reset();
@@ -392,9 +392,9 @@ extern "C" {
 s64 netPiaDummyJoinStart(netPiaDummyJoinWork *a0, s64 a1, s32 a2, s64 a3);
 s64 netPiaIsProtocolReady(void);
 s64 netPiaDummyJoinPoll(netPiaDummyJoinWork *a0, netPiaPlayerInfo *a1, u32 *a2, s64 a3, void *a4, u32 *a5);
-s64 nxNetFindSlotIndex(netPiaMemberListSource *a0, s64 a1);
+s32 nxNetFindSlotIndex(netPiaMemberListSource *a0, s64 a1);
 long double netPiaDebugPrintMemberIds(netPiaMemberListWork *a0);
-s64 nxNetSlotUpdate(s32 a1, s64 a1_, s64 a3);
+s64 nxNetSlotUpdate(s32 a1, s64 a2, s64 a3);
 s64 nxNetPiaObjectDelete(void *a1);
 s64 netPiaObjectDelete(void *a1);
 }

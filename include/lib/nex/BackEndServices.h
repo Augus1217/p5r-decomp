@@ -2,6 +2,10 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/MembershipInfo.h"
+#include "lib/nex/PseudoSingleton.h"
+#include "lib/nex/StationURL.h"
+#include "lib/nex/qResult.h"
 
 namespace nn { namespace nex { 
 /// Size 0x1F0.
@@ -14,7 +18,8 @@ public:
     {
     public:
         s64 m_vptr; ///< 0x0
-        u8 m_unk8[40]; ///< 0x8
+        u8 m_unk8[8]; ///< 0x8
+        nn::nex::PseudoSingleton m_singleton; ///< 0x10
         s64 m_lock; ///< 0x30
         u8 m_unk38[80]; ///< 0x38
         s64 m_name; ///< 0x88
@@ -70,7 +75,7 @@ public:
     u8 m_isActive; ///< 0x18
     u8 m_unk19[7]; ///< 0x19
     s64 m_callContext; ///< 0x20
-    u8 m_unk28[4]; ///< 0x28
+    u32 m_isReady; ///< 0x28
     u8 m_isStarted; ///< 0x2C
     u8 m_unk2d[3]; ///< 0x2D
     s64 m_pSession; ///< 0x30
@@ -83,7 +88,7 @@ public:
     s64 m_pAuthClient; ///< 0x60
     s64 m_pSocket; ///< 0x68
     s64 m_pBuffer; ///< 0x70
-    u8 m_unk78[24]; ///< 0x78
+    nn::nex::qResult m_result; ///< 0x78
     s64 m_pEventHandler; ///< 0x90
     s32 m_lastError; ///< 0x98
     u8 m_unk9c[4]; ///< 0x9C
@@ -108,7 +113,10 @@ public:
     s64 m_pRendezVousOp; ///< 0x118
     s64 m_pRendezVousOpPending; ///< 0x120
     u8 m_isAutoReconnect; ///< 0x128
-    u8 m_unk129[183]; ///< 0x129
+    u8 m_unk129[7]; ///< 0x129
+    nn::nex::StationURL m_stationUrl; ///< 0x130
+    u8 m_unk1a0[8]; ///< 0x1A0
+    nn::nex::MembershipInfo m_membershipInfo; ///< 0x1A8
     s64 m_serviceId; ///< 0x1E0
     u8 m_isConnected; ///< 0x1E8
     u8 m_unk1e9[7]; ///< 0x1E9
@@ -120,23 +128,23 @@ public:
     s64 SetSandboxAccessKey(nn::nex::String const&a0);
     nn::nex::qResult IsConnected() const;
     s64 GetSecureConnectionClient() const;
-    s64 LoginImpl(nn::nex::CallContext *a0, nn::nex::qResult *a1, char const*a2, char const*a3, char const*a4, unsigned short a5, char const*a6, nn::nex::Credentials **a7, nn::nex::String *a8, nn::nex::AnyObjectHolder<nn::nex::Data, nn::nex::String>*a9);
+    s64 LoginImpl(nn::nex::CallContext *a0, nn::nex::qResult *a1, char const*a2, char const*a3, char const*a4, u16 a5, char const*a6, nn::nex::Credentials **a7, nn::nex::String *a8, nn::nex::AnyObjectHolder<nn::nex::Data, nn::nex::String>*a9);
     s64 PostLogoutCleanup();
     u64 OnLogoutStart(nn::nex::CallContext &a0);
     u64 Logout_(nn::nex::CallContext *a0, nn::nex::Credentials *a1);
-    s64 LogoutImpl(nn::nex::CallContext *a0, nn::nex::Credentials *a1);
+    s32 LogoutImpl(nn::nex::CallContext *a0, nn::nex::Credentials *a1);
     void RegisterPreTerminateCallback(void (*a0)(nn::nex::CallContext *, nn::nex::UserContext const*), nn::nex::UserContext const&a1);
     s64 TerminateCB(nn::nex::CallContext *a0, nn::nex::UserContext const*a1);
     s64 TerminateImpl();
-    s64 TerminateJobIsInProgress() const;
-    s64 LoginJobIsInProgress() const;
+    s32 TerminateJobIsInProgress() const;
+    s32 LoginJobIsInProgress() const;
     s64 OnLoginStart(nn::nex::CallContext &a0);
     s64 RegisterOperationOnCallContext(nn::nex::CallContext &a0, nn::nex::RendezVousOperation &a1);
     s64 GetProtocolRegistry() const;
     s64 RegisterServerProtocols();
     s64 UnregisterServerProtocols();
-    s64 Login(nn::nex::CallContext *a0, char *a1, char *a2, char *a3, unsigned short a4, nn::nex::AnyObjectHolder<> *a5, nn::nex::Credentials **a6, nn::nex::String *a7);
-    s64 LoginWithoutPort(nn::nex::CallContext *a0, char *a1, char *a2, char *a3, nn::nex::AnyObjectHolder<> *a4, nn::nex::Credentials **a5, nn::nex::String *a6);
+    s32 Login(nn::nex::CallContext *a0, char *a1, char *a2, char *a3, u16 a4, nn::nex::AnyObjectHolder<> *a5, nn::nex::Credentials **a6, nn::nex::String *a7);
+    s32 LoginWithoutPort(nn::nex::CallContext *a0, char *a1, char *a2, char *a3, nn::nex::AnyObjectHolder<> *a4, nn::nex::Credentials **a5, nn::nex::String *a6);
 };
 } }
 SIZE_ASSERT(nn::nex::BackEndServices, 496);
@@ -147,7 +155,7 @@ OFFSET_ASSERT(nn::nex::BackEndServices, m_unk14, 20);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_isActive, 24);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_unk19, 25);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_callContext, 32);
-OFFSET_ASSERT(nn::nex::BackEndServices, m_unk28, 40);
+OFFSET_ASSERT(nn::nex::BackEndServices, m_isReady, 40);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_isStarted, 44);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_unk2d, 45);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_pSession, 48);
@@ -160,7 +168,7 @@ OFFSET_ASSERT(nn::nex::BackEndServices, m_pLoginData, 88);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_pAuthClient, 96);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_pSocket, 104);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_pBuffer, 112);
-OFFSET_ASSERT(nn::nex::BackEndServices, m_unk78, 120);
+OFFSET_ASSERT(nn::nex::BackEndServices, m_result, 120);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_pEventHandler, 144);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_lastError, 152);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_unk9c, 156);
@@ -186,12 +194,16 @@ OFFSET_ASSERT(nn::nex::BackEndServices, m_pRendezVousOp, 280);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_pRendezVousOpPending, 288);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_isAutoReconnect, 296);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_unk129, 297);
+OFFSET_ASSERT(nn::nex::BackEndServices, m_stationUrl, 304);
+OFFSET_ASSERT(nn::nex::BackEndServices, m_unk1a0, 416);
+OFFSET_ASSERT(nn::nex::BackEndServices, m_membershipInfo, 424);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_serviceId, 480);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_isConnected, 488);
 OFFSET_ASSERT(nn::nex::BackEndServices, m_unk1e9, 489);
 SIZE_ASSERT(nn::nex::BackEndServices::SharedContext, 224);
 OFFSET_ASSERT(nn::nex::BackEndServices::SharedContext, m_vptr, 0);
 OFFSET_ASSERT(nn::nex::BackEndServices::SharedContext, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::BackEndServices::SharedContext, m_singleton, 16);
 OFFSET_ASSERT(nn::nex::BackEndServices::SharedContext, m_lock, 48);
 OFFSET_ASSERT(nn::nex::BackEndServices::SharedContext, m_unk38, 56);
 OFFSET_ASSERT(nn::nex::BackEndServices::SharedContext, m_name, 136);

@@ -27,7 +27,7 @@ public:
     s64 m_pBuffer; ///< 0x58
     s64 m_pBackup; ///< 0x60
 
-    static s64 Extract(unsigned long a0, long a1);
+    static s64 Extract(u64 a0, s64 a1);
     ~_DDL_DataStoreReqGetInfoV1();
 };
 } }

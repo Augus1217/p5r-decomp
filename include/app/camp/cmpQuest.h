@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/camp/cmpUi.h"
 
 /// Size 0xFA28.
 typedef struct cmpCampQuestDrawWork_tag
@@ -51,7 +52,10 @@ typedef struct cmpCampQuestDrawWork_tag
     s32 hidden; ///< 0x1EB0
     s32 cellSize; ///< 0x1EB4
     s32 lastCellSize; ///< 0x1EB8
-    u8 unk1ebc[16]; ///< 0x1EBC
+    f32 boxPosX; ///< 0x1EBC
+    f32 boxPosY; ///< 0x1EC0
+    f32 boxPosZ; ///< 0x1EC4
+    f32 field_1ec8; ///< 0x1EC8
     s32 boxW; ///< 0x1ECC
     s32 boxH; ///< 0x1ED0
     s32 boxMargin; ///< 0x1ED4
@@ -59,7 +63,10 @@ typedef struct cmpCampQuestDrawWork_tag
     s32 selIdx; ///< 0x1EE0
     s32 rowSize; ///< 0x1EE4
     s32 lastRowSize; ///< 0x1EE8
-    u8 unk1eec[16]; ///< 0x1EEC
+    f32 labelPosX; ///< 0x1EEC
+    f32 labelPosY; ///< 0x1EF0
+    f32 labelPosZ; ///< 0x1EF4
+    f32 field_1ef8; ///< 0x1EF8
     s32 labelW; ///< 0x1EFC
     s32 labelH; ///< 0x1F00
     s32 labelMargin; ///< 0x1F04
@@ -142,7 +149,10 @@ OFFSET_ASSERT(cmpCampQuestDrawWork, scaleVec, 7848);
 OFFSET_ASSERT(cmpCampQuestDrawWork, hidden, 7856);
 OFFSET_ASSERT(cmpCampQuestDrawWork, cellSize, 7860);
 OFFSET_ASSERT(cmpCampQuestDrawWork, lastCellSize, 7864);
-OFFSET_ASSERT(cmpCampQuestDrawWork, unk1ebc, 7868);
+OFFSET_ASSERT(cmpCampQuestDrawWork, boxPosX, 7868);
+OFFSET_ASSERT(cmpCampQuestDrawWork, boxPosY, 7872);
+OFFSET_ASSERT(cmpCampQuestDrawWork, boxPosZ, 7876);
+OFFSET_ASSERT(cmpCampQuestDrawWork, field_1ec8, 7880);
 OFFSET_ASSERT(cmpCampQuestDrawWork, boxW, 7884);
 OFFSET_ASSERT(cmpCampQuestDrawWork, boxH, 7888);
 OFFSET_ASSERT(cmpCampQuestDrawWork, boxMargin, 7892);
@@ -150,7 +160,10 @@ OFFSET_ASSERT(cmpCampQuestDrawWork, boxScale, 7896);
 OFFSET_ASSERT(cmpCampQuestDrawWork, selIdx, 7904);
 OFFSET_ASSERT(cmpCampQuestDrawWork, rowSize, 7908);
 OFFSET_ASSERT(cmpCampQuestDrawWork, lastRowSize, 7912);
-OFFSET_ASSERT(cmpCampQuestDrawWork, unk1eec, 7916);
+OFFSET_ASSERT(cmpCampQuestDrawWork, labelPosX, 7916);
+OFFSET_ASSERT(cmpCampQuestDrawWork, labelPosY, 7920);
+OFFSET_ASSERT(cmpCampQuestDrawWork, labelPosZ, 7924);
+OFFSET_ASSERT(cmpCampQuestDrawWork, field_1ef8, 7928);
 OFFSET_ASSERT(cmpCampQuestDrawWork, labelW, 7932);
 OFFSET_ASSERT(cmpCampQuestDrawWork, labelH, 7936);
 OFFSET_ASSERT(cmpCampQuestDrawWork, labelMargin, 7940);
@@ -280,7 +293,9 @@ typedef struct cmpDrawSceneInit_tag
     s32 vertBase; ///< 0x1E8
     s32 vertCur; ///< 0x1EC
     s32 vertMax; ///< 0x1F0
-    u8 unk1f4[6480]; ///< 0x1F4
+    u8 unk1f4[6472]; ///< 0x1F4
+    f32 stateFrom; ///< 0x1B3C
+    f32 field_1b40; ///< 0x1B40
     s32 stateDur; ///< 0x1B44
     s32 stateCur; ///< 0x1B48
     s32 stateNext; ///< 0x1B4C
@@ -339,6 +354,8 @@ OFFSET_ASSERT(cmpDrawSceneInit, vertBase, 488);
 OFFSET_ASSERT(cmpDrawSceneInit, vertCur, 492);
 OFFSET_ASSERT(cmpDrawSceneInit, vertMax, 496);
 OFFSET_ASSERT(cmpDrawSceneInit, unk1f4, 500);
+OFFSET_ASSERT(cmpDrawSceneInit, stateFrom, 6972);
+OFFSET_ASSERT(cmpDrawSceneInit, field_1b40, 6976);
 OFFSET_ASSERT(cmpDrawSceneInit, stateDur, 6980);
 OFFSET_ASSERT(cmpDrawSceneInit, stateCur, 6984);
 OFFSET_ASSERT(cmpDrawSceneInit, stateNext, 6988);
@@ -468,10 +485,46 @@ OFFSET_ASSERT(cmpDrawSceneReset, frameIdx, 7276);
 OFFSET_ASSERT(cmpDrawSceneReset, loopCount, 7280);
 OFFSET_ASSERT(cmpDrawSceneReset, unk1c74, 7284);
 
+/// Size 0x30.
+typedef struct cmpTransformParam_tag
+{
+    f32 elapsed; ///< 0x0
+    f32 rate; ///< 0x4
+    f32 duration; ///< 0x8
+    f32 valueA; ///< 0xC
+    f32 startA; ///< 0x10
+    f32 endA; ///< 0x14
+    f32 valueB; ///< 0x18
+    f32 startB; ///< 0x1C
+    f32 endB; ///< 0x20
+    f32 valueC; ///< 0x24
+    f32 startC; ///< 0x28
+    f32 endC; ///< 0x2C
+} cmpTransformParam;
+SIZE_ASSERT(cmpTransformParam, 48);
+OFFSET_ASSERT(cmpTransformParam, elapsed, 0);
+OFFSET_ASSERT(cmpTransformParam, rate, 4);
+OFFSET_ASSERT(cmpTransformParam, duration, 8);
+OFFSET_ASSERT(cmpTransformParam, valueA, 12);
+OFFSET_ASSERT(cmpTransformParam, startA, 16);
+OFFSET_ASSERT(cmpTransformParam, endA, 20);
+OFFSET_ASSERT(cmpTransformParam, valueB, 24);
+OFFSET_ASSERT(cmpTransformParam, startB, 28);
+OFFSET_ASSERT(cmpTransformParam, endB, 32);
+OFFSET_ASSERT(cmpTransformParam, valueC, 36);
+OFFSET_ASSERT(cmpTransformParam, startC, 40);
+OFFSET_ASSERT(cmpTransformParam, endC, 44);
+
 /// Size 0x1C78.
 typedef struct cmpDrawTransition_tag
 {
-    u8 unk0[6972]; ///< 0x0
+    u8 unk0[272]; ///< 0x0
+    cmpTransformParam transformA; ///< 0x110
+    cmpTransformParam transformB; ///< 0x140
+    cmpTransformParam transformC; ///< 0x170
+    cmpTransformParam transformD; ///< 0x1A0
+    cmpTransformParam transformE; ///< 0x1D0
+    u8 unk200[6460]; ///< 0x200
     f32 timeCur; ///< 0x1B3C
     f32 timeBegin; ///< 0x1B40
     f32 timeEnd; ///< 0x1B44
@@ -488,6 +541,12 @@ typedef struct cmpDrawTransition_tag
 } cmpDrawTransition;
 SIZE_ASSERT(cmpDrawTransition, 7288);
 OFFSET_ASSERT(cmpDrawTransition, unk0, 0);
+OFFSET_ASSERT(cmpDrawTransition, transformA, 272);
+OFFSET_ASSERT(cmpDrawTransition, transformB, 320);
+OFFSET_ASSERT(cmpDrawTransition, transformC, 368);
+OFFSET_ASSERT(cmpDrawTransition, transformD, 416);
+OFFSET_ASSERT(cmpDrawTransition, transformE, 464);
+OFFSET_ASSERT(cmpDrawTransition, unk200, 512);
 OFFSET_ASSERT(cmpDrawTransition, timeCur, 6972);
 OFFSET_ASSERT(cmpDrawTransition, timeBegin, 6976);
 OFFSET_ASSERT(cmpDrawTransition, timeEnd, 6980);
@@ -520,6 +579,16 @@ OFFSET_ASSERT(cmpQuestAnim, duration, 6960);
 OFFSET_ASSERT(cmpQuestAnim, alpha, 6964);
 OFFSET_ASSERT(cmpQuestAnim, scale, 6968);
 
+/// Size 0x8.
+typedef struct cmpQuestCalendarCell_tag
+{
+    s16 digit; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+} cmpQuestCalendarCell;
+SIZE_ASSERT(cmpQuestCalendarCell, 8);
+OFFSET_ASSERT(cmpQuestCalendarCell, digit, 0);
+OFFSET_ASSERT(cmpQuestCalendarCell, unk2, 2);
+
 /// Size 0x70.
 typedef struct cmpQuestCalendarOwner_tag
 {
@@ -533,7 +602,8 @@ OFFSET_ASSERT(cmpQuestCalendarOwner, pCalState, 104);
 /// Size 0x1F78.
 typedef struct cmpQuestCalendar_tag
 {
-    u8 unk0[12]; ///< 0x0
+    s16 calFlags; ///< 0x0
+    u8 unk2[10]; ///< 0x2
     s32 baseMon; ///< 0xC
     s32 baseDay; ///< 0x10
     u8 pad_14[4]; ///< 0x14
@@ -552,13 +622,23 @@ typedef struct cmpQuestCalendar_tag
     s64 dayM; ///< 0x78
     s64 dayN; ///< 0x80
     s64 dayO; ///< 0x88
-    u8 unk8c[64]; ///< 0x90
+    s64 dayP; ///< 0x90
+    s64 dayQ; ///< 0x98
+    s64 dayR; ///< 0xA0
+    s64 dayS; ///< 0xA8
+    s64 dayT; ///< 0xB0
+    s64 dayU; ///< 0xB8
+    s64 dayV; ///< 0xC0
+    u8 unkc8[5]; ///< 0xC8
+    u8 dayMarks[3]; ///< 0xCD
     s64 weekA; ///< 0xD0
     s64 weekB; ///< 0xD8
     s64 weekC; ///< 0xE0
     s64 weekD; ///< 0xE8
     u8 unkec; ///< 0xF0
-    u8 unked[15]; ///< 0xF1
+    u8 unked[1]; ///< 0xF1
+    cmpQuestCalendarCell focusCell; ///< 0xF2
+    u8 unkfa[6]; ///< 0xFA
     s32 mesIdx; ///< 0x100
     s32 mesState; ///< 0x104
     s32 mesMode; ///< 0x108
@@ -695,7 +775,11 @@ typedef struct cmpQuestCalendar_tag
     f32 statI; ///< 0x1B34
     u8 unk1b10[8]; ///< 0x1B38
     s64 unk1b18; ///< 0x1B40
-    u8 unk1b20[536]; ///< 0x1B48
+    u8 unk1b20[72]; ///< 0x1B48
+    cmpParticleParam particleA; ///< 0x1B90
+    u8 unk1c4c[76]; ///< 0x1C4C
+    cmpParticleParam particleB; ///< 0x1C98
+    u8 unk1d54[12]; ///< 0x1D54
     s64 clearA; ///< 0x1D60
     s32 clearB; ///< 0x1D68
     f32 colorR; ///< 0x1D6C
@@ -806,7 +890,8 @@ typedef struct cmpQuestCalendar_tag
     s32 unk1f4c; ///< 0x1F74
 } cmpQuestCalendar;
 SIZE_ASSERT(cmpQuestCalendar, 8056);
-OFFSET_ASSERT(cmpQuestCalendar, unk0, 0);
+OFFSET_ASSERT(cmpQuestCalendar, calFlags, 0);
+OFFSET_ASSERT(cmpQuestCalendar, unk2, 2);
 OFFSET_ASSERT(cmpQuestCalendar, baseMon, 12);
 OFFSET_ASSERT(cmpQuestCalendar, baseDay, 16);
 OFFSET_ASSERT(cmpQuestCalendar, dayA, 24);
@@ -824,13 +909,23 @@ OFFSET_ASSERT(cmpQuestCalendar, dayL, 112);
 OFFSET_ASSERT(cmpQuestCalendar, dayM, 120);
 OFFSET_ASSERT(cmpQuestCalendar, dayN, 128);
 OFFSET_ASSERT(cmpQuestCalendar, dayO, 136);
-OFFSET_ASSERT(cmpQuestCalendar, unk8c, 144);
+OFFSET_ASSERT(cmpQuestCalendar, dayP, 144);
+OFFSET_ASSERT(cmpQuestCalendar, dayQ, 152);
+OFFSET_ASSERT(cmpQuestCalendar, dayR, 160);
+OFFSET_ASSERT(cmpQuestCalendar, dayS, 168);
+OFFSET_ASSERT(cmpQuestCalendar, dayT, 176);
+OFFSET_ASSERT(cmpQuestCalendar, dayU, 184);
+OFFSET_ASSERT(cmpQuestCalendar, dayV, 192);
+OFFSET_ASSERT(cmpQuestCalendar, unkc8, 200);
+OFFSET_ASSERT(cmpQuestCalendar, dayMarks, 205);
 OFFSET_ASSERT(cmpQuestCalendar, weekA, 208);
 OFFSET_ASSERT(cmpQuestCalendar, weekB, 216);
 OFFSET_ASSERT(cmpQuestCalendar, weekC, 224);
 OFFSET_ASSERT(cmpQuestCalendar, weekD, 232);
 OFFSET_ASSERT(cmpQuestCalendar, unkec, 240);
 OFFSET_ASSERT(cmpQuestCalendar, unked, 241);
+OFFSET_ASSERT(cmpQuestCalendar, focusCell, 242);
+OFFSET_ASSERT(cmpQuestCalendar, unkfa, 250);
 OFFSET_ASSERT(cmpQuestCalendar, mesIdx, 256);
 OFFSET_ASSERT(cmpQuestCalendar, mesState, 260);
 OFFSET_ASSERT(cmpQuestCalendar, mesMode, 264);
@@ -959,6 +1054,10 @@ OFFSET_ASSERT(cmpQuestCalendar, statI, 6964);
 OFFSET_ASSERT(cmpQuestCalendar, unk1b10, 6968);
 OFFSET_ASSERT(cmpQuestCalendar, unk1b18, 6976);
 OFFSET_ASSERT(cmpQuestCalendar, unk1b20, 6984);
+OFFSET_ASSERT(cmpQuestCalendar, particleA, 7056);
+OFFSET_ASSERT(cmpQuestCalendar, unk1c4c, 7244);
+OFFSET_ASSERT(cmpQuestCalendar, particleB, 7320);
+OFFSET_ASSERT(cmpQuestCalendar, unk1d54, 7508);
 OFFSET_ASSERT(cmpQuestCalendar, clearA, 7520);
 OFFSET_ASSERT(cmpQuestCalendar, clearB, 7528);
 OFFSET_ASSERT(cmpQuestCalendar, colorR, 7532);
@@ -1077,7 +1176,10 @@ typedef struct cmpQuestView_tag
     s64 maxWidth; ///< 0x210
     s64 offset; ///< 0x218
     s32 lineHeight; ///< 0x220
-    u8 unk224[2444]; ///< 0x224
+    u8 unk224[200]; ///< 0x224
+    f32 viewOrigin; ///< 0x2EC
+    f32 field_2f0; ///< 0x2F0
+    u8 unk2f4[2236]; ///< 0x2F4
     s64 unkbb0; ///< 0xBB0
 } cmpQuestView;
 SIZE_ASSERT(cmpQuestView, 3000);
@@ -1088,51 +1190,24 @@ OFFSET_ASSERT(cmpQuestView, maxWidth, 528);
 OFFSET_ASSERT(cmpQuestView, offset, 536);
 OFFSET_ASSERT(cmpQuestView, lineHeight, 544);
 OFFSET_ASSERT(cmpQuestView, unk224, 548);
+OFFSET_ASSERT(cmpQuestView, viewOrigin, 748);
+OFFSET_ASSERT(cmpQuestView, field_2f0, 752);
+OFFSET_ASSERT(cmpQuestView, unk2f4, 756);
 OFFSET_ASSERT(cmpQuestView, unkbb0, 2992);
-
-/// Size 0x30.
-typedef struct cmpTransformParam_tag
-{
-    f32 elapsed; ///< 0x0
-    f32 rate; ///< 0x4
-    f32 duration; ///< 0x8
-    f32 valueA; ///< 0xC
-    f32 startA; ///< 0x10
-    f32 endA; ///< 0x14
-    f32 valueB; ///< 0x18
-    f32 startB; ///< 0x1C
-    f32 endB; ///< 0x20
-    f32 valueC; ///< 0x24
-    f32 startC; ///< 0x28
-    f32 endC; ///< 0x2C
-} cmpTransformParam;
-SIZE_ASSERT(cmpTransformParam, 48);
-OFFSET_ASSERT(cmpTransformParam, elapsed, 0);
-OFFSET_ASSERT(cmpTransformParam, rate, 4);
-OFFSET_ASSERT(cmpTransformParam, duration, 8);
-OFFSET_ASSERT(cmpTransformParam, valueA, 12);
-OFFSET_ASSERT(cmpTransformParam, startA, 16);
-OFFSET_ASSERT(cmpTransformParam, endA, 20);
-OFFSET_ASSERT(cmpTransformParam, valueB, 24);
-OFFSET_ASSERT(cmpTransformParam, startB, 28);
-OFFSET_ASSERT(cmpTransformParam, endB, 32);
-OFFSET_ASSERT(cmpTransformParam, valueC, 36);
-OFFSET_ASSERT(cmpTransformParam, startC, 40);
-OFFSET_ASSERT(cmpTransformParam, endC, 44);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmpQuestCurUsualAnimUpdate(cmpQuestAnim *a0);
+s32 cmpQuestCurUsualAnimUpdate(cmpQuestAnim *a0);
 void cmpQuestCalendarSetMonth(cmpQuestCalendar *a0, char a1, s32 a2, u16 *a3);
-s64 cmpCheckEndCampQuest(s64 pState);
+s32 cmpCheckEndCampQuest(s64 pState);
 void cmpQuestRandomPosInit(cmpCampScene *a0);
 s16 *cmpQuestStateInit(cmpQuestView *a0);
 bool cmpQuestFlagTest(u8 *pFlags);
 void cmpDrawInitSceneLayout(cmpDrawSceneInit *a0);
 void cmpDrawResetSceneLayout(cmpDrawSceneReset *a0);
-s64 cmpDrawUpdateTransition(cmpDrawTransition *a0);
-s64 cmpTransformParamUpdate(cmpTransformParam *a0, char a1);
+s32 cmpDrawUpdateTransition(cmpDrawTransition *a0);
+s32 cmpTransformParamUpdate(cmpTransformParam *a0, char a1);
 s64 cmpQuestCalendarMovePrevMonth(cmpQuestCalendar *a0, char a1);
 s64 cmpQuestCalendarSetupDays(cmpQuestCalendar *a0);
 void cmpQuestCalendarSetupHeader(cmpQuestCalendar *a0);

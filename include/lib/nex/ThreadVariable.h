@@ -30,8 +30,8 @@ public:
     s64 m_unk88; ///< 0x90
 
     void EraseNode(void *a0);
-    void DestroyNodes(unsigned long *a0);
-    void DestroyRootNodes(unsigned long *a0);
+    void DestroyNodes(u64 *a0);
+    void DestroyRootNodes(u64 *a0);
 };
 } }
 SIZE_ASSERT(nn::nex::ThreadVariable, 152);

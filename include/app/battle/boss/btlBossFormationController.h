@@ -178,6 +178,6 @@ SIZE_ASSERT(btlPhaseBase, 24);
 OFFSET_ASSERT(btlPhaseBase, m_unk8, 8);
 
 extern "C" {
-f32 btlMatrixMultiply(f32 *a1, _VmathMatrix4 *a1_, f32 *a3);
+f32 btlMatrixMultiply(f32 *a1, _VmathMatrix4 *a2, f32 *a3);
 s64 btlReturnZeroStub(void);
 }

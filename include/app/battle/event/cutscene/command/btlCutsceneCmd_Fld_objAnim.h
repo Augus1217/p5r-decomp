@@ -10,10 +10,12 @@ class CutsceneCmd_Fld_objAnim
 public:
     u8 m_unk8[8]; ///< 0x8
     s32 m_Id; ///< 0x10
-    u8 m_unk14[76]; ///< 0x14
+    u8 m_unk14[68]; ///< 0x14
+    s64 m_Offset; ///< 0x58
     f32 m_fPosX; ///< 0x60
     f32 m_fPosY; ///< 0x64
-    u8 m_unk68[4]; ///< 0x68
+    s16 m_Mode; ///< 0x68
+    u8 m_unk6a[2]; ///< 0x6A
     f32 m_fScale; ///< 0x6C
 
     virtual ~CutsceneCmd_Fld_objAnim();
@@ -21,7 +23,7 @@ public:
     virtual s64 Load();
     virtual s64 IsReady();
     virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     virtual s64 AfterRun();
     virtual s64 CutsceneCmd_Base_Run();
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
@@ -38,9 +40,11 @@ SIZE_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, 112);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_unk8, 8);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_Id, 16);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_unk14, 20);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_Offset, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_fPosX, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_fPosY, 100);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_unk68, 104);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_Mode, 104);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_unk6a, 106);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_fScale, 108);
 
 /// Size 0x108.

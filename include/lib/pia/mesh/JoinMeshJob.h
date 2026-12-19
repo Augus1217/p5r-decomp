@@ -38,10 +38,10 @@ public:
 
     static s64 Create();
     s64 Delete();
-    static nn::pia::Result SetString(unsigned int *a0, char *a1, unsigned int a2, int a3);
+    static nn::pia::Result SetString(u32 *a0, char *a1, u32 a2, s32 a3);
     ~JoinMeshJob();
     void Destroy();
-    s64 StartJoinToHost(nn::pia::transport::StationLocation *hostLocation, nn::pia::common::AsyncContext *context);
+    s32 StartJoinToHost(nn::pia::transport::StationLocation *hostLocation, nn::pia::common::AsyncContext *context);
     s64 FailJoin();
     s64 WaitUntilConnectToHost();
     s64 CompleteJoin();

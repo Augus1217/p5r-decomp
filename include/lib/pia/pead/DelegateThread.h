@@ -13,8 +13,8 @@ public:
     u8 m_unk8[232]; ///< 0x8
     s64 m_pHandler; ///< 0xF0
 
-    DelegateThread(pead::SafeStringBase<char> const&a0, pead::IDelegate2<pead::Thread *, long>*a1, pead::Heap *a2, int a3, pead::MessageQueue::BlockType a4, long a5, int a6, int a7);
-    s64 calc_(long a0);
+    DelegateThread(pead::SafeStringBase<char> const&a0, pead::IDelegate2<pead::Thread *, s64>*a1, pead::Heap *a2, s32 a3, pead::MessageQueue::BlockType a4, s64 a5, s32 a6, s32 a7);
+    s64 calc_(s64 a0);
 };
 }
 SIZE_ASSERT(pead::DelegateThread, 248);

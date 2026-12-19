@@ -153,9 +153,11 @@ typedef struct gfdEPLPostEffectDistortBlurParam_tag
 {
     u8 unk0[4]; ///< 0x0
     s8 strength; ///< 0x4
-    u8 unk5[111]; ///< 0x5
+    u8 unk5[11]; ///< 0x5
+    gfdCurve4 colorCurve; ///< 0x10
     s32 mode; ///< 0x74
-    u8 unk78[200]; ///< 0x78
+    gfdCurve4 alphaCurveA; ///< 0x78
+    gfdCurve4 alphaCurveB; ///< 0xDC
     f32 speedX; ///< 0x140
     f32 speedY; ///< 0x144
     f32 speedZ; ///< 0x148
@@ -165,8 +167,10 @@ SIZE_ASSERT(gfdEPLPostEffectDistortBlurParam, 336);
 OFFSET_ASSERT(gfdEPLPostEffectDistortBlurParam, unk0, 0);
 OFFSET_ASSERT(gfdEPLPostEffectDistortBlurParam, strength, 4);
 OFFSET_ASSERT(gfdEPLPostEffectDistortBlurParam, unk5, 5);
+OFFSET_ASSERT(gfdEPLPostEffectDistortBlurParam, colorCurve, 16);
 OFFSET_ASSERT(gfdEPLPostEffectDistortBlurParam, mode, 116);
-OFFSET_ASSERT(gfdEPLPostEffectDistortBlurParam, unk78, 120);
+OFFSET_ASSERT(gfdEPLPostEffectDistortBlurParam, alphaCurveA, 120);
+OFFSET_ASSERT(gfdEPLPostEffectDistortBlurParam, alphaCurveB, 220);
 OFFSET_ASSERT(gfdEPLPostEffectDistortBlurParam, speedX, 320);
 OFFSET_ASSERT(gfdEPLPostEffectDistortBlurParam, speedY, 324);
 OFFSET_ASSERT(gfdEPLPostEffectDistortBlurParam, speedZ, 328);
@@ -175,21 +179,37 @@ OFFSET_ASSERT(gfdEPLPostEffectDistortBlurParam, speedW, 332);
 /// Size 0x1A4.
 typedef struct gfdEPLPostEffectFillParam_tag
 {
-    u8 unk0[416]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    gfdCurve4 colorRCurve; ///< 0x10
+    gfdCurve4 colorGCurve; ///< 0x74
+    gfdCurve4 colorBCurve; ///< 0xD8
+    gfdCurve4 colorACurve; ///< 0x13C
     s32 flags; ///< 0x1A0
 } gfdEPLPostEffectFillParam;
 SIZE_ASSERT(gfdEPLPostEffectFillParam, 420);
 OFFSET_ASSERT(gfdEPLPostEffectFillParam, unk0, 0);
+OFFSET_ASSERT(gfdEPLPostEffectFillParam, colorRCurve, 16);
+OFFSET_ASSERT(gfdEPLPostEffectFillParam, colorGCurve, 116);
+OFFSET_ASSERT(gfdEPLPostEffectFillParam, colorBCurve, 216);
+OFFSET_ASSERT(gfdEPLPostEffectFillParam, colorACurve, 316);
 OFFSET_ASSERT(gfdEPLPostEffectFillParam, flags, 416);
 
 /// Size 0x1A4.
 typedef struct gfdEPLPostEffectFillSaveParam_tag
 {
-    u8 unk0[416]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    gfdCurve4 colorRCurve; ///< 0x10
+    gfdCurve4 colorGCurve; ///< 0x74
+    gfdCurve4 colorBCurve; ///< 0xD8
+    gfdCurve4 colorACurve; ///< 0x13C
     s32 flags; ///< 0x1A0
 } gfdEPLPostEffectFillSaveParam;
 SIZE_ASSERT(gfdEPLPostEffectFillSaveParam, 420);
 OFFSET_ASSERT(gfdEPLPostEffectFillSaveParam, unk0, 0);
+OFFSET_ASSERT(gfdEPLPostEffectFillSaveParam, colorRCurve, 16);
+OFFSET_ASSERT(gfdEPLPostEffectFillSaveParam, colorGCurve, 116);
+OFFSET_ASSERT(gfdEPLPostEffectFillSaveParam, colorBCurve, 216);
+OFFSET_ASSERT(gfdEPLPostEffectFillSaveParam, colorACurve, 316);
 OFFSET_ASSERT(gfdEPLPostEffectFillSaveParam, flags, 416);
 
 /// Size 0x8.
@@ -217,7 +237,7 @@ typedef struct gfdEPLPostEffectLensFlareParam_tag
     s32 typeId; ///< 0x10
     s32 groupId; ///< 0x14
     s32 subId; ///< 0x18
-    u8 unk1c[100]; ///< 0x1C
+    gfdCurve4 brightnessCurve; ///< 0x1C
     f32 brightness; ///< 0x80
 } gfdEPLPostEffectLensFlareParam;
 SIZE_ASSERT(gfdEPLPostEffectLensFlareParam, 132);
@@ -225,7 +245,7 @@ OFFSET_ASSERT(gfdEPLPostEffectLensFlareParam, unk0, 0);
 OFFSET_ASSERT(gfdEPLPostEffectLensFlareParam, typeId, 16);
 OFFSET_ASSERT(gfdEPLPostEffectLensFlareParam, groupId, 20);
 OFFSET_ASSERT(gfdEPLPostEffectLensFlareParam, subId, 24);
-OFFSET_ASSERT(gfdEPLPostEffectLensFlareParam, unk1c, 28);
+OFFSET_ASSERT(gfdEPLPostEffectLensFlareParam, brightnessCurve, 28);
 OFFSET_ASSERT(gfdEPLPostEffectLensFlareParam, brightness, 128);
 
 /// Size 0x90.
@@ -281,32 +301,40 @@ OFFSET_ASSERT(gfdEPLPostEffectNode, pNext, 96);
 /// Size 0x148.
 typedef struct gfdEPLPostEffectNoiseBlurParam_tag
 {
-    u8 unk0[116]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    gfdCurve4 offsetCurve; ///< 0x10
     s32 mode; ///< 0x74
-    u8 unk78[200]; ///< 0x78
+    gfdCurve4 blurCurve; ///< 0x78
+    gfdCurve4 noiseCurve; ///< 0xDC
     u8 enable; ///< 0x140
     u8 unk141[7]; ///< 0x141
 } gfdEPLPostEffectNoiseBlurParam;
 SIZE_ASSERT(gfdEPLPostEffectNoiseBlurParam, 328);
 OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurParam, unk0, 0);
+OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurParam, offsetCurve, 16);
 OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurParam, mode, 116);
-OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurParam, unk78, 120);
+OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurParam, blurCurve, 120);
+OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurParam, noiseCurve, 220);
 OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurParam, enable, 320);
 OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurParam, unk141, 321);
 
 /// Size 0x144.
 typedef struct gfdEPLPostEffectNoiseBlurSaveParam_tag
 {
-    u8 unk0[116]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    gfdCurve4 offsetCurve; ///< 0x10
     s32 mode; ///< 0x74
-    u8 unk78[200]; ///< 0x78
+    gfdCurve4 blurCurve; ///< 0x78
+    gfdCurve4 noiseCurve; ///< 0xDC
     u8 enable; ///< 0x140
     u8 pad_141[3]; ///< 0x141
 } gfdEPLPostEffectNoiseBlurSaveParam;
 SIZE_ASSERT(gfdEPLPostEffectNoiseBlurSaveParam, 324);
 OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurSaveParam, unk0, 0);
+OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurSaveParam, offsetCurve, 16);
 OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurSaveParam, mode, 116);
-OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurSaveParam, unk78, 120);
+OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurSaveParam, blurCurve, 120);
+OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurSaveParam, noiseCurve, 220);
 OFFSET_ASSERT(gfdEPLPostEffectNoiseBlurSaveParam, enable, 320);
 
 /// Size 0xA0.
@@ -424,9 +452,10 @@ OFFSET_ASSERT(gfdEPLPostEffectPart, lifeMax, 224);
 /// Size 0xF0.
 typedef struct gfdEPLPostEffectRadialBlurParam_tag
 {
-    u8 unk0[116]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    gfdCurve4 strengthCurve; ///< 0x10
     s32 flags; ///< 0x74
-    u8 unk78[100]; ///< 0x78
+    gfdCurve4 centerCurve; ///< 0x78
     f32 centerX; ///< 0xDC
     f32 centerY; ///< 0xE0
     f32 strength; ///< 0xE4
@@ -435,8 +464,9 @@ typedef struct gfdEPLPostEffectRadialBlurParam_tag
 } gfdEPLPostEffectRadialBlurParam;
 SIZE_ASSERT(gfdEPLPostEffectRadialBlurParam, 240);
 OFFSET_ASSERT(gfdEPLPostEffectRadialBlurParam, unk0, 0);
+OFFSET_ASSERT(gfdEPLPostEffectRadialBlurParam, strengthCurve, 16);
 OFFSET_ASSERT(gfdEPLPostEffectRadialBlurParam, flags, 116);
-OFFSET_ASSERT(gfdEPLPostEffectRadialBlurParam, unk78, 120);
+OFFSET_ASSERT(gfdEPLPostEffectRadialBlurParam, centerCurve, 120);
 OFFSET_ASSERT(gfdEPLPostEffectRadialBlurParam, centerX, 220);
 OFFSET_ASSERT(gfdEPLPostEffectRadialBlurParam, centerY, 224);
 OFFSET_ASSERT(gfdEPLPostEffectRadialBlurParam, strength, 228);
@@ -616,11 +646,11 @@ OFFSET_ASSERT(gfdEPLPostEffect_tag_58_t, pData, 0);
 /// Size 0x8.
 struct gfdEPLPostEffect_tag_58_t_0_t
 {
-    u8 unk0[4]; ///< 0x0
+    s32 type; ///< 0x0
     f32 value; ///< 0x4
 };
 SIZE_ASSERT(gfdEPLPostEffect_tag_58_t_0_t, 8);
-OFFSET_ASSERT(gfdEPLPostEffect_tag_58_t_0_t, unk0, 0);
+OFFSET_ASSERT(gfdEPLPostEffect_tag_58_t_0_t, type, 0);
 OFFSET_ASSERT(gfdEPLPostEffect_tag_58_t_0_t, value, 4);
 
 /// Size 0x28.
@@ -629,7 +659,7 @@ struct gfdEPLPostEffect_tag_60_t
     f32 lerpU; ///< 0x0
     f32 lerpX; ///< 0x4
     f32 lerpY; ///< 0x8
-    u8 unkc[1]; ///< 0xC
+    u8 tintA; ///< 0xC
     s8 tintR; ///< 0xD
     s8 tintG; ///< 0xE
     s8 tintB; ///< 0xF
@@ -646,7 +676,7 @@ SIZE_ASSERT(gfdEPLPostEffect_tag_60_t, 40);
 OFFSET_ASSERT(gfdEPLPostEffect_tag_60_t, lerpU, 0);
 OFFSET_ASSERT(gfdEPLPostEffect_tag_60_t, lerpX, 4);
 OFFSET_ASSERT(gfdEPLPostEffect_tag_60_t, lerpY, 8);
-OFFSET_ASSERT(gfdEPLPostEffect_tag_60_t, unkc, 12);
+OFFSET_ASSERT(gfdEPLPostEffect_tag_60_t, tintA, 12);
 OFFSET_ASSERT(gfdEPLPostEffect_tag_60_t, tintR, 13);
 OFFSET_ASSERT(gfdEPLPostEffect_tag_60_t, tintG, 14);
 OFFSET_ASSERT(gfdEPLPostEffect_tag_60_t, tintB, 15);
@@ -748,11 +778,11 @@ void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts
 void gfdEPLPostEffectMonotoneStreamRead(gfdStream *pStream, gfdEPLPostEffectMonotoneParam *a1);
 s32 gfdEPLPostEffectMonotoneStreamWrite(gfdStream *pStream, gfdEPLPostEffectMonotoneParam *a1);
 void gfdEPLPostEffectColorTrackSeek(gfdEPLPostEffectState *a0, f32 a1);
-void gfdEPLPostEffectPartStreamRead(gfdStream *a1, gfdEPLPostEffectPart *a1_);
-s64 gfdEPLPostEffectPartStreamWrite(gfdStream *a1, gfdEPLPostEffectPart *a1_);
+void gfdEPLPostEffectPartStreamRead(gfdStream *a1, gfdEPLPostEffectPart *a2);
+s64 gfdEPLPostEffectPartStreamWrite(gfdStream *a1, gfdEPLPostEffectPart *a2);
 void gfdEPLPostEffectColorFadeSeek(gfdEPLPostEffectState *a0, f32 a1);
-void gfdEPLPostEffectSubPartStreamRead(gfdStream *a1, gfdEPLPostEffectSubPart *a1_);
-s64 gfdEPLPostEffectSubPartStreamWrite(gfdStream *a1, gfdEPLPostEffectSubPart *a1_);
+void gfdEPLPostEffectSubPartStreamRead(gfdStream *a1, gfdEPLPostEffectSubPart *a2);
+s64 gfdEPLPostEffectSubPartStreamWrite(gfdStream *a1, gfdEPLPostEffectSubPart *a2);
 gfdEPLPostEffect *gfdEPLPostEffectCreate(u32 type, void *pParams);
 void gfdEPLPostEffectRelease(gfdEPLPostEffect *pPostEffect);
 gfdEPLPostEffect *gfdEPLPostEffectClone(gfdEPLPostEffect *pSrc);

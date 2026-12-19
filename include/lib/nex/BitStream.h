@@ -11,7 +11,7 @@ public:
     s64 m_vptr; ///< 0x0
     u8 m_isValid; ///< 0x8
     u8 m_unk9[7]; ///< 0x9
-    s64 m_pBuffer; ///< 0x10
+    nn::nex::Buffer *m_pBuffer; ///< 0x10
     s64 m_byteOffset; ///< 0x18
     s32 m_bitOffset; ///< 0x20
     u8 m_unk24[4]; ///< 0x24
@@ -21,11 +21,11 @@ public:
     BitStream(nn::nex::Buffer *a0);
     void AdjustLength();
     ~BitStream();
-    s64 AppendByteImpl(unsigned char a0);
-    u64 AppendRaw(unsigned char const*a0, unsigned long a1);
-    u64 ExtractRaw(unsigned char *a0, unsigned long a1);
-    s64 Append(unsigned char const*a0, unsigned long a1, unsigned long a2);
-    s64 Extract(unsigned char *a0, unsigned long a1, unsigned long a2);
+    s64 AppendByteImpl(u8 a0);
+    u64 AppendRaw(u8 const*a0, u64 a1);
+    u64 ExtractRaw(u8 *a0, u64 a1);
+    s64 Append(u8 const*a0, u64 a1, u64 a2);
+    s64 Extract(u8 *a0, u64 a1, u64 a2);
     void operator<<(nn::nex::Buffer const&a0);
     void operator>>(nn::nex::Buffer &a0);
     void operator>>(nn::nex::BitStream &a0);

@@ -15,7 +15,7 @@ public:
     {
     };
     s64 m_pVtable; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_jobState; ///< 0x8
     u8 m_isQueued; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
     s64 m_pNext; ///< 0x10
@@ -40,8 +40,8 @@ public:
     ~Job();
     nn::nex::String GetTraceInfo() const;
     s64 AddActivity(char const*a0);
-    s64 Wait(unsigned int a0);
-    s64 WaitForCompletion(unsigned int a0);
+    s64 Wait(u32 a0);
+    s64 WaitForCompletion(u32 a0);
     s64 SetState(nn::nex::Job::State a0);
     s64 CancelJob();
     s64 DecoratedExecute();
@@ -54,7 +54,7 @@ public:
 } }
 SIZE_ASSERT(nn::nex::Job, 104);
 OFFSET_ASSERT(nn::nex::Job, m_pVtable, 0);
-OFFSET_ASSERT(nn::nex::Job, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::Job, m_jobState, 8);
 OFFSET_ASSERT(nn::nex::Job, m_isQueued, 12);
 OFFSET_ASSERT(nn::nex::Job, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::Job, m_pNext, 16);
@@ -88,9 +88,9 @@ public:
     s64 m_pEnd; ///< 0x60
     s64 m_nextWorkerId; ///< 0x68
 
-    s64 Start(unsigned int a0);
+    s64 Start(u32 a0);
     ~WorkerThreads();
-    s64 Run(int a0);
+    s64 Run(s32 a0);
     s64 Initialize();
     s64 Teardown();
 };

@@ -13,8 +13,8 @@ public:
     ~btlVoiceUnitSet();
     void OnBattleStart();
     void OnTurnStart(btl::Package *a0);
-    void OnUseSkill(btl::Package *a0, unsigned short a1);
-    s64 OnUseSkillFlag(long a0, long a1, char a2);
+    void OnUseSkill(btl::Package *a0, u16 a1);
+    s64 OnUseSkillFlag(s64 a0, s64 a1, char a2);
     void OnAttack(btl::Package *a0);
     void OnDamage(btl::Package *a0);
     void OnGuard();

@@ -116,25 +116,25 @@ extern "C" {
 #endif
 s64 fldLocalCloneLayout(fldLayoutSource *a0);
 s64 j_gfdMemFree_7(s64 a1);
-s64 fldLocalGetFirstId(u16 *ids);
-s64 fldLocalGetEnemySlot(fldEnemyLayoutSlot *a0);
-s64 fldLocalGetEnemyCount(fldEnemyLayoutEntry *a0);
-s64 fldLocalGetEnemyLayoutCount(fldLocalEnemyLayout *a0);
-s64 fldLocalGetEnemyPathId(fldLocalEnemyPath *a0, u32 a1);
-s64 fldLocalGetEnemyPathKind(fldLocalEnemyPathEntry *a0, u32 a1);
+s32 fldLocalGetFirstId(u16 *ids);
+s32 fldLocalGetEnemySlot(fldEnemyLayoutSlot *a0);
+s32 fldLocalGetEnemyCount(fldEnemyLayoutEntry *a0);
+s32 fldLocalGetEnemyLayoutCount(fldLocalEnemyLayout *a0);
+s32 fldLocalGetEnemyPathId(fldLocalEnemyPath *a0, u32 a1);
+s32 fldLocalGetEnemyPathKind(fldLocalEnemyPathEntry *a0, u32 a1);
 s64 fldLocalGetEnemyFlag(fldEnemyFlagTable *a0, u32 a1);
-s64 fldLocalGetEnemySpawnId(fldLocalEnemySpawn *a0, u32 a1);
-s64 fldLocalGetEnemySpawnKind(fldLocalEnemySpawnEntry *a0, u32 a1);
+s32 fldLocalGetEnemySpawnId(fldLocalEnemySpawn *a0, u32 a1);
+s32 fldLocalGetEnemySpawnKind(fldLocalEnemySpawnEntry *a0, u32 a1);
 s64 fldLocalGetEnemySpawnFlag(fldLocalEnemySpawnFlag *a0, u32 a1);
 s64 fldLocalGetEnemyFevNoStub(s64 a1);
-s64 fldLocalFindEnemyFreeSlot(s64 a1, s64 a1_);
-s64 fldLocalGetAdjustedSymbolNo(s64 a1);
+s64 fldLocalFindEnemyFreeSlot(s64 a1, s64 a2);
+s32 fldLocalGetAdjustedSymbolNo(s64 a1);
 s64 fldLocalFormatEnemyFevPath(char *buf, u16 enemyId, u16 slot);
 s64 fldLocalFormatEnemyBmdPath(char *buf, u16 enemyId, u16 slot);
 s64 fldLocalTableCreate(s64 a1);
 void fldLocalTableSwapEntries(s64 a0);
 s64 j_gfdMemFree_8(s64 a1);
-s64 fldEnemyGetTableRow(u64 *a1, s32 a1_, u32 a3);
+s64 fldEnemyGetTableRow(u64 *a1, s32 a2, u32 a3);
 #ifdef __cplusplus
 }
 #endif

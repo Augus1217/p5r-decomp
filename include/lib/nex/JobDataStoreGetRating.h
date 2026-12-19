@@ -3,6 +3,9 @@
 #include "types.h"
 #include "forward.h"
 #include "lib/nex/PRUDPEndPoint.h"
+#include "lib/nex/_DDL_DataStorePermission.h"
+#include "lib/nex/_DDL_DataStorePreparePostParam.h"
+#include "lib/nex/_DDL_DataStoreReqPostInfoV1.h"
 
 namespace nn { namespace nex { 
 class DataStorePreparePostParamV1
@@ -36,14 +39,15 @@ public:
     s64 m_pResultsEnd; ///< 0x100
     u8 m_unk108[8]; ///< 0x108
     u8 m_isComplete; ///< 0x110
-    u8 m_unk111[199]; ///< 0x111
+    u8 m_unk111[7]; ///< 0x111
+    nn::nex::ProtocolCallContext m_callContext; ///< 0x118
     s64 m_pCallbackData; ///< 0x1D8
 
     ~JobDataStoreGetRating();
     s64 Destroy();
-    nn::nex::qResult Initialize(unsigned int a0, nn::nex::DataStoreLogicServerClientInterface *a1, unsigned long const&a2, nn::nex::qMap<signed char, nn::nex::DataStoreRatingInfo>*a3, unsigned long a4);
-    nn::nex::qResult Initialize(unsigned int a0, nn::nex::DataStoreLogicServerClientInterface *a1, nn::nex::qVector<unsigned long> const&a2, nn::nex::qVector<nn::nex::qMap<signed char, nn::nex::DataStoreRatingInfo> >*a3, nn::nex::qVector<nn::nex::qResult>*a4);
-    void Complete(int *a0);
+    nn::nex::qResult Initialize(u32 a0, nn::nex::DataStoreLogicServerClientInterface *a1, u64 const&a2, nn::nex::qMap<s8, nn::nex::DataStoreRatingInfo>*a3, u64 a4);
+    nn::nex::qResult Initialize(u32 a0, nn::nex::DataStoreLogicServerClientInterface *a1, nn::nex::qVector<u64> const&a2, nn::nex::qVector<nn::nex::qMap<s8, nn::nex::DataStoreRatingInfo> >*a3, nn::nex::qVector<nn::nex::qResult>*a4);
+    void Complete(s32 *a0);
     void ProcessRatingResult();
 };
 } }
@@ -67,6 +71,7 @@ OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pResultsEnd, 256);
 OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_unk108, 264);
 OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_isComplete, 272);
 OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_unk111, 273);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_callContext, 280);
 OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pCallbackData, 472);
 
 namespace nn { namespace nex { 
@@ -90,9 +95,12 @@ struct JobDataStorePostObject
     u8 m_unke4[4]; ///< 0xE4
     s64 m_pName; ///< 0xE8
     s64 m_pExtraData; ///< 0xF0
-    u8 m_unkf8[456]; ///< 0xF8
+    nn::nex::ProtocolCallContext m_callContext; ///< 0xF8
+    nn::nex::_DDL_DataStorePreparePostParamV1 m_prepareParam; ///< 0x1B8
+    u8 m_unk2b8[8]; ///< 0x2B8
     s64 m_pTags; ///< 0x2C0
-    u8 m_unk2c8[128]; ///< 0x2C8
+    nn::nex::_DDL_DataStoreReqPostInfoV1 m_reqPostInfo; ///< 0x2C8
+    u8 m_unk340[8]; ///< 0x340
     s64 m_pBuffer; ///< 0x348
     s64 m_pDataEnd; ///< 0x350
     u8 m_unk358[24]; ///< 0x358
@@ -120,9 +128,12 @@ OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_ownerType, 224);
 OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unke4, 228);
 OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pName, 232);
 OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pExtraData, 240);
-OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unkf8, 248);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_callContext, 248);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_prepareParam, 440);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unk2b8, 696);
 OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pTags, 704);
-OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unk2c8, 712);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_reqPostInfo, 712);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unk340, 832);
 OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pBuffer, 840);
 OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pDataEnd, 848);
 OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unk358, 856);
@@ -136,7 +147,7 @@ class JobDataStorePostObjectV0
 {
 public:
     // layout unknown: no IDB struct
-    void Complete(long *a0);
+    void Complete(s64 *a0);
     s64 Destroy();
 };
 } }

@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
+#include "app/device/nx/appSave.h"
 
 /// Size 0x2230.
 typedef struct itfBustupAnimWork_tag
@@ -52,13 +54,15 @@ OFFSET_ASSERT(itfBustupAnimWork, phaseC, 8748);
 /// Size 0x300.
 typedef struct itfBustupBlinkWork_tag
 {
-    u8 unk0[752]; ///< 0x0
+    u8 unk0[160]; ///< 0x0
+    u8 slots[592]; ///< 0xA0
     s16 slotIndex; ///< 0x2F0
     u8 unk2f2[10]; ///< 0x2F2
     f32 blinkTimer; ///< 0x2FC
 } itfBustupBlinkWork;
 SIZE_ASSERT(itfBustupBlinkWork, 768);
 OFFSET_ASSERT(itfBustupBlinkWork, unk0, 0);
+OFFSET_ASSERT(itfBustupBlinkWork, slots, 160);
 OFFSET_ASSERT(itfBustupBlinkWork, slotIndex, 752);
 OFFSET_ASSERT(itfBustupBlinkWork, unk2f2, 754);
 OFFSET_ASSERT(itfBustupBlinkWork, blinkTimer, 764);
@@ -76,7 +80,8 @@ OFFSET_ASSERT(itfBustupCaptureTexture, pTexInfo, 8);
 /// Size 0x2FC.
 typedef struct itfBustupLipState_tag
 {
-    u8 unk0[724]; ///< 0x0
+    u8 unk0[120]; ///< 0x0
+    u8 slotTable[604]; ///< 0x78
     s32 lipFrame; ///< 0x2D4
     u8 unk2d8[24]; ///< 0x2D8
     s16 slotIndex; ///< 0x2F0
@@ -86,6 +91,7 @@ typedef struct itfBustupLipState_tag
 } itfBustupLipState;
 SIZE_ASSERT(itfBustupLipState, 764);
 OFFSET_ASSERT(itfBustupLipState, unk0, 0);
+OFFSET_ASSERT(itfBustupLipState, slotTable, 120);
 OFFSET_ASSERT(itfBustupLipState, lipFrame, 724);
 OFFSET_ASSERT(itfBustupLipState, unk2d8, 728);
 OFFSET_ASSERT(itfBustupLipState, slotIndex, 752);
@@ -130,7 +136,7 @@ typedef struct itfBustupRect_tag
     f32 uvTop; ///< 0x14
     f32 uvRight; ///< 0x18
     f32 uvBottom; ///< 0x1C
-    u8 unk20[4]; ///< 0x20
+    f32 uvOffset; ///< 0x20
     f32 alpha; ///< 0x24
 } itfBustupRect;
 SIZE_ASSERT(itfBustupRect, 40);
@@ -142,7 +148,7 @@ OFFSET_ASSERT(itfBustupRect, uvLeft, 16);
 OFFSET_ASSERT(itfBustupRect, uvTop, 20);
 OFFSET_ASSERT(itfBustupRect, uvRight, 24);
 OFFSET_ASSERT(itfBustupRect, uvBottom, 28);
-OFFSET_ASSERT(itfBustupRect, unk20, 32);
+OFFSET_ASSERT(itfBustupRect, uvOffset, 32);
 OFFSET_ASSERT(itfBustupRect, alpha, 36);
 
 /// Size 0x3B8.
@@ -537,14 +543,30 @@ OFFSET_ASSERT(itfBustupSlotWork, unk350, 848);
 OFFSET_ASSERT(itfBustupSlotWork, unk354, 852);
 OFFSET_ASSERT(itfBustupSlotWork, unk358, 856);
 
+/// Size 0x8.
+typedef struct itfBustupSparklePos_tag
+{
+    _7A729F41986D5A20E2F0944D97588777 posXY; ///< 0x0
+} itfBustupSparklePos;
+SIZE_ASSERT(itfBustupSparklePos, 8);
+OFFSET_ASSERT(itfBustupSparklePos, posXY, 0);
+
 /// Size 0x32E8.
 typedef struct itfBustupSpriteWork_tag
 {
-    u8 unk0[13024]; ///< 0x0
+    u8 unk0[24]; ///< 0x0
+    itfBustupSparklePos sparklePos; ///< 0x18
+    u8 unk20[292]; ///< 0x20
+    f32 sparkleScale; ///< 0x144
+    u8 unk148[12696]; ///< 0x148
     s64 pSubWork; ///< 0x32E0
 } itfBustupSpriteWork;
 SIZE_ASSERT(itfBustupSpriteWork, 13032);
 OFFSET_ASSERT(itfBustupSpriteWork, unk0, 0);
+OFFSET_ASSERT(itfBustupSpriteWork, sparklePos, 24);
+OFFSET_ASSERT(itfBustupSpriteWork, unk20, 32);
+OFFSET_ASSERT(itfBustupSpriteWork, sparkleScale, 324);
+OFFSET_ASSERT(itfBustupSpriteWork, unk148, 328);
 OFFSET_ASSERT(itfBustupSpriteWork, pSubWork, 13024);
 
 /// Size 0x3498.
@@ -583,7 +605,7 @@ typedef struct itfBustupWork_tag
     itfBustupCaptureTexture *pCapTex; ///< 0x32D8
     u8 unk32e0[416]; ///< 0x32E0
     s64 pTexOut; ///< 0x3480
-    u8 unk3488[8]; ///< 0x3488
+    fldLocalCrowdUnit crowdUnit; ///< 0x3488
     f32 alpha; ///< 0x3490
     u8 pad_3494[4]; ///< 0x3494
 } itfBustupWork;
@@ -621,7 +643,7 @@ OFFSET_ASSERT(itfBustupWork, unk22c4, 8900);
 OFFSET_ASSERT(itfBustupWork, pCapTex, 13016);
 OFFSET_ASSERT(itfBustupWork, unk32e0, 13024);
 OFFSET_ASSERT(itfBustupWork, pTexOut, 13440);
-OFFSET_ASSERT(itfBustupWork, unk3488, 13448);
+OFFSET_ASSERT(itfBustupWork, crowdUnit, 13448);
 OFFSET_ASSERT(itfBustupWork, alpha, 13456);
 
 /// Size 0x28.
@@ -661,11 +683,11 @@ void itfBustupAnimUpdate(itfBustupAnimWork *a0, f32 a1);
 gfdTask *itfBustupEffectDraw(s32 a1);
 void itfBustupDrawExpression(itfBustupSlotWork *a0, s16 a1, s32 a2, f32 a3, f32 a4);
 void itfBustupDrawPartSprite(itfBustupSlotWork *a0, s16 a1, s16 a2, s32 a3, f32 a4, f32 a5);
-void itfBustupSetDimFlag(s64 a1, s64 a1_, s64 a3);
+void itfBustupSetDimFlag(s64 a1, s64 a2, s64 a3);
 void itfBustupDrawSlot(itfBustupSlotWork *pSlot, s64 flags);
 void itfMsgDrawFrameMask(u32 a0, itfMsgFrameRect *a1);
-void itfMsgBustupDrawSprite(s32 a1, u32 a1_, u32 *a3);
-void itfMsgDrawPolyOutline(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7);
+void itfMsgBustupDrawSprite(s32 a1, u32 a2, u32 *a3);
+void itfMsgDrawPolyOutline(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7);
 gfdTask *itfMsgBustupResetWork(void);
 s64 itfBustupTaskCreate(void);
 s64 itfMsgBustupTaskUpdate(gfdTask *a0, f32 a1);
@@ -677,26 +699,26 @@ s64 j_gfdTaskKill_1(gfdTask *a1);
 s64 itfBustupLoadRequest(s32 a0, void *a1);
 s64 itfBustupReleaseTextures(s32 a0, void *a1);
 s64 itfBustupDrawFrameQuads(void);
-s64 itfBustupCalcLipFrame(itfBustupLipWork *a0, s32 a1);
-s64 itfMsgBustupGetLipFrame(s64 a0, itfBustupLipState *a1);
-s64 itfMsgBustupUpdateBlink(itfBustupBlinkWork *a0, f32 a1);
-gfdTask *itfBustupSetCaptureParams(s64 a1, s64 a1_, s64 a3);
-s64 itfBustupTaskCheckLoaded(void);
-s64 itfBustupShow(s64 a1, s64 a1_);
+s32 itfBustupCalcLipFrame(itfBustupLipWork *a0, s32 a1);
+s32 itfMsgBustupGetLipFrame(s64 a0, itfBustupLipState *a1);
+s32 itfMsgBustupUpdateBlink(itfBustupBlinkWork *a0, f32 a1);
+gfdTask *itfBustupSetCaptureParams(s64 a1, s64 a2, s64 a3);
+s32 itfBustupTaskCheckLoaded(void);
+s64 itfBustupShow(s64 a1, s64 a2);
 s64 itfBustupStartAnim(s64 a1);
-gfdTask *itfBustupVoiceSetMouthType(s32 a1, u32 *a1_);
+gfdTask *itfBustupVoiceSetMouthType(s32 a1, u32 *a2);
 void itfBustupVoiceSlotClear(s64 a1);
 gfdTask *itfBustupSetVisible(char a1);
 s64 itfBustupRemove(s64 a1);
-void itfBustupChangeExpression(s64 a1, s64 a1_, s64 a3);
+void itfBustupChangeExpression(s64 a1, s64 a2, s64 a3);
 gfdTask *itfBustupResetFadeParam(s32 a1);
-void itfBustupSetMoveParam(s64 a1, s64 a1_);
+void itfBustupSetMoveParam(s64 a1, s64 a2);
 gfdTask *itfBustupSlotFlagClear(s32 a1);
 f32 *itfBustupInterpolateRect(itfBustupRect *a0, s32 a1, f32 a2);
 f32 itfBustupBuildOutlineQuad(fldQuad *a0, s32 a1, f32 a2);
 void itfBustupDrawAll(s64 a0, itfBustupWork *a1);
 void itfBustupDrawCapture(itfBustupWork *a0);
-void itfBustupDrawQuadOutline(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7);
+void itfBustupDrawQuadOutline(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7);
 s64 itfBustupRequestHide(s64 a1);
 s64 itfBustupStop(s64 a1);
 s64 itfBustupIsHideDone(s64 a1);

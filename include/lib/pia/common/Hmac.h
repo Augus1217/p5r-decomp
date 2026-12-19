@@ -9,7 +9,7 @@ class Hmac
 public:
     // layout unknown: no IDB struct
     Hmac();
-    u64 *Initialize(long a0, void const*a1, unsigned int a2);
-    s64 Compute(long a0, long a1, unsigned int a2);
+    u64 *Initialize(s64 a0, void const*a1, u32 a2);
+    s64 Compute(s64 a0, s64 a1, u32 a2);
 };
 } } }

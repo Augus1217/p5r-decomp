@@ -40,7 +40,9 @@ typedef struct fldScnChangeState_tag
     s16 phase; ///< 0x8
     u8 unka[2]; ///< 0xA
     f32 stateValue; ///< 0xC
-    u8 unk10[40]; ///< 0x10
+    u8 unk10[2]; ///< 0x10
+    u8 flags; ///< 0x12
+    u8 unk13[37]; ///< 0x13
     s64 pArg; ///< 0x38
 } fldScnChangeState;
 SIZE_ASSERT(fldScnChangeState, 64);
@@ -51,26 +53,28 @@ OFFSET_ASSERT(fldScnChangeState, phase, 8);
 OFFSET_ASSERT(fldScnChangeState, unka, 10);
 OFFSET_ASSERT(fldScnChangeState, stateValue, 12);
 OFFSET_ASSERT(fldScnChangeState, unk10, 16);
+OFFSET_ASSERT(fldScnChangeState, flags, 18);
+OFFSET_ASSERT(fldScnChangeState, unk13, 19);
 OFFSET_ASSERT(fldScnChangeState, pArg, 56);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 gfdTask *fldScnChangeCreate(gfdTask *parent, u16 type);
-s64 fldScnChangeUpdate(gfdTask *a1, long double a1_);
+s64 fldScnChangeUpdate(gfdTask *a1, long double a2);
 s64 fldScnChangeShutdown(gfdTask *a0);
-s64 fldScnChangeCheckReady(gfdTask *a0, u64 a1);
+s32 fldScnChangeCheckReady(gfdTask *a0, u64 a1);
 s64 fldScnChangeSetColor(gfdTask *a0, fldScnChangeColor *a1);
 s64 fldScnChangeFadeOut(gfdTask *a0, f32 a1);
 void fldScnChangeFadeStep(fldScnChangeState *a0, long double a1);
 s64 fldScnChangeFadeInStep(gfdTask *a0, f32 a1);
 s64 fldScnChangeSyncFade(gfdTask *a0);
-s64 fldScnChangeCheckEnd(gfdTask *a1);
+s32 fldScnChangeCheckEnd(gfdTask *a1);
 s64 fldScnChangeEnd(gfdTask *a0);
 gfdTask *fldLocalGetScnChangeTask(void);
-s64 fldLocalCheckScnChangeEnd(void);
-s64 fldLocalGetScnChangeFadeType(void);
-s64 fldScnChangeCallSync(s64 a1, s64 a1_);
+s32 fldLocalCheckScnChangeEnd(void);
+s32 fldLocalGetScnChangeFadeType(void);
+s64 fldScnChangeCallSync(s64 a1, s64 a2);
 s64 fldScnChangeQueryReady(void);
 s64 j_fldLocalClearNop(void);
 s64 fldCheckAlwaysTrue(void);

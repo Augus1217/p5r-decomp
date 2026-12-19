@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/utility/utlList.h"
 
 /// Size 0x108.
 typedef struct fldLocalCameraWork_tag
@@ -19,7 +20,9 @@ typedef struct fldPanelMemeWork_tag
     u8 unk0[6]; ///< 0x0
     s16 state; ///< 0x6
     s16 prevState; ///< 0x8
-    u8 unka[198]; ///< 0xA
+    u8 unka[22]; ///< 0xA
+    utlListNodeWork_s searchNode; ///< 0x20
+    u8 unk58[120]; ///< 0x58
     f32 rndTime; ///< 0xD0
     f32 fadeInTime; ///< 0xD4
     u8 unkd8[4]; ///< 0xD8
@@ -44,6 +47,8 @@ OFFSET_ASSERT(fldPanelMemeWork, unk0, 0);
 OFFSET_ASSERT(fldPanelMemeWork, state, 6);
 OFFSET_ASSERT(fldPanelMemeWork, prevState, 8);
 OFFSET_ASSERT(fldPanelMemeWork, unka, 10);
+OFFSET_ASSERT(fldPanelMemeWork, searchNode, 32);
+OFFSET_ASSERT(fldPanelMemeWork, unk58, 88);
 OFFSET_ASSERT(fldPanelMemeWork, rndTime, 208);
 OFFSET_ASSERT(fldPanelMemeWork, fadeInTime, 212);
 OFFSET_ASSERT(fldPanelMemeWork, unkd8, 216);
@@ -126,21 +131,28 @@ OFFSET_ASSERT(fldPanelSearchObjOtDrawParam, unk194, 404);
 /// Size 0x178.
 typedef struct fldPanelSearchObjPanel_tag
 {
-    u8 unk0[32]; ///< 0x0
+    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x4
+    u8 unk8[24]; ///< 0x8
     s64 pSprite; ///< 0x20
     s64 pRectColor; ///< 0x28
     s32 numMode; ///< 0x30
-    u8 unk34[28]; ///< 0x34
+    s32 entryList; ///< 0x34
+    u8 unk38[24]; ///< 0x38
     s32 count; ///< 0x50
     u8 unk54[16]; ///< 0x54
     f32 posX; ///< 0x64
     f32 posY; ///< 0x68
-    u8 unk6c[36]; ///< 0x6C
+    u8 unk6c[16]; ///< 0x6C
+    f32 basePosX; ///< 0x7C
+    f32 basePosY; ///< 0x80
+    u8 unk84[12]; ///< 0x84
     f32 delay; ///< 0x90
     s32 shownCount; ///< 0x94
     u8 unk98[48]; ///< 0x98
     f32 progress; ///< 0xC8
-    u8 unkcc[64]; ///< 0xCC
+    u8 unkcc[48]; ///< 0xCC
+    f32 objColor[4]; ///< 0xFC
     u8 isSelected; ///< 0x10C
     u8 unk10d[35]; ///< 0x10D
     f32 rot; ///< 0x130
@@ -153,20 +165,27 @@ typedef struct fldPanelSearchObjPanel_tag
 } fldPanelSearchObjPanel;
 SIZE_ASSERT(fldPanelSearchObjPanel, 376);
 OFFSET_ASSERT(fldPanelSearchObjPanel, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjPanel, flags, 4);
+OFFSET_ASSERT(fldPanelSearchObjPanel, unk8, 8);
 OFFSET_ASSERT(fldPanelSearchObjPanel, pSprite, 32);
 OFFSET_ASSERT(fldPanelSearchObjPanel, pRectColor, 40);
 OFFSET_ASSERT(fldPanelSearchObjPanel, numMode, 48);
-OFFSET_ASSERT(fldPanelSearchObjPanel, unk34, 52);
+OFFSET_ASSERT(fldPanelSearchObjPanel, entryList, 52);
+OFFSET_ASSERT(fldPanelSearchObjPanel, unk38, 56);
 OFFSET_ASSERT(fldPanelSearchObjPanel, count, 80);
 OFFSET_ASSERT(fldPanelSearchObjPanel, unk54, 84);
 OFFSET_ASSERT(fldPanelSearchObjPanel, posX, 100);
 OFFSET_ASSERT(fldPanelSearchObjPanel, posY, 104);
 OFFSET_ASSERT(fldPanelSearchObjPanel, unk6c, 108);
+OFFSET_ASSERT(fldPanelSearchObjPanel, basePosX, 124);
+OFFSET_ASSERT(fldPanelSearchObjPanel, basePosY, 128);
+OFFSET_ASSERT(fldPanelSearchObjPanel, unk84, 132);
 OFFSET_ASSERT(fldPanelSearchObjPanel, delay, 144);
 OFFSET_ASSERT(fldPanelSearchObjPanel, shownCount, 148);
 OFFSET_ASSERT(fldPanelSearchObjPanel, unk98, 152);
 OFFSET_ASSERT(fldPanelSearchObjPanel, progress, 200);
 OFFSET_ASSERT(fldPanelSearchObjPanel, unkcc, 204);
+OFFSET_ASSERT(fldPanelSearchObjPanel, objColor, 252);
 OFFSET_ASSERT(fldPanelSearchObjPanel, isSelected, 268);
 OFFSET_ASSERT(fldPanelSearchObjPanel, unk10d, 269);
 OFFSET_ASSERT(fldPanelSearchObjPanel, rot, 304);
@@ -337,36 +356,36 @@ SIZE_ASSERT(fldPanelStamp, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldPanelSearchObjectCustomCreate(gfdTask *a1, u32 *a1_, s64 a3, s32 a4, char a5, char a6, long double a7);
+s64 fldPanelSearchObjectCustomCreate(gfdTask *a1, u32 *a2, s64 a3, s32 a4, char a5, char a6, long double a7);
 s64 fldPanelSearchObjCreateFromList(void *entryList, s32 entryCount, long double scale);
 void fldPanelSearchObjOpenItemWindow(s16 a0, char a1, s32 a2);
 s64 fldPanelSearchObjCreateItems(s16 *a1, s32 *x1_0, s32 a3, s32 a4, long double a5);
-s64 fldPanelSearchObjCreateMoney(s64 a1, s64 a1_, long double a3);
-s64 fldPanelSearchObjCreatePersona(s64 a1, s64 a1_, long double a3);
+s64 fldPanelSearchObjCreateMoney(s64 a1, s64 a2, long double a3);
+s64 fldPanelSearchObjCreatePersona(s64 a1, s64 a2, long double a3);
 void fldPanelSearchObjInit(fldPanelSearchObjState_t *a0);
 s64 searchObjUpdate(gfdTask *a0, long double a1, f64 a2, long double a3);
 void **searchObjShutdown(gfdTask *a0);
 void fldPanelSearchObjectDestroy(void);
 char fldPanelSearchObjectTaskExist(void);
-s64 fldIsSubTaskReady(void);
+s32 fldIsSubTaskReady(void);
 s64 fldPanelSearchObjGameDataGet(void);
 void searchObjDrawOT_callback(void *data, fldPanelSearchObjOtDrawParam *a1);
 void fldPanelSearchObjDraw(fldPanelSearchObjPanel *a0, s64 a1, long double a2);
 s64 fldPanelSearchObjDataInit(void);
-s64 fldPanelStampCreate(gfdTask *a1, s16 a1_, s16 a3);
-s64 fldPanelMemeUpdate(gfdTask *a1, f32 a1_);
+s64 fldPanelStampCreate(gfdTask *a1, s16 a2, s16 a3);
+s64 fldPanelMemeUpdate(gfdTask *a1, f32 a2);
 s64 fldPanelSearchObjTaskDestroy(gfdTask *a0);
 void fldPanelSearchObjTBoxSetFlag1(void);
-s64 fldPanelSearchObjTBoxCountOver5(void);
+s32 fldPanelSearchObjTBoxCountOver5(void);
 void fldPanelSearchObjTBoxSetFlag2(void);
-s64 fldPanelSearchObjTBoxCountOver10(void);
-s64 fldPanelSearchObjTBoxIsNull(void);
+s32 fldPanelSearchObjTBoxCountOver10(void);
+s32 fldPanelSearchObjTBoxIsNull(void);
 s64 fldPanelSearchObjAnimSetFree(fldPanelSearchObjAnimSet *animSet);
 void fldPanelMemeSetState(fldPanelMemeWork *a0, u8 a1);
 bool fldPanelSearchObjAnimGroupIsIdle(fldPanelSearchObjAnimGroup *group);
 void fldPanelSearchObjUpdateDraw(__n128 a0, void *a1, fldLocalCameraWork *a2);
 utlListNodeWork_s *fldPanelSearchObjSetSlot(utlListNodeWork_s *node, u16 slot);
-s64 fldPanelSearchObjStampClear(void);
+s32 fldPanelSearchObjStampClear(void);
 #ifdef __cplusplus
 }
 #endif

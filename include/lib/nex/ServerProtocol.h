@@ -27,11 +27,11 @@ public:
     s64 IsAKindOf(char const*a0) const;
     s64 EnforceDeclareSysComponentMacro();
     static s64 IsEnforced();
-    s64 DispatchProtocolMessageWithAttemptCount(unsigned long a0, nn::nex::Message *a1, nn::nex::Message *a2, bool *a3, int *a4, nn::nex::EndPoint *a5);
+    s64 DispatchProtocolMessageWithAttemptCount(u64 a0, nn::nex::Message *a1, nn::nex::Message *a2, bool *a3, s32 *a4, nn::nex::EndPoint *a5);
     s64 UseAttemptCountMethod();
     s64 SetCallError(nn::nex::qResult a0);
-    s64 DispatchCallRequest(unsigned long a0, nn::nex::Message *a1, nn::nex::Message *a2, bool *a3, int *a4, nn::nex::EndPoint *a5);
-    ServerProtocol(unsigned int a0);
+    s64 DispatchCallRequest(u64 a0, nn::nex::Message *a1, nn::nex::Message *a2, bool *a3, s32 *a4, nn::nex::EndPoint *a5);
+    ServerProtocol(u32 a0);
     ~ServerProtocol();
 };
 } }

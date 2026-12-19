@@ -91,9 +91,9 @@ OFFSET_ASSERT(sub_A4DC70_ret_t, subId, 16);
 extern "C" {
 #endif
 sub_A4DC70_ret_t *fldLocalGetSubResrc(fldResrcHolder *a0);
-s64 fldLocalSearchBGHitArea(fldBGMng *a0, _VmathVector3 *a1, fldBGHitResult *a2, u16 a3);
+s32 fldLocalSearchBGHitArea(fldBGMng *a0, _VmathVector3 *a1, fldBGHitResult *a2, u16 a3);
 bool fldLocalCheckBGBits(fldBGMng *a0, void *a1, f32 *a2);
-s64 fldLocalGetBGEntry(fldBGMng *a0, u32 a1, fldBGEntryResult *a2);
+s32 fldLocalGetBGEntry(fldBGMng *a0, u32 a1, fldBGEntryResult *a2);
 #ifdef __cplusplus
 }
 #endif

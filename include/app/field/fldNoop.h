@@ -6,7 +6,7 @@
 /// Size 0x60.
 typedef struct fldCaptureFade_tag
 {
-    u8 unk0[2]; ///< 0x0
+    s16 fadeFlags; ///< 0x0
     s16 phase; ///< 0x2
     s16 frames; ///< 0x4
     s16 mode; ///< 0x6
@@ -33,7 +33,7 @@ typedef struct fldCaptureFade_tag
     s64 pSubName; ///< 0x58
 } fldCaptureFade;
 SIZE_ASSERT(fldCaptureFade, 96);
-OFFSET_ASSERT(fldCaptureFade, unk0, 0);
+OFFSET_ASSERT(fldCaptureFade, fadeFlags, 0);
 OFFSET_ASSERT(fldCaptureFade, phase, 2);
 OFFSET_ASSERT(fldCaptureFade, frames, 4);
 OFFSET_ASSERT(fldCaptureFade, mode, 6);

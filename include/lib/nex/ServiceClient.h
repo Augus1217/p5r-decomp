@@ -15,13 +15,13 @@ public:
     u8 m_isConnected; ///< 0x18
     u8 m_unk19[7]; ///< 0x19
 
-    ServiceClient(unsigned int a0);
+    ServiceClient(u32 a0);
     ~ServiceClient();
     s64 GetProtocolRegistry() const;
-    s64 UseLocalLoopback(unsigned long a0, unsigned int a1);
+    s64 UseLocalLoopback(u64 a0, u32 a1);
     s64 Bind(nn::nex::Credentials *a0);
     s64 Unbind();
-    s64 GetConnection(unsigned short a0) const;
+    s64 GetConnection(u16 a0) const;
     s64 IsConnected() const;
     s64 IsFaulty() const;
     s64 SetDependentRvConnection(nn::nex::ProtocolCallContext *a0) const;

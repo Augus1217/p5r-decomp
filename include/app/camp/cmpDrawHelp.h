@@ -140,7 +140,8 @@ OFFSET_ASSERT(cmpKeyHelpOffset, scaleW, 48);
 /// Size 0x50.
 typedef struct cmpKeyHelpSlots_tag
 {
-    u8 unk0[40]; ///< 0x0
+    f32 slotPos; ///< 0x0
+    u8 unk4[36]; ///< 0x4
     s64 pLayout; ///< 0x28
     s64 pSlotInfo; ///< 0x30
     s64 pOffsets; ///< 0x38
@@ -148,7 +149,8 @@ typedef struct cmpKeyHelpSlots_tag
     s64 pNext; ///< 0x48
 } cmpKeyHelpSlots;
 SIZE_ASSERT(cmpKeyHelpSlots, 80);
-OFFSET_ASSERT(cmpKeyHelpSlots, unk0, 0);
+OFFSET_ASSERT(cmpKeyHelpSlots, slotPos, 0);
+OFFSET_ASSERT(cmpKeyHelpSlots, unk4, 4);
 OFFSET_ASSERT(cmpKeyHelpSlots, pLayout, 40);
 OFFSET_ASSERT(cmpKeyHelpSlots, pSlotInfo, 48);
 OFFSET_ASSERT(cmpKeyHelpSlots, pOffsets, 56);
@@ -208,13 +210,13 @@ extern "C" {
 s64 cmpDrawStateReset(void);
 s64 cmpDrawWorkReset(void);
 void cmpGameDataInit(s64 id);
-s64 cmpMainGetMenuIndex(void);
-void cmpDrawStateSetMenu(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
+s32 cmpMainGetMenuIndex(void);
+void cmpDrawStateSetMenu(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 void cmpDrawWorkSetSelect(s64 a0);
 void cmpDrawStateSetSkillMask(s32 a0);
 s64 cmpKeyHelpUpdate(s64 a1);
 void cmpSetKeyHelp(s16 a0, cmpKeyHelpLayout *a1, cmpKeyHelpOffset *a2, s64 a3);
-s64 cmpIsKeyHelpAllowed(void);
+s32 cmpIsKeyHelpAllowed(void);
 void cmpKeyHelpInit(cmpKeyHelpObject *a0, s64 a1);
 u32 *cmpCopySlotRefs(u32 **dst, s64 *src);
 u32 *cmpListTaskReleaseRefs(cmpKeyHelpObject *a0);

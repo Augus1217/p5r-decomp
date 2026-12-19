@@ -8,25 +8,27 @@ namespace nn { namespace pia { namespace session {
 class SessionSearchCriteria
 {
 public:
-    u8 m_unk0[8]; ///< 0x0
+    u32 m_resultFlags; ///< 0x0
+    u8 m_unk4[4]; ///< 0x4
     s32 m_resultOffset; ///< 0x8
     s32 m_maxResults; ///< 0xC
 
-    nn::pia::Result SetRange(int a3, unsigned int a4);
+    nn::pia::Result SetRange(s32 a3, u32 a4);
     static void NoOp();
     void Trace(nn::pia::common::TraceFlag const&a0) const;
     SessionSearchCriteria();
     ~SessionSearchCriteria();
     void Copy(nn::pia::session::SessionSearchCriteria const&a0);
     void Reset();
-    nn::pia::Result SetResultRange(unsigned int a0, unsigned int a1);
-    s64 GetKeyType() const;
-    s64 GetResultRangeOffset() const;
+    nn::pia::Result SetResultRange(u32 a0, u32 a1);
+    s32 GetKeyType() const;
+    s32 GetResultRangeOffset() const;
     s64 GetResultRangeSize() const;
-    void Trace(unsigned long a0) const;
+    void Trace(u64 a0) const;
 };
 } } }
 SIZE_ASSERT(nn::pia::session::SessionSearchCriteria, 16);
-OFFSET_ASSERT(nn::pia::session::SessionSearchCriteria, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::session::SessionSearchCriteria, m_resultFlags, 0);
+OFFSET_ASSERT(nn::pia::session::SessionSearchCriteria, m_unk4, 4);
 OFFSET_ASSERT(nn::pia::session::SessionSearchCriteria, m_resultOffset, 8);
 OFFSET_ASSERT(nn::pia::session::SessionSearchCriteria, m_maxResults, 12);

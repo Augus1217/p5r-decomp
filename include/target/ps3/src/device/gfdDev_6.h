@@ -18,10 +18,10 @@ extern "C" {
 #endif
 s64 gfdShaderAddressToOffset2(s64 a1);
 void gfdDevShaderStateSetFragmentShader(s64 a0);
-s64 gfdShaderCreateDeviceObject(s64 a1, s64 a1_, s64 a3);
+s64 gfdShaderCreateDeviceObject(s64 a1, s64 a2, s64 a3);
 s64 j_needleReleaseRef_0(s64 a1);
 s64 gfdDevSetCurrentGeometryBuffer(gfdGeometryBuffer *a0);
-s64 gfdDevIsPostEffectSizeChanged(void);
+s32 gfdDevIsPostEffectSizeChanged(void);
 #ifdef __cplusplus
 }
 #endif

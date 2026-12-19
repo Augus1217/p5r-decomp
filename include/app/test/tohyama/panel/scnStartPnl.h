@@ -120,9 +120,9 @@ typedef struct scnStartPanelDispData_tag
     u8 isDone; ///< 0x52
     u8 unk53[1]; ///< 0x53
     s32 dispNum; ///< 0x54
-    u8 unk58[40]; ///< 0x58
+    s32 statusIds[10]; ///< 0x58
     s32 itemCount; ///< 0x80
-    u8 unk84[40]; ///< 0x84
+    s32 labelIds[10]; ///< 0x84
     s32 rowNum; ///< 0xAC
 } scnStartPanelDispData;
 SIZE_ASSERT(scnStartPanelDispData, 176);
@@ -144,9 +144,9 @@ OFFSET_ASSERT(scnStartPanelDispData, isNew, 81);
 OFFSET_ASSERT(scnStartPanelDispData, isDone, 82);
 OFFSET_ASSERT(scnStartPanelDispData, unk53, 83);
 OFFSET_ASSERT(scnStartPanelDispData, dispNum, 84);
-OFFSET_ASSERT(scnStartPanelDispData, unk58, 88);
+OFFSET_ASSERT(scnStartPanelDispData, statusIds, 88);
 OFFSET_ASSERT(scnStartPanelDispData, itemCount, 128);
-OFFSET_ASSERT(scnStartPanelDispData, unk84, 132);
+OFFSET_ASSERT(scnStartPanelDispData, labelIds, 132);
 OFFSET_ASSERT(scnStartPanelDispData, rowNum, 172);
 
 #ifdef __cplusplus
@@ -155,7 +155,7 @@ extern "C" {
 void *sceneStartPanelProc(gfdTask *id, f32 dltTime);
 void sceneStartPanelDell(gfdTask *id);
 gfdTask *startSceneStartPanel2(void);
-s64 syncSceneStartPanel(void);
+s32 syncSceneStartPanel(void);
 void todoSelectHoukago(_scene_start_panel_type *work);
 void sceneStartPanelDispCB(void *data, scnStartPanelDispData *a1);
 void cmmSuddenDeathUpdateEveryDay(void);
@@ -164,10 +164,10 @@ void cmmSuddenDeathResetFlag(void);
 void cmmSuddenDeathIncCount(void);
 void cmmDecSuddenDeathCount(void);
 void cmmDec2SuddenDeathCount(void);
-s64 chkSnsMenu(void);
+s32 chkSnsMenu(void);
 void cmmSetSuddenDeathCount(void);
-s64 cmmChkSuddenDeathDoubt(void);
-s64 cmmChkSuddenDeath(void);
+s32 cmmChkSuddenDeathDoubt(void);
+s32 cmmChkSuddenDeath(void);
 void scrLifesimSetImageNop(void);
 void scrLifesimShowBustupNop(void);
 void scrLifesimHideBustupNop(void);

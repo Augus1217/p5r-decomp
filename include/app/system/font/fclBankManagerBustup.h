@@ -16,7 +16,13 @@ OFFSET_ASSERT(fclBankManagerPos, y, 4);
 /// Size 0x450.
 typedef struct itfBustupEffect_tag
 {
-    u8 unk0[123]; ///< 0x0
+    u8 unk0[44]; ///< 0x0
+    s32 stateFlagsA; ///< 0x2C
+    u8 unk30[20]; ///< 0x30
+    s32 stateFlagsB; ///< 0x44
+    u8 unk48[44]; ///< 0x48
+    s32 stateFlagsC; ///< 0x74
+    u8 unk78[3]; ///< 0x78
     u8 lastIdx; ///< 0x7B
     u8 unk7c[16]; ///< 0x7C
     s8 flagA; ///< 0x8C
@@ -49,7 +55,8 @@ typedef struct itfBustupEffect_tag
     s64 pParam; ///< 0x1F8
     u8 unk200[8]; ///< 0x200
     s32 shown; ///< 0x208
-    u8 unk20c[4]; ///< 0x20C
+    u8 effectFlags; ///< 0x20C
+    u8 unk20d[3]; ///< 0x20D
     f32 posX; ///< 0x210
     f32 posY; ///< 0x214
     s64 scale; ///< 0x218
@@ -94,6 +101,12 @@ typedef struct itfBustupEffect_tag
 } itfBustupEffect;
 SIZE_ASSERT(itfBustupEffect, 1104);
 OFFSET_ASSERT(itfBustupEffect, unk0, 0);
+OFFSET_ASSERT(itfBustupEffect, stateFlagsA, 44);
+OFFSET_ASSERT(itfBustupEffect, unk30, 48);
+OFFSET_ASSERT(itfBustupEffect, stateFlagsB, 68);
+OFFSET_ASSERT(itfBustupEffect, unk48, 72);
+OFFSET_ASSERT(itfBustupEffect, stateFlagsC, 116);
+OFFSET_ASSERT(itfBustupEffect, unk78, 120);
 OFFSET_ASSERT(itfBustupEffect, lastIdx, 123);
 OFFSET_ASSERT(itfBustupEffect, unk7c, 124);
 OFFSET_ASSERT(itfBustupEffect, flagA, 140);
@@ -126,7 +139,8 @@ OFFSET_ASSERT(itfBustupEffect, count, 500);
 OFFSET_ASSERT(itfBustupEffect, pParam, 504);
 OFFSET_ASSERT(itfBustupEffect, unk200, 512);
 OFFSET_ASSERT(itfBustupEffect, shown, 520);
-OFFSET_ASSERT(itfBustupEffect, unk20c, 524);
+OFFSET_ASSERT(itfBustupEffect, effectFlags, 524);
+OFFSET_ASSERT(itfBustupEffect, unk20d, 525);
 OFFSET_ASSERT(itfBustupEffect, posX, 528);
 OFFSET_ASSERT(itfBustupEffect, posY, 532);
 OFFSET_ASSERT(itfBustupEffect, scale, 536);
@@ -257,7 +271,7 @@ s64 fclBankManagerDraw(f32 scale);
 void fclBankManagerSetInitData(s64 a0, s32 a1);
 void fclBankManagerSetInitBuffer(s64 a0, s32 a1);
 void fclBankManagerSetStateFinish(s64 a0);
-s64 fclBankManagerLoadBustup(s64 unitId, s64 charaId, s64 costumeId, s64 variant, s64 mode);
+s32 fclBankManagerLoadBustup(s64 unitId, s64 charaId, s64 costumeId, s64 variant, s64 mode);
 void itfBustupInitParam(s64 a1);
 void itfBustupInitDefaultParam(s64 a1);
 bool fclBankManagerIsSlotLoaded(s64 slot);
@@ -266,7 +280,7 @@ s64 fclBankManagerSetLipState(s64 unitId, s64 state);
 void fclBankManagerQueueSlot(s64 a0);
 void itfBustupSetStateReady(s64 a0);
 fclBankManagerPos *fclBankManagerGetSlotPos(s64 a1);
-s64 itfBustupIsStateReady(s64 slot);
+s32 itfBustupIsStateReady(s64 slot);
 void fclBankManagerGetSlotLayout(s64 a0, s16 *a1, s16 *a2, s16 *a3);
 s64 itfMsgSetSlotParam(u16 a0, itfMsgSlotParam *a1);
 void fclBankManagerClearSlotFlag(s64 a0);
@@ -277,17 +291,17 @@ void itfBustupDrawFrame(itfBustupUnit *a0, u32 a1, u32 a2, long double a3, long 
 void itfBustupDrawUnit(void *a0, u32 a1, u32 a2, f32 a3, f32 a4, f32 a5);
 void itfBustupDrawPart(itfBustupUnit *a0, u32 a1, s32 a2, u32 a3, f32 a4, f32 a5, f32 a6);
 void itfBustupEffectInitParticle(s32 *a0, s16 a1, s16 a2, f32 a3);
-void itfBustupEffectDrawTriangles(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5, f32 a6);
+void itfBustupEffectDrawTriangles(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 void itfBustupEffectInitParamList(s64 a1);
-gfdTask *itfBustupLogAddCount(s16 a1, s16 a1_, s16 a3);
+gfdTask *itfBustupLogAddCount(s16 a1, s16 a2, s16 a3);
 s64 fclBankManagerCreateData(void);
 s64 fldBustupParamReadRequest(void);
-s64 fldBustupParamReadCheck(void);
+s32 fldBustupParamReadCheck(void);
 s64 fldBustupParamSetup(void);
 s64 fldBustupEyePlayParamSetup(void);
-s64 fclBankManagerFindBustupEntry(s64 a1, s64 a1_, s64 a3);
+s64 fclBankManagerFindBustupEntry(s64 a1, s64 a2, s64 a3);
 s64 fclBankManagerFindEntryById(s64 a1);
-s64 frFontBustupGetFlags(s64 a1, s64 a1_);
+s32 frFontBustupGetFlags(s64 a1, s64 a2);
 s64 fclBankManagerStartTask(void);
 s64 fclBankManagerDrawQuiet(f32 a1);
 char *itfBustupReleaseTaskStart(s64 a0, void *a1, u64 *a2, s32 a3);

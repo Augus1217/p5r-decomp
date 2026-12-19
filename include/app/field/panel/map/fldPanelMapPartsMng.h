@@ -28,7 +28,7 @@ OFFSET_ASSERT(fldPanelMapPartsMng_t, pList, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldPanelMapPartsMng_Enumerate(fldMainWork_t **a1, s16 a1_, s16 a3);
+s64 fldPanelMapPartsMng_Enumerate(fldMainWork_t **a1, s16 a2, s16 a3);
 char fldPanelMapPartsMng_Load(fldPanelMapPartsMng_t *a_hManager);
 char fldPanelMapPartsMng_Sync(fldPanelMapPartsMng_t *a_hManager);
 void fldPanelMapPartsMng_Release(fldPanelMapPartsMng_t *a_hManager);

@@ -124,7 +124,7 @@ OFFSET_ASSERT(btlInfoSupportTurn, range, 48);
 OFFSET_ASSERT(btlInfoSupportTurn, unk34, 52);
 
 extern "C" {
-s64 btlInfoSupportAddRequest(btlInfoSupportParam *pSupport, s32 requestId, s32 arg2, s32 arg3, s16 arg4, char flag, u16 limitId, f32 arg7);
+s32 btlInfoSupportAddRequest(btlInfoSupportParam *pSupport, s32 requestId, s32 arg2, s32 arg3, s16 arg4, char flag, u16 limitId, f32 arg7);
 s64 btlInfoSupportSetTurnRequest(btl::InfoSupport *a1);
 s64 btlInfoSupportGetRequestId(btl::InfoSupport *a0);
 }

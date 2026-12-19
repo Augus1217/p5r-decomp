@@ -45,7 +45,7 @@ void shdStatusSetData(shdStatusDispItem *status, s16 id);
 s64 shdWantedExpPanelStart(gfdTask *a0, char a1, u32 a2, char a3);
 s64 btlResultGetExpRun(gfdTask *a0);
 s64 sndSprWorkDestroy(gfdTask *a0);
-s64 btlWantedProcIsOver(void);
+s32 btlWantedProcIsOver(void);
 #ifdef __cplusplus
 }
 #endif

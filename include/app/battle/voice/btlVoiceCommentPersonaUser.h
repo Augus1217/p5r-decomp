@@ -10,10 +10,10 @@ class btlVoiceCommentPersonaUser : public btlMsgDispatcher
 public:
     virtual void OnCounter(btl::Package *a0);
     ~btlVoiceCommentPersonaUser();
-    void OnAttack(long a0, btl::Package *a1);
+    void OnAttack(s64 a0, btl::Package *a1);
     void OnDown(btl::Package *a0);
-    void OnSkill(btl::Package *a0, unsigned short a1);
-    s64 OnSkillFlag(long a0, long a1, char a2);
+    void OnSkill(btl::Package *a0, u16 a1);
+    s64 OnSkillFlag(s64 a0, s64 a1, char a2);
     void OnBuff(btl::Package *a0);
     void OnDebuff(btl::Package *a0);
     virtual void OnReset();

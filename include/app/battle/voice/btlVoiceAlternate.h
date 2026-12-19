@@ -13,10 +13,10 @@ public:
     virtual void OnResume();
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
     ~btlVoiceAlternate();
-    void OnBattleStart(long a0, btl::Package *a1);
+    void OnBattleStart(s64 a0, btl::Package *a1);
     void OnTurnStart(btl::Package *a0);
-    void OnSkillCast(btl::Package *a0, unsigned short a1);
-    s64 OnSkillCastFlagged(long a0, long a1, char a2);
+    void OnSkillCast(btl::Package *a0, u16 a1);
+    s64 OnSkillCastFlagged(s64 a0, s64 a1, char a2);
     void OnAttackHit(btl::Package *a0);
     void OnAttackCritical(btl::Package *a0);
     virtual void OnIdle();

@@ -2,8 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { 
 /// Size 0x20.
@@ -32,11 +31,9 @@ namespace btl { namespace boss {
 class PROSECUTOR : public btl::Boss
 {
 public:
-    s64 m_pHolder; ///< 0x8
-    s64 m_pListNode; ///< 0x10
-    s64 m_pListHead; ///< 0x18
-    s64 m_pProsecutor; ///< 0x20
-    u8 unk28[24]; ///< 0x28
+    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
+    u8 unk28[16]; ///< 0x28
+    s64 m_spTarget; ///< 0x38
     s64 m_pResetUnit; ///< 0x40
     btl::boss::PROSECUTOR_48_t *m_pEntry; ///< 0x48
     s64 m_pCamera; ///< 0x50
@@ -64,15 +61,15 @@ public:
 
     virtual ~PROSECUTOR();
     virtual void Initialize(btl::Package *a0);
-    virtual s64 SortOrder(btl::Package *a0);
+    virtual s32 SortOrder(btl::Package *a0);
     virtual void CreateFormationFilename(char *pBFLFname, btl::Package *pkg);
-    virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, unsigned short a4);
-    virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
-    virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
-    virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
+    virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
+    virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual s64 GetBossFlag();
-    virtual void UpdateTrackedPackages(long package, btlBossProsecutorOnDamageWork *work);
-    virtual s64 SetRate(btlBossProsecutorRateCtx *a0, float a1);
+    virtual void UpdateTrackedPackages(s64 package, btlBossProsecutorOnDamageWork *work);
+    virtual s64 SetRate(btlBossProsecutorRateCtx *a0, f32 a1);
     virtual void Order(btl::Package *pkg, btl::Action *pAction);
     virtual void CalcEfficacy(btl::CalcEfficacyResult *pResult, btl::Package *pkg, btl::Action *pAction);
     virtual void OnReset();
@@ -81,19 +78,19 @@ public:
     void PhaseBeginning(btlBossProsecutorPhaseBegin *a0);
     virtual s64 ActionStandby(btl::Package *a0, btl::Action *a1);
     virtual s64 ActionAIStart(btl::Package *a0, btl::Action *a1);
-    void Update(long delta, btlBossProsecutorUpdateWork *a1);
+    void Update(s64 delta, btlBossProsecutorUpdateWork *a1);
     void AdjustEfficacy(btlBossProsecutorPhaseEndParam *a0);
     s64 ActionDispatch(btl::Package *a0, btlBossProsecutorUpdateEnemyWork *a1);
-    void ActionPrepare(long a0, btlBossProsecutorUpdateWork *a1);
+    void ActionPrepare(s64 a0, btlBossProsecutorUpdateWork *a1);
     s64 ActionEndTurn(btl::Package *a0, btlBossProsecutorUpdateActionWork *a1);
     s64 TryActionEndTurn(btl::Package *a0, btlBossProsecutorUpdateTurnWork *a1);
     s64 ApplyStage();
     s64 ActionAIEnd(btlBossProsecutorPhaseCamera *a0);
-    virtual void HoldUpResult(btl::Package *a0, unsigned int a1);
-    char IsChangeSkillExtensionAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1, unsigned short skillID);
-    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, float a2);
+    virtual void HoldUpResult(btl::Package *a0, u32 a1);
+    char IsChangeSkillExtensionAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1, u16 skillID);
+    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
     s64 UnitUpdateControl();
-    void Update(long a0, long a1, long a2, long a3, int a4);
+    void Update(s64 a0, s64 a1, s64 a2, s64 a3, s32 a4);
     s64 PlayInfoSupportCommand(btl::Package *a0, btlBossProsecutorResetWork *a1);
     void CreateCutscene(btlBossProsecutorOnDead *package);
     s64 GetEnemyId(btlBossProsecutorEventUnit *a0);
@@ -102,11 +99,9 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::PROSECUTOR, 128);
-OFFSET_ASSERT(btl::boss::PROSECUTOR, m_pHolder, 8);
-OFFSET_ASSERT(btl::boss::PROSECUTOR, m_pListNode, 16);
-OFFSET_ASSERT(btl::boss::PROSECUTOR, m_pListHead, 24);
-OFFSET_ASSERT(btl::boss::PROSECUTOR, m_pProsecutor, 32);
+OFFSET_ASSERT(btl::boss::PROSECUTOR, m_spSequenceAnimation, 8);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, unk28, 40);
+OFFSET_ASSERT(btl::boss::PROSECUTOR, m_spTarget, 56);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, m_pResetUnit, 64);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, m_pEntry, 72);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, m_pCamera, 80);
@@ -224,12 +219,14 @@ OFFSET_ASSERT(btlBossProsecutorCamera, isReady, 500);
 /// Size 0x2B0.
 typedef struct btlBossProsecutorCreateUnitParam_tag
 {
-    u8 unk0[680]; ///< 0x0
+    u8 unk0[32]; ///< 0x0
+    u8 unitParamTable[648]; ///< 0x20
     s16 unitId; ///< 0x2A8
     u8 unk2aa[6]; ///< 0x2AA
 } btlBossProsecutorCreateUnitParam;
 SIZE_ASSERT(btlBossProsecutorCreateUnitParam, 688);
 OFFSET_ASSERT(btlBossProsecutorCreateUnitParam, unk0, 0);
+OFFSET_ASSERT(btlBossProsecutorCreateUnitParam, unitParamTable, 32);
 OFFSET_ASSERT(btlBossProsecutorCreateUnitParam, unitId, 680);
 OFFSET_ASSERT(btlBossProsecutorCreateUnitParam, unk2aa, 682);
 

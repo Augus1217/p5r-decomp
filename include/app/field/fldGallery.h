@@ -2,8 +2,10 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2.h"
+#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAction_types.h"
+#include "app/camp/cmpUi.h"
+#include "app/device/nx/appSave.h"
 
 /// Size 0x90.
 typedef struct appMypalaceImageRefs_tag
@@ -99,7 +101,8 @@ typedef struct fclGalleryList_tag
     s64 pFocus; ///< 0x160
     s64 unk158; ///< 0x168
     s64 unk160; ///< 0x170
-    u8 unk168[144]; ///< 0x178
+    u8 unk168[128]; ///< 0x178
+    u8 originPos[16]; ///< 0x1F8
     s64 rectX; ///< 0x208
     s64 rectY; ///< 0x210
     s64 rectW; ///< 0x218
@@ -112,7 +115,8 @@ typedef struct fclGalleryList_tag
     u8 unk240[92]; ///< 0x250
     s32 focusScale; ///< 0x2AC
     s32 sideScale; ///< 0x2B0
-    u8 unk2b4[8]; ///< 0x2B4
+    f32 scaleRatio; ///< 0x2B4
+    f32 field_2b8; ///< 0x2B8
     s32 gapX; ///< 0x2BC
     s32 gapY; ///< 0x2C0
     u8 pad_2c4[4]; ///< 0x2C4
@@ -153,7 +157,8 @@ typedef struct fclGalleryList_tag
     f32 unk3c0; ///< 0x3E0
     f32 unk3c4; ///< 0x3E4
     f32 unk3c8; ///< 0x3E8
-    u8 unk3cc[144]; ///< 0x3EC
+    u8 unk3cc[40]; ///< 0x3EC
+    u8 rectTable[104]; ///< 0x414
     u8 pad_47c[4]; ///< 0x47C
     s64 tileX; ///< 0x480
     s64 tileY; ///< 0x488
@@ -184,7 +189,8 @@ typedef struct fclGalleryList_tag
     s64 unk508; ///< 0x538
     u8 unk510[36]; ///< 0x540
     s32 unk534; ///< 0x564
-    u8 unk538[664]; ///< 0x568
+    u8 unk538[96]; ///< 0x568
+    u8 entryTable[568]; ///< 0x5C8
     s64 unk7d0; ///< 0x800
     s64 unk7d8; ///< 0x808
     s64 unk7e0; ///< 0x810
@@ -192,14 +198,19 @@ typedef struct fclGalleryList_tag
     u8 unk7f0; ///< 0x820
     u8 unk7f1[3]; ///< 0x821
     s32 unk7f4; ///< 0x824
-    u8 unk7f8[36]; ///< 0x828
+    u8 unk7f8[4]; ///< 0x828
+    u8 weightTable[32]; ///< 0x82C
     s32 unk81c; ///< 0x84C
     u8 unk820[72]; ///< 0x850
     s64 hoverScalePair; ///< 0x898
     s64 pressScalePair; ///< 0x8A0
     s64 selectScalePair; ///< 0x8A8
     s32 hoverScale; ///< 0x8B0
-    u8 unk8b4[20]; ///< 0x8B4
+    f32 hoverRate; ///< 0x8B4
+    f32 field_8b8; ///< 0x8B8
+    f32 pressRate; ///< 0x8BC
+    f32 field_8c0; ///< 0x8C0
+    f32 selectRate; ///< 0x8C4
     s64 marginX; ///< 0x8C8
     s64 marginY; ///< 0x8D0
     s64 marginZ; ///< 0x8D8
@@ -248,6 +259,7 @@ OFFSET_ASSERT(fclGalleryList, pFocus, 352);
 OFFSET_ASSERT(fclGalleryList, unk158, 360);
 OFFSET_ASSERT(fclGalleryList, unk160, 368);
 OFFSET_ASSERT(fclGalleryList, unk168, 376);
+OFFSET_ASSERT(fclGalleryList, originPos, 504);
 OFFSET_ASSERT(fclGalleryList, rectX, 520);
 OFFSET_ASSERT(fclGalleryList, rectY, 528);
 OFFSET_ASSERT(fclGalleryList, rectW, 536);
@@ -260,7 +272,8 @@ OFFSET_ASSERT(fclGalleryList, unk238, 584);
 OFFSET_ASSERT(fclGalleryList, unk240, 592);
 OFFSET_ASSERT(fclGalleryList, focusScale, 684);
 OFFSET_ASSERT(fclGalleryList, sideScale, 688);
-OFFSET_ASSERT(fclGalleryList, unk2b4, 692);
+OFFSET_ASSERT(fclGalleryList, scaleRatio, 692);
+OFFSET_ASSERT(fclGalleryList, field_2b8, 696);
 OFFSET_ASSERT(fclGalleryList, gapX, 700);
 OFFSET_ASSERT(fclGalleryList, gapY, 704);
 OFFSET_ASSERT(fclGalleryList, weight, 712);
@@ -298,6 +311,7 @@ OFFSET_ASSERT(fclGalleryList, unk3c0, 992);
 OFFSET_ASSERT(fclGalleryList, unk3c4, 996);
 OFFSET_ASSERT(fclGalleryList, unk3c8, 1000);
 OFFSET_ASSERT(fclGalleryList, unk3cc, 1004);
+OFFSET_ASSERT(fclGalleryList, rectTable, 1044);
 OFFSET_ASSERT(fclGalleryList, tileX, 1152);
 OFFSET_ASSERT(fclGalleryList, tileY, 1160);
 OFFSET_ASSERT(fclGalleryList, tileW, 1168);
@@ -325,6 +339,7 @@ OFFSET_ASSERT(fclGalleryList, unk508, 1336);
 OFFSET_ASSERT(fclGalleryList, unk510, 1344);
 OFFSET_ASSERT(fclGalleryList, unk534, 1380);
 OFFSET_ASSERT(fclGalleryList, unk538, 1384);
+OFFSET_ASSERT(fclGalleryList, entryTable, 1480);
 OFFSET_ASSERT(fclGalleryList, unk7d0, 2048);
 OFFSET_ASSERT(fclGalleryList, unk7d8, 2056);
 OFFSET_ASSERT(fclGalleryList, unk7e0, 2064);
@@ -333,13 +348,18 @@ OFFSET_ASSERT(fclGalleryList, unk7f0, 2080);
 OFFSET_ASSERT(fclGalleryList, unk7f1, 2081);
 OFFSET_ASSERT(fclGalleryList, unk7f4, 2084);
 OFFSET_ASSERT(fclGalleryList, unk7f8, 2088);
+OFFSET_ASSERT(fclGalleryList, weightTable, 2092);
 OFFSET_ASSERT(fclGalleryList, unk81c, 2124);
 OFFSET_ASSERT(fclGalleryList, unk820, 2128);
 OFFSET_ASSERT(fclGalleryList, hoverScalePair, 2200);
 OFFSET_ASSERT(fclGalleryList, pressScalePair, 2208);
 OFFSET_ASSERT(fclGalleryList, selectScalePair, 2216);
 OFFSET_ASSERT(fclGalleryList, hoverScale, 2224);
-OFFSET_ASSERT(fclGalleryList, unk8b4, 2228);
+OFFSET_ASSERT(fclGalleryList, hoverRate, 2228);
+OFFSET_ASSERT(fclGalleryList, field_8b8, 2232);
+OFFSET_ASSERT(fclGalleryList, pressRate, 2236);
+OFFSET_ASSERT(fclGalleryList, field_8c0, 2240);
+OFFSET_ASSERT(fclGalleryList, selectRate, 2244);
 OFFSET_ASSERT(fclGalleryList, marginX, 2248);
 OFFSET_ASSERT(fclGalleryList, marginY, 2256);
 OFFSET_ASSERT(fclGalleryList, marginZ, 2264);
@@ -416,6 +436,46 @@ OFFSET_ASSERT(fclGalleryScroll, rangeY, 48);
 OFFSET_ASSERT(fclGalleryScroll, isLocked, 56);
 OFFSET_ASSERT(fclGalleryScroll, unk3c, 64);
 
+/// Size 0x40.
+typedef struct subBackdropWork_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    u8 unk8[16]; ///< 0x8
+    f32 offX; ///< 0x18
+    f32 offY; ///< 0x1C
+    f32 scrollX; ///< 0x20
+    f32 scrollY; ///< 0x24
+    u8 unk28[8]; ///< 0x28
+    f32 alpha; ///< 0x30
+    s32 drawPrio; ///< 0x34
+    f32 time; ///< 0x38
+    f32 angle; ///< 0x3C
+} subBackdropWork;
+SIZE_ASSERT(subBackdropWork, 64);
+OFFSET_ASSERT(subBackdropWork, posX, 0);
+OFFSET_ASSERT(subBackdropWork, posY, 4);
+OFFSET_ASSERT(subBackdropWork, unk8, 8);
+OFFSET_ASSERT(subBackdropWork, offX, 24);
+OFFSET_ASSERT(subBackdropWork, offY, 28);
+OFFSET_ASSERT(subBackdropWork, scrollX, 32);
+OFFSET_ASSERT(subBackdropWork, scrollY, 36);
+OFFSET_ASSERT(subBackdropWork, unk28, 40);
+OFFSET_ASSERT(subBackdropWork, alpha, 48);
+OFFSET_ASSERT(subBackdropWork, drawPrio, 52);
+OFFSET_ASSERT(subBackdropWork, time, 56);
+OFFSET_ASSERT(subBackdropWork, angle, 60);
+
+/// Size 0xC.
+typedef struct subInfoBoxMode_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s32 mode; ///< 0x8
+} subInfoBoxMode;
+SIZE_ASSERT(subInfoBoxMode, 12);
+OFFSET_ASSERT(subInfoBoxMode, unk0, 0);
+OFFSET_ASSERT(subInfoBoxMode, mode, 8);
+
 /// Size 0x2C80.
 typedef struct fclImageViewerDrawState_tag
 {
@@ -426,7 +486,8 @@ typedef struct fclImageViewerDrawState_tag
     s16 cellX; ///< 0x8
     s16 tabIndex; ///< 0xA
     s16 cellY; ///< 0xC
-    u8 unke[6674]; ///< 0xE
+    u8 unke[6334]; ///< 0xE
+    u8 cellOffsets[340]; ///< 0x18CC
     u8 isShown; ///< 0x1A20
     u8 isSelected; ///< 0x1A21
     u8 isLocked; ///< 0x1A22
@@ -434,14 +495,18 @@ typedef struct fclImageViewerDrawState_tag
     u8 isActive; ///< 0x1A24
     u8 unk1a25[11]; ///< 0x1A25
     s64 pTable; ///< 0x1A30
-    u8 unk1a38[768]; ///< 0x1A38
+    subBackdropWork backdropWork; ///< 0x1A38
+    u8 unk1a78[704]; ///< 0x1A78
     f32 posX; ///< 0x1D38
     f32 posY; ///< 0x1D3C
     f32 offsetX; ///< 0x1D40
     f32 offsetY; ///< 0x1D44
-    u8 unk1d48[2496]; ///< 0x1D48
+    u8 unk1d48[2472]; ///< 0x1D48
+    subInfoBoxMode infoBox; ///< 0x26F0
+    u8 unk26fc[12]; ///< 0x26FC
     s64 pSpriteList; ///< 0x2708
-    u8 unk2710[440]; ///< 0x2710
+    u8 unk2710[288]; ///< 0x2710
+    s32 slotIds[38]; ///< 0x2830
     f32 rangeMin; ///< 0x28C8
     f32 rangeMax; ///< 0x28CC
     u8 unk28d0[212]; ///< 0x28D0
@@ -549,6 +614,7 @@ OFFSET_ASSERT(fclImageViewerDrawState, cellX, 8);
 OFFSET_ASSERT(fclImageViewerDrawState, tabIndex, 10);
 OFFSET_ASSERT(fclImageViewerDrawState, cellY, 12);
 OFFSET_ASSERT(fclImageViewerDrawState, unke, 14);
+OFFSET_ASSERT(fclImageViewerDrawState, cellOffsets, 6348);
 OFFSET_ASSERT(fclImageViewerDrawState, isShown, 6688);
 OFFSET_ASSERT(fclImageViewerDrawState, isSelected, 6689);
 OFFSET_ASSERT(fclImageViewerDrawState, isLocked, 6690);
@@ -556,14 +622,18 @@ OFFSET_ASSERT(fclImageViewerDrawState, unk1a23, 6691);
 OFFSET_ASSERT(fclImageViewerDrawState, isActive, 6692);
 OFFSET_ASSERT(fclImageViewerDrawState, unk1a25, 6693);
 OFFSET_ASSERT(fclImageViewerDrawState, pTable, 6704);
-OFFSET_ASSERT(fclImageViewerDrawState, unk1a38, 6712);
+OFFSET_ASSERT(fclImageViewerDrawState, backdropWork, 6712);
+OFFSET_ASSERT(fclImageViewerDrawState, unk1a78, 6776);
 OFFSET_ASSERT(fclImageViewerDrawState, posX, 7480);
 OFFSET_ASSERT(fclImageViewerDrawState, posY, 7484);
 OFFSET_ASSERT(fclImageViewerDrawState, offsetX, 7488);
 OFFSET_ASSERT(fclImageViewerDrawState, offsetY, 7492);
 OFFSET_ASSERT(fclImageViewerDrawState, unk1d48, 7496);
+OFFSET_ASSERT(fclImageViewerDrawState, infoBox, 9968);
+OFFSET_ASSERT(fclImageViewerDrawState, unk26fc, 9980);
 OFFSET_ASSERT(fclImageViewerDrawState, pSpriteList, 9992);
 OFFSET_ASSERT(fclImageViewerDrawState, unk2710, 10000);
+OFFSET_ASSERT(fclImageViewerDrawState, slotIds, 10288);
 OFFSET_ASSERT(fclImageViewerDrawState, rangeMin, 10440);
 OFFSET_ASSERT(fclImageViewerDrawState, rangeMax, 10444);
 OFFSET_ASSERT(fclImageViewerDrawState, unk28d0, 10448);
@@ -680,7 +750,8 @@ typedef struct fclImageViewerPanel_tag
     s16 rowIdx; ///< 0xA
     s16 colIdx; ///< 0xC
     s16 field_e; ///< 0xE
-    u8 unk10[11004]; ///< 0x10
+    s16 field_10; ///< 0x10
+    u8 unk12[11002]; ///< 0x12
     f32 scrollY; ///< 0x2B0C
     u8 unk2b10[364]; ///< 0x2B10
 } fclImageViewerPanel;
@@ -690,7 +761,8 @@ OFFSET_ASSERT(fclImageViewerPanel, itemIdx, 8);
 OFFSET_ASSERT(fclImageViewerPanel, rowIdx, 10);
 OFFSET_ASSERT(fclImageViewerPanel, colIdx, 12);
 OFFSET_ASSERT(fclImageViewerPanel, field_e, 14);
-OFFSET_ASSERT(fclImageViewerPanel, unk10, 16);
+OFFSET_ASSERT(fclImageViewerPanel, field_10, 16);
+OFFSET_ASSERT(fclImageViewerPanel, unk12, 18);
 OFFSET_ASSERT(fclImageViewerPanel, scrollY, 11020);
 OFFSET_ASSERT(fclImageViewerPanel, unk2b10, 11024);
 
@@ -722,6 +794,111 @@ SIZE_ASSERT(fclImageViewerState, 17);
 OFFSET_ASSERT(fclImageViewerState, unk0, 0);
 OFFSET_ASSERT(fclImageViewerState, unk10, 16);
 
+/// Size 0x48.
+typedef struct fldGalleryCursor_tag
+{
+    s64 origin; ///< 0x0
+    f32 cursorAngle; ///< 0x8
+    f32 cursorZ; ///< 0xC
+    f32 cursorX; ///< 0x10
+    f32 cursorY; ///< 0x14
+    s64 pTarget; ///< 0x18
+    s64 pSelected; ///< 0x20
+    s32 scale; ///< 0x28
+    f32 alpha; ///< 0x2C
+    s32 zoom; ///< 0x30
+    s32 frame; ///< 0x34
+    s64 offset; ///< 0x38
+    s32 slot; ///< 0x40
+    s32 state; ///< 0x44
+} fldGalleryCursor;
+SIZE_ASSERT(fldGalleryCursor, 72);
+OFFSET_ASSERT(fldGalleryCursor, origin, 0);
+OFFSET_ASSERT(fldGalleryCursor, cursorAngle, 8);
+OFFSET_ASSERT(fldGalleryCursor, cursorZ, 12);
+OFFSET_ASSERT(fldGalleryCursor, cursorX, 16);
+OFFSET_ASSERT(fldGalleryCursor, cursorY, 20);
+OFFSET_ASSERT(fldGalleryCursor, pTarget, 24);
+OFFSET_ASSERT(fldGalleryCursor, pSelected, 32);
+OFFSET_ASSERT(fldGalleryCursor, scale, 40);
+OFFSET_ASSERT(fldGalleryCursor, alpha, 44);
+OFFSET_ASSERT(fldGalleryCursor, zoom, 48);
+OFFSET_ASSERT(fldGalleryCursor, frame, 52);
+OFFSET_ASSERT(fldGalleryCursor, offset, 56);
+OFFSET_ASSERT(fldGalleryCursor, slot, 64);
+OFFSET_ASSERT(fldGalleryCursor, state, 68);
+
+/// Size 0x50.
+typedef struct subGalleryBlockParam_tag
+{
+    s32 state; ///< 0x0
+    f32 scaleX; ///< 0x4
+    f32 scaleY; ///< 0x8
+    f32 scaleZ; ///< 0xC
+    u8 unk10[8]; ///< 0x10
+    f32 posX; ///< 0x18
+    f32 posY; ///< 0x1C
+    f32 colorR; ///< 0x20
+    f32 colorG; ///< 0x24
+    f32 colorB; ///< 0x28
+    f32 colorA; ///< 0x2C
+    u8 unk30[16]; ///< 0x30
+    s64 dims; ///< 0x40
+    s64 pNext; ///< 0x48
+} subGalleryBlockParam;
+SIZE_ASSERT(subGalleryBlockParam, 80);
+OFFSET_ASSERT(subGalleryBlockParam, state, 0);
+OFFSET_ASSERT(subGalleryBlockParam, scaleX, 4);
+OFFSET_ASSERT(subGalleryBlockParam, scaleY, 8);
+OFFSET_ASSERT(subGalleryBlockParam, scaleZ, 12);
+OFFSET_ASSERT(subGalleryBlockParam, unk10, 16);
+OFFSET_ASSERT(subGalleryBlockParam, posX, 24);
+OFFSET_ASSERT(subGalleryBlockParam, posY, 28);
+OFFSET_ASSERT(subGalleryBlockParam, colorR, 32);
+OFFSET_ASSERT(subGalleryBlockParam, colorG, 36);
+OFFSET_ASSERT(subGalleryBlockParam, colorB, 40);
+OFFSET_ASSERT(subGalleryBlockParam, colorA, 44);
+OFFSET_ASSERT(subGalleryBlockParam, unk30, 48);
+OFFSET_ASSERT(subGalleryBlockParam, dims, 64);
+OFFSET_ASSERT(subGalleryBlockParam, pNext, 72);
+
+/// Size 0x50.
+typedef struct subGalleryBlockLayout_tag
+{
+    s32 state; ///< 0x0
+    f32 posX; ///< 0x4
+    u8 unk8[16]; ///< 0x8
+    f32 posY; ///< 0x18
+    f32 posZ; ///< 0x1C
+    u8 unk20[32]; ///< 0x20
+    s64 dims; ///< 0x40
+    s64 pNext; ///< 0x48
+} subGalleryBlockLayout;
+SIZE_ASSERT(subGalleryBlockLayout, 80);
+OFFSET_ASSERT(subGalleryBlockLayout, state, 0);
+OFFSET_ASSERT(subGalleryBlockLayout, posX, 4);
+OFFSET_ASSERT(subGalleryBlockLayout, unk8, 8);
+OFFSET_ASSERT(subGalleryBlockLayout, posY, 24);
+OFFSET_ASSERT(subGalleryBlockLayout, posZ, 28);
+OFFSET_ASSERT(subGalleryBlockLayout, unk20, 32);
+OFFSET_ASSERT(subGalleryBlockLayout, dims, 64);
+OFFSET_ASSERT(subGalleryBlockLayout, pNext, 72);
+
+/// Size 0x18.
+typedef struct fldGalleryFrame_tag
+{
+    f32 moveSpd; ///< 0x0
+    f32 moveStep; ///< 0x4
+    s64 pTex; ///< 0x8
+    s32 frameIdx; ///< 0x10
+    u8 pad_14[4]; ///< 0x14
+} fldGalleryFrame;
+SIZE_ASSERT(fldGalleryFrame, 24);
+OFFSET_ASSERT(fldGalleryFrame, moveSpd, 0);
+OFFSET_ASSERT(fldGalleryFrame, moveStep, 4);
+OFFSET_ASSERT(fldGalleryFrame, pTex, 8);
+OFFSET_ASSERT(fldGalleryFrame, frameIdx, 16);
+
 /// Size 0x2C80.
 typedef struct fclImageViewerWork_tag
 {
@@ -729,7 +906,13 @@ typedef struct fclImageViewerWork_tag
     s8 isVisible; ///< 0x1A24
     u8 unk1a25[3]; ///< 0x1A25
     s32 scale; ///< 0x1A28
-    u8 unk1a2c[3588]; ///< 0x1A2C
+    u8 unk1a2c[12]; ///< 0x1A2C
+    fldGalleryCursor cursor; ///< 0x1A38
+    u8 unk1a80[712]; ///< 0x1A80
+    subGalleryBlockParam blockParam; ///< 0x1D48
+    subGalleryBlockLayout blockLayout; ///< 0x1D98
+    fclGalleryList galleryList; ///< 0x1DE8
+    u8 unk2730[256]; ///< 0x2730
     s64 pTitle; ///< 0x2830
     s64 pHeader; ///< 0x2838
     s64 pFooter; ///< 0x2840
@@ -745,21 +928,52 @@ typedef struct fclImageViewerWork_tag
     s64 pOverlay; ///< 0x2890
     u8 unk2898[48]; ///< 0x2898
     s64 fadeSpeed; ///< 0x28C8
-    u8 unk28d0[196]; ///< 0x28D0
+    cmpParticleParam particleParam; ///< 0x28D0
+    u8 unk298c[8]; ///< 0x298C
     s32 frameNum; ///< 0x2994
     s64 frameSize; ///< 0x2998
     s32 ratio; ///< 0x29A0
-    u8 unk29a4[340]; ///< 0x29A4
+    f32 anchorA; ///< 0x29A4
+    f32 field_29a8; ///< 0x29A8
+    f32 anchorB; ///< 0x29AC
+    f32 field_29b0; ///< 0x29B0
+    f32 anchorC; ///< 0x29B4
+    f32 field_29b8; ///< 0x29B8
+    f32 anchorD; ///< 0x29BC
+    f32 field_29c0; ///< 0x29C0
+    f32 anchorE; ///< 0x29C4
+    f32 field_29c8; ///< 0x29C8
+    f32 anchorF; ///< 0x29CC
+    f32 field_29d0; ///< 0x29D0
+    f32 anchorG; ///< 0x29D4
+    f32 field_29d8; ///< 0x29D8
+    f32 anchorH; ///< 0x29DC
+    f32 field_29e0; ///< 0x29E0
+    u8 unk29e4[68]; ///< 0x29E4
+    fclGalleryScroll scroll; ///< 0x2A28
+    u8 unk2a70[64]; ///< 0x2A70
+    fclGalleryPanel panel; ///< 0x2AB0
     s64 slideX; ///< 0x2AF8
     s64 slideY; ///< 0x2B00
     s64 slideLimit; ///< 0x2B08
-    u8 unk2b10[264]; ///< 0x2B10
+    u8 unk2b10[8]; ///< 0x2B10
+    fclGalleryIcon iconA; ///< 0x2B18
+    u8 unk2b40[32]; ///< 0x2B40
+    fclGalleryIcon iconB; ///< 0x2B60
+    u8 unk2b88[32]; ///< 0x2B88
+    fclGalleryIcon iconC; ///< 0x2BA8
+    u8 unk2bd0[32]; ///< 0x2BD0
+    fclGalleryIcon iconD; ///< 0x2BF0
     s32 isDragging; ///< 0x2C18
     s32 ease; ///< 0x2C1C
-    u8 unk2c20[12]; ///< 0x2C20
+    u8 unk2c20[4]; ///< 0x2C20
+    f32 fadeAlpha; ///< 0x2C24
+    f32 field_2c28; ///< 0x2C28
     s32 speed; ///< 0x2C2C
     s64 pTimer; ///< 0x2C30
-    u8 unk2c38[64]; ///< 0x2C38
+    u8 unk2c38[24]; ///< 0x2C38
+    fldGalleryFrame frame; ///< 0x2C50
+    u8 unk2c68[16]; ///< 0x2C68
     s32 selected; ///< 0x2C78
     u8 pad_2c7c[4]; ///< 0x2C7C
 } fclImageViewerWork;
@@ -769,6 +983,12 @@ OFFSET_ASSERT(fclImageViewerWork, isVisible, 6692);
 OFFSET_ASSERT(fclImageViewerWork, unk1a25, 6693);
 OFFSET_ASSERT(fclImageViewerWork, scale, 6696);
 OFFSET_ASSERT(fclImageViewerWork, unk1a2c, 6700);
+OFFSET_ASSERT(fclImageViewerWork, cursor, 6712);
+OFFSET_ASSERT(fclImageViewerWork, unk1a80, 6784);
+OFFSET_ASSERT(fclImageViewerWork, blockParam, 7496);
+OFFSET_ASSERT(fclImageViewerWork, blockLayout, 7576);
+OFFSET_ASSERT(fclImageViewerWork, galleryList, 7656);
+OFFSET_ASSERT(fclImageViewerWork, unk2730, 10032);
 OFFSET_ASSERT(fclImageViewerWork, pTitle, 10288);
 OFFSET_ASSERT(fclImageViewerWork, pHeader, 10296);
 OFFSET_ASSERT(fclImageViewerWork, pFooter, 10304);
@@ -784,51 +1004,53 @@ OFFSET_ASSERT(fclImageViewerWork, pTooltip, 10376);
 OFFSET_ASSERT(fclImageViewerWork, pOverlay, 10384);
 OFFSET_ASSERT(fclImageViewerWork, unk2898, 10392);
 OFFSET_ASSERT(fclImageViewerWork, fadeSpeed, 10440);
-OFFSET_ASSERT(fclImageViewerWork, unk28d0, 10448);
+OFFSET_ASSERT(fclImageViewerWork, particleParam, 10448);
+OFFSET_ASSERT(fclImageViewerWork, unk298c, 10636);
 OFFSET_ASSERT(fclImageViewerWork, frameNum, 10644);
 OFFSET_ASSERT(fclImageViewerWork, frameSize, 10648);
 OFFSET_ASSERT(fclImageViewerWork, ratio, 10656);
-OFFSET_ASSERT(fclImageViewerWork, unk29a4, 10660);
+OFFSET_ASSERT(fclImageViewerWork, anchorA, 10660);
+OFFSET_ASSERT(fclImageViewerWork, field_29a8, 10664);
+OFFSET_ASSERT(fclImageViewerWork, anchorB, 10668);
+OFFSET_ASSERT(fclImageViewerWork, field_29b0, 10672);
+OFFSET_ASSERT(fclImageViewerWork, anchorC, 10676);
+OFFSET_ASSERT(fclImageViewerWork, field_29b8, 10680);
+OFFSET_ASSERT(fclImageViewerWork, anchorD, 10684);
+OFFSET_ASSERT(fclImageViewerWork, field_29c0, 10688);
+OFFSET_ASSERT(fclImageViewerWork, anchorE, 10692);
+OFFSET_ASSERT(fclImageViewerWork, field_29c8, 10696);
+OFFSET_ASSERT(fclImageViewerWork, anchorF, 10700);
+OFFSET_ASSERT(fclImageViewerWork, field_29d0, 10704);
+OFFSET_ASSERT(fclImageViewerWork, anchorG, 10708);
+OFFSET_ASSERT(fclImageViewerWork, field_29d8, 10712);
+OFFSET_ASSERT(fclImageViewerWork, anchorH, 10716);
+OFFSET_ASSERT(fclImageViewerWork, field_29e0, 10720);
+OFFSET_ASSERT(fclImageViewerWork, unk29e4, 10724);
+OFFSET_ASSERT(fclImageViewerWork, scroll, 10792);
+OFFSET_ASSERT(fclImageViewerWork, unk2a70, 10864);
+OFFSET_ASSERT(fclImageViewerWork, panel, 10928);
 OFFSET_ASSERT(fclImageViewerWork, slideX, 11000);
 OFFSET_ASSERT(fclImageViewerWork, slideY, 11008);
 OFFSET_ASSERT(fclImageViewerWork, slideLimit, 11016);
 OFFSET_ASSERT(fclImageViewerWork, unk2b10, 11024);
+OFFSET_ASSERT(fclImageViewerWork, iconA, 11032);
+OFFSET_ASSERT(fclImageViewerWork, unk2b40, 11072);
+OFFSET_ASSERT(fclImageViewerWork, iconB, 11104);
+OFFSET_ASSERT(fclImageViewerWork, unk2b88, 11144);
+OFFSET_ASSERT(fclImageViewerWork, iconC, 11176);
+OFFSET_ASSERT(fclImageViewerWork, unk2bd0, 11216);
+OFFSET_ASSERT(fclImageViewerWork, iconD, 11248);
 OFFSET_ASSERT(fclImageViewerWork, isDragging, 11288);
 OFFSET_ASSERT(fclImageViewerWork, ease, 11292);
 OFFSET_ASSERT(fclImageViewerWork, unk2c20, 11296);
+OFFSET_ASSERT(fclImageViewerWork, fadeAlpha, 11300);
+OFFSET_ASSERT(fclImageViewerWork, field_2c28, 11304);
 OFFSET_ASSERT(fclImageViewerWork, speed, 11308);
 OFFSET_ASSERT(fclImageViewerWork, pTimer, 11312);
 OFFSET_ASSERT(fclImageViewerWork, unk2c38, 11320);
+OFFSET_ASSERT(fclImageViewerWork, frame, 11344);
+OFFSET_ASSERT(fclImageViewerWork, unk2c68, 11368);
 OFFSET_ASSERT(fclImageViewerWork, selected, 11384);
-
-/// Size 0xE0.
-typedef struct fclImageViewer_tag
-{
-    u8 unk0[8]; ///< 0x0
-    fclImageViewerRef *pAllocator; ///< 0x8
-    s64 pNodes; ///< 0x10
-    s64 selected; ///< 0x18
-    u8 unk20[8]; ///< 0x20
-    s64 unk28; ///< 0x28
-    u8 unk30[144]; ///< 0x30
-    s64 pRefCounted; ///< 0xC0
-    fclImageViewerSliderRef *pSlider; ///< 0xC8
-    fclImageViewerState *pSelectList; ///< 0xD0
-    s16 mode; ///< 0xD8
-    u8 pad_da[6]; ///< 0xDA
-} fclImageViewer;
-SIZE_ASSERT(fclImageViewer, 224);
-OFFSET_ASSERT(fclImageViewer, unk0, 0);
-OFFSET_ASSERT(fclImageViewer, pAllocator, 8);
-OFFSET_ASSERT(fclImageViewer, pNodes, 16);
-OFFSET_ASSERT(fclImageViewer, selected, 24);
-OFFSET_ASSERT(fclImageViewer, unk20, 32);
-OFFSET_ASSERT(fclImageViewer, unk28, 40);
-OFFSET_ASSERT(fclImageViewer, unk30, 48);
-OFFSET_ASSERT(fclImageViewer, pRefCounted, 192);
-OFFSET_ASSERT(fclImageViewer, pSlider, 200);
-OFFSET_ASSERT(fclImageViewer, pSelectList, 208);
-OFFSET_ASSERT(fclImageViewer, mode, 216);
 
 /// Size 0x90.
 typedef struct fldBindingSlots_tag
@@ -890,6 +1112,35 @@ OFFSET_ASSERT(fldBindingSlots, slotGrade, 128);
 OFFSET_ASSERT(fldBindingSlots, unk81, 129);
 OFFSET_ASSERT(fldBindingSlots, pNinth, 136);
 
+/// Size 0xE0.
+typedef struct fclImageViewer_tag
+{
+    u8 unk0[8]; ///< 0x0
+    fclImageViewerRef *pAllocator; ///< 0x8
+    s64 pNodes; ///< 0x10
+    s64 selected; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    s64 unk28; ///< 0x28
+    fldBindingSlots bindingSlots; ///< 0x30
+    s64 pRefCounted; ///< 0xC0
+    fclImageViewerSliderRef *pSlider; ///< 0xC8
+    fclImageViewerState *pSelectList; ///< 0xD0
+    s16 mode; ///< 0xD8
+    u8 pad_da[6]; ///< 0xDA
+} fclImageViewer;
+SIZE_ASSERT(fclImageViewer, 224);
+OFFSET_ASSERT(fclImageViewer, unk0, 0);
+OFFSET_ASSERT(fclImageViewer, pAllocator, 8);
+OFFSET_ASSERT(fclImageViewer, pNodes, 16);
+OFFSET_ASSERT(fclImageViewer, selected, 24);
+OFFSET_ASSERT(fclImageViewer, unk20, 32);
+OFFSET_ASSERT(fclImageViewer, unk28, 40);
+OFFSET_ASSERT(fclImageViewer, bindingSlots, 48);
+OFFSET_ASSERT(fclImageViewer, pRefCounted, 192);
+OFFSET_ASSERT(fclImageViewer, pSlider, 200);
+OFFSET_ASSERT(fclImageViewer, pSelectList, 208);
+OFFSET_ASSERT(fclImageViewer, mode, 216);
+
 /// Size 0x8.
 typedef struct fldEntryArray_tag
 {
@@ -914,51 +1165,19 @@ OFFSET_ASSERT(fldEntryList, unk10, 16);
 OFFSET_ASSERT(fldEntryList, pEntries, 304);
 OFFSET_ASSERT(fldEntryList, entryNum, 312);
 
-/// Size 0x48.
-typedef struct fldGalleryCursor_tag
-{
-    s64 origin; ///< 0x0
-    u8 unk8[4]; ///< 0x8
-    f32 cursorZ; ///< 0xC
-    f32 cursorX; ///< 0x10
-    f32 cursorY; ///< 0x14
-    s64 pTarget; ///< 0x18
-    s64 pSelected; ///< 0x20
-    s32 scale; ///< 0x28
-    f32 alpha; ///< 0x2C
-    s32 zoom; ///< 0x30
-    s32 frame; ///< 0x34
-    s64 offset; ///< 0x38
-    s32 slot; ///< 0x40
-    s32 state; ///< 0x44
-} fldGalleryCursor;
-SIZE_ASSERT(fldGalleryCursor, 72);
-OFFSET_ASSERT(fldGalleryCursor, origin, 0);
-OFFSET_ASSERT(fldGalleryCursor, unk8, 8);
-OFFSET_ASSERT(fldGalleryCursor, cursorZ, 12);
-OFFSET_ASSERT(fldGalleryCursor, cursorX, 16);
-OFFSET_ASSERT(fldGalleryCursor, cursorY, 20);
-OFFSET_ASSERT(fldGalleryCursor, pTarget, 24);
-OFFSET_ASSERT(fldGalleryCursor, pSelected, 32);
-OFFSET_ASSERT(fldGalleryCursor, scale, 40);
-OFFSET_ASSERT(fldGalleryCursor, alpha, 44);
-OFFSET_ASSERT(fldGalleryCursor, zoom, 48);
-OFFSET_ASSERT(fldGalleryCursor, frame, 52);
-OFFSET_ASSERT(fldGalleryCursor, offset, 56);
-OFFSET_ASSERT(fldGalleryCursor, slot, 64);
-OFFSET_ASSERT(fldGalleryCursor, state, 68);
-
 /// Size 0x44.
 typedef struct fldGalleryFadeRange_tag
 {
-    u8 unk0[52]; ///< 0x0
+    f32 timeline; ///< 0x0
+    u8 unk4[48]; ///< 0x4
     f32 fadeInStart; ///< 0x34
     f32 fadeInEnd; ///< 0x38
     f32 fadeOutStart; ///< 0x3C
     f32 fadeOutEnd; ///< 0x40
 } fldGalleryFadeRange;
 SIZE_ASSERT(fldGalleryFadeRange, 68);
-OFFSET_ASSERT(fldGalleryFadeRange, unk0, 0);
+OFFSET_ASSERT(fldGalleryFadeRange, timeline, 0);
+OFFSET_ASSERT(fldGalleryFadeRange, unk4, 4);
 OFFSET_ASSERT(fldGalleryFadeRange, fadeInStart, 52);
 OFFSET_ASSERT(fldGalleryFadeRange, fadeInEnd, 56);
 OFFSET_ASSERT(fldGalleryFadeRange, fadeOutStart, 60);
@@ -992,21 +1211,6 @@ OFFSET_ASSERT(fldGalleryFade, shiftX, 44);
 OFFSET_ASSERT(fldGalleryFade, shiftY, 48);
 
 /// Size 0x18.
-typedef struct fldGalleryFrame_tag
-{
-    f32 moveSpd; ///< 0x0
-    f32 moveStep; ///< 0x4
-    s64 pTex; ///< 0x8
-    s32 frameIdx; ///< 0x10
-    u8 pad_14[4]; ///< 0x14
-} fldGalleryFrame;
-SIZE_ASSERT(fldGalleryFrame, 24);
-OFFSET_ASSERT(fldGalleryFrame, moveSpd, 0);
-OFFSET_ASSERT(fldGalleryFrame, moveStep, 4);
-OFFSET_ASSERT(fldGalleryFrame, pTex, 8);
-OFFSET_ASSERT(fldGalleryFrame, frameIdx, 16);
-
-/// Size 0x18.
 typedef struct fldGalleryIcon_tag
 {
     u8 isEnabled; ///< 0x0
@@ -1022,12 +1226,46 @@ OFFSET_ASSERT(fldGalleryIcon, unk1, 1);
 OFFSET_ASSERT(fldGalleryIcon, scale, 8);
 OFFSET_ASSERT(fldGalleryIcon, unkc, 16);
 
+/// Size 0x268.
+typedef struct fldGalleryInputSlot_tag
+{
+    s32 inputPrev; ///< 0x0
+    u8 unk4[32]; ///< 0x4
+    s32 inputVal; ///< 0x24
+    u8 unk28[176]; ///< 0x28
+    s32 isReady; ///< 0xD8
+    u8 unkdc[32]; ///< 0xDC
+    s32 threshold; ///< 0xFC
+    u8 unk100[252]; ///< 0x100
+    s32 lastIndex; ///< 0x1FC
+    u8 unk200[32]; ///< 0x200
+    s32 outputVal; ///< 0x220
+    u8 unk224[64]; ///< 0x224
+    s32 curIndex; ///< 0x264
+} fldGalleryInputSlot;
+SIZE_ASSERT(fldGalleryInputSlot, 616);
+OFFSET_ASSERT(fldGalleryInputSlot, inputPrev, 0);
+OFFSET_ASSERT(fldGalleryInputSlot, unk4, 4);
+OFFSET_ASSERT(fldGalleryInputSlot, inputVal, 36);
+OFFSET_ASSERT(fldGalleryInputSlot, unk28, 40);
+OFFSET_ASSERT(fldGalleryInputSlot, isReady, 216);
+OFFSET_ASSERT(fldGalleryInputSlot, unkdc, 220);
+OFFSET_ASSERT(fldGalleryInputSlot, threshold, 252);
+OFFSET_ASSERT(fldGalleryInputSlot, unk100, 256);
+OFFSET_ASSERT(fldGalleryInputSlot, lastIndex, 508);
+OFFSET_ASSERT(fldGalleryInputSlot, unk200, 512);
+OFFSET_ASSERT(fldGalleryInputSlot, outputVal, 544);
+OFFSET_ASSERT(fldGalleryInputSlot, unk224, 548);
+OFFSET_ASSERT(fldGalleryInputSlot, curIndex, 612);
+
 /// Size 0x820.
 typedef struct fldGalleryInput_tag
 {
     u8 unk0[4]; ///< 0x0
     s32 mode; ///< 0x4
-    u8 unk8[1324]; ///< 0x8
+    u8 unk8[676]; ///< 0x8
+    fldGalleryInputSlot slots; ///< 0x2AC
+    u8 unk514[32]; ///< 0x514
     s32 curSlot; ///< 0x534
     u8 unk538[740]; ///< 0x538
     s32 deadZone; ///< 0x81C
@@ -1036,6 +1274,8 @@ SIZE_ASSERT(fldGalleryInput, 2080);
 OFFSET_ASSERT(fldGalleryInput, unk0, 0);
 OFFSET_ASSERT(fldGalleryInput, mode, 4);
 OFFSET_ASSERT(fldGalleryInput, unk8, 8);
+OFFSET_ASSERT(fldGalleryInput, slots, 684);
+OFFSET_ASSERT(fldGalleryInput, unk514, 1300);
 OFFSET_ASSERT(fldGalleryInput, curSlot, 1332);
 OFFSET_ASSERT(fldGalleryInput, unk538, 1336);
 OFFSET_ASSERT(fldGalleryInput, deadZone, 2076);
@@ -1479,11 +1719,13 @@ OFFSET_ASSERT(fldGalleryScroll, unk3c, 64);
 /// Size 0x538.
 typedef struct fldGallerySlotPositionTable_tag
 {
-    u8 unk0[1332]; ///< 0x0
+    u8 unk0[976]; ///< 0x0
+    u8 slotPositions[356]; ///< 0x3D0
     s32 slotRotateIndex; ///< 0x534
 } fldGallerySlotPositionTable;
 SIZE_ASSERT(fldGallerySlotPositionTable, 1336);
 OFFSET_ASSERT(fldGallerySlotPositionTable, unk0, 0);
+OFFSET_ASSERT(fldGallerySlotPositionTable, slotPositions, 976);
 OFFSET_ASSERT(fldGallerySlotPositionTable, slotRotateIndex, 1332);
 
 /// Size 0x140.
@@ -2102,6 +2344,44 @@ OFFSET_ASSERT(fldGalleryZoom, stateReset, 1332);
 OFFSET_ASSERT(fldGalleryZoom, unk538, 1336);
 OFFSET_ASSERT(fldGalleryZoom, guard, 2076);
 
+/// Size 0x48.
+typedef struct fldViewLayout_tag
+{
+    u8 unk0[8]; ///< 0x0
+    f32 fromX; ///< 0x8
+    f32 fromY; ///< 0xC
+    f32 toX; ///< 0x10
+    f32 toY; ///< 0x14
+    f32 curX; ///< 0x18
+    f32 curY; ///< 0x1C
+    f32 posX; ///< 0x20
+    f32 posY; ///< 0x24
+    f32 fromScale; ///< 0x28
+    f32 toScale; ///< 0x2C
+    f32 curScale; ///< 0x30
+    u8 unk34[8]; ///< 0x34
+    f32 angle; ///< 0x3C
+    s32 count; ///< 0x40
+    s32 mode; ///< 0x44
+} fldViewLayout;
+SIZE_ASSERT(fldViewLayout, 72);
+OFFSET_ASSERT(fldViewLayout, unk0, 0);
+OFFSET_ASSERT(fldViewLayout, fromX, 8);
+OFFSET_ASSERT(fldViewLayout, fromY, 12);
+OFFSET_ASSERT(fldViewLayout, toX, 16);
+OFFSET_ASSERT(fldViewLayout, toY, 20);
+OFFSET_ASSERT(fldViewLayout, curX, 24);
+OFFSET_ASSERT(fldViewLayout, curY, 28);
+OFFSET_ASSERT(fldViewLayout, posX, 32);
+OFFSET_ASSERT(fldViewLayout, posY, 36);
+OFFSET_ASSERT(fldViewLayout, fromScale, 40);
+OFFSET_ASSERT(fldViewLayout, toScale, 44);
+OFFSET_ASSERT(fldViewLayout, curScale, 48);
+OFFSET_ASSERT(fldViewLayout, unk34, 52);
+OFFSET_ASSERT(fldViewLayout, angle, 60);
+OFFSET_ASSERT(fldViewLayout, count, 64);
+OFFSET_ASSERT(fldViewLayout, mode, 68);
+
 /// Size 0x2C30.
 typedef struct fldImageViewerDrawWork_tag
 {
@@ -2114,7 +2394,8 @@ typedef struct fldImageViewerDrawWork_tag
     s16 prevCol; ///< 0x12
     u8 unk14[3128]; ///< 0x14
     s16 imageNum; ///< 0xC4C
-    u8 unkc4e[3120]; ///< 0xC4E
+    s16 pageItemIds; ///< 0xC4E
+    u8 unkc50[3118]; ///< 0xC50
     s16 numItems; ///< 0x187E
     s16 numRows; ///< 0x1880
     s16 numCols; ///< 0x1882
@@ -2135,18 +2416,22 @@ typedef struct fldImageViewerDrawWork_tag
     s16 numMarks; ///< 0x18AE
     s16 numGlyphs; ///< 0x18B0
     s16 numChips; ///< 0x18B2
-    u8 unk18b4[372]; ///< 0x18B4
+    u8 unk18b4[364]; ///< 0x18B4
+    fldLocalCrowdUnit crowdUnit; ///< 0x1A20
     f32 baseScale; ///< 0x1A28
     u8 unk1a2c[4]; ///< 0x1A2C
     s64 pEntries; ///< 0x1A30
-    u8 unk1a38[1128]; ///< 0x1A38
+    fldViewLayout layoutState; ///< 0x1A38
+    u8 unk1a80[1056]; ///< 0x1A80
     s64 pSrcData; ///< 0x1EA0
     u8 unk1ea8[152]; ///< 0x1EA8
     s64 pTexture; ///< 0x1F40
     s64 pTexThumb; ///< 0x1F48
     u8 unk1f50[972]; ///< 0x1F50
     s32 slotIdx; ///< 0x231C
-    u8 unk2320[1400]; ///< 0x2320
+    u8 unk2320[976]; ///< 0x2320
+    fldGalleryLoadState loadState; ///< 0x26F0
+    u8 unk27c8[208]; ///< 0x27C8
     s64 pResrcUnit; ///< 0x2898
     s64 pNode; ///< 0x28A0
     s64 pMesh; ///< 0x28A8
@@ -2155,7 +2440,9 @@ typedef struct fldImageViewerDrawWork_tag
     s64 fadeRate; ///< 0x28C0
     u8 unk28c8[4]; ///< 0x28C8
     f32 curScale; ///< 0x28CC
-    u8 unk28d0[856]; ///< 0x28D0
+    u8 unk28d0[344]; ///< 0x28D0
+    fldGalleryFade fadeState; ///< 0x2A28
+    u8 unk2a60[456]; ///< 0x2A60
     s32 drawState; ///< 0x2C28
     f32 fadeAlpha; ///< 0x2C2C
 } fldImageViewerDrawWork;
@@ -2169,7 +2456,8 @@ OFFSET_ASSERT(fldImageViewerDrawWork, unke, 14);
 OFFSET_ASSERT(fldImageViewerDrawWork, prevCol, 18);
 OFFSET_ASSERT(fldImageViewerDrawWork, unk14, 20);
 OFFSET_ASSERT(fldImageViewerDrawWork, imageNum, 3148);
-OFFSET_ASSERT(fldImageViewerDrawWork, unkc4e, 3150);
+OFFSET_ASSERT(fldImageViewerDrawWork, pageItemIds, 3150);
+OFFSET_ASSERT(fldImageViewerDrawWork, unkc50, 3152);
 OFFSET_ASSERT(fldImageViewerDrawWork, numItems, 6270);
 OFFSET_ASSERT(fldImageViewerDrawWork, numRows, 6272);
 OFFSET_ASSERT(fldImageViewerDrawWork, numCols, 6274);
@@ -2191,10 +2479,12 @@ OFFSET_ASSERT(fldImageViewerDrawWork, numMarks, 6318);
 OFFSET_ASSERT(fldImageViewerDrawWork, numGlyphs, 6320);
 OFFSET_ASSERT(fldImageViewerDrawWork, numChips, 6322);
 OFFSET_ASSERT(fldImageViewerDrawWork, unk18b4, 6324);
+OFFSET_ASSERT(fldImageViewerDrawWork, crowdUnit, 6688);
 OFFSET_ASSERT(fldImageViewerDrawWork, baseScale, 6696);
 OFFSET_ASSERT(fldImageViewerDrawWork, unk1a2c, 6700);
 OFFSET_ASSERT(fldImageViewerDrawWork, pEntries, 6704);
-OFFSET_ASSERT(fldImageViewerDrawWork, unk1a38, 6712);
+OFFSET_ASSERT(fldImageViewerDrawWork, layoutState, 6712);
+OFFSET_ASSERT(fldImageViewerDrawWork, unk1a80, 6784);
 OFFSET_ASSERT(fldImageViewerDrawWork, pSrcData, 7840);
 OFFSET_ASSERT(fldImageViewerDrawWork, unk1ea8, 7848);
 OFFSET_ASSERT(fldImageViewerDrawWork, pTexture, 8000);
@@ -2202,6 +2492,8 @@ OFFSET_ASSERT(fldImageViewerDrawWork, pTexThumb, 8008);
 OFFSET_ASSERT(fldImageViewerDrawWork, unk1f50, 8016);
 OFFSET_ASSERT(fldImageViewerDrawWork, slotIdx, 8988);
 OFFSET_ASSERT(fldImageViewerDrawWork, unk2320, 8992);
+OFFSET_ASSERT(fldImageViewerDrawWork, loadState, 9968);
+OFFSET_ASSERT(fldImageViewerDrawWork, unk27c8, 10184);
 OFFSET_ASSERT(fldImageViewerDrawWork, pResrcUnit, 10392);
 OFFSET_ASSERT(fldImageViewerDrawWork, pNode, 10400);
 OFFSET_ASSERT(fldImageViewerDrawWork, pMesh, 10408);
@@ -2211,6 +2503,8 @@ OFFSET_ASSERT(fldImageViewerDrawWork, fadeRate, 10432);
 OFFSET_ASSERT(fldImageViewerDrawWork, unk28c8, 10440);
 OFFSET_ASSERT(fldImageViewerDrawWork, curScale, 10444);
 OFFSET_ASSERT(fldImageViewerDrawWork, unk28d0, 10448);
+OFFSET_ASSERT(fldImageViewerDrawWork, fadeState, 10792);
+OFFSET_ASSERT(fldImageViewerDrawWork, unk2a60, 10848);
 OFFSET_ASSERT(fldImageViewerDrawWork, drawState, 11304);
 OFFSET_ASSERT(fldImageViewerDrawWork, fadeAlpha, 11308);
 
@@ -2236,15 +2530,300 @@ OFFSET_ASSERT(fldImageViewerInputWork, pMesh, 10408);
 OFFSET_ASSERT(fldImageViewerInputWork, pNodeChild, 10416);
 OFFSET_ASSERT(fldImageViewerInputWork, pAnimCtrl, 10424);
 
+/// Size 0x14.
+typedef struct fldPairedValue_tag
+{
+    f32 value; ///< 0x0
+    f32 target; ///< 0x4
+    f32 offsetX; ///< 0x8
+    f32 offsetY; ///< 0xC
+    s32 scale; ///< 0x10
+} fldPairedValue;
+SIZE_ASSERT(fldPairedValue, 20);
+OFFSET_ASSERT(fldPairedValue, value, 0);
+OFFSET_ASSERT(fldPairedValue, target, 4);
+OFFSET_ASSERT(fldPairedValue, offsetX, 8);
+OFFSET_ASSERT(fldPairedValue, offsetY, 12);
+OFFSET_ASSERT(fldPairedValue, scale, 16);
+
+/// Size 0x3C.
+typedef struct fldTimedValue_tag
+{
+    u8 unk0[32]; ///< 0x0
+    f32 offsetX; ///< 0x20
+    f32 offsetY; ///< 0x24
+    u8 unk28[16]; ///< 0x28
+    f32 blend; ///< 0x38
+} fldTimedValue;
+SIZE_ASSERT(fldTimedValue, 60);
+OFFSET_ASSERT(fldTimedValue, unk0, 0);
+OFFSET_ASSERT(fldTimedValue, offsetX, 32);
+OFFSET_ASSERT(fldTimedValue, offsetY, 36);
+OFFSET_ASSERT(fldTimedValue, unk28, 40);
+OFFSET_ASSERT(fldTimedValue, blend, 56);
+
+/// Size 0x10.
+typedef struct fldTweenTimer_tag
+{
+    u8 isActive; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    f32 time; ///< 0x8
+    f32 duration; ///< 0xC
+} fldTweenTimer;
+SIZE_ASSERT(fldTweenTimer, 16);
+OFFSET_ASSERT(fldTweenTimer, isActive, 0);
+OFFSET_ASSERT(fldTweenTimer, unk1, 1);
+OFFSET_ASSERT(fldTweenTimer, time, 8);
+OFFSET_ASSERT(fldTweenTimer, duration, 12);
+
+/// Size 0xF0.
+typedef struct fldTweenState_tag
+{
+    u8 isActive; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 targetId; ///< 0x4
+    s32 time; ///< 0x8
+    f32 rate; ///< 0xC
+    s32 easeMode; ///< 0x10
+    f32 offsetX; ///< 0x14
+    f32 duration; ///< 0x18
+    f32 startX; ///< 0x1C
+    f32 startY; ///< 0x20
+    f32 speedX; ///< 0x24
+    f32 speedY; ///< 0x28
+    f32 offsetZ; ///< 0x2C
+    f32 speedZ; ///< 0x30
+    f32 endX; ///< 0x34
+    f32 endY; ///< 0x38
+    u8 pad_3c[4]; ///< 0x3C
+    s64 sizeX; ///< 0x40
+    s64 sizeY; ///< 0x48
+    f32 posX; ///< 0x50
+    f32 posY; ///< 0x54
+    s32 posZ; ///< 0x58
+    f32 alpha; ///< 0x5C
+    f32 viewW; ///< 0x60
+    u8 pad_64[4]; ///< 0x64
+    s64 viewH; ///< 0x68
+    s64 texW; ///< 0x70
+    s32 scaleTex; ///< 0x78
+    f32 unk74; ///< 0x7C
+    f32 unk78; ///< 0x80
+    u8 unk7c[88]; ///< 0x84
+    f32 progress; ///< 0xDC
+    f32 weight; ///< 0xE0
+    s32 loopCount; ///< 0xE4
+    u8 unke8[4]; ///< 0xE8
+    s32 unke4; ///< 0xEC
+} fldTweenState;
+SIZE_ASSERT(fldTweenState, 240);
+OFFSET_ASSERT(fldTweenState, isActive, 0);
+OFFSET_ASSERT(fldTweenState, unk1, 1);
+OFFSET_ASSERT(fldTweenState, targetId, 4);
+OFFSET_ASSERT(fldTweenState, time, 8);
+OFFSET_ASSERT(fldTweenState, rate, 12);
+OFFSET_ASSERT(fldTweenState, easeMode, 16);
+OFFSET_ASSERT(fldTweenState, offsetX, 20);
+OFFSET_ASSERT(fldTweenState, duration, 24);
+OFFSET_ASSERT(fldTweenState, startX, 28);
+OFFSET_ASSERT(fldTweenState, startY, 32);
+OFFSET_ASSERT(fldTweenState, speedX, 36);
+OFFSET_ASSERT(fldTweenState, speedY, 40);
+OFFSET_ASSERT(fldTweenState, offsetZ, 44);
+OFFSET_ASSERT(fldTweenState, speedZ, 48);
+OFFSET_ASSERT(fldTweenState, endX, 52);
+OFFSET_ASSERT(fldTweenState, endY, 56);
+OFFSET_ASSERT(fldTweenState, sizeX, 64);
+OFFSET_ASSERT(fldTweenState, sizeY, 72);
+OFFSET_ASSERT(fldTweenState, posX, 80);
+OFFSET_ASSERT(fldTweenState, posY, 84);
+OFFSET_ASSERT(fldTweenState, posZ, 88);
+OFFSET_ASSERT(fldTweenState, alpha, 92);
+OFFSET_ASSERT(fldTweenState, viewW, 96);
+OFFSET_ASSERT(fldTweenState, viewH, 104);
+OFFSET_ASSERT(fldTweenState, texW, 112);
+OFFSET_ASSERT(fldTweenState, scaleTex, 120);
+OFFSET_ASSERT(fldTweenState, unk74, 124);
+OFFSET_ASSERT(fldTweenState, unk78, 128);
+OFFSET_ASSERT(fldTweenState, unk7c, 132);
+OFFSET_ASSERT(fldTweenState, progress, 220);
+OFFSET_ASSERT(fldTweenState, weight, 224);
+OFFSET_ASSERT(fldTweenState, loopCount, 228);
+OFFSET_ASSERT(fldTweenState, unke8, 232);
+OFFSET_ASSERT(fldTweenState, unke4, 236);
+
+/// Size 0x50.
+typedef struct fldScrollState_tag
+{
+    f32 scrollPos; ///< 0x0
+    f32 scrollVals[15]; ///< 0x4
+    s32 scrollIdx; ///< 0x40
+    s32 scrollNum; ///< 0x44
+    s64 scrollItem; ///< 0x48
+} fldScrollState;
+SIZE_ASSERT(fldScrollState, 80);
+OFFSET_ASSERT(fldScrollState, scrollPos, 0);
+OFFSET_ASSERT(fldScrollState, scrollVals, 4);
+OFFSET_ASSERT(fldScrollState, scrollIdx, 64);
+OFFSET_ASSERT(fldScrollState, scrollNum, 68);
+OFFSET_ASSERT(fldScrollState, scrollItem, 72);
+
+/// Size 0x908.
+typedef struct fldSlotTable_tag
+{
+    u8 active; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 slotCursor; ///< 0x4
+    u8 unk8[16]; ///< 0x8
+    s32 state; ///< 0x18
+    u8 isBusy; ///< 0x1C
+    u8 unk1d[3]; ///< 0x1D
+    f32 progress; ///< 0x20
+    f32 progressMax; ///< 0x24
+    f32 fadeTimer; ///< 0x28
+    f32 waitTimer; ///< 0x2C
+    f32 holdTimer; ///< 0x30
+    u8 unk34[84]; ///< 0x34
+    s32 slotIds[12]; ///< 0x88
+    s64 pListHead; ///< 0xB8
+    u8 unkc0[100]; ///< 0xC0
+    u8 tweenBuf[1040]; ///< 0x124
+    s32 rotBase; ///< 0x534
+    u8 unk538[72]; ///< 0x538
+    u8 posBuf[576]; ///< 0x580
+    f32 posX; ///< 0x7C0
+    f32 posY; ///< 0x7C4
+    f32 posZ; ///< 0x7C8
+    f32 posW; ///< 0x7CC
+    f32 clampLo; ///< 0x7D0
+    f32 clampHi; ///< 0x7D4
+    f32 clampCur; ///< 0x7D8
+    f32 offset; ///< 0x7DC
+    f32 blend; ///< 0x7E0
+    f32 blendEnd; ///< 0x7E4
+    f32 baseOffset; ///< 0x7E8
+    f32 baseScale; ///< 0x7EC
+    u8 dirty; ///< 0x7F0
+    u8 unk7f1[3]; ///< 0x7F1
+    s32 moveTime; ///< 0x7F4
+    u8 unk7f8[36]; ///< 0x7F8
+    s32 accum; ///< 0x81C
+    u8 unk820[12]; ///< 0x820
+    f32 valTable[54]; ///< 0x82C
+    s32 motionIndex; ///< 0x904
+} fldSlotTable;
+SIZE_ASSERT(fldSlotTable, 2312);
+OFFSET_ASSERT(fldSlotTable, active, 0);
+OFFSET_ASSERT(fldSlotTable, unk1, 1);
+OFFSET_ASSERT(fldSlotTable, slotCursor, 4);
+OFFSET_ASSERT(fldSlotTable, unk8, 8);
+OFFSET_ASSERT(fldSlotTable, state, 24);
+OFFSET_ASSERT(fldSlotTable, isBusy, 28);
+OFFSET_ASSERT(fldSlotTable, unk1d, 29);
+OFFSET_ASSERT(fldSlotTable, progress, 32);
+OFFSET_ASSERT(fldSlotTable, progressMax, 36);
+OFFSET_ASSERT(fldSlotTable, fadeTimer, 40);
+OFFSET_ASSERT(fldSlotTable, waitTimer, 44);
+OFFSET_ASSERT(fldSlotTable, holdTimer, 48);
+OFFSET_ASSERT(fldSlotTable, unk34, 52);
+OFFSET_ASSERT(fldSlotTable, slotIds, 136);
+OFFSET_ASSERT(fldSlotTable, pListHead, 184);
+OFFSET_ASSERT(fldSlotTable, unkc0, 192);
+OFFSET_ASSERT(fldSlotTable, tweenBuf, 292);
+OFFSET_ASSERT(fldSlotTable, rotBase, 1332);
+OFFSET_ASSERT(fldSlotTable, unk538, 1336);
+OFFSET_ASSERT(fldSlotTable, posBuf, 1408);
+OFFSET_ASSERT(fldSlotTable, posX, 1984);
+OFFSET_ASSERT(fldSlotTable, posY, 1988);
+OFFSET_ASSERT(fldSlotTable, posZ, 1992);
+OFFSET_ASSERT(fldSlotTable, posW, 1996);
+OFFSET_ASSERT(fldSlotTable, clampLo, 2000);
+OFFSET_ASSERT(fldSlotTable, clampHi, 2004);
+OFFSET_ASSERT(fldSlotTable, clampCur, 2008);
+OFFSET_ASSERT(fldSlotTable, offset, 2012);
+OFFSET_ASSERT(fldSlotTable, blend, 2016);
+OFFSET_ASSERT(fldSlotTable, blendEnd, 2020);
+OFFSET_ASSERT(fldSlotTable, baseOffset, 2024);
+OFFSET_ASSERT(fldSlotTable, baseScale, 2028);
+OFFSET_ASSERT(fldSlotTable, dirty, 2032);
+OFFSET_ASSERT(fldSlotTable, unk7f1, 2033);
+OFFSET_ASSERT(fldSlotTable, moveTime, 2036);
+OFFSET_ASSERT(fldSlotTable, unk7f8, 2040);
+OFFSET_ASSERT(fldSlotTable, accum, 2076);
+OFFSET_ASSERT(fldSlotTable, unk820, 2080);
+OFFSET_ASSERT(fldSlotTable, valTable, 2092);
+OFFSET_ASSERT(fldSlotTable, motionIndex, 2308);
+
+/// Size 0x1.
+typedef struct fldToggle_tag
+{
+    u8 isOn; ///< 0x0
+} fldToggle;
+SIZE_ASSERT(fldToggle, 1);
+OFFSET_ASSERT(fldToggle, isOn, 0);
+
+/// Size 0x44.
+typedef struct fldMotion_tag
+{
+    f32 timer; ///< 0x0
+    f32 baseVal; ///< 0x4
+    f32 blendVal; ///< 0x8
+    f32 velocity; ///< 0xC
+    f32 ratio; ///< 0x10
+    f32 easeVal; ///< 0x14
+    f32 range; ///< 0x18
+    u8 unk1c[16]; ///< 0x1C
+    f32 fadeA; ///< 0x2C
+    f32 fadeB; ///< 0x30
+    f32 curX; ///< 0x34
+    f32 curY; ///< 0x38
+    f32 tgtX; ///< 0x3C
+    f32 tgtY; ///< 0x40
+} fldMotion;
+SIZE_ASSERT(fldMotion, 68);
+OFFSET_ASSERT(fldMotion, timer, 0);
+OFFSET_ASSERT(fldMotion, baseVal, 4);
+OFFSET_ASSERT(fldMotion, blendVal, 8);
+OFFSET_ASSERT(fldMotion, velocity, 12);
+OFFSET_ASSERT(fldMotion, ratio, 16);
+OFFSET_ASSERT(fldMotion, easeVal, 20);
+OFFSET_ASSERT(fldMotion, range, 24);
+OFFSET_ASSERT(fldMotion, unk1c, 28);
+OFFSET_ASSERT(fldMotion, fadeA, 44);
+OFFSET_ASSERT(fldMotion, fadeB, 48);
+OFFSET_ASSERT(fldMotion, curX, 52);
+OFFSET_ASSERT(fldMotion, curY, 56);
+OFFSET_ASSERT(fldMotion, tgtX, 60);
+OFFSET_ASSERT(fldMotion, tgtY, 64);
+
 /// Size 0x2C30.
 typedef struct fldImageViewerListWork_tag
 {
-    u8 unk0[7480]; ///< 0x0
+    u8 unk0[12]; ///< 0x0
+    fldPairedValue pairedValueA; ///< 0xC
+    fldPairedValue pairedValueB; ///< 0x20
+    fldPairedValue pairedValueC; ///< 0x34
+    u8 unk48[6640]; ///< 0x48
+    fldTimedValue timedValue; ///< 0x1A38
+    u8 unk1a74[12]; ///< 0x1A74
+    fldTweenTimer tweenTimer; ///< 0x1A80
+    u8 unk1a90[216]; ///< 0x1A90
+    fldTweenState tweenState; ///< 0x1B68
+    u8 unk1c58[224]; ///< 0x1C58
     f32 cursorX; ///< 0x1D38
     f32 cursorY; ///< 0x1D3C
     f32 velX; ///< 0x1D40
     f32 velY; ///< 0x1D44
-    u8 unk1d48[3504]; ///< 0x1D48
+    fldScrollState scrollStateA; ///< 0x1D48
+    fldScrollState scrollStateB; ///< 0x1D98
+    fldSlotTable slotTable; ///< 0x1DE8
+    fldToggle toggle; ///< 0x26F0
+    u8 unk26f1[755]; ///< 0x26F1
+    fldMotion motionA; ///< 0x29E4
+    fldMotion motionB; ///< 0x2A28
+    fldMotion motionC; ///< 0x2A6C
+    fldMotion motionD; ///< 0x2AB0
+    u8 unk2af4[4]; ///< 0x2AF4
     f32 scrollPos; ///< 0x2AF8
     f32 scrollLimit; ///< 0x2AFC
     s32 lerpRate; ///< 0x2B00
@@ -2252,7 +2831,15 @@ typedef struct fldImageViewerListWork_tag
     s32 lerpTarget; ///< 0x2B08
     f32 lerpVal; ///< 0x2B0C
     s8 isClamped; ///< 0x2B10
-    u8 unk2b11[267]; ///< 0x2B11
+    u8 unk2b11[7]; ///< 0x2B11
+    fldGalleryPulse pulseA; ///< 0x2B18
+    fldGalleryPulse pulseB; ///< 0x2B3C
+    fldGalleryPulse pulseC; ///< 0x2B60
+    fldGalleryPulse pulseD; ///< 0x2B84
+    fldGalleryPulse pulseE; ///< 0x2BA8
+    fldGalleryPulse pulseF; ///< 0x2BCC
+    fldGalleryPulse pulseG; ///< 0x2BF0
+    u8 unk2c14[8]; ///< 0x2C14
     f32 animPos; ///< 0x2C1C
     u8 unk2c20[4]; ///< 0x2C20
     f32 animTarget; ///< 0x2C24
@@ -2261,11 +2848,30 @@ typedef struct fldImageViewerListWork_tag
 } fldImageViewerListWork;
 SIZE_ASSERT(fldImageViewerListWork, 11312);
 OFFSET_ASSERT(fldImageViewerListWork, unk0, 0);
+OFFSET_ASSERT(fldImageViewerListWork, pairedValueA, 12);
+OFFSET_ASSERT(fldImageViewerListWork, pairedValueB, 32);
+OFFSET_ASSERT(fldImageViewerListWork, pairedValueC, 52);
+OFFSET_ASSERT(fldImageViewerListWork, unk48, 72);
+OFFSET_ASSERT(fldImageViewerListWork, timedValue, 6712);
+OFFSET_ASSERT(fldImageViewerListWork, unk1a74, 6772);
+OFFSET_ASSERT(fldImageViewerListWork, tweenTimer, 6784);
+OFFSET_ASSERT(fldImageViewerListWork, unk1a90, 6800);
+OFFSET_ASSERT(fldImageViewerListWork, tweenState, 7016);
+OFFSET_ASSERT(fldImageViewerListWork, unk1c58, 7256);
 OFFSET_ASSERT(fldImageViewerListWork, cursorX, 7480);
 OFFSET_ASSERT(fldImageViewerListWork, cursorY, 7484);
 OFFSET_ASSERT(fldImageViewerListWork, velX, 7488);
 OFFSET_ASSERT(fldImageViewerListWork, velY, 7492);
-OFFSET_ASSERT(fldImageViewerListWork, unk1d48, 7496);
+OFFSET_ASSERT(fldImageViewerListWork, scrollStateA, 7496);
+OFFSET_ASSERT(fldImageViewerListWork, scrollStateB, 7576);
+OFFSET_ASSERT(fldImageViewerListWork, slotTable, 7656);
+OFFSET_ASSERT(fldImageViewerListWork, toggle, 9968);
+OFFSET_ASSERT(fldImageViewerListWork, unk26f1, 9969);
+OFFSET_ASSERT(fldImageViewerListWork, motionA, 10724);
+OFFSET_ASSERT(fldImageViewerListWork, motionB, 10792);
+OFFSET_ASSERT(fldImageViewerListWork, motionC, 10860);
+OFFSET_ASSERT(fldImageViewerListWork, motionD, 10928);
+OFFSET_ASSERT(fldImageViewerListWork, unk2af4, 10996);
 OFFSET_ASSERT(fldImageViewerListWork, scrollPos, 11000);
 OFFSET_ASSERT(fldImageViewerListWork, scrollLimit, 11004);
 OFFSET_ASSERT(fldImageViewerListWork, lerpRate, 11008);
@@ -2274,6 +2880,14 @@ OFFSET_ASSERT(fldImageViewerListWork, lerpTarget, 11016);
 OFFSET_ASSERT(fldImageViewerListWork, lerpVal, 11020);
 OFFSET_ASSERT(fldImageViewerListWork, isClamped, 11024);
 OFFSET_ASSERT(fldImageViewerListWork, unk2b11, 11025);
+OFFSET_ASSERT(fldImageViewerListWork, pulseA, 11032);
+OFFSET_ASSERT(fldImageViewerListWork, pulseB, 11068);
+OFFSET_ASSERT(fldImageViewerListWork, pulseC, 11104);
+OFFSET_ASSERT(fldImageViewerListWork, pulseD, 11140);
+OFFSET_ASSERT(fldImageViewerListWork, pulseE, 11176);
+OFFSET_ASSERT(fldImageViewerListWork, pulseF, 11212);
+OFFSET_ASSERT(fldImageViewerListWork, pulseG, 11248);
+OFFSET_ASSERT(fldImageViewerListWork, unk2c14, 11284);
 OFFSET_ASSERT(fldImageViewerListWork, animPos, 11292);
 OFFSET_ASSERT(fldImageViewerListWork, unk2c20, 11296);
 OFFSET_ASSERT(fldImageViewerListWork, animTarget, 11300);
@@ -2354,19 +2968,19 @@ typedef struct fldMenuPanelAnim_tag
     f32 unk174; ///< 0x174
     s32 slideState; ///< 0x178
     s32 unk17c; ///< 0x17C
-    u8 unk180[1]; ///< 0x180
+    u8 slideFlags; ///< 0x180
     s8 slideKind; ///< 0x181
     s8 slideMode; ///< 0x182
     s8 slideLoop; ///< 0x183
-    u8 unk184[1]; ///< 0x184
+    u8 fadeFlags; ///< 0x184
     s8 fadeKind; ///< 0x185
     s8 fadeMode; ///< 0x186
     s8 fadeLoop; ///< 0x187
-    u8 unk188[1]; ///< 0x188
+    u8 sceneFlags; ///< 0x188
     s8 sceneKind; ///< 0x189
     s8 sceneMode; ///< 0x18A
     s8 sceneLoop; ///< 0x18B
-    u8 unk18c[1]; ///< 0x18C
+    u8 listFlags; ///< 0x18C
     s8 listKind; ///< 0x18D
     s8 listMode; ///< 0x18E
     s8 listLoop; ///< 0x18F
@@ -2472,19 +3086,19 @@ OFFSET_ASSERT(fldMenuPanelAnim, slideX, 368);
 OFFSET_ASSERT(fldMenuPanelAnim, unk174, 372);
 OFFSET_ASSERT(fldMenuPanelAnim, slideState, 376);
 OFFSET_ASSERT(fldMenuPanelAnim, unk17c, 380);
-OFFSET_ASSERT(fldMenuPanelAnim, unk180, 384);
+OFFSET_ASSERT(fldMenuPanelAnim, slideFlags, 384);
 OFFSET_ASSERT(fldMenuPanelAnim, slideKind, 385);
 OFFSET_ASSERT(fldMenuPanelAnim, slideMode, 386);
 OFFSET_ASSERT(fldMenuPanelAnim, slideLoop, 387);
-OFFSET_ASSERT(fldMenuPanelAnim, unk184, 388);
+OFFSET_ASSERT(fldMenuPanelAnim, fadeFlags, 388);
 OFFSET_ASSERT(fldMenuPanelAnim, fadeKind, 389);
 OFFSET_ASSERT(fldMenuPanelAnim, fadeMode, 390);
 OFFSET_ASSERT(fldMenuPanelAnim, fadeLoop, 391);
-OFFSET_ASSERT(fldMenuPanelAnim, unk188, 392);
+OFFSET_ASSERT(fldMenuPanelAnim, sceneFlags, 392);
 OFFSET_ASSERT(fldMenuPanelAnim, sceneKind, 393);
 OFFSET_ASSERT(fldMenuPanelAnim, sceneMode, 394);
 OFFSET_ASSERT(fldMenuPanelAnim, sceneLoop, 395);
-OFFSET_ASSERT(fldMenuPanelAnim, unk18c, 396);
+OFFSET_ASSERT(fldMenuPanelAnim, listFlags, 396);
 OFFSET_ASSERT(fldMenuPanelAnim, listKind, 397);
 OFFSET_ASSERT(fldMenuPanelAnim, listMode, 398);
 OFFSET_ASSERT(fldMenuPanelAnim, listLoop, 399);
@@ -2762,40 +3376,6 @@ SIZE_ASSERT(fldMenuTabWork, 2033);
 OFFSET_ASSERT(fldMenuTabWork, unk0, 0);
 OFFSET_ASSERT(fldMenuTabWork, tabIndex, 2032);
 
-/// Size 0x44.
-typedef struct fldMotion_tag
-{
-    f32 timer; ///< 0x0
-    f32 baseVal; ///< 0x4
-    f32 blendVal; ///< 0x8
-    f32 velocity; ///< 0xC
-    f32 ratio; ///< 0x10
-    f32 easeVal; ///< 0x14
-    f32 range; ///< 0x18
-    u8 unk1c[16]; ///< 0x1C
-    f32 fadeA; ///< 0x2C
-    f32 fadeB; ///< 0x30
-    f32 curX; ///< 0x34
-    f32 curY; ///< 0x38
-    f32 tgtX; ///< 0x3C
-    f32 tgtY; ///< 0x40
-} fldMotion;
-SIZE_ASSERT(fldMotion, 68);
-OFFSET_ASSERT(fldMotion, timer, 0);
-OFFSET_ASSERT(fldMotion, baseVal, 4);
-OFFSET_ASSERT(fldMotion, blendVal, 8);
-OFFSET_ASSERT(fldMotion, velocity, 12);
-OFFSET_ASSERT(fldMotion, ratio, 16);
-OFFSET_ASSERT(fldMotion, easeVal, 20);
-OFFSET_ASSERT(fldMotion, range, 24);
-OFFSET_ASSERT(fldMotion, unk1c, 28);
-OFFSET_ASSERT(fldMotion, fadeA, 44);
-OFFSET_ASSERT(fldMotion, fadeB, 48);
-OFFSET_ASSERT(fldMotion, curX, 52);
-OFFSET_ASSERT(fldMotion, curY, 56);
-OFFSET_ASSERT(fldMotion, tgtX, 60);
-OFFSET_ASSERT(fldMotion, tgtY, 64);
-
 /// Size 0x20.
 typedef struct fldMypalaceImageViewerField_tag
 {
@@ -2832,9 +3412,11 @@ typedef struct fldMypalaceSlotView_tag
     s32 mode; ///< 0x4
     u8 unk8[16]; ///< 0x8
     s32 kind; ///< 0x18
-    u8 unk1c[156]; ///< 0x1C
+    u8 unk1c[8]; ///< 0x1C
+    f32 fadeAlpha; ///< 0x24
+    u8 unk28[144]; ///< 0x28
     s64 pTexture; ///< 0xB8
-    u8 unkc0[144]; ///< 0xC0
+    gfdTexture *pTextureList[18]; ///< 0xC0
     s64 pTexA; ///< 0x150
     s64 pTexB; ///< 0x158
     s64 pTexC; ///< 0x160
@@ -2856,8 +3438,10 @@ OFFSET_ASSERT(fldMypalaceSlotView, mode, 4);
 OFFSET_ASSERT(fldMypalaceSlotView, unk8, 8);
 OFFSET_ASSERT(fldMypalaceSlotView, kind, 24);
 OFFSET_ASSERT(fldMypalaceSlotView, unk1c, 28);
+OFFSET_ASSERT(fldMypalaceSlotView, fadeAlpha, 36);
+OFFSET_ASSERT(fldMypalaceSlotView, unk28, 40);
 OFFSET_ASSERT(fldMypalaceSlotView, pTexture, 184);
-OFFSET_ASSERT(fldMypalaceSlotView, unkc0, 192);
+OFFSET_ASSERT(fldMypalaceSlotView, pTextureList, 192);
 OFFSET_ASSERT(fldMypalaceSlotView, pTexA, 336);
 OFFSET_ASSERT(fldMypalaceSlotView, pTexB, 344);
 OFFSET_ASSERT(fldMypalaceSlotView, pTexC, 352);
@@ -2871,38 +3455,6 @@ OFFSET_ASSERT(fldMypalaceSlotView, unk538, 1336);
 OFFSET_ASSERT(fldMypalaceSlotView, fadeTime, 2008);
 OFFSET_ASSERT(fldMypalaceSlotView, unk7dc, 2012);
 OFFSET_ASSERT(fldMypalaceSlotView, timer, 2036);
-
-/// Size 0x14.
-typedef struct fldPairedValue_tag
-{
-    f32 value; ///< 0x0
-    f32 target; ///< 0x4
-    f32 offsetX; ///< 0x8
-    f32 offsetY; ///< 0xC
-    s32 scale; ///< 0x10
-} fldPairedValue;
-SIZE_ASSERT(fldPairedValue, 20);
-OFFSET_ASSERT(fldPairedValue, value, 0);
-OFFSET_ASSERT(fldPairedValue, target, 4);
-OFFSET_ASSERT(fldPairedValue, offsetX, 8);
-OFFSET_ASSERT(fldPairedValue, offsetY, 12);
-OFFSET_ASSERT(fldPairedValue, scale, 16);
-
-/// Size 0x50.
-typedef struct fldScrollState_tag
-{
-    f32 scrollPos; ///< 0x0
-    u8 unk4[60]; ///< 0x4
-    s32 scrollIdx; ///< 0x40
-    s32 scrollNum; ///< 0x44
-    s64 scrollItem; ///< 0x48
-} fldScrollState;
-SIZE_ASSERT(fldScrollState, 80);
-OFFSET_ASSERT(fldScrollState, scrollPos, 0);
-OFFSET_ASSERT(fldScrollState, unk4, 4);
-OFFSET_ASSERT(fldScrollState, scrollIdx, 64);
-OFFSET_ASSERT(fldScrollState, scrollNum, 68);
-OFFSET_ASSERT(fldScrollState, scrollItem, 72);
 
 /// Size 0x50.
 typedef struct fldScrollView_tag
@@ -2948,84 +3500,6 @@ SIZE_ASSERT(fldSelectColorMenu, 64);
 OFFSET_ASSERT(fldSelectColorMenu, unk0, 0);
 OFFSET_ASSERT(fldSelectColorMenu, pColorEntry, 56);
 
-/// Size 0x908.
-typedef struct fldSlotTable_tag
-{
-    u8 active; ///< 0x0
-    u8 unk1[3]; ///< 0x1
-    s32 slotCursor; ///< 0x4
-    u8 unk8[16]; ///< 0x8
-    s32 state; ///< 0x18
-    u8 isBusy; ///< 0x1C
-    u8 unk1d[3]; ///< 0x1D
-    f32 progress; ///< 0x20
-    f32 progressMax; ///< 0x24
-    f32 fadeTimer; ///< 0x28
-    f32 waitTimer; ///< 0x2C
-    f32 holdTimer; ///< 0x30
-    u8 unk34[132]; ///< 0x34
-    s64 pListHead; ///< 0xB8
-    u8 unkc0[1140]; ///< 0xC0
-    s32 rotBase; ///< 0x534
-    u8 unk538[648]; ///< 0x538
-    f32 posX; ///< 0x7C0
-    f32 posY; ///< 0x7C4
-    f32 posZ; ///< 0x7C8
-    f32 posW; ///< 0x7CC
-    f32 clampLo; ///< 0x7D0
-    f32 clampHi; ///< 0x7D4
-    f32 clampCur; ///< 0x7D8
-    f32 offset; ///< 0x7DC
-    f32 blend; ///< 0x7E0
-    f32 blendEnd; ///< 0x7E4
-    f32 baseOffset; ///< 0x7E8
-    f32 baseScale; ///< 0x7EC
-    u8 dirty; ///< 0x7F0
-    u8 unk7f1[3]; ///< 0x7F1
-    s32 moveTime; ///< 0x7F4
-    u8 unk7f8[36]; ///< 0x7F8
-    s32 accum; ///< 0x81C
-    u8 unk820[228]; ///< 0x820
-    s32 motionIndex; ///< 0x904
-} fldSlotTable;
-SIZE_ASSERT(fldSlotTable, 2312);
-OFFSET_ASSERT(fldSlotTable, active, 0);
-OFFSET_ASSERT(fldSlotTable, unk1, 1);
-OFFSET_ASSERT(fldSlotTable, slotCursor, 4);
-OFFSET_ASSERT(fldSlotTable, unk8, 8);
-OFFSET_ASSERT(fldSlotTable, state, 24);
-OFFSET_ASSERT(fldSlotTable, isBusy, 28);
-OFFSET_ASSERT(fldSlotTable, unk1d, 29);
-OFFSET_ASSERT(fldSlotTable, progress, 32);
-OFFSET_ASSERT(fldSlotTable, progressMax, 36);
-OFFSET_ASSERT(fldSlotTable, fadeTimer, 40);
-OFFSET_ASSERT(fldSlotTable, waitTimer, 44);
-OFFSET_ASSERT(fldSlotTable, holdTimer, 48);
-OFFSET_ASSERT(fldSlotTable, unk34, 52);
-OFFSET_ASSERT(fldSlotTable, pListHead, 184);
-OFFSET_ASSERT(fldSlotTable, unkc0, 192);
-OFFSET_ASSERT(fldSlotTable, rotBase, 1332);
-OFFSET_ASSERT(fldSlotTable, unk538, 1336);
-OFFSET_ASSERT(fldSlotTable, posX, 1984);
-OFFSET_ASSERT(fldSlotTable, posY, 1988);
-OFFSET_ASSERT(fldSlotTable, posZ, 1992);
-OFFSET_ASSERT(fldSlotTable, posW, 1996);
-OFFSET_ASSERT(fldSlotTable, clampLo, 2000);
-OFFSET_ASSERT(fldSlotTable, clampHi, 2004);
-OFFSET_ASSERT(fldSlotTable, clampCur, 2008);
-OFFSET_ASSERT(fldSlotTable, offset, 2012);
-OFFSET_ASSERT(fldSlotTable, blend, 2016);
-OFFSET_ASSERT(fldSlotTable, blendEnd, 2020);
-OFFSET_ASSERT(fldSlotTable, baseOffset, 2024);
-OFFSET_ASSERT(fldSlotTable, baseScale, 2028);
-OFFSET_ASSERT(fldSlotTable, dirty, 2032);
-OFFSET_ASSERT(fldSlotTable, unk7f1, 2033);
-OFFSET_ASSERT(fldSlotTable, moveTime, 2036);
-OFFSET_ASSERT(fldSlotTable, unk7f8, 2040);
-OFFSET_ASSERT(fldSlotTable, accum, 2076);
-OFFSET_ASSERT(fldSlotTable, unk820, 2080);
-OFFSET_ASSERT(fldSlotTable, motionIndex, 2308);
-
 /// Size 0x68.
 typedef struct fldSpriteDrawer_tag
 {
@@ -3069,120 +3543,6 @@ OFFSET_ASSERT(fldSpriteDrawer, angleB, 88);
 OFFSET_ASSERT(fldSpriteDrawer, unk5c, 92);
 OFFSET_ASSERT(fldSpriteDrawer, rotDstB, 96);
 
-/// Size 0x3C.
-typedef struct fldTimedValue_tag
-{
-    u8 unk0[32]; ///< 0x0
-    f32 offsetX; ///< 0x20
-    f32 offsetY; ///< 0x24
-    u8 unk28[16]; ///< 0x28
-    f32 blend; ///< 0x38
-} fldTimedValue;
-SIZE_ASSERT(fldTimedValue, 60);
-OFFSET_ASSERT(fldTimedValue, unk0, 0);
-OFFSET_ASSERT(fldTimedValue, offsetX, 32);
-OFFSET_ASSERT(fldTimedValue, offsetY, 36);
-OFFSET_ASSERT(fldTimedValue, unk28, 40);
-OFFSET_ASSERT(fldTimedValue, blend, 56);
-
-/// Size 0x1.
-typedef struct fldToggle_tag
-{
-    u8 isOn; ///< 0x0
-} fldToggle;
-SIZE_ASSERT(fldToggle, 1);
-OFFSET_ASSERT(fldToggle, isOn, 0);
-
-/// Size 0xF0.
-typedef struct fldTweenState_tag
-{
-    u8 isActive; ///< 0x0
-    u8 unk1[3]; ///< 0x1
-    s32 targetId; ///< 0x4
-    s32 time; ///< 0x8
-    f32 rate; ///< 0xC
-    s32 easeMode; ///< 0x10
-    f32 offsetX; ///< 0x14
-    f32 duration; ///< 0x18
-    f32 startX; ///< 0x1C
-    f32 startY; ///< 0x20
-    f32 speedX; ///< 0x24
-    f32 speedY; ///< 0x28
-    f32 offsetZ; ///< 0x2C
-    f32 speedZ; ///< 0x30
-    f32 endX; ///< 0x34
-    f32 endY; ///< 0x38
-    u8 pad_3c[4]; ///< 0x3C
-    s64 sizeX; ///< 0x40
-    s64 sizeY; ///< 0x48
-    f32 posX; ///< 0x50
-    f32 posY; ///< 0x54
-    s32 posZ; ///< 0x58
-    f32 alpha; ///< 0x5C
-    f32 viewW; ///< 0x60
-    u8 pad_64[4]; ///< 0x64
-    s64 viewH; ///< 0x68
-    s64 texW; ///< 0x70
-    s32 scaleTex; ///< 0x78
-    f32 unk74; ///< 0x7C
-    f32 unk78; ///< 0x80
-    u8 unk7c[88]; ///< 0x84
-    f32 progress; ///< 0xDC
-    f32 weight; ///< 0xE0
-    s32 loopCount; ///< 0xE4
-    u8 unke8[4]; ///< 0xE8
-    s32 unke4; ///< 0xEC
-} fldTweenState;
-SIZE_ASSERT(fldTweenState, 240);
-OFFSET_ASSERT(fldTweenState, isActive, 0);
-OFFSET_ASSERT(fldTweenState, unk1, 1);
-OFFSET_ASSERT(fldTweenState, targetId, 4);
-OFFSET_ASSERT(fldTweenState, time, 8);
-OFFSET_ASSERT(fldTweenState, rate, 12);
-OFFSET_ASSERT(fldTweenState, easeMode, 16);
-OFFSET_ASSERT(fldTweenState, offsetX, 20);
-OFFSET_ASSERT(fldTweenState, duration, 24);
-OFFSET_ASSERT(fldTweenState, startX, 28);
-OFFSET_ASSERT(fldTweenState, startY, 32);
-OFFSET_ASSERT(fldTweenState, speedX, 36);
-OFFSET_ASSERT(fldTweenState, speedY, 40);
-OFFSET_ASSERT(fldTweenState, offsetZ, 44);
-OFFSET_ASSERT(fldTweenState, speedZ, 48);
-OFFSET_ASSERT(fldTweenState, endX, 52);
-OFFSET_ASSERT(fldTweenState, endY, 56);
-OFFSET_ASSERT(fldTweenState, sizeX, 64);
-OFFSET_ASSERT(fldTweenState, sizeY, 72);
-OFFSET_ASSERT(fldTweenState, posX, 80);
-OFFSET_ASSERT(fldTweenState, posY, 84);
-OFFSET_ASSERT(fldTweenState, posZ, 88);
-OFFSET_ASSERT(fldTweenState, alpha, 92);
-OFFSET_ASSERT(fldTweenState, viewW, 96);
-OFFSET_ASSERT(fldTweenState, viewH, 104);
-OFFSET_ASSERT(fldTweenState, texW, 112);
-OFFSET_ASSERT(fldTweenState, scaleTex, 120);
-OFFSET_ASSERT(fldTweenState, unk74, 124);
-OFFSET_ASSERT(fldTweenState, unk78, 128);
-OFFSET_ASSERT(fldTweenState, unk7c, 132);
-OFFSET_ASSERT(fldTweenState, progress, 220);
-OFFSET_ASSERT(fldTweenState, weight, 224);
-OFFSET_ASSERT(fldTweenState, loopCount, 228);
-OFFSET_ASSERT(fldTweenState, unke8, 232);
-OFFSET_ASSERT(fldTweenState, unke4, 236);
-
-/// Size 0x10.
-typedef struct fldTweenTimer_tag
-{
-    u8 isActive; ///< 0x0
-    u8 unk1[7]; ///< 0x1
-    f32 time; ///< 0x8
-    f32 duration; ///< 0xC
-} fldTweenTimer;
-SIZE_ASSERT(fldTweenTimer, 16);
-OFFSET_ASSERT(fldTweenTimer, isActive, 0);
-OFFSET_ASSERT(fldTweenTimer, unk1, 1);
-OFFSET_ASSERT(fldTweenTimer, time, 8);
-OFFSET_ASSERT(fldTweenTimer, duration, 12);
-
 /// Size 0x24.
 typedef struct fldVideoViewerSpin_tag
 {
@@ -3220,7 +3580,7 @@ typedef struct fldViewCameraSet_tag
     u8 pad_3ac[4]; ///< 0x3AC
     s64 focusX; ///< 0x3B0
     s64 focusY; ///< 0x3B8
-    u8 unk3b8[4]; ///< 0x3C0
+    s32 focusW; ///< 0x3C0
     s32 focusZ; ///< 0x3C4
     s32 curW; ///< 0x3C8
     u8 unk3cc_[4]; ///< 0x3CC
@@ -3245,7 +3605,7 @@ OFFSET_ASSERT(fldViewCameraSet, posW, 928);
 OFFSET_ASSERT(fldViewCameraSet, scale, 936);
 OFFSET_ASSERT(fldViewCameraSet, focusX, 944);
 OFFSET_ASSERT(fldViewCameraSet, focusY, 952);
-OFFSET_ASSERT(fldViewCameraSet, unk3b8, 960);
+OFFSET_ASSERT(fldViewCameraSet, focusW, 960);
 OFFSET_ASSERT(fldViewCameraSet, focusZ, 964);
 OFFSET_ASSERT(fldViewCameraSet, curW, 968);
 OFFSET_ASSERT(fldViewCameraSet, unk3cc_, 972);
@@ -3284,44 +3644,6 @@ OFFSET_ASSERT(fldViewFadeParam, fadeCount, 156);
 OFFSET_ASSERT(fldViewFadeParam, fadeHold, 160);
 OFFSET_ASSERT(fldViewFadeParam, fadeLast, 164);
 OFFSET_ASSERT(fldViewFadeParam, fadeNext, 168);
-
-/// Size 0x48.
-typedef struct fldViewLayout_tag
-{
-    u8 unk0[8]; ///< 0x0
-    f32 fromX; ///< 0x8
-    f32 fromY; ///< 0xC
-    f32 toX; ///< 0x10
-    f32 toY; ///< 0x14
-    f32 curX; ///< 0x18
-    f32 curY; ///< 0x1C
-    f32 posX; ///< 0x20
-    f32 posY; ///< 0x24
-    f32 fromScale; ///< 0x28
-    f32 toScale; ///< 0x2C
-    f32 curScale; ///< 0x30
-    u8 unk34[8]; ///< 0x34
-    f32 angle; ///< 0x3C
-    s32 count; ///< 0x40
-    s32 mode; ///< 0x44
-} fldViewLayout;
-SIZE_ASSERT(fldViewLayout, 72);
-OFFSET_ASSERT(fldViewLayout, unk0, 0);
-OFFSET_ASSERT(fldViewLayout, fromX, 8);
-OFFSET_ASSERT(fldViewLayout, fromY, 12);
-OFFSET_ASSERT(fldViewLayout, toX, 16);
-OFFSET_ASSERT(fldViewLayout, toY, 20);
-OFFSET_ASSERT(fldViewLayout, curX, 24);
-OFFSET_ASSERT(fldViewLayout, curY, 28);
-OFFSET_ASSERT(fldViewLayout, posX, 32);
-OFFSET_ASSERT(fldViewLayout, posY, 36);
-OFFSET_ASSERT(fldViewLayout, fromScale, 40);
-OFFSET_ASSERT(fldViewLayout, toScale, 44);
-OFFSET_ASSERT(fldViewLayout, curScale, 48);
-OFFSET_ASSERT(fldViewLayout, unk34, 52);
-OFFSET_ASSERT(fldViewLayout, angle, 60);
-OFFSET_ASSERT(fldViewLayout, count, 64);
-OFFSET_ASSERT(fldViewLayout, mode, 68);
 
 /// Size 0x7E0.
 typedef struct fldViewMotionTable_tag
@@ -3815,7 +4137,7 @@ public:
     s32 m_Flags; ///< 0x20
     u8 m_unk24[4]; ///< 0x24
     fldMypalaceImageViewerFields *m_pFields; ///< 0x28
-    u8 m_unk30[144]; ///< 0x30
+    appMypalaceImageRefs m_ImageRefs; ///< 0x30
     s64 m_pSprite; ///< 0xC0
     s64 m_pFrame; ///< 0xC8
     s64 m_pCursor; ///< 0xD0
@@ -3830,7 +4152,7 @@ OFFSET_ASSERT(royalMypalaceImageViewer, m_pBackup, 24);
 OFFSET_ASSERT(royalMypalaceImageViewer, m_Flags, 32);
 OFFSET_ASSERT(royalMypalaceImageViewer, m_unk24, 36);
 OFFSET_ASSERT(royalMypalaceImageViewer, m_pFields, 40);
-OFFSET_ASSERT(royalMypalaceImageViewer, m_unk30, 48);
+OFFSET_ASSERT(royalMypalaceImageViewer, m_ImageRefs, 48);
 OFFSET_ASSERT(royalMypalaceImageViewer, m_pSprite, 192);
 OFFSET_ASSERT(royalMypalaceImageViewer, m_pFrame, 200);
 OFFSET_ASSERT(royalMypalaceImageViewer, m_pCursor, 208);
@@ -3843,92 +4165,6 @@ typedef struct royalMypalaceImageViewerOwner_tag
 } royalMypalaceImageViewerOwner;
 SIZE_ASSERT(royalMypalaceImageViewerOwner, 8);
 OFFSET_ASSERT(royalMypalaceImageViewerOwner, pSlot, 0);
-
-/// Size 0x40.
-typedef struct subBackdropWork_tag
-{
-    f32 posX; ///< 0x0
-    f32 posY; ///< 0x4
-    u8 unk8[16]; ///< 0x8
-    f32 offX; ///< 0x18
-    f32 offY; ///< 0x1C
-    f32 scrollX; ///< 0x20
-    f32 scrollY; ///< 0x24
-    u8 unk28[8]; ///< 0x28
-    f32 alpha; ///< 0x30
-    s32 drawPrio; ///< 0x34
-    f32 time; ///< 0x38
-    f32 angle; ///< 0x3C
-} subBackdropWork;
-SIZE_ASSERT(subBackdropWork, 64);
-OFFSET_ASSERT(subBackdropWork, posX, 0);
-OFFSET_ASSERT(subBackdropWork, posY, 4);
-OFFSET_ASSERT(subBackdropWork, unk8, 8);
-OFFSET_ASSERT(subBackdropWork, offX, 24);
-OFFSET_ASSERT(subBackdropWork, offY, 28);
-OFFSET_ASSERT(subBackdropWork, scrollX, 32);
-OFFSET_ASSERT(subBackdropWork, scrollY, 36);
-OFFSET_ASSERT(subBackdropWork, unk28, 40);
-OFFSET_ASSERT(subBackdropWork, alpha, 48);
-OFFSET_ASSERT(subBackdropWork, drawPrio, 52);
-OFFSET_ASSERT(subBackdropWork, time, 56);
-OFFSET_ASSERT(subBackdropWork, angle, 60);
-
-/// Size 0x50.
-typedef struct subGalleryBlockLayout_tag
-{
-    s32 state; ///< 0x0
-    f32 posX; ///< 0x4
-    u8 unk8[16]; ///< 0x8
-    f32 posY; ///< 0x18
-    f32 posZ; ///< 0x1C
-    u8 unk20[32]; ///< 0x20
-    s64 dims; ///< 0x40
-    s64 pNext; ///< 0x48
-} subGalleryBlockLayout;
-SIZE_ASSERT(subGalleryBlockLayout, 80);
-OFFSET_ASSERT(subGalleryBlockLayout, state, 0);
-OFFSET_ASSERT(subGalleryBlockLayout, posX, 4);
-OFFSET_ASSERT(subGalleryBlockLayout, unk8, 8);
-OFFSET_ASSERT(subGalleryBlockLayout, posY, 24);
-OFFSET_ASSERT(subGalleryBlockLayout, posZ, 28);
-OFFSET_ASSERT(subGalleryBlockLayout, unk20, 32);
-OFFSET_ASSERT(subGalleryBlockLayout, dims, 64);
-OFFSET_ASSERT(subGalleryBlockLayout, pNext, 72);
-
-/// Size 0x50.
-typedef struct subGalleryBlockParam_tag
-{
-    s32 state; ///< 0x0
-    f32 scaleX; ///< 0x4
-    f32 scaleY; ///< 0x8
-    f32 scaleZ; ///< 0xC
-    u8 unk10[8]; ///< 0x10
-    f32 posX; ///< 0x18
-    f32 posY; ///< 0x1C
-    f32 colorR; ///< 0x20
-    f32 colorG; ///< 0x24
-    f32 colorB; ///< 0x28
-    f32 colorA; ///< 0x2C
-    u8 unk30[16]; ///< 0x30
-    s64 dims; ///< 0x40
-    s64 pNext; ///< 0x48
-} subGalleryBlockParam;
-SIZE_ASSERT(subGalleryBlockParam, 80);
-OFFSET_ASSERT(subGalleryBlockParam, state, 0);
-OFFSET_ASSERT(subGalleryBlockParam, scaleX, 4);
-OFFSET_ASSERT(subGalleryBlockParam, scaleY, 8);
-OFFSET_ASSERT(subGalleryBlockParam, scaleZ, 12);
-OFFSET_ASSERT(subGalleryBlockParam, unk10, 16);
-OFFSET_ASSERT(subGalleryBlockParam, posX, 24);
-OFFSET_ASSERT(subGalleryBlockParam, posY, 28);
-OFFSET_ASSERT(subGalleryBlockParam, colorR, 32);
-OFFSET_ASSERT(subGalleryBlockParam, colorG, 36);
-OFFSET_ASSERT(subGalleryBlockParam, colorB, 40);
-OFFSET_ASSERT(subGalleryBlockParam, colorA, 44);
-OFFSET_ASSERT(subGalleryBlockParam, unk30, 48);
-OFFSET_ASSERT(subGalleryBlockParam, dims, 64);
-OFFSET_ASSERT(subGalleryBlockParam, pNext, 72);
 
 /// Size 0x7C.
 typedef struct subGalleryViewParam_tag
@@ -4007,16 +4243,6 @@ SIZE_ASSERT(subInfoBoxFont, 320);
 OFFSET_ASSERT(subInfoBoxFont, unk0, 0);
 OFFSET_ASSERT(subInfoBoxFont, fontWidth, 312);
 OFFSET_ASSERT(subInfoBoxFont, fontHeight, 316);
-
-/// Size 0xC.
-typedef struct subInfoBoxMode_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s32 mode; ///< 0x8
-} subInfoBoxMode;
-SIZE_ASSERT(subInfoBoxMode, 12);
-OFFSET_ASSERT(subInfoBoxMode, unk0, 0);
-OFFSET_ASSERT(subInfoBoxMode, mode, 8);
 
 /// Size 0x140.
 typedef struct subInfoBoxWork_tag
@@ -4111,7 +4337,7 @@ void fldGallerySetViewerScale(s64 a0);
 void fldGalleryCursorInit(fldGalleryCursor *a0, s32 a1);
 void fldGalleryViewLayoutUpdate(fldViewLayout *a0, s32 a1);
 void fldGalleryTimedValueUpdate(fldTimedValue *a0, f32 a1);
-s64 sprMainInitSpriteScaledRot(sprWork_s *a1, s32 a1_, u32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+s64 sprMainInitSpriteScaledRot(sprWork_s *a1, s32 a2, u32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 s64 fldGalleryBackdropDraw(subBackdropWork *a0, sprWork_s *a1);
 void fldGalleryViewRangeInit(fldViewRange *a0);
 void fldGalleryThumbnailUpdate(fldGalleryThumbnail *a0, f32 a1);
@@ -4149,27 +4375,27 @@ void fldGalleryInputStepNext(fldGalleryInput *a0);
 void fldGalleryInputStepPrev(fldGalleryInput *a0);
 void fldGalleryScrollStartDir(fldMenuScrollWork *a0, char a1);
 void fldGalleryScrollStartToggle(fldMenuCursorWork *a0);
-s64 fldGalleryScrollGetActive(fldMenuTabWork *a0);
+s32 fldGalleryScrollGetActive(fldMenuTabWork *a0);
 void fldGalleryMessageStart(fldGalleryMessage *a0);
 void fldGalleryZoomStepScale(fldMenuPopupWork *a0);
 void fldGallerySlotTableSetPositions(fldGallerySlotPositionTable *a0, f32 a1, f32 a2, f32 a3, f32 a4);
 void fldGallerySlotInitImage(fldSlotTable *a0, s32 a1, fldListNode *a2, u32 a3);
 void fldGallerySlotSetImage(fldSlotTable *a0, s32 a1, s64 a2, u32 a3, char a4, char a5);
 void subSetSlot(void *result, s32 a1, void *a3, u32 a4, char a5);
-s64 fldGalleryPickRandomImage(fldViewFadeParam *a0, s64 a1, void *a2, s16 a3);
+s32 fldGalleryPickRandomImage(fldViewFadeParam *a0, s64 a1, void *a2, s16 a3);
 void fldGallerySlotTableUpdate(fldSlotTable *a0, f32 a1);
-s64 shdPolylineOutlineDraw(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7);
-void shdPolylineOutlineDrawSimple(s64 a1, s64 a1_, char a3, f32 a4);
-s64 fldGalleryOutlineDraw(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, f32 a8);
-s64 fldGalleryOutlineDrawSimple(s64 a1, s64 a1_, s64 a3, s64 a4, f64 a5);
+s64 shdPolylineOutlineDraw(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7);
+void shdPolylineOutlineDrawSimple(s64 a1, s64 a2, char a3, f32 a4);
+s64 fldGalleryOutlineDraw(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, f32 a8);
+s64 fldGalleryOutlineDrawSimple(s64 a1, s64 a2, s64 a3, s64 a4, f64 a5);
 void subGalleryDrawFrame(subGalleryViewParam *a0, f32 a1, f32 a2, f32 a3);
-s64 subGalleryDrawFrameAt(s64 a1, f64 a1_, f64 a3);
+s64 subGalleryDrawFrameAt(s64 a1, f64 a2, f64 a3);
 void fldGalleryViewResetParam(u8 *a0);
-void shdProjectedPanelDraw(gfdTexture *a1, s32 a1_, gfdTexture *a3, gfdTexture *a4, s32 *a5, f32 *a6, gfdTexture *x6_0, f32 *a8, long double a9, f32 a10, long double a11, long double a12, f32 a13, long double a14, long double a15, long double a16, f32 a17, f32 a18, f32 a19, f32 a20, gfdTexture *a21, u8 a22, f32 a23, f32 a24, s32 a25, u8 a26, f32 *a27, f32 a28, f32 a29, f32 a30, f32 a31, f32 a32);
+void shdProjectedPanelDraw(gfdTexture *a1, s32 a2, gfdTexture *a3, gfdTexture *a4, s32 *a5, f32 *a6, gfdTexture *x6_0, f32 *a8, long double a9, f32 a10, long double a11, long double a12, f32 a13, long double a14, long double a15, long double a16, f32 a17, f32 a18, f32 a19, f32 a20, gfdTexture *a21, u8 a22, f32 a23, f32 a24, s32 a25, u8 a26, f32 *a27, f32 a28, f32 a29, f32 a30, f32 a31, f32 a32);
 s64 fldMypalaceDrawSlotTextures(fldMypalaceSlotView *a0, s32 a1, long double a2, long double a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9);
-s64 subViewerSetRectModeA(s64 a1, long double a1_, long double a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9);
-s64 subViewerSetRectModeB(s64 a1, long double a1_, long double a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9);
-s64 fldMypalaceDrawSlotsLast(s64 a1, long double a1_, long double a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9);
+s64 subViewerSetRectModeA(s64 a1, long double a2, long double a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9);
+s64 subViewerSetRectModeB(s64 a1, long double a2, long double a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9);
+s64 fldMypalaceDrawSlotsLast(s64 a1, long double a2, long double a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9);
 void fldGalleryLoadStateInit(fldGalleryLoadState *a0, s32 a1, f32 a2);
 bool fldGalleryLoadQueueIsDone(fldGalleryLoadQueue *a0);
 void subInfoBoxSetAlpha(subInfoBoxColor *a0, s32 a1);
@@ -4180,7 +4406,7 @@ void subInfoBoxSetCount(subInfoBoxCount *a0, s32 a1);
 void fldGalleryLoadStateSetTexture(s64 a0, s64 a1, s32 a2);
 void fldGalleryToggleUpdate(fldToggle *a0, f32 a1);
 void subInfoBoxDraw(subInfoBoxWork *a0, f32 a1, f32 a2);
-s64 fldImageViewerUpdateCursor(f32 a1, f32 a1_);
+s64 fldImageViewerUpdateCursor(f32 a1, f32 a2);
 void fldMatrixInvert4x4(resrcCamInfoMatrix *a0, fldHitResult *a1);
 void fldGalleryScrollStateUpdate(fldScrollState *a0, f32 a1);
 f32 fldGalleryScrollViewGetOffset(fldScrollView *a0);
@@ -4191,22 +4417,22 @@ void khMypalaceLoadingRequestEnd(void);
 s64 fldMypalaceVideoViewerTaskStart(s64 a1);
 s64 khMypalaceLoadingTaskUpdate(gfdTask *a0, long double a1);
 s64 khMypalaceLoadingTaskDestroy(gfdTask *a0);
-s64 khMypalaceLoadingSetFlagCheckEnd(s64 a1);
+s32 khMypalaceLoadingSetFlagCheckEnd(s64 a1);
 void khMypalaceLoadingDrawCallback(s64 a0, fldSpriteDrawer *a1);
 void khMypalaceGalleryThumbLoadUpdate(khGalleryEntry *a0);
 void fldGalleryTextureListUpdate(fldGalleryTextureList *a0);
-s64 fldGallerySlotRequestImage(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
+s64 fldGallerySlotRequestImage(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 u32 *subEntryListGet(fldEntryList *a0, u16 a1, u32 **a2);
 s64 subEntryArrayPush(fldEntryArray *a0, fldListLocalNode *a1);
 s64 subGalleryReset(s64 a1);
-s64 subImageViewerIsDone(void);
+s32 subImageViewerIsDone(void);
 void fldGameDataSetFlag(s64 a0);
 s64 subImageViewerStart(void);
 s64 fldGalleryTaskUpdate(gfdTask *a0, f32 a1);
 s64 fldGalleryTaskDestroy(gfdTask *a0);
 void fldGameDataSetWordFlag(void);
 s64 subSwitchPush(s64 a1);
-s64 subGalleryUpdate(s64 a1);
+s32 subGalleryUpdate(s64 a1);
 u32 *subBindingCopy(fldBindingSlots *a0, fldPanelRoadmapBindingSrc *a1);
 s64 subImageViewerSetMode(fclImageViewer *a0, u16 a1);
 u32 *subSwitchBindingsInit(fclImageViewer *a0);
@@ -4214,7 +4440,7 @@ s64 subImageViewerMouseWorkInit(fclImageViewer *a0);
 void subImageViewerSetMouseListDetail(fclImageViewer *a0);
 s64 subImageViewerSetMouseListDrag(fclImageViewer *a0);
 void fldSelectColorMenuSync(fldSelectColorMenuArg *a0);
-s64 subMouseWorkAddBindings(void *a1, s64 a1_, s64 a3);
+s64 subMouseWorkAddBindings(void *a1, s64 a2, s64 a3);
 s64 subImageViewerSetSliderBindings(fclImageViewer *a0, s64 a1, s64 a2);
 s64 fldImageViewerInitInput(fclImageViewer *a0, s64 a1, s64 a2);
 void fldGalleryUpdate(fldImageViewerListWork *a0, f32 a1);
@@ -4225,7 +4451,7 @@ s64 fldImageViewerTaskUpdate(gfdTask *a0, long double a1);
 void subImageViewerTaskDestroy(gfdTask *a0);
 s64 fclScript_START_IMAGE_VIEWER(void);
 void fldGalleryChangeState(fldImageViewerDrawWork *a0, u16 a1);
-s64 fldGalleryCheckStateReady(fldImageViewerInputWork *a0);
+s32 fldGalleryCheckStateReady(fldImageViewerInputWork *a0);
 void subImageViewerDraw(s64 a0, fclImageViewerDrawState *a1);
 void fldMenuDrawScreenSprite(s64 a0, fldMenuScreenWork *a1);
 void royalMypalaceGalleryUpdate(s64 a0);

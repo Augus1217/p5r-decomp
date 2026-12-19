@@ -107,6 +107,6 @@ OFFSET_ASSERT(bulletHandlePairTest, m_Time, 24);
 OFFSET_ASSERT(bulletHandlePairTest, m_unk1c, 28);
 
 extern "C" {
-s64 bulletSphereTriangleCollide(hh::needle::HandlePair *a0, f32 *a1, bulletVector4 *a2, bulletVector4 *a3, f32 *a4, u32 *a5, f32 a6);
-s64 bulletTriangleContainsPoint(s64 a1, bulletTriangleVerts *tri, gameVec3Ref *normal, gameVec3Ref *point);
+s32 bulletSphereTriangleCollide(hh::needle::HandlePair *a0, f32 *a1, bulletVector4 *a2, bulletVector4 *a3, f32 *a4, u32 *a5, f32 a6);
+s32 bulletTriangleContainsPoint(s64 a1, bulletTriangleVerts *tri, gameVec3Ref *normal, gameVec3Ref *point);
 }

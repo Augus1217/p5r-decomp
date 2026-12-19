@@ -154,7 +154,9 @@ typedef struct cmpCampFrameWork_tag
     f32 scaleYC; ///< 0x318
     u8 unk31c[16]; ///< 0x31C
     f32 rotC; ///< 0x32C
-    u8 unk330[92]; ///< 0x330
+    u8 unk330[8]; ///< 0x330
+    u8 layerFlags; ///< 0x338
+    u8 unk339[83]; ///< 0x339
     u8 ctrlFlags; ///< 0x38C
     u8 unk38d[3]; ///< 0x38D
     f32 frameTime; ///< 0x390
@@ -168,9 +170,10 @@ typedef struct cmpCampFrameWork_tag
     f32 fade; ///< 0x3B0
     f32 fadeRate; ///< 0x3B4
     s32 fadeBits; ///< 0x3B8
-    u8 unk3bc[2]; ///< 0x3BC
+    s16 stateFlags; ///< 0x3BC
     s16 state; ///< 0x3BE
-    u8 unk3c0[8]; ///< 0x3C0
+    f32 stateTimer; ///< 0x3C0
+    f32 stateBlend; ///< 0x3C4
     s32 scale; ///< 0x3C8
     u8 unk3cc[52]; ///< 0x3CC
     s64 pCameraTarget; ///< 0x400
@@ -218,6 +221,8 @@ OFFSET_ASSERT(cmpCampFrameWork, scaleYC, 792);
 OFFSET_ASSERT(cmpCampFrameWork, unk31c, 796);
 OFFSET_ASSERT(cmpCampFrameWork, rotC, 812);
 OFFSET_ASSERT(cmpCampFrameWork, unk330, 816);
+OFFSET_ASSERT(cmpCampFrameWork, layerFlags, 824);
+OFFSET_ASSERT(cmpCampFrameWork, unk339, 825);
 OFFSET_ASSERT(cmpCampFrameWork, ctrlFlags, 908);
 OFFSET_ASSERT(cmpCampFrameWork, unk38d, 909);
 OFFSET_ASSERT(cmpCampFrameWork, frameTime, 912);
@@ -231,9 +236,10 @@ OFFSET_ASSERT(cmpCampFrameWork, blendBits, 940);
 OFFSET_ASSERT(cmpCampFrameWork, fade, 944);
 OFFSET_ASSERT(cmpCampFrameWork, fadeRate, 948);
 OFFSET_ASSERT(cmpCampFrameWork, fadeBits, 952);
-OFFSET_ASSERT(cmpCampFrameWork, unk3bc, 956);
+OFFSET_ASSERT(cmpCampFrameWork, stateFlags, 956);
 OFFSET_ASSERT(cmpCampFrameWork, state, 958);
-OFFSET_ASSERT(cmpCampFrameWork, unk3c0, 960);
+OFFSET_ASSERT(cmpCampFrameWork, stateTimer, 960);
+OFFSET_ASSERT(cmpCampFrameWork, stateBlend, 964);
 OFFSET_ASSERT(cmpCampFrameWork, scale, 968);
 OFFSET_ASSERT(cmpCampFrameWork, unk3cc, 972);
 OFFSET_ASSERT(cmpCampFrameWork, pCameraTarget, 1024);
@@ -257,16 +263,16 @@ OFFSET_ASSERT(cmpFadeOverlayWork, pTexture, 48);
 extern "C" {
 #endif
 s64 btlPersonaDeleteCreate(btlPersonaDeleteWork *a0, s32 a1);
-s64 btlResultPsOverflowStart2(gfdTask *a1, u32 a1_);
+s64 btlResultPsOverflowStart2(gfdTask *a1, u32 a2);
 s64 stCombineTogetherMain(gfdTask *a1);
-s64 btlPersonaDeleteIsDone(void);
+s32 btlPersonaDeleteIsDone(void);
 s64 btlPersonaDeleteLoad(gfdTask *a1);
 s64 btlSpriteTaskDestroy(gfdTask *a0);
-s64 btlPersonaDeleteUpdate(btlPersonaDeleteUpdateWork *a0);
+s32 btlPersonaDeleteUpdate(btlPersonaDeleteUpdateWork *a0);
 void cmpDrawFadeOverlay(s64 a0, cmpFadeOverlayWork *a1);
 void cmpCampFrameDraw(s64 a0, cmpCampFrameWork *a1);
 s64 subChatEnd(s64 a1);
-void lineDraw(f32 a1, f32 a1_);
+void lineDraw(f32 a1, f32 a2);
 #ifdef __cplusplus
 }
 #endif

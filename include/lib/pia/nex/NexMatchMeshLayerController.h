@@ -34,7 +34,10 @@ public:
         s32 m_nodeOffset; ///< 0x44
         u8 m_unk48[704]; ///< 0x48
         s64 m_pSessionEntry; ///< 0x308
-        u8 m_unk310[840]; ///< 0x310
+        u8 m_unk310[768]; ///< 0x310
+        s32 m_index; ///< 0x610
+        s32 m_seqCount; ///< 0x614
+        s32 m_eventList[16]; ///< 0x618
         s32 m_hostSessionId; ///< 0x658
         u8 m_unk65c[12]; ///< 0x65C
         s64 m_pHostNodeBase; ///< 0x668
@@ -53,14 +56,14 @@ public:
         u8 m_unk1300[28]; ///< 0x1300
         s32 m_ownerNodeOffset; ///< 0x131C
 
-        nn::pia::Result SaveSessionId(unsigned int a0);
-        s64 ClearSessionId(unsigned int a0);
+        nn::pia::Result SaveSessionId(u32 a0);
+        s64 ClearSessionId(u32 a0);
         NexNotificationEventHandler();
         ~NexNotificationEventHandler();
         s64 Destroy();
         u64 AllClearSessionId();
-        void AddParticipantPrincipalId(unsigned int a0, unsigned long a1, unsigned long a2, unsigned char a3);
-        void RemoveParticipantPrincipalId(unsigned int a0, unsigned long a1, short a2);
+        void AddParticipantPrincipalId(u32 a0, u64 a1, u64 a2, u8 a3);
+        void RemoveParticipantPrincipalId(u32 a0, u64 a1, s16 a2);
         s64 ProcessNotificationEvent(nn::nex::NotificationEvent const&a0);
     };
     s64 m_vtbl; ///< 0x0
@@ -69,7 +72,19 @@ public:
     u8 m_unk89[7]; ///< 0x89
     s64 m_leaderId; ///< 0x90
     s64 m_companionSessionId; ///< 0x98
-    u8 m_unka0[128]; ///< 0xA0
+    s64 m_meshStatus; ///< 0xA0
+    nn::pia::common::Socket *m_pControlSocket; ///< 0xA8
+    nn::pia::common::SocketStreamBase *m_pStreamIn; ///< 0xB0
+    nn::pia::common::SocketStreamBase *m_pStreamOut; ///< 0xB8
+    u8 m_unkc0[1]; ///< 0xC0
+    u8 m_isActive; ///< 0xC1
+    u8 m_unkc2[38]; ///< 0xC2
+    nn::pia::common::AsyncContext *m_pAsyncConnect; ///< 0xE8
+    nn::pia::common::AsyncContext *m_pAsyncSend; ///< 0xF0
+    nn::pia::common::AsyncContext *m_pAsyncRecv; ///< 0xF8
+    void *m_pJob; ///< 0x100
+    u8 m_unk108[16]; ///< 0x108
+    nn::nex::CallContext *m_pCallContext; ///< 0x118
     u8 m_companionIndex; ///< 0x120
     u8 m_unk121[7]; ///< 0x121
     s64 m_queuedId; ///< 0x128
@@ -113,31 +128,31 @@ public:
     void ResetNatSession();
     NexMatchMeshLayerController();
     ~NexMatchMeshLayerController();
-    s64 GetNgsInterface(unsigned char a0);
-    s64 GetNgsInterfaceIndexBoundNexFacade() const;
+    s64 GetNgsInterface(u8 a0);
+    s32 GetNgsInterfaceIndexBoundNexFacade() const;
     nn::pia::Result Startup(nn::pia::session::Session::StartupSetting const&a0);
     nn::pia::Result StartNatSession();
-    s64 WaitStartNatSession(nn::pia::Result *a0);
+    s32 WaitStartNatSession(nn::pia::Result *a0);
     nn::pia::Result CancelStartNatSession();
-    ReturnBuffer24 MeshStartup(unsigned char *a0);
+    ReturnBuffer24 MeshStartup(u8 *a0);
     nn::pia::Result CheckConnectedStatusCore(nn::nex::NgsBridgeInterface *a0);
     nn::pia::Result CheckConnectedStatus();
     s64 SetLeaveFlag();
     s64 MeshCleanup();
     s64 Cleanup();
     void CleanupEventHandler();
-    s64 CheckSessionId(unsigned int a0);
-    s64 GetSessionId(unsigned int a0) const;
-    s64 GetSessionIdArraySize() const;
-    s64 GetSessionParticipantInfo(unsigned int a0) const;
+    s32 CheckSessionId(u32 a0);
+    s32 GetSessionId(u32 a0) const;
+    s32 GetSessionIdArraySize() const;
+    s64 GetSessionParticipantInfo(u32 a0) const;
     s64 GetMatchmakeSessionTotalStations() const;
     s64 GetJointMatchmakeSessionTotalStations();
-    s64 GetMatchmakeSessionTotalStations(unsigned int a0) const;
-    static s64 SetLeaveRequested(unsigned long a0, int a1, long a2);
-    bool IsLeaveRequested(int a0, long a1);
-    s64 IsParticipated(unsigned int a0, unsigned long a1) const;
-    s64 IsSlotAvailable(int a0, int a1);
-    s64 IsAllStationJoined(unsigned int a0);
+    s64 GetMatchmakeSessionTotalStations(u32 a0) const;
+    static s64 SetLeaveRequested(u64 a0, s32 a1, s64 a2);
+    bool IsLeaveRequested(s32 a0, s64 a1);
+    s64 IsParticipated(u32 a0, u64 a1) const;
+    s64 IsSlotAvailable(s32 a0, s32 a1);
+    s64 IsAllStationJoined(u32 a0);
     static void NoOp();
 };
 } } }
@@ -148,7 +163,19 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_leaderIndex, 136);
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_unk89, 137);
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_leaderId, 144);
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_companionSessionId, 152);
-OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_unka0, 160);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_meshStatus, 160);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_pControlSocket, 168);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_pStreamIn, 176);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_pStreamOut, 184);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_unkc0, 192);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_isActive, 193);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_unkc2, 194);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_pAsyncConnect, 232);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_pAsyncSend, 240);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_pAsyncRecv, 248);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_pJob, 256);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_unk108, 264);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_pCallContext, 280);
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_companionIndex, 288);
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_unk121, 289);
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController, m_queuedId, 296);
@@ -198,6 +225,9 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHan
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler, m_unk48, 72);
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler, m_pSessionEntry, 776);
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler, m_unk310, 784);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler, m_index, 1552);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler, m_seqCount, 1556);
+OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler, m_eventList, 1560);
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler, m_hostSessionId, 1624);
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler, m_unk65c, 1628);
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler, m_pHostNodeBase, 1640);
@@ -216,4 +246,4 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHan
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler, m_unk1300, 4864);
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler, m_ownerNodeOffset, 4892);
 
-namespace nn { namespace pia { namespace nex { s64 IsParticipatedForNexFacade(unsigned int a0, unsigned long a1); } } }
+namespace nn { namespace pia { namespace nex { s64 IsParticipatedForNexFacade(u32 a0, u64 a1); } } }

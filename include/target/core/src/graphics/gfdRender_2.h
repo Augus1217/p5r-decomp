@@ -160,7 +160,7 @@ OFFSET_ASSERT(gfdRenderTransform, matP, 60);
 extern "C" {
 #endif
 s64 gfdRenderCommitState(s64 unused, s32 slot);
-void gfdRenderSetAlphaFunc(s64 a1, s64 a1_, s64 a3);
+void gfdRenderSetAlphaFunc(s64 a1, s64 a2, s64 a3);
 void gfdRenderSetBlendFunc(u32 prio, u16 srcColor, u16 dstColor, u16 srcAlpha, u16 dstAlpha);
 void gfdRenderSetBlendOp(u32 prio, u16 color, u16 alpha);
 void gfdRenderSetBlendMode(u32 prio, u32 type);
@@ -169,28 +169,28 @@ s64 gfdRenderSetCameraMatrix(s64 unused, gfdRenderCamera *camera);
 void gfdRenderSetTransformView(u32 ot, gfdRenderTransform *transform);
 s64 gfdRenderSetTransformViewOtPreCallback(s64 a0, gfdRenderTransformView *a1);
 void gfdRenderSetTransformWorld(u32 prio, _VmathMatrix4 *v);
-s64 gfdRenderSetTransformWorldOtPreCallback(s64 a1, s64 a1_);
+s64 gfdRenderSetTransformWorldOtPreCallback(s64 a1, s64 a2);
 void gfdRenderSetEyePosition(u32 prio, _VmathVector4 *p);
-u64 *gfdRenderSetEyePositionOtPreCallback(s64 a1, u64 *a1_);
+u64 *gfdRenderSetEyePositionOtPreCallback(s64 a1, u64 *a2);
 void gfdRenderSetTransformTexture(u32 prio, s32 index, _VmathMatrix4 *v);
 s64 gfdRenderSetTransformTextureOtPreCallback(s64 a0, gfdRenderTextureOtData *a1);
 void gfdRenderSetConstantColor(u32 prio, gfdRGBAFloat *c);
-void gfdRenderSetConstantColorOtPreCallback(s64 a1, unsigned __int128 *a1_);
-s64 gfdRenderSetScissor(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
+void gfdRenderSetConstantColorOtPreCallback(s64 a1, unsigned __int128 *a2);
+s64 gfdRenderSetScissor(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s64 gfdRenderSetScissorOtPreCallback(s64 a0, gfdRenderScissorRect *a1);
 void gfdRenderAddFlags(s64 a0);
 void gfdRenderSetPointSize(u32 prio, f32 size);
 f32 gfdRenderSetPointSizeOtPreCallback(s64 a0, gfdRenderPointSize *a1);
 void gfdRenderSetColorMask(u32 prio, u32 mask);
-s64 gfdRenderSetColorMaskOtPreCallback(s64 a1, u32 *a1_);
+s64 gfdRenderSetColorMaskOtPreCallback(s64 a1, u32 *a2);
 void gfdRenderClearSurface(u32 prio, u32 mask);
-s64 gfdRenderClearSurfaceOtPreCallback(s64 a1, s64 a1_);
+s64 gfdRenderClearSurfaceOtPreCallback(s64 a1, s64 a2);
 void gfdRenderSetStencilTestEnable(u32 prio, char enable);
 void gfdRenderSetStencilOp(u32 prio, u32 fail, u32 depthFail, u32 depthPass);
 void gfdRenderSetStencilFunc(u32 prio, u32 func, u8 ref, u8 mask);
-s64 gfdRenderBeginFullscreenRenderTexture(s64 a1, s64 a1_);
+s64 gfdRenderBeginFullscreenRenderTexture(s64 a1, s64 a2);
 s64 gfdRenderBeginFullscreenRenderTextureOtPreCallback(s64 a0, gfdRenderBeginFullscreenData *a1);
-s64 gfdRenderEndFullscreenRenderTexture(s64 a1, s64 a1_);
+s64 gfdRenderEndFullscreenRenderTexture(s64 a1, s64 a2);
 void gfdRenderEndFullscreenRenderTextureOtPreCallback(s64 a0, gfdRenderEndFullscreenData *a1);
 void gfdRenderCaptureEx(u32 prio, gfdTexture *pTexture, char beforeFrame);
 void gfdRenderCaptureOtPreCallbackCurrentFrame(s64 a0, gfdRenderCaptureCurrentFrameData *a1);
@@ -199,7 +199,7 @@ void gfdRenderCapture(u32 prio, gfdTexture *pTexture);
 s64 gfdRenderQueueFlush(s64 ot);
 s64 j_gfdDeviceRenderDrawFullscreenSurface(void);
 u32 gfdRenderGetGBufferFlags(void);
-s64 gfdDeviceRenderSetDebugMarker(s64 a1, s64 a1_);
+s64 gfdDeviceRenderSetDebugMarker(s64 a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

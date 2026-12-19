@@ -2,11 +2,18 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldProcHeat.h"
 
 /// Size 0x1A50.
 typedef struct cldGoodGaugeDigitWork_tag
 {
-    u8 unk0[2588]; ///< 0x0
+    u8 unk0[588]; ///< 0x0
+    s32 srcIdx; ///< 0x24C
+    s32 dstIdx; ///< 0x250
+    u8 unk254[12]; ///< 0x254
+    s32 srcIdxEx; ///< 0x260
+    s32 dstIdxEx; ///< 0x264
+    u8 unk268[1972]; ///< 0x268
     s32 digitNum; ///< 0xA1C
     s32 digitIdx; ///< 0xA20
     u8 unka24[1992]; ///< 0xA24
@@ -15,7 +22,9 @@ typedef struct cldGoodGaugeDigitWork_tag
     u8 unk11f4[12]; ///< 0x11F4
     s32 digitNext; ///< 0x1200
     s32 digitPos; ///< 0x1204
-    u8 unk1208[1992]; ///< 0x1208
+    u8 unk1208[16]; ///< 0x1208
+    fldNpcList_t npcList; ///< 0x1218
+    u8 unk1220[1968]; ///< 0x1220
     s64 pSlot; ///< 0x19D0
     s32 digitCount; ///< 0x19D8
     s32 digitMax; ///< 0x19DC
@@ -30,6 +39,12 @@ typedef struct cldGoodGaugeDigitWork_tag
 } cldGoodGaugeDigitWork;
 SIZE_ASSERT(cldGoodGaugeDigitWork, 6736);
 OFFSET_ASSERT(cldGoodGaugeDigitWork, unk0, 0);
+OFFSET_ASSERT(cldGoodGaugeDigitWork, srcIdx, 588);
+OFFSET_ASSERT(cldGoodGaugeDigitWork, dstIdx, 592);
+OFFSET_ASSERT(cldGoodGaugeDigitWork, unk254, 596);
+OFFSET_ASSERT(cldGoodGaugeDigitWork, srcIdxEx, 608);
+OFFSET_ASSERT(cldGoodGaugeDigitWork, dstIdxEx, 612);
+OFFSET_ASSERT(cldGoodGaugeDigitWork, unk268, 616);
 OFFSET_ASSERT(cldGoodGaugeDigitWork, digitNum, 2588);
 OFFSET_ASSERT(cldGoodGaugeDigitWork, digitIdx, 2592);
 OFFSET_ASSERT(cldGoodGaugeDigitWork, unka24, 2596);
@@ -39,6 +54,8 @@ OFFSET_ASSERT(cldGoodGaugeDigitWork, unk11f4, 4596);
 OFFSET_ASSERT(cldGoodGaugeDigitWork, digitNext, 4608);
 OFFSET_ASSERT(cldGoodGaugeDigitWork, digitPos, 4612);
 OFFSET_ASSERT(cldGoodGaugeDigitWork, unk1208, 4616);
+OFFSET_ASSERT(cldGoodGaugeDigitWork, npcList, 4632);
+OFFSET_ASSERT(cldGoodGaugeDigitWork, unk1220, 4640);
 OFFSET_ASSERT(cldGoodGaugeDigitWork, pSlot, 6608);
 OFFSET_ASSERT(cldGoodGaugeDigitWork, digitCount, 6616);
 OFFSET_ASSERT(cldGoodGaugeDigitWork, digitMax, 6620);
@@ -411,7 +428,8 @@ typedef struct cldItemListDraw_tag
     s32 baseIdx; ///< 0xA1C
     u8 unka20[1996]; ///< 0xA20
     s32 baseOfs; ///< 0x11EC
-    u8 unk11f0[2016]; ///< 0x11F0
+    fldNpcList_t npcList; ///< 0x11F0
+    u8 unk11f8[2008]; ///< 0x11F8
     f32 rotX; ///< 0x19D0
     f32 rotY; ///< 0x19D4
     s32 maxNum; ///< 0x19D8
@@ -468,7 +486,8 @@ OFFSET_ASSERT(cldItemListDraw_t, unk1d4, 468);
 OFFSET_ASSERT(cldItemListDraw_t, baseIdx, 2588);
 OFFSET_ASSERT(cldItemListDraw_t, unka20, 2592);
 OFFSET_ASSERT(cldItemListDraw_t, baseOfs, 4588);
-OFFSET_ASSERT(cldItemListDraw_t, unk11f0, 4592);
+OFFSET_ASSERT(cldItemListDraw_t, npcList, 4592);
+OFFSET_ASSERT(cldItemListDraw_t, unk11f8, 4600);
 OFFSET_ASSERT(cldItemListDraw_t, rotX, 6608);
 OFFSET_ASSERT(cldItemListDraw_t, rotY, 6612);
 OFFSET_ASSERT(cldItemListDraw_t, maxNum, 6616);
@@ -488,7 +507,8 @@ OFFSET_ASSERT(cldItemListDraw_t, pSpr, 6744);
 /// Size 0x68.
 typedef struct cldSpriteTask_tag
 {
-    u8 unk0[8]; ///< 0x0
+    s16 flags; ///< 0x0
+    u8 unk2[6]; ///< 0x2
     s64 pSprite; ///< 0x8
     s64 pBuffer; ///< 0x10
     u8 unk18[8]; ///< 0x18
@@ -506,7 +526,8 @@ typedef struct cldSpriteTask_tag
     s64 pPak; ///< 0x60
 } cldSpriteTask;
 SIZE_ASSERT(cldSpriteTask, 104);
-OFFSET_ASSERT(cldSpriteTask, unk0, 0);
+OFFSET_ASSERT(cldSpriteTask, flags, 0);
+OFFSET_ASSERT(cldSpriteTask, unk2, 2);
 OFFSET_ASSERT(cldSpriteTask, pSprite, 8);
 OFFSET_ASSERT(cldSpriteTask, pBuffer, 16);
 OFFSET_ASSERT(cldSpriteTask, unk18, 24);
@@ -558,16 +579,16 @@ extern "C" {
 #endif
 s64 cldGoodGaugeFindTask(void);
 s64 cldGoodGaugeSetValueRange(cldGoodGaugeValueWork *a0);
-s64 cldGoodGaugeCalcValueAtDay(cldGoodGaugeValueWork *a0, s32 a1);
-s64 cldGoodGaugeCalcGradeAtDay(cldGoodGaugeValueWork *a0, s32 a1);
+s32 cldGoodGaugeCalcValueAtDay(cldGoodGaugeValueWork *a0, s32 a1);
+s32 cldGoodGaugeCalcGradeAtDay(cldGoodGaugeValueWork *a0, s32 a1);
 sub_7441A0_ret_t *cldGoodGaugeTaskCreate(gfdTask *a0, s64 a1, char a2, s32 a3, s32 a4, f32 a5, f32 a6);
-s64 cldGoodGaugeUpdate(gfdTask *a1, f32 a1_);
+s64 cldGoodGaugeUpdate(gfdTask *a1, f32 a2);
 s64 cldGoodGaugeDestroy(gfdTask *a0);
 s64 cldGoodGaugeStartOnDayChange(gfdTask *a0, u64 a1);
 gfdTaskHandle *cldGoodGaugeStart(s32 a1);
 void cldGoodGaugeLoadEx(s32 a0, s32 a1);
 gfdTask *cldGoodGaugeRefresh(void);
-s64 cldGoodGaugeIsDone(void);
+s32 cldGoodGaugeIsDone(void);
 s32 cldGoodGaugeCheckReady(void);
 s64 cldGoodGaugeCalcKindAtDay(cldGoodGaugeSlideWork *a0, s32 a1);
 gfdTask *cldGoodGaugeSetActive(void);
@@ -578,7 +599,7 @@ gfdTask *cldGoodGaugeKill(void);
 gfdTask *cldGoodGaugeIsShown(void);
 gfdTask *cldGoodGaugeSetDisp(s32 a0);
 gfdTask *fldProcGoodGaugeSetFlag(s32 isOn);
-s64 cldSpriteTaskUpdateLoad(cldSpriteTask *a0);
+s32 cldSpriteTaskUpdateLoad(cldSpriteTask *a0);
 void cldGoodGaugeStartWobble(cldGoodGaugeWobbleWork *a0);
 void cldGoodGaugeInitDigitScroll(cldGoodGaugeDigitWork *a0);
 void cldGoodGaugeUpdateWobble(cldGoodGaugeWobbleWork *a0);
@@ -592,7 +613,7 @@ void cldItemDrawMain(s64 a0, cldItemDrawTaskParam *a1);
 void cldItemListDraw(cldItemListDraw_t *a0, s32 a1);
 void cldItemIconDraw(cldItemIconDraw_t *a0, s32 a1);
 s64 cldItemDraw(cldItemDraw_t *a0, u32 a1, f32 a2, f32 a3);
-void cldSpriteQuadDraw(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
+void cldSpriteQuadDraw(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 s64 cldSpriteTaskEnd(gfdTask *a1);
 #ifdef __cplusplus
 }

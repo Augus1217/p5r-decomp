@@ -12,7 +12,7 @@ public:
     u8 m_unk0[352]; ///< 0x0
     s64 m_pOwner; ///< 0x160
 
-    s64 SendMigrationStart(unsigned char a0, unsigned char a1);
+    s64 SendMigrationStart(u8 a0, u8 a1);
     void Trace(nn::pia::common::TraceFlag const&a0) const;
 };
 } } }
@@ -26,13 +26,17 @@ class MeshProtocol
 {
 public:
     s64 m_vptr; ///< 0x0
-    u8 m_unk8[40]; ///< 0x8
+    u8 m_unk8[24]; ///< 0x8
+    u8 m_pCurrentJob; ///< 0x20
+    u8 m_unk21[15]; ///< 0x21
     s8 m_pOwner; ///< 0x30
     u8 m_unk31[3]; ///< 0x31
     s32 m_seqNum; ///< 0x34
-    u8 m_unk38[8]; ///< 0x38
+    s32 field_38; ///< 0x38
+    u8 m_unk3c[4]; ///< 0x3C
     s64 m_pStation; ///< 0x40
-    u8 m_unk48[60]; ///< 0x48
+    u8 m_unk48[36]; ///< 0x48
+    u8 m_stationFlags[24]; ///< 0x6C
     u8 m_isHost; ///< 0x84
     u8 m_unk85[7]; ///< 0x85
     u8 m_isConnected; ///< 0x8C
@@ -47,7 +51,10 @@ public:
     u8 m_unkb3[9]; ///< 0xB3
     s32 m_sendFlags; ///< 0xBC
     s64 m_senderId; ///< 0xC0
-    u8 m_unkc8[96]; ///< 0xC8
+    u8 m_unkc8[84]; ///< 0xC8
+    u8 field_11c; ///< 0x11C
+    u8 m_unk11d[3]; ///< 0x11D
+    s64 m_pJoinRequestJob; ///< 0x120
     nn::pia::session::JoinMeshJob *m_pJoinJob; ///< 0x128
     s64 m_pContext; ///< 0x130
     s64 m_pPeer; ///< 0x138
@@ -77,39 +84,39 @@ public:
     u8 m_isListening; ///< 0x19A
     u8 m_unk19b[5]; ///< 0x19B
 
-    s64 GetIdentificationVersion();
-    s64 GetIdentificationBuildId();
+    s32 GetIdentificationVersion();
+    s32 GetIdentificationBuildId();
     static void NoOp();
     MeshProtocol();
     ~MeshProtocol();
     void Delete();
     nn::pia::Result Initialize();
     s64 Finalize();
-    u64 *NoticeStationEvent(long a0);
+    u64 *NoticeStationEvent(s64 a0);
     s64 Dispatch();
     s64 ParseHelper(nn::pia::transport::ReceivedMessageAccessor const&a0);
-    void SendUpdateMesh(char a0, int a1);
-    nn::pia::Result SendMessage(unsigned int messageType);
+    void SendUpdateMesh(char a0, s32 a1);
+    nn::pia::Result SendMessage(u32 messageType);
     s64 ParseMigrationStart(nn::pia::transport::ReceivedMessageAccessor const&a0);
-    static s64 ParseConnectionFailureNotice(unsigned long a0, long a1);
-    bool SendMigrationStart(long job);
-    s64 SendConnectionFailureReport(unsigned int a0, unsigned int a1, unsigned int a2);
-    s64 SendConnectionFailureNotice(nn::pia::StationIndex a0, nn::pia::StationIndex a1, nn::pia::StationIndex a2, unsigned char a3, unsigned int a4);
+    static s64 ParseConnectionFailureNotice(u64 a0, s64 a1);
+    bool SendMigrationStart(s64 job);
+    s64 SendConnectionFailureReport(u32 a0, u32 a1, u32 a2);
+    s64 SendConnectionFailureNotice(nn::pia::StationIndex a0, nn::pia::StationIndex a1, nn::pia::StationIndex a2, u8 a3, u32 a4);
     u64 SendLeaveRequest();
-    s64 SendDenyingJoinResponse(nn::pia::common::StationAddress const&a0, unsigned char a1);
-    s64 SendDestroyMesh(unsigned int a0);
-    s64 SendDestroyResponse(unsigned int a0);
-    s64 SendGreeting(unsigned char a0);
+    s64 SendDenyingJoinResponse(nn::pia::common::StationAddress const&a0, u8 a1);
+    s64 SendDestroyMesh(u32 a0);
+    s32 SendDestroyResponse(u32 a0);
+    s32 SendGreeting(u8 a0);
     s64 SendMigrationFinish(char a0);
-    s64 SendGreetingResponse(unsigned int a0);
-    s64 SendRequestDirectConnectionReport(unsigned int a0);
-    s64 SendConnectionReport(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int *a3, char a4);
-    s64 SendRelayRouteDirections();
-    s64 SendMultiMigrationStart(bool *a0);
-    s64 SendMultiMigrationRankDecision(unsigned int a0, long a1, unsigned int *a2);
-    s64 SendKickoutNotice(unsigned char a0, unsigned char a1);
-    u64 SendJoinRequest(long a0, unsigned int *a1);
-    s64 MakeJoinResponseData(unsigned char a0, unsigned char **a1, unsigned int *a2);
+    s64 SendGreetingResponse(u32 a0);
+    s64 SendRequestDirectConnectionReport(u32 a0);
+    s32 SendConnectionReport(u32 a0, u32 a1, u32 a2, u32 *a3, char a4);
+    s32 SendRelayRouteDirections();
+    s32 SendMultiMigrationStart(bool *a0);
+    s32 SendMultiMigrationRankDecision(u32 a0, s64 a1, u32 *a2);
+    s32 SendKickoutNotice(u8 a0, u8 a1);
+    u64 SendJoinRequest(s64 a0, u32 *a1);
+    s32 MakeJoinResponseData(u8 a0, u8 **a1, u32 *a2);
     s64 SetProcessJoinRequestJob(void *job);
     void SetWaitingLeaveResponseJob(nn::pia::common::StepSequenceJob *a0);
 };
@@ -117,12 +124,16 @@ public:
 SIZE_ASSERT(nn::pia::session::MeshProtocol, 416);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_vptr, 0);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_pCurrentJob, 32);
+OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_unk21, 33);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_pOwner, 48);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_unk31, 49);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_seqNum, 52);
-OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_unk38, 56);
+OFFSET_ASSERT(nn::pia::session::MeshProtocol, field_38, 56);
+OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_unk3c, 60);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_pStation, 64);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_unk48, 72);
+OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_stationFlags, 108);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_isHost, 132);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_unk85, 133);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_isConnected, 140);
@@ -138,6 +149,9 @@ OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_unkb3, 179);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_sendFlags, 188);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_senderId, 192);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_unkc8, 200);
+OFFSET_ASSERT(nn::pia::session::MeshProtocol, field_11c, 284);
+OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_unk11d, 285);
+OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_pJoinRequestJob, 288);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_pJoinJob, 296);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_pContext, 304);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_pPeer, 312);

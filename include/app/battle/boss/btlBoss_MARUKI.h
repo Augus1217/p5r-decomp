@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlSoundBoss.h"
+#include "app/battle/btlAction_2_types.h"
 
 namespace btl { namespace boss { 
 /// Size 0x418.
@@ -140,7 +140,7 @@ public:
     virtual bool IsReady();
     virtual s64 vf4();
     virtual void Initialize(btl::Package *package);
-    virtual s64 SortOrder(long a0, btlBossUnitList *a1);
+    virtual s64 SortOrder(s64 a0, btlBossUnitList *a1);
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
     virtual void CreateFormationFilename(char *pBFLFname, btl::Package *package);
@@ -151,7 +151,7 @@ public:
     virtual s64 PhaseBeginning_14();
     virtual void ActionStandby();
     virtual s64 NopInit();
-    virtual s64 ActionAIStart(long a0, btlBossActionData *a1);
+    virtual s64 ActionAIStart(s64 a0, btlBossActionData *a1);
     virtual s64 ActionAIStartDefault();
     virtual void Update(btlBossUpdatePackage *a0, btlBossActionContext *a1);
     virtual void UpdateAction();
@@ -160,7 +160,7 @@ public:
     virtual void ActionEndTurn(btlBossEndTurnPackage *a0, btlBossEndTurnActionRef *a1);
     virtual s64 ActionEndTurnIfFlagged();
     virtual s64 ActionDispatch();
-    virtual void ActionPrepare(long a0, btlBossActionData *a1);
+    virtual void ActionPrepare(s64 a0, btlBossActionData *a1);
     virtual s64 Finalize();
     virtual s64 ApplyStage();
     virtual s64 ActionStandby_29();
@@ -177,14 +177,14 @@ public:
     virtual s64 IsOccurrenceHoldUp();
     virtual s64 IsMiss();
     virtual s64 IsRecoveryDown();
-    virtual s64 IsPersonaPreparationAppearance(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
+    virtual s64 IsPersonaPreparationAppearance(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual s64 SkillLookTarget();
     virtual s64 SkillLookEmploy();
     virtual s64 vf46();
     virtual s64 IsLookingTargetOnCommandview();
     virtual s64 vf48();
-    virtual s64 IsSwitchToChantSkillExtensionAnimation(long a0, btlAISelectAnchor *a1, unsigned int a2);
-    virtual s64 IsChangeSkillExtensionAnimation(long a0, btlBossChangeSkillAnimAction *a1);
+    virtual s64 IsSwitchToChantSkillExtensionAnimation(s64 a0, btlAISelectAnchor *a1, u32 a2);
+    virtual s64 IsChangeSkillExtensionAnimation(s64 a0, btlBossChangeSkillAnimAction *a1);
     virtual s64 vf51();
     virtual s64 IsShowChantEffect();
     virtual f64 vf53();
@@ -268,22 +268,22 @@ public:
     virtual s64 TruncToU16(s64 a0);
     virtual s64 Summon_132();
     virtual s64 Order(btl::Package *a0);
-    void ChangeSkillExtensionAnimation(btl::Package *a0, btlSkillExtAnimAction *a1, unsigned short a2);
-    long double GetSkillShotTiming(btl::Package *a0, btlShotTimingAction *a1, unsigned short a2);
-    s64 CreateSkillBEDEffectAndSEFilename(char *bedName, char *seName, btl::Package *package, void *action, unsigned short skillId);
+    void ChangeSkillExtensionAnimation(btl::Package *a0, btlSkillExtAnimAction *a1, u16 a2);
+    long double GetSkillShotTiming(btl::Package *a0, btlShotTimingAction *a1, u16 a2);
+    s64 CreateSkillBEDEffectAndSEFilename(char *bedName, char *seName, btl::Package *package, void *action, u16 skillId);
     bool IsEnabled();
-    s64 CalculateCamera(btlBossCameraArg *package, btlBossLast0CameraPackage *camera, int state, float deltaTime);
-    s64 AddActionFlags(long a0, btlActionFlagsAction *a1, unsigned int a2);
+    s64 CalculateCamera(btlBossCameraArg *package, btlBossLast0CameraPackage *camera, s32 state, f32 deltaTime);
+    s64 AddActionFlags(s64 a0, btlActionFlagsAction *a1, u32 a2);
     void UnitUpdateControl(btlPackageUnitUpdateView *package, btlBossLast1DeadAction *unit);
-    void UpdateLocation(long a0, long a1, long a2, btlBossPyramidVf80Args *a3);
-    s64 GetFormationData(btlBossLast1FormationData *formation, long package, short a4, unsigned short a5);
+    void UpdateLocation(s64 a0, s64 a1, s64 a2, btlBossPyramidVf80Args *a3);
+    s64 GetFormationData(btlBossLast1FormationData *formation, s64 package, s16 a4, u16 a5);
     s64 GetBgmId();
     s64 UpdateEnemyCylinder(btlEnemyCylinderUnit *a0);
-    s64 GetEnemyScale(float *scale, btlBossLast0TargetQuery *unit);
-    s64 AffectSkillEfficacy(long a0, btlSkillEfficacyAction *a1, btlSkillEfficacyTarget *a2);
+    s64 GetEnemyScale(f32 *scale, btlBossLast0TargetQuery *unit);
+    s64 AffectSkillEfficacy(s64 a0, btlSkillEfficacyAction *a1, btlSkillEfficacyTarget *a2);
     s64 PlayInfoSupport_Command(btl::Package *package, void *action);
     bool GetFlag();
-    s64 IsResult(float *a0, btlBossPackageResult *a1, btlResultAction *a2, void *a3);
+    s64 IsResult(f32 *a0, btlBossPackageResult *a1, btlResultAction *a2, void *a3);
     bool IsAttackMovable(btlBossPackageMovable *a0);
 };
 } }
@@ -881,11 +881,15 @@ OFFSET_ASSERT(btlBossLightListTail, pNext, 8);
 /// Size 0x138.
 typedef struct btlBossPhaseBeginningPackage_tag
 {
-    u8 unk0[304]; ///< 0x0
+    u8 unk0[168]; ///< 0x0
+    gfw::SmartPointer<>pSmart; ///< 0xA8
+    u8 unkc8[104]; ///< 0xC8
     s64 pUnitPair; ///< 0x130
 } btlBossPhaseBeginningPackage;
 SIZE_ASSERT(btlBossPhaseBeginningPackage, 312);
 OFFSET_ASSERT(btlBossPhaseBeginningPackage, unk0, 0);
+OFFSET_ASSERT(btlBossPhaseBeginningPackage, pSmart, 168);
+OFFSET_ASSERT(btlBossPhaseBeginningPackage, unkc8, 200);
 OFFSET_ASSERT(btlBossPhaseBeginningPackage, pUnitPair, 304);
 
 /// Size 0x10.
@@ -974,13 +978,17 @@ OFFSET_ASSERT(btlBossUpdatePackage, pSlotPair, 272);
 typedef struct btlBossUpdateSlotPair_tag
 {
     btlBossUpdateSlotPair *pNext; ///< 0x0
-    u8 unk8[24]; ///< 0x8
+    u8 unk8[8]; ///< 0x8
+    s64 spBase; ///< 0x10
+    u8 unk18[8]; ///< 0x18
     s64 pLink; ///< 0x20
     s64 pCutsceneNode; ///< 0x28
 } btlBossUpdateSlotPair;
 SIZE_ASSERT(btlBossUpdateSlotPair, 48);
 OFFSET_ASSERT(btlBossUpdateSlotPair, pNext, 0);
 OFFSET_ASSERT(btlBossUpdateSlotPair, unk8, 8);
+OFFSET_ASSERT(btlBossUpdateSlotPair, spBase, 16);
+OFFSET_ASSERT(btlBossUpdateSlotPair, unk18, 24);
 OFFSET_ASSERT(btlBossUpdateSlotPair, pLink, 32);
 OFFSET_ASSERT(btlBossUpdateSlotPair, pCutsceneNode, 40);
 

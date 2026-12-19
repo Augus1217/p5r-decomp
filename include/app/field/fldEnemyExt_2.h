@@ -2,12 +2,22 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/utility/utlCallback.h"
+
+/// Size 0xE0.
+typedef struct fldEnemyListTaskEntry_tag
+{
+    u8 unk0[0xC0]; ///< 0x0
+    s32 unkC0; ///< 0xC0
+    u8 pad_c4[0x1C]; ///< 0xC4
+} fldEnemyListTaskEntry;
+SIZE_ASSERT(fldEnemyListTaskEntry, 224);
 
 /// Size 0x108.
 typedef struct fldEnemyListTaskEntries_tag
 {
-    u8 unk0[248]; ///< 0x0
-    s64 pEntries; ///< 0xF8
+    u8 unk0[0xF8]; ///< 0x0
+    fldEnemyListTaskEntry *pEntries; ///< 0xF8
     s32 entryCount; ///< 0x100
     u8 pad_104[4]; ///< 0x104
 } fldEnemyListTaskEntries;
@@ -22,7 +32,9 @@ typedef struct fldEnemyListTaskEvent_tag
     u8 unk0[169]; ///< 0x0
     u8 flags; ///< 0xA9
     u8 eventFlags; ///< 0xAA
-    u8 unkab[89]; ///< 0xAB
+    u8 unkab[5]; ///< 0xAB
+    fldMenuCallbackSet callbackSet; ///< 0xB0
+    u8 unkf8[12]; ///< 0xF8
     s32 index; ///< 0x104
 } fldEnemyListTaskEvent;
 SIZE_ASSERT(fldEnemyListTaskEvent, 264);
@@ -30,6 +42,8 @@ OFFSET_ASSERT(fldEnemyListTaskEvent, unk0, 0);
 OFFSET_ASSERT(fldEnemyListTaskEvent, flags, 169);
 OFFSET_ASSERT(fldEnemyListTaskEvent, eventFlags, 170);
 OFFSET_ASSERT(fldEnemyListTaskEvent, unkab, 171);
+OFFSET_ASSERT(fldEnemyListTaskEvent, callbackSet, 176);
+OFFSET_ASSERT(fldEnemyListTaskEvent, unkf8, 248);
 OFFSET_ASSERT(fldEnemyListTaskEvent, index, 260);
 
 /// Size 0x108.
@@ -50,7 +64,7 @@ typedef struct fldEnemyListTaskStart_tag
     u8 unke9[7]; ///< 0xE9
     u8 unkf0; ///< 0xF0
     u8 unkf1[7]; ///< 0xF1
-    s64 pEntries; ///< 0xF8
+    fldEnemyListTaskEntry *pEntries; ///< 0xF8
     s32 entryCount; ///< 0x100
     u8 pad_104[4]; ///< 0x104
 } fldEnemyListTaskStart_t;
@@ -72,15 +86,18 @@ OFFSET_ASSERT(fldEnemyListTaskStart_t, unkf0, 240);
 OFFSET_ASSERT(fldEnemyListTaskStart_t, unkf1, 241);
 OFFSET_ASSERT(fldEnemyListTaskStart_t, pEntries, 248);
 OFFSET_ASSERT(fldEnemyListTaskStart_t, entryCount, 256);
-
+void fldEnemyListTaskUpdate(fldEnemyListTaskEvent *a0);
 #ifdef __cplusplus
 extern "C" {
 #endif
 void fldEnemyListTaskStart(fldEnemyListTaskStart_t *a0, s64 a1, s32 a2);
-s64 fldEnemyListTaskEventProc(fldEnemyListTaskEvent *a1, fldTaskEvent *a1_, s64 a3);
-void fldEnemyListTaskUpdate(s64 a0);
-s64 fldEnemyListTaskIsClosed(fldMenuTaskState *a0);
-s64 fldEnemyListTaskInitEntries(fldEnemyListTaskEntries *a0);
+s64 fldEnemyListTaskEventProc(fldEnemyListTaskEvent *task, fldTaskEvent *evt, utlTaskResult *result);
+extern u8 fldEnemyListTaskStartCallback[] __attribute__((visibility("hidden")));
+extern u8 fldEnemyListTaskCallbackTarget[] __attribute__((visibility("hidden")));
+extern u8 fldEnemyListTaskEventCallback[] __attribute__((visibility("hidden")));
+void fldEnemyListTaskUpdate(fldEnemyListTaskEvent *a0);
+s32 fldEnemyListTaskIsClosed(fldMenuTaskState *a0);
+s64 fldEnemyListTaskInitEntries(fldEnemyListTaskEntries *entries);
 #ifdef __cplusplus
 }
 #endif

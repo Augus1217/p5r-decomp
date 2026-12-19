@@ -68,7 +68,7 @@ extern "C" {
 #endif
 char evtCommandRequest_EFFECT_SET_DIRECT(evtCommandWork_s *work);
 u32 evtCommandUpdate_EFFECT_SET_DIRECT(evtCommandWork_s *work);
-s64 evtFileAssetGetTransform(evtFileWork_s *a1, evtCommandArgModelAlphaInit *a1_);
+s64 evtFileAssetGetTransform(evtFileWork_s *a1, evtCommandArgModelAlphaInit *a2);
 void evtParamInputTransform(evtParamTransformWork *a0, void *a1, s64 a2);
 void evtParamOutputTransform(void *a0, evtTransformOutputParam *a1, u8 a2);
 #ifdef __cplusplus

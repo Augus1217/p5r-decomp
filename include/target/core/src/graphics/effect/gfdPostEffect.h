@@ -7,7 +7,7 @@
 /// Size 0x20.
 typedef struct gfdPostEffectDistortBlurParams_tag
 {
-    u8 unk0[4]; ///< 0x0
+    f32 pHitSet; ///< 0x0
     f32 offsetX; ///< 0x4
     f32 offsetY; ///< 0x8
     f32 offsetZ; ///< 0xC
@@ -17,7 +17,7 @@ typedef struct gfdPostEffectDistortBlurParams_tag
     u8 mode; ///< 0x1F
 } gfdPostEffectDistortBlurParams;
 SIZE_ASSERT(gfdPostEffectDistortBlurParams, 32);
-OFFSET_ASSERT(gfdPostEffectDistortBlurParams, unk0, 0);
+OFFSET_ASSERT(gfdPostEffectDistortBlurParams, pHitSet, 0);
 OFFSET_ASSERT(gfdPostEffectDistortBlurParams, offsetX, 4);
 OFFSET_ASSERT(gfdPostEffectDistortBlurParams, offsetY, 8);
 OFFSET_ASSERT(gfdPostEffectDistortBlurParams, offsetZ, 12);

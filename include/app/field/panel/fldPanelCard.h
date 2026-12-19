@@ -8,7 +8,8 @@ typedef struct fldCardAnim_tag
 {
     s64 pMesh; ///< 0x0
     s64 pNode; ///< 0x8
-    u8 unk10[8]; ///< 0x10
+    s32 animFlags; ///< 0x10
+    u8 unk14[4]; ///< 0x14
     s64 pSubMesh; ///< 0x18
     s64 pSubNode; ///< 0x20
     s32 flags; ///< 0x28
@@ -21,7 +22,8 @@ typedef struct fldCardAnim_tag
 SIZE_ASSERT(fldCardAnim, 112);
 OFFSET_ASSERT(fldCardAnim, pMesh, 0);
 OFFSET_ASSERT(fldCardAnim, pNode, 8);
-OFFSET_ASSERT(fldCardAnim, unk10, 16);
+OFFSET_ASSERT(fldCardAnim, animFlags, 16);
+OFFSET_ASSERT(fldCardAnim, unk14, 20);
 OFFSET_ASSERT(fldCardAnim, pSubMesh, 24);
 OFFSET_ASSERT(fldCardAnim, pSubNode, 32);
 OFFSET_ASSERT(fldCardAnim, flags, 40);
@@ -49,7 +51,9 @@ typedef struct fldPanelCardWork_tag
     f32 stepTime; ///< 0x84
     s32 prevIndex; ///< 0x88
     f32 prevTime; ///< 0x8C
-    u8 unk90[48]; ///< 0x90
+    u8 unk90[8]; ///< 0x90
+    u8 animData[24]; ///< 0x98
+    u8 unkb0[16]; ///< 0xB0
     void *pAnimSub; ///< 0xC0
     u8 unkc8[8]; ///< 0xC8
     u8 flags; ///< 0xD0
@@ -65,7 +69,8 @@ typedef struct fldPanelCardWork_tag
     f32 deltaTime; ///< 0x1C0
     f32 stateTime; ///< 0x1C4
     f32 totalTime; ///< 0x1C8
-    u8 unk1cc[6]; ///< 0x1CC
+    u8 unk1cc[4]; ///< 0x1CC
+    s16 animFlags; ///< 0x1D0
     s16 mode; ///< 0x1D2
     u8 state; ///< 0x1D4
     u8 unk1d5[1]; ///< 0x1D5
@@ -89,6 +94,8 @@ OFFSET_ASSERT(fldPanelCardWork, stepTime, 132);
 OFFSET_ASSERT(fldPanelCardWork, prevIndex, 136);
 OFFSET_ASSERT(fldPanelCardWork, prevTime, 140);
 OFFSET_ASSERT(fldPanelCardWork, unk90, 144);
+OFFSET_ASSERT(fldPanelCardWork, animData, 152);
+OFFSET_ASSERT(fldPanelCardWork, unkb0, 176);
 OFFSET_ASSERT(fldPanelCardWork, pAnimSub, 192);
 OFFSET_ASSERT(fldPanelCardWork, unkc8, 200);
 OFFSET_ASSERT(fldPanelCardWork, flags, 208);
@@ -105,6 +112,7 @@ OFFSET_ASSERT(fldPanelCardWork, deltaTime, 448);
 OFFSET_ASSERT(fldPanelCardWork, stateTime, 452);
 OFFSET_ASSERT(fldPanelCardWork, totalTime, 456);
 OFFSET_ASSERT(fldPanelCardWork, unk1cc, 460);
+OFFSET_ASSERT(fldPanelCardWork, animFlags, 464);
 OFFSET_ASSERT(fldPanelCardWork, mode, 466);
 OFFSET_ASSERT(fldPanelCardWork, state, 468);
 OFFSET_ASSERT(fldPanelCardWork, unk1d5, 469);
@@ -174,9 +182,13 @@ typedef struct fldPanelResources_tag
 {
     s64 pTexture; ///< 0x0
     s64 pMesh; ///< 0x8
-    u8 unk10[16]; ///< 0x10
+    u8 unk10[8]; ///< 0x10
+    s32 meshFlags; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
     s64 pMeshSub; ///< 0x20
-    u8 unk28[40]; ///< 0x28
+    u8 unk28[8]; ///< 0x28
+    u8 visibleFlags; ///< 0x30
+    u8 unk31[31]; ///< 0x31
     s32 loadState; ///< 0x50
     u8 unk54[20]; ///< 0x54
     s32 drawState; ///< 0x68
@@ -196,8 +208,12 @@ SIZE_ASSERT(fldPanelResources, 472);
 OFFSET_ASSERT(fldPanelResources, pTexture, 0);
 OFFSET_ASSERT(fldPanelResources, pMesh, 8);
 OFFSET_ASSERT(fldPanelResources, unk10, 16);
+OFFSET_ASSERT(fldPanelResources, meshFlags, 24);
+OFFSET_ASSERT(fldPanelResources, unk1c, 28);
 OFFSET_ASSERT(fldPanelResources, pMeshSub, 32);
 OFFSET_ASSERT(fldPanelResources, unk28, 40);
+OFFSET_ASSERT(fldPanelResources, visibleFlags, 48);
+OFFSET_ASSERT(fldPanelResources, unk31, 49);
 OFFSET_ASSERT(fldPanelResources, loadState, 80);
 OFFSET_ASSERT(fldPanelResources, unk54, 84);
 OFFSET_ASSERT(fldPanelResources, drawState, 104);

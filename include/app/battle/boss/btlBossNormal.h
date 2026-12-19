@@ -38,7 +38,7 @@ public:
     virtual s64 PhaseBeginning();
     virtual s64 NopReset();
     virtual s64 NopInit();
-    virtual s64 SelectAITarget(long a0, btlBossActionContext *a3);
+    virtual s64 SelectAITarget(s64 a0, btlBossActionContext *a3);
     virtual s64 SelectAITargetDefault();
     virtual s64 Update();
     virtual s64 NopFinish();

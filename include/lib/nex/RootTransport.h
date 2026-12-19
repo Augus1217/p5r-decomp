@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/CriticalSection.h"
+#include "lib/nex/InetAddress.h"
 
 namespace nn { namespace nex { 
 class EmulationDevice
@@ -22,7 +24,8 @@ public:
     nn::nex::RootTransport *m_pNext; ///< 0x8
     s64 m_pBufferHead; ///< 0x10
     s64 m_bufferCapacity; ///< 0x18
-    u8 m_unk20[120]; ///< 0x20
+    u8 m_unk20[48]; ///< 0x20
+    nn::nex::CriticalSection m_lock; ///< 0x50
     s32 m_mtu; ///< 0x98
     s8 m_isOpen; ///< 0x9C
     u8 m_unk9d[3]; ///< 0x9D
@@ -82,16 +85,16 @@ public:
     s64 m_pDataBegin; ///< 0x1E0
     s64 m_pDataEnd; ///< 0x1E8
     s64 m_pExtra; ///< 0x1F0
-    u8 m_unk1f8[144]; ///< 0x1F8
+    nn::nex::InetAddress m_remoteAddress; ///< 0x1F8
     s64 m_label; ///< 0x288
 
-    s64 SetWellKnownPortNumber(unsigned short a0);
-    s64 GetNextPortNumber();
+    s64 SetWellKnownPortNumber(u16 a0);
+    s32 GetNextPortNumber();
     RootTransport();
     ~RootTransport();
     s64 GetRouter();
     s64 GetRelay();
-    s64 RejectPacket(nn::nex::Buffer *a0, nn::nex::InetAddress const*a1);
+    s32 RejectPacket(nn::nex::Buffer *a0, nn::nex::InetAddress const*a1);
     void EnableUPnPSupport(bool a0);
     nn::nex::qResult Initialize();
     nn::nex::qResult Send(nn::nex::TransportProtocol::Type a0, nn::nex::StationURL *a1, nn::nex::Buffer *a2);
@@ -104,6 +107,7 @@ OFFSET_ASSERT(nn::nex::RootTransport, m_pNext, 8);
 OFFSET_ASSERT(nn::nex::RootTransport, m_pBufferHead, 16);
 OFFSET_ASSERT(nn::nex::RootTransport, m_bufferCapacity, 24);
 OFFSET_ASSERT(nn::nex::RootTransport, m_unk20, 32);
+OFFSET_ASSERT(nn::nex::RootTransport, m_lock, 80);
 OFFSET_ASSERT(nn::nex::RootTransport, m_mtu, 152);
 OFFSET_ASSERT(nn::nex::RootTransport, m_isOpen, 156);
 OFFSET_ASSERT(nn::nex::RootTransport, m_unk9d, 157);
@@ -163,5 +167,5 @@ OFFSET_ASSERT(nn::nex::RootTransport, m_pHandle, 472);
 OFFSET_ASSERT(nn::nex::RootTransport, m_pDataBegin, 480);
 OFFSET_ASSERT(nn::nex::RootTransport, m_pDataEnd, 488);
 OFFSET_ASSERT(nn::nex::RootTransport, m_pExtra, 496);
-OFFSET_ASSERT(nn::nex::RootTransport, m_unk1f8, 504);
+OFFSET_ASSERT(nn::nex::RootTransport, m_remoteAddress, 504);
 OFFSET_ASSERT(nn::nex::RootTransport, m_label, 648);

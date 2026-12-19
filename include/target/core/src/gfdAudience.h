@@ -109,11 +109,13 @@ OFFSET_ASSERT(gfdDebugInfo, showSecond, 21);
 /// Size 0x50.
 typedef struct gfdNewsPaperTask_tag
 {
-    u8 unk0[72]; ///< 0x0
+    u8 unk0[56]; ///< 0x0
+    gfdExtensionPair *pGammaPairs[2]; ///< 0x38
     s64 pState; ///< 0x48
 } gfdNewsPaperTask;
 SIZE_ASSERT(gfdNewsPaperTask, 80);
 OFFSET_ASSERT(gfdNewsPaperTask, unk0, 0);
+OFFSET_ASSERT(gfdNewsPaperTask, pGammaPairs, 56);
 OFFSET_ASSERT(gfdNewsPaperTask, pState, 72);
 
 /// Size 0x18.
@@ -154,16 +156,16 @@ u32 *gfdAudienceNetworkEnsure(gfdAudienceNetworkState *a0);
 u32 *gfdAudienceReceptionStart(gfdTask *a0);
 s64 gfdAudienceDrawProc(gfdTask *a0);
 s64 gfdAudienceTaskDestroy(gfdTask *a0);
-s64 gfdAudienceIsActive(void);
+s32 gfdAudienceIsActive(void);
 void gfdAudienceRequestStop(void);
-s64 gfdAudienceIsReceptionStarted(void);
+s32 gfdAudienceIsReceptionStarted(void);
 void gfdAudienceSetDrawFlag(s64 a0);
 u32 *subBackMenuCreate(itfBackMenu *a0);
 s64 subAudienceUpdate(gfdTask *a0, long double a1);
-s64 itfAudienceUiIsActive(void);
-s64 itfAudienceUiIsBusyState(void);
+s32 itfAudienceUiIsActive(void);
+s32 itfAudienceUiIsBusyState(void);
 s64 gfdAudienceRefreshState(void);
-s64 itfAudienceUiSetText(s64 a1, s64 a1_);
+s64 itfAudienceUiSetText(s64 a1, s64 a2);
 gfdTask *gfdAudienceSetParam(s32 a0);
 s64 gfdAudienceCopySlot(s32 slot, void *src, u32 size);
 s64 gfdAudienceGetListHead(void);

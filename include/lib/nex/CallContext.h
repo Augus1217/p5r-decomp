@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/qResult.h"
 
 namespace nn { namespace nex { 
 /// Size 0x90.
@@ -12,7 +13,7 @@ public:
     {
     };
     s64 m_pVtable; ///< 0x0
-    u8 m_unk8[4]; ///< 0x8
+    u32 m_isDone; ///< 0x8
     u8 m_isInvoked; ///< 0xC
     u8 m_unkd[3]; ///< 0xD
     u8 m_flags; ///< 0x10
@@ -27,7 +28,7 @@ public:
     s64 m_pSavedParent; ///< 0x40
     u8 m_unk48[8]; ///< 0x48
     s64 m_pPending; ///< 0x50
-    u8 m_unk58[24]; ///< 0x58
+    nn::nex::qResult m_result; ///< 0x58
     s64 m_pRegister; ///< 0x70
     s32 m_timeout; ///< 0x78
     u8 m_unk7c[4]; ///< 0x7C
@@ -37,17 +38,17 @@ public:
     u64 InitiateCall();
     ~CallContext();
     u64 Cancel();
-    void SetDependentConnection(void *a0, unsigned int a1);
+    void SetDependentConnection(void *a0, u32 a1);
     s64 SignalCompletionDelay(nn::nex::qResult a0);
     s64 SetStateImpl(nn::nex::CallContext::State a0, nn::nex::qResult a1, bool a2);
     void Register();
     u64 Reset();
-    s64 SetCallInProgressState();
-    s64 InitiateCallAndSignalCompletionDelay(nn::nex::qResult a0);
+    s32 SetCallInProgressState();
+    s32 InitiateCallAndSignalCompletionDelay(nn::nex::qResult a0);
     void RegisterCompletionCallback(void (*a0)(nn::nex::CallContext *, nn::nex::UserContext const*), nn::nex::UserContext const&a1, bool a2);
     u64 CancelImpl();
-    u64 Wait(unsigned int a0);
-    void SetFlag(unsigned int a0);
+    u64 Wait(u32 a0);
+    void SetFlag(u32 a0);
     s64 FlagsAreValid() const;
     s64 BeginTransition(nn::nex::CallContext::State a0, nn::nex::qResult a1, bool a2);
     s64 ProcessCallCompletion();
@@ -55,7 +56,7 @@ public:
 } }
 SIZE_ASSERT(nn::nex::CallContext, 144);
 OFFSET_ASSERT(nn::nex::CallContext, m_pVtable, 0);
-OFFSET_ASSERT(nn::nex::CallContext, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::CallContext, m_isDone, 8);
 OFFSET_ASSERT(nn::nex::CallContext, m_isInvoked, 12);
 OFFSET_ASSERT(nn::nex::CallContext, m_unkd, 13);
 OFFSET_ASSERT(nn::nex::CallContext, m_flags, 16);
@@ -70,11 +71,11 @@ OFFSET_ASSERT(nn::nex::CallContext, m_pParent, 56);
 OFFSET_ASSERT(nn::nex::CallContext, m_pSavedParent, 64);
 OFFSET_ASSERT(nn::nex::CallContext, m_unk48, 72);
 OFFSET_ASSERT(nn::nex::CallContext, m_pPending, 80);
-OFFSET_ASSERT(nn::nex::CallContext, m_unk58, 88);
+OFFSET_ASSERT(nn::nex::CallContext, m_result, 88);
 OFFSET_ASSERT(nn::nex::CallContext, m_pRegister, 112);
 OFFSET_ASSERT(nn::nex::CallContext, m_timeout, 120);
 OFFSET_ASSERT(nn::nex::CallContext, m_unk7c, 124);
 OFFSET_ASSERT(nn::nex::CallContext, m_pCallback, 128);
 OFFSET_ASSERT(nn::nex::CallContext, m_pSession, 136);
 
-namespace nn { namespace nex { s64 CallContextPreventBlockCallCallback(nn::nex::RootObject *a0, unsigned int a1); } }
+namespace nn { namespace nex { s64 CallContextPreventBlockCallCallback(nn::nex::RootObject *a0, u32 a1); } }

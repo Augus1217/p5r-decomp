@@ -35,8 +35,8 @@ public:
     btl::Package *m_pPackage; ///< 0x8
     btl::TalkLoader_10_u m_pCutscene; ///< 0x10
     btl::TalkLoader_490_u m_NodeTarget; ///< 0x490
-    s64 m_pPak; ///< 0x6B0
-    s64 m_pPakSub; ///< 0x6B8
+    PAK_FILE *m_pPak; ///< 0x6B0
+    PAK_FILE *m_pPakSub; ///< 0x6B8
     u8 m_IsLoaded; ///< 0x6C0
     u8 unk6c1[7]; ///< 0x6C1
     s64 m_BodyRef; ///< 0x6C8
@@ -95,7 +95,7 @@ public:
     void LoadEnemy();
     char IsLoaded();
     char IsCutSceneLoaded();
-    void GetCutScene(unsigned int a0);
+    void GetCutScene(u32 a0);
     void SetCutScene();
 };
 }
@@ -168,12 +168,14 @@ SIZE_ASSERT(btlTalkDataTable, 8);
 /// Size 0x6C0.
 typedef struct btlTalkLoaderState_tag
 {
-    u8 unk0[1712]; ///< 0x0
+    u8 unk0[24]; ///< 0x0
+    u8 targetBuf[1688]; ///< 0x18
     s64 pPakFile; ///< 0x6B0
     s64 pPakFileNext; ///< 0x6B8
 } btlTalkLoaderState;
 SIZE_ASSERT(btlTalkLoaderState, 1728);
 OFFSET_ASSERT(btlTalkLoaderState, unk0, 0);
+OFFSET_ASSERT(btlTalkLoaderState, targetBuf, 24);
 OFFSET_ASSERT(btlTalkLoaderState, pPakFile, 1712);
 OFFSET_ASSERT(btlTalkLoaderState, pPakFileNext, 1720);
 

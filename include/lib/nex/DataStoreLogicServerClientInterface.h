@@ -8,9 +8,9 @@ class DataStoreLogicServerClientInterface
 {
 public:
     // layout unknown: no IDB struct
-    bool GetPersistenceInfos(nn::nex::ProtocolCallContext *a0, unsigned long a3, nn::nex::qVector<> *a4, nn::nex::qVector<> *a5, nn::nex::qVector<> *a6);
-    bool UnperpetuateObject(nn::nex::ProtocolCallContext *a0, unsigned short a3, bool a4);
-    bool GetPasswordInfo(nn::nex::ProtocolCallContext *a0, unsigned long a3, nn::nex::DataStorePasswordInfo *a4);
+    bool GetPersistenceInfos(nn::nex::ProtocolCallContext *a0, u64 a3, nn::nex::qVector<> *a4, nn::nex::qVector<> *a5, nn::nex::qVector<> *a6);
+    bool UnperpetuateObject(nn::nex::ProtocolCallContext *a0, u16 a3, bool a4);
+    bool GetPasswordInfo(nn::nex::ProtocolCallContext *a0, u64 a3, nn::nex::DataStorePasswordInfo *a4);
 };
 } }
 

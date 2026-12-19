@@ -8,10 +8,10 @@ extern "C" {
 #endif
 appResrcUnit *fldResIdSearchFromUid(u32 uid);
 u32 fldResIdEditObjAllocNewId(void);
-s64 appResrcIdAlloc(void);
+s32 appResrcIdAlloc(void);
 void fldATdngTboxResetBase(void);
 void fldATdngTboxResetNextId(void);
-s64 fldATdngTboxAllocId(void);
+s32 fldATdngTboxAllocId(void);
 #ifdef __cplusplus
 }
 #endif

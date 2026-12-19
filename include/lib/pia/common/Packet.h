@@ -12,10 +12,15 @@ public:
     class Header
     {
     public:
-        u8 m_unk0[8]; ///< 0x0
+        s32 m_magic; ///< 0x0
+        u16 m_version; ///< 0x4
+        u8 m_priority; ///< 0x6
+        u8 m_channel; ///< 0x7
         s32 m_sourceStationId; ///< 0x8
         u8 m_packetType; ///< 0xC
-        u8 m_unkd[3]; ///< 0xD
+        u8 m_packetFlags; ///< 0xD
+        u8 m_packetOption; ///< 0xE
+        u8 m_packetRound; ///< 0xF
         s32 m_destinationId; ///< 0x10
         s32 m_sequenceId; ///< 0x14
         u16 m_payloadSize; ///< 0x18
@@ -38,35 +43,40 @@ public:
         u8 m_authStatus; ///< 0x2A
         u8 m_unk2b[5]; ///< 0x2B
 
-        nn::pia::Result Serialize(unsigned char *buffer, unsigned int *size, unsigned int capacity);
-        nn::pia::Result Serialize(unsigned char *a0, unsigned int *a1, unsigned int a2) const;
-        nn::pia::Result Deserialize(unsigned char const*a0, unsigned int a1);
+        nn::pia::Result Serialize(u8 *buffer, u32 *size, u32 capacity);
+        nn::pia::Result Serialize(u8 *a0, u32 *a1, u32 a2) const;
+        nn::pia::Result Deserialize(u8 const*a0, u32 a1);
         ~Header();
         s64 GetSerializedSize() const;
         Header();
         void *Copy(nn::pia::common::Packet::Header *src);
     };
-    static s64 GetAlignedSize(nn::pia::common::Packet::Header *header, int mode);
+    static s32 GetAlignedSize(nn::pia::common::Packet::Header *header, s32 mode);
     s64 Serialize();
     s64 DeserializeHeader();
-    s64 GetPayload(unsigned int a0);
+    s64 GetPayload(u32 a0);
     Packet();
     s64 Initialize();
     ~Packet();
     bool IsValid();
-    s64 SetLength(unsigned int const*a0);
-    s64 Reserve(int a0);
+    s64 SetLength(u32 const*a0);
+    s64 Reserve(s32 a0);
     void Assign(nn::pia::common::Packet const*a0);
-    nn::pia::Result Encrypt(unsigned int *a0);
-    nn::pia::Result Decrypt(unsigned int *a0);
-    s64 ReserveCleared(long a0, unsigned int a1);
+    nn::pia::Result Encrypt(u32 *a0);
+    nn::pia::Result Decrypt(u32 *a0);
+    s64 ReserveCleared(s64 a0, u32 a1);
 };
 } } }
 SIZE_ASSERT(nn::pia::common::Packet::Header, 48);
-OFFSET_ASSERT(nn::pia::common::Packet::Header, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::common::Packet::Header, m_magic, 0);
+OFFSET_ASSERT(nn::pia::common::Packet::Header, m_version, 4);
+OFFSET_ASSERT(nn::pia::common::Packet::Header, m_priority, 6);
+OFFSET_ASSERT(nn::pia::common::Packet::Header, m_channel, 7);
 OFFSET_ASSERT(nn::pia::common::Packet::Header, m_sourceStationId, 8);
 OFFSET_ASSERT(nn::pia::common::Packet::Header, m_packetType, 12);
-OFFSET_ASSERT(nn::pia::common::Packet::Header, m_unkd, 13);
+OFFSET_ASSERT(nn::pia::common::Packet::Header, m_packetFlags, 13);
+OFFSET_ASSERT(nn::pia::common::Packet::Header, m_packetOption, 14);
+OFFSET_ASSERT(nn::pia::common::Packet::Header, m_packetRound, 15);
 OFFSET_ASSERT(nn::pia::common::Packet::Header, m_destinationId, 16);
 OFFSET_ASSERT(nn::pia::common::Packet::Header, m_sequenceId, 20);
 OFFSET_ASSERT(nn::pia::common::Packet::Header, m_payloadSize, 24);

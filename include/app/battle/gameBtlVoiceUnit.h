@@ -8,7 +8,7 @@
 class gameBtlVoiceUnit : public btlMsgDispatcher
 {
 public:
-    virtual void PlayEncounterVoice(long a0, btl::Package *a1);
+    virtual void PlayEncounterVoice(s64 a0, btl::Package *a1);
     virtual void PlayAttackVoice(btl::Package *a0);
     virtual void PlayDodgeVoice(btl::Package *a0);
     virtual void PlayDamageVoice(btl::Package *a0);
@@ -16,8 +16,8 @@ public:
     virtual void OnResume();
     ~gameBtlVoiceUnit();
     void PlayAdvantageVoice(btl::Package *a0);
-    void PlayMessageVoice(btl::Package *a0, short a1);
-    s64 PlayMessageVoiceWithFlag(long a0, long a1, char a2);
+    void PlayMessageVoice(btl::Package *a0, s16 a1);
+    s64 PlayMessageVoiceWithFlag(s64 a0, s64 a1, char a2);
     void PlayMissVoice(btl::Package *a0);
     virtual void OnBattleEnd();
     virtual void PlayCriticalVoice(btl::Package *a0);

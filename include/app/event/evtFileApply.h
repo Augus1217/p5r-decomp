@@ -7,7 +7,7 @@
 typedef struct evtModelAttachData_tag
 {
     s32 flags; ///< 0x0
-    u8 unk4[4]; ///< 0x4
+    f32 scale; ///< 0x4
     s32 assetId; ///< 0x8
     u8 unkc[4]; ///< 0xC
     f32 offsetX; ///< 0x10
@@ -19,7 +19,7 @@ typedef struct evtModelAttachData_tag
 } evtModelAttachData;
 SIZE_ASSERT(evtModelAttachData, 40);
 OFFSET_ASSERT(evtModelAttachData, flags, 0);
-OFFSET_ASSERT(evtModelAttachData, unk4, 4);
+OFFSET_ASSERT(evtModelAttachData, scale, 4);
 OFFSET_ASSERT(evtModelAttachData, assetId, 8);
 OFFSET_ASSERT(evtModelAttachData, unkc, 12);
 OFFSET_ASSERT(evtModelAttachData, offsetX, 16);

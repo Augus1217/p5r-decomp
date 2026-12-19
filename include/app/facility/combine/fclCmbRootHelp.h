@@ -2,15 +2,18 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/facility/combine/fclCmbRoot.h"
 
 /// Size 0x60.
 typedef struct fclCmbRootMenuCellData_tag
 {
-    u8 unk0[88]; ///< 0x0
+    u8 unk0[56]; ///< 0x0
+    fldCmbSprite sprite; ///< 0x38
     s64 pNode; ///< 0x58
 } fclCmbRootMenuCellData;
 SIZE_ASSERT(fclCmbRootMenuCellData, 96);
 OFFSET_ASSERT(fclCmbRootMenuCellData, unk0, 0);
+OFFSET_ASSERT(fclCmbRootMenuCellData, sprite, 56);
 OFFSET_ASSERT(fclCmbRootMenuCellData, pNode, 88);
 
 /// Size 0x38.
@@ -120,35 +123,35 @@ extern "C" {
 s64 fclCmbRootSetInputLock(gfdTask *a0, u64 a1);
 void fclCmbRootCopyStatus(s64 a0, fclCmbStatus *a1);
 s64 fclCmbRootQuery(void);
-void fclCmbRootSetFlag(s64 a1, s64 a1_);
+void fclCmbRootSetFlag(s64 a1, s64 a2);
 s64 fclCmbTaskStart(gfdTask *a1);
 s64 fclCmbSceneApply(gfdTask *a0);
 s64 fclCmbRootResumeAnim(void);
-s64 fclCmbTestScriptStart(gfdTask *a1);
+s32 fclCmbTestScriptStart(gfdTask *a1);
 void fclCmbRootCreateMenu(gfdTask **a0, s32 a1);
 s64 fclCmbRootMenuSyncUpdate(s64 a0, fclCmbRootMenuSyncSlot *a1, s32 a2, s32 a3, s32 a4, s32 a5);
-s64 fclCmbRootSetMode(gfdTask *a1, u32 a1_);
+s64 fclCmbRootSetMode(gfdTask *a1, u32 a2);
 f32 *fclCmbTalkUpdateWait(fclCmbTalkCtx *a0);
 s64 fclCmbTaskSetFlag(gfdTask *result, char a1);
-s64 fclCmbRootSetHelpMessage(gfdTask *a1, s64 a1_);
-s64 fclCmbRootSetHelpMessageFlag(gfdTask *a1, s64 a1_, char a3);
+s64 fclCmbRootSetHelpMessage(gfdTask *a1, s64 a2);
+s64 fclCmbRootSetHelpMessageFlag(gfdTask *a1, s64 a2, char a3);
 s64 fclCmbRootSetHelpVisible(gfdTask *result, char a1);
 s64 fclCmbRootSetHelpValue(gfdTask *result, s32 a1);
 s64 fclCmbSetButtonStateBit(gfdTask *result, char a1, char a3);
 s64 fclCmbRootSetCancelFlag(gfdTask *result);
 f32 *fclCmbTalkSetSprNo(fclCmbTalkSprCtx *a0, u32 a1);
-s64 fclCmbTaskSetTableNo(gfdTask *a1, s32 a1_);
+s64 fclCmbTaskSetTableNo(gfdTask *a1, s32 a2);
 s64 fclCmbTaskReset(gfdTask *a1);
 sub_96D780_ret_t *fclKeyHelpGetSource(fclKeyHelpOwner *a0);
 s64 fclCmbTalkSetTimer(gfdTask *a0, u64 a1, f32 a2);
 s64 fclCmbTalkSetTableNo(gfdTask *a0, u64 a1, u64 a2, f32 a3, f32 a4);
-s64 fclCmbRootSetInScene(s64 a1, s64 a1_);
-s64 fclCmbRootSetMenuTableNoTime(gfdTask *a1, u32 a1_, u32 a3, f32 a4);
-s64 fclCmbRootSetMenuTableNo(gfdTask *a1, u32 a1_, u32 a3);
-s64 fclCmbRootSetParam(s64 a1, s64 a1_, s64 a3, s64 a4);
+s64 fclCmbRootSetInScene(s64 a1, s64 a2);
+s64 fclCmbRootSetMenuTableNoTime(gfdTask *a1, u32 a2, u32 a3, f32 a4);
+s64 fclCmbRootSetMenuTableNo(gfdTask *a1, u32 a2, u32 a3);
+s64 fclCmbRootSetParam(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 fclCmbRootUpdate(void);
 void fclCmbRootUpdateIdleVoice(void);
-void fclCmbPlayVoice(s64 a1, s64 a1_, s64 a3);
+void fclCmbPlayVoice(s64 a1, s64 a2, s64 a3);
 s64 fclCmbGetSoundTime(void);
 s64 fclCmbStopSoundGroup2(void);
 s64 fclCmbResrcAnimSet(u64 a0, u64 a1, fclResrcTranslate *a2, u64 a3, _VmathVector3 *a4, _VmathQuat *a5, long double a6, long double a7);

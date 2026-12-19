@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void startSceneChange(void);
 char syncSceneChange(void);
-s64 cldSchedulerIsSceneChange(void);
+s32 cldSchedulerIsSceneChange(void);
 s64 cldSchedulerInitialize(void);
 gfdTask *cldSchedulerStartProcess(u16 prevDay, u8 prevTime);
 s64 sdlSchedulerCalc(gfdTask *id, f32 deltaTime);

@@ -78,14 +78,14 @@ extern "C" {
 #endif
 void gfdSetStringListFromArg(s64 a1);
 void gfdSetUserCallback(void);
-s64 gfdInitialize(gfdExecuteParams *a0);
+s32 gfdInitialize(gfdExecuteParams *a0);
 s64 gfdSetBasePath(s64 a1);
 void gfdSetDataDevice(char *pDevice);
 void gfdRelease(void);
 s64 gfdSetup(s64 a1);
 s64 gfdUpdatePreTask(void);
 s64 gfdRenderPreTask(void);
-s64 gfdFrameUpdate(s64 a1, long double a1_);
+s64 gfdFrameUpdate(s64 a1, long double a2);
 s64 gfdReturnZero(void);
 void gfdUpdate(void);
 f32 gfdGetDeltaTime(void);
@@ -103,7 +103,7 @@ void gfdRenderClearFlag(s64 a0);
 void appSetMenuUpdateFunc(void *updateFunc);
 void gfdSetGameData(s64 a0);
 u64 gfdGetUID(void);
-s64 gfdNoop_0(void);
+s32 gfdNoop_0(void);
 void gfdSetLoadBuf(s64 a0);
 void gfdSetWorkBuf(s64 a0);
 void gfdSetHeapBuf(s64 a0);

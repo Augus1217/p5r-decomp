@@ -20,7 +20,8 @@ OFFSET_ASSERT(appButtonGuideBase, pSprite, 40);
 /// Size 0x71.
 typedef struct appButtonGuideSprites_tag
 {
-    u8 unk0[29]; ///< 0x0
+    u8 unk0[24]; ///< 0x0
+    u8 buttonFlags[5]; ///< 0x18
     u8 showA; ///< 0x1D
     u8 showB; ///< 0x1E
     u8 showC; ///< 0x1F
@@ -40,6 +41,7 @@ typedef struct appButtonGuideSprites_tag
 } appButtonGuideSprites;
 SIZE_ASSERT(appButtonGuideSprites, 113);
 OFFSET_ASSERT(appButtonGuideSprites, unk0, 0);
+OFFSET_ASSERT(appButtonGuideSprites, buttonFlags, 24);
 OFFSET_ASSERT(appButtonGuideSprites, showA, 29);
 OFFSET_ASSERT(appButtonGuideSprites, showB, 30);
 OFFSET_ASSERT(appButtonGuideSprites, showC, 31);
@@ -102,7 +104,7 @@ typedef struct appDataLayout_tag
     s32 state; ///< 0x24
     s64 pRef; ///< 0x28
     s64 pRefCounted; ///< 0x30
-    u8 unk38[332]; ///< 0x38
+    s32 iconIds[83]; ///< 0x38
     u8 isInit; ///< 0x184
     u8 pad_185[3]; ///< 0x185
 } appDataLayout;
@@ -116,7 +118,7 @@ OFFSET_ASSERT(appDataLayout, buttonId, 32);
 OFFSET_ASSERT(appDataLayout, state, 36);
 OFFSET_ASSERT(appDataLayout, pRef, 40);
 OFFSET_ASSERT(appDataLayout, pRefCounted, 48);
-OFFSET_ASSERT(appDataLayout, unk38, 56);
+OFFSET_ASSERT(appDataLayout, iconIds, 56);
 OFFSET_ASSERT(appDataLayout, isInit, 388);
 
 /// Size 0x8.
@@ -217,7 +219,7 @@ public:
     virtual ~gameDialogBase();
     virtual s64 Activate(f32 a0) = 0;
     virtual s64 Deactivate(f32 a0) = 0;
-    gameDialogBase(long a0);
+    gameDialogBase(s64 a0);
 };
 SIZE_ASSERT(gameDialogBase, 8);
 #endif
@@ -228,8 +230,8 @@ class gameDialogMenu
 {
 public:
     virtual ~gameDialogMenu();
-    virtual s64 Activate(float a0);
-    virtual s64 Deactivate(float a0);
+    virtual s64 Activate(f32 a0);
+    virtual s64 Deactivate(f32 a0);
 };
 SIZE_ASSERT(gameDialogMenu, 8);
 #endif
@@ -336,9 +338,9 @@ OFFSET_ASSERT(utlDecodeJob, state, 1132);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldPanelStampGetSize(s64 a1, s64 a1_);
+s32 fldPanelStampGetSize(s64 a1, s64 a2);
 void fldPanelStampGetCount(s64 a0, s32 a1, s16 a2);
-void fldPanelStampTableGetEntry(s64 a1, s64 a1_);
+void fldPanelStampTableGetEntry(s64 a1, s64 a2);
 #ifdef __cplusplus
 s64 fldPanelStampTableInit(gameSlotPool *a0, s64 a1);
 #else
@@ -358,17 +360,17 @@ s64 fldPanelStampTableRebuild(gameSlotPool *a0);
 #else
 s64 fldPanelStampTableRebuild(void *a0);
 #endif
-s64 appInputCompareState(s64 a0, void *a1);
-s64 appInputCheckAllUnbound(s64 a1);
+s32 appInputCompareState(s64 a0, void *a1);
+s32 appInputCheckAllUnbound(s64 a1);
 void appInputInitDefaultTable(void);
 s64 PadDisconnectedDialogInitialize(void);
 s64 appMenuTaskUpdate(long double a1);
 s64 appMenuTaskDestroy(void);
-s64 PadDisconnectedDialogCheckPads(appPadDisconnectedState *a1, fldTaskEvent *a1_, s64 a3);
+s64 PadDisconnectedDialogCheckPads(appPadDisconnectedState *a1, fldTaskEvent *a2, s64 a3);
 s64 appMenuTaskStart(void);
-void appRenderFlagTaskEvent(s32 *a1, s64 *a1_, s64 a3);
-s64 appAppletThreadTaskEvent(void *a1, fldTaskEvent *a1_, s64 a3);
-void appRenderFlagClearTaskEvent(s32 *a1, s64 *a1_, s64 a3);
+void appRenderFlagTaskEvent(s32 *a1, s64 *a2, s64 a3);
+s64 appAppletThreadTaskEvent(void *a1, fldTaskEvent *a2, s64 a3);
+void appRenderFlagClearTaskEvent(s32 *a1, s64 *a2, s64 a3);
 #ifdef __cplusplus
 u64 *PadDisconnectedDialogCreate(resrcMeshCmdSlot *a0);
 #else
@@ -376,12 +378,12 @@ u64 *PadDisconnectedDialogCreate(void *a0);
 #endif
 void hidControllerSupportShow(utlDecodeJob *a0);
 s64 gameCallMemberFuncPtr(s64 a0, char **a1, void *a2);
-s64 sprInputPadMaskToButtonId(s64 a1);
-s64 itfButtonGuideGetIconId(s64 a1, s64 a1_, s64 a3);
-s64 itfButtonGuideGetMaskIconId(s64 a1, s64 a1_);
+s32 sprInputPadMaskToButtonId(s64 a1);
+s64 itfButtonGuideGetIconId(s64 a1, s64 a2, s64 a3);
+s32 itfButtonGuideGetMaskIconId(s64 a1, s64 a2);
 s64 appButtonGuideUpdateSpriteFlags(appButtonGuideSprites *a0, appButtonGuideBase *a1);
 s64 fldPanelStampEntryUpdate(fldModelSlotLink *a0);
-s64 fldCameraInputGetState(fldRainBlockList *a0);
+s32 fldCameraInputGetState(fldRainBlockList *a0);
 void appButtonGuideCreate(void);
 s64 appButtonGuideDestroy(void);
 void appButtonGuideClearFlag(void);
@@ -397,8 +399,8 @@ s64 fldGameDataGetMonotoneFade(fldGameData_t *a0);
 s64 padDataGetAxisX(s64 a0);
 s64 padDataGetAxisY(s64 a0);
 s64 itfButtonGuideIconsLoad(itfButtonGuideIconSet *a0);
-s64 fldModelSlotGetId(s64 a1, s64 a1_);
-s64 fldModelSlotLinkGetResId(fldModelSlotLink *a0, s32 a1);
+s32 fldModelSlotGetId(s64 a1, s64 a2);
+s32 fldModelSlotLinkGetResId(fldModelSlotLink *a0, s32 a1);
 sub_CE159C_ret_t *gfdGetAppObject(gfdAppCtx *a0, s32 a1);
 s64 fldPanelStampEntryInit(fldModelSlotLink *a0);
 #ifdef __cplusplus

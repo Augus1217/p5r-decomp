@@ -8,9 +8,9 @@ class btPointCollector
 public:
     // layout unknown: no IDB struct
     ~btPointCollector();
-    void setShapeIdentifiersA(int a0, int a1);
-    void setShapeIdentifiersB(int a0, int a1);
-    s64 addContactPoint(btVector3 const&a0, btVector3 const&a1, float a2);
+    void setShapeIdentifiersA(s32 a0, s32 a1);
+    void setShapeIdentifiersB(s32 a0, s32 a1);
+    s64 addContactPoint(btVector3 const&a0, btVector3 const&a1, f32 a2);
 };
 
 /// Size 0x30.

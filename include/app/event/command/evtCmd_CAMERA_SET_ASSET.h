@@ -2,13 +2,14 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/event/command/evtCmd_MODEL_LOOKAWAY.h"
 
 /// Size 0x78.
 typedef struct evtCameraSetAssetSyncArg_tag
 {
     s64 pFile; ///< 0x0
     s64 pCamera; ///< 0x8
-    u8 unk10[64]; ///< 0x10
+    evtMatrixOperand matrixOp; ///< 0x10
     f32 rollOffset; ///< 0x50
     u8 rollEnabled; ///< 0x54
     u8 unk55[3]; ///< 0x55
@@ -24,7 +25,7 @@ typedef struct evtCameraSetAssetSyncArg_tag
 SIZE_ASSERT(evtCameraSetAssetSyncArg, 120);
 OFFSET_ASSERT(evtCameraSetAssetSyncArg, pFile, 0);
 OFFSET_ASSERT(evtCameraSetAssetSyncArg, pCamera, 8);
-OFFSET_ASSERT(evtCameraSetAssetSyncArg, unk10, 16);
+OFFSET_ASSERT(evtCameraSetAssetSyncArg, matrixOp, 16);
 OFFSET_ASSERT(evtCameraSetAssetSyncArg, rollOffset, 80);
 OFFSET_ASSERT(evtCameraSetAssetSyncArg, rollEnabled, 84);
 OFFSET_ASSERT(evtCameraSetAssetSyncArg, unk55, 85);

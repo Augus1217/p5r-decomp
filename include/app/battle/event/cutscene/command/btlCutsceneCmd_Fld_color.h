@@ -2,47 +2,24 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
 
 namespace btl { namespace event { 
 /// Size 0x60.
-class CutsceneCmd_Fld_color
+class CutsceneCmd_Fld_color : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s32 m_Id; ///< 0x10
-    u8 m_unk14[4]; ///< 0x14
-    s32 m_Mode; ///< 0x18
-    u8 m_unk1c[8]; ///< 0x1C
-    u8 m_Flags; ///< 0x24
-    u8 m_unk25[51]; ///< 0x25
+    u8 m_unk50[8]; ///< 0x50
     f64 m_Color; ///< 0x58
 
     virtual ~CutsceneCmd_Fld_color();
-    virtual void Read(btl::event::CutsceneDataHeader *a0);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual s64 Run(btl::event::CutsceneCmdPackage *a0, float a1);
-    virtual s64 AfterRun();
-    virtual s64 CutsceneCmd_Base_Run();
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
     CutsceneCmd_Fld_color();
+    s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Fld_color, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_color, m_unk8, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_color, m_Id, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_color, m_unk14, 20);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_color, m_Mode, 24);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_color, m_unk1c, 28);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_color, m_Flags, 36);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_color, m_unk25, 37);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_color, m_unk50, 80);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_color, m_Color, 88);
 
 namespace btl { namespace event { 
@@ -59,7 +36,7 @@ public:
     virtual s64 Load();
     virtual s64 IsReady();
     virtual s64 GetStatus();
-    virtual u32 *Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual u32 *Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     virtual s64 AfterRun();
     virtual s64 GetState();
     virtual s64 Reset();

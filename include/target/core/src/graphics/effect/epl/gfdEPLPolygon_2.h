@@ -2,29 +2,46 @@
 
 #include "types.h"
 #include "forward.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 
 /// Size 0x160.
 typedef struct gfdEPLPolygonCircleParamsOut_tag
 {
-    u8 unk0[304]; ///< 0x0
+    u8 unk0[136]; ///< 0x0
+    gfdCurve pointCurve; ///< 0x88
+    u8 unka0[60]; ///< 0xA0
+    gfdCurve radiusCurve; ///< 0xDC
+    u8 unkf4[60]; ///< 0xF4
     s32 numPoints; ///< 0x130
     s32 numSegs; ///< 0x134
-    u8 unk138[32]; ///< 0x138
+    gfdRange posRange; ///< 0x138
+    gfdRange sizeRange; ///< 0x140
+    gfdRange angleRange; ///< 0x148
+    gfdRange alphaRange; ///< 0x150
     f32 scale; ///< 0x158
     s32 flags; ///< 0x15C
 } gfdEPLPolygonCircleParamsOut;
 SIZE_ASSERT(gfdEPLPolygonCircleParamsOut, 352);
 OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, pointCurve, 136);
+OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, unka0, 160);
+OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, radiusCurve, 220);
+OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, unkf4, 244);
 OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, numPoints, 304);
 OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, numSegs, 308);
-OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, unk138, 312);
+OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, posRange, 312);
+OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, sizeRange, 320);
+OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, angleRange, 328);
+OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, alphaRange, 336);
 OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, scale, 344);
 OFFSET_ASSERT(gfdEPLPolygonCircleParamsOut, flags, 348);
 
 /// Size 0x160.
 typedef struct gfdEPLPolygonCircleParams_tag
 {
-    u8 unk0[220]; ///< 0x0
+    u8 unk0[136]; ///< 0x0
+    gfdCurve pointCurve; ///< 0x88
+    u8 unka0[60]; ///< 0xA0
     s16 curve; ///< 0xDC
     u8 unkde[6]; ///< 0xDE
     s32 mode; ///< 0xE4
@@ -33,12 +50,17 @@ typedef struct gfdEPLPolygonCircleParams_tag
     u8 unkf0[64]; ///< 0xF0
     s32 numPoints; ///< 0x130
     s32 numSegs; ///< 0x134
-    u8 unk138[32]; ///< 0x138
+    gfdRange posRange; ///< 0x138
+    gfdRange sizeRange; ///< 0x140
+    gfdRange angleRange; ///< 0x148
+    gfdRange alphaRange; ///< 0x150
     f32 scale; ///< 0x158
     s32 shapeId; ///< 0x15C
 } gfdEPLPolygonCircleParams;
 SIZE_ASSERT(gfdEPLPolygonCircleParams, 352);
 OFFSET_ASSERT(gfdEPLPolygonCircleParams, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonCircleParams, pointCurve, 136);
+OFFSET_ASSERT(gfdEPLPolygonCircleParams, unka0, 160);
 OFFSET_ASSERT(gfdEPLPolygonCircleParams, curve, 220);
 OFFSET_ASSERT(gfdEPLPolygonCircleParams, unkde, 222);
 OFFSET_ASSERT(gfdEPLPolygonCircleParams, mode, 228);
@@ -47,7 +69,10 @@ OFFSET_ASSERT(gfdEPLPolygonCircleParams, flags, 236);
 OFFSET_ASSERT(gfdEPLPolygonCircleParams, unkf0, 240);
 OFFSET_ASSERT(gfdEPLPolygonCircleParams, numPoints, 304);
 OFFSET_ASSERT(gfdEPLPolygonCircleParams, numSegs, 308);
-OFFSET_ASSERT(gfdEPLPolygonCircleParams, unk138, 312);
+OFFSET_ASSERT(gfdEPLPolygonCircleParams, posRange, 312);
+OFFSET_ASSERT(gfdEPLPolygonCircleParams, sizeRange, 320);
+OFFSET_ASSERT(gfdEPLPolygonCircleParams, angleRange, 328);
+OFFSET_ASSERT(gfdEPLPolygonCircleParams, alphaRange, 336);
 OFFSET_ASSERT(gfdEPLPolygonCircleParams, scale, 344);
 OFFSET_ASSERT(gfdEPLPolygonCircleParams, shapeId, 348);
 

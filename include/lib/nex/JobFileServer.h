@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/CallContext.h"
 #include "lib/nex/HttpConnection.h"
 
 namespace nn { namespace nex { 
@@ -19,7 +20,8 @@ public:
     s32 m_method; ///< 0xD8
     u8 m_unkdc[4]; ///< 0xDC
     s64 m_pConnection; ///< 0xE0
-    u8 m_unke8[156]; ///< 0xE8
+    nn::nex::CallContext m_callContext; ///< 0xE8
+    u8 m_unk178[12]; ///< 0x178
     s32 m_status; ///< 0x184
     s64 m_pBufferBegin; ///< 0x188
     s64 m_pBufferEnd; ///< 0x190
@@ -33,10 +35,10 @@ public:
     ~JobFileServer();
     s64 PrepareRequest(nn::nex::HttpConnection *a0);
     void CompleteJob(nn::nex::qResult const&a0);
-    s64 PostChunkedBuffer(nn::nex::HttpConnection *a0, unsigned char *a1, unsigned long a2, bool *a3);
-    s64 ProcessResponseHeader(nn::nex::HttpConnection *a0, int a1);
-    s64 ProcessResponse(unsigned char const*a0, unsigned long a1);
-    nn::nex::qResult Initialize(unsigned int a0, nn::nex::String const&a1, nn::nex::HttpConnection::Method a2, nn::nex::HttpEventListener *a3, unsigned long a4);
+    s64 PostChunkedBuffer(nn::nex::HttpConnection *a0, u8 *a1, u64 a2, bool *a3);
+    s64 ProcessResponseHeader(nn::nex::HttpConnection *a0, s32 a1);
+    s64 ProcessResponse(u8 const*a0, u64 a1);
+    nn::nex::qResult Initialize(u32 a0, nn::nex::String const&a1, nn::nex::HttpConnection::Method a2, nn::nex::HttpEventListener *a3, u64 a4);
     void StepStartRequest();
     s64 Destroy();
 };
@@ -52,7 +54,8 @@ OFFSET_ASSERT(nn::nex::JobFileServer, m_unkb8, 184);
 OFFSET_ASSERT(nn::nex::JobFileServer, m_method, 216);
 OFFSET_ASSERT(nn::nex::JobFileServer, m_unkdc, 220);
 OFFSET_ASSERT(nn::nex::JobFileServer, m_pConnection, 224);
-OFFSET_ASSERT(nn::nex::JobFileServer, m_unke8, 232);
+OFFSET_ASSERT(nn::nex::JobFileServer, m_callContext, 232);
+OFFSET_ASSERT(nn::nex::JobFileServer, m_unk178, 376);
 OFFSET_ASSERT(nn::nex::JobFileServer, m_status, 388);
 OFFSET_ASSERT(nn::nex::JobFileServer, m_pBufferBegin, 392);
 OFFSET_ASSERT(nn::nex::JobFileServer, m_pBufferEnd, 400);
@@ -63,4 +66,4 @@ OFFSET_ASSERT(nn::nex::JobFileServer, m_localPath, 424);
 OFFSET_ASSERT(nn::nex::JobFileServer, m_unk1b0, 432);
 OFFSET_ASSERT(nn::nex::JobFileServer, m_pUserData, 464);
 
-namespace nn { namespace nex { namespace ProtocolManager { s64 RegisterProtocol(unsigned short a0, nn::nex::Protocol *a1); } } }
+namespace nn { namespace nex { namespace ProtocolManager { s64 RegisterProtocol(u16 a0, nn::nex::Protocol *a1); } } }

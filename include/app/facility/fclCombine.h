@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/facility/combine/fclCmbQuery.h"
 
 /// Size 0x90.
 struct fclCmbFileData_t
@@ -274,7 +275,9 @@ typedef struct fclCombineSelectWork_tag
     s32 flags; ///< 0x30
     u8 unk34[436]; ///< 0x34
     u8 waitMessage; ///< 0x1E8
-    u8 unk1e9[13]; ///< 0x1E9
+    u8 unk1e9[1]; ///< 0x1E9
+    fclCombineQueryWork query; ///< 0x1EA
+    u8 unk1f2[4]; ///< 0x1F2
     u8 isActive; ///< 0x1F6
     u8 unk1f7[1]; ///< 0x1F7
 } fclCombineSelectWork;
@@ -288,6 +291,8 @@ OFFSET_ASSERT(fclCombineSelectWork, flags, 48);
 OFFSET_ASSERT(fclCombineSelectWork, unk34, 52);
 OFFSET_ASSERT(fclCombineSelectWork, waitMessage, 488);
 OFFSET_ASSERT(fclCombineSelectWork, unk1e9, 489);
+OFFSET_ASSERT(fclCombineSelectWork, query, 490);
+OFFSET_ASSERT(fclCombineSelectWork, unk1f2, 498);
 OFFSET_ASSERT(fclCombineSelectWork, isActive, 502);
 OFFSET_ASSERT(fclCombineSelectWork, unk1f7, 503);
 
@@ -348,10 +353,10 @@ u32 *fclCombineCreateInputItem(fclCmbMenuInput *a0);
 u32 *fclCombineCreateInputSetumei(fclCmbMenuInput *a0);
 bool fclCmbSkillEffectCheckActive(fclCmbSkillEffectTask *a0);
 s64 fclCmbMiscSetResultFlag(gfdTask *result, s32 a1);
-s64 fclCmbMiscTestResultFlag(gfdTask *result, u32 a1);
+s32 fclCmbMiscTestResultFlag(gfdTask *result, u32 a1);
 s64 fclCmbMiscClearResultFlag(gfdTask *result, s32 a1);
 s32 fclCombineGetMsgID(gfdTask *ParentTaskID, fclCmbFileData_t *pFileData);
-s64 fclCombineSetStateTask(gfdTask *a1, s32 a1_, u32 a3, u32 a4);
+s64 fclCombineSetStateTask(gfdTask *a1, s32 a2, u32 a3, u32 a4);
 void fclCombineSetState(fclCombineMainWork *a0, s32 a1, u32 a2, s32 a3);
 s64 fclCombineHomeEnd(gfdTask *a0);
 s64 fclCombineStart(gfdTask *a0);
@@ -360,7 +365,7 @@ s64 fclCombineDrawMain(gfdTask *id, f32 deltaTime);
 void *fclCombineSearchMain(gfdTask *proc, f32 deltaTime);
 void fclCombineSetSpecialMode(s64 a1);
 s64 fclCmbCheckTableFlag(void);
-s64 fclCmbMiscNop(void);
+s32 fclCmbMiscNop(void);
 s64 fclCmbMiscSchedulerStub(void);
 s64 fclCmbMiscGetBaseChance(void);
 s64 fclCombineAddSpecialGauge(s64 a1);
@@ -371,12 +376,12 @@ u32 *fclCombineCreateMenuSelect(fclModelPair *a0, s32 a1);
 void fclCombineCreateMenuResult(fclCombineMenuWork *a0, s32 a1);
 s64 fclCombineResultTalkUpdate(s64 a0, fclCombineResultTalkWork *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 s64 fclCombineSelectTalkUpdate(s64 a0, fclCombineSelectWork *a1, s32 a2, void *a3, s32 a4, s32 a5);
-s64 fclCombineSuggestInit(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
-s64 j_fclCmbLowSpreadStart(s64 a1, s64 a1_);
-s64 j_fclCmbHighSpreadStart(s64 a1, s64 a1_);
-s64 j_fclCmbGallStart(s64 a1, s64 a1_);
-s64 j_fclCmbElectStart(s64 a1, s64 a1_);
-s64 j_fclCmbPublicStart(s64 a1, s64 a1_);
+s64 fclCombineSuggestInit(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
+s64 j_fclCmbLowSpreadStart(s64 a1, s64 a2);
+s64 j_fclCmbHighSpreadStart(s64 a1, s64 a2);
+s64 j_fclCmbGallStart(s64 a1, s64 a2);
+s64 j_fclCmbElectStart(s64 a1, s64 a2);
+s64 j_fclCmbPublicStart(s64 a1, s64 a2);
 s64 fclCombinePersonaViewStart(fclCombineSkillAddTask *a0, u32 a1);
 void fclCombineSkillAddStatusInit(fclCombineSkillAddTask *a0);
 gfdTask *fclCmbRootFadeDraw(s64 a0, fclCmbRootFadeTask *a1);

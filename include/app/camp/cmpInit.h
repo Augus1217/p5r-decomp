@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/camp/cmpSeqBase.h"
+#include "app/camp/cmpStateBase.h"
 
 /// Size 0x258.
 typedef struct cmpPersonaList_tag
@@ -13,7 +15,15 @@ typedef struct cmpPersonaList_tag
     u8 pad_24[4]; ///< 0x24
     s64 unk24; ///< 0x28
     s64 unk2c; ///< 0x30
-    u8 unk34[248]; ///< 0x38
+    _cmpSeqBase_t seqA; ///< 0x38
+    _cmpSeqBase_t seqB; ///< 0x58
+    _cmpSeqBase_t seqC; ///< 0x78
+    _cmpSeqBase_t seqD; ///< 0x98
+    _cmpStateBase_t stateA; ///< 0xB8
+    _cmpStateBase_t stateB; ///< 0xD0
+    _cmpStateBase_t stateC; ///< 0xE8
+    _cmpStateBase_t stateD; ///< 0x100
+    u8 unk118[24]; ///< 0x118
     s16 unk12c; ///< 0x130
     u8 unk12e[20]; ///< 0x132
     s16 rowNum; ///< 0x146
@@ -34,7 +44,15 @@ OFFSET_ASSERT(cmpPersonaList, mode, 28);
 OFFSET_ASSERT(cmpPersonaList, state, 32);
 OFFSET_ASSERT(cmpPersonaList, unk24, 40);
 OFFSET_ASSERT(cmpPersonaList, unk2c, 48);
-OFFSET_ASSERT(cmpPersonaList, unk34, 56);
+OFFSET_ASSERT(cmpPersonaList, seqA, 56);
+OFFSET_ASSERT(cmpPersonaList, seqB, 88);
+OFFSET_ASSERT(cmpPersonaList, seqC, 120);
+OFFSET_ASSERT(cmpPersonaList, seqD, 152);
+OFFSET_ASSERT(cmpPersonaList, stateA, 184);
+OFFSET_ASSERT(cmpPersonaList, stateB, 208);
+OFFSET_ASSERT(cmpPersonaList, stateC, 232);
+OFFSET_ASSERT(cmpPersonaList, stateD, 256);
+OFFSET_ASSERT(cmpPersonaList, unk118, 280);
 OFFSET_ASSERT(cmpPersonaList, unk12c, 304);
 OFFSET_ASSERT(cmpPersonaList, unk12e, 306);
 OFFSET_ASSERT(cmpPersonaList, rowNum, 326);

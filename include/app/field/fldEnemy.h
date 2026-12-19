@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/field/fldFSM.h"
 #include "app/field/fldMisc.h"
 
 /// Size 0x50.
@@ -233,10 +234,32 @@ SIZE_ASSERT(fldEnemyCtrl, 1696);
 OFFSET_ASSERT(fldEnemyCtrl, unk0, 0);
 OFFSET_ASSERT(fldEnemyCtrl, pCtrlParam, 1688);
 
+/// Size 0x20.
+typedef struct fldEnemyDetectColor_tag
+{
+    s32 color; ///< 0x0
+    s32 startX; ///< 0x4
+    s32 startY; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s32 size; ///< 0x10
+    s32 endX; ///< 0x14
+    s32 endY; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} fldEnemyDetectColor;
+SIZE_ASSERT(fldEnemyDetectColor, 32);
+OFFSET_ASSERT(fldEnemyDetectColor, color, 0);
+OFFSET_ASSERT(fldEnemyDetectColor, startX, 4);
+OFFSET_ASSERT(fldEnemyDetectColor, startY, 8);
+OFFSET_ASSERT(fldEnemyDetectColor, unkc, 12);
+OFFSET_ASSERT(fldEnemyDetectColor, size, 16);
+OFFSET_ASSERT(fldEnemyDetectColor, endX, 20);
+OFFSET_ASSERT(fldEnemyDetectColor, endY, 24);
+OFFSET_ASSERT(fldEnemyDetectColor, unk1c, 28);
+
 /// Size 0x6C8.
 typedef struct fldEnemyDetectParam_tag
 {
-    u8 unk0[1496]; ///< 0x0
+    fldEnemyDetectColor *colorTable[187]; ///< 0x0
     fldMainWork_t *pMainWork; ///< 0x5D8
     u8 unk5e0[29]; ///< 0x5E0
     u8 flags; ///< 0x5FD
@@ -247,7 +270,7 @@ typedef struct fldEnemyDetectParam_tag
     u8 unk6c4[4]; ///< 0x6C4
 } fldEnemyDetectParam;
 SIZE_ASSERT(fldEnemyDetectParam, 1736);
-OFFSET_ASSERT(fldEnemyDetectParam, unk0, 0);
+OFFSET_ASSERT(fldEnemyDetectParam, colorTable, 0);
 OFFSET_ASSERT(fldEnemyDetectParam, pMainWork, 1496);
 OFFSET_ASSERT(fldEnemyDetectParam, unk5e0, 1504);
 OFFSET_ASSERT(fldEnemyDetectParam, flags, 1533);
@@ -333,7 +356,9 @@ typedef struct fldEnemyInfoBlock_tag
     s64 pResrc; ///< 0x0
     u8 unk8[1520]; ///< 0x8
     s32 infoIndex; ///< 0x5F8
-    u8 unk5fc[24]; ///< 0x5FC
+    u8 unk5fc[16]; ///< 0x5FC
+    f32 scaleX; ///< 0x60C
+    f32 field_610; ///< 0x610
     s32 scale; ///< 0x614
     u8 unk618[120]; ///< 0x618
     s32 slot; ///< 0x690
@@ -344,7 +369,8 @@ typedef struct fldEnemyInfoBlock_tag
     f32 alpha; ///< 0x6B8
     f32 elapsed; ///< 0x6BC
     s32 count; ///< 0x6C0
-    u8 unk6c4[10652]; ///< 0x6C4
+    u8 unk6c4[4]; ///< 0x6C4
+    s64 pEntries[1331]; ///< 0x6C8
     s64 unk3060; ///< 0x3060
 } fldEnemyInfoBlock;
 SIZE_ASSERT(fldEnemyInfoBlock, 12392);
@@ -352,6 +378,8 @@ OFFSET_ASSERT(fldEnemyInfoBlock, pResrc, 0);
 OFFSET_ASSERT(fldEnemyInfoBlock, unk8, 8);
 OFFSET_ASSERT(fldEnemyInfoBlock, infoIndex, 1528);
 OFFSET_ASSERT(fldEnemyInfoBlock, unk5fc, 1532);
+OFFSET_ASSERT(fldEnemyInfoBlock, scaleX, 1548);
+OFFSET_ASSERT(fldEnemyInfoBlock, field_610, 1552);
 OFFSET_ASSERT(fldEnemyInfoBlock, scale, 1556);
 OFFSET_ASSERT(fldEnemyInfoBlock, unk618, 1560);
 OFFSET_ASSERT(fldEnemyInfoBlock, slot, 1680);
@@ -363,6 +391,7 @@ OFFSET_ASSERT(fldEnemyInfoBlock, alpha, 1720);
 OFFSET_ASSERT(fldEnemyInfoBlock, elapsed, 1724);
 OFFSET_ASSERT(fldEnemyInfoBlock, count, 1728);
 OFFSET_ASSERT(fldEnemyInfoBlock, unk6c4, 1732);
+OFFSET_ASSERT(fldEnemyInfoBlock, pEntries, 1736);
 OFFSET_ASSERT(fldEnemyInfoBlock, unk3060, 12384);
 
 /// Size 0x5.
@@ -422,13 +451,15 @@ typedef struct fldEnemyObject_tag
 {
     u8 unk0[1532]; ///< 0x0
     u8 flags; ///< 0x5FC
-    u8 unk5fd[107]; ///< 0x5FD
+    u8 unk5fd[59]; ///< 0x5FD
+    fldFSM_t fsm; ///< 0x638
     s64 pSummon; ///< 0x668
 } fldEnemyObject;
 SIZE_ASSERT(fldEnemyObject, 1648);
 OFFSET_ASSERT(fldEnemyObject, unk0, 0);
 OFFSET_ASSERT(fldEnemyObject, flags, 1532);
 OFFSET_ASSERT(fldEnemyObject, unk5fd, 1533);
+OFFSET_ASSERT(fldEnemyObject, fsm, 1592);
 OFFSET_ASSERT(fldEnemyObject, pSummon, 1640);
 
 /// Size 0x5F8.
@@ -460,13 +491,15 @@ typedef struct fldEnemySlot_tag
 {
     u8 unk0[1532]; ///< 0x0
     s16 flags; ///< 0x5FC
-    u8 unk5fe[106]; ///< 0x5FE
+    u8 unk5fe[58]; ///< 0x5FE
+    fldFSM_t fsm; ///< 0x638
     s64 pCtrl; ///< 0x668
 } fldEnemySlot;
 SIZE_ASSERT(fldEnemySlot, 1648);
 OFFSET_ASSERT(fldEnemySlot, unk0, 0);
 OFFSET_ASSERT(fldEnemySlot, flags, 1532);
 OFFSET_ASSERT(fldEnemySlot, unk5fe, 1534);
+OFFSET_ASSERT(fldEnemySlot, fsm, 1592);
 OFFSET_ASSERT(fldEnemySlot, pCtrl, 1640);
 
 /// Size 0xC.
@@ -494,11 +527,15 @@ OFFSET_ASSERT(fldEnemyStateFlags, flags, 4);
 /// Size 0x6A0.
 typedef struct fldEnemyStateOwner_tag
 {
-    u8 unk0[1688]; ///< 0x0
+    u8 unk0[1592]; ///< 0x0
+    fldFSM_t fsm; ///< 0x638
+    u8 unk668[48]; ///< 0x668
     s64 pState; ///< 0x698
 } fldEnemyStateOwner;
 SIZE_ASSERT(fldEnemyStateOwner, 1696);
 OFFSET_ASSERT(fldEnemyStateOwner, unk0, 0);
+OFFSET_ASSERT(fldEnemyStateOwner, fsm, 1592);
+OFFSET_ASSERT(fldEnemyStateOwner, unk668, 1640);
 OFFSET_ASSERT(fldEnemyStateOwner, pState, 1688);
 
 /// Size 0x8.
@@ -532,11 +569,13 @@ OFFSET_ASSERT(fldEnemyViewFlags, flags, 4);
 /// Size 0x670.
 typedef struct fldEnemyWalk_tag
 {
-    u8 unk0[1640]; ///< 0x0
+    u8 unk0[1592]; ///< 0x0
+    fldFSM_t fsm; ///< 0x638
     fldEmyBase_t *pEmyBase; ///< 0x668
 } fldEnemyWalk;
 SIZE_ASSERT(fldEnemyWalk, 1648);
 OFFSET_ASSERT(fldEnemyWalk, unk0, 0);
+OFFSET_ASSERT(fldEnemyWalk, fsm, 1592);
 OFFSET_ASSERT(fldEnemyWalk, pEmyBase, 1640);
 
 /// Size 0x6A0.
@@ -574,16 +613,16 @@ void fldEnemyInfoRelease(fldEmyInfo_t *pEmyInfo);
 void fldEnemyResrcSetup(appResrcUnit **resrc, appResrcUnit *node, appResrcUnit *mesh);
 appResrcUnit *fldEnemyResrcRelease(fldEnemyResrc *a0);
 void fldEnemyMoveUpdate(gfdTask *id, long double deltaTime);
-s64 fldEnemyCheckEnable(fldEnemyEnableUnit *a0);
+s32 fldEnemyCheckEnable(fldEnemyEnableUnit *a0);
 gfdTask *fldEnemyUpdateAlertState(void *a0, f32 a1);
 void fldEnemyAnimUpdate(gfdTask *id, f32 deltaTime);
 s64 fldEnemyUpdateDetect(gfdMesh *a0, fldEnemyDetectParam *a1);
 s64 fldEnemySetAdditionalAnimWeight(gfdTask *a0, f32 a1);
-s64 searchEnemyTargetFromPos(gfdTask *a1, char a1_);
+s64 searchEnemyTargetFromPos(gfdTask *a1, char a2);
 void fldEnemySetMoveEnable(fldEmyInfo_t *pEmyInfo, char flag);
 s64 fldEnemySetWaitAll(gfdTask *a1);
 void fldEnemySetInOutState(fldEnemyObject *a0, char a1);
-s64 fldEnemyCheckSummon(fldEnemyEnableUnit *a0);
+s32 fldEnemyCheckSummon(fldEnemyEnableUnit *a0);
 void fldEnemyResetState(s64 a1);
 void fldEnemySetInOut(fldEnemyObj *a0, char a1);
 void fldEnemySetOrnament(fldEnemyObj *a0, char a1);
@@ -591,24 +630,24 @@ s64 fldEnemyCheckKillFlag(fldEnemyFlagUnit *a0);
 s64 fldEnemyHideNearSymbol(gfdTask *a0);
 s64 fldEnemyCheckSight(gfdTask *a0);
 s64 fldEnemyResetStateAll(gfdTask *a0);
-s64 fldEnemyCheckNoticeFlag(fldEnemyNoticeBase *a0);
+s32 fldEnemyCheckNoticeFlag(fldEnemyNoticeBase *a0);
 s64 fldEnemySetStateByFade(gfdTask *a1);
 s64 fldEnemyUpdateAll(gfdTask *a1);
 s64 fldEnemyUpdate(gfdTask *a1);
 char fldEnemyCheckNearSymbol(gfdTask *id, _VmathVector3 *pPos);
 char fldEnemyCheckFindRange(gfdTask *id, _VmathVector3 *pPos);
-s64 fldEnemyCheckCondition(fldEnemyCheckEntry *a0);
+s32 fldEnemyCheckCondition(fldEnemyCheckEntry *a0);
 bool fldEnemyCheckPosVisible(fldEnemyGroup *a0, _VmathVector3 *a1);
 void fldEnemySetNoticeState(fldEmyInfo_t *pEmyInfo);
 s64 fldEnemyCheckViewArea(fldEnemyGroup *a0, s64 a1, _VmathVector3 *a2);
 f32 fldEnemyGetInitPathRatio(fldEnmyPath_t *pEnmyPath);
 char fldEnemyCheckLayoutEnable(fldEmyLayout_t *pEmyLayout);
 void fldEnemySetLayoutEnable(fldEmyLayout_t *pEmyLayout, char flag);
-s64 fldEnemyCheckTypeBit(fldEmyLayout_t *a1);
+s32 fldEnemyCheckTypeBit(fldEmyLayout_t *a1);
 s64 fldEnemySetTypeBit(fldEmyLayout_t *result, char a1);
-s64 fldEnemyGetEvtEncountNo(fldEnemyEncountEvt *a0);
+s32 fldEnemyGetEvtEncountNo(fldEnemyEncountEvt *a0);
 s64 fldEnemySetEvtEncountNo(fldEmyLayout_t *result, char a1);
-s64 fldEnemyGetEncountNo(fldEnemyNoEncount *a0);
+s32 fldEnemyGetEncountNo(fldEnemyNoEncount *a0);
 s64 fldEnemySetEncountNo(fldEmyLayout_t *result, char a1);
 bool fldEnemyCheckSummonFlag(fldEnemyViewFlags *a0);
 s64 fldEnemySetTypeFlag(fldEmyLayout_t *result, char a1);
@@ -621,7 +660,7 @@ f32 fldEnemyGetBodyRadius(fldEnemyBody *a0);
 f32 fldEnemyGetScale(void);
 f32 fldEnemyGetCollisRadius(fldEmyInfo_t *pEmyInfo);
 f32 fldEnemyGetCollisHeight(void);
-void fldEnemySetColor(fldUnit_t *a1, u32 *a1_);
+void fldEnemySetColor(fldUnit_t *a1, u32 *a2);
 bool fldEnemyCheckLockOnEnable(fldEmyInfo_t *a1);
 bool fldEnemyCheckWalk(fldEmyInfo_t *a1);
 bool fldEnemyCheckStateChase(fldEnemyStateOwner *a0);
@@ -641,28 +680,28 @@ s64 fldEnemyTryRelease(fldEnemyWalk *a0);
 s64 fldEnemySetValue(fldEnemyWalk *a0, f32 a1);
 void fldEnemyDispatchData(fldEnemyCtrl *a0, long double a1);
 void fldEnemySetSummon(gfdTask *id, fldEnemySlot *a1);
-s64 fldEnemyResetEncount(gfdTask *a1, fldEmyLayout_t *a1_);
+s64 fldEnemyResetEncount(gfdTask *a1, fldEmyLayout_t *a2);
 void fldEnemySetSummonLife(fldEnemyObject *a0, f32 a1);
 void fldEnemyUpdateEvent(fldEnemy *a0);
 void fldEnemyReleaseResrc(fldEnemyResrcHolder *a0);
 void fldEnemySetMoveFlag(fldEnemyObj *a0, char a1);
-s64 fldEnemyGetRecordField(fldEnemyFieldEntry *a0, u16 a1);
-s64 fldEnemyStartAppear(gfdTask *a1, s64 a1_);
+s32 fldEnemyGetRecordField(fldEnemyFieldEntry *a0, u16 a1);
+s64 fldEnemyStartAppear(gfdTask *a1, s64 a2);
 s64 fldEnemySummonUpdate(gfdTask *id, f32 deltaTime);
-s64 fldEnemyStartLeave(gfdTask *a1, s64 a1_);
-s64 fldEnemyUpdateLeave(gfdTask *a1, f32 a1_);
+s64 fldEnemyStartLeave(gfdTask *a1, s64 a2);
+s64 fldEnemyUpdateLeave(gfdTask *a1, f32 a2);
 fldEnemySummon_ret_t *fldEnemySummon(gfdTask *id, u16 ctrlType, u16 no);
 bool fldEnemyIsAnyActive(gfdTask *a1);
-s64 fldEnemyLeaveSummon(gfdTask *a1, s32 a1_, s32 a3);
-s64 fldEnemyClearSummon(gfdTask *a1, fldEnemyClearSlot *a1_);
+s64 fldEnemyLeaveSummon(gfdTask *a1, s32 a2, s32 a3);
+s64 fldEnemyClearSummon(gfdTask *a1, fldEnemyClearSlot *a2);
 s64 fldEnemyReleaseSummonAll(gfdTask *a1);
 s64 fldLocalReleaseEnemies(gfdTask *a1);
 s64 fldEnemySummonClipped(gfdTask *a0, fldEnemyClipPos *a1, f32 a2);
 s64 fldEnemySummonNearPos(gfdTask *a0, _VmathVector3 *a1);
 s64 fldEnemySummonAtPos(gfdTask *a0, fldEnemySpawnPos *a1);
 s64 fldEnemyReleaseSummonByState(gfdTask *a1);
-s64 fldMainCheckEndState(fldMainCheckWaitTask *a0);
-s64 fldEmyBaseSummonUpdateFsm(s64 a1, long double a1_);
+s32 fldMainCheckEndState(fldMainCheckWaitTask *a0);
+s32 fldEmyBaseSummonUpdateFsm(s64 a1, long double a2);
 #ifdef __cplusplus
 }
 #endif

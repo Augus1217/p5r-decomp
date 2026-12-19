@@ -36,7 +36,9 @@ class ReceivingInfo
 public:
     u8 m_unk0[8]; ///< 0x0
     s64 m_pDriver; ///< 0x8
-    u8 m_unk10[128]; ///< 0x10
+    u8 m_unk10[1]; ///< 0x10
+    u8 m_state; ///< 0x11
+    u8 m_unk12[126]; ///< 0x12
     s32 m_errorCode; ///< 0x90
     u8 m_unk94[4]; ///< 0x94
     s64 m_pManager; ///< 0x98
@@ -51,6 +53,8 @@ SIZE_ASSERT(nn::nex::ReceivingInfo, 176);
 OFFSET_ASSERT(nn::nex::ReceivingInfo, m_unk0, 0);
 OFFSET_ASSERT(nn::nex::ReceivingInfo, m_pDriver, 8);
 OFFSET_ASSERT(nn::nex::ReceivingInfo, m_unk10, 16);
+OFFSET_ASSERT(nn::nex::ReceivingInfo, m_state, 17);
+OFFSET_ASSERT(nn::nex::ReceivingInfo, m_unk12, 18);
 OFFSET_ASSERT(nn::nex::ReceivingInfo, m_errorCode, 144);
 OFFSET_ASSERT(nn::nex::ReceivingInfo, m_unk94, 148);
 OFFSET_ASSERT(nn::nex::ReceivingInfo, m_pManager, 152);

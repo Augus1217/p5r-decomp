@@ -48,11 +48,11 @@ OFFSET_ASSERT(fldObjCondTable, pTable, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-u64 fldObjCondGetCount(fldObjCondTable *pTable);
-s64 fldObjCondGetResUid(fldObjCondTable *a0, u16 a1);
-s64 fldObjCondGetHideFlag(fldObjCondHideTable *a0, u16 a1);
-s64 fldObjCondGetShowFlag(fldObjCondShowTable *a0, u16 a1);
-s64 fldObjCondGetAction(fldObjCondActionTable *a0, u16 a1);
+u32 fldObjCondGetCount(fldObjCondTable *pTable);
+s32 fldObjCondGetResUid(fldObjCondTable *a0, u16 a1);
+s32 fldObjCondGetHideFlag(fldObjCondHideTable *a0, u16 a1);
+s32 fldObjCondGetShowFlag(fldObjCondShowTable *a0, u16 a1);
+s32 fldObjCondGetAction(fldObjCondActionTable *a0, u16 a1);
 #ifdef __cplusplus
 }
 #endif

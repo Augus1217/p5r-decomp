@@ -70,7 +70,7 @@ public:
     virtual s64 IsActive();
     virtual s64 CheckDeadAction(btl::Package *a0, btlBossCheckState *a1);
     virtual s64 GetKindNone();
-    virtual bool CheckCylinderHit(float *pPos, btlBossCylinderState *a3);
+    virtual bool CheckCylinderHit(f32 *pPos, btlBossCylinderState *a3);
     virtual s64 PassThroughU32(s64 a0, s64 a1, s64 a2);
     virtual s64 OnExitNoop();
     virtual s64 IsAvailable();
@@ -420,18 +420,20 @@ OFFSET_ASSERT(btlBossPackageUpdate, pActionList, 304);
 /// Size 0xB0.
 typedef struct btlEncountSetup_tag
 {
-    u8 unk0[48]; ///< 0x0
+    s32 slotValues[12]; ///< 0x0
     s32 loaded; ///< 0x30
     u8 unk34[36]; ///< 0x34
     s32 bossId; ///< 0x58
-    u8 unk5c[80]; ///< 0x5C
+    u8 unk5c[60]; ///< 0x5C
+    s16 unitIds[10]; ///< 0x98
     s16 slotIdx; ///< 0xAC
     u8 pad_ae[2]; ///< 0xAE
 } btlEncountSetup;
 SIZE_ASSERT(btlEncountSetup, 176);
-OFFSET_ASSERT(btlEncountSetup, unk0, 0);
+OFFSET_ASSERT(btlEncountSetup, slotValues, 0);
 OFFSET_ASSERT(btlEncountSetup, loaded, 48);
 OFFSET_ASSERT(btlEncountSetup, unk34, 52);
 OFFSET_ASSERT(btlEncountSetup, bossId, 88);
 OFFSET_ASSERT(btlEncountSetup, unk5c, 92);
+OFFSET_ASSERT(btlEncountSetup, unitIds, 152);
 OFFSET_ASSERT(btlEncountSetup, slotIdx, 172);

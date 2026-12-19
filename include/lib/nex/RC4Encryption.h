@@ -11,7 +11,7 @@ public:
     s64 m_vptr; ///< 0x0
     s64 m_offset; ///< 0x8
     s64 m_pKeyFactory; ///< 0x10
-    u8 m_unk18[4]; ///< 0x18
+    u32 m_refCount; ///< 0x18
     u8 m_isInitialized; ///< 0x1C
     u8 m_unk1d[3]; ///< 0x1D
     s64 m_pBegin; ///< 0x20
@@ -29,7 +29,7 @@ public:
     ~RC4Encryption();
     s64 KeyHasChanged();
     s64 Encrypt(nn::nex::Buffer *a0);
-    s64 Encrypt(nn::nex::Buffer const&a0, nn::nex::Buffer *a1);
+    s32 Encrypt(nn::nex::Buffer const&a0, nn::nex::Buffer *a1);
     s64 Decrypt(nn::nex::Buffer *a0);
     u64 Decrypt(nn::nex::Buffer const&a0, nn::nex::Buffer *a1);
     s64 SetReinitEverytime(bool a0);
@@ -39,7 +39,7 @@ SIZE_ASSERT(nn::nex::RC4Encryption, 600);
 OFFSET_ASSERT(nn::nex::RC4Encryption, m_vptr, 0);
 OFFSET_ASSERT(nn::nex::RC4Encryption, m_offset, 8);
 OFFSET_ASSERT(nn::nex::RC4Encryption, m_pKeyFactory, 16);
-OFFSET_ASSERT(nn::nex::RC4Encryption, m_unk18, 24);
+OFFSET_ASSERT(nn::nex::RC4Encryption, m_refCount, 24);
 OFFSET_ASSERT(nn::nex::RC4Encryption, m_isInitialized, 28);
 OFFSET_ASSERT(nn::nex::RC4Encryption, m_unk1d, 29);
 OFFSET_ASSERT(nn::nex::RC4Encryption, m_pBegin, 32);

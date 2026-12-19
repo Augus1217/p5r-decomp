@@ -37,15 +37,15 @@ extern "C" {
 char *datEnemyGetName(u16 index);
 s32 datTableIsPersonaId(u16 id);
 datTableEntry *datTableFindByID(u16 id);
-s64 datTableGetFlagBit0(s64 a1, s64 a1_);
+s32 datTableGetFlagBit0(s64 a1, s64 a2);
 s32 datTableGetFlagBit1(u32 groupId, u32 key);
 s32 datTableGetFlagBit2(u32 groupId, u32 key);
 s32 datTableGetFlagBit3(u32 groupId, u32 key);
-s64 datTableGetGroupFlagBit0(s64 a1);
+s32 datTableGetGroupFlagBit0(s64 a1);
 s32 datTableGetGroupFlagBit1(u32 groupId);
 s32 datTableGetGroupFlagBit2(u32 groupId);
-s64 datTableGetBit0(s64 a1);
-s64 datTableGetBit1(s64 a1);
+s32 datTableGetBit0(s64 a1);
+s32 datTableGetBit1(s64 a1);
 #ifdef __cplusplus
 }
 #endif

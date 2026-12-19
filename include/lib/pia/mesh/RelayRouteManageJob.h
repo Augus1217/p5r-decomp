@@ -8,7 +8,20 @@ namespace nn { namespace pia { namespace mesh {
 class RelayRouteManageJob
 {
 public:
-    u8 m_unk8[128]; ///< 0x8
+    u8 m_unk8[40]; ///< 0x8
+    s64 m_pStep; ///< 0x30
+    s64 m_pCallContext; ///< 0x38
+    s64 m_pStepName; ///< 0x40
+    u8 m_unk48[16]; ///< 0x48
+    u16 m_stationCount; ///< 0x58
+    u8 m_unk5a[2]; ///< 0x5A
+    s32 m_serial; ///< 0x5C
+    s32 m_isInitialized; ///< 0x60
+    u8 m_unk64[4]; ///< 0x64
+    void *m_pRouteMatrix; ///< 0x68
+    void *m_pConnectionCounts; ///< 0x70
+    s64 m_relayNum; ///< 0x78
+    void *m_pRelayStationIds; ///< 0x80
 
     virtual void vf0();
     virtual void Delete();
@@ -19,13 +32,26 @@ public:
     static void DoNothing();
     RelayRouteManageJob();
     ~RelayRouteManageJob();
-    s64 BeginWaitAllDirectConnectionReport(unsigned char stationIndex, unsigned int serial, unsigned int count);
-    u16 *ReceiveDirectConnectionReport(unsigned char stationIndex, unsigned char *message, unsigned int size);
+    s32 BeginWaitAllDirectConnectionReport(u8 stationIndex, u32 serial, u32 count);
+    u16 *ReceiveDirectConnectionReport(u8 stationIndex, u8 *message, u32 size);
     s64 ReleaseRelayNum();
 };
 } } }
 SIZE_ASSERT(nn::pia::mesh::RelayRouteManageJob, 136);
 OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_pStep, 48);
+OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_pCallContext, 56);
+OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_pStepName, 64);
+OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_unk48, 72);
+OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_stationCount, 88);
+OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_unk5a, 90);
+OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_serial, 92);
+OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_isInitialized, 96);
+OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_unk64, 100);
+OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_pRouteMatrix, 104);
+OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_pConnectionCounts, 112);
+OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_relayNum, 120);
+OFFSET_ASSERT(nn::pia::mesh::RelayRouteManageJob, m_pRelayStationIds, 128);
 
 namespace nn { namespace pia { namespace session { 
 /// Size 0x78.

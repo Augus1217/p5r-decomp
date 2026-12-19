@@ -22,7 +22,7 @@ bool criManaStreamer_IsOpened(s64 a0);
 bool criManaStreamer_IsCandidate(u32 *a0);
 u64 *criManaStreamer_RegisterToManager(void *a0, s32 a1);
 void criManaStreamer_UnregisterToManager(s64 a0);
-s64 criManaStreamer_GetRegisterState(CriStreamerTag *streamer);
+s32 criManaStreamer_GetRegisterState(CriStreamerTag *streamer);
 s64 criManaStreamer_UpdateIo(CriStreamerTag *streamer);
 u32 *criManaStreamer_SetSpeed(CriStreamerTag *a0, s32 a1, s32 a2);
 #ifdef __cplusplus

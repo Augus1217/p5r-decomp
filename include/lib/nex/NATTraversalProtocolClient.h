@@ -19,11 +19,11 @@ public:
     u16 m_port; ///< 0x48
     u8 m_unk4a[6]; ///< 0x4A
 
-    s64 CallRelayProbeRequest(nn::nex::Message *a0, long a1, nn::nex::StationURL *a2);
-    s64 CallReportNATTraversalResult(nn::nex::Message *a0, unsigned char *a1, bool *a2, unsigned char *a3);
-    s64 CallReportNATProperties(nn::nex::Message *a0, unsigned char *a1, unsigned char *a2, unsigned char *a3);
-    u64 CallGetRelaySignatureKey(nn::nex::ProtocolCallContext *a0, int *a1, nn::nex::DateTime *a2, nn::nex::String *a3, unsigned short *a4, int *a5, unsigned int *a6);
-    NATTraversalProtocolClient(unsigned short a0);
+    s64 CallRelayProbeRequest(nn::nex::Message *a0, s64 a1, nn::nex::StationURL *a2);
+    s64 CallReportNATTraversalResult(nn::nex::Message *a0, u8 *a1, bool *a2, u8 *a3);
+    s64 CallReportNATProperties(nn::nex::Message *a0, u8 *a1, u8 *a2, u8 *a3);
+    u64 CallGetRelaySignatureKey(nn::nex::ProtocolCallContext *a0, s32 *a1, nn::nex::DateTime *a2, nn::nex::String *a3, u16 *a4, s32 *a5, u32 *a6);
+    NATTraversalProtocolClient(u16 a0);
     s64 ProtoReturn_RequestProbeInitiationExt(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);
     s64 ProtoReturn_ReportNATTraversalResult(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);
     s64 ProtoReturn_ReportNATProperties(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);

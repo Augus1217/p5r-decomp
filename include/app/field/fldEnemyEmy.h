@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldFSM.h"
 
 /// Size 0x20.
 typedef struct fldEnemyMotionParam_tag
@@ -97,27 +98,31 @@ OFFSET_ASSERT(fldEnemyUnitExt, pParam, 688);
 typedef struct fldEnemyUnit_tag
 {
     fldEnemyUnitExt *pExt; ///< 0x0
-    u8 unk8[1680]; ///< 0x8
+    u8 unk8[1584]; ///< 0x8
+    fldFSM_t fsm; ///< 0x638
+    u8 unk668[48]; ///< 0x668
     s64 pParamSet; ///< 0x698
 } fldEnemyUnit;
 SIZE_ASSERT(fldEnemyUnit, 1696);
 OFFSET_ASSERT(fldEnemyUnit, pExt, 0);
 OFFSET_ASSERT(fldEnemyUnit, unk8, 8);
+OFFSET_ASSERT(fldEnemyUnit, fsm, 1592);
+OFFSET_ASSERT(fldEnemyUnit, unk668, 1640);
 OFFSET_ASSERT(fldEnemyUnit, pParamSet, 1688);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldEnemyCheckActionHit(s64 work, s64 enemy);
+s32 fldEnemyCheckActionHit(s64 work, s64 enemy);
 void fldEnemyUpdateAlertTimer(fldEnemySearchWork *a0, fldEnemySearchUnit *a1, f32 a2);
 s64 fldEnemyGetTransState(fldEnemyTransWork *a0, fldEnemyUnit *a1);
 bool fldEnemyCheckPlayerIgnored(fldMainWork_t *a0, fldEnemyUnit *a1);
 gfdTask *fldEmyMiscCreateAppearEff(fldMainWork_t *pWork, gfdNode *pNode);
 gfdTask *fldLocalEnemyOpaqueCullingCallback(fldEnemyOpaqueCull *a0, s64 a1);
-s64 fldEnemyGetMotionId(fldEnemyMotionParam *a0);
+s32 fldEnemyGetMotionId(fldEnemyMotionParam *a0);
 f32 fldEnemyGetRouteRange(s64 a1);
-s64 fldEmyBaseCheckAlertState(s64 a1);
-s64 fldEnemyCheckUnitNear(s64 a0, fldUnit_t *a1, fldPCDPosQuery *a2);
+s32 fldEmyBaseCheckAlertState(s64 a1);
+s32 fldEnemyCheckUnitNear(s64 a0, fldUnit_t *a1, fldPCDPosQuery *a2);
 void fldEmyMiscScaleByLevel(s64 a0, u16 *a1, fldEnemyUnit *a2);
 #ifdef __cplusplus
 }

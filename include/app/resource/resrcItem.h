@@ -6,8 +6,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 resrcItemGetHand(s64 a1);
-s64 resrcItemGetHelperID(s64 a1);
+s32 resrcItemGetHand(s64 a1);
+s32 resrcItemGetHelperID(s64 a1);
 #ifdef __cplusplus
 }
 #endif

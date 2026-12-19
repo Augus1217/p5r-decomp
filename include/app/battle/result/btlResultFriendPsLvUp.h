@@ -60,9 +60,9 @@ s64 btlResultFriendPsLvUpStart(gfdTask *a0);
 s64 btlResultFriendPsLvUpProc(gfdTask *id, f32 deltaTime);
 void btlResultFriendPsLvUpShutdown(gfdTask *proc);
 void btlResultFriendPsLvUpSetEndState(btlResultFriendPsLvUp *a0);
-s64 btlResultFriendPsLvUpCheckRun(btlResultFriendPsLvUp *a0);
+s32 btlResultFriendPsLvUpCheckRun(btlResultFriendPsLvUp *a0);
 void btlResultFriendPsLvUpRenderCallback(void *pData, btlResultFriendPsLvUpRenderArg *a1);
-s64 btlResultIsUpdateSkipped(btlResultUpdateSkipArg *a0);
+s32 btlResultIsUpdateSkipped(btlResultUpdateSkipArg *a0);
 #ifdef __cplusplus
 }
 #endif
