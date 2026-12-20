@@ -8,7 +8,8 @@ INCLUDE_ASM(ResrcCamInfoCreate);
 // 5/9 words differ
 void *ResrcCamInfoUpdate(gfdTask *id, f32 deltaTime)
 {
-    s64 handle = id->workData->handle;
+    ResrcCamInfoWork *pWork = (ResrcCamInfoWork *)id->workData;
+    s64 handle = pWork->hizHandle;
     if (handle) {
         gfdDevHizRequestUpdate(handle, 20);
     }

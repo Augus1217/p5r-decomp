@@ -25,7 +25,8 @@ INCLUDE_ASM(itfAudienceUiIsActive);
 // 11/18 words differ
 s32 itfAudienceUiIsBusyState(void)
 {
-    switch (gfdTaskFindByName("AudienceUI")->workData->audienceState) {
+    itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
+    switch (pWork->state) {
     case 3:
     case 5:
     case 6:
@@ -45,7 +46,8 @@ INCLUDE_ASM(gfdAudienceRefreshState);
 s64 itfAudienceUiSetText(s64 a1, s64 a2)
 {
     u32 size = a2;
-    u8 *pText = &gfdTaskFindByName("AudienceUI")->workData->audienceBuf;
+    itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
+    u8 *pText = pWork->textBuf;
     gfdDevMemSetZero(pText, 256);
     return gfdDevMemCopy((s64)pText, a1, size);
 }
@@ -59,7 +61,7 @@ INCLUDE_ASM(itfAudienceUiSetText);
 gfdTask *gfdAudienceSetParam(s32 a0)
 {
     gfdTask *pTask = gfdTaskFindByName("AudienceUI");
-    pTask->workData->columnNum = a0;
+    ((itfAudienceWork *)pTask->workData)->columnNum = a0;
     return pTask;
 }
 
@@ -71,7 +73,8 @@ INCLUDE_ASM(gfdAudienceSetParam);
 // 2/24 words differ
 s64 gfdAudienceCopySlot(s32 slot, void *src, u32 size)
 {
-    u8 *pSlot = &gfdTaskFindByName("AudienceUI")->workData->unkc8c[256 * (s64)slot];
+    itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
+    u8 *pSlot = pWork->slotText[slot];
     gfdDevMemSetZero(pSlot, 256);
     return gfdDevMemCopy((s64)pSlot, (s64)src, size);
 }

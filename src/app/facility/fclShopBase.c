@@ -36,17 +36,20 @@ INCLUDE_ASM(fclShopBaseFieldNpcModelSetStartPosData_SCENE0);
 INCLUDE_ASM(fclShopBaseSetBuyConfCursorTypeLateral);
 s32 fclShopBaseWorkTerm(gfdTask *a0)
 {
-    return (u16)a0->workData->rectY;
+    fclShopBaseWork_t *pWork = (fclShopBaseWork_t *)a0->workData;
+    return (u16)pWork->equipSellCursor;
 }
 
 s32 fclShopBaseGetEquipConfCursor(gfdTask *a0)
 {
-    return (u16)a0->workData->rectW;
+    fclShopBaseWork_t *pWork = (fclShopBaseWork_t *)a0->workData;
+    return (u16)pWork->equipConfCursor;
 }
 
 s32 fclShopBaseGetEquipSellCursor(gfdTask *a0)
 {
-    return (u16)a0->workData->rectH;
+    fclShopBaseWork_t *pWork = (fclShopBaseWork_t *)a0->workData;
+    return (u16)pWork->sellCursor;
 }
 
 INCLUDE_ASM(fclShopBaseGetSellConfCursor);
