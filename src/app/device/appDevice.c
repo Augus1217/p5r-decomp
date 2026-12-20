@@ -108,7 +108,7 @@ void appPakDeviceEndStub(void)
 // 13/21 words differ
 s64 addContentsCheckTask(u64 a0, gfdTask *a1)
 {
-    return (s64)gfdTaskStartCore((gfdTaskParent *)a1, (s64)"addContentsCheckTask", 0, 0, 0, 0, (s64)appDeviceGetInvalidId, 0, (s64)appDeviceStubNopE, 0, 0);
+    return (s64)gfdTaskStartCore(a1, "addContentsCheckTask", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))appDeviceGetInvalidId, NULL, (void (*)(gfdTask *))appDeviceStubNopE, NULL, NULL);
 }
 
 #else

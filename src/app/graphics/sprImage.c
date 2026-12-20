@@ -40,7 +40,7 @@ void sprImageJobRelease(gfdTexture **a1)
         params = gfdMemAllocCore(16);
         params->pList = (gfdMemAllocCore_ret_t_0_t *)a1[0];
         params->pData = (gfdMemAllocCore_ret_t_8_t *)a1[1];
-        gfdTaskStartCore(NULL, (s64)"imgJobRelease", 9, 0, 0, 0, (s64)sprImageManagerRelease, 0, (s64)sprImageManagerFreeWork, (s64)params, 0);
+        gfdTaskStartCore(NULL, "imgJobRelease", 9, 0, 0, 0, (s32 (*)(gfdTask *, f32))sprImageManagerRelease, NULL, (void (*)(gfdTask *))sprImageManagerFreeWork, params, NULL);
     }
     gfdMemFree(a1);
 }

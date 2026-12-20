@@ -27,7 +27,7 @@ gfdTask *fclBackManagerStart(gfdTask *parent)
 {
     fclBankManager = list_create(352, NULL);
     list_getWork_ret_t *pWork = list_getWork(fclBankManager);
-    gfdTask *pTask = (gfdTask *)gfdTaskStartCore((gfdTaskParent *)parent, (s64)"fclBank", 2, 0, 0, 0, (s64)fclBankManagerTaskProc, 0, (s64)fclBankManagerReleaseFunc, 0, 0);
+    gfdTask *pTask = gfdTaskStartCore(parent, "fclBank", 2, 0, 0, 0, (s32 (*)(gfdTask *, f32))fclBankManagerTaskProc, NULL, fclBankManagerReleaseFunc, NULL, NULL);
     pWork->pWork = (s64)pTask;
     return pTask;
 }

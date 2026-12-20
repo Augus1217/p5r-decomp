@@ -27,7 +27,7 @@ INCLUDE_ASM(fldBgLightGetFade);
 // 12/19 words differ
 s64 fldEnemyStartEnvTask(gfdTask *a1)
 {
-    return (s64)gfdTaskStartCore((gfdTaskParent *)a1, (s64)"fld_env_update", 8, 0, 0, 0, (s64)fldEnemyEnvUpdate, 0, 0, (s64)a1->workData, 0);
+    return (s64)gfdTaskStartCore(a1, "fld_env_update", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldEnemyEnvUpdate, NULL, NULL, a1->workData, NULL);
 }
 #else
 INCLUDE_ASM(fldEnemyStartEnvTask);

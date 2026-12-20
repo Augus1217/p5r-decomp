@@ -12,8 +12,8 @@ s64 TaskClipperCreate(gfdTask *a0)
     gfdMemAllocCore_ret_t *work = gfdMemAllocCore(248);
     gfdDevMemSetZero(work, 248);
     work->pList = 0;
-    gfdTaskHandle *handle = gfdTaskStartCore((gfdTaskParent *)a0, (s64)"clippertask", 0, 0, 0, 0, (s64)taskUpdate_1, 0, (s64)itfTutorialFree, (s64)work, 0);
-    pGlobalWork = (gfdTask *)handle;
+    gfdTask *handle = gfdTaskStartCore(a0, "clippertask", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))taskUpdate_1, NULL, itfTutorialFree, work, NULL);
+    pGlobalWork = handle;
     return (s64)handle;
 }
 #else

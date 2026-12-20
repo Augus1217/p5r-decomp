@@ -6,7 +6,7 @@
 // 15/22 words differ
 void drawTaskCreate(void)
 {
-    gfdTaskStartCore(NULL, (s64)"drawTask", 26, 26, 0, 0, (s64)drawTaskUpdate, (s64)drawTaskCalc, (s64)drawTaskRelease, 0, 0);
+    gfdTaskStartCore(NULL, "drawTask", 26, 26, 0, 0, (s32 (*)(gfdTask *, f32))drawTaskUpdate, (s32 (*)(gfdTask *))drawTaskCalc, (void (*)(gfdTask *))drawTaskRelease, NULL, NULL);
 }
 #else
 INCLUDE_ASM(drawTaskCreate);
@@ -21,7 +21,7 @@ INCLUDE_ASM(drawTaskOT);
 // 15/22 words differ
 void drawTaskClearCreate(void)
 {
-    gfdTaskStartCore(NULL, (s64)"drawTaskClear", 27, 27, 0, 0, (s64)drawTaskClearUpdate, (s64)drawTaskClearCalc, (s64)drawTaskClearRelease, 0, 0);
+    gfdTaskStartCore(NULL, "drawTaskClear", 27, 27, 0, 0, (s32 (*)(gfdTask *, f32))drawTaskClearUpdate, (s32 (*)(gfdTask *))drawTaskClearCalc, drawTaskClearRelease, NULL, NULL);
 }
 #else
 INCLUDE_ASM(drawTaskClearCreate);
