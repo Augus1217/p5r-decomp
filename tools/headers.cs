@@ -246,6 +246,7 @@ static class Game
     public const string Forward = "forward.h";
     public const string Library = "library.h";
     public const string SymbolMacro = "P5R_SYMBOL";
+    public const string LinkNameMacro = "LINK_NAME";    // types.h: the symbol name of a declaration
     public const string HiddenMacro = "HIDDEN";    // types.h: a global the code reaches without a GOT slot
     public const long TextEnd = 0x1316b60;
 
@@ -2508,6 +2509,14 @@ sealed partial class Emitter
         }
         var idaParameters = Parameters(f, true, out bool hasThis);
         var parameters = DemangledParameters(f) ?? idaParameters;
+        // A constructor the IDB types as (this) while its mangled name lists arguments never reads them, and the
+        // callers leave those registers unset: declare it without arguments and keep the symbol with a link name.
+        string linkName = "";
+        if (ctor && idaParameters is { Text.Length: 0 } idaList && parameters is { Text.Length: > 0 })
+        {
+            parameters = idaList;
+            linkName = $" {Game.LinkNameMacro}(\"{f.Name}\")";
+        }
         var ret = Decl(f.Type.words[1], 0);
         if (parameters is null || !ret.Declared && !ctor && !dtor)
         {
@@ -2538,7 +2547,7 @@ sealed partial class Emitter
         string call = name + "(" + list + ")" + (isConst ? " const" : "");
         string qualified = Path(cls) + "::" + call;
         probe = (f.Name, (ctor || dtor ? qualified : ret.Declare(qualified)) + " {}");
-        return (head + (ctor || dtor ? call : ret.Declare(call)) + ";", name + "(" + types + ")" + (isConst ? " const" : ""));
+        return (head + (ctor || dtor ? call + linkName : ret.Declare(call)) + ";", name + "(" + types + ")" + (isConst ? " const" : ""));
     }
 
     (string Mangled, string Definition) probe;
