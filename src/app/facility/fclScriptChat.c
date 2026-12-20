@@ -6,10 +6,18 @@
 #include "app/system/shared/shdFile.h"
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/camp/cmpUse.h"
+#include "app/system/font/itfChatCard.h"
+#include "app/script/scrTraceCode.h"
 
 INCLUDE_ASM(fclScript_CALL_CHAT_READ_UN_READ);
 INCLUDE_ASM(fclScript_CHAT_RESERVE_END);
-INCLUDE_ASM(fclScript_CHAT_ALL_CLEAR);
+s64 fclScript_CHAT_ALL_CLEAR(void)
+{
+    datClearChatEntries();
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 3/23 words differ
 s64 fclScript_CHAT_GET_ARRIVAL_MONTH(void)
@@ -42,7 +50,33 @@ s64 fclScript_CHAT_GET_ARRIVAL_MONTH(void)
 }
 
 #else
-INCLUDE_ASM(fclScript_CHAT_GET_ARRIVAL_MONTH);
+s64 fclScript_CHAT_GET_ARRIVAL_MONTH(void)
+{
+    s32 para = scrGetIntPara(0);
+    s32 index;
+    if (para >= 0)
+    {
+        index = (s16)itfChatGetEntryIndex(para);
+    }
+    else
+    {
+        index = itfChatEventId;
+    }
+    if (index < 0)
+    {
+        scrSetIntReturnValue(0);
+        return 1;
+    }
+    itfEventFlags *flags = itfChatGetEntryFlags(index);
+    s32 value = 0;
+    if (flags != NULL)
+    {
+        value = flags->month;
+    }
+    scrSetIntReturnValue(value);
+    return 1;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -77,7 +111,33 @@ s64 fclScript_CHAT_GET_ARRIVAL_DAY(void)
 }
 
 #else
-INCLUDE_ASM(fclScript_CHAT_GET_ARRIVAL_DAY);
+s64 fclScript_CHAT_GET_ARRIVAL_DAY(void)
+{
+    s32 para = scrGetIntPara(0);
+    s32 index;
+    if (para >= 0)
+    {
+        index = (s16)itfChatGetEntryIndex(para);
+    }
+    else
+    {
+        index = itfChatEventId;
+    }
+    if (index < 0)
+    {
+        scrSetIntReturnValue(0);
+        return 1;
+    }
+    itfEventFlags *flags = itfChatGetEntryFlags(index);
+    s32 value = 0;
+    if (flags != NULL)
+    {
+        value = flags->day;
+    }
+    scrSetIntReturnValue(value);
+    return 1;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -112,15 +172,94 @@ s64 cmmCommand_CHAT_GET_ARRIVAL_TIME(void)
 }
 
 #else
-INCLUDE_ASM(cmmCommand_CHAT_GET_ARRIVAL_TIME);
+s64 cmmCommand_CHAT_GET_ARRIVAL_TIME(void)
+{
+    s32 para = scrGetIntPara(0);
+    s32 index;
+    if (para >= 0)
+    {
+        index = (s16)itfChatGetEntryIndex(para);
+    }
+    else
+    {
+        index = itfChatEventId;
+    }
+    if (index < 0)
+    {
+        scrSetIntReturnValue(0);
+        return 1;
+    }
+    itfEventFlags *flags = itfChatGetEntryFlags(index);
+    s32 value = 0;
+    if (flags != NULL)
+    {
+        value = flags->calTime;
+    }
+    scrSetIntReturnValue(value);
+    return 1;
+}
+
 #endif
 
 INCLUDE_ASM(cmmCommand_CHAT_CHECK_PASS_TIME_ARRIVAL);
 INCLUDE_ASM(fclScript_CHAT_SET_SWITCH);
-INCLUDE_ASM(fclScript_CHAT_CHECK_SWITCH);
+s64 fclScript_CHAT_CHECK_SWITCH(void)
+{
+    s32 para = scrGetIntPara(0);
+    s32 index;
+    if (para >= 0)
+    {
+        index = (s16)itfChatGetEntryIndex(para);
+    }
+    else
+    {
+        index = itfChatEventId;
+    }
+    if (index >= 0)
+    {
+        itfEventFlags *flags = itfChatGetEntryFlags(index);
+        if (flags != NULL && (flags->flags[0] & 2))
+        {
+            scrSetIntReturnValue(1);
+            return 1;
+        }
+    }
+    scrSetIntReturnValue(0);
+    return 1;
+}
+
 INCLUDE_ASM(fclScript_CHAT_SET_HOLD);
-INCLUDE_ASM(fclScript_CHAT_CHECK_HOLD);
-INCLUDE_ASM(fclScript_CHAT_GET_UNREAD_NUM);
+s64 fclScript_CHAT_CHECK_HOLD(void)
+{
+    s32 para = scrGetIntPara(0);
+    s32 index;
+    if (para >= 0)
+    {
+        index = (s16)itfChatGetEntryIndex(para);
+    }
+    else
+    {
+        index = itfChatEventId;
+    }
+    if (index >= 0)
+    {
+        itfEventFlags *flags = itfChatGetEntryFlags(index);
+        if (flags != NULL && (flags->flags[0] & 4))
+        {
+            scrSetIntReturnValue(1);
+            return 1;
+        }
+    }
+    scrSetIntReturnValue(0);
+    return 1;
+}
+
+s64 fclScript_CHAT_GET_UNREAD_NUM(void)
+{
+    scrSetIntReturnValue(datChatCountUnread());
+    return 1;
+}
+
 INCLUDE_ASM(fclScript_CHAT_GET_JOIN_ID);
 INCLUDE_ASM(fclScript_CHAT_RESET_DIRECT);
 INCLUDE_ASM(fclChatShowOptions);

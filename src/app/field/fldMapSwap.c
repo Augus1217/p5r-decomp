@@ -3,6 +3,7 @@
 #include "app/system/shared/shdFile.h"
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(fldMapTableValueGet);
 INCLUDE_ASM(fldMapGetLocalTableValue);
@@ -23,27 +24,155 @@ void itfFreeTutorialMain(gfdTask *a0)
     gfdMemFree(pWork);
 }
 
+#ifdef NON_MATCHING
+// 2/9 words differ
+s64 itfIsTutorialMainEnded(void)
+{
+    return gfdTaskFindByName("TutorialMain") == NULL;
+}
+#else
 INCLUDE_ASM(itfIsTutorialMainEnded);
-INCLUDE_ASM(itfMesManagerGetTutorialRight);
+#endif
+
+s32 itfMesManagerGetTutorialRight(void)
+{
+    return (u16)fldMapEntries[0];
+}
+
+#ifdef NON_MATCHING
+// 3/4 words differ
+s32 itfMesManagerGetTutorialLeft(void)
+{
+    return (u16)fldMapEntries[2];
+}
+#else
 INCLUDE_ASM(itfMesManagerGetTutorialLeft);
+#endif
+
+#ifdef NON_MATCHING
+// 3/4 words differ
+void itfNextIdSet(s64 a0)
+{
+    fldMapEntries[2] = a0;
+}
+#else
 INCLUDE_ASM(itfNextIdSet);
+#endif
+
 INCLUDE_ASM(itfNextIdAlloc);
 INCLUDE_ASM(fclScript_CALL_TUTORIAL);
 INCLUDE_ASM(itfTutorialStart);
-INCLUDE_ASM(fldSwapWordPairA);
+u32 *fldSwapWordPairA(u32 *result)
+{
+    result[0] = __builtin_bswap32(result[0]);
+    result[1] = __builtin_bswap32(result[1]);
+    return result;
+}
+
+#ifdef NON_MATCHING
+// 4/9 words differ
+u16 *fldMapPosSwapA(fldMapPos_t *a0)
+{
+    u16 major = a0->major;
+    u16 minor = a0->minor;
+    a0->major = __builtin_bswap16(major);
+    a0->minor = __builtin_bswap16(minor);
+    return (u16 *)&a0->major;
+}
+#else
 INCLUDE_ASM(fldMapPosSwapA);
+#endif
+
 INCLUDE_ASM(fldSwapWordPairB);
+#ifdef NON_MATCHING
+// 4/9 words differ
+u16 *fldMapPosSwapB(fldMapPos_t *a0)
+{
+    u16 major = a0->major;
+    u16 minor = a0->minor;
+    a0->major = __builtin_bswap16(major);
+    a0->minor = __builtin_bswap16(minor);
+    return (u16 *)&a0->major;
+}
+#else
 INCLUDE_ASM(fldMapPosSwapB);
+#endif
+
 INCLUDE_ASM(fldSwapWordPairC);
+#ifdef NON_MATCHING
+// 4/9 words differ
+u16 *fldMapPosSwapC(fldMapPos_t *a0)
+{
+    u16 major = a0->major;
+    u16 minor = a0->minor;
+    a0->major = __builtin_bswap16(major);
+    a0->minor = __builtin_bswap16(minor);
+    return (u16 *)&a0->major;
+}
+#else
 INCLUDE_ASM(fldMapPosSwapC);
+#endif
+
 INCLUDE_ASM(fldSwapWordPairD);
+#ifdef NON_MATCHING
+// 4/9 words differ
+u16 *fldMapPosSwapD(fldMapPos_t *a0)
+{
+    u16 major = a0->major;
+    u16 minor = a0->minor;
+    a0->major = __builtin_bswap16(major);
+    a0->minor = __builtin_bswap16(minor);
+    return (u16 *)&a0->major;
+}
+#else
 INCLUDE_ASM(fldMapPosSwapD);
+#endif
+
 INCLUDE_ASM(fldSwapWordPairE);
+#ifdef NON_MATCHING
+// 4/9 words differ
+u16 *fldMapPosSwapE(fldMapPos_t *a0)
+{
+    u16 major = a0->major;
+    u16 minor = a0->minor;
+    a0->major = __builtin_bswap16(major);
+    a0->minor = __builtin_bswap16(minor);
+    return (u16 *)&a0->major;
+}
+#else
 INCLUDE_ASM(fldMapPosSwapE);
+#endif
+
 INCLUDE_ASM(fldSwapWordPairF);
+#ifdef NON_MATCHING
+// 4/9 words differ
+u16 *fldMapPosSwapF(fldMapPos_t *a0)
+{
+    u16 major = a0->major;
+    u16 minor = a0->minor;
+    a0->major = __builtin_bswap16(major);
+    a0->minor = __builtin_bswap16(minor);
+    return (u16 *)&a0->major;
+}
+#else
 INCLUDE_ASM(fldMapPosSwapF);
+#endif
+
 INCLUDE_ASM(fldSwapWordPairG);
+#ifdef NON_MATCHING
+// 4/9 words differ
+u16 *fldMapPosByteSwapInPlace(fldMapPos_t *a0)
+{
+    u16 major = a0->major;
+    u16 minor = a0->minor;
+    a0->major = __builtin_bswap16(major);
+    a0->minor = __builtin_bswap16(minor);
+    return (u16 *)&a0->major;
+}
+#else
 INCLUDE_ASM(fldMapPosByteSwapInPlace);
+#endif
+
 s64 subButtonTaskStub()
 {
     return -1;

@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldCamera.h"
 #include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fldCameraCreate);
 INCLUDE_ASM(gfdMatrix4Inverse_1);

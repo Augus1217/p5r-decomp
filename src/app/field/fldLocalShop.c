@@ -9,7 +9,11 @@
 #include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(fldLocalUpdateScnChange);
-INCLUDE_ASM(fldScrWorkFreeShutdown);
+void fldScrWorkFreeShutdown(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldDialyTaskStart);
 INCLUDE_ASM(fldLocalUpdateHeldItem);
 INCLUDE_ASM(fldSummonCloneRelease);
@@ -33,8 +37,42 @@ s64 fldLoadTaskFree(gfdTask *a0)
     gfdMemFree(work);
 }
 
+#ifdef NON_MATCHING
+// 2/19 words differ
+s32 fldSaveSeqIsReady(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_save_seq");
+    if (pTask == NULL)
+    {
+        return 1;
+    }
+    fldScrSaveSequence *pWork = (fldScrSaveSequence *)pTask->workData;
+    if (pWork->state >= 9)
+    {
+        pWork->flags |= 2;
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldSaveSeqIsReady);
+#endif
+
+#ifdef NON_MATCHING
+// 2/11 words differ
+s32 fldSaveSeqGetFlag(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_save_seq");
+    if (pTask != NULL)
+    {
+        return (((fldScrSaveSequence *)pTask->workData)->flags >> 2) & 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldSaveSeqGetFlag);
+#endif
+
 INCLUDE_ASM(fldSysMsgStart);
 INCLUDE_ASM(fldSysMsgUpdate);
 INCLUDE_ASM(fldTaskFreeWork_1);
@@ -49,7 +87,11 @@ bool fldLocalIsStateActive(gfdTask *a1)
     return (state->flags & 3) == 1;
 }
 
-INCLUDE_ASM(fldRecoverFlagSet);
+void fldRecoverFlagSet(fldRecoverOwner *a0)
+{
+    a0->pFlag->flags |= 2;
+}
+
 INCLUDE_ASM(fldSupportEffectStart);
 INCLUDE_ASM(fldSupportEffectStartSearch);
 INCLUDE_ASM(fldAlertEffHide);
@@ -93,7 +135,17 @@ s64 fldLocalSetFlag1(gfdTask *result)
     return (s64)result;
 }
 
+#ifdef NON_MATCHING
+// 14/24 words differ
+gfdTask *fldAtdngShopEffStart(void)
+{
+    fldMementosShopEventWork *pWork = (fldMementosShopEventWork *)gfdMemCalloc(1, 72);
+    return gfdTaskStartCore(NULL, "atdng_shop_eff", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldMementosShopEventTaskUpdate, NULL, (void (*)(gfdTask *))fldResrcTaskFree, pWork, NULL);
+}
+#else
 INCLUDE_ASM(fldAtdngShopEffStart);
+#endif
+
 INCLUDE_ASM(fldMementosShopEventTaskUpdate);
 s64 fldResrcTaskFree(gfdTask *a0)
 {
@@ -123,6 +175,12 @@ s32 fldShopEffGetFlag(fldShopEffArgs *a0)
     return a0->pExtra->flags & 1;
 }
 
-INCLUDE_ASM(fldLocalSetFlag2);
+s64 fldLocalSetFlag2(gfdTask *result)
+{
+    fldMementosShopEventWork *pWork = (fldMementosShopEventWork *)result->workData;
+    pWork->flags |= 2;
+    return (s64)result;
+}
+
 INCLUDE_ASM(fldAtdngPitfallEnterStart);
 INCLUDE_ASM(fldLocalUpdateEplUnit);

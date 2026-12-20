@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldLocal.h"
 #include "app/data/datGlobal.h"
+#include "app/calendar/calendar.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);
@@ -65,8 +66,16 @@ INCLUDE_ASM(fldLocalGetCameraFarMode);
 INCLUDE_ASM(fldLocalSetCameraFarMode);
 INCLUDE_ASM(fldLocalCheckEncountFlag);
 INCLUDE_ASM(fldLocalSetEncountFlag);
-INCLUDE_ASM(fldLocalGetSaveCallParam);
-INCLUDE_ASM(fldLocalTempParamGet);
+fldSaveCallParam_t *fldLocalGetSaveCallParam(void)
+{
+    return &fldSaveCallParam;
+}
+
+fldSaveCallParam_t *fldLocalTempParamGet(void)
+{
+    return &fldSaveCallParamTemp;
+}
+
 INCLUDE_ASM(fldLocalGetWorkPtr);
 INCLUDE_ASM(fldLocalVisitStateGet);
 INCLUDE_ASM(fldLocalSetScriptFlag);
@@ -188,7 +197,10 @@ INCLUDE_ASM(fldLocalCheckDungeonFlag);
 INCLUDE_ASM(fldLocalRetryATDng);
 INCLUDE_ASM(fldLocalResetDngState);
 INCLUDE_ASM(fldLocalGetDngId);
-INCLUDE_ASM(fldLocalNoop_0);
+void fldLocalNoop_0()
+{
+}
+
 INCLUDE_ASM(fldLocalCheckATDungeon);
 INCLUDE_ASM(fldLocalCheckATDngFloorBit3);
 INCLUDE_ASM(fldCmnGetATDngPack);
@@ -216,8 +228,15 @@ INCLUDE_ASM(fldLocalIsTBox);
 INCLUDE_ASM(fldLocalCheckDngSubRouteBit);
 INCLUDE_ASM(fldLocalCheckDngSubRouteEnter);
 INCLUDE_ASM(fldLocalCheckHitKind);
-INCLUDE_ASM(fldLocalCheckSearchModeEnable);
-INCLUDE_ASM(fldLocalNoop);
+s32 fldLocalCheckSearchModeEnable()
+{
+    return 0;
+}
+
+void fldLocalNoop()
+{
+}
+
 f32 fldLocalGetScaleDefault()
 {
     return 1.0f;
@@ -356,7 +375,11 @@ INCLUDE_ASM(fldLocalRefreshWeather);
 INCLUDE_ASM(fldLocalUpdateRotateSound);
 INCLUDE_ASM(fldLocalDestroyTask);
 INCLUDE_ASM(fldLocalSetCarEngineSeEnable);
-INCLUDE_ASM(j_cldGetSeason);
+s64 j_cldGetSeason(s64 a1)
+{
+    return cldGetSeason(a1);
+}
+
 INCLUDE_ASM(fldLocalReqFieldBGM);
 INCLUDE_ASM(fldLocalEffectStart);
 INCLUDE_ASM(fldLocalUpdateSoundPlayer);
