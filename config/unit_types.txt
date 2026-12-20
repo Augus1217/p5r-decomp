@@ -18,3 +18,14 @@ itfMesManagerLoadWork_tag app/field/fldMapSwap
 fldEnemyEncountCmdWork_tag app/field/fldScrMisc
 fldBGObjDoorOpenWork_tag app/field/fldBGObj
 fldPanelUpdateWorkData_tag app/field/panel/fldPanel
+fldBtlEndEffWork_tag app/field/fldBattle
+fldLocalWaitTask_tag app/field/fldBattle
+shdPersonaLvUpTaskWork_tag app/shared/shdPersona
+itfChatWork_tag app/system/font/itfChatFrame
+fldEnemyEncountStartWork_tag app/field/enemy/fldEnemyEncount
+fldNpcTask_tag app/field/fldNpc
+btlResultHeroLvUpInit_tag app/battle/result/btlResultHeroLvUp
+fldDialyWork_tag app/field/fldLocalShop
+fldSysMsgState_tag app/field/fldLocalShop
+fldBGObjTBoxOpenTaskWork_tag app/field/fldBGObj
+fldBGObjTaskState_tag app/field/fldBGObj

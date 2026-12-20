@@ -3078,7 +3078,7 @@ s64 frFontResrcStartLipSync(frFontResrc_t *a0, char a1, long double a2);
 s64 appResrcModelLipSyncStop(appResrcUnit *a0);
 bool appResrcModelLipSyncCheckActive(appResrcUnit *a0);
 s64 appResrcModelLipSyncUpdate(appResrcUnit *a0, long double a1);
-void appResrcFieldSetPartsSync(s64 a0);
+void appResrcFieldSetPartsSync(bool enable);
 u64 *appResrcFieldSetPartsFlag(appResrcUnit *a0, s32 a1, char a2);
 bool appResrcFieldGetPartsFlag(appResrcUnit *a0, s32 a1);
 s64 appResrcFieldCheckPartsMissing(appResrcField *a0);

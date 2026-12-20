@@ -886,7 +886,7 @@ s64 fldYesNoMenuUpdate(gfdTask *a1);
 s64 cmpMsgPanelTaskEnd(gfdTask *a0);
 void cmpFreeAllBuffers(cmpMsgPanelWork *a0);
 char *cmpMsgPanelTaskStartDefault(void);
-s64 j_gfdTaskKill_0(s64 a1);
+void j_gfdTaskKill_0(gfdTask *pTask);
 void fldPanelEntryInit(fldPersonaStatusPanelView *a0, char a1, char a2);
 s64 cmpMsgPanelSetString(fldPersonaStatusPanelView *a0, s16 a1, s64 a2);
 void cmpPersonaStatusPanelSetShow(fldPersonaStatusPanelView *a0, s16 a1);

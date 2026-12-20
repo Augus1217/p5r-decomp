@@ -414,6 +414,20 @@ SIZE_ASSERT(fldBGObjTBoxOpenParam, 80);
 OFFSET_ASSERT(fldBGObjTBoxOpenParam, unk0, 0);
 OFFSET_ASSERT(fldBGObjTBoxOpenParam, pDetail, 72);
 
+/// Size 0x38.
+typedef struct fldBGObjTBoxOpenTaskWork_tag
+{
+    u8 unk0[32]; ///< 0x0
+    appResrcUnit *pResrcUnit0; ///< 0x20
+    u8 unk28[8]; ///< 0x28
+    appResrcUnit *pResrcUnit1; ///< 0x30
+} fldBGObjTBoxOpenTaskWork;
+SIZE_ASSERT(fldBGObjTBoxOpenTaskWork, 56);
+OFFSET_ASSERT(fldBGObjTBoxOpenTaskWork, unk0, 0);
+OFFSET_ASSERT(fldBGObjTBoxOpenTaskWork, pResrcUnit0, 32);
+OFFSET_ASSERT(fldBGObjTBoxOpenTaskWork, unk28, 40);
+OFFSET_ASSERT(fldBGObjTBoxOpenTaskWork, pResrcUnit1, 48);
+
 /// Size 0xC10.
 typedef struct fldBGObjTBoxOpenWork_tag
 {
@@ -446,6 +460,16 @@ SIZE_ASSERT(fldBGObjTBoxWork, 500);
 OFFSET_ASSERT(fldBGObjTBoxWork, unk0, 0);
 OFFSET_ASSERT(fldBGObjTBoxWork, dngX, 496);
 OFFSET_ASSERT(fldBGObjTBoxWork, dngY, 498);
+
+/// Size 0x10.
+typedef struct fldBGObjTaskState_tag
+{
+    u8 unk0[8]; ///< 0x0
+    appResrcUnit *pResrc; ///< 0x8
+} fldBGObjTaskState;
+SIZE_ASSERT(fldBGObjTaskState, 16);
+OFFSET_ASSERT(fldBGObjTaskState, unk0, 0);
+OFFSET_ASSERT(fldBGObjTaskState, pResrc, 8);
 
 /// Size 0xC0.
 struct fldBGObj_A6F310_ret_t

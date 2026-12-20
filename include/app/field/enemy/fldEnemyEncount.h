@@ -727,7 +727,7 @@ OFFSET_ASSERT(fldEnemyEncountFinishWork, state, 522);
 typedef struct fldEnemyEncountKillParam_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pResrc; ///< 0x48
+    appResrcUnit *pResrc; ///< 0x48
 } fldEnemyEncountKillParam;
 SIZE_ASSERT(fldEnemyEncountKillParam, 80);
 OFFSET_ASSERT(fldEnemyEncountKillParam, unk0, 0);
@@ -923,11 +923,47 @@ OFFSET_ASSERT(fldEnemyEncountStartEffectWork, count, 532);
 OFFSET_ASSERT(fldEnemyEncountStartEffectWork, unk218, 536);
 OFFSET_ASSERT(fldEnemyEncountStartEffectWork, yawStep, 544);
 
+/// Size 0x2E0.
+typedef struct fldEnemyEncountStartWork_tag
+{
+    u8 unk0[88]; ///< 0x0
+    s64 started; ///< 0x58
+    u8 unk60[8]; ///< 0x60
+    gfdTask *hParent; ///< 0x68
+    u8 unk70[400]; ///< 0x70
+    fldUnit_t *pUnit; ///< 0x200
+    s16 flags; ///< 0x208
+    s16 state; ///< 0x20A
+    u8 unk20c[2]; ///< 0x20C
+    s16 rank; ///< 0x20E
+    s32 emyId; ///< 0x210
+    u8 unk214[180]; ///< 0x214
+    s64 pEvt; ///< 0x2C8
+    s64 pPrevStart; ///< 0x2D0
+    s64 pNextStart; ///< 0x2D8
+} fldEnemyEncountStartWork;
+SIZE_ASSERT(fldEnemyEncountStartWork, 736);
+OFFSET_ASSERT(fldEnemyEncountStartWork, unk0, 0);
+OFFSET_ASSERT(fldEnemyEncountStartWork, started, 88);
+OFFSET_ASSERT(fldEnemyEncountStartWork, unk60, 96);
+OFFSET_ASSERT(fldEnemyEncountStartWork, hParent, 104);
+OFFSET_ASSERT(fldEnemyEncountStartWork, unk70, 112);
+OFFSET_ASSERT(fldEnemyEncountStartWork, pUnit, 512);
+OFFSET_ASSERT(fldEnemyEncountStartWork, flags, 520);
+OFFSET_ASSERT(fldEnemyEncountStartWork, state, 522);
+OFFSET_ASSERT(fldEnemyEncountStartWork, unk20c, 524);
+OFFSET_ASSERT(fldEnemyEncountStartWork, rank, 526);
+OFFSET_ASSERT(fldEnemyEncountStartWork, emyId, 528);
+OFFSET_ASSERT(fldEnemyEncountStartWork, unk214, 532);
+OFFSET_ASSERT(fldEnemyEncountStartWork, pEvt, 712);
+OFFSET_ASSERT(fldEnemyEncountStartWork, pPrevStart, 720);
+OFFSET_ASSERT(fldEnemyEncountStartWork, pNextStart, 728);
+
 /// Size 0x50.
 typedef struct fldEnemyEncountStateParam_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pCameraTask; ///< 0x48
+    gfdTask *pCameraTask; ///< 0x48
 } fldEnemyEncountStateParam;
 SIZE_ASSERT(fldEnemyEncountStateParam, 80);
 OFFSET_ASSERT(fldEnemyEncountStateParam, unk0, 0);
@@ -1121,7 +1157,7 @@ OFFSET_ASSERT(fldEnemyLMapChange, unk10a0, 4256);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldEnemyEncountStartSingle(gfdTask *a1, fldEnemyEntry *entry, bool a3);
+gfdTask *fldEnemyEncountStartSingle(gfdTask *pParent, fldEnemyEntry *pEntry, bool script);
 gfdTask *fldEmyEncountStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo, char script);
 gfdTask *fldEmyEncountCommandStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo);
 s64 fldEmyEncountCommandUpdate(gfdTask *id, f32 deltaTime);
@@ -1151,12 +1187,12 @@ void killSplashUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
 void killOutUpdate(fldEmyEncWork_t *pWork, long double deltaTime);
 void killSyncUpdate(fldEmyEncWork_t *pWork, f32 deltaTime);
 gfdTask *fldEnemyEncountCreatePanel(fldEnemyEncountSearch *a0);
-s64 fldEnemyEncountWaitUpdate(fldEnemyEncountWait *a0);
+char fldEnemyEncountWaitUpdate(fldEnemyEncountWait *pWait);
 gfdTask *fldEnemyEncountStartBattleCamera(fldEnemyEncountBattleUnit *a0);
 void fldEnemyEncountBattleSyncUpdate(fldEnemyEncountBattleSync *a0, f32 a1);
 void fldEnemyEncountStartBattleEffect(fldEnemyEncountStartEffectWork *a0);
 void fldEnemyEncountWarnUpdate(fldEnemyEncountWarn *a0, f32 a1);
-s64 fldEnemyEncountReset(fldEnemyEncountCtrl *a0);
+fldEnemyEncountCtrl *fldEnemyEncountReset(fldEnemyEncountCtrl *pCtrl);
 s64 fldEnemyEncountRadialBlurUpdate(fldEnemyEncountBlur *a0, f32 a1);
 void fldEnemyEncountUpdateBattleStart(fldEnemyEncountBlur *a0, f32 a1);
 s64 fldEnemyEncountBattleInitUpdate(fldEnemyEncountBattleInit *a0);

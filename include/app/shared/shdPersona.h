@@ -6991,6 +6991,72 @@ typedef struct shdPersonaListMenuParent_tag
 SIZE_ASSERT(shdPersonaListMenuParent, 8);
 OFFSET_ASSERT(shdPersonaListMenuParent, pVtbl, 0);
 
+/// Size 0xA0.
+typedef struct shdPersonaLvUpTaskWork_tag
+{
+    u8 unk0[18]; ///< 0x0
+    s16 personaId; ///< 0x12
+    u8 unk14[12]; ///< 0x14
+    s32 seqState; ///< 0x20
+    s16 state; ///< 0x24
+    u8 unk26[10]; ///< 0x26
+    s64 menuId; ///< 0x30
+    s64 cursorId; ///< 0x38
+    s64 posId; ///< 0x40
+    s64 rankId; ///< 0x48
+    s32 hp; ///< 0x50
+    s32 sp; ///< 0x54
+    s32 str; ///< 0x58
+    s32 mag; ///< 0x5C
+    s32 end; ///< 0x60
+    s32 agi; ///< 0x64
+    s32 luk; ///< 0x68
+    s32 hpMax; ///< 0x6C
+    s32 spMax; ///< 0x70
+    s32 strGain; ///< 0x74
+    s32 magGain; ///< 0x78
+    s32 endGain; ///< 0x7C
+    s32 agiGain; ///< 0x80
+    s32 lukGain; ///< 0x84
+    s32 lvExp; ///< 0x88
+    s32 lvBase; ///< 0x8C
+    s32 rank; ///< 0x90
+    s32 bonus; ///< 0x94
+    s32 bonusFlag; ///< 0x98
+    s32 bonusMax; ///< 0x9C
+} shdPersonaLvUpTaskWork;
+SIZE_ASSERT(shdPersonaLvUpTaskWork, 160);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, unk0, 0);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, personaId, 18);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, unk14, 20);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, seqState, 32);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, state, 36);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, unk26, 38);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, menuId, 48);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, cursorId, 56);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, posId, 64);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, rankId, 72);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, hp, 80);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, sp, 84);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, str, 88);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, mag, 92);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, end, 96);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, agi, 100);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, luk, 104);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, hpMax, 108);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, spMax, 112);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, strGain, 116);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, magGain, 120);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, endGain, 124);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, agiGain, 128);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, lukGain, 132);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, lvExp, 136);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, lvBase, 140);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, rank, 144);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, bonus, 148);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, bonusFlag, 152);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, bonusMax, 156);
+
 /// Size 0x3E68.
 typedef struct shdPersonaModelAnimTable_tag
 {
@@ -11602,7 +11668,7 @@ void shdPersonaRecordLevelAndMaxParams(datPersonaWork *a0);
 s64 shdPersonaStatusGetZero(void);
 s64 shdPersonaGetGameData(void);
 u32 *shdPersonaDispCtlHandleRelease(shdPersonaDispControlHandle *a0);
-s64 shdPersonaDispCtlHandleDestroy(shdPersonaDispControlHandle *a0);
+void shdPersonaDispCtlHandleDestroy(shdPersonaDispControlHandle *pHandle);
 void shdParticleInit(u32 *a0);
 void shdPersonaDispInitParticle(shdPersonaDispParticle *a0);
 bool shdPersonaStatusTaskUpdateAnim(shdPersonaStatusTaskWork *a0);

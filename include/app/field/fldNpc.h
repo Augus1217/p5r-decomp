@@ -1011,6 +1011,42 @@ SIZE_ASSERT(fldNpcSpeedTask, 80);
 OFFSET_ASSERT(fldNpcSpeedTask, unk0, 0);
 OFFSET_ASSERT(fldNpcSpeedTask, pWork, 72);
 
+/// Size 0x2B0.
+typedef struct fldNpcTask_tag
+{
+    u8 unk0[16]; ///< 0x0
+    u8 scriptPause; ///< 0x10
+    u8 unk11[575]; ///< 0x11
+    s64 pItemsA; ///< 0x250
+    s64 pItemsB; ///< 0x258
+    s64 pItemsC; ///< 0x260
+    s64 pItemsD; ///< 0x268
+    s64 pItemsE; ///< 0x270
+    s64 pItemsF; ///< 0x278
+    s64 pItemsG; ///< 0x280
+    s64 pItemsH; ///< 0x288
+    s64 pItemsI; ///< 0x290
+    s64 pItemsJ; ///< 0x298
+    s64 pItemsK; ///< 0x2A0
+    s64 pSndPlayer; ///< 0x2A8
+} fldNpcTask;
+SIZE_ASSERT(fldNpcTask, 688);
+OFFSET_ASSERT(fldNpcTask, unk0, 0);
+OFFSET_ASSERT(fldNpcTask, scriptPause, 16);
+OFFSET_ASSERT(fldNpcTask, unk11, 17);
+OFFSET_ASSERT(fldNpcTask, pItemsA, 592);
+OFFSET_ASSERT(fldNpcTask, pItemsB, 600);
+OFFSET_ASSERT(fldNpcTask, pItemsC, 608);
+OFFSET_ASSERT(fldNpcTask, pItemsD, 616);
+OFFSET_ASSERT(fldNpcTask, pItemsE, 624);
+OFFSET_ASSERT(fldNpcTask, pItemsF, 632);
+OFFSET_ASSERT(fldNpcTask, pItemsG, 640);
+OFFSET_ASSERT(fldNpcTask, pItemsH, 648);
+OFFSET_ASSERT(fldNpcTask, pItemsI, 656);
+OFFSET_ASSERT(fldNpcTask, pItemsJ, 664);
+OFFSET_ASSERT(fldNpcTask, pItemsK, 672);
+OFFSET_ASSERT(fldNpcTask, pSndPlayer, 680);
+
 /// Size 0xC.
 typedef struct fldNpcTestPos_tag
 {
@@ -1241,7 +1277,7 @@ typedef struct fldNpc_tag
     s16 index; ///< 0x28
     s16 reserve; ///< 0x2A
     u8 unk2c[4]; ///< 0x2C
-    fldNpc_tag_30_t *pPath; ///< 0x30
+    fldCurve_t *pPath; ///< 0x30
     s64 pCtx; ///< 0x38
 } fldNpc_t;
 SIZE_ASSERT(fldNpc_t, 64);
@@ -1256,16 +1292,6 @@ OFFSET_ASSERT(fldNpc_t, reserve, 42);
 OFFSET_ASSERT(fldNpc_t, unk2c, 44);
 OFFSET_ASSERT(fldNpc_t, pPath, 48);
 OFFSET_ASSERT(fldNpc_t, pCtx, 56);
-
-/// Size 0xE.
-struct fldNpc_tag_30_t
-{
-    u8 unk0[12]; ///< 0x0
-    s16 pathId; ///< 0xC
-};
-SIZE_ASSERT(fldNpc_tag_30_t, 14);
-OFFSET_ASSERT(fldNpc_tag_30_t, unk0, 0);
-OFFSET_ASSERT(fldNpc_tag_30_t, pathId, 12);
 
 /// Size 0x40.
 typedef struct fldTransform_tag
@@ -1333,7 +1359,7 @@ OFFSET_ASSERT(sub_AEDFB0_ret_t_30_t, pFlagParam, 16);
 extern "C" {
 #endif
 sub_AEDFB0_ret_t *fldNpcListFindById(fldNpcList_t *a0, s64 a1);
-s64 fldPtrArrayGet(s64 a1, s64 a2);
+void *fldPtrArrayGet(void *pArray, u32 index);
 void fldCurveApplyTransform(u32 *a0, fldTransform *a1);
 fldNpc_t *fldNpcAllocate(s32 num);
 void fldNpcFree(fldNpc_t *pNpc);
@@ -1376,15 +1402,15 @@ s32 fldNpcCheckGroupBit(gfdTask *result, u32 a1);
 appResrcUnit *fldNpcCtrlGetResrcFromFbnID(gfdTask *id, s32 fbnIndex);
 s64 fldNpcFbnIdToNpcId(gfdTask *result, s32 a1);
 s64 fldNpcSearchByModelId(fldNpcListSearch_t *a0, s32 a1);
-u64 *fldNpcSetLookAtFlag(gfdTask *a1, s64 a2, bool a3);
+void fldNpcSetLookAtFlag(gfdTask *pTask, s64 id, bool flag);
 fldNpc_AF6BA0_ret_t *fldNpcFindEntry(gfdTask *a0, u64 a1);
-s64 fldNpcSetLookAtDisable(gfdTask *result, u32 a1, bool a3);
+void fldNpcSetLookAtDisable(gfdTask *pTask, u32 id, bool disable);
 s64 fldNpcLookAtReset(gfdTask *result, s32 a1);
-s64 fldNpcSetTalkIconForceDisp(gfdTask *result, u32 a1, bool a3);
+void fldNpcSetTalkIconForceDisp(gfdTask *pTask, u32 id, bool enable);
 s64 fldNpcSetTalkIconUndisp(gfdTask *result, u32 a1, char a3);
-s64 fldNpcSetTalkDisable(gfdTask *result, u32 a1, bool a3);
+void fldNpcSetTalkDisable(gfdTask *pTask, u32 id, bool disable);
 s64 fldNpcSetShadowCast(gfdTask *a1, s64 a2, char a3);
-u64 *fldNpcSetGreetingDisable(gfdTask *a1, s64 a2, bool a3);
+void fldNpcSetGreetingDisable(gfdTask *pTask, s64 id, bool disable);
 u64 *fldNpcSetNearPauseDisable(gfdTask *a1, s64 a2, char a3);
 s64 fldNpcTestCollision(fldNpcCollisQuery *a0, f32 *a1, f32 *a2, u32 *a3);
 fldNpcPack_t *fldNpcCtrlCheckScript(gfdTask *id, _VmathVector3 *pPos, _VmathVector3 *pVec);
@@ -1397,7 +1423,7 @@ void fldNpcCtrlStartScriptPause(gfdTask *id, char pause);
 s64 fldNpcStartRotate(gfdTask *result, s32 a1, u32 a3, f32 a4);
 s64 fldNpcRotateReset(gfdTask *result, s32 a1, f32 a3);
 s32 fldNpcRotateSync(gfdTask *a1, s32 a2);
-s64 fldNpcSetRotateRatio(f32 a0, gfdTask *a1);
+void fldNpcSetRotateRatio(f32 ratio, gfdTask *pTask, s64 id);
 s64 fldNpcTurnAtTarget(gfdTask *result, s32 a1, u32 a3);
 s64 fldNpcFollowCurve(gfdTask *result, s32 a1);
 s64 fldNpcResetPosition(gfdTask *result, s64 a1);

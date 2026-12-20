@@ -97,10 +97,10 @@ typedef struct cmpChatListRefs_tag
     s64 pRefA; ///< 0x38
     u8 isDirty; ///< 0x40
     u8 unk41[7]; ///< 0x41
-    s64 pRefB; ///< 0x48
-    s64 pCounter; ///< 0x50
-    s64 pRefC; ///< 0x58
-    s64 pRefD; ///< 0x60
+    utlRefCounted2 *pRefB; ///< 0x48
+    utlRefCounted2 *pCounter; ///< 0x50
+    utlRefCounted2 *pRefC; ///< 0x58
+    utlRefCounted2 *pRefD; ///< 0x60
 } cmpChatListRefs;
 SIZE_ASSERT(cmpChatListRefs, 104);
 OFFSET_ASSERT(cmpChatListRefs, unk0, 0);
@@ -316,31 +316,17 @@ OFFSET_ASSERT(itfChatPanelAnim, angleOffset, 80);
 OFFSET_ASSERT(itfChatPanelAnim, angleFrom, 84);
 OFFSET_ASSERT(itfChatPanelAnim, angleTo, 88);
 
-/// Size 0x10.
-typedef struct itfEventFlags_tag
+/// Size 0x21B0.
+typedef struct itfChatWork_tag
 {
-    u8 flags[1]; ///< 0x0
-    u8 month; ///< 0x1
-    u8 day; ///< 0x2
-    u8 calTime; ///< 0x3
-    s32 nibbles; ///< 0x4
-    s16 tableId; ///< 0x8
-    s16 order; ///< 0xA
-    s8 chatState; ///< 0xC
-    u8 unkd[1]; ///< 0xD
-    s16 entryNum; ///< 0xE
-} itfEventFlags;
-SIZE_ASSERT(itfEventFlags, 16);
-OFFSET_ASSERT(itfEventFlags, flags, 0);
-OFFSET_ASSERT(itfEventFlags, month, 1);
-OFFSET_ASSERT(itfEventFlags, day, 2);
-OFFSET_ASSERT(itfEventFlags, calTime, 3);
-OFFSET_ASSERT(itfEventFlags, nibbles, 4);
-OFFSET_ASSERT(itfEventFlags, tableId, 8);
-OFFSET_ASSERT(itfEventFlags, order, 10);
-OFFSET_ASSERT(itfEventFlags, chatState, 12);
-OFFSET_ASSERT(itfEventFlags, unkd, 13);
-OFFSET_ASSERT(itfEventFlags, entryNum, 14);
+    u16 flags; ///< 0x0
+    u8 unk2[8614]; ///< 0x2
+    gfdTexture *pCaptureTexture; ///< 0x21A8
+} itfChatWork;
+SIZE_ASSERT(itfChatWork, 8624);
+OFFSET_ASSERT(itfChatWork, flags, 0);
+OFFSET_ASSERT(itfChatWork, unk2, 2);
+OFFSET_ASSERT(itfChatWork, pCaptureTexture, 8616);
 
 #ifdef __cplusplus
 extern "C" {
@@ -353,9 +339,9 @@ void cmpChatListMouseInit(cmpChatListMenu *a0);
 s64 cmpChatListSetFrameRect(cmpProcCloseMenu *a0, s64 a1, s64 a2);
 s64 cmpChatListSetItemRects(cmpProcCloseMenu *a0, s64 a1, s64 a2);
 u32 *fldProcCloseMenuInit(cmpProcCloseMenu *a0);
-u32 *cmpChatListReleaseRefs(cmpChatListRefs *a0);
+void cmpChatListReleaseRefs(cmpChatListRefs *pRefs);
 s64 itfChatGetEntryIndexOrAdd(s64 a1);
-s32 itfChatIsPastDeadline(s64 a1, s64 a2);
+s32 itfChatIsPastDeadline(s32 chatId, s32 entryIndex);
 void itfChatListDraw(s64 a0, itfChatListWork *a1);
 void itfChatListDrawBack(itfChatListWork *a0, f32 a1, f32 a2, f32 a3);
 void itfChatListDrawQuad(itfChatListWork *a0, u32 a1, u8 a2, f32 a3, f32 a4, f32 a5);
@@ -368,7 +354,7 @@ s32 itfChatSkipCheck(void);
 s32 itfChatIsListOpen(void);
 void itfChatCaptureFrame(void);
 s64 itfChatCheckDayEvents(void);
-itfEventFlags *itfChatGetFlag(void);
+bool itfChatGetFlag(void);
 void itfChatClearExpiredFlags(void);
 s64 itfChatEventTaskUpdate(gfdTask *a1);
 s64 fclTaskWorkFree(gfdTask *a0);

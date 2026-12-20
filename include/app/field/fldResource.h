@@ -68,6 +68,18 @@ SIZE_ASSERT(fldResourceCtx, 80);
 OFFSET_ASSERT(fldResourceCtx, unk0, 0);
 OFFSET_ASSERT(fldResourceCtx, pState, 72);
 
+/// Size 0x10.
+typedef struct fldResourceEplBank_tag
+{
+    gfdEPL *pEpl; ///< 0x0
+    u32 bankNo; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fldResourceEplBank;
+SIZE_ASSERT(fldResourceEplBank, 16);
+OFFSET_ASSERT(fldResourceEplBank, pEpl, 0);
+OFFSET_ASSERT(fldResourceEplBank, bankNo, 8);
+OFFSET_ASSERT(fldResourceEplBank, unkc, 12);
+
 /// Size 0x127D8.
 typedef struct fldResourceLoadWork_tag
 {
@@ -220,18 +232,22 @@ typedef struct fldResourceLoadWork_tag
     s64 pPakTail; ///< 0x6D8
     s64 pHitTable; ///< 0x6E0
     s64 pTaskCore; ///< 0x6E8
-    u8 unk6f0[136]; ///< 0x6F0
+    fldResourceEplBank eplBanks[4]; ///< 0x6F0
+    u8 unk730[72]; ///< 0x730
     s64 pItemArray; ///< 0x778
     s16 hintNo; ///< 0x780
     u8 unk782[6]; ///< 0x782
     u8 entryTable[400]; ///< 0x788
     s64 cullIdx; ///< 0x918
     s64 cullSlot; ///< 0x920
-    u8 unk928[12]; ///< 0x928
+    u8 unk928[10]; ///< 0x928
+    u8 syncFlags; ///< 0x932
+    u8 unk933[1]; ///< 0x933
     u8 loadFlags; ///< 0x934
     u8 unk935[3]; ///< 0x935
     u8 npcFlags; ///< 0x938
-    u8 unk939[431]; ///< 0x939
+    u8 unk939[391]; ///< 0x939
+    s64 slots[5]; ///< 0xAC0
     s64 pPakRoot; ///< 0xAE8
     s64 pLocalTable; ///< 0xAF0
     s64 pPakPrev; ///< 0xAF8
@@ -418,7 +434,8 @@ OFFSET_ASSERT(fldResourceLoadWork, pPakAux, 1744);
 OFFSET_ASSERT(fldResourceLoadWork, pPakTail, 1752);
 OFFSET_ASSERT(fldResourceLoadWork, pHitTable, 1760);
 OFFSET_ASSERT(fldResourceLoadWork, pTaskCore, 1768);
-OFFSET_ASSERT(fldResourceLoadWork, unk6f0, 1776);
+OFFSET_ASSERT(fldResourceLoadWork, eplBanks, 1776);
+OFFSET_ASSERT(fldResourceLoadWork, unk730, 1840);
 OFFSET_ASSERT(fldResourceLoadWork, pItemArray, 1912);
 OFFSET_ASSERT(fldResourceLoadWork, hintNo, 1920);
 OFFSET_ASSERT(fldResourceLoadWork, unk782, 1922);
@@ -426,10 +443,13 @@ OFFSET_ASSERT(fldResourceLoadWork, entryTable, 1928);
 OFFSET_ASSERT(fldResourceLoadWork, cullIdx, 2328);
 OFFSET_ASSERT(fldResourceLoadWork, cullSlot, 2336);
 OFFSET_ASSERT(fldResourceLoadWork, unk928, 2344);
+OFFSET_ASSERT(fldResourceLoadWork, syncFlags, 2354);
+OFFSET_ASSERT(fldResourceLoadWork, unk933, 2355);
 OFFSET_ASSERT(fldResourceLoadWork, loadFlags, 2356);
 OFFSET_ASSERT(fldResourceLoadWork, unk935, 2357);
 OFFSET_ASSERT(fldResourceLoadWork, npcFlags, 2360);
 OFFSET_ASSERT(fldResourceLoadWork, unk939, 2361);
+OFFSET_ASSERT(fldResourceLoadWork, slots, 2752);
 OFFSET_ASSERT(fldResourceLoadWork, pPakRoot, 2792);
 OFFSET_ASSERT(fldResourceLoadWork, pLocalTable, 2800);
 OFFSET_ASSERT(fldResourceLoadWork, pPakPrev, 2808);
@@ -530,7 +550,7 @@ s64 fldResourceLoadUpdate(fldResourceLoadWork *a0);
 s64 fldResourceSyncRelease(gfdTask *a0, u64 a1);
 s64 fldResourceRelease(gfdTask *a0, s64 a1);
 void bfldResrcUpdate(fldResourceUpdateArg *a0);
-s32 fldResourceCheckWorkFlag(gfdTask *a0, u64 a1);
+bool fldResourceCheckWorkFlag(gfdTask *pTask, u64 mask);
 s64 fldResourceUpdateFlags(gfdTask *result);
 void fldResourceNoop(void);
 appResrcUnit *fldResourceReqFCResrc(fldFCID_t *a0);
@@ -577,7 +597,7 @@ s64 fldResourceHoldUnit(appResrcUnit *pUnit);
 s64 fldResourceCheckEnd(gfdTask *a0);
 u64 *fldResourceCheckKfEvent(appResrcUnit *a0, u16 a1, s16 a2, u16 *a3, u16 *a4);
 s32 fldResourceMatchTableEntry(gfdTask *a0, u64 a1, u64 a2, u64 a3);
-s64 fldResourceReleaseUnheldExtra(void);
+gfdItemArray *fldResourceReleaseUnheldExtra(void);
 s64 fldResourceEncountUpdate(gfdTask *a0);
 s64 fldResourceGetSlot(gfdTask *a1, u32 a2);
 s64 fldResourceGetSlotEx(gfdTask *result, u32 a1, s64 a3);
@@ -592,7 +612,7 @@ s32 fldResourceCheckAlwaysReady(void);
 s32 fldResourceCheckAlwaysDone(void);
 s64 fldResourceTaskUpdate(gfdTask *id, f32 deltaTime);
 s64 fldResourceRequestUnit(s64 a1, s64 a2, s64 a3);
-s64 fldResourceByteSwapHeader(void *a1);
+u16 *fldResourceByteSwapHeader(u16 *pHeader);
 s64 fldResourceSwapHeader(void *a1);
 s64 fldResourceNoop_0(void);
 s64 scrBankReleaseUpdate(gfdTask *id, f32 deltaTime);

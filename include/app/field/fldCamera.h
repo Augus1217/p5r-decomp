@@ -805,16 +805,30 @@ typedef struct fldCameraMainWork_tag
     gfdTask_tag_48_t_58_t *pTarget; ///< 0x58
     u8 unk60[16]; ///< 0x60
     fldCameraVec2 vec2; ///< 0x70
-    u8 unk80[148]; ///< 0x80
+    u8 unk80[136]; ///< 0x80
+    f32 noopValue; ///< 0x108
+    u8 unk10c[4]; ///< 0x10C
+    f32 noopCallbackValue; ///< 0x110
     f32 distance; ///< 0x114
-    u8 unk118[112]; ///< 0x118
+    u8 unk118[108]; ///< 0x118
+    f32 offsetY; ///< 0x184
     f32 offsetZ; ///< 0x188
     f32 blend; ///< 0x18C
     u8 unk190[4]; ///< 0x190
     f32 ratio; ///< 0x194
-    u8 unk198[364]; ///< 0x198
+    u8 unk198[208]; ///< 0x198
+    s32 lockId; ///< 0x268
+    s32 inputLockCount; ///< 0x26C
+    u8 unk270[144]; ///< 0x270
+    f32 nowPitch; ///< 0x300
     f32 nowYaw; ///< 0x304
-    u8 unk308[696]; ///< 0x308
+    f32 fovy; ///< 0x308
+    u8 unk30c[332]; ///< 0x30C
+    f32 fixedValue; ///< 0x458
+    u8 unk45c[116]; ///< 0x45C
+    f32 shakeSpeed; ///< 0x4D0
+    f32 shakeScale; ///< 0x4D4
+    u8 unk4d8[232]; ///< 0x4D8
 } fldCameraMainWork;
 SIZE_ASSERT(fldCameraMainWork, 1472);
 OFFSET_ASSERT(fldCameraMainWork, unk0, 0);
@@ -822,35 +836,29 @@ OFFSET_ASSERT(fldCameraMainWork, pTarget, 88);
 OFFSET_ASSERT(fldCameraMainWork, unk60, 96);
 OFFSET_ASSERT(fldCameraMainWork, vec2, 112);
 OFFSET_ASSERT(fldCameraMainWork, unk80, 128);
+OFFSET_ASSERT(fldCameraMainWork, noopValue, 264);
+OFFSET_ASSERT(fldCameraMainWork, unk10c, 268);
+OFFSET_ASSERT(fldCameraMainWork, noopCallbackValue, 272);
 OFFSET_ASSERT(fldCameraMainWork, distance, 276);
 OFFSET_ASSERT(fldCameraMainWork, unk118, 280);
+OFFSET_ASSERT(fldCameraMainWork, offsetY, 388);
 OFFSET_ASSERT(fldCameraMainWork, offsetZ, 392);
 OFFSET_ASSERT(fldCameraMainWork, blend, 396);
 OFFSET_ASSERT(fldCameraMainWork, unk190, 400);
 OFFSET_ASSERT(fldCameraMainWork, ratio, 404);
 OFFSET_ASSERT(fldCameraMainWork, unk198, 408);
+OFFSET_ASSERT(fldCameraMainWork, lockId, 616);
+OFFSET_ASSERT(fldCameraMainWork, inputLockCount, 620);
+OFFSET_ASSERT(fldCameraMainWork, unk270, 624);
+OFFSET_ASSERT(fldCameraMainWork, nowPitch, 768);
 OFFSET_ASSERT(fldCameraMainWork, nowYaw, 772);
-OFFSET_ASSERT(fldCameraMainWork, unk308, 776);
-
-/// Size 0x50.
-typedef struct fldCameraNoopTask_tag
-{
-    u8 unk0[72]; ///< 0x0
-    s64 unk48; ///< 0x48
-} fldCameraNoopTask;
-SIZE_ASSERT(fldCameraNoopTask, 80);
-OFFSET_ASSERT(fldCameraNoopTask, unk0, 0);
-OFFSET_ASSERT(fldCameraNoopTask, unk48, 72);
-
-/// Size 0x50.
-typedef struct fldCameraNoopWork_tag
-{
-    u8 unk0[72]; ///< 0x0
-    s64 unk48; ///< 0x48
-} fldCameraNoopWork;
-SIZE_ASSERT(fldCameraNoopWork, 80);
-OFFSET_ASSERT(fldCameraNoopWork, unk0, 0);
-OFFSET_ASSERT(fldCameraNoopWork, unk48, 72);
+OFFSET_ASSERT(fldCameraMainWork, fovy, 776);
+OFFSET_ASSERT(fldCameraMainWork, unk30c, 780);
+OFFSET_ASSERT(fldCameraMainWork, fixedValue, 1112);
+OFFSET_ASSERT(fldCameraMainWork, unk45c, 1116);
+OFFSET_ASSERT(fldCameraMainWork, shakeSpeed, 1232);
+OFFSET_ASSERT(fldCameraMainWork, shakeScale, 1236);
+OFFSET_ASSERT(fldCameraMainWork, unk4d8, 1240);
 
 /// Size 0x10.
 typedef struct fldCameraOrbitParam_tag
@@ -1721,8 +1729,8 @@ void fldCameraSetRealTime(gfdTask *id, char flag);
 void fldCameraSetBehindLockState(gfdTask *id, char flag);
 gfdTask *fldCameraSetScale_0(gfdTask *result, f32 a1);
 f32 fldCameraGetDistance(gfdTask *a1);
-void fldCameraNoop(fldCameraNoopTask *a0);
-void fldCameraNoopCallback(fldCameraNoopWork *a0);
+f32 fldCameraNoop(gfdTask *pTask);
+f32 fldCameraNoopCallback(gfdTask *pTask);
 void fldCameraSetDoorRange(fldCameraDoorRangeTarget *a0, f32 a1);
 void fldCameraSetDoorOffset(fldCameraDoorParam *a0, f32 a1);
 s64 fldCameraSetLerpTime(gfdTask *result, f32 a1);
@@ -1837,7 +1845,7 @@ void fldCameraFollowControl(fldCameraFollowWork *a0, long double a1);
 void fldCameraCalcBuf(gfdTask *id, s32 mode, s32 preset, fldCameraBuf_t *pBuf);
 gfdTask *fldCameraInterpStart(gfdTask *parent, fldCameraInterpStartArg *a1);
 s64 fldCameraInterpUpdate(gfdTask *id, f32 deltaTime);
-s64 fldCameraInterpShutdown(gfdTask *a0);
+void fldCameraInterpShutdown(gfdTask *pTask);
 void fldCameraMakeInterpSParam(fldCameraInterpParam_t *pParam);
 void fldCameraPointControl(fldCameraPointWork *a0, f32 *a1, long double a2);
 void pointCtrlUpdate(pointCtrl_t *pPntCtrl, _VmathVector3 *pPos, _VmathVector3 *pTgt, f32 interpRate, f32 interpTgtRate);

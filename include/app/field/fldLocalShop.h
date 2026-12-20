@@ -27,6 +27,20 @@ OFFSET_ASSERT(fldAtdngShopTaskWork, unk8, 8);
 OFFSET_ASSERT(fldAtdngShopTaskWork, flags, 40);
 OFFSET_ASSERT(fldAtdngShopTaskWork, unk2c, 44);
 
+/// Size 0x1B0.
+typedef struct fldDialyWork_tag
+{
+    u8 unk0[184]; ///< 0x0
+    u64 taskId; ///< 0xB8
+    u8 unkc0[232]; ///< 0xC0
+    gfdTask *pTask; ///< 0x1A8
+} fldDialyWork;
+SIZE_ASSERT(fldDialyWork, 432);
+OFFSET_ASSERT(fldDialyWork, unk0, 0);
+OFFSET_ASSERT(fldDialyWork, taskId, 184);
+OFFSET_ASSERT(fldDialyWork, unkc0, 192);
+OFFSET_ASSERT(fldDialyWork, pTask, 424);
+
 /// Size 0x48.
 typedef struct fldMementosShopEventWork_tag
 {
@@ -123,6 +137,18 @@ SIZE_ASSERT(fldSummonCloneTask, 80);
 OFFSET_ASSERT(fldSummonCloneTask, unk0, 0);
 OFFSET_ASSERT(fldSummonCloneTask, pWork, 72);
 
+/// Size 0x10.
+typedef struct fldSysMsgState_tag
+{
+    u8 unk0[10]; ///< 0x0
+    u16 flags; ///< 0xA
+    s32 taskId; ///< 0xC
+} fldSysMsgState;
+SIZE_ASSERT(fldSysMsgState, 16);
+OFFSET_ASSERT(fldSysMsgState, unk0, 0);
+OFFSET_ASSERT(fldSysMsgState, flags, 10);
+OFFSET_ASSERT(fldSysMsgState, taskId, 12);
+
 /// Size 0xC.
 struct sub_CA1AC0_ret_t
 {
@@ -150,11 +176,11 @@ s32 fldSaveSeqIsReady(void);
 s32 fldSaveSeqGetFlag(void);
 s64 fldSysMsgStart(s64 a1, char a2, s32 a3, char a4);
 s64 fldSysMsgUpdate(gfdTask *a1);
-s64 fldTaskFreeWork_1(gfdTask *a0);
+void fldTaskFreeWork_1(gfdTask *pTask);
 s32 fldSysMsgGetResult(void);
 gfdTask *fldStartRecoverEffect(void);
 s64 fldLoadTaskStep(gfdTask *a1);
-s64 fldTaskFreeNoRes(gfdTask *a0);
+void fldTaskFreeNoRes(gfdTask *pTask);
 bool fldLocalIsStateActive(gfdTask *a1);
 void fldRecoverFlagSet(fldRecoverOwner *a0);
 gfdTask *fldSupportEffectStart(void);
@@ -170,10 +196,10 @@ s32 fldLocalGetFlag0(gfdTask *a1);
 sub_CA1AC0_ret_t *fldLocalGetArg(gfdTask *a1);
 s64 fldLocalSetFlag1(gfdTask *result);
 gfdTask *fldAtdngShopEffStart(void);
-s64 fldMementosShopEventTaskUpdate(gfdTask *a1);
+s32 fldMementosShopEventTaskUpdate(gfdTask *pTask, f32 deltaTime);
 s64 fldResrcTaskFree(gfdTask *a0);
 s32 fldShopEffGetFlag(fldShopEffArgs *a0);
-s64 fldLocalSetFlag2(gfdTask *result);
+gfdTask *fldLocalSetFlag2(gfdTask *pTask);
 gfdTask *fldAtdngPitfallEnterStart(void);
 s64 fldLocalUpdateEplUnit(gfdTask *a1, long double a2);
 #ifdef __cplusplus

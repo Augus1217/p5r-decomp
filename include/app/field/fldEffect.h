@@ -20,14 +20,13 @@ typedef struct fldEPLUpdateWork_tag
 {
     u8 unk0[4]; ///< 0x0
     s16 state; ///< 0x4
-    u8 setupFlags; ///< 0x6
-    s8 flags; ///< 0x7
+    u16 flags; ///< 0x6
     s64 pMesh; ///< 0x8
-    s64 pEpl; ///< 0x10
+    gfdEPL *pEpl; ///< 0x10
     s64 pParent; ///< 0x18
     gfdNode *pRoot; ///< 0x20
     s64 pMeshNode; ///< 0x28
-    s64 pNode; ///< 0x30
+    gfdNode *pNode; ///< 0x30
     u8 unk38[8]; ///< 0x38
     f32 scaleX; ///< 0x40
     f32 scaleY; ///< 0x44
@@ -51,8 +50,7 @@ typedef struct fldEPLUpdateWork_tag
 SIZE_ASSERT(fldEPLUpdateWork, 184);
 OFFSET_ASSERT(fldEPLUpdateWork, unk0, 0);
 OFFSET_ASSERT(fldEPLUpdateWork, state, 4);
-OFFSET_ASSERT(fldEPLUpdateWork, setupFlags, 6);
-OFFSET_ASSERT(fldEPLUpdateWork, flags, 7);
+OFFSET_ASSERT(fldEPLUpdateWork, flags, 6);
 OFFSET_ASSERT(fldEPLUpdateWork, pMesh, 8);
 OFFSET_ASSERT(fldEPLUpdateWork, pEpl, 16);
 OFFSET_ASSERT(fldEPLUpdateWork, pParent, 24);
