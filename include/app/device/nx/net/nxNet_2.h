@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 /// Size 0x8.
 class ErrMsgLong
 {
@@ -19,9 +18,7 @@ public:
     virtual s64 GetEncodedSize();
 };
 SIZE_ASSERT(ErrMsgLong, 8);
-#endif
 
-#ifdef __cplusplus
 /// Size 0x8.
 class ErrMsgMedium
 {
@@ -37,9 +34,7 @@ public:
     virtual s64 GetEncodedSize();
 };
 SIZE_ASSERT(ErrMsgMedium, 8);
-#endif
 
-#ifdef __cplusplus
 /// Size 0x8.
 class ErrMsgShort
 {
@@ -55,7 +50,6 @@ public:
     virtual s64 GetEncodedSize();
 };
 SIZE_ASSERT(ErrMsgShort, 8);
-#endif
 
 /// Size 0x10D0.
 typedef struct appNetPeerList_tag
@@ -706,36 +700,28 @@ SIZE_ASSERT(nxNetStringChars, 8);
 OFFSET_ASSERT(nxNetStringChars, len, 0);
 OFFSET_ASSERT(nxNetStringChars, unk2, 2);
 
-#ifdef __cplusplus
 class piaStringLenA
 {
 public:
     // layout unknown: no IDB struct
     s64 GetEncodedSize();
 };
-#endif
 
-#ifdef __cplusplus
 class piaStringLenB
 {
 public:
     // layout unknown: no IDB struct
     s64 GetEncodedSize();
 };
-#endif
 
-#ifdef __cplusplus
 class piaStringLenC
 {
 public:
     // layout unknown: no IDB struct
     s64 GetEncodedSize();
 };
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 nxNetQueueStateInit(nxNetQueueState *a0);
 void *nxNetTextBufferClear(s64 a1);
 void nxNetEmptyFuncB(void);
@@ -775,6 +761,4 @@ bool netIsProtocolRegistered(appNetProtocolQuery *a0);
 extern u8 *(*nxNetStandardAllocatorTypeSlot)(u8 *) HIDDEN;
 extern s64(*nxNetSessionManagerTypeSlot)(u64 *) HIDDEN;
 extern s64(*nxNetSessionEventCallback)(s32, s64, s64) HIDDEN;
-#ifdef __cplusplus
 }
-#endif

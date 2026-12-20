@@ -883,7 +883,7 @@ segments:
       - {start: 0xCDD3C0, type: asmtu, name: app/pad/padManager}
       - {start: 0xCDD6D0, type: asmtu, name: app/script/scrScriptProcessAxis}
       - {start: 0xCDD940, type: asmtu, name: app/kernel/appInput, lang: cpp}
-      - {start: 0xCDEAD0, type: asmtu, name: app/field/panel/fldPanelStamp}
+      - {start: 0xCDEAD0, type: asmtu, name: app/field/panel/fldPanelStamp, lang: cpp}
       - {start: 0xCE15AC, type: asmtu, name: app/system/itfButton, lang: cpp}
       - {start: 0xCE1A30, type: asmtu, name: app/event/fldHeap}
       - {start: 0xCE3A40, type: asmtu, name: app/kernel/application}
@@ -1295,7 +1295,7 @@ segments:
       - {start: 0x1004220, type: asmtu, name: target/ps3/src/kernel/gfdFile}
       - {start: 0x1004490, type: asmtu, name: target/ps3/src/kernel/gfdSystem}
       - {start: 0x10048A0, type: asmtu, name: target/ps3/src/kernel/gfdThread}
-      - {start: 0x1004EF0, type: asmtu, name: lib/needle/needle_1004ef0}
+      - {start: 0x1004EF0, type: asmtu, name: lib/needle/needle_1004ef0, lang: cpp}
       - {start: 0x1006034, type: asmtu, name: lib/needle/needle/Text, lang: cpp}
       - {start: 0x100630C, type: asmtu, name: lib/needle/needle/XmlComment, lang: cpp}
       - {start: 0x1006574, type: asmtu, name: lib/needle/needle/XmlDecl, lang: cpp}
@@ -1373,7 +1373,7 @@ segments:
       - {start: 0x10692C0, type: asmtu, name: app/device/appDevice}
       - {start: 0x1069680, type: asmtu, name: app/device/nx/net/nxNet}
       - {start: 0x106973C, type: asmtu, name: app/device/nx/net/appNetDevice, lang: cpp}
-      - {start: 0x106B228, type: asmtu, name: app/device/nx/net/nxNet_2}
+      - {start: 0x106B228, type: asmtu, name: app/device/nx/net/nxNet_2, lang: cpp}
       - {start: 0x106D1C8, type: asmtu, name: app/device/nx/net/appNetPeerList, lang: cpp}
       - {start: 0x106E12C, type: asmtu, name: app/device/nx/net/netSession}
       - {start: 0x106E31C, type: asmtu, name: app/device/nx/net/appNetStart, lang: cpp}

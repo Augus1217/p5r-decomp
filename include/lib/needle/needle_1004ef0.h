@@ -15,7 +15,6 @@ OFFSET_ASSERT(gameScanner, pVtable, 0);
 OFFSET_ASSERT(gameScanner, pOwner, 8);
 OFFSET_ASSERT(gameScanner, pCur, 16);
 
-#ifdef __cplusplus
 namespace hh { namespace needle { 
 /// Size 0x8.
 struct VisitorDoc
@@ -25,7 +24,6 @@ struct VisitorDoc
 } }
 SIZE_ASSERT(hh::needle::VisitorDoc, 8);
 OFFSET_ASSERT(hh::needle::VisitorDoc, m_pVtable, 0);
-#endif
 
 /// Size 0x1.
 typedef struct needleCharSeq_tag
@@ -81,9 +79,7 @@ OFFSET_ASSERT(needleXmlContext, unk74, 116);
 OFFSET_ASSERT(needleXmlContext, unk78, 120);
 OFFSET_ASSERT(needleXmlContext, unk7c, 124);
 
-#ifdef __cplusplus
 namespace hh { namespace needle { needleCharSeq *ParseEntityRef(needleCharSeq *a1, u8 *a2, s32 *a3); } }
 namespace hh { namespace needle { char *BeginMarkup(needleXmlContext *a1, char *a2, s64 *a3); } }
 namespace hh { namespace needle { gameScanner *FindNodeByNamePrefix(needleScanState *a0, s64 a1); } }
 namespace hh { namespace needle { gameScanner *FindNodeByName(needleNodeChain *a0, s64 a1); } }
-#endif
