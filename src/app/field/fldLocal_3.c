@@ -98,43 +98,37 @@ INCLUDE_ASM(fldLocalCanPlayBgm);
 INCLUDE_ASM(fldLocalCheckSubmodeEnable);
 INCLUDE_ASM(fldLocalCheckInitEnable);
 INCLUDE_ASM(fldLocalCheckEncountEnable);
-s64 fldLocalCheckSystemFlag(void)
+bool fldLocalCheckSystemFlag(void)
 {
     return cmmFuncIsEnable(80);
 }
 
-s64 fldLocalCheckEncountFlagBeforeBattle(void)
+bool fldLocalCheckEncountFlagBeforeBattle(void)
 {
     return cmmFuncIsEnable(162);
 }
 
 INCLUDE_ASM(fldLocalGetMapFlagValue);
-s64 fldLocalCheckEnemyMoveEnable(void)
+bool fldLocalCheckEnemyMoveEnable(void)
 {
     return cmmFuncIsEnable(254);
 }
 
-#ifdef NON_MATCHING
-// 5/6 words differ
-char fldLocalCheckActionAuto(void)
+bool fldLocalCheckActionAuto(void)
 {
     return cmmFuncIsEnable(250);
 }
-
-#else
-INCLUDE_ASM(fldLocalCheckActionAuto);
-#endif
 
 INCLUDE_ASM(fldLocalAlwaysFalse);
 INCLUDE_ASM(fldLocalCheckMainFlagClear);
 INCLUDE_ASM(fldLocalGetStubFlag);
 INCLUDE_ASM(fldLocalCheckSpecialFlag);
-s64 fldLocalCheckMainUpdateMode(void)
+bool fldLocalCheckMainUpdateMode(void)
 {
     return cmmFuncIsEnable(97);
 }
 
-s64 fldLocalCheckMainUpdateSubMode(void)
+bool fldLocalCheckMainUpdateSubMode(void)
 {
     return cmmFuncIsEnable(92);
 }

@@ -3,15 +3,10 @@
 
 INCLUDE_ASM(fldCrowdObjUpdate);
 INCLUDE_ASM(fldModelListUpdate);
-#ifdef NON_MATCHING
-// 3/6 words differ
-s64 fldModelCompareDepth(fldSortKey *a0, fldSortKeyRef *a1)
+s32 fldModelCompareDepth(fldSortKey *a0, fldSortKeyRef *a1)
 {
-    return (s32)(a0->dist - a1->dist);
+    return a0->dist - a1->dist;
 }
-#else
-INCLUDE_ASM(fldModelCompareDepth);
-#endif
 
 INCLUDE_ASM(fldModelCreate);
 s32 fldModelSetFlag(fldUnitAnimalSlot *a0)

@@ -6,17 +6,17 @@
 
 #ifdef NON_MATCHING
 // 232/256 words differ
-s64 cmmGetPLAYERtoID(s64 a1, s64 a2)
+bool cmmGetPLAYERtoID(u16 pcId, s32 type)
 {
     s64 result;
     s32 sub;
 
-    switch ((s32)a2)
+    switch (type)
     {
     case 0:
         if (datGetFlag(805306378))
         {
-            return 0;
+            return false;
         }
         result = !datGetFlag(805306382);
         break;
@@ -25,7 +25,7 @@ s64 cmmGetPLAYERtoID(s64 a1, s64 a2)
         result = datGetFlag(805306645);
         break;
     case 2:
-        sub = (u16)a1 - 2;
+        sub = pcId - 2;
         switch (sub)
         {
         case 0:
@@ -52,12 +52,12 @@ s64 cmmGetPLAYERtoID(s64 a1, s64 a2)
         case 8:
             if (!datGetFlag(268437632))
             {
-                return 0;
+                return false;
             }
             result = cmmFuncIsEnable(252);
             break;
         default:
-            return 0;
+            return false;
         }
         break;
     case 3:
@@ -102,7 +102,7 @@ s64 cmmGetPLAYERtoID(s64 a1, s64 a2)
         result = cmmFuncIsEnable(78);
         break;
     case 14:
-        sub = (u16)a1 - 2;
+        sub = pcId - 2;
         switch (sub)
         {
         case 0:
@@ -129,16 +129,16 @@ s64 cmmGetPLAYERtoID(s64 a1, s64 a2)
         case 8:
             if (!datGetFlag(268437632))
             {
-                return 0;
+                return false;
             }
             result = cmmFuncIsEnable(255);
             break;
         default:
-            return 0;
+            return false;
         }
         break;
     case 15:
-        sub = (u16)a1 - 2;
+        sub = pcId - 2;
         switch (sub)
         {
         case 0:
@@ -165,12 +165,12 @@ s64 cmmGetPLAYERtoID(s64 a1, s64 a2)
         case 8:
             if (!datGetFlag(268437632))
             {
-                return 0;
+                return false;
             }
             result = cmmFuncIsEnable(258);
             break;
         default:
-            return 0;
+            return false;
         }
         break;
     case 16:

@@ -17,9 +17,9 @@ void btl::boss::BANK::DestructAndFree()
 }
 
 INCLUDE_ASM(_ZN21btlBossBANKActionListD0Ev);
-s64 btlBossBANKActionList::CreateNode(s64 a0, s64 a3, s64 a4)
+btlBossUnitNode *btlBossBANKActionList::CreateNode(s64 a0, s64 a1, s64 a2)
 {
-    return (s64)gfw::MemObject::operator new(24);
+    return (btlBossUnitNode *)gfw::MemObject::operator new(24);
 }
 
 void btlBossBANKActionList::DeleteNode(btlBossUnitNode *pNode)

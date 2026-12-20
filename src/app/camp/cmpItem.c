@@ -14,13 +14,13 @@ INCLUDE_ASM(cmpItemStub);
 INCLUDE_ASM(cmpItemLatch);
 INCLUDE_ASM(cmpItemUpdate);
 INCLUDE_ASM(cmpPersonaSkillRowDraw);
-char cmpCampItemDraw(cmpCampItemEntry *a0)
+char cmpCampItemDraw(cmpItemListWork *a0)
 {
     if (a0->kind == 16)
     {
         return 1;
     }
-    cmpItemListDraw((cmpItemListWork *)a0);
+    cmpItemListDraw(a0);
     return 0;
 }
 
@@ -40,7 +40,7 @@ INCLUDE_ASM(cmpPersonaWorkEnd);
 INCLUDE_ASM(cmpItemPanelStart);
 bool cmpItemPanelIsDone(cmpItemPanelWait *a0)
 {
-    bool done = fldPanelEntryUpdate((fldPersonaStatusPanelView *)a0->pView);
+    bool done = fldPanelEntryUpdate(a0->pView);
     if (done)
     {
         a0->waitFlags &= ~1;

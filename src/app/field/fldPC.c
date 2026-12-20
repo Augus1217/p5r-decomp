@@ -34,15 +34,10 @@ INCLUDE_ASM(fldPCIsIdle);
 INCLUDE_ASM(fldPCSyncCopyFromSave);
 INCLUDE_ASM(fldPCGetEnemyLockOnNo);
 INCLUDE_ASM(fldPCIsFlagSet);
-#ifdef NON_MATCHING
-// 1/3 words differ
-s64 fldPCIsStealth(fldPCStealthWork *a0)
+s32 fldPCIsStealth(fldPCStealthWork *a0)
 {
     return a0->flags & 1;
 }
-#else
-INCLUDE_ASM(fldPCIsStealth);
-#endif
 
 INCLUDE_ASM(fldPCResetPause);
 INCLUDE_ASM(fldPCIsTranslucent);
@@ -267,15 +262,10 @@ INCLUDE_ASM(stealthActionUpdate);
 INCLUDE_ASM(fldPCUpdateCPosList);
 INCLUDE_ASM(fldPCReqCamTarget);
 INCLUDE_ASM(cameraHitUpdate);
-#ifdef NON_MATCHING
-// 3/6 words differ
-s64 fldPCCompareKey(fldPCSortKey *a0, fldPCSortItem *a1)
+s32 fldPCCompareKey(fldPCSortKey *a0, fldPCSortItem *a1)
 {
-    return (s32)(a0->value - a1->sortKey);
+    return a0->value - a1->sortKey;
 }
-#else
-INCLUDE_ASM(fldPCCompareKey);
-#endif
 
 INCLUDE_ASM(fldPCUpdateAreaPos);
 INCLUDE_ASM(fldPCCalcCPosPos);
