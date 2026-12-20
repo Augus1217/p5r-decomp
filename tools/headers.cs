@@ -96,7 +96,8 @@ sealed class RawType
     public List<RawMember> Members = [];
 }
 
-sealed record RawMember(string Name, TypeExpr Type, long Offset, bool Base, bool Virtual);
+/// A bitfield has Bits > 0: Offset is its storage unit (Type, the unit's integer) and Bit its first bit in the unit.
+sealed record RawMember(string Name, TypeExpr Type, long Offset, bool Base, bool Virtual, int Bit = 0, int Bits = 0);
 
 sealed class RawEnum
 {
@@ -123,6 +124,8 @@ sealed class NewMember
     public long Offset;
     public long Size;
     public string? BaseName;
+    public int Bit;     // a bitfield's first bit in its storage unit at Offset
+    public int Bits;    // a bitfield's width; 0 for other members
 }
 
 /// One member list of a class: its layout, or a "_fields" layout.
@@ -288,6 +291,7 @@ sealed partial class Model
     public readonly Dictionary<string, Unit> typedefUnits = new(StringComparer.Ordinal);
     public readonly Skipped Skipped = new();
     public readonly Dictionary<string, List<string>> ClassMembers = new(StringComparer.Ordinal);    // class -> member texts
+    public readonly Dictionary<string, string> UnitTypes = new(StringComparer.Ordinal);    // type -> unit name, config/unit_types.txt
     public string Stats = "";
     /// The text unit that contains an address.
     public Unit? UnitAt(long ea)
@@ -340,6 +344,22 @@ sealed partial class Model
         }
     }
 
+    /// config/unit_types.txt: "TYPE UNIT" lines, a struct the unit's header defines though no function or global
+    /// names it (a work struct the code reaches by a cast).
+    void ReadUnitTypes(string path)
+    {
+        if (!File.Exists(path))
+            return;
+        foreach (var line in File.ReadLines(path))
+        {
+            if (line.Length == 0 || line.StartsWith('#'))
+                continue;
+            if (line.Split(' ', StringSplitOptions.RemoveEmptyEntries) is not [var type, var unit])
+                throw new InvalidDataException($"{path}: not TYPE UNIT: {line}");
+            UnitTypes[type] = unit;
+        }
+    }
+
     static JsonDocument? pinned;    // the export, kept for the TypeExpr slices of the model
 
     public static Model Load(string jsonPath, string splat, string signatures)
@@ -361,7 +381,17 @@ sealed partial class Model
                         CppObject = t.TryGetProperty("cpp", out var cppFlag) && cppFlag.GetBoolean(),
                     };
                     foreach (var m in t.GetProperty("members").EnumerateArray())
-                        if (m.TryGetProperty("t", out var mt))
+                        if (m.TryGetProperty("bits", out var bits))
+                        {
+                            int store = m.GetProperty("store").GetInt32();
+                            long bitOffset = m.GetProperty("off").GetInt64();
+                            long unitBits = store * 8L;
+                            bool unsigned = m.TryGetProperty("unsigned", out var u) && u.GetBoolean();
+                            var unit = new TypeExpr(JsonDocument.Parse($"[\"int\",{store},{(unsigned ? 2 : 0)}]").RootElement.Clone());
+                            raw.Members.Add(new RawMember(m.GetProperty("n").GetString()!, unit, bitOffset / unitBits * store, false, false,
+                                                          (int)(bitOffset % unitBits), bits.GetInt32()));
+                        }
+                        else if (m.TryGetProperty("t", out var mt))
                             raw.Members.Add(new RawMember(m.GetProperty("n").GetString()!, new TypeExpr(mt),
                                                           m.GetProperty("off").GetInt64() / 8,
                                                           m.TryGetProperty("base", out var b) && b.GetBoolean(),
@@ -449,6 +479,7 @@ sealed partial class Model
                     list.Add(alias);
                 }
         model.ReadClassMembers("config/class_members.txt");
+        model.ReadUnitTypes("config/unit_types.txt");
         model.MergeClassLayouts();
         model.ReadTypes();
         model.ClassifyFunctions();
@@ -694,8 +725,16 @@ sealed partial class Model
     {
         var members = new List<NewMember>();
         long end = 0;
-        foreach (var m in raw.Members.OrderBy(m => m.Offset))
+        long bitEnd = 0;     // the end of the last bitfield, in bits, while a storage unit is open
+        long unitEnd = 0;    // the end of the open storage unit in bits; 0 when none is open
+        TypeExpr? unitType = null;
+        foreach (var m in raw.Members.OrderBy(m => m.Offset * 8 + m.Bit))
         {
+            if (m.Bits > 0)
+            {
+                AddBitfield(m);
+                continue;
+            }
             var kind = m.Virtual ? MemberKind.Vptr
                        : (m.Base || IsUnflaggedBase(m) && raw.Size % 8 == 0) && m.Offset == 0 && !raw.Union ? MemberKind.Base
                        : MemberKind.Data;
@@ -716,6 +755,7 @@ sealed partial class Model
                 Skipped.Add($"member {raw.Name}::{m.Name}: opaque type");
                 continue;
             }
+            CloseUnit(m.Offset);
             if (!raw.Union && m.Offset < end)
             {
                 Skipped.Add($"member {raw.Name}::{m.Name}: overlaps");
@@ -730,9 +770,64 @@ sealed partial class Model
             });
             end = raw.Union ? Math.Max(end, size) : m.Offset + size;
         }
+        CloseUnit(raw.Size);
         if (raw.Size > end)
             AddHole(members, raw.Union ? 0 : end, raw.Union ? raw.Size : raw.Size - end);
         return members;
+
+        // A bitfield opens its storage unit or continues the open one; a gap before it is an unnamed bitfield.
+        void AddBitfield(RawMember m)
+        {
+            long size = ElementSize(m.Type);
+            long unitStart = m.Offset * 8;
+            long first = unitStart + m.Bit;
+            if (raw.Union)
+            {
+                members.Add(new NewMember { Kind = MemberKind.Data, Name = m.Name, Type = m.Type, Offset = m.Offset, Size = size, Bit = m.Bit, Bits = m.Bits });
+                end = Math.Max(end, size);
+                return;
+            }
+            if (unitEnd == 0 || unitType is null || unitType.ToString() != m.Type.ToString() || first < bitEnd || unitStart >= unitEnd)
+            {
+                CloseUnit(m.Offset);
+                if (m.Offset < end)
+                {
+                    Skipped.Add($"member {raw.Name}::{m.Name}: overlaps");
+                    return;
+                }
+                if (m.Offset > end)
+                    AddHole(members, end, m.Offset - end);
+                bitEnd = unitStart;
+                unitEnd = unitStart + size * 8;
+                unitType = m.Type;
+            }
+            if (first > bitEnd)
+                members.Add(new NewMember
+                {
+                    Kind = MemberKind.Hole, Name = $"pad_{m.Offset:x}_{bitEnd - unitStart}", Type = m.Type, Offset = m.Offset,
+                    Size = size, Bit = (int)(bitEnd - unitStart), Bits = (int)(first - bitEnd),
+                });
+            members.Add(new NewMember { Kind = MemberKind.Data, Name = m.Name, Type = m.Type, Offset = m.Offset, Size = size, Bit = m.Bit, Bits = m.Bits });
+            bitEnd = first + m.Bits;
+            end = m.Offset + size;
+        }
+
+        // Ends the open storage unit before a member at next: unused bits at its end become an unnamed bitfield, so
+        // clang does not put the next member in them.
+        void CloseUnit(long next)
+        {
+            if (unitEnd == 0 || unitType is null)
+                return;
+            long unitStart = unitEnd - ElementSize(unitType) * 8;
+            if (bitEnd < unitEnd && next * 8 >= unitEnd)
+                members.Add(new NewMember
+                {
+                    Kind = MemberKind.Hole, Name = $"pad_{unitStart / 8:x}_{bitEnd - unitStart}", Type = unitType, Offset = unitStart / 8,
+                    Size = unitEnd / 8 - unitStart / 8, Bit = (int)(bitEnd - unitStart), Bits = (int)(unitEnd - bitEnd),
+                });
+            unitEnd = 0;
+            unitType = null;
+        }
     }
 
     bool IsEmpty(string name) => Raw.TryGetValue(name, out var r) && !r.Union && r.Size == 0 && r.Members.Count == 0;
@@ -1144,6 +1239,16 @@ sealed class HeaderWriter
     /// nothing placed reaches is not written.
     void PlaceMembers(Dictionary<Unit, int> order)
     {
+        var byName = model.Units.ToDictionary(u => u.Name, StringComparer.Ordinal);
+        foreach (var (name, unitName) in model.UnitTypes)
+        {
+            if (!model.Types.TryGetValue(name, out var listed) || !listed.HasClass)
+                model.Skipped.Add($"type {name}: unit_types.txt names no IDB struct");
+            else if (!byName.TryGetValue(unitName, out var unit))
+                model.Skipped.Add($"type {name}: unit_types.txt names no unit {unitName}");
+            else
+                listed.Host ??= unit;
+        }
         var queue = new Queue<Type>(model.Types.Values.Where(t => t.Host is not null && t.Template is null && t.HasClass)
                                                    .OrderBy(t => order[t.Host!]).ThenBy(t => t.Name, StringComparer.Ordinal));
         foreach (var f in model.Functions.Where(f => f.Unit is not null && f.Type is not null).OrderBy(f => order[f.Unit!]))
@@ -2783,12 +2888,17 @@ sealed partial class Emitter
 
     static long RoundUp(long value, long align) => (value + align - 1) / align * align;
 
-    static string OffsetComment(NewMember m) => $" ///< 0x{m.Offset:X}";
+    static string OffsetComment(NewMember m) => m.Bits > 0 ? $" ///< 0x{m.Offset:X} bit {m.Bit}" : $" ///< 0x{m.Offset:X}";
     string Head(Type t, string name) => Keyword(t) + (Packed(t) ? " PACKED " : " ") + name;
 
     string MemberText(Type t, int i, NewMember m, bool cpp = true)
     {
         string name = MemberNames(t)[i];
+        if (m.Bits > 0)
+        {
+            string unit = Game.IntegerType(false, m.Type.IntSize, m.Type.IntSign);
+            return m.Kind == MemberKind.Hole ? $"{unit} : {m.Bits};" : $"{unit} {name} : {m.Bits};";
+        }
         var decl = m.Kind == MemberKind.Hole ? CDecl.Fail : Decl(m.Type, cpp);
         if (!decl.Declared)
         {
@@ -2854,7 +2964,7 @@ sealed partial class Emitter
             if (m.Kind == MemberKind.Base && baseType is not null || m.Kind == MemberKind.Vptr && m.Offset == 0 && poly)
                 continue;
             // Trailing padding stays implicit so a derived class can reuse it, as clang lays out non-POD bases.
-            if (m.Kind == MemberKind.Hole && i == members.Count - 1 && IsClassType(t) && !Packed(t) && RoundUp(m.Offset, GetAlign(t)) == GetSize(t))
+            if (m.Kind == MemberKind.Hole && m.Bits == 0 && i == members.Count - 1 && IsClassType(t) && !Packed(t) && RoundUp(m.Offset, GetAlign(t)) == GetSize(t))
                 continue;
             text.Append(inner).Append(MemberText(t, i, m)).Append(OffsetComment(m)).Append('\n');
             anyMember = true;
@@ -3174,7 +3284,7 @@ sealed partial class Emitter
         assertCount++;
         var members = Members(t);
         for (int i = 0; i < members.Count; i++)
-            if (members[i].Kind == MemberKind.Data)
+            if (members[i].Kind == MemberKind.Data && members[i].Bits == 0)
             {
                 text.Append("OFFSET_ASSERT(").Append(name).Append(", ").Append(MemberNames(t)[i]).Append(", ").Append(members[i].Offset).Append(");\n");
                 assertCount++;

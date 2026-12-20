@@ -1,0 +1,6 @@
+# IDB structs a unit header defines though no function or global of the unit names them, such as a work struct
+# the code reaches by casting gfdTask::workData. tools/headers.cs reads it: one "TYPE UNIT" per line. The
+# structs these name are placed as usual.
+ResrcCamInfoWork_tag app/resource/resrcCamInfo
+fclShopBaseWork_tag app/facility/fclShopBase
+itfAudienceWork_tag target/core/src/gfdAudience
