@@ -192,5 +192,5 @@ void hh::needle::NoopTerm(s64)
 }
 
 INCLUDE_ASM(_ZN2hh6needle23GpuAllocatorAllocZeroedEllP22needleAllocContext_tagPml);
-INCLUDE_ASM(_ZN2hh6needle20GpuAllocatorGetOwnerEllP25needleAllocContextRef_tag);
+INCLUDE_ASM(_ZN2hh6needle20GpuAllocatorGetOwnerEllP25needleAllocContextRef_tagl);
 INCLUDE_ASM(_ZN2hh6needle17ImplDX11SwapChainC1El);

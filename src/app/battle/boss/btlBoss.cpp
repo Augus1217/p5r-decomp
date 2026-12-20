@@ -15,7 +15,7 @@ INCLUDE_ASM(_ZN3btl4Boss15IsFormationFreeEPNS_7PackageE);
 INCLUDE_ASM(btlBossProsecutorIsEnemyEncounter);
 INCLUDE_ASM(btlBossProsecutorCreateEncounterCutscene);
 INCLUDE_ASM(_ZNK3btl4Boss7IsReadyEv);
-INCLUDE_ASM(btlObjectCallIfFlag);
+INCLUDE_ASM(_ZN3btl4Boss16TryActionEndTurnEPNS_7PackageEPNS_6ActionE);
 INCLUDE_ASM(_ZN3btl4BossD1Ev);
 INCLUDE_ASM(_ZN3btl4BossD0Ev);
 

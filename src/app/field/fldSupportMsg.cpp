@@ -21,5 +21,5 @@ INCLUDE_ASM(fldParticipateSupportSelect92);
 INCLUDE_ASM(fldParticipateSupportSelect94);
 INCLUDE_ASM(fldSupportMsgPushFlagged96);
 INCLUDE_ASM(fldSupportMsgPushFlagged97);
-INCLUDE_ASM(_ZN14btlFieldObjectD1Ev);
+INCLUDE_ASM(_ZN11btlUnitListD1Ev);
 INCLUDE_ASM(_ZN13fldProcBattleD0Ev);

@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam.h"
 
-INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamC1Ev);
+INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamC1EjPci);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamD1Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamD0Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_Cam4ReadEPPvPNS0_18CutsceneDataHeaderE);

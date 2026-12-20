@@ -11,7 +11,7 @@ INCLUDE_ASM(gfwEffectIsReady);
 INCLUDE_ASM(_ZNK3gfw6Effect14IsAnimationEndEv);
 INCLUDE_ASM(_ZN3gfw6Effect7SetSizeERKNS_4Vec3E);
 INCLUDE_ASM(_ZNK3gfw6Effect9IsVisibleEv);
-INCLUDE_ASM(_ZN3gfw6Effect6FadeInEf);
+INCLUDE_ASM(_ZN3gfw6Effect6FadeInEff);
 INCLUDE_ASM(_ZN3gfw6Effect7FadeOutEf);
 INCLUDE_ASM(_ZN3gfw6Effect9SetCulledEc);
 INCLUDE_ASM(_ZN3gfw6Effect11SetRealTimeEc);
