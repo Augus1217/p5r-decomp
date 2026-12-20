@@ -2,7 +2,7 @@
 #include "app/battle/gameBtlVoiceNone.h"
 #include "app/battle/btlSoundBoss.h"
 
-// D0 is emitted with the D1 definition
+INCLUDE_ASM(_ZN16gameBtlVoiceNoneD0Ev);
 
 void gameBtlVoiceNone::PlayVoiceAction()
 {

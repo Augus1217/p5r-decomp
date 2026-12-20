@@ -3,7 +3,7 @@
 #include "app/battle/btlSoundBoss.h"
 #include "target/core/src/math/gfdMath.h"
 
-// D0 is emitted with the D1 definition
+INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKindD0Ev);
 void gameBtlVoiceAlternatingByKind::PlayVoiceByKind(s64 a0, btl::Package *a1)
 {
     s16 phase = m_Phase++;
