@@ -548,7 +548,7 @@ s64 fldResourceReqLoad(gfdTask *a0, u64 a1);
 s64 fldResourceSync(gfdTask *a0);
 s64 fldResourceLoadUpdate(fldResourceLoadWork *a0);
 s64 fldResourceSyncRelease(gfdTask *a0, u64 a1);
-s64 fldResourceRelease(gfdTask *a0, s64 a1);
+s64 fldResourceRelease(fldResourceLoadWork *pWork, s64 a1);
 void bfldResrcUpdate(fldResourceUpdateArg *a0);
 bool fldResourceCheckWorkFlag(gfdTask *pTask, u64 mask);
 s64 fldResourceUpdateFlags(gfdTask *result);

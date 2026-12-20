@@ -58,7 +58,7 @@ void btlSmartPointerAssignSkill(btlSmartPointerNode *a0, btlSmartPointerNode *a1
 s64 btlShowtimeCutsceneStart(btlBossActionParam *a0, btl::Package *a1);
 s64 btlParticipateShowtimeRun(btlShowtimeWork *a0, btl::Package *a1);
 s64 btlActionChangeParticipate(btlActionStateObject *a0, s64 a1);
-s64 btlActionGetNoState(void);
+s32 btlActionGetNoState(void);
 btlActionCutsceneRefLink *btlActionReleaseCutsceneRef(btlActionCutsceneRefLink *result);
 s64 btlActionSaveActorState(btlActionParticipateTarget *a0);
 bool btlActionCanFuse(s64 a0, btlActionListFirst *a1, btlActionListSecond *a2);

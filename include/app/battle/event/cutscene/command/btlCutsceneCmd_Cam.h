@@ -21,7 +21,7 @@ public:
 
     virtual ~CutsceneCmd_Cam();
     CutsceneCmd_Cam() LINK_NAME("_ZN3btl5event15CutsceneCmd_CamC1EjPci");
-    f32 Read(void **a0, btl::event::CutsceneDataHeader *a1);
+    void Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader);
     void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }

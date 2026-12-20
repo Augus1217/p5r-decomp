@@ -11797,6 +11797,8 @@ extern f32 SHD_PERSONA_GLOW_QUAD_UV[8] HIDDEN;
 extern f32 SHD_SKILL_BAR_QUAD_UV[8] HIDDEN;
 extern const char *cmpMiscSkillAddTaskName;
 extern s64 shdPersonaStatusPanelVtable[2];
+extern void *cmpMiscPersonaStatusPanelType HIDDEN;
+extern void *shdPersonaGameData HIDDEN;
 extern void *g_pPMDDHandle HIDDEN;
 extern shdPersonaCardPathSpec shdPersonaCardPath HIDDEN;
 extern void *s_ModelRotateArg2 HIDDEN;

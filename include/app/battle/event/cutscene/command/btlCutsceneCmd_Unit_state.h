@@ -17,7 +17,7 @@ public:
     virtual s64 AfterRun(btl::event::CutsceneCmdPackage *a0);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_state();
-    s64 Read(void **a0, btl::event::CutsceneDataHeader *a1);
+    void Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader);
     void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
 };
 } }

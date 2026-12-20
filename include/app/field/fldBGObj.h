@@ -74,16 +74,6 @@ SIZE_ASSERT(fldBGObjDoorOpenFadeStart_ret_t, 192);
 OFFSET_ASSERT(fldBGObjDoorOpenFadeStart_ret_t, unk0, 0);
 OFFSET_ASSERT(fldBGObjDoorOpenFadeStart_ret_t, taskUid, 184);
 
-/// Size 0xC0.
-struct fldBGObjDoorOpenStart_ret_t
-{
-    u8 unk0[184]; ///< 0x0
-    s64 taskUid; ///< 0xB8
-};
-SIZE_ASSERT(fldBGObjDoorOpenStart_ret_t, 192);
-OFFSET_ASSERT(fldBGObjDoorOpenStart_ret_t, unk0, 0);
-OFFSET_ASSERT(fldBGObjDoorOpenStart_ret_t, taskUid, 184);
-
 /// Size 0x6B8.
 typedef struct fldBGObjDoorOpenWork_tag
 {
@@ -511,6 +501,19 @@ SIZE_ASSERT(fldBGObj_A71F80_ret_t, 12);
 OFFSET_ASSERT(fldBGObj_A71F80_ret_t, unk0, 0);
 OFFSET_ASSERT(fldBGObj_A71F80_ret_t, cloneNum, 8);
 
+/// Size 0x2F0.
+typedef struct fldBGObj_tag
+{
+    s64 resId; ///< 0x0
+    u8 body[736]; ///< 0x8
+    s32 objFlags; ///< 0x2E8
+    u8 pad_2ec[4]; ///< 0x2EC
+} fldBGObj;
+SIZE_ASSERT(fldBGObj, 752);
+OFFSET_ASSERT(fldBGObj, resId, 0);
+OFFSET_ASSERT(fldBGObj, body, 8);
+OFFSET_ASSERT(fldBGObj, objFlags, 744);
+
 /// Size 0xC0.
 typedef struct fldBgObj_tag
 {
@@ -591,13 +594,13 @@ extern "C" {
 void fldBGObjCtrlInit(fldBGObjInitArg *a0);
 void fldBGObjReleaseRes(fldBGObjResHolder *a0);
 s64 fldBGObjCtrlRelease(fldBGObjCtrl_t *ctrl);
-s64 fldBGObjCtrlTaskUpdate(gfdTask *a0, f32 a1);
+void fldBGObjCtrlTaskUpdate(gfdTask *pTask, f32 dt);
 void fldBGObjCtrlUpdate(void *a1, f32 a2);
 s64 fldBGObjUpdateMain(gfdTask *a0, long double a1);
 void fldBGObjUpdateSlide(s64 a1, s64 a2, f32 a3);
 s64 searchLightUpdate(fldBGObjBase *a0, long double a1);
 void fldBGObjCtrlPostUpdate(gfdTask *id, f32 deltaTime);
-fldBGObjDoorOpenStart_ret_t *fldBGObjDoorOpenStart(gfdTask *a1, appResrcUnit *a2);
+gfdTask *fldBGObjDoorOpenStart(gfdTask *pParent, appResrcUnit *pRes);
 fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask *a1, appResrcUnit *a2);
 fldBGObjDoorOpenFadeStart_ret_t *fldBGObjDoorOpenFadeStart(gfdTask *a1, appResrcUnit *a2);
 s32 fldBGObjGetDoorFlag(fldBGObjDoorWork *a0);
@@ -643,11 +646,11 @@ gfdTask *fldBGObjElevatorStart(gfdTask *a1, s64 a2, s32 a3);
 gfdTask *fldBGObjOverturnTagStart(gfdTask *a1, s64 a2);
 gfdTask *fldBGObjBreakWallStart(gfdTask *a1, s64 a2);
 s64 fldBGObjStateUpdate(gfdTask *a1);
-s64 fldBGObjCtrlRelease_0(gfdTask *a0);
+void fldBGObjCtrlRelease_0(gfdTask *pTask);
 s64 fldBGObjCheckHit(gfdTask *a0);
 s64 fldBGObjPitfallStart(gfdTask *a0, sub_FB7E00_ret_t_8_t *arg);
 s64 fldBGObjPitfallUpdate(gfdTask *a1, long double a2);
-s64 fldBGObjFreeWorkData(gfdTask *a0);
+void fldBGObjFreeWorkData(gfdTask *pTask);
 fldBgObj *fldBGObjSirenEnvAnimStart(gfdTask *a0, appResrcUnit *a1);
 s64 fldBGObjSirenEnvAnimUpdate(gfdTask *a1);
 s64 fldBGObjSirenEnvAnimRelease(gfdTask *a0);
@@ -670,7 +673,7 @@ s64 clearCPosIcon(fldBGObjBase *a0);
 s64 fldBGObjUpdate(gfdTask *a1);
 s64 fldBGObjSetWireTarget(gfdTask *result, char a1);
 s32 fldBGObjGetMaxSlotValue(gfdTask *a1);
-s64 fldBGObjCheckGimmickCameraEnable(s64 obj);
+bool fldBGObjCheckGimmickCameraEnable(fldBGObj *obj);
 void fldBGObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, bool enable);
 s64 fldBGObjAddHitIcon(gfdTask *result, s16 a1, s16 a3, s16 a4);
 s64 fldBGObjSetCPosIcon(gfdTask *result, u16 a1, char a3, f32 a4);
@@ -691,7 +694,7 @@ s64 gfdMatrix4Inverse_0(_VmathMatrix4 *a0, _VmathMatrix4 *a1);
 void fldBGObjInsertSearchPath(fldMainWork_t *a0, fldBGObjSearchPathList *a1, fldBGObjIntVec3 *a2, fldBGObjIntVec3 *a3, s32 a4, f32 a5);
 appResrcUnit *fldBGObjUpdateSoundPos(appResrcUnit *sound);
 void fldBGObjUpdateSearchColor(gfdNode *a0, fldCollisHitPoint *a1, fldBGObjSearchArea *a2, u32 a3, long double a4);
-s64 fldBGObjDoorOpenUpdate(gfdTask *id, long double deltaTime);
+s32 fldBGObjDoorOpenUpdate(gfdTask *id, long double deltaTime);
 void fldBGObjDoorOpenShutdown(gfdTask *id);
 s64 fldBGObjTBoxOpenUpdate(gfdTask *a1, long double q0_0);
 void fldBGObjTBoxOpenShutdown(gfdTask *id);
@@ -700,7 +703,7 @@ s64 setTBoxCutCamera(appResrcUnit *a0, u64 a1, long double a2);
 s64 fldBGObjButtonPushUpdate(gfdTask *id, long double deltaTime);
 s64 fldUnitRestoreUpdate(gfdTask *a0);
 s64 fldMainSummonTask(gfdTask *a1, long double a2);
-s64 fldUnitRestoreFree(gfdTask *a0);
+void fldUnitRestoreFree(gfdTask *pTask);
 extern u16 fldBGObjDoorValueTable[4] HIDDEN;
 extern u64 fldBGObjDoorSoundLabelsA[1] HIDDEN;
 extern u64 fldBGObjDoorSoundLabelsB[1] HIDDEN;

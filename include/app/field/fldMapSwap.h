@@ -51,19 +51,19 @@ s64 itfNextIdAlloc(void);
 s64 fclScript_CALL_TUTORIAL(void);
 s64 itfTutorialStart(gfdTask *a0, u32 a1);
 u32 *fldSwapWordPairA(u32 *result);
-u16 *fldMapPosSwapA(fldMapPos_t *a0);
+fldMapPos_t *fldMapPosSwapA(fldMapPos_t *pPos);
 u32 *fldSwapWordPairB(u32 *result);
-u16 *fldMapPosSwapB(fldMapPos_t *a0);
+fldMapPos_t *fldMapPosSwapB(fldMapPos_t *pPos);
 u32 *fldSwapWordPairC(u32 *result);
-u16 *fldMapPosSwapC(fldMapPos_t *a0);
+fldMapPos_t *fldMapPosSwapC(fldMapPos_t *pPos);
 u32 *fldSwapWordPairD(u32 *result);
-u16 *fldMapPosSwapD(fldMapPos_t *a0);
+fldMapPos_t *fldMapPosSwapD(fldMapPos_t *pPos);
 u32 *fldSwapWordPairE(u32 *result);
-u16 *fldMapPosSwapE(fldMapPos_t *a0);
+fldMapPos_t *fldMapPosSwapE(fldMapPos_t *pPos);
 u32 *fldSwapWordPairF(u32 *result);
-u16 *fldMapPosSwapF(fldMapPos_t *a0);
+fldMapPos_t *fldMapPosSwapF(fldMapPos_t *pPos);
 u32 *fldSwapWordPairG(u32 *result);
-u16 *fldMapPosByteSwapInPlace(fldMapPos_t *a0);
+fldMapPos_t *fldMapPosByteSwapInPlace(fldMapPos_t *pPos);
 s64 subButtonTaskStub(void);
 s64 subApplyButtonsTaskStart(gfdTask *a1);
 extern s32 fldMapIndexTable[7] HIDDEN;
@@ -72,6 +72,7 @@ extern u32 fldMapRecordIndexTable[7] HIDDEN;
 extern const char *itfMesManagerFileFormats[7] HIDDEN;
 extern s64(*subApplyButtonsTaskFunc)(void) HIDDEN;
 extern s16 fldMapEntries[0] HIDDEN;
+extern s16 itfNextId HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -178,7 +178,7 @@ namespace btl { namespace ai { namespace AICommand { char CheckInvalidTarget(gfw
 namespace btl { namespace ai { namespace AICommand { char CheckActionPtrAlly(gfw::SmartPointer<btl::Action> a0, gfw::SmartPointer<btl::Action> a1); } } }
 namespace btl { namespace ai { namespace AICommand { char CheckActionPtrOpponent(gfw::SmartPointer<btl::Action> a0, gfw::SmartPointer<btl::Action> a1); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ISENEMY(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
-namespace btl { namespace ai { namespace AICommand { char btlAISet_BADSTATUS(gfw::SmartPointer<btl::Action> action, u32 argno); } } }
+namespace btl { namespace ai { namespace AICommand { s32 btlAISet_BADSTATUS(gfw::SmartPointer<btl::Action> action, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAIChange_CAMERA_FIX(gfw::SmartPointer<btl::Action> a0, _VmathVector3 *eye, _VmathVector3 *target, f32 roll); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAISet_CAMERA_ANM_S(gfw::SmartPointer<btl::Action> a0, _VmathVector3 *eye, _VmathVector3 *target, f32 roll); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAISet_CAMERA_ANM_E(gfw::SmartPointer<btl::Action> a0, _VmathVector3 *eye, _VmathVector3 *target, f32 roll); } } }

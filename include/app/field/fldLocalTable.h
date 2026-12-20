@@ -87,6 +87,18 @@ SIZE_ASSERT(fldLocalSubTable20, 12);
 OFFSET_ASSERT(fldLocalSubTable20, unk0, 0);
 OFFSET_ASSERT(fldLocalSubTable20, count, 8);
 
+/// Size 0x10.
+typedef struct fldNpcRef_tag
+{
+    s32 indexTable[2]; ///< 0x0
+    s32 npcId; ///< 0x8
+    s32 order; ///< 0xC
+} fldNpcRef;
+SIZE_ASSERT(fldNpcRef, 16);
+OFFSET_ASSERT(fldNpcRef, indexTable, 0);
+OFFSET_ASSERT(fldNpcRef, npcId, 8);
+OFFSET_ASSERT(fldNpcRef, order, 12);
+
 /// Size 0x7.
 struct sub_A98E10_ret_t
 {
@@ -263,26 +275,26 @@ OFFSET_ASSERT(sub_A993A0_ret_t, lastIdx, 8);
 extern "C" {
 #endif
 s32 fldLocalGetATDngPackCount(void);
-s64 fldDngResGetBlockA(void);
+void *fldDngResGetBlockA(void);
 s64 fldDngResGetBlockB(void);
 s64 fldLocalGetATDngTable(void);
 sub_A98E10_ret_t *fldLocalGetATDngBuf(void);
 s64 fldLocalGetDataEnd(void);
 sub_A98E50_ret_t *fldLocalGetDataEntry(void);
-s64 fldLocalGetMenuDataEnd(void);
+void *fldLocalGetMenuDataEnd(void);
 fldLocalAstFacilTable *fldLocalGetAstFacilTable(void);
 sub_A98EB0_ret_t *fldLocalGetSubTable(void);
 fldCmnGetBFldPack_ret_t *fldCmnGetBFldPack(u16 major, u16 minor);
 u16 fldLocalGetEnemyFevNo(u16 enemyId);
 sub_A98FF0_ret_t *fldLocalGetScaleTable(void);
-u16 fldCmnGetSymModelNo(u16 major, u16 minor);
+fldNpcRef *fldCmnGetSymModelNo(u16 major, u16 minor);
 fldEnemyRecord *fldEnemyFindRecord(s64 a0);
 s32 fldSchObjFlagGetGroupCount(s64 a1);
 sub_A99150_ret_t *fldSchObjFlagGetGroup(s64 a1, s64 a2);
 fldLocalKeyList *fldLocalGetPosFlagTable(void);
 sub_A991A0_ret_t *fldLocalGetCrouchTable(void);
 fldLocalAllowList *fldLocalGetOutdoorTable(void);
-s64 fldMainGetFieldTable(void);
+void *fldMainGetFieldTable(void);
 fldLocalDenyList *fldLocalGetAreaTable(void);
 sub_A99220_ret_t *fldLocalGetAtDngPosTable(void);
 sub_A99240_ret_t *fldLocalGetFieldTable(void);

@@ -111,11 +111,41 @@ SIZE_ASSERT(fldLocalEnemySpawn, 24);
 OFFSET_ASSERT(fldLocalEnemySpawn, unk0, 0);
 OFFSET_ASSERT(fldLocalEnemySpawn, pTable, 16);
 
+/// Size 0x18.
+typedef struct fldLocalTableRecord_tag
+{
+    s16 recordNum; ///< 0x0
+    s16 kind; ///< 0x2
+    s16 index; ///< 0x4
+    s16 posX; ///< 0x6
+    s16 posY; ///< 0x8
+    s16 sizeX; ///< 0xA
+    s16 sizeY; ///< 0xC
+    s16 offsetX; ///< 0xE
+    s16 offsetY; ///< 0x10
+    s16 delay; ///< 0x12
+    s16 anchorX; ///< 0x14
+    s16 anchorY; ///< 0x16
+} fldLocalTableRecord;
+SIZE_ASSERT(fldLocalTableRecord, 24);
+OFFSET_ASSERT(fldLocalTableRecord, recordNum, 0);
+OFFSET_ASSERT(fldLocalTableRecord, kind, 2);
+OFFSET_ASSERT(fldLocalTableRecord, index, 4);
+OFFSET_ASSERT(fldLocalTableRecord, posX, 6);
+OFFSET_ASSERT(fldLocalTableRecord, posY, 8);
+OFFSET_ASSERT(fldLocalTableRecord, sizeX, 10);
+OFFSET_ASSERT(fldLocalTableRecord, sizeY, 12);
+OFFSET_ASSERT(fldLocalTableRecord, offsetX, 14);
+OFFSET_ASSERT(fldLocalTableRecord, offsetY, 16);
+OFFSET_ASSERT(fldLocalTableRecord, delay, 18);
+OFFSET_ASSERT(fldLocalTableRecord, anchorX, 20);
+OFFSET_ASSERT(fldLocalTableRecord, anchorY, 22);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 fldLocalCloneLayout(fldLayoutSource *a0);
-s64 j_gfdMemFree_7(s64 a1);
+void j_gfdMemFree_7(void *p);
 s32 fldLocalGetFirstId(u16 *ids);
 s32 fldLocalGetEnemySlot(fldEnemyLayoutSlot *a0);
 s32 fldLocalGetEnemyCount(fldEnemyLayoutEntry *a0);
@@ -126,14 +156,14 @@ s64 fldLocalGetEnemyFlag(fldEnemyFlagTable *a0, u32 a1);
 s32 fldLocalGetEnemySpawnId(fldLocalEnemySpawn *a0, u32 a1);
 s32 fldLocalGetEnemySpawnKind(fldLocalEnemySpawnEntry *a0, u32 a1);
 s64 fldLocalGetEnemySpawnFlag(fldLocalEnemySpawnFlag *a0, u32 a1);
-s64 fldLocalGetEnemyFevNoStub(s64 a1);
-s64 fldLocalFindEnemyFreeSlot(s64 a1, s64 a2);
+u16 fldLocalGetEnemyFevNoStub(u16 enemyId);
+u16 fldLocalFindEnemyFreeSlot(u16 major, u16 minor);
 s32 fldLocalGetAdjustedSymbolNo(s64 a1);
 s64 fldLocalFormatEnemyFevPath(char *buf, u16 enemyId, u16 slot);
 s64 fldLocalFormatEnemyBmdPath(char *buf, u16 enemyId, u16 slot);
-s64 fldLocalTableCreate(s64 a1);
-void fldLocalTableSwapEntries(s64 a0);
-s64 j_gfdMemFree_8(s64 a1);
+void *fldLocalTableCreate(void *pFtd);
+void fldLocalTableSwapEntries(fldLocalTableRecord *p);
+void j_gfdMemFree_8(void *p);
 s64 fldEnemyGetTableRow(u64 *a1, s32 a2, u32 a3);
 #ifdef __cplusplus
 }

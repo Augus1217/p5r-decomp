@@ -19076,8 +19076,7 @@ public:
     gfw::Node base; ///< 0x10
     gfw::Actor_140_t *m_pMesh; ///< 0x140
     gfw::Node *m_pTransform; ///< 0x148
-    s32 m_TransformMask; ///< 0x150
-    u8 unk154[4]; ///< 0x154
+    gfw::Node *m_pTransformNode; ///< 0x150
     s32 m_State; ///< 0x158
     u8 unk15c[4]; ///< 0x15C
     gfw::Vec3 m_TranslateScale; ///< 0x160
@@ -19197,8 +19196,7 @@ OFFSET_ASSERT(gfw::Actor, m_pUnit, 8);
 OFFSET_ASSERT(gfw::Actor, base, 16);
 OFFSET_ASSERT(gfw::Actor, m_pMesh, 320);
 OFFSET_ASSERT(gfw::Actor, m_pTransform, 328);
-OFFSET_ASSERT(gfw::Actor, m_TransformMask, 336);
-OFFSET_ASSERT(gfw::Actor, unk154, 340);
+OFFSET_ASSERT(gfw::Actor, m_pTransformNode, 336);
 OFFSET_ASSERT(gfw::Actor, m_State, 344);
 OFFSET_ASSERT(gfw::Actor, unk15c, 348);
 OFFSET_ASSERT(gfw::Actor, m_TranslateScale, 352);

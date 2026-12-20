@@ -85,7 +85,7 @@ u64 fldNpcTblGetCount(void *a0);
 char fldNpcCorpSyncTable(void);
 gfdTask *fldNpcCorpInitRead(gfdTask *parent);
 s64 initReadUpdate(gfdTask *a1);
-s64 fldNpcFreeWorkDataA(gfdTask *a0);
+void fldNpcFreeWorkDataA(gfdTask *pTask);
 s32 fldNpcGetData(void);
 fldNpcCom_t *fldNpcCorpGetTable(s32 index, u16 month, u16 day, u16 tim, u16 major, u16 minor, u16 sub);
 s32 fldGetNextState(s64 a1);

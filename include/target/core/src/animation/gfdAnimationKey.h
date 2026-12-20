@@ -837,7 +837,7 @@ f32 gfdFlagFloatLerp(gfdAnimationShape *a0, gfdFlagFloat *a1, gfdAnimationShapeK
 f32 gfdAnimationBlendShape(gfdAnimationShape *a0, gfdAnimationShapeBase *a1, gfdAnimationShapeKey *a2, f32 a3);
 __n128 gfdKeyTrackEvaluateEx(u32 *out, gfdKeyTrack *track, f32 t);
 void gfdFlagPairSet(s32 *a0, gfdFlagPair *a1);
-u32 *gfdFlagValuesMerge(gfdFlagValues *dst, gfdFlagValues *src);
+gfdFlagValues *gfdFlagValuesMerge(gfdFlagValues *dst, gfdFlagValues *src);
 f32 gfdFlagFloatBlend(gfdAnimationCamera *a0, gfdAnimationCameraBase *a1, f32 *a2, f32 a3);
 f32 gfdAnimationBlendCamera(gfdAnimationCamera *a0, gfdAnimationCameraBase *a1, f32 *a2, f32 a3);
 __n128 gfdKeyTrackEvaluateSet(u32 *out, gfdKeyTrack *track, f32 t);

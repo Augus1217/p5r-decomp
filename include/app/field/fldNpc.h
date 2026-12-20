@@ -562,18 +562,6 @@ SIZE_ASSERT(fldNpcPosOwner, 80);
 OFFSET_ASSERT(fldNpcPosOwner, unk0, 0);
 OFFSET_ASSERT(fldNpcPosOwner, pPosState, 72);
 
-/// Size 0x10.
-typedef struct fldNpcRef_tag
-{
-    s32 indexTable[2]; ///< 0x0
-    s32 npcId; ///< 0x8
-    s32 order; ///< 0xC
-} fldNpcRef;
-SIZE_ASSERT(fldNpcRef, 16);
-OFFSET_ASSERT(fldNpcRef, indexTable, 0);
-OFFSET_ASSERT(fldNpcRef, npcId, 8);
-OFFSET_ASSERT(fldNpcRef, order, 12);
-
 /// Size 0x50.
 typedef struct fldNpcRequest_tag
 {

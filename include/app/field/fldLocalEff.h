@@ -65,7 +65,7 @@ void fldLocalEffHandleEnd(fldEffHandle *a0);
 void fldLocalEffHandleSetAlpha(fldEffHandle *a0, char a1);
 const char *fldFieldDataPath(void);
 s64 fldFieldDataLoad(s64 a1);
-s64 j_gfdMemFree_15(s64 a1);
+void j_gfdMemFree_15(void *p);
 #ifdef __cplusplus
 }
 #endif

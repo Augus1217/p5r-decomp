@@ -18,7 +18,7 @@ public:
     virtual s64 IsReady();
     virtual s64 IsCallAlready();
     virtual u64 *Run(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterRun(btl::event::CutsceneCmdPackage *a0);
+    virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual s64 CutsceneCmd_Base_Run();
     virtual s64 Reset(btl::event::CutsceneCmdPackage *a0);
     virtual s64 AfterCall();

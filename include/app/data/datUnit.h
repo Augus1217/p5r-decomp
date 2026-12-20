@@ -182,7 +182,7 @@ bool datIsEnemy(datUnit *pUnit);
 bool datIsPersona(datUnit *a1);
 s32 datUnitGetEnemyFlags(datUnit *a1);
 u16 datGetGenus(datUnit *pUnit);
-__n128 datGetID(datUnit *a0);
+u32 datGetID(datUnit *pUnit);
 u16 datGetLevel(datUnit *pUnit);
 s32 datGetHP(datUnit *a0);
 s32 datGetSP(datUnit *a0);

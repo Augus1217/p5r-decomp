@@ -216,26 +216,6 @@ SIZE_ASSERT(fldMenuEntry, 24);
 OFFSET_ASSERT(fldMenuEntry, unk0, 0);
 OFFSET_ASSERT(fldMenuEntry, unk10, 16);
 
-/// Size 0x11.
-typedef struct fldMenuHandle_tag
-{
-    u8 unk0[16]; ///< 0x0
-    u8 unk10; ///< 0x10
-} fldMenuHandle;
-SIZE_ASSERT(fldMenuHandle, 17);
-OFFSET_ASSERT(fldMenuHandle, unk0, 0);
-OFFSET_ASSERT(fldMenuHandle, unk10, 16);
-
-/// Size 0x11.
-typedef struct fldMenuSelect_tag
-{
-    u8 unk0[16]; ///< 0x0
-    u8 unk10; ///< 0x10
-} fldMenuSelect;
-SIZE_ASSERT(fldMenuSelect, 17);
-OFFSET_ASSERT(fldMenuSelect, unk0, 0);
-OFFSET_ASSERT(fldMenuSelect, unk10, 16);
-
 /// Size 0x60.
 typedef struct fldMenu_tag
 {
@@ -245,12 +225,12 @@ typedef struct fldMenu_tag
     s64 unk18; ///< 0x18
     u8 unk20[8]; ///< 0x20
     s64 unk28; ///< 0x28
-    s64 pSceneRef; ///< 0x30
-    s64 pMainRef; ///< 0x38
-    s64 pSubRef; ///< 0x40
-    s64 pToolWindow; ///< 0x48
-    fldMenuHandle *pHandle; ///< 0x50
-    fldMenuSelect *pSelect; ///< 0x58
+    utlRefCounted2 *pSceneRef; ///< 0x30
+    utlRefCounted2 *pMainRef; ///< 0x38
+    utlRefCounted2 *pSubRef; ///< 0x40
+    utlRefCounted2 *pToolWindow; ///< 0x48
+    utlRefCounted2 *pHandle; ///< 0x50
+    utlRefCounted2 *pSelect; ///< 0x58
 } fldMenu_t;
 SIZE_ASSERT(fldMenu_t, 96);
 OFFSET_ASSERT(fldMenu_t, unk0, 0);
@@ -1419,7 +1399,7 @@ void fldPanelApplyVisible(fldPanelCoin *a0, char a1);
 void fldPanelApplyEnable(fldPanelEnable *a0, char a1);
 void fldPanelSetReadyFlag(fldPanelCoin *pCoin, bool ready);
 void fldDngCounterHudDraw(s64 a0, fldDngCounterHudState *a1);
-s64 fldMenuRelease(fldMenu_t *menu);
+u32 *fldMenuRelease(fldMenu_t *menu);
 void fldMenuUpdateInput(u32 *a0, fldPanelToolWinMain *a1);
 s64 fldMenuBuildToolDetail(fldMenu_t *menu);
 void btlMenuSetupToolWindow(fldMenu_t *a1);
@@ -1459,7 +1439,7 @@ void fldRampBankUpdate(fldRampBank *a0, long double a1);
 void fldRampChannelUpdate(fldRampChannel *a0, long double a1);
 void fldPanelToolWindowMenuUpdate(fldPanelToolWinMain *a0, u32 *a1);
 void fldPanelToolWinDraw(s64 a0, fldPanelToolWinDrawParam *a1);
-s64 fldPanelWireViewSetRenderState(void);
+void fldPanelWireViewSetRenderState(void);
 void fldPanelWireViewDrawMasked(fldPanelWireView *a0, long double a1);
 void fldPanelWireViewDrawQuadOrMesh(fldPanelWireView *a0, long double a1);
 void fldPanelWireViewDrawStampQuad(fldPanelWireView *a0, s32 a1, s32 a2, long double a3);
@@ -1481,7 +1461,7 @@ s64 fldPanelWireUpdateDraw(s64 a0, fldPanelWireDrawWork *a1);
 void fldDrawEntryList(s64 a0, gfdTexture *a1, __n128 a2, long double a3, f32 a4, f32 a5, f32 a6);
 gfdTask *fldPanelWireCreate_0(gfdTask *a0);
 s64 fldPanelWireDraw(gfdTask *a1, f32 a2);
-s64 fldPanelWireDestroy(gfdTask *a0);
+void fldPanelWireDestroy(gfdTask *pTask);
 bool fldPanelWireIsActive(gfdTask *a1);
 f32 fldPanelTargetNodeInit(gfdTask *a0, _VmathVector3 *a1);
 void fldPanelResetScaleCore(gfdTask *task, u16 target);
@@ -1491,7 +1471,7 @@ s64 fldEdgeTargetUpdateDraw(s64 a0, fldEdgeTargetWork *a1);
 void fldEdgeMarkerUpdate(fldEdgeMarker *a0, fldEdgeTarget *a1, f32 a2);
 s64 fldPtyPanelTaskCreate(gfdTask *a1);
 s64 fldPtyPanelTaskUpdate(gfdTask *a1);
-s64 fldPartyPanelDestroy(gfdTask *a0);
+void fldPartyPanelDestroy(gfdTask *pTask);
 extern u64 fldPanelToolWinOffset[2] HIDDEN;
 extern u32 fldPanelWireColors[2] HIDDEN;
 extern u32 fldPanelWireKindColors[2] HIDDEN;
@@ -1509,6 +1489,7 @@ extern btlMissionAcceAuxOrder fldPanelToolWinIconText HIDDEN;
 extern btlMissionAcceAuxOrder fldPanelToolWinIconFrame HIDDEN;
 extern btlMissionAcceAuxOrder fldPanelToolWinLayout HIDDEN;
 extern f32 fldEdgeTargetRectColor[9] HIDDEN;
+extern void *fldPanelToolWinBuffer HIDDEN;
 extern void *fldPanelData HIDDEN;
 extern void *fldToolData HIDDEN;
 extern void *btlMenuToolEntryLabel HIDDEN;

@@ -2965,19 +2965,6 @@ SIZE_ASSERT(appResrc_E0B1B0_ret_t, 12);
 OFFSET_ASSERT(appResrc_E0B1B0_ret_t, unk0, 0);
 OFFSET_ASSERT(appResrc_E0B1B0_ret_t, value, 8);
 
-/// Size 0x2F0.
-typedef struct fldBGObj_tag
-{
-    s64 resId; ///< 0x0
-    u8 body[736]; ///< 0x8
-    s32 objFlags; ///< 0x2E8
-    u8 pad_2ec[4]; ///< 0x2EC
-} fldBGObj;
-SIZE_ASSERT(fldBGObj, 752);
-OFFSET_ASSERT(fldBGObj, resId, 0);
-OFFSET_ASSERT(fldBGObj, body, 8);
-OFFSET_ASSERT(fldBGObj, objFlags, 744);
-
 /// Size 0x70.
 typedef struct frFontResrc_tag
 {
@@ -3161,7 +3148,7 @@ s64 appResrcSetRotate(appResrcUnit *a0, f32 a1);
 s64 appResrcGetNode(appResrcUnit *a0);
 s64 appResrcSetMeshNode(s64 a1, s64 a2);
 s64 appResrcUpdateMeshNode(appResrcUnit *a0, char a1, f32 a2);
-s64 appResrcSetVisible(appResrcUnit *result, bool a1);
+void appResrcSetVisible(appResrcUnit *pUnit, u8 visible);
 s64 appResrcGetVisible_1(appResrcUnit *a0);
 void appResrcLightSetEnable(appResrcLightOwner *a0, char a1);
 s64 appResrcGetPhysicsSystem(appResrcUnit *a0);

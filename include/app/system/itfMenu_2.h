@@ -1328,7 +1328,7 @@ public:
 
     virtual u32 *dtor();
     virtual u32 *Destroy();
-    virtual s64 GetData();
+    virtual void *GetData();
     ~gameDaifugouTable();
 };
 SIZE_ASSERT(gameDaifugouTable, 64);
@@ -5769,7 +5769,7 @@ class royalMypalaceRefHolder
 {
 public:
     virtual ~royalMypalaceRefHolder();
-    virtual s64 GetData();
+    virtual void *GetData();
 };
 SIZE_ASSERT(royalMypalaceRefHolder, 8);
 #endif
@@ -5871,7 +5871,7 @@ s32 itfGaugeSourceSelectLevels(itfGaugeSource *a0, u32 a1);
 void itfMenuListCompact(itfMenuListWork *a0, s32 a1);
 s64 subSceneInit(fldScene *a0);
 s64 itfMenuMainUpdate(itfMenuMainWork *a0, gfdTask *a1, long double a2);
-void subSetSelectionNo(s64 a0);
+void subSetSelectionNo(s32 no);
 s32 itfMenuMainCheckStartInput(itfMenuMainContext *a0, s32 a1);
 s64 itfMenuResultBonusAdd(u32 a0, fldMenuTaskContext *a1, s64 a2);
 void itfMenuGaugeFormatLog(itfMenuStateWork *a0);
@@ -6167,6 +6167,7 @@ extern const char *royalMypalaceRefName;
 extern void **sndTaskListRoot HIDDEN;
 extern void(*itfMenuInitCallback)(void) HIDDEN;
 extern void(*itfMenuUpdateCallback)(s64, u64 *) HIDDEN;
+extern void *royalMypalaceRefData HIDDEN;
 extern s32 fldFugouPassKeyCode[0] HIDDEN;
 #ifdef __cplusplus
 }

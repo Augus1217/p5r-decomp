@@ -887,7 +887,7 @@ OFFSET_ASSERT(gfdVec3, z, 8);
 
 extern "C" {
 s64 btlUnitReleaseActor(btl::Unit *a0);
-s32 btlUnitIsNineFlag(s32 type);
+bool btlUnitIsNineFlag(s32 type);
 void btlUnitCopyRef(btlUnitRef *a0, btlUnitRef *a1);
 gfdVec3 btlUnitGetHomeX(btl::Unit *a0);
 void btlUnitUpdateRotation(btlCutsceneUnitView *a0, s64 a1, long double a2);

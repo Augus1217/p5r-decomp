@@ -1452,7 +1452,7 @@ OFFSET_ASSERT(gfdTaskParent, pChild, 96);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldLocalTaskFreeWork(gfdTask *a0);
+void fldLocalTaskFreeWork(gfdTask *pTask);
 void fclNameEntryInitWork(u64 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void fclNameEntryUpdateWork(u64 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 fldMainIsKeyFreeBootDone(void);
@@ -1489,7 +1489,7 @@ char fldLocalCheckBtlEndEnable(void);
 void fldLocalSetBtlEndEnable(char flag);
 s64 fldLocalBgmPlayTimeGet(void);
 void fldLocalSetBGMPlayTime(u64 playTime);
-char fldLocalGetBGMNo(void);
+u16 fldLocalGetBGMNo(void);
 ResrcFieldMng_t *fldLocalGetFldMngRes(void);
 void fldLocalSetBGSetupArg(s64 a0);
 void fldLocalGetMainParam(fldMainParam_t *pParam);
@@ -1778,7 +1778,7 @@ s64 j_cldGetSeason(s64 a1);
 void fldLocalReqFieldBGM(fldMainWork_t *pWork);
 s64 fldLocalEffectStart(gfdTask *a0, _VmathVector3 *a1, u64 a2, u64 a3, u64 a4);
 s64 fldLocalUpdateSoundPlayer(gfdTask *a1);
-s64 fldLocalSoundPlayerDestroy(gfdTask *a0);
+void fldLocalSoundPlayerDestroy(gfdTask *pTask);
 s64 fldLocalSetSndPause(fldLocalSndWork *pWork, s64 pause);
 s64 fldLocalUpdateCameraAisac(fldLocalCameraAisacWork *a0);
 void fldLocalSetBrightAdditionalAnim(appResrcUnit *result, f32 a1, u32 a3);
@@ -1804,6 +1804,7 @@ extern u8 fldLocalEncountDefault HIDDEN;
 extern fldLocalBtlEndFadeState fldLocalStatus HIDDEN;
 extern u8 fldLocalStartMode HIDDEN;
 extern void *fldLocalBGSetupArg HIDDEN;
+extern void *fldLocalDataPtr HIDDEN;
 extern u32 fldLocalDngSubRouteCount HIDDEN;
 extern fldLocalPartySave_t fldLocalPartySave HIDDEN;
 #ifdef __cplusplus

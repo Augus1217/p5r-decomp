@@ -171,7 +171,7 @@ OFFSET_ASSERT(evtCutInParam_t, OfsScl, 64);
 typedef struct evtCutInScreenTextureArg_tag
 {
     u8 unk0[96]; ///< 0x0
-    s64 pTexture; ///< 0x60
+    gfdTexture *pTexture; ///< 0x60
 } evtCutInScreenTextureArg;
 SIZE_ASSERT(evtCutInScreenTextureArg, 104);
 OFFSET_ASSERT(evtCutInScreenTextureArg, unk0, 0);
@@ -230,7 +230,7 @@ s64 cmmCommand_CUTIN_START2(void);
 s64 cmmCommand_CUTIN_START3(void);
 s64 cmmCommand_CUTIN_START4(void);
 s32 scrCommand_EVT_CUTIN_STOP(void);
-s32 evtCutInNormalizeType(s64 type);
+s32 evtCutInNormalizeType(s32 type);
 void evtCutInResetRate(void);
 s64 evtCutInTask(gfdTask *id, f32 deltaTime);
 void evtCutInShutdown(gfdTask *id);
@@ -241,7 +241,7 @@ void evtCutInDraw(s64 a0, evtCutInDrawWork *a1);
 void evtCutInClearDepth(u32 color, f32 depth);
 void FaceDraw(evtCutInFaceCell *a0, evtCutInFaceWork *a1, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7);
 void DrawPrimSprite2D(f32 X, f32 Y, f32 Z, f32 CX, f32 CY, f32 Scale, f32 Angle, u32 RGBA, gfdTexture *pTex, gfdRect *pUV, u32 Prio);
-s64 evtCutInClearDepthFar(void);
+void evtCutInClearDepthFar(void);
 void evtCutInAnimUpdate(evtCutInAnimMeshState *a0, evtCutInAnimMesh *a1);
 s32 evtCutInCheckSkip(evtCutInSkipWork *a0);
 extern const char evtCutInIdFormat[0] HIDDEN;
