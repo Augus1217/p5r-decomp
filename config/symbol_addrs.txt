@@ -51760,6 +51760,7 @@ _ZTVN3btl9AnimationE = 0x018BB600; // type:data size:0x10
 _ZN3btl9Animation4vtblE = 0x018BB610; // type:data size:0x6C0
 _ZTV20btlAnimationNodeList = 0x018BBCD0; // type:data size:0x10
 _ZN20btlAnimationNodeList4vtblE = 0x018BBCE0; // type:data size:0x20
+_ZTVN3btl4BossE = 0x018BBD00; // type:data size:0x10
 btlBossVtbl = 0x018BBD10; // type:data size:0x440
 _ZTVN3btl4boss4LOKIE = 0x018BD6E0; // type:data size:0x10
 _ZN3btl4boss4LOKI4vtblE = 0x018BD6F0; // type:data size:0x428
