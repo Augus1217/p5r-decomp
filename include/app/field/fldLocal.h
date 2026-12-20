@@ -1439,6 +1439,16 @@ OFFSET_ASSERT(fldVisitWork_t, visitCount, 536);
 OFFSET_ASSERT(fldVisitWork_t, lastTime, 540);
 OFFSET_ASSERT(fldVisitWork_t, unk220, 544);
 
+/// Size 0x68.
+typedef struct gfdTaskParent_tag
+{
+    u8 unk0[96]; ///< 0x0
+    s64 pChild; ///< 0x60
+} gfdTaskParent;
+SIZE_ASSERT(gfdTaskParent, 104);
+OFFSET_ASSERT(gfdTaskParent, unk0, 0);
+OFFSET_ASSERT(gfdTaskParent, pChild, 96);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

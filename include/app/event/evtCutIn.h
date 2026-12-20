@@ -225,7 +225,7 @@ void evtCutInRequestEPL(s32 FrameID, s32 ReqNo, s32 Mode);
 s32 evtCutInHasTask(s64 cutInId);
 s32 evtCutInIsBusy(void);
 s64 cmmCommand_CUTIN_START(void);
-s64 evtCutInRequest(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9);
+s64 evtCutInRequest(s32 kind, s32 id, s32 arg2, s32 arg3, s32 arg4, s32 type, s32 major, s32 minor, s32 flag);
 s64 cmmCommand_CUTIN_START2(void);
 s64 cmmCommand_CUTIN_START3(void);
 s64 cmmCommand_CUTIN_START4(void);

@@ -807,18 +807,6 @@ OFFSET_ASSERT(gfdTransformTo, scaleX, 28);
 OFFSET_ASSERT(gfdTransformTo, scaleY, 32);
 OFFSET_ASSERT(gfdTransformTo, scaleZ, 36);
 
-/// Size 0xC.
-typedef struct gfdVec3_tag
-{
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
-} gfdVec3;
-SIZE_ASSERT(gfdVec3, 12);
-OFFSET_ASSERT(gfdVec3, x, 0);
-OFFSET_ASSERT(gfdVec3, y, 4);
-OFFSET_ASSERT(gfdVec3, z, 8);
-
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -133,8 +133,8 @@ public:
     void SetCollision(s32 type);
     bool IsReady() const;
     void SetHPGauge(btl::Package *pkg, void *handle);
-    long double GetCollisionCenter() const;
-    f32 GetCollisionBottomCenter() const;
+    gfdVec3 GetCollisionCenter() const;
+    gfdVec3 GetCollisionBottomCenter() const;
     f32 GetCollisionHeight() const;
     void GetCollisionOffset() const;
     u64 *GetCollisionBottomOffset() const;
@@ -873,11 +873,23 @@ OFFSET_ASSERT(datEncountTable, extraData29, 41);
 OFFSET_ASSERT(datEncountTable, extraData2a, 42);
 OFFSET_ASSERT(datEncountTable, extraData2b, 43);
 
+/// Size 0xC.
+typedef struct gfdVec3_tag
+{
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+} gfdVec3;
+SIZE_ASSERT(gfdVec3, 12);
+OFFSET_ASSERT(gfdVec3, x, 0);
+OFFSET_ASSERT(gfdVec3, y, 4);
+OFFSET_ASSERT(gfdVec3, z, 8);
+
 extern "C" {
 s64 btlUnitReleaseActor(btl::Unit *a0);
 s32 btlUnitIsNineFlag(s32 type);
 void btlUnitCopyRef(btlUnitRef *a0, btlUnitRef *a1);
-f32 btlUnitGetHomeX(btl::Unit *a0);
+gfdVec3 btlUnitGetHomeX(btl::Unit *a0);
 void btlUnitUpdateRotation(btlCutsceneUnitView *a0, s64 a1, long double a2);
 long double j__ZN3btl4Unit17GetCenterPositionEv(btl::Unit *a0);
 bool btlUnitCanBeHit(datUnit *a0);

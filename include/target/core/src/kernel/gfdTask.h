@@ -3,20 +3,10 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x68.
-typedef struct gfdTaskParent_tag
-{
-    u8 unk0[96]; ///< 0x0
-    s64 pChild; ///< 0x60
-} gfdTaskParent;
-SIZE_ASSERT(gfdTaskParent, 104);
-OFFSET_ASSERT(gfdTaskParent, unk0, 0);
-OFFSET_ASSERT(gfdTaskParent, pChild, 96);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTaskHandle *gfdTaskStartCore(gfdTaskParent *a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, s64 a10);
+gfdTask *gfdTaskStartCore(gfdTask *pParent, const char *pName, s32 updatePrio, s32 renderPrio, s32 startTimer, u32 shutdownTimer, s32(*updateFunc)(gfdTask *, f32), s32(*renderFunc)(gfdTask *), void(*shutdownFunc)(gfdTask *), void *workData, void *pWork);
 void gfdTaskKill(gfdTask *pTask);
 char gfdTaskExist(gfdTask *id);
 gfdTask *gfdTaskFindByName(char *pStr);
