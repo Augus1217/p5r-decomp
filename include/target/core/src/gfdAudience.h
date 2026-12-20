@@ -136,6 +136,36 @@ typedef struct itfAllocatorRef_tag
 SIZE_ASSERT(itfAllocatorRef, 8);
 OFFSET_ASSERT(itfAllocatorRef, pBlock, 0);
 
+/// Size 0x10B0.
+typedef struct itfAudienceWork_tag
+{
+    u8 unk0[2952]; ///< 0x0
+    u8 textBuf[256]; ///< 0xB88
+    s32 columnNum; ///< 0xC88
+    u8 slotText[4][256]; ///< 0xC8C
+    s32 state; ///< 0x108C
+    s32 posX; ///< 0x1090
+    s32 posY; ///< 0x1094
+    s32 itemIdx; ///< 0x1098
+    s32 itemNum; ///< 0x109C
+    s64 pData; ///< 0x10A0
+    s32 dataSize; ///< 0x10A8
+    u8 unk10ac[4]; ///< 0x10AC
+} itfAudienceWork;
+SIZE_ASSERT(itfAudienceWork, 4272);
+OFFSET_ASSERT(itfAudienceWork, unk0, 0);
+OFFSET_ASSERT(itfAudienceWork, textBuf, 2952);
+OFFSET_ASSERT(itfAudienceWork, columnNum, 3208);
+OFFSET_ASSERT(itfAudienceWork, slotText, 3212);
+OFFSET_ASSERT(itfAudienceWork, state, 4236);
+OFFSET_ASSERT(itfAudienceWork, posX, 4240);
+OFFSET_ASSERT(itfAudienceWork, posY, 4244);
+OFFSET_ASSERT(itfAudienceWork, itemIdx, 4248);
+OFFSET_ASSERT(itfAudienceWork, itemNum, 4252);
+OFFSET_ASSERT(itfAudienceWork, pData, 4256);
+OFFSET_ASSERT(itfAudienceWork, dataSize, 4264);
+OFFSET_ASSERT(itfAudienceWork, unk10ac, 4268);
+
 /// Size 0x18.
 typedef struct itfBackMenu_tag
 {

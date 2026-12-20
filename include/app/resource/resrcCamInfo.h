@@ -4,6 +4,16 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
+/// Size 0x1F0.
+typedef struct ResrcCamInfoWork_tag
+{
+    u8 unk0[488]; ///< 0x0
+    s64 hizHandle; ///< 0x1E8
+} ResrcCamInfoWork;
+SIZE_ASSERT(ResrcCamInfoWork, 496);
+OFFSET_ASSERT(ResrcCamInfoWork, unk0, 0);
+OFFSET_ASSERT(ResrcCamInfoWork, hizHandle, 488);
+
 /// Size 0x20.
 typedef struct appResrcPlane_tag
 {

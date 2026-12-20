@@ -696,6 +696,58 @@ OFFSET_ASSERT(fclShopBaseTalkWork, voiceKey, 508);
 OFFSET_ASSERT(fclShopBaseTalkWork, unk1fe, 510);
 OFFSET_ASSERT(fclShopBaseTalkWork, isDone, 2486);
 
+/// Size 0x9A8.
+typedef struct fclShopBaseWork_tag
+{
+    s32 flagBits; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s16 typeId; ///< 0x8
+    u8 unka[6]; ///< 0xA
+    s64 pTask; ///< 0x10
+    u8 unk18[16]; ///< 0x18
+    s64 pItem; ///< 0x28
+    u8 unk30[462]; ///< 0x30
+    s16 equipSellCursor; ///< 0x1FE
+    s16 equipConfCursor; ///< 0x200
+    s16 sellCursor; ///< 0x202
+    u8 unk204[1884]; ///< 0x204
+    s64 pCallback; ///< 0x960
+    s64 pTable; ///< 0x968
+    s64 pNextWork; ///< 0x970
+    s64 pSubWork; ///< 0x978
+    u8 unk980[16]; ///< 0x980
+    s64 pAux; ///< 0x990
+    u8 unk998[8]; ///< 0x998
+    u8 flag; ///< 0x9A0
+    u8 unk9a1[1]; ///< 0x9A1
+    s16 state; ///< 0x9A2
+    u8 unk9a4[4]; ///< 0x9A4
+} fclShopBaseWork_t;
+SIZE_ASSERT(fclShopBaseWork_t, 2472);
+OFFSET_ASSERT(fclShopBaseWork_t, flagBits, 0);
+OFFSET_ASSERT(fclShopBaseWork_t, unk4, 4);
+OFFSET_ASSERT(fclShopBaseWork_t, typeId, 8);
+OFFSET_ASSERT(fclShopBaseWork_t, unka, 10);
+OFFSET_ASSERT(fclShopBaseWork_t, pTask, 16);
+OFFSET_ASSERT(fclShopBaseWork_t, unk18, 24);
+OFFSET_ASSERT(fclShopBaseWork_t, pItem, 40);
+OFFSET_ASSERT(fclShopBaseWork_t, unk30, 48);
+OFFSET_ASSERT(fclShopBaseWork_t, equipSellCursor, 510);
+OFFSET_ASSERT(fclShopBaseWork_t, equipConfCursor, 512);
+OFFSET_ASSERT(fclShopBaseWork_t, sellCursor, 514);
+OFFSET_ASSERT(fclShopBaseWork_t, unk204, 516);
+OFFSET_ASSERT(fclShopBaseWork_t, pCallback, 2400);
+OFFSET_ASSERT(fclShopBaseWork_t, pTable, 2408);
+OFFSET_ASSERT(fclShopBaseWork_t, pNextWork, 2416);
+OFFSET_ASSERT(fclShopBaseWork_t, pSubWork, 2424);
+OFFSET_ASSERT(fclShopBaseWork_t, unk980, 2432);
+OFFSET_ASSERT(fclShopBaseWork_t, pAux, 2448);
+OFFSET_ASSERT(fclShopBaseWork_t, unk998, 2456);
+OFFSET_ASSERT(fclShopBaseWork_t, flag, 2464);
+OFFSET_ASSERT(fclShopBaseWork_t, unk9a1, 2465);
+OFFSET_ASSERT(fclShopBaseWork_t, state, 2466);
+OFFSET_ASSERT(fclShopBaseWork_t, unk9a4, 2468);
+
 /// Size 0x4.
 struct fclShopBase_9D9C80_ret_t
 {
