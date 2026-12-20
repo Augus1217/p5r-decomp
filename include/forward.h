@@ -16877,9 +16877,6 @@ namespace btl { namespace event { class CutscenePlayer; } }
 namespace btl { namespace event { struct CutscenePlayer_7D0_t_0_t; } }
 namespace btl { namespace event { struct CutscenePlayer_7D0_t_28_t; } }
 namespace btl { namespace event { struct Script; } }
-namespace btl { namespace flag { struct Debug; } }
-namespace btl { namespace flag { struct Encount; } }
-namespace btl { namespace flag { struct State; } }
 namespace btl { class guiAmmo; }
 namespace btl { struct guiAmmo_F0_t; }
 namespace btl { struct guiAmmo_F0_t_28_t; }

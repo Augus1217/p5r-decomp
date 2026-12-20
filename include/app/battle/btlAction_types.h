@@ -13626,57 +13626,63 @@ SIZE_ASSERT(btlOrderSortSwapTarget, 8);
 OFFSET_ASSERT(btlOrderSortSwapTarget, pUnit, 0);
 
 #ifdef __cplusplus
-namespace btl { namespace flag { 
-/// Size 0x4.
-struct State
-{
-    s32 Running; ///< 0x0
-};
-} }
-SIZE_ASSERT(btl::flag::State, 4);
-OFFSET_ASSERT(btl::flag::State, Running, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { namespace flag { 
-/// Size 0x4.
-struct Encount
-{
-    s32 RequestSteup; ///< 0x0
-};
-} }
-SIZE_ASSERT(btl::flag::Encount, 4);
-OFFSET_ASSERT(btl::flag::Encount, RequestSteup, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { namespace flag { 
-/// Size 0x4.
-struct Debug
-{
-    s32 CameraFree; ///< 0x0
-};
-} }
-SIZE_ASSERT(btl::flag::Debug, 4);
-OFFSET_ASSERT(btl::flag::Debug, CameraFree, 0);
-#endif
-
-#ifdef __cplusplus
 namespace btl { 
 /// Size 0x10.
 struct Flags
 {
     u8 m_unk0[4]; ///< 0x0
-    btl::flag::State State; ///< 0x4
-    btl::flag::Encount Encount; ///< 0x8
-    btl::flag::Debug Debug; ///< 0xC
+    u32 Running : 1; ///< 0x4 bit 0
+    u32 Fighting : 1; ///< 0x4 bit 1
+    u32 LoadedStage : 1; ///< 0x4 bit 2
+    u32 LoadedUnit : 1; ///< 0x4 bit 3
+    u32 SkillAffect : 1; ///< 0x4 bit 4
+    u32 ShowPanel : 1; ///< 0x4 bit 5
+    u32 ShowInfoSupport : 1; ///< 0x4 bit 6
+    u32 Turn : 1; ///< 0x4 bit 7
+    u32 Cost : 1; ///< 0x4 bit 8
+    u32 LookAt : 1; ///< 0x4 bit 9
+    u32 Launcher : 1; ///< 0x4 bit 10
+    u32 SwitchFormation : 1; ///< 0x4 bit 11
+    u32 SwitchIntimidationFormation : 1; ///< 0x4 bit 12
+    u32 SwitchPinchFormation : 1; ///< 0x4 bit 13
+    u32 SwitchNormalFormation : 1; ///< 0x4 bit 14
+    u32 SwitchAdvantageousFormation : 1; ///< 0x4 bit 15
+    u32 SwitchHoldUpFormation : 1; ///< 0x4 bit 16
+    u32 Interruption : 1; ///< 0x4 bit 17
+    u32 Result : 1; ///< 0x4 bit 18
+    u32 HoldUp : 1; ///< 0x4 bit 19
+    u32 Intimidation : 1; ///< 0x4 bit 20
+    u32 Event : 1; ///< 0x4 bit 21
+    u32 Alert : 1; ///< 0x4 bit 22
+    u32 ShowButtonPush : 1; ///< 0x4 bit 23
+    u32 Slow : 1; ///< 0x4 bit 24
+    u32 AllyEscape : 1; ///< 0x4 bit 25
+    u32 ShakeCamera : 1; ///< 0x4 bit 26
+    u32 ConcertedAction : 1; ///< 0x4 bit 27
+    u32 RushWait : 1; ///< 0x4 bit 28
+    u32 HoldUpOccurInSingleHero : 1; ///< 0x4 bit 29
+    u32 ReSortOrder : 1; ///< 0x4 bit 30
+    u32 m_unkState : 1; ///< 0x4 bit 31
+    u32 RequestSteup : 1; ///< 0x8 bit 0
+    u32 EndSteup : 1; ///< 0x8 bit 1
+    u32 RequestFadeIn : 1; ///< 0x8 bit 2
+    u32 EndFadeIn : 1; ///< 0x8 bit 3
+    u32 RequestLoad : 1; ///< 0x8 bit 4
+    u32 ReleasableFieldResource : 1; ///< 0x8 bit 5
+    u32 m_unkEncount : 26; ///< 0x8 bit 6
+    u32 CameraFree : 1; ///< 0xC bit 0
+    u32 NavPath : 1; ///< 0xC bit 1
+    u32 Order : 1; ///< 0xC bit 2
+    u32 Pause : 1; ///< 0xC bit 3
+    u32 DebugSlow : 1; ///< 0xC bit 4
+    u32 Efficacy : 1; ///< 0xC bit 5
+    u32 SwitchCamera : 1; ///< 0xC bit 6
+    u32 Recording : 1; ///< 0xC bit 7
+    u32 m_unkDebug : 24; ///< 0xC bit 8
 };
 }
 SIZE_ASSERT(btl::Flags, 16);
 OFFSET_ASSERT(btl::Flags, m_unk0, 0);
-OFFSET_ASSERT(btl::Flags, State, 4);
-OFFSET_ASSERT(btl::Flags, Encount, 8);
-OFFSET_ASSERT(btl::Flags, Debug, 12);
 #endif
 
 #ifdef __cplusplus
@@ -21202,13 +21208,16 @@ OFFSET_ASSERT(fldFieldObjAdd, unk26c, 624);
 /// Size 0x278.
 typedef struct fldFieldObjClear_tag
 {
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 unk26c; ///< 0x270
+    u8 unk0[616]; ///< 0x0
+#ifdef __cplusplus
+    btl::Flags m_Flags; ///< 0x268
+#else
+    u8 m_Flags[16]; ///< 0x268
+#endif
 } fldFieldObjClear;
 SIZE_ASSERT(fldFieldObjClear, 632);
 OFFSET_ASSERT(fldFieldObjClear, unk0, 0);
-OFFSET_ASSERT(fldFieldObjClear, unk26c, 624);
+OFFSET_ASSERT(fldFieldObjClear, m_Flags, 616);
 
 /// Size 0x278.
 typedef struct fldFieldObjCreate_tag
