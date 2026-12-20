@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmmGetPLAYERtoID(s64 a1, s64 a2);
+bool cmmGetPLAYERtoID(u16 pcId, s32 type);
 s32 btlWorkCheckFlag(void);
 #ifdef __cplusplus
 }

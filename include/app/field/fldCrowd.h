@@ -176,7 +176,7 @@ OFFSET_ASSERT(fldCrowdObjScale, unk20, 32);
 typedef struct fldCrowdObjTransformTarget_tag
 {
     u8 unk0[80]; ///< 0x0
-    s64 pNode; ///< 0x50
+    gfdNode *pNode; ///< 0x50
 } fldCrowdObjTransformTarget;
 SIZE_ASSERT(fldCrowdObjTransformTarget, 88);
 OFFSET_ASSERT(fldCrowdObjTransformTarget, unk0, 0);
@@ -354,7 +354,7 @@ typedef struct fldModelNode_tag
     u8 unk5[67]; ///< 0x5
     s32 partCount; ///< 0x48
     u8 unk4c[4]; ///< 0x4C
-    s64 pNode; ///< 0x50
+    gfdNode *pNode; ///< 0x50
     u8 unk58[56]; ///< 0x58
     s64 pResrcs; ///< 0x90
 } fldModelNode;
@@ -425,7 +425,7 @@ OFFSET_ASSERT(fldUnitAnimalAction, pSlotCounts, 392);
 typedef struct fldUnitAnimalBuffer_tag
 {
     u8 unk0[80]; ///< 0x0
-    s64 pNode; ///< 0x50
+    gfdNode *pNode; ///< 0x50
 } fldUnitAnimalBuffer;
 SIZE_ASSERT(fldUnitAnimalBuffer, 88);
 OFFSET_ASSERT(fldUnitAnimalBuffer, unk0, 0);
@@ -569,20 +569,46 @@ OFFSET_ASSERT(fldUnitAnimalTimer, pNode, 80);
 OFFSET_ASSERT(fldUnitAnimalTimer, timer, 88);
 OFFSET_ASSERT(fldUnitAnimalTimer, unk5c, 92);
 
+/// Size 0x10.
+typedef struct fldVecEntry_tag
+{
+    s32 entryId; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 field_8; ///< 0x8
+    s32 state; ///< 0xC
+} fldVecEntry;
+SIZE_ASSERT(fldVecEntry, 16);
+OFFSET_ASSERT(fldVecEntry, entryId, 0);
+OFFSET_ASSERT(fldVecEntry, posX, 4);
+OFFSET_ASSERT(fldVecEntry, field_8, 8);
+OFFSET_ASSERT(fldVecEntry, state, 12);
+
+/// Size 0x10.
+struct gfdNode_FA9570_ret_t
+{
+    s32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    s64 posZ; ///< 0x8
+};
+SIZE_ASSERT(gfdNode_FA9570_ret_t, 16);
+OFFSET_ASSERT(gfdNode_FA9570_ret_t, posX, 0);
+OFFSET_ASSERT(gfdNode_FA9570_ret_t, posY, 4);
+OFFSET_ASSERT(gfdNode_FA9570_ret_t, posZ, 8);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 void fldCrowdObjUpdate(fldCrowdMng *a0);
 void fldModelListUpdate(fldUnitAnimalAction *a0);
-s64 fldModelCompareDepth(fldSortKey *a0, fldSortKeyRef *a1);
+s32 fldModelCompareDepth(fldSortKey *a0, fldSortKeyRef *a1);
 s64 *fldModelCreate(fldModelInfo *a0, s64 a1);
 s32 fldModelSetFlag(fldUnitAnimalSlot *a0);
 s32 fldCrowdObjRequest(fldCrowdObjLoad *a0);
 s32 fldCrowdObjSetup(fldCrowdObj *a0, s64 a1);
-void fldVecTableGetEntry(s64 a0, s32 a1, fldSpdKeyFrames *a2);
+void fldVecTableGetEntry(fldVecEntry *a0, s32 a1, fldSpdKeyFrames *a2);
 s64 fldModelSetScale(fldUnitAnimalTimer *a0, _VmathVector3 *a1);
 void fldModelNop(s64 a0, s32 a1);
-s64 fldCrowdObjSetTranslate(fldCrowdObjTransformTarget *a0, _VmathQuat *a1);
+void fldCrowdObjSetTranslate(fldCrowdObjTransformTarget *a0, _VmathVector3 *a1);
 void fldCrowdObjSetAlpha(fldCrowdObj *a0, s32 a1, u8 a2);
 appResrcUnit *fldCrowdObjRelease(fldCrowdObjUnload *a0);
 void fldModelDestroy(fldModelNode *a0);
@@ -590,13 +616,13 @@ void fldModelDetach(fldModelNode *a0);
 void fldModelAttach(fldModelNode *a0);
 fldAnimalResult *fldTypeGetEntry(s64 a1);
 void fldCrowdObjUpdateExt(s32 *a0, fldCrowdTargetPosExt *a1, long double a2, long double a3);
-void fldVecCalcAngle(fldUnitAnimalPoint *a0, long double a1);
+f32 fldVecCalcAngle(fldUnitAnimalPoint *a0);
 void fldYawCalcQuat(fldPCDPosQuery *a0, f32 a1);
 void fldCrowdObjUpdateMove(fldUnitAnimalParam *a0, fldCrowdTargetPos *a1, f32 *a3, long double a4, long double a5);
 void fldCrowdObjSetPartFlag(fldCrowdObjFlags *a0, s32 a1, bool a2);
 void fldCrowdObjFadeIn(fldCrowdObjFade *a0, s32 a1, s32 a2);
 void fldCrowdObjFadeOut(fldCrowdObjFade *a0, s32 a1, s32 a2);
-s64 fldModelGetNodeInfo(fldUnitAnimalBuffer *a0);
+gfdNode_FA9570_ret_t *fldModelGetNodeInfo(fldUnitAnimalBuffer *a0);
 void fldCrowdObjSetAnim(fldCrowdObjAnim *a0, u32 a1, u32 a2, f32 a3, f32 a4);
 void fldCrowdObjSetColor(fldCrowdObjAnim *a0, s32 a1, s32 a2);
 extern u32 fldCrowdAnimIds[4] HIDDEN;

@@ -26,8 +26,8 @@ void cmmMiscSetComplete(u32 a0);
 bool cmmMiscGetComplete(s64 id);
 s32 cmmMiscCheckMember(s64 format);
 s32 cmmIdCheckFlag(s64 a1);
-s32 cmmFuncGetEnableState(s64 a1);
-s64 cmmFuncIsEnable(s64 a1);
+s32 cmmFuncGetEnableState(s32 id);
+bool cmmFuncIsEnable(s32 id);
 extern void *cmmMiscCounts HIDDEN;
 #ifdef __cplusplus
 }

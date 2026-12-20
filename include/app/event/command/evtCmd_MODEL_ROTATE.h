@@ -17,7 +17,7 @@ OFFSET_ASSERT(evtCommandArgDestroyRotate, pMoverState, 56);
 typedef struct evtCommandMoverState_tag
 {
     u8 unk0[64]; ///< 0x0
-    s64 pMover; ///< 0x40
+    utlMoverWork_s *pMover; ///< 0x40
 } evtCommandMoverState;
 SIZE_ASSERT(evtCommandMoverState, 72);
 OFFSET_ASSERT(evtCommandMoverState, unk0, 0);

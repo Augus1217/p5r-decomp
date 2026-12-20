@@ -6828,7 +6828,7 @@ class btlBossBANKActionList
 {
 public:
     virtual ~btlBossBANKActionList();
-    s64 CreateNode(s64 a0, s64 a3, s64 a4);
+    btlBossUnitNode *CreateNode(s64 a0, s64 a1, s64 a2);
     void DeleteNode(btlBossUnitNode *pNode);
 };
 SIZE_ASSERT(btlBossBANKActionList, 8);
@@ -30467,18 +30467,6 @@ OFFSET_ASSERT(gfdNodeLink_tag_8_t, vecB, 176);
 OFFSET_ASSERT(gfdNodeLink_tag_8_t, vecC, 192);
 OFFSET_ASSERT(gfdNodeLink_tag_8_t, unkd0, 208);
 OFFSET_ASSERT(gfdNodeLink_tag_8_t, unkd8, 216);
-
-/// Size 0x10.
-struct gfdNode_FA9570_ret_t
-{
-    s32 posX; ///< 0x0
-    f32 posY; ///< 0x4
-    s64 posZ; ///< 0x8
-};
-SIZE_ASSERT(gfdNode_FA9570_ret_t, 16);
-OFFSET_ASSERT(gfdNode_FA9570_ret_t, posX, 0);
-OFFSET_ASSERT(gfdNode_FA9570_ret_t, posY, 4);
-OFFSET_ASSERT(gfdNode_FA9570_ret_t, posZ, 8);
 
 /// Size 0x20.
 struct gfdNode_tag_110_t

@@ -2089,7 +2089,7 @@ s64 cmpMemoryCardStart(void);
 char cmpCalendarCheckEnd(gfdTask *proc);
 s64 cmpMemoryCardStop(void);
 s64 cmpDrawQueue(gfdTask *a1);
-s64 cmpMessageDraw(s64 a1);
+void cmpMessageDraw(void *a1);
 u32 *cmpSystemMenuTaskDestroy(cmpSystemMenuTaskBase *a0);
 #ifdef __cplusplus
 u32 *cmpSystemMenuTaskFree(cmpSystemMenuTask *a1);
@@ -2105,7 +2105,7 @@ s64 cmpMainTaskUpdate(gfdTask *a1, long double a2);
 void **cmpDofTaskFree(gfdTask *a0);
 gfdTask *cmpSystemTaskNotify(void);
 void TestDrawTextCallBack(cmpMainPanelWork *a0, u8 a1);
-s64 cmpMainTaskGet(void);
+gfdTask *cmpMainTaskGet(void);
 s64 cmpStatusSkillPageDraw(s64 a0, cmpStatusSkillPageState *a1);
 s64 cmpCampMenuEnter(void);
 s64 cmpSystemSeqStartTutorialFromArg(cmpSystemSeqStartArg *a0);

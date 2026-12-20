@@ -14,7 +14,7 @@ s64 btlControlMoveRoutePathActor(btlControlRoutePathActor *a0, btlControlRoutePa
 s32 btlControlUpdateRouteCutscene(u64 a0, btlControlRoutePathContext *a1, btl::Unit *a2);
 s64 btlControlUpdateRoutePathIdle(btlControlRoutePathIdle *a0, btlControlRoutePathRefs *a1);
 btl::Unit *btlControlFindRouteCollisionUnit(f32 a0, f32 a1, f32 a2, f32 a3, long double a4);
-s64 btlCheckCommunityPlayer(s64 playerId);
+bool btlCheckCommunityPlayer(s32 type);
 extern const char *btlControlBaseVtable HIDDEN;
 extern const char *btlControlRoutePathVtable HIDDEN;
 extern const char *btlControlClassRef HIDDEN;

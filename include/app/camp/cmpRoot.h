@@ -443,7 +443,7 @@ OFFSET_ASSERT(cmpRootEndState, endFlag, 1040);
 typedef struct cmpRootInitState_tag
 {
     s64 pSkillObj; ///< 0x0
-    s64 pSkillRes; ///< 0x8
+    utlRefCounted2 *pSkillRes; ///< 0x8
     s64 pCtx; ///< 0x10
     s64 pItemObj; ///< 0x18
     s64 pItemRes; ///< 0x20
@@ -875,7 +875,7 @@ typedef struct cmpRootTaskWork_tag
 {
     s64 pVtable; ///< 0x0
     cmpRootTaskAllocator *pAllocator; ///< 0x8
-    s64 pRef; ///< 0x10
+    utlRefCounted2 *pRef; ///< 0x10
 } cmpRootTaskWork;
 SIZE_ASSERT(cmpRootTaskWork, 24);
 OFFSET_ASSERT(cmpRootTaskWork, pVtable, 0);
@@ -1449,7 +1449,7 @@ char cmpPadSyncCampRoot(_cmp_root_draw_type *a0);
 s32 cmpRootGetEndFlag(cmpRootEndState *a0);
 s32 cmpRootCursorStep(cmpRootCursorRing *a0, s32 a1);
 void cmpRootPanelFree(cmpRootPanelWork *a0, cmpRootPanelRef *a1);
-s64 cmpRootStatusShow(cmpRootStatusHost *a0, char a1, char a2);
+void cmpRootStatusShow(cmpRootStatusHost *a0, char a1, char a2);
 bool cmpRootStatusPoll(cmpRootStatusHost *a0);
 void cmpChgCursorCampRoot(cmpRootCursorWork *a0, s64 a1);
 u32 *cmpRootObjectInit(cmpRootObject *a0);
