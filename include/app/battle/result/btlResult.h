@@ -106,7 +106,22 @@ typedef struct btlResultWork_tag
     s32 resultCount; ///< 0xF0
     u8 unkf4[3400]; ///< 0xF4
     btlResultData_t eventData; ///< 0xE3C
-    u8 unke94[380]; ///< 0xE94
+    u8 unke94[20]; ///< 0xE94
+    sub_677AF0_ret_t *pPlayerMesh[9]; ///< 0xEA8
+    u8 unkef0[72]; ///< 0xEF0
+    s64 pBannerMesh; ///< 0xF38
+    gfdNode *pBannerNode; ///< 0xF40
+    s64 pExpMesh; ///< 0xF48
+    gfdNode *pExpNode; ///< 0xF50
+    s64 pMoneyMesh; ///< 0xF58
+    s64 pItemMesh; ///< 0xF60
+    s64 pBonusMesh; ///< 0xF68
+    s64 pBonusIconMesh; ///< 0xF70
+    u8 unkf78[112]; ///< 0xF78
+    s64 pFrameMesh; ///< 0xFE8
+    s64 pSprite; ///< 0xFF0
+    s64 pBackPlateHandle; ///< 0xFF8
+    u8 unk1000[16]; ///< 0x1000
     u8 bNoInput; ///< 0x1010
     u8 bAutoSkip; ///< 0x1011
     u8 unk1012[6]; ///< 0x1012
@@ -138,6 +153,21 @@ OFFSET_ASSERT(btlResultWork_t, resultCount, 240);
 OFFSET_ASSERT(btlResultWork_t, unkf4, 244);
 OFFSET_ASSERT(btlResultWork_t, eventData, 3644);
 OFFSET_ASSERT(btlResultWork_t, unke94, 3732);
+OFFSET_ASSERT(btlResultWork_t, pPlayerMesh, 3752);
+OFFSET_ASSERT(btlResultWork_t, unkef0, 3824);
+OFFSET_ASSERT(btlResultWork_t, pBannerMesh, 3896);
+OFFSET_ASSERT(btlResultWork_t, pBannerNode, 3904);
+OFFSET_ASSERT(btlResultWork_t, pExpMesh, 3912);
+OFFSET_ASSERT(btlResultWork_t, pExpNode, 3920);
+OFFSET_ASSERT(btlResultWork_t, pMoneyMesh, 3928);
+OFFSET_ASSERT(btlResultWork_t, pItemMesh, 3936);
+OFFSET_ASSERT(btlResultWork_t, pBonusMesh, 3944);
+OFFSET_ASSERT(btlResultWork_t, pBonusIconMesh, 3952);
+OFFSET_ASSERT(btlResultWork_t, unkf78, 3960);
+OFFSET_ASSERT(btlResultWork_t, pFrameMesh, 4072);
+OFFSET_ASSERT(btlResultWork_t, pSprite, 4080);
+OFFSET_ASSERT(btlResultWork_t, pBackPlateHandle, 4088);
+OFFSET_ASSERT(btlResultWork_t, unk1000, 4096);
 OFFSET_ASSERT(btlResultWork_t, bNoInput, 4112);
 OFFSET_ASSERT(btlResultWork_t, bAutoSkip, 4113);
 OFFSET_ASSERT(btlResultWork_t, unk1012, 4114);

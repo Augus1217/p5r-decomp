@@ -26,7 +26,8 @@ INCLUDE_ASM(btlResultTaskStart);
 INCLUDE_ASM(btlResultTaskIsBusy);
 sub_677AF0_ret_t *btlResultGetPlayerMesh(gfdTask *a1, u32 a2)
 {
-    return a1->workData->paramSlots[a2];
+    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    return pWork->pPlayerMesh[a2];
 }
 
 INCLUDE_ASM(btlResultGetPartyMesh);
@@ -34,59 +35,70 @@ INCLUDE_ASM(btlResultGetPlayerNode);
 INCLUDE_ASM(btlResultGetPartyNode);
 s64 btlResultGetBannerMesh(gfdTask *a1)
 {
-    return a1->workData->texColor;
+    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    return pWork->pBannerMesh;
 }
 
 gfdNode *btlResultGetBannerNode(gfdTask *a1)
 {
-    return a1->workData->texMask;
+    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    return pWork->pBannerNode;
 }
 
 s64 btlResultGetExpMesh(gfdTask *a1)
 {
-    return a1->workData->texBack;
+    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    return pWork->pExpMesh;
 }
 
 gfdNode *btlResultGetExpNode(gfdTask *a1)
 {
-    return a1->workData->acceTween;
+    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    return pWork->pExpNode;
 }
 
 s64 btlResultGetMoneyMesh(gfdTask *a1)
 {
-    return a1->workData->blendVal;
+    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    return pWork->pMoneyMesh;
 }
 
 s64 btlResultGetItemMesh(gfdTask *a1)
 {
-    return a1->workData->rateTimer;
+    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    return pWork->pItemMesh;
 }
 
 s64 btlResultGetBonusMesh(gfdTask *a1)
 {
-    return a1->workData->rateRange;
+    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    return pWork->pBonusMesh;
 }
 
 s64 btlResultGetBonusIconMesh(gfdTask *a1)
 {
-    return a1->workData->fadeTween;
+    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    return pWork->pBonusIconMesh;
 }
 
 s64 btlResultGetFrameMesh(gfdTask *a1)
 {
-    return a1->workData->offsetPos;
+    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    return pWork->pFrameMesh;
 }
 
 INCLUDE_ASM(btlResultSetLevelUpMesh);
 INCLUDE_ASM(btlResultGetLevelUpMesh);
 s64 btlResultGetSprite(gfdTask *a1)
 {
-    return a1->workData->taskUid;
+    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    return pWork->pSprite;
 }
 
 s64 btlResultGetBackPlateHandle(gfdTask *a1)
 {
-    return a1->workData->pLinkedTask;
+    btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
+    return pWork->pBackPlateHandle;
 }
 
 INCLUDE_ASM(btlResultGetPrimHandleA);
