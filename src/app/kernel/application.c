@@ -8,3 +8,4 @@ INCLUDE_ASM(appOnIdle);
 INCLUDE_ASM(appShutdown);
 INCLUDE_ASM(appCaptureLockUpdate);
 INCLUDE_ASM(appCaptureLockClear);
+INCLUDE_ASM(cmpNopReturn);

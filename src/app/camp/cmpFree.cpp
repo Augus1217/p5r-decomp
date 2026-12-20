@@ -43,7 +43,7 @@ s64 cmpLoadResidentResrc(void)
 }
 
 INCLUDE_ASM(cmpDrawTitleSprites);
-INCLUDE_ASM(_ZN15gameNetSequenceD1Ev);
+INCLUDE_ASM(_ZN15campNetSequenceD1Ev);
 INCLUDE_ASM(_ZN15campNetSequenceD0Ev);
 INCLUDE_ASM(scrTrophyRequest);
 INCLUDE_ASM(scrCommand_TROPHY_REQUEST);

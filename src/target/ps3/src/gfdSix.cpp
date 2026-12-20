@@ -14,19 +14,17 @@ void gfdSixAxisPrimaryResetFusion(gfdBufferStream *a0)
     if (a0->m_Count >= 1)
     {
         s64 i = 0;
-        u8 *pHandle = a0->m_unkc;
+        nn::hid::SixAxisSensorHandle *pHandle = a0->m_Handles;
         do
         {
-            j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got((nn::hid::SixAxisSensorHandle *)pHandle);
+            j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got(pHandle);
             i++;
-            pHandle += 4;
+            pHandle++;
         } while (i < a0->m_Count);
     }
 }
 
-void gfdDevNop2(s64 s64)
-{
-}
+INCLUDE_ASM(_ZN15gfdBufferStreamD1Ev);
 
 INCLUDE_ASM(_ZN13gfdBufferSinkD0Ev);
 INCLUDE_ASM(gfdSixAxisAltSetMode);
@@ -41,12 +39,12 @@ void gfdSixAxisAltResetFusion(gfdBufferSink *a0)
     if (a0->m_Count >= 1)
     {
         s64 i = 0;
-        u8 *pHandle = a0->m_unkc;
+        nn::hid::SixAxisSensorHandle *pHandle = a0->m_Handles;
         do
         {
-            j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got((nn::hid::SixAxisSensorHandle *)pHandle);
+            j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got(pHandle);
             i++;
-            pHandle += 4;
+            pHandle++;
         } while (i < a0->m_Count);
     }
 }
@@ -64,12 +62,12 @@ void gfdSixAxisExtResetFusion(gfdBufferQueue *a0)
     if (a0->m_Count >= 1)
     {
         s64 i = 0;
-        u8 *pHandle = a0->m_unkc;
+        nn::hid::SixAxisSensorHandle *pHandle = a0->m_Handles;
         do
         {
-            j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got((nn::hid::SixAxisSensorHandle *)pHandle);
+            j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got(pHandle);
             i++;
-            pHandle += 4;
+            pHandle++;
         } while (i < a0->m_Count);
     }
 }

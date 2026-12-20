@@ -9,16 +9,15 @@ INCLUDE_ASM(appStorageSlotEraseStart);
 INCLUDE_ASM(appStorageSlotErasePoll);
 #ifdef NON_MATCHING
 // 17/21 words differ
-s32 appStorageSlotEraseGetResult(s64 a1, s64 a2)
+s32 appStorageSlotEraseGetResult(appStorageDevice_s *pDevice, u32 index)
 {
-    u32 slot = a2;
-    appStorageDeviceGetUserData_ret_t *userData = appStorageDeviceGetUserData((appStorageDevice_s *)a1);
+    appStorageDeviceGetUserData_ret_t *userData = appStorageDeviceGetUserData(pDevice);
 
     if (((u8)userData->flags & 2) == 0)
     {
         return -4;
     }
-    switch ((userData->extra)[56 * slot])
+    switch ((userData->extra)[56 * index])
     {
     case 1:
         return 1;

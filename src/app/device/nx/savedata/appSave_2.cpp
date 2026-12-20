@@ -23,15 +23,13 @@ INCLUDE_ASM(appSaveDataConvertRecord);
 INCLUDE_ASM(appSaveDataPackWriteWithStateAlt);
 INCLUDE_ASM(appSaveDataCopyRecord);
 INCLUDE_ASM(appSaveDataPackAbort);
+INCLUDE_ASM(_ZN11appSaveCopyD0Ev);
 INCLUDE_ASM(_ZN11appSaveCopy5CloneEv);
 INCLUDE_ASM(_ZN11appSaveCopy6CopyToEP17nxSaveCopyArg_tag);
-INCLUDE_ASM(_ZN11appSaveCopyD1Ev);
-INCLUDE_ASM(_ZN15gameDeviceProxyD0Ev);
-INCLUDE_ASM(_ZN15gameDeviceProxy6InvokeEPm);
-
-void appDeviceNoop(s64 arg)
-{
-}
+INCLUDE_ASM(_ZN11appSaveCopy7OnResetEv);
+INCLUDE_ASM(_ZN11appSaveCopy7DestroyEv);
+INCLUDE_ASM(_ZN11appSaveCopy8DispatchEPl);
+INCLUDE_ASM(_ZN17appDeviceExporterD1Ev);
 
 INCLUDE_ASM(_ZN17appDeviceExporterD0Ev);
 INCLUDE_ASM(_ZN17appDeviceExporter5CloneEv);

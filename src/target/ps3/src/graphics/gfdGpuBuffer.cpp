@@ -16,27 +16,32 @@ gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBuffer *a0, s64 a1)
 
 INCLUDE_ASM(gfdGpuBufferRingNext);
 INCLUDE_ASM(gfdGpuBufferRingCreate);
-void gfdGpuBufferRingRelease(gfdGpuBufferRef **a1)
+#ifdef NON_MATCHING
+// clang inlines gfdGpuBufferRelease
+void gfdGpuBufferRingRelease(gfdGpuBuffer **ppBuffers)
 {
-    gfdGpuBufferRelease(a1[0]);
-    gfdGpuBufferRelease(a1[1]);
-    gfdGpuBufferRelease(a1[2]);
-    gfdChipFree(a1);
+    gfdGpuBufferRelease(ppBuffers[0]);
+    gfdGpuBufferRelease(ppBuffers[1]);
+    gfdGpuBufferRelease(ppBuffers[2]);
+    gfdChipFree(ppBuffers);
 }
+#else
+INCLUDE_ASM(gfdGpuBufferRingRelease);
+#endif
 
 INCLUDE_ASM(gfdGpuBufferLock);
 INCLUDE_ASM(gfdGpuBufferUnlock);
 INCLUDE_ASM(gfdGpuBufferCreate);
 INCLUDE_ASM(nxGfxCreateGpuBufferMemory);
-void gfdGpuBufferRelease(gfdGpuBufferRef *a0)
+void gfdGpuBufferRelease(gfdGpuBuffer *pBuffer)
 {
-    if (a0->pObject)
+    if (pBuffer->pContext)
     {
-        delete a0->pObject;
+        delete pBuffer->pContext;
     }
-    a0->pObject = nullptr;
-    a0->pOwner = 0;
-    gfdChipFree(a0);
+    pBuffer->pContext = nullptr;
+    pBuffer->pMemory = 0;
+    gfdChipFree(pBuffer);
 }
 
 INCLUDE_ASM(gfdGpuBufferMutexInitialize);

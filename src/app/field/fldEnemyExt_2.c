@@ -31,51 +31,40 @@ INCLUDE_ASM(fldEnemyListTaskStart);
 
 #ifdef NON_MATCHING
 // 36/54 words differ
-s64 fldEnemyListTaskEventProc(fldEnemyListTaskEvent *task, fldTaskEvent *evt, s64 result)
+utlTaskResult fldEnemyListTaskEventProc(fldEnemyListTaskEvent *pTask, fldTaskEvent *pEvent)
 {
-    s64 ret;
     utlCallRecord rec;
-
     s32 busy;
 
-    switch (evt->eventType)
+    switch (pEvent->eventType)
     {
     case -4:
-        if ((task->eventFlags & 1) != 0)
+        if ((pTask->eventFlags & 1) != 0)
         {
-            task->index = -1;
+            pTask->index = -1;
         }
-        task->flags |= 2;
-        utlTaskResultInitFinish(result);
-        break;
+        pTask->flags |= 2;
+        return utlTaskResultInitFinish();
     case -3:
-        utlTaskResultInitFinish(result);
-        break;
+        return utlTaskResultInitFinish();
     case -2:
-        nxSaveTaskThreadCreate((gameMenuTaskBase *)task);
-        utlTaskResultInitContinue(result);
-        break;
+        nxSaveTaskThreadCreate((gameMenuTaskBase *)pTask);
+        return utlTaskResultInitContinue();
     case 0:
-        busy = appSaveTaskGetBusy((s64)task);
+        busy = appSaveTaskGetBusy((s64)pTask);
         if ((busy & 1) != 0)
         {
             rec.callback = (s64)&fldEnemyListTaskCallbackTarget;
             rec.isEnabled = 1;
             rec.pFunc = (s64)&fldEnemyListTaskEventCallback;
             rec.uvOffset = 0;
-            utlCallbackSetAssign(&task->callbackSet, task, &rec);
-            utlTaskResultInitFinish(result);
+            utlCallbackSetAssign(&pTask->callbackSet, pTask, &rec);
+            return utlTaskResultInitFinish();
         }
-        else
-        {
-            utlTaskResultInitContinue(result);
-        }
-        break;
+        return utlTaskResultInitContinue();
     default:
-        utlTaskResultInitContinue(result);
-        break;
+        return utlTaskResultInitContinue();
     }
-    return ret;
 }
 
 #else

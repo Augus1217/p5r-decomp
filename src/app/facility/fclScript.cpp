@@ -75,7 +75,7 @@ INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_EX);
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s64 fclScript_CALL_WEAPON_SHOP_DATA_LOAD(void)
+s32 fclScript_CALL_WEAPON_SHOP_DATA_LOAD(void)
 {
     s32 timer = scrGetScriptTimer();
 
@@ -126,7 +126,7 @@ INCLUDE_ASM(fclScript_CALL_ITEM_SHOP_EX);
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s64 fclScriptCallItemShop(void)
+s32 fclScriptCallItemShop(void)
 {
     s32 timer = scrGetScriptTimer();
 
@@ -167,7 +167,7 @@ s64 fclScript_SET_COMBINE_SPECIAL_MODE(void)
 
 #ifdef NON_MATCHING
 // 1/16 words differ
-s64 fclScript_CALL_STAMP_SHOP(void)
+s32 fclScript_CALL_STAMP_SHOP(void)
 {
     s32 timer = scrGetScriptTimer();
 

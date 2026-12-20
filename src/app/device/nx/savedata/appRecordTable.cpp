@@ -30,9 +30,9 @@ s64 appRecordTable::GetCount()
     return 96;
 }
 
-s64 appRecordTable::GetRecord(s32 a0)
+appSaveBlockEntry *appRecordTable::GetRecord(s32 index)
 {
-    return m_pRecEntries[a0];
+    return m_pRecEntries[index];
 }
 
 INCLUDE_ASM(_ZN14appRecordTable10FindRecordEi);
@@ -41,8 +41,7 @@ void appNullFunc(s64 arg)
 {
 }
 
-s64 appResetTarget(appResetTarget_t *a0)
+void appResetTarget(appResetTarget_t *pTarget)
 {
-    a0->resetVal = 0;
-    return (s64)a0;
+    pTarget->resetVal = 0;
 }
