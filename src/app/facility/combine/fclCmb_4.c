@@ -8,62 +8,26 @@
 
 #ifdef NON_MATCHING
 // 19/26 words differ
-s64 fclCombineReadStart(gfdTask *a0, u64 a1)
+void fclCombineReadStart(gfdTask *a0, u32 id)
 {
     fclCombineHomeWork *workData = (fclCombineHomeWork *)a0->workData;
-    u32 id = a1;
     gfdTask *pTexture = workData->pPrepareTask;
-    s64 result;
     if (fclCmbTaskGetState(pTexture))
     {
-        result = fclCmbTaskGetIndex((fclCmbTaskRef *)pTexture);
-        if ((u32)result != id)
+        if ((u32)fclCmbTaskGetIndex((fclCmbTaskRef *)pTexture) != id)
         {
             fclCombineTaskSetReadyFlag(pTexture);
             pTexture = fclCmbPrepareStart(id);
-            result = (s64)pTexture;
         }
     }
     else
     {
         pTexture = fclCmbPrepareStart(id);
-        result = (s64)pTexture;
     }
     workData->pPrepareTask = pTexture;
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 17/26 words differ
-s64 fclCombineReadStart(gfdTask *a0, u64 a1)
-{
-    fclCombineHomeWork *workData = (fclCombineHomeWork *)a0->workData;
-    u32 id = a1;
-    gfdTask *pTexture = workData->pPrepareTask;
-    s64 result;
-    if (fclCmbTaskGetState(pTexture))
-    {
-        result = fclCmbTaskGetIndex((fclCmbTaskRef *)pTexture);
-        if ((u32)result != id)
-        {
-            fclCombineTaskSetReadyFlag(pTexture);
-            pTexture = fclCmbPrepareStart(id);
-            result = (s64)pTexture;
-        }
-    }
-    else
-    {
-        pTexture = fclCmbPrepareStart(id);
-        result = (s64)pTexture;
-    }
-    workData->pPrepareTask = pTexture;
-    return result;
 }
 #else
 INCLUDE_ASM(fclCombineReadStart);
-#endif
-
 #endif
 
 bool fclCmbPrepareIsNotActive(gfdTask *a1)

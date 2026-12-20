@@ -13,7 +13,7 @@ INCLUDE_ASM(fldEPLTaskStopUpdate);
 s64 fldEPLRelease(gfdTask *result)
 {
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)result->workData;
-    pWork->setupFlags |= 4;
+    pWork->flags |= 4;
     return (s64)result;
 }
 #else
@@ -25,11 +25,11 @@ INCLUDE_ASM(fldEPLRelease);
 s64 fldEPLFadeIn(gfdTask *result, f32 a1)
 {
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)result->workData;
-    if (!(pWork->setupFlags & 0x10))
+    if (!(pWork->flags & 0x10))
     {
         pWork->timer = 0;
         pWork->duration = a1;
-        pWork->setupFlags |= 0x10;
+        pWork->flags |= 0x10;
     }
     return (s64)result;
 }
@@ -43,7 +43,7 @@ INCLUDE_ASM(fldEPLEnd);
 char fldEPLCheckReady(gfdTask *id)
 {
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
-    return pWork->setupFlags & 1;
+    return pWork->flags & 1;
 }
 #else
 INCLUDE_ASM(fldEPLCheckReady);
@@ -75,9 +75,9 @@ void fldEPLSetSpeed(gfdTask *id, f32 speed)
 {
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
     pWork->speed = speed;
-    if (pWork->setupFlags & 1)
+    if (pWork->flags & 1)
     {
-        gfdEPLSetSpeed((gfdEPL *)pWork->pEpl, speed);
+        gfdEPLSetSpeed(pWork->pEpl, speed);
     }
 }
 

@@ -16,31 +16,30 @@ INCLUDE_ASM(cmpChatListMouseInit);
 INCLUDE_ASM(cmpChatListSetFrameRect);
 INCLUDE_ASM(cmpChatListSetItemRects);
 INCLUDE_ASM(fldProcCloseMenuInit);
-u32 *cmpChatListReleaseRefs(cmpChatListRefs *a0)
+void cmpChatListReleaseRefs(cmpChatListRefs *a0)
 {
     a0->isLocked = 0;
     utlRefCounted2 *pRefA = (utlRefCounted2 *)a0->pRefA;
     a0->pRefA = 0;
     if (pRefA)
         utlRefCountedRelease(pRefA);
-    utlRefCounted2 *pRefB = (utlRefCounted2 *)a0->pRefB;
+    utlRefCounted2 *pRefB = a0->pRefB;
     a0->isDirty = 0;
-    a0->pRefB = 0;
+    a0->pRefB = NULL;
     if (pRefB)
         utlRefCountedRelease(pRefB);
-    utlRefCounted2 *pRefC = (utlRefCounted2 *)a0->pRefC;
-    a0->pRefC = 0;
+    utlRefCounted2 *pRefC = a0->pRefC;
+    a0->pRefC = NULL;
     if (pRefC)
         utlRefCountedRelease(pRefC);
-    utlRefCounted2 *pRefD = (utlRefCounted2 *)a0->pRefD;
-    a0->pRefD = 0;
+    utlRefCounted2 *pRefD = a0->pRefD;
+    a0->pRefD = NULL;
     if (pRefD)
         utlRefCountedRelease(pRefD);
-    utlRefCounted2 *pCounter = (utlRefCounted2 *)a0->pCounter;
-    a0->pCounter = 0;
+    utlRefCounted2 *pCounter = a0->pCounter;
+    a0->pCounter = NULL;
     if (pCounter)
-        return utlRefCountedRelease(pCounter);
-    return NULL;
+        utlRefCountedRelease(pCounter);
 }
 
 #ifdef NON_MATCHING

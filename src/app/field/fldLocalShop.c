@@ -175,11 +175,11 @@ s32 fldShopEffGetFlag(fldShopEffArgs *a0)
     return a0->pExtra->flags & 1;
 }
 
-s64 fldLocalSetFlag2(gfdTask *result)
+gfdTask *fldLocalSetFlag2(gfdTask *result)
 {
     fldMementosShopEventWork *pWork = (fldMementosShopEventWork *)result->workData;
     pWork->flags |= 2;
-    return (s64)result;
+    return result;
 }
 
 INCLUDE_ASM(fldAtdngPitfallEnterStart);

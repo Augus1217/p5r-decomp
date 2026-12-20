@@ -33,11 +33,11 @@ INCLUDE_ASM(killInitUpdate);
 appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *a0, f32 a1)
 {
     f32 time = a0->stateTime + a1;
-    appResrcUnit *result = (appResrcUnit *)a0->pParam->pResrc;
+    appResrcUnit *result = a0->pParam->pResrc;
     a0->stateTime = time;
     if (!(time < 0.0f))
     {
-        result = (appResrcUnit *)appResrcFieldMngSetNpcFrequency(result, 0.0f);
+        result = appResrcFieldMngSetNpcFrequency(result, 0.0f);
         a0->stateTime = 0.0f;
         a0->state = 19;
     }
@@ -53,9 +53,9 @@ INCLUDE_ASM(killSyncUpdate);
 INCLUDE_ASM(fldEnemyEncountCreatePanel);
 #ifdef NON_MATCHING
 // 8/15 words differ
-s64 fldEnemyEncountWaitUpdate(fldEnemyEncountWait *a0)
+char fldEnemyEncountWaitUpdate(fldEnemyEncountWait *a0)
 {
-    s64 result = fldLocalCheckTaskRun((gfdTask *)a0->pTask, a0->taskId);
+    char result = fldLocalCheckTaskRun((gfdTask *)a0->pTask, a0->taskId);
     if ((result & 1) == 0)
         a0->state = 36;
     return result;
@@ -68,11 +68,11 @@ INCLUDE_ASM(fldEnemyEncountStartBattleCamera);
 INCLUDE_ASM(fldEnemyEncountBattleSyncUpdate);
 INCLUDE_ASM(fldEnemyEncountStartBattleEffect);
 INCLUDE_ASM(fldEnemyEncountWarnUpdate);
-s64 fldEnemyEncountReset(fldEnemyEncountCtrl *a0)
+fldEnemyEncountCtrl *fldEnemyEncountReset(fldEnemyEncountCtrl *a0)
 {
     a0->timer = 0;
     a0->state = 29;
-    return (s64)a0;
+    return a0;
 }
 
 INCLUDE_ASM(fldEnemyEncountRadialBlurUpdate);

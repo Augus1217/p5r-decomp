@@ -27,7 +27,7 @@ s32 fldBattleSetEndFlag(fldBattleState *a0)
     if ((flags & 1) == 0)
         return 0;
     pFlag->flags = flags | 2;
-    return (s8)fldLocalGetScriptTiming();
+    return fldLocalGetScriptTiming();
 }
 
 INCLUDE_ASM(fldBtlEndEffCreate);

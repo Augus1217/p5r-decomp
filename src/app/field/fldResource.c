@@ -21,7 +21,7 @@ INCLUDE_ASM(fldResourceSyncRelease);
 
 INCLUDE_ASM(fldResourceRelease);
 INCLUDE_ASM(bfldResrcUpdate);
-s32 fldResourceCheckWorkFlag(gfdTask *a0, u64 a1)
+bool fldResourceCheckWorkFlag(gfdTask *a0, u64 a1)
 {
     fldResourceLoadWork *work = (fldResourceLoadWork *)a0->workData;
     return (work->loadFlagsNew.i64[0] & a1) != 0;
@@ -101,11 +101,11 @@ INCLUDE_ASM(fldResourceHoldUnit);
 INCLUDE_ASM(fldResourceCheckEnd);
 INCLUDE_ASM(fldResourceCheckKfEvent);
 INCLUDE_ASM(fldResourceMatchTableEntry);
-s64 fldResourceReleaseUnheldExtra(void)
+gfdItemArray *fldResourceReleaseUnheldExtra(void)
 {
     appResrcHoldListRemoveUnheld(2);
     appResrcHoldListRemoveUnheld(5);
-    return (s64)appResrcHoldListRemoveUnheld(7);
+    return appResrcHoldListRemoveUnheld(7);
 }
 
 INCLUDE_ASM(fldResourceEncountUpdate);
@@ -131,15 +131,14 @@ s32 fldResourceCheckAlwaysDone()
 
 INCLUDE_ASM(fldResourceTaskUpdate);
 INCLUDE_ASM(fldResourceRequestUnit);
-s64 fldResourceByteSwapHeader(void *a1)
+u16 *fldResourceByteSwapHeader(u16 *pHeader)
 {
-    u16 *pHeader = (u16 *)a1;
     pHeader[1] = __builtin_bswap16(pHeader[1]);
     pHeader[3] = __builtin_bswap16(pHeader[3]);
     pHeader[5] = __builtin_bswap16(pHeader[5]);
     pHeader[7] = __builtin_bswap16(pHeader[7]);
     pHeader[9] = __builtin_bswap16(pHeader[9]);
-    return (s64)a1;
+    return pHeader;
 }
 
 INCLUDE_ASM(fldResourceSwapHeader);

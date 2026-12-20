@@ -11,7 +11,7 @@ void fldNpcFree(fldNpc_t *pNpc)
 {
     if (pNpc)
     {
-        fldCurveFree((fldCurve_t *)pNpc->pPath);
+        fldCurveFree(pNpc->pPath);
         gfdMemFree(pNpc);
     }
 }
