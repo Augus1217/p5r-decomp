@@ -1203,6 +1203,7 @@ btlBossProsecutorCreateEncounterCutscene = 0x002177E0; // type:func
 _ZNK3btl4Boss7IsReadyEv = 0x00217B2C; // type:func
 _ZN3btl4Boss16TryActionEndTurnEPNS_7PackageEPNS_6ActionE = 0x00217B48; // type:func
 _ZN3btl4BossD1Ev = 0x00217B60; // type:func
+_ZN14btlBossBes033BD1Ev = 0x00217B60; // type:alias
 _ZN3btl4BossD0Ev = 0x00217C48; // type:func
 btlNopEnter = 0x00217D38; // type:func
 btlNopLeave = 0x00217D3C; // type:func

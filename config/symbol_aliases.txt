@@ -1,0 +1,4 @@
+# Second names of functions, one "ALIAS TARGET" per line. The IDB holds one name per address, so a name clang
+# emits as an alias (a class's D1 that is its base's D1) lives here. repo_config writes each into symbol_addrs.txt
+# as type:alias at the target's address: the link resolves it, the split and check ignore it.
+_ZN14btlBossBes033BD1Ev _ZN3btl4BossD1Ev
