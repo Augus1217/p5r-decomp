@@ -2,36 +2,38 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlMsgDispatcher.h"
 
-class btlSoundAction
+/// Size 0x38.
+class btlSoundAction : public btlMsgDispatcher
 {
 public:
-    // layout unknown: no IDB struct
-    void HandleCue54();
-    void HandleCue55();
-    void HandleCue56();
-    void HandleCue57();
-    void HandleCue58();
-    void HandleCue59();
-    void HandleCue60();
-    void HandleCue61();
-    void HandleCue62();
-    void HandleCue63();
-    void HandleCue64();
-    void HandleCue65();
-    void HandleCue66();
-    void HandleCue67();
-    void HandleCue68();
-    void HandleCue69();
-    void HandleCue70();
-    void DispatchByTable();
-    void HandleCue1002();
-    void ProcessOrder();
+    virtual void HandleCue54();
+    virtual void HandleCue55();
+    virtual void HandleCue56();
+    virtual void HandleCue57();
+    virtual void HandleCue58();
+    virtual void HandleCue59();
+    virtual void HandleCue60();
+    virtual void HandleCue61();
+    virtual void HandleCue62();
+    virtual void HandleCue63();
+    virtual void HandleCue64();
+    virtual void HandleCue65();
+    virtual void HandleCue66();
+    virtual void HandleCue67();
+    virtual void HandleCue68();
+    virtual void HandleCue69();
+    virtual void HandleCue70();
+    virtual void DispatchByTable();
+    virtual void HandleCue1002();
+    virtual void ProcessOrder();
     void HandleFeatCue();
-    void HandleCue1021();
-    void HandleCue4001();
-    void HandleCue4004();
-    void HandleCue4002();
-    void HandleCue4003();
+    virtual void HandleCue1021();
+    virtual void HandleCue4001();
+    virtual void HandleCue4004();
+    virtual void HandleCue4002();
+    virtual void HandleCue4003();
     ~btlSoundAction();
 };
+SIZE_ASSERT(btlSoundAction, 56);

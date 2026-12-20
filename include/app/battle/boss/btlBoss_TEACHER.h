@@ -100,8 +100,8 @@ public:
     s64 Start(btlBossTeacherCalcCtx *a0);
     s64 GetEnemyScale(btlBossTeacherPosCtx *out, btlBossTeacherPosUnit *unit);
     s64 GetHelperPosition(btlBossTeacherRotCtx *out, btlBossTeacherRotUnit *unit);
-    virtual s64 AffectSkillEfficacy(btl::Package *a1, gfw::SmartPointer<btl::Action> a2, datSkillEfficacy const*a3, u32 a4);
-    virtual s64 PlayInfoSupport_Command(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
+    virtual u32 AffectSkillEfficacy(btl::Package *pPackage, gfw::SmartPointer<btl::Action> pAction, datSkillEfficacy const*pEfficacy, u32 flags);
+    virtual s32 PlayInfoSupport_Command(btl::Package *pPackage, gfw::SmartPointer<btl::Action> pAction);
     void CreateCutscene(btlBossTeacherResetCtx *ctx);
     bool ReadState(u32 *pState, s64 a1, u16 id);
     void SetState(s64 a0);

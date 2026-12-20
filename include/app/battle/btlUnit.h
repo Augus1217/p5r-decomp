@@ -131,7 +131,7 @@ public:
     virtual ~Unit();
     btl::Unit *Create(datUnit *a0, char a1, char a2);
     void SetCollision(s32 type);
-    char IsReady() const;
+    bool IsReady() const;
     void SetHPGauge(btl::Package *pkg, void *handle);
     long double GetCollisionCenter() const;
     f32 GetCollisionBottomCenter() const;
@@ -146,8 +146,8 @@ public:
     long double GetCenterPosition();
     s64 AddDamageEffect(btl::Package *a0, s32 a1);
     s64 AddDamageMoney(btlPackageMoney *a0, u32 a1, s32 a2);
-    u32 *SetHitFlag(char a0, char a1);
-    s64 UpdateEndTurnGauge(btlPackageEndTurn *a0, char a1);
+    void SetHitFlag(bool bHit, bool bSet);
+    void UpdateEndTurnGauge(btlPackageEndTurn *pPackage, bool bEnable);
     s64 UpdateAttackGauge(btlPackageAttack *a0, s32 a1, s32 a2);
     s32 IsGaugeReady(btlPackageGauge *a0, char a1);
     void ResetGauge();

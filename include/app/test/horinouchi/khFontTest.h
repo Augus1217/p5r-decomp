@@ -1498,7 +1498,7 @@ OFFSET_ASSERT(khFontTestObject, pRefCountedK, 176);
 typedef struct khFontTestOwnerItem_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pFunc; ///< 0x18
+    u32 *(*pFunc)(khFontTestOwner *, khFontTestObject *); ///< 0x18
 } khFontTestOwnerItem;
 SIZE_ASSERT(khFontTestOwnerItem, 32);
 OFFSET_ASSERT(khFontTestOwnerItem, unk0, 0);
@@ -2485,7 +2485,7 @@ gfdTask *subMypalaceMedalResetAnim(void);
 void fldMedalTaskRequestEnd(void);
 s32 fldMenuCalcDigitOffset(fldMenuPanelAnim *a0, f32 a1);
 s64 fldMypNpcUnreadTaskStart(void);
-gfdTask *subFindUnreadTask(void);
+bool subFindUnreadTask(void);
 gfdTask *subNpcUnreadSetFlag(void);
 s64 fldNpcMypalaceUpdate(gfdTask *a0, f32 a1);
 s64 fldNpcHoldTaskDestroy(gfdTask *a0);
@@ -2607,7 +2607,7 @@ s64 royalMypalaceUpdateMakerModelTask(gfdTask *a0, long double a1);
 s64 khFontTestDestroyMakerModelTask(gfdTask *a0);
 void khFontTestPreviewSetItemId(khFontTestPreviewObject *a0, s16 a1);
 bool khFontTestIsMakerModelIdle(khFontTestPreviewObject *a0);
-void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *a0, char a1);
+void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *pObj, bool bEnd);
 void khFontTestPreviewSetFlipFlag(khFontTestPreviewObject *a0, char a1);
 bool khFontTestIsRotateEnabled(khFontTestMakerTaskRef *a0);
 void khFontTestPreviewSetVisible(khFontTestPreviewObject *a0, char a1);

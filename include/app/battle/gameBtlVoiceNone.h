@@ -2,17 +2,17 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlMsgDispatcher.h"
+#include "app/battle/btlSoundAction.h"
 
 /// Size 0x38.
-class gameBtlVoiceNone : public btlMsgDispatcher
+class gameBtlVoiceNone : public btlSoundAction
 {
 public:
     virtual ~gameBtlVoiceNone();
     void PlayVoiceAction();
     void PlayVoiceDamage();
     void PlayVoiceSkill();
-    s64 PlayVoiceSkillEx(s64 a0, s64 a1, char a2);
+    void PlayVoiceSkillEx(s64 a1, s64 a2, bool bFlag);
     void PlayVoiceCritical();
     void PlayVoiceWeak();
     void PlayVoiceGuard();

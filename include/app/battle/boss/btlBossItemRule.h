@@ -90,7 +90,7 @@ public:
     virtual s64 GetModeNone();
     virtual s64 IsVisible();
     virtual s64 IsLocked();
-    virtual s64 CheckAction(btlBossActionOwnerArg *a0, btlBossCheckActionArg *a1);
+    virtual bool CheckAction(btlBossActionOwnerArg *pPackage, btlBossCheckActionArg *pArg);
     virtual s64 GetUnitNone();
     virtual s64 OnUpdateNoop();
     virtual s64 GetResultNone();
@@ -265,7 +265,7 @@ public:
     virtual s64 ActionPrepare();
     virtual s64 ActionReinforcement();
     virtual s64 IsExtensionCheckHoldUp();
-    virtual s64 IsEnemyTarget(s64 a0, btlBossActionData *a1);
+    virtual bool IsEnemyTarget(s64 a1, btlBossActionData *pData);
     virtual s64 IsMiss();
     virtual s64 IsRecoveryDown();
     virtual s64 IsPersonaPreparationAppearance();
