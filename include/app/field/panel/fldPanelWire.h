@@ -1417,7 +1417,7 @@ void fldPanelCoinSetEnable(s64 a1, s64 a2);
 void fldPanelSetVisibleFlag_0(gfdTask_tag_48_t_80_t *pCoin, bool visible);
 void fldPanelApplyVisible(fldPanelCoin *a0, char a1);
 void fldPanelApplyEnable(fldPanelEnable *a0, char a1);
-void fldPanelSetReadyFlag(gfdTask_tag_48_t_80_t *pCoin, bool ready);
+void fldPanelSetReadyFlag(fldPanelCoin *pCoin, bool ready);
 void fldDngCounterHudDraw(s64 a0, fldDngCounterHudState *a1);
 s64 fldMenuRelease(fldMenu_t *menu);
 void fldMenuUpdateInput(u32 *a0, fldPanelToolWinMain *a1);

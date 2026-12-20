@@ -784,6 +784,54 @@ OFFSET_ASSERT(fldCameraInterpStartArg, time, 92);
 OFFSET_ASSERT(fldCameraInterpStartArg, flags, 96);
 OFFSET_ASSERT(fldCameraInterpStartArg, unk64, 100);
 
+/// Size 0x10.
+typedef struct fldCameraVec2_tag
+{
+    s32 tag; ///< 0x0
+    f32 x; ///< 0x4
+    f32 y; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fldCameraVec2;
+SIZE_ASSERT(fldCameraVec2, 16);
+OFFSET_ASSERT(fldCameraVec2, tag, 0);
+OFFSET_ASSERT(fldCameraVec2, x, 4);
+OFFSET_ASSERT(fldCameraVec2, y, 8);
+OFFSET_ASSERT(fldCameraVec2, unkc, 12);
+
+/// Size 0x5C0.
+typedef struct fldCameraMainWork_tag
+{
+    u8 unk0[88]; ///< 0x0
+    gfdTask_tag_48_t_58_t *pTarget; ///< 0x58
+    u8 unk60[16]; ///< 0x60
+    fldCameraVec2 vec2; ///< 0x70
+    u8 unk80[148]; ///< 0x80
+    f32 distance; ///< 0x114
+    u8 unk118[112]; ///< 0x118
+    f32 offsetZ; ///< 0x188
+    f32 blend; ///< 0x18C
+    u8 unk190[4]; ///< 0x190
+    f32 ratio; ///< 0x194
+    u8 unk198[364]; ///< 0x198
+    f32 nowYaw; ///< 0x304
+    u8 unk308[696]; ///< 0x308
+} fldCameraMainWork;
+SIZE_ASSERT(fldCameraMainWork, 1472);
+OFFSET_ASSERT(fldCameraMainWork, unk0, 0);
+OFFSET_ASSERT(fldCameraMainWork, pTarget, 88);
+OFFSET_ASSERT(fldCameraMainWork, unk60, 96);
+OFFSET_ASSERT(fldCameraMainWork, vec2, 112);
+OFFSET_ASSERT(fldCameraMainWork, unk80, 128);
+OFFSET_ASSERT(fldCameraMainWork, distance, 276);
+OFFSET_ASSERT(fldCameraMainWork, unk118, 280);
+OFFSET_ASSERT(fldCameraMainWork, offsetZ, 392);
+OFFSET_ASSERT(fldCameraMainWork, blend, 396);
+OFFSET_ASSERT(fldCameraMainWork, unk190, 400);
+OFFSET_ASSERT(fldCameraMainWork, ratio, 404);
+OFFSET_ASSERT(fldCameraMainWork, unk198, 408);
+OFFSET_ASSERT(fldCameraMainWork, nowYaw, 772);
+OFFSET_ASSERT(fldCameraMainWork, unk308, 776);
+
 /// Size 0x50.
 typedef struct fldCameraNoopTask_tag
 {
@@ -988,20 +1036,6 @@ typedef struct fldCameraSetWork_tag
 SIZE_ASSERT(fldCameraSetWork, 80);
 OFFSET_ASSERT(fldCameraSetWork, unk0, 0);
 OFFSET_ASSERT(fldCameraSetWork, pSetInfo, 72);
-
-/// Size 0x10.
-typedef struct fldCameraVec2_tag
-{
-    s32 tag; ///< 0x0
-    f32 x; ///< 0x4
-    f32 y; ///< 0x8
-    u8 unkc[4]; ///< 0xC
-} fldCameraVec2;
-SIZE_ASSERT(fldCameraVec2, 16);
-OFFSET_ASSERT(fldCameraVec2, tag, 0);
-OFFSET_ASSERT(fldCameraVec2, x, 4);
-OFFSET_ASSERT(fldCameraVec2, y, 8);
-OFFSET_ASSERT(fldCameraVec2, unkc, 12);
 
 /// Size 0x5C0.
 typedef struct fldCamera_tag

@@ -13,6 +13,24 @@ SIZE_ASSERT(fldMapPos_t, 4);
 OFFSET_ASSERT(fldMapPos_t, major, 0);
 OFFSET_ASSERT(fldMapPos_t, minor, 2);
 
+/// Size 0x18.
+typedef struct itfMesManagerLoadWork_tag
+{
+    s16 loadState; ///< 0x0
+    s16 fileIndex; ///< 0x2
+    s16 loadIndex; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+    SHDFILE *pFile; ///< 0x8
+    s64 pTask; ///< 0x10
+} itfMesManagerLoadWork;
+SIZE_ASSERT(itfMesManagerLoadWork, 24);
+OFFSET_ASSERT(itfMesManagerLoadWork, loadState, 0);
+OFFSET_ASSERT(itfMesManagerLoadWork, fileIndex, 2);
+OFFSET_ASSERT(itfMesManagerLoadWork, loadIndex, 4);
+OFFSET_ASSERT(itfMesManagerLoadWork, unk6, 6);
+OFFSET_ASSERT(itfMesManagerLoadWork, pFile, 8);
+OFFSET_ASSERT(itfMesManagerLoadWork, pTask, 16);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

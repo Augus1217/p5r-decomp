@@ -26266,6 +26266,36 @@ SIZE_ASSERT(fldPCNodeRef, 8);
 OFFSET_ASSERT(fldPCNodeRef, posX, 0);
 OFFSET_ASSERT(fldPCNodeRef, posY, 4);
 
+/// Size 0x3420.
+typedef struct fldPCPanelWork_tag
+{
+    u8 unk0[1584]; ///< 0x0
+    s64 panelTask; ///< 0x630
+    u8 unk638[11248]; ///< 0x638
+    u16 attackEffFlags; ///< 0x3228
+    u8 unk322a[30]; ///< 0x322A
+    u16 hitEffFlags; ///< 0x3248
+    u8 unk324a[38]; ///< 0x324A
+    u16 attachFlags; ///< 0x3270
+    u8 unk3272[418]; ///< 0x3272
+    s32 panelState; ///< 0x3414
+    s16 panelFlags; ///< 0x3418
+    u8 unk341a[6]; ///< 0x341A
+} fldPCPanelWork;
+SIZE_ASSERT(fldPCPanelWork, 13344);
+OFFSET_ASSERT(fldPCPanelWork, unk0, 0);
+OFFSET_ASSERT(fldPCPanelWork, panelTask, 1584);
+OFFSET_ASSERT(fldPCPanelWork, unk638, 1592);
+OFFSET_ASSERT(fldPCPanelWork, attackEffFlags, 12840);
+OFFSET_ASSERT(fldPCPanelWork, unk322a, 12842);
+OFFSET_ASSERT(fldPCPanelWork, hitEffFlags, 12872);
+OFFSET_ASSERT(fldPCPanelWork, unk324a, 12874);
+OFFSET_ASSERT(fldPCPanelWork, attachFlags, 12912);
+OFFSET_ASSERT(fldPCPanelWork, unk3272, 12914);
+OFFSET_ASSERT(fldPCPanelWork, panelState, 13332);
+OFFSET_ASSERT(fldPCPanelWork, panelFlags, 13336);
+OFFSET_ASSERT(fldPCPanelWork, unk341a, 13338);
+
 /// Size 0xD31.
 typedef struct fldPCPassGate_tag
 {

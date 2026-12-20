@@ -3,6 +3,24 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x390.
+typedef struct fclCombineHomeWork_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pTask; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    gfdTask *pPrepareTask; ///< 0x28
+    u8 unk30[856]; ///< 0x30
+    s64 pHomeView; ///< 0x388
+} fclCombineHomeWork;
+SIZE_ASSERT(fclCombineHomeWork, 912);
+OFFSET_ASSERT(fclCombineHomeWork, unk0, 0);
+OFFSET_ASSERT(fclCombineHomeWork, pTask, 8);
+OFFSET_ASSERT(fclCombineHomeWork, unk10, 16);
+OFFSET_ASSERT(fclCombineHomeWork, pPrepareTask, 40);
+OFFSET_ASSERT(fclCombineHomeWork, unk30, 48);
+OFFSET_ASSERT(fclCombineHomeWork, pHomeView, 904);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

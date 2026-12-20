@@ -84,6 +84,28 @@ SIZE_ASSERT(fldBGObjDoorOpenStart_ret_t, 192);
 OFFSET_ASSERT(fldBGObjDoorOpenStart_ret_t, unk0, 0);
 OFFSET_ASSERT(fldBGObjDoorOpenStart_ret_t, taskUid, 184);
 
+/// Size 0x6B8.
+typedef struct fldBGObjDoorOpenWork_tag
+{
+    s64 pOwner; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 pResId; ///< 0x10
+    u8 unk18[16]; ///< 0x18
+    PAK_FILE *pPakFile; ///< 0x28
+    u8 unk30[1664]; ///< 0x30
+    s32 state; ///< 0x6B0
+    u8 unk6b4[4]; ///< 0x6B4
+} fldBGObjDoorOpenWork;
+SIZE_ASSERT(fldBGObjDoorOpenWork, 1720);
+OFFSET_ASSERT(fldBGObjDoorOpenWork, pOwner, 0);
+OFFSET_ASSERT(fldBGObjDoorOpenWork, unk8, 8);
+OFFSET_ASSERT(fldBGObjDoorOpenWork, pResId, 16);
+OFFSET_ASSERT(fldBGObjDoorOpenWork, unk18, 24);
+OFFSET_ASSERT(fldBGObjDoorOpenWork, pPakFile, 40);
+OFFSET_ASSERT(fldBGObjDoorOpenWork, unk30, 48);
+OFFSET_ASSERT(fldBGObjDoorOpenWork, state, 1712);
+OFFSET_ASSERT(fldBGObjDoorOpenWork, unk6b4, 1716);
+
 /// Size 0x50.
 typedef struct fldBGObjDoorWork_tag
 {

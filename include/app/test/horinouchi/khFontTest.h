@@ -448,6 +448,222 @@ OFFSET_ASSERT(fldBGObjArray, count, 8);
 OFFSET_ASSERT(fldBGObjArray, unkc, 12);
 OFFSET_ASSERT(fldBGObjArray, pElems, 16);
 
+/// Size 0x258.
+typedef struct fldMyPalaceMedalTask_tag
+{
+    s32 state; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    f32 deltaTime; ///< 0xC
+    u8 unk10[8]; ///< 0x10
+    s64 pSpr; ///< 0x18
+    s8 sprBits; ///< 0x20
+    u8 unk21[3]; ///< 0x21
+    s32 startLevel; ///< 0x24
+    s64 pAnim; ///< 0x28
+    s32 fadeInSpd; ///< 0x30
+    s32 fadeMax; ///< 0x34
+    u8 posFlags; ///< 0x38
+    u8 unk39[7]; ///< 0x39
+    s32 posMin; ///< 0x40
+    u8 unk44[8]; ///< 0x44
+    s32 posStep; ///< 0x4C
+    u8 rotFlags; ///< 0x50
+    u8 unk51[7]; ///< 0x51
+    s32 rotMin; ///< 0x58
+    f32 rotValue; ///< 0x5C
+    f32 field_60; ///< 0x60
+    s32 rotStep; ///< 0x64
+    u8 scaleFlags; ///< 0x68
+    u8 unk69[7]; ///< 0x69
+    s32 scaleMin; ///< 0x70
+    f32 scaleValue; ///< 0x74
+    f32 field_78; ///< 0x78
+    s32 scaleStep; ///< 0x7C
+    u8 alphaFlags; ///< 0x80
+    u8 unk81[7]; ///< 0x81
+    s32 alphaMin; ///< 0x88
+    f32 alphaValue; ///< 0x8C
+    f32 field_90; ///< 0x90
+    s32 alphaStep; ///< 0x94
+    s8 subBits; ///< 0x98
+    u8 unk99[3]; ///< 0x99
+    s32 fadeStart; ///< 0x9C
+    s64 pSub; ///< 0xA0
+    s32 subFadeInSpd; ///< 0xA8
+    s32 subFadeMax; ///< 0xAC
+    s8 idleBits; ///< 0xB0
+    u8 unkb1[3]; ///< 0xB1
+    s32 idleStart; ///< 0xB4
+    s64 pIdle; ///< 0xB8
+    s32 idleFadeInSpd; ///< 0xC0
+    s32 idleFadeMax; ///< 0xC4
+    s8 maskFlags; ///< 0xC8
+    u8 unkc9[7]; ///< 0xC9
+    s64 bitMask; ///< 0xD0
+    s32 flags; ///< 0xD8
+    s32 holdTime; ///< 0xDC
+    s8 targetBits; ///< 0xE0
+    u8 unke1[7]; ///< 0xE1
+    s64 pTarget; ///< 0xE8
+    s32 moveSpd; ///< 0xF0
+    s32 moveLimit; ///< 0xF4
+    s32 moveTime; ///< 0xF8
+    u8 unkfc[20]; ///< 0xFC
+    s32 hitFlag; ///< 0x110
+    u8 unk114[20]; ///< 0x114
+    s32 hitCount; ///< 0x128
+    u8 unk12c[20]; ///< 0x12C
+    s32 hitLevel; ///< 0x140
+    u8 unk144[20]; ///< 0x144
+    s32 hitDelay; ///< 0x158
+    u8 unk15c[28]; ///< 0x15C
+    s64 pHit; ///< 0x178
+    s32 colorRStart; ///< 0x180
+    s32 colorRMid; ///< 0x184
+    s32 colorREnd; ///< 0x188
+    s32 colorG; ///< 0x18C
+    s32 scaleStart; ///< 0x190
+    s32 scaleMid; ///< 0x194
+    s32 posY; ///< 0x198
+    s32 colorTint; ///< 0x19C
+    s32 colorBStart; ///< 0x1A0
+    s32 colorBMid; ///< 0x1A4
+    s32 colorBEnd; ///< 0x1A8
+    s32 colorAlpha; ///< 0x1AC
+    s32 isPlay; ///< 0x1B0
+    s32 isPause; ///< 0x1B4
+    s32 isWait; ///< 0x1B8
+    s32 isHold; ///< 0x1BC
+    u8 unk1c0[16]; ///< 0x1C0
+    f32 fadeFrames; ///< 0x1D0
+    f32 moveFrames; ///< 0x1D4
+    f32 holdFrames; ///< 0x1D8
+    f32 outFrames; ///< 0x1DC
+    f32 fadeCount; ///< 0x1E0
+    f32 moveCount; ///< 0x1E4
+    f32 holdCount; ///< 0x1E8
+    f32 outCount; ///< 0x1EC
+    s32 phase; ///< 0x1F0
+    u8 unk1f4[16]; ///< 0x1F4
+    s32 value; ///< 0x204
+    u8 unk208[4]; ///< 0x208
+    s32 delta; ///< 0x20C
+    u8 unk210[36]; ///< 0x210
+    u8 isLocked; ///< 0x234
+    u8 isIncrease; ///< 0x235
+    u8 unk236[26]; ///< 0x236
+    s32 drawPrio; ///< 0x250
+    u8 isStarted; ///< 0x254
+    u8 isFinished; ///< 0x255
+    u8 unk256[2]; ///< 0x256
+} fldMyPalaceMedalTask;
+SIZE_ASSERT(fldMyPalaceMedalTask, 600);
+OFFSET_ASSERT(fldMyPalaceMedalTask, state, 0);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk4, 4);
+OFFSET_ASSERT(fldMyPalaceMedalTask, deltaTime, 12);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk10, 16);
+OFFSET_ASSERT(fldMyPalaceMedalTask, pSpr, 24);
+OFFSET_ASSERT(fldMyPalaceMedalTask, sprBits, 32);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk21, 33);
+OFFSET_ASSERT(fldMyPalaceMedalTask, startLevel, 36);
+OFFSET_ASSERT(fldMyPalaceMedalTask, pAnim, 40);
+OFFSET_ASSERT(fldMyPalaceMedalTask, fadeInSpd, 48);
+OFFSET_ASSERT(fldMyPalaceMedalTask, fadeMax, 52);
+OFFSET_ASSERT(fldMyPalaceMedalTask, posFlags, 56);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk39, 57);
+OFFSET_ASSERT(fldMyPalaceMedalTask, posMin, 64);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk44, 68);
+OFFSET_ASSERT(fldMyPalaceMedalTask, posStep, 76);
+OFFSET_ASSERT(fldMyPalaceMedalTask, rotFlags, 80);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk51, 81);
+OFFSET_ASSERT(fldMyPalaceMedalTask, rotMin, 88);
+OFFSET_ASSERT(fldMyPalaceMedalTask, rotValue, 92);
+OFFSET_ASSERT(fldMyPalaceMedalTask, field_60, 96);
+OFFSET_ASSERT(fldMyPalaceMedalTask, rotStep, 100);
+OFFSET_ASSERT(fldMyPalaceMedalTask, scaleFlags, 104);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk69, 105);
+OFFSET_ASSERT(fldMyPalaceMedalTask, scaleMin, 112);
+OFFSET_ASSERT(fldMyPalaceMedalTask, scaleValue, 116);
+OFFSET_ASSERT(fldMyPalaceMedalTask, field_78, 120);
+OFFSET_ASSERT(fldMyPalaceMedalTask, scaleStep, 124);
+OFFSET_ASSERT(fldMyPalaceMedalTask, alphaFlags, 128);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk81, 129);
+OFFSET_ASSERT(fldMyPalaceMedalTask, alphaMin, 136);
+OFFSET_ASSERT(fldMyPalaceMedalTask, alphaValue, 140);
+OFFSET_ASSERT(fldMyPalaceMedalTask, field_90, 144);
+OFFSET_ASSERT(fldMyPalaceMedalTask, alphaStep, 148);
+OFFSET_ASSERT(fldMyPalaceMedalTask, subBits, 152);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk99, 153);
+OFFSET_ASSERT(fldMyPalaceMedalTask, fadeStart, 156);
+OFFSET_ASSERT(fldMyPalaceMedalTask, pSub, 160);
+OFFSET_ASSERT(fldMyPalaceMedalTask, subFadeInSpd, 168);
+OFFSET_ASSERT(fldMyPalaceMedalTask, subFadeMax, 172);
+OFFSET_ASSERT(fldMyPalaceMedalTask, idleBits, 176);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unkb1, 177);
+OFFSET_ASSERT(fldMyPalaceMedalTask, idleStart, 180);
+OFFSET_ASSERT(fldMyPalaceMedalTask, pIdle, 184);
+OFFSET_ASSERT(fldMyPalaceMedalTask, idleFadeInSpd, 192);
+OFFSET_ASSERT(fldMyPalaceMedalTask, idleFadeMax, 196);
+OFFSET_ASSERT(fldMyPalaceMedalTask, maskFlags, 200);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unkc9, 201);
+OFFSET_ASSERT(fldMyPalaceMedalTask, bitMask, 208);
+OFFSET_ASSERT(fldMyPalaceMedalTask, flags, 216);
+OFFSET_ASSERT(fldMyPalaceMedalTask, holdTime, 220);
+OFFSET_ASSERT(fldMyPalaceMedalTask, targetBits, 224);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unke1, 225);
+OFFSET_ASSERT(fldMyPalaceMedalTask, pTarget, 232);
+OFFSET_ASSERT(fldMyPalaceMedalTask, moveSpd, 240);
+OFFSET_ASSERT(fldMyPalaceMedalTask, moveLimit, 244);
+OFFSET_ASSERT(fldMyPalaceMedalTask, moveTime, 248);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unkfc, 252);
+OFFSET_ASSERT(fldMyPalaceMedalTask, hitFlag, 272);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk114, 276);
+OFFSET_ASSERT(fldMyPalaceMedalTask, hitCount, 296);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk12c, 300);
+OFFSET_ASSERT(fldMyPalaceMedalTask, hitLevel, 320);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk144, 324);
+OFFSET_ASSERT(fldMyPalaceMedalTask, hitDelay, 344);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk15c, 348);
+OFFSET_ASSERT(fldMyPalaceMedalTask, pHit, 376);
+OFFSET_ASSERT(fldMyPalaceMedalTask, colorRStart, 384);
+OFFSET_ASSERT(fldMyPalaceMedalTask, colorRMid, 388);
+OFFSET_ASSERT(fldMyPalaceMedalTask, colorREnd, 392);
+OFFSET_ASSERT(fldMyPalaceMedalTask, colorG, 396);
+OFFSET_ASSERT(fldMyPalaceMedalTask, scaleStart, 400);
+OFFSET_ASSERT(fldMyPalaceMedalTask, scaleMid, 404);
+OFFSET_ASSERT(fldMyPalaceMedalTask, posY, 408);
+OFFSET_ASSERT(fldMyPalaceMedalTask, colorTint, 412);
+OFFSET_ASSERT(fldMyPalaceMedalTask, colorBStart, 416);
+OFFSET_ASSERT(fldMyPalaceMedalTask, colorBMid, 420);
+OFFSET_ASSERT(fldMyPalaceMedalTask, colorBEnd, 424);
+OFFSET_ASSERT(fldMyPalaceMedalTask, colorAlpha, 428);
+OFFSET_ASSERT(fldMyPalaceMedalTask, isPlay, 432);
+OFFSET_ASSERT(fldMyPalaceMedalTask, isPause, 436);
+OFFSET_ASSERT(fldMyPalaceMedalTask, isWait, 440);
+OFFSET_ASSERT(fldMyPalaceMedalTask, isHold, 444);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk1c0, 448);
+OFFSET_ASSERT(fldMyPalaceMedalTask, fadeFrames, 464);
+OFFSET_ASSERT(fldMyPalaceMedalTask, moveFrames, 468);
+OFFSET_ASSERT(fldMyPalaceMedalTask, holdFrames, 472);
+OFFSET_ASSERT(fldMyPalaceMedalTask, outFrames, 476);
+OFFSET_ASSERT(fldMyPalaceMedalTask, fadeCount, 480);
+OFFSET_ASSERT(fldMyPalaceMedalTask, moveCount, 484);
+OFFSET_ASSERT(fldMyPalaceMedalTask, holdCount, 488);
+OFFSET_ASSERT(fldMyPalaceMedalTask, outCount, 492);
+OFFSET_ASSERT(fldMyPalaceMedalTask, phase, 496);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk1f4, 500);
+OFFSET_ASSERT(fldMyPalaceMedalTask, value, 516);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk208, 520);
+OFFSET_ASSERT(fldMyPalaceMedalTask, delta, 524);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk210, 528);
+OFFSET_ASSERT(fldMyPalaceMedalTask, isLocked, 564);
+OFFSET_ASSERT(fldMyPalaceMedalTask, isIncrease, 565);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk236, 566);
+OFFSET_ASSERT(fldMyPalaceMedalTask, drawPrio, 592);
+OFFSET_ASSERT(fldMyPalaceMedalTask, isStarted, 596);
+OFFSET_ASSERT(fldMyPalaceMedalTask, isFinished, 597);
+OFFSET_ASSERT(fldMyPalaceMedalTask, unk256, 598);
+
 /// Size 0x18.
 typedef struct fldUnitEntryArray_tag
 {

@@ -51,6 +51,46 @@ public:
 SIZE_ASSERT(appSaveJob, 8);
 #endif
 
+/// Size 0x60.
+typedef struct cmpChatTask_tag
+{
+    s16 flags; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    s32 slot; ///< 0x4
+    s32 typeId; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    SHDFILE *pShdFile; ///< 0x10
+    u8 unk18[20]; ///< 0x18
+    f32 alpha; ///< 0x2C
+    f32 field_30; ///< 0x30
+    f32 beta; ///< 0x34
+    f32 field_38; ///< 0x38
+    f32 gamma; ///< 0x3C
+    f32 field_40; ///< 0x40
+    u8 unk44[12]; ///< 0x44
+    s64 pWork; ///< 0x50
+    s32 pending; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
+} cmpChatTask;
+SIZE_ASSERT(cmpChatTask, 96);
+OFFSET_ASSERT(cmpChatTask, flags, 0);
+OFFSET_ASSERT(cmpChatTask, unk2, 2);
+OFFSET_ASSERT(cmpChatTask, slot, 4);
+OFFSET_ASSERT(cmpChatTask, typeId, 8);
+OFFSET_ASSERT(cmpChatTask, unkc, 12);
+OFFSET_ASSERT(cmpChatTask, pShdFile, 16);
+OFFSET_ASSERT(cmpChatTask, unk18, 24);
+OFFSET_ASSERT(cmpChatTask, alpha, 44);
+OFFSET_ASSERT(cmpChatTask, field_30, 48);
+OFFSET_ASSERT(cmpChatTask, beta, 52);
+OFFSET_ASSERT(cmpChatTask, field_38, 56);
+OFFSET_ASSERT(cmpChatTask, gamma, 60);
+OFFSET_ASSERT(cmpChatTask, field_40, 64);
+OFFSET_ASSERT(cmpChatTask, unk44, 68);
+OFFSET_ASSERT(cmpChatTask, pWork, 80);
+OFFSET_ASSERT(cmpChatTask, pending, 88);
+OFFSET_ASSERT(cmpChatTask, unk5c, 92);
+
 /// Size 0x40C.
 typedef struct cmpItemListText_tag
 {

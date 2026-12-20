@@ -3,6 +3,22 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x20.
+typedef struct fldEnemyEncountCmdWork_tag
+{
+    s64 scriptUid; ///< 0x0
+    s64 pScript; ///< 0x8
+    PAK_FILE *pPakFile; ///< 0x10
+    s32 state; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} fldEnemyEncountCmdWork;
+SIZE_ASSERT(fldEnemyEncountCmdWork, 32);
+OFFSET_ASSERT(fldEnemyEncountCmdWork, scriptUid, 0);
+OFFSET_ASSERT(fldEnemyEncountCmdWork, pScript, 8);
+OFFSET_ASSERT(fldEnemyEncountCmdWork, pPakFile, 16);
+OFFSET_ASSERT(fldEnemyEncountCmdWork, state, 24);
+OFFSET_ASSERT(fldEnemyEncountCmdWork, unk1c, 28);
+
 /// Size 0x50.
 typedef struct fldScrLoadPathArg_tag
 {

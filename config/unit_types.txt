@@ -4,3 +4,17 @@
 ResrcCamInfoWork_tag app/resource/resrcCamInfo
 fclShopBaseWork_tag app/facility/fclShopBase
 itfAudienceWork_tag target/core/src/gfdAudience
+fldAtdngShopTaskWork_tag app/field/fldLocalShop
+fldCameraMainWork_tag app/field/fldCamera
+evtTaskWork_tag app/event/evtFileExt_4
+cmpChatTask_tag app/facility/fclScriptChat
+fldMyPalaceMedalTask_tag app/test/horinouchi/khFontTest
+fldEPLUpdateWork_tag app/field/fldEffect
+fldScrSaveSequence_tag app/field/fldLocalShop
+fldMementosShopEventWork_tag app/field/fldLocalShop
+fldPCPanelWork_tag app/field/fldPC
+fclCombineHomeWork_tag app/facility/combine/fclCmb_4
+itfMesManagerLoadWork_tag app/field/fldMapSwap
+fldEnemyEncountCmdWork_tag app/field/fldScrMisc
+fldBGObjDoorOpenWork_tag app/field/fldBGObj
+fldPanelUpdateWorkData_tag app/field/panel/fldPanel

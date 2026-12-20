@@ -13,6 +13,48 @@ SIZE_ASSERT(fldAtdngShopPackageSlotOwner, 80);
 OFFSET_ASSERT(fldAtdngShopPackageSlotOwner, unk0, 0);
 OFFSET_ASSERT(fldAtdngShopPackageSlotOwner, pPackageTextSlot, 72);
 
+/// Size 0x30.
+typedef struct fldAtdngShopTaskWork_tag
+{
+    sub_CA1AC0_ret_t *pArg; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    u32 flags; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+} fldAtdngShopTaskWork;
+SIZE_ASSERT(fldAtdngShopTaskWork, 48);
+OFFSET_ASSERT(fldAtdngShopTaskWork, pArg, 0);
+OFFSET_ASSERT(fldAtdngShopTaskWork, unk8, 8);
+OFFSET_ASSERT(fldAtdngShopTaskWork, flags, 40);
+OFFSET_ASSERT(fldAtdngShopTaskWork, unk2c, 44);
+
+/// Size 0x48.
+typedef struct fldMementosShopEventWork_tag
+{
+    s64 pTask; ///< 0x0
+    s64 taskUid; ///< 0x8
+    s16 state; ///< 0x10
+    s16 flags; ///< 0x12
+    u8 unk14[4]; ///< 0x14
+    appResrcUnit *pUnit; ///< 0x18
+    appResrcUnit *pUnitParent; ///< 0x20
+    appResrcUnit *pUnitChild; ///< 0x28
+    appResrcUnit *pUnitCamera; ///< 0x30
+    s64 pResrc; ///< 0x38
+    s64 pUnitFound; ///< 0x40
+} fldMementosShopEventWork;
+SIZE_ASSERT(fldMementosShopEventWork, 72);
+OFFSET_ASSERT(fldMementosShopEventWork, pTask, 0);
+OFFSET_ASSERT(fldMementosShopEventWork, taskUid, 8);
+OFFSET_ASSERT(fldMementosShopEventWork, state, 16);
+OFFSET_ASSERT(fldMementosShopEventWork, flags, 18);
+OFFSET_ASSERT(fldMementosShopEventWork, unk14, 20);
+OFFSET_ASSERT(fldMementosShopEventWork, pUnit, 24);
+OFFSET_ASSERT(fldMementosShopEventWork, pUnitParent, 32);
+OFFSET_ASSERT(fldMementosShopEventWork, pUnitChild, 40);
+OFFSET_ASSERT(fldMementosShopEventWork, pUnitCamera, 48);
+OFFSET_ASSERT(fldMementosShopEventWork, pResrc, 56);
+OFFSET_ASSERT(fldMementosShopEventWork, pUnitFound, 64);
+
 /// Size 0xC4.
 typedef struct fldRecoverFlag_tag
 {
@@ -32,6 +74,24 @@ typedef struct fldRecoverOwner_tag
 SIZE_ASSERT(fldRecoverOwner, 80);
 OFFSET_ASSERT(fldRecoverOwner, unk0, 0);
 OFFSET_ASSERT(fldRecoverOwner, pFlag, 72);
+
+/// Size 0x18.
+typedef struct fldScrSaveSequence_tag
+{
+    PAK_FILE *pPakFile; ///< 0x0
+    s64 pMemCardTask; ///< 0x8
+    s16 state; ///< 0x10
+    s8 messageId; ///< 0x12
+    u8 flags; ///< 0x13
+    s32 slotId; ///< 0x14
+} fldScrSaveSequence;
+SIZE_ASSERT(fldScrSaveSequence, 24);
+OFFSET_ASSERT(fldScrSaveSequence, pPakFile, 0);
+OFFSET_ASSERT(fldScrSaveSequence, pMemCardTask, 8);
+OFFSET_ASSERT(fldScrSaveSequence, state, 16);
+OFFSET_ASSERT(fldScrSaveSequence, messageId, 18);
+OFFSET_ASSERT(fldScrSaveSequence, flags, 19);
+OFFSET_ASSERT(fldScrSaveSequence, slotId, 20);
 
 /// Size 0x50.
 typedef struct fldShopEffArgs_tag
