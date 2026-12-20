@@ -25,7 +25,7 @@ void gameBtlVoiceAlternatingByKind::PlayVoiceSkill(btl::Package *a0, s16 a1)
     }
 }
 
-INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind21PlayVoiceSkillFlaggedEllc);
+INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind21PlayVoiceSkillFlaggedEllb);
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceDodge(btl::Package*)
 {

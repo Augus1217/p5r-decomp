@@ -61,7 +61,7 @@ u32 *khFontTestDestroy(khFontTestObject *a0)
 {
     u32 *result = khFontTestReleaseMembers(a0);
     if (a0)
-        return ((u32 *(*)(khFontTestOwner *, khFontTestObject *))a0->pOwner->pItem->pFunc)(a0->pOwner, a0);
+        return a0->pOwner->pItem->pFunc(a0->pOwner, a0);
     return result;
 }
 
@@ -105,14 +105,9 @@ INCLUDE_ASM(khFontTestPreviewSetItemId);
 INCLUDE_ASM(khFontTestIsMakerModelIdle);
 #ifdef NON_MATCHING
 // 4/5 words differ
-void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *a0, char a1)
+void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *pObj, bool bEnd)
 {
-    s32 flag;
-    if (a1 & 1)
-        flag = 16;
-    else
-        flag = 0;
-    a0->pData[1].flags = a0->pData[1].flags & 0xFFFFFFEF | flag;
+    pObj->pData[1].flags = pObj->pData[1].flags & 0xFFFFFFEF | (bEnd ? 16 : 0);
 }
 #else
 INCLUDE_ASM(khFontTestPreviewSetEndFlag);

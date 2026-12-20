@@ -27,7 +27,7 @@ INCLUDE_ASM(_ZN3btl4Unit12SetCollisionEi);
 INCLUDE_ASM(btlUnitCopyRef);
 #ifdef NON_MATCHING
 // 16/22 words differ
-char btl::Unit::IsReady() const
+bool btl::Unit::IsReady() const
 {
     bool result = false;
     if (m_spActor.m_p->IsReady() & 1)
@@ -76,7 +76,7 @@ INCLUDE_ASM(btlUnitCanBeHit);
 INCLUDE_ASM(btlUnitGetSkillList);
 INCLUDE_ASM(_ZN3btl4Unit15AddDamageEffectEPNS_7PackageEi);
 INCLUDE_ASM(_ZN3btl4Unit14AddDamageMoneyEP19btlPackageMoney_tagji);
-INCLUDE_ASM(_ZN3btl4Unit10SetHitFlagEcc);
+INCLUDE_ASM(_ZN3btl4Unit10SetHitFlagEbb);
 s32 btlEnemySetupEntry(btlEnemyUnit *unit, btlEnemySetupSource *src)
 {
     btlEnemySetup(unit, src);
@@ -84,7 +84,7 @@ s32 btlEnemySetupEntry(btlEnemyUnit *unit, btlEnemySetupSource *src)
 }
 
 INCLUDE_ASM(btlEnemySetup);
-INCLUDE_ASM(_ZN3btl4Unit18UpdateEndTurnGaugeEP21btlPackageEndTurn_tagc);
+INCLUDE_ASM(_ZN3btl4Unit18UpdateEndTurnGaugeEP21btlPackageEndTurn_tagb);
 INCLUDE_ASM(_ZN3btl4Unit17UpdateAttackGaugeEP20btlPackageAttack_tagii);
 INCLUDE_ASM(_ZN3btl4Unit12IsGaugeReadyEP19btlPackageGauge_tagc);
 void btl::Unit::ResetGauge()
