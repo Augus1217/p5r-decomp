@@ -4,6 +4,7 @@
 #include "app/field/fldResource.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/shared/shdPersona.h"
+#include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(fldBGObjCtrlInit);
 INCLUDE_ASM(fldBGObjReleaseRes);
@@ -88,7 +89,11 @@ INCLUDE_ASM(fldBGObjUpdate);
 INCLUDE_ASM(fldBGObjSetWireTarget);
 INCLUDE_ASM(fldBGObjGetMaxSlotValue);
 INCLUDE_ASM(fldBGObjCheckGimmickCameraEnable);
-INCLUDE_ASM(fldBGObjSetGimmickCameraEnable);
+void fldBGObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, bool enable)
+{
+    appResrcFieldObjSetGimmickCameraEnable(pObj, enable);
+}
+
 INCLUDE_ASM(fldBGObjAddHitIcon);
 INCLUDE_ASM(fldBGObjSetCPosIcon);
 INCLUDE_ASM(fldBGObjSetDoorHitType);

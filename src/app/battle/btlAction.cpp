@@ -2,6 +2,7 @@
 #include "app/battle/btlAction.h"
 #include "app/battle/btlAction_3.h"
 #include "app/battle/gfw/src/core/gfwEffect.h"
+#include "app/battle/btlUnit.h"
 
 INCLUDE_ASM(_ZN3btl6action11Participate12ExecuteFiberEblll);
 INCLUDE_ASM(btl_554);
@@ -11,7 +12,66 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5ActorEED1Ev);
 INCLUDE_ASM(btl_85C);
 INCLUDE_ASM(btlAction_984);
 INCLUDE_ASM(game_C80);
+#ifdef NON_MATCHING
+// 39/48 words differ
+template <>
+gfw::SmartPointer<btl::Unit> &gfw::SmartPointer<btl::Unit>::operator=(const gfw::SmartPointer<btl::Unit> &src)
+{
+    if (&src == this)
+    {
+        return *this;
+    }
+    if (m_p == src.m_p)
+    {
+        if (m_pPrev)
+        {
+            m_pPrev->m_pNext = m_pNext;
+        }
+        if (m_pNext)
+        {
+            m_pNext->m_pPrev = m_pPrev;
+        }
+        m_pPrev = nullptr;
+        m_pNext = nullptr;
+    }
+    else
+    {
+        if (m_pPrev)
+        {
+            m_pPrev->m_pNext = m_pNext;
+        }
+        if (m_pNext)
+        {
+            m_pNext->m_pPrev = m_pPrev;
+        }
+        else if (m_p)
+        {
+            delete m_p;
+            m_p = nullptr;
+        }
+        m_pPrev = nullptr;
+        m_pNext = nullptr;
+    }
+    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Unit> *>(&src);
+    if (head->m_pNext)
+    {
+        m_pPrev = head;
+        m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = this;
+        head->m_pNext = this;
+    }
+    else
+    {
+        head->m_pNext = this;
+        m_pPrev = head;
+    }
+    m_p = src.m_p;
+    return *this;
+}
+#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4UnitEEaSERKS3_);
+#endif
+
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4BossEED1Ev);
 INCLUDE_ASM(btlActionCommandviewRun);
 INCLUDE_ASM(btlOrderActionSelect);
@@ -135,6 +195,7 @@ void btl::action::Participate::FadeInAttachEffect(f32 time)
     btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 2, time);
     btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 3, time);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6action11Participate18FadeInAttachEffectEf);
 #endif
@@ -143,8 +204,16 @@ INCLUDE_ASM(_ZN3btl6action11Participate18FadeInAttachEffectEf);
 
 INCLUDE_ASM(_ZN3btl6action11Participate19FadeOutAttachEffectEf);
 INCLUDE_ASM(_ZN3btl6action11Participate11SetRealTimeEc);
-INCLUDE_ASM(_ZN3btl6action11Participate14SetVoiceVolumeEf);
-INCLUDE_ASM(_ZN3btl6action11Participate13SetVoicePitchEf);
+s64 btl::action::Participate::SetVoiceVolume(f32 a0)
+{
+    return btlActionEffectFadeIn(reinterpret_cast<btlActionPersona_t *>(m_pUnitRefGroup), 3, a0);
+}
+
+s64 btl::action::Participate::SetVoicePitch(f32 a0)
+{
+    return btlActionEffectFadeOut(reinterpret_cast<btlActionPersona_t *>(m_pUnitRefGroup), 3, a0);
+}
+
 INCLUDE_ASM(_ZN3btl6action11Participate11GetUnitSizeEv);
 INCLUDE_ASM(_ZN3btl6action11Participate15GetUnitBodySizeEv);
 INCLUDE_ASM(btlActionRemoveOrderAction);
@@ -181,7 +250,16 @@ INCLUDE_ASM(_ZN3btl6action11Participate7AnalyzeEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl6action11Participate9SurrenderEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl6action11Participate8TakeOverEPNS_7PackageE);
 INCLUDE_ASM(btlActionChangeParticipate);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 btlActionGetNoState(void)
+{
+    return false;
+}
+#else
 INCLUDE_ASM(btlActionGetNoState);
+#endif
+
 INCLUDE_ASM(_ZN3btl6action11Participate6ChangeEPNS_7PackageE);
 INCLUDE_ASM(btlActionReleaseCutsceneRef);
 INCLUDE_ASM(_ZN3btl6action11Participate13ReinforcementEPNS_7PackageE);

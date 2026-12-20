@@ -1,5 +1,13 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelWire.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
+#include "app/utility/utlTableInfo.h"
+#include "app/field/fldCurve.h"
+#include "app/field/fldDungeon.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdRender_2.h"
 
 INCLUDE_ASM(fldPanelDraw);
 INCLUDE_ASM(fldPanelTipCreate);
@@ -13,7 +21,52 @@ INCLUDE_ASM(fldPanelApplyVisible);
 INCLUDE_ASM(fldPanelApplyEnable);
 INCLUDE_ASM(fldPanelSetReadyFlag);
 INCLUDE_ASM(fldDngCounterHudDraw);
+#ifdef NON_MATCHING
+// 5/31 words differ
+s64 fldMenuRelease(fldMenu_t *menu)
+{
+    utlRefCounted2 *ref = (utlRefCounted2 *)menu->pToolWindow;
+    menu->pToolWindow = 0;
+    if (ref)
+    {
+        utlRefCountedRelease(ref);
+    }
+    fldMenuSelect *select = menu->pSelect;
+    menu->pSelect = 0;
+    if (select)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)select);
+    }
+    fldMenuHandle *handle = menu->pHandle;
+    menu->pHandle = 0;
+    if (handle)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)handle);
+    }
+    ref = (utlRefCounted2 *)menu->pSceneRef;
+    menu->pSceneRef = 0;
+    if (ref)
+    {
+        utlRefCountedRelease(ref);
+    }
+    ref = (utlRefCounted2 *)menu->pMainRef;
+    menu->pMainRef = 0;
+    if (ref)
+    {
+        utlRefCountedRelease(ref);
+    }
+    ref = (utlRefCounted2 *)menu->pSubRef;
+    menu->pSubRef = 0;
+    if (ref)
+    {
+        return (s64)utlRefCountedRelease(ref);
+    }
+    return (s64)ref;
+}
+#else
 INCLUDE_ASM(fldMenuRelease);
+#endif
+
 INCLUDE_ASM(fldMenuUpdateInput);
 INCLUDE_ASM(fldMenuBuildToolDetail);
 INCLUDE_ASM(btlMenuSetupToolWindow);
@@ -28,17 +81,29 @@ INCLUDE_ASM(datFontIconDrawRotated);
 INCLUDE_ASM(fldPanelToolWindowCreate);
 INCLUDE_ASM(fldPanelToolWindowUpdate);
 INCLUDE_ASM(fldPanelToolWindowDestroy);
-INCLUDE_ASM(fldToolIsActive);
+s32 fldToolIsActive(void)
+{
+    return fldToolData != 0;
+}
+
 INCLUDE_ASM(fldToolRequestEnd);
 INCLUDE_ASM(fldToolEffectStart);
 INCLUDE_ASM(fldToolIsEnded);
 INCLUDE_ASM(fldToolSetYesNoResult);
-INCLUDE_ASM(fldElementIdZero);
+s32 fldElementIdZero()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fldItemIdGet);
 INCLUDE_ASM(fldItemCheckAvailable);
 INCLUDE_ASM(fldCreateNumGet);
 INCLUDE_ASM(fldItemCreate);
-INCLUDE_ASM(scrScriptProcessGetToolAccount);
+s32 scrScriptProcessGetToolAccount()
+{
+    return 0;
+}
+
 INCLUDE_ASM(scrScriptProcessSetToolDrawFlag);
 INCLUDE_ASM(fldBonusNumRoll);
 INCLUDE_ASM(_ZN12fldPanelWireD1Ev);
