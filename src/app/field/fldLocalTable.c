@@ -2,10 +2,10 @@
 #include "app/field/fldLocalTable.h"
 
 INCLUDE_ASM(fldLocalGetATDngPackCount);
-s64 fldDngResGetBlockA(void)
+void *fldDngResGetBlockA(void)
 {
     u32 *words = (u32 *)fldDngResBlockA;
-    return (s64)((u8 *)words + words[4]);
+    return (u8 *)words + words[4];
 }
 
 INCLUDE_ASM(fldDngResGetBlockB);
@@ -13,10 +13,10 @@ INCLUDE_ASM(fldLocalGetATDngTable);
 INCLUDE_ASM(fldLocalGetATDngBuf);
 INCLUDE_ASM(fldLocalGetDataEnd);
 INCLUDE_ASM(fldLocalGetDataEntry);
-s64 fldLocalGetMenuDataEnd(void)
+void *fldLocalGetMenuDataEnd(void)
 {
     u32 *words = (u32 *)fldLocalMenuData;
-    return (s64)((u8 *)words + words[4]);
+    return (u8 *)words + words[4];
 }
 
 INCLUDE_ASM(fldLocalGetAstFacilTable);
@@ -55,10 +55,10 @@ fldLocalAllowList * fldLocalGetOutdoorTable(void)
     return (fldLocalAllowList *)table;
 }
 
-s64 fldMainGetFieldTable(void)
+void *fldMainGetFieldTable(void)
 {
     u32 *words = (u32 *)fldLocalPosData;
-    return (s64)((u8 *)words + words[19]);
+    return (u8 *)words + words[19];
 }
 
 fldLocalDenyList * fldLocalGetAreaTable(void)

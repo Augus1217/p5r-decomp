@@ -21,51 +21,47 @@ INCLUDE_ASM(fldPanelApplyVisible);
 INCLUDE_ASM(fldPanelApplyEnable);
 INCLUDE_ASM(fldPanelSetReadyFlag);
 INCLUDE_ASM(fldDngCounterHudDraw);
-#ifdef NON_MATCHING
-// 5/31 words differ
-s64 fldMenuRelease(fldMenu_t *menu)
+static utlRefCounted2 *fldMenuTakeRef(utlRefCounted2 **ppRef)
 {
-    utlRefCounted2 *ref = (utlRefCounted2 *)menu->pToolWindow;
-    menu->pToolWindow = 0;
-    if (ref)
-    {
-        utlRefCountedRelease(ref);
-    }
-    fldMenuSelect *select = menu->pSelect;
-    menu->pSelect = 0;
-    if (select)
-    {
-        utlRefCountedRelease((utlRefCounted2 *)select);
-    }
-    fldMenuHandle *handle = menu->pHandle;
-    menu->pHandle = 0;
-    if (handle)
-    {
-        utlRefCountedRelease((utlRefCounted2 *)handle);
-    }
-    ref = (utlRefCounted2 *)menu->pSceneRef;
-    menu->pSceneRef = 0;
-    if (ref)
-    {
-        utlRefCountedRelease(ref);
-    }
-    ref = (utlRefCounted2 *)menu->pMainRef;
-    menu->pMainRef = 0;
-    if (ref)
-    {
-        utlRefCountedRelease(ref);
-    }
-    ref = (utlRefCounted2 *)menu->pSubRef;
-    menu->pSubRef = 0;
-    if (ref)
-    {
-        return (s64)utlRefCountedRelease(ref);
-    }
-    return (s64)ref;
+    utlRefCounted2 *ref = *ppRef;
+    *ppRef = NULL;
+    return ref;
 }
-#else
-INCLUDE_ASM(fldMenuRelease);
-#endif
+
+u32 *fldMenuRelease(fldMenu_t *menu)
+{
+    utlRefCounted2 *ref = fldMenuTakeRef(&menu->pToolWindow);
+    if (ref)
+    {
+        utlRefCountedRelease(ref);
+    }
+    ref = fldMenuTakeRef(&menu->pSelect);
+    if (ref)
+    {
+        utlRefCountedRelease(ref);
+    }
+    ref = fldMenuTakeRef(&menu->pHandle);
+    if (ref)
+    {
+        utlRefCountedRelease(ref);
+    }
+    ref = fldMenuTakeRef(&menu->pSceneRef);
+    if (ref)
+    {
+        utlRefCountedRelease(ref);
+    }
+    ref = fldMenuTakeRef(&menu->pMainRef);
+    if (ref)
+    {
+        utlRefCountedRelease(ref);
+    }
+    ref = fldMenuTakeRef(&menu->pSubRef);
+    if (ref)
+    {
+        return utlRefCountedRelease(ref);
+    }
+    return NULL;
+}
 
 INCLUDE_ASM(fldMenuUpdateInput);
 INCLUDE_ASM(fldMenuBuildToolDetail);

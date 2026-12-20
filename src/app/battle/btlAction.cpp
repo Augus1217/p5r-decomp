@@ -250,15 +250,10 @@ INCLUDE_ASM(_ZN3btl6action11Participate7AnalyzeEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl6action11Participate9SurrenderEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl6action11Participate8TakeOverEPNS_7PackageE);
 INCLUDE_ASM(btlActionChangeParticipate);
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 btlActionGetNoState(void)
+s32 btlActionGetNoState(void)
 {
-    return false;
+    return 0;
 }
-#else
-INCLUDE_ASM(btlActionGetNoState);
-#endif
 
 INCLUDE_ASM(_ZN3btl6action11Participate6ChangeEPNS_7PackageE);
 INCLUDE_ASM(btlActionReleaseCutsceneRef);

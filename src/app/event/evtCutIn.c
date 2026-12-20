@@ -5,7 +5,7 @@
 
 void evtCutInDrawScreenTexture(long double a0, f64 a1, f64 a2, f64 a3, f64 a4, long double a5, s64 a6, evtCutInScreenTextureArg *a7)
 {
-    cmpDrawTextureFillBlend(-1, (gfdTexture *)a7->pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
+    cmpDrawTextureFillBlend(-1, a7->pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
 }
 
 void evtCutInSetCurrentCutInID(u32 id)
@@ -62,11 +62,11 @@ s32 scrCommand_EVT_CUTIN_STOP(void)
     return 1;
 }
 
-s32 evtCutInNormalizeType(s64 type)
+s32 evtCutInNormalizeType(s32 type)
 {
-    if ((s32)type == 10)
+    if (type == 10)
         return 11;
-    return (s32)type;
+    return type;
 }
 
 INCLUDE_ASM(evtCutInResetRate);
@@ -79,7 +79,7 @@ INCLUDE_ASM(evtCutInDraw);
 INCLUDE_ASM(evtCutInClearDepth);
 INCLUDE_ASM(FaceDraw);
 INCLUDE_ASM(DrawPrimSprite2D);
-s64 evtCutInClearDepthFar(void)
+void evtCutInClearDepthFar(void)
 {
     evtCutInClearDepth(71, 1.0f);
 }

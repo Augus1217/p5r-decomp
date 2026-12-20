@@ -44,28 +44,17 @@ s64 fclCmbTaskGetSlot(gfdTask *a1, s32 a2)
     return pWork->slots[a2];
 }
 
-#ifdef NON_MATCHING
-// 3/5 words differ
-s32 fclCmbTaskGetWorkEntry(gfdTask *a0, u64 a1)
+s32 fclCmbTaskGetWorkEntry(gfdTask *pTask, s32 index)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a0->workData;
-    s32 index = a1;
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
     return pWork->messageSetIds[index];
 }
-#else
-INCLUDE_ASM(fclCmbTaskGetWorkEntry);
-#endif
 
-#ifdef NON_MATCHING
-// 4/7 words differ
-s64 fclCombineSetMessageVarNum(gfdTask *a0, u64 a1, u64 a2, u64 a3)
+void fclCombineSetMessageVarNum(gfdTask *pTask, s32 index, s32 varIndex, char *pStr)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a0->workData;
-    mesSetMessageVarSetId(pWork->messageSetIds[(s32)a1], a2, (char *)a3);
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    mesSetMessageVarSetId(pWork->messageSetIds[index], varIndex, pStr);
 }
-#else
-INCLUDE_ASM(fclCombineSetMessageVarNum);
-#endif
 
 #ifdef NON_MATCHING
 // 6/7 words differ
@@ -130,28 +119,17 @@ bool fclCombineIsMsgSet(gfdTask *a1, s32 a2)
     return mesChkMessageSetId(pWork->messageSetIds[a2]) != 0;
 }
 
-#ifdef NON_MATCHING
-// 6/10 words differ
-s64 fclCmbGetAccidentResult(gfdTask *a0, u64 a1)
+s32 fclCmbGetAccidentResult(gfdTask *pTask, s32 index)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a0->workData;
-    s32 index = a1;
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
     return mesGetLastSelMessagePosSetId(pWork->messageSetIds[index]);
 }
-#else
-INCLUDE_ASM(fclCmbGetAccidentResult);
-#endif
 
-#ifdef NON_MATCHING
-// 2/17 words differ
-s64 fclCmbStartScript(gfdTask *a0, u64 a1)
+gfdTask *fclCmbStartScript(gfdTask *pTask, s32 startproc)
 {
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a0->workData;
-    void *pak = (void *)fclTargetRefGetPak(fclCmbRootTarget, 0);
-    gfdTask *task = scrStartScriptFromData(14, pak, a1);
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    void *pak = fclTargetRefGetPak(fclCmbRootTarget, 0);
+    gfdTask *task = scrStartScriptFromData(14, pak, startproc);
     pWork->pScript = task;
-    return (s64)task;
+    return task;
 }
-#else
-INCLUDE_ASM(fclCmbStartScript);
-#endif

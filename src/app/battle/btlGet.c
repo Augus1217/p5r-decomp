@@ -76,15 +76,10 @@ s32 btlGetIndexNone()
 
 #endif
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 btlPassThroughU32(s64 a1, s64 a2, s64 a3, s64 a4)
+u32 btlPassThroughU32(s32 a1, s32 a2, s32 a3, u32 a4)
 {
-    return (u32)a4;
+    return a4;
 }
-#else
-INCLUDE_ASM(btlPassThroughU32);
-#endif
 
 void btlOnExitNoop(s64 arg)
 {

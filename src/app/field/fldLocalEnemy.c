@@ -54,15 +54,10 @@ s64 fldLocalGetEnemySpawnFlag(fldLocalEnemySpawnFlag *a0, u32 a1)
     return ((u8 *)((u64 *)a0->pTable + a1))[5];
 }
 
-#ifdef NON_MATCHING
-// 6/6 words differ
-s64 fldLocalGetEnemyFevNoStub(s64 a1)
+u16 fldLocalGetEnemyFevNoStub(u16 enemyId)
 {
-    return fldLocalGetEnemyFevNo(a1);
+    return fldLocalGetEnemyFevNo(enemyId);
 }
-#else
-INCLUDE_ASM(fldLocalGetEnemyFevNoStub);
-#endif
 
 INCLUDE_ASM(fldLocalFindEnemyFreeSlot);
 #ifdef NON_MATCHING

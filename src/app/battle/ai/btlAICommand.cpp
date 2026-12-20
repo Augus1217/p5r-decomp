@@ -130,25 +130,10 @@ char btl::ai::AICommand::CheckInvalidTarget(gfw::SmartPointer<btl::Action> actio
 INCLUDE_ASM(_ZN3btl2ai9AICommand18CheckActionPtrAllyEN3gfw12SmartPointerINS_6ActionEEES5_);
 INCLUDE_ASM(_ZN3btl2ai9AICommand22CheckActionPtrOpponentEN3gfw12SmartPointerINS_6ActionEEES5_);
 INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ISENEMYEN3gfw12SmartPointerINS_6ActionEEEj);
-#ifdef NON_MATCHING
-// 1/2 words differ
-char btl::ai::AICommand::btlAISet_BADSTATUS(gfw::SmartPointer<btl::Action> a0, u32 argno)
+s32 btl::ai::AICommand::btlAISet_BADSTATUS(gfw::SmartPointer<btl::Action> action, u32 argno)
 {
     return -1;
 }
-
-#else
-#ifdef NON_MATCHING
-// 1/2 words differ
-char btl::ai::AICommand::btlAISet_BADSTATUS(gfw::SmartPointer<btl::Action> action, u32 argno)
-{
-    return -1;
-}
-#else
-INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAISet_BADSTATUSEN3gfw12SmartPointerINS_6ActionEEEj);
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIChange_CAMERA_FIXEN3gfw12SmartPointerINS_6ActionEEEP13_VmathVector3S7_f);
 INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAISet_CAMERA_ANM_SEN3gfw12SmartPointerINS_6ActionEEEP13_VmathVector3S7_f);

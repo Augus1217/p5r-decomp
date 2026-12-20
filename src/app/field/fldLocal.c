@@ -48,15 +48,10 @@ s64 fldLocalBgmPlayTimeGet(void)
 }
 
 INCLUDE_ASM(fldLocalSetBGMPlayTime);
-#ifdef NON_MATCHING
-// 1/3 words differ
-char fldLocalGetBGMNo(void)
+u16 fldLocalGetBGMNo(void)
 {
     return fldLocalActiveSlot;
 }
-#else
-INCLUDE_ASM(fldLocalGetBGMNo);
-#endif
 
 ResrcFieldMng_t *fldLocalGetFldMngRes(void)
 {

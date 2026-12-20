@@ -166,9 +166,9 @@ INCLUDE_ASM(fldPanelMissionListSyncVisible);
 INCLUDE_ASM(fldPanelSearchObjectRecreate);
 INCLUDE_ASM(fldPanelSearchObjectRequest);
 INCLUDE_ASM(j_fldPanelSearchObjectTaskExist);
-s64 fldPanelSetMessage(gfdTask *a1, s64 a2, s64 a3, s64 a4)
+void fldPanelSetMessage(gfdTask *pTask, u64 a1, u64 a2, fldPanelMessage *pMsg)
 {
-    return fldPanelSetMessageSe(a1, a2, a3, (fldPanelMessage *)a4, 1);
+    fldPanelSetMessageSe(pTask, a1, a2, pMsg, 1);
 }
 
 INCLUDE_ASM(fldPanelSetMessageSe);

@@ -71,13 +71,13 @@ u32 *fldSwapWordPairA(u32 *result)
 
 #ifdef NON_MATCHING
 // 4/9 words differ
-u16 *fldMapPosSwapA(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosSwapA(fldMapPos_t *a0)
 {
     u16 major = a0->major;
     u16 minor = a0->minor;
     a0->major = __builtin_bswap16(major);
     a0->minor = __builtin_bswap16(minor);
-    return (u16 *)&a0->major;
+    return a0;
 }
 #else
 INCLUDE_ASM(fldMapPosSwapA);
@@ -86,13 +86,13 @@ INCLUDE_ASM(fldMapPosSwapA);
 INCLUDE_ASM(fldSwapWordPairB);
 #ifdef NON_MATCHING
 // 4/9 words differ
-u16 *fldMapPosSwapB(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosSwapB(fldMapPos_t *a0)
 {
     u16 major = a0->major;
     u16 minor = a0->minor;
     a0->major = __builtin_bswap16(major);
     a0->minor = __builtin_bswap16(minor);
-    return (u16 *)&a0->major;
+    return a0;
 }
 #else
 INCLUDE_ASM(fldMapPosSwapB);
@@ -101,13 +101,13 @@ INCLUDE_ASM(fldMapPosSwapB);
 INCLUDE_ASM(fldSwapWordPairC);
 #ifdef NON_MATCHING
 // 4/9 words differ
-u16 *fldMapPosSwapC(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosSwapC(fldMapPos_t *a0)
 {
     u16 major = a0->major;
     u16 minor = a0->minor;
     a0->major = __builtin_bswap16(major);
     a0->minor = __builtin_bswap16(minor);
-    return (u16 *)&a0->major;
+    return a0;
 }
 #else
 INCLUDE_ASM(fldMapPosSwapC);
@@ -116,13 +116,13 @@ INCLUDE_ASM(fldMapPosSwapC);
 INCLUDE_ASM(fldSwapWordPairD);
 #ifdef NON_MATCHING
 // 4/9 words differ
-u16 *fldMapPosSwapD(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosSwapD(fldMapPos_t *a0)
 {
     u16 major = a0->major;
     u16 minor = a0->minor;
     a0->major = __builtin_bswap16(major);
     a0->minor = __builtin_bswap16(minor);
-    return (u16 *)&a0->major;
+    return a0;
 }
 #else
 INCLUDE_ASM(fldMapPosSwapD);
@@ -131,13 +131,13 @@ INCLUDE_ASM(fldMapPosSwapD);
 INCLUDE_ASM(fldSwapWordPairE);
 #ifdef NON_MATCHING
 // 4/9 words differ
-u16 *fldMapPosSwapE(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosSwapE(fldMapPos_t *a0)
 {
     u16 major = a0->major;
     u16 minor = a0->minor;
     a0->major = __builtin_bswap16(major);
     a0->minor = __builtin_bswap16(minor);
-    return (u16 *)&a0->major;
+    return a0;
 }
 #else
 INCLUDE_ASM(fldMapPosSwapE);
@@ -146,13 +146,13 @@ INCLUDE_ASM(fldMapPosSwapE);
 INCLUDE_ASM(fldSwapWordPairF);
 #ifdef NON_MATCHING
 // 4/9 words differ
-u16 *fldMapPosSwapF(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosSwapF(fldMapPos_t *a0)
 {
     u16 major = a0->major;
     u16 minor = a0->minor;
     a0->major = __builtin_bswap16(major);
     a0->minor = __builtin_bswap16(minor);
-    return (u16 *)&a0->major;
+    return a0;
 }
 #else
 INCLUDE_ASM(fldMapPosSwapF);
@@ -161,13 +161,13 @@ INCLUDE_ASM(fldMapPosSwapF);
 INCLUDE_ASM(fldSwapWordPairG);
 #ifdef NON_MATCHING
 // 4/9 words differ
-u16 *fldMapPosByteSwapInPlace(fldMapPos_t *a0)
+fldMapPos_t *fldMapPosByteSwapInPlace(fldMapPos_t *a0)
 {
     u16 major = a0->major;
     u16 minor = a0->minor;
     a0->major = __builtin_bswap16(major);
     a0->minor = __builtin_bswap16(minor);
-    return (u16 *)&a0->major;
+    return a0;
 }
 #else
 INCLUDE_ASM(fldMapPosByteSwapInPlace);
