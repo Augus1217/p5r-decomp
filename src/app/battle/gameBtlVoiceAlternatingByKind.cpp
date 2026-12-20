@@ -3,7 +3,7 @@
 #include "app/battle/btlSoundBoss.h"
 #include "target/core/src/math/gfdMath.h"
 
-INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKindD0Ev);
+// D0 is emitted with the D1 definition
 void gameBtlVoiceAlternatingByKind::PlayVoiceByKind(s64 a0, btl::Package *a1)
 {
     s16 phase = m_Phase++;
@@ -70,7 +70,11 @@ void gameBtlVoiceAlternatingByKind::PlayVoiceAttack(btl::Package *a0)
     }
 }
 
-INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind18PlayVoiceAttackEndEPN3btl7PackageE);
+void gameBtlVoiceAlternatingByKind::PlayVoiceAttackEnd(btl::Package *a0)
+{
+    PlayRandomVoice(a0);
+}
+
 void gameBtlVoiceAlternatingByKind::PlayVoiceCritical(btl::Package *a0)
 {
     btlUnitVoicePlay((btlVoiceObject *)this, a0, 20, 1);
@@ -80,7 +84,10 @@ void gameBtlVoiceAlternatingByKind::PlayVoiceKnockdown(btl::Package*)
 {
 }
 
-INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind13PlayVoiceDownEPN3btl7PackageE);
+void gameBtlVoiceAlternatingByKind::PlayVoiceDown(btl::Package *a0)
+{
+    PlayRandomVoice(a0);
+}
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceBatonPass(btl::Package*)
 {
@@ -133,8 +140,13 @@ bool gameBtlVoiceAlternatingByKind::TryPlayVoiceIdle(btl::Package *pkg)
 {
     return false;
 }
+
 #else
-INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind16TryPlayVoiceIdleEPN3btl7PackageE);
+bool gameBtlVoiceAlternatingByKind::TryPlayVoiceIdle(btl::Package*)
+{
+    return false;
+}
+
 #endif
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceSpecial(btl::Package*)

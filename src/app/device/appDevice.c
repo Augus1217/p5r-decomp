@@ -70,9 +70,21 @@ s32 appPakIsSlotBusy(void)
     return 0;
 }
 
-INCLUDE_ASM(appPakFindFreeSlotIdStub);
-INCLUDE_ASM(appPakDeviceStartStub);
-INCLUDE_ASM(appPakDeviceBeginStub);
+s32 appPakFindFreeSlotIdStub()
+{
+    return -1;
+}
+
+s32 appPakDeviceStartStub()
+{
+    return -1;
+}
+
+s32 appPakDeviceBeginStub()
+{
+    return -1;
+}
+
 s32 appPakDeviceEndCheckStub(void)
 {
     return 0;
@@ -83,7 +95,11 @@ void appPakGetSlotIndex(void)
 {
 }
 
-INCLUDE_ASM(appPakFindFreeSlotId);
+s32 appPakFindFreeSlotId()
+{
+    return -1;
+}
+
 void appPakDeviceEndStub(void)
 {
 }

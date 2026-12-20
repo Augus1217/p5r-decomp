@@ -6,7 +6,10 @@ INCLUDE_ASM(fldObjResetMarkedA);
 INCLUDE_ASM(fldObjResetMarkedB);
 INCLUDE_ASM(fldObjCreateLinked);
 INCLUDE_ASM(fldObjCreateMarked);
-INCLUDE_ASM(fldObjNoopFirst);
+void fldObjNoopFirst(void *a0)
+{
+}
+
 INCLUDE_ASM(fldObjNoopSecond);
 INCLUDE_ASM(fldObjSpawnRandomA);
 INCLUDE_ASM(fldObjSpawnRandomB);

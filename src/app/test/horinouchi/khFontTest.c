@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/test/horinouchi/khFontTest.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
+#include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(subMedalSetDrawParam);
 INCLUDE_ASM(subMedalSetExtraParam);
@@ -9,7 +12,18 @@ INCLUDE_ASM(subMypalaceMedalSetCount);
 INCLUDE_ASM(fldMyPalaceMedalSetDelta);
 INCLUDE_ASM(itfMedalTaskStartCount);
 INCLUDE_ASM(subMypalaceMedalResetAnim);
+#ifdef NON_MATCHING
+// 2/16 words differ
+void fldMedalTaskRequestEnd(void)
+{
+    gfdTask *task = gfdTaskFindByName("myp_medal");
+    if (task && (gfdTaskExist(task) & 1))
+        task->workData->unk254[1] = 1;
+}
+#else
 INCLUDE_ASM(fldMedalTaskRequestEnd);
+#endif
+
 INCLUDE_ASM(fldMenuCalcDigitOffset);
 INCLUDE_ASM(fldMypNpcUnreadTaskStart);
 INCLUDE_ASM(subFindUnreadTask);
@@ -43,7 +57,14 @@ INCLUDE_ASM(fontTestMain);
 INCLUDE_ASM(fontTestDell);
 INCLUDE_ASM(fclScript_START_PALACE_MAKER);
 INCLUDE_ASM(khFontTestReleaseMembers);
-INCLUDE_ASM(khFontTestDestroy);
+u32 *khFontTestDestroy(khFontTestObject *a0)
+{
+    u32 *result = khFontTestReleaseMembers(a0);
+    if (a0)
+        return ((u32 *(*)(khFontTestOwner *, khFontTestObject *))a0->pOwner->pItem->pFunc)(a0->pOwner, a0);
+    return result;
+}
+
 INCLUDE_ASM(khFontTestGetInstance);
 INCLUDE_ASM(khFontTestInitParticles);
 INCLUDE_ASM(khFontTestInitMenuTimers);
@@ -82,7 +103,21 @@ INCLUDE_ASM(royalMypalaceUpdateMakerModelTask);
 INCLUDE_ASM(khFontTestDestroyMakerModelTask);
 INCLUDE_ASM(khFontTestPreviewSetItemId);
 INCLUDE_ASM(khFontTestIsMakerModelIdle);
+#ifdef NON_MATCHING
+// 4/5 words differ
+void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *a0, char a1)
+{
+    s32 flag;
+    if (a1 & 1)
+        flag = 16;
+    else
+        flag = 0;
+    a0->pData[1].flags = a0->pData[1].flags & 0xFFFFFFEF | flag;
+}
+#else
 INCLUDE_ASM(khFontTestPreviewSetEndFlag);
+#endif
+
 INCLUDE_ASM(khFontTestPreviewSetFlipFlag);
 INCLUDE_ASM(khFontTestIsRotateEnabled);
 INCLUDE_ASM(khFontTestPreviewSetVisible);
@@ -92,7 +127,15 @@ INCLUDE_ASM(khFontTestPreviewIsVisible);
 INCLUDE_ASM(khFontTestDetachMakerModel);
 INCLUDE_ASM(_ZN17royalMypalaceNodeD1Ev);
 INCLUDE_ASM(_ZN17royalMypalaceNodeD0Ev);
-INCLUDE_ASM(fldResrcUnitRemoveTaskUpdate);
+s64 fldResrcUnitRemoveTaskUpdate(gfdTask *a1)
+{
+    gfdTask_tag_48_t *work = a1->workData;
+    if (((s64)work->pRes & 1) == 0)
+        return 0;
+    appResrcRemoveAsync((appResrcUnit *)work);
+    return -1;
+}
+
 INCLUDE_ASM(fldMatrixMultiply4x4);
 INCLUDE_ASM(subModelPairCreate);
 INCLUDE_ASM(subModelPairIsReady);

@@ -7,7 +7,11 @@ INCLUDE_ASM(_ZN15btlBossItemRule7OnEventEPN3btl7PackageEP21btlBossActionData_tag
 INCLUDE_ASM(_ZN15btlBossItemRule7CanSkipEv);
 INCLUDE_ASM(_ZN15btlBossItemRule8IsLockedEv);
 INCLUDE_ASM(_ZN15btlBossItemRuleD0Ev);
-INCLUDE_ASM(_ZN15btlBossItemRule6IsBossEv);
+s64 btlBossItemRule::IsBoss()
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN19btlBossActionFilter11CheckActionEP25btlBossActionOwnerArg_tagP25btlBossCheckActionArg_tag);
 INCLUDE_ASM(_ZN19btlBossActionFilter7CanSkipEv);
 INCLUDE_ASM(_ZN19btlBossActionFilterD0Ev);

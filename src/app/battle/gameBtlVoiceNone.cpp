@@ -2,7 +2,7 @@
 #include "app/battle/gameBtlVoiceNone.h"
 #include "app/battle/btlSoundBoss.h"
 
-INCLUDE_ASM(_ZN16gameBtlVoiceNoneD0Ev);
+// D0 is emitted with the D1 definition
 
 void gameBtlVoiceNone::PlayVoiceAction()
 {
@@ -22,6 +22,7 @@ s64 gameBtlVoiceNone::PlayVoiceSkillEx(s64 a0, s64 a1, char a2)
 {
     return PlaySkillVoiceFlag(a0, a1, a2 & 1);
 }
+
 #else
 INCLUDE_ASM(_ZN16gameBtlVoiceNone16PlayVoiceSkillExEllc);
 #endif

@@ -74,6 +74,15 @@ bool appSaveItemBagPadTableSub::SwapEndian()
     *pData = __builtin_bswap32(*pData);
     return 1;
 }
+
 #else
-INCLUDE_ASM(_ZN25appSaveItemBagPadTableSub10SwapEndianEv);
+bool appSaveItemBagPadTableSub::SwapEndian()
+{
+    u32 *pWord = (u32 *)m_pBuffer;
+    if (pWord == nullptr)
+        return false;
+    *pWord = __builtin_bswap32(*pWord);
+    return true;
+}
+
 #endif
