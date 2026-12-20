@@ -2817,11 +2817,21 @@ sealed partial class Emitter
         return result;
     }
 
-    /// Marks the headers C units include, directly or through another header: they get a C form of every type.
+    /// Marks the headers C units include, directly, through another header or by an #include in src/<unit>.c:
+    /// they get a C form of every type.
     void MarkC()
     {
         var byPath = Files.ToDictionary(f => f.Path, StringComparer.Ordinal);
         var stack = new Stack<HeaderFile>(Files.Where(f => f.Unit is { Cpp: false }));
+        foreach (var unit in model.Units.Where(u => !u.Cpp))
+        {
+            var source = System.IO.Path.Combine("src", unit.Name + ".c");
+            if (!File.Exists(source))
+                continue;
+            foreach (Match m in SourceInclude().Matches(File.ReadAllText(source)))
+                if (byPath.TryGetValue(m.Groups[1].Value, out var file))
+                    stack.Push(file);
+        }
         while (stack.Count > 0)
         {
             var file = stack.Pop();
@@ -2832,6 +2842,9 @@ sealed partial class Emitter
                 stack.Push(byPath[include]);
         }
     }
+
+    [GeneratedRegex(@"^#include ""([^""]+)""", RegexOptions.Multiline)]
+    private static partial Regex SourceInclude();
 
     // ---- text ----
 
