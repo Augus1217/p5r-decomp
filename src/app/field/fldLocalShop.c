@@ -19,13 +19,13 @@ INCLUDE_ASM(fldSaveSeqStart);
 INCLUDE_ASM(fldScrSaveSequenceUpdate);
 s64 fldLoadTaskFree(gfdTask *a0)
 {
-    gfdTask_tag_48_t *work = a0->workData;
+    fldScrSaveSequence *work = (fldScrSaveSequence *)a0->workData;
 
-    if (work->flags)
+    if (work->pPakFile)
     {
-        freePakFile((PAK_FILE *)work->flags);
+        freePakFile(work->pPakFile);
     }
-    s8 setId = ((s8 *)&work->pRes)[2];
+    s8 setId = work->messageId;
     if (setId >= 0)
     {
         mesDestroyMessageSetId(setId);
@@ -79,19 +79,17 @@ void fldAtdngShopArgFree(fldAtdngShopPackageSlotOwner *a0)
 
 s32 fldLocalGetFlag0(gfdTask *a1)
 {
-    return (u32)(u64)a1->workData->pTexture & 1;
+    return ((fldAtdngShopTaskWork *)a1->workData)->flags & 1;
 }
 
 sub_CA1AC0_ret_t *fldLocalGetArg(gfdTask *a1)
 {
-    return (sub_CA1AC0_ret_t *)a1->workData->flags;
+    return ((fldAtdngShopTaskWork *)a1->workData)->pArg;
 }
 
 s64 fldLocalSetFlag1(gfdTask *result)
 {
-    u32 *flags = (u32 *)&result->workData->pTexture;
-
-    *flags |= 2;
+    ((fldAtdngShopTaskWork *)result->workData)->flags |= 2;
     return (s64)result;
 }
 
@@ -99,23 +97,23 @@ INCLUDE_ASM(fldAtdngShopEffStart);
 INCLUDE_ASM(fldMementosShopEventTaskUpdate);
 s64 fldResrcTaskFree(gfdTask *a0)
 {
-    gfdTask_tag_48_t *work = a0->workData;
+    fldMementosShopEventWork *work = (fldMementosShopEventWork *)a0->workData;
 
-    if (work->pNode)
+    if (work->pUnit)
     {
-        appResrcRemoveAsync((appResrcUnit *)work->pNode);
+        appResrcRemoveAsync(work->pUnit);
     }
-    if (work->pMesh)
+    if (work->pUnitParent)
     {
-        appResrcRemoveAsync((appResrcUnit *)work->pMesh);
+        appResrcRemoveAsync(work->pUnitParent);
     }
-    if (work->pTexture)
+    if (work->pUnitChild)
     {
-        appResrcRemoveAsync((appResrcUnit *)work->pTexture);
+        appResrcRemoveAsync(work->pUnitChild);
     }
-    if (work->pList)
+    if (work->pUnitCamera)
     {
-        appResrcRemoveAsync((appResrcUnit *)work->pList);
+        appResrcRemoveAsync(work->pUnitCamera);
     }
     gfdMemFree(work);
 }

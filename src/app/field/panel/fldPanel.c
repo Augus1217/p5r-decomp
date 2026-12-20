@@ -60,7 +60,7 @@ void fldPanelSetCoinVisible(gfdTask *result, bool a1)
 
     if (result)
     {
-        pLink = (fldPanelCoin *)result->workData->pLink;
+        pLink = ((fldPanelUpdateWorkData *)result->workData)->pCoin;
         if (pLink)
         {
             fldPanelApplyVisible(pLink, a1 & 1);
@@ -73,14 +73,14 @@ INCLUDE_ASM(fldPanelCheckCoinEnable);
 // 1/7 words differ
 void fldPanelSetCoinEnable(gfdTask *result, bool a1)
 {
-    gfdTask_tag_48_t_80_t *pLink;
+    fldPanelCoin *pLink;
 
     if (result)
     {
-        pLink = result->workData->pLink;
+        pLink = ((fldPanelUpdateWorkData *)result->workData)->pCoin;
         if (pLink)
         {
-            fldPanelSetReadyFlag((s64)pLink, a1 & 1);
+            fldPanelSetReadyFlag(pLink, a1 & 1);
         }
     }
 }
@@ -108,7 +108,7 @@ INCLUDE_ASM(fldPanelClearWantedPnt);
 // 7/7 words differ
 s32 fldPanelSwapMissionListTbl(gfdTask *a1)
 {
-    fldPanelMissionListToggle *toggle = (fldPanelMissionListToggle *)a1->workData->pBuffer;
+    fldPanelMissionListToggle *toggle = ((fldPanelUpdateWorkData *)a1->workData)->pMissionList;
 
     return fldToggleMode(toggle);
 }

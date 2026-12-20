@@ -130,14 +130,14 @@ INCLUDE_ASM(_ZN15appSaveDataTask9GetTypeIdEv);
 INCLUDE_ASM(itfChatTaskUpdate);
 s64 cmpChatShdTaskDestroy(gfdTask *task)
 {
-    gfdTask_tag_48_t *workData = task->workData;
+    cmpChatTask *pWork = (cmpChatTask *)task->workData;
 
-    if (workData->pRes != NULL)
+    if (pWork->pShdFile != NULL)
     {
-        shdFileFree((SHDFILE *)workData->pRes);
-        workData->pRes = NULL;
+        shdFileFree(pWork->pShdFile);
+        pWork->pShdFile = NULL;
     }
-    gfdMemFree(workData);
+    gfdMemFree(pWork);
 }
 
 INCLUDE_ASM(cmpChatPanelUpdateSlide);

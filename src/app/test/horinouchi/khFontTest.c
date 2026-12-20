@@ -18,7 +18,7 @@ void fldMedalTaskRequestEnd(void)
 {
     gfdTask *task = gfdTaskFindByName("myp_medal");
     if (task && (gfdTaskExist(task) & 1))
-        task->workData->unk254[1] = 1;
+        ((fldMyPalaceMedalTask *)task->workData)->isFinished = 1;
 }
 #else
 INCLUDE_ASM(fldMedalTaskRequestEnd);
@@ -124,10 +124,10 @@ INCLUDE_ASM(_ZN17royalMypalaceNodeD1Ev);
 INCLUDE_ASM(_ZN17royalMypalaceNodeD0Ev);
 s64 fldResrcUnitRemoveTaskUpdate(gfdTask *a1)
 {
-    gfdTask_tag_48_t *work = a1->workData;
-    if (((s64)work->pRes & 1) == 0)
+    appResrcUnit *pUnit = (appResrcUnit *)a1->workData;
+    if ((pUnit->stat & 1) == 0)
         return 0;
-    appResrcRemoveAsync((appResrcUnit *)work);
+    appResrcRemoveAsync(pUnit);
     return -1;
 }
 

@@ -14,11 +14,11 @@ INCLUDE_ASM(itfStartTutorialMain);
 INCLUDE_ASM(itfMesManagerLoadTask);
 void itfFreeTutorialMain(gfdTask *a0)
 {
-    gfdTask_tag_48_t *pWork = a0->workData;
-    if (pWork->pWorkPart != NULL)
+    itfMesManagerLoadWork *pWork = (itfMesManagerLoadWork *)a0->workData;
+    if (pWork->pFile != NULL)
     {
-        shdFileFree(pWork->pWorkPart);
-        pWork->pWorkPart = NULL;
+        shdFileFree(pWork->pFile);
+        pWork->pFile = NULL;
     }
     gfdMemFree(pWork);
 }

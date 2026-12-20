@@ -135,7 +135,7 @@ INCLUDE_ASM(fldPCDisableControl);
 INCLUDE_ASM(fldPCPanelOpen);
 s32 fldPCIsPanelOpen(gfdTask *a1)
 {
-    return a1->workData->activeBits & 1;
+    return ((fldPCPanelWork *)a1->workData)->panelFlags & 1;
 }
 
 INCLUDE_ASM(fldPCPanelClose);
@@ -164,7 +164,7 @@ INCLUDE_ASM(fldPCSetAttackEff);
 // 1/5 words differ
 s32 fldPCCheckAttackEff(gfdTask *a1)
 {
-    return a1->workData->pcFlags & 1;
+    return ((fldPCPanelWork *)a1->workData)->attackEffFlags & 1;
 }
 #else
 INCLUDE_ASM(fldPCCheckAttackEff);
@@ -175,7 +175,7 @@ INCLUDE_ASM(fldPCCheckAttackPreEff);
 INCLUDE_ASM(fldPCSetMeshAttach);
 s32 fldPCCheckHitEff(gfdTask *a1)
 {
-    return a1->workData->pcState.state & 1;
+    return ((fldPCPanelWork *)a1->workData)->hitEffFlags & 1;
 }
 
 INCLUDE_ASM(fldPCSetSubMeshAttach);
@@ -185,7 +185,7 @@ INCLUDE_ASM(fldPCCheckHoldFlag);
 INCLUDE_ASM(fldPCSetModelAttach);
 s32 fldPCCheckAttachFlag(gfdTask *a1)
 {
-    return a1->workData->isShown & 1;
+    return ((fldPCPanelWork *)a1->workData)->attachFlags & 1;
 }
 
 INCLUDE_ASM(fldPCChangeAttachMesh);

@@ -10,9 +10,9 @@
 // 19/26 words differ
 s64 fclCombineReadStart(gfdTask *a0, u64 a1)
 {
-    gfdTask_tag_48_t *workData = a0->workData;
+    fclCombineHomeWork *workData = (fclCombineHomeWork *)a0->workData;
     u32 id = a1;
-    gfdTask *pTexture = workData->pTexture;
+    gfdTask *pTexture = workData->pPrepareTask;
     s64 result;
     if (fclCmbTaskGetState(pTexture))
     {
@@ -29,7 +29,7 @@ s64 fclCombineReadStart(gfdTask *a0, u64 a1)
         pTexture = fclCmbPrepareStart(id);
         result = (s64)pTexture;
     }
-    workData->pTexture = pTexture;
+    workData->pPrepareTask = pTexture;
     return result;
 }
 

@@ -111,8 +111,8 @@ INCLUDE_ASM(fldScrBossScriptStart);
 INCLUDE_ASM(fldScrBossScriptUpdate);
 void fldScrBossScriptShutdown(gfdTask *id)
 {
-    gfdTask_tag_48_t *work = id->workData;
-    PAK_FILE *pak = (PAK_FILE *)work->pRes;
+    fldEnemyEncountCmdWork *work = (fldEnemyEncountCmdWork *)id->workData;
+    PAK_FILE *pak = work->pPakFile;
 
     if (pak)
     {

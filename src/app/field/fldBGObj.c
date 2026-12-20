@@ -111,9 +111,9 @@ INCLUDE_ASM(fldBGObjUpdateSearchColor);
 INCLUDE_ASM(fldBGObjDoorOpenUpdate);
 void fldBGObjDoorOpenShutdown(gfdTask *id)
 {
-    gfdTask_tag_48_t *work = id->workData;
-    if (work->pTexture)
-        freePakFile((PAK_FILE *)work->pTexture);
+    fldBGObjDoorOpenWork *work = (fldBGObjDoorOpenWork *)id->workData;
+    if (work->pPakFile)
+        freePakFile(work->pPakFile);
     gfdMemFree(work);
 }
 

@@ -148,10 +148,10 @@ INCLUDE_ASM(scrBankReleaseUpdate);
 INCLUDE_ASM(scrBankReleaseShutdown);
 s64 resrcSafeRemoveProcUpdate(gfdTask *id, f32 deltaTime)
 {
-    gfdTask_tag_48_t *work = id->workData;
-    if (((s64)work->pRes & 1) == 0)
+    appResrcUnit *pUnit = (appResrcUnit *)id->workData;
+    if ((pUnit->stat & 1) == 0)
         return 0;
-    appResrcRemoveAsync((appResrcUnit *)work);
+    appResrcRemoveAsync(pUnit);
     return -1;
 }
 

@@ -14,7 +14,7 @@ INCLUDE_ASM(fldEPLCheckRun);
 INCLUDE_ASM(fldEPLSetBaseNode);
 void fldEPLSetFollowNode(gfdTask *id, gfdNode *pNode)
 {
-    id->workData->pMesh = (gfdTask_tag_48_t_20_t *)pNode;
+    ((fldEPLUpdateWork *)id->workData)->pRoot = pNode;
 }
 
 INCLUDE_ASM(fldEPLSetOffset);

@@ -26,7 +26,7 @@ INCLUDE_ASM(fldCameraSetBehindLockState);
 INCLUDE_ASM(fldCameraSetScale_0);
 f32 fldCameraGetDistance(gfdTask *a1)
 {
-    return a1->workData->posY;
+    return ((fldCameraMainWork *)a1->workData)->distance;
 }
 
 INCLUDE_ASM(fldCameraNoop);
@@ -37,14 +37,14 @@ INCLUDE_ASM(fldCameraSetLerpTime);
 INCLUDE_ASM(fldCameraSetLerpSpeed);
 f32 fldCameraGetNowYawAngle(gfdTask *a1)
 {
-    return a1->workData->rotY;
+    return ((fldCameraMainWork *)a1->workData)->nowYaw;
 }
 
 INCLUDE_ASM(fldCameraGetNowPitchAngle);
 INCLUDE_ASM(fldCameraGetNowRollAngle);
 f32 fldCameraGetOffsetZ(gfdTask *a1)
 {
-    return a1->workData->sizeW;
+    return ((fldCameraMainWork *)a1->workData)->offsetZ;
 }
 
 INCLUDE_ASM(fldCameraGetOffsetY);
@@ -56,14 +56,14 @@ INCLUDE_ASM(fldCameraGetMoveBlock);
 INCLUDE_ASM(fldCameraSetTargetNode);
 gfdTask *fldCameraSetTarget(gfdTask *result, gfdTask_tag_48_t_58_t *target)
 {
-    result->workData->pLight = target;
+    ((fldCameraMainWork *)result->workData)->pTarget = target;
     return result;
 }
 
 INCLUDE_ASM(fldCameraGetTarget);
 fldCameraVec2 *fldCameraGetVec2(gfdTask *a1)
 {
-    return (fldCameraVec2 *)&a1->workData->pSound;
+    return &((fldCameraMainWork *)a1->workData)->vec2;
 }
 
 INCLUDE_ASM(fldCameraSetTargetOffsetImd);
@@ -73,14 +73,14 @@ INCLUDE_ASM(fldCameraSetPlayerPos);
 INCLUDE_ASM(fldCameraSetPos);
 f32 fldCameraGetBlend(gfdTask *a1)
 {
-    return a1->workData->sizeH;
+    return ((fldCameraMainWork *)a1->workData)->blend;
 }
 
 INCLUDE_ASM(fldCameraSetParam);
 INCLUDE_ASM(fldCameraDefaultPitchUpdate);
 f32 fldCameraGetRatio(gfdTask *a1)
 {
-    return a1->workData->accumY;
+    return ((fldCameraMainWork *)a1->workData)->ratio;
 }
 
 INCLUDE_ASM(fldCameraGetPoint);

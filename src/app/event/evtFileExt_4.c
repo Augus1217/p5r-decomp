@@ -13,7 +13,7 @@ s32 evtFileResetTaskState(gfdTask *task)
 {
     if (task) {
         if (gfdTaskExist(task) & 1) {
-            task->workData->pageNum = 0;
+            ((evtTaskWork *)task->workData)->state = 0;
             return (gfdTask *)1;
         }
         return NULL;
@@ -31,7 +31,7 @@ s32 evtFileSetTaskState(gfdTask *task)
 {
     if (task) {
         if (gfdTaskExist(task) & 1) {
-            task->workData->pageNum = 1;
+            ((evtTaskWork *)task->workData)->state = 1;
             return (gfdTask *)1;
         }
         return NULL;
@@ -49,11 +49,11 @@ INCLUDE_ASM(evtFileSetTaskAutoFlag);
 // 26/31 words differ
 s32 evtFileGetEndMessageResult(gfdTask *a1)
 {
-    gfdTask_tag_48_t *work;
+    evtTaskWork *work;
     u32 id;
     if (a1 && (gfdTaskExist(a1) & 1) && (gfdTaskExist(a1) & 1)
-        && (work = a1->workData, (work->field_434 & 2)) && work
-        && (id = evtFileGetMessageID((evtFileWork_s *)work->pAux), !(id & 0x80))) {
+        && (work = (evtTaskWork *)a1->workData, (work->flags & 2)) && work
+        && (id = evtFileGetMessageID(work->pEvtFile), !(id & 0x80))) {
         return mesMiscGetMessageId(id);
     }
     return -1;
