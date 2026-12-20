@@ -17821,7 +17821,7 @@ public:
     virtual char IsEnd(btl::event::CutsceneCmdPackage *a0, f32 a1);
     virtual void OnAfterCall();
     virtual void ReadBaseData(void *&a_pData);
-    CutsceneCmd_Base(u32 a0, char *a1, s32 a2);
+    CutsceneCmd_Base() LINK_NAME("_ZN3btl5event16CutsceneCmd_BaseC1EjPci");
     void SetLife(f32 a_fTime);
     void SetAreaPtr(gfw::SmartPointer<btl::event::Area> a0);
     static void GetProcessUnitFromArea(btl::event::CutsceneCmdPackage const*a_pPackage, gfw::SmartPointer<btl::event::Area> a1, gfw::PointerList<gfw::SmartPointer<btl::Action> >*a_pList);

@@ -31,6 +31,9 @@ typedef _Bool bool;
 #endif
 #define EXTERN_INLINE __attribute__((gnu_inline)) inline
 
+/// The symbol name of a declaration, for a constructor whose mangled name lists arguments it never reads.
+#define LINK_NAME(name) __asm__(name)
+
 /// Layout checks for the structs in the unit headers.
 #ifdef __cplusplus
 #define SIZE_ASSERT(type, size) static_assert(sizeof(type) == (size), #type)
