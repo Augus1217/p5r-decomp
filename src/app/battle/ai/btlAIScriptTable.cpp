@@ -6,6 +6,9 @@
 #include "app/battle/btlAction_types.h"
 #include "app/battle/ai/btlAICommand.h"
 #include "target/core/src/btlDungeon.h"
+#include "app/script/scrTraceCode.h"
+#include "app/battle/btlAction_types.h"
+#include "app/battle/ai/btlAICommand.h"
 
 INCLUDE_ASM(scrCommand_AI_RND);
 INCLUDE_ASM(btlAIScript_AI_ACT_ATTACK);
@@ -22,8 +25,21 @@ s32 btlAIScript_AI_TAR_RND(void)
     scrSetIntReturnValue(result & 1);
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 44/73 words differ
+s32 btlAIScript_AI_TAR_RND(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    char result = btl::ai::AICommand::btlAITarget_AI_RAND(ai->m_spAction, 0);
+    scrSetIntReturnValue(result & 1);
+    return 1;
+}
 #else
 INCLUDE_ASM(btlAIScript_AI_TAR_RND);
+#endif
+
 #endif
 
 INCLUDE_ASM(btlAIScript_AI_DEBUG_PRINT);
@@ -40,8 +56,22 @@ s32 btlAIScript_AI_CHK_HP(void)
     scrSetIntReturnValue(result & 1);
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 44/76 words differ
+s32 btlAIScript_AI_CHK_HP(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    u32 argno = scrGetIntPara(0);
+    char result = btl::ai::AICommand::btlAICheck_HP(ai->m_spAction, argno);
+    scrSetIntReturnValue(result & 1);
+    return 1;
+}
 #else
 INCLUDE_ASM(btlAIScript_AI_CHK_HP);
+#endif
+
 #endif
 
 INCLUDE_ASM(btlAIScript_AI_CHK_SP);
@@ -110,8 +140,23 @@ s32 btlAIScript_AI_CHK_ID_ALLY_HP(void)
     scrSetIntReturnValue(result & 1);
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 44/80 words differ
+s32 btlAIScript_AI_CHK_ID_ALLY_HP(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    u32 charaId = scrGetIntPara(0);
+    u32 argno = scrGetIntPara(1);
+    char result = btl::ai::AICommand::btlAICheck_ID_ALLY_HP(ai->m_spAction, argno, charaId);
+    scrSetIntReturnValue(result & 1);
+    return 1;
+}
 #else
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_ALLY_HP);
+#endif
+
 #endif
 
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_ALLY_SP);
@@ -320,7 +365,14 @@ s32 btlAIScript_AI_SET_CAMERA_END(void)
 
 INCLUDE_ASM(btlAIScript_AI_GET_UNI_TALKCHARA);
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_PSTOCK);
-INCLUDE_ASM(btlAIScript_AI_SET_TALKRESULT);
+s32 btlAIScript_AI_SET_TALKRESULT(void)
+{
+    btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
+    s32 result = scrGetIntPara(0);
+    talk->SetScriptResult(result);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_FOV_S);
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_ROTANM_S);
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_ROTANM_E);

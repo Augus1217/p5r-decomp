@@ -176,8 +176,14 @@ u64 *hh::needle::ListInit(needleCommandContext *context)
     return head;
 }
 
-INCLUDE_ASM(_ZN2hh6needle11NoopReleaseEv);
-INCLUDE_ASM(_ZN2hh6needle20NoopGetCommandBufferEPvl);
+void hh::needle::NoopRelease()
+{
+}
+
+void hh::needle::NoopGetCommandBuffer(void *, s64)
+{
+}
+
 INCLUDE_ASM(_ZN2hh6needle14NoopBeginFrameEv);
 INCLUDE_ASM(_ZN2hh6needle8NoopInitEv);
 

@@ -114,6 +114,7 @@ void btl::action::Participate::FadeInAttachEffect(f32 time)
     btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 2, time);
     btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 3, time);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6action11Participate18FadeInAttachEffectEf);
 #endif

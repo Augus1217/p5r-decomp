@@ -54,7 +54,11 @@ INCLUDE_ASM(_ZN3btl4boss7PYRAMID14UpdateLocationEPN3gfw6Point3EPNS2_4Vec3EPNS_7P
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID15IsAttackMovableEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEE);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID17GetHelperPositionEP23btlBossPYRAMIDPoint_tagP29btlBossPyramidUnitRequest_tag);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID16IsPlayerUnitPairEv);
-INCLUDE_ASM(_ZN3btl4boss7PYRAMID14IsCutinAllowedEv);
+bool btl::boss::PYRAMID::IsCutinAllowed()
+{
+    return true;
+}
+
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID11IsFlagUnsetEP12btlActor_tag);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID22PlayInfoSupportCommandEP29btlBossPyramidCommandUnit_tag);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID14CreateCutsceneEP26btlBossPYRAMIDCutscene_tag);

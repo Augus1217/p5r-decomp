@@ -1,11 +1,19 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossBattle.h"
+#include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(_ZN13btlBossBattle11SetupBattleEPN3btl7PackageE);
-INCLUDE_ASM(_ZN13btlBossBattle13IsInitializedEv);
+s64 btlBossBattle::IsInitialized()
+{
+    return m_bInitialized;
+}
+
 INCLUDE_ASM(_ZN13btlBossBattle10InitializeEPN3btl7PackageE);
 INCLUDE_ASM(_ZN13btlBossBattle9SortOrderEPN3btl7PackageEP19btlBossUnitList_tag);
-INCLUDE_ASM(_ZN13btlBossBattle8OnUpdateEv);
+void btlBossBattle::OnUpdate()
+{
+}
+
 INCLUDE_ASM(_ZN13btlBossBattle15BuildTargetListElP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN13btlBossBattle14HasValidTargetElP21btlAISelectAnchor_tag);
 INCLUDE_ASM(_ZN13btlBossBattle13IsTargetValidEv);

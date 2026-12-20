@@ -15,7 +15,11 @@ s32 btlGuiUtilityIsSkillAnimDone()
 }
 
 INCLUDE_ASM(_ZN3btl19CommandPanelUtility13TargetSelect2EPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEtPNS3_11PointerListIS6_EES9_jPj);
-INCLUDE_ASM(btlGuiUtilitySetScaledPos);
+char btlGuiUtilitySetScaledPos(sprWork_s *sprite, f32 x, f32 y, f32 z)
+{
+    return sprSetPos(sprite, x * 1.5f, y * 1.5f, z);
+}
+
 INCLUDE_ASM(btlGuiUtilitySetupScaleCenterSprite);
 INCLUDE_ASM(btlGuiUtilitySetupSpriteExtra);
 INCLUDE_ASM(btlGuiUtilitySetupSpriteBase);
@@ -51,11 +55,26 @@ s64 btlGuiDrawFontAtScreenWidth(char *a0, char a1, char a2)
     s32 screenWidth = gfdDeviceRenderGetScreenWidth();
     return frFontDrawEx((f32)screenWidth, 0.0f, 0.0f, 0, a1, a2, a0, 1, 0);
 }
+
 #else
 INCLUDE_ASM(btlGuiDrawFontAtScreenWidth);
 #endif
 
+#ifdef NON_MATCHING
+// 41/46 words differ
+void btlRenderIndexedQuads(u32 prio, u8 primType, gfdIm2DVertexG4 *verts, s32 count, void *idx, s32 idxCount, u32 flags)
+{
+    for (s32 i = 0; i < count; i++) {
+        f32 y = verts[i].y * 1.5f;
+        verts[i].x = verts[i].x * 1.5f;
+        verts[i].y = y;
+    }
+    gfdIm2DRenderIndexedPrimitiveG4(prio, primType, verts, count, idx, idxCount, 1, flags);
+}
+#else
 INCLUDE_ASM(btlRenderIndexedQuads);
+#endif
+
 INCLUDE_ASM(btlRenderQuads);
 INCLUDE_ASM(btlPrimDrawRectScaled);
 INCLUDE_ASM(btlDrawPolygonRect);
@@ -89,7 +108,16 @@ f32 btlScaleCurveSplit08Wide(f32 a0)
     return ((t - 0.8f) / -0.2f) * 0.3f + 1.3f;
 }
 
-INCLUDE_ASM(btlScaleCurveSplit07);
+f32 btlScaleCurveSplit07(f32 a1)
+{
+    f32 t = __builtin_fminf(a1 / 0.1f, 1.0f);
+    if (t < 0.7f)
+    {
+        return (t / 0.7f) * 1.2f;
+    }
+    return ((t - 0.7f) / -0.3f) * 0.1f + 1.2f;
+}
+
 INCLUDE_ASM(btlDrawFullScreenQuad);
 INCLUDE_ASM(btlPackageIsEncountBattle);
 INCLUDE_ASM(btlPackageGetEncountRatio);

@@ -11,7 +11,10 @@ INCLUDE_ASM(fldProcTaskAddWait);
 INCLUDE_ASM(fldProcBattleSetupEntries);
 INCLUDE_ASM(fldProcBattleAddLinkedEntry);
 INCLUDE_ASM(fldProcBattleActionSelect);
-INCLUDE_ASM(fldProcTaskNop);
+void fldProcTaskNop(void *a0)
+{
+}
+
 INCLUDE_ASM(fldProcBattleEnemyEvent);
 INCLUDE_ASM(fldProcBattleApplyPackage);
 INCLUDE_ASM(fldProcBattleUpdateList);

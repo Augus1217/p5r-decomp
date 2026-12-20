@@ -126,6 +126,7 @@ char btl::ai::AICommand::btlAISet_BADSTATUS(gfw::SmartPointer<btl::Action> a0, u
 {
     return -1;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAISet_BADSTATUSEN3gfw12SmartPointerINS_6ActionEEEj);
 #endif
@@ -286,6 +287,7 @@ char btl::ai::AICommand::btlAICheck_ANALYZE(gfw::SmartPointer<btl::Action> a0, u
 {
     return btlAICheck_ANALYZE(a0, argno, gfw::SmartPointer<btl::AI>(a0->m_spAI)->m_bFuture);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ANALYZEEN3gfw12SmartPointerINS_6ActionEEEj);
 #endif

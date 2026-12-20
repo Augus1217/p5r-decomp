@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossBes033B.h"
+#include "app/battle/camera/btlCameraSequenceAnimation.h"
+#include "app/battle/event/btlEventCutscene.h"
 
 INCLUDE_ASM(_ZN14btlBossBes033B11CreateUnitsEPN3btl7PackageE);
 s64 btlBossBes033B::IsCreated()
