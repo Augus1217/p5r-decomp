@@ -43,13 +43,13 @@ INCLUDE_ASM(btlBossBANKSetupFormation);
 INCLUDE_ASM(btlBossBANKSetupFormationFixed);
 #ifdef NON_MATCHING
 // 2/3 words differ
-s64 btl::boss::BANK::TryActionEndTurn()
+void btl::boss::BANK::TryActionEndTurn(btl::Package *pkg, btl::Action *pAction)
 {
-    return vf23();
+    static_cast<btl::Boss *>(this)->ActionEndTurn(pkg, pAction);
 }
 
 #else
-INCLUDE_ASM(_ZN3btl4boss4BANK16TryActionEndTurnEv);
+INCLUDE_ASM(_ZN3btl4boss4BANK16TryActionEndTurnEPNS_7PackageEPNS_6ActionE);
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionStandbyEPNS_7PackageEP28btlBossBANKStandbyAction_tag);

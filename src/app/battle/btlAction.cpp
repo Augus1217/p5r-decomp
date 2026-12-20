@@ -56,7 +56,7 @@ INCLUDE_ASM(_ZN3btl6action11Participate13AddChainEntryEP25btlActionBattleStatus_
 INCLUDE_ASM(_ZN3btl6action11Participate13HasChainEntryEP26btlActionBattleContext_tagl);
 INCLUDE_ASM(_ZN3btl6action11Participate13SetPlayerFlagEv);
 INCLUDE_ASM(_ZN3btl6action11Participate8IsTimeUpEf);
-INCLUDE_ASM(_ZNK3btl6Action9IsRunningEv);
+INCLUDE_ASM(_ZNK3btl6action11Participate9IsRunningEv);
 INCLUDE_ASM(_ZNK3btl6action11Participate6IsIdleEv);
 INCLUDE_ASM(_ZN3btl6action11Participate7StandbyEPNS_7PackageE);
 INCLUDE_ASM(_ZNK3btl6action11Participate9IsStandbyEv);
@@ -104,12 +104,12 @@ void btl::action::Participate::FadeInAttachEffect(f32 time)
     gfw::Effect *attach = m_pAttachEffect;
     if (attach != nullptr)
     {
-        attach->FadeIn(time);
+        attach->FadeIn(time, 0.0f);
     }
     gfw::Effect *attachSub = m_pAttachEffectSub;
     if (attachSub != nullptr)
     {
-        attachSub->FadeIn(time);
+        attachSub->FadeIn(time, 0.0f);
     }
     btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 2, time);
     btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 3, time);
@@ -190,7 +190,7 @@ INCLUDE_ASM(_ZN3gfw16SmartPointerBaseD1Ev);
 INCLUDE_ASM(_ZN3gfw16SmartPointerBaseD0Ev);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6action11Participate3BEDEEEED1Ev);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6action11Participate3BEDEEEED0Ev);
-INCLUDE_ASM(_ZN3gfw15PointerList_gfw16SmartPointer_btl6action11Participate6BED___7NewItemElll);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6action11Participate3BEDEEEE7NewItemEv);
 INCLUDE_ASM(_ZN3gfw15PointerList_gfw16SmartPointer_btl6action11Participate6BED___11PointerListEP29btlParticipateBedCallback_tag);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEED1Ev);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEED0Ev);

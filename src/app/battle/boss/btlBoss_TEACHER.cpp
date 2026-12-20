@@ -28,9 +28,9 @@ INCLUDE_ASM(_ZN3btl4boss7TEACHER12ResetPackageEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss7TEACHER19ActionReinforcementEv);
 INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionEndTurnEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionEndTurnEPNS_7PackageEPNS_6ActionE);
-s64 btl::boss::TEACHER::TryActionEndTurn(s64 a0, s64 a3)
+void btl::boss::TEACHER::TryActionEndTurn(btl::Package *pkg, btl::Action *pAction)
 {
-    return TEACHER::ActionEndTurn((btl::Package *)a0, (btl::Action *)a3);
+    TEACHER::ActionEndTurn(pkg, pAction);
 }
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER14ActionDispatchEPNS_7PackageEPNS_6ActionE);
@@ -56,34 +56,23 @@ INCLUDE_ASM(_ZN3btl4boss7TEACHER17GetHelperPositionEP24btlBossTeacherRotCtx_tagP
 INCLUDE_ASM(_ZN3btl4boss7TEACHER19AffectSkillEfficacyEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEPK20datSkillEfficacy_tagj);
 INCLUDE_ASM(_ZN3btl4boss7TEACHER23PlayInfoSupport_CommandEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEE);
 INCLUDE_ASM(_ZN3btl4boss7TEACHER14CreateCutsceneEP26btlBossTeacherResetCtx_tag);
-#ifdef NON_MATCHING
-// 2/12 words differ
-s64 btl::boss::TEACHER::ReadState(u32 *a0, s64 a1)
+bool btl::boss::TEACHER::ReadState(u32 *pState, s64 a1, u16 id)
 {
-    u16 id = a1;
-    if ((id == 453 || id == 454 || id == 377) && a0 != nullptr) {
-        *a0 = 0;
-        return 1;
+    if ((id == 453 || id == 454 || id == 377) && pState != nullptr) {
+        *pState = 0;
+        return true;
     }
-    return 0;
+    return false;
 }
-#else
-INCLUDE_ASM(_ZN3btl4boss7TEACHER9ReadStateEPjl);
-#endif
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER8SetStateEl);
-#ifdef NON_MATCHING
-// 1/6 words differ
-s64 btl::boss::TEACHER::GetEnemyId(btlBossTeacherReleaseCtx *a0)
+s32 btl::boss::TEACHER::GetEnemyId(btlBossTeacherReleaseCtx *a1)
 {
-    if (a0->state == 839) {
+    if (a1->state == 839) {
         return 465;
     }
     return 201;
 }
-#else
-INCLUDE_ASM(_ZN3btl4boss7TEACHER10GetEnemyIdEP28btlBossTeacherReleaseCtx_tag);
-#endif
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER14IsSequenceDoneEP27btlBossTeacherFinishCtx_tag);
 INCLUDE_ASM(_ZN3btl4boss7TEACHERD1Ev);

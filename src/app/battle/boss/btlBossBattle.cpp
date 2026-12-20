@@ -3,7 +3,7 @@
 #include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(_ZN13btlBossBattle11SetupBattleEPN3btl7PackageE);
-s64 btlBossBattle::IsInitialized()
+bool btlBossBattle::IsInitialized()
 {
     return m_bInitialized;
 }
