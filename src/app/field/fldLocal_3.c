@@ -3,6 +3,9 @@
 #include "app/community/cmmMiscComplete.h"
 #include "app/data/datGlobal.h"
 #include "app/field/fldLocal.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
+#include "app/sound/soundApp.h"
 
 INCLUDE_ASM(fldLocalCheckRayHitEx);
 INCLUDE_ASM(fldLocalCheckCapsuleHitEx);
@@ -119,9 +122,17 @@ bool fldLocalCheckActionAuto(void)
     return cmmFuncIsEnable(250);
 }
 
-INCLUDE_ASM(fldLocalAlwaysFalse);
+s32 fldLocalAlwaysFalse()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fldLocalCheckMainFlagClear);
-INCLUDE_ASM(fldLocalGetStubFlag);
+s32 fldLocalGetStubFlag()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fldLocalCheckSpecialFlag);
 bool fldLocalCheckMainUpdateMode(void)
 {
@@ -133,7 +144,11 @@ bool fldLocalCheckMainUpdateSubMode(void)
     return cmmFuncIsEnable(92);
 }
 
-INCLUDE_ASM(fldLocalAlwaysFalseBattle);
+s32 fldLocalAlwaysFalseBattle()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fldLocalCheckGameFlag);
 INCLUDE_ASM(fldLocalCheckMorganaBagFlagClear);
 INCLUDE_ASM(fldLocalCheckStateFlagClear);
@@ -180,7 +195,11 @@ INCLUDE_ASM(fldLocalGetGlobalValue14);
 INCLUDE_ASM(fldLocalCheckFlagUnset);
 INCLUDE_ASM(fldLocalGetFlagLocal);
 INCLUDE_ASM(fldLocalCheckFlagUnsetMenu);
-INCLUDE_ASM(fldLocalGetZeroValue);
+s32 fldLocalGetZeroValue()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fldLocalCheckMainUpdateFlag);
 INCLUDE_ASM(fldLocalCheckMmtMapFlag);
 INCLUDE_ASM(fldLocalSetDungeonFlag);
@@ -190,7 +209,11 @@ INCLUDE_ASM(fldLocalCheckNotInDayRange);
 INCLUDE_ASM(fldLocalGetMenuFlag);
 INCLUDE_ASM(fldLocalCheckATDngFlag);
 INCLUDE_ASM(fldLocalCheckMementosFlag);
-INCLUDE_ASM(fldLocalGetNullValue);
+s32 fldLocalGetNullValue()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fldLocalCheckCarTalkFlag);
 INCLUDE_ASM(fldLocalGetFieldFlag);
 INCLUDE_ASM(fldLocalGetScriptFlag);
@@ -290,7 +313,11 @@ INCLUDE_ASM(fldLocalSetTransformType);
 INCLUDE_ASM(fldLocalGetSubPhase);
 INCLUDE_ASM(fldLocalSetTransformStage);
 INCLUDE_ASM(fldLocalCallFieldTask);
-INCLUDE_ASM(fldLocalTaskWorkFree);
+void fldLocalTaskWorkFree(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldLocalCheckNotDngMapParam);
 INCLUDE_ASM(fldLocalCheckDngMapParam);
 INCLUDE_ASM(fldLocalIsSpecialMajor);
@@ -368,7 +395,11 @@ INCLUDE_ASM(fldLocalCheckDngMenuEnable);
 INCLUDE_ASM(fldLocalCheckNotBusy);
 INCLUDE_ASM(fldLocalCheckSafeRoomActionEnable);
 INCLUDE_ASM(fldLocalCheckFieldMenuEnable);
-INCLUDE_ASM(fldLocalGetMissionStartBlock);
+s32 fldLocalGetMissionStartBlock()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fldLocalCheckTraestUse);
 INCLUDE_ASM(fldLocalCheckFieldTableAbsent);
 INCLUDE_ASM(fldLocalCheckPCIdleOrSpecial);
@@ -481,10 +512,18 @@ INCLUDE_ASM(fldLocalListHandleRelease);
 INCLUDE_ASM(fldLocalInfoSetMeshFlags);
 INCLUDE_ASM(fldLocalUpdateMaterialColor);
 INCLUDE_ASM(fldLocalEnemyListUpdate);
-INCLUDE_ASM(fldLocalSetListenerRequest);
+s64 fldLocalSetListenerRequest(appResrcUnit *a0)
+{
+    return soundAppSetListenerRequest(a0);
+}
+
 INCLUDE_ASM(fldLocalResChgSeq);
 INCLUDE_ASM(fldLocalResChgUpdate);
-INCLUDE_ASM(fldLocalResChgShutdown);
+void fldLocalResChgShutdown(gfdTask *id)
+{
+    gfdMemFree(id->workData);
+}
+
 INCLUDE_ASM(resrcChange);
 INCLUDE_ASM(fldLocalResChgSetAnim);
 INCLUDE_ASM(fldLocalMeshAnimRelease);

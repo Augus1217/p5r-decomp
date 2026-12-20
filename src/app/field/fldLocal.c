@@ -2,6 +2,10 @@
 #include "app/field/fldLocal.h"
 #include "app/data/datGlobal.h"
 #include "app/calendar/calendar.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
+#include "app/sound/soundApp.h"
+#include "app/field/fldMain.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);
@@ -38,10 +42,27 @@ INCLUDE_ASM(fldLocalGetBtlEndFadeFrame);
 INCLUDE_ASM(fldLocalSetBtlEndFadeFrame);
 INCLUDE_ASM(fldLocalCheckBtlEndEnable);
 INCLUDE_ASM(fldLocalSetBtlEndEnable);
-INCLUDE_ASM(fldLocalBgmPlayTimeGet);
+s64 fldLocalBgmPlayTimeGet(void)
+{
+    return fldLocalBgmPlayTime;
+}
+
 INCLUDE_ASM(fldLocalSetBGMPlayTime);
+#ifdef NON_MATCHING
+// 1/3 words differ
+char fldLocalGetBGMNo(void)
+{
+    return fldLocalActiveSlot;
+}
+#else
 INCLUDE_ASM(fldLocalGetBGMNo);
-INCLUDE_ASM(fldLocalGetFldMngRes);
+#endif
+
+ResrcFieldMng_t *fldLocalGetFldMngRes(void)
+{
+    return (ResrcFieldMng_t *)fldLocalBGSetupArg;
+}
+
 INCLUDE_ASM(fldLocalSetBGSetupArg);
 INCLUDE_ASM(fldLocalGetMainParam);
 INCLUDE_ASM(fldLocalWorkSet);
@@ -77,7 +98,11 @@ fldSaveCallParam_t *fldLocalTempParamGet(void)
 }
 
 INCLUDE_ASM(fldLocalGetWorkPtr);
-INCLUDE_ASM(fldLocalVisitStateGet);
+fldVisitWork_t *fldLocalVisitStateGet(void)
+{
+    return &fldVisitWork;
+}
+
 INCLUDE_ASM(fldLocalSetScriptFlag);
 INCLUDE_ASM(fldLocalCheckLocalFlag);
 INCLUDE_ASM(fldLocalClearTimer);
