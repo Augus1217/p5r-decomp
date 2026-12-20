@@ -331,7 +331,6 @@ OFFSET_ASSERT(fldPanelSearchObjState_t, anchorX, 360);
 OFFSET_ASSERT(fldPanelSearchObjState_t, anchorY, 364);
 OFFSET_ASSERT(fldPanelSearchObjState_t, unk170, 368);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fldPanelSearchObject
 {
@@ -341,9 +340,7 @@ public:
     fldPanelSearchObject(fldAllocator *a0);
 };
 SIZE_ASSERT(fldPanelSearchObject, 8);
-#endif
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fldPanelStamp
 {
@@ -351,11 +348,8 @@ public:
     virtual ~fldPanelStamp();
 };
 SIZE_ASSERT(fldPanelStamp, 8);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 fldPanelSearchObjectCustomCreate(gfdTask *a1, u32 *a2, s64 a3, s32 a4, char a5, char a6, long double a7);
 s64 fldPanelSearchObjCreateFromList(void *entryList, s32 entryCount, long double scale);
 void fldPanelSearchObjOpenItemWindow(s16 a0, char a1, s32 a2);
@@ -446,6 +440,4 @@ extern f32 fldPanelSearchListY HIDDEN;
 extern f32 fldSearchObjWidth HIDDEN;
 extern gfdTask *pSearchObj HIDDEN;
 extern gfdTask *fldPanelStampTask HIDDEN;
-#ifdef __cplusplus
 }
-#endif

@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 namespace hh { namespace needle { 
 /// Size 0x8.
 class HandlePair
@@ -13,9 +12,7 @@ public:
 };
 } }
 SIZE_ASSERT(hh::needle::HandlePair, 8);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { 
 /// Size 0x8.
 class HandlePairAlt
@@ -25,9 +22,7 @@ public:
 };
 } }
 SIZE_ASSERT(hh::needle::HandlePairAlt, 8);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { 
 /// Size 0x8.
 class HandleRef
@@ -37,9 +32,7 @@ public:
 };
 } }
 SIZE_ASSERT(hh::needle::HandleRef, 8);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { 
 /// Size 0x8.
 class HandleRefCount
@@ -49,7 +42,6 @@ public:
 };
 } }
 SIZE_ASSERT(hh::needle::HandleRefCount, 8);
-#endif
 
 /// Size 0x140.
 typedef struct needleShaderBase_tag
@@ -79,7 +71,6 @@ OFFSET_ASSERT(needleShaderBase, unk12a, 298);
 OFFSET_ASSERT(needleShaderBase, flags, 316);
 OFFSET_ASSERT(needleShaderBase, numSubShader, 318);
 
-#ifdef __cplusplus
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x258.
 class ComputeShader
@@ -98,9 +89,7 @@ OFFSET_ASSERT(hh::needle::ImplDX11::ComputeShader, m_unk8, 8);
 OFFSET_ASSERT(hh::needle::ImplDX11::ComputeShader, m_Base, 16);
 OFFSET_ASSERT(hh::needle::ImplDX11::ComputeShader, m_unk150, 336);
 OFFSET_ASSERT(hh::needle::ImplDX11::ComputeShader, m_NameBuf, 344);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x130.
 class ConstantBuffer
@@ -119,9 +108,7 @@ OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, m_unk8, 8);
 OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, m_pData, 24);
 OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, m_pResource, 32);
 OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBuffer, m_unk28, 40);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x178.
 class DepthStencilView
@@ -144,9 +131,7 @@ OFFSET_ASSERT(hh::needle::ImplDX11::DepthStencilView, m_pDepth, 56);
 OFFSET_ASSERT(hh::needle::ImplDX11::DepthStencilView, m_pStencil, 64);
 OFFSET_ASSERT(hh::needle::ImplDX11::DepthStencilView, m_unk48, 72);
 OFFSET_ASSERT(hh::needle::ImplDX11::DepthStencilView, m_DescBuf, 120);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x138.
 class IndexBuffer
@@ -167,9 +152,7 @@ OFFSET_ASSERT(hh::needle::ImplDX11::IndexBuffer, m_pData, 32);
 OFFSET_ASSERT(hh::needle::ImplDX11::IndexBuffer, m_pResource, 40);
 OFFSET_ASSERT(hh::needle::ImplDX11::IndexBuffer, m_unk30, 48);
 OFFSET_ASSERT(hh::needle::ImplDX11::IndexBuffer, m_Table, 56);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x258.
 class PixelShader
@@ -188,9 +171,7 @@ OFFSET_ASSERT(hh::needle::ImplDX11::PixelShader, m_unk8, 8);
 OFFSET_ASSERT(hh::needle::ImplDX11::PixelShader, m_Shader, 16);
 OFFSET_ASSERT(hh::needle::ImplDX11::PixelShader, m_unk150, 336);
 OFFSET_ASSERT(hh::needle::ImplDX11::PixelShader, m_Bytecode, 344);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x178.
 class RenderTargetView
@@ -213,9 +194,7 @@ OFFSET_ASSERT(hh::needle::ImplDX11::RenderTargetView, m_pResource, 56);
 OFFSET_ASSERT(hh::needle::ImplDX11::RenderTargetView, m_pView, 64);
 OFFSET_ASSERT(hh::needle::ImplDX11::RenderTargetView, m_unk48, 72);
 OFFSET_ASSERT(hh::needle::ImplDX11::RenderTargetView, m_Desc, 120);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x178.
 class UnorderedAccessView
@@ -230,9 +209,7 @@ public:
 SIZE_ASSERT(hh::needle::ImplDX11::UnorderedAccessView, 376);
 OFFSET_ASSERT(hh::needle::ImplDX11::UnorderedAccessView, m_unk8, 8);
 OFFSET_ASSERT(hh::needle::ImplDX11::UnorderedAccessView, m_Desc, 120);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x138.
 class VertexBuffer
@@ -253,9 +230,7 @@ OFFSET_ASSERT(hh::needle::ImplDX11::VertexBuffer, m_pData, 32);
 OFFSET_ASSERT(hh::needle::ImplDX11::VertexBuffer, m_pResource, 40);
 OFFSET_ASSERT(hh::needle::ImplDX11::VertexBuffer, m_unk30, 48);
 OFFSET_ASSERT(hh::needle::ImplDX11::VertexBuffer, m_Table, 56);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x258.
 class VertexShader
@@ -274,9 +249,7 @@ OFFSET_ASSERT(hh::needle::ImplDX11::VertexShader, m_unk8, 8);
 OFFSET_ASSERT(hh::needle::ImplDX11::VertexShader, m_Shader, 16);
 OFFSET_ASSERT(hh::needle::ImplDX11::VertexShader, m_unk150, 336);
 OFFSET_ASSERT(hh::needle::ImplDX11::VertexShader, m_Bytecode, 344);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { 
 /// Size 0x50.
 class ImplDX11SwapChain
@@ -290,9 +263,7 @@ public:
 } }
 SIZE_ASSERT(hh::needle::ImplDX11SwapChain, 80);
 OFFSET_ASSERT(hh::needle::ImplDX11SwapChain, m_unk8, 8);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { 
 /// Size 0x178.
 class RefHolder
@@ -309,9 +280,7 @@ SIZE_ASSERT(hh::needle::RefHolder, 376);
 OFFSET_ASSERT(hh::needle::RefHolder, m_pRefCount, 8);
 OFFSET_ASSERT(hh::needle::RefHolder, m_pResource, 16);
 OFFSET_ASSERT(hh::needle::RefHolder, m_unk18, 24);
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { 
 /// Size 0x8.
 class ResourceRef
@@ -321,7 +290,6 @@ public:
 };
 } }
 SIZE_ASSERT(hh::needle::ResourceRef, 8);
-#endif
 
 /// Size 0x18.
 typedef struct needleAllocContextRef_tag
@@ -2121,19 +2089,14 @@ SIZE_ASSERT(needleViewFactoryContext, 24);
 OFFSET_ASSERT(needleViewFactoryContext, unk0, 0);
 OFFSET_ASSERT(needleViewFactoryContext, pDevice, 16);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 needleRegisterDeviceParams(void);
 extern u32 needleTextureTypeFlagTable[6] HIDDEN;
 extern void *needleDeviceBlendParamValue HIDDEN;
 extern gamePostPassParam needleDeviceBlendParam HIDDEN;
 extern gamePostPassParam needleDeviceTarget0Rgba32fParam HIDDEN;
-#ifdef __cplusplus
 }
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { u64 InitAllocator(needleAllocatorInit *a0); } }
 namespace hh { namespace needle { u32 *ReleaseAllocatorSlotsFirst(needleBucketAllocator *a0); } }
 namespace hh { namespace needle { s64 FreeAllocatorBuckets(s64 a1); } }
@@ -2242,4 +2205,3 @@ namespace hh { namespace needle { void NoopInit(); } }
 namespace hh { namespace needle { void NoopTerm(s64 a0); } }
 namespace hh { namespace needle { s64 GpuAllocatorAllocZeroed(s64 a0, s64 a1, needleAllocContext *a2, u64 *a3, s64 a4); } }
 namespace hh { namespace needle { s64 GpuAllocatorGetOwner(s64 a0, s64 a1, needleAllocContextRef *a2, s64 a3); } }
-#endif

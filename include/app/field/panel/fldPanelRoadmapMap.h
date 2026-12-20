@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 /// Size 0xD8.
 class fldData
 {
@@ -67,7 +66,6 @@ OFFSET_ASSERT(fldData, m_unkb8, 184);
 OFFSET_ASSERT(fldData, m_pRefL, 192);
 OFFSET_ASSERT(fldData, m_unkc8, 200);
 OFFSET_ASSERT(fldData, m_pRefM, 208);
-#endif
 
 /// Size 0x20.
 typedef struct fldDataOwnerEntry_tag
@@ -328,9 +326,7 @@ SIZE_ASSERT(fldPanelRoadmapFieldWork, 1592);
 OFFSET_ASSERT(fldPanelRoadmapFieldWork, unk0, 0);
 OFFSET_ASSERT(fldPanelRoadmapFieldWork, pTask, 1584);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void fldPanelRoadmapDrawTextured(s64 a0, fldPanelRoadmapDrawState *a1);
 void fldPanelRoadmapDrawFieldPanel(s64 a0, fldPanelRoadmapDrawState *a1);
 void fldPanelRoadmapDrawFull(s64 a0, fldPanelRoadmapDrawState *a1);
@@ -361,6 +357,4 @@ extern u32 fldATDngMarkLayout[5] HIDDEN;
 extern void *campHelpOkLabel HIDDEN;
 extern void *campHelpCancelLabel HIDDEN;
 extern void *campHelpZoomLabel HIDDEN;
-#ifdef __cplusplus
 }
-#endif

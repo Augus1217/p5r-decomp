@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 namespace btl { namespace support { 
 /// Size 0x78.
 struct SupportBase
@@ -17,7 +16,6 @@ SIZE_ASSERT(btl::support::SupportBase, 120);
 OFFSET_ASSERT(btl::support::SupportBase, __vftable, 0);
 OFFSET_ASSERT(btl::support::SupportBase, m_Kind, 104);
 OFFSET_ASSERT(btl::support::SupportBase, m_State, 112);
-#endif
 
 /// Size 0x80.
 typedef struct btlEncountCheckEntry_tag
@@ -85,7 +83,6 @@ OFFSET_ASSERT(btlNaviTalkPackageCheck, unk280, 640);
 OFFSET_ASSERT(btlNaviTalkPackageCheck, pTrapList, 2432);
 OFFSET_ASSERT(btlNaviTalkPackageCheck, pTrap, 2440);
 
-#ifdef __cplusplus
 /// Size 0x20.
 class btlSupportLinkList_tag
 {
@@ -100,9 +97,7 @@ SIZE_ASSERT(btlSupportLinkList, 32);
 OFFSET_ASSERT(btlSupportLinkList, pHead, 8);
 OFFSET_ASSERT(btlSupportLinkList, unk10, 16);
 OFFSET_ASSERT(btlSupportLinkList, unk18, 24);
-#endif
 
-#ifdef __cplusplus
 /// Size 0x20.
 class btlSupportWideNodeList_tag
 {
@@ -117,11 +112,8 @@ SIZE_ASSERT(btlSupportWideNodeList, 32);
 OFFSET_ASSERT(btlSupportWideNodeList, pHead, 8);
 OFFSET_ASSERT(btlSupportWideNodeList, unk10, 16);
 OFFSET_ASSERT(btlSupportWideNodeList, unk18, 24);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 btlAIScript_BTL_ADD_SERIES(void);
 s64 btlAIScript_BTL_GET_SERIES(void);
 s64 btlAIScript_BTL_REQ_ASSIST(void);
@@ -145,54 +137,18 @@ s64 btlAIScript_BTL_ITEM_STORAGE_LOAD(void);
 s64 btlAIScript_BTL_ITEM_STORAGE_CLEAR(void);
 s64 btlAIScript_BTL_ITEM_STORAGE_CHECK(void);
 f32 btlMulMatrix4(f32 *a1, _VmathMatrix4 *a2, f32 *a3);
-#ifdef __cplusplus
 btl::support::SupportBase *btlSupportCreateKind3(void);
-#else
-void *btlSupportCreateKind3(void);
-#endif
 s64 btlSupportCreateKind8(void);
-#ifdef __cplusplus
 btl::support::SupportBase *btlSupportCreateKind9(void);
-#else
-void *btlSupportCreateKind9(void);
-#endif
-#ifdef __cplusplus
 btl::support::SupportBase *btlSupportCreateKind0(s64 a1);
-#else
-void *btlSupportCreateKind0(s64 a1);
-#endif
-#ifdef __cplusplus
 bool btlCheckEncountTrap(btl::Package *pPkg, btlNaviTalkPackageCheck *a1);
-#else
-bool btlCheckEncountTrap(void *pPkg, btlNaviTalkPackageCheck *a1);
-#endif
-#ifdef __cplusplus
 bool btlCheckEnemySpecial(btl::Package *pPkg, btl::Package *a1);
-#else
-bool btlCheckEnemySpecial(void *pPkg, void *a1);
-#endif
-#ifdef __cplusplus
 s32 btlCheckEnemyListFlag1(s64 a0, btl::Package *a1);
-#else
-s32 btlCheckEnemyListFlag1(s64 a0, void *a1);
-#endif
 s32 btlCheckPlayerActionable(s64 a0, gameSupportMsgPackageView *a1);
-#ifdef __cplusplus
 s32 btlEncountGetLevelRank(long double a1, s64 a2, btl::Package *a3);
-#else
-s32 btlEncountGetLevelRank(long double a1, s64 a2, void *a3);
-#endif
 s32 btlUnitCompareLevel(u64 a0, datUnit *a1);
-#ifdef __cplusplus
 s32 btlCountEnemyDead(s64 a0, btl::Package *a1);
-#else
-s32 btlCountEnemyDead(s64 a0, void *a1);
-#endif
-#ifdef __cplusplus
 u32 btlCountEnemyAboveLevel(btl::Package *pPkg, btlEncountChecker *a1);
-#else
-u32 btlCountEnemyAboveLevel(void *pPkg, btlEncountChecker *a1);
-#endif
 extern u8 *btlItemStorageSavedRef HIDDEN;
 extern void *btlSupportVtableBaseA HIDDEN;
 extern void *btlSupportVtableBaseB HIDDEN;
@@ -201,6 +157,4 @@ extern void *btlSupportVtableKind3 HIDDEN;
 extern void *btlSupportVtableKind8 HIDDEN;
 extern void *btlSupportVtableKind9 HIDDEN;
 extern u8 btlItemStorageSaved;
-#ifdef __cplusplus
 }
-#endif

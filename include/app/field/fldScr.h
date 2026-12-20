@@ -563,7 +563,6 @@ SIZE_ASSERT(fldScrPasscodeNode, 24);
 OFFSET_ASSERT(fldScrPasscodeNode, unk0, 0);
 OFFSET_ASSERT(fldScrPasscodeNode, pTable, 16);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fldScrPasscodeObject
 {
@@ -572,7 +571,6 @@ public:
     virtual s64 RefObjGetTypeKey();
 };
 SIZE_ASSERT(fldScrPasscodeObject, 8);
-#endif
 
 /// Size 0x90.
 typedef struct fldScrPasscodeTask_tag
@@ -911,9 +909,7 @@ OFFSET_ASSERT(utlRefCounted2, isAttached, 16);
 OFFSET_ASSERT(utlRefCounted2, unk11, 17);
 OFFSET_ASSERT(utlRefCounted2, refCount, 20);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 u32 *fldScrPuzzleSetCount(fldScrPuzzleTask *a0, s32 a1);
 u32 *fldDngWorkRelease(fldDngWork *work);
 s64 fldInputUpdateSlotsShort(fldInputSlotsShort *pInput);
@@ -958,6 +954,4 @@ extern fldScrKeyHelpCode fldScrKeyHelpCodes HIDDEN;
 extern fldPasscodeKeyPair fldScrPasscodeKeyCodes HIDDEN;
 extern fldTelopSavedVis_t fldTelopSavedVis HIDDEN;
 extern void *fldTelopTask HIDDEN;
-#ifdef __cplusplus
 }
-#endif

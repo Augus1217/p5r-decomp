@@ -34,7 +34,6 @@ typedef struct appDeviceSaveLoadTaskEvent_tag
 SIZE_ASSERT(appDeviceSaveLoadTaskEvent, 4);
 OFFSET_ASSERT(appDeviceSaveLoadTaskEvent, type, 0);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class appSaveDataWrite
 {
@@ -43,7 +42,6 @@ public:
     virtual s64 Update();
 };
 SIZE_ASSERT(appSaveDataWrite, 8);
-#endif
 
 /// Size 0x4.
 typedef struct fldSaveMessageEvent_tag
@@ -127,7 +125,6 @@ typedef struct fldSaveMessageSimpleEvent_tag
 SIZE_ASSERT(fldSaveMessageSimpleEvent, 4);
 OFFSET_ASSERT(fldSaveMessageSimpleEvent, eventId, 0);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class gameRainTextureSaveLoad
 {
@@ -139,7 +136,6 @@ public:
     gameRainTextureSaveLoad(fldSubArg *a0);
 };
 SIZE_ASSERT(gameRainTextureSaveLoad, 8);
-#endif
 
 /// Size 0x88.
 typedef struct itfFileSizeTask_tag
@@ -180,9 +176,7 @@ OFFSET_ASSERT(itfFileSizeTask, fileSize, 112);
 OFFSET_ASSERT(itfFileSizeTask, pPakFile, 120);
 OFFSET_ASSERT(itfFileSizeTask, messageId, 128);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void fldMenuTaskDefaultUpdate(u32 *x1_0, s64 a1);
 void appDeviceSaveLoadMessageTaskUpdate(appDeviceSaveLoadMessage *a0, appDeviceSaveLoadTaskEvent *a1, s64 a2);
 _FRQ *itfFileSizeMessageSet(itfFileSizeTask *a0);
@@ -198,6 +192,4 @@ extern void(*gameRainTextureStartHandler)(void) HIDDEN;
 extern void(*appDeviceSaveLoadCallbackMode1)(void) HIDDEN;
 extern void(*appDeviceSaveLoadCallbackMode0)(void) HIDDEN;
 extern void(*appDeviceSaveLoadCallbackMode2)(void) HIDDEN;
-#ifdef __cplusplus
 }
-#endif

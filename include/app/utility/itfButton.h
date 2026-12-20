@@ -135,7 +135,6 @@ OFFSET_ASSERT(fldIconTable, unke0, 224);
 OFFSET_ASSERT(fldIconTable, state, 18616);
 OFFSET_ASSERT(fldIconTable, unk48bc, 18620);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class gameButtonResource
 {
@@ -143,7 +142,6 @@ public:
     virtual ~gameButtonResource();
 };
 SIZE_ASSERT(gameButtonResource, 8);
-#endif
 
 /// Size 0x5610.
 typedef struct itfButtonWork_tag
@@ -182,7 +180,6 @@ OFFSET_ASSERT(itfKeyIconTable, unk0, 0);
 OFFSET_ASSERT(itfKeyIconTable, state, 22024);
 OFFSET_ASSERT(itfKeyIconTable, unk560c, 22028);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class itfRainTexture
 {
@@ -190,9 +187,7 @@ public:
     virtual ~itfRainTexture();
 };
 SIZE_ASSERT(itfRainTexture, 8);
-#endif
 
-#ifdef __cplusplus
 /// Size 0x8.
 class sprButtonResource_tag
 {
@@ -200,7 +195,6 @@ public:
     virtual ~sprButtonResource_tag();
 };
 SIZE_ASSERT(sprButtonResource, 8);
-#endif
 
 /// Size 0x10.
 struct sub_F1C004_ret_t_0_t
@@ -326,17 +320,11 @@ OFFSET_ASSERT(utlButtonResource, unk5558, 21848);
 OFFSET_ASSERT(utlButtonResource, loadCounter, 22024);
 OFFSET_ASSERT(utlButtonResource, loadState, 22028);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 bool itfButtonIsSetAvailable(u32 a0);
 s32 sprMainGetCameraTableValue(s64 a1);
 s32 sprMainNormalizeKind(s64 a1);
-#ifdef __cplusplus
 s64 subButtonResourceGet(sprButtonResource *a0);
-#else
-s64 subButtonResourceGet(void *a0);
-#endif
 s64 subButtonResourceDestroy(void);
 s64 utlButtonResourceCheckLoaded(void);
 void itfButtonFreePakFiles(appButtonResources *a0);
@@ -376,6 +364,4 @@ extern const char *itfButtonTexInfoNames[5] HIDDEN;
 extern const char *btnReplaceNames[83] HIDDEN;
 extern s64(*subButtonResourcesLoadTaskFunc)(void) HIDDEN;
 extern void *subButtonResourceCache;
-#ifdef __cplusplus
 }
-#endif

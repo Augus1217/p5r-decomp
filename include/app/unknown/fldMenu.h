@@ -4,7 +4,6 @@
 #include "forward.h"
 #include "app/utility/utlCallback.h"
 
-#ifdef __cplusplus
 /// Size 0x8.
 class appSaveDataRainTexture
 {
@@ -13,7 +12,6 @@ public:
     virtual s64 Update();
 };
 SIZE_ASSERT(appSaveDataRainTexture, 8);
-#endif
 
 /// Size 0x128.
 typedef struct appSaveDataWriteState_tag
@@ -43,7 +41,6 @@ OFFSET_ASSERT(appSaveDataWriteState, pInfo, 280);
 OFFSET_ASSERT(appSaveDataWriteState, version, 288);
 OFFSET_ASSERT(appSaveDataWriteState, writeResult, 292);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class appSaveDataWriteThread
 {
@@ -53,7 +50,6 @@ public:
     appSaveDataWriteThread(s64 a0, s32 a1, s64 a2, char *a3);
 };
 SIZE_ASSERT(appSaveDataWriteThread, 8);
-#endif
 
 /// Size 0x4.
 typedef struct fldMenuChildEvent_tag
@@ -253,9 +249,7 @@ typedef struct fldTaskEventCode_tag
 SIZE_ASSERT(fldTaskEventCode, 4);
 OFFSET_ASSERT(fldTaskEventCode, eventId, 0);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void fldMenuTaskStart(fldMenuTask *a0, s32 a1, s64 a2, s64 a3);
 void fldNearEnemyHolderTaskEventProc(fldNearEnemyHolder *a0, fldTaskEventCode *a1, s64 a2);
 void fldNearEnemyHolderTaskUpdate(s64 a0);
@@ -273,6 +267,4 @@ extern void(*fldNearEnemyHolderTaskCallback)(void) HIDDEN;
 extern void(*fldMenuChildEndCallback)(void) HIDDEN;
 extern void(*fldMenuTaskCloseCallback)(void) HIDDEN;
 extern void(*appSaveDataWriteThreadProc)(void) HIDDEN;
-#ifdef __cplusplus
 }
-#endif

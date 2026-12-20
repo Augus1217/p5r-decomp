@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 /// Size 0x8.
 class cmpLogoDraw
 {
@@ -11,7 +10,6 @@ public:
     virtual ~cmpLogoDraw();
 };
 SIZE_ASSERT(cmpLogoDraw, 8);
-#endif
 
 /// Size 0x10.
 typedef struct cmpLogoStage_tag
@@ -37,9 +35,7 @@ SIZE_ASSERT(gfdSceneSyncExportCameraContext, 48);
 OFFSET_ASSERT(gfdSceneSyncExportCameraContext, unk0, 0);
 OFFSET_ASSERT(gfdSceneSyncExportCameraContext, pExportCameraNode, 40);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 cmpLogoTaskUpdate(gfdTask *a1);
 s64 cmpFreeWorkDataB(gfdTask *a0);
 bool cmpIsLogoDone(void);
@@ -56,6 +52,4 @@ s64 gameMovieTaskStart(gfdTask *a0, s32 a1, s16 a2);
 s64 gameMovieTaskUpdate(gfdTask *a0);
 extern const char *gameMovieDrawNameRef;
 extern void *s_CmpLogoTask HIDDEN;
-#ifdef __cplusplus
 }
-#endif

@@ -751,7 +751,6 @@ SIZE_ASSERT(cmpSliderData, 17);
 OFFSET_ASSERT(cmpSliderData, unk0, 0);
 OFFSET_ASSERT(cmpSliderData, unk10, 16);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class cmpStatusPanelHead_tag
 {
@@ -759,7 +758,6 @@ public:
     virtual ~cmpStatusPanelHead_tag();
 };
 SIZE_ASSERT(cmpStatusPanelHead, 8);
-#endif
 
 /// Size 0xC8.
 typedef struct cmpStatusPanel_tag
@@ -783,7 +781,6 @@ OFFSET_ASSERT(cmpTaskState, unk0, 0);
 OFFSET_ASSERT(cmpTaskState, flags, 128);
 OFFSET_ASSERT(cmpTaskState, unk81, 129);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class gameDifficultMenu
 {
@@ -792,11 +789,8 @@ public:
     virtual s64 GetPositions();
 };
 SIZE_ASSERT(gameDifficultMenu, 8);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s32 cmpConfigSequence(u32 *a0, u8 *a1, cmpConfigSequenceWork *a2, cmpConfigScrollKeys *a3);
 s64 cmpConfigKeyMenuInit(cmpConfigKeyMenuWork *a0, s64 a1);
 s64 cmpItemMenuFinalize(cmpConfigKeyMenuWork *a0);
@@ -806,11 +800,7 @@ s64 cmpConfigSoundMenuInit(cmpConfigSoundMenu *a0, cmpMenuInitParam *a1);
 void cmpConfigDisplayMenuUpdate(cmpConfigDisplayWork *a0, cmpConfigDisplayAllocator *a1, s64 a2);
 s64 cmpDrawStatusPanel(cmpStatusPanel *a0);
 void cmpApplyStatusParamsByMode(void *a0, s32 a1, s32 a2);
-#ifdef __cplusplus
 s64 cmpStatusPanelUpdate(cmpStatusPanelHead *a1, f32 a2);
-#else
-s64 cmpStatusPanelUpdate(void *a1, f32 a2);
-#endif
 s64 cmpStatusPanelDrawSubmit(cmpConfigKeyMenuWork *a0, u32 a1, char *a2, u32 a3);
 u32 cmpStructGetFlagBit1(cmpConfigKeyMenuWork *pWork);
 u32 cmpStructGetFlagBit2(cmpConfigKeyMenuWork *pWork);
@@ -840,6 +830,4 @@ extern s64(*cmpConfigSoundEventHandler)(s64, char **, void *) HIDDEN;
 extern void(*cmpConfigSoundCancelCallback)(void) HIDDEN;
 extern void(*cmpConfigCallback)(void) HIDDEN;
 extern void(*cmpAutoSaveCallback)(void) HIDDEN;
-#ifdef __cplusplus
 }
-#endif

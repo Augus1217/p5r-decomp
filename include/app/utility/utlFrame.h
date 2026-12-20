@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 /// Size 0x10.
 class HeapNotifierDefault
 {
@@ -15,7 +14,6 @@ public:
 };
 SIZE_ASSERT(HeapNotifierDefault, 16);
 OFFSET_ASSERT(HeapNotifierDefault, m_pOwner, 8);
-#endif
 
 /// Size 0x148.
 typedef struct utlFrameTimerWork_tag
@@ -199,9 +197,7 @@ OFFSET_ASSERT(utlStreamMode, unk0, 0);
 OFFSET_ASSERT(utlStreamMode, mode, 24);
 OFFSET_ASSERT(utlStreamMode, unk1c, 28);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 utlFrameTimerCreate(void);
 s64 utlFrameTimerDestroy(void);
 s64 utlFrameTimerSetFps(utlFrameTimerWork *a0, f32 a1);
@@ -209,6 +205,4 @@ s64 utlFrameTimerReset(utlFrameTimer *a0);
 void utlStreamSetMode(utlStreamMode *a0, s32 a1);
 void utlMenuCallbackSetInit(fldMenuCallbackSet *a0);
 extern void *gfdDeviceRenderSetting18;
-#ifdef __cplusplus
 }
-#endif

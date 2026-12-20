@@ -73,24 +73,18 @@ OFFSET_ASSERT(fldSwitchBinding_t, unk30, 48);
 OFFSET_ASSERT(fldSwitchBinding_t, unk38, 56);
 OFFSET_ASSERT(fldSwitchBinding_t, unk40, 64);
 
-#ifdef __cplusplus
 class gameSequenceWait
 {
 public:
     // layout unknown: no IDB struct
     ~gameSequenceWait();
 };
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 f32 *cmpRootItemAddCenteredQuad(cmpRootItemQuadSource *a0, f32 a1, f32 a2, s64 *pResult);
 f32 *cmpRootItemAddOffsetQuad(cmpRootItemQuadSource *a0, f32 a1, f32 a2, f32 a3, f32 a4, s64 *pResult);
 f32 *cmpMakeCircleBinding(fldSwitchBinding_t **a1, f32 a2, f32 a3, s64 a4, s32 a5);
 void cmpRootInitStateInit(cmpRootInitState *a0);
 void cmpRootSlotSetValue(cmpRootSlot *a0, s64 *a1, s32 a2);
 f32 *cmpHandleLinkMove(cmpHandleLinkWork *a0, f32 *a1);
-#ifdef __cplusplus
 }
-#endif

@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 /// Size 0x8.
 class appDeviceKeyMenu
 {
@@ -12,7 +11,6 @@ public:
     virtual const char *GetTitle();
 };
 SIZE_ASSERT(appDeviceKeyMenu, 8);
-#endif
 
 /// Size 0x100.
 typedef struct appDeviceKeyMenuRefs_tag
@@ -912,9 +910,7 @@ OFFSET_ASSERT(saveDataIO2MenuState, unkbed, 3053);
 OFFSET_ASSERT(saveDataIO2MenuState, slots, 3060);
 OFFSET_ASSERT(saveDataIO2MenuState, subState, 3536);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 u32 *appSaveDataUiFreeRefs(appDeviceKeyMenuRefs *a0);
 u32 *appSaveDataUiInit(appSaveDataUiWork *a0);
 void appSaveDataUiSetSlotQuad(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5);
@@ -1060,6 +1056,4 @@ extern void *evtHelpCancelText HIDDEN;
 extern void *evtHelpCancelIcon HIDDEN;
 extern gfdTask *evtAutoSaveTask HIDDEN;
 extern void *evtCreateSysSaveTask HIDDEN;
-#ifdef __cplusplus
 }
-#endif

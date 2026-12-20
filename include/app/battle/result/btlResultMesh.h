@@ -4,9 +4,7 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void btlResultRectSet(btlResultRect *a0, s32 a1, f32 a2, f32 a3, f32 a4);
 s64 btlResultMeshBillboardOffsetX(gfdMesh *a0, btlResultMeshPosX *a1);
 s64 btlResultSetMeshViewTransform(f32 *a0, char a1, gfdMesh *a2, f32 a3, f32 a4, f32 a5, f32 a6);
@@ -61,6 +59,4 @@ extern s64(*btlResultCallbackFrame)(gfdMesh *) HIDDEN;
 extern gfdNode *(*btlResultCallbackLevelUp)(gfdMesh *, s64) HIDDEN;
 extern s64(*btlResultCallbackPlayer)(gfdMesh *, s64) HIDDEN;
 extern s64(*btlResultCallbackBanner)(gfdMesh *, s64) HIDDEN;
-#ifdef __cplusplus
 }
-#endif

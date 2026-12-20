@@ -259,9 +259,7 @@ OFFSET_ASSERT(cmpFadeOverlayWork, flags, 40);
 OFFSET_ASSERT(cmpFadeOverlayWork, unk29, 41);
 OFFSET_ASSERT(cmpFadeOverlayWork, pTexture, 48);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 btlPersonaDeleteCreate(btlPersonaDeleteWork *a0, s32 a1);
 s64 btlResultPsOverflowStart2(gfdTask *a1, u32 a2);
 s64 stCombineTogetherMain(gfdTask *a1);
@@ -276,6 +274,4 @@ void lineDraw(f32 a1, f32 a2);
 extern s16 cmpFramePrimIndices[4] HIDDEN;
 extern f32 s_btlPersonaDeleteColors7[8] HIDDEN;
 extern const char *cmpTaskNameTable;
-#ifdef __cplusplus
 }
-#endif

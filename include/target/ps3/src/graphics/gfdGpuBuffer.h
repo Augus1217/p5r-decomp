@@ -22,7 +22,6 @@ typedef struct gfdGfxReleaser_tag
 SIZE_ASSERT(gfdGfxReleaser, 8);
 OFFSET_ASSERT(gfdGfxReleaser, pEntry, 0);
 
-#ifdef __cplusplus
 /// Size 0x98.
 class gfdGfxResource
 {
@@ -33,7 +32,6 @@ public:
 };
 SIZE_ASSERT(gfdGfxResource, 152);
 OFFSET_ASSERT(gfdGfxResource, m_unk8, 8);
-#endif
 
 /// Size 0x98.
 typedef struct gfdGfxResourceData_tag
@@ -157,7 +155,6 @@ OFFSET_ASSERT(gfdGpuBufferMemory, lastResult, 128);
 OFFSET_ASSERT(gfdGpuBufferMemory, lastSize, 136);
 OFFSET_ASSERT(gfdGpuBufferMemory, lastIndex, 144);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class gfdGpuBufferObject_tag
 {
@@ -165,16 +162,11 @@ public:
     virtual ~gfdGpuBufferObject_tag();
 };
 SIZE_ASSERT(gfdGpuBufferObject, 8);
-#endif
 
 /// Size 0x18.
 typedef struct gfdGpuBufferRef_tag
 {
-#ifdef __cplusplus
     gfdGpuBufferObject *pObject; ///< 0x0
-#else
-    void *pObject; ///< 0x0
-#endif
     s64 pOwner; ///< 0x8
     s64 unk10; ///< 0x10
 } gfdGpuBufferRef;
@@ -203,9 +195,7 @@ OFFSET_ASSERT(gfdGpuBuffer, unk1c, 28);
 OFFSET_ASSERT(gfdGpuBuffer, pHead, 32);
 OFFSET_ASSERT(gfdGpuBuffer, limit, 40);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBuffer *a0, s64 a1);
 void gfdGpuBufferRingNext(gfdGpuBufferAllocator *a0, s32 a1);
 s64 gfdGpuBufferRingCreate(s64 a1, s64 a2, s64 a3, s64 a4);
@@ -217,6 +207,4 @@ u64 nxGfxCreateGpuBufferMemory(gfdGpuBufferMemory *a0, s64 a1, s64 a2, bool a3, 
 void gfdGpuBufferRelease(gfdGpuBufferRef *a0);
 s64 gfdGpuBufferMutexInitialize(void);
 extern u32 gfdGpuBufferMutex[8] HIDDEN;
-#ifdef __cplusplus
 }
-#endif

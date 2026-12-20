@@ -28,7 +28,6 @@ OFFSET_ASSERT(fldMyPalaceDrawArgs, unk0, 0);
 OFFSET_ASSERT(fldMyPalaceDrawArgs, fontIndex, 8);
 OFFSET_ASSERT(fldMyPalaceDrawArgs, mode, 12);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fldMyPalaceEnter
 {
@@ -36,7 +35,6 @@ public:
     virtual ~fldMyPalaceEnter();
 };
 SIZE_ASSERT(fldMyPalaceEnter, 8);
-#endif
 
 /// Size 0x8.
 typedef struct fldObjFieldsHandle_tag
@@ -104,7 +102,6 @@ typedef struct fldScrPuzzleCallback_tag
 SIZE_ASSERT(fldScrPuzzleCallback, 8);
 OFFSET_ASSERT(fldScrPuzzleCallback, pItem, 0);
 
-#ifdef __cplusplus
 /// Size 0x58.
 class fldScrPuzzleObject
 {
@@ -136,22 +133,13 @@ OFFSET_ASSERT(fldScrPuzzleObject, m_unk38, 56);
 OFFSET_ASSERT(fldScrPuzzleObject, m_unk40, 64);
 OFFSET_ASSERT(fldScrPuzzleObject, m_unk48, 72);
 OFFSET_ASSERT(fldScrPuzzleObject, m_unk50, 80);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void fldGrass_meshSyncCallback(gfdMesh *a_pMesh, fldGrassBoneRotateArg *a1);
 gfdTask *fldMyPalaceEnterMswStart(u64 a0, u64 a1);
 void GrassNodeBoneRotate(gfdNode *result, gfdNode *a1, char a3, f32 a4);
 s64 fldMyPalaceEnterUpdate(gfdTask *a1);
 s64 fldTaskFreeCallback(gfdTask *a0);
 s64 fldMyPalaceEnterDraw(s64 a0, fldMyPalaceDrawArgs *a1);
-#ifdef __cplusplus
 u32 *fldObjDelete(fldScrPuzzleObject *a0);
-#else
-u32 *fldObjDelete(void *a0);
-#endif
-#ifdef __cplusplus
 }
-#endif

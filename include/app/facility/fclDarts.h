@@ -146,7 +146,6 @@ OFFSET_ASSERT(fclDartsRankDrawState, badgeY, 2464);
 OFFSET_ASSERT(fclDartsRankDrawState, unk9a4, 2468);
 OFFSET_ASSERT(fclDartsRankDrawState, zoomRate, 2584);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class gameDartsRankRef
 {
@@ -155,11 +154,8 @@ public:
     virtual s64 GetData();
 };
 SIZE_ASSERT(gameDartsRankRef, 8);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 fclDartsBatonTouchStart(s64 a1, s64 a2);
 s64 fclDartsBatonTouchUpdate(gfdTask *a0, long double a1);
 s64 fclScript_START_DARTS_BATONTOUCH(void);
@@ -176,6 +172,4 @@ extern const char *fclDartsRankLabelsRight[11] HIDDEN;
 extern u32 fclDartsRankTweenTo[2] HIDDEN;
 extern u32 fclDartsRankTweenFrom[2] HIDDEN;
 extern void *fclDartsBatonTouchTaskHandle HIDDEN;
-#ifdef __cplusplus
 }
-#endif

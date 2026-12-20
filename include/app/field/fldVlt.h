@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 /// Size 0x28.
 class fldDungeonResult
 {
@@ -21,7 +20,6 @@ OFFSET_ASSERT(fldDungeonResult, pOwner, 8);
 OFFSET_ASSERT(fldDungeonResult, unk10, 16);
 OFFSET_ASSERT(fldDungeonResult, pRefA, 24);
 OFFSET_ASSERT(fldDungeonResult, pRefB, 32);
-#endif
 
 /// Size 0x20.
 typedef struct fldDungeonResultItem_tag
@@ -103,9 +101,7 @@ OFFSET_ASSERT(utlSliderStepArg, unk14, 20);
 OFFSET_ASSERT(utlSliderStepArg, pTarget, 24);
 OFFSET_ASSERT(utlSliderStepArg, pTimer, 32);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 gfdTask *fldVltFilterStart(gfdTask *a1);
 s64 fldVltFilterUpdate(gfdTask *a1);
 void fldVltFilterFree(gfdTask *a0);
@@ -116,6 +112,4 @@ s32 utlSliderStepUpdate(utlSliderStepArg *a0, s32 *a1, s32 *a2, s32 *a3);
 extern void *utlDngResultRegistryKey HIDDEN;
 extern void *utlDngResultSwitchEntryA HIDDEN;
 extern void *utlDngResultSwitchEntryB HIDDEN;
-#ifdef __cplusplus
 }
-#endif

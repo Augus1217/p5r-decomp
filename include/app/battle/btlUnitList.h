@@ -22,7 +22,6 @@ OFFSET_ASSERT(btlActionWork_t, encounterId, 636);
 OFFSET_ASSERT(btlActionWork_t, unk280, 640);
 OFFSET_ASSERT(btlActionWork_t, unkb40, 2880);
 
-#ifdef __cplusplus
 /// Size 0x78.
 class btlUnitList
 {
@@ -163,17 +162,8 @@ OFFSET_ASSERT(btlUnitList, m_RecordNum, 96);
 OFFSET_ASSERT(btlUnitList, m_unk64, 100);
 OFFSET_ASSERT(btlUnitList, m_pEnd, 112);
 OFFSET_ASSERT(btlUnitList, m_unk74, 116);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
-#ifdef __cplusplus
 s64 btlGetSupportAssistType(btl::Package *pPkg, btl::Package *a1, s32 a2, s32 a3, char a4);
-#else
-s64 btlGetSupportAssistType(void *pPkg, void *a1, s32 a2, s32 a3, char a4);
-#endif
 extern s32 s_btlSupportAssistTable[17] HIDDEN;
-#ifdef __cplusplus
 }
-#endif

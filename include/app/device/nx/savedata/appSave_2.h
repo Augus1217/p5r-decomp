@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 /// Size 0x18.
 class appDeviceExporter
 {
@@ -23,9 +22,7 @@ public:
 SIZE_ASSERT(appDeviceExporter, 24);
 OFFSET_ASSERT(appDeviceExporter, m_pFunc, 8);
 OFFSET_ASSERT(appDeviceExporter, m_Arg, 16);
-#endif
 
-#ifdef __cplusplus
 /// Size 0x8.
 class appDeviceSlotA
 {
@@ -42,7 +39,6 @@ public:
     appDeviceSlotA(s64 a0);
 };
 SIZE_ASSERT(appDeviceSlotA, 8);
-#endif
 
 /// Size 0x10.
 typedef struct appGlobalRecordNameReader_tag
@@ -84,7 +80,6 @@ typedef struct appSaveArchive_tag
 SIZE_ASSERT(appSaveArchive, 8);
 OFFSET_ASSERT(appSaveArchive, pRecord, 0);
 
-#ifdef __cplusplus
 /// Size 0x18.
 class appSaveCopy
 {
@@ -102,7 +97,6 @@ public:
 SIZE_ASSERT(appSaveCopy, 24);
 OFFSET_ASSERT(appSaveCopy, m_pFnCopy, 8);
 OFFSET_ASSERT(appSaveCopy, m_pCopyArg, 16);
-#endif
 
 /// Size 0x18.
 typedef struct appSaveCopyDest_tag
@@ -156,7 +150,6 @@ OFFSET_ASSERT(appSaveDataItem, unk0, 0);
 OFFSET_ASSERT(appSaveDataItem, itemNum, 24);
 OFFSET_ASSERT(appSaveDataItem, pItemEntry, 32);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class appSaveDataManager
 {
@@ -173,7 +166,6 @@ public:
     appSaveDataManager(s64 a0);
 };
 SIZE_ASSERT(appSaveDataManager, 8);
-#endif
 
 /// Size 0x10.
 typedef struct appSaveDataPackSizeQuery_tag
@@ -392,7 +384,6 @@ SIZE_ASSERT(gameCallbackArgBlob, 56);
 OFFSET_ASSERT(gameCallbackArgBlob, unk0, 0);
 OFFSET_ASSERT(gameCallbackArgBlob, pArg, 48);
 
-#ifdef __cplusplus
 class gameDeviceProxy
 {
 public:
@@ -400,7 +391,6 @@ public:
     ~gameDeviceProxy();
     s64 Invoke(u64 *a0);
 };
-#endif
 
 /// Size 0x28.
 typedef struct gameSaveReadyEntry_tag
@@ -414,9 +404,7 @@ OFFSET_ASSERT(gameSaveReadyEntry, unk0, 0);
 OFFSET_ASSERT(gameSaveReadyEntry, itemIndex, 24);
 OFFSET_ASSERT(gameSaveReadyEntry, itemCount, 32);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 j_appSaveDataNop(void);
 s32 appSaveDataCheckMagic(s64 a1, s64 a2, s64 a3);
 s64 appSaveArchiveCalcSize(appSaveArchive *a0);
@@ -444,6 +432,4 @@ extern s64(*appSaveDataPackWriteStateFunc)(void *, u32 *) HIDDEN;
 extern u32 *(*appSaveDataPackWriteStateAltFunc)(void *, u32 *) HIDDEN;
 extern u32 *(*appSaveDataReadFuncV46)(void *, u32 *) HIDDEN;
 extern u32 *(*appSaveDataReadFuncV47)(void *, u32 *) HIDDEN;
-#ifdef __cplusplus
 }
-#endif

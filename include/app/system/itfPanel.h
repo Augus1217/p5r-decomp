@@ -14,7 +14,6 @@ SIZE_ASSERT(itfInputBinding, 17);
 OFFSET_ASSERT(itfInputBinding, unk0, 0);
 OFFSET_ASSERT(itfInputBinding, unk10, 16);
 
-#ifdef __cplusplus
 /// Size 0x88.
 class itfItemSelect
 {
@@ -54,7 +53,6 @@ OFFSET_ASSERT(itfItemSelect, m_pHandle, 112);
 OFFSET_ASSERT(itfItemSelect, m_Focus, 120);
 OFFSET_ASSERT(itfItemSelect, m_unk7c, 124);
 OFFSET_ASSERT(itfItemSelect, m_pOwner, 128);
-#endif
 
 /// Size 0x20.
 typedef struct itfItemSelectOwnerEntry_tag
@@ -128,7 +126,6 @@ typedef struct itfPanelMapObjectSlot_tag
 SIZE_ASSERT(itfPanelMapObjectSlot, 8);
 OFFSET_ASSERT(itfPanelMapObjectSlot, unk0, 0);
 
-#ifdef __cplusplus
 /// Size 0x78.
 class itfPanelMapObject_tag
 {
@@ -151,7 +148,6 @@ OFFSET_ASSERT(itfPanelMapObject, pRefObject, 88);
 OFFSET_ASSERT(itfPanelMapObject, pBinding, 96);
 OFFSET_ASSERT(itfPanelMapObject, pBindingList, 104);
 OFFSET_ASSERT(itfPanelMapObject, handle, 112);
-#endif
 
 /// Size 0x40.
 typedef struct itfPanelMapRefData_tag
@@ -285,9 +281,7 @@ SIZE_ASSERT(sub_F00610_ret_t_0_t, 17);
 OFFSET_ASSERT(sub_F00610_ret_t_0_t, unk0, 0);
 OFFSET_ASSERT(sub_F00610_ret_t_0_t, unk10, 16);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void itfPanelMapItemPose(itfPanelMapWork *a0, s32 a1, s32 a2, s32 a3, f32 *a4);
 s64 itfSelectParticleTaskStart(s64 a1, s64 a2);
 s64 itfSelectParticleTaskUpdate(gfdTask *a0);
@@ -301,18 +295,10 @@ s64 itfPanelMapRefSetSelect(itfPanelMapRef *a0, s32 a1, s32 a2);
 void itfPanelMapRequestClose(itfPanelMapRef *a0);
 s32 itfPanelMapSelectTaskAbsent(void);
 s64 itfPanelMapSetSelectNo(itfPanelMapRef *a0, s32 a1);
-#ifdef __cplusplus
 s64 itfMsgProgWindowCreate(itfPanelMapObject *a0);
-#else
-s64 itfMsgProgWindowCreate(void *a0);
-#endif
 void *itfPanelMapGetPersonaStatusSlot(void *pBase);
 sub_F00610_ret_t *itfPanelMapGetTaskContextSlot(s64 a1);
-#ifdef __cplusplus
 u32 *itfPanelMapObjectSetupInput(itfPanelMapObject *a0, s32 a1);
-#else
-u32 *itfPanelMapObjectSetupInput(void *a0, s32 a1);
-#endif
 void itfPanelMapViewUpdateButtons(itfPanelMapView *a0, itfPanelMapWork *a1);
 extern s32 ITF_PANEL_MAP_ROW_OFFSET[4] HIDDEN;
 extern u32 itfSelectButtonTable[8] HIDDEN;
@@ -322,6 +308,4 @@ extern void *itfSwitchUpName HIDDEN;
 extern void *itfSwitchUpBinding HIDDEN;
 extern void *itfSwitchDownName HIDDEN;
 extern void *itfSwitchDownBinding HIDDEN;
-#ifdef __cplusplus
 }
-#endif

@@ -271,7 +271,6 @@ OFFSET_ASSERT(utlSliderPointNode, unk0, 0);
 OFFSET_ASSERT(utlSliderPointNode, pNext, 16);
 OFFSET_ASSERT(utlSliderPointNode, pMem, 24);
 
-#ifdef __cplusplus
 /// Size 0x80.
 class utlSliderSnap
 {
@@ -321,7 +320,6 @@ OFFSET_ASSERT(utlSliderSnap, m_unk70, 112);
 OFFSET_ASSERT(utlSliderSnap, m_unk74, 116);
 OFFSET_ASSERT(utlSliderSnap, m_unk78, 120);
 OFFSET_ASSERT(utlSliderSnap, m_unk7c, 124);
-#endif
 
 /// Size 0x80.
 typedef struct utlSliderState_tag
@@ -407,9 +405,7 @@ OFFSET_ASSERT(utlWorkState, prevValue, 112);
 OFFSET_ASSERT(utlWorkState, valueMax, 116);
 OFFSET_ASSERT(utlWorkState, speed, 120);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 utlSliderSetupFromParams(utlSliderState *a0, f32 *a1);
 s64 utlSliderSetRange(fldVideoViewerSlider *a0, f32 a1, f32 a3);
 s32 cmpListGetScrollBarIndex(cmpListScrollBarRef *a0);
@@ -418,6 +414,4 @@ f32 fldTaskTimerGetValue(fldTaskTimer *a0);
 s64 cmpSliderReleaseInputHandles(fldVideoViewerSlider *a0);
 s64 fldSliderReset(fldVideoViewerSlider *a0);
 s64 utlSliderCreate(f32 *a1, s64 *a2, s64 a3);
-#ifdef __cplusplus
 }
-#endif

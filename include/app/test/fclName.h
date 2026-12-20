@@ -847,7 +847,6 @@ OFFSET_ASSERT(fclNameEntryParticleWork, scaleX, 160);
 OFFSET_ASSERT(fclNameEntryParticleWork, scaleY, 164);
 OFFSET_ASSERT(fclNameEntryParticleWork, lifeTime, 168);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fclNameEntryRef
 {
@@ -856,7 +855,6 @@ public:
     virtual s64 GetList();
 };
 SIZE_ASSERT(fclNameEntryRef, 8);
-#endif
 
 /// Size 0x3188.
 typedef struct fclNameEntryResultWork_tag
@@ -1880,9 +1878,7 @@ OFFSET_ASSERT(khNameEntryDrawWork, unk3058, 12376);
 OFFSET_ASSERT(khNameEntryDrawWork, isOpen, 12681);
 OFFSET_ASSERT(khNameEntryDrawWork, unk318a, 12682);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void fclNameEntryInitInput(fclCmbMenuInput *a0);
 s64 fclNameEntryCountInputChars(s32 *a1, s32 a2, u32 *a3);
 void fclNameEntryConvertText(fclNameEntryTextTransform *a0, u8 a1, u8 a2, u8 a3, u8 a4, long double a5, long double a6, long double a7, long double a8, long double a9, long double a10);
@@ -1936,6 +1932,4 @@ extern void *fclNameEntryThread HIDDEN;
 extern void *fclNameEntryThreadArg HIDDEN;
 extern void *fclNameEntryThreadResult HIDDEN;
 extern void *fclNameEntryInputName HIDDEN;
-#ifdef __cplusplus
 }
-#endif

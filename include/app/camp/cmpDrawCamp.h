@@ -809,7 +809,6 @@ OFFSET_ASSERT(fldPanelStampSlot, unkd2c, 3372);
 OFFSET_ASSERT(fldPanelStampSlot, unkd30, 3376);
 OFFSET_ASSERT(fldPanelStampSlot, unkd34, 3380);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class gameSkillObj
 {
@@ -818,11 +817,8 @@ public:
     gameSkillObj(gameSkillObj *a0, s64 a1);
 };
 SIZE_ASSERT(gameSkillObj, 8);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void cmpDrawTwoDigitNumber(s32 a0, u8 a1, u8 a2, u8 a3, s32 a4, u32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 f64 cmpDrawPlayerStatus(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8, f32 a9, f32 a10);
 f32 cmpDrawBulletCount(u32 a0, u8 a1, u32 a2, u16 a3, f32 a4, f32 a5, f32 a6);
@@ -855,6 +851,4 @@ extern u32 cmpPartyPanelSprTable[55] HIDDEN;
 extern f32 cmpPartyPanelPortraitPose[33] HIDDEN;
 extern u32 cmpSlotEffectIds[11] HIDDEN;
 extern cmpSpriteLayout cmpSpriteLayoutTable HIDDEN;
-#ifdef __cplusplus
 }
-#endif

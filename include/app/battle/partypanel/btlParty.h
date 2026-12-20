@@ -60,9 +60,7 @@ SIZE_ASSERT(btlPartyGauge, 368);
 OFFSET_ASSERT(btlPartyGauge, unk0, 0);
 OFFSET_ASSERT(btlPartyGauge, task, 360);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void btlGuiInputDisable(btlGuiInput *a0);
 void btlGuiInputEnable(btlGuiInput *a0);
 s64 btlGaugePanelFlush(s64 a1, s64 a2, s64 a3);
@@ -75,6 +73,4 @@ s32 btlGetCharaGaugeValue(btlGaugeList *a0, s64 a1);
 s64 btlGetCharaGaugeMax(btlGaugeList *a0, s64 a1);
 s64 btlGaugeStep(btlPartyGauge *a0, btlGaugeValue *a1, datUnit *a2, long double a3);
 extern gfdTask *btlPartyGaugeTask HIDDEN;
-#ifdef __cplusplus
 }
-#endif

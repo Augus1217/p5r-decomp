@@ -17,7 +17,6 @@ OFFSET_ASSERT(appResrcHold, stat, 16);
 OFFSET_ASSERT(appResrcHold, unk11, 17);
 OFFSET_ASSERT(appResrcHold, holdId, 20);
 
-#ifdef __cplusplus
 /// Size 0x10.
 class gameNotifier
 {
@@ -29,11 +28,8 @@ public:
 };
 SIZE_ASSERT(gameNotifier, 16);
 OFFSET_ASSERT(gameNotifier, m_pOwner, 8);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 datGlobalGameDataCreate(void);
 s64 datGlobalGameDataDestroy(void);
 s64 appCueTableInit(void);
@@ -52,6 +48,4 @@ extern u64 datCollectionNameTable[1] HIDDEN;
 extern itfMesNotifyState subAudienceState HIDDEN;
 extern itfMesNotifyItems subMesNotifyItems HIDDEN;
 extern itfMesNotifySingle subMesNotifySingle HIDDEN;
-#ifdef __cplusplus
 }
-#endif

@@ -25,9 +25,7 @@ OFFSET_ASSERT(padConfigItemWork, pItemDef, 416);
 OFFSET_ASSERT(padConfigItemWork, unk1a8, 424);
 OFFSET_ASSERT(padConfigItemWork, pNextItem, 440);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s32 fldTaskCheckInactive(void);
 s64 padStubReturnFalse(void);
 s64 padStubReturnTrue(void);
@@ -35,6 +33,4 @@ s64 padConfigItemUpdateValue(u32 *a0, padConfigItemWork *a1);
 s64 padStubReturnZero(void);
 s64 padConfigDrawScene(s64 a1, s64 a2, f64 a3);
 extern const char *fldNetworkName;
-#ifdef __cplusplus
 }
-#endif

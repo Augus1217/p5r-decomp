@@ -594,7 +594,6 @@ SIZE_ASSERT(fclItemMenuTask, 80);
 OFFSET_ASSERT(fclItemMenuTask, unk0, 0);
 OFFSET_ASSERT(fclItemMenuTask, pWorkHead, 72);
 
-#ifdef __cplusplus
 /// Size 0x50.
 class fclItemMenuWork_tag
 {
@@ -605,7 +604,6 @@ public:
 };
 SIZE_ASSERT(fclItemMenuWork, 80);
 OFFSET_ASSERT(fclItemMenuWork, fields, 8);
-#endif
 
 /// Size 0x18.
 typedef struct fclItemMoneyDrawState_tag
@@ -1244,7 +1242,6 @@ OFFSET_ASSERT(fclTopCursorDrawWork, mode, 474);
 OFFSET_ASSERT(fclTopCursorDrawWork, unk1dc, 476);
 OFFSET_ASSERT(fclTopCursorDrawWork, pSpr, 2424);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class gameWipeEffect
 {
@@ -1253,11 +1250,8 @@ public:
     virtual s64 GetResource();
 };
 SIZE_ASSERT(gameWipeEffect, 8);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s32 fclItemCheckEquipBonus(s64 a1);
 s32 fclWeaponHasSkill(u64 itemId);
 void fclWeaponDrawBonusText(u32 a0, u8 a1, u32 a2, u8 a3, s32 a4, s32 a5, u16 a6, f32 a7, f32 a8, long double a9, f32 a10);
@@ -1271,11 +1265,7 @@ bool fclItemCheckAnimEnd(fclItemMenuTask *a0);
 s64 fclItemSelectModeSet(fclItemSelectModeTask *a0);
 s64 fclItemCheckTrue(void);
 s32 fclItemLoadStart(fclItemLoadWork *a0);
-#ifdef __cplusplus
 s64 fclItemTextureSetCheckPrepared(fclItemMenuWork *a1);
-#else
-s64 fclItemTextureSetCheckPrepared(void *a1);
-#endif
 s64 fclItemMain(gfdTask *id, f32 deltaTime);
 void fclItemDell(gfdTask *id);
 char fclItemCheckEnd(void);
@@ -1342,6 +1332,4 @@ extern void(*fclItemFuncTable[12])(void) HIDDEN;
 extern char fclItemFadeDoneFlag[0] HIDDEN;
 extern u16 fclItemBgRingAngleTable[14] HIDDEN;
 extern fclItemSmokeColorTable fclItemSmokeColors HIDDEN;
-#ifdef __cplusplus
 }
-#endif

@@ -105,7 +105,6 @@ OFFSET_ASSERT(appTitleSaveLoadSeq, unkbc4, 3012);
 OFFSET_ASSERT(appTitleSaveLoadSeq, pPakFile, 3016);
 OFFSET_ASSERT(appTitleSaveLoadSeq, pSprHandle, 3024);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class cmpData
 {
@@ -113,7 +112,6 @@ public:
     virtual ~cmpData();
 };
 SIZE_ASSERT(cmpData, 8);
-#endif
 
 /// Size 0x1D0.
 typedef struct fldNotifyWindowWork_tag
@@ -200,18 +198,14 @@ OFFSET_ASSERT(fldStaffRollMenu, pList, 744);
 OFFSET_ASSERT(fldStaffRollMenu, pItemList, 752);
 OFFSET_ASSERT(fldStaffRollMenu, fadeTime, 760);
 
-#ifdef __cplusplus
 class gameSequenceState
 {
 public:
     // layout unknown: no IDB struct
     gameSequenceState(s64 a0);
 };
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s32 fldNotifyWindowRequestClose(fldNotifyWindow *pWindow);
 s32 fldNotifyWindowGetState(fldNotifyWindow *a0);
 s64 fldNotifyWindowSetItems(fldNotifyWindow *a0, u32 *a1);
@@ -240,6 +234,4 @@ extern const char *fldStaffRollMenuTitleTexts[11] HIDDEN;
 extern const char *fldStaffRollMenuSubTexts[11] HIDDEN;
 extern const char *fldStaffRollMenuTitleTextsAlt[7] HIDDEN;
 extern const char *fldStaffRollMenuSubTextsAlt[7] HIDDEN;
-#ifdef __cplusplus
 }
-#endif

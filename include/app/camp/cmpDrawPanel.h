@@ -93,7 +93,6 @@ OFFSET_ASSERT(fldSelectColorSet, colorRight, 56);
 OFFSET_ASSERT(fldSelectColorSet, colorFill, 64);
 OFFSET_ASSERT(fldSelectColorSet, colorLine, 72);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class royalMypalaceRefCell
 {
@@ -101,7 +100,6 @@ public:
     virtual ~royalMypalaceRefCell();
 };
 SIZE_ASSERT(royalMypalaceRefCell, 8);
-#endif
 
 /// Size 0x8.
 typedef struct scrVideoTableEntry_tag
@@ -157,9 +155,7 @@ OFFSET_ASSERT(sub_D860D0_ret_t, unk22, 34);
 OFFSET_ASSERT(sub_D860D0_ret_t, unk24, 36);
 OFFSET_ASSERT(sub_D860D0_ret_t, unk26, 38);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void cmpDrawStampPanelGlobal(s64 a0, u16 a1, u16 a2, f32 a3, f32 a4);
 void cmpDrawStampPanel(cmpStampPanel *a0, u8 a1, u16 a2, u16 a3, f32 a4, f32 a5);
 void cmpDrawStampPanelMessage(s64 a1, s64 a2, s64 a3, s64 a4, f64 a5);
@@ -213,6 +209,4 @@ extern void *msnItemTablePtr HIDDEN;
 extern msnRoyalMypalaceTableHeader royalMypalaceMsnData HIDDEN;
 extern subMypListTableHeader subMypListData HIDDEN;
 extern msnRecordTableHeader msnRecordTableData HIDDEN;
-#ifdef __cplusplus
 }
-#endif

@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fclAllocOwner_tag
 {
@@ -11,7 +10,6 @@ public:
     virtual ~fclAllocOwner_tag();
 };
 SIZE_ASSERT(fclAllocOwner, 8);
-#endif
 
 /// Size 0x24.
 typedef struct fclCmbDetailListInputParam_tag
@@ -81,7 +79,6 @@ typedef struct fclCmbDetailListTaskRef_tag
 SIZE_ASSERT(fclCmbDetailListTaskRef, 8);
 OFFSET_ASSERT(fclCmbDetailListTaskRef, unk0, 0);
 
-#ifdef __cplusplus
 /// Size 0x20.
 class fclCmbKeyHelp
 {
@@ -96,7 +93,6 @@ public:
 SIZE_ASSERT(fclCmbKeyHelp, 32);
 OFFSET_ASSERT(fclCmbKeyHelp, m_unk8, 8);
 OFFSET_ASSERT(fclCmbKeyHelp, m_pWork, 24);
-#endif
 
 /// Size 0x24.
 typedef struct fclCmbPersonaSlot_tag
@@ -108,7 +104,6 @@ SIZE_ASSERT(fclCmbPersonaSlot, 36);
 OFFSET_ASSERT(fclCmbPersonaSlot, unk0, 0);
 OFFSET_ASSERT(fclCmbPersonaSlot, scale, 32);
 
-#ifdef __cplusplus
 /// Size 0xB8.
 class fclCmbRootDraw
 {
@@ -148,7 +143,6 @@ OFFSET_ASSERT(fclCmbRootDraw, unk44, 68);
 OFFSET_ASSERT(fclCmbRootDraw, m_pOwner, 72);
 OFFSET_ASSERT(fclCmbRootDraw, unk50, 80);
 OFFSET_ASSERT(fclCmbRootDraw, m_pChild, 176);
-#endif
 
 /// Size 0x20.
 typedef struct fclCmbRootDrawParentLink_tag
@@ -483,7 +477,6 @@ SIZE_ASSERT(fclCombineSlots, 2152);
 OFFSET_ASSERT(fclCombineSlots, unk0, 0);
 OFFSET_ASSERT(fclCombineSlots, pSlotFlags, 2144);
 
-#ifdef __cplusplus
 /// Size 0x18.
 class fclDelegate
 {
@@ -498,7 +491,6 @@ public:
 SIZE_ASSERT(fclDelegate, 24);
 OFFSET_ASSERT(fclDelegate, m_pTarget, 8);
 OFFSET_ASSERT(fclDelegate, m_pOwner, 16);
-#endif
 
 /// Size 0x50.
 typedef struct fclDelegateOwner_tag
@@ -724,7 +716,6 @@ SIZE_ASSERT(fclListView, 17);
 OFFSET_ASSERT(fclListView, unk0, 0);
 OFFSET_ASSERT(fclListView, enabled, 16);
 
-#ifdef __cplusplus
 /// Size 0x20.
 class fclLowSpreadTask
 {
@@ -740,7 +731,6 @@ SIZE_ASSERT(fclLowSpreadTask, 32);
 OFFSET_ASSERT(fclLowSpreadTask, m_pTarget, 8);
 OFFSET_ASSERT(fclLowSpreadTask, pRefA, 16);
 OFFSET_ASSERT(fclLowSpreadTask, pRefB, 24);
-#endif
 
 /// Size 0x20.
 typedef struct fclLowSpreadTaskLink_tag
@@ -788,7 +778,6 @@ SIZE_ASSERT(fclPersonaStatusPanel, 48);
 OFFSET_ASSERT(fclPersonaStatusPanel, unk0, 0);
 OFFSET_ASSERT(fclPersonaStatusPanel, flags, 40);
 
-#ifdef __cplusplus
 /// Size 0x18.
 class fclRefDelegate
 {
@@ -801,7 +790,6 @@ public:
 SIZE_ASSERT(fclRefDelegate, 24);
 OFFSET_ASSERT(fclRefDelegate, m_pTarget, 8);
 OFFSET_ASSERT(fclRefDelegate, m_pRef, 16);
-#endif
 
 /// Size 0x20.
 typedef struct fclRefDelegateLink_tag
@@ -839,7 +827,6 @@ typedef struct fclScrollAllocator_tag
 SIZE_ASSERT(fclScrollAllocator, 8);
 OFFSET_ASSERT(fclScrollAllocator, pEntry, 0);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fclScrollList
 {
@@ -848,7 +835,6 @@ public:
     virtual s64 GetList();
 };
 SIZE_ASSERT(fclScrollList, 8);
-#endif
 
 /// Size 0x18.
 typedef struct fclTaskAllocatorEntry_tag
@@ -868,9 +854,7 @@ typedef struct fclTaskAllocator_tag
 SIZE_ASSERT(fclTaskAllocator, 8);
 OFFSET_ASSERT(fclTaskAllocator, pEntry, 0);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void fclCombineSetupList(fclListPanelState *a0, fclListSetup *a1);
 s64 fclCombineClearStockFlag(void);
 s64 fclCmbGallStart(s64 a1, s64 a2);
@@ -931,6 +915,4 @@ extern void *s_ScrollSwitchDown HIDDEN;
 extern void *s_ScrollSwitchDownBindings HIDDEN;
 extern void *fclKeyHelpButtonValuesPtr HIDDEN;
 extern fclKeyHelpButtonValues_t fclKeyHelpButtonValues HIDDEN;
-#ifdef __cplusplus
 }
-#endif

@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 /// Size 0x50.
 class gfdFifoBuffer
 {
@@ -25,9 +24,7 @@ OFFSET_ASSERT(gfdFifoBuffer, m_Size, 8);
 OFFSET_ASSERT(gfdFifoBuffer, m_unkc, 12);
 OFFSET_ASSERT(gfdFifoBuffer, m_Count, 72);
 OFFSET_ASSERT(gfdFifoBuffer, m_State, 76);
-#endif
 
-#ifdef __cplusplus
 /// Size 0x50.
 class gfdPacketBuffer
 {
@@ -49,9 +46,7 @@ OFFSET_ASSERT(gfdPacketBuffer, m_Size, 8);
 OFFSET_ASSERT(gfdPacketBuffer, m_unkc, 12);
 OFFSET_ASSERT(gfdPacketBuffer, m_Num, 72);
 OFFSET_ASSERT(gfdPacketBuffer, m_State, 76);
-#endif
 
-#ifdef __cplusplus
 /// Size 0x50.
 class gfdRingBuffer
 {
@@ -73,57 +68,16 @@ OFFSET_ASSERT(gfdRingBuffer, m_Size, 8);
 OFFSET_ASSERT(gfdRingBuffer, m_unkc, 12);
 OFFSET_ASSERT(gfdRingBuffer, m_Count, 72);
 OFFSET_ASSERT(gfdRingBuffer, m_State, 76);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
-#ifdef __cplusplus
 void gfdVibrationPrimarySetMode(gfdRingBuffer *a0, s32 *a1);
-#else
-void gfdVibrationPrimarySetMode(void *a0, s32 *a1);
-#endif
-#ifdef __cplusplus
 s64 gfdVibrationPrimaryGetMode(gfdRingBuffer *a0);
-#else
-s64 gfdVibrationPrimaryGetMode(void *a0);
-#endif
-#ifdef __cplusplus
 s64 gfdVibrationPrimaryGetInfo(gfdRingBuffer *a0, void *a1, u64 a2);
-#else
-s64 gfdVibrationPrimaryGetInfo(void *a0, void *a1, u64 a2);
-#endif
-#ifdef __cplusplus
 void gfdVibrationAltSetMode(gfdFifoBuffer *a0, s32 *a1);
-#else
-void gfdVibrationAltSetMode(void *a0, s32 *a1);
-#endif
-#ifdef __cplusplus
 s64 gfdVibrationAltGetMode(gfdFifoBuffer *a0);
-#else
-s64 gfdVibrationAltGetMode(void *a0);
-#endif
-#ifdef __cplusplus
 s64 gfdVibrationAltGetInfo(gfdFifoBuffer *a0, void *a1, u64 a2);
-#else
-s64 gfdVibrationAltGetInfo(void *a0, void *a1, u64 a2);
-#endif
 void gfdDevNop3(s64 a0);
-#ifdef __cplusplus
 void gfdVibrationExtSetMode(gfdPacketBuffer *a0, s32 *a1);
-#else
-void gfdVibrationExtSetMode(void *a0, s32 *a1);
-#endif
-#ifdef __cplusplus
 s64 gfdVibrationExtGetMode(gfdPacketBuffer *a0);
-#else
-s64 gfdVibrationExtGetMode(void *a0);
-#endif
-#ifdef __cplusplus
 s64 gfdVibrationDeviceListGetInfo(gfdPacketBuffer *a0, void *a1, u64 a2);
-#else
-s64 gfdVibrationDeviceListGetInfo(void *a0, void *a1, u64 a2);
-#endif
-#ifdef __cplusplus
 }
-#endif

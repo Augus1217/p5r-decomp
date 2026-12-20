@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 class CriVpdSwitch
 {
 public:
@@ -11,11 +10,8 @@ public:
     ~CriVpdSwitch();
     s64 Destroy();
 };
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void criVmpv_Initialize(void);
 void criVmpv_Finalize(void);
 s64 criVmpv_CalcVmpvWorkSize(u32 *a0, u32 *a1, u32 *a2);
@@ -111,6 +107,4 @@ extern char zigzag2seq[64] HIDDEN;
 extern u8 org_iqm[65] HIDDEN;
 extern s32 mpvbdec_bitmsk[8] HIDDEN;
 extern u8 g_cri_mpvbdec_quant_matrix[64] HIDDEN;
-#ifdef __cplusplus
 }
-#endif

@@ -145,7 +145,6 @@ OFFSET_ASSERT(fclEffectParam, opt, 56);
 OFFSET_ASSERT(fclEffectParam, unk3c, 60);
 OFFSET_ASSERT(fclEffectParam, scale, 72);
 
-#ifdef __cplusplus
 /// Size 0x20.
 class fclRootSentinel
 {
@@ -162,7 +161,6 @@ SIZE_ASSERT(fclRootSentinel, 32);
 OFFSET_ASSERT(fclRootSentinel, m_pTarget, 8);
 OFFSET_ASSERT(fclRootSentinel, pRefA, 16);
 OFFSET_ASSERT(fclRootSentinel, pRefB, 24);
-#endif
 
 /// Size 0x20.
 typedef struct fclRootSentinelLink_tag
@@ -182,9 +180,7 @@ typedef struct fclRootSentinelTarget_tag
 SIZE_ASSERT(fclRootSentinelTarget, 8);
 OFFSET_ASSERT(fclRootSentinelTarget, pLink, 0);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 fclDrawSetRenderState(s64 a0, fclDrawShopArg *a1);
 void fclCmbFadeDraw(long double a0, s64 a1, fclCmbFadeParam *a2);
 void fclDrawEasedSprite(s64 a0, fclEffectParam *a1);
@@ -194,6 +190,4 @@ s64 fclCmbRootGetStatusPanel(gfdTask *a1);
 s64 fclCombinePersonaStatusSetFlagHi(gfdTask *a1);
 s64 fclCmbPersonaStatusSetDisp(datPersonaWork *a0, u64 a1, gfdTask *a2, gfdTask *a3);
 extern const char *fclCmbRootLabel;
-#ifdef __cplusplus
 }
-#endif

@@ -277,7 +277,7 @@ s64 fclScript_CHAT_GET_JOIN_ID(void);
 s64 fclScript_CHAT_RESET_DIRECT(void);
 void fclChatShowOptions(s64 a1, s64 a2);
 s64 itfChatTaskUpdate(gfdTask *Wrap);
-s64 cmpChatShdTaskDestroy(gfdTask *task);
+void cmpChatShdTaskDestroy(gfdTask *task);
 s32 cmpChatPanelUpdateSlide(fldChatPanelWork *a0);
 u32 *fldSelectMenuInitMouseInput(fldSelectMenuContext *a0, gfdTask *a1);
 s64 fclSelectMenuStart(gfdTask *a0);

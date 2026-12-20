@@ -1890,7 +1890,7 @@ OFFSET_ASSERT(cmpDetailPageEvent, event, 0);
 typedef struct cmpDetailPageTexture_tag
 {
     u8 unk0[128]; ///< 0x0
-    s64 pTexture; ///< 0x80
+    gfdTexture *pTexture; ///< 0x80
 } cmpDetailPageTexture;
 SIZE_ASSERT(cmpDetailPageTexture, 136);
 OFFSET_ASSERT(cmpDetailPageTexture, unk0, 0);

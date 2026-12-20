@@ -837,7 +837,6 @@ OFFSET_ASSERT(fclChallengeSelWork, unk688, 1672);
 OFFSET_ASSERT(fclChallengeSelWork, unk68c, 1676);
 OFFSET_ASSERT(fclChallengeSelWork, wait, 1888);
 
-#ifdef __cplusplus
 /// Size 0x80.
 class fclData
 {
@@ -878,7 +877,6 @@ OFFSET_ASSERT(fclData, m_unk60, 96);
 OFFSET_ASSERT(fclData, m_pCur, 104);
 OFFSET_ASSERT(fclData, m_pSrc, 112);
 OFFSET_ASSERT(fclData, m_pDst, 120);
-#endif
 
 /// Size 0x20.
 typedef struct fclWorkItemOwnerEntry_tag
@@ -910,7 +908,6 @@ SIZE_ASSERT(fldUnitAnimalNode, 40);
 OFFSET_ASSERT(fldUnitAnimalNode, unk0, 0);
 OFFSET_ASSERT(fldUnitAnimalNode, pNext, 32);
 
-#ifdef __cplusplus
 /// Size 0x28.
 class gameImageViewerListener
 {
@@ -928,7 +925,6 @@ OFFSET_ASSERT(gameImageViewerListener, pOwner, 8);
 OFFSET_ASSERT(gameImageViewerListener, unk10, 16);
 OFFSET_ASSERT(gameImageViewerListener, pRefCounted, 24);
 OFFSET_ASSERT(gameImageViewerListener, pRefCountedAlt, 32);
-#endif
 
 /// Size 0x90.
 typedef struct gameImageViewerListenerData_tag
@@ -980,14 +976,12 @@ typedef struct gameImageViewerListenerOwner_tag
 SIZE_ASSERT(gameImageViewerListenerOwner, 8);
 OFFSET_ASSERT(gameImageViewerListenerOwner, pItem, 0);
 
-#ifdef __cplusplus
 class gameWorkItem
 {
 public:
     // layout unknown: no IDB struct
     u32 *Release();
 };
-#endif
 
 /// Size 0x8.
 typedef struct gameWorkItemOwner_tag
@@ -1017,9 +1011,7 @@ SIZE_ASSERT(khImageViewerListenerItem, 32);
 OFFSET_ASSERT(khImageViewerListenerItem, unk0, 0);
 OFFSET_ASSERT(khImageViewerListenerItem, notifyFn, 24);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void fclChallengeSelApplyBattleEnv(void);
 appResrcFieldMngObjs *cmbChallengeBattleDetachScene(appResrcFieldMngObjs *result, char a1);
 u32 *fldHelpBindingsRelease(gameImageViewerListenerData *a0);
@@ -1104,6 +1096,4 @@ extern f32 fclChallengeSelEffectScales[8] HIDDEN;
 extern char fclChallengeSelMeshAnimTable[175] HIDDEN;
 extern void *fclChallengeSelBattleTask HIDDEN;
 extern void *fclChallengeSelTask HIDDEN;
-#ifdef __cplusplus
 }
-#endif

@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 class appLicenseView
 {
 public:
@@ -11,16 +10,13 @@ public:
     ~appLicenseView();
     void Destroy();
 };
-#endif
 
-#ifdef __cplusplus
 class appTaskList
 {
 public:
     // layout unknown: no IDB struct
     ~appTaskList();
 };
-#endif
 
 /// Size 0x8.
 typedef struct appTaskListHolder_tag
@@ -166,9 +162,7 @@ typedef struct lpsTaskOwner_tag
 SIZE_ASSERT(lpsTaskOwner, 8);
 OFFSET_ASSERT(lpsTaskOwner, pEntry, 0);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 itfLicenseTaskStart(void);
 s32 itfLicenseTaskExist(void);
 s64 itfLicenseTextureUpdate(void);
@@ -189,6 +183,4 @@ extern void *itfLicenseList HIDDEN;
 extern void *itfLicenseInputKeys HIDDEN;
 extern void *itfLicenseScrollSource HIDDEN;
 extern void *lpsLicenseInputTable HIDDEN;
-#ifdef __cplusplus
 }
-#endif

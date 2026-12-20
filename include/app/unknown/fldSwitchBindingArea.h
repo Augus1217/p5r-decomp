@@ -145,7 +145,6 @@ OFFSET_ASSERT(fldSelectValueSet, id, 20);
 OFFSET_ASSERT(fldSelectValueSet, unk18, 24);
 OFFSET_ASSERT(fldSelectValueSet, pValues, 88);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fldSwitchBindingArea
 {
@@ -156,7 +155,6 @@ public:
     virtual s64 Render();
 };
 SIZE_ASSERT(fldSwitchBindingArea, 8);
-#endif
 
 /// Size 0x20.
 typedef struct fldSwitchBindingAreaLinkNode_tag
@@ -214,14 +212,10 @@ SIZE_ASSERT(gameRainTextureValue, 8);
 OFFSET_ASSERT(gameRainTextureValue, x, 0);
 OFFSET_ASSERT(gameRainTextureValue, value, 4);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 f32 *fldSelectRectSetVertices(void *a0, fldKeyhelpSlotRef *a1, s32 a2);
 f32 *fldSelectRectCopyVertices(fldSelectRect *a0, s64 *a1);
 f32 fldSelectRectGetVertexX(fldSelectValueSet *a0, s32 a1);
 f32 fldRainDirVecListGetMeanX(fldRainDirVecList *a0);
 f32 *fldSelectRectMove(fldScrKeyBinding *a0, f32 *a1);
-#ifdef __cplusplus
 }
-#endif

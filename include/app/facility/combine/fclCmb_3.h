@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 /// Size 0x48.
 class fclCardTypeList
 {
@@ -31,7 +30,6 @@ OFFSET_ASSERT(fclCardTypeList, m_unk28, 40);
 OFFSET_ASSERT(fclCardTypeList, m_unk30, 48);
 OFFSET_ASSERT(fclCardTypeList, m_unk38, 56);
 OFFSET_ASSERT(fclCardTypeList, m_unk40, 64);
-#endif
 
 /// Size 0x20.
 typedef struct fclCardTypeListLink_tag
@@ -69,7 +67,6 @@ typedef struct fclCardTypeListTarget_tag
 SIZE_ASSERT(fclCardTypeListTarget, 8);
 OFFSET_ASSERT(fclCardTypeListTarget, pLink, 0);
 
-#ifdef __cplusplus
 /// Size 0x48.
 class fclCardTypeList_tag
 {
@@ -96,7 +93,6 @@ OFFSET_ASSERT(fclCardTypeList_t, pCache, 48);
 OFFSET_ASSERT(fclCardTypeList_t, typeIndex, 56);
 OFFSET_ASSERT(fclCardTypeList_t, unk3c, 60);
 OFFSET_ASSERT(fclCardTypeList_t, pOwner, 64);
-#endif
 
 /// Size 0x58.
 typedef struct fclCmbCardListInputBlock_tag
@@ -244,9 +240,7 @@ SIZE_ASSERT(fclStateRef, 80);
 OFFSET_ASSERT(fclStateRef, unk0, 0);
 OFFSET_ASSERT(fclStateRef, pState, 72);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 fclCmbModelCreate(s64 a1, s64 a2, s64 a3);
 void fclCmbFlagsSet(fclCmbFlagsWork *a0);
 s32 fclCmbModelCheckReady(fclStateRef *a0);
@@ -272,6 +266,4 @@ extern void *fclCmbPublicPrevLabel HIDDEN;
 extern void *fclCmbPublicPrevBindings HIDDEN;
 extern void *fclCmbPublicNextLabel HIDDEN;
 extern void *fclCmbPublicNextBindings HIDDEN;
-#ifdef __cplusplus
 }
-#endif

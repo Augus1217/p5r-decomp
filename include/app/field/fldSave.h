@@ -190,7 +190,6 @@ OFFSET_ASSERT(fldEffectColorWork, unka8, 220);
 OFFSET_ASSERT(fldEffectColorWork, unkac, 224);
 OFFSET_ASSERT(fldEffectColorWork, unkb0, 228);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fldGameMode
 {
@@ -198,7 +197,6 @@ public:
     virtual ~fldGameMode();
 };
 SIZE_ASSERT(fldGameMode, 8);
-#endif
 
 /// Size 0xB4.
 typedef struct fldRotSpriteDrawParam_tag
@@ -499,9 +497,7 @@ SIZE_ASSERT(sub_CACF00_ret_t_38_t, 32);
 OFFSET_ASSERT(sub_CACF00_ret_t_38_t, unk0, 0);
 OFFSET_ASSERT(sub_CACF00_ret_t_38_t, unk1c, 28);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 gfdMemAllocCore_ret_t *appResrcBgEnvLineDataCreate(u32 *a1, s32 a2);
 u32 fldSndEnvListGetCount(const u32 *pList);
 sub_CACF00_ret_t *fldSndEnvListGetItem(s64 a1, s64 a2);
@@ -556,6 +552,4 @@ extern void *fldFictionSwitchNoLabel HIDDEN;
 extern void *fldFictionSwitchNoIcons HIDDEN;
 extern cmpFlagSnapshot_t cmpFlagSnapshot HIDDEN;
 extern u8 cldGameLoadFlag HIDDEN;
-#ifdef __cplusplus
 }
-#endif

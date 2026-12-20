@@ -46,7 +46,6 @@ OFFSET_ASSERT(fclCmbEquipListWork, pDetailParam, 120);
 OFFSET_ASSERT(fclCmbEquipListWork, unk80, 128);
 OFFSET_ASSERT(fclCmbEquipListWork, pParam, 360);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fclCmbGallList
 {
@@ -55,7 +54,6 @@ public:
     virtual s64 GetList();
 };
 SIZE_ASSERT(fclCmbGallList, 8);
-#endif
 
 /// Size 0x10.
 typedef struct fclCmbItemHelpTaskRef_tag
@@ -517,7 +515,6 @@ OFFSET_ASSERT(fldWipeSlideWork, unk20, 32);
 OFFSET_ASSERT(fldWipeSlideWork, posX, 64);
 OFFSET_ASSERT(fldWipeSlideWork, posY, 68);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class gameRefHolder
 {
@@ -526,9 +523,7 @@ public:
     virtual s64 GetInfo();
 };
 SIZE_ASSERT(gameRefHolder, 8);
-#endif
 
-#ifdef __cplusplus
 /// Size 0x8.
 class gameTaskTypeHolder
 {
@@ -537,11 +532,8 @@ public:
     virtual s64 GetInfo();
 };
 SIZE_ASSERT(gameTaskTypeHolder, 8);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void fclCmbRootDrawIconPanel(fclIconInfo *a0, u32 a1, s64 a2, f32 a3, f32 a4);
 s64 fclCombineHomeWipeStart(s64 a1);
 void fclFadeRectDraw(fclFadeWork *a0, u8 *a1, u32 a2);
@@ -643,6 +635,4 @@ extern void *fclElectMouseL1Name HIDDEN;
 extern void *fclElectMouseL1Keys HIDDEN;
 extern void *fclElectMouseR1Name HIDDEN;
 extern void *fclElectMouseR1Keys HIDDEN;
-#ifdef __cplusplus
 }
-#endif

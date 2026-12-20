@@ -1401,18 +1401,14 @@ OFFSET_ASSERT(cmpSkillPageWork, detailScale, 560);
 OFFSET_ASSERT(cmpSkillPageWork, detailAlpha, 564);
 OFFSET_ASSERT(cmpSkillPageWork, textAlpha, 568);
 
-#ifdef __cplusplus
 class gameRootInitState
 {
 public:
     // layout unknown: no IDB struct
     ~gameRootInitState();
 };
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 u32 *cmpRootReturnTitleMenuInit(cmpRootMenuHost *a0);
 s64 cmpCursorMoveToIndex(s64 a0, u32 a1, u32 a2, cmpRootCursorMoveWork *a3);
 s64 cmpCursorMoveToIndexNoAnim(cmpRootCursorMoveWork *a0, s64 a1);
@@ -1482,6 +1478,4 @@ extern void *cmpGoToPalaceYesName HIDDEN;
 extern void *cmpGoToPalaceNoName HIDDEN;
 extern void *cmpGoToPalaceNoText HIDDEN;
 extern void *cmpGoToPalaceTail HIDDEN;
-#ifdef __cplusplus
 }
-#endif

@@ -157,11 +157,7 @@ OFFSET_ASSERT(bulletOptimizedBvhData, unke9, 233);
 OFFSET_ASSERT(bulletOptimizedBvhData, numNodes, 240);
 OFFSET_ASSERT(bulletOptimizedBvhData, unkf4, 244);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 bulletBvhBuildNode(bulletNodePool *a0, s32 a1, s32 a2);
 f32 bulletHitRecordSetBounds(bulletHitRecord *a0, gameVec3Ref *min, gameVec3Ref *max, f32 margin);
-#ifdef __cplusplus
 }
-#endif

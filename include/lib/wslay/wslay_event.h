@@ -77,9 +77,7 @@ OFFSET_ASSERT(wslay_event_context, queue_end, 440);
 OFFSET_ASSERT(wslay_event_context, m_unk1c0, 448);
 OFFSET_ASSERT(wslay_event_context, mutex, 472);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s32 wslay_event_queue_close(wslay_event_context *a0, u16 a1, const u8 *a2, u64 a3);
 s32 wslay_event_queue_msg(s64 a1, char *a2, long double a3);
 u64 *wslay_event_config_set_callbacks(u64 *result, s64 *a1);
@@ -99,10 +97,6 @@ s32 wslay_event_get_close_sent(wslay_event_context *a0);
 s32 wslay_extra_byteswap16(u32 a1);
 s32 wslay_extra_byteswap32(u32 a1);
 extern u8 nnwebsocket_utf8_dfa[364] HIDDEN;
-#ifdef __cplusplus
 }
-#endif
 
-#ifdef __cplusplus
 namespace nn { namespace nex { namespace Callable { s64 Invoke(s64 a0, s64 a1); } } }
-#endif

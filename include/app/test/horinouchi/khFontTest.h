@@ -688,7 +688,6 @@ SIZE_ASSERT(khFontTestAllocatorItem, 24);
 OFFSET_ASSERT(khFontTestAllocatorItem, unk0, 0);
 OFFSET_ASSERT(khFontTestAllocatorItem, pNext, 16);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class khFontTestAllocator_tag
 {
@@ -696,7 +695,6 @@ public:
     virtual ~khFontTestAllocator_tag();
 };
 SIZE_ASSERT(khFontTestAllocator, 8);
-#endif
 
 /// Size 0x38.
 typedef struct khFontTestCameraSource_tag
@@ -1547,7 +1545,6 @@ SIZE_ASSERT(khFontTestMouseWorkSelectList, 17);
 OFFSET_ASSERT(khFontTestMouseWorkSelectList, unk0, 0);
 OFFSET_ASSERT(khFontTestMouseWorkSelectList, unk10, 16);
 
-#ifdef __cplusplus
 /// Size 0xC0.
 class khFontTestMouseWork_tag
 {
@@ -1612,7 +1609,6 @@ OFFSET_ASSERT(khFontTestMouseWork, pRefG, 160);
 OFFSET_ASSERT(khFontTestMouseWork, pRefH, 168);
 OFFSET_ASSERT(khFontTestMouseWork, pRefI, 176);
 OFFSET_ASSERT(khFontTestMouseWork, prevMode, 184);
-#endif
 
 /// Size 0x468.
 typedef struct khFontTestNewCheckWork_tag
@@ -2677,7 +2673,6 @@ SIZE_ASSERT(khFontTest_DBACA0_ret_t_8_t_0_t, 24);
 OFFSET_ASSERT(khFontTest_DBACA0_ret_t_8_t_0_t, unk0, 0);
 OFFSET_ASSERT(khFontTest_DBACA0_ret_t_8_t_0_t, unk10, 16);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class royalMypalaceNode
 {
@@ -2685,11 +2680,8 @@ public:
     virtual ~royalMypalaceNode();
 };
 SIZE_ASSERT(royalMypalaceNode, 8);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void subMedalSetDrawParam(f32 x, f32 y, f32 z, f32 alpha);
 gfdTask *subMedalSetExtraParam(f32 value);
 void fldMedalTaskSetState(s64 a1);
@@ -2710,76 +2702,24 @@ gfdTask *subNpcUnreadClearMode(void);
 void subAreaEnterDraw(s64 result, fldUnitEntryArray **a1);
 void subAreaListUpdate(fldAreaTextDraw *a0);
 void subAreaDrawHint(fldAreaTextDraw *a0);
-#ifdef __cplusplus
 s64 khFontTestMouseWorkRelease(khFontTestMouseWork *a0);
-#else
-s64 khFontTestMouseWorkRelease(void *a0);
-#endif
 u32 *khRefPairArrayAssign(khFontTestSwitchSlotSet *a0, fclChallengeSelBindingSource *a1);
-#ifdef __cplusplus
 void khFontTestMouseWorkSetState(khFontTestMouseWork *a0, khFontTestStateRequest *a1);
-#else
-void khFontTestMouseWorkSetState(void *a0, khFontTestStateRequest *a1);
-#endif
-#ifdef __cplusplus
 s64 khFontTestMouseWorkInitTwoItemMenu(khFontTestMouseWork *a0);
-#else
-s64 khFontTestMouseWorkInitTwoItemMenu(void *a0);
-#endif
-#ifdef __cplusplus
 s64 khFontTestMouseWorkBindSwitches(khFontTestMouseWork *a0);
-#else
-s64 khFontTestMouseWorkBindSwitches(void *a0);
-#endif
-#ifdef __cplusplus
 s64 khFontTestMouseWorkInitSixItemMenu(khFontTestMouseWork *a0);
-#else
-s64 khFontTestMouseWorkInitSixItemMenu(void *a0);
-#endif
-#ifdef __cplusplus
 s64 khFontTestMouseWorkInitSelectMenu(khFontTestMouseWork *a0);
-#else
-s64 khFontTestMouseWorkInitSelectMenu(void *a0);
-#endif
-#ifdef __cplusplus
 s64 khPalaceMakerCreateInputA(khFontTestMouseWork *a0);
-#else
-s64 khPalaceMakerCreateInputA(void *a0);
-#endif
-#ifdef __cplusplus
 s64 khPalaceMakerCreateInputB(khFontTestMouseWork *a0);
-#else
-s64 khPalaceMakerCreateInputB(void *a0);
-#endif
-#ifdef __cplusplus
 s64 khPalaceMakerCreateInputC(khFontTestMouseWork *a0);
-#else
-s64 khPalaceMakerCreateInputC(void *a0);
-#endif
-#ifdef __cplusplus
 s64 khPalaceMakerCreateDpadBindings(khFontTestMouseWork *a0);
-#else
-s64 khPalaceMakerCreateDpadBindings(void *a0);
-#endif
 void khFontTestUpdateColorSet(khFontTestColorSetWork *a0);
 void khPalaceMakerSetKeyhelpPos(s64 a0, s64 a1, s32 a2);
-#ifdef __cplusplus
 s64 khPalaceMakerCreateSelectView(khFontTestMouseWork *a0, s64 a1, s64 a2);
-#else
-s64 khPalaceMakerCreateSelectView(void *a0, s64 a1, s64 a2);
-#endif
-#ifdef __cplusplus
 s64 khPalaceMakerCreateSelectItems(khFontTestMouseWork *a0, s64 a1, s64 a2);
-#else
-s64 khPalaceMakerCreateSelectItems(void *a0, s64 a1, s64 a2);
-#endif
 s64 khPalaceMakerAddSwitchBindings(void *a1, s64 a2, s64 a3);
 gfdTask *khFontCreateTest(gfdTask *proc);
-#ifdef __cplusplus
 khFontTest_DBACA0_ret_t *khFontTestCreate(khFontTestAllocator *a0);
-#else
-khFontTest_DBACA0_ret_t *khFontTestCreate(void *a0);
-#endif
 void *fontTestMain(gfdTask *proc, f32 deltaTime);
 void fontTestDell(gfdTask *proc);
 s64 fclScript_START_PALACE_MAKER(void);
@@ -2881,6 +2821,4 @@ extern void *khFontTestSwitchRemoveName HIDDEN;
 extern void *khFontTestSwitchRemovePtr HIDDEN;
 extern _VmathPoint3 royalMypalaceMakerEye HIDDEN;
 extern void *s_evtCmdTableModelRotateData HIDDEN;
-#ifdef __cplusplus
 }
-#endif

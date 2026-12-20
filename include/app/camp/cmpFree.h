@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 /// Size 0x8.
 class campNetSequence
 {
@@ -11,7 +10,6 @@ public:
     virtual ~campNetSequence();
 };
 SIZE_ASSERT(campNetSequence, 8);
-#endif
 
 /// Size 0x118.
 typedef struct cmpTitleDraw_tag
@@ -64,18 +62,14 @@ OFFSET_ASSERT(cmpTitleDraw, unk48, 80);
 OFFSET_ASSERT(cmpTitleDraw, pSprite, 264);
 OFFSET_ASSERT(cmpTitleDraw, unk108, 272);
 
-#ifdef __cplusplus
 class gameNetSequence
 {
 public:
     // layout unknown: no IDB struct
     ~gameNetSequence();
 };
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 gfdTask *cmpGameSequenceTaskKill(void);
 void cmpSetFlag(bool enable);
 s64 cmpConfigInitFlagSet(void);
@@ -97,6 +91,4 @@ s64 scrCommand_TROPHY_REQUEST(void);
 void cmpStartLogo(void);
 extern const u64 scrTrophyRequestBits[53] HIDDEN;
 extern f32 CMP_QUAD_UV[8] HIDDEN;
-#ifdef __cplusplus
 }
-#endif

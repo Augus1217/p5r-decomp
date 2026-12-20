@@ -43,7 +43,6 @@ OFFSET_ASSERT(fclSkillEntryCompare, sortSub, 4);
 OFFSET_ASSERT(fclSkillEntryCompare, flags, 6);
 OFFSET_ASSERT(fclSkillEntryCompare, unk7, 7);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fclSoundViewerAllocator_tag
 {
@@ -51,7 +50,6 @@ public:
     virtual ~fclSoundViewerAllocator_tag();
 };
 SIZE_ASSERT(fclSoundViewerAllocator, 8);
-#endif
 
 /// Size 0x648.
 typedef struct fclSoundViewerCountWork_tag
@@ -705,7 +703,6 @@ SIZE_ASSERT(fldRefEntryObject, 17);
 OFFSET_ASSERT(fldRefEntryObject, unk0, 0);
 OFFSET_ASSERT(fldRefEntryObject, unk10, 16);
 
-#ifdef __cplusplus
 /// Size 0x58.
 class royalMypalaceMenu
 {
@@ -736,7 +733,6 @@ OFFSET_ASSERT(royalMypalaceMenu, m_pSprite, 56);
 OFFSET_ASSERT(royalMypalaceMenu, m_pFrame, 64);
 OFFSET_ASSERT(royalMypalaceMenu, m_pCursor, 72);
 OFFSET_ASSERT(royalMypalaceMenu, m_pTitle, 80);
-#endif
 
 /// Size 0x8.
 typedef struct royalMypalaceMenuOwner_tag
@@ -746,7 +742,6 @@ typedef struct royalMypalaceMenuOwner_tag
 SIZE_ASSERT(royalMypalaceMenuOwner, 8);
 OFFSET_ASSERT(royalMypalaceMenuOwner, pSlot, 0);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class royalMypalaceSoundViewer
 {
@@ -755,7 +750,6 @@ public:
     royalMypalaceSoundViewer(fclSoundViewerAllocator *a0);
 };
 SIZE_ASSERT(royalMypalaceSoundViewer, 8);
-#endif
 
 /// Size 0x8.
 typedef struct royalMypalaceSoundViewerOwner_tag
@@ -872,9 +866,7 @@ OFFSET_ASSERT(subSoundViewerTrackWork, trackCount, 1592);
 OFFSET_ASSERT(subSoundViewerTrackWork, unk63a, 1594);
 OFFSET_ASSERT(subSoundViewerTrackWork, pLayout, 1624);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void fldMypalaceViewDetachRes(appResrcUnit **a1);
 void fldMypalaceViewAttachRes(appResrcUnit **a1);
 s64 subMypalaceViewRefGetHandle(fclMypalaceViewRef *a0);
@@ -937,6 +929,4 @@ extern void *subBindNameA HIDDEN;
 extern void *subBindNameB HIDDEN;
 extern void *subBindNameC HIDDEN;
 extern void *subBindNameD HIDDEN;
-#ifdef __cplusplus
 }
-#endif

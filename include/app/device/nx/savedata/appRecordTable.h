@@ -385,7 +385,6 @@ OFFSET_ASSERT(appRecordList, entryExt46, 1112);
 OFFSET_ASSERT(appRecordList, entryFlag46, 1120);
 OFFSET_ASSERT(appRecordList, unk464, 1124);
 
-#ifdef __cplusplus
 /// Size 0xF10.
 class appRecordTable
 {
@@ -799,7 +798,6 @@ OFFSET_ASSERT(appRecordTable, m_pRecHead, 3832);
 OFFSET_ASSERT(appRecordTable, m_pRecTail, 3840);
 OFFSET_ASSERT(appRecordTable, m_recState, 3848);
 OFFSET_ASSERT(appRecordTable, m_unkf0c, 3852);
-#endif
 
 /// Size 0x10.
 typedef struct appResetTarget_tag
@@ -821,9 +819,7 @@ SIZE_ASSERT(appSaveBlockSubHead, 32);
 OFFSET_ASSERT(appSaveBlockSubHead, unk0, 0);
 OFFSET_ASSERT(appSaveBlockSubHead, unk18, 24);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void nxTrophyRequestStub(void);
 s64 nxNetStubReturnFalse(void);
 s32 nxNetStubReturnTrue(void);
@@ -836,6 +832,4 @@ s64 appSaveDataParse(s64 a1, s64 a2);
 void appNullFunc(s64 a0);
 s64 appResetTarget(appResetTarget_t *a0);
 extern s64(*appRecordCompare)(void *, void *) HIDDEN;
-#ifdef __cplusplus
 }
-#endif

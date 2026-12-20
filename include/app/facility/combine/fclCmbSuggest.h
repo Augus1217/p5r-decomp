@@ -144,7 +144,6 @@ OFFSET_ASSERT(fclCombineSuggestSlot, unk4, 4);
 OFFSET_ASSERT(fclCombineSuggestSlot, pEntry, 8);
 OFFSET_ASSERT(fclCombineSuggestSlot, pFormat, 16);
 
-#ifdef __cplusplus
 /// Size 0x38.
 class fclMainTypeSet
 {
@@ -166,7 +165,6 @@ OFFSET_ASSERT(fclMainTypeSet, pRefB, 24);
 OFFSET_ASSERT(fclMainTypeSet, pRefC, 32);
 OFFSET_ASSERT(fclMainTypeSet, pRefD, 40);
 OFFSET_ASSERT(fclMainTypeSet, pRefE, 48);
-#endif
 
 /// Size 0x20.
 typedef struct fclMainTypeSetLink_tag
@@ -186,9 +184,7 @@ typedef struct fclMainTypeSetTarget_tag
 SIZE_ASSERT(fclMainTypeSetTarget, 8);
 OFFSET_ASSERT(fclMainTypeSetTarget, pLink, 0);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s32 fclCmbSuggestListUpdate(datPersonaWork *a0);
 s64 fclCmbRootEnter(fclCmbSuggestClearWork *a0);
 void fclCmbSuggestSelectRandom(fclCmbSuggestParam *a0);
@@ -205,6 +201,4 @@ extern void *fclCmbTabL1Label HIDDEN;
 extern void *fclCmbTabL1Bindings HIDDEN;
 extern void *fclCmbTabR1Label HIDDEN;
 extern void *fclCmbTabR1Bindings HIDDEN;
-#ifdef __cplusplus
 }
-#endif

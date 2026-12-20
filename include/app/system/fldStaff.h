@@ -13,7 +13,6 @@ SIZE_ASSERT(fldStaffRollMovie, 16);
 OFFSET_ASSERT(fldStaffRollMovie, unk0, 0);
 OFFSET_ASSERT(fldStaffRollMovie, pMovie, 8);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class gameMovieArg
 {
@@ -22,7 +21,6 @@ public:
     virtual s64 GetTaskListHead();
 };
 SIZE_ASSERT(gameMovieArg, 8);
-#endif
 
 /// Size 0x308.
 typedef struct itfDlcNoticeBase_tag
@@ -38,9 +36,7 @@ OFFSET_ASSERT(itfDlcNoticeBase, state, 456);
 OFFSET_ASSERT(itfDlcNoticeBase, unk1cc, 460);
 OFFSET_ASSERT(itfDlcNoticeBase, pRefObj, 768);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s32 gameTaskIsFinished(s64 a1);
 bool gameMovieTaskIsFinished(gfdTask *a1);
 gfdTask *fldStaffRollTaskRequestEnd(gfdTask *result, s32 a1);
@@ -59,6 +55,4 @@ extern void *itfConfirmBindingName HIDDEN;
 extern void *itfConfirmBindingKeys HIDDEN;
 extern void *itfCancelBindingName HIDDEN;
 extern void *itfCancelBindingKeys HIDDEN;
-#ifdef __cplusplus
 }
-#endif

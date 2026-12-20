@@ -117,7 +117,6 @@ SIZE_ASSERT(fldProcArgFlags, 632);
 OFFSET_ASSERT(fldProcArgFlags, data, 0);
 OFFSET_ASSERT(fldProcArgFlags, flags, 624);
 
-#ifdef __cplusplus
 class fldProcBattle
 {
 public:
@@ -133,7 +132,6 @@ public:
     s64 SpawnTask();
     s64 SpawnTask2();
 };
-#endif
 
 /// Size 0x2C0.
 typedef struct fldProcBattleActionSelectParam_tag
@@ -230,7 +228,6 @@ SIZE_ASSERT(fldProcBattleWinTaskParam, 632);
 OFFSET_ASSERT(fldProcBattleWinTaskParam, unk0, 0);
 OFFSET_ASSERT(fldProcBattleWinTaskParam, flags, 624);
 
-#ifdef __cplusplus
 /// Size 0x78.
 class fldProcBattle_tag : public btlUnitList
 {
@@ -238,7 +235,6 @@ public:
     virtual s64 ProcBattleSideCheck(u16 a0);
 };
 SIZE_ASSERT(fldProcBattle_t, 120);
-#endif
 
 /// Size 0x10.
 typedef struct fldProcEventRequestItem_tag
@@ -660,430 +656,94 @@ SIZE_ASSERT(fldUnitRefVf9, 16);
 OFFSET_ASSERT(fldUnitRefVf9, header, 0);
 OFFSET_ASSERT(fldUnitRefVf9, pUnit, 8);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
-#ifdef __cplusplus
 void fldProcBattleStartSelect(fldProcTaskQueue *a0, btl::Package *a1, char a3, long double a4);
-#else
-void fldProcBattleStartSelect(fldProcTaskQueue *a0, void *a1, char a3, long double a4);
-#endif
-#ifdef __cplusplus
 s64 fldProcBattleAddEntry(fldProcBattle_t *a0, fldProcStateVf3 *a1);
-#else
-s64 fldProcBattleAddEntry(void *a0, fldProcStateVf3 *a1);
-#endif
 s64 timerExec(fldTimerState *a0, fldProcTimerArg *a1);
-#ifdef __cplusplus
 void fldProcBattleAddEvent(fldProcBattle_t *a0, fldProcStateVf5 *a1, fldUnitRefVf5 *a2, s16 a3);
-#else
-void fldProcBattleAddEvent(void *a0, fldProcStateVf5 *a1, fldUnitRefVf5 *a2, s16 a3);
-#endif
-#ifdef __cplusplus
 void fldProcBattleRemoveParticipants(fldProcBattle_t *self, fldProcStateVf6 *state, fldUnitRefVf6 *unit, s16 kind);
-#else
-void fldProcBattleRemoveParticipants(void *self, fldProcStateVf6 *state, fldUnitRefVf6 *unit, s16 kind);
-#endif
-#ifdef __cplusplus
 void fldProcBattleAddFlagEvent(fldProcBattle_t *a0, fldProcStateVf7 *a1, fldUnitRefVf7 *a2, s16 a3);
-#else
-void fldProcBattleAddFlagEvent(void *a0, fldProcStateVf7 *a1, fldUnitRefVf7 *a2, s16 a3);
-#endif
-#ifdef __cplusplus
 s64 fldProcTaskAddWait(fldProcBattle_t *a0, fldProcWaitTaskParam *a1);
-#else
-s64 fldProcTaskAddWait(void *a0, fldProcWaitTaskParam *a1);
-#endif
-#ifdef __cplusplus
 void fldProcBattleSetupEntries(fldProcBattle_t *a0, fldProcStateVf9 *a1, fldUnitRefVf9 *a2);
-#else
-void fldProcBattleSetupEntries(void *a0, fldProcStateVf9 *a1, fldUnitRefVf9 *a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcBattleAddLinkedEntry(fldProcBattle_t *a0, s64 a1, fldUnitRefVf10 *a2);
-#else
-s64 fldProcBattleAddLinkedEntry(void *a0, s64 a1, fldUnitRefVf10 *a2);
-#endif
-#ifdef __cplusplus
 void fldProcBattleActionSelect(fldProcBattle_t *a0, fldProcBattleActionSelectParam *a1, btl::action::Participate *a3);
-#else
-void fldProcBattleActionSelect(void *a0, fldProcBattleActionSelectParam *a1, void *a3);
-#endif
-#ifdef __cplusplus
 void fldProcTaskNop(fldProcBattle_t *a0);
-#else
-void fldProcTaskNop(void *a0);
-#endif
-#ifdef __cplusplus
 void fldProcBattleEnemyEvent(fldProcTaskQueueEvent *a0, btl::Package *a1, fldProcBattleEventUnit *a2, s16 a4, long double a5);
-#else
-void fldProcBattleEnemyEvent(fldProcTaskQueueEvent *a0, void *a1, fldProcBattleEventUnit *a2, s16 a4, long double a5);
-#endif
-#ifdef __cplusplus
 void fldProcBattleApplyPackage(fldProcBattle_t *a0, btl::Package *a1, fldUnitRefVf14 *a2, u16 a3);
-#else
-void fldProcBattleApplyPackage(void *a0, void *a1, fldUnitRefVf14 *a2, u16 a3);
-#endif
-#ifdef __cplusplus
 s64 fldProcBattleUpdateList(fldProcBattle_t *a0, fldProcStateVf15 *a1);
-#else
-s64 fldProcBattleUpdateList(void *a0, fldProcStateVf15 *a1);
-#endif
-#ifdef __cplusplus
 void fldProcBattleCheckEnemy(fldProcBattle_t *a0, fldProcStateVf16 *a1, fldUnitRefVf16 *a2);
-#else
-void fldProcBattleCheckEnemy(void *a0, fldProcStateVf16 *a1, fldUnitRefVf16 *a2);
-#endif
-#ifdef __cplusplus
 void fldProcBattleCheckEnemyEntry(fldProcBattle_t *a0, fldProcStateVf17 *a1, fldUnitRefVf17 *a2);
-#else
-void fldProcBattleCheckEnemyEntry(void *a0, fldProcStateVf17 *a1, fldUnitRefVf17 *a2);
-#endif
-#ifdef __cplusplus
 void fldProcBattleCheckDownEntry(fldProcBattle_t *a0, fldProcStateVf18 *a1, fldUnitRefVf18 *a2);
-#else
-void fldProcBattleCheckDownEntry(void *a0, fldProcStateVf18 *a1, fldUnitRefVf18 *a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcBattleResultTaskAdd(fldProcBattle_t *a0, btl::Package *a1);
-#else
-s64 fldProcBattleResultTaskAdd(void *a0, void *a1);
-#endif
-#ifdef __cplusplus
 void fldProcBattleAddParticipant(fldProcBattle_t *a0, fldFieldState *a1, fldUnitRefVf20 *a2);
-#else
-void fldProcBattleAddParticipant(void *a0, fldFieldState *a1, fldUnitRefVf20 *a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcBattleClearEntries(fldProcBattle_t *a0, fldProcStateVf21 *a1);
-#else
-s64 fldProcBattleClearEntries(void *a0, fldProcStateVf21 *a1);
-#endif
-#ifdef __cplusplus
 s64 fldProcTaskAddBattleEnd(fldProcBattle_t *a0, fldProcBattleEndTaskParam *a1);
-#else
-s64 fldProcTaskAddBattleEnd(void *a0, fldProcBattleEndTaskParam *a1);
-#endif
-#ifdef __cplusplus
 s64 fldProcTaskAddBattleWin(fldProcBattle_t *a0, fldProcBattleWinTaskParam *a1);
-#else
-s64 fldProcTaskAddBattleWin(void *a0, fldProcBattleWinTaskParam *a1);
-#endif
-#ifdef __cplusplus
 s64 fldProcTaskAddBattleLose(fldProcBattle_t *a0, fldProcBattleLoseTaskParam *a1);
-#else
-s64 fldProcTaskAddBattleLose(void *a0, fldProcBattleLoseTaskParam *a1);
-#endif
-#ifdef __cplusplus
 s64 fldProcTaskAddBattleEscape(fldProcBattle_t *a0, fldProcBattleEscapeTaskParam *a1);
-#else
-s64 fldProcTaskAddBattleEscape(void *a0, fldProcBattleEscapeTaskParam *a1);
-#endif
-#ifdef __cplusplus
 s64 fldProcTaskAddBattleRetry(fldProcBattle_t *a0);
-#else
-s64 fldProcTaskAddBattleRetry(void *a0);
-#endif
-#ifdef __cplusplus
 fldObjEntry *fldProcTaskAddBattleCancel(fldProcBattle_t *a0);
-#else
-fldObjEntry *fldProcTaskAddBattleCancel(void *a0);
-#endif
-#ifdef __cplusplus
 void fldProcTaskNopB(fldProcBattle_t *a0);
-#else
-void fldProcTaskNopB(void *a0);
-#endif
-#ifdef __cplusplus
 void fldProcTaskNopC(fldProcBattle_t *a0);
-#else
-void fldProcTaskNopC(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcBattleReset(fldProcBattle_t *a0);
-#else
-s64 fldProcBattleReset(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcBattleFlush(fldProcBattle_t *a0);
-#else
-s64 fldProcBattleFlush(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcTaskAddFieldA(fldProcBattle_t *a0);
-#else
-s64 fldProcTaskAddFieldA(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcTaskAddFieldB(fldProcBattle_t *a0);
-#else
-s64 fldProcTaskAddFieldB(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcTaskAddFieldC(fldProcBattle_t *a0);
-#else
-s64 fldProcTaskAddFieldC(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcTaskAddFieldD(fldProcBattle_t *a0);
-#else
-s64 fldProcTaskAddFieldD(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcTaskAddFieldE(fldProcBattle_t *a0);
-#else
-s64 fldProcTaskAddFieldE(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcTaskAddFieldF(fldProcBattle_t *a0);
-#else
-s64 fldProcTaskAddFieldF(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestTaskId454(fldProcBattle_t *a0);
-#else
-s64 fldProcRequestTaskId454(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestTaskId455(fldProcBattle_t *a0);
-#else
-s64 fldProcRequestTaskId455(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcBattleRelease(fldProcBattle_t *a0);
-#else
-s64 fldProcBattleRelease(void *a0);
-#endif
-#ifdef __cplusplus
 void fldProcBtlRequestRandomVoice(long double a1, s64 a2, btl::Package *a3);
-#else
-void fldProcBtlRequestRandomVoice(long double a1, s64 a2, void *a3);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestTaskId53(fldProcBattle_t *a0);
-#else
-s64 fldProcRequestTaskId53(void *a0);
-#endif
-#ifdef __cplusplus
 void fldProcNop(fldProcBattle_t *a0);
-#else
-void fldProcNop(void *a0);
-#endif
-#ifdef __cplusplus
 void fldProcBattleAddSpawn(fldProcBattle_t *a0, fldProcStateVf44 *a1, fldUnitRefVf44 *a2);
-#else
-void fldProcBattleAddSpawn(void *a0, fldProcStateVf44 *a1, fldUnitRefVf44 *a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcBattleRemoveEntry(fldProcBattle_t *a0, fldProcStateVf45 *a1);
-#else
-s64 fldProcBattleRemoveEntry(void *a0, fldProcStateVf45 *a1);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestTaskId438(fldProcBattle_t *a0);
-#else
-s64 fldProcRequestTaskId438(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcBattleInit(fldProcBattle_t *a0);
-#else
-s64 fldProcBattleInit(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestMessageTask(fldProcBattle_t *a0, void *a1, u16 a2);
-#else
-s64 fldProcRequestMessageTask(void *a0, void *a1, u16 a2);
-#endif
-#ifdef __cplusplus
 void fldProcBattleFinish(fldProcBattle_t *a0);
-#else
-void fldProcBattleFinish(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddRandomEntry(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddRandomEntry(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddRandomEntryWide(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddRandomEntryWide(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddRandomEntryNarrow(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddRandomEntryNarrow(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddRandomEntryFlagged(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddRandomEntryFlagged(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddRandomEntryPair(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddRandomEntryPair(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddChoiceEntry(fldProcBattle_t *a0, fldProcArgChoice *a1);
-#else
-s64 fldProcClassAddChoiceEntry(void *a0, fldProcArgChoice *a1);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddFlagEntry(fldProcBattle_t *a0, fldProcArgFlags *a1);
-#else
-s64 fldProcClassAddFlagEntry(void *a0, fldProcArgFlags *a1);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddFlagEntryB(fldProcBattle_t *a0, fldProcArgFlagsB *a1);
-#else
-s64 fldProcClassAddFlagEntryB(void *a0, fldProcArgFlagsB *a1);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestTaskId629(fldProcBattle_t *a0, fldProcBattleState *a1);
-#else
-s64 fldProcRequestTaskId629(void *a0, fldProcBattleState *a1);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddFlagEntryC(fldProcBattle_t *a0, fldProcArgFlagsC *a1);
-#else
-s64 fldProcClassAddFlagEntryC(void *a0, fldProcArgFlagsC *a1);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestTaskId512(fldProcBattle_t *a0);
-#else
-s64 fldProcRequestTaskId512(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestEncountMessage(fldProcBattle_t *a0, btl::Package *a1, datUnit *a2);
-#else
-s64 fldProcRequestEncountMessage(void *a0, void *a1, datUnit *a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddEntryFixed(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddEntryFixed(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestPartyMessage(fldProcBattle_t *a0, fldProcPartyState *a1, u32 a2, s64 a3, fldParticipant *a4);
-#else
-s64 fldProcRequestPartyMessage(void *a0, fldProcPartyState *a1, u32 a2, s64 a3, fldParticipant *a4);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddPlainEntry(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddPlainEntry(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddPlainEntryB(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddPlainEntryB(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddPlainEntryC(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddPlainEntryC(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddPlainEntryD(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddPlainEntryD(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddPlainEntryE(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddPlainEntryE(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddPlainEntryF(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddPlainEntryF(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddPlainEntryG(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddPlainEntryG(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddPlainEntryH(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddPlainEntryH(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddPlainEntryI(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddPlainEntryI(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcClassAddPlainEntryJ(fldProcBattle_t *a0);
-#else
-s64 fldProcClassAddPlainEntryJ(void *a0);
-#endif
-#ifdef __cplusplus
 fldObjEntry *fldProcRequestTaskId839(fldProcBattle_t *a0);
-#else
-fldObjEntry *fldProcRequestTaskId839(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestEventMessage(fldProcBattle_t *a0, fldProcEventRequestState *a1, s16 a2);
-#else
-s64 fldProcRequestEventMessage(void *a0, fldProcEventRequestState *a1, s16 a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestParticipateMessage(fldProcBattle_t *a0, fldEncountInfo *a1, u16 a2);
-#else
-s64 fldProcRequestParticipateMessage(void *a0, fldEncountInfo *a1, u16 a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestParticipateMessageA(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldProcRequestParticipateMessageA(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestParticipateMessageB(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldProcRequestParticipateMessageB(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestParticipateMessageC(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldProcRequestParticipateMessageC(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestParticipateMessageD(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldProcRequestParticipateMessageD(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestParticipateMessageE(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldProcRequestParticipateMessageE(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcRequestParticipateMessageF(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldProcRequestParticipateMessageF(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcBattleParticipate(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldProcBattleParticipate(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcBattleParticipateAlt(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldProcBattleParticipateAlt(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldProcBattleSideCheck(fldProcBattle_t *a0, fldEncountInfo *a1, u16 a2);
-#else
-s64 fldProcBattleSideCheck(void *a0, fldEncountInfo *a1, u16 a2);
-#endif
 extern u32 fldProcStartTypeTable[3] HIDDEN;
 extern u32 fldProcEncountKindTable[5] HIDDEN;
 extern u32 fldProcActionKindTable[5] HIDDEN;
 extern u32 FLD_RUN_SLOT_IDS[3] HIDDEN;
 extern u32 fldProcSideIdTable[9] HIDDEN;
-#ifdef __cplusplus
 }
-#endif

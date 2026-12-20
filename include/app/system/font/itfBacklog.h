@@ -571,7 +571,6 @@ SIZE_ASSERT(itfBacklogSlotRef, 80);
 OFFSET_ASSERT(itfBacklogSlotRef, unk0, 0);
 OFFSET_ASSERT(itfBacklogSlotRef, pVoiceSlot, 72);
 
-#ifdef __cplusplus
 /// Size 0x58.
 class itfBacklogTask
 {
@@ -603,7 +602,6 @@ OFFSET_ASSERT(itfBacklogTask, m_pRefA, 56);
 OFFSET_ASSERT(itfBacklogTask, m_unk40, 64);
 OFFSET_ASSERT(itfBacklogTask, m_pRefB, 72);
 OFFSET_ASSERT(itfBacklogTask, m_pRefC, 80);
-#endif
 
 /// Size 0x8.
 typedef struct itfBacklogTaskItemRef_tag
@@ -774,9 +772,7 @@ SIZE_ASSERT(itfMesOwner, 32);
 OFFSET_ASSERT(itfMesOwner, unk0, 0);
 OFFSET_ASSERT(itfMesOwner, pSlotRef, 24);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 itfBacklogGetSpriteHandle(void);
 u32 *itfBacklogCreateInput(itfBacklogEntryWork *a0, s32 a1);
 u32 *itfBacklogReleaseInput(itfBacklogLayoutWork *a0);
@@ -896,6 +892,4 @@ extern void *itfBacklogBackEntryExtra HIDDEN;
 extern void *itfBacklogVoiceEntryName HIDDEN;
 extern void *itfBacklogVoiceEntryExtra HIDDEN;
 extern gfdTexture *itfOverlayTexture HIDDEN;
-#ifdef __cplusplus
 }
-#endif

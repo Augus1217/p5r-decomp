@@ -772,9 +772,7 @@ typedef struct rsdxHeapSizeOwner_tag
 SIZE_ASSERT(rsdxHeapSizeOwner, 8);
 OFFSET_ASSERT(rsdxHeapSizeOwner, pOps, 0);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void *RsdxHeapAlloc(rsdxHeapAllocOwner *pHeap, size_t size);
 s64 RsdxHeapAllocAlign_0(rsdxHeapAllocOwner *hHeap, s64 size, u32 align);
 s64 RsdxHeapFree(rsdxHeapFreeOwner *a0, u64 a1);
@@ -805,11 +803,8 @@ extern void *needleHeapMainForGpuAllocator HIDDEN;
 extern void *needleHeapVirtualAllocator HIDDEN;
 extern void *needleHeapGpuAllocator HIDDEN;
 extern void *needleHeapProxyTable HIDDEN;
-#ifdef __cplusplus
 }
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { f32 LerpFloat(f32 const*pA, f32 const*pB, f32 t); } }
 namespace hh { namespace needle { f32 Vec2Dot(appVec2Offset *a0, appVec2Dir *a1); } }
 namespace hh { namespace needle { f32 Vec2Cross(appEdge *a0, appVec2 *a1); } }
@@ -880,4 +875,3 @@ namespace hh { namespace needle { void HeapProxySetUserData(needleHeapProxyAlloc
 namespace hh { namespace needle { void HeapProxyFree(needleHeapProxy *a0, u64 a1); } }
 namespace hh { namespace needle { s64 HeapProxyReallocCopy(needleHeapProxyAlloc *a0, u64 a1, u64 a2, u32 a3); } }
 namespace hh { namespace needle { s64 HeapProxyWalkBlocks(needleTaskAllocator *a0, s32 a1, s64 a2); } }
-#endif

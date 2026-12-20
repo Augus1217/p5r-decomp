@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 /// Size 0x1D8.
 class fclMenuPanel
 {
@@ -85,7 +84,6 @@ OFFSET_ASSERT(fclMenuPanel, m_pFieldOwner, 448);
 OFFSET_ASSERT(fclMenuPanel, m_FieldIndex, 456);
 OFFSET_ASSERT(fclMenuPanel, m_unk1cc, 460);
 OFFSET_ASSERT(fclMenuPanel, m_pField, 464);
-#endif
 
 /// Size 0x20.
 typedef struct fclMenuPanelFieldCLink_tag
@@ -195,9 +193,7 @@ typedef struct fclMenuPanelOwner_tag
 SIZE_ASSERT(fclMenuPanelOwner, 8);
 OFFSET_ASSERT(fclMenuPanelOwner, pLink, 0);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s32 fclScript_CALL_WEAPON_SHOP(void);
 s32 fclScript_CALL_WEAPON_SHOP_EX(void);
 s64 fclScript_CALL_WEAPON_SHOP_DATA_LOAD(void);
@@ -237,6 +233,4 @@ s64 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void);
 s64 fclScript_CHECK_HAVE_INCENSE(void);
 s64 fclScript_FCL_SET_CUSTOM_TYPE(void);
 s32 fclScript_CALL_QUEST_DAYTIME(void);
-#ifdef __cplusplus
 }
-#endif

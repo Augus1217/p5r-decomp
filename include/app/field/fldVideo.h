@@ -495,11 +495,7 @@ OFFSET_ASSERT(fldMypalaceViewHandle, isReady, 16);
 typedef struct fldMypalaceViewRefs_tag
 {
     s64 pVtbl; ///< 0x0
-#ifdef __cplusplus
     utlAllocator *pAlloc; ///< 0x8
-#else
-    void *pAlloc; ///< 0x8
-#endif
     s64 pNodeBase; ///< 0x10
     s64 pRefMain; ///< 0x18
     u8 unk20[16]; ///< 0x20
@@ -627,7 +623,6 @@ SIZE_ASSERT(fldSelectBinding, 17);
 OFFSET_ASSERT(fldSelectBinding, unk0, 0);
 OFFSET_ASSERT(fldSelectBinding, unk10, 16);
 
-#ifdef __cplusplus
 /// Size 0x58.
 class fldTypedObject
 {
@@ -659,7 +654,6 @@ OFFSET_ASSERT(fldTypedObject, m_pRef38, 56);
 OFFSET_ASSERT(fldTypedObject, m_pRef40, 64);
 OFFSET_ASSERT(fldTypedObject, m_pRef48, 72);
 OFFSET_ASSERT(fldTypedObject, m_pRef50, 80);
-#endif
 
 /// Size 0x20.
 typedef struct fldTypedObjectField_tag
@@ -951,9 +945,7 @@ OFFSET_ASSERT(subVideoViewerTaskObject, pInputSource, 8);
 OFFSET_ASSERT(subVideoViewerTaskObject, unk10, 16);
 OFFSET_ASSERT(subVideoViewerTaskObject, pRefObj, 64);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 fldVideoViewerStart(void);
 s64 fldVideoViewerUpdate(fldLightContext *a0, f32 a1);
 s64 fldNpcDataTaskDestroy(gfdTask *a0);
@@ -975,11 +967,7 @@ void subVideoViewerWorkInit(fclVideoViewerWork *a0);
 s64 subVideoViewerStart(void);
 s64 fldMypalaceVideoViewerTaskUpdate(gfdTask *a0, long double a1);
 s64 fclScript_START_VIDEO_VIEWER(void);
-#ifdef __cplusplus
 u32 *fldTypedObjectDelete(fldTypedObject *a0);
-#else
-u32 *fldTypedObjectDelete(void *a0);
-#endif
 s64 fldTypedObjectGetType(void);
 void royalMypalaceMovieUpdate(fldMypalaceMovieWork *a0, u16 a1);
 bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *a0);
@@ -1004,6 +992,4 @@ extern void *fldVideoViewerNextName HIDDEN;
 extern void *fldVideoViewerPrevData HIDDEN;
 extern void *fldVideoViewerPrevName HIDDEN;
 extern void *fldVideoViewerDetailData HIDDEN;
-#ifdef __cplusplus
 }
-#endif

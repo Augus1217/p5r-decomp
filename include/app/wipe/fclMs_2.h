@@ -1228,9 +1228,7 @@ OFFSET_ASSERT(fclMsTabSelectWork, tabRow, 5850);
 OFFSET_ASSERT(fclMsTabSelectWork, tabStep, 5852);
 OFFSET_ASSERT(fclMsTabSelectWork, tabMode, 5854);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 fclMsSelectViewCreateMain(fclMsSelectViewMainWork *a0);
 u32 *fclMsSelectViewCreateCounted(fclMsSelectViewMainWork *a0, s32 a1);
 u32 *fclMsSelectViewCreateBindOnly(fclMsSelectViewBindWork *a0);
@@ -1305,6 +1303,4 @@ extern cmpQuadCoords fclMsDrawArgD HIDDEN;
 extern cmpQuadCoords fclMsDrawArgE HIDDEN;
 extern void *fclMementosShopResTask HIDDEN;
 extern void *fclMementosShopTask HIDDEN;
-#ifdef __cplusplus
 }
-#endif

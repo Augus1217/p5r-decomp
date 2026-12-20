@@ -4,9 +4,7 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void fldPanelMapRingDraw(f32 radiusX, f32 radiusY);
 s64 fldPanelRoadmapLoadStep(gfdTask *a1);
 s64 fldLmapFree(gfdTask *a0);
@@ -66,6 +64,4 @@ extern void *fldPanelRoadmapRosenLabel HIDDEN;
 extern void *fldPanelRoadmapRosenIcon HIDDEN;
 extern void *fldPanelRoadmapScrollLabel HIDDEN;
 extern void *fldPanelRoadmapScrollIcon HIDDEN;
-#ifdef __cplusplus
 }
-#endif

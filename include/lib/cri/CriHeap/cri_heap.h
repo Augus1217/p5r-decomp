@@ -3,18 +3,14 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 class CriAllocator
 {
 public:
     // layout unknown: no IDB struct
     s32 GetWorstExtraSize(u32 a0);
 };
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 criHeapFreeObject(char *a0, s64 a1);
 void criHeap_Initialize(void);
 void criHeap_Finalize(void);
@@ -31,6 +27,4 @@ s64 criHeap_CheckDynamicAlloc(s64 a0, s32 a1);
 s64 criHeap_FreeDefault(s64 heap, s64 mem);
 s64 criHeap_AllocBlock(_criheap_struct *heap, s32 mode, u32 size, s64 extra, s32 align);
 s32 criHeap_FreeNoLock(u64 a0, u64 a1);
-#ifdef __cplusplus
 }
-#endif

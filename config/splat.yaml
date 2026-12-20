@@ -115,14 +115,14 @@ segments:
       - {start: 0x3F9344, type: asmtu, name: app/battle/btlOrder, lang: cpp}
       - {start: 0x3FB4DC, type: asmtu, name: app/battle/btlPackage, lang: cpp}
       - {start: 0x41DBC0, type: asmtu, name: app/sound/sndApp}
-      - {start: 0x41E730, type: asmtu, name: app/battle/gui/btlGuiScoped}
+      - {start: 0x41E730, type: asmtu, name: app/battle/gui/btlGuiScoped, lang: cpp}
       - {start: 0x41F528, type: asmtu, name: app/battle/gui/btlGuiWarning, lang: cpp}
       - {start: 0x41F938, type: asmtu, name: app/battle/btlFrequency, lang: cpp}
       - {start: 0x41FA98, type: asmtu, name: app/battle/boss/btlBossFormationController, lang: cpp}
       - {start: 0x420050, type: asmtu, name: app/battle/btlPhase, lang: cpp}
       - {start: 0x4DF890, type: asmtu, name: app/battle/btlEffect}
       - {start: 0x4E0B7C, type: asmtu, name: app/battle/btlResidentData, lang: cpp}
-      - {start: 0x4E747C, type: asmtu, name: app/battle/btlPackageBind}
+      - {start: 0x4E747C, type: asmtu, name: app/battle/btlPackageBind, lang: cpp}
       - {start: 0x4E922C, type: asmtu, name: app/battle/btlRoute, lang: cpp}
       - {start: 0x4ED058, type: asmtu, name: app/battle/btlSkill, lang: cpp}
       - {start: 0x4F49AC, type: asmtu, name: app/battle/btlItemList, lang: cpp}
@@ -250,7 +250,7 @@ segments:
       - {start: 0x5A8EA4, type: asmtu, name: app/battle/event/cutscene/command/btlCutsceneCmd_Unit_rotUnit, lang: cpp}
       - {start: 0x5AA27C, type: asmtu, name: app/battle/event/cutscene/command/btlCutsceneCmd_Unit_scale, lang: cpp}
       - {start: 0x5AAF38, type: asmtu, name: app/battle/event/cutscene/command/btlCutsceneCmd_Unit_WeaponCulled, lang: cpp}
-      - {start: 0x5ABAF0, type: asmtu, name: app/battle/face/btlFacial}
+      - {start: 0x5ABAF0, type: asmtu, name: app/battle/face/btlFacial, lang: cpp}
       - {start: 0x5AC734, type: asmtu, name: app/battle/gfw/src/core/gfwActor, lang: cpp}
       - {start: 0x5B07F0, type: asmtu, name: app/battle/btlUnitExt, lang: cpp}
       - {start: 0x5B0880, type: asmtu, name: app/battle/gfw/src/core/gfwCamera, lang: cpp}
@@ -272,7 +272,7 @@ segments:
       - {start: 0x61DD14, type: asmtu, name: app/battle/btlguiChallenge, lang: cpp}
       - {start: 0x61F3CC, type: asmtu, name: app/battle/result/btlResultCounter}
       - {start: 0x620F50, type: asmtu, name: app/battle/gui/btlGuiAuthenticCommandRender}
-      - {start: 0x624764, type: asmtu, name: app/battle/gui/btlGuiResult}
+      - {start: 0x624764, type: asmtu, name: app/battle/gui/btlGuiResult, lang: cpp}
       - {start: 0x627960, type: asmtu, name: app/battle/gui/btlGuiCharaGauge, lang: cpp}
       - {start: 0x6327AC, type: asmtu, name: app/battle/gui/btlGuiCommandPanel, lang: cpp}
       - {start: 0x6344B4, type: asmtu, name: app/battle/gui/btlGuiCooperate, lang: cpp}
@@ -291,10 +291,10 @@ segments:
       - {start: 0x651DDC, type: asmtu, name: app/battle/gui/btlGuiTalk, lang: cpp}
       - {start: 0x65B32C, type: asmtu, name: app/battle/gui/btlGuiTargetSelect, lang: cpp}
       - {start: 0x6623CC, type: asmtu, name: app/battle/gui/btlGuiUtility, lang: cpp}
-      - {start: 0x667720, type: asmtu, name: app/battle/btlStruct}
+      - {start: 0x667720, type: asmtu, name: app/battle/btlStruct, lang: cpp}
       - {start: 0x66A81C, type: asmtu, name: app/battle/btlArg}
       - {start: 0x66A864, type: asmtu, name: app/battle/talk/btlTalkInput}
-      - {start: 0x66AFD4, type: asmtu, name: app/battle/partypanel/btlParty}
+      - {start: 0x66AFD4, type: asmtu, name: app/battle/partypanel/btlParty, lang: cpp}
       - {start: 0x66B950, type: asmtu, name: app/battle/partypanel/btlPartyPanel}
       - {start: 0x66CFE0, type: asmtu, name: app/battle/gui/btlGuiParty}
       - {start: 0x673540, type: asmtu, name: app/graphics/sprite/sprMainAt}
@@ -310,12 +310,12 @@ segments:
       - {start: 0x67BDF0, type: asmtu, name: app/battle/result/btlResultPsObtain}
       - {start: 0x67C5E0, type: asmtu, name: app/battle/result/btlResultPsOverflow}
       - {start: 0x67CF20, type: asmtu, name: app/battle/result/btlResultRenderMisc}
-      - {start: 0x67D040, type: asmtu, name: app/battle/result/btlResultMesh}
+      - {start: 0x67D040, type: asmtu, name: app/battle/result/btlResultMesh, lang: cpp}
       - {start: 0x687CF0, type: asmtu, name: app/battle/result/btlResultSimple}
       - {start: 0x688070, type: asmtu, name: app/battle/result/btlResultExt_2, lang: cpp}
       - {start: 0x688368, type: asmtu, name: app/battle/script/btlScript, lang: cpp}
       - {start: 0x688FE0, type: asmtu, name: app/battle/script/btlScriptCommand, lang: cpp}
-      - {start: 0x692620, type: asmtu, name: app/battle/ai/btlAIScriptEnemy}
+      - {start: 0x692620, type: asmtu, name: app/battle/ai/btlAIScriptEnemy, lang: cpp}
       - {start: 0x694D34, type: asmtu, name: app/battle/support/btlInfoSupport, lang: cpp}
       - {start: 0x6967B0, type: asmtu, name: app/battle/btlUnitList, lang: cpp}
       - {start: 0x698BAC, type: asmtu, name: app/battle/btlFieldBuilder, lang: cpp}
@@ -324,7 +324,7 @@ segments:
       - {start: 0x6A532C, type: asmtu, name: app/field/fldObj}
       - {start: 0x6A6B08, type: asmtu, name: app/field/fldField}
       - {start: 0x6A8F20, type: asmtu, name: app/field/fldSupportMsg, lang: cpp}
-      - {start: 0x6AFD68, type: asmtu, name: app/field/fldProc}
+      - {start: 0x6AFD68, type: asmtu, name: app/field/fldProc, lang: cpp}
       - {start: 0x6C773C, type: asmtu, name: app/battle/btlNaviTalkEncount, lang: cpp}
       - {start: 0x6D3F60, type: asmtu, name: app/battle/btlUnitSpawner, lang: cpp}
       - {start: 0x6D5140, type: asmtu, name: app/battle/gameSupportMsgQueue, lang: cpp}
@@ -332,10 +332,10 @@ segments:
       - {start: 0x6DF0E0, type: asmtu, name: app/battle/talk/btlTalk, lang: cpp}
       - {start: 0x6EDCF0, type: asmtu, name: app/battle/talk/btlTalkData, lang: cpp}
       - {start: 0x6F2AFC, type: asmtu, name: app/battle/talk/btlTalk_2, lang: cpp}
-      - {start: 0x700F70, type: asmtu, name: app/battle/test/btlEnemyAnalyze}
-      - {start: 0x702528, type: asmtu, name: app/battle/btlPersona}
-      - {start: 0x706100, type: asmtu, name: app/battle/test/btlPersonaStatus}
-      - {start: 0x707624, type: asmtu, name: app/battle/btlSoundBoss}
+      - {start: 0x700F70, type: asmtu, name: app/battle/test/btlEnemyAnalyze, lang: cpp}
+      - {start: 0x702528, type: asmtu, name: app/battle/btlPersona, lang: cpp}
+      - {start: 0x706100, type: asmtu, name: app/battle/test/btlPersonaStatus, lang: cpp}
+      - {start: 0x707624, type: asmtu, name: app/battle/btlSoundBoss, lang: cpp}
       - {start: 0x70B240, type: asmtu, name: app/battle/voice/btlVoicePlayer, lang: cpp}
       - {start: 0x70B2E8, type: asmtu, name: app/battle/btlMsgDispatcher, lang: cpp}
       - {start: 0x70B388, type: asmtu, name: app/battle/btlSoundAction, lang: cpp}
@@ -405,7 +405,7 @@ segments:
       - {start: 0x762B60, type: asmtu, name: app/system/font/itfChatFrame}
       - {start: 0x767770, type: asmtu, name: app/facility/fclScriptExt}
       - {start: 0x767930, type: asmtu, name: app/community/cmmCommand}
-      - {start: 0x767DF0, type: asmtu, name: app/facility/fclScriptChat}
+      - {start: 0x767DF0, type: asmtu, name: app/facility/fclScriptChat, lang: cpp}
       - {start: 0x769960, type: asmtu, name: app/camp/cmpBG}
       - {start: 0x770CC8, type: asmtu, name: app/camp/cmpBook}
       - {start: 0x775B14, type: asmtu, name: app/camp/cmpCalendarDay}
@@ -421,7 +421,7 @@ segments:
       - {start: 0x7AE5B4, type: asmtu, name: app/field/cmpMenu}
       - {start: 0x7B162C, type: asmtu, name: app/field/panel/fldPanelMove}
       - {start: 0x7B4CAC, type: asmtu, name: app/camp/cmpMenu}
-      - {start: 0x7B4F90, type: asmtu, name: app/camp/cmpConfigMenu}
+      - {start: 0x7B4F90, type: asmtu, name: app/camp/cmpConfigMenu, lang: cpp}
       - {start: 0x7B9DD0, type: asmtu, name: app/camp/cmpDisplay}
       - {start: 0x7BBD60, type: asmtu, name: app/camp/cmpStub}
       - {start: 0x7BC0D0, type: asmtu, name: app/camp/cmpDrawMoney}
@@ -441,7 +441,7 @@ segments:
       - {start: 0x7EF0D0, type: asmtu, name: app/script/cmpKey}
       - {start: 0x7EF7A0, type: asmtu, name: app/unknown/fldBe}
       - {start: 0x7EFD60, type: asmtu, name: app/camp/cmpMenu_2}
-      - {start: 0x7F0020, type: asmtu, name: app/camp/cmpMiscSkill}
+      - {start: 0x7F0020, type: asmtu, name: app/camp/cmpMiscSkill, lang: cpp}
       - {start: 0x7F0BC0, type: asmtu, name: app/camp/cmpInit}
       - {start: 0x7F0F60, type: asmtu, name: app/camp/cmpPersona}
       - {start: 0x7F5034, type: asmtu, name: app/camp/cmpCommuQuest}
@@ -450,7 +450,7 @@ segments:
       - {start: 0x7FD150, type: asmtu, name: app/facility/fclScriptExt_2}
       - {start: 0x7FD3C0, type: asmtu, name: app/camp/cmpQuestExt}
       - {start: 0x7FEDC0, type: asmtu, name: app/camp/cmpCommuSeq}
-      - {start: 0x800854, type: asmtu, name: app/camp/cmpRoot}
+      - {start: 0x800854, type: asmtu, name: app/camp/cmpRoot, lang: cpp}
       - {start: 0x80BC80, type: asmtu, name: app/camp/cmpSeqBase}
       - {start: 0x80BF10, type: asmtu, name: app/camp/cmpSkill}
       - {start: 0x811AD0, type: asmtu, name: app/community/cmmFishing}
@@ -467,22 +467,22 @@ segments:
       - {start: 0x840C40, type: asmtu, name: app/camp/cmpUse}
       - {start: 0x8414A0, type: asmtu, name: app/system/font/itfChatCard}
       - {start: 0x8424C0, type: asmtu, name: app/camp/data/datPC}
-      - {start: 0x842790, type: asmtu, name: app/camp/cmpSet}
+      - {start: 0x842790, type: asmtu, name: app/camp/cmpSet, lang: cpp}
       - {start: 0x8478F0, type: asmtu, name: app/unknown/cmpParty}
-      - {start: 0x84A2B0, type: asmtu, name: app/camp/cmpDrawCamp}
+      - {start: 0x84A2B0, type: asmtu, name: app/camp/cmpDrawCamp, lang: cpp}
       - {start: 0x85035C, type: asmtu, name: app/camp/cmpPersonaFront}
       - {start: 0x856E50, type: asmtu, name: app/system/cmmArea}
       - {start: 0x857940, type: asmtu, name: app/community/cmmCommunity}
       - {start: 0x85A090, type: asmtu, name: app/community/cmmMiscComplete}
       - {start: 0x85A5AC, type: asmtu, name: app/community/cmmEvent}
       - {start: 0x865510, type: asmtu, name: app/community/cmmCommunityPanel}
-      - {start: 0x868710, type: asmtu, name: app/community/cmmMisc}
+      - {start: 0x868710, type: asmtu, name: app/community/cmmMisc, lang: cpp}
       - {start: 0x86B390, type: asmtu, name: app/community/cmmSwap}
       - {start: 0x86BD40, type: asmtu, name: app/community/cmmEndian}
       - {start: 0x86C220, type: asmtu, name: app/community/cmmCommunityTex}
       - {start: 0x86F560, type: asmtu, name: app/community/cmmScript}
       - {start: 0x872130, type: asmtu, name: app/data/datAnalyze}
-      - {start: 0x872B70, type: asmtu, name: app/data/datCalc}
+      - {start: 0x872B70, type: asmtu, name: app/data/datCalc, lang: cpp}
       - {start: 0x879BF0, type: asmtu, name: app/data/datGlobalChallenge}
       - {start: 0x879EB0, type: asmtu, name: app/battle/datChallenge}
       - {start: 0x87D590, type: asmtu, name: app/data/datCalcSkill}
@@ -502,7 +502,7 @@ segments:
       - {start: 0x8948F0, type: asmtu, name: app/field/fldRiskMeterExt}
       - {start: 0x894A40, type: asmtu, name: app/data/datSkill}
       - {start: 0x89703C, type: asmtu, name: app/mission/fldOption}
-      - {start: 0x897930, type: asmtu, name: app/field/fldProcOption}
+      - {start: 0x897930, type: asmtu, name: app/field/fldProcOption, lang: cpp}
       - {start: 0x8985C0, type: asmtu, name: app/field/fldLocalGame}
       - {start: 0x898670, type: asmtu, name: app/field/fldProcOption_2}
       - {start: 0x899030, type: asmtu, name: app/camp/cmpConfigGraphics}
@@ -517,8 +517,8 @@ segments:
       - {start: 0x8AA5C0, type: asmtu, name: app/device/storage/appMemoryCard}
       - {start: 0x8AAAC0, type: asmtu, name: app/device/storage/appStorage}
       - {start: 0x8ACEE0, type: asmtu, name: app/device/storage/ps3/storage_module}
-      - {start: 0x8AD210, type: asmtu, name: app/device/storage/appStorageReturn}
-      - {start: 0x8AD618, type: asmtu, name: app/device/appSave}
+      - {start: 0x8AD210, type: asmtu, name: app/device/storage/appStorageReturn, lang: cpp}
+      - {start: 0x8AD618, type: asmtu, name: app/device/appSave, lang: cpp}
       - {start: 0x8B4870, type: asmtu, name: app/event/evtDraw}
       - {start: 0x8B6DA0, type: asmtu, name: app/event/evtFileCache}
       - {start: 0x8B72F0, type: asmtu, name: app/device/pakFileExt}
@@ -605,16 +605,16 @@ segments:
       - {start: 0x8FAF50, type: asmtu, name: app/event/evtSkip}
       - {start: 0x8FD9B0, type: asmtu, name: app/event/evtSoundFast}
       - {start: 0x8FE3E0, type: asmtu, name: app/field/fldScriptCtrl}
-      - {start: 0x8FE7E0, type: asmtu, name: app/event/evtSound}
+      - {start: 0x8FE7E0, type: asmtu, name: app/event/evtSound, lang: cpp}
       - {start: 0x900FD0, type: asmtu, name: app/event/evtFileSound}
       - {start: 0x901410, type: asmtu, name: app/event/evtEditor}
       - {start: 0x902E30, type: asmtu, name: app/event/evtFileExt_4}
       - {start: 0x9030C0, type: asmtu, name: app/event/evtTask}
       - {start: 0x903F90, type: asmtu, name: app/event/evtWipe}
-      - {start: 0x9048F0, type: asmtu, name: app/facility/combine/fclCmb}
-      - {start: 0x90612C, type: asmtu, name: app/facility/combine/fclCmbCell}
+      - {start: 0x9048F0, type: asmtu, name: app/facility/combine/fclCmb, lang: cpp}
+      - {start: 0x90612C, type: asmtu, name: app/facility/combine/fclCmbCell, lang: cpp}
       - {start: 0x9101B0, type: asmtu, name: app/test/kosaka/kosakaBoneTest}
-      - {start: 0x910BC0, type: asmtu, name: app/test/fclChallenge}
+      - {start: 0x910BC0, type: asmtu, name: app/test/fclChallenge, lang: cpp}
       - {start: 0x923460, type: asmtu, name: app/facility/combine/fclCmb_2}
       - {start: 0x924630, type: asmtu, name: app/facility/combine/fclCmbCompend}
       - {start: 0x92A7C0, type: asmtu, name: app/facility/fclPersona}
@@ -622,22 +622,22 @@ segments:
       - {start: 0x938B80, type: asmtu, name: app/facility/fclList}
       - {start: 0x939D70, type: asmtu, name: app/facility/combine/fclCmbRoot}
       - {start: 0x9443F0, type: asmtu, name: app/facility/combine/fclCmbCellLists}
-      - {start: 0x9465F0, type: asmtu, name: app/facility/combine/fclCmbRootWipe}
-      - {start: 0x95761C, type: asmtu, name: app/facility/fclCombineCmb}
+      - {start: 0x9465F0, type: asmtu, name: app/facility/combine/fclCmbRootWipe, lang: cpp}
+      - {start: 0x95761C, type: asmtu, name: app/facility/fclCombineCmb, lang: cpp}
       - {start: 0x960054, type: asmtu, name: app/facility/combine/fclCmbMenu}
-      - {start: 0x960930, type: asmtu, name: app/facility/combine/fclCmb_3}
-      - {start: 0x9657F0, type: asmtu, name: app/facility/combine/fclCmbSuggest}
-      - {start: 0x966550, type: asmtu, name: app/facility/combine/fclCmbQuery}
+      - {start: 0x960930, type: asmtu, name: app/facility/combine/fclCmb_3, lang: cpp}
+      - {start: 0x9657F0, type: asmtu, name: app/facility/combine/fclCmbSuggest, lang: cpp}
+      - {start: 0x966550, type: asmtu, name: app/facility/combine/fclCmbQuery, lang: cpp}
       - {start: 0x966BA0, type: asmtu, name: app/facility/combine/fclCmbResult}
       - {start: 0x96CF70, type: asmtu, name: app/facility/combine/fclCmbRootHelp}
       - {start: 0x96DE80, type: asmtu, name: app/facility/fclScriptCmb}
       - {start: 0x96E4E0, type: asmtu, name: app/facility/combine/fclCmb_4}
       - {start: 0x96E7C0, type: asmtu, name: app/facility/combine/fclCmbRootColor}
-      - {start: 0x96FE90, type: asmtu, name: app/facility/fclRootSentinel}
+      - {start: 0x96FE90, type: asmtu, name: app/facility/fclRootSentinel, lang: cpp}
       - {start: 0x971B90, type: asmtu, name: app/facility/fclPersona_2}
-      - {start: 0x972760, type: asmtu, name: app/facility/combine/fclCmbTalk}
+      - {start: 0x972760, type: asmtu, name: app/facility/combine/fclCmbTalk, lang: cpp}
       - {start: 0x9735B0, type: asmtu, name: app/facility/combine/fclCmb_5}
-      - {start: 0x9748E4, type: asmtu, name: app/facility/fclCombine}
+      - {start: 0x9748E4, type: asmtu, name: app/facility/fclCombine, lang: cpp}
       - {start: 0x97A200, type: asmtu, name: app/facility/combine/fclCombineMisc}
       - {start: 0x981810, type: asmtu, name: app/facility/combine/fclCombineMiscEx}
       - {start: 0x9846C0, type: asmtu, name: app/facility/fclShopBaseTable}
@@ -650,16 +650,16 @@ segments:
       - {start: 0x987660, type: asmtu, name: app/facility/fclWeaponSwap}
       - {start: 0x987820, type: asmtu, name: app/facility/fcl}
       - {start: 0x987BB0, type: asmtu, name: app/facility/fclHelp}
-      - {start: 0x988740, type: asmtu, name: app/facility/fclItem}
-      - {start: 0x9A0C44, type: asmtu, name: app/wipe/fclMs_2}
-      - {start: 0x9BD974, type: asmtu, name: app/field/fldSelect}
+      - {start: 0x988740, type: asmtu, name: app/facility/fclItem, lang: cpp}
+      - {start: 0x9A0C44, type: asmtu, name: app/wipe/fclMs_2, lang: cpp}
+      - {start: 0x9BD974, type: asmtu, name: app/field/fldSelect, lang: cpp}
       - {start: 0x9BE2D0, type: asmtu, name: app/facility/fclPublic}
-      - {start: 0x9CF650, type: asmtu, name: app/facility/fclScript}
+      - {start: 0x9CF650, type: asmtu, name: app/facility/fclScript, lang: cpp}
       - {start: 0x9D0370, type: asmtu, name: app/facility/fclShop}
-      - {start: 0x9D18B0, type: asmtu, name: app/facility/fclShopBase}
+      - {start: 0x9D18B0, type: asmtu, name: app/facility/fclShopBase, lang: cpp}
       - {start: 0x9DF0C8, type: asmtu, name: app/facility/fclVintage}
       - {start: 0x9F01E0, type: asmtu, name: app/facility/fclWeapon}
-      - {start: 0xA27638, type: asmtu, name: app/test/fclName}
+      - {start: 0xA27638, type: asmtu, name: app/test/fclName, lang: cpp}
       - {start: 0xA3A0C0, type: asmtu, name: app/field/anim/fldAnimCtrl}
       - {start: 0xA3B580, type: asmtu, name: app/field/fldUnitAnimal}
       - {start: 0xA3D350, type: asmtu, name: app/field/fldCrowd}
@@ -683,7 +683,7 @@ segments:
       - {start: 0xA51890, type: asmtu, name: app/field/fldPCDEncount}
       - {start: 0xA51910, type: asmtu, name: app/field/fldEmy}
       - {start: 0xA51990, type: asmtu, name: app/resource/appResrc_3}
-      - {start: 0xA51D40, type: asmtu, name: app/field/debug/fldPadLog}
+      - {start: 0xA51D40, type: asmtu, name: app/field/debug/fldPadLog, lang: cpp}
       - {start: 0xA52020, type: asmtu, name: app/field/enemy/fldEnemyBase}
       - {start: 0xA57680, type: asmtu, name: app/field/fldEmy_2}
       - {start: 0xA576F0, type: asmtu, name: app/field/fldEnemyExt}
@@ -765,7 +765,7 @@ segments:
       - {start: 0xB68B10, type: asmtu, name: app/field/fldSky}
       - {start: 0xB690E0, type: asmtu, name: app/field/fldSound}
       - {start: 0xB69C30, type: asmtu, name: app/field/fldSupport}
-      - {start: 0xB6A3E0, type: asmtu, name: app/field/fldUnit}
+      - {start: 0xB6A3E0, type: asmtu, name: app/field/fldUnit, lang: cpp}
       - {start: 0xB73AC0, type: asmtu, name: app/field/fldSmoke}
       - {start: 0xB74550, type: asmtu, name: app/field/panel/fldDngFilterWeather}
       - {start: 0xB74C30, type: asmtu, name: app/field/fldScriptExt_2}
@@ -782,13 +782,13 @@ segments:
       - {start: 0xB903C0, type: asmtu, name: app/field/panel/fldDngFilter}
       - {start: 0xB934C0, type: asmtu, name: app/field/fldLocalEff}
       - {start: 0xB93BB0, type: asmtu, name: app/resource/appResrc_4}
-      - {start: 0xB94200, type: asmtu, name: app/field/fldVlt}
+      - {start: 0xB94200, type: asmtu, name: app/field/fldVlt, lang: cpp}
       - {start: 0xB948E0, type: asmtu, name: app/field/fldDungeon}
       - {start: 0xBA06BC, type: asmtu, name: app/field/fldLocalPanel_2}
-      - {start: 0xBA3FA0, type: asmtu, name: app/field/fldSelect_2}
+      - {start: 0xBA3FA0, type: asmtu, name: app/field/fldSelect_2, lang: cpp}
       - {start: 0xBA477C, type: asmtu, name: app/field/panel/fldPanelRender}
       - {start: 0xBA55D0, type: asmtu, name: app/field/fldLocalMenu}
-      - {start: 0xBA7E80, type: asmtu, name: app/field/panel/fldPanel}
+      - {start: 0xBA7E80, type: asmtu, name: app/field/panel/fldPanel, lang: cpp}
       - {start: 0xBB4B60, type: asmtu, name: app/field/fldScriptExt_4}
       - {start: 0xBB5D40, type: asmtu, name: app/field/panel/fldPanelAssist}
       - {start: 0xBB91C0, type: asmtu, name: app/field/panel/fldPanelCheck}
@@ -798,15 +798,15 @@ segments:
       - {start: 0xBBEA20, type: asmtu, name: app/field/fldExtra}
       - {start: 0xBBECD0, type: asmtu, name: app/field/panel/fldPanelAcce}
       - {start: 0xBC7170, type: asmtu, name: app/field/enemy/fldEnemyEncountPanel}
-      - {start: 0xBC8220, type: asmtu, name: app/shared/shdPersonaCamera}
+      - {start: 0xBC8220, type: asmtu, name: app/shared/shdPersonaCamera, lang: cpp}
       - {start: 0xBCCA60, type: asmtu, name: app/field/fldKeyhelp}
-      - {start: 0xBCDC60, type: asmtu, name: app/field/fldLmap}
+      - {start: 0xBCDC60, type: asmtu, name: app/field/fldLmap, lang: cpp}
       - {start: 0xBDD070, type: asmtu, name: app/field/panel/fldPanelLmap}
-      - {start: 0xBE8E20, type: asmtu, name: app/field/panel/fldPanelMap}
+      - {start: 0xBE8E20, type: asmtu, name: app/field/panel/fldPanelMap, lang: cpp}
       - {start: 0xBF1780, type: asmtu, name: app/field/panel/fldPanelWindow}
       - {start: 0xBF2C90, type: asmtu, name: app/field/panel/fldPanelRoadmapWindow}
       - {start: 0xBF3500, type: asmtu, name: app/field/panel/fldPanelMng}
-      - {start: 0xBF5370, type: asmtu, name: app/field/panel/fldPanelRoadmapMap}
+      - {start: 0xBF5370, type: asmtu, name: app/field/panel/fldPanelRoadmapMap, lang: cpp}
       - {start: 0xBFBBA0, type: asmtu, name: app/field/panel/fldPanelMap_2}
       - {start: 0xC1C910, type: asmtu, name: app/field/fldMission}
       - {start: 0xC1EC50, type: asmtu, name: app/data/datUnitFlutter}
@@ -817,11 +817,11 @@ segments:
       - {start: 0xC287C0, type: asmtu, name: app/field/fldLocalExt_3}
       - {start: 0xC29C60, type: asmtu, name: app/field/panel/fldPanelPlacePict}
       - {start: 0xC2B0C0, type: asmtu, name: app/field/panel/fldPanelRoadmap}
-      - {start: 0xC391E8, type: asmtu, name: app/field/panel/fldPanelSafetyRoom}
-      - {start: 0xC40B30, type: asmtu, name: app/field/panel/fldPanelSearchObj}
+      - {start: 0xC391E8, type: asmtu, name: app/field/panel/fldPanelSafetyRoom, lang: cpp}
+      - {start: 0xC40B30, type: asmtu, name: app/field/panel/fldPanelSearchObj, lang: cpp}
       - {start: 0xC49480, type: asmtu, name: app/field/panel/fldPanelEff}
       - {start: 0xC4DBA0, type: asmtu, name: app/field/panel/fldPanelTimer}
-      - {start: 0xC4EED0, type: asmtu, name: app/field/panel/fldPanelWire}
+      - {start: 0xC4EED0, type: asmtu, name: app/field/panel/fldPanelWire, lang: cpp}
       - {start: 0xC61E50, type: asmtu, name: app/field/fldUse}
       - {start: 0xC61FA0, type: asmtu, name: app/field/panel/fldSprite}
       - {start: 0xC62380, type: asmtu, name: app/field/panel/map/fldPanelMapPartsMng}
@@ -847,20 +847,20 @@ segments:
       - {start: 0xC920A0, type: asmtu, name: app/field/fldWipe_4}
       - {start: 0xC93760, type: asmtu, name: app/field/fldNoop}
       - {start: 0xC94EF0, type: asmtu, name: app/field/fldFade}
-      - {start: 0xC95610, type: asmtu, name: app/field/fldLight}
+      - {start: 0xC95610, type: asmtu, name: app/field/fldLight, lang: cpp}
       - {start: 0xC986E0, type: asmtu, name: app/field/fldScrMisc}
       - {start: 0xC9FC80, type: asmtu, name: app/field/fldLocalShop}
       - {start: 0xCA26D0, type: asmtu, name: app/field/fldCrowdHit}
-      - {start: 0xCA3EA0, type: asmtu, name: app/field/fldMy}
-      - {start: 0xCA49BC, type: asmtu, name: app/field/fldScr}
+      - {start: 0xCA3EA0, type: asmtu, name: app/field/fldMy, lang: cpp}
+      - {start: 0xCA49BC, type: asmtu, name: app/field/fldScr, lang: cpp}
       - {start: 0xCAC1F0, type: asmtu, name: app/resource/appResrc_5}
       - {start: 0xCAC2E0, type: asmtu, name: app/field/sound/fldSHT}
-      - {start: 0xCACC80, type: asmtu, name: app/field/fldSave}
+      - {start: 0xCACC80, type: asmtu, name: app/field/fldSave, lang: cpp}
       - {start: 0xCB3760, type: asmtu, name: app/camp/campNet}
-      - {start: 0xCB52D0, type: asmtu, name: app/camp/cmpFree}
-      - {start: 0xCB5C10, type: asmtu, name: app/camp/cmpLogo}
-      - {start: 0xCB7DF0, type: asmtu, name: app/system/fldStaff}
-      - {start: 0xCB8B40, type: asmtu, name: app/field/fldNotify}
+      - {start: 0xCB52D0, type: asmtu, name: app/camp/cmpFree, lang: cpp}
+      - {start: 0xCB5C10, type: asmtu, name: app/camp/cmpLogo, lang: cpp}
+      - {start: 0xCB7DF0, type: asmtu, name: app/system/fldStaff, lang: cpp}
+      - {start: 0xCB8B40, type: asmtu, name: app/field/fldNotify, lang: cpp}
       - {start: 0xCBB960, type: asmtu, name: app/system/itfStaff}
       - {start: 0xCBF800, type: asmtu, name: app/camp/fldStaff}
       - {start: 0xCC0B70, type: asmtu, name: app/camp/cmpPress}
@@ -877,14 +877,14 @@ segments:
       - {start: 0xCD3F10, type: asmtu, name: target/core/src/kernel/gfdMem_2}
       - {start: 0xCD45D0, type: asmtu, name: app/graphics/polygon/polygon}
       - {start: 0xCD4EC0, type: asmtu, name: app/graphics/sprite/sprFile}
-      - {start: 0xCD57F0, type: asmtu, name: app/graphics/sprite/sprMain}
+      - {start: 0xCD57F0, type: asmtu, name: app/graphics/sprite/sprMain, lang: cpp}
       - {start: 0xCDAFE0, type: asmtu, name: app/graphics/swordtrack/swordtrack}
       - {start: 0xCDCAB0, type: asmtu, name: app/graphics/swordtrack/swordtrackMain}
       - {start: 0xCDD3C0, type: asmtu, name: app/pad/padManager}
       - {start: 0xCDD6D0, type: asmtu, name: app/script/scrScriptProcessAxis}
-      - {start: 0xCDD940, type: asmtu, name: app/kernel/appInput}
+      - {start: 0xCDD940, type: asmtu, name: app/kernel/appInput, lang: cpp}
       - {start: 0xCDEAD0, type: asmtu, name: app/field/panel/fldPanelStamp}
-      - {start: 0xCE15AC, type: asmtu, name: app/system/itfButton}
+      - {start: 0xCE15AC, type: asmtu, name: app/system/itfButton, lang: cpp}
       - {start: 0xCE1A30, type: asmtu, name: app/event/fldHeap}
       - {start: 0xCE3A40, type: asmtu, name: app/kernel/application}
       - {start: 0xCE4440, type: asmtu, name: app/system/shared/shdBitExt}
@@ -892,22 +892,22 @@ segments:
       - {start: 0xCE4670, type: asmtu, name: app/kernel/initRead}
       - {start: 0xCE4900, type: asmtu, name: app/kernel/appArg}
       - {start: 0xCE55E0, type: asmtu, name: app/kernel/sequence}
-      - {start: 0xCE59D0, type: asmtu, name: app/kernel/itfLicense}
+      - {start: 0xCE59D0, type: asmtu, name: app/kernel/itfLicense, lang: cpp}
       - {start: 0xCE7660, type: asmtu, name: app/lips/lpsLipsManager}
       - {start: 0xCE8190, type: asmtu, name: app/lips/fldEntry}
-      - {start: 0xCE9F50, type: asmtu, name: app/community/fclBilliards}
+      - {start: 0xCE9F50, type: asmtu, name: app/community/fclBilliards, lang: cpp}
       - {start: 0xCEF370, type: asmtu, name: app/graphics/sprCross}
       - {start: 0xCF5CC0, type: asmtu, name: app/field/panel/fldCross}
       - {start: 0xCF83C0, type: asmtu, name: app/field/fldScriptCross}
       - {start: 0xCFA2F0, type: asmtu, name: app/community/cmmDaice}
-      - {start: 0xCFAF00, type: asmtu, name: app/facility/fclDarts}
-      - {start: 0xCFD79C, type: asmtu, name: app/facility/royalDarts}
+      - {start: 0xCFAF00, type: asmtu, name: app/facility/fclDarts, lang: cpp}
+      - {start: 0xCFD79C, type: asmtu, name: app/facility/royalDarts, lang: cpp}
       - {start: 0xD1D1F0, type: asmtu, name: app/system/itfMenu}
       - {start: 0xD24230, type: asmtu, name: app/system/itfBustup}
-      - {start: 0xD2AC10, type: asmtu, name: app/system/itfMenu_2}
+      - {start: 0xD2AC10, type: asmtu, name: app/system/itfMenu_2, lang: cpp}
       - {start: 0xD56CE0, type: asmtu, name: app/community/cmmGolf}
       - {start: 0xD57920, type: asmtu, name: app/community/cmmMemory}
-      - {start: 0xD5F7D0, type: asmtu, name: app/field/fldFishing}
+      - {start: 0xD5F7D0, type: asmtu, name: app/field/fldFishing, lang: cpp}
       - {start: 0xD6AA70, type: asmtu, name: target/core/src/graphics/gfdSceneFishing}
       - {start: 0xD6EA50, type: asmtu, name: target/core/src/fldFishing}
       - {start: 0xD71550, type: asmtu, name: app/community/cmmRapid}
@@ -915,26 +915,26 @@ segments:
       - {start: 0xD72B00, type: asmtu, name: app/mission/msnExecute}
       - {start: 0xD72EA0, type: asmtu, name: app/mission/msnManager}
       - {start: 0xD73260, type: asmtu, name: app/mission/msnScript}
-      - {start: 0xD73350, type: asmtu, name: app/mission/msnStart}
-      - {start: 0xD73810, type: asmtu, name: app/mission/msnWindow}
-      - {start: 0xD7A390, type: asmtu, name: app/facility/fldAward}
-      - {start: 0xD83370, type: asmtu, name: app/camp/cmpDrawPanel}
+      - {start: 0xD73350, type: asmtu, name: app/mission/msnStart, lang: cpp}
+      - {start: 0xD73810, type: asmtu, name: app/mission/msnWindow, lang: cpp}
+      - {start: 0xD7A390, type: asmtu, name: app/facility/fldAward, lang: cpp}
+      - {start: 0xD83370, type: asmtu, name: app/camp/cmpDrawPanel, lang: cpp}
       - {start: 0xD86410, type: asmtu, name: app/test/khFontTest}
       - {start: 0xD86C70, type: asmtu, name: app/unknown/sysEndian}
       - {start: 0xD86F50, type: asmtu, name: app/unknown/fldEndian}
-      - {start: 0xD87130, type: asmtu, name: app/field/fldGallery}
-      - {start: 0xDB3CA0, type: asmtu, name: app/test/horinouchi/khFontTest}
-      - {start: 0xDD2120, type: asmtu, name: app/field/fldMypalace}
-      - {start: 0xDDE890, type: asmtu, name: app/field/fldVideo}
-      - {start: 0xDE78D0, type: asmtu, name: app/kernel/appCue}
-      - {start: 0xDE9E20, type: asmtu, name: target/core/src/gfdAudience}
+      - {start: 0xD87130, type: asmtu, name: app/field/fldGallery, lang: cpp}
+      - {start: 0xDB3CA0, type: asmtu, name: app/test/horinouchi/khFontTest, lang: cpp}
+      - {start: 0xDD2120, type: asmtu, name: app/field/fldMypalace, lang: cpp}
+      - {start: 0xDDE890, type: asmtu, name: app/field/fldVideo, lang: cpp}
+      - {start: 0xDE78D0, type: asmtu, name: app/kernel/appCue, lang: cpp}
+      - {start: 0xDE9E20, type: asmtu, name: target/core/src/gfdAudience, lang: cpp}
       - {start: 0xDEAFF0, type: asmtu, name: target/core/src/tools/effect/epl/gfdEditorEPL}
       - {start: 0xDEB4B0, type: asmtu, name: target/core/src/btlDungeon}
       - {start: 0xDEC1B0, type: asmtu, name: app/camp/cmpConfigFont}
       - {start: 0xDEC390, type: asmtu, name: app/test/tohyama/sns/tstNewsPaper}
       - {start: 0xDEC760, type: asmtu, name: app/test/khFontTest_2}
-      - {start: 0xDECDE0, type: asmtu, name: app/test/fldNetwork}
-      - {start: 0xDEE740, type: asmtu, name: app/pad/padStub}
+      - {start: 0xDECDE0, type: asmtu, name: app/test/fldNetwork, lang: cpp}
+      - {start: 0xDEE740, type: asmtu, name: app/pad/padStub, lang: cpp}
       - {start: 0xDEEB30, type: asmtu, name: app/pad/padManagerExt}
       - {start: 0xDEEB70, type: asmtu, name: app/pad/padRumble}
       - {start: 0xDEF3C0, type: asmtu, name: app/resource/resrcApp}
@@ -1010,10 +1010,10 @@ segments:
       - {start: 0xEC4560, type: asmtu, name: app/system/font/frFontIcon}
       - {start: 0xEC5100, type: asmtu, name: app/system/font/frFont_2}
       - {start: 0xEC77E0, type: asmtu, name: app/system/itfSpeaker}
-      - {start: 0xEC7CF0, type: asmtu, name: app/system/font/itfBacklog}
-      - {start: 0xED0D2C, type: asmtu, name: app/system/font/itfChat}
+      - {start: 0xEC7CF0, type: asmtu, name: app/system/font/itfBacklog, lang: cpp}
+      - {start: 0xED0D2C, type: asmtu, name: app/system/font/itfChat, lang: cpp}
       - {start: 0xED6A30, type: asmtu, name: app/system/font/itfBacklogExt}
-      - {start: 0xED7BB0, type: asmtu, name: app/system/font/itfMesManager}
+      - {start: 0xED7BB0, type: asmtu, name: app/system/font/itfMesManager, lang: cpp}
       - {start: 0xEE7C10, type: asmtu, name: app/system/font/itfMisc}
       - {start: 0xEE7CC0, type: asmtu, name: app/system/font/itfMsgProcedure}
       - {start: 0xEE8570, type: asmtu, name: app/system/font/itfMesManagerFrame}
@@ -1025,7 +1025,7 @@ segments:
       - {start: 0xEF9110, type: asmtu, name: app/system/font/itfMsgProcWindow_MOB}
       - {start: 0xEFA030, type: asmtu, name: app/system/font/itfMsg_2}
       - {start: 0xEFB3C0, type: asmtu, name: app/system/font/itfMsgProcWindow_SIMPLE}
-      - {start: 0xEFFAC0, type: asmtu, name: app/system/itfPanel}
+      - {start: 0xEFFAC0, type: asmtu, name: app/system/itfPanel, lang: cpp}
       - {start: 0xF00E60, type: asmtu, name: app/system/font/itfMsg_3}
       - {start: 0xF046C0, type: asmtu, name: app/system/itfPanel_2}
       - {start: 0xF059A0, type: asmtu, name: app/system/font/itfMsgProcedure_P5}
@@ -1047,22 +1047,22 @@ segments:
       - {start: 0xF15020, type: asmtu, name: app/system/shared/shdPrimitive}
       - {start: 0xF16040, type: asmtu, name: app/system/system_core}
       - {start: 0xF16C30, type: asmtu, name: app/facility/fclScriptExt_6}
-      - {start: 0xF16DE0, type: asmtu, name: app/test/kosaka/kosakaScrCommand}
+      - {start: 0xF16DE0, type: asmtu, name: app/test/kosaka/kosakaScrCommand, lang: cpp}
       - {start: 0xF19AA0, type: asmtu, name: app/test/tohyama/panel/scnStartPnl}
       - {start: 0xF1B1A0, type: asmtu, name: app/field/fldMapSwap}
-      - {start: 0xF1BA60, type: asmtu, name: app/utility/itfButton}
-      - {start: 0xF1D210, type: asmtu, name: target/ps3/src/gameKeyboard}
-      - {start: 0xF1FC54, type: asmtu, name: app/graphics/gameTaskOwner}
+      - {start: 0xF1BA60, type: asmtu, name: app/utility/itfButton, lang: cpp}
+      - {start: 0xF1D210, type: asmtu, name: target/ps3/src/gameKeyboard, lang: cpp}
+      - {start: 0xF1FC54, type: asmtu, name: app/graphics/gameTaskOwner, lang: cpp}
       - {start: 0xF21A94, type: asmtu, name: app/graphics/sprite/sprMainButton}
       - {start: 0xF22640, type: asmtu, name: app/kernel/gameHitCircle, lang: cpp}
       - {start: 0xF227B0, type: asmtu, name: app/unknown/fldSwitchBinding, lang: cpp}
       - {start: 0xF22820, type: asmtu, name: app/kernel/fldInput}
-      - {start: 0xF22A70, type: asmtu, name: app/camp/cmpRootItem}
-      - {start: 0xF22ED4, type: asmtu, name: app/unknown/fldSwitchBindingArea}
-      - {start: 0xF234D0, type: asmtu, name: app/kernel/fldInput_2}
+      - {start: 0xF22A70, type: asmtu, name: app/camp/cmpRootItem, lang: cpp}
+      - {start: 0xF22ED4, type: asmtu, name: app/unknown/fldSwitchBindingArea, lang: cpp}
+      - {start: 0xF234D0, type: asmtu, name: app/kernel/fldInput_2, lang: cpp}
       - {start: 0xF286E0, type: asmtu, name: app/unknown/utlMember}
-      - {start: 0xF286FC, type: asmtu, name: app/unknown/utlSliderSnap}
-      - {start: 0xF296C0, type: asmtu, name: app/facility/utlMenuSliderSnap}
+      - {start: 0xF286FC, type: asmtu, name: app/unknown/utlSliderSnap, lang: cpp}
+      - {start: 0xF296C0, type: asmtu, name: app/facility/utlMenuSliderSnap, lang: cpp}
       - {start: 0xF2A780, type: asmtu, name: app/field/utlKey}
       - {start: 0xF2B410, type: asmtu, name: app/field/fldMission_3}
       - {start: 0xF2C820, type: asmtu, name: app/battle/tools/cutsceneEditor/core/btlToolCutsceneEditorUtility, lang: cpp}
@@ -1076,11 +1076,11 @@ segments:
       - {start: 0xF31950, type: asmtu, name: app/utility/utlScreen}
       - {start: 0xF33540, type: asmtu, name: app/utility/utlFont}
       - {start: 0xF33680, type: asmtu, name: app/utility/utlSpr}
-      - {start: 0xF34830, type: asmtu, name: app/utility/utlTableInfo}
+      - {start: 0xF34830, type: asmtu, name: app/utility/utlTableInfo, lang: cpp}
       - {start: 0xF3525C, type: asmtu, name: app/utility/MutexFreelistHeap, lang: cpp}
       - {start: 0xF359A0, type: asmtu, name: app/utility/MutexTlsfHeap, lang: cpp}
       - {start: 0xF35E04, type: asmtu, name: app/utility/HeapAllocator, lang: cpp}
-      - {start: 0xF35F24, type: asmtu, name: app/utility/utlFrame}
+      - {start: 0xF35F24, type: asmtu, name: app/utility/utlFrame, lang: cpp}
       - {start: 0xF361D4, type: asmtu, name: app/utility/utlCallback}
       - {start: 0xF36D5C, type: asmtu, name: lib/bullet/BulletCollision/BroadphaseCollision/btDbvtBroadphase, lang: cpp}
       - {start: 0xF38BD0, type: asmtu, name: lib/btDbvtTreeCollider, lang: cpp}
@@ -1122,7 +1122,7 @@ segments:
       - {start: 0xF4AA5C, type: asmtu, name: lib/bullet/BulletCollision/CollisionShapes/btBvhTriangleMeshShape, lang: cpp}
       - {start: 0xF4B038, type: asmtu, name: lib/bullet/BulletCollision/CollisionShapes/btConcaveShape, lang: cpp}
       - {start: 0xF4B374, type: asmtu, name: lib/btNodeOverlapCallback, lang: cpp}
-      - {start: 0xF4B99C, type: asmtu, name: lib/bullet/bulletBvh}
+      - {start: 0xF4B99C, type: asmtu, name: lib/bullet/bulletBvh, lang: cpp}
       - {start: 0xF4BE38, type: asmtu, name: lib/bullet/BulletCollision/BroadphaseCollision/btQuantizedBvh, lang: cpp}
       - {start: 0xF4FADC, type: asmtu, name: lib/bullet/BulletCollision/CollisionShapes/btCapsuleShape, lang: cpp}
       - {start: 0xF50454, type: asmtu, name: lib/bullet/BulletCollision/CollisionShapes/btCompoundShape, lang: cpp}
@@ -1262,14 +1262,14 @@ segments:
       - {start: 0xFC6140, type: asmtu, name: target/ps3/src/gfdRsdx}
       - {start: 0xFC62E0, type: asmtu, name: target/ps3/src/device/gfdDeviceMemory}
       - {start: 0xFC6330, type: asmtu, name: target/ps3/src/nxHid}
-      - {start: 0xFC7ED0, type: asmtu, name: target/ps3/src/device/gfdDev_3}
-      - {start: 0xFC80F4, type: asmtu, name: target/ps3/src/gfdSix}
-      - {start: 0xFC865C, type: asmtu, name: target/ps3/src/gfdVibration}
+      - {start: 0xFC7ED0, type: asmtu, name: target/ps3/src/device/gfdDev_3, lang: cpp}
+      - {start: 0xFC80F4, type: asmtu, name: target/ps3/src/gfdSix, lang: cpp}
+      - {start: 0xFC865C, type: asmtu, name: target/ps3/src/gfdVibration, lang: cpp}
       - {start: 0xFC89F0, type: asmtu, name: target/ps3/src/device/gfdDevicePostEffect}
       - {start: 0xFCE820, type: asmtu, name: target/ps3/src/device/gfdDev_4}
       - {start: 0xFD05A0, type: asmtu, name: target/ps3/src/device/gfdDevice}
-      - {start: 0xFD0950, type: asmtu, name: target/ps3/src/device/gfdDeviceRender}
-      - {start: 0xFDDC20, type: asmtu, name: target/ps3/src/device/gfdDev_5}
+      - {start: 0xFD0950, type: asmtu, name: target/ps3/src/device/gfdDeviceRender, lang: cpp}
+      - {start: 0xFDDC20, type: asmtu, name: target/ps3/src/device/gfdDev_5, lang: cpp}
       - {start: 0xFDDD44, type: asmtu, name: target/core/src/graphics/gfdRenderDevice, lang: cpp}
       - {start: 0xFDF9C8, type: asmtu, name: target/core/src/utility/image/gfdGTF}
       - {start: 0xFE0F40, type: asmtu, name: target/ps3/src/device/gfdDevice_2}
@@ -1283,8 +1283,8 @@ segments:
       - {start: 0xFE6EE0, type: asmtu, name: target/core/src/kernel/gfdMem_3}
       - {start: 0xFE7050, type: asmtu, name: target/ps3/src/device/gfdDev_7}
       - {start: 0xFE72D0, type: asmtu, name: target/ps3/src/gfdPS3}
-      - {start: 0xFE7A20, type: asmtu, name: target/ps3/src/graphics/gfdGpuBuffer}
-      - {start: 0xFE7FF0, type: asmtu, name: target/ps3/src/device/gfdDev_8}
+      - {start: 0xFE7A20, type: asmtu, name: target/ps3/src/graphics/gfdGpuBuffer, lang: cpp}
+      - {start: 0xFE7FF0, type: asmtu, name: target/ps3/src/device/gfdDev_8, lang: cpp}
       - {start: 0xFEAE20, type: asmtu, name: target/ps3/src/gfdVertex}
       - {start: 0xFEBA50, type: asmtu, name: target/ps3/src/gfdTh}
       - {start: 0xFEF2D0, type: asmtu, name: target/core/src/graphics/effect/epl/gfdEPLPolygonBoardRender}
@@ -1378,7 +1378,7 @@ segments:
       - {start: 0x106E12C, type: asmtu, name: app/device/nx/net/netSession}
       - {start: 0x106E31C, type: asmtu, name: app/device/nx/net/appNetStart, lang: cpp}
       - {start: 0x106ED94, type: asmtu, name: app/device/nx/net/netData, lang: cpp}
-      - {start: 0x1071480, type: asmtu, name: app/device/nx/savedata/appRecordTable}
+      - {start: 0x1071480, type: asmtu, name: app/device/nx/savedata/appRecordTable, lang: cpp}
       - {start: 0x10724B0, type: asmtu, name: app/device/nx/savedata/appSaveBlockSub, lang: cpp}
       - {start: 0x10728D8, type: asmtu, name: app/device/nx/savedata/appItemBag, lang: cpp}
       - {start: 0x1072B5C, type: asmtu, name: app/device/nx/savedata/appItemBagPad, lang: cpp}
@@ -1418,7 +1418,7 @@ segments:
       - {start: 0x1075F14, type: asmtu, name: app/device/nx/savedata/appSaveCallParam, lang: cpp}
       - {start: 0x1076144, type: asmtu, name: app/device/nx/savedata/appSaveVisitState, lang: cpp}
       - {start: 0x1076258, type: asmtu, name: app/device/nx/savedata/appSaveBattle, lang: cpp}
-      - {start: 0x10764D0, type: asmtu, name: app/device/nx/savedata/appSave}
+      - {start: 0x10764D0, type: asmtu, name: app/device/nx/savedata/appSave, lang: cpp}
       - {start: 0x107950C, type: asmtu, name: app/device/nx/savedata/appSaveBlockMain, lang: cpp}
       - {start: 0x1079E4C, type: asmtu, name: app/device/nx/savedata/appSaveItemBag, lang: cpp}
       - {start: 0x1079F64, type: asmtu, name: app/device/nx/savedata/appSaveItemBagPad, lang: cpp}
@@ -1581,7 +1581,7 @@ segments:
       - {start: 0x1087CF4, type: asmtu, name: app/device/nx/savedata/appDevicePacket, lang: cpp}
       - {start: 0x1088FE0, type: asmtu, name: app/device/nx/savedata/appDeviceHandle, lang: cpp}
       - {start: 0x1089070, type: asmtu, name: app/device/nx/savedata/appDeviceTicket, lang: cpp}
-      - {start: 0x1089110, type: asmtu, name: app/device/nx/savedata/appSave_2}
+      - {start: 0x1089110, type: asmtu, name: app/device/nx/savedata/appSave_2, lang: cpp}
       - {start: 0x108AB9C, type: asmtu, name: app/device/nx/savedata/appDeviceSub, lang: cpp}
       - {start: 0x108AFBC, type: asmtu, name: app/device/nx/savedata/appDeviceAlt, lang: cpp}
       - {start: 0x108B474, type: asmtu, name: app/device/nx/savedata/appDeviceEnumKind7, lang: cpp}
@@ -1656,11 +1656,11 @@ segments:
       - {start: 0x1093B6C, type: asmtu, name: app/device/nx/savedata/appSerial, lang: cpp}
       - {start: 0x109491C, type: asmtu, name: app/device/nx/savedata/appDeviceRecordWork, lang: cpp}
       - {start: 0x1094CF0, type: asmtu, name: app/device/nx/savedata/appDeviceBackup, lang: cpp}
-      - {start: 0x1094FE0, type: asmtu, name: app/device/nx/savedata/appSave_3}
+      - {start: 0x1094FE0, type: asmtu, name: app/device/nx/savedata/appSave_3, lang: cpp}
       - {start: 0x109A970, type: asmtu, name: app/device/storage/ps3/saveDataIO2}
-      - {start: 0x109B9BC, type: asmtu, name: app/device/nx/appSave}
-      - {start: 0x109E9DC, type: asmtu, name: app/system/gameRainTextureSaveLoad}
-      - {start: 0x109F53C, type: asmtu, name: app/unknown/fldMenu}
+      - {start: 0x109B9BC, type: asmtu, name: app/device/nx/appSave, lang: cpp}
+      - {start: 0x109E9DC, type: asmtu, name: app/system/gameRainTextureSaveLoad, lang: cpp}
+      - {start: 0x109F53C, type: asmtu, name: app/unknown/fldMenu, lang: cpp}
       - {start: 0x109FE24, type: asmtu, name: app/field/fldEnemyExt_2}
       - {start: 0x10A0094, type: asmtu, name: app/unknown/appSave}
       - {start: 0x10A059C, type: asmtu, name: app/unknown/gfdRsdx}
@@ -1834,11 +1834,11 @@ segments:
       - {start: 0x110DA3C, type: asmtu, name: lib/nex/ComponentState, lang: cpp}
       - {start: 0x110E57C, type: asmtu, name: lib/nex/SocketTransport/TransportJob, lang: cpp}
       - {start: 0x110ECE4, type: asmtu, name: lib/nex/DummyPacketEncDec, lang: cpp}
-      - {start: 0x1112650, type: asmtu, name: lib/wslay/wslay_event}
+      - {start: 0x1112650, type: asmtu, name: lib/wslay/wslay_event, lang: cpp}
       - {start: 0x1113AD0, type: asmtu, name: lib/wslay/wslay_frame}
       - {start: 0x1114400, type: asmtu, name: lib/wslay/wslay_net}
       - {start: 0x1114430, type: asmtu, name: lib/nex/wslay}
-      - {start: 0x11144A0, type: asmtu, name: lib/wslay/wslay_queue}
+      - {start: 0x11144A0, type: asmtu, name: lib/wslay/wslay_queue, lang: cpp}
       - {start: 0x11147C8, type: asmtu, name: lib/nex/_Type_string, lang: cpp}
       - {start: 0x1114A90, type: asmtu, name: lib/nex/_Type_variant, lang: cpp}
       - {start: 0x1114DEC, type: asmtu, name: lib/nex/_Type_stationurl, lang: cpp}
@@ -2301,9 +2301,9 @@ segments:
       - {start: 0x125AF30, type: asmtu, name: lib/cri/criMana}
       - {start: 0x125BA6C, type: asmtu, name: lib/cri/CriManaSound, lang: cpp}
       - {start: 0x125BBA4, type: asmtu, name: lib/cri/CriManaSoundAtomEx, lang: cpp}
-      - {start: 0x125CEA4, type: asmtu, name: lib/cri/criManaSoundAtomEx}
+      - {start: 0x125CEA4, type: asmtu, name: lib/cri/criManaSoundAtomEx, lang: cpp}
       - {start: 0x125CF30, type: asmtu, name: lib/cri/CriManaSoundAtomVoice, lang: cpp}
-      - {start: 0x125E3A8, type: asmtu, name: lib/cri/criManaTimer}
+      - {start: 0x125E3A8, type: asmtu, name: lib/cri/criManaTimer, lang: cpp}
       - {start: 0x125EA60, type: asmtu, name: lib/cri/criMana_2}
       - {start: 0x125EAD0, type: asmtu, name: lib/cri/criManaStreamerLibrary}
       - {start: 0x125EBA0, type: asmtu, name: lib/cri/criManaStreamer}
@@ -2311,7 +2311,7 @@ segments:
       - {start: 0x125F970, type: asmtu, name: lib/cri/criManaPlayer}
       - {start: 0x1262524, type: asmtu, name: lib/cri/CriManaSystemTimer, lang: cpp}
       - {start: 0x1262A78, type: asmtu, name: lib/cri/criManaTimer_2}
-      - {start: 0x1262AD0, type: asmtu, name: lib/cri/criMana_3}
+      - {start: 0x1262AD0, type: asmtu, name: lib/cri/criMana_3, lang: cpp}
       - {start: 0x1263120, type: asmtu, name: lib/cri/CriMv, lang: cpp}
       - {start: 0x1263234, type: asmtu, name: lib/cri/CriMvEasyPlayer, lang: cpp}
       - {start: 0x1268C38, type: asmtu, name: lib/cri/CriMvEasyFileReaderMem, lang: cpp}
@@ -2322,7 +2322,7 @@ segments:
       - {start: 0x126B820, type: asmtu, name: lib/cri/criMvPly}
       - {start: 0x12736C0, type: asmtu, name: lib/cri/criAlphaDec}
       - {start: 0x1273AE0, type: asmtu, name: lib/cri/criVdec}
-      - {start: 0x1273F80, type: asmtu, name: lib/cri/criVmpv}
+      - {start: 0x1273F80, type: asmtu, name: lib/cri/criVmpv, lang: cpp}
       - {start: 0x127A424, type: asmtu, name: lib/cri/MPVVLC}
       - {start: 0x127A910, type: asmtu, name: lib/cri/MPVCDEC}
       - {start: 0x127C370, type: asmtu, name: lib/cri/MPVCMC}
@@ -2463,8 +2463,8 @@ segments:
       - {start: 0x12F05E0, type: asmtu, name: lib/cri/CriCrw/cri_crw}
       - {start: 0x12F07A0, type: asmtu, name: lib/cri/CriCs/srcps3ppu/cri_cs_ps3ppu}
       - {start: 0x12F0820, type: asmtu, name: lib/cri/CriError/cri_error}
-      - {start: 0x12F1070, type: asmtu, name: lib/cri/CriBaseVersion/cri_base_version}
-      - {start: 0x12F10F0, type: asmtu, name: lib/cri/CriHeap/cri_heap}
+      - {start: 0x12F1070, type: asmtu, name: lib/cri/CriBaseVersion/cri_base_version, lang: cpp}
+      - {start: 0x12F10F0, type: asmtu, name: lib/cri/CriHeap/cri_heap, lang: cpp}
       - {start: 0x12F1C70, type: asmtu, name: lib/cri/CriHnManager/cri_hn_list}
       - {start: 0x12F1E70, type: asmtu, name: lib/cri/criHnList2}
       - {start: 0x12F20D0, type: asmtu, name: lib/cri/CriMath/cri_math}
@@ -2486,7 +2486,7 @@ segments:
       - {start: 0x12F5E70, type: asmtu, name: lib/cri/CriThread/cri_svm}
       - {start: 0x12F6620, type: asmtu, name: lib/cri/CriThread/cri_thread}
       - {start: 0x12F6640, type: asmtu, name: lib/cri/CriThread/srcps3ppu/cri_atomic_ps3ppu}
-      - {start: 0x12F6730, type: asmtu, name: lib/cri/CriThread/srcps3ppu/cri_cond_ps3ppu}
+      - {start: 0x12F6730, type: asmtu, name: lib/cri/CriThread/srcps3ppu/cri_cond_ps3ppu, lang: cpp}
       - {start: 0x12F6AB0, type: asmtu, name: lib/cri/CriThread/srcps3ppu/cri_thread_ps3ppu}
       - {start: 0x12F6BE0, type: asmtu, name: lib/cri/CriTimer/srcps3ppu/cri_timer_ps3ppu}
       - {start: 0x12F6C70, type: asmtu, name: lib/cri/CriTimer/srcps3ppu/cri_tsc_ps3ppu}
@@ -2528,7 +2528,7 @@ segments:
       - {start: 0x130DA60, type: asmtu, name: lib/cri/CriFsMain/crifs_stm_io}
       - {start: 0x130E0A0, type: asmtu, name: lib/cri/CriFsMain/srcps3ppu/crifs_io_ps3ppu}
       - {start: 0x130E550, type: asmtu, name: lib/cri/CriFsMain/crifs_stdio}
-      - {start: 0x130E5D0, type: asmtu, name: lib/cri/CriFsMain/crifs_stdio_init}
+      - {start: 0x130E5D0, type: asmtu, name: lib/cri/CriFsMain/crifs_stdio_init, lang: cpp}
       - {start: 0x130EB20, type: asmtu, name: lib/nn/gfx/ShaderInfo, lang: cpp}
       - {start: 0x130EB70, type: asmtu, name: lib/nn/gfx/CopyInfo, lang: cpp}
       - {start: 0x130F0C8, type: asmtu, name: lib/nn/gfx/detail/BufferImpl, lang: cpp}

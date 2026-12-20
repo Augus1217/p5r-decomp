@@ -827,7 +827,6 @@ typedef struct fldUiHandler_tag
 SIZE_ASSERT(fldUiHandler, 8);
 OFFSET_ASSERT(fldUiHandler, pEntry, 0);
 
-#ifdef __cplusplus
 /// Size 0xA0.
 class fldUiObject
 {
@@ -855,11 +854,8 @@ OFFSET_ASSERT(fldUiObject, m_pRefA, 128);
 OFFSET_ASSERT(fldUiObject, m_pRefB, 136);
 OFFSET_ASSERT(fldUiObject, m_pRefC, 144);
 OFFSET_ASSERT(fldUiObject, m_pRefD, 152);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void fldPanelInitSelectButton(void);
 gfdTask *fldPanelCreate(gfdTask *parent);
 s64 fldPanelUpdate(gfdTask *id, f32 deltaTime);
@@ -953,7 +949,7 @@ s64 fldPanelCoinClear(gfdTask *a1);
 void fldPanelDrawLockOn(s64 a0, fldPanelLockOnWork *a1);
 void fldPanelRenderCallbackHigh(void *pData, fldPanelRenderParam *a1);
 s64 fldPanelRenderOverlay(s64 a0, fldPanelOverlay *a1);
-s64 fldPanelRenderStateDefault(void);
+void fldPanelRenderStateDefault(void);
 void fldPanelIconInitAngles(fldPanelIcon *a0);
 long double fldPanelQuickRoadmapSpriteUpdate(fldPanelQuickRoadmapWork *a0, s32 a1, f32 a2, f32 a3, long double a4, f32 a5);
 s64 fldPanelCanDrawPlain(fldPanelContext *a1);
@@ -962,11 +958,7 @@ s64 fldRiskMeterDrawGauge(fldRiskMeterGauge *a0, f32 *a1, char a2, char a3, f32 
 void fldRiskMeterDrawArc(char side, f32 *state, f32 level, f32 x, f32 y, f32 angle);
 void fldRiskMeterDrawStrip(fldRiskMeterPoint *points, u32 count, u16 *shape, u32 shapeCount, f32 x, f32 y, f32 scaleX, f32 scaleY, f32 angle);
 u32 *fldPanelReleaseRefs(u32 **a1);
-#ifdef __cplusplus
 u32 *fldUiObjDelete(fldUiObject *a0);
-#else
-u32 *fldUiObjDelete(void *a0);
-#endif
 s64 fldPanelAssistClear(fldPanelAssist *pAssist);
 void fldPanelAssistSetState(u32 *a0, u32 a1);
 u32 *fldPanelAssistBindButtons(fldPanelAssist *a0);
@@ -988,6 +980,4 @@ extern void *fldOkButtonEntry HIDDEN;
 extern void *fldCancelButtonEntry HIDDEN;
 extern void *fldOkNameEntry HIDDEN;
 extern void *fldCancelNameEntry HIDDEN;
-#ifdef __cplusplus
 }
-#endif

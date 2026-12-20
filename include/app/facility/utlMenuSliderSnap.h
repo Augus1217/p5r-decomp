@@ -161,7 +161,6 @@ OFFSET_ASSERT(fldSelectCursorObject, snapDelay, 124);
 OFFSET_ASSERT(fldSelectCursorObject, unk80, 128);
 OFFSET_ASSERT(fldSelectCursorObject, userData, 136);
 
-#ifdef __cplusplus
 /// Size 0x90.
 class utlMenuSliderSnap
 {
@@ -217,7 +216,6 @@ OFFSET_ASSERT(utlMenuSliderSnap, m_PosY, 124);
 OFFSET_ASSERT(utlMenuSliderSnap, m_OffsetX, 128);
 OFFSET_ASSERT(utlMenuSliderSnap, m_OffsetY, 132);
 OFFSET_ASSERT(utlMenuSliderSnap, m_unk88, 136);
-#endif
 
 /// Size 0x20.
 typedef struct utlScrollBarInfoName_tag
@@ -354,9 +352,7 @@ OFFSET_ASSERT(utlScrollBarValue, origin, 116);
 OFFSET_ASSERT(utlScrollBarValue, rangeMax, 120);
 OFFSET_ASSERT(utlScrollBarValue, speed, 124);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 utlScrollBarSetupFromInfo(fldSelectCursorObject *a0, utlScrollBarInfo *a1);
 s64 fclSelectCursorSetRange(fldSelectCursorObject *a0, f32 a1, f32 a2, f32 a3);
 f32 *utlScrollBarRebuildPoints(fldSelectCursorObject *a0);
@@ -365,6 +361,4 @@ f32 fldScrollBarGetValue(fldScrollBarWidget *a0);
 s64 fldScrollBarReleaseInputs(fldScrollBarWidget *a0);
 s64 cmpScrollBarHandlesRelease(fldScrollBarWidget *a0);
 f32 *utlScrollBarSetPosition(utlScrollBarPos *a0, f32 *a1);
-#ifdef __cplusplus
 }
-#endif

@@ -53,7 +53,6 @@ OFFSET_ASSERT(appSaveAppRecord, clearFlags, 52);
 OFFSET_ASSERT(appSaveAppRecord, score, 56);
 OFFSET_ASSERT(appSaveAppRecord, checksum, 60);
 
-#ifdef __cplusplus
 /// Size 0xF38.
 class appSaveBlockTableExtra_tag
 {
@@ -464,7 +463,6 @@ OFFSET_ASSERT(appSaveBlockTableExtra_t, unkf1c, 3868);
 OFFSET_ASSERT(appSaveBlockTableExtra_t, pCur, 3872);
 OFFSET_ASSERT(appSaveBlockTableExtra_t, pSaved, 3880);
 OFFSET_ASSERT(appSaveBlockTableExtra_t, flags, 3888);
-#endif
 
 /// Size 0xF10.
 typedef struct appSaveBlockTableMainCtor_tag
@@ -1350,9 +1348,7 @@ OFFSET_ASSERT(appSaveFldStampRecord, subH, 94);
 OFFSET_ASSERT(appSaveFldStampRecord, stampK, 96);
 OFFSET_ASSERT(appSaveFldStampRecord, unk64, 100);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 appSaveDataGetSizeByVersion(s64 a1);
 s32 appSaveDataCheckVersion(s64 a1, s64 a2, s64 a3);
 s64 appSaveDataConvert(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
@@ -1365,6 +1361,4 @@ extern s64(*appSaveBlockTableMainCompare)(void *, void *) HIDDEN;
 extern s64(*appSaveBlockTableSubCompare)(void *, void *) HIDDEN;
 extern s64(*appSaveBlockTableExtraCompare)(void *, void *) HIDDEN;
 extern s64(*appSaveBlockTableExtraSubCompare)(void *, void *) HIDDEN;
-#ifdef __cplusplus
 }
-#endif

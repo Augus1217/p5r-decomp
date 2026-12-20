@@ -27,9 +27,7 @@ OFFSET_ASSERT(gfdIdTriple, id, 0);
 OFFSET_ASSERT(gfdIdTriple, pDesc, 8);
 OFFSET_ASSERT(gfdIdTriple, pState, 16);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s32 gfdDevReturnZero2(void);
 s32 gfdDevReturnZero3(void);
 void gfdDevNop4(void);
@@ -40,6 +38,4 @@ s64 gfdDevReturnZero4(void);
 void gfdDevNop6(s64 a0);
 s64 gfdDevReturnZero5(void);
 s32 gfdDevReturnZero6(void);
-#ifdef __cplusplus
 }
-#endif

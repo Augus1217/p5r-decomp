@@ -43,7 +43,6 @@ OFFSET_ASSERT(fldLayout, unk0, 0);
 OFFSET_ASSERT(fldLayout, anchorX, 6032);
 OFFSET_ASSERT(fldLayout, anchorY, 6036);
 
-#ifdef __cplusplus
 /// Size 0x80.
 class fldObject
 {
@@ -81,7 +80,6 @@ OFFSET_ASSERT(fldObject, m_unk60, 96);
 OFFSET_ASSERT(fldObject, m_pRefAux, 104);
 OFFSET_ASSERT(fldObject, m_unk70, 112);
 OFFSET_ASSERT(fldObject, m_pRefTail, 120);
-#endif
 
 /// Size 0x20.
 typedef struct fldObjectHandlerBlock_tag
@@ -161,15 +159,9 @@ OFFSET_ASSERT(fldSelectMenu, isPaused, 112);
 OFFSET_ASSERT(fldSelectMenu, unk71, 113);
 OFFSET_ASSERT(fldSelectMenu, pTextRef, 120);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 u32 *fldSelectMenuReset(fldSelectMenu *a0);
-#ifdef __cplusplus
 u32 *fldObjectDelete(fldObject *a0);
-#else
-u32 *fldObjectDelete(void *a0);
-#endif
 u32 *fldSelectMenuInitShop(fldSelectMenu *a0);
 u32 *fldSelectMenuInitList(fldSelectMenu *a0, s16 *a1);
 u32 *fldSelectMenuInitNumber(fldSelectMenu *a0, fldLayout *a1);
@@ -178,6 +170,4 @@ extern void *fldSwitchPrev HIDDEN;
 extern void *fldSwitchNext HIDDEN;
 extern void *fldShopSwitchPrev HIDDEN;
 extern void *fldShopSwitchNext HIDDEN;
-#ifdef __cplusplus
 }
-#endif

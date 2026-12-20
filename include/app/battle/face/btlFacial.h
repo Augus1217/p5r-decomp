@@ -50,7 +50,6 @@ OFFSET_ASSERT(btlFacialState, entryCount, 32);
 OFFSET_ASSERT(btlFacialState, lastIndex, 36);
 OFFSET_ASSERT(btlFacialState, lastTime, 40);
 
-#ifdef __cplusplus
 /// Size 0x250.
 class btlMeshActor
 {
@@ -61,11 +60,8 @@ public:
 };
 SIZE_ASSERT(btlMeshActor, 592);
 OFFSET_ASSERT(btlMeshActor, m_unk8, 8);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void *btlFacialCreateFromID(u16 id);
 char btlFacialFileLoadCompleted(btlFacialHandle *a0);
 void btlFacialSetData(void *pFace);
@@ -73,6 +69,4 @@ void btlFacialStart(btlFacialBuffer *a0, gfdAnimController *pAnimCtrl);
 void btlFacialReset(void *pFace, gfdAnimController *pAnimCtrl);
 s64 btlFacialUpdate(btlFacialState *a0, s64 a1, s64 a2);
 void btlActionReleaseBuffers(void **a1);
-#ifdef __cplusplus
 }
-#endif

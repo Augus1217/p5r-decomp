@@ -494,7 +494,6 @@ SIZE_ASSERT(fldDaifugouCallbackSlot, 16);
 OFFSET_ASSERT(fldDaifugouCallbackSlot, unk0, 0);
 OFFSET_ASSERT(fldDaifugouCallbackSlot, fnCallback, 8);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fldDaifugouCard_tag
 {
@@ -502,7 +501,6 @@ public:
     virtual ~fldDaifugouCard_tag();
 };
 SIZE_ASSERT(fldDaifugouCard, 8);
-#endif
 
 /// Size 0x20.
 typedef struct fldDaifugouTableOwnerSlot_tag
@@ -747,7 +745,6 @@ OFFSET_ASSERT(fldEmitter, unk1e0, 560);
 OFFSET_ASSERT(fldEmitter, unk1e8, 568);
 OFFSET_ASSERT(fldEmitter, unk1ec, 572);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fldFugouQuestionOwner_tag
 {
@@ -755,7 +752,6 @@ public:
     virtual ~fldFugouQuestionOwner_tag();
 };
 SIZE_ASSERT(fldFugouQuestionOwner, 8);
-#endif
 
 /// Size 0x40.
 typedef struct fldFugouQuestionWork_tag
@@ -1313,7 +1309,6 @@ SIZE_ASSERT(gameDaifugouState, 17);
 OFFSET_ASSERT(gameDaifugouState, unk0, 0);
 OFFSET_ASSERT(gameDaifugouState, unk10, 16);
 
-#ifdef __cplusplus
 /// Size 0x40.
 class gameDaifugouTable
 {
@@ -1339,7 +1334,6 @@ OFFSET_ASSERT(gameDaifugouTable, m_pRefFirst, 32);
 OFFSET_ASSERT(gameDaifugouTable, m_pCallback, 40);
 OFFSET_ASSERT(gameDaifugouTable, m_pRefSecond, 48);
 OFFSET_ASSERT(gameDaifugouTable, m_pRefThird, 56);
-#endif
 
 /// Size 0x8.
 typedef struct gameDaifugouTableOwner_tag
@@ -1349,7 +1343,6 @@ typedef struct gameDaifugouTableOwner_tag
 SIZE_ASSERT(gameDaifugouTableOwner, 8);
 OFFSET_ASSERT(gameDaifugouTableOwner, pSlot, 0);
 
-#ifdef __cplusplus
 /// Size 0x40.
 class gameDaifugouTable_tag
 {
@@ -1372,9 +1365,7 @@ OFFSET_ASSERT(gameDaifugouTable_t, pRefSub, 32);
 OFFSET_ASSERT(gameDaifugouTable_t, pCallback, 40);
 OFFSET_ASSERT(gameDaifugouTable_t, pRefAux, 48);
 OFFSET_ASSERT(gameDaifugouTable_t, pRefLast, 56);
-#endif
 
-#ifdef __cplusplus
 /// Size 0x8.
 class gameFugouCardMenu
 {
@@ -1383,9 +1374,7 @@ public:
     gameFugouCardMenu(utlAllocator *a0);
 };
 SIZE_ASSERT(gameFugouCardMenu, 8);
-#endif
 
-#ifdef __cplusplus
 /// Size 0x8.
 class gameFugouCardMenuParam_tag
 {
@@ -1393,7 +1382,6 @@ public:
     virtual ~gameFugouCardMenuParam_tag();
 };
 SIZE_ASSERT(gameFugouCardMenuParam, 8);
-#endif
 
 /// Size 0x8.
 typedef struct gameFugouInputSource_tag
@@ -1413,7 +1401,6 @@ SIZE_ASSERT(gameFugouKeyList, 17);
 OFFSET_ASSERT(gameFugouKeyList, unk0, 0);
 OFFSET_ASSERT(gameFugouKeyList, isActive, 16);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class gameRefList
 {
@@ -1421,7 +1408,6 @@ public:
     virtual ~gameRefList();
 };
 SIZE_ASSERT(gameRefList, 8);
-#endif
 
 /// Size 0x8.
 typedef struct gameRefListHandler_tag
@@ -2488,14 +2474,12 @@ OFFSET_ASSERT(itfMenuBustupInfoWork, pSpr, 424);
 OFFSET_ASSERT(itfMenuBustupInfoWork, unk1b0, 432);
 OFFSET_ASSERT(itfMenuBustupInfoWork, pFont, 456);
 
-#ifdef __cplusplus
 class itfMenuCallback
 {
 public:
     // layout unknown: no IDB struct
     ~itfMenuCallback();
 };
-#endif
 
 /// Size 0xA0.
 typedef struct itfMenuCallbackTable_tag
@@ -3323,7 +3307,6 @@ SIZE_ASSERT(itfMenuInputList, 32);
 OFFSET_ASSERT(itfMenuInputList, unk0, 0);
 OFFSET_ASSERT(itfMenuInputList, pTask, 24);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class itfMenuItemList
 {
@@ -3332,7 +3315,6 @@ public:
     itfMenuItemList(s64 a0);
 };
 SIZE_ASSERT(itfMenuItemList, 8);
-#endif
 
 /// Size 0x1C.
 typedef struct itfMenuLabelWidthWork_tag
@@ -5763,7 +5745,6 @@ SIZE_ASSERT(khTestMenuItem, 88);
 OFFSET_ASSERT(khTestMenuItem, unk0, 0);
 OFFSET_ASSERT(khTestMenuItem, pView, 80);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class royalMypalaceRefHolder
 {
@@ -5772,7 +5753,6 @@ public:
     virtual void *GetData();
 };
 SIZE_ASSERT(royalMypalaceRefHolder, 8);
-#endif
 
 /// Size 0xB28.
 typedef struct sprMenuPanelLayout_tag
@@ -5846,9 +5826,7 @@ OFFSET_ASSERT(testMenuWork, charaState, 8);
 OFFSET_ASSERT(testMenuWork, unk5d8, 1496);
 OFFSET_ASSERT(testMenuWork, pViewAb, 295112);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 gfdTask *fguBustupSetBaseParam(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5);
 void fguBustupSetSlotState(fguBustupWork *a0, u32 a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6);
 gfdTask *fguBustupRequestSlotChange(u32 a1, u32 a2, long double a3, long double a4, long double a5);
@@ -6053,28 +6031,16 @@ void itfInputEntryListApplyByType(itfInputEntryList *a0, s64 a1, s64 a2);
 s64 itfInputEntryListSetEnableByType(itfInputEntryList *a0, u8 a1, char a2);
 bool itfMenuWidgetCheckPersonaStatusInput(itfMenuWidgetWork *a0, char a1);
 bool itfMenuPanelCheckPersonaStatus(fldMenuPanelWork *a0);
-#ifdef __cplusplus
 u32 *fldFugouQuestionWorkInit(fldFugouQuestionWork *a0, fldFugouQuestionOwner *a1);
-#else
-u32 *fldFugouQuestionWorkInit(fldFugouQuestionWork *a0, void *a1);
-#endif
 s64 itfMenuMemberDrawParamClearInput(itfMenuMemberDrawParam *a0);
 s64 itfMenuWindowSelectItem(itfMenuWindowWork *a0, s64 a1);
 s64 subSelectItemApply(itfMenuWindowWork *a0, s64 a1, s64 a3);
 bool itfMenuWindowCheckDrawState(itfMenuWindowFlagWork *a0, s32 a1);
-#ifdef __cplusplus
 s64 fldFugouMouseWorkInit(gameDaifugouTable_t *a0, fldDaifugouCard *a1);
-#else
-s64 fldFugouMouseWorkInit(void *a0, void *a1);
-#endif
 s64 itfMenuFrameSetInputActive(itfMenuFrameWork *a0, char a1);
 bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *a0);
 void gameScreenSizeStore(void);
-#ifdef __cplusplus
 void fldFugouKeyWorkInit(royalMypalaceRefHolder *a0, s64 a1);
-#else
-void fldFugouKeyWorkInit(void *a0, s64 a1);
-#endif
 s64 subSelectMenuBuild(itfSelectMenu *a0, gfdTask *a1);
 u32 *itfRefHandlePairRelease(itfRefHandlePair *a0);
 extern itfMenuGaugeLogTable_t itfMenuGaugeLogTable HIDDEN;
@@ -6169,6 +6135,4 @@ extern void(*itfMenuInitCallback)(void) HIDDEN;
 extern void(*itfMenuUpdateCallback)(s64, u64 *) HIDDEN;
 extern void *royalMypalaceRefData HIDDEN;
 extern s32 fldFugouPassKeyCode[0] HIDDEN;
-#ifdef __cplusplus
 }
-#endif

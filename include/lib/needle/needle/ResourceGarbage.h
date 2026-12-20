@@ -17,7 +17,6 @@ OFFSET_ASSERT(gfdGfxHandle, unk1, 1);
 OFFSET_ASSERT(gfdGfxHandle, valid, 88);
 OFFSET_ASSERT(gfdGfxHandle, unk5c, 92);
 
-#ifdef __cplusplus
 namespace hh { namespace needle { 
 /// Size 0x20.
 class ResourceGarbage
@@ -37,7 +36,6 @@ SIZE_ASSERT(hh::needle::ResourceGarbage, 32);
 OFFSET_ASSERT(hh::needle::ResourceGarbage, m_pResource, 8);
 OFFSET_ASSERT(hh::needle::ResourceGarbage, m_pResourceList, 16);
 OFFSET_ASSERT(hh::needle::ResourceGarbage, m_pGarbageList, 24);
-#endif
 
 /// Size 0x68.
 typedef struct needleGfxBuffer_tag
@@ -157,15 +155,10 @@ SIZE_ASSERT(needleResourceView, 80);
 OFFSET_ASSERT(needleResourceView, unk0, 0);
 OFFSET_ASSERT(needleResourceView, pResource, 72);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 needleGfxBufferInit(needleGfxBuffer *a0);
-#ifdef __cplusplus
 }
-#endif
 
-#ifdef __cplusplus
 namespace hh { namespace needle { void *SystemMemoryAlloc(u64 size, u64 align); } }
 namespace hh { namespace needle { void SystemMemoryFree(void *p); } }
 namespace hh { namespace needle { void HeapInitMeasureInfo(needleHeapMeasureInfo *info); } }
@@ -184,4 +177,3 @@ namespace hh { namespace needle { s64 InitContext(netWrapperItemList *a0, u32 *a
 namespace hh { namespace needle { s64 nxGfxBufferDestroy(gfdGfxHandle *a0); } }
 namespace hh { namespace needle { void nxGfxBufferFinalize(gfdGfxHandle *a0); } }
 namespace hh { namespace needle { void *BufferMap(needleResourceView *pBuffer); } }
-#endif

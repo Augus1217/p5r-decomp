@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 /// Size 0x28.
 class fclCmbTalkObject
 {
@@ -21,7 +20,6 @@ OFFSET_ASSERT(fclCmbTalkObject, pOwner, 8);
 OFFSET_ASSERT(fclCmbTalkObject, pRefA, 16);
 OFFSET_ASSERT(fclCmbTalkObject, pRefB, 24);
 OFFSET_ASSERT(fclCmbTalkObject, pRefC, 32);
-#endif
 
 /// Size 0x20.
 typedef struct fclCmbTalkObjectLink_tag
@@ -57,9 +55,7 @@ OFFSET_ASSERT(fclCmbTalkWork, pSelectItems, 16);
 OFFSET_ASSERT(fclCmbTalkWork, pMenuRef, 24);
 OFFSET_ASSERT(fclCmbTalkWork, pInputList, 32);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 fclCmbTalkInit(fclCmbTalkWork *a0, s64 a1);
 s64 fclCmbTalkStart(gfdTask *a0);
 s64 fclCmbTalkMain(gfdTask *proc, f32 deltaTime);
@@ -74,6 +70,4 @@ extern f32 fclCmbTalkScrollParams[8] HIDDEN;
 extern const char *fclCmbTalkArgs[2] HIDDEN;
 extern const char *fclCmbTalkLabel HIDDEN;
 extern void(*fclCmbTalkHandlers[1])(u64, u64) HIDDEN;
-#ifdef __cplusplus
 }
-#endif

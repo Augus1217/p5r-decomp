@@ -275,7 +275,6 @@ OFFSET_ASSERT(gameIconTextureWork, pBuf, 56);
 OFFSET_ASSERT(gameIconTextureWork, pCursor, 64);
 OFFSET_ASSERT(gameIconTextureWork, pAllocator, 72);
 
-#ifdef __cplusplus
 /// Size 0x118.
 class gameKeyboard
 {
@@ -343,7 +342,6 @@ OFFSET_ASSERT(gameKeyboard, m_unkc8, 200);
 OFFSET_ASSERT(gameKeyboard, m_unkd0, 208);
 OFFSET_ASSERT(gameKeyboard, m_unk110, 272);
 OFFSET_ASSERT(gameKeyboard, m_unk111, 273);
-#endif
 
 /// Size 0x20.
 typedef struct gfdIconTextureEntry_tag
@@ -381,9 +379,7 @@ OFFSET_ASSERT(gfdTextureSlotTable, unk0, 0);
 OFFSET_ASSERT(gfdTextureSlotTable, pBase, 176);
 OFFSET_ASSERT(gfdTextureSlotTable, limit, 184);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 gfdTextureSlotBindAll(s64 a1, s64 a2, s64 a3);
 s64 fldIconTableCreateTextures(s64 a1);
 s32 fldIconTableCheckPrepared(s64 a1);
@@ -414,6 +410,4 @@ extern s64(*gameKeyboardButtonTaskProc)(s64, u32, char *, u32) HIDDEN;
 extern s64(*gameKeyboardDummyTaskProc)(void) HIDDEN;
 extern void(*gameIconTextureSetDrawFunc)(s64, u64 *) HIDDEN;
 extern void *gameIconTextureContext;
-#ifdef __cplusplus
 }
-#endif

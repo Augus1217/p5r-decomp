@@ -53,7 +53,6 @@ SIZE_ASSERT(cmpMiscU16Pair, 4);
 OFFSET_ASSERT(cmpMiscU16Pair, first, 0);
 OFFSET_ASSERT(cmpMiscU16Pair, second, 2);
 
-#ifdef __cplusplus
 /// Size 0x10.
 class gameSkillSelect
 {
@@ -66,11 +65,8 @@ public:
 };
 SIZE_ASSERT(gameSkillSelect, 16);
 OFFSET_ASSERT(gameSkillSelect, m_pDelegate, 8);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 cmpMiscTextureDelete(gfdTask *a0);
 void cmpMiscDrawFullscreenTexture(s64 a0, cmpMiscFullscreenTexture *a1);
 void cmpMiscNop(s64 a1);
@@ -81,6 +77,4 @@ u16 *cmpMiscStableSortU16(u16 *result, u16 *a1, s64 a3, u64 a4, cmpMiscU16Pair *
 u16 *cmpMiscSortU16ToBuffer(u16 *a0, u16 *a1, s64 a2, u64 a3, cmpMiscU16Pair *a4);
 u16 *cmpMiscMergeU16InPlace(u16 *result, u16 *a1, char *a3, s64 a4, s64 a5, s64 a6, u16 *a7, s64 a8);
 extern s64 cmpMiscSkillAddExHandleVtbl[2];
-#ifdef __cplusplus
 }
-#endif

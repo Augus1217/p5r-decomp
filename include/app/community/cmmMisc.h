@@ -104,7 +104,6 @@ OFFSET_ASSERT(cmmPairEntry, unk0, 0);
 OFFSET_ASSERT(cmmPairEntry, pairCode, 2);
 OFFSET_ASSERT(cmmPairEntry, pairId, 4);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class cmmRefHolder
 {
@@ -112,7 +111,6 @@ public:
     virtual ~cmmRefHolder();
 };
 SIZE_ASSERT(cmmRefHolder, 8);
-#endif
 
 /// Size 0x10.
 struct cmmSearchExecEventNo_ret_t
@@ -140,9 +138,7 @@ struct sub_86B330_ret_t
 SIZE_ASSERT(sub_86B330_ret_t, 4);
 OFFSET_ASSERT(sub_86B330_ret_t, entryId, 0);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void cmmMiscDrawEffectSprites(s64 a0, cmmMiscEffectSprite *a1);
 void cmmMiscDrawEffectSprite(cmmMiscEffectSprite *a0, u32 a1, s32 a2, u8 a3, f32 a4, f32 a5);
 void cmmMiscSetCamera(cmmMiscCameraSetArg *a0);
@@ -232,6 +228,4 @@ extern u8 *cmmFlagTableData HIDDEN;
 extern void *cmmCountTable HIDDEN;
 extern void *cmmTable HIDDEN;
 extern u8 cmmNameBuffer[256] HIDDEN;
-#ifdef __cplusplus
 }
-#endif

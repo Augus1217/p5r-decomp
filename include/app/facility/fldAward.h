@@ -1224,7 +1224,6 @@ OFFSET_ASSERT(itfIconLayout, unk2450, 9296);
 OFFSET_ASSERT(itfIconLayout, tailAngle, 9312);
 OFFSET_ASSERT(itfIconLayout, unk2464, 9316);
 
-#ifdef __cplusplus
 /// Size 0x58.
 class royalMypalaceAwardViewer
 {
@@ -1256,7 +1255,6 @@ OFFSET_ASSERT(royalMypalaceAwardViewer, m_pSprite, 56);
 OFFSET_ASSERT(royalMypalaceAwardViewer, m_pFrame, 64);
 OFFSET_ASSERT(royalMypalaceAwardViewer, m_pCursor, 72);
 OFFSET_ASSERT(royalMypalaceAwardViewer, m_pTitle, 80);
-#endif
 
 /// Size 0x8.
 typedef struct royalMypalaceAwardViewerOwner_tag
@@ -1266,9 +1264,7 @@ typedef struct royalMypalaceAwardViewerOwner_tag
 SIZE_ASSERT(royalMypalaceAwardViewerOwner, 8);
 OFFSET_ASSERT(royalMypalaceAwardViewerOwner, pSlot, 0);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 fldAwardViewerResetInput(fldAwardViewerInput *a0);
 s64 fldAwardViewerSetTab(fldAwardViewerInput *a0, s32 a1);
 s64 subAwardViewerSetSwitchBinding(fclAwardViewerInput *a0, s64 a1, s64 a3);
@@ -1307,6 +1303,4 @@ extern s32 subAwardSpriteIdTable[6] HIDDEN;
 extern s32 subAwardEffectIndexTable[3] HIDDEN;
 extern void *subAwardResTask HIDDEN;
 extern void *subAwardSwitchTableEnd HIDDEN;
-#ifdef __cplusplus
 }
-#endif

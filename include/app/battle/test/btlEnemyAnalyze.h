@@ -167,7 +167,6 @@ OFFSET_ASSERT(btlEnemyAnalyzeUnits, unk4, 4);
 OFFSET_ASSERT(btlEnemyAnalyzeUnits, count, 8);
 OFFSET_ASSERT(btlEnemyAnalyzeUnits, unkc, 12);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class btlRefSet
 {
@@ -176,11 +175,8 @@ public:
     virtual void *GetTable();
 };
 SIZE_ASSERT(btlRefSet, 8);
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 btlEnemyAnalyzeCreate(gfdTask *a1, btlEnemyAnalyzeArgs *a2);
 s64 btlEnemyAnalyzeUpdate(gfdTask *a1);
 s64 btlEnemyAnalyzeDestroy(gfdTask *a0);
@@ -199,6 +195,4 @@ s64 btlEnemyAnalyzeSetupFlags(gfdTask *a0, btlEnemyAnalyzeUnits *a1, u32 index);
 void btlEnemyAnalyzeDrawBack(s64 a0, btlEnemyAnalyzeDrawWork *a1);
 s64 btlEnemyAnalyzeDrawOverlay(s64 drawCtx);
 extern s16 s_btlEnemyAnalyzeBossIds[0] HIDDEN;
-#ifdef __cplusplus
 }
-#endif

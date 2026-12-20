@@ -268,16 +268,13 @@ OFFSET_ASSERT(gamePreviewCtx, pAllocatorAux, 168);
 OFFSET_ASSERT(gamePreviewCtx, entryIndex, 176);
 OFFSET_ASSERT(gamePreviewCtx, entryMax, 184);
 
-#ifdef __cplusplus
 class gameSubButtonTask
 {
 public:
     // layout unknown: no IDB struct
     ~gameSubButtonTask();
 };
-#endif
 
-#ifdef __cplusplus
 /// Size 0xB0.
 class gameTaskOwner
 {
@@ -323,7 +320,6 @@ OFFSET_ASSERT(gameTaskOwner, m_unk90, 144);
 OFFSET_ASSERT(gameTaskOwner, m_unk98, 152);
 OFFSET_ASSERT(gameTaskOwner, m_unka0, 160);
 OFFSET_ASSERT(gameTaskOwner, m_unka8, 168);
-#endif
 
 /// Size 0x78.
 typedef struct gfdCollectCtx_tag
@@ -345,9 +341,7 @@ SIZE_ASSERT(itfPreviewRequest, 8);
 OFFSET_ASSERT(itfPreviewRequest, state, 0);
 OFFSET_ASSERT(itfPreviewRequest, slotId, 4);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void fldIconTextureSetRequestEnd(fldIconTextureSetEnd *a0);
 s64 gameIconPreviewCtxFlushIfValid(s64 a1, s64 a2);
 s64 gameIconTextureSetReleaseUnused(gameIconTextureSetCtx *a0);
@@ -378,6 +372,4 @@ extern void *gfdSlotIdsMode9 HIDDEN;
 extern void *gfdSlotIdsMode0 HIDDEN;
 extern void *gfdSlotIdsMode4 HIDDEN;
 extern void *gfdSlotIdsMode5 HIDDEN;
-#ifdef __cplusplus
 }
-#endif

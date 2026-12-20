@@ -256,7 +256,6 @@ OFFSET_ASSERT(fldFishingSceneState, result, 2460);
 OFFSET_ASSERT(fldFishingSceneState, pendingEvent, 2464);
 OFFSET_ASSERT(fldFishingSceneState, pendingResult, 2468);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class fldFlagObject
 {
@@ -265,7 +264,6 @@ public:
     virtual s64 GetDataTable();
 };
 SIZE_ASSERT(fldFlagObject, 8);
-#endif
 
 /// Size 0x30.
 typedef struct fldHandOwner_tag
@@ -715,9 +713,7 @@ OFFSET_ASSERT(fldTriangleSet, unk0, 0);
 OFFSET_ASSERT(fldTriangleSet, pTriangles, 800);
 OFFSET_ASSERT(fldTriangleSet, triNum, 808);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 fldFishingSceneRelease(gfdTask *a0);
 gfdTask *fldBattingSceneCreate(gfdTask *a0, fldListNode *a1);
 void subParticleSpawn(s64 a0, s32 a1);
@@ -774,6 +770,4 @@ extern const char *subNameString;
 extern fldSubState subState;
 extern void *gameCounterData HIDDEN;
 extern void *subFullscreenKey HIDDEN;
-#ifdef __cplusplus
 }
-#endif

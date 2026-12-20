@@ -3,9 +3,7 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 s64 appStorageSlotSaveStart(s64 a1, s64 a2, s64 a3, s64 a4);
 s32 appStorageSlotSavePoll(s64 a1);
 s64 appStorageSlotEraseStart(s64 a1, s64 a2, s64 a3);
@@ -22,6 +20,4 @@ s64 gameStubReturnNull(void);
 s64 gameStubReturnOne(void);
 s64 gameStubReturnNone(void);
 void appClearDeviceFlag(void);
-#ifdef __cplusplus
 }
-#endif
