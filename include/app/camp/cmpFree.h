@@ -3,13 +3,36 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x8.
+/// Size 0x18.
 class campNetSequence
 {
 public:
+    campNetSequenceOwner *m_pOwner; ///< 0x8
+    utlRefCounted2 *m_pRef; ///< 0x10
+
     virtual ~campNetSequence();
 };
-SIZE_ASSERT(campNetSequence, 8);
+SIZE_ASSERT(campNetSequence, 24);
+OFFSET_ASSERT(campNetSequence, m_pOwner, 8);
+OFFSET_ASSERT(campNetSequence, m_pRef, 16);
+
+/// Size 0x8.
+typedef struct campNetSequenceOwner_tag
+{
+    cmpNetSequenceOwnerSlot *unk0; ///< 0x0
+} campNetSequenceOwner;
+SIZE_ASSERT(campNetSequenceOwner, 8);
+OFFSET_ASSERT(campNetSequenceOwner, unk0, 0);
+
+/// Size 0x20.
+typedef struct cmpNetSequenceOwnerSlot_tag
+{
+    u8 unk0[24]; ///< 0x0
+    void(*unk18)(campNetSequenceOwner *, campNetSequence *); ///< 0x18
+} cmpNetSequenceOwnerSlot;
+SIZE_ASSERT(cmpNetSequenceOwnerSlot, 32);
+OFFSET_ASSERT(cmpNetSequenceOwnerSlot, unk0, 0);
+OFFSET_ASSERT(cmpNetSequenceOwnerSlot, unk18, 24);
 
 /// Size 0x118.
 typedef struct cmpTitleDraw_tag
@@ -62,28 +85,21 @@ OFFSET_ASSERT(cmpTitleDraw, unk48, 80);
 OFFSET_ASSERT(cmpTitleDraw, pSprite, 264);
 OFFSET_ASSERT(cmpTitleDraw, unk108, 272);
 
-class gameNetSequence
-{
-public:
-    // layout unknown: no IDB struct
-    ~gameNetSequence();
-};
-
 extern "C" {
-gfdTask *cmpGameSequenceTaskKill(void);
+void cmpGameSequenceTaskKill(void);
 void cmpSetFlag(bool enable);
 s64 cmpConfigInitFlagSet(void);
 gfdTask *cmpGameSequenceStart(void);
 gfdTaskHandle *cmpResrcSetup(void);
 bool cmpCheckMemoryCardReady(gfdTask *task);
-s64 cmpNop(void);
+s32 cmpNop(void);
 s64 campSequenceExit(void);
 s64 cmpDrawFadeQuad(void);
 s64 cmpTitleUpdate(gfdTask *a1);
-s64 cmpFreeWorkDataA(gfdTask *a0);
+void cmpFreeWorkDataA(gfdTask *pTask);
 s64 cmpLoadTitleSound(long double a1);
-s64 cmpCheckTitleSound(void);
-s64 cmpFreeTitleSound(void);
+char cmpCheckTitleSound(void);
+char cmpFreeTitleSound(void);
 s64 cmpLoadResidentResrc(void);
 void cmpDrawTitleSprites(s64 a0, cmpTitleDraw *a1);
 void scrTrophyRequest(s64 a1);
@@ -91,4 +107,5 @@ s64 scrCommand_TROPHY_REQUEST(void);
 void cmpStartLogo(void);
 extern const u64 scrTrophyRequestBits[53] HIDDEN;
 extern f32 CMP_QUAD_UV[8] HIDDEN;
+extern bool cmpConfigInitialFlagValue HIDDEN;
 }

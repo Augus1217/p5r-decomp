@@ -51,6 +51,16 @@ public:
 };
 SIZE_ASSERT(appSaveDataWriteThread, 8);
 
+/// Size 0x10.
+typedef struct fldMemberFuncPtr_tag
+{
+    s64 ptr; ///< 0x0
+    s64 adj; ///< 0x8
+} fldMemberFuncPtr;
+SIZE_ASSERT(fldMemberFuncPtr, 16);
+OFFSET_ASSERT(fldMemberFuncPtr, ptr, 0);
+OFFSET_ASSERT(fldMemberFuncPtr, adj, 8);
+
 /// Size 0x4.
 typedef struct fldMenuChildEvent_tag
 {
@@ -252,15 +262,15 @@ OFFSET_ASSERT(fldTaskEventCode, eventId, 0);
 extern "C" {
 void fldMenuTaskStart(fldMenuTask *a0, s32 a1, s64 a2, s64 a3);
 void fldNearEnemyHolderTaskEventProc(fldNearEnemyHolder *a0, fldTaskEventCode *a1, s64 a2);
-void fldNearEnemyHolderTaskUpdate(s64 a0);
+void fldNearEnemyHolderTaskUpdate(fldNearEnemyHolder *pHolder);
 s32 fldMenuTaskIsClosed(fldMenuTaskState *a0);
 s32 fldMenuTaskGetResult(fldMenuTaskResult *a0);
 s64 fldMenuChildCreate(fldMenuChildTask *a0);
 s64 fldMenuTaskEventProc(fldMenuTaskPak *a1, fldTaskEvent *a2, s64 a3);
 void fldMenuChildTaskUpdate(fldMenuChildTaskState *a0, fldMenuChildEvent *a1, s64 a2);
 s64 fldMenuListTaskEventProc(fldMenuListTask *a1, fldTaskEvent *a2, s64 a3);
-s64 fldCallMemberFuncPtr(s64 a0, char **a1, void *a2);
-void fldTaskEventGetResult(u32 *x1_0, s64 a1);
+void *fldCallMemberFuncPtr(void *pObj, fldMemberFuncPtr *pFunc, void *pArg);
+utlTaskResult fldTaskEventGetResult(void *pOwner, s32 *pEvent);
 extern s64(*appSaveDataWriteCallback)(s64, char **, void *) HIDDEN;
 extern void(*fldMenuTaskEndCallback)(void) HIDDEN;
 extern void(*fldNearEnemyHolderTaskCallback)(void) HIDDEN;

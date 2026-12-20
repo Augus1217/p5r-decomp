@@ -2,3 +2,8 @@
 # emits as an alias (a class's D1 that is its base's D1) lives here. repo_config writes each into symbol_addrs.txt
 # as type:alias at the target's address: the link resolves it, the split and check ignore it.
 _ZN14btlBossBes033BD1Ev _ZN3btl4BossD1Ev
+_ZN13gfdBufferSinkD1Ev _ZN15gfdBufferStreamD1Ev
+_ZN14gfdBufferQueueD1Ev _ZN15gfdBufferStreamD1Ev
+_ZN13gfdFifoBufferD1Ev _ZN13gfdRingBufferD1Ev
+_ZN15gfdPacketBufferD1Ev _ZN13gfdRingBufferD1Ev
+_ZN11appSaveCopyD1Ev _ZN17appDeviceExporterD1Ev

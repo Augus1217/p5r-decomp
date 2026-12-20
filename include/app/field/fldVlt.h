@@ -10,7 +10,7 @@ public:
     fldDungeonResultOwner *pOwner; ///< 0x8
     u8 unk10[8]; ///< 0x10
     utlRefCounted2 *pRefA; ///< 0x18
-    s64 pRefB; ///< 0x20
+    utlRefCounted2 *pRefB; ///< 0x20
 
     virtual ~fldDungeonResult();
     virtual s64 GameDataGet();
@@ -25,7 +25,7 @@ OFFSET_ASSERT(fldDungeonResult, pRefB, 32);
 typedef struct fldDungeonResultItem_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pNext; ///< 0x18
+    void(*pNext)(fldDungeonResultOwner *, fldDungeonResult *); ///< 0x18
 } fldDungeonResultItem;
 SIZE_ASSERT(fldDungeonResultItem, 32);
 OFFSET_ASSERT(fldDungeonResultItem, unk0, 0);
@@ -105,7 +105,7 @@ extern "C" {
 gfdTask *fldVltFilterStart(gfdTask *a1);
 s64 fldVltFilterUpdate(gfdTask *a1);
 void fldVltFilterFree(gfdTask *a0);
-gfdTask *fldVltFilterSetLocked(char a1);
+void fldVltFilterSetLocked(bool locked);
 void fldVltFilterRemove(void);
 s64 utlDngResultMenuInit(utlDngResultMenuArg *a0, s32 a1, s32 a2);
 s32 utlSliderStepUpdate(utlSliderStepArg *a0, s32 *a1, s32 *a2, s32 *a3);

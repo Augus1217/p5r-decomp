@@ -120,13 +120,37 @@ public:
 } }
 
 namespace nn { namespace hid { 
+/// Size 0x4.
+struct SixAxisSensorHandle
+{
+    u32 _storage; ///< 0x0
+};
+} }
+SIZE_ASSERT(nn::hid::SixAxisSensorHandle, 4);
+OFFSET_ASSERT(nn::hid::SixAxisSensorHandle, _storage, 0);
+
+namespace nn { namespace hid { 
+/// Size 0x60.
 class SixAxisSensorState
 {
 public:
-    // layout unknown: no IDB struct
+    u8 _storage[96]; ///< 0x0
+
     s64 GetQuaternion(nn::util::neon::Vector4fType *a0) const;
 };
 } }
+SIZE_ASSERT(nn::hid::SixAxisSensorState, 96);
+OFFSET_ASSERT(nn::hid::SixAxisSensorState, _storage, 0);
+
+namespace nn { namespace hid { 
+/// Size 0x4.
+struct VibrationDeviceHandle
+{
+    u32 _storage; ///< 0x0
+};
+} }
+SIZE_ASSERT(nn::hid::VibrationDeviceHandle, 4);
+OFFSET_ASSERT(nn::hid::VibrationDeviceHandle, _storage, 0);
 
 namespace nn { namespace hid { 
 class VibrationMixer
@@ -453,12 +477,12 @@ void j__ZN2nn3hid14VibrationMixerD1Ev_got(nn::hid::VibrationMixer *a0);
 void j__ZN2nn3hid15VibrationWriterD1Ev_got(nn::hid::VibrationWriter *a0);
 void j__ZN2nn3hid23VibrationNodeConnectionD1Ev_got(nn::hid::VibrationNodeConnection *a0);
 s64 j__ZN2nn2os9WaitEventEPNS0_9EventTypeE_got(nn::os::EventType *a0);
-void j__ZN2nn3hid23GetSixAxisSensorHandlesEPNS0_19SixAxisSensorHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(nn::hid::SixAxisSensorHandle *a0, s32 a1, u32 *a2, nn::util::BitFlagSet<> *a3);
+s32 j__ZN2nn3hid23GetSixAxisSensorHandlesEPNS0_19SixAxisSensorHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(nn::hid::SixAxisSensorHandle *pHandles, s32 count, const u32 *pId, u32 styleSet);
 void j__ZN2nn3hid18StartSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(nn::hid::SixAxisSensorHandle *a0);
 void j__ZN2nn3hid17StopSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(nn::hid::SixAxisSensorHandle *a0);
 void j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got(nn::hid::SixAxisSensorState *a0, nn::hid::SixAxisSensorHandle *a1);
 void j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got(nn::hid::SixAxisSensorHandle *a0);
-void j__ZN2nn3hid25GetVibrationDeviceHandlesEPNS0_21VibrationDeviceHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(nn::hid::VibrationDeviceHandle *a0, s32 a1, u32 *a2, nn::util::BitFlagSet<> *a3);
+s32 j__ZN2nn3hid25GetVibrationDeviceHandlesEPNS0_21VibrationDeviceHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(nn::hid::VibrationDeviceHandle *pHandles, s32 count, const u32 *pId, u32 styleSet);
 void j__ZN2nn3hid25InitializeVibrationDeviceERKNS0_21VibrationDeviceHandleE_got(nn::hid::VibrationDeviceHandle *a0);
 void j__ZN2nn3hid22GetVibrationDeviceInfoEPNS0_19VibrationDeviceInfoERKNS0_21VibrationDeviceHandleE_got(nn::hid::VibrationDeviceInfo *a0, nn::hid::VibrationDeviceHandle *a1);
 s64 j__ZN2nn2os14FlushDataCacheEPKvm_got(void *a0, u64 a1);

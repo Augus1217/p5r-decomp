@@ -467,6 +467,32 @@ SIZE_ASSERT(gfdGameCallback, 16);
 OFFSET_ASSERT(gfdGameCallback, callback, 0);
 OFFSET_ASSERT(gfdGameCallback, pFlags, 8);
 
+#ifdef __cplusplus
+/// Size 0x8.
+class gfdGpuBufferObject_tag
+{
+public:
+    virtual ~gfdGpuBufferObject_tag();
+};
+SIZE_ASSERT(gfdGpuBufferObject, 8);
+#endif
+
+/// Size 0x18.
+typedef struct gfdGpuBufferRef_tag
+{
+#ifdef __cplusplus
+    gfdGpuBufferObject *pObject; ///< 0x0
+#else
+    void *pObject; ///< 0x0
+#endif
+    s64 pOwner; ///< 0x8
+    s64 unk10; ///< 0x10
+} gfdGpuBufferRef;
+SIZE_ASSERT(gfdGpuBufferRef, 24);
+OFFSET_ASSERT(gfdGpuBufferRef, pObject, 0);
+OFFSET_ASSERT(gfdGpuBufferRef, pOwner, 8);
+OFFSET_ASSERT(gfdGpuBufferRef, unk10, 16);
+
 /// Size 0x38.
 typedef struct gfdJobWork_tag
 {

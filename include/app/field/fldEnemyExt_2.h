@@ -82,7 +82,7 @@ OFFSET_ASSERT(fldEnemyListTaskStart_t, entryCount, 256);
 extern "C" {
 #endif
 void fldEnemyListTaskStart(fldEnemyListTaskStart_t *task, s64 pEntries, s32 entryCount);
-s64 fldEnemyListTaskEventProc(fldEnemyListTaskEvent *a1, fldTaskEvent *a2, s64 a3);
+utlTaskResult fldEnemyListTaskEventProc(fldEnemyListTaskEvent *pTask, fldTaskEvent *pEvent);
 void fldEnemyListTaskUpdate(fldEnemyListTaskEvent *a0);
 s32 fldEnemyListTaskIsClosed(fldMenuTaskState *a0);
 s64 fldEnemyListTaskInitEntries(fldEnemyListTaskEntries *entries);

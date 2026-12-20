@@ -179,7 +179,7 @@ OFFSET_ASSERT(fclMenuPanelItemC, pLink, 0);
 typedef struct fclMenuPanelOwnerLink_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pCallback; ///< 0x18
+    void(*pCallback)(fclMenuPanelOwner *, fclMenuPanel *); ///< 0x18
 } fclMenuPanelOwnerLink;
 SIZE_ASSERT(fclMenuPanelOwnerLink, 32);
 OFFSET_ASSERT(fclMenuPanelOwnerLink, unk0, 0);
@@ -196,14 +196,14 @@ OFFSET_ASSERT(fclMenuPanelOwner, pLink, 0);
 extern "C" {
 s32 fclScript_CALL_WEAPON_SHOP(void);
 s32 fclScript_CALL_WEAPON_SHOP_EX(void);
-s64 fclScript_CALL_WEAPON_SHOP_DATA_LOAD(void);
+s32 fclScript_CALL_WEAPON_SHOP_DATA_LOAD(void);
 s64 fclScript_CALL_WEAPON_SHOP_END(void);
 s32 fclScript_CALL_ITEM_SHOP(void);
 s32 fclScript_CALL_ITEM_SHOP_EX(void);
-s64 fclScriptCallItemShop(void);
+s32 fclScriptCallItemShop(void);
 s32 fclScript_CALL_COMBINE_SHOP(void);
 s64 fclScript_SET_COMBINE_SPECIAL_MODE(void);
-s64 fclScript_CALL_STAMP_SHOP(void);
+s32 fclScript_CALL_STAMP_SHOP(void);
 s32 fclScript_FCL_SHOP_CHANGE_FLAG(void);
 s64 fclScript_RESET_INJECTION_EFFECT(void);
 s32 fclScript_GET_COMB_MATPER_MAJOR(void);

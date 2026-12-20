@@ -7,13 +7,31 @@
 class HeapNotifierDefault
 {
 public:
-    s64 m_pOwner; ///< 0x8
+    HeapNotifierOwner *m_pOwner; ///< 0x8
 
     virtual void Reset();
-    virtual s64 Notify();
+    virtual void Notify();
 };
 SIZE_ASSERT(HeapNotifierDefault, 16);
 OFFSET_ASSERT(HeapNotifierDefault, m_pOwner, 8);
+
+/// Size 0x20.
+typedef struct HeapNotifierOwnerLink_tag
+{
+    u8 unk0[24]; ///< 0x0
+    void(*pNotify)(HeapNotifierOwner *, HeapNotifierDefault *); ///< 0x18
+} HeapNotifierOwnerLink;
+SIZE_ASSERT(HeapNotifierOwnerLink, 32);
+OFFSET_ASSERT(HeapNotifierOwnerLink, unk0, 0);
+OFFSET_ASSERT(HeapNotifierOwnerLink, pNotify, 24);
+
+/// Size 0x8.
+typedef struct HeapNotifierOwner_tag
+{
+    HeapNotifierOwnerLink *pLink; ///< 0x0
+} HeapNotifierOwner;
+SIZE_ASSERT(HeapNotifierOwner, 8);
+OFFSET_ASSERT(HeapNotifierOwner, pLink, 0);
 
 /// Size 0x148.
 typedef struct utlFrameTimerWork_tag
@@ -199,10 +217,10 @@ OFFSET_ASSERT(utlStreamMode, unk1c, 28);
 
 extern "C" {
 s64 utlFrameTimerCreate(void);
-s64 utlFrameTimerDestroy(void);
+void utlFrameTimerDestroy(void);
 s64 utlFrameTimerSetFps(utlFrameTimerWork *a0, f32 a1);
 s64 utlFrameTimerReset(utlFrameTimer *a0);
 void utlStreamSetMode(utlStreamMode *a0, s32 a1);
 void utlMenuCallbackSetInit(fldMenuCallbackSet *a0);
-extern void *gfdDeviceRenderSetting18;
+extern utlFrameTimerOwnedObject *gfdDeviceRenderSetting18;
 }

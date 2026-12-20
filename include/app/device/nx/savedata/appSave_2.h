@@ -10,14 +10,12 @@ public:
     void *m_pFunc; ///< 0x8
     s64 m_Arg; ///< 0x10
 
-    virtual s64 DeviceNoop();
-    virtual s64 dtor_del();
+    virtual ~appDeviceExporter();
     virtual u64 *Clone();
     virtual s64 Export(appDeviceParam *a0);
     virtual void OnReset();
-    virtual s64 Destroy();
+    virtual void Destroy();
     virtual s64 Dispatch(s64 *a0);
-    ~appDeviceExporter();
 };
 SIZE_ASSERT(appDeviceExporter, 24);
 OFFSET_ASSERT(appDeviceExporter, m_pFunc, 8);
@@ -87,12 +85,12 @@ public:
     s64 m_pFnCopy; ///< 0x8
     s64 m_pCopyArg; ///< 0x10
 
-    virtual s64 DeviceNoop();
-    virtual void Reset();
+    virtual ~appSaveCopy();
     virtual u64 *Clone();
     virtual s64 CopyTo(nxSaveCopyArg *a0);
-    virtual ~appSaveCopy();
-    virtual s64 Invoke();
+    virtual void OnReset();
+    virtual void Destroy();
+    virtual s64 Dispatch(s64 *pArg);
 };
 SIZE_ASSERT(appSaveCopy, 24);
 OFFSET_ASSERT(appSaveCopy, m_pFnCopy, 8);
@@ -384,14 +382,6 @@ SIZE_ASSERT(gameCallbackArgBlob, 56);
 OFFSET_ASSERT(gameCallbackArgBlob, unk0, 0);
 OFFSET_ASSERT(gameCallbackArgBlob, pArg, 48);
 
-class gameDeviceProxy
-{
-public:
-    // layout unknown: no IDB struct
-    ~gameDeviceProxy();
-    s64 Invoke(u64 *a0);
-};
-
 /// Size 0x28.
 typedef struct gameSaveReadyEntry_tag
 {
@@ -405,7 +395,7 @@ OFFSET_ASSERT(gameSaveReadyEntry, itemIndex, 24);
 OFFSET_ASSERT(gameSaveReadyEntry, itemCount, 32);
 
 extern "C" {
-s64 j_appSaveDataNop(void);
+void j_appSaveDataNop(void);
 s32 appSaveDataCheckMagic(s64 a1, s64 a2, s64 a3);
 s64 appSaveArchiveCalcSize(appSaveArchive *a0);
 s32 appSaveLoadFromBuffer(appSaveReader *a0, appSaveBuffer *a1);
@@ -422,7 +412,6 @@ s64 appSaveDataConvertRecord(appSaveDataConvertSource *a0, u32 *a1);
 s32 appSaveDataPackWriteWithStateAlt(s64 a0, appSaveDataPackWriteState *a1);
 u32 *appSaveDataCopyRecord(appSaveDataCopySource *a0, u32 *a1);
 s64 appSaveDataPackAbort(s64 a1);
-void appDeviceNoop(s64 a0);
 s32 appSaveDataReadV46(s64 a0, appSaveReadState *a1);
 u32 *appDeviceReadGlobalRecord(appGlobalRecordReader *a0, u32 *a1);
 s32 appSaveDataReadV47(s64 a0, appSaveReadState *a1);

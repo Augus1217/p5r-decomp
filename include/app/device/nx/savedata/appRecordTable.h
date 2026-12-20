@@ -391,7 +391,7 @@ class appRecordTable
 public:
     s32 m_recNum; ///< 0x8
     u8 m_unkc[4]; ///< 0xC
-    s64 m_pRecEntries[192]; ///< 0x10
+    appSaveBlockEntry *m_pRecEntries[192]; ///< 0x10
     void *m_pRecList; ///< 0x610
     u8 m_unk618[16]; ///< 0x618
     s64 m_pRecLinkA; ///< 0x628
@@ -593,8 +593,8 @@ public:
     virtual s64 dtor_del();
     virtual s64 Reset();
     virtual s64 GetCount();
-    virtual s64 GetRecord(s32 a0);
-    virtual s64 FindRecord(s32 a0);
+    virtual appSaveBlockEntry *GetRecord(s32 index);
+    virtual appSaveBlockEntry *FindRecord(s32 kind);
     appRecordTable();
     ~appRecordTable();
 };
@@ -809,6 +809,18 @@ SIZE_ASSERT(appResetTarget_t, 16);
 OFFSET_ASSERT(appResetTarget_t, unk0, 0);
 OFFSET_ASSERT(appResetTarget_t, resetVal, 8);
 
+/// Size 0x18.
+typedef struct appSaveBlockEntry_tag
+{
+    u8 unk0[16]; ///< 0x0
+    u32 kind; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} appSaveBlockEntry;
+SIZE_ASSERT(appSaveBlockEntry, 24);
+OFFSET_ASSERT(appSaveBlockEntry, unk0, 0);
+OFFSET_ASSERT(appSaveBlockEntry, kind, 16);
+OFFSET_ASSERT(appSaveBlockEntry, unk14, 20);
+
 /// Size 0x20.
 typedef struct appSaveBlockSubHead_tag
 {
@@ -821,15 +833,15 @@ OFFSET_ASSERT(appSaveBlockSubHead, unk18, 24);
 
 extern "C" {
 void nxTrophyRequestStub(void);
-s64 nxNetStubReturnFalse(void);
+bool nxNetStubReturnFalse(void);
 s32 nxNetStubReturnTrue(void);
 void nxUserNoop(s64 a0);
-s64 nxUserInitDataDevice(void);
-s64 nxDataDeviceSetApp0(void);
+void nxUserInitDataDevice(void);
+void nxDataDeviceSetApp0(void);
 s64 appOperatorDeleteThunk(s64 a1);
 s64 appSaveDataSerialize(s64 *a1);
 s64 appSaveDataParse(s64 a1, s64 a2);
 void appNullFunc(s64 a0);
-s64 appResetTarget(appResetTarget_t *a0);
+void appResetTarget(appResetTarget_t *pTarget);
 extern s64(*appRecordCompare)(void *, void *) HIDDEN;
 }

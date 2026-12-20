@@ -63,7 +63,7 @@ public:
     u8 m_unk10cd[3]; ///< 0x10CD
 
     virtual ~appNetPeerList();
-    virtual s64 IsOpen();
+    virtual bool IsOpen();
     virtual s64 Open();
     virtual s64 SessionUpdate();
     virtual bool IsProtocolRegistered();

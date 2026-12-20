@@ -32,7 +32,7 @@ s32 gfdDevReturnZero2(void);
 s32 gfdDevReturnZero3(void);
 void gfdDevNop4(void);
 void gfdDevNop5(void);
-void gfdDevInitIdTriple(gfdIdTriple *a1);
+gfdIdTriple gfdDevInitIdTriple(void);
 void gfdDeviceDisplaySetMode(gfdDisplayMode *a0);
 s64 gfdDevReturnZero4(void);
 void gfdDevNop6(s64 a0);

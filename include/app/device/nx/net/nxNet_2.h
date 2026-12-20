@@ -725,7 +725,7 @@ extern "C" {
 s64 nxNetQueueStateInit(nxNetQueueState *a0);
 void *nxNetTextBufferClear(s64 a1);
 void nxNetEmptyFuncB(void);
-s64 nxNetDeleteThunkA(void *a1);
+void nxNetDeleteThunkA(void *p);
 s64 nxNetPiaStringSetChars(nxNetPiaStringBuffer *a1, nxNetPiaStringSource *a2, u32 a3, s32 a4, s64 a5);
 void nxNetEmptyFuncC(void);
 s64 nxNetDeleteAdjustedThisA(s64 a1);
@@ -733,7 +733,7 @@ s64 nxNetCallVf6AdjustedThisA(s64 a1, errMsgWire *a2, errMsgWire *a3, u32 a4, s6
 s64 nxNetCallVf7AdjustedThis(s64 a1, errMsgShortIn *a2, u32 a3, s64 x8_0);
 s64 nxNetPiaStringGetSize(s64 a1);
 void nxNetEmptyFuncD(void);
-s64 nxNetDeleteThunkB(void *a1);
+void nxNetDeleteThunkB(void *p);
 s64 nxNetPiaStringSetCharsWide(nxNetPiaStringBuffer *a1, nxNetPiaStringSourceWide *a2, u32 a3, s32 a4, s64 a5);
 void nxNetEmptyFuncE(void);
 s64 nxNetDeleteAdjustedThisB(s64 a1);
@@ -741,7 +741,7 @@ s64 nxNetCallVf6AdjustedThisB(s64 a1, errMsgWire *a2, errMsgWire *a3, u32 a4, s6
 s64 nxNetBaseVf7Thunk(s64 a1, errMsgLongIn *a2, u32 a3, s64 x8_0);
 s64 nxNetPiaStringGetLengthThunk(s64 a1);
 s64 nxNetRecordClear(nxNetClearedRecord *a0);
-s64 nxNetDeleteThunk(void *a1);
+void nxNetDeleteThunk(void *p);
 s64 nxNetStringBufSet(nxNetPiaStringBuffer *a1, nxNetStringChars *a2, u32 a3, s32 a4, s64 a5);
 void nxNetNop(void);
 s64 nxNetDeleteAdjustedThunk(s64 a1);
