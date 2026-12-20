@@ -25,7 +25,7 @@ INCLUDE_ASM(itfPanelMapSetSelectNo);
 INCLUDE_ASM(itfMsgProgWindowCreate);
 void *itfPanelMapGetPersonaStatusSlot(void *a1)
 {
-    return a1 + 88;
+    return (u8 *)a1 + 88;
 }
 
 INCLUDE_ASM(itfPanelMapGetTaskContextSlot);

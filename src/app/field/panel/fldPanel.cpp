@@ -194,7 +194,7 @@ INCLUDE_ASM(fldPanelCoinClear);
 INCLUDE_ASM(fldPanelDrawLockOn);
 INCLUDE_ASM(fldPanelRenderCallbackHigh);
 INCLUDE_ASM(fldPanelRenderOverlay);
-s64 fldPanelRenderStateDefault(void)
+void fldPanelRenderStateDefault(void)
 {
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);

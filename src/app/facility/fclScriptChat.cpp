@@ -267,7 +267,7 @@ INCLUDE_ASM(_ZN15appSaveDataTaskD1Ev);
 INCLUDE_ASM(_ZN15appSaveDataTask7DestroyEv);
 INCLUDE_ASM(_ZN15appSaveDataTask9GetTypeIdEv);
 INCLUDE_ASM(itfChatTaskUpdate);
-s64 cmpChatShdTaskDestroy(gfdTask *task)
+void cmpChatShdTaskDestroy(gfdTask *task)
 {
     cmpChatTask *pWork = (cmpChatTask *)task->workData;
 

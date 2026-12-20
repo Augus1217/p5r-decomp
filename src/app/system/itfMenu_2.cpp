@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/system/itfMenu_2.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fguBustupSetBaseParam);
 INCLUDE_ASM(fguBustupSetSlotState);

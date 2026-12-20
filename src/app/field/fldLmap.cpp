@@ -56,14 +56,14 @@ INCLUDE_ASM(fldLmapArrowPulseUpdate);
 INCLUDE_ASM(fldPanelLmapDraw);
 INCLUDE_ASM(fldLmapIconDraw);
 
-s64 fldLmapFtdSetupLine()
+void fldLmapFtdSetupLine(void)
 {
 }
 
 INCLUDE_ASM(fldLmapFtdSetupStation);
 INCLUDE_ASM(fldLmapFtdSetupFare);
 
-s64 fldLmapFtdSetupCorpName()
+void fldLmapFtdSetupCorpName(void)
 {
 }
 

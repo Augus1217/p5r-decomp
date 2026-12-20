@@ -15,14 +15,14 @@ INCLUDE_ASM(utlTableInfoDecodeStart);
 INCLUDE_ASM(utlTableInfoDecodeThread);
 INCLUDE_ASM(utlTableInfoDecodeUpdate);
 INCLUDE_ASM(utlTableInfoDecodeEnd);
-s64 utlTableInfoDecodeAlloc(s64 a1, s64 a2)
+void *utlTableInfoDecodeAlloc(s64 a1, s64 size)
 {
-    return gfdMemAllocCore(a2);
+    return gfdMemAllocCore(size);
 }
 
-s64 utlTableInfoDecodeFree(s64 a1, s64 a2)
+void utlTableInfoDecodeFree(s64 a1, void *p)
 {
-    gfdMemFree(a2);
+    gfdMemFree(p);
 }
 
 INCLUDE_ASM(utlIntValueReset);
