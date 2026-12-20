@@ -8,6 +8,8 @@
 #include "app/facility/fclShopBaseCount.h"
 #include "app/facility/fclVintage.h"
 #include "app/facility/combine/fclCombineMisc.h"
+#include "app/facility/combine/fclCmbRootColor.h"
+#include "app/facility/fclCombine.h"
 
 s32 fclScript_CALL_WEAPON_SHOP()
 {
@@ -35,10 +37,62 @@ s32 fclScript_CALL_WEAPON_SHOP_EX(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 26/33 words differ
+s32 fclScript_CALL_WEAPON_SHOP_EX(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (fclShopBaseGetState() & 1)
+    {
+        if (timer == 0)
+        {
+            fclShopBaseHelpTaskWaitStart();
+            return 0;
+        }
+        if (fclShopBaseCheckWait() & 1)
+        {
+            return 1;
+        }
+        return 0;
+    }
+    if (timer == 0)
+    {
+        fclWeaponStartEx(nullptr);
+        return 0;
+    }
+    if (timer >= 6 && (fclWeaponCheckEnd() & 1) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_EX);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 1/16 words differ
+s64 fclScript_CALL_WEAPON_SHOP_DATA_LOAD(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (timer == 0)
+    {
+        fclWeaponStartEx(nullptr);
+    }
+    else if (timer >= 6 && (scrGetCommandTimer() & 1) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_DATA_LOAD);
+#endif
+
 INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_END);
 
 s32 fclScript_CALL_ITEM_SHOP()
@@ -70,10 +124,67 @@ s32 fclScript_CALL_ITEM_SHOP_EX(void)
 INCLUDE_ASM(fclScript_CALL_ITEM_SHOP_EX);
 #endif
 
+#ifdef NON_MATCHING
+// 1/16 words differ
+s64 fclScriptCallItemShop(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (timer == 0)
+    {
+        fclItemStartEx(nullptr);
+    }
+    else if (timer >= 6 && (scrGetCommandTimer() & 1) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fclScriptCallItemShop);
-INCLUDE_ASM(fclScript_CALL_COMBINE_SHOP);
-INCLUDE_ASM(fclScript_SET_COMBINE_SPECIAL_MODE);
+#endif
+
+s32 fclScript_CALL_COMBINE_SHOP(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (timer == 0)
+    {
+        fclCmbRootStart(nullptr);
+    }
+    else if (timer >= 6 && (fclCmbRootCheckEnd() & 1) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+
+s64 fclScript_SET_COMBINE_SPECIAL_MODE(void)
+{
+    fclCombineSetSpecialMode(scrGetIntPara(0) == 1);
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// 1/16 words differ
+s64 fclScript_CALL_STAMP_SHOP(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (timer == 0)
+    {
+        fclStampShopTaskStart(nullptr);
+    }
+    else if (timer >= 6 && (fclStampShopCheckEnd() & 1) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fclScript_CALL_STAMP_SHOP);
+#endif
+
 INCLUDE_ASM(fclScript_FCL_SHOP_CHANGE_FLAG);
 s64 fclScript_RESET_INJECTION_EFFECT(void)
 {
@@ -125,7 +236,12 @@ s64 fclScript_CHECK_PUBLIC_SHOP_STOCK(void)
 }
 
 #else
-INCLUDE_ASM(fclScript_CHECK_PUBLIC_SHOP_STOCK);
+s64 fclScript_CHECK_PUBLIC_SHOP_STOCK(void)
+{
+    scrSetIntReturnValue(fclPublicShopCheckStock(scrGetIntPara(0)));
+    return 1;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -139,7 +255,12 @@ s64 fclScript_GET_PUBLIC_SHOP_BUY_TYPE_NUM(void)
 }
 
 #else
-INCLUDE_ASM(fclScript_GET_PUBLIC_SHOP_BUY_TYPE_NUM);
+s64 fclScript_GET_PUBLIC_SHOP_BUY_TYPE_NUM(void)
+{
+    scrSetIntReturnValue(fclPublicShopGetBuyTypeNum(scrGetIntPara(0)));
+    return 1;
+}
+
 #endif
 
 INCLUDE_ASM(fclScript_GET_PUBLIC_SHOP_ITEM_ID);
@@ -154,7 +275,14 @@ s64 fclScript_GET_PUBLIC_SHOP_ITEM_BUY_NUM(void)
 }
 
 #else
-INCLUDE_ASM(fclScript_GET_PUBLIC_SHOP_ITEM_BUY_NUM);
+s64 fclScript_GET_PUBLIC_SHOP_ITEM_BUY_NUM(void)
+{
+    s32 choice = scrGetIntPara(0);
+    s32 itemId = scrGetIntPara(1);
+    scrSetIntReturnValue(fclPublicShopGetItemBuyNum(choice, itemId));
+    return 1;
+}
+
 #endif
 
 INCLUDE_ASM(fclScript_CHECK_PUBLIC_SHOP_SET_ITEM);
@@ -169,7 +297,12 @@ s64 fclScript_GET_PUBLIC_SHOP_SET_ITEM_PACK_NUM(void)
 }
 
 #else
-INCLUDE_ASM(fclScript_GET_PUBLIC_SHOP_SET_ITEM_PACK_NUM);
+s64 fclScript_GET_PUBLIC_SHOP_SET_ITEM_PACK_NUM(void)
+{
+    scrSetIntReturnValue(fclShopBaseGetPackState(scrGetIntPara(0)));
+    return 1;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -183,7 +316,14 @@ s64 fclScript_GET_PUBLIC_SHOP_SET_ITEM_PACK_ITEM_ID(void)
 }
 
 #else
-INCLUDE_ASM(fclScript_GET_PUBLIC_SHOP_SET_ITEM_PACK_ITEM_ID);
+s64 fclScript_GET_PUBLIC_SHOP_SET_ITEM_PACK_ITEM_ID(void)
+{
+    s32 a1 = scrGetIntPara(0);
+    s32 a2 = scrGetIntPara(1);
+    scrSetIntReturnValue(fclShopBaseGetPackItemId(a1, a2));
+    return 1;
+}
+
 #endif
 
 s64 fclScript_PUBLIC_SHOP_BUY_ITEM_COPY(void)

@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDev_5.h"
+#include "target/core/src/graphics/gfdRenderDevice.h"
+#include "lib/needle/needle/DeviceObject.h"
+#include "lib/needle/needle/ResourceArray.h"
 
 s32 gfdDevReturnZero2(void)
 {
@@ -26,9 +29,22 @@ s64 gfdDevReturnZero4()
     return 0;
 }
 
-INCLUDE_ASM(_ZN15gfdRenderDevice7ReleaseEv);
-INCLUDE_ASM(_ZN15gfdRenderDevice10SetPreviewEl);
-INCLUDE_ASM(_ZN15gfdRenderDevice11SetViewportEl);
+s64 gfdRenderDevice::Release()
+{
+    hh::needle::ReleaseNoop((s64)this);
+    return needleFree((s64)this);
+}
+
+s64 gfdRenderDevice::SetPreview(s64 a0)
+{
+    return GetPreviewRef()->SetPreview(a0);
+}
+
+s64 gfdRenderDevice::SetViewport(s64 a0)
+{
+    return GetPreviewContext()->SetViewport(a0);
+}
+
 void gfdDevNop6(s64 s64)
 {
 }
@@ -44,6 +60,11 @@ s32 gfdDevReturnZero6(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(gfdDevReturnZero6);
+s32 gfdDevReturnZero6()
+{
+    return 0;
+}
+
 #endif

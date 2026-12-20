@@ -1,11 +1,24 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDev_3.h"
 
-INCLUDE_ASM(gfdDevCsNop0);
+void gfdDevCsNop0(void)
+{
+}
+
 INCLUDE_ASM(gfdDevCsNop1);
-INCLUDE_ASM(gfdDevCsNop2);
-INCLUDE_ASM(gfdDevCsReturnZero0);
-INCLUDE_ASM(gfdDevCsNop3);
+void gfdDevCsNop2(void)
+{
+}
+
+s32 gfdDevCsReturnZero0()
+{
+    return 0;
+}
+
+void gfdDevCsNop3(void)
+{
+}
+
 INCLUDE_ASM(gfdDevCsGetEmptyString);
 INCLUDE_ASM(gfdDevCsReturnZero1);
 INCLUDE_ASM(nxHidIsPadStyle1);

@@ -28,7 +28,17 @@ INCLUDE_ASM(gfdGpuBufferLock);
 INCLUDE_ASM(gfdGpuBufferUnlock);
 INCLUDE_ASM(gfdGpuBufferCreate);
 INCLUDE_ASM(nxGfxCreateGpuBufferMemory);
-INCLUDE_ASM(gfdGpuBufferRelease);
+void gfdGpuBufferRelease(gfdGpuBufferRef *a0)
+{
+    if (a0->pObject)
+    {
+        delete a0->pObject;
+    }
+    a0->pObject = nullptr;
+    a0->pOwner = 0;
+    gfdChipFree(a0);
+}
+
 INCLUDE_ASM(gfdGpuBufferMutexInitialize);
 INCLUDE_ASM(_ZN14gfdGfxResourceD1Ev);
 INCLUDE_ASM(_ZN14gfdGfxResourceD0Ev);

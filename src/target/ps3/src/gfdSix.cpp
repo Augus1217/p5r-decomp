@@ -1,19 +1,77 @@
 #include "include_asm.h"
 #include "target/ps3/src/gfdSix.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(gfdSixAxisPrimarySetMode);
-INCLUDE_ASM(gfdSixAxisPrimaryGetMode);
+s64 gfdSixAxisPrimaryGetMode(gfdBufferStream *a0)
+{
+    return (u32)a0->m_State;
+}
+
 INCLUDE_ASM(gfdSixAxisPrimaryGetStates);
-INCLUDE_ASM(gfdSixAxisPrimaryResetFusion);
-INCLUDE_ASM(gfdDevNop2);
+void gfdSixAxisPrimaryResetFusion(gfdBufferStream *a0)
+{
+    if (a0->m_Count >= 1)
+    {
+        s64 i = 0;
+        u8 *pHandle = a0->m_unkc;
+        do
+        {
+            j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got((nn::hid::SixAxisSensorHandle *)pHandle);
+            i++;
+            pHandle += 4;
+        } while (i < a0->m_Count);
+    }
+}
+
+void gfdDevNop2(s64 s64)
+{
+}
+
 INCLUDE_ASM(_ZN13gfdBufferSinkD0Ev);
 INCLUDE_ASM(gfdSixAxisAltSetMode);
-INCLUDE_ASM(gfdSixAxisAltGetMode);
+s64 gfdSixAxisAltGetMode(gfdBufferSink *a0)
+{
+    return (u32)a0->m_State;
+}
+
 INCLUDE_ASM(gfdSixAxisAltGetStates);
-INCLUDE_ASM(gfdSixAxisAltResetFusion);
+void gfdSixAxisAltResetFusion(gfdBufferSink *a0)
+{
+    if (a0->m_Count >= 1)
+    {
+        s64 i = 0;
+        u8 *pHandle = a0->m_unkc;
+        do
+        {
+            j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got((nn::hid::SixAxisSensorHandle *)pHandle);
+            i++;
+            pHandle += 4;
+        } while (i < a0->m_Count);
+    }
+}
+
 INCLUDE_ASM(_ZN14gfdBufferQueueD0Ev);
 INCLUDE_ASM(gfdSixAxisExtSetMode);
-INCLUDE_ASM(gfdSixAxisExtGetMode);
+s64 gfdSixAxisExtGetMode(gfdBufferQueue *a0)
+{
+    return (u32)a0->m_State;
+}
+
 INCLUDE_ASM(gfdSixAxisExtGetStates);
-INCLUDE_ASM(gfdSixAxisExtResetFusion);
+void gfdSixAxisExtResetFusion(gfdBufferQueue *a0)
+{
+    if (a0->m_Count >= 1)
+    {
+        s64 i = 0;
+        u8 *pHandle = a0->m_unkc;
+        do
+        {
+            j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got((nn::hid::SixAxisSensorHandle *)pHandle);
+            i++;
+            pHandle += 4;
+        } while (i < a0->m_Count);
+    }
+}
+
 INCLUDE_ASM(_ZN13gfdRingBufferD0Ev);

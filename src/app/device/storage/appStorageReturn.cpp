@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/device/storage/appStorageReturn.h"
 #include "app/device/storage/appStorage.h"
+#include "app/device/nx/savedata/appSave_3.h"
 
 INCLUDE_ASM(appStorageSlotSaveStart);
 INCLUDE_ASM(appStorageSlotSavePoll);
@@ -32,14 +33,23 @@ s32 appStorageSlotEraseGetResult(s64 a1, s64 a2)
 INCLUDE_ASM(appStorageSlotEraseGetResult);
 #endif
 
-INCLUDE_ASM(appStorageMountBegin);
+s64 appStorageMountBegin(void)
+{
+    appSaveDataTaskPrepare();
+    appSaveDataTaskBegin();
+    return 1;
+}
 
 s32 appStorageMountPoll()
 {
     return 1;
 }
 
-INCLUDE_ASM(appStorageStartupBegin);
+s64 appStorageStartupBegin(void)
+{
+    appSaveDataTaskEnd();
+    return 1;
+}
 
 s32 appStorageStartupPoll()
 {

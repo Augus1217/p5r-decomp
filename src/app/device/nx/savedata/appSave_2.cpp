@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appSave_2.h"
+#include "app/device/nx/savedata/appDeviceTicket.h"
+#include "app/device/nx/savedata/appHandle.h"
 
 INCLUDE_ASM(j_appSaveDataNop);
 INCLUDE_ASM(_ZN13appDeviceUnitD0Ev);
@@ -34,9 +36,17 @@ void appDeviceNoop(s64 arg)
 INCLUDE_ASM(_ZN17appDeviceExporterD0Ev);
 INCLUDE_ASM(_ZN17appDeviceExporter5CloneEv);
 INCLUDE_ASM(_ZN17appDeviceExporter6ExportEP18appDeviceParam_tag);
-INCLUDE_ASM(_ZN17appDeviceExporter7OnResetEv);
+void appDeviceExporter::OnReset()
+{
+}
+
 INCLUDE_ASM(_ZN17appDeviceExporter7DestroyEv);
-INCLUDE_ASM(_ZN17appDeviceExporter8DispatchEPl);
+s64 appDeviceExporter::Dispatch(s64 *a0)
+{
+    s64 arg = *a0;
+    return ((s64 (*)(s64, s64))m_pFunc)(m_Arg, arg);
+}
+
 INCLUDE_ASM(_ZN14appDeviceSlotAC1El);
 INCLUDE_ASM(_ZN14appDeviceSlotAD1Ev);
 INCLUDE_ASM(_ZN14appDeviceSlotAD0Ev);
