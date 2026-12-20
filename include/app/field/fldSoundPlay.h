@@ -6,11 +6,13 @@
 /// Size 0x18.
 typedef struct fldNodeAllocOps_tag
 {
-    u8 pPrev[16]; ///< 0x0
-    s64 pAllocNode; ///< 0x10
+    void *unk0; ///< 0x0
+    void *unk8; ///< 0x8
+    void *(*pAllocNode)(void *); ///< 0x10
 } fldNodeAllocOps;
 SIZE_ASSERT(fldNodeAllocOps, 24);
-OFFSET_ASSERT(fldNodeAllocOps, pPrev, 0);
+OFFSET_ASSERT(fldNodeAllocOps, unk0, 0);
+OFFSET_ASSERT(fldNodeAllocOps, unk8, 8);
 OFFSET_ASSERT(fldNodeAllocOps, pAllocNode, 16);
 
 /// Size 0x50.

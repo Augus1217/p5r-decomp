@@ -44,7 +44,6 @@ public:
     virtual ~MUSEUM();
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
-    virtual s64 TryActionEndTurn();
     virtual bool GetBossFlag();
     virtual s64 Reset();
     virtual s64 GetResultFlag();
@@ -61,6 +60,7 @@ public:
     bool ActionAIEnd();
     bool IsLookingTargetOnCommandview();
     s64 ActionEndTurn(btl::Package *a0);
+    s64 TryActionEndTurn();
     bool CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, btlBossMUSEUMSelectTargetsParam *a3, s16 a4);
     s64 Update(btlBossMUSEUMActionBeginBoss *a0, btlBossMUSEUMActionBeginParam *a1);
     void SetParam(s64 a0, btlBossMUSEUMActionEndParam *a1, btlBossMUSEUMSelectTargetsParam *a2);

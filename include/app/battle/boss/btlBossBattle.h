@@ -8,7 +8,7 @@ class btlBossBattle
 {
 public:
     u8 m_unk8[44]; ///< 0x8
-    u8 m_bInitialized; ///< 0x34
+    bool m_bInitialized; ///< 0x34
     u8 m_unk35[3]; ///< 0x35
     s32 m_State; ///< 0x38
     u8 m_unk3c[4]; ///< 0x3C
@@ -16,7 +16,7 @@ public:
     virtual ~btlBossBattle();
     virtual void BossPlayEventSe();
     virtual s64 BossIsActive();
-    virtual s64 HideModel();
+    virtual void HideModel();
     virtual void Initialize(btl::Package *pkg);
     virtual s64 SortOrder(btl::Package *a0, btlBossUnitList *a1);
     virtual void StartCharacterOrder(void *a0);
@@ -25,8 +25,8 @@ public:
     virtual void OnUpdate();
     virtual s64 NopUpdate();
     virtual void SetupBattle(btl::Package *a0);
-    virtual s64 IsInitialized();
-    virtual s64 OnDefeated();
+    virtual bool IsInitialized();
+    virtual void OnDefeated();
     virtual s64 NopReset();
     virtual s64 NopInit();
     virtual s64 Load();

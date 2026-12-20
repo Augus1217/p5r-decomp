@@ -3,22 +3,12 @@
 #include "types.h"
 #include "forward.h"
 
-class btlFieldObject
-{
-public:
-    // layout unknown: no IDB struct
-    ~btlFieldObject();
-};
-
 /// Size 0x70.
 struct btlUnitList_fields
 {
     fldNodeAllocOps *m_pAllocOps; ///< 0x0
-    s8 m_pHead; ///< 0x8
-    u8 m_unk11[3]; ///< 0x9
-    s32 m_Mode; ///< 0xC
-    s32 m_Id; ///< 0x10
-    s32 m_Stage; ///< 0x14
+    void *m_pHead; ///< 0x8
+    void *m_pTail; ///< 0x10
     s32 m_Count; ///< 0x18
     s16 m_Index; ///< 0x1C
     u8 m_unk26[2]; ///< 0x1E
@@ -38,10 +28,7 @@ struct btlUnitList_fields
 SIZE_ASSERT(btlUnitList_fields, 112);
 OFFSET_ASSERT(btlUnitList_fields, m_pAllocOps, 0);
 OFFSET_ASSERT(btlUnitList_fields, m_pHead, 8);
-OFFSET_ASSERT(btlUnitList_fields, m_unk11, 9);
-OFFSET_ASSERT(btlUnitList_fields, m_Mode, 12);
-OFFSET_ASSERT(btlUnitList_fields, m_Id, 16);
-OFFSET_ASSERT(btlUnitList_fields, m_Stage, 20);
+OFFSET_ASSERT(btlUnitList_fields, m_pTail, 16);
 OFFSET_ASSERT(btlUnitList_fields, m_Count, 24);
 OFFSET_ASSERT(btlUnitList_fields, m_Index, 28);
 OFFSET_ASSERT(btlUnitList_fields, m_unk26, 30);
@@ -172,44 +159,6 @@ public:
 };
 SIZE_ASSERT(btlFieldObjectGame, 120);
 OFFSET_ASSERT(btlFieldObjectGame, fields, 8);
-
-/// Size 0x78.
-typedef struct btlFieldObject_tag
-{
-    s64 pVtbl; ///< 0x0
-    s64 childList; ///< 0x8
-    s64 unk10; ///< 0x10
-    s64 unk18; ///< 0x18
-    s32 unk20; ///< 0x20
-    u8 unk24[4]; ///< 0x24
-    s64 pHandler; ///< 0x28
-    s64 pRes; ///< 0x30
-    s64 pUnit; ///< 0x38
-    s32 state; ///< 0x40
-    u8 unk44[4]; ///< 0x44
-    s64 subObj; ///< 0x48
-    s64 listHead; ///< 0x50
-    s64 unk58; ///< 0x58
-    s32 unk60; ///< 0x60
-    u8 unk64[20]; ///< 0x64
-} btlFieldObject_t;
-SIZE_ASSERT(btlFieldObject_t, 120);
-OFFSET_ASSERT(btlFieldObject_t, pVtbl, 0);
-OFFSET_ASSERT(btlFieldObject_t, childList, 8);
-OFFSET_ASSERT(btlFieldObject_t, unk10, 16);
-OFFSET_ASSERT(btlFieldObject_t, unk18, 24);
-OFFSET_ASSERT(btlFieldObject_t, unk20, 32);
-OFFSET_ASSERT(btlFieldObject_t, unk24, 36);
-OFFSET_ASSERT(btlFieldObject_t, pHandler, 40);
-OFFSET_ASSERT(btlFieldObject_t, pRes, 48);
-OFFSET_ASSERT(btlFieldObject_t, pUnit, 56);
-OFFSET_ASSERT(btlFieldObject_t, state, 64);
-OFFSET_ASSERT(btlFieldObject_t, unk44, 68);
-OFFSET_ASSERT(btlFieldObject_t, subObj, 72);
-OFFSET_ASSERT(btlFieldObject_t, listHead, 80);
-OFFSET_ASSERT(btlFieldObject_t, unk58, 88);
-OFFSET_ASSERT(btlFieldObject_t, unk60, 96);
-OFFSET_ASSERT(btlFieldObject_t, unk64, 100);
 
 /// Size 0x10.
 typedef struct fldParticipateEncountEntry_tag

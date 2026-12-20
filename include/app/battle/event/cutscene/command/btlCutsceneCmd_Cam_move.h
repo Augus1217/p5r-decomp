@@ -97,12 +97,16 @@ OFFSET_ASSERT(btlCamPathItem, unk8, 8);
 /// Size 0x10.
 typedef struct btlCameraTargetPosition_tag
 {
-    s64 xy; ///< 0x0
-    s64 z; ///< 0x8
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+    f32 pad; ///< 0xC
 } btlCameraTargetPosition;
 SIZE_ASSERT(btlCameraTargetPosition, 16);
-OFFSET_ASSERT(btlCameraTargetPosition, xy, 0);
+OFFSET_ASSERT(btlCameraTargetPosition, x, 0);
+OFFSET_ASSERT(btlCameraTargetPosition, y, 4);
 OFFSET_ASSERT(btlCameraTargetPosition, z, 8);
+OFFSET_ASSERT(btlCameraTargetPosition, pad, 12);
 
 /// Size 0x48.
 typedef struct btlCutsceneCamContext_tag

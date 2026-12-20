@@ -728,7 +728,7 @@ namespace hh { namespace needle { s64 nxGfxSamplerCreate(needleDevice *a0, needl
 namespace hh { namespace needle { s32 CreateDevice(needleResource **a1, s64 *a2, needleResource **a3, u32 a4, needleQueueParams *a5, needleDeviceParams *a6); } }
 namespace hh { namespace needle { s64 CreateCommandQueue(netWrapperItemList *a0, needleResource **a1, s64 a2, u32 a3, s32 *a4, u32 a5, u32 a6); } }
 namespace hh { namespace needle { s64 GpuAllocatorAlloc(needleGpuAllocator *allocator, u32 poolIndex, u32 size, needleGpuBufferSlice *slice); } }
-namespace hh { namespace needle { s64 GpuAllocatorGetOwnerPtr(needleGpuAllocatorRef *a0); } }
+namespace hh { namespace needle { s64 GpuAllocatorGetOwnerPtr(needleGpuAllocatorRef *a0, s64 a1); } }
 namespace hh { namespace needle { s32 CreateDynamicBuffer(needleObjectPool *a0, s64 a1, needleResource **a2); } }
 namespace hh { namespace needle { s64 DeviceIsSupported(); } }
 namespace hh { namespace needle { s64 nxGfxBufferDestruct(needleGfxResource *a0); } }

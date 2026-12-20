@@ -12,7 +12,6 @@ bool btlIsUnitEnemyFlagClear(s64 a0, s64 a1, btlBossActionData *a2);
 bool btlIsFlagUnset(s64 a1, btlActor *a2);
 s64 btlBossProsecutorIsEnemyEncounter(s64 a0, btlBossProsecutorEncountTable *a1, btlBossProsecutorUpdateWork *a2);
 void btlBossProsecutorCreateEncounterCutscene(s64 a1, btlBossProsecutorCutsceneSource *pSrc);
-s64 btlObjectCallIfFlag(btlVirtualCallObject *a0, btlActorFlags *a1);
 void btlNopEnter(s64 a0);
 void btlNopLeave(s64 a0);
 void btlNopUpdate(s64 a0);

@@ -2241,5 +2241,5 @@ namespace hh { namespace needle { void NoopBeginFrame(); } }
 namespace hh { namespace needle { void NoopInit(); } }
 namespace hh { namespace needle { void NoopTerm(s64 a0); } }
 namespace hh { namespace needle { s64 GpuAllocatorAllocZeroed(s64 a0, s64 a1, needleAllocContext *a2, u64 *a3, s64 a4); } }
-namespace hh { namespace needle { s64 GpuAllocatorGetOwner(s64 a0, s64 a1, needleAllocContextRef *a2); } }
+namespace hh { namespace needle { s64 GpuAllocatorGetOwner(s64 a0, s64 a1, needleAllocContextRef *a2, s64 a3); } }
 #endif

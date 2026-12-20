@@ -67,6 +67,7 @@ public:
     virtual ~TEACHER();
     virtual void Initialize(btl::Package *pkg);
     virtual void PhaseUpdate(btl::Package *a0);
+    virtual void TryActionEndTurn(btl::Package *pkg, btl::Action *pAction);
     virtual s64 IsLookingTargetOnCommandview(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
     virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
@@ -90,7 +91,6 @@ public:
     bool ActionReinforcement();
     void ActionEndTurn(btl::Package *package);
     virtual s64 ActionEndTurn(btl::Package *a0, btl::Action *a1);
-    s64 TryActionEndTurn(s64 a0, s64 a3);
     virtual s64 ActionDispatch(btl::Package *a0, btl::Action *a1);
     virtual s64 SkillLookTarget(btl::Package *a0, btl::Action *a1, u16 a2);
     void UnitUpdateControl(btl::Package *pkg, gfw::SmartPointer<btl::Unit> a1, f32 deltaTime);
@@ -103,9 +103,9 @@ public:
     virtual s64 AffectSkillEfficacy(btl::Package *a1, gfw::SmartPointer<btl::Action> a2, datSkillEfficacy const*a3, u32 a4);
     virtual s64 PlayInfoSupport_Command(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
     void CreateCutscene(btlBossTeacherResetCtx *ctx);
-    s64 ReadState(u32 *a0, s64 a1);
+    bool ReadState(u32 *pState, s64 a1, u16 id);
     void SetState(s64 a0);
-    s64 GetEnemyId(btlBossTeacherReleaseCtx *a0);
+    s32 GetEnemyId(btlBossTeacherReleaseCtx *a1);
     s64 IsSequenceDone(btlBossTeacherFinishCtx *a0);
 };
 } }

@@ -37,7 +37,6 @@ public:
     virtual ~LAST1();
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
-    virtual s64 TryActionEndTurn();
     virtual bool GetBossFlag();
     virtual s64 GetProgressId(btlBossLast1ProgressPackage *a0);
     virtual s64 GetEnemyScale(btlBossLast0TargetSphere *out, btlBossLast0TargetQuery *query);
@@ -57,6 +56,7 @@ public:
     s64 IsReady(btl::Package *a0, btl::CameraController *a1);
     void ActionFinish(btl::Package *x1_0, btl::Order *a1);
     void ActionEndTurn(btl::Package *a0, btlBossActionData *a1);
+    s64 TryActionEndTurn();
     void PhaseUpdate(btlPackageHeadBegin *a0);
     bool IsChangeSkillExtensionAnimation(s64 a0, btlActionRefIsChange *a1);
     s64 IsSwitchToChantSkillExtensionAnimation(s64 a0, btlAISelectAnchor *a1);
@@ -677,13 +677,16 @@ OFFSET_ASSERT(btlBossVictoryQuery, pUnitRef, 24);
 /// Size 0x10.
 typedef struct btlCameraEye_tag
 {
-    s64 xy; ///< 0x0
-    s32 z; ///< 0x8
-    u8 pad_c[4]; ///< 0xC
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+    f32 pad; ///< 0xC
 } btlCameraEye;
 SIZE_ASSERT(btlCameraEye, 16);
-OFFSET_ASSERT(btlCameraEye, xy, 0);
+OFFSET_ASSERT(btlCameraEye, x, 0);
+OFFSET_ASSERT(btlCameraEye, y, 4);
 OFFSET_ASSERT(btlCameraEye, z, 8);
+OFFSET_ASSERT(btlCameraEye, pad, 12);
 
 /// Size 0x280.
 typedef struct btlPackageHeadAttack_tag

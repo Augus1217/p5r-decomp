@@ -28,11 +28,8 @@ class btlUnitList
 {
 public:
     fldNodeAllocOps *m_pAllocOps; ///< 0x8
-    s8 m_pHead; ///< 0x10
-    u8 m_unk11[3]; ///< 0x11
-    s32 m_Mode; ///< 0x14
-    s32 m_Id; ///< 0x18
-    s32 m_Stage; ///< 0x1C
+    void *m_pHead; ///< 0x10
+    void *m_pTail; ///< 0x18
     s32 m_Count; ///< 0x20
     s16 m_Index; ///< 0x24
     u8 m_unk26[2]; ///< 0x26
@@ -150,10 +147,7 @@ public:
 SIZE_ASSERT(btlUnitList, 120);
 OFFSET_ASSERT(btlUnitList, m_pAllocOps, 8);
 OFFSET_ASSERT(btlUnitList, m_pHead, 16);
-OFFSET_ASSERT(btlUnitList, m_unk11, 17);
-OFFSET_ASSERT(btlUnitList, m_Mode, 20);
-OFFSET_ASSERT(btlUnitList, m_Id, 24);
-OFFSET_ASSERT(btlUnitList, m_Stage, 28);
+OFFSET_ASSERT(btlUnitList, m_pTail, 24);
 OFFSET_ASSERT(btlUnitList, m_Count, 32);
 OFFSET_ASSERT(btlUnitList, m_Index, 36);
 OFFSET_ASSERT(btlUnitList, m_unk26, 38);

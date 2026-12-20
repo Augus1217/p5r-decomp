@@ -20,7 +20,7 @@ public:
     u8 m_TargetW[36]; ///< 0x7C
 
     virtual ~CutsceneCmd_Cam();
-    CutsceneCmd_Cam();
+    CutsceneCmd_Cam(u32 type, char *pName, s32 a3);
     f32 Read(void **a0, btl::event::CutsceneDataHeader *a1);
     void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };

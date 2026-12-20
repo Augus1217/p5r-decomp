@@ -206,8 +206,8 @@ sub_666D30_ret_t *btlFontCreateJobScaled(long double a1, long double a2, s32 a3,
 s64 btlGuiDrawFontAtScreenWidth(char *a0, char a1, char a2);
 void btlRenderIndexedQuads(u32 prio, u8 primType, gfdIm2DVertexG4 *verts, s32 count, void *idx, s32 idxCount, u32 flags);
 s64 btlRenderQuads(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
-void btlPrimDrawRectScaled(s64 a0, s64 a1, s64 a2, s64 a3, char a4, f32 a5, f32 a6, long double a7, f32 a8, long double a9, long double a10, long double a11, long double a12);
-void btlDrawPolygonRect(s64 a0, s64 a1, s64 a2, s64 a3, f32 a4, f32 a5, long double a6, f32 a7, long double a8, long double a9, long double a10, long double a11, f32 a12, f32 a13);
+void btlPrimDrawRectScaled(polygonRectColor *a0, u32 a1, u32 a2, u32 a3, bool noScale, f32 x, f32 y, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
+void btlDrawPolygonRect(polygonRectColor *a0, u32 a1, u32 a2, u32 a3, f32 x, f32 y, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 offX, f32 offY);
 f32 btlScaleCurveSplit09(f32 a1);
 f32 btlScaleCurveSplit08(f32 a1);
 f32 btlScaleCurveSplit08Wide(f32 a0);

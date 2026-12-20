@@ -48,7 +48,6 @@ public:
 
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
-    virtual s64 TryActionEndTurn();
     virtual void GetLoopEffectList(btlBossActionData *a0, u64 *a1);
     virtual void GetLoopEffectListB(btlBossActionData *a0, u64 *a1);
     virtual s64 Load(btl::Package *a0);
@@ -58,6 +57,7 @@ public:
     void ActionPrepare(s64 a0, btlBossActionData *a1);
     s64 ActionAIStart(btl::Package *a0, btlBossActionData *a1);
     void ActionEndTurn(btl::Package *a0);
+    s64 TryActionEndTurn();
     s64 IsChangeSkillExtensionAnimation();
     s64 IsMainUnit(btlBossMainUnitQuery *a0);
     s64 ConsumeMainUnitFlag(btlBossMainUnitFlagQuery *a0);
@@ -103,6 +103,16 @@ OFFSET_ASSERT(btl::boss::LOKI, m_unk110, 272);
 OFFSET_ASSERT(btl::boss::LOKI, m_pTrackNodeAlt, 280);
 OFFSET_ASSERT(btl::boss::LOKI, m_pEffectTail, 288);
 OFFSET_ASSERT(btl::boss::LOKI, m_pTexture, 296);
+
+/// Size 0x278.
+typedef struct btlActorFlags_tag
+{
+    u8 body[628]; ///< 0x0
+    s32 flags; ///< 0x274
+} btlActorFlags;
+SIZE_ASSERT(btlActorFlags, 632);
+OFFSET_ASSERT(btlActorFlags, body, 0);
+OFFSET_ASSERT(btlActorFlags, flags, 628);
 
 /// Size 0x38.
 typedef struct btlBossActionData_tag

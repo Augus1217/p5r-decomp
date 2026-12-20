@@ -166,7 +166,7 @@ public:
     char IsAnimationEnd() const;
     void SetSize(gfw::Vec3 const&scale);
     char IsVisible() const;
-    void FadeIn(f32 a0);
+    void FadeIn(f32 time, f32 delay);
     s64 FadeOut(f32 a0);
     void SetCulled(char cull);
     void SetRealTime(char b);
