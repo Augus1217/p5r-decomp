@@ -1,11 +1,21 @@
 #include "include_asm.h"
 #include "app/field/fldNpc.h"
+#include "app/field/fldCurve.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fldNpcListFindById);
 INCLUDE_ASM(fldPtrArrayGet);
 INCLUDE_ASM(fldCurveApplyTransform);
 INCLUDE_ASM(fldNpcAllocate);
-INCLUDE_ASM(fldNpcFree);
+void fldNpcFree(fldNpc_t *pNpc)
+{
+    if (pNpc)
+    {
+        fldCurveFree((fldCurve_t *)pNpc->pPath);
+        gfdMemFree(pNpc);
+    }
+}
+
 INCLUDE_ASM(fldNpcClone);
 INCLUDE_ASM(fldNpcCtrlTask);
 INCLUDE_ASM(fldNpcCtrlUpdate);
@@ -15,7 +25,12 @@ INCLUDE_ASM(fldNpcCheckDataDivIndex);
 INCLUDE_ASM(fldNpcReload);
 INCLUDE_ASM(fldNpcSetSuspend);
 INCLUDE_ASM(fldNpcCtrlRemoveAllResource);
-INCLUDE_ASM(fldNpcRequestUpdate);
+void fldNpcRequestUpdate(fldNpcRequest *a0)
+{
+    if (a0)
+        setupNpcData((fldNpcSet *)a0->pNpcSet);
+}
+
 INCLUDE_ASM(setupNpcData);
 INCLUDE_ASM(fldNpcCtrlRemoveResource);
 INCLUDE_ASM(gfdNavGenerateThread);
@@ -24,7 +39,20 @@ INCLUDE_ASM(fldNpcSetDefMotion);
 INCLUDE_ASM(fldNpcFindById);
 INCLUDE_ASM(fldNpcSetEmoteAnim);
 INCLUDE_ASM(fldNpcCancelEngulf);
+#ifdef NON_MATCHING
+// 1/10 words differ
+fldNpcSlot *fldNpcSetRadius(f32 radius, gfdTask *task, s64 id)
+{
+    fldNpcSlot *result = fldNpcFindById(task, id);
+    if (!result)
+        return result;
+    result->radius = radius;
+    return result;
+}
+#else
 INCLUDE_ASM(fldNpcSetRadius);
+#endif
+
 INCLUDE_ASM(fldNpcIsFieldRes);
 INCLUDE_ASM(fldNpcSetFlag);
 INCLUDE_ASM(fldNpcResrcSetHoldFlag);
@@ -59,7 +87,13 @@ INCLUDE_ASM(fldNpcTestCollision);
 INCLUDE_ASM(fldNpcCtrlCheckScript);
 INCLUDE_ASM(fldNpcGetIconType);
 INCLUDE_ASM(fldNpcIsActive);
-INCLUDE_ASM(fldNpcCtrlGetIconTextNo);
+s32 fldNpcCtrlGetIconTextNo(fldNpcPack_t *pNpcPack)
+{
+    if (pNpcPack)
+        return pNpcPack->packHandle;
+    return 0;
+}
+
 INCLUDE_ASM(fldNpcCtrlCheckAutoScript);
 INCLUDE_ASM(fldNpcCtrlScriptTask);
 INCLUDE_ASM(fldNpcCtrlStartScriptPause);

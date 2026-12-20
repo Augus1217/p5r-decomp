@@ -1,5 +1,10 @@
 #include "include_asm.h"
 #include "app/shared/shdPersona.h"
+#include "app/camp/cmpDrawEffect.h"
+#include "app/camp/cmpDrawHelp.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/camp/cmpSet.h"
 
 INCLUDE_ASM(shdPersonaStatusNoop);
 
@@ -145,7 +150,11 @@ INCLUDE_ASM(shdPersonaSetWorkId);
 INCLUDE_ASM(shdPersonaParamUpSeqStart);
 INCLUDE_ASM(shdPersonaParamUpMain);
 INCLUDE_ASM(shdPersonaParamUpDell);
-INCLUDE_ASM(shdPersonaChkBonusState);
+bool shdPersonaChkBonusState(shdPersonaBonusState *a0)
+{
+    return a0->pEntry->state == 3;
+}
+
 INCLUDE_ASM(shdPersonaParamBonusStart);
 INCLUDE_ASM(shdPersonaSkillSelectSeqUpdate);
 INCLUDE_ASM(shdPersonaParamBonusFree);
@@ -167,11 +176,19 @@ INCLUDE_ASM(shdPersonaCreateDispTable);
 INCLUDE_ASM(shdPersonaSkillCardSeqStartEx);
 INCLUDE_ASM(shdPersonaSkillCardSeqMain);
 INCLUDE_ASM(shdPersonaSkillCardSeqDell);
-INCLUDE_ASM(shdPersonaSeqChkStateEnd);
+bool shdPersonaSeqChkStateEnd(shdPersonaSeqState *a0)
+{
+    return a0->pWork->state == 14;
+}
+
 INCLUDE_ASM(shdPersonaSeqChkStateLeftRight);
 INCLUDE_ASM(shdPersonaStatusAnimNone);
 INCLUDE_ASM(shdPersonaStatusAnim_RIGHT);
-INCLUDE_ASM(shdPersonaSeqGetResult);
+s32 shdPersonaSeqGetResult(shdPersonaSeqResult *a0)
+{
+    return a0->pWork->result;
+}
+
 INCLUDE_ASM(j_gfdTaskKill_4);
 INCLUDE_ASM(shdPersonaSkillSwapSeqStart);
 INCLUDE_ASM(shdPersonaSkillSwapSeqMain);
@@ -208,7 +225,11 @@ INCLUDE_ASM(shdPersonaCardIsStateAbove12);
 INCLUDE_ASM(shdPersonaCardIsState1Or4);
 INCLUDE_ASM(shdPersonaStatusFadeOutStart);
 INCLUDE_ASM(shdPersonaStatusFadeOutStartRight);
-INCLUDE_ASM(shdPersonaCardGetStateC);
+s32 shdPersonaCardGetStateC(shdPersonaCardSeqArgC *a0)
+{
+    return a0->pParam->kind;
+}
+
 INCLUDE_ASM(j_gfdTaskKill_7);
 INCLUDE_ASM(shdPersonaGetPersonaFileName);
 INCLUDE_ASM(shdPersonaRecordLevelAndMaxParams);
@@ -246,9 +267,19 @@ INCLUDE_ASM(shdMenuDraw);
 INCLUDE_ASM(shdSpriteDrawRotated);
 INCLUDE_ASM(shdPersonaBgCreate);
 INCLUDE_ASM(shdTexturePulseDraw);
-INCLUDE_ASM(shdScreenClear);
+s64 shdScreenClear(s64 a1)
+{
+    j_cmpDrawResetStateCurrentPrio(a1);
+    return cmpKeyHelpUpdate(0);
+}
+
 INCLUDE_ASM(shdCursorDraw);
-INCLUDE_ASM(cmpModelViewReset);
+s64 cmpModelViewReset(s64 a1)
+{
+    j_cmpDrawResetStateCurrentPrio(a1);
+    return cmpKeyHelpUpdate(0);
+}
+
 INCLUDE_ASM(shdPersonaUpdateParamReach);
 INCLUDE_ASM(fldPersonaModelViewUpdate);
 INCLUDE_ASM(shdPersonaDispCtlDrawDell);

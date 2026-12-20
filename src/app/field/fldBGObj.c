@@ -1,5 +1,9 @@
 #include "include_asm.h"
 #include "app/field/fldBGObj.h"
+#include "app/device/pakFile.h"
+#include "app/field/fldResource.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldBGObjCtrlInit);
 INCLUDE_ASM(fldBGObjReleaseRes);
@@ -105,7 +109,14 @@ INCLUDE_ASM(fldBGObjInsertSearchPath);
 INCLUDE_ASM(fldBGObjUpdateSoundPos);
 INCLUDE_ASM(fldBGObjUpdateSearchColor);
 INCLUDE_ASM(fldBGObjDoorOpenUpdate);
-INCLUDE_ASM(fldBGObjDoorOpenShutdown);
+void fldBGObjDoorOpenShutdown(gfdTask *id)
+{
+    gfdTask_tag_48_t *work = id->workData;
+    if (work->pTexture)
+        freePakFile((PAK_FILE *)work->pTexture);
+    gfdMemFree(work);
+}
+
 INCLUDE_ASM(fldBGObjTBoxOpenUpdate);
 INCLUDE_ASM(fldBGObjTBoxOpenShutdown);
 INCLUDE_ASM(fldBGObjTBoxGiveItems);

@@ -5,15 +5,31 @@ INCLUDE_ASM(fguBustupSetBaseParam);
 INCLUDE_ASM(fguBustupSetSlotState);
 INCLUDE_ASM(fguBustupRequestSlotChange);
 INCLUDE_ASM(itfBustupSetSlotMode);
-INCLUDE_ASM(itfModelInfoClear);
+void itfModelInfoClear(u64 * a0)
+{
+    *a0 = 0;
+}
+
 INCLUDE_ASM(itfModelInfoIsTarget);
 INCLUDE_ASM(itfMenuMirrorIndex);
-INCLUDE_ASM(itfCharaStateGetState);
+s32 itfCharaStateGetState(itfCharaState *a0)
+{
+    return a0->state;
+}
+
 INCLUDE_ASM(itfCharaGetDisplayState);
-INCLUDE_ASM(itfCharaStateIsEnabled);
+bool itfCharaStateIsEnabled(itfCharaState *a0)
+{
+    return a0->active != 0;
+}
+
 INCLUDE_ASM(itfMissionAcceGetEntry);
 INCLUDE_ASM(itfCharaGetEntryField);
-INCLUDE_ASM(itfModelInfoListGetCount);
+s32 itfModelInfoListGetCount(fldModelInfoList *a0)
+{
+    return a0->index;
+}
+
 INCLUDE_ASM(itfMenuMainDataInit);
 INCLUDE_ASM(itfMenuCursorSortLists);
 INCLUDE_ASM(itfMenuGaugeCheckDiscard);
@@ -35,10 +51,24 @@ INCLUDE_ASM(itfGaugeGetLevelName);
 INCLUDE_ASM(fldProcOptionSumValues);
 INCLUDE_ASM(itfMemberGetTableValue);
 INCLUDE_ASM(subCurveNew);
-INCLUDE_ASM(soundFreeIfSetA);
+void soundFreeIfSetA(void * pData)
+{
+    if (pData)
+    {
+        gfdMemFree(pData);
+    }
+}
+
 INCLUDE_ASM(itfNetMlpForward);
 INCLUDE_ASM(subBufferNew);
-INCLUDE_ASM(soundFreeIfSetB);
+void soundFreeIfSetB(void * pData)
+{
+    if (pData)
+    {
+        gfdMemFree(pData);
+    }
+}
+
 INCLUDE_ASM(itfNetConvForward);
 INCLUDE_ASM(itfNetOutputForward);
 INCLUDE_ASM(itfLayerForward);
@@ -47,7 +77,11 @@ INCLUDE_ASM(itfMenuPageIndexSet);
 INCLUDE_ASM(itfMenuMainResetSub);
 INCLUDE_ASM(itfMenuGetSelectState);
 INCLUDE_ASM(itfSparkEffectStart);
-INCLUDE_ASM(itfMenuTabCheckIdle);
+bool itfMenuTabCheckIdle(itfMenuTabWork *a0)
+{
+    return a0->isActive == 0;
+}
+
 INCLUDE_ASM(itfSparkEffectUpdate);
 INCLUDE_ASM(itfMenuPanelFlagStart);
 INCLUDE_ASM(itfMenuPanelPosCheckDone);
