@@ -116,7 +116,29 @@ void btl::action::Participate::FadeInAttachEffect(f32 time)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/34 words differ
+void btl::action::Participate::FadeInAttachEffect(f32 time)
+{
+    btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 0, time);
+    btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 1, time);
+    gfw::Effect *attach = m_pAttachEffect;
+    if (attach != nullptr)
+    {
+        attach->FadeIn(time, 0.0f);
+    }
+    gfw::Effect *attachSub = m_pAttachEffectSub;
+    if (attachSub != nullptr)
+    {
+        attachSub->FadeIn(time, 0.0f);
+    }
+    btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 2, time);
+    btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 3, time);
+}
+#else
 INCLUDE_ASM(_ZN3btl6action11Participate18FadeInAttachEffectEf);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl6action11Participate19FadeOutAttachEffectEf);

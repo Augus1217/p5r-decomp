@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_move.h"
+#include "app/battle/boss/btlBoss_LAST1.h"
 
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamC1EjPci);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamD1Ev);
@@ -35,5 +37,24 @@ void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/21 words differ
+void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
+{
+    if ((a0->flags & 4) != 0)
+    {
+        btlCameraTargetPosition target;
+        f32 z = a0->vEyeZ + a0->vTargetOffsetZ;
+        f32 y = a0->vEyeY + a0->vTargetOffsetY;
+        f32 x = a0->vEye + a0->vTargetOffset;
+        target.x = x;
+        target.y = y;
+        target.z = z;
+        btlEventCmdCamSetLookAt(a1, (btlCameraEye *)&a0->vEye, &target);
+    }
+}
+#else
 INCLUDE_ASM(btlEventCmdCamUpdateLookAt);
+#endif
+
 #endif

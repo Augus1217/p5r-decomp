@@ -5,6 +5,7 @@
 #include "app/system/font/frFont.h"
 #include "target/ps3/src/device/gfdDeviceRenderScreen.h"
 #include "target/core/src/graphics/gfdIm2D.h"
+#include "app/graphics/polygon/polygon.h"
 
 INCLUDE_ASM(_ZN3btl19CommandPanelUtility12TargetSelectEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEtPNS3_11PointerListIS6_EES9_j);
 INCLUDE_ASM(_ZN3btl19CommandPanelUtility15DrawTextMessageEP9sprWork_sPcR17gfdCommonVec2_tagfcj);
@@ -71,13 +72,27 @@ void btlRenderIndexedQuads(u32 prio, u8 primType, gfdIm2DVertexG4 *verts, s32 co
     }
     gfdIm2DRenderIndexedPrimitiveG4(prio, primType, verts, count, idx, idxCount, 1, flags);
 }
+
 #else
 INCLUDE_ASM(btlRenderIndexedQuads);
 #endif
 
 INCLUDE_ASM(btlRenderQuads);
-INCLUDE_ASM(btlPrimDrawRectScaled);
-INCLUDE_ASM(btlDrawPolygonRect);
+void btlPrimDrawRectScaled(polygonRectColor *a0, u32 a1, u32 a2, u32 a3, bool noScale, f32 x, f32 y, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
+{
+    if (!noScale)
+    {
+        x *= 1.5f;
+        y *= 1.5f;
+    }
+    plgPrimDataDrawInternal(a0, a1, a2, a3, x, y, a7, a8, a9, a10, a11, a12);
+}
+
+void btlDrawPolygonRect(polygonRectColor *a0, u32 a1, u32 a2, u32 a3, f32 x, f32 y, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 offX, f32 offY)
+{
+    plgPrimDataDrawInternal(a0, a1, a2, a3, x + offX * 1.5f, y + offY * 1.5f, a6, a7, a8, a9, a10, a11);
+}
+
 f32 btlScaleCurveSplit09(f32 a1)
 {
     f32 t = __builtin_fminf(a1 / 0.1f, 1.0f);

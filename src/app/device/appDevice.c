@@ -211,11 +211,31 @@ s32 appDeviceStubReturnZeroC()
 
 #endif
 
-INCLUDE_ASM(appDeviceStubReturnMinusOneA);
-INCLUDE_ASM(appDeviceStubReturnMinusOneB);
-INCLUDE_ASM(appDeviceStubReturnMinusOneC);
-INCLUDE_ASM(appDeviceStubReturnMinusOneD);
-INCLUDE_ASM(appDeviceStubReturnMinusOneE);
+s32 appDeviceStubReturnMinusOneA()
+{
+    return -1;
+}
+
+s32 appDeviceStubReturnMinusOneB()
+{
+    return -1;
+}
+
+s32 appDeviceStubReturnMinusOneC()
+{
+    return -1;
+}
+
+s32 appDeviceStubReturnMinusOneD()
+{
+    return -1;
+}
+
+s32 appDeviceStubReturnMinusOneE()
+{
+    return -1;
+}
+
 #ifdef NON_MATCHING
 // 1/2 words differ
 s32 appDeviceStubReturnZeroD(void)
@@ -242,7 +262,10 @@ s32 appDeviceStubReturnZeroD()
 #endif
 
 INCLUDE_ASM(appDeviceStubReturnArg);
-INCLUDE_ASM(appDeviceStubReturnMinusOneF);
+s32 appDeviceStubReturnMinusOneF()
+{
+    return -1;
+}
 
 void appEmptyFuncC(s64 arg)
 {

@@ -38,6 +38,7 @@ bool btl::Unit::IsReady() const
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(_ZNK3btl4Unit7IsReadyEv);
 #endif
@@ -52,8 +53,19 @@ f32 btl::Unit::GetCollisionHeight() const
     f32 height = m_Collision.m_Height;
     return height * ((gfw::Node *)m_spActor.m_p)->GetAverageScale();
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/10 words differ
+f32 btl::Unit::GetCollisionHeight() const
+{
+    f32 height = m_Collision.m_Height;
+    return height * ((gfw::Node *)m_spActor.m_p)->GetAverageScale();
+}
 #else
 INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionHeightEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionOffsetEv);
@@ -76,7 +88,35 @@ INCLUDE_ASM(btlUnitCanBeHit);
 INCLUDE_ASM(btlUnitGetSkillList);
 INCLUDE_ASM(_ZN3btl4Unit15AddDamageEffectEPNS_7PackageEi);
 INCLUDE_ASM(_ZN3btl4Unit14AddDamageMoneyEP19btlPackageMoney_tagji);
-INCLUDE_ASM(_ZN3btl4Unit10SetHitFlagEbb);
+void btl::Unit::SetHitFlag(bool bHit, bool bSet)
+{
+    s32 bits = m_StateBits;
+    if ((bits & 1) != 0 && m_Mode <= 1)
+    {
+        if (bSet)
+        {
+            m_Mode = 2;
+            if (bHit)
+            {
+                if ((bits & 8) == 0)
+                {
+                    m_StateBits = bits | 8;
+                    m_UID++;
+                }
+            }
+            else if ((bits & 8) != 0)
+            {
+                m_StateBits = bits & 0xFFFFFFF7;
+                m_UID--;
+            }
+        }
+        else
+        {
+            m_Mode = 4;
+        }
+    }
+}
+
 s32 btlEnemySetupEntry(btlEnemyUnit *unit, btlEnemySetupSource *src)
 {
     btlEnemySetup(unit, src);
@@ -84,9 +124,74 @@ s32 btlEnemySetupEntry(btlEnemyUnit *unit, btlEnemySetupSource *src)
 }
 
 INCLUDE_ASM(btlEnemySetup);
+#ifdef NON_MATCHING
+// 3/33 words differ
+void btl::Unit::UpdateEndTurnGauge(btlPackageEndTurn *pPackage, bool bEnable)
+{
+    if (bEnable)
+    {
+        datEncountTable *table = datEncountGetTable(pPackage->encountId);
+        s32 penalty = -3 * (5 - table->extraData27);
+        m_StateBits |= 2;
+        s32 gauge = penalty + m_Hp - 20;
+        if (gauge <= 30)
+        {
+            gauge = 30;
+        }
+        m_Hp = gauge;
+        m_Count++;
+    }
+    else
+    {
+        m_StateBits &= ~2;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl4Unit18UpdateEndTurnGaugeEP21btlPackageEndTurn_tagb);
+#endif
+
 INCLUDE_ASM(_ZN3btl4Unit17UpdateAttackGaugeEP20btlPackageAttack_tagii);
+#ifdef NON_MATCHING
+// 43/48 words differ
+s32 btl::Unit::IsGaugeReady(btlPackageGauge *a0, char a1)
+{
+    if (a1 & 1)
+    {
+        datEncountTable *table = datEncountGetTable(a0->encountId);
+        if (m_Step == 0)
+        {
+            return 1;
+        }
+        if (a0->encountId == 833 || (datCheckBadStatus((datUnit *)m_pWork, 0x200) & 1) != 0)
+        {
+            if (m_Count >= 1)
+            {
+                return 1;
+            }
+        }
+        else
+        {
+            u32 extra = table->extraData27;
+            if (extra - 1 >= 3)
+            {
+                s32 need = (extra <= 3) ? 1 : 4;
+                if (need <= m_Count)
+                {
+                    return 1;
+                }
+            }
+            else if ((u8)(extra - 1) + 1 <= m_Count)
+            {
+                return 1;
+            }
+        }
+    }
+    return (m_StateBits >> 2) & 1;
+}
+#else
 INCLUDE_ASM(_ZN3btl4Unit12IsGaugeReadyEP19btlPackageGauge_tagc);
+#endif
+
 void btl::Unit::ResetGauge()
 {
     m_StateBits &= 0xFFFFF9BF;

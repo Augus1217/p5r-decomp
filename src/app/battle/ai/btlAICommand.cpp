@@ -80,7 +80,17 @@ INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAIGet_UNIQUE_ALLY_CONDITIONEN3gfw12SmartPoi
 INCLUDE_ASM(btlAICommandGetUniqueAllySupportOff);
 INCLUDE_ASM(btlAICommandGetUniHojo2OffAllyList);
 INCLUDE_ASM(btlAICommandGetUniHojo2OffFr);
+#ifdef NON_MATCHING
+// 57/67 words differ
+s32 btlAICommandGetUniqueEnemySupportOff(gfw::SmartPointer<btl::Action> spAction, s64 a1, s64 a2, s64 a3)
+{
+    s32 result = btlAICommandGetUniHojo2OffEnemyList(spAction, a1, a2, a3);
+    return result;
+}
+#else
 INCLUDE_ASM(btlAICommandGetUniqueEnemySupportOff);
+#endif
+
 INCLUDE_ASM(btlAICommandGetUniHojo2OffEnemyList);
 INCLUDE_ASM(btlAICommandGetUniHojo2OffEn);
 INCLUDE_ASM(_ZN3btl2ai9AICommand32btlAIGet_UNIQUE_ENEMY_MOST_LEVELEN3gfw12SmartPointerINS_6ActionEEEj);
@@ -128,7 +138,16 @@ char btl::ai::AICommand::btlAISet_BADSTATUS(gfw::SmartPointer<btl::Action> a0, u
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/2 words differ
+char btl::ai::AICommand::btlAISet_BADSTATUS(gfw::SmartPointer<btl::Action> action, u32 argno)
+{
+    return -1;
+}
+#else
 INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAISet_BADSTATUSEN3gfw12SmartPointerINS_6ActionEEEj);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIChange_CAMERA_FIXEN3gfw12SmartPointerINS_6ActionEEEP13_VmathVector3S7_f);

@@ -14,6 +14,7 @@ __attribute__((gnu_inline)) inline btl::Boss::~Boss()
 btl::boss::EVENT_35A::~EVENT_35A()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35AD1Ev);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35AD0Ev);

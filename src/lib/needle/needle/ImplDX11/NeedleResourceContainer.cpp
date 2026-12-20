@@ -184,7 +184,10 @@ void hh::needle::NoopGetCommandBuffer(void *, s64)
 {
 }
 
-INCLUDE_ASM(_ZN2hh6needle14NoopBeginFrameEv);
+void hh::needle::NoopBeginFrame()
+{
+}
+
 INCLUDE_ASM(_ZN2hh6needle8NoopInitEv);
 
 void hh::needle::NoopTerm(s64)
