@@ -4386,6 +4386,7 @@ typedef struct btlCutsceneCmdEPLCharhelperPackageRef_tag btlCutsceneCmdEPLCharhe
 typedef struct btlCutsceneCmdEPLCharhelperUnitRef_tag btlCutsceneCmdEPLCharhelperUnitRef;
 typedef struct btlCutsceneCmdEPLCharunitAreaRef_tag btlCutsceneCmdEPLCharunitAreaRef;
 typedef struct btlCutsceneCmdEPLCharunitPackageRef_tag btlCutsceneCmdEPLCharunitPackageRef;
+typedef struct btlCutsceneCmdEPLCoordinateTarget btlCutsceneCmdEPLCoordinateTarget;
 typedef struct btlCutsceneCmdEnvBrightActionRef_tag btlCutsceneCmdEnvBrightActionRef;
 typedef struct btlCutsceneCmdEnvBrightAction_tag btlCutsceneCmdEnvBrightAction;
 typedef struct btlCutsceneCmdEnvBrightAreaList btlCutsceneCmdEnvBrightAreaList;
@@ -4429,7 +4430,6 @@ typedef struct btlCutsceneCmdPadRumbleStep_tag btlCutsceneCmdPadRumbleStep;
 typedef struct btlCutsceneCmdPathCurveHolder_tag btlCutsceneCmdPathCurveHolder;
 typedef struct btlCutsceneCmdPathMovePlayback_tag btlCutsceneCmdPathMovePlayback;
 typedef struct btlCutsceneCmdPathMoveTarget btlCutsceneCmdPathMoveTarget;
-typedef struct btlCutsceneCmdPathObject_tag btlCutsceneCmdPathObject;
 typedef struct btlCutsceneCmdPayload_tag btlCutsceneCmdPayload;
 typedef struct btlCutsceneCmdPersonaHideNode_t btlCutsceneCmdPersonaHideNode_t;
 typedef struct btlCutsceneCmdPersonaShowNode_t btlCutsceneCmdPersonaShowNode_t;
@@ -4456,7 +4456,6 @@ typedef struct btlCutsceneCmdUnitDyingCulledLink_t btlCutsceneCmdUnitDyingCulled
 typedef struct btlCutsceneCmdUnitDyingCulledNode_tag btlCutsceneCmdUnitDyingCulledNode;
 typedef struct btlCutsceneCmdUnitDyingCulledThis_tag btlCutsceneCmdUnitDyingCulledThis;
 typedef struct btlCutsceneCmdUnitHandle_tag btlCutsceneCmdUnitHandle;
-typedef struct btlCutsceneCmdUnitMoveObject_tag btlCutsceneCmdUnitMoveObject;
 typedef struct btlCutsceneCmdUnitParam_tag btlCutsceneCmdUnitParam;
 typedef struct btlCutsceneCmdUnitPlaneLink_tag btlCutsceneCmdUnitPlaneLink;
 typedef struct btlCutsceneCmdUnitPlaneNode_tag btlCutsceneCmdUnitPlaneNode;
@@ -4500,14 +4499,12 @@ typedef struct btlCutsceneEplPendingRelease btlCutsceneEplPendingRelease;
 typedef struct btlCutsceneEplUnitLink_tag btlCutsceneEplUnitLink;
 typedef struct btlCutsceneEpl_tag btlCutsceneEpl;
 typedef struct btlCutsceneExecuteBaseTypeInfo_tag btlCutsceneExecuteBaseTypeInfo;
-typedef struct btlCutsceneExecuteCmdRef_tag btlCutsceneExecuteCmdRef;
 typedef struct btlCutsceneExecuteHandler btlCutsceneExecuteHandler;
 typedef struct btlCutsceneExecuteListSetEntry_tag btlCutsceneExecuteListSetEntry;
 typedef struct btlCutsceneExecuteRecord_tag btlCutsceneExecuteRecord;
 typedef struct btlCutsceneExecuteSlot_tag btlCutsceneExecuteSlot;
 typedef struct btlCutsceneExecuteTypeInfo_tag btlCutsceneExecuteTypeInfo;
 typedef struct btlCutsceneExtra_tag btlCutsceneExtra;
-typedef struct btlCutsceneFadeState_tag btlCutsceneFadeState;
 typedef struct btlCutsceneFldColorState_tag btlCutsceneFldColorState;
 typedef struct btlCutsceneFldObjRotEndParam_tag btlCutsceneFldObjRotEndParam;
 typedef struct btlCutsceneFldObjRotRunParam_tag btlCutsceneFldObjRotRunParam;
@@ -4515,7 +4512,6 @@ typedef struct btlCutsceneGuiPanelPtr_tag btlCutsceneGuiPanelPtr;
 typedef struct btlCutsceneGuiTalkPtr_tag btlCutsceneGuiTalkPtr;
 typedef struct btlCutsceneHandleNode_tag btlCutsceneHandleNode;
 typedef struct btlCutsceneHandle_tag btlCutsceneHandle;
-typedef struct btlCutsceneHeaderColorFade_tag btlCutsceneHeaderColorFade;
 typedef struct btlCutsceneHeaderParamBlend_tag btlCutsceneHeaderParamBlend;
 typedef struct btlCutsceneModelEnd70_tag btlCutsceneModelEnd70;
 typedef struct btlCutsceneModelEndLink_tag btlCutsceneModelEndLink;
@@ -16736,13 +16732,16 @@ namespace btl { namespace event { struct CutsceneCmd_BCDPlay_random_98_t_0_t; } 
 namespace btl { namespace event { class CutsceneCmd_Base; } }
 namespace btl { namespace event { union CutsceneCmd_Base_28_u; } }
 namespace btl { namespace event { struct CutsceneCmd_Base_8_t_E8_t; } }
+namespace btl { namespace event { struct CutsceneCmd_Base_fields; } }
 namespace btl { namespace event { class CutsceneCmd_Cam; } }
 namespace btl { namespace event { class CutsceneCmd_Cam_Chara; } }
+namespace btl { namespace event { struct CutsceneCmd_Cam_Chara_fields; } }
 namespace btl { namespace event { class CutsceneCmd_Cam_Chara_fixed; } }
 namespace btl { namespace event { class CutsceneCmd_Cam_Chara_goto; } }
 namespace btl { namespace event { class CutsceneCmd_Cam_Chara_lerpAim; } }
 namespace btl { namespace event { class CutsceneCmd_Cam_Chara_look; } }
 namespace btl { namespace event { class CutsceneCmd_Cam_Chara_lookLine; } }
+namespace btl { namespace event { struct CutsceneCmd_Cam_Chara_lookLine_fields; } }
 namespace btl { namespace event { class CutsceneCmd_Cam_Chara_move; } }
 namespace btl { namespace event { class CutsceneCmd_Cam_Chara_view; } }
 namespace btl { namespace event { class CutsceneCmd_Cam_chant; } }
@@ -16774,6 +16773,7 @@ namespace btl { namespace event { class CutsceneCmd_EPL_Ex; } }
 namespace btl { namespace event { class CutsceneCmd_EPL_Ex_comb; } }
 namespace btl { namespace event { class CutsceneCmd_EPL_Object_helper; } }
 namespace btl { namespace event { class CutsceneCmd_EPL_Stage_helper; } }
+namespace btl { namespace event { struct CutsceneCmd_EPL_fields; } }
 namespace btl { namespace event { class CutsceneCmd_Env_DOF; } }
 namespace btl { namespace event { class CutsceneCmd_Env_bright; } }
 namespace btl { namespace event { class CutsceneCmd_Env_brightImmediate; } }
@@ -16812,6 +16812,7 @@ namespace btl { namespace event { class CutsceneCmd_Gui_damagePanel; } }
 namespace btl { namespace event { struct CutsceneCmd_ListLink; } }
 namespace btl { namespace event { class CutsceneCmd_ObjectList; } }
 namespace btl { namespace event { class CutsceneCmd_Path; } }
+namespace btl { namespace event { struct CutsceneCmd_Path_fields; } }
 namespace btl { namespace event { class CutsceneCmd_Path_object; } }
 namespace btl { namespace event { class CutsceneCmd_Persona_hide; } }
 namespace btl { namespace event { class CutsceneCmd_Persona_load; } }
@@ -16822,6 +16823,7 @@ namespace btl { namespace event { class CutsceneCmd_Snd_playSingle; } }
 namespace btl { namespace event { class CutsceneCmd_Snd_playUnit; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_Anim; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_AnimEx; } }
+namespace btl { namespace event { struct CutsceneCmd_Unit_Anim_fields; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_Color; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_Culled; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_Cylinder; } }
@@ -16830,10 +16832,12 @@ namespace btl { namespace event { class CutsceneCmd_Unit_Face; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_Helper; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_HelperGoto; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_HelperMove; } }
+namespace btl { namespace event { struct CutsceneCmd_Unit_Helper_fields; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_Outline; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_WeaponCulled; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_anim; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_crdSet; } }
+namespace btl { namespace event { struct CutsceneCmd_Unit_crdSet_fields; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_damage; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_grayscale; } }
 namespace btl { namespace event { struct CutsceneCmd_Unit_grayscale_90_t; } }
@@ -16864,7 +16868,7 @@ namespace btl { namespace event { class CutsceneCmd_padRumble_SPersona; } }
 namespace btl { namespace event { union CutsceneCmd_padRumble_S_68_u; } }
 namespace btl { namespace event { class CutsceneData; } }
 namespace btl { namespace event { struct CutsceneDataHeader; } }
-namespace btl { namespace event { struct CutsceneDataReader; } }
+namespace btl { namespace event { class CutsceneDataReader; } }
 namespace btl { namespace event { class CutsceneExecute; } }
 namespace btl { namespace event { struct CutsceneExecuteListSet; } }
 namespace btl { namespace event { struct CutsceneExecute_8_t_0_t; } }
@@ -17089,7 +17093,6 @@ typedef class btlCameraTargetRef_tag btlCameraTargetRef;
 typedef class btlControlRefHandle_tag btlControlRefHandle;
 typedef class btlControlRoutePathRequestListData_tag btlControlRoutePathRequestListData;
 typedef class btlCutsceneCmdCharaListData_tag btlCutsceneCmdCharaListData;
-class btlCutsceneCmdEPLCoordinateTarget;
 class btlCutsceneCmdUnitGrayscale;
 typedef class btlCutsceneCmdUnitNode_tag btlCutsceneCmdUnitNode;
 typedef class btlCutsceneEntryOwner_tag btlCutsceneEntryOwner;

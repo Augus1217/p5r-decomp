@@ -23,95 +23,67 @@ OFFSET_ASSERT(btl::event::CutsceneCmdPackage_8_t, m_bAttached, 256);
 
 namespace btl { namespace event { 
 /// Size 0x68.
-class CutsceneCmd_Env_fadeOut
+class CutsceneCmd_Env_fadeOut : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s32 m_Id; ///< 0x10
-    u8 m_unk14[16]; ///< 0x14
-    s8 m_Flags; ///< 0x24
-    u8 m_unk25[51]; ///< 0x25
     s32 m_FadeMode; ///< 0x58
     s32 m_FadeTime; ///< 0x5C
     u8 m_FadeFlag; ///< 0x60
-    u8 m_unk61[7]; ///< 0x61
 
     virtual ~CutsceneCmd_Env_fadeOut();
-    virtual s64 Read(void **a0, btl::event::CutsceneDataHeader *a1);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
-    virtual s64 AfterRun();
-    virtual s64 CutsceneCmd_Base_Run();
-    virtual s64 Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Env_fadeOut();
+    s64 Read(void **a0, btl::event::CutsceneDataHeader *a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Env_fadeOut, 104);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Env_fadeOut, m_unk8, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Env_fadeOut, m_Id, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Env_fadeOut, m_unk14, 20);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Env_fadeOut, m_Flags, 36);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Env_fadeOut, m_unk25, 37);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Env_fadeOut, m_FadeMode, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Env_fadeOut, m_FadeTime, 92);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Env_fadeOut, m_FadeFlag, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Env_fadeOut, m_unk61, 97);
 
 namespace btl { namespace event { 
 /// Size 0x58.
 class CutsceneCmd_Fld_objLoad : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk50[8]; ///< 0x50
-
     virtual ~CutsceneCmd_Fld_objLoad();
     virtual bool IsReady();
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Fld_objLoad();
-    static s64 Read(void **a0, btl::event::CutsceneDataHeader *a1);
+    void Read(void **a0, btl::event::CutsceneDataHeader *a1);
     s64 Load();
-    void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Fld_objLoad, 88);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objLoad, m_unk50, 80);
 
 namespace btl { namespace event { 
 /// Size 0x80.
-class CutsceneCmd_Fld_objPos : public CutsceneCmd_Base
+class alignas(16) CutsceneCmd_Fld_objPos : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk50[16]; ///< 0x50
+    u8 m_unk58[8]; ///< 0x58
     f32 m_PosX; ///< 0x60
     f32 m_PosY; ///< 0x64
     f32 m_PosZ; ///< 0x68
     u8 m_unk6c[4]; ///< 0x6C
     f32 m_Time; ///< 0x70
-    u8 m_unk74[12]; ///< 0x74
 
     virtual ~CutsceneCmd_Fld_objPos();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Fld_objPos();
-    static void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Fld_objPos, 128);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objPos, m_unk50, 80);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objPos, m_unk58, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objPos, m_PosX, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objPos, m_PosY, 100);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objPos, m_PosZ, 104);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objPos, m_unk6c, 108);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objPos, m_Time, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objPos, m_unk74, 116);
 
 namespace btl { namespace event { 
 /// Size 0x10.
@@ -130,28 +102,24 @@ namespace btl { namespace event {
 class CutsceneCmd_padRumble_L : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk50[8]; ///< 0x50
-    s32 m_LowFrequency; ///< 0x58
-    s32 m_LowAmplitude; ///< 0x5C
-    s32 m_HighFrequency; ///< 0x60
-    s32 m_HighAmplitude; ///< 0x64
-    s8 m_Mode; ///< 0x68
-    u8 m_unk69[7]; ///< 0x69
+    s32 m_nPower; ///< 0x58
+    s32 m_nOnceFrame; ///< 0x5C
+    s32 m_nOnceWait; ///< 0x60
+    s32 m_nRumbleNum; ///< 0x64
+    bool m_bRumbleEnable; ///< 0x68
 
     virtual ~CutsceneCmd_padRumble_L();
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_padRumble_L();
-    virtual s64 Run();
+    void Run();
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_padRumble_L, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_L, m_unk50, 80);
-OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_L, m_LowFrequency, 88);
-OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_L, m_LowAmplitude, 92);
-OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_L, m_HighFrequency, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_L, m_HighAmplitude, 100);
-OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_L, m_Mode, 104);
-OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_L, m_unk69, 105);
+OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_L, m_nPower, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_L, m_nOnceFrame, 92);
+OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_L, m_nOnceWait, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_L, m_nRumbleNum, 100);
+OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_L, m_bRumbleEnable, 104);
 
 /// Size 0x50.
 typedef struct btlCutsceneCmdPadRumbleSDtorView_tag
@@ -170,16 +138,6 @@ OFFSET_ASSERT(btlCutsceneCmdPadRumbleSDtorView, pBaseVtable, 48);
 OFFSET_ASSERT(btlCutsceneCmdPadRumbleSDtorView, pHead, 56);
 OFFSET_ASSERT(btlCutsceneCmdPadRumbleSDtorView, pListLink, 64);
 OFFSET_ASSERT(btlCutsceneCmdPadRumbleSDtorView, pBuffer, 72);
-
-/// Size 0x102.
-typedef struct btlCutsceneFadeState_tag
-{
-    u8 unk0[257]; ///< 0x0
-    u8 fadeFlag; ///< 0x101
-} btlCutsceneFadeState;
-SIZE_ASSERT(btlCutsceneFadeState, 258);
-OFFSET_ASSERT(btlCutsceneFadeState, unk0, 0);
-OFFSET_ASSERT(btlCutsceneFadeState, fadeFlag, 257);
 
 /// Size 0x78.
 typedef struct btlCutsceneRumbleArg_tag

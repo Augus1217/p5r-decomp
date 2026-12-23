@@ -9,50 +9,28 @@ namespace btl { namespace event {
 class CutsceneCmd_Fld_color : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk50[8]; ///< 0x50
-    f64 m_Color; ///< 0x58
+    gfw::RGBAByte m_color; ///< 0x58
 
     virtual ~CutsceneCmd_Fld_color();
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Fld_color();
-    s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Fld_color, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_color, m_unk50, 80);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_color, m_Color, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_color, m_color, 88);
 
 namespace btl { namespace event { 
 /// Size 0x60.
-class CutsceneCmd_Fld_colorState
+class CutsceneCmd_Fld_colorState : public CutsceneCmd_Fld_color
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s32 m_Id; ///< 0x10
-    u8 m_unk14[76]; ///< 0x14
-
     virtual ~CutsceneCmd_Fld_colorState();
-    virtual void Read(btl::event::CutsceneDataHeader *a0);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 GetStatus();
-    virtual u32 *Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
-    virtual s64 AfterRun();
-    virtual s64 GetState();
-    virtual s64 Reset();
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char Check(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void Write();
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     CutsceneCmd_Fld_colorState();
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Fld_colorState, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_colorState, m_unk8, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_colorState, m_Id, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_colorState, m_unk14, 20);
 
 /// Size 0x28.
 typedef struct btlCutsceneCmdFldColorState_tag
@@ -121,7 +99,7 @@ OFFSET_ASSERT(btlCutsceneVersion, header, 0);
 OFFSET_ASSERT(btlCutsceneVersion, version, 2);
 
 extern "C" {
-void btlCutsceneCmdLoadColor(u8 *a0, void **a1, btlCutsceneVersion *a2);
+void btlCutsceneCmdLoadColor(btl::event::CutsceneCmd_Fld_color *a0, void **a_pData, btlCutsceneVersion *a_pHeader);
 extern const char *btlCutsceneCmdFldColorVtblRef HIDDEN;
 extern const char *btlCutsceneCmdFldColorVtableBase HIDDEN;
 }

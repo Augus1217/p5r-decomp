@@ -9,32 +9,24 @@ namespace btl { namespace event {
 class CutsceneCmd_Cam : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk50[16]; ///< 0x50
-    f32 m_EyeX; ///< 0x60
-    f32 m_EyeY; ///< 0x64
-    f32 m_EyeZ; ///< 0x68
-    u8 m_EyeW[4]; ///< 0x6C
-    f32 m_TargetX; ///< 0x70
-    f32 m_TargetY; ///< 0x74
-    f32 m_TargetZ; ///< 0x78
-    u8 m_TargetW[36]; ///< 0x7C
+    u8 m_unk58[8]; ///< 0x58
+    gfw::Vec3 m_v3Pos; ///< 0x60
+    gfw::Point3 m_v3LookAt; ///< 0x70
+    gfw::Vec3 m_v3PosBefore; ///< 0x80
+    gfw::Vec3 m_v3LookDirBefore; ///< 0x90
 
     virtual ~CutsceneCmd_Cam();
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     CutsceneCmd_Cam() LINK_NAME("_ZN3btl5event15CutsceneCmd_CamC1EjPci");
     void Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader);
-    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam, 160);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_unk50, 80);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_EyeX, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_EyeY, 100);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_EyeZ, 104);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_EyeW, 108);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_TargetX, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_TargetY, 116);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_TargetZ, 120);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_TargetW, 124);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_unk58, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_v3Pos, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_v3LookAt, 112);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_v3PosBefore, 128);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_v3LookDirBefore, 144);
 
 /// Size 0x10.
 typedef struct btlActionSlotLinkItem_tag

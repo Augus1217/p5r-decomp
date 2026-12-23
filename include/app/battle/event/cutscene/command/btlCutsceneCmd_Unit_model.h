@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { namespace event { 
 /// Size 0x20.
@@ -19,43 +20,23 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_S_68_u, q, 0);
 
 namespace btl { namespace event { 
 /// Size 0x88.
-class CutsceneCmd_Unit_model
+class CutsceneCmd_Unit_model : public CutsceneCmd_Base
 {
 public:
-    s64 m_pParent; ///< 0x8
-    s32 m_Type; ///< 0x10
-    u8 m_unk14[16]; ///< 0x14
-    s32 m_Flags; ///< 0x24
-    u8 m_unk28[48]; ///< 0x28
     s32 m_PersonaId; ///< 0x58
     u8 m_unk5c[4]; ///< 0x5C
     s64 m_pUnit; ///< 0x60
     btl::event::CutsceneCmd_padRumble_S_68_u m_UnitRef; ///< 0x68
 
     virtual ~CutsceneCmd_Unit_model();
-    virtual void Read(btl::event::CutsceneDataHeader *a0);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Update(btl::event::CutsceneCmdPackage *a0, f32 a1);
-    virtual s64 AfterRun();
-    virtual s64 CutsceneCmd_Base_Run();
-    virtual void Finish(s64 *a0);
-    virtual s64 Start();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
+    virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_model();
+    s64 Load();
+    void Update(btl::event::CutsceneCmdPackage *a0, f32 a1);
+    void Finish(s64 *a0);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_model, 136);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_pParent, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_Type, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_unk14, 20);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_Flags, 36);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_unk28, 40);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_PersonaId, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_unk5c, 92);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_pUnit, 96);

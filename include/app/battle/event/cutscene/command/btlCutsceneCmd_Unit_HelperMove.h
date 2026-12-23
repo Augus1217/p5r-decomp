@@ -9,13 +9,18 @@ namespace btl { namespace event {
 class CutsceneCmd_Unit_HelperMove : public CutsceneCmd_Unit_Helper
 {
 public:
+    u8 m_unka9[3]; ///< 0xA9
+    u32 m_nHelperIDGoal; ///< 0xAC
+
     virtual ~CutsceneCmd_Unit_HelperMove();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     CutsceneCmd_Unit_HelperMove();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_HelperMove, 176);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_HelperMove, m_unka9, 169);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_HelperMove, m_nHelperIDGoal, 172);
 
 extern "C" {
 extern const char *btlCutsceneCmdUnitPlaneExVtblRef HIDDEN;

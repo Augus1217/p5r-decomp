@@ -7,52 +7,28 @@
 
 namespace btl { namespace event { 
 /// Size 0xC0.
-class CutsceneCmd_Unit_crdSet : public CutsceneCmd_Base
+class alignas(16) CutsceneCmd_Unit_crdSet : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk50[16]; ///< 0x50
-    s32 m_PosX; ///< 0x60
-    s32 m_PosY; ///< 0x64
-    s32 m_PosZ; ///< 0x68
-    u8 m_unk6c[4]; ///< 0x6C
-    void *m_PointList; ///< 0x70
-    s64 m_pPointListHead; ///< 0x78
-    s64 m_pPointListTail; ///< 0x80
-    s32 m_PointCount; ///< 0x88
-    u8 m_unk8c[4]; ///< 0x8C
-    void *m_ActionList; ///< 0x90
-    s64 m_pActionListHead; ///< 0x98
-    s64 m_pActionListTail; ///< 0xA0
-    s32 m_ActionCount; ///< 0xA8
-    u8 m_unkac[4]; ///< 0xAC
-    f32 m_AngleDeg; ///< 0xB0
-    u8 m_unkb4[12]; ///< 0xB4
+    u8 m_unk58[8]; ///< 0x58
+    gfw::Point3 m_v3Pos; ///< 0x60
+    gfw::ObjectList<> m_listBefore; ///< 0x70
+    gfw::ObjectList<> m_listQuat; ///< 0x90
+    f32 m_fRotYDeg; ///< 0xB0
 
     virtual ~CutsceneCmd_Unit_crdSet();
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_crdSet();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
-    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, 192);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_unk50, 80);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_PosX, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_PosY, 100);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_PosZ, 104);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_unk6c, 108);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_PointList, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_pPointListHead, 120);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_pPointListTail, 128);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_PointCount, 136);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_unk8c, 140);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_ActionList, 144);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_pActionListHead, 152);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_pActionListTail, 160);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_ActionCount, 168);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_unkac, 172);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_AngleDeg, 176);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_unkb4, 180);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_unk58, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_v3Pos, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_listBefore, 112);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_listQuat, 144);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_crdSet, m_fRotYDeg, 176);
 
 /// Size 0xB0.
 typedef struct btlCutsceneCamUnitBaseDtorThis_tag

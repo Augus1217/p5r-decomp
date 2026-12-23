@@ -2,34 +2,23 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { namespace event { 
 /// Size 0x80.
-class CutsceneCmd_Unit_pos
+class CutsceneCmd_Unit_pos : public CutsceneCmd_Base
 {
 public:
-    u8 m_Data[120]; ///< 0x8
+    u8 m_unk58[40]; ///< 0x58
 
     virtual ~CutsceneCmd_Unit_pos();
-    virtual void Load(void **reader);
-    virtual s64 vf3();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Update(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterRun();
-    virtual s64 CutsceneCmd_Base_Run();
-    virtual s64 Reset();
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
     CutsceneCmd_Unit_pos();
+    void Load(void **reader);
+    void Update(btl::event::CutsceneCmdPackage *a0);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_pos, 128);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_pos, m_Data, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_pos, m_unk58, 88);
 
 /// Size 0x10.
 typedef struct btlCutscenePosLink_tag

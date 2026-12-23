@@ -20,27 +20,17 @@ public:
         btlCutsceneUnitGrayscaleItem *m_pItem; ///< 0x20
         s64 m_pDeleter; ///< 0x28
     };
-    u8 m_unk50[8]; ///< 0x50
-    s64 m_spItem; ///< 0x58
-    s64 m_pNext; ///< 0x60
-    s64 m_pPrev; ///< 0x68
-    s32 m_Num; ///< 0x70
-    u8 m_unk74[4]; ///< 0x74
+    gfw::ObjectList<> m_listBasis; ///< 0x58
 
     virtual ~CutsceneCmd_Unit_grayscale();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_grayscale();
     void Run(btl::event::CutsceneCmdPackage *a0);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_grayscale, 120);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale, m_unk50, 80);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale, m_spItem, 88);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale, m_pNext, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale, m_pPrev, 104);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale, m_Num, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale, m_unk74, 116);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale, m_listBasis, 88);
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_grayscale::ListItem, 48);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale::ListItem, m_pNext, 0);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale::ListItem, unk8, 8);

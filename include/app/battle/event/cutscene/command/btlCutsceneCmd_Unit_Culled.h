@@ -23,17 +23,12 @@ public:
         u8 unk0[16]; ///< 0x0
         s64 m_pNext; ///< 0x10
     };
-    u8 m_unk50[8]; ///< 0x50
-    u8 m_Active; ///< 0x58
+    bool m_bCulled; ///< 0x58
     u8 m_unk59[7]; ///< 0x59
-    s64 m_spFilter; ///< 0x60
-    s64 m_pListHead; ///< 0x68
-    s64 m_pListTail; ///< 0x70
-    s32 m_Num; ///< 0x78
-    u8 m_unk7c[4]; ///< 0x7C
+    gfw::ObjectList<> m_listBefore; ///< 0x60
 
     virtual ~CutsceneCmd_Unit_Culled();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_Culled();
     void RunWithList(gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a0, char a1);
@@ -41,14 +36,9 @@ public:
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_Culled, 128);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_unk50, 80);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_Active, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_bCulled, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_unk59, 89);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_spFilter, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_pListHead, 104);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_pListTail, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_Num, 120);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_unk7c, 124);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_listBefore, 96);
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_Culled::AreaFilter, 16);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled::AreaFilter, unk0, 0);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled::AreaFilter, m_pNext, 8);

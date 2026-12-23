@@ -11,7 +11,7 @@ class CutsceneCmd_CharaList
 public:
     virtual void ClearList();
     virtual void dtor_del();
-    virtual s64 NewItem();
+    virtual void *NewItem();
     virtual void DeleteItem(void *a0);
     ~CutsceneCmd_CharaList();
 };
@@ -23,42 +23,24 @@ namespace btl { namespace event {
 class CutsceneCmd_Unit_Color : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk50[8]; ///< 0x50
-    s32 m_Mode; ///< 0x58
+    s32 m_interpolationType; ///< 0x58
     u8 m_unk5c[4]; ///< 0x5C
-    s64 m_spTarget; ///< 0x60
-    s64 m_pListTail; ///< 0x68
-    s64 m_pPrev; ///< 0x70
-    s32 m_Num; ///< 0x78
-    u8 m_unk7c[4]; ///< 0x7C
-    s8 m_ColorR; ///< 0x80
-    s8 m_ColorG; ///< 0x81
-    s8 m_ColorB; ///< 0x82
-    s8 m_ColorA; ///< 0x83
-    u8 m_unk84[4]; ///< 0x84
+    gfw::ObjectList<> m_listBasis; ///< 0x60
+    gfw::RGBAByte m_rgba; ///< 0x80
 
     virtual ~CutsceneCmd_Unit_Color();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_Color();
     void ClearList();
-    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_Color, 136);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_unk50, 80);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_Mode, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_interpolationType, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_unk5c, 92);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_spTarget, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_pListTail, 104);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_pPrev, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_Num, 120);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_unk7c, 124);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_ColorR, 128);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_ColorG, 129);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_ColorB, 130);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_ColorA, 131);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_unk84, 132);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_listBasis, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Color, m_rgba, 128);
 
 /// Size 0x158.
 typedef struct btlCutsceneCmdCamResetEntry_tag

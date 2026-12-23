@@ -10,8 +10,8 @@ class CutsceneCmd_Unit_HelperGoto : public CutsceneCmd_Unit_Helper
 {
 public:
     virtual ~CutsceneCmd_Unit_HelperGoto();
-    virtual void Read(void *&a0, btl::event::CutsceneDataHeader const*a3);
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     CutsceneCmd_Unit_HelperGoto();
 };
 } }

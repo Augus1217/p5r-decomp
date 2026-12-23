@@ -9,33 +9,23 @@ namespace btl { namespace event {
 class CutsceneCmd_Unit_DyingCulled : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk50[8]; ///< 0x50
-    u8 m_Active; ///< 0x58
+    bool m_bCulled; ///< 0x58
     u8 m_unk59[7]; ///< 0x59
-    btlCutsceneCmdUnitRotParam_t *m_pRotParam; ///< 0x60
-    s64 m_pNext; ///< 0x68
-    s64 m_pPrev; ///< 0x70
-    s32 m_Num; ///< 0x78
-    u8 m_unk7c[4]; ///< 0x7C
+    gfw::ObjectList<> m_listBefore; ///< 0x60
 
     virtual ~CutsceneCmd_Unit_DyingCulled();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_DyingCulled();
     void RunWithList(gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a0, char a1);
     void GetProcessUnitDying(btl::event::CutsceneCmdPackage *a0, btlCutsceneUnitDyingActionList *a1, s32 a2);
-    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_DyingCulled, 128);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_DyingCulled, m_unk50, 80);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_DyingCulled, m_Active, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_DyingCulled, m_bCulled, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_DyingCulled, m_unk59, 89);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_DyingCulled, m_pRotParam, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_DyingCulled, m_pNext, 104);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_DyingCulled, m_pPrev, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_DyingCulled, m_Num, 120);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_DyingCulled, m_unk7c, 124);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_DyingCulled, m_listBefore, 96);
 
 /// Size 0x20.
 struct btlCutsceneCmdUnitDyingCulledLink_t
@@ -63,16 +53,6 @@ OFFSET_ASSERT(btlCutsceneCmdUnitDyingCulledNode, pLink, 0);
 OFFSET_ASSERT(btlCutsceneCmdUnitDyingCulledNode, pHead, 8);
 OFFSET_ASSERT(btlCutsceneCmdUnitDyingCulledNode, pList, 16);
 OFFSET_ASSERT(btlCutsceneCmdUnitDyingCulledNode, count, 24);
-
-/// Size 0x20.
-struct btlCutsceneCmdUnitRotParam_t
-{
-    u8 unk0[24]; ///< 0x0
-    s64 pVtbl; ///< 0x18
-};
-SIZE_ASSERT(btlCutsceneCmdUnitRotParam_t, 32);
-OFFSET_ASSERT(btlCutsceneCmdUnitRotParam_t, unk0, 0);
-OFFSET_ASSERT(btlCutsceneCmdUnitRotParam_t, pVtbl, 24);
 
 /// Size 0x10.
 typedef struct btlCutsceneUnitDyingSmartLink_tag

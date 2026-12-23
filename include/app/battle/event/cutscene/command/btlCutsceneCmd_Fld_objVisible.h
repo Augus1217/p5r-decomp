@@ -9,25 +9,21 @@ namespace btl { namespace event {
 class CutsceneCmd_Fld_objVisible : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk50[8]; ///< 0x50
-    s32 m_Index; ///< 0x58
-    s8 m_IsVisible; ///< 0x5C
-    s8 m_IsMeshVisible; ///< 0x5D
-    u8 m_unk5e[2]; ///< 0x5E
+    s32 m_objectID; ///< 0x58
+    bool m_visible; ///< 0x5C
+    bool m_visibleBefore; ///< 0x5D
 
     virtual ~CutsceneCmd_Fld_objVisible();
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Fld_objVisible();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
-    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Fld_objVisible, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objVisible, m_unk50, 80);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objVisible, m_Index, 88);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objVisible, m_IsVisible, 92);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objVisible, m_IsMeshVisible, 93);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objVisible, m_unk5e, 94);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objVisible, m_objectID, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objVisible, m_visible, 92);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objVisible, m_visibleBefore, 93);
 
 /// Size 0x8.
 typedef struct btlCutsceneUnitFlagResetParam_tag

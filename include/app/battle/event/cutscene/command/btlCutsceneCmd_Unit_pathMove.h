@@ -10,6 +10,7 @@ namespace btl { namespace event {
 class CutsceneCmd_Unit_pathMove : public CutsceneCmd_Path
 {
 public:
+    u8 m_unk84[4]; ///< 0x84
     gfw::ObjectList<> m_listBefore; ///< 0x88
     gfw::ObjectList<> m_listQuat; ///< 0xA8
     u8 m_unkc8[8]; ///< 0xC8
@@ -20,22 +21,22 @@ public:
     f32 m_fAnimSpeed; ///< 0xEC
     f32 m_fElapsedTime; ///< 0xF0
     f32 m_fLerpTime; ///< 0xF4
-    u8 m_bReverse; ///< 0xF8
-    u8 m_bLoop; ///< 0xF9
-    u8 m_bFloor; ///< 0xFA
-    u8 m_bCallFrame; ///< 0xFB
-    u8 m_unkfc[4]; ///< 0xFC
+    bool m_bReverse; ///< 0xF8
+    bool m_bLoop; ///< 0xF9
+    bool m_bFloor; ///< 0xFA
+    bool m_bCallFrame; ///< 0xFB
 
     virtual ~CutsceneCmd_Unit_pathMove();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
+    virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_pathMove();
     btl::btlCurve *Load();
-    void Run(btl::event::CutsceneCmdPackage *a0, f32 a3);
-    virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_pathMove, 256);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_pathMove, m_unk84, 132);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_pathMove, m_listBefore, 136);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_pathMove, m_listQuat, 168);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_pathMove, m_unkc8, 200);
@@ -50,7 +51,6 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_pathMove, m_bReverse, 248);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_pathMove, m_bLoop, 249);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_pathMove, m_bFloor, 250);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_pathMove, m_bCallFrame, 251);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_pathMove, m_unkfc, 252);
 
 /// Size 0x8.
 typedef struct btlCutsceneCmdPathMovePlayback_tag

@@ -10,23 +10,25 @@ namespace btl { namespace event {
 class CutsceneCmd_EPL_Char_cylinder : public CutsceneCmd_EPL
 {
 public:
-    f32 m_Radius; ///< 0xB0
-    f32 m_Height; ///< 0xB4
-    f32 m_Length; ///< 0xB8
-    u8 m_unkbc[4]; ///< 0xBC
+    u8 m_unka9[3]; ///< 0xA9
+    f32 m_fScale; ///< 0xAC
+    f32 m_fRange; ///< 0xB0
+    f32 m_fHeight; ///< 0xB4
+    f32 m_fRotDeg; ///< 0xB8
 
     virtual ~CutsceneCmd_EPL_Char_cylinder();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     CutsceneCmd_EPL_Char_cylinder();
-    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     static gfw::Point3 ComputeCharaPos(btl::event::CutsceneCmdPackage *a_pPackage, gfw::SmartPointer<btl::event::Area> a1, f32 a_fRange, f32 a_fHeight, f32 a_fRotDeg);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, 192);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, m_Radius, 176);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, m_Height, 180);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, m_Length, 184);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, m_unkbc, 188);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, m_unka9, 169);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, m_fScale, 172);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, m_fRange, 176);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, m_fHeight, 180);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, m_fRotDeg, 184);
 
 extern "C" {
 extern const char *btlCutsceneCmdCamChantData HIDDEN;

@@ -2,72 +2,30 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam.h"
 
 namespace btl { namespace event { 
 /// Size 0xB0.
-class CutsceneCmd_Cam_pan
+class CutsceneCmd_Cam_pan : public CutsceneCmd_Cam
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s32 m_CmdType; ///< 0x10
-    u8 m_unk14[4]; ///< 0x14
-    f32 m_Duration; ///< 0x18
-    u8 m_unk1c[8]; ///< 0x1C
-    u8 m_Flags; ///< 0x24
-    u8 m_Options; ///< 0x25
-    u8 m_unk26[90]; ///< 0x26
-    f32 m_EyeX; ///< 0x80
-    f32 m_EyeY; ///< 0x84
-    f32 m_EyeZ; ///< 0x88
-    u8 m_unk8c[4]; ///< 0x8C
-    f32 m_LookOffsetX; ///< 0x90
-    f32 m_LookOffsetY; ///< 0x94
-    f32 m_LookOffsetZ; ///< 0x98
-    u8 m_unk9c[4]; ///< 0x9C
-    f32 m_PanX; ///< 0xA0
-    f32 m_PanY; ///< 0xA4
-    s32 m_Mode; ///< 0xA8
-    f32 m_Elapsed; ///< 0xAC
+    f32 m_fPanRadHorizon; ///< 0xA0
+    f32 m_fPanRadVertical; ///< 0xA4
+    s32 m_interpolationType; ///< 0xA8
+    f32 m_fBeforeRate; ///< 0xAC
 
     virtual ~CutsceneCmd_Cam_pan();
-    virtual void Read(void **a0, btl::event::CutsceneDataHeader *a1);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
-    virtual s64 AfterRun();
-    virtual s64 CutsceneCmd_Base_Run();
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void vf15();
     CutsceneCmd_Cam_pan();
+    void Read(void **a0, btl::event::CutsceneDataHeader *a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_pan, 176);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_unk8, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_CmdType, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_unk14, 20);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_Duration, 24);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_unk1c, 28);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_Flags, 36);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_Options, 37);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_unk26, 38);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_EyeX, 128);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_EyeY, 132);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_EyeZ, 136);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_unk8c, 140);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_LookOffsetX, 144);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_LookOffsetY, 148);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_LookOffsetZ, 152);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_unk9c, 156);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_PanX, 160);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_PanY, 164);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_Mode, 168);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_Elapsed, 172);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_fPanRadHorizon, 160);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_fPanRadVertical, 164);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_interpolationType, 168);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_pan, m_fBeforeRate, 172);
 
 /// Size 0x40.
 typedef struct btlGuiDamageMatrix_tag

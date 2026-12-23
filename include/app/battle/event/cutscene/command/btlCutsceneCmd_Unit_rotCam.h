@@ -9,27 +9,17 @@ namespace btl { namespace event {
 class CutsceneCmd_Unit_rotCam : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk50[8]; ///< 0x50
-    s64 m_listHead; ///< 0x58
-    void *m_pNext; ///< 0x60
-    btlBossActionListEntry **m_pHead; ///< 0x68
-    s32 m_EntryNum; ///< 0x70
-    u8 m_unk74[4]; ///< 0x74
+    gfw::ObjectList<> m_listQuat; ///< 0x58
 
     virtual ~CutsceneCmd_Unit_rotCam();
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_rotCam();
     s64 Read(void **a0);
-    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, 120);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_unk50, 80);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_listHead, 88);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_pNext, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_pHead, 104);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_EntryNum, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_unk74, 116);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_listQuat, 88);
 
 extern "C" {
 extern const char *gameCutsceneCmdCamLookLabel HIDDEN;

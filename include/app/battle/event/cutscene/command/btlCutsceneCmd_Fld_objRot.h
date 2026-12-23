@@ -9,31 +9,21 @@ namespace btl { namespace event {
 class CutsceneCmd_Fld_objRot : public CutsceneCmd_Base
 {
 public:
-    f32 m_unk50; ///< 0x50
-    s32 m_unk54; ///< 0x54
-    s32 m_Index; ///< 0x58
-    f32 m_Angle; ///< 0x5C
-    f32 m_AxisW; ///< 0x60
-    f32 m_AxisX; ///< 0x64
-    f32 m_AxisY; ///< 0x68
-    f32 m_AxisZ; ///< 0x6C
+    s32 m_objectID; ///< 0x58
+    f32 m_rotDeg; ///< 0x5C
+    gfw::Quat m_quatBefore; ///< 0x60
 
     virtual ~CutsceneCmd_Fld_objRot();
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Fld_objRot();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
-    appResrcUnit *Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Fld_objRot, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unk50, 80);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unk54, 84);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_Index, 88);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_Angle, 92);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_AxisW, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_AxisX, 100);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_AxisY, 104);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_AxisZ, 108);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_objectID, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_rotDeg, 92);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_quatBefore, 96);
 
 /// Size 0x8.
 typedef struct btlCutsceneUnitColorResetParam_tag

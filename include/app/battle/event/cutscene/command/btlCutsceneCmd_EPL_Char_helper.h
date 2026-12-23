@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_EPL.h"
 
 namespace btl { namespace event { 
@@ -9,34 +10,30 @@ namespace btl { namespace event {
 class CutsceneCmd_EPL_Char_helper : public CutsceneCmd_EPL
 {
 public:
-    btlCutsceneEplCharUnitCursor *m_unkb0; ///< 0xB0
-    btlCutsceneEplCharUnitBuffer *m_unkb8; ///< 0xB8
-    s64 m_unkc0; ///< 0xC0
-    s32 m_unkc8; ///< 0xC8
-    u8 m_unkcc[4]; ///< 0xCC
-    s32 m_unkd0; ///< 0xD0
-    u8 m_unkd4[4]; ///< 0xD4
-    s64 m_unkd8; ///< 0xD8
+    u8 m_unka9[7]; ///< 0xA9
+    gfw::PointerList<> m_listEffect; ///< 0xB0
+    u32 m_nHelperID; ///< 0xD0
+    f32 m_fScale; ///< 0xD4
+    f32 m_fRotDeg; ///< 0xD8
+    bool m_bEntryEffect; ///< 0xDC
 
     virtual ~CutsceneCmd_EPL_Char_helper();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     virtual void EntryEffect();
     CutsceneCmd_EPL_Char_helper();
     char IsReady() const;
-    static s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, 224);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_unkb0, 176);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_unkb8, 184);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_unkc0, 192);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_unkc8, 200);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_unkcc, 204);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_unkd0, 208);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_unkd4, 212);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_unkd8, 216);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_unka9, 169);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_listEffect, 176);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_nHelperID, 208);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_fScale, 212);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_fRotDeg, 216);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_helper, m_bEntryEffect, 220);
 
 /// Size 0x10.
 typedef struct btlCutsceneCmdAreaNode_tag

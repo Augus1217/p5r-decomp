@@ -2,15 +2,13 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { namespace event { 
 /// Size 0x70.
-class CutsceneCmd_Fld_objAnim
+class CutsceneCmd_Fld_objAnim : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s32 m_Id; ///< 0x10
-    u8 m_unk14[68]; ///< 0x14
     s64 m_Offset; ///< 0x58
     f32 m_fPosX; ///< 0x60
     f32 m_fPosY; ///< 0x64
@@ -19,27 +17,13 @@ public:
     f32 m_fScale; ///< 0x6C
 
     virtual ~CutsceneCmd_Fld_objAnim();
-    virtual void Read(void **a0, btl::event::CutsceneDataHeader *a1);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
-    virtual s64 AfterRun();
-    virtual s64 CutsceneCmd_Base_Run();
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
     CutsceneCmd_Fld_objAnim();
+    void Read(void **a0, btl::event::CutsceneDataHeader *a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_unk8, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_Id, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_unk14, 20);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_Offset, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_fPosX, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objAnim, m_fPosY, 100);

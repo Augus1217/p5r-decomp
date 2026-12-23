@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss_TEACHER.h"
 #include "app/battle/btlAction_types.h"
 
 /// Size 0x8.

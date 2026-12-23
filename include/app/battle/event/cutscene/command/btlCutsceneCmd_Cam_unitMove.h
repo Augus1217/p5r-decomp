@@ -10,8 +10,8 @@ class CutsceneCmd_Cam_unitMove : public CutsceneCmd_Unit_crdSet
 {
 public:
     virtual ~CutsceneCmd_Cam_unitMove();
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     CutsceneCmd_Cam_unitMove();
-    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_unitMove, 192);

@@ -9,8 +9,6 @@ namespace btl { namespace event {
 class CutsceneCmd_Cam_view : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk50[8]; ///< 0x50
-
     virtual ~CutsceneCmd_Cam_view();
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
@@ -20,7 +18,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_view, 88);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_view, m_unk50, 80);
 
 /// Size 0x100.
 typedef struct btlCutsceneCmdCamViewState_tag

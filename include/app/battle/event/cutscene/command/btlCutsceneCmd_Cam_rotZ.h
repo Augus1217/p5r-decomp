@@ -9,18 +9,22 @@ namespace btl { namespace event {
 class CutsceneCmd_Cam_rotZ : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk50[24]; ///< 0x50
+    f32 m_fRotZRad; ///< 0x58
+    f32 m_fRotZBefore; ///< 0x5C
+    s32 m_interpolationType; ///< 0x60
 
     virtual ~CutsceneCmd_Cam_rotZ();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
+    virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Cam_rotZ();
-    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
-    void RunStandstill(btl::event::CutsceneCmdPackage *a0);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_rotZ, 104);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_rotZ, m_unk50, 80);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_rotZ, m_fRotZRad, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_rotZ, m_fRotZBefore, 92);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_rotZ, m_interpolationType, 96);
 
 /// Size 0x48.
 typedef struct btlCutsceneCmdCamrotZList_tag

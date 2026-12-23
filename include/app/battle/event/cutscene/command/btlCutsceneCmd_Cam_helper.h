@@ -2,48 +2,27 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam.h"
 
 namespace btl { namespace event { 
 /// Size 0xB0.
-class CutsceneCmd_Cam_helper
+class CutsceneCmd_Cam_helper : public CutsceneCmd_Cam
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
-    s32 m_Kind; ///< 0x10
-    u8 m_unk14[16]; ///< 0x14
-    s8 m_Flags; ///< 0x24
-    u8 m_unk25[123]; ///< 0x25
-    s64 m_pOwner; ///< 0xA0
-    s32 m_Index; ///< 0xA8
-    u8 m_unkac[4]; ///< 0xAC
+    btl::event::CutsceneCmdPackage *m_pPackage; ///< 0xA0
+    u32 m_nObjectID; ///< 0xA8
+    u32 m_nHelperID; ///< 0xAC
 
     virtual ~CutsceneCmd_Cam_helper();
-    virtual void Read(void *&a1, btl::event::CutsceneDataHeader const*a2);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
-    virtual s64 AfterRun();
-    virtual s64 CutsceneCmd_Base_Run();
-    virtual s64 Reset();
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     CutsceneCmd_Cam_helper();
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_helper, 176);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_helper, m_unk8, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_helper, m_Kind, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_helper, m_unk14, 20);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_helper, m_Flags, 36);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_helper, m_unk25, 37);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_helper, m_pOwner, 160);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_helper, m_Index, 168);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_helper, m_unkac, 172);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_helper, m_pPackage, 160);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_helper, m_nObjectID, 168);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_helper, m_nHelperID, 172);
 
 /// Size 0x288.
 typedef struct btlCutscenePackageResource_tag

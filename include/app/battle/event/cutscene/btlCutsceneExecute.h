@@ -28,9 +28,9 @@ public:
     void Load();
     char IsReady();
     s64 Update(btl::Package *a0, f32 a1);
-    btl::event::CutsceneData *ComputeTotalTime() const;
+    f32 ComputeTotalTime() const;
     s64 IsEnd();
-    s64 CheckStandstillCmd(btl::event::CutsceneCmd_Base const*a0);
+    bool CheckStandstillCmd(btl::event::CutsceneCmd_Base const*pCmd);
     static void Shutdown(btl::Package *a0);
     void ShutdownPackage();
     gfw::Actor *NonActorInvisible(btl::Package *a0);
@@ -112,16 +112,6 @@ OFFSET_ASSERT(btl::event::CutsceneExecuteListSet, m_pQueue, 272);
 OFFSET_ASSERT(btl::event::CutsceneExecuteListSet, m_Tag, 280);
 OFFSET_ASSERT(btl::event::CutsceneExecuteListSet, m_Done, 288);
 
-/// Size 0x14.
-typedef struct btlCutsceneExecuteCmdRef_tag
-{
-    u8 unk0[16]; ///< 0x0
-    s32 flags; ///< 0x10
-} btlCutsceneExecuteCmdRef;
-SIZE_ASSERT(btlCutsceneExecuteCmdRef, 20);
-OFFSET_ASSERT(btlCutsceneExecuteCmdRef, unk0, 0);
-OFFSET_ASSERT(btlCutsceneExecuteCmdRef, flags, 16);
-
 /// Size 0x20.
 typedef struct btlCutsceneExecuteListSetEntry_tag
 {
@@ -197,7 +187,7 @@ class btlToolCameraEditorComponentHelpList
 {
 public:
     virtual ~btlToolCameraEditorComponentHelpList();
-    virtual s64 NewItem(s64 a0, s64 a3, s64 a4);
+    virtual void *NewItem(s64 a0, s64 a1, s64 a2);
     virtual void DeleteItem();
 };
 SIZE_ASSERT(btlToolCameraEditorComponentHelpList, 8);

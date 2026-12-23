@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0x10.
 typedef struct btlCutsceneCmdPayload_tag
@@ -51,7 +52,8 @@ public:
     s32 m_PosX; ///< 0xF0
     s32 m_PosY; ///< 0xF4
     s32 m_PosZ; ///< 0xF8
-    u8 m_unkfc[5]; ///< 0xFC
+    u8 m_unkfc[4]; ///< 0xFC
+    u8 m_bAttached; ///< 0x100
     u8 m_IsFinished; ///< 0x101
     u8 m_unk102[14]; ///< 0x102
     s64 m_pCallbackState; ///< 0x110
@@ -78,35 +80,10 @@ OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_PosX, 240);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_PosY, 244);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_PosZ, 248);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_unkfc, 252);
+OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_bAttached, 256);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_IsFinished, 257);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_unk102, 258);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_pCallbackState, 272);
-
-namespace btl { namespace event { 
-/// Size 0x10.
-struct CutsceneCmd_BCDPlay_random_40_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 m_pArea; ///< 0x8
-};
-} }
-SIZE_ASSERT(btl::event::CutsceneCmd_BCDPlay_random_40_t, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_BCDPlay_random_40_t, unk0, 0);
-OFFSET_ASSERT(btl::event::CutsceneCmd_BCDPlay_random_40_t, m_pArea, 8);
-
-namespace btl { namespace event { 
-/// Size 0x18.
-struct CutsceneCmd_BCDPlay_random_58_t
-{
-    void *m_pVtbl; ///< 0x0
-    u8 unk8[8]; ///< 0x8
-    s64 m_pCallback; ///< 0x10
-};
-} }
-SIZE_ASSERT(btl::event::CutsceneCmd_BCDPlay_random_58_t, 24);
-OFFSET_ASSERT(btl::event::CutsceneCmd_BCDPlay_random_58_t, m_pVtbl, 0);
-OFFSET_ASSERT(btl::event::CutsceneCmd_BCDPlay_random_58_t, unk8, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_BCDPlay_random_58_t, m_pCallback, 16);
 
 namespace btl { namespace event { 
 /// Size 0x8.
@@ -131,92 +108,40 @@ SIZE_ASSERT(btl::event::CutsceneCmd_PointerList, 8);
 
 namespace btl { namespace event { 
 /// Size 0xA8.
-class CutsceneCmd_Unit_Anim
+class CutsceneCmd_Unit_Anim : public CutsceneCmd_Base
 {
 public:
-    s64 unk8; ///< 0x8
-    s32 m_Id; ///< 0x10
-    u8 unk14[4]; ///< 0x14
-    s32 m_Index; ///< 0x18
-    u8 unk14_[8]; ///< 0x1C
-    u8 m_Flags; ///< 0x24
-    u8 unk25[1]; ///< 0x25
-    u8 m_Options; ///< 0x26
-    u8 unk27[9]; ///< 0x27
-    s64 m_spNode; ///< 0x30
-    s64 m_pLink; ///< 0x38
-    btl::event::CutsceneCmd_BCDPlay_random_40_t *m_pRandomItem; ///< 0x40
-    s64 m_pArea; ///< 0x48
-    const char *m_pName; ///< 0x50
-    btl::event::CutsceneCmd_BCDPlay_random_58_t *m_pRandomTimer; ///< 0x58
-    s64 m_pListHead; ///< 0x60
-    s64 m_pListTail; ///< 0x68
-    s32 m_Num; ///< 0x70
-    u8 unk74[4]; ///< 0x74
-    s64 m_pTimer; ///< 0x78
-    s64 m_spPlay; ///< 0x80
-    s64 m_pNext; ///< 0x88
-    s32 m_Count; ///< 0x90
-    u8 unk94[4]; ///< 0x94
-    f32 m_Speed; ///< 0x98
-    f32 m_StartTime; ///< 0x9C
-    f32 m_EndTime; ///< 0xA0
-    u8 m_Type; ///< 0xA4
-    u8 m_EntryEffect; ///< 0xA5
+    gfw::ObjectList<> m_listBefore; ///< 0x58
+    gfw::ObjectList<> m_listQuat; ///< 0x78
+    f32 m_fAnimSpeed; ///< 0x98
+    f32 m_fAnimStartTime; ///< 0x9C
+    f32 m_blend; ///< 0xA0
+    u8 m_animType; ///< 0xA4
+    u8 m_loopType; ///< 0xA5
 
     virtual ~CutsceneCmd_Unit_Anim();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
-    virtual void AfterRun(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 CutsceneCmd_Base_Run();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 vf10();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual void IsEnd(btl::event::CutsceneCmdPackage *a0);
-    virtual void AfterCall(btl::event::CutsceneCmdPackage *a_pPackage);
-    virtual void ReadBaseData();
     virtual btl::event::CutsceneCmd_Unit_Anim *SetExecute(char a0);
     virtual btl::event::CutsceneCmd_Unit_Anim *SetSpeed(f32 a0);
     virtual btl::event::CutsceneCmd_Unit_Anim *SetStartTime(f32 a0);
     virtual btl::event::CutsceneCmd_Unit_Anim *SetEndTime(f32 a0);
     CutsceneCmd_Unit_Anim();
     void PreservationPosition(btl::event::CutsceneCmdPackage *a_pPackage);
+    void IsEnd(btl::event::CutsceneCmdPackage *a0);
+    virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_Anim, 168);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, unk8, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_Id, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, unk14, 20);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_Index, 24);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, unk14_, 28);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_Flags, 36);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, unk25, 37);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_Options, 38);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, unk27, 39);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_spNode, 48);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_pLink, 56);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_pRandomItem, 64);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_pArea, 72);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_pName, 80);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_pRandomTimer, 88);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_pListHead, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_pListTail, 104);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_Num, 112);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, unk74, 116);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_pTimer, 120);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_spPlay, 128);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_pNext, 136);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_Count, 144);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, unk94, 148);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_Speed, 152);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_StartTime, 156);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_EndTime, 160);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_Type, 164);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_EntryEffect, 165);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_listBefore, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_listQuat, 120);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_fAnimSpeed, 152);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_fAnimStartTime, 156);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_blend, 160);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_animType, 164);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_loopType, 165);
 
 /// Size 0x20.
 class btlCutsceneObjectListData_tag

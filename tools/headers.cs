@@ -91,6 +91,7 @@ sealed class RawType
     public required string Name;
     public Unit? Unit;
     public long Size = -1;
+    public long Align = 1;    // IDA's alignment of the type
     public bool Union;
     public bool CppObject;
     public List<RawMember> Members = [];
@@ -380,6 +381,7 @@ sealed partial class Model
                     {
                         Name = name, Size = t.GetProperty("size").GetInt64(), Union = t.GetProperty("kind").GetString() == "union",
                         CppObject = t.TryGetProperty("cpp", out var cppFlag) && cppFlag.GetBoolean(),
+                        Align = t.TryGetProperty("align", out var alignValue) ? alignValue.GetInt64() : 1,
                     };
                     foreach (var m in t.GetProperty("members").EnumerateArray())
                         if (m.TryGetProperty("bits", out var bits))
@@ -1502,6 +1504,7 @@ sealed partial class Emitter
     readonly List<Type> typedefOrder = [];
     readonly Dictionary<Type, List<(string Name, long Value)>> enumerators = [];
     readonly Dictionary<Type, long> aligns = [];
+    readonly Dictionary<Type, long> overAligned = [];
     readonly HashSet<Type> packed = [];
     readonly Dictionary<Type, bool> polymorphic = [];
     readonly Dictionary<Type, List<Function>> methods = [];
@@ -2062,6 +2065,11 @@ sealed partial class Emitter
             loose = true;
         if (loose)
             packed.Add(t);
+        // A class aligned past its members (an IDA vector member we write unaligned) gets IDA's alignment, so its
+        // trailing padding stays implicit and a derived class can reuse it.
+        if (!loose && IsClassType(t) && model.Raw.TryGetValue(t.Name, out var raw) && raw.Align > max && raw.Align <= 16
+            && size > 0 && size % raw.Align == 0 && Members(t) is [.., { Kind: MemberKind.Hole } last] && RoundUp(last.Offset, raw.Align) == size)
+            overAligned[t] = max = raw.Align;
         return aligns[t] = loose ? 1 : max;
     }
 
@@ -2911,7 +2919,8 @@ sealed partial class Emitter
     static long RoundUp(long value, long align) => (value + align - 1) / align * align;
 
     static string OffsetComment(NewMember m) => m.Bits > 0 ? $" ///< 0x{m.Offset:X} bit {m.Bit}" : $" ///< 0x{m.Offset:X}";
-    string Head(Type t, string name) => Keyword(t) + (Packed(t) ? " PACKED " : " ") + name;
+    string Head(Type t, string name) => Keyword(t) + (Packed(t) ? " PACKED " : " ")
+                                        + (GetAlign(t) > 0 && overAligned.TryGetValue(t, out long align) ? $"alignas({align}) " : "") + name;
 
     string MemberText(Type t, int i, NewMember m, bool cpp = true)
     {

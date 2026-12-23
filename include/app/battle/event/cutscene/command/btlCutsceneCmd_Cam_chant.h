@@ -2,34 +2,29 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { namespace event { 
 /// Size 0x80.
-class CutsceneCmd_Cam_chant
+class CutsceneCmd_Cam_chant : public CutsceneCmd_Base
 {
 public:
-    u8 m_CameraState[120]; ///< 0x8
+    u8 m_unk58[8]; ///< 0x58
+    gfw::Vec3 m_v3PosBefore; ///< 0x60
+    gfw::Vec3 m_v3LookAtBefore; ///< 0x70
 
     virtual ~CutsceneCmd_Cam_chant();
-    virtual s64 Read(void **a0, btl::event::CutsceneDataHeader *a1);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
-    virtual s64 AfterRun(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 CutsceneCmd_Base_Run();
-    virtual gfw::SmartPointer<> *Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
+    virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Cam_chant();
+    s64 Read(void **a0, btl::event::CutsceneDataHeader *a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_chant, 128);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_chant, m_CameraState, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_chant, m_unk58, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_chant, m_v3PosBefore, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_chant, m_v3LookAtBefore, 112);
 
 /// Size 0x10.
 typedef struct btlCutsceneContextLink_tag
