@@ -1,5 +1,16 @@
 #include "include_asm.h"
 #include "app/battle/btlPersona.h"
+#include "app/camp/cmpDrawEffect.h"
+#include "app/camp/cmpDrawHelp.h"
+#include "app/camp/cmpDraw.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/utility/utlListCtrl.h"
+#include "app/camp/cmpPersonaFront.h"
+#include "app/data/datPersona.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(btlPersonaDeleteCreate);
 INCLUDE_ASM(btlResultPsOverflowStart2);
@@ -9,8 +20,133 @@ INCLUDE_ASM(btlPersonaDeleteIsDone);
 INCLUDE_ASM(_ZN9btlRefSet8GetTableEv);
 INCLUDE_ASM(btlPersonaDeleteLoad);
 INCLUDE_ASM(btlSpriteTaskDestroy);
+#ifdef NON_MATCHING
+// 62/119 words differ
+s32 btlPersonaDeleteUpdate(btlPersonaDeleteUpdateWork *a0)
+{
+    utlListCtrlWork_s list;
+    utlListCtrlSetData(&list, 0, a0->itemCount, a0->itemCount, a0->cursorIndex, 0);
+    utlListCtrlSetCursorLock(&list, 0);
+    utlListCtrlSetKeyConfig(&list, 0, 2048, 1024, 0, 0);
+    s32 input = utlListCtrlUpdate(&list);
+    if (input < 1)
+    {
+        return 0;
+    }
+    s32 index = soundAppPlayComSE(&list);
+    if (a0->cursorIndex == index)
+    {
+        return 0;
+    }
+    a0->cursorIndex = index;
+    cmpCombineCursorSetIndex((btlRoster *)a0->pListData, index);
+    s32 cursor = a0->cursorIndex;
+    a0->alpha = 0x3F800000;
+    if (cursor != 0)
+    {
+        a0->subState = 0;
+        a0->flags = a0->flags & 0xFFFD;
+    }
+    else
+    {
+        a0->subState = 0;
+        a0->animSpeed = 0x3F8A3D713F99999ALL;
+        f32 r = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873e-10f;
+        f32 range = r >= 1.0f ? 16.0f : r * 16.0f;
+        a0->animPhase = 0;
+        f32 timer = (f32)((u32)range + 5);
+        a0->animTimer = timer;
+        a0->animTimerSub = timer * 0.6f;
+        a0->flags = a0->flags | 2;
+    }
+    if (input != 2)
+    {
+        if (input == 1)
+        {
+            gfdTask *panel = (gfdTask *)a0->pStatusPanel;
+            s16 stock = ((s16 *)a0->stockIds)[a0->cursorIndex];
+            datPersonaWork *work;
+            if (stock < 0)
+            {
+                work = (datPersonaWork *)&a0->localPersonaWork[16];
+            }
+            else
+            {
+                work = datPersonaStockGetWorkFromIndex(1, stock);
+            }
+            shdPersonaStatusInitDispRight(panel, 1, work, 0);
+        }
+        return 1;
+    }
+    gfdTask *panel = (gfdTask *)a0->pStatusPanel;
+    s16 stock = ((s16 *)a0->stockIds)[a0->cursorIndex];
+    datPersonaWork *work;
+    if (stock < 0)
+    {
+        work = (datPersonaWork *)&a0->localPersonaWork[16];
+    }
+    else
+    {
+        work = datPersonaStockGetWorkFromIndex(1, stock);
+    }
+    shdPersonaStatusInitDisp(panel, 1, work, 0);
+    return 1;
+}
+#else
 INCLUDE_ASM(btlPersonaDeleteUpdate);
+#endif
+
+#ifdef NON_MATCHING
+// 1/72 words differ
+void cmpDrawFadeOverlay(s64 a0, cmpFadeOverlayWork *a1)
+{
+    j_cmpDrawResetStateCurrentPrio(a0);
+    if ((a1->flags & 1) != 0 && a1->pTexture)
+    {
+        gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
+        gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 0, 1, 1, 0);
+        cmpDrawFillRect(255, 255, 255, 255, false, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 0.0f, 0.0f, 0.0f);
+        gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 8, 9, 0, 1);
+        cmpDrawTextureRotated(0xFFFFFFFF, a1->pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
+        gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
+    }
+}
+#else
 INCLUDE_ASM(cmpDrawFadeOverlay);
+#endif
+
 INCLUDE_ASM(cmpCampFrameDraw);
-INCLUDE_ASM(subChatEnd);
+s64 subChatEnd(s64 a1)
+{
+    j_cmpDrawResetStateCurrentPrio(a1);
+    return cmpKeyHelpUpdate(0);
+}
+
+#ifdef NON_MATCHING
+// 136/136 words differ
+void lineDraw(f32 a1, f32 a2)
+{
+    gfdIm2DVertexG4 vertices[7];
+    u16 indices[12] = { 0, 1, 2, 0, 2, 3, 0, 4, 5, 0, 5, 6 };
+    f32 rad = a2 * 0.017453292f;
+    f32 c = j_cosf_got(rad);
+    f32 s = j_sinf_got(rad);
+    cmpDrawSet2DVertexG4(&vertices[0], 367.0f, 375.0f, 0.0f, 0, 0, 0, 0);
+    f32 cx = c * 1000.0f;
+    f32 sy = s * 1000.0f;
+    cmpDrawSet2DVertexG4(&vertices[1], cx + 367.0f, sy + 375.0f, 0.0f, 0, 0, 0, 0);
+    f32 wy = (a1 * 1000.0f) * s;
+    f32 wx = (a1 * 1000.0f) * c;
+    cmpDrawSet2DVertexG4(&vertices[2], (cx + 367.0f) - wy, wx + (sy + 375.0f), 0.0f, 0, 0, 0, 0);
+    cmpDrawSet2DVertexG4(&vertices[3], 367.0f - wy, wx + 375.0f, 0.0f, 0, 0, 0, 0);
+    f32 nx = 367.0f - cx;
+    cmpDrawSet2DVertexG4(&vertices[4], nx, 375.0f - sy, 0.0f, 0, 0, 0, 0);
+    f32 ny = (a1 * -1000.0f) * s;
+    f32 nz = (a1 * -1000.0f) * c;
+    cmpDrawSet2DVertexG4(&vertices[5], nx - ny, nz + (375.0f - sy), 0.0f, 0, 0, 0, 0);
+    cmpDrawSet2DVertexG4(&vertices[6], 367.0f - ny, nz + 375.0f, 0.0f, 0, 0, 0, 0);
+    shdIm2DRenderIndexedPrimitiveG4_native(shdPrimCurrentRenderPrio(), 3, vertices, 7, indices, 12, 0);
+}
+#else
 INCLUDE_ASM(lineDraw);
+#endif

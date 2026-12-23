@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/kernel/appCue.h"
+#include "app/utility/utlFrame.h"
 
 INCLUDE_ASM(_ZN12gameNotifier7OnResetEv);
 INCLUDE_ASM(_ZN12gameNotifier6NotifyEv);

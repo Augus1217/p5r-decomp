@@ -1,14 +1,100 @@
 #include "include_asm.h"
 #include "app/field/fldCarCtrl.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/gfdMaterial.h"
+#include "target/core/src/utility/gfdName.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/resource/resrcSound.h"
+#include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(fldCarCtrlGetFileName);
 INCLUDE_ASM(fldCarCtrlTask);
 INCLUDE_ASM(fldCarCtrlUpdate);
 INCLUDE_ASM(fldCarCtrlShutdown);
 INCLUDE_ASM(fldCarCtrlPause);
+#ifdef NON_MATCHING
+// 33/44 words differ
+s64 fldCarCtrlSetBodyColor(gfdMesh *a0)
+{
+    gfdRGBAFloat ambient;
+    gfdRGBAFloat diffuse;
+
+    gfdMeshSetMaterialColor(a0, 0xFFFFFFFF);
+    gfdMeshClearFlags(a0, 0x20000);
+    gfdMesh_tag_40_t *materials = a0->materialArray;
+    if (materials) {
+        s32 count = materials->numMaterials;
+        gfdMaterial **pMaterials = (gfdMaterial **)materials->pMaterials;
+        ambient.r = 1.0f;
+        ambient.g = 1.0f;
+        ambient.b = 1.0f;
+        ambient.a = 1.0f;
+        diffuse.r = 1.0f;
+        diffuse.g = 1.0f;
+        diffuse.b = 1.0f;
+        diffuse.a = 1.0f;
+        while (count > 0) {
+            if (gfdNameCompareString(&(*pMaterials)->name, "body_color") == 0) {
+                gfdMaterialSetAmbient(*pMaterials, &ambient);
+                gfdMaterialSetDiffuse(*pMaterials, &diffuse);
+            }
+            pMaterials++;
+            count--;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCarCtrlSetBodyColor);
+#endif
+
 INCLUDE_ASM(fldCarCtrlSetEnable);
-INCLUDE_ASM(fldCarCtrlRemove);
-INCLUDE_ASM(fldCarCtrlSetTimeScale);
+void fldCarCtrlRemove(fldCarCtrlWork *a0)
+{
+    if (a0) {
+        a0->pInfo->pTarget = 0;
+    }
+}
+
+void fldCarCtrlSetTimeScale(fldCarCtrlOwner *a0, f32 a1)
+{
+    if (a0) {
+        f32 scale = 0.0f;
+        if (!(a1 < 0.0f)) {
+            scale = a1 > 1.0f ? 1.0f : a1;
+        }
+        a0->pTimeScale->scale = scale;
+    }
+}
+
 INCLUDE_ASM(freePathCarResrc);
+#ifdef NON_MATCHING
+// 8/61 words differ
+f32 fldPlaneSetFromPoints(fldPCDPosQuery *pPlane, fldPCDPosQuery *p0, fldPCDPosQuery *p1, fldPCDPosQuery *p2)
+{
+    f32 dx1 = p1->posX - p0->posX;
+    f32 dy1 = p1->posY - p0->posY;
+    f32 dz1 = p1->posZ - p0->posZ;
+    f32 dx2 = p2->posX - p0->posX;
+    f32 dy2 = p2->posY - p0->posY;
+    f32 dz2 = p2->posZ - p0->posZ;
+    f32 nx = (dy1 * dz2) - (dz1 * dy2);
+    f32 ny = (dz1 * dx2) - (dx1 * dz2);
+    f32 nz = (dx1 * dy2) - (dy1 * dx2);
+
+    pPlane->posZ = nz;
+    pPlane->posX = nx;
+    pPlane->posY = ny;
+    f32 inv = 1.0f / __builtin_sqrtf(__builtin_fmaxf((nz * nz) + ((nx * nx) + (ny * ny)), 0.0f));
+    f32 x = pPlane->posX * inv;
+    f32 y = inv * pPlane->posY;
+    f32 z = inv * pPlane->posZ;
+    pPlane->posX = x;
+    pPlane->posY = y;
+    pPlane->posZ = z;
+    f32 dist = ((x * p0->posX) + (y * p0->posY)) + (z * p0->posZ);
+    pPlane[1].posY = dist;
+    return dist;
+}
+#else
 INCLUDE_ASM(fldPlaneSetFromPoints);
+#endif
