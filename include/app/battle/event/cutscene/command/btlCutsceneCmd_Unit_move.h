@@ -29,7 +29,7 @@ public:
     u8 m_unkb8[8]; ///< 0xB8
 
     virtual ~CutsceneCmd_Unit_move();
-    virtual s64 AfterRun(btl::event::CutsceneCmdPackage *a0);
+    virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_move();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a1);

@@ -29,7 +29,7 @@ public:
     virtual ~CutsceneCmd_BCDPlay_random();
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual bool IsReady();
-    virtual s64 AfterRun(btl::event::CutsceneCmdPackage *a0);
+    virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_BCDPlay_random();
     void Destroy();

@@ -95,6 +95,7 @@ extern "C" {
 f32 fldCurveSplineSolve(fldCurve_t *a1);
 char IsSplineType(s32 a_type);
 fldCurve_t *fldCurveAllocate(s32 num);
+gfdMemAllocCore_ret_t *sub_AB1B10(u32 *a0);
 s64 fldCurveFree(fldCurve_t *a0);
 fldCurve_t *fldCurveClone(fldCurve_t *pSrc);
 f32 fldCurveGetCtrlPntRatio(fldCurve_t *pCurve, s32 index);

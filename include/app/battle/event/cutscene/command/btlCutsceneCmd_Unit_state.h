@@ -14,7 +14,7 @@ public:
     u8 m_unk59[7]; ///< 0x59
 
     virtual ~CutsceneCmd_Unit_state();
-    virtual s64 AfterRun(btl::event::CutsceneCmdPackage *a0);
+    virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_state();
     void Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader);

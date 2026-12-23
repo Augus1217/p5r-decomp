@@ -25,7 +25,7 @@ public:
 
     virtual ~CutsceneCmd_Unit_plane();
     virtual bool IsReady();
-    virtual s64 AfterRun(btl::event::CutsceneCmdPackage *a0);
+    virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_plane();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a1);

@@ -137,7 +137,7 @@ public:
     gfdVec3 GetCollisionBottomCenter() const;
     f32 GetCollisionHeight() const;
     void GetCollisionOffset() const;
-    u64 *GetCollisionBottomOffset() const;
+    void GetCollisionBottomOffset() const;
     f32 GetCollisionRadius() const;
     char IsCollision(btl::Unit *trgUnit, gfw::Point3 const&trgCenter, f32 space) const;
     char IsCollision(gfw::Point3 const&ownCenter, btl::Unit *trgUnit, gfw::Point3 const&trgCenter, f32 space) const;

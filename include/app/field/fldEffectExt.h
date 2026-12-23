@@ -20,8 +20,7 @@ typedef struct fldEffectWork_tag
     s32 state; ///< 0x28
     u8 pad_2c[4]; ///< 0x2C
     s64 ids; ///< 0x30
-    s32 tween; ///< 0x38
-    u8 unk38[140]; ///< 0x3C
+    fldMissionAcceTween tween; ///< 0x38
     fldMissionAcceTween acceTween0; ///< 0xC8
     fldMissionAcceTween acceTween1; ///< 0x158
     fldMissionAcceTween acceTween2; ///< 0x1E8
@@ -54,7 +53,6 @@ OFFSET_ASSERT(fldEffectWork, unk25, 37);
 OFFSET_ASSERT(fldEffectWork, state, 40);
 OFFSET_ASSERT(fldEffectWork, ids, 48);
 OFFSET_ASSERT(fldEffectWork, tween, 56);
-OFFSET_ASSERT(fldEffectWork, unk38, 60);
 OFFSET_ASSERT(fldEffectWork, acceTween0, 200);
 OFFSET_ASSERT(fldEffectWork, acceTween1, 344);
 OFFSET_ASSERT(fldEffectWork, acceTween2, 488);

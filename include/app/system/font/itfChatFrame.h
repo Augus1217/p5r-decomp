@@ -340,7 +340,7 @@ s64 cmpChatListSetFrameRect(cmpProcCloseMenu *a0, s64 a1, s64 a2);
 s64 cmpChatListSetItemRects(cmpProcCloseMenu *a0, s64 a1, s64 a2);
 u32 *fldProcCloseMenuInit(cmpProcCloseMenu *a0);
 void cmpChatListReleaseRefs(cmpChatListRefs *pRefs);
-s64 itfChatGetEntryIndexOrAdd(s64 a1);
+s16 itfChatGetEntryIndexOrAdd(s32 chatId);
 s32 itfChatIsPastDeadline(s32 chatId, s32 entryIndex);
 void itfChatListDraw(s64 a0, itfChatListWork *a1);
 void itfChatListDrawBack(itfChatListWork *a0, f32 a1, f32 a2, f32 a3);

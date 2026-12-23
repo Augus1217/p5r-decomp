@@ -2,38 +2,25 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { namespace event { 
-/// Size 0x10.
-class CutsceneCmd_Cam_view
+/// Size 0x58.
+class CutsceneCmd_Cam_view : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk20[4]; ///< 0x8
-    u8 m_Flags; ///< 0xC
-    u8 m_unk25[3]; ///< 0xD
+    u8 m_unk50[8]; ///< 0x50
 
     virtual ~CutsceneCmd_Cam_view();
-    virtual s64 Read();
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual u64 *Run(btl::event::CutsceneCmdPackage *a0);
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
-    virtual s64 CutsceneCmd_Base_Run();
-    virtual s64 Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
+    virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Cam_view();
+    void Read();
+    u64 *Run(btl::event::CutsceneCmdPackage *a0);
 };
 } }
-SIZE_ASSERT(btl::event::CutsceneCmd_Cam_view, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_view, m_unk20, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_view, m_Flags, 12);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_view, m_unk25, 13);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_view, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_view, m_unk50, 80);
 
 /// Size 0x100.
 typedef struct btlCutsceneCmdCamViewState_tag

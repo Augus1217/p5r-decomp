@@ -13,7 +13,7 @@ public:
 
     virtual ~CutsceneCmd_EPL_Char_unit();
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
-    virtual s64 AfterRun(btl::event::CutsceneCmdPackage *a0);
+    virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     virtual void EntryEffect();
     CutsceneCmd_EPL_Char_unit();

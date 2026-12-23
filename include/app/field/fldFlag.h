@@ -23,46 +23,26 @@ SIZE_ASSERT(fldIdHolder, 244);
 OFFSET_ASSERT(fldIdHolder, unk0, 0);
 OFFSET_ASSERT(fldIdHolder, id, 240);
 
+/// Size 0x18.
+typedef struct fldMeshSetSlot_tag
+{
+    gfdMesh *pMesh; ///< 0x0
+    gfdNode *pNode; ///< 0x8
+    s32 flags; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} fldMeshSetSlot;
+SIZE_ASSERT(fldMeshSetSlot, 24);
+OFFSET_ASSERT(fldMeshSetSlot, pMesh, 0);
+OFFSET_ASSERT(fldMeshSetSlot, pNode, 8);
+OFFSET_ASSERT(fldMeshSetSlot, flags, 16);
+OFFSET_ASSERT(fldMeshSetSlot, unk14, 20);
+
 /// Size 0x1F0.
 typedef struct fldMeshSet_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pMeshA; ///< 0x8
-    s64 pNodeA; ///< 0x10
-    s32 flagsA; ///< 0x18
-    u8 unk1c[4]; ///< 0x1C
-    s64 pMeshB; ///< 0x20
-    s64 pNodeB; ///< 0x28
-    s32 flagsB; ///< 0x30
-    u8 unk34[4]; ///< 0x34
-    s64 pMeshC; ///< 0x38
-    s64 pNodeC; ///< 0x40
-    s32 flagsC; ///< 0x48
-    u8 unk4c[4]; ///< 0x4C
-    s64 pMeshD; ///< 0x50
-    s64 pNodeD; ///< 0x58
-    s32 flagsD; ///< 0x60
-    u8 unk64[4]; ///< 0x64
-    s64 pMeshE; ///< 0x68
-    s64 pNodeE; ///< 0x70
-    s32 flagsE; ///< 0x78
-    u8 unk7c[4]; ///< 0x7C
-    s64 pMeshF; ///< 0x80
-    s64 pNodeF; ///< 0x88
-    s32 flagsF; ///< 0x90
-    u8 unk94[4]; ///< 0x94
-    s64 pMeshG; ///< 0x98
-    s64 pNodeG; ///< 0xA0
-    s32 flagsG; ///< 0xA8
-    u8 unkac[4]; ///< 0xAC
-    s64 pMeshH; ///< 0xB0
-    s64 pNodeH; ///< 0xB8
-    s32 flagsH; ///< 0xC0
-    u8 unkc4[4]; ///< 0xC4
-    s64 pMeshI; ///< 0xC8
-    s64 pNodeI; ///< 0xD0
-    s32 flagsI; ///< 0xD8
-    u8 unkdc[24]; ///< 0xDC
+    fldMeshSetSlot slots[9]; ///< 0x8
+    u8 unke0[20]; ///< 0xE0
     s16 initFlags; ///< 0xF4
     u8 unkf6[18]; ///< 0xF6
     s64 pCloneA; ///< 0x108
@@ -105,42 +85,8 @@ typedef struct fldMeshSet_tag
 } fldMeshSet;
 SIZE_ASSERT(fldMeshSet, 496);
 OFFSET_ASSERT(fldMeshSet, unk0, 0);
-OFFSET_ASSERT(fldMeshSet, pMeshA, 8);
-OFFSET_ASSERT(fldMeshSet, pNodeA, 16);
-OFFSET_ASSERT(fldMeshSet, flagsA, 24);
-OFFSET_ASSERT(fldMeshSet, unk1c, 28);
-OFFSET_ASSERT(fldMeshSet, pMeshB, 32);
-OFFSET_ASSERT(fldMeshSet, pNodeB, 40);
-OFFSET_ASSERT(fldMeshSet, flagsB, 48);
-OFFSET_ASSERT(fldMeshSet, unk34, 52);
-OFFSET_ASSERT(fldMeshSet, pMeshC, 56);
-OFFSET_ASSERT(fldMeshSet, pNodeC, 64);
-OFFSET_ASSERT(fldMeshSet, flagsC, 72);
-OFFSET_ASSERT(fldMeshSet, unk4c, 76);
-OFFSET_ASSERT(fldMeshSet, pMeshD, 80);
-OFFSET_ASSERT(fldMeshSet, pNodeD, 88);
-OFFSET_ASSERT(fldMeshSet, flagsD, 96);
-OFFSET_ASSERT(fldMeshSet, unk64, 100);
-OFFSET_ASSERT(fldMeshSet, pMeshE, 104);
-OFFSET_ASSERT(fldMeshSet, pNodeE, 112);
-OFFSET_ASSERT(fldMeshSet, flagsE, 120);
-OFFSET_ASSERT(fldMeshSet, unk7c, 124);
-OFFSET_ASSERT(fldMeshSet, pMeshF, 128);
-OFFSET_ASSERT(fldMeshSet, pNodeF, 136);
-OFFSET_ASSERT(fldMeshSet, flagsF, 144);
-OFFSET_ASSERT(fldMeshSet, unk94, 148);
-OFFSET_ASSERT(fldMeshSet, pMeshG, 152);
-OFFSET_ASSERT(fldMeshSet, pNodeG, 160);
-OFFSET_ASSERT(fldMeshSet, flagsG, 168);
-OFFSET_ASSERT(fldMeshSet, unkac, 172);
-OFFSET_ASSERT(fldMeshSet, pMeshH, 176);
-OFFSET_ASSERT(fldMeshSet, pNodeH, 184);
-OFFSET_ASSERT(fldMeshSet, flagsH, 192);
-OFFSET_ASSERT(fldMeshSet, unkc4, 196);
-OFFSET_ASSERT(fldMeshSet, pMeshI, 200);
-OFFSET_ASSERT(fldMeshSet, pNodeI, 208);
-OFFSET_ASSERT(fldMeshSet, flagsI, 216);
-OFFSET_ASSERT(fldMeshSet, unkdc, 220);
+OFFSET_ASSERT(fldMeshSet, slots, 8);
+OFFSET_ASSERT(fldMeshSet, unke0, 224);
 OFFSET_ASSERT(fldMeshSet, initFlags, 244);
 OFFSET_ASSERT(fldMeshSet, unkf6, 246);
 OFFSET_ASSERT(fldMeshSet, pCloneA, 264);
