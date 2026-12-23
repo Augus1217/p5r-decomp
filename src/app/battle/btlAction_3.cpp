@@ -1,12 +1,25 @@
 #include "include_asm.h"
 #include "app/battle/btlAction_3.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
+#include "app/battle/gfw/src/system/gfwFiber.h"
+#include "app/battle/btlUnit.h"
 
 INCLUDE_ASM(_ZN3btl6ActionC1Ev);
 INCLUDE_ASM(_ZN3btl6ActionD1Ev);
 INCLUDE_ASM(btlGroupListInit);
 INCLUDE_ASM(_ZN3btl6ActionD0Ev);
 INCLUDE_ASM(_ZN3btl6Action7IsReadyEv);
+#ifdef NON_MATCHING
+// 2/8 words differ
+bool btl::Action::IsReady() const
+{
+    bool exited = m_pFiber->IsExit();
+    return !exited;
+}
+#else
 INCLUDE_ASM(_ZNK3btl6Action7IsReadyEv);
+#endif
+
 INCLUDE_ASM(_ZNK3btl6Action22IsPossibleCameraTargetEc);
 INCLUDE_ASM(_ZNK3btl6Action18IsPossibleAITargetEv);
 INCLUDE_ASM(_ZNK3btl6Action28IsPossibleControlGroupTargetEv);
@@ -36,7 +49,18 @@ INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F2C1EN3gfw12SmartPointerINS_4UnitEEE);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F3C1EN3gfw12SmartPointerINS_4UnitEEE);
 INCLUDE_ASM(btlActionUpdateEnemyVoice);
 INCLUDE_ASM(btlActionSmartPtrAssign);
+#ifdef NON_MATCHING
+// 1/10 words differ
+char btl::Action::Switch(btl::Package *pkg) const
+{
+    gfw::Fiber::Switch();
+    u32 running = pkg->m_Flags.Running;
+    return running & 1;
+}
+#else
 INCLUDE_ASM(_ZNK3btl6Action6SwitchEPNS_7PackageE);
+#endif
+
 INCLUDE_ASM(_ZNK3btl6Action5SleepEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl6Action9SetAffectEPK20datSkillEfficacy_tagN3gfw12SmartPointerIS0_EEfPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl6Action12AttachEffectEPNS_7PackageEN3gfw12SmartPointerINS_4UnitEEENS4_INS3_6EffectEEEcj);
@@ -64,7 +88,12 @@ INCLUDE_ASM(btlActionCallAiOwnerSlot109);
 INCLUDE_ASM(_ZN3btl6action11Participate17UpdatePersonaFadeEfflc);
 INCLUDE_ASM(_ZN3btl6action11Participate14IsSpecialEnemyEv);
 INCLUDE_ASM(btlActionUnitRefGroupRelease);
-INCLUDE_ASM(btlActionUnitRefGroupDelete);
+void btlActionUnitRefGroupDelete(btlActionUnitRefGroup_t *group)
+{
+    btlActionUnitRefGroupRelease(group);
+    gfw::MemObject::operator delete(group);
+}
+
 INCLUDE_ASM(_ZN16btlActionPersona10CreateUnitEPN3btl7PackageEj);
 INCLUDE_ASM(_ZN16btlActionPersona18CreateOwnerPersonaEPN3btl7PackageE);
 INCLUDE_ASM(_ZN16btlActionPersona13InitUnitStateEv);
@@ -87,7 +116,11 @@ INCLUDE_ASM(btlActionSetChantTimer);
 INCLUDE_ASM(_ZNK3btl6Action10GetPersonaEv);
 INCLUDE_ASM(btlActionSetActorAnimation);
 INCLUDE_ASM(_ZN3btl6Object6AdsorpEN3gfw12SmartPointerINS_4UnitEEEf);
-INCLUDE_ASM(btlActionSetUnitCollision);
+void btlActionSetUnitCollision(btlActionPersona_t *a0, s32 a1)
+{
+    ((btl::Unit *)a0->pUnit)->SetCollision(a1);
+}
+
 INCLUDE_ASM(btlActionUpdateActorMotion);
 INCLUDE_ASM(btlActionUpdateCutsceneChar);
 INCLUDE_ASM(btlActionApplyNodePose);

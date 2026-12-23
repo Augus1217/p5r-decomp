@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/btlPackageBind.h"
+#include "app/battle/btlAction_types.h"
+#include "app/battle/btlRoute.h"
 
 INCLUDE_ASM(btlPackageBindEffectA);
 INCLUDE_ASM(btlPackageBindEffectB);

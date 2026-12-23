@@ -1,5 +1,9 @@
 #include "include_asm.h"
 #include "app/facility/fldAward.h"
+#include "app/sound/soundApp.h"
+#include "app/camp/cmpDrawPanel.h"
+#include "app/camp/cmpUi.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(fldAwardViewerResetInput);
 INCLUDE_ASM(fldAwardViewerSetTab);
@@ -29,12 +33,132 @@ s32 fldMypalaceCheckReady()
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 10/18 words differ
+s64 subViewerPanelOpen(void)
+{
+    u16 *pPanel;
+
+    if (subAwardSwitchTableEnd != nullptr)
+    {
+        pPanel = ((u16 **)subAwardSwitchTableEnd)[9];
+        if (pPanel[2] == 0)
+        {
+            subViewerPanelSetState((utlListNodeWork_s *)pPanel, 0);
+            return soundAppPlayerPlaySingle(91);
+        }
+        return (s64)pPanel;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(subViewerPanelOpen);
+#endif
+
 INCLUDE_ASM(subViewerPanelSetState);
+#ifdef NON_MATCHING
+// 26/32 words differ
+s64 subViewerPanelSetItem(fldGalleryItemState *a0)
+{
+    u16 *pPanel;
+    u16 item;
+
+    if (subAwardSwitchTableEnd != nullptr)
+    {
+        item = (u16)(s64)a0;
+        pPanel = ((u16 **)subAwardSwitchTableEnd)[9];
+        if (pPanel[2] == 0)
+        {
+            if (item == 1)
+            {
+                if (pPanel[1] != 2)
+                {
+                    pPanel[1] = 2;
+                    subViewerPanelSetCursor((subViewerPanelWork *)pPanel, 1);
+                }
+            }
+            else if (pPanel[1] != 1)
+            {
+                pPanel[1] = 1;
+                subViewerPanelSetCursor((subViewerPanelWork *)pPanel, 0);
+            }
+            return soundAppPlayerPlaySingle(1);
+        }
+        return (s64)pPanel;
+    }
+    return (s64)a0;
+}
+#else
 INCLUDE_ASM(subViewerPanelSetItem);
+#endif
+
+#ifdef NON_MATCHING
+// 17/17 words differ
+s64 subViewerPanelClose(void)
+{
+    u16 *pPanel;
+
+    if (subAwardSwitchTableEnd != nullptr)
+    {
+        pPanel = ((u16 **)subAwardSwitchTableEnd)[9];
+        if (pPanel[2] == 0)
+        {
+            return (s64)subViewerPanelSetState((utlListNodeWork_s *)pPanel, 3);
+        }
+        return (s64)pPanel;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(subViewerPanelClose);
+#endif
+
 INCLUDE_ASM(subMypCmnWindowCheckAnimEnd);
-INCLUDE_ASM(subMypCmnWindowClose);
-INCLUDE_ASM(khFontTestSetSwitchCursor);
-INCLUDE_ASM(subMypCmnWindowSetScrollDir);
+void subMypCmnWindowClose(void)
+{
+    if (subAwardSwitchTableEnd != nullptr)
+    {
+        u16 *pFlags = ((u16 **)subAwardSwitchTableEnd)[9];
+
+        *pFlags |= 1;
+        subAwardSwitchTableEnd = nullptr;
+    }
+}
+
+s64 khFontTestSetSwitchCursor(s64 a1)
+{
+    if (subAwardSwitchTableEnd != nullptr)
+    {
+        u16 *pState = ((u16 **)subAwardSwitchTableEnd)[9];
+
+        if (pState[2] == 0)
+        {
+            pState[3] = a1;
+            pState[4] = a1;
+        }
+    }
+    return a1;
+}
+
+void subMypCmnWindowSetScrollDir(s16 scrollDir)
+{
+    u16 *pWindow;
+    u16 prevDir;
+
+    if (subAwardSwitchTableEnd != nullptr)
+    {
+        pWindow = ((u16 **)subAwardSwitchTableEnd)[9];
+        if (pWindow[2] == 0)
+        {
+            prevDir = pWindow[3];
+            if (prevDir != (u16)scrollDir)
+            {
+                pWindow[4] = prevDir;
+                pWindow[3] = scrollDir;
+                cmpParticleParamSetScrollDir((cmpParticleParam *)(pWindow + 48), scrollDir, prevDir, 2);
+            }
+        }
+    }
+}
+
 INCLUDE_ASM(subMypCmnWindowGetPanelState);

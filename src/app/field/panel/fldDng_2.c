@@ -18,16 +18,134 @@ INCLUDE_ASM(fldDngLinkMatchLeftEdge);
 INCLUDE_ASM(fldDngTileCheckFree);
 INCLUDE_ASM(fldDngTileCheckDoorBlocked);
 INCLUDE_ASM(fldDngTileCheckFit);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 fldDngGetLowNibble(s64 a1)
+{
+    return a1 & 0xF;
+}
+#else
 INCLUDE_ASM(fldDngGetLowNibble);
+#endif
+
+#ifdef NON_MATCHING
+// 3/22 words differ
+s64 fldDngTileStepCoord(fldDngTileBoundsWork *a0, u8 *a1, s64 a3, s16 a4)
+{
+    s16 next = *a1 + 4 * a4;
+    s32 cell = next / 8;
+    if (cell < (u16)a0->minCellX) {
+        return 0;
+    }
+    if (cell > (u16)a0->maxCellX) {
+        return 0;
+    }
+    *a1 += 4 * a4;
+    return 1;
+}
+#else
 INCLUDE_ASM(fldDngTileStepCoord);
+#endif
+
+#ifdef NON_MATCHING
+// 2/8 words differ
+s64 fldDngCellCheckSameLineBelow(s64 a1, s64 a2, s64 a3, s64 a4)
+{
+    u32 x1 = a1 & 0xFF;
+    u32 x4 = a4 & 0xFF;
+    bool same = x1 == (u8)a3;
+    bool below = x4 < (u8)a2;
+    return same & below;
+}
+#else
 INCLUDE_ASM(fldDngCellCheckSameLineBelow);
+#endif
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 fldDngTileGetHighNibble(s64 a1)
+{
+    return (u8)a1 >> 4;
+}
+#else
 INCLUDE_ASM(fldDngTileGetHighNibble);
+#endif
+
+#ifdef NON_MATCHING
+// 3/22 words differ
+s64 fldDngCellAddStepInRange(fldDngCellRangeWork *a0, s64 a1, u8 *a3, s16 a4)
+{
+    s16 next = *a3 + 4 * a4;
+    s32 cell = next / 8;
+    if (cell < (u16)a0->cellMin) {
+        return 0;
+    }
+    if (cell > (u16)a0->cellMax) {
+        return 0;
+    }
+    *a3 += 4 * a4;
+    return 1;
+}
+#else
 INCLUDE_ASM(fldDngCellAddStepInRange);
+#endif
+
+#ifdef NON_MATCHING
+// 6/8 words differ
+s64 fldDngCellCheckSameLineAbove(s64 a1, s64 a2, s64 a3, s64 a4)
+{
+    u32 x2 = a2 & 0xFF;
+    u32 x3 = a3 & 0xFF;
+    return (x3 < (u8)a1) & (x2 == (u8)a4);
+}
+#else
 INCLUDE_ASM(fldDngCellCheckSameLineAbove);
+#endif
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 fldDngTileGetSecondNibble(s64 a1)
+{
+    return ((u32)a1 >> 8) & 0xF;
+}
+#else
 INCLUDE_ASM(fldDngTileGetSecondNibble);
+#endif
+
+#ifdef NON_MATCHING
+// 2/8 words differ
+s64 fldDngCellCheckSameLineAfter(s64 a1, s64 a2, s64 a3, s64 a4)
+{
+    u32 x1 = a1 & 0xFF;
+    u32 x4 = a4 & 0xFF;
+    return ((u8)a3 == x1) & (x4 > (u8)a2);
+}
+#else
 INCLUDE_ASM(fldDngCellCheckSameLineAfter);
+#endif
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 fldDngTileGetTopNibble(s64 a1)
+{
+    return (u16)a1 >> 12;
+}
+#else
 INCLUDE_ASM(fldDngTileGetTopNibble);
+#endif
+
+#ifdef NON_MATCHING
+// 6/8 words differ
+s64 fldDngCellCheckSameColumnAfter(s64 a1, s64 a2, s64 a3, s64 a4)
+{
+    u32 x2 = a2 & 0xFF;
+    u32 x3 = a3 & 0xFF;
+    return (x3 > (u8)a1) & ((u8)a4 == x2);
+}
+#else
 INCLUDE_ASM(fldDngCellCheckSameColumnAfter);
+#endif
+
 INCLUDE_ASM(fldDngCellCalcOpenEdges);
 INCLUDE_ASM(fldDngTileCheckLinkAdjacent);
 INCLUDE_ASM(appResrcSelectTboxItemSlot);

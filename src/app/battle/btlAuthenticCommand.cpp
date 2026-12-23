@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/btlAuthenticCommand.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "app/battle/gui/btlGuiAuthenticCommand.h"
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommand23InitStateTakeOverSelectEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand19MainState_InvisibleEPNS_7PackageEf);
@@ -12,7 +14,12 @@ void btlNullHandlerUpdate(s64)
 {
 }
 
-INCLUDE_ASM(btlGuiUpdateCommandCursor);
+s64 btlGuiUpdateCommandCursor(btlCmd611B78 *a0)
+{
+    a0->count = 0;
+    return (s64)a0;
+}
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand20MainStateExecuteWaitEf);
 
 void btlGuiGetCommandCursorFlag(btl::AuthenticCommand *)
@@ -28,7 +35,17 @@ INCLUDE_ASM(_ZN3btl16AuthenticCommand21InitStateTargetCameraEP21btlCommandReques
 INCLUDE_ASM(_ZN3btl16AuthenticCommand17MainStateTakeOverEPNS_7PackageEe);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand23RenderStateTargetSelectEPNS_7PackageE);
 INCLUDE_ASM(btlGuiUpdateCommandWindow);
+#ifdef NON_MATCHING
+// 1/15 words differ
+s64 btlGuiRenderCommandWindow(btlCmd615AF8 *a0, s64 a1)
+{
+    gfdMeshSetVisible((gfdMesh *)a0->pMesh, 1);
+    return btlGuiAuthenticCommandRestartMeshAnim((u64)a0, a1, (gfdMesh *)a0->pMesh, 0);
+}
+#else
 INCLUDE_ASM(btlGuiRenderCommandWindow);
+#endif
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand13SelectPersonaEl);
 INCLUDE_ASM(btlAuthenticCommandDrawSwitchPrompt);
 
@@ -36,7 +53,12 @@ void btlAuthenticCommandNullEnter(s64)
 {
 }
 
-INCLUDE_ASM(btlAuthenticCommandResetFadeTimer);
+s64 btlAuthenticCommandResetFadeTimer(fldAuthenticCommandFadeState *a0)
+{
+    a0->fadeState = 0;
+    return (s64)a0;
+}
+
 INCLUDE_ASM(btlAuthenticCommandUpdateFadeOut);
 INCLUDE_ASM(btlAuthenticCommandDrawTargetSelect);
 

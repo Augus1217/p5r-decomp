@@ -1,13 +1,28 @@
 #include "include_asm.h"
 #include "app/field/fldDungeon.h"
+#include "app/calendar/cldScene.h"
+#include "app/camp/cmpDraw.h"
+#include "app/camp/cmpDrawEffect.h"
 
 INCLUDE_ASM(fldDungeonResultStart);
 INCLUDE_ASM(royalDngResultUpdate);
 INCLUDE_ASM(fldDungeonResultTaskDestroy);
-INCLUDE_ASM(fldDungeonResultIsIdle);
+s32 fldDungeonResultIsIdle(void)
+{
+    return fldDungeonResultTask == NULL;
+}
+
 INCLUDE_ASM(itfDungeonResultCheckActive);
-INCLUDE_ASM(fldDungeonResultStartScript);
-INCLUDE_ASM(fldDungeonResultIsActive);
+char *fldDungeonResultStartScript(fldModelInfo *a0)
+{
+    return (char *)fldDungeonResultStart(0, (u32)a0->dungeonId, (u32)a0->resultId);
+}
+
+s64 fldDungeonResultIsActive(void)
+{
+    return fldDungeonResultTask != NULL;
+}
+
 INCLUDE_ASM(fldDungeonResultStop);
 
 void fldDungeonResultSetMes()
@@ -50,5 +65,14 @@ INCLUDE_ASM(fldBattleResultDrawEnemyPanel);
 INCLUDE_ASM(fldCameraMatrixMultiply);
 INCLUDE_ASM(fldCameraMatrixInvert);
 INCLUDE_ASM(utlBattleResultDrawText);
-INCLUDE_ASM(fldTransitionDrawTexture);
+void fldTransitionDrawTexture(s64 a0, fldTransitionTextureWork *a1)
+{
+    j_cmpDrawResetStateCurrentPrio(a0);
+    gfdTexture *pTexture = (gfdTexture *)a1->pTexture;
+    if (pTexture)
+    {
+        cmpDrawTextureScaled(-1, pTexture, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f);
+    }
+}
+
 INCLUDE_ASM(utlKeyHelpInitTable);

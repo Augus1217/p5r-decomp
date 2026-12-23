@@ -7,4 +7,7 @@ INCLUDE_ASM(_ZN20btlBossEventCutscene12OnTargetUnitEP30btlBossEventCutsceneTarge
 INCLUDE_ASM(_ZN20btlBossEventCutscene11IsSkippableEv);
 INCLUDE_ASM(_ZN20btlBossEventCutscene13StartCutsceneEP29btlBossEventCutsceneStart_tag);
 INCLUDE_ASM(_ZN20btlBossEventCutsceneD0Ev);
-INCLUDE_ASM(_ZN20btlBossEventCutscene12IsTargetableEv);
+s64 btlBossEventCutscene::IsTargetable()
+{
+    return 1;
+}

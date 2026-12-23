@@ -109,6 +109,7 @@ s64 btl::Package::AddMissionListEntry()
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7Package19AddMissionListEntryEv);
 #endif

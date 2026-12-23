@@ -30,7 +30,10 @@ INCLUDE_ASM(fldProcTaskAddBattleLose);
 INCLUDE_ASM(fldProcTaskAddBattleEscape);
 INCLUDE_ASM(fldProcTaskAddBattleRetry);
 INCLUDE_ASM(fldProcTaskAddBattleCancel);
-INCLUDE_ASM(fldProcTaskNopB);
+void fldProcTaskNopB(fldProcBattle_t * a0)
+{
+}
+
 INCLUDE_ASM(fldProcTaskNopC);
 INCLUDE_ASM(fldProcBattleReset);
 INCLUDE_ASM(fldProcBattleFlush);

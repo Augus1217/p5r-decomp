@@ -68,6 +68,7 @@ gfw::SmartPointer<btl::Unit> &gfw::SmartPointer<btl::Unit>::operator=(const gfw:
     m_p = src.m_p;
     return *this;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4UnitEEaSERKS3_);
 #endif
@@ -197,7 +198,25 @@ void btl::action::Participate::FadeInAttachEffect(f32 time)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/34 words differ
+void btl::action::Participate::FadeInAttachEffect(f32 time)
+{
+    btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 0, time);
+    btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 1, time);
+    if (m_pAttachEffect != NULL) {
+        m_pAttachEffect->FadeIn(time, 0.0f);
+    }
+    if (m_pAttachEffectSub != NULL) {
+        m_pAttachEffectSub->FadeIn(time, 0.0f);
+    }
+    btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 2, time);
+    btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 3, time);
+}
+#else
 INCLUDE_ASM(_ZN3btl6action11Participate18FadeInAttachEffectEf);
+#endif
+
 #endif
 
 #endif

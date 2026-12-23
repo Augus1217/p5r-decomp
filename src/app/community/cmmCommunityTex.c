@@ -1,17 +1,82 @@
 #include "include_asm.h"
 #include "app/community/cmmCommunityTex.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/math/gfdMath.h"
 
+#ifdef NON_MATCHING
+// 16/44 words differ
+s64 cmmCommunityStartPcIcon(gfdTask *a0, u64 a1)
+{
+    fldCommunityTexBuffer *pWork = (fldCommunityTexBuffer *)gfdMemCalloc(1, 5168);
+    if (gfdTaskFindByName("cmm_pc_icon"))
+    {
+        pWork->flags |= 0x10;
+    }
+    gfdTask *pTask = gfdTaskStartCore(a0, "cmm_pc_icon", 12, 0, 0, 0, cmmPcIconUpdate, NULL, cmmPcIconFree, pWork, NULL);
+    gfdDevMemCopy((s64)pWork->texBuf, a1, 48);
+    return (s64)pTask;
+}
+#else
 INCLUDE_ASM(cmmCommunityStartPcIcon);
+#endif
+
 INCLUDE_ASM(cmmPcIconUpdate);
 INCLUDE_ASM(cmmPcIconFree);
-INCLUDE_ASM(cmmMiscTexIsReady);
-INCLUDE_ASM(cmmCommunityTexTaskSetFlag4);
-INCLUDE_ASM(cmmCommunityTexTaskCheckFlag2Clear);
+s32 cmmMiscTexIsReady(cmmCommunityTexTask *a0)
+{
+    return a0->pWork->flags & 1;
+}
+
+void cmmCommunityTexTaskSetFlag4(cmmCommunityTexTask *a0)
+{
+    a0->pWork->flags |= 4;
+}
+
+bool cmmCommunityTexTaskCheckFlag2Clear(cmmCommunityTexTask *a0)
+{
+    return (a0->pWork->flags & 2) == 0;
+}
+
 INCLUDE_ASM(cmmMiscTaskIsDone);
 INCLUDE_ASM(cmmCommunityTexTaskCheckReady);
 INCLUDE_ASM(cmmCommunityTexTaskCheckSlotReady);
 INCLUDE_ASM(cmmCommunityTexTaskSetTransform);
-INCLUDE_ASM(cmmCommunityTexTaskSetFlag8);
+void cmmCommunityTexTaskSetFlag8(cmmCommunityTexTask *a0)
+{
+    a0->pWork->flags |= 8;
+}
+
 INCLUDE_ASM(fldProcNodeTransformGet);
 INCLUDE_ASM(cmpIconEffectUpdate);
+#ifdef NON_MATCHING
+// 1/87 words differ
+void cmmParticleInit(cmmParticle *a0, f32 a1, f32 a2)
+{
+    gfdDevMemSetZero(a0, 56);
+    *(f32 *)&a0->posX = a1 / 1.5f + (gfdUnitRand() * 150.0f - 75.0f);
+    f32 baseY = a2 / 1.5f;
+    f32 rand = gfdUnitRand();
+    f32 y = baseY + (rand * 75.0f - 37.5f);
+    s32 x = a0->posX;
+    *(s32 *)&a0->posXCur = x;
+    a0->posXStart = x;
+    a0->posY = y;
+    a0->posYCur = y;
+    a0->posYStart = y;
+    f32 color = gfdUnitRand() * 360.0f;
+    a0->colorG = color;
+    a0->colorB = color;
+    a0->colorR = color;
+    a0->kind = (s8)(gfdUnitRand() * 3.0f);
+    a0->spriteIdx = -1;
+    a0->lifeMin = gfdUnitRand() * 0.1f + 0.0f;
+    f32 life = gfdUnitRand() * 0.16666665f + 0.33333334f;
+    a0->lifeMax = a0->lifeMin + life;
+    a0->scale = gfdUnitRand() * 0.7f + 0.3f;
+    a0->flags |= 1;
+}
+#else
 INCLUDE_ASM(cmmParticleInit);
+#endif

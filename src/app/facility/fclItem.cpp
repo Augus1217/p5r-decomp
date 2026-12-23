@@ -1,11 +1,30 @@
 #include "include_asm.h"
 #include "app/facility/fclItem.h"
+#include "app/data/datUnitSkill.h"
 
 INCLUDE_ASM(fclItemCheckEquipBonus);
+#ifdef NON_MATCHING
+// 16/19 words differ
+s32 fclWeaponHasSkill(u64 itemId)
+{
+    u32 id = itemId;
+    return (u16)datUnitCallSkillFunc(itemId) != 0 || datItemGetAccessorySkill(id, 0) != 0;
+}
+#else
 INCLUDE_ASM(fclWeaponHasSkill);
+#endif
+
 INCLUDE_ASM(fclWeaponDrawBonusText);
-INCLUDE_ASM(fclItemGetSortKey);
-INCLUDE_ASM(fclWeaponDrawBonusFront);
+void fclItemGetSortKey(u32 a1, s32 a2, s32 a3, u16 a4, f32 a5, f32 a6, long double a7, f32 a8)
+{
+    fclWeaponDrawBonusText(0xFFFFFF00, a1, a1, a1, a2, a3, a4, a5, a6, a7, a8);
+}
+
+void fclWeaponDrawBonusFront(u32 a1, s32 a2, s32 a3, u16 a4, f32 a5, f32 a6, long double a7)
+{
+    fclWeaponDrawBonusText(0xFFFFFF00, a1, a1, a1, a2, a3, a4, a5, a6, a7, 0.0f);
+}
+
 INCLUDE_ASM(fclWeaponDrawLabel);
 INCLUDE_ASM(fclEquipBonusDraw);
 INCLUDE_ASM(fclItemStartEx);

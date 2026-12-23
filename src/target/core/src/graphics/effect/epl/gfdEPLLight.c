@@ -2,8 +2,12 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLLight.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
 #include "target/core/src/utility/gfdStream.h"
+#include "target/core/src/graphics/gfdMesh.h"
 
-INCLUDE_ASM(gfdEPLLightMeshSeek);
+void gfdEPLLightMeshSeek(gfdEPLLight * s64, void *, u32, f32)
+{
+}
+
 INCLUDE_ASM(gfdEPLLightMeshStreamRead);
 INCLUDE_ASM(gfdEPLLightMeshStreamWrite);
 INCLUDE_ASM(gfdEPLLightSceneSeek);
@@ -28,6 +32,7 @@ void gfdEPLLightSceneStreamRead(gfdStream *pStream, void *p)
         pParams->angleZ = 0.0f;
     }
 }
+
 #else
 INCLUDE_ASM(gfdEPLLightSceneStreamRead);
 #endif
@@ -93,7 +98,11 @@ void gfdEPLLightSetParameter(gfdEPLLight *pLight, void *pParams)
     pLight->params = (gfdEPLLight_tag_A0_t *)gfdEPLParameterCreate(pParams, size);
 }
 
-INCLUDE_ASM(gfdEPLLightGetParameter);
+s64 gfdEPLLightGetParameter(gfdEPLLightInstance *a0)
+{
+    return (s64)gfdEPLLoadPointer((void **)a0->pParams);
+}
+
 INCLUDE_ASM(gfdEPLLightApplyKey);
 void gfdEPLLightSetDirty(gfdEPLLight * pCamera)
 {

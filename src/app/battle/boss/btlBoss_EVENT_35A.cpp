@@ -2,9 +2,32 @@
 #include "app/battle/boss/btlBoss_EVENT_35A.h"
 #include "app/battle/camera/btlCameraSequenceAnimation.h"
 #include "app/battle/event/btlEventCutscene.h"
+#include "app/data/datGlobal.h"
 
+#ifdef NON_MATCHING
+// 6/23 words differ
+void btl::boss::EVENT_35A::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    datSetFlag(0x30000180, 1);
+    m_Count = 0;
+    pkg->m_Flags.m_unkEncount = (pkg->m_Flags.m_unkEncount & ~3) | 2;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35A10InitializeEPNS_7PackageE);
+#endif
+
+#ifdef NON_MATCHING
+// 8/16 words differ
+void btl::boss::EVENT_35A::CreateFormationFilename(btl::Package *pkg)
+{
+    btl::Boss::CreateFormationFilename(pkg);
+    pkg->m_Flags.m_unkEncount = (pkg->m_Flags.m_unkEncount & ~3) | 1;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35A23CreateFormationFilenameEPNS_7PackageE);
+#endif
+
 #ifdef NON_MATCHING
 // 71/90 words differ
 __attribute__((gnu_inline)) inline btl::Boss::~Boss()

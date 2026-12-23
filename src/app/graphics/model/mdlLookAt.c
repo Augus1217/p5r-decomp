@@ -1,22 +1,316 @@
 #include "include_asm.h"
 #include "app/graphics/model/mdlLookAt.h"
+#include "app/utility/utlMover.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/utility/gfdProperty.h"
 
 INCLUDE_ASM(mdlLookAtCreate);
-INCLUDE_ASM(mdlLookAtDestroy__);
+void mdlLookAtDestroy__(mdlLookAtWork_s *a_hLookAt)
+{
+    utlMoverDestroyHandle__((utlMoverWork_s *)a_hLookAt->pMover);
+    a_hLookAt->pMover = 0;
+    utlMoverDestroyHandle__((utlMoverWork_s *)a_hLookAt->pAltMover);
+    a_hLookAt->pAltMover = 0;
+    utlMoverDestroyHandle__((utlMoverWork_s *)a_hLookAt->pSecondMover);
+    a_hLookAt->pSecondMover = 0;
+    utlMoverDestroyHandle__((utlMoverWork_s *)a_hLookAt->pThirdMover);
+    a_hLookAt->pThirdMover = 0;
+    utlMoverDestroyHandle__((utlMoverWork_s *)a_hLookAt->pExtraMover);
+    a_hLookAt->pExtraMover = 0;
+    gfdMemFree(a_hLookAt);
+}
+
 INCLUDE_ASM(mdlLookAtPartsInitialize);
 INCLUDE_ASM(mdlLookAtUpdateEyeLimitAngle_0);
+#ifdef NON_MATCHING
+// 4/37 words differ
+void mdlLookAtUpdate(mdlLookAtWork_s *a_hLookAt)
+{
+    gfdMesh *pMesh = (gfdMesh *)a_hLookAt->pMesh;
+    s32 flags;
+    s32 physCount;
+
+    if (pMesh != NULL && (gfdMeshIsVisible(pMesh) & 1) != 0
+        && (a_hLookAt->physEnabled || a_hLookAt->needUpdate || a_hLookAt->altNeedUpdate || a_hLookAt->secondNeedUpdate
+            || a_hLookAt->thirdNeedUpdate))
+    {
+        gfdMeshEntrySyncNeckCallback((gfdMesh *)a_hLookAt->pMesh, mdlLookAtSyncCallback, a_hLookAt);
+        flags = a_hLookAt->flags;
+        if ((flags & 0x80000) != 0)
+        {
+            physCount = a_hLookAt->physCount;
+            if (physCount >= 1)
+            {
+                gfdMeshResetPhysics((gfdMesh *)a_hLookAt->pMesh, physCount);
+                flags = a_hLookAt->flags;
+            }
+            a_hLookAt->physCount = 0;
+            a_hLookAt->flags = flags & 0xFFF7FFFF;
+        }
+    }
+}
+#else
 INCLUDE_ASM(mdlLookAtUpdate);
+#endif
+
 INCLUDE_ASM(mdlLookAtSyncCallback);
 INCLUDE_ASM(mdlLookAtReset);
 INCLUDE_ASM(mdlLookAtRequestStart);
+#ifdef NON_MATCHING
+// 1/27 words differ
+void mdlLookAtRequestStartAngle(mdlLookAtWork_s *a_hLookAt, u32 a_Flags, u32 a_SpeedType, f32 a_PitchAngleDeg, f32 a_YawAngleDeg)
+{
+    mdlLookAtParam_t param;
+
+    gfdDevMemSetZero(&param, sizeof(param));
+    param.Flags = a_Flags;
+    param.TargetType = 3;
+    param.SpeedType = a_SpeedType;
+    param.PhysicsCalcCount = 0;
+    param.PitchAngleDeg = a_PitchAngleDeg;
+    param.YawAngleDeg = a_YawAngleDeg;
+    mdlLookAtRequestStart(a_hLookAt, &param);
+}
+#else
 INCLUDE_ASM(mdlLookAtRequestStartAngle);
-INCLUDE_ASM(appResrcModelLookAtReset);
+#endif
+
+void appResrcModelLookAtReset(appResrcLookAtState *state, s32 mask, s32 param, u32 index)
+{
+    s32 bits = mask;
+
+    if ((mask & 7) != 0)
+    {
+        bits = mask;
+    }
+    else
+    {
+        bits = mask | 7;
+    }
+    if ((bits & 2) != 0)
+    {
+        s32 cur = state->lookAtState0;
+        if (cur != 0 && cur != 5)
+        {
+            state->lookAtState0 = 4;
+            state->lookAtParam0 = param;
+            state->lookAtTimer0 = 0;
+        }
+    }
+    if ((bits & 1) != 0)
+    {
+        s32 cur = state->lookAtState1;
+        if (cur != 0 && cur != 5)
+        {
+            state->lookAtState1 = 4;
+            state->lookAtParam1 = param;
+            state->lookAtTimer1 = 0;
+        }
+        cur = state->lookAtState2;
+        if (cur != 0 && cur != 5)
+        {
+            state->lookAtState2 = 4;
+            state->lookAtParam2 = param;
+            state[1].lookAtFlags = 0;
+        }
+    }
+    if ((bits & 4) != 0)
+    {
+        s32 cur = state[1].lookAtMode;
+        if (cur != 0 && cur != 5)
+        {
+            bool zero = (~bits & 0x22) != 0 || param == 0;
+            state[1].lookAtMode = 4;
+            state[1].lookAtArg = param;
+            state[1].lookAtValue = zero ? 0 : 3;
+        }
+    }
+    if (param == 0 && index <= 0x1F)
+    {
+        state[1].lookAtIndex = index;
+        state[1].lookAtFlagBits = state[1].lookAtFlagBits | 0x80000;
+    }
+}
+
+#ifdef NON_MATCHING
+// 56/56 words differ
+void mdlLookAtRequestLookAway(mdlLookAtParam *a0, char a1, f32 a2, f32 a3, f32 a4)
+{
+    if ((a1 & 2) != 0 && a0->firstEnabled == 1)
+    {
+        a0->firstX = a2;
+        a0->firstY = a3;
+        a0->firstMode = a0->firstMode ? 2 : 1;
+        a0->firstZ = a4;
+        a0->cachedState = a0->cachedMode;
+    }
+    if ((a1 & 1) != 0)
+    {
+        if (a0->secondEnabled == 1)
+        {
+            a0->secondX = a2;
+            a0->secondY = a3;
+            a0->secondMode = a0->secondMode ? 2 : 1;
+            a0->secondZ = a4;
+            a0->cachedAux = a0->cachedCount;
+        }
+        if (a0->thirdEnabled == 1)
+        {
+            a0->thirdX = a2;
+            a0->thirdY = a3;
+            a0->thirdMode = a0->thirdMode ? 2 : 1;
+            a0->thirdZ = a4;
+            a0->cachedPhase = a0->cachedStep;
+        }
+    }
+    if ((a1 & 4) != 0 && a0->fourthEnabled == 1)
+    {
+        a0->fourthX = a2;
+        a0->fourthY = a3;
+        a0->fourthMode = a0->fourthMode ? 2 : 1;
+        a0->fourthZ = a4;
+        a0->cachedFrame = a0->cachedRate;
+    }
+}
+#else
 INCLUDE_ASM(mdlLookAtRequestLookAway);
+#endif
+
+#ifdef NON_MATCHING
+// 23/56 words differ
+void mdlLookAtSetTargetPosDefault(mdlLookAtWork_s *a_hLookAt, f32 a_TargetPosX, f32 a_TargetPosY, f32 a_TargetPosZ)
+{
+    s32 flags = a_hLookAt->flags;
+
+    if ((flags & 2) != 0 && a_hLookAt->state == 1)
+    {
+        s32 needUpdate = a_hLookAt->needUpdate;
+        a_hLookAt->targetPosX = a_TargetPosX;
+        a_hLookAt->targetPosY = a_TargetPosY;
+        s32 mode = 1;
+        if (needUpdate)
+        {
+            mode = 2;
+        }
+        a_hLookAt->needUpdate = mode;
+        s32 cache = a_hLookAt->cacheX;
+        a_hLookAt->targetPosZ = a_TargetPosZ;
+        a_hLookAt->cacheY = cache;
+    }
+    if ((flags & 1) != 0)
+    {
+        if (a_hLookAt->altState == 1)
+        {
+            s32 needUpdate = a_hLookAt->altNeedUpdate;
+            a_hLookAt->altTargetPosX = a_TargetPosX;
+            a_hLookAt->altTargetPosY = a_TargetPosY;
+            s32 mode = 1;
+            if (needUpdate)
+            {
+                mode = 2;
+            }
+            a_hLookAt->altNeedUpdate = mode;
+            s32 cache = a_hLookAt->cacheP;
+            a_hLookAt->altTargetPosZ = a_TargetPosZ;
+            a_hLookAt->cacheQ = cache;
+        }
+        if (a_hLookAt->secondState == 1)
+        {
+            s32 needUpdate = a_hLookAt->secondNeedUpdate;
+            a_hLookAt->secondTargetPosX = a_TargetPosX;
+            a_hLookAt->secondTargetPosY = a_TargetPosY;
+            s32 mode = 1;
+            if (needUpdate)
+            {
+                mode = 2;
+            }
+            a_hLookAt->secondNeedUpdate = mode;
+            s32 cache = a_hLookAt->cacheR;
+            a_hLookAt->secondTargetPosZ = a_TargetPosZ;
+            a_hLookAt->cacheS = cache;
+        }
+    }
+    if ((flags & 4) != 0 && a_hLookAt->thirdState == 1)
+    {
+        s32 needUpdate = a_hLookAt->thirdNeedUpdate;
+        a_hLookAt->thirdTargetPosX = a_TargetPosX;
+        a_hLookAt->thirdTargetPosY = a_TargetPosY;
+        s32 mode = 1;
+        if (needUpdate)
+        {
+            mode = 2;
+        }
+        a_hLookAt->thirdNeedUpdate = mode;
+        s32 cache = a_hLookAt->thirdLastDelta;
+        a_hLookAt->thirdTargetPosZ = a_TargetPosZ;
+        a_hLookAt->thirdLastRate = cache;
+    }
+}
+#else
 INCLUDE_ASM(mdlLookAtSetTargetPosDefault);
-INCLUDE_ASM(mdlLookAtSetFlag);
+#endif
+
+void mdlLookAtSetFlag(mdlLookAtWork_s *a0, bool a1)
+{
+    a0->lastResult = a1 ? 1 : 2;
+}
+
 INCLUDE_ASM(mdlLookAtUpdateTask);
-INCLUDE_ASM(mdlLookAtGetNodeName);
+char *mdlLookAtGetNodeName(u32 a_NodeType)
+{
+    if (a_NodeType > 3)
+    {
+        return NULL;
+    }
+    return s_NodeName[a_NodeType];
+}
+
+#ifdef NON_MATCHING
+// 40/48 words differ
+gfdNode *mdlLookAtUpdateEyeLimitAngleRecursive(gfdNode *pNode, char bRoot)
+{
+    gfdNode *pChild;
+    gfdNode *pResult;
+    gfdProperty *pProperty;
+
+    if (pNode->link.terminate != 0 && (bRoot & 1) == 0)
+    {
+        return NULL;
+    }
+    pProperty = (gfdProperty *)pNode->property;
+    if (pProperty != NULL
+        && (gfdPropertyFind(pProperty, "eyeUpLimit") != NULL || gfdPropertyFind(pProperty, "eyeDownLimit") != NULL
+            || gfdPropertyFind(pProperty, "eyeInLimit") != NULL || gfdPropertyFind(pProperty, "eyeOutLimit") != NULL))
+    {
+        return pNode;
+    }
+    pChild = (gfdNode *)pNode->link.child;
+    if (pChild == NULL)
+    {
+        return NULL;
+    }
+    while (1)
+    {
+        pResult = mdlLookAtUpdateEyeLimitAngleRecursive(pChild, 0);
+        if (pResult != NULL)
+        {
+            break;
+        }
+        pChild = (gfdNode *)pChild->link.next;
+        if (pChild == NULL)
+        {
+            return NULL;
+        }
+    }
+    return pResult;
+}
+#else
 INCLUDE_ASM(mdlLookAtUpdateEyeLimitAngleRecursive);
+#endif
+
 INCLUDE_ASM(mdlLookAtUpdateMotion);
 INCLUDE_ASM(sprCalcLookAngle);
 INCLUDE_ASM(sprGetAspectRatio);

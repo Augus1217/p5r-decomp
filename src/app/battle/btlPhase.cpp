@@ -101,7 +101,10 @@ void btlPhaseExecuteResultDtor(s64)
 }
 
 INCLUDE_ASM(btlPhaseExecuteResultDtorDel);
-INCLUDE_ASM(btlPhaseExecuteResultGetCode);
+s64 btlPhaseExecuteResultGetCode()
+{
+    return 3;
+}
 
 void btlPhaseAnnihilationFiberProcDtor(s64)
 {
@@ -114,7 +117,10 @@ void btlPhaseBossDestroyNoop(void *)
 }
 
 INCLUDE_ASM(btlPhaseBossDestroy);
-INCLUDE_ASM(btlPhaseBossGetPhaseId);
+s64 btlPhaseBossGetPhaseId()
+{
+    return 4;
+}
 
 void btlPhaseBossDestroyNoop2(void *)
 {
@@ -148,10 +154,17 @@ void btlPhaseBossDestroyNoop6(void *)
 
 INCLUDE_ASM(btlPhaseBossDestroySub3);
 INCLUDE_ASM(_ZN3btl5phase5FightD0Ev);
-INCLUDE_ASM(_ZNK3btl5phase5Fight7GetTypeEv);
+s64 btl::phase::Fight::GetType() const
+{
+    return 5;
+}
+
 INCLUDE_ASM(_ZN3btl5phase13ReinforcementD1Ev);
 INCLUDE_ASM(_ZN3btl5phase13ReinforcementD0Ev);
-INCLUDE_ASM(_ZNK3btl5phase13Reinforcement7GetTypeEv);
+s64 btl::phase::Reinforcement::GetType() const
+{
+    return 6;
+}
 
 void btlPhaseBossDestroyNoop7(void *)
 {
@@ -160,7 +173,10 @@ void btlPhaseBossDestroyNoop7(void *)
 INCLUDE_ASM(btlPhaseBossDestroySub4);
 INCLUDE_ASM(_ZN3btl5phase11PinchEscapeD1Ev);
 INCLUDE_ASM(_ZN3btl5phase11PinchEscapeD0Ev);
-INCLUDE_ASM(_ZNK3btl5phase11PinchEscape7GetTypeEv);
+s64 btl::phase::PinchEscape::GetType() const
+{
+    return 7;
+}
 
 void btlPhaseBossDestroyNoop8(void *)
 {
@@ -169,7 +185,10 @@ void btlPhaseBossDestroyNoop8(void *)
 INCLUDE_ASM(btlPhaseBossDestroySub5);
 INCLUDE_ASM(_ZN3btl5phase15PinchTransitionD1Ev);
 INCLUDE_ASM(_ZN3btl5phase15PinchTransitionD0Ev);
-INCLUDE_ASM(_ZNK3btl5phase15PinchTransition7GetTypeEv);
+s64 btl::phase::PinchTransition::GetType() const
+{
+    return 8;
+}
 
 void btlPhaseBossDestroyNoop9(void *)
 {
@@ -178,7 +197,10 @@ void btlPhaseBossDestroyNoop9(void *)
 INCLUDE_ASM(btlPhaseDtorDel1);
 INCLUDE_ASM(_ZN3btl5phase18AdvantageousEscapeD1Ev);
 INCLUDE_ASM(_ZN3btl5phase18AdvantageousEscapeD0Ev);
-INCLUDE_ASM(_ZNK3btl5phase18AdvantageousEscape7GetTypeEv);
+s64 btl::phase::AdvantageousEscape::GetType() const
+{
+    return 9;
+}
 
 void btlPhaseDtor1(s64)
 {
@@ -187,7 +209,10 @@ void btlPhaseDtor1(s64)
 INCLUDE_ASM(btlPhaseDtorDel2);
 INCLUDE_ASM(_ZN3btl5phase22AdvantageousTransitionD1Ev);
 INCLUDE_ASM(_ZN3btl5phase22AdvantageousTransitionD0Ev);
-INCLUDE_ASM(_ZNK3btl5phase22AdvantageousTransition7GetTypeEv);
+s64 btl::phase::AdvantageousTransition::GetType() const
+{
+    return 10;
+}
 
 void btlPhaseDtor2(s64)
 {
@@ -196,7 +221,10 @@ void btlPhaseDtor2(s64)
 INCLUDE_ASM(btlPhaseDtorDel3);
 INCLUDE_ASM(_ZN3btl5phase16HoldUpTransitionD1Ev);
 INCLUDE_ASM(_ZN3btl5phase16HoldUpTransitionD0Ev);
-INCLUDE_ASM(_ZNK3btl5phase16HoldUpTransition7GetTypeEv);
+s64 btl::phase::HoldUpTransition::GetType() const
+{
+    return 11;
+}
 
 void btlPhaseDtor3(s64)
 {
@@ -205,7 +233,10 @@ void btlPhaseDtor3(s64)
 INCLUDE_ASM(btlPhaseDtorDel4);
 INCLUDE_ASM(_ZN3btl5phase22IntimidationTransitionD1Ev);
 INCLUDE_ASM(_ZN3btl5phase22IntimidationTransitionD0Ev);
-INCLUDE_ASM(_ZNK3btl5phase22IntimidationTransition7GetTypeEv);
+s64 btl::phase::IntimidationTransition::GetType() const
+{
+    return 12;
+}
 
 void btlPhaseDtor4(s64)
 {
@@ -214,7 +245,10 @@ void btlPhaseDtor4(s64)
 INCLUDE_ASM(btlPhaseDtorDel5);
 INCLUDE_ASM(_ZN3btl5phase10AllyEscapeD1Ev);
 INCLUDE_ASM(_ZN3btl5phase10AllyEscapeD0Ev);
-INCLUDE_ASM(_ZNK3btl5phase10AllyEscape7GetTypeEv);
+s64 btl::phase::AllyEscape::GetType() const
+{
+    return 13;
+}
 
 void btlPhaseDtor5(s64)
 {
@@ -223,7 +257,10 @@ void btlPhaseDtor5(s64)
 INCLUDE_ASM(btlPhaseDtorDel6);
 INCLUDE_ASM(_ZN3btl5phase7VictoryD1Ev);
 INCLUDE_ASM(_ZN3btl5phase7VictoryD0Ev);
-INCLUDE_ASM(_ZNK3btl5phase7Victory7GetTypeEv);
+s64 btl::phase::Victory::GetType() const
+{
+    return 14;
+}
 
 void btlPhaseDtor6(s64)
 {

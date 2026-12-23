@@ -87,8 +87,19 @@ s32 btlAICommandGetUniqueEnemySupportOff(gfw::SmartPointer<btl::Action> spAction
     s32 result = btlAICommandGetUniHojo2OffEnemyList(spAction, a1, a2, a3);
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 57/67 words differ
+s32 btlAICommandGetUniqueEnemySupportOff(gfw::SmartPointer<btl::Action> spAction, s64 a1, s64 a2, s64 a3)
+{
+    s32 result = btlAICommandGetUniHojo2OffEnemyList(spAction, a1, a2, a3);
+    return result;
+}
 #else
 INCLUDE_ASM(btlAICommandGetUniqueEnemySupportOff);
+#endif
+
 #endif
 
 INCLUDE_ASM(btlAICommandGetUniHojo2OffEnemyList);

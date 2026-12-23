@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/btlNodeList.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEE10DeleteItemEPNS_8ListItemIS4_EE);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ObjectEED1Ev);
@@ -8,8 +9,19 @@ INCLUDE_ASM(_ZN16btlNodeListGroupD1Ev);
 INCLUDE_ASM(_ZN16btlNodeListGroupD0Ev);
 INCLUDE_ASM(_ZN11btlNodeListD1Ev);
 INCLUDE_ASM(_ZN11btlNodeListD0Ev);
-INCLUDE_ASM(_ZN11btlNodeList9AllocNodeElll);
-INCLUDE_ASM(_ZN11btlNodeList8FreeNodeEPv);
+s64 btlNodeList::AllocNode(s64 a0, s64 a3, s64 a4)
+{
+    return reinterpret_cast<s64>(gfw::MemObject::operator new(24));
+}
+
+void btlNodeList::FreeNode(void *a0)
+{
+    if (a0 != nullptr)
+    {
+        gfw::MemObject::operator delete(a0);
+    }
+}
+
 INCLUDE_ASM(_ZN15btlBossNodeListD1Ev);
 INCLUDE_ASM(_ZN15btlBossNodeListD0Ev);
 INCLUDE_ASM(_ZN15btlBossNodeList10CreateNodeElll);

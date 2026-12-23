@@ -1,8 +1,14 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_UIENEMY.h"
+#include "app/battle/gfw/src/core/gfwEffect.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY4LoadEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl4boss7UIENEMY7IsReadyEv);
+bool btl::boss::UIENEMY::IsReady()
+{
+    return gfwEffectIsReady((gfw::Effect *)m_pEffectRef) && gfwEffectIsReady((gfw::Effect *)m_pEffect);
+}
+
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY10InitializeEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY23CreateFormationFilenameEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY14PhaseBeginningEPNS_7PackageE);
@@ -30,4 +36,7 @@ void btl::boss::UIENEMY::ChangeSkillExtensionAnimation()
 INCLUDE_ASM(_ZN3btl4boss7UIENEMY14IsSequenceDoneEP27btlPackageUnitCountView_tag);
 INCLUDE_ASM(_ZN3btl4boss7UIENEMYD1Ev);
 INCLUDE_ASM(_ZN3btl4boss7UIENEMYD0Ev);
-INCLUDE_ASM(_ZN3btl4boss7UIENEMY9IsEnabledEv);
+bool btl::boss::UIENEMY::IsEnabled()
+{
+    return true;
+}

@@ -9,6 +9,7 @@
 #include "app/script/scrTraceCode.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/ai/btlAICommand.h"
+#include "app/data/datTable.h"
 
 INCLUDE_ASM(scrCommand_AI_RND);
 INCLUDE_ASM(btlAIScript_AI_ACT_ATTACK);
@@ -36,6 +37,7 @@ s32 btlAIScript_AI_TAR_RND(void)
     scrSetIntReturnValue(result & 1);
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlAIScript_AI_TAR_RND);
 #endif
@@ -43,7 +45,13 @@ INCLUDE_ASM(btlAIScript_AI_TAR_RND);
 #endif
 
 INCLUDE_ASM(btlAIScript_AI_DEBUG_PRINT);
-INCLUDE_ASM(btlAIScript_AI_DEBUG_PRINT_VALUE);
+s32 btlAIScript_AI_DEBUG_PRINT_VALUE(void)
+{
+    scrGetIntPara(0);
+    scrGetFloatPara(1);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_CHK_FRID);
 #ifdef NON_MATCHING
 // 44/76 words differ
@@ -68,6 +76,7 @@ s32 btlAIScript_AI_CHK_HP(void)
     scrSetIntReturnValue(result & 1);
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlAIScript_AI_CHK_HP);
 #endif
@@ -153,6 +162,7 @@ s32 btlAIScript_AI_CHK_ID_ALLY_HP(void)
     scrSetIntReturnValue(result & 1);
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_ALLY_HP);
 #endif
@@ -385,7 +395,14 @@ INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_SHAKE_E);
 INCLUDE_ASM(btlAIScript_AI_CHK_PBOOK_REGIST);
 INCLUDE_ASM(btlAIScript_AI_GET_ID_TALK_TYPE);
 INCLUDE_ASM(btlAIScript_AI_GET_ID_TALK_PERSON);
-INCLUDE_ASM(btlAIScript_AI_GET_ID_TALK_MONEYMIN);
+s32 btlAIScript_AI_GET_ID_TALK_MONEYMIN(void)
+{
+    u16 enemyId = scrGetIntPara(0);
+    datTalkTable *pTalk = datEnemyGetTalkTable(enemyId);
+    scrSetIntReturnValue(pTalk->talkMoneyMin);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_GET_ID_TALK_MONEYMAX);
 INCLUDE_ASM(btlAIScript_AI_GET_ID_TALK_ITEM);
 INCLUDE_ASM(btlAIScript_AI_GET_ID_TALK_ITEM_RARE);

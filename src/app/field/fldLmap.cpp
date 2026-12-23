@@ -19,8 +19,23 @@ INCLUDE_ASM(fldLmapStartWithParam);
 INCLUDE_ASM(fldLmapTaskStart);
 INCLUDE_ASM(fldLmapCheckAllFlagsSet);
 INCLUDE_ASM(j_fldLmapTaskStart);
-INCLUDE_ASM(fldLmapTaskStartLocked);
+sub_BD4730_ret_t *fldLmapTaskStartLocked(s64 a1, s64 a2)
+{
+    sub_BD4730_ret_t *pTask = fldLmapTaskStart(a1, a2);
+    pTask->pInfo->flags |= 0x4000;
+    return pTask;
+}
+
+#ifdef NON_MATCHING
+// 1/3 words differ
+s64 fldLmapStartWithFlag(s64 a1)
+{
+    return fldLmapStart(a1, 0, 1);
+}
+#else
 INCLUDE_ASM(fldLmapStartWithFlag);
+#endif
+
 INCLUDE_ASM(fldLmapGetTask);
 INCLUDE_ASM(fldLmapIsFadeDone);
 INCLUDE_ASM(fldLmapEnd);
@@ -60,8 +75,58 @@ void fldLmapFtdSetupLine(void)
 {
 }
 
-INCLUDE_ASM(fldLmapFtdSetupStation);
-INCLUDE_ASM(fldLmapFtdSetupFare);
+s64 fldLmapFtdSetupStation(void *a0)
+{
+    u32 *pWords = (u32 *)a0;
+    u16 *pHalves = (u16 *)a0;
+    pWords[8] = __builtin_bswap32(pWords[8]);
+    pWords[9] = __builtin_bswap32(pWords[9]);
+    pHalves[20] = __builtin_bswap16(pHalves[20]);
+    pHalves[21] = __builtin_bswap16(pHalves[21]);
+    pHalves[22] = __builtin_bswap16(pHalves[22]);
+    return (s64)a0;
+}
+
+u32 *fldLmapFtdSetupFare(u32 *result)
+{
+    result[0] = __builtin_bswap32(result[0]);
+    result[1] = __builtin_bswap32(result[1]);
+    result[2] = __builtin_bswap32(result[2]);
+    result[3] = __builtin_bswap32(result[3]);
+    result[4] = __builtin_bswap32(result[4]);
+    result[5] = __builtin_bswap32(result[5]);
+    result[6] = __builtin_bswap32(result[6]);
+    result[7] = __builtin_bswap32(result[7]);
+    result[8] = __builtin_bswap32(result[8]);
+    result[9] = __builtin_bswap32(result[9]);
+    result[10] = __builtin_bswap32(result[10]);
+    result[11] = __builtin_bswap32(result[11]);
+    result[12] = __builtin_bswap32(result[12]);
+    result[13] = __builtin_bswap32(result[13]);
+    result[14] = __builtin_bswap32(result[14]);
+    result[15] = __builtin_bswap32(result[15]);
+    result[16] = __builtin_bswap32(result[16]);
+    result[17] = __builtin_bswap32(result[17]);
+    result[18] = __builtin_bswap32(result[18]);
+    result[19] = __builtin_bswap32(result[19]);
+    result[20] = __builtin_bswap32(result[20]);
+    result[21] = __builtin_bswap32(result[21]);
+    result[22] = __builtin_bswap32(result[22]);
+    result[23] = __builtin_bswap32(result[23]);
+    result[24] = __builtin_bswap32(result[24]);
+    result[25] = __builtin_bswap32(result[25]);
+    result[26] = __builtin_bswap32(result[26]);
+    result[27] = __builtin_bswap32(result[27]);
+    result[28] = __builtin_bswap32(result[28]);
+    result[29] = __builtin_bswap32(result[29]);
+    result[30] = __builtin_bswap32(result[30]);
+    result[31] = __builtin_bswap32(result[31]);
+    result[32] = __builtin_bswap32(result[32]);
+    result[33] = __builtin_bswap32(result[33]);
+    result[34] = __builtin_bswap32(result[34]);
+    result[35] = __builtin_bswap32(result[35]);
+    return result;
+}
 
 void fldLmapFtdSetupCorpName(void)
 {

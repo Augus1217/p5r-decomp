@@ -1,7 +1,12 @@
 #include "include_asm.h"
 #include "lib/needle/needle/ImplDX11/StreamingTextureLevel.h"
+#include "lib/needle/needle/DeviceObject.h"
 
-INCLUDE_ASM(_ZN2hh6needle28GcmAddressToOffsetFromMemberEl);
+void hh::needle::GcmAddressToOffsetFromMember(s64 a1)
+{
+    cellGcmAddressToOffset(a1 - 16);
+}
+
 INCLUDE_ASM(_ZN2hh6needle19ReleaseRefFromOwnerEl);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreaming11SetCallbackElll);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1123NeedleResourceContainerINS0_7TextureENS1_15TextureDX11ImplINS1_16SBufferTexture2DENS1_14SViewTexture2DELm3483068480443471940EEELm6074866972543234382ENS1_13SQueryTypeOw_a2f53b6f);
@@ -17,7 +22,11 @@ INCLUDE_ASM(_ZN2hh6needle13SortInsertionEPNS0_10HandlePairEPlPPFlS3_S3_E);
 INCLUDE_ASM(_ZN2hh6needle10SortBucketEP19needleSortArray_tagPlPPFlS3_S3_E);
 INCLUDE_ASM(_ZN2hh6needle21FindSurfaceFormatInfoEi);
 INCLUDE_ASM(_ZN2hh6needle17FindSurfaceFormatEi);
-INCLUDE_ASM(_ZN2hh6needle12IsDx10HeaderEP27needleSurfaceDescHeader_tag);
+bool hh::needle::IsDx10Header(needleSurfaceDescHeader *a0)
+{
+    return (a0->flags & 4) != 0 && a0->magic == 0x30315844;
+}
+
 INCLUDE_ASM(_ZN2hh6needle19ImplDX11LoadFromMemEP24needleGraphicsDevice_tagiiijjclPP18needleResource_tag);
 INCLUDE_ASM(_ZN2hh6needle19ImplDX11LoadTextureElPmP25needleTextureResource_tagijjjjjjjjjicPPjPP18needleResource_tag);
 INCLUDE_ASM(_ZN2hh6needle12GetDdsFormatEP21needlePixelFormat_tag);
@@ -37,7 +46,10 @@ INCLUDE_ASM(_ZN2hh6needle15DrawStateCreateEP23needleStateDescInit_tag);
 INCLUDE_ASM(_ZN2hh6needle16DrawStateDestroyEPPl);
 INCLUDE_ASM(_ZN2hh6needle18ResetScratchArenasElP13needleKey_tag);
 INCLUDE_ASM(_ZN2hh6needle20CommandContextCreateEPNS0_10HandlePairEl);
-INCLUDE_ASM(_ZN2hh6needle8NullFuncEl);
+void hh::needle::NullFunc(long)
+{
+}
+
 INCLUDE_ASM(_ZN2hh6needle20ReleaseBindingTablesEPPPl);
 INCLUDE_ASM(_ZN2hh6needle17ReleaseBindingSetEl);
 INCLUDE_ASM(_ZN2hh6needle18BuildModelResourceEP28needleInputLayoutFactory_tagP27needleInputLayoutParams_tag);

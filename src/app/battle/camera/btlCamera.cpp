@@ -14,7 +14,11 @@ INCLUDE_ASM(_ZN3btl6camera7Usually14ClearFlag40000Ev);
 INCLUDE_ASM(_ZN3btl6camera7Usually14SetFlag4000000Ev);
 INCLUDE_ASM(_ZN3btl6camera7Usually14SetFlag8000000Ev);
 INCLUDE_ASM(_ZN3btl6camera7Usually12SetStopFrameEi);
-INCLUDE_ASM(btlCameraIsEnabled);
+s32 btlCameraIsEnabled(btlCameraState *a0)
+{
+    return (a0->flags >> 3) & 1;
+}
+
 INCLUDE_ASM(_ZN3btl16CameraController6CancelEv);
 INCLUDE_ASM(_ZN3btl16CameraController9StopFrameEj);
 INCLUDE_ASM(_ZN3btl6camera7Usually4DrawEPNS_7PackageEe);

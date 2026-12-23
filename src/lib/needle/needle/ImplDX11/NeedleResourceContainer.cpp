@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "lib/needle/needle/ImplDX11/NeedleResourceContainer.h"
 #include "lib/needle/needle/RsdxObject.h"
+#include "lib/needle/needle/ResourceProxy.h"
 
 INCLUDE_ASM(_ZN2hh6needle13InitAllocatorEP23needleAllocatorInit_tag);
 INCLUDE_ASM(_ZN2hh6needle26ReleaseAllocatorSlotsFirstEP25needleBucketAllocator_tag);
@@ -188,12 +189,20 @@ void hh::needle::NoopBeginFrame()
 {
 }
 
-INCLUDE_ASM(_ZN2hh6needle8NoopInitEv);
+void hh::needle::NoopInit()
+{
+}
 
 void hh::needle::NoopTerm(s64)
 {
 }
 
 INCLUDE_ASM(_ZN2hh6needle23GpuAllocatorAllocZeroedEllP22needleAllocContext_tagPml);
-INCLUDE_ASM(_ZN2hh6needle20GpuAllocatorGetOwnerEllP25needleAllocContextRef_tagl);
+s64 hh::needle::GpuAllocatorGetOwner(s64 a0, s64 a1, needleAllocContextRef *a2, s64 a3)
+{
+    needleGpuAllocatorRef *pContext = (needleGpuAllocatorRef *)a2->pContext;
+
+    return hh::needle::GpuAllocatorGetOwnerPtr((needleGpuAllocatorRef *)pContext->pOwner, a3);
+}
+
 INCLUDE_ASM(_ZN2hh6needle17ImplDX11SwapChainC1El);

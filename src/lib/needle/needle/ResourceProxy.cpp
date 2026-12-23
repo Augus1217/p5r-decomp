@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "lib/needle/needle/ResourceProxy.h"
+#include "lib/needle/needle/RsdxObject.h"
+#include "lib/needle/needle/Rsdx11MemoryPool.h"
 
 INCLUDE_ASM(_ZN2hh6needle28nxGfxTextureResourceCreate1dElP24needleGpuBufferSlice_tagPmPl);
 INCLUDE_ASM(_ZN2hh6needle28nxGfxTextureResourceCreate2dElP24needleTextureGfxDesc_tagPmPl);
@@ -8,7 +10,16 @@ INCLUDE_ASM(_ZN2hh6needle29nxGfxShaderResourceViewCreateEP23needleTextureLoader_
 INCLUDE_ASM(_ZN2hh6needle30nxGfxUnorderedAccessViewCreateEP22needleDeviceHandle_tagP22needleResourceDesc_tagPjPP18needleResource_tag);
 INCLUDE_ASM(_ZN2hh6needle27nxGfxRenderTargetViewCreateElP18needleDrawParams_tPjPP18needleResource_tag);
 INCLUDE_ASM(_ZN2hh6needle27nxGfxDepthStencilViewCreateElP22needleDispatchParams_tPjPP18needleResource_tag);
+#ifdef NON_MATCHING
+// 1/6 words differ
+s64 hh::needle::CreateInputLayoutDevice(s64 a1, s64 a2, u32 a3, s64 a4, s64 a5, needleResource **a6)
+{
+    return nxGfxInputLayoutCreate(a2, a3, a4, a5, a6);
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle23CreateInputLayoutDeviceElljllPP18needleResource_tag);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle19ShaderBucketsEnableEP34needleRsdxDevice11RendererCore_tag);
 INCLUDE_ASM(_ZN2hh6needle20ShaderBucketsDisableEP23needleFrameEndState_tag);
 INCLUDE_ASM(_ZN2hh6needle18ShaderBucketsFlushEP34needleRsdxDevice11RendererCore_tag);

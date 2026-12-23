@@ -1,17 +1,141 @@
 #include "include_asm.h"
 #include "app/battle/btlFormation.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/ps3/src/device/gfdDeviceFile.h"
+#include "target/ps3/src/kernel/gfdThread.h"
+#include "target/ps3/src/job/gfdThreadJob.h"
+#include "target/ps3/src/device/gfdDeviceJob.h"
 
+#ifdef NON_MATCHING
+// 2/25 words differ
+btl::Formation::Formation()
+{
+    *reinterpret_cast<u16 *>(m_unk9) = 256;
+    field_b = 0;
+    gfdDevMemSetZero(field_10, 0x15C00);
+    *reinterpret_cast<u32 *>(&field_8) = 0x10000;
+    field_15c10.slotId = 0xFFFFFFFF;
+    field_15c10.isActive = 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl9FormationC1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl9FormationD1Ev);
 INCLUDE_ASM(_ZN3btl9FormationD0Ev);
-INCLUDE_ASM(_ZN3btl9Formation5ResetEv);
+void btl::Formation::Reset()
+{
+    field_15c10.slotId = 0xFFFFFFFF;
+    *reinterpret_cast<u16 *>(m_unk9) = 256;
+    field_b = 0;
+    field_15c10.isActive = 0;
+}
+
+#ifdef NON_MATCHING
+// 17/38 words differ
+void btlFormationInit(void *a0, char *a1)
+{
+    btl::Formation *pFormation = reinterpret_cast<btl::Formation *>(a0);
+    u64 job[8];
+
+    gfdDevMemSetZero(pFormation->field_10, 0x15C00);
+    *reinterpret_cast<u32 *>(&pFormation->field_8) = 0x10000;
+    pFormation->field_15c10.slotId = 0xFFFFFFFF;
+    pFormation->field_15c10.isActive = 0;
+    job[0] = reinterpret_cast<u64>(_FormationLoadFileJob);
+    job[1] = reinterpret_cast<u64>(gfdDevFileReadAsyncCore(a1, nullptr, 0, 0));
+    job[2] = reinterpret_cast<u64>(pFormation->field_10);
+    job[3] = reinterpret_cast<u64>(&pFormation->field_8);
+    gfdDeviceJobSubmit(0, job);
+}
+#else
 INCLUDE_ASM(btlFormationInit);
-INCLUDE_ASM(_Z21_FormationLoadFileJobP14gfdJobWork_tag);
+#endif
+
+void _FormationLoadFileJob(gfdJobWork *pWork)
+{
+    void **pArgs = reinterpret_cast<void **>(pWork->userData);
+    void *pFile = pArgs[0];
+    btlFormationPack *pPack = static_cast<btlFormationPack *>(pArgs[1]);
+    u8 *pDone = static_cast<u8 *>(pArgs[2]);
+    s32 size;
+
+    while ((gfdDevFileCheckEnd(pFile) & 1) == 0)
+    {
+        gfdSleep(30);
+        gfdYield();
+    }
+    void *pData = gfdDevFileGetData(pFile, &size);
+    _FormationLoad(pPack, pData, size);
+    gfdDevFileRelease(pFile);
+    *pDone = 1;
+}
+
 INCLUDE_ASM(_ZN3btl9Formation4LoadEPKc);
-INCLUDE_ASM(_Z21_FormationLoadDataJobP14gfdJobWork_tag);
+void _FormationLoadDataJob(gfdJobWork *pWork)
+{
+    void **pArgs = reinterpret_cast<void **>(pWork->userData);
+    u8 *pDone = static_cast<u8 *>(pArgs[3]);
+
+    _FormationLoad(static_cast<btlFormationPack *>(pArgs[2]), pArgs[0], pWork->userData[1]);
+    *pDone = 1;
+}
+
 INCLUDE_ASM(_Z14_FormationLoadP20btlFormationPack_tagPvi);
+#ifdef NON_MATCHING
+// 21/23 words differ
+s32 btl::Formation::GetScaleType(f32 radius, f32 top)
+{
+    s32 type;
+
+    if (top <= 200.0f)
+    {
+        if (radius <= 75.0f)
+        {
+            type = 0;
+        }
+        else if (radius <= 125.0f)
+        {
+            type = 1;
+        }
+        else
+        {
+            type = 2;
+        }
+    }
+    else
+    {
+        if (radius > 125.0f)
+        {
+            type = 2;
+        }
+        else
+        {
+            type = 1;
+        }
+        if (top > 300.0f)
+        {
+            type = 2;
+        }
+    }
+    return type;
+}
+#else
 INCLUDE_ASM(_ZN3btl9Formation12GetScaleTypeEff);
-INCLUDE_ASM(_ZN3btl9Formation17GetScaleTypeByTopEf);
+#endif
+
+s32 btl::Formation::GetScaleTypeByTop(f32 top)
+{
+    s32 type = top <= 300.0f ? 1 : 2;
+
+    if (top <= 200.0f)
+    {
+        return 0;
+    }
+    return type;
+}
+
 INCLUDE_ASM(_ZN3btl9Formation23CreateDefaultPlayerDataERN3gfw10ObjectListINS_13FormationDataEEEPNS_7PackageENS0_4TypeEj);
 INCLUDE_ASM(_ZN3btl9Formation22CreateDefaultEnemyDataERN3gfw10ObjectListINS_13FormationDataEEEPNS_7PackageENS0_4TypeEj);
 INCLUDE_ASM(btlFormationCalcEncountPos);
@@ -26,6 +150,25 @@ INCLUDE_ASM(btlWorkBuildTable);
 INCLUDE_ASM(btlWorkSwitchSelect);
 INCLUDE_ASM(_ZN16btlBossActorListD0Ev);
 INCLUDE_ASM(_ZN16btlBossActorList10CreateNodeElll);
-INCLUDE_ASM(_ZN16btlBossActorList11DestroyNodeEP16btlBossActorNode);
-INCLUDE_ASM(btlCameraShakeStart);
+void btlBossActorList::DestroyNode(btlBossActorNode *pNode)
+{
+    btlBossActorNode_tag *pNodeTag = reinterpret_cast<btlBossActorNode_tag *>(pNode);
+
+    if (pNodeTag != nullptr)
+    {
+        pNodeTag->pFormation = 0;
+        gfw::MemObject::operator delete(pNodeTag);
+    }
+}
+
+void btlCameraShakeStart(btlCameraShake *a0, f32 a1, f32 a2)
+{
+    *reinterpret_cast<u64 *>(a0->pState) = 1;
+    a0->elapsedTime = 0;
+    a0->duration = a2;
+    a0->amplitude = a1;
+    a0->currValue = a0->startValue;
+    a0->deltaValue = 0;
+}
+
 INCLUDE_ASM(btlWorkSelectEntry);

@@ -1,5 +1,10 @@
 #include "include_asm.h"
 #include "app/camp/cmpStatus.h"
+#include "app/system/shared/shdArchiver.h"
+#include "app/kernel/fldInput.h"
+#include "app/camp/cmpMisc.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/camp/cmpSeqBase.h"
 
 INCLUDE_ASM(cmpStatusRelease);
 INCLUDE_ASM(cmpStatusInit);
@@ -17,7 +22,11 @@ INCLUDE_ASM(cmpChgActionCampStatus);
 INCLUDE_ASM(cmpStatusSyncOnce);
 INCLUDE_ASM(cmpStatusSetCursorIndex);
 INCLUDE_ASM(cmpStatusBgSetup);
-INCLUDE_ASM(cmpStatusIsFlagSet);
+s64 cmpStatusIsFlagSet(void)
+{
+    return j_datGetFlag(0x40000004);
+}
+
 INCLUDE_ASM(cmpPersonaStatusMouseUpdate);
 INCLUDE_ASM(cmpStatusPersonaMouseDraw);
 INCLUDE_ASM(cmpStatusDetailDraw);
@@ -25,13 +34,39 @@ INCLUDE_ASM(cmpStatusQstScrInitLayout);
 INCLUDE_ASM(cmpStatusNoopEnter);
 INCLUDE_ASM(cmpStatusCursorMoveUp);
 INCLUDE_ASM(cmpStatusCursorMoveDown);
-INCLUDE_ASM(cmpStatusIsReady);
+s32 cmpStatusIsReady(cmpStatusCursorWork *a0)
+{
+    return a0->stateFlags & 1;
+}
+
 INCLUDE_ASM(cmpStatusRandomizePos);
 INCLUDE_ASM(cmpStatusSetFlag);
 INCLUDE_ASM(cmpStatusNoopLineup);
 INCLUDE_ASM(cmpStatusNoopChgAct);
 INCLUDE_ASM(cmpUpdateForceCampStatus);
+#ifdef NON_MATCHING
+// 14/36 words differ
+char cmpAnimSyncCampStatus(_cmp_status_draw_type *cmpStatusDraw)
+{
+    char result = 0;
+
+    if ((cmpSeqBaseSync(&cmpStatusDraw->seqPanel) & 1) != 0
+        && (cmpSeqBaseSync(&cmpStatusDraw->seqTab) & 1) != 0
+        && (cmpSeqBaseSync(&cmpStatusDraw->seqList) & 1) != 0
+        && (cmpSeqBaseSync(&cmpStatusDraw->seqScroll) & 1) != 0
+        && (cmpSeqBaseSync(&cmpStatusDraw->seqCursor) & 1) != 0
+        && (cmpSeqBaseSync(&cmpStatusDraw->seqMsg) & 1) != 0
+        && (cmpSeqBaseSync(&cmpStatusDraw->seqMember) & 1) != 0
+        && (cmpSeqBaseSync((_cmpSeqBase_t *)cmpStatusDraw->unk120) & 1) != 0)
+    {
+        result = cmpSeqBaseSync((_cmpSeqBase_t *)&cmpStatusDraw->unk12e[18]);
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(cmpAnimSyncCampStatus);
+#endif
+
 INCLUDE_ASM(cmpStatusPersonaReset);
 INCLUDE_ASM(cmpDestroyCampItem);
 INCLUDE_ASM(cmpStatusFusionEffectUpdate);

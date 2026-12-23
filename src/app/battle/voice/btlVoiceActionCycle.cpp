@@ -1,19 +1,104 @@
 #include "include_asm.h"
 #include "app/battle/voice/btlVoiceActionCycle.h"
+#include "app/battle/btlSoundBoss.h"
+#include "target/core/src/math/gfdMath.h"
+#include "app/data/datUnit.h"
 
 INCLUDE_ASM(_ZN19btlVoiceActionCycleD0Ev);
-INCLUDE_ASM(_ZN19btlVoiceActionCycle14PlayStartVoiceElPN3btl7PackageE);
-INCLUDE_ASM(_ZN19btlVoiceActionCycle14PlayFirstVoiceEPN3btl7PackageE);
+void btlVoiceActionCycle::PlayStartVoice(s64 a0, btl::Package *a1)
+{
+    u32 voice = (u16)m_Phase++ % 3u + 6;
+    btlUnitVoicePlay((btlVoiceObject *)this, a1, voice, 0);
+}
+
+void btlVoiceActionCycle::PlayFirstVoice(btl::Package *a0)
+{
+    u32 voice = (u16)m_Phase++ % 3u + 6;
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, voice, 0);
+}
+
+#ifdef NON_MATCHING
+// 42/63 words differ
+void btlVoiceActionCycle::PlaySkillVoice(btl::Package *a0, s16 a1)
+{
+    u32 voice;
+    if (a1 == 473)
+    {
+        s16 phase = m_Phase;
+        m_Phase = phase + 1;
+        voice = (phase & 1) ? 10 : 11;
+    }
+    else
+    {
+        u32 id = datGetID((datUnit *)m_pEntry->pFlags);
+        switch (id)
+        {
+        case 206:
+            voice = 2;
+            break;
+        case 207:
+            voice = 3;
+            break;
+        case 208:
+            voice = 4;
+            break;
+        case 209:
+            voice = 5;
+            break;
+        default:
+            switch (id)
+            {
+            case 468:
+                voice = 2;
+                break;
+            case 469:
+                voice = 3;
+                break;
+            case 470:
+                voice = 4;
+                break;
+            case 471:
+                voice = 5;
+                break;
+            default:
+                if (id == 374)
+                {
+                    voice = 9;
+                }
+                else
+                {
+                    s16 phase = m_Phase;
+                    m_Phase = phase + 1;
+                    voice = (u16)phase % 3u + 6;
+                }
+                break;
+            }
+            break;
+        }
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, voice, 0);
+}
+#else
 INCLUDE_ASM(_ZN19btlVoiceActionCycle14PlaySkillVoiceEPN3btl7PackageEs);
+#endif
+
 INCLUDE_ASM(_ZN19btlVoiceActionCycle18PlaySkillVoiceFlagEllc);
-INCLUDE_ASM(_ZN19btlVoiceActionCycle15PlayAttackVoiceEl);
+void btlVoiceActionCycle::PlayAttackVoice(s64 a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, (btl::Package *)a0, 14, 0);
+}
+
 INCLUDE_ASM(_ZN19btlVoiceActionCycle17PlayCriticalVoiceEl);
 
 void btlVoiceActionCycle::OnTurnStart()
 {
 }
 
-INCLUDE_ASM(_ZN19btlVoiceActionCycle13PlayMissVoiceEl);
+void btlVoiceActionCycle::PlayMissVoice(s64 a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, (btl::Package *)a0, 16, 0);
+}
+
 INCLUDE_ASM(_ZN19btlVoiceActionCycle13PlayWeakVoiceEl);
 
 void btlVoiceActionCycle::OnTurnEnd()
@@ -28,8 +113,30 @@ void btlVoiceActionCycle::OnRevive()
 {
 }
 
-INCLUDE_ASM(_ZN19btlVoiceActionCycle15PlayRandomVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN19btlVoiceActionCycle14PlayDodgeVoiceEl);
+void btlVoiceActionCycle::PlayRandomVoice(btl::Package *a0)
+{
+    if (gfdRand() % 100 <= 39)
+    {
+        s16 phase = m_Phase;
+        m_Phase = phase + 1;
+        u32 voice;
+        if (phase & 1)
+        {
+            voice = 18;
+        }
+        else
+        {
+            voice = 19;
+        }
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, voice, 0);
+    }
+}
+
+void btlVoiceActionCycle::PlayDodgeVoice(s64 a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, (btl::Package *)a0, 20, 1);
+}
+
 INCLUDE_ASM(_ZN19btlVoiceActionCycle22PlayRandomVoiceDefaultEv);
 
 void btlVoiceActionCycle::OnEscape()
@@ -38,7 +145,13 @@ void btlVoiceActionCycle::OnEscape()
 
 INCLUDE_ASM(_ZN19btlVoiceActionCycle18PlayRandomVoiceAltEv);
 INCLUDE_ASM(_ZN19btlVoiceActionCycle13PlayKillVoiceEl);
-INCLUDE_ASM(_ZN19btlVoiceActionCycle20PlayAlternatingVoiceEPN3btl7PackageE);
+void btlVoiceActionCycle::PlayAlternatingVoice(btl::Package *a0)
+{
+    s16 phase = m_Phase;
+    m_Phase = phase + 1;
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 22 : 23, 1);
+}
+
 INCLUDE_ASM(_ZN19btlVoiceActionCycle16PlayRandomVoiceAEPN3btl7PackageE);
 INCLUDE_ASM(_ZN19btlVoiceActionCycle16PlayRandomVoiceBEPN3btl7PackageE);
 INCLUDE_ASM(_ZN19btlVoiceActionCycle13PlayHealVoiceEl);
@@ -51,7 +164,11 @@ void btlVoiceActionCycle::OnLeave()
 {
 }
 
-INCLUDE_ASM(_ZN19btlVoiceActionCycle13PlayIdleVoiceEl);
+void btlVoiceActionCycle::PlayIdleVoice(s64 a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, (btl::Package *)a0, 1, 0);
+}
+
 INCLUDE_ASM(_ZN19btlVoiceActionCycle19TryPlayMessageVoiceEPN3btl7PackageE);
 
 void btlVoiceActionCycle::OnBattleEnd()

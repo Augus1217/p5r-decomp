@@ -1,9 +1,23 @@
 #include "include_asm.h"
 #include "app/community/cmmEvent.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(cmmEventPoemInputSetup);
 INCLUDE_ASM(cmmEventTaskStart);
+#ifdef NON_MATCHING
+// 4/11 words differ
+s32 cmmEventCheckTaskExist(void)
+{
+    gfdTask *task;
+    if (cmmEventTaskUid && (task = gfdTaskFindByUID(cmmEventTaskUid)) != NULL) {
+        return gfdTaskExist(task);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(cmmEventCheckTaskExist);
+#endif
+
 INCLUDE_ASM(royalCampCardTexUpdate);
 INCLUDE_ASM(cmmEventTaskDrawNull);
 INCLUDE_ASM(cmmEventTaskEnd);

@@ -4,7 +4,11 @@
 #include "app/battle/boss/btlBoss_LAST1.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_move.h"
 
-INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamC1EjPci);
+btl::event::CutsceneCmd_Cam::CutsceneCmd_Cam()
+{
+    m_type = 9;
+}
+
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamD1Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamD0Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_Cam4ReadEPPvPNS0_18CutsceneDataHeaderE);
@@ -72,6 +76,7 @@ void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
         btlEventCmdCamSetLookAt(a1, (btlCameraEye *)&a0->vEye, &target);
     }
 }
+
 #else
 INCLUDE_ASM(btlEventCmdCamUpdateLookAt);
 #endif

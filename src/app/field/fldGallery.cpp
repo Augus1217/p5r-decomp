@@ -20,7 +20,15 @@ INCLUDE_ASM(subGalleryPanelInitSub);
 INCLUDE_ASM(fldGalleryScrollInit);
 INCLUDE_ASM(subGalleryScrollInit);
 INCLUDE_ASM(fldGalleryFadeInit);
-INCLUDE_ASM(fldGalleryFadeSetRange);
+f32 *fldGalleryFadeSetRange(fldGalleryFadeRange *a0, f32 a1, f32 a2, f32 a3, f32 a4)
+{
+    a0->fadeInStart = a1;
+    a0->fadeInEnd = a2;
+    a0->fadeOutStart = a3;
+    a0->fadeOutEnd = a4;
+    return &a0->timeline;
+}
+
 INCLUDE_ASM(fldGalleryMotionUpdate);
 INCLUDE_ASM(fldGalleryTitleResetTween);
 INCLUDE_ASM(fldTweenUpdate);
@@ -43,7 +51,11 @@ INCLUDE_ASM(fldGalleryInputStepNext);
 INCLUDE_ASM(fldGalleryInputStepPrev);
 INCLUDE_ASM(fldGalleryScrollStartDir);
 INCLUDE_ASM(fldGalleryScrollStartToggle);
-INCLUDE_ASM(fldGalleryScrollGetActive);
+s32 fldGalleryScrollGetActive(fldMenuTabWork *a0)
+{
+    return a0->tabIndex;
+}
+
 INCLUDE_ASM(fldGalleryMessageStart);
 INCLUDE_ASM(fldGalleryZoomStepScale);
 INCLUDE_ASM(fldGallerySlotTableSetPositions);
@@ -63,14 +75,30 @@ INCLUDE_ASM(shdProjectedPanelDraw);
 INCLUDE_ASM(fldMypalaceDrawSlotTextures);
 INCLUDE_ASM(subViewerSetRectModeA);
 INCLUDE_ASM(subViewerSetRectModeB);
-INCLUDE_ASM(fldMypalaceDrawSlotsLast);
+s64 fldMypalaceDrawSlotsLast(s64 a1, long double a2, long double a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9)
+{
+    return fldMypalaceDrawSlotTextures((fldMypalaceSlotView *)a1, 2, a2, a3, a4, a5, a6, a7, a8, a9);
+}
+
 INCLUDE_ASM(fldGalleryLoadStateInit);
 INCLUDE_ASM(fldGalleryLoadQueueIsDone);
-INCLUDE_ASM(subInfoBoxSetAlpha);
-INCLUDE_ASM(subInfoBoxSetMode);
+void subInfoBoxSetAlpha(subInfoBoxColor *a0, s32 a1)
+{
+    a0->alpha = a1;
+}
+
+void subInfoBoxSetMode(subInfoBoxMode *a0, s32 a1)
+{
+    a0->mode = a1;
+}
+
 INCLUDE_ASM(subInfoBoxSetLine);
 INCLUDE_ASM(subInfoBoxSetFont);
-INCLUDE_ASM(subInfoBoxSetCount);
+void subInfoBoxSetCount(subInfoBoxCount *a0, s32 a1)
+{
+    a0->count = a1;
+}
+
 INCLUDE_ASM(fldGalleryLoadStateSetTexture);
 INCLUDE_ASM(fldGalleryToggleUpdate);
 INCLUDE_ASM(subInfoBoxDraw);

@@ -6,6 +6,12 @@
 #include "target/ps3/src/device/gfdDeviceRenderScreen.h"
 #include "target/core/src/graphics/gfdIm2D.h"
 #include "app/graphics/polygon/polygon.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/graphics/gfdCmdBuffer.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "app/camp/cmpPersonaFront.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN3btl19CommandPanelUtility12TargetSelectEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEtPNS3_11PointerListIS6_EES9_j);
 INCLUDE_ASM(_ZN3btl19CommandPanelUtility15DrawTextMessageEP9sprWork_sPcR17gfdCommonVec2_tagfcj);
@@ -47,7 +53,11 @@ void btlIgnoreUpdate()
 {
 }
 
-INCLUDE_ASM(btlGuiDrawFontExLarge);
+s32 btlGuiDrawFontExLarge(f32 x, f32 y, f32 z, u32 rgba, char no, char style, char *pstr, s32 flag, u32 data)
+{
+    return frFontDrawEx(x * 1.5f, y * 1.5f, z, rgba, no, style, pstr, flag, data);
+}
+
 INCLUDE_ASM(btlFontCreateJobScaled);
 #ifdef NON_MATCHING
 // 15/23 words differ
@@ -77,7 +87,25 @@ void btlRenderIndexedQuads(u32 prio, u8 primType, gfdIm2DVertexG4 *verts, s32 co
 INCLUDE_ASM(btlRenderIndexedQuads);
 #endif
 
+#ifdef NON_MATCHING
+// 14/48 words differ
+s64 btlRenderQuads(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5)
+{
+    gfdIm2DVertex *pVert = (gfdIm2DVertex *)a3;
+    u32 count = (u32)a4;
+    for (u32 i = 0; i != count; i++)
+    {
+        f32 y = pVert->y * 1.5f;
+        pVert->x = pVert->x * 1.5f;
+        pVert->y = y;
+        pVert++;
+    }
+    return gfdIm2DRenderPrimitive(a1, a2, a3, a4, a5, 0);
+}
+#else
 INCLUDE_ASM(btlRenderQuads);
+#endif
+
 void btlPrimDrawRectScaled(polygonRectColor *a0, u32 a1, u32 a2, u32 a3, bool noScale, f32 x, f32 y, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
 {
     if (!noScale)
@@ -133,7 +161,39 @@ f32 btlScaleCurveSplit07(f32 a1)
     return ((t - 0.7f) / -0.3f) * 0.1f + 1.2f;
 }
 
+#ifdef NON_MATCHING
+// 22/40 words differ
+f64 btlDrawFullScreenQuad(s64 a1)
+{
+    u32 prio = (u32)a1;
+    gfdRenderSetBlendFunc(prio, 0, 1, 1, 0);
+    s32 width = gfdDeviceRenderGetScreenWidth();
+    s32 height = gfdDeviceRenderGetScreenHeight();
+    gfdIm2DVertexG4 *pVerts = (gfdIm2DVertexG4 *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 64);
+    f32 y = (f32)height * 1.5f;
+    f32 x = (f32)width * 1.5f;
+    pVerts[1].rgba = -256;
+    pVerts[2].x = 0.0f;
+    pVerts[2].z = 0.0f;
+    pVerts[2].rgba = -256;
+    pVerts[3].z = 0.0f;
+    pVerts[3].rgba = -256;
+    pVerts[0].x = 0.0f;
+    pVerts[0].y = 0.0f;
+    pVerts[0].z = 0.0f;
+    pVerts[0].rgba = -256;
+    pVerts[1].y = 0.0f;
+    pVerts[1].z = 0.0f;
+    pVerts[2].y = y;
+    pVerts[1].x = x;
+    pVerts[3].x = x;
+    pVerts[3].y = y;
+    gfdIm2DRenderPrimitiveG4(prio, 4, pVerts, 4, 1);
+}
+#else
 INCLUDE_ASM(btlDrawFullScreenQuad);
+#endif
+
 INCLUDE_ASM(btlPackageIsEncountBattle);
 INCLUDE_ASM(btlPackageGetEncountRatio);
 INCLUDE_ASM(_ZN10gameBattleC1EP21gameBattleCreator_tag);

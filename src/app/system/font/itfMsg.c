@@ -1,5 +1,10 @@
 #include "include_asm.h"
 #include "app/system/font/itfMsg.h"
+#include "app/system/font/itfMsgProcedure.h"
+#include "app/camp/cmpDraw.h"
+#include "app/camp/cmpDrawRate.h"
+#include "target/core/src/gfd.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(itfMsgWinBackStart);
 INCLUDE_ASM(itfMsgFadeUpdate);
@@ -18,11 +23,28 @@ INCLUDE_ASM(itfMsgDrawDimmed);
 INCLUDE_ASM(itfMsgWaitTexture);
 INCLUDE_ASM(itfMsgTaskFree);
 INCLUDE_ASM(itfMsgDrawAnimWindow);
-INCLUDE_ASM(itfMsgDrawIfVisible);
+void itfMsgDrawIfVisible(s64 a0, itfMesWindowWork *a1)
+{
+    if ((a1->flags & 0x10) == 0) {
+        cmpDrawResetStateCurrentPrio();
+        itfMsgDrawAnimWindow(a1, a1->rectX, a1->rectY, a1->rectW, a1->rectH);
+    }
+}
+
 INCLUDE_ASM(itfMsgDrawFade);
 INCLUDE_ASM(itfMsgProcedure_ASSIST);
 INCLUDE_ASM(itfMsgAssistQueueDraw);
-INCLUDE_ASM(itfMsgSetId);
+u32 *itfMsgSetId(s32 slot, s32 id, s32 value)
+{
+    itfMsgProcedureGetData_ret_t *pData = itfMsgProcedureGetData(slot);
+
+    if (pData != NULL) {
+        pData->stateFlags = id;
+        pData->drawFlags = value;
+    }
+    return &pData->stateFlags;
+}
+
 INCLUDE_ASM(itfSetMode);
 INCLUDE_ASM(itfMsgDrawAssist);
 INCLUDE_ASM(itfMsgProcWinDrawRotatedQuad);
@@ -51,7 +73,16 @@ INCLUDE_ASM(itfSelectUpdate);
 INCLUDE_ASM(itfMsgStyleLoad);
 INCLUDE_ASM(itfStateClear);
 INCLUDE_ASM(itfMsgDrawRotated);
-INCLUDE_ASM(itfMsgSetGreetingFlag);
+u32 *itfMsgSetGreetingFlag(s32 msg)
+{
+    itfMsgProcedureGetData_ret_t *pData = itfMsgProcedureGetData(msg);
+
+    if (pData != NULL) {
+        pData->stateFlags |= 4;
+    }
+    return &pData->stateFlags;
+}
+
 INCLUDE_ASM(itfGreetingGetPos);
 INCLUDE_ASM(itfGreetingDraw);
 INCLUDE_ASM(itfGreetingDrawQuad);

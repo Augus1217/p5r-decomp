@@ -20,13 +20,41 @@ void fldMedalTaskRequestEnd(void)
     if (task && (gfdTaskExist(task) & 1))
         ((fldMyPalaceMedalTask *)task->workData)->isFinished = 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+void fldMedalTaskRequestEnd(void)
+{
+    gfdTask *task = gfdTaskFindByName("myp_medal");
+    if (task) {
+        if (gfdTaskExist(task) & 1) {
+            ((fldMyPalaceMedalTask *)task->workData)->isFinished = 1;
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldMedalTaskRequestEnd);
 #endif
 
+#endif
+
 INCLUDE_ASM(fldMenuCalcDigitOffset);
 INCLUDE_ASM(fldMypNpcUnreadTaskStart);
+#ifdef NON_MATCHING
+// 8/11 words differ
+bool subFindUnreadTask(void)
+{
+    gfdTask *task = gfdTaskFindByName("myp_npc_unread");
+    if (task) {
+        return gfdTaskExist(task);
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(subFindUnreadTask);
+#endif
+
 INCLUDE_ASM(subNpcUnreadSetFlag);
 INCLUDE_ASM(fldNpcMypalaceUpdate);
 INCLUDE_ASM(fldNpcHoldTaskDestroy);
@@ -102,15 +130,27 @@ INCLUDE_ASM(royalMypalaceCreateMakerModelTask);
 INCLUDE_ASM(royalMypalaceUpdateMakerModelTask);
 INCLUDE_ASM(khFontTestDestroyMakerModelTask);
 INCLUDE_ASM(khFontTestPreviewSetItemId);
-INCLUDE_ASM(khFontTestIsMakerModelIdle);
+bool khFontTestIsMakerModelIdle(khFontTestPreviewObject *a0)
+{
+    return (a0->pData[1].flags & 1) == 0;
+}
+
 #ifdef NON_MATCHING
 // 4/5 words differ
 void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *pObj, bool bEnd)
 {
     pObj->pData[1].flags = pObj->pData[1].flags & 0xFFFFFFEF | (bEnd ? 16 : 0);
 }
+
 #else
-INCLUDE_ASM(khFontTestPreviewSetEndFlag);
+void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *pObj, bool bEnd)
+{
+    khFontTestPreviewData *pData = &pObj->pData[1];
+    u32 flags = pData->flags & ~16;
+    u32 flag = bEnd ? 16 : 0;
+    pData->flags = flags | flag;
+}
+
 #endif
 
 INCLUDE_ASM(khFontTestPreviewSetFlipFlag);

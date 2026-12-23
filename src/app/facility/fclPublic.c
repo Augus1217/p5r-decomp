@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/facility/fclPublic.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(fclPublicShopStockTitleQuadUpdate);
 INCLUDE_ASM(fclPublicShopStockLayoutQuadUpdate);
@@ -8,7 +9,16 @@ INCLUDE_ASM(fldMainExitTask);
 INCLUDE_ASM(callFldViewLauncher);
 INCLUDE_ASM(fldPublicShopCall);
 INCLUDE_ASM(fclPublicShopTvGetState);
+#ifdef NON_MATCHING
+// 2/9 words differ
+s64 fldPublicShopIsRunning(void)
+{
+    return gfdTaskFindByName("fclPublicShopL") != NULL;
+}
+#else
 INCLUDE_ASM(fldPublicShopIsRunning);
+#endif
+
 INCLUDE_ASM(fclPublicShopGetBuyTypeNum);
 INCLUDE_ASM(fclPublicShopGetItemId);
 INCLUDE_ASM(fclPublicShopGetItemBuyNum);

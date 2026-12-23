@@ -10,7 +10,10 @@ void fldObjNoopFirst(void *a0)
 {
 }
 
-INCLUDE_ASM(fldObjNoopSecond);
+void fldObjNoopSecond(void *a0)
+{
+}
+
 INCLUDE_ASM(fldObjSpawnRandomA);
 INCLUDE_ASM(fldObjSpawnRandomB);
 INCLUDE_ASM(fldObjEnsureSlotA);

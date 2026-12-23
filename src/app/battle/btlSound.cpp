@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/btlSound.h"
+#include "app/sound/soundManager.h"
 
 INCLUDE_ASM(btlSoundCheckPrepare);
 INCLUDE_ASM(btlSoundUpdate);
@@ -8,8 +9,36 @@ INCLUDE_ASM(_ZN3btl7SkillSE8PreparedEj);
 INCLUDE_ASM(btlSoundAttachSkillSe);
 INCLUDE_ASM(_ZN3btl7SkillSE6DetachEjN3gfw12SmartPointerINS_4UnitEEE);
 INCLUDE_ASM(_ZN3btl7SkillSE8PlayCut1Ej);
+#ifdef NON_MATCHING
+// 9/17 words differ
+void btl::SkillSE::StopCut1(u32 handle)
+{
+    u32 id = handle + 14;
+    if ((chkCueIDSndMng(8, id, 0) & 1) == 0)
+    {
+        return;
+    }
+    stopSndMng(8, id);
+}
+#else
 INCLUDE_ASM(_ZN3btl7SkillSE8StopCut1Ej);
+#endif
+
+#ifdef NON_MATCHING
+// 10/19 words differ
+char btl::SkillSE::IsPlayingCut1(u32 handle)
+{
+    u32 id = handle + 14;
+    if ((chkCueIDSndMng(8, id, 0) & 1) == 0)
+    {
+        return 0;
+    }
+    return chkPlayingSndMng(8, id, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl7SkillSE13IsPlayingCut1Ej);
+#endif
+
 INCLUDE_ASM(_ZN3btl7SkillSE8PlayCut2EjN3gfw12SmartPointerINS_4UnitEEE);
 INCLUDE_ASM(btlSoundStopSkillSeCut2);
 INCLUDE_ASM(btlSoundIsPlayingSkillSeCut2);

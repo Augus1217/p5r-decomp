@@ -45,7 +45,11 @@ void btl::animation::Boss_0x1F1::OnHitReactionUp()
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F110PlayAttackEeeelcc);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F113IsStateAttackEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F114PlayAttackAnimEv);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F113GetSpeedScaleEv);
+f32 btl::animation::Boss_0x1F1::GetSpeedScale()
+{
+    return 1.0f;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F14MoveEcPN3gfw4Vec3Eee);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F110IsStateHitEv);
 

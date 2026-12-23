@@ -1,11 +1,109 @@
 #include "include_asm.h"
 #include "app/field/fldMypalace.h"
+#include "app/field/panel/map/fldPanelMapPartsMng.h"
+#include "app/resource/resrcApp.h"
+#include "app/field/fldMain.h"
+#include "app/utility/utlTableInfo.h"
 
-INCLUDE_ASM(fldMypalaceViewDetachRes);
+void fldMypalaceViewDetachRes(appResrcUnit **a1)
+{
+    if (a1[0] != nullptr)
+    {
+        appResrcDetachMesh(a1[0]);
+        appResrcDetachNode(a1[0]);
+        fldMainDetachPlayerScene(1);
+    }
+    if (a1[1] != nullptr)
+    {
+        appResrcDetachMesh(a1[1]);
+        appResrcDetachNode(a1[1]);
+        appResrcCameraReetSceneDeffault(0);
+    }
+}
+
+#ifdef NON_MATCHING
+// 1/31 words differ
+void fldMypalaceViewAttachRes(appResrcUnit **a1)
+{
+    if (a1[0] != nullptr)
+    {
+        appResrcAttachMeshDefault(0, a1[0], 0);
+        appResrcAttachNode(0, a1[0]);
+        fldMainDetachPlayerScene(0);
+    }
+    if (a1[1] != nullptr)
+    {
+        appResrcAttachMeshDefault(0, a1[1], 0);
+        appResrcAttachNode(0, a1[1]);
+        appResrcCameraSetScene(a1[1], 0, 0);
+    }
+}
+#else
 INCLUDE_ASM(fldMypalaceViewAttachRes);
-INCLUDE_ASM(subMypalaceViewRefGetHandle);
-INCLUDE_ASM(fldListNodeGetUnit);
+#endif
+
+s64 subMypalaceViewRefGetHandle(fclMypalaceViewRef *a0)
+{
+    return a0->pVtbl;
+}
+
+s64 fldListNodeGetUnit(fldListNode *a0)
+{
+    return a0->pUnit;
+}
+
+#ifdef NON_MATCHING
+// 1/52 words differ
+royalMypalaceMenu::~royalMypalaceMenu()
+{
+    if (m_pTitle != 0)
+    {
+        utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(m_pTitle));
+    }
+    if (m_pCursor != 0)
+    {
+        utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(m_pCursor));
+    }
+    if (m_pFrame != 0)
+    {
+        utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(m_pFrame));
+    }
+    if (m_pSprite != 0)
+    {
+        utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(m_pSprite));
+    }
+    if (m_pItem != 0)
+    {
+        utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(m_pItem));
+    }
+    s64 count = m_pBackup;
+    if (count != 0)
+    {
+        utlRefCounted2 **items = reinterpret_cast<utlRefCounted2 **>(m_pNode) - 1;
+        do
+        {
+            utlRefCounted2 *item = items[count--];
+            if (item != nullptr)
+            {
+                utlRefCountedRelease(item);
+            }
+        } while (count != 0);
+    }
+    m_pBackup = 0;
+    if (m_Flags >= 0)
+    {
+        if (m_pFields != nullptr && m_pNode != 0)
+        {
+            reinterpret_cast<void (*)(fldMypalaceMenuFields *, utlRefCounted2 **)>(m_pFields->unk0->unk18)(m_pFields, reinterpret_cast<utlRefCounted2 **>(m_pNode));
+        }
+        m_pNode = 0;
+        m_Flags = static_cast<s32>(0x80000000);
+    }
+}
+#else
 INCLUDE_ASM(_ZN17royalMypalaceMenuD1Ev);
+#endif
+
 INCLUDE_ASM(_ZN17royalMypalaceMenuD0Ev);
 INCLUDE_ASM(subMusicPlayerSetMode);
 INCLUDE_ASM(subMusicPlayerInitListBindings);
