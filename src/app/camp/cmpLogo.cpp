@@ -1,10 +1,31 @@
 #include "include_asm.h"
 #include "app/camp/cmpLogo.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(cmpLogoTaskUpdate);
 INCLUDE_ASM(cmpFreeWorkDataB);
-INCLUDE_ASM(cmpIsLogoDone);
-INCLUDE_ASM(cmpReleaseSlotA);
+bool cmpIsLogoDone(void)
+{
+    if (s_CmpLogoTask == nullptr)
+    {
+        return true;
+    }
+    return ((u16 **)s_CmpLogoTask)[9][1] > 1;
+}
+
+void cmpReleaseSlotA(void)
+{
+    if (s_CmpLogoTask != nullptr)
+    {
+        u16 *pFlags = ((u16 **)s_CmpLogoTask)[9];
+
+        *pFlags |= 1;
+        s_CmpLogoTask = nullptr;
+    }
+}
+
 INCLUDE_ASM(cmpLogoDrawTaskCreate);
 INCLUDE_ASM(campSequenceUpdate);
 INCLUDE_ASM(cmpLogoDrawTaskFree);

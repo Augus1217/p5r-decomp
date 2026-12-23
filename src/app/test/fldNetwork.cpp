@@ -1,14 +1,47 @@
 #include "include_asm.h"
 #include "app/test/fldNetwork.h"
+#include "app/data/datGlobal.h"
 
+#ifdef NON_MATCHING
+// 1/4 words differ
+s64 fldNetworkResetKhFlag(void)
+{
+    fldNetworkKhFlag = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM(fldNetworkResetKhFlag);
+#endif
+
 INCLUDE_ASM(fldNetworkSocialAverageUpdate);
 INCLUDE_ASM(fldNetworkResetKhWork);
 INCLUDE_ASM(fldNetworkSocialListUpdate);
-INCLUDE_ASM(datNetNewsPaperSetAfterSchoolAction);
-INCLUDE_ASM(datNetNewsPaperSetNightAction);
-INCLUDE_ASM(netNewsPaperSetAnswerSelectNum);
-INCLUDE_ASM(netNewsPaperSetAnswerSuccess);
+u8 *datNetNewsPaperSetAfterSchoolAction(u8 a1)
+{
+    u8 *pAction = reinterpret_cast<u8 *>(datGlobalGetNetNewsPaper());
+    *pAction = a1;
+    return pAction;
+}
+
+void datNetNewsPaperSetNightAction(u8 action)
+{
+    u8 *pAction = reinterpret_cast<u8 *>(datGlobalGetNetNewsPaper());
+    pAction[1] = action;
+}
+
+void netNewsPaperSetAnswerSelectNum(s32 num)
+{
+    u8 *pAnswer = reinterpret_cast<u8 *>(datGlobalGetNetNewsPaper());
+    pAnswer[5] = num;
+    pAnswer[4] = 1;
+}
+
+void netNewsPaperSetAnswerSuccess(s32 success)
+{
+    u8 *pAnswer = reinterpret_cast<u8 *>(datGlobalGetNetNewsPaper());
+    pAnswer[6] = success;
+}
+
 INCLUDE_ASM(netScriptSetStrategyEmpty);
 INCLUDE_ASM(netScriptSetStrategySuccessEmpty);
 INCLUDE_ASM(_ZN18fldPanelVoiceThiefD1Ev);

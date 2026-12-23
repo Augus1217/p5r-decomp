@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "target/core/src/kernel/gfdKeyboard.h"
+#include "target/core/src/nxHid.h"
 
 INCLUDE_ASM(gfdKeyboardInitialize);
 INCLUDE_ASM(j_gfdDevCsNop1);

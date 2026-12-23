@@ -1,9 +1,23 @@
 #include "include_asm.h"
 #include "app/field/fldKeyhelp.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/graphics/sprite/sprMain.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldKeyhelpCreate);
 INCLUDE_ASM(fldPanelKeyHelpDraw);
-INCLUDE_ASM(fldLmapFreeSub);
+s64 fldLmapFreeSub(gfdTask *a0)
+{
+    gfdTask_tag_48_t *pWork = a0->workData;
+
+    if (pWork->handle)
+    {
+        sprDestroyHandle__((sprWork_s *)pWork->handle);
+        pWork->handle = 0;
+    }
+    gfdMemFree(pWork);
+}
+
 INCLUDE_ASM(fldKeyhelpIsActive);
 INCLUDE_ASM(fldKeyhelpFind);
 INCLUDE_ASM(fldKeyhelpSetFade);

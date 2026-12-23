@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/facility/fclCombine.h"
+#include "app/data/datGlobal.h"
+#include "app/facility/combine/fclCombineMiscEx.h"
 
 INCLUDE_ASM(fclCombineCreateInputResult);
 INCLUDE_ASM(fclCombineCreateInputResultNetwork);
@@ -9,7 +11,16 @@ INCLUDE_ASM(fclCombineCreateInputItem);
 INCLUDE_ASM(fclCombineCreateInputSetumei);
 INCLUDE_ASM(_ZN16fclCmbTalkHolderD1Ev);
 INCLUDE_ASM(_ZN16fclCmbTalkHolderD0Ev);
-INCLUDE_ASM(fclCmbSkillEffectCheckActive);
+bool fclCmbSkillEffectCheckActive(fclCmbSkillEffectTask *a0)
+{
+    fclCmbSkillEffectState *pState = a0->pState;
+    if (pState != nullptr && pState->active != 0)
+    {
+        return true;
+    }
+    return false;
+}
+
 INCLUDE_ASM(fclCmbMiscSetResultFlag);
 INCLUDE_ASM(fclCmbMiscTestResultFlag);
 INCLUDE_ASM(fclCmbMiscClearResultFlag);
@@ -20,12 +31,21 @@ INCLUDE_ASM(fclCombineHomeEnd);
 INCLUDE_ASM(fclCombineStart);
 INCLUDE_ASM(fclCombineMain);
 INCLUDE_ASM(fclCombineDrawMain);
-INCLUDE_ASM(fclCombineSearchMain);
+void *fclCombineSearchMain(gfdTask *proc, f32 deltaTime)
+{
+    fclCmbMisc_UpdateSearch();
+    return nullptr;
+}
+
 INCLUDE_ASM(fclCombineSetSpecialMode);
 INCLUDE_ASM(fclCmbCheckTableFlag);
 INCLUDE_ASM(fclCmbMiscNop);
 INCLUDE_ASM(fclCmbMiscSchedulerStub);
-INCLUDE_ASM(fclCmbMiscGetBaseChance);
+s64 fclCmbMiscGetBaseChance(void)
+{
+    return datGlobalGetValue(271);
+}
+
 INCLUDE_ASM(fclCombineAddSpecialGauge);
 INCLUDE_ASM(fclCmbMiscGetCount);
 INCLUDE_ASM(fclCmbMiscRollSpreadSlots);

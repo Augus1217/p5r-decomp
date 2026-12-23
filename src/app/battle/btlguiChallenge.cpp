@@ -1,7 +1,36 @@
 #include "include_asm.h"
 #include "app/battle/btlguiChallenge.h"
+#include "app/battle/gui/btlGuiResult.h"
+#include "app/battle/btlAction_3.h"
 
+#ifdef NON_MATCHING
+// 34/41 words differ
+btl::guiChallenge::guiChallenge()
+    : guiSystem(11)
+{
+    m_pPrev = 0;
+    m_ItemNum = 0;
+    m_pTail = 0;
+    m_pSub = reinterpret_cast<s64>(btlGuiChallengeListAVtblRef + 16);
+    m_pNext = 0;
+    m_Index = 0;
+    m_pAlloc = 0;
+    m_pLinkNode = nullptr;
+    m_pItemList = reinterpret_cast<btlGuiChallengeItemList *>(const_cast<char *>(btlGuiChallengeListBVtblRef + 16));
+    m_pNode = 0;
+    m_pResource = 0;
+    m_Progress = 0;
+    m_Step = 0;
+    m_Max = 0;
+    m_Select = 0;
+    m_pObj = reinterpret_cast<s64>(btlEmptyStrRep + 16);
+    m_Mode = 1;
+    Initialize(nullptr);
+}
+#else
 INCLUDE_ASM(_ZN3btl12guiChallengeC1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl12guiChallengeD1Ev);
 INCLUDE_ASM(_ZN11btlItemPool5ClearEv);
 INCLUDE_ASM(_ZN12btlItemGroup5ClearEv);

@@ -1,10 +1,24 @@
 #include "include_asm.h"
 #include "app/event/command/evtCmd_CAMERA_SET_ASSET.h"
+#include "app/event/evtArg.h"
+#include "app/utility/utlMover.h"
+#include "app/event/evtCommand_2.h"
 
 INCLUDE_ASM(evtCommandRequest_CAMERA_SET_ASSET);
 INCLUDE_ASM(evtCommandUpdate_CAMERA_SET_ASSET);
 INCLUDE_ASM(evtNopHook);
-INCLUDE_ASM(evtMoverFreeSlot);
+void evtMoverFreeSlot(evtTask *a0)
+{
+    evtTextureState *pTextureState = a0->pShakeFrame->pTextureState;
+    evtTaskState *pTaskState = a0->pTaskState;
+    utlMoverDestroyHandle__((utlMoverWork_s *)pTaskState->moverHandle);
+    pTaskState->moverHandle = 0;
+    if (pTextureState->isDone)
+    {
+        evtMoverReleaseTexture(a0->pSceneWork);
+    }
+}
+
 INCLUDE_ASM(evtCommandSyncCallback_CAMERA_SET_ASSET);
 INCLUDE_ASM(evtFileParamInit_CAMERA_SET_ASSET);
 INCLUDE_ASM(evtFileParamInput_CAMERA_SET_ASSET);

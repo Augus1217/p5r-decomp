@@ -1,12 +1,40 @@
 #include "include_asm.h"
 #include "app/battle/gui/btlGuiResult.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/core/src/graphics/gfdPrimitive.h"
+#include "target/core/src/utility/gfdMisc.h"
 
 INCLUDE_ASM(btlGuiGetSpriteTexHeight);
 INCLUDE_ASM(btlGuiDrawResultPanel);
 INCLUDE_ASM(btlGuiDrawResultSprite);
 INCLUDE_ASM(btlGuiSystemBgmAlloc);
 INCLUDE_ASM(btlGuiListClear);
+#ifdef NON_MATCHING
+// 4/42 words differ
+void btlGuiAuthenticCommandDrawBackdrop(s64 a1, s64 a2)
+{
+    gfdRect rect;
+    gfdRGBA color;
+
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 0, 1, 1, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 8);
+    rect.x = 0.0f;
+    rect.y = 0.0f;
+    rect.w = 1920.0f;
+    rect.h = 1080.0f;
+    gfdUInt32ToRGBA(0, &color);
+    gfdPrimRectangle2D(a2, &color, &rect, 0.0f);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
+}
+#else
 INCLUDE_ASM(btlGuiAuthenticCommandDrawBackdrop);
+#endif
+
 INCLUDE_ASM(btlGuiAuthenticCommandDrawSprite);
 INCLUDE_ASM(btlGuiGetResultMessage);
 INCLUDE_ASM(btlGuiDrawRotatedQuad);
@@ -19,7 +47,20 @@ INCLUDE_ASM(btlStartChallengeRound);
 INCLUDE_ASM(_ZN3btl12guiChallenge6UpdateEPNS_7PackageE);
 INCLUDE_ASM(_ZN12btlItemGroupD0Ev);
 INCLUDE_ASM(_ZN12btlItemGroup7NewItemElll);
-INCLUDE_ASM(_ZN12btlItemGroup10DeleteItemEPv);
+void btlItemGroup::DeleteItem(void *a0)
+{
+    if (a0 != nullptr)
+    {
+        gfw::MemObject::operator delete(a0);
+    }
+}
+
 INCLUDE_ASM(_ZN11btlItemPoolD0Ev);
 INCLUDE_ASM(_ZN11btlItemPool7NewItemElll);
-INCLUDE_ASM(_ZN11btlItemPool10DeleteItemEPv);
+void btlItemPool::DeleteItem(void *a0)
+{
+    if (a0 != nullptr)
+    {
+        gfw::MemObject::operator delete(a0);
+    }
+}

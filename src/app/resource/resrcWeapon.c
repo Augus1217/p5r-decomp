@@ -1,15 +1,42 @@
 #include "include_asm.h"
 #include "app/resource/resrcWeapon.h"
+#include "app/data/datItem.h"
 
 INCLUDE_ASM(resrcWeaponGetTable);
 INCLUDE_ASM(resrcWeaponGetGunTable);
 INCLUDE_ASM(resrcWeaponConvertSwordId);
-INCLUDE_ASM(resrcWeaponConvertGunId);
+u16 resrcWeaponConvertGunId(u16 item_id)
+{
+    u16 index = datItemGetIndexFromID(item_id);
+    if (index > 255) {
+        index = 1;
+    }
+    return gun_model_tbl[index];
+}
+
 INCLUDE_ASM(resrcWeaponGetItemTypeLow);
 INCLUDE_ASM(resrcWeaponGetItemTypeHigh);
-INCLUDE_ASM(resrcWeaponGetModelId);
-INCLUDE_ASM(resrcWeaponGetWeaponHand);
-INCLUDE_ASM(resrcWeaponGetGunHand);
+s32 resrcWeaponGetModelId(s64 a1)
+{
+    return a1 + 4000;
+}
+
+s32 resrcWeaponGetWeaponHand(s64 a1)
+{
+    if ((s32)a1 > 10) {
+        return 0;
+    }
+    return resrcWeaponHandTable[4 * (s32)a1];
+}
+
+s32 resrcWeaponGetGunHand(s64 a1)
+{
+    if ((s32)a1 > 10) {
+        return 0;
+    }
+    return (resrcWeaponHandTable + 4 * (s32)a1)[1];
+}
+
 INCLUDE_ASM(resrcWeaponTableRead);
 INCLUDE_ASM(resrcWeaponTableReadSync);
 INCLUDE_ASM(resrcWeaponGunTableRead);

@@ -1,8 +1,88 @@
 #include "include_asm.h"
 #include "app/field/fldSwap.h"
 
-INCLUDE_ASM(fldSwapBe16Short);
-INCLUDE_ASM(fldSwapBe16Long);
+fldBe16Short *fldSwapBe16Short(fldBe16Short *rec)
+{
+    rec->headA = __builtin_bswap16(rec->headA);
+    rec->headB = __builtin_bswap16(rec->headB);
+    rec->headC = __builtin_bswap16(rec->headC);
+    rec->headD = __builtin_bswap16(rec->headD);
+    rec->headE = __builtin_bswap16(rec->headE);
+    rec->headF = __builtin_bswap16(rec->headF);
+    rec->headG = __builtin_bswap16(rec->headG);
+    rec->headH = __builtin_bswap16(rec->headH);
+    rec->tail = __builtin_bswap16(rec->tail);
+    return rec;
+}
+
+fldBe16Long *fldSwapBe16Long(fldBe16Long *rec)
+{
+    rec->headA = __builtin_bswap16(rec->headA);
+    rec->headB = __builtin_bswap16(rec->headB);
+    rec->headC = __builtin_bswap16(rec->headC);
+    rec->headD = __builtin_bswap16(rec->headD);
+    rec->headE = __builtin_bswap16(rec->headE);
+    rec->headF = __builtin_bswap16(rec->headF);
+    rec->headG = __builtin_bswap16(rec->headG);
+    rec->headH = __builtin_bswap16(rec->headH);
+    rec->headI = __builtin_bswap16(rec->headI);
+    rec->headJ = __builtin_bswap16(rec->headJ);
+    rec->headK = __builtin_bswap16(rec->headK);
+    rec->rowAFirst = __builtin_bswap16(rec->rowAFirst);
+    rec->rowASecond = __builtin_bswap16(rec->rowASecond);
+    rec->rowAThird = __builtin_bswap16(rec->rowAThird);
+    rec->rowBFirst = __builtin_bswap16(rec->rowBFirst);
+    rec->rowBSecond = __builtin_bswap16(rec->rowBSecond);
+    rec->rowBThird = __builtin_bswap16(rec->rowBThird);
+    rec->rowCFirst = __builtin_bswap16(rec->rowCFirst);
+    rec->rowCSecond = __builtin_bswap16(rec->rowCSecond);
+    rec->rowCThird = __builtin_bswap16(rec->rowCThird);
+    rec->rowDFirst = __builtin_bswap16(rec->rowDFirst);
+    rec->rowDSecond = __builtin_bswap16(rec->rowDSecond);
+    rec->rowDThird = __builtin_bswap16(rec->rowDThird);
+    rec->rowEFirst = __builtin_bswap16(rec->rowEFirst);
+    rec->rowESecond = __builtin_bswap16(rec->rowESecond);
+    rec->rowEThird = __builtin_bswap16(rec->rowEThird);
+    rec->rowFFirst = __builtin_bswap16(rec->rowFFirst);
+    rec->rowFSecond = __builtin_bswap16(rec->rowFSecond);
+    rec->rowFThird = __builtin_bswap16(rec->rowFThird);
+    rec->rowGFirst = __builtin_bswap16(rec->rowGFirst);
+    rec->rowGSecond = __builtin_bswap16(rec->rowGSecond);
+    rec->rowGThird = __builtin_bswap16(rec->rowGThird);
+    rec->rowHFirst = __builtin_bswap16(rec->rowHFirst);
+    rec->rowHSecond = __builtin_bswap16(rec->rowHSecond);
+    rec->rowHThird = __builtin_bswap16(rec->rowHThird);
+    rec->rowIFirst = __builtin_bswap16(rec->rowIFirst);
+    rec->rowISecond = __builtin_bswap16(rec->rowISecond);
+    rec->rowIThird = __builtin_bswap16(rec->rowIThird);
+    rec->rowJFirst = __builtin_bswap16(rec->rowJFirst);
+    rec->rowJSecond = __builtin_bswap16(rec->rowJSecond);
+    rec->rowJThird = __builtin_bswap16(rec->rowJThird);
+    rec->rowKFirst = __builtin_bswap16(rec->rowKFirst);
+    rec->rowKSecond = __builtin_bswap16(rec->rowKSecond);
+    rec->rowKThird = __builtin_bswap16(rec->rowKThird);
+    rec->rowLFirst = __builtin_bswap16(rec->rowLFirst);
+    rec->rowLSecond = __builtin_bswap16(rec->rowLSecond);
+    rec->rowLThird = __builtin_bswap16(rec->rowLThird);
+    rec->rowMFirst = __builtin_bswap16(rec->rowMFirst);
+    rec->rowMSecond = __builtin_bswap16(rec->rowMSecond);
+    rec->rowMThird = __builtin_bswap16(rec->rowMThird);
+    rec->rowNFirst = __builtin_bswap16(rec->rowNFirst);
+    rec->rowNSecond = __builtin_bswap16(rec->rowNSecond);
+    rec->rowNThird = __builtin_bswap16(rec->rowNThird);
+    rec->tailA = __builtin_bswap16(rec->tailA);
+    rec->tailB = __builtin_bswap16(rec->tailB);
+    rec->tailC = __builtin_bswap16(rec->tailC);
+    rec->tailD = __builtin_bswap16(rec->tailD);
+    rec->tailE = __builtin_bswap16(rec->tailE);
+    rec->tailF = __builtin_bswap16(rec->tailF);
+    rec->tailG = __builtin_bswap16(rec->tailG);
+    rec->endA = __builtin_bswap16(rec->endA);
+    rec->endB = __builtin_bswap16(rec->endB);
+    rec->endC = __builtin_bswap16(rec->endC);
+    return rec;
+}
+
 INCLUDE_ASM(fldSwapBe16Trio);
 INCLUDE_ASM(fldSwapBe16Quad);
 
@@ -11,15 +91,276 @@ void fldNoopVoid(s64)
 }
 
 INCLUDE_ASM(fldSwapBe32Run);
-INCLUDE_ASM(fldSwapBe16Array);
-INCLUDE_ASM(fldSwapBe16Ptr);
+s64 fldSwapBe16Array(void *a1)
+{
+    u16 *p = (u16 *)a1;
+    p[1] = __builtin_bswap16(p[1]);
+    p[3] = __builtin_bswap16(p[3]);
+    p[5] = __builtin_bswap16(p[5]);
+    p[7] = __builtin_bswap16(p[7]);
+    p[9] = __builtin_bswap16(p[9]);
+    p[11] = __builtin_bswap16(p[11]);
+    p[13] = __builtin_bswap16(p[13]);
+    p[15] = __builtin_bswap16(p[15]);
+    p[17] = __builtin_bswap16(p[17]);
+    p[19] = __builtin_bswap16(p[19]);
+    p[21] = __builtin_bswap16(p[21]);
+    p[23] = __builtin_bswap16(p[23]);
+    p[25] = __builtin_bswap16(p[25]);
+    p[27] = __builtin_bswap16(p[27]);
+    p[29] = __builtin_bswap16(p[29]);
+    p[31] = __builtin_bswap16(p[31]);
+    p[33] = __builtin_bswap16(p[33]);
+    p[35] = __builtin_bswap16(p[35]);
+    p[37] = __builtin_bswap16(p[37]);
+    p[39] = __builtin_bswap16(p[39]);
+    p[41] = __builtin_bswap16(p[41]);
+    p[43] = __builtin_bswap16(p[43]);
+    p[45] = __builtin_bswap16(p[45]);
+    p[47] = __builtin_bswap16(p[47]);
+    p[49] = __builtin_bswap16(p[49]);
+    p[51] = __builtin_bswap16(p[51]);
+    p[53] = __builtin_bswap16(p[53]);
+    p[55] = __builtin_bswap16(p[55]);
+    p[57] = __builtin_bswap16(p[57]);
+    p[59] = __builtin_bswap16(p[59]);
+    p[61] = __builtin_bswap16(p[61]);
+    p[63] = __builtin_bswap16(p[63]);
+    p[65] = __builtin_bswap16(p[65]);
+    p[67] = __builtin_bswap16(p[67]);
+    p[69] = __builtin_bswap16(p[69]);
+    p[71] = __builtin_bswap16(p[71]);
+    p[73] = __builtin_bswap16(p[73]);
+    p[75] = __builtin_bswap16(p[75]);
+    p[77] = __builtin_bswap16(p[77]);
+    p[79] = __builtin_bswap16(p[79]);
+    return (s64)a1;
+}
+
+u16 *fldSwapBe16Ptr(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
 INCLUDE_ASM(fldSwapBe16Pair);
-INCLUDE_ASM(fldSwapBe16Block);
-INCLUDE_ASM(fldSwapBe16Ten);
+fldBe16Block *fldSwapBe16Block(fldBe16Block *rec)
+{
+    rec->beA = __builtin_bswap16(rec->beA);
+    rec->beB = __builtin_bswap16(rec->beB);
+    rec->beC = __builtin_bswap16(rec->beC);
+    rec->beD = __builtin_bswap16(rec->beD);
+    rec->beE = __builtin_bswap16(rec->beE);
+    rec->beF = __builtin_bswap16(rec->beF);
+    rec->beG = __builtin_bswap16(rec->beG);
+    rec->beH = __builtin_bswap16(rec->beH);
+    rec->beI = __builtin_bswap16(rec->beI);
+    rec->beJ = __builtin_bswap16(rec->beJ);
+    rec->beK = __builtin_bswap16(rec->beK);
+    rec->beL = __builtin_bswap16(rec->beL);
+    rec->beM = __builtin_bswap16(rec->beM);
+    rec->beN = __builtin_bswap16(rec->beN);
+    rec->beO = __builtin_bswap16(rec->beO);
+    rec->beP = __builtin_bswap16(rec->beP);
+    rec->beQ = __builtin_bswap16(rec->beQ);
+    rec->beR = __builtin_bswap16(rec->beR);
+    rec->beS = __builtin_bswap16(rec->beS);
+    rec->beT = __builtin_bswap16(rec->beT);
+    rec->beU = __builtin_bswap16(rec->beU);
+    rec->beV = __builtin_bswap16(rec->beV);
+    rec->beW = __builtin_bswap16(rec->beW);
+    rec->beX = __builtin_bswap16(rec->beX);
+    rec->beY = __builtin_bswap16(rec->beY);
+    rec->beZ = __builtin_bswap16(rec->beZ);
+    rec->beAa = __builtin_bswap16(rec->beAa);
+    rec->beAb = __builtin_bswap16(rec->beAb);
+    rec->beAc = __builtin_bswap16(rec->beAc);
+    rec->beAd = __builtin_bswap16(rec->beAd);
+    rec->beAe = __builtin_bswap16(rec->beAe);
+    rec->beAf = __builtin_bswap16(rec->beAf);
+    rec->beAg = __builtin_bswap16(rec->beAg);
+    rec->beAh = __builtin_bswap16(rec->beAh);
+    rec->beAi = __builtin_bswap16(rec->beAi);
+    rec->beAj = __builtin_bswap16(rec->beAj);
+    rec->beAk = __builtin_bswap16(rec->beAk);
+    rec->beAl = __builtin_bswap16(rec->beAl);
+    rec->beAm = __builtin_bswap16(rec->beAm);
+    rec->beAn = __builtin_bswap16(rec->beAn);
+    rec->beAo = __builtin_bswap16(rec->beAo);
+    rec->beAp = __builtin_bswap16(rec->beAp);
+    rec->beAq = __builtin_bswap16(rec->beAq);
+    rec->beAr = __builtin_bswap16(rec->beAr);
+    rec->beAs = __builtin_bswap16(rec->beAs);
+    rec->beAt = __builtin_bswap16(rec->beAt);
+    rec->beAu = __builtin_bswap16(rec->beAu);
+    rec->beAv = __builtin_bswap16(rec->beAv);
+    rec->beAw = __builtin_bswap16(rec->beAw);
+    rec->beAx = __builtin_bswap16(rec->beAx);
+    rec->beAy = __builtin_bswap16(rec->beAy);
+    rec->beAz = __builtin_bswap16(rec->beAz);
+    rec->beBa = __builtin_bswap16(rec->beBa);
+    rec->beBb = __builtin_bswap16(rec->beBb);
+    rec->beBc = __builtin_bswap16(rec->beBc);
+    rec->beBd = __builtin_bswap16(rec->beBd);
+    rec->beBe = __builtin_bswap16(rec->beBe);
+    rec->beBf = __builtin_bswap16(rec->beBf);
+    rec->beBg = __builtin_bswap16(rec->beBg);
+    rec->beBh = __builtin_bswap16(rec->beBh);
+    rec->beBi = __builtin_bswap16(rec->beBi);
+    rec->beBj = __builtin_bswap16(rec->beBj);
+    rec->beBk = __builtin_bswap16(rec->beBk);
+    rec->beBl = __builtin_bswap16(rec->beBl);
+    rec->beBm = __builtin_bswap16(rec->beBm);
+    rec->beBn = __builtin_bswap16(rec->beBn);
+    return rec;
+}
+
+fldBe16Ten *fldSwapBe16Ten(fldBe16Ten * a0)
+{
+    a0->posX = __builtin_bswap16(a0->posX);
+    a0->posY = __builtin_bswap16(a0->posY);
+    a0->posZ = __builtin_bswap16(a0->posZ);
+    a0->rotX = __builtin_bswap16(a0->rotX);
+    a0->rotY = __builtin_bswap16(a0->rotY);
+    a0->rotZ = __builtin_bswap16(a0->rotZ);
+    a0->scaleX = __builtin_bswap16(a0->scaleX);
+    a0->scaleY = __builtin_bswap16(a0->scaleY);
+    a0->scaleZ = __builtin_bswap16(a0->scaleZ);
+    a0->weight = __builtin_bswap16(a0->weight);
+    return (u16 *)&a0->posX;
+}
+
 INCLUDE_ASM(fldSwapBe16Words);
 INCLUDE_ASM(fldSwapBe32Mixed);
-INCLUDE_ASM(fldSwapBe16Large);
-INCLUDE_ASM(fldSwapBe16Medium);
+fldBe16Large *fldSwapBe16Large(fldBe16Large *rec)
+{
+    rec->beA = __builtin_bswap16(rec->beA);
+    rec->beB = __builtin_bswap16(rec->beB);
+    rec->beC = __builtin_bswap16(rec->beC);
+    rec->beD = __builtin_bswap16(rec->beD);
+    rec->beE = __builtin_bswap16(rec->beE);
+    rec->beF = __builtin_bswap16(rec->beF);
+    rec->beG = __builtin_bswap16(rec->beG);
+    rec->beH = __builtin_bswap16(rec->beH);
+    rec->beI = __builtin_bswap16(rec->beI);
+    rec->beJ = __builtin_bswap16(rec->beJ);
+    rec->beK = __builtin_bswap16(rec->beK);
+    rec->beL = __builtin_bswap16(rec->beL);
+    rec->beM = __builtin_bswap16(rec->beM);
+    rec->beN = __builtin_bswap16(rec->beN);
+    rec->beO = __builtin_bswap16(rec->beO);
+    rec->beP = __builtin_bswap16(rec->beP);
+    rec->beQ = __builtin_bswap16(rec->beQ);
+    rec->beR = __builtin_bswap16(rec->beR);
+    rec->beS = __builtin_bswap16(rec->beS);
+    rec->beT = __builtin_bswap16(rec->beT);
+    rec->beU = __builtin_bswap16(rec->beU);
+    rec->beV = __builtin_bswap16(rec->beV);
+    rec->beW = __builtin_bswap16(rec->beW);
+    rec->beX = __builtin_bswap16(rec->beX);
+    rec->beY = __builtin_bswap16(rec->beY);
+    rec->beZ = __builtin_bswap16(rec->beZ);
+    rec->beAa = __builtin_bswap16(rec->beAa);
+    rec->beAb = __builtin_bswap16(rec->beAb);
+    rec->beAc = __builtin_bswap16(rec->beAc);
+    rec->beAd = __builtin_bswap16(rec->beAd);
+    rec->beAe = __builtin_bswap16(rec->beAe);
+    rec->beAf = __builtin_bswap16(rec->beAf);
+    rec->beAg = __builtin_bswap16(rec->beAg);
+    rec->beAh = __builtin_bswap16(rec->beAh);
+    rec->beAi = __builtin_bswap16(rec->beAi);
+    rec->beAj = __builtin_bswap16(rec->beAj);
+    rec->beAk = __builtin_bswap16(rec->beAk);
+    rec->beAl = __builtin_bswap16(rec->beAl);
+    rec->beAm = __builtin_bswap16(rec->beAm);
+    rec->beAn = __builtin_bswap16(rec->beAn);
+    rec->beAo = __builtin_bswap16(rec->beAo);
+    rec->beAp = __builtin_bswap16(rec->beAp);
+    rec->beAq = __builtin_bswap16(rec->beAq);
+    rec->beAr = __builtin_bswap16(rec->beAr);
+    rec->beAs = __builtin_bswap16(rec->beAs);
+    rec->beAt = __builtin_bswap16(rec->beAt);
+    rec->beAu = __builtin_bswap16(rec->beAu);
+    rec->beAv = __builtin_bswap16(rec->beAv);
+    rec->beAw = __builtin_bswap16(rec->beAw);
+    rec->beAx = __builtin_bswap16(rec->beAx);
+    rec->beAy = __builtin_bswap16(rec->beAy);
+    rec->beAz = __builtin_bswap16(rec->beAz);
+    rec->beBa = __builtin_bswap16(rec->beBa);
+    rec->beBb = __builtin_bswap16(rec->beBb);
+    rec->beBc = __builtin_bswap16(rec->beBc);
+    rec->beBd = __builtin_bswap16(rec->beBd);
+    rec->beBe = __builtin_bswap16(rec->beBe);
+    rec->beBf = __builtin_bswap16(rec->beBf);
+    rec->beBg = __builtin_bswap16(rec->beBg);
+    rec->beBh = __builtin_bswap16(rec->beBh);
+    rec->beBi = __builtin_bswap16(rec->beBi);
+    rec->beBj = __builtin_bswap16(rec->beBj);
+    return rec;
+}
+
+fldBe16Medium *fldSwapBe16Medium(fldBe16Medium *rec)
+{
+    rec->headA = __builtin_bswap16(rec->headA);
+    rec->headB = __builtin_bswap16(rec->headB);
+    rec->headC = __builtin_bswap16(rec->headC);
+    rec->headD = __builtin_bswap16(rec->headD);
+    rec->headE = __builtin_bswap16(rec->headE);
+    rec->headF = __builtin_bswap16(rec->headF);
+    rec->headG = __builtin_bswap16(rec->headG);
+    rec->headH = __builtin_bswap16(rec->headH);
+    rec->headI = __builtin_bswap16(rec->headI);
+    rec->headJ = __builtin_bswap16(rec->headJ);
+    rec->headK = __builtin_bswap16(rec->headK);
+    rec->rowAFirst = __builtin_bswap16(rec->rowAFirst);
+    rec->rowASecond = __builtin_bswap16(rec->rowASecond);
+    rec->rowAThird = __builtin_bswap16(rec->rowAThird);
+    rec->rowBFirst = __builtin_bswap16(rec->rowBFirst);
+    rec->rowBSecond = __builtin_bswap16(rec->rowBSecond);
+    rec->rowBThird = __builtin_bswap16(rec->rowBThird);
+    rec->rowCFirst = __builtin_bswap16(rec->rowCFirst);
+    rec->rowCSecond = __builtin_bswap16(rec->rowCSecond);
+    rec->rowCThird = __builtin_bswap16(rec->rowCThird);
+    rec->rowDFirst = __builtin_bswap16(rec->rowDFirst);
+    rec->rowDSecond = __builtin_bswap16(rec->rowDSecond);
+    rec->rowDThird = __builtin_bswap16(rec->rowDThird);
+    rec->rowEFirst = __builtin_bswap16(rec->rowEFirst);
+    rec->rowESecond = __builtin_bswap16(rec->rowESecond);
+    rec->rowEThird = __builtin_bswap16(rec->rowEThird);
+    rec->rowFFirst = __builtin_bswap16(rec->rowFFirst);
+    rec->rowFSecond = __builtin_bswap16(rec->rowFSecond);
+    rec->rowFThird = __builtin_bswap16(rec->rowFThird);
+    rec->rowGFirst = __builtin_bswap16(rec->rowGFirst);
+    rec->rowGSecond = __builtin_bswap16(rec->rowGSecond);
+    rec->rowGThird = __builtin_bswap16(rec->rowGThird);
+    rec->rowHFirst = __builtin_bswap16(rec->rowHFirst);
+    rec->rowHSecond = __builtin_bswap16(rec->rowHSecond);
+    rec->rowHThird = __builtin_bswap16(rec->rowHThird);
+    rec->rowIFirst = __builtin_bswap16(rec->rowIFirst);
+    rec->rowISecond = __builtin_bswap16(rec->rowISecond);
+    rec->rowIThird = __builtin_bswap16(rec->rowIThird);
+    rec->rowJFirst = __builtin_bswap16(rec->rowJFirst);
+    rec->rowJSecond = __builtin_bswap16(rec->rowJSecond);
+    rec->rowJThird = __builtin_bswap16(rec->rowJThird);
+    rec->rowKFirst = __builtin_bswap16(rec->rowKFirst);
+    rec->rowKSecond = __builtin_bswap16(rec->rowKSecond);
+    rec->rowKThird = __builtin_bswap16(rec->rowKThird);
+    rec->rowLFirst = __builtin_bswap16(rec->rowLFirst);
+    rec->rowLSecond = __builtin_bswap16(rec->rowLSecond);
+    rec->rowLThird = __builtin_bswap16(rec->rowLThird);
+    rec->rowMFirst = __builtin_bswap16(rec->rowMFirst);
+    rec->rowMSecond = __builtin_bswap16(rec->rowMSecond);
+    rec->rowMThird = __builtin_bswap16(rec->rowMThird);
+    rec->rowNFirst = __builtin_bswap16(rec->rowNFirst);
+    rec->rowNSecond = __builtin_bswap16(rec->rowNSecond);
+    rec->rowNThird = __builtin_bswap16(rec->rowNThird);
+    rec->tailA = __builtin_bswap16(rec->tailA);
+    rec->tailB = __builtin_bswap16(rec->tailB);
+    rec->tailC = __builtin_bswap16(rec->tailC);
+    rec->tailD = __builtin_bswap16(rec->tailD);
+    return rec;
+}
+
 INCLUDE_ASM(fldSwapBe32Ptr);
 
 void fldNoopVoidAlt(s64)
@@ -28,7 +369,20 @@ void fldNoopVoidAlt(s64)
 
 INCLUDE_ASM(fldSwapBe16Six);
 INCLUDE_ASM(fldSwapBe32Then16);
-INCLUDE_ASM(fldSwapBe16Sparse);
+fldBe16Sparse *fldSwapBe16Sparse(fldBe16Sparse *rec)
+{
+    rec->headA = __builtin_bswap16(rec->headA);
+    rec->headB = __builtin_bswap16(rec->headB);
+    rec->tailA = __builtin_bswap16(rec->tailA);
+    rec->tailB = __builtin_bswap16(rec->tailB);
+    rec->tailC = __builtin_bswap16(rec->tailC);
+    rec->tailD = __builtin_bswap16(rec->tailD);
+    rec->tailE = __builtin_bswap16(rec->tailE);
+    rec->tailF = __builtin_bswap16(rec->tailF);
+    rec->tailG = __builtin_bswap16(rec->tailG);
+    rec->tailH = __builtin_bswap16(rec->tailH);
+    return rec;
+}
 
 void fldSwapNop(s64)
 {
@@ -42,7 +396,12 @@ void fldSwapSkip(s64)
 {
 }
 
-INCLUDE_ASM(fldSwapHalfword);
+u16 *fldSwapHalfword(u16 * result)
+{
+    *result = __builtin_bswap16(*result);
+    return result;
+}
+
 INCLUDE_ASM(fldSwapMixedRecord);
 INCLUDE_ASM(fldSwapShortRecord);
 INCLUDE_ASM(fldSwapShortRecordCopy);
@@ -51,7 +410,22 @@ void fldSwapVoidSkip(s64)
 {
 }
 
-INCLUDE_ASM(fldSwapHalfTable);
+s64 fldSwapHalfTable(void *a1)
+{
+    u16 *p = (u16 *)a1;
+    p[1] = __builtin_bswap16(p[1]);
+    p[3] = __builtin_bswap16(p[3]);
+    p[5] = __builtin_bswap16(p[5]);
+    p[7] = __builtin_bswap16(p[7]);
+    p[9] = __builtin_bswap16(p[9]);
+    p[11] = __builtin_bswap16(p[11]);
+    p[13] = __builtin_bswap16(p[13]);
+    p[15] = __builtin_bswap16(p[15]);
+    p[17] = __builtin_bswap16(p[17]);
+    p[19] = __builtin_bswap16(p[19]);
+    return (s64)a1;
+}
+
 INCLUDE_ASM(fldSwapPairWord);
 
 void fldSwapStub(s64)
@@ -77,7 +451,33 @@ INCLUDE_ASM(fldRecordsEndianSwap);
 INCLUDE_ASM(fldEntryHeaderEndianSwap);
 INCLUDE_ASM(fldWordEndianSwap_0);
 INCLUDE_ASM(fldPairEndianSwap);
-INCLUDE_ASM(fldHalfTableEndianSwap);
+u16 *fldHalfTableEndianSwap(fldHalfTable *a0)
+{
+    a0->entryA = __builtin_bswap16(a0->entryA);
+    a0->entryB = __builtin_bswap16(a0->entryB);
+    a0->entryC = __builtin_bswap16(a0->entryC);
+    a0->entryD = __builtin_bswap16(a0->entryD);
+    a0->entryE = __builtin_bswap16(a0->entryE);
+    a0->entryF = __builtin_bswap16(a0->entryF);
+    a0->entryG = __builtin_bswap16(a0->entryG);
+    a0->entryH = __builtin_bswap16(a0->entryH);
+    a0->entryI = __builtin_bswap16(a0->entryI);
+    a0->entryJ = __builtin_bswap16(a0->entryJ);
+    a0->entryK = __builtin_bswap16(a0->entryK);
+    a0->entryL = __builtin_bswap16(a0->entryL);
+    a0->entryM = __builtin_bswap16(a0->entryM);
+    a0->entryN = __builtin_bswap16(a0->entryN);
+    a0->entryO = __builtin_bswap16(a0->entryO);
+    a0->entryP = __builtin_bswap16(a0->entryP);
+    a0->entryQ = __builtin_bswap16(a0->entryQ);
+    a0->entryR = __builtin_bswap16(a0->entryR);
+    a0->entryS = __builtin_bswap16(a0->entryS);
+    a0->entryT = __builtin_bswap16(a0->entryT);
+    a0->entryU = __builtin_bswap16(a0->entryU);
+    a0->entryV = __builtin_bswap16(a0->entryV);
+    return (u16 *)&a0->entryA;
+}
+
 INCLUDE_ASM(fldMixedRecordEndianSwap);
 INCLUDE_ASM(fldMiniRecordEndianSwap);
 INCLUDE_ASM(fldTripleEndianSwap);

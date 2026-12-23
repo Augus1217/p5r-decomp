@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/btlRoute.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 INCLUDE_ASM(_ZN3btl5Route3AddEN3gfw12SmartPointerINS_4UnitEEE);
 INCLUDE_ASM(_ZN3btl5Route6RemoveEP19btlRouteUnitRef_tag);
@@ -16,7 +17,15 @@ INCLUDE_ASM(_ZN20btlBossSlotFormationD0Ev);
 INCLUDE_ASM(_ZN19btlBossNodeListBossD1Ev);
 INCLUDE_ASM(_ZN19btlBossNodeListBossD0Ev);
 INCLUDE_ASM(_ZN19btlBossNodeListBoss10CreateNodeElll);
-INCLUDE_ASM(_ZN19btlBossNodeListBoss11DestroyNodeEP11btlBossNode);
+void btlBossNodeListBoss::DestroyNode(btlBossNode *a0)
+{
+    if (a0 != nullptr)
+    {
+        ((btlBossNode_t *)a0)->count = 0;
+        gfw::MemObject::operator delete(a0);
+    }
+}
+
 INCLUDE_ASM(_ZN11btlBossSlotD1Ev);
 INCLUDE_ASM(_ZN11btlBossSlotD0Ev);
 INCLUDE_ASM(_ZN13btlNullObjectD1Ev);

@@ -1,8 +1,20 @@
 #include "include_asm.h"
 #include "app/graphics/gameTaskOwner.h"
 
-INCLUDE_ASM(fldIconTextureSetRequestEnd);
-INCLUDE_ASM(gameIconPreviewCtxFlushIfValid);
+void fldIconTextureSetRequestEnd(fldIconTextureSetEnd *a0)
+{
+    a0->done = 1;
+}
+
+s64 gameIconPreviewCtxFlushIfValid(s64 a1, s64 a2)
+{
+    if (a2)
+    {
+        return gameIconPreviewCtxFlushQueue((void *)a2);
+    }
+    return a1;
+}
+
 INCLUDE_ASM(gameIconTextureSetReleaseUnused);
 INCLUDE_ASM(gameIconPreviewCtxFlushQueue);
 INCLUDE_ASM(itfPreviewDraw);

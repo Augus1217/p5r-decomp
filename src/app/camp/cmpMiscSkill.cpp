@@ -1,8 +1,45 @@
 #include "include_asm.h"
 #include "app/camp/cmpMiscSkill.h"
+#include "app/camp/cmpDraw.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/camp/cmpMisc.h"
+#include "app/shared/shdPersona.h"
 
+#ifdef NON_MATCHING
+// 22/30 words differ
+s64 cmpMiscTextureDelete(gfdTask *a0)
+{
+    cmpMiscFullscreenTexture *work = reinterpret_cast<cmpMiscFullscreenTexture *>(a0->workData);
+    gfdTexture *pTexture = reinterpret_cast<gfdTexture *>(work->pTexture);
+    if (pTexture)
+    {
+        if (gfdTextureCheckPrepared(pTexture))
+        {
+            gfdTextureReleaseInside(reinterpret_cast<gfdName *>(pTexture));
+        }
+        else
+        {
+            gfdTaskStartCore(nullptr, "CMP_MISC_TEXTURE_DEL", 16, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(cmpMiscTextureLoadWait), nullptr, nullptr, pTexture, nullptr);
+        }
+        work->pTexture = 0;
+    }
+    gfdMemFree(work);
+}
+#else
 INCLUDE_ASM(cmpMiscTextureDelete);
-INCLUDE_ASM(cmpMiscDrawFullscreenTexture);
+#endif
+
+void cmpMiscDrawFullscreenTexture(s64 a0, cmpMiscFullscreenTexture *a1)
+{
+    cmpDrawResetStateCurrentPrio();
+    if (a1->pTexture)
+    {
+        cmpDrawTextureFillBlend(-1, reinterpret_cast<gfdTexture *>(a1->pTexture), 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
+    }
+}
+
 INCLUDE_ASM(_ZN15gameSkillSelect7ForwardEv);
 INCLUDE_ASM(_ZN15gameSkillSelect12GetTexHandleEv);
 INCLUDE_ASM(cmpMiscNop);
