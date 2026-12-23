@@ -10,6 +10,7 @@ char IsSplineType(s32 a_type)
 }
 
 INCLUDE_ASM(fldCurveAllocate);
+INCLUDE_ASM(sub_AB1B10);
 
 INCLUDE_ASM(fldCurveFree);
 #ifdef NON_MATCHING

@@ -44,12 +44,11 @@ void cmpChatListReleaseRefs(cmpChatListRefs *a0)
 
 #ifdef NON_MATCHING
 // 32/36 words differ
-s64 itfChatGetEntryIndexOrAdd(s64 a1)
+s16 itfChatGetEntryIndexOrAdd(s32 chatId)
 {
     s32 mon;
     s32 day;
     itfCalDate date;
-    s32 chatId = a1;
 
     if (itfChatIsArrived(chatId))
         return (s16)itfChatGetEntryIndex(chatId);

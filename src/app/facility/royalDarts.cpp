@@ -1,8 +1,5 @@
 #include "include_asm.h"
 #include "app/facility/royalDarts.h"
-#include "target/core/src/kernel/gfdTask.h"
-#include "target/core/src/kernel/gfdMemory.h"
-#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(subDartsRefsSet);
 INCLUDE_ASM(subDartsInputBind);

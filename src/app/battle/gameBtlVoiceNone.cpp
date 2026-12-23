@@ -18,22 +18,12 @@ void gameBtlVoiceNone::PlayVoiceSkill()
 
 #ifdef NON_MATCHING
 // 1/4 words differ
-void gameBtlVoiceNone::PlayVoiceSkillEx(s64 a1, s64 a2, bool bFlag)
+void gameBtlVoiceNone::PlayVoiceSkillEx(s64 pPackage, s64 skillId, bool bFlag)
 {
-    PlaySkillVoiceFlag(a1, a2, bFlag);
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/4 words differ
-void gameBtlVoiceNone::PlayVoiceSkillEx(s64 a1, s64 a2, bool bFlag)
-{
-    PlaySkillVoiceFlag(a1, a2, bFlag);
+    PlaySkillVoiceFlag(pPackage, skillId, bFlag);
 }
 #else
 INCLUDE_ASM(_ZN16gameBtlVoiceNone16PlayVoiceSkillExEllb);
-#endif
-
 #endif
 
 void gameBtlVoiceNone::PlayVoiceCritical()

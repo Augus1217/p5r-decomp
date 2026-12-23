@@ -3,15 +3,14 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_BCDPlay_random.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 
-s64 btl::event::CutsceneCmd_BCDPlay_random::AfterRun(btl::event::CutsceneCmdPackage *a0)
+void btl::event::CutsceneCmd_BCDPlay_random::AfterRun(btl::event::CutsceneCmdPackage *a0)
 {
     btl::event::CutsceneCmd_Base *target = m_pGrayscaleTarget;
     if (!target)
-        return 0;
-    s64 result = target->AfterRun(a0);
+        return;
+    target->AfterRun(a0);
     m_pGrayscaleTarget->m_flg |= 2;
     m_Elapsed = m_fLife;
-    return result;
 }
 
 void btl::event::CutsceneCmd_BCDPlay_random::Reset(btl::event::CutsceneCmdPackage *a0)

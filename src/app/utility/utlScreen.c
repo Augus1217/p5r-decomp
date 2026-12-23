@@ -1,7 +1,5 @@
 #include "include_asm.h"
 #include "app/utility/utlScreen.h"
-#include "app/system/shared/shdPrimitive.h"
-#include "target/ps3/src/device/gfdDeviceRenderScreen.h"
 
 INCLUDE_ASM(utlScreenDrawPrimitive);
 INCLUDE_ASM(utlScreenDrawIndexedPrimitive);

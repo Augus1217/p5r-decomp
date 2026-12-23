@@ -48,6 +48,7 @@ s64 fclCmbMiscGetBaseChance(void)
 
 INCLUDE_ASM(fclCombineAddSpecialGauge);
 INCLUDE_ASM(fclCmbMiscGetCount);
+INCLUDE_ASM(sub_979290);
 INCLUDE_ASM(fclCmbMiscRollSpreadSlots);
 INCLUDE_ASM(fclCmbMiscSchedulerHook);
 INCLUDE_ASM(fclCombineCreateMenuSelect);

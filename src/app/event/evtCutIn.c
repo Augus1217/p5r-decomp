@@ -3,9 +3,9 @@
 #include "app/script/scrTraceCode.h"
 #include "app/camp/cmpDraw.h"
 
-void evtCutInDrawScreenTexture(long double a0, f64 a1, f64 a2, f64 a3, f64 a4, long double a5, s64 a6, evtCutInScreenTextureArg *a7)
+void evtCutInDrawScreenTexture(void *pPacket, evtCutInScreenTextureArg *pArg)
 {
-    cmpDrawTextureFillBlend(-1, a7->pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
+    cmpDrawTextureFillBlend(-1, pArg->pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
 }
 
 void evtCutInSetCurrentCutInID(u32 id)

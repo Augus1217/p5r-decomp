@@ -46,7 +46,7 @@ s64 fldEffectStart(fldEffectWork *a0, f32 a1)
     fldEffectInit_0(a0);
     from = 0x444E400044938000ULL;
     to = 0x43C60000442A4000ULL;
-    fldMissionAcceTweenInit((fldMissionAcceTween *)&a0->tween, 1, 120, 20, (u32 *)&from, (u32 *)&to);
+    fldMissionAcceTweenInit(&a0->tween, 1, 120, 20, (u32 *)&from, (u32 *)&to);
     to = 0x4445C000446B0000ULL;
     from = 0xC3808000C2D00000ULL;
     fldMissionAcceTweenInit(&a0->acceTween0, 1, 140, 0, (u32 *)&from, (u32 *)&to);
