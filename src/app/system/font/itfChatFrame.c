@@ -7,11 +7,24 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/calendar/calendar.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/camp/cmpPress.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/core/src/graphics/gfdTexture.h"
 
 INCLUDE_ASM(itfChatPanelUpdateAnim);
 INCLUDE_ASM(itfChatPanelDraw);
 INCLUDE_ASM(subChatTaskCreate);
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 subChatTaskIsAbsent(void)
+{
+    return gfdTaskFindByName("ChatSystemChat") == NULL;
+}
+#else
 INCLUDE_ASM(subChatTaskIsAbsent);
+#endif
+
 INCLUDE_ASM(cmpChatListMouseInit);
 INCLUDE_ASM(cmpChatListSetFrameRect);
 INCLUDE_ASM(cmpChatListSetItemRects);
@@ -59,11 +72,73 @@ s16 itfChatGetEntryIndexOrAdd(s32 chatId)
     date.calTime = cldGetCalTime();
     return itfChatAddEntry(chatId, &date);
 }
+
+#else
+#ifdef NON_MATCHING
+// 28/34 words differ
+s16 itfChatGetEntryIndexOrAdd(s32 chatId)
+{
+    s32 mon;
+    s32 day;
+    itfCalDate date;
+    s16 index;
+
+    if (itfChatIsArrived(chatId) & 1)
+    {
+        index = itfChatGetEntryIndex(chatId);
+    }
+    else
+    {
+        gfdDevMemSetZero(&date, 16);
+        cldCnvTotalToDayMon(cldGetCalDay(), &mon, &day);
+        date.month = mon;
+        date.day = day;
+        date.calTime = cldGetCalTime();
+        index = itfChatAddEntry(chatId, &date);
+    }
+    return index;
+}
 #else
 INCLUDE_ASM(itfChatGetEntryIndexOrAdd);
 #endif
 
-INCLUDE_ASM(itfChatIsPastDeadline);
+#endif
+
+s32 itfChatIsPastDeadline(s32 chatId, s32 entryIndex)
+{
+    itfEventFlags *pFlags;
+
+    if (entryIndex < 0)
+    {
+        if (!(itfChatIsArrived(chatId) & 1))
+        {
+            return 0;
+        }
+        pFlags = itfChatGetEntryFlags((u16)itfChatGetEntryIndex(chatId));
+    }
+    else
+    {
+        pFlags = itfChatGetEntryFlags(entryIndex);
+    }
+    if (!pFlags)
+    {
+        return 1;
+    }
+    s32 total = cldCnvDayMonToTotal(pFlags->month, pFlags->day);
+    if (total < cldGetCalDay())
+    {
+        return 1;
+    }
+    if (total == cldGetCalDay())
+    {
+        if (cldGetCalTime() > pFlags->calTime)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 INCLUDE_ASM(itfChatListDraw);
 INCLUDE_ASM(itfChatListDrawBack);
 INCLUDE_ASM(itfChatListDrawQuad);
@@ -80,14 +155,73 @@ s32 itfChatSkipCheck(void)
         return 0;
     return itfChatIsIdle(NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/12 words differ
+s32 itfChatSkipCheck(void)
+{
+    if (gfdTaskFindByName("ChatSystemList"))
+    {
+        return 0;
+    }
+    return itfChatIsIdle(NULL);
+}
 #else
 INCLUDE_ASM(itfChatSkipCheck);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 itfChatIsListOpen(void)
+{
+    return gfdTaskFindByName("ChatSystemList") != NULL;
+}
+#else
 INCLUDE_ASM(itfChatIsListOpen);
+#endif
+
+#ifdef NON_MATCHING
+// 2/31 words differ
+void itfChatCaptureFrame(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("ChatSystemList");
+
+    if (pTask)
+    {
+        itfChatWork *pWork = (itfChatWork *)pTask->workData;
+        gfdTexture *pTexture = pWork->pCaptureTexture;
+
+        if (!pTexture)
+        {
+            u32 width = j_gfdDeviceGetWidthA();
+            u32 height = j_gfdDeviceGetHeight();
+            pWork->pCaptureTexture = gfdTextureCreateBlank(width, height, 4, 0);
+            gfdTextureSetWrap(pWork->pCaptureTexture, 2, 2);
+            pTexture = pWork->pCaptureTexture;
+        }
+        gfdRenderCapture(11, pTexture);
+        pWork->flags |= 0x20;
+    }
+}
+#else
 INCLUDE_ASM(itfChatCaptureFrame);
+#endif
+
 INCLUDE_ASM(itfChatCheckDayEvents);
-INCLUDE_ASM(itfChatGetFlag);
+bool itfChatGetFlag(void)
+{
+    itfEventFlags *pFlags = itfChatGetEntryFlags(itfChatEventId);
+
+    if (pFlags)
+    {
+        return (pFlags->flags[0] >> 2) & 1;
+    }
+    return false;
+}
+
 void itfChatClearExpiredFlags(void)
 {
     for (s32 i = 0; i != 50; i++)
@@ -111,4 +245,7 @@ void itfChatClearExpiredFlags(void)
 }
 
 INCLUDE_ASM(itfChatEventTaskUpdate);
-INCLUDE_ASM(fclTaskWorkFree);
+s64 fclTaskWorkFree(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}

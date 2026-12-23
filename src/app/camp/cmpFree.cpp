@@ -7,12 +7,50 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/shared/shdPersona.h"
+#include "app/event/evtFileCache.h"
+#include "app/kernel/application.h"
+#include "app/camp/campNet.h"
+#include "app/field/fldScriptCtrl.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
+#ifdef NON_MATCHING
+// 2/10 words differ
+void cmpGameSequenceTaskKill(void)
+{
+    gfdTask *task = gfdTaskFindByName("GAME_SEQUENCE_NEWTORK");
+
+    if (task != nullptr)
+    {
+        gfdTaskKill(task);
+    }
+}
+#else
 INCLUDE_ASM(cmpGameSequenceTaskKill);
-INCLUDE_ASM(cmpSetFlag);
+#endif
+
+void cmpSetFlag(bool enable)
+{
+    cmpConfigInitialFlagValue = enable;
+    datSetFlag(0x40000001, enable);
+}
+
 INCLUDE_ASM(cmpConfigInitFlagSet);
 INCLUDE_ASM(cmpGameSequenceStart);
+#ifdef NON_MATCHING
+// 1/16 words differ
+gfdTaskHandle *cmpResrcSetup(void)
+{
+    appResrcNop_0(1);
+    appResrcSetEnable(1);
+    fldResrcCacheSetHold(true);
+    appResrcCacheLoadResidentStart();
+    evtEnableFileCache();
+    return appMemoryCardStartCore(1, 0, 2, 51);
+}
+#else
 INCLUDE_ASM(cmpResrcSetup);
+#endif
+
 #ifdef NON_MATCHING
 // 6/12 words differ
 bool cmpCheckMemoryCardReady(gfdTask *task)
@@ -26,17 +64,54 @@ bool cmpCheckMemoryCardReady(gfdTask *task)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/12 words differ
+bool cmpCheckMemoryCardReady(gfdTask *task)
+{
+    s32 result = appMemoryCardGetResultAndAck(task);
+
+    if ((u32)(result + 1) > 3)
+    {
+        return true;
+    }
+    return ((result + 1) & 0xF) == 1;
+}
+#else
 INCLUDE_ASM(cmpCheckMemoryCardReady);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 6/6 words differ
+s32 cmpNop(void)
+{
+    cmpNopReturn();
+    return 0;
+}
+#else
 INCLUDE_ASM(cmpNop);
+#endif
+
 INCLUDE_ASM(campSequenceExit);
 INCLUDE_ASM(cmpDrawFadeQuad);
 INCLUDE_ASM(cmpTitleUpdate);
-INCLUDE_ASM(cmpFreeWorkDataA);
+void cmpFreeWorkDataA(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(cmpLoadTitleSound);
-INCLUDE_ASM(cmpCheckTitleSound);
-INCLUDE_ASM(cmpFreeTitleSound);
+char cmpCheckTitleSound(void)
+{
+    return chkSndMngReadFile(250);
+}
+
+char cmpFreeTitleSound(void)
+{
+    return freeSndMngReadFile(250);
+}
+
 s64 cmpLoadResidentResrc(void)
 {
     return appResrcCacheLoadResidentStart();

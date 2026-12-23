@@ -4,6 +4,9 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/shared/shdPersona.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/unknown/utlSliderSnap.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/battle/gui/btlGuiAuthenticCommand.h"
 
 INCLUDE_ASM(fldVltFilterStart);
 INCLUDE_ASM(fldVltFilterUpdate);
@@ -33,6 +36,7 @@ void fldVltFilterRemove(void)
         gfdTaskKill(pTask);
     }
 }
+
 #else
 INCLUDE_ASM(fldVltFilterRemove);
 #endif

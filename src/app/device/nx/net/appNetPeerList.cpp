@@ -1,11 +1,39 @@
 #include "include_asm.h"
 #include "app/device/nx/net/appNetPeerList.h"
 #include "lib/pia/nex/NexCreateSessionSetting.h"
+#include "app/device/nx/net/nxNet_2.h"
 
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 appNetPeerList::IsEmpty()
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN14appNetPeerList7IsEmptyEv);
+#endif
+
 INCLUDE_ASM(netPiaDummyJoinStart);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 appNetPeerList::Close()
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN14appNetPeerList5CloseEv);
+#endif
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 appNetPeerList::IsBusy()
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN14appNetPeerList6IsBusyEv);
+#endif
+
 INCLUDE_ASM(netPiaIsProtocolReady);
 INCLUDE_ASM(netPiaDummyJoinPoll);
 s32 nxNetFindSlotIndex(netPiaMemberListSource *a0, s64 a1)
@@ -78,13 +106,33 @@ s32 nxNetFindSlotIndex(netPiaMemberListSource *a0, s64 a1)
 }
 
 INCLUDE_ASM(_ZN14appNetPeerList10SetPendingEv);
-INCLUDE_ASM(_ZN14appNetPeerList4PollEv);
-INCLUDE_ASM(_ZN14appNetPeerList7IsReadyEv);
+s64 appNetPeerList::Poll()
+{
+    return netSessionUpdate((appNetPeerList_t *)this);
+}
+
+s64 appNetPeerList::IsReady()
+{
+    return 0;
+}
+
 INCLUDE_ASM(_ZN14appNetPeerList13GetRandomPeerEPm);
 INCLUDE_ASM(_ZN14appNetPeerList16GetStationNumberEv);
 INCLUDE_ASM(netPiaDebugPrintMemberIds);
 INCLUDE_ASM(nxNetSlotUpdate);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 appNetPeerList::IsConnected()
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN14appNetPeerList11IsConnectedEv);
-INCLUDE_ASM(_ZN14appNetPeerList5ResetEv);
+#endif
+
+void appNetPeerList::Reset()
+{
+}
+
 INCLUDE_ASM(nxNetPiaObjectDelete);
 INCLUDE_ASM(netPiaObjectDelete);

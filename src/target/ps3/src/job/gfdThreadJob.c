@@ -1,11 +1,19 @@
 #include "include_asm.h"
 #include "target/ps3/src/job/gfdThreadJob.h"
 #include "target/core/src/utility/gfdCurve.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterBehaviorUpdateSetup);
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup);
-INCLUDE_ASM(gfdThJobEPLPolygonGlitterCreateJobData);
-INCLUDE_ASM(gfdThJobEPLPolygonGlitterReleaseJobData);
+s64 gfdThJobEPLPolygonGlitterCreateJobData()
+{
+    return 0;
+}
+
+void gfdThJobEPLPolygonGlitterReleaseJobData(void)
+{
+}
+
 INCLUDE_ASM(gfdThJobEPLPolygonWindBehaviorUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonWindQuadGeometryUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonWindSparkBehaviorUpdate);
@@ -79,6 +87,7 @@ void gfdEPLParticleUpdateBehaviorA(gfdEPLBehaviorStateA *a0, f32 *pResource, f32
     a0->rangeValue = a0->rangeFrom + s1 * (a0->rangeTo - a0->rangeFrom);
     a0->valueOut = t * a0->velocity + t * (t * pRes->unk214);
 }
+
 #else
 INCLUDE_ASM(gfdEPLParticleUpdateBehaviorA);
 #endif
@@ -143,6 +152,7 @@ void gfdEPLParticleUpdateBehaviorB(gfdEPLBehaviorStateB *a0, gfdEPLBehaviorResou
     a0->valueOut = (a0->startValue + t * a0->accel) - t * (t * a0->jerk);
     a0->velocityOut = t * a0->velocity + t * (t * a1->jerk);
 }
+
 #else
 INCLUDE_ASM(gfdEPLParticleUpdateBehaviorB);
 #endif
@@ -208,14 +218,22 @@ void gfdEPLParticleUpdateBehaviorC(gfdEPLBehaviorStateC *a0, gfdEPLBehaviorResou
     a0->valueOut = a0->rangeFrom + s * (a0->rangeTo - a0->rangeFrom);
     a0->velocityOut = t * a0->velocity + t * (t * a1->jerk);
 }
+
 #else
 INCLUDE_ASM(gfdEPLParticleUpdateBehaviorC);
 #endif
 
 INCLUDE_ASM(gfdThJobEPLPolygonThunderBehaviorUpdateSetup);
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup);
-INCLUDE_ASM(gfdThJobEPLPolygonThunderCreateJobData);
-INCLUDE_ASM(gfdThJobEPLPolygonThunderReleaseJobData);
+s64 gfdThJobEPLPolygonThunderCreateJobData()
+{
+    return 0;
+}
+
+void gfdThJobEPLPolygonThunderReleaseJobData(void)
+{
+}
+
 INCLUDE_ASM(gfdThJobEPLPolygonThunderBehaviorUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonThunderSegmentGeometryUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonThunderLightningBehaviorUpdate);
@@ -224,14 +242,28 @@ INCLUDE_ASM(gfdThJobEPLPolygonTrackBehaviorUpdateSetup);
 INCLUDE_ASM(gfdThJobEPLPolygonTrackBehaviorUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdateSetup);
 INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdate);
-INCLUDE_ASM(gfdThJobEPLPolygonTrackCreateJobData);
-INCLUDE_ASM(gfdThJobEPLPolygonTrackReleaseJobData);
+s64 gfdThJobEPLPolygonTrackCreateJobData()
+{
+    return 0;
+}
+
+void gfdThJobEPLPolygonTrackReleaseJobData(void * s64)
+{
+}
+
 INCLUDE_ASM(gfdEPLTrackCalcVerticesSquare);
 INCLUDE_ASM(gfdEPLTrackCalcVerticesOblong);
 INCLUDE_ASM(gfdThJobEPLPolygonWindBehaviorUpdateSetup);
 INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdateSetup);
-INCLUDE_ASM(gfdThJobEPLPolygonWindCreateJobData);
-INCLUDE_ASM(gfdThJobEPLPolygonWindReleaseJobData);
+s64 gfdThJobEPLPolygonWindCreateJobData()
+{
+    return 0;
+}
+
+void gfdThJobEPLPolygonWindReleaseJobData()
+{
+}
+
 INCLUDE_ASM(gfdThJobEPLPolygonBoardSquareBehaviorUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonBoardSquareGeometryTextureUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonBoardOblongGeometryTextureUpdate);
@@ -249,7 +281,11 @@ INCLUDE_ASM(gfdThJobGeometryReleaseJobData);
 INCLUDE_ASM(gfdThJobMaterialPacketMake);
 INCLUDE_ASM(gfdThJobSetMaterial);
 INCLUDE_ASM(gfdThJobMaterialCreateJobData);
-INCLUDE_ASM(j_gfdMemFree_27);
+s64 j_gfdMemFree_27(s64 a1)
+{
+    gfdMemFree((void *)a1);
+}
+
 INCLUDE_ASM(gfdThJobInit);
 INCLUDE_ASM(gfdThJobMeshNodeUpdate);
 INCLUDE_ASM(gfdMeshRenderJobInit);

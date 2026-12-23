@@ -2,8 +2,13 @@
 #include "app/device/nx/savedata/appSave_2.h"
 #include "app/device/nx/savedata/appDeviceTicket.h"
 #include "app/device/nx/savedata/appHandle.h"
+#include "lib/nn/gfx/detail.h"
 
-INCLUDE_ASM(j_appSaveDataNop);
+void j_appSaveDataNop(void)
+{
+    appSaveDataNop();
+}
+
 INCLUDE_ASM(_ZN13appDeviceUnitD0Ev);
 INCLUDE_ASM(appSaveDataCheckMagic);
 INCLUDE_ASM(appSaveArchiveCalcSize);
@@ -26,9 +31,22 @@ INCLUDE_ASM(appSaveDataPackAbort);
 INCLUDE_ASM(_ZN11appSaveCopyD0Ev);
 INCLUDE_ASM(_ZN11appSaveCopy5CloneEv);
 INCLUDE_ASM(_ZN11appSaveCopy6CopyToEP17nxSaveCopyArg_tag);
-INCLUDE_ASM(_ZN11appSaveCopy7OnResetEv);
-INCLUDE_ASM(_ZN11appSaveCopy7DestroyEv);
-INCLUDE_ASM(_ZN11appSaveCopy8DispatchEPl);
+void appSaveCopy::OnReset()
+{
+}
+
+void appSaveCopy::Destroy()
+{
+    j__ZdlPv_got(this);
+}
+
+s64 appSaveCopy::Dispatch(s64 *pArg)
+{
+    s64 arg = *pArg;
+    s64 (*pFunc)(s64, s64) = reinterpret_cast<s64 (*)(s64, s64)>(m_pFnCopy);
+    return pFunc(m_pCopyArg, arg);
+}
+
 INCLUDE_ASM(_ZN17appDeviceExporterD1Ev);
 
 INCLUDE_ASM(_ZN17appDeviceExporterD0Ev);
@@ -38,7 +56,11 @@ void appDeviceExporter::OnReset()
 {
 }
 
-INCLUDE_ASM(_ZN17appDeviceExporter7DestroyEv);
+void appDeviceExporter::Destroy()
+{
+    j__ZdlPv_got(this);
+}
+
 s64 appDeviceExporter::Dispatch(s64 *a0)
 {
     s64 arg = *a0;

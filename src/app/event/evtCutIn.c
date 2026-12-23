@@ -2,6 +2,7 @@
 #include "app/event/evtCutIn.h"
 #include "app/script/scrTraceCode.h"
 #include "app/camp/cmpDraw.h"
+#include "app/shared/shdPersona.h"
 
 void evtCutInDrawScreenTexture(void *pPacket, evtCutInScreenTextureArg *pArg)
 {
@@ -21,10 +22,60 @@ INCLUDE_ASM(evtCutInRequestEndAll);
 INCLUDE_ASM(evtCutInIsAllIdle);
 INCLUDE_ASM(evtCutInCheckEnd);
 INCLUDE_ASM(evtCutInSetScaleType);
-INCLUDE_ASM(evtCutInLipStart);
-INCLUDE_ASM(evtCutInLipStop);
+void evtCutInLipStart(s32 FrameID, s32 Flag)
+{
+    gfdTask *pTask = SearchCutInTaskID(-1, FrameID, -1);
+    if (pTask == NULL)
+    {
+        return;
+    }
+    gfdTask_tag_48_t *pWork = pTask->workData;
+    pWork->selIdx = 0;
+    pWork->retryCount |= Flag;
+    pWork->moveDist = 0.0f;
+}
+
+void evtCutInLipStop(s32 FrameID, s32 Flag)
+{
+    gfdTask *pTask = SearchCutInTaskID(-1, FrameID, -1);
+    if (pTask == NULL)
+    {
+        return;
+    }
+    gfdTask_tag_48_t *pWork = pTask->workData;
+    s32 prev = pWork->selIdx;
+    s32 count = pWork->loopCount;
+    if (prev == count)
+    {
+        return;
+    }
+    pWork->retryCount &= ~1;
+    if ((Flag & 2) != 0 || !(pWork->moveDist < 3.0f))
+    {
+        pWork->selIdx = count;
+    }
+}
+
 INCLUDE_ASM(evtCutInLipStopAll);
-INCLUDE_ASM(evtCutInRequestEPL);
+void evtCutInRequestEPL(s32 FrameID, s32 ReqNo, s32 Mode)
+{
+    gfdTask *pTask = SearchCutInTaskID(-1, FrameID, -1);
+    if (pTask == NULL)
+    {
+        return;
+    }
+    gfdTask_tag_48_t *pWork = pTask->workData;
+    pWork->reqNo = ReqNo + 1;
+}
+
+#ifdef NON_MATCHING
+// 1/10 words differ
+s32 evtCutInHasTask(s64 cutInId)
+{
+    return SearchCutInTaskID(-1, cutInId, -1) != NULL;
+}
+
+#else
 #ifdef NON_MATCHING
 // 1/10 words differ
 s32 evtCutInHasTask(s64 cutInId)
@@ -33,6 +84,8 @@ s32 evtCutInHasTask(s64 cutInId)
 }
 #else
 INCLUDE_ASM(evtCutInHasTask);
+#endif
+
 #endif
 
 INCLUDE_ASM(evtCutInIsBusy);
@@ -47,14 +100,57 @@ s64 cmmCommand_CUTIN_START(void)
     s32 flag = scrGetIntPara(3);
     return evtCutInRequest(1, id, -1, -1, -1, type, major, minor, flag);
 }
+
 #else
-INCLUDE_ASM(cmmCommand_CUTIN_START);
+s64 cmmCommand_CUTIN_START(void)
+{
+    s32 id = scrGetIntPara(0);
+    s32 type = scrGetIntPara(1);
+    s32 major = scrGetIntPara(2) / 100;
+    s32 minor = scrGetIntPara(2) % 100;
+    s32 flag = scrGetIntPara(3);
+    return evtCutInRequest(1, id, -1, -1, -1, type, major, minor, flag);
+}
+
 #endif
 
 INCLUDE_ASM(evtCutInRequest);
-INCLUDE_ASM(cmmCommand_CUTIN_START2);
-INCLUDE_ASM(cmmCommand_CUTIN_START3);
-INCLUDE_ASM(cmmCommand_CUTIN_START4);
+s64 cmmCommand_CUTIN_START2(void)
+{
+    s32 id = scrGetIntPara(0);
+    s32 arg2 = scrGetIntPara(1);
+    s32 type = scrGetIntPara(2);
+    s32 major = scrGetIntPara(3) / 100;
+    s32 minor = scrGetIntPara(3) % 100;
+    s32 flag = scrGetIntPara(4);
+    return evtCutInRequest(2, id, arg2, -1, -1, type, major, minor, flag);
+}
+
+s64 cmmCommand_CUTIN_START3(void)
+{
+    s32 id = scrGetIntPara(0);
+    s32 arg2 = scrGetIntPara(1);
+    s32 arg3 = scrGetIntPara(2);
+    s32 type = scrGetIntPara(3);
+    s32 major = scrGetIntPara(4) / 100;
+    s32 minor = scrGetIntPara(4) % 100;
+    s32 flag = scrGetIntPara(5);
+    return evtCutInRequest(3, id, arg2, arg3, -1, type, major, minor, flag);
+}
+
+s64 cmmCommand_CUTIN_START4(void)
+{
+    s32 id = scrGetIntPara(0);
+    s32 arg2 = scrGetIntPara(1);
+    s32 arg3 = scrGetIntPara(2);
+    s32 arg4 = scrGetIntPara(3);
+    s32 type = scrGetIntPara(4);
+    s32 major = scrGetIntPara(5) / 100;
+    s32 minor = scrGetIntPara(5) % 100;
+    s32 flag = scrGetIntPara(6);
+    return evtCutInRequest(4, id, arg2, arg3, arg4, type, major, minor, flag);
+}
+
 s32 scrCommand_EVT_CUTIN_STOP(void)
 {
     gCurrentCutInID = 0;
@@ -69,7 +165,23 @@ s32 evtCutInNormalizeType(s32 type)
     return type;
 }
 
-INCLUDE_ASM(evtCutInResetRate);
+void evtCutInResetRate(void)
+{
+    s32 count = gCutInTaskCnt;
+    for (s32 i = 0; i < count; i++)
+    {
+        gfdTask *pTask = SearchCutInTaskID(-1, -1, i);
+        if (pTask != NULL)
+        {
+            gfdTask_tag_48_t *pWork = pTask->workData;
+            if (pWork != NULL)
+            {
+                pWork->blendScale = 1069547520;
+            }
+        }
+    }
+}
+
 INCLUDE_ASM(evtCutInTask);
 INCLUDE_ASM(evtCutInShutdown);
 INCLUDE_ASM(SearchTableDataFromFrameID);

@@ -29,7 +29,25 @@ s32 appStorageSlotEraseGetResult(appStorageDevice_s *pDevice, u32 index)
 }
 
 #else
-INCLUDE_ASM(appStorageSlotEraseGetResult);
+s32 appStorageSlotEraseGetResult(appStorageDevice_s *pDevice, u32 index)
+{
+    appStorageDeviceGetUserData_ret_t *userData = appStorageDeviceGetUserData(pDevice);
+
+    if (userData->flags & 2)
+    {
+        s32 result = userData->extra[56ull * index];
+        if (result == 1)
+        {
+            return result;
+        }
+        if (result == -1)
+        {
+            return -2;
+        }
+    }
+    return -4;
+}
+
 #endif
 
 s64 appStorageMountBegin(void)
@@ -55,21 +73,39 @@ s32 appStorageStartupPoll()
     return 1;
 }
 
-INCLUDE_ASM(appStubReturnFalse);
+bool appStubReturnFalse()
+{
+    return 0;
+}
 
 s64 appStubReturnTrue()
 {
     return 1;
 }
 
-INCLUDE_ASM(gameStubReturnZero);
-INCLUDE_ASM(gameStubReturnNull);
+s32 gameStubReturnZero()
+{
+    return 0;
+}
+
+s32 gameStubReturnNull()
+{
+    return 0;
+}
 
 s64 gameStubReturnOne()
 {
     return 1;
 }
 
-INCLUDE_ASM(gameStubReturnNone);
-INCLUDE_ASM(appClearDeviceFlag);
+s32 gameStubReturnNone()
+{
+    return 0;
+}
+
+void appClearDeviceFlag(void)
+{
+    appDeviceFlag = 0;
+}
+
 INCLUDE_ASM(_ZN16appDeviceKeyMenuD1Ev);

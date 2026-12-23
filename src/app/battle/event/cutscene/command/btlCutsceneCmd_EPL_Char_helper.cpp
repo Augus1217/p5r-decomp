@@ -7,5 +7,13 @@ INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_EPL_Char_helperD0Ev);
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_EPL_Char_helper4ReadERPvPKNS0_18CutsceneDataHeaderE);
 INCLUDE_ASM(_ZNK3btl5event27CutsceneCmd_EPL_Char_helper7IsReadyEv);
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_EPL_Char_helper3RunEPNS0_18CutsceneCmdPackageEf);
-INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_EPL_Char_helper8AfterRunEPNS0_18CutsceneCmdPackageE);
+void btl::event::CutsceneCmd_EPL_Char_helper::AfterRun(btl::event::CutsceneCmdPackage *pPackage)
+{
+    vf6(m_fLife);
+    if ((m_flg & 0x1000) == 0 && m_fLife != 0.0f)
+    {
+        Reset(pPackage);
+    }
+}
+
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_EPL_Char_helper5ResetEPNS0_18CutsceneCmdPackageE);

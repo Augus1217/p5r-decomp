@@ -1,14 +1,63 @@
 #include "include_asm.h"
 #include "target/ps3/src/gfdSix.h"
 #include "lib/nn/gfx/detail.h"
+#include "target/ps3/src/gfdVibration.h"
 
-INCLUDE_ASM(gfdSixAxisPrimarySetMode);
+void gfdSixAxisPrimarySetMode(gfdBufferStream *a0, s32 *a1)
+{
+    a0->m_Capacity = *a1;
+    if (a0->m_Capacity == -1)
+    {
+        for (s64 i = 0; i < a0->m_Count; i++)
+        {
+            j__ZN2nn3hid17StopSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(&a0->m_Handles[i]);
+        }
+        a0->m_Count = 0;
+    }
+    else
+    {
+        if (a0->m_State == 1)
+        {
+            a0->m_Capacity = 32;
+        }
+        a0->m_Count = j__ZN2nn3hid23GetSixAxisSensorHandlesEPNS0_19SixAxisSensorHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(a0->m_Handles, 8, (const u32 *)&a0->m_Capacity, 1);
+        for (s64 i = 0; i < a0->m_Count; i++)
+        {
+            j__ZN2nn3hid18StartSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(&a0->m_Handles[i]);
+        }
+    }
+}
+
 s64 gfdSixAxisPrimaryGetMode(gfdBufferStream *a0)
 {
     return (u32)a0->m_State;
 }
 
+#ifdef NON_MATCHING
+// 11/39 words differ
+s64 gfdSixAxisPrimaryGetStates(gfdBufferStream *a0, void *a1, u64 a2)
+{
+    nn::hid::SixAxisSensorState **ppOut = (nn::hid::SixAxisSensorState **)a1;
+    u32 n = 0;
+
+    if (a0->m_Count >= 1)
+    {
+        for (s64 i = 0; i < a0->m_Count; i++)
+        {
+            if ((u64)i < a2)
+            {
+                j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got(&a0->m_States[i], &a0->m_Handles[i]);
+                ppOut[i] = &a0->m_States[i];
+                n++;
+            }
+        }
+    }
+    return n;
+}
+#else
 INCLUDE_ASM(gfdSixAxisPrimaryGetStates);
+#endif
+
 void gfdSixAxisPrimaryResetFusion(gfdBufferStream *a0)
 {
     if (a0->m_Count >= 1)
@@ -24,16 +73,79 @@ void gfdSixAxisPrimaryResetFusion(gfdBufferStream *a0)
     }
 }
 
+#ifdef NON_MATCHING
+// 0/1 words differ
+gfdBufferStream::~gfdBufferStream()
+{
+}
+#else
 INCLUDE_ASM(_ZN15gfdBufferStreamD1Ev);
+#endif
 
+#ifdef NON_MATCHING
+// 1/1 words differ
+gfdBufferSink::~gfdBufferSink()
+{
+}
+#else
 INCLUDE_ASM(_ZN13gfdBufferSinkD0Ev);
-INCLUDE_ASM(gfdSixAxisAltSetMode);
+#endif
+
+void gfdSixAxisAltSetMode(gfdBufferSink *a0, s32 *a1)
+{
+    a0->m_Capacity = *a1;
+    if (a0->m_Capacity == -1)
+    {
+        for (s64 i = 0; i < a0->m_Count; i++)
+        {
+            j__ZN2nn3hid17StopSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(&a0->m_Handles[i]);
+        }
+        a0->m_Count = 0;
+    }
+    else
+    {
+        if (a0->m_State == 1)
+        {
+            a0->m_Capacity = 32;
+        }
+        a0->m_Count = j__ZN2nn3hid23GetSixAxisSensorHandlesEPNS0_19SixAxisSensorHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(a0->m_Handles, 8, (const u32 *)&a0->m_Capacity, 2);
+        for (s64 i = 0; i < a0->m_Count; i++)
+        {
+            j__ZN2nn3hid18StartSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(&a0->m_Handles[i]);
+        }
+    }
+}
+
 s64 gfdSixAxisAltGetMode(gfdBufferSink *a0)
 {
     return (u32)a0->m_State;
 }
 
+#ifdef NON_MATCHING
+// 11/39 words differ
+s64 gfdSixAxisAltGetStates(gfdBufferSink *a0, void *a1, u64 a2)
+{
+    nn::hid::SixAxisSensorState **ppOut = (nn::hid::SixAxisSensorState **)a1;
+    u32 n = 0;
+
+    if (a0->m_Count >= 1)
+    {
+        for (s64 i = 0; i < a0->m_Count; i++)
+        {
+            if ((u64)i < a2)
+            {
+                j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got(&a0->m_States[i], &a0->m_Handles[i]);
+                ppOut[i] = &a0->m_States[i];
+                n++;
+            }
+        }
+    }
+    return n;
+}
+#else
 INCLUDE_ASM(gfdSixAxisAltGetStates);
+#endif
+
 void gfdSixAxisAltResetFusion(gfdBufferSink *a0)
 {
     if (a0->m_Count >= 1)
@@ -49,14 +161,70 @@ void gfdSixAxisAltResetFusion(gfdBufferSink *a0)
     }
 }
 
+#ifdef NON_MATCHING
+// 1/1 words differ
+gfdBufferQueue::~gfdBufferQueue()
+{
+}
+#else
 INCLUDE_ASM(_ZN14gfdBufferQueueD0Ev);
-INCLUDE_ASM(gfdSixAxisExtSetMode);
+#endif
+
+void gfdSixAxisExtSetMode(gfdBufferQueue *a0, s32 *a1)
+{
+    a0->m_Capacity = *a1;
+    if (a0->m_Capacity == -1)
+    {
+        for (s64 i = 0; i < a0->m_Count; i++)
+        {
+            j__ZN2nn3hid17StopSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(&a0->m_Handles[i]);
+        }
+        a0->m_Count = 0;
+    }
+    else
+    {
+        if (a0->m_State == 1)
+        {
+            a0->m_Capacity = 32;
+        }
+        a0->m_Count = j__ZN2nn3hid23GetSixAxisSensorHandlesEPNS0_19SixAxisSensorHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(a0->m_Handles, 8, (const u32 *)&a0->m_Capacity, 4);
+        for (s64 i = 0; i < a0->m_Count; i++)
+        {
+            j__ZN2nn3hid18StartSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(&a0->m_Handles[i]);
+        }
+    }
+}
+
 s64 gfdSixAxisExtGetMode(gfdBufferQueue *a0)
 {
     return (u32)a0->m_State;
 }
 
+#ifdef NON_MATCHING
+// 11/39 words differ
+s64 gfdSixAxisExtGetStates(gfdBufferQueue *a0, void *a1, u64 a2)
+{
+    nn::hid::SixAxisSensorState **ppOut = (nn::hid::SixAxisSensorState **)a1;
+    u32 n = 0;
+
+    if (a0->m_Count >= 1)
+    {
+        for (s64 i = 0; i < a0->m_Count; i++)
+        {
+            if ((u64)i < a2)
+            {
+                j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got(&a0->m_States[i], &a0->m_Handles[i]);
+                ppOut[i] = &a0->m_States[i];
+                n++;
+            }
+        }
+    }
+    return n;
+}
+#else
 INCLUDE_ASM(gfdSixAxisExtGetStates);
+#endif
+
 void gfdSixAxisExtResetFusion(gfdBufferQueue *a0)
 {
     if (a0->m_Count >= 1)
@@ -72,4 +240,11 @@ void gfdSixAxisExtResetFusion(gfdBufferQueue *a0)
     }
 }
 
+#ifdef NON_MATCHING
+// 1/1 words differ
+gfdRingBuffer::~gfdRingBuffer()
+{
+}
+#else
 INCLUDE_ASM(_ZN13gfdRingBufferD0Ev);
+#endif

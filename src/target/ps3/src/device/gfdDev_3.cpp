@@ -5,7 +5,10 @@ void gfdDevCsNop0(void)
 {
 }
 
-INCLUDE_ASM(gfdDevCsNop1);
+void gfdDevCsNop1()
+{
+}
+
 void gfdDevCsNop2(void)
 {
 }
@@ -19,8 +22,21 @@ void gfdDevCsNop3(void)
 {
 }
 
+#ifdef NON_MATCHING
+// 2/3 words differ
+const char *gfdDevCsGetEmptyString(void)
+{
+    return "";
+}
+#else
 INCLUDE_ASM(gfdDevCsGetEmptyString);
-INCLUDE_ASM(gfdDevCsReturnZero1);
+#endif
+
+s32 gfdDevCsReturnZero1()
+{
+    return 0;
+}
+
 INCLUDE_ASM(nxHidIsPadStyle1);
 INCLUDE_ASM(_ZN17gfdVibrationGraphD1Ev);
 INCLUDE_ASM(_ZN17gfdVibrationGraphD0Ev);

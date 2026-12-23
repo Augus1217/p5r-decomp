@@ -5,6 +5,7 @@
 #include "app/camp/cmpConfig.h"
 #include "app/unknown/gfdRsdx.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/gfd.h"
 
 #ifdef NON_MATCHING
 // 13/28 words differ
@@ -26,7 +27,27 @@ void fldEnemyListTaskStart(fldEnemyListTaskStart_t *task, s64 pEntries, s32 entr
 }
 
 #else
+#ifdef NON_MATCHING
+// 13/28 words differ
+void fldEnemyListTaskStart(fldEnemyListTaskStart_t *task, s64 pEntries, s32 entryCount)
+{
+    utlCallRecord rec;
+    if ((task->flags & 1) == 0)
+    {
+        task->pEntries = pEntries;
+        task->entryCount = entryCount;
+        rec.callback = (s64)&fldEnemyListTaskCallbackTarget;
+        rec.isEnabled = 1;
+        rec.pFunc = (s64)&fldEnemyListTaskStartCallback;
+        rec.uvOffset = 0;
+        utlCallbackSetAssign((fldMenuCallbackSet *)&task->callbacks, task, &rec);
+        task->flags |= 1;
+    }
+}
+#else
 INCLUDE_ASM(fldEnemyListTaskStart);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -68,7 +89,44 @@ utlTaskResult fldEnemyListTaskEventProc(fldEnemyListTaskEvent *pTask, fldTaskEve
 }
 
 #else
+#ifdef NON_MATCHING
+// 33/54 words differ
+utlTaskResult fldEnemyListTaskEventProc(fldEnemyListTaskEvent *pTask, fldTaskEvent *pEvent)
+{
+    utlCallRecord rec;
+
+    if (pEvent->eventType == -4)
+    {
+        if ((pTask->eventFlags & 1) != 0)
+        {
+            pTask->index = -1;
+        }
+        pTask->flags |= 2;
+        return utlTaskResultInitFinish();
+    }
+    if (pEvent->eventType == -3)
+    {
+        return utlTaskResultInitFinish();
+    }
+    if (pEvent->eventType == -2)
+    {
+        nxSaveTaskThreadCreate((gameMenuTaskBase *)pTask);
+    }
+    else if (pEvent->eventType == 0 && (appSaveTaskGetBusy((s64)pTask) & 1) != 0)
+    {
+        rec.callback = (s64)&fldEnemyListTaskCallbackTarget;
+        rec.isEnabled = 1;
+        rec.pFunc = (s64)&fldEnemyListTaskEventCallback;
+        rec.uvOffset = 0;
+        utlCallbackSetAssign(&pTask->callbackSet, pTask, &rec);
+        return utlTaskResultInitFinish();
+    }
+    return utlTaskResultInitContinue();
+}
+#else
 INCLUDE_ASM(fldEnemyListTaskEventProc);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEnemyListTaskUpdate);

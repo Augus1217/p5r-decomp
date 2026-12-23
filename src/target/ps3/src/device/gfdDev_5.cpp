@@ -3,6 +3,7 @@
 #include "target/core/src/graphics/gfdRenderDevice.h"
 #include "lib/needle/needle/DeviceObject.h"
 #include "lib/needle/needle/ResourceArray.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
 s32 gfdDevReturnZero2(void)
 {
@@ -22,7 +23,16 @@ void gfdDevNop5(void)
 {
 }
 
-INCLUDE_ASM(gfdDevInitIdTriple);
+gfdIdTriple gfdDevInitIdTriple(void)
+{
+    gfdIdTriple result;
+
+    result.id = 0;
+    result.pDesc = -1;
+    result.pState = -1;
+    return result;
+}
+
 INCLUDE_ASM(gfdDeviceDisplaySetMode);
 s64 gfdDevReturnZero4()
 {

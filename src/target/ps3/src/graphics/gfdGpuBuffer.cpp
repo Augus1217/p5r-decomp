@@ -2,6 +2,8 @@
 #include "target/ps3/src/graphics/gfdGpuBuffer.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/core/src/kernel/gfdMem_3.h"
+#include "lib/needle/needle/ResourceArray.h"
 
 gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBuffer *a0, s64 a1)
 {
@@ -14,10 +16,78 @@ gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBuffer *a0, s64 a1)
     return result;
 }
 
+#ifdef NON_MATCHING
+// 34/38 words differ
+void gfdGpuBufferRingNext(gfdGpuBufferAllocator *a0, s32 a1)
+{
+    s8 inverted = ~a1;
+    gfdGpuBufferLock();
+    a0->frameIndex = (a0->frameIndex + 1) % 3u;
+    s64 allocBegin = a0->allocBegin;
+    s64 allocEnd = a0->allocEnd;
+    s64 pMemory = a0->buffers[a0->frameIndex]->pMemory;
+    a0->freeBegin = allocBegin;
+    a0->freeEnd = allocEnd;
+    a0->freeTop = a0->allocTop;
+    s64 bytesPending = a0->bytesPending;
+    a0->mode = a1;
+    a0->allocBegin = pMemory;
+    a0->allocEnd = pMemory;
+    a0->allocTop = pMemory + bytesPending;
+    a0->swapped = inverted & 1;
+    gfdGpuBufferUnlock();
+}
+#else
 INCLUDE_ASM(gfdGpuBufferRingNext);
+#endif
+
+#ifdef NON_MATCHING
+// 37/46 words differ
+gfdGpuBufferAllocator *gfdGpuBufferRingCreate(s64 size, s64 align)
+{
+    if (size == 0)
+    {
+        return nullptr;
+    }
+    s64 alignment = align != 0 ? align : 0x4000;
+    gfdGpuBufferAllocator *pRing = reinterpret_cast<gfdGpuBufferAllocator *>(gfdChipAllocCore(96));
+    pRing->buffers[0] = nullptr;
+    pRing->buffers[1] = nullptr;
+    pRing->buffers[2] = nullptr;
+    pRing->allocBegin = 0;
+    pRing->allocEnd = 0;
+    pRing->allocTop = 0;
+    pRing->freeBegin = 0;
+    pRing->freeEnd = 0;
+    pRing->freeTop = 0;
+    pRing->bytesPending = 0;
+    pRing->buffers[0] = gfdGpuBufferCreate(alignment, size, 9);
+    pRing->buffers[1] = gfdGpuBufferCreate(alignment, size, 9);
+    pRing->buffers[2] = gfdGpuBufferCreate(alignment, size, 9);
+    pRing->bytesPending = size;
+    s64 pMemory = pRing->buffers[0]->pMemory;
+    pRing->allocBegin = pMemory;
+    pRing->allocEnd = pRing->buffers[0]->pMemory;
+    pRing->allocTop = pMemory + size;
+    return pRing;
+}
+#else
 INCLUDE_ASM(gfdGpuBufferRingCreate);
+#endif
+
 #ifdef NON_MATCHING
 // clang inlines gfdGpuBufferRelease
+void gfdGpuBufferRingRelease(gfdGpuBuffer **ppBuffers)
+{
+    gfdGpuBufferRelease(ppBuffers[0]);
+    gfdGpuBufferRelease(ppBuffers[1]);
+    gfdGpuBufferRelease(ppBuffers[2]);
+    gfdChipFree(ppBuffers);
+}
+
+#else
+#ifdef NON_MATCHING
+// 33/35 words differ
 void gfdGpuBufferRingRelease(gfdGpuBuffer **ppBuffers)
 {
     gfdGpuBufferRelease(ppBuffers[0]);
@@ -29,8 +99,28 @@ void gfdGpuBufferRingRelease(gfdGpuBuffer **ppBuffers)
 INCLUDE_ASM(gfdGpuBufferRingRelease);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 3/3 words differ
+void gfdGpuBufferLock(void)
+{
+    gfdMutexLock(gfdGpuBufferMutex);
+}
+#else
 INCLUDE_ASM(gfdGpuBufferLock);
+#endif
+
+#ifdef NON_MATCHING
+// 3/3 words differ
+void gfdGpuBufferUnlock(void)
+{
+    gfdMutexUnlock(gfdGpuBufferMutex);
+}
+#else
 INCLUDE_ASM(gfdGpuBufferUnlock);
+#endif
+
 INCLUDE_ASM(gfdGpuBufferCreate);
 INCLUDE_ASM(nxGfxCreateGpuBufferMemory);
 void gfdGpuBufferRelease(gfdGpuBuffer *pBuffer)
@@ -45,5 +135,6 @@ void gfdGpuBufferRelease(gfdGpuBuffer *pBuffer)
 }
 
 INCLUDE_ASM(gfdGpuBufferMutexInitialize);
+
 INCLUDE_ASM(_ZN14gfdGfxResourceD1Ev);
 INCLUDE_ASM(_ZN14gfdGfxResourceD0Ev);

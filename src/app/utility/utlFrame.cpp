@@ -10,7 +10,13 @@ void HeapNotifierDefault::Reset()
 {
 }
 
-INCLUDE_ASM(_ZN19HeapNotifierDefault6NotifyEv);
+void HeapNotifierDefault::Notify()
+{
+    if (this) {
+        m_pOwner->pLink->pNotify(m_pOwner, this);
+    }
+}
+
 INCLUDE_ASM(utlFrameTimerReset);
 void utlStreamSetMode(utlStreamMode *a0, s32 a1)
 {

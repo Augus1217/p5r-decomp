@@ -10,6 +10,9 @@
 #include "app/facility/combine/fclCombineMisc.h"
 #include "app/facility/combine/fclCmbRootColor.h"
 #include "app/facility/fclCombine.h"
+#include "app/wipe/fclMs_2.h"
+#include "app/data/datItem.h"
+#include "app/data/datGlobalAction.h"
 
 s32 fclScript_CALL_WEAPON_SHOP()
 {
@@ -67,8 +70,39 @@ s32 fclScript_CALL_WEAPON_SHOP_EX(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/31 words differ
+s32 fclScript_CALL_WEAPON_SHOP_EX(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if ((fclShopBaseGetState() & 1) != 0)
+    {
+        if (timer == 0)
+        {
+            fclShopBaseHelpTaskWaitStart();
+        }
+        else if ((fclShopBaseCheckWait() & 1) != 0)
+        {
+            return 1;
+        }
+    }
+    else if (timer == 0)
+    {
+        fclWeaponStartEx(nullptr);
+    }
+    else if (timer >= 6 && (fclWeaponCheckEnd() & 1) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_EX);
+#endif
+
 #endif
 
 #endif
@@ -89,11 +123,44 @@ s32 fclScript_CALL_WEAPON_SHOP_DATA_LOAD(void)
     }
     return 0;
 }
+
 #else
-INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_DATA_LOAD);
+s32 fclScript_CALL_WEAPON_SHOP_DATA_LOAD(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (timer == 0)
+    {
+        fclWeaponStartEx(nullptr);
+    }
+    else if (timer >= 6 && (scrGetCommandTimer() & 1) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+
 #endif
 
+#ifdef NON_MATCHING
+// 1/15 words differ
+s64 fclScript_CALL_WEAPON_SHOP_END(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (timer == 0)
+    {
+        fclShopBaseEnd();
+    }
+    else if (timer >= 6 && (fclShopBaseCheckEnd() & 1) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_END);
+#endif
 
 s32 fclScript_CALL_ITEM_SHOP()
 {
@@ -121,7 +188,37 @@ s32 fclScript_CALL_ITEM_SHOP_EX(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/31 words differ
+s32 fclScript_CALL_ITEM_SHOP_EX(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if ((fclShopBaseGetState() & 1) != 0)
+    {
+        if (timer == 0)
+        {
+            fclShopBaseHelpTaskWaitStart();
+        }
+        else if ((fclShopBaseCheckWait() & 1) != 0)
+        {
+            return 1;
+        }
+    }
+    else if (timer == 0)
+    {
+        fclItemStartEx(nullptr);
+    }
+    else if (timer >= 6 && (fclItemCheckEnd() & 1) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fclScript_CALL_ITEM_SHOP_EX);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -140,8 +237,23 @@ s32 fclScriptCallItemShop(void)
     }
     return 0;
 }
+
 #else
-INCLUDE_ASM(fclScriptCallItemShop);
+s32 fclScriptCallItemShop(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (timer == 0)
+    {
+        fclItemStartEx(nullptr);
+    }
+    else if (timer >= 6 && (scrGetCommandTimer() & 1) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+
 #endif
 
 s32 fclScript_CALL_COMBINE_SHOP(void)
@@ -181,11 +293,34 @@ s32 fclScript_CALL_STAMP_SHOP(void)
     }
     return 0;
 }
+
 #else
-INCLUDE_ASM(fclScript_CALL_STAMP_SHOP);
+s32 fclScript_CALL_STAMP_SHOP(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (timer == 0)
+    {
+        fclStampShopTaskStart(nullptr);
+    }
+    else if (timer >= 6 && (fclStampShopCheckEnd() & 1) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+
 #endif
 
-INCLUDE_ASM(fclScript_FCL_SHOP_CHANGE_FLAG);
+s32 fclScript_FCL_SHOP_CHANGE_FLAG(void)
+{
+    fclShopBaseUpdateShopNewListFlag();
+    fclPublicShopUpdate();
+    fclShopBaseResetFlagsOnce();
+    fclMsShopListRefresh();
+    return 1;
+}
+
 s64 fclScript_RESET_INJECTION_EFFECT(void)
 {
     fclShopBaseResetFlags();
@@ -263,7 +398,20 @@ s64 fclScript_GET_PUBLIC_SHOP_BUY_TYPE_NUM(void)
 
 #endif
 
+#ifdef NON_MATCHING
+// 10/18 words differ
+s64 fclScript_GET_PUBLIC_SHOP_ITEM_ID(void)
+{
+    s16 choice = scrGetIntPara(0);
+    s32 index = scrGetIntPara(1);
+
+    scrSetIntReturnValue((u16)fclPublicShopGetItemId(choice, index));
+    return 1;
+}
+#else
 INCLUDE_ASM(fclScript_GET_PUBLIC_SHOP_ITEM_ID);
+#endif
+
 #ifdef NON_MATCHING
 // 9/17 words differ
 s64 fclScript_GET_PUBLIC_SHOP_ITEM_BUY_NUM(void)
@@ -285,7 +433,20 @@ s64 fclScript_GET_PUBLIC_SHOP_ITEM_BUY_NUM(void)
 
 #endif
 
+#ifdef NON_MATCHING
+// 10/18 words differ
+s64 fclScript_CHECK_PUBLIC_SHOP_SET_ITEM(void)
+{
+    s32 choice = scrGetIntPara(0);
+    s32 itemId = scrGetIntPara(1);
+
+    scrSetIntReturnValue(fclPublicShopCheckSetItem(choice, itemId) & 1);
+    return 1;
+}
+#else
 INCLUDE_ASM(fclScript_CHECK_PUBLIC_SHOP_SET_ITEM);
+#endif
+
 #ifdef NON_MATCHING
 // 6/10 words differ
 s64 fclScript_GET_PUBLIC_SHOP_SET_ITEM_PACK_NUM(void)
@@ -375,9 +536,44 @@ s64 fclScript_GET_VINTAGE_SHOP_SELL_NUM(void)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 9/18 words differ
+s64 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (timer == 0)
+    {
+        fclPersonaSkillCardShopTaskStart();
+    }
+    else if (timer >= 6 && fclPersonaSkillCardShopCheckRunning() == 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fclScript_CALL_PERSONA_SKILL_CARD_SHOP);
+#endif
+
 INCLUDE_ASM(fclScript_CHECK_HAVE_INCENSE);
+#ifdef NON_MATCHING
+// 1/21 words differ
+s64 fclScript_FCL_SET_CUSTOM_TYPE(void)
+{
+    s16 itemId = scrGetIntPara(0);
+    char type = scrGetIntPara(1);
+    u32 flags = datItemCallFunc(itemId);
+
+    if ((flags & 0x7FC00) != 0)
+    {
+        datSetCustomType(itemId, type, false);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fclScript_FCL_SET_CUSTOM_TYPE);
+#endif
 
 s32 fclScript_CALL_QUEST_DAYTIME()
 {
