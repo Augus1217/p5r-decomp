@@ -15,25 +15,25 @@ INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim5IsEndEPNS0_18CutsceneCmdPackage
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim9AfterCallEPNS0_18CutsceneCmdPackageE);
 btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetExecute(char a0)
 {
-    m_EntryEffect = a0;
+    m_loopType = a0;
     return this;
 }
 
 btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetSpeed(f32 a0)
 {
-    m_Speed = a0;
+    m_fAnimSpeed = a0;
     return this;
 }
 
 btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetStartTime(f32 a0)
 {
-    m_StartTime = a0;
+    m_fAnimStartTime = a0;
     return this;
 }
 
 btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetEndTime(f32 a0)
 {
-    m_EndTime = a0;
+    m_blend = a0;
     return this;
 }
 

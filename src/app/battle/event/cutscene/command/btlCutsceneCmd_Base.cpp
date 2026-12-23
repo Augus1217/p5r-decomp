@@ -50,17 +50,17 @@ INCLUDE_ASM(_ZNK3btl5event16CutsceneCmd_Base13IsCallAlreadyEv);
 #endif
 
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_Base8AfterRunEPNS0_18CutsceneCmdPackageE);
-INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_Base3RunEv);
+INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_Base13RunStandstillEPNS0_18CutsceneCmdPackageEf);
 
 void btl::event::CutsceneCmd_Base::Reset(btl::event::CutsceneCmdPackage*)
 {
 }
 
-void btl::event::CutsceneCmd_Base::RunStandstill(btl::event::CutsceneCmdPackage* , float )
+void btl::event::CutsceneCmd_Base::AfterCall(btl::event::CutsceneCmdPackage*)
 {
 }
 
-void btl::event::CutsceneCmd_Base::AfterCall(btl::event::CutsceneCmdPackage*)
+void btl::event::CutsceneCmd_Base::ExitFromExternal(btl::event::CutsceneCmdPackage*)
 {
 }
 

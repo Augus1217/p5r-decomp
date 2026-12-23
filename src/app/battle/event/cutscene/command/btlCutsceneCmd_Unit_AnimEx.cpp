@@ -3,8 +3,8 @@
 
 btl::event::CutsceneCmd_Unit_AnimEx::CutsceneCmd_Unit_AnimEx()
 {
-    m_Index = 0;
-    m_Id = 62;
+    m_nAnimIndex = 0;
+    m_type = 62;
 }
 
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_AnimExD1Ev);

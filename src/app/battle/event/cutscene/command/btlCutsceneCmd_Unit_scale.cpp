@@ -3,7 +3,7 @@
 
 btl::event::CutsceneCmd_Unit_scale::CutsceneCmd_Unit_scale()
 {
-    m_Factor = 0.0f;
+    m_fScale = 0.0f;
     m_type = 49;
 }
 

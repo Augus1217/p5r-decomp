@@ -66,7 +66,7 @@ INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_BCDPlay3RunEPNS0_18CutsceneCmdPackageEf);
 
 #ifdef NON_MATCHING
 // 25/26 words differ
-f32 btl::event::CutsceneCmd_BCDPlay::SetExecute(btl::event::CutsceneExecute *a0)
+void btl::event::CutsceneCmd_BCDPlay::SetExecute(btl::event::CutsceneExecute *a0)
 {
     if (m_pExecute)
     {
@@ -77,7 +77,6 @@ f32 btl::event::CutsceneCmd_BCDPlay::SetExecute(btl::event::CutsceneExecute *a0)
     a0->Start();
     m_pExecute->ComputeTotalTime();
     SetLife(0.0f);
-    return 0.0f;
 }
 
 #else

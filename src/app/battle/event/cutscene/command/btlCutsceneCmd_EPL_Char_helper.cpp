@@ -9,7 +9,7 @@ INCLUDE_ASM(_ZNK3btl5event27CutsceneCmd_EPL_Char_helper7IsReadyEv);
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_EPL_Char_helper3RunEPNS0_18CutsceneCmdPackageEf);
 void btl::event::CutsceneCmd_EPL_Char_helper::AfterRun(btl::event::CutsceneCmdPackage *pPackage)
 {
-    vf6(m_fLife);
+    Run(pPackage, m_fLife);
     if ((m_flg & 0x1000) == 0 && m_fLife != 0.0f)
     {
         Reset(pPackage);

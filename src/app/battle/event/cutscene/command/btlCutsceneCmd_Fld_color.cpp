@@ -3,7 +3,7 @@
 
 btl::event::CutsceneCmd_Fld_color::CutsceneCmd_Fld_color()
 {
-    *(u32 *)&m_Color = 0;
+    m_color = {};
     m_type = 14;
 }
 

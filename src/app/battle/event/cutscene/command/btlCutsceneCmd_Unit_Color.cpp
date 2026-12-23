@@ -7,16 +7,12 @@
 // 14/23 words differ
 btl::event::CutsceneCmd_Unit_Color::CutsceneCmd_Unit_Color()
 {
-    m_pPrev = 0;
-    m_Num = 0;
-    m_spTarget = reinterpret_cast<s64>(btlCutsceneUnitListVtblRef + 16);
-    m_pListTail = 0;
+    m_listBasis.m_pTail = nullptr;
+    m_listBasis.m_Count = 0;
+    m_listBasis.m_pHead = nullptr;
     m_type = 36;
-    m_Mode = 3;
-    m_ColorR = 0;
-    m_ColorG = 0;
-    m_ColorB = 0;
-    m_ColorA = 0;
+    m_interpolationType = 3;
+    m_rgba = {};
 }
 #else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_ColorC1Ev);
@@ -29,11 +25,11 @@ INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_Color4ReadERPvPKNS0_18CutsceneDataHe
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_Color3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_Color5ResetEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_CharaListD0Ev);
-s64 btl::event::CutsceneCmd_CharaList::NewItem()
+void *btl::event::CutsceneCmd_CharaList::NewItem()
 {
     btlParticipateListNode *pNode = (btlParticipateListNode *)gfw::MemObject::operator new(24);
     pNode->num = 0;
-    return reinterpret_cast<s64>(pNode);
+    return pNode;
 }
 
 void btl::event::CutsceneCmd_CharaList::DeleteItem(void* a0)

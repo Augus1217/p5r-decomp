@@ -6,15 +6,13 @@
 // 18/28 words differ
 btl::event::CutsceneCmd_Unit_crdSet::CutsceneCmd_Unit_crdSet()
 {
-    m_pPointListTail = 0;
-    m_PointCount = 0;
-    m_pActionListTail = 0;
-    m_ActionCount = 0;
-    m_PointList = const_cast<char *>(btlCutsceneCmdUnitPathActionListVtbl + 16);
-    m_pPointListHead = 0;
-    m_AngleDeg = 0;
-    m_ActionList = const_cast<char *>(btlCutsceneAreaUnitListVtblRef + 16);
-    m_pActionListHead = 0;
+    m_listBefore.m_pTail = nullptr;
+    m_listBefore.m_Count = 0;
+    m_listQuat.m_pTail = nullptr;
+    m_listQuat.m_Count = 0;
+    m_listBefore.m_pHead = nullptr;
+    m_fRotYDeg = 0;
+    m_listQuat.m_pHead = nullptr;
     m_type = 4;
 }
 #else

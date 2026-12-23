@@ -7,9 +7,9 @@ INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_SD1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_SD0Ev);
 void btl::event::CutsceneCmd_padRumble_S::Run()
 {
-    if ((m_Flags & 4) == 0)
+    if ((m_flg & 4) == 0)
     {
-        padRumbleStartS(0, m_Duration, m_Interval, m_RepeatNum, (s32)__builtin_ceilf(m_Strength * 30.0f));
+        padRumbleStartS(0, m_nOnceFrame, m_nOnceWait, m_nRumbleNum, (s32)__builtin_ceilf(m_fLife * 30.0f));
     }
 }
 

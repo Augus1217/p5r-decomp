@@ -14,8 +14,6 @@ btl::event::CutsceneCmd_Unit_state::CutsceneCmd_Unit_state()
 // 12/15 words differ
 btl::event::CutsceneCmd_Unit_state::~CutsceneCmd_Unit_state()
 {
-    gfw::SmartPointer<btl::event::Area> *pArea = reinterpret_cast<gfw::SmartPointer<btl::event::Area> *>(&m_spArea.b[8]);
-    pArea->~SmartPointer();
 }
 #else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_stateD1Ev);

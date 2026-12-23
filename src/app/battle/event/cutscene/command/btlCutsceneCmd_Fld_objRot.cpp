@@ -8,8 +8,8 @@
 btl::event::CutsceneCmd_Fld_objRot::CutsceneCmd_Fld_objRot()
 {
     m_type = 74;
-    m_Index = 0;
-    m_Angle = 1.0f;
+    m_objectID = 0;
+    m_rotDeg = 1.0f;
     m_flg |= 8;
 }
 
@@ -21,10 +21,10 @@ void btl::event::CutsceneCmd_Fld_objRot::Reset(btl::event::CutsceneCmdPackage *a
 {
     if ((m_flg & 4) != 0)
     {
-        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_Index, -1, -1);
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
         if (pUnit)
         {
-            appResrcSetRotateNode(pUnit, (_VmathQuat *)&m_AxisW);
+            appResrcSetRotateNode(pUnit, (_VmathQuat *)&m_quatBefore);
         }
     }
 }

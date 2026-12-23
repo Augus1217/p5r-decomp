@@ -17,7 +17,7 @@ void btl::event::CutsceneCmd_Cam::Run(btl::event::CutsceneCmdPackage *a0, f32 a1
     if ((m_flg & 4) == 0)
     {
         btlEventCmdCamCaptureView((btlCutsceneCamCmd *)this, (gfw::Camera *)a0);
-        btlEventCmdCamSetLookAt((btlCutscenePackage *)a0, (btlCameraEye *)&m_EyeX, (btlCameraTargetPosition *)&m_TargetX);
+        btlEventCmdCamSetLookAt((btlCutscenePackage *)a0, (btlCameraEye *)&m_v3Pos, (btlCameraTargetPosition *)&m_v3LookAt);
     }
 }
 

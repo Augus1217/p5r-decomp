@@ -5,12 +5,12 @@
 btl::event::CutsceneCmd_Env_hue::CutsceneCmd_Env_hue()
 {
     m_type = 53;
-    m_Enable = 1;
-    m_fTime = 0.0f;
-    m_unk5c[0] = 0;
-    m_unk5c[1] = 0;
-    m_unk5c[2] = 1;
-    m_unk5c[3] = 1;
+    m_bSpecular = 1;
+    m_fHue = 0.0f;
+    m_bField = 0;
+    m_bUnit = 0;
+    m_bAmbient = 1;
+    m_bDiffuse = 1;
 }
 
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Env_hueD0Ev);

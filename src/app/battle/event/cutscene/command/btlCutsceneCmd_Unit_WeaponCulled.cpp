@@ -6,17 +6,12 @@
 // 13/23 words differ
 btl::event::CutsceneCmd_Unit_WeaponCulled::CutsceneCmd_Unit_WeaponCulled()
 {
-    const char *vtbl = btlCutsceneCmdUnitCulledVtblRef;
-
-    m_List0Tail = 0;
-    m_List0Count = 0;
-    m_List1Head = 0;
-    m_List1Tail = 0;
-    vtbl += 16;
-    m_List0 = reinterpret_cast<s64>(vtbl);
-    m_List0Head = 0;
-    m_List1Count = 0;
-    m_List1 = reinterpret_cast<s64>(vtbl);
+    m_listWeaponBefore.m_pTail = nullptr;
+    m_listWeaponBefore.m_Count = 0;
+    m_listGunBefore.m_pHead = nullptr;
+    m_listGunBefore.m_pTail = nullptr;
+    m_listWeaponBefore.m_pHead = nullptr;
+    m_listGunBefore.m_Count = 0;
     m_type = 72;
 }
 #else

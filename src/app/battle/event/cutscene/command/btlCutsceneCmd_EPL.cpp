@@ -7,7 +7,6 @@
 btl::event::CutsceneCmd_EPL::CutsceneCmd_EPL()
 {
     m_type = 2;
-    m_pEffect = 0;
     m_bRender = 0;
     m_bAttachNode = 0;
     m_bEntryEffect = 0;
@@ -20,7 +19,6 @@ btl::event::CutsceneCmd_EPL::CutsceneCmd_EPL()
 btl::event::CutsceneCmd_EPL::CutsceneCmd_EPL()
 {
     m_type = 2;
-    m_pEffect = 0;
     m_bRender = 0;
     m_bAttachNode = 0;
     m_bEntryEffect = 0;
@@ -40,7 +38,7 @@ INCLUDE_ASM(_ZNK3btl5event15CutsceneCmd_EPL7IsReadyEv);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL3RunEPNS0_18CutsceneCmdPackageEf);
 void btl::event::CutsceneCmd_EPL::AfterRun(btl::event::CutsceneCmdPackage *pPackage)
 {
-    vf6(m_fLife);
+    Run(pPackage, m_fLife);
     if ((m_flg & 0x1000) == 0 && m_fLife != 0.0f)
     {
         Reset(pPackage);

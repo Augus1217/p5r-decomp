@@ -25,11 +25,11 @@ INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Path_object4ReadEPPvPNS0_18CutsceneDataHe
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Path_object4LoadEv);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Path_object3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Path_object5ResetEPNS0_18CutsceneCmdPackageE);
-void btl::event::CutsceneCmd_Path_object::RunStandstill(btl::event::CutsceneCmdPackage *a0, f32 a1)
+void btl::event::CutsceneCmd_Path_object::AfterCall(btl::event::CutsceneCmdPackage *a0)
 {
     if (m_StateFlags[1] != 0 && m_StateFlags[3] == 0)
     {
-        vf6(*(f32 *)m_ElapsedTime);
+        Run(a0, *(f32 *)m_ElapsedTime);
     }
     m_StateFlags[3] = 0;
 }

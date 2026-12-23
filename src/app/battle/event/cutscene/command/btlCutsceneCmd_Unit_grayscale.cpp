@@ -7,10 +7,9 @@
 btl::event::CutsceneCmd_Unit_grayscale::CutsceneCmd_Unit_grayscale()
 {
     m_type = 60;
-    m_pPrev = 0;
-    m_Num = 0;
-    m_spItem = (s64)(btlCutsceneUnitListVtblRef + 16);
-    m_pNext = 0;
+    m_listBasis.m_pTail = nullptr;
+    m_listBasis.m_Count = 0;
+    m_listBasis.m_pHead = nullptr;
 }
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Unit_grayscaleC1Ev);

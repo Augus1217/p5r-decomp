@@ -1,10 +1,5 @@
 #include "include_asm.h"
 #include "app/graphics/sprCross.h"
-#include "app/utility/utlTableInfo.h"
-#include "app/community/fclBilliards.h"
-#include "target/core/src/kernel/gfdMemory.h"
-#include "target/core/src/kernel/gfdTask.h"
-#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(sprCrossWordTaskUpdate);
 INCLUDE_ASM(sprMainTaskDestroy);

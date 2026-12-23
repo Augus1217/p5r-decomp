@@ -74,19 +74,19 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event19CutsceneCmd_BCDPlayEEaSERKS4_);
 // 25/28 words differ
 bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
 {
-    btl::event::CutsceneCmd_Base *pTarget = m_pGrayscaleTarget;
+    btl::event::CutsceneCmd_BCDPlay *pTarget = m_spRun.m_p;
     if (!pTarget)
     {
         return true;
     }
     pTarget->m_pPackage = m_pPackage;
-    if (!m_bActive)
+    if (!m_bLoadCall)
     {
-        m_pGrayscaleTarget->OnLoad();
-        m_bActive = 1;
+        m_spRun.m_p->OnLoad();
+        m_bLoadCall = 1;
         return false;
     }
-    return m_pGrayscaleTarget->IsReady();
+    return m_spRun.m_p->IsReady();
 }
 
 #else
@@ -95,17 +95,17 @@ bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
 bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
 {
     bool bReady = true;
-    if (m_pGrayscaleTarget != nullptr)
+    if (m_spRun.m_p != nullptr)
     {
-        m_pGrayscaleTarget->m_pPackage = m_pPackage;
-        if (m_bActive != 0)
+        m_spRun.m_p->m_pPackage = m_pPackage;
+        if (m_bLoadCall != 0)
         {
-            bReady = m_pGrayscaleTarget->IsReady();
+            bReady = m_spRun.m_p->IsReady();
         }
         else
         {
-            m_pGrayscaleTarget->OnLoad();
-            m_bActive = 1;
+            m_spRun.m_p->OnLoad();
+            m_bLoadCall = 1;
             bReady = false;
         }
     }

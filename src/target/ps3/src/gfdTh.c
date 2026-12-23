@@ -1,6 +1,5 @@
 #include "include_asm.h"
 #include "target/ps3/src/gfdTh.h"
-#include "target/core/src/graphics/effect/epl/gfdEPLPolygonBoard.h"
 
 INCLUDE_ASM(gfdThJobEPLBehaviorUpdateSetup);
 INCLUDE_ASM(gfdThJobEPLBehaviorUpdate);

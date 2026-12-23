@@ -1,29 +1,30 @@
 #include "include_asm.h"
 #include "app/battle/btlEventCutsceneCmd_BCDPlay_randomExt.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_BCDPlay_random.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_BCDPlay.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 
 void btl::event::CutsceneCmd_BCDPlay_random::AfterRun(btl::event::CutsceneCmdPackage *a0)
 {
-    btl::event::CutsceneCmd_Base *target = m_pGrayscaleTarget;
+    btl::event::CutsceneCmd_BCDPlay *target = m_spRun.m_p;
     if (!target)
         return;
     target->AfterRun(a0);
-    m_pGrayscaleTarget->m_flg |= 2;
-    m_Elapsed = m_fLife;
+    m_spRun.m_p->m_flg |= 2;
+    m_fElapsedTime = m_fLife;
 }
 
 void btl::event::CutsceneCmd_BCDPlay_random::Reset(btl::event::CutsceneCmdPackage *a0)
 {
-    btl::event::CutsceneCmd_Base *target = m_pGrayscaleTarget;
+    btl::event::CutsceneCmd_BCDPlay *target = m_spRun.m_p;
     if (target)
     {
         target->Reset(a0);
-        m_pGrayscaleTarget->m_flg &= ~4;
+        m_spRun.m_p->m_flg &= ~4;
     }
 }
 
-INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_random13RunStandstillEPNS0_18CutsceneCmdPackageE);
+INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_random9AfterCallEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmd_BCDPlayEEEED0Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_random10AllocEntryElll);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmd_BCDPlayEEEED1Ev);

@@ -6,11 +6,11 @@
 btl::event::CutsceneCmd_Fld_anim::CutsceneCmd_Fld_anim()
 {
     m_type = 63;
-    m_ResrcId = 0;
-    m_AnimIndex = 0;
-    m_NextId = 0;
-    m_fBlendTime = 0.0f;
-    m_fNextTime = 0.0f;
+    m_objectID = 0;
+    m_animID = 0;
+    m_animIDNext = 0;
+    m_blendTime = 0.0f;
+    m_blendTimeNext = 0.0f;
 }
 
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Fld_animD1Ev);
@@ -20,13 +20,13 @@ void btl::event::CutsceneCmd_Fld_anim::Run(btl::event::CutsceneCmdPackage *a0)
 {
     if ((m_flg & 4) == 0)
     {
-        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_ResrcId, -1, -1);
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
         if (pUnit)
         {
-            appResrcAnimationSet(pUnit, 0, m_AnimIndex, 0, m_fBlendTime, 1.0f);
-            if (m_NextId >= 0)
+            appResrcAnimationSet(pUnit, 0, m_animID, 0, m_blendTime, 1.0f);
+            if (m_animIDNext >= 0)
             {
-                appResrcAnimationSetNext(pUnit, 0, m_NextId, m_fNextTime, 1.0f, 1);
+                appResrcAnimationSetNext(pUnit, 0, m_animIDNext, m_blendTimeNext, 1.0f, 1);
             }
         }
     }
@@ -36,7 +36,7 @@ void btl::event::CutsceneCmd_Fld_anim::Reset(btl::event::CutsceneCmdPackage *a0)
 {
     if ((m_flg & 4) != 0)
     {
-        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_ResrcId, -1, -1);
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
         if (pUnit)
         {
             appResrcAnimationSet(pUnit, 0, 0, 1, 0.0f, 1.0f);

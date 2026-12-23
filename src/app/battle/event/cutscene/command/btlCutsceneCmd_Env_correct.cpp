@@ -9,13 +9,15 @@
 btl::event::CutsceneCmd_Env_correct::CutsceneCmd_Env_correct()
 {
     m_type = 38;
-    gfdDevMemSetZero(&m_ColorParams, 0x30);
-    m_ColorParams = 0;
-    m_Enable = 1;
-    m_IsEnabled = 0;
-    m_Scale = 0x3F8000003F800000LL;
-    m_Duration = 0.0f;
-    m_StartTime = 0.0f;
+    gfdDevMemSetZero(&m_correct, 0x30);
+    m_correct.rect.x = 0.0f;
+    m_correct.rect.y = 0.0f;
+    m_bDefaultEnable = 1;
+    m_bDefaultEnableBefore = 0;
+    m_correct.rect.w = 1.0f;
+    m_correct.rect.h = 1.0f;
+    m_fFadeInTime = 0.0f;
+    m_fFadeOutTime = 0.0f;
 }
 #else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_correctC1Ev);
@@ -30,11 +32,11 @@ void btl::event::CutsceneCmd_Env_correct::Run(btl::event::CutsceneCmdPackage *a0
 {
     if ((m_flg & 4) == 0)
     {
-        m_IsEnabled = gfdDeviceColorCorrectionGetEnable() & 1;
+        m_bDefaultEnableBefore = gfdDeviceColorCorrectionGetEnable() & 1;
     }
-    gfdDeviceColorCorrectionEnable((u8)m_Enable);
-    f32 duration = m_Duration;
-    f32 fadeOut = m_StartTime;
+    gfdDeviceColorCorrectionEnable((u8)m_bDefaultEnable);
+    f32 duration = m_fFadeInTime;
+    f32 fadeOut = m_fFadeOutTime;
     bool clamp = duration < a1 || duration <= 0.0f;
     f32 rate = a1 / duration;
     if (clamp)
@@ -49,8 +51,8 @@ void btl::event::CutsceneCmd_Env_correct::Run(btl::event::CutsceneCmdPackage *a0
             rate = 1.0f - (a1 - fadeStart) / fadeOut;
         }
     }
-    m_Gamma = rate;
-    gfdPostEffectEntryColorCorrect((gfdPostEffectColorCorrectParams *)&m_ColorParams);
+    m_correct.alpha = rate;
+    gfdPostEffectEntryColorCorrect(&m_correct);
 }
 #else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_correct3RunEPNS0_18CutsceneCmdPackageEf);
@@ -60,6 +62,6 @@ void btl::event::CutsceneCmd_Env_correct::Reset(btl::event::CutsceneCmdPackage *
 {
     if ((m_flg & 4) != 0)
     {
-        gfdDeviceColorCorrectionEnable((u8)m_IsEnabled);
+        gfdDeviceColorCorrectionEnable((u8)m_bDefaultEnableBefore);
     }
 }

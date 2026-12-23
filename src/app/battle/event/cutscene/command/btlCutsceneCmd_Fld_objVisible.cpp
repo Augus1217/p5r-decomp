@@ -7,9 +7,9 @@
 btl::event::CutsceneCmd_Fld_objVisible::CutsceneCmd_Fld_objVisible()
 {
     m_type = 64;
-    m_Index = 0;
-    m_IsVisible = 1;
-    m_IsMeshVisible = 1;
+    m_objectID = 0;
+    m_visible = 1;
+    m_visibleBefore = 1;
 }
 
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisibleD1Ev);
@@ -21,18 +21,18 @@ void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage 
 {
     if ((m_flg & 4) == 0)
     {
-        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_Index, -1, -1);
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
         if (pUnit)
         {
             gfdMesh *pMesh = appResrcGetMesh(pUnit);
             if (pMesh)
             {
-                m_IsMeshVisible = gfdMeshIsVisible(pMesh) & 1;
+                m_visibleBefore = gfdMeshIsVisible(pMesh) & 1;
             }
-            appResrcSetVisible(pUnit, m_IsVisible);
+            appResrcSetVisible(pUnit, m_visible);
             if (pMesh)
             {
-                gfdMeshSetCulled(pMesh, m_IsVisible == 0);
+                gfdMeshSetCulled(pMesh, m_visible == 0);
             }
         }
     }
@@ -48,14 +48,14 @@ void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackag
 {
     if ((m_flg & 4) != 0)
     {
-        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_Index, -1, -1);
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
         if (pUnit)
         {
-            appResrcSetVisible(pUnit, m_IsMeshVisible);
+            appResrcSetVisible(pUnit, m_visibleBefore);
             gfdMesh *pMesh = appResrcGetMesh(pUnit);
             if (pMesh)
             {
-                gfdMeshSetCulled(pMesh, m_IsMeshVisible == 0);
+                gfdMeshSetCulled(pMesh, m_visibleBefore == 0);
             }
         }
     }

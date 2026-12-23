@@ -49,10 +49,10 @@ INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Env_monotone4ReadERPvPKNS0_18CutsceneData
 void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *a0, f32 a3)
 {
     if ((m_flg & 4) == 0) {
-        m_FadeTimes.f[1] = m_fFadeOutTime;
+        m_fBaseAlpha = m_monotone.alpha;
     }
-    f32 fadeIn = m_fBaseAlpha;
-    f32 fadeOut = m_FadeTimes.f[0];
+    f32 fadeIn = m_fFadeInTime;
+    f32 fadeOut = m_fFadeOutTime;
     f32 t = a3 / fadeIn;
     if (!(fadeIn >= a3 && fadeIn > 0.0f)) {
         t = 1.0f;
@@ -67,7 +67,7 @@ void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *a
     if (t < 0.0f) {
         r = 0.0f;
     }
-    m_fFadeOutTime = m_FadeTimes.f[1] * r;
+    m_monotone.alpha = m_fBaseAlpha * r;
     gfdPostEffectEntryMonotone(&m_monotone);
 }
 #else
@@ -84,12 +84,12 @@ INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Env_distortBlurD0Ev);
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Env_monotoneD0Ev);
 #ifdef NON_MATCHING
 // 2/4 words differ
-void btl::event::CutsceneCmd_Env_monotone::RunStandstill(btl::event::CutsceneCmdPackage *a0, f32 a1)
+void btl::event::CutsceneCmd_Env_monotone::AfterCall(btl::event::CutsceneCmdPackage *a0)
 {
-    vf6(m_fLife);
+    Run(a0, m_fLife);
 }
 #else
-INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Env_monotone13RunStandstillEPNS0_18CutsceneCmdPackageEf);
+INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Env_monotone9AfterCallEPNS0_18CutsceneCmdPackageE);
 #endif
 
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Env_fillD0Ev);

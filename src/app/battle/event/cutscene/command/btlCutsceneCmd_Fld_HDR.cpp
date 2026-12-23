@@ -4,7 +4,7 @@
 btl::event::CutsceneCmd_Fld_HDR::CutsceneCmd_Fld_HDR()
 {
     m_type = 15;
-    m_fScale = 1.0f;
+    m_fPower = 1.0f;
 }
 
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Fld_HDRD0Ev);

@@ -15,7 +15,7 @@ INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Fld_objColor4ReadERPvPKNS0_18CutsceneData
 void btl::event::CutsceneCmd_Fld_objColor::Run(btl::event::CutsceneCmdPackage *a0, f32 a1)
 {
     gfdRGBAFloat color = {};
-    if ((m_Flags & 4) == 0)
+    if ((m_flg & 4) == 0)
     {
         m_EndColorR = -1;
         m_EndColorG = -1;
@@ -23,9 +23,9 @@ void btl::event::CutsceneCmd_Fld_objColor::Run(btl::event::CutsceneCmdPackage *a
         m_EndColorA = -1;
     }
     f32 t = 1.0f;
-    if (m_fTime != 0.0f)
+    if (m_fLife != 0.0f)
     {
-        t = a1 / m_fTime;
+        t = a1 / m_fLife;
     }
     f32 r = t < 1.0f ? t : 1.0f;
     if (t < 0.0f)
