@@ -1,5 +1,9 @@
 #include "include_asm.h"
 #include "app/data/datUnitFlutter.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/field/fldMission_2.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(datUnitMissionAcceUpdate);
 INCLUDE_ASM(fldSlotLayoutApply);

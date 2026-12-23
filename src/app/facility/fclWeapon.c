@@ -1,11 +1,36 @@
 #include "include_asm.h"
 #include "app/facility/fclWeapon.h"
+#include "app/data/datItem.h"
+#include "app/data/datGlobal.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fclWeaponStartEx);
 INCLUDE_ASM(fclWeaponAnimStart);
 INCLUDE_ASM(fclWeaponCameraUpdate);
 INCLUDE_ASM(fclWeaponCursor);
+#ifdef NON_MATCHING
+// 23/28 words differ
+s64 fclWeaponCheckItemAvailable(void)
+{
+    s32 count = (s32)datItemCallTypeFunc(5);
+    if (count < 1) {
+        return 0;
+    }
+    s32 i = 0;
+    do {
+        if ((u8)datGetItemTableValue((u32)datItemMakeID(5, i))) {
+            return 1;
+        }
+        i++;
+    } while (count != i);
+    return 0;
+}
+#else
 INCLUDE_ASM(fclWeaponCheckItemAvailable);
+#endif
+
 INCLUDE_ASM(fclWeaponLoadStart);
 INCLUDE_ASM(fclWeaponLoadSync);
 INCLUDE_ASM(fclWeaponMain);
@@ -28,7 +53,16 @@ INCLUDE_ASM(fclWeaponAnimSetStart);
 INCLUDE_ASM(fclWeaponTrailInit);
 INCLUDE_ASM(fclWeaponNetRippleUpdate);
 INCLUDE_ASM(fclWeaponNetRippleNode);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 fclWeaponCheckOddFlag(s64 a1, s64 a2)
+{
+    return (u32)a2 & 1;
+}
+#else
 INCLUDE_ASM(fclWeaponCheckOddFlag);
+#endif
+
 INCLUDE_ASM(fclWeaponNetRippleNeighbors);
 INCLUDE_ASM(fclWeaponNetRippleDelayed);
 INCLUDE_ASM(fclWeaponAnimWorkInit);

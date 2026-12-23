@@ -1,16 +1,69 @@
 #include "include_asm.h"
 #include "app/battle/gui/btlGuiCharaGauge.h"
 
+#ifdef NON_MATCHING
+// 11/12 words differ
+void btl::CharaGaugeManager::SetTurnChara(gfw::SmartPointer<btl::Action> a0)
+{
+    btlGuiCharaGaugeUnitList *pNode = reinterpret_cast<btlGuiCharaGaugeUnitList *>(m_pUnitList);
+    while (pNode != nullptr) {
+        btlGuiCharaGaugeUnitList *pNext = pNode->pNext;
+        btl::CharaGauge *pGauge = reinterpret_cast<btl::CharaGauge *>(pNode->pHead);
+        pGauge->m_Turn = pGauge->m_spAction.q[3] == (s64)a0.m_p;
+        pNode = pNext;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl17CharaGaugeManager12SetTurnCharaEN3gfw12SmartPointerINS_6ActionEEE);
-INCLUDE_ASM(btlGuiCharaGaugeSetPosUpChara);
-INCLUDE_ASM(btlGuiCharaGaugeSetPosDownChara);
+#endif
+
+void btlGuiCharaGaugeSetPosUpChara(btlGuiCharaGaugeUnitList *a0)
+{
+    btlGuiCharaGaugeUnitList *pNode = reinterpret_cast<btlGuiCharaGaugeUnitList *>(a0->pHead);
+    while (pNode != nullptr) {
+        btlGuiCharaGaugeUnitList *pNext = pNode->pNext;
+        reinterpret_cast<btl::CharaGauge *>(pNode->pHead)->m_heightOffset = 60;
+        pNode = pNext;
+    }
+}
+
+void btlGuiCharaGaugeSetPosDownChara(btlGuiCharaGaugeUnitList *a0)
+{
+    btlGuiCharaGaugeUnitList *pNode = reinterpret_cast<btlGuiCharaGaugeUnitList *>(a0->pHead);
+    while (pNode != nullptr) {
+        btlGuiCharaGaugeUnitList *pNext = pNode->pNext;
+        reinterpret_cast<btl::CharaGauge *>(pNode->pHead)->m_heightOffset = 90;
+        pNode = pNext;
+    }
+}
+
 INCLUDE_ASM(_ZN3btl10CharaGaugeC1EPN3gfw12SmartPointerEm);
 INCLUDE_ASM(_ZN3btl10CharaGauge10InitializeEv);
 INCLUDE_ASM(_ZN3btl10CharaGaugeD1Ev);
 INCLUDE_ASM(_ZN3btl10CharaGaugeD0Ev);
+#ifdef NON_MATCHING
+// 3/4 words differ
+s64 btl::CharaGauge::SetDefault()
+{
+    m_Dimension = 1;
+    m_Attribute = 8;
+    return (s64)this;
+}
+#else
 INCLUDE_ASM(_ZN3btl10CharaGauge10SetDefaultEv);
-INCLUDE_ASM(_ZN3btl10CharaGauge13SetGaugeScaleEf);
-INCLUDE_ASM(_ZN3btl10CharaGauge8SetScaleEf);
+#endif
+
+void btl::CharaGauge::SetGaugeScale(f32 val)
+{
+    m_Ratio = val;
+}
+
+s64 btl::CharaGauge::SetScale(f32 a0)
+{
+    m_Scale = a0;
+    return (s64)this;
+}
+
 INCLUDE_ASM(btlGuiCharaGaugeIsAffinityWeak);
 INCLUDE_ASM(btlGuiCharaGaugeIsAffinityTechnical);
 INCLUDE_ASM(_ZN3btl10CharaGauge6UpdateEPNS_7PackageEf);

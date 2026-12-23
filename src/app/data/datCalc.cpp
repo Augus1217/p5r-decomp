@@ -1,31 +1,135 @@
 #include "include_asm.h"
 #include "app/data/datCalc.h"
+#include "app/data/datUnit.h"
+#include "app/data/datTable.h"
 
+#ifdef NON_MATCHING
+// 20/22 words differ
+u32 datConvertTableAffinity(u16 value)
+{
+    bool isZero = (u8)value == 0;
+    u32 result = (5 * (u8)value) & 0xFFFFFF | ((value >> 8) << 24);
+    if (isZero) {
+        u32 full = result | 100;
+        u32 half = result | 50;
+        if (!(value & 0x1000)) {
+            half = full;
+        }
+        if (!(value & 0x700)) {
+            full = half;
+        }
+        if (value & 0x800) {
+            result |= 125;
+        } else {
+            return full;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(datConvertTableAffinity);
-INCLUDE_ASM(datGetAttrBit);
+#endif
+
+u32 datGetAttrBit(s16 attr)
+{
+    return 1 << (attr + 1);
+}
+
 INCLUDE_ASM(datGetBadStatusAttr);
 INCLUDE_ASM(datGetSkillAttr);
 INCLUDE_ASM(datCalcBadStatusCheck);
 INCLUDE_ASM(_ZN15CriMvEasyPlayer17IsNextFrameOnTimeER8CriError);
 INCLUDE_ASM(datGetSkillCost);
+#ifdef NON_MATCHING
+// 22/30 words differ
+s64 datCalcStockSkillCost(datUnit *a0, u64 a1, u64 a2)
+{
+    u32 id = datGetID(a0);
+    s32 equipId = datPersonaGetEquipID(id);
+    datPersonaStockEquipFromID(id, (u16)a1);
+    s64 cost = datGetSkillCost(a0, 0, (u32)a2);
+    datPersonaStockEquipFromIndex(id, equipId);
+    return cost;
+}
+#else
 INCLUDE_ASM(datCalcStockSkillCost);
-INCLUDE_ASM(datGetSkillCostType);
+#endif
+
+u16 datGetSkillCostType(datUnit *pUnit, u32 id)
+{
+    return datNormalSkillGetTable(id)->costType;
+}
+
 INCLUDE_ASM(datCheckSkillCost);
+#ifdef NON_MATCHING
+// 21/29 words differ
+s32 datCalcSkillCostCheck(datUnit *a0, u64 a1, u64 a2)
+{
+    u32 id = datGetID(a0);
+    s32 equipId = datPersonaGetEquipID(id);
+    datPersonaStockEquipFromID(id, (u16)a1);
+    u32 ok = datCheckSkillCost(a0, (u32)a2);
+    datPersonaStockEquipFromIndex(id, equipId);
+    return ok;
+}
+#else
 INCLUDE_ASM(datCalcSkillCostCheck);
+#endif
+
 INCLUDE_ASM(datCalcHit);
+#ifdef NON_MATCHING
+// 10/14 words differ
+s32 datCalcAffinity(s64 a1, s64 a2)
+{
+    s16 attr = (s16)a2;
+    if (attr == -1) {
+        return 0;
+    }
+    u32 bit = 1 << (attr + 1);
+    if (bit & 0xE00000) {
+        return 100;
+    }
+    return datGetAffinity((datUnit *)a1, attr);
+}
+#else
 INCLUDE_ASM(datCalcAffinity);
+#endif
+
 INCLUDE_ASM(datCalcDamage);
 INCLUDE_ASM(datCalcDown);
 INCLUDE_ASM(datCalcFixedZero);
 INCLUDE_ASM(datCalcSkill);
 INCLUDE_ASM(datCalcSkillScale);
-INCLUDE_ASM(datCalcSkillBadDamageDefault);
+s64 datCalcSkillBadDamageDefault(s64 a1, datUnit *a2, datUnit *a3, s64 a4, s64 a5, s64 a6)
+{
+    return datCalcSkillBadDamage(a1, a2, a3, a4, a5, a6, 0);
+}
+
 INCLUDE_ASM(datCalcSkillBadDamage);
 INCLUDE_ASM(datCalcSkillBad);
 INCLUDE_ASM(datCalcSkillBadRecovery);
 INCLUDE_ASM(datCalcSkillMoney);
+#ifdef NON_MATCHING
+// 11/15 words differ
+char datCalcDead(datUnit *pUnit, s32 hpAdd)
+{
+    s32 hp = pUnit->status.hp;
+    if (datCheckBadStatus(pUnit, 0x80000) & 1) {
+        return 1;
+    }
+    return hp + hpAdd < 1;
+}
+#else
 INCLUDE_ASM(datCalcDead);
-INCLUDE_ASM(datCalcDying);
+#endif
+
+char datCalcDying(datUnit *pUnit)
+{
+    s32 hp = datGetHP(pUnit);
+    s32 maxHp = datGetMaxHP(pUnit);
+    return 100 * (u32)(u16)hp / (u16)maxHp < 26;
+}
+
 INCLUDE_ASM(datCalcEndure);
 INCLUDE_ASM(datCalcSkillSeries);
 INCLUDE_ASM(datCalcFixedRatio);

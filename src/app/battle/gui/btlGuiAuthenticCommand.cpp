@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/gui/btlGuiAuthenticCommand.h"
+#include "app/battle/battle.h"
+#include "app/battle/btlStruct.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommandC1EPNS_7PackageEPN3gfw12SmartPointerE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommandD1Ev);
@@ -163,7 +166,11 @@ void btlAuthenticCommandTakeOverOnDestroy(btlAuthenticCommandTakeOver_t *)
 {
 }
 
-INCLUDE_ASM(btlAuthenticCommandTakeOverSetPackageFlag);
+s64 btlAuthenticCommandTakeOverSetPackageFlag(btlAuthenticCommandTakeOver_t *pTakeOver, btl::Package *pPackage)
+{
+    return pPackage->SetMissionListVisible(true);
+}
+
 INCLUDE_ASM(btlAuthenticCommandTakeOverInitState);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand18InitState_TakeOverEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand18MainState_TakeOverEPNS_7PackageEf);
@@ -191,19 +198,76 @@ INCLUDE_ASM(_ZN3btl16AuthenticCommand17UpdateSkillSelectEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand12InitTopPanelEPNS_7PackageE);
 INCLUDE_ASM(btlGuiAuthenticCommandInitTacticsMesh);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand14RenderTopPanelEPNS_7PackageE);
-INCLUDE_ASM(btlAuthenticCommandReleaseMesManager);
+gfdTask *btlAuthenticCommandReleaseMesManager(btlAuthenticCommand *pCommand)
+{
+    gfdTask *result = btlFindTask((u64)pCommand);
+    gfdTask_tag_50_t *pWork = result->pWork;
+
+    if (pWork != nullptr) {
+        result = ((gfdTask *(*)(gfdTask_tag_50_t *))pWork->pVtbl->pGet)(pWork);
+        if (result != nullptr) {
+            while (result != s_btlGuiAuthenticCommandListHead) {
+                result = *(gfdTask **)result;
+                if (result == nullptr) {
+                    return result;
+                }
+            }
+            return (gfdTask *)itfMesManagerGuiRelease((btlInputCtrl *)pWork);
+        }
+    }
+    return result;
+}
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand16InitState_ChangeEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand16MainState_ChangeEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand20MainState_HeroChangeEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand18UpdateCommandInputEPNS_7PackageE);
-INCLUDE_ASM(btlAuthenticCommandDestroyMesManager);
+gfdTask *btlAuthenticCommandDestroyMesManager(btlAuthenticCommand *pCommand)
+{
+    gfdTask *result = btlFindTask((u64)pCommand);
+    gfdTask_tag_50_t *pWork = result->pWork;
+
+    if (pWork != nullptr) {
+        result = ((gfdTask *(*)(gfdTask_tag_50_t *))pWork->pVtbl->pGet)(pWork);
+        if (result != nullptr) {
+            while (result != s_btlGuiAuthenticCommandListHead) {
+                result = *(gfdTask **)result;
+                if (result == nullptr) {
+                    return result;
+                }
+            }
+            return (gfdTask *)itfMesManagerGuiRelease((btlInputCtrl *)pWork);
+        }
+    }
+    return result;
+}
+
 INCLUDE_ASM(btlGuiAuthenticCommandInitResetMesh);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand15UpdateHoldInputEP35btlGuiAuthenticCommandUpdateArg_tagf);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand25RenderState_ConfirmChangeEPNS_7PackageE);
 INCLUDE_ASM(btlGuiAuthenticCommandShowNodes);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand20InitState_HeroChangeEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand17RenderCommandListEPNS_7PackageE);
-INCLUDE_ASM(btlGuiAuthenticCommandCheckMesTask);
+gfdTask *btlGuiAuthenticCommandCheckMesTask(s64 a1)
+{
+    gfdTask *result = btlFindTask(a1);
+    gfdTask_tag_50_t *pWork = result->pWork;
+
+    if (pWork != nullptr) {
+        result = ((gfdTask *(*)(gfdTask_tag_50_t *))pWork->pVtbl->pGet)(pWork);
+        if (result != nullptr) {
+            while (result != s_btlGuiAuthenticCommandListHead) {
+                result = *(gfdTask **)result;
+                if (result == nullptr) {
+                    return result;
+                }
+            }
+            return (gfdTask *)itfMesManagerGuiRelease((btlInputCtrl *)pWork);
+        }
+    }
+    return result;
+}
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand14InitState_LoadEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand14MainState_LoadEPNS_7PackageEf);
 
@@ -224,7 +288,11 @@ void btlNoopFuncC(s64)
 {
 }
 
-INCLUDE_ASM(btlSetPackageFlagOn);
+s64 btlSetPackageFlagOn(s64 a1, s64 a2)
+{
+    return ((btl::Package *)a2)->SetMissionListVisible(true);
+}
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand17InitState_TacticsEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand22MainStatePersonaStatusEPNS_7PackageEf);
 INCLUDE_ASM(btlAuthenticCommandRenderTactics);

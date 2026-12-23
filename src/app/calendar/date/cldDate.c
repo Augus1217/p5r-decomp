@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/calendar/date/cldDate.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(cldDateDrawStart);
 INCLUDE_ASM(cldDateUpdateTask);
@@ -10,11 +11,35 @@ INCLUDE_ASM(cldDateDrawIcon);
 INCLUDE_ASM(cldDateDrawCursor);
 INCLUDE_ASM(cldDateUpdateAnim);
 INCLUDE_ASM(cldDateSetShow);
-INCLUDE_ASM(cldDateIsDispOn);
+s32 cldDateIsDispOn(gfdTask *a0)
+{
+    cldDateAnimWork *work = (cldDateAnimWork *)pDateDrawTask->workData;
+
+    return work->flags & 1;
+}
+
+#ifdef NON_MATCHING
+// 1/6 words differ
+char cldDateGetDrawDispIm(void)
+{
+    cldDateAnimWork *work = (cldDateAnimWork *)pDateDrawTask->workData;
+    s32 flags = work->flags;
+
+    return flags & 1;
+}
+#else
 INCLUDE_ASM(cldDateGetDrawDispIm);
+#endif
+
 INCLUDE_ASM(cldDateDrawSetDayTime);
 INCLUDE_ASM(cldDateSetVisible);
-INCLUDE_ASM(cldDateIsChanged);
+s32 cldDateIsChanged(void)
+{
+    cldDateAnimWork *work = (cldDateAnimWork *)pDateDrawTask->workData;
+
+    return (work->flags & 6) != 0;
+}
+
 INCLUDE_ASM(cldDateIsTypeChanging);
 INCLUDE_ASM(cldSetDateDrawShow);
 INCLUDE_ASM(cldDateIsDispAllowed);
@@ -22,7 +47,18 @@ INCLUDE_ASM(cldDateSnapshotState);
 INCLUDE_ASM(cldDateRefreshState);
 INCLUDE_ASM(cldDateDrawNumbers);
 INCLUDE_ASM(cldDateStartRoll);
+#ifdef NON_MATCHING
+// 3/7 words differ
+s32 cldDateIsOverrideOff(void)
+{
+    cldDateAnimWork *work = (cldDateAnimWork *)pDateDrawTask->workData;
+
+    return !(work->flags & 0x20);
+}
+#else
 INCLUDE_ASM(cldDateIsOverrideOff);
+#endif
+
 INCLUDE_ASM(cldDateStartTimeChange);
 INCLUDE_ASM(cldDateTaskCanRun);
 INCLUDE_ASM(cldDateIsTimeChangeActive);

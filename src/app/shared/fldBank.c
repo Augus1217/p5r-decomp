@@ -1,5 +1,12 @@
 #include "include_asm.h"
 #include "app/shared/fldBank.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
+#include "app/system/font/frFont.h"
+#include "app/system/font/itfMesManager.h"
+#include "app/camp/cmpDrawMoney.h"
+#include "app/camp/cmpDraw.h"
+#include "app/camp/cmpDrawEffect.h"
 
 INCLUDE_ASM(shdParticleStep);
 INCLUDE_ASM(shdParticleBlendUpdate);
@@ -12,10 +19,37 @@ INCLUDE_ASM(fldBankLabelDraw);
 INCLUDE_ASM(fclBankManagerDrawLabel);
 INCLUDE_ASM(fldBankMessageDraw);
 INCLUDE_ASM(gameSelectGenericUpdate);
-INCLUDE_ASM(fldTaskFreeWorkAndBuffer);
+s64 fldTaskFreeWorkAndBuffer(gfdTask *a0)
+{
+    gfdTask_tag_48_t *pWork = a0->workData;
+
+    if (pWork->pMesh != NULL)
+    {
+        gfdMemFree(pWork->pMesh);
+        pWork->pMesh = NULL;
+    }
+    gfdMemFree(pWork);
+}
+
 INCLUDE_ASM(cmpItemSelectProc);
-INCLUDE_ASM(fldTaskFreeWorkAndKillChild);
+s64 fldTaskFreeWorkAndKillChild(gfdTask *a0)
+{
+    gfdTask_tag_48_t *pWork = a0->workData;
+
+    if (pWork->pModel != NULL)
+    {
+        j_gfdTaskKill_0(pWork->pModel);
+        pWork->pModel = NULL;
+    }
+    gfdMemFree(pWork);
+}
+
 INCLUDE_ASM(fldBankItemDrawRotated);
-INCLUDE_ASM(fldScreenDrawDimFill);
+s64 fldScreenDrawDimFill(s64 a1)
+{
+    j_cmpDrawResetStateCurrentPrio(a1);
+    cmpDrawFillRect(0, 0, 0, 102, false, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 0.0f, 0.0f, 0.0f);
+}
+
 INCLUDE_ASM(cmpButtonPromptDraw);
 INCLUDE_ASM(shdTimerClear);

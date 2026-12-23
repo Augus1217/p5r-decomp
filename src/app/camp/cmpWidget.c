@@ -1,5 +1,13 @@
 #include "include_asm.h"
 #include "app/camp/cmpWidget.h"
+#include "app/camp/cmpMisc.h"
+#include "app/camp/cmpDrawRate.h"
+#include "app/camp/cmpRootMouse.h"
+#include "app/camp/cmpMiscMenu.h"
+#include "app/utility/utlTableInfo.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/camp/cmpMain.h"
+#include "app/camp/cmpDrawMoney.h"
 
 INCLUDE_ASM(cmpWidgetDrawCursorGlow);
 INCLUDE_ASM(cmpWidgetDrawListRow);

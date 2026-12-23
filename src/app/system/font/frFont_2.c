@@ -1,5 +1,11 @@
 #include "include_asm.h"
 #include "app/system/font/frFont_2.h"
+#include "app/device/pakFile.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
+#include "app/system/font/itfMesManager.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(frFontRaster_Create);
 INCLUDE_ASM(frFontRaster_Release);
@@ -14,6 +20,31 @@ INCLUDE_ASM(frFontRasterLoad);
 INCLUDE_ASM(frFontRasterFind);
 INCLUDE_ASM(frFontFindByName);
 INCLUDE_ASM(itfMsgFindSpeakerAltId);
+#ifdef NON_MATCHING
+// 15/31 words differ
+s64 itfSpeakerVoiceReadStart(gfdTask *a1)
+{
+    itfBankManagerLineHead *head = (itfBankManagerLineHead *)gfdMemAllocCore(16);
+
+    if (head) {
+        gfdDevMemSetZero(head, 16);
+        head->groupId = 0;
+        return (s64)gfdTaskStartCore(a1, "TAG_VOICE_READ", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))itfSpeakerLoadProc, NULL, (void(*)(gfdTask *))itfSpeakerLoadDestroy, head, NULL);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(itfSpeakerVoiceReadStart);
+#endif
+
 INCLUDE_ASM(itfSpeakerLoadProc);
-INCLUDE_ASM(itfSpeakerLoadDestroy);
+s64 itfSpeakerLoadDestroy(gfdTask *a0)
+{
+    PAK_FILE **workData = (PAK_FILE **)a0->workData;
+
+    if (*workData) {
+        freePakFile(*workData);
+        *workData = NULL;
+    }
+    gfdMemFree(workData);
+}

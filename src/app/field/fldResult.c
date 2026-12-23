@@ -1,9 +1,30 @@
 #include "include_asm.h"
 #include "app/field/fldResult.h"
+#include "app/graphics/sprite/sprMain.h"
 
-INCLUDE_ASM(fldResultInit);
+s64 fldResultInit(fldResultWork *a0, f32 a1)
+{
+    a0->flags |= 2;
+    a0->index = 0;
+    a0->delay = a1;
+    a0->counter = 0;
+    a0->state = 4;
+    return (s64)a0;
+}
+
 INCLUDE_ASM(fldResultIsDone);
 INCLUDE_ASM(fldResultUpdate);
 INCLUDE_ASM(fldResultDraw_0);
-INCLUDE_ASM(fldWipeFlightSprDestroy);
-INCLUDE_ASM(fldResultIsShown);
+void fldWipeFlightSprDestroy(sprWork_s **ppSpr)
+{
+    if (*ppSpr)
+    {
+        sprDestroyHandle__(*ppSpr);
+        *ppSpr = NULL;
+    }
+}
+
+bool fldResultIsShown(fldResultHeader * a0)
+{
+    return a0->state > 2;
+}

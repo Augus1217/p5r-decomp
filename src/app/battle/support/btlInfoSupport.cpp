@@ -1,11 +1,16 @@
 #include "include_asm.h"
 #include "app/battle/support/btlInfoSupport.h"
+#include "app/battle/btlInfoSupport.h"
 
 INCLUDE_ASM(_ZN3btl11InfoSupport14RequestMessageEjjjfct);
 INCLUDE_ASM(_ZN3btl11InfoSupport6CancelENS0_4TypeEt);
 INCLUDE_ASM(btlInfoSupportAddRequest);
 INCLUDE_ASM(_ZN3btl11InfoSupport11StopMessageEv);
-INCLUDE_ASM(_ZNK3btl11InfoSupport11IsEmptyTaskEv);
+char btl::InfoSupport::IsEmptyTask() const
+{
+    return m_RequestTaskQueue.m_Count == 0;
+}
+
 INCLUDE_ASM(btlInfoSupportSetTurnRequest);
 INCLUDE_ASM(_ZNK3btl11InfoSupport19GetCurrentMessageNoEv);
 INCLUDE_ASM(btlInfoSupportGetRequestId);

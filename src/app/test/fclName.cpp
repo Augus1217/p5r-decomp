@@ -8,8 +8,23 @@ INCLUDE_ASM(fclNameEntryReleaseResources);
 INCLUDE_ASM(fclNameEntryStart);
 INCLUDE_ASM(fclNameEntryUpdate);
 INCLUDE_ASM(fclNameEntryEnd);
+#ifdef NON_MATCHING
+// 1/4 words differ
+s64 startNameEntry(void)
+{
+    fclNameEntryMode[0] = 0;
+    return fclNameEntryStart(0);
+}
+#else
 INCLUDE_ASM(startNameEntry);
-INCLUDE_ASM(fclNameEntryStartCheck);
+#endif
+
+s64 fclNameEntryStartCheck(void)
+{
+    fclNameEntryMode[0] = 0;
+    return fclNameEntryStart(1);
+}
+
 INCLUDE_ASM(existNameEntry);
 INCLUDE_ASM(_ZN15fclNameEntryRefD1Ev);
 INCLUDE_ASM(_ZN15fclNameEntryRefD0Ev);

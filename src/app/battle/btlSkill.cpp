@@ -1,12 +1,33 @@
 #include "include_asm.h"
 #include "app/battle/btlSkill.h"
+#include "target/ps3/src/job/gfdThreadJob.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/ps3/src/device/gfdDeviceFile.h"
+#include "target/ps3/src/kernel/gfdThread.h"
 
 INCLUDE_ASM(btlSkillCreate);
 INCLUDE_ASM(btlSkillFileLoadJob);
 INCLUDE_ASM(_ZN3btl5Skill10StreamReadEP13gfdStream_tag);
 INCLUDE_ASM(btlSkillCreateFromStream);
-INCLUDE_ASM(_Z17_SkillDataLoadJobP14gfdJobWork_tag);
-INCLUDE_ASM(_ZNK3btl5Skill7IsReadyEv);
+void _SkillDataLoadJob(gfdJobWork *pWork)
+{
+    btl::Skill *pSkill = reinterpret_cast<btl::Skill **>(pWork->userData)[0];
+    s64 path = pWork->userData[1];
+    s64 size = pWork->userData[2];
+    u32 params[4];
+    *reinterpret_cast<s64 *>(&params[2]) = path;
+    params[0] = 0;
+    params[1] = (u32)size;
+    gfdStream *pStream = gfdStreamOpen(3, 1, reinterpret_cast<u64 *>(params));
+    pSkill->StreamRead(pStream);
+    gfdStreamClose(pStream);
+}
+
+char btl::Skill::IsReady() const
+{
+    return m_bReady;
+}
+
 INCLUDE_ASM(_ZN3btl5Skill3Cut5CloneEcc);
 INCLUDE_ASM(_ZNK3btl5Skill3Cut7IsReadyEv);
 INCLUDE_ASM(_ZN3btl5Skill3Cut9AlignmentEPNS_7PackageEN3gfw12SmartPointerINS_4UnitEEES7_);

@@ -1,9 +1,61 @@
 #include "include_asm.h"
 #include "app/community/cmmCommunityPanel.h"
+#include "app/camp/cmpDraw.h"
+#include "app/camp/cmpDrawMoney.h"
+#include "app/graphics/sprite/sprMain.h"
+#include "app/system/itfButton.h"
+#include "app/utility/utlMover.h"
 
 INCLUDE_ASM(cmmCommunityPanelDraw);
 INCLUDE_ASM(cmmCommunityPanelDrawFrame);
+#ifdef NON_MATCHING
+// 18/88 words differ
+void cmpDrawFadeSprite(cmmCommunityPanel *a1)
+{
+    s32 langIndex;
+    f32 posX;
+    f32 scale;
+    s32 alpha;
+    s32 loadNum;
+    f32 fadeT;
+
+    if (sprMainCheckHandleReady((sprWork_s *)a1->pSprWork) && a1->loadNum >= 1) {
+        langIndex = appGetLanguage() - 1;
+        if ((u32)langIndex > 2) {
+            posX = 1148.0f;
+            loadNum = a1->loadNum;
+            if (loadNum != 3) {
+                goto normal;
+            }
+        } else {
+            posX = cmpFadeSpriteXByLanguage[langIndex];
+            loadNum = a1->loadNum;
+            if (loadNum != 3) {
+                goto normal;
+            }
+        }
+        alpha = (s32)(utlMoverCalcSmoothStep(1.0f - a1->fadeT) * 255.0f);
+        fadeT = a1->fadeT;
+        if (fadeT > 0.5f) {
+            fadeT = 1.0f - fadeT;
+        }
+        scale = utlMoverCalcSmoothStep(fadeT + fadeT) * 0.3f + 1.0f;
+        goto draw;
+normal:
+        scale = 1.0f;
+        if (loadNum == 1) {
+            alpha = (s32)(utlMoverCalcSmoothStep(a1->fadeT) * 255.0f);
+        } else {
+            alpha = 255;
+        }
+draw:
+        cmpMiscSpriteDraw((sprWork_s *)a1->pSprWork, cmpFadeSpriteIds[a1->fadeSpriteIndex], 255, 255, 255, alpha, posX, 639.0f, 0.0f, scale, scale, 56.0f, 37.0f, 0.0f);
+    }
+}
+#else
 INCLUDE_ASM(cmpDrawFadeSprite);
+#endif
+
 INCLUDE_ASM(cmmCommunityPanelDrawBack);
 INCLUDE_ASM(cmmCommunityPanelDrawStamps);
 INCLUDE_ASM(cmmCommunityPanelDrawName);
@@ -15,5 +67,12 @@ INCLUDE_ASM(cmmMiscDrawHMojiSprite);
 INCLUDE_ASM(cmmCommunityPanelDrawEx);
 INCLUDE_ASM(cmmEventCheckKeyframesDone);
 INCLUDE_ASM(fldDrawFieldOverlay);
-INCLUDE_ASM(fldDrawFadeTexture);
+void fldDrawFadeTexture(s64 a0, fldFadeTextureWork *a1)
+{
+    if (a1->pTexture != 0) {
+        cmpDrawResetStateCurrentPrio();
+        cmpDrawTextureFillBlend((s32)(a1->alpha * 255.0f) | 0xFFFFFF00, (gfdTexture *)a1->pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
+    }
+}
+
 INCLUDE_ASM(fldCameraApplyUnitView);

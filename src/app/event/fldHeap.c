@@ -5,7 +5,21 @@ INCLUDE_ASM(fldHeapCreateSpace);
 INCLUDE_ASM(fldHeapSpaceAlloc);
 INCLUDE_ASM(fldHeapSpaceFree);
 INCLUDE_ASM(fldHeapSpaceAlignedAlloc);
-INCLUDE_ASM(evtFileSourceCreate);
-INCLUDE_ASM(fldHeapAlignedAlloc);
+evtFileSource *evtFileSourceCreate(s64 handle, s64 size)
+{
+    fldCacheBlock *space = (fldCacheBlock *)fldHeapCreateSpace(handle, size);
+    evtFileSource *result = (evtFileSource *)fldHeapSpaceAlloc(space, 24);
+
+    result->handle = handle;
+    result->size = size;
+    result->space = (s64)space;
+    return result;
+}
+
+s64 fldHeapAlignedAlloc(fldHeap *a0, u64 a1, u64 a2)
+{
+    return fldHeapSpaceAlignedAlloc(a0->pSpace, a2, a1);
+}
+
 INCLUDE_ASM(fldHeapFree);
 INCLUDE_ASM(j_gfdMemAllocCore_1);

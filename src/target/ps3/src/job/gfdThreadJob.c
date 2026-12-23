@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "target/ps3/src/job/gfdThreadJob.h"
+#include "target/core/src/utility/gfdCurve.h"
 
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterBehaviorUpdateSetup);
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup);
@@ -14,9 +15,203 @@ INCLUDE_ASM(gfdThJobEPLPolygonGlitterSinCosGeometryUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonWindSpiralBehaviorUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonWindSpiralGeometryUpdate);
 INCLUDE_ASM(gfdEPLKeyframeEvaluate);
+#ifdef NON_MATCHING
+// 55/175 words differ
+void gfdEPLParticleUpdateBehaviorA(gfdEPLBehaviorStateA *a0, f32 *pResource, f32 a2, f32 a3)
+{
+    gfdEPLBehaviorResource *pRes = (gfdEPLBehaviorResource *)pResource;
+    f32 t = a2 + a3;
+    f32 x = t / pRes->duration;
+
+    f32 y = gfdCurve4GetYForXPointTable(&pRes->colorCurve, x);
+    gfdCurveTarget *pFrom;
+    gfdCurveTarget *pTo;
+    if (!(y < 1.0f / 3.0f)) {
+        if (!(y < 2.0f / 3.0f)) {
+            pFrom = &pRes->colorCurve.target[2];
+            pTo = &pRes->colorCurve.target[3];
+            y += -2.0f / 3.0f;
+        } else {
+            pFrom = &pRes->colorCurve.target[1];
+            pTo = &pRes->colorCurve.target[2];
+            y += -1.0f / 3.0f;
+        }
+    } else {
+        pFrom = &pRes->colorCurve.target[0];
+        pTo = &pRes->colorCurve.target[1];
+    }
+    u32 c0 = pFrom->c;
+    u32 c1 = pTo->c;
+    f32 f = y / (1.0f / 3.0f);
+    u32 hi = (u32)(f * ((f32)(u8)(c1 >> 24) - (f32)(u8)(c0 >> 24)) + (f32)(u8)(c0 >> 24));
+    u32 mid = (u32)(f * ((f32)(u8)(c1 >> 16) - (f32)(u8)(c0 >> 16)) + (f32)(u8)(c0 >> 16));
+    u32 low8 = (u32)(f * ((f32)(u8)(c1 >> 8) - (f32)(u8)(c0 >> 8)) + (f32)(u8)(c0 >> 8));
+    u32 base = (u32)(f * ((f32)(u8)c1 - (f32)(u8)c0) + (f32)(u8)c0);
+    a0->frameIndex = base | (hi << 24) | (mid << 16) | (low8 << 8);
+
+    y = gfdCurve4GetYForXPointTable(&pRes->alphaCurve, x);
+    if (!(y < 1.0f / 3.0f)) {
+        if (!(y < 2.0f / 3.0f)) {
+            pFrom = &pRes->alphaCurve.target[2];
+            pTo = &pRes->alphaCurve.target[3];
+            y += -2.0f / 3.0f;
+        } else {
+            pFrom = &pRes->alphaCurve.target[1];
+            pTo = &pRes->alphaCurve.target[2];
+            y += -1.0f / 3.0f;
+        }
+    } else {
+        pFrom = &pRes->alphaCurve.target[0];
+        pTo = &pRes->alphaCurve.target[1];
+    }
+    u32 colorFrom = pFrom->c;
+    u32 a1v = pTo->c;
+    f32 g = y / (1.0f / 3.0f);
+    u32 hi2 = (u32)(g * ((f32)(u8)(a1v >> 24) - (f32)(u8)(colorFrom >> 24)) + (f32)(u8)(colorFrom >> 24));
+    u32 mid2 = (u32)(g * ((f32)(u8)(a1v >> 16) - (f32)(u8)(colorFrom >> 16)) + (f32)(u8)(colorFrom >> 16));
+    u32 low2 = (u32)(g * ((f32)(u8)(a1v >> 8) - (f32)(u8)(colorFrom >> 8)) + (f32)(u8)(colorFrom >> 8));
+    u32 base2 = (u32)(g * ((f32)(u8)a1v - (f32)(u8)colorFrom) + (f32)(u8)colorFrom);
+    a0->frameCount = base2 | (hi2 << 24) | (mid2 << 16) | (low2 << 8);
+
+    f32 s0 = gfdCurveSampleTable((gfdCurve4 *)&pRes->curveBase, x);
+    f32 s1 = gfdCurveSampleTable((gfdCurve4 *)&pRes->unk1a8, x);
+    a0->rangeStart = pRes->unk158 + s0 * (pRes->unk160 - pRes->unk158);
+    a0->rangeValue = a0->rangeFrom + s1 * (a0->rangeTo - a0->rangeFrom);
+    a0->valueOut = t * a0->velocity + t * (t * pRes->unk214);
+}
+#else
 INCLUDE_ASM(gfdEPLParticleUpdateBehaviorA);
+#endif
+
+#ifdef NON_MATCHING
+// 67/172 words differ
+void gfdEPLParticleUpdateBehaviorB(gfdEPLBehaviorStateB *a0, gfdEPLBehaviorResource *a1, f32 a2, f32 a3)
+{
+    f32 t = a2 + a3;
+    f32 x = t / a1->duration;
+
+    f32 y = gfdCurve4GetYForXPointTable(&a1->colorCurve, x);
+    gfdCurveTarget *pFrom;
+    gfdCurveTarget *pTo;
+    if (!(y < 1.0f / 3.0f)) {
+        if (!(y < 2.0f / 3.0f)) {
+            pFrom = &a1->colorCurve.target[2];
+            pTo = &a1->colorCurve.target[3];
+            y += -2.0f / 3.0f;
+        } else {
+            pFrom = &a1->colorCurve.target[1];
+            pTo = &a1->colorCurve.target[2];
+            y += -1.0f / 3.0f;
+        }
+    } else {
+        pFrom = &a1->colorCurve.target[0];
+        pTo = &a1->colorCurve.target[1];
+    }
+    u32 c0 = pFrom->c;
+    u32 c1 = pTo->c;
+    f32 f = y / (1.0f / 3.0f);
+    a0->frameIndex = (u32)(f * ((f32)(u8)c1 - (f32)(u8)c0) + (f32)(u8)c0)
+        | ((u32)(f * ((f32)(u8)(c1 >> 24) - (f32)(u8)(c0 >> 24)) + (f32)(u8)(c0 >> 24)) << 24)
+        | ((u32)(f * ((f32)(u8)(c1 >> 16) - (f32)(u8)(c0 >> 16)) + (f32)(u8)(c0 >> 16)) << 16)
+        | ((u32)(f * ((f32)(u8)(c1 >> 8) - (f32)(u8)(c0 >> 8)) + (f32)(u8)(c0 >> 8)) << 8);
+
+    y = gfdCurve4GetYForXPointTable(&a1->alphaCurve, x);
+    if (!(y < 1.0f / 3.0f)) {
+        if (!(y < 2.0f / 3.0f)) {
+            pFrom = &a1->alphaCurve.target[2];
+            pTo = &a1->alphaCurve.target[3];
+            y += -2.0f / 3.0f;
+        } else {
+            pFrom = &a1->alphaCurve.target[1];
+            pTo = &a1->alphaCurve.target[2];
+            y += -1.0f / 3.0f;
+        }
+    } else {
+        pFrom = &a1->alphaCurve.target[0];
+        pTo = &a1->alphaCurve.target[1];
+    }
+    u32 a0v = pFrom->c;
+    u32 a1v = pTo->c;
+    f32 g = y / (1.0f / 3.0f);
+    a0->frameCount = (u32)(g * ((f32)(u8)a1v - (f32)(u8)a0v) + (f32)(u8)a0v)
+        | ((u32)(g * ((f32)(u8)(a1v >> 24) - (f32)(u8)(a0v >> 24)) + (f32)(u8)(a0v >> 24)) << 24)
+        | ((u32)(g * ((f32)(u8)(a1v >> 16) - (f32)(u8)(a0v >> 16)) + (f32)(u8)(a0v >> 16)) << 16)
+        | ((u32)(g * ((f32)(u8)(a1v >> 8) - (f32)(u8)(a0v >> 8)) + (f32)(u8)(a0v >> 8)) << 8);
+
+    f32 s = gfdCurveSampleTable((gfdCurve4 *)&a1->curveBase, x);
+    a0->rangeValue = a0->rangeFrom + s * (a0->rangeTo - a0->rangeFrom);
+    a0->valueOut = (a0->startValue + t * a0->accel) - t * (t * a0->jerk);
+    a0->velocityOut = t * a0->velocity + t * (t * a1->jerk);
+}
+#else
 INCLUDE_ASM(gfdEPLParticleUpdateBehaviorB);
+#endif
+
+#ifdef NON_MATCHING
+// 55/165 words differ
+void gfdEPLParticleUpdateBehaviorC(gfdEPLBehaviorStateC *a0, gfdEPLBehaviorResource *a1, f32 a2, f32 a3)
+{
+    f32 t = a2 + a3;
+    f32 x = t / a1->duration;
+
+    f32 y = gfdCurve4GetYForXPointTable(&a1->colorCurve, x);
+    gfdCurveTarget *pFrom;
+    gfdCurveTarget *pTo;
+    if (!(y < 1.0f / 3.0f)) {
+        if (!(y < 2.0f / 3.0f)) {
+            pFrom = &a1->colorCurve.target[2];
+            pTo = &a1->colorCurve.target[3];
+            y += -2.0f / 3.0f;
+        } else {
+            pFrom = &a1->colorCurve.target[1];
+            pTo = &a1->colorCurve.target[2];
+            y += -1.0f / 3.0f;
+        }
+    } else {
+        pFrom = &a1->colorCurve.target[0];
+        pTo = &a1->colorCurve.target[1];
+    }
+    u32 c0 = pFrom->c;
+    u32 c1 = pTo->c;
+    f32 f = y / (1.0f / 3.0f);
+    u32 hi = (u32)(f * ((f32)(u8)(c1 >> 24) - (f32)(u8)(c0 >> 24)) + (f32)(u8)(c0 >> 24));
+    u32 mid = (u32)(f * ((f32)(u8)(c1 >> 16) - (f32)(u8)(c0 >> 16)) + (f32)(u8)(c0 >> 16));
+    u32 low8 = (u32)(f * ((f32)(u8)(c1 >> 8) - (f32)(u8)(c0 >> 8)) + (f32)(u8)(c0 >> 8));
+    u32 base = (u32)(f * ((f32)(u8)c1 - (f32)(u8)c0) + (f32)(u8)c0);
+    a0->frameIndex = base | (hi << 24) | (mid << 16) | (low8 << 8);
+
+    y = gfdCurve4GetYForXPointTable(&a1->alphaCurve, x);
+    if (!(y < 1.0f / 3.0f)) {
+        if (!(y < 2.0f / 3.0f)) {
+            pFrom = &a1->alphaCurve.target[2];
+            pTo = &a1->alphaCurve.target[3];
+            y += -2.0f / 3.0f;
+        } else {
+            pFrom = &a1->alphaCurve.target[1];
+            pTo = &a1->alphaCurve.target[2];
+            y += -1.0f / 3.0f;
+        }
+    } else {
+        pFrom = &a1->alphaCurve.target[0];
+        pTo = &a1->alphaCurve.target[1];
+    }
+    u32 a0v = pFrom->c;
+    u32 a1v = pTo->c;
+    f32 g = y / (1.0f / 3.0f);
+    u32 hi2 = (u32)(g * ((f32)(u8)(a1v >> 24) - (f32)(u8)(a0v >> 24)) + (f32)(u8)(a0v >> 24));
+    u32 mid2 = (u32)(g * ((f32)(u8)(a1v >> 16) - (f32)(u8)(a0v >> 16)) + (f32)(u8)(a0v >> 16));
+    u32 low2 = (u32)(g * ((f32)(u8)(a1v >> 8) - (f32)(u8)(a0v >> 8)) + (f32)(u8)(a0v >> 8));
+    u32 base2 = (u32)(g * ((f32)(u8)a1v - (f32)(u8)a0v) + (f32)(u8)a0v);
+    a0->frameCount = base2 | (hi2 << 24) | (mid2 << 16) | (low2 << 8);
+
+    f32 s = gfdCurveSampleTable((gfdCurve4 *)&a1->curveBase, x);
+    a0->valueOut = a0->rangeFrom + s * (a0->rangeTo - a0->rangeFrom);
+    a0->velocityOut = t * a0->velocity + t * (t * a1->jerk);
+}
+#else
 INCLUDE_ASM(gfdEPLParticleUpdateBehaviorC);
+#endif
+
 INCLUDE_ASM(gfdThJobEPLPolygonThunderBehaviorUpdateSetup);
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup);
 INCLUDE_ASM(gfdThJobEPLPolygonThunderCreateJobData);
