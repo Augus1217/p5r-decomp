@@ -1543,23 +1543,23 @@ OFFSET_ASSERT(cldSpriteSlotListEx, pHandleM, 216);
 typedef struct cldSpriteSlotList_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pHandleA; ///< 0x18
-    s64 pHandleB; ///< 0x20
-    s64 pHandleC; ///< 0x28
-    s64 pHandleD; ///< 0x30
-    s64 pHandleE; ///< 0x38
-    s64 pHandleF; ///< 0x40
-    s64 pHandleG; ///< 0x48
-    s64 pHandleH; ///< 0x50
-    s64 pHandleI; ///< 0x58
-    s64 pHandleJ; ///< 0x60
-    s64 pHandleK; ///< 0x68
-    s64 pHandleL; ///< 0x70
-    s64 pHandleM; ///< 0x78
-    s64 pHandleN; ///< 0x80
-    s64 pHandleO; ///< 0x88
-    s64 pHandleP; ///< 0x90
-    s64 pHandleQ; ///< 0x98
+    cmpPanelSearchObjAnimHandle *pHandleA; ///< 0x18
+    cmpPanelSearchObjAnimHandle *pHandleB; ///< 0x20
+    cmpPanelSearchObjAnimHandle *pHandleC; ///< 0x28
+    cmpPanelSearchObjAnimHandle *pHandleD; ///< 0x30
+    cmpPanelSearchObjAnimHandle *pHandleE; ///< 0x38
+    cmpPanelSearchObjAnimHandle *pHandleF; ///< 0x40
+    cmpPanelSearchObjAnimHandle *pHandleG; ///< 0x48
+    cmpPanelSearchObjAnimHandle *pHandleH; ///< 0x50
+    cmpPanelSearchObjAnimHandle *pHandleI; ///< 0x58
+    cmpPanelSearchObjAnimHandle *pHandleJ; ///< 0x60
+    cmpPanelSearchObjAnimHandle *pHandleK; ///< 0x68
+    cmpPanelSearchObjAnimHandle *pHandleL; ///< 0x70
+    cmpPanelSearchObjAnimHandle *pHandleM; ///< 0x78
+    cmpPanelSearchObjAnimHandle *pHandleN; ///< 0x80
+    cmpPanelSearchObjAnimHandle *pHandleO; ///< 0x88
+    cmpPanelSearchObjAnimHandle *pHandleP; ///< 0x90
+    cmpPanelSearchObjAnimHandle *pHandleQ; ///< 0x98
 } cldSpriteSlotList;
 SIZE_ASSERT(cldSpriteSlotList, 160);
 OFFSET_ASSERT(cldSpriteSlotList, unk0, 0);
@@ -1585,47 +1585,47 @@ OFFSET_ASSERT(cldSpriteSlotList, pHandleQ, 152);
 typedef struct cldSpriteTableB_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pAnimHandle; ///< 0x10
+    cmpPanelSearchObjAnimHandle *pAnimHandle; ///< 0x10
     u8 unk18[8]; ///< 0x18
-    s64 pAnimCur; ///< 0x20
+    cmpPanelSearchObjAnimHandle *pAnimCur; ///< 0x20
     u8 unk28[8]; ///< 0x28
-    s64 pAnimPrev; ///< 0x30
+    cmpPanelSearchObjAnimHandle *pAnimPrev; ///< 0x30
     u8 unk38[8]; ///< 0x38
-    s64 pAnimNext; ///< 0x40
+    cmpPanelSearchObjAnimHandle *pAnimNext; ///< 0x40
     u8 unk48[8]; ///< 0x48
-    s64 pAnimMain; ///< 0x50
+    cmpPanelSearchObjAnimHandle *pAnimMain; ///< 0x50
     u8 unk58[8]; ///< 0x58
-    s64 pAnimSub; ///< 0x60
+    cmpPanelSearchObjAnimHandle *pAnimSub; ///< 0x60
     u8 unk68[8]; ///< 0x68
-    s64 pAnimLoop; ///< 0x70
+    cmpPanelSearchObjAnimHandle *pAnimLoop; ///< 0x70
     u8 unk78[8]; ///< 0x78
-    s64 pAnimIdle; ///< 0x80
+    cmpPanelSearchObjAnimHandle *pAnimIdle; ///< 0x80
     u8 unk88[8]; ///< 0x88
-    s64 pAnimHit; ///< 0x90
+    cmpPanelSearchObjAnimHandle *pAnimHit; ///< 0x90
     u8 unk98[8]; ///< 0x98
-    s64 pAnimWalk; ///< 0xA0
+    cmpPanelSearchObjAnimHandle *pAnimWalk; ///< 0xA0
     u8 unka8[8]; ///< 0xA8
-    s64 pAnimRun; ///< 0xB0
+    cmpPanelSearchObjAnimHandle *pAnimRun; ///< 0xB0
     u8 unkb8[8]; ///< 0xB8
-    s64 pAnimJump; ///< 0xC0
+    cmpPanelSearchObjAnimHandle *pAnimJump; ///< 0xC0
     u8 unkc8[8]; ///< 0xC8
-    s64 pAnimFall; ///< 0xD0
+    cmpPanelSearchObjAnimHandle *pAnimFall; ///< 0xD0
     u8 unkd8[8]; ///< 0xD8
-    s64 pAnimGuard; ///< 0xE0
+    cmpPanelSearchObjAnimHandle *pAnimGuard; ///< 0xE0
     u8 unke8[8]; ///< 0xE8
-    s64 pAnimAttack; ///< 0xF0
+    cmpPanelSearchObjAnimHandle *pAnimAttack; ///< 0xF0
     u8 unkf8[8]; ///< 0xF8
-    s64 pAnimDamage; ///< 0x100
+    cmpPanelSearchObjAnimHandle *pAnimDamage; ///< 0x100
     u8 unk108[8]; ///< 0x108
-    s64 pAnimEnd; ///< 0x110
+    cmpPanelSearchObjAnimHandle *pAnimEnd; ///< 0x110
     u8 unk118[8]; ///< 0x118
-    s64 pAnimStart; ///< 0x120
+    cmpPanelSearchObjAnimHandle *pAnimStart; ///< 0x120
     u8 unk128[8]; ///< 0x128
-    s64 pAnimBlend; ///< 0x130
+    cmpPanelSearchObjAnimHandle *pAnimBlend; ///< 0x130
     u8 unk138[8]; ///< 0x138
-    s64 pAnimLast; ///< 0x140
+    cmpPanelSearchObjAnimHandle *pAnimLast; ///< 0x140
     u8 unk148[8]; ///< 0x148
-    s64 pAnimTail; ///< 0x150
+    cmpPanelSearchObjAnimHandle *pAnimTail; ///< 0x150
 } cldSpriteTableB;
 SIZE_ASSERT(cldSpriteTableB, 344);
 OFFSET_ASSERT(cldSpriteTableB, unk0, 0);

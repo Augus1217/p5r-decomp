@@ -64,87 +64,87 @@ void cldFreeSpriteSlotList(cldSpriteSlotList *a0)
 {
     if (a0->pHandleA != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleA);
+        cmpUiAnimFree(a0->pHandleA);
         a0->pHandleA = 0;
     }
     if (a0->pHandleB != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleB);
+        cmpUiAnimFree(a0->pHandleB);
         a0->pHandleB = 0;
     }
     if (a0->pHandleC != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleC);
+        cmpUiAnimFree(a0->pHandleC);
         a0->pHandleC = 0;
     }
     if (a0->pHandleD != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleD);
+        cmpUiAnimFree(a0->pHandleD);
         a0->pHandleD = 0;
     }
     if (a0->pHandleE != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleE);
+        cmpUiAnimFree(a0->pHandleE);
         a0->pHandleE = 0;
     }
     if (a0->pHandleF != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleF);
+        cmpUiAnimFree(a0->pHandleF);
         a0->pHandleF = 0;
     }
     if (a0->pHandleG != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleG);
+        cmpUiAnimFree(a0->pHandleG);
         a0->pHandleG = 0;
     }
     if (a0->pHandleH != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleH);
+        cmpUiAnimFree(a0->pHandleH);
         a0->pHandleH = 0;
     }
     if (a0->pHandleI != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleI);
+        cmpUiAnimFree(a0->pHandleI);
         a0->pHandleI = 0;
     }
     if (a0->pHandleJ != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleJ);
+        cmpUiAnimFree(a0->pHandleJ);
         a0->pHandleJ = 0;
     }
     if (a0->pHandleK != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleK);
+        cmpUiAnimFree(a0->pHandleK);
         a0->pHandleK = 0;
     }
     if (a0->pHandleL != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleL);
+        cmpUiAnimFree(a0->pHandleL);
         a0->pHandleL = 0;
     }
     if (a0->pHandleM != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleM);
+        cmpUiAnimFree(a0->pHandleM);
         a0->pHandleM = 0;
     }
     if (a0->pHandleN != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleN);
+        cmpUiAnimFree(a0->pHandleN);
         a0->pHandleN = 0;
     }
     if (a0->pHandleO != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleO);
+        cmpUiAnimFree(a0->pHandleO);
         a0->pHandleO = 0;
     }
     if (a0->pHandleP != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleP);
+        cmpUiAnimFree(a0->pHandleP);
         a0->pHandleP = 0;
     }
     if (a0->pHandleQ != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pHandleQ);
+        cmpUiAnimFree(a0->pHandleQ);
         a0->pHandleQ = 0;
     }
 }
@@ -154,107 +154,107 @@ void cldSpriteTableBFreeAnimHandles(cldSpriteTableB *a0)
 {
     if (a0->pAnimHandle != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimHandle);
+        cmpUiAnimFree(a0->pAnimHandle);
         a0->pAnimHandle = 0;
     }
     if (a0->pAnimCur != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimCur);
+        cmpUiAnimFree(a0->pAnimCur);
         a0->pAnimCur = 0;
     }
     if (a0->pAnimPrev != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimPrev);
+        cmpUiAnimFree(a0->pAnimPrev);
         a0->pAnimPrev = 0;
     }
     if (a0->pAnimNext != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimNext);
+        cmpUiAnimFree(a0->pAnimNext);
         a0->pAnimNext = 0;
     }
     if (a0->pAnimMain != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimMain);
+        cmpUiAnimFree(a0->pAnimMain);
         a0->pAnimMain = 0;
     }
     if (a0->pAnimSub != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimSub);
+        cmpUiAnimFree(a0->pAnimSub);
         a0->pAnimSub = 0;
     }
     if (a0->pAnimLoop != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimLoop);
+        cmpUiAnimFree(a0->pAnimLoop);
         a0->pAnimLoop = 0;
     }
     if (a0->pAnimIdle != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimIdle);
+        cmpUiAnimFree(a0->pAnimIdle);
         a0->pAnimIdle = 0;
     }
     if (a0->pAnimHit != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimHit);
+        cmpUiAnimFree(a0->pAnimHit);
         a0->pAnimHit = 0;
     }
     if (a0->pAnimWalk != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimWalk);
+        cmpUiAnimFree(a0->pAnimWalk);
         a0->pAnimWalk = 0;
     }
     if (a0->pAnimRun != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimRun);
+        cmpUiAnimFree(a0->pAnimRun);
         a0->pAnimRun = 0;
     }
     if (a0->pAnimJump != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimJump);
+        cmpUiAnimFree(a0->pAnimJump);
         a0->pAnimJump = 0;
     }
     if (a0->pAnimFall != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimFall);
+        cmpUiAnimFree(a0->pAnimFall);
         a0->pAnimFall = 0;
     }
     if (a0->pAnimGuard != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimGuard);
+        cmpUiAnimFree(a0->pAnimGuard);
         a0->pAnimGuard = 0;
     }
     if (a0->pAnimAttack != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimAttack);
+        cmpUiAnimFree(a0->pAnimAttack);
         a0->pAnimAttack = 0;
     }
     if (a0->pAnimDamage != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimDamage);
+        cmpUiAnimFree(a0->pAnimDamage);
         a0->pAnimDamage = 0;
     }
     if (a0->pAnimEnd != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimEnd);
+        cmpUiAnimFree(a0->pAnimEnd);
         a0->pAnimEnd = 0;
     }
     if (a0->pAnimStart != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimStart);
+        cmpUiAnimFree(a0->pAnimStart);
         a0->pAnimStart = 0;
     }
     if (a0->pAnimBlend != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimBlend);
+        cmpUiAnimFree(a0->pAnimBlend);
         a0->pAnimBlend = 0;
     }
     if (a0->pAnimLast != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimLast);
+        cmpUiAnimFree(a0->pAnimLast);
         a0->pAnimLast = 0;
     }
     if (a0->pAnimTail != 0)
     {
-        cmpUiAnimFree((cmpPanelSearchObjAnimHandle *)a0->pAnimTail);
+        cmpUiAnimFree(a0->pAnimTail);
         a0->pAnimTail = 0;
     }
 }

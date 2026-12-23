@@ -193,12 +193,12 @@ typedef struct fldPressAnyPanelSet_tag
     s16 unkc; ///< 0xC
     u8 unke[18]; ///< 0xE
     s64 unk20; ///< 0x20
-    s64 pAnimA; ///< 0x28
-    s64 pAnimB; ///< 0x30
-    s64 pAnimC; ///< 0x38
-    s64 pAnimD; ///< 0x40
-    s64 pAnimE; ///< 0x48
-    s64 pAnimF; ///< 0x50
+    cmpUiAnimObjectState *pAnimA; ///< 0x28
+    cmpUiAnimObjectState *pAnimB; ///< 0x30
+    cmpUiAnimObjectState *pAnimC; ///< 0x38
+    cmpUiAnimObjectState *pAnimD; ///< 0x40
+    cmpUiAnimObjectState *pAnimE; ///< 0x48
+    cmpUiAnimObjectState *pAnimF; ///< 0x50
     u8 unk58[8]; ///< 0x58
     s64 unk60; ///< 0x60
     s64 pSlotA; ///< 0x68
@@ -212,19 +212,19 @@ typedef struct fldPressAnyPanelSet_tag
     s64 unka8; ///< 0xA8
     s64 unkb0; ///< 0xB0
     u8 unkb8[8]; ///< 0xB8
-    s64 pAnimG; ///< 0xC0
-    s64 pAnimH; ///< 0xC8
-    s64 pAnimI; ///< 0xD0
-    s64 pAnimJ; ///< 0xD8
-    s64 pAnimK; ///< 0xE0
-    s64 pAnimL; ///< 0xE8
-    s64 pAnimM; ///< 0xF0
-    s64 pAnimN; ///< 0xF8
-    s64 pAnimO; ///< 0x100
-    s64 pAnimP; ///< 0x108
-    s64 pAnimQ; ///< 0x110
-    s64 pAnimR; ///< 0x118
-    s64 pAnimS; ///< 0x120
+    cmpUiAnimObjectState *pAnimG; ///< 0xC0
+    cmpUiAnimObjectState *pAnimH; ///< 0xC8
+    cmpUiAnimObjectState *pAnimI; ///< 0xD0
+    cmpUiAnimObjectState *pAnimJ; ///< 0xD8
+    cmpUiAnimObjectState *pAnimK; ///< 0xE0
+    cmpUiAnimObjectState *pAnimL; ///< 0xE8
+    cmpUiAnimObjectState *pAnimM; ///< 0xF0
+    cmpUiAnimObjectState *pAnimN; ///< 0xF8
+    cmpUiAnimObjectState *pAnimO; ///< 0x100
+    cmpUiAnimObjectState *pAnimP; ///< 0x108
+    cmpUiAnimObjectState *pAnimQ; ///< 0x110
+    cmpUiAnimObjectState *pAnimR; ///< 0x118
+    cmpUiAnimObjectState *pAnimS; ///< 0x120
     s64 unk128; ///< 0x128
     u8 unk130[6]; ///< 0x130
     s16 unk136; ///< 0x136

@@ -121,83 +121,83 @@ s64 fldMeshSetUpdate(fldMeshSet *a0)
     }
     if ((a0->cloneFlagsA & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared((gfdMesh *)a0->pCloneA) & 1) == 0)
+        if ((gfdMeshCheckPrepared(a0->pCloneA) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode((gfdMesh *)a0->pCloneA, (gfdNode *)a0->pCloneNodeA);
+        gfdMeshSetNode(a0->pCloneA, a0->pCloneNodeA);
         a0->cloneFlagsA |= 1;
     }
     if ((a0->cloneFlagsC & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared((gfdMesh *)a0->pCloneC) & 1) == 0)
+        if ((gfdMeshCheckPrepared(a0->pCloneC) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode((gfdMesh *)a0->pCloneC, (gfdNode *)a0->pCloneNodeC);
+        gfdMeshSetNode(a0->pCloneC, a0->pCloneNodeC);
         a0->cloneFlagsC |= 1;
     }
     if ((a0->cloneFlagsD & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared((gfdMesh *)a0->pCloneD) & 1) == 0)
+        if ((gfdMeshCheckPrepared(a0->pCloneD) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode((gfdMesh *)a0->pCloneD, (gfdNode *)a0->pCloneNodeD);
+        gfdMeshSetNode(a0->pCloneD, a0->pCloneNodeD);
         a0->cloneFlagsD |= 1;
     }
     if ((a0->cloneFlagsE & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared((gfdMesh *)a0->pCloneE) & 1) == 0)
+        if ((gfdMeshCheckPrepared(a0->pCloneE) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode((gfdMesh *)a0->pCloneE, (gfdNode *)a0->pCloneNodeE);
+        gfdMeshSetNode(a0->pCloneE, a0->pCloneNodeE);
         a0->cloneFlagsE |= 1;
     }
     if ((a0->cloneFlagsF & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared((gfdMesh *)a0->pCloneF) & 1) == 0)
+        if ((gfdMeshCheckPrepared(a0->pCloneF) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode((gfdMesh *)a0->pCloneF, (gfdNode *)a0->pCloneNodeF);
+        gfdMeshSetNode(a0->pCloneF, a0->pCloneNodeF);
         a0->cloneFlagsF |= 1;
     }
     if ((a0->cloneFlagsG & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared((gfdMesh *)a0->pCloneG) & 1) == 0)
+        if ((gfdMeshCheckPrepared(a0->pCloneG) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode((gfdMesh *)a0->pCloneG, (gfdNode *)a0->pCloneNodeG);
+        gfdMeshSetNode(a0->pCloneG, a0->pCloneNodeG);
         a0->cloneFlagsG |= 1;
     }
     if ((a0->cloneFlagsH & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared((gfdMesh *)a0->pCloneH) & 1) == 0)
+        if ((gfdMeshCheckPrepared(a0->pCloneH) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode((gfdMesh *)a0->pCloneH, (gfdNode *)a0->pCloneNodeH);
+        gfdMeshSetNode(a0->pCloneH, a0->pCloneNodeH);
         a0->cloneFlagsH |= 1;
     }
     if ((a0->cloneFlagsI & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared((gfdMesh *)a0->pCloneI) & 1) == 0)
+        if ((gfdMeshCheckPrepared(a0->pCloneI) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode((gfdMesh *)a0->pCloneI, (gfdNode *)a0->pCloneNodeI);
+        gfdMeshSetNode(a0->pCloneI, a0->pCloneNodeI);
         a0->cloneFlagsI |= 1;
     }
     if ((a0->cloneFlagsB & 1) == 0)
     {
-        if ((gfdMeshCheckPrepared((gfdMesh *)a0->pCloneB) & 1) == 0)
+        if ((gfdMeshCheckPrepared(a0->pCloneB) & 1) == 0)
         {
             return 0;
         }
-        gfdMeshSetNode((gfdMesh *)a0->pCloneB, (gfdNode *)a0->pCloneNodeB);
+        gfdMeshSetNode(a0->pCloneB, a0->pCloneNodeB);
         a0->cloneFlagsB |= 1;
     }
     for (s32 i = 0; i < 9; i++)

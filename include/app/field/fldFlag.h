@@ -45,40 +45,40 @@ typedef struct fldMeshSet_tag
     u8 unke0[20]; ///< 0xE0
     s16 initFlags; ///< 0xF4
     u8 unkf6[18]; ///< 0xF6
-    s64 pCloneA; ///< 0x108
-    s64 pCloneNodeA; ///< 0x110
+    gfdMesh *pCloneA; ///< 0x108
+    gfdNode *pCloneNodeA; ///< 0x110
     s32 cloneFlagsA; ///< 0x118
     u8 unk11c[12]; ///< 0x11C
-    s64 pCloneC; ///< 0x128
-    s64 pCloneNodeC; ///< 0x130
+    gfdMesh *pCloneC; ///< 0x128
+    gfdNode *pCloneNodeC; ///< 0x130
     s32 cloneFlagsC; ///< 0x138
     u8 unk13c[4]; ///< 0x13C
-    s64 pCloneD; ///< 0x140
-    s64 pCloneNodeD; ///< 0x148
+    gfdMesh *pCloneD; ///< 0x140
+    gfdNode *pCloneNodeD; ///< 0x148
     s32 cloneFlagsD; ///< 0x150
     u8 unk154[4]; ///< 0x154
-    s64 pCloneE; ///< 0x158
-    s64 pCloneNodeE; ///< 0x160
+    gfdMesh *pCloneE; ///< 0x158
+    gfdNode *pCloneNodeE; ///< 0x160
     s32 cloneFlagsE; ///< 0x168
     u8 unk16c[4]; ///< 0x16C
-    s64 pCloneF; ///< 0x170
-    s64 pCloneNodeF; ///< 0x178
+    gfdMesh *pCloneF; ///< 0x170
+    gfdNode *pCloneNodeF; ///< 0x178
     s32 cloneFlagsF; ///< 0x180
     u8 unk184[4]; ///< 0x184
-    s64 pCloneG; ///< 0x188
-    s64 pCloneNodeG; ///< 0x190
+    gfdMesh *pCloneG; ///< 0x188
+    gfdNode *pCloneNodeG; ///< 0x190
     s32 cloneFlagsG; ///< 0x198
     u8 unk19c[4]; ///< 0x19C
-    s64 pCloneH; ///< 0x1A0
-    s64 pCloneNodeH; ///< 0x1A8
+    gfdMesh *pCloneH; ///< 0x1A0
+    gfdNode *pCloneNodeH; ///< 0x1A8
     s32 cloneFlagsH; ///< 0x1B0
     u8 unk1b4[4]; ///< 0x1B4
-    s64 pCloneI; ///< 0x1B8
-    s64 pCloneNodeI; ///< 0x1C0
+    gfdMesh *pCloneI; ///< 0x1B8
+    gfdNode *pCloneNodeI; ///< 0x1C0
     s32 cloneFlagsI; ///< 0x1C8
     u8 unk1cc[12]; ///< 0x1CC
-    s64 pCloneB; ///< 0x1D8
-    s64 pCloneNodeB; ///< 0x1E0
+    gfdMesh *pCloneB; ///< 0x1D8
+    gfdNode *pCloneNodeB; ///< 0x1E0
     u8 cloneFlagsB; ///< 0x1E8
     u8 unk1e9[3]; ///< 0x1E9
     u8 pad_1ec[4]; ///< 0x1EC
