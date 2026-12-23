@@ -1,7 +1,12 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_AnimEx.h"
 
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_AnimExC1Ev);
+btl::event::CutsceneCmd_Unit_AnimEx::CutsceneCmd_Unit_AnimEx()
+{
+    m_Index = 0;
+    m_Id = 62;
+}
+
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_AnimExD1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_AnimExD0Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_AnimEx4ReadERPvPKNS0_18CutsceneDataHeaderE);

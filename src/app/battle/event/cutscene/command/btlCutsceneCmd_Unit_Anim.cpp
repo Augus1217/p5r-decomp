@@ -13,10 +13,30 @@ INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim8AfterRunEPNS0_18CutsceneCmdPack
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim5ResetEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim5IsEndEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim9AfterCallEPNS0_18CutsceneCmdPackageE);
-INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim10SetExecuteEc);
-INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim8SetSpeedEf);
-INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim12SetStartTimeEf);
-INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim10SetEndTimeEf);
+btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetExecute(char a0)
+{
+    m_EntryEffect = a0;
+    return this;
+}
+
+btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetSpeed(f32 a0)
+{
+    m_Speed = a0;
+    return this;
+}
+
+btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetStartTime(f32 a0)
+{
+    m_StartTime = a0;
+    return this;
+}
+
+btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetEndTime(f32 a0)
+{
+    m_EndTime = a0;
+    return this;
+}
+
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_6Point3EED0Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_PointerList7NewItemEv);
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_6Point3EE10DeleteItemEPNS_8ListItemIS1_EE);

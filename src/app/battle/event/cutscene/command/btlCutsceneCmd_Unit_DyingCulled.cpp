@@ -1,7 +1,22 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_DyingCulled.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Culled.h"
 
+#ifdef NON_MATCHING
+// 12/21 words differ
+btl::event::CutsceneCmd_Unit_DyingCulled::CutsceneCmd_Unit_DyingCulled()
+{
+    m_Active = 0;
+    m_type = 17;
+    m_pPrev = 0;
+    m_pRotParam = reinterpret_cast<btlCutsceneCmdUnitRotParam_t *>(const_cast<char *>(btlCutsceneCmdUnitCulledVtblRef + 16));
+    m_Num = 0;
+    m_pNext = 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Unit_DyingCulledC1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Unit_DyingCulledD1Ev);
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Unit_DyingCulledD0Ev);
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Unit_DyingCulled4ReadERPvPKNS0_18CutsceneDataHeaderE);

@@ -1,7 +1,12 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Fld_HDR.h"
 
-INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Fld_HDRC1Ev);
+btl::event::CutsceneCmd_Fld_HDR::CutsceneCmd_Fld_HDR()
+{
+    m_type = 15;
+    m_fScale = 1.0f;
+}
+
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Fld_HDRD0Ev);
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Fld_HDR4ReadERPvPKNS0_18CutsceneDataHeaderE);
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Fld_HDR3RunEPNS0_18CutsceneCmdPackageEf);

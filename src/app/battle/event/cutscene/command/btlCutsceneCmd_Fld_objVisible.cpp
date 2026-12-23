@@ -4,7 +4,14 @@
 #include "app/resource/resrcApp.h"
 #include "target/core/src/graphics/gfdMesh.h"
 
-INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisibleC1Ev);
+btl::event::CutsceneCmd_Fld_objVisible::CutsceneCmd_Fld_objVisible()
+{
+    m_type = 64;
+    m_Index = 0;
+    m_IsVisible = 1;
+    m_IsMeshVisible = 1;
+}
+
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisibleD1Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisibleD0Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible4ReadEPPvPKNS0_18CutsceneDataHeaderE);
@@ -30,6 +37,7 @@ void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage 
         }
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible3RunEPNS0_18CutsceneCmdPackageEf);
 #endif
@@ -52,6 +60,7 @@ void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackag
         }
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible5ResetEPNS0_18CutsceneCmdPackageE);
 #endif

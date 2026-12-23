@@ -1,7 +1,12 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_scale.h"
 
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_scaleC1Ev);
+btl::event::CutsceneCmd_Unit_scale::CutsceneCmd_Unit_scale()
+{
+    m_Factor = 0.0f;
+    m_type = 49;
+}
+
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_scaleD1Ev);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_scaleD0Ev);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_scale4ReadEPPv);

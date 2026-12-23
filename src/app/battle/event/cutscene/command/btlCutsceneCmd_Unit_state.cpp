@@ -2,11 +2,21 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_state.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_state.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_view.h"
 
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_stateC1Ev);
+btl::event::CutsceneCmd_Unit_state::CutsceneCmd_Unit_state()
+{
+    m_bFadeStarted = 0;
+    m_type = 105;
+}
+
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_stateD1Ev);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_stateD0Ev);
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_state4ReadEPPvPNS0_18CutsceneDataHeaderE);
+void btl::event::CutsceneCmd_Unit_state::Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader)
+{
+    ReadBaseData(*a_pData);
+}
+
 void btl::event::CutsceneCmd_Unit_state::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
 {
     if ((m_flg & 4) != 0)
@@ -28,5 +38,17 @@ void btl::event::CutsceneCmd_Unit_state::Reset(btl::event::CutsceneCmdPackage*)
 {
 }
 
-INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_view8AfterRunEPNS0_18CutsceneCmdPackageE);
+void btl::event::CutsceneCmd_Cam_view::AfterRun(btl::event::CutsceneCmdPackage *pPackage)
+{
+    Reset(pPackage);
+}
+
+#ifdef NON_MATCHING
+// 5/5 words differ
+s64 btl::event::CutsceneCmd_Unit_state::AfterRun(btl::event::CutsceneCmdPackage *a0)
+{
+    Reset(a0);
+}
+#else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_state8AfterRunEPNS0_18CutsceneCmdPackageE);
+#endif

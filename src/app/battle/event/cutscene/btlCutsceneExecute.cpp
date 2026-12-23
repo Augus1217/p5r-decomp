@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/btlCutsceneExecute.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
+#include "app/battle/event/cutscene/btlCutsceneData.h"
 
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteC1Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute8DestructEv);
@@ -7,7 +9,16 @@ INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteD1Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteD0Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute6CreateEPNS0_12CutsceneDataE);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute22SetInvokeAndTargetListEPKN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEES9_);
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute5StartEv);
+void btl::event::CutsceneExecute::Start()
+{
+    if (m_fElapsedTime != 0.0f)
+    {
+        UpdateStandstill(m_pPackage->m_pPackage, false);
+    }
+    m_fElapsedTime = 0.0f;
+    m_IsPlaying = 0;
+}
+
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute16UpdateStandstillEPNS_7PackageEb);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute4LoadEv);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute7IsReadyEv);
