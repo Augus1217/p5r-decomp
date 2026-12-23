@@ -29,7 +29,7 @@ fldCurve_t *fldCurveAllocate(s32 num)
     return curve;
 }
 
-INCLUDE_ASM(sub_AB1B10);
+INCLUDE_ASM(fldCurveAllocateFromMaxSpline);
 
 #ifdef NON_MATCHING
 // 11/14 words differ

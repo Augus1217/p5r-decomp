@@ -135,6 +135,7 @@ void gfdGpuBufferRelease(gfdGpuBuffer *pBuffer)
 }
 
 INCLUDE_ASM(gfdGpuBufferMutexInitialize);
+INCLUDE_ASM(gfdGpuBufferMutexRelease);
 
 INCLUDE_ASM(_ZN14gfdGfxResourceD1Ev);
 INCLUDE_ASM(_ZN14gfdGfxResourceD0Ev);
