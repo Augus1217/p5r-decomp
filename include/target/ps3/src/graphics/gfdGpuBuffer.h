@@ -154,5 +154,6 @@ gfdGpuBuffer *gfdGpuBufferCreate(s64 align, s64 size, u32 flags);
 void nxGfxCreateGpuBufferMemory(gfdGfxResource *pResource, s64 size, s64 a2, bool a3, bool a4);
 void gfdGpuBufferRelease(gfdGpuBuffer *pBuffer);
 void gfdGpuBufferMutexInitialize(void);
+void gfdGpuBufferMutexRelease(void);
 extern u32 gfdGpuBufferMutex[8] HIDDEN;
 }

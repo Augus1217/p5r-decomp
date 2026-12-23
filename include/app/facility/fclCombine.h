@@ -370,6 +370,7 @@ s64 fclCmbMiscSchedulerStub(void);
 s64 fclCmbMiscGetBaseChance(void);
 s64 fclCombineAddSpecialGauge(s64 a1);
 s64 fclCmbMiscGetCount(void);
+void fclCmbMiscSetGlobalCount(s32 count);
 s64 fclCmbMiscRollSpreadSlots(fclCmbMiscSpreadSlots *a0);
 void fclCmbMiscSchedulerHook(void);
 u32 *fclCombineCreateMenuSelect(fclModelPair *a0, s32 a1);
