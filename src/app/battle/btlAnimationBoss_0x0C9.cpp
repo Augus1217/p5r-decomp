@@ -59,7 +59,7 @@ char btl::animation::Boss_0x0C9::IsStandby()
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::animation::Boss_0x0C9::HasDeathMotion()
+bool btl::animation::Boss_0x0C9::HasDeathMotion()
 {
     return 0;
 }

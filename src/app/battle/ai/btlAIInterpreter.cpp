@@ -18,7 +18,7 @@ s32 btl::ai::Interpreter::ReleaseEntry(btl::Package *pkg)
         return false;
     }
     gfw::SmartPointer<btl::Unit> spUnit(m_spAction->m_spUnit);
-    if (datGetID((datUnit *)spUnit->m_pWork) == 3)
+    if (datGetID(spUnit->m_pWork) == 3)
     {
         result = datGetFlag(0x300000C9);
     }

@@ -381,7 +381,7 @@ s32 btl::Unit::IsGaugeReady(btlPackageGauge *a0, char a1)
         {
             return 1;
         }
-        if (a0->encountId == 833 || (datCheckBadStatus((datUnit *)m_pWork, 0x200) & 1) != 0)
+        if (a0->encountId == 833 || (datCheckBadStatus(m_pWork, 0x200) & 1) != 0)
         {
             if (m_Count >= 1)
             {
@@ -420,7 +420,7 @@ s32 btl::Unit::IsGaugeReady(btlPackageGauge *a0, char a1)
         {
             return 1;
         }
-        if (a0->encountId == 833 || (datCheckBadStatus((datUnit *)m_pWork, 0x200) & 1) != 0)
+        if (a0->encountId == 833 || (datCheckBadStatus(m_pWork, 0x200) & 1) != 0)
         {
             if (1 <= m_Count)
             {
@@ -460,8 +460,8 @@ void btl::Unit::ResetGauge()
         m_SubState = 3;
     m_Dirty = 0;
     m_Count = 0;
-    datClearSupport((datUnit *)m_pWork, 23);
-    datClearSupport((datUnit *)m_pWork, 24);
+    datClearSupport(m_pWork, 23);
+    datClearSupport(m_pWork, 24);
     m_Speed = 0.0f;
 }
 

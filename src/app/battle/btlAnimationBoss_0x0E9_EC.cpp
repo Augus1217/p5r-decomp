@@ -31,7 +31,7 @@ bool btl::animation::Boss_0x0E9_EC::IsSkillBegin()
 {
     if (datGetFlag(0x30000072) & 1)
     {
-        u32 id = datGetID((datUnit *)m_spUnit.m_p->m_pWork);
+        u32 id = datGetID(m_spUnit.m_p->m_pWork);
         if (id - 487 >= 2 && id - 236 > 1)
         {
             return true;
@@ -45,7 +45,7 @@ bool btl::animation::Boss_0x0E9_EC::IsSkillChant()
 {
     if (datGetFlag(0x30000072) & 1)
     {
-        u32 id = datGetID((datUnit *)m_spUnit.m_p->m_pWork);
+        u32 id = datGetID(m_spUnit.m_p->m_pWork);
         if (id - 487 >= 2 && id - 236 > 1)
         {
             return true;

@@ -9,7 +9,7 @@ INCLUDE_ASM(_ZN3btl9animation13Boss_0x0EF_F36CanActEv);
 // 6/45 words differ
 s64 btl::animation::Boss_0x0EF_F3::IsStateInVariantMask()
 {
-    if (static_cast<u8>(m_spUnit.m_p->m_pWork->m_Flags) & 0x80)
+    if (static_cast<u8>(m_spUnit.m_p->m_pWork->flags >> 8) & 0x80)
     {
         bool flag = datGetFlag(805306541);
         u32 no = AnimationGetNo();
@@ -46,7 +46,7 @@ s64 btl::animation::Boss_0x0EF_F3::IsIdle()
     {
         return IsDeath();
     }
-    if (static_cast<u8>(m_spUnit.m_p->m_pWork->m_Flags) & 0x80)
+    if (static_cast<u8>(m_spUnit.m_p->m_pWork->flags >> 8) & 0x80)
     {
         bool flag = datGetFlag(805306541);
         s32 value = AnimationGetFirstValue();
@@ -93,7 +93,7 @@ bool btl::animation::Boss_0x0EF_F3::IsDown()
     {
         return IsDeath();
     }
-    if (static_cast<u8>(m_spUnit.m_p->m_pWork->m_Flags) & 0x80)
+    if (static_cast<u8>(m_spUnit.m_p->m_pWork->flags >> 8) & 0x80)
     {
         bool flag = datGetFlag(805306541);
         s32 value = AnimationGetFirstValue();

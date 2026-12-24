@@ -5,7 +5,7 @@
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E6_EED0Ev);
 #ifdef NON_MATCHING
 // 1/53 words differ
-s64 btl::animation::Boss_0x0E6_EE::IsInterruptible()
+bool btl::animation::Boss_0x0E6_EE::IsInterruptible()
 {
     bool flag = datGetFlag(0x30000081);
     s32 value = AnimationGetFirstValue();

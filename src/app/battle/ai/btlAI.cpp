@@ -35,7 +35,7 @@ void btl::AI::Start(btl::Package *pkg, char future)
     bool isEnemy;
     {
         gfw::SmartPointer<btl::Unit> spUnit(m_spAction.m_p->m_spUnit);
-        isEnemy = datIsEnemy((datUnit *)spUnit.m_p->m_pWork);
+        isEnemy = datIsEnemy(spUnit.m_p->m_pWork);
     }
     if (isEnemy)
     {
@@ -43,7 +43,7 @@ void btl::AI::Start(btl::Package *pkg, char future)
         return;
     }
     gfw::SmartPointer<btl::Unit> spUnit(m_spAction.m_p->m_spUnit);
-    m_PersonaID = datPersonaGetID(datGetID((datUnit *)spUnit.m_p->m_pWork));
+    m_PersonaID = datPersonaGetID(datGetID(spUnit.m_p->m_pWork));
 }
 #else
 INCLUDE_ASM(_ZN3btl2AI5StartEPNS_7PackageEc);

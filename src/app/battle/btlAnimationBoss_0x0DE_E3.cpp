@@ -5,7 +5,7 @@
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E3D0Ev);
 bool btl::animation::Boss_0x0DE_E3::CanAct()
 {
-    if ((m_spUnit.m_p->m_pWork->unk2[0] & 4) != 0) {
+    if ((m_spUnit.m_p->m_pWork->flags & 0x40000) != 0) {
         return true;
     }
     if (AnimationGetFirstValue() == 0) {

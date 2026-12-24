@@ -10,7 +10,7 @@ bool btl::animation::Boss_0x0E4_E5::IsEndMotion()
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::animation::Boss_0x0E4_E5::IsAttackMotion()
+bool btl::animation::Boss_0x0E4_E5::IsAttackMotion()
 {
     return 0;
 }
@@ -21,7 +21,7 @@ INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E4_E514IsAttackMotionEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E4_E55DeathEfcfc);
 bool btl::animation::Boss_0x0E4_E5::IsDeath()
 {
-    if (datGetID((datUnit *)m_spUnit.m_p->m_pWork) == 228)
+    if (datGetID(m_spUnit.m_p->m_pWork) == 228)
     {
         return false;
     }
