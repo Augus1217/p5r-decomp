@@ -1055,7 +1055,7 @@ s32 fldPublicShopCall(void);
 s32 fclPublicShopTvGetState(void);
 s64 fldPublicShopIsRunning(void);
 s64 fclPublicShopGetBuyTypeNum(s32 a1);
-s32 fclPublicShopGetItemId(s64 a1, s64 a2);
+u16 fclPublicShopGetItemId(s32 choice, s32 index);
 s32 fclPublicShopGetItemBuyNum(s32 choice, s32 itemId);
 s32 fclPublicShopCheckSetItem(s64 a1, s64 a2);
 s64 fclShopBaseGetPackState(s32 a1);

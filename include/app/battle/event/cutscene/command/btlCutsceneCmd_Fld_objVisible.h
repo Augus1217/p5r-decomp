@@ -10,8 +10,8 @@ class CutsceneCmd_Fld_objVisible : public CutsceneCmd_Base
 {
 public:
     s32 m_objectID; ///< 0x58
-    bool m_visible; ///< 0x5C
-    bool m_visibleBefore; ///< 0x5D
+    u8 m_visible; ///< 0x5C
+    u8 m_visibleBefore; ///< 0x5D
 
     virtual ~CutsceneCmd_Fld_objVisible();
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);

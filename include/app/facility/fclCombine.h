@@ -366,7 +366,7 @@ void *fclCombineSearchMain(gfdTask *proc, f32 deltaTime);
 void fclCombineSetSpecialMode(s64 a1);
 s64 fclCmbCheckTableFlag(void);
 s32 fclCmbMiscNop(void);
-s64 fclCmbMiscSchedulerStub(void);
+s32 fclCmbMiscSchedulerStub(void);
 s64 fclCmbMiscGetBaseChance(void);
 s64 fclCombineAddSpecialGauge(s64 a1);
 s64 fclCmbMiscGetCount(void);

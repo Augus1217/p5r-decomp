@@ -197,7 +197,7 @@ extern "C" {
 s32 fclScript_CALL_WEAPON_SHOP(void);
 s32 fclScript_CALL_WEAPON_SHOP_EX(void);
 s32 fclScript_CALL_WEAPON_SHOP_DATA_LOAD(void);
-s64 fclScript_CALL_WEAPON_SHOP_END(void);
+s32 fclScript_CALL_WEAPON_SHOP_END(void);
 s32 fclScript_CALL_ITEM_SHOP(void);
 s32 fclScript_CALL_ITEM_SHOP_EX(void);
 s32 fclScriptCallItemShop(void);
@@ -229,7 +229,7 @@ s64 fclScript_SET_PUBLIC_SHOP_CHOICE_ITEM_DISCOUNT(void);
 s64 fclScript_CALL_MEMENTOS_SHOP(void);
 s64 fclScript_CALL_VINTAGE_SHOP(void);
 s64 fclScript_GET_VINTAGE_SHOP_SELL_NUM(void);
-s64 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void);
+s32 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void);
 s64 fclScript_CHECK_HAVE_INCENSE(void);
 s64 fclScript_FCL_SET_CUSTOM_TYPE(void);
 s32 fclScript_CALL_QUEST_DAYTIME(void);

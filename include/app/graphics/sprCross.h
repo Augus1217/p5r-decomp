@@ -1095,7 +1095,7 @@ OFFSET_ASSERT(sprCrossWordWordEntry, len, 8);
 extern "C" {
 #endif
 s64 sprCrossWordTaskUpdate(gfdTask *a1);
-s64 subCrossWordTaskStart(s64 a1);
+void subCrossWordTaskStart(s64 a1);
 f32 sprCrossWordInitBoard(sprCrossWordBoard *a0);
 void sprCrossWordMoveCursor(sprCrossWordCursor *a0, s32 a1, s32 a2);
 s32 sprCrossWordCheckCursorWord(sprCrossWordWordCheck *a0);

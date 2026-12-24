@@ -644,7 +644,7 @@ gfdTask *itfChatDrawConsumeFlag(gfdTask *a0);
 gfdTask *itfChatDrawClearParticles(void);
 gfdTask *itfChatDrawAddParticle(s16 a1);
 gfdTask *itfChatDrawCheckFlag(void);
-s64 itfChatIsIdle(gfdTask *a0);
+s32 itfChatIsIdle(gfdTask *pTask);
 gfdTask *itfChatDrawPolyRender(u32 a0, f32 a1);
 gfdTask *itfChatDrawGetPolyParam(itfChatPos *a0, u32 *a1);
 void itfChatEffectSetState(itfChatEffectStateView *a0, char a1);

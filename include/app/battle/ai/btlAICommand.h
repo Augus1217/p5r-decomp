@@ -2176,7 +2176,7 @@ s32 btlAICommandCheckFrIdHojo2(btlAICommandActionPtr *a0, u32 a1, u32 a2);
 s64 btlAICommandCheckFalseStub(void);
 s32 btlAICommandCheckIdEnemyBadAll(void);
 s32 btlAICommandCheckEnIdHojo2(btlAICommandActionPtr *a0, u32 a1, u32 a2);
-s64 btlAICommandCheckFalseAux(void);
+s32 btlAICommandCheckFalseAux(void);
 bool btlAICommandCheckWall(btlAICommandActionPtr *a0, u32 a1);
 s32 btlAICommandCheckNone(void);
 bool btlAICommandCheckNotMyHojo2(btlAICommandActionPtr *actionPtr, s64 supportId);

@@ -88,7 +88,7 @@ OFFSET_ASSERT(cmpTitleDraw, unk108, 272);
 extern "C" {
 void cmpGameSequenceTaskKill(void);
 void cmpSetFlag(bool enable);
-s64 cmpConfigInitFlagSet(void);
+void cmpConfigInitFlagSet(void);
 gfdTask *cmpGameSequenceStart(void);
 gfdTaskHandle *cmpResrcSetup(void);
 bool cmpCheckMemoryCardReady(gfdTask *task);

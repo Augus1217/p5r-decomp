@@ -67,9 +67,9 @@ public:
     virtual s64 Open();
     virtual s64 SessionUpdate();
     virtual bool IsProtocolRegistered();
-    virtual s64 IsEmpty();
+    virtual bool IsEmpty();
     virtual s64 PiaDummyJoinStart(s64 a0, s32 a1, s64 a2);
-    virtual s64 Close();
+    virtual bool Close();
     virtual s64 IsBusy();
     virtual s64 PiaIsProtocolReady();
     virtual s64 PiaDummyJoinPoll(u32 *a0, s64 a1, void *a2, u32 *a3);
@@ -78,7 +78,7 @@ public:
     virtual s64 IsReady();
     virtual s64 GetRandomPeer(u64 *a0);
     virtual s64 GetStationNumber();
-    virtual s64 IsConnected();
+    virtual bool IsConnected();
     virtual void Reset();
     virtual long double PiaDebugPrintMemberIds();
 };

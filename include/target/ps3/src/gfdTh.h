@@ -201,7 +201,7 @@ OFFSET_ASSERT(gfdThJobTailArg, pData, 8);
 extern "C" {
 #endif
 s64(*(*gfdThJobEPLBehaviorUpdateSetup(s64(*(*result))(u32 **), s64(*a1)(u32 **), f32 a3)))(u32 **);
-s64 gfdThJobEPLBehaviorUpdate(u32 **a1);
+void gfdThJobEPLBehaviorUpdate(u32 **a1);
 s64 gfdThJobEPLBehaviorCreateJobData(void);
 void gfdThJobEPLBehaviorReleaseJobData(void);
 void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *a0, gfdEPLParticle *pParticle);

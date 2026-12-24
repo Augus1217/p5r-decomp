@@ -96,7 +96,7 @@ f32 fldCurveSplineSolve(fldCurve_t *a1);
 char IsSplineType(s32 a_type);
 fldCurve_t *fldCurveAllocate(s32 num);
 fldCurve_t *fldCurveAllocateFromMaxSpline(void *pData);
-s64 fldCurveFree(fldCurve_t *a0);
+void fldCurveFree(fldCurve_t *a_pCurve);
 fldCurve_t *fldCurveClone(fldCurve_t *pSrc);
 f32 fldCurveGetCtrlPntRatio(fldCurve_t *pCurve, s32 index);
 f32 fldCurveGetPathTotalLength(fldCurve_t *a0);

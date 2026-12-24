@@ -441,13 +441,13 @@ u32 *fclVintageShopNumSelectInit(fclVintageShopSelectView *a0, fclVintageShopNum
 u32 *fclVintageShopConfirmSelectInit(fclVintageShopSelectView *a0);
 f32 fclShopArcanaDraw(fclShopArcanaWork *a0, fclShopArcanaDrawWork *a1, u8 a2);
 s64 fclVintageShopUpdate(gfdTask *a1);
-s64 fclVintageShopEnd(gfdTask *a0);
+void fclVintageShopEnd(gfdTask *pTask);
 s64 fclVintageShopStart(void);
 s32 fclVintageShopGetResult(void);
 s64 fclVintageShopGetSellNum(void);
 s32 fclVintageShopBuildItemList(fclVintageShopItemListWork *a0);
 s64 fclVintageShopAkumaTaskUpdate(gfdTask *a1);
-s64 fclVintageShopRelease(gfdTask *a0);
+void fclVintageShopRelease(gfdTask *pTask);
 s64 fclVintageShopDrawMain(s64 a0, fclVintageShopDrawWork *a1);
 s32 fclVintageShopAnimUpdate(fclPsTitleAnimWork *a0);
 void fclVintageShopGetSlotOffset(fclVintageShopDrawState *a0, s32 a1, char a2, fclVintageShopQuadOffset *a3);

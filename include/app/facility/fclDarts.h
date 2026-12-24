@@ -159,7 +159,7 @@ extern "C" {
 s64 fclDartsBatonTouchStart(s64 a1, s64 a2);
 s64 fclDartsBatonTouchUpdate(gfdTask *a0, long double a1);
 s64 fclScript_START_DARTS_BATONTOUCH(void);
-s64 fclDartsBatonTouchUpdateTweens(s64 a1, f64 a2);
+void fclDartsBatonTouchUpdateTweens(void *pState, f32 delta);
 s64 fclDartsRankDraw(s64 a0, fclDartsRankDrawState *a1);
 extern u32 fclDartsRankColors[11] HIDDEN;
 extern f32 fclDartsRankLayoutA[22] HIDDEN;

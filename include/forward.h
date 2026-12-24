@@ -17512,7 +17512,6 @@ namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { namespa
 namespace gfw { struct Quat; }
 namespace gfw { struct RGBAByte; }
 namespace gfw { class Scene; }
-namespace gfw { struct Scene_40_t; }
 namespace gfw { struct Scene_8_t; }
 namespace gfw { template <class T0 = void> class SmartPointer; }
 namespace gfw { class SmartPointerBase; }

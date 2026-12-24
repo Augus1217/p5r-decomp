@@ -756,7 +756,7 @@ s64 netSessionUpdate(appNetPeerList_t *a1);
 s32 nxNetSessionRegisterEvents(appNetPeerList_t *a0);
 s64 nxNetSessionInfoInit(netSessionCreateParam *a0);
 s64 nxNetSessionInfoDestroy(u64 *a1);
-s64 nxNetPiaObjectDestroyThunk(s64 a1);
+void nxNetPiaObjectDestroyThunk(nn::pia::nex::NexCreateSessionSetting *pSetting);
 bool netIsProtocolRegistered(appNetProtocolQuery *a0);
 extern u8 *(*nxNetStandardAllocatorTypeSlot)(u8 *) HIDDEN;
 extern s64(*nxNetSessionManagerTypeSlot)(u64 *) HIDDEN;

@@ -33,10 +33,7 @@ class Scene
 public:
     gfw::Scene_8_t *m_pEntity; ///< 0x8
     gfw::SmartPointer<gfw::Stage> m_spStage; ///< 0x10
-    s64 m_pHead; ///< 0x30
-    s64 m_pSceneList; ///< 0x38
-    gfw::Scene_40_t *m_pTail; ///< 0x40
-    s64 m_pSubObject; ///< 0x48
+    gfw::SmartPointer<gfw::Environment> m_spEnvironmentFx; ///< 0x30
     s64 m_pCamera; ///< 0x50
     gfw::SmartPointer<gfw::Environment> m_spEnvironment; ///< 0x58
     void *m_pPrevCamera; ///< 0x78
@@ -60,27 +57,12 @@ public:
 SIZE_ASSERT(gfw::Scene, 136);
 OFFSET_ASSERT(gfw::Scene, m_pEntity, 8);
 OFFSET_ASSERT(gfw::Scene, m_spStage, 16);
-OFFSET_ASSERT(gfw::Scene, m_pHead, 48);
-OFFSET_ASSERT(gfw::Scene, m_pSceneList, 56);
-OFFSET_ASSERT(gfw::Scene, m_pTail, 64);
-OFFSET_ASSERT(gfw::Scene, m_pSubObject, 72);
+OFFSET_ASSERT(gfw::Scene, m_spEnvironmentFx, 48);
 OFFSET_ASSERT(gfw::Scene, m_pCamera, 80);
 OFFSET_ASSERT(gfw::Scene, m_spEnvironment, 88);
 OFFSET_ASSERT(gfw::Scene, m_pPrevCamera, 120);
 OFFSET_ASSERT(gfw::Scene, m_Scale, 128);
 OFFSET_ASSERT(gfw::Scene, unk7c, 132);
-
-namespace gfw { 
-/// Size 0x10.
-struct Scene_40_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 m_pNext; ///< 0x8
-};
-}
-SIZE_ASSERT(gfw::Scene_40_t, 16);
-OFFSET_ASSERT(gfw::Scene_40_t, unk0, 0);
-OFFSET_ASSERT(gfw::Scene_40_t, m_pNext, 8);
 
 namespace gfw { 
 /// Size 0x58.
