@@ -22,8 +22,27 @@ btl::event::CutsceneCmd_Fld_objColor::CutsceneCmd_Fld_objColor()
     m_EndColorA = 0;
     m_Mode = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+btl::event::CutsceneCmd_Fld_objColor::CutsceneCmd_Fld_objColor()
+{
+    m_Mode = 0;
+    m_ColorR = 0;
+    m_ColorG = 0;
+    m_ColorB = 0;
+    m_ColorA = 0;
+    m_EndColorR = 0;
+    m_EndColorG = 0;
+    m_EndColorB = 0;
+    m_EndColorA = 0;
+    m_type = 87;
+}
 #else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Fld_objColorC1Ev);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -31,15 +50,19 @@ INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Fld_objColorC1Ev);
 btl::event::CutsceneCmd_Fld_objColor::~CutsceneCmd_Fld_objColor()
 {
 }
+
 #else
-INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Fld_objColorD1Ev);
+btl::event::CutsceneCmd_Fld_objColor::~CutsceneCmd_Fld_objColor()
+{
+}
+
 #endif
 
 #ifdef NON_MATCHING
 // 34/50 words differ
 // D0 is emitted with the D1 definition
 #else
-INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Fld_objColorD0Ev);
+// emitted with the D1 definition
 #endif
 
 void btl::event::CutsceneCmd_Fld_objColor::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
@@ -260,8 +283,87 @@ void btl::event::CutsceneCmd_Fld_objColor::Run(btl::event::CutsceneCmdPackage *a
     }
     gfdMeshSetMaterialColor(pMesh, gfdRGBAFloatToUInt32(&color));
 }
+
+#else
+#ifdef NON_MATCHING
+// 40/132 words differ
+void btl::event::CutsceneCmd_Fld_objColor::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
+{
+    gfdRGBAFloat color = {};
+    if ((m_flg & 4) == 0)
+    {
+        m_EndColorR = -1;
+        m_EndColorG = -1;
+        m_EndColorB = -1;
+        m_EndColorA = -1;
+    }
+    f32 t = 1.0f;
+    if (m_fLife != 0.0f)
+    {
+        t = a_fElapsedTime / m_fLife;
+    }
+    f32 r = (t < 1.0f ? t : 1.0f);
+    if (t < 0.0f)
+    {
+        r = 0.0f;
+    }
+    r = (r > 0.0f ? r : 0.0f);
+    switch (m_Mode)
+    {
+    case 0:
+        r = r * r;
+        break;
+    case 1:
+        r = 1.0f - (1.0f - r) * (1.0f - r);
+        break;
+    case 3:
+        r = (j_sinf_got(r * 3.14159265f + -1.57079633f) + 1.0f) * 0.5f;
+        break;
+    case 4:
+    {
+        f32 s = (j_sinf_got(r * 3.14159265f + -1.57079633f) + 1.0f) * 0.5f;
+        f32 u = (s < 1.0f ? s : 1.0f) * 3.14159265f + -1.57079633f;
+        if (s < 0.0f)
+        {
+            u = -1.57079633f;
+        }
+        r = (j_sinf_got(u) + 1.0f) * 0.5f;
+        break;
+    }
+    default:
+        break;
+    }
+    u8 colorR = m_ColorR;
+    u8 colorG = m_ColorG;
+    u8 colorB = m_ColorB;
+    u8 colorA = m_ColorA;
+    u8 endColorR = m_EndColorR;
+    u8 endColorG = m_EndColorG;
+    u8 endColorB = m_EndColorB;
+    u8 endColorA = m_EndColorA;
+    f32 startR = colorR / 255.0f;
+    f32 startG = colorG / 255.0f;
+    f32 startB = colorB / 255.0f;
+    f32 startA = colorA / 255.0f;
+    f32 endR = endColorR / 255.0f;
+    f32 endG = endColorG / 255.0f;
+    f32 endB = endColorB / 255.0f;
+    f32 endA = endColorA / 255.0f;
+    color.r = endR + r * (startR - endR);
+    color.g = endG + r * (startG - endG);
+    color.b = endB + r * (startB - endB);
+    color.a = endA + r * (startA - endA);
+    gfdMesh *pMesh = nullptr;
+    if (a_pPackage->m_pResrcUnit)
+    {
+        pMesh = appResrcGetMesh(a_pPackage->m_pResrcUnit);
+    }
+    gfdMeshSetMaterialColor(pMesh, gfdRGBAFloatToUInt32(&color));
+}
 #else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Fld_objColor3RunEPNS0_18CutsceneCmdPackageEf);
+#endif
+
 #endif
 
 #endif

@@ -5,6 +5,8 @@
 #include "app/resource/resrcApp.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "app/resource/resrcManager.h"
 
 void btl::event::CutsceneCmd_Fld_objPos::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
 {
@@ -63,6 +65,7 @@ btl::event::CutsceneCmd_Fld_objLoad::CutsceneCmd_Fld_objLoad()
 btl::event::CutsceneCmd_Fld_objLoad::~CutsceneCmd_Fld_objLoad()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoadD1Ev);
 #endif
@@ -80,7 +83,29 @@ void btl::event::CutsceneCmd_Fld_objLoad::Read(void** a_pData, btl::event::Cutsc
 }
 
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad4LoadEv);
+#ifdef NON_MATCHING
+// 2/40 words differ
+bool btl::event::CutsceneCmd_Fld_objLoad::IsReady()
+{
+    appResrcUnit *pRes = m_pPackage->m_pResrcUnit;
+    if ((pRes->stat & 1) == 0)
+    {
+        return false;
+    }
+    gfdMesh *pMesh = appResrcGetMesh(pRes);
+    if (pMesh)
+    {
+        gfdMeshClearGeometryFlags(pMesh, 0x2000000);
+        gfdMeshSetStencilTestEnable(pMesh, true);
+        gfdMeshSetStencilOp(pMesh, 0, 0, 2);
+        gfdMeshSetStencilFunc(pMesh, 7, 102, 255);
+    }
+    return true;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad7IsReadyEv);
+#endif
+
 void btl::event::CutsceneCmd_Fld_objLoad::Reset(btl::event::CutsceneCmdPackage *a0)
 {
     appResrcUnit *pRes = a0->m_pResrcUnit;
@@ -102,12 +127,25 @@ void btl::event::CutsceneCmd_Fld_objLoad::Run(btl::event::CutsceneCmdPackage*, f
 {
 }
 
+#ifdef NON_MATCHING
+// 11/19 words differ
+btl::event::CutsceneCmd_Env_fadeOut::CutsceneCmd_Env_fadeOut()
+{
+    m_FadeMode = 0;
+    m_FadeTime = 10;
+    m_type = 96;
+    m_FadeFlag = 1;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutC1Ev);
+#endif
+
 #ifdef NON_MATCHING
 // 33/49 words differ
 btl::event::CutsceneCmd_Env_fadeOut::~CutsceneCmd_Env_fadeOut()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutD1Ev);
 #endif
@@ -134,12 +172,22 @@ void btl::event::CutsceneCmd_Env_fadeOut::Reset(btl::event::CutsceneCmdPackage *
     RequestFadeIn(m_FadeMode, 2);
 }
 
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_LC1Ev);
+btl::event::CutsceneCmd_padRumble_L::CutsceneCmd_padRumble_L()
+{
+    m_type = 68;
+    m_nPower = 0;
+    m_nOnceFrame = 0;
+    m_nOnceWait = 0;
+    m_nRumbleNum = 0;
+    m_bRumbleEnable = false;
+}
+
 #ifdef NON_MATCHING
 // 33/49 words differ
 btl::event::CutsceneCmd_padRumble_L::~CutsceneCmd_padRumble_L()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_LD1Ev);
 #endif

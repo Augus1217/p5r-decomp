@@ -4,6 +4,9 @@
 #include "app/resource/resrcApp.h"
 #include "target/core/src/graphics/gfdMesh.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "app/battle/event/cutscene/btlCutsceneExecute.h"
+#include "app/battle/event/cutscene/btlCutsceneData.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 btl::event::CutsceneCmd_Fld_objVisible::CutsceneCmd_Fld_objVisible()
 {
@@ -18,6 +21,7 @@ btl::event::CutsceneCmd_Fld_objVisible::CutsceneCmd_Fld_objVisible()
 btl::event::CutsceneCmd_Fld_objVisible::~CutsceneCmd_Fld_objVisible()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisibleD1Ev);
 #endif
@@ -102,8 +106,31 @@ void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage 
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/45 words differ
+void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
+{
+    if ((m_flg & 4) == 0) {
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a_pPackage->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+        if (pUnit) {
+            gfdMesh *pMesh = appResrcGetMesh(pUnit);
+            if (pMesh) {
+                bool visible = gfdMeshIsVisible(pMesh);
+                m_visibleBefore = visible;
+            }
+            appResrcSetVisible(pUnit, m_visible);
+            if (pMesh) {
+                gfdMeshSetCulled(pMesh, !m_visible);
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible3RunEPNS0_18CutsceneCmdPackageEf);
+#endif
+
 #endif
 
 #endif
@@ -162,8 +189,27 @@ void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackag
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/30 words differ
+void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackage *a0)
+{
+    if ((m_flg & 4) != 0) {
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+        if (pUnit) {
+            appResrcSetVisible(pUnit, m_visibleBefore);
+            gfdMesh *pMesh = appResrcGetMesh(pUnit);
+            if (pMesh) {
+                gfdMeshSetCulled(pMesh, m_visibleBefore == 0);
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible5ResetEPNS0_18CutsceneCmdPackageE);
+#endif
+
 #endif
 
 #endif

@@ -114,6 +114,7 @@ void btl::event::CutsceneCmd_Fld_objAnim::Run(btl::event::CutsceneCmdPackage *a_
         appResrcAnimationSetNext(a_pPackage->m_pResrcUnit, 0, nextId, nextTime, 1.0f, nextMode & 1);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objAnim3RunEPNS0_18CutsceneCmdPackageEf);
 #endif

@@ -7,7 +7,18 @@
 #include "target/core/src/graphics/gfdScene.h"
 #include "app/battle/gfw/src/core/gfwCamera.h"
 
+#ifdef NON_MATCHING
+// 2/21 words differ
+btl::event::CutsceneCmd_Cam_upshot::CutsceneCmd_Cam_upshot()
+{
+    m_type = 57;
+    m_fRotBase = 0.0f;
+    m_nCameraIdx = 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_upshotC1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_upshotD1Ev);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_upshotD0Ev);
 void btl::event::CutsceneCmd_Cam_upshot::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
@@ -30,6 +41,21 @@ void btl::event::CutsceneCmd_Cam_upshot::Reset(btl::event::CutsceneCmdPackage *a
         m_spAnimator.m_p->BackupCurrentCamera(pCamera);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/17 words differ
+void btl::event::CutsceneCmd_Cam_upshot::Reset(btl::event::CutsceneCmdPackage *a_pPackage)
+{
+    if ((m_flg & 4) != 0)
+    {
+        gfdRenderState *pState = gfdRenderGetState(0);
+        gfdCamera *pCamera = gfdSceneGetCamera(reinterpret_cast<gfdScene *>(pState));
+        m_spAnimator.m_p->BackupCurrentCamera(pCamera);
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_upshot5ResetEPNS0_18CutsceneCmdPackageE);
+#endif
+
 #endif

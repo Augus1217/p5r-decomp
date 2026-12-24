@@ -1,6 +1,9 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Fld_color.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "app/battle/gfw/src/core/gfwScene.h"
+#include "app/battle/gfw/src/core/gfwStage.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 
 btl::event::CutsceneCmd_Fld_color::CutsceneCmd_Fld_color()
 {
@@ -20,6 +23,7 @@ btl::event::CutsceneCmd_Fld_color::~CutsceneCmd_Fld_color()
 btl::event::CutsceneCmd_Fld_color::~CutsceneCmd_Fld_color()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Fld_colorD1Ev);
 #endif
@@ -60,6 +64,7 @@ btl::event::CutsceneCmd_Fld_colorState::CutsceneCmd_Fld_colorState()
 {
     m_type = 80;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_colorStateC1Ev);
 #endif

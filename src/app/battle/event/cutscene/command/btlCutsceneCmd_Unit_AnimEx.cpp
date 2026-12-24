@@ -8,8 +8,11 @@ btl::event::CutsceneCmd_Unit_AnimEx::CutsceneCmd_Unit_AnimEx()
     m_type = 62;
 }
 
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_AnimExD1Ev);
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_AnimExD0Ev);
+btl::event::CutsceneCmd_Unit_AnimEx::~CutsceneCmd_Unit_AnimEx()
+{
+}
+
+// D0 is emitted with the D1 definition
 void btl::event::CutsceneCmd_Unit_AnimEx::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
 {
     CutsceneCmd_Unit_Anim::Read(a_pData, a_pHeader);

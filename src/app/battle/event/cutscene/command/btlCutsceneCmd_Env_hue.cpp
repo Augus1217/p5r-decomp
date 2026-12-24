@@ -22,6 +22,7 @@ btl::event::CutsceneCmd_Env_hue::CutsceneCmd_Env_hue()
 btl::event::CutsceneCmd_Env_hue::~CutsceneCmd_Env_hue()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Env_hueD0Ev);
 #endif
@@ -89,6 +90,7 @@ INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Env_hueImmediate3RunEPNS0_18CutsceneCmdPa
 btl::event::CutsceneCmd_Env_hueImmediate::~CutsceneCmd_Env_hueImmediate()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Env_hueImmediateD1Ev);
 #endif

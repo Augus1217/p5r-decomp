@@ -14,11 +14,32 @@ btl::event::CutsceneCmd_Cam_helper::CutsceneCmd_Cam_helper()
     m_nObjectID = 0;
     m_nHelperID = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/15 words differ
+btl::event::CutsceneCmd_Cam_helper::CutsceneCmd_Cam_helper()
+{
+    m_type = 76;
+    m_pPackage = nullptr;
+    m_nObjectID = 0;
+    m_nHelperID = 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_helperC1Ev);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 7/9 words differ
+btl::event::CutsceneCmd_Cam_helper::~CutsceneCmd_Cam_helper()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_helperD0Ev);
+#endif
+
 void btl::event::CutsceneCmd_Cam_helper::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
 {
     ReadBaseData(a_pData);

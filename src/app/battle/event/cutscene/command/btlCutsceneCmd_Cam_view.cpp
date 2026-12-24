@@ -22,6 +22,21 @@ void btl::event::CutsceneCmd_Cam_view::Reset(btl::event::CutsceneCmdPackage *a0)
         a0->m_PosZ = 0;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/7 words differ
+void btl::event::CutsceneCmd_Cam_view::Reset(btl::event::CutsceneCmdPackage *a0)
+{
+    if ((m_flg & 4) != 0)
+    {
+        a0->m_PosZ = 0;
+        a0->m_PosY = 0x3F800000;
+        a0->m_PosX = 0;
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_view5ResetEPNS0_18CutsceneCmdPackageE);
+#endif
+
 #endif

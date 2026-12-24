@@ -18,7 +18,7 @@ btl::event::CutsceneCmd_Env_bright::CutsceneCmd_Env_bright()
 // 34/50 words differ
 // emitted with the D1 definition
 #else
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Env_brightD0Ev);
+// emitted with the D1 definition
 #endif
 
 void btl::event::CutsceneCmd_Env_bright::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
@@ -80,8 +80,32 @@ s64 btl::event::CutsceneCmd_Env_brightImmediate::Read(void **a0, btl::event::Cut
     m_bSpecular = value;
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/54 words differ
+s64 btl::event::CutsceneCmd_Env_brightImmediate::Read(void **a_ppData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    u8 value;
+
+    ReadBaseData(*a_ppData);
+    btl::event::CutsceneDataReader::Read8BitData(*a_ppData, &m_nBrightness, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(*a_ppData, &value, 1, 1);
+    m_bField = value;
+    btl::event::CutsceneDataReader::Read8BitData(*a_ppData, &value, 1, 1);
+    m_bUnit = value;
+    btl::event::CutsceneDataReader::Read8BitData(*a_ppData, &value, 1, 1);
+    m_bAmbient = value;
+    btl::event::CutsceneDataReader::Read8BitData(*a_ppData, &value, 1, 1);
+    m_bDiffuse = value;
+    btl::event::CutsceneDataReader::Read8BitData(*a_ppData, &value, 1, 1);
+    m_bSpecular = value;
+    return 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl5event31CutsceneCmd_Env_brightImmediate4ReadEPPvPKNS0_18CutsceneDataHeaderE);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl5event31CutsceneCmd_Env_brightImmediate3RunEPNS0_18CutsceneCmdPackageEf);
@@ -90,8 +114,12 @@ INCLUDE_ASM(_ZN3btl5event31CutsceneCmd_Env_brightImmediate3RunEPNS0_18CutsceneCm
 btl::event::CutsceneCmd_Env_bright::~CutsceneCmd_Env_bright()
 {
 }
+
 #else
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Env_brightD1Ev);
+btl::event::CutsceneCmd_Env_bright::~CutsceneCmd_Env_bright()
+{
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -99,6 +127,10 @@ INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Env_brightD1Ev);
 btl::event::CutsceneCmd_Env_brightImmediate::~CutsceneCmd_Env_brightImmediate()
 {
 }
+
 #else
-INCLUDE_ASM(_ZN3btl5event31CutsceneCmd_Env_brightImmediateD0Ev);
+btl::event::CutsceneCmd_Env_brightImmediate::~CutsceneCmd_Env_brightImmediate()
+{
+}
+
 #endif

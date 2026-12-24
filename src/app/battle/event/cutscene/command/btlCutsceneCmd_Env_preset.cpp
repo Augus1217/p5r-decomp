@@ -14,6 +14,7 @@ btl::event::CutsceneCmd_Env_preset::~CutsceneCmd_Env_preset()
 btl::event::CutsceneCmd_Env_preset::~CutsceneCmd_Env_preset()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Env_presetD1Ev);
 #endif

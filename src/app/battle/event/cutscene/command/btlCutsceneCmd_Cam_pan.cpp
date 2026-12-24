@@ -3,7 +3,19 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_move.h"
 
+#ifdef NON_MATCHING
+// 11/17 words differ
+btl::event::CutsceneCmd_Cam_pan::CutsceneCmd_Cam_pan()
+{
+    m_fPanRadHorizon = 0.0f;
+    m_fPanRadVertical = 0.0f;
+    m_interpolationType = 3;
+    m_type = 73;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Cam_panC1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Cam_panD0Ev);
 void btl::event::CutsceneCmd_Cam_pan::Read(void **a0, btl::event::CutsceneDataHeader *a1)
 {
@@ -51,8 +63,28 @@ void btl::event::CutsceneCmd_Cam_pan::Reset(btl::event::CutsceneCmdPackage *a0)
         btlEventCmdCamSetLookAt(reinterpret_cast<btlCutscenePackage *>(a0), reinterpret_cast<btlCameraEye *>(pEye), &target);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/21 words differ
+void btl::event::CutsceneCmd_Cam_pan::Reset(btl::event::CutsceneCmdPackage *a0)
+{
+    if ((m_flg & 4) != 0)
+    {
+        f32 z = m_v3PosBefore.m_Vec.z + m_v3LookDirBefore.m_Vec.z;
+        f32 y = m_v3PosBefore.m_Vec.y + m_v3LookDirBefore.m_Vec.y;
+        f32 x = m_v3PosBefore.m_Vec.x + m_v3LookDirBefore.m_Vec.x;
+        btlCameraTargetPosition target;
+        target.x = x;
+        target.y = y;
+        target.z = z;
+        btlEventCmdCamSetLookAt(reinterpret_cast<btlCutscenePackage *>(a0), reinterpret_cast<btlCameraEye *>(&m_v3PosBefore), &target);
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Cam_pan5ResetEPNS0_18CutsceneCmdPackageE);
+#endif
+
 #endif
 
 #endif

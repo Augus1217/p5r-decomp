@@ -18,6 +18,7 @@ btl::event::CutsceneCmd_Gui_damagePanel::CutsceneCmd_Gui_damagePanel()
 btl::event::CutsceneCmd_Gui_damagePanel::~CutsceneCmd_Gui_damagePanel()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Gui_damagePanelD1Ev);
 #endif

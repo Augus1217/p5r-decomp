@@ -3,8 +3,22 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_moveC1Ev);
+#ifdef NON_MATCHING
+// 63/64 words differ
+btl::event::CutsceneCmd_Unit_move::~CutsceneCmd_Unit_move()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_moveD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 1/1 words differ
+// D0 is emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_moveD0Ev);
+#endif
+
 void btl::event::CutsceneCmd_Unit_move::Read(void **a0, btl::event::CutsceneDataHeader const *a1)
 {
     f32 x;

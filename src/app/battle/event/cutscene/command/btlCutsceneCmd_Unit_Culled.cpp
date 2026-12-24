@@ -13,7 +13,22 @@ void btl::event::CutsceneCmd_Unit_Culled::Read(void *&a_pData, btl::event::Cutsc
 }
 
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_Culled11RunWithListEPKN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEEc);
+#ifdef NON_MATCHING
+// 81/86 words differ
+void btl::event::CutsceneCmd_Unit_Culled::Run(btl::event::CutsceneCmdPackage *a0)
+{
+    if ((m_flg & 4) != 0)
+    {
+        return;
+    }
+    gfw::PointerList<gfw::SmartPointer<btl::Action> > list{};
+    GetProcessUnitFromArea(a0, m_spArea, &list);
+    RunWithList(&list, m_bCulled);
+}
+#else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_Culled3RunEPNS0_18CutsceneCmdPackageE);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_Culled5ResetEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN15btlItemNodeListD0Ev);
 s64 btlItemNodeList::NewItem(long a0, long a3, long a4)

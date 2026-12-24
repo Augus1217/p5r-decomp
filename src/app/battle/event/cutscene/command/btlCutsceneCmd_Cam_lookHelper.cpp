@@ -1,6 +1,9 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_lookHelper.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "app/battle/gfw/src/core/gfwScene.h"
+#include "app/battle/gfw/src/core/gfwStage.h"
+#include "target/core/src/graphics/gfdNode.h"
 
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_lookHelperC1Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_lookHelperD0Ev);
@@ -13,4 +16,30 @@ void btl::event::CutsceneCmd_Cam_lookHelper::Read(void **a0, btl::event::Cutscen
 
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_lookHelper3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(btlCutsceneGetNodeHelperMatrixThunk);
+#ifdef NON_MATCHING
+// 135/153 words differ
+gfdNode *btlCutsceneGetNodeHelperMatrix(btlCutscenePackageResource *a0, gfw::Matrix4 *a1, u32 a2, s64 a3)
+{
+    btl::Package *pPackage = reinterpret_cast<btl::Package *>(a0);
+    if (static_cast<u32>(a3) != 0)
+    {
+        appResrcUnit *pRes = appResrcSearchCustom(13, -1, static_cast<u16>(pPackage->m_EnvironmentMajor), static_cast<s32>(a3), -1, -1);
+        if (pRes != nullptr)
+        {
+            gfdNode *pNode = appResrcFindHelperID(pRes, a2);
+            if (pNode != nullptr)
+            {
+                a1->m_Mat = *gfdNodeGetWorldTransform(pNode);
+                return reinterpret_cast<gfdNode *>(1);
+            }
+            return nullptr;
+        }
+        return nullptr;
+    }
+    gfw::SmartPointer<gfw::Stage> spStage = gfw::SmartPointer<gfw::Scene>(pPackage->m_spScene)->m_spStage;
+    bool found = spStage->GetMatrixByHelperID(*a1, a2);
+    return found ? reinterpret_cast<gfdNode *>(1) : nullptr;
+}
+#else
 INCLUDE_ASM(btlCutsceneGetNodeHelperMatrix);
+#endif

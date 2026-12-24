@@ -18,10 +18,33 @@ btl::event::CutsceneCmd_Unit_Color::CutsceneCmd_Unit_Color()
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/23 words differ
+btl::event::CutsceneCmd_Unit_Color::CutsceneCmd_Unit_Color()
+    : m_rgba()
+{
+    m_listBasis.m_pTail = nullptr;
+    m_listBasis.m_Count = 0;
+    m_listBasis.m_pHead = nullptr;
+    m_type = 36;
+    m_interpolationType = 3;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_ColorC1Ev);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 63/64 words differ
+btl::event::CutsceneCmd_Unit_Color::~CutsceneCmd_Unit_Color()
+{
+    ClearList();
+}
+#else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_ColorD1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_Color9ClearListEv);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_ColorD0Ev);
 void btl::event::CutsceneCmd_Unit_Color::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)

@@ -14,8 +14,13 @@ bool btl::animation::Boss_0x0E4_E5::IsAttackMotion()
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E4_E514IsAttackMotionEv);
+bool btl::animation::Boss_0x0E4_E5::IsAttackMotion()
+{
+    return false;
+}
+
 #endif
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E4_E55DeathEfcfc);

@@ -27,8 +27,31 @@ bool btl::animation::Boss_0x0E6_EE::IsInterruptible()
     }
     return 1;
 }
+
 #else
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E6_EE15IsInterruptibleEv);
+bool btl::animation::Boss_0x0E6_EE::IsInterruptible()
+{
+    bool flag = datGetFlag(0x30000081);
+    s32 value = AnimationGetFirstValue();
+    if (flag)
+    {
+        if (value != 15)
+        {
+            return false;
+        }
+    }
+    else if (value != 0
+        && AnimationGetFirstValue() != 24
+        && AnimationGetFirstValue() != 2
+        && AnimationGetFirstValue() != 21
+        && AnimationGetFirstValue() != 25
+        && !IsProvoke())
+    {
+        return false;
+    }
+    return true;
+}
+
 #endif
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E6_EE4PlayEccefe);
@@ -39,6 +62,7 @@ bool btl::animation::Boss_0x0E6_EE::IsDown()
 {
     return IsIdle();
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E6_EE6IsDownEv);
 #endif

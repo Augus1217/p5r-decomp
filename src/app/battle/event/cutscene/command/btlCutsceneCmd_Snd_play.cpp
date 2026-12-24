@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Snd_play.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_state.h"
 
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Fld_HDR_resetC1Ev);
 #ifdef NON_MATCHING
@@ -9,8 +10,13 @@ void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *a0)
 {
     a0->CutsceneCmd_Base::~CutsceneCmd_Base();
 }
+
 #else
-INCLUDE_ASM(btlCutsceneCmdDestructEffectList);
+void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *a0)
+{
+    a0->CutsceneCmd_Base::~CutsceneCmd_Base();
+}
+
 #endif
 
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Fld_HDR_resetD0Ev);
@@ -34,7 +40,11 @@ void btl::event::CutsceneCmd_Unit_anim::Load(void **reader)
 
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_anim6UpdateEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_motionC1Ev);
-INCLUDE_ASM(btlCutsceneCmdDestructTargetList);
+void btlCutsceneCmdDestructTargetList(btl::event::CutsceneCmd_Unit_state *a0)
+{
+    a0->CutsceneCmd_Base::~CutsceneCmd_Base();
+}
+
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_motionD0Ev);
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Env_color4LoadEPPvPj);
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Env_color6UpdateEPNS0_18CutsceneCmdPackageEf);

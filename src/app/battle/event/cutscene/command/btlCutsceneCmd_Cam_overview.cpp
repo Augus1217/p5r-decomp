@@ -11,6 +11,7 @@ btl::event::CutsceneCmd_Cam_overview::CutsceneCmd_Cam_overview()
 btl::event::CutsceneCmd_Cam_overview::~CutsceneCmd_Cam_overview()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Cam_overviewD1Ev);
 #endif
