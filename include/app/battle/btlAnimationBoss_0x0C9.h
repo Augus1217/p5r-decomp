@@ -21,7 +21,7 @@ public:
     s64 StartMotion(char a0, char a1, long double a2, long double a3, long double a4);
     s64 StartMotionNoBlend(bool a0, bool a3, f32 a4, f32 a5, f32 a6);
     virtual char IsStandby();
-    s64 HasDeathMotion();
+    bool HasDeathMotion();
     s64 StartMotionDefault(bool a0, bool a1);
     virtual bool IsDamaged();
     void PlayFaceMotion();

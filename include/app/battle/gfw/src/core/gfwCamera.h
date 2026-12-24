@@ -17,7 +17,7 @@ public:
     void CopyCurrentSceneCamera(u32 no);
     void SetViewTransform(_VmathMatrix4 *a0);
     void SetViewTransform(gfw::Point3 const&eye, gfw::Point3 const&target, gfw::Vec3 const&up);
-    void GetViewTransform() const;
+    gfw::Matrix4 GetViewTransform() const;
     void SetNearClipPlane(f32 fClip);
     f32 GetNearClipPlane();
     void SetFarClipPlane(f32 fClip);

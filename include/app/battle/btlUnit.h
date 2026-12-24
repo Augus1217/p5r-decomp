@@ -42,8 +42,8 @@ public:
         f32 m_Radius; ///< 0x24
         u8 m_unk28[8]; ///< 0x28
     };
-    btl::Unit_8_t *m_pWork; ///< 0x8
-    void *m_pFutureWork; ///< 0x10
+    datUnit *m_pWork; ///< 0x8
+    datUnit *m_pFutureWork; ///< 0x10
     gfw::SmartPointer<gfw::Actor> m_spActor; ///< 0x18
     gfw::SmartPointer<btl::Control> m_spControl; ///< 0x38
     gfw::SmartPointer<btl_Unit_Visible> m_spVisible; ///< 0x58
@@ -469,26 +469,6 @@ struct Unit_188_t_0_t
 SIZE_ASSERT(btl::Unit_188_t_0_t, 16);
 OFFSET_ASSERT(btl::Unit_188_t_0_t, unk0, 0);
 OFFSET_ASSERT(btl::Unit_188_t_0_t, m_pfnHandle, 8);
-
-namespace btl { 
-/// Size 0xC.
-struct Unit_8_t
-{
-    u8 unk0[1]; ///< 0x0
-    s8 m_Flags; ///< 0x1
-    u8 unk2[2]; ///< 0x2
-    s16 m_Index; ///< 0x4
-    u8 unk6[2]; ///< 0x6
-    s32 m_VisualTableId; ///< 0x8
-};
-}
-SIZE_ASSERT(btl::Unit_8_t, 12);
-OFFSET_ASSERT(btl::Unit_8_t, unk0, 0);
-OFFSET_ASSERT(btl::Unit_8_t, m_Flags, 1);
-OFFSET_ASSERT(btl::Unit_8_t, unk2, 2);
-OFFSET_ASSERT(btl::Unit_8_t, m_Index, 4);
-OFFSET_ASSERT(btl::Unit_8_t, unk6, 6);
-OFFSET_ASSERT(btl::Unit_8_t, m_VisualTableId, 8);
 
 /// Size 0x150.
 typedef struct btlCutsceneUnitResetView_tag

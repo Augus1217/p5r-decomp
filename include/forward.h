@@ -16623,7 +16623,6 @@ namespace btl { struct Unit_188_t; }
 namespace btl { struct Unit_188_t_0_t; }
 namespace btl { struct Unit_30_t_0_t; }
 namespace btl { struct Unit_30_t_148_t; }
-namespace btl { struct Unit_8_t; }
 namespace btl { namespace action { class Participate; } }
 namespace btl { namespace action { struct Participate_7978_t_20_t; } }
 namespace btl { namespace action { struct Participate_7978_t_28_t; } }

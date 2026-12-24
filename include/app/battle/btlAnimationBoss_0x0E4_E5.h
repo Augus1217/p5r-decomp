@@ -15,7 +15,7 @@ public:
     virtual bool IsDeath();
     Boss_0x0E4_E5(gfw::SmartPointer<btl::Unit> a0);
     bool IsEndMotion();
-    s64 IsAttackMotion();
+    bool IsAttackMotion();
     s64 PlayAnim(s32 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
     void SetupFaceAnim();
 };

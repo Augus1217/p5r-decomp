@@ -541,5 +541,5 @@ void bulletStepStateAdvance(bulletStepState *state, f32 dt);
 extern s64(*bulletFreeFunc)(void) HIDDEN;
 }
 
-s64 btAlignedAllocInternal(u32 a0, s32 a1);
+void *btAlignedAllocInternal(u32 size, s32 alignment);
 void btAlignedFreeInternal(void *a0);

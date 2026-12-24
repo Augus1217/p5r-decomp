@@ -15,7 +15,7 @@ public:
     virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3);
     virtual gfdAnimController *GetAnimController();
     Boss_0x0E6_EE(gfw::SmartPointer<btl::Unit> a0);
-    s64 IsInterruptible();
+    bool IsInterruptible();
     s64 Play(char a0, char a3, long double a4, f32 a5, long double a6);
     s64 PlayDefault(bool a0, bool a1);
     s64 IsDownTransition();
