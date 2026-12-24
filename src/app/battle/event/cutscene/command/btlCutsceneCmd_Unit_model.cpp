@@ -43,7 +43,7 @@ INCLUDE_ASM(btlCutsceneCmdIsUnitReady);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_model6UpdateEPNS0_18CutsceneCmdPackageEf);
 void btl::event::CutsceneCmd_Unit_model::AfterCall(btl::event::CutsceneCmdPackage *a0)
 {
-    if (m_UnitRef.q[2] != 0)
+    if (m_spUnit.m_p != nullptr)
     {
         Run(a0, m_fLife);
     }

@@ -1,6 +1,5 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_outline.h"
-#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Unit_OutlineC1Ev);
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Unit_OutlineD1Ev);
