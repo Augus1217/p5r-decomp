@@ -2,6 +2,7 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_crdSet.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "app/battle/btlUnit.h"
 
 #ifdef NON_MATCHING
 // 18/28 words differ
@@ -21,8 +22,23 @@ btl::event::CutsceneCmd_Unit_crdSet::CutsceneCmd_Unit_crdSet()
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_crdSetC1Ev);
 #endif
 
+#ifdef NON_MATCHING
+// 15/120 words differ
+btl::event::CutsceneCmd_Unit_crdSet::~CutsceneCmd_Unit_crdSet()
+{
+    m_listBefore.Clear();
+}
+#else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_crdSetD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 1/1 words differ
+// emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_crdSetD0Ev);
+#endif
+
 void btl::event::CutsceneCmd_Unit_crdSet::Read(void **a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
 {
     f32 x;

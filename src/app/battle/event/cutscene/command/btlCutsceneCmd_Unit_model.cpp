@@ -4,8 +4,22 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 #include "app/battle/ai/btlAICommand.h"
 
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_modelC1Ev);
+btl::event::CutsceneCmd_Unit_model::CutsceneCmd_Unit_model()
+{
+    m_type = 89;
+    m_PersonaId = 0;
+    m_unk80 = 0.0f;
+}
+
+#ifdef NON_MATCHING
+// 98/104 words differ
+btl::event::CutsceneCmd_Unit_model::~CutsceneCmd_Unit_model()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_modelD1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_modelD0Ev);
 void btlCutsceneCmdPadRumbleRead(void **cmd, void **stream)
 {
@@ -34,8 +48,20 @@ bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0)
 
     return pUnit != nullptr && pUnit->IsReady();
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/4 words differ
+bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0)
+{
+    btl::Unit *pUnit = (btl::Unit *)a0->pUnit;
+
+    return pUnit != nullptr && (pUnit->IsReady() & 1) != 0;
+}
 #else
 INCLUDE_ASM(btlCutsceneCmdIsUnitReady);
+#endif
+
 #endif
 
 #endif
