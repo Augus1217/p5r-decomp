@@ -5,12 +5,80 @@
 
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_randomC1Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_randomD1Ev);
+#ifdef NON_MATCHING
+// 2/29 words differ
+template <>
+gfw::ObjectList<gfw::RGBAByte>::~ObjectList()
+{
+    Clear();
+}
+#else
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_8RGBAByteEED1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5FieldEED1Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_random7DestroyEv);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_randomD0Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_random4ReadERPvPKNS0_18CutsceneDataHeaderE);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_random4LoadEv);
+#ifdef NON_MATCHING
+// 37/46 words differ
+template <>
+gfw::SmartPointer<btl::event::CutsceneCmd_BCDPlay> &gfw::SmartPointer<btl::event::CutsceneCmd_BCDPlay>::operator=(const gfw::SmartPointer<btl::event::CutsceneCmd_BCDPlay> &src)
+{
+    if (&src == this)
+    {
+        return *this;
+    }
+    if (m_p == src.m_p)
+    {
+        if (m_pPrev != nullptr)
+        {
+            m_pPrev->m_pNext = m_pNext;
+        }
+        if (m_pNext != nullptr)
+        {
+            m_pNext->m_pPrev = m_pPrev;
+        }
+        m_pPrev = nullptr;
+        m_pNext = nullptr;
+    }
+    else
+    {
+        if (m_pPrev != nullptr)
+        {
+            m_pPrev->m_pNext = m_pNext;
+        }
+        if (m_pNext != nullptr)
+        {
+            m_pNext->m_pPrev = m_pPrev;
+        }
+        else if (m_pPrev == nullptr && m_p != nullptr)
+        {
+            delete m_p;
+            m_p = nullptr;
+        }
+        m_pPrev = nullptr;
+        m_pNext = nullptr;
+    }
+    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::event::CutsceneCmd_BCDPlay> *>(&src);
+    if (head->m_pNext != nullptr)
+    {
+        m_pPrev = head;
+        m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = this;
+        head->m_pNext = this;
+    }
+    else
+    {
+        head->m_pNext = this;
+        m_pPrev = head;
+    }
+    m_p = src.m_p;
+    return *this;
+}
+
+#else
 #ifdef NON_MATCHING
 // 37/46 words differ
 template <>
@@ -191,6 +259,8 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event19CutsceneCmd_BCDPlayEEaSERKS4_);
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 25/28 words differ
 bool btl::event::CutsceneCmd_BCDPlay_random::IsReady() const
@@ -276,6 +346,25 @@ bool btl::event::CutsceneCmd_BCDPlay_random::IsReady() const
     self->m_bLoadCall = true;
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/28 words differ
+bool btl::event::CutsceneCmd_BCDPlay_random::IsReady() const
+{
+    if (m_spRun.m_p == nullptr)
+    {
+        return true;
+    }
+    m_spRun.m_p->m_pPackage = m_pPackage;
+    if (!m_bLoadCall)
+    {
+        m_spRun.m_p->OnLoad();
+        const_cast<CutsceneCmd_BCDPlay_random *>(this)->m_bLoadCall = true;
+        return false;
+    }
+    return m_spRun.m_p->IsReady();
+}
 #else
 INCLUDE_ASM(_ZNK3btl5event26CutsceneCmd_BCDPlay_random7IsReadyEv);
 #endif
@@ -286,6 +375,8 @@ INCLUDE_ASM(_ZNK3btl5event26CutsceneCmd_BCDPlay_random7IsReadyEv);
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 1/27 words differ
 void btl::event::CutsceneCmd_BCDPlay_random::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
@@ -316,8 +407,25 @@ void btl::event::CutsceneCmd_BCDPlay_random::Run(btl::event::CutsceneCmdPackage 
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/27 words differ
+void btl::event::CutsceneCmd_BCDPlay_random::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
+{
+    if (m_spRun.m_p != nullptr)
+    {
+        if (m_spRun.m_p->IsReady())
+        {
+            m_spRun.m_p->Run(a_pPackage, a_fElapsedTime);
+            m_spRun.m_p->m_flg |= 4;
+        }
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_random3RunEPNS0_18CutsceneCmdPackageEf);
+#endif
+
 #endif
 
 #endif

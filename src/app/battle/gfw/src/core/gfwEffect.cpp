@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/gfw/src/core/gfwEffect.h"
 #include "app/resource/resrcApp.h"
+#include "target/core/src/graphics/effect/epl/gfdEPL.h"
 
 INCLUDE_ASM(_ZN3gfw6EffectD1Ev);
 INCLUDE_ASM(_ZN3gfw6EffectD0Ev);
@@ -8,15 +9,35 @@ INCLUDE_ASM(gfwEffectCreate);
 INCLUDE_ASM(_ZN3gfw6Effect6CreateEPvjc);
 INCLUDE_ASM(gfwEffectClone);
 INCLUDE_ASM(gfwEffectIsReady);
-INCLUDE_ASM(_ZNK3gfw6Effect14IsAnimationEndEv);
-INCLUDE_ASM(_ZN3gfw6Effect7SetSizeERKNS_4Vec3E);
+char gfw::Effect::IsAnimationEnd() const
+{
+    return gfdEPLCheckEnd(*reinterpret_cast<gfdEPL *const *>(&m_Color));
+}
+
+f32 gfw::Effect::SetSize(gfw::Vec3 const &scale)
+{
+    return gfdEPLGetScale(*reinterpret_cast<gfdEPLScaleState **>(&m_Color));
+}
+
 INCLUDE_ASM(_ZNK3gfw6Effect9IsVisibleEv);
 INCLUDE_ASM(_ZN3gfw6Effect6FadeInEff);
 INCLUDE_ASM(_ZN3gfw6Effect7FadeOutEf);
-INCLUDE_ASM(_ZN3gfw6Effect9SetCulledEc);
-INCLUDE_ASM(_ZN3gfw6Effect11SetRealTimeEc);
+void gfw::Effect::SetCulled(char cull)
+{
+    gfdEPLSetVisible(*reinterpret_cast<gfdEPL **>(&m_Color), cull & 1);
+}
+
+void gfw::Effect::SetRealTime(char b)
+{
+    gfdEPLSetCulled(*reinterpret_cast<gfdEPLCullFlags **>(&m_Color), b & 1);
+}
+
 INCLUDE_ASM(_ZNK3gfw6Effect10IsRealTimeEv);
-INCLUDE_ASM(_ZN3gfw6Effect5ResetEv);
+void gfw::Effect::Reset()
+{
+    gfdEPLReset(*reinterpret_cast<gfdEPL **>(&m_Color));
+}
+
 INCLUDE_ASM(_ZN3gfw6Effect6UpdateEf);
 INCLUDE_ASM(_ZN3gfw6Effect10StreamReadEP13gfdStream_tag);
 INCLUDE_ASM(_ZN14btlResrcHolderD1Ev);

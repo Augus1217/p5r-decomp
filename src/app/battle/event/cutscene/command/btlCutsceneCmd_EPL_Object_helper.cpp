@@ -28,8 +28,22 @@ btl::event::CutsceneCmd_EPL_Object_helper::CutsceneCmd_EPL_Object_helper()
     m_bAttach = false;
     m_bGetPos = false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/16 words differ
+btl::event::CutsceneCmd_EPL_Object_helper::CutsceneCmd_EPL_Object_helper()
+{
+    m_type = 75;
+    m_nObjectID = 0;
+    m_nHelperID = 0;
+    m_bAttach = false;
+    m_bGetPos = false;
+}
 #else
 INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helperC1Ev);
+#endif
+
 #endif
 
 #endif
@@ -39,8 +53,17 @@ INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helperC1Ev);
 btl::event::CutsceneCmd_EPL_Object_helper::~CutsceneCmd_EPL_Object_helper()
 {
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/9 words differ
+btl::event::CutsceneCmd_EPL_Object_helper::~CutsceneCmd_EPL_Object_helper()
+{
+}
 #else
 INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helperD0Ev);
+#endif
+
 #endif
 
 void btl::event::CutsceneCmd_EPL_Object_helper::Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader)
@@ -149,12 +172,31 @@ void btl::event::CutsceneCmd_EPL_Object_helper::Load()
         m_spEffect = spNew;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/72 words differ
+void btl::event::CutsceneCmd_EPL_Object_helper::Load()
+{
+    if (m_sFileName == nullptr)
+    {
+        m_flg |= 1;
+        return;
+    }
+    if (m_spEffect.m_p == nullptr)
+    {
+        gfw::SmartPointer<gfw::Effect> spNew(gfwEffectCreate(reinterpret_cast<u64>(m_sFileName), 0));
+        m_spEffect = spNew;
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helper4LoadEv);
 #endif
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 8/8 words differ
 bool btl::event::CutsceneCmd_EPL_Object_helper::IsReady() const
@@ -189,8 +231,17 @@ bool btl::event::CutsceneCmd_EPL_Object_helper::IsReady() const
     }
     return gfwEffectIsReady(m_spEffect.m_p);
 }
+
 #else
-INCLUDE_ASM(_ZNK3btl5event29CutsceneCmd_EPL_Object_helper7IsReadyEv);
+bool btl::event::CutsceneCmd_EPL_Object_helper::IsReady() const
+{
+    if (m_spEffect.m_p == nullptr)
+    {
+        return false;
+    }
+    return gfwEffectIsReady(m_spEffect.m_p);
+}
+
 #endif
 
 #endif

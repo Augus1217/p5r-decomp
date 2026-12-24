@@ -2,6 +2,8 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_move.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 #include "app/battle/animation/btlAnimation.h"
+#include "app/battle/animation/btlAnimation.h"
+#include "app/battle/btlUnit.h"
 
 #ifdef NON_MATCHING
 // 15/27 words differ
@@ -17,6 +19,7 @@ btl::event::CutsceneCmd_Unit_move::CutsceneCmd_Unit_move()
     m_listQuat.m_pHead = nullptr;
     m_type = 5;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_moveC1Ev);
 #endif
@@ -35,8 +38,19 @@ btl::event::CutsceneCmd_Unit_move::~CutsceneCmd_Unit_move()
     m_listBefore.Clear();
     m_listQuat.Clear();
 }
+
+#else
+#ifdef NON_MATCHING
+// 17/114 words differ
+btl::event::CutsceneCmd_Unit_move::~CutsceneCmd_Unit_move()
+{
+    m_listBefore.Clear();
+    m_listQuat.Clear();
+}
 #else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_moveD1Ev);
+#endif
+
 #endif
 
 #endif
@@ -49,7 +63,13 @@ INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_moveD1Ev);
 // 1/1 words differ
 // D0 is emitted with the D1 definition above
 #else
+#ifdef NON_MATCHING
+// 1/1 words differ
+// emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_moveD0Ev);
+#endif
+
 #endif
 
 #endif

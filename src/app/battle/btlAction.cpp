@@ -70,7 +70,49 @@ gfw::SmartPointer<btl::Unit> &gfw::SmartPointer<btl::Unit>::operator=(const gfw:
 }
 
 #else
+#ifdef NON_MATCHING
+// 42/51 words differ
+template <>
+gfw::SmartPointer<btl::Unit> &gfw::SmartPointer<btl::Unit>::operator=(const gfw::SmartPointer<btl::Unit> &src)
+{
+    if (&src == this)
+    {
+        return *this;
+    }
+    btl::Unit *pSrc = src.m_p;
+    if (pSrc == m_p)
+    {
+        Remove();
+    }
+    else
+    {
+        if (!Remove() && m_p != nullptr)
+        {
+            delete m_p;
+            m_p = nullptr;
+            Remove();
+        }
+    }
+    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Unit> *>(&src);
+    if (head->m_pNext != nullptr)
+    {
+        m_pPrev = head;
+        m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = this;
+        head->m_pNext = this;
+    }
+    else
+    {
+        head->m_pNext = this;
+        m_pPrev = head;
+    }
+    m_p = src.m_p;
+    return *this;
+}
+#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4UnitEEaSERKS3_);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4BossEED1Ev);
@@ -91,7 +133,44 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl16CameraControllerEED1Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5StageEED1Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5SceneEED1Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_11EnvironmentEED1Ev);
+#ifdef NON_MATCHING
+// 42/51 words differ
+gfw::SmartPointer<btl::Action> *btlSmartPointerAssignAction(gfw::SmartPointer<btl::Action> *pDst, const gfw::SmartPointer<btl::Action> *pSrc)
+{
+    if (pSrc == pDst)
+    {
+        return pDst;
+    }
+    if (pSrc->m_p == pDst->m_p)
+    {
+        pDst->Remove();
+    }
+    else if (!pDst->Remove() && pDst->m_p != nullptr)
+    {
+        delete pDst->m_p;
+        pDst->m_p = nullptr;
+        pDst->Remove();
+    }
+    gfw::SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Action> *>(pSrc);
+    if (head->m_pNext != nullptr)
+    {
+        pDst->m_pPrev = head;
+        pDst->m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = pDst;
+        head->m_pNext = pDst;
+    }
+    else
+    {
+        head->m_pNext = pDst;
+        pDst->m_pPrev = head;
+    }
+    pDst->m_p = pSrc->m_p;
+    return pDst;
+}
+#else
 INCLUDE_ASM(btlSmartPointerAssignAction);
+#endif
+
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEED1Ev);
 INCLUDE_ASM(btlActionAnimationNoGet);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEED1Ev);
@@ -108,10 +187,53 @@ INCLUDE_ASM(btlActionTryEscape);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ActionEEEED1Ev_0);
 INCLUDE_ASM(_ZN3btl6action11Participate13ClearRequestsEv);
 INCLUDE_ASM(_ZN3btl6action11Participate11SelectSkillEP27btlActionSkillSelectArg_tag);
-INCLUDE_ASM(_ZN3btl6action11Participate9GetUnitIdEv);
+s32 btl::action::Participate::GetUnitId()
+{
+    gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
+    return datGetID(spUnit->m_pWork);
+}
+
 INCLUDE_ASM(_ZN3btl6action11Participate15CheckPlayerFlagEv);
 INCLUDE_ASM(_ZN3btl6action11Participate9CheckDownEP25btlActionBattleStatus_tag);
+#ifdef NON_MATCHING
+// 42/51 words differ
+template <>
+gfw::SmartPointer<btl::Action> &gfw::SmartPointer<btl::Action>::operator=(const gfw::SmartPointer<btl::Action> &src)
+{
+    if (&src == this)
+    {
+        return *this;
+    }
+    if (src.m_p == m_p)
+    {
+        Remove();
+    }
+    else if (!Remove() && m_p != nullptr)
+    {
+        delete m_p;
+        m_p = nullptr;
+        Remove();
+    }
+    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Action> *>(&src);
+    if (head->m_pNext != nullptr)
+    {
+        m_pPrev = head;
+        m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = this;
+        head->m_pNext = this;
+    }
+    else
+    {
+        head->m_pNext = this;
+        m_pPrev = head;
+    }
+    m_p = src.m_p;
+    return *this;
+}
+#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEEaSERKS3_);
+#endif
+
 INCLUDE_ASM(_ZN3btl6action11Participate16UpdateChainTotalEv);
 INCLUDE_ASM(_ZN3btl6action11Participate13AddChainEntryEP25btlActionBattleStatus_tagi);
 INCLUDE_ASM(_ZN3btl6action11Participate13HasChainEntryEP26btlActionBattleContext_tagl);
@@ -125,7 +247,17 @@ INCLUDE_ASM(_ZN3btl6action11Participate7EndTurnEPNS_7PackageE);
 INCLUDE_ASM(_ZNK3btl6action11Participate18IsCommandSelectingEv);
 INCLUDE_ASM(_ZNK3btl6action11Participate12IsPlayingBEDEv);
 INCLUDE_ASM(btlActionCheckBadStatusPackage);
+#ifdef NON_MATCHING
+// 1/75 words differ
+s32 btlActionCheckBadStatusActor(btl::Action *pAction)
+{
+    gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
+    return datCheckBadStatus(spUnit->m_pWork, 0x404F16);
+}
+#else
 INCLUDE_ASM(btlActionCheckBadStatusActor);
+#endif
+
 INCLUDE_ASM(_ZN3btl6action11Participate15IsExpireSupportEv);
 INCLUDE_ASM(btlActionCheckEncountCondition);
 INCLUDE_ASM(btlActionCheckEnemyTalk);
@@ -151,7 +283,45 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event14CutscenePlayerEED1Ev);
 INCLUDE_ASM(_ZN3btl6action11Participate16CalcAttackResultEPtPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl6action11Participate18AttachSourceEffectEPNS_7PackageE);
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6EffectEED1Ev);
+#ifdef NON_MATCHING
+// 42/51 words differ
+template <>
+gfw::SmartPointer<gfw::Effect> &gfw::SmartPointer<gfw::Effect>::operator=(const gfw::SmartPointer<gfw::Effect> &src)
+{
+    if (&src == this)
+    {
+        return *this;
+    }
+    if (src.m_p == m_p)
+    {
+        Remove();
+    }
+    else if (!Remove() && m_p != nullptr)
+    {
+        delete m_p;
+        m_p = nullptr;
+        Remove();
+    }
+    SmartPointerBase *head = const_cast<gfw::SmartPointer<gfw::Effect> *>(&src);
+    if (head->m_pNext != nullptr)
+    {
+        m_pPrev = head;
+        m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = this;
+        head->m_pNext = this;
+    }
+    else
+    {
+        head->m_pNext = this;
+        m_pPrev = head;
+    }
+    m_p = src.m_p;
+    return *this;
+}
+#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6EffectEEaSERKS2_);
+#endif
+
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl12ResidentDataEED1Ev);
 INCLUDE_ASM(_ZN3btl6action11Participate18AttachTargetEffectEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl6action11Participate13FadeOutEffectEf);
@@ -259,7 +429,45 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl9FrequencyEED1Ev);
 INCLUDE_ASM(btlParticipateClearAttackUnitFlag);
 INCLUDE_ASM(_ZN3btl6action11Participate5StartEPNS_7PackageE);
 INCLUDE_ASM(btlSmartPointerAssignSkill);
+#ifdef NON_MATCHING
+// 42/51 words differ
+template <>
+gfw::SmartPointer<btl::Skill> &gfw::SmartPointer<btl::Skill>::operator=(const gfw::SmartPointer<btl::Skill> &src)
+{
+    if (&src == this)
+    {
+        return *this;
+    }
+    if (src.m_p == m_p)
+    {
+        Remove();
+    }
+    else if (!Remove() && m_p != nullptr)
+    {
+        delete m_p;
+        m_p = nullptr;
+        Remove();
+    }
+    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Skill> *>(&src);
+    if (head->m_pNext != nullptr)
+    {
+        m_pPrev = head;
+        m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = this;
+        head->m_pNext = this;
+    }
+    else
+    {
+        head->m_pNext = this;
+        m_pPrev = head;
+    }
+    m_p = src.m_p;
+    return *this;
+}
+#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5SkillEEaSERKS3_);
+#endif
+
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5SkillEED1Ev);
 INCLUDE_ASM(btlShowtimeCutsceneStart);
 INCLUDE_ASM(btlParticipateShowtimeRun);
@@ -309,4 +517,13 @@ INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6action11Participate3BED
 INCLUDE_ASM(_ZN3gfw15PointerList_gfw16SmartPointer_btl6action11Participate6BED___11PointerListEP29btlParticipateBedCallback_tag);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEED1Ev);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEED0Ev);
+#ifdef NON_MATCHING
+// 4/11 words differ
+template <>
+gfw::ListItem<gfw::SmartPointer<btl::Object>> *gfw::PointerList<gfw::SmartPointer<btl::Object>>::NewItem()
+{
+    return new gfw::ListItem<gfw::SmartPointer<btl::Object>>;
+}
+#else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEE7NewItemEv);
+#endif

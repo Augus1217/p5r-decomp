@@ -1,6 +1,9 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_preset.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
+#include "app/battle/gfw/src/core/gfwCamera.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 #ifdef NON_MATCHING
 // 1/1 words differ

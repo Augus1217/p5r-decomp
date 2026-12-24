@@ -14,7 +14,11 @@ void gfdDevMemSetZero(void *p, s64 size)
 }
 
 #else
-INCLUDE_ASM(gfdDevMemSetZero);
+void gfdDevMemSetZero(void *p, s64 size)
+{
+    j_memset_got(p, 0, size);
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -41,5 +45,9 @@ s32 gfdDevMemCompare(const void *a1, const void *a2, size_t a3)
 }
 
 #else
-INCLUDE_ASM(gfdDevMemCompare);
+s32 gfdDevMemCompare(const void *a, const void *b, size_t size)
+{
+    return j_memcmp_got(a, b, size);
+}
+
 #endif

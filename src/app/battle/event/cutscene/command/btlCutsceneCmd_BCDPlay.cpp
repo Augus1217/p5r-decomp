@@ -173,8 +173,38 @@ void btl::event::CutsceneCmd_BCDPlay::Read(void *&a_pData, btl::event::CutsceneD
         gfdMemFree(pName);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/72 words differ
+void btl::event::CutsceneCmd_BCDPlay::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    s8 length;
+
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &length, 1, 1);
+    if (length >= 1)
+    {
+        char *pName = reinterpret_cast<char *>(gfdMemAllocCore(static_cast<u8>(length) + 1LL));
+        btl::event::CutsceneDataReader::Read8BitData(a_pData, pName, length, 1);
+        pName[length] = 0;
+        if ((static_cast<u32>(a_pHeader->version) >> 24) >= 9)
+        {
+            s64 size = static_cast<s32>(j_strlen_got(m_sFilePath ? m_sFilePath : "")) + length + 1;
+            m_sFileName = reinterpret_cast<char *>(gfdMemAllocCore(size));
+            gfdDevMemSetZero(m_sFileName, size);
+            j_strcpy_got(m_sFileName, m_sFilePath ? m_sFilePath : "");
+            j_strcat_got(m_sFileName, pName);
+            btlEventStringStripTimestamp(&m_sFileName);
+        }
+        m_hFile = gfdDevFileReadAsyncCore(m_sFileName, nullptr, 0, 0);
+        gfdMemFree(pName);
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_BCDPlay4ReadERPvPKNS0_18CutsceneDataHeaderE);
+#endif
+
 #endif
 
 #endif
@@ -278,8 +308,43 @@ bool btl::event::CutsceneCmd_BCDPlay::IsReady() const
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 48/61 words differ
+bool btl::event::CutsceneCmd_BCDPlay::IsReady() const
+{
+    if (m_pExecute)
+    {
+        const btl::event::CutsceneCmdPackage *pPackage = m_pPackage;
+        s32 enable = pPackage->m_Enable;
+        s32 index = pPackage->m_Index;
+        const gfw::PointerList<gfw::SmartPointer<btl::Action> > *pInvoke =
+            enable ? reinterpret_cast<const gfw::PointerList<gfw::SmartPointer<btl::Action> > *>(&pPackage->m_PointerList) : nullptr;
+        const gfw::PointerList<gfw::SmartPointer<btl::Action> > *pTarget =
+            index ? reinterpret_cast<const gfw::PointerList<gfw::SmartPointer<btl::Action> > *>(&pPackage->m_unk24[4]) : nullptr;
+        m_pExecute->SetInvokeAndTargetList(pInvoke, pTarget);
+        return m_pExecute->IsReady();
+    }
+    if (gfdDevFileCheckEnd(m_hFile) & 1)
+    {
+        btl::event::CutsceneCmd_BCDPlay *self = const_cast<btl::event::CutsceneCmd_BCDPlay *>(this);
+        btl::event::CutsceneData *pData = new (gfw::MemObject::operator new(1064)) btl::event::CutsceneData();
+        pData->SetFilename(m_sFileName);
+        pData->ReadData(gfdDevFileGetData(m_hFile, &self->m_nFileSize));
+        btl::event::CutsceneExecute *pExecute = btl::event::CutsceneExecute::Create(pData);
+        self->SetExecute(pExecute);
+        m_pExecute->Load();
+        gfdDevFileRelease(m_hFile);
+        gfdMemFree(m_sFileName);
+        self->m_sFileName = nullptr;
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(_ZNK3btl5event19CutsceneCmd_BCDPlay7IsReadyEv);
+#endif
+
 #endif
 
 #endif
@@ -387,8 +452,43 @@ void btl::event::CutsceneCmd_BCDPlay::Run(btl::event::CutsceneCmdPackage *a_pPac
         m_fBeforeTime = a_fElapsedTime;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/35 words differ
+void btl::event::CutsceneCmd_BCDPlay::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
+{
+    if (m_pExecute)
+    {
+        const gfw::PointerList<gfw::SmartPointer<btl::Action> > *pInvoke = nullptr;
+        if (a_pPackage->m_Enable)
+            pInvoke = reinterpret_cast<const gfw::PointerList<gfw::SmartPointer<btl::Action> > *>(&a_pPackage->m_PointerList);
+        const gfw::PointerList<gfw::SmartPointer<btl::Action> > *pTarget = nullptr;
+        if (a_pPackage->m_Index)
+            pTarget = reinterpret_cast<const gfw::PointerList<gfw::SmartPointer<btl::Action> > *>(&a_pPackage->m_unk24[4]);
+        m_pExecute->SetInvokeAndTargetList(pInvoke, pTarget);
+
+        f32 before;
+        if (m_flg & 4)
+        {
+            before = m_fBeforeTime;
+        }
+        else
+        {
+            before = 0.0f;
+            m_fBeforeTime = 0.0f;
+        }
+        f32 delta = a_fElapsedTime - before;
+        if (delta < 0.0f)
+            delta = a_fElapsedTime;
+        m_pExecute->Update(a_pPackage->m_pPackage, delta);
+        m_fBeforeTime = a_fElapsedTime;
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_BCDPlay3RunEPNS0_18CutsceneCmdPackageEf);
+#endif
+
 #endif
 
 #endif

@@ -16,8 +16,17 @@ btl::event::CutsceneCmd_Unit_model::CutsceneCmd_Unit_model()
 btl::event::CutsceneCmd_Unit_model::~CutsceneCmd_Unit_model()
 {
 }
+
+#else
+#ifdef NON_MATCHING
+// 98/104 words differ
+btl::event::CutsceneCmd_Unit_model::~CutsceneCmd_Unit_model()
+{
+}
 #else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_modelD1Ev);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_modelD0Ev);
@@ -58,8 +67,22 @@ bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0)
 
     return pUnit != nullptr && (pUnit->IsReady() & 1) != 0;
 }
+
 #else
-INCLUDE_ASM(btlCutsceneCmdIsUnitReady);
+bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0)
+{
+    btl::Unit *pUnit = (btl::Unit *)a0->pUnit;
+
+    if (pUnit != nullptr)
+    {
+        if (pUnit->IsReady())
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
 #endif
 
 #endif

@@ -23,6 +23,7 @@ fclCmbTalkHolder::~fclCmbTalkHolder()
         utlRefCountedRelease((utlRefCounted2 *)pRef);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN16fclCmbTalkHolderD1Ev);
 #endif
@@ -61,7 +62,11 @@ void *fclCombineSearchMain(gfdTask *proc, f32 deltaTime)
 }
 
 INCLUDE_ASM(fclCombineSetSpecialMode);
-INCLUDE_ASM(fclCmbCheckTableFlag);
+bool fclCmbCheckTableFlag(void)
+{
+    return datGetFlag(0x5000004B);
+}
+
 s32 fclCmbMiscNop(void)
 {
     return 0;
@@ -109,7 +114,21 @@ INCLUDE_ASM(fclCombineCreateMenuSelect);
 INCLUDE_ASM(fclCombineCreateMenuResult);
 INCLUDE_ASM(fclCombineResultTalkUpdate);
 INCLUDE_ASM(fclCombineSelectTalkUpdate);
-INCLUDE_ASM(fclCombineSuggestInit);
+s64 fclCombineSuggestInit(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5)
+{
+    s64 param;
+
+    if ((s32)a3 != 0)
+    {
+        param = 0;
+    }
+    else
+    {
+        param = a5 + 490;
+    }
+    return fclCmbMisc_ReqSuggest((gfdTask *)a1, a2, param);
+}
+
 s64 j_fclCmbLowSpreadStart(s64 a1, s64 a2)
 {
     return fclCmbLowSpreadStart(a1, a2);

@@ -203,8 +203,59 @@ void btl::event::CutsceneCmd_Path::Read(void *&a_pData, const btl::event::Cutsce
         gfdMemFree(pName);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/90 words differ
+void btl::event::CutsceneCmd_Path::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    s8 length;
+    char *pName;
+    char *pFull;
+    s32 nameLen;
+    u32 nameSize;
+
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &length, 1, 1);
+    if (length < 1)
+    {
+        return;
+    }
+    pName = reinterpret_cast<char *>(gfdMemAllocCore(static_cast<u8>(length) + 1));
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, pName, length, 1);
+    pName[length] = 0;
+    if ((static_cast<u32>(a_pHeader->version) >> 24) >= 9)
+    {
+        s64 size = static_cast<s32>(j_strlen_got(m_sFilePath != nullptr ? m_sFilePath : "")) + length + 1;
+        pFull = reinterpret_cast<char *>(gfdMemAllocCore(size));
+        gfdDevMemSetZero(pFull, size);
+        j_strcat_got(j_strcpy_got(pFull, m_sFilePath != nullptr ? m_sFilePath : ""), pName);
+        btlEventStringStripTimestamp(&pFull);
+        gfdMemFree(pName);
+        pName = pFull;
+    }
+    if (m_sFileName != nullptr)
+    {
+        gfdMemFree(m_sFileName);
+        m_sFileName = nullptr;
+    }
+    if (pName != nullptr && (nameLen = static_cast<s32>(j_strlen_got(pName))) >= 1)
+    {
+        nameSize = nameLen;
+        m_sFileName = reinterpret_cast<char *>(gfdMemAllocCore(nameLen + 1));
+        j_strcpy_got(m_sFileName, pName);
+        m_sFileName[nameSize] = 0;
+    }
+    else
+    {
+        m_sFileName = nullptr;
+    }
+    gfdMemFree(pName);
+}
 #else
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_Path4ReadERPvPKNS0_18CutsceneDataHeaderE);
+#endif
+
 #endif
 
 #endif
@@ -263,8 +314,37 @@ bool btl::event::CutsceneCmd_Path::IsReady() const
     }
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/28 words differ
+bool btl::event::CutsceneCmd_Path::IsReady() const
+{
+    btl::btlCurve *pCurve = m_spCurve.m_p;
+    if (pCurve != nullptr)
+    {
+        if ((pCurve->Sync() & 1) != 0)
+        {
+            if (m_typeCurve != 0)
+            {
+                fldCurve_t *pData = reinterpret_cast<fldCurve_t *>(m_spCurve.m_p->m_pCurve);
+                pData->type = m_typeCurve;
+                pData->flags &= 0x7FFFFFFF;
+                if ((IsSplineType(pData->type) & 1) != 0)
+                {
+                    pData->flags &= ~0x40000000;
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+    return pCurve != nullptr;
+}
 #else
 INCLUDE_ASM(_ZNK3btl5event16CutsceneCmd_Path7IsReadyEv);
+#endif
+
 #endif
 
 #endif

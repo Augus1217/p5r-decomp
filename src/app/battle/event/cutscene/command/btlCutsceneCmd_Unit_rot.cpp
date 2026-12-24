@@ -51,6 +51,7 @@ void btl::event::CutsceneCmd_Unit_rot::Reset(btl::event::CutsceneCmdPackage *a0)
         pItem = pItem->m_pNext;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Unit_rot5ResetEPNS0_18CutsceneCmdPackageE);
 #endif
