@@ -150,8 +150,8 @@ public:
     u8 m_PlayIdPad[4]; ///< 0x5C
 
     virtual ~CutsceneCmd_Snd_play();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Snd_play();
 };
 } }
@@ -168,7 +168,7 @@ public:
     u8 m_SoundIdPad[4]; ///< 0x5C
 
     virtual ~CutsceneCmd_Snd_playSingle();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Snd_playSingle();
 };
 } }

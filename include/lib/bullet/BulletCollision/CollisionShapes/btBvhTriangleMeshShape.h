@@ -16,11 +16,11 @@ public:
     u8 m_unk65[3]; ///< 0x65
 
     virtual ~btBvhTriangleMeshShape();
-    virtual f32 setLocalScaling(btVector3 const&a0) = 0;
-    virtual const char *getName() const = 0;
+    virtual f32 setLocalScaling(btVector3 const&a0);
+    virtual const char *getName() const;
     virtual s32 calculateSerializeBufferSize() const;
     virtual const char *serialize(void *a0, btSerializer *a1) const;
-    virtual s64 processAllTriangles(btTriangleCallback *a0, btVector3 const&a1, btVector3 const&a2) const = 0;
+    virtual s64 processAllTriangles(btTriangleCallback *a0, btVector3 const&a1, btVector3 const&a2) const;
     virtual s64 serializeSingleBvh(btSerializer *a0) const;
     virtual s64 serializeSingleTriangleInfoMap(btSerializer *a0) const;
     btBvhTriangleMeshShape(btStridingMeshInterface *a0, bool a1, bool a2);

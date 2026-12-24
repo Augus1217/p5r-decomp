@@ -14,7 +14,7 @@ public:
     gfw::Vec3 m_v3LookAt; ///< 0x70
 
     virtual ~CutsceneCmd_Cam_overview();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam_overview();
     s64 Read(void **a0, btl::event::CutsceneDataHeader *a1);
 };

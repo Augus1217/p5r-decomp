@@ -11,8 +11,8 @@ class Boss_0x0DA : public Enemy
 {
 public:
     virtual ~Boss_0x0DA();
-    virtual s64 ExistsProvoke() = 0;
-    virtual gfdAnimController *GetAnimController() = 0;
+    virtual s64 ExistsProvoke();
+    virtual gfdAnimController *GetAnimController();
     Boss_0x0DA(gfw::SmartPointer<btl::Unit> a0);
     s64 IsActionState();
     s64 AllowsBlend();

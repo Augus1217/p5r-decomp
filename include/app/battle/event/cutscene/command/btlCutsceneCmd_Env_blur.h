@@ -19,8 +19,8 @@ public:
     f32 m_fBasePower1; ///< 0x8C
 
     virtual ~CutsceneCmd_Env_distortBlur();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Env_distortBlur();
 };
 } }
@@ -43,8 +43,8 @@ public:
     u8 m_nBaseAlpha; ///< 0x74
 
     virtual ~CutsceneCmd_Env_fill();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Env_fill();
 };
 } }
@@ -65,8 +65,8 @@ public:
     f32 m_fBaseAlpha; ///< 0x74
 
     virtual ~CutsceneCmd_Env_monotone();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Env_monotone();
 };
@@ -88,8 +88,8 @@ public:
     f32 m_fBasePower; ///< 0x80
 
     virtual ~CutsceneCmd_Env_noiseBlur();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Env_noiseBlur();
 };
 } }
@@ -110,8 +110,8 @@ public:
     u8 m_alpha; ///< 0x7C
 
     virtual ~CutsceneCmd_Env_radialBlur();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Env_radialBlur();
 };
 } }
@@ -132,8 +132,8 @@ public:
     f32 m_fBasePower; ///< 0x70
 
     virtual ~CutsceneCmd_Env_straightBlur();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Env_straightBlur();
 };
 } }

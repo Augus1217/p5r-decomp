@@ -17,7 +17,7 @@ public:
     u8 m_bSpecular; ///< 0x60
 
     virtual ~CutsceneCmd_Env_hue();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Env_hue();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
 };
@@ -38,8 +38,8 @@ public:
     u8 m_nHue; ///< 0x61
 
     virtual ~CutsceneCmd_Env_hueImmediate();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Env_hueImmediate();
 };
 } }

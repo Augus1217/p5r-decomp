@@ -3064,6 +3064,10 @@ sealed partial class Emitter
     [GeneratedRegex(@"(operator\s*(?:\(\)|[^\s(]+)|~?[A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)?(?:\(|;|=|\{|:(?!:))")]
     private static partial Regex MemberName();
 
+    /// The base slot text for an override: an own function implements the slot, so a pure base slot is not pure here.
+    static string? GetOverrideText(string? baseText) =>
+        baseText is not null && baseText.EndsWith(" = 0;", StringComparison.Ordinal) ? baseText[..^5] + ";" : baseText;
+
     sealed record VirtualEntry(string Text, string Key, Function? Function, (string, string)? Probe);
 
     readonly Dictionary<Type, List<VirtualEntry>> virtualLayouts = [];
@@ -3130,7 +3134,7 @@ sealed partial class Emitter
                 if (!own(f))
                     continue;
                 if (baseKeys[i] is { } baseKey && MethodText(t, f, true, true) is { } m && NormalizeKey(m.Key) == NormalizeKey(baseKey))
-                    result.Add(new(slotTextsOf[baseType!][i] ?? m.Text, m.Key, f, probe));    // the base's return type
+                    result.Add(new(GetOverrideText(slotTextsOf[baseType!][i]) ?? m.Text, m.Key, f, probe));    // the base's return type
                 else
                     VirtualReport.Add($"{t.Name}\t{i}\toverride {f!.Name} does not match base slot {baseKeys[i]}");
                 continue;

@@ -17,8 +17,8 @@ public:
     u8 m_areaInvoke; ///< 0xC0
 
     virtual ~CutsceneCmd_Unit_damage();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     static s64 GetProcessUnitFromArea(btl::event::CutsceneCmdPackage const*a0, btl::event::Area const*a1, gfw::PointerList<gfw::SmartPointer<btl::Action> >*a2);
     CutsceneCmd_Unit_damage();

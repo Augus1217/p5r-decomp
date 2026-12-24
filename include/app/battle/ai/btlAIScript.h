@@ -18,10 +18,10 @@ public:
     s32 m_loadSet; ///< 0x19C
 
     virtual ~Script();
-    virtual s64 GetType() const = 0;
+    virtual s64 GetType() const;
     virtual void Start(btl::Package *pkg, char future);
     virtual void Cancel(btl::Package *pkg);
-    virtual void Update(btl::Package *pkg) = 0;
+    virtual void Update(btl::Package *pkg);
     virtual s64 IsLoaded() const;
     Script(char const*pfilename);
 };

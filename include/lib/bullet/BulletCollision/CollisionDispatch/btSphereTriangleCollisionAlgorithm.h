@@ -17,9 +17,9 @@ public:
         s64 CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &a0, btCollisionObject *a1, btCollisionObject *a2);
     };
     virtual ~btSphereTriangleCollisionAlgorithm();
-    virtual void processCollision(s64 a0, s64 a1, bulletSphereTriangleResult *a2, gameContactPointBuffer *a3) = 0;
-    virtual f32 CalculateTimeOfImpact(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3) = 0;
-    virtual s64 getAllContactManifolds(gameManifoldArray *a0) = 0;
+    virtual void processCollision(s64 a0, s64 a1, bulletSphereTriangleResult *a2, gameContactPointBuffer *a3);
+    virtual f32 CalculateTimeOfImpact(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3);
+    virtual s64 getAllContactManifolds(gameManifoldArray *a0);
     btSphereTriangleCollisionAlgorithm(s64 manifold, btCollisionAlgorithmConstructionInfo *info, btCollisionObject *body0, btCollisionObject *body1, bool swapped);
 };
 SIZE_ASSERT(btSphereTriangleCollisionAlgorithm, 10624);

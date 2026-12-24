@@ -16,7 +16,7 @@ public:
     gfw::Vec3 m_v3LookDirBefore; ///< 0x90
 
     virtual ~CutsceneCmd_Cam();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam() LINK_NAME("_ZN3btl5event15CutsceneCmd_CamC1EjPci");
     void Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader);
 };

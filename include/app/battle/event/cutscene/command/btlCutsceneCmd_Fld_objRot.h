@@ -14,7 +14,7 @@ public:
     gfw::Quat m_quatBefore; ///< 0x60
 
     virtual ~CutsceneCmd_Fld_objRot();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Fld_objRot();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a1);

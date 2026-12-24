@@ -11,15 +11,15 @@ class Boss_0x0E9_EC : public Enemy
 {
 public:
     virtual ~Boss_0x0E9_EC();
-    virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3) = 0;
-    virtual s64 SkillBegin(f32 a0, f32 a1, char a2, f32 a3) = 0;
-    virtual bool IsSkillBegin() = 0;
-    virtual s64 SkillChant(f32 a0, f32 a1, char a2, f32 a3) = 0;
-    virtual bool IsSkillChant() = 0;
-    virtual s64 Provoke(f32 a0, char a1, f32 a2, char a3) = 0;
-    virtual bool IsProvoke() = 0;
-    virtual s64 ExistsProvoke() = 0;
-    virtual void OnUpdate() = 0;
+    virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3);
+    virtual s64 SkillBegin(f32 a0, f32 a1, char a2, f32 a3);
+    virtual bool IsSkillBegin();
+    virtual s64 SkillChant(f32 a0, f32 a1, char a2, f32 a3);
+    virtual bool IsSkillChant();
+    virtual s64 Provoke(f32 a0, char a1, f32 a2, char a3);
+    virtual bool IsProvoke();
+    virtual s64 ExistsProvoke();
+    virtual void OnUpdate();
     Boss_0x0E9_EC(gfw::SmartPointer<btl::Unit> a0);
     virtual s64 IsIdle();
     bool IsIdleState();

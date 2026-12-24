@@ -12,7 +12,7 @@ public:
     gfw::RGBAByte m_color; ///< 0x58
 
     virtual ~CutsceneCmd_Fld_color();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Fld_color();
 };
@@ -26,7 +26,7 @@ class CutsceneCmd_Fld_colorState : public CutsceneCmd_Fld_color
 {
 public:
     virtual ~CutsceneCmd_Fld_colorState();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Fld_colorState();
 };
 } }

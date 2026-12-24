@@ -11,12 +11,12 @@ class Boss_0x0DE_E3 : public Enemy
 {
 public:
     virtual ~Boss_0x0DE_E3();
-    virtual bool CanAct() = 0;
-    virtual bool IsDown() = 0;
-    virtual s64 ExistsProvoke() = 0;
-    virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4) = 0;
-    virtual s64 PlayMotion(s32 a0, char a1, char a2, gfw::Vec3 *a3, char a4, char a5) = 0;
-    virtual gfdAnimController *GetAnimController() = 0;
+    virtual bool CanAct();
+    virtual bool IsDown();
+    virtual s64 ExistsProvoke();
+    virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4);
+    virtual s64 PlayMotion(s32 a0, char a1, char a2, gfw::Vec3 *a3, char a4, char a5);
+    virtual gfdAnimController *GetAnimController();
     Boss_0x0DE_E3(gfw::SmartPointer<btl::Unit> a0);
     s64 Damage(char a0, char a1, long double a2, f32 a3, long double a4);
     bool IsInactive();

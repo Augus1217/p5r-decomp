@@ -13,7 +13,7 @@ public:
     u8 m_Enable; ///< 0x5C
 
     virtual ~CutsceneCmd_Env_preset();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Env_preset();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a3);

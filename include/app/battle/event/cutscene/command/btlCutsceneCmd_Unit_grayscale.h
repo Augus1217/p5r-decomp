@@ -23,7 +23,7 @@ public:
     gfw::ObjectList<> m_listBasis; ///< 0x58
 
     virtual ~CutsceneCmd_Unit_grayscale();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_grayscale();
     void Run(btl::event::CutsceneCmdPackage *a0);

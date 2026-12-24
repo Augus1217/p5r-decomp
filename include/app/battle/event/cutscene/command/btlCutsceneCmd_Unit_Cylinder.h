@@ -10,7 +10,7 @@ class CutsceneCmd_Unit_Cylinder : public CutsceneCmd_Unit_crdSet
 {
 public:
     virtual ~CutsceneCmd_Unit_Cylinder();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Unit_Cylinder();
 };
 } }

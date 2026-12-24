@@ -23,7 +23,7 @@ public:
     u8 m_bTrim; ///< 0x58
     u8 m_unk59[7]; ///< 0x59
 
-    virtual s64 CreateChild(void *a0) = 0;
+    virtual s64 CreateChild(void *a0);
     virtual ~Text();
     u8 *Scan(char *a0);
     gameScanner *Matches(hh::needle::MatchText *a0);

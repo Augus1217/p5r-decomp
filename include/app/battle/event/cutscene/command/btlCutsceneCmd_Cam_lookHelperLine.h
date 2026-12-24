@@ -22,7 +22,7 @@ public:
     f32 m_fInterpRate; ///< 0xCC
 
     virtual ~CutsceneCmd_Cam_lookHelperLine();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam_lookHelperLine();
     void Read(void **a0, btl::event::CutsceneDataHeader *a1);
 };

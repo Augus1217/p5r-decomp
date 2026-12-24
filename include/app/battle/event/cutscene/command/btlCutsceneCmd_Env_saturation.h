@@ -17,7 +17,7 @@ public:
     u8 m_bSpecular; ///< 0x60
 
     virtual ~CutsceneCmd_Env_saturation();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     CutsceneCmd_Env_saturation();
     s64 Run(btl::event::CutsceneCmdPackage *a0);
 };
@@ -38,7 +38,7 @@ public:
     u8 m_nSaturation; ///< 0x61
 
     virtual ~CutsceneCmd_Env_saturationImmediate();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     CutsceneCmd_Env_saturationImmediate();
     s64 Run(btl::event::CutsceneCmdPackage *a0);
 };

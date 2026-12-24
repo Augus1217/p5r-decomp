@@ -13,7 +13,7 @@ public:
     u32 m_nAnimIndex; ///< 0xA8
 
     virtual ~CutsceneCmd_Unit_AnimEx();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     CutsceneCmd_Unit_AnimEx();
     void Run(btl::event::CutsceneCmdPackage *a0);

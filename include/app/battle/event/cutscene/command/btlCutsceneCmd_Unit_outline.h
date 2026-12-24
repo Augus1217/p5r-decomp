@@ -12,7 +12,7 @@ public:
     gfw::ObjectList<> m_listBasis; ///< 0x58
 
     virtual ~CutsceneCmd_Unit_Outline();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_Outline();
     s64 Read(void **a0, btl::event::CutsceneDataHeader *a1);

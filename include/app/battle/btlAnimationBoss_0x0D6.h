@@ -11,10 +11,10 @@ class Boss_0x0D6 : public Enemy
 {
 public:
     virtual ~Boss_0x0D6();
-    virtual s64 IsIdle() = 0;
-    virtual bool IsReady() = 0;
-    virtual f32 IsRecovering() = 0;
-    virtual s64 ExistsProvoke() = 0;
+    virtual s64 IsIdle();
+    virtual bool IsReady();
+    virtual f32 IsRecovering();
+    virtual s64 ExistsProvoke();
     Boss_0x0D6(gfw::SmartPointer<btl::Unit> a0);
     s64 IsAnimAllowed();
     s64 IsCategoryAllowed();

@@ -53,19 +53,19 @@ class Boss_0x1F2 : public Enemy
 {
 public:
     virtual ~Boss_0x1F2();
-    virtual s64 IsIdle() = 0;
-    virtual bool IsGuard() = 0;
-    virtual bool IsSkillBegin() = 0;
-    virtual bool IsSkillChant() = 0;
-    virtual bool IsSkillShot() = 0;
-    virtual bool IsSkillWait() = 0;
-    virtual bool IsProvoke() = 0;
-    virtual s64 ExistsProvoke() = 0;
-    virtual s64 GetDownLength() = 0;
-    virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4) = 0;
-    virtual s64 StandUp(char a0, long double a3, long double a4) = 0;
-    virtual s64 MoveTo(char a0, gfw::Vec3 *a3, long double a4, long double a5) = 0;
-    virtual void OnUpdate() = 0;
+    virtual s64 IsIdle();
+    virtual bool IsGuard();
+    virtual bool IsSkillBegin();
+    virtual bool IsSkillChant();
+    virtual bool IsSkillShot();
+    virtual bool IsSkillWait();
+    virtual bool IsProvoke();
+    virtual s64 ExistsProvoke();
+    virtual s64 GetDownLength();
+    virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4);
+    virtual s64 StandUp(char a0, long double a3, long double a4);
+    virtual s64 MoveTo(char a0, gfw::Vec3 *a3, long double a4, long double a5);
+    virtual void OnUpdate();
     Boss_0x1F2(gfw::SmartPointer<btl::Unit> a0);
     s64 IsActionable();
     s64 IsLoopState();

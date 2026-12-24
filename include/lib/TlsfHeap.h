@@ -19,16 +19,16 @@ public:
 
     virtual const char *GetName();
     virtual ~TlsfHeap();
-    virtual void free(void *a0) = 0;
-    virtual s64 getTypeName() = 0;
-    virtual bool contains(void const*a0) = 0;
-    virtual s64 getBlockSize(void const*a0) = 0;
-    virtual s64 getStats(void *a0) = 0;
-    virtual s64 getBufferStart() = 0;
-    virtual s64 getBufferEnd() = 0;
-    virtual s64 getAllocCount() = 0;
-    virtual s64 getAllocCallCount() = 0;
-    virtual s64 verifyBlock(void *a0) = 0;
+    virtual void free(void *a0);
+    virtual s64 getTypeName();
+    virtual bool contains(void const*a0);
+    virtual s64 getBlockSize(void const*a0);
+    virtual s64 getStats(void *a0);
+    virtual s64 getBufferStart();
+    virtual s64 getBufferEnd();
+    virtual s64 getAllocCount();
+    virtual s64 getAllocCallCount();
+    virtual s64 verifyBlock(void *a0);
     virtual s64 GetLargestFreeSize();
     s64 GetFreeSize();
     TlsfHeap(char const*a0);

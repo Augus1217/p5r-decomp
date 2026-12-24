@@ -11,17 +11,17 @@ class Boss_0x0EF_F3 : public Enemy
 {
 public:
     virtual ~Boss_0x0EF_F3();
-    virtual bool CanAct() = 0;
-    virtual s64 IsIdle() = 0;
-    virtual bool IsIdleReady() = 0;
-    virtual bool HasAnim() = 0;
-    virtual bool IsDown() = 0;
-    virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3) = 0;
-    virtual s64 ExistsProvoke() = 0;
-    virtual void Death(f32 blend, char override, f32 startTime, char blendTrans) = 0;
-    virtual bool IsDeath() = 0;
-    virtual void Revival(f32 a0, char a1, f32 a2) = 0;
-    virtual gfdAnimController *GetAnimController() = 0;
+    virtual bool CanAct();
+    virtual s64 IsIdle();
+    virtual bool IsIdleReady();
+    virtual bool HasAnim();
+    virtual bool IsDown();
+    virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3);
+    virtual s64 ExistsProvoke();
+    virtual void Death(f32 blend, char override, f32 startTime, char blendTrans);
+    virtual bool IsDeath();
+    virtual void Revival(f32 a0, char a1, f32 a2);
+    virtual gfdAnimController *GetAnimController();
     Boss_0x0EF_F3(gfw::SmartPointer<btl::Unit> a0);
     s64 IsStateInVariantMask();
     s64 ApplyAnimation(char a0, char a1, long double a2, long double a3, long double a4);

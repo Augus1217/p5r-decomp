@@ -16,7 +16,7 @@ public:
     f32 m_blendTimeNext; ///< 0x68
 
     virtual ~CutsceneCmd_Fld_anim();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Fld_anim();
     void Run(btl::event::CutsceneCmdPackage *a0);

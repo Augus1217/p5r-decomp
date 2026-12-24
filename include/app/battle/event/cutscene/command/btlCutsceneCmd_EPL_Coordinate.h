@@ -14,8 +14,8 @@ public:
     _VmathVector3 m_v3Pos; ///< 0xB0
 
     virtual ~CutsceneCmd_EPL_Coordinate();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_EPL_Coordinate();
 };
 } }

@@ -13,8 +13,8 @@ public:
     f32 m_fRotGoal; ///< 0xD4
 
     virtual ~CutsceneCmd_Cam_Chara_view();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual f32 Reset();
     CutsceneCmd_Cam_Chara_view();

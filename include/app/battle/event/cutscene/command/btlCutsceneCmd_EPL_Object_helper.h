@@ -15,8 +15,8 @@ public:
     bool m_bGetPos; ///< 0xD1
 
     virtual ~CutsceneCmd_EPL_Object_helper();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     virtual void EntryEffect();
     CutsceneCmd_EPL_Object_helper();

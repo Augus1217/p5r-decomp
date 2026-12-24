@@ -11,8 +11,8 @@ class Boss_0x1F3 : public Enemy
 {
 public:
     virtual ~Boss_0x1F3();
-    virtual s64 IsIdle() = 0;
-    virtual void OnUpdate() = 0;
+    virtual s64 IsIdle();
+    virtual void OnUpdate();
     Boss_0x1F3(gfw::SmartPointer<btl::Unit> a0);
     virtual bool IsReady();
     s64 Idle(char a0, char a1);

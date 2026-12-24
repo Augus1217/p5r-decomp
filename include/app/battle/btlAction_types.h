@@ -599,47 +599,47 @@ public:
     u8 m_unk7a94[4]; ///< 0x7A94
 
     virtual ~Participate();
-    virtual bool IsRunning() const = 0;
-    virtual char IsIdle() const = 0;
-    virtual char IsStandby() const = 0;
-    virtual char IsCommandSelecting() const = 0;
-    virtual char IsPlayingBED() const = 0;
-    virtual s64 GetEmployEfficacy() = 0;
-    virtual s64 GetTargetEfficacy() = 0;
+    virtual bool IsRunning() const;
+    virtual char IsIdle() const;
+    virtual char IsStandby() const;
+    virtual char IsCommandSelecting() const;
+    virtual char IsPlayingBED() const;
+    virtual s64 GetEmployEfficacy();
+    virtual s64 GetTargetEfficacy();
     virtual s64 IsKnockedOut();
     virtual bool HasStatusFlags();
     virtual s64 IsStatusFlagSet();
-    virtual s64 NextTurn(btl::Package *a0) = 0;
-    virtual void ExecuteCommand(btlActionBattleContext *a0) = 0;
-    virtual s64 ClearRequests() = 0;
-    virtual void SelectSkill(btlActionSkillSelectArg *a0) = 0;
-    virtual s64 CheckDown(btlActionBattleStatus *a0) = 0;
-    virtual s64 UpdateChainTotal() = 0;
-    virtual s64 CheckPlayerFlag() = 0;
-    virtual u64 *SetPlayerFlag() = 0;
-    virtual s64 GetModifiedAmount() = 0;
-    virtual s64 GetAmount() = 0;
-    virtual s64 GetBaseAmount() = 0;
-    virtual f32 GetModifierRate() = 0;
-    virtual s64 AddChainEntry(btlActionBattleStatus *a0, s32 a1) = 0;
-    virtual s64 HasChainEntry(btlActionBattleContext *context, s64 value) = 0;
-    virtual s64 ResetModifier() = 0;
-    virtual s64 ClearModifier() = 0;
-    virtual bool IsTimeUp(f32 a0) = 0;
-    virtual datUnit **Prepare(btl::Package *a0) = 0;
-    virtual s64 AttachSourceEffect(btl::Package *a0) = 0;
-    virtual u8 *FadeOutEffect(f32 a0) = 0;
-    virtual u32 *AttachTargetEffect(btl::Package *a0) = 0;
-    virtual s64 ResetAttachEffect(btl::Package *a0) = 0;
-    virtual void FadeInAttachEffect(f32 time) = 0;
-    virtual void FadeOutAttachEffect(f32 time) = 0;
-    virtual void SetRealTime(char a0) = 0;
-    virtual s64 SetVoiceVolume(f32 a0) = 0;
-    virtual s64 SetVoicePitch(f32 a0) = 0;
-    virtual long double GetUnitSize() = 0;
-    virtual long double GetUnitBodySize() = 0;
-    virtual s64 CalcAttackResult(u16 *a0, btl::Package *a1) = 0;
-    virtual s64 ExecuteFiber(bool a0, s64 a1, s64 a2, s64 a3) = 0;
+    virtual s64 NextTurn(btl::Package *a0);
+    virtual void ExecuteCommand(btlActionBattleContext *a0);
+    virtual s64 ClearRequests();
+    virtual void SelectSkill(btlActionSkillSelectArg *a0);
+    virtual s64 CheckDown(btlActionBattleStatus *a0);
+    virtual s64 UpdateChainTotal();
+    virtual s64 CheckPlayerFlag();
+    virtual u64 *SetPlayerFlag();
+    virtual s64 GetModifiedAmount();
+    virtual s64 GetAmount();
+    virtual s64 GetBaseAmount();
+    virtual f32 GetModifierRate();
+    virtual s64 AddChainEntry(btlActionBattleStatus *a0, s32 a1);
+    virtual s64 HasChainEntry(btlActionBattleContext *context, s64 value);
+    virtual s64 ResetModifier();
+    virtual s64 ClearModifier();
+    virtual bool IsTimeUp(f32 a0);
+    virtual datUnit **Prepare(btl::Package *a0);
+    virtual s64 AttachSourceEffect(btl::Package *a0);
+    virtual u8 *FadeOutEffect(f32 a0);
+    virtual u32 *AttachTargetEffect(btl::Package *a0);
+    virtual s64 ResetAttachEffect(btl::Package *a0);
+    virtual void FadeInAttachEffect(f32 time);
+    virtual void FadeOutAttachEffect(f32 time);
+    virtual void SetRealTime(char a0);
+    virtual s64 SetVoiceVolume(f32 a0);
+    virtual s64 SetVoicePitch(f32 a0);
+    virtual long double GetUnitSize();
+    virtual long double GetUnitBodySize();
+    virtual s64 CalcAttackResult(u16 *a0, btl::Package *a1);
+    virtual s64 ExecuteFiber(bool a0, s64 a1, s64 a2, s64 a3);
     virtual s32 FiberEntry(void *a0);
     s32 GetUnitId();
     s64 Standby(btl::Package *a0);
@@ -10711,66 +10711,66 @@ public:
     btl::animation::Player_1F8_u m_Counters; ///< 0x1F8
 
     virtual ~Player();
-    virtual bool CanAct() = 0;
-    virtual s64 IsStateInMask() = 0;
-    virtual s64 PlayIdle(char a0, char a1, long double a2, long double a3, long double a4) = 0;
-    virtual s64 IsIdle() = 0;
-    virtual bool HasAnim() = 0;
-    virtual s64 SetStateDown() = 0;
-    virtual bool IsDamage() = 0;
-    virtual s64 PlayMove(char a0, char a3) = 0;
-    virtual bool IsDodge() = 0;
-    virtual s64 IsActionBusy() = 0;
-    virtual s64 PlayGuard(char a0) = 0;
-    virtual bool IsGuard() = 0;
-    virtual bool IsCharge() = 0;
-    virtual bool IsCounter() = 0;
-    virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3) = 0;
-    virtual bool IsMove() = 0;
-    virtual s64 Step(char a0, long double a1, long double a2) = 0;
-    virtual s64 GetStepTime() = 0;
-    virtual bool CanJump() = 0;
-    virtual bool IsReady() = 0;
-    virtual s64 Stand(s64 a0, char a3) = 0;
-    virtual f32 IsRecovering() = 0;
-    virtual s64 GetBackStepDistance() = 0;
-    virtual bool IsSkillBegin() = 0;
-    virtual bool IsSkillChant() = 0;
-    virtual s64 SkillShot(char a0) = 0;
-    virtual bool IsSkillShot() = 0;
-    virtual s64 SkillWait(char a0) = 0;
-    virtual bool IsSkillWait() = 0;
-    virtual s64 SkillEnd(char a0) = 0;
-    virtual bool IsProvoke() = 0;
-    virtual s64 ExistsProvoke() = 0;
-    virtual void Death(f32 blend, char override, f32 startTime, char blendTrans) = 0;
-    virtual bool IsDeath() = 0;
-    virtual s64 GetDownLength() = 0;
-    virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4) = 0;
-    virtual s64 StandUp(char a0, long double a3, long double a4) = 0;
-    virtual bool IsStandUp() = 0;
-    virtual s64 MoveTo(char a0, gfw::Vec3 *a3, long double a4, long double a5) = 0;
-    virtual bool IsBusy() = 0;
-    virtual bool IsDamaged() = 0;
-    virtual bool IsTacticsPrepareWait() = 0;
-    virtual bool IsDead() = 0;
-    virtual bool IsKnockedDown() = 0;
-    virtual bool IsStunned() = 0;
-    virtual s64 IsMoving() = 0;
-    virtual bool IsCharging() = 0;
-    virtual bool IsDownWait() = 0;
-    virtual bool IsTaunting() = 0;
-    virtual bool IsPersonaCall() = 0;
-    virtual bool IsSkill() = 0;
-    virtual s64 PlayExtraC(char a0) = 0;
-    virtual s64 PlayExtraD(char a0) = 0;
-    virtual s64 IsDefeated() = 0;
-    virtual s64 GetMotionLength() = 0;
-    virtual s64 IsIdleMotion() = 0;
-    virtual s64 IsSkillMotion() = 0;
-    virtual void FaceReset(f32 a0, char a1) = 0;
-    virtual void ResetFaceFlagB() = 0;
-    virtual s64 IsFaceIdle() = 0;
+    virtual bool CanAct();
+    virtual s64 IsStateInMask();
+    virtual s64 PlayIdle(char a0, char a1, long double a2, long double a3, long double a4);
+    virtual s64 IsIdle();
+    virtual bool HasAnim();
+    virtual s64 SetStateDown();
+    virtual bool IsDamage();
+    virtual s64 PlayMove(char a0, char a3);
+    virtual bool IsDodge();
+    virtual s64 IsActionBusy();
+    virtual s64 PlayGuard(char a0);
+    virtual bool IsGuard();
+    virtual bool IsCharge();
+    virtual bool IsCounter();
+    virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3);
+    virtual bool IsMove();
+    virtual s64 Step(char a0, long double a1, long double a2);
+    virtual s64 GetStepTime();
+    virtual bool CanJump();
+    virtual bool IsReady();
+    virtual s64 Stand(s64 a0, char a3);
+    virtual f32 IsRecovering();
+    virtual s64 GetBackStepDistance();
+    virtual bool IsSkillBegin();
+    virtual bool IsSkillChant();
+    virtual s64 SkillShot(char a0);
+    virtual bool IsSkillShot();
+    virtual s64 SkillWait(char a0);
+    virtual bool IsSkillWait();
+    virtual s64 SkillEnd(char a0);
+    virtual bool IsProvoke();
+    virtual s64 ExistsProvoke();
+    virtual void Death(f32 blend, char override, f32 startTime, char blendTrans);
+    virtual bool IsDeath();
+    virtual s64 GetDownLength();
+    virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4);
+    virtual s64 StandUp(char a0, long double a3, long double a4);
+    virtual bool IsStandUp();
+    virtual s64 MoveTo(char a0, gfw::Vec3 *a3, long double a4, long double a5);
+    virtual bool IsBusy();
+    virtual bool IsDamaged();
+    virtual bool IsTacticsPrepareWait();
+    virtual bool IsDead();
+    virtual bool IsKnockedDown();
+    virtual bool IsStunned();
+    virtual s64 IsMoving();
+    virtual bool IsCharging();
+    virtual bool IsDownWait();
+    virtual bool IsTaunting();
+    virtual bool IsPersonaCall();
+    virtual bool IsSkill();
+    virtual s64 PlayExtraC(char a0);
+    virtual s64 PlayExtraD(char a0);
+    virtual s64 IsDefeated();
+    virtual s64 GetMotionLength();
+    virtual s64 IsIdleMotion();
+    virtual s64 IsSkillMotion();
+    virtual void FaceReset(f32 a0, char a1);
+    virtual void ResetFaceFlagB();
+    virtual s64 IsFaceIdle();
     Player(s64 a0);
     s64 PlayActionAnimDefault(char a0, char a3);
     bool IsIdleOrTurn();
@@ -11285,20 +11285,20 @@ public:
 
     virtual ~RoutePath();
     virtual void Shake(f32 a0);
-    virtual void Free(char override) = 0;
-    virtual s64 SetPose(gfw::Point3 *a0, gfw::Quat *a1, char a2) = 0;
-    virtual s64 SetRotationUnlessLooking(gfw::Quat *a0, char a1) = 0;
-    virtual s64 HasTarget() = 0;
-    virtual s64 IsLooking() = 0;
-    virtual void SetPosition(gfw::Point3 const&pos, char moment, char height, char override) = 0;
-    virtual void SetRotation(gfw::Quat const&rotate, char moment, char override) = 0;
-    virtual void SetHomeRotation(char moment, char override) = 0;
+    virtual void Free(char override);
+    virtual s64 SetPose(gfw::Point3 *a0, gfw::Quat *a1, char a2);
+    virtual s64 SetRotationUnlessLooking(gfw::Quat *a0, char a1);
+    virtual s64 HasTarget();
+    virtual s64 IsLooking();
+    virtual void SetPosition(gfw::Point3 const&pos, char moment, char height, char override);
+    virtual void SetRotation(gfw::Quat const&rotate, char moment, char override);
+    virtual void SetHomeRotation(char moment, char override);
     virtual void KeepSpace(f32 a0, char a1);
-    virtual void Sleep(f32 time, char override) = 0;
+    virtual void Sleep(f32 time, char override);
     virtual void Cancel();
-    virtual void UpdateRequest(btl::Package *pkg, btl::Unit *unit, f32 deltaTime) = 0;
-    virtual void UpdateLocation(btl::Package *pkg, btl::Unit *unit, f32 deltaTime) = 0;
-    virtual f32 GetSpeed() = 0;
+    virtual void UpdateRequest(btl::Package *pkg, btl::Unit *unit, f32 deltaTime);
+    virtual void UpdateLocation(btl::Package *pkg, btl::Unit *unit, f32 deltaTime);
+    virtual f32 GetSpeed();
     RoutePath(gfw::SmartPointer<btl::Route> spRoute, gfw::SmartPointer<btl::Unit> a1, gfw::SmartPointer<btl::Animation> a2);
     char IsFree() const;
     char IsDamage() const;
@@ -16038,7 +16038,7 @@ public:
     gfw::SmartPointer<btl::event::Area> m_spArea; ///< 0x30
     char *m_sFilePath; ///< 0x50
 
-    virtual ~CutsceneCmd_Base();
+    EXTERN_INLINE virtual ~CutsceneCmd_Base() {}
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
     virtual void OnLoad();
     virtual bool IsReady();
@@ -16184,6 +16184,19 @@ OFFSET_ASSERT(btlCutsceneCmdHandleNode_t, pNext, 8);
 
 #ifdef __cplusplus
 namespace btl { namespace event { 
+/// Size 0x1.
+class Area : public gfw::MemObject
+{
+public:
+    u8 data; ///< 0x0
+};
+} }
+SIZE_ASSERT(btl::event::Area, 1);
+OFFSET_ASSERT(btl::event::Area, data, 0);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace event { 
 /// Size 0xE0.
 class alignas(16) CutsceneCmd_Cam_Chara : public CutsceneCmd_Base
 {
@@ -16312,7 +16325,7 @@ public:
     bool m_bFirstCallback; ///< 0xD0
 
     virtual ~CutsceneCmd_Cam_Chara();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);
     virtual f32 Reset();
     virtual f32 CallFirst(btl::event::CutsceneCmdPackage *a0);
@@ -16424,7 +16437,7 @@ public:
     f32 m_fElapsedTime; ///< 0xDC
 
     virtual ~CutsceneCmd_Cam_Chara_fixed();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam_Chara_fixed();
     f32 ApplyTarget(btlCutsceneCmdUnitDamageTarget_t **a0);
 };
@@ -16443,7 +16456,7 @@ class CutsceneCmd_Cam_Chara_goto : public CutsceneCmd_Cam_Chara
 {
 public:
     virtual ~CutsceneCmd_Cam_Chara_goto();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void CalcCameraData(btl::event::CutsceneCmdPackage *a0, gfw::SmartPointer<btl::event::Area> a1, gfw::Point3 *a2, gfw::Point3 *a3);
     CutsceneCmd_Cam_Chara_goto();
 };
@@ -16462,7 +16475,7 @@ public:
     f32 m_fSupplyTime; ///< 0xD8
 
     virtual ~CutsceneCmd_Cam_Chara_look();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam_Chara_look();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
     f32 CalcCameraData(btl::event::CutsceneCmdPackage *a0, gfw::SmartPointer_btl::event::Area_ *a1, gfw::Point3 *a2, gfw::Point3 *a3);
@@ -16484,7 +16497,7 @@ public:
     gfw::SmartPointer<btl::event::Area> m_spArea2; ///< 0xE0
 
     virtual ~CutsceneCmd_Cam_Chara_lookLine();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam_Chara_lookLine();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
     u64 *CalcCameraData(btl::event::CutsceneCmdPackage *a0, gfw::SmartPointer_btl::event::Area_ *a1, gfw::Point3 *a2, gfw::Point3 *a3);
@@ -16506,7 +16519,7 @@ public:
     f32 m_Ratio; ///< 0x104
 
     virtual ~CutsceneCmd_Cam_Chara_lerpAim();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam_Chara_lerpAim();
     f32 CalcCameraData(btl::event::CutsceneCmdPackage *package, gfw::SmartPointer_btl::event::Area_ *area, gfw::Point3 *eye, gfw::Point3 *target);
 };
@@ -16534,7 +16547,7 @@ public:
     f32 m_nAddCountGoal; ///< 0xF0
 
     virtual ~CutsceneCmd_Cam_Chara_move();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam_Chara_move();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a3);
     f32 CalcCameraData(btl::event::CutsceneCmdPackage *a0, gfw::SmartPointer_btl::event::Area_ *a1, gfw::Point3 *a2, gfw::Point3 *a3);
@@ -16797,8 +16810,8 @@ public:
     gfw::RGBAByte m_color; ///< 0x58
 
     virtual ~CutsceneCmd_Env_clearColor();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Env_clearColor();
 };
@@ -16833,7 +16846,7 @@ public:
 
     virtual ~CutsceneCmd_Unit_plane();
     virtual bool IsReady();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);

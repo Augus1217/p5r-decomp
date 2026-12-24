@@ -28,7 +28,7 @@ public:
     gfw::ObjectList<> m_listBefore; ///< 0x60
 
     virtual ~CutsceneCmd_Unit_Culled();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_Culled();
     void RunWithList(gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a0, char a1);

@@ -12,7 +12,7 @@ public:
     s32 m_SoundId; ///< 0x58
 
     virtual ~CutsceneCmd_Snd_playUnit();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Snd_playUnit();
 };
 } }

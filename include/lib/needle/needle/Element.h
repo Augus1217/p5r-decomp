@@ -14,7 +14,7 @@ public:
     u8 m_unk5c[4]; ///< 0x5C
     s64 m_pFirst; ///< 0x60
 
-    virtual s64 CreateChild(void *a0) = 0;
+    virtual s64 CreateChild(void *a0);
     virtual ~Element();
     char *Scan(char *a0, void *a1);
     gameScanner *Matches(hh::needle::MatchElem *a0);

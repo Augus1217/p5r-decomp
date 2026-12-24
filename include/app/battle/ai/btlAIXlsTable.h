@@ -15,7 +15,7 @@ public:
     u8 m_SlotFlags[15]; ///< 0x199
 
     virtual ~XlsTable();
-    virtual s64 GetType() const = 0;
+    virtual s64 GetType() const;
     XlsTable();
     void btlAITableStart(btl::Package *pkg);
     btlAIResult *btlAICheckSequence(gfw::SmartPointer<btl::Action> a0, datAIXls_Check_t const*a1);

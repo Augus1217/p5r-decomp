@@ -18,8 +18,8 @@ public:
     bool m_bGetPos; ///< 0xA8
 
     virtual ~CutsceneCmd_Unit_Helper();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_Helper();
     s32 GetHelperMatrix(gfw::Matrix4 *a0, u32 a1, s64 a2);

@@ -11,8 +11,8 @@ class Boss_0x0E4_E5 : public Enemy
 {
 public:
     virtual ~Boss_0x0E4_E5();
-    virtual void Death(f32 blend, char override, f32 startTime, char blendTrans) = 0;
-    virtual bool IsDeath() = 0;
+    virtual void Death(f32 blend, char override, f32 startTime, char blendTrans);
+    virtual bool IsDeath();
     Boss_0x0E4_E5(gfw::SmartPointer<btl::Unit> a0);
     bool IsEndMotion();
     s64 IsAttackMotion();
@@ -28,9 +28,9 @@ class Boss_0x0E7_E8 : public Enemy
 {
 public:
     virtual ~Boss_0x0E7_E8();
-    virtual void Death(f32 blend, char override, f32 startTime, char blendTrans) = 0;
-    virtual bool IsDeath() = 0;
-    virtual gfdAnimController *GetAnimController() = 0;
+    virtual void Death(f32 blend, char override, f32 startTime, char blendTrans);
+    virtual bool IsDeath();
+    virtual gfdAnimController *GetAnimController();
     Boss_0x0E7_E8(gfw::SmartPointer<btl::Unit> a0);
 };
 } }

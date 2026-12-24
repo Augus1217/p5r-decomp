@@ -18,11 +18,11 @@ public:
     u8 unk199[7]; ///< 0x199
 
     virtual ~Interpreter();
-    virtual s64 GetType() const = 0;
+    virtual s64 GetType() const;
     virtual bool IsSkipped();
     virtual void Start(btl::Package *pkg, char future);
     virtual void Cancel(btl::Package *pkg);
-    virtual void Update(btl::Package *pkg) = 0;
+    virtual void Update(btl::Package *pkg);
     Interpreter();
     s32 ReleaseEntry(btl::Package *a0);
 };

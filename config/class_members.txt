@@ -57,3 +57,6 @@ class gfw::SmartPointer
     SmartPointer &operator=(const SmartPointer &src);
     EXTERN_INLINE T0 *operator->() const { return m_p; }
     EXTERN_INLINE T0 *GetPtr() const { return m_p; }
+
+class btl::event::CutsceneCmd_Base
+    EXTERN_INLINE virtual ~CutsceneCmd_Base() {}

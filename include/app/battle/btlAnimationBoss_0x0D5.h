@@ -11,9 +11,9 @@ class Boss_0x0D5 : public Enemy
 {
 public:
     virtual ~Boss_0x0D5();
-    virtual s64 IsIdle() = 0;
-    virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3) = 0;
-    virtual gfdAnimController *GetAnimController() = 0;
+    virtual s64 IsIdle();
+    virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3);
+    virtual gfdAnimController *GetAnimController();
     Boss_0x0D5(gfw::SmartPointer<btl::Unit> a0);
     s64 Start(char a0, char a1, long double a2, long double a3, long double a4);
     s64 StartNoBlend(bool a0, bool a1, f32 a2, f32 a3, f32 a4);

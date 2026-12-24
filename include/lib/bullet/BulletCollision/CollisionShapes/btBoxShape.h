@@ -177,10 +177,10 @@ class btBoxShape : public bltConvexConcaveCollisionAlgorithmTriangleShape
 {
 public:
     virtual ~btBoxShape();
-    virtual f32 getAabb(btTransform const&a0, btVector3 &a1, btVector3 &a2) const = 0;
-    virtual f32 setLocalScaling(btVector3 const&a0) = 0;
-    virtual void calculateLocalInertia(f32 a0, btVector3 &a1) const = 0;
-    virtual const char *getName() const = 0;
+    virtual f32 getAabb(btTransform const&a0, btVector3 &a1, btVector3 &a2) const;
+    virtual f32 setLocalScaling(btVector3 const&a0);
+    virtual void calculateLocalInertia(f32 a0, btVector3 &a1) const;
+    virtual const char *getName() const;
     virtual f32 setMargin(f32 a0);
     void localGetSupportingVertex(btVector3 const&a0) const;
     virtual void localGetSupportingVertexWithoutMargin(btVector3 const&a1) const;

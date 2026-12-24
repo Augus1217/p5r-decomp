@@ -24,7 +24,7 @@ public:
     u8 m_bHasRotateNode; ///< 0xC4
 
     virtual ~CutsceneCmd_Path_object();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Path_object();

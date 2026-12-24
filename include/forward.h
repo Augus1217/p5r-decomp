@@ -16715,7 +16715,7 @@ namespace btl { namespace camera { struct Usually_B8_t_30_t; } }
 namespace btl { namespace camera { struct Usually_B8_t_30_t_48_t; } }
 namespace btl { namespace control { class RoutePath; } }
 namespace btl { namespace control { union RoutePath_80_u; } }
-namespace btl { namespace event { struct Area; } }
+namespace btl { namespace event { class Area; } }
 namespace btl { namespace event { class Cutscene; } }
 namespace btl { namespace event { struct CutsceneCmdCallback; } }
 namespace btl { namespace event { class CutsceneCmdPackage; } }

@@ -29,8 +29,8 @@ public:
     bool m_bGetPos; ///< 0xCC
 
     virtual ~CutsceneCmd_EPL_Stage_helper();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_EPL_Stage_helper();
     static s32 GetMatrixByHelperID(btl::Package const*a0, gfw::Matrix4 &a1, u32 a2);
 };

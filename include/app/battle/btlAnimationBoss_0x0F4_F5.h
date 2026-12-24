@@ -49,17 +49,17 @@ class Boss_0x0F4_F5 : public Enemy
 {
 public:
     virtual ~Boss_0x0F4_F5();
-    virtual bool IsMove() = 0;
-    virtual s64 GetStepTime() = 0;
-    virtual bool IsSkillBegin() = 0;
-    virtual bool IsSkillChant() = 0;
-    virtual bool IsSkillShot() = 0;
-    virtual bool IsSkillWait() = 0;
-    virtual bool IsProvoke() = 0;
-    virtual s64 ExistsProvoke() = 0;
-    virtual bool IsDeath() = 0;
-    virtual s64 PlayExtraC(char a0) = 0;
-    virtual s64 PlayExtraD(char a0) = 0;
+    virtual bool IsMove();
+    virtual s64 GetStepTime();
+    virtual bool IsSkillBegin();
+    virtual bool IsSkillChant();
+    virtual bool IsSkillShot();
+    virtual bool IsSkillWait();
+    virtual bool IsProvoke();
+    virtual s64 ExistsProvoke();
+    virtual bool IsDeath();
+    virtual s64 PlayExtraC(char a0);
+    virtual s64 PlayExtraD(char a0);
     Boss_0x0F4_F5(gfw::SmartPointer<btl::Unit> a0);
     virtual bool IsBusy();
     s64 IsAttackState();

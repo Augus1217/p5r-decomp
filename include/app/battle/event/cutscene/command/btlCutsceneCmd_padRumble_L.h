@@ -31,7 +31,7 @@ public:
     u8 m_FadeFlag; ///< 0x60
 
     virtual ~CutsceneCmd_Env_fadeOut();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Env_fadeOut();
     s64 Read(void **a0, btl::event::CutsceneDataHeader *a1);
@@ -49,7 +49,7 @@ class CutsceneCmd_Fld_objLoad : public CutsceneCmd_Base
 public:
     virtual ~CutsceneCmd_Fld_objLoad();
     virtual bool IsReady();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Fld_objLoad();
     void Read(void **a0, btl::event::CutsceneDataHeader *a1);
@@ -71,8 +71,8 @@ public:
     f32 m_Time; ///< 0x70
 
     virtual ~CutsceneCmd_Fld_objPos();
-    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Fld_objPos();
 };

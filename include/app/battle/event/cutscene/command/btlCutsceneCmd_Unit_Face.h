@@ -16,7 +16,7 @@ public:
     f32 m_fAnimSpeed; ///< 0x68
 
     virtual ~CutsceneCmd_Unit_Face();
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_Face();
     s64 Read(void **a0, btl::event::CutsceneDataHeader const*a1);
