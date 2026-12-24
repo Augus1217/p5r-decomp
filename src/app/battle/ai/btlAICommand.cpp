@@ -315,7 +315,7 @@ INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ID_ENEMY_SUPPORTEN3gfw12SmartPointe
 INCLUDE_ASM(btlAICommandCheckEnIdHojo2);
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlAICommandCheckFalseAux(void)
+s32 btlAICommandCheckFalseAux(void)
 {
     return 0;
 }

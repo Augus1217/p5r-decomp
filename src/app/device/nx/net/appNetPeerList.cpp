@@ -5,9 +5,9 @@
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 appNetPeerList::IsEmpty()
+bool appNetPeerList::IsEmpty()
 {
-    return 0;
+    return false;
 }
 #else
 INCLUDE_ASM(_ZN14appNetPeerList7IsEmptyEv);
@@ -16,9 +16,9 @@ INCLUDE_ASM(_ZN14appNetPeerList7IsEmptyEv);
 INCLUDE_ASM(netPiaDummyJoinStart);
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 appNetPeerList::Close()
+bool appNetPeerList::Close()
 {
-    return 0;
+    return false;
 }
 #else
 INCLUDE_ASM(_ZN14appNetPeerList5CloseEv);
@@ -122,9 +122,9 @@ INCLUDE_ASM(netPiaDebugPrintMemberIds);
 INCLUDE_ASM(nxNetSlotUpdate);
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 appNetPeerList::IsConnected()
+bool appNetPeerList::IsConnected()
 {
-    return 0;
+    return false;
 }
 #else
 INCLUDE_ASM(_ZN14appNetPeerList11IsConnectedEv);

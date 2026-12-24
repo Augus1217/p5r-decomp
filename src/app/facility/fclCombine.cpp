@@ -50,7 +50,7 @@ s32 fclCmbMiscNop(void)
 
 #ifdef NON_MATCHING
 // 1/6 words differ
-s64 fclCmbMiscSchedulerStub(void)
+s32 fclCmbMiscSchedulerStub(void)
 {
     datGlobalGetSdlScheduler();
     return 0;

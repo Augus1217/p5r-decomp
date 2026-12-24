@@ -41,12 +41,12 @@ s64 gfdPhysicsSectorResetStep(gfdPhysicsSector *a1)
 
 INCLUDE_ASM(gfdPhysicsSectorStreamRead);
 INCLUDE_ASM(gfdPhysicsSectorStreamWrite);
-s64 gfdDelayedProcFreeEntry(gfdEmitterSpawnState *a0)
+void gfdDelayedProcFreeEntry(gfdEmitterSpawnState *pObject)
 {
-    gfdItemArrayRelease((gfdItemArray *)a0->pSpawners);
-    gfdItemArrayRelease((gfdItemArray *)a0->pParticles);
-    gfdItemArrayRelease((gfdItemArray *)a0->pItemArray);
-    gfdMemFree(a0);
+    gfdItemArrayRelease((gfdItemArray *)pObject->pSpawners);
+    gfdItemArrayRelease((gfdItemArray *)pObject->pParticles);
+    gfdItemArrayRelease((gfdItemArray *)pObject->pItemArray);
+    gfdMemFree(pObject);
 }
 
 #ifdef NON_MATCHING

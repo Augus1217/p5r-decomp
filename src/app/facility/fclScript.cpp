@@ -144,7 +144,7 @@ s32 fclScript_CALL_WEAPON_SHOP_DATA_LOAD(void)
 
 #ifdef NON_MATCHING
 // 1/15 words differ
-s64 fclScript_CALL_WEAPON_SHOP_END(void)
+s32 fclScript_CALL_WEAPON_SHOP_END(void)
 {
     s32 timer = scrGetScriptTimer();
 
@@ -405,7 +405,7 @@ s64 fclScript_GET_PUBLIC_SHOP_ITEM_ID(void)
     s16 choice = scrGetIntPara(0);
     s32 index = scrGetIntPara(1);
 
-    scrSetIntReturnValue((u16)fclPublicShopGetItemId(choice, index));
+    scrSetIntReturnValue(fclPublicShopGetItemId(choice, index));
     return 1;
 }
 #else
@@ -538,7 +538,7 @@ s64 fclScript_GET_VINTAGE_SHOP_SELL_NUM(void)
 
 #ifdef NON_MATCHING
 // 9/18 words differ
-s64 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void)
+s32 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void)
 {
     s32 timer = scrGetScriptTimer();
 

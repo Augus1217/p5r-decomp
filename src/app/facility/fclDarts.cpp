@@ -53,10 +53,9 @@ INCLUDE_ASM(_ZN16gameDartsRankRefD0Ev);
 INCLUDE_ASM(_ZN16gameDartsRankRef7GetDataEv);
 #ifdef NON_MATCHING
 // 47/50 words differ
-s64 fclDartsBatonTouchUpdateTweens(s64 a1, f64 a2)
+void fclDartsBatonTouchUpdateTweens(void *pState, f32 delta)
 {
-    fldMissionAcceTween *tweens = reinterpret_cast<fldMissionAcceTween *>(reinterpret_cast<fclDartsRankDrawState *>(a1)->unk60);
-    f32 delta = static_cast<f32>(a2);
+    fldMissionAcceTween *tweens = reinterpret_cast<fldMissionAcceTween *>(static_cast<fclDartsRankDrawState *>(pState)->unk60);
 
     btlMissionAcceTweenUpdate(&tweens[0], delta);
     btlMissionAcceTweenUpdate(&tweens[1], delta);
@@ -71,7 +70,6 @@ s64 fclDartsBatonTouchUpdateTweens(s64 a1, f64 a2)
     btlMissionAcceTweenUpdate(&tweens[11], delta);
     btlMissionAcceTweenUpdate(&tweens[12], delta);
     btlMissionAcceTweenUpdate(&tweens[16], delta);
-    return 0;
 }
 #else
 INCLUDE_ASM(fclDartsBatonTouchUpdateTweens);

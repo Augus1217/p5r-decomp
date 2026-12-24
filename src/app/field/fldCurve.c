@@ -33,16 +33,15 @@ INCLUDE_ASM(fldCurveAllocateFromMaxSpline);
 
 #ifdef NON_MATCHING
 // 11/14 words differ
-s64 fldCurveFree(fldCurve_t *a0)
+void fldCurveFree(fldCurve_t *a_pCurve)
 {
-    if (!a0) {
-        return 0;
+    if (!a_pCurve) {
+        return;
     }
-    if (a0->node) {
-        gfdMemFree(a0->node);
+    if (a_pCurve->node) {
+        gfdMemFree(a_pCurve->node);
     }
-    gfdMemFree(a0);
-    return (s64)a0;
+    gfdMemFree(a_pCurve);
 }
 
 #else
