@@ -1,5 +1,10 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_EPL_Char_helper.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_EPL_Char_helperC1Ev);
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_EPL_Char_helperD1Ev);
