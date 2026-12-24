@@ -3,10 +3,18 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/shared/shdPersona.h"
+#include "app/pad/padManager.h"
+#include "app/event/evtFileCache.h"
+#include "app/field/fldScriptCtrl.h"
+#include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(campNetMatchStart);
 INCLUDE_ASM(gfdWaitTaskUpdate);
-INCLUDE_ASM(campNetMatchTaskFree);
+s64 campNetMatchTaskFree(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(campNetMatchUpdateState);
 INCLUDE_ASM(campNetMatchSetWait);
 #ifdef NON_MATCHING
@@ -16,8 +24,19 @@ s32 campNetMatchPoll(void)
     gfdTaskFindByName("GAME_NET_MATCH");
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/8 words differ
+s32 campNetMatchPoll(void)
+{
+    gfdTaskFindByName("GAME_NET_MATCH");
+    return 1;
+}
 #else
 INCLUDE_ASM(campNetMatchPoll);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpMainSyncToTop);
@@ -31,8 +50,18 @@ s64 titleSequenceCheck(void)
 {
     return gfdTaskFindByName("GAME_SEQUENCE") != NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/9 words differ
+s64 titleSequenceCheck(void)
+{
+    return gfdTaskFindByName("GAME_SEQUENCE") != NULL;
+}
 #else
 INCLUDE_ASM(titleSequenceCheck);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -47,6 +76,7 @@ s64 campSequenceKill(void)
     }
     return (s64)pTask;
 }
+
 #else
 INCLUDE_ASM(campSequenceKill);
 #endif
@@ -54,6 +84,18 @@ INCLUDE_ASM(campSequenceKill);
 INCLUDE_ASM(cmpCheckAnyInputHold);
 INCLUDE_ASM(campNetSequenceStart);
 INCLUDE_ASM(cmpRootStateUpdate);
-INCLUDE_ASM(campNetSequenceFree);
+s64 campNetSequenceFree(gfdTask *a0)
+{
+    gfdTask_tag_50_t *pWork;
+
+    gfdMemFree(a0->workData);
+    pWork = a0->pWork;
+    if (pWork)
+    {
+        return ((s64(*)(gfdTask_tag_50_t *))pWork->pVtbl->pRun)(pWork);
+    }
+    return 0;
+}
+
 INCLUDE_ASM(campNetSequenceIsFinished);
 INCLUDE_ASM(campNetSequenceSetPos);

@@ -1,24 +1,94 @@
 #include "include_asm.h"
 #include "target/ps3/src/gfdTh.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPolygonBoard.h"
 
 INCLUDE_ASM(gfdThJobEPLBehaviorUpdateSetup);
 INCLUDE_ASM(gfdThJobEPLBehaviorUpdate);
-INCLUDE_ASM(gfdThJobEPLBehaviorCreateJobData);
-INCLUDE_ASM(gfdThJobEPLBehaviorReleaseJobData);
+s64 gfdThJobEPLBehaviorCreateJobData()
+{
+    return 0;
+}
+
+void gfdThJobEPLBehaviorReleaseJobData(void)
+{
+}
+
 INCLUDE_ASM(gfdThJobEPLDirectionalParticleUpdateSetup);
 INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdate_0);
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdate);
-INCLUDE_ASM(gfdThJobEPLDirectionalParticleCreateJobData);
-INCLUDE_ASM(gfdThJobEPLDirectionalParticleReleaseJobData);
+s64 gfdThJobEPLDirectionalParticleCreateJobData()
+{
+    return 0;
+}
+
+void gfdThJobEPLDirectionalParticleReleaseJobData(void)
+{
+}
+
 INCLUDE_ASM(gfdThJobEPLCurveSampleRandom);
+#ifdef NON_MATCHING
+// 90/90 words differ
+void gfdThJobMatrixMultiply(gfdThJobMatrixIn *a0, gfdThJobMatrixIn *a1, gfdThJobMatrixOut *a2)
+{
+    a0->m00 = ((a1->m00 * a2->m00 + a1->m10 * a2->m01) + a1->m20 * a2->m02) + a1->m30 * a2->m03;
+    a0->m01 = ((a1->m01 * a2->m00 + a1->m11 * a2->m01) + a1->m21 * a2->m02) + a1->m31 * a2->m03;
+    a0->m10 = ((a1->m00 * a2->m10 + a1->m10 * a2->m11) + a1->m20 * a2->m12) + a1->m30 * a2->m13;
+    a0->m11 = ((a1->m01 * a2->m10 + a1->m11 * a2->m11) + a1->m21 * a2->m12) + a1->m31 * a2->m13;
+    a0->m12 = ((a1->m02 * a2->m10 + a1->m12 * a2->m11) + a1->m22 * a2->m12) + a1->m32 * a2->m13;
+    a0->m13 = ((a1->m03 * a2->m10 + a1->m13 * a2->m11) + a1->m23 * a2->m12) + a1->m33 * a2->m13;
+    a0->m20 = ((a1->m00 * a2->m20 + a1->m10 * a2->m21) + a1->m20 * a2->m22) + a1->m30 * a2->m23;
+    a0->m21 = ((a1->m01 * a2->m20 + a1->m11 * a2->m21) + a1->m21 * a2->m22) + a1->m31 * a2->m23;
+    a0->m22 = ((a1->m02 * a2->m20 + a1->m12 * a2->m21) + a1->m22 * a2->m22) + a1->m32 * a2->m23;
+    a0->m23 = ((a1->m03 * a2->m20 + a1->m13 * a2->m21) + a1->m23 * a2->m22) + a1->m33 * a2->m23;
+    a0->m02 = ((a1->m02 * a2->m00 + a1->m12 * a2->m01) + a1->m22 * a2->m02) + a1->m32 * a2->m03;
+    a0->m03 = ((a1->m03 * a2->m00 + a1->m13 * a2->m01) + a1->m23 * a2->m02) + a1->m33 * a2->m03;
+    a0->m30 = ((a1->m00 * a2->m30 + a1->m10 * a2->m31) + a1->m20 * a2->m32) + a1->m30 * a2->m33;
+    a0->m31 = ((a1->m01 * a2->m30 + a1->m11 * a2->m31) + a1->m21 * a2->m32) + a1->m31 * a2->m33;
+    a0->m32 = ((a1->m02 * a2->m30 + a1->m12 * a2->m31) + a1->m22 * a2->m32) + a1->m32 * a2->m33;
+    a0->m33 = ((a1->m03 * a2->m30 + a1->m13 * a2->m31) + a1->m23 * a2->m32) + a1->m33 * a2->m33;
+}
+#else
 INCLUDE_ASM(gfdThJobMatrixMultiply);
+#endif
+
 INCLUDE_ASM(gfdThJobEPLParticleUpdateSetup);
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonCircleGeometryUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonFlashGeometryUpdate);
-INCLUDE_ASM(gfdEPLParticleCreateNull);
-INCLUDE_ASM(gfdEPLParticleReleaseNull);
+s64 gfdEPLParticleCreateNull()
+{
+    return 0;
+}
+
+void gfdEPLParticleReleaseNull(void)
+{
+}
+
 INCLUDE_ASM(gfdThJobEPLCurveSample);
+#ifdef NON_MATCHING
+// 90/90 words differ
+void gfdThJobMatrixMultiplyEPL(gfdEplMatrixIn *a0, gfdEplMatrixIn *a1, gfdEplMatrixOut *a2)
+{
+    a0->m00 = ((a1->m00 * a2->m00 + a1->m10 * a2->m01) + a1->m20 * a2->m02) + a1->m30 * a2->m03;
+    a0->m01 = ((a1->m01 * a2->m00 + a1->m11 * a2->m01) + a1->m21 * a2->m02) + a1->m31 * a2->m03;
+    a0->m10 = ((a1->m00 * a2->m10 + a1->m10 * a2->m11) + a1->m20 * a2->m12) + a1->m30 * a2->m13;
+    a0->m11 = ((a1->m01 * a2->m10 + a1->m11 * a2->m11) + a1->m21 * a2->m12) + a1->m31 * a2->m13;
+    a0->m12 = ((a1->m02 * a2->m10 + a1->m12 * a2->m11) + a1->m22 * a2->m12) + a1->m32 * a2->m13;
+    a0->m13 = ((a1->m03 * a2->m10 + a1->m13 * a2->m11) + a1->m23 * a2->m12) + a1->m33 * a2->m13;
+    a0->m20 = ((a1->m00 * a2->m20 + a1->m10 * a2->m21) + a1->m20 * a2->m22) + a1->m30 * a2->m23;
+    a0->m21 = ((a1->m01 * a2->m20 + a1->m11 * a2->m21) + a1->m21 * a2->m22) + a1->m31 * a2->m23;
+    a0->m22 = ((a1->m02 * a2->m20 + a1->m12 * a2->m21) + a1->m22 * a2->m22) + a1->m32 * a2->m23;
+    a0->m23 = ((a1->m03 * a2->m20 + a1->m13 * a2->m21) + a1->m23 * a2->m22) + a1->m33 * a2->m23;
+    a0->m02 = ((a1->m02 * a2->m00 + a1->m12 * a2->m01) + a1->m22 * a2->m02) + a1->m32 * a2->m03;
+    a0->m03 = ((a1->m03 * a2->m00 + a1->m13 * a2->m01) + a1->m23 * a2->m02) + a1->m33 * a2->m03;
+    a0->m30 = ((a1->m00 * a2->m30 + a1->m10 * a2->m31) + a1->m20 * a2->m32) + a1->m30 * a2->m33;
+    a0->m31 = ((a1->m01 * a2->m30 + a1->m11 * a2->m31) + a1->m21 * a2->m32) + a1->m31 * a2->m33;
+    a0->m32 = ((a1->m02 * a2->m30 + a1->m12 * a2->m31) + a1->m22 * a2->m32) + a1->m32 * a2->m33;
+    a0->m33 = ((a1->m03 * a2->m30 + a1->m13 * a2->m31) + a1->m23 * a2->m32) + a1->m33 * a2->m33;
+}
+#else
 INCLUDE_ASM(gfdThJobMatrixMultiplyEPL);
+#endif
+
 INCLUDE_ASM(gfdThJobEPLPolygonBoardBehaviorUpdateSetup);

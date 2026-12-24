@@ -20,6 +20,11 @@ bool hh::needle::Document::Matches(void *a0)
 {
     return false;
 }
+
 #else
-INCLUDE_ASM(_ZN2hh6needle8Document7MatchesEPv);
+bool hh::needle::Document::Matches(void *a0)
+{
+    return false;
+}
+
 #endif

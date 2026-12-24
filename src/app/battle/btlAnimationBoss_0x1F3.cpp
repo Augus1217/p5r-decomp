@@ -2,14 +2,50 @@
 #include "app/battle/btlAnimationBoss_0x1F3.h"
 
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F3D0Ev);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F37IsReadyEv);
+bool btl::animation::Boss_0x1F3::IsReady()
+{
+    AnimationGetFirstValue();
+    return (u32)AnimationGetFirstValue() < 7;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F34IdleEcc);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F36IsIdleEv);
+s64 btl::animation::Boss_0x1F3::IsIdle()
+{
+    return AnimationGetFirstValue() == 0;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F311IdleNoBlendEbb);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F35DodgeElcc);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F37IsDodgeEv);
+bool btl::animation::Boss_0x1F3::IsDodge()
+{
+    if ((u32)AnimationGetFirstValue() >= 16)
+    {
+        if ((u32)AnimationGetFirstValue() < 19)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F36DamageEcee);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F38IsDamageEv);
+bool btl::animation::Boss_0x1F3::IsDamage()
+{
+    if ((u32)AnimationGetFirstValue() >= 10)
+    {
+        if ((u32)AnimationGetFirstValue() < 13)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F311PlayDefaultElccPN3gfw4Vec3Ecc);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F38OnUpdateEv);
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x1F319EnsureBaseAnimationEv);
+void btl::animation::Boss_0x1F3::OnUpdate()
+{
+}
+
+void btl::animation::Boss_0x1F3::EnsureBaseAnimation()
+{
+}

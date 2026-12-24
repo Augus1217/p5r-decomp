@@ -10,8 +10,21 @@ INCLUDE_ASM(_ZNK19btTriangleMeshShape7getAabbERK11btTransformR9btVector3S4_);
 INCLUDE_ASM(_ZN19btTriangleMeshShape15setLocalScalingERK9btVector3);
 INCLUDE_ASM(_ZNK19btTriangleMeshShape15getLocalScalingEv);
 INCLUDE_ASM(_ZNK19btTriangleMeshShape19processAllTrianglesEP18btTriangleCallbackRK9btVector3S4_);
-INCLUDE_ASM(_ZNK19btTriangleMeshShape21calculateLocalInertiaEfR9btVector3);
+void btTriangleMeshShape::calculateLocalInertia(f32 a0, btVector3 &a1) const
+{
+    a1 = {};
+}
+
 INCLUDE_ASM(_ZNK19btTriangleMeshShape24localGetSupportingVertexERK9btVector3);
+#ifdef NON_MATCHING
+// 2/3 words differ
+const char *btTriangleMeshShape::getName() const
+{
+    return "TRIANGLEMESH";
+}
+#else
 INCLUDE_ASM(_ZNK19btTriangleMeshShape7getNameEv);
+#endif
+
 INCLUDE_ASM(_ZZNK19btTriangleMeshShape19processAllTrianglesEP18btTriangleCallbackRK9btVector3S4_EN16FilteredCallbackD0Ev);
 INCLUDE_ASM(_ZZNK19btTriangleMeshShape19processAllTrianglesEP18btTriangleCallbackRK9btVector3S4_EN16FilteredCallback28internalProcessTriangleIndexEPS2_ii);

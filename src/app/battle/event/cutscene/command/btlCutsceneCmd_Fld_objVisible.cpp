@@ -13,8 +13,22 @@ btl::event::CutsceneCmd_Fld_objVisible::CutsceneCmd_Fld_objVisible()
     m_visibleBefore = 1;
 }
 
+#ifdef NON_MATCHING
+// 33/49 words differ
+btl::event::CutsceneCmd_Fld_objVisible::~CutsceneCmd_Fld_objVisible()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisibleD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 1/1 words differ
+// emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisibleD0Ev);
+#endif
+
 void btl::event::CutsceneCmd_Fld_objVisible::Read(void **a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
 {
     ReadBaseData(*a_pData);
@@ -67,8 +81,31 @@ void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage 
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/44 words differ
+void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
+{
+    if ((m_flg & 4) != 0) {
+        return;
+    }
+    appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a_pPackage->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+    if (pUnit) {
+        gfdMesh *pMesh = appResrcGetMesh(pUnit);
+        if (pMesh) {
+            m_visibleBefore = gfdMeshIsVisible(pMesh) & 1;
+        }
+        appResrcSetVisible(pUnit, m_visible);
+        if (pMesh) {
+            gfdMeshSetCulled(pMesh, m_visible == 0);
+        }
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible3RunEPNS0_18CutsceneCmdPackageEf);
+#endif
+
 #endif
 
 #endif
@@ -108,8 +145,27 @@ void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackag
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/30 words differ
+void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackage *a0)
+{
+    if ((m_flg & 4) != 0) {
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a0->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+        if (pUnit) {
+            appResrcSetVisible(pUnit, m_visibleBefore);
+            gfdMesh *pMesh = appResrcGetMesh(pUnit);
+            if (pMesh) {
+                gfdMeshSetCulled(pMesh, m_visibleBefore == 0);
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible5ResetEPNS0_18CutsceneCmdPackageE);
+#endif
+
 #endif
 
 #endif

@@ -12,8 +12,22 @@ btl::event::CutsceneCmd_Cam_fovy::CutsceneCmd_Cam_fovy()
     m_interpolationType = 3;
 }
 
+#ifdef NON_MATCHING
+// 33/49 words differ
+btl::event::CutsceneCmd_Cam_fovy::~CutsceneCmd_Cam_fovy()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_fovyD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 1/1 words differ
+// emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_fovyD0Ev);
+#endif
+
 void btl::event::CutsceneCmd_Cam_fovy::Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader)
 {
     ReadBaseData(*a_pData);
@@ -33,6 +47,21 @@ void btl::event::CutsceneCmd_Cam_fovy::Reset(btl::event::CutsceneCmdPackage *a0)
         spCamera->SetFovy(m_fFovyBefore);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 54/68 words differ
+void btl::event::CutsceneCmd_Cam_fovy::Reset(btl::event::CutsceneCmdPackage *a0)
+{
+    if ((m_flg & 4) != 0)
+    {
+        gfw::SmartPointer<gfw::Camera> spCamera(a0->m_pPackage->m_spCamera);
+        f32 fovy = m_fFovyBefore;
+        spCamera->SetFovy(fovy);
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_fovy5ResetEPNS0_18CutsceneCmdPackageE);
+#endif
+
 #endif

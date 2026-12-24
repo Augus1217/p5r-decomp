@@ -43,8 +43,28 @@ INCLUDE_ASM(btlAICommandGetEnemySupportOff);
 INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_ENEMY_SUPPORT_OFFEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_ALLY_BAD_ONEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAIGet_ENEMY_BAD_ONEN3gfw12SmartPointerINS_6ActionEEEj);
+#ifdef NON_MATCHING
+// 59/69 words differ
+s32 btl::ai::AICommand::btlAIGet_ALLY_AVERAGE_LV(gfw::SmartPointer<btl::Action> a0, u32 argno)
+{
+    s32 average = btlAIGet_Average(a0, argno, 1, 0);
+    return average;
+}
+#else
 INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAIGet_ALLY_AVERAGE_LVEN3gfw12SmartPointerINS_6ActionEEEj);
+#endif
+
+#ifdef NON_MATCHING
+// 59/69 words differ
+s32 btl::ai::AICommand::btlAIGet_ENEMY_AVERAGE_LV(gfw::SmartPointer<btl::Action> a0, u32 argno)
+{
+    s32 average = btlAIGet_Average(a0, argno, 2, 0);
+    return average;
+}
+#else
 INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_ENEMY_AVERAGE_LVEN3gfw12SmartPointerINS_6ActionEEEj);
+#endif
+
 INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_SKILL_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEj);
 #ifdef NON_MATCHING
 // 58/68 words differ
@@ -52,10 +72,30 @@ s32 btl::ai::AICommand::btlAIGet_ALLY_COUNT(gfw::SmartPointer<btl::Action> a0, u
 {
     return btlAICheck_UnitCount(a0, 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 58/68 words differ
+s32 btl::ai::AICommand::btlAIGet_ALLY_COUNT(gfw::SmartPointer<btl::Action> a0, u32 argno)
+{
+    s32 count = btlAICheck_UnitCount(a0, 1);
+    return count;
+}
 #else
 INCLUDE_ASM(_ZN3btl2ai9AICommand19btlAIGet_ALLY_COUNTEN3gfw12SmartPointerINS_6ActionEEEj);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 58/68 words differ
+s32 btl::ai::AICommand::btlAIGet_ENEMY_COUNT(gfw::SmartPointer<btl::Action> a0, u32 argno)
+{
+    s32 count = btlAICheck_UnitCount(a0, 2);
+    return count;
+}
+
+#else
 #ifdef NON_MATCHING
 // 58/68 words differ
 s32 btl::ai::AICommand::btlAIGet_ENEMY_COUNT(gfw::SmartPointer<btl::Action> a0, u32 argno)
@@ -67,6 +107,8 @@ s32 btl::ai::AICommand::btlAIGet_ENEMY_COUNT(gfw::SmartPointer<btl::Action> a0, 
 INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_ENEMY_COUNTEN3gfw12SmartPointerINS_6ActionEEEj);
 #endif
 
+#endif
+
 INCLUDE_ASM(btlAICommandGetBullet);
 INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAIGet_UNIQUE_HPEN3gfw12SmartPointerINS_6ActionEEEjj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAIGet_UNIQUE_SUPPORTEN3gfw12SmartPointerINS_6ActionEEEjj);
@@ -75,7 +117,17 @@ INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_ATTACKEN3gfw12SmartPointerINS_
 INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_RESISTEN3gfw12SmartPointerINS_6ActionEEEjj);
 INCLUDE_ASM(btlAICommandGetUnique);
 INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAIGet_UNIQUE_HPMINEN3gfw12SmartPointerINS_6ActionEEEjt);
+#ifdef NON_MATCHING
+// 60/70 words differ
+s32 btl::ai::AICommand::btlAIGet_UNIQUE_WEAK(gfw::SmartPointer<btl::Action> a0, u32 argno)
+{
+    s32 id = btlAIGet_UniqueID(a0, argno, 2, reinterpret_cast<char (*)(gfw::SmartPointer<btl::Action>, u32)>(btlAICommandTargetWeak));
+    return id;
+}
+#else
 INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_UNIQUE_WEAKEN3gfw12SmartPointerINS_6ActionEEEj);
+#endif
+
 INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UNIQUE_WEAK_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_WEAK_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAIGet_UNIQUE_WEAK_HPMINEN3gfw12SmartPointerINS_6ActionEEEj);
@@ -124,8 +176,18 @@ s32 btlAICommandGetUniqueEnemySupportOff(gfw::SmartPointer<btl::Action> spAction
     s32 result = btlAICommandGetUniHojo2OffEnemyList(spAction, a1, a2, a3);
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 57/67 words differ
+s32 btlAICommandGetUniqueEnemySupportOff(gfw::SmartPointer<btl::Action> spAction, s64 a1, s64 a2, s64 a3)
+{
+    return btlAICommandGetUniHojo2OffEnemyList(gfw::SmartPointer<btl::Action>(spAction), a1, a2, a3);
+}
 #else
 INCLUDE_ASM(btlAICommandGetUniqueEnemySupportOff);
+#endif
+
 #endif
 
 #endif
@@ -290,8 +352,18 @@ s64 btlAICommandCheckFalseStub(void)
 {
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 btlAICommandCheckFalseStub(void)
+{
+    return 0;
+}
 #else
 INCLUDE_ASM(btlAICommandCheckFalseStub);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ID_ALLY_REFLECTEN3gfw12SmartPointerINS_6ActionEEEjj);
@@ -319,8 +391,13 @@ s32 btlAICommandCheckFalseAux(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlAICommandCheckFalseAux);
+s32 btlAICommandCheckFalseAux()
+{
+    return false;
+}
+
 #endif
 
 INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ID_ENEMY_REFLECTEN3gfw12SmartPointerINS_6ActionEEEjj);
@@ -403,8 +480,19 @@ char btl::ai::AICommand::btlAICheck_PREVIOUS_ATTACK(gfw::SmartPointer<btl::Actio
     char result = btlAICheck_PREVIOUS_SKILL(a0, 0);
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 58/68 words differ
+char btl::ai::AICommand::btlAICheck_PREVIOUS_ATTACK(gfw::SmartPointer<btl::Action> a0, u32 argno)
+{
+    char result = btlAICheck_PREVIOUS_SKILL(a0, 0);
+    return result;
+}
 #else
 INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_PREVIOUS_ATTACKEN3gfw12SmartPointerINS_6ActionEEEj);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_PREVIOUS_WAITEN3gfw12SmartPointerINS_6ActionEEEj);

@@ -12,6 +12,13 @@
 #include "app/camp/campNet.h"
 #include "app/field/fldScriptCtrl.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/calendar/date/cldDate.h"
+#include "app/calendar/calendar.h"
+#include "app/sound/soundApp.h"
+#include "app/field/panel/fldPanelTimer.h"
+#include "app/device/nx/savedata/appRecordTable.h"
+#include "app/script/scrTraceCode.h"
+#include "app/utility/utlTableInfo.h"
 
 #ifdef NON_MATCHING
 // 2/10 words differ
@@ -24,6 +31,7 @@ void cmpGameSequenceTaskKill(void)
         gfdTaskKill(task);
     }
 }
+
 #else
 INCLUDE_ASM(cmpGameSequenceTaskKill);
 #endif
@@ -34,7 +42,11 @@ void cmpSetFlag(bool enable)
     datSetFlag(0x40000001, enable);
 }
 
-INCLUDE_ASM(cmpConfigInitFlagSet);
+void cmpConfigInitFlagSet(void)
+{
+    datSetFlag(0x40000001, cmpConfigInitialFlagValue);
+}
+
 INCLUDE_ASM(cmpGameSequenceStart);
 #ifdef NON_MATCHING
 // 1/16 words differ
@@ -47,6 +59,7 @@ gfdTaskHandle *cmpResrcSetup(void)
     evtEnableFileCache();
     return appMemoryCardStartCore(1, 0, 2, 51);
 }
+
 #else
 INCLUDE_ASM(cmpResrcSetup);
 #endif
@@ -76,6 +89,7 @@ bool cmpCheckMemoryCardReady(gfdTask *task)
     }
     return ((result + 1) & 0xF) == 1;
 }
+
 #else
 INCLUDE_ASM(cmpCheckMemoryCardReady);
 #endif
@@ -89,6 +103,7 @@ s32 cmpNop(void)
     cmpNopReturn();
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmpNop);
 #endif

@@ -2,6 +2,7 @@
 #include "app/device/nx/net/appNetPeerList.h"
 #include "lib/pia/nex/NexCreateSessionSetting.h"
 #include "app/device/nx/net/nxNet_2.h"
+#include "lib/nn/gfx/detail.h"
 
 #ifdef NON_MATCHING
 // 1/2 words differ
@@ -9,8 +10,13 @@ bool appNetPeerList::IsEmpty()
 {
     return false;
 }
+
 #else
-INCLUDE_ASM(_ZN14appNetPeerList7IsEmptyEv);
+bool appNetPeerList::IsEmpty()
+{
+    return false;
+}
+
 #endif
 
 INCLUDE_ASM(netPiaDummyJoinStart);
@@ -20,8 +26,13 @@ bool appNetPeerList::Close()
 {
     return false;
 }
+
 #else
-INCLUDE_ASM(_ZN14appNetPeerList5CloseEv);
+bool appNetPeerList::Close()
+{
+    return false;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -30,8 +41,18 @@ s64 appNetPeerList::IsBusy()
 {
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 appNetPeerList::IsBusy()
+{
+    return 0;
+}
 #else
 INCLUDE_ASM(_ZN14appNetPeerList6IsBusyEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(netPiaIsProtocolReady);
@@ -126,13 +147,29 @@ bool appNetPeerList::IsConnected()
 {
     return false;
 }
+
 #else
-INCLUDE_ASM(_ZN14appNetPeerList11IsConnectedEv);
+bool appNetPeerList::IsConnected()
+{
+    return false;
+}
+
 #endif
 
 void appNetPeerList::Reset()
 {
 }
 
-INCLUDE_ASM(nxNetPiaObjectDelete);
-INCLUDE_ASM(netPiaObjectDelete);
+s64 nxNetPiaObjectDelete(void *pObject)
+{
+    nn::pia::nex::NexCreateSessionSetting *pSetting = static_cast<nn::pia::nex::NexCreateSessionSetting *>(pObject);
+    pSetting->~NexCreateSessionSetting();
+    return j__ZdlPv_got(pObject);
+}
+
+s64 netPiaObjectDelete(void *pObject)
+{
+    nn::pia::nex::NexCreateSessionSetting *pSetting = static_cast<nn::pia::nex::NexCreateSessionSetting *>(pObject);
+    pSetting->~NexCreateSessionSetting();
+    return j__ZdlPv_got(pObject);
+}

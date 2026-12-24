@@ -7,11 +7,26 @@
 btl::event::CutsceneCmd_Env_preset::~CutsceneCmd_Env_preset()
 {
 }
+
+#else
+#ifdef NON_MATCHING
+// 33/49 words differ
+btl::event::CutsceneCmd_Env_preset::~CutsceneCmd_Env_preset()
+{
+}
 #else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Env_presetD1Ev);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 1/1 words differ
+// D0 is emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Env_presetD0Ev);
+#endif
+
 void btl::event::CutsceneCmd_Env_preset::Read(void **a0, btl::event::CutsceneDataHeader const *a3)
 {
     ReadBaseData(*a0);

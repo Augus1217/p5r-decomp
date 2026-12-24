@@ -3,12 +3,27 @@
 #include "app/battle/btlAction_types.h"
 #include "app/battle/gfw/src/core/gfwEffect.h"
 #include "target/core/src/graphics/gfdScene.h"
+#include "app/battle/gfw/src/core/gfwStage.h"
+#include "app/battle/gfw/src/core/gfwCamera.h"
 
 INCLUDE_ASM(_ZN3gfw5SceneD1Ev);
 INCLUDE_ASM(_ZN3gfw5SceneD0Ev);
 INCLUDE_ASM(_ZN3gfw5Scene6CreateEi);
+#ifdef NON_MATCHING
+// 1/4 words differ
+gfw::Node *gfw::Scene::GetRootNode() const
+{
+    return m_pEntity->m_pNode - 1;
+}
+#else
 INCLUDE_ASM(_ZNK3gfw5Scene11GetRootNodeEv);
-INCLUDE_ASM(_ZN3gfw5Scene9SetCameraERKNS_6CameraE);
+#endif
+
+void gfw::Scene::SetCamera(gfw::Camera const &camera)
+{
+    gfdSceneSetCamera(reinterpret_cast<gfdScene *>(m_pEntity), camera.m_pCamera);
+}
+
 INCLUDE_ASM(_ZN3gfw5Scene3AddERKNS_5ActorEPKc);
 void gfw::Scene::Remove(gfw::Actor const &actor)
 {
@@ -23,6 +38,19 @@ char gfw::Scene::IsAdded(gfw::Actor const &actor) const
     return gfdSceneFieldFindByObject(reinterpret_cast<gfdScene *>(m_pEntity), &actor.m_pTransform->base.object) != nullptr;
 }
 
+#ifdef NON_MATCHING
+// 49/59 words differ
+void gfw::Scene::LoadStage(u16 major, u16 minor)
+{
+    gfw::SmartPointer<gfw::Stage> spStage(gfw::Stage::Create(major, minor));
+    gfwSceneSpliceTask(reinterpret_cast<gfwSceneTask *>(&m_spStage), reinterpret_cast<gfwSceneTask *>(&spStage));
+}
+#else
 INCLUDE_ASM(_ZN3gfw5Scene9LoadStageEtt);
+#endif
+
 INCLUDE_ASM(gfwSceneSpliceTask);
-INCLUDE_ASM(_ZN3gfw5Scene10ApplyStageEv);
+void gfw::Scene::ApplyStage()
+{
+    m_spStage.m_p->Apply();
+}

@@ -32,13 +32,40 @@ btl::event::CutsceneCmd_EPL::CutsceneCmd_EPL()
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/25 words differ
+btl::event::CutsceneCmd_EPL::CutsceneCmd_EPL()
+{
+    m_type = 2;
+    m_bRender = false;
+    m_bAttachNode = false;
+    m_bEntryEffect = false;
+    m_bAssign = false;
+    m_sFileName = nullptr;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPLC1Ev);
 #endif
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 113/127 words differ
+btl::event::CutsceneCmd_EPL::~CutsceneCmd_EPL()
+{
+    if (m_sFileName != nullptr)
+    {
+        gfdMemFree(m_sFileName);
+        m_sFileName = nullptr;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPLD1Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPLD0Ev);
+#endif
+
 #ifdef NON_MATCHING
 // 51/89 words differ
 void btl::event::CutsceneCmd_EPL::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
@@ -86,6 +113,7 @@ void btl::event::CutsceneCmd_EPL::Read(void *&a_pData, btl::event::CutsceneDataH
     }
     gfdMemFree(pName);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL4ReadERPvPKNS0_18CutsceneDataHeaderE);
 #endif
@@ -119,6 +147,7 @@ char btl::event::CutsceneCmd_EPL::IsReady() const
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(_ZNK3btl5event15CutsceneCmd_EPL7IsReadyEv);
 #endif
@@ -162,6 +191,7 @@ void btl::event::CutsceneCmd_EPL::RemoveEPL(btl::event::CutsceneCmdPackage *a_pP
     pPackage->RemoveEffect(m_spEffect);
     m_bRender = false;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL9RemoveEPLEPNS0_18CutsceneCmdPackageE);
 #endif

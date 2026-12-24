@@ -1,10 +1,26 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_CharaC1Ev);
 INCLUDE_ASM(btlCutsceneCmdCamCharaDestruct);
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_CharaD0Ev);
-INCLUDE_ASM(btlCutsceneCmdLoadFloatParams);
+void btlCutsceneCmdLoadFloatParams(void **a1, void **a2, u32 *a3)
+{
+    btl::event::CutsceneCmd_Cam_Chara *pCmd = (btl::event::CutsceneCmd_Cam_Chara *)a1;
+
+    pCmd->ReadBaseData(*a2);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a2, &pCmd->m_fRange, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a2, &pCmd->m_fHeight, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a2, &pCmd->m_fLookHeight, 4, 1);
+    if (*a3 >= 0x8060100)
+    {
+        btl::event::CutsceneDataReader::ReadEndianAdjust32(*a2, &pCmd->m_nHelperID, 4, 1);
+    }
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a2, &pCmd->m_fRotDeg, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a2, &pCmd->m_interpolationType, 4, 1);
+}
+
 INCLUDE_ASM(btlEventCmdCamSlideMakeCylinder);
 INCLUDE_ASM(btlEventCmdListMerge);
 INCLUDE_ASM(btlTimedTaskStep);
@@ -23,7 +39,11 @@ INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_goto14CalcCameraDataEPNS0_18Cut
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Cam_Chara_fixedC1Ev);
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Cam_Chara_fixedD0Ev);
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Cam_Chara_fixed3RunEPNS0_18CutsceneCmdPackageEf);
-INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Cam_Chara_fixed11ApplyTargetEPP34btlCutsceneCmdUnitDamageTarget_tag);
+f32 btl::event::CutsceneCmd_Cam_Chara_fixed::ApplyTarget(btlCutsceneCmdUnitDamageTarget_t **a0)
+{
+    return CutsceneCmd_Cam_Chara::CallFirst((btl::event::CutsceneCmdPackage *)a0);
+}
+
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_lookC1Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_lookD0Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_look4ReadEPPvPKNS0_18CutsceneDataHeaderE);

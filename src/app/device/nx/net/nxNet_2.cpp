@@ -2,6 +2,8 @@
 #include "app/device/nx/net/nxNet_2.h"
 #include "app/device/nx/net/appNetPeerList.h"
 #include "lib/nn/gfx/detail.h"
+#include "lib/pia/common/String.h"
+#include "lib/pia/nex/NexCreateSessionSetting.h"
 
 INCLUDE_ASM(nxNetQueueStateInit);
 INCLUDE_ASM(nxNetTextBufferClear);
@@ -17,7 +19,16 @@ void nxNetDeleteThunkA(void *p)
 INCLUDE_ASM(nxNetPiaStringSetChars);
 INCLUDE_ASM(_ZN11ErrMsgShort6EncodeEPiP14errMsgWire_tagjPN2nn3pia6ResultE);
 INCLUDE_ASM(_ZN11ErrMsgShort6DecodeEP17errMsgShortIn_tagjPN2nn3pia6ResultE);
+#ifdef NON_MATCHING
+// 3/7 words differ
+s64 piaStringLenA::GetEncodedSize()
+{
+    return reinterpret_cast<const nn::pia::common::String *>(this)->GetBytes() + 5;
+}
+#else
 INCLUDE_ASM(_ZN13piaStringLenA14GetEncodedSizeEv);
+#endif
+
 void nxNetEmptyFuncC()
 {
 }
@@ -27,8 +38,18 @@ s64 nxNetDeleteAdjustedThisA(s64 a1)
     return j__ZdlPv_got(reinterpret_cast<void *>(a1 - 32));
 }
 
-INCLUDE_ASM(nxNetCallVf6AdjustedThisA);
-INCLUDE_ASM(nxNetCallVf7AdjustedThis);
+s64 nxNetCallVf6AdjustedThisA(s64 a1, errMsgWire *a2, errMsgWire *a3, u32 a4, s64 x8_0)
+{
+    ErrMsgShort *pMsg = reinterpret_cast<ErrMsgShort *>(a1 - 32);
+    return pMsg->ErrMsgShort::Encode(&a2->size, a3, a4, reinterpret_cast<nn::pia::Result *>(x8_0));
+}
+
+s64 nxNetCallVf7AdjustedThis(s64 a1, errMsgShortIn *a2, u32 a3, s64 x8_0)
+{
+    ErrMsgShort *pMsg = reinterpret_cast<ErrMsgShort *>(a1 - 32);
+    return pMsg->ErrMsgShort::Decode(a2, a3, reinterpret_cast<nn::pia::Result *>(x8_0));
+}
+
 INCLUDE_ASM(nxNetPiaStringGetSize);
 void nxNetEmptyFuncD()
 {
@@ -42,14 +63,37 @@ void nxNetDeleteThunkB(void *p)
 INCLUDE_ASM(nxNetPiaStringSetCharsWide);
 INCLUDE_ASM(_ZN10ErrMsgLong6EncodeEPiP14errMsgWire_tagjPN2nn3pia6ResultE);
 INCLUDE_ASM(_ZN10ErrMsgLong6DecodeEP16errMsgLongIn_tagjPN2nn3pia6ResultE);
+#ifdef NON_MATCHING
+// 3/7 words differ
+s64 piaStringLenB::GetEncodedSize()
+{
+    return reinterpret_cast<const nn::pia::common::String *>(this)->GetBytes() + 5;
+}
+#else
 INCLUDE_ASM(_ZN13piaStringLenB14GetEncodedSizeEv);
+#endif
+
 void nxNetEmptyFuncE()
 {
 }
 
-INCLUDE_ASM(nxNetDeleteAdjustedThisB);
-INCLUDE_ASM(nxNetCallVf6AdjustedThisB);
-INCLUDE_ASM(nxNetBaseVf7Thunk);
+s64 nxNetDeleteAdjustedThisB(s64 a1)
+{
+    return j__ZdlPv_got(reinterpret_cast<void *>(a1 - 32));
+}
+
+s64 nxNetCallVf6AdjustedThisB(s64 a1, errMsgWire *a2, errMsgWire *a3, u32 a4, s64 x8_0)
+{
+    ErrMsgLong *pMsg = reinterpret_cast<ErrMsgLong *>(a1 - 32);
+    return pMsg->ErrMsgLong::Encode(&a2->size, a3, a4, reinterpret_cast<nn::pia::Result *>(x8_0));
+}
+
+s64 nxNetBaseVf7Thunk(s64 a1, errMsgLongIn *a2, u32 a3, s64 x8_0)
+{
+    ErrMsgLong *pMsg = reinterpret_cast<ErrMsgLong *>(a1 - 32);
+    return pMsg->ErrMsgLong::Decode(a2, a3, reinterpret_cast<nn::pia::Result *>(x8_0));
+}
+
 INCLUDE_ASM(nxNetPiaStringGetLengthThunk);
 INCLUDE_ASM(nxNetRecordClear);
 void nxNetDeleteThunk(void *p)
@@ -60,14 +104,37 @@ void nxNetDeleteThunk(void *p)
 INCLUDE_ASM(nxNetStringBufSet);
 INCLUDE_ASM(_ZN12ErrMsgMedium6EncodeEPiP14errMsgWire_tagjPN2nn3pia6ResultE);
 INCLUDE_ASM(_ZN12ErrMsgMedium6DecodeEP18errMsgMediumIn_tagjPN2nn3pia6ResultE);
+#ifdef NON_MATCHING
+// 3/7 words differ
+s64 piaStringLenC::GetEncodedSize()
+{
+    return reinterpret_cast<const nn::pia::common::String *>(this)->GetBytes() + 5;
+}
+#else
 INCLUDE_ASM(_ZN13piaStringLenC14GetEncodedSizeEv);
+#endif
+
 void nxNetNop()
 {
 }
 
-INCLUDE_ASM(nxNetDeleteAdjustedThunk);
-INCLUDE_ASM(nxNetStringVf6Thunk);
-INCLUDE_ASM(nxNetStringVf7Thunk);
+s64 nxNetDeleteAdjustedThunk(s64 a1)
+{
+    return j__ZdlPv_got(reinterpret_cast<void *>(a1 - 32));
+}
+
+s64 nxNetStringVf6Thunk(s64 a1, errMsgWire *a2, errMsgWire *a3, u32 a4, s64 x8_0)
+{
+    ErrMsgMedium *pMsg = reinterpret_cast<ErrMsgMedium *>(a1 - 32);
+    return pMsg->ErrMsgMedium::Encode(&a2->size, a3, a4, reinterpret_cast<nn::pia::Result *>(x8_0));
+}
+
+s64 nxNetStringVf7Thunk(s64 a1, errMsgMediumIn *a2, u32 a3, s64 x8_0)
+{
+    ErrMsgMedium *pMsg = reinterpret_cast<ErrMsgMedium *>(a1 - 32);
+    return pMsg->ErrMsgMedium::Decode(a2, a3, reinterpret_cast<nn::pia::Result *>(x8_0));
+}
+
 INCLUDE_ASM(nxNetPiaStringGetBytesSizeThunk);
 INCLUDE_ASM(nxNetAllocatorInit);
 INCLUDE_ASM(nxNetSessionManagerInit);
@@ -85,5 +152,9 @@ INCLUDE_ASM(netSessionUpdate);
 INCLUDE_ASM(nxNetSessionRegisterEvents);
 INCLUDE_ASM(nxNetSessionInfoInit);
 INCLUDE_ASM(nxNetSessionInfoDestroy);
-INCLUDE_ASM(nxNetPiaObjectDestroyThunk);
+void nxNetPiaObjectDestroyThunk(nn::pia::nex::NexCreateSessionSetting *pSetting)
+{
+    pSetting->~NexCreateSessionSetting();
+}
+
 INCLUDE_ASM(netIsProtocolRegistered);

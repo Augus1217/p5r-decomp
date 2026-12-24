@@ -13,6 +13,7 @@
 #include "app/wipe/fclMs_2.h"
 #include "app/data/datItem.h"
 #include "app/data/datGlobalAction.h"
+#include "app/data/datGlobal.h"
 
 s32 fclScript_CALL_WEAPON_SHOP()
 {
@@ -99,8 +100,40 @@ s32 fclScript_CALL_WEAPON_SHOP_EX(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/32 words differ
+s32 fclScript_CALL_WEAPON_SHOP_EX(void)
+{
+    s32 timer = scrGetScriptTimer();
+    bool done = false;
+
+    if ((fclShopBaseGetState() & 1) != 0)
+    {
+        if (timer == 0)
+        {
+            fclShopBaseHelpTaskWaitStart();
+        }
+        else
+        {
+            done = (fclShopBaseCheckWait() & 1) != 0;
+        }
+    }
+    else if (timer == 0)
+    {
+        fclWeaponStartEx(nullptr);
+    }
+    else
+    {
+        done = timer >= 6 && (fclWeaponCheckEnd() & 1) != 0;
+    }
+    return done;
+}
 #else
 INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_EX);
+#endif
+
 #endif
 
 #endif
@@ -158,8 +191,26 @@ s32 fclScript_CALL_WEAPON_SHOP_END(void)
     }
     return 0;
 }
+
 #else
-INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_END);
+s32 fclScript_CALL_WEAPON_SHOP_END(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (timer != 0)
+    {
+        if (timer >= 6 && (fclShopBaseCheckEnd() & 1) != 0)
+        {
+            return 1;
+        }
+    }
+    else
+    {
+        fclShopBaseEnd();
+    }
+    return 0;
+}
+
 #endif
 
 s32 fclScript_CALL_ITEM_SHOP()
@@ -215,8 +266,40 @@ s32 fclScript_CALL_ITEM_SHOP_EX(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/32 words differ
+s32 fclScript_CALL_ITEM_SHOP_EX(void)
+{
+    s32 timer = scrGetScriptTimer();
+    bool done = false;
+
+    if ((fclShopBaseGetState() & 1) != 0)
+    {
+        if (timer == 0)
+        {
+            fclShopBaseHelpTaskWaitStart();
+        }
+        else
+        {
+            done = (fclShopBaseCheckWait() & 1) != 0;
+        }
+    }
+    else if (timer == 0)
+    {
+        fclItemStartEx(nullptr);
+    }
+    else
+    {
+        done = timer >= 6 && (fclItemCheckEnd() & 1) != 0;
+    }
+    return done;
+}
 #else
 INCLUDE_ASM(fclScript_CALL_ITEM_SHOP_EX);
+#endif
+
 #endif
 
 #endif
@@ -357,7 +440,33 @@ s64 fclScript_UPDATE_CMB_EVERYMORNING(void)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 22/30 words differ
+s64 fclScript_CALL_PUBLIC_SHOP(void)
+{
+    s32 timer = scrGetScriptTimer();
+    s32 choice = scrGetIntPara(0);
+
+    if (timer == 0)
+    {
+        callFldViewLauncher(0, choice);
+        return 0;
+    }
+    if (timer >= 6)
+    {
+        s32 result = fldPublicShopCall();
+        if (result >= 0 || (result = fldPublicShopCall(), result == -2) || (result = fldPublicShopCall(), result == -3))
+        {
+            scrSetIntReturnValue(result);
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fclScript_CALL_PUBLIC_SHOP);
+#endif
+
 INCLUDE_ASM(fclScript_CALL_PUBLIC_SHOP_FREE);
 INCLUDE_ASM(fclScript_CALL_PUBLIC_SHOP_TV);
 #ifdef NON_MATCHING
@@ -408,8 +517,16 @@ s64 fclScript_GET_PUBLIC_SHOP_ITEM_ID(void)
     scrSetIntReturnValue(fclPublicShopGetItemId(choice, index));
     return 1;
 }
+
 #else
-INCLUDE_ASM(fclScript_GET_PUBLIC_SHOP_ITEM_ID);
+s64 fclScript_GET_PUBLIC_SHOP_ITEM_ID(void)
+{
+    s16 choice = scrGetIntPara(0);
+    s32 index = scrGetIntPara(1);
+    scrSetIntReturnValue(fclPublicShopGetItemId(choice, index));
+    return 1;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -443,8 +560,16 @@ s64 fclScript_CHECK_PUBLIC_SHOP_SET_ITEM(void)
     scrSetIntReturnValue(fclPublicShopCheckSetItem(choice, itemId) & 1);
     return 1;
 }
+
 #else
-INCLUDE_ASM(fclScript_CHECK_PUBLIC_SHOP_SET_ITEM);
+s64 fclScript_CHECK_PUBLIC_SHOP_SET_ITEM(void)
+{
+    s32 choice = scrGetIntPara(0);
+    s32 index = scrGetIntPara(1);
+    scrSetIntReturnValue(fclPublicShopCheckSetItem(choice, index));
+    return 1;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -526,8 +651,64 @@ s64 fclScript_SET_PUBLIC_SHOP_CHOICE_ITEM_DISCOUNT(void)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 2/27 words differ
+s64 fclScript_CALL_MEMENTOS_SHOP(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (timer == 0)
+    {
+        fclMementosShopStart(nullptr);
+        return 0;
+    }
+    if (timer < 6)
+    {
+        return 0;
+    }
+    s32 result = fclMementosShopIsActive();
+    if (result < 0)
+    {
+        return 0;
+    }
+    fclMementosShopRequestEnd();
+    scrSetIntReturnValue(result);
+    return 1;
+}
+#else
 INCLUDE_ASM(fclScript_CALL_MEMENTOS_SHOP);
+#endif
+
+#ifdef NON_MATCHING
+// 16/30 words differ
+s64 fclScript_CALL_VINTAGE_SHOP(void)
+{
+    s32 ret = 0;
+    s32 timer = scrGetScriptTimer();
+
+    if (timer == 0)
+    {
+        fclVintageShopStart();
+    }
+    else if (timer >= 6)
+    {
+        if (fclVintageShopGetResult() == 0)
+        {
+            scrSetIntReturnValue(0);
+            ret = 1;
+        }
+        else if (fclVintageShopGetResult() == 1)
+        {
+            scrSetIntReturnValue(1);
+            ret = 1;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM(fclScript_CALL_VINTAGE_SHOP);
+#endif
+
 s64 fclScript_GET_VINTAGE_SHOP_SELL_NUM(void)
 {
     s64 sellNum = fclVintageShopGetSellNum();
@@ -552,11 +733,58 @@ s32 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/18 words differ
+s32 fclScript_CALL_PERSONA_SKILL_CARD_SHOP(void)
+{
+    s32 timer = scrGetScriptTimer();
+
+    if (timer == 0)
+    {
+        fclPersonaSkillCardShopTaskStart();
+    }
+    else if (timer >= 6 && fclPersonaSkillCardShopCheckRunning() == 0)
+    {
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fclScript_CALL_PERSONA_SKILL_CARD_SHOP);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 9/32 words differ
+s64 fclScript_CHECK_HAVE_INCENSE(void)
+{
+    u16 count = datItemCallTypeFunc(3);
+    s32 found = 0;
+
+    if (count != 0)
+    {
+        u32 i = 0;
+        do
+        {
+            s32 id = datItemMakeID(3, i);
+            if ((datItemGetKindData(id) & 0x400) != 0 && (datGetItemTableValue(id) & 0xFF) != 0)
+            {
+                found = 1;
+                break;
+            }
+            i++;
+        } while (count > static_cast<u16>(i));
+    }
+    scrSetIntReturnValue(found);
+    return 1;
+}
+#else
 INCLUDE_ASM(fclScript_CHECK_HAVE_INCENSE);
+#endif
+
 #ifdef NON_MATCHING
 // 1/21 words differ
 s64 fclScript_FCL_SET_CUSTOM_TYPE(void)
@@ -571,8 +799,26 @@ s64 fclScript_FCL_SET_CUSTOM_TYPE(void)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/21 words differ
+s64 fclScript_FCL_SET_CUSTOM_TYPE(void)
+{
+    s16 itemId = scrGetIntPara(0);
+    char type = scrGetIntPara(1);
+
+    u32 flags = static_cast<u32>(datItemCallFunc(itemId));
+    if ((flags & 0x7FC00) != 0)
+    {
+        datSetCustomType(itemId, type, false);
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fclScript_FCL_SET_CUSTOM_TYPE);
+#endif
+
 #endif
 
 s32 fclScript_CALL_QUEST_DAYTIME()

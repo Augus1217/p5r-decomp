@@ -2,10 +2,23 @@
 #include "app/battle/btlAnimationBoss_0x0F4_F5.h"
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F5D0Ev);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F56IsBusyEv);
+bool btl::animation::Boss_0x0F4_F5::IsBusy()
+{
+    if (AnimationGetFirstValue() == 0 || AnimationGetFirstValue() == 24 || AnimationGetFirstValue() == 3 ||
+        AnimationGetFirstValue() == 21 || AnimationGetFirstValue() == 25)
+    {
+        return true;
+    }
+    return IsProvoke();
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F513IsAttackStateEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F56DamageEbbfff);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F58IsDamageEv);
+bool btl::animation::Boss_0x0F4_F5::IsDamage()
+{
+    return AnimationGetFirstValue() == 3;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F513GetDamageTimeEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F54MoveEclee);
 bool btl::animation::Boss_0x0F4_F5::IsMove()
@@ -15,7 +28,11 @@ bool btl::animation::Boss_0x0F4_F5::IsMove()
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F54StepEceede);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F511GetStepTimeEv);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F513IsStepEnabledEv);
+bool btl::animation::Boss_0x0F4_F5::IsStepEnabled()
+{
+    return true;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F516GetActionEndTimeEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F510SkillBeginEcfff);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F512IsSkillBeginEv);
@@ -34,7 +51,12 @@ bool btl::animation::Boss_0x0F4_F5::IsProvoke()
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F513ExistsProvokeEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F55DeathEcff);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F57IsDeathEv);
+bool btl::animation::Boss_0x0F4_F5::IsDeath()
+{
+    s32 value = AnimationGetFirstValue();
+    return value == 20 || AnimationGetFirstValue() == 21;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F57RevivalEcffff);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F510PlayExtraAEcffff);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F510PlayExtraBEcffff);

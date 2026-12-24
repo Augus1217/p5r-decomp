@@ -1,11 +1,33 @@
 #include "include_asm.h"
 #include "app/battle/btlAnimationBoss_0x0E4_E5.h"
+#include "app/battle/btlUnit.h"
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E4_E5D0Ev);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E4_E511IsEndMotionEv);
+bool btl::animation::Boss_0x0E4_E5::IsEndMotion()
+{
+    return false;
+}
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 btl::animation::Boss_0x0E4_E5::IsAttackMotion()
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E4_E514IsAttackMotionEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E4_E55DeathEfcfc);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E4_E57IsDeathEv);
+bool btl::animation::Boss_0x0E4_E5::IsDeath()
+{
+    if (datGetID((datUnit *)m_spUnit.m_p->m_pWork) == 228)
+    {
+        return false;
+    }
+    return (u32)AnimationGetFirstValue() == 24;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0E4_E58PlayAnimEiccPN3gfw4Vec3Ecc);
 
 void btl::animation::Boss_0x0E4_E5::SetupFaceAnim()

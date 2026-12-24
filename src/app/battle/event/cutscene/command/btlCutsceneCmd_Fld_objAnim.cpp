@@ -15,6 +15,7 @@ btl::event::CutsceneCmd_Fld_objAnim::CutsceneCmd_Fld_objAnim()
     m_Mode = 0;
     m_fScale = 1.0f;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objAnimC1Ev);
 #endif
@@ -79,8 +80,44 @@ void btl::event::CutsceneCmd_Fld_objAnim::Run(btl::event::CutsceneCmdPackage *a_
         appResrcAnimationSetNext(a_pPackage->m_pResrcUnit, 0, nextId, nextTime, 1.0f, nextMode & 1);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 62/62 words differ
+void btl::event::CutsceneCmd_Fld_objAnim::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
+{
+    if (m_flg & 4)
+    {
+        return;
+    }
+    s32 animId = (s32)m_Offset;
+    s32 nextId = (s32)(m_Offset >> 32);
+    f32 animTime = m_fPosX;
+    f32 nextTime = m_fPosY;
+    u8 mode = (u8)m_Mode;
+    u8 nextMode = (u8)(m_Mode >> 8);
+    f32 speed = m_fScale;
+    if (a_pPackage->m_pResrcUnit == nullptr)
+    {
+        return;
+    }
+    if (!a_pPackage->m_bAttached)
+    {
+        appResrcAttachMeshDefault(0, a_pPackage->m_pResrcUnit, 0);
+        appResrcAttachNode(0, a_pPackage->m_pResrcUnit);
+        a_pPackage->m_bAttached = 1;
+    }
+    appResrcAnimationSet(a_pPackage->m_pResrcUnit, 0, animId, mode & 1, animTime, 1.0f);
+    appResrcAnimationSetSpeed(a_pPackage->m_pResrcUnit, 0, speed);
+    if (nextId != -1 && !(mode & 1))
+    {
+        appResrcAnimationSetNext(a_pPackage->m_pResrcUnit, 0, nextId, nextTime, 1.0f, nextMode & 1);
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objAnim3RunEPNS0_18CutsceneCmdPackageEf);
+#endif
+
 #endif
 
 void btl::event::CutsceneCmd_Fld_objAnim::Reset(btl::event::CutsceneCmdPackage*)

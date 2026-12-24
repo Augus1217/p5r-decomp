@@ -15,6 +15,7 @@ btl::event::CutsceneCmd_Path::CutsceneCmd_Path()
     m_sFileName = nullptr;
     m_typeCurve = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_PathC2Ev);
 #endif
@@ -29,16 +30,25 @@ btl::event::CutsceneCmd_Path::~CutsceneCmd_Path()
         m_sFileName = nullptr;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 70/93 words differ
+btl::event::CutsceneCmd_Path::~CutsceneCmd_Path()
+{
+    if (m_sFileName != nullptr)
+    {
+        gfdMemFree(m_sFileName);
+        m_sFileName = nullptr;
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_PathD1Ev);
-#endif
-
-#ifdef NON_MATCHING
-// 1/1 words differ
-// D0 is emitted with the D1 definition
-#else
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_PathD0Ev);
 #endif
+
+#endif
+
 
 #ifdef NON_MATCHING
 // 51/89 words differ
@@ -87,12 +97,89 @@ void btl::event::CutsceneCmd_Path::Read(void *&a_pData, btl::event::CutsceneData
     }
     gfdMemFree(pName);
 }
+
+#else
+#ifdef NON_MATCHING
+// 51/89 words differ
+void btl::event::CutsceneCmd_Path::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    s8 length;
+
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &length, 1, 1);
+    if (length < 1)
+    {
+        return;
+    }
+    char *pName = reinterpret_cast<char *>(gfdMemAllocCore(static_cast<u8>(length) + 1));
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, pName, length, 1);
+    pName[length] = 0;
+    if ((static_cast<u32>(a_pHeader->version) >> 24) >= 9)
+    {
+        s32 total = static_cast<s32>(j_strlen_got(m_sFilePath != nullptr ? m_sFilePath : "")) + length + 1;
+        s64 size = total;
+        char *pFull = reinterpret_cast<char *>(gfdMemAllocCore(size));
+        gfdDevMemSetZero(pFull, size);
+        j_strcat_got(j_strcpy_got(pFull, m_sFilePath != nullptr ? m_sFilePath : ""), pName);
+        btlEventStringStripTimestamp(&pFull);
+        gfdMemFree(pName);
+        pName = pFull;
+    }
+    if (m_sFileName != nullptr)
+    {
+        gfdMemFree(m_sFileName);
+        m_sFileName = nullptr;
+    }
+    if (pName != nullptr)
+    {
+        s32 nameLen = static_cast<s32>(j_strlen_got(pName));
+        if (nameLen >= 1)
+        {
+            m_sFileName = reinterpret_cast<char *>(gfdMemAllocCore(nameLen + 1));
+            j_strcpy_got(m_sFileName, pName);
+            m_sFileName[static_cast<u32>(nameLen)] = 0;
+            gfdMemFree(pName);
+            return;
+        }
+    }
+    m_sFileName = nullptr;
+    gfdMemFree(pName);
+}
 #else
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_Path4ReadERPvPKNS0_18CutsceneDataHeaderE);
 #endif
 
+#endif
+
 INCLUDE_ASM(_ZN3btl5event16CutsceneCmd_Path4LoadEv);
+#ifdef NON_MATCHING
+// 19/28 words differ
+bool btl::event::CutsceneCmd_Path::IsReady() const
+{
+    if (m_spCurve.m_p == nullptr)
+    {
+        return false;
+    }
+    if ((m_spCurve.m_p->Sync() & 1) != 0)
+    {
+        if (m_typeCurve != 0)
+        {
+            fldCurve_t *pCurve = (fldCurve_t *)m_spCurve.m_p->m_pCurve;
+            pCurve->type = m_typeCurve;
+            pCurve->flags &= 0x7fffffff;
+            if ((IsSplineType(pCurve->type) & 1) != 0)
+            {
+                pCurve->flags &= 0xbfffffff;
+            }
+        }
+        return true;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(_ZNK3btl5event16CutsceneCmd_Path7IsReadyEv);
+#endif
+
 void btl::event::CutsceneCmd_Path::Run(btl::event::CutsceneCmdPackage*, float)
 {
 }

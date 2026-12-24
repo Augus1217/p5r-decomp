@@ -1,17 +1,46 @@
 #include "include_asm.h"
 #include "app/battle/btlAnimationBoss_0x0DE_E3.h"
+#include "app/battle/btlUnit.h"
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E3D0Ev);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E36CanActEv);
+bool btl::animation::Boss_0x0DE_E3::CanAct()
+{
+    if ((m_spUnit.m_p->m_pWork->unk2[0] & 4) != 0) {
+        return true;
+    }
+    if (AnimationGetFirstValue() == 0) {
+        return true;
+    }
+    if (AnimationGetFirstValue() == 24 || AnimationGetFirstValue() == 2 || AnimationGetFirstValue() == 21 || AnimationGetFirstValue() == 25) {
+        return true;
+    }
+    return IsProvoke();
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E36DamageEccefe);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E310IsInactiveEv);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E311IsEndMotionEv);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E314IsAttackMotionEv);
+bool btl::animation::Boss_0x0DE_E3::IsEndMotion()
+{
+    return false;
+}
+
+bool btl::animation::Boss_0x0DE_E3::IsAttackMotion()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E318PlayDamageReactionEbbfff);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E36IsDownEv);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E314IsDownFinishedEv);
+bool btl::animation::Boss_0x0DE_E3::IsDownFinished()
+{
+    return (u32)AnimationGetFirstValue() == 21 || (u32)AnimationGetFirstValue() == 26;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E313ExistsProvokeEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E38DownWaitEccede);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E310PlayMotionEiccPN3gfw4Vec3Ecc);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E315UpdateAnimBlendEv);
+void btl::animation::Boss_0x0DE_E3::UpdateAnimBlend()
+{
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E317GetAnimControllerEv);

@@ -33,6 +33,7 @@ void btl::event::CutsceneCmd_Cam_slide::Reset(btl::event::CutsceneCmdPackage *a0
         btlEventCmdCamSetLookAt(reinterpret_cast<btlCutscenePackage *>(a0), pEye, &target);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_slide5ResetEPNS0_18CutsceneCmdPackageE);
 #endif

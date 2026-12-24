@@ -1,10 +1,37 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Snd_play.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Fld_HDR_resetC1Ev);
+#ifdef NON_MATCHING
+// 33/49 words differ
+void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *a0)
+{
+    a0->CutsceneCmd_Base::~CutsceneCmd_Base();
+}
+#else
 INCLUDE_ASM(btlCutsceneCmdDestructEffectList);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Fld_HDR_resetD0Ev);
-INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_anim4LoadEPPv);
+void btl::event::CutsceneCmd_Unit_anim::Load(void **reader)
+{
+    ((btl::event::CutsceneCmd_Base *)this)->ReadBaseData(*reader);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*reader, &m_UnitId, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*reader, &m_AnimId, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*reader, &m_BlendTime, 4, 1);
+    if (m_BlendTime > -0.0001f && m_BlendTime < 0.0001f)
+    {
+        m_BlendTime = 0.0f;
+    }
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*reader, &m_Speed, 4, 1);
+    if (m_Speed > -0.0001f && m_Speed < 0.0001f)
+    {
+        m_Speed = 0.0f;
+    }
+    btl::event::CutsceneDataReader::Read8BitData(*reader, &m_Loop, 1, 1);
+}
+
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_anim6UpdateEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_motionC1Ev);
 INCLUDE_ASM(btlCutsceneCmdDestructTargetList);
@@ -32,7 +59,12 @@ btl::event::CutsceneCmd_Snd_play::CutsceneCmd_Snd_play()
 
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_8RGBAByteEED0Ev_0);
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Snd_playD0Ev);
-INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Snd_play4ReadERPvPKNS0_18CutsceneDataHeaderE);
+void btl::event::CutsceneCmd_Snd_play::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_PlayId, 4, 1);
+}
+
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Snd_play3RunEPNS0_18CutsceneCmdPackageEf);
 void btlCutsceneCmdOnFinish(void *)
 {

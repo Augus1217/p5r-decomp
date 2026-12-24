@@ -1,6 +1,10 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_lookHelperLine.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "app/battle/gfw/src/core/gfwScene.h"
+#include "app/battle/gfw/src/core/gfwStage.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/graphics/gfdNode.h"
 
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_Cam_lookHelperLineC1Ev);
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_Cam_lookHelperLineD0Ev);

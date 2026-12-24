@@ -13,8 +13,17 @@ btl::event::CutsceneCmd_Fld_color::CutsceneCmd_Fld_color()
 btl::event::CutsceneCmd_Fld_color::~CutsceneCmd_Fld_color()
 {
 }
+
+#else
+#ifdef NON_MATCHING
+// 33/49 words differ
+btl::event::CutsceneCmd_Fld_color::~CutsceneCmd_Fld_color()
+{
+}
 #else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Fld_colorD1Ev);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -45,12 +54,22 @@ void btlCutsceneCmdLoadColor(btl::event::CutsceneCmd_Fld_color *a0, void **a_pDa
 
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Fld_color3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Fld_color5ResetEPNS0_18CutsceneCmdPackageE);
+#ifdef NON_MATCHING
+// 11/15 words differ
+btl::event::CutsceneCmd_Fld_colorState::CutsceneCmd_Fld_colorState()
+{
+    m_type = 80;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_colorStateC1Ev);
+#endif
+
 #ifdef NON_MATCHING
 // 0/1 words differ
 btl::event::CutsceneCmd_Fld_colorState::~CutsceneCmd_Fld_colorState()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_colorStateD1Ev);
 #endif

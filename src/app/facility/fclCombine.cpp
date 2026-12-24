@@ -6,6 +6,7 @@
 #include "app/facility/combine/fclCmbRootWipe.h"
 #include "app/facility/fclCombineCmb.h"
 #include "app/shared/shdPersona.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(fclCombineCreateInputResult);
 INCLUDE_ASM(fclCombineCreateInputResultNetwork);
@@ -13,8 +14,26 @@ INCLUDE_ASM(fclCombineCreateInputResultShort);
 INCLUDE_ASM(fclCombineCreateInputKousyukei);
 INCLUDE_ASM(fclCombineCreateInputItem);
 INCLUDE_ASM(fclCombineCreateInputSetumei);
+#ifdef NON_MATCHING
+// 0/8 words differ
+fclCmbTalkHolder::~fclCmbTalkHolder()
+{
+    if (pRef != 0)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pRef);
+    }
+}
+#else
 INCLUDE_ASM(_ZN16fclCmbTalkHolderD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 4/15 words differ
+// emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN16fclCmbTalkHolderD0Ev);
+#endif
+
 bool fclCmbSkillEffectCheckActive(fclCmbSkillEffectTask *a0)
 {
     fclCmbSkillEffectState *pState = a0->pState;
@@ -55,8 +74,14 @@ s32 fclCmbMiscSchedulerStub(void)
     datGlobalGetSdlScheduler();
     return 0;
 }
+
 #else
-INCLUDE_ASM(fclCmbMiscSchedulerStub);
+s32 fclCmbMiscSchedulerStub(void)
+{
+    datGlobalGetSdlScheduler();
+    return 0;
+}
+
 #endif
 
 s64 fclCmbMiscGetBaseChance(void)
@@ -70,7 +95,11 @@ s64 fclCmbMiscGetCount(void)
     return datGlobalGetValue(383);
 }
 
-INCLUDE_ASM(fclCmbMiscSetGlobalCount);
+void fclCmbMiscSetGlobalCount(s32 count)
+{
+    datSetCounter(383, count);
+}
+
 INCLUDE_ASM(fclCmbMiscRollSpreadSlots);
 void fclCmbMiscSchedulerHook(void)
 {

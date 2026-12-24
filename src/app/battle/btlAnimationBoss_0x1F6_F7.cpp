@@ -8,7 +8,11 @@ INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F78PlayIdleEcc);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F76IsIdleEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F713PlayIdleBlendEbb);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F79IsWaitingEv);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F714IsSpecialStateEv);
+bool btl::animation::Boss_0x1F6_F7::IsSpecialState()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F77PlayHitEbb);
 bool btl::animation::Boss_0x1F6_F7::IsHit()
 {
@@ -39,19 +43,28 @@ void btl::animation::Boss_0x1F6_F7::OnDownEnd()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F710IsDownLoopEv);
+bool btl::animation::Boss_0x1F6_F7::IsDownLoop()
+{
+    return false;
+}
 
 void btl::animation::Boss_0x1F6_F7::OnEnterDown()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F711IsKnockdownEv);
+bool btl::animation::Boss_0x1F6_F7::IsKnockdown()
+{
+    return false;
+}
 
 void btl::animation::Boss_0x1F6_F7::OnEnterWake()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F711IsKnockbackEv);
+bool btl::animation::Boss_0x1F6_F7::IsKnockback()
+{
+    return false;
+}
 
 void btl::animation::Boss_0x1F6_F7::OnEnterDead()
 {
@@ -79,7 +92,11 @@ void btl::animation::Boss_0x1F6_F7::PlaySkill()
 }
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F712GetSkillTimeEv);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F715IsSkillPlayableEv);
+bool btl::animation::Boss_0x1F6_F7::IsSkillPlayable()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F78PlayItemEcee);
 bool btl::animation::Boss_0x1F6_F7::IsItem()
 {
@@ -94,11 +111,19 @@ void btl::animation::Boss_0x1F6_F7::PlayCounterEnd()
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F711IsDownStartEv);
+bool btl::animation::Boss_0x1F6_F7::IsDownStart()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F74DownElc);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F710ExistsDownEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F710CancelDownEv);
-INCLUDE_ASM(_ZN3btl9animation11EnemySwitch6IsDownEv);
+bool btl::animation::EnemySwitch::IsDown()
+{
+    return (u32)((btl::animation::Boss_0x1F6_F7 *)this)->AnimationGetFirstValue() == 19;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F710SkillBeginEc);
 bool btl::animation::Boss_0x1F6_F7::IsSkillBegin()
 {
@@ -122,19 +147,31 @@ bool btl::animation::Boss_0x1F6_F7::IsSkillShot()
 }
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F79SkillWaitEc);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F711IsSkillWaitEv);
+bool btl::animation::Boss_0x1F6_F7::IsSkillWait()
+{
+    return (u32)AnimationGetFirstValue() == 9;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F78SkillEndEc);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F77ProvokeEcceede);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F79IsProvokeEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F713ExistsProvokeEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F75DeathEccee);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F77IsDeathEv);
+bool btl::animation::Boss_0x1F6_F7::IsDeath()
+{
+    return (u32)AnimationGetFirstValue() == 24 || (u32)AnimationGetFirstValue() == 25;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F77RevivalEceede);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F79KnockbackElceede);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F715ExistsKnockbackEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F78DownWaitEccede);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F78DownLoopEcee);
-INCLUDE_ASM(_ZN3btl9animation11EnemySwitch10IsDownLoopEv);
+bool btl::animation::EnemySwitch::IsDownLoop()
+{
+    return (u32)((btl::animation::Boss_0x1F6_F7 *)this)->AnimationGetFirstValue() == 22;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F76MoveToEcPN3gfw4Vec3Eee);
 bool btl::animation::Boss_0x1F6_F7::IsMoveDown()
 {
@@ -151,4 +188,12 @@ void btl::animation::Boss_0x1F6_F7::OnMotionEnd()
 {
 }
 
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 btl::animation::Boss_0x1F6_F7::ExistsDeath()
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F711ExistsDeathEv);
+#endif

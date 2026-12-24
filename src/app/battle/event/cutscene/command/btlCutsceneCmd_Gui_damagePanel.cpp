@@ -13,8 +13,22 @@ btl::event::CutsceneCmd_Gui_damagePanel::CutsceneCmd_Gui_damagePanel()
     m_Mode = 0;
 }
 
+#ifdef NON_MATCHING
+// 33/49 words differ
+btl::event::CutsceneCmd_Gui_damagePanel::~CutsceneCmd_Gui_damagePanel()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Gui_damagePanelD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 1/1 words differ
+// D0 is emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Gui_damagePanelD0Ev);
+#endif
+
 void btl::event::CutsceneCmd_Gui_damagePanel::Read(void **a0, btl::event::CutsceneDataHeader *a1)
 {
     ReadBaseData(*a0);
