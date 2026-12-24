@@ -4,6 +4,7 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Path.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 
 namespace btl { namespace event { 
 /// Size 0x100.
@@ -11,8 +12,8 @@ class CutsceneCmd_Unit_pathMove : public CutsceneCmd_Path
 {
 public:
     u8 m_unk84[4]; ///< 0x84
-    gfw::ObjectList<> m_listBefore; ///< 0x88
-    gfw::ObjectList<> m_listQuat; ///< 0xA8
+    gfw::ObjectList<gfw::Point3> m_listBefore; ///< 0x88
+    gfw::PointerList<void *> m_listQuat; ///< 0xA8
     u8 m_unkc8[8]; ///< 0xC8
     gfw::Vec3 m_v3Pos; ///< 0xD0
     f32 m_fScale; ///< 0xE0

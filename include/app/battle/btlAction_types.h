@@ -181,6 +181,9 @@ template <class T0>
 class PointerList : public List
 {
 public:
+    virtual ~PointerList();
+    virtual gfw::ListItem<T0> *NewItem();
+    virtual void DeleteItem(gfw::ListItem<T0> *pItem);
 };
 }
 SIZE_ASSERT(gfw::PointerList<>, 32);
@@ -3886,6 +3889,9 @@ template <class T0>
 class ObjectList : public List
 {
 public:
+    virtual ~ObjectList();
+    virtual gfw::ListItem<T0> *NewItem();
+    virtual void DeleteItem(gfw::ListItem<T0> *pItem);
 };
 }
 SIZE_ASSERT(gfw::ObjectList<>, 32);
@@ -8211,10 +8217,16 @@ OFFSET_ASSERT(gfw::SmartPointer_gfw::Actor_, m_p, 24);
 /// Size 0x10.
 struct _VmathVector3
 {
-    u8 vec128[16]; ///< 0x0
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+    f32 w; ///< 0xC
 };
 SIZE_ASSERT(_VmathVector3, 16);
-OFFSET_ASSERT(_VmathVector3, vec128, 0);
+OFFSET_ASSERT(_VmathVector3, x, 0);
+OFFSET_ASSERT(_VmathVector3, y, 4);
+OFFSET_ASSERT(_VmathVector3, z, 8);
+OFFSET_ASSERT(_VmathVector3, w, 12);
 
 #ifdef __cplusplus
 namespace gfw { 
@@ -8783,10 +8795,16 @@ OFFSET_ASSERT(btlBossPyramidUnitRequest, pActor, 48);
 /// Size 0x10.
 struct _VmathPoint3
 {
-    u8 vec128[16]; ///< 0x0
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+    f32 w; ///< 0xC
 };
 SIZE_ASSERT(_VmathPoint3, 16);
-OFFSET_ASSERT(_VmathPoint3, vec128, 0);
+OFFSET_ASSERT(_VmathPoint3, x, 0);
+OFFSET_ASSERT(_VmathPoint3, y, 4);
+OFFSET_ASSERT(_VmathPoint3, z, 8);
+OFFSET_ASSERT(_VmathPoint3, w, 12);
 
 #ifdef __cplusplus
 namespace gfw { 
@@ -15136,20 +15154,6 @@ OFFSET_ASSERT(btlAdvantageousEscapeContext, pLastRelocation, 824);
 OFFSET_ASSERT(btlAdvantageousEscapeContext, unk340, 832);
 OFFSET_ASSERT(btlAdvantageousEscapeContext, unk1360, 4960);
 
-/// Size 0x30.
-typedef struct btlGuiGunSelectActionNode_tag
-{
-    btlGuiGunSelectActionNode *pNext; ///< 0x0
-    u8 unk8[24]; ///< 0x8
-    s64 pBase; ///< 0x20
-    s64 pObj; ///< 0x28
-} btlGuiGunSelectActionNode;
-SIZE_ASSERT(btlGuiGunSelectActionNode, 48);
-OFFSET_ASSERT(btlGuiGunSelectActionNode, pNext, 0);
-OFFSET_ASSERT(btlGuiGunSelectActionNode, unk8, 8);
-OFFSET_ASSERT(btlGuiGunSelectActionNode, pBase, 32);
-OFFSET_ASSERT(btlGuiGunSelectActionNode, pObj, 40);
-
 /// Size 0x770.
 typedef struct btlPackageBase_tag
 {
@@ -15769,41 +15773,19 @@ OFFSET_ASSERT(btlPinchTransitionContext, pSource, 336);
 OFFSET_ASSERT(btlPinchTransitionContext, unk158, 344);
 OFFSET_ASSERT(btlPinchTransitionContext, unk1360, 4960);
 
-/// Size 0x8.
-typedef struct btlTalkCutSceneChain_tag
-{
-    s64 pNext; ///< 0x0
-} btlTalkCutSceneChain;
-SIZE_ASSERT(btlTalkCutSceneChain, 8);
-OFFSET_ASSERT(btlTalkCutSceneChain, pNext, 0);
-
 #ifdef __cplusplus
 namespace gfw { 
-/// Size 0x48.
+/// Size 0x10.
 template <class T0>
 struct ListItem
 {
     gfw::ListItem<> *m_pNext; ///< 0x0
-    btlTalkCutSceneChain m_Link; ///< 0x8
-    btlGuiGunSelectActionNode *m_pHead; ///< 0x10
-    void *m_pSlot; ///< 0x18
-    void *m_pRef; ///< 0x20
-    s64 m_pTail; ///< 0x28
-    s64 m_pPrev; ///< 0x30
-    s64 m_pOwner; ///< 0x38
-    s64 m_pData; ///< 0x40
+    gfw::ListItem<> *m_pPrev; ///< 0x8
 };
 }
-SIZE_ASSERT(gfw::ListItem<>, 72);
+SIZE_ASSERT(gfw::ListItem<>, 16);
 OFFSET_ASSERT(gfw::ListItem<>, m_pNext, 0);
-OFFSET_ASSERT(gfw::ListItem<>, m_Link, 8);
-OFFSET_ASSERT(gfw::ListItem<>, m_pHead, 16);
-OFFSET_ASSERT(gfw::ListItem<>, m_pSlot, 24);
-OFFSET_ASSERT(gfw::ListItem<>, m_pRef, 32);
-OFFSET_ASSERT(gfw::ListItem<>, m_pTail, 40);
-OFFSET_ASSERT(gfw::ListItem<>, m_pPrev, 48);
-OFFSET_ASSERT(gfw::ListItem<>, m_pOwner, 56);
-OFFSET_ASSERT(gfw::ListItem<>, m_pData, 64);
+OFFSET_ASSERT(gfw::ListItem<>, m_pPrev, 8);
 #endif
 
 #ifdef __cplusplus

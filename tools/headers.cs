@@ -2268,12 +2268,24 @@ sealed partial class Emitter
             return known;
         string? result = null;
         foreach (var t in model.Types.Values.Where(t => t.TemplateParams is ["class"]))
-            if (name.Length > t.Name.Length + 2 && name.StartsWith(t.Name + "_", StringComparison.Ordinal)
-                && model.Types.TryGetValue(name[(t.Name.Length + 1)..^1], out var arg) && Declared(arg) && arg.TemplateParams is null)
+        {
+            if (name.Length <= t.Name.Length + 2 || !name.StartsWith(t.Name + "_", StringComparison.Ordinal))
+                continue;
+            // A pointer argument flattens with one more '_' ("gfw::PointerList_void__" is PointerList<void *>).
+            string argName = name[(t.Name.Length + 1)..^1], stars = "";
+            while (argName.EndsWith('_') && !model.Types.ContainsKey(argName))
             {
-                result = TemplateInstance(t.Name + "<" + arg.Name + ">");
+                argName = argName[..^1];
+                stars += "*";
+            }
+            bool found = argName == "void" && stars.Length > 0
+                         || model.Types.TryGetValue(argName, out var arg) && Declared(arg) && arg.TemplateParams is null;
+            if (found)
+            {
+                result = TemplateInstance(t.Name + "<" + argName + (stars.Length > 0 ? " " + stars : "") + ">");
                 break;
             }
+        }
         return flatInstances[name] = result;
     }
 

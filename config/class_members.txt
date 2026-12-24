@@ -63,3 +63,13 @@ class gfw::SmartPointer
 
 class btl::event::CutsceneCmd_Base
     EXTERN_INLINE virtual ~CutsceneCmd_Base() {}
+
+class gfw::ObjectList
+    virtual ~ObjectList();
+    virtual gfw::ListItem<T0> *NewItem();
+    virtual void DeleteItem(gfw::ListItem<T0> *pItem);
+
+class gfw::PointerList
+    virtual ~PointerList();
+    virtual gfw::ListItem<T0> *NewItem();
+    virtual void DeleteItem(gfw::ListItem<T0> *pItem);

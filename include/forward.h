@@ -6172,7 +6172,6 @@ typedef struct btlTalkCleanupNode btlTalkCleanupNode;
 typedef struct btlTalkCleanupTask btlTalkCleanupTask;
 typedef struct btlTalkCommand btlTalkCommand;
 typedef struct btlTalkCoopObject btlTalkCoopObject;
-typedef struct btlTalkCutSceneChain_tag btlTalkCutSceneChain;
 typedef struct btlTalkCutsceneObject btlTalkCutsceneObject;
 typedef struct btlTalkData btlTalkData;
 typedef struct btlTalkDataSourceList btlTalkDataSourceList;
@@ -17497,6 +17496,7 @@ namespace gfw { class Node; }
 namespace gfw { template <class T0 = void> class ObjectList; }
 namespace gfw { namespace ObjectList_btl { namespace CompensationData { class Item_; } } }
 namespace gfw { namespace ObjectList_btl { namespace control { namespace RoutePath { class Request_; } } } }
+namespace gfw { namespace ObjectList_gfw { class Point3_; } }
 namespace gfw { namespace ObjectList_gfw { class RGBAByte_; } }
 namespace gfw { struct Point2; }
 namespace gfw { struct Point3; }
@@ -17509,6 +17509,7 @@ namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { class O
 namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { namespace Skill { class Timeline___; } } } }
 namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { namespace action { namespace Participate { class BED___; } } } } }
 namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { namespace event { class CutsceneCmdCallback___; } } } }
+namespace gfw { class PointerList_void__; }
 namespace gfw { struct Quat; }
 namespace gfw { struct RGBAByte; }
 namespace gfw { class Scene; }

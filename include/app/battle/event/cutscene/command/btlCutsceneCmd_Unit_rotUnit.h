@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 
 namespace btl { namespace event { 
 /// Size 0x98.
@@ -10,7 +11,7 @@ class CutsceneCmd_Unit_rotUnit : public CutsceneCmd_Base
 {
 public:
     gfw::SmartPointer<btl::event::Area> m_spLookat; ///< 0x58
-    gfw::ObjectList<> m_listQuat; ///< 0x78
+    gfw::PointerList<void *> m_listQuat; ///< 0x78
 
     virtual ~CutsceneCmd_Unit_rotUnit();
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);

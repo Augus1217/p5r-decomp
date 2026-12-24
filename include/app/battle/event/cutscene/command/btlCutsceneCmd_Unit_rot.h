@@ -3,13 +3,14 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 
 namespace btl { namespace event { 
 /// Size 0x80.
 class CutsceneCmd_Unit_rot : public CutsceneCmd_Base
 {
 public:
-    gfw::ObjectList<> m_listQuat; ///< 0x58
+    gfw::PointerList<void *> m_listQuat; ///< 0x58
     f32 m_fRot; ///< 0x78
 
     virtual ~CutsceneCmd_Unit_rot();

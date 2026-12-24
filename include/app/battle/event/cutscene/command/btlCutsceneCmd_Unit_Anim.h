@@ -106,13 +106,31 @@ public:
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_PointerList, 8);
 
+namespace gfw { namespace ObjectList_gfw { 
+/// Size 0x20.
+class Point3_ : public gfw::ObjectList<>
+{
+public:
+};
+} }
+SIZE_ASSERT(gfw::ObjectList_gfw::Point3_, 32);
+
+namespace gfw { 
+/// Size 0x20.
+class PointerList_void__ : public gfw::PointerList<>
+{
+public:
+};
+}
+SIZE_ASSERT(gfw::PointerList_void__, 32);
+
 namespace btl { namespace event { 
 /// Size 0xA8.
 class CutsceneCmd_Unit_Anim : public CutsceneCmd_Base
 {
 public:
-    gfw::ObjectList<> m_listBefore; ///< 0x58
-    gfw::ObjectList<> m_listQuat; ///< 0x78
+    gfw::ObjectList<gfw::Point3> m_listBefore; ///< 0x58
+    gfw::PointerList<void *> m_listQuat; ///< 0x78
     f32 m_fAnimSpeed; ///< 0x98
     f32 m_fAnimStartTime; ///< 0x9C
     f32 m_blend; ///< 0xA0
