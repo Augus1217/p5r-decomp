@@ -1057,7 +1057,7 @@ s64 fldPublicShopIsRunning(void);
 s64 fclPublicShopGetBuyTypeNum(s32 a1);
 u16 fclPublicShopGetItemId(s32 choice, s32 index);
 s32 fclPublicShopGetItemBuyNum(s32 choice, s32 itemId);
-s32 fclPublicShopCheckSetItem(s64 a1, s64 a2);
+bool fclPublicShopCheckSetItem(s32 choice, s32 index);
 s64 fclShopBaseGetPackState(s32 a1);
 s32 fclShopBaseGetPackItemId(s32 a1, s32 a2);
 fclPublicShopBuy *fclPublicShopBuyItemCopy(void);
