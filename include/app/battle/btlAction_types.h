@@ -41,12 +41,15 @@ public:
 
     EXTERN_INLINE virtual ~SmartPointerBase()
     {
-        if (m_pPrev != nullptr)
-            m_pPrev->m_pNext = m_pNext;
-        if (m_pNext != nullptr)
-            m_pNext->m_pPrev = m_pPrev;
-        m_pPrev = nullptr;
-        m_pNext = nullptr;
+        if (m_pPrev != nullptr || m_pNext != nullptr)
+        {
+            if (m_pPrev != nullptr)
+                m_pPrev->m_pNext = m_pNext;
+            if (m_pNext != nullptr)
+                m_pNext->m_pPrev = m_pPrev;
+            m_pPrev = nullptr;
+            m_pNext = nullptr;
+        }
     }
 
     EXTERN_INLINE SmartPointerBase() : m_pPrev(nullptr), m_pNext(nullptr) {}
