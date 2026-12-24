@@ -2,8 +2,35 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_homeMove.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
+#ifdef NON_MATCHING
+// 17/30 words differ
+btl::event::CutsceneCmd_Unit_homeMove::CutsceneCmd_Unit_homeMove()
+{
+    m_listBefore.m_pTail = nullptr;
+    m_listBefore.m_Count = 0;
+    m_listQuat.m_pTail = nullptr;
+    m_listQuat.m_Count = 0;
+    m_listBefore.m_pHead = nullptr;
+    m_fMoveCMeter = 0.0f;
+    m_animType = 0;
+    m_bReverse = false;
+    m_listQuat.m_pHead = nullptr;
+    m_type = 58;
+    m_fAnimSpeed = 1.0f;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Unit_homeMoveC1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 63/64 words differ
+btl::event::CutsceneCmd_Unit_homeMove::~CutsceneCmd_Unit_homeMove()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Unit_homeMoveD1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Unit_homeMoveD0Ev);
 void btl::event::CutsceneCmd_Unit_homeMove::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {

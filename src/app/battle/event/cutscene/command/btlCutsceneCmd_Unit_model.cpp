@@ -24,8 +24,20 @@ bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0)
 
     return pUnit != nullptr && pUnit->IsReady();
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/4 words differ
+bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0)
+{
+    btl::Unit *pUnit = (btl::Unit *)a0->pUnit;
+
+    return pUnit != nullptr && pUnit->IsReady();
+}
 #else
 INCLUDE_ASM(btlCutsceneCmdIsUnitReady);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_model6UpdateEPNS0_18CutsceneCmdPackageEf);
