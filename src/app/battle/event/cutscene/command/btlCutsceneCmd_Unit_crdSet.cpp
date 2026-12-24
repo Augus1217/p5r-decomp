@@ -28,7 +28,6 @@ void btl::event::CutsceneCmd_Unit_crdSet::Read(void **a_pData, btl::event::Cutsc
     f32 x;
     f32 y;
     f32 z;
-    f32 *pos;
 
     ReadBaseData(*a_pData);
     btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &x, 4, 1);
@@ -46,10 +45,9 @@ void btl::event::CutsceneCmd_Unit_crdSet::Read(void **a_pData, btl::event::Cutsc
     {
         z = 0.0f;
     }
-    pos = reinterpret_cast<f32 *>(m_v3Pos.m_Pnt.vec128);
-    pos[1] = y;
-    pos[0] = x;
-    pos[2] = z;
+    m_v3Pos.m_Pnt.y = y;
+    m_v3Pos.m_Pnt.x = x;
+    m_v3Pos.m_Pnt.z = z;
     btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &m_fRotYDeg, 4, 1);
     if (m_fRotYDeg > -0.0001f && m_fRotYDeg < 0.0001f)
     {

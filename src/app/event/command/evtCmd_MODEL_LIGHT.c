@@ -55,9 +55,9 @@ f32 evtLightGetColors(evtFileWork_s *a0, evtCommandArgModelAlphaInit *a1)
     pParam->diffuse = ((s32)(pLight->diffuse.r * 255.0f) << 24) | ((u8)(s32)(pLight->diffuse.g * 255.0f) << 16) | ((u8)(s32)(pLight->diffuse.b * 255.0f) << 8) | (s32)(pLight->diffuse.a * 255.0f);
     result = pLight->specular.a * 255.0f;
     pParam->specular = ((s32)(pLight->specular.r * 255.0f) << 24) | ((u8)(s32)(pLight->specular.g * 255.0f) << 16) | ((u8)(s32)(pLight->specular.b * 255.0f) << 8) | (s32)result;
-    pParam[1].dirX = ((s32 *)pLight->direction.vec128)[0];
-    pParam[1].flags = ((s32 *)pLight->direction.vec128)[1];
-    pParam[1].dirZ = ((s32 *)pLight->direction.vec128)[2];
+    pParam[1].dirX = ((s32 *)&pLight->direction.x)[0];
+    pParam[1].flags = ((s32 *)&pLight->direction.x)[1];
+    pParam[1].dirZ = ((s32 *)&pLight->direction.x)[2];
     return result;
 }
 #else

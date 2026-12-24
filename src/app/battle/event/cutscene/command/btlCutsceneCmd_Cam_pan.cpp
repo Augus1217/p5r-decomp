@@ -22,8 +22,8 @@ void btl::event::CutsceneCmd_Cam_pan::Reset(btl::event::CutsceneCmdPackage *a0)
 {
     if ((m_flg & 4) != 0)
     {
-        const f32 *pos = reinterpret_cast<const f32 *>(m_v3PosBefore.m_Vec.vec128);
-        const f32 *dir = reinterpret_cast<const f32 *>(m_v3LookDirBefore.m_Vec.vec128);
+        const f32 *pos = &m_v3PosBefore.m_Vec.x;
+        const f32 *dir = &m_v3LookDirBefore.m_Vec.x;
         f32 z = pos[2] + dir[2];
         f32 y = pos[1] + dir[1];
         f32 x = pos[0] + dir[0];

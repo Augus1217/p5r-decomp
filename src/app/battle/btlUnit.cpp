@@ -108,7 +108,7 @@ INCLUDE_ASM(_ZN3btl4Unit10SetHPGaugeEPNS_7PackageEPv);
 gfdVec3 btl::Unit::GetCollisionCenter() const
 {
     gfw::Matrix4 mtx = m_spActor.m_p->m_pTransformNode->GetLocalTransform();
-    const f32 *center = reinterpret_cast<const f32 *>(m_Collision.m_Center.m_Pnt.vec128);
+    const f32 *center = &m_Collision.m_Center.m_Pnt.x;
     f32 cx = center[0];
     f32 cy = center[1];
     f32 cz = center[2];
@@ -208,7 +208,7 @@ INCLUDE_ASM(_ZNK3btl4Unit11IsCollisionERKN3gfw6Point3EPS0_S4_f);
 // 7/8 words differ
 gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 {
-    const f32 *home = reinterpret_cast<const f32 *>(a0->m_HomePosition.m_Pnt.vec128);
+    const f32 *home = &a0->m_HomePosition.m_Pnt.x;
     gfdVec3 result;
     result.x = a0->m_OffsetX + home[0];
     result.y = a0->m_OffsetY + home[1];
@@ -221,7 +221,7 @@ gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 // 7/8 words differ
 gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 {
-    const f32 *home = reinterpret_cast<const f32 *>(a0->m_HomePosition.m_Pnt.vec128);
+    const f32 *home = &a0->m_HomePosition.m_Pnt.x;
     gfdVec3 result;
     result.z = a0->m_OffsetZ + home[2];
     result.y = a0->m_OffsetY + home[1];

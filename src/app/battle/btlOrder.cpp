@@ -20,7 +20,7 @@ char btl::Order::ExistsInterrupt(gfw::SmartPointer<btl::Action> spAction)
 
     while (node != nullptr)
     {
-        if (spAction.m_p == (btl::Action *)node->m_pTail)
+        if (spAction.m_p == reinterpret_cast<gfw::SmartPointer<btl::Action> *>(node + 1)->m_p)
         {
             return 1;
         }

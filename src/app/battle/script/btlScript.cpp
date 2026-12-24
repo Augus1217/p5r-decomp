@@ -11,7 +11,7 @@ btl::ScriptCommand::stCutScene *btl::ScriptCommand::GetList(s32 handle)
         if (pItem == nullptr) {
             break;
         }
-        stCutScene *pScene = reinterpret_cast<stCutScene *>(&pItem->m_pHead);
+        stCutScene *pScene = reinterpret_cast<stCutScene *>(pItem + 1);
         if (*reinterpret_cast<s32 *>(pScene->m_unk40) == handle) {
             return pScene;
         }

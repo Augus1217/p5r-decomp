@@ -27,10 +27,9 @@ void btl::event::CutsceneCmd_Unit_move::Read(void **a0, btl::event::CutsceneData
     {
         z = 0.0f;
     }
-    f32 *pos = reinterpret_cast<f32 *>(m_v3Pos.m_Vec.vec128);
-    pos[1] = y;
-    pos[0] = x;
-    pos[2] = z;
+    m_v3Pos.m_Vec.y = y;
+    m_v3Pos.m_Vec.x = x;
+    m_v3Pos.m_Vec.z = z;
     btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_animType, 4, 1);
     btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_fAnimSpeed, 4, 1);
     if (m_fAnimSpeed > -0.0001f && m_fAnimSpeed < 0.0001f)

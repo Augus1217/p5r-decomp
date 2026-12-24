@@ -53,9 +53,11 @@ INCLUDE_ASM(gfdLensFlareReadDepth);
 INCLUDE_ASM(gfdLensFlareRenderGlowCircle);
 void gfdLensFlareSetLightPosition(gfdLensFlare *pLensFlare, _VmathPoint3 *pPos)
 {
-    pLensFlare->posX = *(f32 *)&pPos->vec128[0];
-    pLensFlare->posY = *(f32 *)&pPos->vec128[4];
-    pLensFlare->posZ = *(f32 *)&pPos->vec128[8];
+    const f32 *pos = &pPos->x;
+
+    pLensFlare->posX = pos[0];
+    pLensFlare->posY = pos[1];
+    pLensFlare->posZ = pos[2];
 }
 
 void gfdLensFlareSetLightColor(gfdLensFlare *pLensFlare, gfdRGBA *pColor)

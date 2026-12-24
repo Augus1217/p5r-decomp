@@ -46,7 +46,7 @@ INCLUDE_ASM(gfdEPLObjectParticleSetTransform);
 // 1/19 words differ
 void gfdEPLObjectParticleSetScale(gfdEPLObjectParticle *pObjParticle, _VmathVector3 *pScl)
 {
-    f32 *v = (f32 *)pScl->vec128;
+    f32 *v = &pScl->x;
     f32 scale = (v[0] + v[1] + v[2]) / 3.0f;
 
     gfdEPLBehaviorSetWholeScale((gfdEPLBehavior *)pObjParticle->behavior, scale);
