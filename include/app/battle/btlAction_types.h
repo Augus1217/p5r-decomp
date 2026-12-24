@@ -16060,7 +16060,7 @@ public:
     EXTERN_INLINE virtual ~CutsceneCmd_Base() {}
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader) = 0;
     virtual void OnLoad();
-    virtual bool IsReady();
+    virtual bool IsReady() const;
     virtual s64 IsCallAlready() const;
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) = 0;
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
@@ -16864,7 +16864,7 @@ public:
     f32 m_fScale; ///< 0x94
 
     virtual ~CutsceneCmd_Unit_plane();
-    virtual bool IsReady();
+    virtual bool IsReady() const;
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);

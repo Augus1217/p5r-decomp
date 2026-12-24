@@ -14,7 +14,7 @@ void gfdCameraReleaseDelayed(gfdCamera *pCamera);
 void gfdCameraRelease(gfdCamera *pCamera);
 gfdCamera *gfdCameraClone(gfdCamera *pSrc);
 gfdNode *gfdCameraGetNode(gfdCamera *pCamera);
-s64 gfdCameraSetNode(s64 a1, s64 a2);
+void gfdCameraSetNode(gfdCamera *pCamera, gfdNode *pNode);
 void gfdCameraCopy(gfdCamera *pDst, gfdCamera *pSrc);
 void gfdCameraBind(gfdCamera *pCamera);
 void gfdCameraSetViewTransform(gfdCamera *pCamera, _VmathMatrix4 *pView);

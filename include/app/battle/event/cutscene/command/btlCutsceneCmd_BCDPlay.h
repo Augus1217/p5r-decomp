@@ -19,12 +19,12 @@ public:
 
     virtual ~CutsceneCmd_BCDPlay();
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual bool IsReady() const;
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     virtual void SetExecute(btl::event::CutsceneExecute *a_pExecute);
     CutsceneCmd_BCDPlay();
-    char IsReady() const;
     void Load();
 };
 } }

@@ -2173,7 +2173,7 @@ s64 btlAICommandCheckWeakAffinity(gfw::SmartPointer<> *a0);
 s64 btlAICommandCheckFrHojo2Flag(btlAICommandActionPtr *a0, s64 a1);
 s64 btlAICommandCheckEnHojo2Flag(btlAICommandActionPtr *a0, s64 a1);
 s32 btlAICommandCheckFrIdHojo2(btlAICommandActionPtr *a0, u32 a1, u32 a2);
-s64 btlAICommandCheckFalseStub(void);
+s32 btlAICommandCheckFalseStub(void);
 s32 btlAICommandCheckIdEnemyBadAll(void);
 s32 btlAICommandCheckEnIdHojo2(btlAICommandActionPtr *a0, u32 a1, u32 a2);
 s32 btlAICommandCheckFalseAux(void);

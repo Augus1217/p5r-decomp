@@ -93,7 +93,7 @@ OFFSET_ASSERT(fldCurve_tag_10_t, nodeTan, 32);
 extern "C" {
 #endif
 f32 fldCurveSplineSolve(fldCurve_t *a1);
-char IsSplineType(s32 a_type);
+bool IsSplineType(s32 a_type);
 fldCurve_t *fldCurveAllocate(s32 num);
 fldCurve_t *fldCurveAllocateFromMaxSpline(void *pData);
 void fldCurveFree(fldCurve_t *a_pCurve);

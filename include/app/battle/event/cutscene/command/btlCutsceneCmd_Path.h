@@ -26,11 +26,11 @@ public:
 
     virtual ~CutsceneCmd_Path();
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual bool IsReady() const;
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Path();
     void Load();
-    bool IsReady() const;
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Path, 136);

@@ -20,6 +20,7 @@ public:
 
     virtual ~CutsceneCmd_EPL();
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual bool IsReady() const;
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
@@ -27,7 +28,6 @@ public:
     virtual void EntryEffect();
     CutsceneCmd_EPL();
     void Load();
-    char IsReady() const;
     void RemoveEPL(btl::event::CutsceneCmdPackage *a_pPackage);
     void AddEPL(btl::event::CutsceneCmdPackage *a0);
 };

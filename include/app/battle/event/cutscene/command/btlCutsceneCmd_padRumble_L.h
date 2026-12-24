@@ -48,7 +48,7 @@ class CutsceneCmd_Fld_objLoad : public CutsceneCmd_Base
 {
 public:
     virtual ~CutsceneCmd_Fld_objLoad();
-    virtual bool IsReady();
+    virtual bool IsReady() const;
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Fld_objLoad();

@@ -164,7 +164,7 @@ public:
     virtual ~Effect();
     static gfw::Effect *Create(void *pData, u32 size, char waitForEnd);
     char IsAnimationEnd() const;
-    void SetSize(gfw::Vec3 const&scale);
+    f32 SetSize(gfw::Vec3 const&scale);
     char IsVisible() const;
     void FadeIn(f32 time, f32 delay);
     s64 FadeOut(f32 a0);

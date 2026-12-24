@@ -13,12 +13,12 @@ public:
     u8 m_Enable; ///< 0x5C
 
     virtual ~CutsceneCmd_Env_preset();
+    virtual bool IsReady() const;
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Env_preset();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a3);
     void Load();
-    s64 IsReady() const;
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Env_preset, 96);

@@ -364,7 +364,7 @@ s64 fclCombineMain(gfdTask *id, f32 deltaTime);
 s64 fclCombineDrawMain(gfdTask *id, f32 deltaTime);
 void *fclCombineSearchMain(gfdTask *proc, f32 deltaTime);
 void fclCombineSetSpecialMode(s64 a1);
-s64 fclCmbCheckTableFlag(void);
+bool fclCmbCheckTableFlag(void);
 s32 fclCmbMiscNop(void);
 s32 fclCmbMiscSchedulerStub(void);
 s64 fclCmbMiscGetBaseChance(void);
