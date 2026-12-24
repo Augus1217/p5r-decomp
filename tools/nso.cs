@@ -522,7 +522,7 @@ static partial class Linker
         var errors = new List<(long Pc, string Message)>();
         owner.Sort();
         for (int i = 1; i < owner.Count; i++)
-            if (owner[i].Start < owner[i - 1].End)
+            if (owner[i].Start < owner[i - 1].End && !IsFoldedCopy(owner[i - 1], owner[i]))
                 errors.Add((owner[i - 1].Start, $"{owner[i].What} overlaps {owner[i - 1].What} (the function is longer than the original)"));
         var got = Image.ReadGotSlots(image);
         for (int o = 0; o < objects.Length; o++)
@@ -553,6 +553,11 @@ static partial class Linker
         }
         return new LinkResult(output, sections, errors);
     }
+
+    /// A derived class's D1 that the original folded into its base's D1 (a symbol_aliases.txt row) is placed at the
+    /// same address with the same size; the check compares both copies with the original.
+    static bool IsFoldedCopy((long Start, long End, string What) a, (long Start, long End, string What) b) =>
+        a.Start == b.Start && a.End == b.End;
 
     static long? GetSymbolValue(Elf.Object obj, Dictionary<int, long> placed, Elf.Symbol sym, Dictionary<string, long> addresses)
     {
