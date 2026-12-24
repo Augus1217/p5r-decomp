@@ -61,12 +61,55 @@ class gfw::SmartPointer
 class btl::event::CutsceneCmd_Base
     EXTERN_INLINE virtual ~CutsceneCmd_Base() {}
 
+class gfw::ListItem
+    gfw::ListItem<T0> *m_pNext;
+    gfw::ListItem<T0> *m_pPrev;
+    T0 m_Element;
+
+# The untyped item that gfw::List links: the same header without an element.
+after gfw::ListItem
+    template <>
+    struct ListItem<void> : public MemObject
+    {
+        gfw::ListItem<> *m_pNext;
+        gfw::ListItem<> *m_pPrev;
+    };
+
+class gfw::List
+    EXTERN_INLINE virtual ~List() {}
+
 class gfw::ObjectList
-    virtual ~ObjectList();
+    EXTERN_INLINE virtual ~ObjectList() { Clear(); }
     virtual gfw::ListItem<T0> *NewItem();
-    virtual void DeleteItem(gfw::ListItem<T0> *pItem);
+    EXTERN_INLINE virtual void DeleteItem(gfw::ListItem<T0> *pItem) { delete pItem; }
+    EXTERN_INLINE void Clear()
+    {
+        gfw::ListItem<T0> *pItem = reinterpret_cast<gfw::ListItem<T0> *>(m_pHead);
+        while (pItem != nullptr)
+        {
+            gfw::ListItem<T0> *pNext = pItem->m_pNext;
+            DeleteItem(pItem);
+            pItem = pNext;
+        }
+        m_Count = 0;
+        m_pHead = nullptr;
+        m_pTail = nullptr;
+    }
 
 class gfw::PointerList
-    virtual ~PointerList();
+    EXTERN_INLINE virtual ~PointerList() { Clear(); }
     virtual gfw::ListItem<T0> *NewItem();
-    virtual void DeleteItem(gfw::ListItem<T0> *pItem);
+    EXTERN_INLINE virtual void DeleteItem(gfw::ListItem<T0> *pItem) { delete pItem; }
+    EXTERN_INLINE void Clear()
+    {
+        gfw::ListItem<T0> *pItem = reinterpret_cast<gfw::ListItem<T0> *>(m_pHead);
+        while (pItem != nullptr)
+        {
+            gfw::ListItem<T0> *pNext = pItem->m_pNext;
+            DeleteItem(pItem);
+            pItem = pNext;
+        }
+        m_Count = 0;
+        m_pHead = nullptr;
+        m_pTail = nullptr;
+    }

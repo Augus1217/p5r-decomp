@@ -1,6 +1,6 @@
 # IDB structs a unit header defines though no function or global of the unit names them, such as a work struct
 # the code reaches by casting gfdTask::workData. tools/headers.cs reads it: one "TYPE UNIT" per line. The
-# structs these name are placed as usual.
+# structs these name are placed as usual. A listed type is defined in that unit header even when others name it.
 ResrcCamInfoWork_tag app/resource/resrcCamInfo
 fclShopBaseWork_tag app/facility/fclShopBase
 itfAudienceWork_tag target/core/src/gfdAudience
@@ -29,3 +29,4 @@ fldDialyWork_tag app/field/fldLocalShop
 fldSysMsgState_tag app/field/fldLocalShop
 fldBGObjTBoxOpenTaskWork_tag app/field/fldBGObj
 fldBGObjTaskState_tag app/field/fldBGObj
+gfw::ListItem app/battle/btlAction

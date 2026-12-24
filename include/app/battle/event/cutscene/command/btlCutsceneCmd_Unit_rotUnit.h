@@ -11,7 +11,7 @@ class CutsceneCmd_Unit_rotUnit : public CutsceneCmd_Base
 {
 public:
     gfw::SmartPointer<btl::event::Area> m_spLookat; ///< 0x58
-    gfw::PointerList<void *> m_listQuat; ///< 0x78
+    gfw::ObjectList<gfw::Quat> m_listQuat; ///< 0x78
 
     virtual ~CutsceneCmd_Unit_rotUnit();
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);

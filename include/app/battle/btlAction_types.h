@@ -161,7 +161,7 @@ public:
     s32 m_Count; ///< 0x18
     u8 m_unk1c[4]; ///< 0x1C
 
-    virtual ~List();
+    EXTERN_INLINE virtual ~List() {}
 };
 }
 SIZE_ASSERT(gfw::List, 32);
@@ -178,9 +178,22 @@ template <class T0>
 class PointerList : public List
 {
 public:
-    virtual ~PointerList();
+    EXTERN_INLINE virtual ~PointerList() { Clear(); }
     virtual gfw::ListItem<T0> *NewItem();
-    virtual void DeleteItem(gfw::ListItem<T0> *pItem);
+    EXTERN_INLINE virtual void DeleteItem(gfw::ListItem<T0> *pItem) { delete pItem; }
+    EXTERN_INLINE void Clear()
+    {
+        gfw::ListItem<T0> *pItem = reinterpret_cast<gfw::ListItem<T0> *>(m_pHead);
+        while (pItem != nullptr)
+        {
+            gfw::ListItem<T0> *pNext = pItem->m_pNext;
+            DeleteItem(pItem);
+            pItem = pNext;
+        }
+        m_Count = 0;
+        m_pHead = nullptr;
+        m_pTail = nullptr;
+    }
 };
 }
 SIZE_ASSERT(gfw::PointerList<>, 32);
@@ -3233,6 +3246,32 @@ OFFSET_ASSERT(gameSupportMsgPackageView, pVtbl, 0);
 OFFSET_ASSERT(gameSupportMsgPackageView, unk8, 8);
 OFFSET_ASSERT(gameSupportMsgPackageView, pBossRef, 272);
 
+#ifdef __cplusplus
+namespace gfw { 
+/// Size 0x10.
+template <class T0>
+class ListItem : public MemObject
+{
+public:
+    gfw::ListItem<T0> *m_pNext;
+    gfw::ListItem<T0> *m_pPrev;
+
+    T0 m_Element;
+};
+}
+namespace gfw { 
+template <>
+struct ListItem<void> : public MemObject
+{
+    gfw::ListItem<> *m_pNext;
+    gfw::ListItem<> *m_pPrev;
+};
+}
+SIZE_ASSERT(gfw::ListItem<>, 16);
+OFFSET_ASSERT(gfw::ListItem<>, m_pNext, 0);
+OFFSET_ASSERT(gfw::ListItem<>, m_pPrev, 8);
+#endif
+
 /// Size 0x10.
 struct _VmathVector4
 {
@@ -3886,9 +3925,22 @@ template <class T0>
 class ObjectList : public List
 {
 public:
-    virtual ~ObjectList();
+    EXTERN_INLINE virtual ~ObjectList() { Clear(); }
     virtual gfw::ListItem<T0> *NewItem();
-    virtual void DeleteItem(gfw::ListItem<T0> *pItem);
+    EXTERN_INLINE virtual void DeleteItem(gfw::ListItem<T0> *pItem) { delete pItem; }
+    EXTERN_INLINE void Clear()
+    {
+        gfw::ListItem<T0> *pItem = reinterpret_cast<gfw::ListItem<T0> *>(m_pHead);
+        while (pItem != nullptr)
+        {
+            gfw::ListItem<T0> *pNext = pItem->m_pNext;
+            DeleteItem(pItem);
+            pItem = pNext;
+        }
+        m_Count = 0;
+        m_pHead = nullptr;
+        m_pTail = nullptr;
+    }
 };
 }
 SIZE_ASSERT(gfw::ObjectList<>, 32);
@@ -15769,21 +15821,6 @@ OFFSET_ASSERT(btlPinchTransitionContext, unk138, 312);
 OFFSET_ASSERT(btlPinchTransitionContext, pSource, 336);
 OFFSET_ASSERT(btlPinchTransitionContext, unk158, 344);
 OFFSET_ASSERT(btlPinchTransitionContext, unk1360, 4960);
-
-#ifdef __cplusplus
-namespace gfw { 
-/// Size 0x10.
-template <class T0>
-struct ListItem
-{
-    gfw::ListItem<> *m_pNext; ///< 0x0
-    gfw::ListItem<> *m_pPrev; ///< 0x8
-};
-}
-SIZE_ASSERT(gfw::ListItem<>, 16);
-OFFSET_ASSERT(gfw::ListItem<>, m_pNext, 0);
-OFFSET_ASSERT(gfw::ListItem<>, m_pPrev, 8);
-#endif
 
 #ifdef __cplusplus
 /// Size 0x8.

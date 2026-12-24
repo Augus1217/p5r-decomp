@@ -293,6 +293,7 @@ sealed partial class Model
     public readonly Dictionary<string, Unit> typedefUnits = new(StringComparer.Ordinal);
     public readonly Skipped Skipped = new();
     public readonly Dictionary<string, List<string>> ClassMembers = new(StringComparer.Ordinal);    // class -> member texts
+    public readonly Dictionary<string, string> ClassAfter = new(StringComparer.Ordinal);    // class -> text after its definition
     public readonly Dictionary<string, string> UnitTypes = new(StringComparer.Ordinal);    // type -> unit name, config/unit_types.txt
     public string Stats = "";
     /// The text unit that contains an address.
@@ -325,17 +326,29 @@ sealed partial class Model
     }
 
     /// config/class_members.txt: "class NAME" lines, then one member per indented line (deeper lines and braces
-    /// continue it).
+    /// continue it); "after NAME" lines, then indented text placed after the class (a template specialization).
     void ReadClassMembers(string path)
     {
         if (!File.Exists(path))
             return;
         List<string>? list = null;
+        string? after = null;
         foreach (var line in File.ReadLines(path))
         {
             if (line.Length == 0 || line.StartsWith('#'))
                 continue;
-            if (line.StartsWith("class ", StringComparison.Ordinal))
+            if (after is not null && line.StartsWith("    ", StringComparison.Ordinal))
+            {
+                ClassAfter[after] = ClassAfter.GetValueOrDefault(after, "") + line[4..] + "\n";
+                continue;
+            }
+            after = null;
+            if (line.StartsWith("after ", StringComparison.Ordinal))
+            {
+                after = line[6..].Trim();
+                list = null;
+            }
+            else if (line.StartsWith("class ", StringComparison.Ordinal))
                 ClassMembers[line[6..].Trim()] = list = [];
             else if (list is null)
                 throw new InvalidDataException($"{path}: member outside a class: {line}");
@@ -1233,6 +1246,10 @@ sealed class HeaderWriter
                     (best, bestScore) = (unit, s);
             template.Host = best ?? template.Instances.Values.Select(i => i.Host).FirstOrDefault(h => h is not null) ?? template.Host;
         }
+        foreach (var (name, unitName) in model.UnitTypes)
+            if (model.Types.TryGetValue(name, out var listed) && listed.HasClass && listed.Template is null
+                && model.Units.FirstOrDefault(u => u.Name == unitName) is { } pinned)
+                listed.Host = pinned;
         foreach (var type in model.Types.Values)
             if (type.Template is not null)
                 type.Host = type.Template.Host;
@@ -2902,6 +2919,8 @@ sealed partial class Emitter
         if (c)
             text.Append("#ifdef __cplusplus\n");
         text.Append(CppText(top, ""));
+        if (model.ClassAfter.TryGetValue(top.Name, out var after))
+            text.Append(Open(top.CppName!)).Append('\n').Append(after).Append(Close(top.CppName!).TrimStart()).Append('\n');
         foreach (var x in Family(top))
             text.Append(Asserts(x));
         if (c)

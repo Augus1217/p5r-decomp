@@ -10,7 +10,7 @@ namespace btl { namespace event {
 class CutsceneCmd_Unit_rotCam : public CutsceneCmd_Base
 {
 public:
-    gfw::PointerList<void *> m_listQuat; ///< 0x58
+    gfw::ObjectList<gfw::Quat> m_listQuat; ///< 0x58
 
     virtual ~CutsceneCmd_Unit_rotCam();
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);

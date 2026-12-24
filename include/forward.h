@@ -17099,7 +17099,6 @@ class btlCutsceneGroup;
 class btlCutsceneList;
 typedef class btlCutsceneListData_tag btlCutsceneListData;
 typedef class btlCutsceneModelEndUnit_tag btlCutsceneModelEndUnit;
-typedef class btlCutsceneObjectListData_tag btlCutsceneObjectListData;
 class btlDebugPanel;
 typedef class btlEffectHandleC_tag btlEffectHandleC;
 typedef class btlEnvBlurSourceEntry_tag btlEnvBlurSourceEntry;
@@ -17474,7 +17473,7 @@ namespace gfw { class FiberProcedure; }
 namespace gfw { class List; }
 namespace gfw { class ListHead; }
 namespace gfw { struct ListHead_2; }
-namespace gfw { template <class T0 = void> struct ListItem; }
+namespace gfw { template <class T0 = void> class ListItem; }
 namespace gfw { class List_0_t; }
 namespace gfw { class List_10_t; }
 namespace gfw { struct List_10_t_20_t; }
@@ -17496,6 +17495,7 @@ namespace gfw { template <class T0 = void> class ObjectList; }
 namespace gfw { namespace ObjectList_btl { namespace CompensationData { class Item_; } } }
 namespace gfw { namespace ObjectList_btl { namespace control { namespace RoutePath { class Request_; } } } }
 namespace gfw { namespace ObjectList_gfw { class Point3_; } }
+namespace gfw { namespace ObjectList_gfw { class Quat_; } }
 namespace gfw { namespace ObjectList_gfw { class RGBAByte_; } }
 namespace gfw { struct Point2; }
 namespace gfw { struct Point3; }
@@ -17508,7 +17508,6 @@ namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { class O
 namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { namespace Skill { class Timeline___; } } } }
 namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { namespace action { namespace Participate { class BED___; } } } } }
 namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { namespace event { class CutsceneCmdCallback___; } } } }
-namespace gfw { class PointerList_void__; }
 namespace gfw { struct Quat; }
 namespace gfw { struct RGBAByte; }
 namespace gfw { class Scene; }

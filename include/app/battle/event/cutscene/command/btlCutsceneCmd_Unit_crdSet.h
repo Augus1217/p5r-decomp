@@ -4,6 +4,7 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/btlStruct.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 
 namespace btl { namespace event { 
 /// Size 0xC0.
@@ -12,8 +13,8 @@ class alignas(16) CutsceneCmd_Unit_crdSet : public CutsceneCmd_Base
 public:
     u8 m_unk58[8]; ///< 0x58
     gfw::Point3 m_v3Pos; ///< 0x60
-    gfw::ObjectList<> m_listBefore; ///< 0x70
-    gfw::ObjectList<> m_listQuat; ///< 0x90
+    gfw::ObjectList<gfw::Point3> m_listBefore; ///< 0x70
+    gfw::ObjectList<gfw::Quat> m_listQuat; ///< 0x90
     f32 m_fRotYDeg; ///< 0xB0
 
     virtual ~CutsceneCmd_Unit_crdSet();

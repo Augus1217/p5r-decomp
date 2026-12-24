@@ -13,7 +13,7 @@ public:
     u8 m_unk58[8]; ///< 0x58
     gfw::Vec3 m_v3Pos; ///< 0x60
     gfw::ObjectList<gfw::Point3> m_listBefore; ///< 0x70
-    gfw::PointerList<void *> m_listQuat; ///< 0x90
+    gfw::ObjectList<gfw::Quat> m_listQuat; ///< 0x90
     s32 m_animType; ///< 0xB0
     f32 m_fAnimSpeed; ///< 0xB4
 

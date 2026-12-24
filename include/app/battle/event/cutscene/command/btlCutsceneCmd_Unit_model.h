@@ -5,28 +5,15 @@
 #include "app/battle/btlAction_types.h"
 
 namespace btl { namespace event { 
-/// Size 0x20.
-union CutsceneCmd_padRumble_S_68_u
-{
-    u8 b[32]; ///< 0x0
-    s32 w[8]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-} }
-SIZE_ASSERT(btl::event::CutsceneCmd_padRumble_S_68_u, 32);
-OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_S_68_u, b, 0);
-OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_S_68_u, w, 0);
-OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_S_68_u, q, 0);
-
-namespace btl { namespace event { 
 /// Size 0x88.
 class CutsceneCmd_Unit_model : public CutsceneCmd_Base
 {
 public:
     s32 m_PersonaId; ///< 0x58
     u8 m_unk5c[4]; ///< 0x5C
-    s64 m_pUnit; ///< 0x60
-    btl::event::CutsceneCmd_padRumble_S_68_u m_UnitRef; ///< 0x68
+    gfw::SmartPointer<btl::Unit> m_spUnit; ///< 0x60
+    f32 m_unk80; ///< 0x80
+    u8 m_unk84[4]; ///< 0x84
 
     virtual ~CutsceneCmd_Unit_model();
     virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);
@@ -39,8 +26,9 @@ public:
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_model, 136);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_PersonaId, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_unk5c, 92);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_pUnit, 96);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_UnitRef, 104);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_spUnit, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_unk80, 128);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_model, m_unk84, 132);
 
 /// Size 0x80.
 typedef struct btlCutsceneCmdPadRumbleS_tag

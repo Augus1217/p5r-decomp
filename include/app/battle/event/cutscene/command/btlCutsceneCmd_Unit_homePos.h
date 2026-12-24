@@ -11,7 +11,7 @@ class CutsceneCmd_Unit_homePos : public CutsceneCmd_Base
 {
 public:
     gfw::ObjectList<gfw::Point3> m_listBefore; ///< 0x58
-    gfw::PointerList<void *> m_listQuat; ///< 0x78
+    gfw::ObjectList<gfw::Quat> m_listQuat; ///< 0x78
 
     virtual ~CutsceneCmd_Unit_homePos();
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);

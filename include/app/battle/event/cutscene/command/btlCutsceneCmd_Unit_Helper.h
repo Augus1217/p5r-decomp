@@ -11,7 +11,7 @@ class CutsceneCmd_Unit_Helper : public CutsceneCmd_Base
 {
 public:
     gfw::ObjectList<gfw::Point3> m_listBefore; ///< 0x58
-    gfw::PointerList<void *> m_listQuat; ///< 0x78
+    gfw::ObjectList<gfw::Quat> m_listQuat; ///< 0x78
     u32 m_nObjectID; ///< 0x98
     u32 m_nHelperID; ///< 0x9C
     f32 m_fRotYDeg; ///< 0xA0

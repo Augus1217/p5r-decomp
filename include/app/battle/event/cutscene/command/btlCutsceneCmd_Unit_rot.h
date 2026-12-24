@@ -10,7 +10,7 @@ namespace btl { namespace event {
 class CutsceneCmd_Unit_rot : public CutsceneCmd_Base
 {
 public:
-    gfw::PointerList<void *> m_listQuat; ///< 0x58
+    gfw::ObjectList<gfw::Quat> m_listQuat; ///< 0x58
     f32 m_fRot; ///< 0x78
 
     virtual ~CutsceneCmd_Unit_rot();

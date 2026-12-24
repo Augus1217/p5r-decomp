@@ -85,27 +85,6 @@ OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_IsFinished, 257);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_unk102, 258);
 OFFSET_ASSERT(btl::event::CutsceneCmdPackage, m_pCallbackState, 272);
 
-namespace btl { namespace event { 
-/// Size 0x8.
-class CutsceneCmd_ObjectList
-{
-public:
-    virtual ~CutsceneCmd_ObjectList();
-};
-} }
-SIZE_ASSERT(btl::event::CutsceneCmd_ObjectList, 8);
-
-namespace btl { namespace event { 
-/// Size 0x8.
-class CutsceneCmd_PointerList
-{
-public:
-    virtual ~CutsceneCmd_PointerList();
-    s64 NewItem();
-};
-} }
-SIZE_ASSERT(btl::event::CutsceneCmd_PointerList, 8);
-
 namespace gfw { namespace ObjectList_gfw { 
 /// Size 0x20.
 class Point3_ : public gfw::ObjectList<>
@@ -115,14 +94,14 @@ public:
 } }
 SIZE_ASSERT(gfw::ObjectList_gfw::Point3_, 32);
 
-namespace gfw { 
+namespace gfw { namespace ObjectList_gfw { 
 /// Size 0x20.
-class PointerList_void__ : public gfw::PointerList<>
+class Quat_ : public gfw::ObjectList<>
 {
 public:
 };
-}
-SIZE_ASSERT(gfw::PointerList_void__, 32);
+} }
+SIZE_ASSERT(gfw::ObjectList_gfw::Quat_, 32);
 
 namespace btl { namespace event { 
 /// Size 0xA8.
@@ -130,7 +109,7 @@ class CutsceneCmd_Unit_Anim : public CutsceneCmd_Base
 {
 public:
     gfw::ObjectList<gfw::Point3> m_listBefore; ///< 0x58
-    gfw::PointerList<void *> m_listQuat; ///< 0x78
+    gfw::ObjectList<gfw::Quat> m_listQuat; ///< 0x78
     f32 m_fAnimSpeed; ///< 0x98
     f32 m_fAnimStartTime; ///< 0x9C
     f32 m_blend; ///< 0xA0
@@ -160,21 +139,6 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_fAnimStartTime, 156);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_blend, 160);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_animType, 164);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Anim, m_loopType, 165);
-
-/// Size 0x20.
-class btlCutsceneObjectListData_tag
-{
-public:
-    s64 pHead; ///< 0x8
-    s64 unk10; ///< 0x10
-    s32 unk18; ///< 0x18
-
-    virtual ~btlCutsceneObjectListData_tag();
-};
-SIZE_ASSERT(btlCutsceneObjectListData, 32);
-OFFSET_ASSERT(btlCutsceneObjectListData, pHead, 8);
-OFFSET_ASSERT(btlCutsceneObjectListData, unk10, 16);
-OFFSET_ASSERT(btlCutsceneObjectListData, unk18, 24);
 
 extern "C" {
 extern const char *btlCutsceneCmdBCDPlayRandomData HIDDEN;
