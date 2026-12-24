@@ -1,10 +1,31 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_preset.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
+#ifdef NON_MATCHING
+// 1/1 words differ
+btl::event::CutsceneCmd_Env_preset::~CutsceneCmd_Env_preset()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Env_presetD1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Env_presetD0Ev);
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Env_preset4ReadEPPvPKNS0_18CutsceneDataHeaderE);
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Env_preset4LoadEv);
+void btl::event::CutsceneCmd_Env_preset::Read(void **a0, btl::event::CutsceneDataHeader const *a3)
+{
+    ReadBaseData(*a0);
+    m_Link = 0;
+    if ((u32)a3->version >= 0x10010100u)
+    {
+        btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_Link, 4, 1);
+    }
+}
+
+void btl::event::CutsceneCmd_Env_preset::Load()
+{
+}
+
 s64 btl::event::CutsceneCmd_Env_preset::IsReady() const
 {
     return 1;

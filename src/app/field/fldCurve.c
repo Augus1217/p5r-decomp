@@ -44,6 +44,7 @@ s64 fldCurveFree(fldCurve_t *a0)
     gfdMemFree(a0);
     return (s64)a0;
 }
+
 #else
 INCLUDE_ASM(fldCurveFree);
 #endif
@@ -112,8 +113,42 @@ fldCurve_t *fldCurveClone(fldCurve_t *pSrc)
     gfdDevMemCopy((s64)node, (s64)pSrc->node, size);
     return curve;
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/41 words differ
+fldCurve_t *fldCurveClone(fldCurve_t *pSrc)
+{
+    fldCurve_t *curve;
+    s32 nodeNum;
+    s64 size;
+
+    if (!pSrc) {
+        return NULL;
+    }
+    nodeNum = (u16)pSrc->node_num;
+    if (!nodeNum) {
+        return NULL;
+    }
+    curve = (fldCurve_t *)gfdMemAllocCore(32);
+    gfdDevMemSetZero(curve, 32);
+    curve->select_idx = -1;
+    curve->node_num = nodeNum;
+    size = 48 * (s64)nodeNum;
+    curve->node = (fldCurve_tag_10_t *)gfdMemAllocCore(size);
+    curve->type = pSrc->type;
+    curve->select_idx = pSrc->select_idx;
+    curve->flags = pSrc->flags;
+    curve->node_num = pSrc->node_num;
+    curve->init_idx = pSrc->init_idx;
+    curve->length = pSrc->length;
+    gfdDevMemCopy((s64)curve->node, (s64)pSrc->node, size);
+    return curve;
+}
 #else
 INCLUDE_ASM(fldCurveClone);
+#endif
+
 #endif
 
 #endif
@@ -177,8 +212,36 @@ f32 fldCurveGetPathLength(fldCurve_t *pCurve, f32 startRatio, f32 endRatio)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/38 words differ
+f32 fldCurveGetPathLength(fldCurve_t *pCurve, f32 startRatio, f32 endRatio)
+{
+    f32 result = 0.0f;
+    f32 start;
+    f32 end;
+
+    if (!pCurve) {
+        return 0.0f;
+    }
+    start = startRatio < 1.0f ? startRatio : 1.0f;
+    start = startRatio < 0.0f ? 0.0f : start;
+    end = endRatio < 1.0f ? endRatio : 1.0f;
+    end = endRatio < 0.0f ? 0.0f : end;
+    if (pCurve->flags >= 0) {
+        pCurve->length = fldCurveGetPathTotalLength(pCurve);
+        pCurve->flags |= 0x80000000;
+    }
+    if (pCurve->type == 1 || (u32)(pCurve->type - 2) < 5) {
+        result = fabsf(end - start) * pCurve->length;
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fldCurveGetPathLength);
+#endif
+
 #endif
 
 #endif

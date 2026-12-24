@@ -4,15 +4,45 @@
 INCLUDE_ASM(_ZN3btl16CameraController7AcquireEv);
 INCLUDE_ASM(_ZN3btl16CameraController6SwitchENS0_4TypeEc);
 INCLUDE_ASM(_ZN3btl16CameraController10RelocationEcccc);
-INCLUDE_ASM(_ZN3btl6camera7Usually12SetFlag40000Ev);
-INCLUDE_ASM(_ZN3btl6camera7Usually15SetFlag20010000Ev);
+s64 btl::camera::Usually::SetFlag40000()
+{
+    m_Flags |= 0x40000;
+    return reinterpret_cast<s64>(this);
+}
+
+s64 btl::camera::Usually::SetFlag20010000()
+{
+    m_Flags |= 0x20010000;
+    return reinterpret_cast<s64>(this);
+}
+
 INCLUDE_ASM(_ZN3btl16CameraController13ResetCutsceneEv);
 INCLUDE_ASM(_ZN3btl16CameraController8ContinueEv);
-INCLUDE_ASM(_ZN3btl6camera7Usually11ClearFlag80Ev);
+s64 btl::camera::Usually::ClearFlag80()
+{
+    m_Flags &= ~0x80;
+    return reinterpret_cast<s64>(this);
+}
+
 INCLUDE_ASM(_ZN3btl16CameraController20ClearPlayerInvisibleEv);
-INCLUDE_ASM(_ZN3btl6camera7Usually14ClearFlag40000Ev);
-INCLUDE_ASM(_ZN3btl6camera7Usually14SetFlag4000000Ev);
-INCLUDE_ASM(_ZN3btl6camera7Usually14SetFlag8000000Ev);
+s64 btl::camera::Usually::ClearFlag40000()
+{
+    m_Flags &= ~0x400000;
+    return reinterpret_cast<s64>(this);
+}
+
+s64 btl::camera::Usually::SetFlag4000000()
+{
+    m_Flags |= 0x4000000;
+    return reinterpret_cast<s64>(this);
+}
+
+s64 btl::camera::Usually::SetFlag8000000()
+{
+    m_Flags |= 0x8000000;
+    return reinterpret_cast<s64>(this);
+}
+
 INCLUDE_ASM(_ZN3btl6camera7Usually12SetStopFrameEi);
 s32 btlCameraIsEnabled(btlCameraState *a0)
 {

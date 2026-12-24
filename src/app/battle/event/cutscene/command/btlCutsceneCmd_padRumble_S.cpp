@@ -2,7 +2,12 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_padRumble_S.h"
 #include "app/pad/padRumble.h"
 
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_SC1Ev);
+btl::event::CutsceneCmd_padRumble_S::CutsceneCmd_padRumble_S()
+{
+    m_bRumbleEnable = 0;
+    m_type = 69;
+}
+
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_SD1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_SD0Ev);
 void btl::event::CutsceneCmd_padRumble_S::Run()
@@ -13,4 +18,7 @@ void btl::event::CutsceneCmd_padRumble_S::Run()
     }
 }
 
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_S5ResetEv);
+void btl::event::CutsceneCmd_padRumble_S::Reset()
+{
+    padRumbleStop(0);
+}

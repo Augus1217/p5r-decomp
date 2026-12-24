@@ -38,7 +38,11 @@ btl::event::CutsceneCmd_Unit_Anim *btl::event::CutsceneCmd_Unit_Anim::SetEndTime
 }
 
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_6Point3EED0Ev);
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_PointerList7NewItemEv);
+s64 btl::event::CutsceneCmd_PointerList::NewItem()
+{
+    return (s64)gfw::MemObject::operator new(32);
+}
+
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_6Point3EE10DeleteItemEPNS_8ListItemIS1_EE);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_ObjectListD0Ev);
 INCLUDE_ASM(_ZN3gfw11PointerListIPvE7NewItemEv);

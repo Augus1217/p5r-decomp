@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Fld_color.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
 btl::event::CutsceneCmd_Fld_color::CutsceneCmd_Fld_color()
 {
@@ -7,12 +8,62 @@ btl::event::CutsceneCmd_Fld_color::CutsceneCmd_Fld_color()
     m_type = 14;
 }
 
+#ifdef NON_MATCHING
+// 35/49 words differ
+__attribute__((gnu_inline)) inline btl::event::CutsceneCmd_Base::~CutsceneCmd_Base()
+{
+}
+
+btl::event::CutsceneCmd_Fld_color::~CutsceneCmd_Fld_color()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Fld_colorD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 1/1 words differ
+// emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Fld_colorD0Ev);
-INCLUDE_ASM(btlCutsceneCmdLoadColor);
+#endif
+
+void btlCutsceneCmdLoadColor(btl::event::CutsceneCmd_Fld_color *a0, void **a_pData, btlCutsceneVersion *a_pHeader)
+{
+    u8 value[4];
+
+    a0->ReadBaseData(*a_pData);
+    btl::event::CutsceneDataReader::Read8BitData(*a_pData, value, 1, 1);
+    a0->m_color.m_RGBA.r = value[0];
+    btl::event::CutsceneDataReader::Read8BitData(*a_pData, value, 1, 1);
+    a0->m_color.m_RGBA.g = value[0];
+    btl::event::CutsceneDataReader::Read8BitData(*a_pData, value, 1, 1);
+    a0->m_color.m_RGBA.b = value[0];
+    a0->m_color.m_RGBA.a = 255;
+    if ((u16)a_pHeader->version >= 0x905)
+    {
+        btl::event::CutsceneDataReader::Read8BitData(*a_pData, value, 1, 1);
+        a0->m_color.m_RGBA.a = value[0];
+    }
+}
+
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Fld_color3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Fld_color5ResetEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_colorStateC1Ev);
+#ifdef NON_MATCHING
+// 0/1 words differ
+btl::event::CutsceneCmd_Fld_colorState::~CutsceneCmd_Fld_colorState()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_colorStateD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 1/1 words differ
+// emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_colorStateD0Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_colorState3RunEPNS0_18CutsceneCmdPackageEf);

@@ -1,11 +1,15 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_plane.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_planeC1Ev);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_planeD1Ev);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_planeD0Ev);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane4ReadEPPvPKNS0_18CutsceneDataHeaderE);
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane4LoadEv);
+void btl::event::CutsceneCmd_Unit_plane::Load()
+{
+}
+
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane7IsReadyEv);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane8AfterRunEPNS0_18CutsceneCmdPackageE);

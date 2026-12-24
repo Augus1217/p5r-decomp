@@ -15,8 +15,21 @@ btl::event::CutsceneCmd_Unit_state::CutsceneCmd_Unit_state()
 btl::event::CutsceneCmd_Unit_state::~CutsceneCmd_Unit_state()
 {
 }
+
+#else
+#ifdef NON_MATCHING
+// 35/49 words differ
+__attribute__((gnu_inline)) inline btl::event::CutsceneCmd_Base::~CutsceneCmd_Base()
+{
+}
+
+btl::event::CutsceneCmd_Unit_state::~CutsceneCmd_Unit_state()
+{
+}
 #else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_stateD1Ev);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_stateD0Ev);

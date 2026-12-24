@@ -1,9 +1,36 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Gui_damagePanel.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
-INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Gui_damagePanelC1Ev);
+btl::event::CutsceneCmd_Gui_damagePanel::CutsceneCmd_Gui_damagePanel()
+{
+    m_HpRate[0] = 0;
+    m_HpRate[1] = 0;
+    m_HpRate[2] = 0;
+    m_HpRate[3] = 0;
+    m_DamageValue = 0.0f;
+    m_type = 104;
+    m_Mode = 0;
+}
+
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Gui_damagePanelD1Ev);
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Gui_damagePanelD0Ev);
-INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Gui_damagePanel4ReadEPPvPNS0_18CutsceneDataHeaderE);
+void btl::event::CutsceneCmd_Gui_damagePanel::Read(void **a0, btl::event::CutsceneDataHeader *a1)
+{
+    ReadBaseData(*a0);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_Mode, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, m_HpRate, 4, 1);
+    f32 *pHpRate = reinterpret_cast<f32 *>(m_HpRate);
+    if (*pHpRate > -0.0001f && *pHpRate < 0.0001f) {
+        *pHpRate = 0.0f;
+    }
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_DamageValue, 4, 1);
+    if (m_DamageValue > -0.0001f && m_DamageValue < 0.0001f) {
+        m_DamageValue = 0.0f;
+    }
+}
+
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Gui_damagePanel3RunEPNS0_18CutsceneCmdPackageEf);
-INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Gui_damagePanel5ResetEPNS0_18CutsceneCmdPackageE);
+void btl::event::CutsceneCmd_Gui_damagePanel::Reset(btl::event::CutsceneCmdPackage*)
+{
+}

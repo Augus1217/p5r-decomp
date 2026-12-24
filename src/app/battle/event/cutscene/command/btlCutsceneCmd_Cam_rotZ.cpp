@@ -1,10 +1,105 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_rotZ.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "app/battle/gfw/src/core/gfwCamera.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_rotZC1Ev);
+#ifdef NON_MATCHING
+// 1/1 words differ
+btl::event::CutsceneCmd_Cam_rotZ::~CutsceneCmd_Cam_rotZ()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_rotZD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 1/1 words differ
+// emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_rotZD0Ev);
-INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_rotZ4ReadERPvPKNS0_18CutsceneDataHeaderE);
+#endif
+
+void btl::event::CutsceneCmd_Cam_rotZ::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fRotZRad, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_interpolationType, 4, 1);
+}
+
+#ifdef NON_MATCHING
+// 57/157 words differ
+void btl::event::CutsceneCmd_Cam_rotZ::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
+{
+    gfw::SmartPointer<gfw::Camera> spCamera = a_pPackage->m_pPackage->m_spCamera;
+    if ((m_flg & 4) == 0)
+    {
+        m_fRotZBefore = spCamera->GetRoll() * 0.017453292f;
+    }
+    f32 t = 1.0f;
+    if (m_fLife != 0.0f)
+    {
+        t = a_fElapsedTime / m_fLife;
+    }
+    f32 r = t > 1.0f ? 1.0f : t;
+    if (t < 0.0f)
+    {
+        r = 0.0f;
+    }
+    r = r < 0.0f ? 0.0f : r;
+    switch (m_interpolationType)
+    {
+    case 0:
+        r = r * r;
+        break;
+    case 1:
+        r = 1.0f - (1.0f - r) * (1.0f - r);
+        break;
+    case 3:
+        r = (j_sinf_got(r * 3.14159265f + -1.5707964f) + 1.0f) * 0.5f;
+        break;
+    case 4:
+    {
+        f32 s = (j_sinf_got(r * 3.14159265f + -1.5707964f) + 1.0f) * 0.5f;
+        f32 u = (s < 1.0f ? s : 1.0f) * 3.14159265f + -1.5707964f;
+        if (s < 0.0f)
+        {
+            u = -1.5707964f;
+        }
+        r = (j_sinf_got(u) + 1.0f) * 0.5f;
+        break;
+    }
+    default:
+        break;
+    }
+    spCamera->SetRoll((m_fRotZBefore * (1.0f - r) + r * m_fRotZRad) * 57.29578f);
+}
+#else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_rotZ3RunEPNS0_18CutsceneCmdPackageEf);
+#endif
+
+#ifdef NON_MATCHING
+// 60/72 words differ
+void btl::event::CutsceneCmd_Cam_rotZ::Reset(btl::event::CutsceneCmdPackage *a0)
+{
+    if ((m_flg & 4) != 0)
+    {
+        gfw::SmartPointer<gfw::Camera> spCamera = a0->m_pPackage->m_spCamera;
+        spCamera->SetRoll(m_fRotZBefore * 57.29578f);
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_rotZ5ResetEPNS0_18CutsceneCmdPackageE);
+#endif
+
+#ifdef NON_MATCHING
+// 57/59 words differ
+void btl::event::CutsceneCmd_Cam_rotZ::AfterCall(btl::event::CutsceneCmdPackage *a0)
+{
+    gfw::SmartPointer<gfw::Camera> spCamera = a0->m_pPackage->m_spCamera;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_rotZ9AfterCallEPNS0_18CutsceneCmdPackageE);
+#endif

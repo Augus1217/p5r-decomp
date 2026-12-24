@@ -1,14 +1,63 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "target/core/src/utility/gfdMisc.h"
 
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Env_radialBlurC1Ev);
-INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Env_radialBlur4ReadERPvPKNS0_18CutsceneDataHeaderE);
+void btl::event::CutsceneCmd_Env_radialBlur::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    f32 fValue;
+    u32 rgba;
+    gfdRGBA color;
+    u8 mask;
+
+    ReadBaseData(a_pData);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
+    m_radialBlur.centerX = fValue;
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
+    m_radialBlur.centerY = fValue;
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
+    m_radialBlur.power = fValue;
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
+    m_radialBlur.falloff = fValue;
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &rgba, 4, 1);
+    m_radialBlur.blend = rgba;
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &rgba, 4, 1);
+    gfdUInt32ToRGBA(rgba, &color);
+    m_radialBlur.color = color;
+    CutsceneDataReader::Read8BitData(a_pData, &mask, 1, 1);
+    m_radialBlur.ssaoMask = mask;
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fFadeInTime, 4, 1);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fFadeOutTime, 4, 1);
+}
+
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Env_radialBlur3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Env_straightBlurC1Ev);
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Env_straightBlur4ReadERPvPKNS0_18CutsceneDataHeaderE);
 INCLUDE_ASM(_ZN3btl5event28CutsceneCmd_Env_straightBlur3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Env_noiseBlurC1Ev);
-INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Env_noiseBlur4ReadERPvPKNS0_18CutsceneDataHeaderE);
+void btl::event::CutsceneCmd_Env_noiseBlur::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    f32 fValue;
+    u32 rgba;
+    gfdRGBA color;
+    u8 mask;
+
+    ReadBaseData(a_pData);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
+    m_noiseBlur.scale = fValue;
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
+    m_noiseBlur.power = fValue;
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &rgba, 4, 1);
+    m_noiseBlur.blend = rgba;
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &rgba, 4, 1);
+    gfdUInt32ToRGBA(rgba, &color);
+    m_noiseBlur.color = color;
+    CutsceneDataReader::Read8BitData(a_pData, &mask, 1, 1);
+    m_noiseBlur.ssaoMask = mask;
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fFadeInTime, 4, 1);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fFadeOutTime, 4, 1);
+}
+
 #ifdef NON_MATCHING
 // 19/29 words differ
 void btl::event::CutsceneCmd_Env_noiseBlur::Run(btl::event::CutsceneCmdPackage *a0, f32 a3)
@@ -35,8 +84,38 @@ void btl::event::CutsceneCmd_Env_noiseBlur::Run(btl::event::CutsceneCmdPackage *
     m_noiseBlur.power = m_fBasePower * r;
     gfdPostEffectEntryNoiseBlur(&m_noiseBlur);
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/29 words differ
+void btl::event::CutsceneCmd_Env_noiseBlur::Run(btl::event::CutsceneCmdPackage *pPackage, f32 fElapsedTime)
+{
+    if ((m_flg & 4) == 0) {
+        m_fBasePower = m_noiseBlur.power;
+    }
+    f32 fadeIn = m_fFadeInTime;
+    f32 fadeOut = m_fFadeOutTime;
+    f32 t = fElapsedTime / fadeIn;
+    if (!(fadeIn >= fElapsedTime) || fadeIn <= 0.0f) {
+        t = 1.0f;
+    }
+    if (fadeOut > 0.0f) {
+        f32 start = m_fLife - fadeOut;
+        if (start <= fElapsedTime) {
+            t = 1.0f - (fElapsedTime - start) / fadeOut;
+        }
+    }
+    f32 r = t > 1.0f ? 1.0f : t;
+    if (t < 0.0f) {
+        r = 0.0f;
+    }
+    m_noiseBlur.power = m_fBasePower * r;
+    gfdPostEffectEntryNoiseBlur(&m_noiseBlur);
+}
 #else
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Env_noiseBlur3RunEPNS0_18CutsceneCmdPackageEf);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Env_distortBlurC1Ev);
@@ -70,8 +149,38 @@ void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *a
     m_monotone.alpha = m_fBaseAlpha * r;
     gfdPostEffectEntryMonotone(&m_monotone);
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/29 words differ
+void btl::event::CutsceneCmd_Env_monotone::Run(btl::event::CutsceneCmdPackage *pPackage, f32 fElapsedTime)
+{
+    if ((m_flg & 4) == 0) {
+        m_fBaseAlpha = m_monotone.alpha;
+    }
+    f32 fadeIn = m_fFadeInTime;
+    f32 fadeOut = m_fFadeOutTime;
+    f32 t = fElapsedTime / fadeIn;
+    if (fadeIn < fElapsedTime || fadeIn <= 0.0f) {
+        t = 1.0f;
+    }
+    if (fadeOut > 0.0f) {
+        f32 start = m_fLife - fadeOut;
+        if (start <= fElapsedTime) {
+            t = 1.0f - (fElapsedTime - start) / fadeOut;
+        }
+    }
+    f32 r = t > 1.0f ? 1.0f : t;
+    if (t < 0.0f) {
+        r = 0.0f;
+    }
+    m_monotone.alpha = m_fBaseAlpha * r;
+    gfdPostEffectEntryMonotone(&m_monotone);
+}
 #else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Env_monotone3RunEPNS0_18CutsceneCmdPackageEf);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Env_fillC1Ev);
@@ -88,8 +197,13 @@ void btl::event::CutsceneCmd_Env_monotone::AfterCall(btl::event::CutsceneCmdPack
 {
     Run(a0, m_fLife);
 }
+
 #else
-INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Env_monotone9AfterCallEPNS0_18CutsceneCmdPackageE);
+void btl::event::CutsceneCmd_Env_monotone::AfterCall(btl::event::CutsceneCmdPackage *pPackage)
+{
+    Run(pPackage, m_fLife);
+}
+
 #endif
 
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Env_fillD0Ev);

@@ -3,6 +3,7 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 #include "app/resource/resrcApp.h"
 #include "target/core/src/graphics/gfdMesh.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
 btl::event::CutsceneCmd_Fld_objVisible::CutsceneCmd_Fld_objVisible()
 {
@@ -14,7 +15,16 @@ btl::event::CutsceneCmd_Fld_objVisible::CutsceneCmd_Fld_objVisible()
 
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisibleD1Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisibleD0Ev);
-INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible4ReadEPPvPKNS0_18CutsceneDataHeaderE);
+void btl::event::CutsceneCmd_Fld_objVisible::Read(void **a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    ReadBaseData(*a_pData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &m_objectID, 4, 1);
+    btl::event::CutsceneDataReader::Read8BitData(*a_pData, &m_visible, 1, 1);
+    if ((u32)a_pHeader->version <= 0xD0005FFu) {
+        m_flg |= 8;
+    }
+}
+
 #ifdef NON_MATCHING
 // 18/42 words differ
 void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage *a0, f32 a1)
@@ -39,7 +49,28 @@ void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage 
 }
 
 #else
+#ifdef NON_MATCHING
+// 25/43 words differ
+void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
+{
+    if ((m_flg & 4) == 0) {
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a_pPackage->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+        if (pUnit) {
+            gfdMesh *pMesh = appResrcGetMesh(pUnit);
+            if (pMesh) {
+                m_visibleBefore = gfdMeshIsVisible(pMesh) & 1;
+            }
+            appResrcSetVisible(pUnit, m_visible);
+            if (pMesh) {
+                gfdMeshSetCulled(pMesh, (u8)m_visible == 0);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible3RunEPNS0_18CutsceneCmdPackageEf);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -62,5 +93,23 @@ void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackag
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/29 words differ
+void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackage *a_pPackage)
+{
+    if ((m_flg & 4) != 0) {
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a_pPackage->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+        if (pUnit) {
+            appResrcSetVisible(pUnit, m_visibleBefore);
+            gfdMesh *pMesh = appResrcGetMesh(pUnit);
+            if (pMesh) {
+                gfdMeshSetCulled(pMesh, m_visibleBefore ? 0 : 1);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible5ResetEPNS0_18CutsceneCmdPackageE);
+#endif
+
 #endif

@@ -2,6 +2,10 @@
 #include "app/facility/fclCombine.h"
 #include "app/data/datGlobal.h"
 #include "app/facility/combine/fclCombineMiscEx.h"
+#include "app/facility/combine/fclCmb_3.h"
+#include "app/facility/combine/fclCmbRootWipe.h"
+#include "app/facility/fclCombineCmb.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fclCombineCreateInputResult);
 INCLUDE_ASM(fclCombineCreateInputResultNetwork);
@@ -39,28 +43,69 @@ void *fclCombineSearchMain(gfdTask *proc, f32 deltaTime)
 
 INCLUDE_ASM(fclCombineSetSpecialMode);
 INCLUDE_ASM(fclCmbCheckTableFlag);
-INCLUDE_ASM(fclCmbMiscNop);
+s32 fclCmbMiscNop(void)
+{
+    return 0;
+}
+
+#ifdef NON_MATCHING
+// 1/6 words differ
+s64 fclCmbMiscSchedulerStub(void)
+{
+    datGlobalGetSdlScheduler();
+    return 0;
+}
+#else
 INCLUDE_ASM(fclCmbMiscSchedulerStub);
+#endif
+
 s64 fclCmbMiscGetBaseChance(void)
 {
     return datGlobalGetValue(271);
 }
 
 INCLUDE_ASM(fclCombineAddSpecialGauge);
-INCLUDE_ASM(fclCmbMiscGetCount);
+s64 fclCmbMiscGetCount(void)
+{
+    return datGlobalGetValue(383);
+}
+
 INCLUDE_ASM(fclCmbMiscSetGlobalCount);
 INCLUDE_ASM(fclCmbMiscRollSpreadSlots);
-INCLUDE_ASM(fclCmbMiscSchedulerHook);
+void fclCmbMiscSchedulerHook(void)
+{
+}
+
 INCLUDE_ASM(fclCombineCreateMenuSelect);
 INCLUDE_ASM(fclCombineCreateMenuResult);
 INCLUDE_ASM(fclCombineResultTalkUpdate);
 INCLUDE_ASM(fclCombineSelectTalkUpdate);
 INCLUDE_ASM(fclCombineSuggestInit);
-INCLUDE_ASM(j_fclCmbLowSpreadStart);
-INCLUDE_ASM(j_fclCmbHighSpreadStart);
-INCLUDE_ASM(j_fclCmbGallStart);
-INCLUDE_ASM(j_fclCmbElectStart);
-INCLUDE_ASM(j_fclCmbPublicStart);
+s64 j_fclCmbLowSpreadStart(s64 a1, s64 a2)
+{
+    return fclCmbLowSpreadStart(a1, a2);
+}
+
+s64 j_fclCmbHighSpreadStart(s64 a1, s64 a2)
+{
+    return fclCmbHighSpreadStart(a1, a2);
+}
+
+s64 j_fclCmbGallStart(s64 a1, s64 a2)
+{
+    return fclCmbGallStart(a1, a2);
+}
+
+s64 j_fclCmbElectStart(s64 a1, s64 a2)
+{
+    return fclCmbElectStart(a1, a2);
+}
+
+s64 j_fclCmbPublicStart(s64 a1, s64 a2)
+{
+    return fclCmbPublicStart(a1, a2);
+}
+
 INCLUDE_ASM(fclCombinePersonaViewStart);
 INCLUDE_ASM(fclCombineSkillAddStatusInit);
 INCLUDE_ASM(fclCmbRootFadeDraw);

@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_rotPos.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotPosC1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotPosD1Ev);

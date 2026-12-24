@@ -24,12 +24,20 @@ INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_show4LoadEv);
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_hideC1Ev);
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_hideD0Ev);
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_hide4LoadEv);
-INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Snd_playC1Ev);
+btl::event::CutsceneCmd_Snd_play::CutsceneCmd_Snd_play()
+{
+    m_PlayId = 0;
+    m_type = 92;
+}
+
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_8RGBAByteEED0Ev_0);
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Snd_playD0Ev);
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Snd_play4ReadERPvPKNS0_18CutsceneDataHeaderE);
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Snd_play3RunEPNS0_18CutsceneCmdPackageEf);
-INCLUDE_ASM(btlCutsceneCmdOnFinish);
+void btlCutsceneCmdOnFinish(void *)
+{
+}
+
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Snd_playSingleC1Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Snd_playSingleD0Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Snd_playSingle3RunEPNS0_18CutsceneCmdPackageEf);

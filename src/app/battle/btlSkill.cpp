@@ -36,7 +36,11 @@ INCLUDE_ASM(btlSkillResetActionPointer);
 INCLUDE_ASM(_ZN3btl5Skill8TimelineD1Ev);
 INCLUDE_ASM(_ZN3btl5Skill8TimelineD0Ev);
 INCLUDE_ASM(_ZN3btl5Skill8Timeline7CleanupEPNS_7PackageE);
-INCLUDE_ASM(_ZNK3btl5Skill8Timeline7IsReadyEv);
+char btl::Skill::Timeline::IsReady() const
+{
+    return reinterpret_cast<btl::Skill::Cut *>(m_pCut)->IsReady();
+}
+
 INCLUDE_ASM(_ZN3btl5Skill8Timeline8SetAlphaEf);
 INCLUDE_ASM(_ZN3btl5Skill8Timeline6FadeInEf);
 INCLUDE_ASM(_ZN3btl5Skill8Timeline7FadeOutEf);

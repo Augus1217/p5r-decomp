@@ -2,6 +2,7 @@
 #include "app/battle/event/cutscene/btlCutsceneExecute.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
 #include "app/battle/event/cutscene/btlCutsceneData.h"
+#include "app/battle/ai/btlAICommand.h"
 
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteC1Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute8DestructEv);
@@ -36,7 +37,17 @@ INCLUDE_ASM(_ZN3btl5event15CutsceneExecute5ResetEPNS_7PackageEc);
 INCLUDE_ASM(btlEventCmdDataSetup);
 INCLUDE_ASM(_ZN36btlToolCameraEditorComponentHelpListD1Ev);
 INCLUDE_ASM(_ZN36btlToolCameraEditorComponentHelpListD0Ev);
-INCLUDE_ASM(_ZN36btlToolCameraEditorComponentHelpList7NewItemElll);
+void *btlToolCameraEditorComponentHelpList::NewItem(s64 a0, s64 a1, s64 a2)
+{
+    btlPointerListItem *pItem = (btlPointerListItem *)gfw::MemObject::operator new(48);
+
+    pItem->pItem = (s64)(btlSmartPointerUnitVtbl + 16);
+    pItem->pPrev = 0;
+    pItem->pNext = 0;
+    pItem->pLink = 0;
+    return pItem;
+}
+
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5tools15CamEditHelpDataEEEE10DeleteItemEPNS_8ListItemIS5_EE);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEED1Ev);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEED0Ev);

@@ -1,6 +1,12 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_EPL.h"
 #include "app/battle/gfw/src/core/gfwEffect.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
+#include "lib/nn/gfx/detail.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 #ifdef NON_MATCHING
 // 18/24 words differ
@@ -24,6 +30,7 @@ btl::event::CutsceneCmd_EPL::CutsceneCmd_EPL()
     m_bEntryEffect = 0;
     m_bAssign = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPLC1Ev);
 #endif
@@ -32,9 +39,90 @@ INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPLC1Ev);
 
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPLD1Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPLD0Ev);
+#ifdef NON_MATCHING
+// 51/89 words differ
+void btl::event::CutsceneCmd_EPL::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    s8 length;
+    char *pName;
+    char *pFull;
+    s32 nameLen;
+    u32 nameSize;
+
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &length, 1, 1);
+    if (length < 1)
+    {
+        return;
+    }
+    pName = reinterpret_cast<char *>(gfdMemAllocCore(static_cast<u8>(length) + 1));
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, pName, length, 1);
+    pName[length] = 0;
+    if ((static_cast<u32>(a_pHeader->version) >> 24) >= 9)
+    {
+        s64 size = static_cast<s32>(j_strlen_got(m_sFilePath != nullptr ? m_sFilePath : "")) + length + 1;
+        pFull = reinterpret_cast<char *>(gfdMemAllocCore(size));
+        gfdDevMemSetZero(pFull, size);
+        j_strcat_got(j_strcpy_got(pFull, m_sFilePath != nullptr ? m_sFilePath : ""), pName);
+        btlEventStringStripTimestamp(&pFull);
+        gfdMemFree(pName);
+        pName = pFull;
+    }
+    if (m_sFileName != nullptr)
+    {
+        gfdMemFree(m_sFileName);
+        m_sFileName = nullptr;
+    }
+    if (pName != nullptr && (nameLen = static_cast<s32>(j_strlen_got(pName))) >= 1)
+    {
+        nameSize = nameLen;
+        m_sFileName = reinterpret_cast<char *>(gfdMemAllocCore(nameLen + 1));
+        j_strcpy_got(m_sFileName, pName);
+        m_sFileName[nameSize] = 0;
+    }
+    else
+    {
+        m_sFileName = nullptr;
+    }
+    gfdMemFree(pName);
+}
+#else
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL4ReadERPvPKNS0_18CutsceneDataHeaderE);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL4LoadEv);
+#ifdef NON_MATCHING
+// 57/80 words differ
+char btl::event::CutsceneCmd_EPL::IsReady() const
+{
+    btl::event::CutsceneCmd_EPL *pSelf = const_cast<btl::event::CutsceneCmd_EPL *>(this);
+
+    if ((m_flg & 1) == 0)
+    {
+        if (m_spEffectBase.GetPtr() == nullptr)
+        {
+            return 0;
+        }
+        if (!gfwEffectIsReady(m_spEffectBase.GetPtr()))
+        {
+            return 0;
+        }
+        if (m_spEffect.GetPtr() == nullptr)
+        {
+            pSelf->m_spEffect = gfw::SmartPointer<gfw::Effect>(gfwEffectClone(m_spEffectBase.GetPtr(), false));
+        }
+        if (!gfwEffectIsReady(m_spEffect.GetPtr()))
+        {
+            return 0;
+        }
+        pSelf->EntryEffect();
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(_ZNK3btl5event15CutsceneCmd_EPL7IsReadyEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL3RunEPNS0_18CutsceneCmdPackageEf);
 void btl::event::CutsceneCmd_EPL::AfterRun(btl::event::CutsceneCmdPackage *pPackage)
 {
@@ -58,6 +146,25 @@ void btl::event::CutsceneCmd_EPL::Reset(btl::event::CutsceneCmdPackage *a0)
     }
 }
 
+#ifdef NON_MATCHING
+// 56/73 words differ
+void btl::event::CutsceneCmd_EPL::RemoveEPL(btl::event::CutsceneCmdPackage *a_pPackage)
+{
+    if (!m_bRender)
+    {
+        return;
+    }
+    if (m_spEffect.GetPtr() == nullptr)
+    {
+        return;
+    }
+    btl::Package *pPackage = a_pPackage->m_pPackage;
+    pPackage->RemoveEffect(m_spEffect);
+    m_bRender = false;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL9RemoveEPLEPNS0_18CutsceneCmdPackageE);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL6AddEPLEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL11EntryEffectEv);

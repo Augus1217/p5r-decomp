@@ -1,16 +1,26 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Culled.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_CulledC1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_CulledD1Ev);
 INCLUDE_ASM(_ZN15btlItemNodeListD1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_CulledD0Ev);
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_Culled4ReadERPvPKNS0_18CutsceneDataHeaderE);
+void btl::event::CutsceneCmd_Unit_Culled::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &m_bCulled, 1, 1);
+}
+
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_Culled11RunWithListEPKN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEEc);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_Culled3RunEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_Culled5ResetEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN15btlItemNodeListD0Ev);
-INCLUDE_ASM(_ZN15btlItemNodeList7NewItemElll);
+s64 btlItemNodeList::NewItem(long a0, long a3, long a4)
+{
+    return (s64)gfw::MemObject::operator new(24);
+}
+
 void btlItemNodeList::DeleteItem(void* a0)
 {
     if (a0 != nullptr)
