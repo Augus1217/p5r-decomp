@@ -41,7 +41,7 @@ INCLUDE_ASM(_ZN15fclRootSentinel7GetInfoEv);
 s64 fclCombinePersonaStatusSetFlagHi(gfdTask *a1)
 {
     shdPersonaStatusOpen(a1, 1, 0);
-    bool bTable = fclCmbCheckTableFlag() & 1;
+    bool bTable = fclCmbCheckTableFlag();
     if (bTable)
     {
         return shdPersonaStatusFlagHiOn(a1, 2);

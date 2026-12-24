@@ -183,7 +183,7 @@ INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_BCDPlay4ReadERPvPKNS0_18CutsceneDataHeade
 
 #ifdef NON_MATCHING
 // 8/54 words differ
-char btl::event::CutsceneCmd_BCDPlay::IsReady() const
+bool btl::event::CutsceneCmd_BCDPlay::IsReady() const
 {
     btl::event::CutsceneCmd_BCDPlay *self = const_cast<btl::event::CutsceneCmd_BCDPlay *>(this);
     if (m_pExecute)
@@ -212,7 +212,7 @@ char btl::event::CutsceneCmd_BCDPlay::IsReady() const
 #else
 #ifdef NON_MATCHING
 // 8/54 words differ
-char btl::event::CutsceneCmd_BCDPlay::IsReady() const
+bool btl::event::CutsceneCmd_BCDPlay::IsReady() const
 {
     btl::event::CutsceneCmd_BCDPlay *self = const_cast<btl::event::CutsceneCmd_BCDPlay *>(this);
     if (m_pExecute != nullptr)
@@ -249,7 +249,7 @@ char btl::event::CutsceneCmd_BCDPlay::IsReady() const
 #else
 #ifdef NON_MATCHING
 // 8/54 words differ
-char btl::event::CutsceneCmd_BCDPlay::IsReady() const
+bool btl::event::CutsceneCmd_BCDPlay::IsReady() const
 {
     btl::event::CutsceneCmd_BCDPlay *self = const_cast<btl::event::CutsceneCmd_BCDPlay *>(this);
     if (m_pExecute)

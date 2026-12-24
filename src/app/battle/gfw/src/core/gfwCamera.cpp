@@ -8,7 +8,7 @@ INCLUDE_ASM(_ZN3gfw6CameraC1Ev);
 // 4/19 words differ
 gfw::Camera::~Camera()
 {
-    gfdCameraSetNode((s64)m_pCamera, 0);
+    gfdCameraSetNode(m_pCamera, nullptr);
     gfdCameraRelease(m_pCamera);
     ((gfw::Node *)this)->Finalize();
 }

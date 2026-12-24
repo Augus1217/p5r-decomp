@@ -770,7 +770,7 @@ s64 fclScript_CHECK_HAVE_INCENSE(void)
         do
         {
             s32 id = datItemMakeID(3, i);
-            if ((datItemGetKindData(id) & 0x400) != 0 && (datGetItemTableValue(id) & 0xFF) != 0)
+            if ((datItemGetKindData(id) & 0x400) != 0 && datGetItemTableValue(id) != 0)
             {
                 found = 1;
                 break;

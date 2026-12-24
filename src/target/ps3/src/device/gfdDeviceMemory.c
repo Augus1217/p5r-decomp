@@ -8,7 +8,7 @@ void gfdDevMemSet(void *p, s32 c, u32 size)
 
 #ifdef NON_MATCHING
 // 1/3 words differ
-void gfdDevMemSetZero(void *p, u32 size)
+void gfdDevMemSetZero(void *p, s64 size)
 {
     j_memset_got(p, 0, size);
 }

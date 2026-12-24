@@ -61,22 +61,22 @@ apply:
     datAddMoney(a1->nMoneyBonus + a1->nMoney);
     if (a1->itemNum[2] != 0 && a1->minorArcanaNum[2] != 0)
     {
-        u32 count = (u16)a1->minorArcanaNum[2] + (u8)datGetItemTableValue((u16)a1->itemNum[2]);
+        u32 count = (u16)a1->minorArcanaNum[2] + datGetItemTableValue((u16)a1->itemNum[2]);
         datSetItemTableValue((u16)a1->itemNum[2], count >= 99 ? 99 : count, 1);
     }
     if (a1->itemNum[3] != 0 && a1->minorArcanaNum[3] != 0)
     {
-        u32 count = (u16)a1->minorArcanaNum[3] + (u8)datGetItemTableValue((u16)a1->itemNum[3]);
+        u32 count = (u16)a1->minorArcanaNum[3] + datGetItemTableValue((u16)a1->itemNum[3]);
         datSetItemTableValue((u16)a1->itemNum[3], count >= 99 ? 99 : count, 1);
     }
     if (a1->minorArcanaNum[0] != 0 && a1->minorArcanaNum[4] != 0)
     {
-        u32 count = (u16)a1->minorArcanaNum[4] + (u8)datGetItemTableValue((u16)a1->minorArcanaNum[0]);
+        u32 count = (u16)a1->minorArcanaNum[4] + datGetItemTableValue((u16)a1->minorArcanaNum[0]);
         datSetItemTableValue((u16)a1->minorArcanaNum[0], count >= 99 ? 99 : count, 1);
     }
     if (a1->minorArcanaNum[1] != 0 && a1->minorArcanaVal != 0)
     {
-        u32 count = (u16)a1->minorArcanaVal + (u8)datGetItemTableValue((u16)a1->minorArcanaNum[1]);
+        u32 count = (u16)a1->minorArcanaVal + datGetItemTableValue((u16)a1->minorArcanaNum[1]);
         return datSetItemTableValue((u16)a1->minorArcanaNum[1], count >= 99 ? 99 : count, 1);
     }
     return (u16)a1->minorArcanaNum[1];

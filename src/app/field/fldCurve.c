@@ -9,7 +9,7 @@
 #include "target/core/src/graphics/gfdNode.h"
 
 INCLUDE_ASM(fldCurveSplineSolve);
-char IsSplineType(s32 a_type)
+bool IsSplineType(s32 a_type)
 {
     return (u32)(a_type - 2) < 5;
 }

@@ -10,7 +10,7 @@ void btl::event::CutsceneCmd_Unit_plane::Load()
 {
 }
 
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane7IsReadyEv);
+INCLUDE_ASM(_ZNK3btl5event22CutsceneCmd_Unit_plane7IsReadyEv);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane8AfterRunEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane5ResetEPNS0_18CutsceneCmdPackageE);

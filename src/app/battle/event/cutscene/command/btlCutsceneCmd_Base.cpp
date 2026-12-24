@@ -42,7 +42,7 @@ void btl::event::CutsceneCmd_Base::OnLoad()
 {
 }
 
-bool btl::event::CutsceneCmd_Base::IsReady()
+bool btl::event::CutsceneCmd_Base::IsReady() const
 {
     return true;
 }

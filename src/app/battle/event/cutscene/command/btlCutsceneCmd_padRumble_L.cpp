@@ -85,7 +85,7 @@ void btl::event::CutsceneCmd_Fld_objLoad::Read(void** a_pData, btl::event::Cutsc
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad4LoadEv);
 #ifdef NON_MATCHING
 // 2/40 words differ
-bool btl::event::CutsceneCmd_Fld_objLoad::IsReady()
+bool btl::event::CutsceneCmd_Fld_objLoad::IsReady() const
 {
     appResrcUnit *pRes = m_pPackage->m_pResrcUnit;
     if ((pRes->stat & 1) == 0)
@@ -103,7 +103,7 @@ bool btl::event::CutsceneCmd_Fld_objLoad::IsReady()
     return true;
 }
 #else
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad7IsReadyEv);
+INCLUDE_ASM(_ZNK3btl5event23CutsceneCmd_Fld_objLoad7IsReadyEv);
 #endif
 
 void btl::event::CutsceneCmd_Fld_objLoad::Reset(btl::event::CutsceneCmdPackage *a0)

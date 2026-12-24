@@ -121,7 +121,7 @@ INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL4ReadERPvPKNS0_18CutsceneDataHeaderE);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL4LoadEv);
 #ifdef NON_MATCHING
 // 57/80 words differ
-char btl::event::CutsceneCmd_EPL::IsReady() const
+bool btl::event::CutsceneCmd_EPL::IsReady() const
 {
     btl::event::CutsceneCmd_EPL *pSelf = const_cast<btl::event::CutsceneCmd_EPL *>(this);
 

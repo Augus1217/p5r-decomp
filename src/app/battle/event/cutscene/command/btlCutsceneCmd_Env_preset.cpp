@@ -42,9 +42,9 @@ void btl::event::CutsceneCmd_Env_preset::Load()
 {
 }
 
-s64 btl::event::CutsceneCmd_Env_preset::IsReady() const
+bool btl::event::CutsceneCmd_Env_preset::IsReady() const
 {
-    return 1;
+    return true;
 }
 
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Env_preset3RunEPNS0_18CutsceneCmdPackageEf);

@@ -193,8 +193,9 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event19CutsceneCmd_BCDPlayEEaSERKS4_);
 
 #ifdef NON_MATCHING
 // 25/28 words differ
-bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
+bool btl::event::CutsceneCmd_BCDPlay_random::IsReady() const
 {
+    btl::event::CutsceneCmd_BCDPlay_random *self = const_cast<btl::event::CutsceneCmd_BCDPlay_random *>(this);
     btl::event::CutsceneCmd_BCDPlay *pTarget = m_spRun.m_p;
     if (!pTarget)
     {
@@ -204,7 +205,7 @@ bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
     if (!m_bLoadCall)
     {
         m_spRun.m_p->OnLoad();
-        m_bLoadCall = 1;
+        self->m_bLoadCall = 1;
         return false;
     }
     return m_spRun.m_p->IsReady();
@@ -213,8 +214,9 @@ bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
 #else
 #ifdef NON_MATCHING
 // 25/28 words differ
-bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
+bool btl::event::CutsceneCmd_BCDPlay_random::IsReady() const
 {
+    btl::event::CutsceneCmd_BCDPlay_random *self = const_cast<btl::event::CutsceneCmd_BCDPlay_random *>(this);
     bool bReady = true;
     if (m_spRun.m_p != nullptr)
     {
@@ -226,7 +228,7 @@ bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
         else
         {
             m_spRun.m_p->OnLoad();
-            m_bLoadCall = 1;
+            self->m_bLoadCall = 1;
             bReady = false;
         }
     }
@@ -236,8 +238,9 @@ bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
 #else
 #ifdef NON_MATCHING
 // 25/28 words differ
-bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
+bool btl::event::CutsceneCmd_BCDPlay_random::IsReady() const
 {
+    btl::event::CutsceneCmd_BCDPlay_random *self = const_cast<btl::event::CutsceneCmd_BCDPlay_random *>(this);
     btl::event::CutsceneCmd_Base *pRun = m_spRun.m_p;
     if (pRun == nullptr)
     {
@@ -247,7 +250,7 @@ bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
     if (!m_bLoadCall)
     {
         m_spRun.m_p->OnLoad();
-        m_bLoadCall = true;
+        self->m_bLoadCall = true;
         return false;
     }
     btl::event::CutsceneCmd_Base *pBase = m_spRun.m_p;
@@ -257,8 +260,9 @@ bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
 #else
 #ifdef NON_MATCHING
 // 11/29 words differ
-bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
+bool btl::event::CutsceneCmd_BCDPlay_random::IsReady() const
 {
+    btl::event::CutsceneCmd_BCDPlay_random *self = const_cast<btl::event::CutsceneCmd_BCDPlay_random *>(this);
     if (m_spRun.m_p == nullptr)
     {
         return true;
@@ -269,11 +273,11 @@ bool btl::event::CutsceneCmd_BCDPlay_random::IsReady()
         return m_spRun.m_p->IsReady();
     }
     m_spRun.m_p->OnLoad();
-    m_bLoadCall = true;
+    self->m_bLoadCall = true;
     return false;
 }
 #else
-INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_random7IsReadyEv);
+INCLUDE_ASM(_ZNK3btl5event26CutsceneCmd_BCDPlay_random7IsReadyEv);
 #endif
 
 #endif

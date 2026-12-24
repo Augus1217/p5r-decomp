@@ -20,7 +20,7 @@ s64 fclWeaponCheckItemAvailable(void)
     }
     s32 i = 0;
     do {
-        if ((u8)datGetItemTableValue((u32)datItemMakeID(5, i))) {
+        if (datGetItemTableValue((u32)datItemMakeID(5, i))) {
             return 1;
         }
         i++;

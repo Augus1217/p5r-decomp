@@ -157,7 +157,7 @@ INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helper4LoadEv);
 
 #ifdef NON_MATCHING
 // 8/8 words differ
-char btl::event::CutsceneCmd_EPL_Object_helper::IsReady() const
+bool btl::event::CutsceneCmd_EPL_Object_helper::IsReady() const
 {
     if (m_spEffect.m_p == nullptr)
     {
@@ -169,7 +169,7 @@ char btl::event::CutsceneCmd_EPL_Object_helper::IsReady() const
 #else
 #ifdef NON_MATCHING
 // 8/8 words differ
-char btl::event::CutsceneCmd_EPL_Object_helper::IsReady() const
+bool btl::event::CutsceneCmd_EPL_Object_helper::IsReady() const
 {
     if (m_spEffect.m_p == nullptr)
     {
@@ -181,7 +181,7 @@ char btl::event::CutsceneCmd_EPL_Object_helper::IsReady() const
 #else
 #ifdef NON_MATCHING
 // 8/8 words differ
-char btl::event::CutsceneCmd_EPL_Object_helper::IsReady() const
+bool btl::event::CutsceneCmd_EPL_Object_helper::IsReady() const
 {
     if (m_spEffect.m_p == nullptr)
     {
