@@ -94,8 +94,22 @@ s64 fclCmbMisc_GetSourceNum(gfdTask *a0, u64 a1, u64 a2)
     pWork->messageSetIds[1] = 0;
     return mesMiscStartSlotMessage(id, (u32)a2, a2);
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/7 words differ
+s64 fclCmbMisc_GetSourceNum(gfdTask *a0, u64 a1, u64 a2)
+{
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a0->workData;
+    s32 index = a1;
+    u32 id = pWork->messageSetIds[index];
+    pWork->messageSetIds[1] = 0;
+    return mesMiscStartSlotMessage(id, (u32)a2, a2);
+}
 #else
 INCLUDE_ASM(fclCmbMisc_GetSourceNum);
+#endif
+
 #endif
 
 #endif
@@ -118,6 +132,18 @@ s64 fclCmbTaskStartMes(gfdTask *a1, s32 a2, u32 a3)
 {
     fclCombineHomeWork *pWork = (fclCombineHomeWork *)a1->workData;
     u32 id = pWork->messageSetIds[a2];
+    pWork->messageSetIds[1] = 6;
+    mesMiscStartMessageByType(id, a3, 6);
+    return mesMiscProcGreeting(id);
+}
+
+#else
+#ifdef NON_MATCHING
+// 1/16 words differ
+s64 fclCmbTaskStartMes(gfdTask *a1, s32 a2, u32 a3)
+{
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a1->workData;
+    s32 id = pWork->messageSetIds[a2];
     pWork->messageSetIds[1] = 6;
     mesMiscStartMessageByType(id, a3, 6);
     return mesMiscProcGreeting(id);
@@ -128,6 +154,20 @@ INCLUDE_ASM(fclCmbTaskStartMes);
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/16 words differ
+void fclCmbMessageSetSelect(gfdTask *a0, s32 a1, u32 a2, char a3)
+{
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a0->workData;
+    u32 id = pWork->messageSetIds[a1];
+    mesMiscRequestSelect(id, a2);
+    mesMiscSetSlotValue(id, a3);
+    mesSetSelCancell();
+}
+
+#else
 #ifdef NON_MATCHING
 // 2/16 words differ
 void fclCmbMessageSetSelect(gfdTask *a0, s32 a1, u32 a2, char a3)
@@ -156,6 +196,8 @@ INCLUDE_ASM(fclCmbMessageSetSelect);
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 4/22 words differ
 s64 fclCmbTaskSetMes(gfdTask *a1, s32 a2, u32 a3, u32 a4, u32 a5)
@@ -178,8 +220,22 @@ s64 fclCmbTaskSetMes(gfdTask *a1, s32 a2, u32 a3, u32 a4, u32 a5)
     mesMiscSetSlotValue(id, a4);
     return mesSetSelDefKeySetID(id, 14, a5);
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/22 words differ
+s64 fclCmbTaskSetMes(gfdTask *a1, s32 a2, u32 a3, u32 a4, u32 a5)
+{
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a1->workData;
+    s32 id = pWork->messageSetIds[a2];
+    mesMiscRequestSelect(id, a3);
+    mesMiscSetSlotValue(id, a4);
+    return mesSetSelDefKeySetID(id, 14, a5);
+}
 #else
 INCLUDE_ASM(fclCmbTaskSetMes);
+#endif
+
 #endif
 
 #endif
@@ -201,8 +257,30 @@ s32 fclCombineCmbAccidentUpdate(gfdTask *pTask, s32 index)
     mesEndMessageExSetId(id, 1);
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/31 words differ
+s32 fclCombineCmbAccidentUpdate(gfdTask *pTask, s32 index)
+{
+    fclCombineHomeWork *pWork = (fclCombineHomeWork *)pTask->workData;
+    u32 id = pWork->messageSetIds[index];
+    if (mesChkMessageSetId(id))
+    {
+        mesUpdateMessageExSetId(id, 1);
+        pWork = (fclCombineHomeWork *)pTask->workData;
+        s32 result = 0;
+        pWork->isAccident = 1;
+        pWork->accidentTimeScale = 0.6f;
+        return result;
+    }
+    mesEndMessageExSetId(id, 1);
+    return 1;
+}
 #else
 INCLUDE_ASM(fclCombineCmbAccidentUpdate);
+#endif
+
 #endif
 
 bool fclCombineIsMsgSet(gfdTask *a1, s32 a2)

@@ -14,8 +14,21 @@ gfdTask *itfBustupFlagClear(void)
     memset(&pWork->listCount, 0, 15);
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/12 words differ
+gfdTask *itfBustupFlagClear(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fguBustupTask");
+    gfdTask_tag_48_t *pWork = pTask->workData;
+    memset(&pWork->listCount, 0, 15);
+    return pTask;
+}
 #else
 INCLUDE_ASM(itfBustupFlagClear);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfBustupSparkleUpdate);
@@ -28,7 +41,23 @@ INCLUDE_ASM(itfBustupDrawSlot);
 INCLUDE_ASM(itfMsgDrawFrameMask);
 INCLUDE_ASM(itfMsgBustupDrawSprite);
 INCLUDE_ASM(itfMsgDrawPolyOutline);
+#ifdef NON_MATCHING
+// 9/12 words differ
+gfdTask *itfMsgBustupResetWork(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fguBustupTask");
+    itfBustupLipWork *pWork = (itfBustupLipWork *)pTask->workData;
+    pWork->lipLimitFirst = 0;
+    pWork->lipLo = 0;
+    pWork->lipHi = 0;
+    pWork->lastLipFrame = 0;
+    pWork->lipCallCounter = 0;
+    return pTask;
+}
+#else
 INCLUDE_ASM(itfMsgBustupResetWork);
+#endif
+
 INCLUDE_ASM(itfBustupTaskCreate);
 INCLUDE_ASM(itfMsgBustupTaskUpdate);
 INCLUDE_ASM(itfBustupTaskDestroy);
@@ -43,8 +72,21 @@ void itfBustupSetDrawFlag(s64 a1)
     itfBustupWork *pWork = (itfBustupWork *)pTask->workData;
     pWork->crowdUnit.unk1[0] = flag;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/13 words differ
+void itfBustupSetDrawFlag(s64 a1)
+{
+    u8 flag = a1 & 1;
+    gfdTask *pTask = gfdTaskFindByName("fguBustupTask");
+    itfBustupWork *pWork = (itfBustupWork *)pTask->workData;
+    pWork->crowdUnit.unk1[0] = flag;
+}
 #else
 INCLUDE_ASM(itfBustupSetDrawFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(j_gfdTaskKill_1);
@@ -65,8 +107,23 @@ gfdTask *itfBustupSetCaptureParams(s64 a1, s64 a2, s64 a3)
     pWork->pStatusSubState = (shdPersonaStatusSubState *)a3;
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/18 words differ
+gfdTask *itfBustupSetCaptureParams(s64 a1, s64 a2, s64 a3)
+{
+    gfdTask *pTask = gfdTaskFindByName("fguBustupTask");
+    gfdTask_tag_48_t *pWork = pTask->workData;
+    pWork->frameDims = a1;
+    pWork->pSprWork = a2;
+    pWork->pStatusSubState = (shdPersonaStatusSubState *)a3;
+    return pTask;
+}
 #else
 INCLUDE_ASM(itfBustupSetCaptureParams);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfBustupTaskCheckLoaded);
@@ -84,15 +141,51 @@ gfdTask *itfBustupSetVisible(char a1)
     pWork->crowdUnit.isActive = flag;
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/13 words differ
+gfdTask *itfBustupSetVisible(char a1)
+{
+    s8 flag = a1 & 1;
+    gfdTask *pTask = gfdTaskFindByName("fguBustupTask");
+    itfBustupWork *pWork = (itfBustupWork *)pTask->workData;
+    pWork->crowdUnit.isActive = flag;
+    return pTask;
+}
 #else
 INCLUDE_ASM(itfBustupSetVisible);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfBustupRemove);
 INCLUDE_ASM(itfBustupChangeExpression);
 INCLUDE_ASM(itfBustupResetFadeParam);
 INCLUDE_ASM(itfBustupSetMoveParam);
+#ifdef NON_MATCHING
+// 2/25 words differ
+gfdTask *itfBustupSlotFlagClear(s32 a1)
+{
+    gfdTask *pTask = gfdTaskFindByName("fguBustupTask");
+    itfBustupSlotFlags *pFlags = &pTask->workData->slotFlags;
+    if (a1 == -1)
+    {
+        pFlags->isActive = 0;
+        pFlags->isShown = 0;
+        pFlags->isDone = 0;
+    }
+    else
+    {
+        s64 offset = (s64)a1 * 28;
+        (&pFlags->isActive)[offset] = 0;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(itfBustupSlotFlagClear);
+#endif
+
 INCLUDE_ASM(itfBustupInterpolateRect);
 INCLUDE_ASM(itfBustupBuildOutlineQuad);
 INCLUDE_ASM(itfBustupDrawAll);
@@ -110,6 +203,19 @@ void itfBustupSetEnable(s64 a1)
     itfBustupWork *pWork = (itfBustupWork *)pTask->workData;
     pWork->crowdUnit.visible = flag;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/13 words differ
+void itfBustupSetEnable(s64 a1)
+{
+    u8 flag = a1 & 1;
+    gfdTask *pTask = gfdTaskFindByName("fguBustupTask");
+    itfBustupWork *pWork = (itfBustupWork *)pTask->workData;
+    pWork->crowdUnit.visible = flag;
+}
 #else
 INCLUDE_ASM(itfBustupSetEnable);
+#endif
+
 #endif

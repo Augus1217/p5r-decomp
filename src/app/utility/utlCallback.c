@@ -27,8 +27,21 @@ void utlMenuCallbackClear(fldMenuCallbackSet *a0)
     a0->pDispatch = 0;
     a0->pCallback = NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/4 words differ
+void utlMenuCallbackClear(fldMenuCallbackSet *a0)
+{
+    a0->context = 0;
+    a0->pDispatch = 0;
+    a0->state = 0;
+    a0->pCallback = NULL;
+}
 #else
 INCLUDE_ASM(utlMenuCallbackClear);
+#endif
+
 #endif
 
 #endif
@@ -77,8 +90,31 @@ void utlCallbackSetCopy(utlCallbackSlot *a0, fldMenuCallbackSet *a1)
         a0->userData = 0;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/11 words differ
+void utlCallbackSetCopy(utlCallbackSlot *a0, fldMenuCallbackSet *a1)
+{
+    a0->pOwner = a1->pDispatch;
+    a0->isUsed = a1->state;
+    if (a1->state == 1)
+    {
+        s64 userData = a1->context;
+        void *handle = a1->pCallback;
+        a0->userData = userData;
+        a0->handle = handle;
+    }
+    else
+    {
+        a0->handle = NULL;
+        a0->userData = 0;
+    }
+}
 #else
 INCLUDE_ASM(utlCallbackSetCopy);
+#endif
+
 #endif
 
 #endif
@@ -111,8 +147,18 @@ s64 utlCallbackSetInvoke(fldMenuCallbackSet *a0, void *a1, s64 a2)
 {
     return ((s64 (*)(void *, fldMenuCallbackSet *, s64))a0->pDispatch)(a1, a0, a2);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/5 words differ
+s64 utlCallbackSetInvoke(fldMenuCallbackSet *a0, void *a1, s64 a2)
+{
+    return ((s64 (*)(void *, fldMenuCallbackSet *, s64))a0->pDispatch)(a1, a0, a2);
+}
 #else
 INCLUDE_ASM(utlCallbackSetInvoke);
+#endif
+
 #endif
 
 bool utlCallbackSetIsValid(utlCallbackSlotState *a0)
@@ -144,8 +190,34 @@ bool utlCallbackSetIsEqual(fldMenuCallbackSet *a0, utlCallbackCompareRecord *a1)
     }
     return (((s64)a0->pCallback ^ a1->key) | (a0->context ^ a1->unk8)) == 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/18 words differ
+bool utlCallbackSetIsEqual(fldMenuCallbackSet *a0, utlCallbackCompareRecord *a1)
+{
+    u8 state = a0->state;
+    if (state == 0)
+    {
+        return false;
+    }
+    u8 active = a1->isActive;
+    if (active == 0)
+    {
+        return false;
+    }
+    if (state != active)
+    {
+        return false;
+    }
+    s64 lo = (s64)a0->pCallback ^ a1->key;
+    s64 hi = a0->context ^ a1->unk8;
+    return (lo | hi) == 0;
+}
 #else
 INCLUDE_ASM(utlCallbackSetIsEqual);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -162,6 +234,32 @@ bool utlCallbackSetIsNotEqual(utlCallbackSlotCompare *a0, fldMenuCallbackSet *a1
     }
     return ((a0->key ^ (s64)a1->pCallback) | (a0->unk8 ^ a1->context)) != 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/18 words differ
+bool utlCallbackSetIsNotEqual(utlCallbackSlotCompare *a0, fldMenuCallbackSet *a1)
+{
+    u8 active = a0->isActive;
+    if (active == 0)
+    {
+        return true;
+    }
+    u8 state = a1->state;
+    if (state == 0)
+    {
+        return true;
+    }
+    if (active != state)
+    {
+        return true;
+    }
+    s64 lo = a0->key ^ (s64)a1->pCallback;
+    s64 hi = a0->unk8 ^ a1->context;
+    return (lo | hi) != 0;
+}
 #else
 INCLUDE_ASM(utlCallbackSetIsNotEqual);
+#endif
+
 #endif

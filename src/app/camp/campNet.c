@@ -33,8 +33,19 @@ s32 campNetMatchPoll(void)
     gfdTaskFindByName("GAME_NET_MATCH");
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/8 words differ
+s32 campNetMatchPoll(void)
+{
+    gfdTaskFindByName("GAME_NET_MATCH");
+    return 1;
+}
 #else
 INCLUDE_ASM(campNetMatchPoll);
+#endif
+
 #endif
 
 #endif
@@ -43,7 +54,31 @@ INCLUDE_ASM(cmpMainSyncToTop);
 INCLUDE_ASM(campNetMatchIsReady);
 INCLUDE_ASM(gameSequenceUpdate);
 INCLUDE_ASM(campFadeTaskFree);
+#ifdef NON_MATCHING
+// 14/27 words differ
+s64 titleSequenceStart(void)
+{
+    evtEnableFileCache();
+    fldScriptSyncTitleFlag();
+    void *pWork = gfdMemCalloc(1, 32);
+    if (pWork)
+    {
+        return (s64)gfdTaskStartCore(NULL, "GAME_SEQUENCE", 16, 0, 0, 0, gameSequenceUpdate, NULL, campFadeTaskFree, pWork, NULL);
+    }
+    return (s64)pWork;
+}
+#else
 INCLUDE_ASM(titleSequenceStart);
+#endif
+
+#ifdef NON_MATCHING
+// 2/9 words differ
+s64 titleSequenceCheck(void)
+{
+    return gfdTaskFindByName("GAME_SEQUENCE") != NULL;
+}
+
+#else
 #ifdef NON_MATCHING
 // 2/9 words differ
 s64 titleSequenceCheck(void)
@@ -60,6 +95,8 @@ s64 titleSequenceCheck(void)
 }
 #else
 INCLUDE_ASM(titleSequenceCheck);
+#endif
+
 #endif
 
 #endif

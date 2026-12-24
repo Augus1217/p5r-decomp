@@ -4,6 +4,10 @@
 #include "app/data/datUnit.h"
 #include "app/data/datPersona.h"
 #include "app/data/datPersonaPlayer.h"
+#include "app/data/datGlobal.h"
+#include "app/data/datUnit.h"
+#include "app/data/datPersona.h"
+#include "app/data/datPersonaPlayer.h"
 
 #ifdef NON_MATCHING
 // 2/5 words differ
@@ -14,7 +18,12 @@ u16 datPCGet_PlayerHP(u16 a1)
 }
 
 #else
-INCLUDE_ASM(datPCGet_PlayerHP);
+u16 datPCGet_PlayerHP(u16 pcID)
+{
+    datUnit *pUnit = datGetPlayerUnit(pcID);
+    return datGetHP(pUnit);
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -26,7 +35,12 @@ u16 datPCGet_PlayerSP(u16 a1)
 }
 
 #else
-INCLUDE_ASM(datPCGet_PlayerSP);
+u16 datPCGet_PlayerSP(u16 pcID)
+{
+    datUnit *pUnit = datGetPlayerUnit(pcID);
+    return datGetSP(pUnit);
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -38,7 +52,12 @@ u16 datPCGet_PlayerMaxHP(u16 a1)
 }
 
 #else
-INCLUDE_ASM(datPCGet_PlayerMaxHP);
+u16 datPCGet_PlayerMaxHP(u16 pcID)
+{
+    datUnit *pUnit = datGetPlayerUnit(pcID);
+    return datGetMaxHP(pUnit);
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -50,7 +69,12 @@ u16 datPCGet_PlayerMaxSP(u16 a1)
 }
 
 #else
-INCLUDE_ASM(datPCGet_PlayerMaxSP);
+u16 datPCGet_PlayerMaxSP(u16 pcID)
+{
+    datUnit *pUnit = datGetPlayerUnit(pcID);
+    return datGetMaxSP(pUnit);
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -62,7 +86,12 @@ s32 datPCSet_PlayerHP(u16 a1, s32 a2)
 }
 
 #else
-INCLUDE_ASM(datPCSet_PlayerHP);
+s32 datPCSet_PlayerHP(u16 pcID, s32 hp)
+{
+    datUnit *pUnit = datGetPlayerUnit(pcID);
+    return datSetHP(pUnit, (s16)hp);
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -74,7 +103,12 @@ s32 datPCSet_PlayerSP(u16 a1, s32 a2)
 }
 
 #else
-INCLUDE_ASM(datPCSet_PlayerSP);
+s32 datPCSet_PlayerSP(u16 pcID, s32 sp)
+{
+    datUnit *pUnit = datGetPlayerUnit(pcID);
+    return datSetSP(pUnit, (s16)sp);
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -107,7 +141,17 @@ u16 datPCGet_SmnLV(u16 a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/5 words differ
+u16 datPCGet_SmnLV(u16 pcID)
+{
+    datUnit *pUnit = datGetPlayerUnit(pcID);
+    return datGetLevel(pUnit);
+}
+#else
 INCLUDE_ASM(datPCGet_SmnLV);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -123,11 +167,27 @@ s64 datPCSet_SmnLV(u32 a1)
 }
 
 #else
-INCLUDE_ASM(datPCSet_SmnLV);
+s64 datPCSet_SmnLV(u32 pcID)
+{
+    if ((u16)pcID == 1) {
+        return datPersonaGetPlayerExp(1);
+    }
+    datPersonaWork *pWork = datPersonaGetWork(pcID);
+    return datPersonaWorkGetExp(pWork);
+}
+
 #endif
 
-INCLUDE_ASM(datPCCheckDead);
-INCLUDE_ASM(j_datPersonaGetWork);
+char datPCCheckDead(s16)
+{
+    return 0;
+}
+
+s64 j_datPersonaGetWork(s64 a1)
+{
+    return (s64)datPersonaGetWork(a1);
+}
+
 char datPCCheckEquipItem(s16 ItemID, s16 PcIdx)
 {
     datUnit *pUnit = datGetPlayerUnit(PcIdx);
@@ -147,7 +207,17 @@ u16 datPCGetEquipItem(u32 a1, u32 a2)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+u16 datPCGetEquipItem(u32 pcId, u32 equipType)
+{
+    datUnit *pUnit = datGetPlayerUnit(pcId);
+    return datGetEquipItem(pUnit, datPCEquipTypeToDatItemType[(u16)equipType]);
+}
+#else
 INCLUDE_ASM(datPCGetEquipItem);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -162,7 +232,17 @@ void datPCSetEquipItem(u32 a1, u32 a2, s32 a3)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/14 words differ
+void datPCSetEquipItem(u32 pcId, u32 equipType, s32 itemId)
+{
+    datUnit *pUnit = datGetPlayerUnit(pcId);
+    datSetEquipItem(pUnit, datPCEquipTypeToDatItemType[(u16)equipType], itemId);
+}
+#else
 INCLUDE_ASM(datPCSetEquipItem);
+#endif
+
 #endif
 
 u16 datPCChegeItemTypeToEquipType(u16 ofs)

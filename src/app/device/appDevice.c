@@ -124,7 +124,10 @@ void appDeviceStubNopE(void)
 {
 }
 
-INCLUDE_ASM(appDeviceFree);
+void appDeviceFree(void * p)
+{
+    j__ZdlPv_got(p);
+}
 
 s64 appDeviceStubReturnTrueA()
 {

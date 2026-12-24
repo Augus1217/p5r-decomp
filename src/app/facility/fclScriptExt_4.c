@@ -31,8 +31,18 @@ INCLUDE_ASM(fclScript_CALL_DARTS_TASK_START);
 #endif
 
 INCLUDE_ASM(fclScript_CALL_DARTS_PLAY);
-INCLUDE_ASM(fclScript_DARTS_LOOP_COUNT_ADD);
-INCLUDE_ASM(fclScript_DARTS_LOOP_COUNT_CHK);
+s64 fclScript_DARTS_LOOP_COUNT_ADD(void)
+{
+    subDartsLoopCountAdd();
+    return 1;
+}
+
+s64 fclScript_DARTS_LOOP_COUNT_CHK(void)
+{
+    scrSetIntReturnValue((s32)subDartsLoopCountGet());
+    return 1;
+}
+
 INCLUDE_ASM(fclScript_CALL_DARTS_TASK_END);
 s64 fclScript_DARTS_SET_NPC_SCORE(void)
 {
@@ -72,12 +82,27 @@ INCLUDE_ASM(fclScript_CALL_DARTS_TASK_START_ROUND);
 
 INCLUDE_ASM(fclScript_CALL_DARTS_PLAY_EX);
 INCLUDE_ASM(fclScript_CALL_DARTS_PLAY_ROUND);
-INCLUDE_ASM(fclScript_CHK_DARTS_BUST);
+s64 fclScript_CHK_DARTS_BUST(void)
+{
+    scrSetIntReturnValue(subDartsCheckBust() & 1);
+    return 1;
+}
+
 INCLUDE_ASM(fclScript_CALL_DARTS_WIPE_FADE_IN);
 INCLUDE_ASM(fclScript_CALL_DARTS_WIPE_START);
 INCLUDE_ASM(fclScript_DARTS_WIPE_SYNC);
-INCLUDE_ASM(fclScript_CALL_DARTS_WIPE_END);
-INCLUDE_ASM(fclScript_DARTS_WIPE_TIMER_CHECK);
+s64 fclScript_CALL_DARTS_WIPE_END(void)
+{
+    subDartsWipeRequestEnd();
+    return 1;
+}
+
+s64 fclScript_DARTS_WIPE_TIMER_CHECK(void)
+{
+    scrSetIntReturnValue(subDartsWipeIsFinished() & 1);
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 1/20 words differ
 s32 fclScript_DARTS_WIPE_START_FADE_IN(void)
@@ -200,11 +225,59 @@ s64 fclScript_DARTS_CMD_INITIALIZE(void)
 INCLUDE_ASM(fclScript_DARTS_CMD_INITIALIZE);
 #endif
 
+#ifdef NON_MATCHING
+// 6/10 words differ
+s64 fclScript_DARTS_CMD_GET_PCID(void)
+{
+    s32 playerId = subDartsGetPlayerId(scrGetIntPara(0));
+
+    scrSetIntReturnValue(playerId);
+    return 1;
+}
+#else
 INCLUDE_ASM(fclScript_DARTS_CMD_GET_PCID);
+#endif
+
+#ifdef NON_MATCHING
+// 6/10 words differ
+s64 fclScript_DARTS_CMD_GET_POSITION(void)
+{
+    scrSetIntReturnValue(royalDartsInit(scrGetIntPara(0)));
+    return 1;
+}
+#else
 INCLUDE_ASM(fclScript_DARTS_CMD_GET_POSITION);
-INCLUDE_ASM(fclScript_DARTS_CMD_RELEASE);
-INCLUDE_ASM(fclScript_DARTS_CMD_CHK_NPC_FINISH);
-INCLUDE_ASM(fclScript_DARTS_CMD_SET_FINISH_MODE);
-INCLUDE_ASM(fclScript_DARTS_CMD_GET_CHALLENGE_POINT);
+#endif
+
+s64 fclScript_DARTS_CMD_RELEASE(void)
+{
+    subDartsRequestRelease();
+    return 1;
+}
+
+s64 fclScript_DARTS_CMD_CHK_NPC_FINISH(void)
+{
+    s32 npc = scrGetIntPara(0);
+
+    scrSetIntReturnValue((s32)subDartsCheckNpcFinish(npc) & 1);
+    return 1;
+}
+
+s64 fclScript_DARTS_CMD_SET_FINISH_MODE(void)
+{
+    subDartsSetFinishMode();
+    return 1;
+}
+
+s64 fclScript_DARTS_CMD_GET_CHALLENGE_POINT(void)
+{
+    scrSetIntReturnValue(royalBilliardsGetMode());
+    return 1;
+}
+
 INCLUDE_ASM(fclScript_DARTS_CMD_COMPARISON);
-INCLUDE_ASM(fclScript_DARTS_CMD_GET_CHALLENGE_HIGH_RANK);
+s64 fclScript_DARTS_CMD_GET_CHALLENGE_HIGH_RANK(void)
+{
+    scrSetIntReturnValue((s32)subDartsGetChallengeHighRank());
+    return 1;
+}

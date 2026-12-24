@@ -3,6 +3,8 @@
 #include "app/field/fldUnit.h"
 #include "target/core/src/utility/gfdMisc.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldPartyInfoInit);
 INCLUDE_ASM(fldPartyInfoRelease);
@@ -26,7 +28,10 @@ INCLUDE_ASM(getLeaveDir);
 INCLUDE_ASM(fldPartyForceHide);
 INCLUDE_ASM(fldPartyUpdateFlags);
 INCLUDE_ASM(fldPartyClearCoverState);
-INCLUDE_ASM(fldPartyNop);
+void fldPartyNop()
+{
+}
+
 INCLUDE_ASM(fldPartySyncCoverState);
 INCLUDE_ASM(fldPartyReqFrameOut);
 INCLUDE_ASM(fldPartySetFsmDefault);
@@ -46,14 +51,28 @@ bool fldPartyIsAttached(fldPartyUnitStatus *a0)
 
     return (flags & 0x80) == 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/4 words differ
+bool fldPartyIsAttached(fldPartyUnitStatus *a0)
+{
+    return (a0->flags >> 7) == 0;
+}
 #else
 INCLUDE_ASM(fldPartyIsAttached);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldPartyCheckStopState);
 INCLUDE_ASM(fldPartyCheckHideState);
 INCLUDE_ASM(fldPartySetPause);
-INCLUDE_ASM(fldPartyIsPaused);
+s32 fldPartyIsPaused(fldPartyUnitPaused *a0)
+{
+    return (a0->flags >> 6) & 1;
+}
+
 INCLUDE_ASM(fldPartySetCoverLookAt);
 INCLUDE_ASM(fldPartyGetFoundEnemyType);
 INCLUDE_ASM(fldPartySetActive);
@@ -83,12 +102,23 @@ s32 fldPartyClearFlag_0(fldPartyFlagOwner *a0)
     a0->flags &= ~1;
     return 0;
 }
+
 #else
-INCLUDE_ASM(fldPartyClearFlag_0);
+s32 fldPartyClearFlag_0(fldPartyFlagOwner *a0)
+{
+    a0->flags &= ~1;
+    return 0;
+}
+
 #endif
 
 INCLUDE_ASM(waitTrans);
-INCLUDE_ASM(turnEntry);
+s32 turnEntry(fldUnit_t *pUnit)
+{
+    fldUnitSetFlag(pUnit, 0x80);
+    return 0;
+}
+
 INCLUDE_ASM(turnRun);
 INCLUDE_ASM(turnExit);
 INCLUDE_ASM(turnTrans);
@@ -126,6 +156,7 @@ s32 fldPartyColorShow(fldPartyColorUnit *a0)
     fldUnitSetColor((fldUnit_t *)a0, color);
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldPartyColorShow);
 #endif
@@ -150,6 +181,7 @@ s32 fldPartyFadeInEnd(fldPartyFadeInUnit *a0)
     fldUnitSetColor((fldUnit_t *)a0, color);
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldPartyFadeInEnd);
 #endif
@@ -172,20 +204,65 @@ INCLUDE_ASM(behindRun);
 INCLUDE_ASM(behindExit);
 INCLUDE_ASM(behindTrans);
 INCLUDE_ASM(fldPartyStartRunEffect);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 fldPartyNoopInit(void)
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(fldPartyNoopInit);
+#endif
+
 INCLUDE_ASM(fldPartyReleaseTask);
 INCLUDE_ASM(fldPartyCheckTaskState);
 INCLUDE_ASM(fldPartyResetFollowerUnit);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 fldPartyNoopExit(void)
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(fldPartyNoopExit);
+#endif
+
 INCLUDE_ASM(fldPartyHideModel);
 INCLUDE_ASM(fldPartyGetNextState);
 INCLUDE_ASM(fldPartyWaitStateDetach);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 fldPartyNoopEntry(void)
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(fldPartyNoopEntry);
+#endif
+
 INCLUDE_ASM(fldPartyHideModelNoAnim);
 INCLUDE_ASM(fldPartyGetMoveStateCode);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 fldPartyNoopRun(void)
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(fldPartyNoopRun);
+#endif
+
 INCLUDE_ASM(fldPartyUpdateMoveState);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 fldPartyNoopUpdate(void)
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(fldPartyNoopUpdate);
+#endif
+
 INCLUDE_ASM(fldPartyCheckPCBusy);
 INCLUDE_ASM(searchCPos);
 INCLUDE_ASM(checkAvoid);

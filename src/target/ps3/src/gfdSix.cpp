@@ -54,8 +54,33 @@ s64 gfdSixAxisPrimaryGetStates(gfdBufferStream *a0, void *a1, u64 a2)
     }
     return n;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/39 words differ
+s64 gfdSixAxisPrimaryGetStates(gfdBufferStream *a0, void *a1, u64 a2)
+{
+    nn::hid::SixAxisSensorState **ppOut = (nn::hid::SixAxisSensorState **)a1;
+    u32 n = 0;
+
+    if (a0->m_Count >= 1)
+    {
+        for (s64 i = 0; i < a0->m_Count; i++)
+        {
+            if ((u64)i < a2)
+            {
+                j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got(&a0->m_States[i], &a0->m_Handles[i]);
+                ppOut[i] = &a0->m_States[i];
+                n++;
+            }
+        }
+    }
+    return n;
+}
 #else
 INCLUDE_ASM(gfdSixAxisPrimaryGetStates);
+#endif
+
 #endif
 
 void gfdSixAxisPrimaryResetFusion(gfdBufferStream *a0)
@@ -78,6 +103,7 @@ void gfdSixAxisPrimaryResetFusion(gfdBufferStream *a0)
 gfdBufferStream::~gfdBufferStream()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN15gfdBufferStreamD1Ev);
 #endif
@@ -87,6 +113,7 @@ INCLUDE_ASM(_ZN15gfdBufferStreamD1Ev);
 gfdBufferSink::~gfdBufferSink()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN13gfdBufferSinkD0Ev);
 #endif
@@ -142,8 +169,33 @@ s64 gfdSixAxisAltGetStates(gfdBufferSink *a0, void *a1, u64 a2)
     }
     return n;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/39 words differ
+s64 gfdSixAxisAltGetStates(gfdBufferSink *a0, void *a1, u64 a2)
+{
+    nn::hid::SixAxisSensorState **ppOut = (nn::hid::SixAxisSensorState **)a1;
+    u32 n = 0;
+
+    if (a0->m_Count >= 1)
+    {
+        for (s64 i = 0; i < a0->m_Count; i++)
+        {
+            if ((u64)i < a2)
+            {
+                j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got(&a0->m_States[i], &a0->m_Handles[i]);
+                ppOut[i] = &a0->m_States[i];
+                n++;
+            }
+        }
+    }
+    return n;
+}
 #else
 INCLUDE_ASM(gfdSixAxisAltGetStates);
+#endif
+
 #endif
 
 void gfdSixAxisAltResetFusion(gfdBufferSink *a0)
@@ -166,6 +218,7 @@ void gfdSixAxisAltResetFusion(gfdBufferSink *a0)
 gfdBufferQueue::~gfdBufferQueue()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN14gfdBufferQueueD0Ev);
 #endif
@@ -221,8 +274,33 @@ s64 gfdSixAxisExtGetStates(gfdBufferQueue *a0, void *a1, u64 a2)
     }
     return n;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/39 words differ
+s64 gfdSixAxisExtGetStates(gfdBufferQueue *a0, void *a1, u64 a2)
+{
+    nn::hid::SixAxisSensorState **ppOut = (nn::hid::SixAxisSensorState **)a1;
+    u32 n = 0;
+
+    if (a0->m_Count >= 1)
+    {
+        for (s64 i = 0; i < a0->m_Count; i++)
+        {
+            if ((u64)i < a2)
+            {
+                j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got(&a0->m_States[i], &a0->m_Handles[i]);
+                ppOut[i] = &a0->m_States[i];
+                n++;
+            }
+        }
+    }
+    return n;
+}
 #else
 INCLUDE_ASM(gfdSixAxisExtGetStates);
+#endif
+
 #endif
 
 void gfdSixAxisExtResetFusion(gfdBufferQueue *a0)
@@ -245,6 +323,7 @@ void gfdSixAxisExtResetFusion(gfdBufferQueue *a0)
 gfdRingBuffer::~gfdRingBuffer()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN13gfdRingBufferD0Ev);
 #endif

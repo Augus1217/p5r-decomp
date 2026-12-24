@@ -2,9 +2,21 @@
 #include "app/device/nx/savedata/appLocalVisitSave.h"
 #include "app/field/fldLocalVisit.h"
 #include "app/battle/battle.h"
+#include "app/device/nx/savedata/appSaveBlock.h"
 
-INCLUDE_ASM(_ZN17appLocalVisitSave4InitElm);
-INCLUDE_ASM(_ZN17appLocalVisitSave7GetSizeEv);
+s64 appLocalVisitSave::Init(s64 a0, u64 a1)
+{
+    if (a1 < 576 || a0 == 0)
+        m_pData = nullptr;
+    else
+        m_pData = (u32 *)a0;
+    return (s64)this;
+}
+
+s64 appLocalVisitSave::GetSize()
+{
+    return 576;
+}
 
 bool appLocalVisitSave::Save()
 {
@@ -55,8 +67,19 @@ bool appLocalVisitSave::ByteSwap()
     return false;
 }
 
-INCLUDE_ASM(_ZN12appSaveBlock4InitElm);
-INCLUDE_ASM(_ZN15gameDeviceCache7GetSizeEv);
+s64 appSaveBlock::Init(s64 a0, u64 a1)
+{
+    if (a1 < 64 || a0 == 0)
+        m_pBuffer = 0;
+    else
+        m_pBuffer = a0;
+    return (s64)this;
+}
+
+s64 gameDeviceCache::GetSize()
+{
+    return 64;
+}
 
 bool gameDeviceCache::Validate()
 {
@@ -98,4 +121,17 @@ bool gameDeviceCache::ValidateAlt()
     return result;
 }
 
+#ifdef NON_MATCHING
+// 1/38 words differ
+s64 gameDeviceCache::SwapEndian()
+{
+    u32 *p = (u32 *)m_pBuffer;
+    if (p == nullptr)
+        return 0;
+    for (s32 i = 0; i < 16; i++)
+        p[i] = __builtin_bswap32(p[i]);
+    return 1;
+}
+#else
 INCLUDE_ASM(_ZN15gameDeviceCache10SwapEndianEv);
+#endif

@@ -63,8 +63,33 @@ void gfdGpuBufferRingNext(gfdGpuBufferAllocator *a0, s32 a1)
     a0->swapped = inverted & 1;
     gfdGpuBufferUnlock();
 }
+
+#else
+#ifdef NON_MATCHING
+// 35/38 words differ
+void gfdGpuBufferRingNext(gfdGpuBufferAllocator *a0, s32 a1)
+{
+    s8 inverted = ~a1;
+    gfdGpuBufferLock();
+    u32 index = (a0->frameIndex + 1) % 3u;
+    a0->frameIndex = index;
+    s64 allocEnd = a0->allocEnd;
+    s64 pMemory = a0->buffers[index]->pMemory;
+    a0->freeBegin = a0->allocBegin;
+    a0->freeEnd = allocEnd;
+    a0->freeTop = a0->allocTop;
+    s64 bytesPending = a0->bytesPending;
+    a0->mode = a1;
+    a0->allocBegin = pMemory;
+    a0->allocEnd = pMemory;
+    a0->allocTop = pMemory + bytesPending;
+    a0->swapped = inverted & 1;
+    gfdGpuBufferUnlock();
+}
 #else
 INCLUDE_ASM(gfdGpuBufferRingNext);
+#endif
+
 #endif
 
 #endif
@@ -130,14 +155,61 @@ gfdGpuBufferAllocator *gfdGpuBufferRingCreate(s64 size, s64 align)
     pRing->allocTop = pRing->allocBegin + size;
     return pRing;
 }
+
+#else
+#ifdef NON_MATCHING
+// 107/139 words differ
+gfdGpuBufferAllocator *gfdGpuBufferRingCreate(s64 size, s64 align)
+{
+    if (size == 0)
+    {
+        return nullptr;
+    }
+    s64 alignment = align != 0 ? align : 0x4000;
+    gfdGpuBufferAllocator *pRing = reinterpret_cast<gfdGpuBufferAllocator *>(gfdChipAllocCore(96));
+    pRing->buffers[0] = nullptr;
+    pRing->buffers[1] = nullptr;
+    pRing->buffers[2] = nullptr;
+    pRing->allocBegin = 0;
+    pRing->allocEnd = 0;
+    pRing->allocTop = 0;
+    pRing->freeBegin = 0;
+    pRing->freeEnd = 0;
+    pRing->freeTop = 0;
+    pRing->bytesPending = 0;
+    pRing->mode = 0;
+    pRing->frameIndex = 0;
+    pRing->swapped = 0;
+    pRing->buffers[0] = gfdGpuBufferCreate(alignment, size, 9);
+    pRing->buffers[1] = gfdGpuBufferCreate(alignment, size, 9);
+    pRing->buffers[2] = gfdGpuBufferCreate(alignment, size, 9);
+    pRing->bytesPending = size;
+    pRing->allocBegin = pRing->buffers[0]->pMemory;
+    pRing->allocEnd = pRing->buffers[0]->pMemory;
+    pRing->allocTop = pRing->allocBegin + size;
+    return pRing;
+}
 #else
 INCLUDE_ASM(gfdGpuBufferRingCreate);
 #endif
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // clang inlines gfdGpuBufferRelease
+void gfdGpuBufferRingRelease(gfdGpuBuffer **ppBuffers)
+{
+    gfdGpuBufferRelease(ppBuffers[0]);
+    gfdGpuBufferRelease(ppBuffers[1]);
+    gfdGpuBufferRelease(ppBuffers[2]);
+    gfdChipFree(ppBuffers);
+}
+
+#else
+#ifdef NON_MATCHING
+// 33/35 words differ
 void gfdGpuBufferRingRelease(gfdGpuBuffer **ppBuffers)
 {
     gfdGpuBufferRelease(ppBuffers[0]);
@@ -175,6 +247,8 @@ INCLUDE_ASM(gfdGpuBufferRingRelease);
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 3/3 words differ
 void gfdGpuBufferLock(void)
@@ -189,8 +263,13 @@ void gfdGpuBufferLock(void)
 {
     gfdMutexLock(gfdGpuBufferMutex);
 }
+
 #else
-INCLUDE_ASM(gfdGpuBufferLock);
+void gfdGpuBufferLock(void)
+{
+    gfdMutexLock(gfdGpuBufferMutex);
+}
+
 #endif
 
 #endif
@@ -209,8 +288,13 @@ void gfdGpuBufferUnlock(void)
 {
     gfdMutexUnlock(gfdGpuBufferMutex);
 }
+
 #else
-INCLUDE_ASM(gfdGpuBufferUnlock);
+void gfdGpuBufferUnlock(void)
+{
+    gfdMutexUnlock(gfdGpuBufferMutex);
+}
+
 #endif
 
 #endif
@@ -242,8 +326,36 @@ gfdGpuBuffer *gfdGpuBufferCreate(s64 align, s64 size, u32 flags)
     }
     return pBuffer;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/49 words differ
+gfdGpuBuffer *gfdGpuBufferCreate(s64 align, s64 size, u32 flags)
+{
+    gfdGpuBuffer *pBuffer = reinterpret_cast<gfdGpuBuffer *>(gfdChipAllocCore(48));
+    gfdGfxResource *pResource = new (needleAlloc16(152)) gfdGfxResource;
+    needleGfxBufferInit(reinterpret_cast<needleGfxBuffer *>(&pResource->m_handle));
+    pResource->m_heapId = 0;
+    pResource->m_pReleaser = nullptr;
+    pResource->m_pMemory = nullptr;
+    pBuffer->pContext = pResource;
+    nxGfxCreateGpuBufferMemory(pResource, size, 256, (flags & 4) != 0, (flags & 8) != 0);
+    pBuffer->pMemory = reinterpret_cast<s64>(pBuffer->pContext->m_pMemory);
+    if (pBuffer->pMemory)
+    {
+        pBuffer->pHead = nullptr;
+        pBuffer->limit = nullptr;
+        pBuffer->usedBytes = flags;
+        pBuffer->alignedOffset = (align + size - 1) & -align;
+        return pBuffer;
+    }
+    gfdChipFree(pBuffer);
+    return nullptr;
+}
 #else
 INCLUDE_ASM(gfdGpuBufferCreate);
+#endif
+
 #endif
 
 INCLUDE_ASM(nxGfxCreateGpuBufferMemory);

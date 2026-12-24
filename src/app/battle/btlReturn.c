@@ -7,8 +7,13 @@ s32 btlReturnArg(s32 a1, s32 a2, s32 a3, s32 a4)
 {
     return a4;
 }
+
 #else
-INCLUDE_ASM(btlReturnArg);
+s32 btlReturnArg(s32 a1, s32 a2, s32 a3, s32 a4)
+{
+    return a4;
+}
+
 #endif
 
 s32 btlReturnZero(void)
@@ -86,8 +91,13 @@ s32 btlReturnZeroL(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlReturnZeroL);
+s32 btlReturnZeroL()
+{
+    return false;
+}
+
 #endif
 
 s64 btlReturnOneC()
@@ -101,8 +111,13 @@ s32 btlReturnZeroM(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlReturnZeroM);
+s32 btlReturnZeroM()
+{
+    return false;
+}
+
 #endif
 
 s64 btlReturnOneD()

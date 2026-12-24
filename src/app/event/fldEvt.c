@@ -32,7 +32,29 @@ s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *a0)
 }
 
 #else
-INCLUDE_ASM(fldEvtCmdTableFlagSetA);
+s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *a0)
+{
+    fldEvtCmdTableFlagWriteParam *pFlagParam = a0->pParamA->pFlagParam;
+    s32 tableType;
+    appResrcUnit *pUnit;
+
+    if (pFlagParam->tableKey >= 0) {
+        if (pFlagParam->tableType == 1) {
+            tableType = 2;
+        } else {
+            if (pFlagParam->tableType != 2) {
+                return 0;
+            }
+            tableType = 3;
+        }
+        pUnit = appResrcSearchCustom(11, -1, -1, -1, -1, -1);
+        if (pUnit) {
+            fldResrcTableRecordSetFlag(pUnit, tableType, pFlagParam->tableKey, pFlagParam->enableFlag & 1);
+        }
+    }
+    return 0;
+}
+
 #endif
 
 void fldEvtCmdTableFlagInit(s64 a0, fldEvtCmdParam *a1)
@@ -94,7 +116,29 @@ s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *a0)
 }
 
 #else
-INCLUDE_ASM(fldEvtCmdTableFlagSetB);
+s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *a0)
+{
+    fldEvtCmdTableFlagWriteParam *pFlagParam = a0->pParamB->pFlagParam;
+    s32 tableType;
+    appResrcUnit *pUnit;
+
+    if (pFlagParam->tableKey >= 0) {
+        if (pFlagParam->tableType == 1) {
+            tableType = 2;
+        } else {
+            if (pFlagParam->tableType != 2) {
+                return 0;
+            }
+            tableType = 3;
+        }
+        pUnit = appResrcSearchCustom(11, -1, -1, -1, -1, -1);
+        if (pUnit) {
+            fldResrcTableRecordSetFlag(pUnit, tableType, pFlagParam->tableKey, pFlagParam->enableFlag & 1);
+        }
+    }
+    return 0;
+}
+
 #endif
 
 void fldEvtCmdCameraOrbitInit(s64 a0, fldEvtCmdParam *a1)
@@ -152,7 +196,28 @@ s32 fldSoundFadeOutCommand(fldSoundFadeWork *a0)
 }
 
 #else
-INCLUDE_ASM(fldSoundFadeOutCommand);
+s32 fldSoundFadeOutCommand(fldSoundFadeWork *a0)
+{
+    fldSoundFadeMode *pFadeMode = a0->pFadeParam->pFadeMode;
+
+    if ((u32)(pFadeMode->mode - 1) <= 1) {
+        appResrcUnit *pUnit = appResrcSearchCustom(11, -1, -1, -1, -1, -1);
+
+        if (pUnit) {
+            s32 mode = pFadeMode->mode;
+
+            if (mode == 1) {
+                fldSndEnvPlayerResume(pUnit, a0->pFadeParam->fadeTime);
+                mode = pFadeMode->mode;
+            }
+            if (mode == 2) {
+                fldSoundFadeOutAll(pUnit, a0->pFadeParam->fadeTime);
+            }
+        }
+    }
+    return 0;
+}
+
 #endif
 
 void fldEvtCmdArgInitIndex(s64 a0, fldEvtCmdParam *a1)
@@ -164,7 +229,17 @@ void fldEvtCmdArgInitIndex(s64 a0, fldEvtCmdParam *a1)
     a1->state = 0;
 }
 
-INCLUDE_ASM(evtParamInputUInt);
+void evtParamInputUInt(evtCmdWork *a0, void *a1, u8 a2)
+{
+    fldEvtCmdTableFlagWriteParam *pParam = (fldEvtCmdTableFlagWriteParam *)a0->pParam;
+    u32 index = 0;
+
+    pParam->enableFlag = evtMiscGetUInt32(a1, &index, a2);
+    pParam->tableType = evtMiscGetInt32_(a1, &index, a2);
+    pParam->tableKey = evtMiscGetUInt32(a1, &index, a2);
+    pParam->value = evtMiscGetUInt32(a1, &index, a2);
+    a0->status = 0;
+}
 
 void evtParamOutputUInt(void *a0, evtParamOutputUInt_t *a1, u8 a2)
 {
@@ -206,7 +281,31 @@ s64 evtFreeActionApplyResrc(evtModelCommand *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/27 words differ
+s64 evtFreeActionApplyResrc(evtModelCommand *a0)
+{
+    evtModelAttachData *pAttachData = a0->pData->pAttachData;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(a0->fileWork, pAttachData->assetId);
+
+    if (evtFileAssetIsValidResrc(pAsset) & 1) {
+        appResrcUnit *pUnit = evtFileAssetGetResrc(pAsset);
+        char enable;
+
+        if (pAttachData->flags & 1) {
+            appResrcUnitCreateFootstepPlayers(pUnit);
+            enable = 1;
+        } else {
+            enable = 0;
+        }
+        appResrcUnitSetFootstepSeEnable(pUnit, enable);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(evtFreeActionApplyResrc);
+#endif
+
 #endif
 
 void evtCaptureReset(s64 a0, evtCmdWork *a1)
@@ -223,7 +322,17 @@ void evtCaptureReset(s64 a0, evtCmdWork *a1)
     a1->status = 0;
 }
 
-INCLUDE_ASM(evtCaptureParamInput);
+void evtCaptureParamInput(evtCmdWork *a0, void *a1, u8 a2)
+{
+    fldEvtCmdTableFlagWriteParam *pParam = (fldEvtCmdTableFlagWriteParam *)a0->pParam;
+    u32 index = 0;
+
+    pParam->enableFlag = evtMiscGetUInt32(a1, &index, a2);
+    pParam->tableType = evtMiscGetUInt32(a1, &index, a2);
+    pParam->tableKey = evtMiscGetUInt32(a1, &index, a2);
+    pParam->value = evtMiscGetUInt32(a1, &index, a2);
+    a0->status = 0;
+}
 
 void evtCaptureParamOutput(void *a0, evtCaptureParamOutput_t *a1, u8 a2)
 {

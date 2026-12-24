@@ -7,8 +7,13 @@ s32 btlStubFalseA(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlStubFalseA);
+s32 btlStubFalseA()
+{
+    return false;
+}
+
 #endif
 
 s64 btlStubTrueA()
@@ -38,8 +43,13 @@ s32 btlStubFalseB(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlStubFalseB);
+s32 btlStubFalseB()
+{
+    return false;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -48,8 +58,13 @@ s32 btlStubFalseC(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlStubFalseC);
+s32 btlStubFalseC()
+{
+    return false;
+}
+
 #endif
 
 void btlStubVoidA(s64 arg)
@@ -62,8 +77,13 @@ s32 btlStubFalseD(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlStubFalseD);
+s32 btlStubFalseD()
+{
+    return false;
+}
+
 #endif
 
 void btlStubVoidB(s64 arg)
@@ -76,8 +96,13 @@ s32 btlStubFalseE(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlStubFalseE);
+s32 btlStubFalseE()
+{
+    return false;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -96,8 +121,13 @@ u32 btlTruncToU16(s32 a1, u16 value)
 {
     return value;
 }
+
 #else
-INCLUDE_ASM(btlTruncToU16);
+u32 btlTruncToU16(s32 a1, u16 value)
+{
+    return value;
+}
+
 #endif
 
 #endif

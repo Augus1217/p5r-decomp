@@ -5,7 +5,11 @@
 #include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldResourceReqLoad);
-INCLUDE_ASM(fldResourceSync);
+s64 fldResourceSync(gfdTask *a0)
+{
+    return fldResourceLoadUpdate((fldResourceLoadWork *)a0->workData);
+}
+
 INCLUDE_ASM(fldResourceLoadUpdate);
 #ifdef NON_MATCHING
 // 1/12 words differ
@@ -15,6 +19,7 @@ s64 fldResourceSyncRelease(gfdTask *a0, u64 a1)
     appResrcFieldSetPartsSync(0);
     return fldResourceRelease(pTask, a1);
 }
+
 #else
 INCLUDE_ASM(fldResourceSyncRelease);
 #endif
@@ -39,7 +44,11 @@ INCLUDE_ASM(fldResourceReqFCWeapon);
 INCLUDE_ASM(fldResourceReqFCGun);
 INCLUDE_ASM(fldResourceTakeUnit);
 INCLUDE_ASM(fldResourceSetEnable);
-INCLUDE_ASM(fldResourceSyncFieldParts);
+s64 fldResourceSyncFieldParts(void)
+{
+    appResrcFieldSetPartsSync(false);
+}
+
 INCLUDE_ASM(fldResourceReqNPC);
 INCLUDE_ASM(fldResourcePauseObjects);
 INCLUDE_ASM(fldResourceWorkRelease);
@@ -58,15 +67,47 @@ s32 fldResourceSyncDngObj(gfdTask *a0)
     fldResourceLoadWork *work = (fldResourceLoadWork *)a0->workData;
     return (work->loadFlags & 2) == 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/5 words differ
+s32 fldResourceSyncDngObj(gfdTask *a0)
+{
+    fldResourceLoadWork *work = (fldResourceLoadWork *)a0->workData;
+    return !(work->loadFlags & 2);
+}
 #else
 INCLUDE_ASM(fldResourceSyncDngObj);
 #endif
 
+#endif
+
 INCLUDE_ASM(fldResourceSetMapIds);
-INCLUDE_ASM(fldResourceSyncBField);
+char fldResourceSyncBField(gfdTask *id)
+{
+    fldResourceLoadWork *work = (fldResourceLoadWork *)id->workData;
+    return (work->syncFlags & 3) == 2;
+}
+
 INCLUDE_ASM(fldResourceReqEPLBank);
-INCLUDE_ASM(fldResourceIsEPLBankPrepared);
+s32 fldResourceIsEPLBankPrepared(gfdTask *a1, u32 a2)
+{
+    fldResourceLoadWork *work = (fldResourceLoadWork *)a1->workData;
+    gfdEPL *pEpl = work->eplBanks[a2].pEpl;
+    if (pEpl == NULL)
+        return 1;
+    return gfdEPLCheckPrepared(pEpl);
+}
+
 INCLUDE_ASM(fldResourceReleaseEPLBank);
+#ifdef NON_MATCHING
+// 2/4 words differ
+s32 fldResourceFormatEPLBankName(char *buf, u32 bankId)
+{
+    return j_sprintf_got(buf, "field/effect/bank/fb%03d.EPL", bankId);
+}
+
+#else
 #ifdef NON_MATCHING
 // 2/4 words differ
 s32 fldResourceFormatEPLBankName(char *buf, u32 bankId)
@@ -75,6 +116,8 @@ s32 fldResourceFormatEPLBankName(char *buf, u32 bankId)
 }
 #else
 INCLUDE_ASM(fldResourceFormatEPLBankName);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldResourceAddHandle);
@@ -97,7 +140,12 @@ INCLUDE_ASM(fldResourceFieldSetup);
 INCLUDE_ASM(fldResourceMapPrune);
 INCLUDE_ASM(fldResourceFieldPrune);
 INCLUDE_ASM(fldResourceLookupUnit);
-INCLUDE_ASM(fldResourceHoldUnit);
+s64 fldResourceHoldUnit(appResrcUnit *pUnit)
+{
+    appResrcHoldListAdd(pUnit);
+    return appResrcRemove(pUnit);
+}
+
 INCLUDE_ASM(fldResourceCheckEnd);
 INCLUDE_ASM(fldResourceCheckKfEvent);
 INCLUDE_ASM(fldResourceMatchTableEntry);
@@ -109,11 +157,25 @@ gfdItemArray *fldResourceReleaseUnheldExtra(void)
 }
 
 INCLUDE_ASM(fldResourceEncountUpdate);
-INCLUDE_ASM(fldResourceGetSlot);
+s64 fldResourceGetSlot(gfdTask *a1, u32 a2)
+{
+    fldResourceLoadWork *work = (fldResourceLoadWork *)a1->workData;
+    return work->slots[a2];
+}
+
 INCLUDE_ASM(fldResourceGetSlotEx);
 INCLUDE_ASM(fldResourceIsBusy);
-INCLUDE_ASM(fldResourceClearRecord);
-INCLUDE_ASM(fldResourceReleaseRes);
+void fldResourceClearRecord(gfdTask *a0)
+{
+    fldResourceLoadWork *work = (fldResourceLoadWork *)a0->workData;
+    gfdDevMemSetZero(work->slots, 40);
+}
+
+s64 fldResourceReleaseRes(appResrcUnit *a0)
+{
+    resrcSafeRemove(a0);
+}
+
 INCLUDE_ASM(fldResourceReleaseShop);
 INCLUDE_ASM(fldResourceTryReleaseShop);
 INCLUDE_ASM(fldResourceSetPause);
@@ -142,9 +204,17 @@ u16 *fldResourceByteSwapHeader(u16 *pHeader)
 }
 
 INCLUDE_ASM(fldResourceSwapHeader);
-INCLUDE_ASM(fldResourceNoop_0);
+s64 fldResourceNoop_0()
+{
+    return 0;
+}
+
 INCLUDE_ASM(scrBankReleaseUpdate);
-INCLUDE_ASM(scrBankReleaseShutdown);
+void scrBankReleaseShutdown(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 s64 resrcSafeRemoveProcUpdate(gfdTask *id, f32 deltaTime)
 {
     appResrcUnit *pUnit = (appResrcUnit *)id->workData;
