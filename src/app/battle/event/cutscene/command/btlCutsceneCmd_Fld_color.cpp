@@ -10,10 +10,6 @@ btl::event::CutsceneCmd_Fld_color::CutsceneCmd_Fld_color()
 
 #ifdef NON_MATCHING
 // 35/49 words differ
-__attribute__((gnu_inline)) inline btl::event::CutsceneCmd_Base::~CutsceneCmd_Base()
-{
-}
-
 btl::event::CutsceneCmd_Fld_color::~CutsceneCmd_Fld_color()
 {
 }
