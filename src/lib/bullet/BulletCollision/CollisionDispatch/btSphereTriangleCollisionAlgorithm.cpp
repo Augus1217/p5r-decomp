@@ -4,17 +4,16 @@
 #include "lib/bullet/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm.h"
 #include "lib/bullet/BulletDynamics/Dynamics/btRigidBody.h"
 
-btSphereTriangleCollisionAlgorithm::btSphereTriangleCollisionAlgorithm(s64 manifold, btCollisionAlgorithmConstructionInfo *info, btCollisionObject *body0, btCollisionObject *body1, bool swapped)
-    : btActivatingCollisionAlgorithm(*info, body0, body1)
+btSphereTriangleCollisionAlgorithm::btSphereTriangleCollisionAlgorithm(btPersistentManifold *manifold, btCollisionAlgorithmConstructionInfo const &info, btCollisionObject *body0, btCollisionObject *body1, bool swapped)
+    : btActivatingCollisionAlgorithm(info, body0, body1)
 {
-    m_Dirty = 0;
-    m_pManifold = manifold;
-    m_IsSwapped = swapped;
-    if (manifold == 0)
+    m_ownManifold = false;
+    m_manifoldPtr = manifold;
+    m_swapped = swapped;
+    if (manifold == nullptr)
     {
-        btCollisionDispatcher *pDispatcher = reinterpret_cast<btCollisionDispatcher *>(m_pDispatcher);
-        m_pManifold = pDispatcher->getNewManifold(body0, body1);
-        m_Dirty = 1;
+        m_manifoldPtr = m_dispatcher->getNewManifold(body0, body1);
+        m_ownManifold = true;
     }
 }
 
