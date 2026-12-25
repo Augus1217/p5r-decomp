@@ -2,8 +2,6 @@
 #include "app/battle/gfw/src/core/gfwStage.h"
 #include "app/resource/resrcApp.h"
 
-#ifdef NON_MATCHING
-// 2/31 words differ
 gfw::Stage::~Stage()
 {
     if (m_pStage != nullptr) {
@@ -24,16 +22,6 @@ gfw::Stage::~Stage()
         appResrcRemove(pUnit);
     }
 }
-#else
-INCLUDE_ASM(_ZN3gfw5StageD1Ev);
-#endif
-
-#ifdef NON_MATCHING
-// 3/30 words differ
-// emitted with the D1 definition
-#else
-INCLUDE_ASM(_ZN3gfw5StageD0Ev);
-#endif
 
 INCLUDE_ASM(_ZN3gfw5Stage6CreateEtt);
 void gfw::Stage::Apply()

@@ -35,8 +35,6 @@ void btl::btlCurve::SetLoop(char a_bEnable)
 INCLUDE_ASM(_ZN3btl8btlCurve7SetLoopEc);
 #endif
 
-#ifdef NON_MATCHING
-// 2/15 words differ
 btl::btlCurve::~btlCurve()
 {
     if (m_pCurve) {
@@ -45,15 +43,5 @@ btl::btlCurve::~btlCurve()
     m_pCurve = nullptr;
 }
 
-#else
-INCLUDE_ASM(_ZN3btl8btlCurveD1Ev);
-#endif
-
-#ifdef NON_MATCHING
-// 6/15 words differ
-// D0 is emitted with the D1 definition above
-#else
-INCLUDE_ASM(_ZN3btl8btlCurveD0Ev);
-#endif
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl8btlCurveEED0Ev);

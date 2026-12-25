@@ -137,8 +137,6 @@ f32 gfw::Camera::GetRoll()
     return m_pEntity->roll;
 }
 
-#ifdef NON_MATCHING
-// 1/10 words differ
 gfw::Point2 gfw::Camera::CalcScreenPosition(gfw::Point3 const &a0) const
 {
     gfdCommonVec2 screen;
@@ -148,9 +146,6 @@ gfw::Point2 gfw::Camera::CalcScreenPosition(gfw::Point3 const &a0) const
     result.m_Y = screen.y;
     return result;
 }
-#else
-INCLUDE_ASM(_ZNK3gfw6Camera18CalcScreenPositionERKNS_6Point3E);
-#endif
 
 INCLUDE_ASM(_ZNK3gfw6Camera23CalcScreenPositionNotECERKNS_6Point3E);
 INCLUDE_ASM(_ZNK3gfw6Camera17CalcWorldPositionERKNS_6Point2Ef);

@@ -45,8 +45,6 @@ INCLUDE_ASM(cmmMiscResolveId);
 INCLUDE_ASM(cmmChkPromise);
 INCLUDE_ASM(cmmGetNextPromiseDay);
 INCLUDE_ASM(cmmGetIDCall);
-#ifdef NON_MATCHING
-// 6/8 words differ
 void cmmMiscClearRecordCount(u16 a0)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(a0);
@@ -55,9 +53,6 @@ void cmmMiscClearRecordCount(u16 a0)
         entry->rank = 0;
     }
 }
-#else
-INCLUDE_ASM(cmmMiscClearRecordCount);
-#endif
 
 INCLUDE_ASM(cmmMiscSetRecordCount);
 INCLUDE_ASM(cmmMiscCountUpReverseDay);

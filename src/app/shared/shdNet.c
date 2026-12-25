@@ -188,8 +188,6 @@ s64 shdFadeOverlayDraw(s64 a0, shdFadeOverlayDrawParam1 *a1)
     return shdScreenScaleModeSet(scaleMode);
 }
 
-#ifdef NON_MATCHING
-// 11/41 words differ
 s64 shdHelpTextDraw(s64 a0, shdHelpTextDrawParam1 *a1)
 {
     u32 scaleMode;
@@ -208,9 +206,6 @@ s64 shdHelpTextDraw(s64 a0, shdHelpTextDrawParam1 *a1)
     return shdScreenScaleModeSet(scaleMode);
 }
 
-#else
-INCLUDE_ASM(shdHelpTextDraw);
-#endif
 
 INCLUDE_ASM(shdSprHandleCreate);
 INCLUDE_ASM(btlPersonaStatusFill);

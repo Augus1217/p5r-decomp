@@ -373,28 +373,12 @@ INCLUDE_ASM(_ZN3btl6action11Participate7EndTurnEPNS_7PackageE);
 INCLUDE_ASM(_ZNK3btl6action11Participate18IsCommandSelectingEv);
 INCLUDE_ASM(_ZNK3btl6action11Participate12IsPlayingBEDEv);
 INCLUDE_ASM(btlActionCheckBadStatusPackage);
-#ifdef NON_MATCHING
-// 1/75 words differ
 s32 btlActionCheckBadStatusActor(btl::Action *pAction)
 {
     gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
     return datCheckBadStatus(spUnit->m_pWork, 0x404F16);
 }
 
-#else
-#ifdef NON_MATCHING
-// 29/76 words differ
-s32 btlActionCheckBadStatusActor(btl::Action *pAction)
-{
-    gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
-    return datCheckBadStatus(spUnit->m_pWork, 0x404F16);
-}
-
-#else
-INCLUDE_ASM(btlActionCheckBadStatusActor);
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN3btl6action11Participate15IsExpireSupportEv);
 INCLUDE_ASM(btlActionCheckEncountCondition);

@@ -11,24 +11,17 @@ INCLUDE_ASM(cmmCommunitySetData);
 INCLUDE_ASM(cmmCommunityClearData);
 INCLUDE_ASM(cmmCommunityFindEntry);
 INCLUDE_ASM(cmmCommunityGetIndexByID);
-#ifdef NON_MATCHING
-// 6/8 words differ
 s32 cmmChkExist(u16 id)
 {
     return cmmCommunityFindEntry(id) != NULL;
 }
 
-#else
-INCLUDE_ASM(cmmChkExist);
-#endif
 
 INCLUDE_ASM(cmmCommunityMapArcana);
 INCLUDE_ASM(cmmFindFormat);
 INCLUDE_ASM(cmmCommunityActivateSkill);
 INCLUDE_ASM(cmmCommunityDeleteEntry);
 INCLUDE_ASM(cmmCommunityFindArcanaEntry);
-#ifdef NON_MATCHING
-// 6/8 words differ
 u16 cmmGetLv(u16 id)
 {
     sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
@@ -40,9 +33,6 @@ u16 cmmGetLv(u16 id)
     return 0;
 }
 
-#else
-INCLUDE_ASM(cmmGetLv);
-#endif
 
 INCLUDE_ASM(cmmRemapHighId);
 INCLUDE_ASM(cmmGetNoClub);

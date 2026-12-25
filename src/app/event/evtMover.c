@@ -4,16 +4,11 @@
 #include "app/event/evtCtrl.h"
 #include "app/utility/utlMover.h"
 
-#ifdef NON_MATCHING
-// 5/9 words differ
 utlMoverWork_s *evtMoverCreateHandle(void)
 {
     return utlMoverCreateHandle((f32)gfdGetBaseFPS());
 }
 
-#else
-INCLUDE_ASM(evtMoverCreateHandle);
-#endif
 
 INCLUDE_ASM(evtMoverUpdate);
 #ifdef NON_MATCHING
