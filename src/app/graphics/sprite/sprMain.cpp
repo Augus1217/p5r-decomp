@@ -481,7 +481,7 @@ void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *a0)
         u32 batchId = a0->batchId;
         a0->flags |= 2;
         gfdRenderSetAlphaFunc(batchId, 0, a0->pUserData);
-        gfdIm2DRenderIndexedPrimitive(batchId, 3, (gfdIm2DVertex *)a0->pVertices, a0->bufId, (void *)a0->pBuffer, a0->bufSize, 1, (a0->flags & 8) == 0);
+        gfdIm2DRenderIndexedPrimitive(batchId, 3, a0->pVertices, a0->bufId, a0->pBuffer, a0->bufSize, 1, (a0->flags & 8) == 0);
         if (!(a0->flags & 8))
         {
             a0->bufId = 0;

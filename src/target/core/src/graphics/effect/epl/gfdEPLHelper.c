@@ -106,19 +106,19 @@ void gfdEPLHelperRender(u32 prioGrp, gfdEPLHelperRenderContext *pContext)
     if (pContext->isActive) {
         if (pContext->pMesh != 0) {
             if (pContext->pEpl != 0) {
-                gfdMeshRender(prioGrp, (gfdMesh *)pContext->pMesh);
+                gfdMeshRender(prioGrp, pContext->pMesh);
             }
         } else if (pContext->pEpl != 0) {
-            gfdEPLRender(prioGrp, (gfdEPL *)pContext->pEpl);
+            gfdEPLRender(prioGrp, pContext->pEpl);
         }
     } else {
-        gfdAsset **pMeshMaterial = (gfdAsset **)pContext->pMaterial;
+        gfdAsset **pMeshMaterial = pContext->pMaterial;
         if (pMeshMaterial != NULL) {
             if (pContext->pLastMaterial != 0) {
                 gfdMeshRender(prioGrp, (gfdMesh *)pMeshMaterial[1]);
             }
         } else if (pContext->pLastMaterial != 0) {
-            gfdEPLRender(prioGrp, (gfdEPL *)((gfdAsset **)pContext->pLastMaterial)[1]);
+            gfdEPLRender(prioGrp, (gfdEPL *)(pContext->pLastMaterial)[1]);
         }
     }
 }

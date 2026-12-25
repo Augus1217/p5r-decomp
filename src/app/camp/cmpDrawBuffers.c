@@ -135,7 +135,7 @@ void cmpReleaseBuffers(cmpBuffers *a0)
     }
     if (cmpBuffersHead == a0)
     {
-        cmpBuffersHead = (cmpBuffers *)a0->pNext;
+        cmpBuffersHead = a0->pNext;
     }
 }
 #else

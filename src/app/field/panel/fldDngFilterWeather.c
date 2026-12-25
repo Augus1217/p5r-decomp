@@ -92,13 +92,13 @@ INCLUDE_ASM(fldDngFilterSetVisible);
 void fldEffectDataRelease(fldEffectDataWork *a0)
 {
     gfdMemFree((void *)fldLocalKfevtTables->pCounts);
-    gfdMemFree((void *)a0->pBuf);
-    gfdMemFree((void *)a0->pTemp);
+    gfdMemFree(a0->pBuf);
+    gfdMemFree(a0->pTemp);
     gfdRenderState *state = gfdRenderGetState(0);
-    gfdMeshSetNode((gfdMesh *)fldLocalKfevtTables->pMesh, NULL);
+    gfdMeshSetNode(fldLocalKfevtTables->pMesh, NULL);
     gfdNodeRelease(fldLocalKfevtTables->pNode);
     gfdSceneRemoveDelayed((gfdScene *)state, (gfdObject *)fldLocalKfevtTables->pMesh);
-    gfdMeshRelease((gfdMesh *)fldLocalKfevtTables->pMesh);
+    gfdMeshRelease(fldLocalKfevtTables->pMesh);
     gfdTaskKill(a0->pTask);
     gfdMemFree(a0);
     fldLocalKfevtTables = NULL;

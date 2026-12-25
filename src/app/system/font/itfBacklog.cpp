@@ -34,24 +34,24 @@ u32 *itfBacklogReleaseInput(itfBacklogLayoutWork *a0)
             }
         } while (count != 0);
     }
-    pRef = (utlRefCounted2 *)a0->pRefA;
+    pRef = a0->pRefA;
     a0->pCache = 0;
     a0->pRefA = 0;
     if (pRef) {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)a0->pRefB;
+    pRef = a0->pRefB;
     a0->pRefB = 0;
     if (pRef) {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)a0->pRefC;
+    pRef = a0->pRefC;
     a0->state = 0;
     a0->pRefC = 0;
     if (pRef) {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)a0->pResult;
+    pRef = a0->pResult;
     a0->pResult = 0;
     if (pRef) {
         return utlRefCountedRelease(pRef);

@@ -72,7 +72,7 @@ s32 fldCameraCheckLock(gfdTask *pTask)
 
 #ifdef NON_MATCHING
 // 19/21 words differ
-void fldCameraSetInputLockState(gfdTask *id, char flag)
+void fldCameraSetInputLockState(gfdTask *id, bool flag)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
     fldCameraMainWork *pMain = (fldCameraMainWork *)id->workData;
@@ -100,7 +100,7 @@ void fldCameraSetInputLockState(gfdTask *id, char flag)
 #else
 #ifdef NON_MATCHING
 // 16/20 words differ
-void fldCameraSetInputLockState(gfdTask *id, char flag)
+void fldCameraSetInputLockState(gfdTask *id, bool flag)
 {
     fldCameraMainWork *pWork = (fldCameraMainWork *)id->workData;
     fldCameraFollowWork *pFollow = (fldCameraFollowWork *)id->workData;
@@ -164,7 +164,7 @@ INCLUDE_ASM(fldCameraSetRealTime);
 
 #ifdef NON_MATCHING
 // 5/6 words differ
-void fldCameraSetBehindLockState(gfdTask *id, char flag)
+void fldCameraSetBehindLockState(gfdTask *id, bool flag)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
     s32 bit = 0;
@@ -179,7 +179,7 @@ void fldCameraSetBehindLockState(gfdTask *id, char flag)
 #else
 #ifdef NON_MATCHING
 // 6/12 words differ
-void fldCameraSetBehindLockState(gfdTask *id, char flag)
+void fldCameraSetBehindLockState(gfdTask *id, bool flag)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
 
@@ -424,7 +424,7 @@ void fldCameraSetFovyDefaultImd(gfdTask *id)
 
 #ifdef NON_MATCHING
 // 6/7 words differ
-void fldCameraSetCorrectEnable(gfdTask *id, char flag)
+void fldCameraSetCorrectEnable(gfdTask *id, bool flag)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
     s32 bit = 0;
@@ -439,7 +439,7 @@ void fldCameraSetCorrectEnable(gfdTask *id, char flag)
 #else
 #ifdef NON_MATCHING
 // 6/7 words differ
-void fldCameraSetCorrectEnable(gfdTask *id, char flag)
+void fldCameraSetCorrectEnable(gfdTask *id, bool flag)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
     bool enable = flag & 1;
@@ -451,7 +451,7 @@ void fldCameraSetCorrectEnable(gfdTask *id, char flag)
 #else
 #ifdef NON_MATCHING
 // 7/12 words differ
-void fldCameraSetCorrectEnable(gfdTask *id, char flag)
+void fldCameraSetCorrectEnable(gfdTask *id, bool flag)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
 

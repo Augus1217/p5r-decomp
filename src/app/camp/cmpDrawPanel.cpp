@@ -44,7 +44,7 @@ INCLUDE_ASM(subVideoViewerGetListCount);
 INCLUDE_ASM(subVideoViewerGetListEntries);
 s32 msnSoundTrackGetCount(void)
 {
-    u8 *data = (u8 *)subMypListData.pData;
+    u8 *data = subMypListData.pData;
     void *p = data + ((u32 *)data)[4];
 
     return ((u32 *)p)[2];
@@ -57,7 +57,7 @@ INCLUDE_ASM(subMypGetListCount);
 INCLUDE_ASM(subMypGetListEntries);
 s32 msnImageGetCount(void)
 {
-    u8 *data = (u8 *)msnRecordTableData.pData;
+    u8 *data = msnRecordTableData.pData;
     void *p = data + ((u32 *)data)[4];
 
     return ((u32 *)p)[2];

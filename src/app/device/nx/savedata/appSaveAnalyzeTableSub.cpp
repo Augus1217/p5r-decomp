@@ -6,13 +6,13 @@ INCLUDE_ASM(_ZN22appSaveAnalyzeTableSub9SetBufferElm);
 INCLUDE_ASM(_ZN22appSaveAnalyzeTableSub7GetSizeEv);
 INCLUDE_ASM(_ZN22appSaveAnalyzeTableSub5StoreEv);
 INCLUDE_ASM(_ZN22appSaveAnalyzeTableSub4LoadEv);
-u32 *appSaveAnalyzeTableSub::ByteSwap()
+bool appSaveAnalyzeTableSub::ByteSwap()
 {
     u32 *data = reinterpret_cast<u32 *>(m_pData);
     if (data != nullptr)
     {
         appSaveSwapTripleTables(data);
-        return reinterpret_cast<u32 *>(1);
+        return true;
     }
-    return data;
+    return false;
 }

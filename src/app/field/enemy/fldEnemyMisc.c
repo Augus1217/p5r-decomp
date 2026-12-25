@@ -663,7 +663,7 @@ s32 fldEmyMiscGetNoneId(void)
     return 0xFFFF;
 }
 
-u16 fldEmyMiscGetWalkState(fldEnemyNormalWork *pWork)
+s32 fldEmyMiscGetWalkState(fldEnemyNormalWork *pWork)
 {
     s32 ctrlId = pWork->pLayout->ctrlId;
     if (ctrlId == 2)

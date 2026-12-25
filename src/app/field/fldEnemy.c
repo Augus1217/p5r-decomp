@@ -48,7 +48,7 @@ appResrcUnit *fldEnemyResrcRelease(fldEnemyResrc *a0)
 }
 
 INCLUDE_ASM(fldEnemyMoveUpdate);
-s32 fldEnemyCheckEnable(fldEnemyEnableUnit *a0)
+bool fldEnemyCheckEnable(fldEnemyEnableUnit *a0)
 {
     return (a0->flags >> 1) & 1;
 }

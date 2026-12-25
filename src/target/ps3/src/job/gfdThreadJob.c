@@ -412,14 +412,14 @@ INCLUDE_ASM(gfdThJobGeometryCreateJobData);
 void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc)
 {
     if (desc->pBuf != NULL) {
-        gfdGpuBufferRelease((gfdGpuBuffer *)desc->pBuf->pBuffer);
+        gfdGpuBufferRelease(desc->pBuf->pBuffer);
         if (desc->pBuf != NULL) {
             gfdMemFree(desc->pBuf);
             desc->pBuf = NULL;
         }
     }
     if (desc->pVb != NULL) {
-        gfdGpuBufferRelease((gfdGpuBuffer *)desc->pVb->pBuffer);
+        gfdGpuBufferRelease(desc->pVb->pBuffer);
         if (desc->pVb != NULL) {
             gfdMemFree(desc->pVb);
             desc->pVb = NULL;
@@ -430,7 +430,7 @@ void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc)
         if (pCache[1].pBuffer != NULL) {
             gfdGpuBufferRelease((gfdGpuBuffer *)pCache[1].pBuffer);
         } else if (pCache->pData != 0) {
-            gfdMemFree((void *)pCache->pData);
+            gfdMemFree(pCache->pData);
             desc->pCache->pData = 0;
         }
         if (desc->pCache != NULL) {
@@ -443,7 +443,7 @@ void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc)
         if (pTemp[1].pBuffer != NULL) {
             gfdGpuBufferRelease((gfdGpuBuffer *)pTemp[1].pBuffer);
         } else if (pTemp->pData != 0) {
-            gfdMemFree((void *)pTemp->pData);
+            gfdMemFree(pTemp->pData);
             desc->pTemp->pData = 0;
         }
         if (desc->pTemp != NULL) {
@@ -520,22 +520,22 @@ sub_1003B50_ret_t *gfdThJobListSortDesc(gfdThJobListLink *a0)
         return (sub_1003B50_ret_t *)a0;
     }
     s64 *pLink = &a0->pNext;
-    gfdThJobListLink *pSecond = (gfdThJobListLink *)a0->pNext;
+    gfdThJobListLink *pSecond = a0->pNext;
     if (pSecond == NULL) {
         return (sub_1003B50_ret_t *)a0;
     }
-    gfdThJobListLink *pFast = (gfdThJobListLink *)pSecond->pNext;
+    gfdThJobListLink *pFast = pSecond->pNext;
     if (pFast != NULL) {
         for (;;) {
-            gfdThJobListLink *pStep = (gfdThJobListLink *)pFast->pNext;
+            gfdThJobListLink *pStep = pFast->pNext;
             gfdThJobListLink *pPrev = pSecond;
             if (pStep == NULL) {
                 pLink = &pSecond->pNext;
-                pSecond = (gfdThJobListLink *)pSecond->pNext;
+                pSecond = pSecond->pNext;
                 break;
             }
-            pFast = (gfdThJobListLink *)pStep->pNext;
-            pSecond = (gfdThJobListLink *)pSecond->pNext;
+            pFast = pStep->pNext;
+            pSecond = pSecond->pNext;
             if (pFast == NULL) {
                 pLink = &pPrev->pNext;
                 break;

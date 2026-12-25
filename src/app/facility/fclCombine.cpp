@@ -49,7 +49,7 @@ bool fclCmbSkillEffectCheckActive(fclCmbSkillEffectTask *a0)
 }
 
 INCLUDE_ASM(fclCmbMiscSetResultFlag);
-s32 fclCmbMiscTestResultFlag(gfdTask *result, u32 a1)
+u32 fclCmbMiscTestResultFlag(gfdTask *result, u32 a1)
 {
     if (result)
     {
@@ -172,12 +172,12 @@ INCLUDE_ASM(fclCmbRootFadeDraw);
 // 22/36 words differ
 void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *a1)
 {
-    if (gfdTaskFindByName("fclCombine") && (a1->enabled & 1) != 0 && shdPersonaStatusChkEnabled((gfdTask *)a1->pStatusTask) && !shdPersonaStatusChkFlag27((gfdTask *)a1->pStatusTask))
+    if (gfdTaskFindByName("fclCombine") && (a1->enabled & 1) != 0 && shdPersonaStatusChkEnabled(a1->pStatusTask) && !shdPersonaStatusChkFlag27(a1->pStatusTask))
     {
         fclCombineResultCursorWork *pWork = (fclCombineResultCursorWork *)a1->pFlags;
         if (pWork->cursorIndex == pWork->entryCount - 1)
         {
-            fclCmbRootDrawIconPanel((fclIconInfo *)a1->pIcon, 0x56, fclCmbRootGetDrawTarget(), 0.0f, 0.0f);
+            fclCmbRootDrawIconPanel(a1->pIcon, 0x56, fclCmbRootGetDrawTarget(), 0.0f, 0.0f);
         }
     }
 }

@@ -3,7 +3,7 @@
 
 s32 appResrcTableGetEntryId(appResrcTable *a0, u16 a1)
 {
-    u8 *pEntry = (u8 *)a0->pEntries + 140 * a1;
+    u8 *pEntry = a0->pEntries + 140 * a1;
     u16 *pField = (u16 *)pEntry;
     return pField[100 / 2];
 }

@@ -137,7 +137,7 @@ char fldPCCheckCoverMoved(fldPCInfo_t *pPCInfo)
 
 #ifdef NON_MATCHING
 // 5/12 words differ
-void fldPCSetStatusFlag(fldPCStatus *a0, char a1)
+void fldPCSetStatusFlag(fldPCStatus *a0, bool a1)
 {
     if (a0->state == 1)
     {
@@ -710,7 +710,7 @@ INCLUDE_ASM(fldPCStartActSe);
 INCLUDE_ASM(fldPCUpdateAnimEvents);
 #ifdef NON_MATCHING
 // 7/12 words differ
-gfdTask *fldPCSetFlagBit20(gfdTask *result, char a1)
+gfdTask *fldPCSetFlagBit20(gfdTask *result, bool a1)
 {
     bool set = a1 & 1;
     s32 value = set ? 0x100000 : 0;
@@ -721,7 +721,7 @@ gfdTask *fldPCSetFlagBit20(gfdTask *result, char a1)
 #else
 #ifdef NON_MATCHING
 // 6/12 words differ
-gfdTask *fldPCSetFlagBit20(gfdTask *result, char a1)
+gfdTask *fldPCSetFlagBit20(gfdTask *result, bool a1)
 {
     result->workData->unitFlags = (result->workData->unitFlags & ~0x100000) | ((a1 & 1) ? 0x100000 : 0);
     return result;

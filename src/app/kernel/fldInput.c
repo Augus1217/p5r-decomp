@@ -38,7 +38,7 @@ bool appInputStateTestButton(appInputState *a0, s32 a1)
     return (a0->flags & a1) != 0;
 }
 
-s32 appInputSwitchGetBit(appInputSwitch *a0, char a1)
+bool appInputSwitchGetBit(appInputSwitch *a0, char a1)
 {
     return ((u32)a0->bits >> a1) & 1;
 }

@@ -291,9 +291,9 @@ void fldEmyBaseClearStateBits(fldEmyBaseStateBits *a0)
 // 7/20 words differ
 void fldEmyBaseReleaseTask(fldEmyBaseTask *a0, bool a1)
 {
-    bool exists = fldLocalCheckTaskExist((gfdTask *)a0->pTask, a0->taskId) & 1;
+    bool exists = fldLocalCheckTaskExist(a0->pTask, a0->taskId) & 1;
     if (exists) {
-        fldRingBufRelease((gfdTask *)a0->pTask, a1);
+        fldRingBufRelease(a0->pTask, a1);
     }
 }
 #else

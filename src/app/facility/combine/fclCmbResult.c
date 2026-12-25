@@ -111,12 +111,12 @@ void fclCombineRootSetHideFlag(fclCombineRootFlagWork *a0, char a1)
     if ((a1 & 1) != 0) {
         fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 0);
         a0->pFlagState->flags &= ~2u;
-        pFlags = (s32 *)a0->pFlagState->pFlags;
+        pFlags = a0->pFlagState->pFlags;
         value = *pFlags & ~2u;
     } else {
         fclCmbRootStateSetFlag(&stateName__fclCmbRoot, 2, 1);
         a0->pFlagState->flags |= 2u;
-        pFlags = (s32 *)a0->pFlagState->pFlags;
+        pFlags = a0->pFlagState->pFlags;
         value = *pFlags | 2u;
     }
     *pFlags = value;

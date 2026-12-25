@@ -133,7 +133,7 @@ s32 mesGetSelectMessageResult(char Id)
 
 #ifdef NON_MATCHING
 // 10/12 words differ
-s32 mesMiscGetSlotValue(s64 slot)
+s32 mesMiscGetSlotValue(char slot)
 {
     if ((u8)slot > 7)
     {

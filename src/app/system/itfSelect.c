@@ -225,7 +225,7 @@ INCLUDE_ASM(itfSbmTaskRequestClose);
 
 #ifdef NON_MATCHING
 // 3/20 words differ
-gfdTask *frFontSetSbmTask(u64 a0, u64 a1)
+void frFontSetSbmTask(u8 a0)
 {
     u32 slot = a0;
     gfdTask *pTask = gfdTaskFindByName("ITF_MPW_SBM_TASK");
@@ -238,7 +238,6 @@ gfdTask *frFontSetSbmTask(u64 a0, u64 a1)
         pBytes[8] = 0;
         *(u16 *)pWork |= 8;
     }
-    return pTask;
 }
 #else
 INCLUDE_ASM(frFontSetSbmTask);

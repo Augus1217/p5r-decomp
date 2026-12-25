@@ -201,7 +201,7 @@ INCLUDE_ASM(fldPanelWholeMapCloseUpdate);
 INCLUDE_ASM(fldPanelWholeMapOpen);
 #ifdef NON_MATCHING
 // 14/14 words differ
-s32 fldPanelRoadmapSyncCheck(gfdTask *a1)
+bool fldPanelRoadmapSyncCheck(gfdTask *a1)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
 
@@ -214,7 +214,7 @@ s32 fldPanelRoadmapSyncCheck(gfdTask *a1)
 #else
 #ifdef NON_MATCHING
 // 15/16 words differ
-s32 fldPanelRoadmapSyncCheck(gfdTask *a1)
+bool fldPanelRoadmapSyncCheck(gfdTask *a1)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
     if (pWork->phase != 1)
@@ -227,7 +227,7 @@ s32 fldPanelRoadmapSyncCheck(gfdTask *a1)
 #else
 #ifdef NON_MATCHING
 // 15/16 words differ
-s32 fldPanelRoadmapSyncCheck(gfdTask *a1)
+bool fldPanelRoadmapSyncCheck(gfdTask *a1)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
 
@@ -241,7 +241,7 @@ s32 fldPanelRoadmapSyncCheck(gfdTask *a1)
 #else
 #ifdef NON_MATCHING
 // 15/16 words differ
-s32 fldPanelRoadmapSyncCheck(gfdTask *a1)
+bool fldPanelRoadmapSyncCheck(gfdTask *a1)
 {
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
 
