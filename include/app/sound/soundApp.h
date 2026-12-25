@@ -357,6 +357,7 @@ extern s32 soundAppPlayerSelectorLabel[0] HIDDEN;
 extern s32 soundAppPlayerGroupPlayerNum2 HIDDEN;
 extern s32 soundAppPlayerGroupPlayerNum3 HIDDEN;
 extern u32 soundAppPlayerVoiceRequestId[3] HIDDEN;
+extern s32 soundAppPlayerGroup4RequestId HIDDEN;
 extern soundAppTaskWork s_soundAppTaskState HIDDEN;
 extern char s_royalCardPakPath[260] HIDDEN;
 extern appStorageDevice_s *s_royalCardPakFile HIDDEN;

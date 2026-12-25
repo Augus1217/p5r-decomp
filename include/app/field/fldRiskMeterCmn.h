@@ -58,8 +58,10 @@ fldRiskMeterCmnHeader *fldRiskMeterGetCmnBlock(void);
 fldRiskMeterTvSchedule *fldRiskMeterGetTvSchedule(void);
 void *fldRiskMeterGetCmnIndexEntry(u16 index);
 s64 fldRiskMeterGetCmnValue(void);
+extern void *FLD_RISK_METER_ENTRY_TABLE HIDDEN;
 extern void *FLD_RISK_METER_SEARCH_TABLE HIDDEN;
 extern void *FLD_RISK_METER_FLAG_TABLE HIDDEN;
+extern void *FLD_RISK_METER_SCR_NAME_TABLE HIDDEN;
 extern void *FLD_RISK_METER_MENU_TABLE HIDDEN;
 #ifdef __cplusplus
 }

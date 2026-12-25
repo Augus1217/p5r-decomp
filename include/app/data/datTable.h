@@ -1375,6 +1375,7 @@ extern fldGameSaveTable gameSaveTableHead HIDDEN;
 extern fldGameSaveSlot gameSaveSlotHead HIDDEN;
 extern u32 gameSaveSlotWords[68] HIDDEN;
 extern s8 fldOptionWordA[2] HIDDEN;
+extern u8 datTableLoaded HIDDEN;
 extern u8 datTableIsLoaded HIDDEN;
 extern datEnemyAi datEnemyAIEls[783] HIDDEN;
 extern u16 datTableTitleKey HIDDEN;

@@ -112,6 +112,7 @@ void evtCacheNodeMarkActive(evtFileCacheManager *pManager, evtCacheNode *pNode);
 void evtCacheNodeMarkCached(evtFileCacheManager *pManager, evtCacheNode *pNode);
 s64 evtFileCacheFind(evtEntryTable *a0, void *a1);
 void evtEnableFileCache(void);
+extern u8 *evtEnabledFlag HIDDEN;
 #ifdef __cplusplus
 }
 #endif

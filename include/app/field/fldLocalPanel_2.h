@@ -618,6 +618,7 @@ extern fldOutlineEntry fldOutlineTable HIDDEN;
 extern const char *fldPanelMsgFileTaskName;
 extern const char *fldPanelMsgSelDngFiles[2] HIDDEN;
 extern const char *fldPanelMsgSelFieldFiles[2] HIDDEN;
+extern s64 *fldPanelMsgSelBase HIDDEN;
 extern void *fldLocalMenuInputEntryA HIDDEN;
 extern void *fldLocalMenuInputUpEntry HIDDEN;
 extern void *fldLocalMenuInputUpMask HIDDEN;

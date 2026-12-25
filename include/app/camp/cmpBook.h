@@ -475,6 +475,7 @@ extern u32 cmpColorTable[28] HIDDEN;
 extern const char *cmpBookNameTable;
 extern s64 s_cmpBookTaskHandlers[2];
 extern f32 cmpBookFloatTable[33] HIDDEN;
+extern s64 *s_cmpBookTaskArgVtable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

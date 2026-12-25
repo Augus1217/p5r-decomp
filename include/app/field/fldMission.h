@@ -20,6 +20,8 @@ extern btlMissionAcceAuxOrder fldMissionAcceDefaultOrder HIDDEN;
 extern btlMissionAcceAuxOrder fldMissionAcceRequestOrder HIDDEN;
 extern btlMissionAcceAuxOrder fldMissionAcceCueOrder HIDDEN;
 extern btlMissionAcceAuxOrder fldMissionAcceAuxOrder;
+extern s32 *fldMissionAcceResultPtr HIDDEN;
+extern u16 *fldMissionAcceIndexPtr HIDDEN;
 extern void(*fldMissionAcceDrawCallback)(s64, void *) HIDDEN;
 extern void *fldMissionAcceTaskHandle HIDDEN;
 #ifdef __cplusplus

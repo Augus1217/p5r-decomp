@@ -1734,6 +1734,8 @@ extern void(*gameInputHoldVtbl[5])(void) HIDDEN;
 extern const char *utlDebugOverlayLabels[3] HIDDEN;
 extern const char *fldInputTypeNames[9] HIDDEN;
 extern u8 *fldStateFlags HIDDEN;
+extern s32 *gfdBorderOffsetX HIDDEN;
+extern s32 *gfdBorderOffsetY HIDDEN;
 extern s64(*gfdTaskCallbackTable)(s64, char **, void *) HIDDEN;
 extern void(*gfdTaskCallbackIdle)(void) HIDDEN;
 extern void(*utlTaskCallbackDefault)(void) HIDDEN;

@@ -20,6 +20,9 @@ f64 fldEmyBaseTimerTickIdle(void);
 f64 fldEmyBaseTimerUpdateIdle(void);
 f64 fldEmyBaseTimerUpdate(void);
 extern u32 s_appResrcIdleLastLoop HIDDEN;
+extern u32 fldEmyBaseTimerInputLoopCounter HIDDEN;
+extern u32 fldEmyBaseLastLoopCount HIDDEN;
+extern u32 fldEmyBaseTimerIdleLoopCounter HIDDEN;
 extern u32 fldEmyBaseLastLoop HIDDEN;
 extern appWaitState s_appResrcWaitState HIDDEN;
 #ifdef __cplusplus

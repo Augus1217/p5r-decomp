@@ -767,6 +767,7 @@ extern f32 SUB_PARTICLE_RANGE_MIN[3] HIDDEN;
 extern f32 subDefaultFloats[8] HIDDEN;
 extern u32 subWeatherIconIds[6] HIDDEN;
 extern const char *subNameString;
+extern u16 *subValueTable HIDDEN;
 extern fldSubState subState;
 extern void *gameCounterData HIDDEN;
 extern void *subFullscreenKey HIDDEN;

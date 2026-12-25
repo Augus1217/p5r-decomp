@@ -885,6 +885,7 @@ extern s32(*itfBacklogItemProc)(s32, ilist_s *, iitem_s *, void *) HIDDEN;
 extern s64(*itfMesMngListItemCallback)(s32, s64, iitem_s *) HIDDEN;
 extern s64 itfBacklogSpriteHandle HIDDEN;
 extern gfdTexture *itfBacklogTexture HIDDEN;
+extern u8 itfBacklogActive HIDDEN;
 extern void *itfCursorEntryName HIDDEN;
 extern void *itfCursorEntryActions HIDDEN;
 extern void *itfBacklogBackEntryName HIDDEN;

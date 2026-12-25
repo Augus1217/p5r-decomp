@@ -1329,6 +1329,7 @@ extern const char *fclWeaponBonusLabel[11] HIDDEN;
 extern const char *fclWeaponBonusPlus[11] HIDDEN;
 extern const char *fclWeaponBonusMinus[11] HIDDEN;
 extern void(*fclItemFuncTable[12])(void) HIDDEN;
+extern char *fclShopTaskParent HIDDEN;
 extern char fclItemFadeDoneFlag[0] HIDDEN;
 extern u16 fclItemBgRingAngleTable[14] HIDDEN;
 extern fclItemSmokeColorTable fclItemSmokeColors HIDDEN;

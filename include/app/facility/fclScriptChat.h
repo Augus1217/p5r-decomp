@@ -295,6 +295,7 @@ extern s32 itfChatEventId HIDDEN;
 extern const char *cmpFontNameTable[11] HIDDEN;
 extern const char *shdSelectMenuName;
 extern void(*itfChatTaskDrawCallback)(s64, f32 *) HIDDEN;
+extern s64 *shdSelectMenuData HIDDEN;
 extern s64 **fclSelectMenuInputRefs HIDDEN;
 #ifdef __cplusplus
 }

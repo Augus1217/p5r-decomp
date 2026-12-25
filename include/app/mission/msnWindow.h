@@ -735,6 +735,11 @@ extern const char *gameProcOptionName;
 extern void(*mypAwardFuncTable[40])(void) HIDDEN;
 extern const char *subAwardAnnounceTitleByLang[11] HIDDEN;
 extern const char *subAwardGetTitleByLang[11] HIDDEN;
+#ifdef __cplusplus
+extern gameProcOption *gameProcOptionInfo HIDDEN;
+#else
+extern void *gameProcOptionInfo HIDDEN;
+#endif
 extern gfdTask *subFieldTask HIDDEN;
 extern void *subAwardSwitchTopSchoollifeName HIDDEN;
 extern void *subAwardSwitchTopSchoollifeBinding HIDDEN;

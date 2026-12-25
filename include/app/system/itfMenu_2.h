@@ -6095,6 +6095,7 @@ extern u8 ITF_SERIF_VOICE_IDS_BY_COUNT[10] HIDDEN;
 extern u32 itfSerifVoiceTypeIds[5] HIDDEN;
 extern const char *itfGaugeTypeNames[15] HIDDEN;
 extern const char *itfGaugeLevelNames[5] HIDDEN;
+extern s32 subSelectionNo HIDDEN;
 extern const char *royalMinigameFugouCardFileNames[30] HIDDEN;
 extern s32 itfMenuQuadIndexesA[4] HIDDEN;
 extern s32 itfMenuQuadIndexesB[4] HIDDEN;

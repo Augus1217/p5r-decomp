@@ -1188,6 +1188,7 @@ void fldGayaEffectSet(s32 effect);
 s32 fldIsEventDay(s64 a1, s64 a2);
 s32 fldLocalCheckCalendarEnable(s64 a1, s64 a2, s64 a3, s64 a4);
 extern u32 FLD_LOCAL_CAL_TABLE[13] HIDDEN;
+extern s32 fldGayaEffectId HIDDEN;
 #ifdef __cplusplus
 }
 #endif

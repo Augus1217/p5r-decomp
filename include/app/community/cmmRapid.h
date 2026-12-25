@@ -39,6 +39,7 @@ s64 cmmRapidButtonTaskDestroy(gfdTask *a0);
 s32 cmmRapidButtonEventGetState(void);
 void cmmRapidButtonDraw(s64 a0, cmmRapidButtonDrawWork *a1);
 extern u8 cmmRapidButtonDone HIDDEN;
+extern s32 cmmRapidButtonResultCount HIDDEN;
 extern void *cmmRapidButtonTask HIDDEN;
 #ifdef __cplusplus
 }

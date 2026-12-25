@@ -103,6 +103,7 @@ s32 fldOptionGetFlagBit1(void);
 void fldOptionSetFlagBit1(s64 a0);
 s32 cmpCheckProcOptionFlagBit2(void);
 void fldOptionSetFlagBit2(s64 a0);
+extern u32 fldOptionMissionFlags HIDDEN;
 extern u32 datProcOptionGameWord HIDDEN;
 #ifdef __cplusplus
 }

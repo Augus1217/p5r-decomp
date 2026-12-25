@@ -433,6 +433,7 @@ bool btlResidentDataIsReadyEncountEffect(void);
 s64 btlResidentDataReleaseEncountEffectsA(void);
 s64 btlResidentDataReleaseEncountEffects(void);
 void btlResidentDataLoadEncount(void);
+extern u8 *s_battleAffinityPairTable HIDDEN;
 extern const char *btlResidentDataClassPtr HIDDEN;
 extern void *btlResidentDataEffectHeader;
 extern gfw::Effect *btlEffectHandle20 HIDDEN;

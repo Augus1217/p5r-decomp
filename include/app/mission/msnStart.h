@@ -31,6 +31,7 @@ s64 msnStartProc(msnStartStage *a0, s64 a1, s64 a3, s64 a4);
 void msnStartDell(gfdTask *id);
 char checkMsnStart(void);
 void msnStartRenderCallback(void *pData, msnExecuteDrawWork *a1);
+extern char *msnStartTaskName HIDDEN;
 #ifdef __cplusplus
 }
 #endif

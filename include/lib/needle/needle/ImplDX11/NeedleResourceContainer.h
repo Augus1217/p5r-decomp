@@ -2093,6 +2093,9 @@ extern "C" {
 s64 needleRegisterDeviceParams(void);
 extern u32 needleTextureTypeFlagTable[6] HIDDEN;
 extern s32 *needleFreedResourceCount HIDDEN;
+extern s32 *needleReleaseMissA HIDDEN;
+extern s32 *needleReleaseMissB HIDDEN;
+extern s32 *s_NeedleAltCount HIDDEN;
 extern void *needleDeviceBlendParamValue HIDDEN;
 extern gamePostPassParam needleDeviceBlendParam HIDDEN;
 extern gamePostPassParam needleDeviceTarget0Rgba32fParam HIDDEN;

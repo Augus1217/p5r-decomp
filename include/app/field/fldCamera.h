@@ -1861,6 +1861,8 @@ extern u32 FLD_CAMERA_ZOOM_LEVELS[3] HIDDEN;
 extern f32 FLD_CAMERA_TABLE[60] HIDDEN;
 extern f32 fldCameraShakePresetTable[6] HIDDEN;
 extern s32 FLD_CAMERA_PRESET_INDEX[7] HIDDEN;
+extern u16 *fldCameraStickX HIDDEN;
+extern u16 *fldCameraStickY HIDDEN;
 #ifdef __cplusplus
 }
 #endif

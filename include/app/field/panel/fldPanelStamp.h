@@ -412,6 +412,7 @@ extern void(*padDisconnectedDialogEvent)(void) HIDDEN;
 extern void(*appRenderFlagSetCallback)(void) HIDDEN;
 extern void(*appAppletThreadCallback)(void) HIDDEN;
 extern void(*appRenderFlagClearCallback)(void) HIDDEN;
+extern s32 *appButtonGuideData HIDDEN;
 extern s64(*gamePeripheralTaskFunc)(void) HIDDEN;
 extern void(*gamePeripheralLoadBuf)(void) HIDDEN;
 extern s64(*gamePeripheralWorkBuf)(void) HIDDEN;

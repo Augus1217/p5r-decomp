@@ -68,6 +68,7 @@ needleResource *nxOsCreateEvent(s32 a1, s32 a2);
 s64 nxOsDestroyEvent(s64 a1);
 s32 nxOsSignalEvent(s64 a1);
 s32 nxOsWaitEvent(s64 a0, s32 a1);
+extern s32 *needleDebugPrintEnabled HIDDEN;
 extern void *needleRsdxObjectVtable HIDDEN;
 }
 

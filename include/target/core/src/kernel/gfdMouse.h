@@ -21,6 +21,8 @@ void gfdMouseSetEnable(bool enable);
 extern u8 fldSkipCheckFlag HIDDEN;
 extern u8 gfdDataFlag HIDDEN;
 extern s32 gfdDataMode HIDDEN;
+extern s32 *gfdOverrideFlagTable HIDDEN;
+extern s32 *gfdMouseExtraFlagPtr HIDDEN;
 extern u8 fldExtraFlagEnabled HIDDEN;
 #ifdef __cplusplus
 }

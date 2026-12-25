@@ -1923,6 +1923,7 @@ extern u8 fclNameEntryCharWidthTable[31] HIDDEN;
 extern char fclNameEntryKeyCharTable[60] HIDDEN;
 extern s32 fclNameEntryTableN[3] HIDDEN;
 extern const char *fclNameEntryTypeName;
+extern s32 fclNameEntryMessageSetId HIDDEN;
 extern const char *fclNameEntryRowTexts[65] HIDDEN;
 extern char fclNameEntryMode[0] HIDDEN;
 extern char fclNameEntryInputGuard[16] HIDDEN;

@@ -365,6 +365,7 @@ extern s64 cmpRootCreatorVtblInfo[2];
 extern s64(*cmpKeyHelpMouseUpdateCallback)(gfdTask *) HIDDEN;
 extern s64(*cmpKeyHelpMouseEndCallback)(gfdTask *) HIDDEN;
 extern u8 s_CmpGameReady HIDDEN;
+extern u8 s_CmpMainSaveAllowed HIDDEN;
 #ifdef __cplusplus
 }
 #endif

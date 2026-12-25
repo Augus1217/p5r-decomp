@@ -31,6 +31,7 @@ u32 evtCommandUpdate_MESSAGE(evtCommandWork_s *work);
 void evtCommandDestroy_MESSAGE(evtCommandWork_s *work);
 void evtFileParamInit_CAMERA_MOVE_CHARA(evtFileWork_s *a_hFile, evtFileCommandData_s *a_pCommandData);
 void evtFileParamInput_MESSAGE(evtFileCommandData_s *a_pCommandData, evtMessageInputData *a1, u8 a_EndianType, u32 a_FileVersion);
+extern s32 evtMessageSkipState HIDDEN;
 #ifdef __cplusplus
 }
 #endif
