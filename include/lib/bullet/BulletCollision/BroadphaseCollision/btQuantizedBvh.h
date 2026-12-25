@@ -2,37 +2,28 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/bullet/bltConvexConcaveCollisionAlgorithm_types.h"
 
-/// Size 0x78.
+/// Size 0xF8.
 class btOptimizedBvh
 {
 public:
-    f32 m_AabbMinX; ///< 0x8
-    f32 m_AabbMinY; ///< 0xC
-    f32 m_AabbMinZ; ///< 0x10
-    f32 m_AabbMinW; ///< 0x14
-    f32 m_AabbMaxX; ///< 0x18
-    f32 m_AabbMaxY; ///< 0x1C
-    f32 m_AabbMaxZ; ///< 0x20
-    f32 m_AabbMaxW; ///< 0x24
-    f32 m_QuantizeX; ///< 0x28
-    f32 m_QuantizeY; ///< 0x2C
-    f32 m_QuantizeZ; ///< 0x30
-    f32 m_QuantizeW; ///< 0x34
-    s32 m_ContiguousNodeNum; ///< 0x38
-    s32 m_Mode; ///< 0x3C
-    u8 m_UseQuantization; ///< 0x40
-    u8 m_unk41[7]; ///< 0x41
-    s8 m_IsBuilt; ///< 0x48
-    u8 m_unk49[7]; ///< 0x49
-    s32 m_SubtreeHeaderNum; ///< 0x50
-    u8 m_unk54[8]; ///< 0x54
-    s32 m_QuantizedNodeCapacity; ///< 0x5C
-    s32 m_QuantizedNodeNum; ///< 0x60
-    u8 m_unk64[8]; ///< 0x64
-    s32 m_NodeCount; ///< 0x6C
-    s32 m_NodeCapacity; ///< 0x70
-    u8 m_unk74[4]; ///< 0x74
+    f32 m_bvhAabbMin[4]; ///< 0x8
+    f32 m_bvhAabbMax[4]; ///< 0x18
+    f32 m_bvhQuantization[4]; ///< 0x28
+    s32 m_bulletVersion; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    bool m_useQuantization; ///< 0x40
+    u8 unk41[7]; ///< 0x41
+    btAlignedObjectArray<> m_leafNodes; ///< 0x48
+    btAlignedObjectArray<> m_contiguousNodes; ///< 0x68
+    btAlignedObjectArray<> m_quantizedLeafNodes; ///< 0x88
+    btAlignedObjectArray<> m_quantizedContiguousNodes; ///< 0xA8
+    s32 m_traversalMode; ///< 0xC8
+    u8 unkcc[4]; ///< 0xCC
+    btAlignedObjectArray<> m_SubtreeHeaders; ///< 0xD0
+    s32 m_subtreeHeaderCount; ///< 0xF0
+    u8 unkf4[4]; ///< 0xF4
 
     virtual ~btOptimizedBvh();
     virtual s64 btQuantizedBvh_serialize(s64 a0, s64 a1, char a2);
@@ -43,33 +34,23 @@ public:
     btOptimizedBvh();
     s64 serializeInPlace(void *a0, u32 a1, bool a2) const;
 };
-SIZE_ASSERT(btOptimizedBvh, 120);
-OFFSET_ASSERT(btOptimizedBvh, m_AabbMinX, 8);
-OFFSET_ASSERT(btOptimizedBvh, m_AabbMinY, 12);
-OFFSET_ASSERT(btOptimizedBvh, m_AabbMinZ, 16);
-OFFSET_ASSERT(btOptimizedBvh, m_AabbMinW, 20);
-OFFSET_ASSERT(btOptimizedBvh, m_AabbMaxX, 24);
-OFFSET_ASSERT(btOptimizedBvh, m_AabbMaxY, 28);
-OFFSET_ASSERT(btOptimizedBvh, m_AabbMaxZ, 32);
-OFFSET_ASSERT(btOptimizedBvh, m_AabbMaxW, 36);
-OFFSET_ASSERT(btOptimizedBvh, m_QuantizeX, 40);
-OFFSET_ASSERT(btOptimizedBvh, m_QuantizeY, 44);
-OFFSET_ASSERT(btOptimizedBvh, m_QuantizeZ, 48);
-OFFSET_ASSERT(btOptimizedBvh, m_QuantizeW, 52);
-OFFSET_ASSERT(btOptimizedBvh, m_ContiguousNodeNum, 56);
-OFFSET_ASSERT(btOptimizedBvh, m_Mode, 60);
-OFFSET_ASSERT(btOptimizedBvh, m_UseQuantization, 64);
-OFFSET_ASSERT(btOptimizedBvh, m_unk41, 65);
-OFFSET_ASSERT(btOptimizedBvh, m_IsBuilt, 72);
-OFFSET_ASSERT(btOptimizedBvh, m_unk49, 73);
-OFFSET_ASSERT(btOptimizedBvh, m_SubtreeHeaderNum, 80);
-OFFSET_ASSERT(btOptimizedBvh, m_unk54, 84);
-OFFSET_ASSERT(btOptimizedBvh, m_QuantizedNodeCapacity, 92);
-OFFSET_ASSERT(btOptimizedBvh, m_QuantizedNodeNum, 96);
-OFFSET_ASSERT(btOptimizedBvh, m_unk64, 100);
-OFFSET_ASSERT(btOptimizedBvh, m_NodeCount, 108);
-OFFSET_ASSERT(btOptimizedBvh, m_NodeCapacity, 112);
-OFFSET_ASSERT(btOptimizedBvh, m_unk74, 116);
+SIZE_ASSERT(btOptimizedBvh, 248);
+OFFSET_ASSERT(btOptimizedBvh, m_bvhAabbMin, 8);
+OFFSET_ASSERT(btOptimizedBvh, m_bvhAabbMax, 24);
+OFFSET_ASSERT(btOptimizedBvh, m_bvhQuantization, 40);
+OFFSET_ASSERT(btOptimizedBvh, m_bulletVersion, 56);
+OFFSET_ASSERT(btOptimizedBvh, unk3c, 60);
+OFFSET_ASSERT(btOptimizedBvh, m_useQuantization, 64);
+OFFSET_ASSERT(btOptimizedBvh, unk41, 65);
+OFFSET_ASSERT(btOptimizedBvh, m_leafNodes, 72);
+OFFSET_ASSERT(btOptimizedBvh, m_contiguousNodes, 104);
+OFFSET_ASSERT(btOptimizedBvh, m_quantizedLeafNodes, 136);
+OFFSET_ASSERT(btOptimizedBvh, m_quantizedContiguousNodes, 168);
+OFFSET_ASSERT(btOptimizedBvh, m_traversalMode, 200);
+OFFSET_ASSERT(btOptimizedBvh, unkcc, 204);
+OFFSET_ASSERT(btOptimizedBvh, m_SubtreeHeaders, 208);
+OFFSET_ASSERT(btOptimizedBvh, m_subtreeHeaderCount, 240);
+OFFSET_ASSERT(btOptimizedBvh, unkf4, 244);
 
 class btQuantizedBvh
 {

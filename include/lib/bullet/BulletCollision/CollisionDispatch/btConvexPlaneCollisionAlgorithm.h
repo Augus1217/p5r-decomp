@@ -24,6 +24,22 @@ public:
 };
 SIZE_ASSERT(btConvexPlaneCollisionAlgorithm, 8);
 
+/// Size 0x20.
+typedef struct bulletPairAlgoBase_tag
+{
+    s64 vptr; ///< 0x0
+    s64 pAlgorithm; ///< 0x8
+    u8 hasResult; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    s64 pResult; ///< 0x18
+} bulletPairAlgoBase;
+SIZE_ASSERT(bulletPairAlgoBase, 32);
+OFFSET_ASSERT(bulletPairAlgoBase, vptr, 0);
+OFFSET_ASSERT(bulletPairAlgoBase, pAlgorithm, 8);
+OFFSET_ASSERT(bulletPairAlgoBase, hasResult, 16);
+OFFSET_ASSERT(bulletPairAlgoBase, unk11, 17);
+OFFSET_ASSERT(bulletPairAlgoBase, pResult, 24);
+
 /// Size 0x10.
 typedef struct gameContactPointSink_tag
 {
@@ -111,3 +127,23 @@ OFFSET_ASSERT(gameConvexPlaneContactState, unk0, 0);
 OFFSET_ASSERT(gameConvexPlaneContactState, pManifold, 24);
 OFFSET_ASSERT(gameConvexPlaneContactState, isSwapped, 32);
 OFFSET_ASSERT(gameConvexPlaneContactState, unk21, 33);
+
+/// Size 0x20.
+typedef struct gameManifoldArray_tag
+{
+    u8 unk0[4]; ///< 0x0
+    s32 num; ///< 0x4
+    s32 capacity; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pItems; ///< 0x10
+    u8 isDirty; ///< 0x18
+    u8 unk19[7]; ///< 0x19
+} gameManifoldArray;
+SIZE_ASSERT(gameManifoldArray, 32);
+OFFSET_ASSERT(gameManifoldArray, unk0, 0);
+OFFSET_ASSERT(gameManifoldArray, num, 4);
+OFFSET_ASSERT(gameManifoldArray, capacity, 8);
+OFFSET_ASSERT(gameManifoldArray, unkc, 12);
+OFFSET_ASSERT(gameManifoldArray, pItems, 16);
+OFFSET_ASSERT(gameManifoldArray, isDirty, 24);
+OFFSET_ASSERT(gameManifoldArray, unk19, 25);

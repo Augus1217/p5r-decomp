@@ -4,7 +4,7 @@
 #include "forward.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm.h"
 
-/// Size 0x2980.
+/// Size 0x28.
 class btSphereTriangleCollisionAlgorithm : public btActivatingCollisionAlgorithm
 {
 public:
@@ -14,15 +14,26 @@ public:
     public:
         // layout unknown: no IDB struct
         ~CreateFunc();
-        s64 CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &a0, btCollisionObject *a1, btCollisionObject *a2);
+        btCollisionAlgorithm *CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &info, btCollisionObject *body0, btCollisionObject *body1);
     };
+    bool m_ownManifold; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    btPersistentManifold *m_manifoldPtr; ///< 0x18
+    bool m_swapped; ///< 0x20
+    u8 unk21[7]; ///< 0x21
+
     virtual ~btSphereTriangleCollisionAlgorithm();
-    virtual void processCollision(s64 a0, s64 a1, bulletSphereTriangleResult *a2, gameContactPointBuffer *a3);
-    virtual f32 CalculateTimeOfImpact(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3);
-    virtual s64 getAllContactManifolds(gameManifoldArray *a0);
-    btSphereTriangleCollisionAlgorithm(s64 manifold, btCollisionAlgorithmConstructionInfo *info, btCollisionObject *body0, btCollisionObject *body1, bool swapped);
+    btSphereTriangleCollisionAlgorithm(btPersistentManifold *manifold, btCollisionAlgorithmConstructionInfo const&info, btCollisionObject *body0, btCollisionObject *body1, bool swapped);
+    void processCollision(s64 a0, s64 a1, bulletSphereTriangleResult *a2, gameContactPointBuffer *a3);
+    f32 CalculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result);
+    void getAllContactManifolds(gameManifoldArray *manifoldArray);
 };
-SIZE_ASSERT(btSphereTriangleCollisionAlgorithm, 10624);
+SIZE_ASSERT(btSphereTriangleCollisionAlgorithm, 40);
+OFFSET_ASSERT(btSphereTriangleCollisionAlgorithm, m_ownManifold, 16);
+OFFSET_ASSERT(btSphereTriangleCollisionAlgorithm, unk11, 17);
+OFFSET_ASSERT(btSphereTriangleCollisionAlgorithm, m_manifoldPtr, 24);
+OFFSET_ASSERT(btSphereTriangleCollisionAlgorithm, m_swapped, 32);
+OFFSET_ASSERT(btSphereTriangleCollisionAlgorithm, unk21, 33);
 
 /// Size 0x20.
 typedef struct bulletPendingUpdate_tag

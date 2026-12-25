@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "lib/bullet/BulletCollision/CollisionDispatch/btEmptyCollisionAlgorithm.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm.h"
 #include "lib/bullet/BulletCollision/CollisionShapes/btConvexShape.h"
 #include "lib/bullet/BulletCollision/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver.h"
 

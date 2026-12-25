@@ -2,30 +2,101 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/btEmptyAlgorithm/CreateFunc.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm.h"
 
-/// Size 0x8.
-class btConvexConvexAlgorithm
+/// Size 0x40.
+class btConvexConvexAlgorithm : public btActivatingCollisionAlgorithm
 {
 public:
     class CreateFunc;
     /// Size 0x28.
-    class CreateFunc
+    class CreateFunc : public btCollisionAlgorithmCreateFunc
     {
     public:
-        u8 m_unk8[32]; ///< 0x8
+        btConvexPenetrationDepthSolver *m_pdSolver; ///< 0x10
+        btVoronoiSimplexSolver *m_simplexSolver; ///< 0x18
+        s32 m_numPerturbationIterations; ///< 0x20
+        s32 m_minimumPointsPerturbationThreshold; ///< 0x24
 
         virtual ~CreateFunc();
         virtual u64 *CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &a0, btCollisionObject *a1, btCollisionObject *a2);
         CreateFunc(btVoronoiSimplexSolver *a0, btConvexPenetrationDepthSolver *a1);
     };
+    btVoronoiSimplexSolver *m_simplexSolver; ///< 0x10
+    btConvexPenetrationDepthSolver *m_pdSolver; ///< 0x18
+    bool m_ownManifold; ///< 0x20
+    u8 unk21[7]; ///< 0x21
+    btPersistentManifold *m_manifoldPtr; ///< 0x28
+    bool m_lowLevelOfDetail; ///< 0x30
+    u8 unk31[3]; ///< 0x31
+    s32 m_numPerturbationIterations; ///< 0x34
+    s32 m_minimumPointsPerturbationThreshold; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+
     virtual ~btConvexConvexAlgorithm();
-    virtual void processCollision(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3);
-    virtual long double calculateTimeOfImpact(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3);
-    virtual s64 getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *>&a0);
+    virtual void processCollision(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result);
+    virtual f32 calculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result);
+    virtual void getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *>&manifoldArray);
 };
-SIZE_ASSERT(btConvexConvexAlgorithm, 8);
+SIZE_ASSERT(btConvexConvexAlgorithm, 64);
+OFFSET_ASSERT(btConvexConvexAlgorithm, m_simplexSolver, 16);
+OFFSET_ASSERT(btConvexConvexAlgorithm, m_pdSolver, 24);
+OFFSET_ASSERT(btConvexConvexAlgorithm, m_ownManifold, 32);
+OFFSET_ASSERT(btConvexConvexAlgorithm, unk21, 33);
+OFFSET_ASSERT(btConvexConvexAlgorithm, m_manifoldPtr, 40);
+OFFSET_ASSERT(btConvexConvexAlgorithm, m_lowLevelOfDetail, 48);
+OFFSET_ASSERT(btConvexConvexAlgorithm, unk31, 49);
+OFFSET_ASSERT(btConvexConvexAlgorithm, m_numPerturbationIterations, 52);
+OFFSET_ASSERT(btConvexConvexAlgorithm, m_minimumPointsPerturbationThreshold, 56);
+OFFSET_ASSERT(btConvexConvexAlgorithm, unk3c, 60);
 SIZE_ASSERT(btConvexConvexAlgorithm::CreateFunc, 40);
-OFFSET_ASSERT(btConvexConvexAlgorithm::CreateFunc, m_unk8, 8);
+OFFSET_ASSERT(btConvexConvexAlgorithm::CreateFunc, m_pdSolver, 16);
+OFFSET_ASSERT(btConvexConvexAlgorithm::CreateFunc, m_simplexSolver, 24);
+OFFSET_ASSERT(btConvexConvexAlgorithm::CreateFunc, m_numPerturbationIterations, 32);
+OFFSET_ASSERT(btConvexConvexAlgorithm::CreateFunc, m_minimumPointsPerturbationThreshold, 36);
+
+/// Size 0x40.
+struct btDispatcherInfo
+{
+    f32 m_timeStep; ///< 0x0
+    s32 m_stepCount; ///< 0x4
+    s32 m_dispatchFunc; ///< 0x8
+    f32 m_timeOfImpact; ///< 0xC
+    u8 m_useContinuous; ///< 0x10
+    u8 m_unk11[7]; ///< 0x11
+    void *m_debugDraw; ///< 0x18
+    u8 m_enableSatConvex; ///< 0x20
+    u8 m_enableSPU; ///< 0x21
+    u8 m_useEpa; ///< 0x22
+    u8 m_unk23[1]; ///< 0x23
+    f32 m_allowedCcdPenetration; ///< 0x24
+    u8 m_useConvexConservativeDistanceUtil; ///< 0x28
+    u8 m_unk29[3]; ///< 0x29
+    f32 m_convexConservativeDistanceThreshold; ///< 0x2C
+    u8 m_convexMaxDistanceUseCPT; ///< 0x30
+    u8 m_unk31[7]; ///< 0x31
+    void *m_stackAllocator; ///< 0x38
+};
+SIZE_ASSERT(btDispatcherInfo, 64);
+OFFSET_ASSERT(btDispatcherInfo, m_timeStep, 0);
+OFFSET_ASSERT(btDispatcherInfo, m_stepCount, 4);
+OFFSET_ASSERT(btDispatcherInfo, m_dispatchFunc, 8);
+OFFSET_ASSERT(btDispatcherInfo, m_timeOfImpact, 12);
+OFFSET_ASSERT(btDispatcherInfo, m_useContinuous, 16);
+OFFSET_ASSERT(btDispatcherInfo, m_unk11, 17);
+OFFSET_ASSERT(btDispatcherInfo, m_debugDraw, 24);
+OFFSET_ASSERT(btDispatcherInfo, m_enableSatConvex, 32);
+OFFSET_ASSERT(btDispatcherInfo, m_enableSPU, 33);
+OFFSET_ASSERT(btDispatcherInfo, m_useEpa, 34);
+OFFSET_ASSERT(btDispatcherInfo, m_unk23, 35);
+OFFSET_ASSERT(btDispatcherInfo, m_allowedCcdPenetration, 36);
+OFFSET_ASSERT(btDispatcherInfo, m_useConvexConservativeDistanceUtil, 40);
+OFFSET_ASSERT(btDispatcherInfo, m_unk29, 41);
+OFFSET_ASSERT(btDispatcherInfo, m_convexConservativeDistanceThreshold, 44);
+OFFSET_ASSERT(btDispatcherInfo, m_convexMaxDistanceUseCPT, 48);
+OFFSET_ASSERT(btDispatcherInfo, m_unk31, 49);
+OFFSET_ASSERT(btDispatcherInfo, m_stackAllocator, 56);
 
 class btPerturbedContactResult
 {
@@ -150,160 +221,6 @@ OFFSET_ASSERT(bulletMeshShape, m_unk174, 372);
 OFFSET_ASSERT(bulletMeshShape, m_isEnabled, 376);
 OFFSET_ASSERT(bulletMeshShape, m_unk179, 377);
 
-/// Size 0x30.
-typedef struct gameAlgoManifoldCache_tag
-{
-    u8 unk0[32]; ///< 0x0
-    u8 isValid; ///< 0x20
-    u8 unk21[7]; ///< 0x21
-    s64 pNext; ///< 0x28
-} gameAlgoManifoldCache;
-SIZE_ASSERT(gameAlgoManifoldCache, 48);
-OFFSET_ASSERT(gameAlgoManifoldCache, unk0, 0);
-OFFSET_ASSERT(gameAlgoManifoldCache, isValid, 32);
-OFFSET_ASSERT(gameAlgoManifoldCache, unk21, 33);
-OFFSET_ASSERT(gameAlgoManifoldCache, pNext, 40);
-
-/// Size 0x40.
-typedef struct gameCollisionPointPair_tag
-{
-    u8 unk0[24]; ///< 0x0
-    s64 pCache; ///< 0x18
-    u8 unk20[16]; ///< 0x20
-    u8 isSwapped; ///< 0x30
-    u8 unk31[7]; ///< 0x31
-    s64 pUser; ///< 0x38
-} gameCollisionPointPair;
-SIZE_ASSERT(gameCollisionPointPair, 64);
-OFFSET_ASSERT(gameCollisionPointPair, unk0, 0);
-OFFSET_ASSERT(gameCollisionPointPair, pCache, 24);
-OFFSET_ASSERT(gameCollisionPointPair, unk20, 32);
-OFFSET_ASSERT(gameCollisionPointPair, isSwapped, 48);
-OFFSET_ASSERT(gameCollisionPointPair, unk31, 49);
-OFFSET_ASSERT(gameCollisionPointPair, pUser, 56);
-
-/// Size 0x40.
-typedef struct gameConvexCollisionWork_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pDispatcher; ///< 0x8
-    s64 pShapeA; ///< 0x10
-    s64 pShapeB; ///< 0x18
-    u8 isInited; ///< 0x20
-    u8 unk21[7]; ///< 0x21
-    s64 pManifold; ///< 0x28
-    u8 unk30[4]; ///< 0x30
-    s32 subdivNum; ///< 0x34
-    s32 stepLimit; ///< 0x38
-    u8 unk3c[4]; ///< 0x3C
-} gameConvexCollisionWork;
-SIZE_ASSERT(gameConvexCollisionWork, 64);
-OFFSET_ASSERT(gameConvexCollisionWork, unk0, 0);
-OFFSET_ASSERT(gameConvexCollisionWork, pDispatcher, 8);
-OFFSET_ASSERT(gameConvexCollisionWork, pShapeA, 16);
-OFFSET_ASSERT(gameConvexCollisionWork, pShapeB, 24);
-OFFSET_ASSERT(gameConvexCollisionWork, isInited, 32);
-OFFSET_ASSERT(gameConvexCollisionWork, unk21, 33);
-OFFSET_ASSERT(gameConvexCollisionWork, pManifold, 40);
-OFFSET_ASSERT(gameConvexCollisionWork, unk30, 48);
-OFFSET_ASSERT(gameConvexCollisionWork, subdivNum, 52);
-OFFSET_ASSERT(gameConvexCollisionWork, stepLimit, 56);
-OFFSET_ASSERT(gameConvexCollisionWork, unk3c, 60);
-
-/// Size 0x30.
-typedef struct gameConvexConvexAlgoData_tag
-{
-    s64 pVtbl; ///< 0x0
-    s64 pDispatcher; ///< 0x8
-    u8 unk10[16]; ///< 0x10
-    u8 hasManifold; ///< 0x20
-    u8 unk21[7]; ///< 0x21
-    s64 pManifold; ///< 0x28
-} gameConvexConvexAlgoData;
-SIZE_ASSERT(gameConvexConvexAlgoData, 48);
-OFFSET_ASSERT(gameConvexConvexAlgoData, pVtbl, 0);
-OFFSET_ASSERT(gameConvexConvexAlgoData, pDispatcher, 8);
-OFFSET_ASSERT(gameConvexConvexAlgoData, unk10, 16);
-OFFSET_ASSERT(gameConvexConvexAlgoData, hasManifold, 32);
-OFFSET_ASSERT(gameConvexConvexAlgoData, unk21, 33);
-OFFSET_ASSERT(gameConvexConvexAlgoData, pManifold, 40);
-
-/// Size 0x118.
-typedef struct gameConvexSweepA_tag
-{
-    u8 unk0[56]; ///< 0x0
-    f32 startX; ///< 0x38
-    f32 startY; ///< 0x3C
-    f32 startZ; ///< 0x40
-    u8 unk44[52]; ///< 0x44
-    f32 endX; ///< 0x78
-    f32 endY; ///< 0x7C
-    f32 endZ; ///< 0x80
-    u8 unk84[68]; ///< 0x84
-    s64 pShape; ///< 0xC8
-    u8 unkd0[56]; ///< 0xD0
-    f32 hitFraction; ///< 0x108
-    s32 fractionBound; ///< 0x10C
-    f32 radius; ///< 0x110
-    u8 unk114[4]; ///< 0x114
-} gameConvexSweepA;
-SIZE_ASSERT(gameConvexSweepA, 280);
-OFFSET_ASSERT(gameConvexSweepA, unk0, 0);
-OFFSET_ASSERT(gameConvexSweepA, startX, 56);
-OFFSET_ASSERT(gameConvexSweepA, startY, 60);
-OFFSET_ASSERT(gameConvexSweepA, startZ, 64);
-OFFSET_ASSERT(gameConvexSweepA, unk44, 68);
-OFFSET_ASSERT(gameConvexSweepA, endX, 120);
-OFFSET_ASSERT(gameConvexSweepA, endY, 124);
-OFFSET_ASSERT(gameConvexSweepA, endZ, 128);
-OFFSET_ASSERT(gameConvexSweepA, unk84, 132);
-OFFSET_ASSERT(gameConvexSweepA, pShape, 200);
-OFFSET_ASSERT(gameConvexSweepA, unkd0, 208);
-OFFSET_ASSERT(gameConvexSweepA, hitFraction, 264);
-OFFSET_ASSERT(gameConvexSweepA, fractionBound, 268);
-OFFSET_ASSERT(gameConvexSweepA, radius, 272);
-OFFSET_ASSERT(gameConvexSweepA, unk114, 276);
-
-/// Size 0x118.
-typedef struct gameConvexSweepB_tag
-{
-    u8 unk0[8]; ///< 0x0
-    f32 value; ///< 0x8
-    u8 unkc[44]; ///< 0xC
-    f32 startX; ///< 0x38
-    f32 startY; ///< 0x3C
-    f32 startZ; ///< 0x40
-    u8 unk44[52]; ///< 0x44
-    f32 endX; ///< 0x78
-    f32 endY; ///< 0x7C
-    f32 endZ; ///< 0x80
-    u8 unk84[68]; ///< 0x84
-    s64 pShape; ///< 0xC8
-    u8 unkd0[56]; ///< 0xD0
-    s32 hitFraction; ///< 0x108
-    s32 fractionBound; ///< 0x10C
-    f32 radius; ///< 0x110
-    u8 unk114[4]; ///< 0x114
-} gameConvexSweepB;
-SIZE_ASSERT(gameConvexSweepB, 280);
-OFFSET_ASSERT(gameConvexSweepB, unk0, 0);
-OFFSET_ASSERT(gameConvexSweepB, value, 8);
-OFFSET_ASSERT(gameConvexSweepB, unkc, 12);
-OFFSET_ASSERT(gameConvexSweepB, startX, 56);
-OFFSET_ASSERT(gameConvexSweepB, startY, 60);
-OFFSET_ASSERT(gameConvexSweepB, startZ, 64);
-OFFSET_ASSERT(gameConvexSweepB, unk44, 68);
-OFFSET_ASSERT(gameConvexSweepB, endX, 120);
-OFFSET_ASSERT(gameConvexSweepB, endY, 124);
-OFFSET_ASSERT(gameConvexSweepB, endZ, 128);
-OFFSET_ASSERT(gameConvexSweepB, unk84, 132);
-OFFSET_ASSERT(gameConvexSweepB, pShape, 200);
-OFFSET_ASSERT(gameConvexSweepB, unkd0, 208);
-OFFSET_ASSERT(gameConvexSweepB, hitFraction, 264);
-OFFSET_ASSERT(gameConvexSweepB, fractionBound, 268);
-OFFSET_ASSERT(gameConvexSweepB, radius, 272);
-OFFSET_ASSERT(gameConvexSweepB, unk114, 276);
-
 /// Size 0x28.
 typedef struct gameCreateFuncConstructionInfo_tag
 {
@@ -329,39 +246,3 @@ typedef struct gameCreateFuncObjectPair_tag
 SIZE_ASSERT(gameCreateFuncObjectPair, 16);
 OFFSET_ASSERT(gameCreateFuncObjectPair, pVtbl, 0);
 OFFSET_ASSERT(gameCreateFuncObjectPair, pObject, 8);
-
-/// Size 0x20.
-typedef struct gameManifoldArray_tag
-{
-    u8 unk0[4]; ///< 0x0
-    s32 num; ///< 0x4
-    s32 capacity; ///< 0x8
-    u8 unkc[4]; ///< 0xC
-    s64 pItems; ///< 0x10
-    u8 isDirty; ///< 0x18
-    u8 unk19[7]; ///< 0x19
-} gameManifoldArray;
-SIZE_ASSERT(gameManifoldArray, 32);
-OFFSET_ASSERT(gameManifoldArray, unk0, 0);
-OFFSET_ASSERT(gameManifoldArray, num, 4);
-OFFSET_ASSERT(gameManifoldArray, capacity, 8);
-OFFSET_ASSERT(gameManifoldArray, unkc, 12);
-OFFSET_ASSERT(gameManifoldArray, pItems, 16);
-OFFSET_ASSERT(gameManifoldArray, isDirty, 24);
-OFFSET_ASSERT(gameManifoldArray, unk19, 25);
-
-/// Size 0x50.
-typedef struct gameManifoldResultRef_tag
-{
-    s64 pVtbl; ///< 0x0
-    gameManifoldStore *pStore; ///< 0x8
-    u8 unk10[48]; ///< 0x10
-    s64 pHead; ///< 0x40
-    s64 unk48; ///< 0x48
-} gameManifoldResultRef;
-SIZE_ASSERT(gameManifoldResultRef, 80);
-OFFSET_ASSERT(gameManifoldResultRef, pVtbl, 0);
-OFFSET_ASSERT(gameManifoldResultRef, pStore, 8);
-OFFSET_ASSERT(gameManifoldResultRef, unk10, 16);
-OFFSET_ASSERT(gameManifoldResultRef, pHead, 64);
-OFFSET_ASSERT(gameManifoldResultRef, unk48, 72);

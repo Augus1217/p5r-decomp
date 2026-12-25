@@ -4,20 +4,6 @@
 #include "forward.h"
 #include "lib/bullet/BulletCollision/NarrowPhaseCollision/btPersistentManifold.h"
 
-/// Size 0xD0.
-typedef struct bltBodyShape_tag
-{
-    u8 unk0[188]; ///< 0x0
-    s32 dist; ///< 0xBC
-    u8 unkc0[8]; ///< 0xC0
-    s64 pShape; ///< 0xC8
-} bltBodyShape;
-SIZE_ASSERT(bltBodyShape, 208);
-OFFSET_ASSERT(bltBodyShape, unk0, 0);
-OFFSET_ASSERT(bltBodyShape, dist, 188);
-OFFSET_ASSERT(bltBodyShape, unkc0, 192);
-OFFSET_ASSERT(bltBodyShape, pShape, 200);
-
 /// Size 0x2980.
 typedef struct bltCollisionDispatcherData_tag
 {
@@ -166,32 +152,6 @@ SIZE_ASSERT(bltFirstProxy, 208);
 OFFSET_ASSERT(bltFirstProxy, unk0, 0);
 OFFSET_ASSERT(bltFirstProxy, pProxyNode, 200);
 
-/// Size 0xF8.
-typedef struct bltManifoldBody_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s32 flags; ///< 0x8
-    u8 unkc[8]; ///< 0xC
-    s32 contactCount; ///< 0x14
-    s32 contactMax; ///< 0x18
-    u8 unk1c[4]; ///< 0x1C
-    s64 pContacts; ///< 0x20
-    u8 isCached; ///< 0x28
-    u8 unk29[199]; ///< 0x29
-    s64 pBodyOwner; ///< 0xF0
-} bltManifoldBody;
-SIZE_ASSERT(bltManifoldBody, 248);
-OFFSET_ASSERT(bltManifoldBody, unk0, 0);
-OFFSET_ASSERT(bltManifoldBody, flags, 8);
-OFFSET_ASSERT(bltManifoldBody, unkc, 12);
-OFFSET_ASSERT(bltManifoldBody, contactCount, 20);
-OFFSET_ASSERT(bltManifoldBody, contactMax, 24);
-OFFSET_ASSERT(bltManifoldBody, unk1c, 28);
-OFFSET_ASSERT(bltManifoldBody, pContacts, 32);
-OFFSET_ASSERT(bltManifoldBody, isCached, 40);
-OFFSET_ASSERT(bltManifoldBody, unk29, 41);
-OFFSET_ASSERT(bltManifoldBody, pBodyOwner, 240);
-
 /// Size 0x28.
 typedef struct bltManifoldPointers_tag
 {
@@ -270,7 +230,7 @@ public:
 
     virtual ~btCollisionDispatcher();
     virtual s64 findAlgorithm(btCollisionObject *a0, btCollisionObject *a1, btPersistentManifold *a2);
-    virtual s64 getNewManifold(void *a0, void *a1);
+    virtual btPersistentManifold *getNewManifold(btCollisionObject *body0, btCollisionObject *body1);
     virtual s64 releaseManifold(btPersistentManifold *a0);
     virtual s64 clearManifold(btPersistentManifold *a0);
     virtual s64 needsCollision(btCollisionObject *a0, btCollisionObject *a1);

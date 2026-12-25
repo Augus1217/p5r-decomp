@@ -4,7 +4,8 @@
 #include "forward.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm.h"
 
-class btSphereSphereCollisionAlgorithm
+/// Size 0x20.
+class btSphereSphereCollisionAlgorithm : public btActivatingCollisionAlgorithm
 {
 public:
     class CreateFunc;
@@ -13,36 +14,19 @@ public:
     public:
         // layout unknown: no IDB struct
         ~CreateFunc();
-        bulletPairAlgoBase *CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &a0, btCollisionObject *a1, btCollisionObject *a2);
+        btCollisionAlgorithm *CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &info, btCollisionObject *body0, btCollisionObject *body1);
     };
-    ~btSphereSphereCollisionAlgorithm();
-    void processCollision(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3);
-    f32 calculateTimeOfImpact(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3);
-    s64 getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *>&a0);
-};
+    bool m_ownManifold; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    btPersistentManifold *m_manifoldPtr; ///< 0x18
 
-/// Size 0x2980.
-class bulletCompoundShape : public btActivatingCollisionAlgorithm
-{
-public:
-    bulletCompoundShape(s64 a0, u64 *a1, s64 a2, s64 a3);
+    virtual ~btSphereSphereCollisionAlgorithm();
+    virtual void processCollision(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result);
+    virtual f32 calculateTimeOfImpact(btCollisionObject *body0, btCollisionObject *body1, btDispatcherInfo const&info, btManifoldResult *result);
+    virtual void getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *>&manifoldArray);
+    btSphereSphereCollisionAlgorithm(btPersistentManifold *manifold, btCollisionAlgorithmConstructionInfo const&info, btCollisionObject *body0, btCollisionObject *body1);
 };
-SIZE_ASSERT(bulletCompoundShape, 10624);
-
-/// Size 0xD0.
-typedef struct gameSweepBodyState_tag
-{
-    u8 unk0[56]; ///< 0x0
-    f32 posX; ///< 0x38
-    f32 posY; ///< 0x3C
-    f32 posZ; ///< 0x40
-    u8 unk44[132]; ///< 0x44
-    s64 pBody; ///< 0xC8
-} gameSweepBodyState;
-SIZE_ASSERT(gameSweepBodyState, 208);
-OFFSET_ASSERT(gameSweepBodyState, unk0, 0);
-OFFSET_ASSERT(gameSweepBodyState, posX, 56);
-OFFSET_ASSERT(gameSweepBodyState, posY, 60);
-OFFSET_ASSERT(gameSweepBodyState, posZ, 64);
-OFFSET_ASSERT(gameSweepBodyState, unk44, 68);
-OFFSET_ASSERT(gameSweepBodyState, pBody, 200);
+SIZE_ASSERT(btSphereSphereCollisionAlgorithm, 32);
+OFFSET_ASSERT(btSphereSphereCollisionAlgorithm, m_ownManifold, 16);
+OFFSET_ASSERT(btSphereSphereCollisionAlgorithm, unk11, 17);
+OFFSET_ASSERT(btSphereSphereCollisionAlgorithm, m_manifoldPtr, 24);

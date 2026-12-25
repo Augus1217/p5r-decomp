@@ -112,6 +112,20 @@ OFFSET_ASSERT(gameCompoundSweepState, unk28, 40);
 OFFSET_ASSERT(gameCompoundSweepState, isDone, 48);
 OFFSET_ASSERT(gameCompoundSweepState, unk31, 49);
 
+/// Size 0x98.
+typedef struct gameContactPointBuffer_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pManifoldStore; ///< 0x8
+    u8 unk10[128]; ///< 0x10
+    s64 cacheKey; ///< 0x90
+} gameContactPointBuffer;
+SIZE_ASSERT(gameContactPointBuffer, 152);
+OFFSET_ASSERT(gameContactPointBuffer, unk0, 0);
+OFFSET_ASSERT(gameContactPointBuffer, pManifoldStore, 8);
+OFFSET_ASSERT(gameContactPointBuffer, unk10, 16);
+OFFSET_ASSERT(gameContactPointBuffer, cacheKey, 144);
+
 /// Size 0x18.
 typedef struct gameManifoldCache_tag
 {
