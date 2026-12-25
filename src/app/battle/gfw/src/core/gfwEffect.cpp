@@ -11,12 +11,12 @@ INCLUDE_ASM(gfwEffectClone);
 INCLUDE_ASM(gfwEffectIsReady);
 char gfw::Effect::IsAnimationEnd() const
 {
-    return gfdEPLCheckEnd(*reinterpret_cast<gfdEPL *const *>(&m_Color));
+    return gfdEPLCheckEnd(m_pEPL);
 }
 
 f32 gfw::Effect::SetSize(gfw::Vec3 const &scale)
 {
-    return gfdEPLGetScale(*reinterpret_cast<gfdEPLScaleState **>(&m_Color));
+    return gfdEPLGetScale(reinterpret_cast<gfdEPLScaleState *>(m_pEPL));
 }
 
 INCLUDE_ASM(_ZNK3gfw6Effect9IsVisibleEv);
@@ -24,18 +24,18 @@ INCLUDE_ASM(_ZN3gfw6Effect6FadeInEff);
 INCLUDE_ASM(_ZN3gfw6Effect7FadeOutEf);
 void gfw::Effect::SetCulled(char cull)
 {
-    gfdEPLSetVisible(*reinterpret_cast<gfdEPL **>(&m_Color), cull & 1);
+    gfdEPLSetVisible(m_pEPL, cull & 1);
 }
 
 void gfw::Effect::SetRealTime(char b)
 {
-    gfdEPLSetCulled(*reinterpret_cast<gfdEPLCullFlags **>(&m_Color), b & 1);
+    gfdEPLSetCulled(reinterpret_cast<gfdEPLCullFlags *>(m_pEPL), b & 1);
 }
 
 INCLUDE_ASM(_ZNK3gfw6Effect10IsRealTimeEv);
 void gfw::Effect::Reset()
 {
-    gfdEPLReset(*reinterpret_cast<gfdEPL **>(&m_Color));
+    gfdEPLReset(m_pEPL);
 }
 
 INCLUDE_ASM(_ZN3gfw6Effect6UpdateEf);

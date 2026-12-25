@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/gfw/src/core/gfwNode.h"
 
-INCLUDE_ASM(_ZN3gfw4Node22EvaluateWorldTransformEv_0);
+INCLUDE_ASM(_ZN3gfw4NodeC1Ev);
 INCLUDE_ASM(_ZN3gfw4Node8FinalizeEv);
 INCLUDE_ASM(_ZN3gfw4Node11AttachChildERS0_);
 INCLUDE_ASM(_ZN3gfw4Node11DetachChildERS0_);
@@ -16,5 +16,5 @@ INCLUDE_ASM(_ZNK3gfw4Node8GetScaleEv);
 INCLUDE_ASM(_ZNK3gfw4Node15GetAverageScaleEv);
 INCLUDE_ASM(_ZNK3gfw4Node17GetLocalTransformEv);
 INCLUDE_ASM(_ZN3gfw4Node22EvaluateLocalTransformEv);
-INCLUDE_ASM(_ZN3gfw10CameraNodeD1Ev);
-INCLUDE_ASM(_ZN3gfw10CameraNodeD0Ev);
+INCLUDE_ASM(_ZN3gfw4NodeD1Ev);
+INCLUDE_ASM(_ZN3gfw4NodeD0Ev);

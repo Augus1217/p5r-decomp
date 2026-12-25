@@ -140,7 +140,7 @@ INCLUDE_ASM(_ZN3btl4Unit10SetHPGaugeEPNS_7PackageEPv);
 // 27/36 words differ
 gfdVec3 btl::Unit::GetCollisionCenter() const
 {
-    gfw::Matrix4 mtx = m_spActor.m_p->m_pTransformNode->GetLocalTransform();
+    gfw::Matrix4 mtx = m_spActor.m_p->m_pTransform->GetLocalTransform();
     const f32 *center = &m_Collision.m_Center.m_Pnt.x;
     f32 cx = center[0];
     f32 cy = center[1];
@@ -157,7 +157,7 @@ gfdVec3 btl::Unit::GetCollisionCenter() const
 // 27/36 words differ
 gfdVec3 btl::Unit::GetCollisionCenter() const
 {
-    gfw::Matrix4 mtx = m_spActor.m_p->m_pTransformNode->GetLocalTransform();
+    gfw::Matrix4 mtx = m_spActor.m_p->m_pTransform->GetLocalTransform();
     f32 cx = m_Collision.m_Center.m_Pnt.x;
     f32 cy = m_Collision.m_Center.m_Pnt.y;
     f32 cz = m_Collision.m_Center.m_Pnt.z;
@@ -173,7 +173,7 @@ gfdVec3 btl::Unit::GetCollisionCenter() const
 // 27/36 words differ
 gfdVec3 btl::Unit::GetCollisionCenter() const
 {
-    gfw::Matrix4 mtx = m_spActor.m_p->m_pTransformNode->GetLocalTransform();
+    gfw::Matrix4 mtx = m_spActor.m_p->m_pTransform->GetLocalTransform();
     f32 cx = m_Collision.m_Center.m_Pnt.x;
     f32 cy = m_Collision.m_Center.m_Pnt.y;
     f32 cz = m_Collision.m_Center.m_Pnt.z;
@@ -195,7 +195,7 @@ INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionCenterEv);
 // 1/54 words differ
 gfdVec3 btl::Unit::GetCollisionBottomCenter() const
 {
-    gfw::Matrix4 mtx = m_spActor.m_p->m_pTransformNode->GetLocalTransform();
+    gfw::Matrix4 mtx = m_spActor.m_p->m_pTransform->GetLocalTransform();
     f32 cx = m_Collision.m_Center.m_Pnt.x;
     f32 cy = m_Collision.m_Center.m_Pnt.y;
     f32 cz = m_Collision.m_Center.m_Pnt.z;
@@ -216,7 +216,7 @@ gfdVec3 btl::Unit::GetCollisionBottomCenter() const
 // 1/54 words differ
 gfdVec3 btl::Unit::GetCollisionBottomCenter() const
 {
-    gfw::Matrix4 mtx = m_spActor.m_p->m_pTransformNode->GetLocalTransform();
+    gfw::Matrix4 mtx = m_spActor.m_p->m_pTransform->GetLocalTransform();
     f32 cx = m_Collision.m_Center.m_Pnt.x;
     f32 cy = m_Collision.m_Center.m_Pnt.y;
     f32 cz = m_Collision.m_Center.m_Pnt.z;

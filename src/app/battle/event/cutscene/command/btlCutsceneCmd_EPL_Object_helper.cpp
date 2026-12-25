@@ -104,7 +104,7 @@ void btl::event::CutsceneCmd_EPL_Object_helper::Run(btl::event::CutsceneCmdPacka
     u32 helperID = m_nHelperID;
     {
         gfw::SmartPointer<gfw::Effect> spEffect(m_spEffect);
-        gfdMeshAttachObject(pMesh, helperID, *reinterpret_cast<gfdObject **>(&spEffect->m_Color));
+        gfdMeshAttachObject(pMesh, helperID, reinterpret_cast<gfdObject *>(spEffect->m_pEPL));
     }
     m_bRender = true;
 }
@@ -137,7 +137,7 @@ void btl::event::CutsceneCmd_EPL_Object_helper::Reset(btl::event::CutsceneCmdPac
     u32 helperID = m_nHelperID;
     {
         gfw::SmartPointer<gfw::Effect> spEffect(m_spEffect);
-        gfdMeshDetachObject(pMesh, helperID, *reinterpret_cast<gfdObject **>(&spEffect->m_Color));
+        gfdMeshDetachObject(pMesh, helperID, reinterpret_cast<gfdObject *>(spEffect->m_pEPL));
     }
 }
 

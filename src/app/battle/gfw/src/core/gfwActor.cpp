@@ -5,7 +5,7 @@
 
 INCLUDE_ASM(_ZN3gfw5Actor14ReleaseSynchroEv);
 INCLUDE_ASM(_ZN3gfw5Actor18ReleaseSynchroUnitEv);
-INCLUDE_ASM(_ZN12btlMeshActorD0Ev);
+INCLUDE_ASM(_ZN3gfw5ActorD0Ev);
 INCLUDE_ASM(_ZN3gfw5Actor6CreateEPKcc);
 INCLUDE_ASM(_ZN3gfw5Actor6CreateEPKvjc);
 INCLUDE_ASM(_ZN3gfw5Actor6CreateEjiiiicc);
@@ -19,7 +19,7 @@ INCLUDE_ASM(_ZN3gfw5Actor22SetAdditionalAnimationEjjffc);
 INCLUDE_ASM(_ZN3gfw5Actor33SetAdditionalAnimationCurrentTimeEjf);
 char gfw::Actor::ExistsAnimationTranslate() const
 {
-    gfdAnimController *controller = gfdMeshGetAnimController(reinterpret_cast<gfdMesh *>(m_pTransform));
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
     if (controller) {
         return gfdAnimControllerCheckTranslation(controller);
     }
@@ -31,7 +31,7 @@ INCLUDE_ASM(_ZN3gfw5Actor31GetAnimationTranslationDistanceEj);
 INCLUDE_ASM(_ZN3gfw5Actor14GetAnimationNoEj);
 u32 gfw::Actor::GetAnimationCount()
 {
-    gfdAnimController *controller = gfdMeshGetAnimController(reinterpret_cast<gfdMesh *>(m_pTransform));
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
     if (controller) {
         return gfdAnimControllerGetBaseAnimationCount(controller);
     }
@@ -42,7 +42,7 @@ u32 gfw::Actor::GetAnimationCount()
 // 4/8 words differ
 u32 gfw::Actor::GetAdditionalAnimationCount()
 {
-    gfdAnimController *controller = gfdMeshGetAnimController(reinterpret_cast<gfdMesh *>(m_pTransform));
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
     if (controller) {
         return gfdAnimControllerGetAdditionalAnimationCount(controller);
     }
@@ -58,7 +58,7 @@ INCLUDE_ASM(_ZNK3gfw5Actor23GetAnimationCurrentTimeEv);
 INCLUDE_ASM(_ZNK3gfw5Actor20GetAnimationDurationEv);
 f32 gfw::Actor::GetAdditionalAnimationCurrentTime(u32 track) const
 {
-    gfdAnimController *controller = gfdMeshGetAnimController(reinterpret_cast<gfdMesh *>(m_pTransform));
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
     if (controller) {
         return gfdAnimControllerGetBaseAnimationTime(controller, track);
     }
@@ -145,8 +145,8 @@ INCLUDE_ASM(gfwActorSetConcertedPursuitFlag);
 INCLUDE_ASM(gfwActorSetMeshVisible);
 char gfw::Actor::IsSynchroMeshCulled() const
 {
-    if (m_pTransform) {
-        return gfdMeshIsVisible(reinterpret_cast<gfdMesh *>(m_pTransform));
+    if (m_pMesh) {
+        return gfdMeshIsVisible(m_pMesh);
     }
     return 0;
 }

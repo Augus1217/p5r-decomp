@@ -91,4 +91,4 @@ void btlActionReleaseBuffers(void **a1)
 INCLUDE_ASM(btlActionReleaseBuffers);
 #endif
 
-INCLUDE_ASM(_ZN12btlMeshActorD1Ev);
+INCLUDE_ASM(_ZN3gfw5ActorD1Ev);
