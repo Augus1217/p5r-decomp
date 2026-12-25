@@ -296,14 +296,14 @@ OFFSET_ASSERT(gfdEnvironmentDOF, active, 0);
 OFFSET_ASSERT(gfdEnvironmentDOF, unk1, 1);
 OFFSET_ASSERT(gfdEnvironmentDOF, params, 4);
 
-/// Size 0x2C.
+/// Size 0x9C.
 typedef struct gfdEnvironmentHDR_tag
 {
     u8 active; ///< 0x0
     u8 unk1[3]; ///< 0x1
     gfdDeviceHDRParams params; ///< 0x4
 } gfdEnvironmentHDR;
-SIZE_ASSERT(gfdEnvironmentHDR, 44);
+SIZE_ASSERT(gfdEnvironmentHDR, 156);
 OFFSET_ASSERT(gfdEnvironmentHDR, active, 0);
 OFFSET_ASSERT(gfdEnvironmentHDR, unk1, 1);
 OFFSET_ASSERT(gfdEnvironmentHDR, params, 4);

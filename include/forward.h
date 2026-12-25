@@ -12390,6 +12390,7 @@ typedef struct gfdDevBlendOpState_tag gfdDevBlendOpState;
 typedef struct gfdDevCmdConfigTable_tag gfdDevCmdConfigTable;
 typedef struct gfdDevCmdCullEntry_tag gfdDevCmdCullEntry;
 typedef struct gfdDevCmdCullStream_tag gfdDevCmdCullStream;
+typedef struct gfdDevCmdDevice_tag gfdDevCmdDevice;
 typedef struct gfdDevCmdGeometryResState_tag gfdDevCmdGeometryResState;
 typedef struct gfdDevCmdMaterialArgs_tag gfdDevCmdMaterialArgs;
 typedef struct gfdDevCmdMorphArgs_tag gfdDevCmdMorphArgs;
@@ -12424,6 +12425,7 @@ typedef struct gfdDeviceFragmentShaderState_tag gfdDeviceFragmentShaderState;
 typedef struct gfdDeviceGaussKernel_tag gfdDeviceGaussKernel;
 typedef struct gfdDeviceGaussWeights_tag gfdDeviceGaussWeights;
 typedef struct gfdDeviceHDRParams_tag gfdDeviceHDRParams;
+typedef struct gfdDeviceHDRState_tag gfdDeviceHDRState;
 typedef struct gfdDeviceHdrFilter_tag gfdDeviceHdrFilter;
 typedef struct gfdDeviceHdrPassQuery_tag gfdDeviceHdrPassQuery;
 typedef struct gfdDeviceHdrQuery_tag gfdDeviceHdrQuery;
@@ -16613,6 +16615,7 @@ namespace btl { struct Unit_188_t; }
 namespace btl { struct Unit_188_t_0_t; }
 namespace btl { struct Unit_30_t_0_t; }
 namespace btl { struct Unit_30_t_148_t; }
+namespace btl { struct Voice; }
 namespace btl { namespace action { class Participate; } }
 namespace btl { namespace action { struct Participate_7978_t_20_t; } }
 namespace btl { namespace action { struct Participate_7978_t_28_t; } }
@@ -17535,6 +17538,7 @@ namespace gfw { namespace SmartPointer_btl { class Skill_; } }
 namespace gfw { namespace SmartPointer_btl { class TalkLoader_; } }
 namespace gfw { namespace SmartPointer_btl { namespace Unit { class Visible_; } } }
 namespace gfw { namespace SmartPointer_btl { class Unit_; } }
+namespace gfw { namespace SmartPointer_btl { class Voice_; } }
 namespace gfw { namespace SmartPointer_btl { class btlCurve_; } }
 namespace gfw { namespace SmartPointer_btl { class event; } }
 namespace gfw { namespace SmartPointer_gfw { class Actor_; } }

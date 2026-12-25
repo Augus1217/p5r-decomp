@@ -287,13 +287,7 @@ typedef struct evtCommandEnvironmentSceneState_tag
 {
     u8 unk0[588]; ///< 0x0
     gfdEnvironmentHDR hdrState; ///< 0x24C
-    u8 unk278[116]; ///< 0x278
-    s32 unk2ec; ///< 0x2EC
-    s32 unk2f0; ///< 0x2F0
-    s32 unk2f4; ///< 0x2F4
-    s32 unk2f8; ///< 0x2F8
-    f32 unk2fc; ///< 0x2FC
-    s32 unk300; ///< 0x300
+    gfdEnvironmentDOF dofState; ///< 0x2E8
     shdPersonaStatusFlagSet personaStatus; ///< 0x304
     gfdEnvironmentShadow shadowState; ///< 0x31C
     gfdEnvironmentColorCorrect colorCorrectState; ///< 0x350
@@ -306,13 +300,7 @@ typedef struct evtCommandEnvironmentSceneState_tag
 SIZE_ASSERT(evtCommandEnvironmentSceneState, 960);
 OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk0, 0);
 OFFSET_ASSERT(evtCommandEnvironmentSceneState, hdrState, 588);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk278, 632);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2ec, 748);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2f0, 752);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2f4, 756);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2f8, 760);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2fc, 764);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk300, 768);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, dofState, 744);
 OFFSET_ASSERT(evtCommandEnvironmentSceneState, personaStatus, 772);
 OFFSET_ASSERT(evtCommandEnvironmentSceneState, shadowState, 796);
 OFFSET_ASSERT(evtCommandEnvironmentSceneState, colorCorrectState, 848);

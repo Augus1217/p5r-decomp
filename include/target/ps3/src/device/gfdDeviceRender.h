@@ -243,6 +243,738 @@ OFFSET_ASSERT(gfdDevCmdConfigTable, unkdc, 220);
 OFFSET_ASSERT(gfdDevCmdConfigTable, unkf8, 248);
 OFFSET_ASSERT(gfdDevCmdConfigTable, unkfc, 252);
 
+/// Size 0x55B0.
+typedef struct gfdDevCmdDevice_tag
+{
+    u8 pad0[16]; ///< 0x0
+    u32 gfdDeviceRenderSetting41; ///< 0x10
+    u32 gfdDeviceRenderSetting42; ///< 0x14
+    u32 gfdDeviceRenderSetting43; ///< 0x18
+    u32 gfdDeviceRenderSetting44; ///< 0x1C
+    u8 gfdDeviceRenderSetting45; ///< 0x20
+    u8 pad21[23]; ///< 0x21
+    gfdDeviceSurfaceTexture *gfdDeviceRenderSetting46; ///< 0x38
+    gfdDeviceSurfaceTexture *gfdDeviceRenderSetting47; ///< 0x40
+    gfdDeviceSurfaceTexture *gfdDeviceRenderSetting48; ///< 0x48
+    gfdDeviceSurfaceTexture *gfdDeviceRenderSetting49; ///< 0x50
+    gfdDeviceSurfaceTexture *gfdDeviceFrameTargetMain; ///< 0x58
+    gfdDeviceSurfaceTexture *gfdDeviceFrameTargetSub; ///< 0x60
+    gfdDeviceRenderDepthSurface *gfdDeviceRenderSetting50; ///< 0x68
+    gfdDeviceSurfaceTexture *gfdDeviceRenderSetting51; ///< 0x70
+    gfdDeviceSurfaceTexture *gfdDeviceRenderSetting52; ///< 0x78
+    gfdDeviceSurfaceTexture *gfdDeviceRenderSetting53; ///< 0x80
+    f32 gfdDeviceRenderSetting54; ///< 0x88
+    u8 pad8C[4]; ///< 0x8C
+    void *gfdDeviceRenderSetting55; ///< 0x90
+    void *gfdDeviceRenderSetting56; ///< 0x98
+    gfdDeviceSurfaceTexture *gfdDeviceRenderSetting57; ///< 0xA0
+    gfdDeviceSurfaceTexture *gfdDeviceRenderSetting58; ///< 0xA8
+    gfdDeviceRenderDepthSurface *gfdDeviceRenderSetting59; ///< 0xB0
+    gfdDeviceSurfaceTexture *gfdDeviceRenderSetting60; ///< 0xB8
+    u32 gfdDeviceRenderSetting61; ///< 0xC0
+    u8 padC4[4]; ///< 0xC4
+    void *gfdDeviceRenderSetting62; ///< 0xC8
+    void *gfdDeviceRenderSetting63; ///< 0xD0
+    void *gfdDeviceRenderSetting64; ///< 0xD8
+    void *gfdDevCmdVertexBufferState; ///< 0xE0
+    void *gfdDeviceRenderTextureHeap; ///< 0xE8
+    void *gfdDeviceRenderSetting65; ///< 0xF0
+    u8 padF8[12]; ///< 0xF8
+    u32 gfdDeviceRenderSetting66; ///< 0x104
+    u32 gfdSkinnedGeomA; ///< 0x108
+    u32 gfdSkinnedGeomB; ///< 0x10C
+    u8 pad110[16392]; ///< 0x110
+    gfdGpuBuffer *gfdDeviceRenderGpuBuffer; ///< 0x4118
+    gfdDeviceRenderContext *gfdDevCmdStreamState; ///< 0x4120
+    gfdDeviceRenderContext *gfdDevicePostEffectWorkBufferA; ///< 0x4128
+    gfdDeviceRenderContext *gfdDevicePostEffectWorkBufferB; ///< 0x4130
+    gfdDeviceRenderContext *gfdDeviceRenderSetting67; ///< 0x4138
+    gfdDeviceSurfaceTexture *gfdRenderTargetCurrent; ///< 0x4140
+    gfdDeviceRenderDepthSurface *gfdDepthSurfaceCurrent; ///< 0x4148
+    gfdDeviceSurfaceTexture *gfdDeviceRenderColorSurface; ///< 0x4150
+    gfdDeviceRenderDepthSurface *gfdDeviceDepthSurface; ///< 0x4158
+    u64 gfdRenderStateCurrent; ///< 0x4160
+    u8 pad4168[8]; ///< 0x4168
+    void *gfdShaderStateVertex; ///< 0x4170
+    void *gfdShaderStateFragment; ///< 0x4178
+    void *gfdGeometryBufferCurrent; ///< 0x4180
+    u8 pad4188[8]; ///< 0x4188
+    void *gfdDeviceRenderSetting68; ///< 0x4190
+    void *gfdDevCmdFallbackBuffer; ///< 0x4198
+    void *gfdDevCmdEmptyBuffer; ///< 0x41A0
+    void *gfdDeviceRenderSetting69; ///< 0x41A8
+    void *gfdDeviceRenderSetting70; ///< 0x41B0
+    u8 pad41B8[32]; ///< 0x41B8
+    u8 pad41D8[32]; ///< 0x41D8
+    u8 pad41F8[32]; ///< 0x41F8
+    u8 gfdRippleFlareActive; ///< 0x4218
+    u8 pad4219[3]; ///< 0x4219
+    f32 gfdDeviceRenderClearColorValueA; ///< 0x421C
+    u32 gfdDeviceRenderSetting71; ///< 0x4220
+    f32 gfdDeviceRenderClearColorValueB; ///< 0x4224
+    u32 gfdDeviceRenderSetting72; ///< 0x4228
+    u32 gfdDeviceRenderSetting73; ///< 0x422C
+    u32 gfdDeviceRenderSetting74; ///< 0x4230
+    u16 gfdDeviceRenderSetting75; ///< 0x4234
+    u16 gfdDeviceRenderSetting76; ///< 0x4236
+    u64 gfdDeviceRenderSetting77; ///< 0x4238
+    u32 gfdDeviceRenderSetting78; ///< 0x4240
+    u32 gfdViewportDefaultMode; ///< 0x4244
+    u64 gfdViewportDefaultSize; ///< 0x4248
+    u32 gfdViewportDefaultDepthRange; ///< 0x4250
+    u32 gfdViewportDefaultScissor; ///< 0x4254
+    u64 gfdViewportDefaultOrigin; ///< 0x4258
+    u8 pad4260[32]; ///< 0x4260
+    void *gfdPostEffectWork; ///< 0x4280
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectTexture; ///< 0x4288
+    gfdDeviceSurfaceTexture *gfdPostEffectTextureA; ///< 0x4290
+    u8 pad4298[16]; ///< 0x4298
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectTextureCopy; ///< 0x42A8
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectTextureHdr; ///< 0x42B0
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectTextureLdr; ///< 0x42B8
+    u32 gfdDeviceReflectMatA; ///< 0x42C0
+    u32 gfdReflectionFlag; ///< 0x42C4
+    u32 gfdDeviceReflectMatB; ///< 0x42C8
+    u32 gfdDeviceReflectMatC; ///< 0x42CC
+    u32 gfdDeviceReflectMatD; ///< 0x42D0
+    u32 gfdDeviceReflectMatE; ///< 0x42D4
+    u32 gfdDeviceReflectMatF; ///< 0x42D8
+    u32 gfdDeviceReflectMatG; ///< 0x42DC
+    u32 gfdDeviceReflectMatH; ///< 0x42E0
+    u32 gfdDeviceReflectMatI; ///< 0x42E4
+    u32 gfdDeviceReflectMatJ; ///< 0x42E8
+    u32 gfdDeviceReflectMatK; ///< 0x42EC
+    u32 gfdDeviceReflectMatL; ///< 0x42F0
+    u32 gfdDeviceReflectMatM; ///< 0x42F4
+    u32 gfdDeviceReflectMatN; ///< 0x42F8
+    u32 gfdDeviceReflectMatO; ///< 0x42FC
+    gfdDeviceSurfaceTexture *gfdReflectionTexture; ///< 0x4300
+    u8 pad4308[8]; ///< 0x4308
+    gfdDeviceRenderDepthSurface *gfdShadowDepthSurfaceA; ///< 0x4310
+    gfdDeviceRenderDepthSurface *gfdShadowDepthSurfaceB; ///< 0x4318
+    gfdDeviceRenderDepthSurface *gfdShadowDepthSurfaceC; ///< 0x4320
+    gfdDeviceSurfaceTexture *gfdPostEffectTextureB; ///< 0x4328
+    gfdDeviceSurfaceTexture *gfdPostEffectTextureC; ///< 0x4330
+    gfdDeviceSurfaceTexture *gfdPostEffectTextureD; ///< 0x4338
+    u8 pad4340[8]; ///< 0x4340
+    u8 gfdDeviceRenderDirtyFlag; ///< 0x4348
+    u8 pad4349[3]; ///< 0x4349
+    u32 gfdDeviceZBufferState; ///< 0x434C
+    u32 gfdDeviceFrameState; ///< 0x4350
+    u8 pad4354[4]; ///< 0x4354
+    u32 gfdDevicePostEffectTextureA; ///< 0x4358
+    u8 pad435C[4]; ///< 0x435C
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceA; ///< 0x4360
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceB; ///< 0x4368
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceC; ///< 0x4370
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceD; ///< 0x4378
+    void *gfdDevicePostEffectSurfaceE; ///< 0x4380
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceF; ///< 0x4388
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceG; ///< 0x4390
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceH; ///< 0x4398
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceI; ///< 0x43A0
+    u64 gfdHdrSlotA; ///< 0x43A8
+    u64 gfdDevicePostEffectSurfaceJ; ///< 0x43B0
+    u64 gfdHdrSlotB; ///< 0x43B8
+    u32 gfdHdrSlotC; ///< 0x43C0
+    u32 gfdHdrSlotD; ///< 0x43C4
+    u64 gfdDevicePostEffectSurfaceK; ///< 0x43C8
+    u64 gfdDevicePostEffectSurfaceL; ///< 0x43D0
+    u8 pad43D8[8]; ///< 0x43D8
+    u64 gfdDevicePostEffectSurfaceM; ///< 0x43E0
+    u8 pad43E8[8]; ///< 0x43E8
+    u64 gfdDevicePostEffectSurfaceN; ///< 0x43F0
+    u8 pad43F8[8]; ///< 0x43F8
+    u64 gfdDevicePostEffectSurfaceO; ///< 0x4400
+    u8 pad4408[8]; ///< 0x4408
+    u64 gfdDevicePostEffectSurfaceP; ///< 0x4410
+    u8 pad4418[8]; ///< 0x4418
+    u64 gfdDevicePostEffectSurfaceQ; ///< 0x4420
+    u8 pad4428[8]; ///< 0x4428
+    u64 gfdDevicePostEffectSurfaceR; ///< 0x4430
+    u8 pad4438[8]; ///< 0x4438
+    u64 gfdDevicePostEffectSurfaceS; ///< 0x4440
+    u8 pad4448[8]; ///< 0x4448
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceT; ///< 0x4450
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceU; ///< 0x4458
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectSurfaceBA; ///< 0x4460
+    void *gfdDevicePostEffectSurfaceBB; ///< 0x4468
+    u64 gfdHdrSlotE; ///< 0x4470
+    u64 gfdHdrSlotF; ///< 0x4478
+    u64 gfdHdrSlotG; ///< 0x4480
+    u64 gfdHdrSlotH; ///< 0x4488
+    u64 gfdHdrSlotI; ///< 0x4490
+    u64 gfdHdrSlotJ; ///< 0x4498
+    u64 gfdHdrSlotK; ///< 0x44A0
+    u64 gfdHdrSlotL; ///< 0x44A8
+    u64 gfdHdrSlotM; ///< 0x44B0
+    u8 pad44B8[8]; ///< 0x44B8
+    u8 pad44C0[56]; ///< 0x44C0
+    u32 gfdDeviceStarFilterParamSlot00; ///< 0x44F8
+    u32 gfdDeviceStarFilterParamSlot01; ///< 0x44FC
+    u32 gfdDeviceStarFilterParamSlot02; ///< 0x4500
+    u32 gfdDeviceStarFilterParamSlot03; ///< 0x4504
+    u32 gfdDeviceStarFilterParamSlot04; ///< 0x4508
+    u32 gfdDeviceStarFilterParamSlot05; ///< 0x450C
+    u32 gfdDeviceStarFilterParamSlot06; ///< 0x4510
+    u32 gfdDeviceStarFilterParamSlot07; ///< 0x4514
+    u32 gfdDeviceStarFilterParamSlot08; ///< 0x4518
+    u32 gfdDeviceStarFilterParamSlot09; ///< 0x451C
+    u32 gfdDeviceStarFilterParamSlot10; ///< 0x4520
+    u32 gfdDeviceStarFilterParamSlot11; ///< 0x4524
+    u32 gfdDeviceStarFilterParamSlot12; ///< 0x4528
+    u32 gfdDeviceStarFilterParamSlot13; ///< 0x452C
+    u32 gfdDeviceStarFilterParamSlot14; ///< 0x4530
+    u32 gfdDeviceStarFilterParamSlot15; ///< 0x4534
+    u32 gfdDeviceStarFilterParamSlot16; ///< 0x4538
+    u32 gfdDeviceStarFilterParamSlot17; ///< 0x453C
+    u32 gfdDeviceStarFilterParamSlot18; ///< 0x4540
+    u32 gfdDeviceStarFilterParamSlot19; ///< 0x4544
+    u32 gfdDeviceStarFilterParamSlot20; ///< 0x4548
+    u32 gfdDeviceStarFilterParamSlot21; ///< 0x454C
+    u32 gfdDeviceStarFilterParamSlot22; ///< 0x4550
+    u32 gfdDeviceStarFilterParamSlot23; ///< 0x4554
+    u32 gfdDeviceStarFilterParamSlot24; ///< 0x4558
+    u32 gfdDeviceStarFilterParamSlot25; ///< 0x455C
+    u32 gfdDeviceStarFilterParamSlot26; ///< 0x4560
+    u32 gfdDeviceStarFilterParamSlot27; ///< 0x4564
+    u32 gfdDeviceStarFilterParamSlot28; ///< 0x4568
+    u32 gfdDeviceStarFilterParamSlot29; ///< 0x456C
+    u32 gfdDeviceStarFilterParamSlot30; ///< 0x4570
+    u32 gfdDeviceStarFilterParamSlot31; ///< 0x4574
+    u32 gfdDeviceStarFilterParamSlot32; ///< 0x4578
+    u32 gfdDeviceStarFilterParamSlot33; ///< 0x457C
+    u32 gfdDeviceStarFilterParamSlot34; ///< 0x4580
+    u32 gfdDeviceStarFilterParamSlot35; ///< 0x4584
+    u32 gfdDeviceStarFilterParamSlot36; ///< 0x4588
+    u32 gfdDeviceStarFilterParamSlot37; ///< 0x458C
+    u32 gfdDeviceStarFilterParamSlot38; ///< 0x4590
+    u32 gfdDeviceStarFilterParamSlot39; ///< 0x4594
+    u32 gfdStarFilterParamA; ///< 0x4598
+    u32 gfdStarFilterParamB; ///< 0x459C
+    u32 gfdStarFilterParamC; ///< 0x45A0
+    u32 gfdStarFilterParamD; ///< 0x45A4
+    u32 gfdStarFilterParamE; ///< 0x45A8
+    u32 gfdStarFilterParamF; ///< 0x45AC
+    u32 gfdStarFilterParamG; ///< 0x45B0
+    u32 gfdStarFilterParamH; ///< 0x45B4
+    u32 gfdStarFilterParamI; ///< 0x45B8
+    u32 gfdStarFilterParamJ; ///< 0x45BC
+    u32 gfdStarFilterParamK; ///< 0x45C0
+    u32 gfdStarFilterParamL; ///< 0x45C4
+    u32 gfdStarFilterParamM; ///< 0x45C8
+    u32 gfdStarFilterParamN; ///< 0x45CC
+    u32 gfdStarFilterParamO; ///< 0x45D0
+    u32 gfdStarFilterParamP; ///< 0x45D4
+    u32 gfdStarFilterParamQ; ///< 0x45D8
+    u32 gfdStarFilterParamR; ///< 0x45DC
+    u32 gfdStarFilterParamS; ///< 0x45E0
+    u32 gfdStarFilterParamT; ///< 0x45E4
+    u32 gfdStarFilterParamU; ///< 0x45E8
+    u32 gfdStarFilterParamV; ///< 0x45EC
+    u32 gfdStarFilterParamW; ///< 0x45F0
+    u32 gfdStarFilterParamX; ///< 0x45F4
+    u32 gfdStarFilterParamY; ///< 0x45F8
+    u32 gfdStarFilterParamZ; ///< 0x45FC
+    u32 gfdStarFilterParamAA; ///< 0x4600
+    u32 gfdStarFilterParamAB; ///< 0x4604
+    u32 gfdStarFilterParamAC; ///< 0x4608
+    u32 gfdStarFilterParamAD; ///< 0x460C
+    u32 gfdStarFilterParamAE; ///< 0x4610
+    u32 gfdStarFilterParamAF; ///< 0x4614
+    u32 gfdStarFilterParamAG; ///< 0x4618
+    u32 gfdStarFilterParamAH; ///< 0x461C
+    u32 gfdStarFilterParamAI; ///< 0x4620
+    u32 gfdStarFilterParamAJ; ///< 0x4624
+    u32 gfdStarFilterParamAK; ///< 0x4628
+    u32 gfdStarFilterParamAL; ///< 0x462C
+    u32 gfdStarFilterParamAM; ///< 0x4630
+    u32 gfdStarFilterParamAN; ///< 0x4634
+    u32 gfdHdrStarFilterParamA; ///< 0x4638
+    u32 gfdHdrStarFilterParamB; ///< 0x463C
+    u32 gfdHdrStarFilterParamC; ///< 0x4640
+    u32 gfdHdrStarFilterParamD; ///< 0x4644
+    u32 gfdHdrStarFilterParamE; ///< 0x4648
+    u32 gfdHdrStarFilterParamF; ///< 0x464C
+    u32 gfdHdrStarFilterParamG; ///< 0x4650
+    u32 gfdHdrStarFilterParamH; ///< 0x4654
+    u32 gfdHdrStarFilterParamI; ///< 0x4658
+    u32 gfdHdrStarFilterParamJ; ///< 0x465C
+    u32 gfdHdrStarFilterParamK; ///< 0x4660
+    u32 gfdHdrStarFilterParamL; ///< 0x4664
+    u32 gfdHdrStarFilterParamM; ///< 0x4668
+    u32 gfdHdrStarFilterParamN; ///< 0x466C
+    u32 gfdHdrStarFilterParamO; ///< 0x4670
+    u32 gfdHdrStarFilterParamP; ///< 0x4674
+    u32 gfdDevicePostEffectStateA; ///< 0x4678
+    u32 gfdDevicePostEffectStateB; ///< 0x467C
+    f32 gfdDevicePostEffectStateC; ///< 0x4680
+    u32 gfdDevicePostEffectStateD; ///< 0x4684
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectStateE; ///< 0x4688
+    u64 gfdDevicePostEffectStateF; ///< 0x4690
+    u64 gfdDevicePostEffectStateG; ///< 0x4698
+    u64 gfdDevicePostEffectStateH; ///< 0x46A0
+    u32 gfdDevicePostEffectStateI; ///< 0x46A8
+    u8 pad46AC[4]; ///< 0x46AC
+    u64 gfdDevicePostEffectStateJ; ///< 0x46B0
+    gfdDeviceSurfaceTexture *gfdDevicePostEffectStateK; ///< 0x46B8
+    u64 gfdDevicePostEffectStateL; ///< 0x46C0
+    u64 gfdDevicePostEffectStateM; ///< 0x46C8
+    u64 gfdDofStateA; ///< 0x46D0
+    u8 pad46D8[8]; ///< 0x46D8
+    u64 gfdDofStateB; ///< 0x46E0
+    u8 pad46E8[8]; ///< 0x46E8
+    u32 gfdPostEffectParamA; ///< 0x46F0
+    u8 pad46F4[4]; ///< 0x46F4
+    void *gfdPostEffectPtrA; ///< 0x46F8
+    void *gfdPostEffectPtrB; ///< 0x4700
+    gfdDeviceSurfaceTexture *gfdPostEffectTextureE; ///< 0x4708
+    u32 gfdPostEffectParamB; ///< 0x4710
+    u8 pad4714[4]; ///< 0x4714
+    gfdDeviceSurfaceTexture *gfdPostEffectTextureF; ///< 0x4718
+    gfdDeviceSurfaceTexture *gfdPostEffectTextureG; ///< 0x4720
+    u32 gfdDevicePostEffectFlags; ///< 0x4728
+    u8 pad472C[4]; ///< 0x472C
+    void *gfdDeviceRenderPassData; ///< 0x4730
+    void *gfdRenderBufferA; ///< 0x4738
+    void *gfdRenderBufferB; ///< 0x4740
+    u8 gfdRippleFlareFlag; ///< 0x4748
+    u8 pad4749[7]; ///< 0x4749
+    void *gfdDevHizWork; ///< 0x4750
+    f32 gfdViewportScaleX; ///< 0x4758
+    f32 gfdViewportScaleY; ///< 0x475C
+    f32 gfdScreenScaleX; ///< 0x4760
+    f32 gfdScreenScaleY; ///< 0x4764
+    u64 gfdRenderSyncHandleA; ///< 0x4768
+    u32 gfdPostEffectSizeLast[2]; ///< 0x4770
+    u32 gfdPostEffectSize[2]; ///< 0x4778
+    u64 gfdRenderSyncHandleB; ///< 0x4780
+    u64 gfdRenderSyncHandleC; ///< 0x4788
+    u64 gfdRenderSyncHandleD; ///< 0x4790
+    u32 gfdDepthSurfaceFlag; ///< 0x4798
+    u32 gfdDeviceRenderSurfaceMode; ///< 0x479C
+    u8 pad47A0[24]; ///< 0x47A0
+    u8 pad47B8[2024]; ///< 0x47B8
+    u32 gfdTargetResizeFlag; ///< 0x4FA0
+    u8 pad4FA4[4]; ///< 0x4FA4
+    u8 pad4FA8[16]; ///< 0x4FA8
+    u8 pad4FB8[1528]; ///< 0x4FB8
+} gfdDevCmdDevice;
+SIZE_ASSERT(gfdDevCmdDevice, 21936);
+OFFSET_ASSERT(gfdDevCmdDevice, pad0, 0);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting41, 16);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting42, 20);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting43, 24);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting44, 28);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting45, 32);
+OFFSET_ASSERT(gfdDevCmdDevice, pad21, 33);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting46, 56);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting47, 64);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting48, 72);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting49, 80);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceFrameTargetMain, 88);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceFrameTargetSub, 96);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting50, 104);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting51, 112);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting52, 120);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting53, 128);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting54, 136);
+OFFSET_ASSERT(gfdDevCmdDevice, pad8C, 140);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting55, 144);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting56, 152);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting57, 160);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting58, 168);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting59, 176);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting60, 184);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting61, 192);
+OFFSET_ASSERT(gfdDevCmdDevice, padC4, 196);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting62, 200);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting63, 208);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting64, 216);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevCmdVertexBufferState, 224);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderTextureHeap, 232);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting65, 240);
+OFFSET_ASSERT(gfdDevCmdDevice, padF8, 248);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting66, 260);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdSkinnedGeomA, 264);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdSkinnedGeomB, 268);
+OFFSET_ASSERT(gfdDevCmdDevice, pad110, 272);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderGpuBuffer, 16664);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevCmdStreamState, 16672);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectWorkBufferA, 16680);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectWorkBufferB, 16688);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting67, 16696);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdRenderTargetCurrent, 16704);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDepthSurfaceCurrent, 16712);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderColorSurface, 16720);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceDepthSurface, 16728);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdRenderStateCurrent, 16736);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4168, 16744);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdShaderStateVertex, 16752);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdShaderStateFragment, 16760);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdGeometryBufferCurrent, 16768);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4188, 16776);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting68, 16784);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevCmdFallbackBuffer, 16792);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevCmdEmptyBuffer, 16800);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting69, 16808);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting70, 16816);
+OFFSET_ASSERT(gfdDevCmdDevice, pad41B8, 16824);
+OFFSET_ASSERT(gfdDevCmdDevice, pad41D8, 16856);
+OFFSET_ASSERT(gfdDevCmdDevice, pad41F8, 16888);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdRippleFlareActive, 16920);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4219, 16921);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderClearColorValueA, 16924);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting71, 16928);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderClearColorValueB, 16932);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting72, 16936);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting73, 16940);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting74, 16944);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting75, 16948);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting76, 16950);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting77, 16952);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSetting78, 16960);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdViewportDefaultMode, 16964);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdViewportDefaultSize, 16968);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdViewportDefaultDepthRange, 16976);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdViewportDefaultScissor, 16980);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdViewportDefaultOrigin, 16984);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4260, 16992);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectWork, 17024);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectTexture, 17032);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectTextureA, 17040);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4298, 17048);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectTextureCopy, 17064);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectTextureHdr, 17072);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectTextureLdr, 17080);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatA, 17088);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdReflectionFlag, 17092);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatB, 17096);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatC, 17100);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatD, 17104);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatE, 17108);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatF, 17112);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatG, 17116);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatH, 17120);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatI, 17124);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatJ, 17128);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatK, 17132);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatL, 17136);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatM, 17140);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatN, 17144);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceReflectMatO, 17148);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdReflectionTexture, 17152);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4308, 17160);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdShadowDepthSurfaceA, 17168);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdShadowDepthSurfaceB, 17176);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdShadowDepthSurfaceC, 17184);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectTextureB, 17192);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectTextureC, 17200);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectTextureD, 17208);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4340, 17216);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderDirtyFlag, 17224);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4349, 17225);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceZBufferState, 17228);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceFrameState, 17232);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4354, 17236);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectTextureA, 17240);
+OFFSET_ASSERT(gfdDevCmdDevice, pad435C, 17244);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceA, 17248);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceB, 17256);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceC, 17264);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceD, 17272);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceE, 17280);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceF, 17288);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceG, 17296);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceH, 17304);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceI, 17312);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrSlotA, 17320);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceJ, 17328);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrSlotB, 17336);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrSlotC, 17344);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrSlotD, 17348);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceK, 17352);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceL, 17360);
+OFFSET_ASSERT(gfdDevCmdDevice, pad43D8, 17368);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceM, 17376);
+OFFSET_ASSERT(gfdDevCmdDevice, pad43E8, 17384);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceN, 17392);
+OFFSET_ASSERT(gfdDevCmdDevice, pad43F8, 17400);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceO, 17408);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4408, 17416);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceP, 17424);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4418, 17432);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceQ, 17440);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4428, 17448);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceR, 17456);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4438, 17464);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceS, 17472);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4448, 17480);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceT, 17488);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceU, 17496);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceBA, 17504);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectSurfaceBB, 17512);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrSlotE, 17520);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrSlotF, 17528);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrSlotG, 17536);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrSlotH, 17544);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrSlotI, 17552);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrSlotJ, 17560);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrSlotK, 17568);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrSlotL, 17576);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrSlotM, 17584);
+OFFSET_ASSERT(gfdDevCmdDevice, pad44B8, 17592);
+OFFSET_ASSERT(gfdDevCmdDevice, pad44C0, 17600);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot00, 17656);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot01, 17660);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot02, 17664);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot03, 17668);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot04, 17672);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot05, 17676);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot06, 17680);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot07, 17684);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot08, 17688);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot09, 17692);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot10, 17696);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot11, 17700);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot12, 17704);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot13, 17708);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot14, 17712);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot15, 17716);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot16, 17720);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot17, 17724);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot18, 17728);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot19, 17732);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot20, 17736);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot21, 17740);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot22, 17744);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot23, 17748);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot24, 17752);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot25, 17756);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot26, 17760);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot27, 17764);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot28, 17768);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot29, 17772);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot30, 17776);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot31, 17780);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot32, 17784);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot33, 17788);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot34, 17792);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot35, 17796);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot36, 17800);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot37, 17804);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot38, 17808);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceStarFilterParamSlot39, 17812);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamA, 17816);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamB, 17820);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamC, 17824);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamD, 17828);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamE, 17832);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamF, 17836);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamG, 17840);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamH, 17844);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamI, 17848);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamJ, 17852);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamK, 17856);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamL, 17860);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamM, 17864);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamN, 17868);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamO, 17872);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamP, 17876);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamQ, 17880);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamR, 17884);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamS, 17888);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamT, 17892);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamU, 17896);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamV, 17900);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamW, 17904);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamX, 17908);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamY, 17912);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamZ, 17916);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAA, 17920);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAB, 17924);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAC, 17928);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAD, 17932);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAE, 17936);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAF, 17940);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAG, 17944);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAH, 17948);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAI, 17952);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAJ, 17956);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAK, 17960);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAL, 17964);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAM, 17968);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdStarFilterParamAN, 17972);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamA, 17976);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamB, 17980);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamC, 17984);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamD, 17988);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamE, 17992);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamF, 17996);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamG, 18000);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamH, 18004);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamI, 18008);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamJ, 18012);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamK, 18016);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamL, 18020);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamM, 18024);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamN, 18028);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamO, 18032);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdHdrStarFilterParamP, 18036);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectStateA, 18040);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectStateB, 18044);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectStateC, 18048);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectStateD, 18052);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectStateE, 18056);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectStateF, 18064);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectStateG, 18072);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectStateH, 18080);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectStateI, 18088);
+OFFSET_ASSERT(gfdDevCmdDevice, pad46AC, 18092);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectStateJ, 18096);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectStateK, 18104);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectStateL, 18112);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectStateM, 18120);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDofStateA, 18128);
+OFFSET_ASSERT(gfdDevCmdDevice, pad46D8, 18136);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDofStateB, 18144);
+OFFSET_ASSERT(gfdDevCmdDevice, pad46E8, 18152);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectParamA, 18160);
+OFFSET_ASSERT(gfdDevCmdDevice, pad46F4, 18164);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectPtrA, 18168);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectPtrB, 18176);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectTextureE, 18184);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectParamB, 18192);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4714, 18196);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectTextureF, 18200);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectTextureG, 18208);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevicePostEffectFlags, 18216);
+OFFSET_ASSERT(gfdDevCmdDevice, pad472C, 18220);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderPassData, 18224);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdRenderBufferA, 18232);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdRenderBufferB, 18240);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdRippleFlareFlag, 18248);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4749, 18249);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDevHizWork, 18256);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdViewportScaleX, 18264);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdViewportScaleY, 18268);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdScreenScaleX, 18272);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdScreenScaleY, 18276);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdRenderSyncHandleA, 18280);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectSizeLast, 18288);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdPostEffectSize, 18296);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdRenderSyncHandleB, 18304);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdRenderSyncHandleC, 18312);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdRenderSyncHandleD, 18320);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDepthSurfaceFlag, 18328);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdDeviceRenderSurfaceMode, 18332);
+OFFSET_ASSERT(gfdDevCmdDevice, pad47A0, 18336);
+OFFSET_ASSERT(gfdDevCmdDevice, pad47B8, 18360);
+OFFSET_ASSERT(gfdDevCmdDevice, gfdTargetResizeFlag, 20384);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4FA4, 20388);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4FA8, 20392);
+OFFSET_ASSERT(gfdDevCmdDevice, pad4FB8, 20408);
+
+/// Size 0xA4.
+typedef struct gfdDeviceHDRState_tag
+{
+    s32 bloomMode; ///< 0x0
+    f32 adaptedLum; ///< 0x4
+    f32 elapsedTime; ///< 0x8
+    s32 starNumLines; ///< 0xC
+    u8 flag04; ///< 0x10
+    u8 gap2499[3]; ///< 0x11
+    f32 starScale; ///< 0x14
+    f32 starLength; ///< 0x18
+    f32 starGlareCA; ///< 0x1C
+    s32 starGlareSI; ///< 0x20
+    f32 fade; ///< 0x24
+    f32 blendFromX; ///< 0x28
+    f32 blendFromY; ///< 0x2C
+    s32 blendMode; ///< 0x30
+    f32 blendToX; ///< 0x34
+    f32 blendToY; ///< 0x38
+    s32 fadeColorA; ///< 0x3C
+    s32 fadeColorB; ///< 0x40
+    f32 fadeEnd; ///< 0x44
+    f32 fadeStart; ///< 0x48
+    s32 effectParam0; ///< 0x4C
+    s32 effectParam1; ///< 0x50
+    s32 effectFrame; ///< 0x54
+    u8 gap24E0[4]; ///< 0x58
+    f32 curveA0; ///< 0x5C
+    f32 curveA1; ///< 0x60
+    f32 curveA2; ///< 0x64
+    f32 curveB0; ///< 0x68
+    f32 curveB1; ///< 0x6C
+    f32 curveB2; ///< 0x70
+    f32 curveWhite; ///< 0x74
+    u8 toneMap; ///< 0x78
+    u8 starFilter; ///< 0x79
+    u8 adaptedLumAuto; ///< 0x7A
+    u8 glareMode; ///< 0x7B
+    u8 flag05; ///< 0x7C
+    u8 flag06; ///< 0x7D
+    u8 gap2506[2]; ///< 0x7E
+    s32 streakMode; ///< 0x80
+    f32 streakScale; ///< 0x84
+    f32 streakThreshold; ///< 0x88
+    f32 streakLength; ///< 0x8C
+    f32 streakAngle; ///< 0x90
+    s32 blurMode; ///< 0x94
+    f32 blurRadiusX; ///< 0x98
+    s32 blurPassNum; ///< 0x9C
+    f32 blurRadiusY; ///< 0xA0
+} gfdDeviceHDRState;
+SIZE_ASSERT(gfdDeviceHDRState, 164);
+OFFSET_ASSERT(gfdDeviceHDRState, bloomMode, 0);
+OFFSET_ASSERT(gfdDeviceHDRState, adaptedLum, 4);
+OFFSET_ASSERT(gfdDeviceHDRState, elapsedTime, 8);
+OFFSET_ASSERT(gfdDeviceHDRState, starNumLines, 12);
+OFFSET_ASSERT(gfdDeviceHDRState, flag04, 16);
+OFFSET_ASSERT(gfdDeviceHDRState, gap2499, 17);
+OFFSET_ASSERT(gfdDeviceHDRState, starScale, 20);
+OFFSET_ASSERT(gfdDeviceHDRState, starLength, 24);
+OFFSET_ASSERT(gfdDeviceHDRState, starGlareCA, 28);
+OFFSET_ASSERT(gfdDeviceHDRState, starGlareSI, 32);
+OFFSET_ASSERT(gfdDeviceHDRState, fade, 36);
+OFFSET_ASSERT(gfdDeviceHDRState, blendFromX, 40);
+OFFSET_ASSERT(gfdDeviceHDRState, blendFromY, 44);
+OFFSET_ASSERT(gfdDeviceHDRState, blendMode, 48);
+OFFSET_ASSERT(gfdDeviceHDRState, blendToX, 52);
+OFFSET_ASSERT(gfdDeviceHDRState, blendToY, 56);
+OFFSET_ASSERT(gfdDeviceHDRState, fadeColorA, 60);
+OFFSET_ASSERT(gfdDeviceHDRState, fadeColorB, 64);
+OFFSET_ASSERT(gfdDeviceHDRState, fadeEnd, 68);
+OFFSET_ASSERT(gfdDeviceHDRState, fadeStart, 72);
+OFFSET_ASSERT(gfdDeviceHDRState, effectParam0, 76);
+OFFSET_ASSERT(gfdDeviceHDRState, effectParam1, 80);
+OFFSET_ASSERT(gfdDeviceHDRState, effectFrame, 84);
+OFFSET_ASSERT(gfdDeviceHDRState, gap24E0, 88);
+OFFSET_ASSERT(gfdDeviceHDRState, curveA0, 92);
+OFFSET_ASSERT(gfdDeviceHDRState, curveA1, 96);
+OFFSET_ASSERT(gfdDeviceHDRState, curveA2, 100);
+OFFSET_ASSERT(gfdDeviceHDRState, curveB0, 104);
+OFFSET_ASSERT(gfdDeviceHDRState, curveB1, 108);
+OFFSET_ASSERT(gfdDeviceHDRState, curveB2, 112);
+OFFSET_ASSERT(gfdDeviceHDRState, curveWhite, 116);
+OFFSET_ASSERT(gfdDeviceHDRState, toneMap, 120);
+OFFSET_ASSERT(gfdDeviceHDRState, starFilter, 121);
+OFFSET_ASSERT(gfdDeviceHDRState, adaptedLumAuto, 122);
+OFFSET_ASSERT(gfdDeviceHDRState, glareMode, 123);
+OFFSET_ASSERT(gfdDeviceHDRState, flag05, 124);
+OFFSET_ASSERT(gfdDeviceHDRState, flag06, 125);
+OFFSET_ASSERT(gfdDeviceHDRState, gap2506, 126);
+OFFSET_ASSERT(gfdDeviceHDRState, streakMode, 128);
+OFFSET_ASSERT(gfdDeviceHDRState, streakScale, 132);
+OFFSET_ASSERT(gfdDeviceHDRState, streakThreshold, 136);
+OFFSET_ASSERT(gfdDeviceHDRState, streakLength, 140);
+OFFSET_ASSERT(gfdDeviceHDRState, streakAngle, 144);
+OFFSET_ASSERT(gfdDeviceHDRState, blurMode, 148);
+OFFSET_ASSERT(gfdDeviceHDRState, blurRadiusX, 152);
+OFFSET_ASSERT(gfdDeviceHDRState, blurPassNum, 156);
+OFFSET_ASSERT(gfdDeviceHDRState, blurRadiusY, 160);
+
 /// Size 0x220.
 typedef struct gfdDeviceObjectBody_tag
 {
@@ -1606,22 +2338,7 @@ typedef struct gfdGlobal_tag
     void *gfdCameraParams; ///< 0x2470
     void *gfdEnvLightParams; ///< 0x2478
     void *gfdSceneLightData; ///< 0x2480
-    u32 gfdSceneLightCount; ///< 0x2488
-    u32 gfdDevicePostEffectParamG; ///< 0x248C
-    u32 unk2490; ///< 0x2490
-    u32 gfdDevicePostEffectParamH; ///< 0x2494
-    u8 pad2498[4]; ///< 0x2498
-    u32 gfdDevicePostEffectParamJ; ///< 0x249C
-    u32 unk24A0; ///< 0x24A0
-    u32 gfdDevicePostEffectParamK; ///< 0x24A4
-    u32 unk24A8; ///< 0x24A8
-    f32 gfdDevicePostEffectParamL; ///< 0x24AC
-    u32 unk24B0; ///< 0x24B0
-    u32 gfdDevicePostEffectParamM; ///< 0x24B4
-    u32 unk24B8; ///< 0x24B8
-    u8 pad24BC[68]; ///< 0x24BC
-    void *gfdSceneLightOverrideFlags; ///< 0x2500
-    u8 pad2508[36]; ///< 0x2508
+    gfdDeviceHDRState hdrState; ///< 0x2488
     u32 gfdRenderFlags; ///< 0x252C
     u8 pad2530[12]; ///< 0x2530
     gfdDeviceDofGetParams gfdDofParams; ///< 0x253C
@@ -2115,22 +2832,7 @@ OFFSET_ASSERT(gfdGlobal, gfdFogRange, 9320);
 OFFSET_ASSERT(gfdGlobal, gfdCameraParams, 9328);
 OFFSET_ASSERT(gfdGlobal, gfdEnvLightParams, 9336);
 OFFSET_ASSERT(gfdGlobal, gfdSceneLightData, 9344);
-OFFSET_ASSERT(gfdGlobal, gfdSceneLightCount, 9352);
-OFFSET_ASSERT(gfdGlobal, gfdDevicePostEffectParamG, 9356);
-OFFSET_ASSERT(gfdGlobal, unk2490, 9360);
-OFFSET_ASSERT(gfdGlobal, gfdDevicePostEffectParamH, 9364);
-OFFSET_ASSERT(gfdGlobal, pad2498, 9368);
-OFFSET_ASSERT(gfdGlobal, gfdDevicePostEffectParamJ, 9372);
-OFFSET_ASSERT(gfdGlobal, unk24A0, 9376);
-OFFSET_ASSERT(gfdGlobal, gfdDevicePostEffectParamK, 9380);
-OFFSET_ASSERT(gfdGlobal, unk24A8, 9384);
-OFFSET_ASSERT(gfdGlobal, gfdDevicePostEffectParamL, 9388);
-OFFSET_ASSERT(gfdGlobal, unk24B0, 9392);
-OFFSET_ASSERT(gfdGlobal, gfdDevicePostEffectParamM, 9396);
-OFFSET_ASSERT(gfdGlobal, unk24B8, 9400);
-OFFSET_ASSERT(gfdGlobal, pad24BC, 9404);
-OFFSET_ASSERT(gfdGlobal, gfdSceneLightOverrideFlags, 9472);
-OFFSET_ASSERT(gfdGlobal, pad2508, 9480);
+OFFSET_ASSERT(gfdGlobal, hdrState, 9352);
 OFFSET_ASSERT(gfdGlobal, gfdRenderFlags, 9516);
 OFFSET_ASSERT(gfdGlobal, pad2530, 9520);
 OFFSET_ASSERT(gfdGlobal, gfdDofParams, 9532);
@@ -2639,7 +3341,7 @@ bool gfdMatchWildcard(u8 *a1, u8 *a2);
 extern gfdRenderOutlineParam gfdDeviceRenderBeginOutlineParams HIDDEN;
 extern f32 gfdFogModeScaleTable[3] HIDDEN;
 extern gfdGlobal *appResrcSysBase HIDDEN;
-extern void *gfdDevCmdDeviceTable HIDDEN;
+extern gfdDevCmdDevice *gfdDevCmdDeviceTable HIDDEN;
 extern gfdCmdBuffer *gfdDeviceRenderCmdBuffer HIDDEN;
 extern gfdResources *gfdDeviceRenderResourceHeap HIDDEN;
 extern gfdDeviceRenderContext *gfdDeviceRenderSetting24 HIDDEN;

@@ -257,30 +257,64 @@ OFFSET_ASSERT(gfdDeviceGaussWeights, weightGMid, 228);
 OFFSET_ASSERT(gfdDeviceGaussWeights, weightGPacked, 232);
 OFFSET_ASSERT(gfdDeviceGaussWeights, unkec, 240);
 
-/// Size 0x28.
+/// Size 0x98.
 typedef struct gfdDeviceHDRParams_tag
 {
     u8 toneMap; ///< 0x0
     u8 starFilter; ///< 0x1
     u8 adaptedLumAuto; ///< 0x2
-    s8 glareMode; ///< 0x3
-    f32 middleGray; ///< 0x4
-    f32 bloomScale; ///< 0x8
+    u8 glareMode; ///< 0x3
+    u8 flag04; ///< 0x4
+    u8 flag05; ///< 0x5
+    u8 flag06; ///< 0x6
+    u8 pad07[1]; ///< 0x7
+    s32 bloomMode; ///< 0x8
     f32 adaptedLum; ///< 0xC
     f32 elapsedTime; ///< 0x10
     s32 starNumLines; ///< 0x14
     f32 starScale; ///< 0x18
     f32 starLength; ///< 0x1C
     f32 starGlareCA; ///< 0x20
-    f32 starGlareSI; ///< 0x24
+    s32 starGlareSI; ///< 0x24
+    f32 blendFromX; ///< 0x28
+    f32 blendFromY; ///< 0x2C
+    s32 blendMode; ///< 0x30
+    f32 blendToX; ///< 0x34
+    f32 blendToY; ///< 0x38
+    s32 fadeColorA; ///< 0x3C
+    s32 fadeColorB; ///< 0x40
+    f32 fadeEnd; ///< 0x44
+    f32 fadeStart; ///< 0x48
+    s32 effectParam0; ///< 0x4C
+    s32 effectParam1; ///< 0x50
+    s32 effectFrame; ///< 0x54
+    f32 curveA0; ///< 0x58
+    f32 curveA1; ///< 0x5C
+    f32 curveA2; ///< 0x60
+    f32 curveB0; ///< 0x64
+    f32 curveB1; ///< 0x68
+    f32 curveB2; ///< 0x6C
+    f32 curveWhite; ///< 0x70
+    s32 streakMode; ///< 0x74
+    f32 streakScale; ///< 0x78
+    f32 streakThreshold; ///< 0x7C
+    f32 streakLength; ///< 0x80
+    f32 streakAngle; ///< 0x84
+    s32 blurMode; ///< 0x88
+    f32 blurRadiusX; ///< 0x8C
+    s32 blurPassNum; ///< 0x90
+    f32 blurRadiusY; ///< 0x94
 } gfdDeviceHDRParams;
-SIZE_ASSERT(gfdDeviceHDRParams, 40);
+SIZE_ASSERT(gfdDeviceHDRParams, 152);
 OFFSET_ASSERT(gfdDeviceHDRParams, toneMap, 0);
 OFFSET_ASSERT(gfdDeviceHDRParams, starFilter, 1);
 OFFSET_ASSERT(gfdDeviceHDRParams, adaptedLumAuto, 2);
 OFFSET_ASSERT(gfdDeviceHDRParams, glareMode, 3);
-OFFSET_ASSERT(gfdDeviceHDRParams, middleGray, 4);
-OFFSET_ASSERT(gfdDeviceHDRParams, bloomScale, 8);
+OFFSET_ASSERT(gfdDeviceHDRParams, flag04, 4);
+OFFSET_ASSERT(gfdDeviceHDRParams, flag05, 5);
+OFFSET_ASSERT(gfdDeviceHDRParams, flag06, 6);
+OFFSET_ASSERT(gfdDeviceHDRParams, pad07, 7);
+OFFSET_ASSERT(gfdDeviceHDRParams, bloomMode, 8);
 OFFSET_ASSERT(gfdDeviceHDRParams, adaptedLum, 12);
 OFFSET_ASSERT(gfdDeviceHDRParams, elapsedTime, 16);
 OFFSET_ASSERT(gfdDeviceHDRParams, starNumLines, 20);
@@ -288,6 +322,34 @@ OFFSET_ASSERT(gfdDeviceHDRParams, starScale, 24);
 OFFSET_ASSERT(gfdDeviceHDRParams, starLength, 28);
 OFFSET_ASSERT(gfdDeviceHDRParams, starGlareCA, 32);
 OFFSET_ASSERT(gfdDeviceHDRParams, starGlareSI, 36);
+OFFSET_ASSERT(gfdDeviceHDRParams, blendFromX, 40);
+OFFSET_ASSERT(gfdDeviceHDRParams, blendFromY, 44);
+OFFSET_ASSERT(gfdDeviceHDRParams, blendMode, 48);
+OFFSET_ASSERT(gfdDeviceHDRParams, blendToX, 52);
+OFFSET_ASSERT(gfdDeviceHDRParams, blendToY, 56);
+OFFSET_ASSERT(gfdDeviceHDRParams, fadeColorA, 60);
+OFFSET_ASSERT(gfdDeviceHDRParams, fadeColorB, 64);
+OFFSET_ASSERT(gfdDeviceHDRParams, fadeEnd, 68);
+OFFSET_ASSERT(gfdDeviceHDRParams, fadeStart, 72);
+OFFSET_ASSERT(gfdDeviceHDRParams, effectParam0, 76);
+OFFSET_ASSERT(gfdDeviceHDRParams, effectParam1, 80);
+OFFSET_ASSERT(gfdDeviceHDRParams, effectFrame, 84);
+OFFSET_ASSERT(gfdDeviceHDRParams, curveA0, 88);
+OFFSET_ASSERT(gfdDeviceHDRParams, curveA1, 92);
+OFFSET_ASSERT(gfdDeviceHDRParams, curveA2, 96);
+OFFSET_ASSERT(gfdDeviceHDRParams, curveB0, 100);
+OFFSET_ASSERT(gfdDeviceHDRParams, curveB1, 104);
+OFFSET_ASSERT(gfdDeviceHDRParams, curveB2, 108);
+OFFSET_ASSERT(gfdDeviceHDRParams, curveWhite, 112);
+OFFSET_ASSERT(gfdDeviceHDRParams, streakMode, 116);
+OFFSET_ASSERT(gfdDeviceHDRParams, streakScale, 120);
+OFFSET_ASSERT(gfdDeviceHDRParams, streakThreshold, 124);
+OFFSET_ASSERT(gfdDeviceHDRParams, streakLength, 128);
+OFFSET_ASSERT(gfdDeviceHDRParams, streakAngle, 132);
+OFFSET_ASSERT(gfdDeviceHDRParams, blurMode, 136);
+OFFSET_ASSERT(gfdDeviceHDRParams, blurRadiusX, 140);
+OFFSET_ASSERT(gfdDeviceHDRParams, blurPassNum, 144);
+OFFSET_ASSERT(gfdDeviceHDRParams, blurRadiusY, 148);
 
 /// Size 0x10.
 typedef struct gfdPostEffectParam_tag

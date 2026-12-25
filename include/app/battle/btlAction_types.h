@@ -151,6 +151,19 @@ OFFSET_ASSERT(gfw::SmartPointer_btl::Animation_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
+namespace gfw { namespace SmartPointer_btl { 
+/// Size 0x20.
+class Voice_ : public gfw::SmartPointerBase
+{
+public:
+    btl::Voice *m_p; ///< 0x18
+};
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::Voice_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Voice_, m_p, 24);
+#endif
+
+#ifdef __cplusplus
 namespace gfw { 
 /// Size 0x20.
 template <class T0>
@@ -352,7 +365,7 @@ public:
     gfw::Fiber *m_pFiber; ///< 0x38
     gfw::SmartPointer<btl::AI> m_spAI; ///< 0x40
     gfw::SmartPointer<btl::Animation> m_spAnimation; ///< 0x60
-    gfw::SmartPointer<> m_spVoice; ///< 0x80
+    gfw::SmartPointer<btl::Voice> m_spVoice; ///< 0x80
     btlActionUnitRefGroup *m_pUnitRefGroup; ///< 0xA0
     btl::Action::StatusEffect m_StatusEffect; ///< 0xA8
     btl::Action::IconEffect m_IconEffect; ///< 0x150
@@ -9410,7 +9423,7 @@ public:
     gfw::Fiber *m_pFiber; ///< 0x38
     gfw::SmartPointer<btl::AI> m_spAI; ///< 0x40
     gfw::SmartPointer<btl::Animation> m_spAnimation; ///< 0x60
-    gfw::SmartPointer<> m_spVoice; ///< 0x80
+    gfw::SmartPointer<btl::Voice> m_spVoice; ///< 0x80
     btlActionUnitRefGroup *m_pUnitRefGroup; ///< 0xA0
     btl::Action::StatusEffect m_StatusEffect; ///< 0xA8
     btl::Action::IconEffect m_IconEffect; ///< 0x150
