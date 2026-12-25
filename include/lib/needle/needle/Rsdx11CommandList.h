@@ -33,7 +33,7 @@ OFFSET_ASSERT(needleCommandAllocator, pCmdBuffer, 232);
 typedef struct needleCommandBufferState_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pMappedList; ///< 0x10
+    void *pMappedList; ///< 0x10
     u8 unk18[8]; ///< 0x18
     needleAllocatorRecord mappedRecord; ///< 0x20
     u8 unk28[192]; ///< 0x28

@@ -105,7 +105,7 @@ gfdTask *itfSbmTaskRequestOpen(void);
 s32 itfMsgSbmTaskIsActive(void);
 void itfMsgSbmTaskReset(void);
 gfdTask *itfSbmTaskRequestClose(void);
-gfdTask *frFontSetSbmTask(u64 a0, u64 a1);
+void frFontSetSbmTask(u8 slotIndex);
 gfdTask *itfSbmTaskGetSelection(u8 *a1, u8 *a2);
 void frFontSetItfData(s64 a0);
 s64 itfSelectButtonTaskCreate(void);

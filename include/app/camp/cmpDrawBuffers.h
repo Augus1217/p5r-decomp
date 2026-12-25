@@ -4,26 +4,6 @@
 #include "forward.h"
 
 /// Size 0x50.
-typedef struct cmpBuffersNext_tag
-{
-    u8 unk0[72]; ///< 0x0
-    s64 pPrev; ///< 0x48
-} cmpBuffersNext;
-SIZE_ASSERT(cmpBuffersNext, 80);
-OFFSET_ASSERT(cmpBuffersNext, unk0, 0);
-OFFSET_ASSERT(cmpBuffersNext, pPrev, 72);
-
-/// Size 0x48.
-typedef struct cmpBuffersPrev_tag
-{
-    u8 unk0[64]; ///< 0x0
-    s64 pNext; ///< 0x40
-} cmpBuffersPrev;
-SIZE_ASSERT(cmpBuffersPrev, 72);
-OFFSET_ASSERT(cmpBuffersPrev, unk0, 0);
-OFFSET_ASSERT(cmpBuffersPrev, pNext, 64);
-
-/// Size 0x50.
 typedef struct cmpBuffers_tag
 {
     s32 flags; ///< 0x0
@@ -32,8 +12,8 @@ typedef struct cmpBuffers_tag
     s64 pCache; ///< 0x10
     s64 pExtra; ///< 0x18
     u8 unk20[32]; ///< 0x20
-    cmpBuffersNext *pNext; ///< 0x40
-    cmpBuffersPrev *pPrev; ///< 0x48
+    cmpBuffers *pNext; ///< 0x40
+    cmpBuffers *pPrev; ///< 0x48
 } cmpBuffers;
 SIZE_ASSERT(cmpBuffers, 80);
 OFFSET_ASSERT(cmpBuffers, flags, 0);

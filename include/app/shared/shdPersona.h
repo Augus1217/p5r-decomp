@@ -11719,7 +11719,7 @@ s64 shdPersonaStatusResetSklCursor(gfdTask *result);
 void shdPersonaStatusNop_0(void);
 s64 shdPersonaStatusSetStatusFlags(gfdTask *a1, s16 a2, char a3);
 s64 shdPersonaStatusInitBonusEffect(gfdTask *a1, char a2);
-s32 shdPersonaStatusChkFlag27(gfdTask *a0);
+bool shdPersonaStatusChkFlag27(gfdTask *pTask);
 s64 shdPersonaSkillSwapSeqEnd(gfdTask *a0, u64 a1);
 s64 shdPersonaStatusRestartEffects(gfdTask *a0, u64 a1);
 s64 shdPersonaStatusInitStripeA(gfdTask *a0);

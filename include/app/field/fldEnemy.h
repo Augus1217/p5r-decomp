@@ -613,7 +613,7 @@ void fldEnemyInfoRelease(fldEmyInfo_t *pEmyInfo);
 void fldEnemyResrcSetup(appResrcUnit **resrc, appResrcUnit *node, appResrcUnit *mesh);
 appResrcUnit *fldEnemyResrcRelease(fldEnemyResrc *a0);
 void fldEnemyMoveUpdate(gfdTask *id, long double deltaTime);
-s32 fldEnemyCheckEnable(fldEnemyEnableUnit *a0);
+bool fldEnemyCheckEnable(fldEnemyEnableUnit *pUnit);
 gfdTask *fldEnemyUpdateAlertState(void *a0, f32 a1);
 void fldEnemyAnimUpdate(gfdTask *id, f32 deltaTime);
 s64 fldEnemyUpdateDetect(gfdMesh *a0, fldEnemyDetectParam *a1);

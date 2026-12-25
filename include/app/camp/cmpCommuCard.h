@@ -2503,6 +2503,8 @@ extern u32 cmpCommuVoiceIds[38] HIDDEN;
 extern const char *cmpCommuBustupFileName;
 extern s64 cmpCommuBustupData[2];
 extern f32 cmpBGLayoutOffsets[8] HIDDEN;
+extern s32 cmpCommuListCount HIDDEN;
+extern void *cmpCommuCursorPositions HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -162,7 +162,7 @@ s64 shdListInvokeCallbackAt(ilist_s *a0, u64 a1);
 iitem_s *list_getItem(ilist_s *plist, s32 num);
 s64 list_deleteItem(iitem_s *a0);
 iitem_s *list_getHead(ilist_s *plist);
-s64 list_getItemNum(ilist_s *a0);
+u32 list_getItemNum(ilist_s *a0);
 s32 list_getNo(ilist_s *plist, iitem_s *pitem);
 list_getParentList_ret_t *list_getParentList(iitem_s *a0);
 void itfItemSetWork(iitem_s *item, void *work);

@@ -162,7 +162,7 @@ typedef struct btlGuiAuthenticCommandAnimTbl2_tag
 {
     s64 pVtbl; ///< 0x0
     u8 unk8[64]; ///< 0x8
-    s64 pHandles; ///< 0x48
+    fldInputHandle **pHandles; ///< 0x48
 } btlGuiAuthenticCommandAnimTbl2;
 SIZE_ASSERT(btlGuiAuthenticCommandAnimTbl2, 80);
 OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl2, pVtbl, 0);
@@ -205,7 +205,7 @@ OFFSET_ASSERT(btlGuiAuthenticCommandListInsert, pInputSource, 8);
 typedef struct btlGuiGunSelectCursorHide_tag
 {
     u8 unk0[104]; ///< 0x0
-    s64 pEntries; ///< 0x68
+    btlSwitchEntry *pEntries; ///< 0x68
 } btlGuiGunSelectCursorHide;
 SIZE_ASSERT(btlGuiGunSelectCursorHide, 112);
 OFFSET_ASSERT(btlGuiGunSelectCursorHide, unk0, 0);
@@ -215,7 +215,7 @@ OFFSET_ASSERT(btlGuiGunSelectCursorHide, pEntries, 104);
 typedef struct btlGuiGunSelectCursorShow_tag
 {
     u8 unk0[104]; ///< 0x0
-    s64 pEntries; ///< 0x68
+    btlSwitchEntry *pEntries; ///< 0x68
 } btlGuiGunSelectCursorShow;
 SIZE_ASSERT(btlGuiGunSelectCursorShow, 112);
 OFFSET_ASSERT(btlGuiGunSelectCursorShow, unk0, 0);
@@ -492,7 +492,7 @@ typedef struct btlSpriteSlotHandleArg_tag
 {
     s64 pVtbl; ///< 0x0
     u8 unk8[128]; ///< 0x8
-    s64 pSlots; ///< 0x88
+    btlSwitchEntry *pSlots; ///< 0x88
 } btlSpriteSlotHandleArg;
 SIZE_ASSERT(btlSpriteSlotHandleArg, 144);
 OFFSET_ASSERT(btlSpriteSlotHandleArg, pVtbl, 0);
@@ -516,7 +516,7 @@ typedef struct btlSwitchEntry_tag
 {
     u8 owned; ///< 0x0
     u8 unk1[7]; ///< 0x1
-    s64 pRef; ///< 0x8
+    fldInputHandle *pRef; ///< 0x8
 } btlSwitchEntry;
 SIZE_ASSERT(btlSwitchEntry, 16);
 OFFSET_ASSERT(btlSwitchEntry, owned, 0);

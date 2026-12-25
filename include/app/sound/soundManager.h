@@ -538,7 +538,7 @@ void soundAppPlayerPauseCore(s32 groupId, s32 playerId, s32 fadeTime);
 void fadeOutSndMng(s32 group, s32 player, s32 fadeoutTime);
 void stopSndMng(s64 a1, s64 a2);
 s64 setVolumeSndMng(u32 systemId, u32 appId, f32 volume);
-s32 setAisacSndMng(s32 playerGrp, s32 playerNum, s32 aisacId, long double val);
+s32 setAisacSndMng(s32 playerGrp, s32 playerNum, s32 aisacId, f32 val);
 s64 set3DHandlerSndMng(s32 groupID, s32 sourceId, s32 playerID);
 s32 create3DSourceSndMng(s32 sourceId);
 s64 release3DSourceSndMng(u32 sourceId);

@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Store();
     virtual bool Load();
-    virtual u32 *ByteSwap(long double a0);
+    virtual bool ByteSwap(long double a0);
 };
 SIZE_ASSERT(appSaveFlagTableSub, 24);
 OFFSET_ASSERT(appSaveFlagTableSub, m_pBuffer, 8);

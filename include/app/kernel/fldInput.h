@@ -113,7 +113,7 @@ void fldInputEntryClearFlagBit(fldInputEntry *a0, char a1);
 void fldInputHandleDisable(fldInputHandle *a0);
 void fldInputHandleSetEnable(fldInputHandle *a0, char a1);
 bool appInputStateTestButton(appInputState *a0, s32 a1);
-s32 appInputSwitchGetBit(appInputSwitch *a0, char a1);
+bool appInputSwitchGetBit(appInputSwitch *pSwitch, char bit);
 void appInputHandleSetBit(appInputHandle *a0, char a1, bool a2);
 void appEmptyFuncA(s64 a0);
 void appEmptyFuncB(s64 a0);

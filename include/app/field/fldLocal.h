@@ -1645,7 +1645,7 @@ s64 fldLocalGetDataPtr(void);
 fldLocalFieldWork *fldLocalGetFieldWork(void);
 s64 fldLocalGetEnemyBlock(void);
 s64 fldLocalClearWorkTable(void);
-char fldLocalCheckTaskExist(gfdTask *id, u64 uid);
+bool fldLocalCheckTaskExist(gfdTask *id, u64 uid);
 s32 fldLocalGetStateWord(void);
 s32 fldLocalGetFootStepType(void);
 void fldLocalSetBGMNo(u16 no);

@@ -62,6 +62,15 @@ void cmpMainDrawKeyHelpFlag(void);
 s32 cmpRootUpdateFade(u32 *a1);
 extern s64 cmpKeyHelpMouseVtblInfo[2];
 extern u8 cmpMainPaused HIDDEN;
+extern f32 cmpRootPosY HIDDEN;
+extern f32 cmpRootPosXStart HIDDEN;
+extern f32 cmpRootPosYStart HIDDEN;
+extern f32 cmpRootRatioX HIDDEN;
+extern f32 cmpRootRatioY HIDDEN;
+extern f32 cmpRootRatioXStart HIDDEN;
+extern f32 cmpRootRatioYStart HIDDEN;
+extern f32 cmpRootAngle HIDDEN;
+extern f32 cmpRootAngleStart HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -816,23 +816,22 @@ OFFSET_ASSERT(sprPanelQuickRoadmapSprB, entryNum, 32);
 OFFSET_ASSERT(sprPanelQuickRoadmapSprB, unk24, 36);
 OFFSET_ASSERT(sprPanelQuickRoadmapSprB, pEntry, 1000);
 
-/// Size 0x40.
-typedef struct sprPanelSearchObjSpriteBatch_tag
+/// Size 0x3C.
+typedef struct PACKED sprPanelSearchObjSpriteBatch_tag
 {
     s32 flags; ///< 0x0
     u8 unk4[4]; ///< 0x4
-    s64 pVertices; ///< 0x8
+    gfdIm2DVertex *pVertices; ///< 0x8
     s64 pVertexSources; ///< 0x10
-    s64 pBuffer; ///< 0x18
+    void *pBuffer; ///< 0x18
     s32 vertexNum; ///< 0x20
     s32 stride; ///< 0x24
     s32 bufId; ///< 0x28
     s32 bufSize; ///< 0x2C
     s64 pUserData; ///< 0x30
     s32 batchId; ///< 0x38
-    u8 pad_3c[4]; ///< 0x3C
 } sprPanelSearchObjSpriteBatch;
-SIZE_ASSERT(sprPanelSearchObjSpriteBatch, 64);
+SIZE_ASSERT(sprPanelSearchObjSpriteBatch, 60);
 OFFSET_ASSERT(sprPanelSearchObjSpriteBatch, flags, 0);
 OFFSET_ASSERT(sprPanelSearchObjSpriteBatch, unk4, 4);
 OFFSET_ASSERT(sprPanelSearchObjSpriteBatch, pVertices, 8);
@@ -1096,6 +1095,8 @@ s64 sprOtAddSprite(s64 a1, s64 a2);
 s64 sprOtDrawSprite(s64 a1, s64 a2);
 void sprDrawSpriteAt(void *a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void sprDrawSpriteAtEx(void *a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
+extern sprPanelSearchObjSpriteSet *sprMainSpriteSetListTail HIDDEN;
+extern sprPanelSearchObjSpriteSet *sprMainSpriteSetListHead HIDDEN;
 #ifdef __cplusplus
 }
 #endif

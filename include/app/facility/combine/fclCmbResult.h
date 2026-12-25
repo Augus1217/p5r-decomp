@@ -149,7 +149,7 @@ OFFSET_ASSERT(fclCmbSkillEffectWork, pTask, 80);
 /// Size 0x778.
 typedef struct fclCombineConfWork_tag
 {
-    s64 pTask; ///< 0x0
+    gfdTask *pTask; ///< 0x0
     s64 pSubTask; ///< 0x8
     u8 unk10[932]; ///< 0x10
     fclCmbSkillInfo skillInfo; ///< 0x3B4
@@ -498,7 +498,7 @@ typedef struct fclCombineRootFlagState_tag
     u8 unk0[56]; ///< 0x0
     s32 flags; ///< 0x38
     u8 unk3c[28]; ///< 0x3C
-    s64 pFlags; ///< 0x58
+    s32 *pFlags; ///< 0x58
 } fclCombineRootFlagState;
 SIZE_ASSERT(fclCombineRootFlagState, 96);
 OFFSET_ASSERT(fclCombineRootFlagState, unk0, 0);

@@ -477,11 +477,23 @@ OFFSET_ASSERT(fclCmbSuggestParam, resultFlag, 2192);
 typedef struct fclCombineHighSpreadArg_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pWork; ///< 0x48
+    fclCombineHighSpreadWork *pWork; ///< 0x48
 } fclCombineHighSpreadArg;
 SIZE_ASSERT(fclCombineHighSpreadArg, 80);
 OFFSET_ASSERT(fclCombineHighSpreadArg, unk0, 0);
 OFFSET_ASSERT(fclCombineHighSpreadArg, pWork, 72);
+
+/// Size 0xBC30.
+typedef struct fclCombineHighSpreadWork_tag
+{
+    u8 unk0[48168]; ///< 0x0
+    s16 spreadRate; ///< 0xBC28
+    u8 unkbc2a[6]; ///< 0xBC2A
+} fclCombineHighSpreadWork;
+SIZE_ASSERT(fclCombineHighSpreadWork, 48176);
+OFFSET_ASSERT(fclCombineHighSpreadWork, unk0, 0);
+OFFSET_ASSERT(fclCombineHighSpreadWork, spreadRate, 48168);
+OFFSET_ASSERT(fclCombineHighSpreadWork, unkbc2a, 48170);
 
 /// Size 0x868.
 typedef struct fclCombineSlots_tag
@@ -512,7 +524,7 @@ OFFSET_ASSERT(fclDelegate, m_pOwner, 16);
 typedef struct fclDelegateOwner_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pData; ///< 0x48
+    u8 *pData; ///< 0x48
 } fclDelegateOwner;
 SIZE_ASSERT(fclDelegateOwner, 80);
 OFFSET_ASSERT(fclDelegateOwner, unk0, 0);

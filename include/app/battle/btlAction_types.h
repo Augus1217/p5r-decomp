@@ -9057,7 +9057,7 @@ OFFSET_ASSERT(btl::boss::TEACHER, m_State, 116);
 typedef struct btlBossTeacherCalcCtx_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pUnit; ///< 0x8
+    datUnit *pUnit; ///< 0x8
     u8 unk10[128]; ///< 0x10
     s64 cylCenterX; ///< 0x90
     s32 cylCenterZ; ///< 0x98

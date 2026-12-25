@@ -21,7 +21,7 @@ OFFSET_ASSERT(appPCDObjDefTable, pObjDef, 8);
 typedef struct appResrcTable_tag
 {
     u8 header[8]; ///< 0x0
-    s64 pEntries; ///< 0x8
+    u8 *pEntries; ///< 0x8
 } appResrcTable;
 SIZE_ASSERT(appResrcTable, 16);
 OFFSET_ASSERT(appResrcTable, header, 0);

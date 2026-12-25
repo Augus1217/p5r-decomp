@@ -175,7 +175,7 @@ s64 fclCmbRootSetMenuTableNo(gfdTask *a1, u32 a2, u32 a3);
 s64 fclCmbRootSetParam(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 fclCmbRootUpdate(void);
 void fclCmbRootUpdateIdleVoice(void);
-void fclCmbPlayVoice(s64 a1, s64 a2, s64 a3);
+void fclCmbPlayVoice(s32 a1, s32 a2, s32 a3);
 s64 fclCmbGetSoundTime(void);
 s64 fclCmbStopSoundGroup2(void);
 s64 fclCmbResrcAnimSet(u64 a0, u64 a1, fclResrcTranslate *a2, u64 a3, _VmathVector3 *a4, _VmathQuat *a5, long double a6, long double a7);

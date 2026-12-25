@@ -63,7 +63,7 @@ typedef struct fldKfevtTables_tag
     s32 foodIdL; ///< 0xF8
     u8 unkfc[4]; ///< 0xFC
     s32 countTable[1026]; ///< 0x100
-    s64 pMesh; ///< 0x1108
+    gfdMesh *pMesh; ///< 0x1108
     gfdNode *pNode; ///< 0x1110
 } fldKfevtTables;
 SIZE_ASSERT(fldKfevtTables, 4376);

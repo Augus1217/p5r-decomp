@@ -146,7 +146,7 @@ bool fldLocalGetFlagLocal(void);
 bool fldLocalCheckFlagUnsetMenu(void);
 s32 fldLocalGetZeroValue(void);
 s64 fldLocalCheckMainUpdateFlag(void);
-s64 fldLocalCheckMmtMapFlag(void);
+bool fldLocalCheckMmtMapFlag(void);
 void fldLocalSetDungeonFlag(bool on);
 bool fldLocalGetDungeonFlag(void);
 bool fldLocalCheckDungeonFlagUnset(void);

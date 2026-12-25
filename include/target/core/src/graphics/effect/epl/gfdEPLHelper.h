@@ -29,10 +29,10 @@ OFFSET_ASSERT(gfdEPLDirectionalParticle, pParams, 64);
 typedef struct gfdEPLHelperRenderContext_tag
 {
     u8 unk0[136]; ///< 0x0
-    s64 pMaterial; ///< 0x88
-    s64 pLastMaterial; ///< 0x90
-    s64 pMesh; ///< 0x98
-    s64 pEpl; ///< 0xA0
+    gfdAsset **pMaterial; ///< 0x88
+    gfdAsset **pLastMaterial; ///< 0x90
+    gfdMesh *pMesh; ///< 0x98
+    gfdEPL *pEpl; ///< 0xA0
     u8 isActive; ///< 0xA8
     u8 unka9[7]; ///< 0xA9
 } gfdEPLHelperRenderContext;

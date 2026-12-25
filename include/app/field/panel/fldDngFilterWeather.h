@@ -7,8 +7,8 @@
 typedef struct fldEffectDataWork_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pBuf; ///< 0x10
-    s64 pTemp; ///< 0x18
+    void *pBuf; ///< 0x10
+    void *pTemp; ///< 0x18
     u8 unk20[4320]; ///< 0x20
     gfdTask *pTask; ///< 0x1100
 } fldEffectDataWork;

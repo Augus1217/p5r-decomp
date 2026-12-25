@@ -96,7 +96,7 @@ OFFSET_ASSERT(fldSelectColorSet, colorLine, 72);
 /// Size 0x18.
 typedef struct msnRecordTableHeader_tag
 {
-    s64 pData; ///< 0x0
+    u8 *pData; ///< 0x0
     u8 unk8[8]; ///< 0x8
     s32 unk10; ///< 0x10
     u8 unk14[4]; ///< 0x14
@@ -142,7 +142,7 @@ OFFSET_ASSERT(scrVideoTableEntry, unk2, 2);
 /// Size 0x18.
 typedef struct subMypListTableHeader_tag
 {
-    s64 pData; ///< 0x0
+    u8 *pData; ///< 0x0
     u8 unk8[8]; ///< 0x8
     s32 unk10; ///< 0x10
     u8 unk14[4]; ///< 0x14

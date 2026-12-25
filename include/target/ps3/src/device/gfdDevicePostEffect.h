@@ -393,6 +393,7 @@ void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *a0);
 void gfdDeviceOUTLINEFiltering(s64 a1, s64 a2, s64 a3);
 s32 gfdDeviceRenderDisableStencilTest(void);
 extern gfdPostEffectParam GFD_POST_EFFECT_PARAM_TABLE HIDDEN;
+extern f32 fldDeviceTimeScale HIDDEN;
 extern void *gfdDevicePostEffectShaderRefB HIDDEN;
 extern void *gfdDevicePostEffectShaderRefC HIDDEN;
 extern void *gfdDevicePostEffectShaderRefD HIDDEN;

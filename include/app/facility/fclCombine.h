@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/data/datPersona.h"
 #include "app/facility/combine/fclCmbQuery.h"
 
 /// Size 0x90.
@@ -228,12 +229,12 @@ OFFSET_ASSERT(fclCombineMenuWork, unk1e9, 489);
 typedef struct fclCombineRenderArg_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pStatusTask; ///< 0x18
+    gfdTask *pStatusTask; ///< 0x18
     u8 unk20[8]; ///< 0x20
     s64 pFlags; ///< 0x28
     u8 enabled; ///< 0x30
     u8 unk31[855]; ///< 0x31
-    s64 pIcon; ///< 0x388
+    fclIconInfo *pIcon; ///< 0x388
 } fclCombineRenderArg;
 SIZE_ASSERT(fclCombineRenderArg, 912);
 OFFSET_ASSERT(fclCombineRenderArg, unk0, 0);
@@ -300,11 +301,11 @@ OFFSET_ASSERT(fclCombineSelectWork, unk1f7, 503);
 typedef struct fclCombineSkillAddTask_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pRootTask; ///< 0x8
+    gfdTask *pRootTask; ///< 0x8
     u8 unk10[8]; ///< 0x10
     fclPersonaStatusTask *pStatusTask; ///< 0x18
     u8 unk20[8]; ///< 0x20
-    s64 pSkillWork; ///< 0x28
+    fclSkillAddWork *pSkillWork; ///< 0x28
 } fclCombineSkillAddTask;
 SIZE_ASSERT(fclCombineSkillAddTask, 48);
 OFFSET_ASSERT(fclCombineSkillAddTask, unk0, 0);
@@ -342,6 +343,26 @@ SIZE_ASSERT(fclPersonaStatusTask, 88);
 OFFSET_ASSERT(fclPersonaStatusTask, unk0, 0);
 OFFSET_ASSERT(fclPersonaStatusTask, pPanel, 80);
 
+/// Size 0x88.
+typedef struct fclSkillAddWork_tag
+{
+    u8 unk0[32]; ///< 0x0
+    datPersonaWork personaWork; ///< 0x20
+    u8 unk50[12]; ///< 0x50
+    s32 skillCount; ///< 0x5C
+    u8 skillIds[32]; ///< 0x60
+    s32 skillState; ///< 0x80
+    u8 unk84[4]; ///< 0x84
+} fclSkillAddWork;
+SIZE_ASSERT(fclSkillAddWork, 136);
+OFFSET_ASSERT(fclSkillAddWork, unk0, 0);
+OFFSET_ASSERT(fclSkillAddWork, personaWork, 32);
+OFFSET_ASSERT(fclSkillAddWork, unk50, 80);
+OFFSET_ASSERT(fclSkillAddWork, skillCount, 92);
+OFFSET_ASSERT(fclSkillAddWork, skillIds, 96);
+OFFSET_ASSERT(fclSkillAddWork, skillState, 128);
+OFFSET_ASSERT(fclSkillAddWork, unk84, 132);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -353,7 +374,7 @@ u32 *fclCombineCreateInputItem(fclCmbMenuInput *a0);
 u32 *fclCombineCreateInputSetumei(fclCmbMenuInput *a0);
 bool fclCmbSkillEffectCheckActive(fclCmbSkillEffectTask *a0);
 s64 fclCmbMiscSetResultFlag(gfdTask *result, s32 a1);
-s32 fclCmbMiscTestResultFlag(gfdTask *result, u32 a1);
+u32 fclCmbMiscTestResultFlag(gfdTask *result, u32 a1);
 s64 fclCmbMiscClearResultFlag(gfdTask *result, s32 a1);
 s32 fclCombineGetMsgID(gfdTask *ParentTaskID, fclCmbFileData_t *pFileData);
 s64 fclCombineSetStateTask(gfdTask *a1, s32 a2, u32 a3, u32 a4);

@@ -1918,11 +1918,17 @@ extern u8 *datTableBase HIDDEN;
 extern datEncountTable *tblEncount HIDDEN;
 extern datEncountForcedPartyTable *tblEncountForcedParty HIDDEN;
 extern datChallenge *tblEncountChallenge HIDDEN;
+extern u16 *datNameOffsetsB HIDDEN;
+extern char *datTableEnemyNames HIDDEN;
+extern u16 *datNameOffsetsD HIDDEN;
+extern char *datNameTextE HIDDEN;
 extern datNameOffsetE datNameOffsetsE HIDDEN;
 extern datNameTextEntry datNameTextP HIDDEN;
 extern void *datNameOffsetsP HIDDEN;
 extern void *datNameTextR HIDDEN;
 extern datNameOffsetQ datNameOffsetsQ HIDDEN;
+extern char *datTableFieldTexts HIDDEN;
+extern u16 *datNameOffsetsL HIDDEN;
 extern datTableDataPair datTableData HIDDEN;
 extern datAIXls_Sub_t *tblAIXlsSub HIDDEN;
 #ifdef __cplusplus

@@ -129,7 +129,7 @@ OFFSET_ASSERT(itfBacklogCreateExtra, pOffset, 72);
 typedef struct itfBacklogCreateWork_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pList; ///< 0x8
+    ilist_s *pList; ///< 0x8
     s64 pItemList; ///< 0x10
     itfBacklogCreateExtra *pExtra; ///< 0x18
 } itfBacklogCreateWork;
@@ -375,7 +375,7 @@ OFFSET_ASSERT(itfBacklogInitLayout, unk1ec, 492);
 typedef struct itfBacklogInitParam_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pItemList; ///< 0x8
+    ilist_s *pItemList; ///< 0x8
     s64 pLineList; ///< 0x10
     itfBacklogInitSlot *pSlot; ///< 0x18
 } itfBacklogInitParam;
@@ -431,12 +431,12 @@ typedef struct itfBacklogLayoutWork_tag
     s64 pHeader; ///< 0x10
     s64 pCache; ///< 0x18
     u8 unk20[16]; ///< 0x20
-    s64 pRefA; ///< 0x30
-    s64 pRefB; ///< 0x38
+    utlRefCounted2 *pRefA; ///< 0x30
+    utlRefCounted2 *pRefB; ///< 0x38
     s16 state; ///< 0x40
     u8 unk42[6]; ///< 0x42
-    s64 pResult; ///< 0x48
-    s64 pRefC; ///< 0x50
+    utlRefCounted2 *pResult; ///< 0x48
+    utlRefCounted2 *pRefC; ///< 0x50
 } itfBacklogLayoutWork;
 SIZE_ASSERT(itfBacklogLayoutWork, 88);
 OFFSET_ASSERT(itfBacklogLayoutWork, pVtbl, 0);

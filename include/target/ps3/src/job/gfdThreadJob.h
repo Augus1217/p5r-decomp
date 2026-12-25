@@ -686,7 +686,7 @@ OFFSET_ASSERT(gfdThJobEplParticleVelocityState, speed, 132);
 typedef struct gfdThJobListLink_tag
 {
     u8 unk0[48]; ///< 0x0
-    s64 pNext; ///< 0x30
+    gfdThJobListLink *pNext; ///< 0x30
 } gfdThJobListLink;
 SIZE_ASSERT(gfdThJobListLink, 56);
 OFFSET_ASSERT(gfdThJobListLink, unk0, 0);
@@ -794,7 +794,7 @@ OFFSET_ASSERT(gfdThJobPruneHead, pNode, 24);
 typedef struct gfdThJobReleaseBuf_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pBuffer; ///< 0x8
+    gfdGpuBuffer *pBuffer; ///< 0x8
 } gfdThJobReleaseBuf;
 SIZE_ASSERT(gfdThJobReleaseBuf, 16);
 OFFSET_ASSERT(gfdThJobReleaseBuf, unk0, 0);
@@ -805,7 +805,7 @@ typedef struct gfdThJobReleaseCache_tag
 {
     gfdGpuBufferRef *pBuffer; ///< 0x0
     u8 unk8[144]; ///< 0x8
-    s64 pData; ///< 0x98
+    void *pData; ///< 0x98
 } gfdThJobReleaseCache;
 SIZE_ASSERT(gfdThJobReleaseCache, 160);
 OFFSET_ASSERT(gfdThJobReleaseCache, pBuffer, 0);
@@ -833,7 +833,7 @@ typedef struct gfdThJobReleaseTemp_tag
 {
     gfdGpuBufferRef *pBuffer; ///< 0x0
     u8 unk8[144]; ///< 0x8
-    s64 pData; ///< 0x98
+    void *pData; ///< 0x98
 } gfdThJobReleaseTemp;
 SIZE_ASSERT(gfdThJobReleaseTemp, 160);
 OFFSET_ASSERT(gfdThJobReleaseTemp, pBuffer, 0);
@@ -844,7 +844,7 @@ OFFSET_ASSERT(gfdThJobReleaseTemp, pData, 152);
 typedef struct gfdThJobReleaseVb_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pBuffer; ///< 0x8
+    gfdGpuBuffer *pBuffer; ///< 0x8
 } gfdThJobReleaseVb;
 SIZE_ASSERT(gfdThJobReleaseVb, 16);
 OFFSET_ASSERT(gfdThJobReleaseVb, unk0, 0);
