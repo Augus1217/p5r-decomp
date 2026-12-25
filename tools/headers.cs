@@ -165,6 +165,7 @@ sealed class Function
     public bool IsFree;
     public bool IsFunctionTemplate;
     public bool IsThunk;
+    public bool Hidden;    // code takes its address with adrp+add, not through a GOT slot
 }
 
 /// A class, a namespace, or a template. A template instance is the Type of one "X<args>" whose Template is X.
@@ -458,6 +459,7 @@ sealed partial class Model
                 Ea = f.GetProperty("ea").GetInt64(), Name = f.GetProperty("name").GetString()!,
                 Demangled = f.TryGetProperty("demangled", out var d) ? d.GetString() : null,
                 Sig = sigs.GetValueOrDefault(f.GetProperty("ea").GetInt64()),
+                Hidden = f.TryGetProperty("hidden", out var hid) && hid.GetBoolean(),
             };
             if (fn.Sig is null && f.TryGetProperty("sig", out var s))
                 fn.Sig = s.GetString();
@@ -2639,7 +2641,8 @@ sealed partial class Emitter
             var cRet = Decl(f.Type.words[1], 0, false, true);
             string? cText = cParameters is null || !cRet.Declared ? null
                             : cRet.Declare(f.Name + "(" + (cParameters.Value.Text.Length == 0 ? "void" : cParameters.Value.Text) + ")") + ";";
-            file.CDecls.Add((ret.Declare(f.Name + "(" + list + ")") + ";", cText));
+            string hiddenAttr = f.Hidden ? " " + Game.HiddenMacro : "";
+            file.CDecls.Add((ret.Declare(f.Name + "(" + list + ")") + hiddenAttr + ";", cText is null ? null : cText[..^1] + hiddenAttr + ";"));
             Need(f.Type.Element, file.Needs);
             functionCount++;
             return;
@@ -2877,12 +2880,16 @@ sealed partial class Emitter
         return result;
     }
 
-    /// Marks the headers C units include, directly, through another header or by an #include in src/<unit>.c:
+    /// Marks the headers C units include (and those listed in config/c_headers.txt), directly, through another header or by an #include in src/<unit>.c:
     /// they get a C form of every type.
     void MarkC()
     {
         var byPath = Files.ToDictionary(f => f.Path, StringComparer.Ordinal);
         var stack = new Stack<HeaderFile>(Files.Where(f => f.Unit is { Cpp: false }));
+        if (File.Exists("config/c_headers.txt"))
+            foreach (var line in File.ReadLines("config/c_headers.txt"))
+                if (line.Length > 0 && !line.StartsWith('#') && byPath.TryGetValue(line.Trim(), out var forced))
+                    stack.Push(forced);
         foreach (var unit in model.Units.Where(u => !u.Cpp))
         {
             var source = System.IO.Path.Combine("src", unit.Name + ".c");

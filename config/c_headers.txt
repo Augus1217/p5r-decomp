@@ -1,0 +1,6 @@
+# Headers that compile as C and C++ though no C unit includes them yet: the C units that call their functions need them.
+# tools/headers.cs reads it: one header path (as in include/) per line.
+app/field/panel/fldPanel.h
+app/device/appSave.h
+target/ps3/src/device/gfdDev_8.h
+lib/needle/needleAssert.h
