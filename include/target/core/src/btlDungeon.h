@@ -122,16 +122,16 @@ OFFSET_ASSERT(gfdStateData, unk335, 821);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask *gfdAudienceSlotGet(s64 a0, gfdAudienceSlot *a1, s32 a2, s32 a3);
-s64 gfdNoop(void);
-void gfdReceptionAudienceDraw(s64 a0, fldCtx *a1);
+gfdTask *gfdAudienceSlotGet(s64 a0, gfdAudienceSlot *a1, s32 a2, s32 a3) HIDDEN;
+s64 gfdNoop(void) HIDDEN;
+void gfdReceptionAudienceDraw(s64 a0, fldCtx *a1) HIDDEN;
 s64 gfdCheckChunkStart(gfdTask *a0);
-s64 royalNetworkPlayGOMessageBmd(gfdTask *a0);
-void gfdCheckChunkFree(gfdTask *pTask);
+s64 royalNetworkPlayGOMessageBmd(gfdTask *a0) HIDDEN;
+void gfdCheckChunkFree(gfdTask *pTask) HIDDEN;
 s32 gfdPlayGOResultGet(u32 *a1);
 gfdTaskHandle *gfdDungeonMatchStart(void);
-s64 gfdDungeonMatchProc(gfdTask *a0);
-s64 gfdDungeonMatchFree(gfdTask *a0);
+s64 gfdDungeonMatchProc(gfdTask *a0) HIDDEN;
+s64 gfdDungeonMatchFree(gfdTask *a0) HIDDEN;
 bool gfdGameTryEnter(void);
 s32 gfdGameIsRunning(void);
 bool gfdGameTryPause(void);
@@ -143,7 +143,7 @@ s32 btlDungeonMatchUpdate(void);
 bool btlDungeonMatchAdvance(void);
 s32 btlPackageGetCapacity(void);
 void btlNetLoginProcStart(s64 a0, bool a1);
-s64 appSoftKeyboardTask(gfdTask *a0);
+s64 appSoftKeyboardTask(gfdTask *a0) HIDDEN;
 extern u8 gfdCheckChunkBusy HIDDEN;
 extern s32 gfdPlayGOResult HIDDEN;
 extern gfdStateData *gameState HIDDEN;

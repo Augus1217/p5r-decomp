@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 s32 criFsReadDevice_Initialize(s32 a0);
-s64 criFs_IsMemoryPath(const char *a0, u32 *a1);
-s64 criFsReadDevice_IsAvailable(s64 a0, u32 *a1);
+s64 criFs_IsMemoryPath(const char *a0, u32 *a1) HIDDEN;
+s64 criFsReadDevice_IsAvailable(s64 a0, u32 *a1) HIDDEN;
 s32 criFs_AttachIoDevice(CriFsIoDeviceConfigTag *a0, void *a1, s32 a2);
 s32 criFsReadDevice_Finalize(void);
 CriFsDeviceTag *criFsReadDevice_GetDeviceHandle(s32 a0);

@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmpSpriteHandleTaskUpdate(gfdTask *a1);
+s64 cmpSpriteHandleTaskUpdate(gfdTask *a1) HIDDEN;
 f32 cmpSpriteScreenX(s64 a1, s64 a2);
 f32 cmpSpriteSelectGetPosY(s64 a1, s64 a2);
 void cmpSprDrawScaled(sprWork_s *a0, s32 a1, s32 a2, u8 a3, u8 a4, u8 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);

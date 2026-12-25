@@ -262,10 +262,10 @@ s32 nxNetInitPiaSession(nxNetSessionPia *a0);
 s32 nxNetCreateNgsFacade(nxNetSessionNgs *a0);
 s64 nxNetInitPiaTrace(nxNetSessionTrace *a0);
 void nxNetEmptyFuncA(void);
-s64 nxNetHeapAlloc(s64 a1);
-s64 nxNetHeapFree(s64 a1);
+s64 nxNetHeapAlloc(s64 a1) HIDDEN;
+s64 nxNetHeapFree(s64 a1) HIDDEN;
 s32 nxNetLoginNgs(nxNetSessionNgsLogin *a0);
-void nxNetButtonGuideUpdate(void);
+void nxNetButtonGuideUpdate(void) HIDDEN;
 extern u64 *(*appNetWorkerFunc)(u64 *) HIDDEN;
 extern u64 nxNetPiaHandle HIDDEN;
 }

@@ -96,7 +96,7 @@ u32 *gfdCurveSetClone(gfdCurveSet *a0, u32 a1, char *a2, u32 a3);
 s32 gfdEPLFadeRectUpdate(f32 *a0, gfdFadeRect *a1, f32 *a2, s32 a3, u32 a4, f32 a5);
 gfdCurveSetLoaded *gfdCurveSetLoad(s64 source, u32 size);
 gfdCurveSetLoaded *gfdCurveSetStreamRead(gfdStream *stream);
-void gfdAssetOwnerDestroy(gfdCurveSet *owner);
+void gfdAssetOwnerDestroy(gfdCurveSet *owner) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -201,21 +201,21 @@ OFFSET_ASSERT(gfdThJobTailArg, pData, 8);
 extern "C" {
 #endif
 s64(*(*gfdThJobEPLBehaviorUpdateSetup(s64(*(*result))(u32 **), s64(*a1)(u32 **), f32 a3)))(u32 **);
-void gfdThJobEPLBehaviorUpdate(u32 **a1);
+void gfdThJobEPLBehaviorUpdate(u32 **a1) HIDDEN;
 s64 gfdThJobEPLBehaviorCreateJobData(void);
 void gfdThJobEPLBehaviorReleaseJobData(void);
 void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *a0, gfdEPLParticle *pParticle);
-s64 *gfdThJobEPLPolygonWindGeometryUpdate(gfdThJobPolygonArgs *a0);
-s64 *gfdThJobEPLPolygonTrackGeometryUpdate_0(gfdThJobPolygonArgs *a0);
-s64 *gfdThJobEPLPolygonGlitterGeometryUpdate(gfdThJobPolygonArgs *a0);
+s64 *gfdThJobEPLPolygonWindGeometryUpdate(gfdThJobPolygonArgs *a0) HIDDEN;
+s64 *gfdThJobEPLPolygonTrackGeometryUpdate_0(gfdThJobPolygonArgs *a0) HIDDEN;
+s64 *gfdThJobEPLPolygonGlitterGeometryUpdate(gfdThJobPolygonArgs *a0) HIDDEN;
 s64 gfdThJobEPLDirectionalParticleCreateJobData(void);
 void gfdThJobEPLDirectionalParticleReleaseJobData(void);
 s32 gfdThJobEPLCurveSampleRandom(gfdCurve4 *a0, s32 a1, s32 a2, f32 a3, f32 a4);
 void gfdThJobMatrixMultiply(gfdThJobMatrixIn *a0, gfdThJobMatrixIn *a1, gfdThJobMatrixOut *a2);
 void gfdThJobEPLParticleUpdateSetup(gfdEPLParticleUpdateSetup *a0, gfdEPLParticle *pParticle);
-s64 *gfdThJobEPLPolygonThunderGeometryUpdate(gfdEplJobArgs *a0);
-s64 *gfdThJobEPLPolygonCircleGeometryUpdate(gfdEplJobArgs *a0);
-s64 *gfdThJobEPLPolygonFlashGeometryUpdate(gfdEplJobArgs *a0);
+s64 *gfdThJobEPLPolygonThunderGeometryUpdate(gfdEplJobArgs *a0) HIDDEN;
+s64 *gfdThJobEPLPolygonCircleGeometryUpdate(gfdEplJobArgs *a0) HIDDEN;
+s64 *gfdThJobEPLPolygonFlashGeometryUpdate(gfdEplJobArgs *a0) HIDDEN;
 s64 gfdEPLParticleCreateNull(void);
 void gfdEPLParticleReleaseNull(void);
 s32 gfdThJobEPLCurveSample(gfdCurve4 *a0, s32 a1, s32 a2, f32 a3, f32 a4);

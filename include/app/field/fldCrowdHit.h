@@ -39,18 +39,18 @@ OFFSET_ASSERT(fldUnitRequest, flags, 96);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldCrowdTaskFreeWork(gfdTask *a0);
+s64 fldCrowdTaskFreeWork(gfdTask *a0) HIDDEN;
 gfdTask *fldCrowdHitStart(gfdTask *result, s64 a1);
-s64 fldCrowdHitStep(gfdTask *a1);
-s64 fldCrowdHitFreeWork(gfdTask *a0);
+s64 fldCrowdHitStep(gfdTask *a1) HIDDEN;
+s64 fldCrowdHitFreeWork(gfdTask *a0) HIDDEN;
 void fldUnitApplyRequestFlags(fldUnitRequest *a0);
 gfdTask *fldLocalSetPartyStop(char *a1);
-s64 fldTaskUpdate(gfdTask *a1, f32 a2);
-void fldShopEffFree(fldShopEffFreeArgs *a0);
+s64 fldTaskUpdate(gfdTask *a1, f32 a2) HIDDEN;
+void fldShopEffFree(fldShopEffFreeArgs *a0) HIDDEN;
 void fldSchObjResetByState(fldSchObjStateRecord *a0);
 gfdTask *fldMyPalaceEnterStart(void);
-s64 fldMypalaceEnterInfoUpdate(gfdTask *a1);
-s64 fldMenuTaskFree(gfdTask *a0);
+s64 fldMypalaceEnterInfoUpdate(gfdTask *a1) HIDDEN;
+s64 fldMenuTaskFree(gfdTask *a0) HIDDEN;
 extern const char *fldLocalDefaultNames[2] HIDDEN;
 extern const char *fldLocalAltNames[2] HIDDEN;
 #ifdef __cplusplus

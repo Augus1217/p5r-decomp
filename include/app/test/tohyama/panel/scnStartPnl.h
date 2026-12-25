@@ -152,12 +152,12 @@ OFFSET_ASSERT(scnStartPanelDispData, rowNum, 172);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *sceneStartPanelProc(gfdTask *id, f32 dltTime);
-void sceneStartPanelDell(gfdTask *id);
+void *sceneStartPanelProc(gfdTask *id, f32 dltTime) HIDDEN;
+void sceneStartPanelDell(gfdTask *id) HIDDEN;
 gfdTask *startSceneStartPanel2(void);
 s32 syncSceneStartPanel(void);
 void todoSelectHoukago(_scene_start_panel_type *work);
-void sceneStartPanelDispCB(void *data, scnStartPanelDispData *a1);
+void sceneStartPanelDispCB(void *data, scnStartPanelDispData *a1) HIDDEN;
 void cmmSuddenDeathUpdateEveryDay(void);
 void setFlagSuddenDeath(s32 cmmSdnDthID);
 void cmmSuddenDeathResetFlag(void);
@@ -173,8 +173,8 @@ void scrLifesimShowBustupNop(s32 a, s32 b, s32 c, s32 d, s32 e);
 void scrLifesimHideBustupNop(void);
 void scrLifesimMouseAnimEnableNop(s32 a, bool b);
 s64 itfStartTutorialLoad(gfdTask *a0);
-s64 itfMesManagerLoadTable(gfdTask *a0);
-s64 fldTaskWorkFree(gfdTask *a0);
+s64 itfMesManagerLoadTable(gfdTask *a0) HIDDEN;
+s64 fldTaskWorkFree(gfdTask *a0) HIDDEN;
 extern u8 scnStartPnlTextGoHome[13] HIDDEN;
 extern u8 scnStartPnlTextInfo[7] HIDDEN;
 extern u8 scnStartPnlTextHomeRack[16] HIDDEN;

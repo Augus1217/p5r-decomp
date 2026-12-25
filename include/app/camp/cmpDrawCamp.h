@@ -873,7 +873,7 @@ cmpSpriteEntry *cmpSpriteListReset(cmpSpriteEntry *result);
 void cmpDetailTabUpdate(cmpTaskStateWork *a0, u8 a1, sprWork_s *a2, f32 a3, f32 a4);
 void cmpCharPartDraw(s64 a0, u16 a1, u32 a2, u32 a3, u8 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void cmpMaskedSpriteDraw(s64 a0, u32 a1, u8 a2, s32 a3, long double a4, long double a5, f32 a6, f32 a7, long double a8);
-void cmpParticleDraw(s64 a0, cmpParticleEffectParams *a1);
+void cmpParticleDraw(s64 a0, cmpParticleEffectParams *a1) HIDDEN;
 f32 cmpDrawRotatedDigits3(u32 a0, u32 a1, u8 a2, u32 a3, f32 a4, f32 a5, f32 a6);
 void cmpDrawSprGauge(u32 a0, u32 a1, u8 a2, u16 a3, u16 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 void cmpDrawSprGaugeScaled(sprWork_s *a0, u32 a1, u32 a2, u8 a3, u16 a4, u16 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);

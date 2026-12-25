@@ -383,19 +383,19 @@ OFFSET_ASSERT(itfTimeLimitDraw_t, pPolygon, 24);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void itfMesManagerDrawPanel(s64 a0, itfMesManagerPanel *a1);
+void itfMesManagerDrawPanel(s64 a0, itfMesManagerPanel *a1) HIDDEN;
 void itfMesManagerDrawStrip(u32 a0, s32 a1, char a2, s64 a3, s32 a4, s64 a5, s32 a6, __n128 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
 void itfMesManagerDrawSpriteMode(s64 a0, char a1, u32 a2, u32 a3, f32 a4, f32 a5, f32 a6);
 void itfMesManagerDrawCursor(itfMesManagerCursor_t *a0, u32 a1);
-void itfMesManagerDrawTutorial(s64 a0, itfMesManagerTutorial *a1);
+void itfMesManagerDrawTutorial(s64 a0, itfMesManagerTutorial *a1) HIDDEN;
 s64 itfMesManagerDrawSprite(s32 spriteId, u32 color, u32 prio, bool centered, f32 x, f32 y, f32 z, f32 rot, f32 scaleX, f32 scaleY);
-void itfMesManagerDrawSelect(s64 a0, itfMesManagerSelectState *a1);
-void itfSetRenderState(void);
+void itfMesManagerDrawSelect(s64 a0, itfMesManagerSelectState *a1) HIDDEN;
+void itfSetRenderState(void) HIDDEN;
 void itfMesManagerDrawSelectItem(itfMesManagerSelectLayout *a0, s32 a1, s32 a2, u8 a3, f32 a4, f32 a5, f32 a6);
-void itfGreetingSpriteRender(s64 a0, itfGreetingSpriteDrawParam *a1);
+void itfGreetingSpriteRender(s64 a0, itfGreetingSpriteDrawParam *a1) HIDDEN;
 s64 itfTimeLimitStart(s32 limit, s16 interval);
-s64 itfTimeLimitUpdate(gfdTask *a0);
-void itfTimeLimitDestroy(gfdTask *a0);
+s64 itfTimeLimitUpdate(gfdTask *a0) HIDDEN;
+void itfTimeLimitDestroy(gfdTask *a0) HIDDEN;
 void itfMesSignalSetPending(itfMesSignalWork *a0);
 bool itfMesSignalCheckFlag(itfMesSignalFlagWork *a0);
 s32 itfMesSignalGetValue(itfMesSignalValueWork *a0, u16 *a1);
@@ -403,7 +403,7 @@ void itfMesSignalSetType(itfMesSignalTypeWork *a0, s16 a1);
 void itfMesSignalSetId(itfMesSignalIdWork *a0);
 bool itfMesSignalCheckPos(itfMesSignalPosWork *a0);
 void itfMesSignalSetCount(itfMesSignalCountWork *a0);
-void itfTimeLimitDraw(s64 a0, itfTimeLimitDraw_t *a1);
+void itfTimeLimitDraw(s64 a0, itfTimeLimitDraw_t *a1) HIDDEN;
 extern itfLayoutEntry itfMesManagerTutorialLayout HIDDEN;
 extern itfLayoutEntry itfMesManagerPanelLayout HIDDEN;
 extern u32 ITF_MES_TUTORIAL_ICON[7] HIDDEN;

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 
+#ifdef __cplusplus
 /// Size 0x8.
 class appDeviceKeyMenu
 {
@@ -11,6 +12,7 @@ public:
     virtual const char *GetTitle();
 };
 SIZE_ASSERT(appDeviceKeyMenu, 8);
+#endif
 
 /// Size 0x100.
 typedef struct appDeviceKeyMenuRefs_tag
@@ -910,21 +912,23 @@ OFFSET_ASSERT(saveDataIO2MenuState, unkbed, 3053);
 OFFSET_ASSERT(saveDataIO2MenuState, slots, 3060);
 OFFSET_ASSERT(saveDataIO2MenuState, subState, 3536);
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u32 *appSaveDataUiFreeRefs(appDeviceKeyMenuRefs *a0);
 u32 *appSaveDataUiInit(appSaveDataUiWork *a0);
 void appSaveDataUiSetSlotQuad(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5);
 gfdTaskHandle *appSaveDataUiSaveStart(s32 a0);
-s64 appSaveDataUiSaveUpdate(s64 a0, f32 a1);
-void saveRelease(gfdTask *id);
+s64 appSaveDataUiSaveUpdate(s64 a0, f32 a1) HIDDEN;
+void saveRelease(gfdTask *id) HIDDEN;
 s32 appMenuDialogIsDone(appMenuDialog *a0);
 s32 appMenuDialogGetResult(appMenuDialog *a0);
 void appMenuDialogSetConsumed(appMenuDialog *a0);
 void appMemoryCardSetCursor(appMemoryCardCursorOwner *a0, s32 a1);
 void appMemoryCardSetPage(appMemoryCardPageOwner *a0, s32 a1);
 gfdTaskHandle *appSaveDataUiLoadStart(s32 a0);
-s64 appSaveDataUiLoadUpdate(s64 a0, f32 a1);
-void loadRelease(gfdTask *id);
+s64 appSaveDataUiLoadUpdate(s64 a0, f32 a1) HIDDEN;
+void loadRelease(gfdTask *id) HIDDEN;
 s32 appTitleLoadIsDone(appTitleLoad *a0);
 s32 appTitleLoadGetResult(appTitleLoad *a0);
 void appTitleLoadSetConsumed(appTitleLoad *a0);
@@ -935,19 +939,19 @@ s64 appMemoryCardGetBufferSize(void);
 s64 appSaveDataCreateBuffer(u32 *a1);
 s64 appSaveDataLoadBuffer(u32 *a1);
 s32 appSaveSlotSelectLatest(appSaveSlotSelectState *a0, s32 *a1, u32 *a2, char a3, appSaveSlotCounts *a4);
-bool appSaveMenuCheckItemEnabled(appSaveMenuState *a0, appSaveMenuItem *a1);
-s64 saveDataIO2UpdateItemValue(saveDataIO2MenuState *a0, saveDataIO2MenuItem *a1);
-s64 appSaveMenuCalcCursorMove(appSaveMenuNavState *a0, appSaveMenuNavItem *a1, s32 a2, s32 a3);
-s64 appSaveMenuDrawSlotSprite(appSaveMenuSpriteState *a0, appSaveMenuSpriteItem *a1, long double a2, f32 a3, long double a4);
+bool appSaveMenuCheckItemEnabled(appSaveMenuState *a0, appSaveMenuItem *a1) HIDDEN;
+s64 saveDataIO2UpdateItemValue(saveDataIO2MenuState *a0, saveDataIO2MenuItem *a1) HIDDEN;
+s64 appSaveMenuCalcCursorMove(appSaveMenuNavState *a0, appSaveMenuNavItem *a1, s32 a2, s32 a3) HIDDEN;
+s64 appSaveMenuDrawSlotSprite(appSaveMenuSpriteState *a0, appSaveMenuSpriteItem *a1, long double a2, f32 a3, long double a4) HIDDEN;
 s64 appSaveMenuInitSlotFlags(appSaveMenuSlotState *a0, u32 *a1, char a2);
 f32 appSaveMenuDrawSpriteRing(appSaveMenuSpriteState *a0, appSaveMenuSpriteItem *a1, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7);
-void appSaveDataUiDrawSlotQuads(s64 a0, appSaveUiDrawCtx *a1);
-void appSaveUiDrawKeyHelpChildren(s64 a1, fldSpdPlayerDone *a2);
-void appSaveDataUiDrawSlotQuadsLate(s64 a0, appSaveUiDrawCtx *a1);
+void appSaveDataUiDrawSlotQuads(s64 a0, appSaveUiDrawCtx *a1) HIDDEN;
+void appSaveUiDrawKeyHelpChildren(s64 a1, fldSpdPlayerDone *a2) HIDDEN;
+void appSaveDataUiDrawSlotQuadsLate(s64 a0, appSaveUiDrawCtx *a1) HIDDEN;
 void evtHelpTextInit(void);
 s64 evtSystemSaveDataTaskStart(void);
-s64 evtSaveTaskUpdate(gfdTask *a1);
-s64 evtSaveTaskFree(gfdTask *a0);
+s64 evtSaveTaskUpdate(gfdTask *a1) HIDDEN;
+s64 evtSaveTaskFree(gfdTask *a0) HIDDEN;
 gfdTask *evtAutoSaveStart(void);
 s64 evtAutoSaveIsIdle(void);
 s64 evtAutoSaveStartChecked(void);
@@ -1056,4 +1060,6 @@ extern void *evtHelpCancelText HIDDEN;
 extern void *evtHelpCancelIcon HIDDEN;
 extern gfdTask *evtAutoSaveTask HIDDEN;
 extern void *evtCreateSysSaveTask HIDDEN;
+#ifdef __cplusplus
 }
+#endif

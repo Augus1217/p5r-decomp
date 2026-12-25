@@ -58,13 +58,13 @@ OFFSET_ASSERT(fldMessageDrawParam, style, 44);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void cmpMenuDrawBackgroundTextureA(s64 a0, cmpMenuBackgroundA *a1);
-s64 cmpMenuDrawSetColorWhiteA(void);
-void cmpMenuDrawResetUnlessType4(s64 a0, cmpMenuResetState *a1);
-_FRQ *fldMessageDrawCentered(fldMessageDrawParam *a0, s32 a1, u32 a2, u8 a3, long double a4, long double a5, long double a6);
-void cmpMenuDrawBackgroundTextureB(s64 a0, cmpMenuBackgroundB *a1);
-s64 cmpMenuDrawSetColorWhiteB(void);
-s64 cmpDrawTaskUpdate(gfdTask *a1);
+void cmpMenuDrawBackgroundTextureA(s64 a0, cmpMenuBackgroundA *a1) HIDDEN;
+s64 cmpMenuDrawSetColorWhiteA(void) HIDDEN;
+void cmpMenuDrawResetUnlessType4(s64 a0, cmpMenuResetState *a1) HIDDEN;
+_FRQ *fldMessageDrawCentered(fldMessageDrawParam *a0, s32 a1, u32 a2, u8 a3, long double a4, long double a5, long double a6) HIDDEN;
+void cmpMenuDrawBackgroundTextureB(s64 a0, cmpMenuBackgroundB *a1) HIDDEN;
+s64 cmpMenuDrawSetColorWhiteB(void) HIDDEN;
+s64 cmpDrawTaskUpdate(gfdTask *a1) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

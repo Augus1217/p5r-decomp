@@ -153,7 +153,7 @@ s64 fclCmbSceneApply(gfdTask *a0);
 s64 fclCmbRootResumeAnim(void);
 s32 fclCmbTestScriptStart(gfdTask *a1);
 void fclCmbRootCreateMenu(gfdTask **a0, s32 a1);
-s64 fclCmbRootMenuSyncUpdate(s64 a0, fclCmbRootMenuSyncSlot *a1, s32 a2, s32 a3, s32 a4, s32 a5);
+s64 fclCmbRootMenuSyncUpdate(s64 a0, fclCmbRootMenuSyncSlot *a1, s32 a2, s32 a3, s32 a4, s32 a5) HIDDEN;
 s64 fclCmbRootSetMode(gfdTask *a1, u32 a2);
 f32 *fclCmbTalkUpdateWait(fclCmbTalkCtx *a0);
 s64 fclCmbTaskSetFlag(gfdTask *result, char a1);

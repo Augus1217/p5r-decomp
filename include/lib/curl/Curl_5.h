@@ -30,7 +30,7 @@ s32 Curl_resolver_is_resolved(connectdata *a0, Curl_dns_entry **a1);
 s32 Curl_resolver_getsock(connectdata *a0, s32 *a1, s32 a2);
 Curl_addrinfo *Curl_resolver_getaddrinfo(connectdata *a0, char *a1, s32 a2, s32 *a3);
 void *Curl_asyncDataClear(s64 a1);
-s64 getaddrinfo_thread(s64 a1);
+s64 getaddrinfo_thread(s64 a1) HIDDEN;
 s32 Curl_addrinfo_callback(connectdata *a0, s32 a1, Curl_addrinfo *a2);
 Curl_addrinfo *Curl_getaddrinfo(connectdata *a0, const char *a1, s32 a2, s32 *a3);
 bool Curl_ipvalid(connectdata *a0);

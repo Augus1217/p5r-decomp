@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void criNcVoice_UpdatePacketState(s64 a0, s64 a1);
+void criNcVoice_UpdatePacketState(s64 a0, s64 a1) HIDDEN;
 void criNcVoice_FlushPackets(u32 *a0);
 void *criNcVoice_MixChannels(void **a0);
 void criNcVoice_RegisterInterface(s32 a0, CriNcVoiceInterfaceTag *a1, s32 a2);

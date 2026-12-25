@@ -359,7 +359,7 @@ void gfdLightEnable(gfdLight *pLight, char enable);
 char gfdLightGetEnable(gfdLight *pLight);
 void gfdLightBind(u32 prio, u32 index, gfdLight *pLight);
 __n128 gfdLightCopy(gfdLight *a0, gfdLight *a1);
-void gfdLightUploadConstant(s64 a0, gfdLightConstant *a1);
+void gfdLightUploadConstant(s64 a0, gfdLightConstant *a1) HIDDEN;
 void gfdLightSetCulled(gfdLight *pLight, char cull);
 s64 gfdLightSetAmbient(gfdLight *a0, gfdRGBAFloat *a1);
 s64 gfdLightSetDirection_0(gfdLight *a0, _VmathVector3 *a1);
@@ -380,7 +380,7 @@ s64 gfdLightContainerRelease(gfdMeshLightContainer_t *a0);
 void gfdLightContainerSet(gfdMeshLightContainer_t *pContainer, u32 index, gfdLight *pLight);
 gfdLight *gfdLightContainerGet(s64 a0, u32 a1);
 s32 gfdLightContainerAddRef(gfdMeshLightContainer_t *pContainer);
-void gfdLightDestroy(gfdLight *pLight);
+void gfdLightDestroy(gfdLight *pLight) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

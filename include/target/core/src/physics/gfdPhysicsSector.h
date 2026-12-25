@@ -128,7 +128,7 @@ s64 gfdPhysicsSectorStep(gfdPhysicsSector *a1);
 s64 gfdPhysicsSectorResetStep(gfdPhysicsSector *a1);
 gfdPhysicsSector *gfdPhysicsSectorStreamRead(gfdStream *pStream, gfdNode *pRootNode);
 s32 gfdPhysicsSectorStreamWrite(gfdStream *a0, gfdPhysicsSector *a1);
-void gfdDelayedProcFreeEntry(gfdEmitterSpawnState *pObject);
+void gfdDelayedProcFreeEntry(gfdEmitterSpawnState *pObject) HIDDEN;
 s64 gfdPhysicsSectorIssueId(gfdPhysicsSector *sector);
 #ifdef __cplusplus
 }

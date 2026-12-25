@@ -97,10 +97,10 @@ OFFSET_ASSERT(swordtrackWorkEntry, isVisible, 56);
 extern "C" {
 #endif
 gfdTask *swordtrackMainCreate(appResrcUnit *pRes, void *pData, u32 size);
-s64 LocalSwordtrackCreate(appResrcUnit *a1);
-void MainSwordtrackShutdownTask(gfdTask *id);
-s64 SwordtrackUpdateTask_0(gfdTask *id, f32 deltaTime);
-s64 SwordtrackShutdownTask_0(gfdTask *a0);
+s64 LocalSwordtrackCreate(appResrcUnit *a1) HIDDEN;
+void MainSwordtrackShutdownTask(gfdTask *id) HIDDEN;
+s64 SwordtrackUpdateTask_0(gfdTask *id, f32 deltaTime) HIDDEN;
+s64 SwordtrackShutdownTask_0(gfdTask *a0) HIDDEN;
 void *swordtrackMainGetDataClone(swordtrackMainWork2 *a0, s32 *pSize);
 void swordtrackMainExit(gfdTask *task);
 void swordtrackMainSetFlag(swordtrackMainWork *a0, bool a1);

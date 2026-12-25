@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 void mesGreetingProcessStart(void);
-void *mesGreetingMessageCalc(gfdTask *id, f32 deltaTime);
+void *mesGreetingMessageCalc(gfdTask *id, f32 deltaTime) HIDDEN;
 s32 mesGreetingCheck(void);
 void mesGreetingNop(void);
 void mesGreetingSetAssistValue(void *pData);

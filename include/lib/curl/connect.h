@@ -17,7 +17,7 @@ s32 Curl_closesocket(connectdata *a0, s32 a1);
 s32 Curl_connecthost(connectdata *a0, Curl_dns_entry *a1);
 s32 singleipconnect(connectdata *a0, const Curl_addrinfo *a1, s32 *a2);
 s32 Curl_getconnectinfo(Curl_easy *a0, connectdata **a1);
-s64 Curl_findConnById(s64 a1, u64 *a2);
+s64 Curl_findConnById(s64 a1, u64 *a2) HIDDEN;
 bool Curl_connalive(connectdata *a0);
 s32 Curl_socket(connectdata *a0, Curl_addrinfo *a1, Curl_sockaddr_ex *a2, s32 *a3);
 void Curl_conncontrol(connectdata *a0, s32 a1, const char *a2);

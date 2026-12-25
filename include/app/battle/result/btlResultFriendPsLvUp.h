@@ -57,11 +57,11 @@ OFFSET_ASSERT(btlResultUpdateSkipState, flags, 56);
 extern "C" {
 #endif
 s64 btlResultFriendPsLvUpStart(gfdTask *a0);
-s64 btlResultFriendPsLvUpProc(gfdTask *id, f32 deltaTime);
-void btlResultFriendPsLvUpShutdown(gfdTask *proc);
+s64 btlResultFriendPsLvUpProc(gfdTask *id, f32 deltaTime) HIDDEN;
+void btlResultFriendPsLvUpShutdown(gfdTask *proc) HIDDEN;
 void btlResultFriendPsLvUpSetEndState(btlResultFriendPsLvUp *a0);
 s32 btlResultFriendPsLvUpCheckRun(btlResultFriendPsLvUp *a0);
-void btlResultFriendPsLvUpRenderCallback(void *pData, btlResultFriendPsLvUpRenderArg *a1);
+void btlResultFriendPsLvUpRenderCallback(void *pData, btlResultFriendPsLvUpRenderArg *a1) HIDDEN;
 s32 btlResultIsUpdateSkipped(btlResultUpdateSkipArg *a0);
 #ifdef __cplusplus
 }

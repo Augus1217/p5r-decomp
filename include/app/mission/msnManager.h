@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 void msnManagerCreateTask(gfdTask *a_ParentTaskID);
-void *msnManagerUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime);
-void msnManagerShutdownTask(gfdTask *a_TaskID);
+void *msnManagerUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime) HIDDEN;
+void msnManagerShutdownTask(gfdTask *a_TaskID) HIDDEN;
 s32 msnScript_MISSION_START(void);
 s32 msnScript_MISSION_START_SYNC(void);
 s32 msnScript_MISSION_END(void);

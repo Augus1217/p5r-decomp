@@ -629,12 +629,12 @@ extern "C" {
 #endif
 void cmpCommuSortEntriesByFlag(cmpCommuEntryList *a0);
 void cmpCommuSortEntriesByRank(cmpCommuEntryList *a0);
-s32 cmpCommuCompareOrder(s16 *a1, s16 *a2);
+s32 cmpCommuCompareOrder(s16 *a1, s16 *a2) HIDDEN;
 void cmpCommuSetState(cmpCommuState *a0, s32 a1);
 s32 cmpCommuUpdateSeqs(cmpCommuFade *a0);
 s64 cmpCommuListSetCursorIndex(cmpCommuListCursorWork *a0, u32 a1, u32 a2);
 s64 cmpCommuUpdateQuestSlotB(cmpCommuQuestSelAlt *a0);
-void cmpSkillListDraw(s64 a0, cmpSkillListDrawState *a1);
+void cmpSkillListDraw(s64 a0, cmpSkillListDrawState *a1) HIDDEN;
 s64 cmpCommuSequence(u32 *a0, u8 *a1, cmpCommuSeqInput *a2, cmpCommuSeqRefs *a3);
 extern u8 CMP_COMMU_FLAG_PRIORITY[7] HIDDEN;
 #ifdef __cplusplus

@@ -13,12 +13,12 @@ s64 appStorageMountBegin(void);
 s32 appStorageMountPoll(void);
 s64 appStorageStartupBegin(void);
 s32 appStorageStartupPoll(void);
-bool appStubReturnFalse(void);
-s64 appStubReturnTrue(void);
-s32 gameStubReturnZero(void);
-s32 gameStubReturnNull(void);
-s64 gameStubReturnOne(void);
-s32 gameStubReturnNone(void);
+bool appStubReturnFalse(void) HIDDEN;
+s64 appStubReturnTrue(void) HIDDEN;
+s32 gameStubReturnZero(void) HIDDEN;
+s32 gameStubReturnNull(void) HIDDEN;
+s64 gameStubReturnOne(void) HIDDEN;
+s32 gameStubReturnNone(void) HIDDEN;
 void appClearDeviceFlag(void);
 extern u8 appDeviceFlag HIDDEN;
 }

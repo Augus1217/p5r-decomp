@@ -40,10 +40,10 @@ OFFSET_ASSERT(evtWipeDrawArg, unk4c, 76);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void WipeDrawCB(void *pData, evtWipeDrawArg *a1);
+void WipeDrawCB(void *pData, evtWipeDrawArg *a1) HIDDEN;
 void evtWipeTaskRequest(s32 WipeType, s32 TexType, s32 Mode, s32 FrameLength, shdOt_t *pOT);
-void *evtWipeTaskUpdate(gfdTask *ID, f32 DeltaTime);
-void evtWipeTaskShutdown(gfdTask *ID);
+void *evtWipeTaskUpdate(gfdTask *ID, f32 DeltaTime) HIDDEN;
+void evtWipeTaskShutdown(gfdTask *ID) HIDDEN;
 void evtWipeTaskRequestEnd(void);
 void evtWipeSetTime(evtWipe_s *pWipe, f32 Time);
 void evtWipeSetOffset(s64 a0, s32 a1);

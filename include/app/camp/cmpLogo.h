@@ -36,20 +36,20 @@ OFFSET_ASSERT(gfdSceneSyncExportCameraContext, unk0, 0);
 OFFSET_ASSERT(gfdSceneSyncExportCameraContext, pExportCameraNode, 40);
 
 extern "C" {
-s64 cmpLogoTaskUpdate(gfdTask *a1);
-s64 cmpFreeWorkDataB(gfdTask *a0);
+s64 cmpLogoTaskUpdate(gfdTask *a1) HIDDEN;
+s64 cmpFreeWorkDataB(gfdTask *a0) HIDDEN;
 bool cmpIsLogoDone(void);
 void cmpReleaseSlotA(void);
 s64 cmpLogoDrawTaskCreate(gfdTask *a0);
-s64 campSequenceUpdate(gfdTask *a1);
-s64 cmpLogoDrawTaskFree(gfdTask *a0, long double a1);
+s64 campSequenceUpdate(gfdTask *a1) HIDDEN;
+s64 cmpLogoDrawTaskFree(gfdTask *a0, long double a1) HIDDEN;
 s32 cmpLogoDrawTaskKill(gfdTask *a1);
 s64 cmpLogoSceneDetach(void);
-void cmpLogoStageDraw(s64 a0, cmpLogoStage *a1);
-void gfdSceneSyncExportCamera(gfdSceneSyncExportCameraContext *a0);
+void cmpLogoStageDraw(s64 a0, cmpLogoStage *a1) HIDDEN;
+void gfdSceneSyncExportCamera(gfdSceneSyncExportCameraContext *a0) HIDDEN;
 void gameMovieCreate(gameMovieArg_t *a0);
 s64 gameMovieTaskStart(gfdTask *a0, s32 a1, s16 a2);
-s64 gameMovieTaskUpdate(gfdTask *a0);
+s64 gameMovieTaskUpdate(gfdTask *a0) HIDDEN;
 extern const char *gameMovieDrawNameRef;
 extern void *s_CmpLogoTask HIDDEN;
 }

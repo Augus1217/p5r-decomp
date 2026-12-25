@@ -61,8 +61,8 @@ OFFSET_ASSERT(fldScnChangeState, pArg, 56);
 extern "C" {
 #endif
 gfdTask *fldScnChangeCreate(gfdTask *parent, u16 type);
-s64 fldScnChangeUpdate(gfdTask *a1, long double a2);
-s64 fldScnChangeShutdown(gfdTask *a0);
+s64 fldScnChangeUpdate(gfdTask *a1, long double a2) HIDDEN;
+s64 fldScnChangeShutdown(gfdTask *a0) HIDDEN;
 s32 fldScnChangeCheckReady(gfdTask *a0, u64 a1);
 s64 fldScnChangeSetColor(gfdTask *a0, fldScnChangeColor *a1);
 s64 fldScnChangeFadeOut(gfdTask *a0, f32 a1);
@@ -81,9 +81,9 @@ s64 fldCheckAlwaysTrue(void);
 s64 fldScnChangePlaySound(s64 a1);
 void fldScnChangeSoundFadeOut(s64 a1);
 s64 fldScnChangeReqInitLoad(gfdTask *a1);
-s64 fldDataAllReady(void);
-s64 fldFreeWorkDataD(gfdTask *a0);
-void fldScnChangeDrawFade(long double a0, s64 a1, fldScnChangeFade *a2);
+s64 fldDataAllReady(void) HIDDEN;
+s64 fldFreeWorkDataD(gfdTask *a0) HIDDEN;
+void fldScnChangeDrawFade(long double a0, s64 a1, fldScnChangeFade *a2) HIDDEN;
 s64 fldLocalBGSetupStart(appResrcUnit *a0, s32 a1);
 extern void(*fldScnChangeInitLoadFunc)(void) HIDDEN;
 extern const char *fldLocalEventLockFlag HIDDEN;

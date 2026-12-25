@@ -332,7 +332,7 @@ OFFSET_ASSERT(fldRiskMeterWork, pMainWork, 528);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldRiskMeterDrawAll(s64 context, fldRiskMeterDraw *draw);
+s64 fldRiskMeterDrawAll(s64 context, fldRiskMeterDraw *draw) HIDDEN;
 s64 fldRiskMeterGetLabel(fldRiskMeterWork *a0);
 s64 fldRiskMeterDrawComponent(fldRiskMeterWork *a0, u32 a1, f32 a2, f32 a3, f32 a4, f32 a5, long double a6);
 void fldRiskMeterDrawGlyph(fldRiskMeterWork *a0, fldRiskMeterGlyph *a1, char a2, f32 a3, f32 a4, f32 a5, f32 a6);

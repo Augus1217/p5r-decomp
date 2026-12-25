@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 gfdTask *fldSupportStart(gfdTask *a0);
-s64 fldSupportUpdate(gfdTask *id, f32 deltaTime);
-void fldSupportShutdown(gfdTask *id);
+s64 fldSupportUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+void fldSupportShutdown(gfdTask *id) HIDDEN;
 void fldSupportSetEnable(gfdTask *id, char flag);
 void fldSupportStopReport(void);
 void fldGreetingMessageStop(void);

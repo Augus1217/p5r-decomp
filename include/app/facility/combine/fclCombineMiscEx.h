@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/facility/combine/fclCombineMisc.h"
 
 /// Size 0xCB18.
 struct _fclCmbSearchWork_t
@@ -121,6 +122,30 @@ typedef struct fclCmbMiscEntries_tag
 SIZE_ASSERT(fclCmbMiscEntries, 80);
 OFFSET_ASSERT(fclCmbMiscEntries, unk0, 0);
 OFFSET_ASSERT(fclCmbMiscEntries, entryNum, 78);
+
+/// Size 0x54D50.
+typedef struct fclCmbMiscGblWork_tag
+{
+    fclCmbMiscEntryList races[32]; ///< 0x0
+    u8 searchWork[51980]; ///< 0x880
+    s32 resultCount; ///< 0xD38C
+    u8 results[293252]; ///< 0xD390
+    _fclPsSearchBuf_t searchBuf; ///< 0x54D14
+    _fclSearchQuery_t query; ///< 0x54D28
+    s32 queryFlag; ///< 0x54D34
+    void *pSearchBuf; ///< 0x54D38
+    u8 pad54D40[16]; ///< 0x54D40
+} fclCmbMiscGblWork_t;
+SIZE_ASSERT(fclCmbMiscGblWork_t, 347472);
+OFFSET_ASSERT(fclCmbMiscGblWork_t, races, 0);
+OFFSET_ASSERT(fclCmbMiscGblWork_t, searchWork, 2176);
+OFFSET_ASSERT(fclCmbMiscGblWork_t, resultCount, 54156);
+OFFSET_ASSERT(fclCmbMiscGblWork_t, results, 54160);
+OFFSET_ASSERT(fclCmbMiscGblWork_t, searchBuf, 347412);
+OFFSET_ASSERT(fclCmbMiscGblWork_t, query, 347432);
+OFFSET_ASSERT(fclCmbMiscGblWork_t, queryFlag, 347444);
+OFFSET_ASSERT(fclCmbMiscGblWork_t, pSearchBuf, 347448);
+OFFSET_ASSERT(fclCmbMiscGblWork_t, pad54D40, 347456);
 
 /// Size 0x8.
 typedef struct fclCmbMiscMergeSrc_tag
@@ -302,7 +327,7 @@ void fclSkillEntrySortCopy(fclSkillSuccessionList *a0, void *a1, s64 a2, s64 a3,
 s16 *fclSkillEntryMergeInplace(s16 *a0, fclSkillEntryRunHead *a1, s16 *a2, s64 a3, s64 a4, s64 a5, fclSkillEntryBuffer *a6, s64 a7);
 s64 fclCmbMiscTableLoad(void *a1, s64 a2);
 s64 fclGetTypeEntry(s64 a1);
-extern void *fclCmbMiscGblWork HIDDEN;
+extern fclCmbMiscGblWork_t *fclCmbMiscGblWork HIDDEN;
 extern _fclSkcBookWork_t *fclCmbMiscSkcBook HIDDEN;
 extern void *fclTypeEntryTable HIDDEN;
 #ifdef __cplusplus

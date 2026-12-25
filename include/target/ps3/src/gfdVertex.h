@@ -100,8 +100,8 @@ s64 gfdVertexPoolAlloc(s64 *a0, gfdRenderFrameData *a1, s32 a2);
 void gfdDevUploadConstantArrays(gfdRenderFrameData *a0, gfdRenderFrameData *a1);
 s64 gfdDeviceRenderDrawGamma(gfdExtensionPair *a0, s64 a1, f32 a2);
 s64 *(*(*gfdCrowdJobSetup(s64 *(*(*result))(gfdEplJobArgs *), s64 *(*a1)(gfdEplJobArgs *))))(gfdEplJobArgs *);
-s64 *gfdCrowdJobUpdate(gfdEplJobArgs *a0);
-s64 gfdFloatDiffToInt(f32 *a1, f32 *a2);
+s64 *gfdCrowdJobUpdate(gfdEplJobArgs *a0) HIDDEN;
+s64 gfdFloatDiffToInt(f32 *a1, f32 *a2) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

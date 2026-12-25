@@ -36,8 +36,8 @@ OFFSET_ASSERT(fldGrassParentNode, unk8, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 taskUpdate(gfdTask *id, long double deltaTime);
-s64 taskShutdown(gfdTask *a0);
+s64 taskUpdate(gfdTask *id, long double deltaTime) HIDDEN;
+s64 taskShutdown(gfdTask *a0) HIDDEN;
 gfdTask *fldGrassCreateFromMesh(gfdTask *a_ParentTaskID, gfdMesh *pMesh, gfdNode *pNode);
 void fldGrassSetCollideNode(gfdTask *task, gfdNode *pNode);
 void fldGrassEraseCollideNode(gfdTask *task, gfdNode *pNode);

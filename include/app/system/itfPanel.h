@@ -284,8 +284,8 @@ OFFSET_ASSERT(sub_F00610_ret_t_0_t, unk10, 16);
 extern "C" {
 void itfPanelMapItemPose(itfPanelMapWork *a0, s32 a1, s32 a2, s32 a3, f32 *a4);
 s64 itfSelectParticleTaskStart(s64 a1, s64 a2);
-s64 itfSelectParticleTaskUpdate(gfdTask *a0);
-void **itfTaskFinish(gfdTask *a0);
+s64 itfSelectParticleTaskUpdate(gfdTask *a0) HIDDEN;
+void **itfTaskFinish(gfdTask *a0) HIDDEN;
 s32 itfPanelMapGetEnabled(void);
 void itfPanelMapRequestOpen(itfPanelMapRef *a0);
 bool itfPanelMapRefCheckOverflow(itfPanelMapRef *a0);

@@ -32,7 +32,7 @@ extern "C" {
 #endif
 gfdTask *btlResultExitBegin(btlResultExitContext *a0);
 s32 btlResultIsAnimDone(btlResultAnimTask *a0);
-s64 btlResultFadeUpdate(s64 mode, btlResultFadeUpdateParam *arg);
+s64 btlResultFadeUpdate(s64 mode, btlResultFadeUpdateParam *arg) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

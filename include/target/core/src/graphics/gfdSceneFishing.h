@@ -504,7 +504,7 @@ void gfdFishingYarnSimulate(gfdSceneNodeState *a0);
 void gfdFishingLineDraw(gfdSceneCameraState *a0);
 void gfdFishingUpdate(gfdFishing *pFishing, fldSelectHolder *pSelect, f32 dt);
 s64 gfdSceneStart(gfdSceneState *a0);
-void fldFishingRodNodeUpdate(s64 a0, fldFishingRodNodeWork *a1);
+void fldFishingRodNodeUpdate(s64 a0, fldFishingRodNodeWork *a1) HIDDEN;
 void gfdSceneEffectStateRelease(fldFishingSceneNode *a0, gfdSceneEffectState *a1);
 extern f32 gfdFishingSpriteOffsets[17] HIDDEN;
 #ifdef __cplusplus

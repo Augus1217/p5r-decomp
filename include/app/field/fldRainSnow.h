@@ -176,27 +176,27 @@ extern "C" {
 void fldRainBoundsCollect(u64 *a0, fldRainBounds *a1);
 gfdNode *fldRainGetCameraMatrix(fldCameraMatrix *a0);
 #ifdef __cplusplus
-void fldRainTextureGet(gameRainTexture_t *a0);
+void fldRainTextureGet(gameRainTexture_t *a0) HIDDEN;
 #else
-void fldRainTextureGet(void *a0);
+void fldRainTextureGet(void *a0) HIDDEN;
 #endif
 void fldNodeBoundsExpand(fldBoxPropNode *a0, f32 *a1);
 #ifdef __cplusplus
-void fldStateRelease(gameRainTexture_t *a0);
+void fldStateRelease(gameRainTexture_t *a0) HIDDEN;
 #else
-void fldStateRelease(void *a0);
+void fldStateRelease(void *a0) HIDDEN;
 #endif
 void fldRainUpdateParticles(fldRainParticleBlock *a0);
 void fldRainTestParticleCollision(fldRainHandle *a0, s64 a1);
-void fldRainParticleDraw(s64 a0, fldRainParticleWork *a1);
+void fldRainParticleDraw(s64 a0, fldRainParticleWork *a1) HIDDEN;
 #ifdef __cplusplus
-void fldSnowUpdate2(gameRainTexture_t *a0, __n128 a1, f64 a2);
+void fldSnowUpdate2(gameRainTexture_t *a0, __n128 a1, f64 a2) HIDDEN;
 #else
-void fldSnowUpdate2(void *a0, __n128 a1, f64 a2);
+void fldSnowUpdate2(void *a0, __n128 a1, f64 a2) HIDDEN;
 #endif
 void fldSnowUpdateParticles(fldRainBlockPtr *a0);
 void fldSnowTestParticleCollision(fldRainBlockPtr *a0, s64 a1);
-void fldSnowDraw(s64 a0, fldSnowWork *a1);
+void fldSnowDraw(s64 a0, fldSnowWork *a1) HIDDEN;
 s64 fldCheckAutoRecover(void);
 s64 datAutoRecoverSelect(s64 a1);
 s64 fldAutoRecoverCalcResult(s64 a1);

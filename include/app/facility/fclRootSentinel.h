@@ -181,9 +181,9 @@ SIZE_ASSERT(fclRootSentinelTarget, 8);
 OFFSET_ASSERT(fclRootSentinelTarget, pLink, 0);
 
 extern "C" {
-s64 fclDrawSetRenderState(s64 a0, fclDrawShopArg *a1);
-void fclCmbFadeDraw(long double a0, s64 a1, fclCmbFadeParam *a2);
-void fclDrawEasedSprite(s64 a0, fclEffectParam *a1);
+s64 fclDrawSetRenderState(s64 a0, fclDrawShopArg *a1) HIDDEN;
+void fclCmbFadeDraw(long double a0, s64 a1, fclCmbFadeParam *a2) HIDDEN;
+void fclDrawEasedSprite(s64 a0, fclEffectParam *a1) HIDDEN;
 void fclDrawSpriteMesh(sprWork_s *a0, s64 a1, u8 a2, fclDrawMatrixPair *a3, f32 a4);
 u32 *fclRootSetWork(fclListPanel *a0, s64 a1);
 s64 fclCmbRootGetStatusPanel(gfdTask *a1);

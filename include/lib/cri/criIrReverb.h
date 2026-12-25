@@ -12,7 +12,7 @@ void criIrReverb_Destroy(u32 *a0);
 u64 criIrReverb_Reset(u32 *a0);
 void criIrReverb_Process(u32 *a0, s64 a1, s64 a2, u32 a3, s32 a4, u32 *a5);
 s64 criAfxIrReverb_UpdateIrIndex(s64 a0);
-void criAfxIrReverb_ProcessLoop(void);
+void criAfxIrReverb_ProcessLoop(void) HIDDEN;
 const char *criIrReverb_GetName(void);
 void *criDspUtl_GetDescriptor(void);
 s64 criIrReverb_SetParameterValue(u64 a0, u32 a1, f32 a2);

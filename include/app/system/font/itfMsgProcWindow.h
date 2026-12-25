@@ -45,8 +45,8 @@ extern "C" {
 void itfMsgProcedureWindowSet(void);
 void itfMsgDrawWindow(f32 time);
 gfdTask *mesInitReadTaskStart(gfdTask *a_ParentTaskID);
-s64 itfMsgFontLoadUpdate(gfdTask *a0);
-s64 itfMesManagerInitFinish(gfdTask *a0);
+s64 itfMsgFontLoadUpdate(gfdTask *a0) HIDDEN;
+s64 itfMesManagerInitFinish(gfdTask *a0) HIDDEN;
 s64 itfMsgGetGreetingTexture(s64 index);
 s64 itfMsgGetSpdHandle(s64 a1);
 s64 itfMsgGetFontChatSprite(void);

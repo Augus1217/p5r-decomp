@@ -490,7 +490,7 @@ OFFSET_ASSERT(fldOverlayDrawWork, pBackData, 2408);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmmCommunityPanelDraw(s64 a0, cmmCommunityPanel *a1, f64 a2, f64 a3, f64 a4, f64 a5);
+s64 cmmCommunityPanelDraw(s64 a0, cmmCommunityPanel *a1, f64 a2, f64 a3, f64 a4, f64 a5) HIDDEN;
 void cmmCommunityPanelDrawFrame(cmmCommunityPanelDrawArg *a0);
 void cmpDrawFadeSprite(cmmCommunityPanel *a0);
 void cmmCommunityPanelDrawBack(cmmCommunityPanel *a0, u32 a1, s32 a2, s64 a3);
@@ -500,12 +500,12 @@ void cmmCommunityPanelDrawBackPrim(s64 a0, s32 a1, cmmCommunityPanelSprites *a2,
 void cmmCommunityPanelDrawRankStamps(s32 a0, cmmCommunityPanelSprites *a1, fldPanelStampRange *a2, u8 a3, cmmCommunityPanel *a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void cmmCommunityPanelDrawArcana(u16 a0, u8 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 void cmmCommunityPanelDrawNamePlate(s64 a0, u8 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
-void cmmMiscDrawHMojiSprite(s64 a0, cmmMiscHMojiDraw *a1);
-void cmmCommunityPanelDrawEx(s64 a0, cmmCommunityPanel *a1, __n128 a2, long double a3, long double a4, long double a5);
+void cmmMiscDrawHMojiSprite(s64 a0, cmmMiscHMojiDraw *a1) HIDDEN;
+void cmmCommunityPanelDrawEx(s64 a0, cmmCommunityPanel *a1, __n128 a2, long double a3, long double a4, long double a5) HIDDEN;
 s32 cmmEventCheckKeyframesDone(cmmEventOpenLongWork *a0);
-void fldDrawFieldOverlay(__n128 a0, long double a1, long double a2, long double a3, void *a4, fldOverlayDrawWork *a5);
-void fldDrawFadeTexture(s64 a0, fldFadeTextureWork *a1);
-void fldCameraApplyUnitView(fldCameraUnitSource *a0, fldCameraViewState *a1);
+void fldDrawFieldOverlay(__n128 a0, long double a1, long double a2, long double a3, void *a4, fldOverlayDrawWork *a5) HIDDEN;
+void fldDrawFadeTexture(s64 a0, fldFadeTextureWork *a1) HIDDEN;
+void fldCameraApplyUnitView(fldCameraUnitSource *a0, fldCameraViewState *a1) HIDDEN;
 extern u32 cmpFadeSpriteIds[2] HIDDEN;
 extern f32 cmpFadeSpriteXByLanguage[3] HIDDEN;
 #ifdef __cplusplus

@@ -252,8 +252,8 @@ OFFSET_ASSERT(sub_677C20_ret_t, pNodeRoot, 40);
 extern "C" {
 #endif
 gfdTask *btlResultCreate(gfdTask *a_parentTaskID, btlResultParam_t *a_pParam);
-s64 btlResultUpdate(gfdTask *id, f32 deltaTime);
-s64 btlResultShutdown(gfdTask *a0);
+s64 btlResultUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+s64 btlResultShutdown(gfdTask *a0) HIDDEN;
 void btlResultLoad(gfdTask *a_taskID);
 s32 btlResultLoadSync(btlResultTaskContext *a0);
 bool btlResultIsExitState(btlResultState *a0);
@@ -297,12 +297,12 @@ gfdNode *btlResultGetModelNode(gfdTask *a1, u32 a2);
 s64 btlResultLvUpSetFlag(gfdTask *result);
 s32 btlResultLvUpGetFlag(gfdTask *a1);
 void btlResultExitFadeStart(void);
-void *btlResultExitFadeProc(gfdTask *id, f32 deltaTime);
-s64 btlResultExitFadeShutdown(gfdTask *a0);
+void *btlResultExitFadeProc(gfdTask *id, f32 deltaTime) HIDDEN;
+s64 btlResultExitFadeShutdown(gfdTask *a0) HIDDEN;
 char btlResultExitFadeCheckEnd(void);
 f32 btlResultGetStringScale(void);
-void btlResultRenderFade(__n128 a0, void *a1, btlResultDetailDrawParam *a2);
-void btlResultExitFadeDrawCallback(void *pData, void *pUserdata);
+void btlResultRenderFade(__n128 a0, void *a1, btlResultDetailDrawParam *a2) HIDDEN;
+void btlResultExitFadeDrawCallback(void *pData, void *pUserdata) HIDDEN;
 extern btlResultPakRef btlResultPakPath HIDDEN;
 #ifdef __cplusplus
 }

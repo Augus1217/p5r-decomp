@@ -21,7 +21,7 @@ OFFSET_ASSERT(curl_llist, size, 24);
 extern "C" {
 #endif
 Curl_multi *Curl_multi_handle(s32 a0, s32 a1);
-void multi_freeamsg(void *a0, void *a1);
+void multi_freeamsg(void *a0, void *a1) HIDDEN;
 s32 curl_multi_add_handle(Curl_multi *a0, Curl_easy *a1);
 Curl_easy *multistate(Curl_easy *data, s32 state);
 void Curl_expire(Curl_easy *a0, s64 a1, s32 a2);
@@ -55,9 +55,9 @@ curl_llist *Curl_multi_pipelining_site_bl(Curl_multi *a0);
 curl_llist *Curl_multi_pipelining_server_bl(Curl_multi *a0);
 void Curl_set_in_callback(Curl_easy *a0, bool a1);
 bool Curl_is_in_callback(Curl_easy *a0);
-u64 sh_hash(s32 *key, s64 key_len, u64 slots);
-bool sh_compare(s32 *k1, s64 k1_len, s32 *k2);
-void j_Curl_SigloFree(void *a1);
+u64 sh_hash(s32 *key, s64 key_len, u64 slots) HIDDEN;
+bool sh_compare(s32 *k1, s64 k1_len, s32 *k2) HIDDEN;
+void j_Curl_SigloFree(void *a1) HIDDEN;
 void Curl_detach_connection(Curl_easy *data);
 void move_pending_to_connect(curl_llist *a1);
 extern s64(*Curl_multi_state_ops[2])(void) HIDDEN;

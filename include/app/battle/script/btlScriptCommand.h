@@ -37,7 +37,7 @@ void btlScriptSetCommandStarted(void);
 s64 btlScriptCommandInit(s64 commandId);
 s64 btlAIScript_PREPARE_FIELDBATTLE(void);
 s64 btlAIScript_CALL_FIELDBATTLE(void *a0);
-gfdNode *btlScriptApplyBillboardToMesh(gfdMesh *a0);
+gfdNode *btlScriptApplyBillboardToMesh(gfdMesh *a0) HIDDEN;
 s32 btlScript_CALL_BATTLE(void);
 s32 btlScript_WAIT_BATTLE(void);
 s32 btlScript_BTL_FADE_IN(void);

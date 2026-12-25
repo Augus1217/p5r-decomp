@@ -29,16 +29,16 @@ OFFSET_ASSERT(fldCrossFadeState, stencilMask, 23);
 extern "C" {
 #endif
 gfdTask *fldCrossFadeStartEx(gfdTask *parent, f32 wait, f32 duration, u32 cptPrio, char bFrame);
-s64 fldCrossFadeUpdate(gfdTask *id, f32 deltaTime);
-s64 fldCrossFadeTaskUpdate(fldCrossFadeTask *a0);
-void fldCrossFadeShutdown(gfdTask *id);
+s64 fldCrossFadeUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+s64 fldCrossFadeTaskUpdate(fldCrossFadeTask *a0) HIDDEN;
+void fldCrossFadeShutdown(gfdTask *id) HIDDEN;
 s64 fldCrossFadeEnable(gfdTask *result);
 s64 fldCrossFadeDisable(gfdTask *result);
 s64 fldCrossFadeClearHold(gfdTask *result);
 s64 fldCrossFadeSetHold(gfdTask *result);
 void fldCrossFadeSetFrame(gfdTask *result, s32 a1);
 void fldCrossFadeSetMode(gfdTask *result, char a1, char a3);
-void fldCrossFadeRenderCallback(void *pData, void *pUserData);
+void fldCrossFadeRenderCallback(void *pData, void *pUserData) HIDDEN;
 s64 fldCrossFadeRender(fldCrossFadeState *a0, s64 a1);
 #ifdef __cplusplus
 }

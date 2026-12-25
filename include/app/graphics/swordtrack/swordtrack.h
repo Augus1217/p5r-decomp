@@ -227,15 +227,15 @@ OFFSET_ASSERT(swordtrackSyncParam, pMainHandle, 152);
 extern "C" {
 #endif
 s64 swordtrackTaskCreate(gfdMesh *a0, s64 a1, s64 a2);
-s64 SwordtrackUpdateTask(gfdTask *id, f32 deltaTime);
-s64 SwordtrackShutdownTask(gfdTask *a0);
+s64 SwordtrackUpdateTask(gfdTask *id, f32 deltaTime) HIDDEN;
+s64 SwordtrackShutdownTask(gfdTask *a0) HIDDEN;
 void swordtrackExit(gfdTask *task);
 void swordtrackStateSetValue(swordtrackStateArg *a0, s64 a1);
 gfdNode *swordtrackAttachNode(gfdNode *a0, swordtrackAttachArg *a1, s64 a2, u32 a3, u32 a4);
 void swordtrackUpdateTrail(swordtrackHandle *a0, s64 a1, s64 a2, u32 a3, char a4);
 void swordtrackInitialize(gfdTask *task);
 void *swordtrackAddTrack2(gfdTask *task, stTrack *pInTrack);
-void SwordTrackSyncCallback(gfdMesh *pMesh, swordtrackSyncParam *a1);
+void SwordTrackSyncCallback(gfdMesh *pMesh, swordtrackSyncParam *a1) HIDDEN;
 void sprMatrix4Multiply(sprMatrix4 *a1, sprMatrix4 *a2, sprMatrixRhs *a3);
 #ifdef __cplusplus
 }

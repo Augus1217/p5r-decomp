@@ -7,7 +7,7 @@
 class appSaveMiscTableSub
 {
 public:
-    s64 m_pData; ///< 0x8
+    appSaveMiscRecord *m_pData; ///< 0x8
     s32 m_Size; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Store();
     virtual bool Load();
-    virtual u16 *Finish();
+    virtual bool Finish();
 };
 SIZE_ASSERT(appSaveMiscTableSub, 24);
 OFFSET_ASSERT(appSaveMiscTableSub, m_pData, 8);

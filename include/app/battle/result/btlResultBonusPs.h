@@ -73,11 +73,11 @@ OFFSET_ASSERT(btlResultRenderRect_t, unk8, 8);
 extern "C" {
 #endif
 s64 btlResultBonusPsStart(gfdTask *a0);
-s64 btlResultBonusPs_run_update(btlResultBonusPsUpdateArg *a0, f32 a1, s64 a3, char *a4, s64 a5);
-void btlResultBonusPsFreeWork(gfdTask *pTask);
+s64 btlResultBonusPs_run_update(btlResultBonusPsUpdateArg *a0, f32 a1, s64 a3, char *a4, s64 a5) HIDDEN;
+void btlResultBonusPsFreeWork(gfdTask *pTask) HIDDEN;
 void btlResultBonusSetPhase(btlResultExitContext *a0);
 s32 btlResultBonusIsHidden(btlResultBonusStateArg *a0);
-void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *a1);
+void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *a1) HIDDEN;
 u32 *btlResultAddEvent(btlResultData_t *a0, s32 a1);
 extern btlResultRenderRect_t btlResultRenderRect HIDDEN;
 #ifdef __cplusplus

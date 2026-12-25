@@ -101,7 +101,7 @@ OFFSET_ASSERT(fldSpineRotWork, pLimit, 21144);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void mdlSpineRot_meshSyncCallback(gfdMesh *a_pMesh, fldSpineRotWork *a1);
+void mdlSpineRot_meshSyncCallback(gfdMesh *a_pMesh, fldSpineRotWork *a1) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -72,8 +72,8 @@ OFFSET_ASSERT(btlPersonaStatusHolder, pStatusData, 72);
 
 extern "C" {
 gfdTask *btlPersonaStatusCreate(void);
-s64 btlPsStatus_run_update(btlPersonaStatusHolder *a0, f32 s0_0, s64 a3, char *a4, s64 a5);
-void btlPsStatusShutdown(gfdTask *id);
+s64 btlPsStatus_run_update(btlPersonaStatusHolder *a0, f32 s0_0, s64 a3, char *a4, s64 a5) HIDDEN;
+void btlPsStatusShutdown(gfdTask *id) HIDDEN;
 s64 j_gfdTaskKill(gfdTask *a1);
 s64 btlPersonaStatusStart(btlPersonaStatusHolder *a0, s64 a1, s64 a3, s64 a4);
 char btlPersonaStatusCheckRun(gfdTask *id);
@@ -81,9 +81,9 @@ s32 btlPersonaStatusGetCurrentPsID(btlPersonaStatusHolder *a0);
 void btlPersonaStatusSetFlagA(btlPersonaStatusHolder *a0, char a1);
 void btlPersonaStatusSetFlagB(btlPersonaStatusHolder *a0, char a1);
 char btlPersonaStatusCheckExist(void);
-s64 btlPersonaDeleteNoop(void);
-void btlDrawBackdrop(s64 a0, btlBackdrop *a1);
-void btlSetMenuCmdEnable(s64 a0, btlMenuCmdState *a1);
+s64 btlPersonaDeleteNoop(void) HIDDEN;
+void btlDrawBackdrop(s64 a0, btlBackdrop *a1) HIDDEN;
+void btlSetMenuCmdEnable(s64 a0, btlMenuCmdState *a1) HIDDEN;
 s64 btlCreateRandomDelay(s64 a1);
 extern btlEnemyAnalyzeRow datEnemyAnalyzeTable;
 }

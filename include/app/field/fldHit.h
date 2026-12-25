@@ -1179,6 +1179,18 @@ SIZE_ASSERT(fldPosTable, 4);
 OFFSET_ASSERT(fldPosTable, count, 0);
 
 /// Size 0x40.
+typedef struct fldPos_tag
+{
+    u8 unk0[48]; ///< 0x0
+    u16 id; ///< 0x30
+    u8 unk32[14]; ///< 0x32
+} fldPos_t;
+SIZE_ASSERT(fldPos_t, 64);
+OFFSET_ASSERT(fldPos_t, unk0, 0);
+OFFSET_ASSERT(fldPos_t, id, 48);
+OFFSET_ASSERT(fldPos_t, unk32, 50);
+
+/// Size 0x40.
 typedef struct fldStealsObj_tag
 {
     s32 objFlags; ///< 0x0
@@ -1310,7 +1322,7 @@ bool fldHitAnimCheckEnd(appResrcUnit **pUnit);
 s32 fldHitCheckLine(fldHitWork *a0, f32 *a1, f32 *a2, fldHitLineResult *a3, f32 a4);
 s32 fldHitSetCheckLine(fldHitSet *a0, _VmathVector3 *a1, f32 a2);
 void fldHitDebugRenderArc(fldHitArcPos *pos, s32 color, f32 radius, f32 startAngle, f32 endAngle);
-s64 objanimUpdate(gfdTask *id, f32 deltaTime);
+s64 objanimUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

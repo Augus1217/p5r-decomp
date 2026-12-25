@@ -380,7 +380,7 @@ s32 Curl_http_input_auth(connectdata *a0, bool a1, char *a2);
 Curl_send_buffer *Curl_add_buffer_init(void);
 void Curl_add_buffer_free(void ***a1);
 s32 Curl_add_buffer_send(Curl_send_buffer *a0, connectdata *a1, s64 *a2, u64 a3, s32 a4);
-u64 readmoredata(char *a0, u64 a1, u64 a2, void *a3);
+u64 readmoredata(char *a0, u64 a1, u64 a2, void *a3) HIDDEN;
 s64 Curl_add_bufferf(Curl_send_buffer *a1, char *a2, ...);
 s32 Curl_add_buffer(Curl_send_buffer *a0, void *a1, u64 a2);
 bool Curl_compareheader(char *a0, char *a1, char *a2);

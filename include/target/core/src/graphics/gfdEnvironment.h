@@ -29,7 +29,7 @@ void gfdEnvironmentClearColorApplyScene(u32 clearColor);
 s64 gfdEnvironmentAcquireScene(gfdEnvironment *a0);
 gfdEnvironment *gfdEnvironmentLoad(s64 a1, s64 a2);
 gfdEnvironment *gfdEnvironmentLoadAsyncFromFile(char *pFilename);
-void gfdEnvironmentLoadAsyncFromFileJob(gfdJobWork *pWork);
+void gfdEnvironmentLoadAsyncFromFileJob(gfdJobWork *pWork) HIDDEN;
 bool gfdEnvironmentCheckPrepared(gfdEnvironmentObject *a0);
 char gfdEnvironmentStreamReadInside(gfdStream *pStream, gfdEnvironment *pEnv);
 s64 gfdEnvironmentCopy(s64 a1, s64 a2);

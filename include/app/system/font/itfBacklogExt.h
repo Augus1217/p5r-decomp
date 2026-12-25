@@ -260,7 +260,7 @@ OFFSET_ASSERT(itfBacklogDrawList_t, pList, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 itfBacklogDrawOT_Callback(s64 a1, itfBacklogDrawContext *a2);
+s64 itfBacklogDrawOT_Callback(s64 a1, itfBacklogDrawContext *a2) HIDDEN;
 void itfBacklogDrawItem(itfBacklogDrawList_t *a0, s32 a1, s32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 #ifdef __cplusplus
 }

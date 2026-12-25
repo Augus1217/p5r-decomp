@@ -218,7 +218,7 @@ OFFSET_ASSERT(evtCutInTableKey, baseIndex, 28);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtCutInDrawScreenTexture(void *pPacket, evtCutInScreenTextureArg *pArg);
+void evtCutInDrawScreenTexture(void *pPacket, evtCutInScreenTextureArg *pArg) HIDDEN;
 void evtCutInSetCurrentCutInID(u32 id);
 evtCutIn_s *evtCutInStart(s32 Flag, evtCutInParam_t *pParam);
 gfdTask *SearchCutInTaskID(u32 CutInID, s32 FrameID, s32 Index);
@@ -242,16 +242,16 @@ s64 cmmCommand_CUTIN_START4(void);
 s32 scrCommand_EVT_CUTIN_STOP(void);
 s32 evtCutInNormalizeType(s32 type);
 void evtCutInResetRate(void);
-s64 evtCutInTask(gfdTask *id, f32 deltaTime);
-void evtCutInShutdown(gfdTask *id);
+s64 evtCutInTask(gfdTask *id, f32 deltaTime) HIDDEN;
+void evtCutInShutdown(gfdTask *id) HIDDEN;
 s32 SearchTableDataFromFrameID(evtCutInTableKey *a0, s64 a1);
 void MeshInit(void *a1, s64 a2, s64 a3, s64 a4);
-void MeshSyncCallback(gfdMesh *pMesh, void *pUserData);
-void evtCutInDraw(s64 a0, evtCutInDrawWork *a1);
+void MeshSyncCallback(gfdMesh *pMesh, void *pUserData) HIDDEN;
+void evtCutInDraw(s64 a0, evtCutInDrawWork *a1) HIDDEN;
 void evtCutInClearDepth(u32 color, f32 depth);
 void FaceDraw(evtCutInFaceCell *a0, evtCutInFaceWork *a1, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7);
 void DrawPrimSprite2D(f32 X, f32 Y, f32 Z, f32 CX, f32 CY, f32 Scale, f32 Angle, u32 RGBA, gfdTexture *pTex, gfdRect *pUV, u32 Prio);
-void evtCutInClearDepthFar(void);
+void evtCutInClearDepthFar(void) HIDDEN;
 void evtCutInAnimUpdate(evtCutInAnimMeshState *a0, evtCutInAnimMesh *a1);
 s32 evtCutInCheckSkip(evtCutInSkipWork *a0);
 extern const char evtCutInIdFormat[0] HIDDEN;

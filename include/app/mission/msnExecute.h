@@ -25,11 +25,11 @@ OFFSET_ASSERT(msnExecuteDrawWork, pTex, 16);
 extern "C" {
 #endif
 gfdTask *msnExecuteStart(void);
-s32 msnExecuteProc(gfdTask *pTask, f32 deltaTime);
-void msnExecuteDell(gfdTask *id);
+s32 msnExecuteProc(gfdTask *pTask, f32 deltaTime) HIDDEN;
+void msnExecuteDell(gfdTask *id) HIDDEN;
 void endMsnExecute(void);
 char checkMsnExecute(void);
-void msnExecuteRenderCallback(void *pData, msnExecuteDrawWork *a1);
+void msnExecuteRenderCallback(void *pData, msnExecuteDrawWork *a1) HIDDEN;
 extern char *msnExecuteTaskName[1] HIDDEN;
 #ifdef __cplusplus
 }

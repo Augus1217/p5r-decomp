@@ -8,7 +8,7 @@
 #include "app/data/datSkill.h"
 
 extern "C" {
-s64 btl_554(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
+s64 btl_554(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5) HIDDEN;
 void game_710(void);
 s64 btl_744(void);
 void btl_85C(btlSetupParams *a0, char a1, s64 a2, s64 a3, s64 a4);
@@ -18,7 +18,7 @@ s64 btlActionCommandviewRun(btl::Action *a0, btlCommandviewPackage *a1);
 s64 btlOrderActionSelect(s64 a1, btl::Order *a2);
 void btlActionCommandviewMain(s64 a0, s64 x1_0, f32 a2);
 s64 btlSkillTimelineUpdate(btlSkillTimelineWork *work, btl::Package *package, char bSkip);
-s64 btlSkillTimelineFadeOutAll(u8 *a1, s64 a2);
+s64 btlSkillTimelineFadeOutAll(u8 *a1, s64 a2) HIDDEN;
 gfw::SmartPointer<btl::Action> *btlSmartPointerAssignAction(gfw::SmartPointer<btl::Action> *pDst, const gfw::SmartPointer<btl::Action> *pSrc);
 u32 btlActionAnimationNoGet(btlActionPersona_t *a0);
 void btlSkillTimelineStart(btlSkillTimelineStartWork *a0, btl::Package *a1);

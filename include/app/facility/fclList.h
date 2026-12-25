@@ -191,7 +191,7 @@ OFFSET_ASSERT(fldPanelSearchObjAnimSet, pMoverTail, 216);
 extern "C" {
 #endif
 fclCmbWipeWork *evtWipeCreate_0(utlListWork_s **a1);
-void fldPanelSearchObjAnimSetDestroy(fldPanelSearchObjAnimSet *pAnimSet);
+void fldPanelSearchObjAnimSetDestroy(fldPanelSearchObjAnimSet *pAnimSet) HIDDEN;
 utlListNodeWork_s *fclListFinishTailMovers(utlListWork_s **a1);
 bool utlMoverUpdateEasedOffset(s64 a0, void *a1, s32 a2);
 void fclCmbWipeListSetNowTime(utlListWork_s **a1, f32 a2);

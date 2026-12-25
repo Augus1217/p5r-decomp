@@ -383,7 +383,7 @@ extern "C" {
 s32 fldWipeGetSize(void);
 void fldWipeCaptureTexture(fldWipeTextureCapture *a0, long double a1);
 s64 fldWipeQueueDraw_0(s64 a1, s64 a2, s64 a3, s64 a4);
-void fldWipeDrawQuad(s64 a0, fldWipeDrawParam *a1);
+void fldWipeDrawQuad(s64 a0, fldWipeDrawParam *a1) HIDDEN;
 gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **a1, long double a2);
 gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *a0);
 gfdNode *fldWipeKeyLoad(fldWipeKeyLoad_t *a0);
@@ -398,7 +398,7 @@ void fldWipeSceneAnimPlay(fldWipeSceneWork *a0);
 void fldWipeStart(fldWipeTimer *pTimer, f32 duration);
 bool fldWipeIsDone(fldWipeIdle *a0);
 void fldWipeUpdate(fldWipeUpdateState *a0, u32 a1, f32 a2, char *a3, u32 a4);
-void fldWipeFadeRender(s64 a0, fldWipeFadeParam *a1);
+void fldWipeFadeRender(s64 a0, fldWipeFadeParam *a1) HIDDEN;
 void fldWipeRelease_0(fldWipeResources *a0);
 extern const char *fldWipeMeshPaths[3] HIDDEN;
 #ifdef __cplusplus

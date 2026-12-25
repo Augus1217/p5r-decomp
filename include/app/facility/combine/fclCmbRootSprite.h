@@ -937,8 +937,8 @@ OFFSET_ASSERT(gfdQuadArgs, zD, 56);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclCmbRootDrawCpdMain(s64 a0, fclCmbRootCpdWork *a1);
-s64 fclCmbCpdGetTask(void);
+s64 fclCmbRootDrawCpdMain(s64 a0, fclCmbRootCpdWork *a1) HIDDEN;
+s64 fclCmbCpdGetTask(void) HIDDEN;
 void fclCmbCellDrawBackdrop(s64 a1, f32 a2);
 void fclCmbRootDrawFadeRect(s64 a1, s64 a2);
 s64 fclCmbRootDrawStencilFadeRect(s64 a1, s64 a2);
@@ -957,7 +957,7 @@ s64 fclCmbCellSetNodeTransform(_VmathVector3 *a0, _VmathVector3 *a1, u64 a2, fcl
 void fclCmbCellSetEplColor(gfdRGBA *result, gfdEPL **a1);
 void fclCmbEplSetVisible(char visible, gfdEPLNode **ppEpl);
 utlListNodeWork_s *fclCmbDrawTextShadow(u32 a0, fclCmbRootPoint *a1, fclCmbRootPoint *a2, fclCmbRootPoint *a3, fclCmbRootPoint *a4, s32 a5, s32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
-s64 j_gfdMemFree_4(s64 a1);
+s64 j_gfdMemFree_4(s64 a1) HIDDEN;
 s64 fclCmbLineListUpdate(f32 a1, f32 a2);
 void fclCmbRootFlushMaskList(u32 a1, u32 a2, u32 a3, f32 a4);
 s64 fclCmbRootDrawMaskPolyList(utlListWork_s *a0, u64 a1, u64 a2, u64 a3, f32 a4);
@@ -973,7 +973,7 @@ void fclCmbSpriteReqUpdate(void);
 void fclCmbRootStateSetFlag(fclCmbRootState *a0, s32 a1, char a2);
 void fclCmbRootMenuSetSyncParam(fclCmbRootMenuSync *a0, s32 a1, s64 a2, s64 a3);
 void fclCmbRootStartLoadTask(fclCmbMuiLoadWork *a0, s64 a1);
-s64 fclCmbMuiMeshLoadUpdate(gfdTask *a1);
+s64 fclCmbMuiMeshLoadUpdate(gfdTask *a1) HIDDEN;
 s64 fclCmbListCreate(void);
 s64 fclCmbCellCreate(s64 a1);
 s32 fclCmbRootCheckReady(fclCmbRootState *a0);
@@ -991,8 +991,8 @@ void fclCmbRootCameraUpdate(void *a0);
 void fclCameraUpdate(fclCameraSource *a0, char *a1, gfdScene *a2, char a3, fclCameraOut *a4, f32 a5);
 void fclCmbRootDrawScene(s32 *a0, void *a1);
 void fclMeshFadeUpdate(fclMeshFade *a0);
-void fclCmbRootUpdateModelMaterial(fclCmbRootModelWork *a0, fclCmbRootModelDrawWork *a1);
-s64 fclCmbRootDrawMenuMainSwapArgs(gfdMesh *a0, s64 a1);
+void fclCmbRootUpdateModelMaterial(fclCmbRootModelWork *a0, fclCmbRootModelDrawWork *a1) HIDDEN;
+s64 fclCmbRootDrawMenuMainSwapArgs(gfdMesh *a0, s64 a1) HIDDEN;
 s64 fclCmbFadeUpdate(fclFadeWork *a0, f32 a1);
 void fclMeshSetInScene(fclMeshEntry *a0, char a1);
 s32 *fclSpriteSetupDraw(u32 a0, fclCmbRootSpriteDrawParam *a1, sprWork_s *a2, s32 a3, s32 a4, u32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);

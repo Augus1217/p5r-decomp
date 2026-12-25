@@ -7,11 +7,11 @@
 extern "C" {
 #endif
 s64 sprImageManagerCreate(void);
-s64 sprImageManagerUpdate(gfdTask *a1);
-s64 sprImageManagerDestroy(gfdTask *a0);
+s64 sprImageManagerUpdate(gfdTask *a1) HIDDEN;
+s64 sprImageManagerDestroy(gfdTask *a0) HIDDEN;
 gfdTask *sprImageManagerGetTask(void);
 s32 sprImageManagerAddEntry(s64 a1, s64 a2);
-void sprImageJobRelease(gfdTexture **a1);
+void sprImageJobRelease(gfdTexture **a1) HIDDEN;
 utlListNodeWork_s *sprImageManagerGetNode(u32 a1);
 utlListNodeWork_s *sprImageManagerGetTailNode(u32 a1);
 s64 fclImageSetPlayParams(s64 a1, s64 a2, s64 a3, s64 a4);

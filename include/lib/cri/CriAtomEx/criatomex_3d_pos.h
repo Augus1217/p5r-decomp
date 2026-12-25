@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 CriAtomEx3dSourceObjTag *criAtomEx3dSource_Create(CriAtomEx3dSourceConfigTag *a0, void *a1, s32 a2);
-s64 criAtomEx3dSource_UpdatePosition(u64 a0, s32 *a1, s32 *a2);
-s64 criAtomEx3d_CalcRandomPosition_0(s64 a0, u32 *a1);
+s64 criAtomEx3dSource_UpdatePosition(u64 a0, s32 *a1, s32 *a2) HIDDEN;
+s64 criAtomEx3d_CalcRandomPosition_0(s64 a0, u32 *a1) HIDDEN;
 void criAtomEx3d_Finalize(void);
 void criAtomEx3dListener_Destroy(CriAtomEx3dListenerObjTag *a0);
 void criAtomEx3dSource_Destroy(CriAtomEx3dSourceObjTag *a0);

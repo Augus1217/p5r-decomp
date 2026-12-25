@@ -358,7 +358,7 @@ void btlResultTimerUpdate(btlGuiChallengeSlots *a0, btlGuiChallengePackage *a1);
 void btlResultCounterUpdateScale(btlGuiChallengeLayout *a0, btlGuiChallengePackage *a1);
 void btlResultListUpdateDelay(void *a0, btlGuiChallengePackage *a1);
 void btlGuiChallengeResultUpdate(void *a0, btlGuiChallengePackage *a1);
-void btlGuiPartyPanelUpdate(s64 a0, btlAuthenticCommandDraw *a1);
+void btlGuiPartyPanelUpdate(s64 a0, btlAuthenticCommandDraw *a1) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

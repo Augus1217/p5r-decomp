@@ -136,7 +136,7 @@ extern "C" {
 fldPanelStampRange *fldObjSetRequest(fldPanelStampRange *a0);
 bool fldObjIsActive(u8 *a1);
 void fldObjUpdate(fldFadeObj *a0, s16 a1, f32 a2);
-void fldWipeDraw_1(s64 a0, fldWipeSpriteArg *a1);
+void fldWipeDraw_1(s64 a0, fldWipeSpriteArg *a1) HIDDEN;
 void fldObjReleaseAll_0(fldCaptureBuffers *a0);
 void fldObjRelease(fldPanelMeshSlot *a0);
 bool fldObjIsDone(fldFlagDoneObj *a0);

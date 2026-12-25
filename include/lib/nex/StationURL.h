@@ -107,7 +107,7 @@ OFFSET_ASSERT(nn::nex::StationURL, m_isBound, 106);
 OFFSET_ASSERT(nn::nex::StationURL, m_unk6b, 107);
 
 extern "C" {
-void __cxx_global_array_dtor(void);
+void __cxx_global_array_dtor(void) HIDDEN;
 extern void *s_pTransportBlob HIDDEN;
 extern void *s_pfnQVectorUnsignedDtor HIDDEN;
 }

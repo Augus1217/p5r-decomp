@@ -106,16 +106,16 @@ OFFSET_ASSERT(fldLocalWaitTask, unkd4, 212);
 extern "C" {
 #endif
 gfdTask *fldBattleStart(gfdTask *parent, void *pData);
-s64 fldBattleUpdate(gfdTask *id, f32 deltaTime);
-void fldBattleShutdown(gfdTask *pTask);
+s64 fldBattleUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+void fldBattleShutdown(gfdTask *pTask) HIDDEN;
 void fldBattleCopyFlagBlock(fldBattleFlagHost *pHost, const void *pSrc);
 void fldBattleSetFlagBit(fldBattleFlagHost *a0, bool a1);
 void fldBattleSetAtkFlag(fldBattleFlagTarget *a0);
 void fldBattleSetLockFlag(fldBattleFlagHost *a0, bool a1);
 s32 fldBattleSetEndFlag(fldBattleState *a0);
 gfdTask *fldBtlEndEffCreate(u8 *a1);
-s64 swapScene(fldBattleFlagHost *a0, long double a1);
-void fldBtlEndEffShutdown(gfdTask *id);
+s64 swapScene(fldBattleFlagHost *a0, long double a1) HIDDEN;
+void fldBtlEndEffShutdown(gfdTask *id) HIDDEN;
 void fldBtlEndEffStart(void);
 char fldBtlEndEffCheckReady(void);
 s32 fldLocalSetupWaitUpdate(gfdTask *a0, u64 a1);

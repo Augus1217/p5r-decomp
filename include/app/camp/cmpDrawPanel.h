@@ -209,12 +209,12 @@ s64 itfMenuDrawScreenScaleOn(u32 a1, u8 a2, s32 a3, f32 a4, f32 a5, long double 
 void cmpDrawStampPanelArea(s64 a1, s64 a2, s64 a3, s64 a4, f64 a5);
 s64 fclScript_MYP_CONF_OBJECT(void);
 fldSelectColorSet *fldSelectColorSetUpdate(void);
-s64 mypalaceMenuTaskUpdate(gfdTask *a0, long double a1);
-s64 mypalaceMenuTaskFree(gfdTask *a0);
-s64 cmpDrawStampPanelByMode(s64 a0, cmpStampPanelRequest *a1);
+s64 mypalaceMenuTaskUpdate(gfdTask *a0, long double a1) HIDDEN;
+s64 mypalaceMenuTaskFree(gfdTask *a0) HIDDEN;
+s64 cmpDrawStampPanelByMode(s64 a0, cmpStampPanelRequest *a1) HIDDEN;
 utlListNodeWork_s *subViewerPanelSetCursor(subViewerPanelWork *a0, s16 a1);
-s64 subViewerPanelTaskUpdate(gfdTask *a0);
-s64 mypalaceListTaskFree(gfdTask *a0);
+s64 subViewerPanelTaskUpdate(gfdTask *a0) HIDDEN;
+s64 mypalaceListTaskFree(gfdTask *a0) HIDDEN;
 sub_D860D0_ret_t *msnDataGetVideoTable(void);
 s64 msnDataGetVideoInfo(s64 a1);
 s32 msnDataGetVideoTrackCount(s64 a1);

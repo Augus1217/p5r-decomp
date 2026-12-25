@@ -514,8 +514,8 @@ void fldCrowdUnitSetAnimTrack(fldCrowdUnitAnimState *a0, s32 a1, u32 a2, long do
 void fldCrowdUnitSetAllAlpha(fldCrowdUnitAlpha *a0, char a1);
 void fldCrowdUnitSetFlag2000(u32 *a0, char a1);
 void fldCrowdUnitObjectSetMaterialRGB(fldCrowdObject_t *pObject, s32 index, u32 rgb);
-s64 fldEPLTaskUpdate(gfdTask *a1);
-void fldLocalBufFree(fldLocalBufHolder *a0);
+s64 fldEPLTaskUpdate(gfdTask *a1) HIDDEN;
+void fldLocalBufFree(fldLocalBufHolder *a0) HIDDEN;
 extern u32 fldCrowdUnitDigitMask[6] HIDDEN;
 extern u32 gap_list_number[11] HIDDEN;
 extern u32 gap_walk_list_number[20] HIDDEN;

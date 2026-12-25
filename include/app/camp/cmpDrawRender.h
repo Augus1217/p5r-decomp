@@ -384,10 +384,10 @@ void cmpStatusPentagonDraw(void *a0, u8 a1, cmpStatusRectWork *a2, cmpStatusFlag
 void cmpStatBoxCalcRankPoints(s64 a0, void *a1);
 void cmpDrawCountBadgeRender(s32 a0, u8 a1, u8 a2, u8 a3, u8 a4, f32 a5, f32 a6, f32 a7);
 s64 cmpNumberDraw(s32 a0, u8 a1, u8 a2, u8 a3, s32 a4, f32 a5, f32 a6);
-s64 royalCampPointupSpdUpdate(gfdTask *a1, __n128 a2);
-s64 cmpPanelSearchTaskExit(gfdTask *a0);
-void cmpEquipListDraw(s64 a0, cmpEquipListWork *a1);
-void cmpDrawIconRender(s64 a0, cmpDrawIconParam *a1);
+s64 royalCampPointupSpdUpdate(gfdTask *a1, __n128 a2) HIDDEN;
+s64 cmpPanelSearchTaskExit(gfdTask *a0) HIDDEN;
+void cmpEquipListDraw(s64 a0, cmpEquipListWork *a1) HIDDEN;
+void cmpDrawIconRender(s64 a0, cmpDrawIconParam *a1) HIDDEN;
 extern u32 cmpStatusPentagonColors[2] HIDDEN;
 extern cmpItemSprLayoutEntry CMP_SLOT_GLOW_PARAMS HIDDEN;
 extern u8 cmpRootFlagBytes[8] HIDDEN;

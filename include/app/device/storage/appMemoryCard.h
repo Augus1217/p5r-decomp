@@ -9,8 +9,8 @@ extern "C" {
 s64 appMemoryCardAllocList(void);
 s64 appMemoryCardSetEntries(s64 a1, s64 a2);
 gfdTask *appMemoryCardStart(u32 type, u32 flag);
-s64 appMemoryCardCalc(gfdTask *id, f32 time);
-s64 appMemoryCardFreeWorkData(gfdTask *a0);
+s64 appMemoryCardCalc(gfdTask *id, f32 time) HIDDEN;
+s64 appMemoryCardFreeWorkData(gfdTask *a0) HIDDEN;
 s32 appMemoryCardGetResultError(gfdTask *a1);
 gfdTask *appMemoryCardSetResultRead(gfdTask *result);
 s32 appMemoryCardGetResultAndAck(gfdTask *a0);

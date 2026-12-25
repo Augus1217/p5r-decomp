@@ -9,7 +9,7 @@ extern "C" {
 char *Curl_checkheaders(const connectdata *a0, const char *a1);
 s32 Curl_get_upload_buffer(Curl_easy *a0);
 s32 Curl_fillreadbuffer(s64 *a1, u64 a2, u64 *a3);
-size_t readmem_read(void *buffer, s64 size, s64 nitems, s64 conn);
+size_t readmem_read(void *buffer, s64 size, s64 nitems, s64 conn) HIDDEN;
 s32 Curl_readrewind(connectdata *a0);
 bool Curl_meets_timecondition(Curl_easy *a0, s64 a1);
 s32 Curl_readwrite(connectdata *a0, Curl_easy *a1, bool *a2, bool *a3);

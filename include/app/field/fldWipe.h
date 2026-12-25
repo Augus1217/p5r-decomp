@@ -600,7 +600,7 @@ void fldWipeFillScreen(void);
 s64 fldGetRecordSize(void);
 void fldCaptureTargetUpdate(fldCaptureTarget *a0, long double a1);
 u64 *fldFadeEffectDraw(fldFadeEffect *a0, f32 a1, u32 a2, char *a3, u32 a4);
-void fldFadeEffectRender(void *arg, gfdTexture **pTexture);
+void fldFadeEffectRender(void *arg, gfdTexture **pTexture) HIDDEN;
 gfdName *fldWipeClothLoad(gfdName **ppWork, long double arg);
 s64 fldLightEffectSetup(fldLightEffect *a0);
 s64 fldColorEffectInit(fldColorEffect *a0);

@@ -18,8 +18,8 @@ s64 Curl_getSslBackendData(s64 result);
 s64 Curl_nnsslConnectionShutdown(s64 result, s32 a1);
 s64 Curl_noopReturnZero(void);
 bool Curl_nnResultEquals(s64 a1, s64 a2);
-s32 Curl_nnsslRecv(Curl_easy *a0, s32 a1, s64 a3, s64 a4, s32 *a5);
-s32 Curl_nnsslSend(Curl_easy *a0, s32 a1, s64 a3, s64 a4, s32 *a5);
+s32 Curl_nnsslRecv(Curl_easy *a0, s32 a1, s64 a3, s64 a4, s32 *a5) HIDDEN;
+s32 Curl_nnsslSend(Curl_easy *a0, s32 a1, s64 a3, s64 a4, s32 *a5) HIDDEN;
 void Curl_nnsslConnectionFree(s64 a1);
 void Curl_nnsslContextFree(s64 a1);
 #ifdef __cplusplus

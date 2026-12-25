@@ -33,10 +33,10 @@ OFFSET_ASSERT(icnJobSyncObjectParam, pResrcUnit, 16);
 extern "C" {
 #endif
 char icnManagerCreateTask(void);
-s64 icnManagerUpdate(gfdTask *a1);
-void icnManagerShutdownTask(gfdTask *a_TaskID);
+s64 icnManagerUpdate(gfdTask *a1) HIDDEN;
+void icnManagerShutdownTask(gfdTask *a_TaskID) HIDDEN;
 gfdTask *icnInitReadStartTask(gfdTask *a_ParentTaskID);
-void *icnInitReadUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime);
+void *icnInitReadUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime) HIDDEN;
 s64 icnMainRequestJobStart(s64 a1, s64 a2, s64 a3);
 u32 icnJobRequestStartEx(u32 iconType, u32 mode, u64 resrcId, f32 speed, f32 x, f32 y, f32 z);
 u32 icnJobRequestStart(u32 a_IconType, u64 a_TargetResrcID);
@@ -53,8 +53,8 @@ s64 icnJobSetScale(u32 id, f32 x, f32 y, f32 z);
 u32 *icnMainSetTaskParam(u32 id, u32 *pValue);
 s64 icnMainSetTaskSpeed(u32 id, f32 speed);
 void icnJobRequestEndAll(void);
-void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *a1);
-void icnJobListDestructor(icnJobHandle *a0);
+void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *a1) HIDDEN;
+void icnJobListDestructor(icnJobHandle *a0) HIDDEN;
 extern f32 ICN_MAIN_SPEED_SCALE[4] HIDDEN;
 extern u16 ICN_MAIN_RESRC_IDS[52] HIDDEN;
 extern u64 s_ManagerUID__icnMain HIDDEN;

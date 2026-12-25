@@ -28,7 +28,7 @@ OFFSET_ASSERT(gfdWidgetTimeLineNode, unk10ac, 4268);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdEditorEPLWidgetPartsTimeLineNodeAddPartsKindComponent(gfdWidgetTimeLineNode *pTimeNode, gfdEPLLeaf *pEPLLeaf);
+void gfdEditorEPLWidgetPartsTimeLineNodeAddPartsKindComponent(gfdWidgetTimeLineNode *pTimeNode, gfdEPLLeaf *pEPLLeaf) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -9,8 +9,8 @@ extern "C" {
 void callInitRead(void *pData);
 char checkInitRead(void);
 void exitInitRead(void);
-s64 initReadTaskUpdate(gfdTask *a1);
-void initReadShutdown(gfdTask *pTask);
+s64 initReadTaskUpdate(gfdTask *a1) HIDDEN;
+void initReadShutdown(gfdTask *pTask) HIDDEN;
 void appSetLangId(s32 langId);
 s32 appGetLangId(void);
 bool appIsLangIdLatin(void);

@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 gfdTask *resrcInitReadTask(gfdTask *parent);
-s32 resrcInitUpdate_0(gfdTask *pTask);
-s64 resrcInitShutdown(gfdTask *a0);
+s32 resrcInitUpdate_0(gfdTask *pTask) HIDDEN;
+s64 resrcInitShutdown(gfdTask *a0) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

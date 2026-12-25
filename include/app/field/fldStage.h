@@ -300,7 +300,7 @@ void fldStageSetup(fldStageSetup_t *a0, f32 a1);
 s64 fldStageStart(fldStageStart_t *a0, f32 a1);
 bool fldStageIsDone(fldStageDone *a0);
 u64 *fldStageUpdate(fldStageRun *a0, char a1, f32 a2);
-void fldFadeDraw_0(s64 a0, fldFadeDrawFlipParam *a1, long double a2);
+void fldFadeDraw_0(s64 a0, fldFadeDrawFlipParam *a1, long double a2) HIDDEN;
 gfdNode *fldStageRelease(fldStageRes *a0);
 gfdNode *fldMeshNodeRelease(fldMeshNode *a0);
 bool fldStageIsPlaying(fldStagePlay *a0);

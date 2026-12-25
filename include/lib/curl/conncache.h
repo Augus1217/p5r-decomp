@@ -23,7 +23,7 @@ OFFSET_ASSERT(conncache, next_connection_id, 56);
 extern "C" {
 #endif
 s32 Curl_conncache_init(conncache *a0, s32 a1);
-void free_bundle_hash_entry(void *a0);
+void free_bundle_hash_entry(void *a0) HIDDEN;
 void Curl_conncache_destroy(conncache *a0);
 void Curl_conncache_unlock(Curl_easy *a0);
 u64 Curl_conncache_size(Curl_easy *a0);
@@ -40,7 +40,7 @@ Curl_easy **Curl_conncache_extract_oldest(Curl_easy *a1);
 u64 *Curl_conncache_extract_bundle(s64 a1, s64 a2);
 void Curl_conncache_close_all_connections(conncache *a0);
 connectdata *Curl_conncache_find_first_connection(conncache *a0);
-void Curl_conn_clear_bundle(s64 a1, s64 a2);
+void Curl_conn_clear_bundle(s64 a1, s64 a2) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

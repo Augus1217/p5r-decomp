@@ -72,7 +72,7 @@ s64 gfdCrowdObjectCreate(s64 desc, s64 owner, s64 count);
 void gfdCrowdObjectRelease(gfdDelayedFree *pObject);
 s64 gfdCrowdObjectTick(gfdDelayedFree *a0, f32 a1);
 void gfdCrowdUnitEffectDraw(s64 a0, gfdCrowdUnitEffectDrawParam *a1);
-void gfdCrowdObjectFree(gfdCrowdObjectRef *obj);
+void gfdCrowdObjectFree(gfdCrowdObjectRef *obj) HIDDEN;
 extern gfdShaderVertex *gfdShaderVertexCrowd HIDDEN;
 extern void *gfdCrowdUnitEffectMaterial HIDDEN;
 #ifdef __cplusplus

@@ -646,7 +646,7 @@ OFFSET_ASSERT(sub_96CE30_ret_t, menuState, 1504);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fclCombineLowSpreadUpdate(_fclCombineWork_t *pWork);
+void fclCombineLowSpreadUpdate(_fclCombineWork_t *pWork) HIDDEN;
 void fclCombineSearchListStableSortByRace(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 void fclCombineSearchListMergeSortByRace(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 void fclCombineSearchListMergeInPlaceByRace(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
@@ -655,8 +655,8 @@ void fclCombineSearchListStableSortByLevel(s64 a1, s64 a2, s64 a3, s64 a4, s64 a
 void fclCombineSearchListMergeSortByLevel(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 void fclCombineSearchListMergeInPlaceByLevel(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
 s32 fclCmbMainListCheckInput(gfdTask **a1, s32 a2);
-s64 fclCombineResultStartMessage(fclCmbSuggestClearWork *a0);
-s64 fclCombineResultSetSelectState(fclCmbSuggestParam *a0);
+s64 fclCombineResultStartMessage(fclCmbSuggestClearWork *a0) HIDDEN;
+s64 fclCombineResultSetSelectState(fclCmbSuggestParam *a0) HIDDEN;
 void fclCmbRootDrawSpreadPersonaSlot(s32 a0, s32 a1, datPersonaWork *a2, s64 a3, fclCmbRootSpreadTaskRef *a4, s64 a5, long double a6, long double a7, long double a8, long double a9, long double a10);
 void fclCombineResultInit(fclCombineResultDrawWork *a0, fclPersonaWork_s *pPsResult, void **psList, s16 listNum);
 void fclCombineResultSetCursorPos(fclCombineResultCursorWork *a0, s32 a1, s32 a2);

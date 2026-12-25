@@ -22,12 +22,12 @@ OFFSET_ASSERT(btlNetLoginRecord, status, 4);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmpConfigTaskDestroy(gfdTask *a0);
+s64 cmpConfigTaskDestroy(gfdTask *a0) HIDDEN;
 s32 cmpConfigIsRunning(void);
 s32 cmpConfigGetSequenceValue(void);
 s64 appDisconnectDispTaskStart(void);
-s64 cmpConfigTaskUpdate(gfdTask *a0);
-s64 khFontTestFreeTaskWork(gfdTask *a0);
+s64 cmpConfigTaskUpdate(gfdTask *a0) HIDDEN;
+s64 khFontTestFreeTaskWork(gfdTask *a0) HIDDEN;
 void khFontTestResetNewsPaperState(void);
 extern btlNetLoginRecord btlNetLoginState HIDDEN;
 #ifdef __cplusplus

@@ -8479,6 +8479,7 @@ typedef struct fclCmbMenuStart_ret_t fclCmbMenuStart_ret_t;
 typedef struct fclCmbMiscCombineCond_tag fclCmbMiscCombineCond;
 typedef struct fclCmbMiscEntries_tag fclCmbMiscEntries;
 typedef struct fclCmbMiscEntryList_tag fclCmbMiscEntryList;
+typedef struct fclCmbMiscGblWork_tag fclCmbMiscGblWork_t;
 typedef struct fclCmbMiscGrowthAdd_tag fclCmbMiscGrowthAdd;
 typedef struct fclCmbMiscIdSource_tag fclCmbMiscIdSource;
 typedef struct fclCmbMiscMergeSrc_tag fclCmbMiscMergeSrc;
@@ -15465,7 +15466,9 @@ typedef struct soundManagerLoadRequest_tag soundManagerLoadRequest;
 typedef struct soundManagerPlayRequestView_tag soundManagerPlayRequestView;
 typedef struct soundManagerPlaySimpleView2_tag soundManagerPlaySimpleView2;
 typedef struct soundManagerPlaySimpleView_tag soundManagerPlaySimpleView;
+typedef struct soundManagerPlayerSlot_tag soundManagerPlayerSlot;
 typedef struct soundManagerResrcUpdateParam_tag soundManagerResrcUpdateParam;
+typedef struct soundManagerSource3D_tag soundManagerSource3D;
 typedef struct soundManagerStartRequestView_tag soundManagerStartRequestView;
 typedef struct soundResrcPlayerParam_tag soundResrcPlayerParam;
 typedef struct soundResrcUpdateParam_tag soundResrcUpdateParam;
@@ -16615,7 +16618,7 @@ namespace btl { struct Unit_188_t; }
 namespace btl { struct Unit_188_t_0_t; }
 namespace btl { struct Unit_30_t_0_t; }
 namespace btl { struct Unit_30_t_148_t; }
-namespace btl { struct Voice; }
+namespace btl { class Voice; }
 namespace btl { namespace action { class Participate; } }
 namespace btl { namespace action { struct Participate_7978_t_20_t; } }
 namespace btl { namespace action { struct Participate_7978_t_28_t; } }

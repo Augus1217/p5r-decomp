@@ -102,10 +102,10 @@ OFFSET_ASSERT(btlResultPsRenderTarget, pTexture, 8);
 extern "C" {
 #endif
 void btlResultPsObtainStart(gfdTask *a0);
-s64 btlResultPSUpdate(gfdTask *id, f32 deltaTime);
-void btlResultPSShutdown(gfdTask *a0);
+s64 btlResultPSUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+void btlResultPSShutdown(gfdTask *a0) HIDDEN;
 s32 btlResultPsObtainCheckExist(btlResultPsObtainTask *a0);
-void btlResultPS_run_render(s64 a0, btlResultPsRenderArg *a1);
+void btlResultPS_run_render(s64 a0, btlResultPsRenderArg *a1) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

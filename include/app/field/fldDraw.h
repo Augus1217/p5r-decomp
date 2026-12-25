@@ -145,7 +145,7 @@ OFFSET_ASSERT(fldResultView, iconScale, 2140);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldDrawPanel(s64 a0, fldResultView *view);
+void fldDrawPanel(s64 a0, fldResultView *view) HIDDEN;
 s32 fldDrawEntryText(fldResultView *a0, f32 *a1, f32 a2);
 void fldDrawRotatedQuad(fldResultView *a0, char a1, f32 a2, f32 a3, f32 a4);
 void fldResultViewDrawTitle(fldResultView *a0, u8 a1, f32 a2, f32 a3);

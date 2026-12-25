@@ -266,10 +266,10 @@ gfdItemArray *gfdAnimControllerReleaseAdditionalRange(gfdAnimController *a1, s32
 gfdItemArray *gfdAnimControllerReleaseAdditionalRangeAsync(gfdAnimController *a1, s32 a2, s32 a3);
 s64 gfdAnimControllerSetNeck(gfdAnimController *a1, gfdAnimControllerNeckInfo *a2);
 s64 gfdMeshCreateAnimInterpolator(s64 a1);
-s64 gfdAnimControllerLoadStream(gfdAnimControllerLoad *a0);
+s64 gfdAnimControllerLoadStream(gfdAnimControllerLoad *a0) HIDDEN;
 s64 gfdAnimControllerCreateStreamAsync(s64 a1, s64 a2);
 s64 gfdAnimControllerCreateFileAsync(s64 a1);
-s64 gfdAnimControllerLoadJob(gfdJobWork *a0);
+s64 gfdAnimControllerLoadJob(gfdJobWork *a0) HIDDEN;
 bool gfdAnimControllerIsReady(gfdMesh *a0);
 void gfdAnimControllerStreamRead(gfdStream *a1, gfdAnimController *a2, s64 a3);
 s32 gfdAnimControllerStreamWrite(gfdStream *pStream, gfdAnimController *pAnimCtrl);

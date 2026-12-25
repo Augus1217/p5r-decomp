@@ -41,7 +41,7 @@ s64 fclScript_CALL_WANTED_EXP_NO_WAIT(void);
 s64 fclScript_CALL_WANTED_EXP_BATTLE(void);
 s64 fclScript_CALL_WANTED_EXP_LEVELUP(void);
 s32 sndPersonaLevelUpSelect(sndPersonaLevelUpWork *a0);
-void sndPersonaLevelUpDraw(s64 a0, sndPersonaLevelUpDrawWork *a1);
+void sndPersonaLevelUpDraw(s64 a0, sndPersonaLevelUpDrawWork *a1) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

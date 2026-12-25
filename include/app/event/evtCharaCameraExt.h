@@ -38,7 +38,7 @@ OFFSET_ASSERT(wpeSpdPlayer, unkb1c, 2844);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtCharaCameraCommandListDestructor(evtCharaCameraCommandList *a0);
+void evtCharaCameraCommandListDestructor(evtCharaCameraCommandList *a0) HIDDEN;
 void wpeSpdPlayerInit(wpeSpdPlayer *pPlayer, s64 pakName, s32 loadMode, const char *pName);
 #ifdef __cplusplus
 }

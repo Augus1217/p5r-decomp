@@ -68,10 +68,10 @@ extern "C" {
 #endif
 s64 itfMsgProcedure_MOB(void *a1, s64 a2);
 void itfMsgProcSettingMessage_MOB(s32 id, itfMsgProcMsgMobWork_t *pWork);
-s64 j_gfdMemFree_21(s64 a1);
-void drawMsgWindowCallback_MOB(void *pData, void *pUserData);
+s64 j_gfdMemFree_21(s64 a1) HIDDEN;
+void drawMsgWindowCallback_MOB(void *pData, void *pUserData) HIDDEN;
 s64 itfMsgProcedureSystemCall(s64 a0, void *a1, char *a2, u32 a3);
-void itfDrawStateSet(void);
+void itfDrawStateSet(void) HIDDEN;
 extern u8 itfMsgFlag HIDDEN;
 extern itfMsgWindowTargetPosYValue itfMsgWindowAngle HIDDEN;
 extern itfMsgWindowProgress_t itfMsgWindowProgress HIDDEN;

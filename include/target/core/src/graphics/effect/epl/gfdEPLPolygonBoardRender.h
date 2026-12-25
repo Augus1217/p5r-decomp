@@ -108,9 +108,9 @@ void gfdEPLPolygonBoardGeometrySetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, s3
 s64 gfdEPLPolygonBoardCreateNull(void);
 void gfdEPLPolygonBoardReleaseNull(void *pJob);
 void gfdEPLPolygonBoardUpdateMotion(gfdEplMotionUpdateParam *arg);
-s64 *gfdEplPolygonBoardRender(gfdEPLPolygonRender *arg);
-s64 *gfdEPLPolygonBoardRenderHalf(gfdEPLPolygonRender *arg);
-s64 *gfdEPLPolygonBoardRenderFade(gfdEPLPolygonRender *arg);
+s64 *gfdEplPolygonBoardRender(gfdEPLPolygonRender *arg) HIDDEN;
+s64 *gfdEPLPolygonBoardRenderHalf(gfdEPLPolygonRender *arg) HIDDEN;
+s64 *gfdEPLPolygonBoardRenderFade(gfdEPLPolygonRender *arg) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

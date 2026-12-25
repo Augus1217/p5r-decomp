@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 s64 TaskClipperCreate(gfdTask *a0);
-s64 taskUpdate_1(gfdTask *a0, f32 a1);
-void itfTutorialFree(gfdTask *a0);
+s64 taskUpdate_1(gfdTask *a0, f32 a1) HIDDEN;
+void itfTutorialFree(gfdTask *a0) HIDDEN;
 extern gfdTask *pGlobalWork HIDDEN;
 #ifdef __cplusplus
 }

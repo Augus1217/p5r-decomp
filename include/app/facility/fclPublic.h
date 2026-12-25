@@ -1049,7 +1049,7 @@ extern "C" {
 #endif
 f32 *fclPublicShopStockTitleQuadUpdate(f32 *result, s32 a1, void **a3);
 f32 *fclPublicShopStockLayoutQuadUpdate(f32 *result, s32 a1, void **a3);
-s64 fldProcCalendarUpdate(gfdTask *a1);
+s64 fldProcCalendarUpdate(gfdTask *a1) HIDDEN;
 void callFldViewLauncher(s64 a1, s64 a2);
 s32 fldPublicShopCall(void);
 s32 fclPublicShopTvGetState(void);
@@ -1069,11 +1069,11 @@ s64 fclPublicShopCheckStock(s32 choice);
 s64 fclPublicShopUpdate(void);
 s64 fldObjectGetRoot(void);
 s32 fldShopUpdateCount(fldShopState *a0);
-void fclShopSignDraw(s64 a0, fclShopSignDraw_t *a1);
+void fclShopSignDraw(s64 a0, fclShopSignDraw_t *a1) HIDDEN;
 void fldShopCalcStock(fldShopItems *a0);
-s64 fclPsTitleUpdate(gfdTask *a0);
-s64 fclPsTitleTaskFree(gfdTask *a0);
-void fclPublicShopStockDraw(s64 a0, fclPublicShopStockDrawWork *a1);
+s64 fclPsTitleUpdate(gfdTask *a0) HIDDEN;
+s64 fclPsTitleTaskFree(gfdTask *a0) HIDDEN;
+void fclPublicShopStockDraw(s64 a0, fclPublicShopStockDrawWork *a1) HIDDEN;
 s32 fclPsTitleAnimUpdate(fclPsTitleAnimWork *a0);
 void fclPublicShopStockGetQuadOffset(fclPublicShopStockWork *a0, s32 a1, char a2, fclVintageShopQuadOffset *a3);
 void fclPublicShopStockBgDraw(fclPublicShopStockWork *a0, fclPublicShopPageWork *a1, u32 a2, s32 a3);

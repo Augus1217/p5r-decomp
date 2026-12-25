@@ -1104,7 +1104,7 @@ OFFSET_ASSERT(sprStringRecord, unk8, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 sprCrossWordTaskUpdate(gfdTask *a1);
+s64 sprCrossWordTaskUpdate(gfdTask *a1) HIDDEN;
 void subCrossWordTaskStart(s64 a1);
 f32 sprCrossWordInitBoard(sprCrossWordBoard *a0);
 void sprCrossWordMoveCursor(sprCrossWordCursor *a0, s32 a1, s32 a2);

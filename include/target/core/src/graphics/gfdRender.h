@@ -69,7 +69,7 @@ gfdRenderState *gfdRenderGetState(u32 index);
 gfdCamera *gfdRenderGetSceneCamera(u32 no);
 gfdLight *gfdRenderGetSceneLight(u32 type, u32 index);
 void gfdRenderStateSet(u32 prio, u32 state, s64 value);
-s64 gfdRenderApplyState(s64 unusedArg, gfdCallbackNode *arg);
+s64 gfdRenderApplyState(s64 unusedArg, gfdCallbackNode *arg) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

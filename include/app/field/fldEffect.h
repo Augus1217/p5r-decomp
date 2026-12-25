@@ -102,8 +102,8 @@ s64 fldRingBufRelease(gfdTask *a0, bool a1);
 s64 fldEPLSetLoopFlag(gfdTask *result, bool a1);
 s64 fldEPLSetMesh(gfdTask *a0, gfdMesh *a1, u32 a2, s64 a3);
 s64 fldEPLReleaseMesh(gfdTask *a1);
-s64 fldEPLUpdate(gfdTask *id, f32 deltaTime);
-s64 fldEPLTask(gfdTask *a0);
+s64 fldEPLUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+s64 fldEPLTask(gfdTask *a0) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

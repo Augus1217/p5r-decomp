@@ -294,8 +294,8 @@ extern "C" {
 #endif
 appResrcCullChunk *fldCmnFTDSetup(void *a1, s64 a2);
 gfdTask *fldCmnInitRead(gfdTask *parent);
-void *fldCmnInitReadUpdate(gfdTask *id, f32 deltaTime);
-void fldCmnInitReadShutdown(gfdTask *id);
+void *fldCmnInitReadUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+void fldCmnInitReadShutdown(gfdTask *id) HIDDEN;
 void fldCmnDataFree(void);
 sub_A987C0_ret_t *fldCmnGetTable(u32 index);
 fldCmnInfo *fldCmnGetInfo(void);

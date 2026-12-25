@@ -115,7 +115,7 @@ gfdTlsfBlock *gfdResourcesFreeBlock(gfdTlsfControl *a0, gfdTlsfBlock *a1);
 gfdResourcesHandle *gfdResourcesCreate(gfdTlsfPool *pool, s64 size, char *label, s64 allocArg);
 void gfdResourcesRelease(gfdResources *pResources);
 gfdResourcesAllocEx_ret_t *gfdResourcesAllocEx(gfdResourcesAllocator *a0, s64 a1);
-void gfdResourcesEntryFree(gfdResourcesEntry *entry);
+void gfdResourcesEntryFree(gfdResourcesEntry *entry) HIDDEN;
 void gfdResourcesFreeDelayed(gfdResBuffer *pResBuffer);
 void gfdResourcesFree(gfdResBuffer *pResBuffer);
 #ifdef __cplusplus

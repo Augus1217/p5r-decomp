@@ -416,7 +416,7 @@ OFFSET_ASSERT(sub_1316D30_ret_t, unk6, 6);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void other_1316B60(void);
+void other_1316B60(void) HIDDEN;
 void j___nnmusl_init_dso_got(void);
 f32 j_sinf_got(f32 a0);
 f32 j_sqrtf_got(f32 a0);

@@ -130,7 +130,7 @@ void fldInitScaled(fldScaleParams *a0, f32 a1);
 void fldResetScaled(fldScaleParams *a0, f32 a1);
 bool fldIsScaleUnset(fldInitState *a0);
 u64 *fldFadeUpdate_1(fldFadeUpdateWork *a0, s16 a1, f32 a2, char *a3, u32 a4);
-s64 fldFadeDraw_3(s64 a0, fldFadeDrawParam *a1);
+s64 fldFadeDraw_3(s64 a0, fldFadeDrawParam *a1) HIDDEN;
 void fldNop_0(s64 a0);
 bool fldFadeIsFinished(fldFadeState *a0);
 #ifdef __cplusplus

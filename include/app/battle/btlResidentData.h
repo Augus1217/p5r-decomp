@@ -453,8 +453,8 @@ OFFSET_ASSERT(btlResidentDataEncountGroup, dataIdExtra, 12);
 
 extern "C" {
 void btlResidentDataLoadCommon(void);
-s64 btlAllocCallback(s64 a1, s64 a2);
-s64 btlFreeCallback(s64 a1, s64 a2);
+s64 btlAllocCallback(s64 a1, s64 a2) HIDDEN;
+s64 btlFreeCallback(s64 a1, s64 a2) HIDDEN;
 void btlResidentDataCreateEncountEffects(void);
 void btlResidentDataCreateReinforcementEffects(char bFlag);
 bool btlResidentDataIsReadyEncountEffect(void);

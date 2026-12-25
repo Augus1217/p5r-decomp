@@ -249,13 +249,18 @@ OFFSET_ASSERT(utlFreelistHeapRange, unk0, 0);
 OFFSET_ASSERT(utlFreelistHeapRange, pStart, 136);
 OFFSET_ASSERT(utlFreelistHeapRange, pEnd, 144);
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s64 needleAssertFail(s64 result, u32 a1, s64 a3, const char *a4, ...);
 extern nxAssertHandlerState_t nxAssertHandlerState HIDDEN;
 extern void *needleParserAllocator HIDDEN;
 extern void *needleAssertCallback;
+#ifdef __cplusplus
 }
+#endif
 
+#ifdef __cplusplus
 namespace hh { namespace needle { void HeapSetDefault(s64 a0); } }
 namespace hh { namespace needle { s64 AllocParserNode(s64 a1); } }
 namespace hh { namespace needle { s64 FreeParserNode(s64 result); } }
@@ -266,3 +271,4 @@ namespace hh { namespace needle { void TlsfBlockInsertOrdered(needleTlsfHeap *a0
 namespace hh { namespace needle { s64 TlsfBlockTreeInsert(needleTlsfTreeHeap *a0, needleBlockt *a1, needleTlsfTreeNode *a2); } }
 namespace hh { namespace needle { s64 FreeListInsert(needleFreeListtree *a0, needleBlockt *a1, needleListt *a2); } }
 namespace hh { namespace needle { s64 FreeListRemove(needleBlocklisttree *a0, needleBlockNodet *a1); } }
+#endif

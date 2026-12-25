@@ -43,7 +43,7 @@ OFFSET_ASSERT(gfdThreadState, unk1e9, 489);
 extern "C" {
 #endif
 s64 gfdThreadCreateEx(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
-s64 gfdThJobRunCallback(gfdThJobCallback *a0);
+s64 gfdThJobRunCallback(gfdThJobCallback *a0) HIDDEN;
 void gfdThreadRelease(gfdThreadObject *a0);
 void gfdThreadResume(gfdThreadState *a0);
 #ifdef __cplusplus

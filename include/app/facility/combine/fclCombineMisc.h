@@ -62,17 +62,15 @@ OFFSET_ASSERT(fclCmbMiscCombineCond, matchTheme, 30);
 OFFSET_ASSERT(fclCmbMiscCombineCond, matchTag, 32);
 OFFSET_ASSERT(fclCmbMiscCombineCond, matchLevel, 34);
 
-/// Size 0x48.
+/// Size 0x44.
 typedef struct fclCmbMiscEntryList_tag
 {
     u8 unk0[64]; ///< 0x0
     s32 entryCount; ///< 0x40
-    u8 unk44[4]; ///< 0x44
 } fclCmbMiscEntryList;
-SIZE_ASSERT(fclCmbMiscEntryList, 72);
+SIZE_ASSERT(fclCmbMiscEntryList, 68);
 OFFSET_ASSERT(fclCmbMiscEntryList, unk0, 0);
 OFFSET_ASSERT(fclCmbMiscEntryList, entryCount, 64);
-OFFSET_ASSERT(fclCmbMiscEntryList, unk44, 68);
 
 /// Size 0x8.
 typedef struct fclCmbMiscGrowthAdd_tag

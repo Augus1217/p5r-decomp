@@ -40,10 +40,10 @@ OFFSET_ASSERT(cmmGolfButtonDrawWork, isActive, 56);
 extern "C" {
 #endif
 void cmmGolfButtonEventStart(s64 a0, s32 a1, s32 a2, s32 a3);
-s64 cmmGolfButtonEventUpdate(gfdTask *a0);
-s64 cmmGolfButtonTaskDestroy(gfdTask *a0);
+s64 cmmGolfButtonEventUpdate(gfdTask *a0) HIDDEN;
+s64 cmmGolfButtonTaskDestroy(gfdTask *a0) HIDDEN;
 s32 cmmGolfButtonEventGetState(void);
-void cmmGolfButtonEventDraw(s64 a0, cmmGolfButtonDrawWork *a1);
+void cmmGolfButtonEventDraw(s64 a0, cmmGolfButtonDrawWork *a1) HIDDEN;
 extern u8 cmmGolfButtonSucceeded HIDDEN;
 extern void *cmmGolfButtonTask HIDDEN;
 #ifdef __cplusplus

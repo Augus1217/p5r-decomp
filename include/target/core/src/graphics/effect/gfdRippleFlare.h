@@ -18,7 +18,7 @@ extern "C" {
 #endif
 void gfdRippleFlareRequest(_VmathMatrix4 *pMatrix, gfdRippleFlareParams_t *pParams);
 void gfdRippleFlareUpdate(f32 deltaTime);
-s64 j_gfdChipFree(s64 a1);
+s64 j_gfdChipFree(s64 a1) HIDDEN;
 void gfdRippleFlareFiltering(s32 a1);
 void gfdCallbackListRelease(gfdCallbackList *a0);
 extern void *gfdRippleFlareParams HIDDEN;

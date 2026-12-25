@@ -253,7 +253,7 @@ void fldApplyCalTimeState(fldResrcView *a0);
 fldPanelStampRange *fldSetStateBit4(fldPanelStampRange *pRange);
 bool fldIsStateBit4Clear(u8 *a1);
 void fldCaptureFadeUpdate(fldCaptureFade *a0, s16 a1, f32 a2);
-void fldDrawOverlay_0(s64 a0, fldOverlayDrawArg *a1);
+void fldDrawOverlay_0(s64 a0, fldOverlayDrawArg *a1) HIDDEN;
 void fldReleaseResrc(fldResrcSet *a1);
 bool fldIsStepAboveOne(fldStep *a0);
 void fldDrawTextureQuad(gfdTexture *a0, char a1);

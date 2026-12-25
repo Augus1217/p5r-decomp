@@ -687,8 +687,8 @@ char cmpAnimSyncCampCommu(_cmp_commu_draw_type *cmpCommuDraw);
 void cmpDestroyCampCommu(cmpCommuWork *a0);
 void cmpMiscClearMarkedQuests(cmpMiscQuestClear *a0);
 void cmpCommuOpenQuestList(s64 a1);
-s64 cmpQuestListTaskUpdate(gfdTask *a1);
-void **cmpMiscTaskDestroy(gfdTask *a0);
+s64 cmpQuestListTaskUpdate(gfdTask *a1) HIDDEN;
+void **cmpMiscTaskDestroy(gfdTask *a0) HIDDEN;
 extern void *cmpMiscListEnd HIDDEN;
 #ifdef __cplusplus
 }

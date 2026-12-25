@@ -140,7 +140,7 @@ void evtFileParamOutput_CAMERA_ADD_ASSET(void *a_pBuffer, evtFileCommandData_s *
 char evtCommandRequest_CAMERA_ADD_ASSET(evtCommandWork_s *work);
 u32 evtCommandUpdate_CAMERA_ADD_ASSET(evtCommandWork_s *work);
 void evtNoopInit(s64 a0);
-void evtCommandSyncCallback_CAMERA_ADD_ASSET(gfdMesh *a_pMesh, evtFileWork_s **a_pUserData);
+void evtCommandSyncCallback_CAMERA_ADD_ASSET(gfdMesh *a_pMesh, evtFileWork_s **a_pUserData) HIDDEN;
 void evtCameraAddResetInit(s64 a0, evtCameraAddResetTaskContext *a1);
 void evtCameraAddRead(evtCameraAddReadState *a0, void *a1, s64 a2);
 void evtCameraAddWrite(void *a0, evtCameraAddWriteParam *a1, u8 a2);

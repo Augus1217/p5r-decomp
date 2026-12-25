@@ -27,7 +27,7 @@ u16 btlPackageSelectReinforcementUnitId(btlPackageReinforcePicker *a0);
 void btlPackageBossRefAssign(btlPackageSmartRef *a0, btlPackageSmartRef *a1);
 void btlPackageInitUnitSlots(btlBossDestroyView *a0);
 gfw::PointerList<> *btlPackageRemoveActionRef(btl::Package *pThis, btlPackageActionRef *a1, gfw::PointerList<> *pPos);
-gfdNode *btlPackageMeshFaceCamera(gfdNode *mesh, s32 distance);
+gfdNode *btlPackageMeshFaceCamera(gfdNode *mesh, s32 distance) HIDDEN;
 s64 btlPackageMeshAttachToCamera(btlPackageMesh *a0);
 void btlPackageMatrixInvert(btlPackageMatrixDst *dst, btlPackageMatrixSrc *src);
 void btlPackageUnitGroupRefAssign(btlPackageSmartRef *a0, btlPackageSmartRef *a1);

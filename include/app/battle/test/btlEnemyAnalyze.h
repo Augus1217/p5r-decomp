@@ -178,8 +178,8 @@ SIZE_ASSERT(btlRefSet, 8);
 
 extern "C" {
 s64 btlEnemyAnalyzeCreate(gfdTask *a1, btlEnemyAnalyzeArgs *a2);
-s64 btlEnemyAnalyzeUpdate(gfdTask *a1);
-s64 btlEnemyAnalyzeDestroy(gfdTask *a0);
+s64 btlEnemyAnalyzeUpdate(gfdTask *a1) HIDDEN;
+s64 btlEnemyAnalyzeDestroy(gfdTask *a0) HIDDEN;
 s32 btlEnemyAnalyzeRequestAuto(void);
 char btlEnemyAnalyzeClose(gfdTask *a_taskID);
 void btlPersonaStatusDestroy(gfdTask *taskID);
@@ -192,7 +192,7 @@ s32 btlEnemyAnalyzeIsShown(void);
 void btlEnemyAnalyzeSetupInfo(btlEnemyAnalyzeInfo *a0, btlEnemyAnalyzeUnits *a1, u32 a2, char a3);
 void btlEnemyAnalyzeSetupSkills(btlEnemyAnalyzeSkills *a0, btlEnemyAnalyzeUnits *a1, u32 a2);
 s64 btlEnemyAnalyzeSetupFlags(gfdTask *a0, btlEnemyAnalyzeUnits *a1, u32 index);
-void btlEnemyAnalyzeDrawBack(s64 a0, btlEnemyAnalyzeDrawWork *a1);
-s64 btlEnemyAnalyzeDrawOverlay(s64 drawCtx);
+void btlEnemyAnalyzeDrawBack(s64 a0, btlEnemyAnalyzeDrawWork *a1) HIDDEN;
+s64 btlEnemyAnalyzeDrawOverlay(s64 drawCtx) HIDDEN;
 extern s16 s_btlEnemyAnalyzeBossIds[0] HIDDEN;
 }

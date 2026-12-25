@@ -94,9 +94,9 @@ extern "C" {
 #endif
 char fldRainReadSyncData(gfdTask *id);
 s64 fldRainCreate(gfdTask *a1, fldRainSpawnInfo *a2);
-void *fldRainProc(gfdTask *id, f32 deltaTime);
-s64 fldRainDraw(fldLightContext *a0);
-void fldRainShutdown(gfdTask *id);
+void *fldRainProc(gfdTask *id, f32 deltaTime) HIDDEN;
+s64 fldRainDraw(fldLightContext *a0) HIDDEN;
+void fldRainShutdown(gfdTask *id) HIDDEN;
 void fldProcRainSetSyncSlot(gfdTask *a0, s32 a1, fldRainSyncData *a2);
 bool fldRainCheckSkip(fldRainCheckTask *a0);
 extern u32 fldRainRenderStates[12] HIDDEN;

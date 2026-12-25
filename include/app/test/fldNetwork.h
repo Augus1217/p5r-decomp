@@ -64,7 +64,7 @@ void netScriptSetStrategyEmpty(void);
 void netScriptSetStrategySuccessEmpty(void);
 u32 *fldBackSwitchInit(fldSelectHolder *a0);
 s64 fldPanelVoiceThiefStart(gfdTask *a0, s32 a1);
-s64 fldNetworkUpdate(fldNetworkTask *a0, long double a1);
+s64 fldNetworkUpdate(fldNetworkTask *a0, long double a1) HIDDEN;
 extern s32 fldNetworkKhFlag HIDDEN;
 extern s32 fldNetworkSocialSelectValue HIDDEN;
 extern f32 fldNetworkSocialDebugPosX HIDDEN;

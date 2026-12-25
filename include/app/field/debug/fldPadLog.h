@@ -18,8 +18,8 @@ OFFSET_ASSERT(fldDataObject, m_pNode, 8);
 
 extern "C" {
 gfdTask *fldPadLogTaskCreate(gfdTask *parent);
-s64 fldEmyBasePadLogUpdate(gfdTask *a1);
-s64 fldFreeWorkDataA(gfdTask *a0);
+s64 fldEmyBasePadLogUpdate(gfdTask *a1) HIDDEN;
+s64 fldFreeWorkDataA(gfdTask *a0) HIDDEN;
 s32 fldEmyBasePadSeqMatch(fldLightContext *a0, void *a1, s32 a2);
 void fldPadLogHistoryClear(gfdTask *id);
 void *fldEmyBaseAlloc(fldDataObject *pObj, size_t size);

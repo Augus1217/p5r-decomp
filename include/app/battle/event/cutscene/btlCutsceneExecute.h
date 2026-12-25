@@ -7,7 +7,7 @@
 
 namespace btl { namespace event { 
 /// Size 0x28.
-class CutsceneExecute
+class CutsceneExecute : public gfw::MemObject
 {
 public:
     btl::event::CutsceneCmdPackage *m_pPackage; ///< 0x8

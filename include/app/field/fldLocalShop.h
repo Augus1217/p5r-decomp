@@ -162,46 +162,46 @@ OFFSET_ASSERT(sub_CA1AC0_ret_t, argId, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldLocalUpdateScnChange(gfdTask *a1);
-void fldScrWorkFreeShutdown(gfdTask *a0);
+s64 fldLocalUpdateScnChange(gfdTask *a1) HIDDEN;
+void fldScrWorkFreeShutdown(gfdTask *a0) HIDDEN;
 gfdTask *fldDialyTaskStart(void);
-s64 fldLocalUpdateHeldItem(gfdTask *a1, f32 a2);
-void fldSummonCloneRelease(fldSummonCloneTask *a0);
+s64 fldLocalUpdateHeldItem(gfdTask *a1, f32 a2) HIDDEN;
+void fldSummonCloneRelease(fldSummonCloneTask *a0) HIDDEN;
 void fldDialySetFlag(void);
 s32 fldDialyCheckStatus(void);
 void fldSaveSeqStart(s32 a0);
-s64 fldScrSaveSequenceUpdate(gfdTask *a1);
-s64 fldLoadTaskFree(gfdTask *a0);
+s64 fldScrSaveSequenceUpdate(gfdTask *a1) HIDDEN;
+s64 fldLoadTaskFree(gfdTask *a0) HIDDEN;
 s32 fldSaveSeqIsReady(void);
 s32 fldSaveSeqGetFlag(void);
 s64 fldSysMsgStart(s64 a1, char a2, s32 a3, char a4);
-s64 fldSysMsgUpdate(gfdTask *a1);
-void fldTaskFreeWork_1(gfdTask *pTask);
+s64 fldSysMsgUpdate(gfdTask *a1) HIDDEN;
+void fldTaskFreeWork_1(gfdTask *pTask) HIDDEN;
 s32 fldSysMsgGetResult(void);
 gfdTask *fldStartRecoverEffect(void);
-s64 fldLoadTaskStep(gfdTask *a1);
-void fldTaskFreeNoRes(gfdTask *pTask);
+s64 fldLoadTaskStep(gfdTask *a1) HIDDEN;
+void fldTaskFreeNoRes(gfdTask *pTask) HIDDEN;
 bool fldLocalIsStateActive(gfdTask *a1);
 void fldRecoverFlagSet(fldRecoverOwner *a0);
 gfdTask *fldSupportEffectStart(void);
 gfdTask *fldSupportEffectStartSearch(void);
 gfdTask *fldAlertEffHide(void);
-s64 fldAlertEffHideUpdate(void);
+s64 fldAlertEffHideUpdate(void) HIDDEN;
 gfdTask *fldSubjectModeSet(char a0);
-s64 fldSubjectModeUpdate(void);
+s64 fldSubjectModeUpdate(void) HIDDEN;
 gfdTask *fldAtdngShopEnterStart(void);
-s64 fldMmtMapDemoUpdate(gfdTask *a1, f32 a2);
-void fldAtdngShopArgFree(fldAtdngShopPackageSlotOwner *a0);
+s64 fldMmtMapDemoUpdate(gfdTask *a1, f32 a2) HIDDEN;
+void fldAtdngShopArgFree(fldAtdngShopPackageSlotOwner *a0) HIDDEN;
 s32 fldLocalGetFlag0(gfdTask *a1);
 sub_CA1AC0_ret_t *fldLocalGetArg(gfdTask *a1);
 s64 fldLocalSetFlag1(gfdTask *result);
 gfdTask *fldAtdngShopEffStart(void);
-s32 fldMementosShopEventTaskUpdate(gfdTask *pTask, f32 deltaTime);
-s64 fldResrcTaskFree(gfdTask *a0);
+s32 fldMementosShopEventTaskUpdate(gfdTask *pTask, f32 deltaTime) HIDDEN;
+s64 fldResrcTaskFree(gfdTask *a0) HIDDEN;
 s32 fldShopEffGetFlag(fldShopEffArgs *a0);
 gfdTask *fldLocalSetFlag2(gfdTask *pTask);
 gfdTask *fldAtdngPitfallEnterStart(void);
-s64 fldLocalUpdateEplUnit(gfdTask *a1, long double a2);
+s64 fldLocalUpdateEplUnit(gfdTask *a1, long double a2) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -165,8 +165,8 @@ OFFSET_ASSERT(fldProcNodeTransform, unk24, 36);
 extern "C" {
 #endif
 s64 cmmCommunityStartPcIcon(gfdTask *a0, u64 a1);
-s64 cmmPcIconUpdate(gfdTask *a1, f32 a2);
-void cmmPcIconFree(cmmCommunityTexState *a0);
+s64 cmmPcIconUpdate(gfdTask *a1, f32 a2) HIDDEN;
+void cmmPcIconFree(cmmCommunityTexState *a0) HIDDEN;
 s32 cmmMiscTexIsReady(cmmCommunityTexTask *a0);
 void cmmCommunityTexTaskSetFlag4(cmmCommunityTexTask *a0);
 bool cmmCommunityTexTaskCheckFlag2Clear(cmmCommunityTexTask *a0);
@@ -176,7 +176,7 @@ bool cmmCommunityTexTaskCheckSlotReady(cmmCommunityTexTask *a0);
 __n128 cmmCommunityTexTaskSetTransform(cmmCommunityTexTask *a0, s64 a1);
 void cmmCommunityTexTaskSetFlag8(cmmCommunityTexTask *a0);
 gfdNode *fldProcNodeTransformGet(fldProcNodeTransform *a0, appResrcUnit *a1);
-s64 cmpIconEffectUpdate(s64 a1, cmpIconEffectWork *a2);
+s64 cmpIconEffectUpdate(s64 a1, cmpIconEffectWork *a2) HIDDEN;
 void cmmParticleInit(cmmParticle *a0, f32 a1, f32 a2);
 extern char CMM_PC_ICON_ROW_INDEX[4] HIDDEN;
 #ifdef __cplusplus

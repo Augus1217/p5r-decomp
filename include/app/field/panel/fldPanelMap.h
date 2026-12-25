@@ -6,16 +6,16 @@
 
 extern "C" {
 void fldPanelMapRingDraw(f32 radiusX, f32 radiusY);
-s64 fldPanelRoadmapLoadStep(gfdTask *a1);
-s64 fldLmapFree(gfdTask *a0);
+s64 fldPanelRoadmapLoadStep(gfdTask *a1) HIDDEN;
+s64 fldLmapFree(gfdTask *a0) HIDDEN;
 u32 *fldPanelMapLmapRelease(u32 **lmap);
 void fldPanelRoadmapInputSetup(fldPanelRoadmap_t *roadmap);
 u32 *fldPanelRoadmapKeysSetup(fldPanelRoadmapKeys *a0);
 sub_BE97C4_ret_t *fldPanelMapGetSubWork(s64 a1);
 u32 *fldPanelRoadmapBindingCopy(fldPanelRoadmapBinding *a0, fldPanelRoadmapBindingSrc *a1);
 gfdTask *fldPanelMapCreate(gfdTask *a0);
-s64 _fldPanelMapUpdate(gfdTask *id, f32 deltaTime);
-void fldPanelMapShutdown(gfdTask *id);
+s64 _fldPanelMapUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+void fldPanelMapShutdown(gfdTask *id) HIDDEN;
 s32 fldPanelMapReadSync(gfdTask *a1);
 void fldPanelMapMaskFadeStartEx(fldPanelMapUpdate *a0, u8 a1, s64 a2, u8 a3);
 bool fldPanelMapIsIdle(fldPanelMap *a0);
@@ -34,8 +34,8 @@ gfdTask *fldPanelMapGetTask(void);
 gfdTask *fldPanelMapRequestSlide(u64 a0, u64 a1);
 gfdTask *fldPanelMapClearParts(void);
 s64 fldPanelMapGetMapData(void);
-void fldPanelMapRenderWhole(s64 a0, void *a1);
-s64 fldPanelMapDrawSymbols(s64 a0, fldPanelMapSymbolParam *a1);
+void fldPanelMapRenderWhole(s64 a0, void *a1) HIDDEN;
+s64 fldPanelMapDrawSymbols(s64 a0, fldPanelMapSymbolParam *a1) HIDDEN;
 void zMask_beforeMask(f32 a_fX, f32 a_fY, f32 a_fW, f32 a_fH);
 s64 fldPanelMapUpdateAll(fldPanelMapView *a0);
 f32 wholeMap_update(fldPanelMapIconParam *a0, fldPanelMapPosEntry *a1, fldPanelMapIconSize *a2, char a3);

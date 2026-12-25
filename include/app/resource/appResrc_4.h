@@ -67,19 +67,19 @@ OFFSET_ASSERT(fldScreenTexture, pTexture, 8);
 extern "C" {
 #endif
 s64 appResrcFieldGridFilterTaskCreate(gfdTask *a0);
-s64 fldFillEffectTaskUpdate(gfdTask *a1);
-s64 gameFreeWorkDataB(gfdTask *a0);
+s64 fldFillEffectTaskUpdate(gfdTask *a1) HIDDEN;
+s64 gameFreeWorkDataB(gfdTask *a0) HIDDEN;
 void appResrcMeshSetVisible(appResrcObjSetVisible *a0, char a1);
 void appResrcMeshSetPriority(appResrcObjSetPriority *a0, char a1);
 void appResrcMeshSetType(appResrcObjSetType *a0, char a1, char a2);
 s32 appResrcGetTypeGroup(s64 a1);
 s32 appResrcCalcSlotIndex(s64 a1, s64 a2, s64 a3);
 gfdTask *fldPauseLoopStart(gfdTask *a1);
-s64 fldScreenCaptureTaskUpdate(gfdTask *a1);
-s64 fldScreenCaptureTaskDestroy(gfdTask *a0);
+s64 fldScreenCaptureTaskUpdate(gfdTask *a1) HIDDEN;
+s64 fldScreenCaptureTaskDestroy(gfdTask *a0) HIDDEN;
 s64 fldLocalMainTaskSetPauseFlag(gfdTask *result);
 s64 fldLocalMainTaskSetResumeFlag(gfdTask *a0);
-void fldScreenTextureDraw(s64 a0, fldScreenTexture *a1);
+void fldScreenTextureDraw(s64 a0, fldScreenTexture *a1) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

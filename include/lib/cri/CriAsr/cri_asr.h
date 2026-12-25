@@ -25,7 +25,7 @@ void criAsr_Unlock(s64 a0);
 void criAsr_AddVoice(s64 a0, s64 a1);
 u32 criAsr_GetOutputChannels(CriAsrTag *a0);
 u32 criAsr_GetOutputSamplingRate(CriAsrTag *a0);
-s64 criAsr_ComparePriority(s64 *a0, s64 *a1);
+s64 criAsr_ComparePriority(s64 *a0, s64 *a1) HIDDEN;
 void *criAfxMultiBandsEqualizer_GetDescriptor(void);
 void *criAsr_GetDescriptor(void);
 const char *criAfxMultiBandsEqualizer_GetName(void);

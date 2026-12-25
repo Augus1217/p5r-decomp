@@ -17,8 +17,8 @@ void criAtomAwb_Finalize(void);
 s64 criAtomAwb_GetStorage(void);
 CriAtomAwbTag *criAtomAwbCpk_LoadFromMemory(void *a0, s32 a1, void *a2, s32 a3);
 s64 criAtomAwbCpk_GetHeaderInfo(void *a0, s64 a1, CriCpkHeaderInfoTag *a2);
-void *criAtomAwb_AllocateCpkBlock(_criCHeapBlock *a0, s32 a1, s64 a2, s32 a3);
-s64 j_criCHeap_Free(_criCHeapBlock *a0, void *a1);
+void *criAtomAwb_AllocateCpkBlock(_criCHeapBlock *a0, s32 a1, s64 a2, s32 a3) HIDDEN;
+s64 j_criCHeap_Free(_criCHeapBlock *a0, void *a1) HIDDEN;
 s64 criAtomAwb_IsLoaded(CriAtomAwbTag *awb);
 void criAtomAwb_ReleaseToc(void *awb);
 #ifdef __cplusplus

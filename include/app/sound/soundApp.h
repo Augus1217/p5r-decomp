@@ -279,7 +279,7 @@ OFFSET_ASSERT(soundRoyalCardEntry, value4, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void soundAppBgmLoopDraw(s64 a0, soundAppBgmLoopDrawWork *a1);
+void soundAppBgmLoopDraw(s64 a0, soundAppBgmLoopDrawWork *a1) HIDDEN;
 s32 soundAppBgmLoopUpdate(soundAppBgmLoopState *a0);
 s64 soundAppBgmLoopDrawDigits(soundAppBgmLoopDrawDigitsWork *a0, u64 a1, f32 a2, f32 a3, f32 a4);
 void soundAppRoyalCardShutdown(void);
@@ -335,8 +335,8 @@ void soundAppStopGroup4(void);
 s64 soundAppPlayerSelectorReset(s32 playerID, s32 label);
 s64 j_j_criAtomExCategory_SetAisacById(s64 a1, s64 a2, f32 a3);
 gfdTask *soundAppSetupStartFileTask(gfdTask *parent);
-s64 sndapp_setup_update(gfdTask *a1);
-s64 soundAppFreeWorkData(gfdTask *a0);
+s64 sndapp_setup_update(gfdTask *a1) HIDDEN;
+s64 soundAppFreeWorkData(gfdTask *a0) HIDDEN;
 s64 soundAppAllocPlayerGroupID(s64 a1);
 s32 soundAppFreePlayerGroupID(s32 groupID);
 sndAppPlayer *soundAppPlayerCreateAnomary(s32 group, s32 player, s32 type, s32 bank);
@@ -366,8 +366,8 @@ void soundAppPlayer_3dSrcSetPos(sndAppPlayer *pPlayer, _VmathVector3 *pPos);
 s64 soundAppPlayer_3dSrcSetConeDir(sndAppPlayer *a0, soundAppConeDir *a1);
 s64 soundAppPlayer_3dSrcSetDistance(sndAppPlayer *a0, f32 a1, f32 a2);
 s64 soundAppListenerCreate(gfdTask *a0);
-s64 sndapp_listener_shutdown(gfdTask *a0);
-s64 sndapp_listenerFree(gfdTask *a0);
+s64 sndapp_listener_shutdown(gfdTask *a0) HIDDEN;
+s64 sndapp_listenerFree(gfdTask *a0) HIDDEN;
 s32 soundAppCheckListenerRequest(sndAppPlayer *a0);
 s64 soundAppSetListenerRequest(appResrcUnit *a0);
 soundApp_EA8180_ret_t *soundAppGetListenerRequest(void);

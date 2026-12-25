@@ -1097,7 +1097,7 @@ void itfMsgPanelBlendCornerKeys(itfMsgPanelCornerState *a0, f32 a1);
 void itfMsgPanelBlendScaledKeys(itfMsgPanelScaledState *a0, f32 a1);
 void itfMsgEffectPanelStart(itfMsgEffectPanelList *a0, f32 a1, f32 a2);
 s32 itfMsgWindowAnimUpdate(itfMsgWindowAnimState *a0);
-void itfSelectWindowDraw(s64 a0, itfSelectWindowDraw_t *a1);
+void itfSelectWindowDraw(s64 a0, itfSelectWindowDraw_t *a1) HIDDEN;
 void itfSelectPieceNextPattern(itfSelectPieceTable *a0, f32 a1);
 void itfSelectPieceUpdate(itfSelectPiece *a0, f32 a1, f32 a2);
 extern u32 ITF_MSG_PANEL_KEY_TABLE[132] HIDDEN;

@@ -112,11 +112,11 @@ OFFSET_ASSERT(fclCmbLayout, unk38, 56);
 extern "C" {
 #endif
 s64 fclCmbCpdStart(gfdTask *a1);
-s64 fclCmbRootMenuUpdate(gfdTask *a1, long double a2);
-s64 fclCombineTopEnd(gfdTask *a0);
-s64 fclCmbCpdListUpdate(gfdTask *a1);
+s64 fclCmbRootMenuUpdate(gfdTask *a1, long double a2) HIDDEN;
+s64 fclCombineTopEnd(gfdTask *a0) HIDDEN;
+s64 fclCmbCpdListUpdate(gfdTask *a1) HIDDEN;
 u32 *fclCmbCpdAnimStart(u32 *result, s16 a1);
-s64 fclCmbCpdInputUpdate(s64 a0, fclCmbCpdWork *a1, s32 a2, s32 a3, s32 a4, s32 a5);
+s64 fclCmbCpdInputUpdate(s64 a0, fclCmbCpdWork *a1, s32 a2, s32 a3, s32 a4, s32 a5) HIDDEN;
 void fclCmbCpdCreateBookList(_fclCmbCpdBookList_t *pList, s32 type);
 s64 fclCmbCpdFadeStart(fclCmbCpdWork *a0, s64 a1);
 extern fclMsPanelAnimTarget fclCmbCpdSlotLayout HIDDEN;

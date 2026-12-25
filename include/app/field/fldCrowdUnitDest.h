@@ -282,8 +282,8 @@ OFFSET_ASSERT(fldUnitCameraRotation, unkc, 12);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldCrowdUnitEffectUpdate(fldCrossFadeTask *a0);
-s64 fldCrowdCtrlTaskFree(gfdTask *a0);
+s64 fldCrowdUnitEffectUpdate(fldCrossFadeTask *a0) HIDDEN;
+s64 fldCrowdCtrlTaskFree(gfdTask *a0) HIDDEN;
 void fldCrowdUnitSetEnable(fldResrcRecord_t *a0, char a1);
 bool fldCrowdUnitIsActive(fldResrcRecord_t *a0);
 s64 fldHitGetFrame(fldHitFrame *a0);

@@ -146,8 +146,8 @@ OFFSET_ASSERT(shdModelUIWork3, pMeshState, 736);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 shdModelUIProc(shdModelUIHandle *a0, __n128 a1, int16x4_t a3, f64 a4, f64 a5);
-void shdModelUIDelete(gfdTask *id);
+s64 shdModelUIProc(shdModelUIHandle *a0, __n128 a1, int16x4_t a3, f64 a4, f64 a5) HIDDEN;
+void shdModelUIDelete(gfdTask *id) HIDDEN;
 gfdTask *shdModelUIStart(gfdTask *parent);
 void shdModelUIEnd(gfdTask *id);
 void shdModelUILoadStart(gfdTask *id, char *mFileName, u32 mColor, char *mLineFileName, u32 mLineColor, char *mAnimePackName, char *aFileName, u32 animeNum);
@@ -183,8 +183,8 @@ s64 shdModelUIGetCameraRot(u32 a0, f32 *a1, shdModelUIQuat *a2);
 s64 shdModelUIGetPatternData(shdModelUIHandle *a0, char a1);
 void shdModelUIAnimePlay(shdModelUIMeshAnime *a0, u32 a1);
 s64 mUIModelUpdate(void *a1);
-void shdModelUIRenderBeforeCallback(void *pData, void *pUserdata);
-void shdModelUIRenderAfterCallback(void *pData, void *pUserdata);
+void shdModelUIRenderBeforeCallback(void *pData, void *pUserdata) HIDDEN;
+void shdModelUIRenderAfterCallback(void *pData, void *pUserdata) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

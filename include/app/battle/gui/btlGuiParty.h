@@ -763,7 +763,7 @@ OFFSET_ASSERT(fldWinTextureInfo, unk14, 20);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlGuiPartyPanelDraw(s64 a0, btlGuiPartyPanel *a1);
+s64 btlGuiPartyPanelDraw(s64 a0, btlGuiPartyPanel *a1) HIDDEN;
 void btlGuiPartyPanelFrameDraw(btlGuiPartyPanelState *a0, s32 a1, u8 a2);
 void btlBadStatusGetColor(s64 a0, s32 *a1);
 f32 datGetCharaGaugeRatio(datCharaGaugeState *state, s64 slot);

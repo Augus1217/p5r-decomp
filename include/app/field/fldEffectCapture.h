@@ -187,7 +187,7 @@ extern "C" {
 fldEffectState *fldEffectStateInit(fldEffectState *a0);
 bool fldDrawStateIsIdle(fldDrawIdleState *a0);
 u64 *fldEffectPacketPost(fldEffectPacket *a0, s16 a1, f32 a2, char *a3, u32 a4);
-void fldEffectUpdate_0(s64 a0, fldEffectSprite *a1);
+void fldEffectUpdate_0(s64 a0, fldEffectSprite *a1) HIDDEN;
 void fldTextureSlotFree(gfdName **a1);
 bool fldEffectPhaseIsStarted(fldEffectPhase *a0);
 void fldEffectDraw(fldEffectSprite *a0);

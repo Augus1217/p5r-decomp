@@ -29,7 +29,7 @@ OFFSET_ASSERT(itfMsgSelWindowDraw, scaleY, 28);
 extern "C" {
 #endif
 s32 itfMsgProcedure_SELECT(s32 id, s32 msg);
-void itfMsgSelWindowCallback(s64 a0, itfMsgSelWindowDraw *a1);
+void itfMsgSelWindowCallback(s64 a0, itfMsgSelWindowDraw *a1) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

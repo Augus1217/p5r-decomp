@@ -111,7 +111,7 @@ gfdExtensionObject *gfdExtensionFindByType(gfdExtension *pExtension, u32 type);
 s32 *gfdExtensionCreate(gfdExtensionList *a0, u32 a1, char *a2, u32 a3);
 gfdExtension *gfdExtensionStreamRead(gfdStream *pStream);
 s32 gfdExtensionStreamWrite(gfdStream *pStream, gfdExtension *pExtension);
-void gfdExtensionDestroy(gfdExtensionHead *a1);
+void gfdExtensionDestroy(gfdExtensionHead *a1) HIDDEN;
 s64 j_gfdChipFree_0(s64 a1);
 u32 *gfdExtensionDescCreate(gfdExtensionDesc *a1, u32 a2, char *a3, u32 a4);
 s64 gfdExtensionDescRead(gfdStream *a1);

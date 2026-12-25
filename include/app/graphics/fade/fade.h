@@ -17,8 +17,8 @@ u32 SyncFade(void);
 s64 SetFadeColor(gfdRGBA *a0);
 s32 fadeCheckSync(void);
 s64 TaskFadeCreate(gfdTask *a0);
-s64 taskUpdate_0(gfdTask *id, long double deltaTime);
-s64 fadeTaskShutdown(gfdTask *a0);
+s64 taskUpdate_0(gfdTask *id, long double deltaTime) HIDDEN;
+s64 fadeTaskShutdown(gfdTask *a0) HIDDEN;
 void fadeRequestEnd(void);
 extern gfdTask *fadeTask HIDDEN;
 #ifdef __cplusplus

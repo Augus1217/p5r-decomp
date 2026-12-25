@@ -92,8 +92,8 @@ OFFSET_ASSERT(gameTexRenderNode, pDeviceInfo, 8);
 extern "C" {
 #endif
 s64 appResrcTexDispStart(gfdTask *a0, s32 a1, s32 a2);
-s64 appResrcTexDispTaskUpdate(gfdTask *a0);
-s64 appResrcTexDispTaskExit(gfdTask *a0);
+s64 appResrcTexDispTaskUpdate(gfdTask *a0) HIDDEN;
+s64 appResrcTexDispTaskExit(gfdTask *a0) HIDDEN;
 s32 appResrcTexDispIsReady(s64 a1);
 void appResrcTexDispFadeStart(u32 a0, s32 a1, s32 a2, s32 a3);
 void appResrcTexDispStartLowPriority(u32 a0, s32 a1, s32 a2, s32 a3);
@@ -101,9 +101,9 @@ void appResrcTexDispFree(u32 a0, s32 a1);
 void appResrcTexDispStartAt(u32 a0, s32 a1, s32 a2);
 void appResrcTexDispMove(s32 a0, s32 a1);
 void appResrcTexDispShakeUpdate(appResrcTexDispShake *a0);
-void appResrcTexDispRender(s64 a0, appResrcTexDispRender_t *a1);
-s64 appResrcTexDispFreeTaskUpdate(gfdTask *a1);
-s64 scrScriptProcessFreeWorkData(gfdTask *a0);
+void appResrcTexDispRender(s64 a0, appResrcTexDispRender_t *a1) HIDDEN;
+s64 appResrcTexDispFreeTaskUpdate(gfdTask *a1) HIDDEN;
+s64 scrScriptProcessFreeWorkData(gfdTask *a0) HIDDEN;
 extern u32 appResrcTexDispAngleTable[2] HIDDEN;
 extern u32 fclBankManagerDefaultOffset[2] HIDDEN;
 extern u64 appResrcTexDispTasks[2] HIDDEN;

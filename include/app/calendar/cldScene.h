@@ -2088,7 +2088,7 @@ OFFSET_ASSERT(fldPanelAssistResrcHandle, pUnit, 72);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cldSceneUpdate(s64 a1, fldPanelAssistResrcHandle *a2);
+s64 cldSceneUpdate(s64 a1, fldPanelAssistResrcHandle *a2) HIDDEN;
 void cldShootingStarUpdate(cldShootingStarSet *a0, f32 a1, f32 a2, f32 a3);
 void cldSceneEffectProc(cldSceneWork *a0);
 void cldSceneDrawPanels(cldSceneWork *a0);
@@ -2113,7 +2113,7 @@ void cldFreeSpriteSlotListEx(cldSpriteSlotListEx *a0);
 void cldSpriteTableBFreeAnimHandles(cldSpriteTableB *a0);
 s32 cldHigawariCalcCellPositions(f32 *pOutX, f32 *pOutY, fldModelInfo *pInfo, f32 scrollX, f32 scrollY);
 void cldHigawariUpdateDayCells(cldHigawariWork *a0);
-void cldSceneDraw(s64 a0, cldSceneDrawTaskParam *a1);
+void cldSceneDraw(s64 a0, cldSceneDrawTaskParam *a1) HIDDEN;
 extern u32 cldStarColorTable[4] HIDDEN;
 extern u32 cldSparkleSpawnTable[72] HIDDEN;
 extern f32 cldOffsetTable[84] HIDDEN;

@@ -1092,7 +1092,7 @@ void sprBatchAddSprite(sprBatch *a0, u32 a1, s64 a2, s32 a3);
 f32 *sprMainCalcFitQuad(sprMainQuadHeader *a0, void *a1, f32 *a2, u32 *a3, char a4, f32 a5, f32 a6);
 s64 sprMainInitSpriteRender(s64 a1);
 s64 sprOtAddSprite(s64 a1, s64 a2);
-s64 sprOtDrawSprite(s64 a1, s64 a2);
+s64 sprOtDrawSprite(s64 a1, s64 a2) HIDDEN;
 void sprDrawSpriteAt(void *a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void sprDrawSpriteAtEx(void *a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 extern sprPanelSearchObjSpriteSet *sprMainSpriteSetListTail HIDDEN;

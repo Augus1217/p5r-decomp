@@ -34,7 +34,7 @@ void *gfdCameraStreamRead(gfdStream *pStream);
 s32 gfdCameraStreamWrite(gfdStream *pStream, gfdCamera *pCamera);
 void gfdCameraFreeControl(gfdCamera *pCamera, f32 speed);
 u32 gfdCameraAddRef(gfdCamera *pCamera);
-void gfdCameraDestroy(gfdObject *a1);
+void gfdCameraDestroy(gfdObject *a1) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

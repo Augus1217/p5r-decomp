@@ -46,9 +46,9 @@ extern "C" {
 #endif
 s32 itfMesManagerIsReady(void);
 void cmmAreaNameDispStart(s64 a0, s32 a1);
-s64 itfCharPickTaskUpdate(gfdTask *a1);
-s64 cmmAreaNameDispEnd(gfdTask *a0);
-void itfCharPickDraw(s64 a0, itfCharPickDrawParam *a1);
+s64 itfCharPickTaskUpdate(gfdTask *a1) HIDDEN;
+s64 cmmAreaNameDispEnd(gfdTask *a0) HIDDEN;
+void itfCharPickDraw(s64 a0, itfCharPickDrawParam *a1) HIDDEN;
 extern u8 itfMesBusyFlags HIDDEN;
 #ifdef __cplusplus
 }

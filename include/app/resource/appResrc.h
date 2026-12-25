@@ -26,10 +26,10 @@ extern "C" {
 #endif
 s64 appResrcFormatCullingPath(char *pBuf, u16 area, u16 floor);
 s64 appResrcCullingDataCreate(s64 a1);
-u32 *fldSwapWordsU32(u32 *result);
-u16 *appResrcCullBlockSwapEndian(u16 *result);
-u32 *appResrcCullSizeSwapEndian(u32 *result);
-u16 *fldSwapWordsU16(u16 *result);
+u32 *fldSwapWordsU32(u32 *result) HIDDEN;
+u16 *appResrcCullBlockSwapEndian(u16 *result) HIDDEN;
+u32 *appResrcCullSizeSwapEndian(u32 *result) HIDDEN;
+u16 *fldSwapWordsU16(u16 *result) HIDDEN;
 appResrcRelocBlock *appResrcRelocDataClone(appResrcRelocBlock *pSrc);
 void fldFreeIfSet(void *a1);
 #ifdef __cplusplus

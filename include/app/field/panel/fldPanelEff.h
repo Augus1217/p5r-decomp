@@ -378,16 +378,16 @@ OFFSET_ASSERT(fldPanelMmtEffStarWork, unk1c8, 460);
 extern "C" {
 #endif
 gfdTask *fldPanelStampBCreate(gfdTask *a0);
-s64 fldPanelStampBUpdate(gfdTask *a1);
-s64 fldPanelStampBDestroy(gfdTask *a0);
+s64 fldPanelStampBUpdate(gfdTask *a1) HIDDEN;
+s64 fldPanelStampBDestroy(gfdTask *a0) HIDDEN;
 void fldPanelSearchObjTimerStart(void);
 void fldPanelSearchObjTimerStop(void);
 void fldPanelCloseWindow(void);
-s64 fldPanelSearchObjStub(void);
+s64 fldPanelSearchObjStub(void) HIDDEN;
 s64 fldPanelMmtEffDraw(s64 a1, fldPanelMmtEffDrawParam *a2);
 gfdTask *fldPanelSuisenCreate(gfdTask *a0, u64 a1);
-s64 fldPanelMmtEffUpdate(gfdTask *a1, f32 a2);
-s64 fldPanelSuisenDestroy(gfdTask *a0);
+s64 fldPanelMmtEffUpdate(gfdTask *a1, f32 a2) HIDDEN;
+s64 fldPanelSuisenDestroy(gfdTask *a0) HIDDEN;
 bool fldPanelSearchObjTaskIsState1(gfdTask *result);
 s32 fldPanelMmtEffCheckEnd(fldPanelMmtEffEntryArray *a0);
 s64 fldPanelSearchObjTaskSetFlag(gfdTask *a0, u64 a1);

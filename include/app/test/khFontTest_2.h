@@ -32,8 +32,8 @@ extern "C" {
 #endif
 s32 khFontTestIsNewsPaperTaskIdle(void);
 s64 khFontTestStartVoiceThiefTask(gfdTask *a0);
-s64 smAfterSchoolGetDataSync(gfdTask *a0);
-s64 khFontTestFreeVoiceThiefWork(gfdTask *a0);
+s64 smAfterSchoolGetDataSync(gfdTask *a0) HIDDEN;
+s64 khFontTestFreeVoiceThiefWork(gfdTask *a0) HIDDEN;
 s32 cldNewsPaperCheckIdle(void);
 s64 gfdNewsPaperReset(void);
 s32 gfdNewsPaperPoll(bool *a0, gfdEPLPolygonRender *a1);

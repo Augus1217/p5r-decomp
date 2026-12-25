@@ -218,15 +218,15 @@ OFFSET_ASSERT(evtCAberrationCornerOffset, bottomRightY, 28);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 evtCAberrationUpdate(gfdTask *a1, long double a2);
-s64 evtCAberrationDestroy(gfdTask *a0);
+s64 evtCAberrationUpdate(gfdTask *a1, long double a2) HIDDEN;
+s64 evtCAberrationDestroy(gfdTask *a0) HIDDEN;
 void evtCAberrationRequestEnd(void);
 gfdTask *fldCaFilterTaskRequestUpdate(void);
 gfdTask *fldCaFilterTaskSetStrength(f32 a0);
 gfdTask *fldCaFilterTaskSetEnable(u64 a0);
 gfdTask *evtFileAbberrationTaskEnable(void);
 gfdTask *evtFileAbberrationTaskDisable(void);
-void evtCAberrationApplyColorCorrect(s64 a1, s64 a2);
+void evtCAberrationApplyColorCorrect(s64 a1, s64 a2) HIDDEN;
 void evtCAberrationCalcMeshRgb(s32 a0, void *a1, f32 a2, f32 a3, f32 a4);
 void evtCAberrationCalcMeshAlpha(s32 a0, u8 a1, u8 a2, u32 a3, void *a4, f32 a5, f32 a6, f32 a7);
 void evtCAberrationSetQuadGridRgb(s32 a0, s64 a1);

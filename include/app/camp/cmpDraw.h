@@ -335,7 +335,7 @@ void itmItemPanelDrawEx(s64 a0, itemDrawParam *a1, long double a2, f32 a3, long 
 s64 itmItemDrawIconEx(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
 s64 shdFontIconDraw(s64 a1, s64 a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 s64 shdItemDrawRegist(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
-void shdItemDrawCallback(s64 a0, shdItemDrawParam *a1, s64 a2, s64 a3);
+void shdItemDrawCallback(s64 a0, shdItemDrawParam *a1, s64 a2, s64 a3) HIDDEN;
 void shdSpriteRotateCalc(s64 a0, u32 a1, u32 a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void shdSpriteBlendDraw(u16 a1, u16 a2, s32 a3, s64 a4, sprWork_s *a5, __n128 result, f32 a7, f32 a8, long double a9, long double a10, long double a11);
 s64 shdScreenScaleModeSet(s64 a1);
@@ -401,7 +401,7 @@ f32 cmpDrawCalcBlend(f32 st, f32 ed, f32 rate);
 void cmpDrawPlgPrimitive(s64 a1, u32 a2, u32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 s64 cmpDrawPlgRenderEx(plgPrim_t *a0, u32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void cmpDrawTextureDestroy(gfdTexture *pTexture);
-s64 cmpDrawTextureDestroyTask(gfdTask *a1);
+s64 cmpDrawTextureDestroyTask(gfdTask *a1) HIDDEN;
 f32 cmpDrawTextureGetWidth(cmpDrawTexture *a0);
 f32 cmpDrawTextureGetHeight(cmpDrawTexture *a0);
 void cmpDrawTextureRotated(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);

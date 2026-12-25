@@ -402,8 +402,8 @@ s64 resrcSoundBgEnvPlayUpdatePlayerHit(resrcSoundBgEnvPlayer *a0, resrcSoundBgEn
 s64 resrcSoundSeStopById(resrcSoundHoldStop *a0, s32 a1, s32 a2, char *a3, char *a4);
 s32 resrcSoundSePlayById(resrcSoundHoldPlay *a0, s32 a1, s32 a2, char *a3, char *a4);
 s64 resrcSndBgenvTaskCreate(gfdTask *a0, resrcSoundPlayerRef *a1);
-s64 bgenvUpdate(gfdTask *a0, f32 a1);
-void bgenvShutdown(gfdTask *id);
+s64 bgenvUpdate(gfdTask *a0, f32 a1) HIDDEN;
+void bgenvShutdown(gfdTask *id) HIDDEN;
 extern bank_t partyBankID[10] HIDDEN;
 extern s32 resrcSoundMotionSeBankTable[0] HIDDEN;
 extern s32 resrcSoundSlot0Count HIDDEN;

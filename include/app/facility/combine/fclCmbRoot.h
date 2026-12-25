@@ -717,7 +717,7 @@ utlListNodeWork_s *fclCmbRootDrawBlendQuad(void *a0, u32 a1, s32 a2, s32 a3, s32
 s64 fclCmbRootDrawLevelNumber(u32 a1, s32 a2, char a3, char a4, sprWork_s *a5, u32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, f32 a15);
 s64 fclCmbRootNumberDraw(s64 a0, char a1, s32 a2, s32 a3, sprWork_s *a4, sprWork_s *a5, u32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14);
 void fclCmbRootDrawPersonaEntry(u32 a0, u32 a1, u32 a2, char a3, s32 a4, fclCmbRootPersonaDrawInfo *a5, sprWork_s *a6, u32 a7, long double a8, long double a9, long double a10, f32 a11, long double a12, long double a13, f32 a14);
-void fclCmbRootDrawEquipMarkPacket(s64 a0, fclCmbRootSlotDrawParam *a1);
+void fclCmbRootDrawEquipMarkPacket(s64 a0, fclCmbRootSlotDrawParam *a1) HIDDEN;
 void fclCmbRootDrawItemInfo(u32 a0, u32 a1, f32 a2, f32 a3, long double a4, f32 a5, f64 a6, f64 a7, f32 a8, s64 a9, char a10, s64 a11, fclCmbRootItemLabel *a12, sprWork_s *a13, u32 a14);
 void fclCmbRootDrawItemIcon(s32 a0, char a1, u32 a2, u32 a3, u32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
 s64 fclCmbRootDrawNumber(u32 a0, u32 a1, s32 a2, s32 a3, sprWork_s *a4, u32 a5, f32 a6, f32 a7, f64 a8, f64 a9, f32 a10, f32 a11, f32 a12, f32 a13);

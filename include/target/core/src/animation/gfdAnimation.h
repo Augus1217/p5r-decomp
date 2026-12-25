@@ -291,7 +291,7 @@ extern "C" {
 void gfdAnimationReleaseDelayed(s64 a1);
 void gfdAnimationRelease(gfdAnimation *pAnimation);
 s64 gfdAnimationReleaseDelayedAsync(gfdMesh *a0);
-void gfdAnimationDestroy(gfdAnimation *pAnimation);
+void gfdAnimationDestroy(gfdAnimation *pAnimation) HIDDEN;
 void gfdAnimationDeleteJoint(gfdAnimation *pAnimation, s32 index);
 gfdAnimationJoint *gfdAnimationGetJoint(gfdAnimation *pAnimation, s32 index);
 s64 gfdAnimationStreamRead(gfdStream *a0, u64 a1);

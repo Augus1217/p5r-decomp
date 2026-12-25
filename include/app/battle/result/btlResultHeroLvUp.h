@@ -63,8 +63,8 @@ OFFSET_ASSERT(btlResultHeroLvUpInit, unk2b5, 693);
 extern "C" {
 #endif
 gfdTask *btlResultHeroLvUpWorkInit(gfdTask *pParent);
-s64 btlResultHeroLvUpProc(gfdTask *id, f32 deltaTime);
-void btlResultHeroLvUpShutdown(gfdTask *id);
+s64 btlResultHeroLvUpProc(gfdTask *id, f32 deltaTime) HIDDEN;
+void btlResultHeroLvUpShutdown(gfdTask *id) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -121,7 +121,7 @@ extern "C" {
 #endif
 s64 appResrcOutlineInit(appResrcUnit *a0);
 s64 resrcMeshCmdSubmit(resrcMeshHold *a0);
-void gfdFadeApply(s64 camera, gfdFadeTargets *targets);
+void gfdFadeApply(s64 camera, gfdFadeTargets *targets) HIDDEN;
 void appResrcSetArg(appResrcUnit *a0, appResrcSetArgSrc *a1);
 void resrcCircleRender(f32 *a0, f32 *a1, resrcCircleParam *a2);
 #ifdef __cplusplus

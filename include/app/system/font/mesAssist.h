@@ -191,7 +191,7 @@ OFFSET_ASSERT(mesAssist_F11130_ret_t, flags, 0);
 extern "C" {
 #endif
 void mesAssistProcessStart(void);
-void *mesAssistMessageCalc(gfdTask *id, f32 deltaTime);
+void *mesAssistMessageCalc(gfdTask *id, f32 deltaTime) HIDDEN;
 void *mesAssistGetSpriteWork(s32 slotId);
 mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *a0, s32 a1);
 iitem_s *mesAssistGetSpriteFirst(s32 a1);

@@ -349,13 +349,13 @@ OFFSET_ASSERT(fldTaskPhase, phase, 196);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldSoundPoll(fldSoundHolder *a0);
-void fldSoundHolderFree(fldSoundHolderOwner *a0);
-void fldDrawScreenRect(s64 a0, fldFadeScreen *a1);
+s64 fldSoundPoll(fldSoundHolder *a0) HIDDEN;
+void fldSoundHolderFree(fldSoundHolderOwner *a0) HIDDEN;
+void fldDrawScreenRect(s64 a0, fldFadeScreen *a1) HIDDEN;
 s64 fldGetTaskSize(void);
 void fldCaptureScreenTexture(fldScreenCapture *a0, long double a1);
 u64 *fldAddDrawPacket(fldDrawPacketTask *a0, f32 a1, u32 a2, char *a3, u32 a4);
-s64 fldDrawCapturedScreen(s64 a0, fldDrawCapturedPacket *a1);
+s64 fldDrawCapturedScreen(s64 a0, fldDrawCapturedPacket *a1) HIDDEN;
 u32 *fldMarukiWipeLoad(fldMarukiWipe *a0, long double a1);
 s64 fldMarukiWipeUpdate(fldMarukiWipeRun *a0);
 void fldNoop_3(void);
@@ -364,8 +364,8 @@ void fldMarukiWipeFree(fldMarukiWipeRes *a0);
 bool fldIsPhaseAdvanced(fldTaskPhase *a0);
 void fldPanelTwinSceneInit(fldPanelTwinSceneWork *a0);
 utlListNodeWork_s *fldIntroUiInit(fldIntroUiState *a0);
-s64 fldSoundPlayerUpdate(gfdTask *a1);
-s64 fldSoundPlayerDestroy(gfdTask *a0);
+s64 fldSoundPlayerUpdate(gfdTask *a1) HIDDEN;
+s64 fldSoundPlayerDestroy(gfdTask *a0) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -6,13 +6,13 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlEffectTableDestroyA(void);
-s64 btlEffectTableDestroyB(void);
-s64 btlEffectTableDestroyC(void);
-s64 btlEffectTableDestroyD(void);
-s64 btlEffectTableDestroyE(void);
-s64 btlEffectTableDestroyF(void);
-s64 btlEffectTableDestroyG(void);
+s64 btlEffectTableDestroyA(void) HIDDEN;
+s64 btlEffectTableDestroyB(void) HIDDEN;
+s64 btlEffectTableDestroyC(void) HIDDEN;
+s64 btlEffectTableDestroyD(void) HIDDEN;
+s64 btlEffectTableDestroyE(void) HIDDEN;
+s64 btlEffectTableDestroyF(void) HIDDEN;
+s64 btlEffectTableDestroyG(void) HIDDEN;
 s64 btlEffectTableInit(void);
 #ifdef __cplusplus
 extern void(*btlEffectHandleDestroyFunc)(gfw::SmartPointer<> *) HIDDEN;

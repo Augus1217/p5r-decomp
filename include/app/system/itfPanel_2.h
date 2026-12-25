@@ -82,11 +82,11 @@ OFFSET_ASSERT(itfSelectTimeBar, barRatio, 236);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void drawMsgWindowCallback_SIMPLE_SELECT_WARNING(void *pData, itfMsgWarningWork *a1);
-void itfMsgWindowSimpleDraw(s64 a0, itfMsgWindowList_t *a1);
-void itfMsgSelectTimeBarDraw(s64 a0, itfSelectTimeBar *a1);
+void drawMsgWindowCallback_SIMPLE_SELECT_WARNING(void *pData, itfMsgWarningWork *a1) HIDDEN;
+void itfMsgWindowSimpleDraw(s64 a0, itfMsgWindowList_t *a1) HIDDEN;
+void itfMsgSelectTimeBarDraw(s64 a0, itfSelectTimeBar *a1) HIDDEN;
 s32 itfSelectPieceListUpdate(itfSelectPieceList *a0, s32 a1);
-void itfPanelMapUpdate(s64 a0, itfPanelMapWork *a1);
+void itfPanelMapUpdate(s64 a0, itfPanelMapWork *a1) HIDDEN;
 void itfPanelMapBoxDraw(s64 result, s32 a1, u32 a3, u8 a4, u8 a5, char a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void itfPanelMapItemText(itfPanelMapItems *a0, s32 a1, s32 a2, f32 a3, f32 a4);
 void itfPanelMapItemDraw(itfPanelMapWork *a0, s32 a1, u32 a2, f32 a3, f32 a4);

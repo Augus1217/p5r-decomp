@@ -24,8 +24,8 @@ OFFSET_ASSERT(fldSkyGrid, alpha, 36);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldSkyUpdate(gfdTask *id, f32 deltaTime);
-s64 fldSkyShutdown(gfdTask *a0);
+s64 fldSkyUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+s64 fldSkyShutdown(gfdTask *a0) HIDDEN;
 s32 fldSkyGetVisible(void);
 void fldSkySetVisible(s32 visible);
 u32 fldSkyGetIndex(void);
@@ -35,8 +35,8 @@ void fldSkySetAlpha(f32 alpha);
 u32 fldSkyGetBlendType(void);
 void fldSkySetBlendType(s32 type);
 gfdTask *fldSkyFilterInitRead(gfdTask *parent);
-s64 fldSkyCheckReady(void);
-void filterDrawOT_callback(void *data, fldSkyGrid *a1);
+s64 fldSkyCheckReady(void) HIDDEN;
+void filterDrawOT_callback(void *data, fldSkyGrid *a1) HIDDEN;
 extern gfdTask *fldSkyData HIDDEN;
 #ifdef __cplusplus
 }

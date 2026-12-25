@@ -531,6 +531,7 @@ OFFSET_ASSERT(gfdDeviceRenderStateBlend, unk2f, 47);
 OFFSET_ASSERT(gfdDeviceRenderStateBlend, flags, 52);
 OFFSET_ASSERT(gfdDeviceRenderStateBlend, unk35, 53);
 
+#ifdef __cplusplus
 /// Size 0x8.
 class gfdDeviceRenderStateObject_tag
 {
@@ -538,6 +539,7 @@ public:
     virtual ~gfdDeviceRenderStateObject_tag();
 };
 SIZE_ASSERT(gfdDeviceRenderStateObject, 8);
+#endif
 
 /// Size 0x24.
 typedef struct gfdDeviceRenderStateParams_tag
@@ -579,6 +581,7 @@ OFFSET_ASSERT(gfdDeviceRenderStateSet, lodBias, 716);
 OFFSET_ASSERT(gfdDeviceRenderStateSet, mode, 720);
 OFFSET_ASSERT(gfdDeviceRenderStateSet, unk2d4, 724);
 
+#ifdef __cplusplus
 /// Size 0x8.
 class gfdDeviceRenderTargetObject_tag
 {
@@ -586,6 +589,7 @@ public:
     virtual ~gfdDeviceRenderTargetObject_tag();
 };
 SIZE_ASSERT(gfdDeviceRenderTargetObject, 8);
+#endif
 
 /// Size 0x28.
 typedef struct gfdDeviceSamplerDesc_tag
@@ -610,6 +614,7 @@ OFFSET_ASSERT(gfdDeviceSamplerDesc, addressMode, 20);
 OFFSET_ASSERT(gfdDeviceSamplerDesc, unk18, 24);
 OFFSET_ASSERT(gfdDeviceSamplerDesc, unk1c, 32);
 
+#ifdef __cplusplus
 /// Size 0xA0.
 class gfdDeviceTexture
 {
@@ -621,6 +626,7 @@ public:
 };
 SIZE_ASSERT(gfdDeviceTexture, 160);
 OFFSET_ASSERT(gfdDeviceTexture, m_unk8, 8);
+#endif
 
 /// Size 0xC0.
 typedef struct gfdDeviceTextureBody_tag
@@ -794,7 +800,9 @@ SIZE_ASSERT(gfdTextureSamplerDesc, 16);
 OFFSET_ASSERT(gfdTextureSamplerDesc, unk0, 0);
 OFFSET_ASSERT(gfdTextureSamplerDesc, pSource, 8);
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 f32 gfdDevCmdCalcMorphGeometry(f32 *a0, u32 a1, gfdStridedArray *a2, gfdMorphGeometry *a3, f32 *a4, u32 a5, f32 a6);
 s64 gfdDevRenderStateCreate(void);
 void gfdDevRenderStateReset(void *a0);
@@ -802,7 +810,11 @@ s64 j_gfdMemFree_24(s64 a1);
 void gfdDevRenderStateResetAlphaStencil(gfdDeviceRenderStateAlphaStencil *a0);
 void gfdDevRenderStateSetColorMaskAll(gfdRenderPassState *a0);
 void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *a0);
+#ifdef __cplusplus
 void gfdDevRenderStateApply(u32 *a0, gfdDeviceRenderStateObject *a1);
+#else
+void gfdDevRenderStateApply(u32 *a0, void *a1);
+#endif
 void gfdDevRenderStateSetAlphaTest(gfdDeviceRenderStateAlphaTest *a0, char a1, u16 a2, char a3);
 void gfdDevRenderStateSetStencilTestEnable(gfdDevStencilTestState *a0, char a1);
 void gfdDevRenderStateSetStencilFunc(gfdDevStencilFuncState *a0, s32 a1, s32 a2);
@@ -831,7 +843,11 @@ s32 gfdDeviceRenderLookupFormatByte(s64 a1);
 s64 gfdDevTextureStateCreate(void);
 void gfdDevStateBlockClear(gfdDeviceRenderContext *a0);
 s64 j_gfdMemFree_26(s64 a1);
+#ifdef __cplusplus
 void gfdDevTextureStateApply(gfdDeviceRenderContext *a0, gfdDeviceRenderTargetObject *a1);
+#else
+void gfdDevTextureStateApply(gfdDeviceRenderContext *a0, void *a1);
+#endif
 void gfdDevTextureStateSetTexture(gfdDeviceRenderContext *a0, u32 a1, s64 *a2);
 void gfdDevTextureStateSetSampler(gfdDeviceRenderStateSet *a0, u32 a1, gfdDeviceRenderStateParams *a2);
 s64 gfdDevBindShaderConstants(gfdDevShaderConstants *a0);
@@ -852,4 +868,6 @@ void gfdDevVertexFormatSetSemantic(gfdDeviceTextureHeader *a0, char a1, char a2,
 s64 gfdDevVertexFormatAddElement(gfdDeviceTextureHeaderEx *a0, s64 a1, u8 a2, u32 a3);
 void gfdDevVertexFormatApply(gfdDeviceTextureBody *a0);
 extern u64 GFD_VERTEX_ELEMENT_SIZE_TABLE[27] HIDDEN;
+#ifdef __cplusplus
 }
+#endif

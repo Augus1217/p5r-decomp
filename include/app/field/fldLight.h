@@ -306,7 +306,7 @@ void fldLightCtrlSetEnable(u32 *a0, bool a1);
 void fldLightInputsSetEnable(fldMenuInputSet *a0, char a1);
 gfdTask *fldLightCtrlSetInputs(fldLightInputMask *a0);
 gfdTask *fldLightCtrlStart(u8 a0, u8 a1, s32 a2);
-s64 fldMenuTaskMain(gfdTask *a1);
+s64 fldMenuTaskMain(gfdTask *a1) HIDDEN;
 bool fldScrLightCtrlIsOver(gfdTask *a1);
 s64 fldScrLightCtrlGetValue(gfdTask *a1);
 void fldLightCtrlSetReady(fldLightCtrlHandle *a0);

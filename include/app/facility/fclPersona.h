@@ -106,8 +106,8 @@ s64 fclPersonaWorkSortCompare(datPersonaWork *a0, u64 a1, u64 a2, u64 a3, u64 a4
 s32 fclPersonaWorkSortLess(datPersonaWork *a1, datPersonaWork *a2);
 s64 fclPersonaWorkSortMergeSort(datPersonaWork *result, datPersonaWork *a1, s64 a3, u64 a4, s64 *a5);
 s64 fclPersonaWorkSortMergeInPlace(u64 a0, datPersonaWork *a1, datPersonaWork *a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
-s64 fclCmbCpdBuyPersonaCheck(fclCmbCpdBuyMenu *a0);
-s64 fclCmbMiscCheckFormat(fclCmbMiscPersonaList *a0);
+s64 fclCmbCpdBuyPersonaCheck(fclCmbCpdBuyMenu *a0) HIDDEN;
+s64 fclCmbMiscCheckFormat(fclCmbMiscPersonaList *a0) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

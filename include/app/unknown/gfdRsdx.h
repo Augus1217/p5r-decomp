@@ -16,8 +16,8 @@ void appDeviceSaveSlotName(s32 slot, u8 *name, s64 size);
 sub_FB7DE0_ret_t *appAllocAlignedSwapped(s64 a1, s64 a2);
 void appFreeIfSet2(void *a1);
 s64 movieInitialize(void);
-gfdMemAllocCore_ret_t *movieAllocCallback(s64 a1, u32 a2);
-void movieFreeCallback(s64 a1, void *a2);
+gfdMemAllocCore_ret_t *movieAllocCallback(s64 a1, u32 a2) HIDDEN;
+void movieFreeCallback(s64 a1, void *a2) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

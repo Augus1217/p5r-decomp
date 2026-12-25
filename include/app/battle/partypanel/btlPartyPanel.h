@@ -266,9 +266,9 @@ extern "C" {
 #endif
 gfdTask *btlPartyPanelCreate(void);
 void btlPartyPanelInitJitter(btlPartyPanelWork *a0);
-s64 UpdateTask(gfdTask *id, f32 deltaTime);
-s64 btlPartyPanelDraw(fldCrossFadeTask *a0, u32 a1, char *a2, u32 a3);
-s64 btlPartyPanelDestroyTask(gfdTask *a0);
+s64 UpdateTask(gfdTask *id, f32 deltaTime) HIDDEN;
+s64 btlPartyPanelDraw(fldCrossFadeTask *a0, u32 a1, char *a2, u32 a3) HIDDEN;
+s64 btlPartyPanelDestroyTask(gfdTask *a0) HIDDEN;
 s64 btlPartyPanelCreateTask(void);
 void btlPartyPanelRelease(gfdTask *task);
 void btlCharaGaugeAdd(void);

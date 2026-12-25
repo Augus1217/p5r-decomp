@@ -473,27 +473,27 @@ extern "C" {
 s64 gfdDevCmdAllocCrowdRes(void);
 void gfdDevCmdUpdateCrowdRes(s64 *a0, gfdThJobListEntry *a1, u64 a2, u32 a3);
 s64(*(*gfdDevCmdExecute(s64(*(*result))(u64))))(u64);
-s64 gfdDevCmdExecSetMorphGeometry(gfdDevCmdMorphArgs *a0, long double a1);
-s64 gfdDevCmdExecSetSkinnedGeometry(gfdDevCmdSkinnedArgs *a0);
-s64 gfdDevCmdExecSetWorldMatrix(gfdDevCmdWorldArgs *a0);
-s64 gfdDevCmdExecSetGeometryVertexBuffers(gfdDevCmdVertexBufferArgs *a0);
-s64 gfdDevCmdExecSetMaterial(gfdDevCmdMaterialArgs *a0);
-s64 gfdDevCmdExecResetMaterial(gfdDevCmdResetMaterialArgs *a0);
-s64 gfdDevCmdExecSetImmediateVertexFormat(gfdVertexFormatCmd *a0);
-s64 gfdDevCmdExecDraw(gfdDrawCmd *a0);
-s64 gfdDevCmdExecSetTextureSampler(gfdSamplerCmd *a0);
-s64 gfdDevCmdExecSetTexture(gfdTextureCmd *a0);
-u8 *gfdDevCmdExecSetBlendFunc(gfdBlendFuncCmd *a0);
-u8 *gfdDevCmdExecSetBlendOp(gfdBlendOpCmd *a0);
-u8 *gfdDevCmdExecSetBlendMode(gfdBlendModeCmd *a0);
-s64 gfdDevCmdExecSetAlphaTest(gfdAlphaTestCmd *a0, f32 a1);
-s64 gfdDevCmdExecSetColorMask(gfdColorMaskCmd *a0);
-s64 gfdDevCmdExecSetStencilTestEnable(gfdStencilTestCmd *a0);
-s64 gfdDevCmdExecSetStencilOp(gfdStencilOpCmd *a0);
-u8 *gfdDevCmdExecSetStencilFunc(gfdStencilFuncCmd *a0);
-s64 gfdDevCmdExecSetCullMode(gfdDevCmdCullStream *a0);
-s64 gfdDevCmdExecSetVertexBuffers(gfdDevCmdVertexBufferList *a0);
-s64 gfdDevCmdExecResetCullMode(gfdDevCmdResetStream *a0);
+s64 gfdDevCmdExecSetMorphGeometry(gfdDevCmdMorphArgs *a0, long double a1) HIDDEN;
+s64 gfdDevCmdExecSetSkinnedGeometry(gfdDevCmdSkinnedArgs *a0) HIDDEN;
+s64 gfdDevCmdExecSetWorldMatrix(gfdDevCmdWorldArgs *a0) HIDDEN;
+s64 gfdDevCmdExecSetGeometryVertexBuffers(gfdDevCmdVertexBufferArgs *a0) HIDDEN;
+s64 gfdDevCmdExecSetMaterial(gfdDevCmdMaterialArgs *a0) HIDDEN;
+s64 gfdDevCmdExecResetMaterial(gfdDevCmdResetMaterialArgs *a0) HIDDEN;
+s64 gfdDevCmdExecSetImmediateVertexFormat(gfdVertexFormatCmd *a0) HIDDEN;
+s64 gfdDevCmdExecDraw(gfdDrawCmd *a0) HIDDEN;
+s64 gfdDevCmdExecSetTextureSampler(gfdSamplerCmd *a0) HIDDEN;
+s64 gfdDevCmdExecSetTexture(gfdTextureCmd *a0) HIDDEN;
+u8 *gfdDevCmdExecSetBlendFunc(gfdBlendFuncCmd *a0) HIDDEN;
+u8 *gfdDevCmdExecSetBlendOp(gfdBlendOpCmd *a0) HIDDEN;
+u8 *gfdDevCmdExecSetBlendMode(gfdBlendModeCmd *a0) HIDDEN;
+s64 gfdDevCmdExecSetAlphaTest(gfdAlphaTestCmd *a0, f32 a1) HIDDEN;
+s64 gfdDevCmdExecSetColorMask(gfdColorMaskCmd *a0) HIDDEN;
+s64 gfdDevCmdExecSetStencilTestEnable(gfdStencilTestCmd *a0) HIDDEN;
+s64 gfdDevCmdExecSetStencilOp(gfdStencilOpCmd *a0) HIDDEN;
+u8 *gfdDevCmdExecSetStencilFunc(gfdStencilFuncCmd *a0) HIDDEN;
+s64 gfdDevCmdExecSetCullMode(gfdDevCmdCullStream *a0) HIDDEN;
+s64 gfdDevCmdExecSetVertexBuffers(gfdDevCmdVertexBufferList *a0) HIDDEN;
+s64 gfdDevCmdExecResetCullMode(gfdDevCmdResetStream *a0) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

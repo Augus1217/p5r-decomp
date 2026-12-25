@@ -872,8 +872,8 @@ OFFSET_ASSERT(shdPersonaStockAddArg, addLuck, 136);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 shdPersonaPanelDraw(s64 a1, shdPersonaPanelDrawParam1 *a2);
-s64 shdScreenScaleModeRestore(void);
+s64 shdPersonaPanelDraw(s64 a1, shdPersonaPanelDrawParam1 *a2) HIDDEN;
+s64 shdScreenScaleModeRestore(void) HIDDEN;
 void shdCameraStateSet(shdCameraState *a0, u8 a1);
 void shdCameraMoveUpdate(shdCameraMove *a0, f32 a1);
 s64 shdRenderStateReset(void);
@@ -881,10 +881,10 @@ void shdMaskRectDraw(shdMaskRectDrawParam0 *a0, shdMaskRectDrawParam1 *a1, s64 a
 void shdRotatedRectVertexSet(s64 a1, s64 a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 long double shdMeshCloneSetup(shdMeshSetup *a0, u16 a1, s64 a2, gfdMesh *a3);
 s64 shdPersonaWorkApplyStockArg(datPersonaWork *a0, shdPersonaStockAddArg *a1);
-s64 shdPersonaStockListUpdate(gfdTask *a1);
-s64 shdTaskFreeWork(gfdTask *a0);
-s64 shdPersonaHpSpRecoverUpdate(gfdTask *a1);
-s64 fldPanelInstKillFreeWorkData(gfdTask *a0);
+s64 shdPersonaStockListUpdate(gfdTask *a1) HIDDEN;
+s64 shdTaskFreeWork(gfdTask *a0) HIDDEN;
+s64 shdPersonaHpSpRecoverUpdate(gfdTask *a1) HIDDEN;
+s64 fldPanelInstKillFreeWorkData(gfdTask *a0) HIDDEN;
 extern u16 shdMeshTable15D13E0[2] HIDDEN;
 extern s32 shdPanelLayoutX[0] HIDDEN;
 extern u32 shdMeshParamTable[11] HIDDEN;

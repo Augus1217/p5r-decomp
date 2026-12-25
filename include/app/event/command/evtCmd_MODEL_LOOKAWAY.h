@@ -168,7 +168,7 @@ void evtFileParamOutput_MODEL_LOOKAWAY(void *a_pBuffer, evtFileCommandData_s *a_
 char evtCommandRequest_MODEL_LOOKAWAY(evtCommandWork_s *work);
 u32 evtCommandUpdate_MODEL_LOOKAWAY(evtCommandWork_s *work);
 void evtNoop(s64 a0);
-f32 evtNodeGetMatrix(s64 a0, evtNodeMatrix *a1);
+f32 evtNodeGetMatrix(s64 a0, evtNodeMatrix *a1) HIDDEN;
 void evtMatrixMultiply(evtMatrix *a0, evtMatrix *a1, evtMatrixOperand *a2);
 s64 evtAttachInit(s64 a0, evtAttachInitCommand *a1);
 #ifdef __cplusplus

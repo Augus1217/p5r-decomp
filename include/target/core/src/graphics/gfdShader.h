@@ -283,8 +283,8 @@ extern "C" {
 void gfdShaderInitialize(void);
 s64 *gfdShaderVertexCreateFromID(gfdShaderID *a1);
 s64 *gfdShaderFragmentCreateFromID(gfdShaderID *a1);
-s64 gfdShaderAllocCallback(s64 a1, s64 a2);
-s64 gfdShaderFreeCallback(s64 a1, s64 a2);
+s64 gfdShaderAllocCallback(s64 a1, s64 a2) HIDDEN;
+s64 gfdShaderFreeCallback(s64 a1, s64 a2) HIDDEN;
 void gfdShaderVertexRelease(gfdShaderVertexEntry *entry);
 void gfdShaderInstanceRelease(gfdShaderInstance *a0);
 void gfdShaderClear(void);
@@ -294,7 +294,7 @@ gfdShaderVertexObject *gfdShaderVertexCreate(gfdShaderID *id, s64 source, s32 fl
 void gfdShaderVertexReleaseDelayed(gfdShaderVertex *pShaderVp);
 void gfdShaderVertexReleaseInside(gfdShaderVertexEntry *a0, s32 a1);
 void gfdShaderSetProgram(u32 prio, gfdShaderVertexRef *pShader);
-void gfdShaderSetVertex(void *pUnused, gfdShaderVertexRef *pRef);
+void gfdShaderSetVertex(void *pUnused, gfdShaderVertexRef *pRef) HIDDEN;
 gfdShader_FB3180_ret_t *gfdShaderFragmentFind(gfdShaderID *a0);
 gfdShaderEntry *gfdShaderEntryCreate(gfdShaderRequest *request);
 gfdShaderFragment *gfdShaderFragmentRegist(gfdShaderID *pID, void *pCode, s32 size, u16 flags);
@@ -302,7 +302,7 @@ gfdShaderFragmentEntry *gfdShaderFragmentCreate(gfdShaderID *id, s64 source, s32
 void gfdShaderObjectFree(gfdShaderObjectBlock *a0);
 void gfdMaterialShaderRelease(gfdMaterialShaderHash *a0);
 void gfdShaderSetVariant(u32 prio, gfdShaderFragmentRef *pShader);
-void gfdShaderSetFragment(s64 a0, gfdShaderFragmentRef *a1);
+void gfdShaderSetFragment(s64 a0, gfdShaderFragmentRef *a1) HIDDEN;
 extern u8 outline_dds_data[1101] HIDDEN;
 extern u8 noise_dds_data[9244] HIDDEN;
 extern void(*gfdShaderReleaseCallback)(u64 *) HIDDEN;

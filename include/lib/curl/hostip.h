@@ -15,7 +15,7 @@ OFFSET_ASSERT(Curl_dns_entry, addr, 0);
 extern "C" {
 #endif
 curl_hash *Curl_global_host_cache_init(void);
-void freednsentry(void *a0);
+void freednsentry(void *a0) HIDDEN;
 void Curl_global_host_cache_dtor(void);
 s32 Curl_num_addresses(const Curl_addrinfo *a0);
 const char *Curl_printable_address(const Curl_addrinfo *a0, char *a1, u64 a2);
@@ -32,7 +32,7 @@ s32 Curl_mk_dnscache(curl_hash *a0);
 void Curl_hostcache_clean(Curl_easy *a0, curl_hash *a1);
 s32 Curl_loadhostpairs(Curl_easy *a0);
 s32 Curl_once_resolved(connectdata *a0, bool *a1);
-s64 Curl_always_true(void);
+s64 Curl_always_true(void) HIDDEN;
 extern curl_hash hostname_cache HIDDEN;
 #ifdef __cplusplus
 }

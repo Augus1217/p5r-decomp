@@ -81,7 +81,7 @@ void cmpDrawBlendedSprite(sprWork_s *a1, s32 a2, s32 a3, char a4, char a5, u8 a6
 void fclDrawSprRenderColored(s64 a0, s32 a1, fclDrawSprColor *a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void fclDrawSprRenderColoredFlip(s64 a0, s32 a1, fclDrawSprColor *a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void fclDrawFileDelete(void *pFile);
-s64 fclDrawFileDeleteTask(gfdTask *pTask);
+s64 fclDrawFileDeleteTask(gfdTask *pTask) HIDDEN;
 void itfMsgFontSetPos(f32 x, f32 y, frFont *pFont);
 s64 itfMsgFontSetPosCenter(_FRQ *a0, f32 a1, f32 a2);
 s64 itfMessageGetBacklogCount(itfMesRect *a0, void *a1);

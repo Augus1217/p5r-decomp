@@ -551,8 +551,8 @@ void gfdGeometryCreateCommandBuffer(gfdGeometry *pGeometry);
 void gfdGeometryPrepare(gfdGeometry *pGeometry);
 void gfdGeometrySetup(gfdGeometry *pGeometry);
 void gfdGeometryRender(u32 prioGrp, gfdGeometry *pGeometry);
-s64 gfdGeometryRenderStateSimple(s64 a1, u8 *a2);
-s64 gfdGeometryRenderStateSet(s64 a0, gfdGeometryRenderStateKey *a1);
+s64 gfdGeometryRenderStateSimple(s64 a1, u8 *a2) HIDDEN;
+s64 gfdGeometryRenderStateSet(s64 a0, gfdGeometryRenderStateKey *a1) HIDDEN;
 void gfdGeometrySetVisible(gfdGeometry *pGeometry, char visible);
 bool gfdGeometryIsVisible(appResrcGeometry *a0);
 void gfdGeometrySetCulled(gfdGeometry *pGeometry, char cull);
@@ -564,7 +564,7 @@ void gfdGeometrySetLightContainer(gfdGeometry *pGeometry, gfdMeshLightContainer_
 gfdGeometry *gfdGeometryStreamRead(gfdStream *a0);
 s32 gfdGeometryStreamWrite(gfdStream *pStream, gfdGeometry *pGeometry);
 u32 gfdGeometryAddRef(gfdGeometry *pGeometry);
-void gfdGeometryDestroy(gfdGeometry *pGeometry);
+void gfdGeometryDestroy(gfdGeometry *pGeometry) HIDDEN;
 extern f32 *gfdGeometryDistanceLimit HIDDEN;
 #ifdef __cplusplus
 }

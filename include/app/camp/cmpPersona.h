@@ -782,7 +782,7 @@ bool cmpPersonaPanelPoll(cmpPersonaPanelState *a0);
 s64 cmpPersonaPanelGetState(cmpPersonaPanelRef *a0);
 s64 cmpPersonaDrawVelvetBg(s64 stockType, s64 index);
 void cmpPersonaDrawFrame(cmpPersonaDraw *a0);
-void cmpPartyDraw(cmpPartyWork *a0, u32 a1, u8 a2, long double a3);
+void cmpPartyDraw(cmpPartyWork *a0, u32 a1, u8 a2, long double a3) HIDDEN;
 s64 cmpPersonaSequence(s32 *a0, u8 *a1, cmpPersonaSeqState *a2, cmpPersonaSeqPanelRef *a3);
 s32 cmpPersonaRefresh(cmpPersonaCursorState *a0);
 extern f32 cmpPersonaLayoutOffsets[8] HIDDEN;

@@ -163,14 +163,14 @@ SIZE_ASSERT(sub_86B330_ret_t, 4);
 OFFSET_ASSERT(sub_86B330_ret_t, entryId, 0);
 
 extern "C" {
-void cmmMiscDrawEffectSprites(s64 a0, cmmMiscEffectSprite *a1);
+void cmmMiscDrawEffectSprites(s64 a0, cmmMiscEffectSprite *a1) HIDDEN;
 void cmmMiscDrawEffectSprite(cmmMiscEffectSprite *a0, u32 a1, s32 a2, u8 a3, f32 a4, f32 a5);
-void cmmMiscSetCamera(cmmMiscCameraSetArg *a0);
-void cmmMiscSetCameraCopy(cmmMiscCameraCopyParam *a0);
+void cmmMiscSetCamera(cmmMiscCameraSetArg *a0) HIDDEN;
+void cmmMiscSetCameraCopy(cmmMiscCameraCopyParam *a0) HIDDEN;
 s64 cmmMiscLoadCommonData(void);
 gfdTask *cmmLoadCommonDataStart(gfdTask *id);
-s64 cmmLoadCommonDataProc(gfdTask *id, f32 deltaTime);
-s64 cmmMiscFreeWorkData(gfdTask *a0);
+s64 cmmLoadCommonDataProc(gfdTask *id, f32 deltaTime) HIDDEN;
+s64 cmmMiscFreeWorkData(gfdTask *a0) HIDDEN;
 cmmFormat_s *cmmGetFormat(u16 id);
 char *cmmGetName(u16 id);
 char *cmmGetMemberName(u16 id);

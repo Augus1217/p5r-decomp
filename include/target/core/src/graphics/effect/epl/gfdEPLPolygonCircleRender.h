@@ -7,9 +7,9 @@
 extern "C" {
 #endif
 void gfdEPLPolygonCircleUpdateMotion(gfdEplMotionUpdateParam *arg);
-s64 *gfdEplPolygonBoardScaleRender(gfdEPLPolygonRender *arg);
-s64 *gfdEPLPolygonCircleRenderHalf(gfdEPLPolygonRender *arg);
-s64 *gfdEPLPolygonCircleRenderFade(gfdEPLPolygonRender *arg);
+s64 *gfdEplPolygonBoardScaleRender(gfdEPLPolygonRender *arg) HIDDEN;
+s64 *gfdEPLPolygonCircleRenderHalf(gfdEPLPolygonRender *arg) HIDDEN;
+s64 *gfdEPLPolygonCircleRenderFade(gfdEPLPolygonRender *arg) HIDDEN;
 void gfdEPLPolygonCircleBehaviorSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2);
 void gfdEPLPolygonCircleGeometrySetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1);
 s64 gfdEPLPolygonCircleAllocNull(void);

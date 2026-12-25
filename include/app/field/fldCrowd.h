@@ -600,7 +600,7 @@ extern "C" {
 #endif
 void fldCrowdObjUpdate(fldCrowdMng *a0);
 void fldModelListUpdate(fldUnitAnimalAction *a0);
-s32 fldModelCompareDepth(fldSortKey *a0, fldSortKeyRef *a1);
+s32 fldModelCompareDepth(fldSortKey *a0, fldSortKeyRef *a1) HIDDEN;
 s64 *fldModelCreate(fldModelInfo *a0, s64 a1);
 s32 fldModelSetFlag(fldUnitAnimalSlot *a0);
 s32 fldCrowdObjRequest(fldCrowdObjLoad *a0);

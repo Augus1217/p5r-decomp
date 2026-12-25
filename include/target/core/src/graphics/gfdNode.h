@@ -15,7 +15,7 @@ gfdNode *gfdNodeGetParent(gfdNode *pNode);
 s64 gfdNodeDetachChild(gfdNode *a0);
 gfdNode *gfdNodeCreate(void);
 s64 gfdNodeReleaseDelayed(gfdNode *a0);
-void gfdNodeDestroy(gfdNode *pNode);
+void gfdNodeDestroy(gfdNode *pNode) HIDDEN;
 s64 gfdNodeRelease(gfdNode *a0);
 gfdNode *gfdNodeClone(gfdNode *pSrc);
 s64 gfdNodeAttachChild(gfdNode *a0, gfdNode *a1);

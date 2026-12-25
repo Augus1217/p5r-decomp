@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 void gfdEffectInitialize(void);
-s64 gfdEffectAllocCallback(s64 a1, s64 a2);
-void gfdEffectFreeCallback(void *user, void *p);
+s64 gfdEffectAllocCallback(s64 a1, s64 a2) HIDDEN;
+void gfdEffectFreeCallback(void *user, void *p) HIDDEN;
 void gfdEffectRelease(void);
 extern u8 bes_bkst_GFS_data[9559] HIDDEN;
 extern u8 bes_en_ent01_EPT_data[8454] HIDDEN;

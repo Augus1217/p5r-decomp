@@ -816,8 +816,8 @@ f32 fldCrossWordBoardDraw(fldCrossWordState *a0, f32 a1, f32 a2);
 f32 fldCrossWordSlotUpdate(s64 a1, s64 a2);
 void fldCrossWordSlotTimerUpdate(fldCrossWordState *a0, s16 a1);
 void subCrossWordDrawButtons(fldCrossWordState *a0, s16 a1);
-s64 fldDrawEffectTaskUpdate(gfdTask *a1);
-void subArgFree(fldFreeWork *a0);
+s64 fldDrawEffectTaskUpdate(gfdTask *a1) HIDDEN;
+void subArgFree(fldFreeWork *a0) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

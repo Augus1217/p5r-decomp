@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 s64 fldMissionAcceCreate(gfdTask *a0);
-s64 fldMissionAcceUpdate(gfdTask *a0, long double a1);
-s64 fldMissionAcceTaskDestroy(gfdTask *a0);
+s64 fldMissionAcceUpdate(gfdTask *a0, long double a1) HIDDEN;
+s64 fldMissionAcceTaskDestroy(gfdTask *a0) HIDDEN;
 s32 fldMissionAcceIsRunning(void);
 s64 fldMissionAcceGetSelectId(void);
 s64 fldMissionAcceGetCheckNum(void);

@@ -12,7 +12,7 @@ void criNcHcaMixer_Destroy(CriNcHcaMixerTag *a0);
 u64 *criNcHcaMixer_Finalize(s64 a0);
 s64 criNcHcaMixer_SetState(CriNcHcaMixerTag *mixer, s32 state);
 void criNcHcaMixer_Start(CriNcHcaMixerTag *a0);
-void criNcHcaMixer_ExecuteMain(s64 a0, s32 a1);
+void criNcHcaMixer_ExecuteMain(s64 a0, s32 a1) HIDDEN;
 CriNcHcaMixerConfigTag *criNcHcaMixer_GetMixerConfig(CriNcHcaMixerTag *a0);
 s32 criNcHcaMixer_AddVoice(CriNcHcaMixerTag *a0, CriNcvHcaMxTag *a1);
 void criNcHcaMixer_RemoveVoice(CriNcHcaMixerTag *a0, s32 a1);

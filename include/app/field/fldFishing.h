@@ -974,11 +974,11 @@ OFFSET_ASSERT(fldTriangleSet, pTriangles, 800);
 OFFSET_ASSERT(fldTriangleSet, triNum, 808);
 
 extern "C" {
-s64 fldFishingSceneRelease(gfdTask *a0);
+s64 fldFishingSceneRelease(gfdTask *a0) HIDDEN;
 gfdTask *fldBattingSceneCreate(gfdTask *a0, fldListNode *a1);
 void subParticleSpawn(s64 a0, s32 a1);
 void fldCameraUpdateSceneView(fldCameraView *a0);
-s64 subHandNodeUpdate(fldHandOwner *a0, fldHandPose *a1);
+s64 subHandNodeUpdate(fldHandOwner *a0, fldHandPose *a1) HIDDEN;
 void subOverlaySpriteUpdate(fldOverlayState *a0);
 s32 subTriangleLineHit(fldTriangleSet *a0, f32 *a1, f32 *a2, f32 *a3, f32 *a4, bool *a5);
 s64 subSpriteInitAt(sprWork_s *a0, s32 a1, f32 a2, f32 a3);
@@ -992,7 +992,7 @@ s64 subRenderG4Scaled(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 f64 fldFishingQuadWipeRender(s64 a1);
 void subFishingInit(fldSelectHolder *a0);
 u32 *subListViewInit(fldListState *a0, fldListSource *a1);
-s64 fldFishingTaskUpdate(gfdTask *a0);
+s64 fldFishingTaskUpdate(gfdTask *a0) HIDDEN;
 gfdTask *fldFishingSceneCreate(gfdTask *a0, fldListNode *a1);
 s32 subGetTableField(s32 field, u32 id);
 s64 subGetDataTable(void);

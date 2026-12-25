@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 gfdTask *startNewsPaper(gfdTask *id);
-s64 tstNewsPaperProc(gfdTask *a0);
-void tstNewsPaperDell(gfdTask *id);
+s64 tstNewsPaperProc(gfdTask *a0) HIDDEN;
+void tstNewsPaperDell(gfdTask *id) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

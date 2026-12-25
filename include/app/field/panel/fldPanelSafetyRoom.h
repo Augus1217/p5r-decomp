@@ -1251,8 +1251,8 @@ u32 *fldPanelSafetyRoomButtonUpdate(u32 *a0, fldPanelSafetyRoomButtonWork *a1, v
 u32 *fldPanelSafetyRoomMenuBindInput(fldPanelSafetyRoomMenuInput *a0);
 s64 fldPanelSafetyRoomDraw(s64 a0, fldPanelSafetyRoomDrawState *a1);
 s64 fldSafetyRoomMenuCreate(gfdTask *a0);
-s64 safetyRoomMenuUpdate(gfdTask *id, long double deltaTime);
-s64 fldPanelSafetyRoomShutdown(gfdTask *a0);
+s64 safetyRoomMenuUpdate(gfdTask *id, long double deltaTime) HIDDEN;
+s64 fldPanelSafetyRoomShutdown(gfdTask *a0) HIDDEN;
 char fldSafetyRoomMenuSync(gfdTask *id);
 void fldSafetyRoomMenuExit(gfdTask *id);
 gfdTask *fldPanelSafetyRoomSetMode(gfdTask *task, u32 mode);

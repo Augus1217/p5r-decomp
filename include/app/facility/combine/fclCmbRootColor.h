@@ -94,7 +94,7 @@ extern "C" {
 #endif
 s32 fclCmbRootCheckSubTaskEnd(gfdTask *a0);
 s64 fclCmbRootStart(gfdTask *a0);
-s64 fclCmbRootMain(gfdTask *a1, f32 a2);
+s64 fclCmbRootMain(gfdTask *a1, f32 a2) HIDDEN;
 s32 fclCmbRootGetBlinkColor(gfdTask *a0);
 char fclCmbRootCheckEnd(void);
 s64 fclCmbRootGetDrawTarget(void);
@@ -106,8 +106,8 @@ s64 fclWorkClearFlag(fclFlagClearHost *a0);
 s32 fclTaskGetBlendColor(gfdTask *result);
 s64 fclMenuHideResrc(gfdTask *a0);
 s64 fclMenuShowResrc(gfdTask *result);
-void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData);
-s64 fclCmbRootUpdateSoundLoad(void);
+void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData) HIDDEN;
+s64 fclCmbRootUpdateSoundLoad(void) HIDDEN;
 extern s64(*fclCmbRootOwnerFuncs)(gfdTask *) HIDDEN;
 extern fclTargetRef *fclCmbRootTarget HIDDEN;
 #ifdef __cplusplus

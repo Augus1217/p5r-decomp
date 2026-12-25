@@ -777,8 +777,8 @@ OFFSET_ASSERT(fldSmokeBallWork, step, 1582);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldSmokeBallTaskUpdate(gfdTask *a1, f32 a2);
-void fldSmokeBallTaskRelease(gfdTask *a0);
+s64 fldSmokeBallTaskUpdate(gfdTask *a1, f32 a2) HIDDEN;
+void fldSmokeBallTaskRelease(gfdTask *a0) HIDDEN;
 __n128 fldUnqActionSetParam(gfdTask *a1, s64 a2);
 s32 fldUnqActionIsDone(gfdTask *a1);
 s64 fldUnqActionSetAbort(gfdTask *result);
@@ -792,8 +792,8 @@ void fldSmokeBallSetDone(fldSmokeBallWork *a0);
 s32 fldSmokeBallUpdateState(fldSmokeBallUpdateWork *a0, f32 a1);
 appResrcUnit *fldSmokeBallRestoreUnit(fldSmokeBallEndWork *a0);
 gfdTask *fldWeatherStart(gfdTask *a1, s64 a2);
-s64 fldNoop_1(void);
-void fldWeatherEnd(gfdTask *a0);
+s64 fldNoop_1(void) HIDDEN;
+void fldWeatherEnd(gfdTask *a0) HIDDEN;
 extern const char *FLD_SMOKE_BALL_EPL_PATHS[3] HIDDEN;
 #ifdef __cplusplus
 }

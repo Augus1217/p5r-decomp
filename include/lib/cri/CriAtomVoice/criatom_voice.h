@@ -9,7 +9,7 @@ extern "C" {
 s32 criAtomVoice_CalculateNativeWorkSize(s32 *a0);
 s64 criAtomVoice_Initialize(s32 *a0, s64 a1, s32 a2);
 s64 criAtomVoice_Finalize(void);
-s64 criAtomVoice_DestroyListItem(s64 a0, s64 a1);
+s64 criAtomVoice_DestroyListItem(s64 a0, s64 a1) HIDDEN;
 void criAtomEx_ExecuteHandles(void);
 s32 criAtomVoice_CalculateNcWorkSize(s32 ncVoice, CriAtomVoiceConfigTag *config);
 CriAtomVoiceObj *criAtomVoice_Create(s32 a0, CriAtomVoiceConfigTag *a1, void *a2, s32 a3);

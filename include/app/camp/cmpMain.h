@@ -62,8 +62,8 @@ OFFSET_ASSERT(cmpResourcePath, unk8, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmpMain(gfdTask *id, f32 deltaTime);
-void cmpMainDell(gfdTask *id);
+s64 cmpMain(gfdTask *id, f32 deltaTime) HIDDEN;
+void cmpMainDell(gfdTask *id) HIDDEN;
 s64 cmpMainGetData(void);
 gfdTask *cmpGetPsPanelProc(void);
 void cmpMainReturnToTop(void);
@@ -76,8 +76,8 @@ s32 cmpMainCheckFieldSave(s64 saveArg);
 sprWork_s *cmpCmnGetSpr(u32 sprID);
 s64 cmpMainReturnZero(void);
 gfdTask *cmpCommonInitRead(gfdTask *id);
-s64 cmpCommonInitReadProc(gfdTask *id, long double deltaTime);
-s64 cmpMainFreeWorkData(gfdTask *a0);
+s64 cmpCommonInitReadProc(gfdTask *id, long double deltaTime) HIDDEN;
+s64 cmpMainFreeWorkData(gfdTask *a0) HIDDEN;
 char cmpCheckDrawDisable(void);
 s32 cmpMainIsActive(void);
 s64 cmpMainGetMlrEntry(u32 index);
@@ -87,8 +87,8 @@ s64 cmpMiscCrossFadeStart(void);
 s64 cmpMainResourceDelete(void);
 s32 cmpMainResourceCheck(cmpMainResourceWork *a0);
 s64 cmpMainResourceFree(cmpMainResourceWork *a0);
-s64 cmpMainLoadResourceProc(gfdTask *a1);
-s64 cmpMainFreeResourceData(gfdTask *a0);
+s64 cmpMainLoadResourceProc(gfdTask *a1) HIDDEN;
+s64 cmpMainFreeResourceData(gfdTask *a0) HIDDEN;
 s64 j_cmpBGGetModelMesh(void);
 char cmpSetHeroModelDrawGeometry(gfdMesh *pMesh, s32 type);
 s64 cmpSetHeroModelVisibleMegane(gfdMesh *a0, char a1);

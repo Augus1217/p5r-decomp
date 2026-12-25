@@ -47,8 +47,8 @@ OFFSET_ASSERT(mdlSelectJob, pSceneState, 72);
 extern "C" {
 #endif
 gfdTask *mdlSelectCreateTask(void);
-s64 mdlSelectJobUpdate(mdlSelectJob *a0);
-void itfTaskFreeWork(gfdTask *a0);
+s64 mdlSelectJobUpdate(mdlSelectJob *a0) HIDDEN;
+void itfTaskFreeWork(gfdTask *a0) HIDDEN;
 void itfObjectsRelease(itfSceneObjects *a0);
 s64 itfSelectTaskSetFlag(s32 index);
 s32 itfSelectTaskIsReady(s32 index);

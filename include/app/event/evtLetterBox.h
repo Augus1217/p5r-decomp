@@ -107,8 +107,8 @@ OFFSET_ASSERT(evtLetterBoxRenderEntry, scrollPos, 520);
 extern "C" {
 #endif
 s64 evtLetterBoxStartTask(gfdTask *a0);
-s64 evtLetterBoxUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime);
-void evtLetterBoxShutdownTask(gfdTask *a_TaskID);
+s64 evtLetterBoxUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime) HIDDEN;
+void evtLetterBoxShutdownTask(gfdTask *a_TaskID) HIDDEN;
 s32 evtLetterBoxIsShown(void);
 void evtLetterBoxRequestReset(void);
 void evtLetterBoxRequestIn(char a_bValidAnim);
@@ -124,8 +124,8 @@ s32 evtLetterBoxScript_LETTER_BOX_IN_SYNC(void);
 s32 evtLetterBoxScript_LETTER_BOX_OUT_START(void);
 s32 evtLetterBoxScript_LETTER_BOX_OUT_SYNC(void);
 gfdTask *evtLetterBoxInitReadStartTask(gfdTask *a_ParentTaskID);
-void *evtLetterBoxInitReadUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime);
-void evtLetterBoxRender(s64 a0, evtLetterBoxRenderEntry *a1);
+void *evtLetterBoxInitReadUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime) HIDDEN;
+void evtLetterBoxRender(s64 a0, evtLetterBoxRenderEntry *a1) HIDDEN;
 extern f32 evtLetterBoxStripeScale[4] HIDDEN;
 extern f32 evtLetterBoxFillAlpha[3] HIDDEN;
 extern f32 evtLetterBoxLogoAlpha[3] HIDDEN;

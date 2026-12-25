@@ -157,10 +157,10 @@ SIZE_ASSERT(gameDartsRankRef, 8);
 
 extern "C" {
 s64 fclDartsBatonTouchStart(s64 a1, s64 a2);
-s64 fclDartsBatonTouchUpdate(gfdTask *a0, long double a1);
+s64 fclDartsBatonTouchUpdate(gfdTask *a0, long double a1) HIDDEN;
 s64 fclScript_START_DARTS_BATONTOUCH(void);
 void fclDartsBatonTouchUpdateTweens(void *pState, f32 delta);
-s64 fclDartsRankDraw(s64 a0, fclDartsRankDrawState *a1);
+s64 fclDartsRankDraw(s64 a0, fclDartsRankDrawState *a1) HIDDEN;
 extern u32 fclDartsRankColors[11] HIDDEN;
 extern f32 fclDartsRankLayoutA[22] HIDDEN;
 extern f32 fclDartsRankLayoutB[18] HIDDEN;

@@ -181,9 +181,9 @@ extern "C" {
 #endif
 gfdLensFlare *gfdLensFlareCreate(u32 temp);
 void gfdLensFlareRelease(gfdLensFlare *lensFlare);
-void gfdLensFlareRelease_0(gfdLensFlareReleaseWork *flare);
+void gfdLensFlareRelease_0(gfdLensFlareReleaseWork *flare) HIDDEN;
 void gfdLensFlareRender(u32 prio, gfdLensFlare *pLensFlare);
-f32 *gfdLensFlareReadDepth(s64 a1, f32 **a2);
+f32 *gfdLensFlareReadDepth(s64 a1, f32 **a2) HIDDEN;
 void gfdLensFlareRenderGlowCircle(u32 prio, gfdCommonVec2 *pPosition, f32 scale, u32 color, f32 radius, f32 splitRate, f32 splitAlpha);
 void gfdLensFlareSetLightPosition(gfdLensFlare *pLensFlare, _VmathPoint3 *pPos);
 void gfdLensFlareSetLightColor(gfdLensFlare *pLensFlare, gfdRGBA *pColor);

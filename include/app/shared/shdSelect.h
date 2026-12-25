@@ -271,7 +271,7 @@ f32 *shdSelectSetRectFromSprite(f32 *result, s32 a1, void **a3);
 u32 *shdSelectGenericInit(shdSelectGeneric *a0, shdSelectGenericParam *a1);
 s64 shdSelectGenericSetCursor(shdSelectGeneric *a0, s64 a1, s64 a2);
 gfdTask *scrSelectGenericStart(f32 a0, f32 a1, s64 a2, s32 a3, char a4, scrCommandArgs *a5);
-s64 shdCampSharedTaskUpdate(gfdTask *a0);
+s64 shdCampSharedTaskUpdate(gfdTask *a0) HIDDEN;
 bool shdSelectMenuIsStateOpen(gfdTask *a1);
 s64 shdSelectMenuSetFlags(gfdTask *result, bool a1, bool a3, bool a4);
 bool shdSelectMenuIsStateClosing(gfdTask *a1);

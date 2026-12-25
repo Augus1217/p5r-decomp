@@ -136,7 +136,7 @@ extern "C" {
 s32 criManaPlayer_CalculateHandleWorkSizeWithConfig(s64 *a0);
 char *criManaPlayer_CreateWithConfig(void *a0, s32 a1);
 s64 criManaPlayer_Destroy(void *a0);
-void criManaPlayer_ProcessRequest(s64 a0, s64 a1);
+void criManaPlayer_ProcessRequest(s64 a0, s64 a1) HIDDEN;
 s32 criManaPlayer_GetStatus(void *a0);
 s32 criManaPlayer_CalculateWorkSizeInternal(u64 *a0, u32 *a1, u32 *a2);
 void *criManaPlayer_SetPlaybackWork(s64 a0, u32 *a1, void *a2, s64 a3, u32 a4);

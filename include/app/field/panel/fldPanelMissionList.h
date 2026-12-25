@@ -48,8 +48,8 @@ OFFSET_ASSERT(fldPanelMissionList_C22E90_ret_t, result, 184);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 missionListUpdate(gfdTask *id, long double deltaTime);
-s64 fldPanelMissionListDestroy(gfdTask *a0);
+s64 missionListUpdate(gfdTask *id, long double deltaTime) HIDDEN;
+s64 fldPanelMissionListDestroy(gfdTask *a0) HIDDEN;
 s64 fldPanelMissionListCreate(gfdTask *a0);
 fldPanelMissionList_C22E90_ret_t *fldPanelMissionListSetupKeys(gfdTask *a0);
 s64 fldPanelMissionListSetupList(gfdTask *a0);

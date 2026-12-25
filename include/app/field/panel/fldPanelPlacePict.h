@@ -87,19 +87,19 @@ OFFSET_ASSERT(fldPanelTask, pTask, 1584);
 extern "C" {
 #endif
 s64 fldPanelPlacePictCreate(gfdTask *a1, s32 a2, s32 a3, s32 a4, s32 a5);
-s64 drawUpdate(gfdTask *id, f32 deltaTime);
-s64 drawShutdown_0(gfdTask *a0);
+s64 drawUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+s64 drawShutdown_0(gfdTask *a0) HIDDEN;
 s32 fldPanelPlacePictIsActive(void);
 void fldPanelPlacePictRequestExit(void);
 void fldPanelPlacePictSetMode(void);
-void primitiveDrawOT_callback(s64 a0, fldPanelPlacePictDraw *a1);
+void primitiveDrawOT_callback(s64 a0, fldPanelPlacePictDraw *a1) HIDDEN;
 s64 fldPanelQrCodeStart(gfdTask *a1, s16 a2);
-s64 fldPanelQrCodeUpdate(gfdTask *a1, long double a2);
-s64 fldFreeTaskWork(gfdTask *a0);
+s64 fldPanelQrCodeUpdate(gfdTask *a1, long double a2) HIDDEN;
+s64 fldFreeTaskWork(gfdTask *a0) HIDDEN;
 s32 fldIsQrPanelClosed(void);
 utlListNodeWork_s *fldSetAnimState(utlListNodeWork_s *result, u16 a1);
 bool fldAreAnimsDone(fldAnimSet *a1);
-void fldDrawFrame(s64 a0, fldFrame *a1);
+void fldDrawFrame(s64 a0, fldFrame *a1) HIDDEN;
 void fldDrawCorners(fldFrame *a0, s64 a1, f32 a2, f32 a3);
 extern f32 FLD_PANEL_PLACE_PICT_FRAMES[51843] HIDDEN;
 #ifdef __cplusplus

@@ -91,13 +91,13 @@ OFFSET_ASSERT(fclTargetRef, pData, 72);
 extern "C" {
 #endif
 gfdTask *fclCmbStartScriptTarget(fclCmbScriptTarget *a0, s32 a1);
-s64 fclCmbMenuListDraw(s64 a0, fclMenuListDraw *a1);
+s64 fclCmbMenuListDraw(s64 a0, fclMenuListDraw *a1) HIDDEN;
 s64 fclCmbGetCombineFlag(void);
 s32 fclCmbMiscCheckPersonaFlagClear(s64 a1);
 s32 fclCmbMiscCanCombine(s64 a1);
 s64 fclCmbFileTaskStart(void);
-s64 fclCmbMiscLoadTask(gfdTask *a1);
-s64 fclCmbMiscUnloadTask(gfdTask *a0);
+s64 fclCmbMiscLoadTask(gfdTask *a1) HIDDEN;
+s64 fclCmbMiscUnloadTask(gfdTask *a0) HIDDEN;
 bool fclCmbTargetCheckReady(fclTargetRef *a0);
 s64 fclCmbTargetGetSprite(fclTargetRef *a0, s32 a1);
 s64 fclCmbTargetGetModel(fclTargetRef *a0, s32 a1);

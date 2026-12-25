@@ -7,7 +7,7 @@
 class appSavePanelTableSub
 {
 public:
-    s64 m_pData; ///< 0x8
+    u32 *m_pData; ///< 0x8
     s32 m_Size; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Store();
     virtual bool Load();
-    virtual u32 *Finish();
+    virtual bool Finish();
 };
 SIZE_ASSERT(appSavePanelTableSub, 24);
 OFFSET_ASSERT(appSavePanelTableSub, m_pData, 8);

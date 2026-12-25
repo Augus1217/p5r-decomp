@@ -106,5 +106,5 @@ OFFSET_ASSERT(bltObjectWorldRemoveRequest, unk0, 0);
 OFFSET_ASSERT(bltObjectWorldRemoveRequest, pBody, 24);
 
 extern "C" {
-s64 bltCustomNearCallback(bltObjectWorldPair *a0, bltObjectWorldDispatcher *a1, s64 a2);
+s64 bltCustomNearCallback(bltObjectWorldPair *a0, bltObjectWorldDispatcher *a1, s64 a2) HIDDEN;
 }

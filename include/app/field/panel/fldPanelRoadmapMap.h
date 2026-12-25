@@ -327,9 +327,9 @@ OFFSET_ASSERT(fldPanelRoadmapFieldWork, unk0, 0);
 OFFSET_ASSERT(fldPanelRoadmapFieldWork, pTask, 1584);
 
 extern "C" {
-void fldPanelRoadmapDrawTextured(s64 a0, fldPanelRoadmapDrawState *a1);
-void fldPanelRoadmapDrawFieldPanel(s64 a0, fldPanelRoadmapDrawState *a1);
-void fldPanelRoadmapDrawFull(s64 a0, fldPanelRoadmapDrawState *a1);
+void fldPanelRoadmapDrawTextured(s64 a0, fldPanelRoadmapDrawState *a1) HIDDEN;
+void fldPanelRoadmapDrawFieldPanel(s64 a0, fldPanelRoadmapDrawState *a1) HIDDEN;
+void fldPanelRoadmapDrawFull(s64 a0, fldPanelRoadmapDrawState *a1) HIDDEN;
 s64 fldPanelRoadmapResetRenderState(void);
 void fldPanelRoadmapDrawBackground(fldPanelRoadmapDrawState *a0);
 void fldPanelRoadmapDrawFadeOverlay(s64 a0, f32 a1);
@@ -343,7 +343,7 @@ s64 fldKeyhelpSlotSetPos(s64 a1, s64 a2, s64 a3, f32 a4, f32 a5);
 f32 *fldKeyhelpSlotListSetPos(fldKeyhelpSlotList *a0, s32 a1, s32 a2, f32 a3, f32 a4);
 void fldNoop_2(void);
 gfdTask *fldMmtMapCreate(u64 a0);
-s64 fldMmtMapUpdate(gfdTask *a1, f32 a2);
+s64 fldMmtMapUpdate(gfdTask *a1, f32 a2) HIDDEN;
 s64 fldMmtMapStart(gfdTask *a0);
 extern fldHitTarget fldPanelRoadmapTable HIDDEN;
 extern u32 fldPanelRoadmapDigitColorTable[3] HIDDEN;

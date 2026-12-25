@@ -516,15 +516,15 @@ OFFSET_ASSERT(gfdUiAnimDrawWork, userData, 1856);
 extern "C" {
 #endif
 s64 cmpPressAnyTaskCreate(gfdTask *a0);
-s64 cmpPressAnyTaskUpdate(gfdTask *x0_0, long double a1);
-s64 cmpPanelTaskFree(gfdTask *a0);
+s64 cmpPressAnyTaskUpdate(gfdTask *x0_0, long double a1) HIDDEN;
+s64 cmpPanelTaskFree(gfdTask *a0) HIDDEN;
 s32 cmpTitleTaskKill(gfdTask *a1);
 s64 fldReturnZeroCallback(void);
 s64 cmpPressAnySkipBindingSet(cmpPressAnyWork *a0, s64 a1);
 void cmpPressAnyPanelSetState(fldPressAnyPanelArray *a1, u16 a2);
 u32 *cmpPressAnyMenuBindingSet(cmpPressAnyWork *a0);
-s64 fldForwardCall(s64 a1);
-s64 cmpUiAnimDrawQuads(s64 a0, gfdUiAnimDrawWork *a1);
+s64 fldForwardCall(s64 a1) HIDDEN;
+s64 cmpUiAnimDrawQuads(s64 a0, gfdUiAnimDrawWork *a1) HIDDEN;
 s64 cmpSelectObjectRefReset(cmpPressAnyWork *a0, s64 a1);
 s64 cmpPressAnyPanelShow(fldPressAnyPanelSet *a0);
 s64 cmpPressAnyPanelHide(fldPressAnyPanelSet *a0);
@@ -532,7 +532,7 @@ void cmpPressAnyObjectHide(s64 a1);
 void fldPressAnyFadeSetAnim(gfdAnimController *result, s16 a1, s32 a3);
 void cmpPressAnyAnimUpdate(void *a0);
 s32 fldPressAnyFadeUpdate(fldPressAnyFadeState *a0);
-void gfdSceneApplyExportCamera(gfdExportCameraSource *a0, f32 *a1);
+void gfdSceneApplyExportCamera(gfdExportCameraSource *a0, f32 *a1) HIDDEN;
 u32 *cmpUiAnimBuildQuadList(gfdUiAnimDrawWork *a0);
 void cmpUiAnimSetFade(gfdUiAnimDrawWork *a0, u16 a1, u8 a2, f32 a3, f32 a4);
 u32 j_gfdDeviceGetWidthA(void);

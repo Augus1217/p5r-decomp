@@ -25,10 +25,10 @@ OFFSET_ASSERT(evtCtrlFadeRenderArg, pTexture, 40);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *evtCtrlFadeUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime);
-void evtCtrlRenderFadeOT_func(void *a_pData, evtCtrlFadeRenderArg *a1);
-void evtCtrlRenderScnShotOT_func(void *a_pData, void *a_pUserData);
-s64 evtCtrlPfxUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime);
+void *evtCtrlFadeUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime) HIDDEN;
+void evtCtrlRenderFadeOT_func(void *a_pData, evtCtrlFadeRenderArg *a1) HIDDEN;
+void evtCtrlRenderScnShotOT_func(void *a_pData, void *a_pUserData) HIDDEN;
+s64 evtCtrlPfxUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

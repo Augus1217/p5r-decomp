@@ -6,8 +6,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 evtSoundTaskStep(gfdTask *a1);
-s64 evtSoundSkipFastEnd(gfdTask *a0);
+s64 evtSoundTaskStep(gfdTask *a1) HIDDEN;
+s64 evtSoundSkipFastEnd(gfdTask *a0) HIDDEN;
 s64 evtSkipFastStartCmd(gfdTask *a1);
 gfdTask *fldMainSetEvtSkipFastProc(u64 a0);
 gfdTask *evtSoundSkipFastCancel(void);

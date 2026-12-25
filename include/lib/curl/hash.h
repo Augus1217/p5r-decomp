@@ -41,7 +41,7 @@ OFFSET_ASSERT(curl_hash_iterator, current_element, 16);
 extern "C" {
 #endif
 s32 Curl_hash_init(curl_hash *a0, s32 a1, u64(*a2)(void *, u64, u64), u64(*a3)(void *, u64, void *, u64), void(*a4)(void *));
-void hash_element_dtor(void *a0, void *a1);
+void hash_element_dtor(void *a0, void *a1) HIDDEN;
 void *Curl_hash_add(curl_hash *a0, void *a1, u64 a2, void *a3);
 s32 Curl_hash_delete(curl_hash *a0, void *a1, u64 a2);
 void *Curl_hash_pick(curl_hash *a0, void *a1, u64 a2);

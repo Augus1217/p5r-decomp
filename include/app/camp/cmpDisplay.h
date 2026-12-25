@@ -276,8 +276,8 @@ OFFSET_ASSERT(cmpInfoWork, focusIndex, 760);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void cmpInfoDraw(s64 a0, cmpInfoWork *a1);
-s64 cmpMenuClose(s64 a1);
+void cmpInfoDraw(s64 a0, cmpInfoWork *a1) HIDDEN;
+s64 cmpMenuClose(s64 a1) HIDDEN;
 void cmpGaugeDrawBack(cmpGaugeWork *a0, u32 a1, u8 a2, f32 a3, f32 a4, long double a5);
 s64 cmpDisplaySetResolution(cmpDisplayResolution *a0);
 extern f32 cmpQuadUvTable[8] HIDDEN;

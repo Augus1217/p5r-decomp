@@ -274,7 +274,7 @@ extern "C" {
 s64 cmpDrawItemMarkers(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f64 a7);
 void cmpChatListUpdate(cmpCalendarMarkWork *a0, u8 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6);
 void cmpCalendarCursorDraw(cmpCalendarCursorWork *a0, u8 a1, f32 a2, f32 a3, f32 a4, f32 a5);
-void cmpCampQuestDrawCallback(void *pData, void *pUserData);
+void cmpCampQuestDrawCallback(void *pData, void *pUserData) HIDDEN;
 u32 *cmpDrawReleaseLayoutRefs(u32 **refs);
 u32 *cmpDrawReleaseSceneRefs(u32 **refs);
 s32 cmpQuestSequence(s32 *a0, u8 *a1, cmpCampQuestSeqState *a2, cmpCampQuestSeqContext *a3);

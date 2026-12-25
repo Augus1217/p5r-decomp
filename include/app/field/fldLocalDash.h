@@ -61,8 +61,8 @@ OFFSET_ASSERT(fldDashQuad, scale, 24);
 extern "C" {
 #endif
 gfdTask *fldLocalDashFilterCreate(gfdTask *a1);
-s64 fldLocalBlurUpdate(gfdTask *a1, f32 a2);
-s64 fldLocalBlurFree(gfdTask *a0);
+s64 fldLocalBlurUpdate(gfdTask *a1, f32 a2) HIDDEN;
+s64 fldLocalBlurFree(gfdTask *a0) HIDDEN;
 s64 fldDashEffUpdate(gfdTask *a0);
 void fldLocalDashEffPartInit(fldDashEffPart *a0, f32 a1, f32 a2);
 s64 fldLocalDashEffPartUpdate(fldDashEffPart *a0, f32 a1);
@@ -71,7 +71,7 @@ s64 fldLocalDashFilterSetVisible(gfdTask *result, char a1);
 s64 fldLocalDashFilterSetCenter(gfdTask *result, f32 a1, f32 a3);
 s64 fldTaskSetRatio(gfdTask *result, f32 a1);
 s64 fldTaskSetRatioNext(gfdTask *result, f32 a1);
-void fldQuadDraw(s64 unused, fldDashQuad *arg);
+void fldQuadDraw(s64 unused, fldDashQuad *arg) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -416,7 +416,7 @@ s64 cldCurveStepLinear(cldCurveTrack *a0, s64 a1, s16 a2, f32 a3);
 s64 cldMenuTrackReset(cldMenuTrack *a0, f32 a1);
 s64 cldCurveStepQuad(cldCurveTrack *a0, s64 a1, s16 a2, f32 a3);
 s64 cldTimelineUpdate(cldTimeline *a0, s64 a1, s16 a2, f32 a3);
-s64 cldDrawMonthGrid(s64 a1, cldMonthGridArg *a2);
+s64 cldDrawMonthGrid(s64 a1, cldMonthGridArg *a2) HIDDEN;
 extern cldCalendarTableEntry cldDateIconData HIDDEN;
 #ifdef __cplusplus
 }

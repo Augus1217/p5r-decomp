@@ -475,6 +475,54 @@ SIZE_ASSERT(soundManagerPlaySimpleView, 32);
 OFFSET_ASSERT(soundManagerPlaySimpleView, unk0, 0);
 OFFSET_ASSERT(soundManagerPlaySimpleView, startTime, 24);
 
+/// Size 0x60.
+typedef struct soundManagerPlayerSlot_tag
+{
+    u8 active; ///< 0x0
+    u8 pad01[7]; ///< 0x1
+    s32 playerGrp; ///< 0x8
+    s32 playerNum; ///< 0xC
+    u8 pad10[20]; ///< 0x10
+    s32 state; ///< 0x24
+    s32 fadeoutTime; ///< 0x28
+    s32 fadeTimer; ///< 0x2C
+    u8 pad30[20]; ///< 0x30
+    u8 pause; ///< 0x44
+    u8 pad45[3]; ///< 0x45
+    s32 pauseFade; ///< 0x48
+    u8 pad4C[16]; ///< 0x4C
+    s32 asrRack; ///< 0x5C
+} soundManagerPlayerSlot;
+SIZE_ASSERT(soundManagerPlayerSlot, 96);
+OFFSET_ASSERT(soundManagerPlayerSlot, active, 0);
+OFFSET_ASSERT(soundManagerPlayerSlot, pad01, 1);
+OFFSET_ASSERT(soundManagerPlayerSlot, playerGrp, 8);
+OFFSET_ASSERT(soundManagerPlayerSlot, playerNum, 12);
+OFFSET_ASSERT(soundManagerPlayerSlot, pad10, 16);
+OFFSET_ASSERT(soundManagerPlayerSlot, state, 36);
+OFFSET_ASSERT(soundManagerPlayerSlot, fadeoutTime, 40);
+OFFSET_ASSERT(soundManagerPlayerSlot, fadeTimer, 44);
+OFFSET_ASSERT(soundManagerPlayerSlot, pad30, 48);
+OFFSET_ASSERT(soundManagerPlayerSlot, pause, 68);
+OFFSET_ASSERT(soundManagerPlayerSlot, pad45, 69);
+OFFSET_ASSERT(soundManagerPlayerSlot, pauseFade, 72);
+OFFSET_ASSERT(soundManagerPlayerSlot, pad4C, 76);
+OFFSET_ASSERT(soundManagerPlayerSlot, asrRack, 92);
+
+/// Size 0x50.
+typedef struct soundManagerSource3D_tag
+{
+    u8 active; ///< 0x0
+    u8 pad01[3]; ///< 0x1
+    s32 sourceId; ///< 0x4
+    u8 pad08[72]; ///< 0x8
+} soundManagerSource3D;
+SIZE_ASSERT(soundManagerSource3D, 80);
+OFFSET_ASSERT(soundManagerSource3D, active, 0);
+OFFSET_ASSERT(soundManagerSource3D, pad01, 1);
+OFFSET_ASSERT(soundManagerSource3D, sourceId, 4);
+OFFSET_ASSERT(soundManagerSource3D, pad08, 8);
+
 /// Size 0x58.
 typedef struct soundManagerStartRequestView_tag
 {
@@ -558,9 +606,9 @@ s64 soundChkCueLengthUnknown(s64 a1, s64 a2);
 void soundEAB890(void);
 void soundEAB8A0(u32 *a0, u32 *a1);
 extern void(*soundAppPlayerFuncTable[8])(void) HIDDEN;
-extern u8 soundAppPlayerSlots[8] HIDDEN;
+extern soundManagerPlayerSlot soundAppPlayerSlots[256] HIDDEN;
 extern s64 soundManagerBgmPlayTime HIDDEN;
-extern u8 soundManagerSourceData[4] HIDDEN;
+extern soundManagerSource3D soundManagerSourceData[256] HIDDEN;
 extern char soundManagerListenerList[0] HIDDEN;
 extern f32 soundManagerListener0PosX HIDDEN;
 extern f32 soundManagerListener0PosY HIDDEN;

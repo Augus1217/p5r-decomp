@@ -183,7 +183,7 @@ s64 fldProcFadeOut(fldProcFadeState *a0, f32 a1);
 void fldMeshObjReset(fldMeshObj *obj, f32 time);
 bool fldFlagObjIsIdle(fldFlagIdleObj *a0);
 u64 *fldSlideUpdate(fldSlideObj *obj, s16 state, f32 time);
-void fldMenuDrawMasked(s64 a0, fldMenuDraw_t *a1);
+void fldMenuDrawMasked(s64 a0, fldMenuDraw_t *a1) HIDDEN;
 gfdNode *fldSlideRelease(fldSlideRes *a0);
 s64 fldFlagObjIsSet(fldFlagState *a0);
 #ifdef __cplusplus

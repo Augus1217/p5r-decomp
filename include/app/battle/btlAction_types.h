@@ -9412,6 +9412,18 @@ OFFSET_ASSERT(btl::AnimState, unk1120, 4384);
 #endif
 
 #ifdef __cplusplus
+namespace btl { 
+/// Size 0x8.
+class Voice
+{
+public:
+    virtual ~Voice();
+};
+}
+SIZE_ASSERT(btl::Voice, 8);
+#endif
+
+#ifdef __cplusplus
 /// Size 0x228.
 class btlAction
 {

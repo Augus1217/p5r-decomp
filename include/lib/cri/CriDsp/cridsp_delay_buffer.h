@@ -16,7 +16,7 @@ s64 criDspDelayBuffer_GetReadWriteSpan(u64 a0, u32 a1, s64 a2);
 s64 criDspDelayBuffer_GetDelayedReadSpan(u64 a0, s32 a1, u32 a2, s64 a3);
 u32 *criDspDelayBuffer_Advance(void *a0, s64 a1);
 u32 *criDspDelayBuffer_Process(u32 *a0, u32 a1, u32 a2, s64 *a3, s64 *a4);
-void criDspDelayBuffer_Blend(f32 a0, f32 a1, s64 a2, u32 a3, s32 *a4, f32 *a5, f32 *a6, f32 *a7, u32 *a8);
+void criDspDelayBuffer_Blend(f32 a0, f32 a1, s64 a2, u32 a3, s32 *a4, f32 *a5, f32 *a6, f32 *a7, u32 *a8) HIDDEN;
 u32 *criDspDelayBuffer_Write(void *a0, u32 a1, u64 *a2);
 u32 *criDspDelayBuffer_Read(void *a0, u32 a1, u64 *a2);
 u32 *criDspDelayBuffer_WriteAndRead(u32 *a0, u32 a1, u64 *a2);

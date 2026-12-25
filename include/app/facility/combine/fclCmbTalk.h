@@ -58,9 +58,9 @@ OFFSET_ASSERT(fclCmbTalkWork, pInputList, 32);
 extern "C" {
 s64 fclCmbTalkInit(fclCmbTalkWork *a0, s64 a1);
 s64 fclCmbTalkStart(gfdTask *a0);
-s64 fclCmbTalkMain(gfdTask *proc, f32 deltaTime);
-void fclCmbTalkDell(gfdTask *proc);
-void *fclCmbTalkDrawMain(gfdTask *proc, f32 deltaTime);
+s64 fclCmbTalkMain(gfdTask *proc, f32 deltaTime) HIDDEN;
+void fclCmbTalkDell(gfdTask *proc) HIDDEN;
+void *fclCmbTalkDrawMain(gfdTask *proc, f32 deltaTime) HIDDEN;
 char fclCmbTalkCheckEnd(void);
 void fclCmbTalkSetCursor(fclTargetRef *a0, s32 a1);
 void fclCmbTalkSetPos(fclTargetRef *a0, f32 a1, f32 a2);

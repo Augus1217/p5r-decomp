@@ -167,8 +167,8 @@ OFFSET_ASSERT(shdNetworkHandleSlot, pHandle, 0);
 extern "C" {
 #endif
 s32 shdNetScrStartConnect(s64 a1, s64 a2, s64 a3);
-s64 shdNetScrUpdate(gfdTask *a0, f32 a1);
-s64 shdNetScrDelete(gfdTask *a0);
+s64 shdNetScrUpdate(gfdTask *a0, f32 a1) HIDDEN;
+s64 shdNetScrDelete(gfdTask *a0) HIDDEN;
 s32 shdNetScrGetResult(void);
 void shdNetScrRequestEnd(void);
 s32 shdNetScrStartSession(s64 a1, s64 a2);
@@ -177,8 +177,8 @@ void shdNewsPaperHandleClose(void);
 utlListNodeWork_s *shdNetScrShowResultAnim(char a0, shdNetScrAnimPair *a1, bool a2);
 utlListNodeWork_s *shdNetScrHideWaitAnim(char msgId, utlListWork_s ***pObjs, bool skipMsg);
 utlListNodeWork_s *shdNetScrShowWaitAnim(s64 msgId, utlListWork_s ***pObjs, char skipMsg);
-s64 shdFadeOverlayDraw(s64 a0, shdFadeOverlayDrawParam1 *a1);
-s64 shdHelpTextDraw(s64 a0, shdHelpTextDrawParam1 *a1);
+s64 shdFadeOverlayDraw(s64 a0, shdFadeOverlayDrawParam1 *a1) HIDDEN;
+s64 shdHelpTextDraw(s64 a0, shdHelpTextDrawParam1 *a1) HIDDEN;
 s64 shdSprHandleCreate(s64 a1);
 s64 btlPersonaStatusFill(datPersonaWork *a0, u64 a1, btlPersonaStatusParam *a2, u64 a3);
 extern void *shdNetScrTask HIDDEN;

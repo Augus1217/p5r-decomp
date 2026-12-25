@@ -119,7 +119,7 @@ s32 criFsStdio_CalculateWorkSize(s32 a0, s32 *a1);
 s32 criFsStdio_Initialize(s32 a0, void *a1, s32 a2);
 s32 criFsStdio_Finalize(void);
 s32 *criFsStdio_DestroyAll(void);
-void criFsStdio_Destroy(s64 a0, s64 a1);
+void criFsStdio_Destroy(s64 a0, s64 a1) HIDDEN;
 void *malloc(size_t size);
 void free(void *a0);
 void *calloc(u64 a0, u64 a1);

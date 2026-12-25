@@ -1708,8 +1708,8 @@ extern "C" {
 #endif
 gfdTask *fldCameraCreate(gfdTask *parent, gfdCamera *pCamera);
 s64 gfdMatrix4Inverse_1(_VmathMatrix4 *a0, _VmathMatrix4 *a1);
-s64 fldCameraUpdate_0(gfdTask *a1, f32 a2);
-void fldCameraShutdown(gfdTask *id);
+s64 fldCameraUpdate_0(gfdTask *a1, f32 a2) HIDDEN;
+void fldCameraShutdown(gfdTask *id) HIDDEN;
 s64 fldCameraSetZoomLevel(gfdTask *result, s32 a1);
 s64 fldCameraPreset(gfdTask *a0, u64 a1);
 s64 fldCameraPresetImd(gfdTask *result, s32 a1);
@@ -1844,8 +1844,8 @@ s64 fldCameraSetLock(gfdTask *result, char a1);
 void fldCameraFollowControl(fldCameraFollowWork *a0, long double a1);
 void fldCameraCalcBuf(gfdTask *id, s32 mode, s32 preset, fldCameraBuf_t *pBuf);
 gfdTask *fldCameraInterpStart(gfdTask *parent, fldCameraInterpStartArg *a1);
-s64 fldCameraInterpUpdate(gfdTask *id, f32 deltaTime);
-void fldCameraInterpShutdown(gfdTask *pTask);
+s64 fldCameraInterpUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+void fldCameraInterpShutdown(gfdTask *pTask) HIDDEN;
 void fldCameraMakeInterpSParam(fldCameraInterpParam_t *pParam);
 void fldCameraPointControl(fldCameraPointWork *a0, f32 *a1, long double a2);
 void pointCtrlUpdate(pointCtrl_t *pPntCtrl, _VmathVector3 *pPos, _VmathVector3 *pTgt, f32 interpRate, f32 interpTgtRate);
@@ -1853,8 +1853,8 @@ f32 pointCtrlMulRatio(_VmathVector3 *a0, _VmathVector3 *a1, _VmathVector3 *a2, _
 void pathCtrlUpdate(pathCtrl_t *pPathCtrl, _VmathVector3 *pPos, _VmathVector3 *pTgt, f32 pcMoveLen, f32 deltaTime);
 char normalRotateUpdate(fldCamera_t *pWork, f32 deltaTime, f32 speed);
 f32 fldCameraCalcOrbitPos(s64 a0, f32 *a1, _VmathVector3 *a2, f32 *a3, fldCameraOrbitParam *a4);
-void fldAlertEffRender(s64 a0, fldAlertEffWork_t *a1);
-void fldEffectGlitchDraw(s64 a0, fldEffectGlitchParam *a1);
+void fldAlertEffRender(s64 a0, fldAlertEffWork_t *a1) HIDDEN;
+void fldEffectGlitchDraw(s64 a0, fldEffectGlitchParam *a1) HIDDEN;
 extern f32 fldEffectGlitchAlphaRates[4] HIDDEN;
 extern f32 fldEffectGlitchHeightRates[4] HIDDEN;
 extern u32 FLD_CAMERA_ZOOM_LEVELS[3] HIDDEN;

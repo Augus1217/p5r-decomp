@@ -225,7 +225,7 @@ extern "C" {
 gfdTask *fldCrowdCtrlCreate(gfdTask *parent, fldCrowdManagerWork *a1);
 s64 fldCrowdCtrlCreate2(gfdTask *a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6);
 void fldCrowdCtrlInitState(fldCrowdCtrlState *a0);
-s64 moveCrowdObject(fldCrowdCtrlTask *a0, long double a1);
+s64 moveCrowdObject(fldCrowdCtrlTask *a0, long double a1) HIDDEN;
 extern gfdRGBA fldCrowdCtrlColor HIDDEN;
 #ifdef __cplusplus
 }

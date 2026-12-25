@@ -66,16 +66,16 @@ OFFSET_ASSERT(fldTransition, pRectColor, 104);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldLocalMypShortCutUpdate(gfdTask *a1, long double a2);
-s64 fldPanelTextureDestroy(gfdTask *a0);
+s64 fldLocalMypShortCutUpdate(gfdTask *a1, long double a2) HIDDEN;
+s64 fldPanelTextureDestroy(gfdTask *a0) HIDDEN;
 void fldLocalWorkSetFlagStop(s64 a0);
 s32 fldLocalWorkIsFlagSet(s64 a1);
 void fldLocalWorkSetFlagStopEx(s64 a0);
 s32 fldIsDataDone(s64 a1);
 void fldLocalWorkSetRequest(s64 a0, s32 a1, s32 a2, char a3);
-void fldDrawTransition(s64 a0, fldTransition *a1);
-void fldDrawBanner(s64 a0, fldBanner *a1);
-u32 *fldSwapEndianWords6(u32 *result);
+void fldDrawTransition(s64 a0, fldTransition *a1) HIDDEN;
+void fldDrawBanner(s64 a0, fldBanner *a1) HIDDEN;
+u32 *fldSwapEndianWords6(u32 *result) HIDDEN;
 s64 fldSetRenderStateDefault(void);
 extern void *fldLocalDefaultWork HIDDEN;
 #ifdef __cplusplus

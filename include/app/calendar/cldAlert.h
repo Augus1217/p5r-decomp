@@ -197,8 +197,8 @@ extern "C" {
 s32 cldAlertUpdate(s32 frames);
 sub_7235E0_ret_t *cldAlertEnqueue(cldAlertWork *a0, u32 a1, f32 a2);
 s64 cldWantedCreate(gfdTask *a0);
-s64 wantedUpdate(gfdTask *id, f32 deltaTime);
-void wantedShutdown(gfdTask *id);
+s64 wantedUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+void wantedShutdown(gfdTask *id) HIDDEN;
 void cldAlertSetHold(s32 flags);
 s32 cldAlertIsVisible(void);
 void cldAlertSeqAdvance(s32 flags);

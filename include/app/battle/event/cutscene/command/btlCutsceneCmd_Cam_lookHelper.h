@@ -25,7 +25,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_lookHelper, m_nObjectID, 168);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_lookHelper, m_nHelperID, 172);
 
 extern "C" {
-s64 btlCutsceneGetNodeHelperMatrixThunk(void);
+s64 btlCutsceneGetNodeHelperMatrixThunk(void) HIDDEN;
 gfdNode *btlCutsceneGetNodeHelperMatrix(btlCutscenePackageResource *a0, gfw::Matrix4 *a1, u32 a2, s64 a3);
 extern const char *btlCutsceneCmdCamMeshLookVtblPtr HIDDEN;
 }

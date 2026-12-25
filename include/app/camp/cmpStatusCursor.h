@@ -380,7 +380,7 @@ OFFSET_ASSERT(cmpStatusSequenceSelectData, state, 8560);
 extern "C" {
 #endif
 void cmpStatusPentagonDrawSectors(s64 a0, cmpStatusFlagWork *a1, f32 a2, f32 a3, f32 a4, f32 a5);
-s64 cmpStatusPageUpdate(s64 a0, cmpStatusPageState *a1);
+s64 cmpStatusPageUpdate(s64 a0, cmpStatusPageState *a1) HIDDEN;
 u32 *cmpStatusObjectRelease(cmpStatusObject *a0);
 s64 cmpStatusObjectDelete(cmpStatusObject *a0);
 s64 cmpStatusSequence(u32 *a0, u8 *a1, cmpStatusSequenceSelectData *a2, cmpStatusSequenceRefs *a3);

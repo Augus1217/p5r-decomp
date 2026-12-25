@@ -59,7 +59,7 @@ OFFSET_ASSERT(gfdDevFileReleaseReq, flags, 0);
 extern "C" {
 #endif
 void gfdDevFileDefaultReleaseAll(char sync);
-void gfdDevFileNop(s64 a0);
+void gfdDevFileNop(s64 a0) HIDDEN;
 void gfdDevFileSetFunc(void *pfnReadAsync, void *pfnRelease, void *pfnCheckEnd, void *pfnGetData, void *pfnSync, void *pfnCancel, void *pfnExist);
 void *gfdDevFileReadAsyncCore(char *pFilename, void *pBuff, s32 size, u32 hint);
 char gfdDevFileCheckEnd(void *pFile);
@@ -71,10 +71,10 @@ s64 gfdDevFileExist(void);
 void gfdDevFileUpdate(void);
 void gfdFiberSchedulerInitialize(void);
 s64 gfdDevFileSystemRelease(void);
-gfdDevFileEntry *gfdDevFileDefaultRelease(u8 *a1, s64 a2, s32 a3, s32 a4);
-void gfdDevFileReleaseDefault(gfdDevFileReleaseReq *a0);
-s64 gfdDevFileGetDataDefault(gfdOptionalRef *pRef, s32 *pOutHasValue);
-void gfdDevFileDefaultSync(gfdDevFileDef *pFile);
+gfdDevFileEntry *gfdDevFileDefaultRelease(u8 *a1, s64 a2, s32 a3, s32 a4) HIDDEN;
+void gfdDevFileReleaseDefault(gfdDevFileReleaseReq *a0) HIDDEN;
+s64 gfdDevFileGetDataDefault(gfdOptionalRef *pRef, s32 *pOutHasValue) HIDDEN;
+void gfdDevFileDefaultSync(gfdDevFileDef *pFile) HIDDEN;
 extern s64 *(*gfdDevFileOpenAsyncFunc)(u8 *, s64, s32, s32) HIDDEN;
 extern s64(*gfdDevFileCloseFunc)(s64) HIDDEN;
 extern char(*gfdDevFileCheckEndCallback)(u64) HIDDEN;

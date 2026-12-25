@@ -249,7 +249,7 @@ u64 *evtCtrlIsValidHandle(u64 *result);
 void evtCtrlDestroyHandle__(evtCtrlWork_s *a_hCtrl);
 evtCtrlFileLink *evtCtrlSetFileHandle(evtCtrlFileLink *result, evtFileWork_s *a1);
 char evtCtrlInitEvent(evtCtrlWork_s *a_hCtrl);
-void evtCtrlCommandListDestructer(evtCommandInstance **a1);
+void evtCtrlCommandListDestructer(evtCommandInstance **a1) HIDDEN;
 char evtCtrlResetEvent(evtCtrlWork_s *a_hCtrl);
 s32 evtCtrlUpdateEvent(s32 *a_pFrame, evtCtrlWork_s *a_hCtrl);
 s32 evtCtrlUpdateEventCore(s32 *a_pFrame, evtCtrlWork_s *a_hCtrl);

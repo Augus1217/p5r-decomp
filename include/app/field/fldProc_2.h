@@ -543,8 +543,8 @@ s64 fldProcClearPCFade(s64 a1);
 gfdTask *fldProcStartTransform(fldProcTransformWork *a0);
 s64 fldProcWaitCheckEnd(fldSubTask *a0);
 s32 fldProcCheckSaveEnable(fldMainWork_t *a0);
-s64 scrTurnUpdate(gfdTask *id, f32 deltaTime);
-void scrTurnShutdown(gfdTask *id);
+s64 scrTurnUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+void scrTurnShutdown(gfdTask *id) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

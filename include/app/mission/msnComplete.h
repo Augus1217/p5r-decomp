@@ -41,10 +41,10 @@ OFFSET_ASSERT(msnCompleteStage, pTexState, 72);
 extern "C" {
 #endif
 gfdTask *msnCompleteStart(void);
-s64 msnCompleteProc(msnCompleteStage *a0, s64 a1, s64 a3, s64 a4);
-void msnCompleteDell(gfdTask *id);
+s64 msnCompleteProc(msnCompleteStage *a0, s64 a1, s64 a3, s64 a4) HIDDEN;
+void msnCompleteDell(gfdTask *id) HIDDEN;
 char checkMsnComplete(void);
-void msnCompleteRenderCallback(s64 a0, msnCompleteDrawWork *a1);
+void msnCompleteRenderCallback(s64 a0, msnCompleteDrawWork *a1) HIDDEN;
 extern char *msnCompleteTaskName[1] HIDDEN;
 #ifdef __cplusplus
 }

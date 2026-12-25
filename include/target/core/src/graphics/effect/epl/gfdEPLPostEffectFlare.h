@@ -206,7 +206,7 @@ gfdEPLPostEffectParams *gfdEPLPostEffectParamsCreate(void);
 void gfdEPLPostEffectParamsSet(gfdEPLPostEffectParamsState *a0, const void *params);
 void gfdEPLPostEffectSetRenderBuffer(gfdEPLPostEffectRender_t *render, char enable);
 void gfdEPLPostEffectInstanceRelease(gfdEPLPostEffectInstance *instance);
-void gfdEffectNodeDestroy(gfdEffectNode *a1);
+void gfdEffectNodeDestroy(gfdEffectNode *a1) HIDDEN;
 void gfdLensFlareSetValue(gfdLensFlareGlowParams *a0, u32 *a1);
 void gfdEPLPostEffectTargetSetParam(gfdEPLPostEffectTarget *target, gfdEPLPostEffectParam *param);
 void gfdEPLPostEffectSetEnable(gfdEPLPostEffectFlags *a0, char a1);

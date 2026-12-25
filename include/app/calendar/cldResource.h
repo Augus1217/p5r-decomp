@@ -67,8 +67,8 @@ OFFSET_ASSERT(cldResrcWeatherBin_t, unk10, 16);
 extern "C" {
 #endif
 gfdTask *cldResrcInitReadTask(gfdTask *parent);
-s64 resrcInitUpdate(gfdTask *id, f32 deltaTime);
-s64 cldResrcFreeWorkData(gfdTask *a0);
+s64 resrcInitUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+s64 cldResrcFreeWorkData(gfdTask *a0) HIDDEN;
 _calendar_data_type *cldResrcGetCalendarData(s32 totalday);
 s64 cldDateGetFlag(u32 idx);
 s64 cldDateSetFlag(s64 a1);

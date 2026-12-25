@@ -374,10 +374,10 @@ s32 appInputCompareState(s64 a0, void *a1);
 s32 appInputCheckAllUnbound(s64 a1);
 void appInputInitDefaultTable(void);
 s64 PadDisconnectedDialogInitialize(void);
-s64 appMenuTaskUpdate(long double a1);
+s64 appMenuTaskUpdate(long double a1) HIDDEN;
 s64 appMenuTaskDestroy(void);
 s64 PadDisconnectedDialogCheckPads(appPadDisconnectedState *a1, fldTaskEvent *a2, s64 a3);
-s64 appMenuTaskStart(void);
+s64 appMenuTaskStart(void) HIDDEN;
 void appRenderFlagTaskEvent(s32 *a1, s64 *a2, s64 a3);
 s64 appAppletThreadTaskEvent(void *a1, fldTaskEvent *a2, s64 a3);
 void appRenderFlagClearTaskEvent(s32 *a1, s64 *a2, s64 a3);
@@ -386,7 +386,7 @@ u64 *PadDisconnectedDialogCreate(resrcMeshCmdSlot *a0);
 #else
 u64 *PadDisconnectedDialogCreate(void *a0);
 #endif
-void hidControllerSupportShow(utlDecodeJob *a0);
+void hidControllerSupportShow(utlDecodeJob *a0) HIDDEN;
 s64 gameCallMemberFuncPtr(s64 a0, char **a1, void *a2);
 s32 sprInputPadMaskToButtonId(s64 a1);
 s64 itfButtonGuideGetIconId(s64 a1, s64 a2, s64 a3);

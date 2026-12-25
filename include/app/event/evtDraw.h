@@ -197,23 +197,23 @@ OFFSET_ASSERT(evtSearchPanelDraw, pSpr, 56);
 extern "C" {
 #endif
 s64 evtReadIconStart(void);
-s64 evtReadIconUpdate(gfdTask *a0);
-s64 gameFreeWorkDataA(gfdTask *a0);
-s64 evtDrawDialUpdate(gfdTask *a1, f32 a2);
-s64 evtFreeWorkDataA(gfdTask *a0);
+s64 evtReadIconUpdate(gfdTask *a0) HIDDEN;
+s64 gameFreeWorkDataA(gfdTask *a0) HIDDEN;
+s64 evtDrawDialUpdate(gfdTask *a1, f32 a2) HIDDEN;
+s64 evtFreeWorkDataA(gfdTask *a0) HIDDEN;
 void evtDialArgRandomize(evtDialRandomLayout *a0);
 gfdTask *evtDrawDialRefresh(void);
 s64 evtCreateSysSaveTaskStart(gfdTask *a0);
-s64 evtSaveMenuUpdate(gfdTask *a1);
-s64 evtDestroyPanelSearchWork(gfdTask *a0);
+s64 evtSaveMenuUpdate(gfdTask *a1) HIDDEN;
+s64 evtDestroyPanelSearchWork(gfdTask *a0) HIDDEN;
 utlListNodeWork_s *evtMenuSetState(utlListNodeWork_s *node, u16 state);
 bool evtPanelWaitDone(evtPanelWaitAnimList *a0);
-s64 evtDrawPanelSearch(s64 a0, evtSearchPanelDraw *a1);
+s64 evtDrawPanelSearch(s64 a0, evtSearchPanelDraw *a1) HIDDEN;
 utlListWork_s **evtPanelAnimRandomize(utlListWork_s **a0, f32 a1, f32 a2);
-s64 evtEndDrawDial(gfdTask *a0);
-s64 appStorageTaskPoll(appStorageTaskPollTask *a0);
-void evtFreeBuffer48(evtBufferOwner *a0);
-void evtDrawDial(s64 a0, evtDialDraw *a1);
+s64 evtEndDrawDial(gfdTask *a0) HIDDEN;
+s64 appStorageTaskPoll(appStorageTaskPollTask *a0) HIDDEN;
+void evtFreeBuffer48(evtBufferOwner *a0) HIDDEN;
+void evtDrawDial(s64 a0, evtDialDraw *a1) HIDDEN;
 s32 evtRandRange(s32 min, s32 max);
 extern sprWork_s *evtSaveLoadSprHandle HIDDEN;
 #ifdef __cplusplus

@@ -45,7 +45,7 @@ char evtCommandRequest_CAMERA_SET_ASSET(evtCommandWork_s *work);
 s64 evtCommandUpdate_CAMERA_SET_ASSET(evtCommandArgCamera *a0);
 void evtNopHook(s64 a0);
 void evtMoverFreeSlot(evtTask *a0);
-void evtCommandSyncCallback_CAMERA_SET_ASSET(gfdMesh *a_pMesh, evtCameraSetAssetSyncArg *a1);
+void evtCommandSyncCallback_CAMERA_SET_ASSET(gfdMesh *a_pMesh, evtCameraSetAssetSyncArg *a1) HIDDEN;
 void evtFileParamInit_CAMERA_SET_ASSET(evtFileWork_s *a_hFile, evtFileCommandData_s *a_pCommandData);
 void evtFileParamInput_CAMERA_SET_ASSET(evtFileCommandData_s *a_pCommandData, void *a_pCommandParam, u8 a_EndianType, u32 a_FileVersion);
 void evtFileParamOutput_CAMERA_SET_ASSET(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType);

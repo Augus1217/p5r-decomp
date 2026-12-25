@@ -173,7 +173,7 @@ extern "C" {
 gfdTask *fldScriptStart(s32 priority, void *pData, u32 size, s32 no);
 s32 fldScriptPollEnd(fldScriptManagerWork *a0);
 void fldScriptDeceaseScrStart(void);
-s64 taskKillDelayedUpdate(gfdTask *id, f32 deltaTime);
+s64 taskKillDelayedUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
 void fldScriptGetIniFileName(char *pFileName, s32 major, s32 minor);
 void fldScriptGetHitFileName(char *pFileName, s32 major, s32 minor, s32 index);
 s64 fldScriptVoiceHitPath(s64 a1);

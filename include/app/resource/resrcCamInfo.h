@@ -278,9 +278,9 @@ OFFSET_ASSERT(resrcCamInfo, rollSpd, 484);
 extern "C" {
 #endif
 gfdTask *ResrcCamInfoCreate(gfdTask *parent);
-void *ResrcCamInfoUpdate(gfdTask *id, f32 deltaTime);
-void ResrcCamInfoShutdown(gfdTask *id);
-void ResrcCamInfoUpdateCallback(gfdScene *pScene, resrcCamInfo *a1);
+void *ResrcCamInfoUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+void ResrcCamInfoShutdown(gfdTask *id) HIDDEN;
+void ResrcCamInfoUpdateCallback(gfdScene *pScene, resrcCamInfo *a1) HIDDEN;
 appResrcPlane *ResrcCamInfoGetFrustumPlane(s32 index);
 void *resrcCamInfoGetEntry(s32 index);
 resrcCamInfoView *resrcCamInfoGetView(void);

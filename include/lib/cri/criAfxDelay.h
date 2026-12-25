@@ -27,7 +27,7 @@ s64 criAfxDelay_Update(u64 delay, s64 in, s64 out, u32 count, s32 flag, u32 *pOv
 u32 *criAfxSurround_Process(void *a0, s64 a1, s64 a2, u32 a3, s32 a4, u32 *a5);
 u32 *criAfxSurround_MixChannels(void *a0, u64 *a1, s64 a2, s32 a3, u32 a4);
 s64 criAfxDelay_UpdateMix(u64 delay, s64 in, s64 out, u32 count, s32 flag, u32 *pOverflow);
-f32 criAfxDelay_Blend(s64 a0, u32 a1, f32 *a2, f32 *a3, f32 *a4, f32 *a5, f32 *a6, u64 a7, f32 a8, f64 a9);
+f32 criAfxDelay_Blend(s64 a0, u32 a1, f32 *a2, f32 *a3, f32 *a4, f32 *a5, f32 *a6, u64 a7, f32 a8, f64 a9) HIDDEN;
 s64 criAfxDelay_SetParameter(u64 a0, u32 a1, f32 a2);
 s64 criAfxMultiTapDelay_SetParameter(u64 a0, u32 a1, f32 a2);
 f32 criAfxDelay_GetParameter(s64 a0, u32 a1);

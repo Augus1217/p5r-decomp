@@ -300,7 +300,7 @@ OFFSET_ASSERT(btTransform, m_basis, 0);
 OFFSET_ASSERT(btTransform, m_origin, 48);
 
 extern "C" {
-s64 **bltNearCallbackProcessPair(s64 **a0, bltWorldDispatcher *a1, s64 a2);
+s64 **bltNearCallbackProcessPair(s64 **a0, bltWorldDispatcher *a1, s64 a2) HIDDEN;
 s32 bltWorldHasObject(bltWorldPair *a0, s64 a1);
 s32 bltWorldSegmentAabbHit(btVector3 *a0, btVector3 *a1, f32 *a2, f32 *a3, f32 *a4, unsigned __int128 *a5);
 }

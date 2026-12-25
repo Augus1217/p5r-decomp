@@ -697,7 +697,7 @@ s64 fldMainSetSearchEffect(gfdTask *result, bool a1);
 s32 fldEnvCheckMonotone(gfdTask *a1);
 f32 fldBgLightGetFade(gfdTask *a1);
 s64 fldEnemyStartEnvTask(gfdTask *a1);
-s64 fldEnemyEnvUpdate(gfdTask *a1, f32 a2);
+s64 fldEnemyEnvUpdate(gfdTask *a1, f32 a2) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -2880,7 +2880,7 @@ void shdSkillListDrawDispData(long double a1, long double a2, long double a3, lo
 sprWork_s *shdSkillIconSpriteDraw(sprWork_s *a0, char a1, f32 *a2, shdSkillIconSpriteDrawParam3 *a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void shdSkillDrawIcon(u32 a0, u16 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 s64 shdSkillDrawQueue(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-void shdSkillIconTaskDraw(f64 a0, f64 a1, long double a2, s64 a3, shdSkillIconDraw *a4);
+void shdSkillIconTaskDraw(f64 a0, f64 a1, long double a2, s64 a3, shdSkillIconDraw *a4) HIDDEN;
 void shdSkillDrawInfoPanel(u8 a0, u32 a1, u16 a2, u32 a3, datPersonaWork *a4, long double a5, long double a6, long double a7, s64 a8, f32 *a9, char a10);
 f32 shdSkillDrawNumber(s64 a0, s32 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 s32 shdPersonaPanelUpdateCursor(shdPersonaPanelData *a0, char a1, char a2, char a3, char a4, char a5, shdPersonaStatusFlashState *a6);

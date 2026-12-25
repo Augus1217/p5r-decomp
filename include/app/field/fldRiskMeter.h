@@ -6,8 +6,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cautionUpdate(gfdTask *id, f32 deltaTime);
-void cautionShutdown(gfdTask *id);
+s64 cautionUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+void cautionShutdown(gfdTask *id) HIDDEN;
 u16 fldRiskMeterGetTvProgram(void);
 s64 cmmCommand_CMM_CHECK_NOW_ACTIVE(void);
 s64 cmmCommand_CMM_FLAG_CONVERT(void);

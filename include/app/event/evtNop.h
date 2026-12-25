@@ -146,7 +146,7 @@ s64 evtNopReturnZero(void);
 s64 evtCommandUpdateFreeAction(evtCommandArgEnv *a0);
 void evtNopVoidE(s64 a0);
 void evtSpriteDestroy(evtSpriteDestroyParam *a0);
-void evtFlashDraw(s64 a0, evtFlashDrawParam *a1);
+void evtFlashDraw(s64 a0, evtFlashDrawParam *a1) HIDDEN;
 void evtFieldInit(s64 a0, evtCmdWork *a1);
 s64 evtConfigLoad(evtCmdWork *a0, void *a1, s64 a2);
 void evtConfigStore(void *a0, evtConfigStoreCmd *a1, u8 a2);

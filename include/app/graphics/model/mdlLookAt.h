@@ -777,7 +777,7 @@ void mdlLookAtDestroy__(mdlLookAtWork_s *a_hLookAt);
 s64 mdlLookAtPartsInitialize(fldNpcCtrlWork *a0, gfdMesh *a1);
 s64 mdlLookAtUpdateEyeLimitAngle_0(void *a0);
 void mdlLookAtUpdate(mdlLookAtWork_s *a_hLookAt);
-void mdlLookAtSyncCallback(gfdMesh *a_pMesh, mdlLookAtSyncWork *a1);
+void mdlLookAtSyncCallback(gfdMesh *a_pMesh, mdlLookAtSyncWork *a1) HIDDEN;
 void mdlLookAtReset(mdlLookAtWork_s *a_hLookAt);
 void mdlLookAtRequestStart(mdlLookAtWork_s *a_hLookAt, mdlLookAtParam_t *a_pParam);
 void mdlLookAtRequestStartAngle(mdlLookAtWork_s *a_hLookAt, u32 a_Flags, u32 a_SpeedType, f32 a_PitchAngleDeg, f32 a_YawAngleDeg);

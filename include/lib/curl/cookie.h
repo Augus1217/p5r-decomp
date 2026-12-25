@@ -33,13 +33,13 @@ char *cookiehash(char *result);
 char *Curl_get_line(char *a0, s32 a1, FILE *a2);
 void Curl_cookie_cleanup(CookieInfo *a0);
 Cookie *Curl_cookie_getlist(CookieInfo *a0, char *a1, char *a2, bool a3);
-s64 cookie_sort(s64 *a1, s64 *a2);
+s64 cookie_sort(s64 *a1, s64 *a2) HIDDEN;
 void Curl_cookie_freelist(Cookie *a0, bool a1);
 void Curl_cookie_clearall(CookieInfo *a0);
 void Curl_cookie_clearsess(CookieInfo *a0);
 void Curl_flush_cookies(Curl_easy *a0, s32 a1);
 char *get_netscape_format(s64 a1);
-s64 cookie_sort_ct(s64 a1, s64 a2);
+s64 cookie_sort_ct(s64 a1, s64 a2) HIDDEN;
 extern const char curl_dash_str[0] HIDDEN;
 #ifdef __cplusplus
 }

@@ -35,8 +35,8 @@ OFFSET_ASSERT(sprMovieViewer, pMoviePlayer, 272);
 extern "C" {
 #endif
 u32 *scrMoviePlayStart(gfdTask *a1, s32 a2, bool a3);
-s64 scrMoviePlayProc(gfdTask *id, long double deltaTime);
-void scrMoviePlayDell(gfdTask *id);
+s64 scrMoviePlayProc(gfdTask *id, long double deltaTime) HIDDEN;
+void scrMoviePlayDell(gfdTask *id) HIDDEN;
 s64 scrMoviePlayStartTask(gfdTask *a0, u64 a1);
 s32 scrMoviePlayIsAlive(void);
 s32 scrMoviePlayRequestEnd(void);
@@ -44,7 +44,7 @@ s32 scrMoviePlayIsStarted(void);
 scrMoviePlayData *scrMoviePlayStartRoot(s32 *mode);
 s32 sprMoviePlayIsAlive(void);
 s32 sprMoviePlayRequestEnd(void);
-void sprMoviePlayStartFlag(s32 unused, sprMovieViewer *pViewer);
+void sprMoviePlayStartFlag(s32 unused, sprMovieViewer *pViewer) HIDDEN;
 extern u8 scrMoviePlayAlive HIDDEN;
 extern scrMoviePlayData *s_ScrMoviePlayData HIDDEN;
 #ifdef __cplusplus

@@ -217,27 +217,27 @@ OFFSET_ASSERT(gfdEplPolygonUpdateTask, unkc, 12);
 extern "C" {
 #endif
 s64 gfdEplPolygonRingUpdate(gfdEplPolygonUpdateTask *a0);
-s64 gfdEplPolygonRingRender(gfdEffectRenderJob *a1);
+s64 gfdEplPolygonRingRender(gfdEffectRenderJob *a1) HIDDEN;
 s64 gfdEplPolygonRingUvUpdate(gfdEplPolygonUpdateTask *a0);
-s64 gfdEplPolygonRingUvRender(gfdEffectRenderJob *a1);
+s64 gfdEplPolygonRingUvRender(gfdEffectRenderJob *a1) HIDDEN;
 s64 gfdEplPolygonDiscUpdate(gfdEplPolygonUpdateTask *a0);
-s64 gfdEplPolygonDiscRender(gfdEffectRenderJob *a1);
+s64 gfdEplPolygonDiscRender(gfdEffectRenderJob *a1) HIDDEN;
 s64 gfdEplPolygonRingBandUpdate(gfdEplPolygonUpdateTask *a0);
-s64 gfdEplPolygonRingBandRender(gfdEffectRenderJob *a1);
+s64 gfdEplPolygonRingBandRender(gfdEffectRenderJob *a1) HIDDEN;
 void gfdEPLPolygonFlashBehaviorSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2);
 void gfdEPLPolygonFlashGeometrySetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1);
 s64 gfdEPLPolygonFlashAllocNull(void);
 void gfdThJobEPLPolygonFlashReleaseJobData(void);
 s64 gfdEplPolygonFlashUpdate(gfdEplPolygonFlashUpdateTask *a0);
-void gfdEplPolygonFlashRender(gfdEffectRenderJob *a1);
+void gfdEplPolygonFlashRender(gfdEffectRenderJob *a1) HIDDEN;
 s64 gfdEplPolygonFlashRandUpdate(gfdEplPolygonFlashUpdateTask *a0);
-void gfdEplPolygonFlashRandRender(gfdEffectRenderJob *a1);
+void gfdEplPolygonFlashRandRender(gfdEffectRenderJob *a1) HIDDEN;
 s64 gfdEplPolygonFlashAxisUpdate(gfdEplPolygonFlashUpdateTask *a0);
-void gfdEplPolygonFlashAxisRender(gfdEffectRenderJob *a1);
+void gfdEplPolygonFlashAxisRender(gfdEffectRenderJob *a1) HIDDEN;
 s64 gfdEplPolygonFlashAxisRandUpdate(gfdEplPolygonFlashUpdateTask *a0);
-void gfdEplPolygonFlashAxisRandRender(gfdEffectRenderJob *a1);
+void gfdEplPolygonFlashAxisRandRender(gfdEffectRenderJob *a1) HIDDEN;
 s64 gfdEplPolygonFlashRotUpdate(gfdEplPolygonFlashUpdateTask *a0);
-void gfdEplPolygonFlashRotRender(gfdEffectRenderJob *a1);
+void gfdEplPolygonFlashRotRender(gfdEffectRenderJob *a1) HIDDEN;
 void gfdEPLParticleUpdateColorPos(gfdEPLParticleState *a0, gfdEPLParticleResource *a1, long double a2, long double a3);
 extern s64 gfdEPLPolygonFlashResTable[2] HIDDEN;
 #ifdef __cplusplus

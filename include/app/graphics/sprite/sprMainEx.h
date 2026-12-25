@@ -359,7 +359,7 @@ OFFSET_ASSERT(cldIconWork, weatherId, 5164);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void sprDrawCalendarPanel(s64 a0, cldIconWork *a1);
+void sprDrawCalendarPanel(s64 a0, cldIconWork *a1) HIDDEN;
 void cldDrawDayMark(cldCalendarWork *a0, s32 a1, f32 a2, f32 a3, f32 a4, f32 a5);
 s64 sprMainSetPrimRenderState(void);
 void sprDrawCalendarDate(cldIconWork *a0, u8 a1, s32 a2, long double a3, long double a4);

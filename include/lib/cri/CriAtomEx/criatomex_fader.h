@@ -24,12 +24,12 @@ void criAtomExFader_Initialize(u32 a0, void *a1, s32 a2);
 void criAtomExFader_Finalize(void);
 void criAtomExFader_StartXFade(CriAtomExFaderTag *a0, u32 a1);
 void criAtomExFader_StopXFade(CriAtomExFaderTag *a0);
-void criAtomExFader_UpdateParameter(void *fader, f32 value);
-s64 criAtomExPlayer_StopWithoutLogging(s64 player);
-bool criAtomExPlayer_IsPlaying(s64 player);
-void criAtomExFader_SetVolume(s64 fader, f32 volume);
-bool criAtomExFader_IsPlaying(s64 fader);
-s64 criAtomEx_ResumeObjectPlayback(s64 a0);
+void criAtomExFader_UpdateParameter(void *fader, f32 value) HIDDEN;
+s64 criAtomExPlayer_StopWithoutLogging(s64 player) HIDDEN;
+bool criAtomExPlayer_IsPlaying(s64 player) HIDDEN;
+void criAtomExFader_SetVolume(s64 fader, f32 volume) HIDDEN;
+bool criAtomExFader_IsPlaying(s64 fader) HIDDEN;
+s64 criAtomEx_ResumeObjectPlayback(s64 a0) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

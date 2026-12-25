@@ -168,7 +168,7 @@ lpsLips_CE7A70_ret_t *lpsLipsGetCurrentInfo(void);
 void lpsLipsFreeFile(lpsLipsInfo_t *pLipsInfo);
 s32 lpsLipsInfoGetDataNo(lpsLipsInfoDataNo *a0);
 gfdMesh *lpsLipsSetCallbackFunc(void *a0, s32 a1, void *a2, gfdMesh *a3);
-s64 lpsPlayerTask(gfdTask *a1);
+s64 lpsPlayerTask(gfdTask *a1) HIDDEN;
 s64 lpsLipsCallbackFunc(s64 a1, s64 a2);
 s64 lpsLipsMeshCallbackCall(appResrcUnit *a0, appResrcUnit *a1);
 s64 lpsLipsStop(lpsLipsInfoPlayState *a0);
