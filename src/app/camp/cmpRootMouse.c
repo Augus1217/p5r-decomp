@@ -30,8 +30,28 @@ gfdTask *cmpMainGetWork(cmpMainTask_t *a0)
     }
     return pTask ? (gfdTask *)pTask->pWork : pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/16 words differ
+gfdTask *cmpMainGetWork(cmpMainTask_t *a0)
+{
+    gfdTask *pTask;
+    if (a0)
+    {
+        return (gfdTask *)a0->pWork;
+    }
+    pTask = gfdTaskFindByName("CAMP_MAIN");
+    if (pTask)
+    {
+        pTask = (gfdTask *)pTask->pWork;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(cmpMainGetWork);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpRootSetRect);

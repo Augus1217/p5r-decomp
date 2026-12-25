@@ -4,7 +4,20 @@
 INCLUDE_ASM(fldGallerySetViewerScale);
 INCLUDE_ASM(fldGalleryCursorInit);
 INCLUDE_ASM(fldGalleryViewLayoutUpdate);
+#ifdef NON_MATCHING
+// 16/20 words differ
+void fldGalleryTimedValueUpdate(fldTimedValue *a0, f32 a1)
+{
+    f32 blend = a1 * 10.0f + a0->blend;
+
+    a0->offsetX = a0->offsetX + (0.0f - a0->offsetX) * 0.5f;
+    a0->offsetY = a0->offsetY + (0.0f - a0->offsetY) * 0.5f;
+    a0->blend = __builtin_fminf(blend, 1.0f);
+}
+#else
 INCLUDE_ASM(fldGalleryTimedValueUpdate);
+#endif
+
 INCLUDE_ASM(sprMainInitSpriteScaledRot);
 INCLUDE_ASM(fldGalleryBackdropDraw);
 INCLUDE_ASM(fldGalleryViewRangeInit);
@@ -12,7 +25,30 @@ INCLUDE_ASM(fldGalleryThumbnailUpdate);
 INCLUDE_ASM(fldGalleryFrameInit);
 INCLUDE_ASM(fldGalleryPairedValueUpdate);
 INCLUDE_ASM(subGalleryIconInit);
+#ifdef NON_MATCHING
+// 11/16 words differ
+void fldGalleryLabelInit(fldGalleryLabel *a0, s32 a1, char a2)
+{
+    if (a2 & 1)
+    {
+        a0->isVisible = 1;
+        a0->scaleX = 0x3F800000;
+        a0->scaleY = 1.3f;
+        a0->subId = a1;
+    }
+    else
+    {
+        a0->textId = a1;
+        a0->isVisible = 0;
+        a0->scaleX = 0x3F800000;
+        a0->scaleY = 1.0f;
+        a0->subId = -1;
+    }
+}
+#else
 INCLUDE_ASM(fldGalleryLabelInit);
+#endif
+
 INCLUDE_ASM(fldGalleryIconInit);
 INCLUDE_ASM(fldGalleryPulseUpdate);
 INCLUDE_ASM(subGalleryPanelInitMain);
@@ -30,7 +66,22 @@ f32 *fldGalleryFadeSetRange(fldGalleryFadeRange *a0, f32 a1, f32 a2, f32 a3, f32
 }
 
 INCLUDE_ASM(fldGalleryMotionUpdate);
+#ifdef NON_MATCHING
+// 8/12 words differ
+void fldGalleryTitleResetTween(fldGalleryTitle *a0)
+{
+    f32 fadeAmount;
+
+    a0->hintCount = a0->hintY;
+    a0->hintSpan = a0->hintX;
+    fadeAmount = a0->fadeAmount;
+    a0->pivotX = 0x3F000000;
+    a0->fadeRemain = 1.2f - fadeAmount;
+}
+#else
 INCLUDE_ASM(fldGalleryTitleResetTween);
+#endif
+
 INCLUDE_ASM(fldTweenUpdate);
 INCLUDE_ASM(fldGalleryTweenSetPreset);
 INCLUDE_ASM(fldGalleryBlockSetLayout);
@@ -57,8 +108,50 @@ INCLUDE_ASM(fldGalleryPanStart);
 INCLUDE_ASM(fldGalleryViewMotionTableReset);
 INCLUDE_ASM(fldGalleryInputStepNext);
 INCLUDE_ASM(fldGalleryInputStepPrev);
+#ifdef NON_MATCHING
+// 13/20 words differ
+void fldGalleryScrollStartDir(fldMenuScrollWork *a0, char a1)
+{
+    f32 pos;
+
+    if (!a0->initialized)
+    {
+        pos = -2.0f;
+        a0->initialized = 1;
+        a0->scaleStep = 0x3E19999A00000000LL;
+        if (a1 & 1)
+        {
+            pos = 2.0f;
+        }
+        a0->index = 0;
+        a0->scaleMax = 0x3F800000;
+        a0->scrollPos = pos;
+    }
+}
+#else
 INCLUDE_ASM(fldGalleryScrollStartDir);
+#endif
+
+#ifdef NON_MATCHING
+// 10/20 words differ
+void fldGalleryScrollStartToggle(fldMenuCursorWork *a0)
+{
+    if (!a0->isReady)
+    {
+        f32 dir = (a0->timer >= 0.0f) ? -2.0f : 2.0f;
+
+        a0->moveSpd = 0x3E19999A00000000LL;
+        a0->isReady = 1;
+        a0->frame = 0;
+        a0->scale = 0x3F800000;
+        a0->alpha = dir;
+        a0->timer = dir;
+    }
+}
+#else
 INCLUDE_ASM(fldGalleryScrollStartToggle);
+#endif
+
 s32 fldGalleryScrollGetActive(fldMenuTabWork *a0)
 {
     return a0->tabIndex;

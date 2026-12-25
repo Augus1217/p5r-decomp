@@ -18,6 +18,7 @@ s64 hh::needle::HandleMyOutOfCommandCallback(needleGfxCommandBuffer *pCommandBuf
     }
     return hh::needle::nxGfxCommandListHandleOutOfCommandMemory(userptr, pArgs);
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle28HandleMyOutOfCommandCallbackEP26needleGfxCommandBuffer_tagPm);
 #endif
@@ -35,6 +36,7 @@ s64 hh::needle::HandleMyOutOfControlCallback(needleGfxControlCommandBuffer *a0, 
     }
     return hh::needle::nxGfxCommandListHandleOutOfControlMemory(userptr, a1);
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle28HandleMyOutOfControlCallbackEP33needleGfxControlCommandBuffer_tagPm);
 #endif

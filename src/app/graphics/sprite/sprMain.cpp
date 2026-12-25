@@ -3,6 +3,9 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/graphics/sprite/sprFile.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "target/core/src/graphics/gfdIm2D.h"
+#include "target/core/src/graphics/gfdRender_2.h"
 
 INCLUDE_ASM(sprMainIsHandleValid);
 INCLUDE_ASM(sprMainGetFileName);
@@ -185,8 +188,31 @@ f32 sprGetTexUV(sprWork_s *a_hSprite, u32 a_VertexIndex, u32 a_UVIndex)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+f32 sprGetTexUV(sprWork_s *a_hSprite, u32 a_VertexIndex, u32 a_UVIndex)
+{
+    f32 result = 0.0f;
+    if (a_UVIndex < 2)
+    {
+        if (a_VertexIndex < 4)
+        {
+            sprMainSpriteState *pState = (sprMainSpriteState *)a_hSprite->pCurrent;
+            if (pState)
+            {
+                f32 (*pUV)[2] = (f32 (*)[2])pState->unk110;
+                result = pUV[a_VertexIndex][a_UVIndex];
+            }
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(sprGetTexUV);
+#endif
+
 #endif
 
 f32 sprGetScrPosX(sprMainSpriteInstance *a0)
@@ -214,7 +240,28 @@ INCLUDE_ASM(sprMainSetBasePosAll);
 INCLUDE_ASM(sprMainSetVertexPos);
 INCLUDE_ASM(sprMainSetBasePos);
 INCLUDE_ASM(sprMainSetRotBasePosXY);
-INCLUDE_ASM(sprSetBasePosXY);
+char sprSetBasePosXY(sprWork_s *a_hSprite, f32 a_PosX, f32 a_PosY)
+{
+    sprMainSpriteState *pState = (sprMainSpriteState *)a_hSprite->pCurrent;
+    if (!pState)
+    {
+        return 0;
+    }
+    f32 *pPos = (f32 *)&pState->unk60[16];
+    if (pPos[0] == a_PosX && pPos[1] == a_PosY && pPos[2] == 0.0f && pPos[3] == a_PosX && pPos[4] == a_PosY)
+    {
+        return 1;
+    }
+    s32 flags = pState->flags | 0x40;
+    pPos[0] = a_PosX;
+    pPos[1] = a_PosY;
+    pPos[2] = 0.0f;
+    pPos[3] = a_PosX;
+    pPos[4] = a_PosY;
+    pState->flags = flags;
+    return 1;
+}
+
 INCLUDE_ASM(sprMainSetRotBase);
 INCLUDE_ASM(sprMainSetRotBasePos);
 INCLUDE_ASM(sprSetPosBasePosXY);
@@ -224,7 +271,26 @@ INCLUDE_ASM(sprMainGetCornerPosX);
 INCLUDE_ASM(sprMainGetCornerPosY);
 INCLUDE_ASM(sprSetPosX);
 INCLUDE_ASM(sprSetPosXY);
-INCLUDE_ASM(sprSetPos);
+char sprSetPos(sprWork_s *a_hSprite, f32 a_PosX, f32 a_PosY, f32 a_PosZ)
+{
+    sprMainSpriteState *pState = (sprMainSpriteState *)a_hSprite->pCurrent;
+    if (!pState)
+    {
+        return 0;
+    }
+    f32 *pPos = (f32 *)&pState->unk60[36];
+    if (pPos[0] == a_PosX && pPos[1] == a_PosY && pPos[2] == a_PosZ)
+    {
+        return 1;
+    }
+    s32 flags = pState->flags | 0x40;
+    pPos[0] = a_PosX;
+    pPos[1] = a_PosY;
+    pPos[2] = a_PosZ;
+    pState->flags = flags;
+    return 1;
+}
+
 char sprSetRotDegZ(sprWork_s *a_hSprite, f32 a_RotDegZ)
 {
     sprMainSpriteState *pCurrent = (sprMainSpriteState *)a_hSprite->pCurrent;
@@ -243,10 +309,62 @@ char sprSetRotDegZ(sprWork_s *a_hSprite, f32 a_RotDegZ)
     return 1;
 }
 
-INCLUDE_ASM(sprSetRotDeg);
+char sprSetRotDeg(sprWork_s *a_hSprite, f32 a_RotDegX, f32 a_RotDegY, f32 a_RotDegZ)
+{
+    sprMainSpriteState *pState = (sprMainSpriteState *)a_hSprite->pCurrent;
+    if (!pState)
+    {
+        return 0;
+    }
+    f32 *pRot = (f32 *)&pState->unk60[48];
+    s32 flags = pState->flags;
+    if (flags & 4)
+    {
+        flags &= ~4;
+        pState->flags = flags;
+    }
+    else if (pRot[0] == a_RotDegX && pRot[1] == a_RotDegY && pRot[2] == a_RotDegZ)
+    {
+        return 1;
+    }
+    pRot[0] = a_RotDegX;
+    pRot[1] = a_RotDegY;
+    pRot[2] = a_RotDegZ;
+    pState->flags = flags | 0x40;
+    return 1;
+}
+
 INCLUDE_ASM(sprSetScrWidth);
 INCLUDE_ASM(sprSetScrHeight);
+#ifdef NON_MATCHING
+// 10/28 words differ
+char sprSetScaleRatio(sprWork_s *a_hSprite, f32 a_ScaleRatioW, f32 a_ScaleRatioH)
+{
+    sprMainSpriteState *pState = (sprMainSpriteState *)a_hSprite->pCurrent;
+    if (!pState)
+    {
+        return 0;
+    }
+    f32 *pScale = (f32 *)&pState->unk60[80];
+    if (pScale[0] == a_ScaleRatioW && pScale[1] == a_ScaleRatioH)
+    {
+        return 1;
+    }
+    sprMainSpriteResource *pResource = *(sprMainSpriteResource **)&pState->unk4[44];
+    pScale[0] = a_ScaleRatioW;
+    pScale[1] = a_ScaleRatioH;
+    if (pResource)
+    {
+        pState->goalZ = (f32)*(u32 *)&pResource->rectX;
+        pState->goalAngle = (f32)*(u32 *)&pResource->rectY;
+    }
+    pState->flags |= 0x40;
+    return 1;
+}
+#else
 INCLUDE_ASM(sprSetScaleRatio);
+#endif
+
 INCLUDE_ASM(sprSetVertexColor);
 INCLUDE_ASM(sprInitSprite_0);
 INCLUDE_ASM(_ZNK3gfw4Vec2miERKS0_);
@@ -270,8 +388,38 @@ char sprSetRenderEnvFlag(sprWork_s *a_hSprite, char a_bRequest)
     }
     return changed;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/16 words differ
+char sprSetRenderEnvFlag(sprWork_s *a_hSprite, char a_bRequest)
+{
+    sprMainSpriteState *pState = (sprMainSpriteState *)a_hSprite->pCurrent;
+    if (!pState)
+    {
+        return 0;
+    }
+    s32 flags = pState->flags;
+    if (a_bRequest & 1)
+    {
+        if (flags & 8)
+        {
+            return 0;
+        }
+        pState->flags = flags | 8;
+        return 1;
+    }
+    if (!(flags & 8))
+    {
+        return 0;
+    }
+    pState->flags = flags & ~8;
+    return 1;
+}
 #else
 INCLUDE_ASM(sprSetRenderEnvFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(sprMainSetFlipHorizontalFlag);
@@ -324,7 +472,28 @@ void sprMainSpriteSetMarkDirty(u32 * a0)
     *a0 |= 2;
 }
 
+#ifdef NON_MATCHING
+// 33/36 words differ
+void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *a0)
+{
+    if (a0->bufId)
+    {
+        u32 batchId = a0->batchId;
+        a0->flags |= 2;
+        gfdRenderSetAlphaFunc(batchId, 0, a0->pUserData);
+        gfdIm2DRenderIndexedPrimitive(batchId, 3, (gfdIm2DVertex *)a0->pVertices, a0->bufId, (void *)a0->pBuffer, a0->bufSize, 1, (a0->flags & 8) == 0);
+        if (!(a0->flags & 8))
+        {
+            a0->bufId = 0;
+            a0->bufSize = 0;
+            a0->flags &= ~4;
+        }
+    }
+}
+#else
 INCLUDE_ASM(sprMainSpriteBatchDraw);
+#endif
+
 INCLUDE_ASM(sprMainSpriteBatchTransform);
 INCLUDE_ASM(sprMainDrawSpriteThunk);
 INCLUDE_ASM(sprMainDrawSpriteBasicThunk);
@@ -365,5 +534,24 @@ INCLUDE_ASM(sprMainCalcFitQuad);
 INCLUDE_ASM(sprMainInitSpriteRender);
 INCLUDE_ASM(sprOtAddSprite);
 INCLUDE_ASM(sprOtDrawSprite);
+#ifdef NON_MATCHING
+// 4/32 words differ
+void sprDrawSpriteAt(void *a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7)
+{
+    u32 prio = shdPrimCurrentRenderPrio();
+    j_sprMainSetSpriteParams(a1, a2, a3, prio, a4, a5, 0.0f, 0.0f, 0.0f, 0.0f, a6, a7);
+}
+#else
 INCLUDE_ASM(sprDrawSpriteAt);
+#endif
+
+#ifdef NON_MATCHING
+// 4/36 words differ
+void sprDrawSpriteAtEx(void *a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8)
+{
+    u32 prio = shdPrimCurrentRenderPrio();
+    j_sprMainSetSpriteParams(a1, a2, a3, prio, a4, a5, a6, 0.0f, 0.0f, 0.0f, a7, a8);
+}
+#else
 INCLUDE_ASM(sprDrawSpriteAtEx);
+#endif

@@ -31,8 +31,22 @@ void fldSaveSeqStart(s32 a0)
     pWork->messageId = -1;
     pWork->slotId = a0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/32 words differ
+void fldSaveSeqStart(s32 a0)
+{
+    fldScrSaveSequence *pWork = (fldScrSaveSequence *)gfdMemCalloc(1, sizeof(fldScrSaveSequence));
+
+    gfdTaskStartCore(NULL, "fld_save_seq", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldScrSaveSequenceUpdate, NULL, (void (*)(gfdTask *))fldLoadTaskFree, pWork, NULL);
+    pWork->messageId = -1;
+    pWork->slotId = a0;
+}
 #else
 INCLUDE_ASM(fldSaveSeqStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldScrSaveSequenceUpdate);
@@ -218,8 +232,30 @@ gfdTask *fldAtdngPitfallEnterStart(void)
     void *pEnterWork = gfdMemCalloc(1, 64);
     return gfdTaskStartCore(NULL, "atdng_pitfall_enter", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldLocalUpdateEplUnit, NULL, (void (*)(gfdTask *))fldCrowdTaskFreeWork, pEnterWork, NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/44 words differ
+gfdTask *fldAtdngPitfallEnterStart(void)
+{
+    gfdTask *pTask = fldLocalGetFieldTask();
+
+    if (pTask == NULL)
+    {
+        return NULL;
+    }
+    fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+    if (pWork == NULL || (fldLocalCheckDngSubRoute(pWork) & 1) == 0 || (fldLocalCheckDungeonFlag(pWork) & 1) != 0 || pWork->resource.h[130] != 100)
+    {
+        return NULL;
+    }
+    void *pEnterWork = gfdMemCalloc(1, 64);
+    return gfdTaskStartCore(NULL, "atdng_pitfall_enter", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldLocalUpdateEplUnit, NULL, (void (*)(gfdTask *))fldCrowdTaskFreeWork, pEnterWork, NULL);
+}
 #else
 INCLUDE_ASM(fldAtdngPitfallEnterStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalUpdateEplUnit);

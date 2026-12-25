@@ -12,12 +12,52 @@
 #include "app/system/shared/shdPrimitive.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/ps3/src/device/gfdDeviceRenderScreen.h"
+#include "app/field/panel/fldPanelWindow.h"
+#include "app/field/panel/fldPanelRoadmapWindow.h"
 
 INCLUDE_ASM(fldPanelRoadmapGetIndependentHndl);
 INCLUDE_ASM(fldPanelRoadmapGetTask);
+#ifdef NON_MATCHING
+// 6/15 words differ
+gfdTask *fldPanelRoadmapFindActive(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("road map(FLD)");
+    if (pTask)
+    {
+        s64 flags = ((fldPanelRoadmapViewState *)pTask->workData)->flags;
+        if (!(flags & 0x20) && !(flags & 0x4000000000))
+        {
+            return pTask;
+        }
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(fldPanelRoadmapFindActive);
+#endif
+
 INCLUDE_ASM(fldPanelRoadmapInit);
-INCLUDE_ASM(fldPanelRoadmapRelease);
+u32 *fldPanelRoadmapRelease(fldPanelRoadmapReleaseWork *a0)
+{
+    fldPanelRoadmapMouse mouse;
+    mouse.enabled = 0;
+    mouse.pRefFlags = NULL;
+    fldPanelRoadmapRefAssign(&a0->drag, &mouse);
+    if (mouse.pRefFlags)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)mouse.pRefFlags);
+    }
+    utlRefCounted2 *pRef = (utlRefCounted2 *)a0->pRef;
+    a0->pRef = 0;
+    u32 *result = NULL;
+    if (pRef)
+    {
+        result = utlRefCountedRelease(pRef);
+    }
+    a0->hasRef = 0;
+    return result;
+}
+
 INCLUDE_ASM(fldPanelRoadmapPollInput);
 fldPanelRoadmapParts_t *fldPanelRoadmapGetPartsWork(fldPanelRoadmapObject *a0)
 {
@@ -31,6 +71,7 @@ gfdTask *fldPanelRoadmapCreate(gfdTask *pParent)
 {
     return fldPanelRoadmapCustomCreate(pParent, 0, 0, 0, 0, 0, 0, 0);
 }
+
 #else
 INCLUDE_ASM(fldPanelRoadmapCreate);
 #endif
@@ -51,7 +92,20 @@ bool fldPanelRoadmapIsSyncDone(gfdTask *a1)
     return (u32)(s64)a1->workData->pRes > 4;
 }
 
-INCLUDE_ASM(fldPanelRoadmapSyncSetupAll);
+s32 fldPanelRoadmapSyncSetupAll(gfdTask *a0)
+{
+    fldPanelRoadmapRefreshView *pView = (fldPanelRoadmapRefreshView *)a0->workData;
+    if ((u32)pView->step < 7)
+    {
+        return 0;
+    }
+    if (pView->flags & 1)
+    {
+        return pView->style == pView->unk1f4;
+    }
+    return 0;
+}
+
 bool fldPanelRoadmapIsReady(fldPanelMap *a0)
 {
     return a0->pRecord->kind == 8;
@@ -62,9 +116,42 @@ INCLUDE_ASM(fldPanelRoadmapRequestEntry);
 INCLUDE_ASM(fldPanelRoadmapRequestEntryRapid);
 INCLUDE_ASM(fldPanelRoadmapRequestExit);
 INCLUDE_ASM(fldPanelRoadmapRequestExitRapid);
-INCLUDE_ASM(fldPanelRoadmapIsAnimDone);
+bool fldPanelRoadmapIsAnimDone(gfdTask *a1)
+{
+    fldPanelRoadmapRefreshView *pView = (fldPanelRoadmapRefreshView *)a1->workData;
+    gfdTask *pTarget = (gfdTask *)pView->pHeader;
+    if ((((fldPanelRoadmapViewState *)pTarget->workData)->flags & 0xC04) == 4)
+    {
+        if ((((fldPanelRoadmapViewState *)a1->workData)->flags & 0x48000000) != 0x8000000)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
 INCLUDE_ASM(fldPanelRoadmapRequestWhole);
-INCLUDE_ASM(fldPanelRoadmapIsSynced);
+bool fldPanelRoadmapIsSynced(fldPanelRoadmapSyncedView *a0)
+{
+    fldPanelRoadmapViewState *pView = a0->pView;
+    if (pView->pItem->count != 0)
+    {
+        if (!(fldPanelRoadmapWindowIsOpen() & 1) || !(fldPanelRoadmapWindowIsReady() & 1))
+        {
+            return false;
+        }
+        if ((a0->pView->flags & 0xC04) != 4)
+        {
+            return false;
+        }
+        if (pView->flags & 0x20000000)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
 INCLUDE_ASM(fldPanelRoadmapWholeSet);
 INCLUDE_ASM(fldPanelRoadmapScaleSet);
 INCLUDE_ASM(fldPanelRoadmapCheckClose);
@@ -74,10 +161,54 @@ INCLUDE_ASM(fldPanelRoadmapSelectSet);
 INCLUDE_ASM(fldPanelRoadmapStart);
 INCLUDE_ASM(fldPanelRoadmapSetLocation);
 INCLUDE_ASM(fldPanelRoadmapGetLayerNum);
-INCLUDE_ASM(fldPanelRoadMapSetLayerNum);
+gfdTask *fldPanelRoadMapSetLayerNum(gfdTask *result, s32 a1)
+{
+    if (result)
+    {
+        fldPanelRoadmapRefreshView *pView = (fldPanelRoadmapRefreshView *)result->workData;
+        if (pView->flags & 0x20)
+        {
+            pView->style = a1;
+        }
+    }
+    return result;
+}
+
+#ifdef NON_MATCHING
+// 9/12 words differ
+void fldPanelRoadMapMask(gfdTask *id, char visible)
+{
+    if (id)
+    {
+        fldPanelRoadmapViewState *pView = (fldPanelRoadmapViewState *)id->workData;
+        if (!(visible & 1))
+        {
+            pView->flags &= ~0x80;
+            id->workData->lifeTime = 0;
+        }
+        else
+        {
+            pView->flags |= 0x80;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldPanelRoadMapMask);
+#endif
+
 INCLUDE_ASM(fldPanelRoadmapMaskSetClipRadius);
-INCLUDE_ASM(fldPanelRoadmapMaskSetClipCenter);
+gfdTask *fldPanelRoadmapMaskSetClipCenter(gfdTask *result, u32 *a1)
+{
+    if (result)
+    {
+        fldPanelRoadmapRefreshView *pView = (fldPanelRoadmapRefreshView *)result->workData;
+        const f32 *pCenter = (const f32 *)a1;
+        pView->anchorX = pCenter[0];
+        pView->anchorY = pCenter[1];
+    }
+    return result;
+}
+
 INCLUDE_ASM(removerUpdate);
 INCLUDE_ASM(fldPanelRoadmapShutdown);
 INCLUDE_ASM(fldPanelQuickRoadmapGetTaskHandle);
@@ -87,11 +218,49 @@ INCLUDE_ASM(fldPanelRoadmapAllocBuffers);
 INCLUDE_ASM(fldPanelRoadmapGetTask_0);
 INCLUDE_ASM(fldPanelQuickRoadmapCreate);
 INCLUDE_ASM(quickRoadmapUpdate);
-INCLUDE_ASM(quickRoadmapShutdown);
+void quickRoadmapShutdown(gfdTask *id)
+{
+    fldPanelRoadmapQuickDrawArg *pWork = (fldPanelRoadmapQuickDrawArg *)id->workData;
+    if (pWork->pTexture)
+    {
+        gfdTextureReleaseInside((gfdName *)pWork->pTexture);
+    }
+    gfdMemFree(pWork);
+    pRoadmapTask = NULL;
+}
+
 INCLUDE_ASM(fldPanelTextureDrawCreate);
 INCLUDE_ASM(texdispUpdate);
 INCLUDE_ASM(fldPanelRoadmapDebugShutdown);
+#ifdef NON_MATCHING
+// 22/44 words differ
+void texRemover(void)
+{
+    if (pTexDispTask__fldPanelRoadmap)
+    {
+        fldPanelRoadmapTexDrawArg *pWork = (fldPanelRoadmapTexDrawArg *)pTexDispTask__fldPanelRoadmap->workData;
+        gfdTexture *pTexture = (gfdTexture *)pWork->pTexRef;
+        if (pTexture)
+        {
+            if (!(gfdTextureCheckPrepared(pTexture) & 1))
+            {
+                gfdTexture **ppTexture = (gfdTexture **)gfdMemAllocCore(8);
+                *ppTexture = pTexture;
+                gfdTaskStartCore(NULL, "remove tex", 9, 0, 0, 0, (s32 (*)(gfdTask *, f32))removerUpdate, NULL, fldPanelRoadmapShutdown, ppTexture, NULL);
+            }
+            else
+            {
+                gfdTextureReleaseInside((gfdName *)pTexture);
+            }
+        }
+        gfdTaskKill(pTexDispTask__fldPanelRoadmap);
+        pTexDispTask__fldPanelRoadmap = NULL;
+    }
+}
+#else
 INCLUDE_ASM(texRemover);
+#endif
+
 #ifdef NON_MATCHING
 // 2/10 words differ
 gfdTask *fldPanelRoadmapClearTarget(void)
@@ -105,6 +274,7 @@ gfdTask *fldPanelRoadmapClearTarget(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldPanelRoadmapClearTarget);
 #endif
@@ -160,8 +330,31 @@ void quick_primitiveDrawOT_callback(void *data, fldPanelRoadmapQuickDrawArg *a1)
     gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
     shdPrimSprite2D(&fldPanelRoadmapQuickColor, &rect, &fldPanelRoadmapQuickRect, 0.0f, (gfdTexture *)a1->pTexture, 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/64 words differ
+void quick_primitiveDrawOT_callback(void *data, fldPanelRoadmapQuickDrawArg *a1)
+{
+    gfdRect rect;
+    f32 w = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)((gfdTexture *)a1->pTexture)->handle);
+    rect.w = w;
+    f32 h = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)((gfdTexture *)a1->pTexture)->handle);
+    rect.h = h;
+    rect.x = ((f32)gfdDeviceRenderGetScreenWidth() - w) * 0.5f;
+    rect.y = ((f32)gfdDeviceRenderGetScreenHeight() - h) * 0.5f;
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 5, 1);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+    shdPrimSprite2D(&fldPanelRoadmapQuickColor, &rect, &fldPanelRoadmapQuickRect, 0.0f, (gfdTexture *)a1->pTexture, 0);
+}
 #else
 INCLUDE_ASM(quick_primitiveDrawOT_callback);
+#endif
+
 #endif
 
 INCLUDE_ASM(texdisp_primitiveDrawOT_callback);

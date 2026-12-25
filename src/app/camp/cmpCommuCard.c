@@ -1,12 +1,21 @@
 #include "include_asm.h"
 #include "app/camp/cmpCommuCard.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(cmpCommuCardEffectReset);
 INCLUDE_ASM(cmpCommuListInput);
 INCLUDE_ASM(cmpMiscInitSlotTable);
 INCLUDE_ASM(cmpCardAnimSetStep);
 INCLUDE_ASM(cmpCommuCursorEffectInit);
-INCLUDE_ASM(cmpCardMenuUpdate);
+void cmpCardMenuUpdate(cmpCardMenuWork *a0)
+{
+    cmpCommuMenuWork *menu = (cmpCommuMenuWork *)&a0->unk0[8];
+    _cmpStateBase_t *state = &a0->state;
+
+    cmpCommuCardEffectInit(menu);
+    cmpStateBaseReset(state, a0->curIdx > a0->maxIdx ? 2 : 1, 3);
+}
+
 INCLUDE_ASM(cmpCommuCardEffectInit);
 INCLUDE_ASM(cmpCommuCardEffectStart);
 INCLUDE_ASM(cmpCommuCardEffectUpdate);
@@ -30,7 +39,51 @@ void cmpMiscNoop()
 INCLUDE_ASM(cmpMiscTexReadPoll);
 INCLUDE_ASM(cmpMiscTexReadTaskDestroy);
 INCLUDE_ASM(cmpCardTexSet);
+#ifdef NON_MATCHING
+// 83/88 words differ
+void cmpCardAnimShuffleOrder(s16 *a0, s16 a1)
+{
+    f32 rate;
+    s16 idx;
+    s16 tmp;
+
+    a0[0] = 0;
+    a0[1] = 1;
+    a0[2] = 2;
+    a0[3] = 3;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (a1 + (s16)(u32)rate + 1) % 4;
+    tmp = a0[0];
+    a0[0] = a0[idx];
+    a0[idx] = tmp;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (s16)(u32)rate + 1;
+    tmp = a0[1];
+    a0[1] = a0[idx];
+    a0[idx] = tmp;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (s16)(u32)rate + 1;
+    tmp = a0[2];
+    a0[2] = a0[idx];
+    a0[idx] = tmp;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (s16)(u32)rate + 1;
+    tmp = a0[3];
+    a0[3] = a0[idx];
+    a0[idx] = tmp;
+}
+#else
 INCLUDE_ASM(cmpCardAnimShuffleOrder);
+#endif
+
 INCLUDE_ASM(cmpRandRangeInt);
 INCLUDE_ASM(cmmMiscTexUpdate);
 INCLUDE_ASM(cmpMiscTexTaskDestroy);
@@ -56,7 +109,51 @@ INCLUDE_ASM(fclScript_CALL_CONF_COOPERATION);
 INCLUDE_ASM(cmpCommuBustupObjectReleaseRefs);
 INCLUDE_ASM(cmpCommuBustupObjectDestroy);
 INCLUDE_ASM(cmpCommuGetCursorPositions);
+#ifdef NON_MATCHING
+// 83/88 words differ
+void cmpMiscShuffleIndices(s16 *a0, s16 a1)
+{
+    f32 rate;
+    s16 idx;
+    s16 tmp;
+
+    a0[0] = 0;
+    a0[1] = 1;
+    a0[2] = 2;
+    a0[3] = 3;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (a1 + (s16)(u32)rate + 1) % 4;
+    tmp = a0[0];
+    a0[0] = a0[idx];
+    a0[idx] = tmp;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (s16)(u32)rate + 1;
+    tmp = a0[1];
+    a0[1] = a0[idx];
+    a0[idx] = tmp;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (s16)(u32)rate + 1;
+    tmp = a0[2];
+    a0[2] = a0[idx];
+    a0[idx] = tmp;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656612873077393e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (s16)(u32)rate + 1;
+    tmp = a0[3];
+    a0[3] = a0[idx];
+    a0[idx] = tmp;
+}
+#else
 INCLUDE_ASM(cmpMiscShuffleIndices);
+#endif
+
 INCLUDE_ASM(cmpPersonaListUpdate);
 INCLUDE_ASM(cmpMenuPanelFrameDraw);
 INCLUDE_ASM(cmpPersonaInfoDraw);

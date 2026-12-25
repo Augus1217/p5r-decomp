@@ -12,6 +12,7 @@
 #include "app/field/fldEnvList.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(fldMiscPathGetBaseName);
 INCLUDE_ASM(fldMiscPathStripExtension);
@@ -45,8 +46,29 @@ void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
         pChild = (gfdNode *)pChild->link.next;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/28 words differ
+void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
+{
+    gfdNode_tag_110_t *pObj;
+    gfdNode *pChild;
+    bool on = flag & 1;
+
+    for (pObj = pNode->objectHead; pObj != NULL; pObj = (gfdNode_tag_110_t *)pObj->pNext)
+    {
+        ((void (*)(gfdNode_tag_110_t *, bool))pFunc)(pObj, on);
+    }
+    for (pChild = (gfdNode *)pNode->link.child; pChild != NULL; pChild = (gfdNode *)pChild->link.next)
+    {
+        objectHierarchySetting(pFunc, pChild, on);
+    }
+}
 #else
 INCLUDE_ASM(objectHierarchySetting);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -113,7 +135,18 @@ INCLUDE_ASM(fldMiscMeshCopyPhysics);
 INCLUDE_ASM(fldMiscMeshSetCulled);
 INCLUDE_ASM(fldMiscGetEulerX);
 INCLUDE_ASM(fldMiscGetEulerPitch);
-INCLUDE_ASM(fldMiscGetEulerY);
+f32 fldMiscGetEulerY(_VmathQuat *pQuat)
+{
+    f32 tmpX = ((pQuat->w * 0.0f) + pQuat->y) - (pQuat->z * 0.0f);
+    f32 tmpY = ((pQuat->w * 0.0f) + (pQuat->z * 0.0f)) - pQuat->x;
+    f32 tmpZ = (pQuat->w + (pQuat->x * 0.0f)) - (pQuat->y * 0.0f);
+    f32 tmpW = ((pQuat->x * 0.0f) + (pQuat->y * 0.0f)) + pQuat->z;
+    f32 dirX = (((tmpW * pQuat->x) + (tmpX * pQuat->w)) - (tmpY * pQuat->z)) + (tmpZ * pQuat->y);
+    f32 dirZ = (((tmpW * pQuat->z) + (tmpZ * pQuat->w)) - (tmpX * pQuat->y)) + (tmpY * pQuat->x);
+
+    return j_atan2f_got(dirX, dirZ);
+}
+
 INCLUDE_ASM(fldMiscGetEulerYaw);
 INCLUDE_ASM(fldMiscGetEulerZ);
 INCLUDE_ASM(fldMiscGetEulerRoll);
@@ -417,8 +450,23 @@ void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 
     pDst->y = 0.0f;
     pDst->z = z;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 *pSrc1)
+{
+    pDst->x = pSrc0->x - pSrc1->x;
+    pDst->y = pSrc0->y - pSrc1->y;
+    f32 z0 = pSrc0->z;
+    f32 z1 = pSrc1->z;
+    pDst->y = 0.0f;
+    pDst->z = z0 - z1;
+}
 #else
 INCLUDE_ASM(fldVec3SubXZPlane);
+#endif
+
 #endif
 
 #endif
@@ -574,8 +622,25 @@ f32 fldMiscRandFloat(f32 a1)
     rate.bits = (gfdRand() >> 9) | 0x3F800000;
     return (rate.value - 1.0f) * a1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/16 words differ
+f32 fldMiscRandFloat(f32 a1)
+{
+    union
+    {
+        u32 bits;
+        f32 value;
+    } rate;
+
+    rate.bits = (gfdRand() >> 9) | 0x3F800000;
+    return (rate.value - 1.0f) * a1;
+}
 #else
 INCLUDE_ASM(fldMiscRandFloat);
+#endif
+
 #endif
 
 #endif
@@ -649,8 +714,43 @@ void fldSetSlotActive(fldSlotEntry *a0, char a1)
     }
     pRecord->flags = flags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/20 words differ
+void fldSetSlotActive(fldSlotEntry *a0, char a1)
+{
+    fldSlotRecord *pRecord = a0->pRecord;
+    s16 flags = pRecord->flags;
+
+    if (!(a1 & 1))
+    {
+        if (!(flags & 8))
+        {
+            return;
+        }
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = pRecord->hitIndex;
+        pRecord->scale = 0.0f;
+        flags = (flags & ~0x18) | 0x10;
+    }
+    else
+    {
+        if (flags & 8)
+        {
+            return;
+        }
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = pRecord->hitIndex;
+        pRecord->scale = 1.0f;
+        flags |= 0x18;
+    }
+    pRecord->flags = flags;
+}
 #else
 INCLUDE_ASM(fldSetSlotActive);
+#endif
+
 #endif
 
 #endif

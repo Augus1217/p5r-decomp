@@ -68,8 +68,33 @@ void resrcLODSetHierarchyAlpha(resrcLODHierarchy *pHierarchy, f32 alpha)
         resrcLODSetHierarchyAlpha(pChild, alpha);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/32 words differ
+void resrcLODSetHierarchyAlpha(resrcLODHierarchy *pHierarchy, f32 alpha)
+{
+    resrcLODMaterialLink *pLink;
+    resrcLODHierarchy *pChild;
+    resrcLODMaterial *pMaterial;
+
+    for (pLink = pHierarchy->pMaterialLink; pLink != NULL; pLink = (resrcLODMaterialLink *)pLink->pNext)
+    {
+        if (pLink->type == 4)
+        {
+            pMaterial = (resrcLODMaterial *)pLink->pMaterial;
+            gfdMaterialSetLodAlpha(pMaterial, pMaterial->colorR, pMaterial->colorG, pMaterial->colorB, alpha);
+        }
+    }
+    for (pChild = pHierarchy->pChild; pChild != NULL; pChild = *(resrcLODHierarchy **)pChild->unke0)
+    {
+        resrcLODSetHierarchyAlpha(pChild, alpha);
+    }
+}
 #else
 INCLUDE_ASM(resrcLODSetHierarchyAlpha);
+#endif
+
 #endif
 
 #endif

@@ -4,6 +4,7 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLPolygonWind.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
 
 void gfdThJobEPLPolygonGlitterBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2)
 {
@@ -22,6 +23,7 @@ void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
     a0->pParams = (s64)a1;
     a0->resId = global->gfdRenderEffectFlags;
 }
+
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup);
 #endif
@@ -261,6 +263,7 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
     a0->pParams = (s64)a1;
     a0->resId = appResrcSysBase->gfdRenderEffectFlags;
 }
+
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup);
 #endif
@@ -308,8 +311,27 @@ void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEP
     a0->pPolyWind = (s64)pPolyWind;
     a0->windSize = global->gfdRenderEffectFlags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/28 words differ
+void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEPLPolygonWind *pPolyWind)
+{
+    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pPolyWind->material);
+    u64 *entry = &gfdThJobWindFuncTable[3 * (u64)(u32)pPolyWind->type];
+    u64 *pAlt = entry + 1;
+    u64 *pFunc = entry + 2;
+    if (assetType == 1) {
+        pFunc = pAlt;
+    }
+    a0->windData = *pFunc;
+    a0->pPolyWind = (s64)pPolyWind;
+    a0->windSize = appResrcSysBase->gfdRenderEffectFlags;
+}
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdateSetup);
+#endif
+
 #endif
 
 s64 gfdThJobEPLPolygonWindCreateJobData()
@@ -356,12 +378,85 @@ void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
     }
     a0->mode = global->gfdJobDefaultId;
 }
+
+#else
+#ifdef NON_MATCHING
+// 32/32 words differ
+void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
+{
+    a0->pData = (s64)a1;
+    gfdGlobal *global = appResrcSysBase;
+    a0->pRunFunc = (s64)gfdThJobRunFunc;
+    a0->param = global->gfdRenderEffectFlags;
+    a0->state = 8;
+    gfdThJobSourceExt *pExt = a1->pExt;
+    s64 state = 10;
+    if (pExt != NULL && (global->flags.byte[0] & 1) != 0 && (a1->kind == 1 || (pExt->flags & 0x80) != 0)) {
+        a0->state = 9;
+        state = 11;
+    }
+    if ((a1->flags & 0x80) != 0) {
+        a0->state = state;
+    }
+    a0->mode = global->gfdJobDefaultId;
+}
 #else
 INCLUDE_ASM(gfdThJobInit_0);
 #endif
 
+#endif
+
 INCLUDE_ASM(gfdThJobGeometryCreateJobData);
+#ifdef NON_MATCHING
+// 44/76 words differ
+void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc)
+{
+    if (desc->pBuf != NULL) {
+        gfdGpuBufferRelease((gfdGpuBuffer *)desc->pBuf->pBuffer);
+        if (desc->pBuf != NULL) {
+            gfdMemFree(desc->pBuf);
+            desc->pBuf = NULL;
+        }
+    }
+    if (desc->pVb != NULL) {
+        gfdGpuBufferRelease((gfdGpuBuffer *)desc->pVb->pBuffer);
+        if (desc->pVb != NULL) {
+            gfdMemFree(desc->pVb);
+            desc->pVb = NULL;
+        }
+    }
+    gfdThJobReleaseCache *pCache = desc->pCache;
+    if (pCache != NULL) {
+        if (pCache[1].pBuffer != NULL) {
+            gfdGpuBufferRelease((gfdGpuBuffer *)pCache[1].pBuffer);
+        } else if (pCache->pData != 0) {
+            gfdMemFree((void *)pCache->pData);
+            desc->pCache->pData = 0;
+        }
+        if (desc->pCache != NULL) {
+            gfdMemFree(desc->pCache);
+            desc->pCache = NULL;
+        }
+    }
+    gfdThJobReleaseTemp *pTemp = desc->pTemp;
+    if (pTemp != NULL) {
+        if (pTemp[1].pBuffer != NULL) {
+            gfdGpuBufferRelease((gfdGpuBuffer *)pTemp[1].pBuffer);
+        } else if (pTemp->pData != 0) {
+            gfdMemFree((void *)pTemp->pData);
+            desc->pTemp->pData = 0;
+        }
+        if (desc->pTemp != NULL) {
+            gfdMemFree(desc->pTemp);
+            desc->pTemp = NULL;
+        }
+    }
+    gfdMemFree(desc);
+}
+#else
 INCLUDE_ASM(gfdThJobGeometryReleaseJobData);
+#endif
+
 INCLUDE_ASM(gfdThJobMaterialPacketMake);
 INCLUDE_ASM(gfdThJobSetMaterial);
 void *gfdThJobMaterialCreateJobData(gfdMaterial *pMaterial)
@@ -417,4 +512,69 @@ INCLUDE_ASM(gfdThJobListUpdate);
 INCLUDE_ASM(gfdArg0SetGameOther);
 INCLUDE_ASM(gfdThJobListPrune);
 INCLUDE_ASM(gfdThJobListSortAsc);
+#ifdef NON_MATCHING
+// 47/60 words differ
+sub_1003B50_ret_t *gfdThJobListSortDesc(gfdThJobListLink *a0)
+{
+    if (a0 == NULL) {
+        return (sub_1003B50_ret_t *)a0;
+    }
+    s64 *pLink = &a0->pNext;
+    gfdThJobListLink *pSecond = (gfdThJobListLink *)a0->pNext;
+    if (pSecond == NULL) {
+        return (sub_1003B50_ret_t *)a0;
+    }
+    gfdThJobListLink *pFast = (gfdThJobListLink *)pSecond->pNext;
+    if (pFast != NULL) {
+        for (;;) {
+            gfdThJobListLink *pStep = (gfdThJobListLink *)pFast->pNext;
+            gfdThJobListLink *pPrev = pSecond;
+            if (pStep == NULL) {
+                pLink = &pSecond->pNext;
+                pSecond = (gfdThJobListLink *)pSecond->pNext;
+                break;
+            }
+            pFast = (gfdThJobListLink *)pStep->pNext;
+            pSecond = (gfdThJobListLink *)pSecond->pNext;
+            if (pFast == NULL) {
+                pLink = &pPrev->pNext;
+                break;
+            }
+        }
+    }
+    *pLink = 0;
+    sub_1003B50_ret_t *pLeft = gfdThJobListSortDesc(a0);
+    sub_1003B50_ret_t *pRight = gfdThJobListSortDesc(pSecond);
+    sub_1003B50_ret_t head;
+    sub_1003B50_ret_t *pTail = &head;
+    sub_1003B50_ret_t *pRest0 = pRight;
+    sub_1003B50_ret_t *pRest1 = pLeft;
+    if (pLeft != NULL && pRight != NULL) {
+        do {
+            if (pLeft->unk40->unk18 >= pRight->unk40->unk18) {
+                pTail->unk30 = (s64)pLeft;
+                pRest1 = (sub_1003B50_ret_t *)pLeft->unk30;
+                pRest0 = pRight;
+                pTail = pLeft;
+                if (pRest1 == NULL) {
+                    break;
+                }
+            } else {
+                pTail->unk30 = (s64)pRight;
+                pRest0 = (sub_1003B50_ret_t *)pRight->unk30;
+                pRest1 = pLeft;
+                pTail = pRight;
+            }
+            pRight = pRest0;
+            pLeft = pRest1;
+        } while (pRest0 != NULL);
+    }
+    if (pRest1 == NULL) {
+        pRest1 = pRest0;
+    }
+    pTail->unk30 = (s64)pRest1;
+    return (sub_1003B50_ret_t *)head.unk30;
+}
+#else
 INCLUDE_ASM(gfdThJobListSortDesc);
+#endif

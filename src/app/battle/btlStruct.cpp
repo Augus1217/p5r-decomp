@@ -13,13 +13,53 @@ INCLUDE_ASM(itfMesManagerBindTaskRef);
 INCLUDE_ASM(btlInputListBuild);
 INCLUDE_ASM(btlSwitchBindingPush);
 INCLUDE_ASM(btlSpriteGetRect);
+#ifdef NON_MATCHING
+// 9/19 words differ
+void btlInputSwitchEnable(btlGuiAuthenticCommandAnimTbl2 *a0, s32 a1)
+{
+    fldInputHandle **pHandles = (fldInputHandle **)a0->pHandles;
+    if ((appInputSwitchGetBit((appInputSwitch *)pHandles[a1], 0) & 1) != 0) {
+        pHandles = (fldInputHandle **)a0->pHandles;
+        fldInputHandleEnable(pHandles[a1]);
+    }
+}
+#else
 INCLUDE_ASM(btlInputSwitchEnable);
+#endif
+
 INCLUDE_ASM(btlInputSwitchDisable);
 INCLUDE_ASM(btlKeyhelpBuild);
 INCLUDE_ASM(btlSwitchListPush);
 INCLUDE_ASM(btlSpriteSlotFlush);
+#ifdef NON_MATCHING
+// 10/21 words differ
+void btlInputSlotEnable(btlGuiGunSelectCursorShow *a0, s32 a1)
+{
+    btlSwitchEntry *pEntries = (btlSwitchEntry *)a0->pEntries;
+    if ((appInputSwitchGetBit((appInputSwitch *)pEntries[a1].pRef, 0) & 1) == 0) {
+        return;
+    }
+    pEntries = (btlSwitchEntry *)a0->pEntries;
+    fldInputHandleEnable((fldInputHandle *)pEntries[a1].pRef);
+}
+#else
 INCLUDE_ASM(btlInputSlotEnable);
+#endif
+
+#ifdef NON_MATCHING
+// 10/21 words differ
+void btlInputSlotDisable(btlGuiGunSelectCursorHide *a0, s32 a1)
+{
+    btlSwitchEntry *pEntries = (btlSwitchEntry *)a0->pEntries;
+    if ((appInputSwitchGetBit((appInputSwitch *)pEntries[a1].pRef, 0) & 1) == 0) {
+        pEntries = (btlSwitchEntry *)a0->pEntries;
+        fldInputHandleDisable((fldInputHandle *)pEntries[a1].pRef);
+    }
+}
+#else
 INCLUDE_ASM(btlInputSlotDisable);
+#endif
+
 INCLUDE_ASM(btlCtrlTopBind);
 INCLUDE_ASM(btlCtrlTopInputEnable);
 INCLUDE_ASM(btlCtrlTopInputDisable);
@@ -29,11 +69,23 @@ INCLUDE_ASM(btlRushInputDisable);
 INCLUDE_ASM(btlStructBindGuardInputs);
 INCLUDE_ASM(btlStructInitSelect);
 INCLUDE_ASM(btlArgTestButtonState);
-INCLUDE_ASM(btlArgSetListValue);
+void btlArgSetListValue(btlArgBindList *list, s32 value)
+{
+    if (list->pBind != nullptr) {
+        list->bindId = value;
+        fldInputListSetCount(list->pBind, value);
+    }
+}
+
 INCLUDE_ASM(btlStructRebuildBindings);
 INCLUDE_ASM(btlOrderBindSwitch);
 INCLUDE_ASM(btlArgGetSpriteRect);
-INCLUDE_ASM(btlArgClearHandle);
+void btlArgClearHandle(btlSpriteSlotHandleArg *args, s32 index)
+{
+    btlSwitchEntry *pSlots = (btlSwitchEntry *)args->pSlots;
+    fldInputHandleEnable((fldInputHandle *)pSlots[index].pRef);
+}
+
 INCLUDE_ASM(btlStructBindKeyRange);
 INCLUDE_ASM(btlStructBindFullScreen);
 INCLUDE_ASM(btlInputBindTable);

@@ -31,8 +31,31 @@ void itfMsgDrawWindow(f32 time)
         itfMsgDrawEffect(time);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/28 words differ
+void itfMsgDrawWindow(f32 time)
+{
+    s64 result;
+    s16 mask;
+
+    result = itfMesManagerGetActiveMask();
+    mask = result;
+    if (mask & 1) {
+        result = itfMsgDrawEffect(time);
+    }
+    if (mask & 0x40) {
+        itfMsgDrawRotated(result, time);
+    }
+    if (mask & 0x400) {
+        itfMsgDrawEffect(time);
+    }
+}
 #else
 INCLUDE_ASM(itfMsgDrawWindow);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -47,8 +70,24 @@ gfdTask *mesInitReadTaskStart(gfdTask *a_ParentTaskID)
     gfdDevMemSetZero(work, 4);
     return gfdTaskStartCore(a_ParentTaskID, "MES_DATA_READ", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))itfMsgFontLoadUpdate, NULL, (void(*)(gfdTask *))itfMesManagerInitFinish, work, NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/32 words differ
+gfdTask *mesInitReadTaskStart(gfdTask *a_ParentTaskID)
+{
+    void *work = gfdMemAllocCore(4);
+
+    if (work == NULL) {
+        return NULL;
+    }
+    gfdDevMemSetZero(work, 4);
+    return gfdTaskStartCore(a_ParentTaskID, "MES_DATA_READ", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))itfMsgFontLoadUpdate, NULL, (void (*)(gfdTask *))itfMesManagerInitFinish, work, NULL);
+}
 #else
 INCLUDE_ASM(mesInitReadTaskStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfMsgFontLoadUpdate);
@@ -77,8 +116,24 @@ void itfMsgDrawEffectEnable(char flag)
         itfMsgProcWinFlag &= ~1;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/20 words differ
+void itfMsgDrawEffectEnable(char flag)
+{
+    if (flag & 1) {
+        if ((itfMsgProcWinFlag & 1) == 0) {
+            itfMsgProcWinFlag |= 1;
+        }
+    } else if (itfMsgProcWinFlag & 1) {
+        itfMsgProcWinFlag &= ~1;
+    }
+}
 #else
 INCLUDE_ASM(itfMsgDrawEffectEnable);
+#endif
+
 #endif
 
 gfdTask *itfMsgProcWinGetCenterPos(u32 *a1, u32 *a2)

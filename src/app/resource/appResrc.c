@@ -70,8 +70,28 @@ appResrcRelocBlock *appResrcRelocDataClone(appResrcRelocBlock *pSrc)
     }
     return pDst;
 }
+
 #else
-INCLUDE_ASM(appResrcRelocDataClone);
+appResrcRelocBlock *appResrcRelocDataClone(appResrcRelocBlock *pSrc)
+{
+    appResrcRelocBlock *pClone;
+
+    if (pSrc == NULL)
+    {
+        return NULL;
+    }
+    pClone = (appResrcRelocBlock *)gfdMemCalloc(1, (u32)pSrc->size);
+    if (pClone != NULL)
+    {
+        gfdDevMemCopy(pClone, pSrc, (u32)pSrc->size);
+        pClone->section0Offset = (s64)((u8 *)pClone + ((s64)pSrc - pSrc->section0Offset));
+        pClone->section1Offset = (s64)((u8 *)pClone + ((s64)pSrc - pSrc->section1Offset));
+        pClone->section2Offset = (s64)((u8 *)pClone + ((s64)pSrc - pSrc->section2Offset));
+        pClone->section3Offset = (s64)((u8 *)pClone + ((s64)pSrc - pSrc->section3Offset));
+    }
+    return pClone;
+}
+
 #endif
 
 void fldFreeIfSet(void * pData)

@@ -3,6 +3,10 @@
 #include "app/system/drawTask/drawTask.h"
 #include "target/core/src/graphics/gfdRender_2.h"
 #include "app/shared/shdPersona.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/gfdGeometry.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/animation/gfdAnimationController.h"
 
 INCLUDE_ASM(shdModelUIProc);
 INCLUDE_ASM(shdModelUIDelete);
@@ -27,6 +31,7 @@ char shdModelUIRegistSync(gfdTask *id)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(shdModelUIRegistSync);
 #endif
@@ -43,6 +48,7 @@ char shdModelUIAnimeSync(gfdTask *id)
 
     return !(work->unk0[0] & 0x20);
 }
+
 #else
 INCLUDE_ASM(shdModelUIAnimeSync);
 #endif
@@ -71,7 +77,12 @@ void shdModelUIMaskEnd(void)
 }
 
 INCLUDE_ASM(cmpBGSetColor);
-INCLUDE_ASM(shdModelUISetDefCameraMain);
+void shdModelUISetDefCameraMain(void)
+{
+    f32 unset;
+    modelUICameraSet(1, 0.0f, 0.0f, 300.0f, unset, 0.0f, 0.0f, 0.0f, 1.0f, 25.0f);
+}
+
 INCLUDE_ASM(shdModelUISetDefCamera);
 INCLUDE_ASM(modelUICameraSet);
 void shdModelUIGetDefCameraPos(shdModelUIDefCamPos *a0)
@@ -81,7 +92,28 @@ void shdModelUIGetDefCameraPos(shdModelUIDefCamPos *a0)
 }
 
 INCLUDE_ASM(shdModelUISetPos);
+#ifdef NON_MATCHING
+// 31/76 words differ
+void shdModelUISetGeometryVisibleByNodeName(gfdMesh *pMesh, char *pNodeName, char visible)
+{
+    if (pMesh != 0 && pMesh->hierarchy != 0) {
+        gfdNode *pNode = gfdNodeFindHierarchyByName(pMesh->hierarchy, pNodeName);
+        if (pNode != 0) {
+            for (gfdGeometry *pGeom = pNode->objectTail; pGeom != 0; pGeom = (gfdGeometry *)pGeom->object.prev) {
+                if (pGeom->object.id == 4) {
+                    s32 current = gfdGeometryIsVisible((appResrcGeometry *)pGeom) & 1;
+                    if (current != (visible & 1)) {
+                        gfdGeometrySetVisible(pGeom, visible & 1);
+                    }
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(shdModelUISetGeometryVisibleByNodeName);
+#endif
+
 INCLUDE_ASM(shdModelUIGetNodeMatrix);
 INCLUDE_ASM(shdModelUIGetCameraRot);
 INCLUDE_ASM(shdModelUIGetPatternData);

@@ -4,7 +4,24 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(cmpDrawParticleUpdate);
-INCLUDE_ASM(cmpParticleEmitterUpdateStub);
+f32 cmpParticleEmitterUpdateStub(cmpCountdown *a0)
+{
+    f32 rate = 0.0f;
+
+    if (a0->enabled)
+    {
+        if (a0->elapsed >= (f32)a0->limit)
+        {
+            rate = 1.0f;
+        }
+        else if (a0->elapsed >= 0.0f)
+        {
+            rate = a0->elapsed / (f32)a0->limit;
+        }
+    }
+    return rate;
+}
+
 bool cmpCountdownReached(cmpCountdown *a0, s32 a1)
 {
     if (!a0->enabled)
@@ -35,6 +52,7 @@ s64 cmpPoolAllocEntries(cmpPool *a0, s32 a1, u32 *a2)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(cmpPoolAllocEntries);
 #endif
@@ -55,6 +73,7 @@ u16 *cmpPoolAllocIndices(cmpPool *a0, s32 a1)
     a0->indexCount = indexCount + a1;
     return result;
 }
+
 #else
 INCLUDE_ASM(cmpPoolAllocIndices);
 #endif
@@ -72,7 +91,57 @@ void cmpPoolCopyEntries(cmpPool *a0, s64 a1, u32 a2, u32 a3)
 
 INCLUDE_ASM(cmpBuffersCreate);
 INCLUDE_ASM(cmpBuffersDestroy);
+#ifdef NON_MATCHING
+// 28/56 words differ
+void cmpReleaseBuffers(cmpBuffers *a0)
+{
+    s32 flags = a0->flags;
+
+    if (!(flags & 1))
+    {
+        return;
+    }
+    a0->flags = (flags & ~3) | 2;
+    if (flags & 8)
+    {
+        if (a0->pData)
+        {
+            gfdMemFree((void *)a0->pData);
+            a0->pData = 0;
+        }
+        if (a0->pCache)
+        {
+            gfdMemFree((void *)a0->pCache);
+            a0->pCache = 0;
+        }
+        if (a0->pExtra)
+        {
+            gfdMemFree((void *)a0->pExtra);
+            a0->pExtra = 0;
+        }
+        a0->flags &= ~8;
+    }
+    if (a0->pNext)
+    {
+        a0->pNext->pPrev = (s64)a0->pPrev;
+    }
+    if (a0->pPrev)
+    {
+        a0->pPrev->pNext = (s64)a0->pNext;
+    }
+    if (cmpBuffersTail == a0)
+    {
+        cmpBuffersTail = a0->pPrev;
+    }
+    if (cmpBuffersHead == a0)
+    {
+        cmpBuffersHead = (cmpBuffers *)a0->pNext;
+    }
+}
+#else
 INCLUDE_ASM(cmpReleaseBuffers);
+#endif
+
 INCLUDE_ASM(cmpEntryInit);
 INCLUDE_ASM(cmpQuadBufferSetQuad);
 void cmpMarkDirty(u32 *a0)

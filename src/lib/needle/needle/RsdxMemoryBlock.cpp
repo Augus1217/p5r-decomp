@@ -13,6 +13,7 @@ hh::needle::RsdxMemoryBlock::RsdxMemoryBlock()
     m_pBuffer = nullptr;
     m_HeapId = 3;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle15RsdxMemoryBlockC1Ev);
 #endif
@@ -33,6 +34,7 @@ hh::needle::RsdxMemoryBlock::~RsdxMemoryBlock()
     m_Busy = 0;
     m_HeapId = 3;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle15RsdxMemoryBlockD1Ev);
 #endif

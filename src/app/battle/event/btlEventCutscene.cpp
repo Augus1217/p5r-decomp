@@ -13,8 +13,32 @@ void btl::event::Cutscene::SetInvokeAndTargetList(gfw::PointerList<gfw::SmartPoi
 }
 
 INCLUDE_ASM(_ZN3btl5event8Cutscene6CreateEPKcPKN3gfw11PointerListINS4_12SmartPointerINS_6ActionEEEEESB_PKNS0_17CutsceneParameterE);
+#ifdef NON_MATCHING
+// 4/43 words differ
+btl::event::Cutscene::~Cutscene()
+{
+    if (m_pExe != nullptr)
+    {
+        m_pExe->dtor_del();
+        m_pExe = nullptr;
+    }
+    if (m_sFileName != nullptr)
+    {
+        gfdMemFree(m_sFileName);
+        m_sFileName = nullptr;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl5event8CutsceneD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 3/24 words differ
+// D0 is emitted with the D1 definition above
+#else
 INCLUDE_ASM(_ZN3btl5event8CutsceneD0Ev);
+#endif
+
 void btl::event::Cutscene::Start() const
 {
     m_pExe->Start();
@@ -28,6 +52,7 @@ char btl::event::Cutscene::IsEnd() const
         return 1;
     return (char)m_pExe->IsEnd();
 }
+
 #else
 INCLUDE_ASM(_ZNK3btl5event8Cutscene5IsEndEv);
 #endif
@@ -56,8 +81,40 @@ char btl::event::Cutscene::IsReady() const
     }
     return m_pExe->IsReady();
 }
+
+#else
+#ifdef NON_MATCHING
+// 32/46 words differ
+char btl::event::Cutscene::IsReady() const
+{
+    if (m_bReadFile == 0)
+    {
+        if ((gfdDevFileCheckEnd(m_hFile) & 1) != 0)
+        {
+            if (m_bReadFile == 0)
+            {
+                btl::event::Cutscene *pThis = const_cast<btl::event::Cutscene *>(this);
+                pThis->m_bReadFile = 1;
+                btl::event::CutsceneData *pData = new btl::event::CutsceneData();
+                pData->SetFilename((const char *)m_sFileName);
+                pData->ReadData(gfdDevFileGetData(m_hFile, &pThis->m_nFileSize));
+                m_pExe->m_pData = pData;
+                pData->SortData();
+                m_pExe->Load();
+                gfdDevFileRelease(m_hFile);
+            }
+        }
+        else
+        {
+            return 0;
+        }
+    }
+    return m_pExe->IsReady();
+}
 #else
 INCLUDE_ASM(_ZNK3btl5event8Cutscene7IsReadyEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl5event8Cutscene6UpdateEPNS_7PackageEf);

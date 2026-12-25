@@ -2,6 +2,7 @@
 #include "app/field/fldEffectExt.h"
 #include "app/graphics/sprite/sprMain.h"
 #include "app/sound/soundApp.h"
+#include "app/field/fldMission_3.h"
 
 INCLUDE_ASM(fldEffectInit_0);
 s64 fldEffectGetSize(void)

@@ -7,6 +7,9 @@
 #include "app/facility/fclCombineCmb.h"
 #include "app/shared/shdPersona.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/facility/combine/fclCmbResult.h"
+#include "app/facility/combine/fclCmbRootColor.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(fclCombineCreateInputResult);
 INCLUDE_ASM(fclCombineCreateInputResultNetwork);
@@ -46,7 +49,15 @@ bool fclCmbSkillEffectCheckActive(fclCmbSkillEffectTask *a0)
 }
 
 INCLUDE_ASM(fclCmbMiscSetResultFlag);
-INCLUDE_ASM(fclCmbMiscTestResultFlag);
+s32 fclCmbMiscTestResultFlag(gfdTask *result, u32 a1)
+{
+    if (result)
+    {
+        return (u32)(u64)result->workData->pList & a1;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fclCmbMiscClearResultFlag);
 INCLUDE_ASM(fclCombineGetMsgID);
 INCLUDE_ASM(fclCombineSetStateTask);
@@ -157,6 +168,22 @@ s64 j_fclCmbPublicStart(s64 a1, s64 a2)
 INCLUDE_ASM(fclCombinePersonaViewStart);
 INCLUDE_ASM(fclCombineSkillAddStatusInit);
 INCLUDE_ASM(fclCmbRootFadeDraw);
+#ifdef NON_MATCHING
+// 22/36 words differ
+void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *a1)
+{
+    if (gfdTaskFindByName("fclCombine") && (a1->enabled & 1) != 0 && shdPersonaStatusChkEnabled((gfdTask *)a1->pStatusTask) && !shdPersonaStatusChkFlag27((gfdTask *)a1->pStatusTask))
+    {
+        fclCombineResultCursorWork *pWork = (fclCombineResultCursorWork *)a1->pFlags;
+        if (pWork->cursorIndex == pWork->entryCount - 1)
+        {
+            fclCmbRootDrawIconPanel((fclIconInfo *)a1->pIcon, 0x56, fclCmbRootGetDrawTarget(), 0.0f, 0.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fclCombineRenderCallbackLow);
+#endif
+
 INCLUDE_ASM(fclCombineRenderCallbackHigh);
 INCLUDE_ASM(fclCmbRootHelpTaskDraw);

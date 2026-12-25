@@ -13,7 +13,18 @@
 
 INCLUDE_ASM(fldEmyBasePathEntry);
 INCLUDE_ASM(fldEmyBasePathRun);
-INCLUDE_ASM(fldEmyBaseUpdateStopTimer);
+void fldEmyBaseUpdateStopTimer(fldEmyBaseStopState *a0, f32 a1)
+{
+    f32 stopTimer = a0->stopTimer;
+    if (stopTimer > 0.0f) {
+        f32 next = stopTimer - a1;
+        a0->stopTimer = next;
+        if (next <= 0.0f) {
+            a0->flags |= 0x10;
+        }
+    }
+}
+
 INCLUDE_ASM(fldEmyBaseGreetUpdate);
 s32 fldEmyBasePathExit(fldUnit_t *pData)
 {
@@ -125,8 +136,40 @@ s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *a0)
     }
     return (fldEnemyCheckSummon((fldEnemyEnableUnit *)a0) & 1) ? 8 : 9;
 }
+
+#else
+#ifdef NON_MATCHING
+// 41/56 words differ
+s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *a0)
+{
+    fldEmyBaseTargetTasks *pWork = a0->pWork;
+    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)a0->pMainWork;
+    if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) != 0) {
+        if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTargetTask, pWork->targetUid) & 1) == 0) {
+            pWork->pTargetTask = 0;
+            pWork->targetUid = 0;
+        }
+    } else {
+        pWork->pTask = 0;
+        pWork->taskUid = 0;
+        if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTargetTask, pWork->targetUid) & 1) == 0) {
+            pWork->pTargetTask = 0;
+            pWork->targetUid = 0;
+        }
+    }
+    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)a0) & 1) != 0 && fldEnemyCheckPathValid((gfdTask *)pMainWork->pPathTask)) {
+        return -1;
+    }
+    if ((fldUnitCheckWait((fldUnit_t *)a0) & 1) == 0 || pWork->pTask != 0 || pWork->pTargetTask != 0) {
+        return -1;
+    }
+    bool summon = fldEnemyCheckSummon((fldEnemyEnableUnit *)a0) & 1;
+    return summon ? 8 : 9;
+}
 #else
 INCLUDE_ASM(fldEmyBaseOutTrans);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEmyBaseApprEntry);
@@ -193,7 +236,16 @@ INCLUDE_ASM(fldEmyBaseNtcExit);
 INCLUDE_ASM(fldEmyBaseNtcTrans);
 INCLUDE_ASM(fldEmyBaseIdleEntry);
 INCLUDE_ASM(fldEmyBaseIdleRun);
-INCLUDE_ASM(fldEmyBaseTickTimer);
+bool fldEmyBaseTickTimer(fldEmyBaseTimer *a0, f32 a1)
+{
+    f32 timer = a0->timer;
+    if (timer < 30.0f) {
+        timer = timer + a1;
+        a0->timer = timer;
+    }
+    return timer >= 30.0f;
+}
+
 INCLUDE_ASM(fldEmyBaseStopTask);
 INCLUDE_ASM(fldEmyBaseApproachTrans);
 bool fldEmyBaseCheckTimeOver(fldEmyBaseTimeTimer *a0)
@@ -235,4 +287,15 @@ void fldEmyBaseClearStateBits(fldEmyBaseStateBits *a0)
     }
 }
 
+#ifdef NON_MATCHING
+// 7/20 words differ
+void fldEmyBaseReleaseTask(fldEmyBaseTask *a0, bool a1)
+{
+    bool exists = fldLocalCheckTaskExist((gfdTask *)a0->pTask, a0->taskId) & 1;
+    if (exists) {
+        fldRingBufRelease((gfdTask *)a0->pTask, a1);
+    }
+}
+#else
 INCLUDE_ASM(fldEmyBaseReleaseTask);
+#endif

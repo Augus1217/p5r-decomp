@@ -3,6 +3,8 @@
 #include "app/system/font/itfMsg.h"
 #include "app/system/font/msgClipper.h"
 #include "app/shared/shdPersona.h"
+#include "app/system/font/itfMesManager.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(mesMiscInit);
 #ifdef NON_MATCHING
@@ -72,6 +74,7 @@ void mesMsgStatusReset(mesMsgStatus_s *pStatus)
         pStatus[1].unk6[1] = 0;
     }
 }
+
 #else
 INCLUDE_ASM(mesMsgStatusReset);
 #endif
@@ -92,7 +95,20 @@ INCLUDE_ASM(mesMiscStartMessageWait);
 INCLUDE_ASM(mesMiscStartSlotMessageSelect);
 INCLUDE_ASM(mesMiscCreateSlotRequest);
 INCLUDE_ASM(mesMiscSetSlotValue);
-INCLUDE_ASM(mesGetSelMessagePosSetId);
+s32 mesGetSelMessagePosSetId(char Id)
+{
+    if ((u8)Id > 7)
+    {
+        return -1;
+    }
+    mesMessageSetInfo *pInfo = mesMiscWork.pSetInfo[(u8)Id];
+    if (pInfo == NULL || pInfo->id < 0)
+    {
+        return -1;
+    }
+    return itfMesMngGetSelectNo(pInfo->id);
+}
+
 s32 mesGetLastSelMessagePosSetId(char Id)
 {
     if ((u8)Id <= 7)
@@ -125,6 +141,7 @@ s32 mesMiscGetSlotValue(s64 slot)
     }
     return mesMiscWork.selectState[(u8)slot];
 }
+
 #else
 INCLUDE_ASM(mesMiscGetSlotValue);
 #endif
@@ -203,6 +220,7 @@ s32 mesStartSelMessage(s32 SelMsgNo)
 {
     return (s32)mesSetMessageInvalid(&mesMiscWork.activeIndex, SelMsgNo);
 }
+
 #else
 INCLUDE_ASM(mesStartSelMessage);
 #endif
@@ -211,12 +229,139 @@ INCLUDE_ASM(mesStartSelMessage);
 
 INCLUDE_ASM(mesSetMessageInvalid);
 INCLUDE_ASM(mesEndMessageExSetId);
-INCLUDE_ASM(mesEndMessageSetId);
+s32 mesEndMessageSetId(char Id)
+{
+    if ((u8)Id > 7)
+    {
+        return 0;
+    }
+    mesMessageUpdateState *pState = (mesMessageUpdateState *)mesMiscWork.pSetInfo[(u8)Id];
+    if (pState == NULL || pState->msgId < 0)
+    {
+        return 0;
+    }
+    itfMesMngSetPhase(pState->msgId, 0);
+    itfMesMngMsgWndCls(pState->msgId);
+    itfMesManagerFlagUpdate((u32)pState->msgId, 1);
+    itfMesMngMarkBitStat(pState->msgId, 0x800000);
+    itfMesMngMarkBitStat(pState->msgId, 0x100000);
+    *(s16 *)&pState->state = 256;
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// 35/44 words differ
+s32 mesEndSelMessageSetId(char Id)
+{
+    u8 slot = Id;
+    if (slot > 7)
+    {
+        return 0;
+    }
+    mesMessageUpdateState *pState = (mesMessageUpdateState *)mesMiscWork.pSetInfo[slot];
+    if (pState == NULL || pState->msgId < 0)
+    {
+        return 0;
+    }
+    itfMesMngRequestSelectRelease(pState->msgId);
+    mesMessageUpdateState *pSel = (mesMessageUpdateState *)mesMiscWork.pSetInfo[slot];
+    if (pSel != NULL)
+    {
+        itfMesMngClearBitStat(pSel->msgId, 0x800000);
+        itfMesMngClearBitStat(pSel->msgId, 0x100000);
+        pSel->isReady = 0;
+        itfMesMngSetPhase(pSel->msgId, 1);
+        pSel->state = 1;
+    }
+    pState->state = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM(mesEndSelMessageSetId);
-INCLUDE_ASM(mesDestroyMessage);
+#endif
+
+s32 mesDestroyMessage(void)
+{
+    if ((s32)mesMiscWork.activeIndex >= 0)
+    {
+        itfMesMngRelease(mesMiscWork.activeIndex);
+        mesMiscWork.statusState = 0;
+        mesMiscWork.statusEnabled = 0;
+        mesMiscWork.activeIndex = -1;
+    }
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// 23/32 words differ
+s32 mesDestroyMessageSetId(char Id)
+{
+    u8 slot = Id;
+    if (slot > 7)
+    {
+        return 0;
+    }
+    s32 result = 0;
+    mesMessageUpdateState *pState = (mesMessageUpdateState *)mesMiscWork.pSetInfo[slot];
+    if (pState != NULL)
+    {
+        if (pState->msgId >= 0)
+        {
+            itfMesMngRelease(pState->msgId);
+            pState->msgId = -1;
+            *(s16 *)&pState->state = 0;
+        }
+        result = 1;
+    }
+    mesMessageSetInfo **ppSlot = &mesMiscWork.pSetInfo[slot];
+    gfdMemFree(*ppSlot);
+    *ppSlot = NULL;
+    return result;
+}
+#else
 INCLUDE_ASM(mesDestroyMessageSetId);
+#endif
+
+#ifdef NON_MATCHING
+// 5/16 words differ
+s32 mesMiscGetMessageState(void)
+{
+    if ((s32)mesMiscWork.activeIndex < 0)
+    {
+        return 0;
+    }
+    s32 state = (s8)mesMiscWork.statusState;
+    if (state == 2 && mesMiscWork.statusEnabled != 0)
+    {
+        state = 0;
+    }
+    return state;
+}
+#else
 INCLUDE_ASM(mesMiscGetMessageState);
+#endif
+
+#ifdef NON_MATCHING
+// 11/20 words differ
+s32 mesChkMessageSetId(char Id)
+{
+    if ((u8)Id > 7)
+    {
+        return 0;
+    }
+    mesMessageUpdateState *pState = (mesMessageUpdateState *)mesMiscWork.pSetInfo[(u8)Id];
+    if (pState == NULL || pState->msgId < 0)
+    {
+        return 0;
+    }
+    u8 isReady = pState->isReady;
+    s32 state = (s8)pState->state;
+    return (state != 2 || isReady == 0) ? state : 0;
+}
+#else
 INCLUDE_ASM(mesChkMessageSetId);
+#endif
+
 INCLUDE_ASM(mesChkSelMessage);
 INCLUDE_ASM(mesMiscMessageUpdate);
 INCLUDE_ASM(mesUpdateMessageEx);
@@ -269,9 +414,33 @@ void mesMiscSetSelectNo(u8 slot, s32 a1)
     }
 }
 
-INCLUDE_ASM(mesMiscIsSelectReady);
+s32 mesMiscIsSelectReady(u8 slot)
+{
+    if (slot <= 7)
+    {
+        mesMessageSetInfo *pInfo = mesMiscWork.pSetInfo[slot];
+        if (pInfo != NULL)
+        {
+            return itfMesManagerIsSelectReady(pInfo->id);
+        }
+    }
+    return 0;
+}
+
 INCLUDE_ASM(mesMiscGetMessageId);
-INCLUDE_ASM(mesMiscGetMsgNoByLabel);
+s32 mesMiscGetMsgNoByLabel(u8 slot, const char *label)
+{
+    if (slot <= 7)
+    {
+        mesMessageSetInfo *pInfo = mesMiscWork.pSetInfo[slot];
+        if (pInfo != NULL)
+        {
+            return itfMesMngGetMsgNoByLabel(pInfo->id, label);
+        }
+    }
+    return -1;
+}
+
 INCLUDE_ASM(mesMiscProcGreeting);
 INCLUDE_ASM(j_itfMsgGetTask);
 #ifdef NON_MATCHING

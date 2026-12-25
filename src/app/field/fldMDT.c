@@ -38,6 +38,7 @@ void *fldMdtClone(fldMmtMapPosition *pArg)
     gfdDevMemCopy(pClone, pArg, size);
     return pClone;
 }
+
 #else
 INCLUDE_ASM(fldMdtClone);
 #endif

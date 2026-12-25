@@ -19,6 +19,7 @@ void cmpRootInitStateInit(cmpRootInitState *a0)
     a0->pSkillRes = 0;
     a0->pSkillObj = (s64)(table + 2);
 }
+
 #else
 INCLUDE_ASM(cmpRootInitStateInit);
 #endif

@@ -3,6 +3,9 @@
 #include "app/sound/soundManager.h"
 #include "app/battle/btlAction_types.h"
 #include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/device/pakFile.h"
+#include "app/system/shared/shdArchiver.h"
 
 INCLUDE_ASM(soundAppBgmLoopDraw);
 INCLUDE_ASM(soundAppBgmLoopUpdate);
@@ -11,11 +14,99 @@ INCLUDE_ASM(soundAppRoyalCardShutdown);
 INCLUDE_ASM(soundAppRoyalCardSetup);
 INCLUDE_ASM(soundAppRoyalCardUpdate);
 INCLUDE_ASM(sndPakFree);
+#ifdef NON_MATCHING
+// 5/60 words differ
+s32 soundAppRoyalCardGetEntry(s32 cardId, s32 index, soundRoyalCardEntry *pEntry)
+{
+    char name[256];
+
+    if (cardId == 0) {
+        return -2;
+    }
+    if (s_royalCardPakFile == NULL) {
+        return -3;
+    }
+    j_sprintf_got(name, "CARD_%04d_%03d.bin", cardId / 1000, cardId % 1000);
+    u32 *pArc = shdNameToPtrArc(cnvPostoPtrPakFile((soundRoyalCardPakFile *)s_royalCardPakFile, 0, 0), name, NULL);
+    if (pArc == NULL) {
+        return -2;
+    }
+    if ((s32)pArc[0] < index) {
+        return -1;
+    }
+    u32 *pSrc = &pArc[5 * index];
+    pEntry->value0 = pSrc[1];
+    pEntry->value1 = pSrc[2];
+    pEntry->value2 = pSrc[3];
+    pEntry->value3 = pSrc[4];
+    pEntry->value4 = pSrc[5];
+    return 1;
+}
+#else
 INCLUDE_ASM(soundAppRoyalCardGetEntry);
+#endif
+
+#ifdef NON_MATCHING
+// 8/36 words differ
+void soundAppSetupVoiceStartFile(void)
+{
+    soundManagerLoadRequest request;
+
+    if (bindVoiceDirPakFile() & 1) {
+        setParamReadTypeAcbAwb(5, &request, "sound/voice_singleword.acb", "sound/voice_singleword.awb", -1, 0);
+        reqSndMngReadFile((soundManagerBank *)&request);
+        setParamReadTypeAcbAwb(1, &request, "sound/system.acb", "sound/system.awb", -1, 0);
+        reqSndMngReadFile((soundManagerBank *)&request);
+    }
+}
+#else
 INCLUDE_ASM(soundAppSetupVoiceStartFile);
+#endif
+
+#ifdef NON_MATCHING
+// 12/44 words differ
+void soundAppSetupStartFile(void)
+{
+    soundManagerLoadRequest voice;
+    soundManagerLoadRequest request;
+
+    setParamReadTypeAcbAwb(0, &request, "sound/bgm.acb", "sound/bgm.awb", -1, 0);
+    reqSndMngReadFile((soundManagerBank *)&request);
+    if (bindVoiceDirPakFile() & 1) {
+        setParamReadTypeAcbAwb(5, &voice, "sound/voice_singleword.acb", "sound/voice_singleword.awb", -1, 0);
+        reqSndMngReadFile((soundManagerBank *)&voice);
+        setParamReadTypeAcbAwb(1, &voice, "sound/system.acb", "sound/system.awb", -1, 0);
+        reqSndMngReadFile((soundManagerBank *)&voice);
+    }
+}
+#else
 INCLUDE_ASM(soundAppSetupStartFile);
+#endif
+
 INCLUDE_ASM(soundAppSyncStartFile);
-INCLUDE_ASM(soundAppPlayerCreateDefault);
+sndAppPlayer *soundAppPlayerCreateDefault(u32 groupId, s32 soundId, s32 vol, s32 pan)
+{
+    sndAppPlayer *pPlayer = NULL;
+
+    s32 created = createPlayerSndMng(groupId, soundId);
+    if ((s32)groupId >= 0 && created != 0) {
+        pPlayer = (sndAppPlayer *)gfdMemAllocCore(60);
+        pPlayer->flags = 2;
+        pPlayer->groupID = groupId;
+        pPlayer->playerID = soundId;
+        pPlayer->pos3dID = groupId;
+        pPlayer->bankID = vol;
+        pPlayer->cueID = pan;
+        pPlayer->requestID = 0;
+        pPlayer->dbgWork = 0;
+        setPlayerTypeSndMng(groupId, soundId, vol);
+        setPlayerBankDataSndMng(pPlayer->cueID, pPlayer->groupID, pPlayer->playerID);
+        pPlayer->pos3dID = -1;
+        pPlayer->type = -1;
+    }
+    return pPlayer;
+}
+
 void soundAppPlayerSetSeType(sndAppPlayer *pPlayer, s32 type)
 {
     pPlayer->bankID = type;
@@ -153,6 +244,7 @@ void soundAppPlayerPlayGroup4(u32 a0)
 {
     soundAppPlayerGroup4RequestId = __playWithStartTimeSndMng(4, 0, a0, 0, -1, 1);
 }
+
 #else
 INCLUDE_ASM(soundAppPlayerPlayGroup4);
 #endif
@@ -187,6 +279,7 @@ void soundAppPlayerPrepare(soundAppPlayerPrepareRequest *pArg, u32 cueId, u32 st
         pArg->requestId = __playWithStartTimeSndMng(pArg->soundAppGroupId, pArg->soundAppPlayerId, cueId, startTime, -1, 0);
     }
 }
+
 #else
 INCLUDE_ASM(soundAppPlayerPrepare);
 #endif
@@ -204,7 +297,37 @@ INCLUDE_ASM(soundAppPlayerSetSelectorLabel);
 INCLUDE_ASM(soundAppPlayerResetSelectorLabel);
 INCLUDE_ASM(soundAppPlayerSetAisac);
 INCLUDE_ASM(fldBgEnvAisacFade);
+#ifdef NON_MATCHING
+// 54/56 words differ
+f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *a1, f32 result)
+{
+    if (a1 != NULL && (a1->flags & 8) != 0) {
+        f32 delta = result;
+        f32 elapsed = a1->aisac.f[4];
+        f32 duration = a1->aisac.f[5];
+        if (elapsed >= duration) {
+            setAisacSndMng(a1->groupID, a1->playerID, a1->aisac.w[1], a1->aisac.f[3]);
+            a1->flags &= ~8;
+        } else {
+            f32 t = elapsed / duration;
+            if (t >= 0.0f) {
+                if (t > 1.0f) {
+                    t = 1.0f;
+                }
+            } else {
+                t = 0.0f;
+            }
+            setAisacSndMng(a1->groupID, a1->playerID, a1->aisac.w[1], a1->aisac.f[2] + t * (a1->aisac.f[3] - a1->aisac.f[2]));
+            result = a1->aisac.f[4] + delta;
+            a1->aisac.f[4] = result;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(soundAppPlayerUpdateAisacFade);
+#endif
+
 INCLUDE_ASM(soundAppPlayerGetAcbInfoCueIdBgenv);
 #ifdef NON_MATCHING
 // 9/9 words differ

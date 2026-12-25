@@ -1,5 +1,9 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_LAST1.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/system/shared/shdBitExt.h"
+#include "app/data/datUnit.h"
+#include "app/data/datTable.h"
 
 INCLUDE_ASM(_ZN3btl4boss5LAST14LoadEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss5LAST17IsReadyEv);
@@ -21,8 +25,37 @@ INCLUDE_ASM(_ZN3btl4boss5LAST129ChangeSkillExtensionAnimationEP27btlPackageHeadS
 INCLUDE_ASM(_ZN3btl4boss5LAST118GetSkillShotTimingEPNS_7PackageEP32btlBossLast1ShotTimingAction_tagt);
 INCLUDE_ASM(_ZN3btl4boss5LAST115GetCameraBoundsEP22btlBossLast0Bounds_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST113GetEnemyScaleEP28btlBossLast0TargetSphere_tagP27btlBossLast0TargetQuery_tag);
+#ifdef NON_MATCHING
+// 2/33 words differ
+datEnemyCylinder *btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *a0)
+{
+    if (datIsEnemy((datUnit *)a0->pUnit))
+    {
+        s32 idx = datGetID((datUnit *)a0->pUnit) - 240;
+        if ((u32)idx <= 3)
+        {
+            if (datEnemyGetVisualTable(datGetID((datUnit *)a0->pUnit)))
+            {
+                a0->centerX = 0;
+                a0->centerY = BTL_BOSS_LAST1_CYLINDER_CENTER_Y[idx];
+                a0->centerZ = 0;
+                a0->radiusHeight = 0x4448000044898000LL;
+                return (datEnemyCylinder *)1;
+            }
+            return nullptr;
+        }
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss5LAST15StartEP33btlBossLast1CollisionCylinder_tag);
-INCLUDE_ASM(_ZN3btl4boss5LAST111GetBossFlagEv);
+#endif
+
+bool btl::boss::LAST1::GetBossFlag()
+{
+    return true;
+}
+
 INCLUDE_ASM(_ZN3btl4boss5LAST115CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
 INCLUDE_ASM(_ZN3btl4boss5LAST117UnitUpdateControlEP34btlBossLast1UnitControlPackage_tagP33btlBossLast1UnitControlHandle_tagf);
 INCLUDE_ASM(_ZN3btl4boss5LAST114UpdateLocationEP29btlBossLast1LocationPoint_taglP31btlBossLast1LocationPackage_tagP28btlBossLast1LocationUnit_tag);
@@ -31,7 +64,11 @@ INCLUDE_ASM(_ZN3btl4boss5LAST116IsPlayerUnitPairEP21btlBossActionData_tagS3_);
 INCLUDE_ASM(_ZN3btl4boss5LAST121IsPlayerAssistAllowedEv);
 INCLUDE_ASM(_ZN3btl4boss5LAST112GetBlendTimeEP25btlBossLast1BlendUnit_tagPf);
 INCLUDE_ASM(_ZN3btl4boss5LAST119IsAutoTargetAllowedEv);
-INCLUDE_ASM(_ZN3btl4boss5LAST114IsRecoveryDownEP31btlBossLast1RecoveryPackage_tag);
+bool btl::boss::LAST1::IsRecoveryDown(btlBossLast1RecoveryPackage *a0)
+{
+    return a0->battleId == 785;
+}
+
 INCLUDE_ASM(_ZN3btl4boss5LAST113GetDeadActionEP27btlBossLast1DeadPackage_tagP26btlBossLast1DeadAction_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST122PlayInfoSupportCommandEP25btlPackageInfoSupport_tagP33btlBossLast1InfoSupportAction_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST114IsCutinAllowedEv);
@@ -39,7 +76,29 @@ INCLUDE_ASM(_ZN3btl4boss5LAST111IsFlagUnsetEP12btlActor_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST116GetFormationDataEP29btlBossLast1FormationData_taglst);
 INCLUDE_ASM(_ZN3btl4boss5LAST113GetProgressIdEP31btlBossLast1ProgressPackage_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST114CreateCutsceneEP31btlBossLast1CutscenePackage_tag);
+#ifdef NON_MATCHING
+// 7/30 words differ
+bool btl::boss::LAST1::CreateSkillBEDEffectAndSEFilename(char *pBEDFname, char *pAcbFname, btl::Package *pPackage, void *a5, u16 skillID)
+{
+    if (skillID != 181)
+    {
+        return false;
+    }
+    u32 r = j_sprintf_got(pBEDFname, "battle/skill/%04d_788.BED", 181);
+    if (!(shdBitCHK(r) & 1))
+    {
+        j_sprintf_got(pAcbFname, "sound/skillse/%04d.acb", 181);
+    }
+    else
+    {
+        j_sprintf_got(pAcbFname, "sound_ja/skillse/%04d.acb", 181);
+    }
+    return true;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss5LAST133CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEPvt);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss5LAST117GetHelperPositionEP16btlCameraEye_tagP26btlBossPyramidVf80Args_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST115IsAttackMovableEP28btlBoss_PyramidVf112Args_tagP32btlBoss_PyramidVf112UnitArgs_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST119AffectSkillEfficacyEP28btlBoss_PyramidVf116Args_tagP32btlBoss_PyramidVf116UnitArgs_tagj);
