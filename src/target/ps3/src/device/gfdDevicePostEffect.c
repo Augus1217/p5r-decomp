@@ -53,13 +53,13 @@ INCLUDE_ASM(gfdDeviceDOFSetParams);
 // 7/9 words differ
 void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *a0)
 {
-    gfdGlobal *pSys = appResrcSysBase;
-    a0->focusDist = (s32)pSys->gfdDofParams;
-    a0->focusNear = (s32)pSys->unk2540;
-    a0->focusFar = (s32)pSys->gfdDofBlend;
-    a0->nearBlur = (s32)pSys->unk2548;
-    a0->farBlur = (s32)pSys->gfdDofFocus;
-    a0->blurScale = (s32)pSys->unk2550;
+    gfdDeviceDofGetParams *pDof = &appResrcSysBase->gfdDofParams;
+    a0->focusDist = pDof->focusDist;
+    a0->focusNear = pDof->focusNear;
+    a0->focusFar = pDof->focusFar;
+    a0->nearBlur = pDof->nearBlur;
+    a0->farBlur = pDof->farBlur;
+    a0->blurScale = pDof->blurScale;
 }
 #else
 INCLUDE_ASM(gfdDeviceDOFGetParams);
