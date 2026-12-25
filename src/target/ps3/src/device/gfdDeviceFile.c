@@ -84,7 +84,7 @@ void gfdDevFileDefaultSync(gfdDevFileDef *pFile)
     u8 *pBase;
 
     if (pFile->status != 6) {
-        pBase = appResrcSysBase;
+        pBase = &appResrcSysBase->sysFlags;
         do {
             gfdSleep(30);
             if (*pBase & 2) {

@@ -8,15 +8,15 @@
 // 21/24 words differ
 void gfdDevFileCancelDefault(gfdDevFileCancelReq *a0)
 {
-    u8 *pSys = appResrcSysBase;
+    gfdGlobal *pSys = appResrcSysBase;
     gfdDevFileEntry *pEntry = (gfdDevFileEntry *)a0;
 
-    gfdMutexLock((u32 *)&pSys[11584]);
+    gfdMutexLock((u32 *)&pSys->pad2D40);
     if (!gfdAtomicDecrement(&pEntry->useCount))
     {
         a0->flags |= 4;
     }
-    gfdMutexUnlock((u32 *)&pSys[11584]);
+    gfdMutexUnlock((u32 *)&pSys->pad2D40);
 }
 #else
 INCLUDE_ASM(gfdDevFileCancelDefault);

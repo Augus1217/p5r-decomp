@@ -1,6 +1,5 @@
 #include "include_asm.h"
 #include "app/graphics/fade/fade.h"
-#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(RequestFadeIn);
 INCLUDE_ASM(ExecuteFadeIn);

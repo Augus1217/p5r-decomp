@@ -13,7 +13,7 @@ INCLUDE_ASM(gfdFiberSchedulerRelease);
 INCLUDE_ASM(gfdFiberSchedulerRun);
 bool fldIsSysFlagSet(void)
 {
-    return (*appResrcSysBase >> 4) & 1;
+    return (appResrcSysBase->sysFlags >> 4) & 1;
 }
 
 INCLUDE_ASM(nxFsOpenFile);

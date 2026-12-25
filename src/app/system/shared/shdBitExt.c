@@ -9,5 +9,5 @@ char shdBitCHK(u32 bit)
 
 void *fldResrcSysGetField(void)
 {
-    return *(void **)(appResrcSysBase + 11864);
+    return appResrcSysBase->appResrcSysPtr;
 }

@@ -2,6 +2,7 @@
 #include "target/core/src/gfdUser.h"
 #include "target/ps3/src/device/gfdDevice_3.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 typedef struct gfdUserEntryTable gfdUserEntryTable;
 struct gfdUserEntryTable
 {
@@ -21,7 +22,6 @@ struct gfdUserSecondUser
 
 extern gfdUserEntryTable gfdUser;
 extern struct gfdUserSecondUser gfdUserSecondUser;
-extern volatile s64 *appResrcSysBase;
 
 #ifdef NON_MATCHING
 // 19/20 words differ
@@ -90,7 +90,7 @@ s64 gfdUserUpdate(void)
             gfdUserSecondUser.base.size = 0;
             gfdDevMemSetZero(&gfdUserSecondUser.base.unk29, 0x18);
         }
-        pSys = (s64 **)(appResrcSysBase + 1485);
+        pSys = (s64 **)&appResrcSysBase->gfdUserHookContext;
         if (pSys[0] != 0)
         {
             ret = ((s64 (*)(s64, void *, s64))pSys[0])(0, &gfdUser, pSys[1]);

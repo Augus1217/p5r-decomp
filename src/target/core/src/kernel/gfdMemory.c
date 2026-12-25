@@ -10,12 +10,12 @@ INCLUDE_ASM(gfdMemCalloc);
 INCLUDE_ASM(gfdMemFree);
 void *gfdChipAllocCore(u32 size)
 {
-    return gfdFreeListAllocCore(*(gfdFreeList **)(appResrcSysBase + 11656));
+    return gfdFreeListAllocCore(appResrcSysBase->gfdChipFreeList);
 }
 
 void gfdChipFree(void *p)
 {
-    gfdFreeListFree(*(gfdFreeList **)(appResrcSysBase + 11656), p);
+    gfdFreeListFree(appResrcSysBase->gfdChipFreeList, p);
 }
 
 INCLUDE_ASM(gfdFreeListSystemInitialize);

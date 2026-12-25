@@ -28,7 +28,7 @@ INCLUDE_ASM(gfdSetTargetFps);
 INCLUDE_ASM(gfdDeviceInitialize);
 char *gfdGetDataDevice(void)
 {
-    return *(char **)(appResrcSysBase + 11520);
+    return (char *)appResrcSysBase->gfdFileRootPath;
 }
 
 INCLUDE_ASM(gfdGetDirectoryData);
@@ -36,7 +36,7 @@ INCLUDE_ASM(gfdRenderSetFlag);
 INCLUDE_ASM(gfdRenderClearFlag);
 void appSetMenuUpdateFunc(void *updateFunc)
 {
-    *(void **)(appResrcSysBase + 48) = updateFunc;
+    appResrcSysBase->gfdDeviceRenderSetting21 = updateFunc;
 }
 
 INCLUDE_ASM(gfdSetGameData);

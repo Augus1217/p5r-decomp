@@ -209,7 +209,7 @@ INCLUDE_ASM(gfdEPLLeafStreamWrite);
 INCLUDE_ASM(gfdEPLSetGlobalLight);
 gfdLight *gfdEPLGetGlobalLight(void)
 {
-    return *(gfdLight **)(appResrcSysBase + 10952);
+    return appResrcSysBase->gfdEPLGlobalLight;
 }
 
 INCLUDE_ASM(gfdEPLRestoreGlobalLight);

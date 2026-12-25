@@ -8,14 +8,14 @@
 INCLUDE_ASM(gfdRenderSetScene);
 gfdRenderState *gfdRenderGetState(u32 index)
 {
-    gfdRenderState **pTable = (gfdRenderState **)(appResrcSysBase + 144);
+    gfdRenderState **pTable = (gfdRenderState **)&appResrcSysBase->gfdScenePrimary;
 
     return pTable[index];
 }
 
 gfdCamera *gfdRenderGetSceneCamera(u32 no)
 {
-    gfdScene **pTable = (gfdScene **)(appResrcSysBase + 144);
+    gfdScene **pTable = &appResrcSysBase->gfdScenePrimary;
     gfdScene *pScene = pTable[no];
 
     if (pScene)
@@ -25,7 +25,7 @@ gfdCamera *gfdRenderGetSceneCamera(u32 no)
 
 gfdLight *gfdRenderGetSceneLight(u32 type, u32 index)
 {
-    gfdScene **pTable = (gfdScene **)(appResrcSysBase + 144);
+    gfdScene **pTable = &appResrcSysBase->gfdScenePrimary;
     gfdScene *pScene = pTable[type];
 
     if (pScene)

@@ -1,7 +1,5 @@
 #include "include_asm.h"
 #include "app/event/evtEditor.h"
-#include "target/core/src/kernel/gfdTask.h"
-#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(evtTaskCreateFromPath);
 INCLUDE_ASM(evtTaskUpdate);

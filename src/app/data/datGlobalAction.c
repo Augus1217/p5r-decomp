@@ -27,7 +27,7 @@ u8 datGetCustomType(s32 id)
 
 void datGlobalClearNetAction(void)
 {
-    gfdDevMemSetZero((u8 *)datGlobalGetNetAction(), 730);
+    gfdDevMemSetZero(datGlobalGetNetAction(), 730);
 }
 
 INCLUDE_ASM(datGlobalByteSwap);
@@ -45,7 +45,7 @@ void datGlobalSetNetActionToday(char slot, u8 value)
         return;
     }
     val = value;
-    table = (u8 *)datGlobalGetNetAction();
+    table = datGlobalGetNetAction();
     if (val >= 0x90) {
         if (slot == 1) {
             table[2 * day] = value;
@@ -61,7 +61,7 @@ void datGlobalSetNetActionToday(char slot, u8 value)
     } else if (slot == 0 && table[2 * day + 1] > 0x8F) {
         return;
     }
-    table = (u8 *)datGlobalGetNetAction();
+    table = datGlobalGetNetAction();
     if (slot == 1) {
         table[2 * day] = value;
     } else if (slot == 0) {
@@ -77,7 +77,7 @@ INCLUDE_ASM(datGlobalSetNetActionToday);
 s32 datGlobalGetNetActionDay(u32 day, u32 month, char slot)
 {
     s16 total = cldCnvDayMonToTotal(day, month);
-    u8 *table = (u8 *)datGlobalGetNetAction();
+    u8 *table = datGlobalGetNetAction();
 
     if (total > 364) {
         return 0;
