@@ -23,7 +23,7 @@ void _SkillDataLoadJob(gfdJobWork *pWork)
     gfdStreamClose(pStream);
 }
 
-char btl::Skill::IsReady() const
+bool btl::Skill::IsReady() const
 {
     return m_bReady;
 }

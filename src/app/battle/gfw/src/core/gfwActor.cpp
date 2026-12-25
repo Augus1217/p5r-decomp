@@ -455,7 +455,7 @@ INCLUDE_ASM(_ZN3gfw5Actor16DetachAllEffectsEv);
 INCLUDE_ASM(_ZN3gfw5Actor23EntrySyncObjectCallbackEPFvPS0_PvES2_jj);
 s64 gfwActorInvokeCallback(void *unused, gfwActorCallback *callback)
 {
-    return reinterpret_cast<s64 (*)(s64, s64)>(callback[1].userPtr)(callback->userPtr, callback->userValue);
+    return callback->func(callback->userPtr, callback->userValue);
 }
 
 INCLUDE_ASM(gfwActorSetConcertedPursuitGunFlag);

@@ -41,7 +41,7 @@ void gfw::Scene::Remove(gfw::Actor const &actor)
 // 1/4 words differ
 void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
 {
-    gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), reinterpret_cast<u64>(pName), 0);
+    gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), pName, 0);
 }
 
 #else
@@ -49,7 +49,7 @@ void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
 // 1/4 words differ
 void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
 {
-    gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), reinterpret_cast<u64>(pName), 0);
+    gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), pName, 0);
 }
 #else
 INCLUDE_ASM(_ZN3gfw5Scene3AddERKNS_6EffectEPKc);
@@ -66,7 +66,7 @@ void gfw::Scene::SetSyncObject(gfw::Effect const &effect, gfw::Actor const &acto
 {
     gfdSceneField *pField = gfdSceneFieldFindByObject(reinterpret_cast<gfdScene *>(m_pEntity), &effect.m_pEPL->object);
     if (pField != nullptr) {
-        gfdSceneFieldSetSyncObject(pField, reinterpret_cast<u64>(actor.m_pMesh));
+        gfdSceneFieldSetSyncObject(pField, reinterpret_cast<gfdObject *>(actor.m_pMesh));
     }
 }
 
@@ -80,7 +80,7 @@ char gfw::Scene::IsAdded(gfw::Actor const &actor) const
 void gfw::Scene::LoadStage(u16 major, u16 minor)
 {
     gfw::SmartPointer<gfw::Stage> spStage(gfw::Stage::Create(major, minor));
-    gfwSceneSpliceTask(reinterpret_cast<gfwSceneTask *>(&m_spStage), reinterpret_cast<gfwSceneTask *>(&spStage));
+    m_spStage = spStage;
 }
 
 #else
@@ -89,7 +89,7 @@ void gfw::Scene::LoadStage(u16 major, u16 minor)
 void gfw::Scene::LoadStage(u16 major, u16 minor)
 {
     gfw::SmartPointer<gfw::Stage> spStage(gfw::Stage::Create(major, minor));
-    gfwSceneSpliceTask(reinterpret_cast<gfwSceneTask *>(&m_spStage), reinterpret_cast<gfwSceneTask *>(&spStage));
+    m_spStage = spStage;
 }
 
 #else
@@ -98,7 +98,7 @@ INCLUDE_ASM(_ZN3gfw5Scene9LoadStageEtt);
 
 #endif
 
-INCLUDE_ASM(gfwSceneSpliceTask);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5StageEEaSERKS2_);
 void gfw::Scene::ApplyStage()
 {
     m_spStage.m_p->Apply();

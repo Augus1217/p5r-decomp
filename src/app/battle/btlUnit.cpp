@@ -48,7 +48,7 @@ bool btlUnitIsNineFlag(s32 type)
 #endif
 
 INCLUDE_ASM(_ZN3btl4Unit12SetCollisionEi);
-INCLUDE_ASM(btlUnitCopyRef);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4UnitEEaSERKS3__0);
 #ifdef NON_MATCHING
 // 16/22 words differ
 bool btl::Unit::IsReady() const

@@ -23,29 +23,21 @@ void gfw::Node::DetachChild(gfw::Node &node)
 }
 
 INCLUDE_ASM(_ZNK3gfw4Node9GetParentEv);
-s64 gfw::Node::GetRoot() const
-{
-    gfdNode *pRoot = gfdNodeGetRoot(const_cast<gfdNode *>(&base));
-
-    if (pRoot)
-        return reinterpret_cast<s64>(pRoot) - 16;
-    return 0;
-}
-
+INCLUDE_ASM(_ZNK3gfw4Node7GetRootEv);
 void gfw::Node::SetTranslate(gfw::Vec3 const &translate)
 {
-    gfdNodeSetScale(&base, const_cast<_VmathVector3 *>(&translate.m_Vec));
+    gfdNodeSetTranslate(&base, const_cast<_VmathVector3 *>(&translate.m_Vec));
 }
 
 INCLUDE_ASM(_ZNK3gfw4Node12GetTranslateEv);
 void gfw::Node::SetRotate(gfw::Quat const &rotate)
 {
-    gfdNodeSetTranslate(&base, reinterpret_cast<_VmathVector3 *>(const_cast<_VmathQuat *>(&rotate.m_Quat)));
+    gfdNodeSetRotate(&base, const_cast<_VmathQuat *>(&rotate.m_Quat));
 }
 
 gfw::Quat gfw::Node::GetRotate() const
 {
-    _VmathVector3 *pTranslate = gfdNodeGetTranslate(const_cast<gfdNode *>(&base));
+    _VmathVector3 *pTranslate = reinterpret_cast<_VmathVector3 *>(gfdNodeGetRotate(const_cast<gfdNode *>(&base)));
     gfw::Quat result;
 
     result.m_Quat.x = pTranslate->x;
@@ -57,7 +49,7 @@ gfw::Quat gfw::Node::GetRotate() const
 
 void gfw::Node::SetScale(gfw::Vec3 const &scale)
 {
-    gfdNodeSetRotate(&base, reinterpret_cast<_VmathQuat *>(const_cast<_VmathVector3 *>(&scale.m_Vec)));
+    gfdNodeSetScale(&base, const_cast<_VmathVector3 *>(&scale.m_Vec));
 }
 
 INCLUDE_ASM(_ZNK3gfw4Node8GetScaleEv);

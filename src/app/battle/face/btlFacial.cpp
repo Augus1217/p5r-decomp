@@ -109,7 +109,7 @@ void btlFacialSetData(void *pFace)
     btlFacialState *pState = (btlFacialState *)pFace;
     u32 header[4];
     s32 size;
-    void *pData = gfdDevFileGetData(reinterpret_cast<void *>(pState->unk18), &size);
+    void *pData = gfdDevFileGetData(pState->unk18, &size);
     gfdDevMemCopy(reinterpret_cast<s64>(header), reinterpret_cast<s64>(pData), 16);
     bool swapped;
     u32 count;
@@ -126,10 +126,10 @@ void btlFacialSetData(void *pFace)
         header[1] = count;
     }
     pState->entryCount = count;
-    pState->pFrames = reinterpret_cast<s64>(gfdMemAllocCore(280LL * count));
-    pState->pBuffer = reinterpret_cast<s64>(gfdMemAllocCore(40LL * header[1]));
-    gfdDevMemCopy(pState->pFrames, reinterpret_cast<s64>(pData) + 16, 280LL * header[1]);
-    gfdDevMemSetZero(reinterpret_cast<void *>(pState->pBuffer), 40 * header[1]);
+    pState->pFrames = gfdMemAllocCore(280LL * count);
+    pState->pBuffer = gfdMemAllocCore(40LL * header[1]);
+    gfdDevMemCopy(reinterpret_cast<s64>(pState->pFrames), reinterpret_cast<s64>(pData) + 16, 280LL * header[1]);
+    gfdDevMemSetZero(pState->pBuffer, 40 * header[1]);
     if (swapped && 10 * header[1] != 0)
     {
         u64 i = 0;
@@ -145,8 +145,8 @@ void btlFacialSetData(void *pFace)
             i++;
         } while (i < 10 * header[1]);
     }
-    gfdDevFileRelease(reinterpret_cast<void *>(pState->unk18));
-    pState->unk18 = 0;
+    gfdDevFileRelease(pState->unk18);
+    pState->unk18 = nullptr;
 }
 
 #else
@@ -157,7 +157,7 @@ void btlFacialSetData(void *pFace)
     btlFacialState *pState = static_cast<btlFacialState *>(pFace);
     u32 header[4];
     s32 size;
-    void *pData = gfdDevFileGetData(reinterpret_cast<void *>(pState->unk18), &size);
+    void *pData = gfdDevFileGetData(pState->unk18, &size);
     gfdDevMemCopy(reinterpret_cast<s64>(header), reinterpret_cast<s64>(pData), 16);
     bool swapped;
     u32 count;
@@ -176,10 +176,10 @@ void btlFacialSetData(void *pFace)
         header[1] = count;
     }
     pState->entryCount = count;
-    pState->pFrames = reinterpret_cast<s64>(gfdMemAllocCore(280LL * count));
-    pState->pBuffer = reinterpret_cast<s64>(gfdMemAllocCore(40LL * header[1]));
-    gfdDevMemCopy(pState->pFrames, reinterpret_cast<s64>(pData) + 16, 280LL * header[1]);
-    gfdDevMemSetZero(reinterpret_cast<void *>(pState->pBuffer), 40 * header[1]);
+    pState->pFrames = gfdMemAllocCore(280LL * count);
+    pState->pBuffer = gfdMemAllocCore(40LL * header[1]);
+    gfdDevMemCopy(reinterpret_cast<s64>(pState->pFrames), reinterpret_cast<s64>(pData) + 16, 280LL * header[1]);
+    gfdDevMemSetZero(pState->pBuffer, 40 * header[1]);
     if (swapped && 10 * header[1] != 0)
     {
         u64 i = 0;
@@ -195,8 +195,8 @@ void btlFacialSetData(void *pFace)
             i++;
         } while (i < 10 * header[1]);
     }
-    gfdDevFileRelease(reinterpret_cast<void *>(pState->unk18));
-    pState->unk18 = 0;
+    gfdDevFileRelease(pState->unk18);
+    pState->unk18 = nullptr;
 }
 #else
 INCLUDE_ASM(btlFacialSetData);

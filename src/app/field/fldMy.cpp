@@ -45,10 +45,10 @@ void GrassNodeBoneRotate(gfdNode *result, gfdNode *a1, char a3, f32 a4)
     {
         if (a3 & 1)
         {
-            fldVec3Modulate(&transform, a4, (_VmathVector3 *)gfdNodeGetTransform(result), (_VmathVector3 *)gfdNodeGetTransform(a1));
+            fldVec3Modulate(&transform, a4, gfdNodeGetTranslate(result), gfdNodeGetTranslate(a1));
             fldVec3Modulate(&scale, a4, gfdNodeGetScale(result), gfdNodeGetScale(a1));
-            pQa = (fldBGObjRotQuat *)gfdNodeGetTranslate(result);
-            pQb = (fldBGObjRotQuat *)gfdNodeGetTranslate(a1);
+            pQa = (fldBGObjRotQuat *)gfdNodeGetRotate(result);
+            pQb = (fldBGObjRotQuat *)gfdNodeGetRotate(a1);
             w = pQa->rotW;
             x = pQa->rotX;
             y = pQa->rotY;
@@ -79,9 +79,9 @@ void GrassNodeBoneRotate(gfdNode *result, gfdNode *a1, char a3, f32 a4)
             pOut->rotX = pQb->rotX * kb + x * ka;
             pOut->rotY = pQb->rotY * kb + y * ka;
             pOut->rotZ = pQb->rotZ * kb + z * ka;
-            gfdNodeSetScale(result, &transform);
-            gfdNodeSetTranslate(result, &translate);
-            gfdNodeSetRotate(result, (_VmathQuat *)&scale);
+            gfdNodeSetTranslate(result, &transform);
+            gfdNodeSetRotate(result, (_VmathQuat *)&translate);
+            gfdNodeSetScale(result, &scale);
         }
         pChild = (gfdNode *)result->link.child;
         if (pChild)

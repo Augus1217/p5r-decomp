@@ -18,7 +18,7 @@ gfw::Effect::~Effect()
         }
         else
         {
-            gfdEPLReleaseDelayed(reinterpret_cast<s64>(m_pEPL));
+            gfdEPLReleaseDelayed(m_pEPL);
         }
     }
 }
@@ -37,7 +37,7 @@ gfw::Effect::~Effect()
         }
         else
         {
-            gfdEPLReleaseDelayed(reinterpret_cast<s64>(m_pEPL));
+            gfdEPLReleaseDelayed(m_pEPL);
         }
     }
 }
@@ -81,7 +81,7 @@ gfw::Effect *gfw::Effect::Create(void *pData, u32 size, char waitForEnd)
     pEffect->m_Color.a = 255;
     if (waitForEnd & 1)
     {
-        pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLLoadAsyncJob(reinterpret_cast<s64>(pData), size));
+        pEffect->m_pEPL = gfdEPLLoadAsyncJob(pData, size);
         gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
         pEffect->m_IsStarted = 1;
     }
@@ -119,7 +119,7 @@ gfw::Effect *gfw::Effect::Create(void *pData, u32 size, char waitForEnd)
     }
     else
     {
-        pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLLoadAsyncJob(reinterpret_cast<s64>(pData), size));
+        pEffect->m_pEPL = gfdEPLLoadAsyncJob(pData, size);
         gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
         pEffect->m_IsStarted = 1;
     }
@@ -151,13 +151,13 @@ gfw::Effect *gfwEffectClone(gfw::Effect *pSrc, bool async)
     pEffect->m_Color.a = 255;
     if (async)
     {
-        pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLClone(reinterpret_cast<s64>(pSrc->m_pEPL), 0, nullptr, 0));
+        pEffect->m_pEPL = gfdEPLClone(pSrc->m_pEPL);
         gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
         pEffect->m_IsStarted = 1;
     }
     else
     {
-        pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLCreate(reinterpret_cast<gfdMesh *>(pSrc->m_pEPL)));
+        pEffect->m_pEPL = gfdEPLCreate(pSrc->m_pEPL);
         pEffect->m_IsStarted = 0;
     }
     return pEffect;
@@ -185,13 +185,13 @@ gfw::Effect *gfwEffectClone(gfw::Effect *pSrc, bool async)
     gfdEPL *pEPL = pSrc->m_pEPL;
     if (async)
     {
-        pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLClone(reinterpret_cast<s64>(pEPL), 0, nullptr, 0));
+        pEffect->m_pEPL = gfdEPLClone(pEPL);
         gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
         pEffect->m_IsStarted = 1;
     }
     else
     {
-        pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLCreate(reinterpret_cast<gfdMesh *>(pEPL)));
+        pEffect->m_pEPL = gfdEPLCreate(pEPL);
         pEffect->m_IsStarted = 0;
     }
     return pEffect;
@@ -264,7 +264,7 @@ void gfw::Effect::FadeIn(f32 time, f32 delay)
     m_FadeDelay = delay;
 }
 
-INCLUDE_ASM(_ZN3gfw6Effect7FadeOutEf);
+INCLUDE_ASM(_ZN3gfw6Effect7FadeOutEff);
 void gfw::Effect::SetCulled(char cull)
 {
     gfdEPLSetVisible(m_pEPL, cull & 1);
@@ -355,7 +355,7 @@ gfw::Effect *gfw::Effect::StreamRead(gfdStream *pStream)
     pEffect->m_Color.g = 255;
     pEffect->m_Color.b = 255;
     pEffect->m_Color.a = 255;
-    pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLStreamRead(pStream));
+    pEffect->m_pEPL = gfdEPLStreamRead(pStream);
     gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
     return pEffect;
 }

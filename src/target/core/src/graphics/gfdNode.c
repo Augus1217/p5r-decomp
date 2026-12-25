@@ -22,12 +22,12 @@ gfdNode *gfdNodeGetRoot(gfdNode *pNode)
 }
 
 INCLUDE_ASM(gfdNodeEvaluateWorldTransform);
-INCLUDE_ASM(gfdNodeSetScale);
-INCLUDE_ASM(gfdNodeGetTransform);
 INCLUDE_ASM(gfdNodeSetTranslate);
 INCLUDE_ASM(gfdNodeGetTranslate);
-INCLUDE_ASM(gfdNodeSetRotateAxisAngle);
 INCLUDE_ASM(gfdNodeSetRotate);
+INCLUDE_ASM(gfdNodeGetRotate);
+INCLUDE_ASM(gfdNodeSetRotateAxisAngle);
+INCLUDE_ASM(gfdNodeSetScale);
 _VmathVector3 *gfdNodeGetScale(gfdNode *pNode)
 {
     return &pNode->transform.scale;

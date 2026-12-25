@@ -181,11 +181,14 @@ f32 gfw::Camera::GetRoll()
 
 #ifdef NON_MATCHING
 // 1/10 words differ
-f32 gfw::Camera::CalcScreenPosition(gfw::Point3 const &a0) const
+gfw::Point2 gfw::Camera::CalcScreenPosition(gfw::Point3 const &a0) const
 {
     gfdCommonVec2 screen;
     gfdCameraWorldToScreenP3(m_pEntity, const_cast<_VmathPoint3 *>(&a0.m_Pnt), &screen);
-    return screen.x;
+    gfw::Point2 result;
+    result.m_X = screen.x;
+    result.m_Y = screen.y;
+    return result;
 }
 #else
 INCLUDE_ASM(_ZNK3gfw6Camera18CalcScreenPositionERKNS_6Point3E);

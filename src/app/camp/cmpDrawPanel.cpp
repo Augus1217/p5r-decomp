@@ -1,6 +1,5 @@
 #include "include_asm.h"
 #include "app/camp/cmpDrawPanel.h"
-#include "app/test/khFontTest.h"
 
 INCLUDE_ASM(cmpDrawStampPanelGlobal);
 INCLUDE_ASM(cmpDrawStampPanel);

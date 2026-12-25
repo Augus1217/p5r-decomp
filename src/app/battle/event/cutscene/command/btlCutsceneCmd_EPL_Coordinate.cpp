@@ -153,7 +153,7 @@ void btl::event::CutsceneCmd_EPL_Coordinate::Run(btl::event::CutsceneCmdPackage 
     }
     {
         gfw::SmartPointer<gfw::Effect> spEffect(m_spEffect);
-        reinterpret_cast<gfw::Node *>(reinterpret_cast<gfw::Node *>(spEffect.GetPtr())->GetRoot())->EvaluateLocalTransform();
+        reinterpret_cast<gfw::Node *>(spEffect.GetPtr())->GetRoot()->EvaluateLocalTransform();
     }
     if (!m_bRender)
     {
