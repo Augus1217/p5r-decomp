@@ -3,6 +3,7 @@
 #include "app/data/datUnit.h"
 #include "app/data/datGlobal.h"
 #include "app/field/fldObj_4.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(cmpGetUnitAccessorySkill);
 u16 datGetPlayerOperation(u16 playerId)
@@ -36,12 +37,22 @@ INCLUDE_ASM(cmpMsgPanelTaskEnd);
 INCLUDE_ASM(cmpFreeAllBuffers);
 INCLUDE_ASM(cmpMsgPanelTaskStartDefault);
 INCLUDE_ASM(j_gfdTaskKill_0);
-INCLUDE_ASM(fldPanelEntryInit);
+void fldPanelEntryInit(fldPersonaStatusPanelView *a0, char a1, char a2)
+{
+    fldPanelEntryRecord *pRecord = a0->pEntryRecord;
+    pRecord->unka[2] = a1;
+    pRecord->unka[1] = a2;
+}
+
 INCLUDE_ASM(cmpMsgPanelSetString);
 INCLUDE_ASM(cmpPersonaStatusPanelSetShow);
 INCLUDE_ASM(fldPanelEntryReset);
 INCLUDE_ASM(fldPanelEntryUpdate);
-INCLUDE_ASM(shdPersonaTaskClearFlag);
+void shdPersonaTaskClearFlag(shdPersonaTaskFlags *a0)
+{
+    a0->pFlagBits->flags = 0;
+}
+
 INCLUDE_ASM(fldPanelEntryDraw);
 INCLUDE_ASM(fldYesNoMenuDraw);
 INCLUDE_ASM(cmpDrawPolyOutline);
@@ -55,7 +66,17 @@ INCLUDE_ASM(cmpPlaySkillUserSelectSound);
 INCLUDE_ASM(criatomplayerpool_search_free_player_0);
 INCLUDE_ASM(cmpItemUserSelect);
 INCLUDE_ASM(cmpBattleUserSelect);
-INCLUDE_ASM(cmpSequenceReleaseRef);
+u32 *cmpSequenceReleaseRef(cmpSequenceState_t *a0)
+{
+    utlRefCounted2 *pCtx = (utlRefCounted2 *)a0->pCtx;
+    if (pCtx != nullptr)
+    {
+        a0->pCtx = 0;
+        return utlRefCountedRelease(pCtx);
+    }
+    return nullptr;
+}
+
 INCLUDE_ASM(cmpSequenceGetRef);
 INCLUDE_ASM(cmpInputListCancel);
 INCLUDE_ASM(cmpInputListRelease);
@@ -88,14 +109,27 @@ void cmpSetPageIndex(cmpMainStateWork *a0, s16 a1)
     a0->state = a1;
 }
 
-INCLUDE_ASM(cmpSetPageCursor);
-INCLUDE_ASM(cmpSetPageScroll);
+void cmpSetPageCursor(cmpPageCursor *a0, s16 a1)
+{
+    a0->index = a1;
+}
+
+void cmpSetPageScroll(cmpPageScroll *a0, s16 a1)
+{
+    a0->scrollPos = a1;
+}
+
 void btlSetActive(fldPanelStampFlag *a0, bool a1)
 {
     a0->enabled = a1 & 1;
 }
 
-INCLUDE_ASM(cmpSetPagePos);
+void cmpSetPagePos(cmpPageLayout *a0, f32 a1, f32 a2)
+{
+    a0->spacingX = a1;
+    a0->spacingY = a2;
+}
+
 INCLUDE_ASM(cmpPartyPanelSetSlotId);
 INCLUDE_ASM(cmpSetEntryPos);
 INCLUDE_ASM(btlSetSlotField);

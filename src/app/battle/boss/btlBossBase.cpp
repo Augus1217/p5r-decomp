@@ -1,7 +1,15 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossBase.h"
+#include "app/battle/btlAction_types.h"
 
-INCLUDE_ASM(_ZN11btlBossBase10InitializeEPN3btl7PackageE);
+void btlBossBase::Initialize(btl::Package *pkg)
+{
+    reinterpret_cast<btl::Boss *>(this)->btl::Boss::Initialize(pkg);
+    *reinterpret_cast<u32 *>(m_DamageRate) = 0x3E8F5C29;
+    pkg->m_Flags.LookAt = 0;
+    pkg->m_Flags.Launcher = 0;
+}
+
 INCLUDE_ASM(_ZN11btlBossBase9SortOrderEP21btlBossEncountSet_tagP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN11btlBossBase7OnResetEv);
 INCLUDE_ASM(_ZN11btlBossBase19ExecuteActionScriptEPN3btl7PackageEPNS0_6action11ParticipateE);

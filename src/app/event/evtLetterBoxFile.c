@@ -4,7 +4,14 @@
 #include "app/event/evtMisc.h"
 #include "app/event/evtFile.h"
 
-INCLUDE_ASM(evtLetterBoxDestroyMover);
+void evtLetterBoxDestroyMover(evtLetterBoxMoverCmdWork * a0)
+{
+    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtLetterBoxInitFrameRate);
 INCLUDE_ASM(evtLetterBoxParseStateArgs);
 void evtFileWriteUIntPair(void *a0, evtFileUIntPairWriteSrc *a1, u8 a2)

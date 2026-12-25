@@ -12,6 +12,7 @@
 #include "app/field/fldMisc.h"
 #include "app/field/fldCurve.h"
 #include "app/field/fldDungeon.h"
+#include "app/field/fldScript.h"
 
 INCLUDE_ASM(fldScript_FLD_SE_PLAY);
 INCLUDE_ASM(fldScript_FLD_COMSE_PLAY);
@@ -232,4 +233,13 @@ void fldMatrix4Multiply(fldCameraMatrix *a0, fldCameraMatrix *a1, fldHitResult *
 INCLUDE_ASM(fldMatrix4Multiply);
 #endif
 
-INCLUDE_ASM(setBattleResult);
+void setBattleResult(void)
+{
+    s64 idx = fldLocalGetScriptTiming() - 1LL;
+
+    if ((u32)idx <= 6) {
+        scrSetIntReturnValue(FLD_SCRIPT_ENCOUNT_SYMBOLS[idx]);
+    } else {
+        scrSetIntReturnValue(0);
+    }
+}

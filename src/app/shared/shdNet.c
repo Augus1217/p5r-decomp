@@ -5,15 +5,93 @@
 #include "app/system/font/mesMisc.h"
 #include "app/system/font/itfMsg_4.h"
 #include "app/system/font/itfMesManager.h"
+#include "app/shared/shdPersona.h"
+#include "app/field/fldLocal.h"
 
 INCLUDE_ASM(shdNetScrStartConnect);
 INCLUDE_ASM(shdNetScrUpdate);
 INCLUDE_ASM(shdNetScrDelete);
-INCLUDE_ASM(shdNetScrGetResult);
-INCLUDE_ASM(shdNetScrRequestEnd);
+s32 shdNetScrGetResult(void)
+{
+    gfdTask *pTask = (gfdTask *)shdNetScrTask;
+    fldVisit *pState;
+    s32 result;
+
+    result = 1;
+    if (pTask != NULL)
+    {
+        pState = (fldVisit *)pTask->workData;
+        if (pState->minor >= 6)
+        {
+            if ((pState->major & 2) != 0)
+            {
+                result = 2;
+            }
+            else
+            {
+                result = pState->count;
+            }
+        }
+        else
+        {
+            result = 0;
+        }
+    }
+    return result;
+}
+
+void shdNetScrRequestEnd(void)
+{
+    gfdTask *pTask = (gfdTask *)shdNetScrTask;
+
+    if (pTask != NULL)
+    {
+        ((fldVisit *)pTask->workData)->major |= 1;
+        shdNetScrTask = NULL;
+    }
+}
+
 INCLUDE_ASM(shdNetScrStartSession);
-INCLUDE_ASM(shdNetScrCheckResult);
-INCLUDE_ASM(shdNewsPaperHandleClose);
+s32 shdNetScrCheckResult(void)
+{
+    gfdTask *pTask = (gfdTask *)shdNetScrTask;
+    fldVisit *pState;
+    s32 result;
+
+    result = 1;
+    if (pTask != NULL)
+    {
+        pState = (fldVisit *)pTask->workData;
+        if (pState->minor >= 6)
+        {
+            if ((pState->major & 2) != 0)
+            {
+                result = 2;
+            }
+            else
+            {
+                result = pState->count;
+            }
+        }
+        else
+        {
+            result = 0;
+        }
+    }
+    return result;
+}
+
+void shdNewsPaperHandleClose(void)
+{
+    gfdTask *pTask = (gfdTask *)shdNetScrTask;
+
+    if (pTask != NULL)
+    {
+        ((fldVisit *)pTask->workData)->major |= 1;
+        shdNetScrTask = NULL;
+    }
+}
+
 #ifdef NON_MATCHING
 // 1/84 words differ
 utlListNodeWork_s *shdNetScrShowResultAnim(char a0, shdNetScrAnimPair *a1, bool a2)
@@ -32,6 +110,7 @@ utlListNodeWork_s *shdNetScrShowResultAnim(char a0, shdNetScrAnimPair *a1, bool 
     cmpUiAnimSetBlendRate(2, 0, pObjSub, 1.0f, 0.0f, cmpConvertFrameToSeconds(5), cmpConvertFrameToSeconds(3));
     return cmpUiAnimSyncEndPos(pObjSub);
 }
+
 #else
 INCLUDE_ASM(shdNetScrShowResultAnim);
 #endif
@@ -58,11 +137,40 @@ utlListNodeWork_s *shdNetScrHideWaitAnim(char msgId, utlListWork_s ***pObjs, boo
     cmpUiAnimSetAlpha(0, 0, pObjSub, 1.0f, 0.0f, cmpConvertFrameToSeconds(0), cmpConvertFrameToSeconds(0));
     return cmpUiAnimSyncEndPos(pObjSub);
 }
+
 #else
 INCLUDE_ASM(shdNetScrHideWaitAnim);
 #endif
 
+#ifdef NON_MATCHING
+// 1/96 words differ
+utlListNodeWork_s *shdNetScrShowWaitAnim(s64 msgId, utlListWork_s ***pObjs, char skipMsg)
+{
+    cmpUiAnimObjectState *pObjMain;
+    cmpUiAnimObjectState *pObjSub;
+
+    if ((skipMsg & 1) == 0)
+    {
+        mesMiscStartMessageDefault(msgId, 57);
+    }
+    itfWaitAnimShow(90);
+    itfMsgSetNetWaitAnim(91);
+    pObjMain = (cmpUiAnimObjectState *)*pObjs;
+    j_cmpUiAnimFinish(pObjMain);
+    cmpUiAnimSetAlpha(0, 0, pObjMain, 0.0f, 1.0f, cmpConvertFrameToSeconds(0), cmpConvertFrameToSeconds(0));
+    cmpUiAnimSetBlendRate(1, 0, pObjMain, 0.0f, 1.0f, cmpConvertFrameToSeconds(0), cmpConvertFrameToSeconds(10));
+    cmpUiAnimSyncEndPos(pObjMain);
+    pObjSub = (cmpUiAnimObjectState *)pObjs[1];
+    j_cmpUiAnimFinish(pObjSub);
+    cmpUiAnimSetAlpha(0, 0, pObjSub, 0.0f, 1.0f, cmpConvertFrameToSeconds(0), cmpConvertFrameToSeconds(0));
+    cmpUiAnimSetScale(0, 0, pObjSub, 1.0f, 1.0f, 1.0f, 1.0f, cmpConvertFrameToSeconds(0), cmpConvertFrameToSeconds(0));
+    cmpUiAnimSetBlendRate(1, 0, pObjSub, 0.0f, 1.0f, cmpConvertFrameToSeconds(0), cmpConvertFrameToSeconds(3));
+    return cmpUiAnimSyncEndPos(pObjSub);
+}
+#else
 INCLUDE_ASM(shdNetScrShowWaitAnim);
+#endif
+
 s64 shdFadeOverlayDraw(s64 a0, shdFadeOverlayDrawParam1 *a1)
 {
     u32 scaleMode;
@@ -99,6 +207,7 @@ s64 shdHelpTextDraw(s64 a0, shdHelpTextDrawParam1 *a1)
     }
     return shdScreenScaleModeSet(scaleMode);
 }
+
 #else
 INCLUDE_ASM(shdHelpTextDraw);
 #endif

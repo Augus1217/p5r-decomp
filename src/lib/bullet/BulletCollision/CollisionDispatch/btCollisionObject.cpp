@@ -13,4 +13,7 @@ s64 btCollisionObject::checkCollideWithOverride(btCollisionObject*)
 }
 
 INCLUDE_ASM(_ZN17btCollisionObject17setCollisionShapeEP16btCollisionShape);
-INCLUDE_ASM(_ZNK17btCollisionObject28calculateSerializeBufferSizeEv);
+s32 btCollisionObject::calculateSerializeBufferSize() const
+{
+    return 264;
+}

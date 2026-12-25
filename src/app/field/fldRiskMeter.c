@@ -2,9 +2,25 @@
 #include "app/field/fldRiskMeter.h"
 #include "app/script/scrTraceCode.h"
 #include "app/data/datGlobal.h"
+#include "app/device/pakFile.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(cautionUpdate);
-INCLUDE_ASM(cautionShutdown);
+void cautionShutdown(gfdTask *id)
+{
+    gfdTask_tag_48_t *work = id->workData;
+
+    if (work->pRes) {
+        freePakFile((PAK_FILE *)work->pRes);
+    }
+    if (work->pTexture) {
+        gfdMemFree(work->pTexture);
+        work->pTexture = NULL;
+    }
+    gfdMemFree(work);
+}
+
 INCLUDE_ASM(fldRiskMeterGetTvProgram);
 INCLUDE_ASM(cmmCommand_CMM_CHECK_NOW_ACTIVE);
 s64 cmmCommand_CMM_FLAG_CONVERT(void)

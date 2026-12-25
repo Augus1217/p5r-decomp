@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/graphics/sprite/sprMain.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(sprMainIsHandleValid);
 INCLUDE_ASM(sprMainGetFileName);
@@ -11,7 +12,14 @@ INCLUDE_ASM(sprMainCreateHandle);
 INCLUDE_ASM(sprCreateHandleFromData);
 INCLUDE_ASM(sprCreateHandleClone);
 INCLUDE_ASM(sprMainListIsEmpty);
-INCLUDE_ASM(sprDestroyHandle__);
+void sprDestroyHandle__(sprWork_s *a_hSprite)
+{
+    if (a_hSprite) {
+        sprHandleFilesFree((sprHandleFiles *)a_hSprite);
+        gfdMemFree(a_hSprite);
+    }
+}
+
 INCLUDE_ASM(sprMainCheckHandleReady);
 INCLUDE_ASM(sprMainGetSpriteId);
 INCLUDE_ASM(sprMainGetSpriteIdFromIndex);
@@ -19,7 +27,16 @@ INCLUDE_ASM(sprGetSpriteIndexFromID);
 INCLUDE_ASM(sprInitSpriteFromIndex);
 INCLUDE_ASM(sprMainSelectSpriteReset);
 INCLUDE_ASM(sprMainSelectSpriteById);
-INCLUDE_ASM(sprGetSpriteID);
+u32 sprGetSpriteID(sprWork_s *a_hSprite)
+{
+    sprMainSpriteTexBlock *pBlock = (sprMainSpriteTexBlock *)a_hSprite->pCurrent;
+
+    if (pBlock) {
+        return pBlock->spriteGroup;
+    }
+    return 0;
+}
+
 f32 sprGetResourceTexPosX(sprMainSpriteInstance *a0)
 {
     sprMainRoadmapData *p = (sprMainRoadmapData *)a0->pResource;
@@ -119,8 +136,26 @@ f32 sprGetTexHeight(sprWork_s *a_hSprite)
 
 INCLUDE_ASM(sprSetTexHeight);
 INCLUDE_ASM(sprGetTexUV);
-INCLUDE_ASM(sprGetScrPosX);
-INCLUDE_ASM(sprGetScrPosY);
+f32 sprGetScrPosX(sprMainSpriteInstance *a0)
+{
+    sprMainSpriteState *pState = (sprMainSpriteState *)a0->pResource;
+
+    if (pState) {
+        return pState->goalZ;
+    }
+    return 0.0f;
+}
+
+f32 sprGetScrPosY(sprMainSpriteInstance *a0)
+{
+    sprMainSpriteState *pState = (sprMainSpriteState *)a0->pResource;
+
+    if (pState) {
+        return pState->goalAngle;
+    }
+    return 0.0f;
+}
+
 INCLUDE_ASM(sprSetRenderPrio);
 INCLUDE_ASM(sprMainSetBasePosAll);
 INCLUDE_ASM(sprMainSetVertexPos);
@@ -176,7 +211,14 @@ INCLUDE_ASM(sprMainSpriteBatchDraw);
 INCLUDE_ASM(sprMainSpriteBatchTransform);
 INCLUDE_ASM(sprMainDrawSpriteThunk);
 INCLUDE_ASM(sprMainDrawSpriteBasicThunk);
-INCLUDE_ASM(sprMainWorkDestroy);
+void sprMainWorkDestroy(sprHandleFiles *a1)
+{
+    if (a1) {
+        sprHandleFilesFree(a1);
+        gfdMemFree(a1);
+    }
+}
+
 INCLUDE_ASM(j_sprMainSetSpriteParams_0);
 INCLUDE_ASM(sprMainGetSpriteIdResourceWidth);
 INCLUDE_ASM(sprMainGetSpriteIdResourceHeight);

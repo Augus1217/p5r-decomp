@@ -1,10 +1,32 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossFormationController.h"
+#include "app/battle/btlAction_types.h"
 
 INCLUDE_ASM(_ZN26btlBossFormationControllerD0Ev);
+#ifdef NON_MATCHING
+// 7/17 words differ
+void btlBossFormationController::Initialize(btl::Package *pkg)
+{
+    ((btl::Boss *)this)->btl::Boss::Initialize(pkg);
+    if (pkg->m_EncountType == 835)
+    {
+        pkg->m_Flags.m_unkEncount |= 2;
+    }
+}
+#else
 INCLUDE_ASM(_ZN26btlBossFormationController10InitializeEPN3btl7PackageE);
+#endif
+
 INCLUDE_ASM(_ZN26btlBossFormationController7IsReadyEv);
-INCLUDE_ASM(_ZN26btlBossFormationController23CreateFormationFilenameEPN3btl7PackageE);
+void btlBossFormationController::CreateFormationFilename(btl::Package *pkg)
+{
+    ((btl::Boss *)this)->btl::Boss::CreateFormationFilename(pkg);
+    if (pkg->m_EncountType == 835)
+    {
+        pkg->m_Flags.m_unkEncount &= ~2;
+    }
+}
+
 INCLUDE_ASM(_ZN26btlBossFormationController6IsDoneEv);
 INCLUDE_ASM(_ZN26btlBossFormationController8IsActiveEv);
 INCLUDE_ASM(btlMatrixMultiply);

@@ -14,4 +14,7 @@ s64 appShopSave::SetBuffer(void* a0, unsigned long a1)
 INCLUDE_ASM(_ZN11appShopSave7GetSizeEv);
 INCLUDE_ASM(_ZN11appShopSave5StoreEv);
 INCLUDE_ASM(_ZN11appShopSave4LoadEv);
-INCLUDE_ASM(_ZN11appShopSave9HasBufferEv);
+bool appShopSave::HasBuffer()
+{
+    return m_pBuffer != 0;
+}

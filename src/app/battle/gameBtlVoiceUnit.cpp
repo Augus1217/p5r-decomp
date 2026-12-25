@@ -1,21 +1,76 @@
 #include "include_asm.h"
 #include "app/battle/gameBtlVoiceUnit.h"
+#include "app/battle/btlSoundBoss.h"
+#include "target/core/src/math/gfdMath.h"
+#include "app/data/datUnit.h"
 
 INCLUDE_ASM(_ZN16gameBtlVoiceUnitD0Ev);
 INCLUDE_ASM(_ZN16gameBtlVoiceUnit18PlayEncounterVoiceElPN3btl7PackageE);
-INCLUDE_ASM(_ZN16gameBtlVoiceUnit18PlayAdvantageVoiceEPN3btl7PackageE);
+void gameBtlVoiceUnit::PlayAdvantageVoice(btl::Package *a0)
+{
+    if (datGetID((datUnit *)m_pEntry->pFlags) != 228)
+    {
+        if (datGetID((datUnit *)m_pEntry->pFlags) != 485)
+        {
+            btlUnitVoicePlay((btlVoiceObject *)this, a0, 30, 0);
+        }
+    }
+}
+
 INCLUDE_ASM(_ZN16gameBtlVoiceUnit16PlayMessageVoiceEPN3btl7PackageEs);
 INCLUDE_ASM(_ZN16gameBtlVoiceUnit24PlayMessageVoiceWithFlagEllc);
-INCLUDE_ASM(_ZN16gameBtlVoiceUnit15PlayAttackVoiceEPN3btl7PackageE);
+void gameBtlVoiceUnit::PlayAttackVoice(btl::Package *a0)
+{
+    if (datGetID((datUnit *)m_pEntry->pFlags) != 228)
+    {
+        if (datGetID((datUnit *)m_pEntry->pFlags) != 485)
+        {
+            btlUnitVoicePlay((btlVoiceObject *)this, a0, 14, 0);
+        }
+    }
+}
+
 INCLUDE_ASM(_ZN16gameBtlVoiceUnit13PlayMissVoiceEPN3btl7PackageE);
 
 void gameBtlVoiceUnit::OnBattleEnd()
 {
 }
 
-INCLUDE_ASM(_ZN16gameBtlVoiceUnit14PlayDodgeVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN16gameBtlVoiceUnit15PlayDamageVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN16gameBtlVoiceUnit17PlayCriticalVoiceEPN3btl7PackageE);
+void gameBtlVoiceUnit::PlayDodgeVoice(btl::Package *a0)
+{
+    if (datGetID((datUnit *)m_pEntry->pFlags) != 228)
+    {
+        if (datGetID((datUnit *)m_pEntry->pFlags) != 485)
+        {
+            btlUnitVoicePlay((btlVoiceObject *)this, a0, 16, 0);
+        }
+    }
+}
+
+void gameBtlVoiceUnit::PlayDamageVoice(btl::Package *a0)
+{
+    if (datGetID((datUnit *)m_pEntry->pFlags) != 228)
+    {
+        if (datGetID((datUnit *)m_pEntry->pFlags) != 485)
+        {
+            btlUnitVoicePlay((btlVoiceObject *)this, a0, 17, 0);
+        }
+    }
+}
+
+void gameBtlVoiceUnit::PlayCriticalVoice(btl::Package *a0)
+{
+    if (datGetID((datUnit *)m_pEntry->pFlags) != 228)
+    {
+        if (datGetID((datUnit *)m_pEntry->pFlags) != 485)
+        {
+            s16 phase = m_Phase;
+            m_Phase = phase + 1;
+            u32 voiceId = (phase & 1) != 0 ? 12 : 13;
+            btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+        }
+    }
+}
 
 void gameBtlVoiceUnit::OnReset()
 {
@@ -25,8 +80,33 @@ void gameBtlVoiceUnit::OnTurnEnd()
 {
 }
 
-INCLUDE_ASM(_ZN16gameBtlVoiceUnit21PlayRandomAttackVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN16gameBtlVoiceUnit14PlayGuardVoiceEPN3btl7PackageE);
+void gameBtlVoiceUnit::PlayRandomAttackVoice(btl::Package *a0)
+{
+    if (datGetID((datUnit *)m_pEntry->pFlags) != 228)
+    {
+        if (datGetID((datUnit *)m_pEntry->pFlags) != 485 && gfdRand() % 100 <= 39)
+        {
+            s16 phase = m_Phase;
+            m_Phase = phase + 1;
+            u32 voiceId = (phase & 1) != 0 ? 18 : 19;
+            btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+        }
+    }
+}
+
+void gameBtlVoiceUnit::PlayGuardVoice(btl::Package *a0)
+{
+    if (datGetID((datUnit *)m_pEntry->pFlags) != 228)
+    {
+        if (datGetID((datUnit *)m_pEntry->pFlags) != 485)
+        {
+            s16 phase = m_Phase;
+            m_Phase = phase + 1;
+            u32 voiceId = (phase & 1) != 0 ? 31 : 32;
+            btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+        }
+    }
+}
 
 void gameBtlVoiceUnit::OnGuardEnd()
 {
@@ -38,10 +118,58 @@ void gameBtlVoiceUnit::OnCancel()
 
 INCLUDE_ASM(_ZN16gameBtlVoiceUnit21CallRandomAttackVoiceEv);
 INCLUDE_ASM(_ZN16gameBtlVoiceUnit13PlayHealVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN16gameBtlVoiceUnit13PlayItemVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN16gameBtlVoiceUnit20PlayRandomGuardVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN16gameBtlVoiceUnit23PlayRandomGuardVoiceAltEPN3btl7PackageE);
-INCLUDE_ASM(_ZN16gameBtlVoiceUnit14PlayDeathVoiceEPN3btl7PackageE);
+void gameBtlVoiceUnit::PlayItemVoice(btl::Package *a0)
+{
+    if (datGetID((datUnit *)m_pEntry->pFlags) != 228)
+    {
+        if (datGetID((datUnit *)m_pEntry->pFlags) != 485)
+        {
+            s16 phase = m_Phase;
+            m_Phase = phase + 1;
+            u32 voiceId = (phase & 1) != 0 ? 22 : 23;
+            btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 1);
+        }
+    }
+}
+
+void gameBtlVoiceUnit::PlayRandomGuardVoice(btl::Package *a0)
+{
+    if (datGetID((datUnit *)m_pEntry->pFlags) != 228)
+    {
+        if (datGetID((datUnit *)m_pEntry->pFlags) != 485 && gfdRand() % 100 <= 39)
+        {
+            s16 phase = m_Phase;
+            m_Phase = phase + 1;
+            u32 voiceId = (phase & 1) != 0 ? 31 : 32;
+            btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+        }
+    }
+}
+
+void gameBtlVoiceUnit::PlayRandomGuardVoiceAlt(btl::Package *a0)
+{
+    if (datGetID((datUnit *)m_pEntry->pFlags) != 228)
+    {
+        if (datGetID((datUnit *)m_pEntry->pFlags) != 485 && gfdRand() % 100 <= 39)
+        {
+            s16 phase = m_Phase;
+            m_Phase = phase + 1;
+            u32 voiceId = (phase & 1) != 0 ? 31 : 32;
+            btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+        }
+    }
+}
+
+void gameBtlVoiceUnit::PlayDeathVoice(btl::Package *a0)
+{
+    if (datGetID((datUnit *)m_pEntry->pFlags) != 228)
+    {
+        if (datGetID((datUnit *)m_pEntry->pFlags) != 485)
+        {
+            btlUnitVoicePlay((btlVoiceObject *)this, a0, 24, 0);
+        }
+    }
+}
 
 void gameBtlVoiceUnit::OnPause()
 {
@@ -51,7 +179,11 @@ void gameBtlVoiceUnit::OnResume()
 {
 }
 
-INCLUDE_ASM(_ZN16gameBtlVoiceUnit14PlayStartVoiceEPN3btl7PackageE);
+void gameBtlVoiceUnit::PlayStartVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 1, 0);
+}
+
 INCLUDE_ASM(_ZN16gameBtlVoiceUnit14PlayDyingVoiceEPN3btl7PackageE);
 
 void gameBtlVoiceUnit::OnFinish()

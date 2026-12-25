@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/device/nx/net/netData.h"
+#include "lib/nex/MemoryManager.h"
 
 INCLUDE_ASM(netDataStoreSearchObjects);
 INCLUDE_ASM(netDataStoreUploadObject);
@@ -36,7 +37,15 @@ INCLUDE_ASM(_ZN15netWrapperLeafDD0Ev);
 INCLUDE_ASM(_ZN15netWrapperLeafED0Ev);
 INCLUDE_ASM(_ZN15netWrapperLeafFD0Ev);
 INCLUDE_ASM(netDataStoreRatingParamListAssign);
-INCLUDE_ASM(netMapNodeFree);
+void netMapNodeFree(s64 result, nn::nex::MemoryManager **********a1)
+{
+    if (a1) {
+        netMapNodeFree(result, (nn::nex::MemoryManager **********)*a1);
+        netMapNodeFree(result, (nn::nex::MemoryManager **********)a1[1]);
+        nn::nex::MemoryManager::Free(a1);
+    }
+}
+
 INCLUDE_ASM(_ZN16netWrapperBufferD0Ev);
 INCLUDE_ASM(_ZN16netWrapperBuffer7DestroyEPv);
 INCLUDE_ASM(_ZN15netWrapperLeafGD0Ev);

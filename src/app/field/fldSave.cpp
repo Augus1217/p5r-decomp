@@ -116,6 +116,7 @@ resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index)
     }
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(gameArrayGetElement);
 #endif
@@ -303,8 +304,36 @@ s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/18 words differ
+s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0)
+{
+    s32 *pData;
+
+    if (a0 != nullptr)
+    {
+        pData = (s32 *)a0->pData;
+        if (pData != nullptr)
+        {
+            return *pData == 13;
+        }
+    }
+    else
+    {
+        pData = (s32 *)gfdTaskFindByName("clearDataCheckSequencer")->workData;
+        if (pData != nullptr)
+        {
+            return *pData == 13;
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldClearDataCheckIsReady);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldSwitchKeysSetup);
@@ -372,6 +401,7 @@ void gameDataLoadSetup(void)
     cldDateRefreshState(nullptr);
     appNoOp();
 }
+
 #else
 INCLUDE_ASM(gameDataLoadSetup);
 #endif

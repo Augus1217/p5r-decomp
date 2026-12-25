@@ -1,6 +1,9 @@
 #include "include_asm.h"
 #include "app/camp/cmpPersonaFront.h"
 #include "app/utility/utlTableInfo.h"
+#include "target/core/src/math/gfdMath.h"
+#include "app/camp/cmpDrawRate.h"
+#include "app/camp/cmpDraw.h"
 
 INCLUDE_ASM(cmpPersonaPnlOpen);
 u32 *cmpPersonaPnlRelease(cmpPersonaPnl *pnl)
@@ -19,7 +22,11 @@ INCLUDE_ASM(cmpPersonaEffectCreate);
 INCLUDE_ASM(cmpSetPersonaSlotInfo);
 INCLUDE_ASM(j_gfdMemFree_1);
 INCLUDE_ASM(cmpFrontPageReset);
-INCLUDE_ASM(cmpFrontSlotSetActive);
+void cmpFrontSlotSetActive(u16 *a0, char a1)
+{
+    *a0 = (*a0 & 0xFFFE) | (a1 & 1);
+}
+
 void cmpFrontSlotSetHidden(u16 *flags, bool hidden)
 {
     u16 bit = hidden ? 2 : 0;
@@ -27,7 +34,48 @@ void cmpFrontSlotSetHidden(u16 *flags, bool hidden)
     *flags = (*flags & 0xFFFD) | bit;
 }
 
+#ifdef NON_MATCHING
+// 35/73 words differ
+void cmpFrontPageSetIndex(cmpFrontPage *a0, u16 a1)
+{
+    if ((u16)a0->index != a1)
+    {
+        f32 swayVel = a0->swayVel;
+        a0->index = a1;
+        f32 ratio = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+        f32 vel = ratio < 1.0f ? (ratio + ratio) + 1.0f : 2.99998f;
+        u16 page = a0->pageId;
+        u16 index = a0->index;
+        a0->offsetZ = 0;
+        if (swayVel > 0.0f)
+        {
+            vel = -vel;
+        }
+        a0->swayVel = vel;
+        a0->scale = 0x3F800000;
+        s16 flags;
+        if (index == page)
+        {
+            a0->rate = 0x3F8A3D713F99999ALL;
+            f32 ratio2 = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+            f32 spread = ratio2 < 1.0f ? ratio2 * 31.0f : 30.99969f;
+            f32 init = (f32)(s32)((u32)spread - 15);
+            flags = a0->effectState | 1;
+            a0->initScale = init;
+            a0->timer = 0;
+            a0->speedY = init * 0.6f;
+        }
+        else
+        {
+            flags = a0->effectState & 0xFFFE;
+        }
+        a0->effectState = flags;
+    }
+}
+#else
 INCLUDE_ASM(cmpFrontPageSetIndex);
+#endif
+
 void cmpFrontSlotSetLocked(u16 *flags, bool locked)
 {
     u16 bit = locked ? 4 : 0;
@@ -58,8 +106,19 @@ void btlSetLockFlag(u16 *flags, bool locked)
     *flags = (*flags & 0xFFFB) | bit;
 }
 
-INCLUDE_ASM(btlGetLockFlag);
-INCLUDE_ASM(btlSetCurrentSlot);
+s32 btlGetLockFlag(u8 *a1)
+{
+    return (*a1 >> 2) & 1;
+}
+
+void btlSetCurrentSlot(btlRoster *a0, u16 a1)
+{
+    if ((u16)a0->lastId != a1)
+    {
+        a0->lastId = a1;
+    }
+}
+
 INCLUDE_ASM(btlSetSlotTiming);
 INCLUDE_ASM(cmpPersonaListDrawEffect);
 INCLUDE_ASM(cmpPersonaListDrawAll);

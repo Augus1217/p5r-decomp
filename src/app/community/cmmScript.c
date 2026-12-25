@@ -6,9 +6,19 @@
 #include "app/test/tohyama/panel/scnStartPnl.h"
 #include "app/calendar/calendar.h"
 #include "app/script/scrTraceCode.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(cmmCommand_CMM_OPEN);
-INCLUDE_ASM(cmmCommand_CMM_EXIST);
+s32 cmmCommand_CMM_EXIST(void)
+{
+    s32 id = scrGetIntPara(0);
+    if (!id) {
+        id = cmmGetActiveID();
+    }
+    scrSetIntReturnValue(cmmChkExist(cmmRemapIdByFlag(id)));
+    return 1;
+}
+
 s32 cmmCommand_CMM_GET_LV(void)
 {
     s32 id = scrGetIntPara(0);
@@ -34,19 +44,55 @@ s32 cmmCommand_CMM_LVUP(void)
     cmmCommunityLevelUp(cmmRemapIdByFlag(id));
     return 1;
 }
+
 #else
 INCLUDE_ASM(cmmCommand_CMM_LVUP);
 #endif
 
-INCLUDE_ASM(cmmCommand_CMM_CHK_LVUP);
+s32 cmmCommand_CMM_CHK_LVUP(void)
+{
+    s32 id = scrGetIntPara(0);
+    if (!id) {
+        id = cmmGetActiveID();
+    }
+    bool levelUp = cmmChkLvUP(cmmRemapIdByFlag(id)) != 0;
+    scrSetIntReturnValue(levelUp);
+    return 1;
+}
+
 INCLUDE_ASM(cmmCommand_CMM_ADD_POINT);
 INCLUDE_ASM(cmmCommand_CMM_ADD_POINT_ID);
 INCLUDE_ASM(cmmCommand_CMM_ADD_POINT_ID_ST);
 INCLUDE_ASM(cmmCommand_CMM_SYNC_POINT_ID_ST);
 INCLUDE_ASM(cmmCommand_CMM_SET_INVITE_COUNT);
 INCLUDE_ASM(cmmCommand_CMM_GET_INVITE_COUNT);
-INCLUDE_ASM(cmmCommand_CMM_CHK_REVERSE);
-INCLUDE_ASM(cmmCommand_CMM_SET_REVERSE);
+s32 cmmCommand_CMM_CHK_REVERSE(void)
+{
+    s32 id = scrGetIntPara(0);
+    if (!id) {
+        id = cmmGetActiveID();
+    }
+    bool reverse = cmmChkReverse(cmmRemapIdByFlag(id)) != 0;
+    scrSetIntReturnValue(reverse);
+    return 1;
+}
+
+s32 cmmCommand_CMM_SET_REVERSE(void)
+{
+    u32 id = scrGetIntPara(0);
+    s32 on = scrGetIntPara(1);
+    if (!id) {
+        id = cmmGetActiveID();
+    }
+    if (on) {
+        cmmSetReverseON(cmmRemapIdByFlag(id));
+    } else {
+        cmmSetReverseOFF(cmmRemapIdByFlag(id));
+    }
+    cmmMiscClearRecordCount(cmmRemapIdByFlag(id));
+    return 1;
+}
+
 INCLUDE_ASM(cmmCommand_CMM_COUNTUP_REVERSE_DAY);
 INCLUDE_ASM(cmmCommand_CMM_GET_REVERSE_DAY);
 #ifdef NON_MATCHING
@@ -97,8 +143,33 @@ s64 cmmCommand_CMM_START_CANCEL_REVERSE_RENDITION(void)
 INCLUDE_ASM(cmmCommand_CMM_START_CANCEL_REVERSE_RENDITION);
 #endif
 
-INCLUDE_ASM(cmmCommand_CMM_CHK_BROKEN);
-INCLUDE_ASM(cmmCommand_CMM_SET_BROKEN);
+s32 cmmCommand_CMM_CHK_BROKEN(void)
+{
+    s32 id = scrGetIntPara(0);
+    if (!id) {
+        id = cmmGetActiveID();
+    }
+    bool broken = cmmChkBroken(cmmRemapIdByFlag(id)) != 0;
+    scrSetIntReturnValue(broken);
+    return 1;
+}
+
+s32 cmmCommand_CMM_SET_BROKEN(void)
+{
+    u32 id = scrGetIntPara(0);
+    s32 on = scrGetIntPara(1);
+    if (!id) {
+        id = cmmGetActiveID();
+    }
+    if (on) {
+        cmmSetBrokenON(cmmRemapIdByFlag(id));
+    } else {
+        cmmSetBrokenOFF(cmmRemapIdByFlag(id));
+    }
+    cmmMiscClearRecordCount(cmmRemapIdByFlag(id));
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 25/33 words differ
 s64 cmmCommand_CMM_START_BROKEN_RENDITION(void)
@@ -124,7 +195,16 @@ INCLUDE_ASM(cmmCommand_CMM_START_BROKEN_RENDITION);
 #endif
 
 INCLUDE_ASM(cmmCommand_CMM_CHK_CALL);
-INCLUDE_ASM(cmmCommand_CMM_SET_PROMISE);
+s32 cmmCommand_CMM_SET_PROMISE(void)
+{
+    u16 id = scrGetIntPara(0);
+    if (!id) {
+        id = cmmGetActiveID();
+    }
+    cmmCommunitySetSkillId(id);
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 7/10 words differ
 s32 cmmCommand_CMM_GET_PROMISE(void)
@@ -134,6 +214,7 @@ s32 cmmCommand_CMM_GET_PROMISE(void)
     scrSetIntReturnValue(id);
     return 1;
 }
+
 #else
 INCLUDE_ASM(cmmCommand_CMM_GET_PROMISE);
 #endif
@@ -142,15 +223,51 @@ INCLUDE_ASM(cmmCommand_CMM_CHK_PROMISE);
 INCLUDE_ASM(cmmCommand_CMM_GET_PROMISE_DAY);
 INCLUDE_ASM(cmmCommand_CMM_SETUP_EVENT);
 INCLUDE_ASM(cmmCommand_CMM_EXEC_EVENT);
-INCLUDE_ASM(cmmCommand_CMM_GET_EVENT_TYPE);
+s32 cmmCommand_CMM_GET_EVENT_TYPE(void)
+{
+    cmmActive_s *active = cmmGetActive();
+    if (active) {
+        scrSetIntReturnValue((active->cmdData >> 16) & 0xFF);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(cmmCommand_CMM_VSET_COMMUNITY);
 INCLUDE_ASM(cmmCommand_CMM_VSET_PS);
 INCLUDE_ASM(cmmCommand_CMM_VSET_PSID);
+#ifdef NON_MATCHING
+// 8/15 words differ
+s32 cmmCommand_CMM_FRIEND(void)
+{
+    u16 id = cmmRemapIdByFlag(scrGetIntPara(0));
+    if (!id) {
+        id = cmmGetActiveID();
+    }
+    cmmCommunityFriendUpdate(cmmRemapIdByFlag(id));
+    return 1;
+}
+#else
 INCLUDE_ASM(cmmCommand_CMM_FRIEND);
+#endif
+
 INCLUDE_ASM(cmmCommand_CMM_CHK_EVENT);
 INCLUDE_ASM(cmmCommand_CMM_ACTIVE);
 INCLUDE_ASM(cmmCommand_CMM_GET_LOVER_HIGH);
+#ifdef NON_MATCHING
+// 3/14 words differ
+s32 cmmCommand_CMM_CHK_ARCANA_PSSTOCK(void)
+{
+    s32 id = cmmRemapIdByFlag(scrGetIntPara(0));
+    if (!(u16)id) {
+        id = cmmGetActiveID();
+    }
+    scrSetIntReturnValue(cmmGetIDtoPS(id));
+    return 1;
+}
+#else
 INCLUDE_ASM(cmmCommand_CMM_CHK_ARCANA_PSSTOCK);
+#endif
+
 INCLUDE_ASM(cmmCommand_CMM_CHK_INVITE);
 INCLUDE_ASM(cmmCommand_CMM_CHK_FIX_INVITE);
 s32 cmmCommand_CMM_SET_INVITE(void)
@@ -167,7 +284,15 @@ s32 cmmCommand_CMM_SET_INVITE(void)
 INCLUDE_ASM(cmmCommand_CMM_CNV_ID);
 INCLUDE_ASM(cmmCommand_CMM_GET_CLUB);
 INCLUDE_ASM(cmmCommand_CMM_ARBEIT_PAY);
-INCLUDE_ASM(cmmCommand_CMM_ARBEIT_PAY_RECEIVE);
+s32 cmmCommand_CMM_ARBEIT_PAY_RECEIVE(void)
+{
+    s32 pay = cmmCommunityGetArbeitPay();
+    scrSetIntReturnValue(pay);
+    cmmCommunityResetArbeitPay();
+    datAddMoney(pay);
+    return 1;
+}
+
 INCLUDE_ASM(cmmCommand_CMM_ARBEIT_GET_MONEY);
 INCLUDE_ASM(cmmCommand_CMM_MO_GET_INDEX);
 INCLUDE_ASM(cmmCommand_CMM_MO_CHK_DAY);
@@ -261,7 +386,15 @@ s32 cmmCommand_CMM_START_AUTO_COMMAND(void)
     return 1;
 }
 
-INCLUDE_ASM(cmmCommand_CMM_SYNC_AUTO_COMMAND);
+s32 cmmCommand_CMM_SYNC_AUTO_COMMAND(void)
+{
+    s32 started = syncSceneStartPanel();
+    if (started == -1) {
+        return 0;
+    }
+    scrSetIntReturnValue(started);
+    return 1;
+}
 
 s32 cmmCommand_CMM_NEWS_PAPER()
 {

@@ -2,6 +2,7 @@
 #include "app/battle/btlUnitVoiceRandom.h"
 #include "app/battle/btlSoundBoss.h"
 #include "target/core/src/math/gfdMath.h"
+#include "app/battle/btlMsgDispatcher.h"
 
 void btl::UnitVoiceRandom::PlayStartVoice(btl::Package *a0)
 {
@@ -39,7 +40,14 @@ void btl::UnitVoiceRandom::StopVoice()
 {
 }
 
-INCLUDE_ASM(_ZN3btl15UnitVoiceRandom20PlayAlternatingVoiceEPNS_7PackageE);
+void btl::UnitVoiceRandom::PlayAlternatingVoice(btl::Package *a0)
+{
+    btlMsgDispatcher *pVoice = (btlMsgDispatcher *)this;
+    s16 phase = pVoice->m_Phase;
+    pVoice->m_Phase = phase + 1;
+    u32 voiceId = (phase & 1) != 0 ? 12 : 13;
+    btlUnitVoicePlay((btlVoiceObject *)pVoice, a0, voiceId, 0);
+}
 
 void btl::UnitVoiceRandom::ClearVoice()
 {

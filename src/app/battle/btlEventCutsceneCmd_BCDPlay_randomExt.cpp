@@ -3,6 +3,7 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_BCDPlay_random.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_BCDPlay.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
+#include "app/battle/btlEventCutsceneCmd_BCDPlay_randomExt.h"
 
 void btl::event::CutsceneCmd_BCDPlay_random::AfterRun(btl::event::CutsceneCmdPackage *a0)
 {
@@ -24,11 +25,32 @@ void btl::event::CutsceneCmd_BCDPlay_random::Reset(btl::event::CutsceneCmdPackag
     }
 }
 
-INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_random9AfterCallEPNS0_18CutsceneCmdPackageE);
+void btl::event::CutsceneCmd_BCDPlay_random::AfterCall(btl::event::CutsceneCmdPackage *a0)
+{
+    btl::event::CutsceneCmd_BCDPlay *target = m_spRun.m_p;
+    if (target)
+    {
+        m_fElapsedTime = a0->m_Progress + m_fElapsedTime;
+        target->Run(a0, m_fElapsedTime);
+        m_spRun.m_p->m_flg |= 4;
+    }
+}
+
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmd_BCDPlayEEEED0Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_BCDPlay_random10AllocEntryElll);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmd_BCDPlayEEEED1Ev);
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_8RGBAByteEED0Ev);
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_8RGBAByteEE7NewItemEv);
-INCLUDE_ASM(_ZN3gfw10ObjectListINS_8RGBAByteEE10DeleteItemEPNS_8ListItemIS1_EE);
+template <>
+void gfw::ObjectList<gfw::RGBAByte>::DeleteItem(gfw::ListItem<gfw::RGBAByte> *pItem)
+{
+    btlCutsceneCmdGrayscaleNode_tag *pNode = reinterpret_cast<btlCutsceneCmdGrayscaleNode_tag *>(pItem);
+
+    if (pNode != nullptr)
+    {
+        pNode->pNext = 0;
+        gfw::MemObject::operator delete(pNode);
+    }
+}
+
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmd_BCDPlayEEEE10DeleteItemEPNS_8ListItemIS5_EE);

@@ -1,10 +1,36 @@
 #include "include_asm.h"
 #include "app/battle/gameBtlVoiceUnit219.h"
+#include "app/battle/btlSoundBoss.h"
+#include "app/data/datUnit.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit219D0Ev);
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit21918PlayEncounterVoiceElPN3btl7PackageE);
-INCLUDE_ASM(_ZN19gameBtlVoiceUnit21914PlayStartVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN19gameBtlVoiceUnit21914PlaySkillVoiceEPN3btl7PackageEs);
+void gameBtlVoiceUnit219::PlayStartVoice(btl::Package *a0)
+{
+    u32 id = datGetID((datUnit *)m_pEntry->pFlags);
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, id == 219 ? 2 : 3, 0);
+}
+
+void gameBtlVoiceUnit219::PlaySkillVoice(btl::Package *a0, s16 a1)
+{
+    u32 voiceId;
+    if (datGetID((datUnit *)m_pEntry->pFlags) == 219) {
+        voiceId = a1 == 674 ? 10 : 2;
+        if (a1 == 12) {
+            voiceId = 3;
+        }
+    } else if (a1 == 230) {
+        voiceId = 2;
+    } else if (a1 == 674) {
+        voiceId = 10;
+    } else {
+        s16 phase = m_Phase++;
+        voiceId = (phase & 1) ? 3 : 10;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+}
+
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit21917PlaySkillHitVoiceEllc);
 
 void gameBtlVoiceUnit219::PlayHitVoice()
@@ -40,8 +66,15 @@ void gameBtlVoiceUnit219::PlayRecoverVoice()
 }
 
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit21915PlayAttackVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN19gameBtlVoiceUnit21917PlayCriticalVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN19gameBtlVoiceUnit21914PlayMeleeVoiceEPN3btl7PackageE);
+void gameBtlVoiceUnit219::PlayCriticalVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 19, 0);
+}
+
+void gameBtlVoiceUnit219::PlayMeleeVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 19, 0);
+}
 
 void gameBtlVoiceUnit219::PlayRangedVoice()
 {
@@ -53,8 +86,19 @@ void gameBtlVoiceUnit219::PlayBatonVoice(btl::Package*)
 {
 }
 
-INCLUDE_ASM(_ZN19gameBtlVoiceUnit21915PlayAllOutVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN19gameBtlVoiceUnit21917PlayFollowUpVoiceEPN3btl7PackageE);
+void gameBtlVoiceUnit219::PlayAllOutVoice(btl::Package *a0)
+{
+    if (gfdRand() % 100 < 40) {
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 19, 0);
+    }
+}
+
+void gameBtlVoiceUnit219::PlayFollowUpVoice(btl::Package *a0)
+{
+    if (gfdRand() % 100 < 40) {
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 19, 0);
+    }
+}
 
 void gameBtlVoiceUnit219::PlayItemVoice(btl::Package*)
 {
@@ -68,7 +112,11 @@ void gameBtlVoiceUnit219::PlayVictoryVoice(btl::Package*)
 {
 }
 
-INCLUDE_ASM(_ZN19gameBtlVoiceUnit21915PlayDefeatVoiceEPN3btl7PackageE);
+void gameBtlVoiceUnit219::PlayDefeatVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 1, 0);
+}
+
 INCLUDE_ASM(_ZN19gameBtlVoiceUnit21913SelectCommandEPN3btl7PackageE);
 
 void gameBtlVoiceUnit219::PlayExtraVoice()

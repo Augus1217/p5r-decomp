@@ -18,7 +18,14 @@ bool btl::animation::Boss_0x0DE_E3::CanAct()
 }
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E36DamageEccefe);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E310IsInactiveEv);
+bool btl::animation::Boss_0x0DE_E3::IsInactive()
+{
+    if ((m_spUnit.m_p->m_pWork->flags & 0x40000) != 0) {
+        return true;
+    }
+    return AnimationGetFirstValue() == 0;
+}
+
 bool btl::animation::Boss_0x0DE_E3::IsEndMotion()
 {
     return false;
@@ -30,7 +37,14 @@ bool btl::animation::Boss_0x0DE_E3::IsAttackMotion()
 }
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E318PlayDamageReactionEbbfff);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0DE_E36IsDownEv);
+bool btl::animation::Boss_0x0DE_E3::IsDown()
+{
+    if ((m_spUnit.m_p->m_pWork->flags & 0x40000) != 0) {
+        return false;
+    }
+    return AnimationGetFirstValue() == 2;
+}
+
 bool btl::animation::Boss_0x0DE_E3::IsDownFinished()
 {
     return (u32)AnimationGetFirstValue() == 21 || (u32)AnimationGetFirstValue() == 26;

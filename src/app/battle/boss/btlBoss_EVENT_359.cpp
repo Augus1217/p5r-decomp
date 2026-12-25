@@ -1,11 +1,21 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_EVENT_359.h"
+#include "app/battle/cutin/btlCutIn.h"
 
 INCLUDE_ASM(_ZN3btl4boss9EVENT_3597IsReadyEv);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_359D1Ev);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_359D0Ev);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35910InitializeEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35923CreateFormationFilenameEPNS_7PackageE);
+void btl::boss::EVENT_359::CreateFormationFilename(btl::Package *pkg)
+{
+    btl::Boss::CreateFormationFilename(pkg);
+    if (m_pTask) {
+        btlCutinTaskSetDelete(m_pTask);
+        m_pTask = NULL;
+    }
+    RemoveEffects(pkg);
+}
+
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35913RemoveEffectsEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35921PhaseBeginningRestoreElP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_3599SortOrderEPNS_7PackageEP19btlBossUnitList_tag);

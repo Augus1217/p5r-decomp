@@ -31,7 +31,13 @@ INCLUDE_ASM(_ZN3btl13CommandScript16SelectSubCommandEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl13CommandScript6OnIdleEv);
 INCLUDE_ASM(_ZN3btl13CommandScript25SelectMainCommandFallbackEv);
 INCLUDE_ASM(_ZN3btl13CommandScript21SelectSubCommandRetryEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl13CommandScript19SelectToggleCommandEPNS_7PackageE);
+void btl::CommandScript::SelectToggleCommand(btl::Package* a0)
+{
+    s16 phase = m_Phase;
+    m_Phase = phase + 1;
+    u32 voiceId = (phase & 1) != 0 ? 22 : 23;
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 1);
+}
 
 void btl::CommandScript::SelectRandomSpecialCommand(btl::Package *a0)
 {
@@ -45,7 +51,10 @@ void btl::CommandScript::SelectRandomSpecialCommandRetry(btl::Package *a0)
         btlUnitVoicePlay((btlVoiceObject *)this, a0, 31, 0);
 }
 
-INCLUDE_ASM(_ZN3btl13CommandScript18SelectFixedCommandEPNS_7PackageE);
+void btl::CommandScript::SelectFixedCommand(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 24, 0);
+}
 
 void btl::CommandScript::OnReset()
 {
@@ -55,7 +64,11 @@ void btl::CommandScript::OnTeardown()
 {
 }
 
-INCLUDE_ASM(_ZN3btl13CommandScript25SelectRandomAttackCommandEPNS_7PackageE);
+void btl::CommandScript::SelectRandomAttackCommand(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 1, 0);
+}
+
 INCLUDE_ASM(_ZN3btl13CommandScript19TryNegotiateCommandEPNS_7PackageE);
 
 void btl::CommandScript::OnEnd()

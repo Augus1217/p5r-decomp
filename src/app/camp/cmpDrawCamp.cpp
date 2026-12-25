@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/camp/cmpDrawCamp.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
+#include "app/camp/cmpPersonaFront.h"
 
 INCLUDE_ASM(cmpDrawTwoDigitNumber);
 INCLUDE_ASM(cmpDrawPlayerStatus);
@@ -9,7 +12,18 @@ INCLUDE_ASM(cmpMenuSelectInit);
 INCLUDE_ASM(cmpMenuSelectUpdate);
 INCLUDE_ASM(cmpPartyPanelDrawSlotStats);
 INCLUDE_ASM(cmpPartyEffectUpdate);
+#ifdef NON_MATCHING
+// 2/16 words differ
+bool cmpPartyEffectDone(cmpPartyPanel *a0)
+{
+    gfdTask *pTask = gfdTaskFindByName("PARTYPNL_EFFECT_PROC");
+
+    return pTask == nullptr || ((cmpParticleEffectState *)pTask->workData)->timer >= 3.0f;
+}
+#else
 INCLUDE_ASM(cmpPartyEffectDone);
+#endif
+
 INCLUDE_ASM(cmpPartyPnlEffectKill);
 INCLUDE_ASM(cmpCharDrawUpdateSlot);
 INCLUDE_ASM(cmpCharDrawUpdate);

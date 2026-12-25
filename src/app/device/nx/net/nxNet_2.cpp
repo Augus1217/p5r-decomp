@@ -4,6 +4,8 @@
 #include "lib/nn/gfx/detail.h"
 #include "lib/pia/common/String.h"
 #include "lib/pia/nex/NexCreateSessionSetting.h"
+#include "lib/pia/transport/ReliableSlidingWindow.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(nxNetQueueStateInit);
 INCLUDE_ASM(nxNetTextBufferClear);
@@ -25,6 +27,7 @@ s64 piaStringLenA::GetEncodedSize()
 {
     return reinterpret_cast<const nn::pia::common::String *>(this)->GetBytes() + 5;
 }
+
 #else
 INCLUDE_ASM(_ZN13piaStringLenA14GetEncodedSizeEv);
 #endif
@@ -69,6 +72,7 @@ s64 piaStringLenB::GetEncodedSize()
 {
     return reinterpret_cast<const nn::pia::common::String *>(this)->GetBytes() + 5;
 }
+
 #else
 INCLUDE_ASM(_ZN13piaStringLenB14GetEncodedSizeEv);
 #endif
@@ -110,6 +114,7 @@ s64 piaStringLenC::GetEncodedSize()
 {
     return reinterpret_cast<const nn::pia::common::String *>(this)->GetBytes() + 5;
 }
+
 #else
 INCLUDE_ASM(_ZN13piaStringLenC14GetEncodedSizeEv);
 #endif
@@ -147,7 +152,17 @@ bool appNetPeerList::IsOpen()
     return false;
 }
 
+#ifdef NON_MATCHING
+// 1/4 words differ
+s64 appNetPeerList::Open()
+{
+    *reinterpret_cast<s32 *>(m_bOpened) = 1;
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN14appNetPeerList4OpenEv);
+#endif
+
 INCLUDE_ASM(netSessionUpdate);
 INCLUDE_ASM(nxNetSessionRegisterEvents);
 INCLUDE_ASM(nxNetSessionInfoInit);

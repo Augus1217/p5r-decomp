@@ -24,7 +24,13 @@ u8 datItemGetGunBagNumber(u16 id)
 }
 
 INCLUDE_ASM(datSetItemTableValue);
-INCLUDE_ASM(datItemSetWeaponBagNumber);
+datItemBag *datItemSetWeaponBagNumber(u16 id, u8 num, u8 max)
+{
+    datItemBag *bag = datGetItemBag();
+    bag->weapon[id] = num < max ? num : max;
+    return bag;
+}
+
 datItemBag *datItemSetArmorBagNumber(u16 id, u8 num, u8 max)
 {
     datItemBag *bag = datGetItemBag();
@@ -83,9 +89,29 @@ u8 datItemGetInvalidID(void)
 INCLUDE_ASM(datItemBagMoveToFront);
 INCLUDE_ASM(datItemGetFlag);
 INCLUDE_ASM(datItemGetIDList);
+#ifdef NON_MATCHING
+// 285/295 words differ
+void datItemClearFlag(u16 id)
+{
+    datItemBag *bag = datGetItemBag();
+    u32 *slot;
+
+    for (slot = bag->itemSlots; slot != bag->itemSlots + 30; slot++) {
+        if (*slot != 0 && (u16)*slot == id) {
+            *slot = (*slot & 0xFFFE0000) | id;
+        }
+    }
+}
+#else
 INCLUDE_ASM(datItemClearFlag);
+#endif
+
 INCLUDE_ASM(datItemRemoveID);
-INCLUDE_ASM(datItemMakeID);
+s32 datItemMakeID(s32 type, s32 index)
+{
+    return (type << 12) | (index & 0xFFF);
+}
+
 INCLUDE_ASM(datItemCallTypeFunc);
 INCLUDE_ASM(datItemGetCategoryFromID);
 u16 datItemGetIndexFromID(u16 id)
@@ -120,7 +146,17 @@ INCLUDE_ASM(datItemGetArmorEquip);
 INCLUDE_ASM(datItemGetAccessoryEquip);
 INCLUDE_ASM(datItemGetCostumeEquip);
 INCLUDE_ASM(datItemGetGunEquip);
+#ifdef NON_MATCHING
+// 2/10 words differ
+u8 datItemQueryByte(u16 id)
+{
+    u32 result = datItemQueryTable[id >> 12](id & 0xFFF);
+    return result & 0xFF;
+}
+#else
 INCLUDE_ASM(datItemQueryByte);
+#endif
+
 INCLUDE_ASM(datItemGetWeaponFlag);
 INCLUDE_ASM(datItemGetArmorResist);
 INCLUDE_ASM(datItemGetAccessoryFlag);
@@ -130,7 +166,29 @@ INCLUDE_ASM(datItemGetMaterialFlag);
 INCLUDE_ASM(datItemGetSkillcardFlag);
 INCLUDE_ASM(datItemGetCostumeFlag);
 INCLUDE_ASM(datItemGetGunAttack);
+#ifdef NON_MATCHING
+// 2/20 words differ
+u16 datItemGetEquipmentType(u16 id)
+{
+    switch (id >> 12) {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 7:
+        return 3;
+    case 8:
+        return 4;
+    default:
+        return 0xFFFF;
+    }
+}
+#else
 INCLUDE_ASM(datItemGetEquipmentType);
+#endif
+
 INCLUDE_ASM(datItemGetKindData);
 u16 datItemGetConsumableArea(u16 a1)
 {

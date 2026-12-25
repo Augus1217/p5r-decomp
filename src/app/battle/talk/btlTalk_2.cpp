@@ -1,7 +1,21 @@
 #include "include_asm.h"
 #include "app/battle/talk/btlTalk_2.h"
+#include "app/device/pakFile.h"
 
-INCLUDE_ASM(btlTalkLoaderReleaseFiles);
+void btlTalkLoaderReleaseFiles(btlTalkLoaderFiles *a0)
+{
+    if (a0->pFile != 0)
+    {
+        freePakFile((PAK_FILE *)a0->pFile);
+        a0->pFile = 0;
+    }
+    if (a0->pEnFile != 0)
+    {
+        freePakFile((PAK_FILE *)a0->pEnFile);
+        a0->pEnFile = 0;
+    }
+}
+
 INCLUDE_ASM(btlTalkLoaderLoadPersonaTalk);
 INCLUDE_ASM(btlTalkLoaderIsCutsceneReady);
 INCLUDE_ASM(_ZN3btl4Talk18MainState_CheckGuiEPNS_7PackageEf);

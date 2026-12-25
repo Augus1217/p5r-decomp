@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/data/datTable.h"
+#include "app/battle/btlAction_types.h"
 
 INCLUDE_ASM(gameSaveTableSwap);
 INCLUDE_ASM(gameSaveTableRead);
@@ -90,7 +91,11 @@ datPlayerCameraTable *datPlayerGetCameraTable(u32 a0)
 INCLUDE_ASM(datTableGetRecord);
 INCLUDE_ASM(datTableGetSlot);
 INCLUDE_ASM(datTableGetCode);
-INCLUDE_ASM(datSkillGetTable);
+datSkillTable *datSkillGetTable(u16 a0)
+{
+    return &tblSkill[a0];
+}
+
 datNormalSkillTable *datNormalSkillGetTable(u16 a0)
 {
     return &tblSkillNormal[a0];
@@ -110,7 +115,11 @@ datPersonaTraitTable *datTableGetPersonaTrait(u16 a0)
 INCLUDE_ASM(datTableFindByUnit);
 INCLUDE_ASM(datTableFindByPersona);
 INCLUDE_ASM(datTableGetSkillName);
-INCLUDE_ASM(datPersonaGetTable);
+datPersonaTable *datPersonaGetTable(u16 id)
+{
+    return &tblPersona[id];
+}
+
 datPersonaGrowthTable *datPersonaGetGrowthTable(u16 a0)
 {
     return &tblPersonaGrowth[a0];
@@ -163,7 +172,11 @@ datEquipItem *datItemGetArmorTable(u16 a0)
 }
 
 INCLUDE_ASM(datItemGetArmorTableCount);
-INCLUDE_ASM(datItemGetAccessoryTable);
+datItemAccessoryTable *datItemGetAccessoryTable(u16 a0)
+{
+    return &tblItemAccessory[a0];
+}
+
 INCLUDE_ASM(datItemGetAccessoryTableCount);
 datItemConsumableTable *datItemGetConsumableTable(u16 a0)
 {
@@ -179,7 +192,11 @@ datItemMaterialTable * datItemGetMaterialTable(u16 a0)
 }
 
 INCLUDE_ASM(datItemGetMaterialTableCount);
-INCLUDE_ASM(datItemGetCostumeTable);
+datItemCostumeTable *datItemGetCostumeTable(u16 a0)
+{
+    return &tblItemCostume[a0];
+}
+
 INCLUDE_ASM(datItemGetCostumeTableCount);
 datItemSkillcardTable * datItemGetSkillcardTable(u16 a0)
 {
@@ -207,9 +224,17 @@ INCLUDE_ASM(datTableGetCalcFloat);
 INCLUDE_ASM(datTableGetSupport);
 INCLUDE_ASM(datTableGetLevelExp);
 INCLUDE_ASM(datEncountGetTable);
-INCLUDE_ASM(datEncountGetForcedPartyTable);
+datEncountForcedPartyTable *datEncountGetForcedPartyTable(u16 a0)
+{
+    return &tblEncountForcedParty[a0];
+}
+
 INCLUDE_ASM(datTableCheckSlot);
-INCLUDE_ASM(datEncountGetChallengeTable);
+datChallenge *datEncountGetChallengeTable(u32 a0)
+{
+    return &tblEncountChallenge[a0];
+}
+
 INCLUDE_ASM(datRaceGetName);
 INCLUDE_ASM(datSkillGetName);
 INCLUDE_ASM(datTableGetSkillInfo);

@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/field/fldSwap.h"
+#include "app/field/fldEnvList.h"
 
 fldBe16Short *fldSwapBe16Short(fldBe16Short *rec)
 {
@@ -83,7 +84,14 @@ fldBe16Long *fldSwapBe16Long(fldBe16Long *rec)
     return rec;
 }
 
-INCLUDE_ASM(fldSwapBe16Trio);
+u16 *fldSwapBe16Trio(fldShortVector * a0)
+{
+    a0->x = __builtin_bswap16(a0->x);
+    a0->y = __builtin_bswap16(a0->y);
+    a0->z = __builtin_bswap16(a0->z);
+    return (u16 *)&a0->x;
+}
+
 INCLUDE_ASM(fldSwapBe16Quad);
 
 void fldNoopVoid(s64)
@@ -231,7 +239,18 @@ fldBe16Ten *fldSwapBe16Ten(fldBe16Ten * a0)
 }
 
 INCLUDE_ASM(fldSwapBe16Words);
-INCLUDE_ASM(fldSwapBe32Mixed);
+u16 *fldSwapBe32Mixed(fldEnvHeader *a0)
+{
+    a0->dataOffset = __builtin_bswap32(a0->dataOffset);
+    a0->dataSize = __builtin_bswap32(a0->dataSize);
+    a0->version = __builtin_bswap16(a0->version);
+    a0->kind = __builtin_bswap16(a0->kind);
+    a0->numEntries = __builtin_bswap16(a0->numEntries);
+    a0->numSlots = __builtin_bswap16(a0->numSlots);
+    a0->nameOffset = __builtin_bswap32(a0->nameOffset);
+    return (u16 *)&a0->version;
+}
+
 fldBe16Large *fldSwapBe16Large(fldBe16Large *rec)
 {
     rec->beA = __builtin_bswap16(rec->beA);
@@ -361,7 +380,11 @@ fldBe16Medium *fldSwapBe16Medium(fldBe16Medium *rec)
     return rec;
 }
 
-INCLUDE_ASM(fldSwapBe32Ptr);
+u32 *fldSwapBe32Ptr(u32 * result)
+{
+    *result = __builtin_bswap32(*result);
+    return result;
+}
 
 void fldNoopVoidAlt(s64)
 {
@@ -388,7 +411,14 @@ void fldSwapNop(s64)
 {
 }
 
-INCLUDE_ASM(fldSwapWordRecord);
+u32 *fldSwapWordRecord(fldSwapWordRecord_t *a0)
+{
+    a0->wordB = __builtin_bswap32(a0->wordB);
+    a0->wordC = __builtin_bswap32(a0->wordC);
+    a0->wordA = __builtin_bswap32(a0->wordA);
+    return (u32 *)a0->unk0;
+}
+
 INCLUDE_ASM(fldSwapHalfRecord);
 INCLUDE_ASM(fldSwapHalfPair);
 
@@ -448,8 +478,59 @@ void fldSwapNopTail(s64)
 }
 
 INCLUDE_ASM(fldRecordsEndianSwap);
+#ifdef NON_MATCHING
+// 64/65 words differ
+fldEntryHeader *fldEntryHeaderEndianSwap(fldEntryHeader *a1)
+{
+    s32 dataOffset = __builtin_bswap32(a1->dataOffset);
+    a1->kind = __builtin_bswap16(a1->kind);
+    a1->flags = __builtin_bswap16(a1->flags);
+    a1->dataOffset = dataOffset;
+    a1->dataSize = __builtin_bswap32(a1->dataSize);
+    s16 count = __builtin_bswap16(a1->count);
+    a1->typeId = __builtin_bswap16(a1->typeId);
+    a1->subType = __builtin_bswap16(a1->subType);
+    a1->listNum = __builtin_bswap16(a1->listNum);
+    a1->listIndex = __builtin_bswap16(a1->listIndex);
+    a1->count = count;
+    s32 timeStart = __builtin_bswap32(a1->timeStart);
+    a1->attrs = __builtin_bswap32(a1->attrs);
+    a1->timeStart = timeStart;
+    s32 scaleX = a1->scaleX;
+    s32 timeEnd = __builtin_bswap32(a1->timeEnd);
+    s32 colorR = __builtin_bswap32(a1->colorR);
+    a1->angle = __builtin_bswap32(a1->angle);
+    a1->colorR = colorR;
+    a1->timeEnd = timeEnd;
+    a1->scaleX = __builtin_bswap32(scaleX);
+    s32 posZ = a1->posZ;
+    s32 scaleY = __builtin_bswap32(a1->scaleY);
+    s32 colorB = __builtin_bswap32(a1->colorB);
+    a1->colorG = __builtin_bswap32(a1->colorG);
+    a1->colorB = colorB;
+    a1->scaleY = scaleY;
+    a1->posZ = __builtin_bswap32(posZ);
+    s32 xOffset = __builtin_bswap32(a1->xOffset);
+    a1->colorA = __builtin_bswap32(a1->colorA);
+    a1->xOffset = xOffset;
+    s32 zOffset = __builtin_bswap32(a1->zOffset);
+    a1->yOffset = __builtin_bswap32(a1->yOffset);
+    a1->zOffset = zOffset;
+    s32 duration = __builtin_bswap32(a1->duration);
+    a1->delay = __builtin_bswap32(a1->delay);
+    a1->duration = duration;
+    return a1;
+}
+#else
 INCLUDE_ASM(fldEntryHeaderEndianSwap);
-INCLUDE_ASM(fldWordEndianSwap_0);
+#endif
+
+u32 *fldWordEndianSwap_0(u32 * result)
+{
+    *result = __builtin_bswap32(*result);
+    return result;
+}
+
 INCLUDE_ASM(fldPairEndianSwap);
 u16 *fldHalfTableEndianSwap(fldHalfTable *a0)
 {
@@ -478,12 +559,54 @@ u16 *fldHalfTableEndianSwap(fldHalfTable *a0)
     return (u16 *)&a0->entryA;
 }
 
+#ifdef NON_MATCHING
+// 4/41 words differ
+u16 *fldMixedRecordEndianSwap(fldMixedRecord *a0)
+{
+    a0->startTime = __builtin_bswap32(a0->startTime);
+    a0->startValue = __builtin_bswap32(a0->startValue);
+    a0->endTime = __builtin_bswap32(a0->endTime);
+    a0->count = __builtin_bswap16(a0->count);
+    a0->kind = __builtin_bswap16(a0->kind);
+    a0->flags = __builtin_bswap16(a0->flags);
+    a0->endValue = __builtin_bswap32(a0->endValue);
+    a0->midTime = __builtin_bswap32(a0->midTime);
+    a0->midValue = __builtin_bswap32(a0->midValue);
+    a0->stepTime = __builtin_bswap32(a0->stepTime);
+    a0->stepValue = __builtin_bswap32(a0->stepValue);
+    a0->holdTime = __builtin_bswap32(a0->holdTime);
+    a0->holdValue = __builtin_bswap32(a0->holdValue);
+    a0->tailFlags = __builtin_bswap16(a0->tailFlags);
+    a0->tailTime = __builtin_bswap32(a0->tailTime);
+    a0->tailValue = __builtin_bswap32(a0->tailValue);
+    return (u16 *)&a0->count;
+}
+#else
 INCLUDE_ASM(fldMixedRecordEndianSwap);
+#endif
+
 INCLUDE_ASM(fldMiniRecordEndianSwap);
-INCLUDE_ASM(fldTripleEndianSwap);
+u16 *fldTripleEndianSwap(fldShortVector * a0)
+{
+    a0->x = __builtin_bswap16(a0->x);
+    a0->y = __builtin_bswap16(a0->y);
+    a0->z = __builtin_bswap16(a0->z);
+    return (u16 *)&a0->x;
+}
+
 INCLUDE_ASM(fldBigRecordEndianSwap);
-INCLUDE_ASM(fldLongEndianSwap);
-INCLUDE_ASM(fldIntEndianSwap);
+u32 *fldLongEndianSwap(u32 * result)
+{
+    *result = __builtin_bswap32(*result);
+    return result;
+}
+
+u32 *fldIntEndianSwap(u32 * result)
+{
+    *result = __builtin_bswap32(*result);
+    return result;
+}
+
 INCLUDE_ASM(fldReturnZero);
 
 void fldNop()

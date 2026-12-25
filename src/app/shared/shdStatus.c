@@ -6,6 +6,8 @@
 #include "app/data/datGlobal.h"
 #include "app/data/datTable.h"
 #include "app/camp/data/datPC.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
 
 s64 shdInitStatusDispData(shdStatusDispItem *a0)
 {

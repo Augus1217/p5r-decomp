@@ -8,9 +8,31 @@
 #include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fclPersonaLvUpTaskUpdate);
-INCLUDE_ASM(fclMenuTaskDestroyAndSetFlag);
+void fclMenuTaskDestroyAndSetFlag(gfdTask * a0)
+{
+    gfdTask_tag_48_t *workData = a0->workData;
+
+    evtTaskSetEvtActive(1);
+    evtTaskSetFlag(true);
+    gfdMemFree(workData);
+}
+
 INCLUDE_ASM(scrCommand_START_PC_LEVEL_UP);
+#ifdef NON_MATCHING
+// 8/11 words differ
+const char *cmpKeyHelpGetText(s16 id)
+{
+    const char *text = "";
+
+    if ((u16)id <= 33) {
+        text = cmpKeyHelpTexts[id];
+    }
+    return text;
+}
+#else
 INCLUDE_ASM(cmpKeyHelpGetText);
+#endif
+
 INCLUDE_ASM(cmpKeyHelpGetButtonMask);
 #ifdef NON_MATCHING
 // 4/10 words differ
@@ -29,7 +51,12 @@ INCLUDE_ASM(cmpKeyHelpIsIdInSet);
 INCLUDE_ASM(cmpConfigIsPcMenu);
 INCLUDE_ASM(fldMessageSetTaskUpdate);
 INCLUDE_ASM(fldMessageSetTaskDestroy);
-INCLUDE_ASM(cmpMenuDrawBlackFill);
+void cmpMenuDrawBlackFill(void)
+{
+    cmpDrawResetStateCurrentPrio();
+    cmpDrawFillRect(0, 0, 0, 255, 0, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 0.0f, 0.0f, 0.0f);
+}
+
 s64 cmpMenuDrawResetNoColor(void)
 {
     cmpDrawResetStateCurrentPrio();

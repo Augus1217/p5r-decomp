@@ -1,14 +1,29 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossFormationLite.h"
+#include "app/data/datGlobal.h"
+#include "app/battle/btlAction_types.h"
 
 INCLUDE_ASM(_ZN20btlBossFormationLite10InitializeEPN3btl7PackageE);
-INCLUDE_ASM(_ZN20btlBossFormationLite23CreateFormationFilenameEPN3btl7PackageE);
+void btlBossFormationLite::CreateFormationFilename(btl::Package *pkg)
+{
+    ((btl::Boss *)this)->btl::Boss::CreateFormationFilename(pkg);
+    pkg->m_Flags.m_unkDebug &= ~0x800;
+    datUnit *unit = datGetPlayerUnit(3);
+    unit->flags &= ~0x20;
+    pkg->m_Flags.m_unkEncount &= ~2;
+}
+
 s64 btlBossFormationLite::GetType()
 {
     return 1;
 }
 
-INCLUDE_ASM(_ZN20btlBossFormationLite7OnResetEv);
+void btlBossFormationLite::OnReset()
+{
+    datUnit *unit = datGetPlayerUnit(3);
+    unit->flags |= 0x20;
+}
+
 INCLUDE_ASM(_ZN20btlBossFormationLite11StartScriptEv);
 INCLUDE_ASM(_ZN20btlBossFormationLite9EndScriptEP23btlBossEndOwnerLite_tagP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN20btlBossFormationLite12ApplyCommandEP27btlBossCommandOwnerLite_taglP24btlBossActionContext_tag);

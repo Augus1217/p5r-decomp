@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "lib/needle/needle/ImplDX11/RenderingDeviceDX11.h"
+#include "lib/needle/needle/ImplDX11/StreamingTextureLevel.h"
 
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1114LookupResourceEliPl);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1117CreateObjectArrayEj);
@@ -16,7 +17,11 @@ INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1114ReserveHandlesEj);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1115GetNativeDeviceEv);
 INCLUDE_ASM(_ZN2hh6needle15ResourceFactory13InitStateDescEP23needleStateDescInit_tag);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1112GetStateDescEPPl);
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1115CreateStateDescEPl);
+u64 *hh::needle::ImplDX11::RenderingDeviceDX11::CreateStateDesc(s64 *a0)
+{
+    return hh::needle::CommandContextCreate((hh::needle::HandlePair *)a0, m_pDevice);
+}
+
 INCLUDE_ASM(_ZN2hh6needle15ResourceFactory19CreatePipelineStateEP27needleRenderContextView_tagPlllij);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1116GetCommandBufferEv);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1117GetDefaultLodBiasEv);

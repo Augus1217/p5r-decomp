@@ -6,9 +6,22 @@
 #include "app/field/fldEmy_4.h"
 #include "app/field/fldUnit.h"
 #include "app/field/enemy/fldEnemyMisc.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/field/fldEnemy.h"
 
 INCLUDE_ASM(fldEnemyStrongInit);
-INCLUDE_ASM(fldEnemyStrongTerm);
+void fldEnemyStrongTerm(fldEmyInfo_t *pEmyInfo)
+{
+    fldEnemyWalk *pWalk = (fldEnemyWalk *)pEmyInfo;
+
+    if (pWalk->pEmyBase)
+    {
+        fldEmyBaseTerm(pWalk->pEmyBase);
+        gfdMemFree(pWalk->pEmyBase);
+        pWalk->pEmyBase = 0;
+    }
+}
+
 INCLUDE_ASM(fldFlagTest);
 INCLUDE_ASM(j_fldEmyMiscCheckLeaveMode_0);
 INCLUDE_ASM(j_fldEmyMiscCheckSearchFsmState_0);
