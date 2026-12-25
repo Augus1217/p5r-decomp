@@ -53,7 +53,11 @@ void sprDestroyHandle__(sprWork_s *a_hSprite)
 }
 
 INCLUDE_ASM(sprMainCheckHandleReady);
-INCLUDE_ASM(sprMainGetSpriteId);
+s32 sprMainGetSpriteId(sprMainSprite *a0)
+{
+    return a0->spriteId;
+}
+
 s32 sprMainGetSpriteIdFromIndex(sprMainSpriteList *a0, s32 a1)
 {
     if (a0->num <= a1) {
@@ -209,6 +213,7 @@ f32 sprGetTexUV(sprWork_s *a_hSprite, u32 a_VertexIndex, u32 a_UVIndex)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(sprGetTexUV);
 #endif
@@ -361,12 +366,21 @@ char sprSetScaleRatio(sprWork_s *a_hSprite, f32 a_ScaleRatioW, f32 a_ScaleRatioH
     pState->flags |= 0x40;
     return 1;
 }
+
 #else
 INCLUDE_ASM(sprSetScaleRatio);
 #endif
 
 INCLUDE_ASM(sprSetVertexColor);
-INCLUDE_ASM(sprInitSprite_0);
+void sprInitSprite_0(sprWork_s *spr, s32 color)
+{
+    sprMainSpriteColorBlock *pBlock = (sprMainSpriteColorBlock *)spr->pCurrent;
+
+    if (pBlock) {
+        sprMainSetSpriteColorAll(pBlock, color);
+    }
+}
+
 INCLUDE_ASM(_ZNK3gfw4Vec2miERKS0_);
 #ifdef NON_MATCHING
 // 10/16 words differ
@@ -416,6 +430,7 @@ char sprSetRenderEnvFlag(sprWork_s *a_hSprite, char a_bRequest)
     pState->flags = flags & ~8;
     return 1;
 }
+
 #else
 INCLUDE_ASM(sprSetRenderEnvFlag);
 #endif
@@ -435,7 +450,11 @@ gfdTexture *sprGetTexture(sprWork_s *a_hSprite)
 
 INCLUDE_ASM(sprInitSprite);
 INCLUDE_ASM(sprMainSetSpriteParams);
-INCLUDE_ASM(j_sprMainSetSpriteParams);
+void j_sprMainSetSpriteParams(void *a1, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
+{
+    sprMainSetSpriteParams((sprSpriteList *)a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+}
+
 s32 sprMainCheckRender3D(sprMainSpriteInstance *a0)
 {
     u8 *pResource = (u8 *)a0->pResource;
@@ -490,6 +509,7 @@ void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *a0)
         }
     }
 }
+
 #else
 INCLUDE_ASM(sprMainSpriteBatchDraw);
 #endif
@@ -505,7 +525,11 @@ void sprMainWorkDestroy(sprHandleFiles *a1)
     }
 }
 
-INCLUDE_ASM(j_sprMainSetSpriteParams_0);
+void j_sprMainSetSpriteParams_0(void *a1, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
+{
+    sprMainSetSpriteParams((sprSpriteList *)a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+}
+
 INCLUDE_ASM(sprMainGetSpriteIdResourceWidth);
 INCLUDE_ASM(sprMainGetSpriteIdResourceHeight);
 INCLUDE_ASM(sprCreateHandleRef);
@@ -541,6 +565,7 @@ void sprDrawSpriteAt(void *a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7)
     u32 prio = shdPrimCurrentRenderPrio();
     j_sprMainSetSpriteParams(a1, a2, a3, prio, a4, a5, 0.0f, 0.0f, 0.0f, 0.0f, a6, a7);
 }
+
 #else
 INCLUDE_ASM(sprDrawSpriteAt);
 #endif
@@ -552,6 +577,7 @@ void sprDrawSpriteAtEx(void *a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7,
     u32 prio = shdPrimCurrentRenderPrio();
     j_sprMainSetSpriteParams(a1, a2, a3, prio, a4, a5, a6, 0.0f, 0.0f, 0.0f, a7, a8);
 }
+
 #else
 INCLUDE_ASM(sprDrawSpriteAtEx);
 #endif

@@ -13,6 +13,7 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
 #include "lib/nn/gfx/detail.h"
+#include "target/core/src/graphics/gfdNode.h"
 
 INCLUDE_ASM(fldMiscPathGetBaseName);
 INCLUDE_ASM(fldMiscPathStripExtension);
@@ -24,7 +25,19 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
+{
+    gfdNode *pNode = pMesh->hierarchy;
+    bool bVisible = visible & 1;
+
+    objectHierarchySetting(fldMiscSetVisibleCallback, pNode, bVisible);
+}
+#else
 INCLUDE_ASM(fldMiscMeshVisible);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -65,6 +78,7 @@ void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
         objectHierarchySetting(pFunc, pChild, on);
     }
 }
+
 #else
 INCLUDE_ASM(objectHierarchySetting);
 #endif
@@ -79,7 +93,16 @@ void fldMiscNodeVisible(gfdNode *pNode, char visible)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void fldMiscNodeVisible(gfdNode *pNode, char visible)
+{
+    objectHierarchySetting(fldMiscSetVisibleCallback, pNode, visible & 1);
+}
+#else
 INCLUDE_ASM(fldMiscNodeVisible);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -90,7 +113,18 @@ void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
+{
+    gfdNode *pNode = pMesh->hierarchy;
+
+    objectHierarchySetting(fldMiscHierarchyCallback, pNode, culled & 1);
+}
+#else
 INCLUDE_ASM(fldMiscMeshCulled);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -101,7 +135,18 @@ void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
+{
+    bool bFlag = flag & 1;
+
+    objectHierarchySetting(fldMiscHierarchyCallback, pNode, bFlag);
+}
+#else
 INCLUDE_ASM(fldMiscObjectHierarchySet);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -115,14 +160,30 @@ gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting)
+{
+    gfdNode *pNode = NULL;
+
+    meshHierarchyCollisionSetting(pMesh->hierarchy, setting & 1, (u64 *)&pNode, (s64)"fldCollisObj");
+    return pNode;
+}
+#else
 INCLUDE_ASM(fldMiscSetMeshCollision);
+#endif
+
 #endif
 
 INCLUDE_ASM(meshHierarchyCollisionSetting);
 INCLUDE_ASM(fldMiscGetCameraCollisObj);
 INCLUDE_ASM(fldMiscSetNodeCollision);
 INCLUDE_ASM(fldMiscCreateCoverMesh);
-INCLUDE_ASM(fldMiscRemoveCoverMesh);
+void fldMiscRemoveCoverMesh(gfdMesh *pMesh)
+{
+    gfdMeshRelease(pMesh);
+}
+
 INCLUDE_ASM(fldMiscMeshResetEffect);
 INCLUDE_ASM(fldMiscMeshClearAnimEffect);
 INCLUDE_ASM(fldMiscSetMeshEffectSpeed);
@@ -130,7 +191,11 @@ INCLUDE_ASM(fldMiscMeshEffectExecFunc);
 INCLUDE_ASM(fldMiscMeshSetLight);
 INCLUDE_ASM(fldMiscLightContainerSet);
 INCLUDE_ASM(fldMiscMeshFindNodeByHelperID_0);
-INCLUDE_ASM(fldMiscMeshFindNodeByName);
+gfdNode *fldMiscMeshFindNodeByName(gfdMesh *a0, char *pName)
+{
+    return gfdNodeFindHierarchyByName(a0->hierarchy, pName);
+}
+
 INCLUDE_ASM(fldMiscMeshCopyPhysics);
 INCLUDE_ASM(fldMiscMeshSetCulled);
 INCLUDE_ASM(fldMiscGetEulerX);
@@ -322,7 +387,22 @@ void fldVec3Modulate(_VmathVector3 *pDst, f32 rate, _VmathVector3 *pVecA, _Vmath
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/16 words differ
+void fldVec3Modulate(_VmathVector3 *pDst, f32 rate, _VmathVector3 *pVecA, _VmathVector3 *pVecB)
+{
+    f32 x = pVecA->x + (pVecB->x - pVecA->x) * rate;
+    f32 y = pVecA->y + (pVecB->y - pVecA->y) * rate;
+    f32 z = pVecA->z + (pVecB->z - pVecA->z) * rate;
+
+    pDst->x = x;
+    pDst->y = y;
+    pDst->z = z;
+}
+#else
 INCLUDE_ASM(fldVec3Modulate);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldVec3Rotate);
@@ -463,6 +543,7 @@ void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 
     pDst->y = 0.0f;
     pDst->z = z0 - z1;
 }
+
 #else
 INCLUDE_ASM(fldVec3SubXZPlane);
 #endif
@@ -489,7 +570,11 @@ fldRingBuf_t *fldRingBufCreate(u32 size, u32 count)
     return pBuf;
 }
 
-INCLUDE_ASM(j_gfdMemFree_14);
+void j_gfdMemFree_14(void *a1)
+{
+    gfdMemFree(a1);
+}
+
 void fldRingBufReset(fldRingBuf_t *pBuf)
 {
     pBuf->top = 0;
@@ -543,7 +628,11 @@ fldDataPtr_t *fldDataPtrClone(fldDataPtr_t *pDataPtr)
     return pClone;
 }
 
-INCLUDE_ASM(fldDataPtrRelease);
+void fldDataPtrRelease(fldDataPtr_t * a1)
+{
+    gfdMemFree((void *)a1);
+}
+
 #ifdef NON_MATCHING
 // 10/18 words differ
 s32 *fldReqFileRead(char *a0)
@@ -637,6 +726,7 @@ f32 fldMiscRandFloat(f32 a1)
     rate.bits = (gfdRand() >> 9) | 0x3F800000;
     return (rate.value - 1.0f) * a1;
 }
+
 #else
 INCLUDE_ASM(fldMiscRandFloat);
 #endif
@@ -647,7 +737,11 @@ INCLUDE_ASM(fldMiscRandFloat);
 
 INCLUDE_ASM(fldAlertEffStart);
 INCLUDE_ASM(fldAlertEffUpdate);
-INCLUDE_ASM(fldMiscTaskFreeWork);
+void fldMiscTaskFreeWork(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldMiscAlertEffCreate);
 #ifdef NON_MATCHING
 // 18/19 words differ
@@ -747,6 +841,7 @@ void fldSetSlotActive(fldSlotEntry *a0, char a1)
     }
     pRecord->flags = flags;
 }
+
 #else
 INCLUDE_ASM(fldSetSlotActive);
 #endif

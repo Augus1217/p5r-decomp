@@ -91,7 +91,22 @@ char itfBacklogDrawCheck(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+char itfBacklogDrawCheck(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
+
+    if (pTask) {
+        itfBacklogDrawTaskState *pState = (itfBacklogDrawTaskState *)pTask->workData;
+        return (pState->stateFlags >> 3) & 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(itfBacklogDrawCheck);
+#endif
+
 #endif
 
 #endif
@@ -137,6 +152,7 @@ s32 itfBacklogDrawEVENT(u32 event)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(itfBacklogDrawEVENT);
 #endif
@@ -158,7 +174,10 @@ void itfBacklogTextureInit(void)
     }
 }
 
-INCLUDE_ASM(itfBacklogNop);
+void itfBacklogNop()
+{
+}
+
 #ifdef NON_MATCHING
 // 12/67 words differ
 void itfBacklogDrawBackground(u32 a0, f32 a1)
@@ -247,8 +266,41 @@ void itfBacklogDrawBackground(u32 a0, f32 a1)
         gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/68 words differ
+void itfBacklogDrawBackground(u32 a0, f32 a1)
+{
+    static const gfdRect fullUv = {0.0f, 0.0f, 1.0f, 1.0f};
+
+    if (itfBacklogTexture) {
+        gfdRGBA color;
+        gfdRect rect;
+        gfdRect uv;
+
+        color.r = 255;
+        color.g = 255;
+        color.b = 255;
+        color.a = 255;
+        uv = fullUv;
+        rect.x = 0.0f;
+        rect.y = 0.0f;
+        color.a = (s32)(a1 * 255.0f);
+        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
+        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
+        gfdRenderSetBlendOp(a0, 0, 0);
+        gfdRenderSetBlendFunc(a0, 0, 1, 1, 0);
+        gfdPrimRectangle2D(a0, &color, &rect, 0.0f);
+        gfdRenderSetBlendFunc(a0, 8, 9, 0, 1);
+        gfdPrimSprite2D(a0, &color, &rect, &uv, 0.0f, itfBacklogTexture);
+        gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
+    }
+}
 #else
 INCLUDE_ASM(itfBacklogDrawBackground);
+#endif
+
 #endif
 
 #endif

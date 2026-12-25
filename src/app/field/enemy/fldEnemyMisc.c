@@ -6,6 +6,8 @@
 #include "app/field/fldLocal_3.h"
 #include "app/field/fldLocal.h"
 #include "app/field/fldEnemyEmy.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldEmyMiscGetWalkSpeed);
 INCLUDE_ASM(fldEmyMiscSelectRangeTable);
@@ -45,7 +47,40 @@ void fldEmyMiscGetScaledViewAngle(u16 *a0, fldEmyMiscScaleWork *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 38/44 words differ
+void fldEmyMiscGetScaledViewAngle(u16 *pOut, fldEmyMiscScaleWork *pWork)
+{
+    fldEmyMiscRangeTable_t *pTable;
+    u32 height;
+
+    switch (*(u16 *)(pWork->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+        pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pWork);
+        gfdDevMemCopy(pOut, &pTable->unk0[16], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+    height = (s32)(pWork->scaleX * (f32)pOut[1]);
+    pOut[1] = height;
+    pOut[0] = (s32)(pWork->scaleY * (f32)pOut[0]);
+    if (height >= 360)
+    {
+        height = 360;
+    }
+    pOut[1] = height;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetScaledViewAngle);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -148,6 +183,7 @@ void fldEmyMiscGetBaseRange(void *range, fldEmyMiscModeUnit *enemy)
         break;
     }
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetBaseRange);
 #endif
@@ -322,6 +358,7 @@ void fldEmyMiscGetRangeVec(void *a1, fldEmyMiscModeUnit *a2)
         break;
     }
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetRangeVec);
 #endif
@@ -524,6 +561,7 @@ void fldEmyMiscGetEncountVec(void *a1, fldEmyMiscModeUnit *a2)
         break;
     }
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetEncountVec);
 #endif
@@ -599,7 +637,11 @@ INCLUDE_ASM(fldEmyMiscGetLookRange);
 #endif
 
 INCLUDE_ASM(fldEmyMiscGetAlertView);
-INCLUDE_ASM(fldEmyMiscGetAttackHitTiming);
+f32 fldEmyMiscGetAttackHitTiming(fldEmyInfo_t *pEmyInfo)
+{
+    return 11.0f / 30.0f;
+}
+
 f32 fldEmyMiscGetEncountRange(fldEmyMiscModeUnit *a0)
 {
     f32 result = 0.0f;
@@ -652,12 +694,17 @@ f32 fldEmyMiscGetRangeTimeSec(fldEmyMiscModeUnit *a0)
     }
     return (f32)(u16)fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a0)[5].rate / 30.0f;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetRangeTimeSec);
 #endif
 
 INCLUDE_ASM(fldEmyMiscGetRangeByLevel);
-INCLUDE_ASM(fldEmyMiscGetNoneMode);
+s32 fldEmyMiscGetNoneMode()
+{
+    return 0;
+}
+
 s32 fldEmyMiscGetNoneId(void)
 {
     return 0xFFFF;
@@ -685,6 +732,7 @@ char fldEmyMiscCheckLeaveMode(fldEmyInfo_t *pEmyInfo)
     }
     return (0xB >> (index & 0xF)) & 1;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscCheckLeaveMode);
 #endif
@@ -728,6 +776,7 @@ base:
         view->range = (u16)view->range * 0.33333f;
     }
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetViewRange);
 #endif
@@ -764,6 +813,7 @@ base:
         view->range = (u16)view->range * 0.33333f;
     }
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetViewRangeNarrow);
 #endif
@@ -800,6 +850,7 @@ s32 fldEmyMiscGetSummonId(fldEmyMiscEnemy *a0)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetSummonId);
 #endif
@@ -830,6 +881,7 @@ s32 fldEmyMiscGetSummonNum(fldEmyMiscEnemy *a0)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetSummonNum);
 #endif
@@ -856,7 +908,11 @@ void fldEmyMiscSetModelAlpha(fldUnit_t *pUnit, s32 alpha)
 
 INCLUDE_ASM(fldEmyMiscAlphaAnimStart);
 INCLUDE_ASM(fldEmyMiscAlphaAnimUpdate);
-INCLUDE_ASM(fldEmyMiscAlphaAnimShutdown);
+void fldEmyMiscAlphaAnimShutdown(gfdTask *id)
+{
+    gfdMemFree(id->workData);
+}
+
 INCLUDE_ASM(fldEmyMiscScaleAnimStart);
 INCLUDE_ASM(fldEmyMiscScaleAnimUpdate);
 INCLUDE_ASM(fldEmyMiscTaskShutdown);

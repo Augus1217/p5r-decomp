@@ -10,7 +10,17 @@
 INCLUDE_ASM(soundAppBgmLoopDraw);
 INCLUDE_ASM(soundAppBgmLoopUpdate);
 INCLUDE_ASM(soundAppBgmLoopDrawDigits);
+#ifdef NON_MATCHING
+// 3/8 words differ
+void soundAppRoyalCardShutdown(void)
+{
+    s_royalCardPakState = 0;
+    s_royalCardPakFile = NULL;
+}
+#else
 INCLUDE_ASM(soundAppRoyalCardShutdown);
+#endif
+
 INCLUDE_ASM(soundAppRoyalCardSetup);
 INCLUDE_ASM(soundAppRoyalCardUpdate);
 INCLUDE_ASM(sndPakFree);
@@ -42,6 +52,7 @@ s32 soundAppRoyalCardGetEntry(s32 cardId, s32 index, soundRoyalCardEntry *pEntry
     pEntry->value4 = pSrc[5];
     return 1;
 }
+
 #else
 INCLUDE_ASM(soundAppRoyalCardGetEntry);
 #endif
@@ -59,6 +70,7 @@ void soundAppSetupVoiceStartFile(void)
         reqSndMngReadFile((soundManagerBank *)&request);
     }
 }
+
 #else
 INCLUDE_ASM(soundAppSetupVoiceStartFile);
 #endif
@@ -79,6 +91,7 @@ void soundAppSetupStartFile(void)
         reqSndMngReadFile((soundManagerBank *)&voice);
     }
 }
+
 #else
 INCLUDE_ASM(soundAppSetupStartFile);
 #endif
@@ -151,9 +164,18 @@ s64 soundAppGetPlayBGMTime(void)
 INCLUDE_ASM(soundAppGetPlayBGMTime);
 #endif
 
-INCLUDE_ASM(soundAppComEnvPlay);
-INCLUDE_ASM(soundAppComEnvStop);
-INCLUDE_ASM(soundAppPlayerUserCreate);
+void soundAppComEnvPlay()
+{
+}
+
+void soundAppComEnvStop()
+{
+}
+
+void soundAppPlayerUserCreate()
+{
+}
+
 #ifdef NON_MATCHING
 // 14/18 words differ
 void soundAppPlayerPlayVoice(s32 a0, u32 a1)
@@ -194,8 +216,26 @@ void soundAppPlayerStopVoice(s32 groupId, u32 cueId)
 }
 
 INCLUDE_ASM(soundAppStopGroup2);
+#ifdef NON_MATCHING
+// 10/12 words differ
+bool soundAppPlayerGetTime(s32 groupId)
+{
+    return chkPlayingSndMng(2, groupId, soundAppPlayerVoiceRequestId[groupId]);
+}
+#else
 INCLUDE_ASM(soundAppPlayerGetTime);
+#endif
+
+#ifdef NON_MATCHING
+// 1/4 words differ
+void soundAppPlayerStartPrepare(sndAppPlayer *pPlayer)
+{
+    startPrepareSndMng(2, (s32)pPlayer);
+}
+#else
 INCLUDE_ASM(soundAppPlayerStartPrepare);
+#endif
+
 void soundAppSetSelectorLabel(s32 a1, s32 a2)
 {
     setPlayerBankDataSndMng(a2, 2, a1);
@@ -324,6 +364,7 @@ f32 soundAppPlayerUpdateAisacFade(sndAppPlayer *a1, f32 result)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(soundAppPlayerUpdateAisacFade);
 #endif
@@ -337,7 +378,16 @@ bool soundAppPlayerCheckCueId(sndAppPlayer *a1, u32 a2)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/12 words differ
+bool soundAppPlayerCheckCueId(sndAppPlayer *pPlayer, u32 cueId)
+{
+    return chkCueIDSndMng(pPlayer->groupID, pPlayer->playerID, cueId);
+}
+#else
 INCLUDE_ASM(soundAppPlayerCheckCueId);
+#endif
+
 #endif
 
 INCLUDE_ASM(soundAppPlayerCheckCueLengthUnknown);

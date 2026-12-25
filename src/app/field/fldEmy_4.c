@@ -4,6 +4,7 @@
 #include "app/field/enemy/fldEnemyMisc.h"
 #include "app/field/fldUnit.h"
 #include "app/field/fldEnemy.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldEmyBaseHearTrans);
 s64 fldEmyBaseGetCount()

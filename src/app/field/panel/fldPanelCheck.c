@@ -1,7 +1,11 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelCheck.h"
+#include "app/field/panel/fldPanelCapture.h"
 
 INCLUDE_ASM(fldPanel_Check_CreateTask);
 INCLUDE_ASM(fldPanelCheckUpdate);
 INCLUDE_ASM(drawShutdown);
-INCLUDE_ASM(fldPanelIsActive);
+s32 fldPanelIsActive(fldPanel *a0)
+{
+    return ((s32 *)a0->pStatus)[1] & 1;
+}

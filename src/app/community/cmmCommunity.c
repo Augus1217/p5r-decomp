@@ -334,7 +334,27 @@ void cmmSetBrokenON(u16 id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/28 words differ
+void cmmSetBrokenON(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL)
+    {
+        u32 reverseBit;
+
+        entry->flags = (entry->flags & 0xFFFC) | 2;
+        shdBitOFF(cmmCommunityGameBits[id]);
+        reverseBit = cmmCommunityReverseBits[id];
+        shdBitOFF(reverseBit);
+        shdBitON(reverseBit);
+    }
+}
+#else
 INCLUDE_ASM(cmmSetBrokenON);
+#endif
+
 #endif
 
 #endif
@@ -425,7 +445,16 @@ s32 cmmCommunityHasEffectTask(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 cmmCommunityHasEffectTask(void)
+{
+    return gfdTaskFindByName("cmmAddPointEffect") != NULL;
+}
+#else
 INCLUDE_ASM(cmmCommunityHasEffectTask);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmmCommunityFindTask);
@@ -453,7 +482,26 @@ void cmmStartActive(u16 cmmID)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/36 words differ
+void cmmStartActive(u16 cmmID)
+{
+    gfdTask *task = gfdTaskFindByName("cmmActive");
+    cmmActive_s *work;
+
+    if (task != NULL)
+    {
+        gfdTaskKill(task);
+        cmmActiveWork = NULL;
+    }
+    work = (cmmActive_s *)gfdMemCalloc(1, 40);
+    work->mapId = cmmID;
+    cmmActiveWork = gfdTaskStartCore(NULL, "cmmActive", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmmCommunityGetActiveProcess, NULL, cmmCommunityFreeWork, work, NULL);
+}
+#else
 INCLUDE_ASM(cmmStartActive);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -497,7 +545,22 @@ void cmmKillActive(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+void cmmKillActive(void)
+{
+    gfdTask *task = gfdTaskFindByName("cmmActive");
+
+    if (task != NULL)
+    {
+        gfdTaskKill(task);
+        cmmActiveWork = NULL;
+    }
+}
+#else
 INCLUDE_ASM(cmmKillActive);
+#endif
+
 #endif
 
 #endif
@@ -542,7 +605,50 @@ void cmmCommunityResetArbeitPay(void)
 }
 
 INCLUDE_ASM(cmmArbeitGetMoney);
+#ifdef NON_MATCHING
+// 34/52 words differ
+s32 cmmRemapIdByFlag(u16 id)
+{
+    s64 idx;
+    s32 result = id;
+
+    switch ((s16)id)
+    {
+    case 33:
+        if (!datGetFlag(268437632))
+        {
+            return result;
+        }
+        idx = 0;
+        break;
+    case 34:
+        if (!datGetFlag(268437632))
+        {
+            return result;
+        }
+        idx = 1;
+        break;
+    case 36:
+        if (datGetFlag(268437632))
+        {
+            return result;
+        }
+        return 33;
+    case 37:
+        if (datGetFlag(268437632))
+        {
+            return result;
+        }
+        return 34;
+    default:
+        return result;
+    }
+    return (u16)cmmCommunityFlagTable[4 * idx + 1];
+}
+#else
 INCLUDE_ASM(cmmRemapIdByFlag);
+#endif
+
 #ifdef NON_MATCHING
 // 4/12 words differ
 s32 cmmMiscConvertId(s64 id)
@@ -587,7 +693,30 @@ s32 cmmMiscConvertId(s64 id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/16 words differ
+s32 cmmMiscConvertId(s64 id)
+{
+    s64 idx;
+
+    if ((u16)id == 36)
+    {
+        idx = 0;
+    }
+    else
+    {
+        if ((u16)id != 37)
+        {
+            return id;
+        }
+        idx = 1;
+    }
+    return (u16)cmmCommunityFlagTable[4 * idx];
+}
+#else
 INCLUDE_ASM(cmmMiscConvertId);
+#endif
+
 #endif
 
 #endif

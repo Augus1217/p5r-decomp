@@ -13,12 +13,20 @@ INCLUDE_ASM(fldEnvSceneApply);
 INCLUDE_ASM(fldEnvReqChange);
 INCLUDE_ASM(fldEnemyIsEnvSynced);
 INCLUDE_ASM(CreateClipParam);
-INCLUDE_ASM(fldEnvGetNowParam);
+void fldEnvGetNowParam(gfdTask *pTask, void *pOut)
+{
+    gfdDevMemCopy(pOut, &pTask->workData[2].partySlot0.unk130[160], 864);
+}
+
 INCLUDE_ASM(fldBgLightUpdate);
 INCLUDE_ASM(fldLocalCopyAlertColor);
 INCLUDE_ASM(setHDRCore);
 INCLUDE_ASM(fldLocalCheckWorkFlagBit);
-INCLUDE_ASM(fldLocalCopyEnvParam);
+void fldLocalCopyEnvParam(gfdTask *pTask, void *pOut)
+{
+    gfdDevMemCopy(pOut, &pTask->workData[2].party.unk130[96], 864);
+}
+
 #ifdef NON_MATCHING
 // 6/11 words differ
 void fldEnvSetMonotone(gfdTask *id, char flag)
@@ -39,8 +47,34 @@ void fldEnvSetMonotone(gfdTask *id, char flag)
         slot->flags = flags;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldEnvSetMonotone(gfdTask *id, char flag)
+{
+    fldEnvStateSlot *slot = &id->workData[2].envTween;
+    s16 flags = slot->flags;
+
+    if ((flags & 0x10) == 0)
+    {
+        s16 bit;
+
+        if (flag & 1)
+        {
+            bit = 2;
+        }
+        else
+        {
+            bit = 0;
+        }
+        slot->flags = (flags & ~2) | bit;
+    }
+}
 #else
 INCLUDE_ASM(fldEnvSetMonotone);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldMainSetSearchEffect);

@@ -30,7 +30,16 @@ void fldInputHandleSetEnable(fldInputHandle *a0, char a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/5 words differ
+void fldInputHandleSetEnable(fldInputHandle *a0, char a1)
+{
+    a0->flags = (~a1 & 1) | (a0->flags & ~1);
+}
+#else
 INCLUDE_ASM(fldInputHandleSetEnable);
+#endif
+
 #endif
 
 bool appInputStateTestButton(appInputState *a0, s32 a1)
@@ -57,7 +66,17 @@ void appInputHandleSetBit(appInputHandle *a0, char a1, bool a2)
 }
 
 #else
-INCLUDE_ASM(appInputHandleSetBit);
+void appInputHandleSetBit(appInputHandle *a0, char a1, bool a2)
+{
+    s32 mask = 1 << a1;
+
+    if (a2) {
+        a0->flags |= mask;
+    } else {
+        a0->flags &= ~mask;
+    }
+}
+
 #endif
 
 INCLUDE_ASM(appEmptyFuncA);

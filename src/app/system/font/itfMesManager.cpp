@@ -24,6 +24,7 @@ char *itfMesManagerGetOffsetPtr(u32 *pOffset)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(itfMesManagerGetOffsetPtr);
 #endif
@@ -124,6 +125,7 @@ s32 itfMesManagerGetPendingId(void)
     }
     return itfMesManagerPending.msgId;
 }
+
 #else
 INCLUDE_ASM(itfMesManagerGetPendingId);
 #endif
@@ -138,6 +140,7 @@ s32 itfMesManagerGetPendingPage(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(itfMesManagerGetPendingPage);
 #endif
@@ -176,7 +179,11 @@ INCLUDE_ASM(itfMesManagerIsChatEnabled);
 INCLUDE_ASM(itfMesManagerSetFontGameData);
 INCLUDE_ASM(ReadytoMessage);
 INCLUDE_ASM(itfMesManagerIsChatVisible);
-INCLUDE_ASM(itfMesMngChatDrawCheck);
+char itfMesMngChatDrawCheck(void)
+{
+    return itfChatDrawCheck();
+}
+
 INCLUDE_ASM(itfMesManagerCreateRequest);
 INCLUDE_ASM(GetFontHandleUnitEx);
 INCLUDE_ASM(itfMesManagerUpdateRequest);
@@ -237,6 +244,7 @@ _FRQ *itfMesManagerCreateFrameDefault(u32 a1, u32 a2, u32 a3, char a4, u32 a5, u
 {
     return itfMesManagerCreateFrame(a1, a2, a3, a4, a5, a6, a7, nullptr, a8, a9, a10, 0, 0, 0);
 }
+
 #else
 INCLUDE_ASM(itfMesManagerCreateFrameDefault);
 #endif
@@ -270,6 +278,7 @@ void itfMesManagerDrawBacklog(void)
     }
     itfBacklogDrawEVENT(0);
 }
+
 #else
 INCLUDE_ASM(itfMesManagerDrawBacklog);
 #endif

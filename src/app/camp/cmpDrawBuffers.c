@@ -2,6 +2,8 @@
 #include "app/camp/cmpDrawBuffers.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/core/src/graphics/gfdIm2D.h"
 
 INCLUDE_ASM(cmpDrawParticleUpdate);
 f32 cmpParticleEmitterUpdateStub(cmpCountdown *a0)
@@ -75,7 +77,19 @@ u16 *cmpPoolAllocIndices(cmpPool *a0, s32 a1)
 }
 
 #else
-INCLUDE_ASM(cmpPoolAllocIndices);
+u16 *cmpPoolAllocIndices(cmpPool *pPool, s32 count)
+{
+    u16 *pIndices;
+
+    if (pPool == NULL || (pPool->flags[0] & 2))
+    {
+        return NULL;
+    }
+    pIndices = &pPool->pIndices[(u32)pPool->indexCount];
+    pPool->indexCount += count;
+    return pIndices;
+}
+
 #endif
 
 void cmpPoolCopyEntries(cmpPool *a0, s64 a1, u32 a2, u32 a3)
@@ -89,8 +103,26 @@ void cmpPoolCopyEntries(cmpPool *a0, s64 a1, u32 a2, u32 a3)
     }
 }
 
+#ifdef NON_MATCHING
+// 1/20 words differ
+cmpBuffers *cmpBuffersCreate(s32 count)
+{
+    cmpEntry *pEntry = (cmpEntry *)gfdMemAllocCore(sizeof(cmpEntry));
+
+    gfdDevMemSet(pEntry, 0, sizeof(cmpEntry));
+    pEntry->count = count * 4;
+    return (cmpBuffers *)pEntry;
+}
+#else
 INCLUDE_ASM(cmpBuffersCreate);
-INCLUDE_ASM(cmpBuffersDestroy);
+#endif
+
+void cmpBuffersDestroy(cmpBuffers *buffers)
+{
+    cmpReleaseBuffers(buffers);
+    gfdMemFree(buffers);
+}
+
 #ifdef NON_MATCHING
 // 28/56 words differ
 void cmpReleaseBuffers(cmpBuffers *a0)
@@ -138,8 +170,59 @@ void cmpReleaseBuffers(cmpBuffers *a0)
         cmpBuffersHead = a0->pNext;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/56 words differ
+void cmpReleaseBuffers(cmpBuffers *a0)
+{
+    s32 flags = a0->flags;
+
+    if (!(flags & 1))
+    {
+        return;
+    }
+    a0->flags = (flags & ~3) | 2;
+    if (flags & 8)
+    {
+        if ((void *)a0->pData != NULL)
+        {
+            gfdMemFree((void *)a0->pData);
+            a0->pData = 0;
+        }
+        if ((void *)a0->pCache != NULL)
+        {
+            gfdMemFree((void *)a0->pCache);
+            a0->pCache = 0;
+        }
+        if ((void *)a0->pExtra != NULL)
+        {
+            gfdMemFree((void *)a0->pExtra);
+            a0->pExtra = 0;
+        }
+        a0->flags &= ~8;
+    }
+    if (a0->pNext != NULL)
+    {
+        a0->pNext->pPrev = a0->pPrev;
+    }
+    if (a0->pPrev != NULL)
+    {
+        a0->pPrev->pNext = a0->pNext;
+    }
+    if (cmpBuffersTail == a0)
+    {
+        cmpBuffersTail = a0->pPrev;
+    }
+    if (cmpBuffersHead == a0)
+    {
+        cmpBuffersHead = a0->pNext;
+    }
+}
 #else
 INCLUDE_ASM(cmpReleaseBuffers);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpEntryInit);

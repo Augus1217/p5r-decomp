@@ -1,6 +1,11 @@
 #include "include_asm.h"
 #include "app/camp/cmpCommuCard.h"
 #include "target/core/src/math/gfdMath.h"
+#include "app/camp/cmpUi.h"
+#include "app/camp/cmpMiscMenu.h"
+#include "app/utility/utlTableInfo.h"
+#include "app/camp/cmpDrawMenu.h"
+#include "app/camp/cmpSeqBase.h"
 
 INCLUDE_ASM(cmpCommuCardEffectReset);
 INCLUDE_ASM(cmpCommuListInput);
@@ -23,9 +28,38 @@ INCLUDE_ASM(cmpCommuCardEffectSetup);
 INCLUDE_ASM(cmpCommuCardEffectInitParticles);
 INCLUDE_ASM(cmpCommuCardEffectRestart);
 INCLUDE_ASM(cmpMiscResetStateBase);
-INCLUDE_ASM(cmpCommuPageEffectSync);
+f32 cmpCommuPageEffectSync(cmpCommuPageEffectWork *a0)
+{
+    cmpParticleParamSetScrollDir(&a0[1].scrollParticleParam, a0->scrollDirX, a0->scrollDirY, a0->scrollSpeed);
+    cmpScrollBoxSyncPrev(&a0[1].scrollBoxState);
+}
+
 INCLUDE_ASM(cmpUpdateForceCampQuest);
+#ifdef NON_MATCHING
+// 47/76 words differ
+s32 cmpMiscSyncAllSeqs(cmpCommuMenuWork *a1)
+{
+    bool ok = cmpSeqBaseSync(&a1->seqBase0);
+
+    ok = ok && cmpSeqBaseSync(&a1->seqBase1);
+    ok = ok && cmpSeqBaseSync(&a1->seqBase2);
+    ok = ok && cmpSeqBaseSync(&a1->seqBase3);
+    ok = ok && cmpSeqBaseSync((_cmpSeqBase_t *)a1->unk98);
+    ok = ok && cmpSeqBaseSync(&a1->seqBase4);
+    ok = ok && cmpSeqBaseSync(&a1->seqBase5);
+    ok = ok && cmpSeqBaseSync(&a1->seqBase6);
+    ok = ok && cmpSeqBaseSync(&a1->seqBase7);
+    ok = ok && cmpSeqBaseSync(&a1->seqBase8);
+    if (ok)
+    {
+        return cmpSeqBaseSync(&a1->seqBase9);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(cmpMiscSyncAllSeqs);
+#endif
+
 INCLUDE_ASM(cmpDestroyCampStatus);
 INCLUDE_ASM(cmpCommuSetMemberList);
 INCLUDE_ASM(cmpCommuBustupRectUpdate);
@@ -80,8 +114,53 @@ void cmpCardAnimShuffleOrder(s16 *a0, s16 a1)
     a0[3] = a0[idx];
     a0[idx] = tmp;
 }
+
+#else
+#ifdef NON_MATCHING
+// 83/88 words differ
+void cmpCardAnimShuffleOrder(s16 *a0, s16 a1)
+{
+    f32 rate;
+    s16 idx;
+    s16 tmp;
+
+    a0[0] = 0;
+    a0[1] = 1;
+    a0[2] = 2;
+    a0[3] = 3;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (a1 + (s16)(u32)rate + 1) % 4;
+    tmp = a0[0];
+    a0[0] = a0[idx];
+    a0[idx] = tmp;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (s16)(u32)rate + 1;
+    tmp = a0[1];
+    a0[1] = a0[idx];
+    a0[idx] = tmp;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (s16)(u32)rate + 1;
+    tmp = a0[2];
+    a0[2] = a0[idx];
+    a0[idx] = tmp;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (s16)(u32)rate + 1;
+    tmp = a0[3];
+    a0[3] = a0[idx];
+    a0[idx] = tmp;
+}
 #else
 INCLUDE_ASM(cmpCardAnimShuffleOrder);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpRandRangeInt);
@@ -150,8 +229,53 @@ void cmpMiscShuffleIndices(s16 *a0, s16 a1)
     a0[3] = a0[idx];
     a0[idx] = tmp;
 }
+
+#else
+#ifdef NON_MATCHING
+// 83/88 words differ
+void cmpMiscShuffleIndices(s16 *a0, s16 a1)
+{
+    f32 rate;
+    s16 idx;
+    s16 tmp;
+
+    a0[0] = 0;
+    a0[1] = 1;
+    a0[2] = 2;
+    a0[3] = 3;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (a1 + (s16)(u32)rate + 1) % 4;
+    tmp = a0[0];
+    a0[0] = a0[idx];
+    a0[idx] = tmp;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (s16)(u32)rate + 1;
+    tmp = a0[1];
+    a0[1] = a0[idx];
+    a0[idx] = tmp;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (s16)(u32)rate + 1;
+    tmp = a0[2];
+    a0[2] = a0[idx];
+    a0[idx] = tmp;
+
+    rate = (f32)(gfdRand() & 0x7FFFFFFF) * 4.656613e-10f;
+    rate = rate >= 1.0f ? 2.99997f : rate * 3.0f;
+    idx = (s16)(u32)rate + 1;
+    tmp = a0[3];
+    a0[3] = a0[idx];
+    a0[idx] = tmp;
+}
 #else
 INCLUDE_ASM(cmpMiscShuffleIndices);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpPersonaListUpdate);

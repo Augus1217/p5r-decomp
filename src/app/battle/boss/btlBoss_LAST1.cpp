@@ -47,8 +47,34 @@ datEnemyCylinder *btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *a0)
     }
     return nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/35 words differ
+datEnemyCylinder *btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *a0)
+{
+    if (datIsEnemy((datUnit *)a0->pUnit))
+    {
+        s32 idx = datGetID((datUnit *)a0->pUnit) - 240;
+        if ((u32)idx <= 3)
+        {
+            if (datEnemyGetVisualTable(datGetID((datUnit *)a0->pUnit)))
+            {
+                a0->centerX = 0;
+                a0->centerY = BTL_BOSS_LAST1_CYLINDER_CENTER_Y[idx];
+                a0->centerZ = 0;
+                a0->radiusHeight = 0x4448000044898000LL;
+                return (datEnemyCylinder *)1;
+            }
+            return nullptr;
+        }
+    }
+    return nullptr;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss5LAST15StartEP33btlBossLast1CollisionCylinder_tag);
+#endif
+
 #endif
 
 bool btl::boss::LAST1::GetBossFlag()
@@ -95,8 +121,29 @@ bool btl::boss::LAST1::CreateSkillBEDEffectAndSEFilename(char *pBEDFname, char *
     }
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/30 words differ
+bool btl::boss::LAST1::CreateSkillBEDEffectAndSEFilename(char *pBEDFname, char *pAcbFname, btl::Package *pPackage, void *a5, u16 skillID)
+{
+    if (skillID != 181)
+    {
+        return false;
+    }
+    u32 r = j_sprintf_got(pBEDFname, "battle/skill/%04d_788.BED", 181);
+    const char *fmt = "sound/skillse/%04d.acb";
+    if (shdBitCHK(r) & 1)
+    {
+        fmt = "sound_ja/skillse/%04d.acb";
+    }
+    j_sprintf_got(pAcbFname, fmt, 181);
+    return true;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss5LAST133CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEPvt);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss5LAST117GetHelperPositionEP16btlCameraEye_tagP26btlBossPyramidVf80Args_tag);

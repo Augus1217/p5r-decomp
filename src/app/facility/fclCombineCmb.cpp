@@ -1,13 +1,23 @@
 #include "include_asm.h"
 #include "app/facility/fclCombineCmb.h"
 #include "app/kernel/fldInput_2.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(fclCombineSetupList);
 INCLUDE_ASM(fclCombineClearStockFlag);
 INCLUDE_ASM(fclCmbGallStart);
 INCLUDE_ASM(btlResultFriendSuggest_run_update);
 INCLUDE_ASM(fclCombineFreeTask);
+#ifdef NON_MATCHING
+// 2/9 words differ
+char fclCmbCpdCheckEnd(void)
+{
+    return gfdTaskFindByName("fclCmbGall") == nullptr;
+}
+#else
 INCLUDE_ASM(fclCmbCpdCheckEnd);
+#endif
+
 INCLUDE_ASM(_ZN14fclCmbGallList7GetListEv);
 INCLUDE_ASM(fclCmbRootDrawPersonaSlotList);
 INCLUDE_ASM(fclCmbSlotListCheckInput);
@@ -21,7 +31,16 @@ INCLUDE_ASM(fclCombineSetupScrollList);
 INCLUDE_ASM(fclCmbHighSpreadStart);
 INCLUDE_ASM(fclCombineHighSpreadStart);
 INCLUDE_ASM(fclCombineFreeListTask);
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 fclCmbHighSpreadCheckEnd(void)
+{
+    return gfdTaskFindByName("fclCmbHighSpread") == nullptr;
+}
+#else
 INCLUDE_ASM(fclCmbHighSpreadCheckEnd);
+#endif
+
 INCLUDE_ASM(_ZN13fclScrollList7GetListEv);
 INCLUDE_ASM(fclCmbScrollListUpdate);
 INCLUDE_ASM(fclCombineStateGetMsgId);
@@ -59,7 +78,16 @@ INCLUDE_ASM(fclCombineSetupRankList);
 INCLUDE_ASM(fclCmbLowSpreadStart);
 INCLUDE_ASM(fclCombinePersonaListUpdate);
 INCLUDE_ASM(fclCombineFreeDetailTask);
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 fclCmbLowSpreadCheckEnd(void)
+{
+    return gfdTaskFindByName("fclCmbLowSpread") == nullptr;
+}
+#else
 INCLUDE_ASM(fclCmbLowSpreadCheckEnd);
+#endif
+
 INCLUDE_ASM(_ZN16fclLowSpreadTask7GetInfoEv);
 INCLUDE_ASM(fclCmbRootDrawPersonaList);
 INCLUDE_ASM(fclCmbDetailListCheckInput);

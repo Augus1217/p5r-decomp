@@ -270,9 +270,15 @@ INCLUDE_ASM(setDistanceFactor3DListenerSndMng);
 INCLUDE_ASM(chkCueIDSndMng);
 INCLUDE_ASM(soundAppPlayerGetAcbInfoCueIdCore);
 INCLUDE_ASM(soundManagerGetCueLength);
-INCLUDE_ASM(soundEAB840);
+void soundEAB840()
+{
+}
+
 INCLUDE_ASM(soundChkCueLengthUnknown);
-INCLUDE_ASM(soundEAB890);
+void soundEAB890()
+{
+}
+
 void soundEAB8A0(u32 *a0, u32 *a1)
 {
     *a0 = 0;

@@ -67,8 +67,41 @@ void appInputSensitivityUpdateLoad(appInputSensitivityLoad *a0)
         a0->loadState = 3;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/41 words differ
+void appInputSensitivityUpdateLoad(appInputSensitivityLoad *a0)
+{
+    s32 state = a0->loadState;
+
+    if (state != 2)
+    {
+        if (state != 1)
+        {
+            return;
+        }
+        if (a0->pMouseParamFile == 0)
+        {
+            a0->pMouseParamFile = readReqPakFile((s64)"INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
+        }
+        if (a0->pPadParamFile == 0)
+        {
+            a0->pPadParamFile = readReqPakFile((s64)"INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
+        }
+        a0->loadState = 2;
+        return;
+    }
+    if (readCheckPakFile((soundWidgetPakFile *)a0->pMouseParamFile) && readCheckPakFile((soundWidgetPakFile *)a0->pPadParamFile))
+    {
+        appInputSensitivityApplyParam((appInputSensitivity *)a0);
+        a0->loadState = 3;
+    }
+}
 #else
 INCLUDE_ASM(appInputSensitivityUpdateLoad);
+#endif
+
 #endif
 
 #endif
@@ -81,7 +114,13 @@ INCLUDE_ASM(_ZN12gameSlotPoolC1EP27gamePeripheralAllocator_tag);
 INCLUDE_ASM(_ZN12gameSlotPoolD1Ev);
 INCLUDE_ASM(_ZN12gameSlotPoolD0Ev);
 INCLUDE_ASM(appInputGetBinding);
-INCLUDE_ASM(appInputSetBinding);
+void appInputSetBinding(appInputSlotEntry *pEntry, s32 index, s16 key)
+{
+    s16 *bindings = (s16 *)&pEntry->unk0[24];
+
+    bindings[index] = key;
+}
+
 INCLUDE_ASM(appInputGetSlotFirstLink);
 INCLUDE_ASM(appInputGetSlot);
 INCLUDE_ASM(appInputAddSlotLink);

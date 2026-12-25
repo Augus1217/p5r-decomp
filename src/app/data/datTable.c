@@ -76,7 +76,10 @@ INCLUDE_ASM(gameSaveGameDataWrite);
 INCLUDE_ASM(gameSaveGameDataRead);
 INCLUDE_ASM(gameSaveAppWorkWrite);
 INCLUDE_ASM(gameSaveChunkLoadAppData);
-INCLUDE_ASM(awardAddProgressDummy);
+void awardAddProgressDummy()
+{
+}
+
 u16 *datTableByteSwapU16Row(datTableU16Row *a0)
 {
     a0->cellA = __builtin_bswap16(a0->cellA);
@@ -187,6 +190,7 @@ u16 datTableGetLoadedCount(void)
     }
     return 17;
 }
+
 #else
 INCLUDE_ASM(datTableGetLoadedCount);
 #endif
@@ -244,7 +248,16 @@ datTalkTable *datEnemyGetTalkTable(u16 a0)
     return &tblEnemyTalk[a0];
 }
 
+#ifdef NON_MATCHING
+// 1/4 words differ
+void *datTableGetEntries(void)
+{
+    return &datTableEntries;
+}
+#else
 INCLUDE_ASM(datTableGetEntries);
+#endif
+
 #ifdef NON_MATCHING
 // 1/6 words differ
 u32 datTableGetEntryCount(void)
@@ -264,6 +277,7 @@ u32 datTableGetEntryCount(void)
     }
     return count;
 }
+
 #else
 INCLUDE_ASM(datTableGetEntryCount);
 #endif
@@ -275,55 +289,91 @@ datItemTable *datItemGetWeaponTable(u16 a0)
     return &tblItemWeapon[a0];
 }
 
-INCLUDE_ASM(datTableGetTitleKey);
+s32 datTableGetTitleKey(void)
+{
+    return datTableTitleKey;
+}
+
 datEquipItem *datItemGetArmorTable(u16 a0)
 {
     return &tblItemArmor[a0];
 }
 
-INCLUDE_ASM(datItemGetArmorTableCount);
+u32 datItemGetArmorTableCount(void)
+{
+    return datItemArmorTableCount;
+}
+
 datItemAccessoryTable *datItemGetAccessoryTable(u16 a0)
 {
     return &tblItemAccessory[a0];
 }
 
-INCLUDE_ASM(datItemGetAccessoryTableCount);
+u32 datItemGetAccessoryTableCount(void)
+{
+    return datItemAccessoryTableCount;
+}
+
 datItemConsumableTable *datItemGetConsumableTable(u16 a0)
 {
     return &tblItemConsumable[a0];
 }
 
-INCLUDE_ASM(datItemGetConsumableTableCount);
+u32 datItemGetConsumableTableCount(void)
+{
+    return datItemConsumableTableCount;
+}
+
 datItemEventTable *datItemGetEventTable(u16 a0)
 {
     return &tblItemEvent[a0];
 }
 
-INCLUDE_ASM(datItemGetEventTableCount);
+u32 datItemGetEventTableCount(void)
+{
+    return datItemEventTableCount;
+}
+
 datItemMaterialTable * datItemGetMaterialTable(u16 a0)
 {
     return &tblItemMaterial[a0];
 }
 
-INCLUDE_ASM(datItemGetMaterialTableCount);
+u32 datItemGetMaterialTableCount(void)
+{
+    return datItemMaterialTableCount;
+}
+
 datItemCostumeTable *datItemGetCostumeTable(u16 a0)
 {
     return &tblItemCostume[a0];
 }
 
-INCLUDE_ASM(datItemGetCostumeTableCount);
+u32 datItemGetCostumeTableCount(void)
+{
+    return datItemCostumeTableCount;
+}
+
 datItemSkillcardTable * datItemGetSkillcardTable(u16 a0)
 {
     return &tblItemSkillcard[a0];
 }
 
-INCLUDE_ASM(datItemGetSkillcardTableCount);
+u32 datItemGetSkillcardTableCount(void)
+{
+    return datItemSkillcardTableCount;
+}
+
 datGunTable * datItemGetGunTable(u16 a0)
 {
     return &tblItemGun[a0];
 }
 
-INCLUDE_ASM(datTableGetTitleCount);
+s32 datTableGetTitleCount(void)
+{
+    return datTableTitleCount;
+}
+
 INCLUDE_ASM(datTableGetItemRecord);
 INCLUDE_ASM(datTableGetFieldCount);
 INCLUDE_ASM(datTableGetTalkInfo);
@@ -382,6 +432,7 @@ datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 a0)
 {
     return &tblAIXlsSub[a0 - 1];
 }
+
 #else
 INCLUDE_ASM(datEnemyAIXlsSubGetTable);
 #endif

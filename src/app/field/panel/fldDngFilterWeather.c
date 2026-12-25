@@ -43,8 +43,31 @@ s32 fldDngFilterCheck(fldMobObjectWork *a0)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/24 words differ
+s32 fldDngFilterCheck(fldMobObjectWork *a0)
+{
+    if (a0 != NULL)
+    {
+        fldMobFilterInfo *info = a0->pFilterInfo;
+        u32 type = info->filterType - 1;
+        s8 index = type;
+
+        if (type <= 11 && ((0xFFDu >> type) & 1) != 0)
+        {
+            s32 (*check)(s64) = (s32 (*)(s64))fldDngFilterFuncTable[5 * FLD_WEATHER_FILTER_INDEX[index] + 1];
+
+            return check(info->filterParam);
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldDngFilterCheck);
+#endif
+
 #endif
 
 #endif
@@ -83,8 +106,30 @@ void fldDngFilterSetVisible(gfdTask *id, char flag)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/48 words differ
+void fldDngFilterSetVisible(gfdTask *id, char flag)
+{
+    if (id != NULL)
+    {
+        fldMobFilterInfo *info = (fldMobFilterInfo *)id->workData;
+        u32 type = info->filterType - 1;
+        s32 index = (s8)type;
+
+        if (type <= 11 && ((0xFFDu >> type) & 1) != 0)
+        {
+            void (*setVisible)(s64, s32) = (void (*)(s64, s32))fldDngFilterFuncTable[5 * FLD_WEATHER_FILTER_INDEX[index] + 3];
+
+            setVisible(info->filterParam, flag & 1);
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldDngFilterSetVisible);
+#endif
+
 #endif
 
 #endif

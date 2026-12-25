@@ -212,6 +212,7 @@ s16 cmmCnvID(s16 cmmID)
     }
     return cmmID;
 }
+
 #else
 INCLUDE_ASM(cmmCnvID);
 #endif
@@ -277,6 +278,7 @@ char *cmmGetNameEx(s16 id)
     }
     return (char *)cmmNameBuffer;
 }
+
 #else
 INCLUDE_ASM(cmmGetNameEx);
 #endif

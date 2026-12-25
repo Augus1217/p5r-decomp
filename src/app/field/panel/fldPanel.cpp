@@ -91,6 +91,7 @@ void fldPanelSetShowFlag(gfdTask *id, bool flag)
 
     pWork->flags = (pWork->flags & ~4) | bit;
 }
+
 #else
 INCLUDE_ASM(fldPanelSetShowFlag);
 #endif
@@ -186,6 +187,7 @@ bool fldPanelCheckIdle(gfdTask *a1)
     }
     return isReady == 0;
 }
+
 #else
 INCLUDE_ASM(fldPanelCheckIdle);
 #endif
@@ -251,8 +253,18 @@ bool fldPanelRoadmapSyncCheck(gfdTask *a1)
     }
     return 1;
 }
+
 #else
-INCLUDE_ASM(fldPanelRoadmapSyncCheck);
+bool fldPanelRoadmapSyncCheck(gfdTask *pTask)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+
+    if (pWork->phase != 1) {
+        return true;
+    }
+    return fldPanelRoadmapIsSynced((fldPanelRoadmapSyncedView *)pWork->pChildTask);
+}
+
 #endif
 
 #endif
@@ -345,8 +357,23 @@ gfdTask *fldPanelSetVisibleFlag(gfdTask *result, char a1, char a3)
     pWork->cellY = (a3 & 1) ? set : cleared;
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/12 words differ
+gfdTask *fldPanelSetVisibleFlag(gfdTask *result, char a1, char a3)
+{
+    gfdTask_tag_48_t *pWork = result->workData;
+    s32 mask = 1 << a1;
+    u16 cur = pWork->cellY;
+
+    pWork->cellY = (a3 & 1) ? (u16)(cur | mask) : (u16)(cur & ~mask);
+    return result;
+}
 #else
 INCLUDE_ASM(fldPanelSetVisibleFlag);
+#endif
+
 #endif
 
 #endif
@@ -361,7 +388,16 @@ s32 fldPanelCheckVisibleFlag(gfdTask *a1, char a2)
 }
 
 INCLUDE_ASM(fldPanelCheckCoinVisible);
-INCLUDE_ASM(fldPanelCoinSetVisible);
+void fldPanelCoinSetVisible(gfdTask *pTask, bool visible)
+{
+    if (pTask != NULL) {
+        gfdTask_tag_48_t_80_t *pCoin = pTask->workData->pLink;
+        if (pCoin != NULL) {
+            fldPanelSetVisibleFlag_0(pCoin, visible);
+        }
+    }
+}
+
 void fldPanelSetCoinVisible(gfdTask *result, bool a1)
 {
     fldPanelCoin *pLink;
@@ -475,8 +511,24 @@ void fldPanelSetLockOnEnable(gfdTask *a1, char a2)
     }
     cldPanelDisable((cldPanelDisableState *)&pWork->initState);
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void fldPanelSetLockOnEnable(gfdTask *a1, char a2)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
+
+    if (!(a2 & 1)) {
+        cldPanelDisable((cldPanelDisableState *)&pWork->initState);
+        return;
+    }
+    cldPanelEnable((cldPanelEnableState *)&pWork->initState);
+}
 #else
 INCLUDE_ASM(fldPanelSetLockOnEnable);
+#endif
+
 #endif
 
 #endif
@@ -566,6 +618,7 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
         pWork->flags |= 2;
     }
 }
+
 #else
 INCLUDE_ASM(fldPanelSetMissionListVisible);
 #endif
@@ -634,6 +687,7 @@ void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
         pWork->flags &= ~2;
     }
 }
+
 #else
 INCLUDE_ASM(fldPanelSetMissionListHidden);
 #endif
@@ -742,7 +796,11 @@ INCLUDE_ASM(fldPanelMissionListGetInvisible);
 INCLUDE_ASM(fldPanelMissionListSyncVisible);
 INCLUDE_ASM(fldPanelSearchObjectRecreate);
 INCLUDE_ASM(fldPanelSearchObjectRequest);
-INCLUDE_ASM(j_fldPanelSearchObjectTaskExist);
+char j_fldPanelSearchObjectTaskExist(void)
+{
+    return fldPanelSearchObjectTaskExist();
+}
+
 void fldPanelSetMessage(gfdTask *pTask, u64 a1, u64 a2, fldPanelMessage *pMsg)
 {
     fldPanelSetMessageSe(pTask, a1, a2, pMsg, 1);
@@ -808,8 +866,23 @@ gfdTask *fldPanelReleaseWire(fldPanelRef *a0, u16 a1)
     }
     return NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/28 words differ
+gfdTask *fldPanelReleaseWire(fldPanelRef *a0, u16 a1)
+{
+    fldPanelRefParam *pParam = a0->pParam;
+
+    if (fldLocalCheckTaskExist((gfdTask *)pParam->pTask, pParam->taskId)) {
+        return fldPanelClearWireFlag(a1);
+    }
+    return NULL;
+}
 #else
 INCLUDE_ASM(fldPanelReleaseWire);
+#endif
+
 #endif
 
 #endif
@@ -857,8 +930,17 @@ void fldPanelMmtMapSetEffect(fldPanelMmtMapHandle *a0, s32 a1)
     }
     fldPanelMmtEffSetState((gfdTask *)pWork->pTaskD, a1);
 }
+
 #else
-INCLUDE_ASM(fldPanelMmtMapSetEffect);
+void fldPanelMmtMapSetEffect(fldPanelMmtMapHandle *a0, s32 a1)
+{
+    fldPanelTaskSet *pSetTask = (fldPanelTaskSet *)a0->pSetTask;
+
+    if (fldLocalCheckTaskExist((gfdTask *)pSetTask->pTaskTop, pSetTask->taskIdTop) && fldLocalCheckMmtMapFlag()) {
+        fldPanelMmtEffSetState((gfdTask *)pSetTask->pTaskTop, a1);
+    }
+}
+
 #endif
 
 #endif
@@ -886,7 +968,26 @@ INCLUDE_ASM(fldPanelCanDrawFlagged);
 INCLUDE_ASM(fldRiskMeterDrawGauge);
 INCLUDE_ASM(fldRiskMeterDrawArc);
 INCLUDE_ASM(fldRiskMeterDrawStrip);
-INCLUDE_ASM(_ZN11fldUiObjectD1Ev);
+fldUiObject::~fldUiObject()
+{
+    if (m_pRefD != 0) {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefD);
+    }
+    if (m_pRefC != 0) {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefC);
+    }
+    if (m_pRefB != 0) {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefB);
+    }
+    if (m_pRefA != 0) {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefA);
+    }
+    fldPanelReleaseRefs((u32 **)m_unk20);
+    if (m_pTarget != 0) {
+        utlRefCountedRelease((utlRefCounted2 *)m_pTarget);
+    }
+}
+
 u32 *fldPanelReleaseRefs(u32 **a1)
 {
     if (a1[11])

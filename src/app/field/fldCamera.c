@@ -118,6 +118,7 @@ void fldCameraSetInputLockState(gfdTask *id, bool flag)
         pWork->inputLockCount = count;
     }
 }
+
 #else
 INCLUDE_ASM(fldCameraSetInputLockState);
 #endif
@@ -156,8 +157,20 @@ void fldCameraSetRealTime(gfdTask *id, char flag)
         pWork->flags.i32[0] &= ~0x40000;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/12 words differ
+void fldCameraSetRealTime(gfdTask *id, char flag)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+
+    pWork->flags.i32[0] = (pWork->flags.i32[0] & ~0x40000) | ((flag & 1) ? 0x40000 : 0);
+}
 #else
 INCLUDE_ASM(fldCameraSetRealTime);
+#endif
+
 #endif
 
 #endif
@@ -185,8 +198,15 @@ void fldCameraSetBehindLockState(gfdTask *id, bool flag)
 
     pWork->flags.i32[0] = (pWork->flags.i32[0] & 0xFFFDFFFF) | ((flag & 1) ? 0x20000 : 0);
 }
+
 #else
-INCLUDE_ASM(fldCameraSetBehindLockState);
+void fldCameraSetBehindLockState(gfdTask *id, bool flag)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+
+    pWork->flags.i32[0] = (pWork->flags.i32[0] & ~0x20000) | (flag ? 0x20000 : 0);
+}
+
 #endif
 
 #endif
@@ -327,7 +347,19 @@ gfdTask *fldCameraSetCollisFlag(gfdTask *result, char a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/12 words differ
+gfdTask *fldCameraSetCollisFlag(gfdTask *result, char a1)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)result->workData;
+
+    pWork->flags.i32[0] = (pWork->flags.i32[0] & ~0x400000) | ((a1 & 1) ? 0 : 0x400000);
+    return result;
+}
+#else
 INCLUDE_ASM(fldCameraSetCollisFlag);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -457,6 +489,7 @@ void fldCameraSetCorrectEnable(gfdTask *id, bool flag)
 
     pWork->flags.i32[0] = (pWork->flags.i32[0] & 0xFFFFF7FF) | ((flag & 1) ? 0 : 0x800);
 }
+
 #else
 INCLUDE_ASM(fldCameraSetCorrectEnable);
 #endif
@@ -500,6 +533,7 @@ void fldCameraResetPitchSwing(gfdTask *id, f32 duration)
         pWork->field_c = state;
     }
 }
+
 #else
 INCLUDE_ASM(fldCameraResetPitchSwing);
 #endif
@@ -605,7 +639,19 @@ gfdTask *fldCameraRotateEnableSet(gfdTask *pTask, char enable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/12 words differ
+gfdTask *fldCameraRotateEnableSet(gfdTask *result, char a1)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)result->workData;
+
+    pWork->camFlags.i32[0] = (pWork->camFlags.i32[0] & ~8) | ((a1 & 1) ? 0 : 8);
+    return result;
+}
+#else
 INCLUDE_ASM(fldCameraRotateEnableSet);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldCameraGetPosAndTarget);
@@ -667,6 +713,7 @@ void fldCameraSetLookAtPos(gfdTask *id, _VmathVector3 *pPos)
     pWork->prevYaw = pPos->w;
     pWork->ctrlFlags.i32[0] = (pWork->ctrlFlags.i32[0] & ~3) | 1;
 }
+
 #else
 INCLUDE_ASM(fldCameraSetLookAtPos);
 #endif
@@ -712,7 +759,16 @@ void fldCameraSetDoorFlagBit1(fldCameraDoorFlagBit1Owner *pOwner, char enable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/12 words differ
+void fldCameraSetDoorFlagBit1(fldCameraDoorFlagBit1Owner *a0, char a1)
+{
+    a0->pCamera->flags = (a0->pCamera->flags & ~2) | ((a1 & 1) ? 0 : 2);
+}
+#else
 INCLUDE_ASM(fldCameraSetDoorFlagBit1);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldCameraCheckEndDoorControl);
@@ -742,7 +798,11 @@ INCLUDE_ASM(fldCameraFollowControl);
 INCLUDE_ASM(fldCameraCalcBuf);
 INCLUDE_ASM(fldCameraInterpStart);
 INCLUDE_ASM(fldCameraInterpUpdate);
-INCLUDE_ASM(fldCameraInterpShutdown);
+void fldCameraInterpShutdown(gfdTask * a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldCameraMakeInterpSParam);
 INCLUDE_ASM(fldCameraPointControl);
 INCLUDE_ASM(pointCtrlUpdate);
