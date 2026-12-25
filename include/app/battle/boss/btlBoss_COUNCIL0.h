@@ -9,7 +9,6 @@ namespace btl { namespace boss {
 class COUNCIL0 : public btl::Boss
 {
 public:
-    s64 m_BaseCountB; ///< 0x28
     s32 m_BasePhase; ///< 0x30
     u8 m_BasePad[4]; ///< 0x34
     gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
@@ -71,7 +70,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::COUNCIL0, 240);
-OFFSET_ASSERT(btl::boss::COUNCIL0, m_BaseCountB, 40);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_BasePhase, 48);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_BasePad, 52);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_spCameraAnim, 56);

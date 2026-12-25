@@ -32,7 +32,7 @@ OFFSET_ASSERT(btlBossCommandOwner, pCommand, 24);
 class btlBossFormation : public btl::Boss
 {
 public:
-    u8 m_unk28[12]; ///< 0x28
+    u8 unk30[4]; ///< 0x30
     s8 m_IsBusy; ///< 0x34
     s8 m_IsOpened; ///< 0x35
     s8 m_IsClosed; ///< 0x36
@@ -41,9 +41,9 @@ public:
     virtual ~btlBossFormation();
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
+    virtual void OnReset();
     virtual s64 IsActive();
     void CreateActor(s64 a0, btlBossActionData *a1);
-    virtual void OnReset();
     s64 ExecuteScript(btl::Package *a0, btlBossScriptContext *a1);
     u8 *StartScript(btl::Package *a0, btlBossScriptContext *a1);
     void EndScript(btl::Package *a0, btlBossScriptContext *a1);
@@ -56,7 +56,7 @@ public:
     s64 GetId();
 };
 SIZE_ASSERT(btlBossFormation, 56);
-OFFSET_ASSERT(btlBossFormation, m_unk28, 40);
+OFFSET_ASSERT(btlBossFormation, unk30, 48);
 OFFSET_ASSERT(btlBossFormation, m_IsBusy, 52);
 OFFSET_ASSERT(btlBossFormation, m_IsOpened, 53);
 OFFSET_ASSERT(btlBossFormation, m_IsClosed, 54);

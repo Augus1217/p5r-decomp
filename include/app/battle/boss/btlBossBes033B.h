@@ -119,7 +119,7 @@ OFFSET_ASSERT(btlBossActionTargetLink, pNext, 8);
 class btlBossBes033B : public btl::Boss
 {
 public:
-    u8 m_unk28[12]; ///< 0x28
+    u8 unk30[4]; ///< 0x30
     u8 m_bScripted; ///< 0x34
     u8 m_bCreated; ///< 0x35
     u8 m_unk36[2]; ///< 0x36
@@ -127,13 +127,13 @@ public:
     virtual ~btlBossBes033B();
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
+    virtual void CreateCutscene(btlBossCutsceneArg *pArg);
     void CreateUnits(btl::Package *a0);
     s64 IsCreated();
     s64 SortOrder(btl::Package *package, btlBossUnitList *a1);
     void Finalize();
     s64 SetActionFlags(btlBossActionListArg *a0);
     void HandleAction(btl::Package *x1_0, btlBossActionArg *a1);
-    void CreateCutscene(btlBossCutsceneArg *arg);
     s64 ApplyDamage(btlBossDamageArg *a0, s64 a1, btlBossActionArg *a2);
     s64 IsTargetEnemy(s64 a0, btlBossActionArg *a1);
     bool AreTargetsValid(btlBossTargetsValidArg *a0);
@@ -141,7 +141,7 @@ public:
     s64 GetState();
 };
 SIZE_ASSERT(btlBossBes033B, 56);
-OFFSET_ASSERT(btlBossBes033B, m_unk28, 40);
+OFFSET_ASSERT(btlBossBes033B, unk30, 48);
 OFFSET_ASSERT(btlBossBes033B, m_bScripted, 52);
 OFFSET_ASSERT(btlBossBes033B, m_bCreated, 53);
 OFFSET_ASSERT(btlBossBes033B, m_unk36, 54);

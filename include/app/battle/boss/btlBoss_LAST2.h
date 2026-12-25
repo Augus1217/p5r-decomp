@@ -9,7 +9,7 @@ namespace btl { namespace boss {
 class LAST2 : public btl::Boss
 {
 public:
-    u8 m_unk28[48]; ///< 0x28
+    u8 pad_30[40]; ///< 0x30
     u32 m_Total; ///< 0x58
     s32 m_State; ///< 0x5C
     s32 m_Count; ///< 0x60
@@ -49,7 +49,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::LAST2, 112);
-OFFSET_ASSERT(btl::boss::LAST2, m_unk28, 40);
 OFFSET_ASSERT(btl::boss::LAST2, m_Total, 88);
 OFFSET_ASSERT(btl::boss::LAST2, m_State, 92);
 OFFSET_ASSERT(btl::boss::LAST2, m_Count, 96);

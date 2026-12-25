@@ -5,10 +5,12 @@
 #include "app/battle/btlAction_types.h"
 
 namespace btl { namespace boss { 
-/// Size 0x28.
+/// Size 0x38.
 class EVENT_317 : public btl::Boss
 {
 public:
+    u8 unk30[8]; ///< 0x30
+
     virtual ~EVENT_317();
     virtual void Initialize(btl::Package *pkg);
     virtual bool IsChangeSkillExtensionAnimation(btl::Package *pkg, void *spAction, u16 skillId);
@@ -23,7 +25,8 @@ public:
     void CreateCutscene(btlBossPackageActions *pkg);
 };
 } }
-SIZE_ASSERT(btl::boss::EVENT_317, 40);
+SIZE_ASSERT(btl::boss::EVENT_317, 56);
+OFFSET_ASSERT(btl::boss::EVENT_317, unk30, 48);
 
 /// Size 0x10.
 typedef struct btlBossActionPrepareData_tag

@@ -37,7 +37,6 @@ namespace btl { namespace boss {
 class PRESIDENT : public btl::Boss
 {
 public:
-    s64 m_unk28; ///< 0x28
     s32 m_unk30; ///< 0x30
     u8 m_unk34[4]; ///< 0x34
     gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
@@ -89,7 +88,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::PRESIDENT, 136);
-OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk28, 40);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk30, 48);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk34, 52);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_spCameraAnim, 56);

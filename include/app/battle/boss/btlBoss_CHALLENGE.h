@@ -10,7 +10,7 @@ namespace btl { namespace boss {
 class CHALLENGE : public btl::Boss
 {
 public:
-    u8 m_unk28[16]; ///< 0x28
+    u8 unk30[8]; ///< 0x30
     s64 m_pObject; ///< 0x38
     btlParticipateListNode *m_pHead; ///< 0x40
     btlBossActionListEntry **m_ppTail; ///< 0x48
@@ -39,7 +39,7 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::CHALLENGE, 88);
-OFFSET_ASSERT(btl::boss::CHALLENGE, m_unk28, 40);
+OFFSET_ASSERT(btl::boss::CHALLENGE, unk30, 48);
 OFFSET_ASSERT(btl::boss::CHALLENGE, m_pObject, 56);
 OFFSET_ASSERT(btl::boss::CHALLENGE, m_pHead, 64);
 OFFSET_ASSERT(btl::boss::CHALLENGE, m_ppTail, 72);

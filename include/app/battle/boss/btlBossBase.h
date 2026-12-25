@@ -8,7 +8,6 @@
 class btlBossBase : public btl::Boss
 {
 public:
-    s64 m_unk28; ///< 0x28
     s32 m_unk30; ///< 0x30
     u8 m_DamageRate[4]; ///< 0x34
     s32 m_DamageValue; ///< 0x38
@@ -17,8 +16,8 @@ public:
 
     virtual ~btlBossBase();
     virtual void Initialize(btl::Package *pkg);
-    s64 SortOrder(btlBossEncountSet *a0, btlBossUnitList *a1);
     virtual void OnReset();
+    s64 SortOrder(btlBossEncountSet *a0, btlBossUnitList *a1);
     s64 ExecuteActionScript(btl::Package *a0, btl::action::Participate *a1);
     void OnFinalize();
     s64 IsTargetValid(s64 a0, btlAISelectAnchor *a1);
@@ -35,7 +34,6 @@ public:
     u64 *CreateDamagePanel(btlBossDamagePanelArg *a0);
 };
 SIZE_ASSERT(btlBossBase, 64);
-OFFSET_ASSERT(btlBossBase, m_unk28, 40);
 OFFSET_ASSERT(btlBossBase, m_unk30, 48);
 OFFSET_ASSERT(btlBossBase, m_DamageRate, 52);
 OFFSET_ASSERT(btlBossBase, m_DamageValue, 56);

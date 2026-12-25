@@ -8,7 +8,7 @@
 class btlBossPlain : public btl::Boss
 {
 public:
-    u8 m_unk28[16]; ///< 0x28
+    u8 unk30[8]; ///< 0x30
 
     virtual ~btlBossPlain();
     virtual void Initialize(btl::Package *pkg);
@@ -19,7 +19,7 @@ public:
     s64 IsTargetable();
 };
 SIZE_ASSERT(btlBossPlain, 56);
-OFFSET_ASSERT(btlBossPlain, m_unk28, 40);
+OFFSET_ASSERT(btlBossPlain, unk30, 48);
 
 /// Size 0x8D0.
 typedef struct btlSupportRatioPackage_tag

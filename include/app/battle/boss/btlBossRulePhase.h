@@ -4,10 +4,12 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
-/// Size 0x28.
+/// Size 0x38.
 class btlBossRulePhase : public btl::Boss
 {
 public:
+    u8 unk30[8]; ///< 0x30
+
     virtual ~btlBossRulePhase();
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
@@ -16,7 +18,8 @@ public:
     s64 ClearUnitFlag(btlBossRulePhaseClearCtx *a0, btlBossActionData *a1);
     s64 IsRunnable();
 };
-SIZE_ASSERT(btlBossRulePhase, 40);
+SIZE_ASSERT(btlBossRulePhase, 56);
+OFFSET_ASSERT(btlBossRulePhase, unk30, 48);
 
 /// Size 0x138.
 typedef struct btlBossRulePhaseClearCtx_tag

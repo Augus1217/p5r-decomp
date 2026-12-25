@@ -9,7 +9,6 @@ namespace btl {
 class BossSae : public Boss
 {
 public:
-    s64 m_unk28; ///< 0x28
     u8 m_unk30[4]; ///< 0x30
     s32 m_StepNum; ///< 0x34
     s8 m_bLatch; ///< 0x38
@@ -39,7 +38,6 @@ public:
 };
 }
 SIZE_ASSERT(btl::BossSae, 64);
-OFFSET_ASSERT(btl::BossSae, m_unk28, 40);
 OFFSET_ASSERT(btl::BossSae, m_unk30, 48);
 OFFSET_ASSERT(btl::BossSae, m_StepNum, 52);
 OFFSET_ASSERT(btl::BossSae, m_bLatch, 56);

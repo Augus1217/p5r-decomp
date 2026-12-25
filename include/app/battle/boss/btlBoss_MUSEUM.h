@@ -21,8 +21,6 @@ namespace btl { namespace boss {
 class MUSEUM : public btl::Boss
 {
 public:
-    u8 unk28[4]; ///< 0x28
-    s32 m_StartRound; ///< 0x2C
     u8 m_1stInfoSupport; ///< 0x30
     u8 unk31[7]; ///< 0x31
     gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
@@ -77,8 +75,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::MUSEUM, 152);
-OFFSET_ASSERT(btl::boss::MUSEUM, unk28, 40);
-OFFSET_ASSERT(btl::boss::MUSEUM, m_StartRound, 44);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_1stInfoSupport, 48);
 OFFSET_ASSERT(btl::boss::MUSEUM, unk31, 49);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_spCameraAnim, 56);

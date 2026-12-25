@@ -9,7 +9,7 @@ namespace btl {
 class BossEvent : public Boss
 {
 public:
-    u8 m_unk28[12]; ///< 0x28
+    u8 unk30[4]; ///< 0x30
     s8 m_bEventRun; ///< 0x34
     u8 m_bEventPending; ///< 0x35
     u8 m_bEventDone; ///< 0x36
@@ -18,19 +18,19 @@ public:
     virtual ~BossEvent();
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
-    virtual void CreateEventCutscene(btlBossCutsceneParam *pParam);
     s64 SortOrder(s64 a0, btlBossUnitList *a1);
     void AnalyzeOpenAttribute(btlBossUnitUpdateParam *a0);
     s64 CheckUnitProc(btl::Package *a0, btlBossEventProcParam *a1);
     s64 SetupActions(btl::Package *a0, btlBossSetupActionsParam *a1);
     void CheckDead(btl::Package *pPackage, btlBossDeadParam *pParam);
     void CheckUnitEvent(btl::Package *a0, btlBossActionData *a1);
+    void CreateEventCutscene(btlBossCutsceneParam *pParam);
     s32 IsTrue();
     s32 IsFalse();
 };
 }
 SIZE_ASSERT(btl::BossEvent, 56);
-OFFSET_ASSERT(btl::BossEvent, m_unk28, 40);
+OFFSET_ASSERT(btl::BossEvent, unk30, 48);
 OFFSET_ASSERT(btl::BossEvent, m_bEventRun, 52);
 OFFSET_ASSERT(btl::BossEvent, m_bEventPending, 53);
 OFFSET_ASSERT(btl::BossEvent, m_bEventDone, 54);

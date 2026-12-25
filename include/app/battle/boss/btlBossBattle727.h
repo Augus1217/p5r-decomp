@@ -4,19 +4,22 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
-/// Size 0x28.
+/// Size 0x38.
 class btlBossBattle727 : public btl::Boss
 {
 public:
+    u8 unk30[8]; ///< 0x30
+
     virtual ~btlBossBattle727();
     virtual void Initialize(btl::Package *pkg);
-    virtual void OnReset();
     s64 SortOrder(btl::Package *a0, btlBossUnitList *a1);
     void SetupUnits();
+    virtual void OnReset();
     void StartCutscene(btlBossStartCutsceneArg *arg);
     s64 IsSpecialBattle();
 };
-SIZE_ASSERT(btlBossBattle727, 40);
+SIZE_ASSERT(btlBossBattle727, 56);
+OFFSET_ASSERT(btlBossBattle727, unk30, 48);
 
 /// Size 0x28.
 typedef struct btlBossStartCutsceneEntry_tag

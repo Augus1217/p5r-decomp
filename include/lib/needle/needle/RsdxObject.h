@@ -4,17 +4,22 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-/// Size 0x8.
+/// Size 0x10.
 class RsdxObject
 {
 public:
-    virtual void DeviceEnd();
+    u32 m_Flags; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+
+    virtual void Reset();
     virtual s64 DeviceIsEnabled();
     virtual ~RsdxObject();
     RsdxObject();
 };
 } }
-SIZE_ASSERT(hh::needle::RsdxObject, 8);
+SIZE_ASSERT(hh::needle::RsdxObject, 16);
+OFFSET_ASSERT(hh::needle::RsdxObject, m_Flags, 8);
+OFFSET_ASSERT(hh::needle::RsdxObject, unkc, 12);
 
 /// Size 0x10.
 typedef struct needleAtomicFlag_tag

@@ -9,7 +9,6 @@ namespace btl {
 class BossTypeB : public Boss
 {
 public:
-    s64 m_unk28; ///< 0x28
     s32 m_unk30; ///< 0x30
     u8 m_unk34[4]; ///< 0x34
 
@@ -25,7 +24,6 @@ public:
 };
 }
 SIZE_ASSERT(btl::BossTypeB, 56);
-OFFSET_ASSERT(btl::BossTypeB, m_unk28, 40);
 OFFSET_ASSERT(btl::BossTypeB, m_unk30, 48);
 OFFSET_ASSERT(btl::BossTypeB, m_unk34, 52);
 

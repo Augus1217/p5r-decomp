@@ -8,7 +8,7 @@
 class btlBossBcd0355 : public btl::Boss
 {
 public:
-    u8 m_unk28[12]; ///< 0x28
+    u8 unk30[4]; ///< 0x30
     s32 m_Count; ///< 0x34
 
     virtual ~btlBossBcd0355();
@@ -32,7 +32,7 @@ public:
     s64 GetEventId();
 };
 SIZE_ASSERT(btlBossBcd0355, 56);
-OFFSET_ASSERT(btlBossBcd0355, m_unk28, 40);
+OFFSET_ASSERT(btlBossBcd0355, unk30, 48);
 OFFSET_ASSERT(btlBossBcd0355, m_Count, 52);
 
 /// Size 0x10.

@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/DeviceObject.h"
+#include "lib/needle/needle/ImplDX11/NeedleResourceContainer.h"
 
 namespace hh { namespace needle { 
 /// Size 0x8.
@@ -15,10 +17,9 @@ SIZE_ASSERT(hh::needle::CountedRef, 8);
 
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0x1A8.
-class Texture2DView
+class Texture2DView : public hh::needle::NeedleRefcountResource
 {
 public:
-    s64 m_pResourceRef; ///< 0x8
     s64 m_pSource; ///< 0x10
     s64 m_pOwner; ///< 0x18
     u8 m_unk20[12]; ///< 0x20
@@ -35,13 +36,11 @@ public:
     s64 m_pDesc; ///< 0x98
     s32 m_Flags; ///< 0xA0
     u8 m_bLocked; ///< 0xA4
-    u8 m_unka5[259]; ///< 0xA5
-
-    virtual ~Texture2DView();
+    u8 unka5[3]; ///< 0xA5
+    hh::needle::NeedleSStr m_NeedleSStr; ///< 0xA8
 };
 } } }
 SIZE_ASSERT(hh::needle::ImplDX11::Texture2DView, 424);
-OFFSET_ASSERT(hh::needle::ImplDX11::Texture2DView, m_pResourceRef, 8);
 OFFSET_ASSERT(hh::needle::ImplDX11::Texture2DView, m_pSource, 16);
 OFFSET_ASSERT(hh::needle::ImplDX11::Texture2DView, m_pOwner, 24);
 OFFSET_ASSERT(hh::needle::ImplDX11::Texture2DView, m_unk20, 32);
@@ -58,14 +57,14 @@ OFFSET_ASSERT(hh::needle::ImplDX11::Texture2DView, m_pObject, 144);
 OFFSET_ASSERT(hh::needle::ImplDX11::Texture2DView, m_pDesc, 152);
 OFFSET_ASSERT(hh::needle::ImplDX11::Texture2DView, m_Flags, 160);
 OFFSET_ASSERT(hh::needle::ImplDX11::Texture2DView, m_bLocked, 164);
-OFFSET_ASSERT(hh::needle::ImplDX11::Texture2DView, m_unka5, 165);
+OFFSET_ASSERT(hh::needle::ImplDX11::Texture2DView, unka5, 165);
+OFFSET_ASSERT(hh::needle::ImplDX11::Texture2DView, m_NeedleSStr, 168);
 
 namespace hh { namespace needle { namespace ImplDX11 { 
 /// Size 0xA8.
-class TextureStreaming
+class TextureStreaming : public hh::needle::DeviceObject
 {
 public:
-    u8 m_unk8[8]; ///< 0x8
     s64 m_pHead; ///< 0x10
     s64 m_pTail; ///< 0x18
     u8 m_unk20[8]; ///< 0x20
@@ -82,8 +81,6 @@ public:
     s64 m_pContext; ///< 0x98
     s64 m_pHeap; ///< 0xA0
 
-    virtual s64 CallWithRefHeld();
-    virtual s64 DevReturnZero4();
     virtual ~TextureStreaming();
     virtual s64 FlushRequests(s64 a0);
     virtual s64 SetBudget(u32 a0);
@@ -97,7 +94,6 @@ public:
 };
 } } }
 SIZE_ASSERT(hh::needle::ImplDX11::TextureStreaming, 168);
-OFFSET_ASSERT(hh::needle::ImplDX11::TextureStreaming, m_unk8, 8);
 OFFSET_ASSERT(hh::needle::ImplDX11::TextureStreaming, m_pHead, 16);
 OFFSET_ASSERT(hh::needle::ImplDX11::TextureStreaming, m_pTail, 24);
 OFFSET_ASSERT(hh::needle::ImplDX11::TextureStreaming, m_unk20, 32);

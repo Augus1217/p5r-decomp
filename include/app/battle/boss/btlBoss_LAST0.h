@@ -9,7 +9,7 @@ namespace btl { namespace boss {
 class LAST0 : public btl::Boss
 {
 public:
-    u8 m_unk28[16]; ///< 0x28
+    u8 unk30[8]; ///< 0x30
     gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     s32 m_CommandPanelLayer; ///< 0x58
     s8 m_isEnabled; ///< 0x5C
@@ -44,7 +44,7 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::LAST0, 104);
-OFFSET_ASSERT(btl::boss::LAST0, m_unk28, 40);
+OFFSET_ASSERT(btl::boss::LAST0, unk30, 48);
 OFFSET_ASSERT(btl::boss::LAST0, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::LAST0, m_CommandPanelLayer, 88);
 OFFSET_ASSERT(btl::boss::LAST0, m_isEnabled, 92);

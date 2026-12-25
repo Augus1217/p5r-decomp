@@ -8,7 +8,7 @@
 class btlBossSkillWatch : public btl::Boss
 {
 public:
-    u8 m_unk28[12]; ///< 0x28
+    u8 unk30[4]; ///< 0x30
     u8 m_bReacted; ///< 0x34
     u8 m_Flags[3]; ///< 0x35
 
@@ -22,7 +22,7 @@ public:
     virtual s64 IsActive();
 };
 SIZE_ASSERT(btlBossSkillWatch, 56);
-OFFSET_ASSERT(btlBossSkillWatch, m_unk28, 40);
+OFFSET_ASSERT(btlBossSkillWatch, unk30, 48);
 OFFSET_ASSERT(btlBossSkillWatch, m_bReacted, 52);
 OFFSET_ASSERT(btlBossSkillWatch, m_Flags, 53);
 

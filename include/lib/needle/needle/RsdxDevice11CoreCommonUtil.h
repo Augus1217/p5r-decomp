@@ -16,9 +16,9 @@ public:
     s64 m_pDesc; ///< 0x50
 
     virtual ~RsdxDevice11CoreCommonUtil();
+    virtual s64 FreeMemory();
     RsdxDevice11CoreCommonUtil();
     needleResource *AllocateMemory(s32 a0, s64 a1, u32 a2);
-    s64 FreeMemory();
 };
 } }
 SIZE_ASSERT(hh::needle::RsdxDevice11CoreCommonUtil, 88);

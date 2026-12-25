@@ -4,17 +4,22 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-/// Size 0x8.
+/// Size 0x10.
 class DeviceObject
 {
 public:
+    u32 m_State; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+
     virtual s64 CallWithRefHeld();
     virtual s64 DevReturnZero4();
     virtual ~DeviceObject();
     DeviceObject();
 };
 } }
-SIZE_ASSERT(hh::needle::DeviceObject, 8);
+SIZE_ASSERT(hh::needle::DeviceObject, 16);
+OFFSET_ASSERT(hh::needle::DeviceObject, m_State, 8);
+OFFSET_ASSERT(hh::needle::DeviceObject, unkc, 12);
 
 /// Size 0x8.
 typedef struct needleVtableHolder_tag

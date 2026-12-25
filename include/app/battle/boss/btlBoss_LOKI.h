@@ -9,7 +9,7 @@ namespace btl { namespace boss {
 class LOKI : public btl::Boss
 {
 public:
-    u8 m_unk28[16]; ///< 0x28
+    u8 pad_30[8]; ///< 0x30
     s64 m_spLink; ///< 0x38
     s64 m_pSmartNode; ///< 0x40
     btlBossCameraTrackNode *m_pTrackNode; ///< 0x48
@@ -67,7 +67,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::LOKI, 304);
-OFFSET_ASSERT(btl::boss::LOKI, m_unk28, 40);
 OFFSET_ASSERT(btl::boss::LOKI, m_spLink, 56);
 OFFSET_ASSERT(btl::boss::LOKI, m_pSmartNode, 64);
 OFFSET_ASSERT(btl::boss::LOKI, m_pTrackNode, 72);

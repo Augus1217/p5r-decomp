@@ -6342,11 +6342,25 @@ OFFSET_ASSERT(gfw::SmartPointer_btl::event::CutsceneCmd_BCDPlay_, m_p, 24);
 
 #ifdef __cplusplus
 namespace btl { 
-/// Size 0x28.
+/// Size 0x20.
+struct Boss_fields
+{
+    gfw::SmartPointer<btl::event::Cutscene> m_spSequenceAnimation; ///< 0x0
+};
+}
+SIZE_ASSERT(btl::Boss_fields, 32);
+OFFSET_ASSERT(btl::Boss_fields, m_spSequenceAnimation, 0);
+#endif
+
+#ifdef __cplusplus
+namespace btl { 
+/// Size 0x30.
 class Boss : public gfw::MemObject
 {
 public:
-    gfw::SmartPointer<btl::event::Cutscene> m_spSequenceAnimation; ///< 0x8
+    btl::Boss_fields fields; ///< 0x8
+    s32 m_CommandPanelLayer; ///< 0x28
+    s32 m_StartRound; ///< 0x2C
 
     virtual ~Boss();
     virtual void vf2();
@@ -6357,7 +6371,7 @@ public:
     virtual void StartCharacterOrder(btl::Package *pkg, gfw::SmartPointer<btl::Action> spAction);
     virtual btl::CameraController *ResetCamera(btl::Package *a0);
     virtual void CreateFormationFilename(btl::Package *pkg);
-    virtual s64 vf10();
+    virtual void OnReset();
     virtual void PhaseEnding(btl::Package *a0);
     virtual void PhaseUpdate(btl::Package *a0);
     virtual bool IsInitialized();
@@ -6369,7 +6383,7 @@ public:
     virtual void Update(btl::Package *a0, f32 a1);
     virtual s64 OnDamageCalc(btlBossSaeDamageArg *a0, btlBossSaeDamageArg2 *a1, btl::action::Participate *a2);
     virtual s64 vf21();
-    virtual void OnReset();
+    virtual s64 WaitOrderFinish();
     virtual void vf23(btl::Action *a0);
     virtual void TryActionEndTurn(btl::Package *pkg, btl::Action *pAction);
     virtual s64 vf25();
@@ -6452,7 +6466,7 @@ public:
     virtual void EmptyStrInitE();
     virtual void EmptyStrInitF();
     virtual s64 IsCutsceneEnabled();
-    virtual void CreateEventCutscene(btlBossCutsceneParam *pParam);
+    virtual void CreateCutscene(btlBossCutsceneArg *pArg);
     virtual void HoldUpResult(btl::Package *a0, u32 a1);
     virtual void Crossfade(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
@@ -6472,7 +6486,7 @@ public:
     virtual s64 IsEnd();
     virtual s64 Arg0SetValue(s32 a0);
     virtual s64 Arg0GetValue();
-    virtual s64 StubFalseB();
+    virtual s64 IsPlayable();
     virtual s64 StubFalseC();
     virtual s64 StubVoidA();
     virtual s64 StubFalseD();
@@ -6482,8 +6496,10 @@ public:
     virtual s32 Summon(btl::Package *pPackage, btl::AI *pAI);
 };
 }
-SIZE_ASSERT(btl::Boss, 40);
-OFFSET_ASSERT(btl::Boss, m_spSequenceAnimation, 8);
+SIZE_ASSERT(btl::Boss, 48);
+OFFSET_ASSERT(btl::Boss, fields, 8);
+OFFSET_ASSERT(btl::Boss, m_CommandPanelLayer, 40);
+OFFSET_ASSERT(btl::Boss, m_StartRound, 44);
 #endif
 
 #ifdef __cplusplus
@@ -6683,8 +6699,7 @@ namespace btl { namespace boss {
 class BANK : public btl::Boss
 {
 public:
-    s32 m_CommandPanelLayer; ///< 0x28
-    u8 unk2c[12]; ///< 0x2C
+    u8 unk30[8]; ///< 0x30
     gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     s32 m_PanelLayer; ///< 0x58
     s32 m_LastAction; ///< 0x5C
@@ -6766,8 +6781,7 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::BANK, 168);
-OFFSET_ASSERT(btl::boss::BANK, m_CommandPanelLayer, 40);
-OFFSET_ASSERT(btl::boss::BANK, unk2c, 44);
+OFFSET_ASSERT(btl::boss::BANK, unk30, 48);
 OFFSET_ASSERT(btl::boss::BANK, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::BANK, m_PanelLayer, 88);
 OFFSET_ASSERT(btl::boss::BANK, m_LastAction, 92);
@@ -8312,8 +8326,6 @@ namespace btl { namespace boss {
 class PYRAMID : public btl::Boss
 {
 public:
-    s32 m_CommandPanelLayer; ///< 0x28
-    s32 m_StartRound; ///< 0x2C
     u8 unk30[8]; ///< 0x30
     gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     btl::boss::PYRAMID_58_u m_Packed; ///< 0x58
@@ -8377,8 +8389,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::PYRAMID, 176);
-OFFSET_ASSERT(btl::boss::PYRAMID, m_CommandPanelLayer, 40);
-OFFSET_ASSERT(btl::boss::PYRAMID, m_StartRound, 44);
 OFFSET_ASSERT(btl::boss::PYRAMID, unk30, 48);
 OFFSET_ASSERT(btl::boss::PYRAMID, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::PYRAMID, m_Packed, 88);
@@ -8911,7 +8921,7 @@ namespace btl { namespace boss {
 class TEACHER : public btl::Boss
 {
 public:
-    u8 m_unk28[16]; ///< 0x28
+    u8 unk30[8]; ///< 0x30
     gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     s32 unk58; ///< 0x58
     s16 m_Count; ///< 0x5C
@@ -8974,7 +8984,7 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::TEACHER, 120);
-OFFSET_ASSERT(btl::boss::TEACHER, m_unk28, 40);
+OFFSET_ASSERT(btl::boss::TEACHER, unk30, 48);
 OFFSET_ASSERT(btl::boss::TEACHER, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::TEACHER, unk58, 88);
 OFFSET_ASSERT(btl::boss::TEACHER, m_Count, 92);

@@ -8,7 +8,7 @@
 class btlBossBattle : public btl::Boss
 {
 public:
-    u8 m_unk28[12]; ///< 0x28
+    u8 unk30[4]; ///< 0x30
     bool m_bInitialized; ///< 0x34
     u8 m_unk35[3]; ///< 0x35
     s32 m_State; ///< 0x38
@@ -17,7 +17,6 @@ public:
     virtual ~btlBossBattle();
     virtual void Initialize(btl::Package *pkg);
     virtual bool IsInitialized();
-    virtual void OnReset();
     void SetupBattle(btl::Package *a0);
     s64 SortOrder(btl::Package *a0, btlBossUnitList *a1);
     void OnUpdate();
@@ -26,6 +25,7 @@ public:
     bool IsTargetValid();
     void ClearTargets();
     f64 GetTargetRate();
+    virtual void OnReset();
     s64 AddTargetFlags(s64 a0, btlBossFlagQueryArg *a1, u32 a2);
     s64 GetTargetCount();
     s64 GetTargetLimit();
@@ -38,7 +38,7 @@ public:
     s64 GetTargetResult();
 };
 SIZE_ASSERT(btlBossBattle, 64);
-OFFSET_ASSERT(btlBossBattle, m_unk28, 40);
+OFFSET_ASSERT(btlBossBattle, unk30, 48);
 OFFSET_ASSERT(btlBossBattle, m_bInitialized, 52);
 OFFSET_ASSERT(btlBossBattle, m_unk35, 53);
 OFFSET_ASSERT(btlBossBattle, m_State, 56);

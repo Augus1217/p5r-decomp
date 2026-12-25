@@ -101,10 +101,12 @@ SIZE_ASSERT(btlBossSetupUnitsEntry, 40);
 OFFSET_ASSERT(btlBossSetupUnitsEntry, link, 0);
 OFFSET_ASSERT(btlBossSetupUnitsEntry, pRefHead, 32);
 
-/// Size 0x28.
+/// Size 0x38.
 class btlBossUnitFlag : public btl::Boss
 {
 public:
+    u8 unk30[8]; ///< 0x30
+
     virtual ~btlBossUnitFlag();
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
@@ -115,4 +117,5 @@ public:
     s64 SortOrder();
     s64 IsNormalBattle();
 };
-SIZE_ASSERT(btlBossUnitFlag, 40);
+SIZE_ASSERT(btlBossUnitFlag, 56);
+OFFSET_ASSERT(btlBossUnitFlag, unk30, 48);

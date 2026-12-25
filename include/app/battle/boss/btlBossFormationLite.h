@@ -24,15 +24,17 @@ SIZE_ASSERT(btlBossEndOwnerLite, 632);
 OFFSET_ASSERT(btlBossEndOwnerLite, unk0, 0);
 OFFSET_ASSERT(btlBossEndOwnerLite, flags, 628);
 
-/// Size 0x28.
+/// Size 0x38.
 class btlBossFormationLite : public btl::Boss
 {
 public:
+    u8 unk30[8]; ///< 0x30
+
     virtual ~btlBossFormationLite();
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
-    s64 GetType();
     virtual void OnReset();
+    s64 GetType();
     void StartScript();
     s64 EndScript(btlBossEndOwnerLite *a0, btlBossActionData *a1);
     void ApplyCommand(btlBossCommandOwnerLite *a0, s64 a1, btlBossActionContext *a2);
@@ -41,7 +43,8 @@ public:
     s64 GetFlag();
     s64 GetCount();
 };
-SIZE_ASSERT(btlBossFormationLite, 40);
+SIZE_ASSERT(btlBossFormationLite, 56);
+OFFSET_ASSERT(btlBossFormationLite, unk30, 48);
 
 /// Size 0x28.
 typedef struct btlBossSyncDataLite_tag

@@ -17607,7 +17607,9 @@ namespace hh { namespace needle { class ImplDX11SwapChain; } }
 namespace hh { namespace needle { struct MatchElem; } }
 namespace hh { namespace needle { struct MatchText; } }
 namespace hh { namespace needle { class NamedParam; } }
-namespace hh { namespace needle { struct NeedleRefcountResource; } }
+namespace hh { namespace needle { class NeedleRefcountObject; } }
+namespace hh { namespace needle { class NeedleRefcountResource; } }
+namespace hh { namespace needle { struct NeedleSStr; } }
 namespace hh { namespace needle { class NodeFreeListPool; } }
 namespace hh { namespace needle { class NodePool; } }
 namespace hh { namespace needle { class NodeSub; } }

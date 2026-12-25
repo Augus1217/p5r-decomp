@@ -8,7 +8,7 @@
 class btlBossFormationController : public btl::Boss
 {
 public:
-    u8 m_unk28[16]; ///< 0x28
+    u8 unk30[8]; ///< 0x30
 
     virtual ~btlBossFormationController();
     virtual void Initialize(btl::Package *pkg);
@@ -18,7 +18,7 @@ public:
     virtual s64 IsActive();
 };
 SIZE_ASSERT(btlBossFormationController, 56);
-OFFSET_ASSERT(btlBossFormationController, m_unk28, 40);
+OFFSET_ASSERT(btlBossFormationController, unk30, 48);
 
 /// Size 0x18.
 class btlPhaseBase

@@ -8,7 +8,7 @@
 class btlBossNormal : public btl::Boss
 {
 public:
-    u8 m_unk28[12]; ///< 0x28
+    u8 unk30[4]; ///< 0x30
     u8 m_bChecked; ///< 0x34
     u8 m_unk35[3]; ///< 0x35
 
@@ -27,7 +27,7 @@ public:
     virtual s64 IsActive();
 };
 SIZE_ASSERT(btlBossNormal, 56);
-OFFSET_ASSERT(btlBossNormal, m_unk28, 40);
+OFFSET_ASSERT(btlBossNormal, unk30, 48);
 OFFSET_ASSERT(btlBossNormal, m_bChecked, 52);
 OFFSET_ASSERT(btlBossNormal, m_unk35, 53);
 

@@ -9,7 +9,6 @@ namespace btl { namespace boss {
 class EVENT_359 : public btl::Boss
 {
 public:
-    u8 m_unk28[8]; ///< 0x28
     s32 m_unk30; ///< 0x30
     u8 m_unk34[4]; ///< 0x34
     gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
@@ -73,7 +72,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::EVENT_359, 272);
-OFFSET_ASSERT(btl::boss::EVENT_359, m_unk28, 40);
 OFFSET_ASSERT(btl::boss::EVENT_359, m_unk30, 48);
 OFFSET_ASSERT(btl::boss::EVENT_359, m_unk34, 52);
 OFFSET_ASSERT(btl::boss::EVENT_359, m_spCameraAnim, 56);

@@ -2,22 +2,26 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/RsdxObject.h"
+#include "lib/nn/gfx/detail/Nvn.h"
 
 namespace hh { namespace needle { 
 /// Size 0x150.
-class Rsdx11BlendState
+class Rsdx11BlendState : public RsdxObject
 {
 public:
-    u8 m_unk8[328]; ///< 0x8
+    void *m_pStateMemory; ///< 0x10
+    nn::gfx::detail::BlendStateImpl m_State; ///< 0x18
+    u8 unk40[272]; ///< 0x40
 
-    virtual void DeviceEnd();
-    virtual s64 DeviceIsEnabled();
     virtual ~Rsdx11BlendState();
     virtual void DeviceBegin();
 };
 } }
 SIZE_ASSERT(hh::needle::Rsdx11BlendState, 336);
-OFFSET_ASSERT(hh::needle::Rsdx11BlendState, m_unk8, 8);
+OFFSET_ASSERT(hh::needle::Rsdx11BlendState, m_pStateMemory, 16);
+OFFSET_ASSERT(hh::needle::Rsdx11BlendState, m_State, 24);
+OFFSET_ASSERT(hh::needle::Rsdx11BlendState, unk40, 64);
 
 /// Size 0x40.
 typedef struct nxBlendStateObject_tag
