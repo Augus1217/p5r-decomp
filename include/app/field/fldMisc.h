@@ -177,9 +177,16 @@ OFFSET_ASSERT(fldMiscNode, pCollisList, 272);
 /// Size 0xC.
 typedef struct fldMiscPointResult_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+            f32 z; ///< 0x8
+        };
+        f32 v[3];
+    };
 } fldMiscPointResult;
 SIZE_ASSERT(fldMiscPointResult, 12);
 OFFSET_ASSERT(fldMiscPointResult, x, 0);
@@ -289,9 +296,16 @@ OFFSET_ASSERT(fldMisc_AEC500_ret_t, handle, 184);
 /// Size 0xC.
 typedef struct fldPoint3_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+            f32 z; ///< 0x8
+        };
+        f32 v[3];
+    };
 } fldPoint3;
 SIZE_ASSERT(fldPoint3, 12);
 OFFSET_ASSERT(fldPoint3, x, 0);
@@ -409,8 +423,15 @@ OFFSET_ASSERT(fldSquadQuat, qZ, 12);
 /// Size 0x8.
 typedef struct fldVec2Out_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
 } fldVec2Out;
 SIZE_ASSERT(fldVec2Out, 8);
 OFFSET_ASSERT(fldVec2Out, x, 0);
@@ -419,8 +440,15 @@ OFFSET_ASSERT(fldVec2Out, y, 4);
 /// Size 0x8.
 typedef struct fldVec2_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
 } fldVec2;
 SIZE_ASSERT(fldVec2, 8);
 OFFSET_ASSERT(fldVec2, x, 0);

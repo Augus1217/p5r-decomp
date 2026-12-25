@@ -3032,9 +3032,16 @@ OFFSET_ASSERT(btlGuiAuthenticCommandVecPair, unk2c, 44);
 /// Size 0xC.
 typedef struct btlGuiAuthenticCommandVector_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+            f32 z; ///< 0x8
+        };
+        f32 v[3];
+    };
 } btlGuiAuthenticCommandVector;
 SIZE_ASSERT(btlGuiAuthenticCommandVector, 12);
 OFFSET_ASSERT(btlGuiAuthenticCommandVector, x, 0);

@@ -38,17 +38,11 @@ s32 utlColorLerp(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8,
 INCLUDE_ASM(utlColorLerp);
 #endif
 
-#ifdef NON_MATCHING
-// 7/7 words differ
 void utlVec2Lerp(btlPointF *a0, btlPointF *a1, btlPointF *a2, f32 a3)
 {
     a0->x = a1->x + a3 * (a2->x - a1->x);
     a0->y = a1->y + a3 * (a2->y - a1->y);
 }
-
-#else
-INCLUDE_ASM(utlVec2Lerp);
-#endif
 
 void awardDrawDummy(void)
 {

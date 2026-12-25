@@ -2887,9 +2887,16 @@ OFFSET_ASSERT(appResrcUnit, prev, 720);
 /// Size 0xC.
 typedef struct appResrcVec32_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+            f32 z; ///< 0x8
+        };
+        f32 v[3];
+    };
 } appResrcVec32;
 SIZE_ASSERT(appResrcVec32, 12);
 OFFSET_ASSERT(appResrcVec32, x, 0);

@@ -30,8 +30,15 @@ OFFSET_ASSERT(gfdCurveTarget, r, 0);
 /// Size 0x8.
 typedef struct gfdCurvePoint_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
 } gfdCurvePoint;
 SIZE_ASSERT(gfdCurvePoint, 8);
 OFFSET_ASSERT(gfdCurvePoint, x, 0);

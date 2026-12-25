@@ -327,9 +327,16 @@ OFFSET_ASSERT(resrcCamInfoMatrix2, m33, 60);
 /// Size 0xC.
 typedef struct resrcCamInfoVec3_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+            f32 z; ///< 0x8
+        };
+        f32 v[3];
+    };
 } resrcCamInfoVec3;
 SIZE_ASSERT(resrcCamInfoVec3, 12);
 OFFSET_ASSERT(resrcCamInfoVec3, x, 0);

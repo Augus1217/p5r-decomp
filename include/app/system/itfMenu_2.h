@@ -5394,8 +5394,15 @@ OFFSET_ASSERT(itfSpriteListWork, pSprite, 416);
 /// Size 0x8.
 typedef struct itfSpritePivot_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
 } itfSpritePivot;
 SIZE_ASSERT(itfSpritePivot, 8);
 OFFSET_ASSERT(itfSpritePivot, x, 0);

@@ -774,9 +774,16 @@ OFFSET_ASSERT(sprMainSprite, unk24, 36);
 /// Size 0xC.
 typedef struct sprMainVector3_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+            f32 z; ///< 0x8
+        };
+        f32 v[3];
+    };
 } sprMainVector3;
 SIZE_ASSERT(sprMainVector3, 12);
 OFFSET_ASSERT(sprMainVector3, x, 0);

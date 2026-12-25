@@ -26,8 +26,15 @@ OFFSET_ASSERT(appBlobValue, value, 4);
 /// Size 0x8.
 typedef struct appEdge_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
 } appEdge;
 SIZE_ASSERT(appEdge, 8);
 OFFSET_ASSERT(appEdge, x, 0);
@@ -72,8 +79,15 @@ OFFSET_ASSERT(appVec2Offset, offsetY, 4);
 /// Size 0x8.
 typedef struct appVec2_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
 } appVec2;
 SIZE_ASSERT(appVec2, 8);
 OFFSET_ASSERT(appVec2, x, 0);

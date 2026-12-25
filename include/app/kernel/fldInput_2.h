@@ -166,8 +166,15 @@ OFFSET_ASSERT(appSwitchPoints, pointNum, 8);
 /// Size 0x8.
 typedef struct appUiPoint_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
 } appUiPoint;
 SIZE_ASSERT(appUiPoint, 8);
 OFFSET_ASSERT(appUiPoint, x, 0);
@@ -1197,8 +1204,15 @@ OFFSET_ASSERT(gameOwnerBase, m_Index, 20);
 /// Size 0x8.
 typedef struct gamePoint_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
 } gamePoint;
 SIZE_ASSERT(gamePoint, 8);
 OFFSET_ASSERT(gamePoint, x, 0);

@@ -16722,9 +16722,16 @@ OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unkd1, 209);
 /// Size 0xC.
 typedef struct btlCutsceneVec3_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+            f32 z; ///< 0x8
+        };
+        f32 v[3];
+    };
 } btlCutsceneVec3;
 SIZE_ASSERT(btlCutsceneVec3, 12);
 OFFSET_ASSERT(btlCutsceneVec3, x, 0);
@@ -21656,8 +21663,15 @@ OFFSET_ASSERT(fldCollisOutPos, tolerance, 36);
 /// Size 0x8.
 typedef struct fldCollisPoint_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
 } fldCollisPoint;
 SIZE_ASSERT(fldCollisPoint, 8);
 OFFSET_ASSERT(fldCollisPoint, x, 0);
@@ -21704,9 +21718,16 @@ OFFSET_ASSERT(fldCollisResult, dist, 16);
 /// Size 0xC.
 typedef struct fldCollisSrc_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+            f32 z; ///< 0x8
+        };
+        f32 v[3];
+    };
 } fldCollisSrc;
 SIZE_ASSERT(fldCollisSrc, 12);
 OFFSET_ASSERT(fldCollisSrc, x, 0);
@@ -21882,8 +21903,15 @@ OFFSET_ASSERT(gfdBoundingBox, min, 12);
 /// Size 0x8.
 typedef struct gfdCommonVec2_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
 } gfdCommonVec2;
 SIZE_ASSERT(gfdCommonVec2, 8);
 OFFSET_ASSERT(gfdCommonVec2, x, 0);

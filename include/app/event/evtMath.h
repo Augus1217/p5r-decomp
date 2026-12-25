@@ -33,9 +33,16 @@ OFFSET_ASSERT(evtMathRelayPath, posZ, 12);
 /// Size 0xC.
 typedef struct evtMathVec3_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+            f32 z; ///< 0x8
+        };
+        f32 v[3];
+    };
 } evtMathVec3;
 SIZE_ASSERT(evtMathVec3, 12);
 OFFSET_ASSERT(evtMathVec3, x, 0);
@@ -75,9 +82,16 @@ OFFSET_ASSERT(evtMathYawPitchSource, unk2c, 44);
 /// Size 0xC.
 typedef struct gfdCommonVec3_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+            f32 z; ///< 0x8
+        };
+        f32 v[3];
+    };
 } gfdCommonVec3;
 SIZE_ASSERT(gfdCommonVec3, 12);
 OFFSET_ASSERT(gfdCommonVec3, x, 0);

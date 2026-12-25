@@ -164,9 +164,16 @@ OFFSET_ASSERT(soundAppBgmTable, tableData, 12);
 /// Size 0xC.
 typedef struct soundAppConeDir_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+            f32 z; ///< 0x8
+        };
+        f32 v[3];
+    };
 } soundAppConeDir;
 SIZE_ASSERT(soundAppConeDir, 12);
 OFFSET_ASSERT(soundAppConeDir, x, 0);

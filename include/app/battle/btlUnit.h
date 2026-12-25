@@ -830,9 +830,16 @@ OFFSET_ASSERT(datEncountTable, extraData2b, 43);
 /// Size 0xC.
 typedef struct gfdVec3_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+            f32 z; ///< 0x8
+        };
+        f32 v[3];
+    };
 } gfdVec3;
 SIZE_ASSERT(gfdVec3, 12);
 OFFSET_ASSERT(gfdVec3, x, 0);

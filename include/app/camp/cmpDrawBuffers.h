@@ -285,8 +285,15 @@ OFFSET_ASSERT(wpeSplineData, unk24, 36);
 /// Size 0x8.
 typedef struct wpeSplinePoint_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
 } wpeSplinePoint;
 SIZE_ASSERT(wpeSplinePoint, 8);
 OFFSET_ASSERT(wpeSplinePoint, x, 0);

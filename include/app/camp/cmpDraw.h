@@ -111,8 +111,15 @@ OFFSET_ASSERT(cmpDrawGouraudQuad, ptDY, 28);
 /// Size 0x8.
 typedef struct cmpDrawPoint2D_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
 } cmpDrawPoint2D;
 SIZE_ASSERT(cmpDrawPoint2D, 8);
 OFFSET_ASSERT(cmpDrawPoint2D, x, 0);

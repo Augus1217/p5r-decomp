@@ -520,8 +520,15 @@ OFFSET_ASSERT(fclCmbRootModelWork, pMaterialList, 64);
 /// Size 0x8.
 typedef struct fclCmbRootPoint_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+        };
+        f32 v[2];
+    };
 } fclCmbRootPoint;
 SIZE_ASSERT(fclCmbRootPoint, 8);
 OFFSET_ASSERT(fclCmbRootPoint, x, 0);
@@ -730,9 +737,16 @@ OFFSET_ASSERT(fclCmbScreenPos, w, 12);
 /// Size 0xC.
 typedef struct fclCmbVec3_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    union
+    {
+        struct
+        {
+            f32 x; ///< 0x0
+            f32 y; ///< 0x4
+            f32 z; ///< 0x8
+        };
+        f32 v[3];
+    };
 } fclCmbVec3;
 SIZE_ASSERT(fclCmbVec3, 12);
 OFFSET_ASSERT(fclCmbVec3, x, 0);
