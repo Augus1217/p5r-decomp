@@ -1,7 +1,12 @@
 #include "include_asm.h"
 #include "lib/bullet/BulletCollision/BroadphaseCollision/btCollisionAlgorithm.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btActivatingCollisionAlgorithm.h"
 
-INCLUDE_ASM(_ZN20btCollisionAlgorithmC2ERK36btCollisionAlgorithmConstructionInfo);
+btCollisionAlgorithm::btCollisionAlgorithm(btCollisionAlgorithmConstructionInfo const&a0)
+{
+    m_dispatcher = a0.pDispatcher;
+}
+
 btBoxBoxDetector::~btBoxBoxDetector()
 {
 }

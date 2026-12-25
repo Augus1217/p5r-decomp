@@ -5,4 +5,7 @@ INCLUDE_ASM(_ZN15appStampPadData9SetBufferEPvm);
 INCLUDE_ASM(_ZN15appStampPadData7GetSizeEv);
 INCLUDE_ASM(_ZN15appStampPadData4LoadEv);
 INCLUDE_ASM(_ZN15appStampPadData5StoreEv);
-INCLUDE_ASM(_ZN15appStampPadData7PrepareEv);
+bool appStampPadData::Prepare()
+{
+    return m_pBuffer != 0;
+}

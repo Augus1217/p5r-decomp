@@ -13,7 +13,11 @@ INCLUDE_ASM(_ZN23appDeviceSlotWideAppAlt8HasEntryEv);
 INCLUDE_ASM(_ZN23appDeviceSlotWideAppAlt14HasSecondEntryEv);
 INCLUDE_ASM(_ZN23appDeviceSlotWideAppAlt10SwapEndianEv);
 INCLUDE_ASM(_ZN26appSaveBlockTableExtraItem9SetBufferEPvm);
-INCLUDE_ASM(_ZN26appSaveBlockTableExtraItem7GetSizeEv);
+u64 appSaveBlockTableExtraItem::GetSize()
+{
+    return 672;
+}
+
 INCLUDE_ASM(_ZN26appSaveBlockTableExtraItem5StoreEv);
 INCLUDE_ASM(_ZN26appSaveBlockTableExtraItem4LoadEv);
 INCLUDE_ASM(_ZN26appSaveBlockTableExtraItem13SwapByteOrderEv);

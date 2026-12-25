@@ -4,6 +4,7 @@
 #include "app/system/font/itfChat.h"
 #include "app/system/font/itfMsgProcWindow.h"
 #include "app/script/scrTraceCode.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(itfMesManagerTaskUpdate);
 INCLUDE_ASM(itfBacklogDrawDateIcon);
@@ -16,7 +17,18 @@ INCLUDE_ASM(itfChatDrawWindow);
 INCLUDE_ASM(itfMesManagerGetOffsetPtr);
 INCLUDE_ASM(itfMesManagerCreateWindowInput);
 INCLUDE_ASM(itfMesManagerSetRef);
-INCLUDE_ASM(itfMesManagerReleaseRef);
+u32 *itfMesManagerReleaseRef(itfMesManagerWork *a0)
+{
+    utlRefCounted2 *pRef;
+
+    pRef = (utlRefCounted2 *)a0->pRef;
+    a0->pRef = 0;
+    if (pRef) {
+        return utlRefCountedRelease(pRef);
+    }
+    return NULL;
+}
+
 s64 itfMesManagerGetListPtr(s64 a1)
 {
     return a1 + 56;
@@ -86,10 +98,18 @@ void itfMesMngPadModeOn(u32 padMode)
     g_padmode |= padMode;
 }
 
-INCLUDE_ASM(itfMesMngPadModeOff);
+void itfMesMngPadModeOff(u32 Mode)
+{
+    g_padmode &= ~Mode;
+}
+
 INCLUDE_ASM(itfMesMngInitialize);
 INCLUDE_ASM(itfMesMngCreateHandle);
-INCLUDE_ASM(itfMesMngExistID);
+char itfMesMngExistID(s32 id)
+{
+    return itfMesManagerSlots[8 * id + 9] != 0;
+}
+
 INCLUDE_ASM(itfMesMngResourceGetSize);
 INCLUDE_ASM(itfMesMngResourceGetData);
 INCLUDE_ASM(itfMesManagerGetMessageCount);
@@ -262,7 +282,13 @@ INCLUDE_ASM(itfMsgSetTimeLimit);
 INCLUDE_ASM(itfMsgClearTimeLimit);
 INCLUDE_ASM(frFontSearchTag);
 INCLUDE_ASM(itfMesManagerDrawBacklogEntry);
-INCLUDE_ASM(itfMesManagerEnableBacklogDraw);
+void itfMesManagerEnableBacklogDraw(void)
+{
+    if (itfGameData) {
+        itfBacklogSetDrawFlag(1);
+    }
+}
+
 INCLUDE_ASM(itfMsgSetNetWaitAnim);
 void itfMsgHideNetWaitAnim(void)
 {

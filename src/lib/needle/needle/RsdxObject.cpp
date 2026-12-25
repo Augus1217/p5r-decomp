@@ -6,6 +6,7 @@
 #include "lib/needle/needle/Rsdx11CoreCommon.h"
 #include "lib/needle/needle/RsdxMemoryBlock.h"
 #include "target/core/src/kernel/gfdMem_3.h"
+#include "lib/needle/needle/ResourceFile.h"
 
 #ifdef NON_MATCHING
 // 8/9 words differ
@@ -73,8 +74,21 @@ u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
     __builtin_arm_dmb(11);
     return old;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/8 words differ
+u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
+{
+    __atomic_thread_fence(__ATOMIC_SEQ_CST);
+    u64 old = __atomic_exchange_n(target, value, __ATOMIC_RELAXED);
+    __atomic_thread_fence(__ATOMIC_SEQ_CST);
+    return old;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle16AtomicExchange64EPmm);
+#endif
+
 #endif
 
 #endif
@@ -101,8 +115,22 @@ s32 hh::needle::AtomicExchange(u32 *pValue, s32 a1)
     } while (__builtin_arm_strex(static_cast<u32>(a1), pValue));
     return old;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/8 words differ
+s32 hh::needle::AtomicExchange(u32 *pValue, s32 a1)
+{
+    s32 old;
+    do {
+        old = __builtin_arm_ldrex(pValue);
+    } while (__builtin_arm_strex(static_cast<u32>(a1), pValue) != 0);
+    return old;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle14AtomicExchangeEPji);
+#endif
+
 #endif
 
 s32 hh::needle::AtomicCompareExchange(u32 *pValue, s32 a1, s32 a2)
@@ -135,7 +163,11 @@ s64 hh::needle::InitializeMutex(nn::os::MutexType *pMutex, char recursive)
 }
 
 INCLUDE_ASM(j__ZN2nn2os5MutexD2Ev_0_3);
-INCLUDE_ASM(_ZN2hh6needle9LockMutexEPN2nn2os9MutexTypeE);
+s64 hh::needle::LockMutex(nn::os::MutexType *pMutex)
+{
+    return j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got(pMutex);
+}
+
 s64 hh::needle::UnlockMutex(nn::os::MutexType *pMutex)
 {
     return j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(pMutex);
@@ -237,7 +269,10 @@ s64 hh::needle::ResourceAddRef(needleResource *resource)
 }
 
 INCLUDE_ASM(_ZN2hh6needle15ResourceReleaseEPNS0_8ResourceE);
-INCLUDE_ASM(_ZN2hh6needle12ResourceFile5ClearEv);
+void hh::needle::ResourceFile::Clear()
+{
+}
+
 s64 hh::needle::CallVirtualThenDestroy(needleVirtualInterface *a0)
 {
     void **vtbl = reinterpret_cast<void **>(a0->pVtbl);

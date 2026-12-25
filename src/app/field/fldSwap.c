@@ -521,8 +521,43 @@ fldEntryHeader *fldEntryHeaderEndianSwap(fldEntryHeader *a1)
     a1->duration = duration;
     return a1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 45/68 words differ
+fldEntryHeader *fldEntryHeaderEndianSwap(fldEntryHeader *a1)
+{
+    a1->dataOffset = __builtin_bswap32(a1->dataOffset);
+    a1->kind = __builtin_bswap16(a1->kind);
+    a1->flags = __builtin_bswap16(a1->flags);
+    a1->dataSize = __builtin_bswap32(a1->dataSize);
+    a1->count = __builtin_bswap16(a1->count);
+    a1->typeId = __builtin_bswap16(a1->typeId);
+    a1->subType = __builtin_bswap16(a1->subType);
+    a1->listNum = __builtin_bswap16(a1->listNum);
+    a1->listIndex = __builtin_bswap16(a1->listIndex);
+    a1->attrs = __builtin_bswap32(a1->attrs);
+    a1->timeStart = __builtin_bswap32(a1->timeStart);
+    a1->angle = __builtin_bswap32(a1->angle);
+    a1->colorR = __builtin_bswap32(a1->colorR);
+    a1->timeEnd = __builtin_bswap32(a1->timeEnd);
+    a1->scaleX = __builtin_bswap32(a1->scaleX);
+    a1->colorG = __builtin_bswap32(a1->colorG);
+    a1->colorB = __builtin_bswap32(a1->colorB);
+    a1->scaleY = __builtin_bswap32(a1->scaleY);
+    a1->posZ = __builtin_bswap32(a1->posZ);
+    a1->colorA = __builtin_bswap32(a1->colorA);
+    a1->xOffset = __builtin_bswap32(a1->xOffset);
+    a1->yOffset = __builtin_bswap32(a1->yOffset);
+    a1->zOffset = __builtin_bswap32(a1->zOffset);
+    a1->delay = __builtin_bswap32(a1->delay);
+    a1->duration = __builtin_bswap32(a1->duration);
+    return a1;
+}
 #else
 INCLUDE_ASM(fldEntryHeaderEndianSwap);
+#endif
+
 #endif
 
 u32 *fldWordEndianSwap_0(u32 * result)
@@ -581,8 +616,34 @@ u16 *fldMixedRecordEndianSwap(fldMixedRecord *a0)
     a0->tailValue = __builtin_bswap32(a0->tailValue);
     return (u16 *)&a0->count;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/44 words differ
+u16 *fldMixedRecordEndianSwap(fldMixedRecord *a0)
+{
+    a0->startTime = __builtin_bswap32(a0->startTime);
+    a0->startValue = __builtin_bswap32(a0->startValue);
+    a0->endTime = __builtin_bswap32(a0->endTime);
+    a0->count = __builtin_bswap16(a0->count);
+    a0->kind = __builtin_bswap16(a0->kind);
+    a0->flags = __builtin_bswap16(a0->flags);
+    a0->endValue = __builtin_bswap32(a0->endValue);
+    a0->midTime = __builtin_bswap32(a0->midTime);
+    a0->midValue = __builtin_bswap32(a0->midValue);
+    a0->stepTime = __builtin_bswap32(a0->stepTime);
+    a0->stepValue = __builtin_bswap32(a0->stepValue);
+    a0->holdTime = __builtin_bswap32(a0->holdTime);
+    a0->holdValue = __builtin_bswap32(a0->holdValue);
+    a0->tailFlags = __builtin_bswap16(a0->tailFlags);
+    a0->tailTime = __builtin_bswap32(a0->tailTime);
+    a0->tailValue = __builtin_bswap32(a0->tailValue);
+    return (u16 *)&a0->count;
+}
 #else
 INCLUDE_ASM(fldMixedRecordEndianSwap);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldMiniRecordEndianSwap);
@@ -617,6 +678,24 @@ void fldCrowdModelReadPauseCancel()
 {
 }
 
-INCLUDE_ASM(fldGayaEffectSet);
+void fldGayaEffectSet(s32 effect)
+{
+    switch (effect)
+    {
+    case 1:
+        fldGayaEffectId = 28;
+        break;
+    case 2:
+        fldGayaEffectId = 29;
+        break;
+    case 3:
+        fldGayaEffectId = 30;
+        break;
+    default:
+        fldGayaEffectId = 0;
+        break;
+    }
+}
+
 INCLUDE_ASM(fldIsEventDay);
 INCLUDE_ASM(fldLocalCheckCalendarEnable);

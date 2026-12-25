@@ -8,6 +8,7 @@
 #include "app/field/fldResId.h"
 #include "target/core/src/graphics/gfdMesh.h"
 #include "app/shared/shdPersona.h"
+#include "target/core/src/graphics/gfdEnvironment.h"
 
 INCLUDE_ASM(evtGetGlobalFlagIndex);
 INCLUDE_ASM(evtMiscGetEndianType);
@@ -39,8 +40,26 @@ s16 evtMiscGetInt16_(void *a_pBuffer, u32 *a_pIndex, u8 a_EndianType)
     *a_pIndex = index + 2;
     return dst;
 }
+
 #else
-INCLUDE_ASM(evtMiscGetInt16_);
+s16 evtMiscGetInt16_(void * a_pBuffer, u32 * a_pIndex, u8 a_EndianType)
+{
+    u32 index;
+    u16 raw;
+    u16 swapped;
+    s16 result;
+
+    index = *a_pIndex;
+    raw = *(u16 *)((u8 *)a_pBuffer + index);
+    swapped = __builtin_bswap16(raw);
+    if (a_EndianType) {
+        raw = swapped;
+    }
+    gfdDevMemCopy((s64)&result, (s64)&raw, 2);
+    *a_pIndex = index + 2;
+    return result;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -62,8 +81,26 @@ u16 evtMiscGetUInt16(void *a_pBuffer, u32 *a_pIndex, u8 a_EndianType)
     *a_pIndex = index + 2;
     return dst;
 }
+
 #else
-INCLUDE_ASM(evtMiscGetUInt16);
+u16 evtMiscGetUInt16(void * a_pBuffer, u32 * a_pIndex, u8 a_EndianType)
+{
+    u32 index;
+    u16 raw;
+    u16 swapped;
+    s16 result;
+
+    index = *a_pIndex;
+    raw = *(u16 *)((u8 *)a_pBuffer + index);
+    swapped = __builtin_bswap16(raw);
+    if (a_EndianType) {
+        raw = swapped;
+    }
+    gfdDevMemCopy((s64)&result, (s64)&raw, 2);
+    *a_pIndex = index + 2;
+    return result;
+}
+
 #endif
 
 s32 evtMiscGetInt32_(void *a_pBuffer, u32 *a_pIndex, u8 a_EndianType)
@@ -100,7 +137,24 @@ u32 evtMiscGetUInt32(void *a_pBuffer, u32 *a_pIndex, u8 a_EndianType)
     return dst;
 }
 
-INCLUDE_ASM(evtMiscGetFloat_);
+f32 evtMiscGetFloat_(void *a_pBuffer, u32 *a_pIndex, u8 a_EndianType)
+{
+    u32 index;
+    u32 raw;
+    f32 result;
+    u8 *src;
+
+    index = *a_pIndex;
+    src = (u8 *)a_pBuffer;
+    raw = *(u32 *)&src[index];
+    if (a_EndianType) {
+        raw = __builtin_bswap32(raw);
+    }
+    gfdDevMemCopy(&result, &raw, 4);
+    *a_pIndex = index + 4;
+    return result;
+}
+
 INCLUDE_ASM(evtMiscGetCharArray);
 void evtMiscSetInt8(void *a0, u32 *a1, char a2)
 {
@@ -215,7 +269,36 @@ void evtMiscSetUInt32(void *a_pBuffer, u32 *a_pIndex, u32 a_Value, u8 a_EndianTy
 INCLUDE_ASM(evtMiscSetUInt32);
 #endif
 
+#ifdef NON_MATCHING
+// 15/28 words differ
+void evtMiscSetFloat_(void *a_pBuffer, u32 *a_pIndex, f32 a_Value, u8 a_EndianType)
+{
+    u32 bits;
+    u8 last;
+    u32 index;
+    u8 *buf;
+
+    buf = (u8 *)a_pBuffer;
+    bits = *(u32 *)&a_Value;
+    last = bits;
+    index = *a_pIndex;
+    if (a_EndianType) {
+        buf[index] = bits >> 24;
+        buf[index + 1] = bits >> 16;
+        buf[index + 2] = bits >> 8;
+    } else {
+        buf[index] = bits;
+        buf[index + 1] = bits >> 8;
+        buf[index + 2] = bits >> 16;
+        last = bits >> 24;
+    }
+    buf[index + 3] = last;
+    *a_pIndex = index + 4;
+}
+#else
 INCLUDE_ASM(evtMiscSetFloat_);
+#endif
+
 void evtMiscMakeGfdRGBAFromColorRGBA(gfdRGBA *a_pGfdRGBA, u32 a_ColorRGBA)
 {
     a_pGfdRGBA->r = a_ColorRGBA >> 24;
@@ -238,6 +321,7 @@ void evtMiscDebugNop()
 void evtMiscEmpty(void)
 {
 }
+
 #else
 INCLUDE_ASM(evtMiscEmpty);
 #endif
@@ -284,7 +368,23 @@ void evtMiscDummy()
 {
 }
 
-INCLUDE_ASM(evtMiscEnvironmentApplySceneMinimum);
+void evtMiscEnvironmentApplySceneMinimum(void)
+{
+    gfdEnvironment env;
+
+    gfdEnvironmentAcquireScene(&env);
+    if (!env.fog.active) {
+        env.fog.active = 1;
+        env.fog.color.a = 0.0f;
+    }
+    if (!env.heightFog.active) {
+        env.heightFog.active = 1;
+        env.heightFog.color.a = 0.0f;
+    }
+    env.hdr.b[0] = 1;
+    gfdEnvironmentApplyScene(&env);
+}
+
 INCLUDE_ASM(evtMiscEnvironmentApplyScene);
 INCLUDE_ASM(evtMiscExtractRollAngle);
 INCLUDE_ASM(evtMiscInitCamera);
@@ -314,7 +414,30 @@ f32 evtMiscGetScreenDepth(f32 a_PosZ, f32 a_CameraNearClipPlane, f32 a_CameraFar
     return (termA - termB) * 0.5f + 0.5f;
 }
 
-INCLUDE_ASM(evtMiscGetCameraPlane);
+f32 evtMiscGetCameraPlane(f32 a_ScreenDepth, f32 a_CameraNearClipPlane, f32 a_CameraFarClipPlane)
+{
+    f32 nearPlane;
+    f32 farPlane;
+    f32 clamped;
+    f32 ndc;
+    f32 range;
+    f32 denom;
+
+    if (a_ScreenDepth < 0x1p-23f) {
+        return 0.0f;
+    }
+    nearPlane = fmaxf(a_CameraNearClipPlane, 1.0f);
+    farPlane = fmaxf(a_CameraFarClipPlane, 1.0f);
+    clamped = 1.0f < a_ScreenDepth ? 1.0f : a_ScreenDepth;
+    ndc = (clamped + -0.5f) + (clamped + -0.5f);
+    range = farPlane - nearPlane;
+    if (a_ScreenDepth < 0.0f) {
+        ndc = -1.0f;
+    }
+    denom = ndc - ((nearPlane + farPlane) / range);
+    return ((nearPlane * (farPlane * -2.0f)) / denom) / range;
+}
+
 INCLUDE_ASM(evtMiscGetStatCode);
 INCLUDE_ASM(evtMiscSearchCustomRes);
 INCLUDE_ASM(evtCmd_MODEL_ROTATE_UpdateAnimDataTemplate);
@@ -333,8 +456,21 @@ void evtMsgRootInitialize(u32 *a_pPosType, char *a_pbValidDirectPos, f32 *a_pDir
     *a_pDirectPosY = 565.0f;
     *a_pDirectPosX = 375.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+void evtMsgRootInitialize(u32 *a_pPosType, char *a_pbValidDirectPos, f32 *a_pDirectPosX, f32 *a_pDirectPosY)
+{
+    *a_pPosType = 4;
+    *a_pbValidDirectPos = 0;
+    *a_pDirectPosX = 375.0f;
+    *a_pDirectPosY = 565.0f;
+}
 #else
 INCLUDE_ASM(evtMsgRootInitialize);
+#endif
+
 #endif
 
 INCLUDE_ASM(evtMsgRootSet);
@@ -356,7 +492,29 @@ INCLUDE_ASM(evtFileLeadingAddPair);
 INCLUDE_ASM(evtMiscStartLeadingMainTask);
 INCLUDE_ASM(evtTaskLeadingUpdate);
 INCLUDE_ASM(evtMiscLeadingMainTaskEnd);
+#ifdef NON_MATCHING
+// 2/28 words differ
+s32 evtMiscLeadingMainIsEmpty(void)
+{
+    gfdTask *pTask;
+    iitem_s *pItem;
+
+    pTask = gfdTaskFindByName("evt leading main");
+    if (pTask && pTask->workData) {
+        pItem = list_getHead((ilist_s *)pTask->workData->pWorkPart->pList);
+        while (pItem) {
+            if (list_getParentList(pItem)) {
+                return 0;
+            }
+            pItem = pItem->pNext;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(evtMiscLeadingMainIsEmpty);
+#endif
+
 INCLUDE_ASM(evtMiscLeadingMainFlagSetByKey);
 INCLUDE_ASM(evtMiscDataReset);
 INCLUDE_ASM(evtMiscLeadingMainFlagSetExcept);
@@ -365,7 +523,27 @@ INCLUDE_ASM(evtTaskLeadingMainUpdate);
 INCLUDE_ASM(evtMiscMypalaceTaskEnd);
 INCLUDE_ASM(evtMiscMypalaceEntryAdd);
 INCLUDE_ASM(evtMiscMypalaceTaskGet);
-INCLUDE_ASM(evtMiscMypalaceFlagIsSet);
+s32 evtMiscMypalaceFlagIsSet(gfdTask *a1)
+{
+    iitem_s *pItem;
+    list_getParentList_ret_t *pParent;
+
+    if (gfdTaskExist(a1) && a1->workData) {
+        pItem = list_getHead((ilist_s *)a1->workData->pRes->pList);
+        while (pItem) {
+            pParent = list_getParentList(pItem);
+            if (!pParent) {
+                return 0;
+            }
+            if (pParent->msgState.gMsgID & 0x20) {
+                return 1;
+            }
+            pItem = pItem->pNext;
+        }
+    }
+    return 0;
+}
+
 INCLUDE_ASM(evtMiscMypalaceSetFlag);
 bool evtMiscMypalaceIsEmpty(gfdTask *a1)
 {

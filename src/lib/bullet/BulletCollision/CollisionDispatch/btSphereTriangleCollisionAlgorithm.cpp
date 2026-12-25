@@ -3,6 +3,7 @@
 #include "lib/bullet/BulletCollision/CollisionDispatch/btCollisionDispatcher.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm.h"
 #include "lib/bullet/BulletDynamics/Dynamics/btRigidBody.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btConvexPlaneCollisionAlgorithm.h"
 
 btSphereTriangleCollisionAlgorithm::btSphereTriangleCollisionAlgorithm(btPersistentManifold *manifold, btCollisionAlgorithmConstructionInfo const &info, btCollisionObject *body0, btCollisionObject *body1, bool swapped)
     : btActivatingCollisionAlgorithm(info, body0, body1)

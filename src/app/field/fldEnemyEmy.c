@@ -11,6 +11,7 @@
 #include "app/field/fldLocal_3.h"
 #include "app/field/fldUnit.h"
 #include "app/field/fldCarCtrl.h"
+#include "app/field/fldCommon.h"
 
 #ifdef NON_MATCHING
 // 21/28 words differ
@@ -27,6 +28,7 @@ s32 fldEnemyCheckActionHit(fldMainWork_t *pWork, fldEnemyUnit *pEnemy)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldEnemyCheckActionHit);
 #endif
@@ -60,6 +62,7 @@ void fldEnemyUpdateAlertTimer(fldEnemySearchWork *a0, fldEnemySearchUnit *a1, f3
         fldEnemyRollNoticeFlag((fldEnemyAlertMapTask *)a0->pAlertTask, (fldEmyState *)a1);
     }
 }
+
 #else
 INCLUDE_ASM(fldEnemyUpdateAlertTimer);
 #endif
@@ -117,7 +120,22 @@ s32 fldEnemyGetMotionId(fldEnemyMotionParam *a0)
 INCLUDE_ASM(fldEnemyGetMotionId);
 #endif
 
+#ifdef NON_MATCHING
+// 3/20 words differ
+f32 fldEnemyGetRouteRange(fldMainWork_t *pWork)
+{
+    fldCmnParam *pParam = fldCmnGetParam();
+    s64 offset = 68;
+    if (fldLocalCheckDngSubRoute(pWork) & 1)
+    {
+        offset = 90;
+    }
+    return (f32)*(u16 *)&pParam->unk0[offset];
+}
+#else
 INCLUDE_ASM(fldEnemyGetRouteRange);
+#endif
+
 #ifdef NON_MATCHING
 // 5/7 words differ
 s32 fldEmyBaseCheckAlertState(s32 a1)
@@ -162,6 +180,7 @@ s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *a1, fldPCDPosQuery *a
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldEnemyCheckUnitNear);
 #endif

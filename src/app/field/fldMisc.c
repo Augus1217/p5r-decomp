@@ -26,7 +26,29 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 INCLUDE_ASM(fldMiscMeshVisible);
 #endif
 
+#ifdef NON_MATCHING
+// 15/28 words differ
+void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag)
+{
+    gfdNode_tag_110_t *pObj = pNode->objectHead;
+    gfdNode *pChild;
+
+    while (pObj != NULL)
+    {
+        ((void (*)(gfdNode_tag_110_t *, bool))pFunc)(pObj, flag & 1);
+        pObj = (gfdNode_tag_110_t *)pObj->pNext;
+    }
+    pChild = (gfdNode *)pNode->link.child;
+    while (pChild != NULL)
+    {
+        objectHierarchySetting(pFunc, pChild, flag & 1);
+        pChild = (gfdNode *)pChild->link.next;
+    }
+}
+#else
 INCLUDE_ASM(objectHierarchySetting);
+#endif
+
 #ifdef NON_MATCHING
 // 3/6 words differ
 void fldMiscNodeVisible(gfdNode *pNode, char visible)
@@ -155,14 +177,100 @@ f32 fldCalcRateAcc(f32 prog, f32 start, f32 end)
     }
     return result * result;
 }
+
 #else
-INCLUDE_ASM(fldCalcRateAcc);
+f32 fldCalcRateAcc(f32 prog, f32 start, f32 end)
+{
+    f32 rate;
+    f32 t;
+    f32 clamped;
+
+    if (end - start == 0.0f)
+    {
+        rate = 1.0f;
+    }
+    else
+    {
+        if (prog <= start)
+        {
+            t = 0.0f;
+        }
+        else if (prog >= end)
+        {
+            t = 1.0f;
+        }
+        else
+        {
+            t = (prog - start) / (end - start);
+        }
+        clamped = 1.0f < t ? 1.0f : t;
+        rate = t < 0.0f ? 0.0f : clamped;
+    }
+    return rate * rate;
+}
+
 #endif
 
-INCLUDE_ASM(fldCalcRateDec);
+f32 fldCalcRateDec(f32 prog, f32 start, f32 end)
+{
+    f32 rate;
+    f32 t;
+    f32 clamped;
+
+    if (end - start == 0.0f)
+    {
+        rate = 1.0f;
+    }
+    else
+    {
+        if (prog <= start)
+        {
+            t = 0.0f;
+        }
+        else if (prog >= end)
+        {
+            t = 1.0f;
+        }
+        else
+        {
+            t = (prog - start) / (end - start);
+        }
+        clamped = 1.0f < t ? 1.0f : t;
+        rate = t < 0.0f ? 0.0f : clamped;
+    }
+    return 1.0f - (1.0f - rate) * (1.0f - rate);
+}
+
 INCLUDE_ASM(fldCalcRateSigmoid);
 INCLUDE_ASM(fldCalcRateWave);
-INCLUDE_ASM(fldCalcRateQuintic);
+f32 fldCalcRateQuintic(f32 prog, f32 start, f32 end)
+{
+    f32 rate = 1.0f;
+    f32 t;
+    f32 clamped;
+    f32 inv;
+
+    if (end - start != 0.0f)
+    {
+        if (prog <= start)
+        {
+            t = 0.0f;
+        }
+        else if (prog >= end)
+        {
+            t = 1.0f;
+        }
+        else
+        {
+            t = (prog - start) / (end - start);
+        }
+        clamped = 1.0f < t ? 1.0f : t;
+        rate = t < 0.0f ? 0.0f : clamped;
+    }
+    inv = 1.0f - rate;
+    return 1.0f - inv * (inv * (inv * (inv * inv)));
+}
+
 INCLUDE_ASM(fldMiscNop);
 INCLUDE_ASM(fldVec2Normalize);
 INCLUDE_ASM(fldVec3Normalize);
@@ -297,8 +405,22 @@ void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 
     pDst->y = 0.0f;
     pDst->z = z0 - z1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 *pSrc1)
+{
+    pDst->x = pSrc0->x - pSrc1->x;
+    pDst->y = pSrc0->y - pSrc1->y;
+    f32 z = pSrc0->z - pSrc1->z;
+    pDst->y = 0.0f;
+    pDst->z = z;
+}
 #else
 INCLUDE_ASM(fldVec3SubXZPlane);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldMiscGetLengthXZ);
@@ -384,6 +506,7 @@ s32 *fldReqFileRead(char *a0)
     }
     return NULL;
 }
+
 #else
 INCLUDE_ASM(fldReqFileRead);
 #endif
@@ -410,6 +533,7 @@ void *fldReqExistFileRead(char *pFileName)
     }
     return NULL;
 }
+
 #else
 INCLUDE_ASM(fldReqExistFileRead);
 #endif
@@ -435,8 +559,25 @@ f32 fldMiscRandFloat(f32 a1)
     u32 bits = (gfdRand() >> 9) | 0x3F800000;
     return (*(f32 *)&bits - 1.0f) * a1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/16 words differ
+f32 fldMiscRandFloat(f32 a1)
+{
+    union
+    {
+        u32 bits;
+        f32 value;
+    } rate;
+
+    rate.bits = (gfdRand() >> 9) | 0x3F800000;
+    return (rate.value - 1.0f) * a1;
+}
 #else
 INCLUDE_ASM(fldMiscRandFloat);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldAlertEffStart);
@@ -475,8 +616,43 @@ void fldSetSlotActive(fldSlotEntry *a0, char a1)
     }
     pRecord->flags = flags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/20 words differ
+void fldSetSlotActive(fldSlotEntry *a0, char a1)
+{
+    fldSlotRecord *pRecord = a0->pRecord;
+    s16 flags = pRecord->flags;
+
+    if (!(a1 & 1))
+    {
+        if (!(flags & 8))
+        {
+            return;
+        }
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = pRecord->hitIndex;
+        pRecord->scale = 0.0f;
+        flags = (flags & ~0x18) | 0x10;
+    }
+    else
+    {
+        if (flags & 8)
+        {
+            return;
+        }
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = pRecord->hitIndex;
+        pRecord->scale = 1.0f;
+        flags |= 0x18;
+    }
+    pRecord->flags = flags;
+}
 #else
 INCLUDE_ASM(fldSetSlotActive);
+#endif
+
 #endif
 
 void fldAlertEffEnd(gfdTask *id)

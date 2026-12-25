@@ -283,6 +283,7 @@ s64 btl::action::Participate::ClearRequests()
     pList->Clear();
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6action11Participate13ClearRequestsEv);
 #endif
@@ -395,6 +396,7 @@ s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *a0, s32 a1)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6action11Participate13AddChainEntryEP25btlActionBattleStatus_tagi);
 #endif
@@ -440,6 +442,7 @@ char btl::action::Participate::IsExpireSupport()
     }
     return static_cast<u16>(m_unk220 >> 16) == 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6action11Participate15IsExpireSupportEv);
 #endif

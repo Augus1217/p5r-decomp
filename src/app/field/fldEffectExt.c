@@ -28,6 +28,7 @@ sprWork_s *fldWipeFlightSprLoad(sprWork_s **ppSpr)
     *ppSpr = spr;
     return spr;
 }
+
 #else
 INCLUDE_ASM(fldWipeFlightSprLoad);
 #endif

@@ -125,6 +125,7 @@ void cmpUiAnimObjectSetMoverTime(cmpUiAnimObjectState *a0, f32 a1)
         }
     }
 }
+
 #else
 INCLUDE_ASM(cmpUiAnimObjectSetMoverTime);
 #endif
@@ -165,6 +166,7 @@ void cmpUiAnimArgSetMoverTime(cmpUiAnimObject *a0, f32 a1)
         }
     }
 }
+
 #else
 INCLUDE_ASM(cmpUiAnimArgSetMoverTime);
 #endif
@@ -205,6 +207,7 @@ void cmpUiAnimPanelSetMoverTime(cmpUiAnimObjectState *a0, f32 a1)
         }
     }
 }
+
 #else
 INCLUDE_ASM(cmpUiAnimPanelSetMoverTime);
 #endif
@@ -245,6 +248,7 @@ void cmpUiAnimStampSetMoverTime(cmpUiAnimObjectState *a0, f32 a1)
         }
     }
 }
+
 #else
 INCLUDE_ASM(cmpUiAnimStampSetMoverTime);
 #endif
@@ -285,6 +289,7 @@ void cmpUiAnimTextSetMoverTime(cmpUiAnimObjectState *a0, f32 a1)
         }
     }
 }
+
 #else
 INCLUDE_ASM(cmpUiAnimTextSetMoverTime);
 #endif

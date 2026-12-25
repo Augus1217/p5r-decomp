@@ -3,6 +3,7 @@
 #include "app/battle/battle.h"
 #include "app/battle/btlStruct.h"
 #include "app/shared/shdPersona.h"
+#include "target/core/src/gfd.h"
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommandC1EPNS_7PackageEPN3gfw12SmartPointerE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommandD1Ev);
@@ -24,7 +25,11 @@ INCLUDE_ASM(btlGuiAuthenticCommandCheckPlayerStatus);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand16IsTargetTakeOverEN3gfw12SmartPointerINS_6ActionEEE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand18IsCtrlTopAvailableEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand8IsChangeEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl16AuthenticCommand14CanChangeOrderEPNS_7PackageE);
+bool btl::AuthenticCommand::CanChangeOrder(btl::Package *a0)
+{
+    return a0->m_EncountType != 643 && (u32)a0->m_PlayerList.m_Count > 1;
+}
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand16UpdateOrderInputEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand6IsItemEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand8IsExcessEPNS_7PackageE);
@@ -36,7 +41,19 @@ INCLUDE_ASM(btlGuiAuthenticCommandIsEnabled);
 INCLUDE_ASM(btlGuiAuthenticCommandCountPersonaStock);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand10GunPanelONEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand23IsTargetSelectAvailableEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl16AuthenticCommand22IsCommandMenuAvailableEPNS_7PackageE);
+bool btl::AuthenticCommand::IsCommandMenuAvailable(btl::Package *a0)
+{
+    s32 type = a0->m_EncountType;
+
+    switch (type) {
+    case 823:
+    case 832:
+    case 871:
+        return false;
+    }
+    return type != 641;
+}
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand10IsNoTargetEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand20IsSkillMenuAvailableEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand13SetInfomationEPNS_7PackageE);
@@ -62,13 +79,26 @@ void btl::AuthenticCommand::Reset()
 
 INCLUDE_ASM(_ZN3btl16AuthenticCommand6RenderEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand15RenderCtrlPanelEPNS_7PackageEP37btlGuiAuthenticCommandRenderParam_taglll);
-INCLUDE_ASM(_ZN3btl16AuthenticCommand10ClosePanelEPNS_7PackageE);
+void btl::AuthenticCommand::ClosePanel(btl::Package *package)
+{
+    if (m_PanelFlags[1] != 0) {
+        PanelOFF(package);
+        m_PanelFlags[1] = 0;
+    }
+}
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand8PanelOFFEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand18GetEulerFromMatrixEPKfPfP32btlGuiAuthenticCommandVector_tag);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand7PanelONEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand11GunPanelOFFEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand15TopPanelVisibleEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl16AuthenticCommand8SetScaleEPff);
+void btl::AuthenticCommand::SetScale(f32 *a0, f32 a1)
+{
+    a0[0] = a1;
+    a0[1] = a1;
+    a0[2] = a1;
+}
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand14InitTargetListEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand15UpdateGunSelectEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand14StartGunSelectEPNS_7PackageE);
@@ -87,7 +117,12 @@ INCLUDE_ASM(_ZN3btl16AuthenticCommand15DrawCommandItemEPNS_7PackageEjjc);
 INCLUDE_ASM(btlGuiAuthenticCommandRestartMeshAnim);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand15UpdateHeroPanelEj);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand16UpdateOtherPanelEj);
-INCLUDE_ASM(_ZN3btl16AuthenticCommand12ResetCtrlTopEv);
+void btl::AuthenticCommand::ResetCtrlTop()
+{
+    m_State = 0;
+    m_bDone = 0;
+}
+
 INCLUDE_ASM(btlGuiAuthenticCommandUpdateIdleVoice);
 INCLUDE_ASM(btlGuiAuthenticCommandAddRectOffset);
 INCLUDE_ASM(btlGuiAuthenticCommandSaveRectOffset);
@@ -98,7 +133,12 @@ INCLUDE_ASM(_ZN3btl16AuthenticCommand15DrawSkillCursorEfefehhhcsss);
 INCLUDE_ASM(btlGuiAuthenticCommandDrawRotatedRect);
 INCLUDE_ASM(btlGuiAuthenticCommandSetSpriteAtNode);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand16RenderSkillFrameEPNS_7PackageEPfb);
-INCLUDE_ASM(_ZN3btl16AuthenticCommand11IsIntroDoneEv);
+bool btl::AuthenticCommand::IsIntroDone()
+{
+    gfdGetBaseFPS();
+    return m_FadeAlpha >= 0.1f;
+}
+
 INCLUDE_ASM(_ZN3btl16AuthenticCommand22UpdateCommandMaterialsEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand18UpdateSynchroActorEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl16AuthenticCommand15DrawCommandLineEli);

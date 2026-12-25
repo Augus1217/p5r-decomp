@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appSaveItemBagTableSub.h"
 #include "app/data/datGlobal.h"
+#include "app/device/nx/savedata/appItemBag.h"
 
 INCLUDE_ASM(_ZN22appSaveItemBagTableSub9SetBufferEPvm);
 INCLUDE_ASM(_ZN22appSaveItemBagTableSub7GetSizeEv);
@@ -47,4 +48,13 @@ bool appSaveItemBagTableSub::Load()
     return false;
 }
 
-INCLUDE_ASM(_ZN22appSaveItemBagTableSub10SwapEndianEv);
+u32 *appSaveItemBagTableSub::SwapEndian()
+{
+    u32 *data = reinterpret_cast<u32 *>(m_pBuffer);
+    if (data != nullptr)
+    {
+        appSaveSwapTailWords(data);
+        return reinterpret_cast<u32 *>(1);
+    }
+    return data;
+}

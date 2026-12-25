@@ -2,6 +2,8 @@
 #include "app/system/itfMenu_2.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/battle/gui/btlGuiAuthenticCommand.h"
+#include "app/kernel/fldInput_2.h"
+#include "app/facility/fldAward.h"
 
 INCLUDE_ASM(fguBustupSetBaseParam);
 INCLUDE_ASM(fguBustupSetSlotState);
@@ -12,8 +14,19 @@ void itfModelInfoClear(u64 * a0)
     *a0 = 0;
 }
 
-INCLUDE_ASM(itfModelInfoIsTarget);
-INCLUDE_ASM(itfMenuMirrorIndex);
+bool itfModelInfoIsTarget(fldModelInfo *a0)
+{
+    return a0->dungeonId == 1 && a0->resultId == 4;
+}
+
+s32 itfMenuMirrorIndex(s64 index)
+{
+    if ((u32)(index - 1) < 13) {
+        return 14 - index;
+    }
+    return index;
+}
+
 s32 itfCharaStateGetState(itfCharaState *a0)
 {
     return a0->state;
@@ -79,7 +92,12 @@ INCLUDE_ASM(itfNetConvForward);
 INCLUDE_ASM(itfNetOutputForward);
 INCLUDE_ASM(itfLayerForward);
 INCLUDE_ASM(itfMenuPageFlagSet);
-INCLUDE_ASM(itfMenuPageIndexSet);
+void itfMenuPageIndexSet(itfMenuPageIndexWork *a0)
+{
+    a0->pageIndex = 2;
+    subViewerPanelOpen();
+}
+
 INCLUDE_ASM(itfMenuMainResetSub);
 INCLUDE_ASM(itfMenuGetSelectState);
 INCLUDE_ASM(itfSparkEffectStart);
@@ -99,7 +117,20 @@ bool itfMenuPanelFlagCheckIdle(itfMenuPanelFlagWork *a0)
 
 INCLUDE_ASM(itfPopupAnimUpdate);
 INCLUDE_ASM(evtCmdTableSetSerif);
+#ifdef NON_MATCHING
+// 5/12 words differ
+void evtCmdTableSetMenuFlag(evtCmdTableMenuContext *a0, char a1)
+{
+    if ((a1 & 1) == 0) {
+        a0->isActive = 0;
+        return;
+    }
+    a0->isReady = 1;
+}
+#else
 INCLUDE_ASM(evtCmdTableSetMenuFlag);
+#endif
+
 INCLUDE_ASM(itfBustupInitState);
 INCLUDE_ASM(itfMenuPageListReset);
 INCLUDE_ASM(itfEntryListAdd);
@@ -141,6 +172,7 @@ void itfMenuHelpFlagStart(itfMenuHelpFlagWork *a0)
     a0->alpha = 0.2f;
     a0->field_4cae8 = 0.0f;
 }
+
 #else
 INCLUDE_ASM(itfMenuHelpFlagStart);
 #endif
@@ -172,7 +204,11 @@ void itfMenuDetailSetPos(itfMenuFooterPosWork *a0, s32 a1)
 
 INCLUDE_ASM(itfMenuDetailStart);
 INCLUDE_ASM(itfMenuScrollReset);
-INCLUDE_ASM(itfMenuScrollIsDone);
+s32 itfMenuScrollIsDone(itfMenuScrollPosWork *a0)
+{
+    return !(a0->scrollPos < a0->scrollEnd);
+}
+
 INCLUDE_ASM(itfMenuDetailPageStart);
 INCLUDE_ASM(itfMenuUpdateNop);
 
@@ -280,7 +316,11 @@ bool itfMenuBarIsInactive(itfMenuBarWork *a0)
     return a0->isHidden == 0;
 }
 
-INCLUDE_ASM(subCutInGetType);
+s32 subCutInGetType(itfCutInWork *a0)
+{
+    return a0->cutInId;
+}
+
 INCLUDE_ASM(subCutInStart);
 INCLUDE_ASM(itfMenuBarValueUpdate);
 INCLUDE_ASM(subDaifugouLoadSound);
@@ -315,12 +355,27 @@ INCLUDE_ASM(_ZN11gameRefListD1Ev);
 INCLUDE_ASM(_ZN11gameRefListD0Ev);
 INCLUDE_ASM(itfMenuWindowSelectItem);
 INCLUDE_ASM(subSelectItemApply);
-INCLUDE_ASM(itfMenuWindowCheckDrawState);
+bool itfMenuWindowCheckDrawState(itfMenuWindowFlagWork *a0, s32 a1)
+{
+    return fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)a0->pDrawState, fldFugouPassKeyCode[a1]);
+}
+
 INCLUDE_ASM(fldFugouMouseWorkInit);
 INCLUDE_ASM(itfMenuFrameSetInputActive);
 INCLUDE_ASM(_ZN17gameDaifugouTableD1Ev);
 INCLUDE_ASM(_ZN17gameDaifugouTable7DestroyEv);
+#ifdef NON_MATCHING
+// 3/5 words differ
+bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *a0)
+{
+    u16 key = *btlGuiAuthenticCommandConfirmKeyTable;
+
+    return fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)a0->pDrawState, key);
+}
+#else
 INCLUDE_ASM(itfMenuFrameCheckDrawState);
+#endif
+
 INCLUDE_ASM(_ZN17gameDaifugouTable7GetDataEv);
 #ifdef NON_MATCHING
 // 8/10 words differ
@@ -331,6 +386,7 @@ void gameScreenSizeStore(void)
     fldFugouPassKeyCode[0] = confirmKey;
     fldFugouPassKeyCode[1] = cancelKey;
 }
+
 #else
 INCLUDE_ASM(gameScreenSizeStore);
 #endif

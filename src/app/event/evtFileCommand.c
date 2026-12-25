@@ -143,8 +143,31 @@ bool evtWaitTick(evtTask *a0)
     pTaskState->isActive = 0;
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/28 words differ
+bool evtWaitTick(evtTask *a0)
+{
+    evtTaskState *state = a0->pTaskState;
+    if (!state->isActive) {
+        s32 last = (u32)a0->pShakeFrame->startFrame + (u32)a0->pShakeFrame->frameCount - 1;
+        return a0->pSceneWork->frame > last;
+    }
+    s32 limit = *(s32 *)&state->timer;
+    s32 tick = *(s32 *)&state->taskHandle + 1;
+    *(s32 *)&state->taskHandle = tick;
+    if (tick < limit) {
+        return false;
+    }
+    *(u32 *)a0->pSceneWork->unk0 |= 2;
+    state->isActive = 0;
+    return false;
+}
 #else
 INCLUDE_ASM(evtWaitTick);
+#endif
+
 #endif
 
 void evtNop(s64 arg)

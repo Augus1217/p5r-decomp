@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btCollisionDispatcher.h"
 
 INCLUDE_ASM(_ZN32btSphereSphereCollisionAlgorithmD1Ev);
 INCLUDE_ASM(_ZN32btSphereSphereCollisionAlgorithmD0Ev);

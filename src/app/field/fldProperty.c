@@ -117,6 +117,7 @@ void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char ro
         }
     }
 }
+
 #else
 INCLUDE_ASM(collectDoorHierarchyRecursive);
 #endif
@@ -154,6 +155,7 @@ void collectBoxHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char roo
         }
     }
 }
+
 #else
 INCLUDE_ASM(collectBoxHierarchyRecursive);
 #endif
@@ -200,8 +202,39 @@ void collectEncHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char roo
         collectEncHierarchyRecursive(pChild, pArray, 0);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/36 words differ
+void collectEncHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+{
+    gfdPropertyChunk *pChunk;
+    gfdItemArrayNewEntry_ret_t *pEntry;
+    gfdNode *pChild;
+
+    if (pNode->property)
+    {
+        pChunk = gfdPropertyFind((gfdProperty *)pNode->property, "fldLookatPoint");
+        if (pChunk)
+        {
+            pEntry = gfdItemArrayNewEntry(pArray, 0);
+            pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
+            *(s32 *)pEntry->unk8 = 1137180672;
+            if (pChunk->kind == 2)
+            {
+                *(s32 *)pEntry->unk8 = pChunk->value;
+            }
+        }
+    }
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    {
+        collectEncHierarchyRecursive(pChild, pArray, 0);
+    }
+}
 #else
 INCLUDE_ASM(collectEncHierarchyRecursive);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldPropertyGetHitObjectPropList);
@@ -328,6 +361,23 @@ gfdItemArray *fldPropertyCollectSemi(gfdNode *pNode)
 INCLUDE_ASM(fldPropertyAddSemiItems);
 INCLUDE_ASM(fldPropertyFindKindObj);
 INCLUDE_ASM(fldPropertyFindLeaf);
-INCLUDE_ASM(findPointCameraObjHierarchyRecursive);
+void findPointCameraObjHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray)
+{
+    gfdNode_tag_110_t *pObj;
+    gfdNode *pChild;
+
+    for (pObj = pNode->objectHead; pObj; pObj = (gfdNode_tag_110_t *)pObj->pNext)
+    {
+        if (*(s32 *)&pObj->pData == 5)
+        {
+            gfdItemArrayNewEntry(pArray, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pObj;
+        }
+    }
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    {
+        findPointCameraObjHierarchyRecursive(pChild, pArray);
+    }
+}
+
 INCLUDE_ASM(findObjectHierarchyRecursive);
 INCLUDE_ASM(findActionObjectHierarchyRecursive);
