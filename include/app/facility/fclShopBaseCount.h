@@ -62,7 +62,7 @@ s64 fclPublicShopGetTitleText(s64 a1);
 sub_9857F0_ret_t *fclShopBaseGetBuyItemId(s64 a1);
 sub_985810_ret_t *fclShopBaseGetBuyItemParam(s64 a1);
 extern void *fclShopBaseFlagTable HIDDEN;
-extern void *fldLayerTable HIDDEN;
+extern u8 *fldLayerTable HIDDEN;
 extern void *fldPageTable HIDDEN;
 extern void *fclIndexTable HIDDEN;
 extern void *fclItemTextTable HIDDEN;

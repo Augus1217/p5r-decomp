@@ -50,7 +50,7 @@ public:
     virtual void CreateFormationFilename(btl::Package *pkg);
     virtual void GetLoopEffectList(btlBossActionData *a0, u64 *a1);
     virtual void GetLoopEffectListB(btlBossActionData *a0, u64 *a1);
-    virtual s64 Load(btl::Package *a0);
+    virtual s32 Load(btl::Package *a0);
     bool IsReady();
     s64 SortOrder(btl::Package *a0, btlBossUnitList *a1);
     void PhaseBeginning();

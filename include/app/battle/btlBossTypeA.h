@@ -17,10 +17,10 @@ public:
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
     void ReleaseEntries(btlBossReleaseState *a0);
-    s64 IsSkippable();
+    s32 IsSkippable();
     bool IsHeroTarget(s64 pkg, btlBossActionData *spAction);
     virtual s64 IsActive();
-    virtual s64 IsFinished();
+    virtual s32 IsFinished();
 };
 }
 SIZE_ASSERT(btl::BossTypeA, 56);

@@ -182,5 +182,6 @@ OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_isListening, 410);
 OFFSET_ASSERT(nn::pia::session::MeshProtocol, m_unk19b, 411);
 
 extern "C" {
+extern void **netPiaContext HIDDEN;
 extern void *netPiaGlobalState;
 }

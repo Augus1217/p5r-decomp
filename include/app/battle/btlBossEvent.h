@@ -25,8 +25,8 @@ public:
     s64 SetupActions(btl::Package *a0, btlBossSetupActionsParam *a1);
     void CheckDead(btl::Package *pPackage, btlBossDeadParam *pParam);
     void CheckUnitEvent(btl::Package *a0, btlBossActionData *a1);
-    s64 IsTrue();
-    s64 IsFalse();
+    s32 IsTrue();
+    s32 IsFalse();
 };
 }
 SIZE_ASSERT(btl::BossEvent, 56);

@@ -2572,6 +2572,7 @@ bool gfdMatchWildcard(u8 *a1, u8 *a2);
 extern gfdRenderOutlineParam gfdDeviceRenderBeginOutlineParams HIDDEN;
 extern f32 gfdFogModeScaleTable[3] HIDDEN;
 extern gfdGlobal *appResrcSysBase HIDDEN;
+extern void *gfdDevCmdDeviceTable HIDDEN;
 extern gfdCmdBuffer *gfdDeviceRenderCmdBuffer HIDDEN;
 extern gfdResources *gfdDeviceRenderResourceHeap HIDDEN;
 extern gfdDeviceRenderContext *gfdDeviceRenderSetting24 HIDDEN;

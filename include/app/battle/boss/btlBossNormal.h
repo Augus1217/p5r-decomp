@@ -21,7 +21,7 @@ public:
     s64 IsSkipped();
     s64 GetFlag();
     s64 CanExecute();
-    virtual s64 IsFinished();
+    virtual s32 IsFinished();
     s64 IsValid();
     s64 CheckTargetCondition(btlBossCheckArg *a0, btlBossCheckTargetArg *a1);
     virtual s64 IsActive();

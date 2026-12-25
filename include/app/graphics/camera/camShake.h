@@ -108,6 +108,7 @@ extern f32 camShakeSmoothY HIDDEN;
 extern f32 camShakeSmoothZ HIDDEN;
 extern camShakeParam *camShakeAnimCtrl HIDDEN;
 extern gfdNode *camShakeNode HIDDEN;
+extern u32 camShakeFlags HIDDEN;
 #ifdef __cplusplus
 }
 #endif

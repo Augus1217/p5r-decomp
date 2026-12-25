@@ -59,8 +59,8 @@ public:
     virtual void Initialize(btl::Package *pkg);
     virtual s32 SortOrder(btl::Package *a0);
     virtual void CreateFormationFilename(btl::Package *pkg);
-    virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
-    virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual s32 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
+    virtual s32 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual bool GetBossFlag();
@@ -68,12 +68,12 @@ public:
     virtual void Order(btl::Package *pkg, btl::Action *pAction);
     virtual void CalcEfficacy(btl::CalcEfficacyResult *pResult, btl::Package *pkg, btl::Action *pAction);
     virtual s64 vf135();
-    virtual s64 Load(btl::Package *a0);
+    virtual s32 Load(btl::Package *a0);
     bool IsReady();
     virtual void OnReset();
     void PhaseBeginning(btlBossProsecutorPhaseBegin *a0);
-    virtual s64 ActionStandby(btl::Package *a0, btl::Action *a1);
-    virtual s64 ActionAIStart(btl::Package *a0, btl::Action *a1);
+    virtual s32 ActionStandby(btl::Package *a0, btl::Action *a1);
+    virtual s32 ActionAIStart(btl::Package *a0, btl::Action *a1);
     void Update(s64 delta, btlBossProsecutorUpdateWork *a1);
     void AdjustEfficacy(btlBossProsecutorPhaseEndParam *a0);
     s64 ActionDispatch(btl::Package *a0, btlBossProsecutorUpdateEnemyWork *a1);

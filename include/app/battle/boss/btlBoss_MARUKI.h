@@ -131,7 +131,7 @@ public:
     virtual ~MARUKI();
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
-    virtual s64 IsPersonaPreparationAppearance(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual s32 IsPersonaPreparationAppearance(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual s64 Order(btl::Package *a0);
     bool IsReady();
     void PhaseBeginning(btlBossPhaseBeginningPackage *a0);

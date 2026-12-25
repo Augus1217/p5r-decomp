@@ -38,7 +38,7 @@ public:
     s64 ActionDispatch(btl::Package *a0, btlBossLast0DispatchAction *a1);
     s64 ActionEndTurn(btl::Package *a0);
     void Update(btlBossSkillPackage *a0, s64 a1, btlBossActUnitPair *a2, s64 a3, s32 a4);
-    virtual s64 SetSkillLastAffect(btl::Package *a0, btl::Action *a1, datSkillEfficacy const*a2);
+    virtual s32 SetSkillLastAffect(btl::Package *a0, btl::Action *a1, datSkillEfficacy const*a2);
     s64 PlayInfoSupportCommand(btlBossInfoPackage *a0, btlBossInfoRequest *a1);
     void CreateCutscene(btlBossEventPackage *pPackage);
 };

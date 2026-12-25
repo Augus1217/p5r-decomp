@@ -15,14 +15,14 @@ public:
 
     virtual ~BossTypeC();
     virtual void Initialize(btl::Package *pkg);
-    virtual s64 IsSuspended();
+    virtual s32 IsSuspended();
     void CheckTargetUnit(s64 a0, btlBossActionData *a1);
-    s64 IsBusy();
-    s64 IsSkippable();
+    s32 IsBusy();
+    s32 IsSkippable();
     void ReleaseFormationEntries(btlBossCReleaseState *a0);
     virtual bool GetPhase();
     void FinalizeEntries(btlBossCFinalizeState *state);
-    virtual s64 IsFinished();
+    virtual s32 IsFinished();
 };
 }
 SIZE_ASSERT(btl::BossTypeC, 56);

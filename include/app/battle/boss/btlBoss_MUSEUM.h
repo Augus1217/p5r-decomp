@@ -48,10 +48,10 @@ public:
     virtual s64 Reset();
     virtual s64 GetResultFlag();
     s64 SortOrder(s64 a0, btlBossUnitList *a1);
-    virtual s64 ActionPrepare(btl::Package *a0, btl::Action *a1);
-    virtual s64 ActionAIStart(btl::Package *a0, btl::Action *a1);
-    virtual s64 ActionDispatch(btl::Package *a0, btl::Action *a1);
-    virtual s64 IsRecoveryDown(btl::Package *a0, btl::Action *a1);
+    virtual s32 ActionPrepare(btl::Package *a0, btl::Action *a1);
+    virtual s32 ActionAIStart(btl::Package *a0, btl::Action *a1);
+    virtual s32 ActionDispatch(btl::Package *a0, btl::Action *a1);
+    virtual s32 IsRecoveryDown(btl::Package *a0, btl::Action *a1);
     char IsChangeSkillExtensionAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Action> spAction, u16 skillID);
     void PhaseBeginning(btlBossMuseumPhaseBegin *a0);
     bool ActionStandby();
@@ -68,7 +68,7 @@ public:
     s64 Setup(btlBossMUSEUMUpdateTargetsBoss *a0, btlBossMUSEUMUpdateTargetsParam *a1, u32 a2);
     void UnitUpdateControl(btlBossMUSEUMEffectTimerBoss *a0, btlBossMUSEUMEffectTimerParam *a1, f32 a2);
     virtual void HoldUpResult(btl::Package *a0, u32 a1);
-    virtual s64 GetCollisionType(btl::Package *a0, btl::Action *a1, s32 a2);
+    virtual s32 GetCollisionType(btl::Package *a0, btl::Action *a1, s32 a2);
     s64 PlayInfoSupportCommand(btlBossMUSEUMSelectTargetsBoss *a0, btlBossMUSEUMSelectTargetsParam *a1);
     void CreateCutscene(btlBossMUSEUMTurnBeginBoss *a0);
     s64 GetEnemyId(btlBossMUSEUMTurnEndBoss *a0);

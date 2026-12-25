@@ -19,8 +19,8 @@ public:
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
     virtual s64 OnDamageCalc(btlBossSaeDamageArg *a0, btlBossSaeDamageArg2 *a1, btl::action::Participate *a2);
-    virtual s64 IsFinished();
-    virtual s64 GetStatus();
+    virtual s32 IsFinished();
+    virtual s32 GetStatus();
     virtual bool IsFlag823(btlBossUnitFlagArg *a0);
     s64 SortOrder(btlBossSortArg *a0, btlBossUnitList *a1);
     void OnEnemyTurnStart(btlBossSaeTurnParam *a0);
@@ -31,11 +31,11 @@ public:
     void OnIdle();
     void CreateEventCutscene(btlBossSaeCutsceneParam *param);
     s64 UpdateUnitStatus(btlBossSaeUnitListParam *a0);
-    s64 IsReady();
-    s64 IsBlocked();
-    s64 IsHidden();
-    s64 IsPaused();
-    s64 IsAlive();
+    s32 IsReady();
+    s32 IsBlocked();
+    s32 IsHidden();
+    s32 IsPaused();
+    s32 IsAlive();
 };
 }
 SIZE_ASSERT(btl::BossSae, 64);

@@ -112,7 +112,7 @@ void mesMiscSetSelectNo(u8 slot, s32 a1);
 s32 mesMiscIsSelectReady(u8 slot);
 s32 mesMiscGetMessageId(s32 id);
 s32 mesMiscGetMsgNoByLabel(u8 slot, const char *label);
-s64 mesMiscProcGreeting(s64 slot);
+s64 mesMiscProcGreeting(u32 slot);
 s64 j_itfMsgGetTask(void);
 s64 itfMsgSetFlagArg(s64 a1);
 void itfSetWorkState(void);

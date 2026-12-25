@@ -59,8 +59,8 @@ public:
     virtual ~PRESIDENT();
     virtual void Initialize(btl::Package *pkg);
     virtual void PhaseUpdate(btl::Package *a0);
-    virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
-    virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual s32 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
+    virtual s32 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual bool GetBossFlag();
     virtual void Update(btl::Package *a0, f32 a1);
@@ -68,7 +68,7 @@ public:
     s64 SortOrder(s64 a0, s64 a1);
     void ResetPhase(btlBossPresidentInitCtx *a0);
     virtual void PhaseBeginning(btl::Package *a0);
-    virtual s64 ActionStandby(btl::Package *a0, btl::Action *a1);
+    virtual s32 ActionStandby(btl::Package *a0, btl::Action *a1);
     void ActionAIStart();
     void IsReady();
     void Update(s64 a0, btlBossPresidentTurnFrame *a1);

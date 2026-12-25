@@ -63,7 +63,7 @@ s32 utlMoverSetParamLinear(utlMoverWork_s *a_hMover, f32 a_TimeMax, s32 a_UserTy
 s64 utlMoverSetParamHermite(utlMoverWork_s *a1, char a2, char a3, s32 a4, f32 a5);
 s64 utlMoverSetParamEase(utlMoverWork_s *a1, s32 a2, f32 a3);
 s32 utlMoverSetParamStoF(utlMoverWork_s *a_hMover, f32 a_TimeMax, s32 a_UserType);
-s64 utlMoverUpdate(utlMoverWork_s *a0, f32 a1);
+s32 utlMoverUpdate(utlMoverWork_s *a_hMover, f32 deltaTime);
 s32 utlMoverIsRunning(utlMoverHandle *a0);
 s32 utlMoverIsFinished(utlMoverHandleState *a0);
 f32 utlMoverGetRatio(utlMoverWork_s *a0);

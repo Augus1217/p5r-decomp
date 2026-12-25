@@ -15,13 +15,13 @@ public:
 
     virtual ~BossTypeB();
     virtual s64 CheckUnitId(btlBossBIdState *a0);
-    virtual s64 IsSuspended();
+    virtual s32 IsSuspended();
     void ReleaseEntries(btlBossBReleaseState *a0);
-    s64 IsSkippable();
-    s64 IsHeroTarget();
-    s64 IsPending();
+    s32 IsSkippable();
+    s32 IsHeroTarget();
+    s32 IsPending();
     void FinalizeEntries(btlBossBFinalizeState *state);
-    virtual s64 IsFinished();
+    virtual s32 IsFinished();
 };
 }
 SIZE_ASSERT(btl::BossTypeB, 56);

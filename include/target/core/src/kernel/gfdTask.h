@@ -8,7 +8,7 @@ extern "C" {
 #endif
 gfdTask *gfdTaskStartCore(gfdTask *pParent, const char *pName, s32 updatePrio, s32 renderPrio, s32 startTimer, u32 shutdownTimer, s32(*updateFunc)(gfdTask *, f32), s32(*renderFunc)(gfdTask *), void(*shutdownFunc)(gfdTask *), void *workData, void *pWork);
 void gfdTaskKill(gfdTask *pTask);
-char gfdTaskExist(gfdTask *id);
+bool gfdTaskExist(gfdTask *id);
 gfdTask *gfdTaskFindByName(char *pStr);
 gfdTask *gfdTaskFindByUID(u64 uid);
 void gfdTaskReleaseFinished(void);

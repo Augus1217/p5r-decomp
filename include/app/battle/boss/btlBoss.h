@@ -25,7 +25,7 @@ void btlNopResume(s64 a0);
 void btlNopStart(s64 a0);
 void btlNopStop(s64 a0);
 void btlNopSetup(s64 a0);
-s64 btlBossProsecutorCalcEfficacy(void);
+s32 btlBossProsecutorCalcEfficacy(void);
 void btlNopClear(s64 a0);
 void btlNopTick(s64 a0);
 void btlOnEnterNoop(s64 a0);

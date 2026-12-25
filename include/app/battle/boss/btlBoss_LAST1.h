@@ -47,9 +47,9 @@ public:
     virtual s64 GetDeadAction(btlBossLast1DeadPackage *package, btlBossLast1DeadAction *action);
     virtual bool IsCutinAllowed();
     virtual bool IsFlagUnset(btlActor *a0);
-    virtual s64 Load(btl::Package *a0);
+    virtual s32 Load(btl::Package *a0);
     bool IsReady();
-    virtual s64 ActionPrepare(btl::Package *a0, btl::Action *a1);
+    virtual s32 ActionPrepare(btl::Package *a0, btl::Action *a1);
     s64 ActionAIStart(btl::Package *a0, btl::CameraController *a1);
     void Update(btlPackageHeadUpdate *a0, btlBossActionContext *a1);
     bool ActionPrepare(btlPackageHeadCheck *a0, btlBossActionData *a1);
