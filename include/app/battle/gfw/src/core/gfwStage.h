@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0x38.
 typedef struct btlSkillTimelineBlock_tag
@@ -21,7 +22,7 @@ OFFSET_ASSERT(btlSkillTimelineBlock, unk30, 48);
 
 namespace gfw { 
 /// Size 0x78.
-class Stage
+class Stage : public MemObject
 {
 public:
     gfw::Stage_8_t *m_pStage; ///< 0x8

@@ -127,8 +127,8 @@ public:
     virtual ~btlBossBes033B();
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
-    virtual s64 IsCreated();
     void CreateUnits(btl::Package *a0);
+    s64 IsCreated();
     s64 SortOrder(btl::Package *package, btlBossUnitList *a1);
     void Finalize();
     s64 SetActionFlags(btlBossActionListArg *a0);

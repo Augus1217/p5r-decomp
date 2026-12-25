@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
@@ -29,7 +30,7 @@ OFFSET_ASSERT(btl::ResidentData_1A8_u, q0, 0);
 
 namespace btl { 
 /// Size 0x328.
-class ResidentData
+class ResidentData : public gfw::MemObject
 {
 public:
     gfw::SmartPointer<gfw::Effect> m_spDeadEffect; ///< 0x8

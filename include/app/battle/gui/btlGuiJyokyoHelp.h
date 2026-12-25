@@ -2,10 +2,11 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { namespace GUI { 
 /// Size 0x40.
-class JyokyoHelp
+class JyokyoHelp : public gfw::MemObject
 {
 public:
     struct Data;

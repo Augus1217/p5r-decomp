@@ -16414,6 +16414,7 @@ namespace btl { class BossSae; }
 namespace btl { class BossTypeA; }
 namespace btl { class BossTypeB; }
 namespace btl { class BossTypeC; }
+namespace btl { struct Boss_fields; }
 namespace btl { struct CalcEfficacyResult; }
 namespace btl { class CameraAnimation; }
 namespace btl { class CameraController; }
@@ -16466,6 +16467,7 @@ namespace btl { union Debug_8_u; }
 namespace btl { class EncountCamera; }
 namespace btl { class EncountEffect; }
 namespace btl { class Event; }
+namespace btl { struct Event_fields; }
 namespace btl { struct Flags; }
 namespace btl { class Formation; }
 namespace btl { struct FormationData; }
@@ -16536,6 +16538,7 @@ namespace btl { struct Package_fields_758_t; }
 namespace btl { struct Package_fields_9C8_t; }
 namespace btl { struct Package_fields_9E8_t; }
 namespace btl { class Phase; }
+namespace btl { struct Phase_fields; }
 namespace btl { class ResidentData; }
 namespace btl { struct ResidentData_170_t; }
 namespace btl { struct ResidentData_178_t; }
@@ -17461,6 +17464,7 @@ namespace gfw { class Effect; }
 namespace gfw { class Environment; }
 namespace gfw { class Fiber; }
 namespace gfw { class FiberProcedure; }
+namespace gfw { struct FiberProcedure_fields; }
 namespace gfw { template <class T0 = void> class List; }
 namespace gfw { class ListHead; }
 namespace gfw { struct ListHead_2; }

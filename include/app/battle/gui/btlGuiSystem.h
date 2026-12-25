@@ -2,10 +2,11 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { 
 /// Size 0x10.
-class guiSystem
+class guiSystem : public gfw::MemObject
 {
 public:
     s32 m_Type; ///< 0x8

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0x10.
 typedef struct btlBossActionLink029d_tag
@@ -24,7 +25,7 @@ OFFSET_ASSERT(btlBossActionNode029d, pNext, 0);
 OFFSET_ASSERT(btlBossActionNode029d, pActionLink, 32);
 
 /// Size 0x8.
-class btlBossCutscene029d
+class btlBossCutscene029d : public gfw::MemObject
 {
 public:
     virtual ~btlBossCutscene029d();

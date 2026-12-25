@@ -2,10 +2,11 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { 
 /// Size 0x20.
-class Sprite
+class Sprite : public gfw::MemObject
 {
 public:
     s32 m_TypeInfo; ///< 0x8

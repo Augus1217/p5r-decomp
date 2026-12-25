@@ -4,6 +4,7 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/btlStruct.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 extern "C" {
 void btlPackageFreeTextureArray(btlPackageTextureHolder *a0);

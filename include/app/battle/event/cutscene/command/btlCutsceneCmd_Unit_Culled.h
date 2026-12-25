@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { namespace event { 
 /// Size 0x80.
@@ -47,7 +48,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled::AreaRequest, unk0, 0);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled::AreaRequest, m_pNext, 16);
 
 /// Size 0x8.
-class btlItemNodeList
+class btlItemNodeList : public gfw::MemObject
 {
 public:
     virtual ~btlItemNodeList();

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 extern "C" {
 btl::Skill *btlSkillCreate(const char *path, char bSync);

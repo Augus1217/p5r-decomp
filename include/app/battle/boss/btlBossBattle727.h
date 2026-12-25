@@ -10,9 +10,9 @@ class btlBossBattle727 : public btl::Boss
 public:
     virtual ~btlBossBattle727();
     virtual void Initialize(btl::Package *pkg);
+    virtual void OnReset();
     s64 SortOrder(btl::Package *a0, btlBossUnitList *a1);
     void SetupUnits();
-    void OnReset();
     void StartCutscene(btlBossStartCutsceneArg *arg);
     s64 IsSpecialBattle();
 };

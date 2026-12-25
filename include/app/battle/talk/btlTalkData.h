@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { 
 /// Size 0x480.
@@ -29,7 +30,7 @@ OFFSET_ASSERT(btl::TalkLoader_490_u, q, 0);
 
 namespace btl { 
 /// Size 0x848.
-class TalkLoader
+class TalkLoader : public gfw::MemObject
 {
 public:
     btl::Package *m_pPackage; ///< 0x8

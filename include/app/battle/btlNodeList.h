@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0x8.
 typedef struct btlAICommandRefObject_tag
@@ -46,7 +47,7 @@ OFFSET_ASSERT(btlBossListNode, pOwner, 32);
 OFFSET_ASSERT(btlBossListNode, pExtra, 40);
 
 /// Size 0x8.
-class btlBossNodeList
+class btlBossNodeList : public gfw::MemObject
 {
 public:
     virtual ~btlBossNodeList();
@@ -71,7 +72,7 @@ OFFSET_ASSERT(btlBossNodeListData, unk10, 16);
 OFFSET_ASSERT(btlBossNodeListData, unk18, 24);
 
 /// Size 0x98.
-class btlBossTimelineLists
+class btlBossTimelineLists : public gfw::MemObject
 {
 public:
     u8 m_unk8[144]; ///< 0x8
@@ -194,7 +195,7 @@ OFFSET_ASSERT(btlJyokyoHelpSmartPointer, pBlock, 16);
 OFFSET_ASSERT(btlJyokyoHelpSmartPointer, pOwned, 24);
 
 /// Size 0x8.
-class btlNodeList
+class btlNodeList : public gfw::MemObject
 {
 public:
     virtual ~btlNodeList();
@@ -219,7 +220,7 @@ OFFSET_ASSERT(btlNodeListData, unk10, 16);
 OFFSET_ASSERT(btlNodeListData, unk18, 24);
 
 /// Size 0x8.
-class btlNodeListGroup
+class btlNodeListGroup : public gfw::MemObject
 {
 public:
     virtual ~btlNodeListGroup();

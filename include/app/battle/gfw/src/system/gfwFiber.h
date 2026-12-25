@@ -2,11 +2,12 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 #ifdef __cplusplus
 namespace gfw { 
 /// Size 0x20.
-class Fiber
+class Fiber : public MemObject
 {
 public:
     gfw::FiberProcedure *m_pProcedure; ///< 0x8

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 extern "C" {
 void btlBossBANKPlayCutscene(btlBossBANKObjectView *a0, s32 unknown, gfw::SmartPointer<> *a2, gfw::SmartPointer<> *a3);

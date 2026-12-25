@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0x8.
 class btlCutsceneEntryOwner_tag
@@ -28,7 +29,7 @@ OFFSET_ASSERT(btlCutsceneEntry, pSmartNode, 32);
 OFFSET_ASSERT(btlCutsceneEntry, pOwner, 40);
 
 /// Size 0x28.
-class btlCutsceneGroup
+class btlCutsceneGroup : public gfw::MemObject
 {
 public:
     s64 m_pVtbl; ///< 0x8

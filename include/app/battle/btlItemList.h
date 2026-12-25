@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0x8.
 typedef struct btlGuiAuthenticCommandFlags_tag
@@ -47,7 +48,7 @@ OFFSET_ASSERT(btlItemLink, unk0, 0);
 OFFSET_ASSERT(btlItemLink, pVtbl, 8);
 
 /// Size 0x8.
-class btlItemList
+class btlItemList : public gfw::MemObject
 {
 public:
     virtual ~btlItemList();
@@ -161,7 +162,7 @@ OFFSET_ASSERT(btlParticipateSound, pLinkNode, 40);
 OFFSET_ASSERT(btlParticipateSound, pSoundPlayer, 48);
 
 /// Size 0x8.
-class btlPendingList
+class btlPendingList : public gfw::MemObject
 {
 public:
     virtual ~btlPendingList();
@@ -169,7 +170,7 @@ public:
 SIZE_ASSERT(btlPendingList, 8);
 
 /// Size 0x40.
-class btlSkillCutBase
+class btlSkillCutBase : public gfw::MemObject
 {
 public:
     u8 m_unk8[56]; ///< 0x8
@@ -180,7 +181,7 @@ SIZE_ASSERT(btlSkillCutBase, 64);
 OFFSET_ASSERT(btlSkillCutBase, m_unk8, 8);
 
 /// Size 0x110.
-class btlTaskTable
+class btlTaskTable : public gfw::MemObject
 {
 public:
     u8 m_unk8[264]; ///< 0x8

@@ -2,10 +2,11 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { 
 /// Size 0xB0.
-class CameraSequenceAnimation
+class CameraSequenceAnimation : public gfw::MemObject
 {
 public:
     f32 m_Elapsed; ///< 0x8
@@ -139,7 +140,7 @@ OFFSET_ASSERT(btlCurveCursor, pNext, 16);
 OFFSET_ASSERT(btlCurveCursor, pCurrent, 24);
 
 /// Size 0x8.
-class btlGuiTalkList
+class btlGuiTalkList : public gfw::MemObject
 {
 public:
     virtual ~btlGuiTalkList();

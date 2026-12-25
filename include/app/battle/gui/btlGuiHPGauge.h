@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { 
 /// Size 0x14.
@@ -19,7 +20,7 @@ OFFSET_ASSERT(btl::guiHPGauge_2C_u, f, 0);
 
 namespace btl { 
 /// Size 0x48.
-class guiHPGauge
+class guiHPGauge : public gfw::MemObject
 {
 public:
     void *m_pUnit; ///< 0x8

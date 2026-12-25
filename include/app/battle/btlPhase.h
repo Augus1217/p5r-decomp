@@ -4,6 +4,7 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/gfw/src/system/gfwFiber.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 extern "C" {
 s64 btlPhaseLoadFiberEntryThunk(s64 a1, s64 a2);

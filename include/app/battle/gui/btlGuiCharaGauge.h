@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { 
 /// Size 0x20.
@@ -18,7 +19,7 @@ OFFSET_ASSERT(btl::CharaGauge_8_u, q, 0);
 
 namespace btl { 
 /// Size 0x250.
-class CharaGauge
+class CharaGauge : public gfw::MemObject
 {
 public:
     btl::CharaGauge_8_u m_spAction; ///< 0x8

@@ -3,10 +3,11 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { namespace event { 
 /// Size 0x8.
-class CutsceneCmd_CharaList
+class CutsceneCmd_CharaList : public gfw::MemObject
 {
 public:
     virtual void ClearList();

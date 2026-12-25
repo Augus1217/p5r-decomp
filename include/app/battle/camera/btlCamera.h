@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0x8.
 union _4E71D63C2E7C212AB9418F9925A6CB5A
@@ -236,7 +237,7 @@ OFFSET_ASSERT(btl::camera::Usually_228_u, f, 0);
 #ifdef __cplusplus
 namespace btl { namespace camera { 
 /// Size 0x240.
-class Usually
+class Usually : public gfw::MemObject
 {
 public:
     s32 m_Flags; ///< 0x8

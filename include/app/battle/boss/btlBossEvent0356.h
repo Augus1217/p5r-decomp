@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0x138.
 typedef struct btlBossActionPrepareCtx_tag
@@ -34,7 +35,7 @@ OFFSET_ASSERT(btlBossCutsceneUnitList, unk0, 0);
 OFFSET_ASSERT(btlBossCutsceneUnitList, pNode, 304);
 
 /// Size 0x38.
-class btlBossEvent0356
+class btlBossEvent0356 : public gfw::MemObject
 {
 public:
     u8 m_unk8[48]; ///< 0x8

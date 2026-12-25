@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 #include "app/battle/gui/btlGuiSprite.h"
 
 namespace btl { 
@@ -813,7 +814,7 @@ OFFSET_ASSERT(btlGuiDamageWork, unk0, 0);
 OFFSET_ASSERT(btlGuiDamageWork, bActive, 261);
 
 /// Size 0x8.
-class btlNodeHandle
+class btlNodeHandle : public gfw::MemObject
 {
 public:
     virtual ~btlNodeHandle();
@@ -838,7 +839,7 @@ OFFSET_ASSERT(btlNodeHandleData, unk10, 16);
 OFFSET_ASSERT(btlNodeHandleData, unk18, 24);
 
 /// Size 0x8.
-class btlNodeOwnerList
+class btlNodeOwnerList : public gfw::MemObject
 {
 public:
     virtual ~btlNodeOwnerList();

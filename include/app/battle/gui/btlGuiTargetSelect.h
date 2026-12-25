@@ -3,11 +3,12 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 #include "app/battle/gui/btlGuiCommandPanel.h"
 
 namespace btl { 
 /// Size 0x6F8.
-class TargetCursor
+class TargetCursor : public gfw::MemObject
 {
 public:
     s32 m_Mode; ///< 0x8

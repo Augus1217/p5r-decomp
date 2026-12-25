@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace gfw { namespace SmartPointer_gfw { 
 /// Size 0x20.
@@ -28,7 +29,7 @@ OFFSET_ASSERT(gfw::SmartPointer_gfw::Environment_, m_p, 24);
 
 namespace gfw { 
 /// Size 0x88.
-class Scene
+class Scene : public MemObject
 {
 public:
     gfw::Scene_8_t *m_pEntity; ///< 0x8

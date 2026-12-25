@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0xB48.
 typedef struct btlActionWork_tag
@@ -23,7 +24,7 @@ OFFSET_ASSERT(btlActionWork_t, unk280, 640);
 OFFSET_ASSERT(btlActionWork_t, unkb40, 2880);
 
 /// Size 0x78.
-class btlUnitList
+class btlUnitList : public gfw::MemObject
 {
 public:
     fldNodeAllocOps *m_pAllocOps; ///< 0x8

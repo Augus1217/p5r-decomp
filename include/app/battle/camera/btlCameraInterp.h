@@ -4,6 +4,7 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/camera/btlCameraSequenceAnimation.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { 
 /// Size 0x90.
@@ -38,7 +39,7 @@ OFFSET_ASSERT(btl::CameraAnimation, m_fovyBefore, 132);
 OFFSET_ASSERT(btl::CameraAnimation, m_unk88, 136);
 
 /// Size 0x90.
-class btlCameraInterp
+class btlCameraInterp : public gfw::MemObject
 {
 public:
     f32 m_Time; ///< 0x8

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { namespace boss { 
 /// Size 0x58.
@@ -200,7 +201,7 @@ OFFSET_ASSERT(btlBossChallengeWideNodeOwner, nodeList, 56);
 OFFSET_ASSERT(btlBossChallengeWideNodeOwner, listHead, 64);
 
 /// Size 0x8.
-class btlBossWideNodeList
+class btlBossWideNodeList : public gfw::MemObject
 {
 public:
     virtual ~btlBossWideNodeList();

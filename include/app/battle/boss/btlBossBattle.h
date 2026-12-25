@@ -2,152 +2,43 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0x40.
-class btlBossBattle
+class btlBossBattle : public btl::Boss
 {
 public:
-    u8 m_unk8[44]; ///< 0x8
+    u8 m_unk28[12]; ///< 0x28
     bool m_bInitialized; ///< 0x34
     u8 m_unk35[3]; ///< 0x35
     s32 m_State; ///< 0x38
     u8 m_unk3c[4]; ///< 0x3C
 
     virtual ~btlBossBattle();
-    virtual void BossPlayEventSe();
-    virtual s64 BossIsActive();
-    virtual void HideModel();
     virtual void Initialize(btl::Package *pkg);
-    virtual s64 SortOrder(btl::Package *a0, btlBossUnitList *a1);
-    virtual void StartCharacterOrder(void *a0);
-    virtual btl::CameraController *ResetCamera();
-    virtual void CreateFormationFilename();
-    virtual void OnUpdate();
-    virtual s64 NopUpdate();
-    virtual void SetupBattle(btl::Package *a0);
     virtual bool IsInitialized();
-    virtual void OnDefeated();
-    virtual s64 NopReset();
-    virtual s64 NopInit();
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 Update();
-    virtual s64 NopFinish();
-    virtual s64 NopPause();
     virtual void OnReset();
-    virtual s64 NopStart();
-    virtual s64 ObjectCallIfFlag();
-    virtual s64 NopStop();
-    virtual void BuildTargetList(s64 a0, btlBossActionData *a1);
-    virtual s64 Finalize();
-    virtual s64 ApplyStage();
-    virtual s64 ActionStandby();
-    virtual s64 ActionAIStart();
-    virtual s64 ActionAIEnd();
-    virtual s64 BossProsecutorCalcEfficacy();
-    virtual s64 SetSkillLastAffect();
-    virtual s64 ActionEndTurn();
-    virtual s64 ActionEndInterrupt();
-    virtual s64 ActionDispatch();
-    virtual s64 ActionPrepare();
-    virtual s64 ActionReinforcement();
-    virtual s64 IsExtensionCheckHoldUp();
-    virtual s64 IsOccurrenceHoldUp();
-    virtual s64 IsMiss();
-    virtual s64 IsRecoveryDown();
-    virtual s64 IsPersonaPreparationAppearance();
-    virtual s64 SkillLookTarget();
-    virtual s64 SkillLookEmploy();
-    virtual s64 CreateSkillBEDEffectAndSEFilename();
-    virtual s64 IsLookingTargetOnCommandview();
-    virtual s64 NopClear();
-    virtual s64 HasValidTarget(s64 a0, btlAISelectAnchor *a1);
-    virtual bool IsTargetValid();
-    virtual void ClearTargets();
-    virtual s64 IsShowChantEffect();
-    virtual f64 GetTargetRate();
-    virtual s64 IsLoadExtension();
-    virtual s64 NopTick();
-    virtual s64 OnEnterNoop();
-    virtual s64 GetFlagOff();
-    virtual s64 GetTargetCount();
-    virtual s64 GetTargetLimit();
-    virtual s64 GetKindNone();
-    virtual s64 GetIndexNone();
-    virtual s64 AddTargetFlags(s64 a0, btlBossFlagQueryArg *a1, u32 a2);
-    virtual s64 OnExitNoop();
-    virtual s64 IsAvailable();
-    virtual s64 GetInvalidId();
-    virtual s64 GetFormationNone();
-    virtual s64 GetInvalidCollisionType();
-    virtual s64 OnDrawNoop();
-    virtual bool MatchTarget(btlBossMatchArg *a0);
-    virtual s64 IsVisible();
-    virtual s64 GetTargetResult();
-    virtual s64 GetSlotNone();
-    virtual s64 GetUnitNone();
-    virtual s64 OnUpdateNoop();
-    virtual s64 GetResultNone();
-    virtual s64 NoopThis();
-    virtual s64 ReturnArg(s64 a0, s64 a1, s64 a2);
-    virtual s64 ReturnZero();
-    virtual s64 ReturnZeroB();
-    virtual s64 ReturnZeroC();
-    virtual s64 IsEnemyTarget(btlBossTargetQueryArg *a0);
-    virtual s64 ReturnZeroE();
-    virtual s64 ReturnZeroF();
-    virtual s64 ReturnZeroG();
-    virtual s64 GetTargetPriority(s64 a0, btlBossResultQueryArg *a1);
-    virtual s64 ReturnZeroI();
-    virtual s64 NoopThisB();
-    virtual s64 ReturnOne();
-    virtual s64 ReturnZeroJ();
-    virtual s64 ReturnZeroK();
-    virtual s64 ReturnOneB();
-    virtual s64 ReturnZeroL();
-    virtual s64 ReturnOneC();
-    virtual bool IsUnitEnemyFlagClear(s64 a0, btlBossActionData *a1);
-    virtual s64 ReturnZeroM();
-    virtual s64 ReturnOneD();
-    virtual bool IsFlagUnset();
-    virtual void EmptyStrInitA();
-    virtual void EmptyStrInitB();
-    virtual void EmptyStrInitC();
-    virtual void EmptyStrInitD();
-    virtual void EmptyStrInitE();
-    virtual void EmptyStrInitF();
-    virtual s64 BossProsecutorIsEnemyEncounter(btlBossProsecutorUpdateWork *a0);
-    virtual void PlayEventCutscene(btlBossCutsceneArg *arg);
-    virtual s64 HoldUpResult();
-    virtual s64 Crossfade();
-    virtual s64 CalculateCamera();
-    virtual s64 GetCameraCollision();
-    virtual s64 ConvertCameraInvisibleFlags();
-    virtual s64 UpdateLocation();
-    virtual s64 IsAttackMovable();
-    virtual s64 IsFormationFree(s64 a0, s32 a1, s32 a2);
-    virtual s64 GetFormationData();
-    virtual s64 GetCollisionType();
-    virtual s64 AffectSkillEfficacy(s64 a0, s64 a1, s64 a2);
-    virtual f64 IsVictory();
-    virtual s64 IsResult();
-    virtual s64 PlayInfoSupport_Command();
-    virtual s64 StubFalseA();
-    virtual s64 StubTrueA();
-    virtual s64 StubTrueB();
-    virtual s64 Arg0SetValue(s32 a0);
-    virtual s64 Arg0GetValue();
-    virtual s64 StubFalseB();
-    virtual s64 StubFalseC();
-    virtual s64 StubVoidA();
-    virtual s64 StubFalseD();
-    virtual s64 StubVoidB();
-    virtual s64 StubFalseE();
-    virtual s64 TruncToU16(s64 a0);
-    virtual s64 Summon();
+    void SetupBattle(btl::Package *a0);
+    s64 SortOrder(btl::Package *a0, btlBossUnitList *a1);
+    void OnUpdate();
+    void BuildTargetList(s64 a0, btlBossActionData *a1);
+    s64 HasValidTarget(s64 a0, btlAISelectAnchor *a1);
+    bool IsTargetValid();
+    void ClearTargets();
+    f64 GetTargetRate();
+    s64 AddTargetFlags(s64 a0, btlBossFlagQueryArg *a1, u32 a2);
+    s64 GetTargetCount();
+    s64 GetTargetLimit();
+    s64 IsEnemyTarget(btlBossTargetQueryArg *a0);
+    s64 GetTargetPriority(s64 a0, btlBossResultQueryArg *a1);
+    void PlayEventCutscene(btlBossCutsceneArg *arg);
+    void OnDefeated();
+    void HideModel();
+    bool MatchTarget(btlBossMatchArg *a0);
+    s64 GetTargetResult();
 };
 SIZE_ASSERT(btlBossBattle, 64);
-OFFSET_ASSERT(btlBossBattle, m_unk8, 8);
+OFFSET_ASSERT(btlBossBattle, m_unk28, 40);
 OFFSET_ASSERT(btlBossBattle, m_bInitialized, 52);
 OFFSET_ASSERT(btlBossBattle, m_unk35, 53);
 OFFSET_ASSERT(btlBossBattle, m_State, 56);

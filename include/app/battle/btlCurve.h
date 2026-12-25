@@ -3,10 +3,11 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { 
 /// Size 0x40.
-class btlCurve
+class btlCurve : public gfw::MemObject
 {
 public:
     btl::btlCurve_8_t *m_pCurve; ///< 0x8

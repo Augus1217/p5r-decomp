@@ -2,9 +2,10 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0xC0.
-class btlDebugPanel
+class btlDebugPanel : public gfw::MemObject
 {
 public:
     u8 m_unk8[184]; ///< 0x8

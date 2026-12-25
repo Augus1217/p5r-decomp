@@ -2,9 +2,10 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0x8.
-class btlBossEnemyFirst
+class btlBossEnemyFirst : public gfw::MemObject
 {
 public:
     virtual ~btlBossEnemyFirst();

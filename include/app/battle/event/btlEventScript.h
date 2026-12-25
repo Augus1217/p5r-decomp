@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0xB8.
 typedef struct btlEventScriptProc_tag
@@ -92,7 +93,7 @@ OFFSET_ASSERT(btlEventScript, pLabel, 216);
 OFFSET_ASSERT(btlEventScript, pFree, 224);
 
 /// Size 0xE8.
-class btlResourceLoader
+class btlResourceLoader : public gfw::MemObject
 {
 public:
     u8 m_unk8[224]; ///< 0x8

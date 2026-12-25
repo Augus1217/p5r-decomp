@@ -2,10 +2,11 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { 
 /// Size 0x70.
-class ScreenFade
+class ScreenFade : public gfw::MemObject
 {
 public:
     u32 m_ShaderHandle; ///< 0x8

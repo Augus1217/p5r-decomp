@@ -2,149 +2,37 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0x38.
-class btlBossBcd0355
+class btlBossBcd0355 : public btl::Boss
 {
 public:
-    u8 m_unk8[44]; ///< 0x8
+    u8 m_unk28[12]; ///< 0x28
     s32 m_Count; ///< 0x34
 
     virtual ~btlBossBcd0355();
-    virtual void BossPlayEventSe();
-    virtual s64 BossIsActive();
-    virtual void OnSetup();
     virtual void Initialize(btl::Package *pkg);
-    virtual s64 SortOrder(btl::Package *a0, btlBossUnitList *a1);
-    virtual void StartCharacterOrder(void *a0);
-    virtual btl::CameraController *ResetCamera();
-    virtual void CreateFormationFilename();
-    virtual void HealUnits(btl::Package *a0);
-    virtual s64 NopUpdate();
     virtual void OnReset();
-    virtual s64 IsEnabled();
-    virtual s64 PhaseBeginning();
-    virtual s64 NopReset();
-    virtual s64 NopInit();
-    virtual s64 Update(btl::Package *a0, btlBossActionParam *a1);
-    virtual s64 IsReady();
-    virtual s64 Boss_Update();
-    virtual s64 NopFinish();
-    virtual s64 NopPause();
-    virtual void OnFinalize();
-    virtual s64 NopStart();
-    virtual s64 ObjectCallIfFlag();
-    virtual s64 NopStop();
-    virtual void RemoveDeadActors(btl::Package *a0, btlBossActionData *a1);
-    virtual s64 Finalize();
-    virtual s64 ApplyStage();
-    virtual s64 ActionStandby();
-    virtual s64 ActionAIStart();
-    virtual s64 ActionAIEnd();
-    virtual s64 BossProsecutorCalcEfficacy();
-    virtual s64 SetSkillLastAffect();
-    virtual s64 ActionEndTurn();
-    virtual s64 ActionEndInterrupt();
-    virtual s64 ActionDispatch();
-    virtual s64 ActionPrepare();
-    virtual s64 ActionReinforcement();
-    virtual s64 IsExtensionCheckHoldUp();
-    virtual s64 IsOccurrenceHoldUp();
-    virtual s64 IsMiss();
-    virtual s64 IsRecoveryDown();
-    virtual s64 IsPersonaPreparationAppearance();
-    virtual s64 SkillLookTarget();
-    virtual s64 SkillLookEmploy();
-    virtual s64 CreateSkillBEDEffectAndSEFilename();
-    virtual s64 IsLookingTargetOnCommandview();
-    virtual s64 NopClear();
-    virtual s64 IsSwitchToChantSkillExtensionAnimation();
-    virtual s64 GetPhase();
-    virtual s64 ChangeSkillExtensionAnimation();
-    virtual s64 IsShowChantEffect();
-    virtual f64 GetSkillShotTiming();
-    virtual s64 IsLoadExtension();
-    virtual s64 NopTick();
-    virtual s64 OnEnterNoop();
-    virtual s64 GetFlagOff();
+    s64 SortOrder(btl::Package *a0, btlBossUnitList *a1);
+    void HealUnits(btl::Package *a0);
+    void RemoveDeadActors(btl::Package *a0, btlBossActionData *a1);
+    s64 Update(btl::Package *a0, btlBossActionParam *a1);
+    void OnFinalize();
+    void CreateCutscene(btl::Package *pPkg);
+    s64 IsFlagSet();
+    s64 QueueCommand(btl::Package *a0, btlEncountSetup *a1);
+    s64 CheckDeadAction(btl::Package *a0, btlBossCheckState *a1);
+    bool CheckCylinderHit(f32 *pPos, btlBossCylinderState *a3);
+    void OnSetup();
+    virtual bool GetPhase();
     virtual s64 IsActive();
-    virtual s64 CheckDeadAction(btl::Package *a0, btlBossCheckState *a1);
-    virtual s64 GetKindNone();
-    virtual bool CheckCylinderHit(f32 *pPos, btlBossCylinderState *a3);
-    virtual s64 PassThroughU32(s64 a0, s64 a1, s64 a2);
-    virtual s64 OnExitNoop();
-    virtual s64 IsAvailable();
-    virtual s64 GetBossId();
-    virtual s64 GetFormationNone();
-    virtual s64 GetInvalidCollisionType();
-    virtual s64 OnDrawNoop();
-    virtual s64 IsFlagSet();
-    virtual s64 IsVisible();
-    virtual s64 GetPriority();
-    virtual s64 GetSlotNone();
-    virtual s64 QueueCommand(btl::Package *a0, btlEncountSetup *a1);
-    virtual s64 OnUpdateNoop();
-    virtual s64 GetResultNone();
-    virtual s64 NoopThis();
-    virtual s64 ReturnArg(s64 a0, s64 a1, s64 a2);
-    virtual s64 ReturnZero();
-    virtual s64 ReturnZeroB();
-    virtual s64 ReturnZeroC();
-    virtual s64 ReturnZeroD();
-    virtual s64 ReturnZeroE();
-    virtual s64 ReturnZeroF();
-    virtual s64 ReturnZeroG();
-    virtual s64 ReturnZeroH();
-    virtual s64 ReturnZeroI();
-    virtual s64 NoopThisB();
-    virtual s64 ReturnOne();
-    virtual s64 ReturnZeroJ();
-    virtual s64 ReturnZeroK();
-    virtual s64 ReturnOneB();
-    virtual s64 ReturnZeroL();
-    virtual s64 ReturnOneC();
-    virtual bool IsUnitEnemyFlagClear(s64 a0, btlBossActionData *a1);
-    virtual s64 ReturnZeroM();
-    virtual s64 ReturnOneD();
-    virtual bool IsFlagUnset();
-    virtual void EmptyStrInitA();
-    virtual void EmptyStrInitB();
-    virtual void EmptyStrInitC();
-    virtual void EmptyStrInitD();
-    virtual void EmptyStrInitE();
-    virtual void EmptyStrInitF();
-    virtual s64 BossProsecutorIsEnemyEncounter(btlBossProsecutorUpdateWork *a0);
-    virtual void CreateCutscene(btl::Package *pPkg);
-    virtual s64 HoldUpResult();
-    virtual s64 Crossfade();
-    virtual s64 CalculateCamera();
-    virtual s64 GetCameraCollision();
-    virtual s64 ConvertCameraInvisibleFlags();
-    virtual s64 UpdateLocation();
-    virtual s64 IsAttackMovable();
-    virtual s64 IsFormationFree(s64 a0, s32 a1, s32 a2);
-    virtual s64 GetFormationData();
-    virtual s64 GetCollisionType();
-    virtual s64 AffectSkillEfficacy(s64 a0, s64 a1, s64 a2);
-    virtual f64 IsVictory();
-    virtual s64 IsResult();
-    virtual s64 PlayInfoSupport_Command();
-    virtual s64 StubFalseA();
-    virtual s64 GetEventId();
-    virtual s64 StubTrueB();
-    virtual s64 Arg0SetValue(s32 a0);
-    virtual s64 Arg0GetValue();
-    virtual s64 StubFalseB();
-    virtual s64 StubFalseC();
-    virtual s64 StubVoidA();
-    virtual s64 StubFalseD();
-    virtual s64 StubVoidB();
-    virtual s64 StubFalseE();
-    virtual s64 TruncToU16(s64 a0);
-    virtual s64 Summon();
+    s64 GetBossId();
+    s64 GetPriority();
+    s64 GetEventId();
 };
 SIZE_ASSERT(btlBossBcd0355, 56);
-OFFSET_ASSERT(btlBossBcd0355, m_unk8, 8);
+OFFSET_ASSERT(btlBossBcd0355, m_unk28, 40);
 OFFSET_ASSERT(btlBossBcd0355, m_Count, 52);
 
 /// Size 0x10.

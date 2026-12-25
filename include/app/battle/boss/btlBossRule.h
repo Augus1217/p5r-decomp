@@ -2,9 +2,10 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0x8.
-class btlBossRule
+class btlBossRule : public gfw::MemObject
 {
 public:
     virtual ~btlBossRule();

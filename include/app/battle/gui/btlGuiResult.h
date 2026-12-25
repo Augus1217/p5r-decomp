@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 #ifdef __cplusplus
 /// Size 0x8.
@@ -259,7 +260,7 @@ OFFSET_ASSERT(btlGuiSystemBgmState, unk28, 40);
 
 #ifdef __cplusplus
 /// Size 0x20.
-class btlItemGroup
+class btlItemGroup : public gfw::MemObject
 {
 public:
     s64 m_pItems; ///< 0x8
@@ -282,7 +283,7 @@ OFFSET_ASSERT(btlItemGroup, m_unk1c, 28);
 
 #ifdef __cplusplus
 /// Size 0x20.
-class btlItemPool
+class btlItemPool : public gfw::MemObject
 {
 public:
     s64 m_pFree; ///< 0x8

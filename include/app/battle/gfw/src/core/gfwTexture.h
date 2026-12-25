@@ -2,10 +2,11 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace gfw { 
 /// Size 0x10.
-class Texture
+class Texture : public MemObject
 {
 public:
     u8 m_unk8[8]; ///< 0x8

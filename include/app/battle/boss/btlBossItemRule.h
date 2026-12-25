@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0x20.
 typedef struct btlBossActionCheck_tag
@@ -14,7 +15,7 @@ OFFSET_ASSERT(btlBossActionCheck, unk0, 0);
 OFFSET_ASSERT(btlBossActionCheck, pAction, 24);
 
 /// Size 0x38.
-class btlBossActionFilter
+class btlBossActionFilter : public gfw::MemObject
 {
 public:
     u8 m_ActionPointer[48]; ///< 0x8
@@ -223,7 +224,7 @@ OFFSET_ASSERT(btlBossInfoPackage, pActionList, 848);
 OFFSET_ASSERT(btlBossInfoPackage, pInfoSupport, 856);
 
 /// Size 0x8.
-class btlBossItemRule
+class btlBossItemRule : public gfw::MemObject
 {
 public:
     virtual ~btlBossItemRule();

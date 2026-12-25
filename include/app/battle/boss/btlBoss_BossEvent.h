@@ -2,10 +2,11 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { namespace boss { 
 /// Size 0x8.
-class BossEvent
+class BossEvent : public gfw::MemObject
 {
 public:
     virtual ~BossEvent();

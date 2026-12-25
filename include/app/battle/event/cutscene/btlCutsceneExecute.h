@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { namespace event { 
 /// Size 0x28.
@@ -183,7 +184,7 @@ OFFSET_ASSERT(btlPointerListItem, pNext, 32);
 OFFSET_ASSERT(btlPointerListItem, pLink, 40);
 
 /// Size 0x8.
-class btlToolCameraEditorComponentHelpList
+class btlToolCameraEditorComponentHelpList : public gfw::MemObject
 {
 public:
     virtual ~btlToolCameraEditorComponentHelpList();

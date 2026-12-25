@@ -4374,7 +4374,7 @@ OFFSET_ASSERT(btlGuiTalkSceneLink, pItem, 8);
 
 #ifdef __cplusplus
 /// Size 0x8.
-class btlGuiWarningList
+class btlGuiWarningList : public gfw::MemObject
 {
 public:
     virtual ~btlGuiWarningList();
@@ -6094,7 +6094,7 @@ OFFSET_ASSERT(btlAnimationNoList, count, 84);
 
 #ifdef __cplusplus
 /// Size 0x8.
-class btlAnimationNodeList
+class btlAnimationNodeList : public gfw::MemObject
 {
 public:
     virtual ~btlAnimationNodeList();
@@ -6360,7 +6360,7 @@ public:
     virtual s64 vf10();
     virtual void PhaseEnding(btl::Package *a0);
     virtual void PhaseUpdate(btl::Package *a0);
-    virtual s64 IsCreated();
+    virtual bool IsInitialized();
     virtual void PhaseBeginning(btl::Package *a0);
     virtual s64 vf15();
     virtual void UpdateTranslate(btlBoss_BANKNodePackage *a0);
@@ -6369,7 +6369,7 @@ public:
     virtual void Update(btl::Package *a0, f32 a1);
     virtual s64 OnDamageCalc(btlBossSaeDamageArg *a0, btlBossSaeDamageArg2 *a1, btl::action::Participate *a2);
     virtual s64 vf21();
-    virtual void CheckDead(btl::Package *pPackage, btlBossDeadParam *pParam);
+    virtual void OnReset();
     virtual void vf23(btl::Action *a0);
     virtual void TryActionEndTurn(btl::Package *pkg, btl::Action *pAction);
     virtual s64 vf25();
@@ -6417,7 +6417,7 @@ public:
     virtual s64 GetProgressId(btlBossLast1ProgressPackage *a0);
     virtual s64 vf68();
     virtual s64 CheckUnitId(btlBossBIdState *a0);
-    virtual s64 IsVisible();
+    virtual s64 IsActive();
     virtual s64 IsSuspended();
     virtual s64 PlayInfoSupportCommand(btlBossBANKPackageSlot *a0, btlBossBANKUnitAction *a1);
     virtual s64 vf73();
@@ -6848,7 +6848,7 @@ OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, pSmartLink, 2472);
 
 #ifdef __cplusplus
 /// Size 0x8.
-class btlBossBANKActionList
+class btlBossBANKActionList : public gfw::MemObject
 {
 public:
     virtual ~btlBossBANKActionList();
@@ -11236,7 +11236,7 @@ public:
         virtual ~Node();
     };
     /// Size 0x410.
-    class Path
+    class Path : public gfw::MemObject
     {
     public:
         gfw::Vec2 m_Points[128]; ///< 0x8
@@ -11419,7 +11419,7 @@ OFFSET_ASSERT(btl::control::RoutePath, m_unk524, 1316);
 
 #ifdef __cplusplus
 /// Size 0x8.
-class btlBossRouteRequest
+class btlBossRouteRequest : public gfw::MemObject
 {
 public:
     virtual ~btlBossRouteRequest();
@@ -12332,7 +12332,7 @@ public:
     struct Timeline_378_t;
     struct Timeline_40_t;
     /// Size 0x388.
-    class Timeline
+    class Timeline : public gfw::MemObject
     {
     public:
         s64 m_spSkillTimeline; ///< 0x8
@@ -12741,7 +12741,7 @@ OFFSET_ASSERT(btl::Skill::Timeline_40_t, m_pNext, 40);
 #ifdef __cplusplus
 namespace btl { 
 /// Size 0xD18.
-class Package
+class Package : public gfw::MemObject
 {
 public:
     gfw::SmartPointer<gfw::Scene> m_spScene; ///< 0x8
@@ -14944,7 +14944,7 @@ SIZE_ASSERT(btl::phase::Beginning, 8);
 #ifdef __cplusplus
 namespace btl { namespace phase { 
 /// Size 0x10.
-class Fight
+class Fight : public gfw::MemObject
 {
 public:
     u8 m_unk8[8]; ///< 0x8
@@ -15825,7 +15825,7 @@ OFFSET_ASSERT(btlPinchTransitionContext, unk1360, 4960);
 
 #ifdef __cplusplus
 /// Size 0x8.
-class btlBossNodeListBoss
+class btlBossNodeListBoss : public gfw::MemObject
 {
 public:
     virtual ~btlBossNodeListBoss();
@@ -15849,7 +15849,7 @@ OFFSET_ASSERT(btlBossNode_t, count, 16);
 
 #ifdef __cplusplus
 /// Size 0x8.
-class btlBossSlot
+class btlBossSlot : public gfw::MemObject
 {
 public:
     virtual ~btlBossSlot();
@@ -15860,7 +15860,7 @@ SIZE_ASSERT(btlBossSlot, 8);
 
 #ifdef __cplusplus
 /// Size 0x2628.
-class btlBossSlotFormation
+class btlBossSlotFormation : public gfw::MemObject
 {
 public:
     s64 m_pHandler; ///< 0x8
@@ -15942,7 +15942,7 @@ OFFSET_ASSERT(btlBossSlotFormation, m_pSub, 9760);
 
 #ifdef __cplusplus
 /// Size 0x8.
-class btlNoopObject
+class btlNoopObject : public gfw::MemObject
 {
 public:
     virtual ~btlNoopObject();
@@ -15952,7 +15952,7 @@ SIZE_ASSERT(btlNoopObject, 8);
 
 #ifdef __cplusplus
 /// Size 0x8.
-class btlNullObject
+class btlNullObject : public gfw::MemObject
 {
 public:
     virtual ~btlNullObject();
@@ -16002,7 +16002,7 @@ OFFSET_ASSERT(btlRouteUnitRef, pUnit, 24);
 
 #ifdef __cplusplus
 /// Size 0x8.
-class btlTaskQueue
+class btlTaskQueue : public gfw::MemObject
 {
 public:
     virtual ~btlTaskQueue();
@@ -17603,7 +17603,7 @@ OFFSET_ASSERT(btl::Gui_8D0_u, q, 0);
 #ifdef __cplusplus
 namespace btl { 
 /// Size 0xAF0.
-class Gui
+class Gui : public gfw::MemObject
 {
 public:
     btl::CommandPanel *m_pCommandPanel; ///< 0x8
@@ -19184,7 +19184,7 @@ OFFSET_ASSERT(btl::ScriptCommand::stCutScene_30_t, unk8, 8);
 
 #ifdef __cplusplus
 /// Size 0x8.
-class btlCutsceneList
+class btlCutsceneList : public gfw::MemObject
 {
 public:
     virtual ~btlCutsceneList();

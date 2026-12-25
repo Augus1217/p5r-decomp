@@ -2,10 +2,11 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { namespace event { 
 /// Size 0x428.
-class CutsceneData
+class CutsceneData : public gfw::MemObject
 {
 public:
     u8 m_header[4]; ///< 0x8

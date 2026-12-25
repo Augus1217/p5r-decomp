@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0x80.
 struct btlBossActorBody_t
@@ -72,7 +73,7 @@ SIZE_ASSERT(btlBossActorPool, 8);
 OFFSET_ASSERT(btlBossActorPool, unk0, 0);
 
 /// Size 0x38.
-class btlBossController
+class btlBossController : public gfw::MemObject
 {
 public:
     u8 m_unk8[48]; ///< 0x8

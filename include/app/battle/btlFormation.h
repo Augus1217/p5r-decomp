@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0x10.
 typedef struct btlFormationSlotState_tag
@@ -17,7 +18,7 @@ OFFSET_ASSERT(btlFormationSlotState, unk9, 9);
 
 namespace btl { 
 /// Size 0x15C20.
-class Formation
+class Formation : public gfw::MemObject
 {
 public:
     struct Type;
@@ -49,7 +50,7 @@ OFFSET_ASSERT(btl::Formation, field_10, 16);
 OFFSET_ASSERT(btl::Formation, field_15c10, 89104);
 
 /// Size 0x8.
-class btlBossActorList
+class btlBossActorList : public gfw::MemObject
 {
 public:
     virtual void FormationUnitListNodeDtor();

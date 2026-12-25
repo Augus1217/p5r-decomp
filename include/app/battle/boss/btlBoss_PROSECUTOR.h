@@ -67,9 +67,10 @@ public:
     virtual s64 SetRate(btlBossProsecutorRateCtx *a0, f32 a1);
     virtual void Order(btl::Package *pkg, btl::Action *pAction);
     virtual void CalcEfficacy(btl::CalcEfficacyResult *pResult, btl::Package *pkg, btl::Action *pAction);
-    virtual void OnReset();
+    virtual s64 vf135();
     virtual s64 Load(btl::Package *a0);
     bool IsReady();
+    virtual void OnReset();
     void PhaseBeginning(btlBossProsecutorPhaseBegin *a0);
     virtual s64 ActionStandby(btl::Package *a0, btl::Action *a1);
     virtual s64 ActionAIStart(btl::Package *a0, btl::Action *a1);

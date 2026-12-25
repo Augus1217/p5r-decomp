@@ -2,10 +2,11 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { namespace boss { 
 /// Size 0x80.
-class UIENEMY
+class UIENEMY : public gfw::MemObject
 {
 public:
     s64 m_pVtbl; ///< 0x8

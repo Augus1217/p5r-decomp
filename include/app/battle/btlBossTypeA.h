@@ -19,7 +19,7 @@ public:
     void ReleaseEntries(btlBossReleaseState *a0);
     s64 IsSkippable();
     bool IsHeroTarget(s64 pkg, btlBossActionData *spAction);
-    s64 IsActive();
+    virtual s64 IsActive();
     virtual s64 IsFinished();
 };
 }

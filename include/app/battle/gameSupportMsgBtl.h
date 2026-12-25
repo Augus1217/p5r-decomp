@@ -2,9 +2,10 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 /// Size 0x8.
-class btlLinkList
+class btlLinkList : public gfw::MemObject
 {
 public:
     virtual ~btlLinkList();
@@ -67,7 +68,7 @@ OFFSET_ASSERT(btlSupportUnitList, unk8, 8);
 OFFSET_ASSERT(btlSupportUnitList, pHead, 32);
 
 /// Size 0x8.
-class btlWideNodeList
+class btlWideNodeList : public gfw::MemObject
 {
 public:
     virtual ~btlWideNodeList();

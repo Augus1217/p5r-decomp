@@ -18,12 +18,12 @@ public:
     virtual ~BossEvent();
     virtual void Initialize(btl::Package *pkg);
     virtual void CreateFormationFilename(btl::Package *pkg);
-    virtual void CheckDead(btl::Package *pPackage, btlBossDeadParam *pParam);
     virtual void CreateEventCutscene(btlBossCutsceneParam *pParam);
     s64 SortOrder(s64 a0, btlBossUnitList *a1);
     void AnalyzeOpenAttribute(btlBossUnitUpdateParam *a0);
     s64 CheckUnitProc(btl::Package *a0, btlBossEventProcParam *a1);
     s64 SetupActions(btl::Package *a0, btlBossSetupActionsParam *a1);
+    void CheckDead(btl::Package *pPackage, btlBossDeadParam *pParam);
     void CheckUnitEvent(btl::Package *a0, btlBossActionData *a1);
     s64 IsTrue();
     s64 IsFalse();

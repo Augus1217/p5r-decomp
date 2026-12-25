@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { 
 /// Size 0x30.
@@ -49,7 +50,7 @@ OFFSET_ASSERT(btl::CommandPanel_10_u, q, 0);
 
 namespace btl { 
 /// Size 0xA8.
-class CommandPanel
+class CommandPanel : public gfw::MemObject
 {
 public:
     s32 m_State; ///< 0x8
