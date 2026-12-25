@@ -8,7 +8,24 @@
 #include "app/script/scrTraceCode.h"
 #include "app/data/datGlobal.h"
 
+#ifdef NON_MATCHING
+// 5/29 words differ
+s32 cmmCommand_CMM_OPEN(void)
+{
+    u32 id = scrGetIntPara(0);
+    if (!id) {
+        id = cmmGetActiveID();
+    }
+    if (cmmChkExist(cmmRemapIdByFlag(id))) {
+        return 1;
+    }
+    cmmCommunityActivateSkill(cmmRemapIdByFlag(id));
+    return 1;
+}
+#else
 INCLUDE_ASM(cmmCommand_CMM_OPEN);
+#endif
+
 s32 cmmCommand_CMM_EXIST(void)
 {
     s32 id = scrGetIntPara(0);
@@ -60,8 +77,44 @@ s32 cmmCommand_CMM_CHK_LVUP(void)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 6/21 words differ
+s32 cmmCommand_CMM_ADD_POINT(void)
+{
+    s32 id = scrGetIntPara(0);
+    s32 point = scrGetIntPara(1);
+    if (!id) {
+        id = cmmGetActiveID();
+    }
+    cmmAddPointAlt(cmmRemapIdByFlag(id), point);
+    return 1;
+}
+#else
 INCLUDE_ASM(cmmCommand_CMM_ADD_POINT);
+#endif
+
+#ifdef NON_MATCHING
+// 7/35 words differ
+s32 cmmCommand_CMM_ADD_POINT_ID(void)
+{
+    s32 id = scrGetIntPara(0);
+    s32 point = scrGetIntPara(1);
+    s32 type = scrGetIntPara(2);
+    if (scrGetScriptTimer()) {
+        if (!(cmmCommunityIsActive() & 1)) {
+            return 1;
+        }
+    } else {
+        if (!(cmmCommunityAddPointId(0, (u16)cmmRemapIdByFlag(id), point, type) & 1)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(cmmCommand_CMM_ADD_POINT_ID);
+#endif
+
 INCLUDE_ASM(cmmCommand_CMM_ADD_POINT_ID_ST);
 INCLUDE_ASM(cmmCommand_CMM_SYNC_POINT_ID_ST);
 INCLUDE_ASM(cmmCommand_CMM_SET_INVITE_COUNT);
@@ -246,12 +299,23 @@ s32 cmmCommand_CMM_FRIEND(void)
     cmmCommunityFriendUpdate(cmmRemapIdByFlag(id));
     return 1;
 }
+
 #else
 INCLUDE_ASM(cmmCommand_CMM_FRIEND);
 #endif
 
 INCLUDE_ASM(cmmCommand_CMM_CHK_EVENT);
-INCLUDE_ASM(cmmCommand_CMM_ACTIVE);
+s32 cmmCommand_CMM_ACTIVE(void)
+{
+    u16 id = cmmRemapIdByFlag(scrGetIntPara(0));
+    if (id) {
+        cmmStartActive(id);
+    } else {
+        cmmKillActive();
+    }
+    return 1;
+}
+
 INCLUDE_ASM(cmmCommand_CMM_GET_LOVER_HIGH);
 #ifdef NON_MATCHING
 // 3/14 words differ
@@ -264,6 +328,7 @@ s32 cmmCommand_CMM_CHK_ARCANA_PSSTOCK(void)
     scrSetIntReturnValue(cmmGetIDtoPS(id));
     return 1;
 }
+
 #else
 INCLUDE_ASM(cmmCommand_CMM_CHK_ARCANA_PSSTOCK);
 #endif

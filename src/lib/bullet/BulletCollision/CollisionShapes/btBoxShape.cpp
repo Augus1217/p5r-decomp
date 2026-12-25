@@ -31,6 +31,7 @@ void btBoxShape::calculateLocalInertia(f32 a0, btVector3 &a1) const
     a1.m_floats[1] = ry;
     a1.m_floats[2] = rz;
 }
+
 #else
 INCLUDE_ASM(_ZNK10btBoxShape21calculateLocalInertiaEfR9btVector3);
 #endif
@@ -43,6 +44,7 @@ const char *btBoxShape::getName() const
 {
     return "Box";
 }
+
 #else
 INCLUDE_ASM(_ZNK10btBoxShape7getNameEv);
 #endif
@@ -67,6 +69,7 @@ f32 btBoxShape::setMargin(f32 a0)
     m_implicitShapeDimensions.m_floats[3] = 0.0f;
     return m_implicitShapeDimensions.m_floats[2];
 }
+
 #else
 INCLUDE_ASM(_ZN10btBoxShape9setMarginEf);
 #endif
@@ -90,6 +93,7 @@ void btBoxShape::batchedUnitVectorGetSupportingVertexWithoutMargin(btVector3 con
         pOut->m_floats[2] = z;
     }
 }
+
 #else
 INCLUDE_ASM(_ZNK10btBoxShape49batchedUnitVectorGetSupportingVertexWithoutMarginEPK9btVector3PS0_i);
 #endif
@@ -143,6 +147,7 @@ void btBoxShape::getPreferredPenetrationDirection(s32 a0, btVector3 &a1) const
         break;
     }
 }
+
 #else
 INCLUDE_ASM(_ZNK10btBoxShape32getPreferredPenetrationDirectionEiR9btVector3);
 #endif
@@ -158,12 +163,53 @@ s32 btBoxShape::getNumEdges() const
 }
 
 INCLUDE_ASM(_ZNK10btBoxShape7getEdgeEiR9btVector3S1_);
+#ifdef NON_MATCHING
+// 26/28 words differ
+f32 btBoxShape::getVertex(s32 a0, btVector3 &a1) const
+{
+    f32 x = m_implicitShapeDimensions.m_floats[0];
+    f32 y = m_implicitShapeDimensions.m_floats[1];
+    f32 z = m_implicitShapeDimensions.m_floats[2];
+    a1.m_floats[3] = 0.0f;
+    a1.m_floats[0] = x * (f32)!(a0 & 1) - x * (f32)(a0 & 1);
+    a1.m_floats[1] = y * (f32)((a0 & 2) == 0) - y * (f32)((a0 >> 1) & 1);
+    f32 result = z * (f32)((a0 & 4) == 0) - z * (f32)((a0 >> 2) & 1);
+    a1.m_floats[2] = result;
+    return result;
+}
+#else
 INCLUDE_ASM(_ZNK10btBoxShape9getVertexEiR9btVector3);
+#endif
+
 s32 btBoxShape::getNumPlanes() const
 {
     return 6;
 }
 
 INCLUDE_ASM(_ZNK10btBoxShape8getPlaneER9btVector3S1_i);
-INCLUDE_ASM(_ZNK10btBoxShape8isInsideERK9btVector3f);
+bool btBoxShape::isInside(btVector3 const &a0, f32 a1) const
+{
+    if (!(a0.m_floats[0] <= m_implicitShapeDimensions.m_floats[0] + a1))
+    {
+        return false;
+    }
+    if (!(a0.m_floats[0] >= -m_implicitShapeDimensions.m_floats[0] - a1))
+    {
+        return false;
+    }
+    if (!(a0.m_floats[1] <= m_implicitShapeDimensions.m_floats[1] + a1))
+    {
+        return false;
+    }
+    if (!(a0.m_floats[1] >= -m_implicitShapeDimensions.m_floats[1] - a1))
+    {
+        return false;
+    }
+    if (!(a0.m_floats[2] <= m_implicitShapeDimensions.m_floats[2] + a1))
+    {
+        return false;
+    }
+    return a0.m_floats[2] >= -m_implicitShapeDimensions.m_floats[2] - a1;
+}
+
 INCLUDE_ASM(_ZNK10btBoxShape16getPlaneEquationER9btVector4i);

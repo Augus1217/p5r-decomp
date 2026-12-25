@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/community/cmmMisc.h"
+#include "app/community/cmmCommunity.h"
 
 INCLUDE_ASM(cmmMiscDrawEffectSprites);
 INCLUDE_ASM(cmmMiscDrawEffectSprite);
@@ -44,7 +45,20 @@ INCLUDE_ASM(cmmMiscResolveId);
 INCLUDE_ASM(cmmChkPromise);
 INCLUDE_ASM(cmmGetNextPromiseDay);
 INCLUDE_ASM(cmmGetIDCall);
+#ifdef NON_MATCHING
+// 6/8 words differ
+void cmmMiscClearRecordCount(u16 a0)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(a0);
+    if (entry)
+    {
+        entry->rank = 0;
+    }
+}
+#else
 INCLUDE_ASM(cmmMiscClearRecordCount);
+#endif
+
 INCLUDE_ASM(cmmMiscSetRecordCount);
 INCLUDE_ASM(cmmMiscCountUpReverseDay);
 INCLUDE_ASM(cmmMiscNoop);
@@ -62,7 +76,11 @@ s64 cmmMoGetDayWorkReceive(void)
 }
 
 
-INCLUDE_ASM(cmmMoChkDay);
+s32 cmmMoChkDay(u32 days)
+{
+    return cmmMoGetDayIndex(days) != -1;
+}
+
 INCLUDE_ASM(cmmMoChkDayReceive);
 INCLUDE_ASM(cmmMoGetMoney);
 s32 cmmMoSetItem()

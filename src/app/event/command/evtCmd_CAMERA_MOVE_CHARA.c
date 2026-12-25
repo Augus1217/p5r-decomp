@@ -2,6 +2,12 @@
 #include "app/event/command/evtCmd_CAMERA_MOVE_CHARA.h"
 #include "app/event/evtMisc.h"
 #include "app/event/command/evtCmd_MODEL_ATTACH.h"
+#include "app/event/evtFileCommand.h"
+#include "app/event/evtCharaCamera.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/utility/utlMover.h"
+#include "app/event/command/evtCmd_MODEL_TURN.h"
+#include "app/event/evtMisc.h"
 
 void evtFileParamOutput_CAMERA_MOVE_CHARA(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType)
 {
@@ -15,6 +21,13 @@ void evtFileParamOutput_CAMERA_MOVE_CHARA(void *a_pBuffer, evtFileCommandData_s 
 
 INCLUDE_ASM(evtCommandRequest_CAMERA_MOVE_CHARA);
 INCLUDE_ASM(evtCommandUpdate_CAMERA_MOVE_CHARA);
-INCLUDE_ASM(evtCommandDestroy_CAMERA_MOVE_CHARA);
+void evtCommandDestroy_CAMERA_MOVE_CHARA(evtCommandWork_s *work)
+{
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 INCLUDE_ASM(evtCameraMoveCharaInit);
 INCLUDE_ASM(evtFileParamInput_CAMERA_MOVE_CHARA);

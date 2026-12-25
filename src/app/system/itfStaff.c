@@ -13,7 +13,13 @@ s32 itfStaffRollTableGetEntryCount(itfStaffRollCountTable *a0)
     return a0->num;
 }
 
-INCLUDE_ASM(itfStaffRollTableGetCode);
+s32 itfStaffRollTableGetCode(itfStaffRollCodeTable *a0, s32 a1)
+{
+    u8 *pCode = (u8 *)a0->pCode;
+
+    return pCode[a1];
+}
+
 s32 itfStaffRollTableGetLineCount(u32 * pType)
 {
     return *pType;
@@ -24,8 +30,30 @@ s32 itfStaffRollTableGetSplitLine(itfStaffRollCodeTable *a0)
     return a0->num;
 }
 
-INCLUDE_ASM(itfStaffRollResourcesInit);
+void itfStaffRollResourcesInit(itfStaffRollResources_t *a0, s16 a1)
+{
+    itfStaffRollResources = a0;
+    a0->flags = 0;
+    a0->state = 0;
+    a0->mode = a1;
+}
+
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 itfStaffRollResourcesIsDone(void)
+{
+    itfStaffRollResources_t *pResources = (itfStaffRollResources_t *)itfStaffRollResources;
+
+    if (pResources)
+    {
+        return (u8)pResources->flags & 1;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(itfStaffRollResourcesIsDone);
+#endif
+
 INCLUDE_ASM(itfStaffRollResourcesFree);
 INCLUDE_ASM(itfStaffRollLoadUpdate);
 INCLUDE_ASM(itfStaffRollGetTable);
@@ -76,8 +104,27 @@ s64 itfStaffRollGetRectColor(void)
 INCLUDE_ASM(itfStaffRollEffectInit);
 INCLUDE_ASM(itfFreeStaffRollBuffers);
 INCLUDE_ASM(itfStaffRollInitScroll);
-INCLUDE_ASM(itfStaffRollEffectDisable);
-INCLUDE_ASM(itfStaffRollEffectIsDone);
+void itfStaffRollEffectDisable(void)
+{
+    itfStaffRollEffect *pEffect = (itfStaffRollEffect *)itfStaffRollEffectWork;
+
+    if (pEffect)
+    {
+        pEffect->flags &= ~1;
+    }
+}
+
+s32 itfStaffRollEffectIsDone(void)
+{
+    itfStaffRollEffect *pEffect = (itfStaffRollEffect *)itfStaffRollEffectWork;
+
+    if (pEffect && ((u8)pEffect->flags & 1))
+    {
+        return 0;
+    }
+    return 1;
+}
+
 INCLUDE_ASM(itfStaffRollUpdate);
 INCLUDE_ASM(itfStaffRollDraw);
 INCLUDE_ASM(itfStaffRollEffectSetFlag);

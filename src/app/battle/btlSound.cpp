@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/btlSound.h"
 #include "app/sound/soundManager.h"
+#include "app/battle/btlPackage.h"
 
 INCLUDE_ASM(btlSoundCheckPrepare);
 INCLUDE_ASM(btlSoundUpdate);
@@ -20,6 +21,7 @@ void btl::SkillSE::StopCut1(u32 handle)
     }
     stopSndMng(8, id);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7SkillSE8StopCut1Ej);
 #endif
@@ -35,6 +37,7 @@ char btl::SkillSE::IsPlayingCut1(u32 handle)
     }
     return chkPlayingSndMng(8, id, 0);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7SkillSE13IsPlayingCut1Ej);
 #endif

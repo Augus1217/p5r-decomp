@@ -4,6 +4,7 @@
 #include "app/camp/cmpDrawHelp.h"
 #include "app/camp/cmpDraw.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(btlEnemyAnalyzeCreate);
 INCLUDE_ASM(btlEnemyAnalyzeUpdate);
@@ -19,7 +20,21 @@ void btlEnemyAnalyzeSetValue(void **pSlot, void *a1)
 }
 
 INCLUDE_ASM(btlEnemyAnalyzeGetUnitByIndex);
+#ifdef NON_MATCHING
+// 2/10 words differ
+gfdTask *btlEnemyAnalyzeGetStatusPanel(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("BTL_ENEMY_ANALYZE");
+    if (pTask)
+    {
+        return reinterpret_cast<gfdTask *>(pTask->workData->pEffect);
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(btlEnemyAnalyzeGetStatusPanel);
+#endif
+
 INCLUDE_ASM(btlEnemyAnalyzeIsShown);
 INCLUDE_ASM(btlEnemyAnalyzeSetupInfo);
 INCLUDE_ASM(btlEnemyAnalyzeSetupSkills);

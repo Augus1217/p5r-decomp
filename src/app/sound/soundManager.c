@@ -9,8 +9,21 @@ INCLUDE_ASM(soundManagerGetBank);
 INCLUDE_ASM(freeSndMngReadFile);
 INCLUDE_ASM(setParamReadTypeAcb);
 INCLUDE_ASM(setParamReadTypeAcbAwb);
-INCLUDE_ASM(chkSndMngReadFile);
-INCLUDE_ASM(soundManagerCheckBankLoaded);
+char chkSndMngReadFile(s32 bankId)
+{
+    s32 entryCount = soundManagerGetBank(bankId, NULL)->entryCount;
+    if (entryCount != 3 && entryCount != 0)
+    {
+        return 0;
+    }
+    return 1;
+}
+
+s32 soundManagerCheckBankLoaded(s32 acbTypeId)
+{
+    return soundManagerGetBank(acbTypeId, NULL)->entryCount != 0;
+}
+
 INCLUDE_ASM(chkPlayingSndMng);
 INCLUDE_ASM(createPlayerSndMng);
 INCLUDE_ASM(releasePlayerSndMng);
@@ -70,6 +83,7 @@ s64 soundManagerPlayHandler2(s32 playerIdx, soundManagerPlayRequestView *a1, u32
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(soundManagerPlayHandler2);
 #endif
@@ -82,6 +96,7 @@ s64 soundManagerPlayHandlerA(s32 playerIdx, soundManagerPlaySimpleView *a1, u32 
     __reqSoundAdx2withStartTime(playerIdx, a2, a1->startTime, a4 & 1, 0);
     return 0;
 }
+
 #else
 INCLUDE_ASM(soundManagerPlayHandlerA);
 #endif
@@ -133,6 +148,7 @@ s64 soundManagerPlayHandler3(s32 playerIdx, soundManagerPlayRequestView *a1, u32
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(soundManagerPlayHandler3);
 #endif
@@ -145,6 +161,7 @@ s64 soundManagerPlayHandlerB(s32 playerIdx, soundManagerPlaySimpleView2 *a1, u32
     __reqSoundAdx2withStartTime(playerIdx, a2, a1->startTime, a4 & 1, 0);
     return 0;
 }
+
 #else
 INCLUDE_ASM(soundManagerPlayHandlerB);
 #endif
@@ -196,6 +213,7 @@ s64 soundManagerPlayHandler4(s32 playerIdx, soundManagerPlayRequestView *a1, u32
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(soundManagerPlayHandler4);
 #endif
@@ -223,4 +241,8 @@ INCLUDE_ASM(soundManagerGetCueLength);
 INCLUDE_ASM(soundEAB840);
 INCLUDE_ASM(soundChkCueLengthUnknown);
 INCLUDE_ASM(soundEAB890);
-INCLUDE_ASM(soundEAB8A0);
+void soundEAB8A0(u32 *a0, u32 *a1)
+{
+    *a0 = 0;
+    *a1 = 0;
+}

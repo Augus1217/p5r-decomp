@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "lib/bullet/BulletCollision/BroadphaseCollision/btQuantizedBvh.h"
+#include "lib/bullet/BulletCollision/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver.h"
 
 INCLUDE_ASM(_ZN14btQuantizedBvhD2Ev);
 INCLUDE_ASM(_ZN14btQuantizedBvhD0Ev);
@@ -12,8 +13,30 @@ INCLUDE_ASM(bulletOverlapPairsReport);
 INCLUDE_ASM(bulletTraverseAabbOverlap);
 INCLUDE_ASM(bulletChildListCastRay);
 INCLUDE_ASM(bulletRaycastStateTraverse);
-INCLUDE_ASM(bulletRayReportOverlap);
-INCLUDE_ASM(bulletConvexReportOverlap);
+u64 bulletRayReportOverlap(bulletUpdateState *a0, s64 callback, f32 *rayFrom, f32 *rayTo)
+{
+    gameVec3Ref min = {};
+    gameVec3Ref max = {};
+    if (a0->enabled)
+    {
+        return bulletRaycastStateTraverse((bulletRaycastState *)a0, (bulletRayCallback *)callback, (gameVec3Ref *)rayFrom,
+                                          (gameVec3Ref *)rayTo, &min, &max, 0, a0->count);
+    }
+    return bulletChildListCastRay((bulletChildList *)a0, (bulletChildCallback *)callback, (gameVec3Ref *)rayFrom,
+                                  (gameVec3Ref *)rayTo, &min, &max);
+}
+
+u64 bulletConvexReportOverlap(bulletUpdateState *a0, s64 callback, f32 *from, f32 *to, f32 *aabbMin, f32 *aabbMax)
+{
+    if (a0->enabled)
+    {
+        return bulletRaycastStateTraverse((bulletRaycastState *)a0, (bulletRayCallback *)callback, (gameVec3Ref *)from,
+                                          (gameVec3Ref *)to, (gameVec3Ref *)aabbMin, (gameVec3Ref *)aabbMax, 0, a0->count);
+    }
+    return bulletChildListCastRay((bulletChildList *)a0, (bulletChildCallback *)callback, (gameVec3Ref *)from,
+                                  (gameVec3Ref *)to, (gameVec3Ref *)aabbMin, (gameVec3Ref *)aabbMax);
+}
+
 INCLUDE_ASM(_ZNK14btQuantizedBvh9serializeEPvjb);
 INCLUDE_ASM(_ZN14btQuantizedBvh17deSerializeDoubleER24btQuantizedBvhDoubleData);
 INCLUDE_ASM(_ZN14btOptimizedBvh14loadDoubleDataEP32bulletOptimizedBvhDoubleData_tag);

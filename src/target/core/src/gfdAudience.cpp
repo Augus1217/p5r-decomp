@@ -11,8 +11,18 @@ INCLUDE_ASM(gfdAudienceNetworkEnsure);
 INCLUDE_ASM(gfdAudienceReceptionStart);
 INCLUDE_ASM(gfdAudienceDrawProc);
 INCLUDE_ASM(gfdAudienceTaskDestroy);
-INCLUDE_ASM(gfdAudienceIsActive);
-INCLUDE_ASM(gfdAudienceRequestStop);
+s32 gfdAudienceIsActive(void)
+{
+    return gfdAudienceState != nullptr && *(s32 *)gfdAudienceState == 2;
+}
+
+void gfdAudienceRequestStop(void)
+{
+    if (gfdAudienceState != nullptr) {
+        ((gfdAudienceSourceState *)gfdAudienceState)->unk0[4] = 1;
+    }
+}
+
 INCLUDE_ASM(gfdAudienceIsReceptionStarted);
 INCLUDE_ASM(gfdAudienceSetDrawFlag);
 INCLUDE_ASM(_ZN16gameAudienceDrawD1Ev);

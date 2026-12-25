@@ -63,6 +63,7 @@ f32 btCylinderShape::getAabb(btTransform const &a0, btVector3 &a1, btVector3 &a2
     a2.m_floats[3] = 0.0f;
     return result;
 }
+
 #else
 INCLUDE_ASM(_ZNK15btCylinderShape7getAabbERK11btTransformR9btVector3S4_);
 #endif
@@ -113,6 +114,7 @@ void btCylinderShape::calculateLocalInertia(f32 a0, btVector3 &a1) const
     a1.m_floats[1] = k * (x2 + z2);
     a1.m_floats[2] = k * (x2 + y2);
 }
+
 #else
 INCLUDE_ASM(_ZNK15btCylinderShape21calculateLocalInertiaEfR9btVector3);
 #endif
@@ -137,6 +139,7 @@ const char *btCylinderShape::getName() const
 {
     return "CylinderY";
 }
+
 #else
 INCLUDE_ASM(_ZNK15btCylinderShape7getNameEv);
 #endif
@@ -187,6 +190,7 @@ f32 btCylinderShape::setMargin(f32 a0)
     m_implicitShapeDimensions.m_floats[3] = 0.0f;
     return result;
 }
+
 #else
 INCLUDE_ASM(_ZN15btCylinderShape9setMarginEf);
 #endif
@@ -224,6 +228,7 @@ f32 btCylinderShape::getRadius() const
     self->getMargin();
     return x + mx;
 }
+
 #else
 INCLUDE_ASM(_ZNK15btCylinderShape9getRadiusEv);
 #endif

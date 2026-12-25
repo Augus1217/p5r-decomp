@@ -5,5 +5,15 @@ INCLUDE_ASM(_ZN14appSaveAnalyze9SetBufferEPvm);
 INCLUDE_ASM(_ZN14appSaveAnalyze7GetSizeEv);
 INCLUDE_ASM(_ZN14appSaveAnalyze5StoreEv);
 INCLUDE_ASM(_ZN14appSaveAnalyze4LoadEv);
-INCLUDE_ASM(_ZN14appSaveAnalyze10SwapEndianEv);
+u32 *appSaveAnalyze::SwapEndian()
+{
+    u32 *data = reinterpret_cast<u32 *>(m_pBuffer);
+    if (data != nullptr)
+    {
+        appSaveSwapTripleTables(data);
+        return reinterpret_cast<u32 *>(1);
+    }
+    return data;
+}
+
 INCLUDE_ASM(appSaveSwapTripleTables);

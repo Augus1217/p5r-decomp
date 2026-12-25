@@ -32,6 +32,7 @@ f32 utlKeyHelpCalcSlotRect(utlKeyHelpSlotRef *a0, s64 *a1, f32 a2)
     a0->dispBottom = y;
     return y;
 }
+
 #else
 INCLUDE_ASM(utlKeyHelpCalcSlotRect);
 #endif
@@ -56,11 +57,40 @@ void utlKeyHelpSetSwitchQuery(utlSwitchQuery *a0, s64 *a1, s32 a2, s32 a3, s32 a
     a0->index = a3;
     a0->isEnabled = a4;
 }
+
 #else
 INCLUDE_ASM(utlKeyHelpSetSwitchQuery);
 #endif
 
+#ifdef NON_MATCHING
+// 7/59 words differ
+f32 *fldSelectRectSetFromSprite(void **a1, void **a2)
+{
+    f32 v[8];
+    f32 x;
+    f32 y;
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 0) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 0);
+    v[0] = x;
+    v[1] = y / 1080.0f;
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 2) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 2);
+    v[2] = x;
+    v[3] = y / 1080.0f;
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 3) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 3);
+    v[4] = x;
+    v[5] = y / 1080.0f;
+    x = sprMainGetVertexPosX((sprMainSpriteInstance *)*a2, 1) / 1920.0f;
+    y = sprMainGetVertexPosY((sprMainSpriteInstance *)*a2, 1);
+    v[6] = x;
+    v[7] = y / 1080.0f;
+    return fldSelectRectSetVertices(*a1, (fldKeyhelpSlotRef *)v, 4);
+}
+#else
 INCLUDE_ASM(fldSelectRectSetFromSprite);
+#endif
+
 INCLUDE_ASM(fldSelectRectSetFromList);
 INCLUDE_ASM(sprMainSetCornerPositions);
 #ifdef NON_MATCHING
@@ -161,6 +191,7 @@ s64 utlListCtrlUpdateInput(void **a1, utlListCtrlWork_s *a2)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(utlListCtrlUpdateInput);
 #endif

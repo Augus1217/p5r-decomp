@@ -3,9 +3,78 @@
 #include "app/utility/utlTableInfo.h"
 #include "app/kernel/fldInput.h"
 #include "app/field/fldKeyhelp.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
+#include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(fldScrPuzzleSetCount);
-INCLUDE_ASM(fldDngWorkRelease);
+u32 *fldDngWorkRelease(fldDngWork *work)
+{
+    utlRefCounted2 **pList;
+    utlRefCounted2 *pRef;
+    s64 count = work->pHeld;
+
+    if (count)
+    {
+        pList = reinterpret_cast<utlRefCounted2 **>(work->pListHead - 8);
+        do
+        {
+            pRef = pList[count--];
+            if (pRef)
+            {
+                utlRefCountedRelease(pRef);
+            }
+        }
+        while (count);
+    }
+    work->pHeld = 0;
+
+    pRef = reinterpret_cast<utlRefCounted2 *>(work->pExtra);
+    if (pRef)
+    {
+        if (pRef->isAttached)
+        {
+            __atomic_add_fetch(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+        }
+        utlRefCountedRelease(pRef);
+    }
+    pRef = reinterpret_cast<utlRefCounted2 *>(work->pSlotFlag);
+    if (pRef)
+    {
+        if (pRef->isAttached)
+        {
+            __atomic_add_fetch(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+        }
+        utlRefCountedRelease(pRef);
+    }
+    pRef = reinterpret_cast<utlRefCounted2 *>(work->pSlotState);
+    if (pRef)
+    {
+        if (pRef->isAttached)
+        {
+            __atomic_add_fetch(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+        }
+        utlRefCountedRelease(pRef);
+    }
+    pRef = reinterpret_cast<utlRefCounted2 *>(work->pSlotMark);
+    if (pRef)
+    {
+        if (pRef->isAttached)
+        {
+            __atomic_add_fetch(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+        }
+        utlRefCountedRelease(pRef);
+    }
+    pRef = reinterpret_cast<utlRefCounted2 *>(work->pPending);
+    work->pPending = 0;
+    if (pRef)
+    {
+        return utlRefCountedRelease(pRef);
+    }
+    return nullptr;
+}
+
 INCLUDE_ASM(fldInputUpdateSlotsShort);
 INCLUDE_ASM(fldInputSetAllEnable);
 INCLUDE_ASM(fldScrPuzzleTaskStart);
@@ -36,6 +105,7 @@ s64 fldRefsRelease(utlRefCounted2 **a1)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldRefsRelease);
 #endif
@@ -80,6 +150,7 @@ void fldInputSetPairEnable(u32 *a0, bool a1)
         utlRefCountedRelease(pSubPart);
     }
 }
+
 #else
 INCLUDE_ASM(fldInputSetPairEnable);
 #endif

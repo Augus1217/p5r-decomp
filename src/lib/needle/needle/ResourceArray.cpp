@@ -69,7 +69,11 @@ INCLUDE_ASM(_ZN2hh6needle17ColorWriteMaskSetEPmcccc);
 INCLUDE_ASM(_ZN2hh6needle13BlendStateSetEPmccccccc);
 INCLUDE_ASM(_ZN2hh6needle8CalcHashEP19needleHashBytes_tagl);
 INCLUDE_ASM(_ZN2hh6needle11ComputeHashEP19needleShaderKey_tagm);
-INCLUDE_ASM(_ZN2hh6needle18GetParamBufferSizeEv);
+s64 hh::needle::GetParamBufferSize()
+{
+    return 32736;
+}
+
 INCLUDE_ASM(_ZN2hh6needle9InitArenaEP19needleBumpArena_tagc);
 INCLUDE_ASM(_ZN2hh6needle15RenderStateCopyEP23needleResourceArena_tagP21needleArenaParent_tagc);
 INCLUDE_ASM(_ZN2hh6needle20RenderStateLinkClearEP19needleArenaView_tag);

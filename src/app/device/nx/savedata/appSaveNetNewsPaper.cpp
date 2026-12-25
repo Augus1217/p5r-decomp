@@ -5,4 +5,7 @@ INCLUDE_ASM(_ZN19appSaveNetNewsPaper9SetBufferElm);
 INCLUDE_ASM(_ZN19appSaveNetNewsPaper13GetRecordSizeEv);
 INCLUDE_ASM(_ZN19appSaveNetNewsPaper5StoreEv);
 INCLUDE_ASM(_ZN19appSaveNetNewsPaper4LoadEv);
-INCLUDE_ASM(_ZN19appSaveNetNewsPaper9HasBufferEv);
+bool appSaveNetNewsPaper::HasBuffer()
+{
+    return m_pBuffer != 0;
+}

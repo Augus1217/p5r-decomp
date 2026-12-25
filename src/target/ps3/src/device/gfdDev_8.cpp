@@ -6,17 +6,68 @@ INCLUDE_ASM(gfdDevRenderStateCreate);
 INCLUDE_ASM(gfdDevRenderStateReset);
 INCLUDE_ASM(j_gfdMemFree_24);
 INCLUDE_ASM(gfdDevRenderStateResetAlphaStencil);
-INCLUDE_ASM(gfdDevRenderStateSetColorMaskAll);
+void gfdDevRenderStateSetColorMaskAll(gfdRenderPassState *a0)
+{
+    a0->colorMask = 15;
+    a0->flags |= 0x10;
+}
+
+#ifdef NON_MATCHING
+// 5/7 words differ
+void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *a0)
+{
+    a0->stencilMaskBits = 0xFFFF0000000000LL;
+    a0->stencilMask = 0;
+    a0->stateFlags |= 8;
+}
+#else
 INCLUDE_ASM(gfdDevRenderStateResetStencilMask);
+#endif
+
 INCLUDE_ASM(gfdDevRenderStateApply);
 INCLUDE_ASM(gfdDevRenderStateSetAlphaTest);
 INCLUDE_ASM(gfdDevRenderStateSetStencilTestEnable);
-INCLUDE_ASM(gfdDevRenderStateSetStencilFunc);
+void gfdDevRenderStateSetStencilFunc(gfdDevStencilFuncState *a0, s32 a1, s32 a2)
+{
+    a0->stencilChanged = a1 != a2;
+    a0->stencilFunc = a1;
+    a0->stencilRef = a2;
+    a0->stateFlags |= 4;
+}
+
 INCLUDE_ASM(gfdDevRenderStateSetStencilOp);
-INCLUDE_ASM(gfdDevRenderStateSetStencilRef);
+void gfdDevRenderStateSetStencilRef(gfdDevStencilRefState *a0, char a1, char a2, char a3, char a4)
+{
+    a0->opFail = a1;
+    a0->opDepthFail = a2;
+    a0->opPass = a3;
+    a0->compareOp = a4;
+    a0->stateFlags |= 8;
+}
+
 INCLUDE_ASM(gfdDevRenderStateSetBlendEnable);
-INCLUDE_ASM(gfdDevRenderStateSetBlendOp);
-INCLUDE_ASM(gfdDevRenderStateSetBlendFunc);
+void gfdDevRenderStateSetBlendOp(gfdDevBlendOpState *a0, s16 a1, s16 a2)
+{
+    if (a0->blendOpRgb != (u16)a1 || a0->blendOpAlpha != (u16)a2)
+    {
+        a0->blendOpRgb = a1;
+        a0->blendOpAlpha = a2;
+        a0->dirtyFlags |= 2;
+    }
+}
+
+void gfdDevRenderStateSetBlendFunc(gfdDevBlendFuncState *a0, s16 a1, s16 a2, s16 a3, s16 a4)
+{
+    if (a0->srcRgb != (u16)a1 || a0->dstRgb != (u16)a2 || a0->srcAlpha != (u16)a3 || a0->dstAlpha != (u16)a4)
+    {
+        a0->srcRgb = a1;
+        a0->dstRgb = a2;
+        a0->srcAlpha = a3;
+        a0->dstAlpha = a4;
+        a0->dirtyFlags |= 2;
+    }
+}
+
 INCLUDE_ASM(gfdDevRenderStateSetBlendMode);
 INCLUDE_ASM(gfdDevRenderStateSetBlendModeAlt);
 INCLUDE_ASM(gfdDevShaderStateCreate);
@@ -30,7 +81,14 @@ INCLUDE_ASM(j_gfdMemFree_25);
 INCLUDE_ASM(gfdDevConstantStateApply);
 INCLUDE_ASM(gfdDevConstantStateClearSkin);
 INCLUDE_ASM(gfdDevConstantStateSetScreenParams);
-INCLUDE_ASM(gfdDevCmdClearGeometryRes);
+void gfdDevCmdClearGeometryRes(gfdDevCmdGeometryResState *a0)
+{
+    a0->geometryCount = 0;
+    a0->pGeometrySkin = 0;
+    a0->pGeometryRes = 0;
+    a0->pGeometryResExtra = 0;
+}
+
 INCLUDE_ASM(gfdDevCmdSelectSkinBuffers);
 INCLUDE_ASM(gfdDevCmdBindSkinnedGeometry);
 INCLUDE_ASM(gfdDeviceRenderLookupFormatByte);

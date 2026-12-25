@@ -5,20 +5,98 @@ INCLUDE_ASM(scrTraceCode);
 INCLUDE_ASM(scrGetIntPara);
 INCLUDE_ASM(scrGetFloatPara);
 INCLUDE_ASM(scrGetStrPara);
-INCLUDE_ASM(scrSetIntReturnValue);
-INCLUDE_ASM(scrSetFloatReturnValue);
-INCLUDE_ASM(scrGetCodePointer);
-INCLUDE_ASM(scrGetScriptTimer);
-INCLUDE_ASM(scrSetUserTimer);
+void scrSetIntReturnValue(s32 i)
+{
+    scrTaskWork_s *work = nowpwork;
+
+    work->StackType[47] = 0;
+    work->StackData[47] = i;
+}
+
+void scrSetFloatReturnValue(f32 f)
+{
+    scrTaskWork_s *work = nowpwork;
+
+    work->StackType[47] = 1;
+    *(f32 *)&work->StackData[47] = f;
+}
+
+s32 scrGetCodePointer(void)
+{
+    if (nowpwork != NULL)
+    {
+        return nowpwork->ScriptTimer;
+    }
+    return 0;
+}
+
+s32 scrGetScriptTimer(void)
+{
+    if (nowpwork != NULL)
+    {
+        return nowpwork->CommandTimer;
+    }
+    return 0;
+}
+
+void scrSetUserTimer(f32 a1)
+{
+    if (nowpwork != NULL)
+    {
+        *(f32 *)&nowpwork->UserTimer = a1;
+    }
+}
+
 INCLUDE_ASM(scrGetUserTimer);
-INCLUDE_ASM(scrGetMessageID);
+s32 scrGetMessageID(void)
+{
+    if (nowpwork != NULL)
+    {
+        return nowpwork->MessageID;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(scrGetScriptHandle);
-INCLUDE_ASM(scrGetActiveUserData);
-INCLUDE_ASM(scrGetActiveUserDataEx);
+void *scrGetActiveUserData(void)
+{
+    if (nowpwork != NULL)
+    {
+        return nowpwork->UserData;
+    }
+    return NULL;
+}
+
+void *scrGetActiveUserDataEx(s32 index)
+{
+    if (nowpwork != NULL)
+    {
+        return nowpwork->UserDataEx[index];
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(CodeFunc_PushI);
 INCLUDE_ASM(CodeFunc_PushF);
 INCLUDE_ASM(CodeFunc_PushIX);
-INCLUDE_ASM(CodeFunc_PushFX);
+s32 CodeFunc_PushFX(scrTaskWork_s *pwork)
+{
+    u32 *code = (u32 *)pwork->Code;
+    s16 index = ((u16 *)(code + pwork->CP))[1];
+
+    if (((scrCodeIfBranch *)pwork->Header)->flags & 1)
+    {
+        index = __builtin_bswap16(index);
+    }
+    s32 value = ((s32 *)scrFloatVarTable)[index];
+    pwork->StackType[pwork->SP] = 1;
+    s64 sp = pwork->SP;
+    *(s32 *)&pwork->StackData[sp] = value;
+    pwork->SP = sp + 1;
+    ++pwork->CP;
+    return 1;
+}
+
 INCLUDE_ASM(CodeFunc_PushReg);
 INCLUDE_ASM(CodeFunc_PopIX);
 INCLUDE_ASM(CodeFunc_PopFX);
@@ -39,7 +117,13 @@ s32 CodeFunc_Run(scrTaskWork_s *pwork)
 }
 
 INCLUDE_ASM(CodeFunc_Goto);
-INCLUDE_ASM(CodeFunc_Add);
+s32 CodeFunc_Add(scrTaskWork_s *pwork)
+{
+    CodeFunc_2Operation(pwork, 0);
+    ++pwork->CP;
+    return 1;
+}
+
 INCLUDE_ASM(CodeFunc_Sub);
 s32 CodeFunc_Mul(scrTaskWork_s *pwork)
 {
@@ -116,7 +200,24 @@ s32 CodeFunc_LE(scrTaskWork_s *pwork)
 INCLUDE_ASM(scrCodeIf);
 INCLUDE_ASM(CodeFunc_PushIS);
 INCLUDE_ASM(CodeFunc_PushLIX);
-INCLUDE_ASM(CodeFunc_PushLFX);
+s32 CodeFunc_PushLFX(scrTaskWork_s *pwork)
+{
+    u32 *code = (u32 *)pwork->Code;
+    s16 index = ((u16 *)(code + pwork->CP))[1];
+
+    if (((scrCodeIfBranch *)pwork->Header)->flags & 1)
+    {
+        index = __builtin_bswap16(index);
+    }
+    s32 value = ((s32 *)pwork->LocalFloat)[index];
+    pwork->StackType[pwork->SP] = 1;
+    s64 sp = pwork->SP;
+    *(s32 *)&pwork->StackData[sp] = value;
+    pwork->SP = sp + 1;
+    ++pwork->CP;
+    return 1;
+}
+
 INCLUDE_ASM(CodeFunc_PopLIX);
 INCLUDE_ASM(CodeFunc_PopLFX);
 INCLUDE_ASM(CodeFunc_PushSTR);

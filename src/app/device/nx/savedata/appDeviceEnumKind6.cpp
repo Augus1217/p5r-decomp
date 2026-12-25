@@ -13,6 +13,10 @@ INCLUDE_ASM(appDeviceByteSwapSmallBlock);
 INCLUDE_ASM(appDeviceByteSwapLargeBlock);
 INCLUDE_ASM(_ZN18appDeviceEnumKind6D0Ev);
 INCLUDE_ASM(_ZN18appDeviceEnumKind612ClearEntriesEv);
-INCLUDE_ASM(_ZN18appDeviceEnumKind68GetCountEv);
+s32 appDeviceEnumKind6::GetCount()
+{
+    return 13;
+}
+
 INCLUDE_ASM(_ZN18appDeviceEnumKind68GetEntryEi);
 INCLUDE_ASM(_ZN18appDeviceEnumKind69FindEntryEj);

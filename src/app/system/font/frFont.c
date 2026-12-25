@@ -12,7 +12,12 @@ INCLUDE_ASM(frFontSetColorFromTable);
 INCLUDE_ASM(frFontUpdateMessage);
 INCLUDE_ASM(frFontStartDungeonWait);
 INCLUDE_ASM(frFontStartWait);
-INCLUDE_ASM(frTagFunc_WAIT_NOSPK);
+s32 frTagFunc_WAIT_NOSPK(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    gMessageRequestResult |= 3;
+    return 1;
+}
+
 INCLUDE_ASM(frTagFunc_SPEAKER_CHANGE);
 INCLUDE_ASM(frFontSetVoiceWait);
 INCLUDE_ASM(frFontSetStopWait);
@@ -158,8 +163,16 @@ INCLUDE_ASM(frFontGetTextWidth);
 INCLUDE_ASM(frPreCalcStrWidth);
 INCLUDE_ASM(frFontCalcStrWidth);
 INCLUDE_ASM(frFontGetStrWidth);
-INCLUDE_ASM(frSetMessageDefStepY);
-INCLUDE_ASM(frSetMessageStepY);
+void frSetMessageDefStepY(void)
+{
+    gMessageStepY = 45;
+}
+
+void frSetMessageStepY(s32 StepY)
+{
+    gMessageStepY = StepY;
+}
+
 INCLUDE_ASM(frFontGetMessageStepY);
 INCLUDE_ASM(frFontStringAlignLines);
 INCLUDE_ASM(MessageRequest);

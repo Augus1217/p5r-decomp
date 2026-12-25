@@ -1,7 +1,17 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_TWIN.h"
+#include "app/data/datGlobal.h"
 
-INCLUDE_ASM(_ZN3btl4boss4TWIN10InitializeEPNS_7PackageE);
+void btl::boss::TWIN::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    datSetFlag(177, 1);
+    datSetFlag(185, 0);
+    datSetFlag(0x300000F3, 0);
+    datSetFlag(0x3000000A, 0);
+    *(u64 *)m_unk58 = 0x100000000;
+}
+
 INCLUDE_ASM(_ZN3btl4boss4TWIN14PhaseBeginningEP36btlBossTWINPhaseBeginningPackage_tag);
 INCLUDE_ASM(_ZN3btl4boss4TWIN13ActionPrepareElP34btlBossTWINActionPrepareAction_tag);
 INCLUDE_ASM(_ZN3btl4boss4TWIN38IsSwitchToChantSkillExtensionAnimationElP32btlBoss_TWINChantCheckAction_tag);

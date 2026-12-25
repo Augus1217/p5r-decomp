@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appSaveSoundAppSized.h"
 #include "app/data/datGlobal.h"
+#include "app/device/nx/savedata/appSaveSoundApp.h"
 
 INCLUDE_ASM(_ZN20appSaveSoundAppSized9SetBufferElm);
 INCLUDE_ASM(_ZN20appSaveSoundAppSized7GetSizeEv);
@@ -47,4 +48,16 @@ bool appSaveSoundAppSized::Load()
     return false;
 }
 
-INCLUDE_ASM(_ZN20appSaveSoundAppSized10SwapEndianEv);
+bool appSaveSoundAppSized::SwapEndian()
+{
+    appSoundAppHeader *header = reinterpret_cast<appSoundAppHeader *>(m_pBuffer);
+    if (header == nullptr)
+    {
+        return false;
+    }
+    header->magic = __builtin_bswap32(header->magic);
+    header->dataSize = __builtin_bswap32(header->dataSize);
+    header->count = __builtin_bswap16(header->count);
+    header->dataOffset = __builtin_bswap32(header->dataOffset);
+    return true;
+}

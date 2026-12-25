@@ -89,6 +89,7 @@ s64 fclScript_START_DARTS_BATONTOUCH(void)
     fclDartsBatonTouchStart(arg0, arg1);
     return 0;
 }
+
 #else
 INCLUDE_ASM(fclScript_START_DARTS_BATONTOUCH);
 #endif
@@ -140,6 +141,7 @@ void fclDartsBatonTouchUpdateTweens(void *pState, f32 delta)
     btlMissionAcceTweenUpdate(&tweens[12], delta);
     btlMissionAcceTweenUpdate(&tweens[16], delta);
 }
+
 #else
 INCLUDE_ASM(fclDartsBatonTouchUpdateTweens);
 #endif

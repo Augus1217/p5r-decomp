@@ -5,8 +5,28 @@
 #include "lib/needle/needle/ResourceProxy.h"
 #include "lib/needle/needle/Rsdx11CoreCommon.h"
 #include "lib/needle/needle/RsdxMemoryBlock.h"
+#include "target/core/src/kernel/gfdMem_3.h"
 
+#ifdef NON_MATCHING
+// 8/9 words differ
+u64 hh::needle::AtomicPushNode(u64 *head, u64 *node)
+{
+    u64 value;
+    __builtin_arm_dmb(11);
+    do
+    {
+        value = __builtin_arm_ldrex(head);
+        *node = value;
+        __builtin_arm_dmb(11);
+    } while (__builtin_arm_strex(reinterpret_cast<u64>(node), head));
+    __builtin_arm_dmb(11);
+    u64 result = value;
+    return result;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle14AtomicPushNodeEPmS1_);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle11FreeListPopEPm);
 #ifdef NON_MATCHING
 // 6/7 words differ
@@ -17,6 +37,7 @@ u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
     __sync_synchronize();
     return old;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16AtomicExchange64EPmm);
 #endif
@@ -34,13 +55,27 @@ u32 hh::needle::AtomicOrMask(u32 *pValue, u32 mask)
 }
 
 INCLUDE_ASM(_ZN2hh6needle14AtomicExchangeEPji);
-INCLUDE_ASM(_ZN2hh6needle21AtomicCompareExchangeEPjii);
+s32 hh::needle::AtomicCompareExchange(u32 *pValue, s32 a1, s32 a2)
+{
+    u32 expected = a1;
+    __atomic_compare_exchange_n(pValue, &expected, (u32)a2, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
+    return expected;
+}
+
 u32 hh::needle::CountTrailingZeros(u32 value)
 {
     return __builtin_ctz(value);
 }
 
-INCLUDE_ASM(_ZN2hh6needle9CountBitsEj);
+u32 hh::needle::CountBits(u32 value)
+{
+    value = (value & 0x55555555) + ((value >> 1) & 0x55555555);
+    value = (value & 0x33333333) + ((value >> 2) & 0x33333333);
+    value = (value & 0x07070707) + ((value >> 4) & 0x07070707);
+    value = (value & 0x000F000F) + ((value >> 8) & 0x000F000F);
+    return (value & 0x1F) + (value >> 16);
+}
+
 INCLUDE_ASM(_ZN2hh6needle20LogFlushHookedOutputEl);
 INCLUDE_ASM(_ZN2hh6needle10DebugPrintEPKcz);
 INCLUDE_ASM(_ZN2hh6needle11AssertRaiseEPKcjS2_S2_);
@@ -90,7 +125,24 @@ void hh::needle::ResourceRetain(needleResource *resource)
     __atomic_add_fetch(reinterpret_cast<u32 *>(&resource->thread), 1, __ATOMIC_SEQ_CST);
 }
 
+#ifdef NON_MATCHING
+// 6/20 words differ
+void hh::needle::ResourceReleaseRefCheck(needleResource *resource)
+{
+    u32 prev = __atomic_fetch_sub(reinterpret_cast<u32 *>(&resource->thread), 1, __ATOMIC_SEQ_CST);
+    if (prev == 0xFFFFFFFF)
+    {
+        hh::needle::AssertRaise("D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Core/Resource/hhRsdxResource.cpp", 151, "Release2", "prevref < (prevref+1u)");
+    }
+    else if ((prev & 0x3FFFFFFF) == 1)
+    {
+        hh::needle::ResourceReleaseRecursive((needleHandle *)resource, prev);
+    }
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle23ResourceReleaseRefCheckEP18needleResource_tag);
+#endif
+
 bool hh::needle::ObjectIsUnique(needleRefCounted *object)
 {
     return (object->refCount & 0x3FFFFFFF) == 1;
@@ -105,6 +157,7 @@ u32 *hh::needle::TestAndSetFlagAt8(hh::needle::RsdxMemoryBlock *a0)
     }
     return reinterpret_cast<u32 *>(&a0->m_Flags);
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle17TestAndSetFlagAt8EPNS0_15RsdxMemoryBlockE);
 #endif
@@ -118,6 +171,7 @@ s64 hh::needle::TestAndSetFlagAt0(needleAtomicFlag *a0)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle17TestAndSetFlagAt0EP20needleAtomicFlag_tag);
 #endif
@@ -129,7 +183,15 @@ s64 hh::needle::ResourceAddRef(needleResource *resource)
 
 INCLUDE_ASM(_ZN2hh6needle15ResourceReleaseEPNS0_8ResourceE);
 INCLUDE_ASM(_ZN2hh6needle12ResourceFile5ClearEv);
-INCLUDE_ASM(_ZN2hh6needle22CallVirtualThenDestroyEP26needleVirtualInterface_tag);
+s64 hh::needle::CallVirtualThenDestroy(needleVirtualInterface *a0)
+{
+    void **vtbl = reinterpret_cast<void **>(a0->pVtbl);
+    u32 result = reinterpret_cast<u32 (*)(needleVirtualInterface *)>(vtbl[0])(a0);
+    vtbl = reinterpret_cast<void **>(a0->pVtbl);
+    reinterpret_cast<void (*)(needleVirtualInterface *)>(vtbl[4])(a0);
+    return result & 1;
+}
+
 INCLUDE_ASM(_ZN2hh6needle13HeapGetOffsetEll);
 #ifdef NON_MATCHING
 // 1/4 words differ
@@ -137,6 +199,7 @@ needleResource *hh::needle::HeapAllocDefault(s64 size)
 {
     return gfdMemAllocHeapChecked(0, size, 16);
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16HeapAllocDefaultEl);
 #endif

@@ -20,8 +20,17 @@ INCLUDE_ASM(_ZN16btCollisionWorld14debugDrawWorldEv);
 INCLUDE_ASM(_ZN16btCollisionWorld25serializeCollisionObjectsEP12btSerializer);
 INCLUDE_ASM(bulletPairIndexInsert);
 INCLUDE_ASM(_ZN16btCollisionWorld9serializeEP12btSerializer);
-INCLUDE_ASM(_ZN16btCollisionWorld14setDebugDrawerEP12btIDebugDraw);
-INCLUDE_ASM(_ZN16btCollisionWorld14getDebugDrawerEv);
+s64 btCollisionWorld::setDebugDrawer(btIDebugDraw *a0)
+{
+    m_debugDrawer = a0;
+    return (s64)this;
+}
+
+s64 btCollisionWorld::getDebugDrawer()
+{
+    return (s64)m_debugDrawer;
+}
+
 INCLUDE_ASM(_ZZN16btCollisionWorld13rayTestSingleERK11btTransformS2_P17btCollisionObjectPK16btCollisionShapeS2_RNS_17RayResultCallbackEEN29BridgeTriangleRaycastCallbackD0Ev);
 INCLUDE_ASM(_ZZN16btCollisionWorld13rayTestSingleERK11btTransformS2_P17btCollisionObjectPK16btCollisionShapeS2_RNS_17RayResultCallbackEEN29BridgeTriangleRaycastCallback9reportHitERK9btVector3fii);
 INCLUDE_ASM(_ZZN16btCollisionWorld13rayTestSingleERK11btTransformS2_P17btCollisionObjectPK16btCollisionShapeS2_RNS_17RayResultCallbackEEN29BridgeTriangleRaycastCallbackD0E_0v);

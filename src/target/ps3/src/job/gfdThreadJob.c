@@ -2,8 +2,15 @@
 #include "target/ps3/src/job/gfdThreadJob.h"
 #include "target/core/src/utility/gfdCurve.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
-INCLUDE_ASM(gfdThJobEPLPolygonGlitterBehaviorUpdateSetup);
+void gfdThJobEPLPolygonGlitterBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2)
+{
+    a0->pFunc = gfdThJobGlitterFuncTable[2 * (u64)(u32)a1->resIndex];
+    a0->pParams = (s64)a1;
+    a0->resId = __builtin_bit_cast(s32, a2);
+}
+
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup);
 s64 gfdThJobEPLPolygonGlitterCreateJobData()
 {
@@ -223,7 +230,13 @@ void gfdEPLParticleUpdateBehaviorC(gfdEPLBehaviorStateC *a0, gfdEPLBehaviorResou
 INCLUDE_ASM(gfdEPLParticleUpdateBehaviorC);
 #endif
 
-INCLUDE_ASM(gfdThJobEPLPolygonThunderBehaviorUpdateSetup);
+void gfdThJobEPLPolygonThunderBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2)
+{
+    a0->pFunc = gfdThJobThunderFuncTable[2 * (u64)(u32)a1->resIndex];
+    a0->pParams = (s64)a1;
+    a0->resId = __builtin_bit_cast(s32, a2);
+}
+
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup);
 s64 gfdThJobEPLPolygonThunderCreateJobData()
 {

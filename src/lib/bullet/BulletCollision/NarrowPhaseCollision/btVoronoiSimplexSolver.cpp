@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "lib/bullet/BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver.h"
+#include "lib/bullet/BulletDynamics/MLCPSolvers/btMLCPSolver.h"
 
 INCLUDE_ASM(_ZN22btVoronoiSimplexSolver5resetEv);
 INCLUDE_ASM(bulletEntryStackPush);

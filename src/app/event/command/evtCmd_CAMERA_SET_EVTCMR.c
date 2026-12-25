@@ -3,6 +3,7 @@
 #include "app/utility/utlMover.h"
 #include "app/event/evtCommand_2.h"
 #include "app/event/evtArg.h"
+#include "app/event/evtMover.h"
 
 INCLUDE_ASM(evtCommandRequest_CAMERA_SET_EVTCMR);
 INCLUDE_ASM(evtMoverFadeUpdate);
