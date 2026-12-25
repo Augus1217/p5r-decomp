@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(gfdSystemGetTime);
 INCLUDE_ASM(gfdLocalTime);
@@ -18,15 +19,35 @@ INCLUDE_ASM(gfdAtomicAdd);
 INCLUDE_ASM(gfdAtomicAddressAdd);
 INCLUDE_ASM(gfdAtomicOr);
 INCLUDE_ASM(gfdAtomicAnd);
-INCLUDE_ASM(gfdMutexInitialize);
+void gfdMutexInitialize(u32 *pMutex)
+{
+    j__ZN2nn2os15InitializeMutexEPNS0_9MutexTypeEbi_got(pMutex, false, 0);
+}
+
 INCLUDE_ASM(gfdMutexRelease);
 INCLUDE_ASM(gfdMutexLock);
-INCLUDE_ASM(gfdMutexUnlock);
-INCLUDE_ASM(gfdRecursiveMutexInitialize);
-INCLUDE_ASM(gfdSystemMutexInit);
+void gfdMutexUnlock(u32 *pMutex)
+{
+    j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(pMutex);
+}
+
+void gfdRecursiveMutexInitialize(void *pMutex)
+{
+    j__ZN2nn2os15InitializeMutexEPNS0_9MutexTypeEbi_got(pMutex, true, 0);
+}
+
+void gfdSystemMutexInit(void *pMutex)
+{
+    j__ZN2nn2os15InitializeMutexEPNS0_9MutexTypeEbi_got(pMutex, true, 0);
+}
+
 INCLUDE_ASM(j__ZN2nn2os5MutexD2Ev_0_0);
 INCLUDE_ASM(gfdRecursiveMutexLock);
-INCLUDE_ASM(gfdRecursiveMutexUnlock);
+void gfdRecursiveMutexUnlock(u32 *pMutex)
+{
+    j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(pMutex);
+}
+
 INCLUDE_ASM(gfdSemaphoreCreate);
 INCLUDE_ASM(gfdSemaphoreWait);
 INCLUDE_ASM(gfdSemaphorePost);

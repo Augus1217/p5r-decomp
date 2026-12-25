@@ -6,6 +6,8 @@
 #include "lib/pia/nex/NexCreateSessionSetting.h"
 #include "lib/pia/transport/ReliableSlidingWindow.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/device/nx/net/nxNet.h"
+#include "lib/pia/session/MeshProtocol.h"
 
 INCLUDE_ASM(nxNetQueueStateInit);
 INCLUDE_ASM(nxNetTextBufferClear);
@@ -159,6 +161,7 @@ s64 appNetPeerList::Open()
     *reinterpret_cast<s32 *>(m_bOpened) = 1;
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN14appNetPeerList4OpenEv);
 #endif

@@ -1,9 +1,61 @@
 #include "include_asm.h"
 #include "app/data/datAnalyze.h"
 #include "app/data/datGlobal.h"
+#include "app/community/cmmMiscComplete.h"
+#include "app/data/datTableBit0.h"
 
 INCLUDE_ASM(datAnalyzeOpenAttribute);
-INCLUDE_ASM(datAnalyzeOpenAttributeAll);
+void datAnalyzeOpenAttributeAll(u16 id)
+{
+    datTableEntry *entry;
+
+    datAnalyzeEntry(id);
+    entry = datTableFindByID(id);
+    if (entry == NULL) {
+        return;
+    }
+    if (entry->idMain == 0) {
+        return;
+    }
+    datAnalyzeEntry(entry->idMain);
+    if (entry->flags == 0) {
+        return;
+    }
+    datAnalyzeEntry(entry->flags);
+    if (entry->idCore == 0) {
+        return;
+    }
+    datAnalyzeEntry(entry->idCore);
+    if (entry->idSub == 0) {
+        return;
+    }
+    datAnalyzeEntry(entry->idSub);
+    if (entry->idAlt == 0) {
+        return;
+    }
+    datAnalyzeEntry(entry->idAlt);
+    if (entry->idAltSub == 0) {
+        return;
+    }
+    datAnalyzeEntry(entry->idAltSub);
+    if (entry->idGroup == 0) {
+        return;
+    }
+    datAnalyzeEntry(entry->idGroup);
+    if (entry->idGroupSub == 0) {
+        return;
+    }
+    datAnalyzeEntry(entry->idGroupSub);
+    if (entry->idLink == 0) {
+        return;
+    }
+    datAnalyzeEntry(entry->idLink);
+    if (entry->idLinkSub == 0) {
+        return;
+    }
+    datAnalyzeEntry(entry->idLinkSub);
+}
+
 #ifdef NON_MATCHING
 // 79/98 words differ
 void datAnalyzeEntry(u16 id)
@@ -35,6 +87,7 @@ void datAnalyzeEntry(u16 id)
     bit = base + 10;
     analyze->attr[bit >> 5] |= 1 << bit;
 }
+
 #else
 INCLUDE_ASM(datAnalyzeEntry);
 #endif
@@ -56,7 +109,52 @@ char datAnalyzeIsOpenAttribute(u16 id, s16 attr)
 }
 
 INCLUDE_ASM(datAnalyzeIsOpenAttributeWeakAll);
+#ifdef NON_MATCHING
+// 83/89 words differ
+s32 datAnalyzeGetRank(u16 id)
+{
+    s32 rank;
+
+    if (datAnalyzeIsOpenAttribute(id, 0)) {
+        rank = !datAnalyzeIsOpenAttribute(id, 1);
+    } else if (datAnalyzeIsOpenAttribute(id, 1)) {
+        rank = 1;
+    } else {
+        rank = 2;
+    }
+    if (!datAnalyzeIsOpenAttribute(id, 2)) {
+        rank++;
+    }
+    if (!datAnalyzeIsOpenAttribute(id, 3)) {
+        rank++;
+    }
+    if (!datAnalyzeIsOpenAttribute(id, 4)) {
+        rank++;
+    }
+    if (!datAnalyzeIsOpenAttribute(id, 5)) {
+        rank++;
+    }
+    if (!datAnalyzeIsOpenAttribute(id, 6)) {
+        rank++;
+    }
+    if (!datAnalyzeIsOpenAttribute(id, 7)) {
+        rank++;
+    }
+    if (!datAnalyzeIsOpenAttribute(id, 8)) {
+        rank++;
+    }
+    if (!datAnalyzeIsOpenAttribute(id, 9)) {
+        rank++;
+    }
+    if (!datAnalyzeIsOpenAttribute(id, 10)) {
+        rank++;
+    }
+    return rank;
+}
+#else
 INCLUDE_ASM(datAnalyzeGetRank);
+#endif
+
 void datAnalyzeSetFlag(u16 id, bool on)
 {
     datAnalyze *analyze = datGetAnalyze();
@@ -73,7 +171,31 @@ INCLUDE_ASM(datAnalyzeCheckBit);
 INCLUDE_ASM(datAnalyzeCheckAll);
 INCLUDE_ASM(btlRunPhase30);
 INCLUDE_ASM(btlRunPhase21);
-INCLUDE_ASM(datAnalyzeSetAffinityKnown);
-INCLUDE_ASM(datAnalyzeCheckRowBit);
-INCLUDE_ASM(datAnalyzeSetAffinityTested);
-INCLUDE_ASM(datAnalyzeClear);
+void datAnalyzeSetAffinityKnown(u16 id, s16 attr)
+{
+    datAnalyze *analyze = datGetAnalyze();
+    u32 bit = id * 11 + attr;
+
+    analyze->knownBits[bit >> 5] |= 1 << bit;
+}
+
+s32 datAnalyzeCheckRowBit(u16 id, s16 attr)
+{
+    datAnalyze *analyze = datGetAnalyze();
+    u32 bit = id * 11 + attr;
+
+    return (analyze->knownBits[bit >> 5] >> bit) & 1;
+}
+
+void datAnalyzeSetAffinityTested(u16 id, s16 attr)
+{
+    datAnalyze *analyze = datGetAnalyze();
+    u32 bit = id * 11 + attr;
+
+    analyze->testedBits[bit >> 5] |= 1 << bit;
+}
+
+void datAnalyzeClear(void)
+{
+    gfdDevMemSetZero(datGetAnalyze(), sizeof(datAnalyze));
+}

@@ -20,12 +20,30 @@ void fldNpcTableGetTableFilename(char *pFileName, u16 major, u16 minor, u16 inde
 {
     j_sprintf_got(pFileName, "field/npc/fpt%03d_%03d_%02d.bin", major, minor, index);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldNpcTableGetTableFilename(char *pFileName, u16 major, u16 minor, u16 index)
+{
+    j_sprintf_got(pFileName, "field/npc/fpt%03d_%03d_%02d.bin", major, minor, index);
+}
 #else
 INCLUDE_ASM(fldNpcTableGetTableFilename);
 #endif
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldNpcTableGetPackFilename(char *pFileName, u16 major, u16 minor, u16 index)
+{
+    j_sprintf_got(pFileName, "field/npc/fnt%03d_%03d_%02d.bin", major, minor, index);
+}
+
+#else
 #ifdef NON_MATCHING
 // 2/8 words differ
 void fldNpcTableGetPackFilename(char *pFileName, u16 major, u16 minor, u16 index)
@@ -46,6 +64,16 @@ INCLUDE_ASM(fldNpcTableGetPackFilename);
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldNpcTableGetScriptFilename(char *pFileName, u16 major, u16 minor, u16 index)
+{
+    j_sprintf_got(pFileName, "field/npc/fnpc%03d_%03d_%02d.bf", major, minor, index);
+}
+
+#else
 #ifdef NON_MATCHING
 // 2/8 words differ
 void fldNpcTableGetScriptFilename(char *pFileName, u16 major, u16 minor, u16 index)
@@ -66,6 +94,16 @@ INCLUDE_ASM(fldNpcTableGetScriptFilename);
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldNpcEptFilename(char *pFileName, u16 major, u16 minor, u16 index)
+{
+    j_sprintf_got(pFileName, "field/kf_event/npc/ept%03d_%03d_%02d.bin", major, minor, index);
+}
+
+#else
 #ifdef NON_MATCHING
 // 2/8 words differ
 void fldNpcEptFilename(char *pFileName, u16 major, u16 minor, u16 index)
@@ -76,6 +114,16 @@ void fldNpcEptFilename(char *pFileName, u16 major, u16 minor, u16 index)
 INCLUDE_ASM(fldNpcEptFilename);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldNpcEntFilename(char *pFileName, u16 major, u16 minor, u16 index)
+{
+    j_sprintf_got(pFileName, "field/kf_event/npc/ent%03d_%03d_%02d.bin", major, minor, index);
+}
+
+#else
 #ifdef NON_MATCHING
 // 2/8 words differ
 void fldNpcEntFilename(char *pFileName, u16 major, u16 minor, u16 index)
@@ -86,6 +134,16 @@ void fldNpcEntFilename(char *pFileName, u16 major, u16 minor, u16 index)
 INCLUDE_ASM(fldNpcEntFilename);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldNpcEnpcFilename(char *pFileName, u16 major, u16 minor, u16 index)
+{
+    j_sprintf_got(pFileName, "field/kf_event/npc/enpc%03d_%03d_%02d.bf", major, minor, index);
+}
+
+#else
 #ifdef NON_MATCHING
 // 2/8 words differ
 void fldNpcEnpcFilename(char *pFileName, u16 major, u16 minor, u16 index)
@@ -94,6 +152,8 @@ void fldNpcEnpcFilename(char *pFileName, u16 major, u16 minor, u16 index)
 }
 #else
 INCLUDE_ASM(fldNpcEnpcFilename);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -110,6 +170,7 @@ void fldNpcTableGetCorpScriptFilename(char *pFileName, u32 index)
 {
     j_sprintf_got(pFileName, "field/npc/corp%03d.bf", fldNpcCorpIdTable[(s32)index]);
 }
+
 #else
 INCLUDE_ASM(fldNpcTableGetCorpScriptFilename);
 #endif
@@ -130,6 +191,7 @@ s64 fldNpcTableGetMask(fldNpcTableEntry *a0)
 {
     return a0->unk24;
 }
+
 #else
 INCLUDE_ASM(fldNpcTableGetMask);
 #endif
@@ -200,8 +262,29 @@ u64 fldNpcTblGetCount(void *a0)
     }
     return count;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/8 words differ
+u64 fldNpcTblGetCount(void *a0)
+{
+    u32 count = 0;
+    if (a0 != NULL) {
+        s16 *p = (s16 *)a0;
+        s16 key;
+        count = -1;
+        do {
+            key = *p;
+            p += 58;
+            count++;
+        } while (key != -1);
+    }
+    return count;
+}
 #else
 INCLUDE_ASM(fldNpcTblGetCount);
+#endif
+
 #endif
 
 #endif
@@ -215,8 +298,20 @@ gfdTask *fldNpcCorpInitRead(gfdTask *parent)
     gfdDevMemSetZero(pWork, 4);
     return gfdTaskStartCore(parent, "corp npc TBL Read(FLD)", 1, 0, 0, 0, initReadUpdate, NULL, fldNpcFreeWorkDataA, pWork, NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/29 words differ
+gfdTask *fldNpcCorpInitRead(gfdTask *parent)
+{
+    void *pWork = gfdMemAllocCore(4);
+    gfdDevMemSetZero(pWork, 4);
+    return gfdTaskStartCore(parent, "corp npc TBL Read(FLD)", 1, 0, 0, 0, initReadUpdate, NULL, fldNpcFreeWorkDataA, pWork, NULL);
+}
 #else
 INCLUDE_ASM(fldNpcCorpInitRead);
+#endif
+
 #endif
 
 INCLUDE_ASM(initReadUpdate);

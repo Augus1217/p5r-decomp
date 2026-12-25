@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/calendar/calendar.h"
+#include "app/calendar/cldResource.h"
 
 INCLUDE_ASM(startCalendar);
 INCLUDE_ASM(calendarCheckMenu);
@@ -7,11 +8,23 @@ INCLUDE_ASM(calendarExitMenu);
 INCLUDE_ASM(calendarInputCallMenu);
 INCLUDE_ASM(cldSetInstance);
 INCLUDE_ASM(cldGetWork);
-INCLUDE_ASM(cldGetCalDay);
-INCLUDE_ASM(cldGetCalTime);
+s16 cldGetCalDay(void)
+{
+    return ((calendar_work_s *)__cldWork)->Day;
+}
+
+u8 cldGetCalTime(void)
+{
+    return ((calendar_work_s *)__cldWork)->Time;
+}
+
 INCLUDE_ASM(cldSetCalTime_0);
 INCLUDE_ASM(cldCnvTotalToYoubi);
-INCLUDE_ASM(cldGetYasumi);
+char cldGetYasumi(s32 totalDay)
+{
+    return cldResrcGetCalendarData(totalDay)->isHoliday != 0;
+}
+
 INCLUDE_ASM(cldSetCalDay);
 INCLUDE_ASM(cldGetDayWeather);
 INCLUDE_ASM(cldGetTenki);
@@ -39,13 +52,21 @@ s32 cldChkEventIdRange(s64 a1)
     return (u32)(a1 - 101) < 8;
 }
 
-INCLUDE_ASM(cldChkCurEventId);
+s32 cldChkCurEventId(void)
+{
+    return ((calendar_work_s *)__cldWork)->Day == 108;
+}
+
 s32 cldGetMonthLength(s64 a1)
 {
     return (u32)(a1 - 204) < 10;
 }
 
-INCLUDE_ASM(cldChkCurIdRange);
+s32 cldChkCurIdRange(void)
+{
+    return (u32)(((calendar_work_s *)__cldWork)->Day - 204) < 10;
+}
+
 s32 cldChkSpecialIdRange(s64 a1)
 {
     return (u32)(a1 - 211) < 3;
@@ -72,11 +93,37 @@ INCLUDE_ASM(cldGetDateState);
 INCLUDE_ASM(cldIsCurDayAvailable);
 INCLUDE_ASM(cldGetCurDayState);
 INCLUDE_ASM(cldGetClothType);
-INCLUDE_ASM(cldCheckClothStack);
-INCLUDE_ASM(cldGetNowClothType);
-INCLUDE_ASM(cldClearStackWeather);
-INCLUDE_ASM(cldPushWeather);
-INCLUDE_ASM(cldPopWeather);
+s32 cldCheckClothStack(s32 mode)
+{
+    char *pCloth = &cldStackWork[32];
+    if (mode == 100) {
+        mode = 11;
+    }
+    return pCloth[mode] != 0;
+}
+
+s32 cldGetNowClothType(s32 mode)
+{
+    return cldGetClothType(((calendar_work_s *)__cldWork)->Day, mode);
+}
+
+void cldClearStackWeather(void)
+{
+    cldWeatherStackCount = 0;
+}
+
+void cldPushWeather(s32 weather)
+{
+    s8 count = cldStackWork[4] + 1;
+    cldStackWork[4] = count;
+    cldStackWork[count + 4] = weather;
+}
+
+void cldPopWeather(void)
+{
+    cldWeatherStackCount--;
+}
+
 INCLUDE_ASM(cldClearUniform);
 INCLUDE_ASM(cldPushUniform);
 INCLUDE_ASM(cldPopUniform);

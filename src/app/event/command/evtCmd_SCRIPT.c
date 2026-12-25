@@ -27,6 +27,7 @@ char evtCommandRequest_SCRIPT(evtCommandWork_s *work)
     work->pCamera->camFlags |= 1;
     return 1;
 }
+
 #else
 INCLUDE_ASM(evtCommandRequest_SCRIPT);
 #endif
@@ -39,8 +40,18 @@ u32 evtCommandUpdate_SCRIPT(evtCommandWork_s *work)
 
     return !pTask || (gfdTaskExist(pTask) & 1) == 0;
 }
+
 #else
-INCLUDE_ASM(evtCommandUpdate_SCRIPT);
+u32 evtCommandUpdate_SCRIPT(evtCommandWork_s *work)
+{
+    gfdTask *pTask = **(gfdTask ***)(work + 1);
+
+    if (pTask && gfdTaskExist(pTask)) {
+        return 0;
+    }
+    return 1;
+}
+
 #endif
 
 void evtCommandDestroy_SCRIPT(evtCommandWork_s *work)

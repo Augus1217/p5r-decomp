@@ -4,6 +4,8 @@
 #include "app/data/datGlobal.h"
 #include "app/field/fldObj_4.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/kernel/fldInput.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(cmpGetUnitAccessorySkill);
 u16 datGetPlayerOperation(u16 playerId)
@@ -34,7 +36,73 @@ INCLUDE_ASM(fldYesNoMenuOpen);
 INCLUDE_ASM(gameMsgPanelTaskStart);
 INCLUDE_ASM(fldYesNoMenuUpdate);
 INCLUDE_ASM(cmpMsgPanelTaskEnd);
-INCLUDE_ASM(cmpFreeAllBuffers);
+void cmpFreeAllBuffers(cmpMsgPanelWork *a0)
+{
+    void *item;
+
+    a0->idxK = 0;
+    a0->idxA = -1;
+    item = reinterpret_cast<void *>(a0->pItemA);
+    if (item) {
+        gfdMemFree(item);
+        a0->pItemA = 0;
+    }
+    item = reinterpret_cast<void *>(a0->pItemB);
+    a0->idxB = -1;
+    if (item) {
+        gfdMemFree(item);
+        a0->pItemB = 0;
+    }
+    item = reinterpret_cast<void *>(a0->pItemC);
+    a0->idxC = -1;
+    if (item) {
+        gfdMemFree(item);
+        a0->pItemC = 0;
+    }
+    item = reinterpret_cast<void *>(a0->pItemD);
+    a0->idxD = -1;
+    if (item) {
+        gfdMemFree(item);
+        a0->pItemD = 0;
+    }
+    item = reinterpret_cast<void *>(a0->pItemE);
+    a0->idxE = -1;
+    if (item) {
+        gfdMemFree(item);
+        a0->pItemE = 0;
+    }
+    item = reinterpret_cast<void *>(a0->pItemF);
+    a0->idxF = -1;
+    if (item) {
+        gfdMemFree(item);
+        a0->pItemF = 0;
+    }
+    item = reinterpret_cast<void *>(a0->pItemG);
+    a0->idxG = -1;
+    if (item) {
+        gfdMemFree(item);
+        a0->pItemG = 0;
+    }
+    item = reinterpret_cast<void *>(a0->pItemH);
+    a0->idxH = -1;
+    if (item) {
+        gfdMemFree(item);
+        a0->pItemH = 0;
+    }
+    item = reinterpret_cast<void *>(a0->pItemI);
+    a0->idxI = -1;
+    if (item) {
+        gfdMemFree(item);
+        a0->pItemI = 0;
+    }
+    item = reinterpret_cast<void *>(a0->pItemJ);
+    a0->idxJ = -1;
+    if (item) {
+        gfdMemFree(item);
+        a0->pItemJ = 0;
+    }
+}
+
 INCLUDE_ASM(cmpMsgPanelTaskStartDefault);
 INCLUDE_ASM(j_gfdTaskKill_0);
 void fldPanelEntryInit(fldPersonaStatusPanelView *a0, char a1, char a2)
@@ -45,9 +113,33 @@ void fldPanelEntryInit(fldPersonaStatusPanelView *a0, char a1, char a2)
 }
 
 INCLUDE_ASM(cmpMsgPanelSetString);
-INCLUDE_ASM(cmpPersonaStatusPanelSetShow);
+void cmpPersonaStatusPanelSetShow(fldPersonaStatusPanelView *a0, s16 a1)
+{
+    fldPanelEntryRecord *record = a0->pEntryRecord;
+
+    record->isVisible = (u16)a1 == 0;
+}
+
+#ifdef NON_MATCHING
+// 3/7 words differ
+void fldPanelEntryReset(fldPersonaStatusPanelView *a0, char a1)
+{
+    fldPanelEntryRecord *record = a0->pEntryRecord;
+
+    record->unk1[1] = a1;
+    record->flags = (record->flags & 0xFFFC) | 1;
+}
+#else
 INCLUDE_ASM(fldPanelEntryReset);
-INCLUDE_ASM(fldPanelEntryUpdate);
+#endif
+
+bool fldPanelEntryUpdate(fldPersonaStatusPanelView *a0)
+{
+    fldPanelEntryRecord *record = a0->pEntryRecord;
+
+    return !record->isHidden && (record->flags & 1) == 0;
+}
+
 void shdPersonaTaskClearFlag(shdPersonaTaskFlags *a0)
 {
     a0->pFlagBits->flags = 0;
@@ -80,7 +172,28 @@ u32 *cmpSequenceReleaseRef(cmpSequenceState_t *a0)
 INCLUDE_ASM(cmpSequenceGetRef);
 INCLUDE_ASM(cmpInputListCancel);
 INCLUDE_ASM(cmpInputListRelease);
+#ifdef NON_MATCHING
+// 3/27 words differ
+void cmpInputSlotRelease(cmpInputSlot *slot, char cancel)
+{
+    cmpRefObject *ref = slot->pRef;
+
+    if (ref != NULL) {
+        if (ref->refFlags != 0) {
+            __atomic_add_fetch(&ref->refCount, 1, __ATOMIC_SEQ_CST);
+        }
+        if (cancel & 1) {
+            fldInputHandleEnable(reinterpret_cast<fldInputHandle *>(ref));
+        } else {
+            fldInputHandleDisable(reinterpret_cast<fldInputHandle *>(ref));
+        }
+        utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(ref));
+    }
+}
+#else
 INCLUDE_ASM(cmpInputSlotRelease);
+#endif
+
 INCLUDE_ASM(cmpSequenceStep);
 INCLUDE_ASM(cmpSkillListCreate);
 INCLUDE_ASM(cmpSkillGetRef);
@@ -98,7 +211,20 @@ INCLUDE_ASM(cmpCharStateInit);
 INCLUDE_ASM(btlSetSwayMode);
 INCLUDE_ASM(j_gfdMemFree);
 INCLUDE_ASM(cmpPartyPanelInit);
+#ifdef NON_MATCHING
+// 3/9 words differ
+void cmpSetWordFlags(u16 *a0, s16 a1, char a2)
+{
+    if (!(a2 & 1)) {
+        *a0 &= ~a1;
+        return;
+    }
+    *a0 |= a1;
+}
+#else
 INCLUDE_ASM(cmpSetWordFlags);
+#endif
+
 void cmpPartyPanelSetCursor(fldPanelStampRange *a0, s16 a1)
 {
     a0->value = a1;
@@ -134,4 +260,20 @@ INCLUDE_ASM(cmpPartyPanelSetSlotId);
 INCLUDE_ASM(cmpSetEntryPos);
 INCLUDE_ASM(btlSetSlotField);
 INCLUDE_ASM(cmpPartyPanelSetSlotFlag);
-INCLUDE_ASM(cmpSetTabIndex);
+void cmpSetTabIndex(cmpTabState *a0, u16 a1)
+{
+    if ((u16)a0->state != a1) {
+        f32 scale = 0.0f;
+        f32 x = a1 == 0 ? 1.0f : 0.0f;
+        f32 y;
+
+        a0->posX = x;
+        y = a1 == 1 ? 1.0f : 0.0f;
+        if (a1 == 2) {
+            scale = 1.0f;
+        }
+        a0->state = a1;
+        a0->posY = y;
+        a0->scale = scale;
+    }
+}

@@ -12,11 +12,27 @@ f32 gfdScaleByFrameTime(f32 a1)
 {
     return (gfdGetDeltaTime() / (1.0f / 30.0f)) * a1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/13 words differ
+f32 gfdScaleByFrameTime(f32 scale)
+{
+    return (gfdGetDeltaTime() / (1.0f / 30.0f)) * scale;
+}
 #else
 INCLUDE_ASM(gfdScaleByFrameTime);
 #endif
 
-INCLUDE_ASM(fldGetLayerCount);
+#endif
+
+s32 fldGetLayerCount(void)
+{
+    u8 *p = fldLayerTable + ((u32 *)fldLayerTable)[4];
+
+    return ((u32 *)p)[2];
+}
+
 INCLUDE_ASM(fldLayerGetEntry);
 INCLUDE_ASM(fldGetPageCount);
 INCLUDE_ASM(fclShopResultGet);

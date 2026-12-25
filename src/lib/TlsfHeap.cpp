@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "lib/TlsfHeap.h"
+#include "lib/needle/nxOs.h"
 
 INCLUDE_ASM(_ZN8TlsfHeapC1EPKc);
 INCLUDE_ASM(_ZN8TlsfHeapD1Ev);
@@ -12,7 +13,32 @@ s64 TlsfHeap::allocTail(u64 size, u32 align)
     return pBase->alloc(size, align);
 }
 
+#ifdef NON_MATCHING
+// 28/38 words differ
+void TlsfHeap::free(void *a0)
+{
+    if (a0 == nullptr)
+    {
+        return;
+    }
+    u64 *pBlock = (u64 *)a0;
+    hh::needle::TlsfBlockUnlink((s64)this, (s64)a0, pBlock[-1] & ~3ULL);
+    u64 head = pBlock[-1];
+    u64 nextHead = pBlock[(((head - 8) & ~3ULL) >> 3) + 1];
+    s32 delta = (s64)(head << 62) >> 63;
+    if ((nextHead & 1) == 0)
+    {
+        delta = (head & 2) == 0;
+    }
+    m_Used += delta;
+    m_FreeSize = m_FreeSize - (pBlock[-1] & ~3ULL) - 8 * (u32)(1 - delta);
+    hh::needle::TlsfBlockFreeMergeInsert((needleTlsfFreeState *)m_pFreeState, (s64)a0);
+    m_BlockNum--;
+}
+#else
 INCLUDE_ASM(_ZN8TlsfHeap4freeEPv);
+#endif
+
 s64 TlsfHeap::getBlockSize(void const *a0)
 {
     if (a0 == nullptr)
@@ -74,6 +100,7 @@ s64 TlsfHeap::GetLargestFreeSize()
     }
     return (s64)(secondLevel | 0x20) << (33 - firstClz);
 }
+
 #else
 INCLUDE_ASM(_ZN8TlsfHeap18GetLargestFreeSizeEv);
 #endif

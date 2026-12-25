@@ -26,6 +26,7 @@ void itfMsgSelectTimeBarDraw(s64 a0, itfSelectTimeBar *a1)
     gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
     mesGetSpriteMessageGreeting((itfGreetingSprite *)&a1[40].unkb0[56], 255, a1->barPosX + a1->barRatio * 650.0f, a1->barPosY + 142.0f, 0, 1.0f, 1.0f);
 }
+
 #else
 INCLUDE_ASM(itfMsgSelectTimeBarDraw);
 #endif
@@ -69,6 +70,7 @@ void itfPanelMapItemText(itfPanelMapItems *a0, s32 a1, s32 a2, f32 a3, f32 a4)
         frFontDrawEx2((pose[0] + a3 + cosv * (half * -0.5f) + sinv * 5.0f) * 1.5f, (pose[1] + a4 + sinv * (half * -0.5f) - cosv * 5.0f) * 1.5f, 0.0f, a2 | 255, 0, 0, itfLabelFontName, 0, 0, rotate, 0);
     }
 }
+
 #else
 INCLUDE_ASM(itfPanelMapItemText);
 #endif

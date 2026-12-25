@@ -1,8 +1,21 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_PYRAMID.h"
 #include "app/data/datGlobal.h"
+#include "app/battle/boss/btlBoss.h"
 
+#ifdef NON_MATCHING
+// 31/72 words differ
+s32 btl::boss::PYRAMID::Load(btl::Package *a0)
+{
+    m_spFloatingPath = gfw::SmartPointer<gfw::Actor>(gfw::Actor::Create("model/character/enemy/0218/em0218path.GMD", 0));
+    m_Actor.b[4] = 1;
+    btlBossPlayEventSe(reinterpret_cast<s64>(this), reinterpret_cast<btlResidentDataBossParam *>(a0));
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID4LoadEPNS_7PackageE);
+#endif
+
 INCLUDE_ASM(_ZNK3btl4boss7PYRAMID7IsReadyEv);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID10InitializeEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID23CreateFormationFilenameEPNS_7PackageE);
@@ -39,6 +52,7 @@ s64 btl::boss::PYRAMID::SkillLookEmploy()
 {
     return !datGetFlag(0x30000040);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID15SkillLookEmployEv);
 #endif
@@ -70,7 +84,30 @@ bool btl::boss::PYRAMID::IsCutinAllowed()
 }
 
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID11IsFlagUnsetEP12btlActor_tag);
+#ifdef NON_MATCHING
+// 2/14 words differ
+s64 btl::boss::PYRAMID::PlayInfoSupportCommand(btlBossPyramidCommandUnit *a0)
+{
+    s64 result = 0;
+    s32 unitId = a0->unitId;
+    if (unitId != 773 && unitId != 842)
+    {
+        if (m_Actor.b[4] != 0)
+        {
+            result = 1;
+            m_Actor.b[4] = 0;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID22PlayInfoSupportCommandEP29btlBossPyramidCommandUnit_tag);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID14CreateCutsceneEP26btlBossPYRAMIDCutscene_tag);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID12HoldUpResultEPNS_7PackageEPN3gfw6Point3E);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID9CrossfadeEPNS_7PackageE);

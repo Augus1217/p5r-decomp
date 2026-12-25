@@ -48,8 +48,22 @@ gfdTask *fclCmbPrepareStart(u32 id)
     *pWork = id;
     return gfdTaskStartCore(nullptr, "fclCmbActPrepare", 14, 0, 0, 0, (s32 (*)(gfdTask *, f32))fclCmbPrepareUpdate, nullptr, (void (*)(gfdTask *))fclCmbPrepareFree, pWork, nullptr);
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/30 words differ
+gfdTask *fclCmbPrepareStart(u32 id)
+{
+    u32 *pWork = static_cast<u32 *>(gfdMemAllocCore(24));
+
+    gfdDevMemSetZero(pWork, 24);
+    *pWork = id;
+    return gfdTaskStartCore(nullptr, "fclCmbActPrepare", 14, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(fclCmbPrepareUpdate), nullptr, reinterpret_cast<void (*)(gfdTask *)>(fclCmbPrepareFree), pWork, nullptr);
+}
 #else
 INCLUDE_ASM(fclCmbPrepareStart);
+#endif
+
 #endif
 
 #endif
@@ -78,6 +92,7 @@ s32 fclCmbTaskGetState(gfdTask *task)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fclCmbTaskGetState);
 #endif
@@ -97,6 +112,7 @@ gfdTask *fclCombineTaskSetReadyFlag(gfdTask *result)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fclCombineTaskSetReadyFlag);
 #endif
@@ -107,8 +123,18 @@ gfdTask *fclCmbPrepareTaskFind(void)
 {
     return gfdTaskFindByName("fclCmbActPrepare");
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/3 words differ
+gfdTask *fclCmbPrepareTaskFind(void)
+{
+    return gfdTaskFindByName("fclCmbActPrepare");
+}
 #else
 INCLUDE_ASM(fclCmbPrepareTaskFind);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -122,6 +148,7 @@ gfdTask *fclCmbTaskSetDone(gfdTask *task)
     }
     return task;
 }
+
 #else
 INCLUDE_ASM(fclCmbTaskSetDone);
 #endif

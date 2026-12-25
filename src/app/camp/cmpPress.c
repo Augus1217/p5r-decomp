@@ -7,6 +7,7 @@
 #include "app/camp/cmpUi.h"
 #include "app/camp/cmpDraw.h"
 #include "app/camp/cmpDrawRate.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
 INCLUDE_ASM(cmpPressAnyTaskCreate);
 INCLUDE_ASM(cmpPressAnyTaskUpdate);
@@ -72,6 +73,7 @@ s64 cmpPressAnyPanelShow(fldPressAnyPanelSet *a0)
     cmpUiAnimSetBlendRate(0, 0, animF, 0.0f, 1.0f, cmpConvertFrameToSeconds(0), cmpConvertFrameToSeconds(0));
     return (s64)cmpUiAnimSyncEndPos(animF);
 }
+
 #else
 INCLUDE_ASM(cmpPressAnyPanelShow);
 #endif
@@ -92,11 +94,54 @@ void cmpPressAnyObjectHide(s64 a1)
         cmpUiAnimSyncEndPos(state);
     }
 }
+
 #else
 INCLUDE_ASM(cmpPressAnyObjectHide);
 #endif
 
+#ifdef NON_MATCHING
+// 14/57 words differ
+void fldPressAnyFadeSetAnim(gfdAnimController *result, s16 a1, s32 a3)
+{
+    u16 *flags = (u16 *)&result->flags;
+
+    if (flags[0] & 1)
+    {
+        flags[0] &= ~0x800;
+        if (flags[1] != (u16)a1)
+        {
+            flags[1] = a1;
+            if (result->effector)
+            {
+                gfdAnimController *ctrl = gfdMeshGetAnimController((gfdMesh *)result->effector);
+                if (ctrl)
+                {
+                    s8 (*tbl)[2] = (s8 (*)[2])result->interpolator;
+                    if (tbl[a1][0] < 0)
+                    {
+                        if (tbl[a1][1] < 0)
+                        {
+                            flags[0] |= 2;
+                        }
+                        else
+                        {
+                            flags[0] &= ~2;
+                        }
+                    }
+                    else
+                    {
+                        flags[0] &= ~2;
+                        gfdAnimControllerSetAnimation(ctrl, 0, (u8)tbl[a1][0], (f32)a3 / (f32)gfdGetBaseFPS(), 1.0f, 0);
+                    }
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldPressAnyFadeSetAnim);
+#endif
+
 INCLUDE_ASM(cmpPressAnyAnimUpdate);
 s32 fldPressAnyFadeUpdate(fldPressAnyFadeState *a0)
 {
@@ -138,5 +183,22 @@ s32 fldPressAnyFadeUpdate(fldPressAnyFadeState *a0)
 INCLUDE_ASM(gfdSceneApplyExportCamera);
 INCLUDE_ASM(cmpUiAnimBuildQuadList);
 INCLUDE_ASM(cmpUiAnimSetFade);
+#ifdef NON_MATCHING
+// 5/5 words differ
+u32 j_gfdDeviceGetWidthA(void)
+{
+    return gfdDeviceGetWidthA();
+}
+#else
 INCLUDE_ASM(j_gfdDeviceGetWidthA);
+#endif
+
+#ifdef NON_MATCHING
+// 5/5 words differ
+u32 j_gfdDeviceGetHeight(void)
+{
+    return gfdDeviceGetHeight();
+}
+#else
 INCLUDE_ASM(j_gfdDeviceGetHeight);
+#endif

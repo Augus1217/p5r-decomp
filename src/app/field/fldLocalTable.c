@@ -1,7 +1,13 @@
 #include "include_asm.h"
 #include "app/field/fldLocalTable.h"
+#include "app/field/fldLocal_3.h"
 
-INCLUDE_ASM(fldLocalGetATDngPackCount);
+s32 fldLocalGetATDngPackCount(void)
+{
+    u16 *words = (u16 *)fldATDngData;
+    return words[7];
+}
+
 void *fldDngResGetBlockA(void)
 {
     u32 *words = (u32 *)fldDngResBlockA;

@@ -14,7 +14,14 @@
 #include "app/system/font/itfMesManager.h"
 #include "app/battle/camera/btlCamera.h"
 
-INCLUDE_ASM(scrCommand_AI_RND);
+s32 scrCommand_AI_RND(void)
+{
+    s32 range = scrGetIntPara(0);
+    s32 value = (s32)btl::AI::GetRand() % range;
+    scrSetIntReturnValue(value >= 0 ? value : -value);
+    return 1;
+}
+
 s32 btlAIScript_AI_ACT_ATTACK(void)
 {
     btl::AI *ai = (btl::AI *)scrGetActiveUserData();
@@ -23,7 +30,15 @@ s32 btlAIScript_AI_ACT_ATTACK(void)
     return 1;
 }
 
-INCLUDE_ASM(btlAIScript_AI_ACT_SKILL);
+s32 btlAIScript_AI_ACT_SKILL(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    s32 id = scrGetIntPara(0);
+    ai->m_Command = btl::AI::CommandSkill;
+    ai->m_ID = id;
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 4/26 words differ
 s32 btlAIScript_AI_ACT_ESCAPE(void)
@@ -34,6 +49,7 @@ s32 btlAIScript_AI_ACT_ESCAPE(void)
     ai->m_TargetList.Clear();
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlAIScript_AI_ACT_ESCAPE);
 #endif
@@ -60,6 +76,7 @@ s32 btlAIScript_AI_ACT_DEFENSE(void)
     list->m_pTail = nullptr;
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlAIScript_AI_ACT_DEFENSE);
 #endif
@@ -517,6 +534,7 @@ s32 btlAIScript_AI_SET_CAMERA_FOV_S(void)
     spCamera.m_p->m_FovStart = fov;
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_FOV_S);
 #endif
@@ -532,6 +550,7 @@ s32 btlAIScript_AI_SET_CAMERA_ROTANM_S(void)
     spCamera.m_p->m_RotateStart = value;
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_ROTANM_S);
 #endif
@@ -546,6 +565,7 @@ s32 btlAIScript_AI_SET_CAMERA_ROTANM_E(void)
     spCamera.m_p->m_RotateEnd = value;
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_ROTANM_E);
 #endif
@@ -561,6 +581,7 @@ s32 btlAIScript_AI_SET_CAMERA_FOV_E(void)
     spCamera.m_p->m_FovEnd = value;
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_FOV_E);
 #endif
@@ -568,10 +589,31 @@ INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_FOV_E);
 INCLUDE_ASM(btlAIScript_AI_GET_ID_TALKCHARA);
 INCLUDE_ASM(btlAIScript_AI_GET_IDLV);
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_SHAKE_S);
-INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_SHAKE_E);
+s32 btlAIScript_AI_SET_CAMERA_SHAKE_E(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    btl::Package *pkg = ai->m_pPackage;
+    pkg->ShakeCameraStop(scrGetFloatPara(0));
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_CHK_PBOOK_REGIST);
-INCLUDE_ASM(btlAIScript_AI_GET_ID_TALK_TYPE);
-INCLUDE_ASM(btlAIScript_AI_GET_ID_TALK_PERSON);
+s32 btlAIScript_AI_GET_ID_TALK_TYPE(void)
+{
+    u16 id = scrGetIntPara(0);
+    datTalkTable *table = datEnemyGetTalkTable(id);
+    scrSetIntReturnValue(table->talkType);
+    return 1;
+}
+
+s32 btlAIScript_AI_GET_ID_TALK_PERSON(void)
+{
+    u16 id = scrGetIntPara(0);
+    datTalkTable *table = datEnemyGetTalkTable(id);
+    scrSetIntReturnValue(table->talkPerson);
+    return 1;
+}
+
 s32 btlAIScript_AI_GET_ID_TALK_MONEYMIN(void)
 {
     u16 enemyId = scrGetIntPara(0);
@@ -588,15 +630,55 @@ s32 btlAIScript_AI_GET_ID_TALK_MONEYMAX(void)
     return 1;
 }
 
-INCLUDE_ASM(btlAIScript_AI_GET_ID_TALK_ITEM);
-INCLUDE_ASM(btlAIScript_AI_GET_ID_TALK_ITEM_RARE);
+s32 btlAIScript_AI_GET_ID_TALK_ITEM(void)
+{
+    u16 id = scrGetIntPara(0);
+    s32 index = scrGetIntPara(1);
+    datTalkTable *table = datEnemyGetTalkTable(id);
+    scrSetIntReturnValue(table->talkItem[index]);
+    return 1;
+}
+
+s32 btlAIScript_AI_GET_ID_TALK_ITEM_RARE(void)
+{
+    u16 id = scrGetIntPara(0);
+    s32 index = scrGetIntPara(1);
+    datTalkTable *table = datEnemyGetTalkTable(id);
+    scrSetIntReturnValue(table->talkItemCount[index]);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_SET_TALK_SPEAKER);
 INCLUDE_ASM(btlAIScript_AI_SET_ADD_FACEANIM);
 INCLUDE_ASM(btlAIScript_AI_SET_GLOBAL_EVENT);
 INCLUDE_ASM(btlAIScript_AI_GET_GLOBAL_EVENT);
-INCLUDE_ASM(btlAIScript_AI_SET_LOCAL_PARAM);
-INCLUDE_ASM(btlAIScript_AI_GET_LOCAL_PARAM);
-INCLUDE_ASM(btlAIScript_AI_ACT_WAIT3);
+s32 btlAIScript_AI_SET_LOCAL_PARAM(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    u64 index = (u32)scrGetIntPara(0);
+    ai->m_WorkParam[index + 14] = scrGetIntPara(1);
+    scrSetIntReturnValue(1);
+    return 1;
+}
+
+s32 btlAIScript_AI_GET_LOCAL_PARAM(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    u64 index = (u32)scrGetIntPara(0);
+    scrSetIntReturnValue(ai->m_WorkParam[index + 14]);
+    return 1;
+}
+
+s32 btlAIScript_AI_ACT_WAIT3(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    s32 time = scrGetIntPara(0);
+    ai->m_Command = btl::AI::CommandSkip;
+    ai->m_ID = 0;
+    ai->m_MessageID = time;
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_FRTARGET);
 INCLUDE_ASM(btlAIScript_AI_TAR_UID);
 INCLUDE_ASM(btlAIScript_AI_SET_ENIDAFFINITY);
@@ -616,7 +698,13 @@ s32 btlAIScript_AI_SET_TALKCUTSCENE_PLAY(void)
     return 1;
 }
 
-INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_SCENE);
+s32 btlAIScript_AI_SET_TALKMESS_SCENE(void)
+{
+    btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
+    talk->m_Stage = scrGetIntPara(0);
+    return 1;
+}
+
 s32 btlAIScript_AI_SET_TALKMESS_WAIT(void)
 {
     btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
@@ -641,7 +729,15 @@ s32 btlAIScript_AI_CHK_TALKMESS_INFODATA(void)
     return 1;
 }
 
-INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_MASK);
+s32 btlAIScript_AI_SET_TALKMESS_MASK(void)
+{
+    btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    btl::Package *pkg = ai->m_pPackage;
+    talk->SetSelectMask(pkg, scrGetIntPara(0));
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_DOUBLE);
 INCLUDE_ASM(btlAIScript_AI_CHK_TALKMESS_CRITICAL);
 INCLUDE_ASM(btlAIScript_AI_CHK_TALKMESS_SURRENDER);
@@ -665,6 +761,7 @@ s32 btlAIScript_AI_ACT_GUN(void)
     ai->m_ID = 0;
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlAIScript_AI_ACT_GUN);
 #endif

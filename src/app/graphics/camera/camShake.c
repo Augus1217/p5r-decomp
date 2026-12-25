@@ -170,7 +170,11 @@ INCLUDE_ASM(camShakeStartEx);
 INCLUDE_ASM(camShakeStop);
 INCLUDE_ASM(camShakeSetAmplitude);
 INCLUDE_ASM(camShakeGetType);
-INCLUDE_ASM(camShakeIsPlay);
+char camShakeIsPlay(void)
+{
+    return (camShakeFlags & 3) == 1;
+}
+
 INCLUDE_ASM(camShakeIsPause);
 INCLUDE_ASM(camShakeSetScale);
 INCLUDE_ASM(camShakeSetSpeed);
@@ -199,8 +203,29 @@ void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTim
         gfdQuakeStart(pQuake, &params);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/33 words differ
+void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTime, f32 fadeoutTime)
+{
+    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
+    if (pQuake)
+    {
+        gfdQuakeParams params;
+        gfdDevMemSetZero(&params, sizeof(params));
+        params.power = power;
+        params.pitchWeight = pitchWeight;
+        params.totalTime = totalTime;
+        params.fadeInTime = fadeinTime;
+        params.fadeOutTime = fadeoutTime;
+        gfdQuakeStart(pQuake, &params);
+    }
+}
 #else
 INCLUDE_ASM(camShakeStartQuake);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING

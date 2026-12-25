@@ -7,6 +7,7 @@ void fldMdtGetFileName(char *filename, s32 major, s32 minor)
 {
     j_sprintf_got(filename, "field/data/f%03d_%03d.MDT", major, minor);
 }
+
 #else
 INCLUDE_ASM(fldMdtGetFileName);
 #endif

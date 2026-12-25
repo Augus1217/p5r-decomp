@@ -5,6 +5,10 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/shared/shdPersona.h"
 #include "app/resource/resrcApp.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/field/fldUnit.h"
+#include "app/field/fldMain.h"
+#include "target/core/src/animation/gfdAnimationKey.h"
 
 INCLUDE_ASM(fldBGObjCtrlInit);
 INCLUDE_ASM(fldBGObjReleaseRes);
@@ -15,17 +19,85 @@ INCLUDE_ASM(fldBGObjUpdateMain);
 INCLUDE_ASM(fldBGObjUpdateSlide);
 INCLUDE_ASM(searchLightUpdate);
 INCLUDE_ASM(fldBGObjCtrlPostUpdate);
+#ifdef NON_MATCHING
+// 13/55 words differ
+gfdTask *fldBGObjDoorOpenStart(gfdTask *a1, appResrcUnit *a2)
+{
+    fldBGObjDoorOpenWork *pWork = (fldBGObjDoorOpenWork *)gfdMemCalloc(1, 1728);
+    gfdTask *pTask = gfdTaskStartCore(a1, "fld_door_open", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldBGObjDoorOpenUpdate, NULL, fldBGObjDoorOpenShutdown, pWork, NULL);
+    gfdTask_tag_48_t *workData;
+
+    pWork->pOwner = (s64)a1;
+    pWork->pResId = (s64)a2;
+    pWork->state = 0;
+    workData = a1->workData;
+    fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
+    fldMenuSetLock((fldMenuWork *)workData, 1);
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldBGObjDoorOpenStart);
+#endif
+
+#ifdef NON_MATCHING
+// 13/56 words differ
+fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask *a1, appResrcUnit *a2)
+{
+    fldBGObjDoorOpenWork *pWork = (fldBGObjDoorOpenWork *)gfdMemCalloc(1, 1728);
+    gfdTask *pTask = gfdTaskStartCore(a1, "fld_door_open", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldBGObjDoorOpenUpdate, NULL, fldBGObjDoorOpenShutdown, pWork, NULL);
+    gfdTask_tag_48_t *workData;
+
+    pWork->pOwner = (s64)a1;
+    pWork->pResId = (s64)a2;
+    pWork->state = 32;
+    workData = a1->workData;
+    fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
+    fldMenuSetLock((fldMenuWork *)workData, 1);
+    return (fldBGObjDoorNotOpenStart_ret_t *)pTask;
+}
+#else
 INCLUDE_ASM(fldBGObjDoorNotOpenStart);
+#endif
+
 INCLUDE_ASM(fldBGObjDoorOpenFadeStart);
-INCLUDE_ASM(fldBGObjGetDoorFlag);
+s32 fldBGObjGetDoorFlag(fldBGObjDoorWork *a0)
+{
+    return a0->pDoorInfo->flags >> 7;
+}
+
 INCLUDE_ASM(fldBGObjSetDoorOpened);
 INCLUDE_ASM(fldBGObjSetDoorClose);
 INCLUDE_ASM(fldBGObjSearchUpdate);
 INCLUDE_ASM(fldBGObjSetHitFlag);
 INCLUDE_ASM(fldBGObjCheckHitEnable);
 INCLUDE_ASM(fldBGObjCheckDoorSelect);
+#ifdef NON_MATCHING
+// 13/58 words differ
+fldBGObjOrdDoorOpenStart_ret_t *fldBGObjOrdDoorOpenStart(gfdTask *a1, appResrcUnit *a2)
+{
+    fldBGObjDoorOpenWork *pWork = (fldBGObjDoorOpenWork *)gfdMemCalloc(1, 1728);
+    gfdTask *pTask = gfdTaskStartCore(a1, "fld_door_open", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldBGObjDoorOpenUpdate, NULL, fldBGObjDoorOpenShutdown, pWork, NULL);
+    gfdTask_tag_48_t *workData;
+
+    pWork->pOwner = (s64)a1;
+    pWork->pResId = (s64)a2;
+    pWork->state = 12;
+    workData = a1->workData;
+    fldUnitSetPosition((fldUnit_t *)&workData->fieldUnit, fldUnitGetSavePosition((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetRotation((fldUnit_t *)&workData->fieldUnit, (_VmathQuat *)fldUnitGetSaveRotation((fldUnit_t *)&workData->fieldUnit));
+    fldUnitSetFlag((fldUnit_t *)&workData->fieldUnit, 0x40000);
+    fldMenuSetLock((fldMenuWork *)workData, 1);
+    fldUnitDetachPhysics((fldUnit_t *)&workData->fieldUnit);
+    return (fldBGObjOrdDoorOpenStart_ret_t *)pTask;
+}
+#else
 INCLUDE_ASM(fldBGObjOrdDoorOpenStart);
+#endif
+
 INCLUDE_ASM(fldBGObjStartDoorOpenArg);
 INCLUDE_ASM(fldBGObjStartDoorOpen);
 INCLUDE_ASM(fldBGObjStartDoorOpenImd);
@@ -123,7 +195,21 @@ void fldBGObjDoorOpenShutdown(gfdTask *id)
 }
 
 INCLUDE_ASM(fldBGObjTBoxOpenUpdate);
-INCLUDE_ASM(fldBGObjTBoxOpenShutdown);
+void fldBGObjTBoxOpenShutdown(gfdTask *id)
+{
+    fldBGObjTBoxOpenTaskWork *workData = (fldBGObjTBoxOpenTaskWork *)id->workData;
+
+    if (workData->pResrcUnit0)
+    {
+        fldResourceReleaseRes(workData->pResrcUnit0);
+    }
+    if (workData->pResrcUnit1)
+    {
+        fldResourceReleaseRes(workData->pResrcUnit1);
+    }
+    gfdMemFree(workData);
+}
+
 INCLUDE_ASM(fldBGObjTBoxGiveItems);
 INCLUDE_ASM(setTBoxCutCamera);
 INCLUDE_ASM(fldBGObjButtonPushUpdate);

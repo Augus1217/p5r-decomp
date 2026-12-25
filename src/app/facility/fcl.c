@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/facility/fcl.h"
+#include "app/resource/resrcApp.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fclDrawSetColorTable);
 INCLUDE_ASM(fclDrawClearColorTable);
@@ -34,5 +37,18 @@ INCLUDE_ASM(fclUpdateListScroll);
 
 INCLUDE_ASM(fclBGModelStart);
 INCLUDE_ASM(fclBGModelProc);
-INCLUDE_ASM(fclBGModelDel);
+void fclBGModelDel(gfdTask *id)
+{
+    gfdTask_tag_48_t *pWork = id->workData;
+    if (pWork->pWorkPart) {
+        appResrcRemove((appResrcUnit *)pWork->pWorkPart);
+        pWork->pWorkPart = NULL;
+    }
+    if (pWork->pRes) {
+        appResrcRemove((appResrcUnit *)pWork->pRes);
+        pWork->pRes = NULL;
+    }
+    gfdMemFree(pWork);
+}
+
 INCLUDE_ASM(fclCheckBgModelReady);

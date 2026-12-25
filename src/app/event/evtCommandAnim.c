@@ -1,10 +1,22 @@
 #include "include_asm.h"
 #include "app/event/evtCommandAnim.h"
+#include "app/utility/utlMover.h"
+#include "app/event/evtMisc.h"
 
 INCLUDE_ASM(evtCommandRequest_FIELD_OBJ_DISP);
 INCLUDE_ASM(evtInitIdState);
 INCLUDE_ASM(evtLoadIdState);
-INCLUDE_ASM(evtSaveIdState);
+void evtSaveIdState(void *a0, evtSaveIdCmd *a1, u8 a2)
+{
+    evtSaveIdParam *pParam = a1->pParam;
+    u32 index = 0;
+
+    evtMiscSetUInt32(a0, &index, pParam->id, a2);
+    evtMiscSetInt32_(a0, &index, pParam->subId, a2);
+    evtMiscSetUInt32(a0, &index, pParam->groupId, a2);
+    evtMiscSetUInt32(a0, &index, pParam->tableId, a2);
+}
+
 INCLUDE_ASM(evtCommandRequestEplAlpha);
 INCLUDE_ASM(evtInitHandleState);
 INCLUDE_ASM(evtLoadHandleState);
@@ -31,7 +43,14 @@ s64 evtReturnOne()
     return 1;
 }
 
-INCLUDE_ASM(evtDestroyMoverHandle);
+void evtDestroyMoverHandle(evtMoverCmd *a0)
+{
+    utlMoverWork_s **moverHandle = (utlMoverWork_s **)a0->moverHandle;
+
+    utlMoverDestroyHandle__(*moverHandle);
+    *moverHandle = NULL;
+}
+
 INCLUDE_ASM(evtInitGameDataState);
 INCLUDE_ASM(evtLoadByteState);
 INCLUDE_ASM(evtMiscWriteMoveRecord);

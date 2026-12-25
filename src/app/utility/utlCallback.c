@@ -38,6 +38,7 @@ void utlMenuCallbackClear(fldMenuCallbackSet *a0)
     a0->state = 0;
     a0->pCallback = NULL;
 }
+
 #else
 INCLUDE_ASM(utlMenuCallbackClear);
 #endif
@@ -111,6 +112,7 @@ void utlCallbackSetCopy(utlCallbackSlot *a0, fldMenuCallbackSet *a1)
         a0->userData = 0;
     }
 }
+
 #else
 INCLUDE_ASM(utlCallbackSetCopy);
 #endif
@@ -155,6 +157,7 @@ s64 utlCallbackSetInvoke(fldMenuCallbackSet *a0, void *a1, s64 a2)
 {
     return ((s64 (*)(void *, fldMenuCallbackSet *, s64))a0->pDispatch)(a1, a0, a2);
 }
+
 #else
 INCLUDE_ASM(utlCallbackSetInvoke);
 #endif
@@ -214,6 +217,7 @@ bool utlCallbackSetIsEqual(fldMenuCallbackSet *a0, utlCallbackCompareRecord *a1)
     s64 hi = a0->context ^ a1->unk8;
     return (lo | hi) == 0;
 }
+
 #else
 INCLUDE_ASM(utlCallbackSetIsEqual);
 #endif
@@ -258,6 +262,7 @@ bool utlCallbackSetIsNotEqual(utlCallbackSlotCompare *a0, fldMenuCallbackSet *a1
     s64 hi = a0->unk8 ^ a1->context;
     return (lo | hi) != 0;
 }
+
 #else
 INCLUDE_ASM(utlCallbackSetIsNotEqual);
 #endif

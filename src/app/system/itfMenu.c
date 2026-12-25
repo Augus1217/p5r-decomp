@@ -77,6 +77,7 @@ void itfWeightTableAdd(itfWeightSum *a0, itfWeightSum *a1, itfWeightAddend *a2)
     a0->partAW = a1->partAW + a2->addBv;
     a0->partAX = a1->partAX + a2->addBw;
 }
+
 #else
 INCLUDE_ASM(itfWeightTableAdd);
 #endif
@@ -141,6 +142,7 @@ void itfWeightTableAddExt(itfWeightSumExt *a0, itfWeightSumExt *a1, itfWeightAdd
     a0->wgtBB = a1->wgtBB + a2->extCa;
     a0->wgtBC = a1->wgtBC + a2->extCb;
 }
+
 #else
 INCLUDE_ASM(itfWeightTableAddExt);
 #endif
@@ -154,6 +156,7 @@ s64 itfMenuPageDraw(s64 a1, s64 a2, s64 a3)
     itfMenuInitWorkBuild((itfMenuInitWork *)a1, (itfMenuInitSlotTable *)a2, flags);
     return itfMenuInitSlotFlagsBuild((u32 *)a1, (itfMenuInitSlotTable *)a2, flags);
 }
+
 #else
 INCLUDE_ASM(itfMenuPageDraw);
 #endif
@@ -170,6 +173,7 @@ s64 itfFormatIdName(s64 a1, s64 a2)
     s32 id = (s32)a1;
     return j_sprintf_got((char *)a2, "%02d_%d", id / 10, id % 10);
 }
+
 #else
 INCLUDE_ASM(itfFormatIdName);
 #endif
@@ -247,6 +251,7 @@ s32 itfRoyalCardGetTableOffset(s64 a1)
     }
     return offset;
 }
+
 #else
 INCLUDE_ASM(itfRoyalCardGetTableOffset);
 #endif

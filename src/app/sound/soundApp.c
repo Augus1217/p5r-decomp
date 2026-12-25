@@ -69,6 +69,7 @@ void soundAppPlayerPlayVoice(s32 a0, u32 a1)
 {
     soundAppPlayerVoiceRequestId[a0] = __playWithStartTimeSndMng(2, a0, a1, 0, -1, 1);
 }
+
 #else
 INCLUDE_ASM(soundAppPlayerPlayVoice);
 #endif
@@ -79,6 +80,7 @@ void soundAppPlayerPlayEnvVoice(s32 a0, u32 a1)
 {
     soundAppPlayerVoiceRequestId[a0] = __playWithStartTimeSndMng(2, a0, a1, 0, -1, 0);
 }
+
 #else
 INCLUDE_ASM(soundAppPlayerPlayEnvVoice);
 #endif
@@ -109,7 +111,15 @@ void soundAppSetSelectorLabel(s32 a1, s32 a2)
     setPlayerTypeSndMng(2, a1, soundAppPlayerSelectorLabel[a1]);
 }
 
-INCLUDE_ASM(soundAppPlayerRelease);
+void soundAppPlayerRelease(u32 a0)
+{
+    s32 id = (s32)a0;
+    if (id <= 2) {
+        setPlayerBankDataSndMng(id + 3, 2, id);
+        setPlayerTypeSndMng(2, id, id ? 6 : 5);
+    }
+}
+
 #ifdef NON_MATCHING
 // 9/9 words differ
 s64 soundAppCheckCueGroup2(s32 groupId, u32 cueId)
@@ -137,7 +147,16 @@ INCLUDE_ASM(soundAppPlayerGetTime2);
 INCLUDE_ASM(soundAppPlayerCheckPlay);
 INCLUDE_ASM(soundAppGetPlayerMain);
 INCLUDE_ASM(soundAppSetMainGroupsPause);
+#ifdef NON_MATCHING
+// 2/13 words differ
+void soundAppPlayerPlayGroup4(u32 a0)
+{
+    soundAppPlayerGroup4RequestId = __playWithStartTimeSndMng(4, 0, a0, 0, -1, 1);
+}
+#else
 INCLUDE_ASM(soundAppPlayerPlayGroup4);
+#endif
+
 INCLUDE_ASM(soundAppStopGroup4);
 INCLUDE_ASM(soundAppPlayerSelectorReset);
 INCLUDE_ASM(j_j_criAtomExCategory_SetAisacById);
@@ -159,7 +178,19 @@ INCLUDE_ASM(soundAppPlayerCreateEx);
 INCLUDE_ASM(soundAppPlayerSet3DHandler);
 INCLUDE_ASM(soundAppPlayerPausePlayback);
 INCLUDE_ASM(soundAppPlayerPausePlayer);
+#ifdef NON_MATCHING
+// 12/18 words differ
+void soundAppPlayerPrepare(soundAppPlayerPrepareRequest *pArg, u32 cueId, u32 startTime)
+{
+    if (pArg) {
+        pArg->requestedTime = cueId;
+        pArg->requestId = __playWithStartTimeSndMng(pArg->soundAppGroupId, pArg->soundAppPlayerId, cueId, startTime, -1, 0);
+    }
+}
+#else
 INCLUDE_ASM(soundAppPlayerPrepare);
+#endif
+
 INCLUDE_ASM(soundAppPlayerIsPlaying);
 void soundAppPlayerResume(soundAppPlayerSource *a0)
 {

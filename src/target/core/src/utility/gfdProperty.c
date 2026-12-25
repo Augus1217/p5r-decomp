@@ -28,8 +28,39 @@ gfdPropertyChunk *gfdPropertyFind(gfdProperty *pProperty, char *pName)
     }
     return (gfdPropertyChunk *)node;
 }
+
 #else
-INCLUDE_ASM(gfdPropertyFind);
+gfdPropertyChunk *gfdPropertyFind(gfdProperty *pProperty, char *pName)
+{
+    gfdProperty_tag_10_t *tail;
+    u32 len;
+    u32 hash;
+
+    if (pProperty->access == 1)
+    {
+        gfdMutexLock((u32 *)&pProperty->mutex);
+    }
+    tail = pProperty->tail;
+    if (tail)
+    {
+        len = j_strlen_got(pName);
+        hash = gfdHash32CRCCalc(pName, len);
+        do
+        {
+            if (gfdNameEqualStringHash(&tail->name, pName, hash) & 1)
+            {
+                break;
+            }
+            tail = tail->pNext;
+        } while (tail);
+    }
+    if (pProperty->access == 1)
+    {
+        gfdMutexUnlock((u32 *)&pProperty->mutex);
+    }
+    return (gfdPropertyChunk *)tail;
+}
+
 #endif
 
 s32 gfdPropertyCountNodes(gfdProperty *a1)

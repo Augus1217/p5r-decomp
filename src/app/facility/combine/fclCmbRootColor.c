@@ -24,7 +24,16 @@ INCLUDE_ASM(fclCmbRootStart);
 INCLUDE_ASM(fclCmbRootMain);
 INCLUDE_ASM(fclCmbRootDell);
 INCLUDE_ASM(fclCmbRootGetBlinkColor);
+#ifdef NON_MATCHING
+// 2/9 words differ
+char fclCmbRootCheckEnd(void)
+{
+    return gfdTaskFindByName("fclCmbRoot") == NULL;
+}
+#else
 INCLUDE_ASM(fclCmbRootCheckEnd);
+#endif
+
 INCLUDE_ASM(fclCmbRootGetDrawTarget);
 gfdTask *fclCmbGetTaskChild(gfdTask *a1, s32 a2)
 {
@@ -82,8 +91,42 @@ void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/55 words differ
+void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData)
+{
+    gfdAnimController *pAnim = gfdMeshGetAnimController((gfdMesh *)a0->pMeshAnim);
+    f32 refreshed = gfdAnimControllerRefreshTrack(pAnim, 0);
+    gfdAnimController *pMeshAnim = gfdMeshGetAnimController((gfdMesh *)a0->pMesh);
+    s32 count = (s32)((refreshed * 255.0f) / 0.3f);
+
+    if (count >= 255)
+    {
+        count = 255;
+    }
+    a0->refreshCount = count;
+    if (refreshed > 0.5f && a0->pEffect != 0)
+    {
+        fclCmbListRef *pCmbRef = (fclCmbListRef *)a0->pCmbRef;
+
+        if (!(gfdAnimControllerCheckPause(pAnim) & 1))
+        {
+            gfdAnimControllerPause(pAnim);
+            gfdAnimControllerPause(pMeshAnim);
+        }
+        else if (fclCmbListHasMany(pCmbRef))
+        {
+            fclCmbCellClearDrawFlag(pCmbRef);
+            a0->pEffect = 0;
+        }
+    }
+}
 #else
 INCLUDE_ASM(cmpBGEffectDebugDrawOT_CallBack);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclCmbRootUpdateSoundLoad);

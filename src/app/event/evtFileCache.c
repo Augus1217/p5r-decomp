@@ -1,6 +1,10 @@
 #include "include_asm.h"
 #include "app/event/evtFileCache.h"
 #include "app/device/pakFileExt.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/event/fldHeap.h"
 
 INCLUDE_ASM(evtFileCacheCreate);
 INCLUDE_ASM(evtFileCacheAlloc);
@@ -25,9 +29,13 @@ void evtCacheNodeMarkCached(evtFileCacheManager *a0, evtCacheNode *pNode)
         evtListAppend(&pManager->cachedList, pNode, (s64)pNode);
     }
 }
+
 #else
 INCLUDE_ASM(evtCacheNodeMarkCached);
 #endif
 
 INCLUDE_ASM(evtFileCacheFind);
-INCLUDE_ASM(evtEnableFileCache);
+void evtEnableFileCache(void)
+{
+    *evtEnabledFlag = 1;
+}

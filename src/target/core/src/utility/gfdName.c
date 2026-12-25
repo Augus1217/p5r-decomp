@@ -49,7 +49,27 @@ void gfdNameSet(gfdName *pName, char *pStr)
 }
 
 #else
-INCLUDE_ASM(gfdNameSet);
+void gfdNameSet(gfdName *pName, char *pStr)
+{
+    if (pName->string != NULL)
+    {
+        gfdMemFree(pName->string);
+        pName->string = NULL;
+    }
+    pName->length = 0;
+    pName->hash = 0;
+    pName->flags = 0;
+    if (pStr != NULL)
+    {
+        u64 length = j_strlen_got(pStr);
+        pName->string = gfdMemAllocCore(length + 1);
+        j_strcpy_got((char *)pName->string, pStr);
+        pName->length = length;
+        pName->hash = gfdHash32CRCCalc(pStr, length);
+        pName->flags |= 3;
+    }
+}
+
 #endif
 
 #ifdef NON_MATCHING

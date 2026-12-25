@@ -1,11 +1,28 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDev_8.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
 INCLUDE_ASM(gfdDevCmdCalcMorphGeometry);
 INCLUDE_ASM(gfdDevRenderStateCreate);
 INCLUDE_ASM(gfdDevRenderStateReset);
 INCLUDE_ASM(j_gfdMemFree_24);
+#ifdef NON_MATCHING
+// 9/10 words differ
+void gfdDevRenderStateResetAlphaStencil(gfdDeviceRenderStateAlphaStencil *a0)
+{
+    a0->unk11[0] = 0;
+    a0->unk11[1] = 1;
+    a0->stencilOp = 0x700000007LL;
+    u8 flags = a0->flags;
+    a0->stencilMode = 1;
+    a0->stencilFunc = 3;
+    a0->stencilEnable = 0;
+    a0->flags = flags | 0xC;
+}
+#else
 INCLUDE_ASM(gfdDevRenderStateResetAlphaStencil);
+#endif
+
 void gfdDevRenderStateSetColorMaskAll(gfdRenderPassState *a0)
 {
     a0->colorMask = 15;
@@ -20,13 +37,33 @@ void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *a0)
     a0->stencilMask = 0;
     a0->stateFlags |= 8;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/7 words differ
+void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *a0)
+{
+    a0->stencilMask = 0;
+    a0->stateFlags |= 8;
+    a0->stencilMaskBits = 0xFFFF0000000000LL;
+}
 #else
 INCLUDE_ASM(gfdDevRenderStateResetStencilMask);
 #endif
 
+#endif
+
 INCLUDE_ASM(gfdDevRenderStateApply);
 INCLUDE_ASM(gfdDevRenderStateSetAlphaTest);
-INCLUDE_ASM(gfdDevRenderStateSetStencilTestEnable);
+void gfdDevRenderStateSetStencilTestEnable(gfdDevStencilTestState *a0, char a1)
+{
+    if (a0->stencilTestEnable != (a1 & 1))
+    {
+        a0->stencilTestEnable = a1 & 1;
+        a0->stateFlags |= 8;
+    }
+}
+
 void gfdDevRenderStateSetStencilFunc(gfdDevStencilFuncState *a0, s32 a1, s32 a2)
 {
     a0->stencilChanged = a1 != a2;
@@ -45,7 +82,21 @@ void gfdDevRenderStateSetStencilRef(gfdDevStencilRefState *a0, char a1, char a2,
     a0->stateFlags |= 8;
 }
 
+#ifdef NON_MATCHING
+// 4/11 words differ
+void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *a0, s32 a1)
+{
+    bool enable = a1;
+    if (enable == (a0->blendEnable == 0))
+    {
+        a0->blendEnable = enable;
+        a0->flags |= 2;
+    }
+}
+#else
 INCLUDE_ASM(gfdDevRenderStateSetBlendEnable);
+#endif
+
 void gfdDevRenderStateSetBlendOp(gfdDevBlendOpState *a0, s16 a1, s16 a2)
 {
     if (a0->blendOpRgb != (u16)a1 || a0->blendOpAlpha != (u16)a2)
@@ -79,7 +130,29 @@ INCLUDE_ASM(gfdDevStateBlockResetB);
 INCLUDE_ASM(gfdDevConstantStateCreate);
 INCLUDE_ASM(j_gfdMemFree_25);
 INCLUDE_ASM(gfdDevConstantStateApply);
+#ifdef NON_MATCHING
+// 13/13 words differ
+void gfdDevConstantStateClearSkin(gfdDevSkinState *a0)
+{
+    a0->boneNum = 0;
+    a0->pCacheBuf = 0;
+    a0->pBindBuf = 0;
+    a0->pOutBuf = 0;
+    a0->pSkinBuf = 0;
+    a0->pPoseBuf = 0;
+    a0->pBoneBuf = 0;
+    a0->unk1d20 = 0;
+    a0->unk1d60 = 0;
+    a0->dirty = 0;
+    a0->unk1da0 = 0;
+    a0->unk1de0 = 0;
+    a0->unk1e20 = 0;
+    a0->unk1e60 = 0;
+}
+#else
 INCLUDE_ASM(gfdDevConstantStateClearSkin);
+#endif
+
 INCLUDE_ASM(gfdDevConstantStateSetScreenParams);
 void gfdDevCmdClearGeometryRes(gfdDevCmdGeometryResState *a0)
 {
@@ -114,7 +187,43 @@ INCLUDE_ASM(gfdDevTextureStateSetTextureSampler);
 INCLUDE_ASM(gfdDevTextureStateSetSurfaceTexture);
 INCLUDE_ASM(gfdDevDrawFullscreenQuad);
 INCLUDE_ASM(gfdDevResetPostEffectStates);
+#ifdef NON_MATCHING
+// 10/10 words differ
+void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *a0, s32 a1)
+{
+    a0->unkb0[0] = 0;
+    a0->unkb0[1] = 0;
+    a0->unkb0[2] = 0;
+    a0->unkb0[3] = 0;
+    a0->flags = 0;
+    a0->bindIndex = a1;
+    a0->pCmdList = 0;
+    a0->pUser = 0;
+    a0->pSubpass = 0;
+    a0->pFence = 0;
+    a0->pViewport = 0;
+    a0->pScissor = 0;
+    a0->pDepth = 0;
+    a0->pRaster = 0;
+    a0->pExtraDesc = 0;
+    a0->pBlend = 0;
+    a0->pConstants = 0;
+    a0->pUniforms = 0;
+    a0->pSamplers = 0;
+    a0->pTextures = 0;
+    a0->pIndexBuf = 0;
+    a0->pResources = 0;
+    a0->pStreams = 0;
+    a0->pVertexBufs = 0;
+    a0->pBindings = 0;
+    a0->pPass = 0;
+    a0->pAttrs = NULL;
+    a0->pSlots = 0;
+}
+#else
 INCLUDE_ASM(gfdDevVertexFormatInit);
+#endif
+
 INCLUDE_ASM(gfdDevVertexFormatSetSemantic);
 INCLUDE_ASM(gfdDevVertexFormatAddElement);
 INCLUDE_ASM(gfdDevVertexFormatApply);

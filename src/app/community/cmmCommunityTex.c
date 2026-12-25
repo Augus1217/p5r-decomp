@@ -18,6 +18,7 @@ s64 cmmCommunityStartPcIcon(gfdTask *a0, u64 a1)
     gfdDevMemCopy(pWork->texBuf, a1, 48);
     return (s64)pTask;
 }
+
 #else
 INCLUDE_ASM(cmmCommunityStartPcIcon);
 #endif
@@ -77,6 +78,7 @@ void cmmParticleInit(cmmParticle *a0, f32 a1, f32 a2)
     a0->scale = gfdUnitRand() * 0.7f + 0.3f;
     a0->flags |= 1;
 }
+
 #else
 INCLUDE_ASM(cmmParticleInit);
 #endif

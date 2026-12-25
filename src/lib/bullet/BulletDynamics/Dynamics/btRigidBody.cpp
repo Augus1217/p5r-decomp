@@ -27,4 +27,10 @@ INCLUDE_ASM(_ZNK11btRigidBody9serializeEPvP12btSerializer);
 INCLUDE_ASM(_ZNK11btRigidBody21serializeSingleObjectEP12btSerializer);
 INCLUDE_ASM(_ZN11btRigidBodyD0Ev);
 INCLUDE_ASM(_Z22btAlignedAllocInternalji);
-INCLUDE_ASM(_Z21btAlignedFreeInternalPv);
+void btAlignedFreeInternal(void *a0)
+{
+    if (a0 != nullptr) {
+        ++*bulletNumAlignedFreesPtr;
+        ((void (*)(void *))bulletFreeFunc)(a0);
+    }
+}

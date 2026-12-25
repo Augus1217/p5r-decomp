@@ -10,8 +10,22 @@ void btl::BossEvent::Initialize(btl::Package *pkg)
     m_bEventDone = 0;
     pkg->m_Flags.m_unkEncount = 2 | pkg->m_Flags.m_unkEncount;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/18 words differ
+void btl::BossEvent::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    m_bEventRun = 1;
+    m_bEventPending = 0;
+    m_bEventDone = 0;
+    pkg->m_Flags.m_unkEncount |= 2;
+}
 #else
 INCLUDE_ASM(_ZN3btl9BossEvent10InitializeEPNS_7PackageE);
+#endif
+
 #endif
 
 void btl::BossEvent::CreateFormationFilename(btl::Package *pkg)
@@ -27,10 +41,21 @@ INCLUDE_ASM(_ZN3btl9BossEvent12SetupActionsEPNS_7PackageEP28btlBossSetupActionsP
 INCLUDE_ASM(_ZN3btl9BossEvent9CheckDeadEPNS_7PackageEP20btlBossDeadParam_tag);
 INCLUDE_ASM(_ZN3btl9BossEvent14CheckUnitEventEPNS_7PackageEP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN3btl9BossEvent19CreateEventCutsceneEP24btlBossCutsceneParam_tag);
+#ifdef NON_MATCHING
+// 7/9 words differ
+btl::BossEvent::~BossEvent()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl9BossEventD0Ev);
+#endif
+
 s32 btl::BossEvent::IsTrue()
 {
     return 1;
 }
 
-INCLUDE_ASM(_ZN3btl9BossEvent7IsFalseEv);
+s32 btl::BossEvent::IsFalse()
+{
+    return false;
+}

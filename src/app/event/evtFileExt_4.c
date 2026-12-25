@@ -34,8 +34,27 @@ s32 evtFileSetTaskOptions(gfdTask *pTask, bool hold, bool skip)
     pWork->flags = (skip ? 0x20000 : 0) | (hold ? 0x10000 : 0) | (pWork->flags & 0xFFFCFFFF);
     return 1;
 }
+
 #else
-INCLUDE_ASM(evtFileSetTaskOptions);
+s32 evtFileSetTaskOptions(gfdTask *pTask, bool hold, bool skip)
+{
+    if (pTask != NULL)
+    {
+        if (!gfdTaskExist(pTask))
+        {
+            return 0;
+        }
+        evtTaskWork *pWork = (evtTaskWork *)pTask->workData;
+        if (pWork->limit > 10)
+        {
+            return 0;
+        }
+        pWork->flags = (pWork->flags & 0xFFFCFFFF) | (hold ? 0x10000 : 0) | (skip ? 0x20000 : 0);
+        return 1;
+    }
+    return 0;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -52,6 +71,7 @@ static bool evtFileSetTaskStateValue(gfdTask *pTask, s32 state)
     ((evtTaskWork *)pTask->workData)->state = state;
     return true;
 }
+
 #endif
 
 #ifdef NON_MATCHING
@@ -60,8 +80,22 @@ bool evtFileResetTaskState(gfdTask *pTask)
 {
     return evtFileSetTaskStateValue(pTask, 0);
 }
+
 #else
-INCLUDE_ASM(evtFileResetTaskState);
+bool evtFileResetTaskState(gfdTask *pTask)
+{
+    if (pTask != NULL)
+    {
+        if (!gfdTaskExist(pTask))
+        {
+            return false;
+        }
+        ((evtTaskWork *)pTask->workData)->state = 0;
+        return true;
+    }
+    return false;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -70,8 +104,22 @@ bool evtFileSetTaskState(gfdTask *pTask)
 {
     return evtFileSetTaskStateValue(pTask, 1);
 }
+
 #else
-INCLUDE_ASM(evtFileSetTaskState);
+bool evtFileSetTaskState(gfdTask *pTask)
+{
+    if (pTask != NULL)
+    {
+        if (!gfdTaskExist(pTask))
+        {
+            return false;
+        }
+        ((evtTaskWork *)pTask->workData)->state = 1;
+        return true;
+    }
+    return false;
+}
+
 #endif
 
 bool evtFileSetTaskHoldFlag(gfdTask *pTask, bool enable)
@@ -137,8 +185,36 @@ s32 evtFileGetEndMessageResult(gfdTask *a1)
     }
     return -1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/24 words differ
+s32 evtFileGetEndMessageResult(gfdTask *a1)
+{
+    if (a1 != NULL && gfdTaskExist(a1) && gfdTaskExist(a1))
+    {
+        evtTaskWork *pWork = (evtTaskWork *)a1->workData;
+        if (!((u8)pWork->flags & 2))
+        {
+            return -1;
+        }
+        if (pWork == NULL)
+        {
+            return -1;
+        }
+        s32 id = evtFileGetMessageID(pWork->pEvtFile);
+        if (id & 0x80)
+        {
+            return -1;
+        }
+        return mesMiscGetMessageId(id);
+    }
+    return -1;
+}
 #else
 INCLUDE_ASM(evtFileGetEndMessageResult);
+#endif
+
 #endif
 
 #endif
