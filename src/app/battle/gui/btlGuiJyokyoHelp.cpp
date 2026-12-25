@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/gui/btlGuiJyokyoHelp.h"
+#include "app/battle/btlAction_types.h"
 
 INCLUDE_ASM(_ZN3btl3GUI10JyokyoHelpD1Ev);
 INCLUDE_ASM(_ZN3gfw10ObjectListIN3btl3GUI10JyokyoHelp4DataEED1Ev);

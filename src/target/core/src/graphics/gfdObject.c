@@ -1,6 +1,11 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdObject.h"
 #include "target/core/src/graphics/gfdMesh.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "target/core/src/graphics/gfdIm2D.h"
+#include "target/core/src/graphics/gfdCmdBuffer.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/animation/gfdAnimationKey.h"
 
 #ifdef NON_MATCHING
 // 2/4 words differ
@@ -16,7 +21,52 @@ void gfdObjectInitialize(gfdObject *pObject, u32 id)
 INCLUDE_ASM(gfdObjectInitialize);
 #endif
 
+#ifdef NON_MATCHING
+// 25/28 words differ
+void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
+{
+    gfdNode *pParent = (gfdNode *)pObject->parent;
+
+    if (pParent != NULL)
+    {
+        if (pObject->next != NULL)
+        {
+            ((gfdObject *)pObject->next)->prev = pObject->prev;
+        }
+        else
+        {
+            pParent->objectTail = (gfdNode_tag_118_t *)pObject->prev;
+        }
+        if (pObject->prev != NULL)
+        {
+            ((gfdObject *)pObject->prev)->next = pObject->next;
+        }
+        else
+        {
+            pParent->objectHead = (gfdNode_tag_110_t *)pObject->next;
+        }
+    }
+    pObject->parent = (gfdObject_tag_8_t *)pNode;
+    if (pNode != NULL)
+    {
+        pObject->prev = NULL;
+        if (pNode->objectHead != NULL)
+        {
+            pObject->next = (gfdObject_tag_18_t *)pNode->objectHead;
+            ((gfdObject *)pNode->objectHead)->prev = pObject;
+        }
+        else
+        {
+            pNode->objectTail = (gfdNode_tag_118_t *)pObject;
+            pObject->next = NULL;
+        }
+        pNode->objectHead = (gfdNode_tag_110_t *)pObject;
+    }
+}
+#else
 INCLUDE_ASM(gfdObjectSetNode);
+#endif
+
 #ifdef NON_MATCHING
 // 6/8 words differ
 gfdObject *gfdObjectClone(gfdObject *pObject)
@@ -25,6 +75,7 @@ gfdObject *gfdObjectClone(gfdObject *pObject)
     u64 index = 14 * id;
     return ((gfdObject *(*)(gfdObject *))gfdObjectFunctionTable[index + 1])(pObject);
 }
+
 #else
 INCLUDE_ASM(gfdObjectClone);
 #endif
@@ -108,6 +159,7 @@ char gfdObjectCheckDirtied(gfdObject *pObject, u32 mask)
     }
     return gfdMeshCheckDirtied(pObject, mask);
 }
+
 #else
 INCLUDE_ASM(gfdObjectCheckDirtied);
 #endif
@@ -119,4 +171,35 @@ bool gfdJobIsQueued(gfdJobHeader *a0)
 }
 
 INCLUDE_ASM(gfdJobQueueDrain);
+#ifdef NON_MATCHING
+// 13/48 words differ
+void gfdFadeRectDraw(u32 layer, u32 *color, gfdFadeRect *rect, s32 flags, f32 z)
+{
+    gfdIm2DVertexG4 *pVertices = (gfdIm2DVertexG4 *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 4 * sizeof(gfdIm2DVertexG4));
+    f32 left = rect->posX;
+    f32 top = rect->posY;
+    f32 right = left + rect->width;
+    f32 bottom = top + rect->height;
+    s32 rgba = __builtin_bswap32(*color);
+
+    pVertices[0].z = z;
+    pVertices[1].z = z;
+    pVertices[2].z = z;
+    pVertices[0].x = left;
+    pVertices[1].x = left;
+    pVertices[0].y = top;
+    pVertices[2].y = top;
+    pVertices[0].rgba = rgba;
+    pVertices[1].y = bottom;
+    pVertices[3].x = right;
+    pVertices[2].x = right;
+    pVertices[3].y = bottom;
+    pVertices[3].z = z;
+    pVertices[1].rgba = rgba;
+    pVertices[2].rgba = rgba;
+    pVertices[3].rgba = rgba;
+    gfdIm2DRenderPrimitiveG4(layer, 4, pVertices, 4, flags | 1);
+}
+#else
 INCLUDE_ASM(gfdFadeRectDraw);
+#endif

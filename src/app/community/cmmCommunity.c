@@ -313,8 +313,29 @@ void cmmSetBrokenON(u16 id)
         shdBitON(bit);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/28 words differ
+void cmmSetBrokenON(u16 id)
+{
+    sub_857990_ret_t *pEntry = cmmCommunityFindEntry(id);
+    if (pEntry != NULL)
+    {
+        u64 idx = id;
+        u32 *pGameBit = &cmmCommunityGameBits[idx];
+        u32 *pReverseBit = &cmmCommunityReverseBits[idx];
+        pEntry->flags = (pEntry->flags & 0xFFFC) | 2;
+        shdBitOFF(*pGameBit);
+        u32 bit = *pReverseBit;
+        shdBitOFF(bit);
+        shdBitON(bit);
+    }
+}
 #else
 INCLUDE_ASM(cmmSetBrokenON);
+#endif
+
 #endif
 
 #endif
@@ -401,6 +422,7 @@ s32 cmmCommunityHasEffectTask(void)
 {
     return gfdTaskFindByName("cmmAddPointEffect") != NULL;
 }
+
 #else
 INCLUDE_ASM(cmmCommunityHasEffectTask);
 #endif
@@ -459,8 +481,23 @@ void cmmKillActive(void)
         cmmActiveWork = NULL;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+void cmmKillActive(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("cmmActive");
+    if (pTask != NULL)
+    {
+        gfdTaskKill(pTask);
+        cmmActiveWork = NULL;
+    }
+}
 #else
 INCLUDE_ASM(cmmKillActive);
+#endif
+
 #endif
 
 #endif
@@ -546,6 +583,7 @@ s32 cmmMiscConvertId(s64 id)
     }
     return (u16)cmmCommunityFlagTable[4 * index];
 }
+
 #else
 INCLUDE_ASM(cmmMiscConvertId);
 #endif

@@ -2,8 +2,35 @@
 #include "lib/needle/needle/ImplDX11/NeedleResourceContainer.h"
 #include "lib/needle/needle/RsdxObject.h"
 #include "lib/needle/needle/ResourceProxy.h"
+#include "lib/nn/gfx/detail.h"
 
-INCLUDE_ASM(_ZN2hh6needle13InitAllocatorEP23needleAllocatorInit_tag);
+u64 hh::needle::InitAllocator(needleAllocatorInit *a0)
+{
+    u64 *pHead;
+
+    a0->poolHead = 0;
+    a0->poolCount = 0;
+    pHead = (u64 *)&a0->unk2638[88];
+    j_memset_got(a0, 0, 0x2690);
+    hh::needle::AtomicListInit(pHead);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListA);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListB);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListC);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListD);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListE);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListF);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListG);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListH);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListI);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListJ);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListK);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListL);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListM);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListN);
+    hh::needle::AtomicPushNode(pHead, &a0->freeListO);
+    return hh::needle::AtomicPushNode(pHead, &a0->freeListP);
+}
+
 INCLUDE_ASM(_ZN2hh6needle26ReleaseAllocatorSlotsFirstEP25needleBucketAllocator_tag);
 INCLUDE_ASM(_ZN2hh6needle20FreeAllocatorBucketsEl);
 INCLUDE_ASM(_ZN2hh6needle25FreeAllocatorBucketsClearEl);
@@ -127,7 +154,18 @@ INCLUDE_ASM(_ZN2hh6needle19PipelineStateCreateElPNS0_10HandlePairEl);
 INCLUDE_ASM(_ZN2hh6needle20ReleaseResourceTableEP28needleResourceRangeTable_tag);
 INCLUDE_ASM(_ZN2hh6needle23ReleaseResourceTableGcmEP28needleResourceRangeTable_tag);
 INCLUDE_ASM(_ZN2hh6needle21DestroyResourceArraysEP20needleShaderBase_tag);
-INCLUDE_ASM(_ZN2hh6needle14CopyNameStringEPhPKc);
+void hh::needle::CopyNameString(u8 *a1, char const *a2)
+{
+    if (a2 != nullptr) {
+        size_t len = j_strlen_got(a2);
+        size_t count = len < 255 ? len : 255;
+
+        j_memcpy_got(a1, a2, count);
+        a1 += count;
+    }
+    *a1 = 0;
+}
+
 bool hh::needle::CompareKeyMod37(u64 *a1, u64 *a2)
 {
     u64 lhs = *a1 % 37;

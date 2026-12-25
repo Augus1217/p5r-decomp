@@ -129,6 +129,7 @@ void fldPanelEntryReset(fldPersonaStatusPanelView *a0, char a1)
     record->unk1[1] = a1;
     record->flags = (record->flags & 0xFFFC) | 1;
 }
+
 #else
 INCLUDE_ASM(fldPanelEntryReset);
 #endif
@@ -190,8 +191,35 @@ void cmpInputSlotRelease(cmpInputSlot *slot, char cancel)
         utlRefCountedRelease(reinterpret_cast<utlRefCounted2 *>(ref));
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/27 words differ
+void cmpInputSlotRelease(cmpInputSlot *slot, char cancel)
+{
+    cmpRefObject *pRef = slot->pRef;
+
+    if (pRef)
+    {
+        if (pRef->refFlags)
+        {
+            __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+        }
+        if (!(cancel & 1))
+        {
+            fldInputHandleDisable((fldInputHandle *)pRef);
+        }
+        else
+        {
+            fldInputHandleEnable((fldInputHandle *)pRef);
+        }
+        utlRefCountedRelease((utlRefCounted2 *)pRef);
+    }
+}
 #else
 INCLUDE_ASM(cmpInputSlotRelease);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpSequenceStep);
@@ -221,8 +249,25 @@ void cmpSetWordFlags(u16 *a0, s16 a1, char a2)
     }
     *a0 |= a1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/12 words differ
+void cmpSetWordFlags(u16 *a0, s16 a1, char a2)
+{
+    if (!(a2 & 1))
+    {
+        *a0 &= ~a1;
+    }
+    else
+    {
+        *a0 |= a1;
+    }
+}
 #else
 INCLUDE_ASM(cmpSetWordFlags);
+#endif
+
 #endif
 
 void cmpPartyPanelSetCursor(fldPanelStampRange *a0, s16 a1)

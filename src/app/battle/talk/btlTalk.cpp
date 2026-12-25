@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/talk/btlTalk.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(btlTalkCreate);
 INCLUDE_ASM(_Z10TaskUpdateP11gfdTask_tagf);
@@ -16,8 +17,20 @@ bool btlTalkCanStartTalk(btlTalkStateRef *a0)
     return *(s32 *)a0->pState == 4;
 }
 
-INCLUDE_ASM(btlTalkAdvanceTalkState);
-INCLUDE_ASM(btlTalkIsPreemptive);
+void btlTalkAdvanceTalkState(btlTalkStateRef *a0)
+{
+    s32 *pState = (s32 *)a0->pState;
+    if (*pState == 4)
+    {
+        *pState = 5;
+    }
+}
+
+bool btlTalkIsPreemptive(btlTalkStateRef *a0)
+{
+    return ((btl::Talk *)((gfdTask *)a0)->workData->pMesh)->m_Mode != 0;
+}
+
 INCLUDE_ASM(btlTalkGetPreemptFlag);
 void btlTalkResetTalkState(btl::Talk *talk)
 {
@@ -28,10 +41,23 @@ INCLUDE_ASM(btlTalkExecTalkEntry);
 INCLUDE_ASM(btlTalkFindTalkEntry);
 INCLUDE_ASM(btlTalkRequestIconEffect);
 INCLUDE_ASM(btlTalkPlayIconEffect);
-INCLUDE_ASM(btlTalkGetState);
-INCLUDE_ASM(btlTalkSetState);
+u32 btlTalkGetState(gfdTask *a1)
+{
+    return ((btl::Talk *)a1->workData->pMesh)->m_Variant;
+}
+
+void btlTalkSetState(gfdTask *a1, u32 a2)
+{
+    btl::Talk *talk = (btl::Talk *)a1->workData->pMesh;
+    talk->SetState((btl::Package *)talk->m_pInfo, a2);
+}
+
 INCLUDE_ASM(_ZN3btl4Talk8SetStateEPNS_7PackageEj);
-INCLUDE_ASM(btlTalkGetDataId);
+u32 btlTalkGetDataId(gfdTask *a1)
+{
+    return ((btl::Talk *)a1->workData->pMesh)->m_IsBusy;
+}
+
 char btl::Talk::IsTutorialTalk()
 {
     return m_IsBusy;
@@ -77,8 +103,34 @@ INCLUDE_ASM(_ZN3btl4Talk11ResetEffectEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4Talk14UpdateCutSceneEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl4Talk9GetTargetEv);
 INCLUDE_ASM(btlTalkPlaceEffect);
-INCLUDE_ASM(_ZN3btl4Talk17SetObtainItemDataEiii);
-INCLUDE_ASM(_ZN3btl4Talk15SetMessageParamEii);
+void btl::Talk::SetObtainItemData(s32 money, s32 comitem, s32 card)
+{
+    if (money)
+    {
+        m_Money = money;
+    }
+    if (comitem)
+    {
+        m_ItemId = comitem;
+    }
+    if (card)
+    {
+        m_CardId = card;
+    }
+}
+
+void btl::Talk::SetMessageParam(s32 a0, s32 a1)
+{
+    if (a0)
+    {
+        m_unk298 = a0;
+    }
+    if (a1)
+    {
+        m_unk29c = a1;
+    }
+}
+
 INCLUDE_ASM(_ZN3btl4Talk14ObtainItemDataEj);
 INCLUDE_ASM(_ZN3btl4Talk13CheckInfoDataEv);
 INCLUDE_ASM(_ZN3btl4Talk13SetSelectMaskEPNS_7PackageEj);
@@ -136,7 +188,11 @@ void btl::Talk::ResetDungeonMatchTimer()
     m_Scroll = 0.0f;
 }
 
-INCLUDE_ASM(_ZN3btl4Talk21IsDungeonMatchTimeoutEv);
+bool btl::Talk::IsDungeonMatchTimeout()
+{
+    return m_Scroll > 10.0f;
+}
+
 void btl::Talk::SetWeatherItem(s32 a0)
 {
     m_Count = a0;

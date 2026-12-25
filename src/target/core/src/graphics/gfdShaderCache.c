@@ -5,6 +5,8 @@
 #include "target/ps3/src/kernel/gfdSystem.h"
 #include "target/core/src/graphics/gfdShader.h"
 #include "target/ps3/src/device/gfdDev_6.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/ps3/src/device/gfdDeviceFile.h"
 
 INCLUDE_ASM(gfdShaderCacheNodeCreate);
 INCLUDE_ASM(gfdShaderCacheNodeRelease);
@@ -32,6 +34,7 @@ s64 *gfdXorBufferCreate(void *a0, u32 a1)
     gfdAtomicIncrement((s32 *)&buffer[1] + 1);
     return buffer;
 }
+
 #else
 INCLUDE_ASM(gfdXorBufferCreate);
 #endif
@@ -81,6 +84,7 @@ u32 gfdShaderKeyHash(s32 *a1, gfdShaderID *a2, u32 *a3, u32 a4)
     } while (sum < 32);
     return mask & a4;
 }
+
 #else
 INCLUDE_ASM(gfdShaderKeyHash);
 #endif
@@ -113,7 +117,13 @@ void gfdShaderCachePrefetchVertex(gfdShaderVertex *pShaderVp)
     gfdAtomicIncrement((s32 *)&pShaderVp->device);
 }
 
-INCLUDE_ASM(gfdShaderFragmentPrefetch);
+void gfdShaderFragmentPrefetch(gfdShaderRequest *request)
+{
+    gfdShaderEntry *pEntry = gfdShaderEntryCreate(request);
+
+    pEntry->flags |= 1;
+}
+
 s32 gfdShaderCacheEntryPrefetch(gfdShaderCacheEntry *a0)
 {
     a0->flags |= 1;

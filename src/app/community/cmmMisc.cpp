@@ -1,6 +1,10 @@
 #include "include_asm.h"
 #include "app/community/cmmMisc.h"
 #include "app/community/cmmCommunity.h"
+#include "app/calendar/calendar.h"
+#include "app/data/datPersona.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(cmmMiscDrawEffectSprites);
 INCLUDE_ASM(cmmMiscDrawEffectSprite);
@@ -9,7 +13,21 @@ INCLUDE_ASM(cmmMiscSetCameraCopy);
 INCLUDE_ASM(_ZN12cmmRefHolderD1Ev);
 INCLUDE_ASM(_ZN12cmmRefHolderD0Ev);
 INCLUDE_ASM(cmmMiscLoadCommonData);
+#ifdef NON_MATCHING
+// 14/28 words differ
+gfdTask *cmmLoadCommonDataStart(gfdTask *id)
+{
+    void *work = gfdMemCalloc(1, 16);
+    if (work)
+    {
+        return gfdTaskStartCore(id, "CMM_DATA_LOAD", 8, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(cmmLoadCommonDataProc), nullptr, reinterpret_cast<void (*)(gfdTask *)>(cmmMiscFreeWorkData), work, nullptr);
+    }
+    return static_cast<gfdTask *>(work);
+}
+#else
 INCLUDE_ASM(cmmLoadCommonDataStart);
+#endif
+
 INCLUDE_ASM(cmmLoadCommonDataProc);
 INCLUDE_ASM(cmmMiscFreeWorkData);
 INCLUDE_ASM(cmmGetFormat);
@@ -65,11 +83,61 @@ INCLUDE_ASM(cmmFindMaxLvNo);
 INCLUDE_ASM(cmmFormatGetArcana);
 INCLUDE_ASM(cmmGetIDtoPS);
 INCLUDE_ASM(cmmGetPSID);
-INCLUDE_ASM(cmmChkArcana);
+s32 cmmChkArcana(s16 rcID)
+{
+    if (!datPersonaStockGetCount(1))
+    {
+        return 0;
+    }
+    s16 id = rcID == 31 ? 29 : rcID;
+    u32 i = 0;
+    do
+    {
+        if (id == datPersonaGetRaceID(datPersonaStockGetID(1, i)))
+        {
+            return 1;
+        }
+        i++;
+    } while (i < datPersonaStockGetCount(1));
+    return 0;
+}
+
 INCLUDE_ASM(cmmMiscRemapArcana);
 INCLUDE_ASM(cmmMiscResolveId);
+#ifdef NON_MATCHING
+// 10/20 words differ
+s32 cmmChkPromise(s32 day)
+{
+    s32 mon;
+    s32 dayOfMonth;
+
+    if (cldGetYasumi(day) & 1)
+    {
+        cldCnvTotalToDayMon(day, &mon, &dayOfMonth);
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM(cmmChkPromise);
-INCLUDE_ASM(cmmGetNextPromiseDay);
+#endif
+
+s32 cmmGetNextPromiseDay(s32 now)
+{
+    s32 mon;
+    s32 day;
+
+    do
+    {
+        now++;
+    } while ((cldGetYasumi(now) & 1) == 0);
+    cldCnvTotalToDayMon(now, &mon, &day);
+    return now;
+}
+
 INCLUDE_ASM(cmmGetIDCall);
 void cmmMiscClearRecordCount(u16 a0)
 {

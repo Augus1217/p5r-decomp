@@ -3,14 +3,30 @@
 #include "app/data/datTable.h"
 #include "app/data/datGlobal.h"
 #include "app/data/datUnit.h"
+#include "app/data/datCalc.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 u16 datPersonaWorkGetID(datPersonaWork *pWork)
 {
     return pWork->id;
 }
 
-INCLUDE_ASM(datPersonaStockGetID);
-INCLUDE_ASM(datPersonaStockGetWorkFromIndex);
+u16 datPersonaStockGetID(u16 playerID, u16 index)
+{
+    return datPersonaStockGetWorkFromIndex(playerID, index)->id;
+}
+
+datPersonaWork *datPersonaStockGetWorkFromIndex(u16 playerID, s16 index)
+{
+    datPersonaWork *pWork = &datGetPlayerUnit(playerID)->persona.stock[index];
+
+    if (pWork->flagsLo & 1)
+    {
+        return pWork;
+    }
+    return NULL;
+}
+
 u16 datPersonaGetID(u16 playerID)
 {
     datUnit *pUnit = datGetPlayerUnit(playerID);
@@ -18,7 +34,13 @@ u16 datPersonaGetID(u16 playerID)
     return pUnit->persona.stock[(u16)pUnit->persona.equip].id;
 }
 
-INCLUDE_ASM(datPersonaGetWork);
+datPersonaWork *datPersonaGetWork(u16 playerID)
+{
+    datUnit *pUnit = datGetPlayerUnit(playerID);
+
+    return &pUnit->persona.stock[(u16)pUnit->persona.equip];
+}
+
 INCLUDE_ASM(datPersonaGetEquipId);
 INCLUDE_ASM(datPersonaGetAwakeningBaseId);
 INCLUDE_ASM(datPersonaGetAwakeningNextId);
@@ -61,7 +83,11 @@ s16 datPersonaWorkGetLevel(datPersonaWork *pWork)
     return pWork->level;
 }
 
-INCLUDE_ASM(datPersonaStockGetLevel);
+s16 datPersonaStockGetLevel(u16 playerID, u16 index)
+{
+    return datPersonaStockGetWorkFromIndex(playerID, index)->level;
+}
+
 INCLUDE_ASM(datPersonaGetLevel);
 INCLUDE_ASM(datPersonaGetExp);
 INCLUDE_ASM(datPersonaWorkGetNextExp);
@@ -100,11 +126,20 @@ u32 datPersonaWorkGetAffinity(datPersonaWork *pWork, s16 attr)
 {
     return datConvertTableAffinity(datPersonaGetAffinityTable(pWork->id, attr));
 }
+
 #else
-INCLUDE_ASM(datPersonaWorkGetAffinity);
+u32 datPersonaWorkGetAffinity(datPersonaWork *pWork, s16 attr)
+{
+    return datConvertTableAffinity(datPersonaGetAffinityTable(pWork->id, attr));
+}
+
 #endif
 
-INCLUDE_ASM(datPersonaGetAffinity);
+u32 datPersonaGetAffinity(u16 playerID, s16 attr)
+{
+    return datPersonaWorkGetAffinity(datPersonaGetWork(playerID), attr);
+}
+
 INCLUDE_ASM(datPersonaCalcAffinity);
 s32 datPersonaWorkGetParam(datPersonaWork *pWork, u16 index)
 {
@@ -124,14 +159,30 @@ s32 datPersonaWorkGetSuccessionParamUp(datPersonaWork *pWork, u16 index)
 
 INCLUDE_ASM(datPersonaGetEquipParamUp);
 INCLUDE_ASM(datPersonaGetParam);
-INCLUDE_ASM(datPersonaWorkGetParam_0);
+u32 datPersonaWorkGetParam_0(datPersonaWork *a0, u16 a1)
+{
+    u32 value = a0->params[a1] + a0->paramsUp[a1] + a0->sc_paramsUp[a1];
+
+    if (value >= 99)
+    {
+        return 99;
+    }
+    return value;
+}
+
 INCLUDE_ASM(datPersonaGetEquipParam);
 void datPersonaSetParamUp(datPersonaWork *a0, u16 a1, char a2)
 {
     a0->paramsUp[a1] = a2;
 }
 
-INCLUDE_ASM(datPersonaAddEquipIncenseParam);
+void datPersonaAddEquipIncenseParam(u32 unitNo, u16 index, s8 value)
+{
+    datUnit *pUnit = datGetPlayerUnit(unitNo);
+
+    pUnit->persona.stock[(u16)pUnit->persona.equip].paramsUp[index] += value;
+}
+
 INCLUDE_ASM(datPersonaAddBaseParam);
 s32 datPersonaWorkAddSuccessionParam(datPersonaWork *pWork, u16 index, s16 delta)
 {
@@ -154,19 +205,45 @@ INCLUDE_ASM(datPersonaSetDefault);
 INCLUDE_ASM(datPersonaStockAdd);
 INCLUDE_ASM(datPersonaStockSearch);
 INCLUDE_ASM(datPersonaStockEquipFromIndex);
+#ifdef NON_MATCHING
+// 1/16 words differ
+char datPersonaStockCheckExist(u16 playerID, s16 index)
+{
+    return datGetPlayerUnit(playerID)->persona.stock[index].flagsLo & 1;
+}
+#else
 INCLUDE_ASM(datPersonaStockCheckExist);
+#endif
+
 INCLUDE_ASM(datPersonaStockGetWorkFromID);
 INCLUDE_ASM(datPersonaStockFindBlank);
 INCLUDE_ASM(datPersonaStockAddFromIndex);
 INCLUDE_ASM(datPersonaStockAddFromWork);
 INCLUDE_ASM(datPersonaStockRemoveFromID);
 INCLUDE_ASM(datPersonaStockRemoveFromIndex);
-INCLUDE_ASM(datPersonaStockGetEquipID);
+u16 datPersonaStockGetEquipID(u16 playerID)
+{
+    s16 equip = datGetPlayerUnit(playerID)->persona.equip;
+
+    return datGetPlayerUnit(playerID)->persona.stock[equip].id;
+}
+
 INCLUDE_ASM(datPersonaStockEquipFromID);
-INCLUDE_ASM(datPersonaGetEquipID);
+s32 datPersonaGetEquipID(u16 playerID)
+{
+    return (u16)datGetPlayerUnit(playerID)->persona.equip;
+}
+
 INCLUDE_ASM(datPersonaStockGetMax);
 INCLUDE_ASM(datPersonaStockGetCount);
-INCLUDE_ASM(datPersonaClear);
+void datPersonaClear(u32 unitNo)
+{
+    datUnit *pUnit = datGetPlayerUnit(unitNo);
+
+    gfdDevMemSetZero(pUnit->persona.stock, sizeof(pUnit->persona.stock));
+    pUnit->persona.equip = -1;
+}
+
 INCLUDE_ASM(datPersonaStockSort);
 INCLUDE_ASM(datPersonaWorkRemoveSkillId);
 INCLUDE_ASM(datPersonaWorkAddSkill);

@@ -37,8 +37,23 @@ s32 fldPCCheckSearchLightBlock(fldPCSearchLightWork *a0)
     return (a0->flags >> 2) & 1;
 }
 
-INCLUDE_ASM(fldPCClearSearchLightCount);
-INCLUDE_ASM(fldPCCheckSearchLightHold);
+void fldPCClearSearchLightCount(fldPCLookAroundWork *a0)
+{
+    if (a0->state != 1 || (a0->flags & 0x40) == 0)
+    {
+        a0->timer = 0;
+    }
+}
+
+s32 fldPCCheckSearchLightHold(fldPCMoveState *a0)
+{
+    if (a0->moveState == 1)
+    {
+        return (a0->moveFlags >> 6) & 1;
+    }
+    return 0;
+}
+
 void fldPCSyncCopyToSave(fldPCSync *a0)
 {
     if (a0->state == 1)
@@ -87,7 +102,15 @@ bool fldPCIsActionIdle(fldPCActionState *a0)
     return a0->isIdle == 0;
 }
 
-INCLUDE_ASM(fldPCGetMoveFlag);
+s32 fldPCGetMoveFlag(fldPCMoveState *a0)
+{
+    if (a0->moveState == 1)
+    {
+        return a0->moveFlags >> 7;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldPCIsHidden);
 INCLUDE_ASM(fldPCCheckFrameOut);
 s32 fldPCIsEnabled()
@@ -95,9 +118,35 @@ s32 fldPCIsEnabled()
     return 1;
 }
 
-INCLUDE_ASM(fldPCCheckCoverMoved);
+char fldPCCheckCoverMoved(fldPCInfo_t *pPCInfo)
+{
+    if (pPCInfo->state == 1)
+    {
+        return (pPCInfo->flags >> 1) & 1;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldPCSetStatusFlag);
+#ifdef NON_MATCHING
+// 8/8 words differ
+void fldPCSetMoveFlag(fldPCMoveFlags *a0, char a1)
+{
+    s16 bit;
+    if (a1 & 1)
+    {
+        bit = 0;
+    }
+    else
+    {
+        bit = 2;
+    }
+    a0->moveFlags = (a0->moveFlags & ~2) | bit;
+}
+#else
 INCLUDE_ASM(fldPCSetMoveFlag);
+#endif
+
 INCLUDE_ASM(fldPCTaskUpdate);
 INCLUDE_ASM(fldPCResetPos);
 INCLUDE_ASM(fldPCCheckCoverEnable);
@@ -170,7 +219,16 @@ bool fldPCCheckEncountBit8(fldPCInputState *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/16 words differ
+bool fldPCCheckEncountBit8(fldPCInputState *a0)
+{
+    return (a0->flags & 1) != 0 && a0->mode == 2 && (a0->flags & 8) != 0 && (a0->subMode & 0xFE) == 2;
+}
+#else
 INCLUDE_ASM(fldPCCheckEncountBit8);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -193,7 +251,16 @@ bool fldPCCheckEncountBit10(fldPCInputState *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/16 words differ
+bool fldPCCheckEncountBit10(fldPCInputState *a0)
+{
+    return (a0->flags & 1) != 0 && a0->mode == 2 && (a0->flags & 0x10) != 0 && (a0->subMode & 0xFE) == 2;
+}
+#else
 INCLUDE_ASM(fldPCCheckEncountBit10);
+#endif
+
 #endif
 
 bool fldPCCheckHitReady(fldPCCoverFlags *a0)
@@ -223,7 +290,15 @@ s32 fldPCGetSneakFlag(fldPCSneakFlags *a0)
     return a0->flags & 1;
 }
 
-INCLUDE_ASM(fldPCGetCPosID);
+s32 fldPCGetCPosID(fldPCInfo_t *pPCInfo)
+{
+    if (pPCInfo->state == 1)
+    {
+        return pPCInfo->index;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldPCResetBreadCrumb);
 s64 fldPCBreadCrumbUpdate(gfdTask *a1)
 {
@@ -336,7 +411,16 @@ s32 fldPCCheckHitPreEff(gfdTask *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 fldPCCheckHitPreEff(gfdTask *a1)
+{
+    return (a1->workData->pcState.state >> 1) & 1;
+}
+#else
 INCLUDE_ASM(fldPCCheckHitPreEff);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldPCSetEffectAttach);
@@ -408,6 +492,7 @@ void fldPCInitSlide(fldPCActionWork *a0)
     }
     a0->actKind = 7;
 }
+
 #else
 INCLUDE_ASM(fldPCInitSlide);
 #endif

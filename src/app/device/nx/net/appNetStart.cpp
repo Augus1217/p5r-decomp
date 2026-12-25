@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/device/nx/net/appNetStart.h"
 #include "app/device/nx/net/netSession.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/community/cmmMisc.h"
 
 INCLUDE_ASM(_ZN11appNetStartC1Ev);
 INCLUDE_ASM(_ZN11appNetStartD1Ev);
@@ -23,6 +25,7 @@ s64 appNetStart::Start(s32 a0, appNetStartParam *a1)
     m_bConnected = 0;
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN11appNetStart5StartEiP20appNetStartParam_tag);
 #endif
@@ -42,6 +45,7 @@ s64 appNetStart::Setup(s32 a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5)
     m_bConnected = 0;
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN11appNetStart5SetupEilllll);
 #endif

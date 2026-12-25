@@ -37,8 +37,19 @@ bool fldPanelMapIsIdle(fldPanelMap *a0)
 {
     return (a0->pRecord->flags & 1) ^ 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+bool fldPanelMapIsIdle(fldPanelMap *a0)
+{
+    s32 flags = a0->pRecord->flags;
+    return (bool)(~flags & 1);
+}
 #else
 INCLUDE_ASM(fldPanelMapIsIdle);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -53,8 +64,23 @@ s32 fldPanelMapGetPartsInfo(gfdTask *a1)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/104 words differ
+s32 fldPanelMapGetPartsInfo(gfdTask *a1)
+{
+    fldPanelMapView *pView = (fldPanelMapView *)a1->workData;
+    if (pView->flags.b[0] & 1)
+    {
+        return fldListGetMaxByte((fldListNode *)pView->pList);
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldPanelMapGetPartsInfo);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldPanelMapInitRoadmapState);
@@ -103,8 +129,39 @@ void zMask_beforeMask(f32 a_fX, f32 a_fY, f32 a_fW, f32 a_fH)
     pVerts[3].rgba = 0xFFFF;
     shdIm2DRenderPrimitiveG4(4, pVerts, 4, 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 25/52 words differ
+void zMask_beforeMask(f32 a_fX, f32 a_fY, f32 a_fW, f32 a_fH)
+{
+    gfdIm2DVertexG4 *pVtx = (gfdIm2DVertexG4 *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 64);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 7);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 0);
+    pVtx[0].x = 0.0f;
+    pVtx[0].y = 0.0f;
+    pVtx[0].z = 0.1f;
+    pVtx[0].rgba = 0xFFFF;
+    pVtx[1].y = 0.0f;
+    pVtx[1].z = 0.1f;
+    pVtx[1].rgba = 0xFFFF;
+    pVtx[2].x = 0.0f;
+    pVtx[2].z = 0.1f;
+    pVtx[2].rgba = 0xFFFF;
+    pVtx[3].z = 0.1f;
+    pVtx[3].rgba = 0xFFFF;
+    pVtx[1].x = a_fX + 0.0f;
+    pVtx[2].y = a_fY + 0.0f;
+    pVtx[3].x = a_fX + 0.0f;
+    pVtx[3].y = a_fY + 0.0f;
+    shdIm2DRenderPrimitiveG4(4, pVtx, 4, 1);
+}
 #else
 INCLUDE_ASM(zMask_beforeMask);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldPanelMapUpdateAll);
@@ -135,6 +192,7 @@ void fldPanelMapDrawMarker(fldPanelMapQuadOwner *a0, f32 *a1, u32 a2)
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 6, 3);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
 }
+
 #else
 INCLUDE_ASM(fldPanelMapDrawMarker);
 #endif

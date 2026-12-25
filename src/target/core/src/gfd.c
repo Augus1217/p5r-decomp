@@ -29,6 +29,7 @@ void gfdSetDataDevice(char *pDevice)
         j_strcpy_got(copy, pDevice);
     }
 }
+
 #else
 INCLUDE_ASM(gfdSetDataDevice);
 #endif
@@ -78,7 +79,17 @@ void appSetMenuUpdateFunc(void *updateFunc)
 }
 
 INCLUDE_ASM(gfdSetGameData);
-INCLUDE_ASM(gfdGetUID);
+u64 gfdGetUID(void)
+{
+    u64 uid = appResrcSysBase->gfdUIDCounter + 1;
+    if (uid == 0)
+    {
+        uid = 1;
+    }
+    appResrcSysBase->gfdUIDCounter = uid;
+    return uid;
+}
+
 s32 gfdNoop_0()
 {
     return 0;

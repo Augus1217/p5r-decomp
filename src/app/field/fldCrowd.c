@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldCrowd.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(fldCrowdObjUpdate);
 INCLUDE_ASM(fldModelListUpdate);
@@ -20,7 +22,14 @@ INCLUDE_ASM(fldCrowdObjSetup);
 INCLUDE_ASM(fldVecTableGetEntry);
 INCLUDE_ASM(fldModelSetScale);
 INCLUDE_ASM(fldModelNop);
-INCLUDE_ASM(fldCrowdObjSetTranslate);
+void fldCrowdObjSetTranslate(fldCrowdObjTransformTarget *a0, _VmathVector3 *a1)
+{
+    if (a0)
+    {
+        gfdNodeSetRotate(a0->pNode, (_VmathQuat *)a1);
+    }
+}
+
 INCLUDE_ASM(fldCrowdObjSetAlpha);
 INCLUDE_ASM(fldCrowdObjRelease);
 INCLUDE_ASM(fldModelDestroy);
@@ -37,17 +46,30 @@ fldAnimalResult *fldTypeGetEntry(s64 a1)
     }
     return (fldAnimalResult *)&fldCrowdMoveTuningTable[14 * type];
 }
+
 #else
 INCLUDE_ASM(fldTypeGetEntry);
 #endif
 
 INCLUDE_ASM(fldCrowdObjUpdateExt);
-INCLUDE_ASM(fldVecCalcAngle);
+f32 fldVecCalcAngle(fldUnitAnimalPoint *a0)
+{
+    return j_atan2f_got(a0->dirY, a0->dirX) * 57.29578f;
+}
+
 INCLUDE_ASM(fldYawCalcQuat);
 INCLUDE_ASM(fldCrowdObjUpdateMove);
 INCLUDE_ASM(fldCrowdObjSetPartFlag);
 INCLUDE_ASM(fldCrowdObjFadeIn);
 INCLUDE_ASM(fldCrowdObjFadeOut);
-INCLUDE_ASM(fldModelGetNodeInfo);
+gfdNode_FA9570_ret_t *fldModelGetNodeInfo(fldUnitAnimalBuffer *a0)
+{
+    if (a0)
+    {
+        return (gfdNode_FA9570_ret_t *)gfdNodeGetTranslate(a0->pNode);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(fldCrowdObjSetAnim);
 INCLUDE_ASM(fldCrowdObjSetColor);

@@ -11,6 +11,7 @@ void callInitRead(void *pData)
     void *pWork = gfdMemCalloc(1, 16);
     gfdTaskStartCore(NULL, "InitRead", 0, 0, 0, 0, initReadTaskUpdate, NULL, initReadShutdown, pWork, NULL);
 }
+
 #else
 INCLUDE_ASM(callInitRead);
 #endif
@@ -37,9 +38,34 @@ bool appIsLangIdLatin(void)
 {
     return *appLangIdPtr < 6u || *appLangIdPtr == 6;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+bool appIsLangIdLatin(void)
+{
+    u32 langId = *appLangIdPtr;
+    bool latin = true;
+
+    if (langId >= 6)
+    {
+        latin = langId == 6;
+    }
+    return latin;
+}
 #else
 INCLUDE_ASM(appIsLangIdLatin);
 #endif
 
-INCLUDE_ASM(appGetLangTableEntry);
+#endif
+
+void *appGetLangTableEntry(s32 langId)
+{
+    if (langId > 10)
+    {
+        return NULL;
+    }
+    return (void *)appLangTable[langId];
+}
+
 INCLUDE_ASM(nnMain);

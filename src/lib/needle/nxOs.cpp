@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "lib/needle/nxOs.h"
+#include "app/device/nx/net/nxNet_2.h"
 
 INCLUDE_ASM(_ZN2hh6needle8HeapNoopEv);
 INCLUDE_ASM(_ZN2hh6needle13HeapFreeThunkEPv);

@@ -3,20 +3,126 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/field/fldSelect_2.h"
 #include "app/field/fldLmap.h"
+#include "app/shared/shdPersona.h"
+#include "app/field/fldLocalPanel_2.h"
 
+#ifdef NON_MATCHING
+// 6/20 words differ
+gfdTask *fldPanelWindowSetIndex(u64 a0)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+    if (pTask)
+    {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+        u32 idx = (u32)a0 - 1;
+        s32 panelIndex = idx;
+        if (idx >= 6)
+        {
+            panelIndex = -1;
+        }
+        pWork->state = panelIndex;
+        *(u32 *)&pWork->pRes |= 0x10000;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldPanelWindowSetIndex);
+#endif
+
 INCLUDE_ASM(fldPanelWindowSetNames);
 INCLUDE_ASM(fldPanelStart);
 INCLUDE_ASM(fldPanelMngChangeState);
 INCLUDE_ASM(fldPanelWindowWaitLoad);
 INCLUDE_ASM(fldPanelWindowTaskEnd);
+#ifdef NON_MATCHING
+// 12/16 words differ
+s32 fldPnlMngIsReady(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+    if (!pTask)
+    {
+        return 1;
+    }
+    u16 flags = *(u16 *)&pTask->workData->pNode;
+    if (flags & 2)
+    {
+        return 1;
+    }
+    return (flags >> 8) & 1;
+}
+#else
 INCLUDE_ASM(fldPnlMngIsReady);
+#endif
+
 INCLUDE_ASM(fldPanelMngStepBack);
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdTask *fldPanelMngOpen(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+    if (pTask)
+    {
+        u16 *pFlags = (u16 *)&pTask->workData->pNode;
+        *pFlags |= 0x81;
+        return fldSelectPendingSet(true);
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldPanelMngOpen);
+#endif
+
 INCLUDE_ASM(fldPnlMngCanOpenMenu);
 INCLUDE_ASM(fldPanelMngCheckNotExist);
+#ifdef NON_MATCHING
+// 14/44 words differ
+bool fldPanelMngCanSync(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+    if (pTask)
+    {
+        s32 state = (s32)(s64)pTask->workData->pWorkPart;
+        if (state < 4 || (state & ~1) == 10)
+        {
+            return false;
+        }
+        if (fldSelectIsActive())
+        {
+            if (!(fldPanelMsgSelIsDone() & 1))
+            {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+#else
 INCLUDE_ASM(fldPanelMngCanSync);
+#endif
+
+#ifdef NON_MATCHING
+// 12/20 words differ
+s32 fldPanelIsIdle(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+    if (!pTask)
+    {
+        return 1;
+    }
+    if (!(s32)(s64)pTask->workData->pWorkPart)
+    {
+        if (!fldLmapGetEndState())
+        {
+            return 0;
+        }
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldPanelIsIdle);
+#endif
+
 INCLUDE_ASM(fldPnlMngExists);
 INCLUDE_ASM(fldPnlMngIsTransitioning);
 INCLUDE_ASM(j_fldSelectSlotPendingCheck);
@@ -26,6 +132,7 @@ bool fldPanelMngIsActive(void)
 {
     return gfdTaskFindByName("field_pnl_mng") || fldSelectIsActive();
 }
+
 #else
 INCLUDE_ASM(fldPanelMngIsActive);
 #endif
@@ -40,15 +147,64 @@ s32 fldPanelMngCanDraw(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldPanelMngCanDraw);
 #endif
 
 INCLUDE_ASM(fldPanelWindowSetPos);
+#ifdef NON_MATCHING
+// 12/20 words differ
+gfdTask *fldPanelWindowSetHidden(bool a1)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+    if (pTask)
+    {
+        u32 *pFlags = (u32 *)&pTask->workData->pRes;
+        u32 flags = *pFlags;
+        *pFlags = flags | 0x20;
+        if (a1)
+        {
+            *pFlags = flags & ~0x20;
+        }
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldPanelWindowSetHidden);
+#endif
+
 INCLUDE_ASM(fldPanelWindowIsVisible);
 INCLUDE_ASM(fldDrawRotatedNumber);
+#ifdef NON_MATCHING
+// 12/20 words differ
+gfdTask *fldPanelWindowSetFlag_0(bool on)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+    if (pTask)
+    {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+        if (pWork)
+        {
+            u32 *pFlags = (u32 *)&pWork->pRes;
+            u32 flags = *pFlags;
+            if (on)
+            {
+                flags |= 0x80000;
+            }
+            else
+            {
+                flags &= ~0x80000;
+            }
+            *pFlags = flags;
+        }
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldPanelWindowSetFlag_0);
+#endif
+
 INCLUDE_ASM(fldGetPanelIndex);
 INCLUDE_ASM(fldCaptureUpdate);
 INCLUDE_ASM(fldPanelWindowUpdateParticles);

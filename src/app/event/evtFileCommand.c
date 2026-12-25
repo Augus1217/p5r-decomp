@@ -4,6 +4,8 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/event/evtWork.h"
+#include "app/event/evtArg.h"
+#include "app/event/evtCommand_2.h"
 
 INCLUDE_ASM(evtFileCommandReadSlotParam);
 INCLUDE_ASM(evtMiscWriteMoveTarget);
@@ -120,7 +122,30 @@ void evtParamStore(void *a0, evtParamStoreParam *a1, u8 a2)
 }
 
 INCLUDE_ASM(evtFadeStop);
+#ifdef NON_MATCHING
+// 20/28 words differ
+bool evtWaitTick(evtTask *a0)
+{
+    evtTaskState *pTaskState = a0->pTaskState;
+
+    if (!pTaskState->isActive)
+    {
+        return a0->pSceneWork->frame > a0->pShakeFrame->startFrame + a0->pShakeFrame->frameCount - 1;
+    }
+    s32 timer = *(s32 *)&pTaskState->timer;
+    s32 count = *(s32 *)&pTaskState->taskHandle + 1;
+    *(s32 *)&pTaskState->taskHandle = count;
+    if (count < timer)
+    {
+        return false;
+    }
+    *(u32 *)a0->pSceneWork->unk0 |= 2;
+    pTaskState->isActive = 0;
+    return false;
+}
+#else
 INCLUDE_ASM(evtWaitTick);
+#endif
 
 void evtNop(s64 arg)
 {

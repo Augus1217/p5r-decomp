@@ -5,4 +5,7 @@ INCLUDE_ASM(_ZN27appSaveNetNewsPaperTableSub9SetBufferElm);
 INCLUDE_ASM(_ZN27appSaveNetNewsPaperTableSub13GetRecordSizeEv);
 INCLUDE_ASM(_ZN27appSaveNetNewsPaperTableSub5StoreEv);
 INCLUDE_ASM(_ZN27appSaveNetNewsPaperTableSub4LoadEv);
-INCLUDE_ASM(_ZN27appSaveNetNewsPaperTableSub7ProcessEv);
+bool appSaveNetNewsPaperTableSub::Process()
+{
+    return m_pBuffer != 0;
+}

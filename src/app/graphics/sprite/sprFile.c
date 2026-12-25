@@ -1,13 +1,144 @@
 #include "include_asm.h"
 #include "app/graphics/sprite/sprFile.h"
+#include "app/utility/utlList.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/device/pakFile.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(sprFileStartManager);
 INCLUDE_ASM(sprFileUpdateList);
-INCLUDE_ASM(sprFileManagerShutdown);
-INCLUDE_ASM(sprFileExitManager);
+void sprFileManagerShutdown(gfdTask *id)
+{
+    utlListWork_s **workData = (utlListWork_s **)id->workData;
+    utlListDestroyHandle__(*workData);
+    *workData = NULL;
+    gfdMemFree(workData);
+}
+
+void sprFileExitManager(void)
+{
+    gfdTaskKill(gfdTaskFindByUID(s_ManagerUID__sprFile));
+}
+
 INCLUDE_ASM(sprFileAddFileFromPath);
+#ifdef NON_MATCHING
+// 19/56 words differ
+void sprFileHandleDestructor(sprFileHandle *a0)
+{
+    u64 i;
+
+    if (a0->pPak) {
+        freePakFile((PAK_FILE *)a0->pPak);
+        a0->pPak = 0;
+    }
+    if (a0->pData) {
+        gfdMemFree((void *)a0->pData);
+        a0->pData = 0;
+    }
+    if (a0->pLoadBuf) {
+        gfdMemFree((void *)a0->pLoadBuf);
+        a0->pLoadBuf = 0;
+    }
+    if (a0->pIndex) {
+        gfdMemFree((void *)a0->pIndex);
+        a0->pIndex = 0;
+    }
+    if (a0->pTable) {
+        gfdMemFree((void *)a0->pTable);
+        a0->pTable = 0;
+    }
+    if (a0->pNames) {
+        for (i = 0; i < (u16)a0->fileNum; i++) {
+            gfdName **ppNames = (gfdName **)a0->pNames;
+            if (ppNames[i] != NULL) {
+                gfdTextureReleaseInside(ppNames[i]);
+                ((gfdName **)a0->pNames)[i] = NULL;
+            }
+        }
+        gfdMemFree((void *)a0->pNames);
+        a0->pNames = 0;
+    }
+    gfdDevMemSetZero(a0->unk38, 32);
+    gfdNameClear(&a0->fileName);
+    a0->pCache = 0;
+    gfdMemFree(a0);
+}
+#else
 INCLUDE_ASM(sprFileHandleDestructor);
+#endif
+
 INCLUDE_ASM(sprFileAddFromData);
-INCLUDE_ASM(sprFileCheckAddFile);
-INCLUDE_ASM(sprFileReference);
-INCLUDE_ASM(sprFileDelete);
+char sprFileCheckAddFile(u32 a_HandleID)
+{
+    gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__sprFile);
+    utlListWork_s **ppList;
+
+    if (pTask == NULL) {
+        return 0;
+    }
+    ppList = (utlListWork_s **)pTask->workData;
+    if (ppList == NULL) {
+        return 0;
+    }
+    return utlListGetNodeDataFromID(*ppList, a_HandleID) != NULL;
+}
+
+s32 sprFileReference(u32 a_HandleID)
+{
+    gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__sprFile);
+    utlListWork_s **ppList;
+    utlListNodeWork_s *pNode;
+    utlListGetNodeDataFromID_ret_t *pData;
+
+    if (pTask == NULL) {
+        return -1;
+    }
+    ppList = (utlListWork_s **)pTask->workData;
+    if (ppList == NULL) {
+        return -1;
+    }
+    pNode = utlListGetNodeFromID(*ppList, a_HandleID);
+    if (pNode == NULL) {
+        return -1;
+    }
+    pData = (utlListGetNodeDataFromID_ret_t *)utlListNodeGetData(pNode);
+    return ++pData->nodeType;
+}
+
+s32 sprFileDelete(u32 a_HandleID)
+{
+    gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__sprFile);
+    utlListWork_s **ppList;
+    utlListGetNodeDataFromID_ret_t *pData;
+    utlListNodeWork_s *pNode;
+    s32 refCount;
+
+    if (pTask == NULL) {
+        return -1;
+    }
+    ppList = (utlListWork_s **)pTask->workData;
+    if (ppList == NULL) {
+        return -1;
+    }
+    pData = utlListGetNodeDataFromID(*ppList, a_HandleID);
+    if (pData == NULL) {
+        return -1;
+    }
+    refCount = pData->nodeType - 1;
+    pData->nodeType = refCount;
+    if (refCount > 0) {
+        return refCount;
+    }
+    pTask = gfdTaskFindByUID(s_ManagerUID__sprFile);
+    if (pTask != NULL) {
+        ppList = (utlListWork_s **)pTask->workData;
+        if (ppList != NULL) {
+            pNode = utlListGetNodeFromData(*ppList, (s64)pData);
+            utlListRemoveNode(*ppList, pNode);
+        }
+    }
+    return 0;
+}

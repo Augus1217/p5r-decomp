@@ -2,24 +2,45 @@
 #include "app/facility/combine/fclCombineMisc.h"
 #include "app/data/datGlobal.h"
 #include "app/data/datPersona.h"
+#include "app/data/datTable.h"
 
-INCLUDE_ASM(fclCmbMisc_GetFormat);
+datPersonaTable *fclCmbMisc_GetFormat(s16 id)
+{
+    return datPersonaGetTable(id);
+}
+
 INCLUDE_ASM(fclCmbMisc_GetHighSpread);
 INCLUDE_ASM(fclCmbMisc_ChkCombineLift);
 INCLUDE_ASM(fclCmbMiscSetHighSpreadArg);
 INCLUDE_ASM(cmmCreate);
-INCLUDE_ASM(fclCmbMiscGetBonusExp);
+s32 fclCmbMiscGetBonusExp()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fclCmbMiscGetCombineExp);
 INCLUDE_ASM(fclCmbMiscGetExpRate);
 INCLUDE_ASM(fclCmbMiscGetResultRate);
-INCLUDE_ASM(fclCmbMiscEmptyCheck);
-INCLUDE_ASM(fclCmbMiscEmptyUpdate);
+s32 fclCmbMiscEmptyCheck()
+{
+    return 0;
+}
+
+s32 fclCmbMiscEmptyUpdate()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fclCmbMisc_GetPersonaWork);
 INCLUDE_ASM(fclCmbMiscGetRaceLevelValue);
 INCLUDE_ASM(fclCmbMiscSearchUpperRacePersona);
 INCLUDE_ASM(fclCmbMiscSearchLowerRacePersona);
 INCLUDE_ASM(fclCmbMisc_SpreadCombine);
-INCLUDE_ASM(fclCmbMiscGetTableNum);
+s32 fclCmbMiscGetTableNum(s32 index)
+{
+    return num_Table[index];
+}
+
 INCLUDE_ASM(fclCmbMisc_NormalSpreadCombine);
 INCLUDE_ASM(fclCmbMisc_SPSpreadCombine);
 INCLUDE_ASM(fclCmbMiscGetSkillLimit);
@@ -29,7 +50,11 @@ INCLUDE_ASM(fclCmbMisc_SkillSuccession);
 INCLUDE_ASM(fclCmbMiscAddSkillSuccession);
 INCLUDE_ASM(fclCmbMiscFreeSkillSuccessionList);
 INCLUDE_ASM(fclCmbMisc_FixSpreadCombine);
-INCLUDE_ASM(fclCmbMiscEmptyEnd);
+s32 fclCmbMiscEmptyEnd()
+{
+    return 0;
+}
+
 INCLUDE_ASM(fclCmbMiscCheckAccident);
 INCLUDE_ASM(fclCmbMiscCheckLiftFlag);
 INCLUDE_ASM(fclCmbMiscSetAccidentPersona);
@@ -75,8 +100,14 @@ INCLUDE_ASM(fclCmbMiscCollectIds);
 INCLUDE_ASM(fclCmbMiscRollOutcome);
 INCLUDE_ASM(fclCmbMiscAddCombineGrowth);
 INCLUDE_ASM(fclCmbMiscIncCount);
-INCLUDE_ASM(fclCmbMiscEmptyCallback);
-INCLUDE_ASM(fclCmbMiscEmptyHook);
+void fclCmbMiscEmptyCallback()
+{
+}
+
+void fclCmbMiscEmptyHook()
+{
+}
+
 INCLUDE_ASM(fclCombineChkSkillSelect);
 INCLUDE_ASM(fclCmbMiscGetRateScale);
 INCLUDE_ASM(fclCmbMiscGetBonusRateTable);

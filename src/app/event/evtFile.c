@@ -8,7 +8,10 @@ void evtFileLeadingStub()
 {
 }
 
-INCLUDE_ASM(evtFileIsLeadingSkipped);
+s32 evtFileIsLeadingSkipped()
+{
+    return 0;
+}
 
 s32 evtFileIsLeadingEnabled()
 {
@@ -23,7 +26,11 @@ s32 evtFileIsValidHandle(evtFileWork_s *a0)
     return 0;
 }
 
-INCLUDE_ASM(evtFileGetCurrentHandle);
+evtFileWork_s *evtFileGetCurrentHandle(void)
+{
+    return s_hCurrentFile;
+}
+
 INCLUDE_ASM(evtFileSetCurrentHandle);
 INCLUDE_ASM(evtFileGetGfdSceneNo);
 s32 evtFileClampSkyIndex(u32 index)
@@ -40,7 +47,11 @@ INCLUDE_ASM(evtFileUpdatePathFromName);
 INCLUDE_ASM(evtFileCreateHandle);
 INCLUDE_ASM(evtFileDestroyHandle__);
 INCLUDE_ASM(evtFileDetachAssetAll);
-INCLUDE_ASM(evtFileCheckDebug);
+char evtFileCheckDebug(evtFileWork_s *)
+{
+    return 0;
+}
+
 INCLUDE_ASM(wpeWipeCheckStat);
 INCLUDE_ASM(evtFileReleasePakFile);
 INCLUDE_ASM(evtFileFindSoundEntry);
@@ -86,6 +97,7 @@ s32 evtFileGetMajorID(evtFileWork_s *a0)
     }
     return (u16)header->MajorID;
 }
+
 #else
 INCLUDE_ASM(evtFileGetMajorID);
 #endif
@@ -100,6 +112,7 @@ s32 evtFileGetMinorID(evtFileWork_s *a0)
     }
     return (u16)header->MinorID;
 }
+
 #else
 INCLUDE_ASM(evtFileGetMinorID);
 #endif
@@ -177,7 +190,14 @@ s32 evtFileAssetGetResrcCategory(evtFileAssetListData_s *result)
     return 0;
 }
 
-INCLUDE_ASM(evtFileAssetGetResrcTypeMajor);
+u32 evtFileAssetGetResrcTypeMajor(evtFileAssetListData_s *a_hAsset)
+{
+    if (a_hAsset) {
+        return (u8)a_hAsset->ResrcCategory;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(evtFileAssetGetIDFromIndex);
 INCLUDE_ASM(evtFileFindAssetListData);
 INCLUDE_ASM(evtFileFindResrcHandle);
@@ -190,7 +210,19 @@ gfdMesh *evtFileAssetGetMesh(evtFileAssetListData_s *a_hAsset)
     return NULL;
 }
 
+#ifdef NON_MATCHING
+// 19/44 words differ
+gfdNode *evtFileAssetGetNode(evtFileAssetListData_s *a_hAsset)
+{
+    if (a_hAsset && (a_hAsset->Flags & 0x40000005) == 5 && (a_hAsset->pResrc->stat & 1) != 0) {
+        return (gfdNode *)appResrcGetNode((appResrcUnit *)a_hAsset->pResrc);
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(evtFileAssetGetNode);
+#endif
+
 INCLUDE_ASM(evtFileAssetGetCamera);
 INCLUDE_ASM(evtFileAssetRegister);
 INCLUDE_ASM(evtFileAssetDeregister);
@@ -367,7 +399,11 @@ INCLUDE_ASM(evtFileAttachDefaultMeshes);
 INCLUDE_ASM(evtFileDetachMeshes);
 INCLUDE_ASM(evtFileResetHitObject);
 INCLUDE_ASM(evtFileUpdateCommandWorkFromResource);
-INCLUDE_ASM(evtFileAssetAttachListDestructer);
+void evtFileAssetAttachListDestructer(void *a1)
+{
+    gfdMemFree(a1);
+}
+
 INCLUDE_ASM(evtFileAssetListDestroy);
 void evtFileCommandListDestructor(evtFileCommandList *a0)
 {

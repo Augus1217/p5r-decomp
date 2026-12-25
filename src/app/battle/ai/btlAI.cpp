@@ -45,6 +45,7 @@ void btl::AI::Start(btl::Package *pkg, char future)
     gfw::SmartPointer<btl::Unit> spUnit(m_spAction.m_p->m_spUnit);
     m_PersonaID = datPersonaGetID(datGetID(spUnit.m_p->m_pWork));
 }
+
 #else
 INCLUDE_ASM(_ZN3btl2AI5StartEPNS_7PackageEc);
 #endif
@@ -54,7 +55,22 @@ void btl::AI::Cancel(btl::Package *pkg)
     m_State = 1;
 }
 
+#ifdef NON_MATCHING
+// 4/27 words differ
+void btl::AI::Clear()
+{
+    m_Command = CommandUnknown;
+    m_Weapon = 0;
+    m_ID = 0;
+    m_PersonaID = 0;
+    m_MessageID = -1;
+    m_TalkParam.h[1] = 0;
+    m_TargetList.Clear();
+}
+#else
 INCLUDE_ASM(_ZN3btl2AI5ClearEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl2AI6CreateEP11datUnit_tag);
 INCLUDE_ASM(_ZN3btl2AI18MakeCorrespondListERN3gfw11PointerListINS1_12SmartPointerINS_6ActionEEEEEPKNS_7PackageES5_hhjc);
 INCLUDE_ASM(_ZN3btl2AI18MakeCorrespondListERN3gfw11PointerListINS1_12SmartPointerINS_6ActionEEEEEPKNS_7PackageES5_NS0_7CommandEjcc);

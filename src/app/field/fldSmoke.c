@@ -107,8 +107,18 @@ void fldUnqActionSetPaused(gfdTask *a0, bool a1)
 INCLUDE_ASM(fldUnqActionSetPaused);
 #endif
 
-INCLUDE_ASM(fldLocalCheckSmkBallEnd);
-INCLUDE_ASM(fldLocalCheckSmkBall);
+bool fldLocalCheckSmkBallEnd(gfdTask *a1)
+{
+    fldSmokeBallWork *work = (fldSmokeBallWork *)a1->workData;
+    return !work->ballHit && work->step == 4;
+}
+
+bool fldLocalCheckSmkBall(gfdTask *a1)
+{
+    fldSmokeBallWork *work = (fldSmokeBallWork *)a1->workData;
+    return !work->ballHit && work->step == 5;
+}
+
 INCLUDE_ASM(fldSmokeBallLoad);
 bool fldSmokeBallIsReady(fldSmokeBallReadyWork *a0)
 {

@@ -47,6 +47,7 @@ bool fldProcCheckNotHeatIsland(fldAreaWork *a0)
     }
     return ((u32 *)a0->pCtrl)[16] > 1u;
 }
+
 #else
 INCLUDE_ASM(fldProcCheckNotHeatIsland);
 #endif

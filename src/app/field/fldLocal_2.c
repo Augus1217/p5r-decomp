@@ -1,16 +1,105 @@
 #include "include_asm.h"
 #include "app/field/fldLocal_2.h"
+#include "app/field/fldLocal.h"
+#include "app/field/fldATDng.h"
+#include "app/field/fldMap.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fldLocalApplyEnvironment);
-INCLUDE_ASM(fldLocalGetSlotData);
+appResrcUnit *fldLocalGetSlotData(fldLocalCtx *pCtx, u32 slot)
+{
+    ResrcFieldMng_t *pData = (ResrcFieldMng_t *)pCtx->pLocalData;
+    appResrcUnit **cells;
+
+    if (pData != NULL && ((u64)pData->typeTag >> 58) != 11) {
+        pData = NULL;
+    }
+    if (slot > 255) {
+        return NULL;
+    }
+    cells = (appResrcUnit **)pData + 141;
+    return cells[slot];
+}
+
+#ifdef NON_MATCHING
+// 1/20 words differ
+appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z)
+{
+    ResrcFieldMng_t *pData;
+    appResrcUnit **cells;
+    u64 idx = (u16)x;
+
+    if ((u16)(z | x) <= 15) {
+        pData = (ResrcFieldMng_t *)((fldLocalWork_t *)pWork)->pBGMap;
+        if (((u64)pData->typeTag >> 58) != 11) {
+            pData = NULL;
+        }
+        cells = (appResrcUnit **)pData + 141;
+        return cells[idx * 16 + (u16)z];
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(fldLocalGetBGResrc);
+#endif
+
 INCLUDE_ASM(fldLocalFindBGResrc);
-INCLUDE_ASM(fldLocalGetIdxBGResrc);
-INCLUDE_ASM(fldLocalGetPosBGResrc);
+appResrcUnit *fldLocalGetIdxBGResrc(fldMainWork_t *a0, fldLocalBGRef *a1)
+{
+    ResrcFieldMng_t *pData;
+    appResrcUnit **cells;
+    u64 cellX = a1->cellX >> 3;
+    u64 cellY = a1->cellY >> 3;
+    u64 idx;
+
+    if ((u32)(cellY | cellX) <= 15) {
+        idx = cellY + cellX * 16;
+        pData = (ResrcFieldMng_t *)((fldLocalWork_t *)a0)->pBGMap;
+        if (((u64)pData->typeTag >> 58) != 11) {
+            pData = NULL;
+        }
+        cells = (appResrcUnit **)pData + 141;
+        return cells[idx];
+    }
+    return NULL;
+}
+
+appResrcUnit *fldLocalGetPosBGResrc(fldMainWork_t *pWork, _VmathVector3 *pPos)
+{
+    ResrcFieldMng_t *pData = (ResrcFieldMng_t *)((fldLocalWork_t *)pWork)->pBGMap;
+    ResrcFieldMng_t *pMng = NULL;
+    s16 cellX;
+    s16 cellZ;
+
+    if (pData != NULL && ((u64)pData->typeTag >> 58) == 11) {
+        pMng = pData;
+    }
+    cellX = fldMapGetCellX((fldMapScaleRef *)pMng->pBoxTable, pPos);
+    cellZ = fldMapGetCellZ((fldMapScaleRef *)pMng->pBoxTable, pPos);
+    return (appResrcUnit *)fldLocalFindBGResrc(pWork, cellX, cellZ);
+}
+
 INCLUDE_ASM(fldLocalSearchNearBGResrc);
 INCLUDE_ASM(fldLocalNop);
 INCLUDE_ASM(fldLocalReleaseTextureList);
+#ifdef NON_MATCHING
+// 17/44 words differ
+void fldLocalStartBGSetup(fldMainWork_t *pWork)
+{
+    gfdTask **pData;
+    fldLocalLightWork *pLight = (fldLocalLightWork *)pWork;
+
+    if ((fldLocalCheckBgSetupFlag((fldMainWorkView1E8B *)pWork) & 1) == 0 && (pWork->resource.b[233] & 2) == 0 && gfdTaskFindByName("fld_bg_setup") == NULL) {
+        pData = (gfdTask **)gfdMemCalloc(1, 16);
+        gfdTaskStartCore((gfdTask *)pLight->pTask, "fld_bg_setup", 8, 0, 0, 0, fldLocalBGSetupUpdate, NULL, fldLocalBGSetupShutdown, pData, NULL);
+        pData[0] = (gfdTask *)pLight->pTask;
+    }
+}
+#else
 INCLUDE_ASM(fldLocalStartBGSetup);
+#endif
+
 INCLUDE_ASM(fldLocalBGSetupUpdate);
 INCLUDE_ASM(fldLocalBGSetupShutdown);
 #ifdef NON_MATCHING
@@ -22,6 +111,7 @@ s32 fldLocalCheckDungeonFlag_1(fldMainWorkView1E8A *a0)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckDungeonFlag_1);
 #endif
@@ -30,7 +120,36 @@ INCLUDE_ASM(fldLocalAttachCulled);
 INCLUDE_ASM(fldLocalSwapResrc);
 INCLUDE_ASM(fldLocalLoadResrc);
 INCLUDE_ASM(fldLocalSetEnvIndex);
+#ifdef NON_MATCHING
+// 29/56 words differ
+void fldLocalUpdateDarkZoneLight(fldLocalLightWork *a0, char a1)
+{
+    fldLocalAlertColor color;
+
+    if ((fldLocalCheckDungeon((fldMainWork_t *)a0) & 1) != 0) {
+        if ((a1 & 1) == 0) {
+            if ((a0->flags.b[3] & 4) != 0) {
+                fldBgLightUpdate((gfdTask *)a0->pTask, 0);
+                if ((fldLocalCheckReady((fldMainWork_t *)a0) & 1) != 0) {
+                    fldLocalSetAlertColor((fldLocalResChgUser *)a0, &color);
+                    CreateClipParam((gfdTask *)a0->pTask, (s64)&color, 0);
+                }
+                a0->flags.i64[0] = a0->flags.i64[0] & 0xFFFFFFFFFBFFFFFFLL;
+            }
+        } else if (a0->darkZoneEnable != 0 && (a0->flags.b[3] & 4) == 0) {
+            fldBgLightUpdate((gfdTask *)a0->pTask, 1);
+            if ((fldLocalCheckReady((fldMainWork_t *)a0) & 1) != 0) {
+                fldLocalSetAlertColor((fldLocalResChgUser *)a0, &color);
+                CreateClipParam((gfdTask *)a0->pTask, (s64)&color, 0);
+            }
+            a0->flags.i64[0] = a0->flags.i64[0] | 0x4000000;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldLocalUpdateDarkZoneLight);
+#endif
+
 INCLUDE_ASM(fldLocalSyncBGSetup);
 void fldLocalSetFlag(fldFlagObj *a0, bool a1)
 {
@@ -40,7 +159,16 @@ void fldLocalSetFlag(fldFlagObj *a0, bool a1)
 }
 
 INCLUDE_ASM(fldLocalCheckStateFlag_0);
+#ifdef NON_MATCHING
+// 12/84 words differ
+bool fldLocalGetTaskState(fldTaskHolder *holder)
+{
+    return fldLocalCheckTaskRun(holder->pTask, holder->taskUid);
+}
+#else
 INCLUDE_ASM(fldLocalGetTaskState);
+#endif
+
 INCLUDE_ASM(fldTestPointInCellObb);
 void fldLocalIterInit(fldLocalIter *iter, s64 root)
 {

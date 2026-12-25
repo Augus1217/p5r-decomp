@@ -3,12 +3,38 @@
 #include "app/resource/resrcApp.h"
 #include "app/field/fldProperty.h"
 #include "app/sound/soundApp.h"
+#include "app/field/fldProperty.h"
+#include "app/sound/soundApp.h"
+#include "target/core/src/utility/gfdItemArray.h"
 
 INCLUDE_ASM(resrcSoundGetPartyMotionSeBankID);
 INCLUDE_ASM(resrcSoundFreePartyMotionSeBankID);
 INCLUDE_ASM(resrcSoundGetEnemyMotionSeBankID);
 INCLUDE_ASM(resrcSoundSlotAddRef);
+#ifdef NON_MATCHING
+// 16/20 words differ
+s32 resrcSoundFreeEnemyMotionSeBankId(s32 bankId)
+{
+    u32 index = bankId - 28;
+    s32 *pEntry;
+
+    if (index > 29) {
+        return 0;
+    }
+    pEntry = &resrcSoundMotionSeBankTable[index * 4];
+    if (--pEntry[1] > 0) {
+        return 0;
+    }
+    pEntry[0] = 0;
+    pEntry[1] = 0;
+    pEntry[2] = 0;
+    pEntry[3] = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM(resrcSoundFreeEnemyMotionSeBankId);
+#endif
+
 INCLUDE_ASM(resrcSoundCreatePlayer);
 sndAppPlayer *resrcSoundGetPlayer(appResrcUnit *pRes, s32 playerID)
 {
@@ -37,7 +63,32 @@ sndAppPlayer *resrcSoundGetPlayer(appResrcUnit *pRes, s32 playerID)
 }
 
 INCLUDE_ASM(resrcSoundRemovePlayer);
+#ifdef NON_MATCHING
+// 30/32 words differ
+gfdItemArray *resrcSoundRemoveAllPlayer(appResrcUnit *a0)
+{
+    gfdItemArray *pPlayers = a0->pSndPlayer;
+    s32 i;
+
+    if (pPlayers != NULL) {
+        if (pPlayers->count >= 1) {
+            i = pPlayers->count + 1;
+            do {
+                u8 *pItem = (u8 *)pPlayers->buffer;
+                sndAppPlayer *pPlayer = *(sndAppPlayer **)(pItem + pPlayers->element * (s64)(i - 2));
+                resrcSoundRemovePlayer(a0, pPlayer->playerID);
+                pPlayers = a0->pSndPlayer;
+                i--;
+            } while (i > 1);
+        }
+        gfdItemArrayClear(pPlayers);
+    }
+    return pPlayers;
+}
+#else
 INCLUDE_ASM(resrcSoundRemoveAllPlayer);
+#endif
+
 INCLUDE_ASM(resrcSoundUpdatePlayer);
 INCLUDE_ASM(resrcSoundPlayerSetupNode);
 #ifdef NON_MATCHING
@@ -69,6 +120,7 @@ void resrcSoundPayerPlay(appResrcUnit *pRes, s32 playerID, s32 cueID, u32 flag)
         soundAppPlayerPlay(pPlayer, cueID, flag);
     }
 }
+
 #else
 INCLUDE_ASM(resrcSoundPayerPlay);
 #endif
@@ -186,6 +238,7 @@ void resrcSoundPlayerPrepare(appResrcUnit *pRes, s32 playerID, s32 cueID, s32 fl
         soundAppPlayerPrepare(pRequest, cueID, flag);
     }
 }
+
 #else
 INCLUDE_ASM(resrcSoundPlayerPrepare);
 #endif
@@ -219,7 +272,39 @@ s64 resrcSoundPlayerCheckPrepare(appResrcUnit *pRes, s32 playerID)
 }
 
 INCLUDE_ASM(resrcSoundUpdateHandles);
+#ifdef NON_MATCHING
+// 14/24 words differ
+void resrcSoundPlayerSetSelectorLabel(appResrcUnit *a0, s32 a1, char *a2, char *a3)
+{
+    gfdItemArray *pPlayers = a0->pSndPlayer;
+    u64 count = (u32)pPlayers->count;
+    s64 element;
+    u8 *pItem;
+    sndAppPlayer *pPlayer;
+
+    if ((s32)count < 1) {
+        soundAppPlayerSetSelectorLabel(NULL, a2, a3);
+    } else {
+        element = pPlayers->element;
+        pItem = (u8 *)pPlayers->buffer;
+        while (1) {
+            pPlayer = *(sndAppPlayer **)pItem;
+            if (pPlayer->playerID == a1) {
+                break;
+            }
+            pItem += element;
+            if (!--count) {
+                pPlayer = NULL;
+                break;
+            }
+        }
+        soundAppPlayerSetSelectorLabel(pPlayer, a2, a3);
+    }
+}
+#else
 INCLUDE_ASM(resrcSoundPlayerSetSelectorLabel);
+#endif
+
 s32 resrcSoundPlayerSetAisac(appResrcUnit *pRes, s32 playerID, u32 a2, f32 a3)
 {
     gfdItemArray *pPlayers = pRes->pSndPlayer;

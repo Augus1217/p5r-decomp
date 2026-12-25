@@ -5,7 +5,39 @@
 #include "target/core/src/utility/gfdDelayedProc.h"
 #include "target/core/src/kernel/gfdMemory.h"
 
+#ifdef NON_MATCHING
+// 23/36 words differ
+gfdLight *gfdLightCreate(u32 type)
+{
+    gfdLight *pLight = (gfdLight *)gfdMemAllocCore(192);
+    gfdDevMemSetZero(pLight, 192);
+    pLight->direction.x = 0.0f;
+    pLight->direction.y = 0.0f;
+    pLight->direction.z = 1.0f;
+    pLight->ambient.r = 0.7f;
+    pLight->ambient.g = 0.7f;
+    pLight->ambient.b = 0.7f;
+    pLight->ambient.a = 1.0f;
+    pLight->diffuse.r = 1.0f;
+    pLight->diffuse.g = 1.0f;
+    pLight->diffuse.b = 1.0f;
+    pLight->diffuse.a = 1.0f;
+    pLight->specular.r = 1.0f;
+    pLight->specular.g = 1.0f;
+    pLight->specular.b = 1.0f;
+    pLight->specular.a = 1.0f;
+    pLight->flags |= 1;
+    pLight->type = type;
+    pLight->scale = 1.0f;
+    pLight->alpha = 1.0f;
+    gfdObjectInitialize(&pLight->object, 6);
+    gfdAtomicIncrement(&pLight->ref.count);
+    return pLight;
+}
+#else
 INCLUDE_ASM(gfdLightCreate);
+#endif
+
 void gfdLightSetAmbientFromElems(gfdLight *pLight, f32 r, f32 g, f32 b, f32 a)
 {
     pLight->ambient.r = r;
@@ -52,6 +84,7 @@ void gfdLightReleaseDelayed(gfdLight *pLight)
         }
     }
 }
+
 #else
 INCLUDE_ASM(gfdLightReleaseDelayed);
 #endif
@@ -79,6 +112,7 @@ char gfdLightGetEnable(gfdLight *pLight)
 {
     return (pLight->flags & 1) != 0;
 }
+
 #else
 INCLUDE_ASM(gfdLightGetEnable);
 #endif
@@ -99,6 +133,7 @@ void gfdLightSetCulled(gfdLight *pLight, char cull)
         pLight->flags = pLight->flags & ~4;
     }
 }
+
 #else
 INCLUDE_ASM(gfdLightSetCulled);
 #endif
@@ -125,6 +160,7 @@ s64 gfdLightSetAmbient(gfdLight *a0, gfdRGBAFloat *a1)
     a0->ambient.a = a1->a;
     return (s64)a0;
 }
+
 #else
 INCLUDE_ASM(gfdLightSetAmbient);
 #endif
@@ -150,6 +186,7 @@ s64 gfdLightSetDirection_0(gfdLight *a0, _VmathVector3 *a1)
     a0->specular.a = a1->w;
     return (s64)a0;
 }
+
 #else
 INCLUDE_ASM(gfdLightSetDirection_0);
 #endif
@@ -175,6 +212,7 @@ s64 gfdLightSetDiffuse(gfdLight *a0, gfdRGBAFloat *a1)
     a0->diffuse.a = a1->a;
     return (s64)a0;
 }
+
 #else
 INCLUDE_ASM(gfdLightSetDiffuse);
 #endif
@@ -182,7 +220,19 @@ INCLUDE_ASM(gfdLightSetDiffuse);
 #endif
 
 INCLUDE_ASM(gfdLightSetSpecular);
+#ifdef NON_MATCHING
+// 1/36 words differ
+void gfdLightSetDirectionFromElems(gfdLight *pLight, f32 x, f32 y, f32 z)
+{
+    f32 inv = 1.0f / sqrtf(fmaxf(x * x + y * y + z * z, 0.0f));
+    pLight->direction.x = inv * x;
+    pLight->direction.y = inv * y;
+    pLight->direction.z = inv * z;
+}
+#else
 INCLUDE_ASM(gfdLightSetDirectionFromElems);
+#endif
+
 void gfdLightSetRange(gfdLightState *a0, f32 a1)
 {
     a0->range = a1;
@@ -277,6 +327,7 @@ void gfdLightInvertMatrix(gfdLightInverseMatrix *a0, gfdLightMatrix *a1)
     a0->mDc = ((prod40 - prod36) - prod56) * prod57;
     a0->mDd = (((mBc * prod23) - (mBb * prod27)) - (mBa * prod20)) * prod57;
 }
+
 #else
 INCLUDE_ASM(gfdLightInvertMatrix);
 #endif
@@ -355,6 +406,7 @@ void gfdLightMultiplyMatrix(gfdLightInverseMatrix *a0, gfdLightInverseMatrix *a1
     a0->mDc = (((prod11 * prod50) + (mBc * prod51)) + (mCc * prod54)) + (mDc * prod53);
     a0->mDd = (((prod12 * prod50) + (mBd * prod51)) + (mCd * prod54)) + (mDd * prod53);
 }
+
 #else
 INCLUDE_ASM(gfdLightMultiplyMatrix);
 #endif
@@ -366,13 +418,62 @@ u32 gfdLightAddRef(gfdLight *pLight)
     return gfdAtomicIncrement(&pLight->ref.count);
 }
 
-INCLUDE_ASM(gfdLightContainerCreate);
+gfdMeshLightContainer_t *gfdLightContainerCreate(void)
+{
+    gfdMeshLightContainer_t *pContainer = (gfdMeshLightContainer_t *)gfdChipAllocCore(32);
+    gfdDevMemSetZero(pContainer, 32);
+    gfdAtomicIncrement(&pContainer->ref.count);
+    return pContainer;
+}
+
 INCLUDE_ASM(gfdLightContainerRelease);
+#ifdef NON_MATCHING
+// 1/44 words differ
+void gfdLightContainerSet(gfdMeshLightContainer_t *pContainer, u32 index, gfdLight *pLight)
+{
+    gfdLight *pOld = (gfdLight *)pContainer->array[index];
+    if (pOld != NULL)
+    {
+        s32 delay = gfdDelayedProcGetDelayFrame();
+        if (gfdAtomicDecrement(&pOld->ref.count) == 0)
+        {
+            if (delay != 0)
+            {
+                gfdDelayedProcQueue(pOld, (void (*)(void *))gfdLightDestroy, delay);
+            }
+            else
+            {
+                gfdObjectSetNode(&pOld->object, NULL);
+                if (pOld->prev != NULL)
+                {
+                    gfdMemFree(pOld->prev);
+                }
+                gfdMemFree(pOld);
+            }
+        }
+    }
+    pContainer->array[index] = pLight;
+    if (pLight != NULL)
+    {
+        gfdAtomicIncrement(&pLight->ref.count);
+    }
+}
+#else
 INCLUDE_ASM(gfdLightContainerSet);
+#endif
+
 INCLUDE_ASM(gfdLightContainerGet);
 s32 gfdLightContainerAddRef(gfdMeshLightContainer_t *pContainer)
 {
     return gfdAtomicIncrement(&pContainer->ref.count);
 }
 
-INCLUDE_ASM(gfdLightDestroy);
+void gfdLightDestroy(gfdLight *pLight)
+{
+    gfdObjectSetNode(&pLight->object, NULL);
+    if (pLight->prev != NULL)
+    {
+        gfdMemFree(pLight->prev);
+    }
+    gfdMemFree(pLight);
+}

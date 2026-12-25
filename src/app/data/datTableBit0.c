@@ -37,7 +37,11 @@ INCLUDE_ASM(datTableGetFlagBit1);
 INCLUDE_ASM(datTableGetFlagBit2);
 INCLUDE_ASM(datTableGetFlagBit3);
 INCLUDE_ASM(datTableGetGroupFlagBit0);
-INCLUDE_ASM(datTableGetGroupFlagBit1);
+s32 datTableGetGroupFlagBit1(u32 groupId)
+{
+    return (datTableFindFlagGroup(groupId)->flags >> 1) & 1;
+}
+
 s32 datTableGetGroupFlagBit2(u32 groupId)
 {
     return (datTableFindFlagGroup(groupId)->flags >> 2) & 1;
