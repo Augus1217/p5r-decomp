@@ -7,6 +7,8 @@
 #include "app/camp/cmpDraw.h"
 #include "app/kernel/initRead.h"
 #include "app/facility/fclDraw.h"
+#include "app/field/fldMain.h"
+#include "app/calendar/date/cldDate.h"
 
 INCLUDE_ASM(fclVintageShopSelectInit);
 INCLUDE_ASM(fclVintageShopCountSelectInit);
@@ -14,7 +16,19 @@ INCLUDE_ASM(fclVintageShopNumSelectInit);
 INCLUDE_ASM(fclVintageShopConfirmSelectInit);
 INCLUDE_ASM(fclShopArcanaDraw);
 INCLUDE_ASM(fclVintageShopUpdate);
-INCLUDE_ASM(fclVintageShopEnd);
+void fclVintageShopEnd(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *workData = pTask->workData;
+
+    fldMainPanelSetEnable(1);
+    cldDateDrawFrame(1);
+    cldDateDrawDisp(0);
+    gfdMemFree(workData);
+    if (pTask->pWork) {
+        ((void (*)(gfdTask_tag_50_t *))pTask->pWork->pVtbl->pRun)(pTask->pWork);
+    }
+}
+
 INCLUDE_ASM(fclVintageShopStart);
 #ifdef NON_MATCHING
 // 14/14 words differ
@@ -22,6 +36,7 @@ s32 fclVintageShopGetResult(void)
 {
     return gfdTaskFindByName(&fclVintageShopQuadData[24]) ? -1 : (s8)fclVintageShopQuadData[0];
 }
+
 #else
 INCLUDE_ASM(fclVintageShopGetResult);
 #endif
@@ -64,6 +79,7 @@ s64 fclVintageShopDrawNameLabel(s64 a1, f32 a2, f32 a3, f32 a4)
     }
     fclDrawFontDrawEx(x, y + -10.0f, 0.0f, (u8)a1, a4 + -16.3f, 0, 0, pName, 8, 0);
 }
+
 #else
 INCLUDE_ASM(fclVintageShopDrawNameLabel);
 #endif

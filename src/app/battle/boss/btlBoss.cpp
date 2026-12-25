@@ -1,8 +1,18 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss.h"
+#include "app/data/datGlobal.h"
+#include "app/battle/btlSound.h"
+#include "app/battle/camera/btlCamera.h"
 
 INCLUDE_ASM(_ZN3btl4Boss10InitializeEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl4Boss23CreateFormationFilenameEPNS_7PackageE);
+void btl::Boss::CreateFormationFilename(btl::Package *pkg)
+{
+    datSetFlag(0x5000000A, 0);
+    datSetFlag(0x300000F6, 0);
+    datSetFlag(0x300001C6, 0);
+    btlSoundRelease();
+}
+
 INCLUDE_ASM(btlBossPlayEventSe);
 INCLUDE_ASM(btlBossIsActive);
 INCLUDE_ASM(_ZN3btl4Boss9SortOrderEPNS_7PackageE);
@@ -130,7 +140,10 @@ void btlNopClear(s64)
 }
 
 INCLUDE_ASM(_ZN3btl4Boss38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
-INCLUDE_ASM(_ZN3btl4Boss31IsChangeSkillExtensionAnimationEPNS_7PackageEPvt);
+bool btl::Boss::IsChangeSkillExtensionAnimation(btl::Package *pkg, void *spAction, u16 skillId)
+{
+    return true;
+}
 
 void btl::Boss::ChangeSkillExtensionAnimation(btl::Package*, gfw::SmartPointer<btl::Action>, u16)
 {

@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldProcOption_2.h"
 #include "app/field/fldProcOption.h"
+#include "app/data/datTable.h"
 
 INCLUDE_ASM(fldProcOptionSetSlotBitFlag);
 INCLUDE_ASM(fldProcOptionCheckSlotBitFlag);
@@ -42,8 +43,14 @@ INCLUDE_ASM(appDataGetSaveId);
 INCLUDE_ASM(fldProcOptionPageSet);
 INCLUDE_ASM(fldProcOptionKeyTypeGet);
 INCLUDE_ASM(fldProcOptionKeyTypeSet);
-INCLUDE_ASM(appOptionGetScaleIndexLow);
-INCLUDE_ASM(appOptionGetScaleIndexHigh);
+s32 appOptionGetScaleIndexLow(void) {
+    return fldOptionWordA[0];
+}
+
+s32 appOptionGetScaleIndexHigh(void) {
+    return fldOptionWordA[1];
+}
+
 s32 fldProcOptionSoundBgmGet(void) {
     return cmpAutoSaveValues[0];
 }

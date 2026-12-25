@@ -23,4 +23,8 @@ u32 datEnemyGetTalkPerson(u32 enemyId)
     return datEnemyGetTalkTable(enemyId)->talkPerson;
 }
 
-INCLUDE_ASM(datEnemyGetFlagBit3);
+u32 datEnemyGetFlagBit3(u32 enemyId)
+{
+    u8 *bytes = (u8 *)&datEnemyGetTable(enemyId)->flags;
+    return (bytes[1] >> 3) & 1;
+}

@@ -4,6 +4,7 @@
 #include "target/core/src/math/gfdMath.h"
 #include "app/camp/cmpDrawRate.h"
 #include "app/camp/cmpDraw.h"
+#include "target/core/src/animation/gfdAnimationKey.h"
 
 INCLUDE_ASM(cmpPersonaPnlOpen);
 u32 *cmpPersonaPnlRelease(cmpPersonaPnl *pnl)
@@ -72,8 +73,49 @@ void cmpFrontPageSetIndex(cmpFrontPage *a0, u16 a1)
         a0->effectState = flags;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 29/73 words differ
+void cmpFrontPageSetIndex(cmpFrontPage *page, u16 index)
+{
+    if ((u16)page->index != index)
+    {
+        f32 swayVel = page->swayVel;
+        page->index = index;
+        f32 ratio = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+        f32 vel = ratio < 1.0f ? (ratio + ratio) + 1.0f : 2.99998f;
+        u16 pageId = page->pageId;
+        u16 cur = page->index;
+        page->offsetZ = 0;
+        if (swayVel > 0.0f)
+        {
+            vel = -vel;
+        }
+        page->swayVel = vel;
+        page->scale = 0x3F800000;
+        if (cur == pageId)
+        {
+            page->rate = 0x3F8A3D713F99999ALL;
+            f32 ratio2 = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+            f32 spread = ratio2 < 1.0f ? ratio2 * 31.0f : 30.99969f;
+            f32 init = (f32)(s32)((u32)spread - 15);
+            s16 flags = page->effectState | 1;
+            page->initScale = init;
+            page->timer = 0;
+            page->speedY = init * 0.6f;
+            page->effectState = flags;
+        }
+        else
+        {
+            page->effectState = page->effectState & 0xFFFE;
+        }
+    }
+}
 #else
 INCLUDE_ASM(cmpFrontPageSetIndex);
+#endif
+
 #endif
 
 void cmpFrontSlotSetLocked(u16 *flags, bool locked)
@@ -90,7 +132,29 @@ INCLUDE_ASM(cmpPersonaListEntryReset);
 INCLUDE_ASM(cmpItemSetPageOffset);
 INCLUDE_ASM(cmpStatusPageLocalUpdate);
 INCLUDE_ASM(cmpDrawEffectUpdate);
+#ifdef NON_MATCHING
+// 3/53 words differ
+void cmpParticleEffectUpdate(cmpParticleEffectState *state, char flag, __n128 a2)
+{
+    f32 rate;
+    if (state->flags & 1)
+    {
+        rate = cmpDrawCalcRate(state->timer, 0.0f, 2.0f, 2);
+        state->blend = cmpDrawCalcBlend(1.0f, state->blendStart, rate);
+        state->fade = cmpDrawCalcBlend(0.0f, state->fadeStart, rate);
+        if (cmpAdvanceByFrameTime(&state->timer, 4.0f, 1.0f))
+        {
+            state->timer = 4.0f;
+            *(s32 *)&state->blend = state->blendBits;
+            *(s32 *)&state->fade = state->fadeBits;
+        }
+    }
+    cmpDrawParticleUpdate((cmpParticleParam *)(state + 1), &rate, flag & 1, 1.0f);
+}
+#else
 INCLUDE_ASM(cmpParticleEffectUpdate);
+#endif
+
 INCLUDE_ASM(cmpPersonaListFrameDraw);
 INCLUDE_ASM(cmpPersonaListDrawName);
 INCLUDE_ASM(cmpDrawFrontPagePersonaRow);

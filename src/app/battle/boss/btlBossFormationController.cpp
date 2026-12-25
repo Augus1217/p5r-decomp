@@ -13,6 +13,7 @@ void btlBossFormationController::Initialize(btl::Package *pkg)
         pkg->m_Flags.m_unkEncount |= 2;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN26btlBossFormationController10InitializeEPN3btl7PackageE);
 #endif

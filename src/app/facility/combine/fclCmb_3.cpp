@@ -2,10 +2,40 @@
 #include "app/facility/combine/fclCmb_3.h"
 
 INCLUDE_ASM(fclCmbModelCreate);
-INCLUDE_ASM(fclCmbFlagsSet);
+void fclCmbFlagsSet(fclCmbFlagsWork *a0)
+{
+    u32 *pFlags = a0->pFlags;
+    if (pFlags != nullptr)
+    {
+        *pFlags |= 4;
+    }
+}
+
+#ifdef NON_MATCHING
+// 7/9 words differ
+s32 fclCmbModelCheckReady(fclStateRef *a0)
+{
+    if (a0 != nullptr)
+    {
+        u32 state = *(u32 *)a0->pState;
+        if (state & 0x100)
+        {
+            return 0;
+        }
+        return (state & 0x200) != 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fclCmbModelCheckReady);
+#endif
+
 INCLUDE_ASM(fclCmbFlagResultGet);
-INCLUDE_ASM(fclCmbModelGetParam);
+s32 fclCmbModelGetParam(fclPersonaRef *a0)
+{
+    return a0->pBlock->refCount;
+}
+
 INCLUDE_ASM(fclCmbModelPlay);
 INCLUDE_ASM(fclCmbModelAttach);
 INCLUDE_ASM(fclCmbModelDetach);

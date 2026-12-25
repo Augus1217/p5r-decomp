@@ -1,5 +1,10 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelStamp.h"
+#include "app/script/scrScriptProcessAxis.h"
+#include "app/kernel/appInput.h"
+#include "target/core/src/gfd.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(fldPanelStampGetSize);
 INCLUDE_ASM(fldPanelStampGetCount);
@@ -44,13 +49,35 @@ s64 fldPanelStampEntryUpdate(fldModelSlotLink *a0)
 INCLUDE_ASM(fldCameraInputGetState);
 INCLUDE_ASM(appButtonGuideCreate);
 INCLUDE_ASM(appButtonGuideDestroy);
-INCLUDE_ASM(appButtonGuideClearFlag);
-INCLUDE_ASM(appCameraInputSetFlag);
+void appButtonGuideClearFlag(void)
+{
+    (*fldCameraInputCtx)->isEnabled = 0;
+}
+
+void appCameraInputSetFlag(void)
+{
+    (*fldCameraInputCtx)->isEnabled = 1;
+}
+
 INCLUDE_ASM(appStubNop);
 INCLUDE_ASM(appButtonGuideUpdate);
 INCLUDE_ASM(_ZN21gamePeripheralManagerC1EP17gameAllocator_tag);
 INCLUDE_ASM(fldCameraInputCtxCallDefault);
-INCLUDE_ASM(_ZN7appDataD1Ev);
+appData::~appData()
+{
+    gfdSetLoadBuf(0);
+    gfdSetWorkBuf(0);
+    gfdSetHeapBuf(0);
+    gfdSetPoolBuf(0);
+    gfdTaskKill((gfdTask *)m_unk10);
+    if (m_unk30) {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk30);
+    }
+    if (m_unk28) {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk28);
+    }
+}
+
 INCLUDE_ASM(_ZN7appData6DeleteEv);
 INCLUDE_ASM(padCheckInputBit);
 INCLUDE_ASM(padDataCheckHold);

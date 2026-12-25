@@ -4,11 +4,20 @@
 #include "target/core/src/kernel/gfdMem_3.h"
 #include "target/core/src/utility/gfdDelayedProc.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceCommand.h"
 
 INCLUDE_ASM(tlsf_free);
 INCLUDE_ASM(gfdResourcesFreeBlock);
 INCLUDE_ASM(gfdResourcesCreate);
-INCLUDE_ASM(gfdResourcesRelease);
+void gfdResourcesRelease(gfdResources *pResources)
+{
+    gfdMutexRelease(&pResources->mutex);
+    if (!pResources->isReady) {
+        gfdMemFree((void *)pResources->pMem);
+    }
+    gfdChipFree(pResources);
+}
+
 INCLUDE_ASM(gfdResourcesAllocEx);
 void gfdResourcesEntryFree(gfdResourcesEntry *entry)
 {

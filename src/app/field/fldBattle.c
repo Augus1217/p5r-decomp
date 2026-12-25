@@ -2,11 +2,21 @@
 #include "app/field/fldBattle.h"
 #include "app/field/fldCommon.h"
 #include "app/field/fldLocal.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/field/fldUnit.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldBattleStart);
 INCLUDE_ASM(fldBattleUpdate);
 INCLUDE_ASM(fldBattleShutdown);
-INCLUDE_ASM(fldBattleCopyFlagBlock);
+void fldBattleCopyFlagBlock(fldBattleFlagHost *pHost, const void *pSrc)
+{
+    u8 *pCtx = (u8 *)pHost->pCtx;
+    gfdDevMemCopy(pCtx + 48, pSrc, 48);
+}
+
 void fldBattleSetFlagBit(fldBattleFlagHost *a0, bool a1)
 {
     fldBattleFlag *pFlag = (fldBattleFlag *)a0->pCtx;
@@ -32,10 +42,37 @@ s32 fldBattleSetEndFlag(fldBattleState *a0)
 
 INCLUDE_ASM(fldBtlEndEffCreate);
 INCLUDE_ASM(swapScene);
-INCLUDE_ASM(fldBtlEndEffShutdown);
+void fldBtlEndEffShutdown(gfdTask *id)
+{
+    fldBtlEndEffWork *pWork = (fldBtlEndEffWork *)id->workData;
+    fldUnitReleaseResources(&pWork->unit0);
+    fldUnitReleaseResources(&pWork->unit1);
+    fldUnitReleaseResources(&pWork->unit2);
+    fldUnitReleaseResources(&pWork->unit3);
+    fldUnitReleaseResources(&pWork->unit4);
+    if (pWork->pInfo)
+        appResrcRemoveAsync(pWork->pInfo);
+    gfdMemFree(pWork);
+}
+
 INCLUDE_ASM(fldBtlEndEffStart);
 INCLUDE_ASM(fldBtlEndEffCheckReady);
-INCLUDE_ASM(fldLocalSetupWaitUpdate);
+s32 fldLocalSetupWaitUpdate(gfdTask *a0, u64 a1)
+{
+    if ((fldLocalCheckTaskRun(a0, a1) & 1) == 0)
+        return 1;
+    fldLocalWaitTask *pWork = (fldLocalWaitTask *)a0->workData;
+    s16 flags = pWork->flags;
+    if (flags < 0)
+        return 1;
+    if (pWork->state == 4)
+    {
+        pWork->flags = (flags & 0x7E0F) | 0x8000;
+        return 1;
+    }
+    return 0;
+}
+
 s64 btlGetFieldInfoValue(void)
 {
     return fldCmnGetInfo()->rank;

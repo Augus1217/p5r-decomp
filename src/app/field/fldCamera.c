@@ -11,14 +11,56 @@ INCLUDE_ASM(fldCameraSetZoomLevel);
 INCLUDE_ASM(fldCameraPreset);
 INCLUDE_ASM(fldCameraPresetImd);
 INCLUDE_ASM(fldCameraSetRotate);
+#ifdef NON_MATCHING
+// 3/9 words differ
+void fldCameraSetMode(gfdTask *id, s32 mode)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+    s32 prev = pWork->mode;
+
+    if (prev != mode) {
+        pWork->mode = mode;
+        pWork->prevMode = prev;
+        modeInitialize((s64)pWork, 0.0L);
+    }
+}
+#else
 INCLUDE_ASM(fldCameraSetMode);
+#endif
+
 INCLUDE_ASM(fldCameraReset);
 INCLUDE_ASM(fldCameraApplyCMRData);
 INCLUDE_ASM(fldCameraSetScale);
 INCLUDE_ASM(fldCameraSetLockState);
+#ifdef NON_MATCHING
+// 4/4 words differ
+void fldCameraControlUpdate(gfdTask *id)
+{
+    fldCameraFollowControl((fldCameraFollowWork *)id->workData, 0.0L);
+}
+#else
 INCLUDE_ASM(fldCameraControlUpdate);
+#endif
+
 INCLUDE_ASM(fldCameraLockDelay);
+#ifdef NON_MATCHING
+// 9/10 words differ
+void fldCameraClearLockStore(gfdTask *id)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+
+    pWork->slopeGain = 0;
+    pWork->flags.i32[0] &= 0xFFFEFFFF;
+    pWork->slopeOffset = 0;
+    pWork->slopeBase = 0;
+    pWork->rollVal = 0;
+    pWork->rollAdd = 0;
+    pWork->rollSaved = 0;
+}
+#else
 INCLUDE_ASM(fldCameraClearLockStore);
+#endif
+
 s32 fldCameraCheckLock(gfdTask *pTask)
 {
     return ((fldCameraMainWork *)pTask->workData)->lockId;
@@ -43,6 +85,7 @@ void fldCameraSetRealTime(gfdTask *id, char flag)
     }
     pWork->flags.i32[0] = (pWork->flags.i32[0] & 0xFFFBFFFF) | bit;
 }
+
 #else
 INCLUDE_ASM(fldCameraSetRealTime);
 #endif
@@ -60,6 +103,7 @@ void fldCameraSetBehindLockState(gfdTask *id, char flag)
     pWork->flags.i32[0] &= 0xFFFDFFFF;
     pWork->flags.i32[0] |= bit;
 }
+
 #else
 INCLUDE_ASM(fldCameraSetBehindLockState);
 #endif
@@ -119,7 +163,17 @@ f32 fldCameraGetOffsetY(gfdTask *pTask)
 }
 
 INCLUDE_ASM(fldCameraCheckBusy);
-INCLUDE_ASM(fldCameraCheckMove);
+char fldCameraCheckMove(gfdTask *id)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+    s32 moveCount = pWork->mode;
+
+    if ((u32)(moveCount - 6) < 5 || moveCount == 0) {
+        return (pWork->flags.b[0] >> 1) & 1;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldCameraSetHeightOffset);
 INCLUDE_ASM(fldCameraInitTargetPosWork);
 INCLUDE_ASM(fldCameraGetMoveBlock);
@@ -140,7 +194,18 @@ fldCameraVec2 *fldCameraGetVec2(gfdTask *a1)
     return &((fldCameraMainWork *)a1->workData)->vec2;
 }
 
-INCLUDE_ASM(fldCameraSetTargetOffsetImd);
+void fldCameraSetTargetOffsetImd(gfdTask *id, f32 x, f32 y, f32 z)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+
+    pWork->tgtPosX = x;
+    pWork->tgtPosY = y;
+    pWork->tgtPosZ = z;
+    pWork->posX = x;
+    pWork->posY = y;
+    pWork->posZ = z;
+}
+
 #ifdef NON_MATCHING
 // 6/7 words differ
 gfdTask *fldCameraSetCollisFlag(gfdTask *result, char a1)
@@ -155,6 +220,7 @@ gfdTask *fldCameraSetCollisFlag(gfdTask *result, char a1)
     pWork->flags.i32[0] = (flags & 0xFFBFFFFF) | bit;
     return result;
 }
+
 #else
 INCLUDE_ASM(fldCameraSetCollisFlag);
 #endif
@@ -173,6 +239,7 @@ gfdTask *fldCameraSetLockFlag(gfdTask *result, char a1)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldCameraSetLockFlag);
 #endif
@@ -224,8 +291,34 @@ void fldMiscMeshFindNodeByHelperID(fldCameraHelperArg *a0, f32 a1)
     pHelperWork->zoom.f32_[0] = a1;
 }
 
-INCLUDE_ASM(fldCameraSetFovyDefaultImd);
+void fldCameraSetFovyDefaultImd(gfdTask *id)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+    f32 fovy = pWork->field_12c.f32_[0];
+
+    pWork->heightSmoothTgt = fovy;
+    pWork->heightSmooth = fovy;
+    pWork->heightSaved = fovy;
+    pWork->zoom.f32_[0] = fovy;
+}
+
+#ifdef NON_MATCHING
+// 6/7 words differ
+void fldCameraSetCorrectEnable(gfdTask *id, char flag)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+    s32 bit = 0;
+
+    if (!(flag & 1)) {
+        bit = 0x800;
+    }
+    pWork->flags.i32[0] &= 0xFFFFF7FF;
+    pWork->flags.i32[0] |= bit;
+}
+#else
 INCLUDE_ASM(fldCameraSetCorrectEnable);
+#endif
+
 INCLUDE_ASM(fldCameraMoveBehind);
 INCLUDE_ASM(fldCameraMoveDirection);
 INCLUDE_ASM(fldCameraSetBehind);
@@ -264,13 +357,30 @@ s32 fldCameraModeGet(gfdTask *pTask)
     return (s32)(s64)pTask->workData->pRes;
 }
 
+#ifdef NON_MATCHING
+// 3/5 words differ
+void fldCameraResetCollisParam(gfdTask *id)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+
+    pWork->smoothVal.i64[0] = 0;
+    pWork->limitPos.i64[0] = 0;
+    pWork->dampPos.i64[0] = 0;
+}
+#else
 INCLUDE_ASM(fldCameraResetCollisParam);
+#endif
+
 s32 fldCameraLerpActiveGet(gfdTask *a1)
 {
     return ((fldCameraFollowWork *)a1->workData)->camFlags.i32[0] & 1;
 }
 
-INCLUDE_ASM(fldCameraCancelLerp);
+void fldCameraCancelLerp(gfdTask *id)
+{
+    ((fldCameraFollowWork *)id->workData)->camFlags.i32[0] &= ~1;
+}
+
 gfdTask *fldCameraFollowSpeedSet(gfdTask *pTask, f32 rate)
 {
     pTask->workData->blendRate = rate;
@@ -325,7 +435,11 @@ INCLUDE_ASM(fldCameraSetLookAtPos);
 INCLUDE_ASM(fldCameraSetBlendRate);
 INCLUDE_ASM(fldCameraSetLookAtCollis);
 INCLUDE_ASM(fldCameraSetFixedValue);
-INCLUDE_ASM(fldCameraIsFixed);
+s32 fldCameraIsFixed(gfdTask *a1)
+{
+    return (((fldCameraFollowWork *)a1->workData)->ctrlFlags.b[0] >> 3) & 1;
+}
+
 f32 fldCameraGetFixedValue(gfdTask *pTask)
 {
     return ((fldCameraMainWork *)pTask->workData)->fixedValue;

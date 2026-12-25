@@ -2,6 +2,8 @@
 #include "app/event/evtArg.h"
 #include "app/event/evtFileCommand.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/community/cmmCommunity.h"
+#include "app/event/evtCommand_2.h"
 
 INCLUDE_ASM(evtArgReadInt16s);
 INCLUDE_ASM(evtArgWriteInt16s);
@@ -49,4 +51,25 @@ INCLUDE_ASM(evtArgReadStatusU16s);
 INCLUDE_ASM(evtMiscWriteWaitRecord);
 INCLUDE_ASM(evtNoopZero);
 INCLUDE_ASM(evtCommunityStep);
+#ifdef NON_MATCHING
+// 2/22 words differ
+gfdTask *evtTaskRelease(evtTask *a0)
+{
+    evtTextureState *pTextureState = a0->pShakeFrame->pTextureState;
+    evtTaskState *pTaskState = a0->pTaskState;
+    gfdTask *result = *(gfdTask **)pTaskState;
+
+    if (result != NULL)
+    {
+        result = cmmCommunitySetTaskFlag(result);
+        *(gfdTask **)pTaskState = NULL;
+    }
+    if ((pTextureState->flags & 2) == 0)
+    {
+        a0->pSceneWork->flags &= ~8;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(evtTaskRelease);
+#endif

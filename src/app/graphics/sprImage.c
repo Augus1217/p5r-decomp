@@ -10,11 +10,31 @@
 #include "app/facility/fclScriptImage.h"
 #include "app/shared/shdPersona.h"
 #include "app/field/fldFBN.h"
+#include "app/utility/utlList.h"
 
 INCLUDE_ASM(sprImageManagerCreate);
 INCLUDE_ASM(sprImageManagerUpdate);
 INCLUDE_ASM(sprImageManagerDestroy);
+#ifdef NON_MATCHING
+// 6/13 words differ
+gfdTask *sprImageManagerGetTask(void)
+{
+    if (!sprImageManagerUid) {
+        return NULL;
+    }
+    gfdTask *task = gfdTaskFindByUID(sprImageManagerUid);
+    if (task) {
+        gfdTask_tag_48_t *work = task->workData;
+        if (work) {
+            return (gfdTask *)utlListRemoveNodeAll((utlListWork_s *)work->flags);
+        }
+    }
+    return task;
+}
+#else
 INCLUDE_ASM(sprImageManagerGetTask);
+#endif
+
 INCLUDE_ASM(sprImageManagerAddEntry);
 #ifdef NON_MATCHING
 // 54/62 words differ
@@ -44,12 +64,59 @@ void sprImageJobRelease(gfdTexture **a1)
     }
     gfdMemFree(a1);
 }
+
 #else
 INCLUDE_ASM(sprImageJobRelease);
 #endif
 
-INCLUDE_ASM(sprImageManagerGetNode);
-INCLUDE_ASM(sprImageManagerGetTailNode);
+utlListNodeWork_s *sprImageManagerGetNode(u32 a1)
+{
+    utlListWork_s *list = (utlListWork_s *)gfdTaskFindByUID(sprImageManagerUid)->workData->flags;
+    utlListNodeWork_s *node;
+
+    if (a1) {
+        node = (utlListNodeWork_s *)utlListGetNodeDataFromID(list, a1);
+        if (!node) {
+            return node;
+        }
+    } else {
+        node = utlListGetNodeTail(list);
+        if (!node) {
+            return node;
+        }
+        node = (utlListNodeWork_s *)utlListNodeGetData(node);
+        if (!node) {
+            return node;
+        }
+    }
+    node->m_Flags |= 0x20000;
+    return (utlListNodeWork_s *)1;
+}
+
+utlListNodeWork_s *sprImageManagerGetTailNode(u32 a1)
+{
+    utlListWork_s *list = (utlListWork_s *)gfdTaskFindByUID(sprImageManagerUid)->workData->flags;
+    utlListNodeWork_s *node;
+
+    if (a1) {
+        node = (utlListNodeWork_s *)utlListGetNodeDataFromID(list, a1);
+        if (!node) {
+            return node;
+        }
+    } else {
+        node = utlListGetNodeTail(list);
+        if (!node) {
+            return node;
+        }
+        node = (utlListNodeWork_s *)utlListNodeGetData(node);
+        if (!node) {
+            return node;
+        }
+    }
+    node->m_Flags |= 0x40000;
+    return (utlListNodeWork_s *)1;
+}
+
 INCLUDE_ASM(fclImageSetPlayParams);
 INCLUDE_ASM(fclImageCheckAnimEnd);
 INCLUDE_ASM(fclImageGetPlayCount);

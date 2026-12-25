@@ -64,6 +64,25 @@ void cmpConfigGraphicsSetOptionByte3(u32 a0)
     cmpConfigGraphicsOptions[3] = value < 0 ? 2 : value;
 }
 
-INCLUDE_ASM(fldProcOptionGraphicsWidthGet);
-INCLUDE_ASM(cmpConfigSetLightValue);
-INCLUDE_ASM(fldProcOptionGraphicsHeightGet);
+s32 fldProcOptionGraphicsWidthGet(void)
+{
+    return cmpConfigLightValue[0];
+}
+
+void cmpConfigSetLightValue(u32 a0)
+{
+    s32 value = (s32)a0;
+
+    if (value <= 50) {
+        value = 50;
+    }
+    if (value >= 200) {
+        value = 200;
+    }
+    cmpConfigLightValue[0] = value;
+}
+
+s32 fldProcOptionGraphicsHeightGet(void)
+{
+    return cmpConfigLightValue[1];
+}

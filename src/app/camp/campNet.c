@@ -42,6 +42,7 @@ s32 campNetMatchPoll(void)
     gfdTaskFindByName("GAME_NET_MATCH");
     return 1;
 }
+
 #else
 INCLUDE_ASM(campNetMatchPoll);
 #endif
@@ -67,6 +68,7 @@ s64 titleSequenceStart(void)
     }
     return (s64)pWork;
 }
+
 #else
 INCLUDE_ASM(titleSequenceStart);
 #endif
@@ -93,6 +95,7 @@ s64 titleSequenceCheck(void)
 {
     return gfdTaskFindByName("GAME_SEQUENCE") != NULL;
 }
+
 #else
 INCLUDE_ASM(titleSequenceCheck);
 #endif

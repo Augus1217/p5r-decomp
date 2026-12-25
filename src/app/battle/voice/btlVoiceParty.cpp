@@ -1,16 +1,42 @@
 #include "include_asm.h"
 #include "app/battle/voice/btlVoiceParty.h"
 #include "app/battle/btlSoundBoss.h"
+#include "app/data/datTable.h"
+#include "app/battle/btlUnit.h"
 
 INCLUDE_ASM(_ZN13btlVoicePartyD0Ev);
+#ifdef NON_MATCHING
+// 9/9 words differ
+void btlVoiceParty::PlayVoiceOnAction(s32 a0, btl::Package *a3)
+{
+    u32 voice = 21;
+    if (a0 == 7) {
+        voice = 24;
+    }
+    if (a0 == 2) {
+        voice = 24;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, a3, voice, 0);
+}
+#else
 INCLUDE_ASM(_ZN13btlVoiceParty17PlayVoiceOnActionEiPN3btl7PackageE);
+#endif
+
 void btlVoiceParty::PlayVoiceOnSelectTarget(btl::Package *a0)
 {
     btlUnitVoicePlay((btlVoiceObject *)this, a0, 23, 0);
 }
 
-INCLUDE_ASM(_ZN13btlVoiceParty18PlayVoiceOnOneMoreEPN3btl7PackageE);
-INCLUDE_ASM(_ZN13btlVoiceParty23PlayVoiceOnAllOutAttackEPN3btl7PackageE);
+void btlVoiceParty::PlayVoiceOnOneMore(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 1007, 0);
+}
+
+void btlVoiceParty::PlayVoiceOnAllOutAttack(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 1008, 0);
+}
+
 void btlVoiceParty::PlayVoiceOnBatonPass(btl::Package *a0)
 {
     btlUnitVoicePlay((btlVoiceObject *)this, a0, 103, 0);
@@ -67,22 +93,115 @@ void btlVoiceParty::PlayVoiceOnKnockdown()
 {
 }
 
-INCLUDE_ASM(_ZN13btlVoiceParty15PlayVoiceOnDownEPN3btl7PackageE);
-INCLUDE_ASM(_ZN13btlVoiceParty29PlayVoiceOnEncounterAdvantageEPN3btl7PackageE);
-INCLUDE_ASM(_ZN13btlVoiceParty32PlayVoiceOnEncounterDisadvantageEPN3btl7PackageE);
+void btlVoiceParty::PlayVoiceOnDown(btl::Package *a0)
+{
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 38, 1);
+}
+
+void btlVoiceParty::PlayVoiceOnEncounterAdvantage(btl::Package *a0)
+{
+    if (a0->m_Flags.m_unkEncount & 0x80) {
+        return;
+    }
+    if (datEncountGetTable(a0->m_EncountType)->flags & 0x120) {
+        return;
+    }
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 51, 1);
+}
+
+void btlVoiceParty::PlayVoiceOnEncounterDisadvantage(btl::Package *a0)
+{
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 102, 1);
+}
+
 INCLUDE_ASM(_ZN13btlVoiceParty27PlayVoiceOnBadStatusInflictEPN3btl7PackageEi);
-INCLUDE_ASM(_ZN13btlVoiceParty18PlayVoiceOnItemUseEPN3btl7PackageE);
-INCLUDE_ASM(_ZN13btlVoiceParty19PlayVoiceOnItemHealEPN3btl7PackageE);
-INCLUDE_ASM(_ZN13btlVoiceParty24PlayVoiceOnEscapeSuccessEPN3btl7PackageE);
-INCLUDE_ASM(_ZN13btlVoiceParty21PlayVoiceOnEscapeFailEPN3btl7PackageE);
-INCLUDE_ASM(_ZN13btlVoiceParty20PlayVoiceOnEscapeTryEPN3btl7PackageE);
+void btlVoiceParty::PlayVoiceOnItemUse(btl::Package *a0)
+{
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 5, 0);
+}
+
+void btlVoiceParty::PlayVoiceOnItemHeal(btl::Package *a0)
+{
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 6, 0);
+}
+
+void btlVoiceParty::PlayVoiceOnEscapeSuccess(btl::Package *a0)
+{
+    if (a0->m_Flags.m_unkEncount & 0x80) {
+        return;
+    }
+    if (datEncountGetTable(a0->m_EncountType)->flags & 0x120) {
+        return;
+    }
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 1, 0);
+}
+
+void btlVoiceParty::PlayVoiceOnEscapeFail(btl::Package *a0)
+{
+    if (a0->m_Flags.m_unkEncount & 0x80) {
+        return;
+    }
+    if (datEncountGetTable(a0->m_EncountType)->flags & 0x120) {
+        return;
+    }
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 2, 0);
+}
+
+void btlVoiceParty::PlayVoiceOnEscapeTry(btl::Package *a0)
+{
+    if (a0->m_Flags.m_unkEncount & 0x80) {
+        return;
+    }
+    if (datEncountGetTable(a0->m_EncountType)->flags & 0x120) {
+        return;
+    }
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 4, 0);
+}
+
 INCLUDE_ASM(_ZN13btlVoiceParty20PlayVoiceOnBadStatusEPN3btl7PackageE);
 void btlVoiceParty::PlayVoiceOnSwapIn(btl::Package *a0)
 {
     btlUnitVoicePlay((btlVoiceObject *)this, a0, 104, 0);
 }
 
-INCLUDE_ASM(_ZN13btlVoiceParty21PlayVoiceOnGuardBreakEPN3btl7PackageE);
+void btlVoiceParty::PlayVoiceOnGuardBreak(btl::Package *a0)
+{
+    if (a0->m_Flags.m_unkEncount & 0x80) {
+        return;
+    }
+    if (datEncountGetTable(a0->m_EncountType)->flags & 0x120) {
+        return;
+    }
+    if (datCheckBadStatus((datUnit *)m_pEntry->pFlags, 0x400000) & 1) {
+        return;
+    }
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 3, 0);
+}
+
 void btlVoiceParty::PlayVoiceOnTalk(btl::Package *a0)
 {
     btlUnitVoicePlay((btlVoiceObject *)this, a0, 34, 0);

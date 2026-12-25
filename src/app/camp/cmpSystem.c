@@ -5,6 +5,7 @@
 #include "app/camp/cmpSet.h"
 #include "app/utility/utlTableInfo.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 s32 cmpUpdateForceCampSystem(_cmpSeqBase_t *a1)
 {
@@ -30,9 +31,33 @@ char cmpAnimSyncCampSystem(_cmp_system_draw_type *cmpSystemDraw)
     }
     return cmpSeqBaseSync(&pSeq[4]);
 }
+
 #else
 INCLUDE_ASM(cmpAnimSyncCampSystem);
 #endif
 
-INCLUDE_ASM(cmpDestroyCampSystem);
+void cmpDestroyCampSystem(cmpCampSystemWork *pWork, cmpCampSystemRefs *pRefs)
+{
+    cmpCampSystemRefItem *pItem = pRefs->pItem;
+    utlRefCounted2 *pRef = pItem->pRef;
+
+    if (pRef)
+    {
+        pItem->pRef = NULL;
+        utlRefCountedRelease(pRef);
+    }
+    if (pWork->pDrawTask)
+    {
+        gfdTaskKill(pWork->pDrawTask);
+        pWork->pDrawTask = NULL;
+    }
+    if (pWork->pTask)
+    {
+        j_gfdTaskKill_0((gfdTask *)pWork->pTask);
+        pWork->pTask = 0;
+    }
+    cmpSystemMeshFree(&pWork->systemMesh);
+    pWork->state = 0;
+}
+
 INCLUDE_ASM(cmpSystemMeshFree);

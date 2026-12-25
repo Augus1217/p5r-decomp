@@ -10,6 +10,8 @@
 #include "app/battle/btlAction_types.h"
 #include "app/battle/ai/btlAICommand.h"
 #include "app/data/datTable.h"
+#include "app/data/datTableBit0.h"
+#include "app/system/font/itfMesManager.h"
 
 INCLUDE_ASM(scrCommand_AI_RND);
 INCLUDE_ASM(btlAIScript_AI_ACT_ATTACK);
@@ -52,7 +54,12 @@ s32 btlAIScript_AI_DEBUG_PRINT_VALUE(void)
     return 1;
 }
 
-INCLUDE_ASM(btlAIScript_AI_CHK_FRID);
+s32 btlAIScript_AI_CHK_FRID()
+{
+    scrSetIntReturnValue(1);
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 44/76 words differ
 s32 btlAIScript_AI_CHK_HP(void)
@@ -334,9 +341,69 @@ INCLUDE_ASM(btlAIScript_AI_CHK_BOSS);
 INCLUDE_ASM(btlAIScript_AI_DEBUG_PRINT_TARGETUNITID);
 INCLUDE_ASM(btlAIScript_AI_CHK_ISENEMY);
 INCLUDE_ASM(btlAIScript_AI_SET_BADSTATUS);
+#ifdef NON_MATCHING
+// 6/98 words differ
+s32 btlAIScript_AI_CHG_CAMERA_FIX(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    _VmathVector3 eye;
+    _VmathVector3 target;
+    eye.x = scrGetFloatPara(0);
+    eye.y = scrGetFloatPara(1);
+    eye.z = scrGetFloatPara(2);
+    target.x = scrGetFloatPara(3);
+    target.y = scrGetFloatPara(4);
+    target.z = scrGetFloatPara(5);
+    char result = btl::ai::AICommand::btlAIChange_CAMERA_FIX(ai->m_spAction, &eye, &target, 0.0f);
+    scrSetIntReturnValue(result & 1);
+    return 1;
+}
+#else
 INCLUDE_ASM(btlAIScript_AI_CHG_CAMERA_FIX);
+#endif
+
+#ifdef NON_MATCHING
+// 6/98 words differ
+s32 btlAIScript_AI_SET_CAMERA_ANM_S(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    _VmathVector3 eye;
+    _VmathVector3 target;
+    eye.x = scrGetFloatPara(0);
+    eye.y = scrGetFloatPara(1);
+    eye.z = scrGetFloatPara(2);
+    target.x = scrGetFloatPara(3);
+    target.y = scrGetFloatPara(4);
+    target.z = scrGetFloatPara(5);
+    char result = btl::ai::AICommand::btlAISet_CAMERA_ANM_S(ai->m_spAction, &eye, &target, 0.0f);
+    scrSetIntReturnValue(result & 1);
+    return 1;
+}
+#else
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_ANM_S);
+#endif
+
+#ifdef NON_MATCHING
+// 6/98 words differ
+s32 btlAIScript_AI_SET_CAMERA_ANM_E(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    _VmathVector3 eye;
+    _VmathVector3 target;
+    eye.x = scrGetFloatPara(0);
+    eye.y = scrGetFloatPara(1);
+    eye.z = scrGetFloatPara(2);
+    target.x = scrGetFloatPara(3);
+    target.y = scrGetFloatPara(4);
+    target.z = scrGetFloatPara(5);
+    char result = btl::ai::AICommand::btlAISet_CAMERA_ANM_E(ai->m_spAction, &eye, &target, 0.0f);
+    scrSetIntReturnValue(result & 1);
+    return 1;
+}
+#else
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_ANM_E);
+#endif
+
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_ANM_TIME);
 INCLUDE_ASM(btlAIScript_AI_CHG_CAMERA_ANM);
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_ANM_TYPE);
@@ -403,7 +470,14 @@ s32 btlAIScript_AI_GET_ID_TALK_MONEYMIN(void)
     return 1;
 }
 
-INCLUDE_ASM(btlAIScript_AI_GET_ID_TALK_MONEYMAX);
+s32 btlAIScript_AI_GET_ID_TALK_MONEYMAX(void)
+{
+    u16 enemyId = scrGetIntPara(0);
+    datTalkTable *pTalk = datEnemyGetTalkTable(enemyId);
+    scrSetIntReturnValue(pTalk->talkMoneyMax);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_GET_ID_TALK_ITEM);
 INCLUDE_ASM(btlAIScript_AI_GET_ID_TALK_ITEM_RARE);
 INCLUDE_ASM(btlAIScript_AI_SET_TALK_SPEAKER);
@@ -424,13 +498,27 @@ INCLUDE_ASM(btlAIScript_AI_CHK_TAKEOVER);
 INCLUDE_ASM(btlAIScript_AI_SET_ENID_MAXSERIAL);
 INCLUDE_ASM(btlAIScript_AI_GET_ENID_MAXSERIAL);
 INCLUDE_ASM(btlAIScript_AI_GET_ENID_CURRENTSERIAL);
-INCLUDE_ASM(btlAIScript_AI_SET_TALKCUTSCENE_PLAY);
+s32 btlAIScript_AI_SET_TALKCUTSCENE_PLAY(void)
+{
+    btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
+    u32 num = scrGetIntPara(0);
+    talk->PlayCutScene(num);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_SCENE);
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_WAIT);
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_PARAM);
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_EN_PARAM);
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_STATE);
-INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_OBTAIN);
+s32 btlAIScript_AI_SET_TALKMESS_OBTAIN(void)
+{
+    btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
+    u32 state = scrGetIntPara(0);
+    talk->ObtainItemData(state);
+    return 1;
+}
+
 s32 btlAIScript_AI_CHK_TALKMESS_INFODATA(void)
 {
     btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
@@ -442,7 +530,14 @@ INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_MASK);
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_DOUBLE);
 INCLUDE_ASM(btlAIScript_AI_CHK_TALKMESS_CRITICAL);
 INCLUDE_ASM(btlAIScript_AI_CHK_TALKMESS_SURRENDER);
-INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_COOP);
+s32 btlAIScript_AI_SET_TALKMESS_COOP(void)
+{
+    btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
+    s32 coop = scrGetIntPara(0);
+    talk->SetCoop(coop);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_CHK_UNIANALYZE_OPEN);
 INCLUDE_ASM(btlAIScriptCheckCondition);
 INCLUDE_ASM(btlAIScript_AI_ACT_GUN);
@@ -517,7 +612,15 @@ INCLUDE_ASM(btlAIScript_BTL_TALK_WEATHER_ITEM);
 INCLUDE_ASM(btlAIScript_BTL_TALK_CHECK_NO_YOU);
 INCLUDE_ASM(btlAIScript_BTL_TALK_NO_YOU);
 INCLUDE_ASM(btlAIScript_BTL_TALK_ICON_PLAY);
-INCLUDE_ASM(sortFunc_Name);
+s32 sortFunc_Name(void *a_pDataA, void *a_pDataB)
+{
+    u16 enemyId = scrGetIntPara(0);
+    u32 messageId = scrGetMessageID();
+    char *name = datEnemyGetName(enemyId);
+    itfMesMngSetSpeakerName(messageId, (s64)name, 1);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_BTL_TALK_GET_SELECTNO);
 INCLUDE_ASM(btlAIScript_BTL_TALK_SET_RESETCAMERA);
 INCLUDE_ASM(btlAIScript_BTL_TALK_SET_ASSIST);

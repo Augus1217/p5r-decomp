@@ -1,6 +1,17 @@
 #include "include_asm.h"
 #include "app/battle/result/btlResult.h"
 #include "app/shared/shdPersona.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "app/system/shared/shdOt.h"
+#include "app/system/drawTask/drawTask.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/ps3/src/device/gfdDeviceRenderScreen.h"
+#include "target/core/src/graphics/gfdPrimitive.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "app/device/pakFile.h"
+#include "target/core/src/animation/gfdAnimationKey.h"
 
 INCLUDE_ASM(btlResultCreate);
 INCLUDE_ASM(btlResultUpdate);
@@ -32,7 +43,11 @@ btlResultData_t *btlResultGetData(gfdTask *a_taskID)
     return &a_taskID->workData->field_e3c;
 }
 
-INCLUDE_ASM(btlResultGetPersonaWork);
+datPersonaWork *btlResultGetPersonaWork(gfdTask *a1)
+{
+    return (datPersonaWork *)a1->workData->pInfo->persona;
+}
+
 INCLUDE_ASM(btlResultGetMsgID);
 INCLUDE_ASM(btlResultTaskStart);
 INCLUDE_ASM(btlResultTaskIsBusy);
@@ -138,10 +153,38 @@ gfdNode *btlResultGetModelNode(gfdTask *pTask, u32 index)
 
 INCLUDE_ASM(btlResultLvUpSetFlag);
 INCLUDE_ASM(btlResultLvUpGetFlag);
+#ifdef NON_MATCHING
+// 16/36 words differ
+void btlResultExitFadeStart(void)
+{
+    if (gfdTaskFindByName((char *)"btlR_exitfade") != NULL)
+    {
+        return;
+    }
+    void *work = gfdMemAllocCore(16);
+    gfdDevMemSetZero(work, 16);
+    gfdTaskStartCore(NULL, "btlR_exitfade", 3, 0, 0, 0, (s32(*)(gfdTask *, f32))btlResultExitFadeProc, NULL, btlResultExitFadeShutdown, work, NULL);
+}
+#else
 INCLUDE_ASM(btlResultExitFadeStart);
+#endif
+
 INCLUDE_ASM(btlResultExitFadeProc);
 INCLUDE_ASM(btlResultExitFadeShutdown);
 INCLUDE_ASM(btlResultExitFadeCheckEnd);
 INCLUDE_ASM(btlResultGetStringScale);
 INCLUDE_ASM(btlResultRenderFade);
+#ifdef NON_MATCHING
+// 18/21 words differ
+void btlResultExitFadeDrawCallback(void *pData, void *pUserdata)
+{
+    gfdIm2DVertexG4 verts[3] = {
+        {0.0f, 0.0f, 0.0f, 0xFF},
+        {1414.2136f, 0.0f, 0.0f, 0xFF},
+        {0.0f, 1414.2136f, 0.0f, 0xFF},
+    };
+    shdIm2DRenderPrimitiveG4(4, verts, 3, 0);
+}
+#else
 INCLUDE_ASM(btlResultExitFadeDrawCallback);
+#endif

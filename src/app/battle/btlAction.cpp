@@ -596,6 +596,7 @@ long double btl::action::Participate::GetUnitSize()
     gfw::SmartPointer<btl::Unit> unit(m_spUnit);
     return unit.m_p->GetCenterPosition();
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6action11Participate11GetUnitSizeEv);
 #endif
@@ -789,7 +790,17 @@ gfw::ListItem<gfw::SmartPointer<btl::Object>> *gfw::PointerList<gfw::SmartPointe
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/11 words differ
+template <>
+gfw::ListItem<gfw::SmartPointer<btl::Object>> *gfw::PointerList<gfw::SmartPointer<btl::Object>>::NewItem()
+{
+    return new gfw::ListItem<gfw::SmartPointer<btl::Object>>;
+}
+#else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEE7NewItemEv);
+#endif
+
 #endif
 
 #endif

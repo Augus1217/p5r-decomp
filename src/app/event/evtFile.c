@@ -14,7 +14,14 @@ s32 evtFileIsLeadingEnabled()
     return 1;
 }
 
-INCLUDE_ASM(evtFileIsValidHandle);
+s32 evtFileIsValidHandle(evtFileWork_s *a0)
+{
+    if (a0) {
+        return a0->pAddr == a0;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(evtFileGetCurrentHandle);
 INCLUDE_ASM(evtFileSetCurrentHandle);
 INCLUDE_ASM(evtFileGetGfdSceneNo);
@@ -77,8 +84,26 @@ gfdEnvironment *evtFileGetInitEnv(evtFileWork_s *a_hFile)
 }
 
 INCLUDE_ASM(evtFileGetRegisterAssetNums);
-INCLUDE_ASM(evtFileGetAssetHandle);
-INCLUDE_ASM(evtFileGetAssetHandleFromIndex);
+evtFileAssetListData_s *evtFileGetAssetHandle(evtFileWork_s *a_hFile, u32 a_AssetID)
+{
+    utlListNodeWork_s *pNode;
+
+    if (a_hFile && a_hFile->pAddr == a_hFile && (pNode = utlListGetNodeFromValue((utlListWork_s *)a_hFile->nodeList, a_AssetID)) != NULL) {
+        return (evtFileAssetListData_s *)utlListNodeGetData(pNode);
+    }
+    return NULL;
+}
+
+evtFileAssetListData_s *evtFileGetAssetHandleFromIndex(evtFileWork_s *a0, u64 a1)
+{
+    utlListNodeWork_s *pNode;
+
+    if (a0 && a0->pAddr == a0 && (pNode = utlListGetNodeFromIndex((utlListWork_s *)a0->nodeList, a1)) != NULL) {
+        return (evtFileAssetListData_s *)utlListNodeGetData(pNode);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(evtFileGetAssetListData);
 INCLUDE_ASM(evtFileGetAssetData);
 INCLUDE_ASM(evtFileGetResrcType);
@@ -138,10 +163,25 @@ u32 evtFileAssetGetLatestMoveCommandID(evtFileAssetListData_s *a_hAsset)
     return 0;
 }
 
-INCLUDE_ASM(evtFileAssetSetLatestMoveCommandID);
+char evtFileAssetSetLatestMoveCommandID(evtFileAssetListData_s *a_hAsset, u32 a_CommandID)
+{
+    if (a_hAsset) {
+        a_hAsset->LatestMoveCommandID = a_CommandID;
+        return 1;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(evtFileAssetGetLatestAnimCommandID);
 INCLUDE_ASM(evtFileAssetSetAnimParam);
-INCLUDE_ASM(evtFileAssetGetLatestRotateCommandID);
+u32 evtFileAssetGetLatestRotateCommandID(evtFileAssetListData_s *a_hAsset)
+{
+    if (a_hAsset) {
+        return a_hAsset->LatestRotateCommandID;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(evtFileAssetSetLatestRotateCommandID);
 INCLUDE_ASM(evtFileSetFieldObjectVisible);
 INCLUDE_ASM(evtFileAssetGetColor);
@@ -155,7 +195,11 @@ INCLUDE_ASM(evtFileAssetSetBlendType);
 INCLUDE_ASM(evtFileAssetResetAll);
 INCLUDE_ASM(evtFileAssetResrcAttach);
 INCLUDE_ASM(evtFileAssetUpdateNodeMatrixCore);
-INCLUDE_ASM(evtFileGetRootMatrix);
+_VmathMatrix4 *evtFileGetRootMatrix(evtFileWork_s *a_hFile)
+{
+    return &a_hFile->RootMatrix;
+}
+
 INCLUDE_ASM(gfdMatrix4Inverse);
 INCLUDE_ASM(gfdMatrix4Mul);
 INCLUDE_ASM(evtFileAssetResrcRemoveSceneCore);
@@ -183,10 +227,23 @@ INCLUDE_ASM(evtFileAddAssetData);
 INCLUDE_ASM(evtFileSortAssetList);
 INCLUDE_ASM(evtFileGetRegisterCommandNums);
 INCLUDE_ASM(evtFileGetCommandIndexFromID);
-INCLUDE_ASM(evtFileGetCommandData);
+evtFileGetCommandData_ret_t *evtFileGetCommandData(evtFileWork_s *a0, u64 a1)
+{
+    utlListNodeWork_s *pNode;
+
+    if (a0 && a0->pAddr == a0 && (pNode = utlListGetNodeFromIndex((utlListWork_s *)a0->idList, a1)) != NULL) {
+        return (evtFileGetCommandData_ret_t *)utlListNodeGetData(pNode);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(evtFileSortCommand);
 INCLUDE_ASM(evtFileSetRootMatrixParam);
-INCLUDE_ASM(evtFileGetCameraAddMatrix);
+_VmathMatrix4 *evtFileGetCameraAddMatrix(evtFileWork_s *a_hFile)
+{
+    return &a_hFile->CameraAddMatrix;
+}
+
 INCLUDE_ASM(evtFileSetCameraAddMatrixAnim);
 INCLUDE_ASM(evtFileInitCameraAddMatrix);
 INCLUDE_ASM(evtFileUpdateSceneCamera);

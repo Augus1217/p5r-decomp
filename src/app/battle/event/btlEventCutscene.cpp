@@ -1,19 +1,86 @@
 #include "include_asm.h"
 #include "app/battle/event/btlEventCutscene.h"
+#include "app/battle/event/cutscene/btlCutsceneExecute.h"
+#include "app/battle/event/cutscene/btlCutsceneData.h"
+#include "target/ps3/src/device/gfdDeviceFile.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include <new>
 
 INCLUDE_ASM(_ZN3btl5event8Cutscene6CreateEPKvPKN3gfw11PointerListINS4_12SmartPointerINS_6ActionEEEEESB_PKNS0_17CutsceneParameterEPKc);
-INCLUDE_ASM(_ZN3btl5event8Cutscene22SetInvokeAndTargetListEPKN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEES9_);
+void btl::event::Cutscene::SetInvokeAndTargetList(gfw::PointerList<gfw::SmartPointer<btl::Action> > const *a_listInvoke, gfw::PointerList<gfw::SmartPointer<btl::Action> > const *a_listTarget)
+{
+    m_pExe->SetInvokeAndTargetList(a_listInvoke, a_listTarget);
+}
+
 INCLUDE_ASM(_ZN3btl5event8Cutscene6CreateEPKcPKN3gfw11PointerListINS4_12SmartPointerINS_6ActionEEEEESB_PKNS0_17CutsceneParameterE);
 INCLUDE_ASM(_ZN3btl5event8CutsceneD1Ev);
 INCLUDE_ASM(_ZN3btl5event8CutsceneD0Ev);
-INCLUDE_ASM(_ZNK3btl5event8Cutscene5StartEv);
+void btl::event::Cutscene::Start() const
+{
+    m_pExe->Start();
+}
+
+#ifdef NON_MATCHING
+// 5/10 words differ
+char btl::event::Cutscene::IsEnd() const
+{
+    if (m_pExe == nullptr)
+        return 1;
+    return (char)m_pExe->IsEnd();
+}
+#else
 INCLUDE_ASM(_ZNK3btl5event8Cutscene5IsEndEv);
+#endif
+
+#ifdef NON_MATCHING
+// 32/46 words differ
+char btl::event::Cutscene::IsReady() const
+{
+    if (!m_bReadFile)
+    {
+        if ((gfdDevFileCheckEnd(m_hFile) & 1) == 0)
+            return 0;
+        if (!m_bReadFile)
+        {
+            btl::event::Cutscene *pThis = const_cast<btl::event::Cutscene *>(this);
+            btl::event::CutsceneData *pData = new (gfw::MemObject::operator new(1064)) btl::event::CutsceneData();
+
+            pThis->m_bReadFile = 1;
+            pData->SetFilename((const char *)pThis->m_sFileName);
+            pData->ReadData(gfdDevFileGetData(pThis->m_hFile, &pThis->m_nFileSize));
+            pThis->m_pExe->m_pData = pData;
+            pData->SortData();
+            pThis->m_pExe->Load();
+            gfdDevFileRelease(pThis->m_hFile);
+        }
+    }
+    return m_pExe->IsReady();
+}
+#else
 INCLUDE_ASM(_ZNK3btl5event8Cutscene7IsReadyEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event8Cutscene6UpdateEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl5event8Cutscene16UpdateStandstillEPNS_7PackageEf);
-INCLUDE_ASM(_ZN3btl5event8Cutscene5ResetEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl5event8Cutscene14HasElapsedTimeEv);
-INCLUDE_ASM(btlEventCutsceneForwardExecute);
+void btl::event::Cutscene::Reset(btl::Package *pkg)
+{
+    if (m_pExe->m_fElapsedTime > 0.0f)
+        m_pExe->UpdateStandstill(pkg, false);
+    if (m_bNonActorInvisible)
+        m_pExe->NonActorInvisibleReset(pkg);
+}
+
+s32 btl::event::Cutscene::HasElapsedTime()
+{
+    return m_pExe->m_fElapsedTime > 0.0f;
+}
+
+void btlEventCutsceneForwardExecute(btlEventCutsceneRef *a0)
+{
+    if (a0->pRecord != 0)
+        btl::event::CutsceneExecute::Shutdown((btl::Package *)a0->pRecord);
+}
+
 INCLUDE_ASM(_ZN3btl5event8Cutscene13EntryCSPlayerEv);
 INCLUDE_ASM(_ZN3btl5event8Cutscene18UpdateFromCSPlayerEPNS_7PackageEf);
 INCLUDE_ASM(_ZNK3btl5event8Cutscene14GetElapsedTimeEv);

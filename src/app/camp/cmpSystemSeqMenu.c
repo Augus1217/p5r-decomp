@@ -58,6 +58,7 @@ s32 cmpSystemSeqHasFlaggedSlot(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmpSystemSeqHasFlaggedSlot);
 #endif
@@ -190,8 +191,33 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/31 words differ
+s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0)
+{
+    if (a0->flags & 1)
+    {
+        return cmpBGSync();
+    }
+    if (!a0->pMeshA || (gfdMeshCheckPrepared((gfdMesh *)a0->pMeshA) & 1))
+    {
+        if (!a0->pMeshB || (gfdMeshCheckPrepared((gfdMesh *)a0->pMeshB) & 1))
+        {
+            if (!a0->pMeshC || (gfdMeshCheckPrepared((gfdMesh *)a0->pMeshC) & 1))
+            {
+                a0->flags |= 1;
+                return cmpBGSync();
+            }
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(cmpSystemSeqWaitMeshesPrepared);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -205,8 +231,24 @@ s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0)
     }
     return result & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/15 words differ
+s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0)
+{
+    bool updated = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&a0->unk0[3704]);
+
+    if (updated)
+    {
+        a0->flags &= ~4;
+    }
+    return updated;
+}
 #else
 INCLUDE_ASM(cmpSystemSeqPollSubState);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpFloatItemUpdate);

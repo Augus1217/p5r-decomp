@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/camp/gfdSet.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(gfdSetRenderScale);
 INCLUDE_ASM(gfdSetShadowQuality);
@@ -8,7 +10,53 @@ INCLUDE_ASM(j_gfdSetTargetFps);
 INCLUDE_ASM(gfdSetAntiAliasQuality);
 INCLUDE_ASM(cmpGraphicsSetDofLevel);
 INCLUDE_ASM(cmpListMenuInit);
-INCLUDE_ASM(cmpMenuTaskReleaseRefs);
+u32 *cmpMenuTaskReleaseRefs(cmpListMenuObject *a0)
+{
+    s64 count = a0->pCur;
+
+    a0->pVtbl = (s64)&cmpListMenuVtblInfo[2];
+    if (count != 0)
+    {
+        utlRefCounted2 **pItems = a0->pTail - 1;
+
+        do
+        {
+            utlRefCounted2 *pRef = pItems[count--];
+
+            if (pRef != NULL)
+                utlRefCountedRelease(pRef);
+        } while (count != 0);
+    }
+    a0->pCur = 0;
+    if (a0->flags >= 0)
+    {
+        cmpListMenuOwner *pMenu = a0->pMenu;
+
+        if (pMenu != NULL && a0->pTail != NULL)
+            pMenu->pItem->pCallback(pMenu, (s64)a0->pTail);
+        a0->pTail = NULL;
+        *(s64 *)&a0->flags = 0x80000000LL;
+    }
+    if (a0->pRefSave != NULL)
+        utlRefCountedRelease(a0->pRefSave);
+    if (a0->pRefAux != NULL)
+        utlRefCountedRelease(a0->pRefAux);
+    if (a0->pRefCore != NULL)
+        utlRefCountedRelease(a0->pRefCore);
+    if (a0->pRefRight != NULL)
+        utlRefCountedRelease(a0->pRefRight);
+    if (a0->pRefLeft != NULL)
+        utlRefCountedRelease(a0->pRefLeft);
+    if (a0->pRefTail != NULL)
+        utlRefCountedRelease(a0->pRefTail);
+    if (a0->pRefBody != NULL)
+        utlRefCountedRelease(a0->pRefBody);
+    if (a0->pRefHead != NULL)
+        utlRefCountedRelease(a0->pRefHead);
+    if (a0->pResult != NULL)
+        return utlRefCountedRelease(a0->pResult);
+    return NULL;
+}
 
 u32 *cmpMenuTaskDestroy(void *a1)
 {

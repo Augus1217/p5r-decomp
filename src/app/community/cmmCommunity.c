@@ -4,6 +4,7 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/shared/shdPersona.h"
 #include "app/facility/combine/fclCombineMiscEx.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(cmmCommunitySetData);
 INCLUDE_ASM(cmmCommunityClearData);
@@ -56,6 +57,7 @@ s32 cmmChkState(u16 id, s32 state)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmmChkState);
 #endif
@@ -82,7 +84,22 @@ s32 cmmCommunityGetReverseDay(s64 a1)
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 11/13 words differ
+s32 cmmChkInvite(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL && (entry->flags & 4) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(cmmChkInvite);
+#endif
+
 #ifdef NON_MATCHING
 // 8/10 words differ
 void cmmSetInviteON(u16 id)
@@ -94,12 +111,48 @@ void cmmSetInviteON(u16 id)
         entry->flags |= 4;
     }
 }
+
 #else
 INCLUDE_ASM(cmmSetInviteON);
 #endif
 
+#ifdef NON_MATCHING
+// 10/13 words differ
+s32 cmmChkReverse(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL && (entry->flags & 1) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(cmmChkReverse);
+#endif
+
+#ifdef NON_MATCHING
+// 12/28 words differ
+void cmmSetReverseON(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL)
+    {
+        u32 bit;
+
+        entry->flags = (entry->flags & 0xFFFC) | 1;
+        bit = cmmCommunityGameBits[id];
+        shdBitOFF(bit);
+        shdBitOFF(cmmCommunityReverseBits[id]);
+        shdBitON(bit);
+    }
+}
+#else
 INCLUDE_ASM(cmmSetReverseON);
+#endif
+
 #ifdef NON_MATCHING
 // 10/19 words differ
 void cmmSetReverseOFF(u16 id)
@@ -112,12 +165,48 @@ void cmmSetReverseOFF(u16 id)
         shdBitOFF(cmmCommunityGameBits[id]);
     }
 }
+
 #else
 INCLUDE_ASM(cmmSetReverseOFF);
 #endif
 
+#ifdef NON_MATCHING
+// 10/13 words differ
+s32 cmmChkBroken(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL && (entry->flags & 2) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(cmmChkBroken);
+#endif
+
+#ifdef NON_MATCHING
+// 12/28 words differ
+void cmmSetBrokenON(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL)
+    {
+        u32 bit;
+
+        entry->flags = (entry->flags & 0xFFFC) | 2;
+        shdBitOFF(cmmCommunityGameBits[id]);
+        bit = cmmCommunityReverseBits[id];
+        shdBitOFF(bit);
+        shdBitON(bit);
+    }
+}
+#else
 INCLUDE_ASM(cmmSetBrokenON);
+#endif
+
 #ifdef NON_MATCHING
 // 10/19 words differ
 void cmmSetBrokenOFF(u16 id)
@@ -130,6 +219,7 @@ void cmmSetBrokenOFF(u16 id)
         shdBitOFF(cmmCommunityReverseBits[id]);
     }
 }
+
 #else
 INCLUDE_ASM(cmmSetBrokenOFF);
 #endif
@@ -168,7 +258,26 @@ INCLUDE_ASM(cmmChkLvUP);
 INCLUDE_ASM(cmmCommunityLevelUp);
 INCLUDE_ASM(cmmCommunitySetLevel);
 INCLUDE_ASM(cmmCommunityGetNextPoint);
+#ifdef NON_MATCHING
+// 14/36 words differ
+void cmmStartActive(u16 cmmID)
+{
+    gfdTask *task = gfdTaskFindByName("cmmActive");
+    cmmActive_s *work;
+
+    if (task != NULL)
+    {
+        gfdTaskKill(task);
+        cmmActiveWork = NULL;
+    }
+    work = (cmmActive_s *)gfdMemCalloc(1, 40);
+    work->mapId = cmmID;
+    cmmActiveWork = gfdTaskStartCore(NULL, "cmmActive", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmmCommunityGetActiveProcess, NULL, cmmCommunityFreeWork, work, NULL);
+}
+#else
 INCLUDE_ASM(cmmStartActive);
+#endif
+
 #ifdef NON_MATCHING
 // 2/11 words differ
 void cmmKillActive(void)
@@ -181,6 +290,7 @@ void cmmKillActive(void)
         cmmActiveWork = NULL;
     }
 }
+
 #else
 INCLUDE_ASM(cmmKillActive);
 #endif
@@ -212,6 +322,29 @@ INCLUDE_ASM(cmmCommunityGetArbeitPay);
 INCLUDE_ASM(cmmCommunityResetArbeitPay);
 INCLUDE_ASM(cmmArbeitGetMoney);
 INCLUDE_ASM(cmmRemapIdByFlag);
+#ifdef NON_MATCHING
+// 4/12 words differ
+s32 cmmMiscConvertId(s64 id)
+{
+    s64 idx;
+
+    if ((u16)id == 36)
+    {
+        idx = 0;
+    }
+    else
+    {
+        if ((u16)id != 37)
+        {
+            return id;
+        }
+        idx = 1;
+    }
+    return (u16)cmmCommunityFlagTable[4 * idx];
+}
+#else
 INCLUDE_ASM(cmmMiscConvertId);
+#endif
+
 INCLUDE_ASM(cmmCommunityChangeArcana);
 INCLUDE_ASM(cmmCommunityCheckEventFlag);

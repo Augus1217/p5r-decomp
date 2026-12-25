@@ -24,8 +24,33 @@ void mesMsgStatusReset(mesMsgStatus_s *pStatus)
         pStatus->gMsgID = -1;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/7 words differ
+void mesMsgStatusReset(mesMsgStatus_s *pStatus)
+{
+    if (pStatus != NULL)
+    {
+        pStatus->gMsgFlag = 0;
+        pStatus->gMsgInvFlag = 0;
+        pStatus->gMsgID = -1;
+        pStatus->gSelMsgNo = -1;
+        pStatus->gSelMsgPos = 1;
+        pStatus->gLastSelMsgPos = 0;
+        pStatus->unke[0] = 0;
+        pStatus->unke[1] = 0;
+        pStatus[1].gMsgID = 1;
+        pStatus[1].gMsgFlag = 1;
+        pStatus[1].gMsgInvFlag = 0;
+        pStatus[1].unk6[0] = 0;
+        pStatus[1].unk6[1] = 0;
+    }
+}
 #else
 INCLUDE_ASM(mesMsgStatusReset);
+#endif
+
 #endif
 
 INCLUDE_ASM(mesInitMessageGetId);
@@ -47,7 +72,16 @@ INCLUDE_ASM(mesMiscGetSlotValue);
 INCLUDE_ASM(mesMiscRequestSelect);
 INCLUDE_ASM(mesMiscRequestSelectState);
 INCLUDE_ASM(mesMiscRequestSelectAndStart);
+#ifdef NON_MATCHING
+// 7/8 words differ
+s32 mesStartSelMessage(s32 SelMsgNo)
+{
+    return mesSetMessageInvalid(&mesMiscActiveIndex, SelMsgNo);
+}
+#else
 INCLUDE_ASM(mesStartSelMessage);
+#endif
+
 INCLUDE_ASM(mesSetMessageInvalid);
 INCLUDE_ASM(mesEndMessageExSetId);
 INCLUDE_ASM(mesEndMessageSetId);
@@ -61,7 +95,11 @@ INCLUDE_ASM(mesMiscMessageUpdate);
 INCLUDE_ASM(mesUpdateMessageEx);
 INCLUDE_ASM(mesUpdateMessageExSetId);
 INCLUDE_ASM(mesUpdateMessageSetId);
-INCLUDE_ASM(mesSetMessageVar);
+void mesSetMessageVar(s32 Index, char *pStr)
+{
+    itfMesMngSetVarImmediate(mesMiscActiveIndex, Index, pStr);
+}
+
 INCLUDE_ASM(mesSetMessageVarSetId);
 INCLUDE_ASM(mesSetMessageSetVarSetId);
 void mesSetSelCancell(void)

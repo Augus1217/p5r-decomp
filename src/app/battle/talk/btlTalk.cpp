@@ -11,11 +11,19 @@ INCLUDE_ASM(_ZN3btl4Talk12CreateEnTalkEPNS_7PackageEN3gfw12SmartPointerINS_6Acti
 INCLUDE_ASM(btlTalkCreateEnemyTalk);
 INCLUDE_ASM(btlTalkCreateSurrenderTalk);
 INCLUDE_ASM(btlTalkCreateTutorialTalk);
-INCLUDE_ASM(btlTalkCanStartTalk);
+bool btlTalkCanStartTalk(btlTalkStateRef *a0)
+{
+    return *(s32 *)a0->pState == 4;
+}
+
 INCLUDE_ASM(btlTalkAdvanceTalkState);
 INCLUDE_ASM(btlTalkIsPreemptive);
 INCLUDE_ASM(btlTalkGetPreemptFlag);
-INCLUDE_ASM(btlTalkResetTalkState);
+void btlTalkResetTalkState(btl::Talk *talk)
+{
+    *(s32 *)((btlTalkStateRef *)talk)->pState = 7;
+}
+
 INCLUDE_ASM(btlTalkExecTalkEntry);
 INCLUDE_ASM(btlTalkFindTalkEntry);
 INCLUDE_ASM(btlTalkRequestIconEffect);
@@ -37,7 +45,11 @@ char btl::Talk::IsSurrenderTalk()
     return m_IsFixed;
 }
 
-INCLUDE_ASM(btlTalkIsEnemyTalk);
+u32 btlTalkIsEnemyTalk(btlTalkTalkFlagView *a0)
+{
+    return a0->enemyTalk;
+}
+
 u32 btlTalkIsAutoMode(btl::Talk *talk)
 {
     return talk->m_IsHold;
@@ -51,7 +63,11 @@ INCLUDE_ASM(_ZN3btl4Talk7CleanUpEv);
 INCLUDE_ASM(_ZN3btl4Talk10InitializeEv);
 INCLUDE_ASM(_ZN3btl4Talk14SelectTalkKindEv);
 INCLUDE_ASM(_ZN3btl4Talk11GetTargetIDEv);
-INCLUDE_ASM(_ZN3btl4Talk15SetScriptResultEi);
+void btl::Talk::SetScriptResult(s32 a0)
+{
+    ((btlTalkScriptResult *)this)->scriptResult = a0;
+}
+
 INCLUDE_ASM(_ZN3btl4Talk19UpdateMessageEffectEf);
 INCLUDE_ASM(_ZN3btl4Talk11GatherItemsEj);
 INCLUDE_ASM(_ZN3btl4Talk16IsTalkFlagsClearEv);
@@ -71,23 +87,62 @@ void btl::Talk::SetDouble()
     m_IsEnabled = 1;
 }
 
-INCLUDE_ASM(btlTalkClearFormerCutscene);
+void btlTalkClearFormerCutscene(btl::event::CutscenePlayer *a0)
+{
+    ((btl::Talk *)a0)->m_IsEnabled = 0;
+}
+
 INCLUDE_ASM(_ZN3btl4Talk7SetCoopEi);
 INCLUDE_ASM(_ZN3btl4Talk9PlayVoiceEi);
-INCLUDE_ASM(_ZN3btl4Talk7SetItemEi);
-INCLUDE_ASM(_ZN3btl4Talk11SetItemRareEi);
+void btl::Talk::SetItem(s32 a0)
+{
+    btlTalkItemSlot *pSlot = (btlTalkItemSlot *)this;
+
+    pSlot->itemId = a0;
+    pSlot->bHasItem = 1;
+}
+
+void btl::Talk::SetItemRare(s32 a0)
+{
+    btlTalkItemRareSlot *pSlot = (btlTalkItemRareSlot *)this;
+
+    pSlot->itemRareId = a0;
+    pSlot->bHasItemRare = 1;
+}
+
 s32 btl::Talk::GetItem()
 {
     return m_unk2cc;
 }
 
-INCLUDE_ASM(_ZN3btl4Talk11GetItemRareEv);
-INCLUDE_ASM(_ZN3btl4Talk7HasItemEv);
-INCLUDE_ASM(_ZN3btl4Talk11HasItemRareEv);
+s32 btl::Talk::GetItemRare()
+{
+    return ((btlTalkItemRareSlot *)this)->itemRareId;
+}
+
+s32 btl::Talk::HasItem()
+{
+    return ((btlTalkHasItemQuery *)this)->bHasItem;
+}
+
+s32 btl::Talk::HasItemRare()
+{
+    return ((btlTalkHasItemRareQuery *)this)->bHasItemRare;
+}
+
 INCLUDE_ASM(_ZN3btl4Talk9AddWantedEv);
-INCLUDE_ASM(_ZN3btl4Talk22ResetDungeonMatchTimerEv);
+void btl::Talk::ResetDungeonMatchTimer()
+{
+    m_Scroll = 0.0f;
+}
+
 INCLUDE_ASM(_ZN3btl4Talk21IsDungeonMatchTimeoutEv);
-INCLUDE_ASM(_ZN3btl4Talk14SetWeatherItemEi);
+void btl::Talk::SetWeatherItem(s32 a0)
+{
+    m_Count = a0;
+    m_unk29c = a0;
+}
+
 INCLUDE_ASM(btlTalkNoYouNop);
 INCLUDE_ASM(btlTalkUpdate);
 INCLUDE_ASM(btlTalkListDestroy);

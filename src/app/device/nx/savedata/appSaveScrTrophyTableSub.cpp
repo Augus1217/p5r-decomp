@@ -47,4 +47,14 @@ bool appSaveScrTrophyTableSub::Load()
     return false;
 }
 
-INCLUDE_ASM(_ZN24appSaveScrTrophyTableSub7ProcessEv);
+bool appSaveScrTrophyTableSub::Process()
+{
+    datGlobalTrophyRecord *record = m_pBuffer;
+    if (record == nullptr)
+    {
+        return false;
+    }
+    record->score = __builtin_bswap16(record->score);
+    record->field_7c = __builtin_bswap16(record->field_7c);
+    return true;
+}

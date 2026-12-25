@@ -56,4 +56,16 @@ void shdStatusSetData(shdStatusDispItem *status, s16 id)
 INCLUDE_ASM(shdWantedExpPanelStart);
 INCLUDE_ASM(btlResultGetExpRun);
 INCLUDE_ASM(sndSprWorkDestroy);
+#ifdef NON_MATCHING
+// 2/15 words differ
+s32 btlWantedProcIsOver(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("SHD_WANTED_PROCC");
+    if (pTask == NULL) {
+        return 1;
+    }
+    return ((s16 *)&pTask->workData->flags)[1] > 11;
+}
+#else
 INCLUDE_ASM(btlWantedProcIsOver);
+#endif

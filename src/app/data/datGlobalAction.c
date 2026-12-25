@@ -1,11 +1,97 @@
 #include "include_asm.h"
 #include "app/data/datGlobalAction.h"
+#include "app/data/datGlobal.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/calendar/calendar.h"
 
-INCLUDE_ASM(datGlobalStampPadSync);
-INCLUDE_ASM(datSetCustomType);
-INCLUDE_ASM(datGetCustomType);
-INCLUDE_ASM(datGlobalClearNetAction);
+void datGlobalStampPadSync(u8 *pBuf)
+{
+    u8 tmp[256];
+
+    gfdDevMemCopy(tmp, pBuf, 256);
+    gfdDevMemCopy(pBuf, tmp, 256);
+}
+
+void datSetCustomType(s16 a0, char a1, bool a2)
+{
+    u8 *table = datGetCustomTypeTable();
+    s32 index = a0 & 0xFFF;
+
+    table[index] = a2 ? 0 : a1 + 1;
+}
+
+u8 datGetCustomType(s32 id)
+{
+    return datGetCustomTypeTable()[id & 0xFFF];
+}
+
+void datGlobalClearNetAction(void)
+{
+    gfdDevMemSetZero((u8 *)datGlobalGetNetAction(), 730);
+}
+
 INCLUDE_ASM(datGlobalByteSwap);
+#ifdef NON_MATCHING
+// 55/65 words differ
+void datGlobalSetNetActionToday(char slot, u8 value)
+{
+    s32 day;
+    u8 *table;
+    u32 val;
+
+    datGlobalGetNetAction();
+    day = cldGetCalDay();
+    if (day > 364) {
+        return;
+    }
+    val = value;
+    table = (u8 *)datGlobalGetNetAction();
+    if (val >= 0x90) {
+        if (slot == 1) {
+            table[2 * day] = value;
+        } else if (slot == 0) {
+            table[2 * day + 1] = value;
+        }
+        return;
+    }
+    if (slot == 1) {
+        if ((u8)*(u16 *)&table[2 * day] > 0x8F) {
+            return;
+        }
+    } else if (slot == 0 && table[2 * day + 1] > 0x8F) {
+        return;
+    }
+    table = (u8 *)datGlobalGetNetAction();
+    if (slot == 1) {
+        table[2 * day] = value;
+    } else if (slot == 0) {
+        table[2 * day + 1] = value;
+    }
+}
+#else
 INCLUDE_ASM(datGlobalSetNetActionToday);
+#endif
+
+#ifdef NON_MATCHING
+// 29/30 words differ
+s32 datGlobalGetNetActionDay(u32 day, u32 month, char slot)
+{
+    s16 total = cldCnvDayMonToTotal(day, month);
+    u8 *table = (u8 *)datGlobalGetNetAction();
+
+    if (total > 364) {
+        return 0;
+    }
+    if (slot != 1) {
+        if (slot == 0) {
+            return table[2 * total + 1];
+        }
+        return 0;
+    }
+    return *(u16 *)&table[2 * total];
+}
+#else
 INCLUDE_ASM(datGlobalGetNetActionDay);
+#endif
+
 INCLUDE_ASM(datGlobalApplyForcedParty);

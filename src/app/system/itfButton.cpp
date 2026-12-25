@@ -1,12 +1,26 @@
 #include "include_asm.h"
 #include "app/system/itfButton.h"
+#include "app/script/scrScriptProcessAxis.h"
+#include "app/field/panel/fldPanelStamp.h"
+#include "app/system/font/frFontIcon.h"
+#include "app/utility/itfButton.h"
+#include "app/unknown/appResrc.h"
+#include "target/ps3/src/gameKeyboard.h"
 
 s32 itfButtonGuideGetPadType()
 {
     return 2;
 }
 
-INCLUDE_ASM(itfButtonGuideUpdate);
+void itfButtonGuideUpdate(itfButtonGuideState *a0)
+{
+    fldGameData_t *guide = *fldCameraInputCtx;
+
+    gameUpdateButtonGuide((gfdButtonGuide *)guide);
+    appButtonGuideUpdateSpriteFlags((appButtonGuideSprites *)guide->pFlags, (appButtonGuideBase *)guide);
+    itfButtonGuideUpdatePadType(a0);
+}
+
 INCLUDE_ASM(itfButtonGuideUpdatePadType);
 INCLUDE_ASM(gameUpdateButtonGuide);
 INCLUDE_ASM(_ZN12appDataProxy6DeleteEv);
