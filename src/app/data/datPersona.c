@@ -182,7 +182,7 @@ INCLUDE_ASM(shdPersonaWorkSetSkillId);
 // 2/8 words differ
 s32 datPersonaCheckTableFlagHigh(datPersonaWork *a0)
 {
-    return (u8)(datPersonaGetTable(a0->id)->flag >> 8) & 1;
+    return datPersonaGetTable(a0->id)->flagHi & 1;
 }
 #else
 INCLUDE_ASM(datPersonaCheckTableFlagHigh);
@@ -202,7 +202,7 @@ s32 datPersonaIsAwakened(datPersonaWork *a1)
     if (a1->id == 200) {
         return 1;
     }
-    return ((u8)(a1->flags >> 8) >> 4) & 1;
+    return (a1->flagsHi >> 4) & 1;
 }
 #else
 INCLUDE_ASM(datPersonaIsAwakened);
@@ -213,7 +213,7 @@ INCLUDE_ASM(fclPersonaChkRegistFlag);
 // 2/7 words differ
 s32 fclCmbPersonaIsBookRated(s64 personaId)
 {
-    return ((u8)(datPersonaGetTable(personaId)->flag >> 8) >> 2) & 1;
+    return (datPersonaGetTable(personaId)->flagHi >> 2) & 1;
 }
 #else
 INCLUDE_ASM(fclCmbPersonaIsBookRated);

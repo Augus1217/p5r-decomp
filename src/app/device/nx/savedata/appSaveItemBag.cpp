@@ -8,7 +8,7 @@ INCLUDE_ASM(_ZN14appSaveItemBag5StoreEv);
 INCLUDE_ASM(_ZN14appSaveItemBag4LoadEv);
 u32 *appSaveItemBag::ByteSwap()
 {
-    u32 *data = reinterpret_cast<u32 *>(m_pBuffer);
+    u32 *data = m_pBuffer;
     if (data != nullptr)
     {
         appSaveSwapTailWords(data);

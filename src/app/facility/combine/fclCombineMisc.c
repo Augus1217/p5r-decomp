@@ -40,7 +40,7 @@ INCLUDE_ASM(fclCmbMiscChkPersonaRate);
 // 2/3 words differ
 s32 fclCmbMiscCheckPersonaFlagTop(datPersonaWork *a0)
 {
-    return (u8)a0->flags >> 7;
+    return a0->flagsLo >> 7;
 }
 #else
 INCLUDE_ASM(fclCmbMiscCheckPersonaFlagTop);

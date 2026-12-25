@@ -11,7 +11,7 @@ char *datEnemyGetName(u16 index)
         datPersonaWork *book = datGetPersonaBook(index);
         datPersonaTable *table = datPersonaGetTable(index);
 
-        if ((book->flags & 1) != 0 && (table->flag & 0x28) == 0)
+        if ((book->flagsLo & 1) != 0 && (table->flagLo & 0x28) == 0)
         {
             return datPersonaGetName(datTableGetPersonaIndex(index));
         }
