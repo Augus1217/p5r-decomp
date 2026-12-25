@@ -19,6 +19,20 @@ OFFSET_ASSERT(fldEffectDataWork, pTemp, 24);
 OFFSET_ASSERT(fldEffectDataWork, unk20, 32);
 OFFSET_ASSERT(fldEffectDataWork, pTask, 4352);
 
+/// Size 0x18.
+typedef struct fldMobFilterInfo_tag
+{
+    s64 filterParam; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    u8 filterType; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+} fldMobFilterInfo;
+SIZE_ASSERT(fldMobFilterInfo, 24);
+OFFSET_ASSERT(fldMobFilterInfo, filterParam, 0);
+OFFSET_ASSERT(fldMobFilterInfo, unk8, 8);
+OFFSET_ASSERT(fldMobFilterInfo, filterType, 16);
+OFFSET_ASSERT(fldMobFilterInfo, unk11, 17);
+
 /// Size 0x50.
 typedef struct fldMobObjectExtWork_tag
 {
@@ -33,7 +47,7 @@ OFFSET_ASSERT(fldMobObjectExtWork, pCrowdPartList, 72);
 typedef struct fldMobObjectWork_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pFilterInfo; ///< 0x48
+    fldMobFilterInfo *pFilterInfo; ///< 0x48
 } fldMobObjectWork;
 SIZE_ASSERT(fldMobObjectWork, 80);
 OFFSET_ASSERT(fldMobObjectWork, unk0, 0);

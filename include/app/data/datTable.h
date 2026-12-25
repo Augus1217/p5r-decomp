@@ -947,7 +947,8 @@ OFFSET_ASSERT(datPersonaModel, alignmentReserve, 147);
 /// Size 0xE.
 typedef struct datPersonaTable_tag
 {
-    u16 flag; ///< 0x0
+    u8 flagLo; ///< 0x0
+    u8 flagHi; ///< 0x1
     u8 race; ///< 0x2
     u8 level; ///< 0x3
     u8 params[5]; ///< 0x4
@@ -957,7 +958,8 @@ typedef struct datPersonaTable_tag
     u8 message; ///< 0xD
 } datPersonaTable;
 SIZE_ASSERT(datPersonaTable, 14);
-OFFSET_ASSERT(datPersonaTable, flag, 0);
+OFFSET_ASSERT(datPersonaTable, flagLo, 0);
+OFFSET_ASSERT(datPersonaTable, flagHi, 1);
 OFFSET_ASSERT(datPersonaTable, race, 2);
 OFFSET_ASSERT(datPersonaTable, level, 3);
 OFFSET_ASSERT(datPersonaTable, params, 4);

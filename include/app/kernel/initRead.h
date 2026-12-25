@@ -17,6 +17,7 @@ bool appIsLangIdLatin(void);
 void *appGetLangTableEntry(s32 langId);
 s64 nnMain(void);
 extern void(*initReadFuncTable[34])(void) HIDDEN;
+extern const char *appLangTable[11] HIDDEN;
 extern u32 *appLangIdPtr HIDDEN;
 extern void *appMainEntryTable[1] HIDDEN;
 extern s64(*appMainEntry)(u32, s64) HIDDEN;

@@ -20584,16 +20584,6 @@ SIZE_ASSERT(evtFileWork_s_C68_u, 1024);
 OFFSET_ASSERT(evtFileWork_s_C68_u, b, 0);
 OFFSET_ASSERT(evtFileWork_s_C68_u, w, 0);
 
-/// Size 0x98.
-union evtFileWork_s_1128_u
-{
-    u8 b[152]; ///< 0x0
-    s32 w[38]; ///< 0x0
-};
-SIZE_ASSERT(evtFileWork_s_1128_u, 152);
-OFFSET_ASSERT(evtFileWork_s_1128_u, b, 0);
-OFFSET_ASSERT(evtFileWork_s_1128_u, w, 0);
-
 /// Size 0x1C.
 typedef struct gfdLightAttenuation_tag
 {
@@ -20835,10 +20825,9 @@ struct evtFileWork_s
     s32 ResrcScriptSize; ///< 0x1078
     u8 unk107c[4]; ///< 0x107C
     void *ScriptTaskID; ///< 0x1080
-    evtFileHeader_t Header; ///< 0x1088
-    void *hAssetList; ///< 0x1118
-    void *hCommandList; ///< 0x1120
-    evtFileWork_s_1128_u words; ///< 0x1128
+    u8 unk1088[8]; ///< 0x1088
+    evtFileHeader_t Header; ///< 0x1090
+    u8 unk1120[160]; ///< 0x1120
     s64 nodeList; ///< 0x11C0
     s64 idList; ///< 0x11C8
     void *hRegisterList; ///< 0x11D0
@@ -20880,10 +20869,9 @@ OFFSET_ASSERT(evtFileWork_s, pResrcScript, 4208);
 OFFSET_ASSERT(evtFileWork_s, ResrcScriptSize, 4216);
 OFFSET_ASSERT(evtFileWork_s, unk107c, 4220);
 OFFSET_ASSERT(evtFileWork_s, ScriptTaskID, 4224);
-OFFSET_ASSERT(evtFileWork_s, Header, 4232);
-OFFSET_ASSERT(evtFileWork_s, hAssetList, 4376);
-OFFSET_ASSERT(evtFileWork_s, hCommandList, 4384);
-OFFSET_ASSERT(evtFileWork_s, words, 4392);
+OFFSET_ASSERT(evtFileWork_s, unk1088, 4232);
+OFFSET_ASSERT(evtFileWork_s, Header, 4240);
+OFFSET_ASSERT(evtFileWork_s, unk1120, 4384);
 OFFSET_ASSERT(evtFileWork_s, nodeList, 4544);
 OFFSET_ASSERT(evtFileWork_s, idList, 4552);
 OFFSET_ASSERT(evtFileWork_s, hRegisterList, 4560);

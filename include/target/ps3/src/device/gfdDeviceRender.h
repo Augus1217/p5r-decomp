@@ -1729,7 +1729,7 @@ typedef struct gfdGlobal_tag
     void *gfdRenderJobSlot; ///< 0x2E00
     u8 pad2E08[64]; ///< 0x2E08
     gfdFont *gfdFontDefault; ///< 0x2E48
-    void *gfdUIDCounter; ///< 0x2E50
+    u64 gfdUIDCounter; ///< 0x2E50
     void *appResrcSysPtr; ///< 0x2E58
     u8 pad2E60[8]; ///< 0x2E60
     void *gfdUserHookContext; ///< 0x2E68

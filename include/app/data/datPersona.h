@@ -90,7 +90,8 @@ OFFSET_ASSERT(datPersonaStatusFlags, flags, 6);
 /// Size 0x30.
 typedef struct datPersonaWork_tag
 {
-    s16 flags; ///< 0x0
+    u8 flagsLo; ///< 0x0
+    u8 flagsHi; ///< 0x1
     s16 id; ///< 0x2
     u8 level; ///< 0x4
     u8 breakage; ///< 0x5
@@ -104,7 +105,8 @@ typedef struct datPersonaWork_tag
     s32 extra_skill_bit; ///< 0x2C
 } datPersonaWork;
 SIZE_ASSERT(datPersonaWork, 48);
-OFFSET_ASSERT(datPersonaWork, flags, 0);
+OFFSET_ASSERT(datPersonaWork, flagsLo, 0);
+OFFSET_ASSERT(datPersonaWork, flagsHi, 1);
 OFFSET_ASSERT(datPersonaWork, id, 2);
 OFFSET_ASSERT(datPersonaWork, level, 4);
 OFFSET_ASSERT(datPersonaWork, breakage, 5);

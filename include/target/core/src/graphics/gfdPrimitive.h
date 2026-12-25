@@ -103,6 +103,7 @@ s64 gfdPrimSphereLine3D(u32 layer, gfdRGBA *a1, gfdUnitPrimAttr *a2);
 s64 gfdPrimCapsuleLine3D(u64 a0, gfdRGBA *a1, u64 a2, f32 a3, f32 a4);
 s64 gfdPrimCuboidLine3D(u32 layer, gfdRGBA *a1, gfdPrimHalfSize *a2, _VmathMatrix4 *matrix);
 void gfdPrimCylinderLine3D(u32 prio, gfdRGBA *pRGBA, f32 radius, f32 height, _VmathMatrix4 *pMatrix);
+extern _VmathMatrix4 *fldIdentityMatrix HIDDEN;
 #ifdef __cplusplus
 }
 #endif

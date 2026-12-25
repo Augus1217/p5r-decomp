@@ -309,5 +309,6 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_unk308, 792);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_unk309, 793);
 
 extern "C" {
+extern void **appNetSessionPtr HIDDEN;
 extern void *appNetLocalPeer;
 }

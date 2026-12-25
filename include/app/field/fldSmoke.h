@@ -759,11 +759,19 @@ OFFSET_ASSERT(fldSmokeBallWaitFlags, flags, 16);
 /// Size 0x630.
 typedef struct fldSmokeBallWork_tag
 {
-    u8 unk0[1582]; ///< 0x0
+    u8 unk0[24]; ///< 0x0
+    u16 flags; ///< 0x18
+    u16 state; ///< 0x1A
+    s16 ballHit; ///< 0x1C
+    u8 unk1e[1552]; ///< 0x1E
     s16 step; ///< 0x62E
 } fldSmokeBallWork;
 SIZE_ASSERT(fldSmokeBallWork, 1584);
 OFFSET_ASSERT(fldSmokeBallWork, unk0, 0);
+OFFSET_ASSERT(fldSmokeBallWork, flags, 24);
+OFFSET_ASSERT(fldSmokeBallWork, state, 26);
+OFFSET_ASSERT(fldSmokeBallWork, ballHit, 28);
+OFFSET_ASSERT(fldSmokeBallWork, unk1e, 30);
 OFFSET_ASSERT(fldSmokeBallWork, step, 1582);
 
 #ifdef __cplusplus
