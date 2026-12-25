@@ -5,8 +5,6 @@
 #include "app/resource/resrcApp.h"
 #include "target/core/src/gfd.h"
 
-#ifdef NON_MATCHING
-// 12/25 words differ
 gfw::Effect::~Effect()
 {
     if (m_pEPL)
@@ -22,43 +20,6 @@ gfw::Effect::~Effect()
         }
     }
 }
-
-#else
-#ifdef NON_MATCHING
-// 12/25 words differ
-gfw::Effect::~Effect()
-{
-    if (m_pEPL)
-    {
-        gfdEPLSetNode(m_pEPL, nullptr);
-        if (m_AsyncRelease)
-        {
-            gfdEPLReleaseDelayedAsync(m_pEPL);
-        }
-        else
-        {
-            gfdEPLReleaseDelayed(m_pEPL);
-        }
-    }
-}
-#else
-INCLUDE_ASM(_ZN3gfw6EffectD1Ev);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 11/24 words differ
-// D0 is emitted with the D1 definition above
-#else
-#ifdef NON_MATCHING
-// 11/24 words differ
-// emitted with the D1 definition
-#else
-INCLUDE_ASM(_ZN3gfw6EffectD0Ev);
-#endif
-
-#endif
 
 INCLUDE_ASM(gfwEffectCreate);
 #ifdef NON_MATCHING

@@ -82,8 +82,6 @@ void gfw::Node::EvaluateLocalTransform()
     gfdNodeEvaluateWorldTransform(&base);
 }
 
-gfw::Node::~Node()
-{
-}
 
-// emitted with D0
+INCLUDE_ASM(_ZN3gfw4NodeD1Ev);
+INCLUDE_ASM(_ZN3gfw4NodeD0Ev);

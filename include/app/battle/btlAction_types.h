@@ -17147,7 +17147,7 @@ public:
     u8 m_unk8[8]; ///< 0x8
     gfdNode base; ///< 0x10
 
-    virtual ~Node();
+    EXTERN_INLINE virtual ~Node() {}
     Node();
     void Finalize();
     void AttachChild(gfw::Node &node);

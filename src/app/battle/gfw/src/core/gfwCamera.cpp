@@ -9,54 +9,12 @@ gfw::Camera::Camera()
     gfdCameraSetNode(m_pEntity, &base);
 }
 
-#ifdef NON_MATCHING
-// 4/19 words differ
 gfw::Camera::~Camera()
 {
     gfdCameraSetNode(m_pEntity, nullptr);
     gfdCameraRelease(m_pEntity);
     Finalize();
 }
-
-#else
-#ifdef NON_MATCHING
-// 4/19 words differ
-gfw::Camera::~Camera()
-{
-    gfdCameraSetNode(m_pEntity, nullptr);
-    gfdCameraRelease(m_pEntity);
-    Finalize();
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/19 words differ
-gfw::Camera::~Camera()
-{
-    gfdCameraSetNode(m_pEntity, nullptr);
-    gfdCameraRelease(m_pEntity);
-    Finalize();
-}
-#else
-INCLUDE_ASM(_ZN3gfw6CameraD1Ev);
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 4/21 words differ
-// emitted with the D1 definition
-#else
-#ifdef NON_MATCHING
-// 5/21 words differ
-// emitted with the D1 definition
-#else
-INCLUDE_ASM(_ZN3gfw6CameraD0Ev);
-#endif
-
-#endif
 
 void gfw::Camera::CopyCurrentSceneCamera(u32 no)
 {
