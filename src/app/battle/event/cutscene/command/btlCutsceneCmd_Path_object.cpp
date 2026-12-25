@@ -73,25 +73,25 @@ btl::event::CutsceneCmd_Path_object::~CutsceneCmd_Path_object()
 // emitted with the D1 definition
 #ifdef NON_MATCHING
 // 66/160 words differ
-void btl::event::CutsceneCmd_Path_object::Read(void **a0, btl::event::CutsceneDataHeader *a3)
+void btl::event::CutsceneCmd_Path_object::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     f32 x;
     f32 y;
     f32 z;
     s8 type;
 
-    CutsceneCmd_Path::Read(*a0, a3);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &x, 4, 1);
+    CutsceneCmd_Path::Read(a_pData, a_pHeader);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &x, 4, 1);
     if (x > -0.0001f && x < 0.0001f)
     {
         x = 0.0f;
     }
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &y, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &y, 4, 1);
     if (y > -0.0001f && y < 0.0001f)
     {
         y = 0.0f;
     }
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &z, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &z, 4, 1);
     if (z > -0.0001f && z < 0.0001f)
     {
         z = 0.0f;
@@ -99,20 +99,20 @@ void btl::event::CutsceneCmd_Path_object::Read(void **a0, btl::event::CutsceneDa
     m_PosX = x;
     m_PosY = y;
     m_Index = z;
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_Speed, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_Speed, 4, 1);
     if (m_Speed > -0.0001f && m_Speed < 0.0001f)
     {
         m_Speed = 0.0f;
     }
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_fStart, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fStart, 4, 1);
     if (m_fStart > -0.0001f && m_fStart < 0.0001f)
     {
         m_fStart = 0.0f;
     }
-    btl::event::CutsceneDataReader::Read8BitData(*a0, &m_StateFlags[1], 1, 1);
-    btl::event::CutsceneDataReader::Read8BitData(*a0, &m_StateFlags[0], 1, 1);
-    btl::event::CutsceneDataReader::Read8BitData(*a0, &m_StateFlags[2], 1, 1);
-    btl::event::CutsceneDataReader::Read8BitData(*a0, &type, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &m_StateFlags[1], 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &m_StateFlags[0], 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &m_StateFlags[2], 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &type, 1, 1);
     m_typeCurve = type;
     if (m_spCurve.m_p != nullptr)
     {
@@ -124,14 +124,14 @@ void btl::event::CutsceneCmd_Path_object::Read(void **a0, btl::event::CutsceneDa
             pInfo->m_Flags &= ~0x40000000;
         }
     }
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_fEnd, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fEnd, 4, 1);
     if (m_fEnd > -0.0001f && m_fEnd < 0.0001f)
     {
         m_fEnd = 0.0f;
     }
 }
 #else
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Path_object4ReadEPPvPNS0_18CutsceneDataHeaderE);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Path_object4ReadERPvPKNS0_18CutsceneDataHeaderE);
 #endif
 
 void btl::event::CutsceneCmd_Path_object::Load()

@@ -27,27 +27,27 @@ btl::event::CutsceneCmd_Env_hue::~CutsceneCmd_Env_hue()
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Env_hueD0Ev);
 #endif
 
-void btl::event::CutsceneCmd_Env_hue::Read(void **a0, btl::event::CutsceneDataHeader const *a1)
+void btl::event::CutsceneCmd_Env_hue::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     u8 value;
 
-    ReadBaseData(*a0);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_fHue, 4, 1);
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fHue, 4, 1);
     if (m_fHue > -0.0001f && m_fHue < 0.0001f)
     {
         m_fHue = 0.0f;
     }
-    btl::event::CutsceneDataReader::Read8BitData(*a0, &value, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
     m_bField = value;
-    btl::event::CutsceneDataReader::Read8BitData(*a0, &value, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
     m_bUnit = value;
-    if (static_cast<u16>(reinterpret_cast<btlCutsceneHeaderParamBlend const *>(a1)->version) >= 0x905)
+    if (static_cast<u16>(reinterpret_cast<btlCutsceneHeaderParamBlend const *>(a_pHeader)->version) >= 0x905)
     {
-        btl::event::CutsceneDataReader::Read8BitData(*a0, &value, 1, 1);
+        btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
         m_bAmbient = value;
-        btl::event::CutsceneDataReader::Read8BitData(*a0, &value, 1, 1);
+        btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
         m_bDiffuse = value;
-        btl::event::CutsceneDataReader::Read8BitData(*a0, &value, 1, 1);
+        btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
         m_bSpecular = value;
     }
 }

@@ -5,7 +5,7 @@
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_planeC1Ev);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_planeD1Ev);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_planeD0Ev);
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane4ReadEPPvPKNS0_18CutsceneDataHeaderE);
+INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_plane4ReadERPvPKNS0_18CutsceneDataHeaderE);
 void btl::event::CutsceneCmd_Unit_plane::Load()
 {
 }

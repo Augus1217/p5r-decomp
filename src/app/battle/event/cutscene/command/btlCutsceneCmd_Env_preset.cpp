@@ -31,13 +31,13 @@ INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Env_presetD1Ev);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Env_presetD0Ev);
 #endif
 
-void btl::event::CutsceneCmd_Env_preset::Read(void **a0, btl::event::CutsceneDataHeader const *a3)
+void btl::event::CutsceneCmd_Env_preset::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a0);
+    ReadBaseData(a_pData);
     m_Link = 0;
-    if ((u32)a3->version >= 0x10010100u)
+    if ((u32)a_pHeader->version >= 0x10010100u)
     {
-        btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_Link, 4, 1);
+        btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_Link, 4, 1);
     }
 }
 

@@ -27,10 +27,10 @@ INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_scaleD1Ev);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_scaleD0Ev);
 #endif
 
-void btl::event::CutsceneCmd_Unit_scale::Read(void **a0)
+void btl::event::CutsceneCmd_Unit_scale::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a0);
-    CutsceneDataReader::ReadEndianAdjust32(*a0, &m_fScale, 4, 1);
+    ReadBaseData(a_pData);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fScale, 4, 1);
     if (m_fScale > -0.0001f && m_fScale < 0.0001f)
     {
         m_fScale = 0.0f;

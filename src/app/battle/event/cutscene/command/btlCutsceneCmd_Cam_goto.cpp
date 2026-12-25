@@ -17,13 +17,13 @@ INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_gotoD0Ev);
 
 #ifdef NON_MATCHING
 // 2/11 words differ
-s64 btl::event::CutsceneCmd_Cam_goto::Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader)
+void btl::event::CutsceneCmd_Cam_goto::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     CutsceneCmd_Cam::Read(a_pData, a_pHeader);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &m_interpolationType, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_interpolationType, 4, 1);
 }
 #else
-INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_goto4ReadEPPvPNS0_18CutsceneDataHeaderE);
+INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_goto4ReadERPvPKNS0_18CutsceneDataHeaderE);
 #endif
 
 #ifdef NON_MATCHING

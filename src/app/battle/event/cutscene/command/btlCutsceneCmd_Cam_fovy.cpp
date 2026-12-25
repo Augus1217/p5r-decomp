@@ -31,11 +31,11 @@ INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_fovyD1Ev);
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_fovyD0Ev);
 #endif
 
-void btl::event::CutsceneCmd_Cam_fovy::Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader)
+void btl::event::CutsceneCmd_Cam_fovy::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a_pData);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &m_fFovy, 4, 1);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &m_interpolationType, 4, 1);
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fFovy, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_interpolationType, 4, 1);
 }
 
 #ifdef NON_MATCHING

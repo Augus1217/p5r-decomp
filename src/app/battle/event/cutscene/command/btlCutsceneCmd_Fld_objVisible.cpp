@@ -33,11 +33,11 @@ INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisibleD1Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisibleD0Ev);
 #endif
 
-void btl::event::CutsceneCmd_Fld_objVisible::Read(void **a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+void btl::event::CutsceneCmd_Fld_objVisible::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a_pData);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &m_objectID, 4, 1);
-    btl::event::CutsceneDataReader::Read8BitData(*a_pData, &m_visible, 1, 1);
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_objectID, 4, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &m_visible, 1, 1);
     if ((u32)a_pHeader->version <= 0xD0005FFu) {
         m_flg |= 8;
     }

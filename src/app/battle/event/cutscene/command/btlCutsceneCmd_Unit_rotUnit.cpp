@@ -82,11 +82,11 @@ INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Unit_rotUnitD0Ev);
 
 #endif
 
-void btl::event::CutsceneCmd_Unit_rotUnit::Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader)
+void btl::event::CutsceneCmd_Unit_rotUnit::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a_pData);
+    ReadBaseData(a_pData);
     u8 value;
-    btl::event::CutsceneDataReader::Read8BitData(*a_pData, &value, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
     u8 *dst = reinterpret_cast<u8 *>(m_spLookat.m_p);
     *dst = value;
 }

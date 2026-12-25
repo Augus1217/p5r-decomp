@@ -17,9 +17,9 @@ INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Cam_panC1Ev);
 #endif
 
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Cam_panD0Ev);
-void btl::event::CutsceneCmd_Cam_pan::Read(void **a0, btl::event::CutsceneDataHeader *a1)
+void btl::event::CutsceneCmd_Cam_pan::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    void *&rData = *a0;
+    void *&rData = a_pData;
     ReadBaseData(rData);
     btl::event::CutsceneDataReader::ReadEndianAdjust32(rData, &m_fPanRadHorizon, 4, 1);
     btl::event::CutsceneDataReader::ReadEndianAdjust32(rData, &m_fPanRadVertical, 4, 1);

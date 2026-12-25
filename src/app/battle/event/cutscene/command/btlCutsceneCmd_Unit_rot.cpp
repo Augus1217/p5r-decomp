@@ -6,10 +6,10 @@
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Unit_rotC1Ev);
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Unit_rotD1Ev);
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Unit_rotD0Ev);
-void btl::event::CutsceneCmd_Unit_rot::Read(void **a0, btl::event::CutsceneDataHeader *a1)
+void btl::event::CutsceneCmd_Unit_rot::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a0);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_fRot, 4, 1);
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fRot, 4, 1);
     if (m_fRot > -0.0001f && m_fRot < 0.0001f)
     {
         m_fRot = 0.0f;

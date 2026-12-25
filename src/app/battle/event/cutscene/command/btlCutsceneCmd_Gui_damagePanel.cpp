@@ -30,16 +30,16 @@ INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Gui_damagePanelD1Ev);
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Gui_damagePanelD0Ev);
 #endif
 
-void btl::event::CutsceneCmd_Gui_damagePanel::Read(void **a0, btl::event::CutsceneDataHeader *a1)
+void btl::event::CutsceneCmd_Gui_damagePanel::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a0);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_Mode, 4, 1);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, m_HpRate, 4, 1);
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_Mode, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, m_HpRate, 4, 1);
     f32 *pHpRate = reinterpret_cast<f32 *>(m_HpRate);
     if (*pHpRate > -0.0001f && *pHpRate < 0.0001f) {
         *pHpRate = 0.0f;
     }
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_DamageValue, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_DamageValue, 4, 1);
     if (m_DamageValue > -0.0001f && m_DamageValue < 0.0001f) {
         m_DamageValue = 0.0f;
     }

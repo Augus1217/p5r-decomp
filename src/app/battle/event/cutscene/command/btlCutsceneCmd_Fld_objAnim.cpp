@@ -22,24 +22,24 @@ INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objAnimC1Ev);
 
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objAnimD1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objAnimD0Ev);
-void btl::event::CutsceneCmd_Fld_objAnim::Read(void **a0, btl::event::CutsceneDataHeader *a1)
+void btl::event::CutsceneCmd_Fld_objAnim::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a0);
-    CutsceneDataReader::ReadEndianAdjust32(*a0, &m_Offset, 4, 1);
-    CutsceneDataReader::ReadEndianAdjust32(*a0, (s32 *)&m_Offset + 1, 4, 1);
-    CutsceneDataReader::ReadEndianAdjust32(*a0, &m_fPosX, 4, 1);
+    ReadBaseData(a_pData);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_Offset, 4, 1);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, (s32 *)&m_Offset + 1, 4, 1);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fPosX, 4, 1);
     if (m_fPosX > -0.0001f && m_fPosX < 0.0001f)
     {
         m_fPosX = 0.0f;
     }
-    CutsceneDataReader::ReadEndianAdjust32(*a0, &m_fPosY, 4, 1);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fPosY, 4, 1);
     if (m_fPosY > -0.0001f && m_fPosY < 0.0001f)
     {
         m_fPosY = 0.0f;
     }
-    CutsceneDataReader::Read8BitData(*a0, &m_Mode, 1, 1);
-    CutsceneDataReader::Read8BitData(*a0, (u8 *)&m_Mode + 1, 1, 1);
-    CutsceneDataReader::ReadEndianAdjust32(*a0, &m_fScale, 4, 1);
+    CutsceneDataReader::Read8BitData(a_pData, &m_Mode, 1, 1);
+    CutsceneDataReader::Read8BitData(a_pData, (u8 *)&m_Mode + 1, 1, 1);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fScale, 4, 1);
     if (m_fScale > -0.0001f && m_fScale < 0.0001f)
     {
         m_fScale = 0.0f;

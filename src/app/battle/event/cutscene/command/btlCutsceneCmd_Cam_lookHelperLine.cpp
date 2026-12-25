@@ -8,16 +8,16 @@
 
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_Cam_lookHelperLineC1Ev);
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_Cam_lookHelperLineD0Ev);
-void btl::event::CutsceneCmd_Cam_lookHelperLine::Read(void **a0, btl::event::CutsceneDataHeader *a1)
+void btl::event::CutsceneCmd_Cam_lookHelperLine::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a0);
-    CutsceneDataReader::ReadEndianAdjust32(*a0, &m_nObjectID0, 4, 1);
-    CutsceneDataReader::ReadEndianAdjust32(*a0, &m_nHelperID0, 4, 1);
-    CutsceneDataReader::ReadEndianAdjust32(*a0, &m_nObjectID1, 4, 1);
-    CutsceneDataReader::ReadEndianAdjust32(*a0, &m_nHelperID1, 4, 1);
-    CutsceneDataReader::ReadEndianAdjust32(*a0, &m_fLineRate, 4, 1);
-    CutsceneDataReader::ReadEndianAdjust32(*a0, &m_fSupplyTime, 4, 1);
-    CutsceneDataReader::ReadEndianAdjust32(*a0, &m_interpolationType, 4, 1);
+    ReadBaseData(a_pData);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_nObjectID0, 4, 1);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_nHelperID0, 4, 1);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_nObjectID1, 4, 1);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_nHelperID1, 4, 1);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fLineRate, 4, 1);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fSupplyTime, 4, 1);
+    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_interpolationType, 4, 1);
 }
 
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_Cam_lookHelperLine3RunEPNS0_18CutsceneCmdPackageEf);

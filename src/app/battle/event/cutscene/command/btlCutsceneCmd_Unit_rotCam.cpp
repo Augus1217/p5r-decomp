@@ -6,7 +6,7 @@
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCamC1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCamD1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCamD0Ev);
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCam4ReadEPPv);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCam4ReadERPvPKNS0_18CutsceneDataHeaderE);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotCam3RunEPNS0_18CutsceneCmdPackageEf);
 #ifdef NON_MATCHING
 // 317/320 words differ

@@ -52,7 +52,7 @@ INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamD0Ev);
 
 #ifdef NON_MATCHING
 // 19/71 words differ
-void btl::event::CutsceneCmd_Cam::Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader)
+void btl::event::CutsceneCmd_Cam::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     btlCutsceneVec3 *pPos = (btlCutsceneVec3 *)&m_v3Pos;
     btlCutsceneVec3 *pLookAt = (btlCutsceneVec3 *)&m_v3LookAt;
@@ -60,16 +60,16 @@ void btl::event::CutsceneCmd_Cam::Read(void **a_pData, btl::event::CutsceneDataH
     f32 y;
     f32 z;
 
-    ReadBaseData(*a_pData);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &x, 4, 1);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &y, 4, 1);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &z, 4, 1);
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &x, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &y, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &z, 4, 1);
     pPos->x = x;
     pPos->y = y;
     pPos->z = z;
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &x, 4, 1);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &y, 4, 1);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &z, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &x, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &y, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &z, 4, 1);
     pLookAt->x = x;
     pLookAt->y = y;
     pLookAt->z = z;
@@ -88,9 +88,9 @@ void btl::event::CutsceneCmd_Cam::Read(void **a_pData, btl::event::CutsceneDataH
 #else
 #ifdef NON_MATCHING
 // 19/71 words differ
-void btl::event::CutsceneCmd_Cam::Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader)
+void btl::event::CutsceneCmd_Cam::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    void *&rData = *a_pData;
+    void *&rData = a_pData;
     f32 x;
     f32 y;
     f32 z;
@@ -120,7 +120,7 @@ void btl::event::CutsceneCmd_Cam::Read(void **a_pData, btl::event::CutsceneDataH
     }
 }
 #else
-INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_Cam4ReadEPPvPNS0_18CutsceneDataHeaderE);
+INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_Cam4ReadERPvPKNS0_18CutsceneDataHeaderE);
 #endif
 
 #endif

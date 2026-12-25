@@ -39,11 +39,11 @@ INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objRotD1Ev);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objRotD0Ev);
 #endif
 
-void btl::event::CutsceneCmd_Fld_objRot::Read(void **a0, btl::event::CutsceneDataHeader const *a1)
+void btl::event::CutsceneCmd_Fld_objRot::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a0);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_objectID, 4, 1);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_rotDeg, 4, 1);
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_objectID, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_rotDeg, 4, 1);
 }
 
 #ifdef NON_MATCHING

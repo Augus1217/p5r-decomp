@@ -62,48 +62,46 @@ btl::event::CutsceneCmd_Env_brightImmediate::CutsceneCmd_Env_brightImmediate()
 
 #ifdef NON_MATCHING
 // 5/54 words differ
-s64 btl::event::CutsceneCmd_Env_brightImmediate::Read(void **a0, btl::event::CutsceneDataHeader const *a1)
+void btl::event::CutsceneCmd_Env_brightImmediate::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     u8 value;
 
-    ReadBaseData(*a0);
-    btl::event::CutsceneDataReader::Read8BitData(*a0, &m_nBrightness, 1, 1);
-    btl::event::CutsceneDataReader::Read8BitData(*a0, &value, 1, 1);
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &m_nBrightness, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
     m_bField = value;
-    btl::event::CutsceneDataReader::Read8BitData(*a0, &value, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
     m_bUnit = value;
-    btl::event::CutsceneDataReader::Read8BitData(*a0, &value, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
     m_bAmbient = value;
-    btl::event::CutsceneDataReader::Read8BitData(*a0, &value, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
     m_bDiffuse = value;
-    btl::event::CutsceneDataReader::Read8BitData(*a0, &value, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
     m_bSpecular = value;
-    return 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 5/54 words differ
-s64 btl::event::CutsceneCmd_Env_brightImmediate::Read(void **a_ppData, btl::event::CutsceneDataHeader const *a_pHeader)
+void btl::event::CutsceneCmd_Env_brightImmediate::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     u8 value;
 
-    ReadBaseData(*a_ppData);
-    btl::event::CutsceneDataReader::Read8BitData(*a_ppData, &m_nBrightness, 1, 1);
-    btl::event::CutsceneDataReader::Read8BitData(*a_ppData, &value, 1, 1);
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &m_nBrightness, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
     m_bField = value;
-    btl::event::CutsceneDataReader::Read8BitData(*a_ppData, &value, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
     m_bUnit = value;
-    btl::event::CutsceneDataReader::Read8BitData(*a_ppData, &value, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
     m_bAmbient = value;
-    btl::event::CutsceneDataReader::Read8BitData(*a_ppData, &value, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
     m_bDiffuse = value;
-    btl::event::CutsceneDataReader::Read8BitData(*a_ppData, &value, 1, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &value, 1, 1);
     m_bSpecular = value;
-    return 0;
 }
 #else
-INCLUDE_ASM(_ZN3btl5event31CutsceneCmd_Env_brightImmediate4ReadEPPvPKNS0_18CutsceneDataHeaderE);
+INCLUDE_ASM(_ZN3btl5event31CutsceneCmd_Env_brightImmediate4ReadERPvPKNS0_18CutsceneDataHeaderE);
 #endif
 
 #endif

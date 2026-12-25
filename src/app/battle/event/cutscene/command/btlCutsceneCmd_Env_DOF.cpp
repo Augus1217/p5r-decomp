@@ -19,45 +19,45 @@ INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Env_DOFD1Ev);
 #endif
 
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Env_DOFD0Ev);
-void btl::event::CutsceneCmd_Env_DOF::Read(void **a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+void btl::event::CutsceneCmd_Env_DOF::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a_pData);
-    btl::event::CutsceneDataReader::Read8BitData(*a_pData, &m_bEnable, 1, 1);
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &m_bEnable, 1, 1);
     if (static_cast<u16>(reinterpret_cast<btlCutsceneHeaderParamBlend const *>(a_pHeader)->version) >= 0xC01)
     {
         m_param[0] = m_bEnable;
         f32 *pParam = reinterpret_cast<f32 *>(&m_param[4]);
-        btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &pParam[0], 4, 1);
+        btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &pParam[0], 4, 1);
         if (pParam[0] > -0.0001f && pParam[0] < 0.0001f)
         {
             pParam[0] = 0.0f;
         }
-        btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &pParam[1], 4, 1);
+        btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &pParam[1], 4, 1);
         if (pParam[1] > -0.0001f && pParam[1] < 0.0001f)
         {
             pParam[1] = 0.0f;
         }
-        btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &pParam[2], 4, 1);
+        btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &pParam[2], 4, 1);
         if (pParam[2] > -0.0001f && pParam[2] < 0.0001f)
         {
             pParam[2] = 0.0f;
         }
-        btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &pParam[3], 4, 1);
+        btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &pParam[3], 4, 1);
         if (pParam[3] > -0.0001f && pParam[3] < 0.0001f)
         {
             pParam[3] = 0.0f;
         }
-        btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &pParam[4], 4, 1);
+        btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &pParam[4], 4, 1);
         if (pParam[4] > -0.0001f && pParam[4] < 0.0001f)
         {
             pParam[4] = 0.0f;
         }
-        btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &m_fFadeInTime, 4, 1);
+        btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fFadeInTime, 4, 1);
         if (m_fFadeInTime > -0.0001f && m_fFadeInTime < 0.0001f)
         {
             m_fFadeInTime = 0.0f;
         }
-        btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, &m_fFadeOutTime, 4, 1);
+        btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fFadeOutTime, 4, 1);
         if (m_fFadeOutTime > -0.0001f && m_fFadeOutTime < 0.0001f)
         {
             m_fFadeOutTime = 0.0f;
@@ -68,7 +68,7 @@ void btl::event::CutsceneCmd_Env_DOF::Read(void **a_pData, btl::event::CutsceneD
     *pFloat74 = 0.0f;
     if (static_cast<u32>(a_pHeader->version) >= 0xD000A00)
     {
-        btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_pData, pFloat74, 4, 1);
+        btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, pFloat74, 4, 1);
     }
 }
 

@@ -8,9 +8,9 @@ INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotPosD1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotPosD0Ev);
 #ifdef NON_MATCHING
 // 7/70 words differ
-s64 btl::event::CutsceneCmd_Unit_rotPos::Read(void **a0, btl::event::CutsceneDataHeader const *a1)
+void btl::event::CutsceneCmd_Unit_rotPos::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    void *&rData = *a0;
+    void *&rData = a_pData;
     f32 x;
     f32 y;
     f32 z;
@@ -34,15 +34,14 @@ s64 btl::event::CutsceneCmd_Unit_rotPos::Read(void **a0, btl::event::CutsceneDat
     m_vTarget.m_Vec.z = z;
     m_vTarget.m_Vec.y = y;
     m_vTarget.m_Vec.x = x;
-    return 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 7/70 words differ
-s64 btl::event::CutsceneCmd_Unit_rotPos::Read(void **a0, btl::event::CutsceneDataHeader const *a1)
+void btl::event::CutsceneCmd_Unit_rotPos::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    void *&rData = *a0;
+    void *&rData = a_pData;
     f32 x;
     f32 y;
     f32 z;
@@ -66,30 +65,29 @@ s64 btl::event::CutsceneCmd_Unit_rotPos::Read(void **a0, btl::event::CutsceneDat
     m_vTarget.m_Vec.z = z;
     m_vTarget.m_Vec.y = y;
     m_vTarget.m_Vec.x = x;
-    return 0;
 }
 
 #else
 #ifdef NON_MATCHING
 // 9/70 words differ
-s64 btl::event::CutsceneCmd_Unit_rotPos::Read(void **a_ppData, btl::event::CutsceneDataHeader const *a_pHeader)
+void btl::event::CutsceneCmd_Unit_rotPos::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     f32 x;
     f32 y;
     f32 z;
 
-    ReadBaseData(*a_ppData);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_ppData, &x, 4, 1);
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &x, 4, 1);
     if (x > -0.0001f && x < 0.0001f)
     {
         x = 0.0f;
     }
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_ppData, &y, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &y, 4, 1);
     if (y > -0.0001f && y < 0.0001f)
     {
         y = 0.0f;
     }
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a_ppData, &z, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &z, 4, 1);
     if (z > -0.0001f && z < 0.0001f)
     {
         z = 0.0f;
@@ -97,10 +95,9 @@ s64 btl::event::CutsceneCmd_Unit_rotPos::Read(void **a_ppData, btl::event::Cutsc
     m_vTarget.m_Vec.x = x;
     m_vTarget.m_Vec.y = y;
     m_vTarget.m_Vec.z = z;
-    return 0;
 }
 #else
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotPos4ReadEPPvPKNS0_18CutsceneDataHeaderE);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_rotPos4ReadERPvPKNS0_18CutsceneDataHeaderE);
 #endif
 
 #endif

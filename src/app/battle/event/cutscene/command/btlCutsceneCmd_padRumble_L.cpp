@@ -130,9 +130,9 @@ INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoadD1Ev);
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoadD0Ev);
 #endif
 
-void btl::event::CutsceneCmd_Fld_objLoad::Read(void** a_pData, btl::event::CutsceneDataHeader* a_pHeader)
+void btl::event::CutsceneCmd_Fld_objLoad::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a_pData);
+    ReadBaseData(a_pData);
 }
 
 #ifdef NON_MATCHING
@@ -252,19 +252,18 @@ INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutD0Ev);
 
 #ifdef NON_MATCHING
 // 4/31 words differ
-s64 btl::event::CutsceneCmd_Env_fadeOut::Read(void **a0, btl::event::CutsceneDataHeader *a1)
+void btl::event::CutsceneCmd_Env_fadeOut::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     u8 flag;
 
-    ReadBaseData(*a0);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_FadeMode, 4, 1);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*a0, &m_FadeTime, 4, 1);
-    btl::event::CutsceneDataReader::Read8BitData(*a0, &flag, 1, 1);
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_FadeMode, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_FadeTime, 4, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &flag, 1, 1);
     m_FadeFlag = flag;
-    return 0;
 }
 #else
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOut4ReadEPPvPNS0_18CutsceneDataHeaderE);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOut4ReadERPvPKNS0_18CutsceneDataHeaderE);
 #endif
 
 void btl::event::CutsceneCmd_Env_fadeOut::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)

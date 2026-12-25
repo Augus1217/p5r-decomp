@@ -45,9 +45,9 @@ INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_stateD1Ev);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_stateD0Ev);
 #endif
 
-void btl::event::CutsceneCmd_Unit_state::Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader)
+void btl::event::CutsceneCmd_Unit_state::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a_pData);
+    ReadBaseData(a_pData);
 }
 
 void btl::event::CutsceneCmd_Unit_state::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)

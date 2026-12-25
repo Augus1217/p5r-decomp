@@ -36,9 +36,9 @@ INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_Unit_WeaponCulledC1Ev);
 
 INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_Unit_WeaponCulledD1Ev);
 INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_Unit_WeaponCulledD0Ev);
-void btl::event::CutsceneCmd_Unit_WeaponCulled::Read(void** a_pData, btl::event::CutsceneDataHeader* a_pHeader)
+void btl::event::CutsceneCmd_Unit_WeaponCulled::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
-    ReadBaseData(*a_pData);
+    ReadBaseData(a_pData);
 }
 
 INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_Unit_WeaponCulled3RunEPNS0_18CutsceneCmdPackageEf);
