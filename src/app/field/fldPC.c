@@ -37,10 +37,33 @@ s32 fldPCCheckSearchLightBlock(fldPCSearchLightWork *a0)
 
 INCLUDE_ASM(fldPCClearSearchLightCount);
 INCLUDE_ASM(fldPCCheckSearchLightHold);
-INCLUDE_ASM(fldPCSyncCopyToSave);
+void fldPCSyncCopyToSave(fldPCSync *a0)
+{
+    if (a0->state == 1)
+    {
+        a0->prevTick = a0->curTick;
+    }
+}
+
 INCLUDE_ASM(fldPCIsIdle);
-INCLUDE_ASM(fldPCSyncCopyFromSave);
-INCLUDE_ASM(fldPCGetEnemyLockOnNo);
+void fldPCSyncCopyFromSave(fldPCSync *a0)
+{
+    if (a0->state == 1)
+    {
+        a0->curTick = a0->prevTick;
+    }
+}
+
+s32 fldPCGetEnemyLockOnNo(fldPCInfo_t *pPCInfo)
+{
+    u32 value = pPCInfo->lastValue;
+    if (value >> 28 == 2)
+    {
+        return value & 0xFFFFFFF;
+    }
+    return -1;
+}
+
 INCLUDE_ASM(fldPCIsFlagSet);
 s32 fldPCIsStealth(fldPCStealthWork *a0)
 {
@@ -101,10 +124,61 @@ bool fldPCIsDown(fldUnitView5E2C *a0)
 }
 
 INCLUDE_ASM(fldPCIsStealthMoveState);
+#ifdef NON_MATCHING
+// 14/15 words differ
+bool fldPCCheckEncountBit8(fldPCInputState *a0)
+{
+    if (!(a0->flags & 1))
+    {
+        return false;
+    }
+    if (a0->mode != 2)
+    {
+        return false;
+    }
+    if (!(a0->flags & 8))
+    {
+        return false;
+    }
+    return (u8)(a0->subMode & ~1) == 2;
+}
+#else
 INCLUDE_ASM(fldPCCheckEncountBit8);
+#endif
+
+#ifdef NON_MATCHING
+// 14/15 words differ
+bool fldPCCheckEncountBit10(fldPCInputState *a0)
+{
+    if (!(a0->flags & 1))
+    {
+        return false;
+    }
+    if (a0->mode != 2)
+    {
+        return false;
+    }
+    if (!(a0->flags & 0x10))
+    {
+        return false;
+    }
+    return (u8)(a0->subMode & ~1) == 2;
+}
+#else
 INCLUDE_ASM(fldPCCheckEncountBit10);
+#endif
+
 INCLUDE_ASM(fldPCCheckHitReady);
-INCLUDE_ASM(fldPCGetCposTargetId);
+s32 fldPCGetCposTargetId(fldPCCposTarget *a0)
+{
+    u32 value = a0->cposTarget;
+    if (value >> 28 == 6)
+    {
+        return value & 0xFFFFFFF;
+    }
+    return -1;
+}
+
 INCLUDE_ASM(fldPCClearCoverBits);
 INCLUDE_ASM(fldPCCheckAttackFlag);
 INCLUDE_ASM(checkWalkStopCondition);
@@ -202,7 +276,11 @@ s32 fldPCCheckAttackEff(gfdTask *a1)
 #endif
 
 INCLUDE_ASM(fldPCSetAttackPreEff);
-INCLUDE_ASM(fldPCCheckAttackPreEff);
+s32 fldPCCheckAttackPreEff(gfdTask *a1)
+{
+    return (a1->workData->pcFlags >> 1) & 1;
+}
+
 INCLUDE_ASM(fldPCSetMeshAttach);
 s32 fldPCCheckHitEff(gfdTask *a1)
 {
@@ -210,7 +288,16 @@ s32 fldPCCheckHitEff(gfdTask *a1)
 }
 
 INCLUDE_ASM(fldPCSetSubMeshAttach);
+#ifdef NON_MATCHING
+// 1/5 words differ
+s32 fldPCCheckHitPreEff(gfdTask *a1)
+{
+    return ((u8)a1->workData->pcState.state >> 1) & 1;
+}
+#else
 INCLUDE_ASM(fldPCCheckHitPreEff);
+#endif
+
 INCLUDE_ASM(fldPCSetEffectAttach);
 #ifdef NON_MATCHING
 // 1/5 words differ
@@ -218,6 +305,7 @@ s32 fldPCCheckHoldFlag(gfdTask *a1)
 {
     return ((u8)a1->workData->pcState.state >> 2) & 1;
 }
+
 #else
 INCLUDE_ASM(fldPCCheckHoldFlag);
 #endif

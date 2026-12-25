@@ -4,23 +4,62 @@
 #include "target/core/src/utility/gfdStream.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/gfdTh.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLParticle.h"
 
 INCLUDE_ASM(gfdEPLBehaviorScaleState);
 INCLUDE_ASM(gfdEmitterBatchRotSpawn);
 INCLUDE_ASM(gfdParticleRotInit);
-INCLUDE_ASM(gfdEPLBehaviorReadRangeParams);
+void gfdEPLBehaviorReadRangeParams(gfdStream *pStream, gfdEPLBehaviorRangeParams *pParams)
+{
+    gfdEPLRangeStreamRead(pStream, &pParams->rangeA);
+    gfdEPLRangeStreamRead(pStream, &pParams->rangeB);
+    gfdEPLRangeStreamRead(pStream, &pParams->rangeC);
+    pParams->baseValue = gfdStreamReadFloat(pStream);
+    if (pStream->header.version >= 0x1104161u) {
+        gfdEPLRangeStreamRead(pStream, (gfdRange *)&pParams->rangeValue);
+    } else {
+        pParams->rangeValue = gfdStreamReadFloat(pStream);
+        pParams->mode = 0;
+    }
+}
+
 INCLUDE_ASM(gfdEPLBehaviorWriteRangeParams);
 INCLUDE_ASM(gfdEPLBehaviorUpdateEmitter);
 INCLUDE_ASM(gfdEPLBehaviorScaleStateWide);
 INCLUDE_ASM(gfdEPLBehaviorSpawnParticleSlot);
 INCLUDE_ASM(gfdEPLBehaviorSpawnParticle);
-INCLUDE_ASM(gfdEPLBehaviorReadPairParams);
+void gfdEPLBehaviorReadPairParams(gfdStream *pStream, gfdEPLBehaviorPairParams *pParams)
+{
+    gfdEPLRangeStreamRead(pStream, &pParams->rangeA);
+    gfdEPLRangeStreamRead(pStream, &pParams->rangeB);
+    pParams->baseValue = gfdStreamReadFloat(pStream);
+    gfdEPLRangeStreamRead(pStream, &pParams->rangeC);
+    pParams->spreadValue = gfdStreamReadFloat(pStream);
+    if (pStream->header.version >= 0x1104161u) {
+        gfdEPLRangeStreamRead(pStream, (gfdRange *)&pParams->pRange);
+        gfdEPLRangeStreamRead(pStream, (gfdRange *)&pParams->randomValue);
+    } else {
+        pParams->pRange = 0;
+        pParams->randomValue = gfdStreamReadFloat(pStream);
+        pParams->flags = 0;
+    }
+}
+
 INCLUDE_ASM(gfdEPLBehaviorWritePairParams);
 INCLUDE_ASM(gfdEPLBehaviorUpdateSubEmitter);
 INCLUDE_ASM(gfdEPLBehaviorScaleStateAlt);
 INCLUDE_ASM(gfdEPLBehaviorSpawnSubParticleSlot);
 INCLUDE_ASM(gfdEPLBehaviorSpawnSubParticle);
-INCLUDE_ASM(gfdEPLBehaviorReadFloatRanges);
+void gfdEPLBehaviorReadFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeParams *pParams)
+{
+    pParams->rangeScale = gfdStreamReadFloat(pStream);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)(pParams + 1));
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)(pParams + 1) + 1);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)(pParams + 1) + 2);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)(pParams + 1) + 3);
+    gfdEPLRangeStreamRead(pStream, (gfdRange *)(pParams + 1) + 4);
+}
+
 s64 gfdEPLBehaviorWriteFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeSaveParams *pParams)
 {
     s32 size = gfdStreamWriteFloat(pStream, pParams->rangeScale);
@@ -37,8 +76,29 @@ INCLUDE_ASM(gfdEPLBehaviorUpdate);
 INCLUDE_ASM(gfdEPLBehaviorSetWholeScale);
 INCLUDE_ASM(gfdEPLBehaviorGetTypeValue);
 INCLUDE_ASM(gfdEPLBehaviorSetEmitterTransform);
-INCLUDE_ASM(gfdEPLBehaviorGetEmitterTransform);
-INCLUDE_ASM(gfdEPLBehaviorReset);
+void gfdEPLBehaviorGetEmitterTransform(gfdEPLBehaviorEmitter *a0, u32 *a1)
+{
+    u32 *pSrc = (u32 *)a0->pMatrix;
+    s32 i;
+    for (i = 0; i < 16; i++) {
+        a1[i] = pSrc[i];
+    }
+}
+
+void gfdEPLBehaviorReset(gfdEPLBehavior *pBehavior)
+{
+    gfdEPLBehaviorCreateParams *pParams = (gfdEPLBehaviorCreateParams *)pBehavior->params;
+    s32 mode;
+    if (pParams->flags & 4) {
+        mode = gfdRand();
+    } else {
+        mode = pParams->mode;
+    }
+    pBehavior->seed = mode;
+    pBehavior->base = mode;
+    pBehavior->dirty |= 2;
+}
+
 s64 gfdEPLBehaviorGetTypeMax(void)
 {
     return 7;

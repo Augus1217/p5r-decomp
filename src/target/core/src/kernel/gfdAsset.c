@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "target/core/src/kernel/gfdAsset.h"
 #include "target/core/src/utility/gfdDelayedProc.h"
+#include "target/core/src/utility/gfdStream.h"
 
 INCLUDE_ASM(gfdAssetRecordNew);
 INCLUDE_ASM(gfdAssetCreateFromMemory);

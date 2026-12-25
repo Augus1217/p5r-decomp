@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "lib/needle/needle/ImplDX11/ShaderMaterialContainerDX11Impl.h"
+#include "lib/needle/needle/DeviceObject.h"
+#include "lib/needle/needle/ImplDX11/StreamingTextureLevel.h"
+#include "lib/needle/needle/ResourceArray.h"
 
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1131ShaderMaterialContainerDX11ImplD1Ev);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1131ShaderMaterialContainerDX11ImplD0Ev);

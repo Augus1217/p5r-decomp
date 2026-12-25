@@ -4,7 +4,14 @@
 #include "target/core/src/utility/gfdProperty.h"
 #include "target/core/src/graphics/gfdNode.h"
 
-INCLUDE_ASM(fldPropertySearh);
+gfdNode *fldPropertySearh(gfdNode *pNode, char *pString)
+{
+    u32 a;
+    u32 b;
+
+    return (gfdNode *)findHierarchyRecursive(pNode, (u64)pString, (u64)&a, (u64)&b, 1);
+}
+
 INCLUDE_ASM(findHierarchyRecursive);
 gfdItemArray *fldPropertyGetPropList(gfdNode *pNode)
 {
@@ -63,6 +70,7 @@ void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray
         collectLodCameraDistHierarchyRecursive(pChild, pArray, 0);
     }
 }
+
 #else
 INCLUDE_ASM(collectLodCameraDistHierarchyRecursive);
 #endif
@@ -81,7 +89,38 @@ gfdItemArray *fldPropertyGetDoorPropList(gfdNode *pNode)
     return NULL;
 }
 
+#ifdef NON_MATCHING
+// 7/33 words differ
+void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+{
+    gfdPropertyChunk *pChunk;
+    gfdNode *pChild;
+
+    if (pNode->link.terminate != 0 && (root & 1) == 0)
+    {
+        return;
+    }
+    {
+        if (pNode->property)
+        {
+            pChunk = gfdPropertyFind(pNode->property, "fldDoorObject");
+            if (pChunk)
+            {
+                gfdItemArrayNewEntry_ret_t *pEntry = gfdItemArrayNewEntry(pArray, 0);
+
+                *(s32 *)&pEntry->pEntry = pChunk->value;
+            }
+        }
+        for (pChild = pNode->link.child; pChild; pChild = pChild->link.next)
+        {
+            collectDoorHierarchyRecursive(pChild, pArray, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM(collectDoorHierarchyRecursive);
+#endif
+
 gfdItemArray *fldPropertyGetBoxPropList(gfdNode *pNode)
 {
     gfdItemArray *pArray = gfdItemArrayCreateHint(10, 8, NULL, 0xFF000007);
@@ -97,7 +136,28 @@ gfdItemArray *fldPropertyGetBoxPropList(gfdNode *pNode)
     return NULL;
 }
 
+#ifdef NON_MATCHING
+// 2/26 words differ
+void collectBoxHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+{
+    gfdNode *pChild;
+
+    if (pNode->property && gfdPropertyFind(pNode->property, "fldRoofVolumeBoundingBox"))
+    {
+        gfdItemArrayNewEntry(pArray, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
+    }
+    else
+    {
+        for (pChild = pNode->link.child; pChild; pChild = pChild->link.next)
+        {
+            collectBoxHierarchyRecursive(pChild, pArray, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM(collectBoxHierarchyRecursive);
+#endif
+
 gfdItemArray *fldPropertyGetEncountPropList(gfdNode *pNode)
 {
     gfdItemArray *pArray = gfdItemArrayCreateHint(10, 16, NULL, 0xFF000007);
@@ -113,7 +173,37 @@ gfdItemArray *fldPropertyGetEncountPropList(gfdNode *pNode)
     return NULL;
 }
 
+#ifdef NON_MATCHING
+// 2/35 words differ
+void collectEncHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+{
+    gfdPropertyChunk *pChunk;
+    gfdItemArrayNewEntry_ret_t *pEntry;
+    gfdNode *pChild;
+
+    if (pNode->property)
+    {
+        pChunk = gfdPropertyFind(pNode->property, "fldLookatPoint");
+        if (pChunk)
+        {
+            pEntry = gfdItemArrayNewEntry(pArray, 0);
+            pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
+            *(s32 *)pEntry->unk8 = 1137180672;
+            if (pChunk->kind == 2)
+            {
+                *(s32 *)pEntry->unk8 = pChunk->value;
+            }
+        }
+    }
+    for (pChild = pNode->link.child; pChild; pChild = pChild->link.next)
+    {
+        collectEncHierarchyRecursive(pChild, pArray, 0);
+    }
+}
+#else
 INCLUDE_ASM(collectEncHierarchyRecursive);
+#endif
+
 INCLUDE_ASM(fldPropertyGetHitObjectPropList);
 INCLUDE_ASM(collectHitObjectHierarchyRecursive);
 INCLUDE_ASM(fldPropertyFreeHitObject);
@@ -158,11 +248,25 @@ void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char
         }
     }
 }
+
 #else
 INCLUDE_ASM(collectGimmickHierarchyRecursive);
 #endif
 
-INCLUDE_ASM(fldPropertyCreateMementosItems);
+gfdItemArray *fldPropertyCreateMementosItems(gfdNode *pNode)
+{
+    gfdItemArray *pArray = gfdItemArrayCreateHint(10, 16, NULL, 0xFF000007);
+
+    gfdNodeEvaluateWorldTransform(pNode);
+    fldPropertyAddMementosItems((fldPropertyObj *)pNode, pArray, true);
+    if (pArray->count > 0)
+    {
+        return pArray;
+    }
+    gfdItemArrayRelease(pArray);
+    return NULL;
+}
+
 #ifdef NON_MATCHING
 // 8/34 words differ
 void fldPropertyAddMementosItems(fldPropertyObj *a0, gfdItemArray *a1, bool a3)
@@ -189,6 +293,7 @@ void fldPropertyAddMementosItems(fldPropertyObj *a0, gfdItemArray *a1, bool a3)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fldPropertyAddMementosItems);
 #endif
@@ -206,7 +311,20 @@ char fldPropertyGetPhysicsPropList(gfdNode *pNode, fldPropPhysics_t *pProp)
 
 INCLUDE_ASM(collectPhysicsHierarchyRecursive);
 INCLUDE_ASM(fldMaskObjectAssignNodeMDT);
-INCLUDE_ASM(fldPropertyCollectSemi);
+gfdItemArray *fldPropertyCollectSemi(gfdNode *pNode)
+{
+    gfdItemArray *pArray = gfdItemArrayCreateHint(10, 16, NULL, 0xFF000007);
+
+    gfdNodeEvaluateWorldTransform(pNode);
+    fldPropertyAddSemiItems((fldPropertyObj *)pNode, pArray, true);
+    if (pArray->count > 0)
+    {
+        return pArray;
+    }
+    gfdItemArrayRelease(pArray);
+    return NULL;
+}
+
 INCLUDE_ASM(fldPropertyAddSemiItems);
 INCLUDE_ASM(fldPropertyFindKindObj);
 INCLUDE_ASM(fldPropertyFindLeaf);

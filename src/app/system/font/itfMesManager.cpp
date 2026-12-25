@@ -170,7 +170,13 @@ INCLUDE_ASM(itfMesManagerCanAdvance);
 INCLUDE_ASM(itfMesManagerSetMesLock);
 INCLUDE_ASM(itfMesManagerClearMesLock);
 INCLUDE_ASM(itfMesManagerClearBacklog);
-INCLUDE_ASM(itfMesManagerNoop);
+void itfMesManagerNoop(void)
+{
+    if (itfGameData) {
+        itfBacklogNop();
+    }
+}
+
 INCLUDE_ASM(itfMesManagerDrawBacklog);
 INCLUDE_ASM(itfMesMngBacklogDrawStart);
 void itfMesMngBacklogDrawEnd(void)
@@ -182,12 +188,22 @@ INCLUDE_ASM(j_itfBacklogDrawCheck);
 INCLUDE_ASM(itfMesManagerBacklogEventShow);
 INCLUDE_ASM(itfMesManagerBacklogEventHide);
 INCLUDE_ASM(itfMesManagerBacklogEventReset);
-INCLUDE_ASM(itfMesManagerVoiceCreate);
+void itfMesManagerVoiceCreate(s32 a1)
+{
+    itfBacklogVoiceSetBank((itfBacklogOwner *)itfGameData, a1);
+}
+
 INCLUDE_ASM(itfMesManagerVoiceDestroy);
 INCLUDE_ASM(itfMesManagerChatStart);
 INCLUDE_ASM(itfMesMngChatStartOneTime);
 INCLUDE_ASM(itfMesMngChatStop);
-INCLUDE_ASM(itfMesMngChatClear);
+void itfMesMngChatClear(void)
+{
+    if (itfMesManagerRootPtr) {
+        itfChatClear((itfChat_s *)itfMesManagerRootPtr);
+    }
+}
+
 INCLUDE_ASM(itfMesManagerSetHoldFlag);
 INCLUDE_ASM(itfMesMngChatDrawStart);
 void itfMesMngChatDrawEnd(void)
@@ -222,9 +238,17 @@ INCLUDE_ASM(frFontSearchTag);
 INCLUDE_ASM(itfMesManagerDrawBacklogEntry);
 INCLUDE_ASM(itfMesManagerEnableBacklogDraw);
 INCLUDE_ASM(itfMsgSetNetWaitAnim);
-INCLUDE_ASM(itfMsgHideNetWaitAnim);
+void itfMsgHideNetWaitAnim(void)
+{
+    itfMsgNetWaitAnimState = 78;
+}
+
 INCLUDE_ASM(itfMsgSetNetWaitMode);
-INCLUDE_ASM(itfMsgResetNetWaitMode);
+void itfMsgResetNetWaitMode(void)
+{
+    itfMsgNetWaitMode = 78;
+}
+
 INCLUDE_ASM(itfMsgHasMatchingEntry);
 INCLUDE_ASM(_ZN11itfMenuTaskD1Ev);
 INCLUDE_ASM(_ZN11itfMenuTaskD0Ev);

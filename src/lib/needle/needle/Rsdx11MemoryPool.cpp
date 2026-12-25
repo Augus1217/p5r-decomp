@@ -36,8 +36,36 @@ INCLUDE_ASM(_ZN2hh6needle18Rsdx11GetLocalAttrEP19needleLocalAttr_tagPKcj);
 INCLUDE_ASM(_ZN2hh6needle22nxGfxInputLayoutCreateEljllPP18needleResource_tag);
 INCLUDE_ASM(_ZN2hh6needle20GetMeshListEntryInfoEjPjS1_Pb);
 INCLUDE_ASM(_ZN2hh6needle16GetMeshListEntryEiPjPb);
+#ifdef NON_MATCHING
+// 6/9 words differ
+s32 hh::needle::GetImagePitch(s32 a0)
+{
+    s32 index = a0 - 39;
+
+    if (static_cast<u32>(index) <= 19) {
+        return needleImagePitchTable[index];
+    }
+    return 4;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle13GetImagePitchEi);
+#endif
+
+#ifdef NON_MATCHING
+// 6/9 words differ
+s32 hh::needle::GetImageTall(s32 a0)
+{
+    s32 index = a0 - 39;
+
+    if (static_cast<u32>(index) <= 19) {
+        return needleImageTallTable[index];
+    }
+    return 4;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle12GetImageTallEi);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle13IsTiledFormatEi);
 INCLUDE_ASM(_ZN2hh6needle17GetImageBlockSizeEi);
 INCLUDE_ASM(_ZN2hh6needle17GetImageAlignmentEP19needleImageDesc_tag);

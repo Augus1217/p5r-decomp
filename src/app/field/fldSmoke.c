@@ -52,11 +52,19 @@ s64 fldSmokeBallTaskUpdate(gfdTask *a1, f32 a2)
         return 0;
     }
 }
+
 #else
 INCLUDE_ASM(fldSmokeBallTaskUpdate);
 #endif
 
-INCLUDE_ASM(fldSmokeBallTaskRelease);
+void fldSmokeBallTaskRelease(gfdTask *a0)
+{
+    fldSmokeBallEndWork *work = (fldSmokeBallEndWork *)a0->workData;
+
+    fldSmokeBallRestoreUnit(work);
+    gfdMemFree(work);
+}
+
 INCLUDE_ASM(fldUnqActionSetParam);
 s32 fldUnqActionIsDone(gfdTask *a1)
 {
@@ -72,6 +80,7 @@ s32 fldUnqActionIsPaused(gfdTask *a1)
     fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)a1->workData;
     return (work->flags & 4) != 0;
 }
+
 #else
 INCLUDE_ASM(fldUnqActionIsPaused);
 #endif
@@ -93,6 +102,7 @@ void fldUnqActionSetPaused(gfdTask *a0, bool a1)
     u16 flags = work->flags & 0x7FFF;
     work->flags = paused | flags;
 }
+
 #else
 INCLUDE_ASM(fldUnqActionSetPaused);
 #endif
@@ -121,4 +131,10 @@ INCLUDE_ASM(fldSmokeBallUpdateState);
 INCLUDE_ASM(fldSmokeBallRestoreUnit);
 INCLUDE_ASM(fldWeatherStart);
 INCLUDE_ASM(fldNoop_1);
-INCLUDE_ASM(fldWeatherEnd);
+void fldWeatherEnd(gfdTask *a0)
+{
+    gfdTask **work = (gfdTask **)a0->workData;
+
+    gfdTaskKill(*work);
+    gfdMemFree(work);
+}

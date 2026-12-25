@@ -1,13 +1,35 @@
 #include "include_asm.h"
 #include "app/graphics/sprite/sprMain.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/graphics/sprite/sprFile.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(sprMainIsHandleValid);
 INCLUDE_ASM(sprMainGetFileName);
 INCLUDE_ASM(sprMainGetFileInfo);
 INCLUDE_ASM(sprMainFindSpriteHandle);
 INCLUDE_ASM(sprMainGetSpriteEntry);
-INCLUDE_ASM(sprCreateHandleFromPath);
+sprWork_s *sprCreateHandleFromPath(char *a_strFilePath)
+{
+    u32 fileHandle = sprFileAddFileFromPath(a_strFilePath);
+    if (fileHandle) {
+        if (sprFileCheckAddFile(fileHandle) & 1) {
+            sprMainSpriteTexBlock *pBlock = (sprMainSpriteTexBlock *)gfdMemAllocCore(1376);
+            if (pBlock) {
+                gfdDevMemSetZero(pBlock, 1376);
+                pBlock->spriteId = fileHandle;
+                sprMainList *pList = (sprMainList *)gfdMemAllocCore(1008);
+                gfdDevMemSetZero(pList, 1008);
+                pList->pHead = (s64)pList;
+                pList->pTail = (s64)pBlock;
+                return (sprWork_s *)pList;
+            }
+        }
+        sprFileDelete(fileHandle);
+    }
+    return nullptr;
+}
+
 INCLUDE_ASM(sprMainCreateHandle);
 INCLUDE_ASM(sprCreateHandleFromData);
 INCLUDE_ASM(sprCreateHandleClone);
@@ -188,7 +210,15 @@ INCLUDE_ASM(sprInitSprite);
 INCLUDE_ASM(sprMainSetSpriteParams);
 INCLUDE_ASM(j_sprMainSetSpriteParams);
 INCLUDE_ASM(sprMainCheckRender3D);
-INCLUDE_ASM(sprMainGetHandleStretchLength);
+s32 sprMainGetHandleStretchLength(sprMainSpriteInstance *a0)
+{
+    sprMainSpriteTexBlock *pBlock = (sprMainSpriteTexBlock *)a0->pResource;
+    if (pBlock) {
+        return pBlock->spriteId;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(sprMainGetSpriteListResourceWidth);
 INCLUDE_ASM(sprMainGetSpriteListResourceHeight);
 INCLUDE_ASM(sprMainSetSpriteBlendMode);

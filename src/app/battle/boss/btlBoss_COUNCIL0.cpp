@@ -1,9 +1,29 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_COUNCIL0.h"
+#include "app/battle/gfw/src/core/gfwActor.h"
+#include "app/battle/gfw/src/core/gfwEffect.h"
+#include "app/battle/boss/btlBoss.h"
 
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL04LoadEPNS_7PackageEc);
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5ActorEEaSERKS2_);
+#ifdef NON_MATCHING
+// 12/22 words differ
+bool btl::boss::COUNCIL0::IsReady()
+{
+    gfw::Actor *pActor = (gfw::Actor *)m_pTextureActor;
+    if (pActor && !pActor->IsReady()) {
+        return false;
+    }
+    gfw::Effect *pEffect = (gfw::Effect *)m_pAuraEffect;
+    if (pEffect && !gfwEffectIsReady(pEffect)) {
+        return false;
+    }
+    return btlBossIsActive();
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL07IsReadyEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL010InitializeEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL023CreateFormationFilenameEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL09SortOrderElP19btlBossUnitList_tag);
@@ -21,7 +41,11 @@ INCLUDE_ASM(_ZN3btl4boss8COUNCIL029ChangeSkillExtensionAnimationElP32btlBossCoun
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL018GetSkillShotTimingElP32btlBossCouncil0ShotTimingArg_tagt);
 INCLUDE_ASM(btlBossCouncil0AssignFormationPointer);
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL06UpdateEP32btlBossCouncil0AffectRequest_tag);
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL011GetBossFlagEv);
+bool btl::boss::COUNCIL0::GetBossFlag()
+{
+    return true;
+}
+
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL015CalculateCameraEPNS_7PackageEP28btlBossCouncil0CameraArg_tagif);
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL05StartEP34btlBossCouncil0CylinderRequest_tag);
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL013GetEnemyScaleEP32btlBossCouncil0CylinderShape_tagP31btlBossCouncil0CylinderAnim_tag);
@@ -33,7 +57,22 @@ INCLUDE_ASM(_ZN3btl4boss8COUNCIL016IsPlayerUnitPairEP32btlBossCouncil0TargetRequ
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL014CreateCutsceneEP27btlBossCOUNCIL0Cutscene_tag);
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL013UpdatePackageEPNS_7PackageEP29btlBossCouncil0CameraUnit_tag);
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL033CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+#ifdef NON_MATCHING
+// 4/7 words differ
+bool btl::boss::COUNCIL0::IsOwnEnemy(btlBossCouncil0SceneRequest *a0)
+{
+    bool own = true;
+    if (a0->commandId == 849) {
+        own = false;
+    } else if (a0->commandId == 782) {
+        own = false;
+    }
+    return own;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL010IsOwnEnemyEP31btlBossCouncil0SceneRequest_tag);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL017GetHelperPositionEP27btlBossCouncil0Position_tagP33btlBossCouncil0PositionTarget_tag);
 INCLUDE_ASM(_ZN3btl5phase10CameraEdit10FiberEntryEPv);
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL0D1Ev);

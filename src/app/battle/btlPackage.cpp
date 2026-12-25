@@ -6,6 +6,8 @@
 #include "app/resource/resrcApp.h"
 #include "app/battle/btlFormation.h"
 #include "app/battle/gfw/src/core/gfwEffect.h"
+#include "app/battle/talk/btlTalk.h"
+#include "app/community/cmmMiscComplete.h"
 
 INCLUDE_ASM(_ZN3btl7PackageC1Ev);
 s64 btl::Package::InvalidReinforcementCount()
@@ -134,6 +136,7 @@ gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gf
     m_p = src.m_p;
     return *this;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5PhaseEEaSERKS3_);
 #endif
@@ -219,15 +222,55 @@ INCLUDE_ASM(_ZN3btl7Package19RemoveSkillTimelineEN3gfw12SmartPointerINS_5Skill8T
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5Skill8TimelineEEEE9RemovePosERPv);
 INCLUDE_ASM(_ZN3btl7Package9SortOrderEv);
 INCLUDE_ASM(_ZN3btl7Package18UpdateStandbyOrderEv);
-INCLUDE_ASM(_ZN3btl7Package15HasSeriesMemberEv);
-INCLUDE_ASM(_ZN3btl7Package15AddSeriesMemberEi);
+bool btl::Package::HasSeriesMember()
+{
+    s64 index = m_Action.b[8];
+    return index != 2 && m_Action.w[index] != -1;
+}
+
+s64 btl::Package::AddSeriesMember(s32 a0)
+{
+    s64 index = 0;
+    if (m_Action.w[0] != -1)
+    {
+        index = 1;
+        if (m_Action.w[1] != -1)
+        {
+            index = 2;
+        }
+    }
+    m_Action.w[index] = a0;
+    return (s64)this;
+}
+
+#ifdef NON_MATCHING
+// 2/4 words differ
+void btl::Package::ResetTarget()
+{
+    m_Action.b[8] = 0;
+    m_Action.w[0] = -1;
+    m_Action.w[1] = -1;
+}
+#else
 INCLUDE_ASM(_ZN3btl7Package11ResetTargetEv);
+#endif
+
 void btl::Package::SetReinforcementCount(s32 count)
 {
     m_ReinforcementCount = count;
 }
 
-INCLUDE_ASM(_ZN3btl7Package15GetNextSerialIdEv);
+s32 btl::Package::GetNextSerialId()
+{
+    s32 id = m_IsEnabled + 1;
+    if (id == 0)
+    {
+        id = 1;
+    }
+    m_IsEnabled = id;
+    return id;
+}
+
 INCLUDE_ASM(_ZN3btl7Package15GetLevelAverageEtj);
 INCLUDE_ASM(_ZN3btl7Package15GetParamAverageEttj);
 INCLUDE_ASM(_ZN3btl7Package10CreateTalkEv);
@@ -275,6 +318,7 @@ s64 btl::Package::EndMissionListPanel()
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7Package19EndMissionListPanelEv);
 #endif
@@ -372,7 +416,18 @@ s64 btl::Package::ReleasePartyResources()
 
 INCLUDE_ASM(_ZN3btl7Package24IsPartyResourcesReleasedEv);
 INCLUDE_ASM(_ZN3btl7Package11SetPartyIDsEv);
-INCLUDE_ASM(btlActorSetCulled);
+void btlActorSetCulled(btlPackageWork *a0, char a1)
+{
+    if (a0->count != 0 && a0->isValid != 0)
+    {
+        gfw::Actor *pActor = (gfw::Actor *)a0->pActor;
+        if (pActor != nullptr)
+        {
+            pActor->SetCulled(a1 & 1);
+        }
+    }
+}
+
 INCLUDE_ASM(_ZN3btl7Package23CreateMorganaCarTextureEe);
 INCLUDE_ASM(_ZN3btl7Package24SetMorganaCarTextureNameEv);
 INCLUDE_ASM(_ZN3btl7Package9CanHoldUpEv);
@@ -414,6 +469,7 @@ s64 btl::Package::IsAIEffectAnimationEnd()
 {
     return ((gfw::Effect *)*(void **)&m_AIWork[9])->IsAnimationEnd();
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7Package22IsAIEffectAnimationEndEv);
 #endif
@@ -426,7 +482,13 @@ s64 btl::Package::StartAISecondEffect()
     return (s64)this;
 }
 
-INCLUDE_ASM(_ZN3btl7Package9ResetFadeEv);
+s64 btl::Package::ResetFade()
+{
+    field_6d0 = 1;
+    *(u16 *)&m_AIWork[31] = 0;
+    return (s64)this;
+}
+
 INCLUDE_ASM(_ZN3btl7Package11AdvanceFadeEv);
 s64 btl::Package::StartFadeIn()
 {
@@ -434,9 +496,24 @@ s64 btl::Package::StartFadeIn()
     return (s64)this;
 }
 
-INCLUDE_ASM(_ZN3btl7Package14StartTimedFadeEf);
+s64 btl::Package::StartTimedFade(f32 a0)
+{
+    m_Elapsed = 0.0f;
+    m_Duration = a0;
+    m_State = 3;
+    return (s64)this;
+}
+
 INCLUDE_ASM(btlUnitFindRanked);
-INCLUDE_ASM(btlIsFlagSetEither);
+bool btlIsFlagSetEither(void)
+{
+    if (cmmFuncIsEnable(266))
+    {
+        return true;
+    }
+    return cmmFuncIsEnable(267);
+}
+
 INCLUDE_ASM(_ZN3btl7Package23SetCameraControlEnabledEb);
 INCLUDE_ASM(soundManagerChkBgmPlay);
 INCLUDE_ASM(_ZN3btl7Package19GetBattleSpeedScaleEv);

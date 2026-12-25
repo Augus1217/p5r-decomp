@@ -4,6 +4,7 @@
 #include "app/community/cmmEvent.h"
 #include "app/event/evtMisc.h"
 #include "app/event/evtFileCommand.h"
+#include "app/calendar/cldGood.h"
 
 void evtWorkReset(s64 a0, evtCmdWork *a1)
 {
@@ -24,7 +25,17 @@ void evtWorkReset(s64 a0, evtCmdWork *a1)
 }
 
 INCLUDE_ASM(evtWorkLoadArgs);
-INCLUDE_ASM(evtWorkSaveArgs);
+void evtWorkSaveArgs(void *a0, evtWorkSaveCmd *a1, u8 a2)
+{
+    evtArgValues *pValues = a1->pArgValues;
+    u32 index = 0;
+
+    evtMiscSetUInt32(a0, &index, pValues->field_0, a2);
+    evtMiscSetUInt32(a0, &index, pValues->first, a2);
+    evtMiscSetUInt32(a0, &index, pValues->second, a2);
+    evtMiscSetUInt32(a0, &index, pValues->third, a2);
+}
+
 INCLUDE_ASM(evtGameSettingApply);
 INCLUDE_ASM(evtInterfaceIsReady);
 
@@ -46,7 +57,17 @@ void evtWorkResetHead(s64 a0, evtCmdWork *a1)
 }
 
 INCLUDE_ASM(evtWorkLoadArgsCopy);
-INCLUDE_ASM(evtWorkSaveArgsCopy);
+void evtWorkSaveArgsCopy(void *a0, evtSaveArgCopy *a1, u8 a2)
+{
+    evtArgValues *pArgs = a1->pArgs;
+    u32 index = 0;
+
+    evtMiscSetUInt32(a0, &index, pArgs->field_0, a2);
+    evtMiscSetUInt32(a0, &index, pArgs->first, a2);
+    evtMiscSetUInt32(a0, &index, pArgs->second, a2);
+    evtMiscSetUInt32(a0, &index, pArgs->third, a2);
+}
+
 INCLUDE_ASM(evtBattleStart);
 INCLUDE_ASM(evtBattleIsIdle);
 INCLUDE_ASM(j_cmmEventPoemRequestFadeOut);
@@ -68,9 +89,42 @@ void evtWorkResetInit(s64 a0, evtCmdWork *a1)
 }
 
 INCLUDE_ASM(evtWorkLoadArgsSync);
-INCLUDE_ASM(evtWorkSaveArgsSync);
+void evtWorkSaveArgsSync(void *a0, evtSaveArgSync *a1, u8 a2)
+{
+    evtArgValues *pArgs = a1->pArgs;
+    u32 index = 0;
+
+    evtMiscSetUInt32(a0, &index, pArgs->field_0, a2);
+    evtMiscSetUInt32(a0, &index, pArgs->first, a2);
+    evtMiscSetUInt32(a0, &index, pArgs->second, a2);
+    evtMiscSetUInt32(a0, &index, pArgs->third, a2);
+}
+
 INCLUDE_ASM(evtCldRun);
+#ifdef NON_MATCHING
+// 13/24 words differ
+bool evtCldIsDone(evtCldDoneQueryContext *a0)
+{
+    s32 state = *(s32 *)(a0->pTarget->pData + 4);
+
+    if (state == 3) {
+        if (!(cldGoodGaugeCheckEnd() & 1)) {
+            return false;
+        }
+    } else if (state == 2) {
+        if (!cldGoodGaugeIsEnded()) {
+            return false;
+        }
+    } else if (state == 1) {
+        if (!(cldGoodGaugeIsDone() & 1)) {
+            return false;
+        }
+    }
+    return true;
+}
+#else
 INCLUDE_ASM(evtCldIsDone);
+#endif
 
 void evtNoopCopy(s64 arg)
 {

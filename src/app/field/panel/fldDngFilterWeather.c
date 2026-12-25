@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/field/panel/fldDngFilterWeather.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldDngFilterCheck);
 INCLUDE_ASM(fldWeatherSet);

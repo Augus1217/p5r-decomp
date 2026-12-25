@@ -2,6 +2,7 @@
 #include "app/event/evtFile.h"
 #include "app/utility/utlList.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/resource/resrcApp.h"
 
 void evtFileLeadingStub()
 {
@@ -25,7 +26,14 @@ s32 evtFileIsValidHandle(evtFileWork_s *a0)
 INCLUDE_ASM(evtFileGetCurrentHandle);
 INCLUDE_ASM(evtFileSetCurrentHandle);
 INCLUDE_ASM(evtFileGetGfdSceneNo);
-INCLUDE_ASM(evtFileClampSkyIndex);
+s32 evtFileClampSkyIndex(u32 index)
+{
+    if (index >= 6) {
+        return 6;
+    }
+    return index;
+}
+
 INCLUDE_ASM(evtFileGetGfdRenderPrio);
 INCLUDE_ASM(evtFileUpdateHeaderFromResource);
 INCLUDE_ASM(evtFileUpdatePathFromName);
@@ -68,22 +76,85 @@ INCLUDE_ASM(evtFileApplyAssetByIdOnce);
 INCLUDE_ASM(evtFileAssetReleaseResrc);
 INCLUDE_ASM(evtFileAssetReleaseById);
 INCLUDE_ASM(evtFileAssetIsValidResrc);
+#ifdef NON_MATCHING
+// 2/2 words differ
+s32 evtFileGetMajorID(evtFileWork_s *a0)
+{
+    evtFileHeader_t *header = NULL;
+    if (a0->pAddr == a0) {
+        header = &a0->Header;
+    }
+    return (u16)header->MajorID;
+}
+#else
 INCLUDE_ASM(evtFileGetMajorID);
+#endif
+
+#ifdef NON_MATCHING
+// 2/2 words differ
+s32 evtFileGetMinorID(evtFileWork_s *a0)
+{
+    evtFileHeader_t *header = NULL;
+    if (a0->pAddr == a0) {
+        header = &a0->Header;
+    }
+    return (u16)header->MinorID;
+}
+#else
 INCLUDE_ASM(evtFileGetMinorID);
+#endif
+
 INCLUDE_ASM(evtFileGetHeaderType);
 INCLUDE_ASM(evtFileCheckHeaderFlag);
 INCLUDE_ASM(evtFileGetTotalFrame);
 INCLUDE_ASM(evtFileGetFrameRate);
 INCLUDE_ASM(evtFileGetBaseFps);
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 evtFileGetStartFrame(evtFileWork_s *a0)
+{
+    if (a0) {
+        if (a0->pAddr == a0) {
+            return (u16)a0->Header.StartFrame;
+        }
+        return 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(evtFileGetStartFrame);
+#endif
+
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 evtFileGetLetterBoxInFrame(evtFileWork_s *result)
+{
+    if (result) {
+        if (result->pAddr == result) {
+            return (u16)result->Header.LetterBoxInFrame;
+        }
+        return 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(evtFileGetLetterBoxInFrame);
+#endif
+
 INCLUDE_ASM(evtFileEnvironmentApplySceneInit);
 gfdEnvironment *evtFileGetInitEnv(evtFileWork_s *a_hFile)
 {
     return &a_hFile->InitEnv;
 }
 
-INCLUDE_ASM(evtFileGetRegisterAssetNums);
+s32 evtFileGetRegisterAssetNums(evtFileWork_s *a0)
+{
+    if (a0 && a0->pAddr == a0) {
+        return utlListGetNodeNum((utlListWork_s *)a0->nodeList);
+    }
+    return 0;
+}
+
 evtFileAssetListData_s *evtFileGetAssetHandle(evtFileWork_s *a_hFile, u32 a_AssetID)
 {
     utlListNodeWork_s *pNode;
@@ -121,7 +192,14 @@ INCLUDE_ASM(evtFileAssetGetIDFromIndex);
 INCLUDE_ASM(evtFileFindAssetListData);
 INCLUDE_ASM(evtFileFindResrcHandle);
 INCLUDE_ASM(evtFileAssetGetResrc);
-INCLUDE_ASM(evtFileAssetGetMesh);
+gfdMesh *evtFileAssetGetMesh(evtFileAssetListData_s *a_hAsset)
+{
+    if (a_hAsset && (a_hAsset->Flags & 0x40000005) == 5 && (a_hAsset->pResrc->stat & 1) != 0) {
+        return appResrcGetMesh((appResrcUnit *)a_hAsset->pResrc);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(evtFileAssetGetNode);
 INCLUDE_ASM(evtFileAssetGetCamera);
 INCLUDE_ASM(evtFileAssetRegister);
@@ -137,9 +215,23 @@ u32 fldCrowdUnitGetCount(evtFileAssetRef *a0)
 }
 
 INCLUDE_ASM(evtFileSetAssetFlags);
-INCLUDE_ASM(evtFileGetAssetEndFrame);
+f32 evtFileGetAssetEndFrame(evtFileAssetListData_s *a1)
+{
+    if (a1) {
+        return a1->fadeAlpha;
+    }
+    return 0.0f;
+}
+
 INCLUDE_ASM(evtFileSetAssetStartTime);
-INCLUDE_ASM(evtFileGetAssetStartFrame);
+f32 evtFileGetAssetStartFrame(evtFileAssetListData_s *a1)
+{
+    if (a1) {
+        return a1->fadeTime;
+    }
+    return 0.0f;
+}
+
 INCLUDE_ASM(evtFileSetAssetPlayerId);
 INCLUDE_ASM(evtFileAssetGetTranslate);
 INCLUDE_ASM(evtFileAssetSetTranslate);
@@ -182,13 +274,28 @@ u32 evtFileAssetGetLatestRotateCommandID(evtFileAssetListData_s *a_hAsset)
     return 0;
 }
 
-INCLUDE_ASM(evtFileAssetSetLatestRotateCommandID);
+char evtFileAssetSetLatestRotateCommandID(evtFileAssetListData_s *a_hAsset, u32 a_CommandID)
+{
+    if (a_hAsset) {
+        a_hAsset->LatestRotateCommandID = a_CommandID;
+        return 1;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(evtFileSetFieldObjectVisible);
 INCLUDE_ASM(evtFileAssetGetColor);
 INCLUDE_ASM(evtFileAssetSetColor);
 INCLUDE_ASM(evtFileAssetGetTransparencyMode);
 INCLUDE_ASM(evtFileAssetSetTransparencyMode);
-INCLUDE_ASM(evtFileAssetGetLatestColorCommandID);
+s32 evtFileAssetGetLatestColorCommandID(evtFileAssetListData_s *result)
+{
+    if (result) {
+        return result->LatestColorCommandID;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(evtFileAssetSetLatestColorCommandID);
 INCLUDE_ASM(evtFileAssetSetRenderPrio);
 INCLUDE_ASM(evtFileAssetSetBlendType);
@@ -225,7 +332,14 @@ INCLUDE_ASM(evtFileUpdateFieldMove);
 INCLUDE_ASM(evtFileResetLookAtRate);
 INCLUDE_ASM(evtFileAddAssetData);
 INCLUDE_ASM(evtFileSortAssetList);
-INCLUDE_ASM(evtFileGetRegisterCommandNums);
+s32 evtFileGetRegisterCommandNums(evtFileWork_s *a0)
+{
+    if (a0 && a0->pAddr == a0) {
+        return utlListGetNodeNum((utlListWork_s *)a0->idList);
+    }
+    return 0;
+}
+
 INCLUDE_ASM(evtFileGetCommandIndexFromID);
 evtFileGetCommandData_ret_t *evtFileGetCommandData(evtFileWork_s *a0, u64 a1)
 {

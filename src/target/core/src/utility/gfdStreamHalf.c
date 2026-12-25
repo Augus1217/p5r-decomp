@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "target/core/src/utility/gfdStreamHalf.h"
 #include "target/core/src/utility/gfdStream.h"
+#include "target/core/src/utility/gfdStreamWrite.h"
 
 INCLUDE_ASM(gfdStreamReadU16s);
 s64 gfdStreamWriteU16s(gfdStream *a1, u16 *a2)

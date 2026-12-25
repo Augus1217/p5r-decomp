@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btCollisionDispatcher.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btCollisionObject.h"
 
 INCLUDE_ASM(_ZN21btCollisionDispatcherC1EP24btCollisionConfiguration);
 INCLUDE_ASM(_ZN21btCollisionDispatcher19defaultNearCallbackER16btBroadphasePairRS_RK16btDispatcherInfo);
@@ -10,7 +11,13 @@ INCLUDE_ASM(_ZN21btCollisionDispatcher14getNewManifoldEPvS0_);
 INCLUDE_ASM(_ZN21btCollisionDispatcher13clearManifoldEP20btPersistentManifold);
 INCLUDE_ASM(_ZN21btCollisionDispatcher15releaseManifoldEP20btPersistentManifold);
 INCLUDE_ASM(_ZN21btCollisionDispatcher13findAlgorithmEP17btCollisionObjectS1_P20btPersistentManifold);
-INCLUDE_ASM(_ZN21btCollisionDispatcher13needsResponseEP17btCollisionObjectS1_);
+bool btCollisionDispatcher::needsResponse(btCollisionObject *a0, btCollisionObject *a1)
+{
+    bool hasResponse = !(a0->m_CollisionFlags & 4) && !(a1->m_CollisionFlags & 4);
+    hasResponse = hasResponse && (!(a0->m_CollisionFlags & 3) || !(a1->m_CollisionFlags & 3));
+    return hasResponse;
+}
+
 INCLUDE_ASM(_ZN21btCollisionDispatcher14needsCollisionEP17btCollisionObjectS1_);
 INCLUDE_ASM(_ZN21btCollisionDispatcher25dispatchAllCollisionPairsEP22btOverlappingPairCacheRK16btDispatcherInfoP12btDispatcher);
 INCLUDE_ASM(_ZN21btCollisionDispatcher26allocateCollisionAlgorithmEi);

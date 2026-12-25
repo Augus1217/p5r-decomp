@@ -106,7 +106,21 @@ datTechnicalTable *datSkillGetTechnicalTable(void)
     return tblSkillTechnical;
 }
 
+#ifdef NON_MATCHING
+// 1/6 words differ
+u16 datTableGetLoadedCount(void)
+{
+    u16 count = 0;
+
+    if (datTableLoaded != 0) {
+        count = 17;
+    }
+    return count;
+}
+#else
 INCLUDE_ASM(datTableGetLoadedCount);
+#endif
+
 datPersonaTraitTable *datTableGetPersonaTrait(u16 a0)
 {
     return &tblSkillTrait[a0];
@@ -159,7 +173,16 @@ datTalkTable *datEnemyGetTalkTable(u16 a0)
 }
 
 INCLUDE_ASM(datTableGetEntries);
+#ifdef NON_MATCHING
+// 1/6 words differ
+u32 datTableGetEntryCount(void)
+{
+    return datTableIsLoaded ? 90 : 0;
+}
+#else
 INCLUDE_ASM(datTableGetEntryCount);
+#endif
+
 datItemTable *datItemGetWeaponTable(u16 a0)
 {
     return &tblItemWeapon[a0];
@@ -258,7 +281,16 @@ datEnemyAi *datEnemyAIXlsGetTable(u16 a0)
     return &datEnemyAIEls[a0];
 }
 
+#ifdef NON_MATCHING
+// 5/7 words differ
+datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 a0)
+{
+    return tblAIXlsSub + (a0 - 1);
+}
+#else
 INCLUDE_ASM(datEnemyAIXlsSubGetTable);
+#endif
+
 INCLUDE_ASM(datTableFileLoadCreateTask);
 INCLUDE_ASM(datTableFileLoadUpdate);
 INCLUDE_ASM(datFreeWorkData);

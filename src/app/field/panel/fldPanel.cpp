@@ -9,6 +9,10 @@
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdRender_2.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/field/panel/fldPanelRoadmap.h"
+#include "app/field/fldLocal.h"
+#include "app/field/fldLocal_3.h"
+#include "app/field/panel/fldPanelEff.h"
 
 INCLUDE_ASM(fldPanelInitSelectButton);
 INCLUDE_ASM(fldPanelCreate);
@@ -38,6 +42,7 @@ s32 fldPanelCheckVisible(gfdTask *a0)
     fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a0->workData;
     return pWork->flags & 1;
 }
+
 #else
 INCLUDE_ASM(fldPanelCheckVisible);
 #endif
@@ -45,7 +50,19 @@ INCLUDE_ASM(fldPanelCheckVisible);
 INCLUDE_ASM(fldPanelSyncTaskExist);
 INCLUDE_ASM(fldPanelGetSpriteHandle);
 INCLUDE_ASM(fldPanelGetPlgHandle);
+#ifdef NON_MATCHING
+// 6/9 words differ
+void fldPanelSetShowFlag(gfdTask *id, bool flag)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
+    s32 bit = flag ? 0 : 4;
+
+    pWork->flags = (pWork->flags & ~4) | bit;
+}
+#else
 INCLUDE_ASM(fldPanelSetShowFlag);
+#endif
+
 INCLUDE_ASM(fldPanelCheckDrawReady);
 INCLUDE_ASM(fldPanelMapMaskUpdate);
 INCLUDE_ASM(fldPanelCheckIdle);
@@ -54,7 +71,21 @@ INCLUDE_ASM(fldPanelSyncWholeMap);
 INCLUDE_ASM(fldPanelCheckWholeMapClose);
 INCLUDE_ASM(fldPanelWholeMapCloseUpdate);
 INCLUDE_ASM(fldPanelWholeMapOpen);
+#ifdef NON_MATCHING
+// 14/14 words differ
+s32 fldPanelRoadmapSyncCheck(gfdTask *a1)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
+
+    if (pWork->phase != 1) {
+        return 1;
+    }
+    return fldPanelRoadmapIsSynced((fldPanelRoadmapSyncedView *)pWork->pChildTask);
+}
+#else
 INCLUDE_ASM(fldPanelRoadmapSyncCheck);
+#endif
+
 INCLUDE_ASM(fldPanelRoadmapChange);
 INCLUDE_ASM(fldPanelRoadmapClose);
 INCLUDE_ASM(fldPanelRoadmapRequestRefresh);
@@ -64,15 +95,43 @@ INCLUDE_ASM(fileReadSync);
 INCLUDE_ASM(fldPanelRoadmapSetup);
 INCLUDE_ASM(fldPanelSetPlaceNo);
 INCLUDE_ASM(fldPanelGetPlaceNo);
-INCLUDE_ASM(fldPanelInitSubState);
+void fldPanelInitSubState(gfdTask *a0)
+{
+    gfdTask_tag_48_t *pWork = a0->workData;
+
+    fldPanelInitParticles((fldPanelEffect *)&pWork->pShader);
+    *(s16 *)&pWork->pShader = 2;
+}
+
 INCLUDE_ASM(fldPanelInitParticles);
 INCLUDE_ASM(fldPanelSetEffectEnable);
 INCLUDE_ASM(fldPanelRequestSlide);
 INCLUDE_ASM(fldPanelSetShown);
 INCLUDE_ASM(fldPanelSetState);
 INCLUDE_ASM(fldPanelGuideSetState);
+#ifdef NON_MATCHING
+// 7/10 words differ
+gfdTask *fldPanelSetVisibleFlag(gfdTask *result, char a1, char a3)
+{
+    gfdTask_tag_48_t *pWork = result->workData;
+    s32 cellY = (u16)pWork->cellY;
+    s32 val = cellY | (1 << a1);
+
+    if (!(a3 & 1)) {
+        val = cellY & ~(1 << a1);
+    }
+    pWork->cellY = val;
+    return result;
+}
+#else
 INCLUDE_ASM(fldPanelSetVisibleFlag);
-INCLUDE_ASM(fldPanelCheckVisibleFlag);
+#endif
+
+s32 fldPanelCheckVisibleFlag(gfdTask *a1, char a2)
+{
+    return ((u16)a1->workData->cellY >> a2) & 1;
+}
+
 INCLUDE_ASM(fldPanelCheckCoinVisible);
 INCLUDE_ASM(fldPanelCoinSetVisible);
 void fldPanelSetCoinVisible(gfdTask *result, bool a1)
@@ -122,8 +181,30 @@ void fldPanelSetCoinEnable(gfdTask *result, bool a1)
 #endif
 
 INCLUDE_ASM(fldPanelSetCoinType);
-INCLUDE_ASM(fldPanelCheckLockOnEnable);
+s32 fldPanelCheckLockOnEnable(gfdTask *a1)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
+    cldPanelEnableState *pState = (cldPanelEnableState *)&pWork->initState;
+
+    return pState->flags & 1;
+}
+
+#ifdef NON_MATCHING
+// 3/5 words differ
+void fldPanelSetLockOnEnable(gfdTask *a1, char a2)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
+
+    if ((a2 & 1) != 0) {
+        cldPanelEnable((cldPanelEnableState *)&pWork->initState);
+    } else {
+        cldPanelDisable((cldPanelDisableState *)&pWork->initState);
+    }
+}
+#else
 INCLUDE_ASM(fldPanelSetLockOnEnable);
+#endif
+
 INCLUDE_ASM(fldPanelReqSearchObject);
 INCLUDE_ASM(fldPanelRequestMapSlide);
 INCLUDE_ASM(fldPanelInitCPosIcon);
@@ -132,7 +213,26 @@ INCLUDE_ASM(fldPanelClearLockOnTarget);
 INCLUDE_ASM(fldPanelReqClose);
 INCLUDE_ASM(fldPanelSetMissionListVisible);
 INCLUDE_ASM(fldPanelSetMissionListHidden);
+#ifdef NON_MATCHING
+// 22/23 words differ
+s32 fldPanelUpdateMissionListHidden(gfdTask *a1, char a2)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
+    s32 result = fldIsStateFlagSet((fldPanelMissionList *)pWork->pMissionList);
+
+    if (a2 & 1) {
+        if (result & 1) {
+            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+        }
+    } else if (!(result & 1)) {
+        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldPanelUpdateMissionListHidden);
+#endif
+
 INCLUDE_ASM(fldPanelHideAllMissionList);
 INCLUDE_ASM(fldPanelGetMissionFlag);
 INCLUDE_ASM(fldPanelSetMissionFlag);
@@ -179,7 +279,21 @@ s32 fldPanelGetState(fldPanelHandle *a0)
 }
 
 INCLUDE_ASM(fldPanelSetWirePos);
+#ifdef NON_MATCHING
+// 10/18 words differ
+gfdTask *fldPanelReleaseWire(fldPanelRef *a0, u16 a1)
+{
+    bool exists = fldLocalCheckTaskExist((gfdTask *)a0->pParam->pTask, a0->pParam->taskId);
+
+    if (exists) {
+        return fldPanelClearWireFlag(a1);
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(fldPanelReleaseWire);
+#endif
+
 INCLUDE_ASM(fldPanelLocalTaskStart);
 INCLUDE_ASM(fldPanelLocalTaskSetFlag);
 INCLUDE_ASM(fldPanelWireTaskSetValue);
@@ -189,7 +303,22 @@ INCLUDE_ASM(fldPanelResetTargetScale);
 INCLUDE_ASM(fldPanelSetHeartVisible);
 INCLUDE_ASM(fldPanelDokidokiSetEnable);
 INCLUDE_ASM(fldPanelDokidokiSetVisible);
+#ifdef NON_MATCHING
+// 8/19 words differ
+void fldPanelMmtMapSetEffect(fldPanelMmtMapHandle *a0, s32 a1)
+{
+    fldPanelTaskSet *pSetTask = (fldPanelTaskSet *)a0->pSetTask;
+
+    if (fldLocalCheckTaskExist((gfdTask *)pSetTask->pTaskTop, pSetTask->taskIdTop) & 1) {
+        if (fldLocalCheckMmtMapFlag() & 1) {
+            fldPanelMmtEffSetState((gfdTask *)pSetTask->pTaskTop, a1);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldPanelMmtMapSetEffect);
+#endif
+
 INCLUDE_ASM(fldPanelCoinClear);
 INCLUDE_ASM(fldPanelDrawLockOn);
 INCLUDE_ASM(fldPanelRenderCallbackHigh);

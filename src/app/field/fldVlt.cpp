@@ -8,7 +8,19 @@
 #include "app/kernel/fldInput_2.h"
 #include "app/battle/gui/btlGuiAuthenticCommand.h"
 
+#ifdef NON_MATCHING
+// 14/30 words differ
+gfdTask *fldVltFilterStart(gfdTask *a1)
+{
+    u32 *pWork = (u32 *)gfdMemCalloc(1, 32);
+
+    *pWork = 0x46564C46;
+    return gfdTaskStartCore(a1, "fld_vlt_filter", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldVltFilterUpdate, NULL, fldVltFilterFree, pWork, NULL);
+}
+#else
 INCLUDE_ASM(fldVltFilterStart);
+#endif
+
 INCLUDE_ASM(fldVltFilterUpdate);
 void fldVltFilterFree(gfdTask * a0)
 {

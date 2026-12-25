@@ -40,6 +40,7 @@ s32 fldNotifyWindowOpen(fldNotifyWindow *a0)
     pWork->state = 12;
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldNotifyWindowOpen);
 #endif

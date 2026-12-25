@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/kernel/appInput.h"
+#include "app/device/pakFile.h"
 
 INCLUDE_ASM(appInputSensitivityGetLoadTask);
 INCLUDE_ASM(appOptionGetSmallScale);
@@ -9,7 +10,37 @@ INCLUDE_ASM(_ZN14gameScaleTableD1Ev);
 INCLUDE_ASM(_ZN14gameScaleTableD0Ev);
 INCLUDE_ASM(appInputSensitivityCreate);
 INCLUDE_ASM(appInputSensitivityDestroy);
+#ifdef NON_MATCHING
+// 6/41 words differ
+void appInputSensitivityUpdateLoad(appInputSensitivityLoad *a0)
+{
+    if (a0->loadState != 2)
+    {
+        if (a0->loadState != 1)
+        {
+            return;
+        }
+        if (a0->pMouseParamFile == 0)
+        {
+            a0->pMouseParamFile = readReqPakFile((s64)"INIT/MOUSE_SENSITIVITY_PARAM.DAT", 0);
+        }
+        if (a0->pPadParamFile == 0)
+        {
+            a0->pPadParamFile = readReqPakFile((s64)"INIT/PAD_SENSITIVITY_PARAM.DAT", 0);
+        }
+        a0->loadState = 2;
+        return;
+    }
+    if (readCheckPakFile((soundWidgetPakFile *)a0->pMouseParamFile) && readCheckPakFile((soundWidgetPakFile *)a0->pPadParamFile))
+    {
+        appInputSensitivityApplyParam((appInputSensitivity *)a0);
+        a0->loadState = 3;
+    }
+}
+#else
 INCLUDE_ASM(appInputSensitivityUpdateLoad);
+#endif
+
 INCLUDE_ASM(appInputSensitivityApplyParam);
 INCLUDE_ASM(appInputSensitivityLoadTaskUpdate);
 INCLUDE_ASM(appInputSensitivityLoadTaskEnd);

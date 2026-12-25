@@ -1,10 +1,30 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_EVENT_317.h"
+#include "app/data/datGlobal.h"
+#include "app/battle/event/btlEventCutscene.h"
 
-INCLUDE_ASM(_ZN3btl4boss9EVENT_317D1Ev);
-INCLUDE_ASM(_ZN3btl4boss9EVENT_317D0Ev);
-INCLUDE_ASM(_ZN3btl4boss9EVENT_31710InitializeEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl4boss9EVENT_31714PhaseBeginningEPNS_7PackageE);
+__attribute__((gnu_inline)) inline btl::Boss::~Boss()
+{
+}
+
+btl::boss::EVENT_317::~EVENT_317()
+{
+    datGetPlayerUnit(1)->flags &= ~0x20;
+}
+
+// D0 is emitted with the D1 definition
+void btl::boss::EVENT_317::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    datSetFlag(0x3000009C, 0);
+    datGetPlayerUnit(1);
+}
+
+void btl::boss::EVENT_317::PhaseBeginning(btl::Package *a0)
+{
+    datGetPlayerUnit(1)->flags |= 0x20;
+}
+
 INCLUDE_ASM(_ZN3btl4boss9EVENT_31713ActionPrepareElP24btlBossActionPrepare_tag);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_31713ActionAIStartEP24btlBossPackageCamera_tagPNS_16CameraControllerE);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_31712ActionFinishEPNS_7PackageEP16btlBossOrder_tag);

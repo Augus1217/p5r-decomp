@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/system/itfMenu_2.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/battle/gui/btlGuiAuthenticCommand.h"
 
 INCLUDE_ASM(fguBustupSetBaseParam);
 INCLUDE_ASM(fguBustupSetSlotState);
@@ -40,7 +41,11 @@ INCLUDE_ASM(itfGaugeSourceSelectLevels);
 INCLUDE_ASM(itfMenuListCompact);
 INCLUDE_ASM(subSceneInit);
 INCLUDE_ASM(itfMenuMainUpdate);
-INCLUDE_ASM(subSetSelectionNo);
+void subSetSelectionNo(s32 no)
+{
+    subSelectionNo = no;
+}
+
 INCLUDE_ASM(itfMenuMainCheckStartInput);
 INCLUDE_ASM(itfMenuResultBonusAdd);
 INCLUDE_ASM(itfMenuGaugeFormatLog);
@@ -87,7 +92,11 @@ INCLUDE_ASM(itfSparkEffectUpdate);
 INCLUDE_ASM(itfMenuPanelFlagStart);
 INCLUDE_ASM(itfMenuPanelPosCheckDone);
 INCLUDE_ASM(itfMenuPanelCountStart);
-INCLUDE_ASM(itfMenuPanelFlagCheckIdle);
+bool itfMenuPanelFlagCheckIdle(itfMenuPanelFlagWork *a0)
+{
+    return a0->active == 0;
+}
+
 INCLUDE_ASM(itfPopupAnimUpdate);
 INCLUDE_ASM(evtCmdTableSetSerif);
 INCLUDE_ASM(evtCmdTableSetMenuFlag);
@@ -111,16 +120,56 @@ INCLUDE_ASM(itfMenuIconListAdd);
 INCLUDE_ASM(itfMenuIconTableReset);
 INCLUDE_ASM(itfMenuIconTimerStart);
 INCLUDE_ASM(cmpMenuModeSetup);
-INCLUDE_ASM(itfMenuIconFlagCheckIdle);
-INCLUDE_ASM(itfMenuHelpPosStart);
+bool itfMenuIconFlagCheckIdle(itfMenuIconFlagWork *a0)
+{
+    return a0->isHidden == 0;
+}
+
+void itfMenuHelpPosStart(itfMenuHelpPosWork *a0)
+{
+    a0->isShown = 1;
+    a0->alpha = 1045220557;
+    a0->scale = 1065353216;
+}
+
+#ifdef NON_MATCHING
+// 7/11 words differ
+void itfMenuHelpFlagStart(itfMenuHelpFlagWork *a0)
+{
+    a0->isShown = 1;
+    a0->scale = 1065353216;
+    a0->alpha = 0.2f;
+    a0->field_4cae8 = 0.0f;
+}
+#else
 INCLUDE_ASM(itfMenuHelpFlagStart);
+#endif
+
 INCLUDE_ASM(itfMenuHelpTextInit);
-INCLUDE_ASM(itfEffectParamInit);
+void itfEffectParamInit(itfEffectParamWork *a0)
+{
+    a0->isActive = 1;
+    a0->threshold = 1045220557;
+    a0->scale = 1065353216;
+}
+
 INCLUDE_ASM(itfMenuTitleFlagInit);
 INCLUDE_ASM(itfMenuTitleStateInit);
-INCLUDE_ASM(itfMenuDetailIsInactive);
-INCLUDE_ASM(itfMenuDetailSetValue);
-INCLUDE_ASM(itfMenuDetailSetPos);
+bool itfMenuDetailIsInactive(itfMenuFooterFlagWork *a0)
+{
+    return a0->isHidden == 0;
+}
+
+void itfMenuDetailSetValue(itfMenuFooterValueWork *a0, s32 a1)
+{
+    a0->value = a1;
+}
+
+void itfMenuDetailSetPos(itfMenuFooterPosWork *a0, s32 a1)
+{
+    a0->pos = a1;
+}
+
 INCLUDE_ASM(itfMenuDetailStart);
 INCLUDE_ASM(itfMenuScrollReset);
 INCLUDE_ASM(itfMenuScrollIsDone);
@@ -226,7 +275,11 @@ INCLUDE_ASM(subSoundSlotsIdle);
 INCLUDE_ASM(itfGetSoundSlotDone);
 INCLUDE_ASM(subSoundSlotReleaseHold);
 INCLUDE_ASM(itfSerifUpdate);
-INCLUDE_ASM(itfMenuBarIsInactive);
+bool itfMenuBarIsInactive(itfMenuBarWork *a0)
+{
+    return a0->isHidden == 0;
+}
+
 INCLUDE_ASM(subCutInGetType);
 INCLUDE_ASM(subCutInStart);
 INCLUDE_ASM(itfMenuBarValueUpdate);
@@ -269,7 +322,19 @@ INCLUDE_ASM(_ZN17gameDaifugouTableD1Ev);
 INCLUDE_ASM(_ZN17gameDaifugouTable7DestroyEv);
 INCLUDE_ASM(itfMenuFrameCheckDrawState);
 INCLUDE_ASM(_ZN17gameDaifugouTable7GetDataEv);
+#ifdef NON_MATCHING
+// 8/10 words differ
+void gameScreenSizeStore(void)
+{
+    u16 confirmKey = *btlGuiAuthenticCommandConfirmKeyTable;
+    u16 cancelKey = *btlInputCancelMask;
+    fldFugouPassKeyCode[0] = confirmKey;
+    fldFugouPassKeyCode[1] = cancelKey;
+}
+#else
 INCLUDE_ASM(gameScreenSizeStore);
+#endif
+
 INCLUDE_ASM(fldFugouKeyWorkInit);
 INCLUDE_ASM(_ZN22royalMypalaceRefHolderD1Ev);
 INCLUDE_ASM(_ZN22royalMypalaceRefHolderD0Ev);

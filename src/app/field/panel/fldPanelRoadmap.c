@@ -3,6 +3,15 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/battle/btlAction_types.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/ps3/src/device/gfdDeviceRenderScreen.h"
 
 INCLUDE_ASM(fldPanelRoadmapGetIndependentHndl);
 INCLUDE_ASM(fldPanelRoadmapGetTask);
@@ -10,9 +19,22 @@ INCLUDE_ASM(fldPanelRoadmapFindActive);
 INCLUDE_ASM(fldPanelRoadmapInit);
 INCLUDE_ASM(fldPanelRoadmapRelease);
 INCLUDE_ASM(fldPanelRoadmapPollInput);
-INCLUDE_ASM(fldPanelRoadmapGetPartsWork);
+fldPanelRoadmapParts_t *fldPanelRoadmapGetPartsWork(fldPanelRoadmapObject *a0)
+{
+    return (fldPanelRoadmapParts_t *)&a0->pRef;
+}
+
 INCLUDE_ASM(fldPanelRoadmapRefAssign);
+#ifdef NON_MATCHING
+// 7/8 words differ
+gfdTask *fldPanelRoadmapCreate(gfdTask *pParent)
+{
+    return fldPanelRoadmapCustomCreate(pParent, 0, 0, 0, 0, 0, 0, 0);
+}
+#else
 INCLUDE_ASM(fldPanelRoadmapCreate);
+#endif
+
 INCLUDE_ASM(fldPanelRoadmapCustomCreate);
 INCLUDE_ASM(roadmapUpdate);
 INCLUDE_ASM(roadmapShutdown);
@@ -24,9 +46,16 @@ void fldPanelRoadmapDestroy(gfdTask *id)
     }
 }
 
-INCLUDE_ASM(fldPanelRoadmapIsSyncDone);
+bool fldPanelRoadmapIsSyncDone(gfdTask *a1)
+{
+    return (u32)(s64)a1->workData->pRes > 4;
+}
+
 INCLUDE_ASM(fldPanelRoadmapSyncSetupAll);
-INCLUDE_ASM(fldPanelRoadmapIsReady);
+bool fldPanelRoadmapIsReady(fldPanelMap *a0)
+{
+    return a0->pRecord->kind == 8;
+}
 
 INCLUDE_ASM(sub_C2F160);
 INCLUDE_ASM(fldPanelRoadmapRequestEntry);
@@ -63,7 +92,23 @@ INCLUDE_ASM(fldPanelTextureDrawCreate);
 INCLUDE_ASM(texdispUpdate);
 INCLUDE_ASM(fldPanelRoadmapDebugShutdown);
 INCLUDE_ASM(texRemover);
+#ifdef NON_MATCHING
+// 2/10 words differ
+gfdTask *fldPanelRoadmapClearTarget(void)
+{
+    gfdTask *result;
+
+    result = gfdTaskFindByName("road map(FLD)");
+    if (result != NULL)
+    {
+        result->workData->pMotion = NULL;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldPanelRoadmapClearTarget);
+#endif
+
 INCLUDE_ASM(fldPanelRoadmapObjectDestroy);
 INCLUDE_ASM(fldPanelRoadmapDelete);
 INCLUDE_ASM(fldPanelRoadmapGetData);
@@ -97,7 +142,28 @@ INCLUDE_ASM(fldPanelRoadmapClipPart);
 INCLUDE_ASM(fldPanelRoadmapUpdateBlink);
 INCLUDE_ASM(fldPanelRoadmapCheckPoint);
 INCLUDE_ASM(mapPartsDrawOT_callback);
+#ifdef NON_MATCHING
+// 11/64 words differ
+void quick_primitiveDrawOT_callback(void *data, fldPanelRoadmapQuickDrawArg *a1)
+{
+    gfdRect rect;
+
+    rect.w = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)((gfdTexture *)a1->pTexture)->handle);
+    rect.h = (f32)gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)((gfdTexture *)a1->pTexture)->handle);
+    rect.x = ((f32)gfdDeviceRenderGetScreenWidth() - rect.w) * 0.5f;
+    rect.y = ((f32)gfdDeviceRenderGetScreenHeight() - rect.h) * 0.5f;
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 5, 1);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+    shdPrimSprite2D(&fldPanelRoadmapQuickColor, &rect, &fldPanelRoadmapQuickRect, 0.0f, (gfdTexture *)a1->pTexture, 0);
+}
+#else
 INCLUDE_ASM(quick_primitiveDrawOT_callback);
+#endif
+
 INCLUDE_ASM(texdisp_primitiveDrawOT_callback);
 u32 *fldPanelRoadmapReleaseRefs(fldPanelRoadmapRefs *refs)
 {

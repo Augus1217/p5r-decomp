@@ -9,6 +9,8 @@
 #include "app/battle/gui/btlGuiTargetSelect.h"
 #include "app/system/itfButton.h"
 #include "app/system/font/frFont.h"
+#include "app/graphics/polygon/polygon.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(_ZN3btl9SkillNameC1EP9sprWork_sNS_2AI7CommandEjjf);
 INCLUDE_ASM(_ZN3btl9SkillNameD1Ev);
@@ -85,6 +87,7 @@ void btl::MessageUI::Render(btl::Package *pkg)
     }
     frFontDrawEx2(scale * 288.0f, y, 0.0f, 0xFFFFFFFF, 0, 0, text, 8, 0, -9.6f, 0);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9MessageUI6RenderEPNS_7PackageE);
 #endif

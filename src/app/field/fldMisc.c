@@ -3,6 +3,7 @@
 #include "target/core/src/graphics/gfdMesh.h"
 #include "app/battle/btlAction_types.h"
 #include "target/core/src/utility/gfdMisc.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldMiscPathGetBaseName);
 INCLUDE_ASM(fldMiscPathStripExtension);
@@ -12,6 +13,7 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible)
 {
     objectHierarchySetting(fldMiscSetVisibleCallback, pMesh->hierarchy, visible & 1);
 }
+
 #else
 INCLUDE_ASM(fldMiscMeshVisible);
 #endif
@@ -23,6 +25,7 @@ void fldMiscNodeVisible(gfdNode *pNode, char visible)
 {
     objectHierarchySetting(fldMiscSetVisibleCallback, pNode, visible & 1);
 }
+
 #else
 INCLUDE_ASM(fldMiscNodeVisible);
 #endif
@@ -33,6 +36,7 @@ void fldMiscMeshCulled(gfdMesh *pMesh, char culled)
 {
     objectHierarchySetting(fldMiscHierarchyCallback, pMesh->hierarchy, culled & 1);
 }
+
 #else
 INCLUDE_ASM(fldMiscMeshCulled);
 #endif
@@ -43,6 +47,7 @@ void fldMiscObjectHierarchySet(gfdNode *pNode, bool flag)
 {
     objectHierarchySetting(fldMiscHierarchyCallback, pNode, flag);
 }
+
 #else
 INCLUDE_ASM(fldMiscObjectHierarchySet);
 #endif
@@ -56,6 +61,7 @@ gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting)
     meshHierarchyCollisionSetting(pMesh->hierarchy, setting & 1, (u64 *)&pNode, (s64)"fldCollisObj");
     return pNode;
 }
+
 #else
 INCLUDE_ASM(fldMiscSetMeshCollision);
 #endif
@@ -104,6 +110,7 @@ void fldVec3Modulate(_VmathVector3 *pDst, f32 rate, _VmathVector3 *pVecA, _Vmath
     pDst->y = y;
     pDst->z = z;
 }
+
 #else
 INCLUDE_ASM(fldVec3Modulate);
 #endif
@@ -122,11 +129,20 @@ void fldMiscLerpVec3(fldMiscPointResult *a0, fldMiscPointResult *a1, fldMiscPoin
     a0->y = y;
     a0->z = z;
 }
+
 #else
 INCLUDE_ASM(fldMiscLerpVec3);
 #endif
 
-INCLUDE_ASM(fldMiscCopyCameraInterpParam);
+void fldMiscCopyCameraInterpParam(fldMiscInterpParam *a0, fldMiscInterpParam *a1)
+{
+    s64 posXY = a1->posXY;
+    s32 posZ = a1->posZ;
+
+    a0->posXY = posXY;
+    a0->posZ = posZ;
+}
+
 void fldMatrix4GetYAxis(_VmathVector3 *pDst, _VmathMatrix4 *pMtx)
 {
     f32 x = pMtx->col1.x;
@@ -161,8 +177,43 @@ void fldMatrix4GetPos(_VmathVector3 *pDst, _VmathMatrix4 *pMtx)
 }
 
 INCLUDE_ASM(fldMatrix4GetRot);
+#ifdef NON_MATCHING
+// 21/21 words differ
+f32 fldMiscRotateVec3(f32 *a1, _VmathMatrix4 *a2, f32 *a3)
+{
+    f32 x = a3[0];
+    f32 y = a3[1];
+    f32 z = a3[2];
+    f32 outY = (x * a2->col0.y + y * a2->col1.y) + z * a2->col2.y;
+    f32 outZ = (x * a2->col0.z + y * a2->col1.z) + z * a2->col2.z;
+
+    a1[0] = (x * a2->col0.x + y * a2->col1.x) + z * a2->col2.x;
+    a1[1] = outY;
+    a1[2] = outZ;
+    return outZ;
+}
+#else
 INCLUDE_ASM(fldMiscRotateVec3);
+#endif
+
+#ifdef NON_MATCHING
+// 24/25 words differ
+void fldMiscTransformPoint(fldMiscPointResult *out, fldMiscTransform *m, fldMiscVec3 *in)
+{
+    f32 x = in->x;
+    f32 y = *(f32 *)&in->unk4;
+    f32 z = in->z;
+    f32 outY = m->posY + ((x * m->xAxisY + y * m->yAxisY) + z * m->zAxisY);
+    f32 outZ = m->posZ + ((x * m->xAxisZ + y * m->yAxisZ) + z * m->zAxisZ);
+
+    out->x = m->posX + ((x * m->xAxisX + y * m->yAxisX) + z * m->zAxisX);
+    out->y = outY;
+    out->z = outZ;
+}
+#else
 INCLUDE_ASM(fldMiscTransformPoint);
+#endif
+
 INCLUDE_ASM(fldVec3MakeOrientation);
 INCLUDE_ASM(fldVec3SubXZPlane);
 INCLUDE_ASM(fldMiscGetLengthXZ);
@@ -195,7 +246,17 @@ INCLUDE_ASM(fldReqFileRead);
 INCLUDE_ASM(fldReqExistFileRead);
 INCLUDE_ASM(fldCalcSplineScalar);
 INCLUDE_ASM(fldCalcSplineVec);
-INCLUDE_ASM(fldGetBitONCount);
+s32 fldGetBitONCount(u32 x)
+{
+    u32 v = x - ((x >> 1) & 0x55555555);
+    u32 lo = v & 0x33333333;
+
+    v = ((v >> 2) & 0x33333333) + lo;
+    v = (v + (v >> 4)) & 0x0F0F0F0F;
+    v = v + (v >> 8);
+    return (v + (v >> 16)) & 0x3F;
+}
+
 INCLUDE_ASM(fldMiscGetRandom);
 INCLUDE_ASM(fldMiscRandFloat);
 INCLUDE_ASM(fldAlertEffStart);
@@ -203,7 +264,18 @@ INCLUDE_ASM(fldAlertEffUpdate);
 INCLUDE_ASM(fldMiscTaskFreeWork);
 INCLUDE_ASM(fldMiscAlertEffCreate);
 INCLUDE_ASM(fldSetSlotActive);
-INCLUDE_ASM(fldAlertEffEnd);
+void fldAlertEffEnd(gfdTask *id)
+{
+    fldMiscAlertEffParam *pParam = (fldMiscAlertEffParam *)id->workData;
+    s16 flags = pParam->flags;
+
+    if ((flags & 1) == 0)
+    {
+        *(s32 *)&pParam->unk0[44] = 0;
+        pParam->flags = flags | 1;
+    }
+}
+
 INCLUDE_ASM(fldAlertEffSetPower);
 INCLUDE_ASM(fldAlertEffSetSpeed);
 INCLUDE_ASM(fldTaskSetVisible);

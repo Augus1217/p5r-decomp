@@ -24,4 +24,27 @@ s64 sortOrder(resrcLodDistance *a0, resrcLodDistanceB *a1)
     return (u32)(s32)(a0->distance - a1->distance);
 }
 
+#ifdef NON_MATCHING
+// 1/30 words differ
+void resrcLODSetHierarchyAlpha(resrcLODHierarchy *pHierarchy, f32 alpha)
+{
+    resrcLODMaterialLink *pLink;
+    resrcLODHierarchy *pChild;
+    resrcLODMaterial *pMaterial;
+
+    for (pLink = pHierarchy->pMaterialLink; pLink; pLink = (resrcLODMaterialLink *)pLink->pNext)
+    {
+        if (pLink->type == 4)
+        {
+            pMaterial = (resrcLODMaterial *)pLink->pMaterial;
+            gfdMaterialSetLodAlpha(pMaterial, pMaterial->colorR, pMaterial->colorG, pMaterial->colorB, alpha);
+        }
+    }
+    for (pChild = pHierarchy->pChild; pChild; pChild = *(resrcLODHierarchy **)pChild->unke0)
+    {
+        resrcLODSetHierarchyAlpha(pChild, alpha);
+    }
+}
+#else
 INCLUDE_ASM(resrcLODSetHierarchyAlpha);
+#endif

@@ -36,6 +36,7 @@ char *gfdEPLPolygonThunderGetName(u32 type)
 {
     return (char *)gfdEPLPolygonThunderTypeTable[5 * type];
 }
+
 #else
 INCLUDE_ASM(gfdEPLPolygonThunderGetName);
 #endif

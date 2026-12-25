@@ -2,11 +2,22 @@
 #include "app/data/datPersona.h"
 #include "app/data/datTable.h"
 #include "app/data/datGlobal.h"
+#include "app/data/datUnit.h"
 
-INCLUDE_ASM(datPersonaWorkGetID);
+u16 datPersonaWorkGetID(datPersonaWork *pWork)
+{
+    return pWork->id;
+}
+
 INCLUDE_ASM(datPersonaStockGetID);
 INCLUDE_ASM(datPersonaStockGetWorkFromIndex);
-INCLUDE_ASM(datPersonaGetID);
+u16 datPersonaGetID(u16 playerID)
+{
+    datUnit *pUnit = datGetPlayerUnit(playerID);
+
+    return pUnit->persona.stock[(u16)pUnit->persona.equip].id;
+}
+
 INCLUDE_ASM(datPersonaGetWork);
 INCLUDE_ASM(datPersonaGetEquipId);
 INCLUDE_ASM(datPersonaGetAwakeningBaseId);
@@ -31,7 +42,20 @@ u16 *datPersonaWorkGetSkillList(datPersonaWork *pWork)
     return (u16 *)pWork->skill;
 }
 
-INCLUDE_ASM(datPersonaWorkAddParam);
+u8 datPersonaWorkAddParam(datPersonaWork *pWork, u16 type, s16 add)
+{
+    s32 val = (s16)(pWork->params[type] + add);
+
+    if (val >= 99) {
+        val = 99;
+    }
+    if (val < 0) {
+        val = 0;
+    }
+    pWork->params[type] = val;
+    return val;
+}
+
 s16 datPersonaWorkGetLevel(datPersonaWork *pWork)
 {
     return pWork->level;
@@ -55,14 +79,31 @@ void datPersonaSetStatusFlags(datPersonaStatusFlags *pStatus, s16 flags)
     pStatus->flags = flags;
 }
 
-INCLUDE_ASM(datPersonaCheckSkillFlag);
+bool datPersonaCheckSkillFlag(void)
+{
+    return datGetFlag(2134);
+}
+
 INCLUDE_ASM(datPersonaResetCounters);
 INCLUDE_ASM(datPersonaSetSkillCounter);
 INCLUDE_ASM(datPersonaSplitCounter);
 INCLUDE_ASM(datPersonaWorkGetNextSkillList);
-INCLUDE_ASM(datPersonaIsAllyOnly);
+char datPersonaIsAllyOnly(datPersonaWork *pWork)
+{
+    return (u16)(pWork->id - 202) < 49;
+}
+
 INCLUDE_ASM(datPersonaWorkGetSkillCount);
+#ifdef NON_MATCHING
+// 3/7 words differ
+u32 datPersonaWorkGetAffinity(datPersonaWork *pWork, s16 attr)
+{
+    return datConvertTableAffinity(datPersonaGetAffinityTable(pWork->id, attr));
+}
+#else
 INCLUDE_ASM(datPersonaWorkGetAffinity);
+#endif
+
 INCLUDE_ASM(datPersonaGetAffinity);
 INCLUDE_ASM(datPersonaCalcAffinity);
 s32 datPersonaWorkGetParam(datPersonaWork *pWork, u16 index)
@@ -85,10 +126,25 @@ INCLUDE_ASM(datPersonaGetEquipParamUp);
 INCLUDE_ASM(datPersonaGetParam);
 INCLUDE_ASM(datPersonaWorkGetParam_0);
 INCLUDE_ASM(datPersonaGetEquipParam);
-INCLUDE_ASM(datPersonaSetParamUp);
+void datPersonaSetParamUp(datPersonaWork *a0, u16 a1, char a2)
+{
+    a0->paramsUp[a1] = a2;
+}
+
 INCLUDE_ASM(datPersonaAddEquipIncenseParam);
 INCLUDE_ASM(datPersonaAddBaseParam);
-INCLUDE_ASM(datPersonaWorkAddSuccessionParam);
+s32 datPersonaWorkAddSuccessionParam(datPersonaWork *pWork, u16 index, s16 delta)
+{
+    s32 val = (s16)(pWork->sc_paramsUp[index] + delta);
+
+    if (val >= 99) {
+        val = 99;
+    }
+    val = val & ~(val >> 31);
+    pWork->sc_paramsUp[index] = val;
+    return val;
+}
+
 u8 datPersonaGetRaceID(u16 personaID)
 {
     return datPersonaGetTable(personaID)->race;
@@ -122,10 +178,43 @@ INCLUDE_ASM(datPersonaWorkReplaceSkill);
 INCLUDE_ASM(datPersonaWorkSearchSkill);
 INCLUDE_ASM(datPersonaSkillSlotsSwap);
 INCLUDE_ASM(shdPersonaWorkSetSkillId);
+#ifdef NON_MATCHING
+// 2/8 words differ
+s32 datPersonaCheckTableFlagHigh(datPersonaWork *a0)
+{
+    return (u8)(datPersonaGetTable(a0->id)->flag >> 8) & 1;
+}
+#else
 INCLUDE_ASM(datPersonaCheckTableFlagHigh);
+#endif
+
 INCLUDE_ASM(fclCmbMiscCheckPersonaTableFlag);
 INCLUDE_ASM(fclCmbPersonaIsFlagged);
-INCLUDE_ASM(fclDrawVelvetBGSync);
+char fclDrawVelvetBGSync(_fclDrawVelvetBGWork_t *pBGWork)
+{
+    return (pBGWork->flags >> 1) & 1;
+}
+
+#ifdef NON_MATCHING
+// 2/8 words differ
+s32 datPersonaIsAwakened(datPersonaWork *a1)
+{
+    if (a1->id == 200) {
+        return 1;
+    }
+    return ((u8)(a1->flags >> 8) >> 4) & 1;
+}
+#else
 INCLUDE_ASM(datPersonaIsAwakened);
+#endif
+
 INCLUDE_ASM(fclPersonaChkRegistFlag);
+#ifdef NON_MATCHING
+// 2/7 words differ
+s32 fclCmbPersonaIsBookRated(s64 personaId)
+{
+    return ((u8)(datPersonaGetTable(personaId)->flag >> 8) >> 2) & 1;
+}
+#else
 INCLUDE_ASM(fclCmbPersonaIsBookRated);
+#endif

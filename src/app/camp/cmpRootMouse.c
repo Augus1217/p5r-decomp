@@ -1,12 +1,39 @@
 #include "include_asm.h"
 #include "app/camp/cmpRootMouse.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
+#include "app/camp/cmpSet.h"
 
 INCLUDE_ASM(cmpRootTaskRun);
 INCLUDE_ASM(cmpKeyHelpMouseWorkInit);
-INCLUDE_ASM(cmpPersonaMouseWorkRelease);
+u64 *cmpPersonaMouseWorkRelease(cmpTaskRefHolder *a0)
+{
+    a0->pVtbl = (s64)&cmpKeyHelpMouseVtblInfo[2];
+    cmpRefObject *pObj = (cmpRefObject *)((gfdTask *)a0->pRef)->workData;
+    if (pObj)
+    {
+        pObj->refFlags = 1;
+    }
+    return (u64 *)&a0->pVtbl;
+}
+
 INCLUDE_ASM(cmpPersonaMouseWorkDestroy);
 INCLUDE_ASM(cmpTaskRefGetChild);
+#ifdef NON_MATCHING
+// 10/12 words differ
+gfdTask *cmpMainGetWork(cmpMainTask_t *a0)
+{
+    gfdTask *pTask = (gfdTask *)a0;
+    if (!pTask)
+    {
+        pTask = gfdTaskFindByName("CAMP_MAIN");
+    }
+    return pTask ? (gfdTask *)pTask->pWork : pTask;
+}
+#else
 INCLUDE_ASM(cmpMainGetWork);
+#endif
+
 INCLUDE_ASM(cmpRootSetRect);
 INCLUDE_ASM(cmpRootInit);
 INCLUDE_ASM(cmpRootSetAlphaThunk);
