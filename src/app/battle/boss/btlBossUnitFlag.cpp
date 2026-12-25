@@ -1,8 +1,24 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossUnitFlag.h"
+#include "app/battle/btlAction_types.h"
 
+#ifdef NON_MATCHING
+// 4/14 words differ
+void btlBossUnitFlag::Initialize(btl::Package *pkg)
+{
+    ((btl::Boss *)this)->btl::Boss::Initialize(pkg);
+    pkg->m_Flags.m_unkEncount = 2 | pkg->m_Flags.m_unkEncount;
+}
+#else
 INCLUDE_ASM(_ZN15btlBossUnitFlag10InitializeEPN3btl7PackageE);
-INCLUDE_ASM(_ZN15btlBossUnitFlag23CreateFormationFilenameEPN3btl7PackageE);
+#endif
+
+void btlBossUnitFlag::CreateFormationFilename(btl::Package *pkg)
+{
+    ((btl::Boss *)this)->btl::Boss::CreateFormationFilename(pkg);
+    pkg->m_Flags.m_unkEncount &= ~2;
+}
+
 INCLUDE_ASM(_ZN15btlBossUnitFlag10SetupUnitsEP24btlBossSetupUnitsArg_tag);
 INCLUDE_ASM(_ZN15btlBossUnitFlag15IsSpecialBattleEv);
 INCLUDE_ASM(_ZN15btlBossUnitFlag12IsTargetHeroElP26btlBossIsTargetHeroArg_tag);

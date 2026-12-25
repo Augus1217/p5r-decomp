@@ -3,7 +3,15 @@
 #include "app/system/font/mesMisc.h"
 #include "app/field/fldSpd.h"
 
-INCLUDE_ASM(fldCrowdBillBoardSetWH);
+void fldCrowdBillBoardSetWH(fldCrowdBillBoard *a0, f32 width, f32 height)
+{
+    if (a0 != NULL)
+    {
+        a0->width = width;
+        a0->height = height;
+    }
+}
+
 INCLUDE_ASM(fldMsgCtxGetId);
 INCLUDE_ASM(fldSpdStartMessage);
 #ifdef NON_MATCHING
@@ -73,5 +81,12 @@ INCLUDE_ASM(fldMsgUpdate);
 #endif
 
 INCLUDE_ASM(fldMsgGetString);
-INCLUDE_ASM(fldSpdGetData);
-INCLUDE_ASM(fldSpdGetDataSize);
+sub_E505C0_ret_t *fldSpdGetData(fldSpdPlayerData *a0)
+{
+    return (sub_E505C0_ret_t *)a0->pTable;
+}
+
+s32 fldSpdGetDataSize(fldSpdPlayerDataSize *a0)
+{
+    return a0->dataSize;
+}

@@ -11,11 +11,28 @@ INCLUDE_ASM(fldProcOptionGetFlagBit5);
 INCLUDE_ASM(_ZN19royalMypalaceOption13SetOptionFlagEv);
 INCLUDE_ASM(fldProcOptionGetBit6);
 INCLUDE_ASM(fldProcOptionSetBit6);
-INCLUDE_ASM(fldProcOptionGetBit7);
+s32 fldProcOptionGetBit7(void)
+{
+    return ((u8 *)fldProcOptionFlags)[0] >> 7;
+}
+
 INCLUDE_ASM(fldProcOptionSetFlagBit7);
-INCLUDE_ASM(fldProcOptionGetBit9);
+s32 fldProcOptionGetBit9(void)
+{
+    return (((u8 *)fldProcOptionFlags)[1] >> 1) & 1;
+}
+
 INCLUDE_ASM(fldProcOptionSetFlagBit9);
+#ifdef NON_MATCHING
+// 4/5 words differ
+s32 fldGameFlagBit6Get(void)
+{
+    return (((u8 *)&fldProcOptionFlags[4])[0] >> 6) & 1;
+}
+#else
 INCLUDE_ASM(fldGameFlagBit6Get);
+#endif
+
 INCLUDE_ASM(fldOptionSetGameFlagBit6);
 INCLUDE_ASM(fldProcOptionGetFlagByIndex);
 INCLUDE_ASM(fldProcOptionSetFlagByIndex);

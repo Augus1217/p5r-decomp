@@ -83,37 +83,77 @@ INCLUDE_ASM(datTableGetRecord);
 INCLUDE_ASM(datTableGetSlot);
 INCLUDE_ASM(datTableGetCode);
 INCLUDE_ASM(datSkillGetTable);
-INCLUDE_ASM(datNormalSkillGetTable);
-INCLUDE_ASM(datSkillGetTechnicalTable);
+datNormalSkillTable *datNormalSkillGetTable(u16 a0)
+{
+    return &tblSkillNormal[a0];
+}
+
+datTechnicalTable *datSkillGetTechnicalTable(void)
+{
+    return tblSkillTechnical;
+}
+
 INCLUDE_ASM(datTableGetLoadedCount);
-INCLUDE_ASM(datTableGetPersonaTrait);
+datPersonaTraitTable *datTableGetPersonaTrait(u16 a0)
+{
+    return &tblSkillTrait[a0];
+}
+
 INCLUDE_ASM(datTableFindByUnit);
 INCLUDE_ASM(datTableFindByPersona);
 INCLUDE_ASM(datTableGetSkillName);
 INCLUDE_ASM(datPersonaGetTable);
-INCLUDE_ASM(datPersonaGetGrowthTable);
+datPersonaGrowthTable *datPersonaGetGrowthTable(u16 a0)
+{
+    return &tblPersonaGrowth[a0];
+}
+
 INCLUDE_ASM(datPersonaGetAllyGrowthTable);
 INCLUDE_ASM(datPersonaGetAllyExpTable);
 INCLUDE_ASM(datPersonaGetAffinityTable);
-INCLUDE_ASM(datPersonaGetVisualTable);
+datPersonaModel *datPersonaGetVisualTable(u16 a0)
+{
+    return &tblPersonaVisual[a0];
+}
+
 INCLUDE_ASM(datPersonaGetCameraTable);
-INCLUDE_ASM(datEnemyGetTable);
+datEncountEnemy *datEnemyGetTable(u16 a0)
+{
+    return &tblEnemy[a0];
+}
+
 INCLUDE_ASM(datTableGetPersonaIndex);
 INCLUDE_ASM(datTableGetModelIndex);
 INCLUDE_ASM(datTableGetModelVariant);
 INCLUDE_ASM(datEnemyGetAffinityTable);
 INCLUDE_ASM(datEnemyGetVisualTable);
 INCLUDE_ASM(datEnemyGetCameraTable);
-INCLUDE_ASM(datEnemyGetTalkTable);
+datTalkTable *datEnemyGetTalkTable(u16 a0)
+{
+    return &tblEnemyTalk[a0];
+}
+
 INCLUDE_ASM(datTableGetEntries);
 INCLUDE_ASM(datTableGetEntryCount);
-INCLUDE_ASM(datItemGetWeaponTable);
+datItemTable *datItemGetWeaponTable(u16 a0)
+{
+    return &tblItemWeapon[a0];
+}
+
 INCLUDE_ASM(datTableGetTitleKey);
-INCLUDE_ASM(datItemGetArmorTable);
+datEquipItem *datItemGetArmorTable(u16 a0)
+{
+    return &tblItemArmor[a0];
+}
+
 INCLUDE_ASM(datItemGetArmorTableCount);
 INCLUDE_ASM(datItemGetAccessoryTable);
 INCLUDE_ASM(datItemGetAccessoryTableCount);
-INCLUDE_ASM(datItemGetConsumableTable);
+datItemConsumableTable *datItemGetConsumableTable(u16 a0)
+{
+    return &tblItemConsumable[a0];
+}
+
 INCLUDE_ASM(datItemGetConsumableTableCount);
 INCLUDE_ASM(datItemGetEventTable);
 INCLUDE_ASM(datItemGetEventTableCount);

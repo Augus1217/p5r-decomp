@@ -57,18 +57,66 @@ void btlPackageHandler::DispatchEvent38(btl::Package *a0)
     btlUnitVoicePlay((btlVoiceObject *)this, a0, 56, 0);
 }
 
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent39EPN3btl7PackageE);
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent3AEPN3btl7PackageE);
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent3BEPN3btl7PackageE);
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent3CEPN3btl7PackageE);
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent3DEPN3btl7PackageE);
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent3EEPN3btl7PackageE);
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent3FEPN3btl7PackageE);
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent40EPN3btl7PackageE);
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent41EPN3btl7PackageE);
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent42EPN3btl7PackageE);
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent43EPN3btl7PackageE);
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent44EPN3btl7PackageE);
+void btlPackageHandler::DispatchEvent39(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 57, 0);
+}
+
+void btlPackageHandler::DispatchEvent3A(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 58, 0);
+}
+
+void btlPackageHandler::DispatchEvent3B(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 59, 0);
+}
+
+void btlPackageHandler::DispatchEvent3C(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 60, 0);
+}
+
+void btlPackageHandler::DispatchEvent3D(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 61, 0);
+}
+
+void btlPackageHandler::DispatchEvent3E(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 62, 0);
+}
+
+void btlPackageHandler::DispatchEvent3F(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 63, 0);
+}
+
+void btlPackageHandler::DispatchEvent40(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 64, 0);
+}
+
+void btlPackageHandler::DispatchEvent41(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 65, 0);
+}
+
+void btlPackageHandler::DispatchEvent42(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 66, 0);
+}
+
+void btlPackageHandler::DispatchEvent43(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 67, 0);
+}
+
+void btlPackageHandler::DispatchEvent44(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 68, 0);
+}
+
 INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent45EPN3btl7PackageE);
 INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent46EPN3btl7PackageE);
 void btlPackageHandler::OnReset()

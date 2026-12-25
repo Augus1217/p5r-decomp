@@ -2,7 +2,14 @@
 #include "app/device/nx/savedata/appSaveStampPad.h"
 
 INCLUDE_ASM(_ZN15appSaveStampPad9SetBufferEPvm);
-INCLUDE_ASM(_ZN15appSaveStampPad7GetSizeEv);
+u64 appSaveStampPad::GetSize()
+{
+    return 256;
+}
+
 INCLUDE_ASM(_ZN15appSaveStampPad4LoadEv);
 INCLUDE_ASM(_ZN15appSaveStampPad4SaveEv);
-INCLUDE_ASM(_ZN15appSaveStampPad7IsBoundEv);
+bool appSaveStampPad::IsBound()
+{
+    return m_pData != 0;
+}

@@ -3,7 +3,11 @@
 
 INCLUDE_ASM(_ZN15appSaveBlockSub9SetBufferEPvm);
 INCLUDE_ASM(appGetValue);
-INCLUDE_ASM(_ZN15appSaveBlockSub7GetSizeEv);
+u64 appSaveBlockSub::GetSize()
+{
+    return 672;
+}
+
 INCLUDE_ASM(_ZN15appSaveBlockSub5StoreEv);
 INCLUDE_ASM(_ZN15appSaveBlockSub4LoadEv);
 INCLUDE_ASM(_ZN15appSaveBlockSub13SwapByteOrderEv);

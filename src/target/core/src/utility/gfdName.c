@@ -117,8 +117,16 @@ s32 textureListDestructor(gfdName *pData)
 INCLUDE_ASM(textureListDestructor);
 #endif
 
-INCLUDE_ASM(gfdNameCompare);
-INCLUDE_ASM(gfdNameCompareString);
+s32 gfdNameCompare(gfdName *p0, gfdName *p1)
+{
+    return j_strcmp_got((const char *)p0->string, (const char *)p1->string);
+}
+
+s32 gfdNameCompareString(gfdName *p0, char *p1)
+{
+    return j_strcmp_got((const char *)p0->string, p1);
+}
+
 gfdName *gfdNameReplaceChar(gfdName *result, char a2, u8 a3)
 {
     char *string;

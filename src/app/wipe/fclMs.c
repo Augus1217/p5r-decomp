@@ -2,6 +2,7 @@
 #include "app/wipe/fclMs.h"
 #include "app/utility/utlListCtrl.h"
 #include "app/pad/padManager.h"
+#include "app/field/fldLocalTable.h"
 
 INCLUDE_ASM(fclShopGetRecordEntry);
 INCLUDE_ASM(fclMsShopFlagGetPtr);

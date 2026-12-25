@@ -1,9 +1,18 @@
 #include "include_asm.h"
 #include "app/event/command/evtCmd.h"
+#include "app/event/evtGet.h"
 
 INCLUDE_ASM(evtCmdTypeInfoGetFirst);
-INCLUDE_ASM(evtStructIsFlag128Bit1Off);
-INCLUDE_ASM(evtStructIsFlag128Bit2Off);
+bool evtStructIsFlag128Bit1Off(evtRequest *a0)
+{
+    return (a0->subFlags & 1) == 0;
+}
+
+bool evtStructIsFlag128Bit2Off(evtRequest *a0)
+{
+    return (a0->subFlags & 2) == 0;
+}
+
 INCLUDE_ASM(evtCmdTypeInfoGetSecond);
 INCLUDE_ASM(evtCmdTypeInfoGetThird);
 INCLUDE_ASM(evtCmdTypeInfoGetFourth);

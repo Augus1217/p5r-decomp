@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/field/fldProcOption_2.h"
+#include "app/field/fldProcOption.h"
 
 INCLUDE_ASM(fldProcOptionSetSlotBitFlag);
 INCLUDE_ASM(fldProcOptionCheckSlotBitFlag);
@@ -18,8 +19,23 @@ INCLUDE_ASM(itfResultValueUpdate);
 INCLUDE_ASM(fldProcOptionIsFlagSet);
 INCLUDE_ASM(fldProcOptionFlagGet);
 INCLUDE_ASM(fldProcOptionPointGet);
-INCLUDE_ASM(fldProcOptionPointSet);
-INCLUDE_ASM(appOptionCheckFlag);
+void fldProcOptionPointSet(u32 a0) {
+    s32 v = (s32)a0;
+    if (v >= 1) {
+        fldProcOptionFlags[0] |= 0x100;
+        fldProcOptionDirty = 1;
+    }
+    if (v >= 9999) {
+        v = 9999;
+    }
+    fldProcOptionPoint = v & ~(v >> 31);
+    fldProcOptionDirty = 1;
+}
+
+s32 appOptionCheckFlag(void) {
+    return ((u8 *)fldProcOptionFlags)[1] & 1;
+}
+
 INCLUDE_ASM(appDataGetSaveSlotNum);
 INCLUDE_ASM(fldProcOptionCursorSet);
 INCLUDE_ASM(appDataGetSaveId);
@@ -28,7 +44,13 @@ INCLUDE_ASM(fldProcOptionKeyTypeGet);
 INCLUDE_ASM(fldProcOptionKeyTypeSet);
 INCLUDE_ASM(appOptionGetScaleIndexLow);
 INCLUDE_ASM(appOptionGetScaleIndexHigh);
-INCLUDE_ASM(fldProcOptionSoundBgmGet);
+s32 fldProcOptionSoundBgmGet(void) {
+    return cmpAutoSaveValues[0];
+}
+
 INCLUDE_ASM(cmpAutoSaveSetValue0);
-INCLUDE_ASM(fldProcOptionSoundSeGet);
+s32 fldProcOptionSoundSeGet(void) {
+    return cmpAutoSaveValues[1];
+}
+
 INCLUDE_ASM(cmpAutoSaveSetValue1);

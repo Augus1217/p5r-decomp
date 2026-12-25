@@ -24,11 +24,34 @@ INCLUDE_ASM(_ZN19needleRenderContextD1Ev);
 INCLUDE_ASM(_ZN2hh6needle20ReleaseRenderContextEPj);
 INCLUDE_ASM(_ZN2hh6needle21ReleaseAllocatorSlotsEP25needleBucketAllocator_tag);
 INCLUDE_ASM(_ZN19needleRenderContext14DestroyAndFreeEv);
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1110SetEnabledEb);
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX119GetDeviceEv);
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1114SetDeviceIndexEi);
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX119SetTargetEl);
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX114DrawEilcc);
+s64 hh::needle::ImplDX11::RenderingDeviceDX11::SetEnabled(bool a0) {
+    s64 **device = (s64 **)m_pDevice;
+    needleGpuDevice_t **heap = (needleGpuDevice_t **)device[2];
+    return HeapProxySetUnkFlag(heap[2], a0);
+}
+
+s64 hh::needle::ImplDX11::RenderingDeviceDX11::GetDevice() {
+    s64 **device = (s64 **)m_pDevice;
+    needleGpuDeviceGet_t **heap = (needleGpuDeviceGet_t **)device[2];
+    return HeapProxyIsUnkFlag(heap[2]);
+}
+
+s64 hh::needle::ImplDX11::RenderingDeviceDX11::SetDeviceIndex(s32 a0) {
+    s64 **device = (s64 **)m_pDevice;
+    needleGpuDeviceSet_t **heap = (needleGpuDeviceSet_t **)device[2];
+    return HeapProxySetUnkValue(heap[2], a0);
+}
+
+void hh::needle::ImplDX11::RenderingDeviceDX11::SetTarget(s64 a0) {
+    *s_pCurrentTarget = a0;
+}
+
+s64 hh::needle::ImplDX11::RenderingDeviceDX11::Draw(s32 a0, s64 a1, char a2, char a3) {
+    s64 **device = (s64 **)m_pDevice;
+    needleHeapProxyRender **heap = (needleHeapProxyRender **)device[2];
+    return HeapProxySetupRange(heap[2], a0, a1, a2 & 1, a3 & 1);
+}
+
 s64 hh::needle::ImplDX11::RenderingDeviceDX11::GetValue()
 {
     return (s64)m_pContext;

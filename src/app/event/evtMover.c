@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/event/evtMover.h"
 #include "target/core/src/gfd.h"
+#include "app/event/evtCtrl.h"
+#include "app/utility/utlMover.h"
 
 #ifdef NON_MATCHING
 // 5/9 words differ

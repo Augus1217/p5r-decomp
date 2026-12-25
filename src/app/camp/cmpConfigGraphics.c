@@ -1,20 +1,69 @@
 #include "include_asm.h"
 #include "app/camp/cmpConfigGraphics.h"
+#include "app/field/fldProcOption_2.h"
 
-INCLUDE_ASM(cmpConfigGetSoundVolumeC);
+s32 cmpConfigGetSoundVolumeC(void)
+{
+    return cmpAutoSaveValues[2];
+}
+
 INCLUDE_ASM(cmpAutoSaveSetValue2);
-INCLUDE_ASM(cmpConfigGetSoundVolumeD);
+s32 cmpConfigGetSoundVolumeD(void)
+{
+    return cmpAutoSaveValues[3];
+}
+
 INCLUDE_ASM(cmpAutoSaveSetValue3);
 INCLUDE_ASM(cmpConfigGetSoundVolumeE);
 INCLUDE_ASM(cmpAutoSaveSetValue4);
-INCLUDE_ASM(cmpConfigGetGraphicsOptionLow);
-INCLUDE_ASM(cmpSetCurrentMode);
-INCLUDE_ASM(cmpConfigGetGraphicsOptionHigh);
-INCLUDE_ASM(cmpConfigGraphicsSetOptionByte1);
-INCLUDE_ASM(fldProcOptionGraphicsQualityGet);
-INCLUDE_ASM(cmpConfigGraphicsSetOptionByte2);
-INCLUDE_ASM(fldProcOptionGraphicsFrameRateGet);
-INCLUDE_ASM(cmpConfigGraphicsSetOptionByte3);
+s32 cmpConfigGetGraphicsOptionLow(void)
+{
+    return cmpConfigGraphicsOptions[0];
+}
+
+void cmpSetCurrentMode(u32 a0)
+{
+    s32 value = (s32)a0;
+
+    cmpConfigGraphicsOptions[0] = value < 0 ? 2 : value;
+}
+
+s32 cmpConfigGetGraphicsOptionHigh(void)
+{
+    return cmpConfigGraphicsOptions[1];
+}
+
+void cmpConfigGraphicsSetOptionByte1(u32 a0)
+{
+    s32 value = (s32)a0;
+
+    cmpConfigGraphicsOptions[1] = value < 0 ? 2 : value;
+}
+
+s32 fldProcOptionGraphicsQualityGet(void)
+{
+    return cmpConfigGraphicsOptions[2];
+}
+
+void cmpConfigGraphicsSetOptionByte2(u32 a0)
+{
+    s32 value = (s32)a0;
+
+    cmpConfigGraphicsOptions[2] = value < 0 ? 2 : value;
+}
+
+s32 fldProcOptionGraphicsFrameRateGet(void)
+{
+    return cmpConfigGraphicsOptions[3];
+}
+
+void cmpConfigGraphicsSetOptionByte3(u32 a0)
+{
+    s32 value = (s32)a0;
+
+    cmpConfigGraphicsOptions[3] = value < 0 ? 2 : value;
+}
+
 INCLUDE_ASM(fldProcOptionGraphicsWidthGet);
 INCLUDE_ASM(cmpConfigSetLightValue);
 INCLUDE_ASM(fldProcOptionGraphicsHeightGet);

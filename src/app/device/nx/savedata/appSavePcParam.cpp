@@ -2,7 +2,11 @@
 #include "app/device/nx/savedata/appSavePcParam.h"
 
 INCLUDE_ASM(_ZN14appSavePcParam9SetBufferEPvm);
-INCLUDE_ASM(_ZN14appSavePcParam7GetSizeEv);
+u64 appSavePcParam::GetSize()
+{
+    return 10;
+}
+
 INCLUDE_ASM(_ZN14appSavePcParam5StoreEv);
 INCLUDE_ASM(_ZN14appSavePcParam4LoadEv);
 

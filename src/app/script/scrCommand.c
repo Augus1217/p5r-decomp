@@ -7,7 +7,23 @@
 #include "app/field/resrcSnd.h"
 
 INCLUDE_ASM(scrCommand_BGENV_SE_PLAY);
+#ifdef NON_MATCHING
+// 2/24 words differ
+s32 scrCommand_BGENV_SE_FADEOUT(void)
+{
+    u32 time = scrGetIntPara(0);
+    s32 mode = scrGetIntPara(1);
+    appResrcUnit *pRes = fldScrGetFieldMngResrc();
+    if (pRes != NULL && !appResrcFieldCheckSeCueId(pRes))
+    {
+        appResrcFieldFadeOutBgEnvSe(pRes, time, mode);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(scrCommand_BGENV_SE_FADEOUT);
+#endif
+
 INCLUDE_ASM(scrCommand_BGENV_SE_STOP);
 INCLUDE_ASM(scrCommand_BGENV_SE_CHECK);
 

@@ -4,6 +4,7 @@
 #include "app/data/datUnit.h"
 #include "app/data/datTable.h"
 #include "app/data/datPersona.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 void datPersonaSetPlayerLevel(u16 unitNo, u32 level)
 {
@@ -21,6 +22,7 @@ s64 datPersonaGetPlayerExp(u16 unitNo)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(datPersonaGetPlayerExp);
 #endif
@@ -33,6 +35,7 @@ void datPersonaSetPlayerExp(u16 unitNo, s64 exp)
         datGetPlayerUnit(1)->status.exp = exp;
     }
 }
+
 #else
 INCLUDE_ASM(datPersonaSetPlayerExp);
 #endif
@@ -57,5 +60,10 @@ s32 datPersonaTraitGetEffectRate(datPersonaTraitTable *a0)
     return scale + effectRate;
 }
 
-INCLUDE_ASM(datGlobalClearQuestWork);
+void datGlobalClearQuestWork(void)
+{
+    cmpQuestWork *work = datGlobalGetQuestWork();
+    gfdDevMemSetZero(work, 0x324);
+}
+
 INCLUDE_ASM(cmpMissionUpdateEveryDay);

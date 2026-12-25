@@ -18,9 +18,24 @@ s64 appHandle::IsDone()
     return 1;
 }
 
-INCLUDE_ASM(_ZN9appHandle5IsSetEv);
+bool appHandle::IsSet()
+{
+    return m_pHandle != 0;
+}
+
 INCLUDE_ASM(appEntrySortCompare);
+#ifdef NON_MATCHING
+// 2/3 words differ
+void appSaveBufferInit(appBlobBuf *a0)
+{
+    a0->size = 0;
+    a0->state = 0;
+    a0->pData = nullptr;
+}
+#else
 INCLUDE_ASM(appSaveBufferInit);
+#endif
+
 INCLUDE_ASM(_ZN9appDeviceC1El);
 INCLUDE_ASM(appSaveDataNop);
 INCLUDE_ASM(_ZN9appDeviceD0Ev);

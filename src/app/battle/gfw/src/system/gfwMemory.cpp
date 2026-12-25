@@ -1,8 +1,16 @@
 #include "include_asm.h"
 #include "app/battle/gfw/src/system/gfwMemory.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(_ZN3gfw9MemObjectnwEm);
-INCLUDE_ASM(_ZN3gfw9MemObjectdlEPv);
+void gfw::MemObject::operator delete(void *ptr)
+{
+    if (ptr != nullptr)
+    {
+        gfdMemFree(ptr);
+    }
+}
+
 s64 btlObjectRelease(btlReleaseWrapper *a0)
 {
     if (a0 != nullptr) {

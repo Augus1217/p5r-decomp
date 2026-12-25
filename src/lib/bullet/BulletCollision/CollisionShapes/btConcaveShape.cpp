@@ -2,7 +2,11 @@
 #include "lib/bullet/BulletCollision/CollisionShapes/btConcaveShape.h"
 
 INCLUDE_ASM(_ZN14btConcaveShape9setMarginEf);
-INCLUDE_ASM(_ZNK14btConcaveShape9getMarginEv);
+f32 btConcaveShape::getMargin() const
+{
+    return m_collisionMargin;
+}
+
 INCLUDE_ASM(_ZNK22btBvhTriangleMeshShape28calculateSerializeBufferSizeEv);
 INCLUDE_ASM(_ZN19btTriangleMeshShape49BatchedUnitVectorGetSupportingVertexWithoutMarginEPK9btVector3PS0_i);
 INCLUDE_ASM(_ZZN22btBvhTriangleMeshShape14performRaycastEP18btTriangleCallbackRK9btVector3S4_EN21MyNodeOverlapCallbackD0Ev);

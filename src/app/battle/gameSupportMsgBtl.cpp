@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/gameSupportMsgBtl.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 INCLUDE_ASM(_ZN17gameSupportMsgBtl14PushSupportMsgEP20btlSupportMsgCtx_tags);
 INCLUDE_ASM(_ZN17gameSupportMsgBtl20CheckPartySupport908EP22btlSupportCheckCtx_tag);
@@ -18,7 +19,20 @@ INCLUDE_ASM(_ZN17btlSupportMsgList11PushMsgRandEv);
 INCLUDE_ASM(_ZN17btlSupportMsgList14TryInfoSupportEP22btlSupportCheckCtx_tagt);
 INCLUDE_ASM(_ZN15btlWideNodeListD0Ev);
 INCLUDE_ASM(_ZN15btlWideNodeList9AllocNodeElll);
-INCLUDE_ASM(_ZN15btlWideNodeList8FreeNodeEPv);
+void btlWideNodeList::FreeNode(void *a0)
+{
+    if (a0 != nullptr)
+    {
+        gfw::MemObject::operator delete(a0);
+    }
+}
+
 INCLUDE_ASM(_ZN11btlLinkListD0Ev);
 INCLUDE_ASM(_ZN11btlLinkList9AllocNodeElll);
-INCLUDE_ASM(_ZN11btlLinkList8FreeNodeEPv);
+void btlLinkList::FreeNode(void *a0)
+{
+    if (a0 != nullptr)
+    {
+        gfw::MemObject::operator delete(a0);
+    }
+}
