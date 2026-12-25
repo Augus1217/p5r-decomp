@@ -1,6 +1,12 @@
 #include "include_asm.h"
 #include "app/camp/cmpMisc.h"
 #include "app/data/datPersonaPlayer.h"
+#include "app/camp/cmpMiscQuest.h"
+#include "app/script/scrTraceCode.h"
+#include "app/sound/soundApp.h"
+#include "app/camp/cmpBG.h"
+#include "app/camp/cmpDrawHelp.h"
+#include "app/system/font/mesMisc.h"
 
 INCLUDE_ASM(cmpMiscParamBlockUpdate);
 INCLUDE_ASM(cmpMiscGetMenuItemFlag);
@@ -21,7 +27,21 @@ INCLUDE_ASM(cmpMiscChkMemberIn);
 INCLUDE_ASM(cmpMiscGetMemberListEQUIP);
 INCLUDE_ASM(cmpMiscBuildMemberList);
 INCLUDE_ASM(cmpMiscGetPartyMemberIDs);
+#ifdef NON_MATCHING
+// 14/20 words differ
+s32 cmpMiscMessageUpdate(s32 clsMode)
+{
+    mesMiscMessageUpdate(clsMode);
+    if (mesMiscGetMessageState())
+    {
+        return 1;
+    }
+    mesStartSelMessage(clsMode);
+    return 0;
+}
+#else
 INCLUDE_ASM(cmpMiscMessageUpdate);
+#endif
 
 void cmpMiscChgToTop()
 {
@@ -41,7 +61,19 @@ char cmpMiscCheckTraestCost()
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 1/12 words differ
+s32 cmpMiscSetExit(void)
+{
+    soundAppPlayerPlaySingle(2);
+    cmpBGAnimeStart(40);
+    cmpGameDataInit(0);
+    return 0;
+}
+#else
 INCLUDE_ASM(cmpMiscSetExit);
+#endif
+
 INCLUDE_ASM(cmpMiscSetExitNoSE_0);
 INCLUDE_ASM(cmpMiscExitUpdate);
 INCLUDE_ASM(cmpMiscGetQuestFlagPtr);
@@ -57,8 +89,18 @@ INCLUDE_ASM(cmpMiscGetDataEntryPtr);
 INCLUDE_ASM(cmpMiscGetDataCount);
 INCLUDE_ASM(cmpCommand_QUEST_OFFER);
 INCLUDE_ASM(cmpCommand_QUEST_END);
-INCLUDE_ASM(cmpCommand_QUEST_CHECK_OFFER);
-INCLUDE_ASM(cmpCommand_QUEST_CHECK_END);
+s32 cmpCommand_QUEST_CHECK_OFFER(void)
+{
+    scrSetIntReturnValue((u8)cmpMiscGetQuestFlag(scrGetIntPara(0)) != 0);
+    return 1;
+}
+
+s32 cmpCommand_QUEST_CHECK_END(void)
+{
+    scrSetIntReturnValue((u8)cmpMiscGetQuestFlag(scrGetIntPara(0)) > 4);
+    return 1;
+}
+
 INCLUDE_ASM(fclScript_MISSION_GET_STATE);
 INCLUDE_ASM(fclScript_MISSION_SET_STATE);
 INCLUDE_ASM(fclScript_MISSION_GET_RANK);
@@ -126,7 +168,11 @@ INCLUDE_ASM(cmpMiscGetHelpEntryPtr);
 INCLUDE_ASM(cmpMiscGetNameEntry);
 INCLUDE_ASM(cmpMiscGetCalDayKind);
 INCLUDE_ASM(cmpMiscCreateEquipSortTable);
-INCLUDE_ASM(cmpMiscGetItemCategoryFlags);
+s32 cmpMiscGetItemCategoryFlags(s64 category)
+{
+    return cmpMiscItemCategories[(s64)(s32)category * 4];
+}
+
 s32 cmpMiscGetItemRecordSize(void)
 {
     return 8;

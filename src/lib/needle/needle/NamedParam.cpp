@@ -13,6 +13,7 @@ hh::needle::Buffer::~Buffer()
     ReleaseNoop((s64)this);
     needleFree((s64)this);
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle6BufferD1Ev);
 #endif
@@ -22,6 +23,11 @@ INCLUDE_ASM(_ZN2hh6needle6BufferD1Ev);
 hh::needle::DeviceObject::DeviceObject()
 {
 }
+
 #else
-INCLUDE_ASM(_ZN2hh6needle12DeviceObjectC1Ev);
+hh::needle::DeviceObject::DeviceObject()
+{
+    m_State = 0;
+}
+
 #endif

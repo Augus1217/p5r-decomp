@@ -42,6 +42,7 @@ u64 hh::needle::AtomicPushNode(u64 *head, u64 *node)
     __builtin_arm_dmb(11);
     return oldHead;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle14AtomicPushNodeEPmS1_);
 #endif
@@ -60,7 +61,22 @@ u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/8 words differ
+u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
+{
+    u64 old;
+    __builtin_arm_dmb(11);
+    do {
+        old = __builtin_arm_ldrex(target);
+    } while (__builtin_arm_strex(value, target));
+    __builtin_arm_dmb(11);
+    return old;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle16AtomicExchange64EPmm);
+#endif
+
 #endif
 
 u64 *hh::needle::AtomicListInit(u64 *head)
@@ -75,7 +91,20 @@ u32 hh::needle::AtomicOrMask(u32 *pValue, u32 mask)
     return __atomic_fetch_or(pValue, mask, __ATOMIC_SEQ_CST);
 }
 
+#ifdef NON_MATCHING
+// 4/8 words differ
+s32 hh::needle::AtomicExchange(u32 *pValue, s32 a1)
+{
+    u32 old;
+    do {
+        old = __builtin_arm_ldrex(pValue);
+    } while (__builtin_arm_strex(static_cast<u32>(a1), pValue));
+    return old;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle14AtomicExchangeEPji);
+#endif
+
 s32 hh::needle::AtomicCompareExchange(u32 *pValue, s32 a1, s32 a2)
 {
     u32 expected = a1;
@@ -128,7 +157,11 @@ INCLUDE_ASM(nxOsDestroyEvent);
 INCLUDE_ASM(nxOsSignalEvent);
 INCLUDE_ASM(nxOsWaitEvent);
 INCLUDE_ASM(_ZN2hh6needle10ReturnZeroEv);
-INCLUDE_ASM(_ZN2hh6needle10RsdxObjectC1Ev);
+hh::needle::RsdxObject::RsdxObject()
+{
+    m_Flags = 0;
+}
+
 INCLUDE_ASM(_ZN2hh6needle10RsdxObjectD0Ev);
 s64 hh::needle::HeapFreeDefault(void *a0)
 {

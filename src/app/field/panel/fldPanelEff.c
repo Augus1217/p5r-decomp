@@ -9,18 +9,95 @@
 #include "app/field/fldMisc.h"
 #include "app/resource/resrcApp.h"
 
+#ifdef NON_MATCHING
+// 14/40 words differ
+gfdTask *fldPanelStampBCreate(gfdTask *a0)
+{
+    gfdTask *pTask = gfdTaskFindByName("fldPanelStampB");
+
+    if (!pTask)
+    {
+        u16 *pWork = (u16 *)gfdMemCalloc(1, 20);
+
+        pWork[2] = 0;
+        pTask = gfdTaskStartCore(a0, "fldPanelStampB", 16, 0, 0, 0, (s32(*)(gfdTask *, f32))fldPanelStampBUpdate, NULL, (void(*)(gfdTask *))fldPanelStampBDestroy, pWork, NULL);
+        fldPanelStampBTask = pTask;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldPanelStampBCreate);
+#endif
+
 INCLUDE_ASM(fldPanelStampBUpdate);
 INCLUDE_ASM(fldPanelStampBDestroy);
-INCLUDE_ASM(fldPanelSearchObjTimerStart);
-INCLUDE_ASM(fldPanelSearchObjTimerStop);
-INCLUDE_ASM(fldPanelCloseWindow);
+void fldPanelSearchObjTimerStart(void)
+{
+    gfdTask *pTask = (gfdTask *)fldPanelStampBTask;
+
+    if (pTask)
+    {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+
+        *(u8 *)&pWork->pRes = 1;
+        *((f32 *)&pWork->pWorkPart + 1) = 5.0f;
+    }
+}
+
+void fldPanelSearchObjTimerStop(void)
+{
+    gfdTask *pTask = (gfdTask *)fldPanelStampBTask;
+
+    if (pTask)
+    {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+
+        *(u8 *)&pWork->pRes = 0;
+        *((s32 *)&pWork->pWorkPart + 1) = 0;
+    }
+}
+
+void fldPanelCloseWindow(void)
+{
+    gfdTask *pTask = (gfdTask *)fldPanelStampBTask;
+
+    if (pTask)
+    {
+        u16 *pState = (u16 *)&pTask->workData->flags;
+
+        pState[2] = 4;
+    }
+}
+
 INCLUDE_ASM(fldPanelSearchObjStub);
 INCLUDE_ASM(fldPanelMmtEffDraw);
+#ifdef NON_MATCHING
+// 16/36 words differ
+gfdTask *fldPanelSuisenCreate(gfdTask *a0, u64 a1)
+{
+    u32 *pWork = (u32 *)gfdMemAllocCore(2112);
+
+    gfdDevMemSetZero(pWork, 2112);
+    pWork[4] = (u32)a1;
+    return gfdTaskStartCore(a0, "draw Suisen", 11, 0, 0, 0, (s32(*)(gfdTask *, f32))fldPanelMmtEffUpdate, NULL, (void(*)(gfdTask *))fldPanelSuisenDestroy, pWork, NULL);
+}
+#else
 INCLUDE_ASM(fldPanelSuisenCreate);
+#endif
+
 INCLUDE_ASM(fldPanelMmtEffUpdate);
 INCLUDE_ASM(fldPanelSuisenDestroy);
-INCLUDE_ASM(fldPanelSearchObjTaskIsState1);
+bool fldPanelSearchObjTaskIsState1(gfdTask *result)
+{
+    if (result)
+    {
+        u32 *pFlags = (u32 *)&result->workData->flags;
+
+        return pFlags[1] == 1;
+    }
+    return false;
+}
+
 s32 fldPanelMmtEffCheckEnd(fldPanelMmtEffEntryArray *a0)
 {
     s32 result = 0;
@@ -68,7 +145,17 @@ INCLUDE_ASM(fldPanelMmtEffSetState);
 INCLUDE_ASM(fldPanelMmtEffInitSparkA);
 INCLUDE_ASM(fldPanelMmtEffInitSparkB);
 INCLUDE_ASM(fldPanelResetVisibleState);
-INCLUDE_ASM(fldPanelTaskMarkEnd);
+gfdTask *fldPanelTaskMarkEnd(gfdTask *result)
+{
+    if (result)
+    {
+        u32 *pFlags = (u32 *)&result->workData->flags;
+
+        pFlags[1] |= 2;
+    }
+    return result;
+}
+
 void fldFreeBufferAndSelfB(fldPanelBuffer *a0)
 {
     if (a0)

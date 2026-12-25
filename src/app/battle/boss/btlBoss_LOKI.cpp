@@ -33,8 +33,39 @@ bool btl::boss::LOKI::IsReady()
     }
     return btlBossIsActive();
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/59 words differ
+bool btl::boss::LOKI::IsReady()
+{
+    if (m_pTexture && !(gfdTextureCheckPrepared((gfdTexture *)m_pTexture) & 1)) {
+        return false;
+    }
+    if (m_pEffect && !gfwEffectIsReady((gfw::Effect *)m_pEffect)) {
+        return false;
+    }
+    if (m_pEffectLoopB && !gfwEffectIsReady((gfw::Effect *)m_pEffectLoopB)) {
+        return false;
+    }
+    if (m_pEffectObj && !gfwEffectIsReady((gfw::Effect *)m_pEffectObj)) {
+        return false;
+    }
+    if (m_pEffectSlot && !gfwEffectIsReady((gfw::Effect *)m_pEffectSlot)) {
+        return false;
+    }
+    if (m_pEffectHead && !gfwEffectIsReady((gfw::Effect *)m_pEffectHead)) {
+        return false;
+    }
+    if (m_pEffectTail && !gfwEffectIsReady((gfw::Effect *)m_pEffectTail)) {
+        return false;
+    }
+    return btlBossIsActive();
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss4LOKI7IsReadyEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4LOKI10InitializeEPNS_7PackageE);

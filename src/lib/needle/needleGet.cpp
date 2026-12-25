@@ -2,10 +2,41 @@
 #include "lib/needle/needleGet.h"
 #include "lib/needle/needle/ImplDX11/RenderingDeviceDX11.h"
 #include "lib/needle/needle/ResourceProxy.h"
+#include "lib/nn/gfx/detail.h"
+#include "lib/needle/needle/RsdxMemoryBlock.h"
+#include "target/core/src/kernel/gfdMem_3.h"
 
 INCLUDE_ASM(_ZN2hh6needle20ResourceSubmitIndex2EP28needleResourceSubmitter2_tagll);
 INCLUDE_ASM(_ZN2hh6needle20ResourceSubmitIndex1EP28needleResourceSubmitter1_tagll);
+#ifdef NON_MATCHING
+// 3/31 words differ
+void hh::needle::RsdxMemoryBlock::Reset()
+{
+    while (m_Busy != 0) {
+        j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got(reinterpret_cast<nn::TimeSpan *>(1000000));
+    }
+    if (m_HeapId != 3 && m_pBuffer != nullptr) {
+        needleHeapFreeForward(s_HeapIds[m_HeapId], m_pBuffer);
+    }
+    m_pBuffer = nullptr;
+    unk28[0] = 0;
+    unk28[1] = 0;
+    m_Busy = 0;
+    unk2c[0] = 0;
+    unk2c[1] = 0;
+    unk2c[2] = 0;
+    unk2c[3] = 0;
+    m_Size = 0;
+    unk1c[0] = 0;
+    unk1c[1] = 0;
+    unk1c[2] = 0;
+    unk1c[3] = 0;
+    m_HeapId = 3;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle15RsdxMemoryBlock5ResetEv);
+#endif
+
 INCLUDE_ASM(needleGetSurfaceFormatInfo);
 INCLUDE_ASM(_ZN2hh6needle22FindSurfaceFormatIndexEiPhS1_);
 #ifdef NON_MATCHING
@@ -65,6 +96,7 @@ s32 hh::needle::MapVertexFormat(s32 a0)
     }
     return needleVertexFormatMap[index];
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle15MapVertexFormatEi);
 #endif
@@ -82,8 +114,13 @@ s64 hh::needle::ImplDX11::RenderingDeviceDX11::QueryResource(u64 key)
     }
     return 0;
 }
+
 #else
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1113QueryResourceEm);
+s64 hh::needle::ImplDX11::RenderingDeviceDX11::QueryResource(u64 a0)
+{
+    return (a0 == 0x5F5F313156454452ULL || a0 == 0x56454452444E4552ULL) ? reinterpret_cast<s64>(this) : 0;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -95,8 +132,13 @@ s64 hh::needle::ImplDX11::RenderingDeviceDX11::QueryResource(u64 key) const
     }
     return 0;
 }
+
 #else
-INCLUDE_ASM(_ZNK2hh6needle8ImplDX1119RenderingDeviceDX1113QueryResourceEm);
+s64 hh::needle::ImplDX11::RenderingDeviceDX11::QueryResource(u64 a0) const
+{
+    return (a0 == 0x5F5F313156454452ULL || a0 == 0x56454452444E4552ULL) ? reinterpret_cast<s64>(this) : 0;
+}
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1113CreateTextureEl);

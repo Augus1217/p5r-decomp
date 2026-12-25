@@ -2,9 +2,22 @@
 #include "app/battle/boss/btlBoss_PYRAMID.h"
 #include "app/data/datGlobal.h"
 #include "app/battle/boss/btlBoss.h"
+#include "app/battle/cutin/btlCutIn.h"
+#include "app/battle/gfw/src/core/gfwScene.h"
 
 #ifdef NON_MATCHING
 // 31/72 words differ
+s32 btl::boss::PYRAMID::Load(btl::Package *a0)
+{
+    m_spFloatingPath = gfw::SmartPointer<gfw::Actor>(gfw::Actor::Create("model/character/enemy/0218/em0218path.GMD", 0));
+    m_Actor.b[4] = 1;
+    btlBossPlayEventSe(reinterpret_cast<s64>(this), reinterpret_cast<btlResidentDataBossParam *>(a0));
+    return 0;
+}
+
+#else
+#ifdef NON_MATCHING
+// 32/86 words differ
 s32 btl::boss::PYRAMID::Load(btl::Package *a0)
 {
     m_spFloatingPath = gfw::SmartPointer<gfw::Actor>(gfw::Actor::Create("model/character/enemy/0218/em0218path.GMD", 0));
@@ -16,9 +29,33 @@ s32 btl::boss::PYRAMID::Load(btl::Package *a0)
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID4LoadEPNS_7PackageE);
 #endif
 
+#endif
+
 INCLUDE_ASM(_ZNK3btl4boss7PYRAMID7IsReadyEv);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID10InitializeEPNS_7PackageE);
+#ifdef NON_MATCHING
+// 46/100 words differ
+void btl::boss::PYRAMID::CreateFormationFilename(btl::Package *pkg)
+{
+    btl::Boss::CreateFormationFilename(pkg);
+    if (m_pCutInTask != nullptr) {
+        btlCutinTaskSetDelete(m_pCutInTask);
+        m_pCutInTask = nullptr;
+    }
+    {
+        gfw::SmartPointer<gfw::Scene> spScene(pkg->m_spScene);
+        spScene->Remove(*m_spFloatingPath.m_p);
+    }
+    if (!m_spFloatingPath.Remove() && m_spFloatingPath.m_p != nullptr) {
+        delete m_spFloatingPath.m_p;
+        m_spFloatingPath.m_p = nullptr;
+    }
+    m_spFloatingPath.m_p = nullptr;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID23CreateFormationFilenameEPNS_7PackageE);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID14PhaseBeginningEP30btlBossPYRAMIDPackagePhase_tag);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID9SortOrderEll);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID13ActionAIStartEPNS_7PackageEP33btlBossPYRAMIDPhaseUpdateWork_tag);
@@ -104,8 +141,27 @@ s64 btl::boss::PYRAMID::PlayInfoSupportCommand(btlBossPyramidCommandUnit *a0)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/14 words differ
+s64 btl::boss::PYRAMID::PlayInfoSupportCommand(btlBossPyramidCommandUnit *a0)
+{
+    s32 unitId = a0->unitId;
+
+    if (unitId == 773 || unitId == 842) {
+        return 0;
+    }
+    if (m_Actor.b[4]) {
+        m_Actor.b[4] = 0;
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID22PlayInfoSupportCommandEP29btlBossPyramidCommandUnit_tag);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID14CreateCutsceneEP26btlBossPYRAMIDCutscene_tag);

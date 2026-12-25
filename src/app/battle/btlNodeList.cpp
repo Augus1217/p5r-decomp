@@ -95,8 +95,19 @@ gfw::PointerList<gfw::SmartPointer<btl::Skill::Timeline> >::~PointerList()
     m_pHead = nullptr;
     m_pTail = nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/29 words differ
+template <>
+gfw::PointerList<gfw::SmartPointer<btl::Skill::Timeline> >::~PointerList()
+{
+    Clear();
+}
 #else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5Skill8TimelineEEEED1Ev);
+#endif
+
 #endif
 
 #endif

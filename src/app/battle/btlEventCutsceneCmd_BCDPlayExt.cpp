@@ -24,6 +24,7 @@ void btl::event::CutsceneCmd_BCDPlay::AfterRun(btl::event::CutsceneCmdPackage *p
     btl::Package *pBtl = pPackage->m_pPackage;
     pExecute->Update(pBtl, pExecute->ComputeTotalTime());
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_BCDPlay8AfterRunEPNS0_18CutsceneCmdPackageE);
 #endif
@@ -41,6 +42,24 @@ void btl::event::CutsceneCmd_BCDPlay::Reset(btl::event::CutsceneCmdPackage *a0)
     }
     btlCutsceneCmdBCDPlayCount = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/26 words differ
+void btl::event::CutsceneCmd_BCDPlay::Reset(btl::event::CutsceneCmdPackage *a0)
+{
+    if (m_pExecute) {
+        typedef gfw::PointerList<gfw::SmartPointer<btl::Action> > ActionList;
+        const ActionList *pInvoke = a0->m_Enable ? reinterpret_cast<const ActionList *>(&a0->m_PointerList) : nullptr;
+        const ActionList *pTarget = a0->m_Index ? reinterpret_cast<const ActionList *>(&a0->m_unk24[4]) : nullptr;
+
+        m_pExecute->SetInvokeAndTargetList(pInvoke, pTarget);
+        m_pExecute->UpdateStandstill(a0->m_pPackage, false);
+    }
+    btlCutsceneCmdBCDPlayCount = 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_BCDPlay5ResetEPNS0_18CutsceneCmdPackageE);
+#endif
+
 #endif

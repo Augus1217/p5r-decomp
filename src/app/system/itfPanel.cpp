@@ -96,6 +96,7 @@ skip:
         pWork->animTarget = 3.0f;
     }
 }
+
 #else
 INCLUDE_ASM(itfPanelMapSetSelectIndex);
 #endif
@@ -115,6 +116,7 @@ s32 itfPanelMapSelectTaskAbsent()
 {
     return gfdTaskFindByName("ITF_MPW_SELECT_SIMPLE") == NULL;
 }
+
 #else
 INCLUDE_ASM(itfPanelMapSelectTaskAbsent);
 #endif
@@ -190,6 +192,7 @@ u32 *itfItemSelect::Delete()
     }
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZN13itfItemSelect6DeleteEv);
 #endif

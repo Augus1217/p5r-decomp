@@ -1,12 +1,60 @@
 #include "include_asm.h"
 #include "app/bullet/bltFieldManage.h"
+#include "app/utility/utlList.h"
+#include "app/bullet/bltObject.h"
+#include "lib/nn/gfx/detail.h"
 
+#ifdef NON_MATCHING
+// 2/12 words differ
+utlListWork_s *bltFieldManageCreate(bltFieldManage_t *a1)
+{
+    a1->pOwner = 0;
+    a1->pRemoved = 0;
+    a1->pCurrent = 0;
+    a1->pPending = 0;
+    utlListWork_s *result = utlListCreateHandle();
+    a1->fieldList = (s64)result;
+    return result;
+}
+#else
 INCLUDE_ASM(bltFieldManageCreate);
+#endif
+
 INCLUDE_ASM(bltFieldManageDestroy);
-INCLUDE_ASM(_Z22bltFieldListDestructorPv);
+void bltFieldListDestructor(void *pData)
+{
+    bltObject **pList = (bltObject **)pData;
+
+    bltObjectDeleteCollisionShape(pList[0]);
+    bltObject *pFirst = pList[0];
+    if (pFirst != nullptr) {
+        pFirst->~bltObject();
+        j__ZdlPv_got(pFirst);
+        pList[0] = nullptr;
+    }
+    bltObject *pSecond = pList[1];
+    if (pSecond != nullptr) {
+        pSecond->~bltObject();
+        j__ZdlPv_got(pSecond);
+    }
+    j__ZdlPv_got(pList);
+}
+
 INCLUDE_ASM(bltFieldManageSetWorlds);
 INCLUDE_ASM(_ZN14bltFieldManage7AddListEP11gfdMesh_tagc);
-INCLUDE_ASM(_ZN14bltFieldManage10RemoveListEP9bltObject);
+char bltFieldManage::RemoveList(bltObject *pObj)
+{
+    utlListNodeWork_s *pNode = utlListGetNodeHead((utlListWork_s *)FieldList);
+    while (pNode != nullptr) {
+        if ((bltObject *)utlListNodeGetData(pNode)->pOps == pObj) {
+            utlListRemoveNode((utlListWork_s *)FieldList, pNode);
+            return 1;
+        }
+        pNode = utlListNodeGetNext(pNode);
+    }
+    return 0;
+}
+
 INCLUDE_ASM(bltFieldManageRemoveObject);
 INCLUDE_ASM(_ZN14bltFieldManage17OtherObjectActiveEP18bltFieldObject_tag);
 INCLUDE_ASM(_ZN14bltFieldManage13GetActiveFlagEP9bltObject);

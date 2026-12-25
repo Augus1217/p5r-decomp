@@ -157,9 +157,80 @@ INCLUDE_ASM(btlPackageSkillRefAssign);
 INCLUDE_ASM(btlPackageTimelineRefAssign);
 INCLUDE_ASM(btlPackageAnimationRefAssign);
 INCLUDE_ASM(_ZN3btl7Package12AttachCameraEv);
+#ifdef NON_MATCHING
+// 18/19 words differ
+void btl::Package::ShakeCameraStart(camShakeType type, f32 scale, f32 speed, f32 time)
+{
+    m_ShakeId = type;
+    m_ShakeState = 1;
+    m_ShakeTimer = 0.0f;
+    m_ShakeScaleFrom = m_ShakeScaleCur;
+    m_ShakeScale = 0.0f;
+    m_ShakeDuration = time;
+    m_ShakeScaleTo = scale;
+    m_ShakeScaleStep = 0.0f;
+    m_IsShaking = 1;
+    m_ShakeElapsed = 0.0f;
+    m_ShakePhase = 0.0f;
+    m_ShakeTime = time;
+    m_ShakeSpeedFrom = m_ShakeSpeed;
+    m_ShakeSpeedTo = speed;
+    m_ShakeSpeedStep = 0.0f;
+}
+#else
 INCLUDE_ASM(_ZN3btl7Package16ShakeCameraStartE12camShakeTypefff);
+#endif
+
+#ifdef NON_MATCHING
+// 10/17 words differ
+void btl::Package::ShakeCameraStop(f32 time)
+{
+    m_ShakeState = 1;
+    m_ShakeTimer = 0.0f;
+    m_ShakeScaleFrom = m_ShakeScaleCur;
+    m_ShakeScale = 0.0f;
+    m_ShakeDuration = time;
+    m_ShakeScaleTo = 0.0f;
+    m_ShakeScaleStep = 0.0f;
+    m_IsShaking = 1;
+    m_ShakeElapsed = 0.0f;
+    m_ShakePhase = 0.0f;
+    m_ShakeTime = time;
+    m_ShakeSpeedFrom = m_ShakeSpeed;
+    m_ShakeSpeedTo = 0.0f;
+    m_ShakeSpeedStep = 0.0f;
+}
+#else
 INCLUDE_ASM(_ZN3btl7Package15ShakeCameraStopEf);
+#endif
+
+#ifdef NON_MATCHING
+// 11/18 words differ
+s64 btl::Package::SetupChantSkill(s32 id, f32 scale, f32 speed, f32 duration, f32 time)
+{
+    m_ShakeId = id;
+    m_ShakeScaleCur = scale;
+    m_ShakeSpeed = speed;
+    m_ShakeState = 1;
+    m_ShakeTimer = 0.0f;
+    m_ShakeScaleFrom = m_ShakeScaleCur;
+    m_ShakeScale = 0.0f;
+    m_ShakeDuration = duration;
+    m_ShakeScaleTo = 0.0f;
+    m_ShakeScaleStep = 0.0f;
+    m_IsShaking = 1;
+    m_ShakeElapsed = 0.0f;
+    m_ShakePhase = 0.0f;
+    m_ShakeTime = time;
+    m_ShakeSpeedFrom = m_ShakeSpeed;
+    m_ShakeSpeedTo = 0.0f;
+    m_ShakeSpeedStep = 0.0f;
+    return (s64)this;
+}
+#else
 INCLUDE_ASM(_ZN3btl7Package15SetupChantSkillEiffff);
+#endif
+
 bool btl::Package::ExistsPlayerBlankPosition() const
 {
     gfw::SmartPointer<btl::Formation> spFormation(m_spFormation);
@@ -251,6 +322,7 @@ void btl::Package::ResetTarget()
     m_Action.w[0] = -1;
     m_Action.w[1] = -1;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7Package11ResetTargetEv);
 #endif
@@ -276,7 +348,14 @@ INCLUDE_ASM(_ZN3btl7Package15GetParamAverageEttj);
 INCLUDE_ASM(_ZN3btl7Package10CreateTalkEv);
 INCLUDE_ASM(btlActionEndTurnSetFlag);
 INCLUDE_ASM(_ZN3btl7Package11DestroyTalkEv);
-INCLUDE_ASM(btlMissionListEnsure);
+void btlMissionListEnsure(btlMissionOwner *pOwner)
+{
+    if (!pOwner->pMissionList)
+    {
+        pOwner->pMissionList = fldPanelMissionListCreate(nullptr);
+    }
+}
+
 INCLUDE_ASM(btlMissionListIsReady);
 INCLUDE_ASM(_ZN3btl7Package21SetMissionListVisibleEb);
 #ifdef NON_MATCHING
@@ -414,7 +493,24 @@ s64 btl::Package::ReleasePartyResources()
     return result;
 }
 
+#ifdef NON_MATCHING
+// 36/140 words differ
+s32 btl::Package::IsPartyResourcesReleased()
+{
+    s32 result = 0;
+
+    if (m_pResrcUnitA == nullptr && m_pResrcUnitB == nullptr && m_pResrcUnitC == nullptr &&
+        m_pResrcUnitD == nullptr && m_pResrcUnitE == nullptr && m_pResrcUnitF == nullptr &&
+        m_pResrcUnitG == nullptr && m_pResrcUnitH == nullptr && m_pResrcUnitI == nullptr)
+    {
+        result = m_pResrcUnitJ == nullptr;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(_ZN3btl7Package24IsPartyResourcesReleasedEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl7Package11SetPartyIDsEv);
 void btlActorSetCulled(btlPackageWork *a0, char a1)
 {
@@ -434,7 +530,52 @@ INCLUDE_ASM(_ZN3btl7Package9CanHoldUpEv);
 INCLUDE_ASM(_ZN3btl7Package18TryDisasterEncountEi);
 INCLUDE_ASM(_ZN3btl7Package15TryReplaceEnemyEi);
 INCLUDE_ASM(_ZN3btl7Package22ApplyCameraEnvironmentEe);
+#ifdef NON_MATCHING
+// 2/21 words differ
+s32 btlEventIsSpecial(btlPackageSpCameraView *pView)
+{
+    s32 result = 0;
+
+    switch (pView->mode)
+    {
+        case 0x304:
+        case 0x305:
+        case 0x306:
+        case 0x30A:
+        case 0x30E:
+        case 0x30F:
+        case 0x311:
+        case 0x312:
+        case 0x313:
+        case 0x314:
+        case 0x315:
+        case 0x33A:
+        case 0x348:
+        case 0x349:
+        case 0x34A:
+        case 0x34B:
+        case 0x34F:
+        case 0x351:
+        case 0x352:
+        case 0x358:
+        case 0x359:
+        case 0x35A:
+        case 0x367:
+            result = 1;
+            break;
+        default:
+            break;
+    }
+    if (pView->kind == 260)
+    {
+        result |= pView->isOn == 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(btlEventIsSpecial);
+#endif
+
 INCLUDE_ASM(btlPartyChooseFusion);
 INCLUDE_ASM(btlPhaseLoadUnit);
 INCLUDE_ASM(_ZN3btl7Package12SetupPlayersEv);

@@ -9,6 +9,11 @@
 #include "app/field/fldUnit.h"
 #include "app/field/fldMain.h"
 #include "target/core/src/animation/gfdAnimationKey.h"
+#include "app/field/fldCommon.h"
+#include "app/data/datGlobal.h"
+#include "app/data/datItem.h"
+#include "app/script/scrTraceCode.h"
+#include "app/field/fldLocal.h"
 
 INCLUDE_ASM(fldBGObjCtrlInit);
 INCLUDE_ASM(fldBGObjReleaseRes);
@@ -37,6 +42,7 @@ gfdTask *fldBGObjDoorOpenStart(gfdTask *a1, appResrcUnit *a2)
     fldMenuSetLock((fldMenuWork *)workData, 1);
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldBGObjDoorOpenStart);
 #endif
@@ -59,6 +65,7 @@ fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask *a1, appResrcUn
     fldMenuSetLock((fldMenuWork *)workData, 1);
     return (fldBGObjDoorNotOpenStart_ret_t *)pTask;
 }
+
 #else
 INCLUDE_ASM(fldBGObjDoorNotOpenStart);
 #endif
@@ -73,7 +80,27 @@ INCLUDE_ASM(fldBGObjSetDoorOpened);
 INCLUDE_ASM(fldBGObjSetDoorClose);
 INCLUDE_ASM(fldBGObjSearchUpdate);
 INCLUDE_ASM(fldBGObjSetHitFlag);
-INCLUDE_ASM(fldBGObjCheckHitEnable);
+bool fldBGObjCheckHitEnable(gfdTask *a1, s32 a2)
+{
+    gfdTask_tag_48_t *workData = a1->workData;
+    s64 count = workData[2].field_5a0;
+    char *entry = (char *)&workData[2].field_5c0 + 2;
+
+    if (count == 0)
+    {
+        return true;
+    }
+    do
+    {
+        if (((s32 *)&entry[22])[0] == a2)
+        {
+            return (*entry & 8) == 0;
+        }
+        entry += 64;
+    } while (--count != 0);
+    return true;
+}
+
 INCLUDE_ASM(fldBGObjCheckDoorSelect);
 #ifdef NON_MATCHING
 // 13/58 words differ
@@ -94,6 +121,7 @@ fldBGObjOrdDoorOpenStart_ret_t *fldBGObjOrdDoorOpenStart(gfdTask *a1, appResrcUn
     fldUnitDetachPhysics((fldUnit_t *)&workData->fieldUnit);
     return (fldBGObjOrdDoorOpenStart_ret_t *)pTask;
 }
+
 #else
 INCLUDE_ASM(fldBGObjOrdDoorOpenStart);
 #endif
@@ -101,7 +129,24 @@ INCLUDE_ASM(fldBGObjOrdDoorOpenStart);
 INCLUDE_ASM(fldBGObjStartDoorOpenArg);
 INCLUDE_ASM(fldBGObjStartDoorOpen);
 INCLUDE_ASM(fldBGObjStartDoorOpenImd);
+#ifdef NON_MATCHING
+// 8/12 words differ
+bool fldBGObjIsFixedKind(u64 *id)
+{
+    bool result = false;
+
+    if ((*id >> 58) == 13)
+    {
+        u32 kind = (u32)*id & 0xFFF;
+
+        result = kind >= 200 && kind < 220;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldBGObjIsFixedKind);
+#endif
+
 INCLUDE_ASM(fldBGObjSelectTBoxItem);
 INCLUDE_ASM(fldBGObjTBoxOpenStart);
 INCLUDE_ASM(fldBGObjStartTBoxOpen);
@@ -116,8 +161,26 @@ INCLUDE_ASM(fldBGObjGetSchObjEnemy);
 INCLUDE_ASM(fldBGObjSetSchParam);
 INCLUDE_ASM(fldBGObjGetSchObjCoin);
 INCLUDE_ASM(fldBGObjGetSchFixItem);
+#ifdef NON_MATCHING
+// 24/36 words differ
+void fldBGObjSetFixItem(fldBGObjFixItem *a0, u16 a1, s32 a2, char a3)
+{
+    scrGetMessageID();
+    datSetItemTableValue(a1, datGetItemTableValue(a1) + a2, 1);
+    a0->state = 0;
+    a0->itemId = a1;
+    a0->count = a2;
+    a0->itemKind = a3;
+}
+#else
 INCLUDE_ASM(fldBGObjSetFixItem);
-INCLUDE_ASM(fldBGObjIsTBox);
+#endif
+
+bool fldBGObjIsTBox(u64 *obj)
+{
+    return (*obj & 0xFC00000FFFF00000ULL) == 0x3400000012C00000ULL;
+}
+
 INCLUDE_ASM(fldBGObjCalcDoorPose);
 INCLUDE_ASM(fldBGObjFridgeOpenStart);
 INCLUDE_ASM(fldBGObjFridgeUpdate);
@@ -147,14 +210,37 @@ INCLUDE_ASM(fldBGObjCollectFlagged);
 INCLUDE_ASM(fldBGObjUpdateSound);
 INCLUDE_ASM(fldBGObjAnimApplyList);
 INCLUDE_ASM(fldBGObjAnimSetFirst);
-INCLUDE_ASM(fldBGObjSetFlagBit);
-INCLUDE_ASM(fldBGObjGetFlagBit);
+void fldBGObjSetFlagBit(fldBGObjRef *a0, char a1)
+{
+    s32 *flags = (s32 *)(a0->pFlagBlock + 74528);
+
+    *flags |= 1 << a1;
+}
+
+s32 fldBGObjGetFlagBit(fldBGObjRef *a0, char a1)
+{
+    return (*(u32 *)(a0->pFlagBlock + 74528) >> a1) & 1;
+}
+
 INCLUDE_ASM(fldBGObjRareSmnCtrl);
 INCLUDE_ASM(fldBGObjPanelSE);
 INCLUDE_ASM(fldBGObjNoticeCheck);
 INCLUDE_ASM(fldBGObjReqSearchObject);
 INCLUDE_ASM(fldBGObjIsActive);
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
+{
+    u16 *work = (u16 *)&id->workData[2].unk10a8[256];
+    u16 cur = work[0];
+
+    work[0] = (flag & 1) ? (cur | 16) : (cur & 0xFFEF);
+    work[1] = uid;
+}
+#else
 INCLUDE_ASM(fldBGObjReqSearchObjectUID);
+#endif
+
 INCLUDE_ASM(fldBGObjGetSearchRatio);
 INCLUDE_ASM(clearCPosIcon);
 INCLUDE_ASM(fldBGObjUpdate);
@@ -172,7 +258,34 @@ INCLUDE_ASM(fldBGObjSetDoorHitType);
 INCLUDE_ASM(fldBGObjGetDoorInfo);
 INCLUDE_ASM(fldBGObjCheckBackSide);
 INCLUDE_ASM(fldBGObjAddGmkCameraUid);
+#ifdef NON_MATCHING
+// 22/100 words differ
+s32 fldBGObjHasGmkCameraUid(gfdTask *a1, u16 a2)
+{
+    gfdTask_tag_48_t *workData = a1->workData;
+    u32 count = workData[2].slotNum;
+    u32 i = 0;
+    s16 *slot = &workData[2].iconSlots.refCount;
+
+    if (count == 0)
+    {
+        return 0;
+    }
+    do
+    {
+        if ((u16)slot[0] == a2)
+        {
+            return 1;
+        }
+        i++;
+        slot += 2;
+    } while (i < count);
+    return 0;
+}
+#else
 INCLUDE_ASM(fldBGObjHasGmkCameraUid);
+#endif
+
 INCLUDE_ASM(fldBGObjCheckSetFlag);
 INCLUDE_ASM(fldBGObjRecordFind);
 INCLUDE_ASM(fldBGObjSetSoundPause);

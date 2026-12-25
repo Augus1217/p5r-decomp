@@ -28,8 +28,25 @@ void fldPanelRequestExitRapid(fldLocalPanelView *a0)
         state->flags = flags & ~6;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+void fldPanelRequestExitRapid(fldLocalPanelView *a0)
+{
+    fldPanelRapidState *state = a0->pPanelState;
+    s32 flags = state->flags;
+
+    if (flags & 1)
+    {
+        state->unkc = 0;
+        state->flags = flags & ~6;
+    }
+}
 #else
 INCLUDE_ASM(fldPanelRequestExitRapid);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -44,6 +61,7 @@ u32 fldHitValueGet(u8 index)
     }
     return value;
 }
+
 #else
 INCLUDE_ASM(fldHitValueGet);
 #endif

@@ -22,6 +22,7 @@ s64 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *a0)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK12GetCommandIdEP26btlBoss_BANKCommandArg_tag);
 #endif
@@ -48,7 +49,52 @@ void btlBossBANKActionList::DeleteNode(btlBossUnitNode *pNode)
     }
 }
 
+#ifdef NON_MATCHING
+// 1/96 words differ
+void btl::boss::BANK::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    datSetFlag(0x30000030, false);
+    datSetFlag(0x30000031, false);
+    datSetFlag(0x30000032, false);
+    datSetFlag(0x30000033, false);
+    datSetFlag(0x30000034, false);
+    datSetFlag(0x30000035, false);
+    datSetFlag(0x30000036, false);
+    datSetFlag(0x30000037, false);
+    datSetFlag(0x30000038, false);
+    datSetFlag(0x30000039, false);
+    datSetFlag(0x3000003A, false);
+    datSetFlag(0x3000003B, false);
+    datSetFlag(0x3000003C, false);
+    datSetFlag(0x3000003E, false);
+    datSetFlag(0x3000003F, false);
+    datSetFlag(0x3000000A, false);
+    datSetFlag(0x300001A1, false);
+    datSetFlag(0x300001A2, false);
+    datSetFlag(0x300001A5, false);
+    datSetFlag(0x300001A6, false);
+    datSetFlag(0x300001A3, false);
+    datSetFlag(0x300001B9, false);
+    datSetFlag(0x300001C0, false);
+    datSetFlag(0x300001CF, false);
+    m_AnimSpeed = 1.0f;
+    m_IsSet = 0;
+    m_IsActive = 0;
+    m_IsLocked = 1;
+    m_IsReady = 0;
+    m_LastAction = 0;
+    m_Count = 0;
+    m_Speed = 0;
+    m_RumbleTime = 0;
+    m_IsRumble = 0;
+    m_Step = 0;
+    m_State = -1;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK10InitializeEPNS_7PackageE);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss4BANK23CreateFormationFilenameEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss4BANK9SortOrderEP31btlBossBANKSortOrderPackage_tagP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK14PhaseBeginningEPNS_7PackageE);
@@ -138,6 +184,7 @@ s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
     out->vecC = 0xC4B54000C7C35000LL;
     return 1;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK15GetCameraBoundsEP27btlBossBANKPackageReset_tag);
 #endif
@@ -183,8 +230,21 @@ s64 btl::boss::BANK::Reset()
     }
     return -1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/19 words differ
+s64 btl::boss::BANK::Reset()
+{
+    if (datGetFlag(0x30000101) && datGetFlag(0x300001A1)) {
+        return 21;
+    }
+    return -1;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK5ResetEv);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -197,6 +257,7 @@ s64 btl::boss::BANK::SetMode(s64 a0)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK7SetModeEl);
 #endif
@@ -211,6 +272,7 @@ s64 btl::boss::BANK::SetSubMode(s64 a0)
     }
     return mode;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK10SetSubModeEl);
 #endif

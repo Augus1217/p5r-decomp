@@ -25,8 +25,18 @@ void hh::needle::NameTableSetName(needleNameTable_t *table, char const*name)
 {
     cmpNameFormat((char *)&table->listHead + 1, 16, "%s", name);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/6 words differ
+void hh::needle::NameTableSetName(needleNameTable_t *table, char const*name)
+{
+    cmpNameFormat((char *)&table->listHead + 1, 16, "%s", name);
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle16NameTableSetNameEP19needleNameTable_tagPKc);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle13NameTableFindEP23needleNameAllocator_tagl);

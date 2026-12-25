@@ -4,6 +4,7 @@
 #include "app/battle/gfw/src/core/gfwEffect.h"
 #include "app/battle/btlUnit.h"
 #include "app/data/datUnit.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN3btl6action11Participate12ExecuteFiberEblll);
 INCLUDE_ASM(btl_554);
@@ -254,7 +255,13 @@ INCLUDE_ASM(btlSmartPointerAssignAction);
 #endif
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEED1Ev);
-INCLUDE_ASM(btlActionAnimationNoGet);
+u32 btlActionAnimationNoGet(btlActionPersona_t *a0)
+{
+    btl::Unit *pUnit = reinterpret_cast<btl::Unit *>(a0->pUnit);
+    gfw::SmartPointer<gfw::Actor> actor(pUnit->m_spActor);
+    return actor.m_p->GetAnimationNo(0);
+}
+
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEED1Ev);
 INCLUDE_ASM(btlSkillTimelineStart);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5Skill3CutEED1Ev);
@@ -267,7 +274,19 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5OrderEED1Ev);
 INCLUDE_ASM(_ZN3btl6action11Participate14ExecuteCommandEP26btlActionBattleContext_tag);
 INCLUDE_ASM(btlActionTryEscape);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ActionEEEED1Ev_0);
+#ifdef NON_MATCHING
+// 8/1243 words differ
+s64 btl::action::Participate::ClearRequests()
+{
+    gfw::PointerList<> *pList = reinterpret_cast<gfw::PointerList<> *>(&m_pBossListVtbl);
+    *reinterpret_cast<f32 *>(&m_Scale) = 1.0f;
+    pList->Clear();
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl6action11Participate13ClearRequestsEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl6action11Participate11SelectSkillEP27btlActionSkillSelectArg_tag);
 s32 btl::action::Participate::GetUnitId()
 {
@@ -361,7 +380,25 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEEaSERKS3_);
 #endif
 
 INCLUDE_ASM(_ZN3btl6action11Participate16UpdateChainTotalEv);
+#ifdef NON_MATCHING
+// 31/115 words differ
+s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *a0, s32 a1)
+{
+    bool isEnemy;
+    {
+        gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
+        isEnemy = datIsEnemy(spUnit->m_pWork);
+    }
+    if (!isEnemy && !datGetFlag(0x3000010C) && a0->pendingNum <= 0)
+    {
+        btlWorkEntryUpdate(reinterpret_cast<btlChainCounter *>(&m_Modifier), a1);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl6action11Participate13AddChainEntryEP25btlActionBattleStatus_tagi);
+#endif
+
 INCLUDE_ASM(_ZN3btl6action11Participate13HasChainEntryEP26btlActionBattleContext_tagl);
 INCLUDE_ASM(_ZN3btl6action11Participate13SetPlayerFlagEv);
 INCLUDE_ASM(_ZN3btl6action11Participate8IsTimeUpEf);
@@ -380,7 +417,33 @@ s32 btlActionCheckBadStatusActor(btl::Action *pAction)
 }
 
 
+#ifdef NON_MATCHING
+// 5/85 words differ
+char btl::action::Participate::IsExpireSupport()
+{
+    if (m_SerialCount != 0)
+    {
+        return false;
+    }
+    u32 expire;
+    {
+        gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
+        expire = datGetSupportExpire(spUnit->m_pWork);
+    }
+    if (expire != 0)
+    {
+        return true;
+    }
+    if (static_cast<u16>(m_unk220) == 0)
+    {
+        return true;
+    }
+    return static_cast<u16>(m_unk220 >> 16) == 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl6action11Participate15IsExpireSupportEv);
+#endif
+
 INCLUDE_ASM(btlActionCheckEncountCondition);
 INCLUDE_ASM(btlActionCheckEnemyTalk);
 INCLUDE_ASM(btlActionCheckEnemyEscape);
@@ -781,6 +844,7 @@ gfw::ListItem<gfw::SmartPointer<btl::Object>> *gfw::PointerList<gfw::SmartPointe
 {
     return new gfw::ListItem<gfw::SmartPointer<btl::Object>>;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEE7NewItemEv);
 #endif

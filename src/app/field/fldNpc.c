@@ -2,9 +2,18 @@
 #include "app/field/fldNpc.h"
 #include "app/field/fldCurve.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldNpcListFindById);
-INCLUDE_ASM(fldPtrArrayGet);
+void *fldPtrArrayGet(void * pPath, u32 index)
+{
+    if (pPath)
+    {
+        return *((fldEnmyPath_t **)pPath + index + 2);
+    }
+    return (fldEnmyPath_t *)pPath;
+}
+
 INCLUDE_ASM(fldCurveApplyTransform);
 INCLUDE_ASM(fldNpcAllocate);
 void fldNpcFree(fldNpc_t *pNpc)
@@ -49,12 +58,38 @@ fldNpcSlot *fldNpcSetRadius(f32 radius, gfdTask *task, s64 id)
     result->radius = radius;
     return result;
 }
+
 #else
 INCLUDE_ASM(fldNpcSetRadius);
 #endif
 
-INCLUDE_ASM(fldNpcIsFieldRes);
+bool fldNpcIsFieldRes(fldNpcRotateRef *a0)
+{
+    if (a0 == NULL)
+    {
+        return false;
+    }
+    return ((fldMapObjectExtra *)a0->pResInfo)->mode == 11;
+}
+
+#ifdef NON_MATCHING
+// 7/12 words differ
+void fldNpcSetFlag(fldNpcFlagTask *a0, char a1)
+{
+    u32 *pFlags;
+    u64 bit;
+
+    if (a0 != NULL)
+    {
+        pFlags = (u32 *)a0->pFlags;
+        bit = (a1 & 1) ? 0x100 : 0;
+        *pFlags = (*pFlags & ~0x100u) | bit;
+    }
+}
+#else
 INCLUDE_ASM(fldNpcSetFlag);
+#endif
+
 INCLUDE_ASM(fldNpcResrcSetHoldFlag);
 INCLUDE_ASM(fldNpcSetMeshDetach);
 INCLUDE_ASM(fldNpcSetTimeScale);
@@ -85,7 +120,15 @@ INCLUDE_ASM(fldNpcSetGreetingDisable);
 INCLUDE_ASM(fldNpcSetNearPauseDisable);
 INCLUDE_ASM(fldNpcTestCollision);
 INCLUDE_ASM(fldNpcCtrlCheckScript);
-INCLUDE_ASM(fldNpcGetIconType);
+s32 fldNpcGetIconType(fldNpcIconInfo *a0)
+{
+    if (a0 == NULL)
+    {
+        return 0;
+    }
+    return (a0->flags & 1) ? 7 : 5;
+}
+
 INCLUDE_ASM(fldNpcIsActive);
 s32 fldNpcCtrlGetIconTextNo(fldNpcPack_t *pNpcPack)
 {
@@ -96,7 +139,11 @@ s32 fldNpcCtrlGetIconTextNo(fldNpcPack_t *pNpcPack)
 
 INCLUDE_ASM(fldNpcCtrlCheckAutoScript);
 INCLUDE_ASM(fldNpcCtrlScriptTask);
-INCLUDE_ASM(fldNpcCtrlStartScriptPause);
+void fldNpcCtrlStartScriptPause(gfdTask *id, char pause)
+{
+    ((fldNpcTask *)id->workData)->scriptPause = pause & 1;
+}
+
 INCLUDE_ASM(fldNpcStartRotate);
 INCLUDE_ASM(fldNpcRotateReset);
 INCLUDE_ASM(fldNpcRotateSync);
@@ -106,7 +153,15 @@ INCLUDE_ASM(fldNpcFollowCurve);
 INCLUDE_ASM(fldNpcResetPosition);
 INCLUDE_ASM(fldNpcSetPosAndDir);
 INCLUDE_ASM(fldNpcGetTransform);
-INCLUDE_ASM(fldNpcGetGreetingTime);
+f32 fldNpcGetGreetingTime(fldNpcGreetOwner *a0)
+{
+    if (a0 == NULL)
+    {
+        return 0.0f;
+    }
+    return a0->pState->timer;
+}
+
 INCLUDE_ASM(fldNpcSetVisibleAll);
 INCLUDE_ASM(fldNpcSetRiskFlower);
 INCLUDE_ASM(fldNpcCtrlStopChaser);
@@ -137,7 +192,14 @@ INCLUDE_ASM(fldNpcSetDataDivIndex);
 INCLUDE_ASM(fldNpcResrcHintArrayCreate);
 INCLUDE_ASM(fldNpcSetNameId);
 INCLUDE_ASM(fldNpcGetNameId);
-INCLUDE_ASM(fldNpcSetMapObjectKind);
+void fldNpcSetMapObjectKind(fldMapObjectWork *a0)
+{
+    if (a0 != NULL)
+    {
+        a0->pParam->mode = 12;
+    }
+}
+
 INCLUDE_ASM(fldNpcUpdateGroups);
 INCLUDE_ASM(fldMainNpcUpdate);
 INCLUDE_ASM(fldNpcAddToGroup);

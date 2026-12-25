@@ -68,8 +68,23 @@ s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *a0)
     a0->pAllocator = 0;
     return (s64)a0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/5 words differ
+s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *a0)
+{
+    a0->pData = 0;
+    a0->dataSize = 0;
+    a0->dataUsed = 0;
+    a0->isReady = 0;
+    a0->pAllocator = 0;
+    return (s64)a0;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle16ResourceSlotInitEP27needleScratchBufferInit_tag);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle19ResourceSlotReleaseEP30needleScratchBufferRelease_tag);
@@ -93,6 +108,7 @@ u64 *hh::needle::RenderStateReset(needleRenderState *a0)
     a0->pBlendState = 0;
     return (u64 *)&a0->pNext;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16RenderStateResetEP21needleRenderState_tag);
 #endif
@@ -116,6 +132,7 @@ u64 *hh::needle::ClipRectReset(needleShaderStateKey *a0)
     a0->flags = flags;
     return (u64 *)&a0->hash;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle13ClipRectResetEP24needleShaderStateKey_tag);
 #endif
@@ -131,7 +148,16 @@ s64 hh::needle::GetParamBufferSize()
 
 INCLUDE_ASM(_ZN2hh6needle9InitArenaEP19needleBumpArena_tagc);
 INCLUDE_ASM(_ZN2hh6needle15RenderStateCopyEP23needleResourceArena_tagP21needleArenaParent_tagc);
-INCLUDE_ASM(_ZN2hh6needle20RenderStateLinkClearEP19needleArenaView_tag);
+s64 *hh::needle::RenderStateLinkClear(needleArenaView *a0)
+{
+    s64 *result = RenderStateFree((needleRenderStateNode *)a0);
+    needleArenaParent *parent = (needleArenaParent *)a0->pParent;
+    if (parent) {
+        parent->flags &= ~2;
+    }
+    return result;
+}
+
 INCLUDE_ASM(_ZN2hh6needle15RenderStateFreeEP25needleRenderStateNode_tag);
 INCLUDE_ASM(_ZN2hh6needle9GrowArenaEP19needleBumpArena_tagm);
 INCLUDE_ASM(_ZN2hh6needle13PopSmallBlockEv);

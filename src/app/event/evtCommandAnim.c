@@ -2,8 +2,30 @@
 #include "app/event/evtCommandAnim.h"
 #include "app/utility/utlMover.h"
 #include "app/event/evtMisc.h"
+#include "app/event/evtFile.h"
+#include "app/event/evtCommand_2.h"
 
+#ifdef NON_MATCHING
+// 3/28 words differ
+char evtCommandRequest_FIELD_OBJ_DISP(evtCommandWork_s *work)
+{
+    evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
+    s32 *pParam = (s32 *)pCommonWork->pParam;
+
+    if (pParam[1] >= 0)
+    {
+        bool visible = (pParam[0] & 1) == 0;
+        evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(*(evtFileWork_s **)&work->CommandIndex, pCommonWork->assetId);
+        appResrcUnit *pResrc = evtFileAssetGetResrc(pAsset);
+
+        evtFileSetFieldObjectVisible(*(evtFileWork_s **)&work->CommandIndex, work->pCommonWork->flags, pParam[1], visible, (s64)pResrc);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(evtCommandRequest_FIELD_OBJ_DISP);
+#endif
+
 INCLUDE_ASM(evtInitIdState);
 INCLUDE_ASM(evtLoadIdState);
 void evtSaveIdState(void *a0, evtSaveIdCmd *a1, u8 a2)

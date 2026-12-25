@@ -38,8 +38,21 @@ void cldAlertSetHold(s32 flags)
     }
     work->stateFlags = state;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+void cldAlertSetHold(s32 flags)
+{
+    cldAlertWork *work = (cldAlertWork *)hWanted->workData;
+    s32 bit = (flags & 1) ? 2 : 0;
+
+    work->stateFlags = (work->stateFlags & ~2) | bit;
+}
 #else
 INCLUDE_ASM(cldAlertSetHold);
+#endif
+
 #endif
 
 INCLUDE_ASM(cldAlertIsVisible);
@@ -71,8 +84,27 @@ void cldAlertSetKeep(s32 flags)
     }
     work->stateFlags = (work->stateFlags & 0xFFFFFFF7) | bit;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+void cldAlertSetKeep(s32 flags)
+{
+    cldAlertWork *work = (cldAlertWork *)hWanted->workData;
+
+    if (flags & 1)
+    {
+        work->stateFlags |= 8;
+    }
+    else
+    {
+        work->stateFlags &= ~8;
+    }
+}
 #else
 INCLUDE_ASM(cldAlertSetKeep);
+#endif
+
 #endif
 
 INCLUDE_ASM(cldAlertResetCursor);
@@ -117,8 +149,46 @@ s32 cldGetWantedLevel(void)
     }
     return 3;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/48 words differ
+s32 cldGetWantedLevel(void)
+{
+    cldAlertWork *work = (cldAlertWork *)hWanted->workData;
+    f32 value;
+
+    if (work->stateFlags & 4)
+    {
+        value = work->dispY;
+    }
+    else
+    {
+        value = (f32)(s32)j_fldLocalGetAlertValue_1();
+    }
+    value = value < 0.0f ? 0.0f : (100.0f < value ? 100.0f : value);
+    if (value < 60.0f)
+    {
+        return 0;
+    }
+    if (value < 80.0f)
+    {
+        return 1;
+    }
+    if (value < 90.0f)
+    {
+        return 2;
+    }
+    if (value <= 100.0f)
+    {
+        return 3;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(cldGetWantedLevel);
+#endif
+
 #endif
 
 INCLUDE_ASM(cldAlertSetSpecial);
@@ -130,8 +200,20 @@ s32 cldAlertIsSpecial(void)
 
     return ((u8)work->stateFlags >> 5) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 cldAlertIsSpecial(void)
+{
+    cldAlertWork *work = (cldAlertWork *)hWanted->workData;
+
+    return ((u8)work->stateFlags >> 5) & 1;
+}
 #else
 INCLUDE_ASM(cldAlertIsSpecial);
+#endif
+
 #endif
 
 INCLUDE_ASM(cldWantedSetAlertValue);

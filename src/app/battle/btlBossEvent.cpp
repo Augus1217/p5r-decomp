@@ -22,8 +22,22 @@ void btl::BossEvent::Initialize(btl::Package *pkg)
     m_bEventDone = 0;
     pkg->m_Flags.m_unkEncount |= 2;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/28 words differ
+void btl::BossEvent::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    m_bEventRun = 1;
+    m_bEventPending = 0;
+    m_bEventDone = 0;
+    pkg->m_Flags.m_unkEncount |= 2;
+}
 #else
 INCLUDE_ASM(_ZN3btl9BossEvent10InitializeEPNS_7PackageE);
+#endif
+
 #endif
 
 #endif
@@ -46,6 +60,7 @@ INCLUDE_ASM(_ZN3btl9BossEvent19CreateEventCutsceneEP24btlBossCutsceneParam_tag);
 btl::BossEvent::~BossEvent()
 {
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9BossEventD0Ev);
 #endif
