@@ -30,7 +30,7 @@ s64 itfMesManagerDrawSprite(s32 spriteId, u32 color, u32 prio, bool centered, f3
     sprInitSprite_0(pSpr, color);
     sprSetRenderPrio(pSpr, prio, 0);
     sprSetRenderEnvFlag(pSpr, 0);
-    return sprInitSprite(pSpr, 0);
+    return sprInitSprite(pSpr);
 }
 
 #else

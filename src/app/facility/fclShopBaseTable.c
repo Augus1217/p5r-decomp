@@ -126,7 +126,7 @@ ilist_s *fclShopBaseCreateHelpList(s32 a0)
 Add:
             pItem = list_add(pList, 140);
             pParent = list_getParentList(pItem);
-            gfdDevMemCopy((s64)pParent, (s64)&i->unk0[0], 140);
+            gfdDevMemCopy(pParent, &i->unk0[0], 140);
 Next:
             if (--count == 0)
                 return pList;

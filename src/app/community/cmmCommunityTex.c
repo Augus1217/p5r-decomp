@@ -15,7 +15,7 @@ s64 cmmCommunityStartPcIcon(gfdTask *a0, u64 a1)
         pWork->flags |= 0x10;
     }
     gfdTask *pTask = gfdTaskStartCore(a0, "cmm_pc_icon", 12, 0, 0, 0, cmmPcIconUpdate, NULL, cmmPcIconFree, pWork, NULL);
-    gfdDevMemCopy((s64)pWork->texBuf, a1, 48);
+    gfdDevMemCopy(pWork->texBuf, a1, 48);
     return (s64)pTask;
 }
 #else

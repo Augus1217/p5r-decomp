@@ -25,7 +25,7 @@ fldPCDHandle_t *fldPCDHandleClone(fldPCDHandle_t *pSrc)
 {
     s64 size = (u32)(16 * pSrc->nodeNum + 80);
     fldPCDHandle_t *pClone = (fldPCDHandle_t *)gfdMemCalloc(1, size);
-    gfdDevMemCopy((s64)pClone, (s64)pSrc, size);
+    gfdDevMemCopy(pClone, pSrc, size);
     pClone->pNodes = (s64)pClone + 80;
     if (pSrc->pCurve != 0)
         pClone->pCurve = fldCurveClone(pClone->pCurve);

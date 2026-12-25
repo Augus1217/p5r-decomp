@@ -75,10 +75,10 @@ INCLUDE_ASM(datUnitSetGameData);
 void datGlobalCasinoSwap(u16 *a0)
 {
     u16 tmp[40];
-    gfdDevMemCopy((s64)tmp, (s64)a0, 80);
+    gfdDevMemCopy(tmp, a0, 80);
     for (s32 i = 0; i < 13; i++)
     {
         a0[i * 3] = __builtin_bswap16(a0[i * 3]);
     }
-    gfdDevMemCopy((s64)a0, (s64)tmp, 80);
+    gfdDevMemCopy(a0, tmp, 80);
 }

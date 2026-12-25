@@ -7,12 +7,12 @@ u8 *fldLocalVisitStateWrite(u32 version, s16 flags, u8 *pBuf)
 {
     u32 swapped[144];
 
-    gfdDevMemCopy((s64)pBuf, (s64)fldLocalVisitStateGet(), 576);
+    gfdDevMemCopy(pBuf, fldLocalVisitStateGet(), 576);
     if (version <= 45)
     {
-        gfdDevMemCopy((s64)swapped, (s64)pBuf, 576);
+        gfdDevMemCopy(swapped, pBuf, 576);
         fldLocalVisitStateByteSwap(swapped);
-        gfdDevMemCopy((s64)pBuf, (s64)swapped, 576);
+        gfdDevMemCopy(pBuf, swapped, 576);
     }
     return pBuf + 576;
 }
@@ -23,12 +23,12 @@ u8 *fldLocalVisitStateRead(u32 version, s16 flags, u8 *pBuf)
     fldVisitWork_t *pState;
 
     pState = fldLocalVisitStateGet();
-    gfdDevMemCopy((s64)pState, (s64)pBuf, 576);
+    gfdDevMemCopy(pState, pBuf, 576);
     if (version <= 45)
     {
-        gfdDevMemCopy((s64)swapped, (s64)pState, 576);
+        gfdDevMemCopy(swapped, pState, 576);
         fldLocalVisitStateByteSwap(swapped);
-        gfdDevMemCopy((s64)pState, (s64)swapped, 576);
+        gfdDevMemCopy(pState, swapped, 576);
     }
     return pBuf + 576;
 }

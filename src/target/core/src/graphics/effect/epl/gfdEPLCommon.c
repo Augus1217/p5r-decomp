@@ -333,8 +333,8 @@ void gfdEPLCurve4MakeFromCurve(gfdCurve4 *pCurve4, gfdCurve *pCurve)
     default:
         break;
     }
-    gfdDevMemCopy((s64)pCurve4->point, (s64)&pCurve->points, 16);
-    gfdDevMemCopy((s64)pCurve4->table, (s64)(&pCurve->points + 4), 46);
+    gfdDevMemCopy(pCurve4->point, &pCurve->points, 16);
+    gfdDevMemCopy(pCurve4->table, (&pCurve->points + 4), 46);
 }
 #else
 INCLUDE_ASM(gfdEPLCurve4MakeFromCurve);

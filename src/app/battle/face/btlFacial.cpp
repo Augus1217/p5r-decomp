@@ -11,7 +11,7 @@
 // 4/46 words differ
 void *btlFacialCreateFromID(u16 id)
 {
-    void **pFace = static_cast<void **>(reinterpret_cast<void *>(gfdMemAllocCore(48)));
+    void **pFace = static_cast<void **>(gfdMemAllocCore(48));
     char path[256];
     gfdDevMemSetZero(pFace, 48);
     if (id == 6 && datPersonaGetID(6) == 216)
@@ -23,7 +23,7 @@ void *btlFacialCreateFromID(u16 id)
         j_sprintf_got(path, "battle/face/bb%04d_facial.dat", id);
     }
     pFace[3] = gfdDevFileReadAsyncCore(path, nullptr, 0, 0);
-    u32 *pRefCount = static_cast<u32 *>(reinterpret_cast<void *>(gfdMemAllocCore(4)));
+    u32 *pRefCount = static_cast<u32 *>(gfdMemAllocCore(4));
     pFace[0] = pRefCount;
     *pRefCount = 1;
     return pFace;
@@ -145,8 +145,8 @@ void btlFacialSetData(void *pFace)
     btlFacialState *pState = (btlFacialState *)pFace;
     u32 header[4];
     s32 size;
-    void *pData = gfdDevFileGetData(pState->unk18, &size);
-    gfdDevMemCopy(reinterpret_cast<s64>(header), reinterpret_cast<s64>(pData), 16);
+    u8 *pData = static_cast<u8 *>(gfdDevFileGetData(pState->unk18, &size));
+    gfdDevMemCopy(header, pData, 16);
     bool swapped;
     u32 count;
     if (header[0] == 4)
@@ -164,7 +164,7 @@ void btlFacialSetData(void *pFace)
     pState->entryCount = count;
     pState->pFrames = gfdMemAllocCore(280LL * count);
     pState->pBuffer = gfdMemAllocCore(40LL * header[1]);
-    gfdDevMemCopy(reinterpret_cast<s64>(pState->pFrames), reinterpret_cast<s64>(pData) + 16, 280LL * header[1]);
+    gfdDevMemCopy(pState->pFrames, pData + 16, 280LL * header[1]);
     gfdDevMemSetZero(pState->pBuffer, 40 * header[1]);
     if (swapped && 10 * header[1] != 0)
     {
@@ -193,8 +193,8 @@ void btlFacialSetData(void *pFace)
     btlFacialState *pState = static_cast<btlFacialState *>(pFace);
     u32 header[4];
     s32 size;
-    void *pData = gfdDevFileGetData(pState->unk18, &size);
-    gfdDevMemCopy(reinterpret_cast<s64>(header), reinterpret_cast<s64>(pData), 16);
+    u8 *pData = static_cast<u8 *>(gfdDevFileGetData(pState->unk18, &size));
+    gfdDevMemCopy(header, pData, 16);
     bool swapped;
     u32 count;
     u32 magic = header[0];
@@ -214,7 +214,7 @@ void btlFacialSetData(void *pFace)
     pState->entryCount = count;
     pState->pFrames = gfdMemAllocCore(280LL * count);
     pState->pBuffer = gfdMemAllocCore(40LL * header[1]);
-    gfdDevMemCopy(reinterpret_cast<s64>(pState->pFrames), reinterpret_cast<s64>(pData) + 16, 280LL * header[1]);
+    gfdDevMemCopy(pState->pFrames, pData + 16, 280LL * header[1]);
     gfdDevMemSetZero(pState->pBuffer, 40 * header[1]);
     if (swapped && 10 * header[1] != 0)
     {
@@ -244,7 +244,7 @@ void btlFacialSetData(void *pFace)
     s32 size;
     u32 header[4];
     u8 *pData = static_cast<u8 *>(gfdDevFileGetData(pState->unk18, &size));
-    gfdDevMemCopy(reinterpret_cast<s64>(header), reinterpret_cast<s64>(pData), 16);
+    gfdDevMemCopy(header, pData, 16);
     bool swapped = false;
     if (header[0] != 4) {
         swapped = true;
@@ -254,7 +254,7 @@ void btlFacialSetData(void *pFace)
     pState->entryCount = header[1];
     pState->pFrames = gfdMemAllocCore(280LL * header[1]);
     pState->pBuffer = gfdMemAllocCore(40LL * header[1]);
-    gfdDevMemCopy(reinterpret_cast<s64>(pState->pFrames), reinterpret_cast<s64>(pData + 16), 280LL * header[1]);
+    gfdDevMemCopy(pState->pFrames, pData + 16, 280LL * header[1]);
     gfdDevMemSetZero(pState->pBuffer, 40 * header[1]);
     if (swapped && 10 * header[1] != 0) {
         for (u64 i = 0; i < 10 * header[1]; i++) {

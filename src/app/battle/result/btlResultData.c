@@ -117,7 +117,7 @@ void btlResultGrowthBonusPersona(btlResultGrowth_t *a_pGrowth, btlResultData_t *
         u16 equipID = datPersonaStockGetEquipID(1);
         pWork = datPersonaStockGetWorkFromID(1, equipID);
         gfdDevMemSetZero(&delta, 138);
-        gfdDevMemCopy((s64)&delta.strDelta, (s64)&a_pGrowth[425], 5);
+        gfdDevMemCopy(&delta.strDelta, &a_pGrowth[425], 5);
         datPersonaExecGrowth(pWork, &delta);
     }
 }

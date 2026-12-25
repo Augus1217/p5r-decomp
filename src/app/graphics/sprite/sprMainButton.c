@@ -91,7 +91,7 @@ void appScaleSourceDrawSprite(appScaleSource *a0, u32 a1, sprWork_s *a2, s32 a3,
         sprInitSprite_0(a2, color);
         sprSetRenderPrio(a2, a1, 0);
         sprSetRenderEnvFlag(a2, 0);
-        sprInitSprite(a2, 0);
+        sprInitSprite(a2);
     }
 }
 #else

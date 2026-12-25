@@ -67,9 +67,9 @@ u32 gfdShaderKeyHash(s32 *a1, gfdShaderID *a2, u32 *a3, u32 a4)
     key[1] = a3[1] & a2->flag[1];
     key[2] = a3[2] & a2->flag[2];
     key[3] = a3[3] & a2->texcoord.in;
-    gfdDevMemCopy((s64)pStr, (s64)key, 16);
-    gfdDevMemCopy((s64)(pStr + 16), (s64)a2, 2);
-    gfdDevMemCopy((s64)(pStr + 18), (s64)&a2->texcoord.out, 8);
+    gfdDevMemCopy(pStr, key, 16);
+    gfdDevMemCopy((pStr + 16), a2, 2);
+    gfdDevMemCopy((pStr + 18), &a2->texcoord.out, 8);
     hash = gfdHash32CRCCalc(pStr, 26);
     mask = 0;
     sum = 0;

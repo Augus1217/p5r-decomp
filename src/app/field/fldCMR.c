@@ -6,10 +6,10 @@
 INCLUDE_ASM(fldCMRGetFileName);
 INCLUDE_ASM(fldCMRHandleCreate);
 INCLUDE_ASM(j_gfdMemFree_6);
-u64 *fldCMRHandleClone(s64 *a1)
+void **fldCMRHandleClone(void **pSrc)
 {
-    sub_FB7E00_ret_t *pHandle = gfdMemCalloc(1, 120);
-    pHandle->pCmrData = (appResrcCmrData *)&pHandle->pCacheInfo;
-    gfdDevMemCopy((s64)&pHandle->pCacheInfo, *a1, 96);
-    return (u64 *)&pHandle->pCmrData;
+    void **pHandle = gfdMemCalloc(1, 120);
+    pHandle[0] = pHandle + 3;
+    gfdDevMemCopy(pHandle + 3, pSrc[0], 96);
+    return pHandle;
 }

@@ -13,9 +13,9 @@ void btlEventScriptLoad(btlEventScript *a0)
 {
     u32 size;
     cnvPostoPtrPakFile_ret_t *pData = cnvPostoPtrPakFile(reinterpret_cast<soundRoyalCardPakFile *>(a0->pPakFile), 0, reinterpret_cast<s64>(&size));
-    gfdMemAllocCore_ret_t *pCopy = gfdMemAllocCore(size);
+    void *pCopy = gfdMemAllocCore(size);
     a0->pScriptData = reinterpret_cast<s64>(pCopy);
-    gfdDevMemCopy(reinterpret_cast<s64>(pCopy), reinterpret_cast<s64>(pData), size);
+    gfdDevMemCopy(pCopy, pData, size);
     freePakFile(reinterpret_cast<PAK_FILE *>(a0->pPakFile));
     a0->pPakFile = 0;
 }

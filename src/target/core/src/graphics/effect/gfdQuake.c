@@ -34,7 +34,7 @@ void gfdQuakeStart(gfdQuake *pQuake, gfdQuakeParams *pParams)
 {
     pQuake->flags = 0;
     pQuake->time = 0.0f;
-    gfdDevMemCopy((s64)&pQuake->params, (s64)pParams, 20);
+    gfdDevMemCopy(&pQuake->params, pParams, 20);
     f32 pitchWeight = pQuake->params.pitchWeight;
     f32 totalTime = pQuake->params.totalTime;
     f32 clamped = pitchWeight > 1.0f ? 1.0f : pitchWeight;

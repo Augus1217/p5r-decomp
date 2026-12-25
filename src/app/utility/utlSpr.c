@@ -38,7 +38,7 @@ s64 utlSprInitRotate(sprWork_s *a1, s32 a2, u32 a3, char a4, s32 a5, f32 a6, f32
     sprInitSprite_0(a1, a3);
     sprSetRenderPrio(a1, shdPrimCurrentRenderPrio(), 0);
     sprSetRotDegZ(a1, a11);
-    return sprInitSprite(a1, a2);
+    return sprInitSprite(a1);
 }
 #else
 INCLUDE_ASM(utlSprInitRotate);

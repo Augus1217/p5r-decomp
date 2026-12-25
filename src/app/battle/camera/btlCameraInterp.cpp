@@ -10,7 +10,7 @@ btlCameraInterp::btlCameraInterp(void const *a0)
     m_Time = 0.0f;
     m_Progress = 0.0f;
     m_isActive = 0;
-    gfdDevMemCopy((s64)m_pFrames, (s64)a0, 72);
+    gfdDevMemCopy(m_pFrames, a0, 72);
     m_pNode = 0;
 }
 

@@ -43,13 +43,12 @@ INCLUDE_ASM(itfAudienceUiIsBusyState);
 INCLUDE_ASM(gfdAudienceRefreshState);
 #ifdef NON_MATCHING
 // 4/21 words differ
-s64 itfAudienceUiSetText(s64 a1, s64 a2)
+void *itfAudienceUiSetText(const void *pSrc, u32 size)
 {
-    u32 size = a2;
     itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
     u8 *pText = pWork->textBuf;
     gfdDevMemSetZero(pText, 256);
-    return gfdDevMemCopy((s64)pText, a1, size);
+    return gfdDevMemCopy(pText, pSrc, size);
 }
 
 #else
@@ -76,7 +75,7 @@ s64 gfdAudienceCopySlot(s32 slot, void *src, u32 size)
     itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
     u8 *pSlot = pWork->slotText[slot];
     gfdDevMemSetZero(pSlot, 256);
-    return gfdDevMemCopy((s64)pSlot, (s64)src, size);
+    return (s64)gfdDevMemCopy(pSlot, src, size);
 }
 
 #else

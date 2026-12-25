@@ -5,7 +5,7 @@
 
 void *j_gfdMemAllocCore_0(s64 a1)
 {
-    return (void *)gfdMemAllocCore(a1);
+    return gfdMemAllocCore(a1);
 }
 
 #ifdef NON_MATCHING

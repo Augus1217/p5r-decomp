@@ -12,7 +12,7 @@ s64 *fldOBLHandleClone(appResrcOblSrc *pSrc)
     appResrcOblSrc *pHandle = (appResrcOblSrc *)gfdMemAllocCore(12 * count + 16);
     pHandle->count = count;
     pHandle->pEntries = (s64)(pHandle + 1);
-    gfdDevMemCopy((s64)(pHandle + 1), pSrc->pEntries, 12 * count);
+    gfdDevMemCopy((pHandle + 1), pSrc->pEntries, 12 * count);
     return (s64 *)&pHandle->count;
 }
 

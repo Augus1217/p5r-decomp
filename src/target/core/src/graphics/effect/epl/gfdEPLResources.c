@@ -46,7 +46,7 @@ gfdEPLParameter *gfdEPLParameterCreate(void *pData, s32 size)
     gfdDevMemSetZero(pParam, 16);
     pParam->data = pParam + 1;
     pParam->size = size;
-    gfdDevMemCopy((s64)(pParam + 1), (s64)pData, byteCount);
+    gfdDevMemCopy((pParam + 1), pData, byteCount);
     gfdAtomicIncrement(&pParam->ref.count);
     return pParam;
 }

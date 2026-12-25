@@ -22,7 +22,7 @@ void fldEmyMiscGetScaledViewAngle(u16 *a0, fldEmyMiscScaleWork *a1)
     case 6:
     {
         fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
-        gfdDevMemCopy((s64)a0, (s64)&pTable->unk0[16], 8);
+        gfdDevMemCopy(a0, &pTable->unk0[16], 8);
         break;
     }
     case 3:
@@ -56,7 +56,7 @@ void fldEmyMiscGetHearRange(u16 *a0, fldEmyMiscScaleWork *a1)
     case 6:
     {
         fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
-        gfdDevMemCopy((s64)a0, (s64)&pTable[1].unk0[16], 8);
+        gfdDevMemCopy(a0, &pTable[1].unk0[16], 8);
         break;
     }
     case 3:
@@ -94,7 +94,7 @@ void fldEmyMiscGetDetectRange(u16 *a0, fldEmyMiscScaleWork *a1)
     case 6:
     {
         fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
-        gfdDevMemCopy((s64)a0, (s64)&pTable[1].unk0[8], 8);
+        gfdDevMemCopy(a0, &pTable[1].unk0[8], 8);
         break;
     }
     default:
@@ -128,7 +128,7 @@ void fldEmyMiscGetMainView(u16 *a0, fldEmyMiscScaleWork *a1)
     case 6:
     {
         fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
-        gfdDevMemCopy((s64)a0, (s64)&pTable[2].unk0[0], 8);
+        gfdDevMemCopy(a0, &pTable[2].unk0[0], 8);
         break;
     }
     default:
@@ -162,7 +162,7 @@ void fldEmyMiscGetRunRange(u16 *a0, fldEmyMiscScaleWork *a1)
     case 6:
     {
         fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
-        gfdDevMemCopy((s64)a0, (s64)&pTable[2].unk0[8], 8);
+        gfdDevMemCopy(a0, &pTable[2].unk0[8], 8);
         break;
     }
     default:
@@ -197,7 +197,7 @@ void fldEmyMiscGetSearchRange(u16 *a0, fldEmyMiscScaleWork *a1)
     case 6:
     {
         fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
-        gfdDevMemCopy((s64)a0, (s64)&pTable[2].unk0[16], 8);
+        gfdDevMemCopy(a0, &pTable[2].unk0[16], 8);
         break;
     }
     default:
@@ -231,7 +231,7 @@ void fldEmyMiscGetSideRange(u16 *a0, fldEmyMiscScaleWork *a1)
     case 6:
     {
         fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
-        gfdDevMemCopy((s64)a0, (s64)&pTable[3].unk0[0], 8);
+        gfdDevMemCopy(a0, &pTable[3].unk0[0], 8);
         break;
     }
     default:
@@ -265,7 +265,7 @@ void fldEmyMiscGetSubView(u16 *a0, fldEmyMiscScaleWork *a1)
     case 6:
     {
         fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
-        gfdDevMemCopy((s64)a0, (s64)&pTable[3].unk0[16], 8);
+        gfdDevMemCopy(a0, &pTable[3].unk0[16], 8);
         break;
     }
     default:
@@ -299,7 +299,7 @@ void fldEmyMiscGetWalkRange(u16 *a0, fldEmyMiscScaleWork *a1)
     case 6:
     {
         fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
-        gfdDevMemCopy((s64)a0, (s64)&pTable[4].unk0[0], 8);
+        gfdDevMemCopy(a0, &pTable[4].unk0[0], 8);
         break;
     }
     default:
@@ -334,7 +334,7 @@ void fldEmyMiscGetAlertRange(u16 *a0, fldEmyMiscScaleWork *a1)
     case 6:
     {
         fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
-        gfdDevMemCopy((s64)a0, (s64)&pTable[4].unk0[8], 8);
+        gfdDevMemCopy(a0, &pTable[4].unk0[8], 8);
         break;
     }
     default:
@@ -368,7 +368,7 @@ void fldEmyMiscGetLookRange(u16 *a0, fldEmyMiscScaleWork *a1)
     case 6:
     {
         fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a1);
-        gfdDevMemCopy((s64)a0, (s64)&pTable[4].unk0[16], 8);
+        gfdDevMemCopy(a0, &pTable[4].unk0[16], 8);
         break;
     }
     default:

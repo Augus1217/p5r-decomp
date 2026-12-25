@@ -25,12 +25,12 @@ gfdImage *gfdImageLoadFile(char *path, s64 format)
     copySize = size;
     pImage = (gfdImage *)gfdMemAllocCore(sizeof(gfdImage));
     gfdDevMemSetZero(pImage, sizeof(gfdImage));
-    pImage->pData = (void *)gfdMemAllocCore(copySize);
+    pImage->pData = gfdMemAllocCore(copySize);
     pImage->size = copySize;
     pImage->type = format;
     if (pSrc)
     {
-        gfdDevMemCopy((s64)pImage->pData, (s64)pSrc, copySize);
+        gfdDevMemCopy(pImage->pData, pSrc, copySize);
     }
     gfdAtomicIncrement(&pImage->ref.count);
     gfdDevFileRelease(pFile);

@@ -86,7 +86,7 @@ fldCurve_t *fldCurveClone(fldCurve_t *pSrc)
     curve->node_num = pSrc->node_num;
     curve->init_idx = pSrc->init_idx;
     curve->length = pSrc->length;
-    gfdDevMemCopy((s64)curve->node, (s64)pSrc->node, size);
+    gfdDevMemCopy(curve->node, pSrc->node, size);
     return curve;
 }
 
@@ -120,7 +120,7 @@ fldCurve_t *fldCurveClone(fldCurve_t *pSrc)
     curve->node_num = pSrc->node_num;
     curve->init_idx = pSrc->init_idx;
     curve->length = pSrc->length;
-    gfdDevMemCopy((s64)node, (s64)pSrc->node, size);
+    gfdDevMemCopy(node, pSrc->node, size);
     return curve;
 }
 
@@ -152,7 +152,7 @@ fldCurve_t *fldCurveClone(fldCurve_t *pSrc)
     curve->node_num = pSrc->node_num;
     curve->init_idx = pSrc->init_idx;
     curve->length = pSrc->length;
-    gfdDevMemCopy((s64)curve->node, (s64)pSrc->node, size);
+    gfdDevMemCopy(curve->node, pSrc->node, size);
     return curve;
 }
 
@@ -186,7 +186,7 @@ fldCurve_t *fldCurveClone(fldCurve_t *pSrc)
     curve->node_num = pSrc->node_num;
     curve->init_idx = pSrc->init_idx;
     curve->length = pSrc->length;
-    gfdDevMemCopy((s64)curve->node, (s64)pSrc->node, size);
+    gfdDevMemCopy(curve->node, pSrc->node, size);
     return curve;
 }
 
@@ -218,7 +218,7 @@ fldCurve_t *fldCurveClone(fldCurve_t *pSrc)
     curve->node_num = pSrc->node_num;
     curve->init_idx = pSrc->init_idx;
     curve->length = pSrc->length;
-    gfdDevMemCopy((s64)curve->node, (s64)pSrc->node, size);
+    gfdDevMemCopy(curve->node, pSrc->node, size);
     return curve;
 }
 #else

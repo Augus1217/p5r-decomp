@@ -31,7 +31,7 @@ INCLUDE_ASM(datSetBadStatus);
 INCLUDE_ASM(datGetBadStatus);
 INCLUDE_ASM(datGetBadStatusAll);
 INCLUDE_ASM(datClearBadStatus);
-char datCheckBadStatus(datUnit *pUnit, u32 bad)
+bool datCheckBadStatus(datUnit *pUnit, u32 bad)
 {
     return (pUnit->status.bad & bad) != 0;
 }

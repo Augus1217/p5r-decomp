@@ -63,7 +63,7 @@ void btl::MessageUI::Render(btl::Package *pkg)
     gfdDeviceRenderGetScreenHeight();
     gfdDevMemSetZero(text, 256);
     const char *message = static_cast<const char *>(m_pMessage);
-    gfdDevMemCopy(reinterpret_cast<s64>(text), reinterpret_cast<s64>(message), j_strlen_got(message));
+    gfdDevMemCopy(text, message, j_strlen_got(message));
     polygonRectColor *plg = reinterpret_cast<polygonRectColor *>(m_hPlg);
     btlPrimDrawRectScaled(plg, 4, 0xFF0000FF, 53, false, 138.0f, 45.0f, 0.5f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f);
     btlPrimDrawRectScaled(plg, 5, 255, 53, false, 148.0f, 53.0f, 0.5f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f);

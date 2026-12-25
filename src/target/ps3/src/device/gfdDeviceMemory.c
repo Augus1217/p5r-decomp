@@ -23,9 +23,9 @@ void gfdDevMemSetZero(void *p, s64 size)
 
 #ifdef NON_MATCHING
 // 5/6 words differ
-s64 gfdDevMemCopy(s64 a1, s64 a2, s64 a3)
+void *gfdDevMemCopy(void *pDst, const void *pSrc, u64 size)
 {
-    return (s64)j_memcpy_got((void *)a1, (const void *)a2, a3);
+    return j_memcpy_got(pDst, pSrc, size);
 }
 
 #else

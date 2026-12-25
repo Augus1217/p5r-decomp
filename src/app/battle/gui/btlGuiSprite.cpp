@@ -24,13 +24,13 @@ s32 btlGuiSpriteGetField1A(btlGuiSpriteState *a0)
 // 3/4 words differ
 void btl::Sprite::Render(u32 a0)
 {
-    sprInitSprite((sprWork_s *)m_hSprite, a0);
+    sprInitSprite((sprWork_s *)m_hSprite);
 }
 
 #else
 void btl::Sprite::Render(u32 a0)
 {
-    sprInitSprite((sprWork_s *)m_hSprite, a0);
+    sprInitSprite((sprWork_s *)m_hSprite);
 }
 
 #endif
