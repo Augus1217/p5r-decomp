@@ -17,7 +17,34 @@ void gfdThJobEPLBehaviorReleaseJobData(void)
 {
 }
 
+#ifdef NON_MATCHING
+// 7/32 words differ
+void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *a0, gfdEPLParticle *pParticle)
+{
+    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pParticle->material);
+    gfdGlobal *pGlobal;
+
+    if (assetType == 1)
+    {
+        a0->pParams = (s64)gfdThJobEPLPolygonWindGeometryUpdate;
+    }
+    else if (assetType == 6)
+    {
+        a0->pParams = (s64)gfdThJobEPLPolygonGlitterGeometryUpdate;
+    }
+    else if (assetType == 4)
+    {
+        a0->pParams = (s64)gfdThJobEPLPolygonTrackGeometryUpdate_0;
+    }
+    a0->pParticle = (s64)pParticle;
+    pGlobal = appResrcSysBase;
+    a0->resOffsetA = pGlobal->gfdRenderEffectFlags;
+    a0->resOffsetB = pGlobal->gfdJobDefaultId;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLDirectionalParticleUpdateSetup);
+#endif
+
 INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdate_0);
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdate);
@@ -57,7 +84,34 @@ void gfdThJobMatrixMultiply(gfdThJobMatrixIn *a0, gfdThJobMatrixIn *a1, gfdThJob
 INCLUDE_ASM(gfdThJobMatrixMultiply);
 #endif
 
+#ifdef NON_MATCHING
+// 6/32 words differ
+void gfdThJobEPLParticleUpdateSetup(gfdEPLParticleUpdateSetup *a0, gfdEPLParticle *pParticle)
+{
+    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pParticle->material);
+    gfdGlobal *pGlobal;
+
+    if (assetType == 1)
+    {
+        a0->pParams = (s64)gfdThJobEPLPolygonThunderGeometryUpdate;
+    }
+    else if (assetType == 6)
+    {
+        a0->pParams = (s64)gfdThJobEPLPolygonFlashGeometryUpdate;
+    }
+    else if (assetType == 4)
+    {
+        a0->pParams = (s64)gfdThJobEPLPolygonCircleGeometryUpdate;
+    }
+    a0->pParticle = (s64)pParticle;
+    pGlobal = appResrcSysBase;
+    a0->resOffsetA = pGlobal->gfdRenderEffectFlags;
+    a0->resOffsetB = pGlobal->gfdJobDefaultId;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLParticleUpdateSetup);
+#endif
+
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonCircleGeometryUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonFlashGeometryUpdate);

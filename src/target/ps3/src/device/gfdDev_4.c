@@ -2,8 +2,14 @@
 #include "target/ps3/src/device/gfdDev_4.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 
-INCLUDE_ASM(gfdDevDrawListEnd);
-INCLUDE_ASM(gfdDevDrawListSeparator);
+void gfdDevDrawListEnd()
+{
+}
+
+void gfdDevDrawListSeparator()
+{
+}
+
 INCLUDE_ASM(gfdDevDrawCmdExec00);
 INCLUDE_ASM(gfdDevDrawCmdExec01);
 INCLUDE_ASM(gfdDevDrawCmdExec02);

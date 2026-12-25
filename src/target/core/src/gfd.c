@@ -18,12 +18,28 @@ INCLUDE_ASM(gfdRenderPreTask);
 INCLUDE_ASM(gfdFrameUpdate);
 INCLUDE_ASM(gfdReturnZero);
 INCLUDE_ASM(gfdUpdate);
-INCLUDE_ASM(gfdGetDeltaTime);
+f32 gfdGetDeltaTime(void)
+{
+    return gfdTicksToSeconds((s64)appResrcSysBase->gfdDeviceRenderSetting22);
+}
+
 INCLUDE_ASM(gfdRender);
-INCLUDE_ASM(gfdGetFrameTimeSeconds);
+f32 gfdGetFrameTimeSeconds(void)
+{
+    return gfdTicksToSeconds((s64)appResrcSysBase->gfdGameRoot);
+}
+
 INCLUDE_ASM(gfdGetGameRoot);
-INCLUDE_ASM(gfdGetLoopCounter);
-INCLUDE_ASM(gfdGetBaseFPS);
+u32 gfdGetLoopCounter(void)
+{
+    return appResrcSysBase->gfdDeviceRenderSetting23;
+}
+
+s32 gfdGetBaseFPS(void)
+{
+    return appResrcSysBase->gfdBaseFps;
+}
+
 INCLUDE_ASM(gfdSetTargetFps);
 INCLUDE_ASM(gfdDeviceInitialize);
 char *gfdGetDataDevice(void)

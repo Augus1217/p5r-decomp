@@ -24,6 +24,7 @@ s64 fldEmyMiscCheckBaseState(s64 a1)
     }
     return 18;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscCheckBaseState);
 #endif
@@ -38,6 +39,7 @@ s64 fldEmyBaseGetApprTransState(void *a1)
     }
     return 18;
 }
+
 #else
 INCLUDE_ASM(fldEmyBaseGetApprTransState);
 #endif
@@ -51,6 +53,7 @@ s64 fldEmyMiscEndApproach(s64 a1)
     fldUnitClearFlag((fldUnit_t *)a1, 1);
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscEndApproach);
 #endif

@@ -214,8 +214,38 @@ s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/31 words differ
+s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0)
+{
+    gfdMesh *pMesh;
+
+    if ((a0->flags & 1) != 0)
+    {
+        return cmpBGSync();
+    }
+    pMesh = (gfdMesh *)a0->pMeshA;
+    if (pMesh == NULL || (gfdMeshCheckPrepared(pMesh) & 1) != 0)
+    {
+        pMesh = (gfdMesh *)a0->pMeshB;
+        if (pMesh == NULL || (gfdMeshCheckPrepared(pMesh) & 1) != 0)
+        {
+            pMesh = (gfdMesh *)a0->pMeshC;
+            if (pMesh == NULL || (gfdMeshCheckPrepared(pMesh) & 1) != 0)
+            {
+                *(u16 *)&a0->flags |= 1;
+                return cmpBGSync();
+            }
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(cmpSystemSeqWaitMeshesPrepared);
+#endif
+
 #endif
 
 #endif
@@ -245,8 +275,24 @@ s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0)
     }
     return updated;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/15 words differ
+s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0)
+{
+    char result = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&a0->unk0[3704]);
+
+    if ((result & 1) != 0)
+    {
+        a0->flags &= ~4;
+    }
+    return result & 1;
+}
 #else
 INCLUDE_ASM(cmpSystemSeqPollSubState);
+#endif
+
 #endif
 
 #endif

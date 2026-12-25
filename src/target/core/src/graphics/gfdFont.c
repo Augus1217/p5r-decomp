@@ -5,9 +5,15 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
 INCLUDE_ASM(gfdFontSystemInitialize);
-INCLUDE_ASM(gfdTextureDefaultRelease);
+void gfdTextureDefaultRelease(void)
+{
+    gfdDevNop0();
+    gfdTextureReleaseInside((gfdName *)appResrcSysBase->gfdDefaultTexture);
+}
+
 #ifdef NON_MATCHING
 // 2/21 words differ
 gfdFont *gfdFontCreateSystemFont(u32 type, gfdFontParams *pParams)
@@ -36,6 +42,7 @@ gfdFont *gfdFontCreateSystemFont(u32 type, gfdFontParams *pParams)
     pObject->ownsBuffer = 0;
     return (gfdFont *)pObject;
 }
+
 #else
 INCLUDE_ASM(gfdFontCreateSystemFont);
 #endif

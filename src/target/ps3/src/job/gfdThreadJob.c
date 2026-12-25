@@ -3,6 +3,7 @@
 #include "target/core/src/utility/gfdCurve.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPolygonWind.h"
 
 void gfdThJobEPLPolygonGlitterBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2)
 {
@@ -11,7 +12,20 @@ void gfdThJobEPLPolygonGlitterBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
     a0->resId = __builtin_bit_cast(s32, a2);
 }
 
+#ifdef NON_MATCHING
+// 12/12 words differ
+void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1)
+{
+    s64 *entry = &gfdThJobGlitterFuncTable[2 * (u64)(u32)a1->resIndex];
+    gfdGlobal *global = appResrcSysBase;
+    a0->pFunc = entry[1];
+    a0->pParams = (s64)a1;
+    a0->resId = global->gfdRenderEffectFlags;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup);
+#endif
+
 s64 gfdThJobEPLPolygonGlitterCreateJobData()
 {
     return 0;
@@ -237,7 +251,20 @@ void gfdThJobEPLPolygonThunderBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
     a0->resId = __builtin_bit_cast(s32, a2);
 }
 
+#ifdef NON_MATCHING
+// 5/11 words differ
+void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1)
+{
+    s64 *entry = &gfdThJobThunderFuncTable[2 * (u64)(u32)a1->resIndex];
+    s64 func = entry[1];
+    a0->pFunc = func;
+    a0->pParams = (s64)a1;
+    a0->resId = appResrcSysBase->gfdRenderEffectFlags;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup);
+#endif
+
 s64 gfdThJobEPLPolygonThunderCreateJobData()
 {
     return 0;
@@ -267,7 +294,24 @@ void gfdThJobEPLPolygonTrackReleaseJobData(void * s64)
 INCLUDE_ASM(gfdEPLTrackCalcVerticesSquare);
 INCLUDE_ASM(gfdEPLTrackCalcVerticesOblong);
 INCLUDE_ASM(gfdThJobEPLPolygonWindBehaviorUpdateSetup);
+#ifdef NON_MATCHING
+// 8/25 words differ
+void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEPLPolygonWind *pPolyWind)
+{
+    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pPolyWind->material);
+    u64 *base = &gfdThJobWindFuncTable[3 * (u64)(u32)pPolyWind->type];
+    u64 *first = base + 1;
+    u64 *second = base + 2;
+    u64 *src = (assetType == 1) ? first : second;
+    gfdGlobal *global = appResrcSysBase;
+    a0->windData = *src;
+    a0->pPolyWind = (s64)pPolyWind;
+    a0->windSize = global->gfdRenderEffectFlags;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdateSetup);
+#endif
+
 s64 gfdThJobEPLPolygonWindCreateJobData()
 {
     return 0;
@@ -288,12 +332,45 @@ INCLUDE_ASM(gfdThJobEPLPolygonBoardOblongGeometryEPTUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonBoardSquareGeometryEPTUpdate);
 INCLUDE_ASM(gfdThJobEPLParticleInitVelocity);
 INCLUDE_ASM(gfdThJobMaterialUpdate);
+#ifdef NON_MATCHING
+// 31/32 words differ
+void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
+{
+    gfdGlobal *global = appResrcSysBase;
+    gfdThJobSourceExt *ext;
+    s64 state;
+    a0->pData = (s64)a1;
+    a0->pRunFunc = (s64)gfdThJobRunFunc;
+    a0->param = global->gfdRenderEffectFlags;
+    a0->state = 8;
+    ext = a1->pExt;
+    state = 10;
+    if (ext != NULL && (global->flags.byte[0] & 1) != 0 && (a1->kind == 1 || (ext->flags >> 7) != 0))
+    {
+        a0->state = 9;
+        state = 11;
+    }
+    if ((a1->flags >> 7) != 0)
+    {
+        a0->state = state;
+    }
+    a0->mode = global->gfdJobDefaultId;
+}
+#else
 INCLUDE_ASM(gfdThJobInit_0);
+#endif
+
 INCLUDE_ASM(gfdThJobGeometryCreateJobData);
 INCLUDE_ASM(gfdThJobGeometryReleaseJobData);
 INCLUDE_ASM(gfdThJobMaterialPacketMake);
 INCLUDE_ASM(gfdThJobSetMaterial);
-INCLUDE_ASM(gfdThJobMaterialCreateJobData);
+void *gfdThJobMaterialCreateJobData(gfdMaterial *pMaterial)
+{
+    void *data = gfdMemAllocCore(24);
+    gfdDevMemSetZero(data, 24);
+    return data;
+}
+
 s64 j_gfdMemFree_27(s64 a1)
 {
     gfdMemFree((void *)a1);
@@ -308,7 +385,29 @@ INCLUDE_ASM(gfdEffectUpdateLights);
 INCLUDE_ASM(gfdMeshRenderCallbackInit);
 INCLUDE_ASM(gfdThJobClearFlags);
 INCLUDE_ASM(gfdMeshLightBuffersCreate);
-INCLUDE_ASM(gfdMeshLightBuffersDestroy);
+void gfdMeshLightBuffersDestroy(gfdMeshLightSet *set)
+{
+    if (set->pResource != 0)
+    {
+        set->pResource = 0;
+    }
+    if (set->pBuffer != 0)
+    {
+        gfdGpuBufferRelease((gfdGpuBuffer *)set->pBuffer);
+        set->pBuffer = 0;
+    }
+    if (set->pUpload != 0)
+    {
+        set->pUpload = 0;
+    }
+    if (set->pStorage != 0)
+    {
+        gfdGpuBufferRelease((gfdGpuBuffer *)set->pStorage);
+        set->pStorage = 0;
+    }
+    gfdMemFree(set);
+}
+
 INCLUDE_ASM(gfdRenderFrameJobInit);
 INCLUDE_ASM(gfdDeviceRenderFrame);
 INCLUDE_ASM(gfdRenderUpdateJobInit);

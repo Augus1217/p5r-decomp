@@ -110,7 +110,15 @@ INCLUDE_ASM(_ZN2hh6needle16SortRecord80FourEP22needleSortRecord80_tagS2_S2_S2_PP
 INCLUDE_ASM(_ZN2hh6needle18InsertSortRecord80EP22needleSortRecord80_tagPlPPFlS3_S3_E);
 INCLUDE_ASM(_ZN2hh6needle25InsertSortRecord80BoundedEP24needleSortRecord80x4_tagPlPPFlS3_S3_E);
 INCLUDE_ASM(needleRegisterDeviceParams);
-INCLUDE_ASM(_ZN2hh6needle19GetShaderObjectSizeEPmP22needleShaderSource_tag);
+s64 hh::needle::GetShaderObjectSize(u64 *a0, needleShaderSource *a1)
+{
+    s64 result = hh::needle::PipelineStateTableBuild((s32 *)a1->pSourceInfo, (needlePipelineInput *)a1);
+    s64 extra = ((s64 *)a1->pSourceInfo)[18];
+
+    *a0 = ((*a0 + 15) & ~15ULL) + extra;
+    return result;
+}
+
 INCLUDE_ASM(_ZN2hh6needle23PipelineStateTableBuildEPiP23needlePipelineInput_tag);
 INCLUDE_ASM(_ZN2hh6needle16InitShaderObjectElP21needleShaderArena_tagP25needleShaderSourceRef_tag);
 INCLUDE_ASM(_ZN2hh6needle17BuildShaderTablesEP26needleShaderSourceInfo_tagP22needleShaderTables_tagl);
@@ -120,7 +128,18 @@ INCLUDE_ASM(_ZN2hh6needle20ReleaseResourceTableEP28needleResourceRangeTable_tag)
 INCLUDE_ASM(_ZN2hh6needle23ReleaseResourceTableGcmEP28needleResourceRangeTable_tag);
 INCLUDE_ASM(_ZN2hh6needle21DestroyResourceArraysEP20needleShaderBase_tag);
 INCLUDE_ASM(_ZN2hh6needle14CopyNameStringEPhPKc);
-INCLUDE_ASM(_ZN2hh6needle15CompareKeyMod37EPmS1_);
+bool hh::needle::CompareKeyMod37(u64 *a1, u64 *a2)
+{
+    u64 lhs = *a1 % 37;
+    u64 rhs = *a2 % 37;
+
+    if (lhs == rhs)
+    {
+        return *a1 < *a2;
+    }
+    return lhs < rhs;
+}
+
 INCLUDE_ASM(_ZN2hh6needle17SortRecord16RangeElPcPPFlPlS2_E);
 INCLUDE_ASM(_ZN2hh6needle5Sort3EP21needleSortElement_tagP21needleSort3Second_tagP20needleSort3Third_tagP21needleSort3Fourth_tagPPFlPlS9_E);
 INCLUDE_ASM(_ZN2hh6needle13InsertionSortEP22needleSortRecord16_tagPmPPFlmmE);

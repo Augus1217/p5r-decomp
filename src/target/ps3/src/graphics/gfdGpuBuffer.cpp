@@ -86,6 +86,7 @@ void gfdGpuBufferRingNext(gfdGpuBufferAllocator *a0, s32 a1)
     a0->swapped = inverted & 1;
     gfdGpuBufferUnlock();
 }
+
 #else
 INCLUDE_ASM(gfdGpuBufferRingNext);
 #endif
@@ -189,6 +190,7 @@ gfdGpuBufferAllocator *gfdGpuBufferRingCreate(s64 size, s64 align)
     pRing->allocTop = pRing->allocBegin + size;
     return pRing;
 }
+
 #else
 INCLUDE_ASM(gfdGpuBufferRingCreate);
 #endif
@@ -239,6 +241,7 @@ void gfdGpuBufferRingRelease(gfdGpuBuffer **ppBuffers)
     gfdGpuBufferRelease(ppBuffers[2]);
     gfdChipFree(ppBuffers);
 }
+
 #else
 INCLUDE_ASM(gfdGpuBufferRingRelease);
 #endif
@@ -352,6 +355,7 @@ gfdGpuBuffer *gfdGpuBufferCreate(s64 align, s64 size, u32 flags)
     gfdChipFree(pBuffer);
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(gfdGpuBufferCreate);
 #endif

@@ -8,14 +8,32 @@
 INCLUDE_ASM(fldPanelPlacePictCreate);
 INCLUDE_ASM(drawUpdate);
 INCLUDE_ASM(drawShutdown_0);
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 fldPanelPlacePictIsActive(void)
+{
+    return gfdTaskFindByName("place pict draw") != NULL;
+}
+#else
 INCLUDE_ASM(fldPanelPlacePictIsActive);
+#endif
+
 INCLUDE_ASM(fldPanelPlacePictRequestExit);
 INCLUDE_ASM(fldPanelPlacePictSetMode);
 INCLUDE_ASM(primitiveDrawOT_callback);
 INCLUDE_ASM(fldPanelQrCodeStart);
 INCLUDE_ASM(fldPanelQrCodeUpdate);
 INCLUDE_ASM(fldFreeTaskWork);
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 fldIsQrPanelClosed(void)
+{
+    return gfdTaskFindByName("FLD_PANEL_QR_CODE") == NULL;
+}
+#else
 INCLUDE_ASM(fldIsQrPanelClosed);
+#endif
+
 INCLUDE_ASM(fldSetAnimState);
 #ifdef NON_MATCHING
 // 35/44 words differ
@@ -35,8 +53,30 @@ bool fldAreAnimsDone(fldAnimSet *a1)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/36 words differ
+bool fldAreAnimsDone(fldAnimSet *a1)
+{
+    bool result = false;
+
+    if (a1->pIdleAnim == 0 || cmpFlagsTest((u32 *)a1->pIdleAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)a1->pIdleAnim) & 1))
+    {
+        if (a1->pSelectAnim == 0 || cmpFlagsTest((u32 *)a1->pSelectAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)a1->pSelectAnim) & 1))
+        {
+            if (a1->pCancelAnim == 0 || cmpFlagsTest((u32 *)a1->pCancelAnim, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)a1->pCancelAnim) & 1))
+            {
+                return true;
+            }
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fldAreAnimsDone);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldDrawFrame);

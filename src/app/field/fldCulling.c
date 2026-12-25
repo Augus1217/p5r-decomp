@@ -1,6 +1,12 @@
 #include "include_asm.h"
 #include "app/field/fldCulling.h"
 #include "app/resource/resrcApp.h"
+#include "app/field/fldFBN.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/gfdObject.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/ps3/src/device/gfdDeviceJob.h"
 
 char fldCullingBGObjCheck(appResrcUnit *pRes)
 {
@@ -23,16 +29,86 @@ char fldCullingCharaFlag208(appResrcUnit *pRes)
     return charaResrcCulling(pRes, 0x208);
 }
 
+#ifdef NON_MATCHING
+// 37/44 words differ
+void fldCullingMeshSubmit(fldCullingMeshItem *a0)
+{
+    gfdMesh *pMesh;
+    u64 job[8];
+
+    if ((fldCullingFlags & 1) && (~a0->flags & 0x80001) == 0) {
+        pMesh = appResrcGetMesh((appResrcUnit *)a0);
+        if (pMesh != NULL) {
+            if (gfdMeshCheckPrepared(pMesh) & 1) {
+                gfdObjectEntrySyncCallback(2, (s64)fldCullingSyncCallback, pMesh, (s64)pMesh, 0, pMesh, NULL, 2);
+                gfdAtomicOr(&pMesh->refCount.w[1], 0x20000000);
+                job[0] = (u64)fldCullingMeshEffect;
+                job[1] = (u64)a0;
+                job[2] = 64;
+                gfdDeviceJobSubmit(1, job);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCullingMeshSubmit);
+#endif
+
 INCLUDE_ASM(fldCullingSyncCallback);
 INCLUDE_ASM(fldCullingMeshEffect);
 INCLUDE_ASM(fldCullingFieldCheck);
+#ifdef NON_MATCHING
+// 12/16 words differ
+void fldCullingBGMaskSetup(appResrcUnit *pRes, void *pData, s32 size)
+{
+    if (pData != NULL) {
+        if ((pRes->resId & 0xFC00000000000000ULL) == 0x2C00000000000000ULL) {
+            pRes[7].pMaskData = fldFbnGetMaskData((fldFbnMaskHeader *)pData, size);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCullingBGMaskSetup);
-INCLUDE_ASM(fldCullingSetBGRefNode);
-INCLUDE_ASM(fldCullingSetEnable);
-INCLUDE_ASM(fldCullingUpdateFlag);
-INCLUDE_ASM(fldCullingRequestUpdate);
-INCLUDE_ASM(fldCullingSetFlag);
+#endif
+
+void fldCullingSetBGRefNode(appResrcUnit *pRes, gfdNode *pNode)
+{
+    gfdNode *pBgNode;
+
+    if ((pRes->resId >> 58) == 12) {
+        pBgNode = (gfdNode *)pRes[4].pNodeExtra;
+        if (pBgNode != NULL) {
+            if (pNode != NULL) {
+                gfdNodeAttachChild(pNode, pBgNode);
+            } else if (gfdNodeGetParent((gfdNode *)pRes[4].pNodeExtra) != NULL) {
+                gfdNodeDetachChild((gfdNode *)pRes[4].pNodeExtra);
+            }
+        }
+    }
+}
+
+void fldCullingSetEnable(char enable)
+{
+    fldCullingFlags = (fldCullingFlags & 0xFE) | (enable & 1);
+}
+
+void fldCullingUpdateFlag(void)
+{
+    if (fldCullingFlags & 8) {
+        fldCullingFlags &= ~4;
+    }
+}
+
+void fldCullingRequestUpdate(void)
+{
+    fldCullingFlags = (fldCullingFlags & 0xF3) | 4;
+}
+
+void fldCullingSetFlag(void)
+{
+    fldCullingFlags |= 8;
+}
+
 INCLUDE_ASM(getProjOBB);
 INCLUDE_ASM(fldCullingNop);
 INCLUDE_ASM(objectHierarchyCulling);
@@ -81,6 +157,7 @@ void fldCullingResrcSetPaused(appResrcUnit *pRes, u32 paused)
         appResrcMaterialFlagClear(pItem);
     }
 }
+
 #else
 INCLUDE_ASM(fldCullingResrcSetPaused);
 #endif

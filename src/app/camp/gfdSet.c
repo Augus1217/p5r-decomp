@@ -3,12 +3,36 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "app/utility/utlTableInfo.h"
 
+#ifdef NON_MATCHING
+// 8/12 words differ
+void gfdSetRenderScale(s32 a0)
+{
+    appResrcSysBase->unk2BC4 = (f32)a0 * 0.01f;
+    appResrcSysBase->pad2BBC[0] = 1;
+}
+#else
 INCLUDE_ASM(gfdSetRenderScale);
+#endif
+
 INCLUDE_ASM(gfdSetShadowQuality);
 INCLUDE_ASM(cmpSetGamma);
 INCLUDE_ASM(j_gfdSetTargetFps);
 INCLUDE_ASM(gfdSetAntiAliasQuality);
+#ifdef NON_MATCHING
+// 1/12 words differ
+void cmpGraphicsSetDofLevel(s32 level)
+{
+    gfdGlobal *g = appResrcSysBase;
+
+    if ((u32)level < 3) {
+        g->cmpGraphicsTarget = *(cmpDofLevelTable + level);
+    }
+    g->pad2BBC[0] = 1;
+}
+#else
 INCLUDE_ASM(cmpGraphicsSetDofLevel);
+#endif
+
 INCLUDE_ASM(cmpListMenuInit);
 u32 *cmpMenuTaskReleaseRefs(cmpListMenuObject *a0)
 {

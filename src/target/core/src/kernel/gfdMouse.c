@@ -3,9 +3,19 @@
 #include "target/core/src/nxHid.h"
 
 INCLUDE_ASM(gfdMouseInitialize);
-INCLUDE_ASM(gfdNop);
-INCLUDE_ASM(gfdMouseUpdate);
-INCLUDE_ASM(gfdGetExtraFlag);
+void gfdNop()
+{
+}
+
+void gfdMouseUpdate()
+{
+}
+
+s32 gfdGetExtraFlag(void)
+{
+    return fldExtraFlagEnabled;
+}
+
 s32 gfdIsSkipCheckActive(void)
 {
     return gfdIsSkipOverride() & (fldSkipCheckFlag != 0);
@@ -16,7 +26,11 @@ void gfdDataResetMode(void)
     gfdDataMode = 2;
 }
 
-INCLUDE_ASM(gfdGetDataFlag);
+s32 gfdGetDataFlag(void)
+{
+    return gfdDataFlag;
+}
+
 void gfdDataSetMode(s32 mode)
 {
     gfdDataMode = mode;

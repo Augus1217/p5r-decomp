@@ -1,15 +1,47 @@
 #include "include_asm.h"
 #include "app/data/datSkill.h"
 #include "app/data/datTable.h"
+#include "app/data/datCalc.h"
+#include "app/data/datUnit.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(datSkillClearConfiguration);
+#ifdef NON_MATCHING
+// 9/17 words differ
+void datSkillClearEfficacy(btlEventCutsceneParam *a0)
+{
+    datSkillEfficacy *pEfficacy = (datSkillEfficacy *)a0;
+    gfdDevMemSetZero(pEfficacy, 700);
+    pEfficacy->flags = 0;
+    pEfficacy->hit = 0;
+    pEfficacy->damage = 0;
+    pEfficacy->count = 0;
+    pEfficacy->more = 0;
+    pEfficacy->drainHp = 0;
+    pEfficacy->drainSp = 0;
+    pEfficacy->endureID = 0;
+    pEfficacy->program = 0;
+    pEfficacy->supportFlags = 0;
+}
+#else
 INCLUDE_ASM(datSkillClearEfficacy);
+#endif
+
 void datSkillClearMultipleConfiguration(datSkillMultipleConfiguration *pConfiguration)
 {
     pConfiguration->count = 0;
 }
 
-INCLUDE_ASM(datSkillIsValid);
+char datSkillIsValid(datSkillEfficacy *pEfficacy)
+{
+    char result = 0;
+    if (pEfficacy->count || pEfficacy->drainHp || pEfficacy->drainSp || pEfficacy->program)
+    {
+        result = 1;
+    }
+    return result;
+}
+
 INCLUDE_ASM(datSkillCheckSupportEffectiveness);
 INCLUDE_ASM(datSkillCalcEfficacyMultiple);
 char datSkillIsNormalAttack(u32 skillID)
@@ -18,7 +50,25 @@ char datSkillIsNormalAttack(u32 skillID)
 }
 
 INCLUDE_ASM(datSkillCanApplyBad);
-INCLUDE_ASM(datSkillIsDrain);
+char datSkillIsDrain(u16 skillID, u8 type)
+{
+    datNormalSkillTable *pTable = datNormalSkillGetTable(skillID);
+    u8 kind;
+    if (type == 1)
+    {
+        kind = pTable->hptype;
+    }
+    else if (type == 2)
+    {
+        kind = pTable->sptype;
+    }
+    else
+    {
+        kind = 0;
+    }
+    return (kind & 0xFE) == 12;
+}
+
 INCLUDE_ASM(datSkillCheckEffectiveness);
 INCLUDE_ASM(datSkillAffect);
 #ifdef NON_MATCHING
@@ -27,6 +77,7 @@ s64 datSkillHasConditionFlagA(s64 skillId)
 {
     return (datNormalSkillGetTable(skillId)->condition & 0x10000) != 0;
 }
+
 #else
 INCLUDE_ASM(datSkillHasConditionFlagA);
 #endif
@@ -37,6 +88,7 @@ s64 datSkillHasConditionFlagB(s64 skillId)
 {
     return (datNormalSkillGetTable(skillId)->condition & 0x20000) != 0;
 }
+
 #else
 INCLUDE_ASM(datSkillHasConditionFlagB);
 #endif
@@ -57,11 +109,101 @@ bool datSkillHasNoCondition(u16 skillId)
 }
 
 INCLUDE_ASM(datSkillIsHealing);
+#ifdef NON_MATCHING
+// 21/28 words differ
+char datSkillIsDamage(u32 skillID, u8 type)
+{
+    datNormalSkillTable *pTable = datNormalSkillGetTable(skillID);
+    if (type != 2)
+    {
+        if (type == 1)
+        {
+            u32 idx = pTable->hptype - 1;
+            if (idx <= 0xF)
+            {
+                return (0xBAA9u >> idx) & 1;
+            }
+        }
+        return 0;
+    }
+    u32 idx = pTable->sptype - 1;
+    if (idx <= 0xF)
+    {
+        return (0xBAA9u >> idx) & 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(datSkillIsDamage);
+#endif
+
+#ifdef NON_MATCHING
+// 16/32 words differ
+char datSkillIsFixDamage(u16 skillID, u8 type)
+{
+    datNormalSkillTable *pTable = datNormalSkillGetTable(skillID);
+    if (type != 2)
+    {
+        if (type != 1)
+        {
+            return 0;
+        }
+        u8 *pKind = &pTable->hptype;
+        u32 kind = *pKind;
+        if (kind > 0x10)
+        {
+            return 1;
+        }
+        return (0xF00u >> kind) & 1;
+    }
+    u8 *pKind = &pTable->sptype;
+    u32 kind = *pKind;
+    if (kind <= 0x10)
+    {
+        return (0xF00u >> kind) & 1;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(datSkillIsFixDamage);
-INCLUDE_ASM(datSkillIsBadStatus);
-INCLUDE_ASM(datSkillIsCanUseCamp);
-INCLUDE_ASM(datSkillIsPhysical);
+#endif
+
+bool datSkillIsBadStatus(u16 skillId)
+{
+    datNormalSkillTable *pTable = datNormalSkillGetTable(skillId);
+    if (pTable->badtype == 1)
+    {
+        if (pTable->badn)
+        {
+            if (pTable->badstatus & 0x80000)
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+char datSkillIsCanUseCamp(u32 skillID)
+{
+    if (skillID > 0x31F)
+    {
+        return 0;
+    }
+    datNormalSkillTable *pTable = datNormalSkillGetTable(skillID);
+    if ((pTable->condition & 2) != 0)
+    {
+        return 0;
+    }
+    return pTable->placeUsage & 1;
+}
+
+char datSkillIsPhysical(datUnit *pUnit, u32 skillID)
+{
+    s16 attr = datGetSkillAttr(pUnit, skillID);
+    return (datGetAttrBit(attr) & 2) != 0 || datNormalSkillGetTable(skillID)->damageStat == 1;
+}
+
 u32 datSkillGetDamageStat(u16 skillId)
 {
     return datNormalSkillGetTable(skillId)->damageStat;
@@ -87,7 +229,52 @@ u8 datSkillGetTargetRule(u32 skillID)
     return datSkillGetTable(skillID)->inheritableSkill;
 }
 
-INCLUDE_ASM(datSkillIsSupport);
+bool datSkillIsSupport(u16 skillId)
+{
+    datNormalSkillTable *pTable = datNormalSkillGetTable(skillId);
+    return pTable->support || pTable->supportFlags != 0;
+}
+
+#ifdef NON_MATCHING
+// 1/34 words differ
+s32 datUnitCanReceiveTechnical(datUnit *a0, u64 a1)
+{
+    u32 id = a1;
+    datTechnicalTable *pTable = datSkillGetTechnicalTable();
+    u16 count = datTableGetLoadedCount();
+    if (!count)
+    {
+        return 0;
+    }
+    for (s64 i = count; i != 0; pTable++, i--)
+    {
+        if (datCheckBadStatus(a0, pTable->applicableAilments) && datSkillMatchArg((datSkillMatchCondition *)pTable, id))
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(datUnitCanReceiveTechnical);
+#endif
+
 INCLUDE_ASM(datSkillMatchArg);
-INCLUDE_ASM(datUnitFindTechnicalAilment);
+u32 *datUnitFindTechnicalAilment(datUnit *a1, u32 a2)
+{
+    u16 id = a2;
+    datTechnicalTable *pTable = datSkillGetTechnicalTable();
+    u16 count = datTableGetLoadedCount();
+    if (!count)
+    {
+        return NULL;
+    }
+    for (s64 i = count; i != 0; pTable++, i--)
+    {
+        if (datCheckBadStatus(a1, pTable->applicableAilments) && datSkillMatchArg((datSkillMatchCondition *)pTable, id))
+        {
+            return &pTable->applicableAilments;
+        }
+    }
+    return NULL;
+}

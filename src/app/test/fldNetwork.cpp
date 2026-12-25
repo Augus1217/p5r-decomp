@@ -43,8 +43,14 @@ void netNewsPaperSetAnswerSuccess(s32 success)
     pAnswer[6] = success;
 }
 
-INCLUDE_ASM(netScriptSetStrategyEmpty);
-INCLUDE_ASM(netScriptSetStrategySuccessEmpty);
+void netScriptSetStrategyEmpty()
+{
+}
+
+void netScriptSetStrategySuccessEmpty()
+{
+}
+
 INCLUDE_ASM(_ZN18fldPanelVoiceThiefD1Ev);
 INCLUDE_ASM(_ZN17fldVoiceThiefTaskD0Ev);
 INCLUDE_ASM(fldBackSwitchInit);

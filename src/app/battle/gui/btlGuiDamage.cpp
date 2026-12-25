@@ -2,12 +2,53 @@
 #include "app/battle/gui/btlGuiDamage.h"
 #include "app/battle/gfw/src/system/gfwMemory.h"
 #include "app/battle/btlAction_types.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(_ZN3btl6DamageC1EP9sprWork_s);
 INCLUDE_ASM(_ZN3btl6DamageD1Ev);
 INCLUDE_ASM(_ZN3btl6DamageD0Ev);
 INCLUDE_ASM(_ZN3btl6Damage10InitializeEv);
+#ifdef NON_MATCHING
+// 30/55 words differ
+void btl::Damage::SetHit(_VmathPoint3 *a0, s32 a1, bool a2, bool a3)
+{
+    s32 value = a1 >= 0 ? a1 : -a1;
+    s32 state = a1 < 0 ? 0 : 7;
+    s32 digits;
+
+    m_State = state;
+    *(s32 *)m_Value = value;
+    if (value < 1) {
+        digits = 1;
+    } else {
+        digits = (s32)j_log10f_got((f32)value) + 1;
+        state = m_State;
+    }
+    m_DigitCount = digits;
+    m_PosX = a0->x;
+    *(f32 *)&m_PosY = a0->y;
+    *(f32 *)&m_PosZ = a0->z;
+    m_bHold = 0;
+    m_Threshold = 1065353216;
+    m_bActive = a2;
+    *(u64 *)&m_ScaleY = 0x3F1000003F800000ULL;
+    if (state) {
+        *(s32 *)&m_ScaleY = 0x40000000;
+        m_Threshold = 1065353216;
+        m_ScaleX = 2.0f;
+    } else {
+        m_ScaleX = 1.0f;
+    }
+    m_bSkip = a3;
+    m_Scale = 1059061760;
+    if (!a3) {
+        m_bGaugeAlt = 1;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl6Damage6SetHitEP12_VmathPoint3ibb);
+#endif
+
 void btl::Damage::SetGaugeMode()
 {
     m_bSkip = 0;
@@ -40,9 +81,21 @@ void btl::Damage::SetScreenOffset(f32 a0, f32 a1)
     m_OffsetX = a0;
 }
 
-INCLUDE_ASM(btlGuiDamageSetReady);
-INCLUDE_ASM(btlGuiDamageSetFlagCD);
-INCLUDE_ASM(btlGuiDamageSetFlagCE);
+void btlGuiDamageSetReady(btlGuiDamageCondition *a0)
+{
+    a0->bReady = 1;
+}
+
+void btlGuiDamageSetFlagCD(btlGuiDamageFlags *a0)
+{
+    a0->bFlagCD = 1;
+}
+
+void btlGuiDamageSetFlagCE(btlGuiDamageFlags *a0)
+{
+    a0->bFlagCE = 1;
+}
+
 void btl::Damage::SetBadStatus()
 {
     m_Threshold = 1061158912;
@@ -61,7 +114,27 @@ void btl::Damage::EnableCriticalFlag()
 }
 
 INCLUDE_ASM(_ZN3btl6Damage8SetDodgeEP12_VmathPoint3PNS_7PackageE);
+#ifdef NON_MATCHING
+// 13/15 words differ
+void btl::Damage::SetWeak(_VmathPoint3 *a0)
+{
+    f32 z;
+
+    m_State = 2;
+    m_PosX = a0->x;
+    m_PosY = *(s32 *)&a0->y;
+    z = a0->z;
+    m_DigitCount = 5;
+    m_Threshold = 1066192077;
+    m_ScaleX = 3.125f;
+    *(f32 *)&m_ScaleY = 3.125f;
+    *(f32 *)&m_PosZ = z;
+    m_bActive = 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl6Damage7SetWeakEP12_VmathPoint3);
+#endif
+
 INCLUDE_ASM(_ZN3btl6Damage8SetBlockEP12_VmathPoint3);
 INCLUDE_ASM(_ZN3btl6Damage11SetCriticalEP12_VmathPoint3);
 INCLUDE_ASM(_ZN3btl6Damage16SetCriticalModelEP12_VmathPoint3PNS_7PackageE);

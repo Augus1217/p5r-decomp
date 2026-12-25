@@ -32,7 +32,14 @@ u32 fldResIdEditObjAllocNewId(void)
     return newId;
 }
 
-INCLUDE_ASM(appResrcIdAlloc);
+s32 appResrcIdAlloc(void)
+{
+    s32 id = appResrcIdCounter;
+    u32 next = id + 1;
+    appResrcIdCounter = next > 0xFAEA ? 64185 : next;
+    return id;
+}
+
 void fldATdngTboxResetBase(void)
 {
     fldATdngTboxBaseId = 64385;

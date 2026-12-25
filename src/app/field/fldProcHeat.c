@@ -33,7 +33,24 @@ INCLUDE_ASM(fldSnowUpdate);
 INCLUDE_ASM(fldHeatIslandTaskCreate);
 INCLUDE_ASM(fldWeatherEffectTaskUpdate);
 INCLUDE_ASM(fldHeatIslandTaskDestroy);
+#ifdef NON_MATCHING
+// 2/21 words differ
+bool fldProcCheckNotHeatIsland(fldAreaWork *a0)
+{
+    if (!a0)
+    {
+        return true;
+    }
+    if (gfdNameCompareString((gfdName *)&a0->unk0[16], "FLD HEAT-ISLAND"))
+    {
+        return true;
+    }
+    return ((u32 *)a0->pCtrl)[16] > 1u;
+}
+#else
 INCLUDE_ASM(fldProcCheckNotHeatIsland);
+#endif
+
 INCLUDE_ASM(fldStubReturnZero);
 INCLUDE_ASM(fldHeatIslandSetFlag);
 INCLUDE_ASM(fldHeatIslandSetColor);

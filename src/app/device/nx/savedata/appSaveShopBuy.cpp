@@ -2,7 +2,11 @@
 #include "app/device/nx/savedata/appSaveShopBuy.h"
 
 INCLUDE_ASM(_ZN14appSaveShopBuy9SetBufferEPvm);
-INCLUDE_ASM(_ZN14appSaveShopBuy13GetRecordSizeEv);
+u64 appSaveShopBuy::GetRecordSize()
+{
+    return 484;
+}
+
 INCLUDE_ASM(_ZN14appSaveShopBuy5StoreEv);
 INCLUDE_ASM(_ZN14appSaveShopBuy4LoadEv);
 INCLUDE_ASM(_ZN14appSaveShopBuy10SwapEndianEv);

@@ -32,7 +32,21 @@ INCLUDE_ASM(cmpEquipChgActItemOk);
 INCLUDE_ASM(cmpEquipArrangeInit);
 INCLUDE_ASM(cmpEquipArrangeRestart);
 INCLUDE_ASM(cmpEquipUpdateGunCharge);
+#ifdef NON_MATCHING
+// 10/13 words differ
+char cmpEquipChkEquipChange(_cmp_equip_draw_type *cmpEquipDraw)
+{
+    u8 *pTable;
+
+    pTable = cmpEquipDraw->unk3690;
+    cmpMiscGetMemberEquipTable(pTable);
+    cmpEquipDraw->pResTask = (s64)fldMainStartResChg();
+    return 1;
+}
+#else
 INCLUDE_ASM(cmpEquipChkEquipChange);
+#endif
+
 INCLUDE_ASM(cmpUpdateForceCampEquip);
 #ifdef NON_MATCHING
 // 21/65 words differ
@@ -92,6 +106,7 @@ char cmpAnimSyncCampEquip(_cmp_equip_draw_type *cmpEquipDraw)
     }
     return cmpSeqBaseSync(&cmpEquipDraw->seqAnim);
 }
+
 #else
 INCLUDE_ASM(cmpAnimSyncCampEquip);
 #endif

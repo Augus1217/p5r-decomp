@@ -22,4 +22,7 @@ list_getParentList_ret_t *list_getParentList(iitem_s *a0)
     return a0->pWork;
 }
 
-INCLUDE_ASM(itfItemSetWork);
+void itfItemSetWork(iitem_s *item, void *work)
+{
+    item->pWork = work;
+}

@@ -6,6 +6,7 @@
 #include "app/utility/itfButton.h"
 #include "app/unknown/appResrc.h"
 #include "target/ps3/src/gameKeyboard.h"
+#include "app/kernel/initRead.h"
 
 s32 itfButtonGuideGetPadType()
 {

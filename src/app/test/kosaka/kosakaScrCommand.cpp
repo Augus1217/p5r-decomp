@@ -34,7 +34,13 @@ INCLUDE_ASM(ktaiMenuSetFade);
 INCLUDE_ASM(ktaiMenuCheckFadeDone);
 INCLUDE_ASM(ktaiMenuGetPad);
 INCLUDE_ASM(ktaiMenuCheckPadInput);
-INCLUDE_ASM(ktaiMenuExit);
+void ktaiMenuExit(gfdTask *a_pTask)
+{
+    if (a_pTask) {
+        a_pTask->workData->state = 7;
+    }
+}
+
 INCLUDE_ASM(ktaiMenuDrawQuad);
 INCLUDE_ASM(ktaiMenuDrawSprite);
 INCLUDE_ASM(_ZN19gameMouseWorkEffectC1EP26gameMouseWorkAllocator_tag);

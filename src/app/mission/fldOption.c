@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/mission/fldOption.h"
+#include "app/field/fldProcOption.h"
+#include "app/kernel/appResrc.h"
+#include "app/data/datTable.h"
 
 INCLUDE_ASM(fldOptionInitDefaults);
 #ifdef NON_MATCHING
@@ -35,8 +38,28 @@ void fldOptionSwapEndian(gameDeviceBuffer *a0)
 
 INCLUDE_ASM(fldOptionReset);
 INCLUDE_ASM(fldOptionSetDefaultFlags);
-INCLUDE_ASM(fldProcOptionSetGameWordFlag);
-INCLUDE_ASM(fldProcOptionClearDirty);
+void fldProcOptionSetGameWordFlag(s32 a0)
+{
+    u32 mask;
+
+    if (appResrcSysGetVoiceLanguage() == 1) {
+        mask = 0x80000000;
+    } else {
+        mask = 0x40000000;
+    }
+    if (a0 == 1) {
+        datProcOptionGameWord &= ~mask;
+    } else {
+        datProcOptionGameWord |= mask;
+    }
+    fldProcOptionDirty = 1;
+}
+
+void fldProcOptionClearDirty(void)
+{
+    fldProcOptionDirty = 0;
+}
+
 INCLUDE_ASM(fldOptionGetFeatureFlag);
 INCLUDE_ASM(fldOptionSetFeatureFlag);
 INCLUDE_ASM(fldOptionGetCalendarFlag);
@@ -50,7 +73,11 @@ INCLUDE_ASM(fldOptionSetFlagExt);
 INCLUDE_ASM(fldOptionGetDirty);
 INCLUDE_ASM(fldProcOptionGetFlag);
 INCLUDE_ASM(fldOptionSetFlag);
-INCLUDE_ASM(fldOptionGetFlagBit1);
+s32 fldOptionGetFlagBit1(void)
+{
+    return (((u8 *)fldProcOptionFlags)[0] >> 1) & 1;
+}
+
 INCLUDE_ASM(fldOptionSetFlagBit1);
 INCLUDE_ASM(cmpCheckProcOptionFlagBit2);
 INCLUDE_ASM(fldOptionSetFlagBit2);

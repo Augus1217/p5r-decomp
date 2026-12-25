@@ -13,7 +13,16 @@ INCLUDE_ASM(btlEnemyAnalyzeRequestAuto);
 INCLUDE_ASM(btlEnemyAnalyzeClose);
 INCLUDE_ASM(btlPersonaStatusDestroy);
 INCLUDE_ASM(btlEnemyAnalyzeIsExitOK);
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 btlEnemyAnalyzeIsActive(void)
+{
+    return gfdTaskFindByName("BTL_ENEMY_ANALYZE") != nullptr;
+}
+#else
 INCLUDE_ASM(btlEnemyAnalyzeIsActive);
+#endif
+
 void btlEnemyAnalyzeSetValue(void **pSlot, void *a1)
 {
     *pSlot = a1;
@@ -31,11 +40,35 @@ gfdTask *btlEnemyAnalyzeGetStatusPanel(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/10 words differ
+gfdTask *btlEnemyAnalyzeGetStatusPanel(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("BTL_ENEMY_ANALYZE");
+    if (pTask != nullptr)
+    {
+        return reinterpret_cast<gfdTask *>(pTask->workData->pEffect);
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(btlEnemyAnalyzeGetStatusPanel);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 btlEnemyAnalyzeIsShown(void)
+{
+    return gfdTaskFindByName("BTL_ENEMY_ANALYZE") != nullptr;
+}
+#else
 INCLUDE_ASM(btlEnemyAnalyzeIsShown);
+#endif
+
 INCLUDE_ASM(btlEnemyAnalyzeSetupInfo);
 INCLUDE_ASM(btlEnemyAnalyzeSetupSkills);
 INCLUDE_ASM(btlEnemyAnalyzeSetupFlags);

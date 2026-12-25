@@ -3,6 +3,9 @@
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdScene.h"
 #include "target/core/src/graphics/effect/gfdQuake.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(camShakeRequest);
 INCLUDE_ASM(camShakeBegin);
@@ -180,7 +183,26 @@ INCLUDE_ASM(camShakeWaitMeshClean);
 INCLUDE_ASM(camShakeRegidentResourceRequest);
 INCLUDE_ASM(camShakeRegidentResourceSync);
 INCLUDE_ASM(camShakeSceneViewCallback);
+#ifdef NON_MATCHING
+// 1/33 words differ
+void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTime, f32 fadeoutTime)
+{
+    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
+    if (pQuake) {
+        gfdQuakeParams params;
+        gfdDevMemSetZero(&params, sizeof(params));
+        params.power = power;
+        params.pitchWeight = pitchWeight;
+        params.totalTime = totalTime;
+        params.fadeInTime = fadeinTime;
+        params.fadeOutTime = fadeoutTime;
+        gfdQuakeStart(pQuake, &params);
+    }
+}
+#else
 INCLUDE_ASM(camShakeStartQuake);
+#endif
+
 #ifdef NON_MATCHING
 // 2/15 words differ
 void camShakeStopQuake(f32 fadeoutTime)
@@ -200,7 +222,19 @@ INCLUDE_ASM(camShakeStopQuake);
 INCLUDE_ASM(camShakeGetStackDepth);
 INCLUDE_ASM(camShakeTaskUpdate);
 INCLUDE_ASM(gameMovieArgCreate);
-INCLUDE_ASM(gameMovieArgFree);
+void gameMovieArgFree(gameMovieArg_t *a0)
+{
+    if (a0->pInputRegistry) {
+        gfdTextureReleaseInside((gfdName *)a0->pInputRegistry);
+        a0->pInputRegistry = NULL;
+    }
+    if (a0->pObject) {
+        gfdTextureReleaseInside((gfdName *)a0->pObject);
+        a0->pObject = 0;
+    }
+    gfdMemFree(a0);
+}
+
 INCLUDE_ASM(fadeLoadTextures);
 INCLUDE_ASM(fadeGetTextureSlot);
 INCLUDE_ASM(fadeDrawTexture);

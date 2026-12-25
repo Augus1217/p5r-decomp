@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "lib/needle/needle/RsdxThread.h"
+#include "lib/needle/needle/ResourceFile.h"
+#include "lib/needle/needle/RsdxObject.h"
+#include "lib/nn/gfx/detail.h"
 
 s64 hh::needle::RsdxThread::IsReady()
 {

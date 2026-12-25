@@ -1,11 +1,27 @@
 #include "include_asm.h"
 #include "app/system/shared/shdOt.h"
 #include "app/field/fldPC.h"
+#include "target/core/src/kernel/gfdFreeList.h"
 
-INCLUDE_ASM(shdOtInit);
-INCLUDE_ASM(shdOtRelease);
+void shdOtInit(u32 otPacketMax0, u32 otPacketMax1)
+{
+    otFreeList = gfdFreeListCreate(56, otPacketMax0, 8, 1, NULL, 0);
+}
+
+void shdOtRelease(void)
+{
+    gfdFreeListFreeAllBlocks(otFreeList);
+    gfdFreeListRelease(otFreeList);
+    otFreeList = NULL;
+}
+
 INCLUDE_ASM(shdOtAllocatePacket);
-INCLUDE_ASM(shdOtClear);
+void shdOtClear(shdOt_t *ot, s32 n)
+{
+    gfdFreeListFreeAllBlocks(otFreeList);
+    j_memset_got(ot, 0, (s64)n * 56);
+}
+
 INCLUDE_ASM(shdOtLink);
 void itfCallbackListRun(itfCallbackNode *head)
 {

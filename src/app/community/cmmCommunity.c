@@ -5,6 +5,7 @@
 #include "app/shared/shdPersona.h"
 #include "app/facility/combine/fclCombineMiscEx.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(cmmCommunitySetData);
 INCLUDE_ASM(cmmCommunityClearData);
@@ -59,7 +60,17 @@ s32 cmmChkState(u16 id, s32 state)
 }
 
 #else
-INCLUDE_ASM(cmmChkState);
+s32 cmmChkState(u16 id, s32 state)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL)
+    {
+        return entry->flags & state;
+    }
+    return 0;
+}
+
 #endif
 
 s32 cmmCommunityGetPoint(s64 a1)
@@ -96,8 +107,19 @@ s32 cmmChkInvite(u16 id)
     }
     return 0;
 }
+
 #else
-INCLUDE_ASM(cmmChkInvite);
+s32 cmmChkInvite(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL && (entry->flags & 4) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -113,7 +135,16 @@ void cmmSetInviteON(u16 id)
 }
 
 #else
-INCLUDE_ASM(cmmSetInviteON);
+void cmmSetInviteON(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL)
+    {
+        entry->flags |= 4;
+    }
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -128,8 +159,19 @@ s32 cmmChkReverse(u16 id)
     }
     return 0;
 }
+
 #else
-INCLUDE_ASM(cmmChkReverse);
+s32 cmmChkReverse(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL && (entry->flags & 1) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -149,8 +191,24 @@ void cmmSetReverseON(u16 id)
         shdBitON(bit);
     }
 }
+
 #else
-INCLUDE_ASM(cmmSetReverseON);
+void cmmSetReverseON(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL)
+    {
+        s16 flags = entry->flags;
+        u32 bit = cmmCommunityGameBits[id];
+
+        entry->flags = (flags & 0xFFFC) | 1;
+        shdBitOFF(bit);
+        shdBitOFF(cmmCommunityReverseBits[id]);
+        shdBitON(bit);
+    }
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -167,7 +225,17 @@ void cmmSetReverseOFF(u16 id)
 }
 
 #else
-INCLUDE_ASM(cmmSetReverseOFF);
+void cmmSetReverseOFF(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL)
+    {
+        entry->flags &= ~1;
+        shdBitOFF(cmmCommunityGameBits[id]);
+    }
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -182,8 +250,19 @@ s32 cmmChkBroken(u16 id)
     }
     return 0;
 }
+
 #else
-INCLUDE_ASM(cmmChkBroken);
+s32 cmmChkBroken(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL && (entry->flags & 2) != 0)
+    {
+        return 1;
+    }
+    return 0;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -203,8 +282,31 @@ void cmmSetBrokenON(u16 id)
         shdBitON(bit);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/28 words differ
+void cmmSetBrokenON(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL)
+    {
+        u32 *pGame = &cmmCommunityGameBits[id];
+        u32 *pReverse = &cmmCommunityReverseBits[id];
+        u32 bit;
+
+        entry->flags = (entry->flags & 0xFFFC) | 2;
+        shdBitOFF(*pGame);
+        bit = *pReverse;
+        shdBitOFF(bit);
+        shdBitON(bit);
+    }
+}
 #else
 INCLUDE_ASM(cmmSetBrokenON);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -221,7 +323,17 @@ void cmmSetBrokenOFF(u16 id)
 }
 
 #else
-INCLUDE_ASM(cmmSetBrokenOFF);
+void cmmSetBrokenOFF(u16 id)
+{
+    sub_857990_ret_t *entry = cmmCommunityFindEntry(id);
+
+    if (entry != NULL)
+    {
+        entry->flags &= ~2;
+        shdBitOFF(cmmCommunityReverseBits[id]);
+    }
+}
+
 #endif
 
 INCLUDE_ASM(cmmAddPointAlt);
@@ -274,6 +386,7 @@ void cmmStartActive(u16 cmmID)
     work->mapId = cmmID;
     cmmActiveWork = gfdTaskStartCore(NULL, "cmmActive", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmmCommunityGetActiveProcess, NULL, cmmCommunityFreeWork, work, NULL);
 }
+
 #else
 INCLUDE_ASM(cmmStartActive);
 #endif
@@ -342,6 +455,7 @@ s32 cmmMiscConvertId(s64 id)
     }
     return (u16)cmmCommunityFlagTable[4 * idx];
 }
+
 #else
 INCLUDE_ASM(cmmMiscConvertId);
 #endif

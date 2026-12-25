@@ -33,7 +33,23 @@ gfdIdTriple gfdDevInitIdTriple(void)
     return result;
 }
 
+#ifdef NON_MATCHING
+// 9/10 words differ
+void gfdDeviceDisplaySetMode(gfdDisplayMode *a0)
+{
+    gfdGlobal *g = appResrcSysBase;
+    s64 mode = a0->mode;
+    s64 format = a0->format;
+
+    g->gfdResetHead = (void *)a0->value;
+    g->gfdDeviceRenderSetting36 = (void *)format;
+    g->gfdResetTail = (void *)mode;
+    g->pad2BA8[0] = 1;
+}
+#else
 INCLUDE_ASM(gfdDeviceDisplaySetMode);
+#endif
+
 s64 gfdDevReturnZero4()
 {
     return 0;

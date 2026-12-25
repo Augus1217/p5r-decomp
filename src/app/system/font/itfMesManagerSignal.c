@@ -5,6 +5,10 @@
 #include "app/system/shared/shdPrimitive.h"
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdRender_2.h"
+#include "app/device/pakFile.h"
+#include "app/graphics/polygon/polygon.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(itfMesManagerDrawPanel);
 INCLUDE_ASM(itfMesManagerDrawStrip);
@@ -55,7 +59,21 @@ INCLUDE_ASM(itfMesManagerDrawSelectItem);
 INCLUDE_ASM(itfGreetingSpriteRender);
 INCLUDE_ASM(itfTimeLimitStart);
 INCLUDE_ASM(itfTimeLimitUpdate);
-INCLUDE_ASM(itfTimeLimitDestroy);
+void itfTimeLimitDestroy(gfdTask *a0)
+{
+    gfdTask_tag_48_t *work = a0->workData;
+
+    if (work->pRes) {
+        freePakFile((PAK_FILE *)work->pRes);
+        work->pRes = NULL;
+    }
+    if (work->pNode) {
+        plgHandleDestroy((plgHandle_t *)work->pNode);
+        work->pNode = NULL;
+    }
+    gfdMemFree(work);
+}
+
 void itfMesSignalSetPending(itfMesSignalWork *a0)
 {
     *a0->pFlags |= 4;

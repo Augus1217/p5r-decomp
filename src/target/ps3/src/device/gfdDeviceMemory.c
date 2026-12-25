@@ -29,7 +29,16 @@ void *gfdDevMemCopy(void *pDst, const void *pSrc, u64 size)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/6 words differ
+void *gfdDevMemCopy(void *pDst, const void *pSrc, u64 size)
+{
+    return j_memcpy_got(pDst, pSrc, size);
+}
+#else
 INCLUDE_ASM(gfdDevMemCopy);
+#endif
+
 #endif
 
 void gfdDevMemMove(void *d, const void *s, u32 size)

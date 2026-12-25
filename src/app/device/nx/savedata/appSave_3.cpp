@@ -1,5 +1,9 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appSave_3.h"
+#include "target/ps3/src/kernel/gfdThread.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/unknown/gfdRsdx.h"
+#include "target/core/src/gfdSave.h"
 
 INCLUDE_ASM(appSaveDataTaskPrepare);
 INCLUDE_ASM(appSaveDataTaskBegin);
@@ -45,7 +49,16 @@ void appSaveDataThreadFree(appKeyboardRawHeapRef *a0)
     }
 }
 
+#ifdef NON_MATCHING
+// 11/15 words differ
+void nxSaveTaskThreadCreate(gameMenuTaskBase *a0)
+{
+    a0->pThread = gfdThreadCreateEx((s64)nxSaveTaskThreadFunc, (s64)a0, a0->posX, a0->posY, 2);
+}
+#else
 INCLUDE_ASM(nxSaveTaskThreadCreate);
+#endif
+
 INCLUDE_ASM(appSaveTaskSetBusy);
 INCLUDE_ASM(appSaveTaskGetBusy);
 INCLUDE_ASM(appSaveTaskReturnResult);
@@ -79,7 +92,52 @@ INCLUDE_ASM(appSaveDataDecodeKeys);
 INCLUDE_ASM(appSaveDataConvertCopy);
 INCLUDE_ASM(saveDataConvertHeaderWithBody);
 INCLUDE_ASM(appSaveDataReadSlotInfo);
+#ifdef NON_MATCHING
+// 45/66 words differ
+s32 datSaveSlotInfoLoad(void *a1, u32 a2, u32 *a3)
+{
+    gfdSaveReadParam param;
+    u8 slotName[32];
+    s64 fileRequest[5];
+    s64 fileSize;
+    s64 heap[2];
+    s32 result = 7;
+
+    if (a2 - 1 <= 0xF && a3) {
+        gfdDevMemSetZero(a3, 0xE0);
+        *a3 = 0;
+        gfdRsdxHeapBufferCreate((s64)heap, 2048);
+        fileRequest[4] = 0;
+        fileSize = 0;
+        fileRequest[0] = (s64)"DATA.DAT";
+        fileRequest[1] = heap[0];
+        fileRequest[2] = heap[1];
+        fileRequest[3] = (s64)&fileSize;
+        appDeviceSaveSlotName(a2, slotName, 32);
+        gfdSaveReadRequestInit(&param);
+        param.state = 1;
+        param.fileCount = 1;
+        param.pSlotName = (s64)slotName;
+        param.pFileRequests = (s64)fileRequest;
+        result = gfdSaveRead((s64)a1, (gfdSaveReadRequest *)&param);
+        if (result == 2) {
+            *a3 = -1;
+        } else if (result == 0) {
+            if (appSaveDataReadSlotInfo(heap[0], heap[1], (datSaveSlotInfo *)a3) & 1) {
+                result = 0;
+            } else {
+                *a3 = -1;
+                result = 7;
+            }
+        }
+        gfdRsdxHeapBufferRelease((s64)heap);
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(datSaveSlotInfoLoad);
+#endif
+
 INCLUDE_ASM(appSaveDataReadRoyalData);
 INCLUDE_ASM(datSaveFileLoad);
 INCLUDE_ASM(saveDataBuildSaveImage);
@@ -106,6 +164,7 @@ void appSignContextInit(appSignContext *a0)
     a0->outLen = 0;
     a0->digestSize = 0;
 }
+
 #else
 INCLUDE_ASM(appSignContextInit);
 #endif

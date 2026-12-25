@@ -41,7 +41,11 @@ INCLUDE_ASM(appDataGetSaveSlotNum);
 INCLUDE_ASM(fldProcOptionCursorSet);
 INCLUDE_ASM(appDataGetSaveId);
 INCLUDE_ASM(fldProcOptionPageSet);
-INCLUDE_ASM(fldProcOptionKeyTypeGet);
+s32 fldProcOptionKeyTypeGet(void)
+{
+    return fldProcOptionKeyType;
+}
+
 INCLUDE_ASM(fldProcOptionKeyTypeSet);
 s32 appOptionGetScaleIndexLow(void) {
     return fldOptionWordA[0];

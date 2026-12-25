@@ -2,6 +2,7 @@
 #include "app/sound/soundApp.h"
 #include "app/sound/soundManager.h"
 #include "app/battle/btlAction_types.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(soundAppBgmLoopDraw);
 INCLUDE_ASM(soundAppBgmLoopUpdate);
@@ -62,8 +63,26 @@ INCLUDE_ASM(soundAppGetPlayBGMTime);
 INCLUDE_ASM(soundAppComEnvPlay);
 INCLUDE_ASM(soundAppComEnvStop);
 INCLUDE_ASM(soundAppPlayerUserCreate);
+#ifdef NON_MATCHING
+// 14/18 words differ
+void soundAppPlayerPlayVoice(s32 a0, u32 a1)
+{
+    soundAppPlayerVoiceRequestId[a0] = __playWithStartTimeSndMng(2, a0, a1, 0, -1, 1);
+}
+#else
 INCLUDE_ASM(soundAppPlayerPlayVoice);
+#endif
+
+#ifdef NON_MATCHING
+// 14/18 words differ
+void soundAppPlayerPlayEnvVoice(s32 a0, u32 a1)
+{
+    soundAppPlayerVoiceRequestId[a0] = __playWithStartTimeSndMng(2, a0, a1, 0, -1, 0);
+}
+#else
 INCLUDE_ASM(soundAppPlayerPlayEnvVoice);
+#endif
+
 bool soundAppIsPlayingById(u32 id)
 {
     return soundAppPlayerIsPlayingCore(2, id);
@@ -84,7 +103,12 @@ void soundAppPlayerStopVoice(s32 groupId, u32 cueId)
 INCLUDE_ASM(soundAppStopGroup2);
 INCLUDE_ASM(soundAppPlayerGetTime);
 INCLUDE_ASM(soundAppPlayerStartPrepare);
-INCLUDE_ASM(soundAppSetSelectorLabel);
+void soundAppSetSelectorLabel(s32 a1, s32 a2)
+{
+    setPlayerBankDataSndMng(a2, 2, a1);
+    setPlayerTypeSndMng(2, a1, soundAppPlayerSelectorLabel[a1]);
+}
+
 INCLUDE_ASM(soundAppPlayerRelease);
 #ifdef NON_MATCHING
 // 9/9 words differ
@@ -184,5 +208,12 @@ s32 soundAppCheckListenerRequest(sndAppPlayer *)
 }
 
 INCLUDE_ASM(soundAppSetListenerRequest);
-INCLUDE_ASM(soundAppGetListenerRequest);
+soundApp_EA8180_ret_t *soundAppGetListenerRequest(void)
+{
+    if (pListenerTask) {
+        return (soundApp_EA8180_ret_t *)pListenerTask->workData->pWorkPart;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(sndapp_listener_update);

@@ -133,10 +133,18 @@ s32 cmpMiscGetItemRecordSize(void)
 }
 
 INCLUDE_ASM(cmpMiscGetItemCategoryEntries);
-INCLUDE_ASM(cmpMiscGetItemCategoryCount);
+u32 cmpMiscGetItemCategoryCount(s64 category)
+{
+    return (cmpMiscItemCategories + (s32)category * 4)[1];
+}
+
 INCLUDE_ASM(cmpMiscInitCategories);
 INCLUDE_ASM(cmpMiscGetEquipCategoryEntries);
-INCLUDE_ASM(cmpMiscGetEquipCategoryCount);
+u32 cmpMiscGetEquipCategoryCount(s64 category)
+{
+    return (cmpMiscCategories + (s32)category * 4)[1];
+}
+
 INCLUDE_ASM(cmpMiscGetBeforePartyData);
 INCLUDE_ASM(cmpMiscGetAfterPartyData);
 INCLUDE_ASM(cmpMiscGetMemberEquipList);

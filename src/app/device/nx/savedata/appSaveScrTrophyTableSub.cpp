@@ -3,7 +3,10 @@
 #include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN24appSaveScrTrophyTableSub9SetBufferElm);
-INCLUDE_ASM(_ZN24appSaveScrTrophyTableSub13GetRecordSizeEv);
+u64 appSaveScrTrophyTableSub::GetRecordSize()
+{
+    return 136;
+}
 
 bool appSaveScrTrophyTableSub::Store()
 {

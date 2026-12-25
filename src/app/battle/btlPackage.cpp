@@ -5,6 +5,7 @@
 #include "app/field/panel/fldPanelMissionList.h"
 #include "app/resource/resrcApp.h"
 #include "app/battle/btlFormation.h"
+#include "app/battle/gfw/src/core/gfwEffect.h"
 
 INCLUDE_ASM(_ZN3btl7PackageC1Ev);
 s64 btl::Package::InvalidReinforcementCount()
@@ -36,7 +37,69 @@ INCLUDE_ASM(btlPackageDebugRefAssign);
 INCLUDE_ASM(btlPackageFormationRefAssign);
 INCLUDE_ASM(btlPackageUnitRefAssign);
 INCLUDE_ASM(_ZN3btl7Package14SetEncountDataEPK14datEncount_tag);
+#ifdef NON_MATCHING
+// 43/51 words differ
+template <>
+gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gfw::SmartPointer<btl::Phase> &src)
+{
+    if (&src == this)
+    {
+        return *this;
+    }
+    SmartPointerBase *pPrev = m_pPrev;
+    SmartPointerBase **ppPrev = &m_pPrev;
+    btl::Phase *pOld = m_p;
+    if (src.m_p == pOld)
+    {
+        if (pPrev)
+        {
+            pPrev->m_pNext = m_pNext;
+        }
+        if (m_pNext)
+        {
+            m_pNext->m_pPrev = *ppPrev;
+        }
+        m_pPrev = nullptr;
+        m_pNext = nullptr;
+    }
+    else
+    {
+        if (pPrev)
+        {
+            pPrev->m_pNext = m_pNext;
+        }
+        if (m_pNext)
+        {
+            m_pNext->m_pPrev = *ppPrev;
+        }
+        else if (pOld)
+        {
+            delete pOld;
+            m_p = nullptr;
+        }
+        m_pPrev = nullptr;
+        m_pNext = nullptr;
+    }
+    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Phase> *>(&src);
+    if (head->m_pNext != nullptr)
+    {
+        m_pPrev = head;
+        m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = this;
+        head->m_pNext = this;
+    }
+    else
+    {
+        head->m_pNext = this;
+        m_pPrev = head;
+    }
+    m_p = src.m_p;
+    return *this;
+}
+#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5PhaseEEaSERKS3_);
+#endif
+
 void btlPackageRefAssignThunk(btl::Package *pThis, btlPackageSmartRef *pOther)
 {
     btlPackageUnitGroupRefAssign((btlPackageSmartRef *)&pThis->m_spCameraCtrl, pOther);
@@ -145,8 +208,23 @@ s64 btl::Package::EndMissionListPanel()
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/12 words differ
+s64 btl::Package::EndMissionListPanel()
+{
+    s64 result = (s64)m_pMissionList;
+    if (result) {
+        result = fldPanelSetStateEnd((fldPanelMissionList *)result);
+        m_pMissionList = 0;
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(_ZN3btl7Package19EndMissionListPanelEv);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -266,7 +344,16 @@ s64 btl::Package::StartAIEffect()
     return (s64)this;
 }
 
+#ifdef NON_MATCHING
+// 5/7 words differ
+s64 btl::Package::IsAIEffectAnimationEnd()
+{
+    return ((gfw::Effect *)*(void **)&m_AIWork[9])->IsAnimationEnd();
+}
+#else
 INCLUDE_ASM(_ZN3btl7Package22IsAIEffectAnimationEndEv);
+#endif
+
 s64 btl::Package::StartAISecondEffect()
 {
     m_AIWork[21] = 1;

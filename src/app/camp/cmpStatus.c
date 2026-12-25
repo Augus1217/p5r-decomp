@@ -5,6 +5,7 @@
 #include "app/camp/cmpMisc.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/camp/cmpSeqBase.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(cmpStatusRelease);
 INCLUDE_ASM(cmpStatusInit);
@@ -40,7 +41,22 @@ s32 cmpStatusIsReady(cmpStatusCursorWork *a0)
 }
 
 INCLUDE_ASM(cmpStatusRandomizePos);
+#ifdef NON_MATCHING
+// 5/6 words differ
+void cmpStatusSetFlag(cmpStatusState *a0, char a1)
+{
+    s16 flags = a0->flags & 0xFFFD;
+
+    if (a1 & 1)
+    {
+        flags |= 2;
+    }
+    a0->flags = flags;
+}
+#else
 INCLUDE_ASM(cmpStatusSetFlag);
+#endif
+
 INCLUDE_ASM(cmpStatusNoopLineup);
 INCLUDE_ASM(cmpStatusNoopChgAct);
 INCLUDE_ASM(cmpUpdateForceCampStatus);
@@ -63,6 +79,7 @@ char cmpAnimSyncCampStatus(_cmp_status_draw_type *cmpStatusDraw)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(cmpAnimSyncCampStatus);
 #endif
@@ -70,23 +87,201 @@ INCLUDE_ASM(cmpAnimSyncCampStatus);
 INCLUDE_ASM(cmpStatusPersonaReset);
 INCLUDE_ASM(cmpDestroyCampItem);
 INCLUDE_ASM(cmpStatusFusionEffectUpdate);
-INCLUDE_ASM(cmpStatusGetRemain);
+s32 cmpStatusGetRemain(cmpStatusCounter *a0)
+{
+    s32 remain = a0->count - 4;
+
+    if (remain > 0)
+    {
+        return remain;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(cmpStatusSetSlot);
 INCLUDE_ASM(cmpStatusBeforeEndProc);
 INCLUDE_ASM(cmpStatusWaitTaskEnd);
 INCLUDE_ASM(cmpStatusPanelAct);
+#ifdef NON_MATCHING
+// 11/17 words differ
+void cmpStatusPanelSelect(cmpStatusPanelCtx *a0, char a1, char a2)
+{
+    fldPanelEntryInit((fldPersonaStatusPanelView *)a0->pPanelView, a1, a2);
+    fldPanelEntryReset((fldPersonaStatusPanelView *)a0->pPanelView, 3);
+    a0->flags |= 1;
+}
+#else
 INCLUDE_ASM(cmpStatusPanelSelect);
+#endif
+
+#ifdef NON_MATCHING
+// 5/15 words differ
+bool cmpStatusPanelViewUpdate(cmpStatusPanelCtx *a0)
+{
+    bool done = fldPanelEntryUpdate((fldPersonaStatusPanelView *)a0->pPanelView);
+
+    if (done)
+    {
+        a0->flags &= ~1u;
+    }
+    return done;
+}
+#else
 INCLUDE_ASM(cmpStatusPanelViewUpdate);
+#endif
+
 INCLUDE_ASM(cmpStatusHeroParaTaskStart);
 INCLUDE_ASM(cmpStatusHeroParaTaskStartEmpty);
+#ifdef NON_MATCHING
+// 2/15 words differ
+s32 cmpStatusHeroParaCheckEnd(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask == NULL)
+    {
+        return 1;
+    }
+    return *(s32 *)&pTask->workData->pWorkPart > 3;
+}
+#else
 INCLUDE_ASM(cmpStatusHeroParaCheckEnd);
+#endif
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+gfdTask *fldStatusHeroParaSetFlag(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask != NULL)
+    {
+        u32 *pFlags = (u32 *)&pTask->workData->flags;
+
+        *pFlags |= 2;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldStatusHeroParaSetFlag);
+#endif
+
+#ifdef NON_MATCHING
+// 2/17 words differ
+s32 fldStatusHeroParaCheckFlag(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+    gfdTask_tag_48_t *pWork;
+
+    if (pTask == NULL)
+    {
+        return 1;
+    }
+    pWork = pTask->workData;
+    if (*(s32 *)&pWork->pWorkPart > 4)
+    {
+        return 1;
+    }
+    return (*(u8 *)&pWork->flags >> 3) & 1;
+}
+#else
 INCLUDE_ASM(fldStatusHeroParaCheckFlag);
+#endif
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+gfdTask *cmpStatusHeroParaSetBit4(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask != NULL)
+    {
+        u32 *pFlags = (u32 *)&pTask->workData->flags;
+
+        *pFlags |= 0x10;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(cmpStatusHeroParaSetBit4);
+#endif
+
+#ifdef NON_MATCHING
+// 2/17 words differ
+s32 cmpStatusHeroParaCheckBit6(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+    gfdTask_tag_48_t *pWork;
+
+    if (pTask == NULL)
+    {
+        return 1;
+    }
+    pWork = pTask->workData;
+    if (*(s32 *)&pWork->pWorkPart > 4)
+    {
+        return 1;
+    }
+    return (*(u8 *)&pWork->flags >> 6) & 1;
+}
+#else
 INCLUDE_ASM(cmpStatusHeroParaCheckBit6);
+#endif
+
+#ifdef NON_MATCHING
+// 2/13 words differ
+gfdTask *cmpStatusHeroParaSetModeA(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask != NULL)
+    {
+        u32 *pFlags = (u32 *)&pTask->workData->flags;
+
+        *pFlags = (*pFlags & ~0x180u) | 0x80;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(cmpStatusHeroParaSetModeA);
+#endif
+
+#ifdef NON_MATCHING
+// 2/13 words differ
+gfdTask *cmpStatusHeroParaSetModeB(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask != NULL)
+    {
+        u32 *pFlags = (u32 *)&pTask->workData->flags;
+
+        *pFlags = (*pFlags & ~0x180u) | 0x100;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(cmpStatusHeroParaSetModeB);
+#endif
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+gfdTask *cmpStatusHeroParaSetBit10(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask != NULL)
+    {
+        u32 *pFlags = (u32 *)&pTask->workData->flags;
+
+        *pFlags |= 0x400;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(cmpStatusHeroParaSetBit10);
+#endif
+
 INCLUDE_ASM(cmpStatusHeroParaIsClosed);
 INCLUDE_ASM(cmpMiscQstScrMain);
 INCLUDE_ASM(cmpStatusLevelupTaskExit);

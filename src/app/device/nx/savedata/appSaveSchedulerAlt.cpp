@@ -5,4 +5,7 @@ INCLUDE_ASM(_ZN19appSaveSchedulerAlt9SetBufferEPvm);
 INCLUDE_ASM(_ZN19appSaveSchedulerAlt7GetSizeEv);
 INCLUDE_ASM(_ZN19appSaveSchedulerAlt5StoreEv);
 INCLUDE_ASM(_ZN19appSaveSchedulerAlt4LoadEv);
-INCLUDE_ASM(_ZN19appSaveSchedulerAlt4SwapEv);
+bool appSaveSchedulerAlt::Swap()
+{
+    return m_pData != 0;
+}
