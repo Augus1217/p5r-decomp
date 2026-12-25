@@ -174,10 +174,10 @@ bool hh::needle::ObjectIsUnique(needleRefCounted *object)
 // 5/7 words differ
 u32 *hh::needle::TestAndSetFlagAt8(hh::needle::RsdxMemoryBlock *a0)
 {
-    if (a0->m_Flags >= 0) {
-        AtomicOrMask(reinterpret_cast<u32 *>(&a0->m_Flags), 0x80000000);
+    if ((s32)a0->m_Flags >= 0) {
+        AtomicOrMask(&a0->m_Flags, 0x80000000);
     }
-    return reinterpret_cast<u32 *>(&a0->m_Flags);
+    return &a0->m_Flags;
 }
 
 #else

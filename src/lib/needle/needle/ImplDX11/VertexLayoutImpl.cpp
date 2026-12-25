@@ -8,14 +8,14 @@ INCLUDE_ASM(_ZNK2hh6needle8ImplDX1123NeedleResourceContainerINS0_12VertexLayoutE
 
 void hh::needle::ImplDX11::VertexLayoutImpl::SetDebugObjectName(char const *a0)
 {
-    u8 *pEnd = m_unk40;
+    char *pEnd = m_NeedleSStr.str;
 
     if (a0) {
         size_t len = j_strlen_got(a0);
         size_t count = len < 255 ? len : 255;
 
-        j_memcpy_got(m_unk40, a0, count);
-        pEnd = &m_unk40[count];
+        j_memcpy_got(m_NeedleSStr.str, a0, count);
+        pEnd = &m_NeedleSStr.str[count];
     }
     *pEnd = 0;
 }
