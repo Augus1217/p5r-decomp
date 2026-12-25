@@ -77,6 +77,7 @@ void fldDrawTransition(s64 a0, fldTransition *a1);
 void fldDrawBanner(s64 a0, fldBanner *a1);
 u32 *fldSwapEndianWords6(u32 *result);
 s64 fldSetRenderStateDefault(void);
+extern void *fldLocalDefaultWork HIDDEN;
 #ifdef __cplusplus
 }
 #endif

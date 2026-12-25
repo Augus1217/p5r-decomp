@@ -40,6 +40,7 @@ bool btlDungeonMatchAdvance(void);
 s32 btlPackageGetCapacity(void);
 void btlNetLoginProcStart(s64 a0, bool a1);
 s64 appSoftKeyboardTask(gfdTask *a0);
+extern u8 gfdCheckChunkBusy HIDDEN;
 extern s32 gfdPlayGOResult HIDDEN;
 extern gfdStateData *gameState HIDDEN;
 #ifdef __cplusplus

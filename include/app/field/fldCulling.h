@@ -156,6 +156,7 @@ void fldCullingNop(void);
 void objectHierarchyCulling(fldMaskData_t *pMask, fldMaskObject_t *pMaskObj, _VmathVector3 *pEye, _VmathVector3 *pLightVec, _VmathVector3 *pFootPos, char checkEnable, char shadowEnable);
 s32 fldCullingBoxOcclusionTest(fldCullingOcclusionBox *a0, f32 a1, f32 a2);
 void fldCullingResrcSetPaused(appResrcUnit *pRes, u32 paused);
+extern u8 fldCullingFlags HIDDEN;
 #ifdef __cplusplus
 }
 #endif

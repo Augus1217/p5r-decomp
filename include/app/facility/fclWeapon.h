@@ -2021,6 +2021,7 @@ extern gfdCommonVec2 membTagPosTable_FADE_OUT[12] HIDDEN;
 extern fclWeaponChainPointEntry fclWeaponChainPointTable HIDDEN;
 extern gfdCommonVec2 membTagPosTable_FROM_ITEM[2][12] HIDDEN;
 extern gfdCommonVec2 membChainPosTable[7][5] HIDDEN;
+extern char *fclWeaponTaskName HIDDEN;
 extern u16 underLineTimer;
 extern s16 itemTypeNum;
 extern f32 fclWeaponBuyWindowRate;

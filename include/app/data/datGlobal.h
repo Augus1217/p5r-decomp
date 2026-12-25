@@ -887,7 +887,7 @@ void datGlobalSetMiscDwordFirst(s64 a0);
 s32 datGlobalGetMiscDwordSecond(void);
 void datGlobalSetMiscDwordSecond(s64 a0);
 s64 datGlobalClearMiscSaveData(void);
-s64 datGlobalGetNetAction(void);
+u8 *datGlobalGetNetAction(void);
 u8 *datGetCustomTypeTable(void);
 s64 datGlobalGetSdlScheduler(void);
 btlChallengeRecord *datGlobalGetChallengeRecords(void);

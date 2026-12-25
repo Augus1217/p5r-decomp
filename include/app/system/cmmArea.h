@@ -49,6 +49,7 @@ void cmmAreaNameDispStart(s64 a0, s32 a1);
 s64 itfCharPickTaskUpdate(gfdTask *a1);
 s64 cmmAreaNameDispEnd(gfdTask *a0);
 void itfCharPickDraw(s64 a0, itfCharPickDrawParam *a1);
+extern u8 itfMesBusyFlags HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -184,7 +184,7 @@ char datPersonaStockRemoveFromID(u16 playerID, u16 personaID);
 char datPersonaStockRemoveFromIndex(u16 playerID, s16 index);
 u16 datPersonaStockGetEquipID(u16 playerID);
 char datPersonaStockEquipFromID(u16 playerID, u16 personaID);
-s32 datPersonaGetEquipID(s64 a1);
+s32 datPersonaGetEquipID(u16 playerID);
 u16 datPersonaStockGetMax(u16 playerID);
 u16 datPersonaStockGetCount(u16 playerID);
 void datPersonaClear(u32 unitNo);

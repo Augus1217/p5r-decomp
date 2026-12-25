@@ -12,6 +12,7 @@ s32 appResrcIdAlloc(void);
 void fldATdngTboxResetBase(void);
 void fldATdngTboxResetNextId(void);
 s32 fldATdngTboxAllocId(void);
+extern u32 appResrcIdCounter HIDDEN;
 extern s32 fldATdngTboxBaseId HIDDEN;
 extern s32 fldATdngTboxNextId HIDDEN;
 #ifdef __cplusplus

@@ -44,6 +44,7 @@ s64 cmmGolfButtonEventUpdate(gfdTask *a0);
 s64 cmmGolfButtonTaskDestroy(gfdTask *a0);
 s32 cmmGolfButtonEventGetState(void);
 void cmmGolfButtonEventDraw(s64 a0, cmmGolfButtonDrawWork *a1);
+extern u8 cmmGolfButtonSucceeded HIDDEN;
 extern void *cmmGolfButtonTask HIDDEN;
 #ifdef __cplusplus
 }

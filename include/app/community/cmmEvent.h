@@ -1261,8 +1261,11 @@ extern f32 cmmEventPoemParticleFadeSpeeds[3] HIDDEN;
 extern const char *royalCampCardTexNames[8] HIDDEN;
 extern const char *royalCampCardTexNamesAlt[8] HIDDEN;
 extern void **cmmRefHolderVtblTable HIDDEN;
+extern u64 cmmMiscModelTaskUid HIDDEN;
+extern u64 cmmMiscEventIntrgInTaskUid HIDDEN;
 extern sndAppPlayer *evtFileSoundPlayer HIDDEN;
 extern s64 cmmEventTaskUid HIDDEN;
+extern u64 cmmEventPoemTaskUid HIDDEN;
 extern void *s_CmmEventPoemInputName HIDDEN;
 #ifdef __cplusplus
 }

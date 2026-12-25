@@ -696,7 +696,7 @@ u32 cmpMiscGetEquipCategoryCount(s64 category);
 s16 cmpMiscGetBeforePartyData(fldReload_t *pData);
 void cmpMiscGetAfterPartyData(fldReload_t *pData);
 s64 cmpMiscGetMemberEquipList(s64 a1);
-s64 cmpMiscGetMemberEquipTable(s64 a1);
+void cmpMiscGetMemberEquipTable(void *pTable);
 s32 cmpSkillCheckFlag(s64 a1);
 s16 *cmpGetShortTableEntry(s64 index);
 u32 cmpGetRecordCount(void);

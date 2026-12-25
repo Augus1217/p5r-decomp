@@ -84,6 +84,7 @@ void gfdEPLPartsNopReset(s64 a0);
 s64 gfdEPLPartsNopGetTypeMax(void);
 void gfdEPLPartsStreamReadFloat(gfdStream *a1, gfdEPLPartsStreamRead_t *a2);
 s64 gfdEPLPartsStreamWriteFloat(gfdStream *a1, gfdEPLPartsStreamWrite_t *a2);
+extern void *gfdEPLPartsFuncTablePtr HIDDEN;
 #ifdef __cplusplus
 }
 #endif

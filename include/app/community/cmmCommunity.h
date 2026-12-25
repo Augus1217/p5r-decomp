@@ -46,7 +46,7 @@ extern "C" {
 #endif
 void cmmCommunitySetData(s64 a0, s64 a1);
 s64 cmmCommunityClearData(void);
-sub_857990_ret_t *cmmCommunityFindEntry(s64 a1);
+sub_857990_ret_t *cmmCommunityFindEntry(u16 id);
 s32 cmmCommunityGetIndexByID(s64 a1);
 s32 cmmChkExist(u16 id);
 s32 cmmCommunityMapArcana(s64 a1);

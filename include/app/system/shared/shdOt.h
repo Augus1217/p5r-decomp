@@ -93,6 +93,7 @@ s64 shdOtLink(void *a1, void *a2);
 void itfCallbackListRun(itfCallbackNode *head);
 f32 *itfVec2Normalize(fldVec2Dir *out, fldVec2Dir *in);
 f32 *itfVec3Normalize(itfMsgRect *a0, itfVec3 *a1);
+extern gfdFreeList *otFreeList HIDDEN;
 #ifdef __cplusplus
 }
 #endif

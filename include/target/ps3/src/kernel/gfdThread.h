@@ -59,6 +59,7 @@ s64 gfdThreadSetMainThread(void);
 u8 *gfdScanIdentifier(gameScanner *a0, u8 *a1);
 s64 needleXmlScannerDecodeText(gameScanner *a0);
 extern const char *needleXmlEntityTableA HIDDEN;
+extern void *gfdThreadMainThread HIDDEN;
 #ifdef __cplusplus
 }
 #endif
