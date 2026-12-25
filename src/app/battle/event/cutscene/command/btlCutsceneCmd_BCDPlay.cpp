@@ -226,7 +226,7 @@ bool btl::event::CutsceneCmd_BCDPlay::IsReady() const
     }
     if (gfdDevFileCheckEnd(m_hFile) & 1)
     {
-        btl::event::CutsceneData *pData = new (gfw::MemObject::operator new(1064)) btl::event::CutsceneData();
+        btl::event::CutsceneData *pData = new btl::event::CutsceneData();
         pData->SetFilename(m_sFileName);
         pData->ReadData(gfdDevFileGetData(m_hFile, &self->m_nFileSize));
         btl::event::CutsceneExecute *pExecute = btl::event::CutsceneExecute::Create(pData);
@@ -263,7 +263,7 @@ bool btl::event::CutsceneCmd_BCDPlay::IsReady() const
     }
     if ((gfdDevFileCheckEnd(m_hFile) & 1) != 0)
     {
-        btl::event::CutsceneData *pData = new (gfw::MemObject::operator new(1064)) btl::event::CutsceneData();
+        btl::event::CutsceneData *pData = new btl::event::CutsceneData();
         pData->SetFilename(m_sFileName);
         pData->ReadData(gfdDevFileGetData(m_hFile, &self->m_nFileSize));
         btl::event::CutsceneExecute *pExecute = btl::event::CutsceneExecute::Create(pData);
@@ -296,7 +296,7 @@ bool btl::event::CutsceneCmd_BCDPlay::IsReady() const
     }
     if (gfdDevFileCheckEnd(m_hFile) & 1)
     {
-        btl::event::CutsceneData *pData = new (gfw::MemObject::operator new(1064)) btl::event::CutsceneData();
+        btl::event::CutsceneData *pData = new btl::event::CutsceneData();
         pData->SetFilename(m_sFileName);
         pData->ReadData(gfdDevFileGetData(m_hFile, &self->m_nFileSize));
         btl::event::CutsceneExecute *pExecute = btl::event::CutsceneExecute::Create(pData);
@@ -329,7 +329,7 @@ bool btl::event::CutsceneCmd_BCDPlay::IsReady() const
     if (gfdDevFileCheckEnd(m_hFile) & 1)
     {
         btl::event::CutsceneCmd_BCDPlay *self = const_cast<btl::event::CutsceneCmd_BCDPlay *>(this);
-        btl::event::CutsceneData *pData = new (gfw::MemObject::operator new(1064)) btl::event::CutsceneData();
+        btl::event::CutsceneData *pData = new btl::event::CutsceneData();
         pData->SetFilename(m_sFileName);
         pData->ReadData(gfdDevFileGetData(m_hFile, &self->m_nFileSize));
         btl::event::CutsceneExecute *pExecute = btl::event::CutsceneExecute::Create(pData);

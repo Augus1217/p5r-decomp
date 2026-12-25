@@ -43,7 +43,7 @@ char btl::event::Cutscene::IsReady() const
         if (!m_bReadFile)
         {
             btl::event::Cutscene *pThis = const_cast<btl::event::Cutscene *>(this);
-            btl::event::CutsceneData *pData = new (gfw::MemObject::operator new(1064)) btl::event::CutsceneData();
+            btl::event::CutsceneData *pData = new btl::event::CutsceneData();
 
             pThis->m_bReadFile = 1;
             pData->SetFilename((const char *)pThis->m_sFileName);

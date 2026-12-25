@@ -1,7 +1,5 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_PRESIDENT.h"
-#include "app/data/datTable.h"
-#include "app/battle/boss/btlBoss_LAST1.h"
 
 INCLUDE_ASM(_ZN3btl4boss9PRESIDENT11PhaseUpdateEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss9PRESIDENT6UpdateEPNS_7PackageEf);

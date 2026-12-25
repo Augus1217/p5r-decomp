@@ -31,7 +31,7 @@ INCLUDE_ASM(_ZN3gfw7TextureD0Ev);
 // 13/28 words differ
 gfw::Texture *gfwTextureCreate(char *path, bool sync)
 {
-    gfw::Texture *tex = new (gfw::MemObject::operator new(16)) gfw::Texture();
+    gfw::Texture *tex = new gfw::Texture();
     gfdTexture *pTexture;
     if (!sync) {
         pTexture = gfdTextureCreateAsyncFromFile(path, 1, 0);
@@ -48,7 +48,7 @@ INCLUDE_ASM(gfwTextureCreate);
 
 gfw::Texture *gfw::Texture::Create(u32 width, u32 height, u32 format)
 {
-    gfw::Texture *tex = new (gfw::MemObject::operator new(16)) gfw::Texture();
+    gfw::Texture *tex = new gfw::Texture();
     *(gfdTexture **)tex->m_unk8 = gfdTextureCreateBlank(width, height, format, 16);
     return tex;
 }
