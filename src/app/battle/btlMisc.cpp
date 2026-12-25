@@ -11,7 +11,52 @@
 
 INCLUDE_ASM(_ZN3btl8Cylinder4MakeERKN3gfw11PointerListINS1_12SmartPointerINS_6ActionEEEEEPS0_cc);
 INCLUDE_ASM(btlMiscUnitAlignPositions);
+#ifdef NON_MATCHING
+// 13/14 words differ
+btl::ScreenFade::ScreenFade()
+{
+    m_IsActive = 0;
+    m_ElapsedTime = 0.0f;
+    m_FadeTime = 0.0f;
+    m_FadeDelay = 0.0f;
+    m_Alpha = 0.0f;
+    m_PrevX = 0.0f;
+    m_PrevY = 0.0f;
+    m_PrevZ = 0.0f;
+    m_FromX = 0.0f;
+    m_FromY = 0.0f;
+    m_FromZ = 0.0f;
+    m_FromW = 0.0f;
+    m_ToX = 0.0f;
+    m_ToY = 0.0f;
+    m_ToZ = 0.0f;
+    m_ToW = 0.0f;
+    m_DeltaW = 0.0f;
+    m_DeltaX = 0.0f;
+    m_DeltaY = 0.0f;
+    m_DeltaZ = 0.0f;
+    m_unk5c[0] = 0;
+    m_unk5c[1] = 0;
+    m_unk5c[2] = 0;
+    m_unk5c[3] = 0;
+    m_unk5c[4] = 0;
+    m_unk5c[5] = 0;
+    m_unk5c[6] = 0;
+    m_unk5c[7] = 0;
+    m_unk5c[8] = 0;
+    m_unk5c[9] = 0;
+    m_unk5c[10] = 0;
+    m_unk5c[11] = 0;
+    m_unk5c[12] = 0;
+    m_unk5c[13] = 0;
+    m_unk5c[14] = 0;
+    m_unk5c[15] = 0;
+    m_ShaderHandle = 51;
+}
+#else
 INCLUDE_ASM(_ZN3btl10ScreenFadeC1Ev);
+#endif
+
 INCLUDE_ASM(btlMiscFadeReset);
 INCLUDE_ASM(btlMiscSetFadeColor);
 char btl::ScreenFade::IsRunning() const
@@ -118,6 +163,7 @@ void btl::ScreenFade::Update(f32 deltaTime)
     gfdShaderFragmentBind(m_ShaderHandle, 1);
     gfdShaderFragmentBind(m_ShaderHandle, 3);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl10ScreenFade6UpdateEf);
 #endif

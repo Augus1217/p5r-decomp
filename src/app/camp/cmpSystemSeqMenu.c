@@ -1,10 +1,25 @@
 #include "include_asm.h"
 #include "app/camp/cmpSystemSeqMenu.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/camp/cmpMisc.h"
+#include "app/camp/cmpBG.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/field/fldMapSwap.h"
 
 INCLUDE_ASM(cmpSystemSeqStoryInit);
 INCLUDE_ASM(cmpListMenuViewCreate);
-INCLUDE_ASM(cmpListMenuViewRelease);
+u32 *cmpListMenuViewRelease(cmpListMenuViewHolder *a0)
+{
+    utlRefCounted2 *pResult = a0->pResult;
+    if (pResult != NULL)
+    {
+        a0->pResult = 0;
+        return utlRefCountedRelease(pResult);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(cmpListMenuViewGetRef);
 s64 cmpListMenuGetTaskStatePtr(s64 a1)
 {
@@ -24,7 +39,29 @@ u32 cmpSystemSeqGetFlagBit1(cmpSystemSeqFlagPair *a0)
     return (*a0->pFlag >> 1) & 1;
 }
 
+#ifdef NON_MATCHING
+// 8/31 words differ
+s32 cmpSystemSeqHasFlaggedSlot(void)
+{
+    s32 count = fldMapGetLocalTableValue(5);
+    if (count < 1)
+    {
+        return 0;
+    }
+    for (s32 i = 0; i != count; i++)
+    {
+        s32 refId = fldMapGetNpcRefId(5, i);
+        if ((fldMapGetNpcRefFlag(5, refId) & 1) != 0)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(cmpSystemSeqHasFlaggedSlot);
+#endif
+
 INCLUDE_ASM(cmpListMenuItemsInit);
 INCLUDE_ASM(cmpListMenuSetState);
 #ifdef NON_MATCHING
@@ -44,6 +81,7 @@ s32 cmpListMenuStartOpen(cmpListMenuWork *a0)
     a0->menuFlags = 1;
     return 1;
 }
+
 #else
 INCLUDE_ASM(cmpListMenuStartOpen);
 #endif
@@ -54,11 +92,38 @@ s32 cmpListMenuIsEnabled()
     return 1;
 }
 
-INCLUDE_ASM(cmpFreeBuffer28);
+void cmpFreeBuffer28(cmpListMenuWork *a0)
+{
+    a0->itemCount = 0;
+    void *pItems = (void *)a0->pItems;
+    if (pItems != NULL)
+    {
+        gfdMemFree(pItems);
+        a0->pItems = 0;
+    }
+}
+
 INCLUDE_ASM(cmpListMenuSelectItemPlay);
 INCLUDE_ASM(cmpListMenuCheckSelectDone);
 INCLUDE_ASM(cmpListMenuSelectItemApply);
-INCLUDE_ASM(cmpSystemSeqStoryTaskDestroy);
+u32 *cmpSystemSeqStoryTaskDestroy(cmpSystemSeqStoryObject *a0)
+{
+    a0->pDesc = &cmpSystemSeqStoryDesc[2];
+    if (a0->pRefC != NULL)
+    {
+        utlRefCountedRelease(a0->pRefC);
+    }
+    if (a0->pRefB != NULL)
+    {
+        utlRefCountedRelease(a0->pRefB);
+    }
+    if (a0->pRefA != NULL)
+    {
+        return utlRefCountedRelease(a0->pRefA);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(cmpSystemSeqStoryTaskFree);
 INCLUDE_ASM(cmpSystemSeqStoryGetTypeInfo);
 INCLUDE_ASM(cmpEquipDetailDraw);
@@ -66,7 +131,17 @@ INCLUDE_ASM(cmpListMenuUpdate);
 INCLUDE_ASM(cmpSkillObjectInit);
 INCLUDE_ASM(cmpSystemSeqGetSlotPosition);
 INCLUDE_ASM(cmpRootSystemMenuInit);
-INCLUDE_ASM(cmpSystemSeqDetachRef);
+u32 *cmpSystemSeqDetachRef(cmpSystemSeqRefHolder *a0)
+{
+    utlRefCounted2 *pRef = (utlRefCounted2 *)a0->pRef;
+    if (pRef != NULL)
+    {
+        a0->pRef = 0;
+        return utlRefCountedRelease(pRef);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(cmpSystemSeqRetainArgRef);
 INCLUDE_ASM(cmpSystemSeqInit);
 INCLUDE_ASM(cmpSeqSetState);
@@ -86,12 +161,54 @@ s32 cmpSystemSeqSetStateOnce(cmpSystemSeqOnceState *a0)
         return 0;
     }
 }
+
 #else
 INCLUDE_ASM(cmpSystemSeqSetStateOnce);
 #endif
 
+#ifdef NON_MATCHING
+// 15/31 words differ
+s32 cmpSystemSeqWaitMeshesPrepared(cmpSystemSeqMeshSet *a0)
+{
+    if ((a0->flags & 1) != 0)
+    {
+        return cmpBGSync();
+    }
+    gfdMesh *pMeshA = a0->pMeshA;
+    if (pMeshA == NULL || (gfdMeshCheckPrepared(pMeshA) & 1) != 0)
+    {
+        gfdMesh *pMeshB = a0->pMeshB;
+        if (pMeshB == NULL || (gfdMeshCheckPrepared(pMeshB) & 1) != 0)
+        {
+            gfdMesh *pMeshC = a0->pMeshC;
+            if (pMeshC == NULL || (gfdMeshCheckPrepared(pMeshC) & 1) != 0)
+            {
+                a0->flags |= 1;
+                return cmpBGSync();
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(cmpSystemSeqWaitMeshesPrepared);
+#endif
+
+#ifdef NON_MATCHING
+// 9/15 words differ
+s32 cmpSystemSeqPollSubState(cmpSystemSeqSubState *a0)
+{
+    char result = cmpMiscParamBlockUpdate((cmpMiscParamBlock *)&a0->unk0[3704]);
+    if ((result & 1) != 0)
+    {
+        a0->flags &= ~4;
+    }
+    return result & 1;
+}
+#else
 INCLUDE_ASM(cmpSystemSeqPollSubState);
+#endif
+
 INCLUDE_ASM(cmpFloatItemUpdate);
 INCLUDE_ASM(cmpStatusTabUpdate);
 INCLUDE_ASM(cmpPersonaMouseWorkIsFinished);

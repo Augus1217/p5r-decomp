@@ -1,7 +1,27 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDev_2.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/ps3/src/device/gfdDeviceFile.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
+#ifdef NON_MATCHING
+// 21/24 words differ
+void gfdDevFileCancelDefault(gfdDevFileCancelReq *a0)
+{
+    u8 *pSys = appResrcSysBase;
+    gfdDevFileEntry *pEntry = (gfdDevFileEntry *)a0;
+
+    gfdMutexLock((u32 *)&pSys[11584]);
+    if (!gfdAtomicDecrement(&pEntry->useCount))
+    {
+        a0->flags |= 4;
+    }
+    gfdMutexUnlock((u32 *)&pSys[11584]);
+}
+#else
 INCLUDE_ASM(gfdDevFileCancelDefault);
+#endif
+
 INCLUDE_ASM(gfdDevFileExistDefault);
 INCLUDE_ASM(gfdDevFontInitialize);
 INCLUDE_ASM(gfdDevNop0);

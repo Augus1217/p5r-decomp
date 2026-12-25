@@ -2,7 +2,23 @@
 #include "lib/bullet/BulletCollision/CollisionShapes/btConeShape.h"
 
 INCLUDE_ASM(_ZN21btConvexInternalShapeC2Ev);
+#ifdef NON_MATCHING
+// 8/8 words differ
+f32 btConvexInternalShape::setLocalScaling(btVector3 const &a0)
+{
+    f32 x = __builtin_fabsf(a0.m_floats[0]);
+    f32 y = __builtin_fabsf(a0.m_floats[1]);
+    f32 z = __builtin_fabsf(a0.m_floats[2]);
+    m_localScaling.m_floats[1] = y;
+    m_localScaling.m_floats[0] = x;
+    m_localScaling.m_floats[2] = z;
+    m_localScaling.m_floats[3] = 0.0f;
+    return z;
+}
+#else
 INCLUDE_ASM(_ZN21btConvexInternalShape15setLocalScalingERK9btVector3);
+#endif
+
 INCLUDE_ASM(_ZNK21btConvexInternalShape11getAabbSlowERK11btTransformR9btVector3S4_);
 INCLUDE_ASM(_ZNK21btConvexInternalShape24localGetSupportingVertexERK9btVector3);
 INCLUDE_ASM(_ZN21btConvexInternalShapeD0Ev);

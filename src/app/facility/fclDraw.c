@@ -4,12 +4,78 @@
 #include "app/device/pakFile.h"
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/system/font/itfMesManager.h"
+#include "app/camp/cmpDraw.h"
+#include "app/camp/cmpSprite.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "app/graphics/sprite/sprMain.h"
 
+#ifdef NON_MATCHING
+// 58/83 words differ
+void fclDrawSprRenderBlend(void *a1, s32 a2, s32 a3, char a4, char a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14)
+{
+    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 1, 4, 5);
+    if (a10 != 0.0f || a11 != 0.0f)
+    {
+        f32 x = a7 * 1.5f;
+        f32 y = a8 * 1.5f;
+        s32 color = ((~a3 & 0xFF) << 24) | ((u8)~a4 << 16) | ((u8)~a5 << 8) | a6;
+
+        if (shdScreenScaleMode == 1)
+        {
+            x = a7;
+            y = a8;
+        }
+        else
+        {
+            a12 = a12 * 1.5f;
+            a13 = a13 * 1.5f;
+        }
+        j_sprMainSetSpriteParams(a1, a2, color, shdPrimCurrentRenderPrio(), x + a12, y + a13, a9, a12, a13, a14, a10, a11);
+    }
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+}
+#else
 INCLUDE_ASM(fclDrawSprRenderBlend);
+#endif
+
+#ifdef NON_MATCHING
+// 7/53 words differ
+void cmpDrawBlendedSprite(sprWork_s *a1, s32 a2, s32 a3, char a4, char a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12)
+{
+    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 1, 4, 5);
+    cmpDrawScreenSprite(a1, a2, ~a3, ~a4, ~a5, a6, a7, a8, a9, a10, a11, a12);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+}
+#else
 INCLUDE_ASM(cmpDrawBlendedSprite);
+#endif
+
 INCLUDE_ASM(fclDrawSprRenderColored);
 INCLUDE_ASM(fclDrawSprRenderColoredFlip);
+#ifdef NON_MATCHING
+// 10/30 words differ
+void fclDrawFileDelete(void *pFile)
+{
+    if (pFile != NULL)
+    {
+        if (readCheckPakFile((soundWidgetPakFile *)pFile))
+        {
+            freePakFile((PAK_FILE *)pFile);
+        }
+        else
+        {
+            gfdTaskStartCore(NULL, "SHD_DRAW_2D_FILE_DEL", 14, 0, 0, 0, fclDrawFileDeleteTask, NULL, NULL, pFile, NULL);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fclDrawFileDelete);
+#endif
+
 s64 fclDrawFileDeleteTask(gfdTask *a1)
 {
     PAK_FILE *file = (PAK_FILE *)a1->workData;
@@ -22,13 +88,77 @@ s64 fclDrawFileDeleteTask(gfdTask *a1)
     return -1;
 }
 
-INCLUDE_ASM(itfMsgFontSetPos);
+void itfMsgFontSetPos(f32 x, f32 y, frFont *pFont)
+{
+    f32 sx = x * 1.5f;
+    f32 sy = y * 1.5f;
+
+    if (shdScreenScaleMode == 1)
+    {
+        sx = x;
+        sy = y;
+    }
+    frFontSetPos(pFont, sx, sy);
+}
+
 INCLUDE_ASM(itfMsgFontSetPosCenter);
 INCLUDE_ASM(itfMessageGetBacklogCount);
+#ifdef NON_MATCHING
+// 11/23 words differ
+f32 itfMsgFontGetLineOffset(itfMsgFontQueue *a0)
+{
+    f32 v = (f32)(a0->num >> 3);
+    s32 lines;
+
+    if (shdScreenScaleMode != 1)
+    {
+        v = v / 1.5f;
+    }
+    lines = frGetMessageLineNums((_FRQ *)a0);
+    if (lines != 1)
+    {
+        v = lines != 2 ? 0.0f : v * 0.5f;
+    }
+    return v;
+}
+#else
 INCLUDE_ASM(itfMsgFontGetLineOffset);
-INCLUDE_ASM(itfMsgFontSetSize);
-INCLUDE_ASM(itfMsgFontGetStrWidth);
-INCLUDE_ASM(itfMsgFontGetCharWidth);
+#endif
+
+void itfMsgFontSetSize(frFontQueueItem *pItem, s32 size)
+{
+    f32 v = (f32)size;
+
+    if (shdScreenScaleMode != 1)
+    {
+        v = v / 1.5f;
+    }
+    frFontQueueSetSize(pItem, (s32)v);
+}
+
+f32 itfMsgFontGetStrWidth(_FRQ *a1)
+{
+    f32 result = (f32)frGetStrWidth(a1);
+
+    if (shdScreenScaleMode != 1)
+    {
+        return result / 1.5f;
+    }
+    return result;
+}
+
+f32 itfMsgFontGetCharWidth(itfMsgFontHandle *a0)
+{
+    u8 *pChars = (u8 *)a0->pChars;
+    f32 result = (f32)(u8)frFontGetCharWidth(pChars[30]);
+
+    if (shdScreenScaleMode != 1)
+    {
+        return result / 1.5f;
+    }
+    return result;
+}
+
 INCLUDE_ASM(fclBankManagerGetFontWidth);
 u32 cmpMeasureText(void *text)
 {
@@ -43,10 +173,69 @@ u32 cmpMeasureText(void *text)
     return width;
 }
 
+#ifdef NON_MATCHING
+// 11/51 words differ
+s32 fclDrawFontDraw(f32 x, f32 y, f32 depth, u32 col, char no, char style, char *pStr, s32 flag, u32 data)
+{
+    f32 sx = x * 1.5f;
+    f32 sy = y * 1.5f;
+    f32 width;
+
+    if (shdScreenScaleMode == 1)
+    {
+        sx = x;
+    }
+    if (shdScreenScaleMode == 1)
+    {
+        sy = y;
+    }
+    frEnableMode(0x40);
+    width = (f32)frFontDrawLayoutText(col, no, style, pStr, (char)flag, sx, sy, depth, 0.0f, data, 0);
+    if (shdScreenScaleMode != 1)
+    {
+        return (s32)(width / 1.5f);
+    }
+    return (s32)width;
+}
+#else
 INCLUDE_ASM(fclDrawFontDraw);
+#endif
+
+#ifdef NON_MATCHING
+// 42/43 words differ
+void fclDrawFontDrawEx(f32 x, f32 y, f32 depth, u32 col, f32 rotate, char no, char style, char *pStr, s32 flag, u32 data)
+{
+    f32 sx = x * 1.5f;
+    f32 sy = y * 1.5f;
+
+    if (shdScreenScaleMode == 1)
+    {
+        sx = x;
+    }
+    if (shdScreenScaleMode == 1)
+    {
+        sy = y;
+    }
+    frEnableMode(0x40);
+    frFontDrawLayoutText(col, no, style, pStr, (char)flag, sx, sy, depth, rotate, data, 0);
+}
+#else
 INCLUDE_ASM(fclDrawFontDrawEx);
+#endif
+
 INCLUDE_ASM(fclDrawTextSetJitter);
 INCLUDE_ASM(fclDrawFontRotated);
 INCLUDE_ASM(fclDrawFontDraw_UTF8);
 INCLUDE_ASM(fclDrawFontDrawWidth);
-INCLUDE_ASM(itfFontDrawScaled);
+_FRQ *itfFontDrawScaled(f32 x, f32 y, f32 z, u32 rgba, s32 style, s32 colno, s32 State, s32 id, s32 message)
+{
+    f32 sx = x * 1.5f;
+    f32 sy = y * 1.5f;
+
+    if (shdScreenScaleMode == 1)
+    {
+        sx = x;
+        sy = y;
+    }
+    return itfFontDraw(sx, sy, z, rgba, style, colno, State, id, message);
+}

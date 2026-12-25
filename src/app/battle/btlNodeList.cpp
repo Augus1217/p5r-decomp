@@ -1,8 +1,19 @@
 #include "include_asm.h"
 #include "app/battle/btlNodeList.h"
 #include "app/battle/gfw/src/system/gfwMemory.h"
+#include "app/battle/btlAction_types.h"
 
+#ifdef NON_MATCHING
+// 53/57 words differ
+template <>
+void gfw::PointerList<gfw::SmartPointer<btl::Object> >::DeleteItem(gfw::ListItem<gfw::SmartPointer<btl::Object> > *pItem)
+{
+    delete pItem;
+}
+#else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEE10DeleteItemEPNS_8ListItemIS4_EE);
+#endif
+
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ObjectEED1Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ObjectEE10DeleteSelfEv);
 INCLUDE_ASM(_ZN16btlNodeListGroupD1Ev);
@@ -25,7 +36,14 @@ void btlNodeList::FreeNode(void *a0)
 INCLUDE_ASM(_ZN15btlBossNodeListD1Ev);
 INCLUDE_ASM(_ZN15btlBossNodeListD0Ev);
 INCLUDE_ASM(_ZN15btlBossNodeList10CreateNodeElll);
-INCLUDE_ASM(_ZN15btlBossNodeList11DestroyNodeEPv);
+void btlBossNodeList::DestroyNode(void* a0)
+{
+    if (a0 != nullptr)
+    {
+        gfw::MemObject::operator delete(a0);
+    }
+}
+
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4BossEED0Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl3GuiEED0Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5VoiceEED0Ev);
@@ -51,8 +69,28 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl10ScreenFadeEED0Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl9FrequencyEED0Ev);
 INCLUDE_ASM(_ZN20btlBossTimelineListsD1Ev);
 INCLUDE_ASM(_ZN20btlBossTimelineListsD0Ev);
+#ifdef NON_MATCHING
+// 2/29 words differ
+template <>
+gfw::PointerList<gfw::SmartPointer<btl::Skill::Timeline> >::~PointerList()
+{
+    Clear();
+}
+#else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5Skill8TimelineEEEED1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5Skill8TimelineEEEED0Ev);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5Skill8TimelineEEEE7NewItemEv);
+#ifdef NON_MATCHING
+// 55/59 words differ
+template <>
+void gfw::PointerList<gfw::SmartPointer<btl::Skill::Timeline> >::DeleteItem(gfw::ListItem<gfw::SmartPointer<btl::Skill::Timeline> > *pItem)
+{
+    delete pItem;
+}
+#else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5Skill8TimelineEEEE10DeleteItemEPNS_8ListItemIS5_EE);
+#endif
+
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5SkillEED0Ev);

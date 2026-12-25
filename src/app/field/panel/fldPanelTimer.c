@@ -6,7 +6,11 @@ INCLUDE_ASM(sampleUpdate);
 INCLUDE_ASM(timerShutdown);
 INCLUDE_ASM(fldPanelTimerSetupSync);
 INCLUDE_ASM(fldPanelTimerDestroy);
-INCLUDE_ASM(fldPanelTimerGetExist);
+char fldPanelTimerGetExist(void)
+{
+    return pTimerTask != NULL;
+}
+
 INCLUDE_ASM(fldPanelTimerGetVisible);
 INCLUDE_ASM(fldPanelTimerSetVisible);
 INCLUDE_ASM(fldPanelTimerGetPause);

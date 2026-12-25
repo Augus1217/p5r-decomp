@@ -9,6 +9,7 @@ s64 fldNetworkResetKhFlag(void)
     fldNetworkKhFlag = 0;
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldNetworkResetKhFlag);
 #endif

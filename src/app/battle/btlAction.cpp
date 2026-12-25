@@ -149,6 +149,7 @@ gfw::SmartPointer<btl::Unit> &gfw::SmartPointer<btl::Unit>::operator=(const gfw:
     m_p = src.m_p;
     return *this;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4UnitEEaSERKS3_);
 #endif
@@ -245,6 +246,7 @@ gfw::SmartPointer<btl::Action> *btlSmartPointerAssignAction(gfw::SmartPointer<bt
     pDst->m_p = pSrc->m_p;
     return pDst;
 }
+
 #else
 INCLUDE_ASM(btlSmartPointerAssignAction);
 #endif
@@ -351,6 +353,7 @@ gfw::SmartPointer<btl::Action> &gfw::SmartPointer<btl::Action>::operator=(const 
     m_p = src.m_p;
     return *this;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEEaSERKS3_);
 #endif
@@ -386,6 +389,7 @@ s32 btlActionCheckBadStatusActor(btl::Action *pAction)
     gfw::SmartPointer<btl::Unit> spUnit(pAction->m_spUnit);
     return datCheckBadStatus(spUnit->m_pWork, 0x404F16);
 }
+
 #else
 INCLUDE_ASM(btlActionCheckBadStatusActor);
 #endif
@@ -496,6 +500,7 @@ gfw::SmartPointer<gfw::Effect> &gfw::SmartPointer<gfw::Effect>::operator=(const 
     m_p = src.m_p;
     return *this;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6EffectEEaSERKS2_);
 #endif
@@ -584,7 +589,17 @@ s64 btl::action::Participate::SetVoicePitch(f32 a0)
     return btlActionEffectFadeOut(reinterpret_cast<btlActionPersona_t *>(m_pUnitRefGroup), 3, a0);
 }
 
+#ifdef NON_MATCHING
+// 73/74 words differ
+long double btl::action::Participate::GetUnitSize()
+{
+    gfw::SmartPointer<btl::Unit> unit(m_spUnit);
+    return unit.m_p->GetCenterPosition();
+}
+#else
 INCLUDE_ASM(_ZN3btl6action11Participate11GetUnitSizeEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl6action11Participate15GetUnitBodySizeEv);
 INCLUDE_ASM(btlActionRemoveOrderAction);
 INCLUDE_ASM(_ZN3btl6action11Participate4ExitEPNS_7PackageE);
@@ -684,6 +699,7 @@ gfw::SmartPointer<btl::Skill> &gfw::SmartPointer<btl::Skill>::operator=(const gf
     m_p = src.m_p;
     return *this;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5SkillEEaSERKS3_);
 #endif
@@ -718,13 +734,29 @@ INCLUDE_ASM(_ZN3btl6action11Participate10FiberEntryEPv);
 INCLUDE_ASM(_ZThn272_N3btl6action11Participate10FiberEntryEPv);
 INCLUDE_ASM(_ZN3btl6action11ParticipateD1Ev);
 INCLUDE_ASM(_ZN3btl6action11ParticipateD0Ev);
-INCLUDE_ASM(_ZN3btl6action11Participate17GetEmployEfficacyEv);
-INCLUDE_ASM(_ZN3btl6action11Participate17GetTargetEfficacyEv);
+s64 btl::action::Participate::GetEmployEfficacy()
+{
+    return reinterpret_cast<s64>(&m_EmploySkillConfig);
+}
+
+s64 btl::action::Participate::GetTargetEfficacy()
+{
+    return reinterpret_cast<s64>(&m_TargetSkillConfig);
+}
+
 INCLUDE_ASM(_ZN3btl6action11Participate14HasStatusFlagsEv);
 INCLUDE_ASM(_ZN3btl6action11Participate15IsStatusFlagSetEv);
 INCLUDE_ASM(_ZN3btl6action11Participate17GetModifiedAmountEv);
-INCLUDE_ASM(_ZN3btl6action11Participate9GetAmountEv);
-INCLUDE_ASM(_ZN3btl6action11Participate13GetBaseAmountEv);
+s64 btl::action::Participate::GetAmount()
+{
+    return static_cast<u32>(m_Result);
+}
+
+s64 btl::action::Participate::GetBaseAmount()
+{
+    return *reinterpret_cast<u32 *>(m_pModifierState);
+}
+
 INCLUDE_ASM(_ZN3btl6action11Participate15GetModifierRateEv);
 INCLUDE_ASM(_ZN3btl6action11Participate13ResetModifierEv);
 INCLUDE_ASM(_ZN3btl6action11Participate13ClearModifierEv);
@@ -755,6 +787,7 @@ gfw::ListItem<gfw::SmartPointer<btl::Object>> *gfw::PointerList<gfw::SmartPointe
 {
     return new gfw::ListItem<gfw::SmartPointer<btl::Object>>;
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEE7NewItemEv);
 #endif

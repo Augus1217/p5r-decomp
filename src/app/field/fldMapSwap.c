@@ -38,6 +38,7 @@ s64 itfIsTutorialMainEnded(void)
 {
     return gfdTaskFindByName("TutorialMain") == NULL;
 }
+
 #else
 INCLUDE_ASM(itfIsTutorialMainEnded);
 #endif
@@ -105,6 +106,7 @@ fldMapPos_t *fldMapPosSwapA(fldMapPos_t *pPos)
     pPos->minor = __builtin_bswap16(pPos->minor);
     return pPos;
 }
+
 #else
 INCLUDE_ASM(fldMapPosSwapA);
 #endif
@@ -138,6 +140,7 @@ fldMapPos_t *fldMapPosSwapB(fldMapPos_t *pPos)
     pPos->minor = __builtin_bswap16(pPos->minor);
     return pPos;
 }
+
 #else
 INCLUDE_ASM(fldMapPosSwapB);
 #endif
@@ -171,6 +174,7 @@ fldMapPos_t *fldMapPosSwapC(fldMapPos_t *pPos)
     pPos->minor = __builtin_bswap16(pPos->minor);
     return pPos;
 }
+
 #else
 INCLUDE_ASM(fldMapPosSwapC);
 #endif
@@ -204,6 +208,7 @@ fldMapPos_t *fldMapPosSwapD(fldMapPos_t *pPos)
     pPos->minor = __builtin_bswap16(pPos->minor);
     return pPos;
 }
+
 #else
 INCLUDE_ASM(fldMapPosSwapD);
 #endif

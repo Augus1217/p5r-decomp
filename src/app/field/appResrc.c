@@ -1,14 +1,47 @@
 #include "include_asm.h"
 #include "app/field/appResrc.h"
+#include "app/shared/shdPersona.h"
 
-INCLUDE_ASM(appResrcSetRange);
+void appResrcSetRange(appResrcRangeSet *pSet, u32 rangeStart, u32 rangeEnd)
+{
+    if (pSet) {
+        u32 *pRange = (u32 *)pSet->pData;
+        if (pRange[7] != rangeStart || pRange[8] != rangeEnd) {
+            pRange[7] = rangeStart;
+            pRange[8] = rangeEnd;
+        }
+    }
+}
+
 INCLUDE_ASM(appResrcGetRange);
-INCLUDE_ASM(appResrcCheckStateOver3);
-INCLUDE_ASM(appResrcCheckStateOver7);
+bool appResrcCheckStateOver3(appResrcStateOver3Arg *pArg)
+{
+    return !pArg || *(u32 *)pArg->pState > 3;
+}
+
+bool appResrcCheckStateOver7(appResrcStateOver7Arg *pArg)
+{
+    return !pArg || *(u32 *)pArg->pState > 7;
+}
+
 INCLUDE_ASM(appResrcSoundSetPause);
-INCLUDE_ASM(appResrcTaskGetBgObj);
+appResrcBgObj *appResrcTaskGetBgObj(gfdTask *a0)
+{
+    if (a0) {
+        return (appResrcBgObj *)a0->workData->pSprite;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(appResrcTaskGetBgObjIndex);
-INCLUDE_ASM(appResrcTaskGetBgObjAnim);
+appResrcBgObjAnim *appResrcTaskGetBgObjAnim(gfdTask *a0)
+{
+    if (a0) {
+        return (appResrcBgObjAnim *)a0->workData->pCamera;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(appResrcFieldStopSound);
 INCLUDE_ASM(fldSoundFadeOutAll);
 INCLUDE_ASM(fldSndEnvPlayerResume);

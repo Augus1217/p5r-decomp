@@ -184,7 +184,11 @@ datItemConsumableTable *datItemGetConsumableTable(u16 a0)
 }
 
 INCLUDE_ASM(datItemGetConsumableTableCount);
-INCLUDE_ASM(datItemGetEventTable);
+datItemEventTable *datItemGetEventTable(u16 a0)
+{
+    return &tblItemEvent[a0];
+}
+
 INCLUDE_ASM(datItemGetEventTableCount);
 datItemMaterialTable * datItemGetMaterialTable(u16 a0)
 {
@@ -249,7 +253,11 @@ INCLUDE_ASM(datNameGetTextK);
 INCLUDE_ASM(datNameGetTextN);
 INCLUDE_ASM(datNameGetTextO);
 INCLUDE_ASM(datGetTableString);
-INCLUDE_ASM(datEnemyAIXlsGetTable);
+datEnemyAi *datEnemyAIXlsGetTable(u16 a0)
+{
+    return &datEnemyAIEls[a0];
+}
+
 INCLUDE_ASM(datEnemyAIXlsSubGetTable);
 INCLUDE_ASM(datTableFileLoadCreateTask);
 INCLUDE_ASM(datTableFileLoadUpdate);

@@ -5,4 +5,7 @@ INCLUDE_ASM(_ZN15appHeroNameSave9SetBufferEPvm);
 INCLUDE_ASM(_ZN15appHeroNameSave7GetSizeEv);
 INCLUDE_ASM(_ZN15appHeroNameSave5StoreEv);
 INCLUDE_ASM(_ZN15appHeroNameSave4LoadEv);
-INCLUDE_ASM(_ZN15appHeroNameSave9HasBufferEv);
+bool appHeroNameSave::HasBuffer()
+{
+    return m_pBuffer != 0;
+}

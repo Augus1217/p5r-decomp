@@ -1,13 +1,62 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_LOKI.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "app/battle/gfw/src/core/gfwEffect.h"
+#include "app/battle/boss/btlBoss.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN3btl4boss4LOKI4LoadEPNS_7PackageE);
+#ifdef NON_MATCHING
+// 17/42 words differ
+bool btl::boss::LOKI::IsReady()
+{
+    if (m_pTexture && !(gfdTextureCheckPrepared((gfdTexture *)m_pTexture) & 1)) {
+        return false;
+    }
+    if (m_pEffect && !gfwEffectIsReady((gfw::Effect *)m_pEffect)) {
+        return false;
+    }
+    if (m_pEffectLoopB && !gfwEffectIsReady((gfw::Effect *)m_pEffectLoopB)) {
+        return false;
+    }
+    if (m_pEffectObj && !gfwEffectIsReady((gfw::Effect *)m_pEffectObj)) {
+        return false;
+    }
+    if (m_pEffectSlot && !gfwEffectIsReady((gfw::Effect *)m_pEffectSlot)) {
+        return false;
+    }
+    if (m_pEffectHead && !gfwEffectIsReady((gfw::Effect *)m_pEffectHead)) {
+        return false;
+    }
+    if (m_pEffectTail && !gfwEffectIsReady((gfw::Effect *)m_pEffectTail)) {
+        return false;
+    }
+    return btlBossIsActive();
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4LOKI7IsReadyEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss4LOKI10InitializeEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl4boss4LOKI23CreateFormationFilenameEPNS_7PackageE);
+void btl::boss::LOKI::CreateFormationFilename(btl::Package *pkg)
+{
+    if (m_pTexture) {
+        gfdTextureReleaseInside((gfdName *)m_pTexture);
+        m_pTexture = 0;
+    }
+    btl::Boss::CreateFormationFilename(pkg);
+}
+
 INCLUDE_ASM(_ZN3btl4boss4LOKI9SortOrderEPNS_7PackageEP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN19btlBossBankNodeListD1Ev);
-INCLUDE_ASM(_ZN3btl4boss4LOKI14PhaseBeginningEv);
+void btl::boss::LOKI::PhaseBeginning()
+{
+    if (m_pTexture) {
+        gfdTextureReleaseInside((gfdName *)m_pTexture);
+        m_pTexture = 0;
+    }
+}
+
 INCLUDE_ASM(_ZN3btl4boss4LOKI13ActionPrepareElP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN3btl4boss4LOKI13ActionAIStartEPNS_7PackageEP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN3btl4boss4LOKI13ActionEndTurnEPNS_7PackageE);

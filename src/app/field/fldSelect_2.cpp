@@ -1,10 +1,15 @@
 #include "include_asm.h"
 #include "app/field/fldSelect_2.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(fldSelectCurrentIdGet);
 INCLUDE_ASM(fldPanelMsgSelHasChoice);
 INCLUDE_ASM(fldSelectRequestClose);
-INCLUDE_ASM(fldSelectIsActive);
+bool fldSelectIsActive(void)
+{
+    return gfdTaskFindByName((char *)*fldPanelMsgSelTaskName) != nullptr;
+}
+
 INCLUDE_ASM(fldSelectDataRequest);
 INCLUDE_ASM(fldSelectPendingSet);
 INCLUDE_ASM(fldSelectModeSet);

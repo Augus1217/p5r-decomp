@@ -1,9 +1,31 @@
 #include "include_asm.h"
 #include "app/event/evtFileExt_3.h"
+#include "app/event/evtGet_2.h"
 
 INCLUDE_ASM(evtFileFindSelMaskEntry);
 INCLUDE_ASM(evtFileCheckDateOff);
+#ifdef NON_MATCHING
+// 4/20 words differ
+u16 *evtFileFindDecoEntry(u16 a1, u16 a2)
+{
+    evtFileDDDecoEntry *entry = (evtFileDDDecoEntry *)evtFileDDDecoTable;
+    u64 remaining = (u32)evtFileDDDecoCount;
+
+    if (entry == NULL || evtFileDDDecoCount < 1) {
+        return NULL;
+    }
+    while ((u16)entry->group != a1 || (u16)entry->index != a2) {
+        entry++;
+        if (--remaining == 0) {
+            return NULL;
+        }
+    }
+    return (u16 *)&entry->group;
+}
+#else
 INCLUDE_ASM(evtFileFindDecoEntry);
+#endif
+
 INCLUDE_ASM(evtFileStartInitRead);
 INCLUDE_ASM(evtFileInitReadTask);
 INCLUDE_ASM(evtFreeWorkDataB);

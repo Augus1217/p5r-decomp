@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/sound/soundApp.h"
 #include "app/sound/soundManager.h"
+#include "app/battle/btlAction_types.h"
 
 INCLUDE_ASM(soundAppBgmLoopDraw);
 INCLUDE_ASM(soundAppBgmLoopUpdate);
@@ -32,11 +33,20 @@ INCLUDE_ASM(soundAppBswapBlock16);
 INCLUDE_ASM(soundAppRequestBgmByEquip);
 INCLUDE_ASM(soundAppGetBgmRequestId);
 INCLUDE_ASM(soundAppBgmRequestWait);
-INCLUDE_ASM(soundAppStopBgmRequest);
+void soundAppStopBgmRequest(void)
+{
+    freeSndMngReadFile(6);
+    s_soundAppBgmId[0] = 0;
+}
+
 INCLUDE_ASM(soundAppPlayBGM);
 INCLUDE_ASM(soundAppPlayBGMWithTime);
 INCLUDE_ASM(soundAppStopBGM);
-INCLUDE_ASM(soundAppFadeOutComSE);
+void soundAppFadeOutComSE(s32 fadeoutTime)
+{
+    soundAppPlayerPauseCore(0, 0, fadeoutTime);
+}
+
 INCLUDE_ASM(soundAppFadeoutBGM);
 #ifdef NON_MATCHING
 // 8/8 words differ
@@ -90,7 +100,13 @@ INCLUDE_ASM(soundAppCheckCueGroup2);
 INCLUDE_ASM(soundAppPlayerPlaySingle);
 INCLUDE_ASM(soundAppPlayerPlay);
 INCLUDE_ASM(soundAppPlayerPause);
-INCLUDE_ASM(soundAppPlayerFadeOut);
+void soundAppPlayerFadeOut(sndAppPlayer *pPlayer, s32 fadeoutTime)
+{
+    if (pPlayer) {
+        fadeOutSndMng(pPlayer->groupID, pPlayer->playerID, fadeoutTime);
+    }
+}
+
 INCLUDE_ASM(soundAppStopComSE);
 INCLUDE_ASM(soundAppPlayerStop);
 INCLUDE_ASM(soundAppPlayerGetTime2);
@@ -121,7 +137,13 @@ INCLUDE_ASM(soundAppPlayerPausePlayback);
 INCLUDE_ASM(soundAppPlayerPausePlayer);
 INCLUDE_ASM(soundAppPlayerPrepare);
 INCLUDE_ASM(soundAppPlayerIsPlaying);
-INCLUDE_ASM(soundAppPlayerResume);
+void soundAppPlayerResume(soundAppPlayerSource *a0)
+{
+    if (a0) {
+        soundAppPlayerResumeCore(a0->groupID, a0->playerID);
+    }
+}
+
 INCLUDE_ASM(soundAppPlayerGetAcbInfoCueId);
 INCLUDE_ASM(soundAppPlayerSetSelectorLabel);
 INCLUDE_ASM(soundAppPlayerResetSelectorLabel);
@@ -143,7 +165,13 @@ INCLUDE_ASM(soundAppPlayerCheckCueId);
 INCLUDE_ASM(soundAppPlayerCheckCueLengthUnknown);
 INCLUDE_ASM(soundAppPlayerUpdate);
 INCLUDE_ASM(soundAppPlayerSetDefaultSource3D);
-INCLUDE_ASM(soundAppPlayer_3dSrcSetPos);
+void soundAppPlayer_3dSrcSetPos(sndAppPlayer *pPlayer, _VmathVector3 *pPos)
+{
+    if (pPlayer) {
+        setPos3DSorceSndMng(pPlayer->pos3dID, pPos->x, pPos->y, pPos->z);
+    }
+}
+
 INCLUDE_ASM(soundAppPlayer_3dSrcSetConeDir);
 INCLUDE_ASM(soundAppPlayer_3dSrcSetDistance);
 INCLUDE_ASM(soundAppListenerCreate);

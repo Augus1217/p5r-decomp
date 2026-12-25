@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/camp/cmpMain.h"
+#include "app/camp/cmpRootMouse.h"
+#include "app/camp/cmpItemSeq.h"
+#include "app/field/fldMain.h"
 
 INCLUDE_ASM(cmpMain);
 INCLUDE_ASM(cmpMainDell);
@@ -17,8 +20,26 @@ INCLUDE_ASM(cmpMainReturnZero);
 INCLUDE_ASM(cmpCommonInitRead);
 INCLUDE_ASM(cmpCommonInitReadProc);
 INCLUDE_ASM(cmpMainFreeWorkData);
+#ifdef NON_MATCHING
+// 8/10 words differ
+char cmpCheckDrawDisable(void)
+{
+    return s_CmpMainActive == 0 || cmpMainPaused != 0;
+}
+#else
 INCLUDE_ASM(cmpCheckDrawDisable);
+#endif
+
+#ifdef NON_MATCHING
+// 8/10 words differ
+s32 cmpMainIsActive(void)
+{
+    return (s_CmpMainActive != 0) & (s_CmpGameReady != 0);
+}
+#else
 INCLUDE_ASM(cmpMainIsActive);
+#endif
+
 INCLUDE_ASM(cmpMainGetMlrEntry);
 INCLUDE_ASM(cmpMainGetMlrEntryAlt);
 INCLUDE_ASM(cmpMainGetMlrValue);

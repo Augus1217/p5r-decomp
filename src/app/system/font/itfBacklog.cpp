@@ -1,5 +1,16 @@
 #include "include_asm.h"
 #include "app/system/font/itfBacklog.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
+#include "app/system/shared/shdList.h"
+#include "app/sound/soundApp.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/system/font/itfMesManager.h"
+#include "app/system/font/frFont.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "target/core/src/graphics/gfdPrimitive.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/ps3/src/device/gfdDeviceRenderScreen.h"
 
 INCLUDE_ASM(itfBacklogGetSpriteHandle);
 INCLUDE_ASM(itfBacklogCreateInput);
@@ -8,7 +19,22 @@ INCLUDE_ASM(itfKeyhelpSlotUpdate);
 INCLUDE_ASM(itfBacklogProc);
 INCLUDE_ASM(itfBacklogCreate);
 INCLUDE_ASM(itfBacklogInit);
+#ifdef NON_MATCHING
+// 2/11 words differ
+char itfBacklogDrawCheck(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
+
+    if (pTask) {
+        itfBacklogDrawTaskState *pState = (itfBacklogDrawTaskState *)pTask->workData;
+        return (pState->stateFlags >> 3) & 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(itfBacklogDrawCheck);
+#endif
+
 INCLUDE_ASM(itfBacklogRemoveRepeat);
 INCLUDE_ASM(itfBacklogReadTagParam);
 INCLUDE_ASM(itfBacklogTrimOverflow);
@@ -23,12 +49,53 @@ INCLUDE_ASM(itfBacklogInitProc);
 INCLUDE_ASM(itfBacklogFreeWorkData);
 INCLUDE_ASM(itfBacklogTextureInit);
 INCLUDE_ASM(itfBacklogNop);
+#ifdef NON_MATCHING
+// 12/67 words differ
+void itfBacklogDrawBackground(u32 a0, f32 a1)
+{
+    if (itfBacklogTexture) {
+        gfdRect rect;
+        gfdRect uv;
+        gfdRGBA color;
+        static const gfdRect fullUv = {0.0f, 0.0f, 1.0f, 1.0f};
+
+        color.r = 255;
+        color.g = 255;
+        color.b = 255;
+        color.a = 255;
+        uv = fullUv;
+        rect.x = 0.0f;
+        rect.y = 0.0f;
+        color.a = (s32)(a1 * 255.0f);
+        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
+        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
+        gfdRenderSetBlendOp(a0, 0, 0);
+        gfdRenderSetBlendFunc(a0, 0, 1, 1, 0);
+        gfdPrimRectangle2D(a0, &color, &rect, 0.0f);
+        gfdRenderSetBlendFunc(a0, 8, 9, 0, 1);
+        gfdPrimSprite2D(a0, &color, &rect, &uv, 0.0f, itfBacklogTexture);
+        gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
+    }
+}
+#else
 INCLUDE_ASM(itfBacklogDrawBackground);
+#endif
+
 INCLUDE_ASM(itfBacklogDrawEntry);
 INCLUDE_ASM(itfBacklogCreateRowRequest);
 INCLUDE_ASM(itfBacklogSetDrawFlag);
 INCLUDE_ASM(itfBacklogVoiceSetBank);
-INCLUDE_ASM(itfBacklogVoiceDestroy);
+void itfBacklogVoiceDestroy(itfMesOwner *a0)
+{
+    itfBacklogVoiceSlot *pVoiceSlot = a0->pSlotRef->pVoiceSlot;
+    sndAppPlayer *pVoice = (sndAppPlayer *)pVoiceSlot->pVoice;
+
+    if (pVoice) {
+        soundAppPlayerUserDestroy(pVoice);
+        pVoiceSlot->pVoice = 0;
+    }
+}
+
 INCLUDE_ASM(itfBacklogSetStopFlag);
 INCLUDE_ASM(_ZN14itfBacklogTaskD1Ev);
 INCLUDE_ASM(_ZN14itfBacklogTaskD0Ev);

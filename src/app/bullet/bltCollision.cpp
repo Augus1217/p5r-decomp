@@ -1,15 +1,102 @@
 #include "include_asm.h"
 #include "app/bullet/bltCollision.h"
+#include "app/utility/utlList.h"
+#include "app/bullet/bltObject.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btCollisionObject.h"
 
+#ifdef NON_MATCHING
+// 9/23 words differ
+bltCollision::bltCollision()
+{
+    adjustMeshHitFlag = 0;
+    adjustYEnable = 1;
+    wallhitFlag = 0;
+    weight = 0.0f;
+    adjustYDot = 0.9f;
+    attachState = 1;
+    ObjectList = utlListCreateHandle();
+    FieldObjectList = utlListCreateHandle();
+    PhysicsObjectList = utlListCreateHandle();
+    adjustMeshHitVec.x = 0.0f;
+    adjustMeshHitVec.y = 0.0f;
+    adjustMeshHitVec.z = 0.0f;
+}
+#else
 INCLUDE_ASM(_ZN12bltCollisionC1Ev);
-INCLUDE_ASM(_ZN12bltCollisionD1Ev);
+#endif
+
+bltCollision::~bltCollision()
+{
+    utlListDestroyHandle__((utlListWork_s *)ObjectList);
+    ObjectList = nullptr;
+    utlListDestroyHandle__((utlListWork_s *)FieldObjectList);
+    FieldObjectList = nullptr;
+    utlListDestroyHandle__((utlListWork_s *)PhysicsObjectList);
+    PhysicsObjectList = nullptr;
+}
+
+#ifdef NON_MATCHING
+// 4/13 words differ
+utlListNodeWork_s *bltCollisionObjectAdd(bltCollision *a1, bltCollisionObjectSetup *a2)
+{
+    utlListNodeWork_s *result = utlListAddNode((utlListWork_s *)a1->ObjectList, a2, (void *)bltCollisionNodeCallback);
+    a2->ready = 1;
+    return result;
+}
+#else
 INCLUDE_ASM(bltCollisionObjectAdd);
+#endif
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+utlListNodeWork_s *bltCollisionFieldObjectAdd(bltCollision *a1, bltCollisionFieldObjectSetup *a2)
+{
+    utlListNodeWork_s *result = utlListAddNode((utlListWork_s *)a1->FieldObjectList, a2, (void *)bltCollisionNodeCallback);
+    a2->state = 0;
+    return result;
+}
+#else
 INCLUDE_ASM(bltCollisionFieldObjectAdd);
+#endif
+
+#ifdef NON_MATCHING
+// 2/13 words differ
+utlListNodeWork_s *bltCollision::AddObjectPhysicsList(bltObject *pObject)
+{
+    utlListNodeWork_s *result = utlListAddNode((utlListWork_s *)PhysicsObjectList, pObject, (void *)bltCollisionNodeCallback);
+    pObject->colWorldType = 2;
+    return result;
+}
+#else
 INCLUDE_ASM(_ZN12bltCollision20AddObjectPhysicsListEP9bltObject);
-INCLUDE_ASM(_ZN12bltCollision15SetAllTranslateEP13_VmathVector3);
+#endif
+
+void bltCollision::SetAllTranslate(_VmathVector3 *pVec)
+{
+    for (utlListNodeWork_s *node = utlListGetNodeHead((utlListWork_s *)ObjectList); node != nullptr; node = utlListNodeGetNext(node))
+    {
+        ((bltObject *)utlListNodeGetData(node))->SetTranslate(pVec);
+    }
+    for (utlListNodeWork_s *node = utlListGetNodeHead((utlListWork_s *)FieldObjectList); node != nullptr; node = utlListNodeGetNext(node))
+    {
+        ((bltObject *)utlListNodeGetData(node))->SetTranslate(pVec);
+    }
+    for (utlListNodeWork_s *node = utlListGetNodeHead((utlListWork_s *)PhysicsObjectList); node != nullptr; node = utlListNodeGetNext(node))
+    {
+        ((bltObject *)utlListNodeGetData(node))->SetTranslate(pVec);
+    }
+}
+
 INCLUDE_ASM(_ZN12bltCollision16SetForcePositionEP13_VmathVector3);
 INCLUDE_ASM(bltCollisionNodeSetOffset);
 INCLUDE_ASM(bltCollisionObjectAttachAll);
 INCLUDE_ASM(bltCollisionObjectDetachAll);
 INCLUDE_ASM(bltCollisionNodeSetOwner);
-INCLUDE_ASM(_ZN12bltCollision16SetPhysicsActiveEv);
+void bltCollision::SetPhysicsActive()
+{
+    for (utlListNodeWork_s *node = utlListGetNodeHead((utlListWork_s *)PhysicsObjectList); node != nullptr; node = utlListNodeGetNext(node))
+    {
+        utlListNodeGetData_ret_t *data = utlListNodeGetData(node);
+        ((btCollisionObject *)data->pBody)->setActivationState(1);
+    }
+}

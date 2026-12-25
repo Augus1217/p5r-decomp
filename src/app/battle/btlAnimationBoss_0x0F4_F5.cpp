@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/btlAnimationBoss_0x0F4_F5.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F5D0Ev);
 bool btl::animation::Boss_0x0F4_F5::IsBusy()
@@ -35,13 +36,53 @@ bool btl::animation::Boss_0x0F4_F5::IsStepEnabled()
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F516GetActionEndTimeEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F510SkillBeginEcfff);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F512IsSkillBeginEv);
+bool btl::animation::Boss_0x0F4_F5::IsSkillBegin()
+{
+    bool flag = datGetFlag(0x300000F3);
+    s32 value = AnimationGetFirstValue();
+    if (flag)
+    {
+        return value == 31;
+    }
+    return value == 6;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F510SkillChantEcfff);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F512IsSkillChantEv);
+bool btl::animation::Boss_0x0F4_F5::IsSkillChant()
+{
+    bool flag = datGetFlag(0x300000F3);
+    s32 value = AnimationGetFirstValue();
+    if (flag)
+    {
+        return value == 32;
+    }
+    return value == 7;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F59SkillShotEcfff);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F511IsSkillShotEv);
+bool btl::animation::Boss_0x0F4_F5::IsSkillShot()
+{
+    bool flag = datGetFlag(0x300000F3);
+    s32 value = AnimationGetFirstValue();
+    if (flag)
+    {
+        return value == 33;
+    }
+    return value == 8;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F59SkillWaitEcfff);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F511IsSkillWaitEv);
+bool btl::animation::Boss_0x0F4_F5::IsSkillWait()
+{
+    bool flag = datGetFlag(0x300000F3);
+    s32 value = AnimationGetFirstValue();
+    if (flag)
+    {
+        return value == 34;
+    }
+    return value == 9;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F58SkillEndEcfff);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x0F4_F57ProvokeEccffff);
 bool btl::animation::Boss_0x0F4_F5::IsProvoke()

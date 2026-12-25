@@ -1,6 +1,10 @@
 #include "include_asm.h"
 #include "target/ps3/src/gfdTh.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLPolygonBoard.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLBehavior.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLResources.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLParticle.h"
 
 INCLUDE_ASM(gfdThJobEPLBehaviorUpdateSetup);
 INCLUDE_ASM(gfdThJobEPLBehaviorUpdate);
@@ -48,6 +52,7 @@ void gfdThJobMatrixMultiply(gfdThJobMatrixIn *a0, gfdThJobMatrixIn *a1, gfdThJob
     a0->m32 = ((a1->m02 * a2->m30 + a1->m12 * a2->m31) + a1->m22 * a2->m32) + a1->m32 * a2->m33;
     a0->m33 = ((a1->m03 * a2->m30 + a1->m13 * a2->m31) + a1->m23 * a2->m32) + a1->m33 * a2->m33;
 }
+
 #else
 INCLUDE_ASM(gfdThJobMatrixMultiply);
 #endif
@@ -87,6 +92,7 @@ void gfdThJobMatrixMultiplyEPL(gfdEplMatrixIn *a0, gfdEplMatrixIn *a1, gfdEplMat
     a0->m32 = ((a1->m02 * a2->m30 + a1->m12 * a2->m31) + a1->m22 * a2->m32) + a1->m32 * a2->m33;
     a0->m33 = ((a1->m03 * a2->m30 + a1->m13 * a2->m31) + a1->m23 * a2->m32) + a1->m33 * a2->m33;
 }
+
 #else
 INCLUDE_ASM(gfdThJobMatrixMultiplyEPL);
 #endif

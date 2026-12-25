@@ -1,6 +1,10 @@
 #include "include_asm.h"
 #include "app/battle/btlPackage.h"
 #include "app/field/fldMission_2.h"
+#include "app/resource/appResrc_10.h"
+#include "app/field/panel/fldPanelMissionList.h"
+#include "app/resource/resrcApp.h"
+#include "app/battle/btlFormation.h"
 
 INCLUDE_ASM(_ZN3btl7PackageC1Ev);
 s64 btl::Package::InvalidReinforcementCount()
@@ -10,7 +14,15 @@ s64 btl::Package::InvalidReinforcementCount()
 }
 
 INCLUDE_ASM(_ZN3btl7PackageD1Ev);
-INCLUDE_ASM(btlPackageFreeTextureArray);
+void btlPackageFreeTextureArray(btlPackageTextureHolder *a0)
+{
+    if (a0->pTextureArray != 0)
+    {
+        appResrcTextureArrayFree((gfdTexture **)a0->pTextureArray);
+        a0->pTextureArray = 0;
+    }
+}
+
 INCLUDE_ASM(_ZN3btl7Package12RemoveEffectEN3gfw12SmartPointerINS1_6EffectEEE);
 INCLUDE_ASM(_ZN3btl7Package11EndAIEffectEb);
 INCLUDE_ASM(btlWorkCreateHandlers);
@@ -42,9 +54,19 @@ INCLUDE_ASM(_ZN3btl7Package12AttachCameraEv);
 INCLUDE_ASM(_ZN3btl7Package16ShakeCameraStartE12camShakeTypefff);
 INCLUDE_ASM(_ZN3btl7Package15ShakeCameraStopEf);
 INCLUDE_ASM(_ZN3btl7Package15SetupChantSkillEiffff);
-INCLUDE_ASM(_ZNK3btl7Package25ExistsPlayerBlankPositionEv);
+bool btl::Package::ExistsPlayerBlankPosition() const
+{
+    gfw::SmartPointer<btl::Formation> spFormation(m_spFormation);
+    btlFormationUnit *pUnit = spFormation->GetUnusedPlayerFormationUnit(nullptr);
+    return pUnit != nullptr;
+}
+
 INCLUDE_ASM(_ZNK3btl7Package22GetPlayerBlankPositionEv);
-INCLUDE_ASM(btlPackageHasReinforcementUnit);
+s32 btlPackageHasReinforcementUnit(btl::Package *pThis)
+{
+    return btlPackageSelectReinforcementUnitId((btlPackageReinforcePicker *)pThis) != 0;
+}
+
 INCLUDE_ASM(btlPackageSelectReinforcementUnitId);
 INCLUDE_ASM(_ZN3btl7Package13UpdateOneMoreEi);
 INCLUDE_ASM(btlPackageBossRefAssign);
@@ -65,13 +87,21 @@ INCLUDE_ASM(_ZN3btl7Package9AddEffectEN3gfw12SmartPointerINS1_6EffectEEE);
 INCLUDE_ASM(_ZN3btl7Package20TryStartDungeonMatchEv);
 INCLUDE_ASM(_ZN3btl7Package14IsDelayElapsedEv);
 INCLUDE_ASM(_ZN3btl7Package15EndDungeonMatchEv);
-INCLUDE_ASM(_ZN3btl7Package19GetDungeonMatchFlagEv);
+btlPackageByteFlag *btl::Package::GetDungeonMatchFlag()
+{
+    return (btlPackageByteFlag *)&m_ByteFlag;
+}
+
 btlPackageDungeonMatch *btl::Package::GetDungeonMatch()
 {
     return (btlPackageDungeonMatch *)m_pDungeonMatch;
 }
 
-INCLUDE_ASM(_ZN3btl7Package19GetDungeonMatchDataEv);
+s64 btl::Package::GetDungeonMatchData()
+{
+    return (s64)&m_SlotLangId;
+}
+
 INCLUDE_ASM(_ZN3btl7Package6SetGuiEPN3gfw16SmartPointer_btl4Gui_E);
 INCLUDE_ASM(btlPackageUnitGroupRefAssign);
 INCLUDE_ASM(_ZN3btl7Package9AddPlayerEN3gfw12SmartPointerINS_6ActionEEE);
@@ -89,7 +119,11 @@ INCLUDE_ASM(_ZN3btl7Package18UpdateStandbyOrderEv);
 INCLUDE_ASM(_ZN3btl7Package15HasSeriesMemberEv);
 INCLUDE_ASM(_ZN3btl7Package15AddSeriesMemberEi);
 INCLUDE_ASM(_ZN3btl7Package11ResetTargetEv);
-INCLUDE_ASM(_ZN3btl7Package21SetReinforcementCountEi);
+void btl::Package::SetReinforcementCount(s32 count)
+{
+    m_ReinforcementCount = count;
+}
+
 INCLUDE_ASM(_ZN3btl7Package15GetNextSerialIdEv);
 INCLUDE_ASM(_ZN3btl7Package15GetLevelAverageEtj);
 INCLUDE_ASM(_ZN3btl7Package15GetParamAverageEttj);
@@ -99,7 +133,22 @@ INCLUDE_ASM(_ZN3btl7Package11DestroyTalkEv);
 INCLUDE_ASM(btlMissionListEnsure);
 INCLUDE_ASM(btlMissionListIsReady);
 INCLUDE_ASM(_ZN3btl7Package21SetMissionListVisibleEb);
+#ifdef NON_MATCHING
+// 6/12 words differ
+s64 btl::Package::EndMissionListPanel()
+{
+    s64 result = (s64)m_pMissionList;
+    if (result != 0)
+    {
+        result = fldPanelSetStateEnd((fldPanelMissionList *)m_pMissionList);
+        m_pMissionList = nullptr;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(_ZN3btl7Package19EndMissionListPanelEv);
+#endif
+
 #ifdef NON_MATCHING
 // 4/5 words differ
 s64 btl::Package::AddMissionListEntry()
@@ -131,7 +180,62 @@ INCLUDE_ASM(btlStageEntryListUpdate);
 INCLUDE_ASM(_ZN3btl7Package9ChangeBgmEi);
 INCLUDE_ASM(_ZN3btl7Package10RestoreBgmEi);
 INCLUDE_ASM(btlResrcSlotSet);
-INCLUDE_ASM(_ZN3btl7Package21ReleasePartyResourcesEv);
+s64 btl::Package::ReleasePartyResources()
+{
+    if (m_pResrcUnitA != nullptr)
+    {
+        appResrcRemoveAsync((appResrcUnit *)m_pResrcUnitA);
+        m_pResrcUnitA = nullptr;
+    }
+    if (m_pResrcUnitB != nullptr)
+    {
+        appResrcRemoveAsync((appResrcUnit *)m_pResrcUnitB);
+        m_pResrcUnitB = nullptr;
+    }
+    if (m_pResrcUnitC != nullptr)
+    {
+        appResrcRemoveAsync((appResrcUnit *)m_pResrcUnitC);
+        m_pResrcUnitC = nullptr;
+    }
+    if (m_pResrcUnitD != nullptr)
+    {
+        appResrcRemoveAsync((appResrcUnit *)m_pResrcUnitD);
+        m_pResrcUnitD = nullptr;
+    }
+    if (m_pResrcUnitE != nullptr)
+    {
+        appResrcRemoveAsync((appResrcUnit *)m_pResrcUnitE);
+        m_pResrcUnitE = nullptr;
+    }
+    if (m_pResrcUnitF != nullptr)
+    {
+        appResrcRemoveAsync((appResrcUnit *)m_pResrcUnitF);
+        m_pResrcUnitF = nullptr;
+    }
+    if (m_pResrcUnitG != nullptr)
+    {
+        appResrcRemoveAsync((appResrcUnit *)m_pResrcUnitG);
+        m_pResrcUnitG = nullptr;
+    }
+    if (m_pResrcUnitH != nullptr)
+    {
+        appResrcRemoveAsync((appResrcUnit *)m_pResrcUnitH);
+        m_pResrcUnitH = nullptr;
+    }
+    if (m_pResrcUnitI != nullptr)
+    {
+        appResrcRemoveAsync((appResrcUnit *)m_pResrcUnitI);
+        m_pResrcUnitI = nullptr;
+    }
+    s64 result = (s64)m_pResrcUnitJ;
+    if (result != 0)
+    {
+        result = appResrcRemoveAsync((appResrcUnit *)m_pResrcUnitJ);
+        m_pResrcUnitJ = nullptr;
+    }
+    return result;
+}
+
 INCLUDE_ASM(_ZN3btl7Package24IsPartyResourcesReleasedEv);
 INCLUDE_ASM(_ZN3btl7Package11SetPartyIDsEv);
 INCLUDE_ASM(btlActorSetCulled);
@@ -156,12 +260,27 @@ s32 btl::Package::GetSwitchFlag()
 
 INCLUDE_ASM(btlShowtimeWipeEffectCreate);
 INCLUDE_ASM(_ZN3btl7Package15IsAIEffectReadyEv);
-INCLUDE_ASM(_ZN3btl7Package13StartAIEffectEv);
+s64 btl::Package::StartAIEffect()
+{
+    m_AIWork[11] = 1;
+    return (s64)this;
+}
+
 INCLUDE_ASM(_ZN3btl7Package22IsAIEffectAnimationEndEv);
-INCLUDE_ASM(_ZN3btl7Package19StartAISecondEffectEv);
+s64 btl::Package::StartAISecondEffect()
+{
+    m_AIWork[21] = 1;
+    return (s64)this;
+}
+
 INCLUDE_ASM(_ZN3btl7Package9ResetFadeEv);
 INCLUDE_ASM(_ZN3btl7Package11AdvanceFadeEv);
-INCLUDE_ASM(_ZN3btl7Package11StartFadeInEv);
+s64 btl::Package::StartFadeIn()
+{
+    m_State = 1;
+    return (s64)this;
+}
+
 INCLUDE_ASM(_ZN3btl7Package14StartTimedFadeEf);
 INCLUDE_ASM(btlUnitFindRanked);
 INCLUDE_ASM(btlIsFlagSetEither);

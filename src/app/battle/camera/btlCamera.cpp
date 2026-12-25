@@ -16,15 +16,28 @@ s64 btl::camera::Usually::SetFlag20010000()
     return reinterpret_cast<s64>(this);
 }
 
-INCLUDE_ASM(_ZN3btl16CameraController13ResetCutsceneEv);
-INCLUDE_ASM(_ZN3btl16CameraController8ContinueEv);
+void btl::CameraController::ResetCutscene()
+{
+    *reinterpret_cast<u32 *>(&m_StateFlags) |= 0x40;
+}
+
+void btl::CameraController::Continue()
+{
+    u32 *pFlags = reinterpret_cast<u32 *>(&m_StateFlags);
+    *pFlags = (*pFlags & 0xFFFFF7FF) | 0x80;
+}
+
 s64 btl::camera::Usually::ClearFlag80()
 {
     m_Flags &= ~0x80;
     return reinterpret_cast<s64>(this);
 }
 
-INCLUDE_ASM(_ZN3btl16CameraController20ClearPlayerInvisibleEv);
+void btl::CameraController::ClearPlayerInvisible()
+{
+    *reinterpret_cast<u32 *>(&m_StateFlags) |= 0x400000;
+}
+
 s64 btl::camera::Usually::ClearFlag40000()
 {
     m_Flags &= ~0x400000;
@@ -49,8 +62,21 @@ s32 btlCameraIsEnabled(btlCameraState *a0)
     return (a0->flags >> 3) & 1;
 }
 
-INCLUDE_ASM(_ZN3btl16CameraController6CancelEv);
-INCLUDE_ASM(_ZN3btl16CameraController9StopFrameEj);
+void btl::CameraController::Cancel()
+{
+    *reinterpret_cast<u32 *>(&m_StateFlags) &= 0xFFFB4F21;
+}
+
+void btl::CameraController::StopFrame(u32 frame)
+{
+    if (frame != 0) {
+        u32 *pFlags = reinterpret_cast<u32 *>(&m_StateFlags);
+        u32 flags = *pFlags | 0x400;
+        m_Frame = frame;
+        *pFlags = flags;
+    }
+}
+
 INCLUDE_ASM(_ZN3btl6camera7Usually4DrawEPNS_7PackageEe);
 INCLUDE_ASM(_ZN3btl6camera7Usually6UpdateEPNS_7PackageEf);
 INCLUDE_ASM(_ZN3btl16CameraController13AABBIntersectEv);

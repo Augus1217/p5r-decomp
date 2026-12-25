@@ -28,6 +28,7 @@ const char *gfdDevCsGetEmptyString(void)
 {
     return "";
 }
+
 #else
 INCLUDE_ASM(gfdDevCsGetEmptyString);
 #endif

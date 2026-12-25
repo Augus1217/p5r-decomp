@@ -4,6 +4,7 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/utility/gfdDelayedProc.h"
 #include "target/core/src/utility/gfdStream.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
 INCLUDE_ASM(gfdCurveSetRelease);
 INCLUDE_ASM(gfdCurveSetReleaseForced);
