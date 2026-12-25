@@ -254,8 +254,18 @@ void *datTableGetEntries(void)
 {
     return &datTableEntries;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/4 words differ
+void *datTableGetEntries(void)
+{
+    return datTableEntries;
+}
 #else
 INCLUDE_ASM(datTableGetEntries);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING

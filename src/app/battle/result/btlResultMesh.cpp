@@ -63,8 +63,18 @@ void btlResultSetTutorialFlag(btlResultPersonaTask *a0, char a1)
 {
     a0->pLayout->isLocked = (a1 & 1) == 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/8 words differ
+void btlResultSetTutorialFlag(btlResultPersonaTask *a0, char a1)
+{
+    a0->pLayout->isLocked = !(a1 & 1);
+}
 #else
 INCLUDE_ASM(btlResultSetTutorialFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(btlResultGetTutorialSeen);

@@ -146,7 +146,44 @@ gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gf
 }
 
 #else
+#ifdef NON_MATCHING
+// 51/71 words differ
+template <>
+gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gfw::SmartPointer<btl::Phase> &src)
+{
+    if (&src != this)
+    {
+        if (src.m_p == m_p)
+        {
+            Remove();
+        }
+        else if (!Remove() && m_p != nullptr)
+        {
+            delete m_p;
+            m_p = nullptr;
+        }
+        Remove();
+        SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Phase> *>(&src);
+        if (head->m_pNext != nullptr)
+        {
+            m_pPrev = head;
+            m_pNext = head->m_pNext;
+            head->m_pNext->m_pPrev = this;
+            head->m_pNext = this;
+        }
+        else
+        {
+            head->m_pNext = this;
+            m_pPrev = head;
+        }
+        m_p = src.m_p;
+    }
+    return *this;
+}
+#else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5PhaseEEaSERKS3_);
+#endif
+
 #endif
 
 #endif
@@ -216,6 +253,7 @@ void btl::Package::ShakeCameraStart(camShakeType type, f32 scale, f32 speed, f32
     m_ShakeSpeedTo = speed;
     m_ShakeSpeedStep = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7Package16ShakeCameraStartE12camShakeTypefff);
 #endif
@@ -263,6 +301,7 @@ void btl::Package::ShakeCameraStop(f32 time)
     m_ShakeSpeedTo = 0;
     m_ShakeSpeedStep = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7Package15ShakeCameraStopEf);
 #endif
@@ -317,6 +356,7 @@ s64 btl::Package::SetupChantSkill(s32 id, f32 scale, f32 speed, f32 duration, f3
     m_ShakeSpeedStep = 0;
     return (s64)this;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7Package15SetupChantSkillEiffff);
 #endif
@@ -511,7 +551,24 @@ s64 btl::Package::EndMissionListPanel()
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/15 words differ
+s64 btl::Package::EndMissionListPanel()
+{
+    fldPanelMissionList *pPanel = static_cast<fldPanelMissionList *>(m_pMissionList);
+    bool result = false;
+
+    if (pPanel != nullptr)
+    {
+        result = fldPanelSetStateEnd(pPanel);
+        m_pMissionList = nullptr;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(_ZN3btl7Package19EndMissionListPanelEv);
+#endif
+
 #endif
 
 #endif
@@ -633,6 +690,7 @@ s32 btl::Package::IsPartyResourcesReleased()
     }
     return released;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl7Package24IsPartyResourcesReleasedEv);
 #endif
@@ -743,6 +801,7 @@ s32 btlEventIsSpecial(btlPackageSpCameraView *pView)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(btlEventIsSpecial);
 #endif

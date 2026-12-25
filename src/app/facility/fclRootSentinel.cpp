@@ -18,6 +18,7 @@ void fclCmbFadeDraw(long double a0, s64 a1, fclCmbFadeParam *a2)
         fclCmbRectDraw(alpha, alpha, alpha, alpha, 1, 0x56, 0.0f, 0.0f, 0.0f, width, height);
     }
 }
+
 #else
 INCLUDE_ASM(fclCmbFadeDraw);
 #endif
@@ -51,6 +52,7 @@ s64 fclCombinePersonaStatusSetFlagHi(gfdTask *a1)
         return shdPersonaStatusFlagHiOff(a1, 2);
     }
 }
+
 #else
 INCLUDE_ASM(fclCombinePersonaStatusSetFlagHi);
 #endif

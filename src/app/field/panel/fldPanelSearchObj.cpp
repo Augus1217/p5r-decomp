@@ -5,6 +5,7 @@
 #include "app/facility/fclList.h"
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/camp/cmpDrawRate.h"
 
 INCLUDE_ASM(fldPanelSearchObjectCustomCreate);
 INCLUDE_ASM(fldPanelSearchObjCreateFromList);
@@ -30,6 +31,7 @@ void fldPanelSearchObjOpenItemWindow(s16 a0, char a1, s32 a2)
     }
     *(u32 *)&pSearchObj->workData->pWorkPart = a2 > 9 ? 63 : 31;
 }
+
 #else
 INCLUDE_ASM(fldPanelSearchObjOpenItemWindow);
 #endif
@@ -101,7 +103,37 @@ void fldPanelSearchObjAnimSetFree(fldPanelSearchObjAnimSet *animSet)
 }
 
 INCLUDE_ASM(fldPanelMemeSetState);
+#ifdef NON_MATCHING
+// 90/1824 words differ
+bool fldPanelSearchObjAnimGroupIsIdle(fldPanelSearchObjAnimGroup *group)
+{
+    bool idle = false;
+
+    if (!group->pAnimIcon || cmpFlagsTest((u32 *)group->pAnimIcon, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimIcon) & 1)) {
+        if (!group->pAnimText || cmpFlagsTest((u32 *)group->pAnimText, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimText) & 1)) {
+            if (!group->pAnimCursor || cmpFlagsTest((u32 *)group->pAnimCursor, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimCursor) & 1)) {
+                if (!group->pAnimFrame || cmpFlagsTest((u32 *)group->pAnimFrame, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimFrame) & 1)) {
+                    if (!group->pAnimGlow || cmpFlagsTest((u32 *)group->pAnimGlow, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimGlow) & 1)) {
+                        if (!group->pAnimBack || cmpFlagsTest((u32 *)group->pAnimBack, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimBack) & 1)) {
+                            if (!group->pAnimTail || cmpFlagsTest((u32 *)group->pAnimTail, 2) || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimTail) & 1)) {
+                                if (!group->pAnimMain || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimMain) & 1)) {
+                                    if (!group->pAnimSub || (cmpUiAnimIsIdle((cmpPanelSearchObjAnimHandle *)group->pAnimSub) & 1)) {
+                                        idle = true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return idle;
+}
+#else
 INCLUDE_ASM(fldPanelSearchObjAnimGroupIsIdle);
+#endif
+
 INCLUDE_ASM(fldPanelSearchObjUpdateDraw);
 INCLUDE_ASM(fldPanelSearchObjSetSlot);
 INCLUDE_ASM(_ZN13fldPanelStampD1Ev);
@@ -119,6 +151,7 @@ s32 fldPanelSearchObjStampClear(void)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldPanelSearchObjStampClear);
 #endif

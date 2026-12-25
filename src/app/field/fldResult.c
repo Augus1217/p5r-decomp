@@ -12,7 +12,11 @@ s64 fldResultInit(fldResultWork *a0, f32 a1)
     return (s64)a0;
 }
 
-INCLUDE_ASM(fldResultIsDone);
+bool fldResultIsDone(fldResultBase * a0)
+{
+    return (a0->flags & 2) == 0;
+}
+
 INCLUDE_ASM(fldResultUpdate);
 INCLUDE_ASM(fldResultDraw_0);
 void fldWipeFlightSprDestroy(sprWork_s **ppSpr)

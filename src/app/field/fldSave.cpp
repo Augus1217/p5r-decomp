@@ -58,7 +58,37 @@ u32 *gameTableFindByKey(u32 *table, s32 key)
 }
 
 #else
+#ifdef NON_MATCHING
+// 19/32 words differ
+u32 *gameTableFindByKey(u32 *table, s32 key)
+{
+    u32 *pKey;
+    u64 count;
+    u64 i;
+
+    if (table == nullptr)
+    {
+        return table;
+    }
+    count = *table;
+    if (count == 0)
+    {
+        return nullptr;
+    }
+    i = 0;
+    for (pKey = table + 16; *pKey != (u32)key; pKey += 20)
+    {
+        if (++i >= count)
+        {
+            return nullptr;
+        }
+    }
+    return pKey - 12;
+}
+#else
 INCLUDE_ASM(gameTableFindByKey);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -92,7 +122,31 @@ u32 *gameTableFindRecord(u32 *table, s32 key)
 }
 
 #else
+#ifdef NON_MATCHING
+// 13/16 words differ
+u32 *gameTableFindRecord(u32 *table, s32 key)
+{
+    u64 count;
+    u64 i;
+
+    if (table == nullptr)
+    {
+        return table;
+    }
+    count = *table;
+    for (i = 0; i < count; i++)
+    {
+        if (table[11 + i * 12] == (u32)key)
+        {
+            return &table[4 + i * 12];
+        }
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(gameTableFindRecord);
+#endif
+
 #endif
 
 u32 gameRefGetTarget(const u32 *pRef)
@@ -118,7 +172,20 @@ resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/8 words differ
+resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index)
+{
+    if (base == 0)
+    {
+        return nullptr;
+    }
+    return (resrcSoundEnvParam *)(base + (u32)index * 64ULL + 16);
+}
+#else
 INCLUDE_ASM(gameArrayGetElement);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -152,7 +219,34 @@ u32 *gameTableFindEntry(u32 *table, s32 key)
 }
 
 #else
+#ifdef NON_MATCHING
+// 13/16 words differ
+u32 *gameTableFindEntry(u32 *table, s32 key)
+{
+    u32 *pEntry;
+    u64 count;
+    u64 i;
+
+    if (table == nullptr)
+    {
+        return nullptr;
+    }
+    count = *table;
+    pEntry = table + 4;
+    for (i = 0; i < count; i++)
+    {
+        if (pEntry[9] == (u32)key)
+        {
+            return pEntry;
+        }
+        pEntry += 16;
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(gameTableFindEntry);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalCheckEnvSoundMask);
@@ -330,8 +424,36 @@ s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/18 words differ
+s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0)
+{
+    s32 *pData;
+
+    if (a0 != nullptr)
+    {
+        pData = (s32 *)a0->pData;
+        if (pData != nullptr)
+        {
+            return *pData == 13;
+        }
+    }
+    else
+    {
+        pData = (s32 *)gfdTaskFindByName("clearDataCheckSequencer")->workData;
+        if (pData != nullptr)
+        {
+            return *pData == 13;
+        }
+    }
+    return true;
+}
 #else
 INCLUDE_ASM(fldClearDataCheckIsReady);
+#endif
+
 #endif
 
 #endif
@@ -367,13 +489,20 @@ s32 campMenuAlwaysTrue()
     return 1;
 }
 
-INCLUDE_ASM(campNop);
+void campNop()
+{
+}
+
 INCLUDE_ASM(gameNewGameSetup);
 INCLUDE_ASM(cmpCampStateCommit);
 INCLUDE_ASM(cmpNewGamePreserveState);
 INCLUDE_ASM(datClearInheritData);
 INCLUDE_ASM(campGetLoadStatus);
-INCLUDE_ASM(cldGetGameLoadFlag);
+s32 cldGetGameLoadFlag(void)
+{
+    return cldGameLoadFlag;
+}
+
 void cldSetGameLoadFlag(bool flag)
 {
     cldGameLoadFlag = flag;
@@ -403,5 +532,30 @@ void gameDataLoadSetup(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 26/32 words differ
+void gameDataLoadSetup(void)
+{
+    appCaptureLockUpdate();
+    campGetLoadStatus();
+    cmpConfigInitFlagSet();
+    cldGameLoadFlag = 1;
+    cldWantedSetAlertValue(j_fldLocalGetAlertValue_1());
+    itfMesManagerClearBacklog();
+    evtMiscDataReset((gfdItemArray *)appResrcHoldListRemoveHeldAll());
+    fldScriptResetGameData();
+    cmpConfigApplySettings();
+    if (!(fldLocalFieldResume() & 1))
+    {
+        callSequence(12, nullptr, 0, 5);
+        appResrcHoldListRemoveUnheldAll();
+        return;
+    }
+    cldDateRefreshState(nullptr);
+    appNoOp();
+}
+#else
 INCLUDE_ASM(gameDataLoadSetup);
+#endif
+
 #endif

@@ -98,7 +98,29 @@ skip:
 }
 
 #else
-INCLUDE_ASM(itfPanelMapSetSelectIndex);
+void itfPanelMapSetSelectIndex(itfPanelMapRef *a0, s32 a1, s32 a2)
+{
+    itfPanelMapWork *pWork = (itfPanelMapWork *)a0->pRefData;
+
+    pWork->unk14 = a1;
+    if (pWork->poseRow != a2) {
+        s32 last = pWork->cursorIndex - 1;
+        s32 diff = a2 - pWork->poseRow;
+
+        if (diff == last) {
+            pWork->moveStep = 3;
+        } else if (diff + last == 0) {
+            pWork->moveStep = 4;
+        } else if (diff > 0) {
+            pWork->moveStep = 1;
+        } else if (diff < 0) {
+            pWork->moveStep = 2;
+        }
+        *(u64 *)&pWork->animValue = 0x4040000000000000ULL;
+        pWork->poseRow = a2;
+    }
+}
+
 #endif
 
 #endif
@@ -118,7 +140,16 @@ s32 itfPanelMapSelectTaskAbsent()
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 itfPanelMapSelectTaskAbsent()
+{
+    return gfdTaskFindByName("ITF_MPW_SELECT_SIMPLE") == NULL;
+}
+#else
 INCLUDE_ASM(itfPanelMapSelectTaskAbsent);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfPanelMapSetSelectNo);
@@ -194,7 +225,20 @@ u32 *itfItemSelect::Delete()
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/19 words differ
+u32 *itfItemSelect::Delete()
+{
+    this->~itfItemSelect();
+    if (this != nullptr) {
+        return ((u32 *(*)(itfItemSelectParent *, itfItemSelect *))m_pParent->pEntry->pFunc)(m_pParent, this);
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(_ZN13itfItemSelect6DeleteEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN13itfItemSelect11GetTypeInfoEv);

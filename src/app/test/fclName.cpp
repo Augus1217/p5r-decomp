@@ -3,6 +3,9 @@
 #include "app/camp/cmpDrawRate.h"
 #include "app/camp/cmpDraw.h"
 #include "app/system/shared/shdPrimitive.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(fclNameEntryInitInput);
 INCLUDE_ASM(fclNameEntryCountInputChars);
@@ -29,7 +32,16 @@ s64 fclNameEntryStartCheck(void)
     return fclNameEntryStart(1);
 }
 
+#ifdef NON_MATCHING
+// 2/9 words differ
+char existNameEntry(void)
+{
+    return gfdTaskFindByName((char *)"name_entry") != nullptr;
+}
+#else
 INCLUDE_ASM(existNameEntry);
+#endif
+
 INCLUDE_ASM(_ZN15fclNameEntryRefD1Ev);
 INCLUDE_ASM(_ZN15fclNameEntryRefD0Ev);
 INCLUDE_ASM(_ZN15fclNameEntryRef7GetListEv);
@@ -81,10 +93,78 @@ void fclNameEntryDrawResult(fclNameEntryResultWork *a0, s32 a1, u8 a2, u8 a3)
     v[3].rgba = colorC;
     shdIm2DRenderPrimitiveG4(4, v, 4, 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 64/100 words differ
+void fclNameEntryDrawResult(fclNameEntryResultWork *a0, s32 a1, u8 a2, u8 a3)
+{
+    gfdIm2DVertexG4 vtx[4];
+    s32 color;
+
+    if ((u32)a0->state < 6)
+    {
+        color = (a1 << 24) | (a2 << 16) | (a3 << 8);
+        vtx[0].x = 1110.0f;
+        vtx[0].y = 658.5f;
+        vtx[0].z = 0.0f;
+        vtx[0].rgba = color;
+        vtx[1].x = 1950.0f;
+        vtx[1].y = 351.0f;
+        vtx[1].z = 0.0f;
+        vtx[1].rgba = color | 203;
+        vtx[2].x = 1050.0f;
+        vtx[2].y = 1110.0f;
+        vtx[2].z = 0.0f;
+        vtx[2].rgba = color;
+        vtx[3].x = 1950.0f;
+        vtx[3].y = 1110.0f;
+        vtx[3].z = 0.0f;
+        vtx[3].rgba = color | 255;
+    }
+    else
+    {
+        f32 rate = cmpDrawCalcRate(a0->fadeTime, 0.0f, 5.0f, 1);
+
+        color = (a1 << 24) | (a2 << 16) | (a3 << 8);
+        vtx[0].x = 1110.0f;
+        vtx[0].y = 658.5f;
+        vtx[0].z = 0.0f;
+        vtx[0].rgba = color;
+        vtx[1].x = 1950.0f;
+        vtx[1].y = 351.0f;
+        vtx[1].z = 0.0f;
+        vtx[1].rgba = color | (s32)cmpDrawCalcBlend(203.0f, 0.0f, rate);
+        vtx[2].x = 1050.0f;
+        vtx[2].y = 1110.0f;
+        vtx[2].z = 0.0f;
+        vtx[2].rgba = color;
+        vtx[3].x = 1950.0f;
+        vtx[3].y = 1110.0f;
+        vtx[3].z = 0.0f;
+        vtx[3].rgba = color | (s32)cmpDrawCalcBlend(255.0f, 0.0f, rate);
+    }
+    shdIm2DRenderPrimitiveG4(4, vtx, 4, 0);
+}
 #else
 INCLUDE_ASM(fclNameEntryDrawResult);
 #endif
 
+#endif
+
 INCLUDE_ASM(fclNameEntryUpdateResult);
-INCLUDE_ASM(ctbHandleCreate);
-INCLUDE_ASM(ctbHandleDestroy);
+_ctbHandle_t *ctbHandleCreate(void *pData, u32 size)
+{
+    u64 len = size;
+    u32 *pHandle = (u32 *)gfdMemAllocCore(len + 16);
+
+    *(u32 **)pHandle = pHandle + 4;
+    pHandle[2] = size >> 2;
+    gfdDevMemCopy(pHandle + 4, pData, len);
+    return (_ctbHandle_t *)pHandle;
+}
+
+void ctbHandleDestroy(_ctbHandle_t *handle)
+{
+    gfdMemFree(handle);
+}

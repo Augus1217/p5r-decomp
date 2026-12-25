@@ -3,6 +3,9 @@
 #include "app/calendar/cldScene.h"
 #include "app/camp/cmpDraw.h"
 #include "app/camp/cmpDrawEffect.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldDungeonResultStart);
 INCLUDE_ASM(royalDngResultUpdate);
@@ -12,7 +15,16 @@ s32 fldDungeonResultIsIdle(void)
     return fldDungeonResultTask == NULL;
 }
 
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 itfDungeonResultCheckActive(void)
+{
+    return gfdTaskFindByName("dungeon result") != NULL;
+}
+#else
 INCLUDE_ASM(itfDungeonResultCheckActive);
+#endif
+
 char *fldDungeonResultStartScript(fldModelInfo *a0)
 {
     return (char *)fldDungeonResultStart(0, (u32)a0->dungeonId, (u32)a0->resultId);
@@ -54,7 +66,11 @@ void fldDungeonResultSetMvpStub()
 INCLUDE_ASM(fldDungeonResultAddBonus);
 INCLUDE_ASM(fldDungeonResultSetExp);
 INCLUDE_ASM(btlResultLvUpSeqRun);
-INCLUDE_ASM(fldFilterFree);
+void fldFilterFree(gfdTask *a0)
+{
+    gfdMemFree(a0->workData);
+}
+
 INCLUDE_ASM(fldGameDataGet_0);
 INCLUDE_ASM(fldDungeonResultUpdateCharaAnim);
 INCLUDE_ASM(fldDungeonResultUpdateCharaAnimSimple);

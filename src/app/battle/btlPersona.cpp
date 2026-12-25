@@ -11,12 +11,22 @@
 #include "app/data/datPersona.h"
 #include "app/shared/shdPersona.h"
 #include "target/core/src/math/gfdMath.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(btlPersonaDeleteCreate);
 INCLUDE_ASM(btlResultPsOverflowStart2);
 INCLUDE_ASM(stCombineTogetherMain);
 INCLUDE_ASM(btlPersonaDeleteDestroy);
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 btlPersonaDeleteIsDone(void)
+{
+    return gfdTaskFindByName("BTL_PERSONA_STOCK_FULL") == nullptr;
+}
+#else
 INCLUDE_ASM(btlPersonaDeleteIsDone);
+#endif
+
 INCLUDE_ASM(_ZN9btlRefSet8GetTableEv);
 INCLUDE_ASM(btlPersonaDeleteLoad);
 INCLUDE_ASM(btlSpriteTaskDestroy);
@@ -92,6 +102,7 @@ s32 btlPersonaDeleteUpdate(btlPersonaDeleteUpdateWork *a0)
     shdPersonaStatusInitDisp(panel, 1, work, 0);
     return 1;
 }
+
 #else
 INCLUDE_ASM(btlPersonaDeleteUpdate);
 #endif
@@ -111,6 +122,7 @@ void cmpDrawFadeOverlay(s64 a0, cmpFadeOverlayWork *a1)
         gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
     }
 }
+
 #else
 INCLUDE_ASM(cmpDrawFadeOverlay);
 #endif
@@ -147,6 +159,7 @@ void lineDraw(f32 a1, f32 a2)
     cmpDrawSet2DVertexG4(&vertices[6], 367.0f - ny, nz + 375.0f, 0.0f, 0, 0, 0, 0);
     shdIm2DRenderIndexedPrimitiveG4_native(shdPrimCurrentRenderPrio(), 3, vertices, 7, indices, 12, 0);
 }
+
 #else
 INCLUDE_ASM(lineDraw);
 #endif

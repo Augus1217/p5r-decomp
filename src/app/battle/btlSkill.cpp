@@ -49,7 +49,44 @@ INCLUDE_ASM(_ZN3btl5Skill3Cut5CloneEcc);
 INCLUDE_ASM(_ZNK3btl5Skill3Cut7IsReadyEv);
 INCLUDE_ASM(_ZN3btl5Skill3Cut9AlignmentEPNS_7PackageEN3gfw12SmartPointerINS_4UnitEEES7_);
 INCLUDE_ASM(_ZN3btl5Skill8TimelineC1EN3gfw12SmartPointerINS0_3CutEEENS3_INS_6ActionEEES7_PK20datSkillEfficacy_tagfj);
+#ifdef NON_MATCHING
+// 43/71 words differ
+gfw::SmartPointer<> *btlSkillResetActionPointer(gfw::SmartPointer<> *pThis, const gfw::SmartPointer<> *pOther)
+{
+    if (pOther == pThis)
+    {
+        return pThis;
+    }
+    if (pOther->m_p == pThis->m_p)
+    {
+        pThis->Remove();
+    }
+    else if (!pThis->Remove() && pThis->m_p != nullptr)
+    {
+        delete (btl::Skill *)pThis->m_p;
+        pThis->m_p = nullptr;
+        pThis->Remove();
+    }
+    gfw::SmartPointerBase *head = const_cast<gfw::SmartPointer<> *>(pOther);
+    if (head->m_pNext != nullptr)
+    {
+        pThis->m_pPrev = head;
+        pThis->m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = pThis;
+        head->m_pNext = pThis;
+    }
+    else
+    {
+        head->m_pNext = pThis;
+        pThis->m_pPrev = head;
+    }
+    pThis->m_p = pOther->m_p;
+    return pThis;
+}
+#else
 INCLUDE_ASM(btlSkillResetActionPointer);
+#endif
+
 INCLUDE_ASM(_ZN3btl5Skill8TimelineD1Ev);
 INCLUDE_ASM(_ZN3btl5Skill8TimelineD0Ev);
 INCLUDE_ASM(_ZN3btl5Skill8Timeline7CleanupEPNS_7PackageE);

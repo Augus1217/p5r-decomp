@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/partypanel/btlParty.h"
 #include "app/kernel/fldInput.h"
+#include "app/battle/btlStruct.h"
+#include "app/battle/gui/btlGui.h"
 
 void btlGuiInputDisable(btlGuiInput *a0)
 {

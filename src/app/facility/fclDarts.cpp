@@ -143,7 +143,30 @@ void fclDartsBatonTouchUpdateTweens(void *pState, f32 delta)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/48 words differ
+void fclDartsBatonTouchUpdateTweens(void *pState, f32 delta)
+{
+    fldMissionAcceTween *tweens = reinterpret_cast<fldMissionAcceTween *>(static_cast<fclDartsRankDrawState *>(pState)->unk60);
+
+    btlMissionAcceTweenUpdate(&tweens[0], delta);
+    btlMissionAcceTweenUpdate(&tweens[1], delta);
+    btlMissionAcceTweenUpdate(&tweens[3], delta);
+    btlMissionAcceTweenUpdate(&tweens[4], delta);
+    btlMissionAcceTweenUpdate(&tweens[5], delta);
+    btlMissionAcceTweenUpdate(&tweens[6], delta);
+    btlMissionAcceTweenUpdate(&tweens[9], delta);
+    btlMissionAcceTweenUpdate(&tweens[7], delta);
+    btlMissionAcceTweenUpdate(&tweens[10], delta);
+    btlMissionAcceTweenUpdate(&tweens[8], delta);
+    btlMissionAcceTweenUpdate(&tweens[11], delta);
+    btlMissionAcceTweenUpdate(&tweens[12], delta);
+    btlMissionAcceTweenUpdate(&tweens[16], delta);
+}
+#else
 INCLUDE_ASM(fclDartsBatonTouchUpdateTweens);
+#endif
+
 #endif
 
 #endif

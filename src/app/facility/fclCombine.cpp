@@ -211,8 +211,40 @@ void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *a1)
     fclIconInfo *pIcon = a1->pIcon;
     fclCmbRootDrawIconPanel(pIcon, 0x56, fclCmbRootGetDrawTarget(), 0.0f, 0.0f);
 }
+
+#else
+#ifdef NON_MATCHING
+// 22/36 words differ
+void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *a1)
+{
+    if (gfdTaskFindByName("fclCombine") == nullptr)
+    {
+        return;
+    }
+    if ((a1->enabled & 1) == 0)
+    {
+        return;
+    }
+    if (!shdPersonaStatusChkEnabled(a1->pStatusTask))
+    {
+        return;
+    }
+    if (shdPersonaStatusChkFlag27(a1->pStatusTask))
+    {
+        return;
+    }
+    fclCombineResultCursorWork *pWork = (fclCombineResultCursorWork *)a1->pFlags;
+    if (pWork->cursorIndex != pWork->entryCount - 1)
+    {
+        return;
+    }
+    fclIconInfo *pIcon = a1->pIcon;
+    fclCmbRootDrawIconPanel(pIcon, 0x56, fclCmbRootGetDrawTarget(), 0.0f, 0.0f);
+}
 #else
 INCLUDE_ASM(fclCombineRenderCallbackLow);
+#endif
+
 #endif
 
 #endif

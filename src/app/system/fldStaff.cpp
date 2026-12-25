@@ -1,8 +1,19 @@
 #include "include_asm.h"
 #include "app/system/fldStaff.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(gameTaskIsFinished);
-INCLUDE_ASM(gameMovieTaskIsFinished);
+bool gameMovieTaskIsFinished(gfdTask *a1)
+{
+    if (a1 == nullptr || !gfdTaskExist(a1))
+    {
+        return true;
+    }
+    u16 *pFlags = (u16 *)&a1->workData->flags;
+    return pFlags[1] > 1;
+}
+
 INCLUDE_ASM(fldStaffRollTaskRequestEnd);
 INCLUDE_ASM(fldStaffRollTaskGetProgress);
 INCLUDE_ASM(fldStaffRollTaskLockInput);

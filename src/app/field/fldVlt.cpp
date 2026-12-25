@@ -17,8 +17,21 @@ gfdTask *fldVltFilterStart(gfdTask *a1)
     *pWork = 0x46564C46;
     return gfdTaskStartCore(a1, "fld_vlt_filter", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldVltFilterUpdate, NULL, fldVltFilterFree, pWork, NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/32 words differ
+gfdTask *fldVltFilterStart(gfdTask *a1)
+{
+    u32 *pWork = static_cast<u32 *>(gfdMemCalloc(1, 32));
+
+    *pWork = 0x46564C46;
+    return gfdTaskStartCore(a1, "fld_vlt_filter", 8, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(fldVltFilterUpdate), nullptr, fldVltFilterFree, pWork, nullptr);
+}
 #else
 INCLUDE_ASM(fldVltFilterStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldVltFilterUpdate);
@@ -50,7 +63,20 @@ void fldVltFilterRemove(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/10 words differ
+void fldVltFilterRemove(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_vlt_filter");
+
+    if (pTask) {
+        gfdTaskKill(pTask);
+    }
+}
+#else
 INCLUDE_ASM(fldVltFilterRemove);
+#endif
+
 #endif
 
 #endif

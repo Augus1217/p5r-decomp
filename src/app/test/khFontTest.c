@@ -7,10 +7,22 @@ INCLUDE_ASM(khMypalaceGetEntryFlag);
 INCLUDE_ASM(khFontTestGetItemKind);
 INCLUDE_ASM(khFontTestGetItemPrice);
 INCLUDE_ASM(subAreaGetName);
-INCLUDE_ASM(msnOrnamentGetCount);
+s32 msnOrnamentGetCount(void)
+{
+    u8 *p = msnOrnamentTable + ((u32 *)msnOrnamentTable)[4];
+
+    return ((u32 *)p)[2];
+}
+
 INCLUDE_ASM(msnSubTableGetEntry);
 INCLUDE_ASM(gameDataGetWeaponOrnamentInfo);
-INCLUDE_ASM(msnAwardGetCount);
+s32 msnAwardGetCount(void)
+{
+    u8 *p = awardMissionTable + ((u32 *)awardMissionTable)[4];
+
+    return ((u32 *)p)[2];
+}
+
 INCLUDE_ASM(msnAwardGetKind);
 INCLUDE_ASM(msnDataGetAwardValue);
 INCLUDE_ASM(awardGetTargetCount);

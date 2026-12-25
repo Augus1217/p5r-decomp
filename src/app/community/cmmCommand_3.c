@@ -39,7 +39,10 @@ s64 cmmCommand_GET_DUNGEON_INVITE_CHAT(void)
 
 INCLUDE_ASM(cmmChatInviteStart);
 INCLUDE_ASM(cmmChatInviteLoad);
-INCLUDE_ASM(fldLocalNop_1);
+void fldLocalNop_1()
+{
+}
+
 INCLUDE_ASM(cmmCommand_GET_PM_CHAT_INVITE_TYPE);
 s64 cmmCommand_CHECK_PUBLIC_HOLIDAY_NEXTDAY(void)
 {

@@ -38,4 +38,7 @@ void btlResultFriendPsLvUpRenderCallback(void *pData, btlResultFriendPsLvUpRende
     j_cmpDrawResetStateCurrentPrio((s64)state);
 }
 
-INCLUDE_ASM(btlResultIsUpdateSkipped);
+s32 btlResultIsUpdateSkipped(btlResultUpdateSkipArg *a0)
+{
+    return (a0->pState->flags >> 4) & 1;
+}

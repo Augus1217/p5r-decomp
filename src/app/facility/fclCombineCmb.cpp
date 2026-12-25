@@ -2,6 +2,7 @@
 #include "app/facility/fclCombineCmb.h"
 #include "app/kernel/fldInput_2.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(fclCombineSetupList);
 INCLUDE_ASM(fclCombineClearStockFlag);
@@ -14,8 +15,18 @@ char fclCmbCpdCheckEnd(void)
 {
     return gfdTaskFindByName("fclCmbGall") == nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/9 words differ
+char fclCmbCpdCheckEnd(void)
+{
+    return gfdTaskFindByName("fclCmbGall") == nullptr;
+}
 #else
 INCLUDE_ASM(fclCmbCpdCheckEnd);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN14fclCmbGallList7GetListEv);
@@ -37,8 +48,18 @@ s32 fclCmbHighSpreadCheckEnd(void)
 {
     return gfdTaskFindByName("fclCmbHighSpread") == nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 fclCmbHighSpreadCheckEnd(void)
+{
+    return gfdTaskFindByName("fclCmbHighSpread") == nullptr;
+}
 #else
 INCLUDE_ASM(fclCmbHighSpreadCheckEnd);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN13fclScrollList7GetListEv);
@@ -84,8 +105,18 @@ s32 fclCmbLowSpreadCheckEnd(void)
 {
     return gfdTaskFindByName("fclCmbLowSpread") == nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 fclCmbLowSpreadCheckEnd(void)
+{
+    return gfdTaskFindByName("fclCmbLowSpread") == nullptr;
+}
 #else
 INCLUDE_ASM(fclCmbLowSpreadCheckEnd);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN16fclLowSpreadTask7GetInfoEv);

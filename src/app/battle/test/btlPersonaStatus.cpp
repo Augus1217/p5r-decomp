@@ -27,7 +27,16 @@ void btlPersonaStatusSetFlagB(btlPersonaStatusHolder *a0, char a1)
     *(u8 *)(a0->pStatusData + 61) = a1 & 1;
 }
 
+#ifdef NON_MATCHING
+// 2/12 words differ
+char btlPersonaStatusCheckExist(void)
+{
+    return gfdTaskFindByName("btl Persona Status task") != nullptr;
+}
+#else
 INCLUDE_ASM(btlPersonaStatusCheckExist);
+#endif
+
 INCLUDE_ASM(btlPersonaDeleteNoop);
 void btlDrawBackdrop(s64 a0, btlBackdrop *a1)
 {

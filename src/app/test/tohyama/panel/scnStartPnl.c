@@ -154,24 +154,61 @@ INCLUDE_ASM(todoSelectHoukago);
 #endif
 
 INCLUDE_ASM(sceneStartPanelDispCB);
-INCLUDE_ASM(cmmSuddenDeathUpdateEveryDay);
+void cmmSuddenDeathUpdateEveryDay()
+{
+}
 
 void setFlagSuddenDeath(s32 arg)
 {
 }
 
-INCLUDE_ASM(cmmSuddenDeathResetFlag);
-INCLUDE_ASM(cmmSuddenDeathIncCount);
-INCLUDE_ASM(cmmDecSuddenDeathCount);
-INCLUDE_ASM(cmmDec2SuddenDeathCount);
+void cmmSuddenDeathResetFlag()
+{
+}
+
+void cmmSuddenDeathIncCount()
+{
+}
+
+void cmmDecSuddenDeathCount()
+{
+}
+
+void cmmDec2SuddenDeathCount(s32 s64, s32)
+{
+}
+
 INCLUDE_ASM(chkSnsMenu);
-INCLUDE_ASM(cmmSetSuddenDeathCount);
-INCLUDE_ASM(cmmChkSuddenDeathDoubt);
-INCLUDE_ASM(cmmChkSuddenDeath);
-INCLUDE_ASM(scrLifesimSetImageNop);
-INCLUDE_ASM(scrLifesimShowBustupNop);
-INCLUDE_ASM(scrLifesimHideBustupNop);
-INCLUDE_ASM(scrLifesimMouseAnimEnableNop);
+void cmmSetSuddenDeathCount(s32 s64, s32)
+{
+}
+
+s32 cmmChkSuddenDeathDoubt()
+{
+    return 0;
+}
+
+s32 cmmChkSuddenDeath()
+{
+    return 0;
+}
+
+void scrLifesimSetImageNop(s32 s64, s32)
+{
+}
+
+void scrLifesimShowBustupNop(s32 s64, s32, s32, s32, s32)
+{
+}
+
+void scrLifesimHideBustupNop()
+{
+}
+
+void scrLifesimMouseAnimEnableNop(s32 s64, bool)
+{
+}
+
 #ifdef NON_MATCHING
 // 13/30 words differ
 s64 itfStartTutorialLoad(gfdTask *a0)

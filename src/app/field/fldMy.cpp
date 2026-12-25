@@ -168,6 +168,21 @@ u32 *fldObjDelete(fldScrPuzzleObject *a0)
     }
     return nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/596 words differ
+u32 *fldObjDelete(fldScrPuzzleObject *a0)
+{
+    a0->~fldScrPuzzleObject();
+    if (a0)
+    {
+        return ((u32 * (*)(fldObjFieldsHandle *, fldScrPuzzleObject *)) a0->m_pHandle->pSlot->pCallback)(a0->m_pHandle, a0);
+    }
+    return nullptr;
+}
 #else
 INCLUDE_ASM(fldObjDelete);
+#endif
+
 #endif

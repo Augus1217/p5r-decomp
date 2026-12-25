@@ -13,11 +13,40 @@ void callInitRead(void *pData)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/24 words differ
+void callInitRead(void *pData)
+{
+    void *pWork = gfdMemCalloc(1, 16);
+
+    gfdTaskStartCore(NULL, "InitRead", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))initReadTaskUpdate, NULL, initReadShutdown, pWork, NULL);
+}
+#else
 INCLUDE_ASM(callInitRead);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+char checkInitRead(void)
+{
+    return gfdTaskFindByName("InitRead") != NULL;
+}
+#else
 INCLUDE_ASM(checkInitRead);
+#endif
+
+#ifdef NON_MATCHING
+// 2/8 words differ
+void exitInitRead(void)
+{
+    gfdTaskKill(gfdTaskFindByName("InitRead"));
+}
+#else
 INCLUDE_ASM(exitInitRead);
+#endif
+
 INCLUDE_ASM(initReadTaskUpdate);
 INCLUDE_ASM(initReadShutdown);
 void appSetLangId(s32 langId)
@@ -53,8 +82,31 @@ bool appIsLangIdLatin(void)
     }
     return latin;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+bool appIsLangIdLatin(void)
+{
+    switch (*appLangIdPtr)
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        return true;
+    case 6:
+        return true;
+    default:
+        return false;
+    }
+}
 #else
 INCLUDE_ASM(appIsLangIdLatin);
+#endif
+
 #endif
 
 #endif

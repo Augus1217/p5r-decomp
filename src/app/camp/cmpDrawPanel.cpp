@@ -49,8 +49,21 @@ s64 gameProcOption::GetEntry()
 
     return (s64)(data + ((u32 *)data)[4] + (u64)index * stride + 32);
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/16 words differ
+s64 gameProcOption::GetEntry()
+{
+    u8 *data = (u8 *)royalMypalaceMsnData.pData;
+    u8 *entries = data + ((u32 *)data)[4];
+
+    return (s64)(entries + (u64)(u32)(u64)this * 28 + 32);
+}
 #else
 INCLUDE_ASM(_ZN14gameProcOption8GetEntryEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(msnDataGetVideoTrackCount);
