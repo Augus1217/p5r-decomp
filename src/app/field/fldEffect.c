@@ -3,10 +3,79 @@
 #include "app/shared/shdPersona.h"
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
 #include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/graphics/effect/epl/gfdEPL.h"
 
 INCLUDE_ASM(fldEPLCreateClone);
+#ifdef NON_MATCHING
+// 53/78 words differ
+gfdTask *fldEPLCreateRefer(gfdTask *parent, gfdEPL *pEPL, gfdNode *pBaseNode, _VmathVector3 *pOfs, f32 life)
+{
+    fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)gfdMemCalloc(1, 192);
+    pWork->unk0[0] = 0x4c;
+    pWork->unk0[1] = 0x50;
+    pWork->unk0[2] = 0x45;
+    pWork->unk0[3] = 0x46;
+    gfdTask *pTask = gfdTaskStartCore(parent, "fld_epl", 8, 0, 0, 0, fldEPLUpdate, NULL, fldEPLTask, pWork, NULL);
+    if (pBaseNode == NULL)
+    {
+        pBaseNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
+    }
+    gfdNode *pNode = gfdNodeCreate();
+    pWork->color = -1;
+    pWork->speed = 1.0f;
+    pWork->rot.z = 1.0f;
+    pWork->flags |= 8;
+    pWork->pNode = pNode;
+    pWork->pos.x = 0;
+    pWork->pos.y = 0;
+    pWork->pos.z = 0;
+    pWork->pos.w = 1.0f;
+    pWork->delay = life;
+    pWork->pParent = (s64)pBaseNode;
+    pWork->rot.x = 1.0f;
+    pWork->rot.y = 1.0f;
+    if (pOfs != NULL)
+    {
+        pWork->scaleX = pOfs->x;
+        pWork->scaleY = pOfs->y;
+        pWork->scaleZ = pOfs->z;
+    }
+    fldEPLUpdateWork *pReferWork = (fldEPLUpdateWork *)pTask->workData;
+    gfdEPLAddRef(pEPL);
+    gfdEPLReset(pEPL);
+    pReferWork->pEpl = pEPL;
+    pReferWork->flags |= 0x80;
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldEPLCreateRefer);
-INCLUDE_ASM(fldEPLStart);
+#endif
+
+void fldEPLStart(gfdTask *id)
+{
+    fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
+    if (pWork->flags & 0x20)
+    {
+        if (pWork->flags & 1)
+        {
+            pWork->state = 1;
+            if (pWork->flags & 0x100)
+            {
+                gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(0), (gfdObject *)pWork->pEpl);
+                pWork->flags &= ~0x100;
+            }
+            gfdEPLReset(pWork->pEpl);
+        }
+        pWork->flags &= ~0x20;
+    }
+    pWork->flags |= 2;
+}
+
 INCLUDE_ASM(fldEPLTaskStopUpdate);
 s64 fldEPLRelease(gfdTask *result)
 {
@@ -35,6 +104,7 @@ char fldEPLCheckReady(gfdTask *id)
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
     return pWork->flags & 1;
 }
+
 #else
 INCLUDE_ASM(fldEPLCheckReady);
 #endif
@@ -45,20 +115,83 @@ char fldEPLCheckRun(gfdTask *id)
     return pWork->state > 1;
 }
 
-INCLUDE_ASM(fldEPLSetBaseNode);
+void fldEPLSetBaseNode(gfdTask *id, gfdNode *pNode)
+{
+    fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
+    if (pNode == NULL)
+    {
+        pNode = (gfdNode *)gfdRenderGetState(0)->pRootNode;
+    }
+    pWork->pParent = (s64)pNode;
+    if (pWork->flags & 1)
+    {
+        gfdNodeAttachChild(pNode, pWork->pNode);
+    }
+}
+
 void fldEPLSetFollowNode(gfdTask *id, gfdNode *pNode)
 {
     ((fldEPLUpdateWork *)id->workData)->pRoot = pNode;
 }
 
+#ifdef NON_MATCHING
+// 14/21 words differ
+void fldEPLSetOffset(gfdTask *id, _VmathVector3 *pOfs)
+{
+    fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
+    pWork->scaleX = pOfs->x;
+    pWork->scaleY = pOfs->y;
+    pWork->scaleZ = pOfs->z;
+    if (pWork->flags & 1)
+    {
+        gfdNodeSetTranslate(pWork->pNode, (_VmathVector3 *)&pWork->scaleX);
+        j_gfdNodeEvaluateTransformHierarchy(pWork->pNode);
+    }
+}
+#else
 INCLUDE_ASM(fldEPLSetOffset);
+#endif
+
 void *fldEPLGetWork(fldEPLTaskHandle *a0)
 {
     return a0->pData + 64;
 }
 
+#ifdef NON_MATCHING
+// 9/9 words differ
+void fldEPLSetRotate(gfdTask *id, _VmathQuat *pRot)
+{
+    fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
+    pWork->pos.x = pRot->x;
+    pWork->pos.y = pRot->y;
+    pWork->pos.z = pRot->z;
+    pWork->pos.w = pRot->w;
+    if (pWork->flags & 1)
+    {
+        gfdNodeSetRotate(pWork->pNode, (_VmathQuat *)&pWork->pos);
+    }
+}
+#else
 INCLUDE_ASM(fldEPLSetRotate);
+#endif
+
+#ifdef NON_MATCHING
+// 9/12 words differ
+void fldEPLSetScale(gfdTask *id, _VmathVector3 *pScale)
+{
+    fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)id->workData;
+    pWork->rot.x = pScale->x;
+    pWork->rot.y = pScale->y;
+    pWork->rot.z = pScale->z;
+    if (pWork->flags & 1)
+    {
+        gfdNodeSetScale(pWork->pNode, (_VmathVector3 *)&pWork->rot);
+    }
+}
+#else
 INCLUDE_ASM(fldEPLSetScale);
+#endif
+
 INCLUDE_ASM(fldEPLSetPosition);
 INCLUDE_ASM(fldEPLSetColor);
 void fldEPLSetSpeed(gfdTask *id, f32 speed)

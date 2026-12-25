@@ -6,7 +6,15 @@
 #include "app/event/evtMover.h"
 
 INCLUDE_ASM(evtCommandRequest_CAMERA_SET_EVTCMR);
-INCLUDE_ASM(evtMoverFadeUpdate);
+bool evtMoverFadeUpdate(evtMoverTaskContext *a_pTask)
+{
+    utlMoverWork_s **ppMover = a_pTask->pWork;
+    bool isRunning = evtMoverUpdate(*ppMover) != 2;
+
+    a_pTask->pFadeObj->status = (u8)((1.0f - utlMoverGetRatio(*ppMover)) * 255.0f);
+    return isRunning;
+}
+
 void evtMoverReleaseSlot(evtTask *a0)
 {
     evtTextureState *pTextureState = a0->pShakeFrame->pTextureState;

@@ -151,6 +151,7 @@ s32 datAnalyzeGetRank(u16 id)
     }
     return rank;
 }
+
 #else
 INCLUDE_ASM(datAnalyzeGetRank);
 #endif
@@ -167,7 +168,22 @@ void datAnalyzeSetFlag(u16 id, bool on)
     }
 }
 
+#ifdef NON_MATCHING
+// 8/20 words differ
+s32 datAnalyzeCheckBit(u32 bit)
+{
+    datAnalyze *analyze;
+
+    if (cmmFuncIsEnable(21)) {
+        return 1;
+    }
+    analyze = datGetAnalyze();
+    return (analyze->flagBits[(bit >> 5) & 0x7FF] >> bit) & 1;
+}
+#else
 INCLUDE_ASM(datAnalyzeCheckBit);
+#endif
+
 INCLUDE_ASM(datAnalyzeCheckAll);
 INCLUDE_ASM(btlRunPhase30);
 INCLUDE_ASM(btlRunPhase21);

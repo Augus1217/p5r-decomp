@@ -6,8 +6,24 @@
 #include "target/core/src/utility/gfdDelayedProc.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/animation/gfdAnimationController.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/graphics/gfdCmdBuffer.h"
+#include "target/core/src/graphics/gfdGeometry.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/ps3/src/job/gfdThreadJob.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
-INCLUDE_ASM(gfdMeshEmptyCreate);
+gfdMeshEmpty *gfdMeshEmptyCreate(void)
+{
+    gfdMesh *pMesh = (gfdMesh *)gfdMemAllocCore(sizeof(gfdMesh));
+
+    gfdDevMemSetZero(pMesh, sizeof(gfdMesh));
+    gfdObjectInitialize(&pMesh->object, 2);
+    gfdAtomicIncrement(&pMesh->refCount.w[0]);
+    return (gfdMeshEmpty *)pMesh;
+}
+
 #ifdef NON_MATCHING
 // 4/24 words differ
 void gfdMeshReleaseDelayed(gfdMesh *pMesh)
@@ -52,7 +68,21 @@ void gfdMeshRelease(gfdMesh *pMesh)
 INCLUDE_ASM(gfdMeshRelease);
 #endif
 
+#ifdef NON_MATCHING
+// 5/18 words differ
+void gfdMeshReleaseDelayedAsync(gfdMesh *pMesh)
+{
+    if (gfdAtomicDecrement(&pMesh->refCount.w[0]) == 0)
+    {
+        u32 delayFrame = gfdDelayedProcGetDelayFrame();
+
+        gfdDelayedProcEnqueue(pMesh, (u64)gfdMeshDestroy, delayFrame);
+    }
+}
+#else
 INCLUDE_ASM(gfdMeshReleaseDelayedAsync);
+#endif
+
 INCLUDE_ASM(gfdMeshDestroy);
 gfdMesh *gfdMeshClone(gfdMesh *pSrc)
 {
@@ -141,6 +171,7 @@ void gfdMeshSetLightVisibleEnable(gfdMesh *pMesh, char enable)
     }
     pMesh->flags = (pMesh->flags & 0xFFFEFFFF) | bit;
 }
+
 #else
 INCLUDE_ASM(gfdMeshSetLightVisibleEnable);
 #endif
@@ -235,8 +266,48 @@ void gfdMeshSetBlendEnable(gfdMesh *pMesh, char enable)
     }
 }
 
-INCLUDE_ASM(gfdMeshSetBlendFunc);
-INCLUDE_ASM(gfdMeshSetDepth);
+void gfdMeshSetBlendFunc(gfdMeshInstance *a0, s16 a1, s16 a2, s16 a3, s16 a4)
+{
+    gfdMeshGeometryList *pList = a0->pGeometryList;
+
+    if (pList != NULL)
+    {
+        s32 num = pList->geometryCount;
+
+        if (num >= 1)
+        {
+            gfdGeometryBlendFunc **ppGeometry = (gfdGeometryBlendFunc **)pList->pGeometries;
+
+            do
+            {
+                gfdGeometrySetBlendFunc(*ppGeometry++, a1, a2, a3, a4);
+            } while (--num);
+        }
+    }
+}
+
+void gfdMeshSetDepth(gfdMesh *pMesh, char test, char write)
+{
+    gfdMeshGeometryList *pList = (gfdMeshGeometryList *)pMesh->geometryArray;
+
+    if (pList != NULL)
+    {
+        s32 num = pList->geometryCount;
+
+        if (num >= 1)
+        {
+            gfdGeometry **ppGeometry = (gfdGeometry **)pList->pGeometries;
+            char depthTest = test & 1;
+            char depthWrite = write & 1;
+
+            do
+            {
+                gfdGeometrySetDepth(*ppGeometry++, depthTest, depthWrite);
+            } while (--num);
+        }
+    }
+}
+
 void gfdMeshSetMaterialFlags(gfdMesh *pMesh, u32 flags)
 {
     gfdMesh_tag_40_t *materialArray;
@@ -317,7 +388,26 @@ void gfdMeshClearMaterialFlags2(gfdMesh *pMesh, u16 flags2)
 }
 
 INCLUDE_ASM(gfdMeshSetMaterialColor);
-INCLUDE_ASM(gfdMeshSetMaterialColorOp);
+void gfdMeshSetMaterialColorOp(gfdMesh *pMesh, u8 op)
+{
+    gfdMesh_tag_40_t *materialArray = pMesh->materialArray;
+
+    if (materialArray != NULL)
+    {
+        s32 num = materialArray->numMaterials;
+
+        if (num >= 1)
+        {
+            gfdMaterialObject **ppMaterial = (gfdMaterialObject **)materialArray->pMaterials;
+
+            do
+            {
+                gfdMaterialSetColorOp(*ppMaterial++, op);
+            } while (--num);
+        }
+    }
+}
+
 INCLUDE_ASM(gfdMeshLoad);
 #ifdef NON_MATCHING
 // 1/25 words differ
@@ -330,13 +420,40 @@ gfdMesh *gfdMeshStreamRead(gfdStream *pStream)
     gfdMeshStreamReadInside(pStream, pMesh, 0);
     return pMesh;
 }
+
 #else
 INCLUDE_ASM(gfdMeshStreamRead);
 #endif
 
 INCLUDE_ASM(gfdMeshLoadFromFile);
 INCLUDE_ASM(gfdMeshLoadAsync);
+#ifdef NON_MATCHING
+// 3/25 words differ
+void gfdMeshLoadAsyncJob(gfdJobWork *pWork)
+{
+    gfdMesh *pMesh = ((gfdMesh **)pWork->userData)[0];
+    s64 path = pWork->userData[1];
+    s64 size = pWork->userData[2];
+    struct
+    {
+        s32 offset;
+        s32 size;
+        s64 path;
+    } params;
+    gfdStream *pStream;
+
+    params.path = path;
+    params.offset = 0;
+    params.size = (s32)size;
+    pStream = gfdStreamOpen(3, 1, (u64 *)&params);
+    gfdMeshStreamReadInside(pStream, pMesh, 0);
+    gfdStreamClose(pStream);
+    pMesh->refCount.w[1] &= 0x7FFFFFFF;
+}
+#else
 INCLUDE_ASM(gfdMeshLoadAsyncJob);
+#endif
+
 INCLUDE_ASM(gfdMeshLoadAsyncFromFile);
 INCLUDE_ASM(gfdMeshReadFileJob);
 INCLUDE_ASM(gfdMeshStreamReadInside);
@@ -346,7 +463,21 @@ char gfdMeshCheckPrepared(gfdMesh *pMesh)
     return (u32)pMesh->refCount.w[1] >> 30 == 0;
 }
 
-INCLUDE_ASM(gfdMeshSetDirty);
+void gfdMeshSetDirty(gfdMesh *pMesh, u32 mask)
+{
+    u32 bits;
+
+    if (mask != 0)
+    {
+        bits = (mask & 1) | (((mask >> 1) & 1) << 29);
+    }
+    else
+    {
+        bits = 1;
+    }
+    pMesh->refCount.w[1] |= bits;
+}
+
 void gfdMeshClearDirty(gfdMesh *pMesh, u32 mask)
 {
     if (mask)
@@ -355,7 +486,35 @@ void gfdMeshClearDirty(gfdMesh *pMesh, u32 mask)
     }
 }
 
-INCLUDE_ASM(gfdMeshCheckDirtied);
+bool gfdMeshCheckDirtied(gfdObject *pObject, u32 mask)
+{
+    gfdMesh *pMesh = (gfdMesh *)pObject;
+    u32 bits;
+
+    if (mask != 0)
+    {
+        bits = (((s32)(mask << 31) >> 31) & 5) | (((mask >> 1) & 1) << 29);
+    }
+    else
+    {
+        bits = 5;
+    }
+    if ((pMesh->refCount.w[1] & bits) != 0)
+    {
+        return true;
+    }
+    if ((bits & 1) != 0)
+    {
+        gfdMesh_tag_130_t *pSyncList = pMesh->pSyncList;
+
+        if (pSyncList != NULL && pSyncList->pOwner != 0)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
 INCLUDE_ASM(gfdMeshSetBoundingBox);
 INCLUDE_ASM(gfdMeshAnimInterpolatorAlloc);
 INCLUDE_ASM(gfdMeshCopyToAnimInterpolator);
@@ -392,7 +551,20 @@ INCLUDE_ASM(gfdMeshIsCloneable);
 
 #endif
 
-INCLUDE_ASM(gfdMeshResetPhysics);
+void gfdMeshResetPhysics(gfdMesh *pMesh, s32 resetIteration)
+{
+    gfdMesh_tag_90_t *physicsSector = pMesh->physicsSector;
+
+    if (physicsSector != NULL)
+    {
+        if (pMesh->hierarchy != NULL)
+        {
+            physicsSector->resetIteration = resetIteration;
+            pMesh->flags |= 0x10000000;
+        }
+    }
+}
+
 INCLUDE_ASM(gfdMeshResetEffects);
 INCLUDE_ASM(gfdMeshSetEffectSpeed);
 INCLUDE_ASM(gfdMeshDetachAllEffects);
@@ -441,17 +613,65 @@ gfdItemArray *gfdMeshAdditionalAnimationReleaseRange(gfdMeshAnimHolder *a0, s32 
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(gfdMeshAdditionalAnimationReleaseRange);
 #endif
 
 INCLUDE_ASM(gfdMeshCreateAttachmentObject);
-INCLUDE_ASM(gfdMeshAttachObject);
+s32 gfdMeshAttachObject(gfdMesh *pMesh, u32 helperID, gfdObject *pObject)
+{
+    gfdNode *pNode = gfdNodeFindByHelperID((gfdNodeHierarchy *)pMesh->hierarchy, helperID);
+
+    if (pNode == NULL)
+    {
+        pNode = pMesh->hierarchy;
+    }
+    gfdMeshCreateAttachmentObject(pMesh, pNode, pObject)->id = helperID;
+    return 1;
+}
+
 INCLUDE_ASM(gfdMeshAddAttachObject);
 INCLUDE_ASM(gfdMeshDetachObject);
 INCLUDE_ASM(gfdMeshReleaseAttachmentObject);
-INCLUDE_ASM(gfdMeshDetachAll);
+void gfdMeshDetachAll(gfdMesh *pMesh)
+{
+    gfdMesh_tag_130_t *pSyncList = pMesh->pSyncList;
+
+    if (pSyncList != NULL)
+    {
+        gfdMeshSyncAttachmentObject *p = pSyncList->pHead;
+
+        if (p != NULL)
+        {
+            do
+            {
+                gfdMeshSyncAttachmentObject *next = p->next;
+
+                gfdMeshReleaseAttachmentObject(pMesh, p);
+                p = next;
+            } while (p != NULL);
+            pSyncList = pMesh->pSyncList;
+        }
+        pSyncList->pHead = NULL;
+    }
+}
+
 INCLUDE_ASM(gfdMeshRegistSyncCallback);
 INCLUDE_ASM(gfdMeshEntrySyncObjectCallback);
-INCLUDE_ASM(gfdMeshEntrySyncNeckCallback);
+void gfdMeshEntrySyncNeckCallback(gfdMesh *pMesh, void *func, void *userdata)
+{
+    if (pMesh->pSyncList == NULL)
+    {
+        pMesh->pSyncList = (gfdMesh_tag_130_t *)gfdChipAllocCore(32);
+        gfdDevMemSetZero(pMesh->pSyncList, 32);
+    }
+
+    void **pBlock = (void **)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 16);
+
+    pBlock[0] = func;
+    pBlock[1] = userdata;
+    pMesh->pSyncList->pOwner = (s64)pBlock;
+}
+
 INCLUDE_ASM(gfdMeshLoadAsyncSubmit);

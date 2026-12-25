@@ -10,4 +10,7 @@ INCLUDE_ASM(_ZN3btl9BossTypeC23ReleaseFormationEntriesEP24btlBossCReleaseState_t
 INCLUDE_ASM(_ZN3btl9BossTypeC8GetPhaseEv);
 INCLUDE_ASM(_ZN3btl9BossTypeC15FinalizeEntriesEP25btlBossCFinalizeState_tag);
 INCLUDE_ASM(_ZN3btl9BossTypeCD0Ev);
-INCLUDE_ASM(_ZN3btl9BossTypeC10IsFinishedEv);
+s32 btl::BossTypeC::IsFinished()
+{
+    return 1;
+}

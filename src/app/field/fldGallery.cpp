@@ -35,10 +35,18 @@ INCLUDE_ASM(fldTweenUpdate);
 INCLUDE_ASM(fldGalleryTweenSetPreset);
 INCLUDE_ASM(fldGalleryBlockSetLayout);
 INCLUDE_ASM(fldTweenReset);
-INCLUDE_ASM(fldGalleryFlagSet);
+void fldGalleryFlagSet(u8 * a0, char a1)
+{
+    *a0 = a1 & 1;
+}
+
 INCLUDE_ASM(fldTweenStart);
 INCLUDE_ASM(fldGalleryBlockChange);
-INCLUDE_ASM(fldTweenIsDone);
+bool fldTweenIsDone(fldTweenTimer *a0)
+{
+    return !a0->isActive || a0->time == a0->duration;
+}
+
 INCLUDE_ASM(fldGalleryQuadDraw);
 INCLUDE_ASM(subGalleryListInit);
 INCLUDE_ASM(fldGalleryViewObjectListInit);
@@ -70,7 +78,13 @@ INCLUDE_ASM(fldGalleryOutlineDraw);
 INCLUDE_ASM(fldGalleryOutlineDrawSimple);
 INCLUDE_ASM(subGalleryDrawFrame);
 INCLUDE_ASM(subGalleryDrawFrameAt);
-INCLUDE_ASM(fldGalleryViewResetParam);
+void fldGalleryViewResetParam(u8 *a0)
+{
+    if (*a0) {
+        subGalleryDrawFrame((subGalleryViewParam *)a0, 0.0f, 0.0f, 0.0f);
+    }
+}
+
 INCLUDE_ASM(shdProjectedPanelDraw);
 INCLUDE_ASM(fldMypalaceDrawSlotTextures);
 INCLUDE_ASM(subViewerSetRectModeA);
@@ -93,7 +107,12 @@ void subInfoBoxSetMode(subInfoBoxMode *a0, s32 a1)
 }
 
 INCLUDE_ASM(subInfoBoxSetLine);
-INCLUDE_ASM(subInfoBoxSetFont);
+void subInfoBoxSetFont(subInfoBoxFont *a0, s32 a1, s32 a2)
+{
+    a0->fontWidth = a1;
+    a0->fontHeight = a2;
+}
+
 void subInfoBoxSetCount(subInfoBoxCount *a0, s32 a1)
 {
     a0->count = a1;

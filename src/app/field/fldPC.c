@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/field/fldPC.h"
 #include "app/shared/shdPersona.h"
+#include "app/field/fldMisc.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(fldPCInfoInit);
 INCLUDE_ASM(fldPCInfoRelease);
@@ -45,7 +47,11 @@ void fldPCSyncCopyToSave(fldPCSync *a0)
     }
 }
 
-INCLUDE_ASM(fldPCIsIdle);
+bool fldPCIsIdle(fldUnitView5E8A *a0)
+{
+    return a0->mode == 1;
+}
+
 void fldPCSyncCopyFromSave(fldPCSync *a0)
 {
     if (a0->state == 1)
@@ -64,7 +70,11 @@ s32 fldPCGetEnemyLockOnNo(fldPCInfo_t *pPCInfo)
     return -1;
 }
 
-INCLUDE_ASM(fldPCIsFlagSet);
+bool fldPCIsFlagSet(fldPCFlagWork *a0)
+{
+    return a0->active != 0;
+}
+
 s32 fldPCIsStealth(fldPCStealthWork *a0)
 {
     return a0->flags & 1;
@@ -72,7 +82,11 @@ s32 fldPCIsStealth(fldPCStealthWork *a0)
 
 INCLUDE_ASM(fldPCResetPause);
 INCLUDE_ASM(fldPCIsTranslucent);
-INCLUDE_ASM(fldPCIsActionIdle);
+bool fldPCIsActionIdle(fldPCActionState *a0)
+{
+    return a0->isIdle == 0;
+}
+
 INCLUDE_ASM(fldPCGetMoveFlag);
 INCLUDE_ASM(fldPCIsHidden);
 INCLUDE_ASM(fldPCCheckFrameOut);
@@ -96,7 +110,15 @@ bool fldPCIsStopped(fldUnitView5E8A *a0)
 INCLUDE_ASM(fldPCTaskClearCover);
 INCLUDE_ASM(fldPCReqEnvChange);
 INCLUDE_ASM(fldPCCheckWireMove);
-INCLUDE_ASM(fldPCSetWireSpeed);
+void fldPCSetWireSpeed(fldPCWireSpeed *a0, f32 a1, f32 a2)
+{
+    if (a0->state == 11)
+    {
+        a0->wireSpeedX = a1;
+        a0->wireSpeedY = a2;
+    }
+}
+
 bool fldPCIsSpecialState(fldPCStateView *a0)
 {
     return a0->state == 9;
@@ -113,7 +135,11 @@ s32 fldPCGetFieldFlag(fldPCFieldFlags * a0)
     return (a0->flags >> 5) & 1;
 }
 
-INCLUDE_ASM(fldPCClearCtrlFlag);
+void fldPCClearCtrlFlag(fldPCCtrlFlags *a0)
+{
+    a0->flags &= ~0x2000;
+}
+
 INCLUDE_ASM(fldPCCheckEnemyAppear);
 INCLUDE_ASM(fldPCCheckTargetEnemy);
 INCLUDE_ASM(fldPCCheckMoveable);
@@ -142,6 +168,7 @@ bool fldPCCheckEncountBit8(fldPCInputState *a0)
     }
     return (u8)(a0->subMode & ~1) == 2;
 }
+
 #else
 INCLUDE_ASM(fldPCCheckEncountBit8);
 #endif
@@ -164,11 +191,16 @@ bool fldPCCheckEncountBit10(fldPCInputState *a0)
     }
     return (u8)(a0->subMode & ~1) == 2;
 }
+
 #else
 INCLUDE_ASM(fldPCCheckEncountBit10);
 #endif
 
-INCLUDE_ASM(fldPCCheckHitReady);
+bool fldPCCheckHitReady(fldPCCoverFlags *a0)
+{
+    return (~a0->flags & 0x21) == 0;
+}
+
 s32 fldPCGetCposTargetId(fldPCCposTarget *a0)
 {
     u32 value = a0->cposTarget;
@@ -179,7 +211,11 @@ s32 fldPCGetCposTargetId(fldPCCposTarget *a0)
     return -1;
 }
 
-INCLUDE_ASM(fldPCClearCoverBits);
+void fldPCClearCoverBits(fldPCCoverCtrl *a0)
+{
+    a0->flags &= 0xC7;
+}
+
 INCLUDE_ASM(fldPCCheckAttackFlag);
 INCLUDE_ASM(checkWalkStopCondition);
 s32 fldPCGetSneakFlag(fldPCSneakFlags *a0)
@@ -222,7 +258,11 @@ INCLUDE_ASM(fldPCSetGlimpse);
 #endif
 
 INCLUDE_ASM(fldPCSetCoverEnable);
-INCLUDE_ASM(fldPCIsFloating);
+s32 fldPCIsFloating(fldPCFloatingState *a0)
+{
+    return a0->flags & 1;
+}
+
 INCLUDE_ASM(fldPCSetPassGate);
 INCLUDE_ASM(fldPCGetFloatingEntry);
 INCLUDE_ASM(fldPCEnableControl);
@@ -294,6 +334,7 @@ s32 fldPCCheckHitPreEff(gfdTask *a1)
 {
     return ((u8)a1->workData->pcState.state >> 1) & 1;
 }
+
 #else
 INCLUDE_ASM(fldPCCheckHitPreEff);
 #endif
@@ -318,8 +359,16 @@ s32 fldPCCheckAttachFlag(gfdTask *a1)
 
 INCLUDE_ASM(fldPCChangeAttachMesh);
 INCLUDE_ASM(fldPCCheckApproachEnemy);
-INCLUDE_ASM(fldPCGetRateLinear);
-INCLUDE_ASM(fldPCCheckLockFlag);
+f32 fldPCGetRateLinear(gfdTask *a1)
+{
+    return fldCalcRateLinear(a1->workData->rateFrom, 0.0f, a1->workData->rateTo);
+}
+
+s32 fldPCCheckLockFlag(gfdTask *a1)
+{
+    return a1->workData->sizePivot & 1;
+}
+
 s32 fldPCCheckPauseFlag(gfdTask *a1)
 {
     return (a1->workData->uiFlags >> 2) & 1;
@@ -349,7 +398,20 @@ INCLUDE_ASM(slidingCheck);
 INCLUDE_ASM(fldPCCheckSlide);
 INCLUDE_ASM(rollInit_0);
 INCLUDE_ASM(rollInit);
+#ifdef NON_MATCHING
+// 11/17 words differ
+void fldPCInitSlide(fldPCActionWork *a0)
+{
+    if ((a0->flags & 1) == 0)
+    {
+        gfdDevMemSetZero(a0[1].workBuf, 0x50);
+    }
+    a0->actKind = 7;
+}
+#else
 INCLUDE_ASM(fldPCInitSlide);
+#endif
+
 INCLUDE_ASM(fldPCSearchGoal);
 INCLUDE_ASM(fldPCResetMoveState);
 INCLUDE_ASM(fldPCUpdateAlert);
@@ -363,7 +425,11 @@ INCLUDE_ASM(fldPCNeckUpdate);
 INCLUDE_ASM(fldPCStartWireAnim);
 INCLUDE_ASM(fldPCStartCoverRun);
 INCLUDE_ASM(fldPCUpdate_0);
-INCLUDE_ASM(fldPCCheckFlagSet);
+s32 fldPCCheckFlagSet(fldPCFlag *a0)
+{
+    return (u32)a0->flags >> 31;
+}
+
 INCLUDE_ASM(fldPCSetWireTarget);
 INCLUDE_ASM(fldPCGetWireTarget);
 INCLUDE_ASM(fldPCStartActSe);

@@ -1,7 +1,37 @@
 #include "include_asm.h"
 #include "app/event/evtFileApply.h"
 
+#ifdef NON_MATCHING
+// 2/23 words differ
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/event/evtFile.h"
+#include "app/resource/resrcModelTbl.h"
+
+s32 evtFileSetShoesType(evtModelCommand *a0)
+{
+    evtModelCommandData *pData = a0->pData;
+    evtModelAttachData *pAttachData = pData->pAttachData;
+    evtFileAssetListData_s *hAsset;
+    appResrcUnit *pResrc;
+
+    if (*(u32 *)&pAttachData->scale <= 4)
+    {
+        hAsset = evtFileGetAssetHandle(a0->fileWork, pData->assetId);
+        if (evtFileAssetIsValidResrc(hAsset) & 1)
+        {
+            pResrc = evtFileAssetGetResrc(hAsset);
+            if (pResrc)
+            {
+                appResrcModelSetShoesType(pResrc, *(u32 *)&pAttachData->scale);
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(evtFileSetShoesType);
+#endif
+
 #ifdef NON_MATCHING
 // 12/23 words differ
 #include "app/event/command/evtCmd_MODEL_SET_DIRECT.h"
@@ -37,7 +67,26 @@ void evtSubParamSet(void *a0, evtSubParamSetCommand *a1, u8 a2)
     evtMiscSetUInt32(a0, &index, pData->value, a2);
 }
 
-INCLUDE_ASM(evtFileAssetApplyResrc);
+#include "app/event/evtFile.h"
+#include "app/resource/resrcApp.h"
+
+s32 evtFileAssetApplyResrc(evtModelCommand *a0)
+{
+    evtModelCommandData *pData = a0->pData;
+    evtModelAttachData *pAttachData = pData->pAttachData;
+    evtFileAssetListData_s *hAsset = evtFileGetAssetHandle(a0->fileWork, pData->assetId);
+
+    if (evtFileAssetIsValidResrc(hAsset) & 1)
+    {
+        appResrcUnit *pResrc = evtFileAssetGetResrc(hAsset);
+
+        appResrcUnitSetFootstepEffectEnable(pResrc, (pAttachData->flags & 2) != 0);
+        appResrcUnitSetFootstepEffect2Enable(pResrc, (pAttachData->flags & 4) != 0);
+        fldResrcSetScale(pResrc, pAttachData->scale);
+    }
+    return 0;
+}
+
 #include "app/event/evtFileCommand.h"
 void evtParamInit(s64 a0, evtCmdWork *a1)
 {

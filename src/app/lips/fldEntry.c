@@ -2,13 +2,26 @@
 #include "app/lips/fldEntry.h"
 #include "app/graphics/sprite/sprMain.h"
 #include "app/system/shared/shdPrimitive.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(lpsSprDrawCenter);
 INCLUDE_ASM(loadingIconInit);
 INCLUDE_ASM(lpsLoadingIconUpdate);
 INCLUDE_ASM(fldStubReturn);
 INCLUDE_ASM(loadingIconShow);
+#ifdef NON_MATCHING
+// 25/30 words differ
+void loadingIconShowDelayed(void)
+{
+    if ((loadingIconFlags & 1) == 0 && loadingDelayTask == NULL) {
+        fldLoadingActive[0] = 0;
+        loadingDelayTask = gfdTaskStartCore(NULL, "loading_delay", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))loadingDelayUpdate, NULL, NULL, NULL, NULL);
+    }
+}
+#else
 INCLUDE_ASM(loadingIconShowDelayed);
+#endif
+
 INCLUDE_ASM(loadingDelayUpdate);
 INCLUDE_ASM(loadingIconHide);
 INCLUDE_ASM(fldLoadingDelayCancel);
@@ -31,6 +44,7 @@ void fldEntryCursorSpriteDraw(fldEntryCornerDraw *a0, f32 a1, s64 a2, f32 *a3, s
     u32 prio = shdPrimCurrentRenderPrio();
     j_sprMainSetSpriteParams(pSpr, layer, color, prio, x, y, a1, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f);
 }
+
 #else
 INCLUDE_ASM(fldEntryCursorSpriteDraw);
 #endif

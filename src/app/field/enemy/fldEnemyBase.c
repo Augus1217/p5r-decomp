@@ -1,6 +1,15 @@
 #include "include_asm.h"
 #include "app/field/enemy/fldEnemyBase.h"
 #include "app/field/fldUnit.h"
+#include "app/shared/shdPersona.h"
+#include "app/field/fldEffect.h"
+#include "app/field/enemy/fldEnemyMisc.h"
+#include "app/field/fldEnemyLocal.h"
+#include "app/field/fldEnemyEmy.h"
+#include "app/field/fldLocal.h"
+#include "app/field/fldSupport.h"
+#include "app/field/fldEnemy.h"
+#include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(fldEmyBasePathEntry);
 INCLUDE_ASM(fldEmyBasePathRun);
@@ -63,18 +72,121 @@ INCLUDE_ASM(fldEmyBaseUpdateInOut);
 INCLUDE_ASM(fldEmyBaseStartAppearEffect);
 INCLUDE_ASM(fldEmyBaseInExit);
 INCLUDE_ASM(fldEmyBaseInTrans);
-INCLUDE_ASM(fldEmyBaseOutEntry);
-INCLUDE_ASM(fldEmyBaseOutRun);
+s32 fldEmyBaseOutEntry(fldEmyBaseLeaveCtx *a0)
+{
+    fldEmyBaseTargetRef *pInOutWork = a0->pInOutWork;
+    fldEmyBaseEffectWork *pEffectWork = a0->pEffectWork;
+    gfdTask *pTask = fldLocalEnemyOpaqueCullingCallback((fldEnemyOpaqueCull *)pEffectWork, (gfdNode *)appResrcGetNode(a0->pResrcUnit));
+    pInOutWork->pTarget = (s64)pTask;
+    pInOutWork->uid = pTask->uid;
+    fldUnitDetachPhysics((fldUnit_t *)a0);
+    fldLocalEnemyCullingCallback(pEffectWork->pEffectTask, (fldEnemyUnit *)a0, false);
+    return 0;
+}
+
+s32 fldEmyBaseOutRun(fldEmyBaseInitUnit *a0, f32 deltaTime)
+{
+    fldEmyBaseTargetTasks *pWork = a0->pWork;
+    fldEmyBaseEffectWork *pMainWork = a0->pMainWork;
+    if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) != 0
+        && (fldEPLCheckRun((gfdTask *)pWork->pTask) & 1) == 0
+        && (fldEPLCheckReady((gfdTask *)pWork->pTask) & 1) != 0
+        && pWork->pTargetTask == 0) {
+        fldEPLStart((gfdTask *)pWork->pTask);
+        gfdTask *pTask = fldEmyMiscAlphaAnimStart((gfdTask *)pMainWork->pEffectTask, (appResrcUnit *)a0, 0.1f, 0.33333334f, 1.0f, 0.0f);
+        pWork->pTargetTask = (s64)pTask;
+        pWork->targetUid = pTask->uid;
+        fldUnitSetMoveMode((fldUnitMoveState *)a0, 0x10);
+        fldEmyBaseStartAppearEffect(pMainWork, (fldUnit_t *)a0, 0x104);
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldEmyBaseOutExit);
+#ifdef NON_MATCHING
+// 15/54 words differ
+s32 fldEmyBaseOutTrans(fldEmyBaseInitUnit *a0)
+{
+    fldEmyBaseTargetTasks *pWork = a0->pWork;
+    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)a0->pMainWork;
+    if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) == 0) {
+        pWork->pTask = 0;
+        pWork->taskUid = 0;
+    }
+    if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTargetTask, pWork->targetUid) & 1) == 0) {
+        pWork->pTargetTask = 0;
+        pWork->targetUid = 0;
+    }
+    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)a0) & 1) != 0 && fldEnemyCheckPathValid((gfdTask *)pMainWork->pPathTask)) {
+        return -1;
+    }
+    if ((fldUnitCheckWait((fldUnit_t *)a0) & 1) == 0 || pWork->pTask != 0 || pWork->pTargetTask != 0) {
+        return -1;
+    }
+    return (fldEnemyCheckSummon((fldEnemyEnableUnit *)a0) & 1) ? 8 : 9;
+}
+#else
 INCLUDE_ASM(fldEmyBaseOutTrans);
+#endif
+
 INCLUDE_ASM(fldEmyBaseApprEntry);
 INCLUDE_ASM(fldEmyBaseApprRun);
 INCLUDE_ASM(fldEmyBaseApprExit);
 INCLUDE_ASM(fldEmyBaseApprTrans);
-INCLUDE_ASM(fldEmyBaseLeaveEntry);
-INCLUDE_ASM(fldEmyBaseLeaveRun);
+s32 fldEmyBaseLeaveEntry(fldEmyBaseLeaveCtx *a0)
+{
+    fldEmyBaseTargetRef *pInOutWork = a0->pInOutWork;
+    fldEmyBaseEffectWork *pEffectWork = a0->pEffectWork;
+    gfdTask *pTask = fldLocalEnemyOpaqueCullingCallback((fldEnemyOpaqueCull *)pEffectWork, (gfdNode *)appResrcGetNode(a0->pResrcUnit));
+    pInOutWork->pTarget = (s64)pTask;
+    pInOutWork->uid = pTask->uid;
+    fldUnitDetachPhysics((fldUnit_t *)a0);
+    fldLocalEnemyCullingCallback(pEffectWork->pEffectTask, (fldEnemyUnit *)a0, false);
+    return 0;
+}
+
+s32 fldEmyBaseLeaveRun(fldEmyBaseInitUnit *a0, f32 deltaTime)
+{
+    fldEmyBaseTargetTasks *pWork = a0->pWork;
+    fldEmyBaseEffectWork *pMainWork = a0->pMainWork;
+    if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) != 0
+        && (fldEPLCheckRun((gfdTask *)pWork->pTask) & 1) == 0
+        && (fldEPLCheckReady((gfdTask *)pWork->pTask) & 1) != 0) {
+        fldEPLStart((gfdTask *)pWork->pTask);
+        gfdTask *pTask = fldEmyMiscAlphaAnimStart((gfdTask *)pMainWork->pEffectTask, (appResrcUnit *)a0, 0.1f, 0.33333334f, 1.0f, 0.0f);
+        pWork->pTargetTask = (s64)pTask;
+        pWork->targetUid = pTask->uid;
+        fldUnitSetStateImd((fldUnit_t *)a0, 0x10);
+        fldEmyBaseStartAppearEffect(pMainWork, (fldUnit_t *)a0, 0x104);
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldEmyBaseLeaveExit);
-INCLUDE_ASM(fldEmyBaseLeaveTrans);
+s32 fldEmyBaseLeaveTrans(fldEmyBaseInitUnit *a0)
+{
+    fldEmyBaseTargetTasks *pWork = a0->pWork;
+    fldEnemySearchWork *pMainWork = (fldEnemySearchWork *)a0->pMainWork;
+    if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1) == 0) {
+        pWork->pTask = 0;
+        pWork->taskUid = 0;
+    }
+    if ((fldLocalCheckTaskRun((gfdTask *)pWork->pTargetTask, pWork->targetUid) & 1) == 0) {
+        pWork->pTargetTask = 0;
+        pWork->targetUid = 0;
+    }
+    if ((fldEnemyCheckAlertFlag((fldEnemyStatus *)a0) & 1) != 0 && fldEnemyCheckPathValid((gfdTask *)pMainWork->pPathTask)) {
+        return -1;
+    }
+    if ((fldUnitCheckWait((fldUnit_t *)a0) & 1) == 0 && (fldUnitCheckAnimEnd((fldUnit_t *)a0) & 1) == 0) {
+        return -1;
+    }
+    if (pWork->pTask == 0 && pWork->pTargetTask == 0) {
+        return 0;
+    }
+    return -1;
+}
+
 INCLUDE_ASM(fldEmyBaseNtcEntry);
 INCLUDE_ASM(fldEmyBaseNtcRun);
 INCLUDE_ASM(fldEmyBaseNtcExit);
@@ -84,7 +196,11 @@ INCLUDE_ASM(fldEmyBaseIdleRun);
 INCLUDE_ASM(fldEmyBaseTickTimer);
 INCLUDE_ASM(fldEmyBaseStopTask);
 INCLUDE_ASM(fldEmyBaseApproachTrans);
-INCLUDE_ASM(fldEmyBaseCheckTimeOver);
+bool fldEmyBaseCheckTimeOver(fldEmyBaseTimeTimer *a0)
+{
+    return a0->timer >= 30.0f;
+}
+
 void fldEmyBaseClearTimer(fldEmyBaseTimerReset *a0)
 {
     a0->timer = 0;
@@ -98,12 +214,25 @@ INCLUDE_ASM(fldEmyBaseNtcEntry_0);
 INCLUDE_ASM(fldEmyBaseLookRun);
 INCLUDE_ASM(fldEmyBaseDisableLayout);
 INCLUDE_ASM(fldEmyBaseGreetTrans);
-INCLUDE_ASM(fldEmyBaseInit);
+void fldEmyBaseInit(fldEmyBase_t *pEmyBase)
+{
+    pEmyBase->scale.w[1] = 1065353216;
+    pEmyBase->hAppr = NULL;
+    pEmyBase->iconUID = 0;
+}
+
 INCLUDE_ASM(fldEmyBaseTerm);
 s64 fldEmyBaseSetPause(fldEmyBaseFlags * pLight, char enable)
 {
     pLight->flags = (pLight->flags & ~1) | (enable & 1);
 }
 
-INCLUDE_ASM(fldEmyBaseClearStateBits);
+void fldEmyBaseClearStateBits(fldEmyBaseStateBits *a0)
+{
+    s16 flags = a0->flags;
+    if ((flags & 1) != 0) {
+        a0->flags = flags & 0xFFFC;
+    }
+}
+
 INCLUDE_ASM(fldEmyBaseReleaseTask);

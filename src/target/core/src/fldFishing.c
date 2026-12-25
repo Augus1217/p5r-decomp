@@ -8,6 +8,7 @@
 #include "target/core/src/graphics/gfdCmdBuffer.h"
 #include "target/core/src/graphics/gfdIm2D.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/graphics/effect/epl/gfdEPL.h"
 
 INCLUDE_ASM(fldFishingCheckWeatherCondition);
 INCLUDE_ASM(fldFishingEffectInit);
@@ -73,6 +74,7 @@ void fldFishingGaugeRender(fldPair *a0, fldPair *a1, fldQuad *a2, f32 a3)
     v[7].y *= 1.5f;
     gfdIm2DRenderIndexedPrimitiveG4(0x56, 3, v, 8, indices, 30, 1, 0);
 }
+
 #else
 INCLUDE_ASM(fldFishingGaugeRender);
 #endif

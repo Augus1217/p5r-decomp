@@ -16,6 +16,10 @@
 #include "target/core/src/graphics/gfdRender_2.h"
 #include "target/core/src/graphics/gfdTexture.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
+#include "app/system/drawTask/drawTask.h"
+#include "app/system/shared/shdOt.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(cmpSystemSeqDrawLineStrip);
 INCLUDE_ASM(cmpDrawLineupSlot);
@@ -33,6 +37,7 @@ gfdTask *configWrap(gfdTask *proc)
     }
     return cmpStartCampConfig(NULL, 0);
 }
+
 #else
 INCLUDE_ASM(configWrap);
 #endif
@@ -56,7 +61,24 @@ s64 cmpTaskWorkIsEnabled(cmpTaskWork *work)
 }
 
 INCLUDE_ASM(cmpMemoryCardStart);
+#ifdef NON_MATCHING
+// 11/22 words differ
+char cmpCalendarCheckEnd(gfdTask *proc)
+{
+    if (appMemoryCardGetResultAndAck(proc))
+    {
+        return 1;
+    }
+    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
+    pPacket->pCallback = (s64)cmpMessageDraw;
+    pPacket->pData = 0;
+    shdOtLink(drawTaskOT(12), pPacket);
+    return 0;
+}
+#else
 INCLUDE_ASM(cmpCalendarCheckEnd);
+#endif
+
 INCLUDE_ASM(cmpMemoryCardStop);
 INCLUDE_ASM(cmpDrawQueue);
 void cmpMessageDraw(void *a1)
@@ -65,7 +87,48 @@ void cmpMessageDraw(void *a1)
     cmpDrawFillRect(0, 0, 0, 255, 0, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 0.0f, 0.0f, 0.0f);
 }
 
-INCLUDE_ASM(cmpSystemMenuTaskDestroy);
+u32 *cmpSystemMenuTaskDestroy(cmpSystemMenuTaskBase *a0)
+{
+    a0->vtbl = (s64)&cmpSystemMenuVtbl[2];
+    utlRefCounted2 *pRef = (utlRefCounted2 *)a0->pRef;
+    a0->pRef = 0;
+    if (pRef)
+    {
+        utlRefCountedRelease(pRef);
+    }
+    cmpSystemMenuChild *pChild = a0->pChild;
+    if (pChild)
+    {
+        ((void (*)(cmpSystemMenuChild *))pChild->pSlot->callback)(pChild);
+    }
+    utlRefCounted2 *pEvent = (utlRefCounted2 *)a0->pEvent;
+    if (pEvent)
+    {
+        utlRefCountedRelease(pEvent);
+    }
+    utlRefCounted2 *pOwnerRef = (utlRefCounted2 *)a0->pOwnerRef;
+    if (pOwnerRef)
+    {
+        utlRefCountedRelease(pOwnerRef);
+    }
+    utlRefCounted2 *pSource = (utlRefCounted2 *)a0->pSource;
+    if (pSource)
+    {
+        utlRefCountedRelease(pSource);
+    }
+    utlRefCounted2 *pTarget = (utlRefCounted2 *)a0->pTarget;
+    if (pTarget)
+    {
+        utlRefCountedRelease(pTarget);
+    }
+    utlRefCounted2 *pRef2 = (utlRefCounted2 *)a0->pRef;
+    if (pRef2)
+    {
+        return utlRefCountedRelease(pRef2);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(cmpSystemMenuTaskFree);
 INCLUDE_ASM(cmpMainMenuMouseWorkSetState);
 INCLUDE_ASM(cmpSelectSetup);
@@ -88,6 +151,7 @@ gfdTask *cmpCampTaskGet(cmpCampTaskOwner *a0)
     }
     return task;
 }
+
 #else
 INCLUDE_ASM(cmpCampTaskGet);
 #endif
@@ -108,6 +172,7 @@ gfdTask *cmpSystemTaskNotify()
     }
     return task;
 }
+
 #else
 INCLUDE_ASM(cmpSystemTaskNotify);
 #endif
@@ -149,7 +214,72 @@ bool cmpMemoryCardIsDone(gfdTask *a1)
 }
 
 INCLUDE_ASM(cmpDrawItemRender);
-INCLUDE_ASM(cmpSystemSeqTutorialTaskDestroy);
+u32 *cmpSystemSeqTutorialTaskDestroy(cmpSystemSeqTutorialTaskBase *a0)
+{
+    a0->pDesc = (s64)&cmpSystemSeqTutorialDesc[2];
+    utlRefCounted2 *pRefDOld = (utlRefCounted2 *)a0->pRefD;
+    a0->pRefD = 0;
+    if (pRefDOld)
+    {
+        utlRefCountedRelease(pRefDOld);
+    }
+    utlRefCounted2 *pRefEOld = (utlRefCounted2 *)a0->pRefE;
+    a0->pRefE = 0;
+    if (pRefEOld)
+    {
+        utlRefCountedRelease(pRefEOld);
+    }
+    utlRefCounted2 *pRefCOld = (utlRefCounted2 *)a0->pRefC;
+    a0->pRefC = 0;
+    if (pRefCOld)
+    {
+        utlRefCountedRelease(pRefCOld);
+    }
+    utlRefCounted2 *pRefBOld = (utlRefCounted2 *)a0->pRefB;
+    a0->pRefB = 0;
+    if (pRefBOld)
+    {
+        utlRefCountedRelease(pRefBOld);
+    }
+    utlRefCounted2 *pRefAOld = (utlRefCounted2 *)a0->pRefA;
+    a0->pRefA = 0;
+    if (pRefAOld)
+    {
+        utlRefCountedRelease(pRefAOld);
+    }
+    cmpSystemSeqTutorialChild *pChild = a0->pChild;
+    if (pChild)
+    {
+        ((void (*)(cmpSystemSeqTutorialChild *))pChild->pSlot->pChild)(pChild);
+    }
+    utlRefCounted2 *pRefECur = (utlRefCounted2 *)a0->pRefE;
+    if (pRefECur)
+    {
+        utlRefCountedRelease(pRefECur);
+    }
+    utlRefCounted2 *pRefDCur = (utlRefCounted2 *)a0->pRefD;
+    if (pRefDCur)
+    {
+        utlRefCountedRelease(pRefDCur);
+    }
+    utlRefCounted2 *pRefCCur = (utlRefCounted2 *)a0->pRefC;
+    if (pRefCCur)
+    {
+        utlRefCountedRelease(pRefCCur);
+    }
+    utlRefCounted2 *pRefBCur = (utlRefCounted2 *)a0->pRefB;
+    if (pRefBCur)
+    {
+        utlRefCountedRelease(pRefBCur);
+    }
+    utlRefCounted2 *pLast = (utlRefCounted2 *)a0->pRefA;
+    if (pLast)
+    {
+        return utlRefCountedRelease(pLast);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(cmpSystemSeqTutorialTaskFree);
 INCLUDE_ASM(cmpSystemSeqInitMouseWork);
 INCLUDE_ASM(cmpSystemSeqInitInput);
@@ -168,7 +298,54 @@ cmpListBlock *cmpTaskGetListBlock(s64 a1)
 }
 
 INCLUDE_ASM(cmpTaskGetTextBlock);
+#ifdef NON_MATCHING
+// 4/46 words differ
+gfdTask *cmpCampTaskResolve(cmpCampTaskCache *a0)
+{
+    gfdTask *task = (gfdTask *)a0->pTask;
+    if (task)
+    {
+        return task;
+    }
+    task = gfdTaskFindByName("CAMP_MAIN");
+    if (task)
+    {
+        if (task->pWork)
+        {
+            return (gfdTask *)task->pWork->pTaskContext;
+        }
+        return NULL;
+    }
+    task = gfdTaskFindByName("CMP_SYSTEM_SIMPLE");
+    if (!task)
+    {
+        return task;
+    }
+    cmpCampTaskOwner *pOwner = (cmpCampTaskOwner *)task->pWork;
+    if (!pOwner)
+    {
+        return NULL;
+    }
+    gfdTask *cur = ((gfdTask *(*)(gfdTask_tag_50_t *))task->pWork->pVtbl->pGet)(task->pWork);
+    if (!cur)
+    {
+        return cur;
+    }
+    while (cur != cmpMainTask)
+    {
+        cur = *(gfdTask **)cur;
+        task = NULL;
+        if (!cur)
+        {
+            return task;
+        }
+    }
+    return cmpCampTaskGet(pOwner);
+}
+#else
 INCLUDE_ASM(cmpCampTaskResolve);
+#endif
+
 INCLUDE_ASM(cmpTaskReleaseBlock);
 INCLUDE_ASM(cmpSystemSeqSetTutorialList);
 INCLUDE_ASM(cmpSystemSeqSetListMode);
@@ -219,8 +396,57 @@ s32 cmpCaptureScreen(cmpMenuDrawParamWork *a0)
     a0->curIdx = next;
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 47/51 words differ
+s32 cmpCaptureScreen(cmpMenuDrawParamWork *a0)
+{
+    s32 curIdx = a0->curIdx;
+    if (curIdx == 2)
+    {
+        return 1;
+    }
+    if (curIdx == 1)
+    {
+        s32 next;
+        if (a0->mode)
+        {
+            gfdTexture *pTexture = a0->pTexture;
+            if (!pTexture)
+            {
+                u32 width = gfdDeviceGetWidthA();
+                u32 height = gfdDeviceGetHeight();
+                gfdTexture *blank = gfdTextureCreateBlank(width, height, 4, 16);
+                a0->pTexture = blank;
+                gfdTextureSetWrap(blank, 2, 2);
+                pTexture = a0->pTexture;
+            }
+            gfdRenderCapture(11, pTexture);
+            next = a0->curIdx + 1;
+        }
+        else
+        {
+            next = 2;
+        }
+        a0->curIdx = next;
+        return 1;
+    }
+    if (curIdx != 0)
+    {
+        return 0;
+    }
+    if (!(cmpIsKeyHelpAllowed() & 1))
+    {
+        return 0;
+    }
+    ++a0->curIdx;
+    return 0;
+}
 #else
 INCLUDE_ASM(cmpCaptureScreen);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpSetSlotPair);

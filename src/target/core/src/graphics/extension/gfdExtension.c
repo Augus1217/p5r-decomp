@@ -41,9 +41,61 @@ gfdExtension *gfdExtensionClone(gfdExtension * pSrc)
     return pSrc;
 }
 
-INCLUDE_ASM(gfdExtensionFindByType);
+gfdExtensionObject *gfdExtensionFindByType(gfdExtension *pExtension, u32 type)
+{
+    gfdExtension_tag_8_t *node = pExtension->tail;
+    while (node && (u16)node->typeId != type)
+    {
+        node = node->pNext;
+    }
+    return (gfdExtensionObject *)node;
+}
+
 INCLUDE_ASM(gfdExtensionCreate);
+#ifdef NON_MATCHING
+// 14/48 words differ
+gfdExtension *gfdExtensionStreamRead(gfdStream *pStream)
+{
+    gfdExtension *pExtension = (gfdExtension *)gfdChipAllocCore(24);
+    gfdDevMemSetZero(pExtension, 24);
+    gfdAtomicIncrement(&pExtension->ref.count);
+    s32 count = gfdStreamReadUInt32(pStream);
+    if (count != 0)
+    {
+        do
+        {
+            while (true)
+            {
+                s32 typeId = gfdStreamReadUInt32(pStream);
+                void (**pEntry)(void) = &gfdExtensionFuncTable[4 * (u16)typeId];
+                gfdExtensionObject *pObject = ((gfdExtensionObject * (*)(gfdStream *))pEntry[2])(pStream);
+                pObject->id = typeId;
+                pObject->prev = NULL;
+                if (pExtension->head)
+                {
+                    pObject->next = pExtension->head;
+                    ((gfdExtensionObject *)pExtension->head)->prev = pObject;
+                    count--;
+                    pExtension->head = pObject;
+                    break;
+                }
+                pExtension->tail = (gfdExtension_tag_8_t *)pObject;
+                pObject->next = NULL;
+                count--;
+                pExtension->head = pObject;
+                if (count == 0)
+                {
+                    return pExtension;
+                }
+            }
+        } while (count != 0);
+    }
+    return pExtension;
+}
+#else
 INCLUDE_ASM(gfdExtensionStreamRead);
+#endif
+
 #ifdef NON_MATCHING
 // 20/40 words differ
 s32 gfdExtensionStreamWrite(gfdStream *pStream, gfdExtension *pExtension)

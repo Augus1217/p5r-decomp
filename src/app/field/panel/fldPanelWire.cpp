@@ -8,6 +8,9 @@
 #include "app/system/shared/shdPrimitive.h"
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdRender_2.h"
+#include "app/data/datGlobal.h"
+#include "app/battle/partypanel/btlPartyPanel.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(fldPanelDraw);
 INCLUDE_ASM(fldPanelTipCreate);
@@ -16,10 +19,24 @@ INCLUDE_ASM(fldPanelTipDestroy);
 INCLUDE_ASM(fldDataIsIdle);
 INCLUDE_ASM(fldPanelCoinReset);
 INCLUDE_ASM(fldPanelCoinSetEnable);
-INCLUDE_ASM(fldPanelSetVisibleFlag_0);
+void fldPanelSetVisibleFlag_0(gfdTask_tag_48_t_80_t *pCoin, bool visible)
+{
+    if (pCoin)
+    {
+        datSetFlag(0x200008C9, visible);
+    }
+}
+
 INCLUDE_ASM(fldPanelApplyVisible);
 INCLUDE_ASM(fldPanelApplyEnable);
-INCLUDE_ASM(fldPanelSetReadyFlag);
+void fldPanelSetReadyFlag(fldPanelCoin *pCoin, bool ready)
+{
+    if (pCoin)
+    {
+        datSetFlag(0x50000031, ready);
+    }
+}
+
 INCLUDE_ASM(fldDngCounterHudDraw);
 static utlRefCounted2 *fldMenuTakeRef(utlRefCounted2 **ppRef)
 {
@@ -134,7 +151,13 @@ INCLUDE_ASM(fldDrawEntryList);
 INCLUDE_ASM(fldPanelWireCreate_0);
 INCLUDE_ASM(fldPanelWireDraw);
 INCLUDE_ASM(fldPanelWireDestroy);
-INCLUDE_ASM(fldPanelWireIsActive);
+bool fldPanelWireIsActive(gfdTask *a1)
+{
+    s16 *flags = (s16 *)&a1->workData->flags;
+
+    return flags[1] > 0;
+}
+
 INCLUDE_ASM(fldPanelTargetNodeInit);
 INCLUDE_ASM(fldPanelResetScaleCore);
 INCLUDE_ASM(fldPanelWireSetVisible);
@@ -143,4 +166,13 @@ INCLUDE_ASM(fldEdgeTargetUpdateDraw);
 INCLUDE_ASM(fldEdgeMarkerUpdate);
 INCLUDE_ASM(fldPtyPanelTaskCreate);
 INCLUDE_ASM(fldPtyPanelTaskUpdate);
-INCLUDE_ASM(fldPartyPanelDestroy);
+void fldPartyPanelDestroy(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *work = pTask->workData;
+
+    if (work->pNode)
+    {
+        btlPartyPanelRelease((gfdTask *)work->pNode);
+    }
+    gfdMemFree(work);
+}

@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/btlControl.h"
+#include "app/battle/cmmGet.h"
 
 INCLUDE_ASM(_ZN3btl7control9RoutePathC1EN3gfw12SmartPointerINS_5RouteEEENS3_INS_4UnitEEENS3_INS_9AnimationEEE);
 INCLUDE_ASM(btlControlRoutePathListMove);
@@ -29,17 +30,33 @@ INCLUDE_ASM(_ZN3btl7control9RoutePath9KeepSpaceEfc);
 INCLUDE_ASM(_ZN3btl7control9RoutePath5SleepEfc);
 INCLUDE_ASM(_ZN3btl7control9RoutePath20SetAnimationTransferEPNS_7PackageERKN3gfw4Vec3E);
 INCLUDE_ASM(_ZN3btl7control9RoutePath6CancelEv);
-INCLUDE_ASM(_ZNK3btl7control9RoutePath9IsRunningEv);
+char btl::control::RoutePath::IsRunning() const
+{
+    return m_RequestQueue.m_pTail != nullptr;
+}
+
 INCLUDE_ASM(_ZNK3btl7control9RoutePath8IsMovingEv);
 INCLUDE_ASM(_ZN3btl7control9RoutePath8SetPointEPNS_7PackageEPNS_4UnitEf);
 INCLUDE_ASM(_ZN3btl7control9RoutePath9SetRotateEPNS_7PackageEPNS_4UnitEf);
 INCLUDE_ASM(_ZN3btl7control9RoutePath17SearchAccessPointEPNS_7PackageEPNS_4UnitEf);
 INCLUDE_ASM(_ZN3btl7control9RoutePath15TestTargetPointEPNS_7PackageEPNS_4UnitEf);
-INCLUDE_ASM(_ZN3btl7control9RoutePath17SearchAroundPointEPNS_7PackageEPNS_4UnitEf);
+char btl::control::RoutePath::SearchAroundPoint(btl::Package *a0, btl::Unit *a3, f32 a4)
+{
+    m_pRequest.q[0] = (s64)btlControlRouteMethodDone;
+    m_pRequest.q[1] = 0;
+    return 1;
+}
+
 INCLUDE_ASM(_ZN3btl7control9RoutePath8LookUnitEPNS_7PackageEPNS_4UnitEf);
 INCLUDE_ASM(btlControlUpdateRoutePathDirection);
 INCLUDE_ASM(_ZN3btl7control9RoutePath21SearchDamageAnimationEPNS_7PackageEPNS_4UnitEf);
-INCLUDE_ASM(btlControlStopRoutePath);
+s32 btlControlStopRoutePath(btl::control::RoutePath *pPath)
+{
+    pPath->m_pRequest.q[0] = (s64)btlControlRouteMethodDone;
+    pPath->m_pRequest.q[1] = 0;
+    return 1;
+}
+
 INCLUDE_ASM(btlControlWaitRoutePathTime);
 INCLUDE_ASM(btlControlMoveRoutePathActor);
 INCLUDE_ASM(btlControlUpdateRouteCutscene);
@@ -57,7 +74,11 @@ char btl::Control::IsValid() const
     return m_Valid;
 }
 
-INCLUDE_ASM(_ZN3btl7Control8SetValidEc);
+void btl::Control::SetValid(char b)
+{
+    m_Valid = b & 1;
+}
+
 INCLUDE_ASM(_ZN3btl7Control8SetSpeedEff);
 INCLUDE_ASM(_ZN3btl7control9RoutePath5ShakeEf);
 f32 btl::control::RoutePath::GetSpeed()
@@ -106,4 +127,7 @@ INCLUDE_ASM(_ZN3gfw10ObjectListIN3btl7control9RoutePath7RequestEE7NewItemEv);
 INCLUDE_ASM(_ZN3gfw14ObjectList_btl7control9RoutePath8Request_10DeleteListEP23btlControlRouteList_tag);
 INCLUDE_ASM(_ZN19btlBossRouteRequestD1Ev);
 INCLUDE_ASM(_ZN19btlBossRouteRequestD0Ev);
-INCLUDE_ASM(btlCheckCommunityPlayer);
+bool btlCheckCommunityPlayer(s32 type)
+{
+    return cmmGetPLAYERtoID(0, type);
+}

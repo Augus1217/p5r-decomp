@@ -3,6 +3,7 @@
 #include "app/event/evtMisc.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/event/evtWork.h"
 
 INCLUDE_ASM(evtFileCommandReadSlotParam);
 INCLUDE_ASM(evtMiscWriteMoveTarget);
@@ -14,6 +15,7 @@ bool evtFileCheckModelTaskExist(evtFileCheckModelArg *a0)
     gfdTask *task = gfdTaskFindByUID(a0->pState->taskUid);
     return !task || !(gfdTaskExist(task) & 1);
 }
+
 #else
 INCLUDE_ASM(evtFileCheckModelTaskExist);
 #endif
@@ -68,7 +70,17 @@ void evtFileCommandResetIdParam(s64 a0, evtCmdWork * a1)
 }
 
 INCLUDE_ASM(evtFileCommandReadIdParam);
-INCLUDE_ASM(evtFileCommandWriteIdParam);
+void evtFileCommandWriteIdParam(void *a0, evtFileIdWriteParam *a1, u8 a2)
+{
+    evtArgValues *pValues = (evtArgValues *)a1->pValues;
+    u32 index = 0;
+
+    evtMiscSetUInt32(a0, &index, pValues->field_0, a2);
+    evtMiscSetUInt32(a0, &index, pValues->first, a2);
+    evtMiscSetUInt32(a0, &index, pValues->second, a2);
+    evtMiscSetUInt32(a0, &index, pValues->third, a2);
+}
+
 INCLUDE_ASM(appResrcCmdFieldUnitSetState);
 void evtFileCommandResetDefaultParam(s64 a0, evtCmdWork * a1)
 {

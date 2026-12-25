@@ -43,7 +43,11 @@ u16 cmpUseGetSkillTargetType(u16 skillID)
 INCLUDE_ASM(cmpUseCheckSkillEfficacy);
 INCLUDE_ASM(cmpUseGetSkillEfficacy);
 INCLUDE_ASM(cmpGetSkillHealKind);
-INCLUDE_ASM(cmpClearArbeit);
+void cmpClearArbeit(void)
+{
+    gfdDevMemSetZero(datGetArbeit(), 0x2C);
+}
+
 #ifdef NON_MATCHING
 // 12/16 words differ
 void cmpSetArbeitFlag(u16 a1, u8 a2)
@@ -95,4 +99,13 @@ s32 datArbeitGetStep(u16 a1)
 }
 
 
-INCLUDE_ASM(datClearChatEntries);
+void datClearChatEntries(void)
+{
+    cmmChatWork *pWork = datGetChatWork();
+
+    gfdDevMemSetZero(pWork, sizeof(cmmChatWork));
+    for (s32 i = 0; i < 50; i++)
+    {
+        pWork->entry[i].id = -1;
+    }
+}

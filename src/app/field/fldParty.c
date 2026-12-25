@@ -20,7 +20,21 @@ INCLUDE_ASM(fldPartyGetStandardPos);
 INCLUDE_ASM(getStandardPos);
 INCLUDE_ASM(fldPartySetStdPos);
 INCLUDE_ASM(fldPartyForceUnitsWait);
+#ifdef NON_MATCHING
+// 8/14 words differ
+void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
+{
+    s32 valid = fldUnitCheckValidAndFlagged((fldPartySlot *)pPtyInfo);
+    if (valid & 1)
+    {
+        fldFSMSetState(&pPtyInfo->fsm, 3);
+        return;
+    }
+}
+#else
 INCLUDE_ASM(fldPartySetStopState);
+#endif
+
 INCLUDE_ASM(fldPartyMoveStandardPos);
 INCLUDE_ASM(fldPartySetLinePos);
 INCLUDE_ASM(fldPartyForceApproach);
@@ -38,8 +52,18 @@ INCLUDE_ASM(fldPartySetFsmDefault);
 INCLUDE_ASM(fldPartyFsmRestart);
 INCLUDE_ASM(fldPartyCheckUnitStateHit);
 INCLUDE_ASM(fldPartyCheckStateHit);
-INCLUDE_ASM(fldPartySetWalkOnly);
-INCLUDE_ASM(fldPartySetCrouchOnly);
+void fldPartySetWalkOnly(fldPartyUnit *a0)
+{
+    fldUnitSetFlag((fldUnit_t *)a0, 1);
+    a0->flags |= 0x20;
+}
+
+void fldPartySetCrouchOnly(fldPartyUnitCrouch *a0)
+{
+    fldUnitSetFlag((fldUnit_t *)a0, 8);
+    a0->flags |= 0x20;
+}
+
 INCLUDE_ASM(fldPartyUpdateNearBGHit);
 INCLUDE_ASM(fldPartyAdvanceBGObj);
 INCLUDE_ASM(fldPartySetUnitAttach);
@@ -59,6 +83,7 @@ bool fldPartyIsAttached(fldPartyUnitStatus *a0)
 {
     return (a0->flags >> 7) == 0;
 }
+
 #else
 INCLUDE_ASM(fldPartyIsAttached);
 #endif
@@ -76,7 +101,11 @@ s32 fldPartyIsPaused(fldPartyUnitPaused *a0)
 INCLUDE_ASM(fldPartySetCoverLookAt);
 INCLUDE_ASM(fldPartyGetFoundEnemyType);
 INCLUDE_ASM(fldPartySetActive);
-INCLUDE_ASM(fldPartyIsActive);
+bool fldPartyIsActive(gfdTask *a1)
+{
+    return (a1->workData->partySlot5.unk130[280] & 1) == 0;
+}
+
 INCLUDE_ASM(fldPartyCheckTalk);
 INCLUDE_ASM(fldPartyTalkStart);
 INCLUDE_ASM(fldPartyTalkUpdate);
@@ -94,7 +123,19 @@ INCLUDE_ASM(fldPartyInfoSetRes);
 INCLUDE_ASM(fldPartyDungeonMaskSet);
 INCLUDE_ASM(fldMaskCheckOBB);
 INCLUDE_ASM(fldPartyTimerReset);
+#ifdef NON_MATCHING
+// 4/5 words differ
+f32 fldPartyTimerAdd(fldPartyTimedObj *a0, f32 a1)
+{
+    fldPartyTimer *pTimer = a0->pTimer;
+    f32 result = pTimer->timer + a1;
+    pTimer->timer = result;
+    return result;
+}
+#else
 INCLUDE_ASM(fldPartyTimerAdd);
+#endif
+
 #ifdef NON_MATCHING
 // 1/5 words differ
 s32 fldPartyClearFlag_0(fldPartyFlagOwner *a0)
@@ -120,7 +161,12 @@ s32 turnEntry(fldUnit_t *pUnit)
 }
 
 INCLUDE_ASM(turnRun);
-INCLUDE_ASM(turnExit);
+s32 turnExit(fldUnit_t *pUnit)
+{
+    fldUnitClearFlag(pUnit, 0x80);
+    return 0;
+}
+
 INCLUDE_ASM(turnTrans);
 INCLUDE_ASM(fldPartyStopEntry);
 INCLUDE_ASM(stopRun);
@@ -132,7 +178,12 @@ INCLUDE_ASM(approachTrans);
 INCLUDE_ASM(leaveEntry);
 INCLUDE_ASM(leaveRun);
 INCLUDE_ASM(leaveTrans);
-INCLUDE_ASM(avoidEntry);
+s32 avoidEntry(fldPartyUnitAttach *a0)
+{
+    a0->flags |= 2;
+    return 0;
+}
+
 INCLUDE_ASM(avoidRun);
 s32 avoidExit(fldPartyUnitAttach *a0)
 {
@@ -140,7 +191,17 @@ s32 avoidExit(fldPartyUnitAttach *a0)
     return 0;
 }
 
-INCLUDE_ASM(avoidTrans);
+s32 avoidTrans(fldPartyUnitAttach *a0)
+{
+    s16 flags = a0->flags;
+    if (flags & 2)
+    {
+        return -1;
+    }
+    a0->flags = flags | 8;
+    return 1;
+}
+
 INCLUDE_ASM(fldPartyFadeOutStart);
 INCLUDE_ASM(fldPartyFadeOutUpdate);
 s32 fldPartyColorShow(fldPartyColorUnit *a0)
@@ -200,6 +261,7 @@ s64 fldPartyNoopInit(void)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldPartyNoopInit);
 #endif
@@ -213,6 +275,7 @@ s64 fldPartyNoopExit(void)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldPartyNoopExit);
 #endif
@@ -226,6 +289,7 @@ s64 fldPartyNoopEntry(void)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldPartyNoopEntry);
 #endif
@@ -238,6 +302,7 @@ s64 fldPartyNoopRun(void)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldPartyNoopRun);
 #endif
@@ -249,6 +314,7 @@ s64 fldPartyNoopUpdate(void)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldPartyNoopUpdate);
 #endif

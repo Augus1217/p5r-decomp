@@ -3,6 +3,7 @@
 #include "app/system/font/itfBacklog.h"
 #include "app/system/font/itfChat.h"
 #include "app/system/font/itfMsgProcWindow.h"
+#include "app/script/scrTraceCode.h"
 
 INCLUDE_ASM(itfMesManagerTaskUpdate);
 INCLUDE_ASM(itfBacklogDrawDateIcon);
@@ -80,7 +81,11 @@ INCLUDE_ASM(itfMesManagerSetPendingId);
 INCLUDE_ASM(itfMesManagerSetPendingPage);
 INCLUDE_ASM(itfMesManagerGetPendingId);
 INCLUDE_ASM(itfMesManagerGetPendingPage);
-INCLUDE_ASM(itfMesMngPadModeOn);
+void itfMesMngPadModeOn(u32 padMode)
+{
+    g_padmode |= padMode;
+}
+
 INCLUDE_ASM(itfMesMngPadModeOff);
 INCLUDE_ASM(itfMesMngInitialize);
 INCLUDE_ASM(itfMesMngCreateHandle);
@@ -213,7 +218,28 @@ void itfMesMngChatDrawEnd(void)
 
 INCLUDE_ASM(itfMesManagerInitState);
 INCLUDE_ASM(itfMesMngOpenChatWindow);
-INCLUDE_ASM(itfMesMngCloseChatWindow);
+s32 itfMesMngCloseChatWindow(void)
+{
+    u32 state = itfChatDrawGetState();
+
+    if (state == 0) {
+        return 1;
+    }
+    if (scrGetScriptTimer() == 0) {
+        itfChatDrawCallEvent(1);
+        itfChatDrawCallEvent(6);
+        return 0;
+    }
+    if (state == 4) {
+        itfChat_s *pChat = (itfChat_s *)itfMesManagerRootPtr;
+
+        if (pChat != nullptr) {
+            itfChatClear(pChat);
+        }
+    }
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_CHAT_WND_CLS_WAIT);
 INCLUDE_ASM(scrCommand_CHAT_MSG);
 INCLUDE_ASM(scrCommand_CHAT_SEL);

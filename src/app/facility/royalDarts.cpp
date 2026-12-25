@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/facility/royalDarts.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(subDartsRefsSet);
 INCLUDE_ASM(subDartsInputBind);
@@ -18,12 +20,38 @@ INCLUDE_ASM(subDartsPlaySetup);
 INCLUDE_ASM(subDartsPlayRoundSetup);
 INCLUDE_ASM(subDartsLoopCountAdd);
 INCLUDE_ASM(subDartsLoopCountGet);
+#ifdef NON_MATCHING
+// 2/15 words differ
+s32 subDartsStateIsDone(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
+
+    return pTask == nullptr || ((fclDartsMain *)pTask->workData)->unk0 == 9;
+}
+#else
 INCLUDE_ASM(subDartsStateIsDone);
+#endif
+
 INCLUDE_ASM(subDartsRoundGet);
 INCLUDE_ASM(royalBilliardsGetState);
 INCLUDE_ASM(subDartsCheckBust);
 INCLUDE_ASM(subDartsCheckNpcFinish);
+#ifdef NON_MATCHING
+// 2/12 words differ
+gfdTask *subDartsSetFinishMode(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
+
+    if (pTask != nullptr)
+    {
+        ((fclDartsMain *)pTask->workData)->unk1d68[4] = 1;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(subDartsSetFinishMode);
+#endif
+
 INCLUDE_ASM(royalBilliardsGetMode);
 INCLUDE_ASM(royalBilliardsSetMode);
 INCLUDE_ASM(subDartsGetChallengeHighRank);
@@ -69,8 +97,23 @@ INCLUDE_ASM(subDartsAddMembTaskUpdate);
 INCLUDE_ASM(subDartsAddMembTaskFreeWork);
 INCLUDE_ASM(subDartsGetPlayerId);
 INCLUDE_ASM(royalDartsInit);
-INCLUDE_ASM(royalDartsEnd);
-INCLUDE_ASM(subDartsRequestRelease);
+s32 royalDartsEnd(void)
+{
+    gfdTask *pTask = (gfdTask *)subDartsAddMembTask;
+
+    return pTask != nullptr && ((fclDartsMain *)pTask->workData)->unk0 == 1;
+}
+
+void subDartsRequestRelease(void)
+{
+    gfdTask *pTask = (gfdTask *)subDartsAddMembTask;
+
+    if (pTask != nullptr)
+    {
+        ((fclDartsMain *)pTask->workData)->unk0 = 2;
+    }
+}
+
 INCLUDE_ASM(_ZN17gameDartsMembListD1Ev);
 INCLUDE_ASM(_ZN17gameDartsMembList7DestroyEv);
 INCLUDE_ASM(_ZN17gameDartsMembList7GetDataEv);
@@ -90,8 +133,34 @@ INCLUDE_ASM(subDartsWorkFree);
 INCLUDE_ASM(subDartsWipeStartTaskCreate);
 INCLUDE_ASM(subDartsWipeSetMode);
 INCLUDE_ASM(subDartsWipeFinished);
+#ifdef NON_MATCHING
+// 2/11 words differ
+gfdTask *subDartsWipeRequestEnd(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_WIPE_START");
+
+    if (pTask != nullptr)
+    {
+        ((fclDartsMain *)pTask->workData)->unk0 = 4;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(subDartsWipeRequestEnd);
+#endif
+
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 subDartsWipeIsFinished(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_WIPE_START");
+
+    return pTask == nullptr || ((subDartsIrisView *)pTask->workData)->timer >= 13.0f;
+}
+#else
 INCLUDE_ASM(subDartsWipeIsFinished);
+#endif
+
 INCLUDE_ASM(subDartsIrisDraw);
 INCLUDE_ASM(subTableInit);
 INCLUDE_ASM(sndPtrSetClear);

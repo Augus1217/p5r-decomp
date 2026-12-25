@@ -1,10 +1,43 @@
 #include "include_asm.h"
 #include "lib/needle/Rsdx/source/HeapMemory/Allocator/hhRsdxMemoryMain.h"
+#include "lib/needle/needle/RsdxObject.h"
+#include "lib/needle/needle/HeapBase.h"
 
 INCLUDE_ASM(_ZN2hh6needle9LerpFloatEPKfS2_f);
+#ifdef NON_MATCHING
+// 5/6 words differ
+f32 hh::needle::Vec2Dot(appVec2Offset *a0, appVec2Dir *a1)
+{
+    return a0->offsetX * a1->dirX + a0->offsetY * a1->dirY;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle7Vec2DotEP17appVec2Offset_tagP14appVec2Dir_tag);
-INCLUDE_ASM(_ZN2hh6needle9Vec2CrossEP11appEdge_tagP11appVec2_tag);
-INCLUDE_ASM(_ZN2hh6needle14ListClearNodesEPm);
+#endif
+
+f32 hh::needle::Vec2Cross(appEdge *a0, appVec2 *a1)
+{
+    return a0->x * a1->y - a0->y * a1->x;
+}
+
+u64 *hh::needle::ListClearNodes(u64 *result)
+{
+    needleListHeader *list = (needleListHeader *)result;
+    needleListLink *pEnd = (needleListLink *)&list->pNext;
+    needleListLink *pNode = (needleListLink *)list->pNext;
+    while (pNode != pEnd)
+    {
+        needleListLink *pNext = (needleListLink *)pNode->pPrev;
+        needleListLink *pPrev = (needleListLink *)pNode->pNext;
+        pNext->pNext = (s64)pPrev;
+        pPrev->pPrev = (s64)pNext;
+        pNode->pPrev = 0;
+        pNode->pNext = 0;
+        result[0]--;
+        pNode = pNext;
+    }
+    return result;
+}
+
 INCLUDE_ASM(_ZN2hh6needle10ListUnlinkEP20needleListHeader_tagP18needleListLink_tag);
 INCLUDE_ASM(_ZN2hh6needle14ListInsertTailEP20needleListHeader_tagP18needleListLink_taglS4_);
 INCLUDE_ASM(_ZN2hh6needle16SlotFindNextUsedEPK19needleSlotTable_tagl);
@@ -65,9 +98,53 @@ INCLUDE_ASM(_ZN2hh6needle25MemoryGetHeaderFromOffsetEP33hhRsdxMemoryNointrusiveO
 INCLUDE_ASM(_ZN2hh6needle21MemoryRemoveAdrHeaderEP30hhRsdxMemoryNointrusiveAdr_tagP22hhRsdxMemoryHeader_tag);
 INCLUDE_ASM(_ZN2hh6needle13MemoryGetInfoEP31hhRsdxMemoryNointrusiveInfo_tagPjS3_PmS4_S4_S4_S4_);
 INCLUDE_ASM(_ZN2hh6needle15HeapInitFixPoolEP21needleHeapFixPool_taglc);
+#ifdef NON_MATCHING
+// 4/9 words differ
+u64 *hh::needle::BlockPoolPop(needleBlockPool *pool, u64 size, u32 align)
+{
+    u64 capacity = pool->capacity;
+    if (capacity >= size && capacity >= align)
+    {
+        return hh::needle::FreeListPop(&pool->freeList);
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle12BlockPoolPopEP19needleBlockPool_tagmj);
+#endif
+
+#ifdef NON_MATCHING
+// 12/14 words differ
+u64 *hh::needle::HeapProxyGetBlockData(needleHeapRegion *a0, u64 *a1)
+{
+    if (a0->base <= (u64)a1 && a1 != nullptr && a0->size + a0->base > (u64)a1)
+    {
+        return (u64 *)hh::needle::AtomicPushNode(&a0->freeList, a1);
+    }
+    return &a0->header;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle21HeapProxyGetBlockDataEP20needleHeapRegion_tagPm);
+#endif
+
+#ifdef NON_MATCHING
+// 2/16 words differ
+s64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *a0, u64 a1)
+{
+    if (a1 == (u64)-65536 || a1 == 0)
+    {
+        return 0;
+    }
+    if (a0->base <= a1 && a0->base + a0->size > a1)
+    {
+        return a0->flags;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle21HeapProxyFindUserDataEP24needleHeapRegionInfo_tagm);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle20HeapProxyReturnZeroAEv);
 INCLUDE_ASM(_ZN2hh6needle20HeapProxyReturnZeroBEv);
 INCLUDE_ASM(_ZN2hh6needle23HeapCreateUserAllocatorEP20needleHeapConfig_tagP25needleHeapMeasureInfo_tag);

@@ -5,4 +5,7 @@ INCLUDE_ASM(_ZN23appSaveNpcQuestTableSub9SetBufferElm);
 INCLUDE_ASM(_ZN23appSaveNpcQuestTableSub13GetRecordSizeEv);
 INCLUDE_ASM(_ZN23appSaveNpcQuestTableSub5StoreEv);
 INCLUDE_ASM(_ZN23appSaveNpcQuestTableSub4LoadEv);
-INCLUDE_ASM(_ZN23appSaveNpcQuestTableSub7ProcessEv);
+bool appSaveNpcQuestTableSub::Process()
+{
+    return m_pBuffer != 0;
+}

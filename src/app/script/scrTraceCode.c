@@ -77,7 +77,28 @@ void *scrGetActiveUserDataEx(s32 index)
 }
 
 INCLUDE_ASM(CodeFunc_PushI);
+#ifdef NON_MATCHING
+// 19/20 words differ
+s32 CodeFunc_PushF(scrTaskWork_s *pwork)
+{
+    s32 sp = pwork->SP;
+    s64 cp = pwork->CP + 1;
+    pwork->CP = cp;
+    s32 value = ((s32 *)pwork->Code)[cp];
+    if (((scrCodeIfBranch *)pwork->Header)->flags & 1)
+    {
+        value = __builtin_bswap32(value);
+    }
+    pwork->StackType[sp] = 1;
+    s64 sp2 = pwork->SP;
+    *(s32 *)&pwork->StackData[sp2] = value;
+    pwork->SP = sp2 + 1;
+    return 1;
+}
+#else
 INCLUDE_ASM(CodeFunc_PushF);
+#endif
+
 INCLUDE_ASM(CodeFunc_PushIX);
 s32 CodeFunc_PushFX(scrTaskWork_s *pwork)
 {
@@ -97,7 +118,21 @@ s32 CodeFunc_PushFX(scrTaskWork_s *pwork)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 7/14 words differ
+s32 CodeFunc_PushReg(scrTaskWork_s *pwork)
+{
+    pwork->StackType[pwork->SP] = pwork->StackType[47];
+    pwork->StackData[pwork->SP] = pwork->StackData[47];
+    s32 sp = pwork->SP + 1;
+    pwork->SP = sp;
+    pwork->CP++;
+    return 1;
+}
+#else
 INCLUDE_ASM(CodeFunc_PushReg);
+#endif
+
 INCLUDE_ASM(CodeFunc_PopIX);
 INCLUDE_ASM(CodeFunc_PopFX);
 s32 CodeFunc_Proc(scrTaskWork_s *pwork)
@@ -124,7 +159,13 @@ s32 CodeFunc_Add(scrTaskWork_s *pwork)
     return 1;
 }
 
-INCLUDE_ASM(CodeFunc_Sub);
+s32 CodeFunc_Sub(scrTaskWork_s *pwork)
+{
+    CodeFunc_2Operation(pwork, 1);
+    pwork->CP++;
+    return 1;
+}
+
 s32 CodeFunc_Mul(scrTaskWork_s *pwork)
 {
     CodeFunc_2Operation(pwork, 2u);
@@ -198,8 +239,51 @@ s32 CodeFunc_LE(scrTaskWork_s *pwork)
 }
 
 INCLUDE_ASM(scrCodeIf);
+#ifdef NON_MATCHING
+// 10/22 words differ
+s32 CodeFunc_PushIS(scrTaskWork_s *pwork)
+{
+    u32 *code = (u32 *)pwork->Code;
+    s16 index = ((u16 *)(code + pwork->CP))[1];
+    s16 flags = ((scrCodeIfBranch *)pwork->Header)->flags;
+    pwork->StackType[pwork->SP] = 0;
+    if (flags & 1)
+    {
+        index = __builtin_bswap16(index);
+    }
+    pwork->StackData[pwork->SP] = index;
+    s32 sp = pwork->SP + 1;
+    pwork->SP = sp;
+    pwork->CP++;
+    return 1;
+}
+#else
 INCLUDE_ASM(CodeFunc_PushIS);
+#endif
+
+#ifdef NON_MATCHING
+// 5/24 words differ
+s32 CodeFunc_PushLIX(scrTaskWork_s *pwork)
+{
+    u32 *code = (u32 *)pwork->Code;
+    s16 index = ((u16 *)(code + pwork->CP))[1];
+
+    if (((scrCodeIfBranch *)pwork->Header)->flags & 1)
+    {
+        index = __builtin_bswap16(index);
+    }
+    s64 value = ((s64 *)pwork->LocalInt)[index];
+    pwork->StackType[pwork->SP] = 0;
+    pwork->StackData[pwork->SP] = value;
+    s32 sp = pwork->SP + 1;
+    pwork->SP = sp;
+    pwork->CP++;
+    return 1;
+}
+#else
 INCLUDE_ASM(CodeFunc_PushLIX);
+#endif
+
 s32 CodeFunc_PushLFX(scrTaskWork_s *pwork)
 {
     u32 *code = (u32 *)pwork->Code;

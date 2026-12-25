@@ -12,8 +12,36 @@
 #include "target/core/src/graphics/gfdScene.h"
 #include "app/system/shared/shdOt.h"
 #include "app/system/drawTask/drawTask.h"
+#include "target/core/src/kernel/gfdTask.h"
 
+#ifdef NON_MATCHING
+// 17/62 words differ
+gfdTask *fldCrossFadeStartEx(gfdTask *parent, f32 wait, f32 duration, u32 cptPrio, char bFrame)
+{
+    fldCrossFadeState *state;
+    gfdTask *task;
+    u32 width;
+    gfdTexture *pTexture;
+
+    if (duration == 0.0f)
+    {
+        return NULL;
+    }
+    state = (fldCrossFadeState *)gfdMemCalloc(1, 32);
+    task = gfdTaskStartCore(parent, "fld_cross_fade", 11, 11, 0, 0, fldCrossFadeUpdate, fldCrossFadeTaskUpdate, fldCrossFadeShutdown, state, NULL);
+    width = j_gfdDeviceGetWidthA();
+    pTexture = gfdTextureCreateBlank(width, j_gfdDeviceGetHeight(), 4, 16);
+    state->pTexture = (gfdName *)pTexture;
+    gfdTextureSetWrap(pTexture, 2, 2);
+    gfdRenderCaptureEx(cptPrio, (gfdTexture *)state->pTexture, bFrame & 1);
+    state->startTime = wait;
+    state->duration = duration;
+    return task;
+}
+#else
 INCLUDE_ASM(fldCrossFadeStartEx);
+#endif
+
 #ifdef NON_MATCHING
 // 19/44 words differ
 s64 fldCrossFadeUpdate(gfdTask *id, f32 deltaTime)
@@ -46,6 +74,7 @@ s64 fldCrossFadeUpdate(gfdTask *id, f32 deltaTime)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldCrossFadeUpdate);
 #endif
@@ -78,6 +107,7 @@ s64 fldCrossFadeEnable(gfdTask *result)
     state->flags |= 1;
     return (s64)result;
 }
+
 #else
 INCLUDE_ASM(fldCrossFadeEnable);
 #endif
@@ -102,6 +132,7 @@ s64 fldCrossFadeDisable(gfdTask *result)
     state->flags &= ~1;
     return (s64)result;
 }
+
 #else
 INCLUDE_ASM(fldCrossFadeDisable);
 #endif
@@ -126,6 +157,7 @@ s64 fldCrossFadeClearHold(gfdTask *result)
     state->flags &= ~8;
     return (s64)result;
 }
+
 #else
 INCLUDE_ASM(fldCrossFadeClearHold);
 #endif
@@ -150,6 +182,7 @@ s64 fldCrossFadeSetHold(gfdTask *result)
     state->flags |= 8;
     return (s64)result;
 }
+
 #else
 INCLUDE_ASM(fldCrossFadeSetHold);
 #endif
@@ -177,6 +210,7 @@ void fldCrossFadeSetMode(gfdTask *result, char a1, char a3)
     state->flags |= 4;
     state->stencilMask = a3;
 }
+
 #else
 INCLUDE_ASM(fldCrossFadeSetMode);
 #endif
@@ -232,6 +266,7 @@ s64 fldCrossFadeRender(fldCrossFadeState *a0, s64 a1)
     gfdRenderSetBlendFunc(prio, 8, 9, 0, 1);
     gfdPrimSprite2D(prio, &color, &rect, &uv, 0.0f, (gfdTexture *)a0->pTexture);
 }
+
 #else
 INCLUDE_ASM(fldCrossFadeRender);
 #endif

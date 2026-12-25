@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btConvexConvexAlgorithm.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btBoxBoxCollisionAlgorithm.h"
 
 INCLUDE_ASM(_ZN23btConvexConvexAlgorithmD1Ev);
 INCLUDE_ASM(_ZN23btConvexConvexAlgorithmD0Ev);

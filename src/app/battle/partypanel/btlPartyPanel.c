@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/partypanel/btlPartyPanel.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(btlPartyPanelCreate);
 INCLUDE_ASM(btlPartyPanelInitJitter);
@@ -15,7 +16,18 @@ INCLUDE_ASM(btlCharaGaugeChange);
 INCLUDE_ASM(btlGaugeSlotStart);
 INCLUDE_ASM(btlGaugeAnimate);
 INCLUDE_ASM(btlGaugeEndTurn);
-INCLUDE_ASM(btlPanelSetActive);
+void btlPanelSetActive(btlState *a0, bool a1)
+{
+    btlPartyPanelWork *pPanel = (btlPartyPanelWork *)a0->pData;
+
+    if (a1 && !pPanel->unk9)
+    {
+        pPanel->unk2c = 0;
+        btlPartyPanelInitJitter(pPanel);
+    }
+    pPanel->unk9 = a1;
+}
+
 s64 btlPanelIsActive(btlPanelQueryArg *pArg)
 {
     return pArg->pState->isActive;
@@ -48,7 +60,15 @@ INCLUDE_ASM(btlGaugeSlotReset);
 INCLUDE_ASM(btlSlotSetFlag);
 INCLUDE_ASM(btlFlagsClear);
 INCLUDE_ASM(btlPanelSetStyle);
-INCLUDE_ASM(btlResetBlockInit);
+void btlResetBlockInit(btlResetInitArg *a0)
+{
+    btlResetBlock *pBlock = a0->pBlock;
+
+    gfdDevMemSetZero(&pBlock->unk0[3376], 24);
+    pBlock->bDirty = 1;
+    pBlock->state = 1;
+}
+
 void btlStateReset(btlState *pState)
 {
     btlStateData *pData = pState->pData;

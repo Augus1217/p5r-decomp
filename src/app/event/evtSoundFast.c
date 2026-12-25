@@ -3,19 +3,97 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/shared/shdPersona.h"
 #include "app/data/datGlobal.h"
+#include "app/event/evtSkip.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/graphics/effect/epl/gfdEPL.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/graphics/gfdRender.h"
 
 INCLUDE_ASM(evtSoundTaskStep);
 INCLUDE_ASM(evtSoundSkipFastEnd);
 INCLUDE_ASM(evtSkipFastStartCmd);
+#ifdef NON_MATCHING
+// 2/14 words differ
+gfdTask *fldMainSetEvtSkipFastProc(u64 a0)
+{
+    gfdTask *result = gfdTaskFindByName("evtSkipFastProc");
+
+    if (result)
+    {
+        gfdTask_tag_48_t *workData = result->workData;
+
+        if (workData)
+        {
+            u32 *flags = (u32 *)&workData->flags + 1;
+
+            if (!(*flags & 4))
+            {
+                *flags |= 4;
+            }
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldMainSetEvtSkipFastProc);
+#endif
+
+#ifdef NON_MATCHING
+// 2/14 words differ
+gfdTask *evtSoundSkipFastCancel(void)
+{
+    gfdTask *result = gfdTaskFindByName("evtSkipFastProc");
+
+    if (result)
+    {
+        gfdTask_tag_48_t *workData = result->workData;
+
+        if (workData)
+        {
+            u32 *flags = (u32 *)&workData->flags + 1;
+
+            if (*flags & 2)
+            {
+                *flags |= 0x20;
+            }
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(evtSoundSkipFastCancel);
+#endif
+
 s32 fldGetSceneFrequency(void)
 {
     return 4;
 }
 
 INCLUDE_ASM(fldScriptResetGameData);
+#ifdef NON_MATCHING
+// 3/16 words differ
+bool fldCheckSkipFastProc(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("evtSkipFastProc");
+
+    if (pTask)
+    {
+        gfdTask_tag_48_t *workData = pTask->workData;
+
+        if (workData)
+        {
+            if (*((u8 *)&workData->flags + 4) & 2)
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(fldCheckSkipFastProc);
+#endif
+
 #ifdef NON_MATCHING
 // 2/14 words differ
 s32 evtSoundIsSkipFastRunning(void)
@@ -28,6 +106,7 @@ s32 evtSoundIsSkipFastRunning(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(evtSoundIsSkipFastRunning);
 #endif
@@ -42,14 +121,85 @@ s32 evtSoundCanStartSkipFast(void)
 
     return !pSkip && !pObs;
 }
+
 #else
 INCLUDE_ASM(evtSoundCanStartSkipFast);
 #endif
 
+#ifdef NON_MATCHING
+// 24/56 words differ
+void fldScriptSetEplState(bool isSlow, bool useScene)
+{
+    gfdTask *pTask;
+    gfdTask_tag_48_t *workData;
+
+    if (!fldScriptEplTaskUid)
+    {
+        return;
+    }
+    pTask = gfdTaskFindByUID(fldScriptEplTaskUid);
+    if (!pTask)
+    {
+        return;
+    }
+    workData = pTask->workData;
+    if (!workData || !workData->pTexture)
+    {
+        return;
+    }
+    if (!(gfdEPLCheckPrepared((gfdEPL *)workData->pTexture) & 1))
+    {
+        return;
+    }
+    if (isSlow)
+    {
+        if (useScene)
+        {
+            gfdSceneAdd((gfdRenderScene *)gfdRenderGetState(0), (gfdSceneMeshObject *)workData->pTexture, NULL, 0);
+        }
+        else
+        {
+            gfdEPLSetVisible((gfdEPL *)workData->pTexture, 1);
+        }
+        gfdEPLSetSpeed((gfdEPL *)workData->pTexture, 0.25f);
+    }
+    else if (useScene)
+    {
+        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(0), (gfdObject *)workData->pTexture);
+    }
+    else
+    {
+        gfdEPLSetVisible((gfdEPL *)workData->pTexture, 0);
+        gfdEPLSetSpeed((gfdEPL *)workData->pTexture, 1.0f);
+    }
+}
+#else
 INCLUDE_ASM(fldScriptSetEplState);
+#endif
+
 INCLUDE_ASM(fldLocalSetMessageSkip);
 INCLUDE_ASM(fldLocalCheckFastProcStart);
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 evtSoundGetEplFlag(void)
+{
+    s32 flag = 0;
+
+    if (fldScriptEplTaskUid)
+    {
+        gfdTask *pTask = gfdTaskFindByUID(fldScriptEplTaskUid);
+
+        if (pTask && pTask->workData)
+        {
+            flag = (*((u8 *)&pTask->workData->pAnim + 3) >> 6) & 1;
+        }
+    }
+    return flag;
+}
+#else
 INCLUDE_ASM(evtSoundGetEplFlag);
+#endif
+
 INCLUDE_ASM(fldScriptSetSkipFastProc);
 bool fldScriptCheckFastProcEnable(void)
 {
@@ -65,5 +215,47 @@ bool fldScriptCheckFastProcEnable(void)
 }
 
 INCLUDE_ASM(evtSkipInputUpdate);
-INCLUDE_ASM(evtSoundGetEplTask);
-INCLUDE_ASM(evtSoundEplSetHold);
+gfdTask *evtSoundGetEplTask(void)
+{
+    gfdTask *result = NULL;
+    gfdTask_tag_48_t *workData = NULL;
+
+    if (fldScriptEplTaskUid)
+    {
+        result = gfdTaskFindByUID(fldScriptEplTaskUid);
+    }
+    if (result)
+    {
+        workData = result->workData;
+    }
+    if (*(u8 *)&workData->pAnim & 1)
+    {
+        *((u32 *)&workData->pName + 1) |= 4;
+    }
+    return result;
+}
+
+gfdTask *evtSoundEplSetHold(void)
+{
+    gfdTask *result = NULL;
+
+    if (fldScriptEplTaskUid)
+    {
+        result = gfdTaskFindByUID(fldScriptEplTaskUid);
+        if (result)
+        {
+            gfdTask_tag_48_t *workData = result->workData;
+
+            if (workData)
+            {
+                u32 *flags = (u32 *)&workData->pName + 1;
+
+                if (!(*flags & 0x10))
+                {
+                    *flags |= 0x10;
+                }
+            }
+        }
+    }
+    return result;
+}

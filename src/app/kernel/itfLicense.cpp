@@ -57,6 +57,7 @@ appTaskList::~appTaskList()
         self->state = 0x80000000;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN11appTaskListD1Ev);
 #endif

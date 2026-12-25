@@ -26,6 +26,7 @@ void fldCrowdUnitSetMoveSpd(fldCrowdUnitNpc *pNpc, f32 speed)
         pNpc->pExtra->npcScale = scale;
     }
 }
+
 #else
 INCLUDE_ASM(fldCrowdUnitSetMoveSpd);
 #endif
@@ -55,6 +56,7 @@ void fldCrowdUnitSetBbEffectVisible(fldResrcRecord_t *pRecord, bool visible)
         pRecord->pEntry->flags = (pRecord->pEntry->flags & 0xFFFFF7FF) | flag;
     }
 }
+
 #else
 INCLUDE_ASM(fldCrowdUnitSetBbEffectVisible);
 #endif
@@ -74,6 +76,7 @@ void fldSetFilterEnable(fldDngFilter *pFilter, bool enable)
         pFilter->pEntry->flags = (pFilter->pEntry->flags & 0xFFFFEFFF) | flag;
     }
 }
+
 #else
 INCLUDE_ASM(fldSetFilterEnable);
 #endif
@@ -82,7 +85,12 @@ INCLUDE_ASM(fldCrowdUnitSetPathWait);
 INCLUDE_ASM(fldCrowdUnitHasPending);
 INCLUDE_ASM(fldLocalCheckCrowdPath);
 INCLUDE_ASM(fldCrowdUnitRepop);
-INCLUDE_ASM(fldHitObjectResetParam);
+void fldHitObjectResetParam(fldHitObjectWork *a0)
+{
+    if (a0 != NULL) {
+        a0->pParam->savedVal = a0->pParam->curVal;
+    }
+}
 
 INCLUDE_ASM(sub_AA25B0);
 void fldCrowdUnitSetDivNo(fldResrcRecord *pRecord, s32 divNo)
@@ -92,7 +100,19 @@ void fldCrowdUnitSetDivNo(fldResrcRecord *pRecord, s32 divNo)
     }
 }
 
-INCLUDE_ASM(fldCrowdUnitGetDivNo);
+s32 fldCrowdUnitGetDivNo(fldDivNoRecord *a0)
+{
+    s32 value = 0;
 
-INCLUDE_ASM(sub_AA2600);
+    if (a0 != NULL) {
+        value = a0->pExtra->value;
+    }
+    return value;
+}
+
+void sub_AA2600(fldResrcRecord_t *record)
+{
+    record->pEntry->flags |= 0x20;
+}
+
 INCLUDE_ASM(fldCrowdUnitSetMessage);

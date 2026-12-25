@@ -3,7 +3,10 @@
 #include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN24appSaveCmmCommonTableSub9SetBufferEPvm);
-INCLUDE_ASM(_ZN24appSaveCmmCommonTableSub7GetSizeEv);
+u64 appSaveCmmCommonTableSub::GetSize()
+{
+    return 640;
+}
 
 bool appSaveCmmCommonTableSub::Store()
 {

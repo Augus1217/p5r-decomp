@@ -52,4 +52,15 @@ s64 fldScreenDrawDimFill(s64 a1)
 }
 
 INCLUDE_ASM(cmpButtonPromptDraw);
+#ifdef NON_MATCHING
+// 3/5 words differ
+void shdTimerClear(shdTimerClearParam0 *a0)
+{
+    a0->scale = 0;
+    a0->ids = 0;
+    a0->isActive = 0;
+    a0->isVisible = 0;
+}
+#else
 INCLUDE_ASM(shdTimerClear);
+#endif

@@ -1,10 +1,20 @@
 #include "include_asm.h"
 #include "app/field/fldCrowdUnit.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/gfd.h"
 
 INCLUDE_ASM(fldCrowdUnitCheckIdOverlap);
 INCLUDE_ASM(fldCrowdUnitListGetState);
-INCLUDE_ASM(fldCrowdUnitListGetRangeX);
-INCLUDE_ASM(fldCrowdUnitListGetRangeY);
+f32 fldCrowdUnitListGetRangeX(fldCrowdLayoutSource *a0)
+{
+    return a0->minRange;
+}
+
+f32 fldCrowdUnitListGetRangeY(fldCrowdLayoutSource *a0)
+{
+    return a0->maxRange;
+}
+
 INCLUDE_ASM(fldCrowdUnitElemStableSort);
 INCLUDE_ASM(fldCrowdUnitElemSortToBuf);
 INCLUDE_ASM(fldCrowdUnitElemMergeInPlace);
@@ -14,9 +24,22 @@ INCLUDE_ASM(fldCrowdUnitFree);
 INCLUDE_ASM(resrcCrowdUnitTableGetEntry);
 INCLUDE_ASM(fldCrowdUnitCreateWork);
 INCLUDE_ASM(fldCrowdUnitCreateObject);
-INCLUDE_ASM(fldCrowdUnitSetupDefault);
+s32 fldCrowdUnitSetupDefault(u32 *a1)
+{
+    *a1 |= 1;
+    return 1;
+}
+
 INCLUDE_ASM(fldCrowdUnitSyncModel);
-INCLUDE_ASM(fldCrowdUnitObjectGetTranslate);
+_VmathVector3 *fldCrowdUnitObjectGetTranslate(fldCrowdObject_t *pObject)
+{
+    if (pObject)
+    {
+        return gfdNodeGetTranslate(*(gfdNode **)pObject->cylinder.b);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(fldCutEdit_unitUpdate);
 INCLUDE_ASM(fldCrowdUnitSetGraymobVisible);
 INCLUDE_ASM(fldCrowdUnitSetAnim);
@@ -24,7 +47,11 @@ INCLUDE_ASM(fldCrowdUnitAlphaUpdate);
 INCLUDE_ASM(fldCrowdUnitSetMaterialAlpha);
 INCLUDE_ASM(fldCrowdUnitDetachObject);
 INCLUDE_ASM(fldCrowdUnitObjectRead);
-INCLUDE_ASM(fldCrowdUnitSetLoadFlag);
+void fldCrowdUnitSetLoadFlag(u32 *a0, bool a1)
+{
+    *a0 = (*a0 & ~0x800u) | (a1 ? 0x800u : 0u);
+}
+
 INCLUDE_ASM(fldCrowdUnitObjectAddEPL);
 INCLUDE_ASM(fldCrowdUnitObjectSync);
 INCLUDE_ASM(fldCrowdUnitObjectRemove);
@@ -35,8 +62,16 @@ INCLUDE_ASM(fldCrowdUnitObjectVisibleState);
 INCLUDE_ASM(fldCrowdUnitElemSetFlag200);
 INCLUDE_ASM(fldCrowdUnitElemSetVisible);
 INCLUDE_ASM(fldCrowdUnitElemGetFlag40);
-INCLUDE_ASM(fldCrowdUnitSetWait);
-INCLUDE_ASM(fldCrowdUnitGetActive);
+void fldCrowdUnitSetWait(u32 *a0, bool a1)
+{
+    *a0 = (*a0 & ~0x100u) | (a1 ? 0x100u : 0u);
+}
+
+s32 fldCrowdUnitGetActive(fldCrowdUnitActive *a0)
+{
+    return a0->active & 1;
+}
+
 INCLUDE_ASM(fldCrowdUnitIsDisplayed);
 INCLUDE_ASM(fldCrowdUnitFadeIn);
 INCLUDE_ASM(fldCrowdUnitStartFade);
@@ -49,7 +84,14 @@ INCLUDE_ASM(fldCrowdUnitElemSetFlag400);
 INCLUDE_ASM(fldCrowdUnitElemStartAlphaIn);
 INCLUDE_ASM(fldCrowdUnitElemStartAlphaOut);
 INCLUDE_ASM(fldCrowdUnitObjectSetTranslate);
-INCLUDE_ASM(fldCrowdUnitObjectSetRotate);
+void fldCrowdUnitObjectSetRotate(fldCrowdObject_t *pObject, _VmathQuat *pDir)
+{
+    if (pObject)
+    {
+        gfdNodeSetRotate(*(gfdNode **)pObject->cylinder.b, pDir);
+    }
+}
+
 INCLUDE_ASM(fldCrowdUnitObjectSetAnimation);
 INCLUDE_ASM(fldCrowdUnitSetAnimTrack);
 INCLUDE_ASM(fldCrowdUnitSetAllAlpha);

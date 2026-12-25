@@ -93,6 +93,7 @@ void fclWipeCreateScale(s32 a0, s32 a1, bool a2, utlListWork_s **a3, f32 a4, f32
     work->startPos = a4;
     work->endPos = a5 - a4;
 }
+
 #else
 INCLUDE_ASM(fclWipeCreateScale);
 #endif

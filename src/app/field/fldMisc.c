@@ -4,6 +4,14 @@
 #include "app/battle/btlAction_types.h"
 #include "target/core/src/utility/gfdMisc.h"
 #include "app/shared/shdPersona.h"
+#include "app/field/fldLocalTable.h"
+#include "app/device/pakFile.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/math/gfdMath.h"
+#include "app/resource/resrcApp.h"
+#include "app/field/fldEnvList.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/graphics/effect/epl/gfdEPL.h"
 
 INCLUDE_ASM(fldMiscPathGetBaseName);
 INCLUDE_ASM(fldMiscPathStripExtension);
@@ -88,8 +96,69 @@ INCLUDE_ASM(fldMiscGetEulerYaw);
 INCLUDE_ASM(fldMiscGetEulerZ);
 INCLUDE_ASM(fldMiscGetEulerRoll);
 INCLUDE_ASM(fldMiscAdjustDeg180);
-INCLUDE_ASM(fldCalcRateLinear);
+f32 fldCalcRateLinear(f32 prog, f32 start, f32 end)
+{
+    f32 rate;
+    if (end - start == 0.0f)
+    {
+        return 1.0f;
+    }
+    if (prog <= start)
+    {
+        rate = 0.0f;
+    }
+    else if (prog >= end)
+    {
+        rate = 1.0f;
+    }
+    else
+    {
+        rate = (prog - start) / (end - start);
+    }
+    f32 clamped = 1.0f < rate ? 1.0f : rate;
+    if (rate < 0.0f)
+    {
+        return 0.0f;
+    }
+    return clamped;
+}
+
+#ifdef NON_MATCHING
+// 18/21 words differ
+f32 fldCalcRateAcc(f32 prog, f32 start, f32 end)
+{
+    f32 rate;
+    f32 result;
+    if (end - start == 0.0f)
+    {
+        result = 1.0f;
+    }
+    else
+    {
+        if (prog <= start)
+        {
+            rate = 0.0f;
+        }
+        else if (prog >= end)
+        {
+            rate = 1.0f;
+        }
+        else
+        {
+            rate = (prog - start) / (end - start);
+        }
+        result = 1.0f < rate ? 1.0f : rate;
+        if (rate < 0.0f)
+        {
+            result = 0.0f;
+        }
+    }
+    return result * result;
+}
+#else
 INCLUDE_ASM(fldCalcRateAcc);
+#endif
+
 INCLUDE_ASM(fldCalcRateDec);
 INCLUDE_ASM(fldCalcRateSigmoid);
 INCLUDE_ASM(fldCalcRateWave);
@@ -192,6 +261,7 @@ f32 fldMiscRotateVec3(f32 *a1, _VmathMatrix4 *a2, f32 *a3)
     a1[2] = outZ;
     return outZ;
 }
+
 #else
 INCLUDE_ASM(fldMiscRotateVec3);
 #endif
@@ -210,12 +280,27 @@ void fldMiscTransformPoint(fldMiscPointResult *out, fldMiscTransform *m, fldMisc
     out->y = outY;
     out->z = outZ;
 }
+
 #else
 INCLUDE_ASM(fldMiscTransformPoint);
 #endif
 
 INCLUDE_ASM(fldVec3MakeOrientation);
+#ifdef NON_MATCHING
+// 6/10 words differ
+void fldVec3SubXZPlane(_VmathVector3 *pDst, _VmathVector3 *pSrc0, _VmathVector3 *pSrc1)
+{
+    pDst->x = pSrc0->x - pSrc1->x;
+    pDst->y = pSrc0->y - pSrc1->y;
+    f32 z0 = pSrc0->z;
+    f32 z1 = pSrc1->z;
+    pDst->y = 0.0f;
+    pDst->z = z0 - z1;
+}
+#else
 INCLUDE_ASM(fldVec3SubXZPlane);
+#endif
+
 INCLUDE_ASM(fldMiscGetLengthXZ);
 INCLUDE_ASM(fldQuatMakeFromEuler);
 INCLUDE_ASM(fldQuatSquad);
@@ -224,7 +309,16 @@ INCLUDE_ASM(fldMiscColorLerp);
 INCLUDE_ASM(fldMiscRGBAFloatLerpHSL);
 INCLUDE_ASM(fldMiscRGBAFloatToHSL);
 INCLUDE_ASM(fldMiscHSLToRGBAFloat);
-INCLUDE_ASM(fldRingBufCreate);
+fldRingBuf_t *fldRingBufCreate(u32 size, u32 count)
+{
+    u32 stride = (size + 15) & 0xFFFFFFF0;
+    fldRingBuf_t *pBuf = (fldRingBuf_t *)gfdMemCalloc(1, stride * count + 32);
+    pBuf->count = count;
+    pBuf->size = stride;
+    pBuf->pData = &pBuf[1].size;
+    return pBuf;
+}
+
 INCLUDE_ASM(j_gfdMemFree_14);
 void fldRingBufReset(fldRingBuf_t *pBuf)
 {
@@ -238,12 +332,88 @@ u16 fldMiscRingBufGetAssign(fldRingBuf_t *a0)
     return a0->assign;
 }
 
-INCLUDE_ASM(fldRingBufAddData);
+fldMiscPosEntry *fldRingBufAddData(fldRingBuf_t *a0)
+{
+    u32 top = (u16)a0->top;
+    u32 assign = (u16)a0->assign;
+    u32 index = assign + top;
+    u32 count = a0->count;
+    s32 size = a0->size;
+    char *pData = (char *)a0->pData;
+    if (count <= assign)
+    {
+        u32 next = top + 1;
+        s16 wrap = next >= count ? count : 0;
+        a0->top = next - wrap;
+    }
+    else
+    {
+        a0->assign = assign + 1;
+    }
+    if (index < count)
+    {
+        count = 0;
+    }
+    char *pEntry = pData + (index - count) * size;
+    return (fldMiscPosEntry *)pEntry;
+}
+
 INCLUDE_ASM(fldDataPtrCreate);
-INCLUDE_ASM(fldDataPtrClone);
+fldDataPtr_t *fldDataPtrClone(fldDataPtr_t *pDataPtr)
+{
+    void *pSrc = (void *)pDataPtr->pNext;
+    s64 dataSize = pDataPtr->dataSize;
+    fldDataPtr_t *pClone = (fldDataPtr_t *)gfdMemAllocCore(dataSize + 16);
+    pClone->pNext = (s64)(pClone + 1);
+    pClone->dataSize = dataSize;
+    if (pSrc)
+    {
+        gfdDevMemCopy(pClone + 1, pSrc, dataSize);
+    }
+    return pClone;
+}
+
 INCLUDE_ASM(fldDataPtrRelease);
+#ifdef NON_MATCHING
+// 10/18 words differ
+s32 *fldReqFileRead(char *a0)
+{
+    if (!cnvFileNameToPtrPakFile(a0, NULL))
+    {
+        return (s32 *)readReqPakFile((s64)a0, 0);
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(fldReqFileRead);
+#endif
+
+#ifdef NON_MATCHING
+// 10/25 words differ
+void *fldReqExistFileRead(char *pFileName)
+{
+    if (appResrcIsFieldReady() & 1)
+    {
+        s32 key = fldLocalLookupFlagKey(pFileName);
+        if (!key)
+        {
+            return NULL;
+        }
+        if (key == 1)
+        {
+            return (void *)readReqPakFile((s64)pFileName, 0);
+        }
+    }
+    if (existPakFile(pFileName, 0))
+    {
+        return (void *)readReqPakFile((s64)pFileName, 0);
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(fldReqExistFileRead);
+#endif
+
 INCLUDE_ASM(fldCalcSplineScalar);
 INCLUDE_ASM(fldCalcSplineVec);
 s32 fldGetBitONCount(u32 x)
@@ -258,12 +428,57 @@ s32 fldGetBitONCount(u32 x)
 }
 
 INCLUDE_ASM(fldMiscGetRandom);
+#ifdef NON_MATCHING
+// 1/14 words differ
+f32 fldMiscRandFloat(f32 a1)
+{
+    u32 bits = (gfdRand() >> 9) | 0x3F800000;
+    return (*(f32 *)&bits - 1.0f) * a1;
+}
+#else
 INCLUDE_ASM(fldMiscRandFloat);
+#endif
+
 INCLUDE_ASM(fldAlertEffStart);
 INCLUDE_ASM(fldAlertEffUpdate);
 INCLUDE_ASM(fldMiscTaskFreeWork);
 INCLUDE_ASM(fldMiscAlertEffCreate);
+#ifdef NON_MATCHING
+// 18/19 words differ
+void fldSetSlotActive(fldSlotEntry *a0, char a1)
+{
+    fldSlotRecord *pRecord = a0->pRecord;
+    s16 flags = pRecord->flags;
+    if (a1 & 1)
+    {
+        if (flags & 8)
+        {
+            return;
+        }
+        s32 hitIndex = pRecord->hitIndex;
+        pRecord->hitCount = 0;
+        flags |= 0x18;
+        pRecord->hitSlot = hitIndex;
+        pRecord->scale = 1.0f;
+    }
+    else
+    {
+        if (!(flags & 8))
+        {
+            return;
+        }
+        s32 hitIndex = pRecord->hitIndex;
+        flags = (flags & 0xFFE7) | 0x10;
+        pRecord->hitCount = 0;
+        pRecord->hitSlot = hitIndex;
+        pRecord->scale = 0.0f;
+    }
+    pRecord->flags = flags;
+}
+#else
 INCLUDE_ASM(fldSetSlotActive);
+#endif
+
 void fldAlertEffEnd(gfdTask *id)
 {
     fldMiscAlertEffParam *pParam = (fldMiscAlertEffParam *)id->workData;

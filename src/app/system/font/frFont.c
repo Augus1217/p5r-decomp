@@ -3,6 +3,9 @@
 #include "app/community/cmmCommunity.h"
 #include "app/calendar/calendar.h"
 #include "app/system/font/fclBankManager.h"
+#include "app/data/datPlayer.h"
+#include "app/system/itfButton.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(frFontSetTagColor);
 INCLUDE_ASM(frFontNoop);
@@ -70,6 +73,7 @@ s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
     fclBankManagerAddBustupRequest((s16)(hiPart & 0xFF00 | lo));
     return 0;
 }
+
 #else
 INCLUDE_ASM(frTagFunc_BUSTUP_CLOSE);
 #endif
@@ -120,6 +124,7 @@ s32 frTagFunc_MONTH(s32 Code, frMsgInfo_t *pMsgInfo)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(frTagFunc_MONTH);
 #endif
@@ -141,6 +146,7 @@ s32 frTagFunc_DAY(s32 Code, frMsgInfo_t *pMsgInfo)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(frTagFunc_DAY);
 #endif
@@ -216,7 +222,11 @@ INCLUDE_ASM(frFontGetCharClass);
 INCLUDE_ASM(frFontGetParamByte);
 INCLUDE_ASM(frMsgInfoGetParamWORD);
 INCLUDE_ASM(frFontGetParamPtr);
-INCLUDE_ASM(frFontAddParamOfs);
+void frFontAddParamOfs(frFontParamCtx *a0, s32 a1)
+{
+    a0->paramOfs += a1;
+}
+
 INCLUDE_ASM(frFontStateFlush);
 INCLUDE_ASM(frFontAppendString);
 INCLUDE_ASM(frGetMessageTagLevel);
@@ -246,8 +256,19 @@ INCLUDE_ASM(frTranslateFont2GS);
 INCLUDE_ASM(frFontCreateHandleDefault);
 INCLUDE_ASM(frFontCreateHandle_0);
 INCLUDE_ASM(frSetFontStyle);
-INCLUDE_ASM(frSetDrawSpeed);
-INCLUDE_ASM(frSetDrawAlphaDelay);
+void frSetDrawSpeed(_FRQ *pFRQ, u8 Speed)
+{
+    for (; pFRQ; pFRQ = (_FRQ *)pFRQ->pNext) {
+        ((u8 *)&pFRQ->speed)[2] = Speed;
+    }
+}
+
+u16 *frSetDrawAlphaDelay(u16 *result, s16 a1)
+{
+    *result = a1;
+    return result;
+}
+
 INCLUDE_ASM(frFontSetNodeValue);
 INCLUDE_ASM(frSetMessageSkip);
 INCLUDE_ASM(frGetStrWidth);
@@ -308,12 +329,32 @@ void frFontReplaceColorAll(frFontQueueRef *a0, u32 a1, s32 a2)
 INCLUDE_ASM(frSetDrawPosition_Float);
 INCLUDE_ASM(frSetFontColor_Alpha);
 INCLUDE_ASM(frFontSetNodeScale);
-INCLUDE_ASM(frEnableMode);
-INCLUDE_ASM(frDisableMode);
+u16 frEnableMode(u16 Flag)
+{
+    u16 old = gModeFlag;
+    gModeFlag = old | Flag;
+    return old;
+}
+
+u16 frDisableMode(u16 Flag)
+{
+    u16 old = gModeFlag;
+    gModeFlag = old & ~Flag;
+    return old;
+}
+
 INCLUDE_ASM(frFontSumNodeWidth);
-INCLUDE_ASM(frDrawFontEx);
+s32 frDrawFontEx(_FRQ *pFRQ, u8 Effect)
+{
+    return frDrawFontExParam(pFRQ, 0.0f, 0.0f, 0.0f, Effect, -1, 0);
+}
+
 INCLUDE_ASM(frDrawFontExParam);
-INCLUDE_ASM(frDrawFontEx2);
+s32 frDrawFontEx2(_FRQ *pFRQ, u8 Effect, s32 Ot)
+{
+    return frDrawFontExParam(pFRQ, 0.0f, 0.0f, 0.0f, Effect, Ot, 0);
+}
+
 INCLUDE_ASM(frDrawEffect);
 INCLUDE_ASM(frWaitMessage);
 INCLUDE_ASM(frFontDrawText);
@@ -369,7 +410,13 @@ INCLUDE_ASM(frFontQueueSetSize);
 INCLUDE_ASM(frFontGetCharWidth);
 INCLUDE_ASM(frFontGetBaseWidth);
 INCLUDE_ASM(frFontRunTagArg);
-INCLUDE_ASM(frSetDepth);
+void frSetDepth(_FRQ *pFRQ, f32 Depth)
+{
+    for (; pFRQ; pFRQ = (_FRQ *)pFRQ->pNext) {
+        pFRQ->depth = Depth;
+    }
+}
+
 INCLUDE_ASM(frFontDrawEx);
 INCLUDE_ASM(frFontCreateHandle);
 INCLUDE_ASM(frFontLayout);
@@ -390,7 +437,18 @@ INCLUDE_ASM(frFontUtf8Len);
 INCLUDE_ASM(frFontDicToString);
 INCLUDE_ASM(frFontDicToStringLang);
 INCLUDE_ASM(frFontDicToStringLen);
+#ifdef NON_MATCHING
+// 36/38 words differ
+s32 frFontDraw_SJIS(f32 x, f32 y, f32 z, u32 rgba, char no, char style, char *pstr, s32 flag, u32 data)
+{
+    char buf[128];
+    frFontString_UTF8toDIC(pstr, buf, 128);
+    return frFontDrawEx(x, y, z, rgba, no, style, buf, flag, data);
+}
+#else
 INCLUDE_ASM(frFontDraw_SJIS);
+#endif
+
 INCLUDE_ASM(frFontDrawStr);
 INCLUDE_ASM(frFontDraw_UTF8);
 INCLUDE_ASM(frFontDraw_UTF8_OT);
