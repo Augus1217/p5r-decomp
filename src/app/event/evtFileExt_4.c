@@ -74,8 +74,6 @@ bool evtFileSetTaskState(gfdTask *pTask)
 INCLUDE_ASM(evtFileSetTaskState);
 #endif
 
-#ifdef NON_MATCHING
-// 15/24 words differ
 bool evtFileSetTaskHoldFlag(gfdTask *pTask, bool enable)
 {
     if (pTask == NULL)
@@ -90,12 +88,7 @@ bool evtFileSetTaskHoldFlag(gfdTask *pTask, bool enable)
     pWork->flags = (pWork->flags & 0xFEFFFFFF) | (enable ? 0x1000000 : 0);
     return true;
 }
-#else
-INCLUDE_ASM(evtFileSetTaskHoldFlag);
-#endif
 
-#ifdef NON_MATCHING
-// 15/24 words differ
 bool evtFileSetTaskAutoFlag(gfdTask *pTask, bool enable)
 {
     if (pTask == NULL)
@@ -110,9 +103,6 @@ bool evtFileSetTaskAutoFlag(gfdTask *pTask, bool enable)
     pWork->flags = (pWork->flags & 0xFDFFFFFF) | (enable ? 0 : 0x2000000);
     return true;
 }
-#else
-INCLUDE_ASM(evtFileSetTaskAutoFlag);
-#endif
 
 #ifdef NON_MATCHING
 // 26/31 words differ

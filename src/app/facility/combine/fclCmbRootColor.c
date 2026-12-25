@@ -7,8 +7,6 @@
 #include "target/core/src/animation/gfdAnimationController.h"
 #include "app/facility/combine/fclCmbCell.h"
 
-#ifdef NON_MATCHING
-// 8/17 words differ
 s32 fclCmbRootCheckSubTaskEnd(gfdTask *a0)
 {
     gfdTask_tag_48_t *pWork = a0->workData;
@@ -21,9 +19,6 @@ s32 fclCmbRootCheckSubTaskEnd(gfdTask *a0)
     pWork->pRes = NULL;
     return 1;
 }
-#else
-INCLUDE_ASM(fclCmbRootCheckSubTaskEnd);
-#endif
 
 INCLUDE_ASM(fclCmbRootStart);
 INCLUDE_ASM(fclCmbRootMain);

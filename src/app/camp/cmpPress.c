@@ -11,8 +11,6 @@
 INCLUDE_ASM(cmpPressAnyTaskCreate);
 INCLUDE_ASM(cmpPressAnyTaskUpdate);
 INCLUDE_ASM(cmpPanelTaskFree);
-#ifdef NON_MATCHING
-// 12/24 words differ
 s32 cmpTitleTaskKill(gfdTask *a1)
 {
     gfdTask_tag_48_t *workData;
@@ -28,9 +26,6 @@ s32 cmpTitleTaskKill(gfdTask *a1)
     }
     return result;
 }
-#else
-INCLUDE_ASM(cmpTitleTaskKill);
-#endif
 
 INCLUDE_ASM(fldReturnZeroCallback);
 INCLUDE_ASM(cmpPressAnySkipBindingSet);

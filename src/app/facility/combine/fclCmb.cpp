@@ -14,8 +14,6 @@ bool evtTaskIsEntryFull(evtTaskCombine *a0)
     return a0->pList->readyCount > 3;
 }
 
-#ifdef NON_MATCHING
-// 9/17 words differ
 bool evtTaskIsDone(gfdTask *task)
 {
     if (gfdTaskExist(task) & 1)
@@ -25,21 +23,6 @@ bool evtTaskIsDone(gfdTask *task)
     return true;
 }
 
-#else
-#ifdef NON_MATCHING
-// 9/17 words differ
-bool evtTaskIsDone(gfdTask *task)
-{
-    if (gfdTaskExist(task) & 1) {
-        return ((evtTaskCombine *)task)->pList->readyCount == 5;
-    }
-    return true;
-}
-#else
-INCLUDE_ASM(evtTaskIsDone);
-#endif
-
-#endif
 
 INCLUDE_ASM(evtTaskStartCombineAct);
 INCLUDE_ASM(evtTaskUpdateCombine);
@@ -73,8 +56,6 @@ INCLUDE_ASM(fclCmbPrepareStart);
 
 INCLUDE_ASM(fclCmbPrepareUpdate);
 INCLUDE_ASM(fclCmbPrepareFree);
-#ifdef NON_MATCHING
-// 8/16 words differ
 s32 fclCmbTaskGetIndex(fclCmbTaskRef *a0)
 {
     if (!a0 || !(gfdTaskExist((gfdTask *)a0) & 1))
@@ -84,18 +65,6 @@ s32 fclCmbTaskGetIndex(fclCmbTaskRef *a0)
     return *a0->pIndex;
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/16 words differ
-s32 fclCmbTaskGetIndex(fclCmbTaskRef *a0)
-{
-    return (a0 != nullptr && (gfdTaskExist((gfdTask *)a0) & 1)) ? (s32)*a0->pIndex : -1;
-}
-#else
-INCLUDE_ASM(fclCmbTaskGetIndex);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 11/19 words differ

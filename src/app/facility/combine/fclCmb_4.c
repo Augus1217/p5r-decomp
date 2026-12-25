@@ -114,8 +114,6 @@ INCLUDE_ASM(fclCmbMisc_GetSourceNum);
 
 #endif
 
-#ifdef NON_MATCHING
-// 1/16 words differ
 s64 fclCmbTaskStartMes(gfdTask *a1, s32 a2, u32 a3)
 {
     fclCombineHomeWork *pWork = (fclCombineHomeWork *)a1->workData;
@@ -125,36 +123,6 @@ s64 fclCmbTaskStartMes(gfdTask *a1, s32 a2, u32 a3)
     return mesMiscProcGreeting(id);
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-s64 fclCmbTaskStartMes(gfdTask *a1, s32 a2, u32 a3)
-{
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a1->workData;
-    u32 id = pWork->messageSetIds[a2];
-    pWork->messageSetIds[1] = 6;
-    mesMiscStartMessageByType(id, a3, 6);
-    return mesMiscProcGreeting(id);
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-s64 fclCmbTaskStartMes(gfdTask *a1, s32 a2, u32 a3)
-{
-    fclCombineHomeWork *pWork = (fclCombineHomeWork *)a1->workData;
-    s32 id = pWork->messageSetIds[a2];
-    pWork->messageSetIds[1] = 6;
-    mesMiscStartMessageByType(id, a3, 6);
-    return mesMiscProcGreeting(id);
-}
-#else
-INCLUDE_ASM(fclCmbTaskStartMes);
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 2/16 words differ

@@ -96,8 +96,6 @@ s64 gfdNameCopy(gfdName *a0, gfdName *a1)
 INCLUDE_ASM(gfdNameCopy);
 #endif
 
-#ifdef NON_MATCHING
-// 7/7 words differ
 s32 textureListDestructor(gfdName *pData)
 {
     s32 length;
@@ -114,9 +112,6 @@ s32 textureListDestructor(gfdName *pData)
     return length;
 }
 
-#else
-INCLUDE_ASM(textureListDestructor);
-#endif
 
 s32 gfdNameCompare(gfdName *p0, gfdName *p1)
 {
@@ -163,8 +158,6 @@ char gfdNameEqualStringHash(gfdName *p0, char *p1, u32 hash)
 }
 
 INCLUDE_ASM(gfdNameStreamRead);
-#ifdef NON_MATCHING
-// 1/48 words differ
 s32 gfdNameStreamWrite(gfdStream *a0, gfdName *a1)
 {
     void *string;
@@ -186,6 +179,3 @@ s32 gfdNameStreamWrite(gfdStream *a0, gfdName *a1)
     return ret + gfdStreamWriteUInt32(a0, length);
 }
 
-#else
-INCLUDE_ASM(gfdNameStreamWrite);
-#endif
