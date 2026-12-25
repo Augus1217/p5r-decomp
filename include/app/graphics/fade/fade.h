@@ -20,6 +20,7 @@ s64 TaskFadeCreate(gfdTask *a0);
 s64 taskUpdate_0(gfdTask *id, long double deltaTime);
 s64 fadeTaskShutdown(gfdTask *a0);
 void fadeRequestEnd(void);
+extern gfdTask *fadeTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

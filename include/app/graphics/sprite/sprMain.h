@@ -1051,7 +1051,7 @@ char sprSetRenderEnvFlag(sprWork_s *a_hSprite, char a_bRequest);
 s64 sprMainSetFlipHorizontalFlag(sprWork_s *a0, char a1);
 s64 sprSetFlipVerticalFlag(sprMainSpriteInstance *a0, char a1);
 gfdTexture *sprGetTexture(sprWork_s *a_hSprite);
-char sprInitSprite(sprWork_s *a_hSprite, u32 a_SpriteID);
+char sprInitSprite(sprWork_s *a_hSprite);
 void sprMainSetSpriteParams(sprSpriteList *a0, s32 a1, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void j_sprMainSetSpriteParams(void *a1, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
 s32 sprMainCheckRender3D(sprMainSpriteInstance *a0);

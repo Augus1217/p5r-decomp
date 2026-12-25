@@ -24,6 +24,7 @@ s32 fldProcOptionGraphicsWidthGet(void);
 void cmpConfigSetLightValue(u32 a0);
 s32 fldProcOptionGraphicsHeightGet(void);
 extern s8 cmpConfigGraphicsOptions[4] HIDDEN;
+extern s16 cmpConfigLightValue[2] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

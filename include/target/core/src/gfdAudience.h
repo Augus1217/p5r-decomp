@@ -195,7 +195,7 @@ s64 subAudienceUpdate(gfdTask *a0, long double a1);
 s32 itfAudienceUiIsActive(void);
 s32 itfAudienceUiIsBusyState(void);
 s64 gfdAudienceRefreshState(void);
-s64 itfAudienceUiSetText(s64 a1, s64 a2);
+void *itfAudienceUiSetText(const void *pSrc, u32 size);
 gfdTask *gfdAudienceSetParam(s32 a0);
 s64 gfdAudienceCopySlot(s32 slot, void *src, u32 size);
 s64 gfdAudienceGetListHead(void);

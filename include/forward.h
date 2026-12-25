@@ -12334,7 +12334,6 @@ typedef struct gfdCallbackNode_tag gfdCallbackNode;
 typedef struct gfdCameraInputMatrix_tag gfdCameraInputMatrix;
 typedef struct gfdCameraMatrix_tag gfdCameraMatrix;
 typedef struct gfdCamera_tag gfdCamera;
-typedef struct gfdChipAllocCore_ret_t gfdChipAllocCore_ret_t;
 typedef struct gfdChipAllocCore_ret_t_0_t gfdChipAllocCore_ret_t_0_t;
 typedef struct gfdChipAllocCore_ret_t_8_t gfdChipAllocCore_ret_t_8_t;
 typedef struct gfdClearBackend_tag gfdClearBackend;

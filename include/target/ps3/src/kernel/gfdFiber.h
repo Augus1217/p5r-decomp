@@ -79,6 +79,7 @@ s64 gfdFiberSchedulerRun(void);
 bool fldIsSysFlagSet(void);
 s64 nxFsOpenFile(s64 a1, s64 a2);
 void nxFsCloseFile(u64 *a1);
+extern gfdFiberHandle *gfdFiberListHead HIDDEN;
 #ifdef __cplusplus
 }
 #endif

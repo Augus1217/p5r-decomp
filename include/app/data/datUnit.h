@@ -203,7 +203,7 @@ u32 datSetBadStatus(datUnit *pUnit, u32 bad);
 s32 datGetBadStatus(datUnit *a0);
 u32 datGetBadStatusAll(datUnit *pUnit);
 u32 datClearBadStatus(datUnit *pUnit, u32 bad);
-char datCheckBadStatus(datUnit *pUnit, u32 bad);
+bool datCheckBadStatus(datUnit *pUnit, u32 bad);
 s32 datUnitGetSupportSlotCount(void);
 datGetSkillList_ret_t *datGetSkillList(datUnit *a0);
 u16 datGetEquipItem(datUnit *pUnit, u16 type);

@@ -1374,6 +1374,7 @@ extern s64(*datTableFlagGroupCompare)(u16 *, u16 *) HIDDEN;
 extern fldGameSaveTable gameSaveTableHead HIDDEN;
 extern fldGameSaveSlot gameSaveSlotHead HIDDEN;
 extern u32 gameSaveSlotWords[68] HIDDEN;
+extern s8 fldOptionWordA[2] HIDDEN;
 extern datEnemyAi datEnemyAIEls[783] HIDDEN;
 extern u16 datTableTitleKey HIDDEN;
 extern u16 datItemArmorTableCount HIDDEN;

@@ -115,6 +115,8 @@ s64 itfSpeakerVoiceReadStart(gfdTask *a1);
 s64 itfSpeakerLoadProc(gfdTask *a0);
 s64 itfSpeakerLoadDestroy(gfdTask *a0);
 extern void *pFontRaster HIDDEN;
+extern s32 frFontNameCount HIDDEN;
+extern s32 itfSpeakerAltCount HIDDEN;
 extern itfSpeakerEntry *frFontNameTable HIDDEN;
 extern void *itfSpeakerAltList HIDDEN;
 #ifdef __cplusplus
