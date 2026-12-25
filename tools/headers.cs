@@ -2990,10 +2990,23 @@ sealed partial class Emitter
             text.Append("typedef ");
         text.Append(IsUnion(t) ? "union" : "struct").Append(Packed(t) ? " PACKED " : " ").Append(t.CName).Append("\n{\n");
         var members = Members(t);
+        bool vector = IsFloatVector(t, members);
+        string pad = vector ? "            " : "    ";
+        if (vector)
+            text.Append("    union\n    {\n        struct\n        {\n");
         for (int i = 0; i < members.Count; i++)
-            text.Append(Both(c, MemberText(t, i, members[i]) + OffsetComment(members[i]), MemberText(t, i, members[i], false) + OffsetComment(members[i]), "    "));
+            text.Append(Both(c, MemberText(t, i, members[i]) + OffsetComment(members[i]), MemberText(t, i, members[i], false) + OffsetComment(members[i]), pad));
+        if (vector)
+            text.Append($"        }};\n        f32 v[{members.Count}];\n    }};\n");
         return text.Append('}').Append(t.Alias is null ? "" : " " + t.Alias).Append(";\n").ToString();
     }
+
+    /// Two or three f32 members named x, y, z: the layout also reads as an array, which the compiler needs to merge
+    /// the component loads and stores into vector ones.
+    bool IsFloatVector(Type t, List<NewMember> members) =>
+        t.Alias is not null && members.Count is 2 or 3 && !Packed(t) && !IsUnion(t)
+        && members.Select((m, i) => m.Kind == MemberKind.Data && m.Bits == 0 && m.Offset == 4 * i
+                                    && MemberNames(t)[i] == "xyz"[i].ToString() && MemberText(t, i, m).StartsWith("f32 ")).All(b => b);
 
     string CppText(Type t, string indent)
     {
