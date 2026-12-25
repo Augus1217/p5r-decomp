@@ -12586,13 +12586,13 @@ public:
     btl::Skill::Environment m_Environment; ///< 0xC8
     btl::Skill::Flags m_Flags; ///< 0x104
     s32 m_CameraCollisionSphereRadius; ///< 0x108
-    u8 m_bReady; ///< 0x10C
+    bool m_bReady; ///< 0x10C
     u8 m_bResident; ///< 0x10D
     u8 m_unk10e[2]; ///< 0x10E
 
     virtual ~Skill();
     void StreamRead(gfdStream *pStream);
-    char IsReady() const;
+    bool IsReady() const;
 };
 }
 SIZE_ASSERT(btl::Skill, 272);
@@ -17153,7 +17153,7 @@ public:
     void AttachChild(gfw::Node &node);
     static void DetachChild(gfw::Node &node);
     gfw::Node *GetParent() const;
-    s64 GetRoot() const;
+    gfw::Node *GetRoot() const;
     void SetTranslate(gfw::Vec3 const&translate);
     void GetTranslate() const;
     void SetRotate(gfw::Quat const&rotate);
@@ -17229,7 +17229,9 @@ public:
     u8 unk1ec[4]; ///< 0x1EC
     gfdMesh *m_pMeshData; ///< 0x1F0
     gfw::Actor_1F8_t *m_pSynchroHandler; ///< 0x1F8
-    u8 m_bSynchroNodeSubmitted[80]; ///< 0x200
+    u8 m_bSynchroNodeSubmitted[56]; ///< 0x200
+    gfdLight *m_pIndependentLight; ///< 0x238
+    u8 unk240[16]; ///< 0x240
 
     virtual ~Actor();
     appResrcUnit *ReleaseSynchro();
@@ -17237,7 +17239,7 @@ public:
     static gfw::Actor *Create(char const*pFilename, char waitForEnd);
     static gfw::Actor *Create(void const*pData, u32 size, char waitForEnd);
     static gfw::Actor *Create(u32 type, s32 major, s32 minor, s32 weapon, s32 gun, char bExtension, char waitForEnd);
-    char IsReady() const;
+    bool IsReady() const;
     void UpdateAnimation(f32 deltaTime);
     char IsReadySynchroMesh() const;
     void SetAnimation(u32 no, f32 blend, char loop);
@@ -17348,6 +17350,8 @@ OFFSET_ASSERT(gfw::Actor, unk1ec, 492);
 OFFSET_ASSERT(gfw::Actor, m_pMeshData, 496);
 OFFSET_ASSERT(gfw::Actor, m_pSynchroHandler, 504);
 OFFSET_ASSERT(gfw::Actor, m_bSynchroNodeSubmitted, 512);
+OFFSET_ASSERT(gfw::Actor, m_pIndependentLight, 568);
+OFFSET_ASSERT(gfw::Actor, unk240, 576);
 SIZE_ASSERT(gfw::Actor::Fade, 16);
 OFFSET_ASSERT(gfw::Actor::Fade, m_Type, 0);
 OFFSET_ASSERT(gfw::Actor::Fade, m_CurrentTime, 4);
@@ -17441,15 +17445,17 @@ SIZE_ASSERT(gfwActorBlendRateThis, 524);
 OFFSET_ASSERT(gfwActorBlendRateThis, unk0, 0);
 OFFSET_ASSERT(gfwActorBlendRateThis, blendRate, 520);
 
-/// Size 0x10.
+/// Size 0x18.
 typedef struct gfwActorCallback_tag
 {
     s64 userPtr; ///< 0x0
     s64 userValue; ///< 0x8
+    s64(*func)(s64, s64); ///< 0x10
 } gfwActorCallback;
-SIZE_ASSERT(gfwActorCallback, 16);
+SIZE_ASSERT(gfwActorCallback, 24);
 OFFSET_ASSERT(gfwActorCallback, userPtr, 0);
 OFFSET_ASSERT(gfwActorCallback, userValue, 8);
+OFFSET_ASSERT(gfwActorCallback, func, 16);
 
 /// Size 0x1F8.
 typedef struct gfwActorEffectView_tag

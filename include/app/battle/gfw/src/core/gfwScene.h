@@ -34,8 +34,9 @@ public:
     gfw::Scene_8_t *m_pEntity; ///< 0x8
     gfw::SmartPointer<gfw::Stage> m_spStage; ///< 0x10
     gfw::SmartPointer<gfw::Environment> m_spEnvironmentFx; ///< 0x30
-    s64 m_pCamera; ///< 0x50
-    gfw::SmartPointer<gfw::Environment> m_spEnvironment; ///< 0x58
+    gfdCamera *m_pCamera; ///< 0x50
+    gfdLight *m_pLight; ///< 0x58
+    u8 unk60[24]; ///< 0x60
     void *m_pPrevCamera; ///< 0x78
     s32 m_Scale; ///< 0x80
     u8 unk7c[4]; ///< 0x84
@@ -59,7 +60,8 @@ OFFSET_ASSERT(gfw::Scene, m_pEntity, 8);
 OFFSET_ASSERT(gfw::Scene, m_spStage, 16);
 OFFSET_ASSERT(gfw::Scene, m_spEnvironmentFx, 48);
 OFFSET_ASSERT(gfw::Scene, m_pCamera, 80);
-OFFSET_ASSERT(gfw::Scene, m_spEnvironment, 88);
+OFFSET_ASSERT(gfw::Scene, m_pLight, 88);
+OFFSET_ASSERT(gfw::Scene, unk60, 96);
 OFFSET_ASSERT(gfw::Scene, m_pPrevCamera, 120);
 OFFSET_ASSERT(gfw::Scene, m_Scale, 128);
 OFFSET_ASSERT(gfw::Scene, unk7c, 132);
@@ -80,43 +82,6 @@ OFFSET_ASSERT(gfw::Scene_8_t, m_VisualId, 8);
 OFFSET_ASSERT(gfw::Scene_8_t, unkc, 12);
 OFFSET_ASSERT(gfw::Scene_8_t, m_pNode, 80);
 
-/// Size 0x18.
-typedef struct gfwSceneLink_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pNext; ///< 0x8
-    s64 pPrev; ///< 0x10
-} gfwSceneLink;
-SIZE_ASSERT(gfwSceneLink, 24);
-OFFSET_ASSERT(gfwSceneLink, unk0, 0);
-OFFSET_ASSERT(gfwSceneLink, pNext, 8);
-OFFSET_ASSERT(gfwSceneLink, pPrev, 16);
-
-/// Size 0x10.
-typedef struct gfwSceneTaskParam_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-} gfwSceneTaskParam;
-SIZE_ASSERT(gfwSceneTaskParam, 16);
-OFFSET_ASSERT(gfwSceneTaskParam, unk0, 0);
-OFFSET_ASSERT(gfwSceneTaskParam, unk8, 8);
-
-/// Size 0x20.
-typedef struct gfwSceneTask_tag
-{
-    gfwSceneTaskParam *pParam; ///< 0x0
-    s64 pNext; ///< 0x8
-    gfwSceneLink *pPrev; ///< 0x10
-    s64 pInterface; ///< 0x18
-} gfwSceneTask;
-SIZE_ASSERT(gfwSceneTask, 32);
-OFFSET_ASSERT(gfwSceneTask, pParam, 0);
-OFFSET_ASSERT(gfwSceneTask, pNext, 8);
-OFFSET_ASSERT(gfwSceneTask, pPrev, 16);
-OFFSET_ASSERT(gfwSceneTask, pInterface, 24);
-
 extern "C" {
-void gfwSceneSpliceTask(gfwSceneTask *a0, gfwSceneTask *a1);
 extern const char *gfwSceneData HIDDEN;
 }

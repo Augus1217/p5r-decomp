@@ -741,32 +741,6 @@ OFFSET_ASSERT(btlUnitGaugeEffectHolder, pNode, 8);
 OFFSET_ASSERT(btlUnitGaugeEffectHolder, pSlot, 16);
 OFFSET_ASSERT(btlUnitGaugeEffectHolder, pEffect, 24);
 
-/// Size 0x18.
-typedef struct btlUnitRefLink_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pRef; ///< 0x8
-    s64 unk10; ///< 0x10
-} btlUnitRefLink;
-SIZE_ASSERT(btlUnitRefLink, 24);
-OFFSET_ASSERT(btlUnitRefLink, unk0, 0);
-OFFSET_ASSERT(btlUnitRefLink, pRef, 8);
-OFFSET_ASSERT(btlUnitRefLink, unk10, 16);
-
-/// Size 0x20.
-typedef struct btlUnitRef_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pScopeNode; ///< 0x8
-    btlUnitRefLink *pLink; ///< 0x10
-    s64 pOwner; ///< 0x18
-} btlUnitRef;
-SIZE_ASSERT(btlUnitRef, 32);
-OFFSET_ASSERT(btlUnitRef, unk0, 0);
-OFFSET_ASSERT(btlUnitRef, pScopeNode, 8);
-OFFSET_ASSERT(btlUnitRef, pLink, 16);
-OFFSET_ASSERT(btlUnitRef, pOwner, 24);
-
 /// Size 0x100.
 typedef struct btlUnitRotatorBody_tag
 {
@@ -868,7 +842,6 @@ OFFSET_ASSERT(gfdVec3, z, 8);
 extern "C" {
 s64 btlUnitReleaseActor(btl::Unit *a0);
 bool btlUnitIsNineFlag(s32 type);
-void btlUnitCopyRef(btlUnitRef *a0, btlUnitRef *a1);
 gfdVec3 btlUnitGetHomeX(btl::Unit *a0);
 void btlUnitUpdateRotation(btlCutsceneUnitView *a0, s64 a1, long double a2);
 long double j__ZN3btl4Unit17GetCenterPositionEv(btl::Unit *a0);

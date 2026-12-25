@@ -9,7 +9,7 @@ typedef struct btlFacialBuffer_tag
     u8 unk0[16]; ///< 0x0
     s64 pBuffer; ///< 0x10
     u8 unk18[8]; ///< 0x18
-    s32 entryCount; ///< 0x20
+    u32 entryCount; ///< 0x20
     u8 unk24[4]; ///< 0x24
 } btlFacialBuffer;
 SIZE_ASSERT(btlFacialBuffer, 40);
@@ -33,9 +33,9 @@ OFFSET_ASSERT(btlFacialHandle, pResource, 24);
 typedef struct btlFacialState_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pFrames; ///< 0x8
-    s64 pBuffer; ///< 0x10
-    s64 unk18; ///< 0x18
+    void *pFrames; ///< 0x8
+    void *pBuffer; ///< 0x10
+    void *unk18; ///< 0x18
     s32 entryCount; ///< 0x20
     s32 lastIndex; ///< 0x24
     s32 lastTime; ///< 0x28
@@ -56,6 +56,6 @@ char btlFacialFileLoadCompleted(btlFacialHandle *a0);
 void btlFacialSetData(void *pFace);
 void btlFacialStart(btlFacialBuffer *a0, gfdAnimController *pAnimCtrl);
 void btlFacialReset(void *pFace, gfdAnimController *pAnimCtrl);
-s64 btlFacialUpdate(btlFacialState *a0, s64 a1, s64 a2);
+s64 btlFacialUpdate(btlFacialState *pState, appResrcUnit *pRes, u32 track);
 void btlActionReleaseBuffers(void **a1);
 }

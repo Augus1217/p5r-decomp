@@ -116,42 +116,6 @@ SIZE_ASSERT(gfdEPLCullFlags, 52);
 OFFSET_ASSERT(gfdEPLCullFlags, unk0, 0);
 OFFSET_ASSERT(gfdEPLCullFlags, flags, 48);
 
-/// Size 0x68.
-typedef struct gfdEPLInstance_tag
-{
-    u8 unk0[32]; ///< 0x0
-    s64 scale; ///< 0x20
-    s32 alpha; ///< 0x28
-    u8 unk2c[4]; ///< 0x2C
-    s64 flags; ///< 0x30
-    s32 state; ///< 0x38
-    u8 unk3c[4]; ///< 0x3C
-    s64 pEffect; ///< 0x40
-    s64 pNext; ///< 0x48
-    s64 pPrev; ///< 0x50
-    s32 frame; ///< 0x58
-    s32 speed; ///< 0x5C
-    u8 unk60[4]; ///< 0x60
-    s16 count; ///< 0x64
-    u8 unk66[2]; ///< 0x66
-} gfdEPLInstance;
-SIZE_ASSERT(gfdEPLInstance, 104);
-OFFSET_ASSERT(gfdEPLInstance, unk0, 0);
-OFFSET_ASSERT(gfdEPLInstance, scale, 32);
-OFFSET_ASSERT(gfdEPLInstance, alpha, 40);
-OFFSET_ASSERT(gfdEPLInstance, unk2c, 44);
-OFFSET_ASSERT(gfdEPLInstance, flags, 48);
-OFFSET_ASSERT(gfdEPLInstance, state, 56);
-OFFSET_ASSERT(gfdEPLInstance, unk3c, 60);
-OFFSET_ASSERT(gfdEPLInstance, pEffect, 64);
-OFFSET_ASSERT(gfdEPLInstance, pNext, 72);
-OFFSET_ASSERT(gfdEPLInstance, pPrev, 80);
-OFFSET_ASSERT(gfdEPLInstance, frame, 88);
-OFFSET_ASSERT(gfdEPLInstance, speed, 92);
-OFFSET_ASSERT(gfdEPLInstance, unk60, 96);
-OFFSET_ASSERT(gfdEPLInstance, count, 100);
-OFFSET_ASSERT(gfdEPLInstance, unk66, 102);
-
 /// Size 0x38.
 typedef struct gfdEPLLeafKeyValue_tag
 {
@@ -583,13 +547,13 @@ OFFSET_ASSERT(gfdEPL_tag_50_t_10_t_8_t, unk58, 88);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdEPLReleaseDelayed(s64 a1);
+void gfdEPLReleaseDelayed(gfdEPL *pEPL);
 void gfdEPLRelease(s64 a1);
 void gfdEPLReleaseDelayedAsync(gfdEPL *pEPL);
 s64 gfdEPLDestroy(gfdEPLAttachment *a0);
-gfdEPLInstance *gfdEPLClone(s64 a1, u32 a2, char *a3, u32 a4);
+gfdEPL *gfdEPLClone(gfdEPL *pSrc);
 void gfdEPLCloneInside(gfdEPLCloneSrc *a0, gfdEPLCloneDst *a1);
-s64 gfdEPLCreate(gfdMesh *a0);
+gfdEPL *gfdEPLCreate(gfdEPL *pSrc);
 u32 gfdEPLAddRef(gfdEPL *pEPL);
 s64 gfdEPLCloneAsyncJob(gfdJobWork *a0);
 gfdNode *gfdEPLGetNode(gfdEPL *pEPL);
@@ -617,8 +581,8 @@ char gfdEPLCheckEnd(gfdEPL *pEPL);
 void gfdEPLSetSpeed(gfdEPL *pEPL, f32 speed);
 f32 gfdEPLGetSpeed(gfdEPLParam *a0);
 f32 gfdEPLGetScale(gfdEPLScaleState *a0);
-s64 gfdEPLLoadAsyncJob(s64 a1, s64 a2);
-s64 gfdEPLStreamRead(gfdStream *a0);
+gfdEPL *gfdEPLLoadAsyncJob(void *pData, u32 size);
+gfdEPL *gfdEPLStreamRead(gfdStream *pStream);
 gfdEPL *gfdEPLLoadAsync(void *pData, u32 size);
 s64 gfdEPLStreamReadJob(gfdEPL **a1);
 gfdEPL *gfdEPLLoadAsyncFromFile(char *pFilename);

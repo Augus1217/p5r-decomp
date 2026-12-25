@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
 
 /// Size 0x1C.
@@ -120,7 +121,7 @@ OFFSET_ASSERT(btlEnvParam, unkbd8, 3048);
 OFFSET_ASSERT(btlEnvParam, unkbdc, 3052);
 
 /// Size 0xC30.
-class btlResrcHolder
+class btlResrcHolder : public gfw::MemObject
 {
 public:
     appResrcUnit *m_pResrcUnit; ///< 0x8
@@ -162,7 +163,7 @@ public:
     f32 SetSize(gfw::Vec3 const&scale);
     char IsVisible() const;
     void FadeIn(f32 time, f32 delay);
-    s64 FadeOut(f32 a0);
+    void FadeOut(f32 time, f32 delay);
     void SetCulled(char cull);
     void SetRealTime(char b);
     char IsRealTime() const;

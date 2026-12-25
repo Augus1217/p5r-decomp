@@ -560,7 +560,7 @@ extern "C" {
 #endif
 s64 gfdSceneFieldFindByName(gfdSceneFieldOwner *a0, char *a1);
 gfdSceneField *gfdSceneFieldFindByObject(gfdScene *pScene, gfdObject *pObject);
-s64 gfdSceneFieldSetSyncObject(gfdSceneField *a0, u64 a1);
+void gfdSceneFieldSetSyncObject(gfdSceneField *pField, gfdObject *pSync);
 s64 gfdSceneSetIndependenceLight(gfdSceneMeshObject *a0, s64 a1);
 void gfdSceneFieldSetIlluminateLight(gfdSceneField *pSceneFld, u32 index, u8 illuminate);
 gfdScene *gfdSceneCreate(void);
@@ -574,7 +574,7 @@ void gfdSceneUpdate(gfdScene *pScene, long double deltaTime);
 void gfdSceneRender(gfdScene *pScene);
 void gfdSceneMatrixMultiply(gfdSceneMatrix *dst, gfdSceneMatrix *lhs, gfdSceneTransform *rhs);
 void gfdSceneDrawObjects(gfdSceneRoot *a0);
-gfdSceneField *gfdSceneAdd(gfdRenderScene *a0, gfdSceneMeshObject *a1, u64 a2, u64 a3);
+gfdSceneField *gfdSceneAdd(gfdRenderScene *pScene, gfdSceneMeshObject *pObject, const char *pName, s32 flags);
 s64 gfdSceneAddPlacementLight(gfdSceneLightList *a0, gfdLight *a1, char a3);
 char gfdSceneRemoveDelayed(gfdScene *pScene, gfdObject *pObject);
 void gfdSceneCopyNodesToBuffer(gfdSceneLightBuffer *a0);

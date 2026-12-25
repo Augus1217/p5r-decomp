@@ -28,14 +28,26 @@ public:
     f32 GetFovy() const;
     void SetRoll(f32 fRoll);
     f32 GetRoll();
-    f32 CalcScreenPosition(gfw::Point3 const&a0) const;
-    s64 CalcScreenPositionNotEC(gfw::Point3 const&a1) const;
-    f32 CalcWorldPosition(gfw::Point2 const&a0, f32 a1) const;
+    gfw::Point2 CalcScreenPosition(gfw::Point3 const&pos) const;
+    gfw::Point2 CalcScreenPositionNotEC(gfw::Point3 const&pos) const;
+    gfdVec3 CalcWorldPosition(gfw::Point2 const&screen, f32 depth) const;
 };
 }
 SIZE_ASSERT(gfw::Camera, 336);
 OFFSET_ASSERT(gfw::Camera, m_pEntity, 320);
 OFFSET_ASSERT(gfw::Camera, m_unk148, 328);
+
+namespace gfw { 
+/// Size 0x8.
+struct Point2
+{
+    f32 m_X; ///< 0x0
+    f32 m_Y; ///< 0x4
+};
+}
+SIZE_ASSERT(gfw::Point2, 8);
+OFFSET_ASSERT(gfw::Point2, m_X, 0);
+OFFSET_ASSERT(gfw::Point2, m_Y, 4);
 
 /// Size 0x148.
 typedef struct gfwCameraParam_tag
