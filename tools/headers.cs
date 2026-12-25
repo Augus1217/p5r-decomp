@@ -294,6 +294,7 @@ sealed partial class Model
     public readonly Skipped Skipped = new();
     public readonly Dictionary<string, List<string>> ClassMembers = new(StringComparer.Ordinal);    // class -> member texts
     public readonly Dictionary<string, string> ClassAfter = new(StringComparer.Ordinal);    // class -> text after its definition
+    public readonly HashSet<string> ClassTemplates = new(StringComparer.Ordinal);    // classes declared as template <class T0>
     public readonly Dictionary<string, string> UnitTypes = new(StringComparer.Ordinal);    // type -> unit name, config/unit_types.txt
     public string Stats = "";
     /// The text unit that contains an address.
@@ -326,7 +327,8 @@ sealed partial class Model
     }
 
     /// config/class_members.txt: "class NAME" lines, then one member per indented line (deeper lines and braces
-    /// continue it); "after NAME" lines, then indented text placed after the class (a template specialization).
+    /// continue it); "after NAME" lines, then indented text placed after the class (a template specialization);
+    /// "template NAME" makes a class a one-parameter class template though no mangled name uses it.
     void ReadClassMembers(string path)
     {
         if (!File.Exists(path))
@@ -346,6 +348,11 @@ sealed partial class Model
             if (line.StartsWith("after ", StringComparison.Ordinal))
             {
                 after = line[6..].Trim();
+                list = null;
+            }
+            else if (line.StartsWith("template ", StringComparison.Ordinal))
+            {
+                ClassTemplates.Add(line[9..].Trim());
                 list = null;
             }
             else if (line.StartsWith("class ", StringComparison.Ordinal))
@@ -2390,6 +2397,8 @@ sealed partial class Emitter
         foreach (var f in model.Functions.Where(f => f.Demangled is not null && f.Name.StartsWith("_Z", StringComparison.Ordinal)))
             foreach (var arg in DemangledArguments(f.Demangled!) ?? [])
                 Scan(arg);
+        foreach (var name in model.ClassTemplates)
+            kinds.TryAdd(name, ["class"]);
         foreach (var (name, list) in kinds.OrderBy(k => k.Key, StringComparer.Ordinal))
         {
             var t = model.GetType(name);
@@ -3335,8 +3344,10 @@ sealed partial class Emitter
     }
 
     /// The base class as the derived class writes it: the bare name when both are top level in one namespace.
+    /// A class template derived from a one-parameter class template passes its parameter on (ObjectList<T0> : List<T0>).
     string BaseName(Type t, Type baseType) =>
-        t.Parent is null && baseType.Parent is null && t.CppName is not null && t.CppName == baseType.CppName && baseType.TemplateParams is null
+        t.TemplateParams is ["class"] && baseType.TemplateParams is ["class"] ? Path(baseType) + "<T0>"
+        : t.Parent is null && baseType.Parent is null && t.CppName is not null && t.CppName == baseType.CppName && baseType.TemplateParams is null
             ? baseType.Leaf : CppUse(baseType);
 
     string Asserts(Type t)

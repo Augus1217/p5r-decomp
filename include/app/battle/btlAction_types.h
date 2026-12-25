@@ -153,29 +153,30 @@ OFFSET_ASSERT(gfw::SmartPointer_btl::Animation_, m_p, 24);
 #ifdef __cplusplus
 namespace gfw { 
 /// Size 0x20.
+template <class T0>
 class List
 {
 public:
-    gfw::ListItem<> *m_pHead; ///< 0x8
-    gfw::ListItem<> *m_pTail; ///< 0x10
+    gfw::ListItem<T0> *m_pHead;
+    gfw::ListItem<T0> *m_pTail;
     s32 m_Count; ///< 0x18
     u8 m_unk1c[4]; ///< 0x1C
 
     EXTERN_INLINE virtual ~List() {}
 };
 }
-SIZE_ASSERT(gfw::List, 32);
-OFFSET_ASSERT(gfw::List, m_pHead, 8);
-OFFSET_ASSERT(gfw::List, m_pTail, 16);
-OFFSET_ASSERT(gfw::List, m_Count, 24);
-OFFSET_ASSERT(gfw::List, m_unk1c, 28);
+SIZE_ASSERT(gfw::List<>, 32);
+OFFSET_ASSERT(gfw::List<>, m_pHead, 8);
+OFFSET_ASSERT(gfw::List<>, m_pTail, 16);
+OFFSET_ASSERT(gfw::List<>, m_Count, 24);
+OFFSET_ASSERT(gfw::List<>, m_unk1c, 28);
 #endif
 
 #ifdef __cplusplus
 namespace gfw { 
 /// Size 0x20.
 template <class T0>
-class PointerList : public List
+class PointerList : public gfw::List<T0>
 {
 public:
     EXTERN_INLINE virtual ~PointerList() { Clear(); }
@@ -183,16 +184,16 @@ public:
     EXTERN_INLINE virtual void DeleteItem(gfw::ListItem<T0> *pItem) { delete pItem; }
     EXTERN_INLINE void Clear()
     {
-        gfw::ListItem<T0> *pItem = reinterpret_cast<gfw::ListItem<T0> *>(m_pHead);
+        gfw::ListItem<T0> *pItem = this->m_pHead;
         while (pItem != nullptr)
         {
             gfw::ListItem<T0> *pNext = pItem->m_pNext;
             DeleteItem(pItem);
             pItem = pNext;
         }
-        m_Count = 0;
-        m_pHead = nullptr;
-        m_pTail = nullptr;
+        this->m_Count = 0;
+        this->m_pHead = nullptr;
+        this->m_pTail = nullptr;
     }
 };
 }
@@ -3922,7 +3923,7 @@ OFFSET_ASSERT(btlActionSkillHitUpdateState, pEffect, 30880);
 namespace gfw { 
 /// Size 0x20.
 template <class T0>
-class ObjectList : public List
+class ObjectList : public gfw::List<T0>
 {
 public:
     EXTERN_INLINE virtual ~ObjectList() { Clear(); }
@@ -3930,16 +3931,16 @@ public:
     EXTERN_INLINE virtual void DeleteItem(gfw::ListItem<T0> *pItem) { delete pItem; }
     EXTERN_INLINE void Clear()
     {
-        gfw::ListItem<T0> *pItem = reinterpret_cast<gfw::ListItem<T0> *>(m_pHead);
+        gfw::ListItem<T0> *pItem = this->m_pHead;
         while (pItem != nullptr)
         {
             gfw::ListItem<T0> *pNext = pItem->m_pNext;
             DeleteItem(pItem);
             pItem = pNext;
         }
-        m_Count = 0;
-        m_pHead = nullptr;
-        m_pTail = nullptr;
+        this->m_Count = 0;
+        this->m_pHead = nullptr;
+        this->m_pTail = nullptr;
     }
 };
 }

@@ -17465,7 +17465,7 @@ namespace gfw { class Effect; }
 namespace gfw { class Environment; }
 namespace gfw { class Fiber; }
 namespace gfw { class FiberProcedure; }
-namespace gfw { class List; }
+namespace gfw { template <class T0 = void> class List; }
 namespace gfw { class ListHead; }
 namespace gfw { struct ListHead_2; }
 namespace gfw { template <class T0 = void> class ListItem; }

@@ -75,7 +75,10 @@ after gfw::ListItem
         gfw::ListItem<> *m_pPrev;
     };
 
+template gfw::List
 class gfw::List
+    gfw::ListItem<T0> *m_pHead;
+    gfw::ListItem<T0> *m_pTail;
     EXTERN_INLINE virtual ~List() {}
 
 class gfw::ObjectList
@@ -84,16 +87,16 @@ class gfw::ObjectList
     EXTERN_INLINE virtual void DeleteItem(gfw::ListItem<T0> *pItem) { delete pItem; }
     EXTERN_INLINE void Clear()
     {
-        gfw::ListItem<T0> *pItem = reinterpret_cast<gfw::ListItem<T0> *>(m_pHead);
+        gfw::ListItem<T0> *pItem = this->m_pHead;
         while (pItem != nullptr)
         {
             gfw::ListItem<T0> *pNext = pItem->m_pNext;
             DeleteItem(pItem);
             pItem = pNext;
         }
-        m_Count = 0;
-        m_pHead = nullptr;
-        m_pTail = nullptr;
+        this->m_Count = 0;
+        this->m_pHead = nullptr;
+        this->m_pTail = nullptr;
     }
 
 class gfw::PointerList
@@ -102,14 +105,14 @@ class gfw::PointerList
     EXTERN_INLINE virtual void DeleteItem(gfw::ListItem<T0> *pItem) { delete pItem; }
     EXTERN_INLINE void Clear()
     {
-        gfw::ListItem<T0> *pItem = reinterpret_cast<gfw::ListItem<T0> *>(m_pHead);
+        gfw::ListItem<T0> *pItem = this->m_pHead;
         while (pItem != nullptr)
         {
             gfw::ListItem<T0> *pNext = pItem->m_pNext;
             DeleteItem(pItem);
             pItem = pNext;
         }
-        m_Count = 0;
-        m_pHead = nullptr;
-        m_pTail = nullptr;
+        this->m_Count = 0;
+        this->m_pHead = nullptr;
+        this->m_pTail = nullptr;
     }
