@@ -2,22 +2,24 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/RsdxObject.h"
+#include "lib/nn/gfx/detail/Nvn.h"
 
 namespace hh { namespace needle { 
 /// Size 0x60.
-class Rsdx11DepthStencilState
+class Rsdx11DepthStencilState : public RsdxObject
 {
 public:
-    u8 m_unk8[88]; ///< 0x8
+    nn::gfx::detail::DepthStencilStateImpl m_State; ///< 0x10
+    u8 unk30[48]; ///< 0x30
 
-    virtual void DeviceEnd();
-    virtual s64 DeviceIsEnabled();
     virtual ~Rsdx11DepthStencilState();
     virtual void DeviceBegin();
 };
 } }
 SIZE_ASSERT(hh::needle::Rsdx11DepthStencilState, 96);
-OFFSET_ASSERT(hh::needle::Rsdx11DepthStencilState, m_unk8, 8);
+OFFSET_ASSERT(hh::needle::Rsdx11DepthStencilState, m_State, 16);
+OFFSET_ASSERT(hh::needle::Rsdx11DepthStencilState, unk30, 48);
 
 /// Size 0x30.
 typedef struct nxDepthStencilStateObject_tag

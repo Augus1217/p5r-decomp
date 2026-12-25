@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0x4.
 typedef union appResrcSysFlags_tag
@@ -1623,12 +1624,7 @@ typedef struct gfdGlobal_tag
     u8 pad2508[36]; ///< 0x2508
     u32 gfdRenderFlags; ///< 0x252C
     u8 pad2530[12]; ///< 0x2530
-    u32 gfdDofParams; ///< 0x253C
-    u32 unk2540; ///< 0x2540
-    u32 gfdDofBlend; ///< 0x2544
-    u32 unk2548; ///< 0x2548
-    u32 gfdDofFocus; ///< 0x254C
-    u32 unk2550; ///< 0x2550
+    gfdDeviceDofGetParams gfdDofParams; ///< 0x253C
     u8 pad2554[4]; ///< 0x2554
     u32 fldPCGameData; ///< 0x2558
     u32 gfdEnvironmentStatusCache; ///< 0x255C
@@ -2138,11 +2134,6 @@ OFFSET_ASSERT(gfdGlobal, pad2508, 9480);
 OFFSET_ASSERT(gfdGlobal, gfdRenderFlags, 9516);
 OFFSET_ASSERT(gfdGlobal, pad2530, 9520);
 OFFSET_ASSERT(gfdGlobal, gfdDofParams, 9532);
-OFFSET_ASSERT(gfdGlobal, unk2540, 9536);
-OFFSET_ASSERT(gfdGlobal, gfdDofBlend, 9540);
-OFFSET_ASSERT(gfdGlobal, unk2548, 9544);
-OFFSET_ASSERT(gfdGlobal, gfdDofFocus, 9548);
-OFFSET_ASSERT(gfdGlobal, unk2550, 9552);
 OFFSET_ASSERT(gfdGlobal, pad2554, 9556);
 OFFSET_ASSERT(gfdGlobal, fldPCGameData, 9560);
 OFFSET_ASSERT(gfdGlobal, gfdEnvironmentStatusCache, 9564);

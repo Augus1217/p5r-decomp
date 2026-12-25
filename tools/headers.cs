@@ -750,6 +750,7 @@ sealed partial class Model
         long end = 0;
         long bitEnd = 0;     // the end of the last bitfield, in bits, while a storage unit is open
         long unitEnd = 0;    // the end of the open storage unit in bits; 0 when none is open
+        long usedBits = 0;   // the first bit no member has used
         TypeExpr? unitType = null;
         foreach (var m in raw.Members.OrderBy(m => m.Offset * 8 + m.Bit))
         {
@@ -792,6 +793,7 @@ sealed partial class Model
                 BaseName = kind == MemberKind.Base && m.Type.Kind == "ref" ? m.Type.words[1].GetString() : null,
             });
             end = raw.Union ? Math.Max(end, size) : m.Offset + size;
+            usedBits = end * 8;
         }
         CloseUnit(raw.Size);
         if (raw.Size > end)
@@ -813,14 +815,15 @@ sealed partial class Model
             if (unitEnd == 0 || unitType is null || unitType.ToString() != m.Type.ToString() || first < bitEnd || unitStart >= unitEnd)
             {
                 CloseUnit(m.Offset);
-                if (m.Offset < end)
+                // A wide unit may start before the previous member's end when its first bit lies after it.
+                if (first < usedBits)
                 {
                     Skipped.Add($"member {raw.Name}::{m.Name}: overlaps");
                     return;
                 }
                 if (m.Offset > end)
                     AddHole(members, end, m.Offset - end);
-                bitEnd = unitStart;
+                bitEnd = Math.Max(unitStart, end * 8);
                 unitEnd = unitStart + size * 8;
                 unitType = m.Type;
             }
@@ -832,6 +835,7 @@ sealed partial class Model
                 });
             members.Add(new NewMember { Kind = MemberKind.Data, Name = m.Name, Type = m.Type, Offset = m.Offset, Size = size, Bit = m.Bit, Bits = m.Bits });
             bitEnd = first + m.Bits;
+            usedBits = bitEnd;
             end = m.Offset + size;
         }
 
