@@ -4,6 +4,7 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLRandom.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLBehavior.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLBehavior.h"
 
 void gfdEmitterDataRead(gfdStream *a0, gfdEmitterData *a1)
 {
@@ -34,7 +35,26 @@ s64 gfdEmitterDataWrite(gfdStream *a1, gfdEmitterDataSave *a2)
 }
 
 INCLUDE_ASM(gfdEmitterSpawnUpdate);
+#ifdef NON_MATCHING
+// 12/13 words differ
+f32 gfdEmitterSizeScaleParams(gfdEmitterScale *a0, f32 a1)
+{
+    gfdEmitterParams *pDst = (gfdEmitterParams *)a0->pDst;
+    gfdEmitterParams *pSrc = (gfdEmitterParams *)a0->pSrc;
+    pDst->initSpeed = pSrc->initSpeed * a1;
+    pDst->speedMin = pSrc->speedMin * a1;
+    pDst->angleRand = pSrc->angleRand * a1;
+    pDst->dampCoef = pSrc->dampCoef * a1;
+    pDst->scaleMin = pSrc->scaleMin * a1;
+    pDst->scaleRand = pSrc->scaleRand * a1;
+    f32 result = pSrc->alphaMin * a1;
+    pDst->alphaMin = result;
+    return result;
+}
+#else
 INCLUDE_ASM(gfdEmitterSizeScaleParams);
+#endif
+
 #ifdef NON_MATCHING
 // 4/19 words differ
 void gfdEmitterSpawnSet(gfdEmitterSpawnState *a1, u32 index, f32 a3)
@@ -45,6 +65,7 @@ void gfdEmitterSpawnSet(gfdEmitterSpawnState *a1, u32 index, f32 a3)
     gfdParticleInitPose(pParticles[index], pSpawners, &a1->spawnCount);
     pItems[index][3] = a3;
 }
+
 #else
 INCLUDE_ASM(gfdEmitterSpawnSet);
 #endif
@@ -75,6 +96,7 @@ void gfdEmitterDataExtRead(gfdStream *a0, gfdEmitterDataExt *a1)
     }
     a1->rotSpeed = gfdStreamReadFloat(a0);
 }
+
 #else
 INCLUDE_ASM(gfdEmitterDataExtRead);
 #endif
@@ -152,11 +174,33 @@ void gfdEmitterParticlesUpdate(gfdEmitterState *a0, f32 a1)
     }
     a0->flags &= ~1;
 }
+
 #else
 INCLUDE_ASM(gfdEmitterParticlesUpdate);
 #endif
 
+#ifdef NON_MATCHING
+// 11/12 words differ
+f32 gfdEmitterColorScaleParams(gfdEmitterScale *a0, f32 a1)
+{
+    gfdEmitterParams *pDst = (gfdEmitterParams *)a0->pDst;
+    gfdEmitterParams *pSrc = (gfdEmitterParams *)a0->pSrc;
+    pDst->initSpeed = pSrc->initSpeed * a1;
+    pDst->speedMin = pSrc->speedMin * a1;
+    pDst->speedRand = pSrc->speedRand * a1;
+    pDst->targetMin = pSrc->targetMin * a1;
+    pDst->targetRand = pSrc->targetRand * a1;
+    pDst->scaleMin = pSrc->scaleMin * a1;
+    pDst->scaleRand = pSrc->scaleRand * a1;
+    pDst->alphaMin = pSrc->alphaMin * a1;
+    f32 result = pSrc->alphaRand * a1;
+    pDst->alphaRand = result;
+    return result;
+}
+#else
 INCLUDE_ASM(gfdEmitterColorScaleParams);
+#endif
+
 #ifdef NON_MATCHING
 // 4/20 words differ
 void gfdEmitterBatchSpawn(gfdEmitterBatch *a1, u32 a2, f32 a3)
@@ -169,6 +213,7 @@ void gfdEmitterBatchSpawn(gfdEmitterBatch *a1, u32 a2, f32 a3)
     gfdParticleInit(&pParticles[a2], pParams, &pState->spawnCount, timeScale);
     pItems[a2][3] = a3;
 }
+
 #else
 INCLUDE_ASM(gfdEmitterBatchSpawn);
 #endif
@@ -276,6 +321,7 @@ void gfdEmitterRotParticlesUpdate(gfdEmitterState *a0, f32 a1)
     }
     a0->flags &= ~1;
 }
+
 #else
 INCLUDE_ASM(gfdEmitterRotParticlesUpdate);
 #endif

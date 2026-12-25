@@ -10,16 +10,34 @@ void *fldDngResGetBlockA(void)
 
 INCLUDE_ASM(fldDngResGetBlockB);
 INCLUDE_ASM(fldLocalGetATDngTable);
-INCLUDE_ASM(fldLocalGetATDngBuf);
+sub_A98E10_ret_t *fldLocalGetATDngBuf(void)
+{
+    u32 *words = (u32 *)fldLocalATDngData;
+    void *table = (u8 *)words + words[4] + 16;
+    return (sub_A98E10_ret_t *)table;
+}
+
 INCLUDE_ASM(fldLocalGetDataEnd);
-INCLUDE_ASM(fldLocalGetDataEntry);
+sub_A98E50_ret_t *fldLocalGetDataEntry(void)
+{
+    u32 *words = (u32 *)fldLocalEntryData;
+    void *table = (u8 *)words + words[4];
+    return (sub_A98E50_ret_t *)table;
+}
+
 void *fldLocalGetMenuDataEnd(void)
 {
     u32 *words = (u32 *)fldLocalMenuData;
     return (u8 *)words + words[4];
 }
 
-INCLUDE_ASM(fldLocalGetAstFacilTable);
+fldLocalAstFacilTable *fldLocalGetAstFacilTable(void)
+{
+    u32 *words = (u32 *)fldLocalAstFacilData;
+    void *table = (u8 *)words + words[4];
+    return (fldLocalAstFacilTable *)table;
+}
+
 sub_A98EB0_ret_t * fldLocalGetSubTable(void)
 {
     u32 *words = (u32 *)fldLocalSubData;
@@ -29,7 +47,13 @@ sub_A98EB0_ret_t * fldLocalGetSubTable(void)
 
 INCLUDE_ASM(fldCmnGetBFldPack);
 INCLUDE_ASM(fldLocalGetEnemyFevNo);
-INCLUDE_ASM(fldLocalGetScaleTable);
+sub_A98FF0_ret_t *fldLocalGetScaleTable(void)
+{
+    u32 *words = (u32 *)fldLocalScaleData;
+    void *table = (u8 *)words + words[4];
+    return (sub_A98FF0_ret_t *)table;
+}
+
 INCLUDE_ASM(fldCmnGetSymModelNo);
 INCLUDE_ASM(fldEnemyFindRecord);
 INCLUDE_ASM(fldSchObjFlagGetGroupCount);
@@ -96,12 +120,59 @@ sub_A99280_ret_t * fldLocalGetEnemyTable(void)
     return (sub_A99280_ret_t *)table;
 }
 
-INCLUDE_ASM(fldDngRouteTableGet);
-INCLUDE_ASM(fldLocalGetSubTable20);
-INCLUDE_ASM(fldLocalGetSubTable13);
-INCLUDE_ASM(fldLocalGetSubTable14);
-INCLUDE_ASM(fldLocalGetSubTable15);
-INCLUDE_ASM(fldLocalGetSubTable16);
-INCLUDE_ASM(fldLocalGetSubTable17);
+sub_A992A0_ret_t *fldDngRouteTableGet(void)
+{
+    u32 *words = (u32 *)fldLocalPosData;
+    void *table = (u8 *)words + words[12];
+    return (sub_A992A0_ret_t *)table;
+}
+
+fldLocalSubTable20 *fldLocalGetSubTable20(void)
+{
+    u32 *words = (u32 *)fldLocalPosData;
+    void *table = (u8 *)words + words[20];
+    return (fldLocalSubTable20 *)table;
+}
+
+sub_A992E0_ret_t *fldLocalGetSubTable13(void)
+{
+    u32 *words = (u32 *)fldLocalPosData;
+    void *table = (u8 *)words + words[13];
+    return (sub_A992E0_ret_t *)table;
+}
+
+sub_A99300_ret_t *fldLocalGetSubTable14(void)
+{
+    u32 *words = (u32 *)fldLocalPosData;
+    void *table = (u8 *)words + words[14];
+    return (sub_A99300_ret_t *)table;
+}
+
+sub_A99320_ret_t *fldLocalGetSubTable15(void)
+{
+    u32 *words = (u32 *)fldLocalPosData;
+    void *table = (u8 *)words + words[15];
+    return (sub_A99320_ret_t *)table;
+}
+
+sub_A99340_ret_t *fldLocalGetSubTable16(void)
+{
+    u32 *words = (u32 *)fldLocalPosData;
+    void *table = (u8 *)words + words[16];
+    return (sub_A99340_ret_t *)table;
+}
+
+sub_A99360_ret_t *fldLocalGetSubTable17(void)
+{
+    u32 *words = (u32 *)fldLocalPosData;
+    void *table = (u8 *)words + words[17];
+    return (sub_A99360_ret_t *)table;
+}
+
 INCLUDE_ASM(fldLocalGetSubTable18Base);
-INCLUDE_ASM(fldLocalGetCrouchTable_0);
+sub_A993A0_ret_t *fldLocalGetCrouchTable_0(void)
+{
+    u32 *words = (u32 *)fldLocalCrouchTable;
+    void *table = (u8 *)words + words[4];
+    return (sub_A993A0_ret_t *)table;
+}

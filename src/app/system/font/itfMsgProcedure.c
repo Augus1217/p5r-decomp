@@ -2,22 +2,61 @@
 #include "app/system/font/itfMsgProcedure.h"
 #include "app/system/font/itfMesManager.h"
 
-INCLUDE_ASM(itfMsgProcedureGetParam);
-INCLUDE_ASM(itfMsgProcedureSetParam);
+s32 itfMsgProcedureGetParam(s32 id, s32 index)
+{
+    return *(s32 *)&itfMesMngGetProcedure(id)->unk18[4 * index];
+}
+
+void itfMsgProcedureSetParam(s32 id, s32 index, s32 param)
+{
+    *(s32 *)&itfMesMngGetProcedure(id)->unk18[4 * index] = param;
+}
+
+#ifdef NON_MATCHING
+// 1/9 words differ
+void itfMsgProcSetMesAngle(s32 id, f32 angle)
+{
+    itfMesMngGetProcedure(id)->angleX = angle;
+}
+#else
 INCLUDE_ASM(itfMsgProcSetMesAngle);
+#endif
+
 f32 itfMsgProcGetMesAngle(s32 a0)
 {
     return itfMesMngGetProcedure(a0)->angleX;
 }
 
-INCLUDE_ASM(itfMsgProcedureSetStepY);
+void itfMsgProcedureSetStepY(s64 unused, s64 value)
+{
+    frSetMessageStepY((s32)((f32)(s32)value * 1.5f));
+}
+
+#ifdef NON_MATCHING
+// 1/9 words differ
+void itfMsgProcSetSpeakerAngle(s32 id, f32 angle)
+{
+    itfMesMngGetProcedure(id)->angleY = angle;
+}
+#else
 INCLUDE_ASM(itfMsgProcSetSpeakerAngle);
+#endif
+
 f32 itfMsgProcGetSpeakerAngle(s32 a0)
 {
     return itfMesMngGetProcedure(a0)->angleY;
 }
 
+#ifdef NON_MATCHING
+// 1/9 words differ
+void itfMsgProcSetSelectAngle(s32 id, f32 angle)
+{
+    itfMesMngGetProcedure(id)->angleZ = angle;
+}
+#else
 INCLUDE_ASM(itfMsgProcSetSelectAngle);
+#endif
+
 INCLUDE_ASM(itfMsgProcGetSelectAngle);
 s32 itfMsgProcedureCALL_CREATE(s32 id)
 {
@@ -112,6 +151,7 @@ s64 itfMsgProcedureCALL_DRAW(s64 a1)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(itfMsgProcedureCALL_DRAW);
 #endif
@@ -287,6 +327,7 @@ s64 itfMsgProcedureCALL_SELECT_WAIT(s64 a1)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(itfMsgProcedureCALL_SELECT_WAIT);
 #endif
@@ -304,6 +345,7 @@ s32 itfMsgProcedureCALL_SELECT_CLOSE(s64 a1)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(itfMsgProcedureCALL_SELECT_CLOSE);
 #endif
@@ -360,8 +402,16 @@ INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_CLOSE);
 #endif
 
 INCLUDE_ASM(itfMsgProcedureCALL_SET_FONT_SELECT_EXPARAM);
-INCLUDE_ASM(itfMsgProcedureGetData);
-INCLUDE_ASM(itfMsgProcedureSetData);
+itfMsgProcedureGetData_ret_t *itfMsgProcedureGetData(s32 id)
+{
+    return (itfMsgProcedureGetData_ret_t *)itfMesMngGetProcedure(id)->pData;
+}
+
+void itfMsgProcedureSetData(s32 id, void *pData)
+{
+    itfMesMngGetProcedure(id)->pData = (s64)pData;
+}
+
 #ifdef NON_MATCHING
 // 7/10 words differ
 s32 itfMsgProcedureChkDraw(s32 id)

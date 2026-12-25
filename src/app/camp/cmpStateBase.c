@@ -67,6 +67,25 @@ f32 cmpStateBaseCalcRate(cmpStateBaseWork *a0, s32 a1, f32 a3, f32 a4)
 INCLUDE_ASM(cmpStateBaseCalcRate);
 #endif
 
+#ifdef NON_MATCHING
+// 8/9 words differ
+void cmpSystemMenuInit(cmpSystemMenuObject *pObj, cmpSystemMenuAllocator *pAllocator)
+{
+    pObj->pRoot = 0;
+    pObj->pParent = 0;
+    pObj->pFocus = 0;
+    pObj->pFirst = 0;
+    pObj->pLast = 0;
+    pObj->vtbl = (void **)&(*cmpSystemMenuObjectVtbl)[2];
+    pObj->pNext = 0;
+    pObj->pPrev = 0;
+    pObj->pChild = 0;
+    pObj->pSibling = 0;
+    pObj->pAllocator = pAllocator;
+}
+#else
 INCLUDE_ASM(cmpSystemMenuInit);
+#endif
+
 INCLUDE_ASM(cmpObjectGroupRelease);
 INCLUDE_ASM(cmpObjectGroupDelete);

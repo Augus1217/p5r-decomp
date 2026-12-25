@@ -5,7 +5,34 @@ INCLUDE_ASM(gfdSaveCreate);
 INCLUDE_ASM(gfdSaveRelease);
 INCLUDE_ASM(gfdSaveHandleRegister);
 INCLUDE_ASM(gfdSaveUnregisterHandle);
+#ifdef NON_MATCHING
+// 5/6 words differ
+void gfdSaveWriteRequestInit(gfdSaveWriteRequest *a0)
+{
+    a0->dataSize = 0;
+    a0->pCallback = 0;
+    a0->isBusy = 0;
+    a0->status = 0;
+    a0->pSaveData = 0;
+    a0->pFileList = 0;
+    a0->state = 0;
+}
+#else
 INCLUDE_ASM(gfdSaveWriteRequestInit);
+#endif
+
+#ifdef NON_MATCHING
+// 4/4 words differ
+void gfdSaveReadRequestInit(gfdSaveReadParam *a0)
+{
+    gfdSaveReadParam zero = {};
+
+    *a0 = zero;
+    a0->state = 0;
+}
+#else
 INCLUDE_ASM(gfdSaveReadRequestInit);
+#endif
+
 INCLUDE_ASM(gfdSaveWrite);
 INCLUDE_ASM(gfdSaveRead);

@@ -1,8 +1,31 @@
 #include "include_asm.h"
 #include "app/field/fldSave.h"
+#include "app/data/datGlobal.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
+#include "app/kernel/application.h"
+#include "app/camp/cmpFree.h"
+#include "app/field/fldMain.h"
+#include "app/calendar/cldAlert.h"
+#include "app/system/font/itfMesManager.h"
+#include "app/resource/appResrc_6.h"
+#include "app/event/evtMisc.h"
+#include "app/event/evtSoundFast.h"
+#include "app/camp/cmpConfig.h"
+#include "app/field/fldLocalField.h"
+#include "app/calendar/date/cldDate.h"
+#include "app/kernel/sequence.h"
 
 INCLUDE_ASM(appResrcBgEnvLineDataCreate);
-INCLUDE_ASM(fldSndEnvListGetCount);
+u32 fldSndEnvListGetCount(const u32 *pList)
+{
+    if (pList)
+    {
+        return *pList;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldSndEnvListGetItem);
 #ifdef NON_MATCHING
 // 12/14 words differ
@@ -33,6 +56,7 @@ u32 *gameTableFindByKey(u32 *table, s32 key)
     }
     return table;
 }
+
 #else
 INCLUDE_ASM(gameTableFindByKey);
 #endif
@@ -66,12 +90,36 @@ u32 *gameTableFindRecord(u32 *table, s32 key)
     }
     return table;
 }
+
 #else
 INCLUDE_ASM(gameTableFindRecord);
 #endif
 
-INCLUDE_ASM(gameRefGetTarget);
+u32 gameRefGetTarget(const u32 *pRef)
+{
+    if (pRef)
+    {
+        return *pRef;
+    }
+    return 0;
+}
+
+#ifdef NON_MATCHING
+// 2/6 words differ
+resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index)
+{
+    u32 slot = (u32)index;
+
+    if (base)
+    {
+        return (resrcSoundEnvParam *)(base + ((u64)slot << 6) + 16);
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(gameArrayGetElement);
+#endif
+
 #ifdef NON_MATCHING
 // 12/14 words differ
 u32 *gameTableFindEntry(u32 *table, s32 key)
@@ -101,19 +149,164 @@ u32 *gameTableFindEntry(u32 *table, s32 key)
     }
     return table;
 }
+
 #else
 INCLUDE_ASM(gameTableFindEntry);
 #endif
 
 INCLUDE_ASM(fldLocalCheckEnvSoundMask);
-INCLUDE_ASM(resrcSoundBgEnvCheckFlag);
-INCLUDE_ASM(gameCondCheckMask);
-INCLUDE_ASM(gameCondCheckMaskAlt);
+bool resrcSoundBgEnvCheckFlag(s32 *pFlags)
+{
+    if (*pFlags & 0x80)
+    {
+        if (!datGetFlag(536875002))
+        {
+            return false;
+        }
+    }
+    if (*pFlags & 0x100)
+    {
+        if (!datGetFlag(536875003))
+        {
+            return false;
+        }
+    }
+    if (*pFlags & 0x200)
+    {
+        if (!datGetFlag(536875004))
+        {
+            return false;
+        }
+    }
+    if (*pFlags & 0x400)
+    {
+        if (!datGetFlag(536875005))
+        {
+            return false;
+        }
+    }
+    if (*pFlags & 0x800)
+    {
+        if (!datGetFlag(536875006))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool gameCondCheckMask(s32 *pFlags)
+{
+    if (*pFlags & 0x80)
+    {
+        if (!datGetFlag(536875002))
+        {
+            return false;
+        }
+    }
+    if (*pFlags & 0x100)
+    {
+        if (!datGetFlag(536875003))
+        {
+            return false;
+        }
+    }
+    if (*pFlags & 0x200)
+    {
+        if (!datGetFlag(536875004))
+        {
+            return false;
+        }
+    }
+    if (*pFlags & 0x400)
+    {
+        if (!datGetFlag(536875005))
+        {
+            return false;
+        }
+    }
+    if (*pFlags & 0x800)
+    {
+        if (!datGetFlag(536875006))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool gameCondCheckMaskAlt(s32 *pFlags)
+{
+    if (*pFlags & 0x80)
+    {
+        if (!datGetFlag(536875002))
+        {
+            return false;
+        }
+    }
+    if (*pFlags & 0x100)
+    {
+        if (!datGetFlag(536875003))
+        {
+            return false;
+        }
+    }
+    if (*pFlags & 0x200)
+    {
+        if (!datGetFlag(536875004))
+        {
+            return false;
+        }
+    }
+    if (*pFlags & 0x400)
+    {
+        if (!datGetFlag(536875005))
+        {
+            return false;
+        }
+    }
+    if (*pFlags & 0x800)
+    {
+        if (!datGetFlag(536875006))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
 INCLUDE_ASM(fldClearDataCheckStart);
 INCLUDE_ASM(fldSaveMessageTaskUpdate);
 INCLUDE_ASM(fldSaveMessageTaskDestroy);
 INCLUDE_ASM(fldClearDataCheckFinish);
+#ifdef NON_MATCHING
+// 2/18 words differ
+s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0)
+{
+    s32 *pData;
+
+    if (a0)
+    {
+        pData = (s32 *)a0->pData;
+        if (pData)
+        {
+            return *pData == 13;
+        }
+    }
+    else
+    {
+        pData = (s32 *)&gfdTaskFindByName("clearDataCheckSequencer")->workData->flags;
+        if (pData)
+        {
+            return *pData == 13;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldClearDataCheckIsReady);
+#endif
+
 INCLUDE_ASM(fldSwitchKeysSetup);
 INCLUDE_ASM(fldFictionSelectCreate);
 INCLUDE_ASM(fldTitleFictionTaskUpdate);
@@ -152,5 +345,33 @@ INCLUDE_ASM(cmpNewGamePreserveState);
 INCLUDE_ASM(datClearInheritData);
 INCLUDE_ASM(campGetLoadStatus);
 INCLUDE_ASM(cldGetGameLoadFlag);
-INCLUDE_ASM(cldSetGameLoadFlag);
+void cldSetGameLoadFlag(bool flag)
+{
+    cldGameLoadFlag = flag;
+}
+
+#ifdef NON_MATCHING
+// 25/28 words differ
+void gameDataLoadSetup(void)
+{
+    appCaptureLockUpdate();
+    campGetLoadStatus();
+    cmpConfigInitFlagSet();
+    cldGameLoadFlag = 1;
+    cldWantedSetAlertValue(j_fldLocalGetAlertValue_1());
+    itfMesManagerClearBacklog();
+    evtMiscDataReset((gfdItemArray *)appResrcHoldListRemoveHeldAll());
+    fldScriptResetGameData();
+    cmpConfigApplySettings();
+    if (!(fldLocalFieldResume() & 1))
+    {
+        callSequence(12, nullptr, 0, 5);
+        appResrcHoldListRemoveUnheldAll();
+        return;
+    }
+    cldDateRefreshState(nullptr);
+    appNoOp();
+}
+#else
 INCLUDE_ASM(gameDataLoadSetup);
+#endif

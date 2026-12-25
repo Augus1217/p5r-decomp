@@ -4,6 +4,8 @@
 #include "app/community/cmmEvent.h"
 #include "app/system/font/itfMesManager.h"
 #include "app/test/tohyama/panel/scnStartPnl.h"
+#include "app/calendar/calendar.h"
+#include "app/script/scrTraceCode.h"
 
 INCLUDE_ASM(cmmCommand_CMM_OPEN);
 INCLUDE_ASM(cmmCommand_CMM_EXIST);
@@ -20,7 +22,22 @@ s32 cmmCommand_CMM_GET_LV(void)
 
 
 INCLUDE_ASM(cmmCommand_CMM_SET_LV);
+#ifdef NON_MATCHING
+// 5/13 words differ
+s32 cmmCommand_CMM_LVUP(void)
+{
+    s32 id = scrGetIntPara(0);
+
+    if (!id) {
+        id = cmmGetActiveID();
+    }
+    cmmCommunityLevelUp(cmmRemapIdByFlag(id));
+    return 1;
+}
+#else
 INCLUDE_ASM(cmmCommand_CMM_LVUP);
+#endif
+
 INCLUDE_ASM(cmmCommand_CMM_CHK_LVUP);
 INCLUDE_ASM(cmmCommand_CMM_ADD_POINT);
 INCLUDE_ASM(cmmCommand_CMM_ADD_POINT_ID);
@@ -108,7 +125,19 @@ INCLUDE_ASM(cmmCommand_CMM_START_BROKEN_RENDITION);
 
 INCLUDE_ASM(cmmCommand_CMM_CHK_CALL);
 INCLUDE_ASM(cmmCommand_CMM_SET_PROMISE);
+#ifdef NON_MATCHING
+// 7/10 words differ
+s32 cmmCommand_CMM_GET_PROMISE(void)
+{
+    u16 id = cmmMiscConvertId(cmmGetPromise());
+
+    scrSetIntReturnValue(id);
+    return 1;
+}
+#else
 INCLUDE_ASM(cmmCommand_CMM_GET_PROMISE);
+#endif
+
 INCLUDE_ASM(cmmCommand_CMM_CHK_PROMISE);
 INCLUDE_ASM(cmmCommand_CMM_GET_PROMISE_DAY);
 INCLUDE_ASM(cmmCommand_CMM_SETUP_EVENT);
@@ -124,7 +153,17 @@ INCLUDE_ASM(cmmCommand_CMM_GET_LOVER_HIGH);
 INCLUDE_ASM(cmmCommand_CMM_CHK_ARCANA_PSSTOCK);
 INCLUDE_ASM(cmmCommand_CMM_CHK_INVITE);
 INCLUDE_ASM(cmmCommand_CMM_CHK_FIX_INVITE);
-INCLUDE_ASM(cmmCommand_CMM_SET_INVITE);
+s32 cmmCommand_CMM_SET_INVITE(void)
+{
+    s32 id = scrGetIntPara(0);
+
+    if (!id) {
+        id = cmmGetActiveID();
+    }
+    cmmSetInviteON(cmmRemapIdByFlag(id));
+    return 1;
+}
+
 INCLUDE_ASM(cmmCommand_CMM_CNV_ID);
 INCLUDE_ASM(cmmCommand_CMM_GET_CLUB);
 INCLUDE_ASM(cmmCommand_CMM_ARBEIT_PAY);
@@ -196,7 +235,12 @@ INCLUDE_ASM(cmmCommand_CMM_MEMORY_GAME_START);
 INCLUDE_ASM(cmmCommand_CMM_BOOK_SEARCH);
 INCLUDE_ASM(cmmCommand_CMM_BOOK_ACCESS);
 INCLUDE_ASM(cmmCommand_CMM_CHANGE_ARCANA_YOSIZAWA);
-INCLUDE_ASM(cmmCommand_CMM_EVERY_DAY_UPDATE_SUDDEN_DEATH);
+s32 cmmCommand_CMM_EVERY_DAY_UPDATE_SUDDEN_DEATH(void)
+{
+    cmmSuddenDeathUpdateEveryDay();
+    return 1;
+}
+
 INCLUDE_ASM(cmmCommand_CMM_INC_SUDDEN_DEATH_COUNT);
 INCLUDE_ASM(cmmCommand_CMM_CHK_SUDDEN_DEATH_DOUBT);
 INCLUDE_ASM(cmmCommand_CMM_CHK_SUDDEN_DEATH);
@@ -211,7 +255,12 @@ s32 cmmCommand_CMM_GET_PERSONA_DAY_TIME_SKILL()
     return 1;
 }
 
-INCLUDE_ASM(cmmCommand_CMM_START_AUTO_COMMAND);
+s32 cmmCommand_CMM_START_AUTO_COMMAND(void)
+{
+    startSceneStartPanel2();
+    return 1;
+}
+
 INCLUDE_ASM(cmmCommand_CMM_SYNC_AUTO_COMMAND);
 
 s32 cmmCommand_CMM_NEWS_PAPER()

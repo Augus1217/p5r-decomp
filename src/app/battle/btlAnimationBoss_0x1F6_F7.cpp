@@ -7,7 +7,11 @@ INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F712IsKindInMaskEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F78PlayIdleEcc);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F76IsIdleEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F713PlayIdleBlendEbb);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F79IsWaitingEv);
+bool btl::animation::Boss_0x1F6_F7::IsWaiting()
+{
+    return (u32)AnimationGetFirstValue() == 0;
+}
+
 bool btl::animation::Boss_0x1F6_F7::IsSpecialState()
 {
     return false;
@@ -154,7 +158,11 @@ bool btl::animation::Boss_0x1F6_F7::IsSkillWait()
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F78SkillEndEc);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F77ProvokeEcceede);
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F79IsProvokeEv);
+bool btl::animation::Boss_0x1F6_F7::IsProvoke()
+{
+    return (u32)AnimationGetFirstValue() == 1;
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F713ExistsProvokeEv);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F75DeathEccee);
 bool btl::animation::Boss_0x1F6_F7::IsDeath()
@@ -194,6 +202,7 @@ s64 btl::animation::Boss_0x1F6_F7::ExistsDeath()
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F711ExistsDeathEv);
 #endif

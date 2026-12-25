@@ -1,21 +1,80 @@
 #include "include_asm.h"
 #include "app/data/datItem.h"
 #include "app/data/datTable.h"
+#include "app/data/datGlobal.h"
 
-INCLUDE_ASM(datItemGetMaterialBagNumber);
-INCLUDE_ASM(datItemGetSkillcardBagNumber);
-INCLUDE_ASM(datItemGetCostumeBagNumber);
-INCLUDE_ASM(datItemGetGunBagNumber);
+u8 datItemGetMaterialBagNumber(u16 id)
+{
+    return datGetItemBag()->material[id];
+}
+
+u8 datItemGetSkillcardBagNumber(u16 id)
+{
+    return datGetItemBag()->skillcard[id];
+}
+
+u8 datItemGetCostumeBagNumber(u16 id)
+{
+    return datGetItemBag()->costume[id];
+}
+
+u8 datItemGetGunBagNumber(u16 id)
+{
+    return datGetItemBag()->gun[id];
+}
+
 INCLUDE_ASM(datSetItemTableValue);
 INCLUDE_ASM(datItemSetWeaponBagNumber);
-INCLUDE_ASM(datItemSetArmorBagNumber);
-INCLUDE_ASM(datItemSetAccessoryBagNumber);
-INCLUDE_ASM(datItemSetConsumableBagNumber);
+datItemBag *datItemSetArmorBagNumber(u16 id, u8 num, u8 max)
+{
+    datItemBag *bag = datGetItemBag();
+    bag->armor[id] = num < max ? num : max;
+    return bag;
+}
+
+datItemBag *datItemSetAccessoryBagNumber(u16 id, u8 num, u8 max)
+{
+    datItemBag *bag = datGetItemBag();
+    bag->accessory[id] = num < max ? num : max;
+    return bag;
+}
+
+datItemBag *datItemSetConsumableBagNumber(u16 id, u8 num, u8 max)
+{
+    datItemBag *bag = datGetItemBag();
+    bag->consumable[id] = num < max ? num : max;
+    return bag;
+}
+
 INCLUDE_ASM(datItemSetEventBagNumber);
-INCLUDE_ASM(datItemSetMaterialBagNumber);
-INCLUDE_ASM(datItemSetSkillcardBagNumber);
-INCLUDE_ASM(datItemSetCostumeBagNumber);
-INCLUDE_ASM(datItemSetGunBagNumber);
+datItemBag *datItemSetMaterialBagNumber(u16 id, u8 num, u8 max)
+{
+    datItemBag *bag = datGetItemBag();
+    bag->material[id] = num < max ? num : max;
+    return bag;
+}
+
+datItemBag *datItemSetSkillcardBagNumber(u16 id, u8 num, u8 max)
+{
+    datItemBag *bag = datGetItemBag();
+    bag->skillcard[id] = num < max ? num : max;
+    return bag;
+}
+
+datItemBag *datItemSetCostumeBagNumber(u16 id, u8 num, u8 max)
+{
+    datItemBag *bag = datGetItemBag();
+    bag->costume[id] = num < max ? num : max;
+    return bag;
+}
+
+datItemBag *datItemSetGunBagNumber(u16 id, u8 num, u8 max)
+{
+    datItemBag *bag = datGetItemBag();
+    bag->gun[id] = num < max ? num : max;
+    return bag;
+}
+
 u8 datItemGetInvalidID(void)
 {
     return 99;
@@ -29,7 +88,11 @@ INCLUDE_ASM(datItemRemoveID);
 INCLUDE_ASM(datItemMakeID);
 INCLUDE_ASM(datItemCallTypeFunc);
 INCLUDE_ASM(datItemGetCategoryFromID);
-INCLUDE_ASM(datItemGetIndexFromID);
+u16 datItemGetIndexFromID(u16 id)
+{
+    return id & 0xFFF;
+}
+
 INCLUDE_ASM(datItemCallFunc);
 INCLUDE_ASM(datItemGetWeaponType);
 INCLUDE_ASM(datItemGetArmorType);

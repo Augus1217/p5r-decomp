@@ -35,6 +35,7 @@ void *fldCallMemberFuncPtr(void *pObj, fldMemberFuncPtr *pFunc, void *pArg)
     }
     return ((void *(*)(void *, void *))pFn)(pThis, pArg);
 }
+
 #else
 INCLUDE_ASM(fldCallMemberFuncPtr);
 #endif

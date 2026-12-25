@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/event/evtCommandEvent.h"
+#include "app/event/command/evtCmd_MODEL_TURN.h"
+#include "app/utility/utlMover.h"
 
 u8 *evtCommandGetEventDataFirst(void)
 {
@@ -21,7 +23,14 @@ u8 *evtCommandGetMenuData(void)
     return evtCommandMenuData;
 }
 
-INCLUDE_ASM(evtCommandDestroy_EFFECT_MOVE_DIRECT);
+void evtCommandDestroy_EFFECT_MOVE_DIRECT(evtCommandWork_s *work)
+{
+    utlMoverWork_s **ppMover = ((evtCommandArgDestroyTurn *)work)->ppMover;
+
+    utlMoverDestroyHandle__(*ppMover);
+    *ppMover = NULL;
+}
+
 u8 *evtCommandGetEventDataFourth(void)
 {
     return evtCommandEventDataFourth;

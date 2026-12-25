@@ -51,7 +51,24 @@ void evtStateReset(s64 a0, evtCmdWork *a1)
 INCLUDE_ASM(evtStateReset);
 #endif
 
+#ifdef NON_MATCHING
+// 3/50 words differ
+void evtParamInputMixed(evtCmdWork *a0, void *a1, u8 a2)
+{
+    evtCmdParam *pParam = a0->pParam;
+    u32 index = 0;
+    pParam->value = evtMiscGetUInt32(a1, &index, a2);
+    pParam->paramA = evtMiscGetInt32_(a1, &index, a2);
+    pParam->paramC = evtMiscGetInt32_(a1, &index, a2);
+    pParam->index = evtMiscGetInt32_(a1, &index, a2);
+    pParam->posX = evtMiscGetInt32_(a1, &index, a2);
+    pParam->posY = evtMiscGetFloat_(a1, &index, a2);
+    pParam->posZ = evtMiscGetInt32_(a1, &index, a2);
+    a0->status = 0;
+}
+#else
 INCLUDE_ASM(evtParamInputMixed);
+#endif
 
 void evtParamOutputMixed(void *a0, evtParamOutputMixed_t *a1, u8 a2)
 {

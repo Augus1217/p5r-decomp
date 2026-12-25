@@ -19,9 +19,17 @@ INCLUDE_ASM(fldCameraSetLockState);
 INCLUDE_ASM(fldCameraControlUpdate);
 INCLUDE_ASM(fldCameraLockDelay);
 INCLUDE_ASM(fldCameraClearLockStore);
-INCLUDE_ASM(fldCameraCheckLock);
+s32 fldCameraCheckLock(gfdTask *pTask)
+{
+    return ((fldCameraMainWork *)pTask->workData)->lockId;
+}
+
 INCLUDE_ASM(fldCameraSetInputLockState);
-INCLUDE_ASM(fldCameraGetInputLockCount);
+s32 fldCameraGetInputLockCount(gfdTask *pTask)
+{
+    return ((fldCameraMainWork *)pTask->workData)->inputLockCount;
+}
+
 INCLUDE_ASM(fldCameraSetRealTime);
 INCLUDE_ASM(fldCameraSetBehindLockState);
 INCLUDE_ASM(fldCameraSetScale_0);
@@ -30,8 +38,16 @@ f32 fldCameraGetDistance(gfdTask *a1)
     return ((fldCameraMainWork *)a1->workData)->distance;
 }
 
-INCLUDE_ASM(fldCameraNoop);
-INCLUDE_ASM(fldCameraNoopCallback);
+f32 fldCameraNoop(gfdTask *pTask)
+{
+    return ((fldCameraMainWork *)pTask->workData)->noopValue;
+}
+
+f32 fldCameraNoopCallback(gfdTask *pTask)
+{
+    return ((fldCameraMainWork *)pTask->workData)->noopCallbackValue;
+}
+
 INCLUDE_ASM(fldCameraSetDoorRange);
 INCLUDE_ASM(fldCameraSetDoorOffset);
 INCLUDE_ASM(fldCameraSetLerpTime);
@@ -41,14 +57,22 @@ f32 fldCameraGetNowYawAngle(gfdTask *a1)
     return ((fldCameraMainWork *)a1->workData)->nowYaw;
 }
 
-INCLUDE_ASM(fldCameraGetNowPitchAngle);
+f32 fldCameraGetNowPitchAngle(gfdTask *pTask)
+{
+    return ((fldCameraMainWork *)pTask->workData)->nowPitch;
+}
+
 INCLUDE_ASM(fldCameraGetNowRollAngle);
 f32 fldCameraGetOffsetZ(gfdTask *a1)
 {
     return ((fldCameraMainWork *)a1->workData)->offsetZ;
 }
 
-INCLUDE_ASM(fldCameraGetOffsetY);
+f32 fldCameraGetOffsetY(gfdTask *pTask)
+{
+    return ((fldCameraMainWork *)pTask->workData)->offsetY;
+}
+
 INCLUDE_ASM(fldCameraCheckBusy);
 INCLUDE_ASM(fldCameraCheckMove);
 INCLUDE_ASM(fldCameraSetHeightOffset);
@@ -86,7 +110,11 @@ f32 fldCameraGetRatio(gfdTask *a1)
 
 INCLUDE_ASM(fldCameraGetPoint);
 INCLUDE_ASM(fldCameraSetPoint);
-INCLUDE_ASM(fldCameraGetFovy);
+f32 fldCameraGetFovy(gfdTask *pTask)
+{
+    return ((fldCameraMainWork *)pTask->workData)->fovy;
+}
+
 INCLUDE_ASM(fldMiscMeshFindNodeByHelperID);
 INCLUDE_ASM(fldCameraSetFovyDefaultImd);
 INCLUDE_ASM(fldCameraSetCorrectEnable);
@@ -102,7 +130,11 @@ INCLUDE_ASM(fldCameraSetBehindLock);
 INCLUDE_ASM(fldCameraFlushPitchSwing);
 INCLUDE_ASM(slopeCorrectUpdate);
 INCLUDE_ASM(fldCameraSolveRotate);
-INCLUDE_ASM(fldCameraGetMode);
+s32 fldCameraGetMode(gfdTask *pTask)
+{
+    return (s32)(s64)pTask->workData->pNode;
+}
+
 INCLUDE_ASM(fldCameraPresetLoad);
 INCLUDE_ASM(fldCameraPresetRotateSet);
 INCLUDE_ASM(fldCameraPresetValueGet);
@@ -151,16 +183,32 @@ INCLUDE_ASM(fldCameraSetBlendRate);
 INCLUDE_ASM(fldCameraSetLookAtCollis);
 INCLUDE_ASM(fldCameraSetFixedValue);
 INCLUDE_ASM(fldCameraIsFixed);
-INCLUDE_ASM(fldCameraGetFixedValue);
+f32 fldCameraGetFixedValue(gfdTask *pTask)
+{
+    return ((fldCameraMainWork *)pTask->workData)->fixedValue;
+}
+
 INCLUDE_ASM(fldCameraSetInputEnable);
 INCLUDE_ASM(fldCameraSetDoorValue);
 INCLUDE_ASM(fldCameraSetDoorFlagBit0);
 INCLUDE_ASM(fldCameraSetDoorFlagBit1);
 INCLUDE_ASM(fldCameraCheckEndDoorControl);
 INCLUDE_ASM(fldCameraSetPosAndTarget);
-INCLUDE_ASM(fldCameraGetChanceState);
-INCLUDE_ASM(fldCameraGetShakeSpeed);
-INCLUDE_ASM(fldCameraGetShakeScale);
+s32 fldCameraGetChanceState(gfdTask *pTask)
+{
+    return pTask->workData->endIndex;
+}
+
+f32 fldCameraGetShakeSpeed(gfdTask *pTask)
+{
+    return ((fldCameraMainWork *)pTask->workData)->shakeSpeed;
+}
+
+f32 fldCameraGetShakeScale(gfdTask *pTask)
+{
+    return ((fldCameraMainWork *)pTask->workData)->shakeScale;
+}
+
 INCLUDE_ASM(fldCameraShakeStart);
 INCLUDE_ASM(fldCameraShakeSetSpeed);
 INCLUDE_ASM(fldCameraShakeSetScale);

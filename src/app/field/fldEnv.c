@@ -19,9 +19,36 @@ INCLUDE_ASM(fldLocalCopyAlertColor);
 INCLUDE_ASM(setHDRCore);
 INCLUDE_ASM(fldLocalCheckWorkFlagBit);
 INCLUDE_ASM(fldLocalCopyEnvParam);
+#ifdef NON_MATCHING
+// 6/11 words differ
+void fldEnvSetMonotone(gfdTask *id, char flag)
+{
+    fldEnvStateSlot *slot = &id->workData[2].envTween;
+    s32 flags = slot->flags;
+
+    if ((flags & 0x10) == 0)
+    {
+        if ((flag & 1) != 0)
+        {
+            flags = (flags & ~2) | 2;
+        }
+        else
+        {
+            flags = flags & ~2;
+        }
+        slot->flags = flags;
+    }
+}
+#else
 INCLUDE_ASM(fldEnvSetMonotone);
+#endif
+
 INCLUDE_ASM(fldMainSetSearchEffect);
-INCLUDE_ASM(fldEnvCheckMonotone);
+s32 fldEnvCheckMonotone(gfdTask *a1)
+{
+    return a1->workData[2].envTween.flags & 1;
+}
+
 INCLUDE_ASM(fldBgLightGetFade);
 #ifdef NON_MATCHING
 // 12/19 words differ
@@ -29,6 +56,7 @@ s64 fldEnemyStartEnvTask(gfdTask *a1)
 {
     return (s64)gfdTaskStartCore(a1, "fld_env_update", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldEnemyEnvUpdate, NULL, NULL, a1->workData, NULL);
 }
+
 #else
 INCLUDE_ASM(fldEnemyStartEnvTask);
 #endif

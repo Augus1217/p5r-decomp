@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/voice/btlVoiceUnitSet.h"
+#include "app/battle/btlSoundBoss.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(_ZN15btlVoiceUnitSetD0Ev);
 
@@ -7,19 +9,95 @@ void btlVoiceUnitSet::OnBattleStart()
 {
 }
 
-INCLUDE_ASM(_ZN15btlVoiceUnitSet11OnTurnStartEPN3btl7PackageE);
+void btlVoiceUnitSet::OnTurnStart(btl::Package *a0)
+{
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 2, 0);
+}
+
+#ifdef NON_MATCHING
+// 12/56 words differ
+void btlVoiceUnitSet::OnUseSkill(btl::Package *a0, u16 a1)
+{
+    u32 voice;
+
+    switch (a1) {
+    case 0x31:
+    case 0x16F:
+        voice = 10;
+        break;
+    case 0x5B:
+        voice = 5;
+        break;
+    case 368:
+        voice = 6;
+        break;
+    case 672:
+        voice = 8;
+        break;
+    case 0x1CD: {
+        s16 phase = m_Phase;
+
+        m_Phase = phase + 1;
+        if ((phase & 1) != 0) {
+            voice = 3;
+        } else {
+            voice = 6;
+        }
+        break;
+    }
+    case 0x1CE:
+        voice = 7;
+        break;
+    case 0x1CF:
+        voice = 9;
+        break;
+    case 0x1D0:
+        voice = 1;
+        break;
+    case 0x1D1:
+        voice = 11;
+        break;
+    default:
+        return;
+    }
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, voice, 0);
+}
+#else
 INCLUDE_ASM(_ZN15btlVoiceUnitSet10OnUseSkillEPN3btl7PackageEt);
+#endif
+
 INCLUDE_ASM(_ZN15btlVoiceUnitSet14OnUseSkillFlagEllc);
-INCLUDE_ASM(_ZN15btlVoiceUnitSet8OnAttackEPN3btl7PackageE);
-INCLUDE_ASM(_ZN15btlVoiceUnitSet8OnDamageEPN3btl7PackageE);
+void btlVoiceUnitSet::OnAttack(btl::Package *a0)
+{
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 14, 0);
+}
+
+void btlVoiceUnitSet::OnDamage(btl::Package *a0)
+{
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 15, 0);
+}
 
 void btlVoiceUnitSet::OnGuard()
 {
 }
 
-INCLUDE_ASM(_ZN15btlVoiceUnitSet10OnCriticalEPN3btl7PackageE);
-INCLUDE_ASM(_ZN15btlVoiceUnitSet10OnWeaknessEPN3btl7PackageE);
-INCLUDE_ASM(_ZN15btlVoiceUnitSet7OnDodgeEPN3btl7PackageE);
+void btlVoiceUnitSet::OnCritical(btl::Package *a0)
+{
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 16, 0);
+}
+
+void btlVoiceUnitSet::OnWeakness(btl::Package *a0)
+{
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 17, 0);
+}
+
+void btlVoiceUnitSet::OnDodge(btl::Package *a0)
+{
+    s16 phase = m_Phase;
+
+    m_Phase = phase + 1;
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, (phase & 1) != 0 ? 12 : 13, 0);
+}
 
 void btlVoiceUnitSet::OnMiss()
 {
@@ -29,7 +107,13 @@ void btlVoiceUnitSet::OnBuff()
 {
 }
 
-INCLUDE_ASM(_ZN15btlVoiceUnitSet6OnHealEPN3btl7PackageE);
+void btlVoiceUnitSet::OnHeal(btl::Package *a0)
+{
+    if (gfdRand() % 100 < 40) {
+        btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 18, 0);
+    }
+}
+
 INCLUDE_ASM(_ZN15btlVoiceUnitSet8OnHealedEv);
 INCLUDE_ASM(_ZN15btlVoiceUnitSet8OnDefeatEPN3btl7PackageE);
 
@@ -39,7 +123,14 @@ void btlVoiceUnitSet::OnRevive()
 
 INCLUDE_ASM(_ZN15btlVoiceUnitSet17CheckVoiceBlockedEv);
 INCLUDE_ASM(_ZN15btlVoiceUnitSet12OnAllyAttackEPN3btl7PackageE);
-INCLUDE_ASM(_ZN15btlVoiceUnitSet12OnAllyDamageEPN3btl7PackageE);
+void btlVoiceUnitSet::OnAllyDamage(btl::Package *a0)
+{
+    s16 phase = m_Phase;
+
+    m_Phase = phase + 1;
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, (phase & 1) != 0 ? 22 : 23, 1);
+}
+
 INCLUDE_ASM(_ZN15btlVoiceUnitSet14OnAllyCriticalEPN3btl7PackageE);
 INCLUDE_ASM(_ZN15btlVoiceUnitSet11OnAllyDodgeEPN3btl7PackageE);
 
@@ -55,7 +146,11 @@ void btlVoiceUnitSet::OnAllyRevive()
 {
 }
 
-INCLUDE_ASM(_ZN15btlVoiceUnitSet6OnJoinEPN3btl7PackageE);
+void btlVoiceUnitSet::OnJoin(btl::Package *a0)
+{
+    btlUnitVoicePlay(reinterpret_cast<btlVoiceObject *>(this), a0, 1, 0);
+}
+
 INCLUDE_ASM(_ZN15btlVoiceUnitSet16TryPlayIdleVoiceEPN3btl7PackageE);
 
 void btlVoiceUnitSet::OnBattleFinish()

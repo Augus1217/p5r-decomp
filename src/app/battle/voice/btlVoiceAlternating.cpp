@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/voice/btlVoiceAlternating.h"
+#include "app/battle/btlSoundBoss.h"
 
 INCLUDE_ASM(_ZN19btlVoiceAlternatingD0Ev);
 
@@ -16,16 +17,37 @@ void btlVoiceAlternating::PlaySkillVoiceCase()
 }
 
 INCLUDE_ASM(_ZN19btlVoiceAlternating14PlaySkillVoiceEllc);
-INCLUDE_ASM(_ZN19btlVoiceAlternating15PlayAttackVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN19btlVoiceAlternating17PlayCriticalVoiceEPN3btl7PackageE);
+void btlVoiceAlternating::PlayAttackVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 14, 0);
+}
+
+void btlVoiceAlternating::PlayCriticalVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 15, 0);
+}
 
 void btlVoiceAlternating::OnAttackEnd()
 {
 }
 
-INCLUDE_ASM(_ZN19btlVoiceAlternating17PlayWeaknessVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN19btlVoiceAlternating13PlayMissVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN19btlVoiceAlternating13PlayHurtVoiceEPN3btl7PackageE);
+void btlVoiceAlternating::PlayWeaknessVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 16, 0);
+}
+
+void btlVoiceAlternating::PlayMissVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 17, 0);
+}
+
+void btlVoiceAlternating::PlayHurtVoice(btl::Package *a0)
+{
+    s16 phase = m_Phase;
+    m_Phase = phase + 1;
+    u32 voiceId = (phase & 1) != 0 ? 12 : 13;
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+}
 
 void btlVoiceAlternating::OnHurtEnd()
 {
@@ -44,7 +66,13 @@ void btlVoiceAlternating::OnRecoverEnd()
 }
 
 INCLUDE_ASM(_ZN19btlVoiceAlternating15PlayStatusVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN19btlVoiceAlternating15PlayAllOutVoiceEPN3btl7PackageE);
+void btlVoiceAlternating::PlayAllOutVoice(btl::Package *a0)
+{
+    s16 phase = m_Phase;
+    m_Phase = phase + 1;
+    u32 voiceId = (phase & 1) != 0 ? 22 : 23;
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 1);
+}
 
 void btlVoiceAlternating::PlayHoldUpVoice()
 {
@@ -54,7 +82,10 @@ void btlVoiceAlternating::PlayPersonaVoice()
 {
 }
 
-INCLUDE_ASM(_ZN19btlVoiceAlternating14PlayGuardVoiceEPN3btl7PackageE);
+void btlVoiceAlternating::PlayGuardVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 24, 0);
+}
 
 void btlVoiceAlternating::PlayAdvantageVoice()
 {
@@ -64,7 +95,11 @@ void btlVoiceAlternating::PlayDisadvantageVoice()
 {
 }
 
-INCLUDE_ASM(_ZN19btlVoiceAlternating19PlayPreemptiveVoiceEPN3btl7PackageE);
+void btlVoiceAlternating::PlayPreemptiveVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 1, 0);
+}
+
 INCLUDE_ASM(_ZN19btlVoiceAlternating16TryPlayIdleVoiceEPN3btl7PackageE);
 
 void btlVoiceAlternating::OnBattleEnd()

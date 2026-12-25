@@ -2,10 +2,35 @@
 #include "app/facility/fclScriptEquip.h"
 #include "app/script/scrTraceCode.h"
 #include "app/camp/cmpDrawMoney.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fclScript_CALL_GLOBAL_MONEY_PANEL);
 INCLUDE_ASM(fclScript_CALL_GLOBAL_MONEY_PANEL_EX);
+#ifdef NON_MATCHING
+// 5/22 words differ
+gfdTask *fclScript_DEL_GLOBAL_MONEY_PANEL(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("CMP_DRAW_MONEY_PANEL");
+
+    if (pTask == NULL)
+    {
+        return (gfdTask *)1;
+    }
+    pTask = gfdTaskFindByName("CMP_DRAW_MONEY_PANEL");
+    if (pTask != NULL)
+    {
+        u16 *pFlags = (u16 *)&pTask->workData->flags;
+
+        *pFlags = (*pFlags & 0xFFFC) | 1;
+        pTask = NULL;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(fclScript_DEL_GLOBAL_MONEY_PANEL);
+#endif
+
 s64 fclScript_CHANGE_GLOBAL_MONEY(void)
 {
     s32 delta = scrGetIntPara(0);
@@ -26,7 +51,30 @@ s64 fclScript_CHANGE_GLOBAL_MONEY_EX(void)
 }
 
 INCLUDE_ASM(fclScript_CALL_GLOBAL_ITEM_PANEL);
+#ifdef NON_MATCHING
+// 5/22 words differ
+gfdTask *fclScript_DEL_GLOBAL_ITEM_PANEL(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("CMP_DRAW_MONEY_PANEL");
+
+    if (pTask == NULL)
+    {
+        return (gfdTask *)1;
+    }
+    pTask = gfdTaskFindByName("CMP_DRAW_MONEY_PANEL");
+    if (pTask != NULL)
+    {
+        u16 *pFlags = (u16 *)&pTask->workData->flags;
+
+        *pFlags = (*pFlags & 0xFFFC) | 1;
+        pTask = NULL;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(fclScript_DEL_GLOBAL_ITEM_PANEL);
+#endif
+
 INCLUDE_ASM(fclScript_CHANGE_GLOBAL_ITEM);
 INCLUDE_ASM(fclScript_CHANGE_GLOBAL_ITEM_EX);
 INCLUDE_ASM(cmpEquipHandlesInit);

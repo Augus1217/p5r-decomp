@@ -5,7 +5,11 @@ INCLUDE_ASM(_ZN26btTriangleIndexVertexArrayD1Ev);
 INCLUDE_ASM(_ZN26btTriangleIndexVertexArrayD0Ev);
 INCLUDE_ASM(_ZN26btTriangleIndexVertexArray24getLockedVertexIndexBaseEPPhRiR14PHY_ScalarTypeS2_S1_S2_S2_S4_i);
 INCLUDE_ASM(_ZNK26btTriangleIndexVertexArray32getLockedReadOnlyVertexIndexBaseEPPKhRiR14PHY_ScalarTypeS3_S2_S3_S3_S5_i);
-INCLUDE_ASM(_ZNK26btTriangleIndexVertexArray14hasPremadeAabbEv);
+bool btTriangleIndexVertexArray::hasPremadeAabb() const
+{
+    return ((const bulletStatusRecord *)this)->state == 1;
+}
+
 INCLUDE_ASM(_ZNK26btTriangleIndexVertexArray14setPremadeAabbERK9btVector3S2_);
 INCLUDE_ASM(_ZNK26btTriangleIndexVertexArray14getPremadeAabbEP9btVector3S1_);
 INCLUDE_ASM(_ZN26btTriangleIndexVertexArray19preallocateVerticesEi);

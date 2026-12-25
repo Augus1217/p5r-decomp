@@ -9,7 +9,17 @@ INCLUDE_ASM(fldSupportStart);
 INCLUDE_ASM(fldSupportUpdate);
 INCLUDE_ASM(fldSupportShutdown);
 INCLUDE_ASM(fldSupportSetEnable);
-INCLUDE_ASM(fldSupportStopReport);
+void fldSupportStopReport(void)
+{
+    if (mesChkStateMessageAssist()) {
+        mesStopMessageAssist();
+        mesResetMessageAssist();
+        if (soundAppPlayerGetTime(1) & 1) {
+            soundAppStopGroup2(1);
+        }
+    }
+}
+
 void fldGreetingMessageStop(void)
 {
     if (mesChkStateMessageGreeting()) {

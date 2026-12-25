@@ -77,8 +77,16 @@ INCLUDE_ASM(datTableCompareIdSecond);
 INCLUDE_ASM(datTableGetEntryValue);
 INCLUDE_ASM(datPlayerLookupMaxHp);
 INCLUDE_ASM(datPlayerLookupMaxSp);
-INCLUDE_ASM(datPlayerGetVisualTable);
-INCLUDE_ASM(datPlayerGetCameraTable);
+datPlayerVisualTable *datPlayerGetVisualTable(u32 a0)
+{
+    return &tblPlayerVisual[a0];
+}
+
+datPlayerCameraTable *datPlayerGetCameraTable(u32 a0)
+{
+    return &tblPlayerCamera[a0];
+}
+
 INCLUDE_ASM(datTableGetRecord);
 INCLUDE_ASM(datTableGetSlot);
 INCLUDE_ASM(datTableGetCode);
@@ -116,7 +124,11 @@ datPersonaModel *datPersonaGetVisualTable(u16 a0)
     return &tblPersonaVisual[a0];
 }
 
-INCLUDE_ASM(datPersonaGetCameraTable);
+datPersonaCamera *datPersonaGetCameraTable(u32 a0)
+{
+    return &tblPersonaCamera[a0];
+}
+
 datEncountEnemy *datEnemyGetTable(u16 a0)
 {
     return &tblEnemy[a0];
@@ -127,7 +139,11 @@ INCLUDE_ASM(datTableGetModelIndex);
 INCLUDE_ASM(datTableGetModelVariant);
 INCLUDE_ASM(datEnemyGetAffinityTable);
 INCLUDE_ASM(datEnemyGetVisualTable);
-INCLUDE_ASM(datEnemyGetCameraTable);
+datEnemyCameraTable *datEnemyGetCameraTable(u32 a0)
+{
+    return &tblEnemyCamera[a0];
+}
+
 datTalkTable *datEnemyGetTalkTable(u16 a0)
 {
     return &tblEnemyTalk[a0];

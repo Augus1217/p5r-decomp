@@ -28,4 +28,8 @@ INCLUDE_ASM(_ZN12HeapNotifier6NotifyEv);
 INCLUDE_ASM(nxOsHeapCreateHedgehog);
 INCLUDE_ASM(_ZN12HedgehogHeapD1Ev);
 INCLUDE_ASM(_ZN12HedgehogHeapD0Ev);
-INCLUDE_ASM(utlHeapInitArgClear);
+void utlHeapInitArgClear(utlHeapInitParams *params)
+{
+    params->size = 0;
+    params->zeroInit = 0;
+}
