@@ -691,6 +691,8 @@ static class Check
 /// with the original. Needs no other unit.
 static class UnitCheck
 {
+    static bool IsPadding(uint w) => w == 0 || w == 0xD503201F;
+
     public static int Run(string imagePath, string symbolsPath, string objectPath, string outPath, bool verbose)
     {
         if (File.Exists(outPath))
@@ -699,6 +701,7 @@ static class UnitCheck
         var image = File.ReadAllBytes(imagePath);
         var report = new StringBuilder();
         int matched = 0, failed = 0;
+        var starts = Symbols.Read(symbolsPath).Where(s => s.Func).Select(s => s.Address).Distinct().Order().ToArray();
         foreach (var f in link.Sections.OrderBy(s => s.Address))
         {
             var problems = link.Errors.Where(e => e.Pc >= f.Address && e.Pc < f.Address + f.Size).Select(e => e.Message).ToList();
@@ -706,6 +709,16 @@ static class UnitCheck
             for (long p = f.Address; p < f.Address + f.Size; p += 4)
                 if (Bytes.U32(link.Output, p) != Bytes.U32(image, p))
                     words.Add($"+0x{p - f.Address:x}: built {Bytes.U32(link.Output, p):x8}, original {Bytes.U32(image, p):x8}");
+            // a body shorter than the original: the words up to the next symbol must be padding
+            long end = f.Address + f.Size;
+            int next = Array.BinarySearch(starts, end);
+            long limit = next >= 0 ? end : (~next < starts.Length ? starts[~next] : end);
+            for (long p = end; p < limit && p + 4 <= image.Length; p += 4)
+                if (!IsPadding(Bytes.U32(image, p)))
+                {
+                    words.Add($"+0x{p - f.Address:x}: built ends at +0x{f.Size:x}, original {Bytes.U32(image, p):x8}");
+                    break;
+                }
             if (problems.Count == 0 && words.Count == 0)
             {
                 matched++;
@@ -714,7 +727,7 @@ static class UnitCheck
                 continue;
             }
             failed++;
-            report.AppendLine($"MISMATCH {f.Name}: {words.Count} of {f.Size / 4} words differ");
+            report.AppendLine($"MISMATCH {f.Name}: {words.Count} of {Math.Max(f.Size, limit - f.Address) / 4} words differ");
             foreach (var line in problems.Concat(words).Take(4))
                 report.AppendLine($"  {line}");
         }
