@@ -9,8 +9,18 @@ void fldCMRGetFileName(char *pFileName, u16 major, u16 minor)
 {
     j_sprintf_got(pFileName, "field/data/f%03d_%03d.CMR", major, minor);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/6 words differ
+void fldCMRGetFileName(char *pFileName, u16 major, u16 minor)
+{
+    j_sprintf_got(pFileName, "field/data/f%03d_%03d.CMR", major, minor);
+}
 #else
 INCLUDE_ASM(fldCMRGetFileName);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldCMRHandleCreate);

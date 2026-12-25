@@ -31,7 +31,24 @@ gfw::Texture *gfwTextureCreate(char *path, bool sync)
 }
 
 #else
+#ifdef NON_MATCHING
+// 13/28 words differ
+gfw::Texture *gfwTextureCreate(char *path, bool sync)
+{
+    gfw::Texture *tex = new gfw::Texture;
+    gfdTexture *pTexture;
+    if (!sync) {
+        pTexture = gfdTextureCreateAsyncFromFile(path, 1, 0);
+    } else {
+        pTexture = gfdTextureCreateFromFile(path, 1, 0);
+    }
+    *(gfdTexture **)tex->m_unk8 = pTexture;
+    return tex;
+}
+#else
 INCLUDE_ASM(gfwTextureCreate);
+#endif
+
 #endif
 
 gfw::Texture *gfw::Texture::Create(u32 width, u32 height, u32 format)

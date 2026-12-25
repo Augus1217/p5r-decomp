@@ -12,8 +12,22 @@ void btlBossFormation::Initialize(btl::Package *pkg)
     m_IsClosed = 0;
     pkg->m_Flags.m_unkEncount |= 2;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/17 words differ
+void btlBossFormation::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    m_IsBusy = 0;
+    m_IsOpened = 0;
+    m_IsClosed = 0;
+    pkg->m_Flags.m_unkEncount |= 2;
+}
 #else
 INCLUDE_ASM(_ZN16btlBossFormation10InitializeEPN3btl7PackageE);
+#endif
+
 #endif
 
 void btlBossFormation::CreateFormationFilename(btl::Package *pkg)

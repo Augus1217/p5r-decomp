@@ -4,6 +4,8 @@
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/field/fldLocalTable.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(fldMapTableValueGet);
 INCLUDE_ASM(fldMapGetLocalTableValue);
@@ -118,8 +120,22 @@ fldMapPos_t *fldMapPosSwapA(fldMapPos_t *pPos)
     pPos->minor = __builtin_bswap16(minor);
     return pPos;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/7 words differ
+fldMapPos_t *fldMapPosSwapA(fldMapPos_t *pPos)
+{
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return pPos;
+}
 #else
 INCLUDE_ASM(fldMapPosSwapA);
+#endif
+
 #endif
 
 #endif
@@ -165,8 +181,22 @@ fldMapPos_t *fldMapPosSwapB(fldMapPos_t *pPos)
     pPos->minor = __builtin_bswap16(minor);
     return pPos;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/7 words differ
+fldMapPos_t *fldMapPosSwapB(fldMapPos_t *pPos)
+{
+    s32 major = (u16)pPos->major;
+    s32 minor = (u16)pPos->minor;
+    pPos->major = (s32)__builtin_bswap32(major) >> 16;
+    pPos->minor = (s32)__builtin_bswap32(minor) >> 16;
+    return pPos;
+}
 #else
 INCLUDE_ASM(fldMapPosSwapB);
+#endif
+
 #endif
 
 #endif
@@ -212,8 +242,22 @@ fldMapPos_t *fldMapPosSwapC(fldMapPos_t *pPos)
     pPos->minor = __builtin_bswap16(minor);
     return pPos;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/9 words differ
+fldMapPos_t *fldMapPosSwapC(fldMapPos_t *pPos)
+{
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return pPos;
+}
 #else
 INCLUDE_ASM(fldMapPosSwapC);
+#endif
+
 #endif
 
 #endif
@@ -259,8 +303,22 @@ fldMapPos_t *fldMapPosSwapD(fldMapPos_t *pPos)
     pPos->minor = (minor >> 8) | (minor << 8);
     return pPos;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/9 words differ
+fldMapPos_t *fldMapPosSwapD(fldMapPos_t *pPos)
+{
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return pPos;
+}
 #else
 INCLUDE_ASM(fldMapPosSwapD);
+#endif
+
 #endif
 
 #endif
@@ -296,8 +354,22 @@ fldMapPos_t *fldMapPosSwapE(fldMapPos_t *pPos)
     pPos->minor = __builtin_bswap32(minor) >> 16;
     return pPos;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/9 words differ
+fldMapPos_t *fldMapPosSwapE(fldMapPos_t *pPos)
+{
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return pPos;
+}
 #else
 INCLUDE_ASM(fldMapPosSwapE);
+#endif
+
 #endif
 
 #endif
@@ -331,8 +403,22 @@ fldMapPos_t *fldMapPosSwapF(fldMapPos_t *pPos)
     pPos->minor = (u16)(__builtin_bswap32(minor) >> 16);
     return pPos;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/9 words differ
+fldMapPos_t *fldMapPosSwapF(fldMapPos_t *pPos)
+{
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return pPos;
+}
 #else
 INCLUDE_ASM(fldMapPosSwapF);
+#endif
+
 #endif
 
 #endif
@@ -366,8 +452,22 @@ fldMapPos_t *fldMapPosByteSwapInPlace(fldMapPos_t *pPos)
     pPos->minor = __builtin_bswap16(minor);
     return pPos;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/9 words differ
+fldMapPos_t *fldMapPosByteSwapInPlace(fldMapPos_t *pPos)
+{
+    u16 major = pPos->major;
+    u16 minor = pPos->minor;
+    pPos->major = __builtin_bswap16(major);
+    pPos->minor = __builtin_bswap16(minor);
+    return pPos;
+}
 #else
 INCLUDE_ASM(fldMapPosByteSwapInPlace);
+#endif
+
 #endif
 
 #endif

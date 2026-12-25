@@ -4,7 +4,11 @@
 
 INCLUDE_ASM(_ZN18appDeviceEnumKind4D0Ev);
 INCLUDE_ASM(_ZN18appDeviceEnumKind412ClearEntriesEv);
-INCLUDE_ASM(_ZN18appDeviceEnumKind48GetCountEv);
+s32 appDeviceEnumKind4::GetCount()
+{
+    return 10;
+}
+
 INCLUDE_ASM(_ZN18appDeviceEnumKind48GetEntryEi);
 INCLUDE_ASM(_ZN18appDeviceEnumKind49FindEntryEj);
 INCLUDE_ASM(_ZN17gameDeviceSaveCmd9SetBufferElm);

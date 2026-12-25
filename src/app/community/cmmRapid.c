@@ -4,5 +4,17 @@
 INCLUDE_ASM(cmmRapidButtonEventStart);
 INCLUDE_ASM(cmmRapidButtonTaskUpdate);
 INCLUDE_ASM(cmmRapidButtonTaskDestroy);
-INCLUDE_ASM(cmmRapidButtonEventGetState);
+s32 cmmRapidButtonEventGetState(void)
+{
+    if (cmmRapidButtonTask != NULL)
+    {
+        return 0;
+    }
+    if (cmmRapidButtonDone == 1)
+    {
+        return cmmRapidButtonResultCount + 1;
+    }
+    return -1;
+}
+
 INCLUDE_ASM(cmmRapidButtonDraw);

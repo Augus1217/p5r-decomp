@@ -47,7 +47,52 @@ void appResrcIdleUpdate(void)
 }
 
 INCLUDE_ASM(appResrcCheckAnyInput);
+#ifdef NON_MATCHING
+// 9/22 words differ
+f64 fldEmyBaseTimerUpdateInput(void)
+{
+    f64 result;
+
+    if ((appResrcCheckAnyInput() & 1) != 0 && gfdGetLoopCounter() != fldEmyBaseTimerInputLoopCounter) {
+        fldEmyBaseTimerInputLoopCounter = gfdGetLoopCounter();
+        if (!datGetFlag(0x5000010E)) {
+            fldEmyBaseTimerAddSec(3, gfdGetDeltaTime());
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldEmyBaseTimerUpdateInput);
+#endif
+
+#ifdef NON_MATCHING
+// 9/22 words differ
+f64 fldEmyBaseTimerTickIdle(void)
+{
+    if (!(appResrcCheckAnyInput() & 1) && gfdGetLoopCounter() != fldEmyBaseLastLoopCount) {
+        fldEmyBaseLastLoopCount = gfdGetLoopCounter();
+        if (!datGetFlag(0x5000010E)) {
+            fldEmyBaseTimerAddSec(4, gfdGetDeltaTime());
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldEmyBaseTimerTickIdle);
+#endif
+
+#ifdef NON_MATCHING
+// 9/22 words differ
+f64 fldEmyBaseTimerUpdateIdle(void)
+{
+    if (!(appResrcCheckAnyInput() & 1) && gfdGetLoopCounter() != fldEmyBaseTimerIdleLoopCounter) {
+        fldEmyBaseTimerIdleLoopCounter = gfdGetLoopCounter();
+        if (!datGetFlag(0x5000010E)) {
+            fldEmyBaseTimerAddSec(5, gfdGetDeltaTime());
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldEmyBaseTimerUpdateIdle);
+#endif
+
 INCLUDE_ASM(fldEmyBaseTimerUpdate);

@@ -48,6 +48,7 @@ void subAwardAnnounceSetPause(void)
         *((u8 *)&task->workData->pLink + 4) = 1;
     }
 }
+
 #else
 INCLUDE_ASM(subAwardAnnounceSetPause);
 #endif
@@ -60,6 +61,7 @@ void mypAwardAnnounceStop(void)
     fldOptionUpdateUnlockFlags();
     fldOptionSetFlagBit2(0);
 }
+
 #else
 INCLUDE_ASM(mypAwardAnnounceStop);
 #endif

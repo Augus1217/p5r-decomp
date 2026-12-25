@@ -79,9 +79,45 @@ appData::~appData()
 }
 
 INCLUDE_ASM(_ZN7appData6DeleteEv);
+#ifdef NON_MATCHING
+// 10/11 words differ
+bool padCheckInputBit(void *pad, s32 bit)
+{
+    bool result = false;
+    if (bit != -1)
+    {
+        if (*(static_cast<u8 *>(pad) + 388) != 0)
+        {
+            return *(*reinterpret_cast<u8 **>(static_cast<u8 *>(pad) + 48) + bit + 24) & 1;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(padCheckInputBit);
+#endif
+
 INCLUDE_ASM(padDataCheckHold);
+#ifdef NON_MATCHING
+// 10/11 words differ
+bool padDataCheckTrigger(void *pad, s32 bit)
+{
+    u8 *base = static_cast<u8 *>(pad);
+    u32 result = 0;
+    if (bit != -1)
+    {
+        if (base[388] != 0)
+        {
+            u8 *state = *reinterpret_cast<u8 **>(base + 48);
+            result = (state[bit + 24] >> 2) & 1;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(padDataCheckTrigger);
+#endif
+
 s64 fldGameDataGetMonotoneLevel(fldGameData_t *a0)
 {
     if (a0->isEnabled) {

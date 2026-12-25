@@ -23,8 +23,29 @@ u64 hh::needle::AtomicPushNode(u64 *head, u64 *node)
     u64 result = value;
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/9 words differ
+u64 hh::needle::AtomicPushNode(u64 *head, u64 *node)
+{
+    u64 oldHead;
+    s32 failed;
+    __builtin_arm_dmb(11);
+    do
+    {
+        oldHead = __builtin_arm_ldrex(head);
+        *node = oldHead;
+        __builtin_arm_dmb(11);
+        failed = __builtin_arm_strex(reinterpret_cast<u64>(node), head);
+    } while (failed != 0);
+    __builtin_arm_dmb(11);
+    return oldHead;
+}
 #else
 INCLUDE_ASM(_ZN2hh6needle14AtomicPushNodeEPmS1_);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle11FreeListPopEPm);
@@ -139,6 +160,7 @@ void hh::needle::ResourceReleaseRefCheck(needleResource *resource)
         hh::needle::ResourceReleaseRecursive((needleHandle *)resource, prev);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle23ResourceReleaseRefCheckEP18needleResource_tag);
 #endif

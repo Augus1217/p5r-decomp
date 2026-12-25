@@ -7,6 +7,10 @@
 #include "app/camp/cmpUi.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/graphics/sprite/sprMain.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/graphics/sprite/sprMain.h"
+#include "app/facility/fclScriptChat.h"
 
 INCLUDE_ASM(shdSelectRelease);
 INCLUDE_ASM(shdSelectInit);
@@ -73,8 +77,25 @@ s32 shdGenericSelectGetSubIndex(void)
     }
     return -1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/13 words differ
+s32 shdGenericSelectGetSubIndex(void)
+{
+    shdSelectGenericParam *pParam;
+
+    pParam = (shdSelectGenericParam *)gfdTaskFindByName("GENERIC_SELECT_DRAW")->workData;
+    if (pParam != NULL)
+    {
+        return pParam->listCount;
+    }
+    return -1;
+}
 #else
 INCLUDE_ASM(shdGenericSelectGetSubIndex);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -89,8 +110,25 @@ s32 shdGenericSelectGetIndex(void)
     }
     return -1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/13 words differ
+s32 shdGenericSelectGetIndex(void)
+{
+    shdSelectGenericParam *pParam;
+
+    pParam = (shdSelectGenericParam *)gfdTaskFindByName("GENERIC_SELECT_DRAW")->workData;
+    if (pParam != NULL)
+    {
+        return pParam->count;
+    }
+    return -1;
+}
 #else
 INCLUDE_ASM(shdGenericSelectGetIndex);
+#endif
+
 #endif
 
 INCLUDE_ASM(shdSelectSetRectFromSprite);
@@ -98,7 +136,35 @@ INCLUDE_ASM(shdSelectGenericInit);
 INCLUDE_ASM(shdSelectGenericSetCursor);
 INCLUDE_ASM(scrSelectGenericStart);
 INCLUDE_ASM(shdCampSharedTaskUpdate);
-INCLUDE_ASM(shdSelectMenuTaskDestroy);
+void shdSelectMenuTaskDestroy(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pData;
+    gfdTask_tag_50_t *pWork;
+    void *pType;
+
+    pData = pTask->workData;
+    if (pData->elapsedTicks != 0)
+    {
+        sprDestroyHandle__((sprWork_s *)pData->elapsedTicks);
+        pData->elapsedTicks = 0;
+    }
+    gfdMemFree(pData);
+    pWork = pTask->pWork;
+    if (pWork != NULL)
+    {
+        pType = ((void *(*)(gfdTask_tag_50_t *))pWork->pVtbl->pGet)(pWork);
+        while (pType != NULL)
+        {
+            if (pType == shdSelectMenuData)
+            {
+                ((void (*)(gfdTask_tag_50_t *))pWork->pVtbl->pRun)(pWork);
+                return;
+            }
+            pType = *(void **)pType;
+        }
+    }
+}
+
 bool shdSelectMenuIsStateOpen(gfdTask *a1)
 {
     return ((shdParticleState *)a1->workData)->unk2 > 1;

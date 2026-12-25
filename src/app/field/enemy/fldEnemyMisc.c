@@ -109,8 +109,49 @@ void fldEmyMiscGetBaseRange(void *range, fldEmyMiscModeUnit *enemy)
         break;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/27 words differ
+void fldEmyMiscGetBaseRange(void *range, fldEmyMiscModeUnit *enemy)
+{
+    switch (*(u16 *)(enemy->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    {
+        fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)enemy);
+        gfdDevMemCopy(range, &pTable[1], 8);
+        break;
+    }
+    case 3:
+        gfdDevMemSetZero(range, 8);
+        break;
+    case 4:
+    {
+        fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)enemy);
+        gfdDevMemCopy(range, &pTable[1], 8);
+        break;
+    }
+    case 5:
+        gfdDevMemSetZero(range, 8);
+        break;
+    case 6:
+    {
+        fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)enemy);
+        gfdDevMemCopy(range, &pTable[1], 8);
+        break;
+    }
+    default:
+        gfdDevMemSetZero(range, 8);
+        break;
+    }
+}
 #else
 INCLUDE_ASM(fldEmyMiscGetBaseRange);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -242,8 +283,49 @@ void fldEmyMiscGetRangeVec(void *a1, fldEmyMiscModeUnit *a2)
         break;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/27 words differ
+void fldEmyMiscGetRangeVec(void *a1, fldEmyMiscModeUnit *a2)
+{
+    switch (*(u16 *)(a2->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    {
+        fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a2);
+        gfdDevMemCopy(a1, &pTable[3].unk0[8], 8);
+        break;
+    }
+    case 3:
+        gfdDevMemSetZero(a1, 8);
+        break;
+    case 4:
+    {
+        fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a2);
+        gfdDevMemCopy(a1, &pTable[3].unk0[8], 8);
+        break;
+    }
+    case 5:
+        gfdDevMemSetZero(a1, 8);
+        break;
+    case 6:
+    {
+        fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a2);
+        gfdDevMemCopy(a1, &pTable[3].unk0[8], 8);
+        break;
+    }
+    default:
+        gfdDevMemSetZero(a1, 8);
+        break;
+    }
+}
 #else
 INCLUDE_ASM(fldEmyMiscGetRangeVec);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -403,8 +485,49 @@ void fldEmyMiscGetEncountVec(void *a1, fldEmyMiscModeUnit *a2)
         break;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/27 words differ
+void fldEmyMiscGetEncountVec(void *a1, fldEmyMiscModeUnit *a2)
+{
+    switch (*(u16 *)(a2->pState + 8))
+    {
+    case 0:
+    case 1:
+    case 2:
+    {
+        fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a2);
+        gfdDevMemCopy(a1, &pTable[5], 8);
+        break;
+    }
+    case 3:
+        gfdDevMemSetZero(a1, 8);
+        break;
+    case 4:
+    {
+        fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a2);
+        gfdDevMemCopy(a1, &pTable[5], 8);
+        break;
+    }
+    case 5:
+        gfdDevMemSetZero(a1, 8);
+        break;
+    case 6:
+    {
+        fldEmyMiscRangeTable_t *pTable = fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a2);
+        gfdDevMemCopy(a1, &pTable[5], 8);
+        break;
+    }
+    default:
+        gfdDevMemSetZero(a1, 8);
+        break;
+    }
+}
 #else
 INCLUDE_ASM(fldEmyMiscGetEncountVec);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -516,7 +639,23 @@ f32 fldEmyMiscGetRunSpeed(fldEmyMiscModeUnit *a0)
     return result;
 }
 
+#ifdef NON_MATCHING
+// 15/21 words differ
+f32 fldEmyMiscGetRangeTimeSec(fldEmyMiscModeUnit *a0)
+{
+    u32 mode = *(u16 *)(a0->pState + 8);
+    bool outside = mode > 6;
+    s32 bit = (1 << mode) & 0x55;
+    if (outside || bit == 0)
+    {
+        return 0.0f;
+    }
+    return (f32)(u16)fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a0)[5].rate / 30.0f;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetRangeTimeSec);
+#endif
+
 INCLUDE_ASM(fldEmyMiscGetRangeByLevel);
 INCLUDE_ASM(fldEmyMiscGetNoneMode);
 s32 fldEmyMiscGetNoneId(void)
@@ -534,7 +673,22 @@ u16 fldEmyMiscGetWalkState(fldEnemyNormalWork *pWork)
     return ctrlId == 1;
 }
 
+#ifdef NON_MATCHING
+// 8/13 words differ
+char fldEmyMiscCheckLeaveMode(fldEmyInfo_t *pEmyInfo)
+{
+    fldEnemyNormalWork *pWork = (fldEnemyNormalWork *)pEmyInfo;
+    u32 index = fldFsmGetState(&pWork->fsm) - 8;
+    if ((u16)index > 3)
+    {
+        return 0;
+    }
+    return (0xB >> (index & 0xF)) & 1;
+}
+#else
 INCLUDE_ASM(fldEmyMiscCheckLeaveMode);
+#endif
+
 INCLUDE_ASM(fldEmyMiscCheckSearchFsmState);
 INCLUDE_ASM(fldEmyMiscCheckPCVisible);
 INCLUDE_ASM(fldEmyMiscCheckPCtoEnemyRay);
@@ -542,8 +696,78 @@ INCLUDE_ASM(fldEmyMiscCheckLinePath_0);
 INCLUDE_ASM(fldEmyMiscCheckCapsulePath);
 INCLUDE_ASM(fldEmyMiscCheckArea);
 INCLUDE_ASM(fldEmyMiscCheckDisable);
+#ifdef NON_MATCHING
+// 11/49 words differ
+void fldEmyMiscGetViewRange(u16 *range, fldEmyMiscViewRange *view, fldEmyMiscScaleWork *enemy)
+{
+    fldLocalMapArea *pArea = (fldLocalMapArea *)range;
+    if (!(fldLocalCheckAlertArea(pArea) & 1))
+    {
+        goto base;
+    }
+    if (fldLocalCheckAlertOver80(pArea) & 1)
+    {
+        fldEmyMiscGetRunRange(&view->viewX, enemy);
+    }
+    else
+    {
+        if (fldLocalCheckAlertZero(pArea) & 1)
+        {
+            fldEmyMiscGetWalkRange(&view->viewX, enemy);
+        }
+        else
+        {
+base:
+            fldEmyMiscGetScaledViewAngle(&view->viewX, enemy);
+        }
+    }
+    fldEmyMiscScaleByLevel((fldMainWork_t *)range, &view->viewX, (fldEnemyUnit *)enemy);
+    if (fldLocalCheckPlayerBadStatus() & 1)
+    {
+        view->viewX = (u16)view->viewX * 0.33333f;
+        view->range = (u16)view->range * 0.33333f;
+    }
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetViewRange);
+#endif
+
+#ifdef NON_MATCHING
+// 11/49 words differ
+void fldEmyMiscGetViewRangeNarrow(u16 *range, fldEmyMiscViewRangeNarrow *view, u64 *work)
+{
+    fldLocalMapArea *pArea = (fldLocalMapArea *)range;
+    if (!(fldLocalCheckAlertArea(pArea) & 1))
+    {
+        goto base;
+    }
+    if (fldLocalCheckAlertOver80(pArea) & 1)
+    {
+        fldEmyMiscGetSearchRange(&view->narrowX, (fldEmyMiscScaleWork *)work);
+    }
+    else
+    {
+        if (fldLocalCheckAlertZero(pArea) & 1)
+        {
+            fldEmyMiscGetAlertRange(&view->narrowX, (fldEmyMiscScaleWork *)work);
+        }
+        else
+        {
+base:
+            fldEmyMiscGetBaseRange(view, (fldEmyMiscModeUnit *)work);
+        }
+    }
+    fldEmyMiscScaleByLevel((fldMainWork_t *)range, &view->narrowX, (fldEnemyUnit *)work);
+    if (fldLocalCheckPlayerBadStatus() & 1)
+    {
+        view->narrowX = (u16)view->narrowX * 0.33333f;
+        view->range = (u16)view->range * 0.33333f;
+    }
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetViewRangeNarrow);
+#endif
+
 INCLUDE_ASM(fldEmyMiscGetViewRangeHalf);
 INCLUDE_ASM(fldEmyMiscCheckViewArea);
 INCLUDE_ASM(fldEmyMiscCheckLinePath);
@@ -563,8 +787,23 @@ s32 fldEmyMiscGetSummonId(fldEmyMiscEnemy *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/8 words differ
+s32 fldEmyMiscGetSummonId(fldEmyMiscEnemy *a0)
+{
+    fldEnemyRecord *pRecord = fldEnemyFindRecord((u16)a0->recordId);
+    if (pRecord)
+    {
+        return pRecord->unk3;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEmyMiscGetSummonId);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -578,14 +817,43 @@ s32 fldEmyMiscGetSummonNum(fldEmyMiscEnemy *a0)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/11 words differ
+s32 fldEmyMiscGetSummonNum(fldEmyMiscEnemy *a0)
+{
+    fldEnemyRecord *pRecord = fldEnemyFindRecord((u16)a0->recordId);
+    if (pRecord)
+    {
+        return pRecord->summonNum;
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldEmyMiscGetSummonNum);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEmyMiscCreateAlertIcon);
 INCLUDE_ASM(fldEmyMiscCreateIcon);
 INCLUDE_ASM(fldEmyMiscStartAlertIconJob);
-INCLUDE_ASM(fldEmyMiscSetModelAlpha);
+void fldEmyMiscSetModelAlpha(fldUnit_t *pUnit, s32 alpha)
+{
+    union
+    {
+        u32 packed;
+        u8 rgba[4];
+        u64 align;
+    } color;
+    color.rgba[0] = 0xFF;
+    color.rgba[1] = 0xFF;
+    color.rgba[2] = 0xFF;
+    color.rgba[3] = alpha;
+    fldEnemySetColor(pUnit, &color.packed);
+}
+
 INCLUDE_ASM(fldEmyMiscAlphaAnimStart);
 INCLUDE_ASM(fldEmyMiscAlphaAnimUpdate);
 INCLUDE_ASM(fldEmyMiscAlphaAnimShutdown);

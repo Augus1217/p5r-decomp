@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "lib/needle/needle/ResourceArray.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(_ZN2hh6needle18PipelineStateBuildEP21needleDeviceTable_tagP17needleSlotRef_tag);
 INCLUDE_ASM(_ZN2hh6needle14MergeStateMaskEP21needleStageHeader_tagP20needleStageInput_taglP19needleStageDesc_tag);
@@ -56,15 +57,69 @@ INCLUDE_ASM(_ZN2hh6needle13BufferReserveEPNS0_12ResourceListE);
 INCLUDE_ASM(_ZN2hh6needle13ResourceArrayD0Ev);
 INCLUDE_ASM(_ZN2hh6needle14BufferAllocateEP16needleBuffer_tag);
 INCLUDE_ASM(_ZN2hh6needle10BufferGrowEP24needleViewObjectDesc_tagPmP16needleBuffer_tag);
+#ifdef NON_MATCHING
+// 2/5 words differ
+s64 hh::needle::ResourceSlotInit(needleScratchBufferInit *a0)
+{
+    a0->isReady = 0;
+    a0->pData = 0;
+    a0->dataSize = 0;
+    a0->dataUsed = 0;
+    a0->pAllocator = 0;
+    return (s64)a0;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle16ResourceSlotInitEP27needleScratchBufferInit_tag);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle19ResourceSlotReleaseEP30needleScratchBufferRelease_tag);
 INCLUDE_ASM(_ZN2hh6needle23ResourceSlotTableAddRefElll);
 INCLUDE_ASM(_ZN2hh6needle13ResourceArray14QueryInterfaceEv);
 INCLUDE_ASM(_ZN2hh6needle22ResourceSlotTableAllocEP27needleResourceSlotTable_tag);
 INCLUDE_ASM(needleRegisterRenderPassParam);
+#ifdef NON_MATCHING
+// 7/7 words differ
+u64 *hh::needle::RenderStateReset(needleRenderState *a0)
+{
+    a0->pInputState = 0;
+    a0->stateKey = 0xFFFFFFFFLL;
+    a0->pScissorState = 0;
+    a0->pShaderState = 0;
+    a0->pSamplerState = 0;
+    a0->pViewportState = 0;
+    a0->pDepthState = 0;
+    a0->pRasterState = 0;
+    a0->pNext = 0;
+    a0->pBlendState = 0;
+    return (u64 *)&a0->pNext;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle16RenderStateResetEP21needleRenderState_tag);
-INCLUDE_ASM(_ZN2hh6needle12ViewportInitEP18needleViewport_tagii);
+#endif
+
+s64 hh::needle::ViewportInit(needleViewport *a0, s32 a1, s32 a2)
+{
+    a0->pOwner = 0;
+    a0->width = a1;
+    a0->height = a2;
+    a0->scale = 0x3F80000000000000LL;
+    return (s64)a0;
+}
+
+#ifdef NON_MATCHING
+// 4/4 words differ
+u64 *hh::needle::ClipRectReset(needleShaderStateKey *a0)
+{
+    s64 hash = 0xC02BBE572A44A900LL;
+    s64 flags = 0;
+    a0->hash = hash;
+    a0->flags = flags;
+    return (u64 *)&a0->hash;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle13ClipRectResetEP24needleShaderStateKey_tag);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle17ColorWriteMaskSetEPmcccc);
 INCLUDE_ASM(_ZN2hh6needle13BlendStateSetEPmccccccc);
 INCLUDE_ASM(_ZN2hh6needle8CalcHashEP19needleHashBytes_tagl);
@@ -94,9 +149,25 @@ INCLUDE_ASM(_ZN2hh6needle19ChunkReaderReadSizeEPNS0_10HandlePairEPm);
 INCLUDE_ASM(_ZN2hh6needle20ChunkReaderReadBlockEPNS0_10HandlePairEPmS3_);
 INCLUDE_ASM(_ZN2hh6needle14ReaderHasBytesEPNS0_10HandlePairEm);
 INCLUDE_ASM(_ZN2hh6needle21FrameCommandQueuePushEP27needleFrameCommandQueue_tagll);
-INCLUDE_ASM(_ZN2hh6needle6AddRefEP14needleLock_tag);
+s64 hh::needle::AddRef(needleLock *pObject)
+{
+    pObject->lockCount++;
+    return (s64)pObject;
+}
+
 INCLUDE_ASM(_ZN2hh6needle14UnlinkListNodeEP17needleRefBody_tag);
-INCLUDE_ASM(_ZN2hh6needle14InsertListNodeEP18needleListHead_tagP18needleListNode_tag);
+s64 hh::needle::InsertListNode(needleListHead *a0, needleListNode *a1)
+{
+    s64 *next = (s64 *)a0->pNext;
+    if (next) {
+        *next = (s64)a1;
+    }
+    *(s64 *)a1->pPrev = (s64)a0;
+    a1->pNext = (s64)next;
+    a0->pNext = (s64)a1;
+    return (s64)a0;
+}
+
 INCLUDE_ASM(_ZN2hh6needle16HeapGetPlacementEll);
 INCLUDE_ASM(needleAlloc16);
 INCLUDE_ASM(needleFree);

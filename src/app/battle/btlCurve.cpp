@@ -32,7 +32,44 @@ void btl::btlCurve::SetLoop(char a_bEnable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/22 words differ
+void btl::btlCurve::SetLoop(char a_bEnable)
+{
+    m_bLoop = a_bEnable & 1;
+    if (!m_pCurve)
+    {
+        return;
+    }
+    if (a_bEnable & 1)
+    {
+        m_pCurve->m_Flags = m_pCurve->m_Flags & 0x7FFFFFFE;
+        btlCurve_8_t *pCurve = m_pCurve;
+        if (pCurve && !(pCurve->m_Flags & 2))
+        {
+            pCurve->m_Flags = pCurve->m_Flags & 0xBFFFFFFF;
+            pCurve = m_pCurve;
+            if (pCurve)
+            {
+                u32 flags = pCurve->m_Flags;
+                pCurve->m_Flags = (flags & 0x7FFFFFFF) | 2;
+            }
+        }
+    }
+    else
+    {
+        m_pCurve->m_Flags = m_pCurve->m_Flags & 0x7FFFFFFD;
+        btlCurve_8_t *pCurve = m_pCurve;
+        if (pCurve && !(pCurve->m_Flags & 1))
+        {
+            pCurve->m_Flags = pCurve->m_Flags & 0xBFFFFFFF;
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl8btlCurve7SetLoopEc);
+#endif
+
 #endif
 
 btl::btlCurve::~btlCurve()

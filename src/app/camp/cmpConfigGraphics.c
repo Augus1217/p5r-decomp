@@ -14,7 +14,11 @@ s32 cmpConfigGetSoundVolumeD(void)
 }
 
 INCLUDE_ASM(cmpAutoSaveSetValue3);
-INCLUDE_ASM(cmpConfigGetSoundVolumeE);
+s32 cmpConfigGetSoundVolumeE(void)
+{
+    return cmpConfigSoundVolumeE;
+}
+
 INCLUDE_ASM(cmpAutoSaveSetValue4);
 s32 cmpConfigGetGraphicsOptionLow(void)
 {

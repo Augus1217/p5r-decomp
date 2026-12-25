@@ -55,6 +55,7 @@ void nxSaveTaskThreadCreate(gameMenuTaskBase *a0)
 {
     a0->pThread = gfdThreadCreateEx((s64)nxSaveTaskThreadFunc, (s64)a0, a0->posX, a0->posY, 2);
 }
+
 #else
 INCLUDE_ASM(nxSaveTaskThreadCreate);
 #endif
@@ -67,7 +68,11 @@ INCLUDE_ASM(_ZN15appSaveDataReadD0Ev);
 INCLUDE_ASM(appSaveDataReadThreadSetup);
 INCLUDE_ASM(appSaveCommitTaskUpdate);
 INCLUDE_ASM(appSaveDataReadThreadUpdate);
-INCLUDE_ASM(appSaveDataThreadIsDone);
+s32 appSaveDataThreadIsDone(appSaveDataThreadState *a0)
+{
+    return (a0->stateFlags >> 1) & 1;
+}
+
 s32 appSaveDataThreadGetResult(appSaveDataThreadResult * a0)
 {
     return a0->result;
@@ -134,6 +139,7 @@ s32 datSaveSlotInfoLoad(void *a1, u32 a2, u32 *a3)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(datSaveSlotInfoLoad);
 #endif
@@ -147,7 +153,10 @@ INCLUDE_ASM(appDeviceAbort);
 INCLUDE_ASM(_ZN20appDeviceColorBackupD0Ev);
 INCLUDE_ASM(_ZN20appDeviceColorBackup10CreateCopyEv);
 INCLUDE_ASM(_ZN20appDeviceColorBackup6CopyToEP23appResrcColorBackup_tag);
-INCLUDE_ASM(_ZN20appDeviceColorBackup5ResetEv);
+void appDeviceColorBackup::Reset()
+{
+}
+
 INCLUDE_ASM(_ZN20appDeviceColorBackup7DestroyEv);
 INCLUDE_ASM(_ZN20appDeviceColorBackup8DispatchEPmS0_S0_S0_S0_);
 #ifdef NON_MATCHING
@@ -169,7 +178,10 @@ void appSignContextInit(appSignContext *a0)
 INCLUDE_ASM(appSignContextInit);
 #endif
 
-INCLUDE_ASM(appSignContextEnd);
+void appSignContextEnd(void)
+{
+}
+
 void appSignContextSetMode(u32 * a0, s32 a1)
 {
     *a0 = a1;

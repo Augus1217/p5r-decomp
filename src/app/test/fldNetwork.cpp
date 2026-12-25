@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/test/fldNetwork.h"
 #include "app/data/datGlobal.h"
+#include "app/utility/utlTableInfo.h"
 
 #ifdef NON_MATCHING
 // 1/4 words differ

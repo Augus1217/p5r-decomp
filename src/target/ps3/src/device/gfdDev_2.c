@@ -34,13 +34,39 @@ void gfdDevFileCancelDefault(gfdDevFileCancelReq *a0)
     }
     gfdMutexUnlock((u32 *)&pSys->pad2D40[0]);
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/24 words differ
+void gfdDevFileCancelDefault(gfdDevFileCancelReq *a0)
+{
+    gfdGlobal *pSys = appResrcSysBase;
+    gfdDevFileEntry *pEntry = (gfdDevFileEntry *)a0;
+
+    gfdMutexLock((u32 *)pSys->pad2D40);
+    if (!gfdAtomicDecrement(&pEntry->useCount))
+    {
+        a0->flags |= 4;
+    }
+    gfdMutexUnlock((u32 *)pSys->pad2D40);
+}
 #else
 INCLUDE_ASM(gfdDevFileCancelDefault);
 #endif
 
 #endif
 
+#endif
+
 INCLUDE_ASM(gfdDevFileExistDefault);
-INCLUDE_ASM(gfdDevFontInitialize);
-INCLUDE_ASM(gfdDevNop0);
-INCLUDE_ASM(gfdDevNop1);
+void gfdDevFontInitialize()
+{
+}
+
+void gfdDevNop0()
+{
+}
+
+void gfdDevNop1()
+{
+}

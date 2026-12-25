@@ -29,6 +29,7 @@ s32 fldGameFlagBit6Get(void)
 {
     return (((u8 *)&fldProcOptionFlags[4])[0] >> 6) & 1;
 }
+
 #else
 INCLUDE_ASM(fldGameFlagBit6Get);
 #endif

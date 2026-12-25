@@ -9,10 +9,63 @@
 INCLUDE_ASM(btlEnemyAnalyzeCreate);
 INCLUDE_ASM(btlEnemyAnalyzeUpdate);
 INCLUDE_ASM(btlEnemyAnalyzeDestroy);
+#ifdef NON_MATCHING
+// 2/13 words differ
+s32 btlEnemyAnalyzeRequestAuto(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("BTL_ENEMY_ANALYZE");
+    if (pTask)
+    {
+        u16 *pFlags = reinterpret_cast<u16 *>(&pTask->workData->flags);
+        *pFlags |= 1;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(btlEnemyAnalyzeRequestAuto);
+#endif
+
+#ifdef NON_MATCHING
+// 2/13 words differ
+char btlEnemyAnalyzeClose(gfdTask *a_taskID)
+{
+    gfdTask *pTask = gfdTaskFindByName("BTL_ENEMY_ANALYZE");
+    if (pTask)
+    {
+        u16 *pFlags = reinterpret_cast<u16 *>(&pTask->workData->flags);
+        *pFlags |= 2;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(btlEnemyAnalyzeClose);
+#endif
+
 INCLUDE_ASM(btlPersonaStatusDestroy);
+#ifdef NON_MATCHING
+// 2/15 words differ
+char btlEnemyAnalyzeIsExitOK(gfdTask *a_taskID)
+{
+    gfdTask *pTask = gfdTaskFindByName("BTL_ENEMY_ANALYZE");
+    if (pTask)
+    {
+        u16 *pFlags = reinterpret_cast<u16 *>(&pTask->workData->flags);
+        return pFlags[1] == 4;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(btlEnemyAnalyzeIsExitOK);
+#endif
+
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 btlEnemyAnalyzeIsActive(void)
+{
+    return gfdTaskFindByName("BTL_ENEMY_ANALYZE") != nullptr;
+}
+
+#else
 #ifdef NON_MATCHING
 // 2/9 words differ
 s32 btlEnemyAnalyzeIsActive(void)
@@ -23,12 +76,30 @@ s32 btlEnemyAnalyzeIsActive(void)
 INCLUDE_ASM(btlEnemyAnalyzeIsActive);
 #endif
 
+#endif
+
 void btlEnemyAnalyzeSetValue(void **pSlot, void *a1)
 {
     *pSlot = a1;
 }
 
+#ifdef NON_MATCHING
+// 2/12 words differ
+gfdTask *btlEnemyAnalyzeGetUnitByIndex(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("BTL_ENEMY_ANALYZE");
+    if (pTask)
+    {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+        s32 index = reinterpret_cast<s32 *>(&pWork->flags)[1];
+        return reinterpret_cast<gfdTask *>((&pWork->pRes)[index]);
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(btlEnemyAnalyzeGetUnitByIndex);
+#endif
+
 #ifdef NON_MATCHING
 // 2/10 words differ
 gfdTask *btlEnemyAnalyzeGetStatusPanel(void)
@@ -53,8 +124,23 @@ gfdTask *btlEnemyAnalyzeGetStatusPanel(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/10 words differ
+gfdTask *btlEnemyAnalyzeGetStatusPanel(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("BTL_ENEMY_ANALYZE");
+    if (pTask)
+    {
+        return reinterpret_cast<gfdTask *>(pTask->workData->pEffect);
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(btlEnemyAnalyzeGetStatusPanel);
+#endif
+
 #endif
 
 #endif
@@ -65,8 +151,18 @@ s32 btlEnemyAnalyzeIsShown(void)
 {
     return gfdTaskFindByName("BTL_ENEMY_ANALYZE") != nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 btlEnemyAnalyzeIsShown(void)
+{
+    return gfdTaskFindByName("BTL_ENEMY_ANALYZE") != nullptr;
+}
 #else
 INCLUDE_ASM(btlEnemyAnalyzeIsShown);
+#endif
+
 #endif
 
 INCLUDE_ASM(btlEnemyAnalyzeSetupInfo);

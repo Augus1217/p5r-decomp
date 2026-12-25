@@ -5,4 +5,7 @@ INCLUDE_ASM(_ZN19appSaveNpcQuestMain9SetBufferEPvm);
 INCLUDE_ASM(_ZN19appSaveNpcQuestMain7GetSizeEv);
 INCLUDE_ASM(_ZN19appSaveNpcQuestMain5StoreEv);
 INCLUDE_ASM(_ZN19appSaveNpcQuestMain4LoadEv);
-INCLUDE_ASM(_ZN19appSaveNpcQuestMain8OnLoadedEv);
+bool appSaveNpcQuestMain::OnLoaded()
+{
+    return m_pData != 0;
+}

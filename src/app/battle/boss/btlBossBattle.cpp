@@ -56,8 +56,28 @@ void btlBossBattle::HideModel()
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/25 words differ
+void btlBossBattle::HideModel()
+{
+    if (m_State >= 1)
+    {
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, 62, 78, -1, -1);
+        if (pUnit != nullptr)
+        {
+            if (appResrcGetVisible_1(pUnit) & 1)
+            {
+                appResrcSetVisible(pUnit, 0);
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(_ZN13btlBossBattle9HideModelEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN13btlBossBattle11MatchTargetEP19btlBossMatchArg_tag);

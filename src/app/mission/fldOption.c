@@ -20,7 +20,25 @@ void fldOptionInitLanguage(fldOptionLanguage *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/19 words differ
+void fldOptionInitLanguage(fldOptionLanguage *options)
+{
+    s16 lang = 6614;
+
+    if ((appResrcSysGetMovieFlag() & 1) == 0)
+    {
+        u32 id = appGetLangId();
+
+        lang = (id - 8 < 3) ? 6614 : 6598;
+    }
+    options->langId = lang;
+    options->setting = 0x200000064LL;
+}
+#else
 INCLUDE_ASM(fldOptionInitLanguage);
+#endif
+
 #endif
 
 void fldOptionSwapEndian(gameDeviceBuffer *a0)
@@ -70,7 +88,11 @@ INCLUDE_ASM(fldOptionGetOrnamentSeenFlag);
 INCLUDE_ASM(fldOptionSetOrnamentSeenFlag);
 INCLUDE_ASM(fldProcOptionGetTitleKeysFlag);
 INCLUDE_ASM(fldOptionSetFlagExt);
-INCLUDE_ASM(fldOptionGetDirty);
+s32 fldOptionGetDirty(void)
+{
+    return fldProcOptionDirty;
+}
+
 INCLUDE_ASM(fldProcOptionGetFlag);
 INCLUDE_ASM(fldOptionSetFlag);
 s32 fldOptionGetFlagBit1(void)
@@ -79,5 +101,9 @@ s32 fldOptionGetFlagBit1(void)
 }
 
 INCLUDE_ASM(fldOptionSetFlagBit1);
-INCLUDE_ASM(cmpCheckProcOptionFlagBit2);
+s32 cmpCheckProcOptionFlagBit2(void)
+{
+    return (((u8 *)fldProcOptionFlags)[0] >> 2) & 1;
+}
+
 INCLUDE_ASM(fldOptionSetFlagBit2);

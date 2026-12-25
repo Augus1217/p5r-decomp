@@ -20,7 +20,25 @@ INCLUDE_ASM(cmpStatusKeyhelpSet);
 INCLUDE_ASM(cmpStatusDrawInit);
 INCLUDE_ASM(cmpStatusMenuUpdateFusionFlags);
 INCLUDE_ASM(cmpChgActionCampStatus);
+#ifdef NON_MATCHING
+// 6/10 words differ
+s32 cmpStatusSyncOnce(cmpStatusSync *a0)
+{
+    switch (a0->state)
+    {
+    case 0:
+        a0->state = 1;
+        return 1;
+    case 1:
+        return 1;
+    default:
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM(cmpStatusSyncOnce);
+#endif
+
 INCLUDE_ASM(cmpStatusSetCursorIndex);
 INCLUDE_ASM(cmpStatusBgSetup);
 s64 cmpStatusIsFlagSet(void)
@@ -32,7 +50,10 @@ INCLUDE_ASM(cmpPersonaStatusMouseUpdate);
 INCLUDE_ASM(cmpStatusPersonaMouseDraw);
 INCLUDE_ASM(cmpStatusDetailDraw);
 INCLUDE_ASM(cmpStatusQstScrInitLayout);
-INCLUDE_ASM(cmpStatusNoopEnter);
+void cmpStatusNoopEnter()
+{
+}
+
 INCLUDE_ASM(cmpStatusCursorMoveUp);
 INCLUDE_ASM(cmpStatusCursorMoveDown);
 s32 cmpStatusIsReady(cmpStatusCursorWork *a0)
@@ -53,12 +74,38 @@ void cmpStatusSetFlag(cmpStatusState *a0, char a1)
     }
     a0->flags = flags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/6 words differ
+void cmpStatusSetFlag(cmpStatusState *a0, char a1)
+{
+    s16 bit;
+
+    if ((a1 & 1) != 0)
+    {
+        bit = 2;
+    }
+    else
+    {
+        bit = 0;
+    }
+    a0->flags = a0->flags & 0xFFFD | bit;
+}
 #else
 INCLUDE_ASM(cmpStatusSetFlag);
 #endif
 
-INCLUDE_ASM(cmpStatusNoopLineup);
-INCLUDE_ASM(cmpStatusNoopChgAct);
+#endif
+
+void cmpStatusNoopLineup()
+{
+}
+
+void cmpStatusNoopChgAct()
+{
+}
+
 INCLUDE_ASM(cmpUpdateForceCampStatus);
 #ifdef NON_MATCHING
 // 14/36 words differ
@@ -81,7 +128,27 @@ char cmpAnimSyncCampStatus(_cmp_status_draw_type *cmpStatusDraw)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/36 words differ
+char cmpAnimSyncCampStatus(_cmp_status_draw_type *cmpStatusDraw)
+{
+    if (!(cmpSeqBaseSync(&cmpStatusDraw->seqPanel) & 1)
+        || !(cmpSeqBaseSync(&cmpStatusDraw->seqTab) & 1)
+        || !(cmpSeqBaseSync(&cmpStatusDraw->seqList) & 1)
+        || !(cmpSeqBaseSync(&cmpStatusDraw->seqScroll) & 1)
+        || !(cmpSeqBaseSync(&cmpStatusDraw->seqCursor) & 1)
+        || !(cmpSeqBaseSync(&cmpStatusDraw->seqMsg) & 1)
+        || !(cmpSeqBaseSync(&cmpStatusDraw->seqMember) & 1)
+        || !(cmpSeqBaseSync((_cmpSeqBase_t *)cmpStatusDraw->unk120) & 1))
+    {
+        return 0;
+    }
+    return cmpSeqBaseSync((_cmpSeqBase_t *)&cmpStatusDraw->unk12e[18]);
+}
+#else
 INCLUDE_ASM(cmpAnimSyncCampStatus);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpStatusPersonaReset);
@@ -110,6 +177,7 @@ void cmpStatusPanelSelect(cmpStatusPanelCtx *a0, char a1, char a2)
     fldPanelEntryReset((fldPersonaStatusPanelView *)a0->pPanelView, 3);
     a0->flags |= 1;
 }
+
 #else
 INCLUDE_ASM(cmpStatusPanelSelect);
 #endif
@@ -126,6 +194,7 @@ bool cmpStatusPanelViewUpdate(cmpStatusPanelCtx *a0)
     }
     return done;
 }
+
 #else
 INCLUDE_ASM(cmpStatusPanelViewUpdate);
 #endif
@@ -144,8 +213,24 @@ s32 cmpStatusHeroParaCheckEnd(void)
     }
     return *(s32 *)&pTask->workData->pWorkPart > 3;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/15 words differ
+s32 cmpStatusHeroParaCheckEnd(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask == NULL)
+    {
+        return 1;
+    }
+    return *(s32 *)&pTask->workData->pWorkPart > 3;
+}
 #else
 INCLUDE_ASM(cmpStatusHeroParaCheckEnd);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -162,8 +247,24 @@ gfdTask *fldStatusHeroParaSetFlag(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+gfdTask *fldStatusHeroParaSetFlag(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask != NULL)
+    {
+        *(u32 *)&pTask->workData->flags |= 2;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldStatusHeroParaSetFlag);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -184,8 +285,24 @@ s32 fldStatusHeroParaCheckFlag(void)
     }
     return (*(u8 *)&pWork->flags >> 3) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/17 words differ
+s32 fldStatusHeroParaCheckFlag(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask == NULL || *(s32 *)&pTask->workData->pWorkPart > 4)
+    {
+        return 1;
+    }
+    return (*(u8 *)&pTask->workData->flags >> 3) & 1;
+}
 #else
 INCLUDE_ASM(fldStatusHeroParaCheckFlag);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -202,6 +319,7 @@ gfdTask *cmpStatusHeroParaSetBit4(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpStatusHeroParaSetBit4);
 #endif
@@ -224,8 +342,24 @@ s32 cmpStatusHeroParaCheckBit6(void)
     }
     return (*(u8 *)&pWork->flags >> 6) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/17 words differ
+s32 cmpStatusHeroParaCheckBit6(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("STATUS_HERO_PARAMUP");
+
+    if (pTask == NULL || *(s32 *)&pTask->workData->pWorkPart > 4)
+    {
+        return 1;
+    }
+    return (*(u8 *)&pTask->workData->flags >> 6) & 1;
+}
 #else
 INCLUDE_ASM(cmpStatusHeroParaCheckBit6);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -242,6 +376,7 @@ gfdTask *cmpStatusHeroParaSetModeA(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpStatusHeroParaSetModeA);
 #endif
@@ -260,6 +395,7 @@ gfdTask *cmpStatusHeroParaSetModeB(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpStatusHeroParaSetModeB);
 #endif
@@ -278,15 +414,34 @@ gfdTask *cmpStatusHeroParaSetBit10(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(cmpStatusHeroParaSetBit10);
 #endif
 
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 cmpStatusHeroParaIsClosed(void)
+{
+    return gfdTaskFindByName("STATUS_HERO_PARA") == NULL;
+}
+#else
 INCLUDE_ASM(cmpStatusHeroParaIsClosed);
+#endif
+
 INCLUDE_ASM(cmpMiscQstScrMain);
 INCLUDE_ASM(cmpStatusLevelupTaskExit);
 INCLUDE_ASM(cmpStatusLevelupStart);
+#ifdef NON_MATCHING
+// 2/9 words differ
+s32 cmpStatusLevelupCheckEnd(void)
+{
+    return gfdTaskFindByName("STATUS_LEVELUP") == NULL;
+}
+#else
 INCLUDE_ASM(cmpStatusLevelupCheckEnd);
+#endif
+
 INCLUDE_ASM(cmpStatusGetObjectClassName);
 INCLUDE_ASM(cmpFusionEffectUpdate);
 INCLUDE_ASM(cmpStatusCombSkillEffectCreate);

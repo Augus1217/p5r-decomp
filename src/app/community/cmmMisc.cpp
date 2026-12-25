@@ -15,15 +15,41 @@ INCLUDE_ASM(cmmMiscFreeWorkData);
 INCLUDE_ASM(cmmGetFormat);
 INCLUDE_ASM(cmmGetName);
 INCLUDE_ASM(cmmGetMemberName);
-INCLUDE_ASM(cmmMiscGetRecord);
-INCLUDE_ASM(cmmMiscGetRecordCount);
-INCLUDE_ASM(cmmMiscGetTableBase);
-INCLUDE_ASM(cmmMiscGetTableCount);
+cmmMisc_8696D0_ret_t* cmmMiscGetRecord(void)
+{
+    void *p = cmmMiscRecords + ((u32 *)cmmMiscRecords)[4] + 16;
+
+    return (cmmMisc_8696D0_ret_t *)p;
+}
+
+u32 cmmMiscGetRecordCount(void)
+{
+    void *p = cmmMiscRecords + ((u32 *)cmmMiscRecords)[4];
+
+    return ((u32 *)p)[2];
+}
+
+void* cmmMiscGetTableBase(void)
+{
+    return cmmMiscTable + ((u32 *)cmmMiscTable)[4] + 16;
+}
+
+u32 cmmMiscGetTableCount(void)
+{
+    void *p = cmmMiscTable + ((u32 *)cmmMiscTable)[4];
+
+    return ((u32 *)p)[2];
+}
+
 INCLUDE_ASM(cmmMiscGetLinkEntry);
 INCLUDE_ASM(cmmMiscGetPairEntry);
 INCLUDE_ASM(cmmMiscGetItemEntry);
 INCLUDE_ASM(cmmMiscGetKeyEntry);
-INCLUDE_ASM(cmmMiscGetBuffer);
+void *cmmMiscGetBuffer(void)
+{
+    return cmmMiscHelpBmd;
+}
+
 INCLUDE_ASM(cmmMiscGetSubEntry);
 INCLUDE_ASM(cmmGetPC_PARAM_EXP);
 INCLUDE_ASM(cmmGetAcranaSPHelp);
@@ -56,7 +82,10 @@ void cmmMiscClearRecordCount(u16 a0)
 
 INCLUDE_ASM(cmmMiscSetRecordCount);
 INCLUDE_ASM(cmmMiscCountUpReverseDay);
-INCLUDE_ASM(cmmMiscNoop);
+void cmmMiscNoop()
+{
+}
+
 INCLUDE_ASM(cmmSearchExecEventNo);
 INCLUDE_ASM(cmmFormatGetMemberID);
 INCLUDE_ASM(cmmChkLover);
@@ -76,7 +105,11 @@ s32 cmmMoChkDay(u32 days)
     return cmmMoGetDayIndex(days) != -1;
 }
 
-INCLUDE_ASM(cmmMoChkDayReceive);
+s32 cmmMoChkDayReceive()
+{
+    return 0;
+}
+
 INCLUDE_ASM(cmmMoGetMoney);
 s32 cmmMoSetItem()
 {
@@ -86,11 +119,23 @@ s32 cmmMoSetItem()
 INCLUDE_ASM(cmmMiscReadBook);
 INCLUDE_ASM(cmmMiscSearchBook);
 INCLUDE_ASM(cmmGetDataEntry);
-INCLUDE_ASM(cmmGetDataCount);
+u32 cmmGetDataCount(void)
+{
+    void *p = cmmInfoTable + ((u32 *)cmmInfoTable)[4];
+
+    return ((u32 *)p)[2];
+}
+
 INCLUDE_ASM(cmmGetPairEntry);
 INCLUDE_ASM(cmmGetNameEx);
 INCLUDE_ASM(cmmMiscGetFunctionHelpBmd);
-INCLUDE_ASM(cmmFlagTableGetCount);
+s32 cmmFlagTableGetCount(void)
+{
+    void *p = cmmFlagTableData + ((u32 *)cmmFlagTableData)[4];
+
+    return ((u32 *)p)[2];
+}
+
 INCLUDE_ASM(cmmFlagTableGetEntries);
 INCLUDE_ASM(cmmPairGetRecordValue);
 INCLUDE_ASM(itfCharPickGetRecord);

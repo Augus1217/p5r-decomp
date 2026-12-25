@@ -3,6 +3,7 @@
 #include "app/battle/gfw/src/system/gfwMemory.h"
 #include "app/battle/btlAction_types.h"
 #include "lib/nn/gfx/detail.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(_ZN3btl6DamageC1EP9sprWork_s);
 INCLUDE_ASM(_ZN3btl6DamageD1Ev);
@@ -45,8 +46,57 @@ void btl::Damage::SetHit(_VmathPoint3 *a0, s32 a1, bool a2, bool a3)
         m_bGaugeAlt = 1;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 30/55 words differ
+void btl::Damage::SetHit(_VmathPoint3 *a0, s32 a1, bool a2, bool a3)
+{
+    s32 value = a1 < 0 ? -a1 : a1;
+    s32 digits;
+
+    m_State = a1 < 0 ? 0 : 7;
+    reinterpret_cast<s32 &>(m_Value) = value;
+    if (value < 1)
+    {
+        digits = 1;
+    }
+    else
+    {
+        digits = static_cast<s32>(j_log10f_got(static_cast<f32>(value))) + 1;
+    }
+    m_DigitCount = digits;
+    f32 x = a0->x;
+    f32 y = a0->y;
+    f32 z = a0->z;
+    m_PosX = x;
+    reinterpret_cast<f32 &>(m_PosY) = y;
+    m_bHold = 0;
+    reinterpret_cast<f32 *>(m_PosZ)[0] = z;
+    m_Threshold = 0x3F800000;
+    m_bActive = a2;
+    m_ScaleY = 0x3F1000003F800000;
+    if (m_State != 0)
+    {
+        reinterpret_cast<s32 &>(m_ScaleY) = 0x40000000;
+        m_Threshold = 0x3F800000;
+        m_ScaleX = 2.0f;
+    }
+    else
+    {
+        m_ScaleX = 1.0f;
+    }
+    m_bSkip = a3;
+    m_Scale = 1059061760;
+    if (!a3)
+    {
+        m_bGaugeAlt = 1;
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl6Damage6SetHitEP12_VmathPoint3ibb);
+#endif
+
 #endif
 
 void btl::Damage::SetGaugeMode()
@@ -131,12 +181,66 @@ void btl::Damage::SetWeak(_VmathPoint3 *a0)
     *(f32 *)&m_PosZ = z;
     m_bActive = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/16 words differ
+void btl::Damage::SetWeak(_VmathPoint3 *a0)
+{
+    m_State = 2;
+    m_PosX = a0->x;
+    reinterpret_cast<f32 &>(m_PosY) = a0->y;
+    f32 z = a0->z;
+    m_DigitCount = 5;
+    m_Threshold = 1066192077;
+    m_ScaleX = 3.125f;
+    m_ScaleY = 0x40480000;
+    reinterpret_cast<f32 *>(m_PosZ)[0] = z;
+    m_bActive = 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl6Damage7SetWeakEP12_VmathPoint3);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 13/15 words differ
+void btl::Damage::SetBlock(_VmathPoint3 *a0)
+{
+    m_State = 3;
+    m_PosX = a0->x;
+    m_DigitCount = 5;
+    reinterpret_cast<f32 &>(m_PosY) = a0->y;
+    m_Threshold = 0x3FCCCCCD;
+    m_ScaleX = 1.5625f;
+    reinterpret_cast<f32 *>(&m_ScaleY)[0] = 1.5625f;
+    reinterpret_cast<f32 *>(m_PosZ)[0] = a0->z;
+    m_bActive = 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl6Damage8SetBlockEP12_VmathPoint3);
+#endif
+
+#ifdef NON_MATCHING
+// 13/15 words differ
+void btl::Damage::SetCritical(_VmathPoint3 *a0)
+{
+    m_State = 4;
+    m_PosX = a0->x;
+    reinterpret_cast<f32 &>(m_PosY) = a0->y;
+    f32 z = a0->z;
+    m_DigitCount = 5;
+    m_Threshold = 0x3F4CCCCD;
+    m_ScaleX = 1.5625f;
+    reinterpret_cast<f32 *>(&m_ScaleY)[0] = 1.5625f;
+    reinterpret_cast<f32 *>(m_PosZ)[0] = z;
+    m_bActive = 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl6Damage11SetCriticalEP12_VmathPoint3);
+#endif
+
 INCLUDE_ASM(_ZN3btl6Damage16SetCriticalModelEP12_VmathPoint3PNS_7PackageE);
 INCLUDE_ASM(_ZN3btl6Damage10SetScatterEP12_VmathPoint3);
 INCLUDE_ASM(_ZN3btl6Damage6UpdateEPNS_7PackageEf);

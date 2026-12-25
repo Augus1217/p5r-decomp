@@ -68,8 +68,18 @@ s64 btl::Boss::Load(btl::Package *pkg)
 {
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 btl::Boss::Load(btl::Package *pkg)
+{
+    return 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl4Boss4LoadEPNS_7PackageE);
+#endif
+
 #endif
 
 void btl::Boss::Update(btl::Package*, float)
@@ -110,6 +120,7 @@ s64 btl::Boss::ApplyStage(btl::Package *pkg)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4Boss10ApplyStageEPNS_7PackageE);
 #endif
@@ -120,6 +131,7 @@ s64 btl::Boss::ActionStandby(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4Boss13ActionStandbyEPNS_7PackageEPNS_6ActionE);
 #endif
@@ -135,6 +147,7 @@ s64 btl::Boss::ActionAIEnd(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4Boss11ActionAIEndEPNS_7PackageEPNS_6ActionE);
 #endif
@@ -146,6 +159,7 @@ s64 btl::Boss::SetSkillLastAffect(btl::Package *pkg, btl::Action *action, const 
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4Boss18SetSkillLastAffectEPNS_7PackageEPNS_6ActionEPK20datSkillEfficacy_tag);
 #endif
@@ -156,6 +170,7 @@ s64 btl::Boss::ActionEndTurn(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4Boss13ActionEndTurnEPNS_7PackageEPNS_6ActionE);
 #endif
@@ -166,6 +181,7 @@ s64 btl::Boss::ActionEndInterrupt(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4Boss18ActionEndInterruptEPNS_7PackageEPNS_6ActionE);
 #endif
@@ -176,6 +192,7 @@ s64 btl::Boss::ActionDispatch(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4Boss14ActionDispatchEPNS_7PackageEPNS_6ActionE);
 #endif
@@ -186,6 +203,7 @@ s64 btl::Boss::ActionPrepare(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4Boss13ActionPrepareEPNS_7PackageEPNS_6ActionE);
 #endif
@@ -196,6 +214,7 @@ s64 btl::Boss::ActionReinforcement(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4Boss19ActionReinforcementEPNS_7PackageEPNS_6ActionE);
 #endif
@@ -206,6 +225,7 @@ s64 btl::Boss::IsExtensionCheckHoldUp(btl::Package *pkg)
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4Boss22IsExtensionCheckHoldUpEPNS_7PackageE);
 #endif
@@ -216,6 +236,7 @@ s64 btl::Boss::IsOccurrenceHoldUp(btl::Package *pkg, gfw::SmartPointer<btl::AI> 
 {
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4Boss18IsOccurrenceHoldUpEPNS_7PackageEN3gfw12SmartPointerINS_2AIEEE);
 #endif

@@ -12,8 +12,21 @@ void btlBossNormal::Initialize(btl::Package *pkg)
     m_bChecked = 0;
     pkg->m_Flags.m_unkEncount = 2 | pkg->m_Flags.m_unkEncount;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/20 words differ
+void btlBossNormal::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    datSetFlag(0x300000CF, 1);
+    m_bChecked = 0;
+    pkg->m_Flags.m_unkEncount = 2 | pkg->m_Flags.m_unkEncount;
+}
 #else
 INCLUDE_ASM(_ZN13btlBossNormal10InitializeEPN3btl7PackageE);
+#endif
+
 #endif
 
 void btlBossNormal::CreateFormationFilename(btl::Package *pkg)

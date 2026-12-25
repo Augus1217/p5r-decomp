@@ -7,10 +7,32 @@
 #include "target/ps3/src/kernel/gfdSystem.h"
 
 INCLUDE_ASM(gfdSetStringListFromArg);
-INCLUDE_ASM(gfdSetUserCallback);
+void gfdSetUserCallback(void)
+{
+}
+
 INCLUDE_ASM(gfdInitialize);
 INCLUDE_ASM(gfdSetBasePath);
+#ifdef NON_MATCHING
+// 14/24 words differ
+void gfdSetDataDevice(char *pDevice)
+{
+    gfdGlobal *base = appResrcSysBase;
+    void *path = base->gfdFileRootPath;
+    if (path != NULL) {
+        gfdMemFree(path);
+        base->gfdFileRootPath = NULL;
+    }
+    if (pDevice != NULL) {
+        char *copy = (char *)gfdMemAllocCore(j_strlen_got(pDevice) + 1);
+        base->gfdFileRootPath = copy;
+        j_strcpy_got(copy, pDevice);
+    }
+}
+#else
 INCLUDE_ASM(gfdSetDataDevice);
+#endif
+
 INCLUDE_ASM(gfdRelease);
 INCLUDE_ASM(gfdSetup);
 INCLUDE_ASM(gfdUpdatePreTask);
@@ -57,7 +79,11 @@ void appSetMenuUpdateFunc(void *updateFunc)
 
 INCLUDE_ASM(gfdSetGameData);
 INCLUDE_ASM(gfdGetUID);
-INCLUDE_ASM(gfdNoop_0);
+s32 gfdNoop_0()
+{
+    return 0;
+}
+
 INCLUDE_ASM(gfdSetLoadBuf);
 INCLUDE_ASM(gfdSetWorkBuf);
 INCLUDE_ASM(gfdSetHeapBuf);

@@ -11,8 +11,21 @@ void btlBossSkillWatch::Initialize(btl::Package *pkg)
     pkg->m_Flags.m_unkEncount |= 2;
     m_bReacted = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/19 words differ
+void btlBossSkillWatch::Initialize(btl::Package *pkg)
+{
+    btl::Boss::Initialize(pkg);
+    pkg->m_Flags.LookAt = 0;
+    pkg->m_Flags.m_unkEncount |= 2;
+    m_bReacted = 0;
+}
 #else
 INCLUDE_ASM(_ZN17btlBossSkillWatch10InitializeEPN3btl7PackageE);
+#endif
+
 #endif
 
 void btlBossSkillWatch::CreateFormationFilename(btl::Package *pkg)

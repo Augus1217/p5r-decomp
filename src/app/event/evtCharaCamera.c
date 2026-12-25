@@ -1,8 +1,16 @@
 #include "include_asm.h"
 #include "app/event/evtCharaCamera.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(evtCharaCameraRequestSync);
-INCLUDE_ASM(evtCharaCameraRequestInvalidSync);
+gfdTask *evtCharaCameraRequestInvalidSync(void)
+{
+    gfdTask *task = gfdTaskFindByUID(s_TaskUID__evtCharaCamera);
+    task->workData->lineNum &= ~0x20000;
+    return task;
+}
+
 INCLUDE_ASM(evtCharaCameraCreateTask);
 INCLUDE_ASM(evtCharaCameraUpdateNodeArray);
 INCLUDE_ASM(evtCharaCameraRenderTask);

@@ -10,12 +10,29 @@ void gfdSetRenderScale(s32 a0)
     appResrcSysBase->unk2BC4 = (f32)a0 * 0.01f;
     appResrcSysBase->pad2BBC[0] = 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/12 words differ
+void gfdSetRenderScale(s32 scale)
+{
+    gfdGlobal *g = appResrcSysBase;
+
+    g->unk2BC4 = (f32)scale * 0.01f;
+    g->pad2BBC[0] = 1;
+}
 #else
 INCLUDE_ASM(gfdSetRenderScale);
 #endif
 
+#endif
+
 INCLUDE_ASM(gfdSetShadowQuality);
-INCLUDE_ASM(cmpSetGamma);
+void cmpSetGamma(f32 gamma)
+{
+    gfdDeviceRenderSetGamma(gamma);
+}
+
 INCLUDE_ASM(j_gfdSetTargetFps);
 INCLUDE_ASM(gfdSetAntiAliasQuality);
 #ifdef NON_MATCHING
@@ -29,8 +46,26 @@ void cmpGraphicsSetDofLevel(s32 level)
     }
     g->pad2BBC[0] = 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/12 words differ
+void cmpGraphicsSetDofLevel(s32 level)
+{
+    gfdGlobal *g = appResrcSysBase;
+    s32 *table = cmpDofLevelTable;
+
+    if ((u32)level > 2u) {
+        g->pad2BBC[0] = 1;
+        return;
+    }
+    g->cmpGraphicsTarget = table[level];
+    g->pad2BBC[0] = 1;
+}
 #else
 INCLUDE_ASM(cmpGraphicsSetDofLevel);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpListMenuInit);

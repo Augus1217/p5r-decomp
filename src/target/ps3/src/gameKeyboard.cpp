@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "target/ps3/src/gameKeyboard.h"
+#include "lib/needle/Rsdx/source/HeapMemory/Allocator/hhRsdxMemoryMain.h"
 
 INCLUDE_ASM(gfdTextureSlotBindAll);
 INCLUDE_ASM(fldIconTableCreateTextures);
@@ -46,6 +47,7 @@ gfdIconTextureEntry *gfdTextureSlotGetEntry(gfdTextureSlotTable *pTable, s32 ind
     }
     return &pRow->entries[sub];
 }
+
 #else
 INCLUDE_ASM(gfdTextureSlotGetEntry);
 #endif

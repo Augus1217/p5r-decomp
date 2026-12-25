@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_PRESIDENT.h"
+#include "app/data/datTable.h"
+#include "app/battle/boss/btlBoss_LAST1.h"
+#include "app/field/fldMisc.h"
 
 INCLUDE_ASM(_ZN3btl4boss9PRESIDENT11PhaseUpdateEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss9PRESIDENT6UpdateEPNS_7PackageEf);
@@ -21,10 +24,17 @@ INCLUDE_ASM(_ZN3btl4boss9PRESIDENT16TryActionEndTurnEPNS_7PackageEP29btlBossPres
 INCLUDE_ASM(_ZN3btl4boss9PRESIDENT9SortOrderEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss9PRESIDENT38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 INCLUDE_ASM(_ZN3btl4boss9PRESIDENT31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT29ChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+void btl::boss::PRESIDENT::ChangeSkillExtensionAnimation(btl::Package*, gfw::SmartPointer<btl::Action>, unsigned short)
+{
+}
+
 INCLUDE_ASM(_ZN3btl4boss9PRESIDENT33CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 INCLUDE_ASM(_ZN3btl4boss9PRESIDENT6SummonEPNS_7PackageEPNS_2AIE);
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT11GetBossFlagEv);
+bool btl::boss::PRESIDENT::GetBossFlag()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl4boss9PRESIDENT15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
 INCLUDE_ASM(_ZN3btl4boss9PRESIDENT16GetFormationDataERNS_13FormationDataEPNS_7PackageEst);
 INCLUDE_ASM(_ZN3btl4boss9PRESIDENT13GetEnemyScaleEP29btlBossPresidentCameraCtx_tagP32btlBossPresidentCameraTarget_tag);

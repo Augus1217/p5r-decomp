@@ -6,6 +6,8 @@
 #include "app/script/scrScriptProcessAxis.h"
 #include "app/field/panel/fldPanelStamp.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/field/utlKey.h"
+#include "app/community/cmmCommunity.h"
 
 INCLUDE_ASM(fclShopBaseEquipBindingSetup);
 INCLUDE_ASM(fclShopBaseHelpBindingSetup);
@@ -32,6 +34,7 @@ void fclShopTalkLineDraw(fclShopSelectArrowWork *a0)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fclShopTalkLineDraw);
 #endif
@@ -52,15 +55,25 @@ void fclShopTaskEnd(fclShopSelectArrowWork *a0, s32 a1)
         }
     }
 }
+
 #else
 INCLUDE_ASM(fclShopTaskEnd);
 #endif
 
 INCLUDE_ASM(fclShopBaseGetUserID);
 INCLUDE_ASM(fclShopBaseCreateMemberList);
-INCLUDE_ASM(fclShopBaseCheckFixedItem);
+bool fclShopBaseCheckFixedItem(_fclShopBaseItemList_t *a0)
+{
+    return a0->id == 0x5000;
+}
+
 INCLUDE_ASM(fclShopBaseCheckBuyCustom);
-INCLUDE_ASM(fclShopBaseFindArcana);
+s32 fclShopBaseFindArcana(void)
+{
+    cmmCommunityFindArcanaEntry(13);
+    return 0;
+}
+
 INCLUDE_ASM(fclShopBaseStart);
 INCLUDE_ASM(fclShopBaseUpdateMain);
 INCLUDE_ASM(fclShopBaseDell);
@@ -80,7 +93,12 @@ void fclShopBaseBgModelSetVisible(gfdTask *id, char visible)
 
 INCLUDE_ASM(fclShopBaseFieldNpcModelSetVisible);
 INCLUDE_ASM(fclShopBaseFieldNpcModelSetStartPosData_SCENE0);
-INCLUDE_ASM(fclShopBaseSetBuyConfCursorTypeLateral);
+void fclShopBaseSetBuyConfCursorTypeLateral(gfdTask *id)
+{
+    _fclShopBaseWork_t *pWork = (_fclShopBaseWork_t *)id->workData;
+    pWork->newWork.h[118] |= 1;
+}
+
 s32 fclShopBaseWorkTerm(gfdTask *a0)
 {
     fclShopBaseWork_t *pWork = (fclShopBaseWork_t *)a0->workData;
@@ -110,13 +128,37 @@ s32 fclShopBaseGetAllSellCursor(fclShopBaseCursorState *a0)
     return (u16)a0->pSellCursor->cursorPos;
 }
 
-INCLUDE_ASM(scrGetCommandTimer);
+s32 scrGetCommandTimer(void)
+{
+    return *fclShopBasePanelTaskName;
+}
+
 INCLUDE_ASM(fclShopBaseHelpTaskWaitStart);
-INCLUDE_ASM(fclShopBaseCheckWait);
-INCLUDE_ASM(fclShopBaseGetState);
-INCLUDE_ASM(fclShopBaseGetOpenFlag);
-INCLUDE_ASM(fclShopBaseCheckEnd);
-INCLUDE_ASM(fclShopBaseEnd);
+s32 fclShopBaseCheckWait(void)
+{
+    return *fclShopBaseWaitFlag == 0;
+}
+
+s32 fclShopBaseGetState(void)
+{
+    return *fclShopBaseState;
+}
+
+s32 fclShopBaseGetOpenFlag(void)
+{
+    return *fclShopBaseResultPtr;
+}
+
+s32 fclShopBaseCheckEnd(void)
+{
+    return *fclShopBaseEndFlag == 0;
+}
+
+void fclShopBaseEnd(void)
+{
+    *fclShopBaseEndFlag = 1;
+}
+
 INCLUDE_ASM(fclShopBaseGetTask);
 INCLUDE_ASM(fclShopBaseGetGameData);
 INCLUDE_ASM(fclShopBaseReadStart);

@@ -9,8 +9,21 @@ void btlBossUnitFlag::Initialize(btl::Package *pkg)
     ((btl::Boss *)this)->btl::Boss::Initialize(pkg);
     pkg->m_Flags.m_unkEncount = 2 | pkg->m_Flags.m_unkEncount;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/14 words differ
+void btlBossUnitFlag::Initialize(btl::Package *pkg)
+{
+    ((btl::Boss *)this)->btl::Boss::Initialize(pkg);
+    btl::Flags &flags = pkg->m_Flags;
+    u32 enc = flags.m_unkEncount;
+    flags.m_unkEncount = enc | 2;
+}
 #else
 INCLUDE_ASM(_ZN15btlBossUnitFlag10InitializeEPN3btl7PackageE);
+#endif
+
 #endif
 
 void btlBossUnitFlag::CreateFormationFilename(btl::Package *pkg)

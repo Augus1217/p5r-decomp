@@ -24,8 +24,21 @@ bool evtTaskIsDone(gfdTask *task)
     }
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/17 words differ
+bool evtTaskIsDone(gfdTask *task)
+{
+    if (gfdTaskExist(task) & 1) {
+        return ((evtTaskCombine *)task)->pList->readyCount == 5;
+    }
+    return true;
+}
 #else
 INCLUDE_ASM(evtTaskIsDone);
+#endif
+
 #endif
 
 INCLUDE_ASM(evtTaskStartCombineAct);
@@ -40,8 +53,22 @@ gfdTask *fclCmbPrepareStart(u32 id)
     *pWork = id;
     return gfdTaskStartCore(nullptr, "fclCmbActPrepare", 14, 0, 0, 0, (s32 (*)(gfdTask *, f32))fclCmbPrepareUpdate, nullptr, (void (*)(gfdTask *))fclCmbPrepareFree, pWork, nullptr);
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/30 words differ
+gfdTask *fclCmbPrepareStart(u32 id)
+{
+    u32 *pWork = static_cast<u32 *>(gfdMemAllocCore(24));
+
+    gfdDevMemSetZero(pWork, 24);
+    *pWork = id;
+    return gfdTaskStartCore(nullptr, "fclCmbActPrepare", 14, 0, 0, 0, (s32 (*)(gfdTask *, f32))fclCmbPrepareUpdate, nullptr, (void (*)(gfdTask *))fclCmbPrepareFree, pWork, nullptr);
+}
 #else
 INCLUDE_ASM(fclCmbPrepareStart);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclCmbPrepareUpdate);
@@ -56,14 +83,80 @@ s32 fclCmbTaskGetIndex(fclCmbTaskRef *a0)
     }
     return *a0->pIndex;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/16 words differ
+s32 fclCmbTaskGetIndex(fclCmbTaskRef *a0)
+{
+    return (a0 != nullptr && (gfdTaskExist((gfdTask *)a0) & 1)) ? (s32)*a0->pIndex : -1;
+}
 #else
 INCLUDE_ASM(fclCmbTaskGetIndex);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 11/19 words differ
+s32 fclCmbTaskGetState(gfdTask *task)
+{
+    if (task != nullptr) {
+        if (gfdTaskExist(task) & 1) {
+            return ((evtTaskCombine *)task)->pList->entries[0] <= 2 ? 1 : 2;
+        }
+        return 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fclCmbTaskGetState);
+#endif
+
+#ifdef NON_MATCHING
+// 18/21 words differ
+gfdTask *fclCombineTaskSetReadyFlag(gfdTask *result)
+{
+    if (result != nullptr) {
+        if (gfdTaskExist(result) & 1) {
+            evtTaskCombineList *pList = ((evtTaskCombine *)result)->pList;
+
+            if (pList->entries[8] == 0) {
+                pList->entries[8] = 1;
+            }
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fclCombineTaskSetReadyFlag);
+#endif
+
+#ifdef NON_MATCHING
+// 2/3 words differ
+gfdTask *fclCmbPrepareTaskFind(void)
+{
+    return gfdTaskFindByName("fclCmbActPrepare");
+}
+#else
 INCLUDE_ASM(fclCmbPrepareTaskFind);
+#endif
+
+#ifdef NON_MATCHING
+// 12/15 words differ
+gfdTask *fclCmbTaskSetDone(gfdTask *task)
+{
+    if (task != nullptr) {
+        if (gfdTaskExist(task) & 1) {
+            ((evtTaskCombine *)task)->pList->entries[9] = 1;
+        }
+    }
+    return task;
+}
+#else
 INCLUDE_ASM(fclCmbTaskSetDone);
+#endif
+
 INCLUDE_ASM(evtFileCmbActUpdate);
 INCLUDE_ASM(evtViewerShutdownTask);
 INCLUDE_ASM(fclCmbItemMenuCreate);

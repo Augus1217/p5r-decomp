@@ -1,9 +1,86 @@
 #include "include_asm.h"
 #include "app/camp/cmpItem.h"
 #include "app/camp/cmpSet.h"
+#include "app/camp/cmpStateBase.h"
+#include "app/data/datItem.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(cmpItemListInit);
-INCLUDE_ASM(cmpSetItemRefs);
+u32 *cmpSetItemRefs(u32 **a1, s64 *a2)
+{
+    cmpRefObject **ppSrc = (cmpRefObject **)a2;
+    cmpRefObject *pRef;
+    u32 *pOld;
+
+    pRef = *ppSrc;
+    if (pRef && pRef->refFlags)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = a1[0];
+    a1[0] = &pRef->handleId;
+    if (pOld)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pOld);
+    }
+    pRef = *ppSrc;
+    if (pRef && pRef->refFlags)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = a1[1];
+    a1[1] = &pRef->handleId;
+    if (pOld)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pOld);
+    }
+    pRef = *ppSrc;
+    if (pRef && pRef->refFlags)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = a1[2];
+    a1[2] = &pRef->handleId;
+    if (pOld)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pOld);
+    }
+    pRef = *ppSrc;
+    if (pRef && pRef->refFlags)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = a1[3];
+    a1[3] = &pRef->handleId;
+    if (pOld)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pOld);
+    }
+    pRef = *ppSrc;
+    if (pRef && pRef->refFlags)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = a1[4];
+    a1[4] = &pRef->handleId;
+    if (pOld)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)pOld);
+    }
+    pRef = *ppSrc;
+    if (pRef && pRef->refFlags)
+    {
+        __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    pOld = a1[5];
+    a1[5] = &pRef->handleId;
+    if (!pOld)
+    {
+        return pOld;
+    }
+    return utlRefCountedRelease((utlRefCounted2 *)pOld);
+}
+
 INCLUDE_ASM(cmpItemSetActive);
 INCLUDE_ASM(cmpItemGetListRef);
 INCLUDE_ASM(cmpItemGetDispRef);
@@ -31,13 +108,26 @@ INCLUDE_ASM(cmpSyncCampItem);
 INCLUDE_ASM(cmpItemResetPanels);
 INCLUDE_ASM(cmpItemResetHelp);
 INCLUDE_ASM(cmpItemInitRandomOrder);
-INCLUDE_ASM(cmpItemSetEffectLevel);
+void cmpItemSetEffectLevel(cmpItemState *a0, s32 a1)
+{
+    if (a0->pPartyPanel)
+    {
+        cmpPartyEffectUpdate(a0->pPartyPanel, (u32)(a1 - 1) >= 4 ? 4 : a1 - 1);
+    }
+}
+
 INCLUDE_ASM(cmpItemEffectDone);
 INCLUDE_ASM(cmpItemNoop);
 INCLUDE_ASM(cmpUpdateForceCampItem);
 INCLUDE_ASM(cmpAnimSyncCampConfig);
 INCLUDE_ASM(cmpPersonaWorkEnd);
-INCLUDE_ASM(cmpItemPanelStart);
+void cmpItemPanelStart(cmpItemPanelWait *a0, char a1, char a2)
+{
+    fldPanelEntryInit(a0->pView, a1, a2);
+    fldPanelEntryReset(a0->pView, 3);
+    a0->waitFlags |= 1;
+}
+
 bool cmpItemPanelIsDone(cmpItemPanelWait *a0)
 {
     bool done = fldPanelEntryUpdate(a0->pView);

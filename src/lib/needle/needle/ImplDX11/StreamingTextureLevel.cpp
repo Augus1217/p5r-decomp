@@ -66,6 +66,7 @@ s32 *hh::needle::FindSurfaceFormat(s32 a1)
     }
     return &needleDdsFormatInfoTable[4 * (u32)(i - 1)];
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle17FindSurfaceFormatEi);
 #endif

@@ -96,8 +96,48 @@ gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gf
     m_p = src.m_p;
     return *this;
 }
+
+#else
+#ifdef NON_MATCHING
+// 43/51 words differ
+template <>
+gfw::SmartPointer<btl::Phase> &gfw::SmartPointer<btl::Phase>::operator=(const gfw::SmartPointer<btl::Phase> &src)
+{
+    if (&src == this)
+    {
+        return *this;
+    }
+    btl::Phase *pOld = m_p;
+    if (src.m_p == pOld)
+    {
+        Remove();
+    }
+    else if (!Remove() && pOld != nullptr)
+    {
+        delete pOld;
+        m_p = nullptr;
+        Remove();
+    }
+    SmartPointerBase *head = const_cast<gfw::SmartPointer<btl::Phase> *>(&src);
+    if (head->m_pNext != nullptr)
+    {
+        m_pPrev = head;
+        m_pNext = head->m_pNext;
+        head->m_pNext->m_pPrev = this;
+        head->m_pNext = this;
+    }
+    else
+    {
+        head->m_pNext = this;
+        m_pPrev = head;
+    }
+    m_p = src.m_p;
+    return *this;
+}
 #else
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5PhaseEEaSERKS3_);
+#endif
+
 #endif
 
 void btlPackageRefAssignThunk(btl::Package *pThis, btlPackageSmartRef *pOther)
@@ -221,8 +261,24 @@ s64 btl::Package::EndMissionListPanel()
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/12 words differ
+s64 btl::Package::EndMissionListPanel()
+{
+    s64 result = (s64)m_pMissionList;
+    if (m_pMissionList != nullptr)
+    {
+        result = fldPanelSetStateEnd((fldPanelMissionList *)m_pMissionList);
+        m_pMissionList = nullptr;
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(_ZN3btl7Package19EndMissionListPanelEv);
+#endif
+
 #endif
 
 #endif
@@ -350,8 +406,18 @@ s64 btl::Package::IsAIEffectAnimationEnd()
 {
     return ((gfw::Effect *)*(void **)&m_AIWork[9])->IsAnimationEnd();
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/7 words differ
+s64 btl::Package::IsAIEffectAnimationEnd()
+{
+    return ((gfw::Effect *)*(void **)&m_AIWork[9])->IsAnimationEnd();
+}
 #else
 INCLUDE_ASM(_ZN3btl7Package22IsAIEffectAnimationEndEv);
+#endif
+
 #endif
 
 s64 btl::Package::StartAISecondEffect()

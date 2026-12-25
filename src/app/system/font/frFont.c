@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/system/font/frFont.h"
+#include "app/community/cmmCommunity.h"
+#include "app/calendar/calendar.h"
+#include "app/system/font/fclBankManager.h"
 
 INCLUDE_ASM(frFontSetTagColor);
 INCLUDE_ASM(frFontNoop);
@@ -42,7 +45,35 @@ INCLUDE_ASM(frTagFunc_NAME_FULL);
 INCLUDE_ASM(frTagFunc_ITEM_ID);
 INCLUDE_ASM(frTagFunc_ITEM_ADD);
 INCLUDE_ASM(frTagFunc_BUSTUP_START);
+#ifdef NON_MATCHING
+// 12/24 words differ
+s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    u32 pos = pMsgInfo->pos;
+    u32 next = pos + 1;
+    u8 *pText = (u8 *)pMsgInfo->pText;
+    s32 hi = pText[next];
+    u8 lo = pText[pos] - 1;
+    s16 hiPart;
+    if (hi == 255)
+    {
+        hiPart = 0;
+    }
+    else
+    {
+        hiPart = (hi << 8) - 256;
+    }
+    fclBankManagerAddBustupRequest((s16)(hiPart & 0xFF00 | lo));
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_BUSTUP_CLOSE);
+#endif
+
 INCLUDE_ASM(frTagFunc_EMOTION_ICON);
 INCLUDE_ASM(frTagFunc_MODEL_MOTION_SET);
 INCLUDE_ASM(frTagFunc_BUSTUP_SIZE);
@@ -72,15 +103,107 @@ INCLUDE_ASM(frFontTagPresetName);
 INCLUDE_ASM(frFontTagForeignerWord);
 INCLUDE_ASM(frTagFunc_FOREIGNER_WORD_SET);
 INCLUDE_ASM(frTagFunc_CLUB);
+#ifdef NON_MATCHING
+// 2/32 words differ
+s32 frTagFunc_MONTH(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    char buf[8];
+    s32 mon = 0;
+    s32 day = 0;
+    if (frFontMode == 5 || frFontMode == 0)
+    {
+        s16 calDay = cldGetCalDay();
+        cldCnvTotalToDayMon(calDay, &mon, &day);
+        j_sprintf_got(buf, "%d", mon);
+        frFontStateFlush((frFontDrawState *)pMsgInfo);
+        frFontAppendString((s64 *)buf, (frFontOutput *)pMsgInfo);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_MONTH);
+#endif
+
+#ifdef NON_MATCHING
+// 2/32 words differ
+s32 frTagFunc_DAY(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    char buf[8];
+    s32 mon = 0;
+    s32 day = 0;
+    if (frFontMode == 5 || frFontMode == 0)
+    {
+        s16 calDay = cldGetCalDay();
+        cldCnvTotalToDayMon(calDay, &mon, &day);
+        j_sprintf_got(buf, "%d", day);
+        frFontStateFlush((frFontDrawState *)pMsgInfo);
+        frFontAppendString((s64 *)buf, (frFontOutput *)pMsgInfo);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_DAY);
+#endif
+
 INCLUDE_ASM(frTagFunc_WEEK);
 INCLUDE_ASM(frTagFunc_CMM_NAME);
 INCLUDE_ASM(frTagFunc_CMM_ADD);
-INCLUDE_ASM(frTagFunc_CMM_REVERSE_ON);
-INCLUDE_ASM(frTagFunc_CMM_REVERSE_OFF);
-INCLUDE_ASM(frTagFunc_CMM_BROKEN_ON);
-INCLUDE_ASM(frTagFunc_CMM_BROKEN_OFF);
+s32 frTagFunc_CMM_REVERSE_ON(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    u16 id = cmmGetActiveID();
+    if (id != 0)
+    {
+        cmmSetReverseON(id);
+    }
+    return 0;
+}
+
+s32 frTagFunc_CMM_REVERSE_OFF(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    u16 id = cmmGetActiveID();
+    if (id != 0)
+    {
+        cmmSetReverseOFF(id);
+    }
+    return 0;
+}
+
+s32 frTagFunc_CMM_BROKEN_ON(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    u16 id = cmmGetActiveID();
+    if (id != 0)
+    {
+        cmmSetBrokenON(id);
+    }
+    return 0;
+}
+
+s32 frTagFunc_CMM_BROKEN_OFF(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    u16 id = cmmGetActiveID();
+    if (id != 0)
+    {
+        cmmSetBrokenOFF(id);
+    }
+    return 0;
+}
+
 INCLUDE_ASM(frTagFunc_CMM_ADD_ID);
 INCLUDE_ASM(frFontStartChat);
 INCLUDE_ASM(frFontEventNoop);
@@ -132,10 +255,56 @@ INCLUDE_ASM(frFontGetLineWidth);
 INCLUDE_ASM(frFontSetPos);
 INCLUDE_ASM(frSetFontColorNo);
 INCLUDE_ASM(frSetFontColorNo_Replace);
-INCLUDE_ASM(frSetFontColor);
-INCLUDE_ASM(frSetFontColorAll);
-INCLUDE_ASM(frSetFontColor_Replace);
-INCLUDE_ASM(frFontReplaceColorAll);
+void frSetFontColor(_FRQ *pFRQ, u32 Color)
+{
+    for (; pFRQ != NULL; pFRQ = (_FRQ *)pFRQ->pNext)
+    {
+        for (frFontGlyphFade *pRun = (frFontGlyphFade *)pFRQ->pNodeHead; pRun != NULL; pRun = (frFontGlyphFade *)pRun->pNext)
+        {
+            pRun->fade = Color;
+        }
+    }
+}
+
+void frSetFontColorAll(frFontQueueItem *a0, s32 a1)
+{
+    for (_FRQ *pNode = (_FRQ *)a0->pHead; pNode != NULL; pNode = (_FRQ *)pNode->pNextNode)
+    {
+        for (frFontGlyphFade *pRun = (frFontGlyphFade *)pNode->pNodeHead; pRun != NULL; pRun = (frFontGlyphFade *)pRun->pNext)
+        {
+            pRun->fade = a1;
+        }
+    }
+}
+
+void frSetFontColor_Replace(_FRQ *pFRQ, u32 ColorSrc, u32 Color)
+{
+    for (; pFRQ != NULL; pFRQ = (_FRQ *)pFRQ->pNext)
+    {
+        for (frFontGlyphFade *pRun = (frFontGlyphFade *)pFRQ->pNodeHead; pRun != NULL; pRun = (frFontGlyphFade *)pRun->pNext)
+        {
+            if ((pRun->fade ^ ColorSrc) <= 0xFF)
+            {
+                pRun->fade = Color;
+            }
+        }
+    }
+}
+
+void frFontReplaceColorAll(frFontQueueRef *a0, u32 a1, s32 a2)
+{
+    for (_FRQ *pNode = (_FRQ *)a0->pHead; pNode != NULL; pNode = (_FRQ *)pNode->pNextNode)
+    {
+        for (frFontGlyphFade *pRun = (frFontGlyphFade *)pNode->pNodeHead; pRun != NULL; pRun = (frFontGlyphFade *)pRun->pNext)
+        {
+            if ((pRun->fade ^ a1) <= 0xFF)
+            {
+                pRun->fade = a2;
+            }
+        }
+    }
+}
+
 INCLUDE_ASM(frSetDrawPosition_Float);
 INCLUDE_ASM(frSetFontColor_Alpha);
 INCLUDE_ASM(frFontSetNodeScale);
@@ -179,7 +348,11 @@ INCLUDE_ASM(MessageRequest);
 INCLUDE_ASM(frAnalyzeMessage);
 INCLUDE_ASM(MessageRequestEx);
 INCLUDE_ASM(frFontCountMessageChars);
-INCLUDE_ASM(frSetMessageTagLevel);
+void frSetMessageTagLevel(u32 level)
+{
+    frFontMode = level;
+}
+
 INCLUDE_ASM(frFontSetGameData);
 INCLUDE_ASM(frFontQueueSetDrawFlag);
 INCLUDE_ASM(frFontAnalyzeMessageTag);

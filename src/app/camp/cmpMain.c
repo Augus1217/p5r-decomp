@@ -14,7 +14,22 @@ INCLUDE_ASM(cmpMainSetFlag);
 INCLUDE_ASM(cmpMainGetStateBit0);
 INCLUDE_ASM(cmpMainIsStateLow2Set);
 INCLUDE_ASM(cmpMainClearState);
+#ifdef NON_MATCHING
+// 10/17 words differ
+s32 cmpMainCheckFieldSave(s64 saveArg)
+{
+    if (!s_CmpMainActive) {
+        return 0;
+    }
+    if (!((u64)fldMainFieldSaveCheck(saveArg) & 1)) {
+        return 1;
+    }
+    return s_CmpMainSaveAllowed;
+}
+#else
 INCLUDE_ASM(cmpMainCheckFieldSave);
+#endif
+
 INCLUDE_ASM(cmpCmnGetSpr);
 INCLUDE_ASM(cmpMainReturnZero);
 INCLUDE_ASM(cmpCommonInitRead);
@@ -26,6 +41,7 @@ char cmpCheckDrawDisable(void)
 {
     return s_CmpMainActive == 0 || cmpMainPaused != 0;
 }
+
 #else
 INCLUDE_ASM(cmpCheckDrawDisable);
 #endif
@@ -36,6 +52,7 @@ s32 cmpMainIsActive(void)
 {
     return (s_CmpMainActive != 0) & (s_CmpGameReady != 0);
 }
+
 #else
 INCLUDE_ASM(cmpMainIsActive);
 #endif

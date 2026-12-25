@@ -4,9 +4,46 @@
 #include "app/data/datGlobal.h"
 
 INCLUDE_ASM(fldRiskMeterGetEntry);
-INCLUDE_ASM(fldRiskMeterGetScrName);
+void *fldRiskMeterGetScrName(u16 index)
+{
+    u8 *base = (u8 *)FLD_RISK_METER_SCR_NAME_TABLE;
+    u32 offset = ((u32 *)base)[index + 4];
+
+    return base + offset + 4;
+}
+
 INCLUDE_ASM(fldRiskMeterSearchEntry);
-INCLUDE_ASM(fldRiskMeterFindFlagEntry);
+u16 fldRiskMeterFindFlagEntry(u16 kind, u16 id)
+{
+    u32 *words = (u32 *)FLD_RISK_METER_FLAG_TABLE;
+    void *block = (u8 *)words + words[4];
+    fldRiskMeterMenu *table = (fldRiskMeterMenu *)block;
+    u32 count = table->itemNum;
+
+    if (count != 0)
+    {
+        u32 i = 0;
+        u16 *entry = (u16 *)block + 12;
+
+        do
+        {
+            if ((entry[-4] == 0 || entry[-4] == kind) && (entry[-3] == 0 || entry[-3] == id))
+            {
+                s32 flag = *(s32 *)(entry - 2);
+
+                if (flag == 0 || (datGetFlag(flag) & 1) != 0)
+                {
+                    return entry[0];
+                }
+                count = table->itemNum;
+            }
+            i++;
+            entry += 6;
+        } while (i < count);
+    }
+    return 0;
+}
+
 fldRiskMeterMenu *fldRiskMeterGetMenuTable(void)
 {
     u32 *words = (u32 *)FLD_RISK_METER_MENU_TABLE;

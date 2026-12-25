@@ -38,19 +38,51 @@ void fldObjHitTableFree(void *pData)
     }
 }
 
-INCLUDE_ASM(fldEnmySpawnGetDataNum);
+u32 fldEnmySpawnGetDataNum(u32 *pTable)
+{
+    if (pTable)
+    {
+        return *pTable;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldEnmySpawnGet);
 INCLUDE_ASM(fldEnmySpawnTransform);
-INCLUDE_ASM(fldEditObjectGetDataNum);
+u32 fldEditObjectGetDataNum(u32 *pTable)
+{
+    if (pTable)
+    {
+        return *pTable;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldEditObjectGet);
 INCLUDE_ASM(fldEditObjTransform);
-INCLUDE_ASM(fldCPosGetDataNum);
+u32 fldCPosGetDataNum(u32 *pTable)
+{
+    if (pTable)
+    {
+        return *pTable;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldCPosGet);
 INCLUDE_ASM(fldHitFlagGet);
 INCLUDE_ASM(fldHitCheckAttrFlag);
 INCLUDE_ASM(fldCPosTransform);
 INCLUDE_ASM(fldHitGetFlagNumber);
-INCLUDE_ASM(fldCPosObjectGetDataNum);
+u32 fldCPosObjectGetDataNum(u32 *pTable)
+{
+    if (pTable)
+    {
+        return *pTable;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldCPosObjectGet);
 INCLUDE_ASM(fldHitGetFloor);
 INCLUDE_ASM(fldHitGetInfoById);
@@ -66,9 +98,33 @@ s32 fldHitGetDataNum(u32 *pTable)
     return 0;
 }
 
-INCLUDE_ASM(fldPosGetDataPtr);
-INCLUDE_ASM(fldEnmyPathGetDataNum);
-INCLUDE_ASM(fldEnmyPathGet);
+fldFbnPos *fldPosGetDataPtr(s64 pTable, s32 index)
+{
+    if (pTable)
+    {
+        return (fldFbnPos *)(pTable + 80LL * (u32)index + 16);
+    }
+    return NULL;
+}
+
+u32 fldEnmyPathGetDataNum(u32 *pTable)
+{
+    if (pTable)
+    {
+        return *pTable;
+    }
+    return 0;
+}
+
+fldEnmyPath_t *fldEnmyPathGet(void *pPath, u32 index)
+{
+    if (pPath)
+    {
+        return *((fldEnmyPath_t **)pPath + index + 2);
+    }
+    return (fldEnmyPath_t *)pPath;
+}
+
 INCLUDE_ASM(fldEnmyPathGetParam);
 INCLUDE_ASM(fldEnmyPathTransform);
 INCLUDE_ASM(fldEnmyPathAllocate);
@@ -93,13 +149,45 @@ s32 fldStealsGetDataNum(u32 *pTable)
     return 0;
 }
 
-INCLUDE_ASM(fldStealsGetDataPtr);
+fldFbnPos *fldStealsGetDataPtr(s64 pTable, s32 index)
+{
+    if (pTable)
+    {
+        return (fldFbnPos *)(pTable + 80LL * (u32)index + 16);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(fldStealsTransform);
-INCLUDE_ASM(fldHitLightPathGetNum);
+u32 fldHitLightPathGetNum(u32 *pTable)
+{
+    if (pTable)
+    {
+        return *pTable;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldHitLightPathGet);
 INCLUDE_ASM(fldLightPathTransform);
-INCLUDE_ASM(fldHitGetDataHead);
-INCLUDE_ASM(fldHitGetObjInfo);
+u32 fldHitGetDataHead(u32 *pTable)
+{
+    if (pTable)
+    {
+        return *pTable;
+    }
+    return 0;
+}
+
+fldHitInfo_t *fldHitGetObjInfo(u32 *pList, u32 index)
+{
+    if (pList)
+    {
+        return (fldHitInfo_t *)(pList + 52ULL * index + 4);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(fldGimmickObjectSetupCollis);
 INCLUDE_ASM(fldHitVertexSetTransform);
 INCLUDE_ASM(fldHitTableEntryCheckFlag);
