@@ -48,6 +48,7 @@ f32 btBvhTriangleMeshShape::setLocalScaling(const btVector3 &a0)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(_ZN22btBvhTriangleMeshShape15setLocalScalingERK9btVector3);
 #endif
@@ -61,6 +62,7 @@ const char *btBvhTriangleMeshShape::getName() const
 {
     return "BVHTRIANGLEMESH";
 }
+
 #else
 INCLUDE_ASM(_ZNK22btBvhTriangleMeshShape7getNameEv);
 #endif

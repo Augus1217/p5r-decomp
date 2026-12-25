@@ -7,19 +7,31 @@ INCLUDE_ASM(btlResultUpdate);
 INCLUDE_ASM(btlResultShutdown);
 INCLUDE_ASM(btlResultLoad);
 INCLUDE_ASM(btlResultLoadSync);
-INCLUDE_ASM(btlResultIsExitState);
+bool btlResultIsExitState(btlResultState *pState)
+{
+    return pState->pSlot->state == 13;
+}
+
 INCLUDE_ASM(btlResultReleaseEntry);
 INCLUDE_ASM(btlResultExitAnimRequest);
 INCLUDE_ASM(btlResultSetupNextSeq);
 INCLUDE_ASM(btlResultIsReleased);
 INCLUDE_ASM(btlResultRelease);
-INCLUDE_ASM(btlResultGetDetailState);
+s32 btlResultGetDetailState(btlResultDetailArg *pArg)
+{
+    return pArg->pState->detailState;
+}
+
 INCLUDE_ASM(btlResultGetDetailIndex);
 INCLUDE_ASM(btlResultHasDetail);
 INCLUDE_ASM(btlResultHasMsgData);
 INCLUDE_ASM(btlResultGetMsgState);
 INCLUDE_ASM(btlResultGetLvUpState);
-INCLUDE_ASM(btlResultGetData);
+btlResultData_t *btlResultGetData(gfdTask *a_taskID)
+{
+    return &a_taskID->workData->field_e3c;
+}
+
 INCLUDE_ASM(btlResultGetPersonaWork);
 INCLUDE_ASM(btlResultGetMsgID);
 INCLUDE_ASM(btlResultTaskStart);
@@ -31,8 +43,17 @@ sub_677AF0_ret_t *btlResultGetPlayerMesh(gfdTask *a1, u32 a2)
 }
 
 INCLUDE_ASM(btlResultGetPartyMesh);
-INCLUDE_ASM(btlResultGetPlayerNode);
-INCLUDE_ASM(btlResultGetPartyNode);
+gfdNode *btlResultGetPlayerNode(gfdTask *pTask, u32 index)
+{
+    sub_677AF0_ret_t **ppSlots = &pTask->workData->paramSlots[4];
+    return (gfdNode *)ppSlots[index];
+}
+
+gfdNode *btlResultGetPartyNode(gfdTask *pTask, u32 index)
+{
+    return pTask->workData->pTexNodes[index];
+}
+
 s64 btlResultGetBannerMesh(gfdTask *a1)
 {
     btlResultWork_t *pWork = (btlResultWork_t *)a1->workData;
@@ -103,8 +124,18 @@ s64 btlResultGetBackPlateHandle(gfdTask *a1)
 
 INCLUDE_ASM(btlResultGetPrimHandleA);
 INCLUDE_ASM(btlResultGetPrimHandleB);
-INCLUDE_ASM(btlResultGetModel);
-INCLUDE_ASM(btlResultGetModelNode);
+sub_677C20_ret_t *btlResultGetModel(gfdTask *pTask, u32 index)
+{
+    sub_677C20_ret_t **ppModels = (sub_677C20_ret_t **)&pTask->workData->valueSlots[20];
+    return ppModels[index];
+}
+
+gfdNode *btlResultGetModelNode(gfdTask *pTask, u32 index)
+{
+    gfdNode **ppNodes = (gfdNode **)&pTask->workData->valueSlots[24];
+    return ppNodes[index];
+}
+
 INCLUDE_ASM(btlResultLvUpSetFlag);
 INCLUDE_ASM(btlResultLvUpGetFlag);
 INCLUDE_ASM(btlResultExitFadeStart);

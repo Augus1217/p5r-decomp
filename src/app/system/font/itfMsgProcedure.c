@@ -18,8 +18,18 @@ void itfMsgProcSetMesAngle(s32 id, f32 angle)
 {
     itfMesMngGetProcedure(id)->angleX = angle;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/9 words differ
+void itfMsgProcSetMesAngle(s32 id, f32 angle)
+{
+    itfMesMngGetProcedure(id)->angleX = angle;
+}
 #else
 INCLUDE_ASM(itfMsgProcSetMesAngle);
+#endif
+
 #endif
 
 f32 itfMsgProcGetMesAngle(s32 a0)
@@ -38,8 +48,18 @@ void itfMsgProcSetSpeakerAngle(s32 id, f32 angle)
 {
     itfMesMngGetProcedure(id)->angleY = angle;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/9 words differ
+void itfMsgProcSetSpeakerAngle(s32 id, f32 angle)
+{
+    itfMesMngGetProcedure(id)->angleY = angle;
+}
 #else
 INCLUDE_ASM(itfMsgProcSetSpeakerAngle);
+#endif
+
 #endif
 
 f32 itfMsgProcGetSpeakerAngle(s32 a0)
@@ -53,8 +73,18 @@ void itfMsgProcSetSelectAngle(s32 id, f32 angle)
 {
     itfMesMngGetProcedure(id)->angleZ = angle;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/9 words differ
+void itfMsgProcSetSelectAngle(s32 id, f32 angle)
+{
+    itfMesMngGetProcedure(id)->angleZ = angle;
+}
 #else
 INCLUDE_ASM(itfMsgProcSetSelectAngle);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfMsgProcGetSelectAngle);

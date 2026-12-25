@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/voice/btlVoiceCharaC.h"
+#include "app/battle/btlSoundBoss.h"
 
 INCLUDE_ASM(_ZN14btlVoiceCharaCD0Ev);
 
@@ -11,18 +12,109 @@ void btlVoiceCharaC::PlayStartVoice()
 {
 }
 
+#ifdef NON_MATCHING
+// 68/69 words differ
+void btlVoiceCharaC::PlaySkillVoice(btl::Package *a0, u16 a1)
+{
+    switch (a1)
+    {
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 3, 0);
+        break;
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
+    case 25:
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 2, 0);
+        break;
+    case 60:
+    case 61:
+    case 62:
+    case 63:
+    case 66:
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 7, 0);
+        break;
+    case 70:
+    case 71:
+    case 72:
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 9, 0);
+        break;
+    case 202:
+    case 212:
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 4, 0);
+        break;
+    case 243:
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 5, 0);
+        break;
+    case 262:
+    case 272:
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 6, 0);
+        break;
+    case 348:
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 8, 0);
+        break;
+    case 370:
+    case 371:
+    {
+        s16 phase = m_Phase;
+        u32 voiceId = (phase & 1) != 0 ? 10 : 11;
+        m_Phase = phase + 1;
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+        break;
+    }
+    case 673:
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 11, 0);
+        break;
+    case 674:
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 10, 0);
+        break;
+    default:
+        break;
+    }
+}
+#else
 INCLUDE_ASM(_ZN14btlVoiceCharaC14PlaySkillVoiceEPN3btl7PackageEt);
+#endif
+
 INCLUDE_ASM(_ZN14btlVoiceCharaC16PlaySkillVoiceExEPN3btl7PackageEtb);
-INCLUDE_ASM(_ZN14btlVoiceCharaC15PlayDamageVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN14btlVoiceCharaC20PlayHeavyDamageVoiceEPN3btl7PackageE);
+void btlVoiceCharaC::PlayDamageVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 14, 0);
+}
+
+void btlVoiceCharaC::PlayHeavyDamageVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 15, 0);
+}
 
 void btlVoiceCharaC::OnDamageEnd()
 {
 }
 
-INCLUDE_ASM(_ZN14btlVoiceCharaC13PlayWeakVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN14btlVoiceCharaC15PlayResistVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN14btlVoiceCharaC15PlayAttackVoiceEPN3btl7PackageE);
+void btlVoiceCharaC::PlayWeakVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 16, 0);
+}
+
+void btlVoiceCharaC::PlayResistVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 17, 0);
+}
+
+void btlVoiceCharaC::PlayAttackVoice(btl::Package *a0)
+{
+    s16 phase = m_Phase;
+    m_Phase = phase + 1;
+    u32 voiceId = (phase & 1) != 0 ? 12 : 13;
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
+}
 
 void btlVoiceCharaC::OnAttackEnd()
 {
@@ -42,10 +134,20 @@ void btlVoiceCharaC::OnGuardEnd()
 
 INCLUDE_ASM(_ZN14btlVoiceCharaC23PlayRandomHitVoiceRetryEv);
 INCLUDE_ASM(_ZN14btlVoiceCharaC14PlayDodgeVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN14btlVoiceCharaC15PlayAllOutVoiceEPN3btl7PackageE);
+void btlVoiceCharaC::PlayAllOutVoice(btl::Package *a0)
+{
+    s16 phase = m_Phase;
+    m_Phase = phase + 1;
+    u32 voiceId = (phase & 1) != 0 ? 22 : 23;
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 1);
+}
+
 INCLUDE_ASM(_ZN14btlVoiceCharaC21PlayRandomAllOutVoiceEPN3btl7PackageE);
 INCLUDE_ASM(_ZN14btlVoiceCharaC23PlayRandomFollowupVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN14btlVoiceCharaC16PlayVictoryVoiceEPN3btl7PackageE);
+void btlVoiceCharaC::PlayVictoryVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 24, 0);
+}
 
 void btlVoiceCharaC::OnVictoryEnd()
 {
@@ -55,7 +157,11 @@ void btlVoiceCharaC::OnDefeatEnd()
 {
 }
 
-INCLUDE_ASM(_ZN14btlVoiceCharaC16PlayRetreatVoiceEPN3btl7PackageE);
+void btlVoiceCharaC::PlayRetreatVoice(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 1, 0);
+}
+
 INCLUDE_ASM(_ZN14btlVoiceCharaC17TryPlayLowHpVoiceEPN3btl7PackageE);
 
 void btlVoiceCharaC::OnBattleEnd()

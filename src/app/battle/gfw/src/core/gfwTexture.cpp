@@ -6,8 +6,27 @@
 #include "app/battle/btlAction_types.h"
 #include <new>
 
+#ifdef NON_MATCHING
+// 0/8 words differ
+gfw::Texture::~Texture()
+{
+    gfdName *pName = *(gfdName **)m_unk8;
+    if (pName)
+    {
+        gfdTextureReleaseInside(pName);
+    }
+}
+#else
 INCLUDE_ASM(_ZN3gfw7TextureD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 1/15 words differ
+// D0 is emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3gfw7TextureD0Ev);
+#endif
+
 #ifdef NON_MATCHING
 // 13/28 words differ
 gfw::Texture *gfwTextureCreate(char *path, bool sync)
@@ -22,6 +41,7 @@ gfw::Texture *gfwTextureCreate(char *path, bool sync)
     *(gfdTexture **)tex->m_unk8 = pTexture;
     return tex;
 }
+
 #else
 INCLUDE_ASM(gfwTextureCreate);
 #endif

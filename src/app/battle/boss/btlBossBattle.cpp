@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossBattle.h"
 #include "app/resource/resrcApp.h"
+#include "app/battle/btlAction_types.h"
 
 INCLUDE_ASM(_ZN13btlBossBattle11SetupBattleEPN3btl7PackageE);
 bool btlBossBattle::IsInitialized()
@@ -8,7 +9,14 @@ bool btlBossBattle::IsInitialized()
     return m_bInitialized;
 }
 
-INCLUDE_ASM(_ZN13btlBossBattle10InitializeEPN3btl7PackageE);
+void btlBossBattle::Initialize(btl::Package *pkg)
+{
+    reinterpret_cast<btl::Boss *>(this)->btl::Boss::Initialize(pkg);
+    pkg->m_Flags.LookAt = 0;
+    pkg->m_Flags.Launcher = 0;
+    m_State = 0;
+}
+
 INCLUDE_ASM(_ZN13btlBossBattle9SortOrderEPN3btl7PackageEP19btlBossUnitList_tag);
 void btlBossBattle::OnUpdate()
 {
@@ -26,8 +34,32 @@ INCLUDE_ASM(_ZN13btlBossBattle14GetTargetLimitEv);
 INCLUDE_ASM(_ZN13btlBossBattle13IsEnemyTargetEP25btlBossTargetQueryArg_tag);
 INCLUDE_ASM(_ZN13btlBossBattle17GetTargetPriorityElP25btlBossResultQueryArg_tag);
 INCLUDE_ASM(_ZN13btlBossBattle17PlayEventCutsceneEP22btlBossCutsceneArg_tag);
-INCLUDE_ASM(_ZN13btlBossBattle10OnDefeatedEv);
+void btlBossBattle::OnDefeated()
+{
+    m_State = 1;
+}
+
+#ifdef NON_MATCHING
+// 10/25 words differ
+void btlBossBattle::HideModel()
+{
+    if (m_State >= 1)
+    {
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, 62, 78, -1, -1);
+        if (pUnit != nullptr)
+        {
+            bool visible = appResrcGetVisible_1(pUnit) & 1;
+            if (visible)
+            {
+                appResrcSetVisible(pUnit, 0);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN13btlBossBattle9HideModelEv);
+#endif
+
 INCLUDE_ASM(_ZN13btlBossBattle11MatchTargetEP19btlBossMatchArg_tag);
 INCLUDE_ASM(_ZN13btlBossBattleD0Ev);
 INCLUDE_ASM(_ZN13btlBossBattle15GetTargetResultEv);

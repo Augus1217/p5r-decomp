@@ -2,6 +2,8 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Snd_play.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_state.h"
+#include "app/battle/btlSound.h"
+#include "app/sound/soundApp.h"
 
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Fld_HDR_resetC1Ev);
 #ifdef NON_MATCHING
@@ -75,11 +77,24 @@ void btl::event::CutsceneCmd_Snd_play::Read(void *&a_pData, btl::event::Cutscene
     btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_PlayId, 4, 1);
 }
 
-INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Snd_play3RunEPNS0_18CutsceneCmdPackageEf);
+void btl::event::CutsceneCmd_Snd_play::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
+{
+    if ((m_flg & 4) == 0)
+    {
+        btlSoundPlayCue(static_cast<u32>(m_PlayId));
+    }
+}
+
 void btlCutsceneCmdOnFinish(void *)
 {
 }
 
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Snd_playSingleC1Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Snd_playSingleD0Ev);
-INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Snd_playSingle3RunEPNS0_18CutsceneCmdPackageEf);
+void btl::event::CutsceneCmd_Snd_playSingle::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
+{
+    if ((m_flg & 4) == 0)
+    {
+        soundAppPlayerPlaySingle(static_cast<u32>(m_SoundId));
+    }
+}

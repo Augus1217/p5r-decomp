@@ -3,7 +3,10 @@
 #include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN23appSaveCalendarTableSub9SetBufferEPvm);
-INCLUDE_ASM(_ZN23appSaveCalendarTableSub11GetDataSizeEv);
+u64 appSaveCalendarTableSub::GetDataSize()
+{
+    return 8;
+}
 
 bool appSaveCalendarTableSub::Store()
 {

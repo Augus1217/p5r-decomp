@@ -6,7 +6,24 @@
 #include "target/ps3/src/kernel/gfdThread.h"
 
 INCLUDE_ASM(btlSkillCreate);
-INCLUDE_ASM(btlSkillFileLoadJob);
+void btlSkillFileLoadJob(gfdJobWork *pWork)
+{
+    btl::Skill *pSkill = reinterpret_cast<btl::Skill **>(pWork->userData)[0];
+    void *pFile = reinterpret_cast<void **>(pWork->userData)[1];
+    s32 size;
+    u32 params[4];
+    while ((gfdDevFileCheckEnd(pFile) & 1) == 0) {
+        gfdSleep(2000);
+    }
+    *reinterpret_cast<void **>(&params[2]) = gfdDevFileGetData(pFile, &size);
+    params[0] = 0;
+    params[1] = size;
+    gfdStream *pStream = gfdStreamOpen(3, 1, reinterpret_cast<u64 *>(params));
+    pSkill->StreamRead(pStream);
+    gfdStreamClose(pStream);
+    gfdDevFileRelease(pFile);
+}
+
 INCLUDE_ASM(_ZN3btl5Skill10StreamReadEP13gfdStream_tag);
 INCLUDE_ASM(btlSkillCreateFromStream);
 void _SkillDataLoadJob(gfdJobWork *pWork)

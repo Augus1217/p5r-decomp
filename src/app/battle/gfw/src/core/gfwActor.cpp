@@ -36,12 +36,71 @@ char gfw::Actor::IsReadySynchroMesh() const
     }
     return gfdMeshCheckPrepared(static_cast<gfdMesh *>(m_pSynchroMesh)) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 35/50 words differ
+char gfw::Actor::IsReadySynchroMesh() const
+{
+    char ready = 0;
+    bool submitted = unk240[1] != 0;
+    if (!submitted) {
+        if ((m_pSynchroResrc->stat & 1) && (gfdMeshCheckPrepared(static_cast<gfdMesh *>(m_pSynchroMesh)) & 1)) {
+            u64 job[8];
+            job[0] = reinterpret_cast<u64>(_MeshSetNodeJob);
+            job[1] = reinterpret_cast<u64>(m_pSynchroMesh);
+            job[2] = reinterpret_cast<u64>(m_pSynchroTransform ? &m_pSynchroTransform->base : nullptr);
+            job[3] = reinterpret_cast<u64>(m_pSynchroResrc);
+            job[4] = 0;
+            gfdDeviceJobSubmit(0, job);
+            const_cast<gfw::Actor *>(this)->unk240[1] = 1;
+            submitted = true;
+        }
+    }
+    if (submitted) {
+        if (gfdMeshGetNode(static_cast<gfdMesh *>(m_pSynchroMesh)) == (m_pSynchroTransform ? &m_pSynchroTransform->base : nullptr)) {
+            ready = gfdMeshCheckPrepared(static_cast<gfdMesh *>(m_pSynchroMesh));
+        }
+    }
+    return ready & 1;
+}
 #else
 INCLUDE_ASM(_ZNK3gfw5Actor18IsReadySynchroMeshEv);
 #endif
 
+#endif
+
 INCLUDE_ASM(_ZN3gfw5Actor12SetAnimationEjfc);
+#ifdef NON_MATCHING
+// 34/43 words differ
+s32 gfw::Actor::UpdateSynchroMeshNode()
+{
+    char ready = 0;
+    bool submitted = unk240[2] != 0;
+    if (!submitted) {
+        if ((m_pSynchroUnit->m_Status & 1) && (gfdMeshCheckPrepared(m_pMeshData) & 1)) {
+            u64 job[8];
+            job[0] = reinterpret_cast<u64>(_MeshSetNodeJob);
+            job[1] = reinterpret_cast<u64>(m_pMeshData);
+            job[2] = reinterpret_cast<u64>(m_pSynchroHandler ? &m_pSynchroHandler->m_pOps : nullptr);
+            job[3] = reinterpret_cast<u64>(m_pSynchroUnit);
+            job[4] = 0;
+            gfdDeviceJobSubmit(0, job);
+            unk240[2] = 1;
+            submitted = true;
+        }
+    }
+    if (submitted) {
+        if (gfdMeshGetNode(m_pMeshData) == reinterpret_cast<gfdNode *>(m_pSynchroHandler ? &m_pSynchroHandler->m_pOps : nullptr)) {
+            ready = gfdMeshCheckPrepared(m_pMeshData);
+        }
+    }
+    return ready & 1;
+}
+#else
 INCLUDE_ASM(_ZN3gfw5Actor21UpdateSynchroMeshNodeEv);
+#endif
+
 INCLUDE_ASM(_ZN3gfw5Actor22SetAdditionalAnimationEjjffc);
 #ifdef NON_MATCHING
 // 1/42 words differ
@@ -95,8 +154,37 @@ void gfw::Actor::SetAdditionalAnimationCurrentTime(u32 a0, f32 a1)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/42 words differ
+void gfw::Actor::SetAdditionalAnimationCurrentTime(u32 track, f32 value)
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
+    if (controller) {
+        gfdAnimControllerClearAnimation(controller, track, value);
+    }
+    if (m_pSynchroMesh) {
+        if (IsReadySynchroMesh() & 1) {
+            controller = gfdMeshGetAnimController(static_cast<gfdMesh *>(m_pSynchroMesh));
+            if (controller) {
+                gfdAnimControllerClearAnimation(controller, track, value);
+            }
+        }
+    }
+    if (m_pMeshData) {
+        if (UpdateSynchroMeshNode() & 1) {
+            controller = gfdMeshGetAnimController(m_pMeshData);
+            if (controller) {
+                gfdAnimControllerClearAnimation(controller, track, value);
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(_ZN3gfw5Actor33SetAdditionalAnimationCurrentTimeEjf);
+#endif
+
 #endif
 
 #endif
@@ -233,8 +321,37 @@ void gfw::Actor::SetAdditionalAnimationSpeed(u32 track, f32 speed)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/43 words differ
+void gfw::Actor::SetAdditionalAnimationSpeed(u32 track, f32 value)
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
+    if (controller) {
+        gfdAnimControllerSetCurrentTime(controller, track, value);
+    }
+    if (m_pSynchroMesh) {
+        if (IsReadySynchroMesh() & 1) {
+            controller = gfdMeshGetAnimController(static_cast<gfdMesh *>(m_pSynchroMesh));
+            if (controller) {
+                gfdAnimControllerSetCurrentTime(controller, track, m_AnimTime + value);
+            }
+        }
+    }
+    if (m_pMeshData) {
+        if (UpdateSynchroMeshNode() & 1) {
+            controller = gfdMeshGetAnimController(m_pMeshData);
+            if (controller) {
+                gfdAnimControllerSetCurrentTime(controller, track, value);
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(_ZN3gfw5Actor27SetAdditionalAnimationSpeedEjf);
+#endif
+
 #endif
 
 #endif
@@ -322,8 +439,37 @@ void gfw::Actor::ClearAnimation(u32 a0, f32 a1)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/42 words differ
+void gfw::Actor::ClearAnimation(u32 track, f32 value)
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
+    if (controller) {
+        gfdAnimControllerSetSpeed(controller, track, value);
+    }
+    if (m_pSynchroMesh) {
+        if (IsReadySynchroMesh() & 1) {
+            controller = gfdMeshGetAnimController(static_cast<gfdMesh *>(m_pSynchroMesh));
+            if (controller) {
+                gfdAnimControllerSetSpeed(controller, track, value);
+            }
+        }
+    }
+    if (m_pMeshData) {
+        if (UpdateSynchroMeshNode() & 1) {
+            controller = gfdMeshGetAnimController(m_pMeshData);
+            if (controller) {
+                gfdAnimControllerSetSpeed(controller, track, value);
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(_ZN3gfw5Actor14ClearAnimationEjf);
+#endif
+
 #endif
 
 #endif
@@ -339,8 +485,22 @@ char gfw::Actor::IsAnimationEnd() const
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/13 words differ
+char gfw::Actor::IsAnimationEnd() const
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
+    if (!controller) {
+        return 1;
+    }
+    return gfdAnimControllerCheckEnd(controller, 0);
+}
 #else
 INCLUDE_ASM(_ZNK3gfw5Actor14IsAnimationEndEv);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -353,8 +513,22 @@ char gfw::Actor::IsAnimationLoop() const
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+char gfw::Actor::IsAnimationLoop() const
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
+    if (!controller) {
+        return 1;
+    }
+    return gfdAnimControllerCheckLoop(controller, 0);
+}
 #else
 INCLUDE_ASM(_ZNK3gfw5Actor15IsAnimationLoopEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZNK3gfw5Actor19IsAnimationBlendingEv);
@@ -367,7 +541,60 @@ gfdAnimController *gfw::Actor::GetAnimController() const
 
 INCLUDE_ASM(_ZNK3gfw5Actor8IsCulledEv);
 INCLUDE_ASM(_ZN3gfw5Actor18IsSynchroMeshReadyEv);
+#ifdef NON_MATCHING
+// 65/82 words differ
+void gfw::Actor::SetGunCulled(char b)
+{
+    m_WeaponCulled = b & 1;
+    if (!(gfdMeshCheckPrepared(m_pMesh) & 1)) {
+        return;
+    }
+    if (!m_pResrc) {
+        return;
+    }
+    if (m_pMeshData && (UpdateSynchroMeshNode() & 1) && (m_pSynchroUnit->m_flags & 8)) {
+        if (gfdMeshIsCulled(m_pMeshData) & 1) {
+            return;
+        }
+    } else if (gfdMeshIsCulled(m_pMesh) & 1) {
+        return;
+    }
+    appResrcUnit *unit = reinterpret_cast<appResrcUnit *>(m_pResrc);
+    gfdMesh *gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(unit, 0));
+    if (gun) {
+        gfdMeshSetCulled(gun, b & 1);
+    }
+    gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(unit, 1));
+    if (gun) {
+        gfdMeshSetCulled(gun, b & 1);
+    }
+    if (m_pSynchroMesh && (IsReadySynchroMesh() & 1)) {
+        appResrcUnit *synchroUnit = reinterpret_cast<appResrcUnit *>(m_pSynchroResrc);
+        gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(synchroUnit, 0));
+        if (gun) {
+            gfdMeshSetCulled(gun, b & 1);
+        }
+        gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(synchroUnit, 1));
+        if (gun) {
+            gfdMeshSetCulled(gun, b & 1);
+        }
+    }
+    if (m_pMeshData && (UpdateSynchroMeshNode() & 1)) {
+        appResrcUnit *meshUnit = reinterpret_cast<appResrcUnit *>(m_pSynchroUnit);
+        gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(meshUnit, 0));
+        if (gun) {
+            gfdMeshSetCulled(gun, b & 1);
+        }
+        gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(meshUnit, 1));
+        if (gun) {
+            gfdMeshSetCulled(gun, b & 1);
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN3gfw5Actor12SetGunCulledEc);
+#endif
+
 s32 gfw::Actor::IsWeaponCulled()
 {
     return m_WeaponCulled;
@@ -397,8 +624,40 @@ void gfw::Actor::SetWeaponCulled(char b)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 23/43 words differ
+void gfw::Actor::SetWeaponCulled(char b)
+{
+    m_GunCulled = b & 1;
+    if (!(gfdMeshCheckPrepared(m_pMesh) & 1)) {
+        return;
+    }
+    if (!m_pResrc) {
+        return;
+    }
+    if (m_pMeshData && (UpdateSynchroMeshNode() & 1) && (m_pSynchroUnit->m_flags & 8)) {
+        if (gfdMeshIsCulled(m_pMeshData) & 1) {
+            return;
+        }
+    } else if (gfdMeshIsCulled(m_pMesh) & 1) {
+        return;
+    }
+    appResrcUnit *unit = reinterpret_cast<appResrcUnit *>(m_pResrc);
+    gfdMesh *weapon = reinterpret_cast<gfdMesh *>(appResrcModelGetWeaponMesh(unit, 0));
+    if (weapon) {
+        gfdMeshSetCulled(weapon, b & 1);
+    }
+    weapon = reinterpret_cast<gfdMesh *>(appResrcModelGetWeaponMesh(unit, 1));
+    if (weapon) {
+        gfdMeshSetCulled(weapon, b & 1);
+    }
+}
 #else
 INCLUDE_ASM(_ZN3gfw5Actor15SetWeaponCulledEc);
+#endif
+
 #endif
 
 s32 gfw::Actor::IsGunCulled()

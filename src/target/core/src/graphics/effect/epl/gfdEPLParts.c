@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLParts.h"
+#include "target/core/src/utility/gfdStream.h"
 
 void gfdEPLPartsNopRelease(s64 arg)
 {
@@ -38,5 +39,9 @@ void gfdEPLPartsNopReset(s64 arg)
 }
 
 INCLUDE_ASM(gfdEPLPartsNopGetTypeMax);
-INCLUDE_ASM(gfdEPLPartsStreamReadFloat);
+void gfdEPLPartsStreamReadFloat(gfdStream *a1, gfdEPLPartsStreamRead_t *a2)
+{
+    a2->value = gfdStreamReadFloat(a1);
+}
+
 INCLUDE_ASM(gfdEPLPartsStreamWriteFloat);

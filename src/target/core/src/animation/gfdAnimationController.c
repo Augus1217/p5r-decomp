@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "target/core/src/animation/gfdAnimationController.h"
+#include "target/core/src/animation/gfdAnimation.h"
+#include "target/core/src/utility/gfdItemArray.h"
+#include "app/field/fldProperty.h"
 
 INCLUDE_ASM(gfdAnimControllerRelease);
 INCLUDE_ASM(gfdAnimControllerClone);
@@ -11,13 +14,70 @@ INCLUDE_ASM(gfdAnimControllerGetActiveSequence);
 INCLUDE_ASM(gfdAnimControllerGetAnimationNumber);
 INCLUDE_ASM(gfdAnimControllerUpdate);
 INCLUDE_ASM(gfdAnimControllerGetBoundingBox);
-INCLUDE_ASM(gfdAnimControllerSetSpeed);
+void gfdAnimControllerSetSpeed(gfdAnimController *pAnimCtrl, u32 track, f32 speed)
+{
+    u16 mask = pAnimCtrl->track[track].slotMask;
+    u16 slot = pAnimCtrl->track[track].slotCurrent;
+    if ((mask >> slot) & 1)
+    {
+        gfdAnimInterpolatorSetFrequency(pAnimCtrl->interpolator, (u16)pAnimCtrl->track[track].slot[slot].sequence, speed);
+    }
+}
+
 INCLUDE_ASM(gfdAnimControllerGetPlaybackRate);
-INCLUDE_ASM(gfdAnimControllerSetTrackWeight);
-INCLUDE_ASM(gfdAnimControllerGetTrackWeight);
-INCLUDE_ASM(gfdAnimControllerSetCurrentTime);
-INCLUDE_ASM(gfdAnimControllerRefreshTrack);
-INCLUDE_ASM(gfdAnimControllerGetDuration);
+void gfdAnimControllerSetTrackWeight(gfdAnimController *ctl, u32 track, f32 value)
+{
+    u16 mask = ctl->track[track].slotMask;
+    u16 slot = ctl->track[track].slotCurrent;
+    if ((mask >> slot) & 1)
+    {
+        gfdAnimInterpolatorSetSequenceWeight(ctl->interpolator, (u16)ctl->track[track].slot[slot].sequence, value);
+    }
+}
+
+f32 gfdAnimControllerGetTrackWeight(gfdAnimController *ctl, u32 track)
+{
+    u16 mask = ctl->track[track].slotMask;
+    u16 slot = ctl->track[track].slotCurrent;
+    if ((mask >> slot) & 1)
+    {
+        return gfdAnimInterpolatorGetSequenceWeight(ctl->interpolator, (u16)ctl->track[track].slot[slot].sequence);
+    }
+    return 0.0f;
+}
+
+void gfdAnimControllerSetCurrentTime(gfdAnimController *pAnimCtrl, u32 track, f32 time)
+{
+    u16 mask = pAnimCtrl->track[track].slotMask;
+    u16 slot = pAnimCtrl->track[track].slotCurrent;
+    if ((mask >> slot) & 1)
+    {
+        gfdAnimInterpolatorSetCurrentTime(pAnimCtrl->interpolator, (u16)pAnimCtrl->track[track].slot[slot].sequence, time);
+    }
+}
+
+f32 gfdAnimControllerRefreshTrack(gfdAnimController *ctl, u32 track)
+{
+    u16 mask = ctl->track[track].slotMask;
+    u16 slot = ctl->track[track].slotCurrent;
+    if ((mask >> slot) & 1)
+    {
+        return gfdAnimationGetSequenceTime(ctl->interpolator, (u16)ctl->track[track].slot[slot].sequence);
+    }
+    return 0.0f;
+}
+
+f32 gfdAnimControllerGetDuration(gfdAnimController *pAnimCtrl, u32 track)
+{
+    u16 mask = pAnimCtrl->track[track].slotMask;
+    u16 slot = pAnimCtrl->track[track].slotCurrent;
+    if ((mask >> slot) & 1)
+    {
+        return gfdAnimInterpolatorGetDuration(pAnimCtrl->interpolator, (u16)pAnimCtrl->track[track].slot[slot].sequence);
+    }
+    return 0.0f;
+}
+
 INCLUDE_ASM(gfdAnimControllerSetLoop);
 INCLUDE_ASM(gfdAnimControllerResume);
 INCLUDE_ASM(gfdAnimControllerPause);
@@ -30,13 +90,30 @@ char gfdAnimControllerCheckPause(gfdAnimController *pAnimCtrl)
 {
     return pAnimCtrl->flags & 1;
 }
+
 #else
 INCLUDE_ASM(gfdAnimControllerCheckPause);
 #endif
 
 INCLUDE_ASM(gfdAnimControllerCheckBlend);
-INCLUDE_ASM(gfdAnimControllerGetBaseAnimationCount);
-INCLUDE_ASM(gfdAnimControllerGetAdditionalAnimationCount);
+s32 gfdAnimControllerGetBaseAnimationCount(gfdAnimController *pAnimCtrl)
+{
+    if (pAnimCtrl->baseArray)
+    {
+        return pAnimCtrl->baseArray->num;
+    }
+    return 0;
+}
+
+s32 gfdAnimControllerGetAdditionalAnimationCount(gfdAnimController *pAnimCtrl)
+{
+    if (pAnimCtrl->additionalArray)
+    {
+        return pAnimCtrl->additionalArray->num;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(gfdAnimControllerSetInterpolator);
 gfdAnimInterpolator *gfdAnimControllerGetInterpolator(gfdAnimController *pAnimCtrl)
 {

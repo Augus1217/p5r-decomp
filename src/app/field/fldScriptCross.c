@@ -4,6 +4,7 @@
 #include "app/script/scrTraceCode.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/graphics/sprCross.h"
+#include "app/community/fclBilliards.h"
 
 s64 fldScript_CROSSWORD_START(void)
 {
@@ -25,6 +26,7 @@ s64 fldScript_CROSSWORD_ENDSYNC(void)
     cldDateDrawDisp(0);
     return 1;
 }
+
 #else
 INCLUDE_ASM(fldScript_CROSSWORD_ENDSYNC);
 #endif

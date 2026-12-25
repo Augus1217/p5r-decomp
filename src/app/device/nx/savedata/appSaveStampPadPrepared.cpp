@@ -2,7 +2,14 @@
 #include "app/device/nx/savedata/appSaveStampPadPrepared.h"
 
 INCLUDE_ASM(_ZN23appSaveStampPadPrepared9SetBufferEPhm);
-INCLUDE_ASM(_ZN23appSaveStampPadPrepared13GetRecordSizeEv);
+u64 appSaveStampPadPrepared::GetRecordSize()
+{
+    return 256;
+}
+
 INCLUDE_ASM(_ZN23appSaveStampPadPrepared5StoreEv);
 INCLUDE_ASM(_ZN23appSaveStampPadPrepared4LoadEv);
-INCLUDE_ASM(_ZN23appSaveStampPadPrepared7PrepareEv);
+bool appSaveStampPadPrepared::Prepare()
+{
+    return m_pBuffer != 0;
+}

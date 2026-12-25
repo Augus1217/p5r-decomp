@@ -3,7 +3,31 @@
 #include "app/system/font/itfMsg.h"
 
 INCLUDE_ASM(mesMiscInit);
+#ifdef NON_MATCHING
+// 4/8 words differ
+void mesMsgStatusReset(mesMsgStatus_s *pStatus)
+{
+    if (pStatus != NULL)
+    {
+        pStatus[1].gMsgID = 1;
+        pStatus[1].gMsgFlag = 1;
+        pStatus[1].gMsgInvFlag = 0;
+        pStatus[1].unk6[0] = 0;
+        pStatus[1].unk6[1] = 0;
+        pStatus->gSelMsgNo = -1;
+        pStatus->gSelMsgPos = 1;
+        pStatus->gLastSelMsgPos = 0;
+        pStatus->unke[0] = 0;
+        pStatus->unke[1] = 0;
+        pStatus->gMsgFlag = 0;
+        pStatus->gMsgInvFlag = 0;
+        pStatus->gMsgID = -1;
+    }
+}
+#else
 INCLUDE_ASM(mesMsgStatusReset);
+#endif
+
 INCLUDE_ASM(mesInitMessageGetId);
 INCLUDE_ASM(mesGetMesTypeSetId);
 INCLUDE_ASM(mesStartMessage);
@@ -40,7 +64,11 @@ INCLUDE_ASM(mesUpdateMessageSetId);
 INCLUDE_ASM(mesSetMessageVar);
 INCLUDE_ASM(mesSetMessageVarSetId);
 INCLUDE_ASM(mesSetMessageSetVarSetId);
-INCLUDE_ASM(mesSetSelCancell);
+void mesSetSelCancell(void)
+{
+    mesMiscSlots[0] = 1;
+}
+
 INCLUDE_ASM(mesSetSelDefKeySetID);
 INCLUDE_ASM(mesMiscSetSelectNo);
 INCLUDE_ASM(mesMiscIsSelectReady);

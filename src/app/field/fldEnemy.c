@@ -30,7 +30,26 @@ INCLUDE_ASM(fldEnemySetWaitAll);
 INCLUDE_ASM(fldEnemySetInOutState);
 INCLUDE_ASM(fldEnemyCheckSummon);
 INCLUDE_ASM(fldEnemyResetState);
+#ifdef NON_MATCHING
+// 5/6 words differ
+void fldEnemySetInOut(fldEnemyObj *a0, char a1)
+{
+    s16 bit;
+
+    if (a1 & 1)
+    {
+        bit = 64;
+    }
+    else
+    {
+        bit = 0;
+    }
+    a0->flags = (a0->flags & 0xFFBF) | bit;
+}
+#else
 INCLUDE_ASM(fldEnemySetInOut);
+#endif
+
 void fldEnemySetOrnament(fldEnemyObj *a0, bool a1)
 {
     u32 flags = (u16)a0->flags & 0xFDFF;
@@ -61,7 +80,20 @@ INCLUDE_ASM(fldEnemyCheckPosVisible);
 INCLUDE_ASM(fldEnemySetNoticeState);
 INCLUDE_ASM(fldEnemyCheckViewArea);
 INCLUDE_ASM(fldEnemyGetInitPathRatio);
+#ifdef NON_MATCHING
+// 2/4 words differ
+char fldEnemyCheckLayoutEnable(fldEmyLayout_t *pEmyLayout)
+{
+    if (pEmyLayout->type & 1)
+    {
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldEnemyCheckLayoutEnable);
+#endif
+
 INCLUDE_ASM(fldEnemySetLayoutEnable);
 INCLUDE_ASM(fldEnemyCheckTypeBit);
 INCLUDE_ASM(fldEnemySetTypeBit);
@@ -88,7 +120,26 @@ bool fldEnemyCheckDungeonFlag(fldEmyLayout_t *a1)
     return ((u8)a1->type >> 5) & 1;
 }
 
+#ifdef NON_MATCHING
+// 6/6 words differ
+void fldEnemySetStateFlag(fldEnemyStateFlags *a0, char a1)
+{
+    s16 bit;
+
+    if (a1 & 1)
+    {
+        bit = 32;
+    }
+    else
+    {
+        bit = 0;
+    }
+    a0->flags = (a0->flags & ~32) | bit;
+}
+#else
 INCLUDE_ASM(fldEnemySetStateFlag);
+#endif
+
 bool fldEnemyCheckLinkFlag(fldEnemyLinkFlags *a0)
 {
     return (a0->flags >> 6) & 1;
@@ -101,9 +152,21 @@ f32 fldEnemyGetBodyRadius(fldEnemyBody * a0)
     return a0->scale;
 }
 
-INCLUDE_ASM(fldEnemyGetScale);
-INCLUDE_ASM(fldEnemyGetCollisRadius);
-INCLUDE_ASM(fldEnemyGetCollisHeight);
+f32 fldEnemyGetScale(void)
+{
+    return 100.0f;
+}
+
+f32 fldEnemyGetCollisRadius(fldEmyInfo_t *pEmyInfo)
+{
+    return 80.0f;
+}
+
+f32 fldEnemyGetCollisHeight(void)
+{
+    return 170.0f;
+}
+
 INCLUDE_ASM(fldEnemySetColor);
 INCLUDE_ASM(fldEnemyCheckLockOnEnable);
 INCLUDE_ASM(fldEnemyCheckWalk);
@@ -128,7 +191,22 @@ INCLUDE_ASM(fldEnemyResetEncount);
 INCLUDE_ASM(fldEnemySetSummonLife);
 INCLUDE_ASM(fldEnemyUpdateEvent);
 INCLUDE_ASM(fldEnemyReleaseResrc);
+#ifdef NON_MATCHING
+// 5/6 words differ
+void fldEnemySetMoveFlag(fldEnemyObj *a0, char a1)
+{
+    s32 flags = a0->flags & 0xFF7F;
+
+    if (a1 & 1)
+    {
+        flags |= 128;
+    }
+    a0->flags = flags;
+}
+#else
 INCLUDE_ASM(fldEnemySetMoveFlag);
+#endif
+
 INCLUDE_ASM(fldEnemyGetRecordField);
 INCLUDE_ASM(fldEnemyStartAppear);
 INCLUDE_ASM(fldEnemySummonUpdate);

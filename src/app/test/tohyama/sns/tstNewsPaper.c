@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/test/tohyama/sns/tstNewsPaper.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/test/khFontTest_2.h"
 
 INCLUDE_ASM(startNewsPaper);
 INCLUDE_ASM(tstNewsPaperProc);

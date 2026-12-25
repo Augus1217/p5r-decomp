@@ -31,7 +31,44 @@ void gfw::Scene::SetCamera(gfw::Camera const &camera)
     gfdSceneSetCamera(reinterpret_cast<gfdScene *>(m_pEntity), camera.m_pEntity);
 }
 
+#ifdef NON_MATCHING
+// 2/54 words differ
+void gfw::Scene::Add(gfw::Actor const &actor, char const *pName)
+{
+    gfdSceneField *pField = gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(actor.m_pMesh), pName, 0);
+    u64 *pFlags = reinterpret_cast<u64 *>(actor.m_pResrc);
+    if (pFlags == nullptr) {
+        return;
+    }
+    gfdLight *pLight;
+    switch (static_cast<u32>(*pFlags >> 58)) {
+    case 1:
+    case 2:
+        gfdSceneFieldSetIlluminateLight(pField, 0, 253);
+        break;
+    case 3:
+    case 31:
+        pLight = m_pLight;
+        gfdSceneSetIndependenceLight(reinterpret_cast<gfdSceneMeshObject *>(pField), reinterpret_cast<s64>(pLight));
+        gfdSceneFieldSetIlluminateLight(pField, 0, 254);
+        break;
+    case 6:
+        pLight = actor.m_pIndependentLight;
+        if (pLight != nullptr) {
+            gfdSceneSetIndependenceLight(reinterpret_cast<gfdSceneMeshObject *>(pField), reinterpret_cast<s64>(pLight));
+            gfdSceneFieldSetIlluminateLight(pField, 0, 254);
+        } else {
+            gfdSceneFieldSetIlluminateLight(pField, 0, 253);
+        }
+        break;
+    default:
+        break;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3gfw5Scene3AddERKNS_5ActorEPKc);
+#endif
+
 void gfw::Scene::Remove(gfw::Actor const &actor)
 {
     gfdSceneRemoveDelayed(reinterpret_cast<gfdScene *>(m_pEntity), &actor.m_pMesh->object);
@@ -51,8 +88,13 @@ void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
 {
     gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), pName, 0);
 }
+
 #else
-INCLUDE_ASM(_ZN3gfw5Scene3AddERKNS_6EffectEPKc);
+void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
+{
+    gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), pName, 0);
+}
+
 #endif
 
 #endif
@@ -93,7 +135,12 @@ void gfw::Scene::LoadStage(u16 major, u16 minor)
 }
 
 #else
-INCLUDE_ASM(_ZN3gfw5Scene9LoadStageEtt);
+void gfw::Scene::LoadStage(u16 major, u16 minor)
+{
+    gfw::SmartPointer<gfw::Stage> spStage(gfw::Stage::Create(major, minor));
+    m_spStage = spStage;
+}
+
 #endif
 
 #endif

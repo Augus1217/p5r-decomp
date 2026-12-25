@@ -2,7 +2,11 @@
 #include "app/device/nx/savedata/appSaveFclShopBuy.h"
 
 INCLUDE_ASM(_ZN17appSaveFclShopBuy9SetBufferElm);
-INCLUDE_ASM(_ZN17appSaveFclShopBuy11GetSaveSizeEv);
+u64 appSaveFclShopBuy::GetSaveSize()
+{
+    return 484;
+}
+
 INCLUDE_ASM(_ZN17appSaveFclShopBuy5StoreEv);
 INCLUDE_ASM(_ZN17appSaveFclShopBuy4LoadEv);
 

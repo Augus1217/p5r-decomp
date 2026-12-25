@@ -1,8 +1,16 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossBcd0355.h"
+#include "app/data/datGlobal.h"
+#include "app/battle/btlAction_types.h"
 
 INCLUDE_ASM(_ZN14btlBossBcd03557OnResetEv);
-INCLUDE_ASM(_ZN14btlBossBcd035510InitializeEPN3btl7PackageE);
+void btlBossBcd0355::Initialize(btl::Package *pkg)
+{
+    reinterpret_cast<btl::Boss *>(this)->btl::Boss::Initialize(pkg);
+    datSetFlag(0x30000160, 0);
+    m_Count = 0;
+}
+
 INCLUDE_ASM(_ZN14btlBossBcd03559SortOrderEPN3btl7PackageEP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN14btlBossBcd03559HealUnitsEPN3btl7PackageE);
 INCLUDE_ASM(_ZN14btlBossBcd035516RemoveDeadActorsEPN3btl7PackageEP21btlBossActionData_tag);

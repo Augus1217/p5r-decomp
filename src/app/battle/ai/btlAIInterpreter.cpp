@@ -5,7 +5,11 @@
 #include "app/data/datGlobal.h"
 #include "app/battle/btlUnit.h"
 
-INCLUDE_ASM(_ZN3btl2ai11InterpreterC1Ev);
+btl::ai::Interpreter::Interpreter()
+{
+    m_Active = 0;
+}
+
 INCLUDE_ASM(_ZN3btl2ai11Interpreter5StartEPNS_7PackageEc);
 #ifdef NON_MATCHING
 // 53/84 words differ
@@ -28,6 +32,7 @@ s32 btl::ai::Interpreter::ReleaseEntry(btl::Package *pkg)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl2ai11Interpreter12ReleaseEntryEPNS_7PackageE);
 #endif
@@ -42,6 +47,7 @@ bool btl::ai::Interpreter::IsSkipped()
 
     return (skipped | released) & 1;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl2ai11Interpreter9IsSkippedEv);
 #endif

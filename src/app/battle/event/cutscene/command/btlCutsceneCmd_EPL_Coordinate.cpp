@@ -21,12 +21,29 @@ btl::event::CutsceneCmd_EPL_Coordinate::CutsceneCmd_EPL_Coordinate()
 {
     m_type = 3;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/14 words differ
+btl::event::CutsceneCmd_EPL_Coordinate::CutsceneCmd_EPL_Coordinate()
+{
+    m_type = 3;
+}
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_EPL_CoordinateC1Ev);
 #endif
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 1/1 words differ
+btl::event::CutsceneCmd_EPL_Coordinate::~CutsceneCmd_EPL_Coordinate()
+{
+}
+
+#else
 #ifdef NON_MATCHING
 // 1/1 words differ
 btl::event::CutsceneCmd_EPL_Coordinate::~CutsceneCmd_EPL_Coordinate()
@@ -45,6 +62,8 @@ INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_EPL_CoordinateD1Ev);
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 6/9 words differ
 // emitted with the D1 definition
@@ -53,7 +72,13 @@ INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_EPL_CoordinateD1Ev);
 // 6/9 words differ
 // D0 is emitted with the D1 definition
 #else
+#ifdef NON_MATCHING
+// 6/9 words differ
+// D0 is emitted with the D1 definition above
+#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_EPL_CoordinateD0Ev);
+#endif
+
 #endif
 
 #endif
@@ -123,6 +148,7 @@ void btl::event::CutsceneCmd_EPL_Coordinate::Read(void *&a_pData, const btl::eve
     m_v3Pos.y = y;
     m_v3Pos.z = z;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_EPL_Coordinate4ReadERPvPKNS0_18CutsceneDataHeaderE);
 #endif
@@ -166,6 +192,7 @@ void btl::event::CutsceneCmd_EPL_Coordinate::Run(btl::event::CutsceneCmdPackage 
         m_bAssign = false;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_EPL_Coordinate3RunEPNS0_18CutsceneCmdPackageEf);
 #endif

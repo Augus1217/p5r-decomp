@@ -25,6 +25,7 @@ char cmpChgCursorCampSkill(_cmp_skill_draw_type *cmpSkillDraw, s32 type, s32 num
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(cmpChgCursorCampSkill);
 #endif
@@ -34,8 +35,23 @@ INCLUDE_ASM(cmpSkillUpdate);
 INCLUDE_ASM(cmpSkillPageDrawItems);
 INCLUDE_ASM(cmpSkillPageDrawHelp);
 INCLUDE_ASM(cmpSkillListPageDraw);
-INCLUDE_ASM(cmpSkillResetUseState);
-INCLUDE_ASM(cmpSkillResetCursor);
+void cmpSkillResetUseState(cmpSkillUseState *a0)
+{
+    _cmp_skill_draw_type *work = (_cmp_skill_draw_type *)a0;
+    s32 state = work->seqSub <= work->prevSeqSub ? 1 : 2;
+
+    cmpStateBaseReset((_cmpStateBase_t *)work->unk1b8, state, 3);
+    cmpStateBaseReset((_cmpStateBase_t *)work->unk1e8, state, 3);
+}
+
+void cmpSkillResetCursor(cmpSkillCursor *a0)
+{
+    _cmp_skill_draw_type *work = (_cmp_skill_draw_type *)a0;
+    s32 state = work->seqIdx <= work->prevSeqIdx ? 1 : 2;
+
+    cmpStateBaseReset((_cmpStateBase_t *)work->unk1e8, state, 3);
+}
+
 void cmpSkillSetEffectLevel(cmpSkillEffectWork *a0, s32 a1)
 {
     u32 index = a1 - 1;
@@ -63,6 +79,7 @@ bool cmpSkillEffectDone(cmpSkillPanelWork *a0)
     }
     return cmpPartyEffectDone((cmpPartyPanel *)a0->pEffect);
 }
+
 #else
 INCLUDE_ASM(cmpSkillEffectDone);
 #endif
@@ -88,6 +105,7 @@ void cmpDestroyCampSkill(cmpSkillCampWork *a0, cmpSkillSequenceRef *a1)
         }
     }
 }
+
 #else
 INCLUDE_ASM(cmpDestroyCampSkill);
 #endif

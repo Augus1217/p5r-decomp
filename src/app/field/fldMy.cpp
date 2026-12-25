@@ -4,6 +4,7 @@
 #include "target/core/src/graphics/gfdNode.h"
 #include "app/field/fldMisc.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/utility/utlTableInfo.h"
 
 void fldGrass_meshSyncCallback(gfdMesh *a_pMesh, fldGrassBoneRotateArg *a1)
 {
@@ -98,6 +99,7 @@ void GrassNodeBoneRotate(gfdNode *result, gfdNode *a1, char a3, f32 a4)
         }
     }
 }
+
 #else
 INCLUDE_ASM(GrassNodeBoneRotate);
 #endif
@@ -107,5 +109,65 @@ INCLUDE_ASM(fldTaskFreeCallback);
 INCLUDE_ASM(_ZN16fldMyPalaceEnterD1Ev);
 INCLUDE_ASM(_ZN16fldMyPalaceEnterD0Ev);
 INCLUDE_ASM(fldMyPalaceEnterDraw);
-INCLUDE_ASM(_ZN18fldScrPuzzleObjectD1Ev);
+fldScrPuzzleObject::~fldScrPuzzleObject()
+{
+    if (m_unk50)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk50);
+    }
+    if (m_unk48)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk48);
+    }
+    if (m_unk40)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk40);
+    }
+    if (m_unk38)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk38);
+    }
+    s64 count = m_unk20;
+    if (count)
+    {
+        utlRefCounted2 **pRefs = (utlRefCounted2 **)m_unk18 - 1;
+        do
+        {
+            utlRefCounted2 *pRef = pRefs[count--];
+            if (pRef)
+            {
+                utlRefCountedRelease(pRef);
+            }
+        } while (count);
+    }
+    s32 index = *(s32 *)m_unk28;
+    m_unk20 = 0;
+    if (index >= 0)
+    {
+        if (m_unk30 && m_unk18)
+        {
+            ((void (*)(fldScrPuzzleCallback *, s64))m_unk30->pItem->callFn)(m_unk30, m_unk18);
+        }
+        m_unk18 = 0;
+        *(s64 *)m_unk28 = 0x80000000;
+    }
+    if (m_unk10)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_unk10);
+    }
+}
+
+#ifdef NON_MATCHING
+// 3/17 words differ
+u32 *fldObjDelete(fldScrPuzzleObject *a0)
+{
+    a0->~fldScrPuzzleObject();
+    if (a0)
+    {
+        return ((u32 * (*)(fldObjFieldsHandle *, fldScrPuzzleObject *)) a0->m_pHandle->pSlot->pCallback)(a0->m_pHandle, a0);
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(fldObjDelete);
+#endif

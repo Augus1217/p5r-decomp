@@ -2,10 +2,25 @@
 #include "app/battle/result/btlResultFriendPsLvUp.h"
 #include "app/battle/result/btlResult.h"
 #include "app/camp/cmpDrawEffect.h"
+#include "app/shared/shdPersona.h"
+#include "app/battle/battle.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(btlResultFriendPsLvUpStart);
 INCLUDE_ASM(btlResultFriendPsLvUpProc);
-INCLUDE_ASM(btlResultFriendPsLvUpShutdown);
+void btlResultFriendPsLvUpShutdown(gfdTask *proc)
+{
+    gfdTask_tag_48_t *workData = proc->workData;
+
+    if (workData->pMesh)
+    {
+        shdPersonaStatusEnd((gfdTask *)workData->pMesh);
+        btlSetTaskFlag(1);
+        workData->pMesh = NULL;
+    }
+    gfdMemFree(workData);
+}
+
 void btlResultFriendPsLvUpSetEndState(btlResultFriendPsLvUp *a0)
 {
     a0->pData->lvUpType = 6;

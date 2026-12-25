@@ -2,10 +2,25 @@
 #include "target/core/src/graphics/gfdScene.h"
 #include "target/core/src/utility/gfdDelayedProc.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/core/src/graphics/gfdCamera.h"
+#include "target/core/src/graphics/gfdLight.h"
+#include "target/core/src/graphics/gfdObject.h"
 
 INCLUDE_ASM(gfdSceneFieldFindByName);
 INCLUDE_ASM(gfdSceneFieldFindByObject);
-INCLUDE_ASM(gfdSceneFieldSetSyncObject);
+void gfdSceneFieldSetSyncObject(gfdSceneField *pField, gfdObject *pSync)
+{
+    if (pField->sync)
+    {
+        gfdObjectReleaseDelayed((gfdObject *)pField->sync);
+    }
+    pField->sync = pSync;
+    if (pSync)
+    {
+        gfdObjectAddRef(pSync);
+    }
+}
+
 INCLUDE_ASM(gfdSceneSetIndependenceLight);
 INCLUDE_ASM(gfdSceneFieldSetIlluminateLight);
 INCLUDE_ASM(gfdSceneCreate);
@@ -28,8 +43,29 @@ void gfdSceneReleaseDelayed(gfdScene *pScene)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/24 words differ
+void gfdSceneReleaseDelayed(gfdScene *pScene)
+{
+    s32 delayFrame = gfdDelayedProcGetDelayFrame();
+    if (!gfdAtomicDecrement(&pScene[1].refCount))
+    {
+        if (delayFrame)
+        {
+            gfdDelayedProcQueue(pScene, (void (*)(void *))gfdSceneDestroy, delayFrame);
+        }
+        else
+        {
+            gfdSceneDestroy(pScene);
+        }
+    }
+}
 #else
 INCLUDE_ASM(gfdSceneReleaseDelayed);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -50,8 +86,29 @@ void gfdSceneRelease(gfdScene *pScene)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/24 words differ
+void gfdSceneRelease(gfdScene *pScene)
+{
+    s32 delayForceFrame = gfdDelayedProcGetDelayForceFrame();
+    if (!gfdAtomicDecrement(&pScene[1].refCount))
+    {
+        if (delayForceFrame)
+        {
+            gfdDelayedProcQueue(pScene, (void (*)(void *))gfdSceneDestroy, delayForceFrame);
+        }
+        else
+        {
+            gfdSceneDestroy(pScene);
+        }
+    }
+}
 #else
 INCLUDE_ASM(gfdSceneRelease);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdSceneIsVisible);
@@ -71,24 +128,56 @@ INCLUDE_ASM(gfdSceneRemoveDelayed);
 INCLUDE_ASM(gfdSceneCopyNodesToBuffer);
 INCLUDE_ASM(gfdSceneLightRemoveDelayed);
 INCLUDE_ASM(gfdSceneRemoveDelayedPlacementLight);
-INCLUDE_ASM(gfdSceneSetCamera);
-INCLUDE_ASM(gfdSceneGetCamera);
+void gfdSceneSetCamera(gfdScene *pScene, gfdCamera *pCamera)
+{
+    if (pScene->pCamera)
+    {
+        gfdCameraReleaseDelayed(pScene->pCamera);
+    }
+    pScene->pCamera = pCamera;
+    if (pCamera)
+    {
+        gfdCameraAddRef(pCamera);
+    }
+}
+
+gfdCamera *gfdSceneGetCamera(gfdScene *pScene)
+{
+    return pScene->pCamera;
+}
+
 INCLUDE_ASM(gfdSceneSetLight);
 INCLUDE_ASM(gfdSceneGetLight);
 INCLUDE_ASM(gfdSceneSetShadowLight);
 INCLUDE_ASM(gfdSceneGetField);
 INCLUDE_ASM(gfdSceneFieldSetIndividualLight);
-INCLUDE_ASM(gfdSceneGetIndependenceLight);
+gfdLight *gfdSceneGetIndependenceLight(gfdScene *pScene)
+{
+    return (gfdLight *)pScene->pLightE;
+}
+
 INCLUDE_ASM(gfdSceneSetQuake);
-INCLUDE_ASM(gfdSceneGetQuake);
+gfdQuake *gfdSceneGetQuake(gfdScene *pScene)
+{
+    return (gfdQuake *)pScene->pQuake;
+}
+
 INCLUDE_ASM(gfdSceneSetNodeHierarchy);
-INCLUDE_ASM(gfdSceneSetFrequency);
+void gfdSceneSetFrequency(gfdScene *pScene, f32 frequency)
+{
+    pScene->frequency = frequency;
+}
+
 f32 gfdSceneGetFrequency(gfdScene *pScene)
 {
     return pScene->frequency;
 }
 
-INCLUDE_ASM(gfdSceneAddRef);
+u32 gfdSceneAddRef(gfdScene *pScene)
+{
+    return gfdAtomicIncrement(&pScene[1].refCount);
+}
+
 INCLUDE_ASM(gfdSceneDestroy);
 INCLUDE_ASM(gfdSceneFieldRelease);
 INCLUDE_ASM(gfdChipCreate);

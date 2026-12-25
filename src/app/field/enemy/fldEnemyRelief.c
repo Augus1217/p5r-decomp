@@ -6,7 +6,18 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/field/fldEnemy.h"
 
-INCLUDE_ASM(fldEnemyReliefTerm);
+void fldEnemyReliefTerm(fldEmyInfo_t *pEmyInfo)
+{
+    fldEnemyWalk *pWalk = (fldEnemyWalk *)pEmyInfo;
+
+    if (pWalk->pEmyBase)
+    {
+        fldEmyBaseTerm(pWalk->pEmyBase);
+        gfdMemFree(pWalk->pEmyBase);
+        pWalk->pEmyBase = 0;
+    }
+}
+
 INCLUDE_ASM(fldFlagGet);
 INCLUDE_ASM(fldEnemyCheckLeaveMode);
 INCLUDE_ASM(fldEmyOtherCheckSearchFsmState);

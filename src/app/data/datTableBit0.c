@@ -19,7 +19,18 @@ char *datEnemyGetName(u16 index)
     return (char *)datTableGetEnemyName(index);
 }
 
-INCLUDE_ASM(datTableIsPersonaId);
+s32 datTableIsPersonaId(u16 id)
+{
+    s32 result = 0;
+
+    if (id < 161) {
+        result = 1;
+    } else if ((u16)(id - 424) < 40) {
+        result = 1;
+    }
+    return result;
+}
+
 INCLUDE_ASM(datTableFindByID);
 INCLUDE_ASM(datTableGetFlagBit0);
 INCLUDE_ASM(datTableGetFlagBit1);
@@ -27,6 +38,10 @@ INCLUDE_ASM(datTableGetFlagBit2);
 INCLUDE_ASM(datTableGetFlagBit3);
 INCLUDE_ASM(datTableGetGroupFlagBit0);
 INCLUDE_ASM(datTableGetGroupFlagBit1);
-INCLUDE_ASM(datTableGetGroupFlagBit2);
+s32 datTableGetGroupFlagBit2(u32 groupId)
+{
+    return (datTableFindFlagGroup(groupId)->flags >> 2) & 1;
+}
+
 INCLUDE_ASM(datTableGetBit0);
 INCLUDE_ASM(datTableGetBit1);

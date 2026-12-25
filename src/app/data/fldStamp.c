@@ -3,8 +3,15 @@
 #include "app/data/datGlobal.h"
 #include "app/field/fldMisc.h"
 #include "app/field/fldLocal_3.h"
+#include "app/data/datGlobal.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/field/fldLocalTable.h"
 
-INCLUDE_ASM(fldStampGetTotal);
+s32 fldStampGetTotal()
+{
+    return datGlobalGetStamp()->total;
+}
+
 #ifdef NON_MATCHING
 // 9/12 words differ
 void fldStampSetTotal(s32 a1)
@@ -52,7 +59,11 @@ INCLUDE_ASM(fldStampGetCardPointTotal);
 INCLUDE_ASM(fldStampGetRemainPoint);
 INCLUDE_ASM(fldStampSetUsedCount);
 INCLUDE_ASM(fldStampGetUsedCount);
-INCLUDE_ASM(fldStampGetSlotCount);
+s32 fldStampGetSlotCount()
+{
+    return 10;
+}
+
 INCLUDE_ASM(fldMenuDataGetRateA);
 INCLUDE_ASM(fldMenuDataGetRateB);
 INCLUDE_ASM(fldMenuDataGetRateC);
@@ -61,4 +72,13 @@ INCLUDE_ASM(datUnitGetMenuField);
 INCLUDE_ASM(fldMenuDataGetPointB);
 INCLUDE_ASM(fldStampGetCardTotalPoint);
 INCLUDE_ASM(datUnitSetGameData);
-INCLUDE_ASM(datGlobalCasinoSwap);
+void datGlobalCasinoSwap(u16 *a0)
+{
+    u16 tmp[40];
+    gfdDevMemCopy((s64)tmp, (s64)a0, 80);
+    for (s32 i = 0; i < 13; i++)
+    {
+        a0[i * 3] = __builtin_bswap16(a0[i * 3]);
+    }
+    gfdDevMemCopy((s64)a0, (s64)tmp, 80);
+}

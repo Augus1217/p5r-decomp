@@ -48,8 +48,16 @@ f32 fldCameraNoopCallback(gfdTask *pTask)
     return ((fldCameraMainWork *)pTask->workData)->noopCallbackValue;
 }
 
-INCLUDE_ASM(fldCameraSetDoorRange);
-INCLUDE_ASM(fldCameraSetDoorOffset);
+void fldCameraSetDoorRange(fldCameraDoorRangeTarget *pTarget, f32 range)
+{
+    pTarget->pCamera->range = range;
+}
+
+void fldCameraSetDoorOffset(fldCameraDoorParam *pParam, f32 openRatio)
+{
+    pParam->pInfo->openRatio = openRatio;
+}
+
 INCLUDE_ASM(fldCameraSetLerpTime);
 INCLUDE_ASM(fldCameraSetLerpSpeed);
 f32 fldCameraGetNowYawAngle(gfdTask *a1)
@@ -85,7 +93,11 @@ gfdTask *fldCameraSetTarget(gfdTask *result, gfdTask_tag_48_t_58_t *target)
     return result;
 }
 
-INCLUDE_ASM(fldCameraGetTarget);
+gfdTask_tag_48_t_58_t *fldCameraGetTarget(gfdTask *pTask)
+{
+    return pTask->workData->pLight;
+}
+
 fldCameraVec2 *fldCameraGetVec2(gfdTask *a1)
 {
     return &((fldCameraMainWork *)a1->workData)->vec2;
@@ -101,7 +113,11 @@ f32 fldCameraGetBlend(gfdTask *a1)
     return ((fldCameraMainWork *)a1->workData)->blend;
 }
 
-INCLUDE_ASM(fldCameraSetParam);
+void fldCameraSetParam(fldCameraSetWork *pWork, f32 dist)
+{
+    pWork->pSetInfo->dist = dist;
+}
+
 INCLUDE_ASM(fldCameraDefaultPitchUpdate);
 f32 fldCameraGetRatio(gfdTask *a1)
 {
@@ -151,14 +167,44 @@ INCLUDE_ASM(fldCameraStateReset);
 INCLUDE_ASM(fldCameraSetModeLerp);
 INCLUDE_ASM(fldCameraSetLerp);
 INCLUDE_ASM(modeInitialize);
-INCLUDE_ASM(fldCameraModeGet);
+s32 fldCameraModeGet(gfdTask *pTask)
+{
+    return (s32)(s64)pTask->workData->pRes;
+}
+
 INCLUDE_ASM(fldCameraResetCollisParam);
 INCLUDE_ASM(fldCameraLerpActiveGet);
 INCLUDE_ASM(fldCameraCancelLerp);
-INCLUDE_ASM(fldCameraFollowSpeedSet);
-INCLUDE_ASM(fldCameraLerpDelaySet);
+gfdTask *fldCameraFollowSpeedSet(gfdTask *pTask, f32 rate)
+{
+    pTask->workData->blendRate = rate;
+    return pTask;
+}
+
+gfdTask *fldCameraLerpDelaySet(gfdTask *pTask, f32 rate)
+{
+    pTask->workData->fadeRate = rate;
+    return pTask;
+}
+
 INCLUDE_ASM(fldCameraSetLerpDuration);
+#ifdef NON_MATCHING
+// 6/8 words differ
+gfdTask *fldCameraRotateEnableSet(gfdTask *pTask, char enable)
+{
+    gfdTask_tag_48_t *pWork = pTask->workData;
+    s32 bit = 8;
+
+    if ((enable & 1) != 0) {
+        bit = 0;
+    }
+    pWork->waitTime = (pWork->waitTime & ~8) | bit;
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldCameraRotateEnableSet);
+#endif
+
 INCLUDE_ASM(fldCameraGetPosAndTarget);
 INCLUDE_ASM(fldCameraSetPointData);
 INCLUDE_ASM(pointCtrlCreate);
@@ -189,9 +235,29 @@ f32 fldCameraGetFixedValue(gfdTask *pTask)
 }
 
 INCLUDE_ASM(fldCameraSetInputEnable);
-INCLUDE_ASM(fldCameraSetDoorValue);
+void fldCameraSetDoorValue(fldCameraDoorValueTarget *pTarget, f32 openTime)
+{
+    pTarget->pCamera->openTime = openTime;
+}
+
 INCLUDE_ASM(fldCameraSetDoorFlagBit0);
+#ifdef NON_MATCHING
+// 8/8 words differ
+void fldCameraSetDoorFlagBit1(fldCameraDoorFlagBit1Owner *pOwner, char enable)
+{
+    s32 bit;
+
+    if ((enable & 1) != 0) {
+        bit = 0;
+    } else {
+        bit = 2;
+    }
+    pOwner->pCamera->flags = (u32)pOwner->pCamera->flags & 0xFFFFFFFDu | bit;
+}
+#else
 INCLUDE_ASM(fldCameraSetDoorFlagBit1);
+#endif
+
 INCLUDE_ASM(fldCameraCheckEndDoorControl);
 INCLUDE_ASM(fldCameraSetPosAndTarget);
 s32 fldCameraGetChanceState(gfdTask *pTask)

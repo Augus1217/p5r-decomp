@@ -47,6 +47,10 @@ INCLUDE_ASM(appSystemSaveDataReadStart);
 INCLUDE_ASM(appSystemSaveDataWriteStart);
 INCLUDE_ASM(appDrawDialSetup);
 INCLUDE_ASM(appKeysGetResultState);
-INCLUDE_ASM(appMemoryCardGetWorkSize);
+s32 appMemoryCardGetWorkSize(void)
+{
+    return 0x40000;
+}
+
 INCLUDE_ASM(appSaveDataCreateSystemBuffer);
 INCLUDE_ASM(appSaveDataLoadSystemBuffer);

@@ -23,14 +23,59 @@ void gameBtlVoiceMember::PlayBattleStartVoice(btl::Package *a0)
     btlUnitVoicePlay((btlVoiceObject *)this, a0, voiceId, 0);
 }
 
+#ifdef NON_MATCHING
+// 2/45 words differ
+void gameBtlVoiceMember::PlaySkillVoice(btl::Package *a1, s16 a2)
+{
+    s16 phase;
+
+    switch ((u16)a2) {
+    case 377:
+        btlUnitVoicePlay((btlVoiceObject *)this, a1, 11, 0);
+        break;
+    case 447:
+        btlUnitVoicePlay((btlVoiceObject *)this, a1, 2, 0);
+        break;
+    case 449:
+        btlUnitVoicePlay((btlVoiceObject *)this, a1, 3, 0);
+        break;
+    case 450:
+        btlUnitVoicePlay((btlVoiceObject *)this, a1, 4, 0);
+        break;
+    case 451:
+        btlUnitVoicePlay((btlVoiceObject *)this, a1, 5, 0);
+        break;
+    case 452:
+        btlUnitVoicePlay((btlVoiceObject *)this, a1, 6, 0);
+        break;
+    case 453:
+        phase = m_Phase;
+        m_Phase = phase + 1;
+        btlUnitVoicePlay((btlVoiceObject *)this, a1, (phase & 1) != 0 ? 10 : 11, 0);
+        break;
+    case 454:
+        phase = m_Phase;
+        m_Phase = phase + 1;
+        btlUnitVoicePlay((btlVoiceObject *)this, a1, (phase & 1) != 0 ? 29 : 30, 0);
+        break;
+    default:
+        break;
+    }
+}
+#else
 INCLUDE_ASM(_ZN18gameBtlVoiceMember14PlaySkillVoiceEPN3btl7PackageEs);
+#endif
+
 INCLUDE_ASM(_ZN18gameBtlVoiceMember20PlaySkillVoiceByFlagEllc);
 void gameBtlVoiceMember::PlayAttackVoice(btl::Package *a0)
 {
     btlUnitVoicePlay((btlVoiceObject *)this, a0, 14, 0);
 }
 
-INCLUDE_ASM(_ZN18gameBtlVoiceMember17PlayCriticalVoiceEPN3btl7PackageE);
+void gameBtlVoiceMember::PlayCriticalVoice(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 15, 0);
+}
 
 void gameBtlVoiceMember::OnTurnStart()
 {
@@ -41,7 +86,11 @@ void gameBtlVoiceMember::PlayWeaknessVoice(btl::Package *a0)
     btlUnitVoicePlay((btlVoiceObject *)this, a0, 16, 0);
 }
 
-INCLUDE_ASM(_ZN18gameBtlVoiceMember15PlayDamageVoiceEPN3btl7PackageE);
+void gameBtlVoiceMember::PlayDamageVoice(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 17, 0);
+}
+
 void gameBtlVoiceMember::PlayDodgeVoice(btl::Package *a0)
 {
     s16 phase = m_Phase;
@@ -91,7 +140,10 @@ void gameBtlVoiceMember::PlayRecoverVoice(btl::Package *a0)
 
 INCLUDE_ASM(_ZN18gameBtlVoiceMember20PlayRandomTauntVoiceEPN3btl7PackageE);
 INCLUDE_ASM(_ZN18gameBtlVoiceMember20PlayRandomCheerVoiceEPN3btl7PackageE);
-INCLUDE_ASM(_ZN18gameBtlVoiceMember15PlayAllOutVoiceEPN3btl7PackageE);
+void gameBtlVoiceMember::PlayAllOutVoice(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 24, 0);
+}
 
 void gameBtlVoiceMember::OnActionStart()
 {
@@ -138,6 +190,7 @@ s64 gameBtlVoiceMember::TryPlayCommentVoice(btl::Package *a0)
     m_Flags |= bit;
     return 1;
 }
+
 #else
 INCLUDE_ASM(_ZN18gameBtlVoiceMember19TryPlayCommentVoiceEPN3btl7PackageE);
 #endif

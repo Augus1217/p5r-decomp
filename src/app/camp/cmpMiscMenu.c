@@ -81,6 +81,7 @@ void cmpScrollBoxSyncPrev(cmpScrollBoxState *a0)
     a0->thumbY = a0->cornerDX + ofs;
     a0->thumbW = a0->cornerDY + ofs;
 }
+
 #else
 INCLUDE_ASM(cmpScrollBoxSyncPrev);
 #endif
@@ -177,6 +178,7 @@ f64 cmpMiscRandomizeSlots(cmpCommuMenuWork *a1, s64 a2, s64 a3, s64 a4, s64 a5)
     }
     cmpCommuListInput(a1, 11, 0xFFFF, a2, (u32)a3, (u32)(rate * range) + lo);
 }
+
 #else
 INCLUDE_ASM(cmpMiscRandomizeSlots);
 #endif
