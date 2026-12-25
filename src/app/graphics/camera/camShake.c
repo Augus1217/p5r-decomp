@@ -172,7 +172,7 @@ INCLUDE_ASM(camShakeSetAmplitude);
 INCLUDE_ASM(camShakeGetType);
 char camShakeIsPlay(void)
 {
-    return (camShakeFlags & 3) == 1;
+    return (camShakeWork.state.flags & 3) == 1;
 }
 
 INCLUDE_ASM(camShakeIsPause);

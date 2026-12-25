@@ -76,7 +76,7 @@ INCLUDE_ASM(mesMiscRequestSelectAndStart);
 // 7/8 words differ
 s32 mesStartSelMessage(s32 SelMsgNo)
 {
-    return mesSetMessageInvalid(&mesMiscActiveIndex, SelMsgNo);
+    return mesSetMessageInvalid(&mesMiscWork.activeIndex, SelMsgNo);
 }
 #else
 INCLUDE_ASM(mesStartSelMessage);
@@ -97,14 +97,14 @@ INCLUDE_ASM(mesUpdateMessageExSetId);
 INCLUDE_ASM(mesUpdateMessageSetId);
 void mesSetMessageVar(s32 Index, char *pStr)
 {
-    itfMesMngSetVarImmediate(mesMiscActiveIndex, Index, pStr);
+    itfMesMngSetVarImmediate(mesMiscWork.activeIndex, Index, pStr);
 }
 
 INCLUDE_ASM(mesSetMessageVarSetId);
 INCLUDE_ASM(mesSetMessageSetVarSetId);
 void mesSetSelCancell(void)
 {
-    mesMiscSlots[0] = 1;
+    mesMiscWork.cancelFlag = 1;
 }
 
 INCLUDE_ASM(mesSetSelDefKeySetID);
