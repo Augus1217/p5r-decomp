@@ -17202,12 +17202,15 @@ OFFSET_ASSERT(gfdNode, sortKey, 300);
 
 #ifdef __cplusplus
 namespace gfw { 
-/// Size 0x130.
-class Node
+/// Size 0x140.
+class Node : public MemObject
 {
 public:
-    gfdNode base; ///< 0x0
+    u8 m_unk8[8]; ///< 0x8
+    gfdNode base; ///< 0x10
 
+    virtual ~Node();
+    Node();
     void Finalize();
     void AttachChild(gfw::Node &node);
     static void DetachChild(gfw::Node &node);
@@ -17224,14 +17227,15 @@ public:
     void EvaluateLocalTransform();
 };
 }
-SIZE_ASSERT(gfw::Node, 304);
-OFFSET_ASSERT(gfw::Node, base, 0);
+SIZE_ASSERT(gfw::Node, 320);
+OFFSET_ASSERT(gfw::Node, m_unk8, 8);
+OFFSET_ASSERT(gfw::Node, base, 16);
 #endif
 
 #ifdef __cplusplus
 namespace gfw { 
 /// Size 0x250.
-class Actor
+class Actor : public Node
 {
 public:
     struct Fade;
@@ -17246,12 +17250,10 @@ public:
         u8 m_TargetAlpha; ///< 0xD
         u8 m_unke[2]; ///< 0xE
     };
-    void *m_pUnit; ///< 0x8
-    gfw::Node base; ///< 0x10
-    gfw::Actor_140_t *m_pMesh; ///< 0x140
-    gfw::Node *m_pTransform; ///< 0x148
-    gfw::Node *m_pTransformNode; ///< 0x150
-    s32 m_State; ///< 0x158
+    Resrc_t *m_pResrc; ///< 0x140
+    gfdMesh *m_pMesh; ///< 0x148
+    gfw::Node *m_pTransform; ///< 0x150
+    s32 m_TransformMask; ///< 0x158
     u8 unk15c[4]; ///< 0x15C
     gfw::Vec3 m_TranslateScale; ///< 0x160
     gfw::Vec3 m_TranslateBlendingScale; ///< 0x170
@@ -17366,12 +17368,10 @@ public:
 };
 }
 SIZE_ASSERT(gfw::Actor, 592);
-OFFSET_ASSERT(gfw::Actor, m_pUnit, 8);
-OFFSET_ASSERT(gfw::Actor, base, 16);
-OFFSET_ASSERT(gfw::Actor, m_pMesh, 320);
-OFFSET_ASSERT(gfw::Actor, m_pTransform, 328);
-OFFSET_ASSERT(gfw::Actor, m_pTransformNode, 336);
-OFFSET_ASSERT(gfw::Actor, m_State, 344);
+OFFSET_ASSERT(gfw::Actor, m_pResrc, 320);
+OFFSET_ASSERT(gfw::Actor, m_pMesh, 328);
+OFFSET_ASSERT(gfw::Actor, m_pTransform, 336);
+OFFSET_ASSERT(gfw::Actor, m_TransformMask, 344);
 OFFSET_ASSERT(gfw::Actor, unk15c, 348);
 OFFSET_ASSERT(gfw::Actor, m_TranslateScale, 352);
 OFFSET_ASSERT(gfw::Actor, m_TranslateBlendingScale, 368);
@@ -17417,23 +17417,6 @@ OFFSET_ASSERT(gfw::Actor::Fade, m_TargetTime, 8);
 OFFSET_ASSERT(gfw::Actor::Fade, m_StartAlpha, 12);
 OFFSET_ASSERT(gfw::Actor::Fade, m_TargetAlpha, 13);
 OFFSET_ASSERT(gfw::Actor::Fade, m_unke, 14);
-#endif
-
-#ifdef __cplusplus
-namespace gfw { 
-/// Size 0x18.
-struct Actor_140_t
-{
-    s64 m_Flags; ///< 0x0
-    u8 unk8[8]; ///< 0x8
-    u8 m_Status; ///< 0x10
-    u8 pad_11[7]; ///< 0x11
-};
-}
-SIZE_ASSERT(gfw::Actor_140_t, 24);
-OFFSET_ASSERT(gfw::Actor_140_t, m_Flags, 0);
-OFFSET_ASSERT(gfw::Actor_140_t, unk8, 8);
-OFFSET_ASSERT(gfw::Actor_140_t, m_Status, 16);
 #endif
 
 #ifdef __cplusplus
@@ -17651,65 +17634,6 @@ typedef struct gfwActorUnitState_tag
 SIZE_ASSERT(gfwActorUnitState, 17);
 OFFSET_ASSERT(gfwActorUnitState, unk0, 0);
 OFFSET_ASSERT(gfwActorUnitState, flags, 16);
-
-/// Size 0x10.
-typedef struct btlGuiDamageScopeNode_tag
-{
-    s64 pPrev; ///< 0x0
-    s64 pNext; ///< 0x8
-} btlGuiDamageScopeNode;
-SIZE_ASSERT(btlGuiDamageScopeNode, 16);
-OFFSET_ASSERT(btlGuiDamageScopeNode, pPrev, 0);
-OFFSET_ASSERT(btlGuiDamageScopeNode, pNext, 8);
-
-#ifdef __cplusplus
-namespace gfw { 
-/// Size 0x140.
-class CameraNode
-{
-public:
-    datUnit *m_pUnit; ///< 0x8
-    u8 m_unk10[24]; ///< 0x10
-    void *m_pLink; ///< 0x28
-    void *m_Weight; ///< 0x30
-    btlGuiDamageScopeNode *m_pNode; ///< 0x38
-    gfw::Matrix4 *m_pMatrix; ///< 0x40
-    void *m_pLinkTail; ///< 0x48
-    void *m_pNodeRef; ///< 0x50
-    s64 m_Flags; ///< 0x58
-    u8 m_unk60[64]; ///< 0x60
-    s64 m_Id; ///< 0xA0
-    u8 m_unka8[12]; ///< 0xA8
-    s32 m_Kind; ///< 0xB4
-    u8 m_unkb8[136]; ///< 0xB8
-
-    virtual ~CameraNode();
-};
-}
-SIZE_ASSERT(gfw::CameraNode, 320);
-OFFSET_ASSERT(gfw::CameraNode, m_pUnit, 8);
-OFFSET_ASSERT(gfw::CameraNode, m_unk10, 16);
-OFFSET_ASSERT(gfw::CameraNode, m_pLink, 40);
-OFFSET_ASSERT(gfw::CameraNode, m_Weight, 48);
-OFFSET_ASSERT(gfw::CameraNode, m_pNode, 56);
-OFFSET_ASSERT(gfw::CameraNode, m_pMatrix, 64);
-OFFSET_ASSERT(gfw::CameraNode, m_pLinkTail, 72);
-OFFSET_ASSERT(gfw::CameraNode, m_pNodeRef, 80);
-OFFSET_ASSERT(gfw::CameraNode, m_Flags, 88);
-OFFSET_ASSERT(gfw::CameraNode, m_unk60, 96);
-OFFSET_ASSERT(gfw::CameraNode, m_Id, 160);
-OFFSET_ASSERT(gfw::CameraNode, m_unka8, 168);
-OFFSET_ASSERT(gfw::CameraNode, m_Kind, 180);
-OFFSET_ASSERT(gfw::CameraNode, m_unkb8, 184);
-#endif
-
-/// Size 0x8.
-typedef struct gfwEffectNode_tag
-{
-    s64 pData; ///< 0x0
-} gfwEffectNode;
-SIZE_ASSERT(gfwEffectNode, 8);
-OFFSET_ASSERT(gfwEffectNode, pData, 0);
 
 #ifdef __cplusplus
 namespace btl { 

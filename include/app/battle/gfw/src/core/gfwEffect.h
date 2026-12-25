@@ -134,7 +134,7 @@ OFFSET_ASSERT(btlResrcHolder, m_unk10, 16);
 
 namespace gfw { 
 /// Size 0x170.
-class Effect
+class Effect : public Node
 {
 public:
     struct Fade;
@@ -145,20 +145,15 @@ public:
         f32 m_CurrentTime; ///< 0x4
         f32 m_TargetTime; ///< 0x8
         u8 m_StartAlpha; ///< 0xC
-        u8 m_unkd[3]; ///< 0xD
+        u8 m_TargetAlpha; ///< 0xD
+        u8 m_unke[2]; ///< 0xE
     };
-    u8 m_unk8[8]; ///< 0x8
-    gfw::Node base; ///< 0x10
-    gfdRGBA m_Color; ///< 0x140
-    gfw::Effect::Fade m_Fade; ///< 0x144
-    u8 m_AsyncRelease; ///< 0x154
-    u8 m_unk155[3]; ///< 0x155
-    s8 m_FadeAlpha; ///< 0x158
-    s8 m_FadeTarget; ///< 0x159
-    u8 m_unk15a[2]; ///< 0x15A
-    f32 m_FadeTime; ///< 0x15C
-    s8 m_IsActive; ///< 0x160
-    s8 m_IsStarted; ///< 0x161
+    gfdEPL *m_pEPL; ///< 0x140
+    gfdRGBA m_Color; ///< 0x148
+    gfw::Effect::Fade m_Fade; ///< 0x14C
+    f32 m_FadeDelay; ///< 0x15C
+    u8 m_AsyncRelease; ///< 0x160
+    u8 m_IsStarted; ///< 0x161
     u8 m_unk162[14]; ///< 0x162
 
     virtual ~Effect();
@@ -177,17 +172,11 @@ public:
 };
 }
 SIZE_ASSERT(gfw::Effect, 368);
-OFFSET_ASSERT(gfw::Effect, m_unk8, 8);
-OFFSET_ASSERT(gfw::Effect, base, 16);
-OFFSET_ASSERT(gfw::Effect, m_Color, 320);
-OFFSET_ASSERT(gfw::Effect, m_Fade, 324);
-OFFSET_ASSERT(gfw::Effect, m_AsyncRelease, 340);
-OFFSET_ASSERT(gfw::Effect, m_unk155, 341);
-OFFSET_ASSERT(gfw::Effect, m_FadeAlpha, 344);
-OFFSET_ASSERT(gfw::Effect, m_FadeTarget, 345);
-OFFSET_ASSERT(gfw::Effect, m_unk15a, 346);
-OFFSET_ASSERT(gfw::Effect, m_FadeTime, 348);
-OFFSET_ASSERT(gfw::Effect, m_IsActive, 352);
+OFFSET_ASSERT(gfw::Effect, m_pEPL, 320);
+OFFSET_ASSERT(gfw::Effect, m_Color, 328);
+OFFSET_ASSERT(gfw::Effect, m_Fade, 332);
+OFFSET_ASSERT(gfw::Effect, m_FadeDelay, 348);
+OFFSET_ASSERT(gfw::Effect, m_AsyncRelease, 352);
 OFFSET_ASSERT(gfw::Effect, m_IsStarted, 353);
 OFFSET_ASSERT(gfw::Effect, m_unk162, 354);
 SIZE_ASSERT(gfw::Effect::Fade, 16);
@@ -195,7 +184,8 @@ OFFSET_ASSERT(gfw::Effect::Fade, m_Type, 0);
 OFFSET_ASSERT(gfw::Effect::Fade, m_CurrentTime, 4);
 OFFSET_ASSERT(gfw::Effect::Fade, m_TargetTime, 8);
 OFFSET_ASSERT(gfw::Effect::Fade, m_StartAlpha, 12);
-OFFSET_ASSERT(gfw::Effect::Fade, m_unkd, 13);
+OFFSET_ASSERT(gfw::Effect::Fade, m_TargetAlpha, 13);
+OFFSET_ASSERT(gfw::Effect::Fade, m_unke, 14);
 
 extern "C" {
 gfw::Effect *gfwEffectCreate(u64 a0, u64 a1);

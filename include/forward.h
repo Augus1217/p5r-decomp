@@ -4970,7 +4970,6 @@ typedef struct btlGuiDamageRenderPackageA_tag btlGuiDamageRenderPackageA;
 typedef struct btlGuiDamageRenderPackageB_tag btlGuiDamageRenderPackageB;
 typedef struct btlGuiDamageRenderPackageC_tag btlGuiDamageRenderPackageC;
 typedef struct btlGuiDamageScopeBase_tag btlGuiDamageScopeBase;
-typedef struct btlGuiDamageScopeNode_tag btlGuiDamageScopeNode;
 typedef struct btlGuiDamageScratch_tag btlGuiDamageScratch;
 typedef struct btlGuiDamageTargetMerged_tag btlGuiDamageTargetMerged;
 typedef struct btlGuiDamageTargetStacked_tag btlGuiDamageTargetStacked;
@@ -13589,7 +13588,6 @@ typedef struct gfwActorUnitState_tag gfwActorUnitState;
 typedef struct gfwCameraParam_tag gfwCameraParam;
 typedef struct gfwCameraView_tag gfwCameraView;
 typedef struct gfwEffectNameListEntry_tag gfwEffectNameListEntry;
-typedef struct gfwEffectNode_tag gfwEffectNode;
 typedef struct gfwMemoryRet_5B5DC0_BC0_t_0_t gfwMemoryRet_5B5DC0_BC0_t_0_t;
 typedef struct gfwSceneLink_tag gfwSceneLink;
 typedef struct gfwSceneSubObject gfwSceneSubObject;
@@ -17130,7 +17128,6 @@ typedef class btlItemNodeListData_tag btlItemNodeListData;
 class btlItemPool;
 typedef class btlJoinListArgTag_tag btlJoinListArgTag;
 class btlLinkList;
-class btlMeshActor;
 class btlMsgDispatcher;
 class btlMsgSenderGame;
 class btlNaviTalkEncount;
@@ -17458,12 +17455,10 @@ class gfdRenderDevice;
 class gfdRingBuffer;
 class gfdVibrationGraph;
 namespace gfw { class Actor; }
-namespace gfw { struct Actor_140_t; }
 namespace gfw { struct Actor_1E0_t; }
 namespace gfw { struct Actor_1F8_t; }
 namespace gfw { struct Actor_1F8_t_0_t; }
 namespace gfw { class Camera; }
-namespace gfw { class CameraNode; }
 namespace gfw { struct Camera_0_t_38_t; }
 namespace gfw { struct Camera_0_t_D8_t; }
 namespace gfw { class Effect; }

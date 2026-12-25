@@ -6,11 +6,11 @@
 
 namespace gfw { 
 /// Size 0x150.
-class Camera : public CameraNode
+class Camera : public Node
 {
 public:
-    gfdCamera *m_pCamera; ///< 0x140
-    u8 m_unk140[8]; ///< 0x148
+    gfdCamera *m_pEntity; ///< 0x140
+    u8 m_unk148[8]; ///< 0x148
 
     virtual ~Camera();
     Camera();
@@ -34,8 +34,8 @@ public:
 };
 }
 SIZE_ASSERT(gfw::Camera, 336);
-OFFSET_ASSERT(gfw::Camera, m_pCamera, 320);
-OFFSET_ASSERT(gfw::Camera, m_unk140, 328);
+OFFSET_ASSERT(gfw::Camera, m_pEntity, 320);
+OFFSET_ASSERT(gfw::Camera, m_unk148, 328);
 
 /// Size 0x148.
 typedef struct gfwCameraParam_tag

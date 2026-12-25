@@ -50,17 +50,6 @@ OFFSET_ASSERT(btlFacialState, entryCount, 32);
 OFFSET_ASSERT(btlFacialState, lastIndex, 36);
 OFFSET_ASSERT(btlFacialState, lastTime, 40);
 
-/// Size 0x250.
-class btlMeshActor
-{
-public:
-    u8 m_unk8[584]; ///< 0x8
-
-    virtual ~btlMeshActor();
-};
-SIZE_ASSERT(btlMeshActor, 592);
-OFFSET_ASSERT(btlMeshActor, m_unk8, 8);
-
 extern "C" {
 void *btlFacialCreateFromID(u16 id);
 char btlFacialFileLoadCompleted(btlFacialHandle *a0);
