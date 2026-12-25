@@ -13,8 +13,6 @@ INCLUDE_ASM(itfMesManagerBindTaskRef);
 INCLUDE_ASM(btlInputListBuild);
 INCLUDE_ASM(btlSwitchBindingPush);
 INCLUDE_ASM(btlSpriteGetRect);
-#ifdef NON_MATCHING
-// 9/19 words differ
 void btlInputSwitchEnable(btlGuiAuthenticCommandAnimTbl2 *a0, s32 a1)
 {
     fldInputHandle **pHandles = a0->pHandles;
@@ -23,16 +21,11 @@ void btlInputSwitchEnable(btlGuiAuthenticCommandAnimTbl2 *a0, s32 a1)
         fldInputHandleEnable(pHandles[a1]);
     }
 }
-#else
-INCLUDE_ASM(btlInputSwitchEnable);
-#endif
 
 INCLUDE_ASM(btlInputSwitchDisable);
 INCLUDE_ASM(btlKeyhelpBuild);
 INCLUDE_ASM(btlSwitchListPush);
 INCLUDE_ASM(btlSpriteSlotFlush);
-#ifdef NON_MATCHING
-// 10/21 words differ
 void btlInputSlotEnable(btlGuiGunSelectCursorShow *a0, s32 a1)
 {
     btlSwitchEntry *pEntries = a0->pEntries;
@@ -42,12 +35,7 @@ void btlInputSlotEnable(btlGuiGunSelectCursorShow *a0, s32 a1)
     pEntries = a0->pEntries;
     fldInputHandleEnable(pEntries[a1].pRef);
 }
-#else
-INCLUDE_ASM(btlInputSlotEnable);
-#endif
 
-#ifdef NON_MATCHING
-// 10/21 words differ
 void btlInputSlotDisable(btlGuiGunSelectCursorHide *a0, s32 a1)
 {
     btlSwitchEntry *pEntries = a0->pEntries;
@@ -56,9 +44,6 @@ void btlInputSlotDisable(btlGuiGunSelectCursorHide *a0, s32 a1)
         fldInputHandleDisable(pEntries[a1].pRef);
     }
 }
-#else
-INCLUDE_ASM(btlInputSlotDisable);
-#endif
 
 INCLUDE_ASM(btlCtrlTopBind);
 INCLUDE_ASM(btlCtrlTopInputEnable);

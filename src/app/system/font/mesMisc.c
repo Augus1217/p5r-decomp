@@ -131,8 +131,6 @@ s32 mesGetSelectMessageResult(char Id)
     return mesMiscWork.selectNo[(u8)Id];
 }
 
-#ifdef NON_MATCHING
-// 10/12 words differ
 s32 mesMiscGetSlotValue(char slot)
 {
     if ((u8)slot > 7)
@@ -142,9 +140,6 @@ s32 mesMiscGetSlotValue(char slot)
     return mesMiscWork.selectState[(u8)slot];
 }
 
-#else
-INCLUDE_ASM(mesMiscGetSlotValue);
-#endif
 
 s32 mesMiscRequestSelect(u8 slot, s32 selectArg)
 {

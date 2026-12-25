@@ -75,15 +75,10 @@ void mesSetDataMessageAssist(void *pData)
 
 INCLUDE_ASM(mesAssistRequest);
 INCLUDE_ASM(mesAssistRequestSimple);
-#ifdef NON_MATCHING
-// 9/40 words differ
 s32 mesChkStateMessageAssist(void)
 {
     return list_getItemNum((ilist_s *)mesAssistList->pList);
 }
-#else
-INCLUDE_ASM(mesChkStateMessageAssist);
-#endif
 
 INCLUDE_ASM(mesChkStateMessageAssistEx);
 void mesResetMessageAssist(void)

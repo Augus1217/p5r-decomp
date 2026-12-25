@@ -20,15 +20,10 @@ void mesGreetingSetAssistValue(void *pData)
 
 INCLUDE_ASM(mesRequestMessageGreeting);
 INCLUDE_ASM(mesSetPosLastMessageGreeting);
-#ifdef NON_MATCHING
-// 9/40 words differ
 s32 mesChkStateMessageGreeting(void)
 {
     return list_getItemNum((ilist_s *)mesGreetingAssistList->pList);
 }
-#else
-INCLUDE_ASM(mesChkStateMessageGreeting);
-#endif
 
 INCLUDE_ASM(mesChkStateMessageGreetingEx);
 void mesResetMessageGreeting(void)

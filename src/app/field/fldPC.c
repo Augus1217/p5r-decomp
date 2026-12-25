@@ -135,8 +135,6 @@ char fldPCCheckCoverMoved(fldPCInfo_t *pPCInfo)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 5/12 words differ
 void fldPCSetStatusFlag(fldPCStatus *a0, bool a1)
 {
     if (a0->state == 1)
@@ -144,9 +142,6 @@ void fldPCSetStatusFlag(fldPCStatus *a0, bool a1)
         a0->flags = (a0->flags & ~0x40) | ((a1 & 1) ? 0x40 : 0);
     }
 }
-#else
-INCLUDE_ASM(fldPCSetStatusFlag);
-#endif
 
 #ifdef NON_MATCHING
 // 8/8 words differ
