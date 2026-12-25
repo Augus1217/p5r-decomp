@@ -12,8 +12,6 @@ btl::BossSae::~BossSae()
 }
 
 // D0 is emitted with the D1 definition
-#ifdef NON_MATCHING
-// 21/37 words differ
 void btl::BossSae::Initialize(btl::Package *pkg)
 {
     btl::Boss::Initialize(pkg);
@@ -31,30 +29,6 @@ void btl::BossSae::Initialize(btl::Package *pkg)
     m_StepNum = 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 21/37 words differ
-void btl::BossSae::Initialize(btl::Package *pkg)
-{
-    btl::Boss::Initialize(pkg);
-    datSetFlag(0x3000000A, 0);
-    pkg->m_Flags.LookAt = 0;
-    pkg->m_Flags.m_unkEncount |= 2;
-    if (pkg->m_EncountType == 832)
-    {
-        pkg->m_Flags.LookAt = 0;
-        pkg->m_Flags.Launcher = 0;
-        *(s16 *)&m_bLatch = 0;
-    }
-    pkg->m_Flags.ShakeCamera = 0;
-    pkg->m_Flags.m_unkDebug |= 0x20;
-    m_StepNum = 0;
-}
-#else
-INCLUDE_ASM(_ZN3btl7BossSae10InitializeEPNS_7PackageE);
-#endif
-
-#endif
 
 void btl::BossSae::CreateFormationFilename(btl::Package *pkg)
 {

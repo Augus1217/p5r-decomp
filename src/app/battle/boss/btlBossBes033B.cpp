@@ -15,17 +15,12 @@ void btlBossBes033B::Initialize(btl::Package *pkg)
     pkg->m_Flags.Launcher = 0;
 }
 
-#ifdef NON_MATCHING
-// 10/17 words differ
 void btlBossBes033B::CreateFormationFilename(btl::Package *pkg)
 {
     btl::Boss::CreateFormationFilename(pkg);
     pkg->m_Flags.m_unkEncount = pkg->m_Flags.m_unkEncount | 1;
     pkg->m_Flags.m_unkDebug = pkg->m_Flags.m_unkDebug & ~0x800;
 }
-#else
-INCLUDE_ASM(_ZN14btlBossBes033B23CreateFormationFilenameEPN3btl7PackageE);
-#endif
 
 INCLUDE_ASM(_ZN14btlBossBes033B9SortOrderEPN3btl7PackageEP19btlBossUnitList_tag);
 void btlBossBes033B::Finalize()

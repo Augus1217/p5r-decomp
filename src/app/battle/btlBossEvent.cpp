@@ -1,8 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/btlBossEvent.h"
 
-#ifdef NON_MATCHING
-// 5/18 words differ
 void btl::BossEvent::Initialize(btl::Package *pkg)
 {
     btl::Boss::Initialize(pkg);
@@ -11,36 +9,6 @@ void btl::BossEvent::Initialize(btl::Package *pkg)
     pkg->m_Flags.m_unkEncount = 2 | pkg->m_Flags.m_unkEncount;
 }
 
-#else
-#ifdef NON_MATCHING
-// 5/18 words differ
-void btl::BossEvent::Initialize(btl::Package *pkg)
-{
-    btl::Boss::Initialize(pkg);
-    m_bEventRun = 1;
-    m_bEventPending = 0;
-    m_bEventDone = 0;
-    pkg->m_Flags.m_unkEncount |= 2;
-}
-
-#else
-#ifdef NON_MATCHING
-// 6/28 words differ
-void btl::BossEvent::Initialize(btl::Package *pkg)
-{
-    btl::Boss::Initialize(pkg);
-    m_bEventRun = 1;
-    m_bEventPending = 0;
-    m_bEventDone = 0;
-    pkg->m_Flags.m_unkEncount |= 2;
-}
-#else
-INCLUDE_ASM(_ZN3btl9BossEvent10InitializeEPNS_7PackageE);
-#endif
-
-#endif
-
-#endif
 
 void btl::BossEvent::CreateFormationFilename(btl::Package *pkg)
 {

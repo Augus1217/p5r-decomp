@@ -4,16 +4,11 @@
 #include "app/data/datUnit.h"
 #include "app/battle/event/btlEventCutscene.h"
 
-#ifdef NON_MATCHING
-// 4/14 words differ
 void btl::BossTypeA::Initialize(btl::Package *pkg)
 {
     ((btl::Boss *)this)->btl::Boss::Initialize(pkg);
     pkg->m_Flags.m_unkEncount = pkg->m_Flags.m_unkEncount | 2;
 }
-#else
-INCLUDE_ASM(_ZN3btl9BossTypeA10InitializeEPNS_7PackageE);
-#endif
 
 void btl::BossTypeA::CreateFormationFilename(btl::Package* pkg)
 {
