@@ -19,6 +19,7 @@ void fclBankManagerSetStateFinish(s64 slot)
 {
     fclBankManagerSlots[1500 * (s16)slot] = 5;
 }
+
 #else
 INCLUDE_ASM(fclBankManagerSetStateFinish);
 #endif
@@ -32,6 +33,7 @@ bool fclBankManagerIsSlotLoaded(s64 slot)
 {
     return *(s32 *)&fclBankManagerSlots[1500 * (s16)slot + 260] != 0;
 }
+
 #else
 INCLUDE_ASM(fclBankManagerIsSlotLoaded);
 #endif
@@ -57,7 +59,44 @@ INCLUDE_ASM(itfBustupEffectInitParamList);
 INCLUDE_ASM(itfBustupLogAddCount);
 INCLUDE_ASM(fclBankManagerCreateData);
 INCLUDE_ASM(fldBustupParamReadRequest);
+#ifdef NON_MATCHING
+// 2/32 words differ
+s32 fldBustupParamReadCheck(void)
+{
+    fldBustupParamData *pParams = fldBustupParams;
+    s32 result;
+
+    if ((pParams->isLoaded & 1) != 0)
+    {
+        return 1;
+    }
+    if (pParams->pKeyTable == 0)
+    {
+        result = readCheckPakFile((soundWidgetPakFile *)pParams->pBustupParamPak);
+        if (result == 0)
+        {
+            return result;
+        }
+        fldBustupParamSetup();
+        pParams = fldBustupParams;
+    }
+    if (pParams->pEyePlayEntries == NULL)
+    {
+        result = readCheckPakFile((soundWidgetPakFile *)pParams->pEyePlayParamPak);
+        if (result == 0)
+        {
+            return result;
+        }
+        fldBustupEyePlayParamSetup();
+        pParams = fldBustupParams;
+    }
+    pParams->isLoaded |= 1;
+    return 1;
+}
+#else
 INCLUDE_ASM(fldBustupParamReadCheck);
+#endif
+
 INCLUDE_ASM(fldBustupParamSetup);
 INCLUDE_ASM(fldBustupEyePlayParamSetup);
 INCLUDE_ASM(fclBankManagerFindBustupEntry);

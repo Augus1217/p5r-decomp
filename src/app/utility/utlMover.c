@@ -2,8 +2,30 @@
 #include "app/utility/utlMover.h"
 #include "app/utility/utlList.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
+#ifdef NON_MATCHING
+// 1/28 words differ
+utlMoverWork_s *utlMoverCreateHandle(f32 a0)
+{
+    utlMoverWork_s *pMover = (utlMoverWork_s *)gfdMemAllocCore(48);
+
+    if (pMover)
+    {
+        gfdDevMemSetZero(pMover, 48);
+        pMover->Addr = pMover;
+        pMover->FrameRate = a0;
+        if (a0 > 1.1920929e-7f)
+        {
+            pMover->Flags |= 0x20000;
+        }
+    }
+    return pMover;
+}
+#else
 INCLUDE_ASM(utlMoverCreateHandle);
+#endif
+
 INCLUDE_ASM(utlMoverIsValidHandle);
 void utlMoverDestroyHandle__(utlMoverWork_s *a_hMover)
 {
@@ -16,7 +38,42 @@ void utlMoverDestroyHandle__(utlMoverWork_s *a_hMover)
 }
 
 INCLUDE_ASM(utlMoverReset);
+#ifdef NON_MATCHING
+// 7/36 words differ
+s32 utlMoverSetParam(utlMoverWork_s *a_hMover, u32 a_InterpParam, f32 a_TimeMax, s32 a_UserType)
+{
+    if (a_hMover == 0 || a_hMover->Addr != a_hMover)
+    {
+        return -1;
+    }
+    if ((u8)a_InterpParam > 2)
+    {
+        return -2;
+    }
+    if ((u8)a_InterpParam == 2)
+    {
+        if ((a_InterpParam & 0xF00) > 0x200)
+        {
+            return -3;
+        }
+        if ((a_InterpParam & 0xF000) > 0x2000)
+        {
+            return -4;
+        }
+    }
+    a_hMover->Flags = 1;
+    a_hMover->TimeAdd = 1.0f;
+    a_hMover->Ratio = 0.0f;
+    a_hMover->InterpParam = a_InterpParam;
+    a_hMover->TimeCount = 0.0f;
+    a_hMover->UserType = a_UserType;
+    a_hMover->TimeMax = fmaxf(a_TimeMax, 0.0f);
+    return 0;
+}
+#else
 INCLUDE_ASM(utlMoverSetParam);
+#endif
+
 #ifdef NON_MATCHING
 // 4/17 words differ
 s32 utlMoverSetParamLinear(utlMoverWork_s *a_hMover, f32 a_TimeMax, s32 a_UserType)
@@ -34,6 +91,7 @@ s32 utlMoverSetParamLinear(utlMoverWork_s *a_hMover, f32 a_TimeMax, s32 a_UserTy
     a_hMover->TimeMax = fmaxf(a_TimeMax, 0.0f);
     return 0;
 }
+
 #else
 INCLUDE_ASM(utlMoverSetParamLinear);
 #endif
@@ -115,7 +173,24 @@ f32 utlMoverGetRatio(utlMoverWork_s *a0)
     return 0.0f;
 }
 
-INCLUDE_ASM(utlMoverGetCalcRatio);
+f32 utlMoverGetCalcRatio(utlMoverWork_s *a0, f32 a1, f32 a2)
+{
+    f32 ratio = 0.0f;
+
+    if (a0 != 0 && a0->Addr == a0 && (a0->Flags & 1) != 0)
+    {
+        if ((a0->Flags & 3) == 1)
+        {
+            ratio = a0->Ratio;
+        }
+        else
+        {
+            ratio = 1.0f;
+        }
+    }
+    return (a2 - a1) * ratio + a1;
+}
+
 s32 utlMoverGetUserType(utlMoverWork_s *a_hMover)
 {
     if (a_hMover != 0 && a_hMover->Addr == a_hMover)
@@ -178,7 +253,32 @@ INCLUDE_ASM(utlMoverSetLoop);
 #endif
 
 INCLUDE_ASM(utlMoverAddItem);
+#ifdef NON_MATCHING
+// 1/24 words differ
+f32 utlMoverGetItemResult(utlMoverWork_s *a_hMover, u32 a_ItemID)
+{
+    utlListNodeWork_s *pNode;
+    utlListNodeGetData_ret_t *pData;
+    f32 result = 0.0f;
+
+    if (a_hMover != 0 && a_hMover->Addr == a_hMover && a_hMover->hCalcList != 0)
+    {
+        pNode = utlListGetNodeFromValue((utlListWork_s *)a_hMover->hCalcList, a_ItemID);
+        if (pNode != 0)
+        {
+            pData = utlListNodeGetData(pNode);
+            if (pData != 0)
+            {
+                result = *((f32 *)&pData->pPakFile + 1);
+            }
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(utlMoverGetItemResult);
+#endif
+
 void utlMoverSetNowTime(utlMoverWork_s *Mover, f32 NowTime)
 {
     s32 Flags;
@@ -234,6 +334,7 @@ f32 utlMoverCalcHermiteEaseIn(f32 a1)
     f32 cube = t * square;
     return (square * 3.0f - (cube + cube)) + ((cube - square) + (cube - square));
 }
+
 #else
 INCLUDE_ASM(utlMoverCalcHermiteEaseIn);
 #endif
@@ -256,5 +357,45 @@ void utlMoverUpdate_LINEAR(utlMoverWork_s *a_hMover)
     a_hMover->Ratio = a_hMover->TimeCount / a_hMover->TimeMax;
 }
 
-INCLUDE_ASM(utlMoverUpdate_STEP);
+void utlMoverUpdate_STEP(utlMoverWork_s *a_hMover)
+{
+    u32 interp = a_hMover->InterpParam;
+    s32 steps = interp >> 16;
+    f32 timeMax = a_hMover->TimeMax;
+
+    if (steps == 0 || steps >= (s32)timeMax)
+    {
+        a_hMover->Ratio = a_hMover->TimeCount / timeMax;
+        return;
+    }
+    if (interp < 0x20000)
+    {
+        a_hMover->Ratio = 1.0f;
+        return;
+    }
+    a_hMover->Ratio = (1.0f / (f32)steps) * (f32)((s32)(a_hMover->TimeCount / (timeMax / (f32)(steps - 1))) + 1);
+}
+
+#ifdef NON_MATCHING
+// 33/36 words differ
+void utlMoverUpdate_HERMITE(utlMoverWork_s *a_hMover)
+{
+    f32 t = a_hMover->TimeCount / a_hMover->TimeMax;
+    f32 clamped = 1.0f < t ? 1.0f : t;
+    f32 t2;
+    f32 t3;
+
+    if (t < 0.0f)
+    {
+        clamped = 0.0f;
+    }
+    t2 = clamped * clamped;
+    t3 = clamped * t2;
+    a_hMover->Ratio = s_TiltArray[(u16)a_hMover->InterpParam >> 12] * (t3 - t2)
+                    + ((t2 * 3.0f - (t3 + t3))
+                       + (s_TiltArray[(a_hMover->InterpParam >> 8) & 0xF] * (clamped + (t3 - (t2 + t2)))
+                          + ((((t3 + t3) - t2 * 3.0f) + 0.0f) + 1.0f) * 0.0f));
+}
+#else
 INCLUDE_ASM(utlMoverUpdate_HERMITE);
+#endif

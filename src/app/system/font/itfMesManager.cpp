@@ -14,7 +14,20 @@ INCLUDE_ASM(itfMesManagerDrawSelectFrame);
 INCLUDE_ASM(itfMsgSetSprite);
 INCLUDE_ASM(itfBacklogDrawWindow);
 INCLUDE_ASM(itfChatDrawWindow);
+#ifdef NON_MATCHING
+// 1/18 words differ
+char *itfMesManagerGetOffsetPtr(u32 *pOffset)
+{
+    if (*pOffset)
+    {
+        return (char *)pOffset + *pOffset;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(itfMesManagerGetOffsetPtr);
+#endif
+
 INCLUDE_ASM(itfMesManagerCreateWindowInput);
 INCLUDE_ASM(itfMesManagerSetRef);
 u32 *itfMesManagerReleaseRef(itfMesManagerWork *a0)
@@ -89,10 +102,46 @@ s32 itfMesMngResetPosWindow(void)
 
 INCLUDE_ASM(cmmCommand_MSG_BACKLOG_PAUSE_ON);
 INCLUDE_ASM(cmmCommand_MSG_BACKLOG_PAUSE_OFF);
-INCLUDE_ASM(itfMesManagerSetPendingId);
-INCLUDE_ASM(itfMesManagerSetPendingPage);
+void itfMesManagerSetPendingId(s32 id)
+{
+    itfMesManagerPending.msgId = id;
+    itfMesManagerPending.isPending = 1;
+}
+
+void itfMesManagerSetPendingPage(s32 page)
+{
+    itfMesManagerPending.pageNo = page;
+    itfMesManagerPending.isPending = 1;
+}
+
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 itfMesManagerGetPendingId(void)
+{
+    if (!itfMesManagerPending.isPending)
+    {
+        return 0;
+    }
+    return itfMesManagerPending.msgId;
+}
+#else
 INCLUDE_ASM(itfMesManagerGetPendingId);
+#endif
+
+#ifdef NON_MATCHING
+// 4/8 words differ
+s32 itfMesManagerGetPendingPage(void)
+{
+    if (itfMesManagerPending.isPending)
+    {
+        return itfMesManagerPending.pageNo;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(itfMesManagerGetPendingPage);
+#endif
+
 void itfMesMngPadModeOn(u32 padMode)
 {
     g_padmode |= padMode;
@@ -182,7 +231,16 @@ INCLUDE_ASM(itfMesManagerCountSelectLine);
 INCLUDE_ASM(itfMesManagerCreateMessageRequest);
 INCLUDE_ASM(itfMesManagerCopyText);
 INCLUDE_ASM(itfMesManagerGetMessageWidth);
+#ifdef NON_MATCHING
+// 9/12 words differ
+_FRQ *itfMesManagerCreateFrameDefault(u32 a1, u32 a2, u32 a3, char a4, u32 a5, u32 a6, s32 a7, f32 a8, f32 a9, f32 a10)
+{
+    return itfMesManagerCreateFrame(a1, a2, a3, a4, a5, a6, a7, nullptr, a8, a9, a10, 0, 0, 0);
+}
+#else
 INCLUDE_ASM(itfMesManagerCreateFrameDefault);
+#endif
+
 INCLUDE_ASM(itfCommitVarTable);
 INCLUDE_ASM(j_itfMesManagerSetFontGameData);
 INCLUDE_ASM(itfMesManagerReplaceLines);
@@ -202,7 +260,20 @@ void itfMesManagerNoop(void)
     }
 }
 
+#ifdef NON_MATCHING
+// 7/12 words differ
+void itfMesManagerDrawBacklog(void)
+{
+    if (itfBacklogDrawCheck())
+    {
+        return;
+    }
+    itfBacklogDrawEVENT(0);
+}
+#else
 INCLUDE_ASM(itfMesManagerDrawBacklog);
+#endif
+
 INCLUDE_ASM(itfMesMngBacklogDrawStart);
 void itfMesMngBacklogDrawEnd(void)
 {

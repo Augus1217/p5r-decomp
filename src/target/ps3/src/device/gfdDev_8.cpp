@@ -19,6 +19,7 @@ void gfdDevRenderStateResetAlphaStencil(gfdDeviceRenderStateAlphaStencil *a0)
     a0->stencilEnable = 0;
     a0->flags = flags | 0xC;
 }
+
 #else
 INCLUDE_ASM(gfdDevRenderStateResetAlphaStencil);
 #endif
@@ -47,14 +48,39 @@ void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *a0)
     a0->stateFlags |= 8;
     a0->stencilMaskBits = 0xFFFF0000000000LL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/8 words differ
+void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *a0)
+{
+    a0->stencilMask = 0;
+    a0->stencilMaskBits = 0xFFFF0000000000LL;
+    a0->stateFlags |= 8;
+}
 #else
 INCLUDE_ASM(gfdDevRenderStateResetStencilMask);
 #endif
 
 #endif
 
+#endif
+
 INCLUDE_ASM(gfdDevRenderStateApply);
-INCLUDE_ASM(gfdDevRenderStateSetAlphaTest);
+void gfdDevRenderStateSetAlphaTest(gfdDeviceRenderStateAlphaTest *a0, char a1, u16 a2, char a3)
+{
+    u8 enable = a1 & 1;
+    u8 func = a3 & 1;
+
+    if (a0->alphaEnable != enable || a0->alphaFunc != func || (u16)a0->alphaRef != a2)
+    {
+        a0->alphaEnable = enable;
+        a0->alphaFunc = func;
+        a0->alphaRef = a2;
+        a0->flags |= 4;
+    }
+}
+
 void gfdDevRenderStateSetStencilTestEnable(gfdDevStencilTestState *a0, char a1)
 {
     if (a0->stencilTestEnable != (a1 & 1))
@@ -93,8 +119,24 @@ void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *a0, s32 a1)
         a0->flags |= 2;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/12 words differ
+void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *a0, s32 a1)
+{
+    s32 diff = (a0->blendEnable == 0) ^ a1;
+
+    if ((diff & 1) == 0)
+    {
+        a0->blendEnable = a1 & 1;
+        a0->flags |= 2;
+    }
+}
 #else
 INCLUDE_ASM(gfdDevRenderStateSetBlendEnable);
+#endif
+
 #endif
 
 void gfdDevRenderStateSetBlendOp(gfdDevBlendOpState *a0, s16 a1, s16 a2)
@@ -149,6 +191,7 @@ void gfdDevConstantStateClearSkin(gfdDevSkinState *a0)
     a0->unk1e20 = 0;
     a0->unk1e60 = 0;
 }
+
 #else
 INCLUDE_ASM(gfdDevConstantStateClearSkin);
 #endif
@@ -220,6 +263,7 @@ void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *a0, s32 a1)
     a0->pAttrs = NULL;
     a0->pSlots = 0;
 }
+
 #else
 INCLUDE_ASM(gfdDevVertexFormatInit);
 #endif

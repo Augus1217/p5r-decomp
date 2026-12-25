@@ -1,12 +1,44 @@
 #include "include_asm.h"
 #include "app/sound/soundManager.h"
 #include "app/unknown/sndPlayer.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(soundManagerInitialize);
 INCLUDE_ASM(seqSndMng);
-INCLUDE_ASM(reqSndMngReadFile);
+void reqSndMngReadFile(soundManagerBank *read_type)
+{
+    soundManagerBankSlot *bank = soundManagerGetBank(read_type->bankId, NULL);
+
+    if (bank->entryCount != 0)
+    {
+        if (bank->entryCount != 3)
+        {
+            return;
+        }
+        freeSndMngReadFile(read_type->bankId);
+    }
+    j_memcpy_got(&bank->unk4[4], read_type, 0x230);
+    bank->entryCount = 1;
+}
+
 INCLUDE_ASM(soundManagerGetBank);
-INCLUDE_ASM(freeSndMngReadFile);
+char freeSndMngReadFile(s32 bankId)
+{
+    s32 slotIndex;
+    soundManagerBankSlot *bank = soundManagerGetBank(bankId, &slotIndex);
+
+    if (bank->entryCount == 0)
+    {
+        return 1;
+    }
+    if (bank->entryCount == 3 && freeAcbAwbAdx2(slotIndex) == 1)
+    {
+        bank->entryCount = 0;
+        return 1;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(setParamReadTypeAcb);
 INCLUDE_ASM(setParamReadTypeAcbAwb);
 char chkSndMngReadFile(s32 bankId)

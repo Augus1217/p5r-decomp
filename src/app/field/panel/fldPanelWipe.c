@@ -4,6 +4,17 @@
 #include "target/core/src/graphics/gfdMesh.h"
 #include "app/device/pakFile.h"
 #include "target/core/src/graphics/gfdTexture.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/graphics/gfdCamera.h"
+#include "app/system/shared/shdOt.h"
+#include "app/system/drawTask/drawTask.h"
+#include "app/camp/cmpPress.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "app/field/panel/fldPanelMng.h"
+#include "app/camp/cmpMain.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fldPanelStartLoad);
 INCLUDE_ASM(fldPanelModeGet);
@@ -85,6 +96,7 @@ s32 fldWipeTexPairUpdate(fldWipeTexPair *a0)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldWipeTexPairUpdate);
 #endif
@@ -121,8 +133,36 @@ INCLUDE_ASM(fldRotSpriteListDraw);
 INCLUDE_ASM(fldGetWipeKind);
 INCLUDE_ASM(fldPanelWipeMeshLoad);
 INCLUDE_ASM(fldPanelWipeIsReady);
-INCLUDE_ASM(fldCaptureUpdate_1);
+void fldCaptureUpdate_1(fldCaptureBuffer *a0, long double a1)
+{
+    gfdTexture *pTexture = (gfdTexture *)a0->pTexture;
+    if (pTexture == NULL)
+    {
+        u32 width = j_gfdDeviceGetWidthA();
+        pTexture = gfdTextureCreateBlank(width, j_gfdDeviceGetHeight(), 4, 16);
+        a0->pTexture = (s64)pTexture;
+    }
+    if ((a0->flags[0] & 1) == 0)
+    {
+        gfdRenderCaptureEx(87, pTexture, 0);
+        *(u16 *)a0->flags |= 1;
+    }
+}
+
+#ifdef NON_MATCHING
+// 10/20 words differ
+u64 *fldPanelEnqueue(fldPanelQueue *a0, f32 a1, u32 a2, char *a3, u32 a4)
+{
+    a0->timer = a1;
+    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
+    pPacket->pCallback = (s64)fldPanelDrawWipe;
+    pPacket->pData = (s64)a0;
+    return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
+}
+#else
 INCLUDE_ASM(fldPanelEnqueue);
+#endif
+
 INCLUDE_ASM(fldPanelDrawWipe);
 gfdMesh *fldWipeMeshClone(fldWipeMeshes *a0)
 {
@@ -132,7 +172,24 @@ gfdMesh *fldWipeMeshClone(fldWipeMeshes *a0)
     return result;
 }
 
+#ifdef NON_MATCHING
+// 15/248 words differ
+bool fldWipeMeshesReady(fldWipeMeshes *a0)
+{
+    bool result = false;
+    if (!a0->pMesh || (gfdMeshCheckPrepared((gfdMesh *)a0->pMesh) & 1) != 0)
+    {
+        if (!a0->pMeshCopy || (gfdMeshCheckPrepared((gfdMesh *)a0->pMeshCopy) & 1) != 0)
+        {
+            return true;
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldWipeMeshesReady);
+#endif
+
 INCLUDE_ASM(fldScnChangeSetupWipe);
 u16 *fldPanelStart_0(fldPanelStampRange *a0)
 {
@@ -147,17 +204,124 @@ bool fldPanelIsIdle_0(u8 * a1)
 }
 
 INCLUDE_ASM(fldPanelWipeUpdate);
-INCLUDE_ASM(fldPanelRelease);
-INCLUDE_ASM(fldPanelMeshSlotRelease);
+void fldPanelRelease(fldPanelMeshTextureSet *a0)
+{
+    fldPanelMeshSlotRelease(&a0->slotA);
+    fldPanelMeshSlotRelease(&a0->slotB);
+    gfdCamera *pCamera = gfdSceneGetCamera((gfdScene *)gfdRenderGetState(1));
+    gfdCameraCopy(pCamera, gfdSceneGetCamera((gfdScene *)gfdRenderGetState(0)));
+    if (a0->pTexture)
+    {
+        gfdTextureRelease((gfdTexture *)a0->pTexture);
+        a0->pTexture = 0;
+    }
+}
+
+void fldPanelMeshSlotRelease(fldPanelMeshSlot *a0)
+{
+    if (a0->flags)
+    {
+        gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(1), &a0->pMesh->object);
+        gfdMeshSetNode(a0->pMesh, NULL);
+        if (a0->pNode)
+        {
+            gfdNodeDetachChild(a0->pNode);
+            gfdNodeReleaseDelayed(a0->pNode);
+            a0->pNode = NULL;
+        }
+        a0->flags = 0;
+    }
+    if (a0->pMesh)
+    {
+        gfdMeshReleaseDelayed(a0->pMesh);
+        a0->pMesh = NULL;
+    }
+}
+
 bool fldWipeStepReady(fldWipeStep *a0)
 {
     return (u16)a0->step > 1;
 }
 
 INCLUDE_ASM(fldGetMenuWipeId);
-INCLUDE_ASM(fldMenuCaptureUpdate);
+void fldMenuCaptureUpdate(fldMenuCapture *a0, long double a1)
+{
+    gfdTexture *pTexture = (gfdTexture *)a0->pTexture;
+    if (pTexture == NULL)
+    {
+        u32 width = j_gfdDeviceGetWidthA();
+        pTexture = gfdTextureCreateBlank(width, j_gfdDeviceGetHeight(), 4, 16);
+        a0->pTexture = (s64)pTexture;
+    }
+    if ((a0->flags & 0x400) == 0)
+    {
+        gfdRenderCaptureEx(87, pTexture, 0);
+        a0->flags |= 0x400;
+    }
+}
+
 INCLUDE_ASM(fldMenuTextureDraw);
 INCLUDE_ASM(fldMenuRenderStateSet);
 INCLUDE_ASM(fldPanelDrawQuad);
+#ifdef NON_MATCHING
+// 8/20 words differ
+u64 *fldDrawSubmit(fldDrawSubmitTask *a0, f32 a1, u32 a2, char *a3, u32 a4)
+{
+    a0->time = a1;
+    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
+    pPacket->pCallback = (s64)fldDrawTaskFunc;
+    pPacket->pData = (s64)a0;
+    return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
+}
+#else
 INCLUDE_ASM(fldDrawSubmit);
+#endif
+
+#ifdef NON_MATCHING
+// 36/52 words differ
+bool fldPanelWipeInit(fldPanelWipe *a0, s64 *a1)
+{
+    a0->pBgMesh = (s64)gfdMeshLoadAsyncFromFile("field/panel/wipe/dungeon/wipe_c0001_100_bg.GMD");
+    a0->pNode = (s64)gfdNodeCreate();
+    a0->pWipeAux = (s64)gfdMeshCloneAsync((gfdMesh *)j_cmpBGGetModelMesh());
+    if (a0->pBlankTexture)
+    {
+        if (a0->pWipeTexture)
+        {
+            bool result = fldPnlMngExists();
+            if (result)
+            {
+                a0->flags |= 0x40;
+            }
+            return result;
+        }
+    }
+    else
+    {
+        u32 width = j_gfdDeviceGetWidthA();
+        a0->pBlankTexture = (s64)gfdTextureCreateBlank(width, j_gfdDeviceGetHeight(), 4, 16);
+        if (a0->pWipeTexture)
+        {
+            bool result = fldPnlMngExists();
+            if (result)
+            {
+                a0->flags |= 0x40;
+            }
+            return result;
+        }
+    }
+    u32 size = fldWipeTextureWorkSize();
+    void *pWork = gfdMemAllocCore(size);
+    a0->pWipeTexture = (s64)pWork;
+    gfdDevMemSetZero(pWork, size);
+    fldWipeTextureCreateNoBlank((fldWipeTexture *)a0->pWipeTexture);
+    bool result = fldPnlMngExists();
+    if (result)
+    {
+        a0->flags |= 0x40;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldPanelWipeInit);
+#endif

@@ -65,8 +65,51 @@ void fldMissionAcceSlideUpdate(fldMissionAcceSlide *a0, f32 a1)
 advance:
     a0->timer = a0->timer + a1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 30/76 words differ
+void fldMissionAcceSlideUpdate(fldMissionAcceSlide *a0, f32 a1)
+{
+    char found[4];
+    f32 timer;
+
+    if (a0->phase == 2) {
+        return;
+    }
+    if (a0->phase == 1) {
+        timer = a0->timer;
+    } else {
+        if (a0->phase != 0 || a0->timer + 0.0001f < a0->duration) {
+            goto advance;
+        }
+        a0->phase = 1;
+        a0->timer = 0.0f;
+        timer = 0.0f;
+    }
+    if ((s32)(timer * 3000.0f) % 100 > 98) {
+        timer = timer + 0.001f;
+    }
+    s32 frame = (s32)(timer * 30.0f);
+    if (a0->mode == 2) {
+        fldSplineKeySample((fldFadeParam *)a0->pOrder, frame, (fldFadeTarget *)&a0->slidePos, found);
+        if (found[0] == 0) {
+            goto advance;
+        }
+    } else {
+        a0->slidePos = fldMissionAcceOrderFindKey((fldMissionAcceOrder *)a0->pOrder, frame, found);
+        if (found[0] == 0) {
+            goto advance;
+        }
+    }
+    a0->phase = 2;
+advance:
+    a0->timer = a0->timer + a1;
+}
 #else
 INCLUDE_ASM(fldMissionAcceSlideUpdate);
+#endif
+
 #endif
 
 s32 fldTimeToFrame30(f32 a1)
@@ -122,8 +165,44 @@ void fldTweenResetAll(fldMissionAcceTween *a0)
     a0->unk3c[2] = 0;
     a0->unk3c[3] = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/12 words differ
+void fldTweenResetAll(fldMissionAcceTween *a0)
+{
+    a0->state = 2;
+    a0->stepNo = 0;
+    a0->phase = 0;
+    a0->isReversed = 0;
+    a0->isActive = 0;
+    a0->curY = 0.0f;
+    a0->tweenDur = 0.0f;
+    a0->tweenTime = 0.0f;
+    a0->tweenElapsed = 0.0f;
+    a0->easeT = 0.0f;
+    a0->startX = 0.0f;
+    a0->endX = 0.0f;
+    a0->curX = 0.0f;
+    a0->unk2c[0] = 0;
+    a0->unk2c[1] = 0;
+    a0->unk2c[2] = 0;
+    a0->unk2c[3] = 0;
+    a0->startY = 0.0f;
+    a0->unk34[0] = 0;
+    a0->unk34[1] = 0;
+    a0->unk34[2] = 0;
+    a0->unk34[3] = 0;
+    a0->endY = 0.0f;
+    a0->unk3c[0] = 0;
+    a0->unk3c[1] = 0;
+    a0->unk3c[2] = 0;
+    a0->unk3c[3] = 0;
+}
 #else
 INCLUDE_ASM(fldTweenResetAll);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -146,6 +225,7 @@ void royalAwardUpdate(gameTweenValue *a0, f32 a1)
     a0->pCallback = 0;
     a0->timeLeft = 0;
 }
+
 #else
 INCLUDE_ASM(royalAwardUpdate);
 #endif
@@ -168,6 +248,7 @@ void fldTweenRecordCopy(fldTweenRecord *a0, u32 *a1)
     a0->valE = a1[0];
     a0->param = a1[1];
 }
+
 #else
 INCLUDE_ASM(fldTweenRecordCopy);
 #endif

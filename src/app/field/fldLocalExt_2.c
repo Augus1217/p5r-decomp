@@ -1,7 +1,12 @@
 #include "include_asm.h"
 #include "app/field/fldLocalExt_2.h"
+#include "app/shared/shdPersona.h"
 
-INCLUDE_ASM(fldLocalCheckCoverEnable);
+bool fldLocalCheckCoverEnable(gfdTask *a1)
+{
+    return (a1->workData[1].field_7cc0 & 3) == 1;
+}
+
 INCLUDE_ASM(fldLocalSearchUnit);
 INCLUDE_ASM(fldEnemyCheckAnyAlert);
 INCLUDE_ASM(fldLocalStopTimer);

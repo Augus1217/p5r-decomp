@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/system/font/itfChat.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(itfChatGetPadHandle);
 INCLUDE_ASM(itfChatPadInit);
@@ -11,7 +13,30 @@ INCLUDE_ASM(itfChatBubbleUpdate);
 INCLUDE_ASM(itfChatMessageCheckRepeat);
 INCLUDE_ASM(itfChatDrawCheck);
 INCLUDE_ASM(itfChatEffectInit);
-INCLUDE_ASM(itfChatEffectSetParam);
+s16 *itfChatEffectSetParam(itfChatItemParam *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8)
+{
+    f32 timer;
+
+    a0->posX = (f32)a1;
+    a0->posY = (f32)a2;
+    a0->sizeY = (f32)a4;
+    a0->uvLeft = (f32)a5;
+    a0->uvTop = (f32)a6;
+    timer = (f32)a8;
+    a0->uvBottom = (f32)a8;
+    a0->state = 0;
+    *(u64 *)a0->unk3c = 0;
+    a0->flags |= 1;
+    a0->uvRight = (f32)a7;
+    if (!((f32)a3 < (f32)a8))
+    {
+        timer = (f32)a3;
+    }
+    a0->sizeX = (f32)a3;
+    a0->timer = timer;
+    return &a0->flags;
+}
+
 INCLUDE_ASM(itfChatSetEntryId);
 INCLUDE_ASM(itfChatLoadPhotoTexture);
 INCLUDE_ASM(itfChatBubbleRandomShake);

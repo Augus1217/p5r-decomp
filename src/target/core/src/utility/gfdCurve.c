@@ -59,6 +59,7 @@ void gfdCurve4RebuildPointTableBezier(gfdCurve4 *pCurve4)
         pCurve4->table[i] = (s32)(value * 65535.0f);
     }
 }
+
 #else
 INCLUDE_ASM(gfdCurve4RebuildPointTableBezier);
 #endif

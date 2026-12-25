@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/system/itfStaff.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
+#include "app/data/datGlobal.h"
 
 s64 itfStaffRollTableGetString(itfStaffRollStringTable *a0, s32 a1)
 {
@@ -50,8 +53,24 @@ s32 itfStaffRollResourcesIsDone(void)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 itfStaffRollResourcesIsDone(void)
+{
+    itfStaffRollResources_t *pResources = (itfStaffRollResources_t *)itfStaffRollResources;
+
+    if (pResources)
+    {
+        return pResources->flags & 1;
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(itfStaffRollResourcesIsDone);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfStaffRollResourcesFree);
@@ -139,8 +158,61 @@ s64 itfStaffRollTaskStartDefault(gfdTask *a0)
     return itfStaffRollTaskStart(a0, 0, 1);
 }
 
+#ifdef NON_MATCHING
+// 4/24 words differ
+s32 itfStaffRollProcGetFlag(void)
+{
+    gfdTask_tag_48_t *pWork;
+
+    if (gfdTaskFindByName("fldStaffRollProc") == NULL)
+    {
+        return 0;
+    }
+    pWork = gfdTaskFindByName("fldStaffRollProc")->workData;
+    return pWork && pWork[7].field_2c5c != 0;
+}
+#else
 INCLUDE_ASM(itfStaffRollProcGetFlag);
+#endif
+
 INCLUDE_ASM(itfStaffRollTaskStartSnapshotA);
 INCLUDE_ASM(itfStaffRollTaskStartSnapshotB);
 INCLUDE_ASM(subFlagsSave);
+#ifdef NON_MATCHING
+// 2/64 words differ
+s32 subFlagsRestore(void)
+{
+    if (gfdTaskFindByName("fldStaffRollProc"))
+    {
+        return 1;
+    }
+    if (subFlagSnapshot.state == 1)
+    {
+        subFlagSnapshot.state = 0;
+        datSetFlag(162, 0);
+        datSetFlag(163, 0);
+        datSetFlag(164, 0);
+        datSetFlag(165, 0);
+        if (subFlagSnapshot.flagBits & 1)
+        {
+            datSetFlag(162, 1);
+        }
+        if (subFlagSnapshot.flagBits & 2)
+        {
+            datSetFlag(163, 1);
+        }
+        if (subFlagSnapshot.flagBits & 4)
+        {
+            datSetFlag(164, 1);
+        }
+        if (subFlagSnapshot.flagBits & 8)
+        {
+            datSetFlag(165, 1);
+        }
+        subFlagSnapshot.flagBits = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(subFlagsRestore);
+#endif

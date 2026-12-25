@@ -8,6 +8,14 @@
 #include "app/battle/gfw/src/core/gfwEffect.h"
 #include "app/battle/talk/btlTalk.h"
 #include "app/community/cmmMiscComplete.h"
+#include "target/core/src/btlDungeon.h"
+#include "app/sound/soundApp.h"
+#include "app/data/datGlobal.h"
+#include "app/data/datTable.h"
+#include "app/battle/btlUnit.h"
+#include "app/battle/talk/btlTalk.h"
+#include "app/battle/gfw/src/core/gfwCamera.h"
+#include "app/battle/gfw/src/core/gfwScene.h"
 
 INCLUDE_ASM(_ZN3btl7PackageC1Ev);
 s64 btl::Package::InvalidReinforcementCount()
@@ -156,7 +164,16 @@ INCLUDE_ASM(btlPackageCutsceneRefAssign);
 INCLUDE_ASM(btlPackageSkillRefAssign);
 INCLUDE_ASM(btlPackageTimelineRefAssign);
 INCLUDE_ASM(btlPackageAnimationRefAssign);
-INCLUDE_ASM(_ZN3btl7Package12AttachCameraEv);
+void btl::Package::AttachCamera()
+{
+    if (m_spCamera.m_p->GetParent() == nullptr && m_spScene.m_p != nullptr && m_spCamera.m_p != nullptr)
+    {
+        m_spCamera.m_p->CopyCurrentSceneCamera(0);
+        m_spScene.m_p->GetRootNode()->AttachChild(*m_spCamera.m_p);
+        m_spScene.m_p->SetCamera(*m_spCamera.m_p);
+    }
+}
+
 #ifdef NON_MATCHING
 // 18/19 words differ
 void btl::Package::ShakeCameraStart(camShakeType type, f32 scale, f32 speed, f32 time)
@@ -177,8 +194,32 @@ void btl::Package::ShakeCameraStart(camShakeType type, f32 scale, f32 speed, f32
     m_ShakeSpeedTo = speed;
     m_ShakeSpeedStep = 0.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 17/19 words differ
+void btl::Package::ShakeCameraStart(camShakeType type, f32 scale, f32 speed, f32 time)
+{
+    m_ShakeId = type;
+    m_ShakeState = 1;
+    m_ShakeTimer = 0;
+    m_ShakeScaleFrom = m_ShakeScaleCur;
+    m_ShakeScale = 0;
+    m_ShakeDuration = time;
+    m_ShakeScaleTo = scale;
+    m_ShakeScaleStep = 0;
+    m_IsShaking = 1;
+    m_ShakeElapsed = 0;
+    m_ShakePhase = 0;
+    m_ShakeSpeedFrom = m_ShakeSpeed;
+    m_ShakeTime = time;
+    m_ShakeSpeedTo = speed;
+    m_ShakeSpeedStep = 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl7Package16ShakeCameraStartE12camShakeTypefff);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -200,8 +241,32 @@ void btl::Package::ShakeCameraStop(f32 time)
     m_ShakeSpeedTo = 0.0f;
     m_ShakeSpeedStep = 0.0f;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/17 words differ
+void btl::Package::ShakeCameraStop(f32 time)
+{
+    m_ShakeState = 1;
+    m_ShakeTimer = 0;
+    m_ShakeScaleFrom = m_ShakeScaleCur;
+    m_ShakeScale = 0;
+    m_ShakeDuration = time;
+    m_ShakeScaleTo = 0;
+    m_ShakeScaleStep = 0;
+    m_IsShaking = 1;
+    m_ShakeElapsed = 0;
+    m_ShakePhase = 0;
+    f32 speed = m_ShakeSpeed;
+    m_ShakeTime = time;
+    m_ShakeSpeedFrom = speed;
+    m_ShakeSpeedTo = 0;
+    m_ShakeSpeedStep = 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl7Package15ShakeCameraStopEf);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -227,8 +292,35 @@ s64 btl::Package::SetupChantSkill(s32 id, f32 scale, f32 speed, f32 duration, f3
     m_ShakeSpeedStep = 0.0f;
     return (s64)this;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/18 words differ
+s64 btl::Package::SetupChantSkill(s32 id, f32 scale, f32 speed, f32 duration, f32 time)
+{
+    m_ShakeId = id;
+    m_ShakeScaleCur = scale;
+    m_ShakeSpeed = speed;
+    m_ShakeState = 1;
+    m_ShakeTimer = 0;
+    m_ShakeDuration = duration;
+    m_ShakeScaleFrom = scale;
+    m_ShakeScale = 0;
+    m_ShakeScaleTo = 0;
+    m_ShakeScaleStep = 0;
+    m_IsShaking = 1;
+    m_ShakeElapsed = 0;
+    m_ShakePhase = 0;
+    m_ShakeTime = time;
+    m_ShakeSpeedFrom = speed;
+    m_ShakeSpeedTo = 0;
+    m_ShakeSpeedStep = 0;
+    return (s64)this;
+}
 #else
 INCLUDE_ASM(_ZN3btl7Package15SetupChantSkillEiffff);
+#endif
+
 #endif
 
 bool btl::Package::ExistsPlayerBlankPosition() const
@@ -345,7 +437,27 @@ s32 btl::Package::GetNextSerialId()
 
 INCLUDE_ASM(_ZN3btl7Package15GetLevelAverageEtj);
 INCLUDE_ASM(_ZN3btl7Package15GetParamAverageEttj);
-INCLUDE_ASM(_ZN3btl7Package10CreateTalkEv);
+s64 btl::Package::CreateTalk()
+{
+    if (m_pTalkState != nullptr)
+    {
+        return (s64)m_pTalkState;
+    }
+    if (m_EncountType == 645)
+    {
+        m_pTalkState = (btlTalkStateRef *)btlTalkCreateTutorialTalk(this, 0);
+    }
+    else if ((s32)m_SymbolResID == 2)
+    {
+        m_pTalkState = (btlTalkStateRef *)btlTalkCreateEnemyTalk(this, 0);
+    }
+    else
+    {
+        m_pTalkState = (btlTalkStateRef *)btlTalkCreate(this, 0);
+    }
+    return (s64)m_pTalkState;
+}
+
 INCLUDE_ASM(btlActionEndTurnSetFlag);
 INCLUDE_ASM(_ZN3btl7Package11DestroyTalkEv);
 void btlMissionListEnsure(btlMissionOwner *pOwner)
@@ -507,8 +619,24 @@ s32 btl::Package::IsPartyResourcesReleased()
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 36/140 words differ
+s32 btl::Package::IsPartyResourcesReleased()
+{
+    bool released = false;
+    if (!m_pResrcUnitA && !m_pResrcUnitB && !m_pResrcUnitC && !m_pResrcUnitD && !m_pResrcUnitE && !m_pResrcUnitF
+        && !m_pResrcUnitG && !m_pResrcUnitH && !m_pResrcUnitI)
+    {
+        released = m_pResrcUnitJ == nullptr;
+    }
+    return released;
+}
 #else
 INCLUDE_ASM(_ZN3btl7Package24IsPartyResourcesReleasedEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl7Package11SetPartyIDsEv);
@@ -572,8 +700,53 @@ s32 btlEventIsSpecial(btlPackageSpCameraView *pView)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/21 words differ
+s32 btlEventIsSpecial(btlPackageSpCameraView *pView)
+{
+    s32 result = 0;
+    switch (pView->mode)
+    {
+    case 0x304:
+    case 0x305:
+    case 0x306:
+    case 0x30A:
+    case 0x30E:
+    case 0x30F:
+    case 0x311:
+    case 0x312:
+    case 0x313:
+    case 0x314:
+    case 0x315:
+    case 0x33A:
+    case 0x348:
+    case 0x349:
+    case 0x34A:
+    case 0x34B:
+    case 0x34F:
+    case 0x351:
+    case 0x352:
+    case 0x358:
+    case 0x359:
+    case 0x35A:
+    case 0x367:
+        result = 1;
+        break;
+    default:
+        break;
+    }
+    if (pView->kind == 260)
+    {
+        return result | (pView->isOn == 1);
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(btlEventIsSpecial);
+#endif
+
 #endif
 
 INCLUDE_ASM(btlPartyChooseFusion);

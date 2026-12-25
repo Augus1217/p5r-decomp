@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldLmap.h"
+#include "app/utility/utlTableInfo.h"
+#include "app/field/panel/fldPanelMap.h"
 
 void fldLmapNoOp(void)
 {
@@ -32,6 +34,7 @@ s64 fldLmapStartWithFlag(s64 a1)
 {
     return fldLmapStart(a1, 0, 1);
 }
+
 #else
 INCLUDE_ASM(fldLmapStartWithFlag);
 #endif
@@ -51,7 +54,43 @@ INCLUDE_ASM(fldLmapSpotInit);
 INCLUDE_ASM(fldPanelLmapClearFlag);
 INCLUDE_ASM(fldLmapGetSelectId);
 INCLUDE_ASM(fldLmapCheckSpotTrophy);
-INCLUDE_ASM(_ZN7fldProcD1Ev);
+fldProc::~fldProc()
+{
+    if (m_pRef180)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRef180);
+    }
+    if (m_pRef178)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRef178);
+    }
+    if (m_pRef168)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRef168);
+    }
+    if (m_pRef158)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRef158);
+    }
+    if (m_pRef148)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRef148);
+    }
+    if (m_pRef140)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRef140);
+    }
+    if (m_pRef138)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRef138);
+    }
+    if (m_pRef130)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRef130);
+    }
+    fldPanelMapLmapRelease((u32 **)m_unk10);
+}
+
 INCLUDE_ASM(fldGameClassDelete);
 INCLUDE_ASM(fldPanelMapGetLmapData);
 INCLUDE_ASM(fldPanelMapLmapLoad);

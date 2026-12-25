@@ -75,7 +75,30 @@ s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/24 words differ
+s32 frTagFunc_BUSTUP_CLOSE(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    u8 *pText;
+    u32 pos;
+    u32 hi;
+    u8 lo;
+
+    if (frFontMode != 0)
+    {
+        return 0;
+    }
+    pos = pMsgInfo->pos;
+    pText = (u8 *)pMsgInfo->pText;
+    hi = pText[pos + 1];
+    lo = pText[pos] - 1;
+    fclBankManagerAddBustupRequest((s16)(((hi == 255) ? 0 : (hi << 8) - 256) & 0xFF00 | lo));
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_BUSTUP_CLOSE);
+#endif
+
 #endif
 
 INCLUDE_ASM(frTagFunc_EMOTION_ICON);
@@ -126,7 +149,27 @@ s32 frTagFunc_MONTH(s32 Code, frMsgInfo_t *pMsgInfo)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/32 words differ
+s32 frTagFunc_MONTH(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    char buf[8];
+    s32 mon = 0;
+    s32 day = 0;
+
+    if (frFontMode == 5 || frFontMode == 0)
+    {
+        cldCnvTotalToDayMon(cldGetCalDay(), &mon, &day);
+        j_sprintf_got(buf, "%d", mon);
+        frFontStateFlush((frFontDrawState *)pMsgInfo);
+        frFontAppendString((s64 *)buf, (frFontOutput *)pMsgInfo);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_MONTH);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -148,7 +191,27 @@ s32 frTagFunc_DAY(s32 Code, frMsgInfo_t *pMsgInfo)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/32 words differ
+s32 frTagFunc_DAY(s32 Code, frMsgInfo_t *pMsgInfo)
+{
+    char buf[8];
+    s32 mon = 0;
+    s32 day = 0;
+
+    if (frFontMode == 5 || frFontMode == 0)
+    {
+        cldCnvTotalToDayMon(cldGetCalDay(), &mon, &day);
+        j_sprintf_got(buf, "%d", day);
+        frFontStateFlush((frFontDrawState *)pMsgInfo);
+        frFontAppendString((s64 *)buf, (frFontOutput *)pMsgInfo);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(frTagFunc_DAY);
+#endif
+
 #endif
 
 INCLUDE_ASM(frTagFunc_WEEK);
@@ -219,7 +282,11 @@ INCLUDE_ASM(frFontSetMessageSkipResult);
 INCLUDE_ASM(frFontIdleStub);
 INCLUDE_ASM(frTagFunc_CMD);
 INCLUDE_ASM(frFontGetCharClass);
-INCLUDE_ASM(frFontGetParamByte);
+s32 frFontGetParamByte(frFontScriptReader *a0, s32 a1, char a2)
+{
+    return a0->pScript[(u32)(a0->scriptPos + a1)] - (a2 != 0);
+}
+
 INCLUDE_ASM(frMsgInfoGetParamWORD);
 INCLUDE_ASM(frFontGetParamPtr);
 void frFontAddParamOfs(frFontParamCtx *a0, s32 a1)
@@ -274,7 +341,17 @@ INCLUDE_ASM(frSetMessageSkip);
 INCLUDE_ASM(frGetStrWidth);
 INCLUDE_ASM(frFontGetLineWidth);
 INCLUDE_ASM(frFontSetPos);
-INCLUDE_ASM(frSetFontColorNo);
+void frSetFontColorNo(_FRQ *pFRQ, u8 ColorNo)
+{
+    for (; pFRQ != NULL; pFRQ = (_FRQ *)pFRQ->pNext)
+    {
+        for (frFontGlyphFade *pRun = (frFontGlyphFade *)pFRQ->pNodeHead; pRun != NULL; pRun = (frFontGlyphFade *)pRun->pNext)
+        {
+            pRun->unk1c[0] = ColorNo;
+        }
+    }
+}
+
 INCLUDE_ASM(frSetFontColorNo_Replace);
 void frSetFontColor(_FRQ *pFRQ, u32 Color)
 {
@@ -343,7 +420,17 @@ u16 frDisableMode(u16 Flag)
     return old;
 }
 
-INCLUDE_ASM(frFontSumNodeWidth);
+s32 frFontSumNodeWidth(frFontInfo *a0)
+{
+    u32 width = 0;
+
+    for (; a0; a0 = (frFontInfo *)a0->pNext)
+    {
+        width += a0->width;
+    }
+    return width;
+}
+
 s32 frDrawFontEx(_FRQ *pFRQ, u8 Effect)
 {
     return frDrawFontExParam(pFRQ, 0.0f, 0.0f, 0.0f, Effect, -1, 0);
@@ -402,7 +489,23 @@ INCLUDE_ASM(frSearchMessageTAG);
 INCLUDE_ASM(frFontSystemStart);
 INCLUDE_ASM(frFontGetMessageSize);
 INCLUDE_ASM(frFontQueueGetBounds);
+#ifdef NON_MATCHING
+// 8/12 words differ
+void frFontSwapEndian32(frFontWord32 *a0)
+{
+    u8 tmp;
+
+    tmp = a0->first;
+    a0->first = a0->fourth;
+    a0->fourth = tmp;
+    tmp = a0->second;
+    a0->second = a0->third;
+    a0->third = tmp;
+}
+#else
 INCLUDE_ASM(frFontSwapEndian32);
+#endif
+
 INCLUDE_ASM(frFontGetDataPtr);
 INCLUDE_ASM(frFontGetSizeWidthScaled);
 INCLUDE_ASM(frFontGetScaledCharWidth);
@@ -445,6 +548,7 @@ s32 frFontDraw_SJIS(f32 x, f32 y, f32 z, u32 rgba, char no, char style, char *ps
     frFontString_UTF8toDIC(pstr, buf, 128);
     return frFontDrawEx(x, y, z, rgba, no, style, buf, flag, data);
 }
+
 #else
 INCLUDE_ASM(frFontDraw_SJIS);
 #endif

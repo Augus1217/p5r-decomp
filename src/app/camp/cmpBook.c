@@ -32,6 +32,7 @@ s64 cmmCommand_CALL_BOOK_READ(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmmCommand_CALL_BOOK_READ);
 #endif

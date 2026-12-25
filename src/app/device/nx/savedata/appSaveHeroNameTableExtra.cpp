@@ -5,4 +5,7 @@ INCLUDE_ASM(_ZN25appSaveHeroNameTableExtra9SetBufferElm);
 INCLUDE_ASM(_ZN25appSaveHeroNameTableExtra7GetSizeEv);
 INCLUDE_ASM(_ZN25appSaveHeroNameTableExtra5StoreEv);
 INCLUDE_ASM(_ZN25appSaveHeroNameTableExtra4LoadEv);
-INCLUDE_ASM(_ZN25appSaveHeroNameTableExtra9HasBufferEv);
+bool appSaveHeroNameTableExtra::HasBuffer()
+{
+    return m_pBuffer != 0;
+}

@@ -18,7 +18,19 @@ void gfdShaderVertexRelease(gfdShaderVertexEntry *entry)
 }
 
 INCLUDE_ASM(gfdShaderInstanceRelease);
+#ifdef NON_MATCHING
+// 2/8 words differ
+void gfdShaderClear(void)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    pGlobal->gfdShaderCurVertex = NULL;
+    pGlobal->gfdShaderCurFragment = NULL;
+    gfdDeviceShaderClear();
+}
+#else
 INCLUDE_ASM(gfdShaderClear);
+#endif
+
 INCLUDE_ASM(gfdShaderVertexFind);
 INCLUDE_ASM(gfdShaderVertexRegist);
 INCLUDE_ASM(gfdShaderVertexCreate);
@@ -40,11 +52,30 @@ void gfdShaderSetProgram(u32 ot, gfdShaderVertexRef *shader)
     pPacket->pData = shader;
     gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
 }
+
 #else
 INCLUDE_ASM(gfdShaderSetProgram);
 #endif
 
+#ifdef NON_MATCHING
+// 2/20 words differ
+void gfdShaderSetVertex(void *pUnused, gfdShaderVertexRef *pRef)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    if (pGlobal->gfdShaderCurVertex != pRef) {
+        if (pRef != NULL) {
+            s64 vertexShader = pRef->vertexShader;
+            if (vertexShader != 0) {
+                gfdDevShaderStateSetVertexShader(vertexShader);
+            }
+        }
+        pGlobal->gfdShaderCurVertex = pRef;
+    }
+}
+#else
 INCLUDE_ASM(gfdShaderSetVertex);
+#endif
+
 INCLUDE_ASM(gfdShaderFragmentFind);
 INCLUDE_ASM(gfdShaderEntryCreate);
 INCLUDE_ASM(gfdShaderFragmentRegist);
@@ -71,6 +102,7 @@ void gfdShaderSetVariant(u32 ot, gfdShaderFragmentRef *shader)
     pPacket->pData = shader;
     gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
 }
+
 #else
 INCLUDE_ASM(gfdShaderSetVariant);
 #endif

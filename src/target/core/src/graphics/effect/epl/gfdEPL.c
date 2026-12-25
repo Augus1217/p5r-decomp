@@ -7,6 +7,11 @@
 #include "target/core/src/utility/gfdDelayedProc.h"
 #include "target/core/src/utility/gfdName.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/animation/gfdTimeLine.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/ps3/src/job/gfdThreadJob.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/graphics/gfdObject.h"
 
 #ifdef NON_MATCHING
 // 4/24 words differ
@@ -21,6 +26,7 @@ void gfdEPLReleaseDelayed(gfdEPL *pEPL)
         }
     }
 }
+
 #else
 INCLUDE_ASM(gfdEPLReleaseDelayed);
 #endif
@@ -35,12 +41,51 @@ void gfdEPLReleaseDelayedAsync(gfdEPL *pEPL)
         gfdDelayedProcEnqueue((gfdMesh *)pEPL, (u64)gfdEPLDestroy, delayFrame);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/20 words differ
+void gfdEPLReleaseDelayedAsync(gfdEPL *pEPL)
+{
+    if (!gfdAtomicDecrement(&pEPL->refCount)) {
+        u32 delayFrame = gfdDelayedProcGetDelayFrame();
+        gfdDelayedProcEnqueue((gfdMesh *)pEPL, (u64)gfdEPLDestroy, delayFrame);
+    }
+}
 #else
 INCLUDE_ASM(gfdEPLReleaseDelayedAsync);
 #endif
 
+#endif
+
 INCLUDE_ASM(gfdEPLDestroy);
+#ifdef NON_MATCHING
+// 21/36 words differ
+gfdEPL *gfdEPLClone(gfdEPL *pSrc)
+{
+    gfdEPL *pEPL = (gfdEPL *)gfdChipAllocCore(sizeof(gfdEPL));
+    gfdDevMemSetZero(pEPL, sizeof(gfdEPL));
+    gfdObjectInitialize(&pEPL->object, 7);
+    pEPL->dirty = 0;
+    pEPL->flags = 4;
+    pEPL->time = 0.0f;
+    pEPL->typeId = 0;
+    pEPL->leafArray = NULL;
+    pEPL->hierarchy = NULL;
+    pEPL->timeLine = NULL;
+    pEPL->rgba = gfdRGBAWhite;
+    pEPL->frequency = 1.0f;
+    pEPL->scale.x = 1.0f;
+    pEPL->scale.y = 1.0f;
+    pEPL->scale.z = 1.0f;
+    gfdAtomicIncrement(&pEPL->refCount);
+    gfdEPLCloneInside((gfdEPLCloneSrc *)pEPL, (gfdEPLCloneDst *)pSrc);
+    return pEPL;
+}
+#else
 INCLUDE_ASM(gfdEPLClone);
+#endif
+
 INCLUDE_ASM(gfdEPLCloneInside);
 INCLUDE_ASM(gfdEPLCreate);
 u32 gfdEPLAddRef(gfdEPL *pEPL)
@@ -67,8 +112,27 @@ void gfdEPLSetNode(gfdEPL *pEPL, gfdNode *pNode)
     }
     gfdObjectSetNode(&pEPL->object, pNode);
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/24 words differ
+void gfdEPLSetNode(gfdEPL *pEPL, gfdNode *pNode)
+{
+    gfdNode *pHierarchy = (gfdNode *)pEPL->hierarchy;
+    if (!pNode) {
+        if (gfdNodeGetParent(pHierarchy)) {
+            gfdNodeDetachChild((gfdNode *)pEPL->hierarchy);
+        }
+    } else {
+        pHierarchy->link.terminate = 1;
+        gfdNodeAttachChild(pNode, (gfdNode *)pEPL->hierarchy);
+    }
+    gfdObjectSetNode(&pEPL->object, pNode);
+}
 #else
 INCLUDE_ASM(gfdEPLSetNode);
+#endif
+
 #endif
 
 void gfdEPLApplyKey(gfdEPL * s64, gfdKeyTrack *)
@@ -88,6 +152,7 @@ void gfdEPLSetScale(gfdEPL *pEPL, _VmathVector3 *pScale)
     pEPL->scale.y = pScale->y;
     pEPL->scale.z = pScale->z;
 }
+
 #else
 INCLUDE_ASM(gfdEPLSetScale);
 #endif
@@ -101,7 +166,25 @@ INCLUDE_ASM(gfdEPLPlayerAdvance);
 INCLUDE_ASM(gfdEPLSyncUpdateJob);
 INCLUDE_ASM(gfdEPLUpdate);
 INCLUDE_ASM(gfdEPLRender);
-INCLUDE_ASM(gfdEPLReset);
+void gfdEPLReset(gfdEPL *pEPL)
+{
+    gfdEPL_tag_50_t *pArray = pEPL->leafArray;
+    if (pArray) {
+        s32 count = pArray->leafNum;
+        if (count >= 1) {
+            gfdEPLLeaf **ppLeaves = (gfdEPLLeaf **)pArray->pLeaves;
+            do {
+                gfdEPLLeaf *pLeaf = *ppLeaves++;
+                gfdEPLPartsReset((gfdEPLPartsRef *)pLeaf->parts);
+                count--;
+                pLeaf->color = -1;
+            } while (count);
+        }
+        pEPL->time = 0.0f;
+        pEPL->ref.count = 0;
+    }
+}
+
 INCLUDE_ASM(gfdEPLSetVisible);
 s32 gfdEPLIsVisible(gfdEPLParam *pEPL)
 {
@@ -146,13 +229,27 @@ char gfdEPLCheckLoop(gfdEPL *pEPL)
 {
     return pEPL->flags & 1;
 }
+
 #else
 INCLUDE_ASM(gfdEPLCheckLoop);
 #endif
 
 #endif
 
-INCLUDE_ASM(gfdEPLCheckEnd);
+char gfdEPLCheckEnd(gfdEPL *pEPL)
+{
+    f32 duration;
+
+    if (pEPL->flags & 1) {
+        return 0;
+    }
+    if (pEPL->timeLine == NULL) {
+        return 1;
+    }
+    duration = gfdTimeLineGetDuration((gfdTimeLine *)pEPL->timeLine);
+    return pEPL->time >= duration;
+}
+
 void gfdEPLSetSpeed(gfdEPL *pEPL, f32 speed)
 {
     pEPL->frequency = speed;
@@ -169,13 +266,45 @@ f32 gfdEPLGetScale(gfdEPLScaleState *a0)
 }
 
 INCLUDE_ASM(gfdEPLLoadAsyncJob);
+#ifdef NON_MATCHING
+// 21/36 words differ
+gfdEPL *gfdEPLStreamRead(gfdStream *pStream)
+{
+    gfdEPL *pEPL = (gfdEPL *)gfdChipAllocCore(sizeof(gfdEPL));
+    gfdDevMemSetZero(pEPL, sizeof(gfdEPL));
+    gfdObjectInitialize(&pEPL->object, 7);
+    pEPL->time = 0.0f;
+    pEPL->flags = 4;
+    pEPL->dirty = 0;
+    pEPL->typeId = 0;
+    pEPL->hierarchy = NULL;
+    pEPL->timeLine = NULL;
+    pEPL->leafArray = NULL;
+    pEPL->rgba = gfdRGBAWhite;
+    pEPL->frequency = 1.0f;
+    pEPL->scale.x = 1.0f;
+    pEPL->scale.y = 1.0f;
+    pEPL->scale.z = 1.0f;
+    gfdAtomicIncrement(&pEPL->refCount);
+    gfdEPLStreamReadInside(pStream, pEPL);
+    return pEPL;
+}
+#else
 INCLUDE_ASM(gfdEPLStreamRead);
+#endif
+
 INCLUDE_ASM(gfdEPLLoadAsync);
 INCLUDE_ASM(gfdEPLStreamReadJob);
 INCLUDE_ASM(gfdEPLLoadAsyncFromFile);
 INCLUDE_ASM(gfdEPLLoadAsyncFromFileJob);
 INCLUDE_ASM(gfdEPLLoadFromFile);
-INCLUDE_ASM(gfdEPLMarkDirty);
+void gfdEPLMarkDirty(gfdEPLObject *a0)
+{
+    if (a0->attrFlags & 0x10) {
+        a0->flags |= 0x80000000;
+    }
+}
+
 INCLUDE_ASM(gfdEPLStreamReadInside);
 INCLUDE_ASM(gfdEPLStreamWrite);
 char gfdEPLCheckPrepared(gfdEPL * pTexture)
@@ -200,12 +329,42 @@ void gfdEPLLeafRelease(gfdEPLLeaf *pLeaf)
 
 INCLUDE_ASM(gfdEPLLeafClone);
 INCLUDE_ASM(gfdEPLLeafApplyKey);
+#ifdef NON_MATCHING
+// 6/12 words differ
+void gfdEPLLeafSetVisible(gfdEPLLeaf *pLeaf, char visible)
+{
+    if (visible & 1) {
+        pLeaf->flags |= 4;
+    } else {
+        pLeaf->flags &= ~4;
+    }
+    gfdEPLPartsSetVisible((gfdEPLParts *)pLeaf->parts, visible & 1);
+}
+#else
 INCLUDE_ASM(gfdEPLLeafSetVisible);
+#endif
+
 INCLUDE_ASM(gfdEPLLeafUpdate);
 INCLUDE_ASM(gfdEPLLeafUpdateTransform);
-INCLUDE_ASM(gfdEPLLeafUpdateBillboardJob);
+void gfdEPLLeafUpdateBillboardJob(gfdJobWork *pWork)
+{
+    gfdEPLLeaf **ppLeaf = (gfdEPLLeaf **)pWork->userData;
+    u32 *pArgs = (u32 *)&pWork->userData[1];
+    f32 *pDelta = (f32 *)&pWork->userData[1];
+
+    gfdEPLLeafUpdateTransform(*ppLeaf, pArgs[2], pArgs[1]);
+    gfdEPLPartsUpdate((gfdEPLParts *)(*ppLeaf)->parts, *pDelta);
+    (*ppLeaf)->flags &= ~0x80000000;
+}
+
 INCLUDE_ASM(gfdEPLLeafStreamRead);
-INCLUDE_ASM(gfdEPLLeafStreamWrite);
+s32 gfdEPLLeafStreamWrite(gfdStream *pStream, gfdEPLLeaf *pLeaf)
+{
+    s32 size = gfdStreamWriteUInt32(pStream, pLeaf->flags);
+    size += gfdNameStreamWrite(pStream, &pLeaf->name);
+    return size + gfdEPLPartsStreamWrite(pStream, (gfdEPLParts *)pLeaf->parts);
+}
+
 INCLUDE_ASM(gfdEPLSetGlobalLight);
 gfdLight *gfdEPLGetGlobalLight(void)
 {

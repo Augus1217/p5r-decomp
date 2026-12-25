@@ -119,7 +119,36 @@ void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char ro
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/36 words differ
+void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+{
+    gfdPropertyChunk *pChunk;
+    gfdItemArrayNewEntry_ret_t *pEntry;
+    gfdNode *pChild;
+
+    if (pNode->link.terminate && !(root & 1))
+    {
+        return;
+    }
+    if (pNode->property)
+    {
+        pChunk = gfdPropertyFind((gfdProperty *)pNode->property, "fldDoorObject");
+        if (pChunk)
+        {
+            pEntry = gfdItemArrayNewEntry(pArray, 0);
+            *(s32 *)&pEntry->pEntry = pChunk->value;
+        }
+    }
+    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+    {
+        collectDoorHierarchyRecursive(pChild, pArray, 0);
+    }
+}
+#else
 INCLUDE_ASM(collectDoorHierarchyRecursive);
+#endif
+
 #endif
 
 gfdItemArray *fldPropertyGetBoxPropList(gfdNode *pNode)
@@ -231,6 +260,7 @@ void collectEncHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char roo
         collectEncHierarchyRecursive(pChild, pArray, 0);
     }
 }
+
 #else
 INCLUDE_ASM(collectEncHierarchyRecursive);
 #endif

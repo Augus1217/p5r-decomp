@@ -62,6 +62,7 @@ s64 evtFileAssetUpdateMovie(evtModelCommand *a0)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(evtFileAssetUpdateMovie);
 #endif
