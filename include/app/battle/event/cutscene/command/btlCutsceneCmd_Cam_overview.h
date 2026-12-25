@@ -14,9 +14,9 @@ public:
     gfw::Vec3 m_v3LookAt; ///< 0x70
 
     virtual ~CutsceneCmd_Cam_overview();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam_overview();
-    s64 Read(void **a0, btl::event::CutsceneDataHeader *a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_overview, 128);

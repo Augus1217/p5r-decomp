@@ -14,11 +14,11 @@ public:
     gfw::Vec3 m_v3LookAtBefore; ///< 0x70
 
     virtual ~CutsceneCmd_Cam_chant();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Cam_chant();
-    s64 Read(void **a0, btl::event::CutsceneDataHeader *a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_chant, 128);

@@ -22,9 +22,9 @@ public:
     f32 m_fInterpRate; ///< 0xCC
 
     virtual ~CutsceneCmd_Cam_lookHelperLine();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam_lookHelperLine();
-    void Read(void **a0, btl::event::CutsceneDataHeader *a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_lookHelperLine, 208);

@@ -12,11 +12,11 @@ public:
     u8 m_bFadeStarted; ///< 0x58
 
     virtual ~CutsceneCmd_Unit_state();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_state();
-    void Read(void **a_pData, btl::event::CutsceneDataHeader *a_pHeader);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_state, 96);

@@ -38,9 +38,9 @@ public:
     u8 m_nBrightness; ///< 0x61
 
     virtual ~CutsceneCmd_Env_brightImmediate();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Env_brightImmediate();
-    s64 Read(void **a0, btl::event::CutsceneDataHeader const*a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Env_brightImmediate, 104);

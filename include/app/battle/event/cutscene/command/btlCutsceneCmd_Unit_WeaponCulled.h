@@ -13,10 +13,10 @@ public:
     gfw::ObjectList<> m_listGunBefore; ///< 0x78
 
     virtual ~CutsceneCmd_Unit_WeaponCulled();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_WeaponCulled();
-    void Read(void **a0, btl::event::CutsceneDataHeader *a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_WeaponCulled, 152);

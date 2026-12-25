@@ -16495,9 +16495,9 @@ public:
     f32 m_fSupplyTime; ///< 0xD8
 
     virtual ~CutsceneCmd_Cam_Chara_look();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam_Chara_look();
-    void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
     f32 CalcCameraData(btl::event::CutsceneCmdPackage *a0, gfw::SmartPointer_btl::event::Area_ *a1, gfw::Point3 *a2, gfw::Point3 *a3);
 };
 } }
@@ -16517,9 +16517,9 @@ public:
     gfw::SmartPointer<btl::event::Area> m_spArea2; ///< 0xE0
 
     virtual ~CutsceneCmd_Cam_Chara_lookLine();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam_Chara_lookLine();
-    void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
     u64 *CalcCameraData(btl::event::CutsceneCmdPackage *a0, gfw::SmartPointer_btl::event::Area_ *a1, gfw::Point3 *a2, gfw::Point3 *a3);
 };
 } }
@@ -16567,9 +16567,9 @@ public:
     f32 m_nAddCountGoal; ///< 0xF0
 
     virtual ~CutsceneCmd_Cam_Chara_move();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Cam_Chara_move();
-    void Read(void **a0, btl::event::CutsceneDataHeader const*a3);
     f32 CalcCameraData(btl::event::CutsceneCmdPackage *a0, gfw::SmartPointer_btl::event::Area_ *a1, gfw::Point3 *a2, gfw::Point3 *a3);
 };
 } }
@@ -16839,69 +16839,6 @@ public:
 SIZE_ASSERT(btl::event::CutsceneCmd_Env_clearColor, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Env_clearColor, m_color, 88);
 #endif
-
-/// Size 0x4.
-union _F0855C99630D73C444EE8FFB262EB1AC
-{
-    u8 b[4]; ///< 0x0
-    s16 i16[2]; ///< 0x0
-    s32 i32[1]; ///< 0x0
-};
-SIZE_ASSERT(_F0855C99630D73C444EE8FFB262EB1AC, 4);
-OFFSET_ASSERT(_F0855C99630D73C444EE8FFB262EB1AC, b, 0);
-OFFSET_ASSERT(_F0855C99630D73C444EE8FFB262EB1AC, i16, 0);
-OFFSET_ASSERT(_F0855C99630D73C444EE8FFB262EB1AC, i32, 0);
-
-#ifdef __cplusplus
-namespace btl { namespace event { 
-/// Size 0xA0.
-class alignas(16) CutsceneCmd_Unit_plane : public CutsceneCmd_Base
-{
-public:
-    gfw::PointerList<> m_listResrc; ///< 0x58
-    u8 m_unk78[8]; ///< 0x78
-    gfw::Vec3 m_vDistance; ///< 0x80
-    gfw::RGBAByte m_color; ///< 0x90
-    f32 m_fScale; ///< 0x94
-
-    virtual ~CutsceneCmd_Unit_plane();
-    virtual bool IsReady() const;
-    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
-    virtual void AfterRun(btl::event::CutsceneCmdPackage *pPackage);
-    virtual void Reset(btl::event::CutsceneCmdPackage *a0);
-    virtual void AfterCall(btl::event::CutsceneCmdPackage *a0);
-    CutsceneCmd_Unit_plane();
-    void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
-    void Load();
-};
-} }
-SIZE_ASSERT(btl::event::CutsceneCmd_Unit_plane, 160);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_plane, m_listResrc, 88);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_plane, m_unk78, 120);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_plane, m_vDistance, 128);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_plane, m_color, 144);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_plane, m_fScale, 148);
-#endif
-
-/// Size 0x8.
-typedef struct btlCutsceneCmdEnvBrightDataHeader_tag
-{
-    _F0855C99630D73C444EE8FFB262EB1AC header; ///< 0x0
-    u8 unk4[4]; ///< 0x4
-} btlCutsceneCmdEnvBrightDataHeader;
-SIZE_ASSERT(btlCutsceneCmdEnvBrightDataHeader, 8);
-OFFSET_ASSERT(btlCutsceneCmdEnvBrightDataHeader, header, 0);
-OFFSET_ASSERT(btlCutsceneCmdEnvBrightDataHeader, unk4, 4);
-
-/// Size 0xC4.
-typedef struct btlCutsceneCmdEnvBrightStandstillArg_tag
-{
-    u8 unk0[192]; ///< 0x0
-    f32 brightOffset; ///< 0xC0
-} btlCutsceneCmdEnvBrightStandstillArg;
-SIZE_ASSERT(btlCutsceneCmdEnvBrightStandstillArg, 196);
-OFFSET_ASSERT(btlCutsceneCmdEnvBrightStandstillArg, unk0, 0);
-OFFSET_ASSERT(btlCutsceneCmdEnvBrightStandstillArg, brightOffset, 192);
 
 /// Size 0x2D8.
 struct Resrc_t
@@ -18108,6 +18045,18 @@ union _98941AE0DA0456EEDF8DECB24F052F31
 SIZE_ASSERT(_98941AE0DA0456EEDF8DECB24F052F31, 2);
 OFFSET_ASSERT(_98941AE0DA0456EEDF8DECB24F052F31, b, 0);
 OFFSET_ASSERT(_98941AE0DA0456EEDF8DECB24F052F31, i16, 0);
+
+/// Size 0x4.
+union _F0855C99630D73C444EE8FFB262EB1AC
+{
+    u8 b[4]; ///< 0x0
+    s16 i16[2]; ///< 0x0
+    s32 i32[1]; ///< 0x0
+};
+SIZE_ASSERT(_F0855C99630D73C444EE8FFB262EB1AC, 4);
+OFFSET_ASSERT(_F0855C99630D73C444EE8FFB262EB1AC, b, 0);
+OFFSET_ASSERT(_F0855C99630D73C444EE8FFB262EB1AC, i16, 0);
+OFFSET_ASSERT(_F0855C99630D73C444EE8FFB262EB1AC, i32, 0);
 
 /// Size 0x8.
 typedef struct btlCutsceneCmdUnitHandle_tag

@@ -14,10 +14,10 @@ public:
     f32 m_DamageValue; ///< 0x60
 
     virtual ~CutsceneCmd_Gui_damagePanel();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Gui_damagePanel();
-    void Read(void **a0, btl::event::CutsceneDataHeader *a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, 104);

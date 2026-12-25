@@ -30,3 +30,4 @@ fldSysMsgState_tag app/field/fldLocalShop
 fldBGObjTBoxOpenTaskWork_tag app/field/fldBGObj
 fldBGObjTaskState_tag app/field/fldBGObj
 gfw::ListItem app/battle/btlAction
+btlCutsceneHeaderParamBlend_tag app/battle/event/cutscene/command/btlCutsceneCmd_Env_hue

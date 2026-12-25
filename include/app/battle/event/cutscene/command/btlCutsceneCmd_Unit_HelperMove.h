@@ -13,9 +13,9 @@ public:
     u32 m_nHelperIDGoal; ///< 0xAC
 
     virtual ~CutsceneCmd_Unit_HelperMove();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Unit_HelperMove();
-    void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_HelperMove, 176);

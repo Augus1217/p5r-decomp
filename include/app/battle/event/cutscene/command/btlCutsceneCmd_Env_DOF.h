@@ -18,10 +18,10 @@ public:
     bool m_bParam; ///< 0x80
 
     virtual ~CutsceneCmd_Env_DOF();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Env_DOF();
-    void Read(void **a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Env_DOF, 136);

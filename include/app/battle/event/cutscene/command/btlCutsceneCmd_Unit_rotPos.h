@@ -15,10 +15,10 @@ public:
     gfw::ObjectList<gfw::Quat> m_listQuat; ///< 0x70
 
     virtual ~CutsceneCmd_Unit_rotPos();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_rotPos();
-    s64 Read(void **a0, btl::event::CutsceneDataHeader const*a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_rotPos, 144);

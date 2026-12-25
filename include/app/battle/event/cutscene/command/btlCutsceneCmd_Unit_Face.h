@@ -16,10 +16,10 @@ public:
     f32 m_fAnimSpeed; ///< 0x68
 
     virtual ~CutsceneCmd_Unit_Face();
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_Face();
-    s64 Read(void **a0, btl::event::CutsceneDataHeader const*a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_Face, 112);
@@ -28,16 +28,6 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Face, m_fBlend, 92);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Face, m_unk60, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Face, m_fStartTime, 100);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Face, m_fAnimSpeed, 104);
-
-/// Size 0x8.
-typedef struct btlAffectDamageValue_tag
-{
-    s32 value; ///< 0x0
-    u8 unk4[4]; ///< 0x4
-} btlAffectDamageValue;
-SIZE_ASSERT(btlAffectDamageValue, 8);
-OFFSET_ASSERT(btlAffectDamageValue, value, 0);
-OFFSET_ASSERT(btlAffectDamageValue, unk4, 4);
 
 /// Size 0x10.
 typedef struct btlCutsceneUnitPathMoveAnimAreaRefNode_tag
