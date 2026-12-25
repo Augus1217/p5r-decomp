@@ -1282,15 +1282,25 @@ sealed class HeaderWriter
             Reach(f.Type!.Element, f.Unit!, 0);
         foreach (var d in model.Data.Where(d => d.Unit is not null && d.Type is not null).OrderBy(d => order[d.Unit!]))
             Reach(d.Type!.Element, d.Unit!, 0);
-        while (queue.Count > 0)
+        Drain();
+        // A struct that only a global data symbol uses goes with that symbol's unit.
+        var unplaced = model.Data.Where(d => d.Unit is null && d.Type is not null).ToList();
+        model.PlaceData();
+        foreach (var d in unplaced.Where(d => d.Unit is not null).OrderBy(d => order[d.Unit!]))
+            Reach(d.Type!.Element, d.Unit!, 0);
+        Drain();
+        void Drain()
         {
-            var user = queue.Dequeue();
-            foreach (var scope in user.Scopes)
-                foreach (var member in scope.Members)
-                    if (member.Kind != MemberKind.Hole)
-                        Reach(member.Type.Element, user.Host!, 0);
-            foreach (var slot in model.SlotNames.GetValueOrDefault(user.Name) ?? [])
-                Reach(slot.Type.Element, user.Host!, 0);    // what the dropped _vtbl struct reached
+            while (queue.Count > 0)
+            {
+                var user = queue.Dequeue();
+                foreach (var scope in user.Scopes)
+                    foreach (var member in scope.Members)
+                        if (member.Kind != MemberKind.Hole)
+                            Reach(member.Type.Element, user.Host!, 0);
+                foreach (var slot in model.SlotNames.GetValueOrDefault(user.Name) ?? [])
+                    Reach(slot.Type.Element, user.Host!, 0);    // what the dropped _vtbl struct reached
+            }
         }
         void Reach(JsonElement expr, Unit host, int depth)
         {
