@@ -41,8 +41,6 @@ gfdCamera *gfdCameraCreate(void)
 INCLUDE_ASM(gfdCameraCreate);
 #endif
 
-#ifdef NON_MATCHING
-// 4/39 words differ
 void gfdCameraReleaseDelayed(gfdCamera *pCamera)
 {
     s32 delayFrame = gfdDelayedProcGetDelayFrame();
@@ -66,39 +64,7 @@ void gfdCameraReleaseDelayed(gfdCamera *pCamera)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/39 words differ
-void gfdCameraReleaseDelayed(gfdCamera *pCamera)
-{
-    s32 delayFrame = gfdDelayedProcGetDelayFrame();
-    if (gfdAtomicDecrement(&pCamera->ref.count) != 0) {
-        return;
-    }
-    if (delayFrame != 0) {
-        gfdDelayedProcQueue(pCamera, (void (*)(void *))gfdCameraDestroy, delayFrame);
-    } else {
-        if (pCamera->sync != NULL) {
-            if ((pCamera->flags & 1) != 0) {
-                pCamera->flags &= ~1;
-            } else {
-                gfdObjectReleaseDelayed((gfdObject *)pCamera->sync);
-            }
-        }
-        pCamera->sync = NULL;
-        gfdObjectSetNode(&pCamera->object, NULL);
-        gfdObjectSetNode(&pCamera->object, NULL);
-        gfdMemFree(pCamera);
-    }
-}
-#else
-INCLUDE_ASM(gfdCameraReleaseDelayed);
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 4/39 words differ
 void gfdCameraRelease(gfdCamera *pCamera)
 {
     s32 delayFrame = gfdDelayedProcGetDelayForceFrame();
@@ -122,36 +88,6 @@ void gfdCameraRelease(gfdCamera *pCamera)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/39 words differ
-void gfdCameraRelease(gfdCamera *pCamera)
-{
-    s32 delayFrame = gfdDelayedProcGetDelayForceFrame();
-    if (gfdAtomicDecrement(&pCamera->ref.count) != 0) {
-        return;
-    }
-    if (delayFrame != 0) {
-        gfdDelayedProcQueue(pCamera, (void (*)(void *))gfdCameraDestroy, delayFrame);
-    } else {
-        if (pCamera->sync != NULL) {
-            if ((pCamera->flags & 1) != 0) {
-                pCamera->flags &= ~1;
-            } else {
-                gfdObjectReleaseDelayed((gfdObject *)pCamera->sync);
-            }
-        }
-        pCamera->sync = NULL;
-        gfdObjectSetNode(&pCamera->object, NULL);
-        gfdObjectSetNode(&pCamera->object, NULL);
-        gfdMemFree(pCamera);
-    }
-}
-#else
-INCLUDE_ASM(gfdCameraRelease);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 20/36 words differ

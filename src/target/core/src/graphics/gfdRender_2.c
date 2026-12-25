@@ -50,8 +50,6 @@ INCLUDE_ASM(gfdRenderSetPointSize);
 INCLUDE_ASM(gfdRenderSetPointSizeOtPreCallback);
 INCLUDE_ASM(gfdRenderSetColorMask);
 INCLUDE_ASM(gfdRenderSetColorMaskOtPreCallback);
-#ifdef NON_MATCHING
-// 1/24 words differ
 void gfdRenderClearSurface(u32 prio, u32 mask)
 {
     if (mask)
@@ -65,25 +63,6 @@ void gfdRenderClearSurface(u32 prio, u32 mask)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/24 words differ
-void gfdRenderClearSurface(u32 prio, u32 mask)
-{
-    if (mask != 0) {
-        gfdRenderPacket *pkt = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
-        gfdRenderCmdInit(pkt);
-        pkt->pFunc = (void (*)(s64, s32))gfdRenderClearSurfaceOtPreCallback;
-        pkt->pNext = 0;
-        pkt->pData = mask;
-        gfdRenderOtLink(prio, (gfdRenderOt *)pkt);
-    }
-}
-#else
-INCLUDE_ASM(gfdRenderClearSurface);
-#endif
-
-#endif
 
 void gfdRenderClearSurfaceOtPreCallback(s64 a1, u32 *a2)
 {

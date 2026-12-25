@@ -36,8 +36,6 @@ void gfdResourcesEntryFree(gfdResourcesEntry *entry)
 }
 
 
-#ifdef NON_MATCHING
-// 7/39 words differ
 void gfdResourcesFreeDelayed(gfdResBuffer *pResBuffer)
 {
     s32 delay = gfdDelayedProcGetDelayFrame();
@@ -55,12 +53,7 @@ void gfdResourcesFreeDelayed(gfdResBuffer *pResBuffer)
     }
 }
 
-#else
-INCLUDE_ASM(gfdResourcesFreeDelayed);
-#endif
 
-#ifdef NON_MATCHING
-// 7/39 words differ
 void gfdResourcesFree(gfdResBuffer *pResBuffer)
 {
     s32 delay = gfdDelayedProcGetDelayForceFrame();
@@ -78,6 +71,3 @@ void gfdResourcesFree(gfdResBuffer *pResBuffer)
     }
 }
 
-#else
-INCLUDE_ASM(gfdResourcesFree);
-#endif

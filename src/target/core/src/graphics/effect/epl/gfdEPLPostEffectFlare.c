@@ -51,8 +51,6 @@ void gfdEPLPostEffectSetRenderBuffer(gfdEPLPostEffectRender_t *render, char enab
 INCLUDE_ASM(gfdEPLPostEffectSetRenderBuffer);
 #endif
 
-#ifdef NON_MATCHING
-// 5/21 words differ
 void gfdEPLPostEffectInstanceRelease(gfdEPLPostEffectInstance *instance)
 {
     s32 delay = gfdDelayedProcGetDelayForceFrame();
@@ -68,9 +66,6 @@ void gfdEPLPostEffectInstanceRelease(gfdEPLPostEffectInstance *instance)
     }
     gfdMemFree(instance);
 }
-#else
-INCLUDE_ASM(gfdEPLPostEffectInstanceRelease);
-#endif
 
 void gfdEffectNodeDestroy(gfdEffectNode *a1)
 {

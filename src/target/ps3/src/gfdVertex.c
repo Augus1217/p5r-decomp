@@ -44,8 +44,6 @@ INCLUDE_ASM(gfdVertexPoolAlloc);
 
 INCLUDE_ASM(gfdDevUploadConstantArrays);
 INCLUDE_ASM(gfdDeviceRenderDrawGamma);
-#ifdef NON_MATCHING
-// 9/9 words differ
 s64 *(*(*gfdCrowdJobSetup(s64 *(*(*result))(gfdEplJobArgs *), s64 *(*a1)(gfdEplJobArgs *))))(gfdEplJobArgs *)
 {
     u64 *slots = (u64 *)result;
@@ -55,9 +53,6 @@ s64 *(*(*gfdCrowdJobSetup(s64 *(*(*result))(gfdEplJobArgs *), s64 *(*a1)(gfdEplJ
     slots[3] = 0;
     return result;
 }
-#else
-INCLUDE_ASM(gfdCrowdJobSetup);
-#endif
 
 INCLUDE_ASM(gfdCrowdJobUpdate);
 s64 gfdFloatDiffToInt(f32 *a1, f32 *a2)

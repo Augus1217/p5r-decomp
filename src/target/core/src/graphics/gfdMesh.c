@@ -24,8 +24,6 @@ gfdMeshEmpty *gfdMeshEmptyCreate(void)
     return (gfdMeshEmpty *)pMesh;
 }
 
-#ifdef NON_MATCHING
-// 4/24 words differ
 void gfdMeshReleaseDelayed(gfdMesh *pMesh)
 {
     s32 delayFrame = gfdDelayedProcGetDelayFrame();
@@ -42,12 +40,7 @@ void gfdMeshReleaseDelayed(gfdMesh *pMesh)
     }
 }
 
-#else
-INCLUDE_ASM(gfdMeshReleaseDelayed);
-#endif
 
-#ifdef NON_MATCHING
-// 4/24 words differ
 void gfdMeshRelease(gfdMesh *pMesh)
 {
     s32 delayFrame = gfdDelayedProcGetDelayForceFrame();
@@ -64,12 +57,7 @@ void gfdMeshRelease(gfdMesh *pMesh)
     }
 }
 
-#else
-INCLUDE_ASM(gfdMeshRelease);
-#endif
 
-#ifdef NON_MATCHING
-// 5/18 words differ
 void gfdMeshReleaseDelayedAsync(gfdMesh *pMesh)
 {
     if (gfdAtomicDecrement(&pMesh->refCount.w[0]) == 0)
@@ -79,9 +67,6 @@ void gfdMeshReleaseDelayedAsync(gfdMesh *pMesh)
         gfdDelayedProcEnqueue(pMesh, (u64)gfdMeshDestroy, delayFrame);
     }
 }
-#else
-INCLUDE_ASM(gfdMeshReleaseDelayedAsync);
-#endif
 
 INCLUDE_ASM(gfdMeshDestroy);
 gfdMesh *gfdMeshClone(gfdMesh *pSrc)

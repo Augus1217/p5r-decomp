@@ -40,8 +40,6 @@ void gfdShaderVertexReleaseDelayed(gfdShaderVertex *pShaderVp)
 }
 
 INCLUDE_ASM(gfdShaderVertexReleaseInside);
-#ifdef NON_MATCHING
-// 4/21 words differ
 void gfdShaderSetProgram(u32 ot, gfdShaderVertexRef *shader)
 {
     u32 prio = ot;
@@ -53,9 +51,6 @@ void gfdShaderSetProgram(u32 ot, gfdShaderVertexRef *shader)
     gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
 }
 
-#else
-INCLUDE_ASM(gfdShaderSetProgram);
-#endif
 
 #ifdef NON_MATCHING
 // 2/20 words differ
@@ -90,8 +85,6 @@ void gfdShaderObjectFree(gfdShaderObjectBlock *a0)
 }
 
 INCLUDE_ASM(gfdMaterialShaderRelease);
-#ifdef NON_MATCHING
-// 4/21 words differ
 void gfdShaderSetVariant(u32 ot, gfdShaderFragmentRef *shader)
 {
     u32 prio = ot;
@@ -103,8 +96,5 @@ void gfdShaderSetVariant(u32 ot, gfdShaderFragmentRef *shader)
     gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
 }
 
-#else
-INCLUDE_ASM(gfdShaderSetVariant);
-#endif
 
 INCLUDE_ASM(gfdShaderSetFragment);

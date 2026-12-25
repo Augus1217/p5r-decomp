@@ -5,8 +5,6 @@
 #include "target/core/src/graphics/gfdRenderOt.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 
-#ifdef NON_MATCHING
-// 3/22 words differ
 void gfdShaderVertexBind(u32 a1, s32 a2)
 {
     s32 slot = a2;
@@ -19,13 +17,8 @@ void gfdShaderVertexBind(u32 a1, s32 a2)
     gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
 }
 
-#else
-INCLUDE_ASM(gfdShaderVertexBind);
-#endif
 
 INCLUDE_ASM(gfdShaderPushBind);
-#ifdef NON_MATCHING
-// 3/22 words differ
 void gfdShaderFragmentBind(u32 a1, s32 a2)
 {
     s32 slot = a2;
@@ -38,6 +31,3 @@ void gfdShaderFragmentBind(u32 a1, s32 a2)
     gfdRenderOtLink(prio, (gfdRenderOt *)pPacket);
 }
 
-#else
-INCLUDE_ASM(gfdShaderFragmentBind);
-#endif

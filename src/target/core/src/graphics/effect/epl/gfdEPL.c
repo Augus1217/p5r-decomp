@@ -13,8 +13,6 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/graphics/gfdObject.h"
 
-#ifdef NON_MATCHING
-// 4/24 words differ
 void gfdEPLReleaseDelayed(gfdEPL *pEPL)
 {
     s32 delayFrame = gfdDelayedProcGetDelayFrame();
@@ -27,13 +25,8 @@ void gfdEPLReleaseDelayed(gfdEPL *pEPL)
     }
 }
 
-#else
-INCLUDE_ASM(gfdEPLReleaseDelayed);
-#endif
 
 INCLUDE_ASM(gfdEPLRelease);
-#ifdef NON_MATCHING
-// 5/18 words differ
 void gfdEPLReleaseDelayedAsync(gfdEPL *pEPL)
 {
     if (!gfdAtomicDecrement(&pEPL->refCount)) {
@@ -42,21 +35,6 @@ void gfdEPLReleaseDelayedAsync(gfdEPL *pEPL)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 5/20 words differ
-void gfdEPLReleaseDelayedAsync(gfdEPL *pEPL)
-{
-    if (!gfdAtomicDecrement(&pEPL->refCount)) {
-        u32 delayFrame = gfdDelayedProcGetDelayFrame();
-        gfdDelayedProcEnqueue((gfdMesh *)pEPL, (u64)gfdEPLDestroy, delayFrame);
-    }
-}
-#else
-INCLUDE_ASM(gfdEPLReleaseDelayedAsync);
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdEPLDestroy);
 #ifdef NON_MATCHING

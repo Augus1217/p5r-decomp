@@ -9,8 +9,6 @@
 #include "target/ps3/src/device/gfdDeviceJob.h"
 
 INCLUDE_ASM(gfdCrowdObjectCreate);
-#ifdef NON_MATCHING
-// 23/29 words differ
 void gfdCrowdObjectRelease(gfdDelayedFree *a0)
 {
     s32 delayFrame = gfdDelayedProcGetDelayFrame();
@@ -35,9 +33,6 @@ void gfdCrowdObjectRelease(gfdDelayedFree *a0)
     }
 }
 
-#else
-INCLUDE_ASM(gfdCrowdObjectRelease);
-#endif
 
 s64 gfdCrowdObjectTick(gfdDelayedFree *a0, f32 a1)
 {

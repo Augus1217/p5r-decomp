@@ -6,8 +6,6 @@
 #include "target/core/src/utility/gfdItemArray.h"
 
 INCLUDE_ASM(gfdLensFlareCreate);
-#ifdef NON_MATCHING
-// 5/23 words differ
 void gfdLensFlareRelease(gfdLensFlare *lensFlare)
 {
     s32 delayFrame = gfdDelayedProcGetDelayForceFrame();
@@ -29,9 +27,6 @@ void gfdLensFlareRelease(gfdLensFlare *lensFlare)
         gfdMemFree(lensFlare);
     }
 }
-#else
-INCLUDE_ASM(gfdLensFlareRelease);
-#endif
 
 void gfdLensFlareRelease_0(gfdLensFlareReleaseWork *flare)
 {

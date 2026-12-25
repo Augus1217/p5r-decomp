@@ -156,8 +156,6 @@ INCLUDE_ASM(shdIm2DRenderIndexedPrimitive);
 #endif
 
 INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveOT);
-#ifdef NON_MATCHING
-// 1/52 words differ
 void shdIm2DRenderIndexedPrimitiveG4OT(u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u32 flags, shdOt_t *pOt)
 {
     if (!(flags & 1)) {
@@ -181,9 +179,6 @@ void shdIm2DRenderIndexedPrimitiveG4OT(u8 primType, gfdIm2DVertexG4 *pVertices, 
     packet[1].pData = (s64)node;
     shdOtLink(pOt, packet);
 }
-#else
-INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4OT);
-#endif
 
 INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveOT_func);
 INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4_native);

@@ -5,8 +5,6 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/gfdEmitter.h"
 
-#ifdef NON_MATCHING
-// 5/23 words differ
 void gfdPhysicsSectorRelease(gfdPhysicsSector *pSector)
 {
     s32 delayForceFrame;
@@ -25,28 +23,6 @@ void gfdPhysicsSectorRelease(gfdPhysicsSector *pSector)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 5/23 words differ
-void gfdPhysicsSectorRelease(gfdPhysicsSector *pSector)
-{
-    s32 delayForceFrame = gfdDelayedProcGetDelayForceFrame();
-
-    if (delayForceFrame != 0)
-    {
-        gfdDelayedProcQueue(pSector, (void (*)(void *))gfdDelayedProcFreeEntry, delayForceFrame);
-        return;
-    }
-    gfdItemArrayRelease((gfdItemArray *)pSector->collisionArray);
-    gfdItemArrayRelease((gfdItemArray *)pSector->particleConstraintArray);
-    gfdItemArrayRelease((gfdItemArray *)pSector->particleArray);
-    gfdMemFree(pSector);
-}
-#else
-INCLUDE_ASM(gfdPhysicsSectorRelease);
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdPhysicsSectorClone);
 INCLUDE_ASM(gfdPhysicsSectorReset);

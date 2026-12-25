@@ -62,8 +62,6 @@ void gfdLightSetSpecularFromElems(gfdLight *pLight, f32 r, f32 g, f32 b, f32 a)
     pLight->specular.a = a;
 }
 
-#ifdef NON_MATCHING
-// 4/30 words differ
 void gfdLightReleaseDelayed(gfdLight *pLight)
 {
     s32 delay = gfdDelayedProcGetDelayFrame();
@@ -85,9 +83,6 @@ void gfdLightReleaseDelayed(gfdLight *pLight)
     }
 }
 
-#else
-INCLUDE_ASM(gfdLightReleaseDelayed);
-#endif
 
 INCLUDE_ASM(gfdLightRelease);
 INCLUDE_ASM(gfdLightClone);
@@ -427,8 +422,6 @@ gfdMeshLightContainer_t *gfdLightContainerCreate(void)
 }
 
 INCLUDE_ASM(gfdLightContainerRelease);
-#ifdef NON_MATCHING
-// 1/44 words differ
 void gfdLightContainerSet(gfdMeshLightContainer_t *pContainer, u32 index, gfdLight *pLight)
 {
     gfdLight *pOld = (gfdLight *)pContainer->array[index];
@@ -458,9 +451,6 @@ void gfdLightContainerSet(gfdMeshLightContainer_t *pContainer, u32 index, gfdLig
         gfdAtomicIncrement(&pLight->ref.count);
     }
 }
-#else
-INCLUDE_ASM(gfdLightContainerSet);
-#endif
 
 INCLUDE_ASM(gfdLightContainerGet);
 s32 gfdLightContainerAddRef(gfdMeshLightContainer_t *pContainer)

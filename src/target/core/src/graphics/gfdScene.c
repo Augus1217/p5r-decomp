@@ -93,8 +93,6 @@ INCLUDE_ASM(gfdSceneCreate);
 #endif
 
 INCLUDE_ASM(gfdSceneOperationDefaultUpdate);
-#ifdef NON_MATCHING
-// 4/24 words differ
 void gfdSceneReleaseDelayed(gfdScene *pScene)
 {
     s32 delayFrame = gfdDelayedProcGetDelayFrame();
@@ -112,33 +110,7 @@ void gfdSceneReleaseDelayed(gfdScene *pScene)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/24 words differ
-void gfdSceneReleaseDelayed(gfdScene *pScene)
-{
-    s32 delayFrame = gfdDelayedProcGetDelayFrame();
-    if (!gfdAtomicDecrement(&pScene[1].refCount))
-    {
-        if (delayFrame)
-        {
-            gfdDelayedProcQueue(pScene, (void (*)(void *))gfdSceneDestroy, delayFrame);
-        }
-        else
-        {
-            gfdSceneDestroy(pScene);
-        }
-    }
-}
 
-#else
-INCLUDE_ASM(gfdSceneReleaseDelayed);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 4/24 words differ
 void gfdSceneRelease(gfdScene *pScene)
 {
     s32 delayForceFrame = gfdDelayedProcGetDelayForceFrame();
@@ -156,30 +128,6 @@ void gfdSceneRelease(gfdScene *pScene)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/24 words differ
-void gfdSceneRelease(gfdScene *pScene)
-{
-    s32 delayForceFrame = gfdDelayedProcGetDelayForceFrame();
-    if (!gfdAtomicDecrement(&pScene[1].refCount))
-    {
-        if (delayForceFrame)
-        {
-            gfdDelayedProcQueue(pScene, (void (*)(void *))gfdSceneDestroy, delayForceFrame);
-        }
-        else
-        {
-            gfdSceneDestroy(pScene);
-        }
-    }
-}
-
-#else
-INCLUDE_ASM(gfdSceneRelease);
-#endif
-
-#endif
 
 bool gfdSceneIsVisible(gfdSceneStateQuery *a0)
 {

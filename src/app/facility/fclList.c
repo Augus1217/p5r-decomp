@@ -7,8 +7,6 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "app/facility/combine/fclCmbRootSprite.h"
 
-#ifdef NON_MATCHING
-// 3/42 words differ
 fclCmbWipeWork *evtWipeCreate_0(utlListWork_s **a1)
 {
     fclCmbWipeWork *work = (fclCmbWipeWork *)gfdMemAllocCore(248);
@@ -24,9 +22,6 @@ fclCmbWipeWork *evtWipeCreate_0(utlListWork_s **a1)
     return work;
 }
 
-#else
-INCLUDE_ASM(evtWipeCreate_0);
-#endif
 
 void fldPanelSearchObjAnimSetDestroy(fldPanelSearchObjAnimSet *pAnimSet)
 {

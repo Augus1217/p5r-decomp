@@ -507,30 +507,20 @@ INCLUDE_ASM(gfdThJobInit);
 INCLUDE_ASM(gfdThJobMeshNodeUpdate);
 INCLUDE_ASM(gfdMeshRenderJobInit);
 INCLUDE_ASM(gfdThJobMeshGeometryUpdate);
-#ifdef NON_MATCHING
-// 6/92 words differ
 u64 *gfdMeshRenderInit(gfdCallbackNode *a0, gfdMesh *a1)
 {
     a0->pFunc = (s64)gfdEffectUpdateLights;
     a0->pNext = (s64)a1;
     return (u64 *)&a0->pFunc;
 }
-#else
-INCLUDE_ASM(gfdMeshRenderInit);
-#endif
 
 INCLUDE_ASM(gfdEffectUpdateLights);
-#ifdef NON_MATCHING
-// 6/20 words differ
 s64(*(*gfdMeshRenderCallbackInit(s64(*(*result))(gfdMeshRenderCallbackTarget *), s64(*callback)(gfdMeshRenderCallbackTarget *))))(gfdMeshRenderCallbackTarget *)
 {
     result[0] = gfdThJobClearFlags;
     result[1] = callback;
     return result;
 }
-#else
-INCLUDE_ASM(gfdMeshRenderCallbackInit);
-#endif
 
 INCLUDE_ASM(gfdThJobClearFlags);
 INCLUDE_ASM(gfdMeshLightBuffersCreate);

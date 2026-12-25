@@ -25,8 +25,6 @@ void mdlLookAtDestroy__(mdlLookAtWork_s *a_hLookAt)
 
 INCLUDE_ASM(mdlLookAtPartsInitialize);
 INCLUDE_ASM(mdlLookAtUpdateEyeLimitAngle_0);
-#ifdef NON_MATCHING
-// 4/37 words differ
 void mdlLookAtUpdate(mdlLookAtWork_s *a_hLookAt)
 {
     gfdMesh *pMesh = (gfdMesh *)a_hLookAt->pMesh;
@@ -52,9 +50,6 @@ void mdlLookAtUpdate(mdlLookAtWork_s *a_hLookAt)
         }
     }
 }
-#else
-INCLUDE_ASM(mdlLookAtUpdate);
-#endif
 
 INCLUDE_ASM(mdlLookAtSyncCallback);
 INCLUDE_ASM(mdlLookAtReset);
