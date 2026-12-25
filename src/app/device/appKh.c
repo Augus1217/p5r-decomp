@@ -53,7 +53,24 @@ s64 appKhStubReturnTrueF()
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 8/8 words differ
+const void *appKhGetDictionary(u16 *pOutA, u16 *pOutB)
+{
+    if (pOutA)
+    {
+        *pOutA = 0;
+    }
+    if (pOutB)
+    {
+        *pOutB = 0;
+    }
+    return appKhDictionary;
+}
+#else
 INCLUDE_ASM(appKhGetDictionary);
+#endif
+
 s32 appKhStubReturnFalse(void)
 {
     return 0;

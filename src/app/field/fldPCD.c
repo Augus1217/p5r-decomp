@@ -21,7 +21,19 @@ void fldPCDHandleDestroy(fldPCDHandle_t *pHandle)
     gfdMemFree(pHandle);
 }
 
-INCLUDE_ASM(fldPCDHandleClone);
+fldPCDHandle_t *fldPCDHandleClone(fldPCDHandle_t *pSrc)
+{
+    s64 size = (u32)(16 * pSrc->nodeNum + 80);
+    fldPCDHandle_t *pClone = (fldPCDHandle_t *)gfdMemCalloc(1, size);
+    gfdDevMemCopy((s64)pClone, (s64)pSrc, size);
+    pClone->pNodes = (s64)pClone + 80;
+    if (pSrc->pCurve != 0)
+        pClone->pCurve = fldCurveClone(pClone->pCurve);
+    if (pSrc->pSubCurve != 0)
+        pClone->pSubCurve = fldCurveClone(pClone->pSubCurve);
+    return pClone;
+}
+
 s32 fldPCDTypeGet(u32 *pType)
 {
     return *pType;
@@ -72,7 +84,29 @@ s32 fldPCDObjectIdGet(u16 * ids)
 }
 
 INCLUDE_ASM(fldObjDefCheckEnable);
-INCLUDE_ASM(fldPCDObjectKindGet);
-INCLUDE_ASM(fldPCDObjectDefValueGet);
-INCLUDE_ASM(fldPCDObjectStatGet);
-INCLUDE_ASM(fldPCDObjectParamGet);
+s32 fldPCDObjectKindGet(appPCDObjKindTable *a0, u16 a1)
+{
+    u8 *pEntry = (u8 *)a0->pEntries + 140 * a1;
+    return pEntry[93];
+}
+
+s32 fldPCDObjectDefValueGet(appPCDObjDefTable *a0, u16 a1)
+{
+    u8 *pEntry = (u8 *)a0->pObjDef + 140 * a1;
+    u16 *pField = (u16 *)pEntry;
+    return pField[94 / 2];
+}
+
+s32 fldPCDObjectStatGet(appPCDObjStatTable *a0, u16 a1)
+{
+    u8 *pEntry = (u8 *)a0->pEntries + 140 * a1;
+    u16 *pField = (u16 *)pEntry;
+    return pField[96 / 2];
+}
+
+s32 fldPCDObjectParamGet(appPCDObjParamTable *a0, u16 a1)
+{
+    u8 *pEntry = (u8 *)a0->pEntries + 140 * a1;
+    u16 *pField = (u16 *)pEntry;
+    return pField[98 / 2];
+}

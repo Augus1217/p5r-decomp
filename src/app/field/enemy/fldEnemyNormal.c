@@ -6,7 +6,13 @@
 
 INCLUDE_ASM(fldEnemyNormalInit);
 INCLUDE_ASM(fldEnemyNormalSetPause);
-INCLUDE_ASM(fldEnemyIsEscapeSet);
+bool fldEnemyIsEscapeSet(fldEnemyEscapeHost *a0)
+{
+    u32 *pEscape = (u32 *)a0->pEscape;
+
+    return pEscape[60] & 1;
+}
+
 INCLUDE_ASM(fldEnemyCheckFsmStateIs23);
 INCLUDE_ASM(j_fldEmyMiscCheckLeaveMode);
 INCLUDE_ASM(j_fldEmyMiscCheckSearchFsmState);

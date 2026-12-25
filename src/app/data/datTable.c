@@ -157,13 +157,25 @@ datItemConsumableTable *datItemGetConsumableTable(u16 a0)
 INCLUDE_ASM(datItemGetConsumableTableCount);
 INCLUDE_ASM(datItemGetEventTable);
 INCLUDE_ASM(datItemGetEventTableCount);
-INCLUDE_ASM(datItemGetMaterialTable);
+datItemMaterialTable * datItemGetMaterialTable(u16 a0)
+{
+    return &tblItemMaterial[a0];
+}
+
 INCLUDE_ASM(datItemGetMaterialTableCount);
 INCLUDE_ASM(datItemGetCostumeTable);
 INCLUDE_ASM(datItemGetCostumeTableCount);
-INCLUDE_ASM(datItemGetSkillcardTable);
+datItemSkillcardTable * datItemGetSkillcardTable(u16 a0)
+{
+    return &tblItemSkillcard[a0];
+}
+
 INCLUDE_ASM(datItemGetSkillcardTableCount);
-INCLUDE_ASM(datItemGetGunTable);
+datGunTable * datItemGetGunTable(u16 a0)
+{
+    return &tblItemGun[a0];
+}
+
 INCLUDE_ASM(datTableGetTitleCount);
 INCLUDE_ASM(datTableGetItemRecord);
 INCLUDE_ASM(datTableGetFieldCount);

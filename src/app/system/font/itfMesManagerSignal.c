@@ -32,12 +32,25 @@ s64 itfMesManagerDrawSprite(s32 spriteId, u32 color, u32 prio, bool centered, f3
     sprSetRenderEnvFlag(pSpr, 0);
     return sprInitSprite(pSpr, 0);
 }
+
 #else
 INCLUDE_ASM(itfMesManagerDrawSprite);
 #endif
 
 INCLUDE_ASM(itfMesManagerDrawSelect);
-INCLUDE_ASM(itfSetRenderState);
+void itfSetRenderState(void)
+{
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 3, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 4, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 15);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 5, 1);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
+}
+
 INCLUDE_ASM(itfMesManagerDrawSelectItem);
 INCLUDE_ASM(itfGreetingSpriteRender);
 INCLUDE_ASM(itfTimeLimitStart);
@@ -53,8 +66,32 @@ bool itfMesSignalCheckFlag(itfMesSignalFlagWork *a0)
     return a0->pState->level > 5;
 }
 
-INCLUDE_ASM(itfMesSignalGetValue);
-INCLUDE_ASM(itfMesSignalSetType);
+s32 itfMesSignalGetValue(itfMesSignalValueWork *a0, u16 *a1)
+{
+    itfMesSignalValueState *pState = a0->pState;
+
+    if ((pState->flags & 1) == 0)
+    {
+        return 0;
+    }
+    if (a1)
+    {
+        *a1 = pState->value;
+    }
+    return 1;
+}
+
+void itfMesSignalSetType(itfMesSignalTypeWork *a0, s16 a1)
+{
+    itfMesSignalTypeState *pState = a0->pState;
+
+    if (pState->mode <= 6)
+    {
+        pState->flags |= 2;
+        pState->value = a1;
+    }
+}
+
 void itfMesSignalSetId(itfMesSignalIdWork *a0)
 {
     *a0->pSignal |= 8;

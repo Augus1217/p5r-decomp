@@ -33,6 +33,20 @@ u32 fldResIdEditObjAllocNewId(void)
 }
 
 INCLUDE_ASM(appResrcIdAlloc);
-INCLUDE_ASM(fldATdngTboxResetBase);
-INCLUDE_ASM(fldATdngTboxResetNextId);
-INCLUDE_ASM(fldATdngTboxAllocId);
+void fldATdngTboxResetBase(void)
+{
+    fldATdngTboxBaseId = 64385;
+}
+
+void fldATdngTboxResetNextId(void)
+{
+    fldATdngTboxNextId = 64485;
+}
+
+s32 fldATdngTboxAllocId(void)
+{
+    s32 id = fldATdngTboxNextId;
+    u32 next = id + 1;
+    fldATdngTboxNextId = next > 0xFC16 ? 64485 : (s32)next;
+    return id;
+}

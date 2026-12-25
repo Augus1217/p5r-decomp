@@ -2,7 +2,14 @@
 #include "app/device/nx/savedata/appSaveShopMain.h"
 
 INCLUDE_ASM(_ZN15appSaveShopMain9SetBufferElm);
-INCLUDE_ASM(_ZN15appSaveShopMain7GetSizeEv);
+u64 appSaveShopMain::GetSize()
+{
+    return 0x8FFF;
+}
+
 INCLUDE_ASM(_ZN15appSaveShopMain5StoreEv);
 INCLUDE_ASM(_ZN15appSaveShopMain4LoadEv);
-INCLUDE_ASM(_ZN15appSaveShopMain8PostLoadEv);
+bool appSaveShopMain::PostLoad()
+{
+    return m_pBuffer != 0;
+}

@@ -2,6 +2,7 @@
 #include "app/utility/utlFrame.h"
 #include "lib/needle/nxOs.h"
 #include "app/utility/utlCallback.h"
+#include <new>
 
 INCLUDE_ASM(utlFrameTimerCreate);
 INCLUDE_ASM(utlFrameTimerDestroy);
@@ -23,4 +24,9 @@ void utlStreamSetMode(utlStreamMode *a0, s32 a1)
     a0->mode = a1;
 }
 
-INCLUDE_ASM(utlMenuCallbackSetInit);
+void utlMenuCallbackSetInit(fldMenuCallbackSet *a0)
+{
+    utlMenuCallbackClear(a0);
+    new (&a0->taskResult) utlTaskResult(utlTaskResultInitContinue());
+    a0->retain = 0;
+}

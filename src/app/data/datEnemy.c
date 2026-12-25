@@ -1,9 +1,26 @@
 #include "include_asm.h"
 #include "app/data/datEnemy.h"
+#include "app/data/datTable.h"
 
-INCLUDE_ASM(datEnemyGetRace);
+u8 datEnemyGetRace(u16 id)
+{
+    return datEnemyGetTable(id)->arcana;
+}
+
 INCLUDE_ASM(datEnemyIsEnableMove);
-INCLUDE_ASM(datEnemyGetItemID);
-INCLUDE_ASM(datEnemyGetLevel);
-INCLUDE_ASM(datEnemyGetTalkPerson);
+u16 datEnemyGetItemID(u32 enemyId, u32 index)
+{
+    return (&datEnemyGetTable(enemyId)->item0Id)[(u64)index * 2];
+}
+
+s16 datEnemyGetLevel(u16 id)
+{
+    return datEnemyGetTable(id)->arcanaExt;
+}
+
+u32 datEnemyGetTalkPerson(u32 enemyId)
+{
+    return datEnemyGetTalkTable(enemyId)->talkPerson;
+}
+
 INCLUDE_ASM(datEnemyGetFlagBit3);

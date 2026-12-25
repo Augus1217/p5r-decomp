@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/result/btlResultRenderMisc.h"
+#include "app/system/font/frFont.h"
 
 INCLUDE_ASM(btlResultRenderStringEx);
 #ifdef NON_MATCHING

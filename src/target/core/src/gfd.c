@@ -1,5 +1,10 @@
 #include "include_asm.h"
 #include "target/core/src/gfd.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/ps3/src/gfdPS3.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
 
 INCLUDE_ASM(gfdSetStringListFromArg);
 INCLUDE_ASM(gfdSetUserCallback);
@@ -21,11 +26,19 @@ INCLUDE_ASM(gfdGetLoopCounter);
 INCLUDE_ASM(gfdGetBaseFPS);
 INCLUDE_ASM(gfdSetTargetFps);
 INCLUDE_ASM(gfdDeviceInitialize);
-INCLUDE_ASM(gfdGetDataDevice);
+char *gfdGetDataDevice(void)
+{
+    return *(char **)(appResrcSysBase + 11520);
+}
+
 INCLUDE_ASM(gfdGetDirectoryData);
 INCLUDE_ASM(gfdRenderSetFlag);
 INCLUDE_ASM(gfdRenderClearFlag);
-INCLUDE_ASM(appSetMenuUpdateFunc);
+void appSetMenuUpdateFunc(void *updateFunc)
+{
+    *(void **)(appResrcSysBase + 48) = updateFunc;
+}
+
 INCLUDE_ASM(gfdSetGameData);
 INCLUDE_ASM(gfdGetUID);
 INCLUDE_ASM(gfdNoop_0);

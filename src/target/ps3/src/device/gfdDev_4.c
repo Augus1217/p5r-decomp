@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDev_4.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
 INCLUDE_ASM(gfdDevDrawListEnd);
 INCLUDE_ASM(gfdDevDrawListSeparator);
@@ -15,4 +16,7 @@ INCLUDE_ASM(gfdDevDrawCmdExec07);
 INCLUDE_ASM(gfdDevDrawCmdExec08);
 INCLUDE_ASM(gfdDevDrawCmdExec09);
 INCLUDE_ASM(gfdDeviceColorCorrectionEnable);
-INCLUDE_ASM(gfdDeviceColorCorrectionGetEnable);
+s32 gfdDeviceColorCorrectionGetEnable(void)
+{
+    return (appResrcSysBase[0x60] >> 5) & 1;
+}

@@ -117,8 +117,16 @@ void btlPackageHandler::DispatchEvent44(btl::Package* a0)
     btlUnitVoicePlay((btlVoiceObject *)this, a0, 68, 0);
 }
 
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent45EPN3btl7PackageE);
-INCLUDE_ASM(_ZN17btlPackageHandler15DispatchEvent46EPN3btl7PackageE);
+void btlPackageHandler::DispatchEvent45(btl::Package* a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 69, 0);
+}
+
+void btlPackageHandler::DispatchEvent46(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 70, 0);
+}
+
 void btlPackageHandler::OnReset()
 {
 }

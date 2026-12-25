@@ -30,6 +30,7 @@ gfdTask *startSceneStartPanel2(void)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(startSceneStartPanel2);
 #endif
@@ -147,6 +148,7 @@ void todoSelectHoukago(_scene_start_panel_type *work)
         work->result[slot] = 35;
     }
 }
+
 #else
 INCLUDE_ASM(todoSelectHoukago);
 #endif
@@ -183,6 +185,7 @@ s64 itfStartTutorialLoad(gfdTask *a0)
     }
     return (s64)pTask;
 }
+
 #else
 INCLUDE_ASM(itfStartTutorialLoad);
 #endif

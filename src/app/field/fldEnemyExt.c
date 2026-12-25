@@ -7,10 +7,28 @@
 #include "app/field/enemy/fldEnemyBase.h"
 #include "app/field/fldUnit.h"
 
-INCLUDE_ASM(fldEnemyResetEvent);
-INCLUDE_ASM(fldEnemySetHold);
-INCLUDE_ASM(fldEnemySetPathFlag);
-INCLUDE_ASM(fldEnemySetLock);
+void fldEnemyResetEvent(fldEnemySummonEvent *a0)
+{
+    s32 flags = a0->flags | 0x80;
+    a0->done = 0;
+    a0->flags = flags;
+}
+
+void fldEnemySetHold(fldEnemyHoldStatus *a0)
+{
+    a0->flags |= 0x20;
+}
+
+void fldEnemySetPathFlag(fldEnemyPathStatus *a0, bool a1)
+{
+    a0->flags = (a0->flags & ~0x40) | (a1 ? 0x40 : 0);
+}
+
+void fldEnemySetLock(fldEnemyLockStatus *a0)
+{
+    a0->flags |= 0x200;
+}
+
 #ifdef NON_MATCHING
 // 9/17 words differ
 s64 fldEnemyReleaseTask(fldEnemyTask *a0)

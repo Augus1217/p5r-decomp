@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossController.h"
+#include "app/data/datUnit.h"
+#include "app/battle/btlUnit.h"
 
 INCLUDE_ASM(_ZN17btlBossController10InitializeEPN3btl7PackageE);
 
@@ -26,7 +28,19 @@ void btlBossController::OnEnter()
 INCLUDE_ASM(_ZN17btlBossController12AddEnemyFlagElP18btlBossFlagArg_tagj);
 INCLUDE_ASM(_ZN17btlBossController20IsPhaseChangeEnabledEv);
 INCLUDE_ASM(_ZN17btlBossController22IsSpecialActionEnabledEv);
+#ifdef NON_MATCHING
+// 4/75 words differ
+bool btlBossController::IsFriendly(btlBossEnemyArg *a0)
+{
+    btlBossEnemyBody_t *pBody = ((btlBossFriendlyCheckRequest *)a0)->pEnemyBody;
+    gfw::SmartPointer<btl::Unit> &rHolder = (gfw::SmartPointer<btl::Unit> &)pBody->unk8[16];
+    gfw::SmartPointer<btl::Unit> spUnit(rHolder);
+
+    return !datIsEnemy(spUnit->m_pWork);
+}
+#else
 INCLUDE_ASM(_ZN17btlBossController10IsFriendlyEP19btlBossEnemyArg_tag);
+#endif
 
 void btlBossController::OnCleanup()
 {

@@ -3,10 +3,18 @@
 #include "app/battle/result/btlResultData.h"
 #include "app/battle/result/btlResultRenderMisc.h"
 #include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(btlResultBonusPsStart);
 INCLUDE_ASM(btlResultBonusPs_run_update);
-INCLUDE_ASM(btlResultBonusPsFreeWork);
+void btlResultBonusPsFreeWork(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *workData = pTask->workData;
+
+    *(s32 *)&workData->pMesh = 4;
+    gfdMemFree(workData);
+}
+
 INCLUDE_ASM(btlResultBonusSetPhase);
 INCLUDE_ASM(btlResultBonusIsHidden);
 #ifdef NON_MATCHING
@@ -23,6 +31,7 @@ void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *a1)
         btlResultRenderColorBoxEx(&rect, 0.0L, 0x500AC8FF);
     }
 }
+
 #else
 INCLUDE_ASM(btlResultBonusPsRender);
 #endif

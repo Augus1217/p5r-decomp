@@ -54,4 +54,7 @@ void awardDrawDummy(void)
 {
 }
 
-INCLUDE_ASM(utlScreenGetScale);
+f32 utlScreenGetScale(u32 screenMode)
+{
+    return 1920.0f / utlScreenBaseWidths[screenMode];
+}

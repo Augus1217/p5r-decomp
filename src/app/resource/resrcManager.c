@@ -20,4 +20,12 @@ u32 ResrcGetUID(s32 type)
 INCLUDE_ASM(ResrcGetUID);
 #endif
 
-INCLUDE_ASM(ResrcGetFirst);
+appResrcUnit *ResrcGetFirst(ResrcManager_t *pResMan, s32 resType)
+{
+    appResrcUnit **ppFirst = (appResrcUnit **)pResMan;
+
+    if (resType > 31) {
+        return NULL;
+    }
+    return ppFirst[resType];
+}

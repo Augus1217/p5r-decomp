@@ -2,7 +2,11 @@
 #include "app/device/nx/savedata/appSaveQuest.h"
 
 INCLUDE_ASM(_ZN12appSaveQuest9SetBufferEPvm);
-INCLUDE_ASM(_ZN12appSaveQuest7GetSizeEv);
+u64 appSaveQuest::GetSize()
+{
+    return 804;
+}
+
 INCLUDE_ASM(_ZN12appSaveQuest5StoreEv);
 INCLUDE_ASM(_ZN12appSaveQuest4LoadEv);
 
