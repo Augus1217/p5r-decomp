@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "lib/nn/gfx/detail.h"
 #include "app/system/itfPanel_2.h"
 #include "app/system/itfSelect.h"
 #include "app/system/shared/shdPrimitive.h"

@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "lib/nn/gfx/detail.h"
 #include "app/system/itfMenu.h"
 #include "app/shared/shdPersona.h"
 

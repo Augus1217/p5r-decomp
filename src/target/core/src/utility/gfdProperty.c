@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "lib/nn/gfx/detail.h"
 #include "target/core/src/utility/gfdProperty.h"
 #include "target/ps3/src/kernel/gfdSystem.h"
 #include "target/core/src/utility/gfdHash.h"

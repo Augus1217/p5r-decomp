@@ -17,7 +17,7 @@ s64 btl::BossTypeA::IsActive()
     return 1;
 }
 
-s64 btl::BossTypeA::IsFinished()
+s32 btl::BossTypeA::IsFinished()
 {
     return 1;
 }

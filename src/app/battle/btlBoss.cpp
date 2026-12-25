@@ -18,7 +18,7 @@ void btl::Boss::GetCameraCollision(btl::Cylinder *a0, btl::Package *a1, btl::Uni
 {
 }
 
-s64 btl::Boss::ConvertCameraInvisibleFlags(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u32 a2)
+s32 btl::Boss::ConvertCameraInvisibleFlags(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u32 a2)
 {
     return 1;
 }
@@ -36,7 +36,7 @@ void btl::Boss::GetFormationData(btl::FormationData &a0, btl::Package *a1, s16 a
 {
 }
 
-s64 btl::Boss::GetCollisionType(btl::Package *a0, btl::Action *a1, s32 a2)
+s32 btl::Boss::GetCollisionType(btl::Package *a0, btl::Action *a1, s32 a2)
 {
     return 1;
 }

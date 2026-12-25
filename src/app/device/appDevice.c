@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "lib/nn/gfx/detail.h"
 #include "app/device/appDevice.h"
 #include "target/core/src/kernel/gfdTask.h"
 

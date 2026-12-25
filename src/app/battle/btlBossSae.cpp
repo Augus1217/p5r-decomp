@@ -53,7 +53,7 @@ INCLUDE_ASM(_ZN3btl7BossSae15ExecEventScriptEPNS_7PackageEP22btlBossSaeEventArg_
 INCLUDE_ASM(_ZN3btl7BossSae6OnIdleEv);
 INCLUDE_ASM(_ZN3btl7BossSae19CreateEventCutsceneEP27btlBossSaeCutsceneParam_tag);
 INCLUDE_ASM(_ZN3btl7BossSae16UpdateUnitStatusEP27btlBossSaeUnitListParam_tag);
-s64 btl::BossSae::IsReady()
+s32 btl::BossSae::IsReady()
 {
     return 1;
 }
@@ -62,7 +62,7 @@ INCLUDE_ASM(_ZN3btl7BossSae9IsBlockedEv);
 INCLUDE_ASM(_ZN3btl7BossSae8IsHiddenEv);
 INCLUDE_ASM(_ZN3btl7BossSae8IsPausedEv);
 INCLUDE_ASM(_ZN3btl7BossSae10IsFinishedEv);
-s64 btl::BossSae::IsAlive()
+s32 btl::BossSae::IsAlive()
 {
     return 1;
 }

@@ -28,7 +28,7 @@ INCLUDE_ASM(_ZN3btl9BossEvent9CheckDeadEPNS_7PackageEP20btlBossDeadParam_tag);
 INCLUDE_ASM(_ZN3btl9BossEvent14CheckUnitEventEPNS_7PackageEP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN3btl9BossEvent19CreateEventCutsceneEP24btlBossCutsceneParam_tag);
 INCLUDE_ASM(_ZN3btl9BossEventD0Ev);
-s64 btl::BossEvent::IsTrue()
+s32 btl::BossEvent::IsTrue()
 {
     return 1;
 }

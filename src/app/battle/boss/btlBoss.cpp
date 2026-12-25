@@ -64,7 +64,7 @@ void btlNopInit(s64)
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::Boss::Load(btl::Package *pkg)
+s32 btl::Boss::Load(btl::Package *pkg)
 {
     return 0;
 }
@@ -72,7 +72,7 @@ s64 btl::Boss::Load(btl::Package *pkg)
 #else
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::Boss::Load(btl::Package *pkg)
+s32 btl::Boss::Load(btl::Package *pkg)
 {
     return 0;
 }
@@ -116,7 +116,7 @@ void btl::Boss::Finalize(btl::Package*)
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::Boss::ApplyStage(btl::Package *pkg)
+s32 btl::Boss::ApplyStage(btl::Package *pkg)
 {
     return 0;
 }
@@ -127,7 +127,7 @@ INCLUDE_ASM(_ZN3btl4Boss10ApplyStageEPNS_7PackageE);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::Boss::ActionStandby(btl::Package *pkg, btl::Action *action)
+s32 btl::Boss::ActionStandby(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
@@ -136,14 +136,14 @@ s64 btl::Boss::ActionStandby(btl::Package *pkg, btl::Action *action)
 INCLUDE_ASM(_ZN3btl4Boss13ActionStandbyEPNS_7PackageEPNS_6ActionE);
 #endif
 
-s64 btl::Boss::ActionAIStart(btl::Package*, btl::Action*)
+s32 btl::Boss::ActionAIStart(btl::Package*, btl::Action*)
 {
     return 1;
 }
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::Boss::ActionAIEnd(btl::Package *pkg, btl::Action *action)
+s32 btl::Boss::ActionAIEnd(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
@@ -155,7 +155,7 @@ INCLUDE_ASM(_ZN3btl4Boss11ActionAIEndEPNS_7PackageEPNS_6ActionE);
 INCLUDE_ASM(btlBossProsecutorCalcEfficacy);
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::Boss::SetSkillLastAffect(btl::Package *pkg, btl::Action *action, const datSkillEfficacy *efficacy)
+s32 btl::Boss::SetSkillLastAffect(btl::Package *pkg, btl::Action *action, const datSkillEfficacy *efficacy)
 {
     return 0;
 }
@@ -166,7 +166,7 @@ INCLUDE_ASM(_ZN3btl4Boss18SetSkillLastAffectEPNS_7PackageEPNS_6ActionEPK20datSki
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::Boss::ActionEndTurn(btl::Package *pkg, btl::Action *action)
+s32 btl::Boss::ActionEndTurn(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
@@ -177,7 +177,7 @@ INCLUDE_ASM(_ZN3btl4Boss13ActionEndTurnEPNS_7PackageEPNS_6ActionE);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::Boss::ActionEndInterrupt(btl::Package *pkg, btl::Action *action)
+s32 btl::Boss::ActionEndInterrupt(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
@@ -188,7 +188,7 @@ INCLUDE_ASM(_ZN3btl4Boss18ActionEndInterruptEPNS_7PackageEPNS_6ActionE);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::Boss::ActionDispatch(btl::Package *pkg, btl::Action *action)
+s32 btl::Boss::ActionDispatch(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
@@ -199,7 +199,7 @@ INCLUDE_ASM(_ZN3btl4Boss14ActionDispatchEPNS_7PackageEPNS_6ActionE);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::Boss::ActionPrepare(btl::Package *pkg, btl::Action *action)
+s32 btl::Boss::ActionPrepare(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
@@ -210,7 +210,7 @@ INCLUDE_ASM(_ZN3btl4Boss13ActionPrepareEPNS_7PackageEPNS_6ActionE);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::Boss::ActionReinforcement(btl::Package *pkg, btl::Action *action)
+s32 btl::Boss::ActionReinforcement(btl::Package *pkg, btl::Action *action)
 {
     return 0;
 }
@@ -221,7 +221,7 @@ INCLUDE_ASM(_ZN3btl4Boss19ActionReinforcementEPNS_7PackageEPNS_6ActionE);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::Boss::IsExtensionCheckHoldUp(btl::Package *pkg)
+s32 btl::Boss::IsExtensionCheckHoldUp(btl::Package *pkg)
 {
     return 0;
 }
@@ -232,7 +232,7 @@ INCLUDE_ASM(_ZN3btl4Boss22IsExtensionCheckHoldUpEPNS_7PackageE);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btl::Boss::IsOccurrenceHoldUp(btl::Package *pkg, gfw::SmartPointer<btl::AI> spAI)
+s32 btl::Boss::IsOccurrenceHoldUp(btl::Package *pkg, gfw::SmartPointer<btl::AI> spAI)
 {
     return 0;
 }
@@ -241,12 +241,12 @@ s64 btl::Boss::IsOccurrenceHoldUp(btl::Package *pkg, gfw::SmartPointer<btl::AI> 
 INCLUDE_ASM(_ZN3btl4Boss18IsOccurrenceHoldUpEPNS_7PackageEN3gfw12SmartPointerINS_2AIEEE);
 #endif
 
-s64 btl::Boss::IsMiss(btl::Package*, btl::Action*)
+s32 btl::Boss::IsMiss(btl::Package*, btl::Action*)
 {
     return 1;
 }
 
-s64 btl::Boss::IsRecoveryDown(btl::Package*, btl::Action*)
+s32 btl::Boss::IsRecoveryDown(btl::Package*, btl::Action*)
 {
     return 1;
 }
@@ -256,7 +256,7 @@ INCLUDE_ASM(_ZN3btl4Boss15SkillLookTargetEPNS_7PackageEPNS_6ActionEt);
 INCLUDE_ASM(_ZN3btl4Boss15SkillLookEmployEPNS_7PackageEPNS_6ActionE);
 INCLUDE_ASM(_ZN3btl4Boss33CreateSkillBEDEffectAndSEFilenameEPcS1_PNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 
-s64 btl::Boss::IsLookingTargetOnCommandview(btl::Package*, gfw::SmartPointer<btl::Action>)
+s32 btl::Boss::IsLookingTargetOnCommandview(btl::Package*, gfw::SmartPointer<btl::Action>)
 {
     return 1;
 }
@@ -275,14 +275,14 @@ void btl::Boss::ChangeSkillExtensionAnimation(btl::Package*, gfw::SmartPointer<b
 {
 }
 
-s64 btl::Boss::IsShowChantEffect(btl::Package*, gfw::SmartPointer<btl::Action>, u16)
+s32 btl::Boss::IsShowChantEffect(btl::Package*, gfw::SmartPointer<btl::Action>, u16)
 {
     return 1;
 }
 
 INCLUDE_ASM(_ZN3btl4Boss18GetSkillShotTimingEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 
-s64 btl::Boss::IsLoadExtension()
+s32 btl::Boss::IsLoadExtension()
 {
     return 1;
 }

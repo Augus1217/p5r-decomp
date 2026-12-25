@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "lib/nn/gfx/detail.h"
 #include "app/battle/result/btlResultPsOverflow.h"
 #include "app/system/font/mesMisc.h"
 #include "target/core/src/kernel/gfdMemory.h"
