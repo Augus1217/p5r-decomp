@@ -68,7 +68,9 @@ s32 appSoftKeyboardIsCloseDone(void);
 void appSoftKeyboardFinishStub(void);
 void appSoftKeyboardNoop(void);
 s64 appDeviceGetNetClient(void);
-extern u64 appSystemInstance HIDDEN;
+#ifdef __cplusplus
+extern appNetDevice appSystemInstance HIDDEN;
+#endif
 #ifdef __cplusplus
 }
 #endif
