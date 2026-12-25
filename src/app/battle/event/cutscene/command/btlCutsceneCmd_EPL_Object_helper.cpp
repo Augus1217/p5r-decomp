@@ -152,7 +152,7 @@ void btl::event::CutsceneCmd_EPL_Object_helper::Load()
     }
     if (m_spEffect.m_p == nullptr)
     {
-        m_spEffect = gfw::SmartPointer<gfw::Effect>(gfwEffectCreate(reinterpret_cast<u64>(m_sFileName), 0));
+        m_spEffect = gfw::SmartPointer<gfw::Effect>(gfwEffectCreate(m_sFileName, false));
     }
 }
 
@@ -168,7 +168,7 @@ void btl::event::CutsceneCmd_EPL_Object_helper::Load()
     }
     if (m_spEffect.m_p == nullptr)
     {
-        gfw::SmartPointer<gfw::Effect> spNew(gfwEffectCreate(reinterpret_cast<u64>(m_sFileName), 0));
+        gfw::SmartPointer<gfw::Effect> spNew(gfwEffectCreate(m_sFileName, false));
         m_spEffect = spNew;
     }
 }
@@ -185,7 +185,7 @@ void btl::event::CutsceneCmd_EPL_Object_helper::Load()
     }
     if (m_spEffect.m_p == nullptr)
     {
-        gfw::SmartPointer<gfw::Effect> spNew(gfwEffectCreate(reinterpret_cast<u64>(m_sFileName), 0));
+        gfw::SmartPointer<gfw::Effect> spNew(gfwEffectCreate(m_sFileName, false));
         m_spEffect = spNew;
     }
 }
