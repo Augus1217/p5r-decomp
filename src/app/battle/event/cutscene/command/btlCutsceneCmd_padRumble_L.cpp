@@ -90,6 +90,7 @@ void btl::event::CutsceneCmd_Fld_objPos::Run(btl::event::CutsceneCmdPackage *a_p
         }
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objPos3RunEPNS0_18CutsceneCmdPackageEf);
 #endif
@@ -136,6 +137,7 @@ s64 btl::event::CutsceneCmd_Fld_objLoad::Load()
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad4LoadEv);
 #endif
@@ -191,7 +193,19 @@ btl::event::CutsceneCmd_Env_fadeOut::CutsceneCmd_Env_fadeOut()
 }
 
 #else
+#ifdef NON_MATCHING
+// 13/19 words differ
+btl::event::CutsceneCmd_Env_fadeOut::CutsceneCmd_Env_fadeOut()
+{
+    m_type = 96;
+    m_FadeFlag = 1;
+    m_FadeMode = 0;
+    m_FadeTime = 10;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutC1Ev);
+#endif
+
 #endif
 
 btl::event::CutsceneCmd_Env_fadeOut::~CutsceneCmd_Env_fadeOut()

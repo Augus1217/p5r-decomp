@@ -1,9 +1,37 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdRender.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/core/src/graphics/gfdScene.h"
+#include "target/core/src/graphics/gfdRenderOt.h"
+#include "target/core/src/graphics/gfdCmdBuffer.h"
 
 INCLUDE_ASM(gfdRenderSetScene);
-INCLUDE_ASM(gfdRenderGetState);
-INCLUDE_ASM(gfdRenderGetSceneCamera);
-INCLUDE_ASM(gfdRenderGetSceneLight);
+gfdRenderState *gfdRenderGetState(u32 index)
+{
+    gfdRenderState **pTable = (gfdRenderState **)(appResrcSysBase + 144);
+
+    return pTable[index];
+}
+
+gfdCamera *gfdRenderGetSceneCamera(u32 no)
+{
+    gfdScene **pTable = (gfdScene **)(appResrcSysBase + 144);
+    gfdScene *pScene = pTable[no];
+
+    if (pScene)
+        return gfdSceneGetCamera(pScene);
+    return NULL;
+}
+
+gfdLight *gfdRenderGetSceneLight(u32 type, u32 index)
+{
+    gfdScene **pTable = (gfdScene **)(appResrcSysBase + 144);
+    gfdScene *pScene = pTable[type];
+
+    if (pScene)
+        return gfdSceneGetLight(pScene, index);
+    return NULL;
+}
+
 INCLUDE_ASM(gfdRenderStateSet);
 INCLUDE_ASM(gfdRenderApplyState);

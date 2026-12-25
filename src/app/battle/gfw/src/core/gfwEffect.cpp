@@ -3,7 +3,27 @@
 #include "app/resource/resrcApp.h"
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
 #include "app/resource/resrcApp.h"
+#include "target/core/src/gfd.h"
 
+#ifdef NON_MATCHING
+// 12/25 words differ
+gfw::Effect::~Effect()
+{
+    if (m_pEPL)
+    {
+        gfdEPLSetNode(m_pEPL, nullptr);
+        if (m_AsyncRelease)
+        {
+            gfdEPLReleaseDelayedAsync(m_pEPL);
+        }
+        else
+        {
+            gfdEPLReleaseDelayed(reinterpret_cast<s64>(m_pEPL));
+        }
+    }
+}
+
+#else
 #ifdef NON_MATCHING
 // 12/25 words differ
 gfw::Effect::~Effect()
@@ -25,11 +45,19 @@ gfw::Effect::~Effect()
 INCLUDE_ASM(_ZN3gfw6EffectD1Ev);
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 11/24 words differ
 // D0 is emitted with the D1 definition above
 #else
+#ifdef NON_MATCHING
+// 11/24 words differ
+// emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3gfw6EffectD0Ev);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfwEffectCreate);
@@ -64,8 +92,43 @@ gfw::Effect *gfw::Effect::Create(void *pData, u32 size, char waitForEnd)
     }
     return pEffect;
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/46 words differ
+gfw::Effect *gfw::Effect::Create(void *pData, u32 size, char waitForEnd)
+{
+    gfw::Effect *pEffect = new gfw::Effect;
+    pEffect->m_pEPL = nullptr;
+    pEffect->m_FadeDelay = 0.0f;
+    pEffect->m_Fade.m_Type = 0;
+    pEffect->m_Fade.m_CurrentTime = 0.0f;
+    pEffect->m_Fade.m_TargetTime = 0.0f;
+    pEffect->m_Fade.m_StartAlpha = 0;
+    pEffect->m_Fade.m_TargetAlpha = 0;
+    pEffect->m_AsyncRelease = 1;
+    pEffect->m_IsStarted = 0;
+    pEffect->m_Color.r = 255;
+    pEffect->m_Color.g = 255;
+    pEffect->m_Color.b = 255;
+    pEffect->m_Color.a = 255;
+    if (!(waitForEnd & 1))
+    {
+        pEffect->m_pEPL = gfdEPLLoadAsync(pData, size);
+        pEffect->m_IsStarted = 0;
+    }
+    else
+    {
+        pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLLoadAsyncJob(reinterpret_cast<s64>(pData), size));
+        gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
+        pEffect->m_IsStarted = 1;
+    }
+    return pEffect;
+}
 #else
 INCLUDE_ASM(_ZN3gfw6Effect6CreateEPvjc);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -99,8 +162,44 @@ gfw::Effect *gfwEffectClone(gfw::Effect *pSrc, bool async)
     }
     return pEffect;
 }
+
+#else
+#ifdef NON_MATCHING
+// 20/45 words differ
+gfw::Effect *gfwEffectClone(gfw::Effect *pSrc, bool async)
+{
+    gfw::Effect *pEffect = new gfw::Effect;
+    pEffect->m_pEPL = nullptr;
+    pEffect->m_FadeDelay = 0.0f;
+    pEffect->m_Fade.m_TargetAlpha = 0;
+    pEffect->m_Fade.m_StartAlpha = 0;
+    pEffect->m_Fade.m_TargetTime = 0.0f;
+    pEffect->m_Fade.m_CurrentTime = 0.0f;
+    pEffect->m_Fade.m_Type = 0;
+    pEffect->m_AsyncRelease = 1;
+    pEffect->m_IsStarted = 0;
+    pEffect->m_Color.r = 255;
+    pEffect->m_Color.g = 255;
+    pEffect->m_Color.b = 255;
+    pEffect->m_Color.a = 255;
+    gfdEPL *pEPL = pSrc->m_pEPL;
+    if (async)
+    {
+        pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLClone(reinterpret_cast<s64>(pEPL), 0, nullptr, 0));
+        gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
+        pEffect->m_IsStarted = 1;
+    }
+    else
+    {
+        pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLCreate(reinterpret_cast<gfdMesh *>(pEPL)));
+        pEffect->m_IsStarted = 0;
+    }
+    return pEffect;
+}
 #else
 INCLUDE_ASM(gfwEffectClone);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -118,8 +217,30 @@ bool gfwEffectIsReady(gfw::Effect *pEffect)
     }
     return gfdEPLGetNode(pEffect->m_pEPL) == &pEffect->base;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/26 words differ
+bool gfwEffectIsReady(gfw::Effect *pEffect)
+{
+    if (!pEffect->m_IsStarted)
+    {
+        if (gfdEPLCheckPrepared(pEffect->m_pEPL) & 1)
+        {
+            gfdEPLSetNode(pEffect->m_pEPL, &pEffect->base);
+            pEffect->m_IsStarted = 1;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    return gfdEPLGetNode(pEffect->m_pEPL) == &pEffect->base;
+}
 #else
 INCLUDE_ASM(gfwEffectIsReady);
+#endif
+
 #endif
 
 char gfw::Effect::IsAnimationEnd() const
@@ -160,7 +281,64 @@ void gfw::Effect::Reset()
     gfdEPLReset(m_pEPL);
 }
 
+#ifdef NON_MATCHING
+// 52/73 words differ
+void gfw::Effect::Update(f32 deltaTime)
+{
+    if (gfdEPLIsRealTime(reinterpret_cast<gfdEPLParam *>(m_pEPL)) & 1)
+    {
+        deltaTime = gfdGetDeltaTime();
+    }
+    f32 dt = deltaTime * gfdEPLGetSpeed(reinterpret_cast<gfdEPLParam *>(m_pEPL));
+    if (m_Fade.m_Type == 2)
+    {
+        m_Fade.m_CurrentTime += dt;
+        if (m_Fade.m_CurrentTime >= m_FadeDelay)
+        {
+            f32 t = m_Fade.m_CurrentTime - m_FadeDelay;
+            if (t < m_Fade.m_TargetTime)
+            {
+                m_Color.a = static_cast<s32>((1.0f - t / m_Fade.m_TargetTime) * static_cast<f32>(m_Fade.m_StartAlpha));
+            }
+            else
+            {
+                m_Color.a = 0;
+                m_Fade.m_Type = 0;
+            }
+        }
+    }
+    else if (m_Fade.m_Type == 1)
+    {
+        m_Fade.m_CurrentTime += dt;
+        if (m_Fade.m_CurrentTime >= m_FadeDelay)
+        {
+            f32 t = m_Fade.m_CurrentTime - m_FadeDelay;
+            if (t < m_Fade.m_TargetTime)
+            {
+                s32 a = static_cast<s32>(t * (static_cast<f32>(m_Fade.m_TargetAlpha) - static_cast<f32>(m_Fade.m_StartAlpha)) / m_Fade.m_TargetTime) + m_Fade.m_StartAlpha;
+                if (a > 255)
+                {
+                    a = 255;
+                }
+                if (a < 0)
+                {
+                    a = 0;
+                }
+                m_Color.a = a;
+            }
+            else
+            {
+                m_Color.a = m_Fade.m_TargetAlpha;
+                m_Fade.m_Type = 0;
+            }
+        }
+    }
+    gfdEPLSetColor(m_pEPL, &m_Color);
+}
+#else
 INCLUDE_ASM(_ZN3gfw6Effect6UpdateEf);
+#endif
+
 gfw::Effect *gfw::Effect::StreamRead(gfdStream *pStream)
 {
     gfw::Effect *pEffect = new gfw::Effect;
@@ -191,6 +369,7 @@ btlResrcHolder::~btlResrcHolder()
         appResrcRemove(m_pResrcUnit);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN14btlResrcHolderD1Ev);
 #endif

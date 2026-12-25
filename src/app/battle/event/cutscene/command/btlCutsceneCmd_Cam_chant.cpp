@@ -11,7 +11,11 @@ btl::event::CutsceneCmd_Cam_chant::~CutsceneCmd_Cam_chant()
 }
 
 
-INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_chant4ReadERPvPKNS0_18CutsceneDataHeaderE);
+void btl::event::CutsceneCmd_Cam_chant::Read(void*& a_pData, btl::event::CutsceneDataHeader const* a_pHeader)
+{
+    ReadBaseData(a_pData);
+}
+
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_chant3RunEPNS0_18CutsceneCmdPackageEf);
 void btl::event::CutsceneCmd_Cam_chant::AfterRun(btl::event::CutsceneCmdPackage* pPackage)
 {

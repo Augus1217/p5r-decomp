@@ -28,8 +28,24 @@ btl::event::CutsceneCmd_Unit_WeaponCulled::CutsceneCmd_Unit_WeaponCulled()
     m_listGunBefore.m_Count = 0;
     m_type = 72;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/23 words differ
+btl::event::CutsceneCmd_Unit_WeaponCulled::CutsceneCmd_Unit_WeaponCulled()
+{
+    m_listWeaponBefore.m_pHead = nullptr;
+    m_listWeaponBefore.m_pTail = nullptr;
+    m_listWeaponBefore.m_Count = 0;
+    m_listGunBefore.m_pHead = nullptr;
+    m_listGunBefore.m_pTail = nullptr;
+    m_listGunBefore.m_Count = 0;
+    m_type = 72;
+}
 #else
 INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_Unit_WeaponCulledC1Ev);
+#endif
+
 #endif
 
 #endif

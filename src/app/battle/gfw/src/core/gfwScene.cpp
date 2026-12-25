@@ -43,8 +43,18 @@ void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
 {
     gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), reinterpret_cast<u64>(pName), 0);
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/4 words differ
+void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
+{
+    gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), reinterpret_cast<u64>(pName), 0);
+}
 #else
 INCLUDE_ASM(_ZN3gfw5Scene3AddERKNS_6EffectEPKc);
+#endif
+
 #endif
 
 void gfw::Scene::Remove(gfw::Effect const &effect)
@@ -81,6 +91,7 @@ void gfw::Scene::LoadStage(u16 major, u16 minor)
     gfw::SmartPointer<gfw::Stage> spStage(gfw::Stage::Create(major, minor));
     gfwSceneSpliceTask(reinterpret_cast<gfwSceneTask *>(&m_spStage), reinterpret_cast<gfwSceneTask *>(&spStage));
 }
+
 #else
 INCLUDE_ASM(_ZN3gfw5Scene9LoadStageEtt);
 #endif

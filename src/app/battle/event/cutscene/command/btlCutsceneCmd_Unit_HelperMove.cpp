@@ -2,9 +2,38 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_HelperMove.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
+#ifdef NON_MATCHING
+// 15/44 words differ
+btl::event::CutsceneCmd_Unit_HelperMove::CutsceneCmd_Unit_HelperMove()
+{
+    m_type = 71;
+    m_listBefore.Clear();
+    m_listQuat.Clear();
+    m_bGetPos = false;
+    m_nHelperIDGoal = 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Unit_HelperMoveC1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 5/40 words differ
+btl::event::CutsceneCmd_Unit_HelperMove::~CutsceneCmd_Unit_HelperMove()
+{
+    m_listBefore.Clear();
+    m_listQuat.Clear();
+}
+#else
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Unit_HelperMoveD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 5/42 words differ
+
+#else
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Unit_HelperMoveD0Ev);
+#endif
+
 void btl::event::CutsceneCmd_Unit_HelperMove::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     ReadBaseData(a_pData);

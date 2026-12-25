@@ -5,8 +5,28 @@
 #include "app/battle/gfw/src/core/gfwStage.h"
 #include "target/core/src/graphics/gfdNode.h"
 
+#ifdef NON_MATCHING
+// 1/15 words differ
+btl::event::CutsceneCmd_Cam_lookHelper::CutsceneCmd_Cam_lookHelper()
+{
+    m_pPackage = nullptr;
+    m_nObjectID = 0;
+    m_nHelperID = 0;
+    m_type = 77;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_lookHelperC1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 7/9 words differ
+btl::event::CutsceneCmd_Cam_lookHelper::~CutsceneCmd_Cam_lookHelper()
+{
+}
+#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_lookHelperD0Ev);
+#endif
+
 void btl::event::CutsceneCmd_Cam_lookHelper::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     ReadBaseData(a_pData);
@@ -40,6 +60,7 @@ gfdNode *btlCutsceneGetNodeHelperMatrix(btlCutscenePackageResource *a0, gfw::Mat
     bool found = spStage->GetMatrixByHelperID(*a1, a2);
     return found ? reinterpret_cast<gfdNode *>(1) : nullptr;
 }
+
 #else
 INCLUDE_ASM(btlCutsceneGetNodeHelperMatrix);
 #endif

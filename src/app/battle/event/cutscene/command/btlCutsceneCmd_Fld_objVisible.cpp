@@ -115,6 +115,7 @@ void btl::event::CutsceneCmd_Fld_objVisible::Run(btl::event::CutsceneCmdPackage 
         }
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible3RunEPNS0_18CutsceneCmdPackageEf);
 #endif
@@ -194,8 +195,27 @@ void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackag
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/30 words differ
+void btl::event::CutsceneCmd_Fld_objVisible::Reset(btl::event::CutsceneCmdPackage *a_pPackage)
+{
+    if ((m_flg & 4) != 0) {
+        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, (u16)a_pPackage->m_pPackage->m_EnvironmentMajor, m_objectID, -1, -1);
+        if (pUnit) {
+            appResrcSetVisible(pUnit, m_visibleBefore);
+            gfdMesh *pMesh = appResrcGetMesh(pUnit);
+            if (pMesh) {
+                gfdMeshSetCulled(pMesh, m_visibleBefore == 0);
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Fld_objVisible5ResetEPNS0_18CutsceneCmdPackageE);
+#endif
+
 #endif
 
 #endif

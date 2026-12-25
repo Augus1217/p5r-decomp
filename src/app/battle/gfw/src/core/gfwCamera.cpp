@@ -27,8 +27,20 @@ gfw::Camera::~Camera()
     gfdCameraRelease(m_pEntity);
     Finalize();
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/19 words differ
+gfw::Camera::~Camera()
+{
+    gfdCameraSetNode(m_pEntity, nullptr);
+    gfdCameraRelease(m_pEntity);
+    Finalize();
+}
 #else
 INCLUDE_ASM(_ZN3gfw6CameraD1Ev);
+#endif
+
 #endif
 
 #endif
@@ -37,7 +49,13 @@ INCLUDE_ASM(_ZN3gfw6CameraD1Ev);
 // 4/21 words differ
 // emitted with the D1 definition
 #else
+#ifdef NON_MATCHING
+// 5/21 words differ
+// emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3gfw6CameraD0Ev);
+#endif
+
 #endif
 
 void gfw::Camera::CopyCurrentSceneCamera(u32 no)
@@ -93,8 +111,20 @@ gfw::Matrix4 gfw::Camera::GetViewTransform() const
     result.m_Mat.col3.w = m_pEntity->view.col3.w;
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/6 words differ
+gfw::Matrix4 gfw::Camera::GetViewTransform() const
+{
+    gfw::Matrix4 result;
+    result.m_Mat = m_pEntity->view;
+    return result;
+}
 #else
 INCLUDE_ASM(_ZNK3gfw6Camera16GetViewTransformEv);
+#endif
+
 #endif
 
 #endif
@@ -149,6 +179,17 @@ f32 gfw::Camera::GetRoll()
     return m_pEntity->roll;
 }
 
+#ifdef NON_MATCHING
+// 1/10 words differ
+f32 gfw::Camera::CalcScreenPosition(gfw::Point3 const &a0) const
+{
+    gfdCommonVec2 screen;
+    gfdCameraWorldToScreenP3(m_pEntity, const_cast<_VmathPoint3 *>(&a0.m_Pnt), &screen);
+    return screen.x;
+}
+#else
 INCLUDE_ASM(_ZNK3gfw6Camera18CalcScreenPositionERKNS_6Point3E);
+#endif
+
 INCLUDE_ASM(_ZNK3gfw6Camera23CalcScreenPositionNotECERKNS_6Point3E);
 INCLUDE_ASM(_ZNK3gfw6Camera17CalcWorldPositionERKNS_6Point2Ef);

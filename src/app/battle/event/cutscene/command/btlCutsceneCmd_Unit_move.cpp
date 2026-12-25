@@ -21,7 +21,24 @@ btl::event::CutsceneCmd_Unit_move::CutsceneCmd_Unit_move()
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/27 words differ
+btl::event::CutsceneCmd_Unit_move::CutsceneCmd_Unit_move()
+{
+    m_listBefore.m_pHead = nullptr;
+    m_listBefore.m_pTail = nullptr;
+    m_listBefore.m_Count = 0;
+    m_listQuat.m_pHead = nullptr;
+    m_listQuat.m_pTail = nullptr;
+    m_listQuat.m_Count = 0;
+    m_type = 5;
+    m_animType = 0;
+    m_fAnimSpeed = 0.0f;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_moveC1Ev);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -47,6 +64,7 @@ btl::event::CutsceneCmd_Unit_move::~CutsceneCmd_Unit_move()
     m_listBefore.Clear();
     m_listQuat.Clear();
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_moveD1Ev);
 #endif

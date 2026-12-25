@@ -7,7 +7,25 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_hue.h"
 
+#ifdef NON_MATCHING
+// 15/21 words differ
+btl::event::CutsceneCmd_Env_DOF::CutsceneCmd_Env_DOF()
+{
+    for (s32 i = 0; i < 28; i++)
+    {
+        m_param[i] = 0;
+    }
+    m_fFadeInTime = 0.0f;
+    m_fFadeOutTime = 0.0f;
+    m_type = 43;
+    m_bParam = false;
+    m_bBeforeActive = false;
+    m_bEnable = true;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Env_DOFC1Ev);
+#endif
+
 #ifdef NON_MATCHING
 // 33/49 words differ
 btl::event::CutsceneCmd_Env_DOF::~CutsceneCmd_Env_DOF()
@@ -15,10 +33,13 @@ btl::event::CutsceneCmd_Env_DOF::~CutsceneCmd_Env_DOF()
 }
 
 #else
-INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Env_DOFD1Ev);
+btl::event::CutsceneCmd_Env_DOF::~CutsceneCmd_Env_DOF()
+{
+}
+
 #endif
 
-INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Env_DOFD0Ev);
+// emitted with the D1 definition
 void btl::event::CutsceneCmd_Env_DOF::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     ReadBaseData(a_pData);
@@ -102,6 +123,7 @@ void btl::event::CutsceneCmd_Env_DOF::Run(btl::event::CutsceneCmdPackage *a_pPac
     *pCur = rate * *pCur;
     btlBattleStatusSet(pParam, &value);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Env_DOF3RunEPNS0_18CutsceneCmdPackageEf);
 #endif
@@ -119,6 +141,7 @@ void btl::event::CutsceneCmd_Env_DOF::Reset(btl::event::CutsceneCmdPackage *a0)
         btlBattleStatusSet(reinterpret_cast<btlEnvParam *>(spEnv.GetPtr()), &value);
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_Env_DOF5ResetEPNS0_18CutsceneCmdPackageE);
 #endif

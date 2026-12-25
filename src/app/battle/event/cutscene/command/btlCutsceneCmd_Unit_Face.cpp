@@ -2,7 +2,21 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Face.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
+#ifdef NON_MATCHING
+// 8/19 words differ
+btl::event::CutsceneCmd_Unit_Face::CutsceneCmd_Unit_Face()
+{
+    m_type = 61;
+    m_fAnimSpeed = 1.0f;
+    m_fStartTime = 0.0f;
+    m_unk60 = 1.0f;
+    m_faceType = 0;
+    m_fBlend = 0.0f;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_FaceC1Ev);
+#endif
+
 void btl::event::CutsceneCmd_Unit_Face::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     ReadBaseData(a_pData);

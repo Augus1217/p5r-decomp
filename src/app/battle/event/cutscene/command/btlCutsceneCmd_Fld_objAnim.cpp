@@ -17,11 +17,28 @@ btl::event::CutsceneCmd_Fld_objAnim::CutsceneCmd_Fld_objAnim()
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/19 words differ
+btl::event::CutsceneCmd_Fld_objAnim::CutsceneCmd_Fld_objAnim()
+{
+    m_type = 84;
+    m_Offset = 0xFFFFFFFF00000000LL;
+    m_fPosX = 0.0f;
+    m_fPosY = 0.0f;
+    m_Mode = 0;
+    m_fScale = 1.0f;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objAnimC1Ev);
 #endif
 
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objAnimD1Ev);
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objAnimD0Ev);
+#endif
+
+btl::event::CutsceneCmd_Fld_objAnim::~CutsceneCmd_Fld_objAnim()
+{
+}
+
+// emitted with the D1 definition
 void btl::event::CutsceneCmd_Fld_objAnim::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     ReadBaseData(a_pData);

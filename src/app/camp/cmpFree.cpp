@@ -19,6 +19,7 @@
 #include "app/device/nx/savedata/appRecordTable.h"
 #include "app/script/scrTraceCode.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/camp/cmpLogo.h"
 
 #ifdef NON_MATCHING
 // 2/10 words differ
@@ -33,7 +34,21 @@ void cmpGameSequenceTaskKill(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/10 words differ
+void cmpGameSequenceTaskKill(void)
+{
+    gfdTask *task = gfdTaskFindByName("GAME_SEQUENCE_NEWTORK");
+
+    if (task != nullptr)
+    {
+        gfdTaskKill(task);
+    }
+}
+#else
 INCLUDE_ASM(cmpGameSequenceTaskKill);
+#endif
+
 #endif
 
 void cmpSetFlag(bool enable)
@@ -47,7 +62,24 @@ void cmpConfigInitFlagSet(void)
     datSetFlag(0x40000001, cmpConfigInitialFlagValue);
 }
 
+#ifdef NON_MATCHING
+// 14/27 words differ
+gfdTask *cmpGameSequenceStart(void)
+{
+    evtEnableFileCache();
+    fldScriptSyncTitleFlag();
+    void *work = gfdMemCalloc(1, 32);
+
+    if (work != nullptr)
+    {
+        return gfdTaskStartCore(nullptr, "GAME_SEQUENCE", 16, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(gameSequenceUpdate), nullptr, campFadeTaskFree, work, nullptr);
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(cmpGameSequenceStart);
+#endif
+
 #ifdef NON_MATCHING
 // 1/16 words differ
 gfdTaskHandle *cmpResrcSetup(void)
@@ -61,7 +93,21 @@ gfdTaskHandle *cmpResrcSetup(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/16 words differ
+gfdTaskHandle *cmpResrcSetup(void)
+{
+    appResrcNop_0(1);
+    appResrcSetEnable(1);
+    fldResrcCacheSetHold(true);
+    appResrcCacheLoadResidentStart();
+    evtEnableFileCache();
+    return appMemoryCardStartCore(1, 0, 2, 51);
+}
+#else
 INCLUDE_ASM(cmpResrcSetup);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -116,7 +162,19 @@ void cmpFreeWorkDataA(gfdTask * a0)
     gfdMemFree(a0->workData);
 }
 
+#ifdef NON_MATCHING
+// 4/19 words differ
+void cmpLoadTitleSound(void)
+{
+    soundManagerLoadRequest request;
+
+    setParamReadTypeAcbAwb(250, &request, "sound/title.acb", "sound/title.awb", -1, 0);
+    reqSndMngReadFile(reinterpret_cast<soundManagerBank *>(&request));
+}
+#else
 INCLUDE_ASM(cmpLoadTitleSound);
+#endif
+
 char cmpCheckTitleSound(void)
 {
     return chkSndMngReadFile(250);
@@ -135,6 +193,45 @@ s64 cmpLoadResidentResrc(void)
 INCLUDE_ASM(cmpDrawTitleSprites);
 INCLUDE_ASM(_ZN15campNetSequenceD1Ev);
 INCLUDE_ASM(_ZN15campNetSequenceD0Ev);
+#ifdef NON_MATCHING
+// 17/22 words differ
+void scrTrophyRequest(u32 id)
+{
+    scrTrophy *pTrophy = datGlobalGetTrophy();
+    u32 index = id - 100;
+
+    if (id < 100)
+    {
+        return;
+    }
+    u64 bit = scrTrophyRequestBits[index];
+
+    if ((pTrophy->request & bit) != 0)
+    {
+        return;
+    }
+    pTrophy->request |= bit;
+    if (index != 0)
+    {
+        nxTrophyRequestStub();
+    }
+}
+#else
 INCLUDE_ASM(scrTrophyRequest);
+#endif
+
 INCLUDE_ASM(scrCommand_TROPHY_REQUEST);
+#ifdef NON_MATCHING
+// 14/34 words differ
+void cmpStartLogo(void)
+{
+    if (s_CmpLogoTask == nullptr)
+    {
+        void *work = gfdMemCalloc(1, 80);
+
+        s_CmpLogoTask = gfdTaskStartCore(nullptr, "LOGO_RES_PROC", 16, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(cmpLogoTaskUpdate), nullptr, reinterpret_cast<void (*)(gfdTask *)>(cmpFreeWorkDataB), work, nullptr);
+    }
+}
+#else
 INCLUDE_ASM(cmpStartLogo);
+#endif

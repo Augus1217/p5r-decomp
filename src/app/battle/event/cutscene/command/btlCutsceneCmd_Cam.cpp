@@ -84,8 +84,43 @@ void btl::event::CutsceneCmd_Cam::Read(void *&a_pData, const btl::event::Cutscen
         m_v3LookAt.m_Pnt.z = rz;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/72 words differ
+void btl::event::CutsceneCmd_Cam::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
+{
+    f32 x;
+    f32 y;
+    f32 z;
+
+    ReadBaseData(a_pData);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &x, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &y, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &z, 4, 1);
+    m_v3Pos.m_Vec.x = x;
+    m_v3Pos.m_Vec.y = y;
+    m_v3Pos.m_Vec.z = z;
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &x, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &y, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &z, 4, 1);
+    m_v3LookAt.m_Pnt.x = x;
+    m_v3LookAt.m_Pnt.y = y;
+    m_v3LookAt.m_Pnt.z = z;
+    if (((u32)a_pHeader->version >> 26) <= 2) {
+        f32 scale = *gameCutsceneOffsetScale;
+        f32 rx = m_v3Pos.m_Vec.x + x * scale;
+        f32 ry = y * scale + m_v3Pos.m_Vec.y;
+        f32 rz = z * scale + m_v3Pos.m_Vec.z;
+        m_v3LookAt.m_Pnt.x = rx;
+        m_v3LookAt.m_Pnt.y = ry;
+        m_v3LookAt.m_Pnt.z = rz;
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_Cam4ReadERPvPKNS0_18CutsceneDataHeaderE);
+#endif
+
 #endif
 
 #endif
@@ -202,8 +237,24 @@ void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
         btlEventCmdCamSetLookAt(a1, (btlCameraEye *)&a0->vEye, &target);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/21 words differ
+void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
+{
+    if ((a0->flags & 4) != 0) {
+        btlCameraTargetPosition target;
+        target.x = a0->vEye + a0->vTargetOffset;
+        target.y = a0->vEyeY + a0->vTargetOffsetY;
+        target.z = a0->vEyeZ + a0->vTargetOffsetZ;
+        btlEventCmdCamSetLookAt(a1, (btlCameraEye *)&a0->vEye, &target);
+    }
+}
 #else
 INCLUDE_ASM(btlEventCmdCamUpdateLookAt);
+#endif
+
 #endif
 
 #endif

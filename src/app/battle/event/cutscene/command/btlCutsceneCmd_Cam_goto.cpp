@@ -5,14 +5,33 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_move.h"
 #include "lib/nn/gfx/detail.h"
 
+#ifdef NON_MATCHING
+// 1/16 words differ
+btl::event::CutsceneCmd_Cam_goto::CutsceneCmd_Cam_goto()
+{
+    m_type = 20;
+    m_interpolationType = 3;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_gotoC1Ev);
+#endif
+
 #ifdef NON_MATCHING
 // 1/1 words differ
 btl::event::CutsceneCmd_Cam_goto::~CutsceneCmd_Cam_goto()
 {
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/9 words differ
+btl::event::CutsceneCmd_Cam_goto::~CutsceneCmd_Cam_goto()
+{
+}
 #else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_gotoD0Ev);
+#endif
+
 #endif
 
 void btl::event::CutsceneCmd_Cam_goto::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
@@ -142,6 +161,7 @@ void btl::event::CutsceneCmd_Cam_goto::Run(btl::event::CutsceneCmdPackage *a_pPa
     target.z = inv * (*gameCutsceneOffsetScale * m_v3LookDirBefore.m_Vec.z + sz) + r * m_v3LookAt.m_Pnt.z;
     btlEventCmdCamSetLookAt(reinterpret_cast<btlCutscenePackage *>(a_pPackage), &eye, &target);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_goto3RunEPNS0_18CutsceneCmdPackageEf);
 #endif
@@ -216,8 +236,28 @@ void btl::event::CutsceneCmd_Cam_goto::AfterRun(btl::event::CutsceneCmdPackage *
     target.pad = m_v3LookAt.m_Pnt.w;
     btlEventCmdCamSetLookAt(reinterpret_cast<btlCutscenePackage *>(pPackage), &eye, &target);
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/17 words differ
+void btl::event::CutsceneCmd_Cam_goto::AfterRun(btl::event::CutsceneCmdPackage *pPackage)
+{
+    btlCameraEye eye;
+    btlCameraTargetPosition target;
+
+    eye.x = m_v3Pos.m_Vec.x;
+    eye.y = m_v3Pos.m_Vec.y;
+    eye.z = m_v3Pos.m_Vec.z;
+    target.pad = m_v3LookAt.m_Pnt.w;
+    target.z = m_v3LookAt.m_Pnt.z;
+    target.y = m_v3LookAt.m_Pnt.y;
+    target.x = m_v3LookAt.m_Pnt.x;
+    btlEventCmdCamSetLookAt(reinterpret_cast<btlCutscenePackage *>(pPackage), &eye, &target);
+}
 #else
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_goto8AfterRunEPNS0_18CutsceneCmdPackageE);
+#endif
+
 #endif
 
 #endif
