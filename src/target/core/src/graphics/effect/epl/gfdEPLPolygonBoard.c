@@ -5,6 +5,7 @@
 #include "target/core/src/graphics/gfdResources.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(gfdEPLPolygonBoardCreate);
 void gfdEPLPolygonBoardRelease(gfdEPLPolygonBoard *pPolyBoard)
@@ -61,7 +62,21 @@ void gfdEPLPolygonBoardSetColor(gfdEPLPolygonBoard * pPolyFlash, u32 color)
     pPolyFlash->rgba = color;
 }
 
-INCLUDE_ASM(gfdEPLPolygonBoardReset);
+void gfdEPLPolygonBoardReset(gfdEPLPolygonBoard *pPolyBoard)
+{
+    gfdEPLPolygonBoardCreateArgs *pArgs = (gfdEPLPolygonBoardCreateArgs *)pPolyBoard->params->data;
+    s32 seed;
+
+    if (pArgs->flags & 0x10) {
+        seed = gfdRand();
+    } else {
+        seed = pArgs->subType;
+    }
+    pPolyBoard->seed = seed;
+    pPolyBoard->base = seed;
+    pPolyBoard->parts->timeLeft = -1.0f;
+}
+
 u32 gfdEPLPolygonBoardGetTypeMax(void)
 {
     return 3;

@@ -398,7 +398,25 @@ s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *a0, s32 a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 31/115 words differ
+s64 btl::action::Participate::AddChainEntry(btlActionBattleStatus *a0, s32 a1)
+{
+    bool isEnemy;
+    {
+        gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
+        isEnemy = datIsEnemy(spUnit->m_pWork);
+    }
+    if (!isEnemy && !datGetFlag(0x3000010C) && a0->pendingNum <= 0)
+    {
+        btlWorkEntryUpdate(reinterpret_cast<btlChainCounter *>(&m_Modifier), a1);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl6action11Participate13AddChainEntryEP25btlActionBattleStatus_tagi);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN3btl6action11Participate13HasChainEntryEP26btlActionBattleContext_tagl);
@@ -444,7 +462,33 @@ char btl::action::Participate::IsExpireSupport()
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/85 words differ
+char btl::action::Participate::IsExpireSupport()
+{
+    if (m_SerialCount != 0)
+    {
+        return false;
+    }
+    u32 expire;
+    {
+        gfw::SmartPointer<btl::Unit> spUnit(m_spUnit);
+        expire = datGetSupportExpire(spUnit->m_pWork);
+    }
+    if (expire != 0)
+    {
+        return true;
+    }
+    if (static_cast<u16>(m_unk220) == 0)
+    {
+        return true;
+    }
+    return static_cast<u16>(m_unk220 >> 16) == 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl6action11Participate15IsExpireSupportEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(btlActionCheckEncountCondition);
@@ -795,8 +839,26 @@ s64 btl::action::Participate::GetTargetEfficacy()
     return reinterpret_cast<s64>(&m_TargetSkillConfig);
 }
 
+#ifdef NON_MATCHING
+// 2/4 words differ
+bool btl::action::Participate::HasStatusFlags()
+{
+    return (Action::m_Flags.PursuitCorporate & 0x78) != 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl6action11Participate14HasStatusFlagsEv);
+#endif
+
+#ifdef NON_MATCHING
+// 2/3 words differ
+s64 btl::action::Participate::IsStatusFlagSet()
+{
+    return (Action::m_Flags.PursuitCorporate >> 4) & 1;
+}
+#else
 INCLUDE_ASM(_ZN3btl6action11Participate15IsStatusFlagSetEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl6action11Participate17GetModifiedAmountEv);
 s64 btl::action::Participate::GetAmount()
 {

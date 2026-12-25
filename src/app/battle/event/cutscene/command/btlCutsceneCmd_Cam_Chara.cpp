@@ -3,6 +3,8 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_state.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Anim.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
 
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_CharaC1Ev);
 void btlCutsceneCmdCamCharaDestruct(btl::event::CutsceneCmd_Unit_state *a0)
@@ -53,6 +55,7 @@ void btl::event::CutsceneCmd_Cam_Chara::Run(btl::event::CutsceneCmdPackage *a_pP
     }
     EventCmdCamSlideMakeCylinder(1.0f);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_Chara3RunEPNS0_18CutsceneCmdPackageEf);
 #endif
@@ -63,7 +66,14 @@ INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_Chara9CallFirstEPNS0_18CutsceneCmdPac
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_Chara14CalcCameraDataEPNS0_18CutsceneCmdPackageEN3gfw12SmartPointerINS0_4AreaEEEPNS4_6Point3ES9_);
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_Chara16SetViewTransformEPNS1_9LookAtArgEPN3gfw6Point3ES6_);
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_Chara18ApplyViewTransformEPl);
-INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_Chara9AfterCallEPNS0_18CutsceneCmdPackageE);
+void btl::event::CutsceneCmd_Cam_Chara::AfterCall(btl::event::CutsceneCmdPackage *a0)
+{
+    if (m_flg & 0x20000)
+    {
+        Run(a0, a0->m_Progress);
+    }
+}
+
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Cam_Chara12MakeCylinderEPNS0_18CutsceneCmdPackageEPN3gfw4NodeE);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_gotoC1Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_gotoD0Ev);
@@ -114,6 +124,7 @@ void btl::event::CutsceneCmd_Cam_Chara_goto::Run(btl::event::CutsceneCmdPackage 
     m_fInterpRate = r;
     EventCmdCamSlideMakeCylinder(c);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_goto3RunEPNS0_18CutsceneCmdPackageEf);
 #endif
@@ -143,6 +154,7 @@ void btl::event::CutsceneCmd_Cam_Chara_fixed::Run(btl::event::CutsceneCmdPackage
     }
     EventCmdCamSlideMakeCylinder(1.0f);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event27CutsceneCmd_Cam_Chara_fixed3RunEPNS0_18CutsceneCmdPackageEf);
 #endif
@@ -156,7 +168,17 @@ f32 btl::event::CutsceneCmd_Cam_Chara_fixed::ApplyTarget(btlCutsceneCmdUnitDamag
 
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_lookC1Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_lookD0Ev);
-INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_look4ReadERPvPKNS0_18CutsceneDataHeaderE);
+void btl::event::CutsceneCmd_Cam_Chara_look::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    btlCutsceneCmdLoadFloatParams((void **)this, &a_pData, (u32 *)&a_pHeader->version);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fSupplyTime, 4, 1);
+    if ((u32)a_pHeader->version < 0x0D000D00)
+    {
+        m_fRange = 0.0f;
+        m_fHeight = m_fLookHeight;
+    }
+}
+
 #ifdef NON_MATCHING
 // 90/91 words differ
 void btl::event::CutsceneCmd_Cam_Chara_look::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
@@ -211,21 +233,55 @@ void btl::event::CutsceneCmd_Cam_Chara_look::Run(btl::event::CutsceneCmdPackage 
     m_fInterpRate = r;
     EventCmdCamSlideMakeCylinder(c);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_look3RunEPNS0_18CutsceneCmdPackageEf);
 #endif
 
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_look14CalcCameraDataEPNS0_18CutsceneCmdPackageEPN3gfw16SmartPointer_btl5event5Area_EPNS4_6Point3ESA_);
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_Cam_Chara_lookLineC1Ev);
-INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_Cam_Chara_lookLine4ReadERPvPKNS0_18CutsceneDataHeaderE);
+void btl::event::CutsceneCmd_Cam_Chara_lookLine::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    btl::event::Area kind;
+
+    btlCutsceneCmdLoadFloatParams((void **)this, &a_pData, (u32 *)&a_pHeader->version);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fSupplyTime, 4, 1);
+    if ((u32)a_pHeader->version < 0x0D000D00)
+    {
+        m_fRange = 0.0f;
+        m_fHeight = m_fLookHeight;
+    }
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fLineRate, 4, 1);
+    btl::event::CutsceneDataReader::Read8BitData(a_pData, &kind, 1, 1);
+    *m_spArea2.GetPtr() = kind;
+}
+
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_Cam_Chara_lookLine3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_Cam_Chara_lookLine14CalcCameraDataEPNS0_18CutsceneCmdPackageEPN3gfw16SmartPointer_btl5event5Area_EPNS4_6Point3ESA_);
-INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_Cam_Chara_lerpAimC1Ev);
+btl::event::CutsceneCmd_Cam_Chara_lerpAim::CutsceneCmd_Cam_Chara_lerpAim()
+{
+    m_bActive = 0;
+    m_Ratio = 0.0f;
+    m_type = 94;
+}
+
 INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_Cam_Chara_lerpAim3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_Cam_Chara_lerpAim14CalcCameraDataEPNS0_18CutsceneCmdPackageEPN3gfw16SmartPointer_btl5event5Area_EPNS4_6Point3ESA_);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_moveC1Ev);
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_moveD0Ev);
-INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_move4ReadERPvPKNS0_18CutsceneDataHeaderE);
+void btl::event::CutsceneCmd_Cam_Chara_move::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
+{
+    btlCutsceneCmdLoadFloatParams((void **)this, &a_pData, (u32 *)&a_pHeader->version);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fRangeGoal, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fHeightGoal, 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fLookHeightGoal, 4, 1);
+    if ((u32)a_pHeader->version >= 0x08060100)
+    {
+        btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_nHelperIDGoal, 4, 1);
+    }
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fRotDegGoal, 4, 1);
+}
+
 #ifdef NON_MATCHING
 // 91/92 words differ
 void btl::event::CutsceneCmd_Cam_Chara_move::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
@@ -281,6 +337,7 @@ void btl::event::CutsceneCmd_Cam_Chara_move::Run(btl::event::CutsceneCmdPackage 
     m_fInterpRate = r;
     EventCmdCamSlideMakeCylinder(c);
 }
+
 #else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Cam_Chara_move3RunEPNS0_18CutsceneCmdPackageEf);
 #endif

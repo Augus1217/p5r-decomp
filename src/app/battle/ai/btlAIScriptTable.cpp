@@ -13,6 +13,7 @@
 #include "app/data/datTableBit0.h"
 #include "app/system/font/itfMesManager.h"
 #include "app/battle/camera/btlCamera.h"
+#include "app/data/datGlobal.h"
 
 s32 scrCommand_AI_RND(void)
 {
@@ -274,7 +275,21 @@ INCLUDE_ASM(btlAIScript_AI_CHK_ALLY_AVERAGE_HP);
 INCLUDE_ASM(btlAIScript_AI_CHK_ENEMY_AVERAGE_HP);
 INCLUDE_ASM(btlAIScript_AI_CHK_ENABLE_SKILL);
 INCLUDE_ASM(btlAIScript_AI_CHK_ELEMENT_SKILL);
+#ifdef NON_MATCHING
+// 7/88 words differ
+s32 btlAIScript_AI_CHK_ELEMENT_HITSUB(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    u32 argno = scrGetIntPara(0);
+    s32 support = scrGetIntPara(1);
+    char result = btl::ai::AICommand::btlAICheck_ELEMENT_HITSUB(ai->m_spAction, argno, support != 0);
+    scrSetIntReturnValue(result & 1);
+    return 1;
+}
+#else
 INCLUDE_ASM(btlAIScript_AI_CHK_ELEMENT_HITSUB);
+#endif
+
 INCLUDE_ASM(btlAIScript_AI_CHK_ELEMENT_HIT);
 INCLUDE_ASM(btlAIScript_AI_CHK_ELEMENT_RESIST);
 INCLUDE_ASM(btlAIScript_AI_CHK_ELEMENT_NULLIFY);
@@ -588,7 +603,22 @@ INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_FOV_E);
 
 INCLUDE_ASM(btlAIScript_AI_GET_ID_TALKCHARA);
 INCLUDE_ASM(btlAIScript_AI_GET_IDLV);
+#ifdef NON_MATCHING
+// 1/28 words differ
+s32 btlAIScript_AI_SET_CAMERA_SHAKE_S(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    u32 type = scrGetIntPara(0);
+    f32 a = scrGetFloatPara(1);
+    f32 b = scrGetFloatPara(2);
+    f32 c = scrGetFloatPara(3);
+    ai->m_pPackage->ShakeCameraStart((camShakeType)type, a, b, c);
+    return 1;
+}
+#else
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_SHAKE_S);
+#endif
+
 s32 btlAIScript_AI_SET_CAMERA_SHAKE_E(void)
 {
     btl::AI *ai = (btl::AI *)scrGetActiveUserData();
@@ -597,7 +627,22 @@ s32 btlAIScript_AI_SET_CAMERA_SHAKE_E(void)
     return 1;
 }
 
-INCLUDE_ASM(btlAIScript_AI_CHK_PBOOK_REGIST);
+s32 btlAIScript_AI_CHK_PBOOK_REGIST(void)
+{
+    scrGetActiveUserData();
+    u16 id = scrGetIntPara(0);
+    datPersonaWork *work = datGetPersonaBook(id);
+    datPersonaTable *table = datPersonaGetTable(id);
+    s32 registered;
+    if ((work->flagsLo & 1) != 0 && (table->flagLo & 0x28) == 0) {
+        registered = 1;
+    } else {
+        registered = 0;
+    }
+    scrSetIntReturnValue(registered);
+    return 1;
+}
+
 s32 btlAIScript_AI_GET_ID_TALK_TYPE(void)
 {
     u16 id = scrGetIntPara(0);
@@ -648,7 +693,27 @@ s32 btlAIScript_AI_GET_ID_TALK_ITEM_RARE(void)
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 3/32 words differ
+s32 btlAIScript_AI_SET_TALK_SPEAKER(void)
+{
+    u16 id = scrGetIntPara(0);
+    u32 messageId = scrGetMessageID();
+    char *name = datEnemyGetName(id);
+    itfMesMngSetSpeakerName(messageId, (s64)name, 1);
+    char *varName;
+    if (!(datTableIsPersonaId(id) & 1)) {
+        varName = (char *)datTableGetEnemyName(id);
+    } else {
+        varName = datPersonaGetName(id);
+    }
+    itfMesMngSetVarImmediate(messageId, 2, varName);
+    return 1;
+}
+#else
 INCLUDE_ASM(btlAIScript_AI_SET_TALK_SPEAKER);
+#endif
+
 INCLUDE_ASM(btlAIScript_AI_SET_ADD_FACEANIM);
 INCLUDE_ASM(btlAIScript_AI_SET_GLOBAL_EVENT);
 INCLUDE_ASM(btlAIScript_AI_GET_GLOBAL_EVENT);
@@ -713,7 +778,16 @@ s32 btlAIScript_AI_SET_TALKMESS_WAIT(void)
 
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_PARAM);
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_EN_PARAM);
-INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_STATE);
+s32 btlAIScript_AI_SET_TALKMESS_STATE(void)
+{
+    scrGetMessageID();
+    btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
+    s32 state = scrGetIntPara(0);
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    talk->SetState(ai->m_pPackage, state);
+    return 1;
+}
+
 s32 btlAIScript_AI_SET_TALKMESS_OBTAIN(void)
 {
     btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);

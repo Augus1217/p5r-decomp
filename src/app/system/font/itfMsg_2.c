@@ -4,7 +4,11 @@
 INCLUDE_ASM(itfMsgSetFontPosByAngle);
 INCLUDE_ASM(itfMsgStyleLoadEx);
 INCLUDE_ASM(itfMsgDataSet);
-INCLUDE_ASM(itfMsgDataReset);
+void itfMsgDataReset(void)
+{
+    itfMsgData = 76;
+}
+
 INCLUDE_ASM(itfMsgGetFlag);
 INCLUDE_ASM(itfSystemFontLoadStep);
 INCLUDE_ASM(itfSystemFontRelease);

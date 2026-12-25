@@ -5,6 +5,10 @@
 #include "app/data/datPersona.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "lib/needle/nxOs.h"
+#include "app/camp/cmpCalendarDay.h"
+#include "app/data/datGlobal.h"
+#include "app/system/itfButton.h"
 
 INCLUDE_ASM(cmmMiscDrawEffectSprites);
 INCLUDE_ASM(cmmMiscDrawEffectSprite);
@@ -24,6 +28,7 @@ gfdTask *cmmLoadCommonDataStart(gfdTask *id)
     }
     return static_cast<gfdTask *>(work);
 }
+
 #else
 INCLUDE_ASM(cmmLoadCommonDataStart);
 #endif
@@ -121,6 +126,7 @@ s32 cmmChkPromise(s32 day)
         return 0;
     }
 }
+
 #else
 INCLUDE_ASM(cmmChkPromise);
 #endif
@@ -159,7 +165,57 @@ INCLUDE_ASM(cmmFormatGetMemberID);
 INCLUDE_ASM(cmmChkLover);
 INCLUDE_ASM(cmmGetLoverHigh);
 INCLUDE_ASM(cmmMiscSetEventFlag);
+#ifdef NON_MATCHING
+// 42/60 words differ
+s16 cmmCnvID(s16 cmmID)
+{
+    u16 id;
+    u16 next;
+
+    if (cmmChkExist(cmmID))
+    {
+        return cmmID;
+    }
+    id = cmmRemapIdByFlag(cmmID);
+    if (id != (u16)cmmID)
+    {
+        if (cmmChkExist(id))
+        {
+            return id;
+        }
+        next = cmmCommunityMapArcana(id);
+        if (next != id && cmmChkExist(next))
+        {
+            return next;
+        }
+    }
+    id = cmmCommunityMapArcana(cmmID);
+    if (id != (u16)cmmID)
+    {
+        if (cmmChkExist(id))
+        {
+            return id;
+        }
+        next = cmmRemapIdByFlag(id);
+        if (next != id)
+        {
+            if (cmmChkExist(next))
+            {
+                return next;
+            }
+            id = cmmCommunityMapArcana(next);
+            if (id != next && cmmChkExist(id))
+            {
+                return id;
+            }
+        }
+    }
+    return cmmID;
+}
+#else
 INCLUDE_ASM(cmmCnvID);
+#endif
+
 INCLUDE_ASM(cmmMoGetDayIndex);
 INCLUDE_ASM(cmmMoGetDayWork);
 s64 cmmMoGetDayWorkReceive(void)
@@ -186,7 +242,11 @@ s32 cmmMoSetItem()
 
 INCLUDE_ASM(cmmMiscReadBook);
 INCLUDE_ASM(cmmMiscSearchBook);
-INCLUDE_ASM(cmmGetDataEntry);
+void *cmmGetDataEntry(u16 index)
+{
+    return cmmInfoTable + ((u32 *)cmmInfoTable)[4] + index * 120 + 16;
+}
+
 u32 cmmGetDataCount(void)
 {
     void *p = cmmInfoTable + ((u32 *)cmmInfoTable)[4];
@@ -195,7 +255,32 @@ u32 cmmGetDataCount(void)
 }
 
 INCLUDE_ASM(cmmGetPairEntry);
+#ifdef NON_MATCHING
+// 2/48 words differ
+char *cmmGetNameEx(s16 id)
+{
+    u8 *pBase = (u8 *)cmmNameTable + ((u32 *)cmmNameTable)[4] + 16;
+    u8 *pName;
+
+    if (id != 266)
+    {
+        return (char *)(pBase + id * 64);
+    }
+    pName = pBase + 17024;
+    if (appGetLanguage() == 1)
+    {
+        hh::needle::Strncpy(cmmNameBuffer, pName, 256);
+    }
+    else
+    {
+        cmpNameFormat((char *)cmmNameBuffer, 256, "%s%s", (const char *)datGlobalGetSecondName(), pName);
+    }
+    return (char *)cmmNameBuffer;
+}
+#else
 INCLUDE_ASM(cmmGetNameEx);
+#endif
+
 INCLUDE_ASM(cmmMiscGetFunctionHelpBmd);
 s32 cmmFlagTableGetCount(void)
 {
@@ -207,6 +292,12 @@ s32 cmmFlagTableGetCount(void)
 INCLUDE_ASM(cmmFlagTableGetEntries);
 INCLUDE_ASM(cmmPairGetRecordValue);
 INCLUDE_ASM(itfCharPickGetRecord);
-INCLUDE_ASM(cmmChkIndexValid);
+s32 cmmChkIndexValid(u32 index)
+{
+    u8 *p = (u8 *)cmmCountTable + ((u32 *)cmmCountTable)[4];
+
+    return ((u32 *)p)[2] > index;
+}
+
 INCLUDE_ASM(cmmGetEntry);
 INCLUDE_ASM(cmmTableGetEntry);

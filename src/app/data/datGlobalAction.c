@@ -68,8 +68,43 @@ void datGlobalSetNetActionToday(char slot, u8 value)
         table[2 * day + 1] = value;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 56/88 words differ
+void datGlobalSetNetActionToday(char slot, u8 value)
+{
+    s32 day;
+    u8 *table;
+
+    datGlobalGetNetAction();
+    day = cldGetCalDay();
+    if (day > 364) {
+        return;
+    }
+    table = datGlobalGetNetAction();
+    if (value < 0x90) {
+        if (slot == 1) {
+            if ((u8)*(u16 *)&table[2 * day] > 0x8F) {
+                return;
+            }
+        } else if (slot == 0) {
+            if (table[2 * day + 1] > 0x8F) {
+                return;
+            }
+        }
+        table = datGlobalGetNetAction();
+    }
+    if (slot == 1) {
+        table[2 * day] = value;
+    } else if (slot == 0) {
+        table[2 * day + 1] = value;
+    }
+}
 #else
 INCLUDE_ASM(datGlobalSetNetActionToday);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -90,8 +125,30 @@ s32 datGlobalGetNetActionDay(u32 day, u32 month, char slot)
     }
     return *(u16 *)&table[2 * total];
 }
+
+#else
+#ifdef NON_MATCHING
+// 30/32 words differ
+s32 datGlobalGetNetActionDay(u32 day, u32 month, char slot)
+{
+    s16 total = cldCnvDayMonToTotal(day, month);
+    u8 *table = datGlobalGetNetAction();
+
+    if (total > 364) {
+        return 0;
+    }
+    switch (slot) {
+    case 1:
+        return *(u16 *)&table[2 * total];
+    case 0:
+        return table[2 * total + 1];
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(datGlobalGetNetActionDay);
+#endif
+
 #endif
 
 INCLUDE_ASM(datGlobalApplyForcedParty);

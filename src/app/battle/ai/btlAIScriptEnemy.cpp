@@ -1,5 +1,10 @@
 #include "include_asm.h"
 #include "app/battle/ai/btlAIScriptEnemy.h"
+#include "app/data/datTable.h"
+#include "app/data/datUnit.h"
+#include "app/data/datPlayer.h"
+#include "app/battle/btlUnit.h"
+#include "app/battle/btlAction_types.h"
 
 INCLUDE_ASM(btlAIScript_BTL_ADD_SERIES);
 INCLUDE_ASM(btlAIScript_BTL_GET_SERIES);
@@ -32,10 +37,47 @@ INCLUDE_ASM(_ZN11btlLinkListD1Ev);
 INCLUDE_ASM(_ZN15btlWideNodeListD1Ev);
 INCLUDE_ASM(_ZN11btlUnitListD0Ev);
 INCLUDE_ASM(btlCheckEncountTrap);
-INCLUDE_ASM(btlCheckEnemySpecial);
+bool btlCheckEnemySpecial(btl::Package *pPkg, btl::Package *a1)
+{
+    datEncountTable *table = datEncountGetTable(a1->m_EncountType);
+    s32 i;
+
+    for (i = 0; i < 5; i++)
+    {
+        u16 id = table->units[i];
+
+        if (id != 0)
+        {
+            u16 replaceId = a1->m_EnemyReplace.h[1];
+            u16 replaceSlot = a1->m_EnemyReplace.h[0];
+
+            if (replaceId != 0 && replaceSlot == i)
+            {
+                id = replaceId;
+            }
+            if (datEnemyGetTable(id)->flags & 0x800)
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 INCLUDE_ASM(btlCheckEnemyListFlag1);
 INCLUDE_ASM(btlCheckPlayerActionable);
 INCLUDE_ASM(btlEncountGetLevelRank);
-INCLUDE_ASM(btlUnitCompareLevel);
+s32 btlUnitCompareLevel(u64 a0, datUnit *a1)
+{
+    u16 humanLevel = datPlayerGetHumanLevel(1);
+    u16 level = datGetLevel(a1);
+
+    if (level + 4 <= humanLevel)
+    {
+        return 2;
+    }
+    return humanLevel < level;
+}
+
 INCLUDE_ASM(btlCountEnemyDead);
 INCLUDE_ASM(btlCountEnemyAboveLevel);

@@ -8,13 +8,62 @@
 #include "app/utility/utlTableInfo.h"
 #include "app/field/utlKey.h"
 #include "app/community/cmmCommunity.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "app/kernel/gameHitCircle.h"
+#include "app/camp/data/datPC.h"
+#include "app/field/utlKey.h"
+#include "app/shared/shdModelUI.h"
+#include "app/data/datGlobal.h"
+#include "app/graphics/fade/fade.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/unknown/fldSwitchBindingArea.h"
 
 INCLUDE_ASM(fclShopBaseEquipBindingSetup);
 INCLUDE_ASM(fclShopBaseHelpBindingSetup);
 INCLUDE_ASM(fclWeaponCursorGetEntry);
 INCLUDE_ASM(fclShopTaskStart);
+#ifdef NON_MATCHING
+// 15/22 words differ
+void fclWeaponCursorSetPos(fclWeaponTopTag *a0, s32 a1, f32 a2, f32 a3)
+{
+    appLayoutItem **ppItems = (appLayoutItem **)a0->value;
+    f32 delta[2];
+
+    delta[0] = a2 / 1920.0f - ppItems[a1]->posX;
+    delta[1] = a3 / 1080.0f - ppItems[a1]->posY;
+    appLayoutItemAddPos(ppItems[a1], delta);
+}
+#else
 INCLUDE_ASM(fclWeaponCursorSetPos);
+#endif
+
+#ifdef NON_MATCHING
+// 31/38 words differ
+f32 *fclWeaponCursorSetRect(fclWeaponTopTag *a0, s32 a1, char a2, f32 a3, f32 a4)
+{
+    f32 rect[8];
+    f32 height = 141.0f;
+
+    if (a2 & 1)
+    {
+        height = 273.0f;
+    }
+    rect[0] = a3 / 1920.0f;
+    rect[1] = a4 / 1080.0f;
+    rect[2] = (a3 + 850.0f) / 1920.0f;
+    rect[3] = a4 / 1080.0f;
+    rect[4] = rect[2];
+    rect[5] = (height + a4) / 1080.0f;
+    rect[6] = a3 / 1920.0f;
+    rect[7] = rect[5];
+    return fldSelectRectSetVertices(a0->pHandles[a1], (fldKeyhelpSlotRef *)rect, 4);
+}
+#else
 INCLUDE_ASM(fclWeaponCursorSetRect);
+#endif
+
 INCLUDE_ASM(fclShopBaseInputEnd);
 INCLUDE_ASM(fclShopBaseInputBegin);
 #ifdef NON_MATCHING
@@ -36,7 +85,35 @@ void fclShopTalkLineDraw(fclShopSelectArrowWork *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 33/49 words differ
+void fclShopTalkLineDraw(fclShopSelectArrowWork *a0)
+{
+    s32 state = fldCameraInputGetState((fldRainBlockList *)*fldCameraInputCtx);
+
+    if (state != a0->prevState)
+    {
+        u64 count = a0->pSubList;
+        u8 (*pList)[16];
+        u8 (*pEnd)[16];
+
+        a0->prevState = state;
+        if (count)
+        {
+            pList = (u8 (*)[16])a0->pTalkList;
+            pEnd = pList + count;
+            do
+            {
+                (*pList)[0] = 1;
+                ++pList;
+            } while (pList != pEnd);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fclShopTalkLineDraw);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -57,10 +134,61 @@ void fclShopTaskEnd(fclShopSelectArrowWork *a0, s32 a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 31/42 words differ
+void fclShopTaskEnd(fclShopSelectArrowWork *a0, s32 a1)
+{
+    if (a0->index != a1)
+    {
+        u64 count = a0->pSubList;
+        u8 (*pList)[16];
+        u8 (*pEnd)[16];
+
+        a0->index = a1;
+        if (count)
+        {
+            pList = (u8 (*)[16])a0->pTalkList;
+            pEnd = pList + count;
+            do
+            {
+                (*pList)[0] = 1;
+                ++pList;
+            } while (pList != pEnd);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fclShopTaskEnd);
 #endif
 
-INCLUDE_ASM(fclShopBaseGetUserID);
+#endif
+
+s16 fclShopBaseGetUserID(u16 itemID)
+{
+    fclShopBaseMemberIds ids[3];
+    s32 count = fclShopBaseCreateMemberList(ids);
+    u64 remaining;
+    s16 *pId;
+    s16 userId;
+
+    if (count < 1)
+    {
+        return 0;
+    }
+    remaining = (u32)count;
+    pId = (s16 *)ids;
+    do
+    {
+        userId = *pId;
+        if (!userId || (datPCCheckEquipItem(itemID, userId) & 1))
+        {
+            return userId;
+        }
+        ++pId;
+    } while (--remaining);
+    return 0;
+}
+
 INCLUDE_ASM(fclShopBaseCreateMemberList);
 bool fclShopBaseCheckFixedItem(_fclShopBaseItemList_t *a0)
 {
@@ -91,8 +219,55 @@ void fclShopBaseBgModelSetVisible(gfdTask *id, char visible)
     modelUISetVisible((shdModelUIHandle *)id->workData->pTexture, visible & 1);
 }
 
+#ifdef NON_MATCHING
+// 18/32 words differ
+void fclShopBaseFieldNpcModelSetVisible(s32 major, s32 minor, s32 sub, char visible)
+{
+    appResrcUnit *resrc = appResrcSearchCustom(5, -1, major, minor, sub, -1);
+    gfdMesh *mesh;
+    char isVisible;
+
+    if (resrc)
+    {
+        mesh = appResrcGetMesh(resrc);
+        isVisible = gfdMeshIsVisible(mesh);
+        if (visible & 1)
+        {
+            if (!(isVisible & 1))
+            {
+                gfdMeshSetVisible(mesh, 1);
+            }
+        }
+        else if (isVisible & 1)
+        {
+            gfdMeshSetVisible(mesh, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fclShopBaseFieldNpcModelSetVisible);
+#endif
+
+#ifdef NON_MATCHING
+// 10/28 words differ
+void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, s32 major, s32 minor, s32 sub, char inVisible)
+{
+    appResrcUnit *resrc = appResrcSearchCustom(5, -1, major, minor, sub, -1);
+    gfdMesh *mesh;
+
+    if (resrc && (inVisible & 1))
+    {
+        mesh = appResrcGetMesh(resrc);
+        if (gfdMeshIsVisible(mesh) & 1)
+        {
+            gfdMeshSetVisible(mesh, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fclShopBaseFieldNpcModelSetStartPosData_SCENE0);
+#endif
+
 void fclShopBaseSetBuyConfCursorTypeLateral(gfdTask *id)
 {
     _fclShopBaseWork_t *pWork = (_fclShopBaseWork_t *)id->workData;
@@ -204,7 +379,38 @@ INCLUDE_ASM(fclShopBaseAddBuyGunList);
 INCLUDE_ASM(fclShopBaseSellItem);
 INCLUDE_ASM(fclShopBaseSellDecide);
 INCLUDE_ASM(fclShopBaseCollectBuyableItems);
-INCLUDE_ASM(fclShopBaseSetExit);
+void fclShopBaseSetExit(_fclShopBaseWork_t *pWork)
+{
+    fclShopBaseMemberIds ids[3];
+    s32 count = fclShopBaseCreateMemberList(ids);
+    s64 nextState;
+
+    if (count >= 1)
+    {
+        u64 remaining = (u32)count;
+        u16 *pId = (u16 *)ids;
+
+        do
+        {
+            datPCAdjust_PlayerHPSP(*pId++);
+            --remaining;
+        } while (remaining);
+    }
+    if (datGetFlag(0x10000000) & 1)
+    {
+        if ((pWork->flag & 0x10008000) == 0)
+        {
+            RequestFadeOut(0, 15);
+        }
+        nextState = 52;
+    }
+    else
+    {
+        nextState = 51;
+    }
+    fclShopBaseSetState(pWork, nextState);
+}
+
 INCLUDE_ASM(fclShopSwitchInitTable);
 INCLUDE_ASM(fclStampShopTaskStart);
 INCLUDE_ASM(fclMementosPointShopUpdate);

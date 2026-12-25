@@ -7,10 +7,67 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 #include "target/core/src/utility/gfdMisc.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdCamera.h"
+#include "target/ps3/src/device/gfdDeviceRender.h"
 
 INCLUDE_ASM(gfdEPLPostEffectRadialBlurSeek);
+#ifdef NON_MATCHING
+// 42/60 words differ
+char gfdEPLPostEffectRadialBlurTm(gfdEPLPostEffect *pPostEffect)
+{
+    gfdEPLPostEffectRadialBlurParam *pParam = (gfdEPLPostEffectRadialBlurParam *)pPostEffect->params->pData;
+    gfdEPLPostEffect_tag_60_t *pParts = pPostEffect->parts;
+    gfdCamera *pCamera;
+    _VmathVector4 world;
+    gfdCommonVec2 screen;
+    f32 halfWidth;
+    f32 halfHeight;
+
+    if (pPostEffect->params->pData->type & 2)
+    {
+        pParts->lerpU = pParam->centerY;
+        pParts->lerpX = pParam->strength;
+        return 1;
+    }
+    pCamera = gfdRenderGetSceneCamera(0);
+    if (pCamera == NULL)
+    {
+        return 0;
+    }
+    world = pPostEffect->transform.col3;
+    if (!gfdCameraWorldToScreen(pCamera, &world, &screen))
+    {
+        return 0;
+    }
+    pParts->lerpU = screen.x;
+    pParts->lerpX = screen.y;
+    halfWidth = (f32)(s32)gfdDeviceGetWidthA() * 0.5f;
+    halfHeight = (f32)(s32)gfdDeviceGetHeight() * 0.5f;
+    if (gfdDeviceRenderIsScreenScaleEnabled())
+    {
+        halfWidth /= gfdDeviceRenderGetScreenScaleX();
+        halfHeight /= gfdDeviceRenderGetScreenScaleY();
+    }
+    pParts->lerpU = (pParts->lerpU - halfWidth) / halfWidth;
+    pParts->lerpX = (pParts->lerpX - halfHeight) / halfHeight;
+    return 1;
+}
+#else
 INCLUDE_ASM(gfdEPLPostEffectRadialBlurTm);
-INCLUDE_ASM(gfdEPLPostEffectRadialBlurStreamRead);
+#endif
+
+void gfdEPLPostEffectRadialBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectRadialBlurParam *a1)
+{
+    gfdEPLCurve4StreamRead(pStream, &a1->strengthCurve);
+    a1->flags = gfdStreamReadUInt32(pStream);
+    gfdEPLCurve4StreamRead(pStream, &a1->centerCurve);
+    a1->centerX = gfdStreamReadFloat(pStream);
+    a1->centerY = gfdStreamReadFloat(pStream);
+    a1->strength = gfdStreamReadFloat(pStream);
+    a1->enable = pStream->header.version >= 0x1104931 && (u8)gfdStreamReadUInt8(pStream) != 0;
+}
+
 s32 gfdEPLPostEffectRadialBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectRadialBlurParam *a1)
 {
     s32 size = gfdEPLCurve4StreamWrite(pStream, &a1->strengthCurve);
@@ -40,11 +97,49 @@ s32 gfdEPLPostEffectStraightBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffect
 }
 
 INCLUDE_ASM(gfdEPLPostEffectNoiseBlurSeek);
-INCLUDE_ASM(gfdEPLPostEffectNoiseBlurStreamRead);
-INCLUDE_ASM(gfdEPLPostEffectNoiseBlurStreamWrite);
+void gfdEPLPostEffectNoiseBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectNoiseBlurParam *a1)
+{
+    gfdEPLCurve4StreamRead(pStream, &a1->offsetCurve);
+    a1->mode = gfdStreamReadUInt32(pStream);
+    gfdEPLCurve4StreamRead(pStream, &a1->blurCurve);
+    gfdEPLCurve4StreamRead(pStream, &a1->noiseCurve);
+    a1->enable = pStream->header.version >= 0x1104921 && (u8)gfdStreamReadUInt8(pStream) != 0;
+}
+
+s32 gfdEPLPostEffectNoiseBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectNoiseBlurSaveParam *a1)
+{
+    s32 size = gfdEPLCurve4StreamWrite(pStream, &a1->offsetCurve);
+    size += gfdStreamWriteUInt32(pStream, a1->mode);
+    size += gfdEPLCurve4StreamWrite(pStream, &a1->blurCurve);
+    size += gfdEPLCurve4StreamWrite(pStream, &a1->noiseCurve);
+    return size + gfdStreamWriteUInt8(pStream, a1->enable);
+}
+
 INCLUDE_ASM(gfdEPLPostEffectDistortBlurSeek);
-INCLUDE_ASM(gfdEPLPostEffectDistortBlurStreamRead);
-INCLUDE_ASM(gfdEPLPostEffectDistortBlurStreamWrite);
+void gfdEPLPostEffectDistortBlurStreamRead(gfdStream *pStream, gfdEPLPostEffectDistortBlurParam *a1)
+{
+    gfdEPLCurve4StreamRead(pStream, &a1->colorCurve);
+    a1->mode = gfdStreamReadUInt32(pStream);
+    gfdEPLCurve4StreamRead(pStream, &a1->alphaCurveA);
+    gfdEPLCurve4StreamRead(pStream, &a1->alphaCurveB);
+    a1->speedX = gfdStreamReadFloat(pStream);
+    a1->speedY = gfdStreamReadFloat(pStream);
+    a1->speedZ = gfdStreamReadFloat(pStream);
+    a1->speedW = gfdStreamReadFloat(pStream);
+}
+
+s32 gfdEPLPostEffectDistortBlurStreamWrite(gfdStream *pStream, gfdEPLPostEffectDistortBlurParam *a1)
+{
+    s32 size = gfdEPLCurve4StreamWrite(pStream, &a1->colorCurve);
+    size += gfdStreamWriteUInt32(pStream, a1->mode);
+    size += gfdEPLCurve4StreamWrite(pStream, &a1->alphaCurveA);
+    size += gfdEPLCurve4StreamWrite(pStream, &a1->alphaCurveB);
+    size += gfdStreamWriteFloat(pStream, a1->speedX);
+    size += gfdStreamWriteFloat(pStream, a1->speedY);
+    size += gfdStreamWriteFloat(pStream, a1->speedZ);
+    return size + gfdStreamWriteFloat(pStream, a1->speedW);
+}
+
 INCLUDE_ASM(gfdEPLPostEffectFillSeek);
 void gfdEPLPostEffectFillStreamRead(gfdStream *pStream, gfdEPLPostEffectFillParam *a1)
 {
@@ -55,7 +150,15 @@ void gfdEPLPostEffectFillStreamRead(gfdStream *pStream, gfdEPLPostEffectFillPara
     a1->flags = gfdStreamReadUInt32(pStream);
 }
 
-INCLUDE_ASM(gfdEPLPostEffectFillStreamWrite);
+s32 gfdEPLPostEffectFillStreamWrite(gfdStream *pStream, gfdEPLPostEffectFillSaveParam *a1)
+{
+    s32 size = gfdEPLCurve4StreamWrite(pStream, &a1->colorRCurve);
+    size += gfdEPLCurve4StreamWrite(pStream, &a1->colorGCurve);
+    size += gfdEPLCurve4StreamWrite(pStream, &a1->colorBCurve);
+    size += gfdEPLCurve4StreamWrite(pStream, &a1->colorACurve);
+    return size + gfdStreamWriteUInt32(pStream, a1->flags);
+}
+
 INCLUDE_ASM(gfdEPLPostEffectLensFlareSeek);
 #ifdef NON_MATCHING
 // 9/17 words differ
@@ -89,13 +192,33 @@ char gfdEPLPostEffectLensFlareTm(gfdEPLPostEffect *pPostEffect)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPostEffectLensFlareTm);
 #endif
 
 #endif
 
+#ifdef NON_MATCHING
+// 3/40 words differ
+void gfdEPLPostEffectLensFlarePartsInitialize(gfdEPLPostEffectLensFlareParts *pParts, gfdEPLPostEffectLensFlareParams *pParams)
+{
+    if (pParts->pState != 0)
+    {
+        return;
+    }
+    pParts->pState = (s64)gfdLensFlareCreate(pParams->templ);
+    gfdLensFlareSetParam((gfdLensFlareCreateWork *)pParts->pState, pParams->filter + 26);
+    gfdLensFlareSetBrightness((gfdLensFlareState *)pParts->pState, pParams->brightness);
+    gfdLensFlarePartsSetEnable((gfdLensFlareParts *)pParts->pState, pParams->flags & 1);
+    gfdLensFlarePartsSetBit1((gfdLensFlareParts *)pParts->pState, (pParams->flags & 2) != 0);
+    gfdLensFlarePartsSetBit2((gfdLensFlareParts *)pParts->pState, (pParams->flags & 4) != 0);
+    gfdLensFlarePartsRenderSetActive((gfdLensFlarePartsRender *)pParts->pState, (pParams->flags & 8) != 0);
+}
+#else
 INCLUDE_ASM(gfdEPLPostEffectLensFlarePartsInitialize);
+#endif
+
 void gfdEPLPostEffectLensFlarePartsFinalize(gfdLensFlareReleaseWork **a1)
 {
     if (*a1) {
@@ -219,6 +342,7 @@ void gfdEPLPostEffectColorCorrectSeek(gfdEPLPostEffect *pPostEffect, f32 time)
     gfdUInt32ToRGBAFloat(pPostEffect->rgba, &color);
     pParts->alpha = color.a * pParts->alpha;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPostEffectColorCorrectSeek);
 #endif
@@ -241,11 +365,22 @@ void gfdEPLPostEffectColorCorrectPartsInitialize(gfdPostEffectColorCorrectParams
     pParts->alpha = 0.0f;
     pParts->pTexture = NULL;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPostEffectColorCorrectPartsInitialize);
 #endif
 
-INCLUDE_ASM(gfdEPLPostEffectColorCorrectStreamRead);
+void gfdEPLPostEffectColorCorrectStreamRead(gfdStream *pStream, gfdEPLPostEffectColorCorrectParam *a1)
+{
+    a1->gainR = gfdStreamReadFloat(pStream);
+    a1->gainG = gfdStreamReadFloat(pStream);
+    a1->gainB = gfdStreamReadFloat(pStream);
+    a1->offsetR = gfdStreamReadFloat(pStream);
+    a1->offsetG = gfdStreamReadFloat(pStream);
+    a1->offsetB = gfdStreamReadFloat(pStream);
+    gfdEPLFadeStreamRead(pStream, (gfdEPLFadeRange *)(a1 + 1));
+}
+
 s32 gfdEPLPostEffectColorCorrectStreamWrite(gfdStream *pStream, gfdEPLPostEffectColorCorrectParam *a1)
 {
     s32 size = gfdStreamWriteFloat(pStream, a1->gainR);
@@ -317,6 +452,7 @@ void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts
     pParts->rect.h = 1.0f;
     pParts->alpha = 0.0f;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPostEffectMonotonePartsInitialize);
 #endif
@@ -400,11 +536,39 @@ void gfdEPLPostEffectUpdate(gfdEPLPostEffect *pPostEffect, f32 deltaTime)
     pSeek(pPostEffect, pPostEffect->time);
     pPostEffect->dirty &= 0x7fffffff;
 }
+
 #else
 INCLUDE_ASM(gfdEPLPostEffectUpdate);
 #endif
 
+#ifdef NON_MATCHING
+// 31/36 words differ
+void gfdEPLPostEffectRender(u32 prioGrp, gfdEPLPostEffect *pPostEffect)
+{
+    bool (*(*pCheckRows)[10])(gfdEPLPostEffect *) = (bool (*(*)[10])(gfdEPLPostEffect *))gfdEPLPostEffectTypeTable;
+    void (*(*pRenderRows)[10])(void *) = (void (*(*)[10])(void *))gfdEPLPostEffectTypeTable;
+    f32 value = pPostEffect->params->pData->value;
+
+    if (pPostEffect->time > value)
+    {
+        if (value > 0.0f)
+        {
+            return;
+        }
+    }
+    if (!((0xDBDULL >> (u32)pPostEffect->type) & 1))
+    {
+        if (!pCheckRows[(u32)pPostEffect->type][3](pPostEffect))
+        {
+            return;
+        }
+    }
+    pRenderRows[(u32)pPostEffect->type][1](pPostEffect->parts);
+}
+#else
 INCLUDE_ASM(gfdEPLPostEffectRender);
+#endif
+
 INCLUDE_ASM(gfdEPLPostEffectSetTransform);
 INCLUDE_ASM(gfdEPLPostEffectSetScale);
 void gfdEPLPostEffectSetColor(gfdEPLPostEffect * pPolyFlash, u32 color)
@@ -426,7 +590,30 @@ u32 gfdEPLPostEffectGetTypeMax(void)
 }
 
 INCLUDE_ASM(gfdEPLPostEffectGetName);
-INCLUDE_ASM(gfdEPLPostEffectSetAsset);
+void gfdEPLPostEffectSetAsset(gfdEPLPostEffectAssetHolder *a0, gfdAsset *pAsset, u32 slot)
+{
+    if ((gfdAsset **)a0->ppAsset != NULL)
+    {
+        gfdEPLMaterialRelease((gfdAsset **)a0->ppAsset);
+        a0->ppAsset = 0;
+    }
+    if (pAsset != NULL)
+    {
+        gfdAsset **ppMaterial = gfdEPLMaterialCreate(pAsset);
+
+        a0->ppAsset = (s64)ppMaterial;
+        if (a0->numAsset == 9)
+        {
+            gfdEPLPostEffectHost *pHost = *(gfdEPLPostEffectHost **)a0->ppHost;
+
+            if (pHost != NULL)
+            {
+                gfdEPLPostEffectStoreAsset(pHost, (s64)ppMaterial);
+            }
+        }
+    }
+}
+
 INCLUDE_ASM(gfdEPLPostEffectGetAsset);
 INCLUDE_ASM(gfdEPLPostEffectStreamRead);
 s32 gfdEPLPostEffectStreamWrite(gfdStream *pStream, gfdEPLPostEffectData *a1)

@@ -32,9 +32,47 @@ void evtFileSkipDraw(s64)
 }
 
 INCLUDE_ASM(evtFileReadUInt32Args);
-INCLUDE_ASM(evtFileWriteUInt32Args);
+void evtFileWriteUInt32Args(void *a0, evtFileU32WriteParam *a1, u8 a2)
+{
+    evtFileU32Data *pData = a1->pData;
+    u32 index = 0;
+
+    evtMiscSetUInt32(a0, &index, pData->offset, a2);
+    evtMiscSetUInt32(a0, &index, pData->length, a2);
+    evtMiscSetUInt32(a0, &index, pData->flags, a2);
+    evtMiscSetUInt32(a0, &index, pData->mode, a2);
+    evtMiscSetUInt32(a0, &index, pData->count, a2);
+    evtMiscSetUInt32(a0, &index, pData->maxValue, a2);
+}
+
 INCLUDE_ASM(evtCommandRequestSkyFade);
+#ifdef NON_MATCHING
+// 1/48 words differ
+bool evtCommandUpdateSkyFade(evtCommandArgSky *a0)
+{
+    evtCommandWorkSky *pWork = a0->pWork;
+    f32 alpha = pWork->alpha;
+    f32 scale = pWork->scale;
+    s32 count = pWork->count + 1;
+    pWork->count = count;
+
+    evtCommandDataSky *pData = a0->pData;
+    evtCommandParamSky *pParam = pData->pParam;
+    u32 stepNum = pData->stepNum;
+    u32 sceneNo = evtFileGetGfdSceneNo((u32)pParam->sceneNo);
+    if (sceneNo <= 5)
+    {
+        f32 newAlpha = alpha + (scale - alpha) * (f32)count / (f32)stepNum;
+        fldSkySetVisible(pParam->visible & 1);
+        fldSkySetIndex(sceneNo);
+        fldSkySetAlpha(newAlpha);
+        fldSkySetBlendType(pParam->blendType);
+    }
+    return (u32)pWork->count >= (u32)a0->pData->stepNum;
+}
+#else
 INCLUDE_ASM(evtCommandUpdateSkyFade);
+#endif
 
 void evtFileSkipEnd(s64)
 {
@@ -63,6 +101,7 @@ u32 evtFileGetSkyState(s64 a0, evtFileSkyParam *a1)
     pSky->mode = fldSkyGetBlendType();
     return pSky->mode;
 }
+
 #else
 INCLUDE_ASM(evtFileGetSkyState);
 #endif

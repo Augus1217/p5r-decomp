@@ -3,13 +3,73 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/resource/resrcApp.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/field/fldCurve.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(fldHitRecordGet);
 INCLUDE_ASM(fldHitTransform);
 INCLUDE_ASM(fldPosGet);
 INCLUDE_ASM(fldHitGetDataPtr);
+#ifdef NON_MATCHING
+// 13/32 words differ
+s32 *fldPosSerchType(fldPosTable *pTable, s32 type)
+{
+    s32 *pEntry;
+    s32 count;
+    u32 i;
+
+    if (pTable == NULL)
+    {
+        return NULL;
+    }
+    count = pTable->count;
+    pEntry = &pTable[4].count;
+    if (count < 1)
+    {
+        return NULL;
+    }
+    for (i = 0; i < (u32)count; i++)
+    {
+        if (pEntry[1] == type)
+        {
+            return pEntry;
+        }
+        pEntry += 16;
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(fldPosSerchType);
+#endif
+
+#ifdef NON_MATCHING
+// 21/128 words differ
+u32 *fldPosSerchHitTbl(u32 *a0, fldHitSearch *a1)
+{
+    u32 *pEntry;
+    s32 count;
+    s32 i;
+
+    if (a0 == NULL || a1 == NULL)
+    {
+        return NULL;
+    }
+    count = a0[0];
+    pEntry = a0 + 4;
+    for (i = 0; i < count; i++)
+    {
+        if ((u16)pEntry[12] == a1->id)
+        {
+            return pEntry;
+        }
+        pEntry += 16;
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(fldPosSerchHitTbl);
+#endif
+
 INCLUDE_ASM(fldPosTransform);
 INCLUDE_ASM(fldHitMerge);
 INCLUDE_ASM(fldHitMergeUnflagged);
@@ -19,6 +79,7 @@ void fldHitTableGetFileName(s32 major, s32 minor, s32 index, char *filename)
 {
     j_sprintf_got(filename, "field/hit/f%03d_%03d_%02d.HTB", major, minor, index);
 }
+
 #else
 INCLUDE_ASM(fldHitTableGetFileName);
 #endif
@@ -29,13 +90,41 @@ s32 fldHitMakeVoiceHitPath(s32 mapId, s32 subId, s32 index, char *pPath)
 {
     return j_sprintf_got(pPath, "field/voice_hit/f%03d_%03d_%02d.HTB", mapId, subId, index);
 }
+
 #else
 INCLUDE_ASM(fldHitMakeVoiceHitPath);
 #endif
 
+#ifdef NON_MATCHING
+// 2/8 words differ
+s32 fldHitMakeKfEventHitPath(s32 mapId, s32 subId, s32 index, char *pPath)
+{
+    return j_sprintf_got(pPath, "field/kf_event/hit/e%03d_%03d_%02d.HTB", mapId, subId, index);
+}
+#else
 INCLUDE_ASM(fldHitMakeKfEventHitPath);
+#endif
+
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fldObjHitTableGetFileName(s32 major, s32 minor, char *filename)
+{
+    j_sprintf_got(filename, "field/object_hit/f%03d_%03d.HTB", major, minor);
+}
+#else
 INCLUDE_ASM(fldObjHitTableGetFileName);
+#endif
+
+#ifdef NON_MATCHING
+// 6/8 words differ
+void fldHitTableDungeonGetFileName(s32 major, s32 minor, char *filename)
+{
+    strcpy(filename, "field/hit/fdungeon.HTB");
+}
+#else
 INCLUDE_ASM(fldHitTableDungeonGetFileName);
+#endif
+
 INCLUDE_ASM(fldHitTableFixed);
 void fldHitTableFree(void *pData)
 {
@@ -53,7 +142,14 @@ void fldHitTableOverrideType(void *pTbl, s32 index, u8 type, u16 nameid)
     pEntries[index].overrideNameid = nameid;
 }
 
-INCLUDE_ASM(fldHitTableResetType);
+void fldHitTableResetType(void *pTbl, s32 index)
+{
+    fldHitTable_t *pEntries = (fldHitTable_t *)((fldHitFixedTable *)pTbl + 1);
+
+    pEntries[index].overrideType = pEntries[index].type;
+    pEntries[index].overrideNameid = pEntries[index].nameid;
+}
+
 u8 fldHitTableGetType(void *pTbl, s32 index)
 {
     fldHitTable_t *pEntries = (fldHitTable_t *)((fldHitFixedTable *)pTbl + 1);
@@ -112,7 +208,36 @@ INCLUDE_ASM(fldCPosGet);
 INCLUDE_ASM(fldHitFlagGet);
 INCLUDE_ASM(fldHitCheckAttrFlag);
 INCLUDE_ASM(fldCPosTransform);
+#ifdef NON_MATCHING
+// 34/432 words differ
+s32 fldHitGetFlagNumber(u32 *pTable, u8 flag, s32 *pNumber)
+{
+    s32 count;
+    s32 number;
+    u32 i;
+
+    if (pTable)
+    {
+        count = pTable[0];
+        *pNumber = 0;
+        if (count >= 1)
+        {
+            number = 0;
+            for (i = 0; i < (u32)count; i++)
+            {
+                if ((u8)pTable[i * 60 + 43] == flag)
+                {
+                    *pNumber = ++number;
+                }
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldHitGetFlagNumber);
+#endif
+
 u32 fldCPosObjectGetDataNum(u32 *pTable)
 {
     if (pTable)
@@ -124,7 +249,32 @@ u32 fldCPosObjectGetDataNum(u32 *pTable)
 
 INCLUDE_ASM(fldCPosObjectGet);
 INCLUDE_ASM(fldHitGetFloor);
-INCLUDE_ASM(fldHitGetInfoById);
+fldHitInfo_t *fldHitGetInfoById(fldHitInfo *pList, u16 id)
+{
+    fldHitInfo_t *pEntries;
+    s32 count;
+    u32 i;
+
+    if (pList == NULL)
+    {
+        return NULL;
+    }
+    count = pList->flags;
+    if (count < 1)
+    {
+        return NULL;
+    }
+    pEntries = (fldHitInfo_t *)(pList + 4);
+    for (i = 0; i < (u32)count; i++)
+    {
+        if ((u16)pEntries[i].attrA == id)
+        {
+            return &pEntries[i];
+        }
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(fldHitCheckCylinder);
 INCLUDE_ASM(fldHitGetPosInfo);
 INCLUDE_ASM(fldHitGetEntryPos);
@@ -174,8 +324,34 @@ fldHit_AC8CA0_ret_t *fldEnmyPathGetParam(fldEnmyPath_t *a0, s32 a1)
 }
 
 INCLUDE_ASM(fldEnmyPathTransform);
-INCLUDE_ASM(fldEnmyPathAllocate);
-INCLUDE_ASM(fldEnmyPathFree);
+fldEnmyPath_t *fldEnmyPathAllocate(s32 num)
+{
+    fldEnmyPath_t *pPath = NULL;
+
+    if (num >= 1)
+    {
+        pPath = (fldEnmyPath_t *)gfdMemAllocCore(32);
+        gfdDevMemSetZero(pPath, 32);
+        pPath->speed = 1.0f;
+        pPath->pPath = (fldEnmyPath_tag_10_t *)fldCurveAllocate(num);
+        pPath->param = (fldEnmyPath_tag_18_t *)gfdMemAllocCore((u32)num * 4ULL);
+    }
+    return pPath;
+}
+
+void fldEnmyPathFree(fldEnmyPath_t *pPath)
+{
+    if (pPath)
+    {
+        fldCurveFree((fldCurve_t *)pPath->pPath);
+        if (pPath->param)
+        {
+            gfdMemFree(pPath->param);
+        }
+        gfdMemFree(pPath);
+    }
+}
+
 INCLUDE_ASM(fldEnmyPathClone);
 s32 fldStealsObjectGetDataNum(u32 *pTable)
 {

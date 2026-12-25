@@ -40,8 +40,30 @@ appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z)
     }
     return NULL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/20 words differ
+appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z)
+{
+    ResrcFieldMng_t *pData;
+    appResrcUnit **cells;
+    u64 idx = (u16)x;
+
+    if ((u16)(x | z) <= 15) {
+        pData = (ResrcFieldMng_t *)((fldLocalWork_t *)pWork)->pBGMap;
+        if (((u64)pData->typeTag >> 58) != 11) {
+            pData = NULL;
+        }
+        cells = (appResrcUnit **)pData + 141;
+        return cells[idx * 16 + (u16)z];
+    }
+    return NULL;
+}
 #else
 INCLUDE_ASM(fldLocalGetBGResrc);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalFindBGResrc);
@@ -96,8 +118,32 @@ void fldLocalStartBGSetup(fldMainWork_t *pWork)
         pData[0] = (gfdTask *)pLight->pTask;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 17/44 words differ
+void fldLocalStartBGSetup(fldMainWork_t *pWork)
+{
+    gfdTask **pData;
+    fldLocalLightWork *pLight = (fldLocalLightWork *)pWork;
+
+    if ((fldLocalCheckBgSetupFlag((fldMainWorkView1E8B *)pWork) & 1) != 0) {
+        return;
+    }
+    if ((pWork->resource.b[233] & 2) != 0) {
+        return;
+    }
+    if (gfdTaskFindByName("fld_bg_setup") != NULL) {
+        return;
+    }
+    pData = (gfdTask **)gfdMemCalloc(1, 16);
+    gfdTaskStartCore((gfdTask *)pLight->pTask, "fld_bg_setup", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldLocalBGSetupUpdate, NULL, fldLocalBGSetupShutdown, pData, NULL);
+    pData[0] = (gfdTask *)pLight->pTask;
+}
 #else
 INCLUDE_ASM(fldLocalStartBGSetup);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalBGSetupUpdate);
@@ -146,8 +192,38 @@ void fldLocalUpdateDarkZoneLight(fldLocalLightWork *a0, char a1)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 29/56 words differ
+void fldLocalUpdateDarkZoneLight(fldLocalLightWork *a0, char a1)
+{
+    fldLocalAlertColor color;
+
+    if ((fldLocalCheckDungeon((fldMainWork_t *)a0) & 1) != 0) {
+        if (a1 & 1) {
+            if (a0->darkZoneEnable != 0 && (a0->flags.b[3] & 4) == 0) {
+                fldBgLightUpdate((gfdTask *)a0->pTask, 1);
+                if ((fldLocalCheckReady((fldMainWork_t *)a0) & 1) != 0) {
+                    fldLocalSetAlertColor((fldLocalResChgUser *)a0, &color);
+                    CreateClipParam((gfdTask *)a0->pTask, (s64)&color, 0);
+                }
+                a0->flags.i64[0] |= 0x4000000;
+            }
+        } else if ((a0->flags.b[3] & 4) != 0) {
+            fldBgLightUpdate((gfdTask *)a0->pTask, 0);
+            if ((fldLocalCheckReady((fldMainWork_t *)a0) & 1) != 0) {
+                fldLocalSetAlertColor((fldLocalResChgUser *)a0, &color);
+                CreateClipParam((gfdTask *)a0->pTask, (s64)&color, 0);
+            }
+            a0->flags.i64[0] &= ~0x4000000LL;
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldLocalUpdateDarkZoneLight);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldLocalSyncBGSetup);
@@ -165,8 +241,18 @@ bool fldLocalGetTaskState(fldTaskHolder *holder)
 {
     return fldLocalCheckTaskRun(holder->pTask, holder->taskUid);
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/84 words differ
+bool fldLocalGetTaskState(fldTaskHolder *holder)
+{
+    return fldLocalCheckTaskRun(holder->pTask, holder->taskUid);
+}
 #else
 INCLUDE_ASM(fldLocalGetTaskState);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldTestPointInCellObb);

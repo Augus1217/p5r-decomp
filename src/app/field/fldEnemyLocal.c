@@ -4,6 +4,20 @@
 #include "app/field/fldLocal_3.h"
 #include "app/shared/shdPersona.h"
 #include "app/field/enemy/fldEnemyEncount.h"
+#include "app/field/fldNpc.h"
+#include "target/core/src/utility/gfdItemArray.h"
+#include "target/core/src/utility/gfdMisc.h"
+#include "app/field/fldLocal.h"
+#include "app/field/fldMisc.h"
+#include "app/field/fldSupport.h"
+#include "app/field/enemy/fldEnemyMisc.h"
+#include "app/field/fldEnemy.h"
+#include "app/field/fldCommon.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/field/fldMainEnemy.h"
+#include "app/field/fldFSM.h"
+#include "app/field/fldEmy_2.h"
+#include "app/field/fldSound.h"
 
 INCLUDE_ASM(fldEnemyCheckEncount);
 INCLUDE_ASM(fldEnemyGetEncountTarget);
@@ -17,6 +31,7 @@ s32 fldLocalCheckSkipFlag(gfdTask *a1)
 {
     return (a1->workData[1].field_7cc0 >> 3) & 1;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckSkipFlag);
 #endif
@@ -28,14 +43,51 @@ s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
 {
     return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) && ((a0->flags >> 4) & 1);
 }
+
 #else
 INCLUDE_ASM(fldEnemyCheckLostFlag);
 #endif
 
-INCLUDE_ASM(fldEnemyCheckAwareState);
+bool fldEnemyCheckAwareState(fldEnemyAwareState *a0)
+{
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    {
+        if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+        {
+            if ((~a0->awareFlags & 0x90) == 0)
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 INCLUDE_ASM(fldEnemyCheckLockFlag);
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
+{
+    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) ? (a0->flags & 1) : 0;
+}
+#else
 INCLUDE_ASM(fldEnemyCheckMoveHold);
+#endif
+
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
+{
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    {
+        return (a0->flags >> 1) & 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldEnemyCheckFindHold);
+#endif
+
 INCLUDE_ASM(fldEnemyCheckFindTarget);
 INCLUDE_ASM(fldEnemyCheckInFindCone);
 INCLUDE_ASM(fldAnyUnitFlagSet);
@@ -60,14 +112,76 @@ s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldEnemyCheckSearchFlag);
 #endif
 
-INCLUDE_ASM(fldEnemyResetFlags);
+void fldEnemyResetFlags(fldEnemyFlags *a0)
+{
+    if (fldLocalCheckEnemyEnabled() & 1)
+    {
+        s16 flags = a0->flags & 0xFFEB;
+        a0->pOwner = 0;
+        a0->flags = flags;
+    }
+}
+
 INCLUDE_ASM(fldLocalUpdateAlert);
 INCLUDE_ASM(fldLocalAlertEffUpdateColor);
+#ifdef NON_MATCHING
+// 36/60 words differ
+s32 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *a2)
+{
+    gfdTask_tag_48_t *workData;
+    u32 limit;
+    s32 noneId;
+    s16 chance;
+
+    if (a2->flags & 0x10)
+    {
+        return 0;
+    }
+    workData = a1->workData;
+    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)workData) & 1))
+    {
+        return 0;
+    }
+    limit = (fldLocalCheckAlertMax() & 1) ? 99 : 100;
+    if ((u32)fldLocalGetAlertValue_1() >= limit)
+    {
+        return 0;
+    }
+    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)workData) & 1))
+    {
+        return 0;
+    }
+    if (fldLocalCheckAnyEnemyFlag((fldEnemyTable *)workData) & 1)
+    {
+        return 0;
+    }
+    if (fldEnemyCheckPathValid((gfdTask *)workData->field_108))
+    {
+        return 0;
+    }
+    a2->flags |= 0x10;
+    noneId = (s16)fldEmyMiscGetNoneId();
+    if (noneId < 1)
+    {
+        return 0;
+    }
+    chance = noneId + (u8)workData[2].entryIconId;
+    if ((u8)fldMiscGetRandom(100) >= chance)
+    {
+        return 0;
+    }
+    a2->flags |= 8;
+    return 1;
+}
+#else
 INCLUDE_ASM(fldEmyMiscCheckSurprise);
+#endif
+
 void fldEmyClearStateFlag(s64 a0, fldEmyState *a1)
 {
     a1->flags &= ~8;
@@ -83,20 +197,105 @@ s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldEnemyCheckAlertFlag);
 #endif
 
 INCLUDE_ASM(fldEnemySetPauseAll);
+#ifdef NON_MATCHING
+// 15/24 words differ
+void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
+{
+    s16 flags = a0->flags;
+    gfdItemArray *pItemArray;
+
+    if (a1 & 1)
+    {
+        a0->flags = flags | 0x2000;
+        return;
+    }
+    pItemArray = (gfdItemArray *)a0->pItemArray;
+    a0->flags = flags & 0xDFFF;
+    if (pItemArray)
+    {
+        fldEmyResrcRelease((appResrcUnit *)a0->pResrc, pItemArray);
+        gfdItemArrayRelease((gfdItemArray *)a0->pItemArray);
+        a0->pItemArray = 0;
+    }
+}
+#else
 INCLUDE_ASM(fldEmySetEffectTarget);
-INCLUDE_ASM(fldEmyBaseShutdownDebugViewer);
+#endif
+
+void fldEmyBaseShutdownDebugViewer(fldEmyBaseOwner *a0)
+{
+    if ((u16)fldFsmGetState(&a0->fsm) == 14)
+    {
+        fldDebugDungeonViewerShutdown((gfdTask *)a0->pTask);
+    }
+}
+
 INCLUDE_ASM(fldLocalGetLookupValue);
 INCLUDE_ASM(j_fldEmyFootStepCreate);
 INCLUDE_ASM(fldTaskSetUnitSnd);
 INCLUDE_ASM(j_fldEmyDeathSeStart);
 INCLUDE_ASM(fldLocalFlagPositionUpdate);
 INCLUDE_ASM(fldLocalCheckDngEnterReady);
+#ifdef NON_MATCHING
+// 44/88 words differ
+void fldPcColorSet(fldPcColor *color, f32 fade)
+{
+    gfdRGBAFloat rgba;
+    gfdColorBytes bytes;
+    u8 blue;
+
+    if (fade < 0.6f)
+    {
+        bytes.colorR = 0;
+        bytes.colorG = 200;
+        blue = 170;
+    }
+    else if (fade < 0.8f)
+    {
+        bytes.colorR = 255;
+        bytes.colorG = 255;
+        blue = 1;
+    }
+    else
+    {
+        bytes.colorR = 255;
+        if (fade < 0.9f)
+        {
+            bytes.colorG = 35;
+            blue = 1;
+        }
+        else
+        {
+            blue = 0;
+            bytes.colorG = 0;
+        }
+    }
+    bytes.colorB = blue;
+    bytes.colorA = 255;
+    gfdRGBAToRGBAFloat(&bytes, &rgba);
+    color->baseR = rgba.r;
+    color->baseG = rgba.g;
+    color->baseB = rgba.b;
+    color->baseA = rgba.a;
+    color->subG = rgba.g;
+    color->subB = rgba.b;
+    color->subR = rgba.r;
+    color->subA = rgba.a;
+    color->edgeR = rgba.r;
+    color->edgeG = rgba.g;
+    color->edgeB = rgba.b;
+    color->edgeA = rgba.a;
+}
+#else
 INCLUDE_ASM(fldPcColorSet);
+#endif
+
 INCLUDE_ASM(fldMainResrcSetAnimTrack);
 INCLUDE_ASM(fldLocalSetUnitScale);
 INCLUDE_ASM(fldAreaKindGet);

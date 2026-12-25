@@ -2,6 +2,12 @@
 #include "app/kernel/fldInput_2.h"
 #include "app/kernel/fldInput.h"
 #include "target/core/src/kernel/gfdMouse.h"
+#include "target/core/src/kernel/gfdMouse.h"
+#include "app/unknown/fldSwitchBindingArea.h"
+#include "app/field/utlKey.h"
+#include "app/battle/btlStruct.h"
+#include "app/utility/utlTableInfo.h"
+#include "app/field/fldScr.h"
 
 INCLUDE_ASM(fldInputBindingCreate);
 INCLUDE_ASM(_ZN22fldSwitchBindingHolderD1Ev);
@@ -28,10 +34,32 @@ INCLUDE_ASM(_ZN14gameObjectListD0Ev);
 INCLUDE_ASM(fldInputListInit);
 INCLUDE_ASM(cmpQuadAddSubdividedRects);
 INCLUDE_ASM(btlSelectListBindItem);
-INCLUDE_ASM(utlBindingListAddBinding);
+u32 *utlBindingListAddBinding(utlBindingList *list, s64 *binding)
+{
+    btlSwitchBindingPush(&list[1].switchList, (btlNaviTalkListLink *)binding);
+    utlRefCounted *head = (utlRefCounted *)list->pHead;
+    if (head == nullptr) {
+        return nullptr;
+    }
+    utlRefCounted2 *ref = *(utlRefCounted2 **)binding;
+    if (ref != nullptr && ref->isAttached != 0) {
+        __atomic_fetch_add(&ref->refCount, 1, __ATOMIC_SEQ_CST);
+    }
+    utlRefListInsertSorted(head, (s64 *)&ref);
+    if (ref != nullptr) {
+        return utlRefCountedRelease(ref);
+    }
+    return nullptr;
+}
+
 INCLUDE_ASM(fldInputListSetCount);
 INCLUDE_ASM(fldMenuGroupResetInputHandles);
-INCLUDE_ASM(fldMissionMenuGetItemVertexX);
+f32 fldMissionMenuGetItemVertexX(fldMissionAcceMenu *menu, s32 index)
+{
+    fldSelectValueSet **items = (fldSelectValueSet **)menu->pNext;
+    return fldSelectRectGetVertexX(items[index], 0);
+}
+
 INCLUDE_ASM(fldMissionMenuRefreshItem);
 INCLUDE_ASM(cmpSystemSeqReleaseInputHandle);
 INCLUDE_ASM(fldInputListRefresh);
@@ -65,14 +93,39 @@ INCLUDE_ASM(fldInputDebugDraw);
 INCLUDE_ASM(gfdTimeScaleSet);
 INCLUDE_ASM(fldBaseFlagCheckBit1);
 INCLUDE_ASM(fldBaseFlagCheckBit0);
+#ifdef NON_MATCHING
+// 6/12 words differ
+s32 fldStateFlagCheckBit1(void)
+{
+    return ((u32)gfdIsSkipCheckActive() ^ 1) & ((u8)(*fldStateFlags & 2) >> 1);
+}
+#else
 INCLUDE_ASM(fldStateFlagCheckBit1);
+#endif
+
+#ifdef NON_MATCHING
+// 11/18 words differ
+s32 fldIsFlagSetNotBlocked(void)
+{
+    return *fldStateFlags & (u8)~(u8)gfdIsSkipCheckActive() & 1;
+}
+#else
 INCLUDE_ASM(fldIsFlagSetNotBlocked);
+#endif
+
 INCLUDE_ASM(_ZN13gameOwnerBaseC1El);
 INCLUDE_ASM(_ZN13gameOwnerBase9OnReleaseEv);
 INCLUDE_ASM(_ZN13gameOwnerBase11NotifyOwnerEv);
 INCLUDE_ASM(_ZN13gameOwnerBase7OnResetEv);
 INCLUDE_ASM(_ZN13gameOwnerBase5OnEndEv);
-INCLUDE_ASM(fldButtonQueryGetIndex);
+s32 fldButtonQueryGetIndex(fldButtonQueryState *state)
+{
+    if (state->pHandle != nullptr) {
+        return state->pHandle->refCount;
+    }
+    return -1;
+}
+
 INCLUDE_ASM(_ZN14gameSelectMenuC1EP16utlAllocator_tag);
 INCLUDE_ASM(_ZN14gameSelectMenuD1Ev);
 INCLUDE_ASM(_ZN14gameSelectMenuD0Ev);

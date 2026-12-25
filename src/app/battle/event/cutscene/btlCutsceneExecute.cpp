@@ -21,13 +21,111 @@ void btl::event::CutsceneExecute::Start()
 }
 
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute16UpdateStandstillEPNS_7PackageEb);
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute4LoadEv);
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute7IsReadyEv);
+void btl::event::CutsceneExecute::Load()
+{
+    s32 nCmdNum = m_pData->m_nCmdNum;
+
+    for (s32 i = 0; i < nCmdNum; i++)
+    {
+        btl::event::CutsceneCmd_Base *pCmd = m_pData->GetData(i);
+
+        if (pCmd != nullptr && !(pCmd->m_flg & 1))
+        {
+            pCmd->m_pPackage = m_pPackage;
+            pCmd->m_sFilePath = (char *)m_pData->GetFilePath();
+            pCmd->OnLoad();
+        }
+    }
+}
+
+char btl::event::CutsceneExecute::IsReady()
+{
+    s32 nCmdNum = m_pData->m_nCmdNum;
+
+    for (s32 i = 0; i < nCmdNum; i++)
+    {
+        btl::event::CutsceneCmd_Base *pCmd = m_pData->GetData(i);
+
+        if (pCmd != nullptr)
+        {
+            pCmd->m_pPackage = m_pPackage;
+            if (!(pCmd->m_flg & 1) && !pCmd->IsReady())
+            {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute6UpdateEPNS_7PackageEf);
+#ifdef NON_MATCHING
+// 1/35 words differ
+f32 btl::event::CutsceneExecute::ComputeTotalTime() const
+{
+    f32 fTotal = 0.0f;
+    s32 nCmdNum = m_pData->m_nCmdNum;
+
+    for (s32 i = 0; i < nCmdNum; i++)
+    {
+        btl::event::CutsceneCmd_Base *pCmd = m_pData->GetData(i);
+
+        if (pCmd != nullptr && !(pCmd->m_flg & 1))
+        {
+            f32 fEnd = pCmd->m_fStartTime + pCmd->m_fLife;
+            if (fEnd > fTotal)
+            {
+                fTotal = fEnd;
+            }
+        }
+    }
+    return fTotal + m_pData->m_fWaitTime;
+}
+#else
 INCLUDE_ASM(_ZNK3btl5event15CutsceneExecute16ComputeTotalTimeEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event18CutsceneCmdPackage13CallbackEntryEv);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute5IsEndEv);
+#ifdef NON_MATCHING
+// 2/14 words differ
+bool btl::event::CutsceneExecute::CheckStandstillCmd(btl::event::CutsceneCmd_Base const *pCmd)
+{
+    switch (pCmd->m_type)
+    {
+    case 1:
+    case 9:
+    case 11:
+    case 18:
+    case 19:
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+    case 28:
+    case 56:
+    case 57:
+    case 62:
+    case 73:
+    case 76:
+    case 77:
+    case 78:
+    case 79:
+    case 94:
+    case 95:
+    case 96:
+        return true;
+    default:
+        return false;
+    }
+}
+#else
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute18CheckStandstillCmdEPKNS0_16CutsceneCmd_BaseE);
+#endif
+
 INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEED1Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute8ShutdownEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute15ShutdownPackageEv);
@@ -58,4 +156,12 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event19CutsceneCmdCallbackEED0Ev);
 INCLUDE_ASM(btlEventCmdListClear);
 INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEED0Ev);
 INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEE7NewItemEv);
-INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEE10DeleteItemEPNS_8ListItemIS4_EE);
+template <>
+void gfw::PointerList<btl::event::CutsceneCmd_Base *>::DeleteItem(gfw::ListItem<btl::event::CutsceneCmd_Base *> *pItem)
+{
+    if (pItem != nullptr)
+    {
+        pItem->m_Element = nullptr;
+        delete pItem;
+    }
+}

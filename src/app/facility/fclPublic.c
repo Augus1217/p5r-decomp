@@ -1,6 +1,12 @@
 #include "include_asm.h"
 #include "app/facility/fclPublic.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/data/datGlobal.h"
+#include "app/facility/fclShopBaseCount.h"
+#include "app/graphics/sprite/sprMain.h"
+#include "app/camp/cmpDraw.h"
+#include "app/system/itfButton.h"
+#include "app/facility/fclDraw.h"
 
 INCLUDE_ASM(fclPublicShopStockTitleQuadUpdate);
 INCLUDE_ASM(fclPublicShopStockLayoutQuadUpdate);
@@ -15,6 +21,7 @@ s64 fldPublicShopIsRunning(void)
 {
     return gfdTaskFindByName("fclPublicShopL") != NULL;
 }
+
 #else
 INCLUDE_ASM(fldPublicShopIsRunning);
 #endif
@@ -22,10 +29,44 @@ INCLUDE_ASM(fldPublicShopIsRunning);
 INCLUDE_ASM(fclPublicShopGetBuyTypeNum);
 INCLUDE_ASM(fclPublicShopGetItemId);
 INCLUDE_ASM(fclPublicShopGetItemBuyNum);
-INCLUDE_ASM(fclPublicShopCheckSetItem);
+bool fclPublicShopCheckSetItem(s32 choice, s32 index)
+{
+    fclPublicShopBuyItem *pItem;
+
+    if (index == 0) {
+        pItem = (fclPublicShopBuyItem *)fldProcCalendarIndexTable + choice;
+        return pItem->flag != 0;
+    }
+    fclPublicShopBuy *pBuy = datGlobalGetPublicShopBuy();
+    if (pBuy->item[choice].itemId != 0) {
+        pItem = &pBuy->item[choice];
+        return pItem->flag != 0;
+    }
+    return false;
+}
+
 INCLUDE_ASM(fclShopBaseGetPackState);
-INCLUDE_ASM(fclShopBaseGetPackItemId);
-INCLUDE_ASM(fclPublicShopBuyItemCopy);
+s32 fclShopBaseGetPackItemId(s32 a1, s32 a2)
+{
+    u16 (*pEntries)[2] = (u16 (*)[2])fldLayerGetEntry((u16)a1);
+    return pEntries[a2][0];
+}
+
+fclPublicShopBuy *fclPublicShopBuyItemCopy(void)
+{
+    fclPublicShopBuy *pBuy = datGlobalGetPublicShopBuy();
+    fclPublicShopBuyItem *pSrc = (fclPublicShopBuyItem *)fldProcCalendarIndexTable;
+    s32 i;
+
+    for (i = 0; i < 30; i++) {
+        pBuy->item[i].itemId = pSrc[i].itemId;
+        pBuy->item[i].num = pSrc[i].num;
+        pBuy->item[i].flag = pSrc[i].flag;
+    }
+    pBuy->total = fldProcCalendarValueB;
+    return pBuy;
+}
+
 INCLUDE_ASM(fclShopBaseBuyItemBagIn);
 INCLUDE_ASM(fclPublicShopStockAdd);
 INCLUDE_ASM(fclPublicShopStockSet);
@@ -43,7 +84,28 @@ INCLUDE_ASM(fclPsTitleAnimUpdate);
 INCLUDE_ASM(fclPublicShopStockGetQuadOffset);
 INCLUDE_ASM(fclPublicShopStockBgDraw);
 INCLUDE_ASM(fclPublicShopDrawStockItem);
+#ifdef NON_MATCHING
+// 61/72 words differ
+void fclPublicShopTitleDraw(fclPublicShopTitleWork *a0, u8 a1, f32 a2, f32 a3, f32 a4)
+{
+    u64 vecJp[4] = { 0xC1B00000C32A0000ULL, 0xC140000043160000ULL, 0x41A80000C31D0000ULL, 0x41A8000043290000ULL };
+    u64 vecOther[4] = { 0xC1B00000C32A0000ULL, 0xC140000043200000ULL, 0x41A80000C31D0000ULL, 0x41A8000043330000ULL };
+    f32 x = a2 + 30.0f;
+    f32 y = a3 + -110.0f;
+    gfdCommonVec2 *pVec;
+
+    if (appGetLanguage() != 0) {
+        pVec = (gfdCommonVec2 *)vecOther;
+    } else {
+        pVec = (gfdCommonVec2 *)vecJp;
+    }
+    cmpDrawPolyRenderVecOffsetEx(x, y, 0.0f, pVec, 0xFF, 0xFF, 0xFF, a1, 1.0f, a4 + -17.4f);
+    fclDrawFontDrawEx(x, y + -10.0f, 0.0f, a1, a4 + -16.3f, 0, 0, (char *)fclPublicShopGetTitleText(a0->shopIndex), 8, 0);
+}
+#else
 INCLUDE_ASM(fclPublicShopTitleDraw);
+#endif
+
 INCLUDE_ASM(fclPublicShopStockItemQuadDraw);
 INCLUDE_ASM(fldShopUpdateAnim);
 INCLUDE_ASM(fldShopInitAnim);

@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/btlControl.h"
 #include "app/battle/cmmGet.h"
+#include "target/core/src/gfd.h"
 
 INCLUDE_ASM(_ZN3btl7control9RoutePathC1EN3gfw12SmartPointerINS_5RouteEEENS3_INS_4UnitEEENS3_INS_9AnimationEEE);
 INCLUDE_ASM(btlControlRoutePathListMove);
@@ -28,7 +29,18 @@ INCLUDE_ASM(_ZN3btl7control9RoutePath6DamageEN3gfw12SmartPointerINS_4UnitEEEc);
 INCLUDE_ASM(_ZN3btl7control9RoutePath11DamageLargeEN3gfw12SmartPointerINS_4UnitEEEc);
 INCLUDE_ASM(_ZN3btl7control9RoutePath9KeepSpaceEfc);
 INCLUDE_ASM(_ZN3btl7control9RoutePath5SleepEfc);
+#ifdef NON_MATCHING
+// 10/10 words differ
+void btl::control::RoutePath::SetAnimationTransfer(btl::Package *a0, gfw::Vec3 const &a3)
+{
+    m_CurrentPoint.m_Pnt.x += a3.m_Vec.x;
+    m_CurrentPoint.m_Pnt.y += a3.m_Vec.y;
+    m_CurrentPoint.m_Pnt.z += a3.m_Vec.z;
+}
+#else
 INCLUDE_ASM(_ZN3btl7control9RoutePath20SetAnimationTransferEPNS_7PackageERKN3gfw4Vec3E);
+#endif
+
 INCLUDE_ASM(_ZN3btl7control9RoutePath6CancelEv);
 char btl::control::RoutePath::IsRunning() const
 {
@@ -79,7 +91,18 @@ void btl::Control::SetValid(char b)
     m_Valid = b & 1;
 }
 
+#ifdef NON_MATCHING
+// 1/21 words differ
+void btl::Control::SetSpeed(f32 dash, f32 walk)
+{
+    f32 scale = (f32)gfdGetBaseFPS() * 0.033333335f;
+    m_Speed.m_Dash = scale * dash;
+    m_Speed.m_Walk = scale * walk;
+}
+#else
 INCLUDE_ASM(_ZN3btl7Control8SetSpeedEff);
+#endif
+
 INCLUDE_ASM(_ZN3btl7control9RoutePath5ShakeEf);
 f32 btl::control::RoutePath::GetSpeed()
 {

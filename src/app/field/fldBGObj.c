@@ -14,6 +14,14 @@
 #include "app/data/datItem.h"
 #include "app/script/scrTraceCode.h"
 #include "app/field/fldLocal.h"
+#include "app/field/fldMisc.h"
+#include "app/unknown/appSave.h"
+#include "app/sound/soundApp.h"
+#include "app/field/fldResId.h"
+#include "app/field/fldPC.h"
+#include "app/field/fldParty.h"
+#include "app/field/fldLocal_2.h"
+#include "app/field/fldHit.h"
 
 INCLUDE_ASM(fldBGObjCtrlInit);
 INCLUDE_ASM(fldBGObjReleaseRes);
@@ -143,8 +151,24 @@ bool fldBGObjIsFixedKind(u64 *id)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/12 words differ
+bool fldBGObjIsFixedKind(u64 *id)
+{
+    u64 resId = *id;
+
+    if ((resId >> 58) != 13)
+    {
+        return false;
+    }
+    return ((u32)resId & 0xFFF) - 200 < 20;
+}
 #else
 INCLUDE_ASM(fldBGObjIsFixedKind);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldBGObjSelectTBoxItem);
@@ -172,6 +196,7 @@ void fldBGObjSetFixItem(fldBGObjFixItem *a0, u16 a1, s32 a2, char a3)
     a0->count = a2;
     a0->itemKind = a3;
 }
+
 #else
 INCLUDE_ASM(fldBGObjSetFixItem);
 #endif
@@ -237,8 +262,28 @@ void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
     work[0] = (flag & 1) ? (cur | 16) : (cur & 0xFFEF);
     work[1] = uid;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
+{
+    u16 *work = (u16 *)&id->workData[2].unk10a8[256];
+
+    if (flag & 1)
+    {
+        work[0] |= 16;
+    }
+    else
+    {
+        work[0] &= 0xFFEF;
+    }
+    work[1] = uid;
+}
 #else
 INCLUDE_ASM(fldBGObjReqSearchObjectUID);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldBGObjGetSearchRatio);
@@ -256,7 +301,24 @@ INCLUDE_ASM(fldBGObjAddHitIcon);
 INCLUDE_ASM(fldBGObjSetCPosIcon);
 INCLUDE_ASM(fldBGObjSetDoorHitType);
 INCLUDE_ASM(fldBGObjGetDoorInfo);
+#ifdef NON_MATCHING
+// 10/36 words differ
+char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
+{
+    _VmathVector3 front;
+    _VmathVector3 dir;
+    f32 dot;
+
+    fldVec3MakeOrientation(&front, (_VmathQuat *)appResrcGetRotateNode(pRes));
+    fldVec3SubXZPlane(&dir, pPos, (_VmathVector3 *)appResrcGetTranslateNode(pRes));
+    fldVec3Normalize(&dir, &dir);
+    dot = front.x * dir.x + front.y * dir.y + front.z * dir.z;
+    return !(dot > 0.0f);
+}
+#else
 INCLUDE_ASM(fldBGObjCheckBackSide);
+#endif
+
 INCLUDE_ASM(fldBGObjAddGmkCameraUid);
 #ifdef NON_MATCHING
 // 22/100 words differ
@@ -282,8 +344,35 @@ s32 fldBGObjHasGmkCameraUid(gfdTask *a1, u16 a2)
     } while (i < count);
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/20 words differ
+s32 fldBGObjHasGmkCameraUid(gfdTask *a1, u16 a2)
+{
+    gfdTask_tag_48_t *workData = a1->workData;
+    u32 count = workData[2].slotNum;
+    s16 *slot;
+    u32 i;
+
+    if (count == 0)
+    {
+        return 0;
+    }
+    slot = &workData[2].iconSlots.refCount;
+    for (i = 0; i < count; i++, slot += 2)
+    {
+        if ((u16)*slot == a2)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldBGObjHasGmkCameraUid);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldBGObjCheckSetFlag);

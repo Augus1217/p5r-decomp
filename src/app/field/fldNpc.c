@@ -86,8 +86,28 @@ void fldNpcSetFlag(fldNpcFlagTask *a0, char a1)
         *pFlags = (*pFlags & ~0x100u) | bit;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/12 words differ
+void fldNpcSetFlag(fldNpcFlagTask *a0, char a1)
+{
+    if (a0)
+    {
+        s32 *pFlags = (s32 *)a0->pFlags;
+        s32 bit = 0;
+
+        if (a1 & 1)
+        {
+            bit = 256;
+        }
+        *pFlags = (*pFlags & 0xFFFFFEFF) | bit;
+    }
+}
 #else
 INCLUDE_ASM(fldNpcSetFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldNpcResrcSetHoldFlag);

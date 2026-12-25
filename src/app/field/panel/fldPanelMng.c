@@ -5,6 +5,7 @@
 #include "app/field/fldLmap.h"
 #include "app/shared/shdPersona.h"
 #include "app/field/fldLocalPanel_2.h"
+#include "app/calendar/cldScene.h"
 
 #ifdef NON_MATCHING
 // 6/20 words differ
@@ -25,6 +26,7 @@ gfdTask *fldPanelWindowSetIndex(u64 a0)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(fldPanelWindowSetIndex);
 #endif
@@ -50,8 +52,29 @@ s32 fldPnlMngIsReady(void)
     }
     return (flags >> 8) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 fldPnlMngIsReady(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+
+    if (pTask)
+    {
+        u32 flags = *(u16 *)&pTask->workData->pNode;
+
+        if (!(flags & 2))
+        {
+            return (flags >> 8) & 1;
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fldPnlMngIsReady);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldPanelMngStepBack);
@@ -68,8 +91,25 @@ gfdTask *fldPanelMngOpen(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdTask *fldPanelMngOpen(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+
+    if (pTask)
+    {
+        *(u16 *)&pTask->workData->pNode |= 0x81;
+        return fldSelectPendingSet(true);
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelMngOpen);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldPnlMngCanOpenMenu);
@@ -96,6 +136,7 @@ bool fldPanelMngCanSync(void)
     }
     return true;
 }
+
 #else
 INCLUDE_ASM(fldPanelMngCanSync);
 #endif
@@ -119,6 +160,7 @@ s32 fldPanelIsIdle(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldPanelIsIdle);
 #endif
@@ -170,8 +212,31 @@ gfdTask *fldPanelWindowSetHidden(bool a1)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/20 words differ
+gfdTask *fldPanelWindowSetHidden(bool a1)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+
+    if (pTask)
+    {
+        u32 *pFlags = (u32 *)&pTask->workData->pRes;
+        u32 flags = *pFlags;
+
+        *pFlags = flags | 0x20;
+        if (a1)
+        {
+            *pFlags = flags & 0xFFFFFFDF;
+        }
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelWindowSetHidden);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldPanelWindowIsVisible);
@@ -201,8 +266,38 @@ gfdTask *fldPanelWindowSetFlag_0(bool on)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/20 words differ
+gfdTask *fldPanelWindowSetFlag_0(bool on)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+
+    if (pTask)
+    {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+
+        if (pWork)
+        {
+            u32 *pFlags = (u32 *)&pWork->pRes;
+
+            if (on)
+            {
+                *pFlags |= 0x80000;
+            }
+            else
+            {
+                *pFlags &= 0xFFF7FFFF;
+            }
+        }
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelWindowSetFlag_0);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldGetPanelIndex);

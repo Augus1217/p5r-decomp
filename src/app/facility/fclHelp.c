@@ -4,12 +4,36 @@
 #include "app/system/font/itfMesManager.h"
 
 INCLUDE_ASM(fclHelpInitialize);
-INCLUDE_ASM(fclHelpRelease);
+void fclHelpRelease(s32 msg_type)
+{
+    s32 id;
+
+    if (msg_type != 21)
+    {
+        id = gMsgStatusID[msg_type];
+        if (id >= 0)
+        {
+            itfMesMngRelease(id);
+            gMsgStatusID[msg_type] = -1;
+        }
+    }
+}
+
 INCLUDE_ASM(fclHelpDrawEx);
 INCLUDE_ASM(fclHelpDrawItemFont);
 INCLUDE_ASM(fclHelpDrawExRotate);
 INCLUDE_ASM(fclHelpCreateStepFont);
+#ifdef NON_MATCHING
+// 2/40 words differ
+void HelpMessageDraw(s32 index, f32 x, f32 y, f32 z, u32 rgba, s32 style, s32 colno, char type)
+{
+    frEnableMode(0x40);
+    itfFontDraw(x * 1.5f, y * 1.5f, z, rgba, style, colno, 0, gMsgStatusID[type], index);
+}
+#else
 INCLUDE_ASM(HelpMessageDraw);
+#endif
+
 INCLUDE_ASM(fclHelpDrawEx_SetStep);
 #ifdef NON_MATCHING
 // 1/53 words differ
@@ -26,6 +50,7 @@ s32 fclHelpDraw_SetStep(f32 x, f32 y, f32 z, u32 rgba, s32 style, s32 colno, s32
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fclHelpDraw_SetStep);
 #endif
@@ -45,6 +70,7 @@ s32 fclHelpDrawRotate_SetStep(f32 x, f32 y, f32 z, u32 rgba, f32 rot, s32 style,
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fclHelpDrawRotate_SetStep);
 #endif
