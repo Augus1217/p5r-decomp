@@ -53,12 +53,12 @@ void gfdDeviceSetFade(f32 a1)
     {
         v = a1 > 1.0f ? 1.0f : a1;
     }
-    appResrcSysBase->gfdDevicePostEffectParamL = v;
+    appResrcSysBase->hdrState.fade = v;
 }
 
 f32 gfdDeviceGetFade(void)
 {
-    return appResrcSysBase->gfdDevicePostEffectParamL;
+    return appResrcSysBase->hdrState.fade;
 }
 
 INCLUDE_ASM(gfdDeviceGetTimeScale);
