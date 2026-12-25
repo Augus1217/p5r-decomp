@@ -75,6 +75,20 @@ SIZE_ASSERT(_TEXT_38_t, 28);
 OFFSET_ASSERT(_TEXT_38_t, unk0, 0);
 OFFSET_ASSERT(_TEXT_38_t, ascent, 24);
 
+/// Size 0x18.
+typedef struct itfSpeakerEntry_tag
+{
+    s32 id; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 pVoice; ///< 0x8
+    s64 pParam; ///< 0x10
+} itfSpeakerEntry;
+SIZE_ASSERT(itfSpeakerEntry, 24);
+OFFSET_ASSERT(itfSpeakerEntry, id, 0);
+OFFSET_ASSERT(itfSpeakerEntry, unk4, 4);
+OFFSET_ASSERT(itfSpeakerEntry, pVoice, 8);
+OFFSET_ASSERT(itfSpeakerEntry, pParam, 16);
+
 /// Size 0x20.
 struct sub_EC6B90_ret_t
 {

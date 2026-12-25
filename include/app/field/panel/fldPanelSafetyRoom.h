@@ -445,6 +445,16 @@ OFFSET_ASSERT(fldPanelSafetyRoomButtonWork, layoutAux, 5792);
 OFFSET_ASSERT(fldPanelSafetyRoomButtonWork, layoutOffsetX, 5800);
 OFFSET_ASSERT(fldPanelSafetyRoomButtonWork, layoutSpan, 5804);
 
+/// Size 0x8.
+typedef struct fldPanelSafetyRoomCenterValue_tag
+{
+    f32 center; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} fldPanelSafetyRoomCenterValue;
+SIZE_ASSERT(fldPanelSafetyRoomCenterValue, 8);
+OFFSET_ASSERT(fldPanelSafetyRoomCenterValue, center, 0);
+OFFSET_ASSERT(fldPanelSafetyRoomCenterValue, unk4, 4);
+
 /// Size 0x16A8.
 typedef struct fldPanelSafetyRoomDrawState_tag
 {
@@ -881,6 +891,16 @@ OFFSET_ASSERT(fldPanelSafetyRoomDrawState, unk1690, 5776);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, buttonRef, 5784);
 OFFSET_ASSERT(fldPanelSafetyRoomDrawState, saveTail, 5792);
 
+/// Size 0x8.
+typedef struct fldPanelSafetyRoomIconPosValue_tag
+{
+    f32 posX; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} fldPanelSafetyRoomIconPosValue;
+SIZE_ASSERT(fldPanelSafetyRoomIconPosValue, 8);
+OFFSET_ASSERT(fldPanelSafetyRoomIconPosValue, posX, 0);
+OFFSET_ASSERT(fldPanelSafetyRoomIconPosValue, unk4, 4);
+
 /// Size 0x1698.
 typedef struct fldPanelSafetyRoomLayout_tag
 {
@@ -1135,6 +1155,32 @@ OFFSET_ASSERT(fldPanelSafetyRoomMenuRefs, unk79, 121);
 OFFSET_ASSERT(fldPanelSafetyRoomMenuRefs, pCrowdLast, 128);
 OFFSET_ASSERT(fldPanelSafetyRoomMenuRefs, pRefObj, 136);
 
+/// Size 0x40.
+typedef struct fldPanelSafetyRoomMenuState_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    u8 unk8[8]; ///< 0x8
+    s64 rowScale; ///< 0x10
+    s64 tiltScale; ///< 0x18
+    s64 lineScale; ///< 0x20
+    f32 defaultScale; ///< 0x28
+    f32 field_2c; ///< 0x2C
+    s64 pressScale; ///< 0x30
+    s64 scale; ///< 0x38
+} fldPanelSafetyRoomMenuState;
+SIZE_ASSERT(fldPanelSafetyRoomMenuState, 64);
+OFFSET_ASSERT(fldPanelSafetyRoomMenuState, posX, 0);
+OFFSET_ASSERT(fldPanelSafetyRoomMenuState, posY, 4);
+OFFSET_ASSERT(fldPanelSafetyRoomMenuState, unk8, 8);
+OFFSET_ASSERT(fldPanelSafetyRoomMenuState, rowScale, 16);
+OFFSET_ASSERT(fldPanelSafetyRoomMenuState, tiltScale, 24);
+OFFSET_ASSERT(fldPanelSafetyRoomMenuState, lineScale, 32);
+OFFSET_ASSERT(fldPanelSafetyRoomMenuState, defaultScale, 40);
+OFFSET_ASSERT(fldPanelSafetyRoomMenuState, field_2c, 44);
+OFFSET_ASSERT(fldPanelSafetyRoomMenuState, pressScale, 48);
+OFFSET_ASSERT(fldPanelSafetyRoomMenuState, scale, 56);
+
 #ifdef __cplusplus
 /// Size 0x8.
 class fldPanelSafetyRoomPanel
@@ -1185,6 +1231,16 @@ public:
 };
 SIZE_ASSERT(fldPanelSearchAllocator, 8);
 #endif
+
+/// Size 0x8.
+typedef struct gamePanelSafetyRoomLayout_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+} gamePanelSafetyRoomLayout;
+SIZE_ASSERT(gamePanelSafetyRoomLayout, 8);
+OFFSET_ASSERT(gamePanelSafetyRoomLayout, posX, 0);
+OFFSET_ASSERT(gamePanelSafetyRoomLayout, posY, 4);
 
 #ifdef __cplusplus
 extern "C" {

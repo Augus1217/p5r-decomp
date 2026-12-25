@@ -27,6 +27,42 @@ OFFSET_ASSERT(itfMsgProcMsgMobWork_t, MsgFontPosX, 24);
 OFFSET_ASSERT(itfMsgProcMsgMobWork_t, MsgFontPosY, 28);
 OFFSET_ASSERT(itfMsgProcMsgMobWork_t, MsgAngle, 32);
 
+/// Size 0x10.
+typedef struct itfMsgWindowParam_tag
+{
+    s32 paramId; ///< 0x0
+    s32 paramA; ///< 0x4
+    s32 paramB; ///< 0x8
+    s16 flags; ///< 0xC
+    u8 unke[2]; ///< 0xE
+} itfMsgWindowParam_t;
+SIZE_ASSERT(itfMsgWindowParam_t, 16);
+OFFSET_ASSERT(itfMsgWindowParam_t, paramId, 0);
+OFFSET_ASSERT(itfMsgWindowParam_t, paramA, 4);
+OFFSET_ASSERT(itfMsgWindowParam_t, paramB, 8);
+OFFSET_ASSERT(itfMsgWindowParam_t, flags, 12);
+OFFSET_ASSERT(itfMsgWindowParam_t, unke, 14);
+
+/// Size 0x8.
+typedef struct itfMsgWindowProgress_tag
+{
+    f32 progress; ///< 0x0
+    s32 duration; ///< 0x4
+} itfMsgWindowProgress_t;
+SIZE_ASSERT(itfMsgWindowProgress_t, 8);
+OFFSET_ASSERT(itfMsgWindowProgress_t, progress, 0);
+OFFSET_ASSERT(itfMsgWindowProgress_t, duration, 4);
+
+/// Size 0x8.
+typedef struct itfMsgWindowTargetPosYValue_tag
+{
+    f32 angle; ///< 0x0
+    f32 posY; ///< 0x4
+} itfMsgWindowTargetPosYValue;
+SIZE_ASSERT(itfMsgWindowTargetPosYValue, 8);
+OFFSET_ASSERT(itfMsgWindowTargetPosYValue, angle, 0);
+OFFSET_ASSERT(itfMsgWindowTargetPosYValue, posY, 4);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -53,6 +53,198 @@ OFFSET_ASSERT(fldCameraView, npcList, 904);
 OFFSET_ASSERT(fldCameraView, unk390, 912);
 OFFSET_ASSERT(fldCameraView, active, 1076);
 
+/// Size 0x18.
+typedef struct fldFishEplBoss_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplBoss;
+SIZE_ASSERT(fldFishEplBoss, 24);
+OFFSET_ASSERT(fldFishEplBoss, unk0, 0);
+OFFSET_ASSERT(fldFishEplBoss, unk8, 8);
+OFFSET_ASSERT(fldFishEplBoss, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplBubble_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplBubble;
+SIZE_ASSERT(fldFishEplBubble, 24);
+OFFSET_ASSERT(fldFishEplBubble, unk0, 0);
+OFFSET_ASSERT(fldFishEplBubble, unk8, 8);
+OFFSET_ASSERT(fldFishEplBubble, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplCatch_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplCatch;
+SIZE_ASSERT(fldFishEplCatch, 24);
+OFFSET_ASSERT(fldFishEplCatch, unk0, 0);
+OFFSET_ASSERT(fldFishEplCatch, unk8, 8);
+OFFSET_ASSERT(fldFishEplCatch, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplFlash_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplFlash;
+SIZE_ASSERT(fldFishEplFlash, 24);
+OFFSET_ASSERT(fldFishEplFlash, unk0, 0);
+OFFSET_ASSERT(fldFishEplFlash, unk8, 8);
+OFFSET_ASSERT(fldFishEplFlash, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplGlow_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplGlow;
+SIZE_ASSERT(fldFishEplGlow, 24);
+OFFSET_ASSERT(fldFishEplGlow, unk0, 0);
+OFFSET_ASSERT(fldFishEplGlow, unk8, 8);
+OFFSET_ASSERT(fldFishEplGlow, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplMedium_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplMedium;
+SIZE_ASSERT(fldFishEplMedium, 24);
+OFFSET_ASSERT(fldFishEplMedium, unk0, 0);
+OFFSET_ASSERT(fldFishEplMedium, unk8, 8);
+OFFSET_ASSERT(fldFishEplMedium, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplMiss_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplMiss;
+SIZE_ASSERT(fldFishEplMiss, 24);
+OFFSET_ASSERT(fldFishEplMiss, unk0, 0);
+OFFSET_ASSERT(fldFishEplMiss, unk8, 8);
+OFFSET_ASSERT(fldFishEplMiss, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplRare_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplRare;
+SIZE_ASSERT(fldFishEplRare, 24);
+OFFSET_ASSERT(fldFishEplRare, unk0, 0);
+OFFSET_ASSERT(fldFishEplRare, unk8, 8);
+OFFSET_ASSERT(fldFishEplRare, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplResult_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplResult;
+SIZE_ASSERT(fldFishEplResult, 24);
+OFFSET_ASSERT(fldFishEplResult, unk0, 0);
+OFFSET_ASSERT(fldFishEplResult, unk8, 8);
+OFFSET_ASSERT(fldFishEplResult, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplRipple_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplRipple;
+SIZE_ASSERT(fldFishEplRipple, 24);
+OFFSET_ASSERT(fldFishEplRipple, unk0, 0);
+OFFSET_ASSERT(fldFishEplRipple, unk8, 8);
+OFFSET_ASSERT(fldFishEplRipple, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplShine_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplShine;
+SIZE_ASSERT(fldFishEplShine, 24);
+OFFSET_ASSERT(fldFishEplShine, unk0, 0);
+OFFSET_ASSERT(fldFishEplShine, unk8, 8);
+OFFSET_ASSERT(fldFishEplShine, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplSmall_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplSmall;
+SIZE_ASSERT(fldFishEplSmall, 24);
+OFFSET_ASSERT(fldFishEplSmall, unk0, 0);
+OFFSET_ASSERT(fldFishEplSmall, unk8, 8);
+OFFSET_ASSERT(fldFishEplSmall, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplSpark_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplSpark;
+SIZE_ASSERT(fldFishEplSpark, 24);
+OFFSET_ASSERT(fldFishEplSpark, unk0, 0);
+OFFSET_ASSERT(fldFishEplSpark, unk8, 8);
+OFFSET_ASSERT(fldFishEplSpark, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplSplash_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplSplash;
+SIZE_ASSERT(fldFishEplSplash, 24);
+OFFSET_ASSERT(fldFishEplSplash, unk0, 0);
+OFFSET_ASSERT(fldFishEplSplash, unk8, 8);
+OFFSET_ASSERT(fldFishEplSplash, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplStream_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplStream;
+SIZE_ASSERT(fldFishEplStream, 24);
+OFFSET_ASSERT(fldFishEplStream, unk0, 0);
+OFFSET_ASSERT(fldFishEplStream, unk8, 8);
+OFFSET_ASSERT(fldFishEplStream, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldFishEplWave_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldFishEplWave;
+SIZE_ASSERT(fldFishEplWave, 24);
+OFFSET_ASSERT(fldFishEplWave, unk0, 0);
+OFFSET_ASSERT(fldFishEplWave, unk8, 8);
+OFFSET_ASSERT(fldFishEplWave, unk10, 16);
+
 /// Size 0x48.
 typedef struct fldFishingFishLink_tag
 {
@@ -341,6 +533,54 @@ OFFSET_ASSERT(fldListState, pAllocList, 8);
 OFFSET_ASSERT(fldListState, unk10, 16);
 OFFSET_ASSERT(fldListState, pObject, 24);
 OFFSET_ASSERT(fldListState, pListItem, 32);
+
+/// Size 0x18.
+typedef struct fldMinigameFishBaitRecord_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldMinigameFishBaitRecord;
+SIZE_ASSERT(fldMinigameFishBaitRecord, 24);
+OFFSET_ASSERT(fldMinigameFishBaitRecord, unk0, 0);
+OFFSET_ASSERT(fldMinigameFishBaitRecord, unk8, 8);
+OFFSET_ASSERT(fldMinigameFishBaitRecord, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldMinigameFishBiteRecord_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldMinigameFishBiteRecord;
+SIZE_ASSERT(fldMinigameFishBiteRecord, 24);
+OFFSET_ASSERT(fldMinigameFishBiteRecord, unk0, 0);
+OFFSET_ASSERT(fldMinigameFishBiteRecord, unk8, 8);
+OFFSET_ASSERT(fldMinigameFishBiteRecord, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldMinigameFishHookRecord_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldMinigameFishHookRecord;
+SIZE_ASSERT(fldMinigameFishHookRecord, 24);
+OFFSET_ASSERT(fldMinigameFishHookRecord, unk0, 0);
+OFFSET_ASSERT(fldMinigameFishHookRecord, unk8, 8);
+OFFSET_ASSERT(fldMinigameFishHookRecord, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldMinigameFishReelRecord_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldMinigameFishReelRecord;
+SIZE_ASSERT(fldMinigameFishReelRecord, 24);
+OFFSET_ASSERT(fldMinigameFishReelRecord, unk0, 0);
+OFFSET_ASSERT(fldMinigameFishReelRecord, unk8, 8);
+OFFSET_ASSERT(fldMinigameFishReelRecord, unk10, 16);
 
 /// Size 0x520.
 typedef struct fldOverlayState_tag
@@ -699,6 +939,26 @@ OFFSET_ASSERT(fldOverlayState, moveX, 1296);
 OFFSET_ASSERT(fldOverlayState, moveY, 1300);
 OFFSET_ASSERT(fldOverlayState, moveZ, 1304);
 OFFSET_ASSERT(fldOverlayState, moveSpd, 1308);
+
+/// Size 0x38.
+typedef struct fldSubState_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+} fldSubState;
+SIZE_ASSERT(fldSubState, 56);
+OFFSET_ASSERT(fldSubState, unk0, 0);
+OFFSET_ASSERT(fldSubState, unk8, 8);
+OFFSET_ASSERT(fldSubState, unk10, 16);
+OFFSET_ASSERT(fldSubState, unk18, 24);
+OFFSET_ASSERT(fldSubState, unk20, 32);
+OFFSET_ASSERT(fldSubState, unk28, 40);
+OFFSET_ASSERT(fldSubState, unk30, 48);
 
 /// Size 0x330.
 typedef struct fldTriangleSet_tag

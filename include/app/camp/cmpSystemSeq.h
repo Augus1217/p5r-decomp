@@ -1145,6 +1145,16 @@ OFFSET_ASSERT(cmpMenuDrawParamWork, effectState, 1784);
 OFFSET_ASSERT(cmpMenuDrawParamWork, unk6fc, 1788);
 OFFSET_ASSERT(cmpMenuDrawParamWork, unk6f0, 1848);
 
+/// Size 0x8.
+typedef struct cmpPartyDirScaleYPair_tag
+{
+    f32 scaleY; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} cmpPartyDirScaleYPair;
+SIZE_ASSERT(cmpPartyDirScaleYPair, 8);
+OFFSET_ASSERT(cmpPartyDirScaleYPair, scaleY, 0);
+OFFSET_ASSERT(cmpPartyDirScaleYPair, unk4, 4);
+
 /// Size 0x6F8.
 typedef struct cmpPartyMenuState_tag
 {
@@ -1787,6 +1797,20 @@ OFFSET_ASSERT(cmpSystemSeqInputSet, pMouseWork, 32);
 OFFSET_ASSERT(cmpSystemSeqInputSet, pSelectRef, 40);
 OFFSET_ASSERT(cmpSystemSeqInputSet, pSelectListRef, 48);
 OFFSET_ASSERT(cmpSystemSeqInputSet, state, 56);
+
+/// Size 0x20.
+typedef struct cmpSystemSeqMouseListData_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 pItem; ///< 0x10
+    s64 unk18; ///< 0x18
+} cmpSystemSeqMouseListData_t;
+SIZE_ASSERT(cmpSystemSeqMouseListData_t, 32);
+OFFSET_ASSERT(cmpSystemSeqMouseListData_t, unk0, 0);
+OFFSET_ASSERT(cmpSystemSeqMouseListData_t, unk8, 8);
+OFFSET_ASSERT(cmpSystemSeqMouseListData_t, pItem, 16);
+OFFSET_ASSERT(cmpSystemSeqMouseListData_t, unk18, 24);
 
 /// Size 0x11.
 typedef struct cmpSystemSeqMouseWorkRef_tag

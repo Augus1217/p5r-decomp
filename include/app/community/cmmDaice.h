@@ -25,6 +25,16 @@ OFFSET_ASSERT(cmmDaiceButtonDrawWork, state, 56);
 OFFSET_ASSERT(cmmDaiceButtonDrawWork, unk3c, 60);
 OFFSET_ASSERT(cmmDaiceButtonDrawWork, pSprWork, 64);
 
+/// Size 0x8.
+typedef struct cmmDaiceButtonResult_tag
+{
+    s32 firstDie; ///< 0x0
+    s32 secondDie; ///< 0x4
+} cmmDaiceButtonResult_t;
+SIZE_ASSERT(cmmDaiceButtonResult_t, 8);
+OFFSET_ASSERT(cmmDaiceButtonResult_t, firstDie, 0);
+OFFSET_ASSERT(cmmDaiceButtonResult_t, secondDie, 4);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

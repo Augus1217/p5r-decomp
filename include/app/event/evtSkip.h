@@ -103,6 +103,18 @@ OFFSET_ASSERT(evtSkipSlot, object, 24);
 OFFSET_ASSERT(evtSkipSlot, unk20, 32);
 OFFSET_ASSERT(evtSkipSlot, binding, 48);
 
+/// Size 0x8.
+typedef struct evtSoundSkipFlags_tag
+{
+    s8 isPressed; ///< 0x0
+    u8 isSkip; ///< 0x1
+    u8 unk2[6]; ///< 0x2
+} evtSoundSkipFlags;
+SIZE_ASSERT(evtSoundSkipFlags, 8);
+OFFSET_ASSERT(evtSoundSkipFlags, isPressed, 0);
+OFFSET_ASSERT(evtSoundSkipFlags, isSkip, 1);
+OFFSET_ASSERT(evtSoundSkipFlags, unk2, 2);
+
 /// Size 0x18.
 typedef struct evtSwitchAllocatorEntry_tag
 {

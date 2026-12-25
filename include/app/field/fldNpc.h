@@ -4,6 +4,22 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
+/// Size 0x30.
+typedef struct collisLimitedCylinder_tag
+{
+    _VmathVector3 pos; ///< 0x0
+    _VmathVector3 dir; ///< 0x10
+    f32 height; ///< 0x20
+    f32 radius; ///< 0x24
+    u8 pad_28[8]; ///< 0x28
+} collisLCylinder_t;
+SIZE_ASSERT(collisLCylinder_t, 48);
+OFFSET_ASSERT(collisLCylinder_t, pos, 0);
+OFFSET_ASSERT(collisLCylinder_t, dir, 16);
+OFFSET_ASSERT(collisLCylinder_t, height, 32);
+OFFSET_ASSERT(collisLCylinder_t, radius, 36);
+OFFSET_ASSERT(collisLCylinder_t, pad_28, 40);
+
 /// Size 0x18.
 typedef struct fldCarCtrlList_tag
 {
@@ -61,6 +77,16 @@ typedef struct fldMapObjectWork_tag
 SIZE_ASSERT(fldMapObjectWork, 80);
 OFFSET_ASSERT(fldMapObjectWork, unk0, 0);
 OFFSET_ASSERT(fldMapObjectWork, pParam, 72);
+
+/// Size 0x8.
+typedef struct fldNpcAxisXValue_tag
+{
+    f32 value; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} fldNpcAxisXValue;
+SIZE_ASSERT(fldNpcAxisXValue, 8);
+OFFSET_ASSERT(fldNpcAxisXValue, value, 0);
+OFFSET_ASSERT(fldNpcAxisXValue, unk4, 4);
 
 /// Size 0x50.
 typedef struct fldNpcCollectTask_tag
@@ -728,6 +754,16 @@ OFFSET_ASSERT(fldNpcRotator, unke0, 224);
 OFFSET_ASSERT(fldNpcRotator, elapsed, 240);
 OFFSET_ASSERT(fldNpcRotator, duration, 244);
 OFFSET_ASSERT(fldNpcRotator, ratio, 248);
+
+/// Size 0x8.
+typedef struct fldNpcScale_tag
+{
+    f32 scale; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} fldNpcScale_t;
+SIZE_ASSERT(fldNpcScale_t, 8);
+OFFSET_ASSERT(fldNpcScale_t, scale, 0);
+OFFSET_ASSERT(fldNpcScale_t, unk4, 4);
 
 /// Size 0x228.
 typedef struct fldNpcSet_tag

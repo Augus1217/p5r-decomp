@@ -38,6 +38,16 @@ SIZE_ASSERT(btlResultDetailState, 67);
 OFFSET_ASSERT(btlResultDetailState, unk0, 0);
 OFFSET_ASSERT(btlResultDetailState, detailState, 66);
 
+/// Size 0x10.
+typedef struct btlResultPakRef_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlResultPakRef;
+SIZE_ASSERT(btlResultPakRef, 16);
+OFFSET_ASSERT(btlResultPakRef, unk0, 0);
+OFFSET_ASSERT(btlResultPakRef, unk8, 8);
+
 /// Size 0x50.
 typedef struct btlResultReleasedQuery_tag
 {

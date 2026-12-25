@@ -709,6 +709,26 @@ OFFSET_ASSERT(cmpConfigDisplayMenuState, unk20, 32);
 OFFSET_ASSERT(cmpConfigDisplayMenuState, stateSize, 2252);
 OFFSET_ASSERT(cmpConfigDisplayMenuState, messageId, 2254);
 
+/// Size 0x8.
+typedef struct cmpConfigDisplayRandomOffset_tag
+{
+    f32 randOffset; ///< 0x0
+    f32 randOffsetY; ///< 0x4
+} cmpConfigDisplayRandomOffset_t;
+SIZE_ASSERT(cmpConfigDisplayRandomOffset_t, 8);
+OFFSET_ASSERT(cmpConfigDisplayRandomOffset_t, randOffset, 0);
+OFFSET_ASSERT(cmpConfigDisplayRandomOffset_t, randOffsetY, 4);
+
+/// Size 0x8.
+typedef struct cmpConfigDisplayRandomParam_tag
+{
+    f32 randValue; ///< 0x0
+    f32 randBias; ///< 0x4
+} cmpConfigDisplayRandomParam_t;
+SIZE_ASSERT(cmpConfigDisplayRandomParam_t, 8);
+OFFSET_ASSERT(cmpConfigDisplayRandomParam_t, randValue, 0);
+OFFSET_ASSERT(cmpConfigDisplayRandomParam_t, randBias, 4);
+
 /// Size 0x4.
 typedef struct cmpConfigDisplayResult_tag
 {
@@ -1622,6 +1642,14 @@ OFFSET_ASSERT(cmpConfigSettingsState, msgId, 2254);
 OFFSET_ASSERT(cmpConfigSettingsState, unk8cf, 2255);
 OFFSET_ASSERT(cmpConfigSettingsState, unk8ce, 2262);
 
+/// Size 0x8.
+typedef struct cmpConfigSettingsValue_tag
+{
+    s64 pPlgHandle; ///< 0x0
+} cmpConfigSettingsValue;
+SIZE_ASSERT(cmpConfigSettingsValue, 8);
+OFFSET_ASSERT(cmpConfigSettingsValue, pPlgHandle, 0);
+
 /// Size 0x720.
 typedef struct cmpConfigState_tag
 {
@@ -1966,6 +1994,18 @@ OFFSET_ASSERT(cmpDetailWork, itemActiveFlags, 4);
 OFFSET_ASSERT(cmpDetailWork, flags, 128);
 OFFSET_ASSERT(cmpDetailWork, unk81, 129);
 OFFSET_ASSERT(cmpDetailWork, pSub, 168);
+
+/// Size 0x10.
+typedef struct cmpDisplayLimit_tag
+{
+    s32 limits[2]; ///< 0x0
+    s32 limitNum; ///< 0x8
+    s32 enabled; ///< 0xC
+} cmpDisplayLimit;
+SIZE_ASSERT(cmpDisplayLimit, 16);
+OFFSET_ASSERT(cmpDisplayLimit, limits, 0);
+OFFSET_ASSERT(cmpDisplayLimit, limitNum, 8);
+OFFSET_ASSERT(cmpDisplayLimit, enabled, 12);
 
 /// Size 0x10.
 typedef struct cmpEffect_tag

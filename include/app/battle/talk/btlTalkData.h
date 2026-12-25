@@ -180,6 +180,16 @@ OFFSET_ASSERT(btlTalkLoaderState, targetBuf, 24);
 OFFSET_ASSERT(btlTalkLoaderState, pPakFile, 1712);
 OFFSET_ASSERT(btlTalkLoaderState, pPakFileNext, 1720);
 
+/// Size 0x10.
+typedef struct btlTalkPakEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlTalkPakEntry;
+SIZE_ASSERT(btlTalkPakEntry, 16);
+OFFSET_ASSERT(btlTalkPakEntry, unk0, 0);
+OFFSET_ASSERT(btlTalkPakEntry, unk8, 8);
+
 extern "C" {
 s64 btlTalkDataEntriesRelease(btlTalkDataTable *table);
 s64 btlTalkDataPushTextSource(s64 result, btlTalkDataSourceList *pList, u32 index);

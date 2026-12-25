@@ -639,6 +639,60 @@ OFFSET_ASSERT(fldListGroupWork, pListA, 32);
 OFFSET_ASSERT(fldListGroupWork, pListB, 40);
 OFFSET_ASSERT(fldListGroupWork, pListC, 48);
 
+/// Size 0x20.
+typedef struct fldMinigameCastRecord_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+} fldMinigameCastRecord;
+SIZE_ASSERT(fldMinigameCastRecord, 32);
+OFFSET_ASSERT(fldMinigameCastRecord, unk0, 0);
+OFFSET_ASSERT(fldMinigameCastRecord, unk8, 8);
+OFFSET_ASSERT(fldMinigameCastRecord, unk10, 16);
+OFFSET_ASSERT(fldMinigameCastRecord, unk18, 24);
+
+/// Size 0x60.
+typedef struct fldQuadTableEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s64 unk50; ///< 0x50
+    s64 unk58; ///< 0x58
+} fldQuadTableEntry;
+SIZE_ASSERT(fldQuadTableEntry, 96);
+OFFSET_ASSERT(fldQuadTableEntry, unk0, 0);
+OFFSET_ASSERT(fldQuadTableEntry, unk8, 8);
+OFFSET_ASSERT(fldQuadTableEntry, unk10, 16);
+OFFSET_ASSERT(fldQuadTableEntry, unk18, 24);
+OFFSET_ASSERT(fldQuadTableEntry, unk20, 32);
+OFFSET_ASSERT(fldQuadTableEntry, unk28, 40);
+OFFSET_ASSERT(fldQuadTableEntry, unk30, 48);
+OFFSET_ASSERT(fldQuadTableEntry, unk38, 56);
+OFFSET_ASSERT(fldQuadTableEntry, unk40, 64);
+OFFSET_ASSERT(fldQuadTableEntry, unk48, 72);
+OFFSET_ASSERT(fldQuadTableEntry, unk50, 80);
+OFFSET_ASSERT(fldQuadTableEntry, unk58, 88);
+
+/// Size 0x10.
+typedef struct fldRootEquipSlotLayout_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldRootEquipSlotLayout;
+SIZE_ASSERT(fldRootEquipSlotLayout, 16);
+OFFSET_ASSERT(fldRootEquipSlotLayout, unk0, 0);
+OFFSET_ASSERT(fldRootEquipSlotLayout, unk8, 8);
+
 /// Size 0x44.
 struct sub_93CB40_ret_t
 {

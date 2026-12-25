@@ -385,6 +385,16 @@ SIZE_ASSERT(fldPasscodeInputBuffer, 17);
 OFFSET_ASSERT(fldPasscodeInputBuffer, unk0, 0);
 OFFSET_ASSERT(fldPasscodeInputBuffer, unk10, 16);
 
+/// Size 0x8.
+typedef struct fldPasscodeKeyPair_tag
+{
+    s32 cancelMask; ///< 0x0
+    s32 keyCode; ///< 0x4
+} fldPasscodeKeyPair;
+SIZE_ASSERT(fldPasscodeKeyPair, 8);
+OFFSET_ASSERT(fldPasscodeKeyPair, cancelMask, 0);
+OFFSET_ASSERT(fldPasscodeKeyPair, keyCode, 4);
+
 /// Size 0x11.
 typedef struct fldPasscodeLabel_tag
 {
@@ -494,6 +504,20 @@ typedef struct fldScrKeyHelpCancel_tag
 SIZE_ASSERT(fldScrKeyHelpCancel, 17);
 OFFSET_ASSERT(fldScrKeyHelpCancel, unk0, 0);
 OFFSET_ASSERT(fldScrKeyHelpCancel, enabled, 16);
+
+/// Size 0x10.
+typedef struct fldScrKeyHelpCode_tag
+{
+    s32 keyMask; ///< 0x0
+    s32 altMask; ///< 0x4
+    s32 holdMask; ///< 0x8
+    s32 holdCode; ///< 0xC
+} fldScrKeyHelpCode;
+SIZE_ASSERT(fldScrKeyHelpCode, 16);
+OFFSET_ASSERT(fldScrKeyHelpCode, keyMask, 0);
+OFFSET_ASSERT(fldScrKeyHelpCode, altMask, 4);
+OFFSET_ASSERT(fldScrKeyHelpCode, holdMask, 8);
+OFFSET_ASSERT(fldScrKeyHelpCode, holdCode, 12);
 
 /// Size 0x11.
 typedef struct fldScrKeyHelpDecide_tag
@@ -800,6 +824,20 @@ OFFSET_ASSERT(fldTelopDraw_t, scaleX, 280);
 OFFSET_ASSERT(fldTelopDraw_t, scaleY, 284);
 OFFSET_ASSERT(fldTelopDraw_t, sizeY, 288);
 OFFSET_ASSERT(fldTelopDraw_t, duration, 292);
+
+/// Size 0x8.
+typedef struct fldTelopSavedVis_tag
+{
+    u8 wasVisible; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    u8 wasDrawReady; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+} fldTelopSavedVis_t;
+SIZE_ASSERT(fldTelopSavedVis_t, 8);
+OFFSET_ASSERT(fldTelopSavedVis_t, wasVisible, 0);
+OFFSET_ASSERT(fldTelopSavedVis_t, unk1, 1);
+OFFSET_ASSERT(fldTelopSavedVis_t, wasDrawReady, 4);
+OFFSET_ASSERT(fldTelopSavedVis_t, unk5, 5);
 
 /// Size 0x130.
 typedef struct fldTelop_tag

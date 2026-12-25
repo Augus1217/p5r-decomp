@@ -5,6 +5,36 @@
 #include "app/battle/btlAction_types.h"
 #include "app/camp/cmpDrawBuffers.h"
 
+/// Size 0x18.
+typedef struct fldBacklogFrameQuad_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldBacklogFrameQuad;
+SIZE_ASSERT(fldBacklogFrameQuad, 24);
+OFFSET_ASSERT(fldBacklogFrameQuad, unk0, 0);
+OFFSET_ASSERT(fldBacklogFrameQuad, unk8, 8);
+OFFSET_ASSERT(fldBacklogFrameQuad, unk10, 16);
+
+/// Size 0x28.
+typedef struct fldBacklogScrollQuad_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s32 unk20; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} fldBacklogScrollQuad;
+SIZE_ASSERT(fldBacklogScrollQuad, 40);
+OFFSET_ASSERT(fldBacklogScrollQuad, unk0, 0);
+OFFSET_ASSERT(fldBacklogScrollQuad, unk8, 8);
+OFFSET_ASSERT(fldBacklogScrollQuad, unk10, 16);
+OFFSET_ASSERT(fldBacklogScrollQuad, unk18, 24);
+OFFSET_ASSERT(fldBacklogScrollQuad, unk20, 32);
+OFFSET_ASSERT(fldBacklogScrollQuad, unk24, 36);
+
 /// Size 0x1D8.
 typedef struct itfBacklogAddState_tag
 {
@@ -65,6 +95,26 @@ typedef struct itfBacklogAllocator_tag
 SIZE_ASSERT(itfBacklogAllocator, 8);
 OFFSET_ASSERT(itfBacklogAllocator, pBlock, 0);
 
+/// Size 0x38.
+typedef struct itfBacklogArrowEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+} itfBacklogArrowEntry;
+SIZE_ASSERT(itfBacklogArrowEntry, 56);
+OFFSET_ASSERT(itfBacklogArrowEntry, unk0, 0);
+OFFSET_ASSERT(itfBacklogArrowEntry, unk8, 8);
+OFFSET_ASSERT(itfBacklogArrowEntry, unk10, 16);
+OFFSET_ASSERT(itfBacklogArrowEntry, unk18, 24);
+OFFSET_ASSERT(itfBacklogArrowEntry, unk20, 32);
+OFFSET_ASSERT(itfBacklogArrowEntry, unk28, 40);
+OFFSET_ASSERT(itfBacklogArrowEntry, unk30, 48);
+
 /// Size 0x50.
 typedef struct itfBacklogCreateExtra_tag
 {
@@ -88,6 +138,28 @@ OFFSET_ASSERT(itfBacklogCreateWork, unk0, 0);
 OFFSET_ASSERT(itfBacklogCreateWork, pList, 8);
 OFFSET_ASSERT(itfBacklogCreateWork, pItemList, 16);
 OFFSET_ASSERT(itfBacklogCreateWork, pExtra, 24);
+
+/// Size 0x40.
+typedef struct itfBacklogCursorEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+} itfBacklogCursorEntry;
+SIZE_ASSERT(itfBacklogCursorEntry, 64);
+OFFSET_ASSERT(itfBacklogCursorEntry, unk0, 0);
+OFFSET_ASSERT(itfBacklogCursorEntry, unk8, 8);
+OFFSET_ASSERT(itfBacklogCursorEntry, unk10, 16);
+OFFSET_ASSERT(itfBacklogCursorEntry, unk18, 24);
+OFFSET_ASSERT(itfBacklogCursorEntry, unk20, 32);
+OFFSET_ASSERT(itfBacklogCursorEntry, unk28, 40);
+OFFSET_ASSERT(itfBacklogCursorEntry, unk30, 48);
+OFFSET_ASSERT(itfBacklogCursorEntry, unk38, 56);
 
 /// Size 0x10.
 typedef struct itfBacklogDrawEntryWork_tag
@@ -210,6 +282,18 @@ OFFSET_ASSERT(itfBacklogEntryWork, isDone, 65);
 OFFSET_ASSERT(itfBacklogEntryWork, unk42, 66);
 OFFSET_ASSERT(itfBacklogEntryWork, pSelectItems, 72);
 OFFSET_ASSERT(itfBacklogEntryWork, pSelectView, 80);
+
+/// Size 0x20.
+typedef struct itfBacklogFrameEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    u8 unk10[16]; ///< 0x10
+} itfBacklogFrameEntry;
+SIZE_ASSERT(itfBacklogFrameEntry, 32);
+OFFSET_ASSERT(itfBacklogFrameEntry, unk0, 0);
+OFFSET_ASSERT(itfBacklogFrameEntry, unk8, 8);
+OFFSET_ASSERT(itfBacklogFrameEntry, unk10, 16);
 
 /// Size 0x18.
 typedef struct itfBacklogHeapBlock_tag
@@ -366,6 +450,36 @@ OFFSET_ASSERT(itfBacklogLayoutWork, state, 64);
 OFFSET_ASSERT(itfBacklogLayoutWork, unk42, 66);
 OFFSET_ASSERT(itfBacklogLayoutWork, pResult, 72);
 OFFSET_ASSERT(itfBacklogLayoutWork, pRefC, 80);
+
+/// Size 0x60.
+typedef struct itfBacklogLineEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s64 unk50; ///< 0x50
+    s64 unk58; ///< 0x58
+} itfBacklogLineEntry;
+SIZE_ASSERT(itfBacklogLineEntry, 96);
+OFFSET_ASSERT(itfBacklogLineEntry, unk0, 0);
+OFFSET_ASSERT(itfBacklogLineEntry, unk8, 8);
+OFFSET_ASSERT(itfBacklogLineEntry, unk10, 16);
+OFFSET_ASSERT(itfBacklogLineEntry, unk18, 24);
+OFFSET_ASSERT(itfBacklogLineEntry, unk20, 32);
+OFFSET_ASSERT(itfBacklogLineEntry, unk28, 40);
+OFFSET_ASSERT(itfBacklogLineEntry, unk30, 48);
+OFFSET_ASSERT(itfBacklogLineEntry, unk38, 56);
+OFFSET_ASSERT(itfBacklogLineEntry, unk40, 64);
+OFFSET_ASSERT(itfBacklogLineEntry, unk48, 72);
+OFFSET_ASSERT(itfBacklogLineEntry, unk50, 80);
+OFFSET_ASSERT(itfBacklogLineEntry, unk58, 88);
 
 /// Size 0x10.
 typedef struct itfBacklogListEntry_tag
@@ -747,6 +861,20 @@ OFFSET_ASSERT(itfKeyhelpSlots, pWork, 0);
 OFFSET_ASSERT(itfKeyhelpSlots, unk8, 8);
 OFFSET_ASSERT(itfKeyhelpSlots, pSlots, 16);
 OFFSET_ASSERT(itfKeyhelpSlots, slotCount, 24);
+
+/// Size 0x20.
+typedef struct itfLayoutEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+} itfLayoutEntry;
+SIZE_ASSERT(itfLayoutEntry, 32);
+OFFSET_ASSERT(itfLayoutEntry, unk0, 0);
+OFFSET_ASSERT(itfLayoutEntry, unk8, 8);
+OFFSET_ASSERT(itfLayoutEntry, unk10, 16);
+OFFSET_ASSERT(itfLayoutEntry, unk18, 24);
 
 /// Size 0x20.
 typedef struct itfMenuListParam_tag

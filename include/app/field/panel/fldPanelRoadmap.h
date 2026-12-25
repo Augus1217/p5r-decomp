@@ -3,6 +3,22 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x28.
+typedef struct fldMinigameMessageEntry_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+} fldMinigameMessageEntry;
+SIZE_ASSERT(fldMinigameMessageEntry, 40);
+OFFSET_ASSERT(fldMinigameMessageEntry, unk0, 0);
+OFFSET_ASSERT(fldMinigameMessageEntry, unk8, 8);
+OFFSET_ASSERT(fldMinigameMessageEntry, unk10, 16);
+OFFSET_ASSERT(fldMinigameMessageEntry, unk18, 24);
+OFFSET_ASSERT(fldMinigameMessageEntry, unk20, 32);
+
 /// Size 0x38.
 typedef struct fldPanelRoadmapBlinkWork_tag
 {

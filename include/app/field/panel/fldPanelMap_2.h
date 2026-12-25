@@ -104,6 +104,26 @@ OFFSET_ASSERT(cmpDrawParam, flags, 44);
 OFFSET_ASSERT(cmpDrawParam, visible, 45);
 OFFSET_ASSERT(cmpDrawParam, unk2e, 46);
 
+/// Size 0x20.
+typedef struct cmpDungeonCircleMesh_tag
+{
+    s64 colorPair; ///< 0x0
+    s32 colorA; ///< 0x8
+    s32 colorB; ///< 0xC
+    s32 colorC; ///< 0x10
+    s32 colorD; ///< 0x14
+    s32 colorE; ///< 0x18
+    f32 thickness; ///< 0x1C
+} cmpDungeonCircleMesh_t;
+SIZE_ASSERT(cmpDungeonCircleMesh_t, 32);
+OFFSET_ASSERT(cmpDungeonCircleMesh_t, colorPair, 0);
+OFFSET_ASSERT(cmpDungeonCircleMesh_t, colorA, 8);
+OFFSET_ASSERT(cmpDungeonCircleMesh_t, colorB, 12);
+OFFSET_ASSERT(cmpDungeonCircleMesh_t, colorC, 16);
+OFFSET_ASSERT(cmpDungeonCircleMesh_t, colorD, 20);
+OFFSET_ASSERT(cmpDungeonCircleMesh_t, colorE, 24);
+OFFSET_ASSERT(cmpDungeonCircleMesh_t, thickness, 28);
+
 /// Size 0x2EE0.
 typedef struct cmpMapPanelMain_tag
 {
@@ -559,6 +579,24 @@ OFFSET_ASSERT(cmpPanelSpriteParam, ofsX, 8);
 OFFSET_ASSERT(cmpPanelSpriteParam, ofsY, 12);
 OFFSET_ASSERT(cmpPanelSpriteParam, scale, 16);
 OFFSET_ASSERT(cmpPanelSpriteParam, spriteNo, 20);
+
+/// Size 0x30.
+typedef struct cmpSpriteFlashRecord_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+} cmpSpriteFlashRecord;
+SIZE_ASSERT(cmpSpriteFlashRecord, 48);
+OFFSET_ASSERT(cmpSpriteFlashRecord, unk0, 0);
+OFFSET_ASSERT(cmpSpriteFlashRecord, unk8, 8);
+OFFSET_ASSERT(cmpSpriteFlashRecord, unk10, 16);
+OFFSET_ASSERT(cmpSpriteFlashRecord, unk18, 24);
+OFFSET_ASSERT(cmpSpriteFlashRecord, unk20, 32);
+OFFSET_ASSERT(cmpSpriteFlashRecord, unk28, 40);
 
 /// Size 0xBBF8.
 typedef struct fldATDngFloorPanel_tag

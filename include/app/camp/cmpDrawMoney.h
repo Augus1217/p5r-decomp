@@ -253,6 +253,22 @@ OFFSET_ASSERT(cmpGaugeParam, showText, 365);
 OFFSET_ASSERT(cmpGaugeParam, unk16e, 366);
 OFFSET_ASSERT(cmpGaugeParam, handle, 368);
 
+/// Size 0x28.
+typedef struct fclMoneyPanelDrawData_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+} fclMoneyPanelDrawData_t;
+SIZE_ASSERT(fclMoneyPanelDrawData_t, 40);
+OFFSET_ASSERT(fclMoneyPanelDrawData_t, unk0, 0);
+OFFSET_ASSERT(fclMoneyPanelDrawData_t, unk8, 8);
+OFFSET_ASSERT(fclMoneyPanelDrawData_t, unk10, 16);
+OFFSET_ASSERT(fclMoneyPanelDrawData_t, unk18, 24);
+OFFSET_ASSERT(fclMoneyPanelDrawData_t, unk20, 32);
+
 /// Size 0x178.
 typedef struct fclMoneyPanelState_tag
 {

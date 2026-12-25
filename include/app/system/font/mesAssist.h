@@ -4,6 +4,88 @@
 #include "forward.h"
 
 /// Size 0x300.
+struct mesAssistList_s
+{
+    s64 pList; ///< 0x0
+    s32 flags; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pData; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 pQueue; ///< 0x20
+    u8 unk28[4]; ///< 0x28
+    s32 pendingKey; ///< 0x2C
+    u8 unk30[64]; ///< 0x30
+    s32 spriteA; ///< 0x70
+    s32 sendKey; ///< 0x74
+    u8 unk78[64]; ///< 0x78
+    s32 spriteB; ///< 0xB8
+    s32 waitKey; ///< 0xBC
+    u8 unkc0[64]; ///< 0xC0
+    s32 spriteC; ///< 0x100
+    s32 ackKey; ///< 0x104
+    u8 unk108[64]; ///< 0x108
+    s32 spriteD; ///< 0x148
+    s32 retryKey; ///< 0x14C
+    u8 unk150[64]; ///< 0x150
+    s32 spriteE; ///< 0x190
+    s32 errKey; ///< 0x194
+    u8 unk198[64]; ///< 0x198
+    s32 spriteF; ///< 0x1D8
+    s32 stopKey; ///< 0x1DC
+    u8 unk1e0[64]; ///< 0x1E0
+    s32 spriteG; ///< 0x220
+    s32 skipKey; ///< 0x224
+    u8 unk228[64]; ///< 0x228
+    s32 spriteH; ///< 0x268
+    s32 endKey; ///< 0x26C
+    u8 unk270[64]; ///< 0x270
+    s32 spriteI; ///< 0x2B0
+    s32 doneKey; ///< 0x2B4
+    u8 unk2b8[64]; ///< 0x2B8
+    s32 spriteJ; ///< 0x2F8
+    s32 readyKey; ///< 0x2FC
+};
+SIZE_ASSERT(mesAssistList_s, 768);
+OFFSET_ASSERT(mesAssistList_s, pList, 0);
+OFFSET_ASSERT(mesAssistList_s, flags, 8);
+OFFSET_ASSERT(mesAssistList_s, unkc, 12);
+OFFSET_ASSERT(mesAssistList_s, pData, 16);
+OFFSET_ASSERT(mesAssistList_s, unk18, 24);
+OFFSET_ASSERT(mesAssistList_s, pQueue, 32);
+OFFSET_ASSERT(mesAssistList_s, unk28, 40);
+OFFSET_ASSERT(mesAssistList_s, pendingKey, 44);
+OFFSET_ASSERT(mesAssistList_s, unk30, 48);
+OFFSET_ASSERT(mesAssistList_s, spriteA, 112);
+OFFSET_ASSERT(mesAssistList_s, sendKey, 116);
+OFFSET_ASSERT(mesAssistList_s, unk78, 120);
+OFFSET_ASSERT(mesAssistList_s, spriteB, 184);
+OFFSET_ASSERT(mesAssistList_s, waitKey, 188);
+OFFSET_ASSERT(mesAssistList_s, unkc0, 192);
+OFFSET_ASSERT(mesAssistList_s, spriteC, 256);
+OFFSET_ASSERT(mesAssistList_s, ackKey, 260);
+OFFSET_ASSERT(mesAssistList_s, unk108, 264);
+OFFSET_ASSERT(mesAssistList_s, spriteD, 328);
+OFFSET_ASSERT(mesAssistList_s, retryKey, 332);
+OFFSET_ASSERT(mesAssistList_s, unk150, 336);
+OFFSET_ASSERT(mesAssistList_s, spriteE, 400);
+OFFSET_ASSERT(mesAssistList_s, errKey, 404);
+OFFSET_ASSERT(mesAssistList_s, unk198, 408);
+OFFSET_ASSERT(mesAssistList_s, spriteF, 472);
+OFFSET_ASSERT(mesAssistList_s, stopKey, 476);
+OFFSET_ASSERT(mesAssistList_s, unk1e0, 480);
+OFFSET_ASSERT(mesAssistList_s, spriteG, 544);
+OFFSET_ASSERT(mesAssistList_s, skipKey, 548);
+OFFSET_ASSERT(mesAssistList_s, unk228, 552);
+OFFSET_ASSERT(mesAssistList_s, spriteH, 616);
+OFFSET_ASSERT(mesAssistList_s, endKey, 620);
+OFFSET_ASSERT(mesAssistList_s, unk270, 624);
+OFFSET_ASSERT(mesAssistList_s, spriteI, 688);
+OFFSET_ASSERT(mesAssistList_s, doneKey, 692);
+OFFSET_ASSERT(mesAssistList_s, unk2b8, 696);
+OFFSET_ASSERT(mesAssistList_s, spriteJ, 760);
+OFFSET_ASSERT(mesAssistList_s, readyKey, 764);
+
+/// Size 0x300.
 typedef struct mesAssistList_tag
 {
     u8 unk0[40]; ///< 0x0

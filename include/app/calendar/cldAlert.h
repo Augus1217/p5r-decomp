@@ -167,6 +167,20 @@ OFFSET_ASSERT(cldAlertWork, unk7f4, 2040);
 OFFSET_ASSERT(cldAlertWork, pPending, 2048);
 OFFSET_ASSERT(cldAlertWork, unk800, 2056);
 
+/// Size 0x20.
+typedef struct cldHitSpreadData_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+} cldHitSpreadData_t;
+SIZE_ASSERT(cldHitSpreadData_t, 32);
+OFFSET_ASSERT(cldHitSpreadData_t, unk0, 0);
+OFFSET_ASSERT(cldHitSpreadData_t, unk8, 8);
+OFFSET_ASSERT(cldHitSpreadData_t, unk10, 16);
+OFFSET_ASSERT(cldHitSpreadData_t, unk18, 24);
+
 /// Size 0x8.
 struct sub_7235E0_ret_t
 {

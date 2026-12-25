@@ -1195,6 +1195,28 @@ OFFSET_ASSERT(cmpQuestView, field_2f0, 752);
 OFFSET_ASSERT(cmpQuestView, unk2f4, 756);
 OFFSET_ASSERT(cmpQuestView, unkbb0, 2992);
 
+/// Size 0x20.
+typedef struct cmpRowVector_tag
+{
+    f32 unk0; ///< 0x0
+    f32 unk4; ///< 0x4
+    f32 unk8; ///< 0x8
+    f32 unkc; ///< 0xC
+    f32 unk10; ///< 0x10
+    f32 unk14; ///< 0x14
+    f32 unk18; ///< 0x18
+    f32 unk1c; ///< 0x1C
+} cmpRowVector;
+SIZE_ASSERT(cmpRowVector, 32);
+OFFSET_ASSERT(cmpRowVector, unk0, 0);
+OFFSET_ASSERT(cmpRowVector, unk4, 4);
+OFFSET_ASSERT(cmpRowVector, unk8, 8);
+OFFSET_ASSERT(cmpRowVector, unkc, 12);
+OFFSET_ASSERT(cmpRowVector, unk10, 16);
+OFFSET_ASSERT(cmpRowVector, unk14, 20);
+OFFSET_ASSERT(cmpRowVector, unk18, 24);
+OFFSET_ASSERT(cmpRowVector, unk1c, 28);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -3,6 +3,18 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
+typedef struct itfFlagSnapshot_tag
+{
+    u8 state; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 flagBits; ///< 0x4
+} itfFlagSnapshot;
+SIZE_ASSERT(itfFlagSnapshot, 8);
+OFFSET_ASSERT(itfFlagSnapshot, state, 0);
+OFFSET_ASSERT(itfFlagSnapshot, unk1, 1);
+OFFSET_ASSERT(itfFlagSnapshot, flagBits, 4);
+
 /// Size 0x28.
 typedef struct itfStaffRollCodeTable_tag
 {

@@ -4,6 +4,18 @@
 #include "forward.h"
 
 /// Size 0x18.
+typedef struct resrcNpcModelTableFile_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} resrcNpcModelTableFile;
+SIZE_ASSERT(resrcNpcModelTableFile, 24);
+OFFSET_ASSERT(resrcNpcModelTableFile, unk0, 0);
+OFFSET_ASSERT(resrcNpcModelTableFile, unk8, 8);
+OFFSET_ASSERT(resrcNpcModelTableFile, unk10, 16);
+
+/// Size 0x18.
 typedef struct resrcNpcModelTbl_tag
 {
     s16 index; ///< 0x0

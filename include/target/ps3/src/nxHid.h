@@ -23,6 +23,16 @@ public:
 SIZE_ASSERT(gfdHidMotion, 8);
 #endif
 
+/// Size 0x8.
+typedef struct gfdInputFlagPair_tag
+{
+    s32 enabled; ///< 0x0
+    s32 flags; ///< 0x4
+} gfdInputFlagPair;
+SIZE_ASSERT(gfdInputFlagPair, 8);
+OFFSET_ASSERT(gfdInputFlagPair, enabled, 0);
+OFFSET_ASSERT(gfdInputFlagPair, flags, 4);
+
 /// Size 0x20.
 typedef struct nxHidNpadState_tag
 {

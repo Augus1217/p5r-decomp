@@ -3,6 +3,20 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x308.
+typedef struct cmpBufferPool_tag
+{
+    s64 pEntries; ///< 0x0
+    s64 prims[95]; ///< 0x8
+    s32 refCount; ///< 0x300
+    s32 pad; ///< 0x304
+} cmpBufferPool_t;
+SIZE_ASSERT(cmpBufferPool_t, 776);
+OFFSET_ASSERT(cmpBufferPool_t, pEntries, 0);
+OFFSET_ASSERT(cmpBufferPool_t, prims, 8);
+OFFSET_ASSERT(cmpBufferPool_t, refCount, 768);
+OFFSET_ASSERT(cmpBufferPool_t, pad, 772);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

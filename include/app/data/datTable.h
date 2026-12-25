@@ -12,6 +12,30 @@ typedef struct datAIXls_Sub_tag
 SIZE_ASSERT(datAIXls_Sub_t, 320);
 OFFSET_ASSERT(datAIXls_Sub_t, sub, 0);
 
+/// Size 0xA4.
+typedef struct datAI_tag
+{
+    uint8_t flag; ///< 0x0
+    uint8_t pad_1[1]; ///< 0x1
+    uint16_t scriptID; ///< 0x2
+    uint8_t check[40]; ///< 0x4
+    uint8_t action[120]; ///< 0x2C
+} datAI_t;
+SIZE_ASSERT(datAI_t, 164);
+OFFSET_ASSERT(datAI_t, flag, 0);
+OFFSET_ASSERT(datAI_t, pad_1, 1);
+OFFSET_ASSERT(datAI_t, scriptID, 2);
+OFFSET_ASSERT(datAI_t, check, 4);
+OFFSET_ASSERT(datAI_t, action, 44);
+
+/// Size 0x6.
+typedef struct datCalcSupportTable_tag
+{
+    u8 ratio[6]; ///< 0x0
+} datCalcSupportTable;
+SIZE_ASSERT(datCalcSupportTable, 6);
+OFFSET_ASSERT(datCalcSupportTable, ratio, 0);
+
 /// Size 0x44.
 typedef struct datEncountEnemy_tag
 {
@@ -75,6 +99,52 @@ typedef struct datEncountForcedPartyTable_tag
 } datEncountForcedPartyTable;
 SIZE_ASSERT(datEncountForcedPartyTable, 8);
 OFFSET_ASSERT(datEncountForcedPartyTable, values, 0);
+
+/// Size 0x28.
+typedef struct datEnemyAffinity_tag
+{
+    uint16_t enemyId; ///< 0x0
+    uint16_t gunAffinity; ///< 0x2
+    uint16_t fireAffinity; ///< 0x4
+    uint16_t iceAffinity; ///< 0x6
+    uint16_t elecAffinity; ///< 0x8
+    uint16_t windAffinity; ///< 0xA
+    uint16_t psyAffinity; ///< 0xC
+    uint16_t nukeAffinity; ///< 0xE
+    uint16_t blessAffinity; ///< 0x10
+    uint16_t curseAffinity; ///< 0x12
+    uint16_t almightyAffinity; ///< 0x14
+    uint16_t dizzyAffinity; ///< 0x16
+    uint16_t poisonAffinity; ///< 0x18
+    uint16_t fearAffinity; ///< 0x1A
+    uint16_t forgetAffinity; ///< 0x1C
+    uint16_t hungerAffinity; ///< 0x1E
+    uint16_t sleepAffinity; ///< 0x20
+    uint16_t rageAffinity; ///< 0x22
+    uint16_t despairAffinity; ///< 0x24
+    uint16_t brainwashAffinity; ///< 0x26
+} datEnemyAffinity;
+SIZE_ASSERT(datEnemyAffinity, 40);
+OFFSET_ASSERT(datEnemyAffinity, enemyId, 0);
+OFFSET_ASSERT(datEnemyAffinity, gunAffinity, 2);
+OFFSET_ASSERT(datEnemyAffinity, fireAffinity, 4);
+OFFSET_ASSERT(datEnemyAffinity, iceAffinity, 6);
+OFFSET_ASSERT(datEnemyAffinity, elecAffinity, 8);
+OFFSET_ASSERT(datEnemyAffinity, windAffinity, 10);
+OFFSET_ASSERT(datEnemyAffinity, psyAffinity, 12);
+OFFSET_ASSERT(datEnemyAffinity, nukeAffinity, 14);
+OFFSET_ASSERT(datEnemyAffinity, blessAffinity, 16);
+OFFSET_ASSERT(datEnemyAffinity, curseAffinity, 18);
+OFFSET_ASSERT(datEnemyAffinity, almightyAffinity, 20);
+OFFSET_ASSERT(datEnemyAffinity, dizzyAffinity, 22);
+OFFSET_ASSERT(datEnemyAffinity, poisonAffinity, 24);
+OFFSET_ASSERT(datEnemyAffinity, fearAffinity, 26);
+OFFSET_ASSERT(datEnemyAffinity, forgetAffinity, 28);
+OFFSET_ASSERT(datEnemyAffinity, hungerAffinity, 30);
+OFFSET_ASSERT(datEnemyAffinity, sleepAffinity, 32);
+OFFSET_ASSERT(datEnemyAffinity, rageAffinity, 34);
+OFFSET_ASSERT(datEnemyAffinity, despairAffinity, 36);
+OFFSET_ASSERT(datEnemyAffinity, brainwashAffinity, 38);
 
 /// Size 0x2C.
 typedef struct datEnemyAi_tag
@@ -261,6 +331,56 @@ OFFSET_ASSERT(datGunTable, iceCamoAccuracy1, 124);
 OFFSET_ASSERT(datGunTable, iceCamoRounds1, 126);
 OFFSET_ASSERT(datGunTable, iceCamoEffect, 128);
 OFFSET_ASSERT(datGunTable, reserve82, 130);
+
+/// Size 0x2C.
+typedef struct datHpSpTable_tag
+{
+    uint16_t hpspNoneHP; ///< 0x0
+    uint16_t hpspNoneSP; ///< 0x2
+    uint16_t hpspJokerHP; ///< 0x4
+    uint16_t hpspJokerSP; ///< 0x6
+    uint16_t hpspRyujiHP; ///< 0x8
+    uint16_t hpspRyujiSP; ///< 0xA
+    uint16_t hpspMorganaHP; ///< 0xC
+    uint16_t hpspMorganaSP; ///< 0xE
+    uint16_t hpspAnnHP; ///< 0x10
+    uint16_t hpspAnnSP; ///< 0x12
+    uint16_t hpspYusukeHP; ///< 0x14
+    uint16_t hpspYusukeSP; ///< 0x16
+    uint16_t hpspMakotoHP; ///< 0x18
+    uint16_t hpspMakotoSP; ///< 0x1A
+    uint16_t hpspHaruHP; ///< 0x1C
+    uint16_t hpspHaruSP; ///< 0x1E
+    uint16_t hpspFutabaHP; ///< 0x20
+    uint16_t hpspFutabaSP; ///< 0x22
+    uint16_t hpspAkechiHP; ///< 0x24
+    uint16_t hpspAkechiSP; ///< 0x26
+    uint16_t hpspPadHP; ///< 0x28
+    uint16_t hpspPadSP; ///< 0x2A
+} datHpSpTable;
+SIZE_ASSERT(datHpSpTable, 44);
+OFFSET_ASSERT(datHpSpTable, hpspNoneHP, 0);
+OFFSET_ASSERT(datHpSpTable, hpspNoneSP, 2);
+OFFSET_ASSERT(datHpSpTable, hpspJokerHP, 4);
+OFFSET_ASSERT(datHpSpTable, hpspJokerSP, 6);
+OFFSET_ASSERT(datHpSpTable, hpspRyujiHP, 8);
+OFFSET_ASSERT(datHpSpTable, hpspRyujiSP, 10);
+OFFSET_ASSERT(datHpSpTable, hpspMorganaHP, 12);
+OFFSET_ASSERT(datHpSpTable, hpspMorganaSP, 14);
+OFFSET_ASSERT(datHpSpTable, hpspAnnHP, 16);
+OFFSET_ASSERT(datHpSpTable, hpspAnnSP, 18);
+OFFSET_ASSERT(datHpSpTable, hpspYusukeHP, 20);
+OFFSET_ASSERT(datHpSpTable, hpspYusukeSP, 22);
+OFFSET_ASSERT(datHpSpTable, hpspMakotoHP, 24);
+OFFSET_ASSERT(datHpSpTable, hpspMakotoSP, 26);
+OFFSET_ASSERT(datHpSpTable, hpspHaruHP, 28);
+OFFSET_ASSERT(datHpSpTable, hpspHaruSP, 30);
+OFFSET_ASSERT(datHpSpTable, hpspFutabaHP, 32);
+OFFSET_ASSERT(datHpSpTable, hpspFutabaSP, 34);
+OFFSET_ASSERT(datHpSpTable, hpspAkechiHP, 36);
+OFFSET_ASSERT(datHpSpTable, hpspAkechiSP, 38);
+OFFSET_ASSERT(datHpSpTable, hpspPadHP, 40);
+OFFSET_ASSERT(datHpSpTable, hpspPadSP, 42);
 
 /// Size 0x40.
 typedef struct datItemAccessoryTable_tag
@@ -465,6 +585,44 @@ typedef struct datNameLoadSize_tag
 } datNameLoadSize;
 SIZE_ASSERT(datNameLoadSize, 8);
 OFFSET_ASSERT(datNameLoadSize, size, 0);
+
+/// Size 0x18.
+typedef struct datNameOffsetE_tag
+{
+    s64 pOffsets; ///< 0x0
+    void *pBuf; ///< 0x8
+    s64 pOffsetsAux; ///< 0x10
+} datNameOffsetE;
+SIZE_ASSERT(datNameOffsetE, 24);
+OFFSET_ASSERT(datNameOffsetE, pOffsets, 0);
+OFFSET_ASSERT(datNameOffsetE, pBuf, 8);
+OFFSET_ASSERT(datNameOffsetE, pOffsetsAux, 16);
+
+/// Size 0x18.
+typedef struct datNameOffsetQ_tag
+{
+    s64 pOffsets; ///< 0x0
+    void *pBuf; ///< 0x8
+    s64 pOffsetsAux; ///< 0x10
+} datNameOffsetQ;
+SIZE_ASSERT(datNameOffsetQ, 24);
+OFFSET_ASSERT(datNameOffsetQ, pOffsets, 0);
+OFFSET_ASSERT(datNameOffsetQ, pBuf, 8);
+OFFSET_ASSERT(datNameOffsetQ, pOffsetsAux, 16);
+
+/// Size 0x28.
+typedef struct datNameTextEntry_tag
+{
+    s64 pText; ///< 0x0
+    u8 unk8[16]; ///< 0x8
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+} datNameTextEntry;
+SIZE_ASSERT(datNameTextEntry, 40);
+OFFSET_ASSERT(datNameTextEntry, pText, 0);
+OFFSET_ASSERT(datNameTextEntry, unk8, 8);
+OFFSET_ASSERT(datNameTextEntry, unk18, 24);
+OFFSET_ASSERT(datNameTextEntry, unk20, 32);
 
 /// Size 0x30.
 typedef struct datNormalSkillTable_tag
@@ -976,6 +1134,58 @@ typedef struct datPlayerCameraTable_tag
 SIZE_ASSERT(datPlayerCameraTable, 648);
 OFFSET_ASSERT(datPlayerCameraTable, target, 0);
 
+/// Size 0x30.
+typedef struct datPlayerStat_tag
+{
+    s16 unk0; ///< 0x0
+    s16 unk2; ///< 0x2
+    s16 unk4; ///< 0x4
+    s16 unk6; ///< 0x6
+    s16 unk8; ///< 0x8
+    s16 unka; ///< 0xA
+    s16 unkc; ///< 0xC
+    s16 unke; ///< 0xE
+    s16 unk10; ///< 0x10
+    s16 unk12; ///< 0x12
+    s16 unk14; ///< 0x14
+    s16 unk16; ///< 0x16
+    s16 unk18; ///< 0x18
+    s16 unk1a; ///< 0x1A
+    s16 unk1c; ///< 0x1C
+    s16 unk1e; ///< 0x1E
+    s16 unk20; ///< 0x20
+    s16 unk22; ///< 0x22
+    s16 unk24; ///< 0x24
+    s16 unk26; ///< 0x26
+    s16 unk28; ///< 0x28
+    s16 unk2a; ///< 0x2A
+    u8 unk2c[4]; ///< 0x2C
+} datPlayerStat;
+SIZE_ASSERT(datPlayerStat, 48);
+OFFSET_ASSERT(datPlayerStat, unk0, 0);
+OFFSET_ASSERT(datPlayerStat, unk2, 2);
+OFFSET_ASSERT(datPlayerStat, unk4, 4);
+OFFSET_ASSERT(datPlayerStat, unk6, 6);
+OFFSET_ASSERT(datPlayerStat, unk8, 8);
+OFFSET_ASSERT(datPlayerStat, unka, 10);
+OFFSET_ASSERT(datPlayerStat, unkc, 12);
+OFFSET_ASSERT(datPlayerStat, unke, 14);
+OFFSET_ASSERT(datPlayerStat, unk10, 16);
+OFFSET_ASSERT(datPlayerStat, unk12, 18);
+OFFSET_ASSERT(datPlayerStat, unk14, 20);
+OFFSET_ASSERT(datPlayerStat, unk16, 22);
+OFFSET_ASSERT(datPlayerStat, unk18, 24);
+OFFSET_ASSERT(datPlayerStat, unk1a, 26);
+OFFSET_ASSERT(datPlayerStat, unk1c, 28);
+OFFSET_ASSERT(datPlayerStat, unk1e, 30);
+OFFSET_ASSERT(datPlayerStat, unk20, 32);
+OFFSET_ASSERT(datPlayerStat, unk22, 34);
+OFFSET_ASSERT(datPlayerStat, unk24, 36);
+OFFSET_ASSERT(datPlayerStat, unk26, 38);
+OFFSET_ASSERT(datPlayerStat, unk28, 40);
+OFFSET_ASSERT(datPlayerStat, unk2a, 42);
+OFFSET_ASSERT(datPlayerStat, unk2c, 44);
+
 /// Size 0x194.
 typedef struct datPlayerVisualTable_tag
 {
@@ -1011,6 +1221,66 @@ OFFSET_ASSERT(datSkillTable, type, 1);
 OFFSET_ASSERT(datSkillTable, inheritableSkill, 2);
 OFFSET_ASSERT(datSkillTable, reserve3, 3);
 OFFSET_ASSERT(datSkillTable, rawValue, 4);
+
+/// Size 0x40.
+typedef struct datTableCodeDefault_tag
+{
+    s16 unk0; ///< 0x0
+    u8 unk2[4]; ///< 0x2
+    s16 unk6; ///< 0x6
+    u8 unk8[4]; ///< 0x8
+    s16 unkc; ///< 0xC
+    u8 unke[4]; ///< 0xE
+    s16 unk12; ///< 0x12
+    u8 unk14[4]; ///< 0x14
+    s16 unk18; ///< 0x18
+    u8 unk1a[4]; ///< 0x1A
+    s16 unk1e; ///< 0x1E
+    u8 unk20[4]; ///< 0x20
+    s16 unk24; ///< 0x24
+    u8 unk26[4]; ///< 0x26
+    s16 unk2a; ///< 0x2A
+    u8 unk2c[4]; ///< 0x2C
+    s16 unk30; ///< 0x30
+    u8 unk32[4]; ///< 0x32
+    s16 unk36; ///< 0x36
+    u8 unk38[4]; ///< 0x38
+    s16 unk3c; ///< 0x3C
+    u8 unk3e[2]; ///< 0x3E
+} datTableCodeDefault;
+SIZE_ASSERT(datTableCodeDefault, 64);
+OFFSET_ASSERT(datTableCodeDefault, unk0, 0);
+OFFSET_ASSERT(datTableCodeDefault, unk2, 2);
+OFFSET_ASSERT(datTableCodeDefault, unk6, 6);
+OFFSET_ASSERT(datTableCodeDefault, unk8, 8);
+OFFSET_ASSERT(datTableCodeDefault, unkc, 12);
+OFFSET_ASSERT(datTableCodeDefault, unke, 14);
+OFFSET_ASSERT(datTableCodeDefault, unk12, 18);
+OFFSET_ASSERT(datTableCodeDefault, unk14, 20);
+OFFSET_ASSERT(datTableCodeDefault, unk18, 24);
+OFFSET_ASSERT(datTableCodeDefault, unk1a, 26);
+OFFSET_ASSERT(datTableCodeDefault, unk1e, 30);
+OFFSET_ASSERT(datTableCodeDefault, unk20, 32);
+OFFSET_ASSERT(datTableCodeDefault, unk24, 36);
+OFFSET_ASSERT(datTableCodeDefault, unk26, 38);
+OFFSET_ASSERT(datTableCodeDefault, unk2a, 42);
+OFFSET_ASSERT(datTableCodeDefault, unk2c, 44);
+OFFSET_ASSERT(datTableCodeDefault, unk30, 48);
+OFFSET_ASSERT(datTableCodeDefault, unk32, 50);
+OFFSET_ASSERT(datTableCodeDefault, unk36, 54);
+OFFSET_ASSERT(datTableCodeDefault, unk38, 56);
+OFFSET_ASSERT(datTableCodeDefault, unk3c, 60);
+OFFSET_ASSERT(datTableCodeDefault, unk3e, 62);
+
+/// Size 0x10.
+typedef struct datTableDataPair_tag
+{
+    s64 pData; ///< 0x0
+    s64 pOffsets; ///< 0x8
+} datTableDataPair;
+SIZE_ASSERT(datTableDataPair, 16);
+OFFSET_ASSERT(datTableDataPair, pData, 0);
+OFFSET_ASSERT(datTableDataPair, pOffsets, 8);
 
 /// Size 0x10.
 typedef struct datTableFindResult_tag
@@ -1073,6 +1343,162 @@ OFFSET_ASSERT(datTablePersonaResult, unk2, 2);
 OFFSET_ASSERT(datTablePersonaResult, rate, 4);
 OFFSET_ASSERT(datTablePersonaResult, unk8, 8);
 OFFSET_ASSERT(datTablePersonaResult, scale, 12);
+
+/// Size 0xF0.
+typedef struct datTableSlotDefault_tag
+{
+    s32 unk0; ///< 0x0
+    s32 unk4; ///< 0x4
+    s32 unk8; ///< 0x8
+    s16 unkc; ///< 0xC
+    u8 unke[2]; ///< 0xE
+    s32 unk10; ///< 0x10
+    s32 unk14; ///< 0x14
+    s32 unk18; ///< 0x18
+    s16 unk1c; ///< 0x1C
+    u8 unk1e[2]; ///< 0x1E
+    s32 unk20; ///< 0x20
+    s32 unk24; ///< 0x24
+    s32 unk28; ///< 0x28
+    s16 unk2c; ///< 0x2C
+    u8 unk2e[2]; ///< 0x2E
+    s32 unk30; ///< 0x30
+    s32 unk34; ///< 0x34
+    s32 unk38; ///< 0x38
+    s16 unk3c; ///< 0x3C
+    u8 unk3e[2]; ///< 0x3E
+    s32 unk40; ///< 0x40
+    s32 unk44; ///< 0x44
+    s32 unk48; ///< 0x48
+    s16 unk4c; ///< 0x4C
+    u8 unk4e[2]; ///< 0x4E
+    s32 unk50; ///< 0x50
+    s32 unk54; ///< 0x54
+    s32 unk58; ///< 0x58
+    s16 unk5c; ///< 0x5C
+    u8 unk5e[2]; ///< 0x5E
+    s32 unk60; ///< 0x60
+    s32 unk64; ///< 0x64
+    s32 unk68; ///< 0x68
+    s16 unk6c; ///< 0x6C
+    u8 unk6e[2]; ///< 0x6E
+    s32 unk70; ///< 0x70
+    s32 unk74; ///< 0x74
+    s32 unk78; ///< 0x78
+    s16 unk7c; ///< 0x7C
+    u8 unk7e[2]; ///< 0x7E
+    s32 unk80; ///< 0x80
+    s32 unk84; ///< 0x84
+    s32 unk88; ///< 0x88
+    s16 unk8c; ///< 0x8C
+    u8 unk8e[2]; ///< 0x8E
+    s32 unk90; ///< 0x90
+    s32 unk94; ///< 0x94
+    s32 unk98; ///< 0x98
+    s16 unk9c; ///< 0x9C
+    u8 unk9e[2]; ///< 0x9E
+    s32 unka0; ///< 0xA0
+    s32 unka4; ///< 0xA4
+    s32 unka8; ///< 0xA8
+    s16 unkac; ///< 0xAC
+    u8 unkae[2]; ///< 0xAE
+    s32 unkb0; ///< 0xB0
+    s32 unkb4; ///< 0xB4
+    s32 unkb8; ///< 0xB8
+    s16 unkbc; ///< 0xBC
+    u8 unkbe[2]; ///< 0xBE
+    s32 unkc0; ///< 0xC0
+    s32 unkc4; ///< 0xC4
+    s32 unkc8; ///< 0xC8
+    s16 unkcc; ///< 0xCC
+    u8 unkce[2]; ///< 0xCE
+    s32 unkd0; ///< 0xD0
+    s32 unkd4; ///< 0xD4
+    s32 unkd8; ///< 0xD8
+    s16 unkdc; ///< 0xDC
+    u8 unkde[2]; ///< 0xDE
+    s32 unke0; ///< 0xE0
+    s32 unke4; ///< 0xE4
+    s32 unke8; ///< 0xE8
+    s16 unkec; ///< 0xEC
+    u8 unkee[2]; ///< 0xEE
+} datTableSlotDefault;
+SIZE_ASSERT(datTableSlotDefault, 240);
+OFFSET_ASSERT(datTableSlotDefault, unk0, 0);
+OFFSET_ASSERT(datTableSlotDefault, unk4, 4);
+OFFSET_ASSERT(datTableSlotDefault, unk8, 8);
+OFFSET_ASSERT(datTableSlotDefault, unkc, 12);
+OFFSET_ASSERT(datTableSlotDefault, unke, 14);
+OFFSET_ASSERT(datTableSlotDefault, unk10, 16);
+OFFSET_ASSERT(datTableSlotDefault, unk14, 20);
+OFFSET_ASSERT(datTableSlotDefault, unk18, 24);
+OFFSET_ASSERT(datTableSlotDefault, unk1c, 28);
+OFFSET_ASSERT(datTableSlotDefault, unk1e, 30);
+OFFSET_ASSERT(datTableSlotDefault, unk20, 32);
+OFFSET_ASSERT(datTableSlotDefault, unk24, 36);
+OFFSET_ASSERT(datTableSlotDefault, unk28, 40);
+OFFSET_ASSERT(datTableSlotDefault, unk2c, 44);
+OFFSET_ASSERT(datTableSlotDefault, unk2e, 46);
+OFFSET_ASSERT(datTableSlotDefault, unk30, 48);
+OFFSET_ASSERT(datTableSlotDefault, unk34, 52);
+OFFSET_ASSERT(datTableSlotDefault, unk38, 56);
+OFFSET_ASSERT(datTableSlotDefault, unk3c, 60);
+OFFSET_ASSERT(datTableSlotDefault, unk3e, 62);
+OFFSET_ASSERT(datTableSlotDefault, unk40, 64);
+OFFSET_ASSERT(datTableSlotDefault, unk44, 68);
+OFFSET_ASSERT(datTableSlotDefault, unk48, 72);
+OFFSET_ASSERT(datTableSlotDefault, unk4c, 76);
+OFFSET_ASSERT(datTableSlotDefault, unk4e, 78);
+OFFSET_ASSERT(datTableSlotDefault, unk50, 80);
+OFFSET_ASSERT(datTableSlotDefault, unk54, 84);
+OFFSET_ASSERT(datTableSlotDefault, unk58, 88);
+OFFSET_ASSERT(datTableSlotDefault, unk5c, 92);
+OFFSET_ASSERT(datTableSlotDefault, unk5e, 94);
+OFFSET_ASSERT(datTableSlotDefault, unk60, 96);
+OFFSET_ASSERT(datTableSlotDefault, unk64, 100);
+OFFSET_ASSERT(datTableSlotDefault, unk68, 104);
+OFFSET_ASSERT(datTableSlotDefault, unk6c, 108);
+OFFSET_ASSERT(datTableSlotDefault, unk6e, 110);
+OFFSET_ASSERT(datTableSlotDefault, unk70, 112);
+OFFSET_ASSERT(datTableSlotDefault, unk74, 116);
+OFFSET_ASSERT(datTableSlotDefault, unk78, 120);
+OFFSET_ASSERT(datTableSlotDefault, unk7c, 124);
+OFFSET_ASSERT(datTableSlotDefault, unk7e, 126);
+OFFSET_ASSERT(datTableSlotDefault, unk80, 128);
+OFFSET_ASSERT(datTableSlotDefault, unk84, 132);
+OFFSET_ASSERT(datTableSlotDefault, unk88, 136);
+OFFSET_ASSERT(datTableSlotDefault, unk8c, 140);
+OFFSET_ASSERT(datTableSlotDefault, unk8e, 142);
+OFFSET_ASSERT(datTableSlotDefault, unk90, 144);
+OFFSET_ASSERT(datTableSlotDefault, unk94, 148);
+OFFSET_ASSERT(datTableSlotDefault, unk98, 152);
+OFFSET_ASSERT(datTableSlotDefault, unk9c, 156);
+OFFSET_ASSERT(datTableSlotDefault, unk9e, 158);
+OFFSET_ASSERT(datTableSlotDefault, unka0, 160);
+OFFSET_ASSERT(datTableSlotDefault, unka4, 164);
+OFFSET_ASSERT(datTableSlotDefault, unka8, 168);
+OFFSET_ASSERT(datTableSlotDefault, unkac, 172);
+OFFSET_ASSERT(datTableSlotDefault, unkae, 174);
+OFFSET_ASSERT(datTableSlotDefault, unkb0, 176);
+OFFSET_ASSERT(datTableSlotDefault, unkb4, 180);
+OFFSET_ASSERT(datTableSlotDefault, unkb8, 184);
+OFFSET_ASSERT(datTableSlotDefault, unkbc, 188);
+OFFSET_ASSERT(datTableSlotDefault, unkbe, 190);
+OFFSET_ASSERT(datTableSlotDefault, unkc0, 192);
+OFFSET_ASSERT(datTableSlotDefault, unkc4, 196);
+OFFSET_ASSERT(datTableSlotDefault, unkc8, 200);
+OFFSET_ASSERT(datTableSlotDefault, unkcc, 204);
+OFFSET_ASSERT(datTableSlotDefault, unkce, 206);
+OFFSET_ASSERT(datTableSlotDefault, unkd0, 208);
+OFFSET_ASSERT(datTableSlotDefault, unkd4, 212);
+OFFSET_ASSERT(datTableSlotDefault, unkd8, 216);
+OFFSET_ASSERT(datTableSlotDefault, unkdc, 220);
+OFFSET_ASSERT(datTableSlotDefault, unkde, 222);
+OFFSET_ASSERT(datTableSlotDefault, unke0, 224);
+OFFSET_ASSERT(datTableSlotDefault, unke4, 228);
+OFFSET_ASSERT(datTableSlotDefault, unke8, 232);
+OFFSET_ASSERT(datTableSlotDefault, unkec, 236);
+OFFSET_ASSERT(datTableSlotDefault, unkee, 238);
 
 /// Size 0x8.
 typedef struct datTableTalkInfo_tag
@@ -1232,6 +1658,66 @@ OFFSET_ASSERT(datTechnicalTable, technicalMult, 28);
 OFFSET_ASSERT(datTechnicalTable, reserve20, 32);
 OFFSET_ASSERT(datTechnicalTable, requiresKnowingTheHeart, 36);
 
+/// Size 0x6.
+typedef struct datUnitVisualIndexTable_tag
+{
+    uint16_t personaIndex; ///< 0x0
+    uint16_t modelIndex; ///< 0x2
+    uint16_t modelVariant; ///< 0x4
+} datUnitVisualIndexTable;
+SIZE_ASSERT(datUnitVisualIndexTable, 6);
+OFFSET_ASSERT(datUnitVisualIndexTable, personaIndex, 0);
+OFFSET_ASSERT(datUnitVisualIndexTable, modelIndex, 2);
+OFFSET_ASSERT(datUnitVisualIndexTable, modelVariant, 4);
+
+/// Size 0x30.
+typedef struct fldGameSaveSlot_tag
+{
+    s32 slotIndex; ///< 0x0
+    s32 slotVersion; ///< 0x4
+    s32 slotSize; ///< 0x8
+    s32 slotCrc; ///< 0xC
+    s32 slotFlags; ///< 0x10
+    s32 slotPlayTime; ///< 0x14
+    s32 slotLevel; ///< 0x18
+    s32 slotMoney; ///< 0x1C
+    s32 slotRank; ///< 0x20
+    s32 slotYear; ///< 0x24
+    s32 slotMonth; ///< 0x28
+    s32 slotDay; ///< 0x2C
+} fldGameSaveSlot;
+SIZE_ASSERT(fldGameSaveSlot, 48);
+OFFSET_ASSERT(fldGameSaveSlot, slotIndex, 0);
+OFFSET_ASSERT(fldGameSaveSlot, slotVersion, 4);
+OFFSET_ASSERT(fldGameSaveSlot, slotSize, 8);
+OFFSET_ASSERT(fldGameSaveSlot, slotCrc, 12);
+OFFSET_ASSERT(fldGameSaveSlot, slotFlags, 16);
+OFFSET_ASSERT(fldGameSaveSlot, slotPlayTime, 20);
+OFFSET_ASSERT(fldGameSaveSlot, slotLevel, 24);
+OFFSET_ASSERT(fldGameSaveSlot, slotMoney, 28);
+OFFSET_ASSERT(fldGameSaveSlot, slotRank, 32);
+OFFSET_ASSERT(fldGameSaveSlot, slotYear, 36);
+OFFSET_ASSERT(fldGameSaveSlot, slotMonth, 40);
+OFFSET_ASSERT(fldGameSaveSlot, slotDay, 44);
+
+/// Size 0x18.
+typedef struct fldGameSaveTable_tag
+{
+    s32 saveId; ///< 0x0
+    s32 isUsed; ///< 0x4
+    s32 isHidden; ///< 0x8
+    s32 isLocked; ///< 0xC
+    s32 isBroken; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} fldGameSaveTable;
+SIZE_ASSERT(fldGameSaveTable, 24);
+OFFSET_ASSERT(fldGameSaveTable, saveId, 0);
+OFFSET_ASSERT(fldGameSaveTable, isUsed, 4);
+OFFSET_ASSERT(fldGameSaveTable, isHidden, 8);
+OFFSET_ASSERT(fldGameSaveTable, isLocked, 12);
+OFFSET_ASSERT(fldGameSaveTable, isBroken, 16);
+OFFSET_ASSERT(fldGameSaveTable, unk14, 20);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -1355,6 +1841,8 @@ void datExistTableLoad(s64 a1);
 s64 datNameTableLoad(s64 a1, s64 a2);
 void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor, datNameLoadSize *pSize);
 extern f32 tblCalcMagicRecovery[20];
+extern datCalcSupportTable tblCalcSupport[2];
+extern datHpSpTable tblPlayerMaxHPSP[99];
 extern datPlayerStat datPlayerStatTable;
 extern datTableSlotDefault datTableSlotDefaults;
 extern datTableCodeDefault datTableCodeDefaults;
@@ -1364,11 +1852,14 @@ extern datPersonaAllyGrowthTable tblPersonaAllyGrowth[49];
 extern datPersonaAllyExpTable tblPersonaAllyExp[9];
 extern u16 tblPersonaAffinity[464][20];
 extern datEncountEnemy tblEnemy[783];
+extern datUnitVisualIndexTable tblUnitVisualIndex[783];
+extern datEnemyAffinity btlEnemyAffinity[783];
 extern datTalkTable tblEnemyTalk[783];
 extern datSkillTable tblSkill[1056];
 extern datNormalSkillTable tblSkillNormal[800];
 extern datTechnicalTable tblSkillTechnical[17];
 extern datPersonaTraitTable tblSkillTrait[299];
+extern datAI_t datEnemyAI[783];
 extern datTechnicalTable *datSkillTechnicalTableData HIDDEN;
 extern void *datTableEntries HIDDEN;
 extern s64(*datTableGroupCompare)(u16 *, u16 *) HIDDEN;

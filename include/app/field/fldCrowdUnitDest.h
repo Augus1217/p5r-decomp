@@ -3,6 +3,32 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x28.
+typedef struct fldCrowdUnitCollis_tag
+{
+    s32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 posZ; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s32 velX; ///< 0x10
+    s32 velY; ///< 0x14
+    s32 velZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 unk20; ///< 0x20
+    f32 scale; ///< 0x24
+} fldCrowdUnitCollis;
+SIZE_ASSERT(fldCrowdUnitCollis, 40);
+OFFSET_ASSERT(fldCrowdUnitCollis, posX, 0);
+OFFSET_ASSERT(fldCrowdUnitCollis, posY, 4);
+OFFSET_ASSERT(fldCrowdUnitCollis, posZ, 8);
+OFFSET_ASSERT(fldCrowdUnitCollis, unkc, 12);
+OFFSET_ASSERT(fldCrowdUnitCollis, velX, 16);
+OFFSET_ASSERT(fldCrowdUnitCollis, velY, 20);
+OFFSET_ASSERT(fldCrowdUnitCollis, velZ, 24);
+OFFSET_ASSERT(fldCrowdUnitCollis, unk1c, 28);
+OFFSET_ASSERT(fldCrowdUnitCollis, unk20, 32);
+OFFSET_ASSERT(fldCrowdUnitCollis, scale, 36);
+
 /// Size 0x50.
 typedef struct fldCrowdUnitCtrl_tag
 {

@@ -17,6 +17,30 @@ OFFSET_ASSERT(_fclCombineWork_t, unk0, 0);
 OFFSET_ASSERT(_fclCombineWork_t, pLowSpreadWork, 72);
 OFFSET_ASSERT(_fclCombineWork_t, pListView, 80);
 
+/// Size 0x48.
+typedef struct fclCmbRootDokubouLayout_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+} fclCmbRootDokubouLayout_t;
+SIZE_ASSERT(fclCmbRootDokubouLayout_t, 72);
+OFFSET_ASSERT(fclCmbRootDokubouLayout_t, unk0, 0);
+OFFSET_ASSERT(fclCmbRootDokubouLayout_t, unk8, 8);
+OFFSET_ASSERT(fclCmbRootDokubouLayout_t, unk10, 16);
+OFFSET_ASSERT(fclCmbRootDokubouLayout_t, unk18, 24);
+OFFSET_ASSERT(fclCmbRootDokubouLayout_t, unk20, 32);
+OFFSET_ASSERT(fclCmbRootDokubouLayout_t, unk28, 40);
+OFFSET_ASSERT(fclCmbRootDokubouLayout_t, unk30, 48);
+OFFSET_ASSERT(fclCmbRootDokubouLayout_t, unk38, 56);
+OFFSET_ASSERT(fclCmbRootDokubouLayout_t, unk40, 64);
+
 /// Size 0x8.
 typedef struct fclCmbRootHelpItemRef_tag
 {

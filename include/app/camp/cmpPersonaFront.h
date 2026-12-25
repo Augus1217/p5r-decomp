@@ -657,6 +657,56 @@ OFFSET_ASSERT(cmpPersonaSlotTable, animRate, 56);
 OFFSET_ASSERT(cmpPersonaSlotTable, unk38, 60);
 OFFSET_ASSERT(cmpPersonaSlotTable, unk3c, 64);
 
+/// Size 0x8.
+typedef struct cmpQuadBaseRectPair_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+} cmpQuadBaseRectPair;
+SIZE_ASSERT(cmpQuadBaseRectPair, 8);
+OFFSET_ASSERT(cmpQuadBaseRectPair, posX, 0);
+OFFSET_ASSERT(cmpQuadBaseRectPair, posY, 4);
+
+/// Size 0x8.
+typedef struct cmpQuadCornerX2Pair_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+} cmpQuadCornerX2Pair;
+SIZE_ASSERT(cmpQuadCornerX2Pair, 8);
+OFFSET_ASSERT(cmpQuadCornerX2Pair, posX, 0);
+OFFSET_ASSERT(cmpQuadCornerX2Pair, posY, 4);
+
+/// Size 0x8.
+typedef struct cmpQuadCornerX3Pair_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+} cmpQuadCornerX3Pair;
+SIZE_ASSERT(cmpQuadCornerX3Pair, 8);
+OFFSET_ASSERT(cmpQuadCornerX3Pair, posX, 0);
+OFFSET_ASSERT(cmpQuadCornerX3Pair, posY, 4);
+
+/// Size 0x8.
+typedef struct cmpQuadCornerX4Pair_tag
+{
+    f32 posX; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} cmpQuadCornerX4Pair;
+SIZE_ASSERT(cmpQuadCornerX4Pair, 8);
+OFFSET_ASSERT(cmpQuadCornerX4Pair, posX, 0);
+OFFSET_ASSERT(cmpQuadCornerX4Pair, unk4, 4);
+
+/// Size 0x8.
+typedef struct cmpQuadCornerY4Pair_tag
+{
+    f32 posY; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} cmpQuadCornerY4Pair;
+SIZE_ASSERT(cmpQuadCornerY4Pair, 8);
+OFFSET_ASSERT(cmpQuadCornerY4Pair, posY, 0);
+OFFSET_ASSERT(cmpQuadCornerY4Pair, unk4, 4);
+
 /// Size 0x34.
 typedef struct fldCameraTarget_tag
 {

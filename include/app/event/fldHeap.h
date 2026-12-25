@@ -49,6 +49,18 @@ OFFSET_ASSERT(fldCacheBlock, savedHead, 856);
 OFFSET_ASSERT(fldCacheBlock, unk360, 864);
 OFFSET_ASSERT(fldCacheBlock, savedTail, 872);
 
+/// Size 0x10.
+typedef struct fldHeapParams_tag
+{
+    s64 heapSize; ///< 0x0
+    s32 flags; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fldHeapParams_t;
+SIZE_ASSERT(fldHeapParams_t, 16);
+OFFSET_ASSERT(fldHeapParams_t, heapSize, 0);
+OFFSET_ASSERT(fldHeapParams_t, flags, 8);
+OFFSET_ASSERT(fldHeapParams_t, unkc, 12);
+
 /// Size 0x18.
 typedef struct fldHeap_tag
 {

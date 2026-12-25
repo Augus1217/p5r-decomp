@@ -33,6 +33,14 @@ typedef struct HeapNotifierOwner_tag
 SIZE_ASSERT(HeapNotifierOwner, 8);
 OFFSET_ASSERT(HeapNotifierOwner, pLink, 0);
 
+/// Size 0x8.
+class utlFrameTimerOwnedObject_tag
+{
+public:
+    virtual ~utlFrameTimerOwnedObject_tag();
+};
+SIZE_ASSERT(utlFrameTimerOwnedObject, 8);
+
 /// Size 0x148.
 typedef struct utlFrameTimerWork_tag
 {

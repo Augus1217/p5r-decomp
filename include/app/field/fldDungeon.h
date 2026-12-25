@@ -3,6 +3,18 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
+typedef struct btlMissionAcceAuxOrder_tag
+{
+    u8 unk0[4]; ///< 0x0
+    s32 unk4; ///< 0x4
+    s64 pArray; ///< 0x8
+} btlMissionAcceAuxOrder;
+SIZE_ASSERT(btlMissionAcceAuxOrder, 16);
+OFFSET_ASSERT(btlMissionAcceAuxOrder, unk0, 0);
+OFFSET_ASSERT(btlMissionAcceAuxOrder, unk4, 4);
+OFFSET_ASSERT(btlMissionAcceAuxOrder, pArray, 8);
+
 /// Size 0x8.
 typedef struct fldBattleResultItem_tag
 {

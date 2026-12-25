@@ -5820,6 +5820,48 @@ SIZE_ASSERT(shdFadeState, 3);
 OFFSET_ASSERT(shdFadeState, unk0, 0);
 OFFSET_ASSERT(shdFadeState, state, 2);
 
+/// Size 0x40.
+typedef struct shdLineParamSet_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s32 unk38; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+} shdLineParamSet;
+SIZE_ASSERT(shdLineParamSet, 64);
+OFFSET_ASSERT(shdLineParamSet, unk0, 0);
+OFFSET_ASSERT(shdLineParamSet, unk8, 8);
+OFFSET_ASSERT(shdLineParamSet, unk10, 16);
+OFFSET_ASSERT(shdLineParamSet, unk18, 24);
+OFFSET_ASSERT(shdLineParamSet, unk20, 32);
+OFFSET_ASSERT(shdLineParamSet, unk28, 40);
+OFFSET_ASSERT(shdLineParamSet, unk30, 48);
+OFFSET_ASSERT(shdLineParamSet, unk38, 56);
+OFFSET_ASSERT(shdLineParamSet, unk3c, 60);
+
+/// Size 0x28.
+typedef struct shdMouseSwitchSet_tag
+{
+    u8 isEnabled; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+} shdMouseSwitchSet;
+SIZE_ASSERT(shdMouseSwitchSet, 40);
+OFFSET_ASSERT(shdMouseSwitchSet, isEnabled, 0);
+OFFSET_ASSERT(shdMouseSwitchSet, unk1, 1);
+OFFSET_ASSERT(shdMouseSwitchSet, unk8, 8);
+OFFSET_ASSERT(shdMouseSwitchSet, unk10, 16);
+OFFSET_ASSERT(shdMouseSwitchSet, unk18, 24);
+OFFSET_ASSERT(shdMouseSwitchSet, unk20, 32);
+
 /// Size 0x2C.
 typedef struct shdPanelDrawParam0_tag
 {
@@ -6193,6 +6235,34 @@ OFFSET_ASSERT(shdPersonaBurstEffectHandle, minSize, 10632);
 OFFSET_ASSERT(shdPersonaBurstEffectHandle, maxSize, 10640);
 OFFSET_ASSERT(shdPersonaBurstEffectHandle, duration, 10648);
 
+/// Size 0x18.
+typedef struct shdPersonaCardPathEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} shdPersonaCardPathEntry;
+SIZE_ASSERT(shdPersonaCardPathEntry, 24);
+OFFSET_ASSERT(shdPersonaCardPathEntry, unk0, 0);
+OFFSET_ASSERT(shdPersonaCardPathEntry, unk8, 8);
+OFFSET_ASSERT(shdPersonaCardPathEntry, unk10, 16);
+
+/// Size 0x20.
+typedef struct shdPersonaCardPathSpec_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    u8 unk18; ///< 0x18
+    u8 unk19[7]; ///< 0x19
+} shdPersonaCardPathSpec;
+SIZE_ASSERT(shdPersonaCardPathSpec, 32);
+OFFSET_ASSERT(shdPersonaCardPathSpec, unk0, 0);
+OFFSET_ASSERT(shdPersonaCardPathSpec, unk8, 8);
+OFFSET_ASSERT(shdPersonaCardPathSpec, unk10, 16);
+OFFSET_ASSERT(shdPersonaCardPathSpec, unk18, 24);
+OFFSET_ASSERT(shdPersonaCardPathSpec, unk19, 25);
+
 /// Size 0x50.
 typedef struct shdPersonaCardSeqArgA_tag
 {
@@ -6262,6 +6332,16 @@ typedef struct shdPersonaCopyTarget_tag
 SIZE_ASSERT(shdPersonaCopyTarget, 8);
 OFFSET_ASSERT(shdPersonaCopyTarget, unk0, 0);
 OFFSET_ASSERT(shdPersonaCopyTarget, targetId, 6);
+
+/// Size 0x10.
+typedef struct shdPersonaDataFileRef_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} shdPersonaDataFileRef;
+SIZE_ASSERT(shdPersonaDataFileRef, 16);
+OFFSET_ASSERT(shdPersonaDataFileRef, unk0, 0);
+OFFSET_ASSERT(shdPersonaDataFileRef, unk8, 8);
 
 /// Size 0x20.
 typedef struct shdPersonaDispControlHandle_tag
@@ -6768,6 +6848,18 @@ OFFSET_ASSERT(shdPersonaEffectUpdateParam0, loopTime, 13652);
 OFFSET_ASSERT(shdPersonaEffectUpdateParam0, pulseTime, 13656);
 OFFSET_ASSERT(shdPersonaEffectUpdateParam0, sinTime, 13660);
 OFFSET_ASSERT(shdPersonaEffectUpdateParam0, blinkTime, 13664);
+
+/// Size 0x18.
+typedef struct shdPersonaEnemyDataPathEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} shdPersonaEnemyDataPathEntry;
+SIZE_ASSERT(shdPersonaEnemyDataPathEntry, 24);
+OFFSET_ASSERT(shdPersonaEnemyDataPathEntry, unk0, 0);
+OFFSET_ASSERT(shdPersonaEnemyDataPathEntry, unk8, 8);
+OFFSET_ASSERT(shdPersonaEnemyDataPathEntry, unk10, 16);
 
 /// Size 0x3E68.
 typedef struct shdPersonaFadeAnimData_tag
@@ -7624,6 +7716,20 @@ SIZE_ASSERT(shdPersonaShadowHandle, 80);
 OFFSET_ASSERT(shdPersonaShadowHandle, unk0, 0);
 OFFSET_ASSERT(shdPersonaShadowHandle, pState, 72);
 
+/// Size 0x20.
+typedef struct shdPersonaSkillAddSelInit_tag
+{
+    s64 pTask; ///< 0x0
+    s64 flags; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+} shdPersonaSkillAddSelInit_t;
+SIZE_ASSERT(shdPersonaSkillAddSelInit_t, 32);
+OFFSET_ASSERT(shdPersonaSkillAddSelInit_t, pTask, 0);
+OFFSET_ASSERT(shdPersonaSkillAddSelInit_t, flags, 8);
+OFFSET_ASSERT(shdPersonaSkillAddSelInit_t, unk10, 16);
+OFFSET_ASSERT(shdPersonaSkillAddSelInit_t, unk18, 24);
+
 /// Size 0x10.
 typedef struct shdPersonaSkillAddSelParam_tag
 {
@@ -8046,6 +8152,30 @@ typedef struct shdPersonaSparkleFlag_tag
 SIZE_ASSERT(shdPersonaSparkleFlag, 1);
 OFFSET_ASSERT(shdPersonaSparkleFlag, flags, 0);
 
+/// Size 0x10.
+typedef struct shdPersonaSparkleRowEx_tag
+{
+    s64 unk0; ///< 0x0
+    s32 unk8; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} shdPersonaSparkleRowEx;
+SIZE_ASSERT(shdPersonaSparkleRowEx, 16);
+OFFSET_ASSERT(shdPersonaSparkleRowEx, unk0, 0);
+OFFSET_ASSERT(shdPersonaSparkleRowEx, unk8, 8);
+OFFSET_ASSERT(shdPersonaSparkleRowEx, unkc, 12);
+
+/// Size 0x10.
+typedef struct shdPersonaSparkleRow_tag
+{
+    s64 unk0; ///< 0x0
+    s32 unk8; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} shdPersonaSparkleRow;
+SIZE_ASSERT(shdPersonaSparkleRow, 16);
+OFFSET_ASSERT(shdPersonaSparkleRow, unk0, 0);
+OFFSET_ASSERT(shdPersonaSparkleRow, unk8, 8);
+OFFSET_ASSERT(shdPersonaSparkleRow, unkc, 12);
+
 /// Size 0x158.
 typedef struct shdPersonaSpiralParticle_tag
 {
@@ -8234,6 +8364,16 @@ OFFSET_ASSERT(shdPersonaStatusDispWork, ctrlFlags, 11012);
 OFFSET_ASSERT(shdPersonaStatusDispWork, unk2b06, 11014);
 OFFSET_ASSERT(shdPersonaStatusDispWork, scale, 11148);
 
+/// Size 0x10.
+typedef struct shdPersonaStatusDrawArgs_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} shdPersonaStatusDrawArgs;
+SIZE_ASSERT(shdPersonaStatusDrawArgs, 16);
+OFFSET_ASSERT(shdPersonaStatusDrawArgs, unk0, 0);
+OFFSET_ASSERT(shdPersonaStatusDrawArgs, unk8, 8);
+
 /// Size 0x158.
 typedef struct shdSlotDrawParam5_tag
 {
@@ -8319,6 +8459,16 @@ OFFSET_ASSERT(shdPersonaStatusDrawParam0, slotDraw, 9320);
 OFFSET_ASSERT(shdPersonaStatusDrawParam0, unk25c0, 9664);
 OFFSET_ASSERT(shdPersonaStatusDrawParam0, cosVal, 9672);
 OFFSET_ASSERT(shdPersonaStatusDrawParam0, sinVal, 9676);
+
+/// Size 0x10.
+typedef struct shdPersonaStatusDrawSlot_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} shdPersonaStatusDrawSlot;
+SIZE_ASSERT(shdPersonaStatusDrawSlot, 16);
+OFFSET_ASSERT(shdPersonaStatusDrawSlot, unk0, 0);
+OFFSET_ASSERT(shdPersonaStatusDrawSlot, unk8, 8);
 
 /// Size 0x3858.
 typedef struct shdPersonaStatusDrawWork_tag
@@ -11176,6 +11326,28 @@ OFFSET_ASSERT(shdPrimBuffer, scaleY, 7724);
 OFFSET_ASSERT(shdPrimBuffer, unk1e30, 7728);
 OFFSET_ASSERT(shdPrimBuffer, unk1e40, 7744);
 OFFSET_ASSERT(shdPrimBuffer, unk1e44, 7748);
+
+/// Size 0x20.
+typedef struct shdRectCorners_tag
+{
+    f32 rectX0; ///< 0x0
+    f32 rectY0; ///< 0x4
+    f32 rectX1; ///< 0x8
+    f32 rectY1; ///< 0xC
+    f32 rectX2; ///< 0x10
+    f32 rectY2; ///< 0x14
+    f32 rectX3; ///< 0x18
+    f32 rectY3; ///< 0x1C
+} shdRectCorners;
+SIZE_ASSERT(shdRectCorners, 32);
+OFFSET_ASSERT(shdRectCorners, rectX0, 0);
+OFFSET_ASSERT(shdRectCorners, rectY0, 4);
+OFFSET_ASSERT(shdRectCorners, rectX1, 8);
+OFFSET_ASSERT(shdRectCorners, rectY1, 12);
+OFFSET_ASSERT(shdRectCorners, rectX2, 16);
+OFFSET_ASSERT(shdRectCorners, rectY2, 20);
+OFFSET_ASSERT(shdRectCorners, rectX3, 24);
+OFFSET_ASSERT(shdRectCorners, rectY3, 28);
 
 /// Size 0x1368.
 typedef struct shdSkillDetailDrawParam1_tag

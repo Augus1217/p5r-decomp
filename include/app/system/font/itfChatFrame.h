@@ -88,6 +88,18 @@ OFFSET_ASSERT(cmpChatListPersonaView, unk10, 16);
 OFFSET_ASSERT(cmpChatListPersonaView, unk11, 17);
 OFFSET_ASSERT(cmpChatListPersonaView, slot, 192);
 
+/// Size 0x18.
+typedef struct cmpChatListRecord_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} cmpChatListRecord;
+SIZE_ASSERT(cmpChatListRecord, 24);
+OFFSET_ASSERT(cmpChatListRecord, unk0, 0);
+OFFSET_ASSERT(cmpChatListRecord, unk8, 8);
+OFFSET_ASSERT(cmpChatListRecord, unk10, 16);
+
 /// Size 0x68.
 typedef struct cmpChatListRefs_tag
 {
@@ -161,6 +173,44 @@ OFFSET_ASSERT(cmpProcCloseMenu, pRefSlot, 72);
 OFFSET_ASSERT(cmpProcCloseMenu, pViewItems, 80);
 OFFSET_ASSERT(cmpProcCloseMenu, pFrameRef, 88);
 OFFSET_ASSERT(cmpProcCloseMenu, pItemsRef, 96);
+
+/// Size 0x80.
+typedef struct fldChatListDrawParam_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s64 unk50; ///< 0x50
+    s64 unk58; ///< 0x58
+    s64 unk60; ///< 0x60
+    s64 unk68; ///< 0x68
+    s64 unk70; ///< 0x70
+    s64 unk78; ///< 0x78
+} fldChatListDrawParam;
+SIZE_ASSERT(fldChatListDrawParam, 128);
+OFFSET_ASSERT(fldChatListDrawParam, unk0, 0);
+OFFSET_ASSERT(fldChatListDrawParam, unk8, 8);
+OFFSET_ASSERT(fldChatListDrawParam, unk10, 16);
+OFFSET_ASSERT(fldChatListDrawParam, unk18, 24);
+OFFSET_ASSERT(fldChatListDrawParam, unk20, 32);
+OFFSET_ASSERT(fldChatListDrawParam, unk28, 40);
+OFFSET_ASSERT(fldChatListDrawParam, unk30, 48);
+OFFSET_ASSERT(fldChatListDrawParam, unk38, 56);
+OFFSET_ASSERT(fldChatListDrawParam, unk40, 64);
+OFFSET_ASSERT(fldChatListDrawParam, unk48, 72);
+OFFSET_ASSERT(fldChatListDrawParam, unk50, 80);
+OFFSET_ASSERT(fldChatListDrawParam, unk58, 88);
+OFFSET_ASSERT(fldChatListDrawParam, unk60, 96);
+OFFSET_ASSERT(fldChatListDrawParam, unk68, 104);
+OFFSET_ASSERT(fldChatListDrawParam, unk70, 112);
+OFFSET_ASSERT(fldChatListDrawParam, unk78, 120);
 
 /// Size 0x8.
 typedef struct itfChatListSlot_tag

@@ -50,6 +50,76 @@ OFFSET_ASSERT(itfMsgProcMsgSimpleWork_t, timerEntry, 3560);
 OFFSET_ASSERT(itfMsgProcMsgSimpleWork_t, selectData, 3592);
 OFFSET_ASSERT(itfMsgProcMsgSimpleWork_t, num, 5868);
 
+/// Size 0x8.
+typedef struct itfMesBaseOffset_tag
+{
+    f32 offsetX; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} itfMesBaseOffset;
+SIZE_ASSERT(itfMesBaseOffset, 8);
+OFFSET_ASSERT(itfMesBaseOffset, offsetX, 0);
+OFFSET_ASSERT(itfMesBaseOffset, unk4, 4);
+
+/// Size 0x8.
+typedef struct itfMesCursorPos_tag
+{
+    f32 pos; ///< 0x0
+    f32 posY; ///< 0x4
+} itfMesCursorPos;
+SIZE_ASSERT(itfMesCursorPos, 8);
+OFFSET_ASSERT(itfMesCursorPos, pos, 0);
+OFFSET_ASSERT(itfMesCursorPos, posY, 4);
+
+/// Size 0x8.
+typedef struct itfMesManagerBaseXValue_tag
+{
+    f32 value; ///< 0x0
+    f32 baseX; ///< 0x4
+} itfMesManagerBaseXValue;
+SIZE_ASSERT(itfMesManagerBaseXValue, 8);
+OFFSET_ASSERT(itfMesManagerBaseXValue, value, 0);
+OFFSET_ASSERT(itfMesManagerBaseXValue, baseX, 4);
+
+/// Size 0x8.
+typedef struct itfMesManagerBaseYValue_tag
+{
+    f32 value; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} itfMesManagerBaseYValue;
+SIZE_ASSERT(itfMesManagerBaseYValue, 8);
+OFFSET_ASSERT(itfMesManagerBaseYValue, value, 0);
+OFFSET_ASSERT(itfMesManagerBaseYValue, unk4, 4);
+
+/// Size 0x8.
+typedef struct itfMesManagerOffsetYValue_tag
+{
+    f32 value; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} itfMesManagerOffsetYValue;
+SIZE_ASSERT(itfMesManagerOffsetYValue, 8);
+OFFSET_ASSERT(itfMesManagerOffsetYValue, value, 0);
+OFFSET_ASSERT(itfMesManagerOffsetYValue, unk4, 4);
+
+/// Size 0x8.
+typedef struct itfMesScaleX_tag
+{
+    f32 scale; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} itfMesScaleX;
+SIZE_ASSERT(itfMesScaleX, 8);
+OFFSET_ASSERT(itfMesScaleX, scale, 0);
+OFFSET_ASSERT(itfMesScaleX, unk4, 4);
+
+/// Size 0x8.
+typedef struct itfMesScaleY_tag
+{
+    f32 scale; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} itfMesScaleY;
+SIZE_ASSERT(itfMesScaleY, 8);
+OFFSET_ASSERT(itfMesScaleY, scale, 0);
+OFFSET_ASSERT(itfMesScaleY, unk4, 4);
+
 /// Size 0x26A4.
 typedef struct itfMsgProcWindowSimpleWork_tag
 {

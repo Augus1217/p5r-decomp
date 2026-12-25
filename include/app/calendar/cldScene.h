@@ -15,6 +15,30 @@ OFFSET_ASSERT(cldCloudScene, state, 0);
 OFFSET_ASSERT(cldCloudScene, unk4, 4);
 OFFSET_ASSERT(cldCloudScene, pSprite, 24);
 
+/// Size 0x8.
+typedef struct cldCursorPos_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+} cldCursorPos;
+SIZE_ASSERT(cldCursorPos, 8);
+OFFSET_ASSERT(cldCursorPos, posX, 0);
+OFFSET_ASSERT(cldCursorPos, posY, 4);
+
+/// Size 0x18.
+typedef struct cldDayChangeData_tag
+{
+    s32 state; ///< 0x0
+    s32 countdown; ///< 0x4
+    s32 unk8; ///< 0x8
+    u8 unkc[12]; ///< 0xC
+} cldDayChangeData_t;
+SIZE_ASSERT(cldDayChangeData_t, 24);
+OFFSET_ASSERT(cldDayChangeData_t, state, 0);
+OFFSET_ASSERT(cldDayChangeData_t, countdown, 4);
+OFFSET_ASSERT(cldDayChangeData_t, unk8, 8);
+OFFSET_ASSERT(cldDayChangeData_t, unkc, 12);
+
 /// Size 0x30.
 typedef struct cldFlashState_tag
 {

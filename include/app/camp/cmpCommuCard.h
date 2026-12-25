@@ -7,6 +7,34 @@
 #include "app/camp/cmpStateBase.h"
 #include "app/camp/cmpUi.h"
 
+/// Size 0x18.
+typedef struct cmpBrokenCardPathLinks_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} cmpBrokenCardPathLinks;
+SIZE_ASSERT(cmpBrokenCardPathLinks, 24);
+OFFSET_ASSERT(cmpBrokenCardPathLinks, unk0, 0);
+OFFSET_ASSERT(cmpBrokenCardPathLinks, unk8, 8);
+OFFSET_ASSERT(cmpBrokenCardPathLinks, unk10, 16);
+
+/// Size 0x28.
+typedef struct cmpBrokenCardPath_tag
+{
+    s64 startPos; ///< 0x0
+    s64 endPos; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+} cmpBrokenCardPath;
+SIZE_ASSERT(cmpBrokenCardPath, 40);
+OFFSET_ASSERT(cmpBrokenCardPath, startPos, 0);
+OFFSET_ASSERT(cmpBrokenCardPath, endPos, 8);
+OFFSET_ASSERT(cmpBrokenCardPath, unk10, 16);
+OFFSET_ASSERT(cmpBrokenCardPath, unk18, 24);
+OFFSET_ASSERT(cmpBrokenCardPath, unk20, 32);
+
 /// Size 0x208.
 typedef struct cmpCardAnimWork_tag
 {

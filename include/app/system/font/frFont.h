@@ -212,6 +212,16 @@ OFFSET_ASSERT(frFontEntryArgs, cursor, 48);
 OFFSET_ASSERT(frFontEntryArgs, unk34, 52);
 OFFSET_ASSERT(frFontEntryArgs, color, 60);
 
+/// Size 0x10.
+typedef struct frFontExtDic_tag
+{
+    s64 pHead; ///< 0x0
+    s64 pData; ///< 0x8
+} frFontExtDic_t;
+SIZE_ASSERT(frFontExtDic_t, 16);
+OFFSET_ASSERT(frFontExtDic_t, pHead, 0);
+OFFSET_ASSERT(frFontExtDic_t, pData, 8);
+
 /// Size 0x18.
 typedef struct frFontFileHeader_tag
 {
@@ -374,6 +384,16 @@ OFFSET_ASSERT(frFontList, unk0, 0);
 OFFSET_ASSERT(frFontList, pLinkHead, 64);
 OFFSET_ASSERT(frFontList, pHeadNode, 72);
 
+/// Size 0x18.
+typedef struct frFontMenuLabelText_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[16]; ///< 0x8
+} frFontMenuLabelText;
+SIZE_ASSERT(frFontMenuLabelText, 24);
+OFFSET_ASSERT(frFontMenuLabelText, unk0, 0);
+OFFSET_ASSERT(frFontMenuLabelText, unk8, 8);
+
 /// Size 0x1C.
 typedef struct frFontMessageTable_tag
 {
@@ -383,6 +403,74 @@ typedef struct frFontMessageTable_tag
 SIZE_ASSERT(frFontMessageTable, 28);
 OFFSET_ASSERT(frFontMessageTable, unk0, 0);
 OFFSET_ASSERT(frFontMessageTable, entryNum, 24);
+
+/// Size 0x10.
+typedef struct frFontNameTableA_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} frFontNameTableA_t;
+SIZE_ASSERT(frFontNameTableA_t, 16);
+OFFSET_ASSERT(frFontNameTableA_t, unk0, 0);
+OFFSET_ASSERT(frFontNameTableA_t, unk8, 8);
+
+/// Size 0x18.
+typedef struct frFontNameTableB_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} frFontNameTableB_t;
+SIZE_ASSERT(frFontNameTableB_t, 24);
+OFFSET_ASSERT(frFontNameTableB_t, unk0, 0);
+OFFSET_ASSERT(frFontNameTableB_t, unk8, 8);
+OFFSET_ASSERT(frFontNameTableB_t, unk10, 16);
+
+/// Size 0x18.
+typedef struct frFontNameTableD_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} frFontNameTableD_t;
+SIZE_ASSERT(frFontNameTableD_t, 24);
+OFFSET_ASSERT(frFontNameTableD_t, unk0, 0);
+OFFSET_ASSERT(frFontNameTableD_t, unk8, 8);
+OFFSET_ASSERT(frFontNameTableD_t, unk10, 16);
+
+/// Size 0x18.
+typedef struct frFontNameTableG_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} frFontNameTableG_t;
+SIZE_ASSERT(frFontNameTableG_t, 24);
+OFFSET_ASSERT(frFontNameTableG_t, unk0, 0);
+OFFSET_ASSERT(frFontNameTableG_t, unk8, 8);
+OFFSET_ASSERT(frFontNameTableG_t, unk10, 16);
+
+/// Size 0x10.
+typedef struct frFontNameTableH_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} frFontNameTableH_t;
+SIZE_ASSERT(frFontNameTableH_t, 16);
+OFFSET_ASSERT(frFontNameTableH_t, unk0, 0);
+OFFSET_ASSERT(frFontNameTableH_t, unk8, 8);
+
+/// Size 0x18.
+typedef struct frFontNameTableI_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} frFontNameTableI_t;
+SIZE_ASSERT(frFontNameTableI_t, 24);
+OFFSET_ASSERT(frFontNameTableI_t, unk0, 0);
+OFFSET_ASSERT(frFontNameTableI_t, unk8, 8);
+OFFSET_ASSERT(frFontNameTableI_t, unk10, 16);
 
 /// Size 0x40.
 typedef struct frFontOutput_tag
@@ -488,6 +576,16 @@ OFFSET_ASSERT(frFontRequestHandle, pNext, 56);
 OFFSET_ASSERT(frFontRequestHandle, unk40, 64);
 OFFSET_ASSERT(frFontRequestHandle, state, 100);
 
+/// Size 0x18.
+typedef struct frFontScriptOpText_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[16]; ///< 0x8
+} frFontScriptOpText;
+SIZE_ASSERT(frFontScriptOpText, 24);
+OFFSET_ASSERT(frFontScriptOpText, unk0, 0);
+OFFSET_ASSERT(frFontScriptOpText, unk8, 8);
+
 /// Size 0x38.
 typedef struct frFontScriptReader_tag
 {
@@ -520,6 +618,16 @@ OFFSET_ASSERT(frFontSearchParam, pFont, 32);
 OFFSET_ASSERT(frFontSearchParam, unk28, 40);
 OFFSET_ASSERT(frFontSearchParam, flags, 48);
 OFFSET_ASSERT(frFontSearchParam, posX, 52);
+
+/// Size 0x18.
+typedef struct frFontShaderNameText_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[16]; ///< 0x8
+} frFontShaderNameText;
+SIZE_ASSERT(frFontShaderNameText, 24);
+OFFSET_ASSERT(frFontShaderNameText, unk0, 0);
+OFFSET_ASSERT(frFontShaderNameText, unk8, 8);
 
 /// Size 0x40.
 typedef struct frFontStrArgs_tag
@@ -702,6 +810,26 @@ OFFSET_ASSERT(frFontWaitNodeParam, waitNum, 92);
 OFFSET_ASSERT(frFontWaitNodeParam, waitTime, 96);
 OFFSET_ASSERT(frFontWaitNodeParam, unk64, 100);
 OFFSET_ASSERT(frFontWaitNodeParam, flags, 104);
+
+/// Size 0x38.
+typedef struct frFontWeekTable_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+} frFontWeekTable;
+SIZE_ASSERT(frFontWeekTable, 56);
+OFFSET_ASSERT(frFontWeekTable, unk0, 0);
+OFFSET_ASSERT(frFontWeekTable, unk8, 8);
+OFFSET_ASSERT(frFontWeekTable, unk10, 16);
+OFFSET_ASSERT(frFontWeekTable, unk18, 24);
+OFFSET_ASSERT(frFontWeekTable, unk20, 32);
+OFFSET_ASSERT(frFontWeekTable, unk28, 40);
+OFFSET_ASSERT(frFontWeekTable, unk30, 48);
 
 /// Size 0x8.
 typedef struct frFontWord32_tag

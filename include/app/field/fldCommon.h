@@ -17,6 +17,46 @@ OFFSET_ASSERT(appResrcCullChunk, size, 8);
 OFFSET_ASSERT(appResrcCullChunk, unkc, 12);
 OFFSET_ASSERT(appResrcCullChunk, dataOffset, 16);
 
+/// Size 0x20.
+typedef struct fldBGObjResetPair_tag
+{
+    s64 scale; ///< 0x0
+    s32 offsetA; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pData; ///< 0x10
+    s32 offsetB; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} fldBGObjResetPair;
+SIZE_ASSERT(fldBGObjResetPair, 32);
+OFFSET_ASSERT(fldBGObjResetPair, scale, 0);
+OFFSET_ASSERT(fldBGObjResetPair, offsetA, 8);
+OFFSET_ASSERT(fldBGObjResetPair, unkc, 12);
+OFFSET_ASSERT(fldBGObjResetPair, pData, 16);
+OFFSET_ASSERT(fldBGObjResetPair, offsetB, 24);
+OFFSET_ASSERT(fldBGObjResetPair, unk1c, 28);
+
+/// Size 0x10.
+typedef struct fldCmnDataEntry_tag
+{
+    s64 pTable; ///< 0x0
+    u8 unk8[6]; ///< 0x8
+    s16 unke; ///< 0xE
+} fldCmnDataEntry;
+SIZE_ASSERT(fldCmnDataEntry, 16);
+OFFSET_ASSERT(fldCmnDataEntry, pTable, 0);
+OFFSET_ASSERT(fldCmnDataEntry, unk8, 8);
+OFFSET_ASSERT(fldCmnDataEntry, unke, 14);
+
+/// Size 0x10.
+typedef struct fldCmnDngFilterPair_tag
+{
+    s64 pTexMain; ///< 0x0
+    s64 pTexSub; ///< 0x8
+} fldCmnDngFilterPair_t;
+SIZE_ASSERT(fldCmnDngFilterPair_t, 16);
+OFFSET_ASSERT(fldCmnDngFilterPair_t, pTexMain, 0);
+OFFSET_ASSERT(fldCmnDngFilterPair_t, pTexSub, 8);
+
 /// Size 0x6.
 struct fldCmnGetDngPack_ret_t
 {
@@ -206,6 +246,18 @@ OFFSET_ASSERT(fldLocalAlertParam, alertTime, 63);
 OFFSET_ASSERT(fldLocalAlertParam, alertDecTable, 64);
 OFFSET_ASSERT(fldLocalAlertParam, enabled, 88);
 OFFSET_ASSERT(fldLocalAlertParam, unk59, 89);
+
+/// Size 0x10.
+typedef struct fldLocalRangeBounds_tag
+{
+    s64 pTable; ///< 0x0
+    u8 unk8[6]; ///< 0x8
+    s16 unke; ///< 0xE
+} fldLocalRangeBounds;
+SIZE_ASSERT(fldLocalRangeBounds, 16);
+OFFSET_ASSERT(fldLocalRangeBounds, pTable, 0);
+OFFSET_ASSERT(fldLocalRangeBounds, unk8, 8);
+OFFSET_ASSERT(fldLocalRangeBounds, unke, 14);
 
 /// Size 0xC.
 struct sub_A987C0_ret_t

@@ -165,6 +165,22 @@ OFFSET_ASSERT(fldEffectState, flags, 24);
 OFFSET_ASSERT(fldEffectState, unk1a, 26);
 OFFSET_ASSERT(fldEffectState, state, 28);
 
+/// Size 0x20.
+typedef struct fldWipeLoad_tag
+{
+    s32 flags; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    void *pPak; ///< 0x8
+    s64 pSprWork; ///< 0x10
+    s64 pMem; ///< 0x18
+} fldWipeLoad_t;
+SIZE_ASSERT(fldWipeLoad_t, 32);
+OFFSET_ASSERT(fldWipeLoad_t, flags, 0);
+OFFSET_ASSERT(fldWipeLoad_t, unk4, 4);
+OFFSET_ASSERT(fldWipeLoad_t, pPak, 8);
+OFFSET_ASSERT(fldWipeLoad_t, pSprWork, 16);
+OFFSET_ASSERT(fldWipeLoad_t, pMem, 24);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

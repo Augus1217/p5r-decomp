@@ -3,6 +3,20 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x20.
+typedef struct btlEffectHolder_tag
+{
+    u8 vtbl[8]; ///< 0x0
+    s64 pHead; ///< 0x8
+    s64 pTail; ///< 0x10
+    s64 pOwner; ///< 0x18
+} btlEffectHolder_t;
+SIZE_ASSERT(btlEffectHolder_t, 32);
+OFFSET_ASSERT(btlEffectHolder_t, vtbl, 0);
+OFFSET_ASSERT(btlEffectHolder_t, pHead, 8);
+OFFSET_ASSERT(btlEffectHolder_t, pTail, 16);
+OFFSET_ASSERT(btlEffectHolder_t, pOwner, 24);
+
 /// Size 0x30.
 typedef struct btlEffectTransform_tag
 {

@@ -117,6 +117,32 @@ OFFSET_ASSERT(nxOsHeapRegistry, unk170, 368);
 OFFSET_ASSERT(nxOsHeapRegistry, unk171, 369);
 OFFSET_ASSERT(nxOsHeapRegistry, pPair, 408);
 
+/// Size 0xD8.
+typedef struct utlCrtFreelistHeap_tag
+{
+    s64 vtable; ///< 0x0
+    u8 unk8[144]; ///< 0x8
+    s64 unk98; ///< 0x98
+    s64 unka0; ///< 0xA0
+    u8 unka8[8]; ///< 0xA8
+    s64 unkb0; ///< 0xB0
+    s64 unkb8; ///< 0xB8
+    u8 unkc0[16]; ///< 0xC0
+    u8 unkd0; ///< 0xD0
+    u8 unkd1[7]; ///< 0xD1
+} utlCrtFreelistHeap;
+SIZE_ASSERT(utlCrtFreelistHeap, 216);
+OFFSET_ASSERT(utlCrtFreelistHeap, vtable, 0);
+OFFSET_ASSERT(utlCrtFreelistHeap, unk8, 8);
+OFFSET_ASSERT(utlCrtFreelistHeap, unk98, 152);
+OFFSET_ASSERT(utlCrtFreelistHeap, unka0, 160);
+OFFSET_ASSERT(utlCrtFreelistHeap, unka8, 168);
+OFFSET_ASSERT(utlCrtFreelistHeap, unkb0, 176);
+OFFSET_ASSERT(utlCrtFreelistHeap, unkb8, 184);
+OFFSET_ASSERT(utlCrtFreelistHeap, unkc0, 192);
+OFFSET_ASSERT(utlCrtFreelistHeap, unkd0, 208);
+OFFSET_ASSERT(utlCrtFreelistHeap, unkd1, 209);
+
 /// Size 0xC8.
 typedef struct utlFreelistHeapCallCount_tag
 {

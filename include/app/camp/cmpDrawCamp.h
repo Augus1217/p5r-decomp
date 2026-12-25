@@ -391,6 +391,36 @@ OFFSET_ASSERT(cmpSpriteEntry, scaleX, 16);
 OFFSET_ASSERT(cmpSpriteEntry, unk14, 20);
 OFFSET_ASSERT(cmpSpriteEntry, scaleY, 28);
 
+/// Size 0x60.
+typedef struct cmpSpriteLayout_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s64 unk50; ///< 0x50
+    s64 unk58; ///< 0x58
+} cmpSpriteLayout;
+SIZE_ASSERT(cmpSpriteLayout, 96);
+OFFSET_ASSERT(cmpSpriteLayout, unk0, 0);
+OFFSET_ASSERT(cmpSpriteLayout, unk8, 8);
+OFFSET_ASSERT(cmpSpriteLayout, unk10, 16);
+OFFSET_ASSERT(cmpSpriteLayout, unk18, 24);
+OFFSET_ASSERT(cmpSpriteLayout, unk20, 32);
+OFFSET_ASSERT(cmpSpriteLayout, unk28, 40);
+OFFSET_ASSERT(cmpSpriteLayout, unk30, 48);
+OFFSET_ASSERT(cmpSpriteLayout, unk38, 56);
+OFFSET_ASSERT(cmpSpriteLayout, unk40, 64);
+OFFSET_ASSERT(cmpSpriteLayout, unk48, 72);
+OFFSET_ASSERT(cmpSpriteLayout, unk50, 80);
+OFFSET_ASSERT(cmpSpriteLayout, unk58, 88);
+
 /// Size 0x138.
 typedef struct cmpTaskStateWork_tag
 {

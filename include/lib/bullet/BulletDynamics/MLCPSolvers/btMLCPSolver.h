@@ -794,6 +794,134 @@ OFFSET_ASSERT(bulletSolverTransform, unk8c, 140);
 OFFSET_ASSERT(bulletSolverTransform, highLimit, 144);
 OFFSET_ASSERT(bulletSolverTransform, unk94, 148);
 
+/// Size 0x288.
+typedef struct bulletStaticRigidBody_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[20]; ///< 0x8
+    s32 unk1c; ///< 0x1C
+    u8 unk20[36]; ///< 0x20
+    s32 unk44; ///< 0x44
+    u8 unk48[128]; ///< 0x48
+    s64 unkc8; ///< 0xC8
+    u8 unkd0[8]; ///< 0xD0
+    s64 unkd8; ///< 0xD8
+    u8 unke0[28]; ///< 0xE0
+    s32 unkfc; ///< 0xFC
+    s64 unk100; ///< 0x100
+    u8 unk108[16]; ///< 0x108
+    f32 unk118; ///< 0x118
+    s32 unk11c; ///< 0x11C
+    f32 unk120; ///< 0x120
+    s32 unk124; ///< 0x124
+    s32 unk128; ///< 0x128
+    f32 unk12c; ///< 0x12C
+    f32 unk130; ///< 0x130
+    s32 unk134; ///< 0x134
+    s32 unk138; ///< 0x138
+    f32 unk13c; ///< 0x13C
+    f32 unk140; ///< 0x140
+    s32 unk144; ///< 0x144
+    u8 unk148[32]; ///< 0x148
+    f32 unk168; ///< 0x168
+    f32 unk16c; ///< 0x16C
+    f32 unk170; ///< 0x170
+    s32 unk174; ///< 0x174
+    u8 unk178[8]; ///< 0x178
+    f32 unk180; ///< 0x180
+    f32 unk184; ///< 0x184
+    s32 unk188; ///< 0x188
+    f32 unk18c; ///< 0x18C
+    f32 unk190; ///< 0x190
+    f32 unk194; ///< 0x194
+    s32 unk198; ///< 0x198
+    f32 unk19c; ///< 0x19C
+    f32 unk1a0; ///< 0x1A0
+    f32 unk1a4; ///< 0x1A4
+    s32 unk1a8; ///< 0x1A8
+    u8 unk1ac[32]; ///< 0x1AC
+    s32 unk1cc; ///< 0x1CC
+    s32 unk1d0; ///< 0x1D0
+    u8 unk1d4; ///< 0x1D4
+    u8 unk1d5[3]; ///< 0x1D5
+    s32 unk1d8; ///< 0x1D8
+    s32 unk1dc; ///< 0x1DC
+    s32 unk1e0; ///< 0x1E0
+    s32 unk1e4; ///< 0x1E4
+    s32 unk1e8; ///< 0x1E8
+    s32 unk1ec; ///< 0x1EC
+    u8 unk1f0[24]; ///< 0x1F0
+    s64 unk208; ///< 0x208
+    u8 unk210; ///< 0x210
+    u8 unk211[63]; ///< 0x211
+    f32 unk250; ///< 0x250
+    f32 unk254; ///< 0x254
+    f32 unk258; ///< 0x258
+    u8 unk25c[44]; ///< 0x25C
+} bulletStaticRigidBody_t;
+SIZE_ASSERT(bulletStaticRigidBody_t, 648);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk0, 0);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk8, 8);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1c, 28);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk20, 32);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk44, 68);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk48, 72);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unkc8, 200);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unkd0, 208);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unkd8, 216);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unke0, 224);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unkfc, 252);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk100, 256);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk108, 264);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk118, 280);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk11c, 284);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk120, 288);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk124, 292);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk128, 296);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk12c, 300);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk130, 304);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk134, 308);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk138, 312);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk13c, 316);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk140, 320);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk144, 324);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk148, 328);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk168, 360);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk16c, 364);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk170, 368);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk174, 372);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk178, 376);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk180, 384);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk184, 388);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk188, 392);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk18c, 396);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk190, 400);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk194, 404);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk198, 408);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk19c, 412);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1a0, 416);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1a4, 420);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1a8, 424);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1ac, 428);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1cc, 460);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1d0, 464);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1d4, 468);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1d5, 469);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1d8, 472);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1dc, 476);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1e0, 480);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1e4, 484);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1e8, 488);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1ec, 492);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk1f0, 496);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk208, 520);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk210, 528);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk211, 529);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk250, 592);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk254, 596);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk258, 600);
+OFFSET_ASSERT(bulletStaticRigidBody_t, unk25c, 604);
+
 /// Size 0x10.
 typedef struct bulletVector4_tag
 {

@@ -3,6 +3,22 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x18.
+typedef struct mesMessageSetInfo_tag
+{
+    s32 id; ///< 0x0
+    s16 count; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+    s64 mask; ///< 0x8
+    s64 altMask; ///< 0x10
+} mesMessageSetInfo;
+SIZE_ASSERT(mesMessageSetInfo, 24);
+OFFSET_ASSERT(mesMessageSetInfo, id, 0);
+OFFSET_ASSERT(mesMessageSetInfo, count, 4);
+OFFSET_ASSERT(mesMessageSetInfo, unk6, 6);
+OFFSET_ASSERT(mesMessageSetInfo, mask, 8);
+OFFSET_ASSERT(mesMessageSetInfo, altMask, 16);
+
 /// Size 0x9C.
 typedef struct mesMessageUpdateState_tag
 {
@@ -42,6 +58,36 @@ OFFSET_ASSERT(mesMiscMessage, state, 4);
 OFFSET_ASSERT(mesMiscMessage, unk6, 6);
 OFFSET_ASSERT(mesMiscMessage, initA, 8);
 OFFSET_ASSERT(mesMiscMessage, initB, 16);
+
+/// Size 0xA0.
+typedef struct mesMiscWork_tag
+{
+    u8 cancelFlag; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    u32 activeIndex; ///< 0x4
+    u8 statusState; ///< 0x8
+    u8 statusEnabled; ///< 0x9
+    u8 unkba[10]; ///< 0xA
+    s32 limitMin; ///< 0x14
+    s32 limitMax; ///< 0x18
+    s32 selectNo[8]; ///< 0x1C
+    s32 selectState[8]; ///< 0x3C
+    u8 unk5c[4]; ///< 0x5C
+    mesMessageSetInfo *pSetInfo[8]; ///< 0x60
+} mesMiscWork_t;
+SIZE_ASSERT(mesMiscWork_t, 160);
+OFFSET_ASSERT(mesMiscWork_t, cancelFlag, 0);
+OFFSET_ASSERT(mesMiscWork_t, unk1, 1);
+OFFSET_ASSERT(mesMiscWork_t, activeIndex, 4);
+OFFSET_ASSERT(mesMiscWork_t, statusState, 8);
+OFFSET_ASSERT(mesMiscWork_t, statusEnabled, 9);
+OFFSET_ASSERT(mesMiscWork_t, unkba, 10);
+OFFSET_ASSERT(mesMiscWork_t, limitMin, 20);
+OFFSET_ASSERT(mesMiscWork_t, limitMax, 24);
+OFFSET_ASSERT(mesMiscWork_t, selectNo, 28);
+OFFSET_ASSERT(mesMiscWork_t, selectState, 60);
+OFFSET_ASSERT(mesMiscWork_t, unk5c, 92);
+OFFSET_ASSERT(mesMiscWork_t, pSetInfo, 96);
 
 /// Size 0x10.
 struct mesMsgStatus_s
@@ -116,9 +162,7 @@ s64 mesMiscProcGreeting(u32 slot);
 s64 j_itfMsgGetTask(void);
 s64 itfMsgSetFlagArg(s64 a1);
 void itfSetWorkState(void);
-extern char mesMiscSlots[0] HIDDEN;
-extern u32 mesMiscActiveIndex HIDDEN;
-extern mesMiscStatus_t mesMiscStatus HIDDEN;
+extern mesMiscWork_t mesMiscWork HIDDEN;
 #ifdef __cplusplus
 }
 #endif

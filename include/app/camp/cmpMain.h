@@ -3,6 +3,22 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x28.
+typedef struct cmpFileListRecord_tag
+{
+    s64 pFileName; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+} cmpFileListRecord;
+SIZE_ASSERT(cmpFileListRecord, 40);
+OFFSET_ASSERT(cmpFileListRecord, pFileName, 0);
+OFFSET_ASSERT(cmpFileListRecord, unk8, 8);
+OFFSET_ASSERT(cmpFileListRecord, unk10, 16);
+OFFSET_ASSERT(cmpFileListRecord, unk18, 24);
+OFFSET_ASSERT(cmpFileListRecord, unk20, 32);
+
 /// Size 0x58.
 typedef struct cmpMainResourceWork_tag
 {
@@ -32,6 +48,16 @@ OFFSET_ASSERT(cmpMainResourceWork, pSprWork, 56);
 OFFSET_ASSERT(cmpMainResourceWork, pSprAlt, 64);
 OFFSET_ASSERT(cmpMainResourceWork, pTexture, 72);
 OFFSET_ASSERT(cmpMainResourceWork, pTexPending, 80);
+
+/// Size 0x10.
+typedef struct cmpResourcePath_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} cmpResourcePath;
+SIZE_ASSERT(cmpResourcePath, 16);
+OFFSET_ASSERT(cmpResourcePath, unk0, 0);
+OFFSET_ASSERT(cmpResourcePath, unk8, 8);
 
 #ifdef __cplusplus
 extern "C" {

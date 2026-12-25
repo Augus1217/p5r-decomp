@@ -423,6 +423,34 @@ SIZE_ASSERT(btl::ResidentData_2B8_t, 16);
 OFFSET_ASSERT(btl::ResidentData_2B8_t, unk0, 0);
 OFFSET_ASSERT(btl::ResidentData_2B8_t, m_pData, 8);
 
+/// Size 0x10.
+typedef struct btlEncountGroupIds_tag
+{
+    s32 mainId; ///< 0x0
+    s32 subId; ///< 0x4
+    s32 extraId; ///< 0x8
+    s32 lastId; ///< 0xC
+} btlEncountGroupIds;
+SIZE_ASSERT(btlEncountGroupIds, 16);
+OFFSET_ASSERT(btlEncountGroupIds, mainId, 0);
+OFFSET_ASSERT(btlEncountGroupIds, subId, 4);
+OFFSET_ASSERT(btlEncountGroupIds, extraId, 8);
+OFFSET_ASSERT(btlEncountGroupIds, lastId, 12);
+
+/// Size 0x10.
+typedef struct btlResidentDataEncountGroup_tag
+{
+    s32 effectId; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s32 dataId; ///< 0x8
+    s32 dataIdExtra; ///< 0xC
+} btlResidentDataEncountGroup;
+SIZE_ASSERT(btlResidentDataEncountGroup, 16);
+OFFSET_ASSERT(btlResidentDataEncountGroup, effectId, 0);
+OFFSET_ASSERT(btlResidentDataEncountGroup, unk4, 4);
+OFFSET_ASSERT(btlResidentDataEncountGroup, dataId, 8);
+OFFSET_ASSERT(btlResidentDataEncountGroup, dataIdExtra, 12);
+
 extern "C" {
 void btlResidentDataLoadCommon(void);
 s64 btlAllocCallback(s64 a1, s64 a2);

@@ -41,6 +41,18 @@ OFFSET_ASSERT(btlAuthenticCommandPanelPlacement, rotateParam, 7692);
 OFFSET_ASSERT(btlAuthenticCommandPanelPlacement, unk1e10, 7696);
 OFFSET_ASSERT(btlAuthenticCommandPanelPlacement, rotation, 7716);
 
+/// Size 0x18.
+typedef struct btlAuthenticYesNoLayout_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} btlAuthenticYesNoLayout;
+SIZE_ASSERT(btlAuthenticYesNoLayout, 24);
+OFFSET_ASSERT(btlAuthenticYesNoLayout, unk0, 0);
+OFFSET_ASSERT(btlAuthenticYesNoLayout, unk8, 8);
+OFFSET_ASSERT(btlAuthenticYesNoLayout, unk10, 16);
+
 /// Size 0x10.
 typedef struct btlCalcScreenList_tag
 {
@@ -248,6 +260,16 @@ OFFSET_ASSERT(fldAuthenticCommandGuiState, pTargetCursor, 2960);
 OFFSET_ASSERT(fldAuthenticCommandGuiState, pCharaGauge, 2968);
 OFFSET_ASSERT(fldAuthenticCommandGuiState, unkba0, 2976);
 OFFSET_ASSERT(fldAuthenticCommandGuiState, fadeAlpha, 6784);
+
+/// Size 0x10.
+typedef struct fldTextBlock_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldTextBlock;
+SIZE_ASSERT(fldTextBlock, 16);
+OFFSET_ASSERT(fldTextBlock, unk0, 0);
+OFFSET_ASSERT(fldTextBlock, unk8, 8);
 
 /// Size 0x10.
 typedef struct gameShowtimeRefNode_tag

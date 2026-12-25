@@ -93,6 +93,16 @@ OFFSET_ASSERT(itfBankManagerLabel, posY, 36);
 OFFSET_ASSERT(itfBankManagerLabel, unk28, 40);
 OFFSET_ASSERT(itfBankManagerLabel, labelFlags, 44);
 
+/// Size 0x8.
+typedef struct scrBankDisabledMask_tag
+{
+    s32 maskLow; ///< 0x0
+    s32 maskHigh; ///< 0x4
+} scrBankDisabledMask;
+SIZE_ASSERT(scrBankDisabledMask, 8);
+OFFSET_ASSERT(scrBankDisabledMask, maskLow, 0);
+OFFSET_ASSERT(scrBankDisabledMask, maskHigh, 4);
+
 /// Size 0x980.
 typedef struct shdParticleBlendState_tag
 {

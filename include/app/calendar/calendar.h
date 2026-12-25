@@ -31,6 +31,18 @@ OFFSET_ASSERT(calendar_work_s, NextDay, 4);
 OFFSET_ASSERT(calendar_work_s, NextTime, 6);
 OFFSET_ASSERT(calendar_work_s, pad7, 7);
 
+/// Size 0x10.
+typedef struct cldUniformState_tag
+{
+    s64 flags; ///< 0x0
+    s32 count; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} cldUniformState_t;
+SIZE_ASSERT(cldUniformState_t, 16);
+OFFSET_ASSERT(cldUniformState_t, flags, 0);
+OFFSET_ASSERT(cldUniformState_t, count, 8);
+OFFSET_ASSERT(cldUniformState_t, unkc, 12);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

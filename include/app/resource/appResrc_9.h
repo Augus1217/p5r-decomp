@@ -3,6 +3,18 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x18.
+typedef struct appMobColorFile_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} appMobColorFile;
+SIZE_ASSERT(appMobColorFile, 24);
+OFFSET_ASSERT(appMobColorFile, unk0, 0);
+OFFSET_ASSERT(appMobColorFile, unk8, 8);
+OFFSET_ASSERT(appMobColorFile, unk10, 16);
+
 /// Size 0x30.
 typedef struct appResrcColorParam_tag
 {
@@ -36,6 +48,18 @@ SIZE_ASSERT(appResrcColorSet, 16);
 OFFSET_ASSERT(appResrcColorSet, id, 0);
 OFFSET_ASSERT(appResrcColorSet, entryCount, 4);
 OFFSET_ASSERT(appResrcColorSet, pEntries, 8);
+
+/// Size 0x10.
+typedef struct appResrcMobColorTable_tag
+{
+    u8 unk0[4]; ///< 0x0
+    s32 entryCount; ///< 0x4
+    s64 pEntries; ///< 0x8
+} appResrcMobColorTable_t;
+SIZE_ASSERT(appResrcMobColorTable_t, 16);
+OFFSET_ASSERT(appResrcMobColorTable_t, unk0, 0);
+OFFSET_ASSERT(appResrcMobColorTable_t, entryCount, 4);
+OFFSET_ASSERT(appResrcMobColorTable_t, pEntries, 8);
 
 /// Size 0x330.
 typedef struct appResrcNpcModel2_tag

@@ -193,6 +193,16 @@ OFFSET_ASSERT(evtCutInSkipWork, unk11, 17);
 OFFSET_ASSERT(evtCutInSkipWork, skipTimer, 7984);
 OFFSET_ASSERT(evtCutInSkipWork, unk1f34, 7988);
 
+/// Size 0x10.
+typedef struct evtCutInState_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} evtCutInState;
+SIZE_ASSERT(evtCutInState, 16);
+OFFSET_ASSERT(evtCutInState, unk0, 0);
+OFFSET_ASSERT(evtCutInState, unk8, 8);
+
 /// Size 0x20.
 typedef struct evtCutInTableKey_tag
 {

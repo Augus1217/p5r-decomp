@@ -36,6 +36,20 @@ OFFSET_ASSERT(cmpCommuMenuTaskWork, pDrawMenu, 72);
 OFFSET_ASSERT(cmpCommuMenuTaskWork, unk50, 80);
 OFFSET_ASSERT(cmpCommuMenuTaskWork, statusMode, 112);
 
+/// Size 0x20.
+typedef struct cmpItemSprLayoutEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+} cmpItemSprLayoutEntry;
+SIZE_ASSERT(cmpItemSprLayoutEntry, 32);
+OFFSET_ASSERT(cmpItemSprLayoutEntry, unk0, 0);
+OFFSET_ASSERT(cmpItemSprLayoutEntry, unk8, 8);
+OFFSET_ASSERT(cmpItemSprLayoutEntry, unk10, 16);
+OFFSET_ASSERT(cmpItemSprLayoutEntry, unk18, 24);
+
 /// Size 0x18.
 typedef struct cmpListEffectFlags_tag
 {
@@ -873,6 +887,24 @@ OFFSET_ASSERT(cmpMenuListWork, hideFlags, 5928);
 OFFSET_ASSERT(cmpMenuListWork, unk1729, 5929);
 OFFSET_ASSERT(cmpMenuListWork, pSprite, 7376);
 OFFSET_ASSERT(cmpMenuListWork, pDetailList, 7384);
+
+/// Size 0x20.
+typedef struct cmpQuestTabEntry_tag
+{
+    f32 unk0; ///< 0x0
+    f32 unk4; ///< 0x4
+    u8 unk8[8]; ///< 0x8
+    f32 unk10; ///< 0x10
+    f32 unk14; ///< 0x14
+    u8 unk18[8]; ///< 0x18
+} cmpQuestTabEntry;
+SIZE_ASSERT(cmpQuestTabEntry, 32);
+OFFSET_ASSERT(cmpQuestTabEntry, unk0, 0);
+OFFSET_ASSERT(cmpQuestTabEntry, unk4, 4);
+OFFSET_ASSERT(cmpQuestTabEntry, unk8, 8);
+OFFSET_ASSERT(cmpQuestTabEntry, unk10, 16);
+OFFSET_ASSERT(cmpQuestTabEntry, unk14, 20);
+OFFSET_ASSERT(cmpQuestTabEntry, unk18, 24);
 
 /// Size 0x284.
 typedef struct PACKED cmpRootPage_tag

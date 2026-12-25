@@ -33,6 +33,16 @@ OFFSET_ASSERT(cslibArray, capacity, 16);
 OFFSET_ASSERT(cslibArray, unk14, 20);
 OFFSET_ASSERT(cslibArray, pAllocator, 24);
 
+/// Size 0x10.
+typedef struct cslibKeyHelpArrayBHeader_tag
+{
+    s64 num; ///< 0x0
+    s64 capNum; ///< 0x8
+} cslibKeyHelpArrayBHeader_t;
+SIZE_ASSERT(cslibKeyHelpArrayBHeader_t, 16);
+OFFSET_ASSERT(cslibKeyHelpArrayBHeader_t, num, 0);
+OFFSET_ASSERT(cslibKeyHelpArrayBHeader_t, capNum, 8);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

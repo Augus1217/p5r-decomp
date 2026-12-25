@@ -5,6 +5,44 @@
 #include "app/field/fldCarCtrl.h"
 #include "app/field/fldProcHeat.h"
 
+/// Size 0x78.
+typedef struct fldLmapFrameOutline_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s64 unk50; ///< 0x50
+    s64 unk58; ///< 0x58
+    s64 unk60; ///< 0x60
+    s64 unk68; ///< 0x68
+    s16 pointNum; ///< 0x70
+    u8 unk72[6]; ///< 0x72
+} fldLmapFrameOutline;
+SIZE_ASSERT(fldLmapFrameOutline, 120);
+OFFSET_ASSERT(fldLmapFrameOutline, unk0, 0);
+OFFSET_ASSERT(fldLmapFrameOutline, unk8, 8);
+OFFSET_ASSERT(fldLmapFrameOutline, unk10, 16);
+OFFSET_ASSERT(fldLmapFrameOutline, unk18, 24);
+OFFSET_ASSERT(fldLmapFrameOutline, unk20, 32);
+OFFSET_ASSERT(fldLmapFrameOutline, unk28, 40);
+OFFSET_ASSERT(fldLmapFrameOutline, unk30, 48);
+OFFSET_ASSERT(fldLmapFrameOutline, unk38, 56);
+OFFSET_ASSERT(fldLmapFrameOutline, unk40, 64);
+OFFSET_ASSERT(fldLmapFrameOutline, unk48, 72);
+OFFSET_ASSERT(fldLmapFrameOutline, unk50, 80);
+OFFSET_ASSERT(fldLmapFrameOutline, unk58, 88);
+OFFSET_ASSERT(fldLmapFrameOutline, unk60, 96);
+OFFSET_ASSERT(fldLmapFrameOutline, unk68, 104);
+OFFSET_ASSERT(fldLmapFrameOutline, pointNum, 112);
+OFFSET_ASSERT(fldLmapFrameOutline, unk72, 114);
+
 /// Size 0x8.
 typedef struct fldPair_tag
 {

@@ -910,6 +910,18 @@ SIZE_ASSERT(btlTalkEntryList, 696);
 OFFSET_ASSERT(btlTalkEntryList, unk0, 0);
 OFFSET_ASSERT(btlTalkEntryList, pEntryHead, 688);
 
+/// Size 0x18.
+typedef struct btlTalkFileRecord_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} btlTalkFileRecord;
+SIZE_ASSERT(btlTalkFileRecord, 24);
+OFFSET_ASSERT(btlTalkFileRecord, unk0, 0);
+OFFSET_ASSERT(btlTalkFileRecord, unk8, 8);
+OFFSET_ASSERT(btlTalkFileRecord, unk10, 16);
+
 /// Size 0x20.
 typedef struct btlTalkFindQuery_tag
 {
@@ -943,6 +955,18 @@ typedef struct btlTalkHasItemRareQuery_tag
 SIZE_ASSERT(btlTalkHasItemRareQuery, 714);
 OFFSET_ASSERT(btlTalkHasItemRareQuery, unk0, 0);
 OFFSET_ASSERT(btlTalkHasItemRareQuery, bHasItemRare, 713);
+
+/// Size 0x18.
+typedef struct btlTalkHoumaRecord_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} btlTalkHoumaRecord;
+SIZE_ASSERT(btlTalkHoumaRecord, 24);
+OFFSET_ASSERT(btlTalkHoumaRecord, unk0, 0);
+OFFSET_ASSERT(btlTalkHoumaRecord, unk8, 8);
+OFFSET_ASSERT(btlTalkHoumaRecord, unk10, 16);
 
 /// Size 0x2D0.
 typedef struct btlTalkItemQuery_tag
@@ -1183,6 +1207,18 @@ OFFSET_ASSERT(btlTalkResetEffectWork, pEffectLinks, 624);
 OFFSET_ASSERT(btlTalkResetEffectWork, pEffect, 632);
 OFFSET_ASSERT(btlTalkResetEffectWork, bEffectActive, 640);
 
+/// Size 0x18.
+typedef struct btlTalkScriptRecord_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} btlTalkScriptRecord;
+SIZE_ASSERT(btlTalkScriptRecord, 24);
+OFFSET_ASSERT(btlTalkScriptRecord, unk0, 0);
+OFFSET_ASSERT(btlTalkScriptRecord, unk8, 8);
+OFFSET_ASSERT(btlTalkScriptRecord, unk10, 16);
+
 /// Size 0x1E4.
 typedef struct btlTalkScriptResult_tag
 {
@@ -1311,6 +1347,18 @@ OFFSET_ASSERT(btlTalkTargetState, targetList, 96);
 OFFSET_ASSERT(btlTalkTargetState, unk88, 136);
 OFFSET_ASSERT(btlTalkTargetState, bHasTarget, 468);
 OFFSET_ASSERT(btlTalkTargetState, unk1d5, 469);
+
+/// Size 0x18.
+typedef struct btlTalkTutorialRecord_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} btlTalkTutorialRecord;
+SIZE_ASSERT(btlTalkTutorialRecord, 24);
+OFFSET_ASSERT(btlTalkTutorialRecord, unk0, 0);
+OFFSET_ASSERT(btlTalkTutorialRecord, unk8, 8);
+OFFSET_ASSERT(btlTalkTutorialRecord, unk10, 16);
 
 /// Size 0x2A0.
 typedef struct btlTalkWeatherItem_tag

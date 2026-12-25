@@ -93,6 +93,150 @@ OFFSET_ASSERT(itfMesManagerDrawState, offsetW, 2292);
 OFFSET_ASSERT(itfMesManagerDrawState, unk8f8, 2296);
 OFFSET_ASSERT(itfMesManagerDrawState, altOffsetW, 2304);
 
+/// Size 0xB8.
+typedef struct itfMsgCursorState_tag
+{
+    f32 timer; ///< 0x0
+    f32 timerMax; ///< 0x4
+    u8 unk8[8]; ///< 0x8
+    f32 posX; ///< 0x10
+    f32 posXPrev; ///< 0x14
+    f32 posYPrev; ///< 0x18
+    f32 posY; ///< 0x1C
+    f32 posXTarget; ///< 0x20
+    f32 posYTarget; ///< 0x24
+    f32 rightX; ///< 0x28
+    f32 rightXPrev; ///< 0x2C
+    f32 rightXTarget; ///< 0x30
+    u8 unk34[8]; ///< 0x34
+    f32 sizeX; ///< 0x3C
+    f32 sizeXPrev; ///< 0x40
+    f32 sizeYPrev; ///< 0x44
+    f32 sizeY; ///< 0x48
+    f32 sizeXTarget; ///< 0x4C
+    f32 sizeYTarget; ///< 0x50
+    u8 unk54[8]; ///< 0x54
+    f32 offsetX; ///< 0x5C
+    f32 offsetXPrev; ///< 0x60
+    f32 offsetYPrev; ///< 0x64
+    f32 offsetY; ///< 0x68
+    f32 offsetXTarget; ///< 0x6C
+    f32 offsetYTarget; ///< 0x70
+    u8 unk74[8]; ///< 0x74
+    f32 anchorX; ///< 0x7C
+    f32 anchorXPrev; ///< 0x80
+    f32 anchorYPrev; ///< 0x84
+    f32 anchorY; ///< 0x88
+    f32 anchorXTarget; ///< 0x8C
+    f32 anchorYTarget; ///< 0x90
+    u8 unk94[8]; ///< 0x94
+    f32 tailX; ///< 0x9C
+    f32 tailXPrev; ///< 0xA0
+    f32 tailYPrev; ///< 0xA4
+    f32 tailY; ///< 0xA8
+    f32 tailXTarget; ///< 0xAC
+    f32 tailYTarget; ///< 0xB0
+    u8 unkb4[4]; ///< 0xB4
+} itfMsgCursorState_t;
+SIZE_ASSERT(itfMsgCursorState_t, 184);
+OFFSET_ASSERT(itfMsgCursorState_t, timer, 0);
+OFFSET_ASSERT(itfMsgCursorState_t, timerMax, 4);
+OFFSET_ASSERT(itfMsgCursorState_t, unk8, 8);
+OFFSET_ASSERT(itfMsgCursorState_t, posX, 16);
+OFFSET_ASSERT(itfMsgCursorState_t, posXPrev, 20);
+OFFSET_ASSERT(itfMsgCursorState_t, posYPrev, 24);
+OFFSET_ASSERT(itfMsgCursorState_t, posY, 28);
+OFFSET_ASSERT(itfMsgCursorState_t, posXTarget, 32);
+OFFSET_ASSERT(itfMsgCursorState_t, posYTarget, 36);
+OFFSET_ASSERT(itfMsgCursorState_t, rightX, 40);
+OFFSET_ASSERT(itfMsgCursorState_t, rightXPrev, 44);
+OFFSET_ASSERT(itfMsgCursorState_t, rightXTarget, 48);
+OFFSET_ASSERT(itfMsgCursorState_t, unk34, 52);
+OFFSET_ASSERT(itfMsgCursorState_t, sizeX, 60);
+OFFSET_ASSERT(itfMsgCursorState_t, sizeXPrev, 64);
+OFFSET_ASSERT(itfMsgCursorState_t, sizeYPrev, 68);
+OFFSET_ASSERT(itfMsgCursorState_t, sizeY, 72);
+OFFSET_ASSERT(itfMsgCursorState_t, sizeXTarget, 76);
+OFFSET_ASSERT(itfMsgCursorState_t, sizeYTarget, 80);
+OFFSET_ASSERT(itfMsgCursorState_t, unk54, 84);
+OFFSET_ASSERT(itfMsgCursorState_t, offsetX, 92);
+OFFSET_ASSERT(itfMsgCursorState_t, offsetXPrev, 96);
+OFFSET_ASSERT(itfMsgCursorState_t, offsetYPrev, 100);
+OFFSET_ASSERT(itfMsgCursorState_t, offsetY, 104);
+OFFSET_ASSERT(itfMsgCursorState_t, offsetXTarget, 108);
+OFFSET_ASSERT(itfMsgCursorState_t, offsetYTarget, 112);
+OFFSET_ASSERT(itfMsgCursorState_t, unk74, 116);
+OFFSET_ASSERT(itfMsgCursorState_t, anchorX, 124);
+OFFSET_ASSERT(itfMsgCursorState_t, anchorXPrev, 128);
+OFFSET_ASSERT(itfMsgCursorState_t, anchorYPrev, 132);
+OFFSET_ASSERT(itfMsgCursorState_t, anchorY, 136);
+OFFSET_ASSERT(itfMsgCursorState_t, anchorXTarget, 140);
+OFFSET_ASSERT(itfMsgCursorState_t, anchorYTarget, 144);
+OFFSET_ASSERT(itfMsgCursorState_t, unk94, 148);
+OFFSET_ASSERT(itfMsgCursorState_t, tailX, 156);
+OFFSET_ASSERT(itfMsgCursorState_t, tailXPrev, 160);
+OFFSET_ASSERT(itfMsgCursorState_t, tailYPrev, 164);
+OFFSET_ASSERT(itfMsgCursorState_t, tailY, 168);
+OFFSET_ASSERT(itfMsgCursorState_t, tailXTarget, 172);
+OFFSET_ASSERT(itfMsgCursorState_t, tailYTarget, 176);
+OFFSET_ASSERT(itfMsgCursorState_t, unkb4, 180);
+
+/// Size 0x8.
+typedef struct itfMsgSelectInfo_tag
+{
+    s32 selectLines; ///< 0x0
+    s32 select; ///< 0x4
+} itfMsgSelectInfo_t;
+SIZE_ASSERT(itfMsgSelectInfo_t, 8);
+OFFSET_ASSERT(itfMsgSelectInfo_t, selectLines, 0);
+OFFSET_ASSERT(itfMsgSelectInfo_t, select, 4);
+
+/// Size 0x78.
+typedef struct itfMsgSelectRect_tag
+{
+    s64 posA; ///< 0x0
+    s64 posB; ///< 0x8
+    s64 posC; ///< 0x10
+    s64 posD; ///< 0x18
+    s64 posE; ///< 0x20
+    s64 posF; ///< 0x28
+    s64 posG; ///< 0x30
+    s64 posH; ///< 0x38
+    s64 posI; ///< 0x40
+    s64 posJ; ///< 0x48
+    s64 posK; ///< 0x50
+    s64 posL; ///< 0x58
+    s64 posM; ///< 0x60
+    s64 posN; ///< 0x68
+    s64 posO; ///< 0x70
+} itfMsgSelectRect_t;
+SIZE_ASSERT(itfMsgSelectRect_t, 120);
+OFFSET_ASSERT(itfMsgSelectRect_t, posA, 0);
+OFFSET_ASSERT(itfMsgSelectRect_t, posB, 8);
+OFFSET_ASSERT(itfMsgSelectRect_t, posC, 16);
+OFFSET_ASSERT(itfMsgSelectRect_t, posD, 24);
+OFFSET_ASSERT(itfMsgSelectRect_t, posE, 32);
+OFFSET_ASSERT(itfMsgSelectRect_t, posF, 40);
+OFFSET_ASSERT(itfMsgSelectRect_t, posG, 48);
+OFFSET_ASSERT(itfMsgSelectRect_t, posH, 56);
+OFFSET_ASSERT(itfMsgSelectRect_t, posI, 64);
+OFFSET_ASSERT(itfMsgSelectRect_t, posJ, 72);
+OFFSET_ASSERT(itfMsgSelectRect_t, posK, 80);
+OFFSET_ASSERT(itfMsgSelectRect_t, posL, 88);
+OFFSET_ASSERT(itfMsgSelectRect_t, posM, 96);
+OFFSET_ASSERT(itfMsgSelectRect_t, posN, 104);
+OFFSET_ASSERT(itfMsgSelectRect_t, posO, 112);
+
+/// Size 0x8.
+typedef struct itfMsgTimerPair_tag
+{
+    f32 timeCur; ///< 0x0
+    f32 timeMax; ///< 0x4
+} itfMsgTimerPair;
+SIZE_ASSERT(itfMsgTimerPair, 8);
+OFFSET_ASSERT(itfMsgTimerPair, timeCur, 0);
+OFFSET_ASSERT(itfMsgTimerPair, timeMax, 4);
+
 /// Size 0xA8.
 typedef struct itfSelectMsgMenu_tag
 {

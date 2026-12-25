@@ -58,6 +58,18 @@ OFFSET_ASSERT(fldAppTaskList, state, 48);
 OFFSET_ASSERT(fldAppTaskList, unk34, 52);
 OFFSET_ASSERT(fldAppTaskList, pHolder, 56);
 
+/// Size 0x10.
+typedef struct fldLicenseSprite_tag
+{
+    s64 unk0; ///< 0x0
+    s32 unk8; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fldLicenseSprite;
+SIZE_ASSERT(fldLicenseSprite, 16);
+OFFSET_ASSERT(fldLicenseSprite, unk0, 0);
+OFFSET_ASSERT(fldLicenseSprite, unk8, 8);
+OFFSET_ASSERT(fldLicenseSprite, unkc, 12);
+
 /// Size 0x20.
 typedef struct fldTaskListHolderSlot_tag
 {

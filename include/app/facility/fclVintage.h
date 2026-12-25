@@ -67,6 +67,20 @@ SIZE_ASSERT(fclVintageShopCountSelectList, 3672);
 OFFSET_ASSERT(fclVintageShopCountSelectList, unk0, 0);
 OFFSET_ASSERT(fclVintageShopCountSelectList, listCount, 3668);
 
+/// Size 0x8.
+typedef struct fclVintageShopCursorState_tag
+{
+    s16 minIndex; ///< 0x0
+    s16 maxIndex; ///< 0x2
+    s16 curIndex; ///< 0x4
+    s16 curSub; ///< 0x6
+} fclVintageShopCursorState_t;
+SIZE_ASSERT(fclVintageShopCursorState_t, 8);
+OFFSET_ASSERT(fclVintageShopCursorState_t, minIndex, 0);
+OFFSET_ASSERT(fclVintageShopCursorState_t, maxIndex, 2);
+OFFSET_ASSERT(fclVintageShopCursorState_t, curIndex, 4);
+OFFSET_ASSERT(fclVintageShopCursorState_t, curSub, 6);
+
 /// Size 0x10A8.
 typedef struct fclVintageShopDrawParam_tag
 {
@@ -206,6 +220,20 @@ OFFSET_ASSERT(fclVintageShopItemListWork, scrollPos, 3672);
 OFFSET_ASSERT(fclVintageShopItemListWork, unke5a, 3674);
 OFFSET_ASSERT(fclVintageShopItemListWork, numRows, 3880);
 
+/// Size 0x8.
+typedef struct fclVintageShopListCursor_tag
+{
+    s16 row; ///< 0x0
+    s16 col; ///< 0x2
+    s16 prevCol; ///< 0x4
+    s16 prevRow; ///< 0x6
+} fclVintageShopListCursor_t;
+SIZE_ASSERT(fclVintageShopListCursor_t, 8);
+OFFSET_ASSERT(fclVintageShopListCursor_t, row, 0);
+OFFSET_ASSERT(fclVintageShopListCursor_t, col, 2);
+OFFSET_ASSERT(fclVintageShopListCursor_t, prevCol, 4);
+OFFSET_ASSERT(fclVintageShopListCursor_t, prevRow, 6);
+
 /// Size 0x11.
 typedef struct fclVintageShopListObject_tag
 {
@@ -215,6 +243,34 @@ typedef struct fclVintageShopListObject_tag
 SIZE_ASSERT(fclVintageShopListObject, 17);
 OFFSET_ASSERT(fclVintageShopListObject, unk0, 0);
 OFFSET_ASSERT(fclVintageShopListObject, isBound, 16);
+
+/// Size 0x8.
+typedef struct fclVintageShopListScroll_tag
+{
+    s16 scrollPos; ///< 0x0
+    s16 scrollMax; ///< 0x2
+    s16 listMin; ///< 0x4
+    s16 listMax; ///< 0x6
+} fclVintageShopListScroll_t;
+SIZE_ASSERT(fclVintageShopListScroll_t, 8);
+OFFSET_ASSERT(fclVintageShopListScroll_t, scrollPos, 0);
+OFFSET_ASSERT(fclVintageShopListScroll_t, scrollMax, 2);
+OFFSET_ASSERT(fclVintageShopListScroll_t, listMin, 4);
+OFFSET_ASSERT(fclVintageShopListScroll_t, listMax, 6);
+
+/// Size 0x8.
+typedef struct fclVintageShopListSelect_tag
+{
+    s16 selIndex; ///< 0x0
+    s16 selPrevIndex; ///< 0x2
+    s16 selNext; ///< 0x4
+    s16 selLast; ///< 0x6
+} fclVintageShopListSelect_t;
+SIZE_ASSERT(fclVintageShopListSelect_t, 8);
+OFFSET_ASSERT(fclVintageShopListSelect_t, selIndex, 0);
+OFFSET_ASSERT(fclVintageShopListSelect_t, selPrevIndex, 2);
+OFFSET_ASSERT(fclVintageShopListSelect_t, selNext, 4);
+OFFSET_ASSERT(fclVintageShopListSelect_t, selLast, 6);
 
 /// Size 0x11B0.
 typedef struct fclVintageShopNumSelectPanel_tag
@@ -263,6 +319,34 @@ OFFSET_ASSERT(fclVintageShopParticleWork, field_10b8, 4280);
 OFFSET_ASSERT(fclVintageShopParticleWork, baseSize, 4284);
 OFFSET_ASSERT(fclVintageShopParticleWork, unk10c0, 4288);
 OFFSET_ASSERT(fclVintageShopParticleWork, speed, 4292);
+
+/// Size 0x8.
+typedef struct fclVintageShopScrollState_tag
+{
+    s16 minPos; ///< 0x0
+    s16 maxPos; ///< 0x2
+    s16 curPos; ///< 0x4
+    s16 prevPos; ///< 0x6
+} fclVintageShopScrollState_t;
+SIZE_ASSERT(fclVintageShopScrollState_t, 8);
+OFFSET_ASSERT(fclVintageShopScrollState_t, minPos, 0);
+OFFSET_ASSERT(fclVintageShopScrollState_t, maxPos, 2);
+OFFSET_ASSERT(fclVintageShopScrollState_t, curPos, 4);
+OFFSET_ASSERT(fclVintageShopScrollState_t, prevPos, 6);
+
+/// Size 0x20.
+typedef struct fclVintageShopSelectDesc_tag
+{
+    s64 pRef; ///< 0x0
+    s64 keyPair; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+} fclVintageShopSelectDesc;
+SIZE_ASSERT(fclVintageShopSelectDesc, 32);
+OFFSET_ASSERT(fclVintageShopSelectDesc, pRef, 0);
+OFFSET_ASSERT(fclVintageShopSelectDesc, keyPair, 8);
+OFFSET_ASSERT(fclVintageShopSelectDesc, unk10, 16);
+OFFSET_ASSERT(fclVintageShopSelectDesc, unk18, 24);
 
 /// Size 0x70.
 typedef struct fclVintageShopSelectView_tag

@@ -2,6 +2,18 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/calendar/calendar.h"
+#include "app/data/datItem.h"
+#include "app/data/datPersona.h"
+#include "app/data/datUnit.h"
+
+/// Size 0x8FFF.
+struct _per5_shop_data
+{
+    u8 NewListFlg[36863]; ///< 0x0
+};
+SIZE_ASSERT(_per5_shop_data, 36863);
+OFFSET_ASSERT(_per5_shop_data, NewListFlg, 0);
 
 /// Size 0x8.
 typedef struct btlChallengeRecord_tag
@@ -658,6 +670,210 @@ OFFSET_ASSERT(datGlobal_882400_ret_t, pNewsHead, 8);
 OFFSET_ASSERT(datGlobal_882400_ret_t, pNewsNext, 16);
 OFFSET_ASSERT(datGlobal_882400_ret_t, pNewsData, 24);
 
+/// Size 0x7A.
+typedef struct fclPublicShopStock_tag
+{
+    u8 unk0[60]; ///< 0x0
+    u8 stock[62]; ///< 0x3C
+} fclPublicShopStock;
+SIZE_ASSERT(fclPublicShopStock, 122);
+OFFSET_ASSERT(fclPublicShopStock, unk0, 0);
+OFFSET_ASSERT(fclPublicShopStock, stock, 60);
+
+/// Size 0x4.
+typedef struct fclArbeit_tag
+{
+    u16 flag; ///< 0x0
+    u8 value; ///< 0x2
+    u8 level; ///< 0x3
+} fclArbeit;
+SIZE_ASSERT(fclArbeit, 4);
+OFFSET_ASSERT(fclArbeit, flag, 0);
+OFFSET_ASSERT(fclArbeit, value, 2);
+OFFSET_ASSERT(fclArbeit, level, 3);
+
+/// Size 0x2C.
+typedef struct fclArbeitWork_tag
+{
+    u32 unk0; ///< 0x0
+    fclArbeit arbeit[10]; ///< 0x4
+} fclArbeitWork;
+SIZE_ASSERT(fclArbeitWork, 44);
+OFFSET_ASSERT(fclArbeitWork, unk0, 0);
+OFFSET_ASSERT(fclArbeitWork, arbeit, 4);
+
+/// Size 0x88.
+typedef struct scrTrophy_tag
+{
+    s8 kind; ///< 0x0
+    u8 unk1[105]; ///< 0x1
+    datGlobalPlayerTail playerTail; ///< 0x6A
+    u8 unk72[14]; ///< 0x72
+    u64 request; ///< 0x80
+} scrTrophy;
+SIZE_ASSERT(scrTrophy, 136);
+OFFSET_ASSERT(scrTrophy, kind, 0);
+OFFSET_ASSERT(scrTrophy, unk1, 1);
+OFFSET_ASSERT(scrTrophy, playerTail, 106);
+OFFSET_ASSERT(scrTrophy, unk72, 114);
+OFFSET_ASSERT(scrTrophy, request, 128);
+
+/// Size 0x10.
+typedef struct fclPublicShopBuyItem_tag
+{
+    u16 itemId; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    u32 num; ///< 0x4
+    u8 flag; ///< 0x8
+    u8 unk9[7]; ///< 0x9
+} fclPublicShopBuyItem;
+SIZE_ASSERT(fclPublicShopBuyItem, 16);
+OFFSET_ASSERT(fclPublicShopBuyItem, itemId, 0);
+OFFSET_ASSERT(fclPublicShopBuyItem, unk2, 2);
+OFFSET_ASSERT(fclPublicShopBuyItem, num, 4);
+OFFSET_ASSERT(fclPublicShopBuyItem, flag, 8);
+OFFSET_ASSERT(fclPublicShopBuyItem, unk9, 9);
+
+/// Size 0x1E4.
+typedef struct fclPublicShopBuy_tag
+{
+    fclPublicShopBuyItem item[30]; ///< 0x0
+    u32 total; ///< 0x1E0
+} fclPublicShopBuy;
+SIZE_ASSERT(fclPublicShopBuy, 484);
+OFFSET_ASSERT(fclPublicShopBuy, item, 0);
+OFFSET_ASSERT(fclPublicShopBuy, total, 480);
+
+/// Size 0x10.
+typedef struct soundAppSave_tag
+{
+    u64 unk0; ///< 0x0
+    u32 flags; ///< 0x8
+    u32 unkc; ///< 0xC
+} soundAppSave;
+SIZE_ASSERT(soundAppSave, 16);
+OFFSET_ASSERT(soundAppSave, unk0, 0);
+OFFSET_ASSERT(soundAppSave, flags, 8);
+OFFSET_ASSERT(soundAppSave, unkc, 12);
+
+/// Size 0x8.
+typedef struct fldStampCard_tag
+{
+    u32 bit; ///< 0x0
+    u8 point; ///< 0x4
+    u8 unk5[1]; ///< 0x5
+    s8 stampNum; ///< 0x6
+    u8 unk7[1]; ///< 0x7
+} fldStampCard;
+SIZE_ASSERT(fldStampCard, 8);
+OFFSET_ASSERT(fldStampCard, bit, 0);
+OFFSET_ASSERT(fldStampCard, point, 4);
+OFFSET_ASSERT(fldStampCard, unk5, 5);
+OFFSET_ASSERT(fldStampCard, stampNum, 6);
+OFFSET_ASSERT(fldStampCard, unk7, 7);
+
+/// Size 0x68.
+typedef struct fldStamp_tag
+{
+    fldStampCard card[12]; ///< 0x0
+    u32 total; ///< 0x60
+    u32 unk64; ///< 0x64
+} fldStamp;
+SIZE_ASSERT(fldStamp, 104);
+OFFSET_ASSERT(fldStamp, card, 0);
+OFFSET_ASSERT(fldStamp, total, 96);
+OFFSET_ASSERT(fldStamp, unk64, 100);
+
+/// Size 0x18118.
+typedef struct PACKED datSaveData_tag
+{
+    datUnit player[11]; ///< 0x0
+    u16 party[10]; ///< 0x1CE0
+    datItemBag item; ///< 0x1CF4
+    u32 itemBagPad; ///< 0x376C
+    u32 flag[400]; ///< 0x3770
+    s32 counter[384]; ///< 0x3DB0
+    datPersonaWork personaBook[464]; ///< 0x43B0
+    datAnalyze analyze; ///< 0x9AB0
+    calendar_work_s cldWork; ///< 0xA7BC
+    _per5_shop_data shopData; ///< 0xA7C4
+    u8 pad137c3; ///< 0x137C3
+    cmmWork_s cmmWork; ///< 0x137C4
+    s16 PcParam[5]; ///< 0x1394C
+    u8 heroName[400]; ///< 0x13956
+    cmpQuestWork questWork; ///< 0x13AE6
+    fclPublicShopStock fclPublicShopStock_[100]; ///< 0x13E0A
+    u8 pad16db2[2]; ///< 0x16DB2
+    cmmChatWork cmmChat; ///< 0x16DB4
+    u32 fldNpcBit[25]; ///< 0x1715C
+    u8 scrNpcQuest[80]; ///< 0x171C0
+    u32 fldPanel_[72]; ///< 0x17210
+    u8 fldLocalSave[64]; ///< 0x17330
+    u32 playTime; ///< 0x17370
+    u8 cmmCommon[640]; ///< 0x17374
+    u8 netNewsPaper[32]; ///< 0x175F4
+    fclArbeitWork fclArbeit_; ///< 0x17614
+    scrTrophy scrTrophy_; ///< 0x17640
+    fclPublicShopBuy fclPublicShopBuy_; ///< 0x176C8
+    u8 miscSaveData[144]; ///< 0x178AC
+    u8 fldCasino[80]; ///< 0x1793C
+    soundAppSave soundApp; ///< 0x1798C
+    u16 netAction[365]; ///< 0x1799C
+    u8 pad17c76[2]; ///< 0x17C76
+    fldStamp fldStamp_; ///< 0x17C78
+    u8 stampPad[256]; ///< 0x17CE0
+    u8 sdlScheduler[102]; ///< 0x17DE0
+    u8 pad17e46[2]; ///< 0x17E46
+    u8 schedulerWork[412]; ///< 0x17E48
+    u32 fclSkillCardCopy[32]; ///< 0x17FE4
+    btlChallengeRecord challengeRecords[16]; ///< 0x18064
+    u32 challengeExt[12]; ///< 0x180E4
+    u8 pad18114[4]; ///< 0x18114
+} datSaveData;
+SIZE_ASSERT(datSaveData, 98584);
+OFFSET_ASSERT(datSaveData, player, 0);
+OFFSET_ASSERT(datSaveData, party, 7392);
+OFFSET_ASSERT(datSaveData, item, 7412);
+OFFSET_ASSERT(datSaveData, itemBagPad, 14188);
+OFFSET_ASSERT(datSaveData, flag, 14192);
+OFFSET_ASSERT(datSaveData, counter, 15792);
+OFFSET_ASSERT(datSaveData, personaBook, 17328);
+OFFSET_ASSERT(datSaveData, analyze, 39600);
+OFFSET_ASSERT(datSaveData, cldWork, 42940);
+OFFSET_ASSERT(datSaveData, shopData, 42948);
+OFFSET_ASSERT(datSaveData, pad137c3, 79811);
+OFFSET_ASSERT(datSaveData, cmmWork, 79812);
+OFFSET_ASSERT(datSaveData, PcParam, 80204);
+OFFSET_ASSERT(datSaveData, heroName, 80214);
+OFFSET_ASSERT(datSaveData, questWork, 80614);
+OFFSET_ASSERT(datSaveData, fclPublicShopStock_, 81418);
+OFFSET_ASSERT(datSaveData, pad16db2, 93618);
+OFFSET_ASSERT(datSaveData, cmmChat, 93620);
+OFFSET_ASSERT(datSaveData, fldNpcBit, 94556);
+OFFSET_ASSERT(datSaveData, scrNpcQuest, 94656);
+OFFSET_ASSERT(datSaveData, fldPanel_, 94736);
+OFFSET_ASSERT(datSaveData, fldLocalSave, 95024);
+OFFSET_ASSERT(datSaveData, playTime, 95088);
+OFFSET_ASSERT(datSaveData, cmmCommon, 95092);
+OFFSET_ASSERT(datSaveData, netNewsPaper, 95732);
+OFFSET_ASSERT(datSaveData, fclArbeit_, 95764);
+OFFSET_ASSERT(datSaveData, scrTrophy_, 95808);
+OFFSET_ASSERT(datSaveData, fclPublicShopBuy_, 95944);
+OFFSET_ASSERT(datSaveData, miscSaveData, 96428);
+OFFSET_ASSERT(datSaveData, fldCasino, 96572);
+OFFSET_ASSERT(datSaveData, soundApp, 96652);
+OFFSET_ASSERT(datSaveData, netAction, 96668);
+OFFSET_ASSERT(datSaveData, pad17c76, 97398);
+OFFSET_ASSERT(datSaveData, fldStamp_, 97400);
+OFFSET_ASSERT(datSaveData, stampPad, 97504);
+OFFSET_ASSERT(datSaveData, sdlScheduler, 97760);
+OFFSET_ASSERT(datSaveData, pad17e46, 97862);
+OFFSET_ASSERT(datSaveData, schedulerWork, 97864);
+OFFSET_ASSERT(datSaveData, fclSkillCardCopy, 98276);
+OFFSET_ASSERT(datSaveData, challengeRecords, 98404);
+OFFSET_ASSERT(datSaveData, challengeExt, 98532);
+OFFSET_ASSERT(datSaveData, pad18114, 98580);
+
 /// Size 0x3C.
 typedef struct datShopStockHead_tag
 {
@@ -723,108 +939,6 @@ OFFSET_ASSERT(datShopStockHead, stockRank, 52);
 OFFSET_ASSERT(datShopStockHead, stockCost, 54);
 OFFSET_ASSERT(datShopStockHead, stockSeason, 56);
 OFFSET_ASSERT(datShopStockHead, stockOrder, 58);
-
-/// Size 0x4.
-typedef struct fclArbeit_tag
-{
-    u16 flag; ///< 0x0
-    u8 value; ///< 0x2
-    u8 level; ///< 0x3
-} fclArbeit;
-SIZE_ASSERT(fclArbeit, 4);
-OFFSET_ASSERT(fclArbeit, flag, 0);
-OFFSET_ASSERT(fclArbeit, value, 2);
-OFFSET_ASSERT(fclArbeit, level, 3);
-
-/// Size 0x2C.
-typedef struct fclArbeitWork_tag
-{
-    u32 unk0; ///< 0x0
-    fclArbeit arbeit[10]; ///< 0x4
-} fclArbeitWork;
-SIZE_ASSERT(fclArbeitWork, 44);
-OFFSET_ASSERT(fclArbeitWork, unk0, 0);
-OFFSET_ASSERT(fclArbeitWork, arbeit, 4);
-
-/// Size 0x10.
-typedef struct fclPublicShopBuyItem_tag
-{
-    u16 itemId; ///< 0x0
-    u8 unk2[2]; ///< 0x2
-    u32 num; ///< 0x4
-    u8 flag; ///< 0x8
-    u8 unk9[7]; ///< 0x9
-} fclPublicShopBuyItem;
-SIZE_ASSERT(fclPublicShopBuyItem, 16);
-OFFSET_ASSERT(fclPublicShopBuyItem, itemId, 0);
-OFFSET_ASSERT(fclPublicShopBuyItem, unk2, 2);
-OFFSET_ASSERT(fclPublicShopBuyItem, num, 4);
-OFFSET_ASSERT(fclPublicShopBuyItem, flag, 8);
-OFFSET_ASSERT(fclPublicShopBuyItem, unk9, 9);
-
-/// Size 0x1E4.
-typedef struct fclPublicShopBuy_tag
-{
-    fclPublicShopBuyItem item[30]; ///< 0x0
-    u32 total; ///< 0x1E0
-} fclPublicShopBuy;
-SIZE_ASSERT(fclPublicShopBuy, 484);
-OFFSET_ASSERT(fclPublicShopBuy, item, 0);
-OFFSET_ASSERT(fclPublicShopBuy, total, 480);
-
-/// Size 0x7A.
-typedef struct fclPublicShopStock_tag
-{
-    u8 unk0[60]; ///< 0x0
-    u8 stock[62]; ///< 0x3C
-} fclPublicShopStock;
-SIZE_ASSERT(fclPublicShopStock, 122);
-OFFSET_ASSERT(fclPublicShopStock, unk0, 0);
-OFFSET_ASSERT(fclPublicShopStock, stock, 60);
-
-/// Size 0x8.
-typedef struct fldStampCard_tag
-{
-    u32 bit; ///< 0x0
-    u8 point; ///< 0x4
-    u8 unk5[1]; ///< 0x5
-    s8 stampNum; ///< 0x6
-    u8 unk7[1]; ///< 0x7
-} fldStampCard;
-SIZE_ASSERT(fldStampCard, 8);
-OFFSET_ASSERT(fldStampCard, bit, 0);
-OFFSET_ASSERT(fldStampCard, point, 4);
-OFFSET_ASSERT(fldStampCard, unk5, 5);
-OFFSET_ASSERT(fldStampCard, stampNum, 6);
-OFFSET_ASSERT(fldStampCard, unk7, 7);
-
-/// Size 0x68.
-typedef struct fldStamp_tag
-{
-    fldStampCard card[12]; ///< 0x0
-    u32 total; ///< 0x60
-    u32 unk64; ///< 0x64
-} fldStamp;
-SIZE_ASSERT(fldStamp, 104);
-OFFSET_ASSERT(fldStamp, card, 0);
-OFFSET_ASSERT(fldStamp, total, 96);
-OFFSET_ASSERT(fldStamp, unk64, 100);
-
-/// Size 0x88.
-typedef struct scrTrophy_tag
-{
-    s8 kind; ///< 0x0
-    u8 unk1[105]; ///< 0x1
-    datGlobalPlayerTail playerTail; ///< 0x6A
-    u8 unk72[14]; ///< 0x72
-    u64 request; ///< 0x80
-} scrTrophy;
-SIZE_ASSERT(scrTrophy, 136);
-OFFSET_ASSERT(scrTrophy, kind, 0);
-OFFSET_ASSERT(scrTrophy, unk1, 1);
-OFFSET_ASSERT(scrTrophy, playerTail, 106);
-OFFSET_ASSERT(scrTrophy, unk72, 114);
-OFFSET_ASSERT(scrTrophy, request, 128);
 
 #ifdef __cplusplus
 extern "C" {

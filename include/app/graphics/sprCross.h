@@ -1091,6 +1091,16 @@ OFFSET_ASSERT(sprCrossWordWordEntry, dir, 4);
 OFFSET_ASSERT(sprCrossWordWordEntry, field_6, 6);
 OFFSET_ASSERT(sprCrossWordWordEntry, len, 8);
 
+/// Size 0x18.
+typedef struct sprStringRecord_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[16]; ///< 0x8
+} sprStringRecord;
+SIZE_ASSERT(sprStringRecord, 24);
+OFFSET_ASSERT(sprStringRecord, unk0, 0);
+OFFSET_ASSERT(sprStringRecord, unk8, 8);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

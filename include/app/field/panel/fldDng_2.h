@@ -117,6 +117,40 @@ OFFSET_ASSERT(fldDngCellStepWork, unk0, 0);
 OFFSET_ASSERT(fldDngCellStepWork, setNum, 22852);
 OFFSET_ASSERT(fldDngCellStepWork, unk5946, 22854);
 
+/// Size 0x68.
+typedef struct fldDngFloor_tag
+{
+    s64 unk0; ///< 0x0
+    s32 unk8; ///< 0x8
+    u8 unkc[12]; ///< 0xC
+    s32 unk18; ///< 0x18
+    u8 unk1c[12]; ///< 0x1C
+    s32 unk28; ///< 0x28
+    u8 unk2c[12]; ///< 0x2C
+    s32 unk38; ///< 0x38
+    u8 unk3c[12]; ///< 0x3C
+    s32 unk48; ///< 0x48
+    u8 unk4c[12]; ///< 0x4C
+    s32 unk58; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
+    s64 unk60; ///< 0x60
+} fldDngFloor;
+SIZE_ASSERT(fldDngFloor, 104);
+OFFSET_ASSERT(fldDngFloor, unk0, 0);
+OFFSET_ASSERT(fldDngFloor, unk8, 8);
+OFFSET_ASSERT(fldDngFloor, unkc, 12);
+OFFSET_ASSERT(fldDngFloor, unk18, 24);
+OFFSET_ASSERT(fldDngFloor, unk1c, 28);
+OFFSET_ASSERT(fldDngFloor, unk28, 40);
+OFFSET_ASSERT(fldDngFloor, unk2c, 44);
+OFFSET_ASSERT(fldDngFloor, unk38, 56);
+OFFSET_ASSERT(fldDngFloor, unk3c, 60);
+OFFSET_ASSERT(fldDngFloor, unk48, 72);
+OFFSET_ASSERT(fldDngFloor, unk4c, 76);
+OFFSET_ASSERT(fldDngFloor, unk58, 88);
+OFFSET_ASSERT(fldDngFloor, unk5c, 92);
+OFFSET_ASSERT(fldDngFloor, unk60, 96);
+
 /// Size 0x28.
 typedef struct fldDngLinkRule_tag
 {

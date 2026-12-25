@@ -3,6 +3,24 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x18.
+typedef struct padRumbleState_tag
+{
+    s32 amplitude; ///< 0x0
+    s32 period; ///< 0x4
+    s32 phase; ///< 0x8
+    s32 duration; ///< 0xC
+    s32 ampTarget; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} padRumbleState;
+SIZE_ASSERT(padRumbleState, 24);
+OFFSET_ASSERT(padRumbleState, amplitude, 0);
+OFFSET_ASSERT(padRumbleState, period, 4);
+OFFSET_ASSERT(padRumbleState, phase, 8);
+OFFSET_ASSERT(padRumbleState, duration, 12);
+OFFSET_ASSERT(padRumbleState, ampTarget, 16);
+OFFSET_ASSERT(padRumbleState, unk14, 20);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

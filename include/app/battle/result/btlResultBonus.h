@@ -3,6 +3,16 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
+typedef struct btlResultBonusDataPair_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlResultBonusDataPair;
+SIZE_ASSERT(btlResultBonusDataPair, 16);
+OFFSET_ASSERT(btlResultBonusDataPair, unk0, 0);
+OFFSET_ASSERT(btlResultBonusDataPair, unk8, 8);
+
 /// Size 0x40.
 typedef struct btlResultBonusRenderParam_tag
 {

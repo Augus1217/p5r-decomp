@@ -125,6 +125,24 @@ SIZE_ASSERT(cmpDrawPoint2D, 8);
 OFFSET_ASSERT(cmpDrawPoint2D, x, 0);
 OFFSET_ASSERT(cmpDrawPoint2D, y, 4);
 
+/// Size 0x28.
+typedef struct cmpDrawQuadDesc_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s32 unk20; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} cmpDrawQuadDesc_t;
+SIZE_ASSERT(cmpDrawQuadDesc_t, 40);
+OFFSET_ASSERT(cmpDrawQuadDesc_t, unk0, 0);
+OFFSET_ASSERT(cmpDrawQuadDesc_t, unk8, 8);
+OFFSET_ASSERT(cmpDrawQuadDesc_t, unk10, 16);
+OFFSET_ASSERT(cmpDrawQuadDesc_t, unk18, 24);
+OFFSET_ASSERT(cmpDrawQuadDesc_t, unk20, 32);
+OFFSET_ASSERT(cmpDrawQuadDesc_t, unk24, 36);
+
 /// Size 0x20.
 typedef struct cmpDrawQuadPoints_tag
 {
@@ -214,6 +232,18 @@ typedef struct cmpDrawTexture_tag
 SIZE_ASSERT(cmpDrawTexture, 16);
 OFFSET_ASSERT(cmpDrawTexture, unk0, 0);
 OFFSET_ASSERT(cmpDrawTexture, pTexture, 8);
+
+/// Size 0x8.
+typedef struct cmpDrawTriangleVertex_tag
+{
+    s32 unk0; ///< 0x0
+    s16 mapIdx; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+} cmpDrawTriangleVertex;
+SIZE_ASSERT(cmpDrawTriangleVertex, 8);
+OFFSET_ASSERT(cmpDrawTriangleVertex, unk0, 0);
+OFFSET_ASSERT(cmpDrawTriangleVertex, mapIdx, 4);
+OFFSET_ASSERT(cmpDrawTriangleVertex, unk6, 6);
 
 /// Size 0x38.
 typedef struct itemDrawParam_tag

@@ -887,6 +887,22 @@ OFFSET_ASSERT(btlActionCheckWork, turnCount, 640);
 OFFSET_ASSERT(btlActionCheckWork, targetData, 644);
 OFFSET_ASSERT(btlActionCheckWork, targetCount, 660);
 
+/// Size 0x28.
+typedef struct btlActionCutsceneEntry_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+} btlActionCutsceneEntry;
+SIZE_ASSERT(btlActionCutsceneEntry, 40);
+OFFSET_ASSERT(btlActionCutsceneEntry, unk0, 0);
+OFFSET_ASSERT(btlActionCutsceneEntry, unk8, 8);
+OFFSET_ASSERT(btlActionCutsceneEntry, unk10, 16);
+OFFSET_ASSERT(btlActionCutsceneEntry, unk18, 24);
+OFFSET_ASSERT(btlActionCutsceneEntry, unk20, 32);
+
 /// Size 0x10.
 typedef struct btlActionCutscenePlayerObject_tag
 {
@@ -1160,6 +1176,16 @@ OFFSET_ASSERT(btlActionFiberState, pEffect, 816);
 OFFSET_ASSERT(btlActionFiberState, pGui, 824);
 OFFSET_ASSERT(btlActionFiberState, unk340, 832);
 OFFSET_ASSERT(btlActionFiberState, unk1360, 4960);
+
+/// Size 0x8.
+typedef struct btlActionFloatPair_tag
+{
+    f32 unk0; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} btlActionFloatPair;
+SIZE_ASSERT(btlActionFloatPair, 8);
+OFFSET_ASSERT(btlActionFloatPair, unk0, 0);
+OFFSET_ASSERT(btlActionFloatPair, unk4, 4);
 
 /// Size 0x20.
 typedef struct btlActionHoldUpWork_tag
@@ -7073,6 +7099,18 @@ typedef struct btlBossBANKEventUnit_tag
 SIZE_ASSERT(btlBossBANKEventUnit, 32);
 OFFSET_ASSERT(btlBossBANKEventUnit, unk0, 0);
 OFFSET_ASSERT(btlBossBANKEventUnit, pUnit, 24);
+
+/// Size 0x18.
+typedef struct btlBossBANKFormationPath_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} btlBossBANKFormationPath_t;
+SIZE_ASSERT(btlBossBANKFormationPath_t, 24);
+OFFSET_ASSERT(btlBossBANKFormationPath_t, unk0, 0);
+OFFSET_ASSERT(btlBossBANKFormationPath_t, unk8, 8);
+OFFSET_ASSERT(btlBossBANKFormationPath_t, unk10, 16);
 
 /// Size 0x138.
 typedef struct btlBossBANKHoldUpPackage_tag
@@ -15669,6 +15707,30 @@ OFFSET_ASSERT(btlPhaseIntimidationFrame, pCutsceneList, 2472);
 OFFSET_ASSERT(btlPhaseIntimidationFrame, unk9b0, 2480);
 OFFSET_ASSERT(btlPhaseIntimidationFrame, unk1360, 4960);
 
+/// Size 0x48.
+typedef struct btlPhaseLoadRow_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+} btlPhaseLoadRow;
+SIZE_ASSERT(btlPhaseLoadRow, 72);
+OFFSET_ASSERT(btlPhaseLoadRow, unk0, 0);
+OFFSET_ASSERT(btlPhaseLoadRow, unk8, 8);
+OFFSET_ASSERT(btlPhaseLoadRow, unk10, 16);
+OFFSET_ASSERT(btlPhaseLoadRow, unk18, 24);
+OFFSET_ASSERT(btlPhaseLoadRow, unk20, 32);
+OFFSET_ASSERT(btlPhaseLoadRow, unk28, 40);
+OFFSET_ASSERT(btlPhaseLoadRow, unk30, 48);
+OFFSET_ASSERT(btlPhaseLoadRow, unk38, 56);
+OFFSET_ASSERT(btlPhaseLoadRow, unk40, 64);
+
 /// Size 0x118.
 typedef struct btlPhaseLvUpPackage_tag
 {
@@ -17838,6 +17900,26 @@ OFFSET_ASSERT(btlGuiCharaOrderList, pHead, 8);
 OFFSET_ASSERT(btlGuiCharaOrderList, pNext, 16);
 OFFSET_ASSERT(btlGuiCharaOrderList, pObject, 24);
 
+/// Size 0x10.
+typedef struct btlGuiCommandRes_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlGuiCommandRes;
+SIZE_ASSERT(btlGuiCommandRes, 16);
+OFFSET_ASSERT(btlGuiCommandRes, unk0, 0);
+OFFSET_ASSERT(btlGuiCommandRes, unk8, 8);
+
+/// Size 0x10.
+typedef struct btlGuiDefaultPanel_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlGuiDefaultPanel;
+SIZE_ASSERT(btlGuiDefaultPanel, 16);
+OFFSET_ASSERT(btlGuiDefaultPanel, unk0, 0);
+OFFSET_ASSERT(btlGuiDefaultPanel, unk8, 8);
+
 /// Size 0x48.
 typedef struct btlGuiHpGaugeArg_tag
 {
@@ -18480,6 +18562,32 @@ typedef struct btlResultContext_tag
 SIZE_ASSERT(btlResultContext, 80);
 OFFSET_ASSERT(btlResultContext, header, 0);
 OFFSET_ASSERT(btlResultContext, pData, 72);
+
+/// Size 0x50.
+typedef struct btlResultLevelUpLayout_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+} btlResultLevelUpLayout;
+SIZE_ASSERT(btlResultLevelUpLayout, 80);
+OFFSET_ASSERT(btlResultLevelUpLayout, unk0, 0);
+OFFSET_ASSERT(btlResultLevelUpLayout, unk8, 8);
+OFFSET_ASSERT(btlResultLevelUpLayout, unk10, 16);
+OFFSET_ASSERT(btlResultLevelUpLayout, unk18, 24);
+OFFSET_ASSERT(btlResultLevelUpLayout, unk20, 32);
+OFFSET_ASSERT(btlResultLevelUpLayout, unk28, 40);
+OFFSET_ASSERT(btlResultLevelUpLayout, unk30, 48);
+OFFSET_ASSERT(btlResultLevelUpLayout, unk38, 56);
+OFFSET_ASSERT(btlResultLevelUpLayout, unk40, 64);
+OFFSET_ASSERT(btlResultLevelUpLayout, unk48, 72);
 
 /// Size 0x4C0.
 typedef struct btlResultLevelUpPlateWork_tag
@@ -20056,6 +20164,54 @@ OFFSET_ASSERT(btlChallengeBonusLog, perfectRate, 56);
 OFFSET_ASSERT(btlChallengeBonusLog, hitCount, 64);
 OFFSET_ASSERT(btlChallengeBonusLog, unk44, 68);
 OFFSET_ASSERT(btlChallengeBonusLog, missCount, 72);
+
+/// Size 0x18.
+typedef struct btlGuiHelpAlmightyEn_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} btlGuiHelpAlmightyEn;
+SIZE_ASSERT(btlGuiHelpAlmightyEn, 24);
+OFFSET_ASSERT(btlGuiHelpAlmightyEn, unk0, 0);
+OFFSET_ASSERT(btlGuiHelpAlmightyEn, unk8, 8);
+OFFSET_ASSERT(btlGuiHelpAlmightyEn, unk10, 16);
+
+/// Size 0x18.
+typedef struct btlGuiHelpTakedownScore_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} btlGuiHelpTakedownScore;
+SIZE_ASSERT(btlGuiHelpTakedownScore, 24);
+OFFSET_ASSERT(btlGuiHelpTakedownScore, unk0, 0);
+OFFSET_ASSERT(btlGuiHelpTakedownScore, unk8, 8);
+OFFSET_ASSERT(btlGuiHelpTakedownScore, unk10, 16);
+
+/// Size 0x18.
+typedef struct btlGuiHelpTextEntry_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[14]; ///< 0x8
+    char code_[2]; ///< 0x16
+} btlGuiHelpTextEntry;
+SIZE_ASSERT(btlGuiHelpTextEntry, 24);
+OFFSET_ASSERT(btlGuiHelpTextEntry, unk0, 0);
+OFFSET_ASSERT(btlGuiHelpTextEntry, unk8, 8);
+OFFSET_ASSERT(btlGuiHelpTextEntry, code_, 22);
+
+/// Size 0x20.
+typedef struct btlGuiHelpWindCn_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    u8 unk10[16]; ///< 0x10
+} btlGuiHelpWindCn;
+SIZE_ASSERT(btlGuiHelpWindCn, 32);
+OFFSET_ASSERT(btlGuiHelpWindCn, unk0, 0);
+OFFSET_ASSERT(btlGuiHelpWindCn, unk8, 8);
+OFFSET_ASSERT(btlGuiHelpWindCn, unk10, 16);
 
 /// Size 0x40.
 typedef struct btlHelpTextBuffer_tag
@@ -24246,6 +24402,16 @@ SIZE_ASSERT(fldPCMoveFlags, 3418);
 OFFSET_ASSERT(fldPCMoveFlags, unk0, 0);
 OFFSET_ASSERT(fldPCMoveFlags, moveFlags, 3416);
 
+/// Size 0x10.
+typedef struct fldPCMoveParams_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldPCMoveParams_t;
+SIZE_ASSERT(fldPCMoveParams_t, 16);
+OFFSET_ASSERT(fldPCMoveParams_t, unk0, 0);
+OFFSET_ASSERT(fldPCMoveParams_t, unk8, 8);
+
 /// Size 0x2C58.
 typedef struct fldPCMoveResetWork_tag
 {
@@ -25315,6 +25481,18 @@ SIZE_ASSERT(fldUnitView5E8A, 1512);
 OFFSET_ASSERT(fldUnitView5E8A, unk0, 0);
 OFFSET_ASSERT(fldUnitView5E8A, mode, 1504);
 OFFSET_ASSERT(fldUnitView5E8A, unk5e2, 1506);
+
+/// Size 0x10.
+typedef struct gfwActorDefaults_tag
+{
+    s32 unk0; ///< 0x0
+    s32 unk4; ///< 0x4
+    u8 unk8[8]; ///< 0x8
+} gfwActorDefaults;
+SIZE_ASSERT(gfwActorDefaults, 16);
+OFFSET_ASSERT(gfwActorDefaults, unk0, 0);
+OFFSET_ASSERT(gfwActorDefaults, unk4, 4);
+OFFSET_ASSERT(gfwActorDefaults, unk8, 8);
 
 /// Size 0x10.
 typedef struct bltHitAttr_tag

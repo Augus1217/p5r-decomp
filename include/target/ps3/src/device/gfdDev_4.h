@@ -3,6 +3,14 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
+typedef struct gfdDevicePostEffectLightRef_tag
+{
+    s64 pLight; ///< 0x0
+} gfdDevicePostEffectLightRef;
+SIZE_ASSERT(gfdDevicePostEffectLightRef, 8);
+OFFSET_ASSERT(gfdDevicePostEffectLightRef, pLight, 0);
+
 /// Size 0x14.
 typedef struct gfdDrawCmdClip_tag
 {

@@ -3,6 +3,36 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
+typedef struct fclNameEntryGlyphCode_tag
+{
+    s16 buttons; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+} fclNameEntryGlyphCode;
+SIZE_ASSERT(fclNameEntryGlyphCode, 8);
+OFFSET_ASSERT(fclNameEntryGlyphCode, buttons, 0);
+OFFSET_ASSERT(fclNameEntryGlyphCode, unk2, 2);
+
+/// Size 0x8.
+typedef struct gameCallbackSlotValue_tag
+{
+    s64 pTrigger; ///< 0x0
+} gameCallbackSlotValue;
+SIZE_ASSERT(gameCallbackSlotValue, 8);
+OFFSET_ASSERT(gameCallbackSlotValue, pTrigger, 0);
+
+/// Size 0x8.
+typedef struct scrPadPressSnapshot_tag
+{
+    s16 unk0; ///< 0x0
+    s16 unk2; ///< 0x2
+    u8 unk4[4]; ///< 0x4
+} scrPadPressSnapshot;
+SIZE_ASSERT(scrPadPressSnapshot, 8);
+OFFSET_ASSERT(scrPadPressSnapshot, unk0, 0);
+OFFSET_ASSERT(scrPadPressSnapshot, unk2, 2);
+OFFSET_ASSERT(scrPadPressSnapshot, unk4, 4);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -4,6 +4,24 @@
 #include "forward.h"
 #include "app/system/font/itfMesManager.h"
 
+/// Size 0x18.
+typedef struct fldMsgFadeState_tag
+{
+    u8 alpha; ///< 0x0
+    s8 isFading; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    u8 pad_4[4]; ///< 0x4
+    s64 fadeTime; ///< 0x8
+    u8 unkc[4]; ///< 0x10
+    u8 pad_14[4]; ///< 0x14
+} fldMsgFadeState;
+SIZE_ASSERT(fldMsgFadeState, 24);
+OFFSET_ASSERT(fldMsgFadeState, alpha, 0);
+OFFSET_ASSERT(fldMsgFadeState, isFading, 1);
+OFFSET_ASSERT(fldMsgFadeState, unk2, 2);
+OFFSET_ASSERT(fldMsgFadeState, fadeTime, 8);
+OFFSET_ASSERT(fldMsgFadeState, unkc, 16);
+
 /// Size 0x448.
 typedef struct itfEffect_tag
 {
@@ -324,6 +342,26 @@ OFFSET_ASSERT(itfGreeting, unk1ac, 428);
 OFFSET_ASSERT(itfGreeting, scaleA, 444);
 OFFSET_ASSERT(itfGreeting, unk1c0, 448);
 OFFSET_ASSERT(itfGreeting, scaleB, 456);
+
+/// Size 0x8.
+typedef struct itfMesManagerAngleValue_tag
+{
+    f32 angle; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} itfMesManagerAngleValue;
+SIZE_ASSERT(itfMesManagerAngleValue, 8);
+OFFSET_ASSERT(itfMesManagerAngleValue, angle, 0);
+OFFSET_ASSERT(itfMesManagerAngleValue, unk4, 4);
+
+/// Size 0x8.
+typedef struct itfMesManagerOffsetXValue_tag
+{
+    f32 value; ///< 0x0
+    f32 offsetX; ///< 0x4
+} itfMesManagerOffsetXValue;
+SIZE_ASSERT(itfMesManagerOffsetXValue, 8);
+OFFSET_ASSERT(itfMesManagerOffsetXValue, value, 0);
+OFFSET_ASSERT(itfMesManagerOffsetXValue, offsetX, 4);
 
 /// Size 0x8.
 typedef struct itfMesManagerVec2_tag
@@ -657,6 +695,22 @@ typedef struct itfMsgSpeakerInit_tag
 SIZE_ASSERT(itfMsgSpeakerInit, 44);
 OFFSET_ASSERT(itfMsgSpeakerInit, unk0, 0);
 OFFSET_ASSERT(itfMsgSpeakerInit, baseFps, 40);
+
+/// Size 0x18.
+typedef struct itfMsgSpeakerState_tag
+{
+    s16 state; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    u8 pad_4[4]; ///< 0x4
+    s64 scrollPos; ///< 0x8
+    u8 unkc[4]; ///< 0x10
+    u8 pad_14[4]; ///< 0x14
+} itfMsgSpeakerState_t;
+SIZE_ASSERT(itfMsgSpeakerState_t, 24);
+OFFSET_ASSERT(itfMsgSpeakerState_t, state, 0);
+OFFSET_ASSERT(itfMsgSpeakerState_t, unk2, 2);
+OFFSET_ASSERT(itfMsgSpeakerState_t, scrollPos, 8);
+OFFSET_ASSERT(itfMsgSpeakerState_t, unkc, 16);
 
 /// Size 0x1B4.
 typedef struct itfMsgStyle_tag

@@ -35,6 +35,20 @@ public:
 };
 #endif
 
+/// Size 0x10.
+typedef struct khNetworkSocialDebugCursor_tag
+{
+    s32 cursorCol; ///< 0x0
+    s32 cursorRow; ///< 0x4
+    s32 posX; ///< 0x8
+    s32 posY; ///< 0xC
+} khNetworkSocialDebugCursor;
+SIZE_ASSERT(khNetworkSocialDebugCursor, 16);
+OFFSET_ASSERT(khNetworkSocialDebugCursor, cursorCol, 0);
+OFFSET_ASSERT(khNetworkSocialDebugCursor, cursorRow, 4);
+OFFSET_ASSERT(khNetworkSocialDebugCursor, posX, 8);
+OFFSET_ASSERT(khNetworkSocialDebugCursor, posY, 12);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

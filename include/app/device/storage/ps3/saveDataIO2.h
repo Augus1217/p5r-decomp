@@ -3,6 +3,86 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x70.
+typedef struct saveDataIO2OptionRow_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s64 unk50; ///< 0x50
+    s64 unk58; ///< 0x58
+    s64 unk60; ///< 0x60
+    s64 unk68; ///< 0x68
+} saveDataIO2OptionRow;
+SIZE_ASSERT(saveDataIO2OptionRow, 112);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk0, 0);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk8, 8);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk10, 16);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk18, 24);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk20, 32);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk28, 40);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk30, 48);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk38, 56);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk40, 64);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk48, 72);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk50, 80);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk58, 88);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk60, 96);
+OFFSET_ASSERT(saveDataIO2OptionRow, unk68, 104);
+
+/// Size 0x50.
+typedef struct saveDataIO2SlotRow_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+} saveDataIO2SlotRow;
+SIZE_ASSERT(saveDataIO2SlotRow, 80);
+OFFSET_ASSERT(saveDataIO2SlotRow, unk0, 0);
+OFFSET_ASSERT(saveDataIO2SlotRow, unk8, 8);
+OFFSET_ASSERT(saveDataIO2SlotRow, unk10, 16);
+OFFSET_ASSERT(saveDataIO2SlotRow, unk18, 24);
+OFFSET_ASSERT(saveDataIO2SlotRow, unk20, 32);
+OFFSET_ASSERT(saveDataIO2SlotRow, unk28, 40);
+OFFSET_ASSERT(saveDataIO2SlotRow, unk30, 48);
+OFFSET_ASSERT(saveDataIO2SlotRow, unk38, 56);
+OFFSET_ASSERT(saveDataIO2SlotRow, unk40, 64);
+OFFSET_ASSERT(saveDataIO2SlotRow, unk48, 72);
+
+/// Size 0x38.
+typedef struct saveDataIO2TextEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+} saveDataIO2TextEntry;
+SIZE_ASSERT(saveDataIO2TextEntry, 56);
+OFFSET_ASSERT(saveDataIO2TextEntry, unk0, 0);
+OFFSET_ASSERT(saveDataIO2TextEntry, unk8, 8);
+OFFSET_ASSERT(saveDataIO2TextEntry, unk10, 16);
+OFFSET_ASSERT(saveDataIO2TextEntry, unk18, 24);
+OFFSET_ASSERT(saveDataIO2TextEntry, unk20, 32);
+OFFSET_ASSERT(saveDataIO2TextEntry, unk28, 40);
+OFFSET_ASSERT(saveDataIO2TextEntry, unk30, 48);
+
 /// Size 0x10.
 typedef struct saveDataSummary_tag
 {

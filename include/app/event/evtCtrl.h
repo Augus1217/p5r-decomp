@@ -231,6 +231,16 @@ OFFSET_ASSERT(evtCtrlWork_s, pTaskSub, 80);
 OFFSET_ASSERT(evtCtrlWork_s, unk58, 88);
 OFFSET_ASSERT(evtCtrlWork_s, pTexture, 96);
 
+/// Size 0x8.
+typedef struct evtFadeInfoRate_tag
+{
+    f32 timer; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} evtFadeInfoRate;
+SIZE_ASSERT(evtFadeInfoRate, 8);
+OFFSET_ASSERT(evtFadeInfoRate, timer, 0);
+OFFSET_ASSERT(evtFadeInfoRate, unk4, 4);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

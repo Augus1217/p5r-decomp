@@ -117,6 +117,14 @@ SIZE_ASSERT(utlGameHeapBlock, 48);
 OFFSET_ASSERT(utlGameHeapBlock, unk0, 0);
 OFFSET_ASSERT(utlGameHeapBlock, fnGetBlock, 40);
 
+/// Size 0x8.
+typedef struct utlSlotFadeHandle_tag
+{
+    s64 pHeapHolder; ///< 0x0
+} utlSlotFadeHandle;
+SIZE_ASSERT(utlSlotFadeHandle, 8);
+OFFSET_ASSERT(utlSlotFadeHandle, pHeapHolder, 0);
+
 /// Size 0x40.
 typedef struct utlStreamReader_tag
 {

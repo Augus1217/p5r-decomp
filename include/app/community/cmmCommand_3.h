@@ -3,6 +3,16 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
+typedef struct cmmKfevtWorkRef_tag
+{
+    s32 scriptPara[2]; ///< 0x0
+    s64 pWork; ///< 0x8
+} cmmKfevtWorkRef;
+SIZE_ASSERT(cmmKfevtWorkRef, 16);
+OFFSET_ASSERT(cmmKfevtWorkRef, scriptPara, 0);
+OFFSET_ASSERT(cmmKfevtWorkRef, pWork, 8);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -3,6 +3,18 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
+typedef struct evtCondTable_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} evtCondTable;
+SIZE_ASSERT(evtCondTable, 16);
+OFFSET_ASSERT(evtCondTable, unk0, 0);
+OFFSET_ASSERT(evtCondTable, count, 8);
+OFFSET_ASSERT(evtCondTable, unkc, 12);
+
 /// Size 0x8.
 typedef struct evtFileDDDecoEntry_tag
 {

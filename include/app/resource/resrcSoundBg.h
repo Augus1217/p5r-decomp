@@ -3,6 +3,18 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x18.
+typedef struct appSoundBgEnvFile_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} appSoundBgEnvFile;
+SIZE_ASSERT(appSoundBgEnvFile, 24);
+OFFSET_ASSERT(appSoundBgEnvFile, unk0, 0);
+OFFSET_ASSERT(appSoundBgEnvFile, unk8, 8);
+OFFSET_ASSERT(appSoundBgEnvFile, unk10, 16);
+
 /// Size 0x50.
 typedef struct resrcSoundEnvSheetData_tag
 {

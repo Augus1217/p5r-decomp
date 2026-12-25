@@ -970,6 +970,46 @@ SIZE_ASSERT(fclItemShopState, 6);
 OFFSET_ASSERT(fclItemShopState, unk0, 0);
 OFFSET_ASSERT(fclItemShopState, stateId, 4);
 
+/// Size 0x80.
+typedef struct fclItemSmokeColorTable_tag
+{
+    s64 colorEdge; ///< 0x0
+    s64 colorCore; ///< 0x8
+    s64 colorRim; ///< 0x10
+    s64 colorHaze; ///< 0x18
+    s64 colorSoot; ///< 0x20
+    s64 colorAsh; ///< 0x28
+    s64 colorEmber; ///< 0x30
+    s64 colorSpark; ///< 0x38
+    s64 colorFog; ///< 0x40
+    s64 colorDust; ///< 0x48
+    s64 colorPuff; ///< 0x50
+    s64 colorVeil; ///< 0x58
+    s64 colorTint; ///< 0x60
+    s64 colorShade; ///< 0x68
+    s64 colorGlow; ///< 0x70
+    s32 colorTail; ///< 0x78
+    u8 unk7c[4]; ///< 0x7C
+} fclItemSmokeColorTable;
+SIZE_ASSERT(fclItemSmokeColorTable, 128);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorEdge, 0);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorCore, 8);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorRim, 16);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorHaze, 24);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorSoot, 32);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorAsh, 40);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorEmber, 48);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorSpark, 56);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorFog, 64);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorDust, 72);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorPuff, 80);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorVeil, 88);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorTint, 96);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorShade, 104);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorGlow, 112);
+OFFSET_ASSERT(fclItemSmokeColorTable, colorTail, 120);
+OFFSET_ASSERT(fclItemSmokeColorTable, unk7c, 124);
+
 /// Size 0x50.
 typedef struct fclItemUpperDrawSlot_tag
 {

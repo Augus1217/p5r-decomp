@@ -4,6 +4,7 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPolygonGlitter.h"
 
 /// Size 0xA0.
 typedef struct gfdEPLLineEmitter_tag
@@ -410,6 +411,7 @@ void gfdEPLPolygonWindSetParameter(gfdEPLPolygonWind *pPolyWind, void *pParams);
 s64 gfdEPLPolygonWindGetParam(gfdEPLPolygonWindParam *a0);
 void gfdEPLPolygonWindApplyKey(gfdEPLPolygonWind *pPolyWind, gfdKeyTrack *pKey);
 void gfdEPLPolygonWindSetDirty(gfdEPLPolygonWind *pPolyWind);
+extern gfdEPLPolygonTypeEntry gfdEPLPolygonWindTypeTable[1] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

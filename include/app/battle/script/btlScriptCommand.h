@@ -3,6 +3,22 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x28.
+typedef struct btlScriptResourceRef_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s8 flags; ///< 0x10
+    u8 unk11[15]; ///< 0x11
+    s16 refCount; ///< 0x20
+    u8 unk22[6]; ///< 0x22
+} btlScriptResourceRef;
+SIZE_ASSERT(btlScriptResourceRef, 40);
+OFFSET_ASSERT(btlScriptResourceRef, unk0, 0);
+OFFSET_ASSERT(btlScriptResourceRef, flags, 16);
+OFFSET_ASSERT(btlScriptResourceRef, unk11, 17);
+OFFSET_ASSERT(btlScriptResourceRef, refCount, 32);
+OFFSET_ASSERT(btlScriptResourceRef, unk22, 34);
+
 extern "C" {
 s32 btlScript_BTL_CUTSCENE_LOAD(void);
 s32 btlScript_BTL_CUTSCENE_LOADSYNC(void);

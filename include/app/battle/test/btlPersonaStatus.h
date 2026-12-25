@@ -17,6 +17,34 @@ OFFSET_ASSERT(btlBackdrop, flags, 64);
 OFFSET_ASSERT(btlBackdrop, unk41, 65);
 OFFSET_ASSERT(btlBackdrop, pTexture, 72);
 
+/// Size 0x18.
+typedef struct btlEnemyAnalyzeRow_tag
+{
+    s16 unk0; ///< 0x0
+    s16 unk2; ///< 0x2
+    s16 unk4; ///< 0x4
+    s16 unk6; ///< 0x6
+    s16 unk8; ///< 0x8
+    s16 unka; ///< 0xA
+    s16 unkc; ///< 0xC
+    s16 unke; ///< 0xE
+    s16 unk10; ///< 0x10
+    s16 unk12; ///< 0x12
+    u8 unk14[4]; ///< 0x14
+} btlEnemyAnalyzeRow;
+SIZE_ASSERT(btlEnemyAnalyzeRow, 24);
+OFFSET_ASSERT(btlEnemyAnalyzeRow, unk0, 0);
+OFFSET_ASSERT(btlEnemyAnalyzeRow, unk2, 2);
+OFFSET_ASSERT(btlEnemyAnalyzeRow, unk4, 4);
+OFFSET_ASSERT(btlEnemyAnalyzeRow, unk6, 6);
+OFFSET_ASSERT(btlEnemyAnalyzeRow, unk8, 8);
+OFFSET_ASSERT(btlEnemyAnalyzeRow, unka, 10);
+OFFSET_ASSERT(btlEnemyAnalyzeRow, unkc, 12);
+OFFSET_ASSERT(btlEnemyAnalyzeRow, unke, 14);
+OFFSET_ASSERT(btlEnemyAnalyzeRow, unk10, 16);
+OFFSET_ASSERT(btlEnemyAnalyzeRow, unk12, 18);
+OFFSET_ASSERT(btlEnemyAnalyzeRow, unk14, 20);
+
 /// Size 0x40.
 typedef struct btlMenuCmdState_tag
 {

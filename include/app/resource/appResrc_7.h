@@ -4,6 +4,20 @@
 #include "forward.h"
 
 /// Size 0x8.
+typedef struct appCalendarResrc_tag
+{
+    u8 calTime; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s16 calDay; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+} appCalendarResrc;
+SIZE_ASSERT(appCalendarResrc, 8);
+OFFSET_ASSERT(appCalendarResrc, calTime, 0);
+OFFSET_ASSERT(appCalendarResrc, unk1, 1);
+OFFSET_ASSERT(appCalendarResrc, calDay, 4);
+OFFSET_ASSERT(appCalendarResrc, unk6, 6);
+
+/// Size 0x8.
 typedef struct appResrcHoldItem_tag
 {
     s64 resId; ///< 0x0

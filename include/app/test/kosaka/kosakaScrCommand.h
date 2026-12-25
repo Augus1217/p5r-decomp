@@ -40,6 +40,26 @@ public:
 SIZE_ASSERT(gameMouseWorkEffect, 8);
 #endif
 
+/// Size 0x18.
+typedef struct khEffPcStuUpParam_tag
+{
+    u8 enabled; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 paramA; ///< 0x4
+    s32 paramB; ///< 0x8
+    s32 paramC; ///< 0xC
+    s32 paramD; ///< 0x10
+    s32 level; ///< 0x14
+} khEffPcStuUpParam;
+SIZE_ASSERT(khEffPcStuUpParam, 24);
+OFFSET_ASSERT(khEffPcStuUpParam, enabled, 0);
+OFFSET_ASSERT(khEffPcStuUpParam, unk1, 1);
+OFFSET_ASSERT(khEffPcStuUpParam, paramA, 4);
+OFFSET_ASSERT(khEffPcStuUpParam, paramB, 8);
+OFFSET_ASSERT(khEffPcStuUpParam, paramC, 12);
+OFFSET_ASSERT(khEffPcStuUpParam, paramD, 16);
+OFFSET_ASSERT(khEffPcStuUpParam, level, 20);
+
 /// Size 0x28.
 typedef struct kosakaTexDispDrawCtx_tag
 {

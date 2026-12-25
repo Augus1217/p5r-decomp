@@ -137,6 +137,18 @@ SIZE_ASSERT(fldNotifyWindow, 80);
 OFFSET_ASSERT(fldNotifyWindow, unk0, 0);
 OFFSET_ASSERT(fldNotifyWindow, pWork, 72);
 
+/// Size 0x20.
+typedef struct fldQuadFrameIndex_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    u8 unk10[16]; ///< 0x10
+} fldQuadFrameIndex;
+SIZE_ASSERT(fldQuadFrameIndex, 32);
+OFFSET_ASSERT(fldQuadFrameIndex, unk0, 0);
+OFFSET_ASSERT(fldQuadFrameIndex, unk8, 8);
+OFFSET_ASSERT(fldQuadFrameIndex, unk10, 16);
+
 /// Size 0x50.
 typedef struct fldSaveDataLoadRef_tag
 {

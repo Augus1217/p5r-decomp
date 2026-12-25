@@ -696,6 +696,16 @@ OFFSET_ASSERT(fclShopBaseTalkWork, voiceKey, 508);
 OFFSET_ASSERT(fclShopBaseTalkWork, unk1fe, 510);
 OFFSET_ASSERT(fclShopBaseTalkWork, isDone, 2486);
 
+/// Size 0x8.
+typedef struct fclShopBaseWaitTime_tag
+{
+    f32 unk0; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} fclShopBaseWaitTime;
+SIZE_ASSERT(fclShopBaseWaitTime, 8);
+OFFSET_ASSERT(fclShopBaseWaitTime, unk0, 0);
+OFFSET_ASSERT(fclShopBaseWaitTime, unk4, 4);
+
 /// Size 0x9A8.
 typedef struct fclShopBaseWork_tag
 {

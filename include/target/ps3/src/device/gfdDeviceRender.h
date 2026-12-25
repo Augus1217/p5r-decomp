@@ -13,6 +13,30 @@ SIZE_ASSERT(appResrcSysFlags, 4);
 OFFSET_ASSERT(appResrcSysFlags, word, 0);
 OFFSET_ASSERT(appResrcSysFlags, byte, 0);
 
+/// Size 0x40.
+typedef struct gamePostPassParam_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    s64 unk28; ///< 0x28
+    s32 unk30; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 value; ///< 0x38
+} gamePostPassParam;
+SIZE_ASSERT(gamePostPassParam, 64);
+OFFSET_ASSERT(gamePostPassParam, unk0, 0);
+OFFSET_ASSERT(gamePostPassParam, unk8, 8);
+OFFSET_ASSERT(gamePostPassParam, unk10, 16);
+OFFSET_ASSERT(gamePostPassParam, unk18, 24);
+OFFSET_ASSERT(gamePostPassParam, unk20, 32);
+OFFSET_ASSERT(gamePostPassParam, unk28, 40);
+OFFSET_ASSERT(gamePostPassParam, unk30, 48);
+OFFSET_ASSERT(gamePostPassParam, unk34, 52);
+OFFSET_ASSERT(gamePostPassParam, value, 56);
+
 /// Size 0x60.
 typedef struct gfdAssetSystem_tag
 {
@@ -175,6 +199,48 @@ OFFSET_ASSERT(gfdDepthCopyWork, pStencil, 32);
 OFFSET_ASSERT(gfdDepthCopyWork, pResolve, 40);
 OFFSET_ASSERT(gfdDepthCopyWork, unk30, 48);
 OFFSET_ASSERT(gfdDepthCopyWork, isEnabled, 96);
+
+/// Size 0x100.
+typedef struct gfdDevCmdConfigTable_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+    s32 unk18; ///< 0x18
+    u8 unk1c[28]; ///< 0x1C
+    s32 unk38; ///< 0x38
+    u8 unk3c[28]; ///< 0x3C
+    s32 unk58; ///< 0x58
+    u8 unk5c[28]; ///< 0x5C
+    s32 unk78; ///< 0x78
+    u8 unk7c[28]; ///< 0x7C
+    s32 unk98; ///< 0x98
+    u8 unk9c[28]; ///< 0x9C
+    s32 unkb8; ///< 0xB8
+    u8 unkbc[28]; ///< 0xBC
+    s32 unkd8; ///< 0xD8
+    u8 unkdc[28]; ///< 0xDC
+    s32 unkf8; ///< 0xF8
+    u8 unkfc[4]; ///< 0xFC
+} gfdDevCmdConfigTable;
+SIZE_ASSERT(gfdDevCmdConfigTable, 256);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unk0, 0);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unk10, 16);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unk18, 24);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unk1c, 28);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unk38, 56);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unk3c, 60);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unk58, 88);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unk5c, 92);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unk78, 120);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unk7c, 124);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unk98, 152);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unk9c, 156);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unkb8, 184);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unkbc, 188);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unkd8, 216);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unkdc, 220);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unkf8, 248);
+OFFSET_ASSERT(gfdDevCmdConfigTable, unkfc, 252);
 
 /// Size 0x220.
 typedef struct gfdDeviceObjectBody_tag
@@ -2352,6 +2418,16 @@ OFFSET_ASSERT(gfdRenderOt, postCB, 32);
 OFFSET_ASSERT(gfdRenderOt, next, 40);
 OFFSET_ASSERT(gfdRenderOt, nextOpt, 48);
 OFFSET_ASSERT(gfdRenderOt, cull, 56);
+
+/// Size 0x10.
+typedef struct gfdRenderOutlineParam_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} gfdRenderOutlineParam;
+SIZE_ASSERT(gfdRenderOutlineParam, 16);
+OFFSET_ASSERT(gfdRenderOutlineParam, unk0, 0);
+OFFSET_ASSERT(gfdRenderOutlineParam, unk8, 8);
 
 /// Size 0x220.
 typedef struct gfdShaderStateCache_tag

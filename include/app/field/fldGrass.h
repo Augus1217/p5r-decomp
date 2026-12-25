@@ -23,6 +23,16 @@ SIZE_ASSERT(appResrcObjSetWork, 80);
 OFFSET_ASSERT(appResrcObjSetWork, unk0, 0);
 OFFSET_ASSERT(appResrcObjSetWork, pBody, 72);
 
+/// Size 0x10.
+typedef struct fldGrassParentNode_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldGrassParentNode;
+SIZE_ASSERT(fldGrassParentNode, 16);
+OFFSET_ASSERT(fldGrassParentNode, unk0, 0);
+OFFSET_ASSERT(fldGrassParentNode, unk8, 8);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

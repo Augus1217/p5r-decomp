@@ -338,6 +338,18 @@ SIZE_ASSERT(fldLocalBGMWork, 488);
 OFFSET_ASSERT(fldLocalBGMWork, unk0, 0);
 OFFSET_ASSERT(fldLocalBGMWork, flags, 480);
 
+/// Size 0x8.
+typedef struct fldLocalBtlEndFadeState_tag
+{
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 fadeState; ///< 0x4
+} fldLocalBtlEndFadeState;
+SIZE_ASSERT(fldLocalBtlEndFadeState, 8);
+OFFSET_ASSERT(fldLocalBtlEndFadeState, flags, 0);
+OFFSET_ASSERT(fldLocalBtlEndFadeState, unk1, 1);
+OFFSET_ASSERT(fldLocalBtlEndFadeState, fadeState, 4);
+
 /// Size 0x78.
 typedef struct fldLocalCPosCursor_tag
 {
@@ -620,15 +632,15 @@ typedef struct fldLocalIdList_tag
     u8 unk17[2]; ///< 0x17
     s8 resNo; ///< 0x19
     s16 count; ///< 0x1A
-} fldLocalIdList;
-SIZE_ASSERT(fldLocalIdList, 28);
-OFFSET_ASSERT(fldLocalIdList, ids, 0);
-OFFSET_ASSERT(fldLocalIdList, flags, 20);
-OFFSET_ASSERT(fldLocalIdList, subNo, 21);
-OFFSET_ASSERT(fldLocalIdList, subIndex, 22);
-OFFSET_ASSERT(fldLocalIdList, unk17, 23);
-OFFSET_ASSERT(fldLocalIdList, resNo, 25);
-OFFSET_ASSERT(fldLocalIdList, count, 26);
+} fldLocalIdList_t;
+SIZE_ASSERT(fldLocalIdList_t, 28);
+OFFSET_ASSERT(fldLocalIdList_t, ids, 0);
+OFFSET_ASSERT(fldLocalIdList_t, flags, 20);
+OFFSET_ASSERT(fldLocalIdList_t, subNo, 21);
+OFFSET_ASSERT(fldLocalIdList_t, subIndex, 22);
+OFFSET_ASSERT(fldLocalIdList_t, unk17, 23);
+OFFSET_ASSERT(fldLocalIdList_t, resNo, 25);
+OFFSET_ASSERT(fldLocalIdList_t, count, 26);
 
 /// Size 0x18.
 typedef struct fldLocalInfo18_tag
@@ -901,6 +913,70 @@ OFFSET_ASSERT(fldLocalParamFlags, major, 4);
 OFFSET_ASSERT(fldLocalParamFlags, minor, 6);
 OFFSET_ASSERT(fldLocalParamFlags, unk8, 8);
 OFFSET_ASSERT(fldLocalParamFlags, kind, 15);
+
+/// Size 0xE0.
+typedef struct fldLocalPartySave_tag
+{
+    s32 hpA; ///< 0x0
+    s32 spA; ///< 0x4
+    u8 unk8[16]; ///< 0x8
+    s32 hpB; ///< 0x18
+    s32 spB; ///< 0x1C
+    u8 unk20[16]; ///< 0x20
+    s32 hpC; ///< 0x30
+    s32 spC; ///< 0x34
+    u8 unk38[16]; ///< 0x38
+    s32 hpD; ///< 0x48
+    s32 spD; ///< 0x4C
+    u8 unk50[16]; ///< 0x50
+    s32 hpE; ///< 0x60
+    s32 spE; ///< 0x64
+    u8 unk68[16]; ///< 0x68
+    s32 hpF; ///< 0x78
+    s32 spF; ///< 0x7C
+    u8 unk80[16]; ///< 0x80
+    s32 hpG; ///< 0x90
+    s32 spG; ///< 0x94
+    u8 unk98[16]; ///< 0x98
+    s32 hpH; ///< 0xA8
+    s32 spH; ///< 0xAC
+    u8 unkb0[16]; ///< 0xB0
+    s32 hpI; ///< 0xC0
+    s32 spI; ///< 0xC4
+    u8 unkc8[16]; ///< 0xC8
+    s32 hpJ; ///< 0xD8
+    s32 spJ; ///< 0xDC
+} fldLocalPartySave_t;
+SIZE_ASSERT(fldLocalPartySave_t, 224);
+OFFSET_ASSERT(fldLocalPartySave_t, hpA, 0);
+OFFSET_ASSERT(fldLocalPartySave_t, spA, 4);
+OFFSET_ASSERT(fldLocalPartySave_t, unk8, 8);
+OFFSET_ASSERT(fldLocalPartySave_t, hpB, 24);
+OFFSET_ASSERT(fldLocalPartySave_t, spB, 28);
+OFFSET_ASSERT(fldLocalPartySave_t, unk20, 32);
+OFFSET_ASSERT(fldLocalPartySave_t, hpC, 48);
+OFFSET_ASSERT(fldLocalPartySave_t, spC, 52);
+OFFSET_ASSERT(fldLocalPartySave_t, unk38, 56);
+OFFSET_ASSERT(fldLocalPartySave_t, hpD, 72);
+OFFSET_ASSERT(fldLocalPartySave_t, spD, 76);
+OFFSET_ASSERT(fldLocalPartySave_t, unk50, 80);
+OFFSET_ASSERT(fldLocalPartySave_t, hpE, 96);
+OFFSET_ASSERT(fldLocalPartySave_t, spE, 100);
+OFFSET_ASSERT(fldLocalPartySave_t, unk68, 104);
+OFFSET_ASSERT(fldLocalPartySave_t, hpF, 120);
+OFFSET_ASSERT(fldLocalPartySave_t, spF, 124);
+OFFSET_ASSERT(fldLocalPartySave_t, unk80, 128);
+OFFSET_ASSERT(fldLocalPartySave_t, hpG, 144);
+OFFSET_ASSERT(fldLocalPartySave_t, spG, 148);
+OFFSET_ASSERT(fldLocalPartySave_t, unk98, 152);
+OFFSET_ASSERT(fldLocalPartySave_t, hpH, 168);
+OFFSET_ASSERT(fldLocalPartySave_t, spH, 172);
+OFFSET_ASSERT(fldLocalPartySave_t, unkb0, 176);
+OFFSET_ASSERT(fldLocalPartySave_t, hpI, 192);
+OFFSET_ASSERT(fldLocalPartySave_t, spI, 196);
+OFFSET_ASSERT(fldLocalPartySave_t, unkc8, 200);
+OFFSET_ASSERT(fldLocalPartySave_t, hpJ, 216);
+OFFSET_ASSERT(fldLocalPartySave_t, spJ, 220);
 
 /// Size 0x1020.
 typedef struct fldLocalPathWork_tag
@@ -1532,7 +1608,7 @@ void fldLocalAddIconId(s32 iconId);
 void fldLocalRemoveIconId(s32 iconId);
 s32 fldLocalIsInIdTable(u32 id);
 void fldLocalClearIdTable(void);
-fldLocalIdList *fldLocalGetIdList(void);
+fldLocalIdList_t *fldLocalGetIdList(void);
 s32 fldLocalCheckDungeonFlag_0(s32 flagId);
 s64 fldLocalClearCounter(void);
 s32 fldLocalGetBtlFlagA(void);
@@ -1805,7 +1881,7 @@ extern fldLocalBtlEndFadeState fldLocalStatus HIDDEN;
 extern u8 fldLocalStartMode HIDDEN;
 extern void *fldLocalBGSetupArg HIDDEN;
 extern void *fldLocalDataPtr HIDDEN;
-extern u32 fldLocalDngSubRouteCount HIDDEN;
+extern fldLocalIdList_t fldLocalIdList HIDDEN;
 extern fldLocalPartySave_t fldLocalPartySave HIDDEN;
 #ifdef __cplusplus
 }

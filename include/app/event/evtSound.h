@@ -132,6 +132,28 @@ OFFSET_ASSERT(fldMeshMaterial, flags, 8);
 OFFSET_ASSERT(fldMeshMaterial, unkc, 12);
 OFFSET_ASSERT(fldMeshMaterial, pMaterials, 16);
 
+/// Size 0xA8.
+typedef struct lpsLipsSoundInfo_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    u8 unk10[56]; ///< 0x10
+    s32 unk48; ///< 0x48
+    u8 unk4c[72]; ///< 0x4C
+    u8 pad_94[4]; ///< 0x94
+    s64 unk94; ///< 0x98
+    s32 unk9c; ///< 0xA0
+    u8 pad_a4[4]; ///< 0xA4
+} lpsLipsSoundInfo;
+SIZE_ASSERT(lpsLipsSoundInfo, 168);
+OFFSET_ASSERT(lpsLipsSoundInfo, unk0, 0);
+OFFSET_ASSERT(lpsLipsSoundInfo, unk8, 8);
+OFFSET_ASSERT(lpsLipsSoundInfo, unk10, 16);
+OFFSET_ASSERT(lpsLipsSoundInfo, unk48, 72);
+OFFSET_ASSERT(lpsLipsSoundInfo, unk4c, 76);
+OFFSET_ASSERT(lpsLipsSoundInfo, unk94, 152);
+OFFSET_ASSERT(lpsLipsSoundInfo, unk9c, 160);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

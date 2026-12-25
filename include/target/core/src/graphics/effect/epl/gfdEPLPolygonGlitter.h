@@ -76,6 +76,20 @@ struct gfdEPLPolygonGlitter_tag_A0_t
 SIZE_ASSERT(gfdEPLPolygonGlitter_tag_A0_t, 8);
 OFFSET_ASSERT(gfdEPLPolygonGlitter_tag_A0_t, pParams, 0);
 
+/// Size 0x28.
+typedef struct gfdEPLPolygonTypeEntry_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pUpdate; ///< 0x8
+    u8 unk10[20]; ///< 0x10
+    s32 typeId; ///< 0x24
+} gfdEPLPolygonTypeEntry;
+SIZE_ASSERT(gfdEPLPolygonTypeEntry, 40);
+OFFSET_ASSERT(gfdEPLPolygonTypeEntry, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonTypeEntry, pUpdate, 8);
+OFFSET_ASSERT(gfdEPLPolygonTypeEntry, unk10, 16);
+OFFSET_ASSERT(gfdEPLPolygonTypeEntry, typeId, 36);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -100,6 +114,7 @@ void *gfdEPLPolygonGlitterGetParameter(gfdEPLPolygonGlitter *pPolyGlitter);
 void gfdEPLPolygonGlitterApplyKey(gfdEPLPolygonGlitter *pPolyGlitter, gfdKeyTrack *pKey);
 void gfdEPLPolygonGlitterSetDirty(gfdEPLPolygonGlitter *pPolyGlitter);
 u32 gfdEPLMeshInit(gfdEPLMeshEmitter *a0, f32 *a1, u32 a2, f32 a3);
+extern gfdEPLPolygonTypeEntry gfdEPLPolygonGlitterTypeTable[1] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -942,6 +942,18 @@ SIZE_ASSERT(cldTimer, 8);
 OFFSET_ASSERT(cldTimer, unk0, 0);
 OFFSET_ASSERT(cldTimer, elapsed, 4);
 
+/// Size 0x10.
+typedef struct fldDrawRect_tag
+{
+    s64 unk0; ///< 0x0
+    s32 unk8; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fldDrawRect;
+SIZE_ASSERT(fldDrawRect, 16);
+OFFSET_ASSERT(fldDrawRect, unk0, 0);
+OFFSET_ASSERT(fldDrawRect, unk8, 8);
+OFFSET_ASSERT(fldDrawRect, unkc, 12);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -5,6 +5,16 @@
 #include "app/data/datPersona.h"
 
 /// Size 0x10.
+typedef struct datAffectSupport_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} datAffectSupport_t;
+SIZE_ASSERT(datAffectSupport_t, 16);
+OFFSET_ASSERT(datAffectSupport_t, unk0, 0);
+OFFSET_ASSERT(datAffectSupport_t, unk8, 8);
+
+/// Size 0x10.
 struct datGetSkillList_ret_t
 {
     s16 skillHead; ///< 0x0
@@ -93,6 +103,16 @@ OFFSET_ASSERT(datUnitStatus, unke, 14);
 OFFSET_ASSERT(datUnitStatus, exp, 16);
 OFFSET_ASSERT(datUnitStatus, affinity, 20);
 OFFSET_ASSERT(datUnitStatus, unk16, 22);
+
+/// Size 0x10.
+typedef struct datUnitSupportTableRecord_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} datUnitSupportTableRecord;
+SIZE_ASSERT(datUnitSupportTableRecord, 16);
+OFFSET_ASSERT(datUnitSupportTableRecord, unk0, 0);
+OFFSET_ASSERT(datUnitSupportTableRecord, unk8, 8);
 
 /// Size 0x1C.
 typedef struct datUnitSupport_tag

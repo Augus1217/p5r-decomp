@@ -5,6 +5,20 @@
 #include "app/battle/btlAction_types.h"
 #include "app/battle/camera/btlCamera.h"
 
+/// Size 0x20.
+typedef struct btlGuiGaugeSpriteEntry_tag
+{
+    s64 pos; ///< 0x0
+    s64 uv; ///< 0x8
+    s64 color; ///< 0x10
+    s64 texId; ///< 0x18
+} btlGuiGaugeSpriteEntry;
+SIZE_ASSERT(btlGuiGaugeSpriteEntry, 32);
+OFFSET_ASSERT(btlGuiGaugeSpriteEntry, pos, 0);
+OFFSET_ASSERT(btlGuiGaugeSpriteEntry, uv, 8);
+OFFSET_ASSERT(btlGuiGaugeSpriteEntry, color, 16);
+OFFSET_ASSERT(btlGuiGaugeSpriteEntry, texId, 24);
+
 /// Size 0xD30.
 typedef struct btlGuiPartyMemberPanel_tag
 {
@@ -527,6 +541,224 @@ OFFSET_ASSERT(datCharaGaugeState, unk0, 0);
 OFFSET_ASSERT(datCharaGaugeState, enabled, 9);
 OFFSET_ASSERT(datCharaGaugeState, unka, 10);
 OFFSET_ASSERT(datCharaGaugeState, spValue, 12);
+
+/// Size 0x20.
+typedef struct fldHitTarget_tag
+{
+    s64 pHead; ///< 0x0
+    s64 pPrev; ///< 0x8
+    s64 pNext; ///< 0x10
+    s64 pTail; ///< 0x18
+} fldHitTarget;
+SIZE_ASSERT(fldHitTarget, 32);
+OFFSET_ASSERT(fldHitTarget, pHead, 0);
+OFFSET_ASSERT(fldHitTarget, pPrev, 8);
+OFFSET_ASSERT(fldHitTarget, pNext, 16);
+OFFSET_ASSERT(fldHitTarget, pTail, 24);
+
+/// Size 0x30.
+typedef struct fldLayoutEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+} fldLayoutEntry;
+SIZE_ASSERT(fldLayoutEntry, 48);
+OFFSET_ASSERT(fldLayoutEntry, unk0, 0);
+OFFSET_ASSERT(fldLayoutEntry, unk8, 8);
+OFFSET_ASSERT(fldLayoutEntry, unk10, 16);
+OFFSET_ASSERT(fldLayoutEntry, unk18, 24);
+OFFSET_ASSERT(fldLayoutEntry, unk20, 32);
+OFFSET_ASSERT(fldLayoutEntry, unk28, 40);
+
+/// Size 0x28.
+typedef struct fldNavNode_tag
+{
+    s64 syncState; ///< 0x0
+    s64 pPrimary; ///< 0x8
+    s64 pName; ///< 0x10
+    s64 pSecondary; ///< 0x18
+    s64 pNext; ///< 0x20
+} fldNavNode;
+SIZE_ASSERT(fldNavNode, 40);
+OFFSET_ASSERT(fldNavNode, syncState, 0);
+OFFSET_ASSERT(fldNavNode, pPrimary, 8);
+OFFSET_ASSERT(fldNavNode, pName, 16);
+OFFSET_ASSERT(fldNavNode, pSecondary, 24);
+OFFSET_ASSERT(fldNavNode, pNext, 32);
+
+/// Size 0x40.
+typedef struct fldPanelTableEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s32 unk38; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+} fldPanelTableEntry;
+SIZE_ASSERT(fldPanelTableEntry, 64);
+OFFSET_ASSERT(fldPanelTableEntry, unk0, 0);
+OFFSET_ASSERT(fldPanelTableEntry, unk8, 8);
+OFFSET_ASSERT(fldPanelTableEntry, unk10, 16);
+OFFSET_ASSERT(fldPanelTableEntry, unk18, 24);
+OFFSET_ASSERT(fldPanelTableEntry, unk20, 32);
+OFFSET_ASSERT(fldPanelTableEntry, unk28, 40);
+OFFSET_ASSERT(fldPanelTableEntry, unk30, 48);
+OFFSET_ASSERT(fldPanelTableEntry, unk38, 56);
+OFFSET_ASSERT(fldPanelTableEntry, unk3c, 60);
+
+/// Size 0x18.
+typedef struct fldPartyEntryA_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldPartyEntryA;
+SIZE_ASSERT(fldPartyEntryA, 24);
+OFFSET_ASSERT(fldPartyEntryA, unk0, 0);
+OFFSET_ASSERT(fldPartyEntryA, unk8, 8);
+OFFSET_ASSERT(fldPartyEntryA, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldPartyEntryAnim_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldPartyEntryAnim;
+SIZE_ASSERT(fldPartyEntryAnim, 24);
+OFFSET_ASSERT(fldPartyEntryAnim, unk0, 0);
+OFFSET_ASSERT(fldPartyEntryAnim, unk8, 8);
+OFFSET_ASSERT(fldPartyEntryAnim, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldPartyEntryCursor_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldPartyEntryCursor;
+SIZE_ASSERT(fldPartyEntryCursor, 24);
+OFFSET_ASSERT(fldPartyEntryCursor, unk0, 0);
+OFFSET_ASSERT(fldPartyEntryCursor, unk8, 8);
+OFFSET_ASSERT(fldPartyEntryCursor, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldPartyEntryDesc_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldPartyEntryDesc;
+SIZE_ASSERT(fldPartyEntryDesc, 24);
+OFFSET_ASSERT(fldPartyEntryDesc, unk0, 0);
+OFFSET_ASSERT(fldPartyEntryDesc, unk8, 8);
+OFFSET_ASSERT(fldPartyEntryDesc, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldPartyEntryIcon_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldPartyEntryIcon;
+SIZE_ASSERT(fldPartyEntryIcon, 24);
+OFFSET_ASSERT(fldPartyEntryIcon, unk0, 0);
+OFFSET_ASSERT(fldPartyEntryIcon, unk8, 8);
+OFFSET_ASSERT(fldPartyEntryIcon, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldPartyEntryMarker_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldPartyEntryMarker;
+SIZE_ASSERT(fldPartyEntryMarker, 24);
+OFFSET_ASSERT(fldPartyEntryMarker, unk0, 0);
+OFFSET_ASSERT(fldPartyEntryMarker, unk8, 8);
+OFFSET_ASSERT(fldPartyEntryMarker, unk10, 16);
+
+/// Size 0x10.
+typedef struct fldPartyLayoutA_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldPartyLayoutA;
+SIZE_ASSERT(fldPartyLayoutA, 16);
+OFFSET_ASSERT(fldPartyLayoutA, unk0, 0);
+OFFSET_ASSERT(fldPartyLayoutA, unk8, 8);
+
+/// Size 0x10.
+typedef struct fldPartyLayoutB_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldPartyLayoutB;
+SIZE_ASSERT(fldPartyLayoutB, 16);
+OFFSET_ASSERT(fldPartyLayoutB, unk0, 0);
+OFFSET_ASSERT(fldPartyLayoutB, unk8, 8);
+
+/// Size 0x10.
+typedef struct fldPartyLayoutC_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldPartyLayoutC;
+SIZE_ASSERT(fldPartyLayoutC, 16);
+OFFSET_ASSERT(fldPartyLayoutC, unk0, 0);
+OFFSET_ASSERT(fldPartyLayoutC, unk8, 8);
+
+/// Size 0x10.
+typedef struct fldPartyLayoutD_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldPartyLayoutD;
+SIZE_ASSERT(fldPartyLayoutD, 16);
+OFFSET_ASSERT(fldPartyLayoutD, unk0, 0);
+OFFSET_ASSERT(fldPartyLayoutD, unk8, 8);
+
+/// Size 0x10.
+typedef struct fldPartyLayoutE_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldPartyLayoutE;
+SIZE_ASSERT(fldPartyLayoutE, 16);
+OFFSET_ASSERT(fldPartyLayoutE, unk0, 0);
+OFFSET_ASSERT(fldPartyLayoutE, unk8, 8);
+
+/// Size 0x10.
+typedef struct fldPartyLayoutF_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldPartyLayoutF;
+SIZE_ASSERT(fldPartyLayoutF, 16);
+OFFSET_ASSERT(fldPartyLayoutF, unk0, 0);
+OFFSET_ASSERT(fldPartyLayoutF, unk8, 8);
+
+/// Size 0x18.
+typedef struct fldWinTextureInfo_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s32 unk10; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} fldWinTextureInfo;
+SIZE_ASSERT(fldWinTextureInfo, 24);
+OFFSET_ASSERT(fldWinTextureInfo, unk0, 0);
+OFFSET_ASSERT(fldWinTextureInfo, unk8, 8);
+OFFSET_ASSERT(fldWinTextureInfo, unk10, 16);
+OFFSET_ASSERT(fldWinTextureInfo, unk14, 20);
 
 #ifdef __cplusplus
 extern "C" {

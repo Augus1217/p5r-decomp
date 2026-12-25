@@ -94,6 +94,28 @@ SIZE_ASSERT(needleDeviceCmdBuffer, 32);
 OFFSET_ASSERT(needleDeviceCmdBuffer, unk0, 0);
 OFFSET_ASSERT(needleDeviceCmdBuffer, bufferSize, 24);
 
+/// Size 0x20.
+typedef struct needleDeviceCoreConfig_tag
+{
+    s32 unk0; ///< 0x0
+    s32 unk4; ///< 0x4
+    s32 unk8; ///< 0x8
+    s32 unkc; ///< 0xC
+    s32 unk10; ///< 0x10
+    s32 unk14; ///< 0x14
+    s32 unk18; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} needleDeviceCoreConfig;
+SIZE_ASSERT(needleDeviceCoreConfig, 32);
+OFFSET_ASSERT(needleDeviceCoreConfig, unk0, 0);
+OFFSET_ASSERT(needleDeviceCoreConfig, unk4, 4);
+OFFSET_ASSERT(needleDeviceCoreConfig, unk8, 8);
+OFFSET_ASSERT(needleDeviceCoreConfig, unkc, 12);
+OFFSET_ASSERT(needleDeviceCoreConfig, unk10, 16);
+OFFSET_ASSERT(needleDeviceCoreConfig, unk14, 20);
+OFFSET_ASSERT(needleDeviceCoreConfig, unk18, 24);
+OFFSET_ASSERT(needleDeviceCoreConfig, unk1c, 28);
+
 /// Size 0xBA8.
 typedef struct needleDeviceCore_tag
 {
@@ -367,6 +389,26 @@ typedef struct needleDeviceObject_tag
 } needleDeviceObject;
 SIZE_ASSERT(needleDeviceObject, 8);
 OFFSET_ASSERT(needleDeviceObject, pVtable, 0);
+
+/// Size 0x38.
+typedef struct needleFramePoolState_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+} needleFramePoolState_t;
+SIZE_ASSERT(needleFramePoolState_t, 56);
+OFFSET_ASSERT(needleFramePoolState_t, unk0, 0);
+OFFSET_ASSERT(needleFramePoolState_t, unk8, 8);
+OFFSET_ASSERT(needleFramePoolState_t, unk10, 16);
+OFFSET_ASSERT(needleFramePoolState_t, unk18, 24);
+OFFSET_ASSERT(needleFramePoolState_t, unk20, 32);
+OFFSET_ASSERT(needleFramePoolState_t, unk28, 40);
+OFFSET_ASSERT(needleFramePoolState_t, unk30, 48);
 
 /// Size 0x1D78.
 typedef struct needleProcess_tag

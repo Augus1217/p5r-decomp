@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 #include "app/system/font/itfMsgProcedure.h"
 
 /// Size 0x40.
@@ -287,6 +288,50 @@ OFFSET_ASSERT(itfMesFlow, unk80, 136);
 OFFSET_ASSERT(itfMesFlow, unk84, 140);
 OFFSET_ASSERT(itfMesFlow, unk86, 142);
 
+/// Size 0x78.
+typedef struct itfMesManagerBalloonStyle_tag
+{
+    u8 unk0[24]; ///< 0x0
+    f32 rectX; ///< 0x18
+    f32 rectYOff; ///< 0x1C
+    f32 rectZ; ///< 0x20
+    f32 rectH; ///< 0x24
+    f32 rectY; ///< 0x28
+    f32 rectW; ///< 0x2C
+    f32 offsetX; ///< 0x30
+    f32 offsetY; ///< 0x34
+    gfdCommonVec2 vecOffset; ///< 0x38
+    u8 unk40[24]; ///< 0x40
+    f32 tintColor; ///< 0x58
+    f32 texScale; ///< 0x5C
+    f32 texLeft; ///< 0x60
+    f32 texTop; ///< 0x64
+    f32 texRight; ///< 0x68
+    f32 texBottom; ///< 0x6C
+    f32 texWidth; ///< 0x70
+    f32 texHeight; ///< 0x74
+} itfMesManagerBalloonStyle_t;
+SIZE_ASSERT(itfMesManagerBalloonStyle_t, 120);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, unk0, 0);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, rectX, 24);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, rectYOff, 28);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, rectZ, 32);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, rectH, 36);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, rectY, 40);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, rectW, 44);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, offsetX, 48);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, offsetY, 52);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, vecOffset, 56);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, unk40, 64);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, tintColor, 88);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, texScale, 92);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, texLeft, 96);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, texTop, 100);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, texRight, 104);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, texBottom, 108);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, texWidth, 112);
+OFFSET_ASSERT(itfMesManagerBalloonStyle_t, texHeight, 116);
+
 /// Size 0x10.
 typedef struct itfMesManagerCountWork_tag
 {
@@ -340,6 +385,22 @@ OFFSET_ASSERT(itfMesManagerPage, unkc, 12);
 OFFSET_ASSERT(itfMesManagerPage, pChild, 40);
 OFFSET_ASSERT(itfMesManagerPage, unk30, 48);
 OFFSET_ASSERT(itfMesManagerPage, pNext, 56);
+
+/// Size 0x8.
+typedef struct itfMesManagerPending_tag
+{
+    u8 isPending; ///< 0x0
+    u8 unk1[1]; ///< 0x1
+    s16 msgId; ///< 0x2
+    u8 unk4[2]; ///< 0x4
+    s16 pageNo; ///< 0x6
+} itfMesManagerPending_t;
+SIZE_ASSERT(itfMesManagerPending_t, 8);
+OFFSET_ASSERT(itfMesManagerPending_t, isPending, 0);
+OFFSET_ASSERT(itfMesManagerPending_t, unk1, 1);
+OFFSET_ASSERT(itfMesManagerPending_t, msgId, 2);
+OFFSET_ASSERT(itfMesManagerPending_t, unk4, 4);
+OFFSET_ASSERT(itfMesManagerPending_t, pageNo, 6);
 
 /// Size 0x50.
 typedef struct itfMesManagerPosParam_tag
@@ -586,6 +647,20 @@ OFFSET_ASSERT(itfMesManagerSelectDraw, pItems, 24);
 OFFSET_ASSERT(itfMesManagerSelectDraw, unk20, 32);
 OFFSET_ASSERT(itfMesManagerSelectDraw, pExtra, 56);
 OFFSET_ASSERT(itfMesManagerSelectDraw, procId, 64);
+
+/// Size 0x20.
+typedef struct itfMesManagerStat_tag
+{
+    void *pNodes; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 pHead; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+} itfMesManagerStat;
+SIZE_ASSERT(itfMesManagerStat, 32);
+OFFSET_ASSERT(itfMesManagerStat, pNodes, 0);
+OFFSET_ASSERT(itfMesManagerStat, unk8, 8);
+OFFSET_ASSERT(itfMesManagerStat, pHead, 16);
+OFFSET_ASSERT(itfMesManagerStat, unk18, 24);
 
 /// Size 0x10.
 typedef struct itfMesManagerTaskArg_tag

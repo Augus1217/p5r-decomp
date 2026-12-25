@@ -4,6 +4,294 @@
 #include "forward.h"
 
 /// Size 0x10.
+typedef struct soundManagerBankAmbient_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankAmbient;
+SIZE_ASSERT(soundManagerBankAmbient, 16);
+OFFSET_ASSERT(soundManagerBankAmbient, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankAmbient, unk4, 4);
+OFFSET_ASSERT(soundManagerBankAmbient, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankBattle_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankBattle;
+SIZE_ASSERT(soundManagerBankBattle, 16);
+OFFSET_ASSERT(soundManagerBankBattle, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankBattle, unk4, 4);
+OFFSET_ASSERT(soundManagerBankBattle, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankBus_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankBus;
+SIZE_ASSERT(soundManagerBankBus, 16);
+OFFSET_ASSERT(soundManagerBankBus, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankBus, unk4, 4);
+OFFSET_ASSERT(soundManagerBankBus, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankCache_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankCache;
+SIZE_ASSERT(soundManagerBankCache, 16);
+OFFSET_ASSERT(soundManagerBankCache, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankCache, unk4, 4);
+OFFSET_ASSERT(soundManagerBankCache, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankCue_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankCue;
+SIZE_ASSERT(soundManagerBankCue, 16);
+OFFSET_ASSERT(soundManagerBankCue, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankCue, unk4, 4);
+OFFSET_ASSERT(soundManagerBankCue, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankDesc_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankDesc;
+SIZE_ASSERT(soundManagerBankDesc, 16);
+OFFSET_ASSERT(soundManagerBankDesc, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankDesc, unk4, 4);
+OFFSET_ASSERT(soundManagerBankDesc, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankDialog_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankDialog;
+SIZE_ASSERT(soundManagerBankDialog, 16);
+OFFSET_ASSERT(soundManagerBankDialog, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankDialog, unk4, 4);
+OFFSET_ASSERT(soundManagerBankDialog, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankEffect_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankEffect;
+SIZE_ASSERT(soundManagerBankEffect, 16);
+OFFSET_ASSERT(soundManagerBankEffect, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankEffect, unk4, 4);
+OFFSET_ASSERT(soundManagerBankEffect, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankEntry_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankEntry;
+SIZE_ASSERT(soundManagerBankEntry, 16);
+OFFSET_ASSERT(soundManagerBankEntry, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankEntry, unk4, 4);
+OFFSET_ASSERT(soundManagerBankEntry, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankEvent_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankEvent;
+SIZE_ASSERT(soundManagerBankEvent, 16);
+OFFSET_ASSERT(soundManagerBankEvent, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankEvent, unk4, 4);
+OFFSET_ASSERT(soundManagerBankEvent, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankFade_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankFade;
+SIZE_ASSERT(soundManagerBankFade, 16);
+OFFSET_ASSERT(soundManagerBankFade, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankFade, unk4, 4);
+OFFSET_ASSERT(soundManagerBankFade, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankField_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankField;
+SIZE_ASSERT(soundManagerBankField, 16);
+OFFSET_ASSERT(soundManagerBankField, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankField, unk4, 4);
+OFFSET_ASSERT(soundManagerBankField, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankGain_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankGain;
+SIZE_ASSERT(soundManagerBankGain, 16);
+OFFSET_ASSERT(soundManagerBankGain, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankGain, unk4, 4);
+OFFSET_ASSERT(soundManagerBankGain, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankInfo_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankInfo;
+SIZE_ASSERT(soundManagerBankInfo, 16);
+OFFSET_ASSERT(soundManagerBankInfo, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankInfo, unk4, 4);
+OFFSET_ASSERT(soundManagerBankInfo, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankJingle_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankJingle;
+SIZE_ASSERT(soundManagerBankJingle, 16);
+OFFSET_ASSERT(soundManagerBankJingle, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankJingle, unk4, 4);
+OFFSET_ASSERT(soundManagerBankJingle, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankLoop_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankLoop;
+SIZE_ASSERT(soundManagerBankLoop, 16);
+OFFSET_ASSERT(soundManagerBankLoop, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankLoop, unk4, 4);
+OFFSET_ASSERT(soundManagerBankLoop, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankMenu_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankMenu;
+SIZE_ASSERT(soundManagerBankMenu, 16);
+OFFSET_ASSERT(soundManagerBankMenu, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankMenu, unk4, 4);
+OFFSET_ASSERT(soundManagerBankMenu, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankMixer_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankMixer;
+SIZE_ASSERT(soundManagerBankMixer, 16);
+OFFSET_ASSERT(soundManagerBankMixer, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankMixer, unk4, 4);
+OFFSET_ASSERT(soundManagerBankMixer, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankMovie_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankMovie;
+SIZE_ASSERT(soundManagerBankMovie, 16);
+OFFSET_ASSERT(soundManagerBankMovie, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankMovie, unk4, 4);
+OFFSET_ASSERT(soundManagerBankMovie, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankMusic_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankMusic;
+SIZE_ASSERT(soundManagerBankMusic, 16);
+OFFSET_ASSERT(soundManagerBankMusic, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankMusic, unk4, 4);
+OFFSET_ASSERT(soundManagerBankMusic, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankPan_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankPan;
+SIZE_ASSERT(soundManagerBankPan, 16);
+OFFSET_ASSERT(soundManagerBankPan, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankPan, unk4, 4);
+OFFSET_ASSERT(soundManagerBankPan, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankRecord_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankRecord;
+SIZE_ASSERT(soundManagerBankRecord, 16);
+OFFSET_ASSERT(soundManagerBankRecord, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankRecord, unk4, 4);
+OFFSET_ASSERT(soundManagerBankRecord, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankReverb_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankReverb;
+SIZE_ASSERT(soundManagerBankReverb, 16);
+OFFSET_ASSERT(soundManagerBankReverb, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankReverb, unk4, 4);
+OFFSET_ASSERT(soundManagerBankReverb, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankSetting_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankSetting;
+SIZE_ASSERT(soundManagerBankSetting, 16);
+OFFSET_ASSERT(soundManagerBankSetting, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankSetting, unk4, 4);
+OFFSET_ASSERT(soundManagerBankSetting, typeId, 12);
+
+/// Size 0x10.
 typedef struct soundManagerBankSlot_tag
 {
     s32 entryCount; ///< 0x0
@@ -14,6 +302,78 @@ SIZE_ASSERT(soundManagerBankSlot, 16);
 OFFSET_ASSERT(soundManagerBankSlot, entryCount, 0);
 OFFSET_ASSERT(soundManagerBankSlot, unk4, 4);
 OFFSET_ASSERT(soundManagerBankSlot, acbTypeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankState_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankState;
+SIZE_ASSERT(soundManagerBankState, 16);
+OFFSET_ASSERT(soundManagerBankState, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankState, unk4, 4);
+OFFSET_ASSERT(soundManagerBankState, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankStream_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankStream;
+SIZE_ASSERT(soundManagerBankStream, 16);
+OFFSET_ASSERT(soundManagerBankStream, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankStream, unk4, 4);
+OFFSET_ASSERT(soundManagerBankStream, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankSystem_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankSystem;
+SIZE_ASSERT(soundManagerBankSystem, 16);
+OFFSET_ASSERT(soundManagerBankSystem, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankSystem, unk4, 4);
+OFFSET_ASSERT(soundManagerBankSystem, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankTrack_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankTrack;
+SIZE_ASSERT(soundManagerBankTrack, 16);
+OFFSET_ASSERT(soundManagerBankTrack, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankTrack, unk4, 4);
+OFFSET_ASSERT(soundManagerBankTrack, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankTrigger_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankTrigger;
+SIZE_ASSERT(soundManagerBankTrigger, 16);
+OFFSET_ASSERT(soundManagerBankTrigger, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankTrigger, unk4, 4);
+OFFSET_ASSERT(soundManagerBankTrigger, typeId, 12);
+
+/// Size 0x10.
+typedef struct soundManagerBankVoice_tag
+{
+    s32 isLoaded; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 typeId; ///< 0xC
+} soundManagerBankVoice;
+SIZE_ASSERT(soundManagerBankVoice, 16);
+OFFSET_ASSERT(soundManagerBankVoice, isLoaded, 0);
+OFFSET_ASSERT(soundManagerBankVoice, unk4, 4);
+OFFSET_ASSERT(soundManagerBankVoice, typeId, 12);
 
 /// Size 0x220.
 typedef struct soundManagerBank_tag

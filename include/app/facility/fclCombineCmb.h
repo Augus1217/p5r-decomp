@@ -176,6 +176,22 @@ OFFSET_ASSERT(fclCmbRootListAnim, timer, 32);
 OFFSET_ASSERT(fclCmbRootListAnim, unk24, 36);
 OFFSET_ASSERT(fclCmbRootListAnim, blend, 40);
 
+/// Size 0x28.
+typedef struct fclCmbRootListLayoutTable_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+} fclCmbRootListLayoutTable_t;
+SIZE_ASSERT(fclCmbRootListLayoutTable_t, 40);
+OFFSET_ASSERT(fclCmbRootListLayoutTable_t, unk0, 0);
+OFFSET_ASSERT(fclCmbRootListLayoutTable_t, unk8, 8);
+OFFSET_ASSERT(fclCmbRootListLayoutTable_t, unk10, 16);
+OFFSET_ASSERT(fclCmbRootListLayoutTable_t, unk18, 24);
+OFFSET_ASSERT(fclCmbRootListLayoutTable_t, unk20, 32);
+
 /// Size 0x24.
 typedef struct fclCmbRootListParam_tag
 {
@@ -568,6 +584,28 @@ OFFSET_ASSERT(fclKeyHelpBindingSlot, bindingId, 0);
 OFFSET_ASSERT(fclKeyHelpBindingSlot, unk2, 2);
 OFFSET_ASSERT(fclKeyHelpBindingSlot, unk8, 8);
 OFFSET_ASSERT(fclKeyHelpBindingSlot, unk10, 16);
+
+/// Size 0x30.
+typedef struct fclKeyHelpButtonValues_tag
+{
+    s32 keyOk; ///< 0x0
+    s32 keyCancel; ///< 0x4
+    s32 keyConfirm; ///< 0x8
+    u8 pad_c[4]; ///< 0xC
+    s64 keyMenu; ///< 0x10
+    s64 keyNext; ///< 0x18
+    s64 keyPrev; ///< 0x20
+    s32 keyHelp; ///< 0x28
+    u8 pad_2c[4]; ///< 0x2C
+} fclKeyHelpButtonValues_t;
+SIZE_ASSERT(fclKeyHelpButtonValues_t, 48);
+OFFSET_ASSERT(fclKeyHelpButtonValues_t, keyOk, 0);
+OFFSET_ASSERT(fclKeyHelpButtonValues_t, keyCancel, 4);
+OFFSET_ASSERT(fclKeyHelpButtonValues_t, keyConfirm, 8);
+OFFSET_ASSERT(fclKeyHelpButtonValues_t, keyMenu, 16);
+OFFSET_ASSERT(fclKeyHelpButtonValues_t, keyNext, 24);
+OFFSET_ASSERT(fclKeyHelpButtonValues_t, keyPrev, 32);
+OFFSET_ASSERT(fclKeyHelpButtonValues_t, keyHelp, 40);
 
 /// Size 0x8.
 typedef struct fclKeyHelpWorkAllocator_tag

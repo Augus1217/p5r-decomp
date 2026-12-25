@@ -3,6 +3,20 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x18.
+typedef struct fldScrCameraZoomArg_tag
+{
+    s64 uid; ///< 0x0
+    s64 pTarget; ///< 0x8
+    u8 enabled; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+} fldScrCameraZoomArg;
+SIZE_ASSERT(fldScrCameraZoomArg, 24);
+OFFSET_ASSERT(fldScrCameraZoomArg, uid, 0);
+OFFSET_ASSERT(fldScrCameraZoomArg, pTarget, 8);
+OFFSET_ASSERT(fldScrCameraZoomArg, enabled, 16);
+OFFSET_ASSERT(fldScrCameraZoomArg, unk11, 17);
+
 /// Size 0xC0.
 typedef struct gfdDeviceUserConfig_tag
 {

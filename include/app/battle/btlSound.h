@@ -26,6 +26,32 @@ OFFSET_ASSERT(btlAlpha3SoundState, unk0, 0);
 OFFSET_ASSERT(btlAlpha3SoundState, pLink, 848);
 OFFSET_ASSERT(btlAlpha3SoundState, pDriver, 856);
 
+/// Size 0x10.
+typedef struct btlSkillSeWork_tag
+{
+    u8 bankLoading; ///< 0x0
+    u8 bankReady; ///< 0x1
+    u8 bankCount; ///< 0x2
+    u8 soundState; ///< 0x3
+    u8 soundReady; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+    u8 slotBusy[3]; ///< 0x8
+    u8 unkb; ///< 0xB
+    u8 slotPrepared[3]; ///< 0xC
+    u8 unkf; ///< 0xF
+} btlSkillSeWork_t;
+SIZE_ASSERT(btlSkillSeWork_t, 16);
+OFFSET_ASSERT(btlSkillSeWork_t, bankLoading, 0);
+OFFSET_ASSERT(btlSkillSeWork_t, bankReady, 1);
+OFFSET_ASSERT(btlSkillSeWork_t, bankCount, 2);
+OFFSET_ASSERT(btlSkillSeWork_t, soundState, 3);
+OFFSET_ASSERT(btlSkillSeWork_t, soundReady, 4);
+OFFSET_ASSERT(btlSkillSeWork_t, unk5, 5);
+OFFSET_ASSERT(btlSkillSeWork_t, slotBusy, 8);
+OFFSET_ASSERT(btlSkillSeWork_t, unkb, 11);
+OFFSET_ASSERT(btlSkillSeWork_t, slotPrepared, 12);
+OFFSET_ASSERT(btlSkillSeWork_t, unkf, 15);
+
 /// Size 0x20.
 typedef struct btlSoundEffectNode_tag
 {
@@ -231,7 +257,7 @@ s32 btlSoundIsLoaded(void);
 s32 btlSoundLoad(void);
 void btlSoundPlayCue(s64 a0);
 s64 btlSoundRelease(void);
-extern btlSkillSeSlot btlSkillSeSlotBusyLast HIDDEN;
+extern btlSkillSeWork_t btlSkillSeWork HIDDEN;
 }
 
 namespace btl { namespace SkillSE { char Prepared(u32 handle); } }

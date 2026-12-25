@@ -2371,6 +2371,28 @@ OFFSET_ASSERT(btlGuiAuthenticCommandDrawList, unk0, 0);
 OFFSET_ASSERT(btlGuiAuthenticCommandDrawList, pDrawHandle, 816);
 OFFSET_ASSERT(btlGuiAuthenticCommandDrawList, pGui, 824);
 
+/// Size 0x8.
+typedef struct btlGuiAuthenticCommandFloatPair_tag
+{
+    f32 unk0; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} btlGuiAuthenticCommandFloatPair;
+SIZE_ASSERT(btlGuiAuthenticCommandFloatPair, 8);
+OFFSET_ASSERT(btlGuiAuthenticCommandFloatPair, unk0, 0);
+OFFSET_ASSERT(btlGuiAuthenticCommandFloatPair, unk4, 4);
+
+/// Size 0x18.
+typedef struct btlGuiAuthenticCommandGunAnchor_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} btlGuiAuthenticCommandGunAnchor;
+SIZE_ASSERT(btlGuiAuthenticCommandGunAnchor, 24);
+OFFSET_ASSERT(btlGuiAuthenticCommandGunAnchor, unk0, 0);
+OFFSET_ASSERT(btlGuiAuthenticCommandGunAnchor, unk8, 8);
+OFFSET_ASSERT(btlGuiAuthenticCommandGunAnchor, unk10, 16);
+
 /// Size 0x30.
 typedef struct btlGuiAuthenticCommandHelpHead_tag
 {
@@ -2758,6 +2780,30 @@ typedef struct btlGuiAuthenticCommandOrderWork_tag
 SIZE_ASSERT(btlGuiAuthenticCommandOrderWork, 6896);
 OFFSET_ASSERT(btlGuiAuthenticCommandOrderWork, unk0, 0);
 OFFSET_ASSERT(btlGuiAuthenticCommandOrderWork, pRestoreRect, 6888);
+
+/// Size 0x40.
+typedef struct btlGuiAuthenticCommandPanelEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s32 unk38; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+} btlGuiAuthenticCommandPanelEntry;
+SIZE_ASSERT(btlGuiAuthenticCommandPanelEntry, 64);
+OFFSET_ASSERT(btlGuiAuthenticCommandPanelEntry, unk0, 0);
+OFFSET_ASSERT(btlGuiAuthenticCommandPanelEntry, unk8, 8);
+OFFSET_ASSERT(btlGuiAuthenticCommandPanelEntry, unk10, 16);
+OFFSET_ASSERT(btlGuiAuthenticCommandPanelEntry, unk18, 24);
+OFFSET_ASSERT(btlGuiAuthenticCommandPanelEntry, unk20, 32);
+OFFSET_ASSERT(btlGuiAuthenticCommandPanelEntry, unk28, 40);
+OFFSET_ASSERT(btlGuiAuthenticCommandPanelEntry, unk30, 48);
+OFFSET_ASSERT(btlGuiAuthenticCommandPanelEntry, unk38, 56);
+OFFSET_ASSERT(btlGuiAuthenticCommandPanelEntry, unk3c, 60);
 
 /// Size 0x14D8.
 typedef struct btlGuiAuthenticCommandPanelState_tag
@@ -3537,6 +3583,18 @@ OFFSET_ASSERT(btlOrderState, rectSizeX, 7500);
 OFFSET_ASSERT(btlOrderState, rectSizeY, 7504);
 OFFSET_ASSERT(btlOrderState, unk1d54, 7508);
 
+/// Size 0x18.
+typedef struct btlRushPromptLang_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} btlRushPromptLang;
+SIZE_ASSERT(btlRushPromptLang, 24);
+OFFSET_ASSERT(btlRushPromptLang, unk0, 0);
+OFFSET_ASSERT(btlRushPromptLang, unk8, 8);
+OFFSET_ASSERT(btlRushPromptLang, unk10, 16);
+
 /// Size 0x10.
 typedef struct btlTacticsCursorNode_tag
 {
@@ -3568,6 +3626,16 @@ typedef struct btlTacticsListHead_tag
 SIZE_ASSERT(btlTacticsListHead, 16);
 OFFSET_ASSERT(btlTacticsListHead, unk0, 0);
 OFFSET_ASSERT(btlTacticsListHead, pHead, 8);
+
+/// Size 0x10.
+typedef struct btlTacticsText_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlTacticsText;
+SIZE_ASSERT(btlTacticsText, 16);
+OFFSET_ASSERT(btlTacticsText, unk0, 0);
+OFFSET_ASSERT(btlTacticsText, unk8, 8);
 
 /// Size 0x2270.
 typedef struct btlTopMeshCallback_tag

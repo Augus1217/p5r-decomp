@@ -160,6 +160,34 @@ SIZE_ASSERT(fclCmbFlagsWork, 80);
 OFFSET_ASSERT(fclCmbFlagsWork, unk0, 0);
 OFFSET_ASSERT(fclCmbFlagsWork, pFlags, 72);
 
+/// Size 0x58.
+typedef struct fclCmbListPosLayout_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s64 unk50; ///< 0x50
+} fclCmbListPosLayout;
+SIZE_ASSERT(fclCmbListPosLayout, 88);
+OFFSET_ASSERT(fclCmbListPosLayout, unk0, 0);
+OFFSET_ASSERT(fclCmbListPosLayout, unk8, 8);
+OFFSET_ASSERT(fclCmbListPosLayout, unk10, 16);
+OFFSET_ASSERT(fclCmbListPosLayout, unk18, 24);
+OFFSET_ASSERT(fclCmbListPosLayout, unk20, 32);
+OFFSET_ASSERT(fclCmbListPosLayout, unk28, 40);
+OFFSET_ASSERT(fclCmbListPosLayout, unk30, 48);
+OFFSET_ASSERT(fclCmbListPosLayout, unk38, 56);
+OFFSET_ASSERT(fclCmbListPosLayout, unk40, 64);
+OFFSET_ASSERT(fclCmbListPosLayout, unk48, 72);
+OFFSET_ASSERT(fclCmbListPosLayout, unk50, 80);
+
 /// Size 0x50.
 typedef struct fclCmbModelTaskRef_tag
 {

@@ -3,6 +3,78 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x70.
+typedef struct cmpDrawState_tag
+{
+    u32 stateFlags; ///< 0x0
+    s32 mode; ///< 0x4
+    f32 posX; ///< 0x8
+    f32 posY; ///< 0xC
+    f32 posZ; ///< 0x10
+    f32 scaleX; ///< 0x14
+    f32 scaleY; ///< 0x18
+    f32 scaleZ; ///< 0x1C
+    f32 colorR; ///< 0x20
+    f32 colorG; ///< 0x24
+    f32 colorB; ///< 0x28
+    f32 startPosX; ///< 0x2C
+    f32 startPosY; ///< 0x30
+    s32 scaleIn; ///< 0x34
+    s32 scaleOut; ///< 0x38
+    s32 scaleHover; ///< 0x3C
+    s32 scaleEnd; ///< 0x40
+    s32 fadeAlpha; ///< 0x44
+    s8 fadeDir; ///< 0x48
+    s8 holdDir; ///< 0x49
+    s8 isReset; ///< 0x4A
+    s8 isLocked; ///< 0x4B
+    u8 isActive; ///< 0x4C
+    u8 unk4d[3]; ///< 0x4D
+    s32 isSet; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+    s64 fadeTime; ///< 0x58
+    f32 alphaScale; ///< 0x60
+    f32 alphaBase; ///< 0x64
+    u8 subState; ///< 0x68
+    u8 unk69[1]; ///< 0x69
+    s16 mlrIndex; ///< 0x6A
+    f32 fadeTimer; ///< 0x6C
+} cmpDrawState;
+SIZE_ASSERT(cmpDrawState, 112);
+OFFSET_ASSERT(cmpDrawState, stateFlags, 0);
+OFFSET_ASSERT(cmpDrawState, mode, 4);
+OFFSET_ASSERT(cmpDrawState, posX, 8);
+OFFSET_ASSERT(cmpDrawState, posY, 12);
+OFFSET_ASSERT(cmpDrawState, posZ, 16);
+OFFSET_ASSERT(cmpDrawState, scaleX, 20);
+OFFSET_ASSERT(cmpDrawState, scaleY, 24);
+OFFSET_ASSERT(cmpDrawState, scaleZ, 28);
+OFFSET_ASSERT(cmpDrawState, colorR, 32);
+OFFSET_ASSERT(cmpDrawState, colorG, 36);
+OFFSET_ASSERT(cmpDrawState, colorB, 40);
+OFFSET_ASSERT(cmpDrawState, startPosX, 44);
+OFFSET_ASSERT(cmpDrawState, startPosY, 48);
+OFFSET_ASSERT(cmpDrawState, scaleIn, 52);
+OFFSET_ASSERT(cmpDrawState, scaleOut, 56);
+OFFSET_ASSERT(cmpDrawState, scaleHover, 60);
+OFFSET_ASSERT(cmpDrawState, scaleEnd, 64);
+OFFSET_ASSERT(cmpDrawState, fadeAlpha, 68);
+OFFSET_ASSERT(cmpDrawState, fadeDir, 72);
+OFFSET_ASSERT(cmpDrawState, holdDir, 73);
+OFFSET_ASSERT(cmpDrawState, isReset, 74);
+OFFSET_ASSERT(cmpDrawState, isLocked, 75);
+OFFSET_ASSERT(cmpDrawState, isActive, 76);
+OFFSET_ASSERT(cmpDrawState, unk4d, 77);
+OFFSET_ASSERT(cmpDrawState, isSet, 80);
+OFFSET_ASSERT(cmpDrawState, unk54, 84);
+OFFSET_ASSERT(cmpDrawState, fadeTime, 88);
+OFFSET_ASSERT(cmpDrawState, alphaScale, 96);
+OFFSET_ASSERT(cmpDrawState, alphaBase, 100);
+OFFSET_ASSERT(cmpDrawState, subState, 104);
+OFFSET_ASSERT(cmpDrawState, unk69, 105);
+OFFSET_ASSERT(cmpDrawState, mlrIndex, 106);
+OFFSET_ASSERT(cmpDrawState, fadeTimer, 108);
+
 /// Size 0x20.
 typedef struct cmpKeyHelpAllocatorNode_tag
 {

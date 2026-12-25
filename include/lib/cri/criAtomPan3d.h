@@ -3,6 +3,22 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x20.
+struct CriAtomParameter2DrySendLevelChannelInfoTag
+{
+    s32 input_for_output_speaker[8]; ///< 0x0
+};
+SIZE_ASSERT(CriAtomParameter2DrySendLevelChannelInfoTag, 32);
+OFFSET_ASSERT(CriAtomParameter2DrySendLevelChannelInfoTag, input_for_output_speaker, 0);
+
+/// Size 0x20.
+struct CriAtomParameter2PanningChannelInfoTag
+{
+    s32 speaker_id[8]; ///< 0x0
+};
+SIZE_ASSERT(CriAtomParameter2PanningChannelInfoTag, 32);
+OFFSET_ASSERT(CriAtomParameter2PanningChannelInfoTag, speaker_id, 0);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -34,6 +50,7 @@ extern f32 CRIATOM_PI HIDDEN;
 extern f32 criAtomPan3d_channelMappingGain HIDDEN;
 extern f32 CRIATOM_HALF_PI HIDDEN;
 extern f32 CRIATOM_EPSILON HIDDEN;
+extern CriAtomParameter2DrySendLevelChannelInfoTag criatomparameter_dry_send_level_channel_info[2][8] HIDDEN;
 extern s64(*criAtomEx3d_distanceCallback)(u64, u64) HIDDEN;
 extern s32 criAtomPan3d_ringMode HIDDEN;
 extern s32 criAtomPan3d_defaultSpeakerType HIDDEN;

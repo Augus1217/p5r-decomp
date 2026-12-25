@@ -23,6 +23,20 @@ public:
 };
 } }
 
+/// Size 0x10.
+typedef struct needleBorderColor_tag
+{
+    s32 color; ///< 0x0
+    s32 colorEdge; ///< 0x4
+    s32 colorAlt; ///< 0x8
+    s32 mode; ///< 0xC
+} needleBorderColor_t;
+SIZE_ASSERT(needleBorderColor_t, 16);
+OFFSET_ASSERT(needleBorderColor_t, color, 0);
+OFFSET_ASSERT(needleBorderColor_t, colorEdge, 4);
+OFFSET_ASSERT(needleBorderColor_t, colorAlt, 8);
+OFFSET_ASSERT(needleBorderColor_t, mode, 12);
+
 /// Size 0x8.
 typedef struct needleQueryObjectDsv_tag
 {

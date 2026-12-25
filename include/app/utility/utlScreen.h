@@ -3,6 +3,16 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
+typedef struct utlColorTableEntry_tag
+{
+    s32 color[2]; ///< 0x0
+    s64 unk8; ///< 0x8
+} utlColorTableEntry;
+SIZE_ASSERT(utlColorTableEntry, 16);
+OFFSET_ASSERT(utlColorTableEntry, color, 0);
+OFFSET_ASSERT(utlColorTableEntry, unk8, 8);
+
 /// Size 0x20.
 typedef struct utlSpriteQuad_tag
 {

@@ -553,6 +553,20 @@ typedef struct gfdMeshRenderCallbackTarget_tag
 SIZE_ASSERT(gfdMeshRenderCallbackTarget, 8);
 OFFSET_ASSERT(gfdMeshRenderCallbackTarget, pEffect, 0);
 
+/// Size 0x10.
+typedef struct gfdParamsVec3_tag
+{
+    f32 unk0; ///< 0x0
+    f32 unk4; ///< 0x4
+    f32 unk8; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} gfdParamsVec3;
+SIZE_ASSERT(gfdParamsVec3, 16);
+OFFSET_ASSERT(gfdParamsVec3, unk0, 0);
+OFFSET_ASSERT(gfdParamsVec3, unk4, 4);
+OFFSET_ASSERT(gfdParamsVec3, unk8, 8);
+OFFSET_ASSERT(gfdParamsVec3, unkc, 12);
+
 /// Size 0x150.
 typedef struct gfdRenderCallbackState_tag
 {

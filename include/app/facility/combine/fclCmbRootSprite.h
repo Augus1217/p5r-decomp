@@ -149,6 +149,16 @@ OFFSET_ASSERT(fclCmbListPair, unk120, 288);
 OFFSET_ASSERT(fclCmbListPair, unk124, 292);
 OFFSET_ASSERT(fclCmbListPair, unk128, 296);
 
+/// Size 0x30.
+typedef struct fclCmbMuiLoadList_tag
+{
+    u8 unk0[40]; ///< 0x0
+    s64 pList; ///< 0x28
+} fclCmbMuiLoadList;
+SIZE_ASSERT(fclCmbMuiLoadList, 48);
+OFFSET_ASSERT(fclCmbMuiLoadList, unk0, 0);
+OFFSET_ASSERT(fclCmbMuiLoadList, pList, 40);
+
 /// Size 0x330.
 typedef struct fclCmbMuiLoadWork_tag
 {

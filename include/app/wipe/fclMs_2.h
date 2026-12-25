@@ -4,6 +4,7 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 #include "app/camp/cmpUi.h"
+#include "app/camp/cmpWidget_types.h"
 #include "app/utility/utlList.h"
 
 /// Size 0xF88.
@@ -243,6 +244,24 @@ OFFSET_ASSERT(fclMsPanelCursorWork, unk10, 16);
 OFFSET_ASSERT(fclMsPanelCursorWork, unk12, 18);
 OFFSET_ASSERT(fclMsPanelCursorWork, unk18, 24);
 OFFSET_ASSERT(fclMsPanelCursorWork, unk1a, 26);
+
+/// Size 0x88.
+typedef struct fclMsPanelDefaultSet_tag
+{
+    u8 unk0[32]; ///< 0x0
+    cmpQuadCoords coordsA; ///< 0x20
+    cmpQuadCoords coordsB; ///< 0x40
+    s32 defaultFlags; ///< 0x60
+    cmpQuadCoords coordsC; ///< 0x64
+    s32 defaultCount; ///< 0x84
+} fclMsPanelDefaultSet;
+SIZE_ASSERT(fclMsPanelDefaultSet, 136);
+OFFSET_ASSERT(fclMsPanelDefaultSet, unk0, 0);
+OFFSET_ASSERT(fclMsPanelDefaultSet, coordsA, 32);
+OFFSET_ASSERT(fclMsPanelDefaultSet, coordsB, 64);
+OFFSET_ASSERT(fclMsPanelDefaultSet, defaultFlags, 96);
+OFFSET_ASSERT(fclMsPanelDefaultSet, coordsC, 100);
+OFFSET_ASSERT(fclMsPanelDefaultSet, defaultCount, 132);
 
 /// Size 0x18.
 typedef struct fclMsPanelPageWork_tag
@@ -589,6 +608,44 @@ OFFSET_ASSERT(fclMsPanelInitWork, pResUnit, 2376);
 OFFSET_ASSERT(fclMsPanelInitWork, unk950, 2384);
 OFFSET_ASSERT(fclMsPanelInitWork, pAnimPrev, 5824);
 OFFSET_ASSERT(fclMsPanelInitWork, pAnimNext, 5832);
+
+/// Size 0x80.
+typedef struct fclMsPanelLayoutRecord_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s64 unk50; ///< 0x50
+    s64 unk58; ///< 0x58
+    s64 unk60; ///< 0x60
+    s64 unk68; ///< 0x68
+    s64 unk70; ///< 0x70
+    s64 unk78; ///< 0x78
+} fclMsPanelLayoutRecord;
+SIZE_ASSERT(fclMsPanelLayoutRecord, 128);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk0, 0);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk8, 8);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk10, 16);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk18, 24);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk20, 32);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk28, 40);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk30, 48);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk38, 56);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk40, 64);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk48, 72);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk50, 80);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk58, 88);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk60, 96);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk68, 104);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk70, 112);
+OFFSET_ASSERT(fclMsPanelLayoutRecord, unk78, 120);
 
 /// Size 0x1898.
 typedef struct fclMsPanelObjectSet_tag

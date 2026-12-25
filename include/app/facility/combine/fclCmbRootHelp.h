@@ -73,6 +73,30 @@ SIZE_ASSERT(fclCmbTalkSprCtx, 80);
 OFFSET_ASSERT(fclCmbTalkSprCtx, unk0, 0);
 OFFSET_ASSERT(fclCmbTalkSprCtx, pSprite, 72);
 
+/// Size 0x10.
+typedef struct fclCmbVoiceDelayRange_tag
+{
+    f32 delayMin; ///< 0x0
+    f32 delayMax; ///< 0x4
+    f32 unk8; ///< 0x8
+    s32 unkc; ///< 0xC
+} fclCmbVoiceDelayRange_t;
+SIZE_ASSERT(fclCmbVoiceDelayRange_t, 16);
+OFFSET_ASSERT(fclCmbVoiceDelayRange_t, delayMin, 0);
+OFFSET_ASSERT(fclCmbVoiceDelayRange_t, delayMax, 4);
+OFFSET_ASSERT(fclCmbVoiceDelayRange_t, unk8, 8);
+OFFSET_ASSERT(fclCmbVoiceDelayRange_t, unkc, 12);
+
+/// Size 0x8.
+typedef struct fclCmbVoiceState_tag
+{
+    f32 timeLeft; ///< 0x0
+    s32 voiceId; ///< 0x4
+} fclCmbVoiceState_t;
+SIZE_ASSERT(fclCmbVoiceState_t, 8);
+OFFSET_ASSERT(fclCmbVoiceState_t, timeLeft, 0);
+OFFSET_ASSERT(fclCmbVoiceState_t, voiceId, 4);
+
 /// Size 0x60.
 typedef struct fclKeyHelpItemRecord_tag
 {

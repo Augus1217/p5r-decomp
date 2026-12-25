@@ -833,6 +833,30 @@ OFFSET_ASSERT(fclNameEntryCursorLayout, cursorScale, 160);
 OFFSET_ASSERT(fclNameEntryCursorLayout, posFrom, 164);
 OFFSET_ASSERT(fclNameEntryCursorLayout, posTo, 168);
 
+/// Size 0x10.
+typedef struct fclNameEntryInputBuffer_tag
+{
+    s8 charCode; ///< 0x0
+    s8 subCode; ///< 0x1
+    u8 unk2[14]; ///< 0x2
+} fclNameEntryInputBuffer;
+SIZE_ASSERT(fclNameEntryInputBuffer, 16);
+OFFSET_ASSERT(fclNameEntryInputBuffer, charCode, 0);
+OFFSET_ASSERT(fclNameEntryInputBuffer, subCode, 1);
+OFFSET_ASSERT(fclNameEntryInputBuffer, unk2, 2);
+
+/// Size 0x18.
+typedef struct fclNameEntryLayout_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} fclNameEntryLayout_t;
+SIZE_ASSERT(fclNameEntryLayout_t, 24);
+OFFSET_ASSERT(fclNameEntryLayout_t, unk0, 0);
+OFFSET_ASSERT(fclNameEntryLayout_t, unk8, 8);
+OFFSET_ASSERT(fclNameEntryLayout_t, unk10, 16);
+
 /// Size 0xAC.
 typedef struct fclNameEntryParticleWork_tag
 {
@@ -1404,6 +1428,36 @@ OFFSET_ASSERT(fclNameEntryWork, unkf620, 63008);
 OFFSET_ASSERT(fclNameEntryWork, unkf628, 63016);
 OFFSET_ASSERT(fclNameEntryWork, unk14730, 83760);
 
+/// Size 0x58.
+typedef struct khNameEntryCharClass_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 table; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s32 unk50; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+} khNameEntryCharClass;
+SIZE_ASSERT(khNameEntryCharClass, 88);
+OFFSET_ASSERT(khNameEntryCharClass, unk0, 0);
+OFFSET_ASSERT(khNameEntryCharClass, unk8, 8);
+OFFSET_ASSERT(khNameEntryCharClass, unk10, 16);
+OFFSET_ASSERT(khNameEntryCharClass, unk18, 24);
+OFFSET_ASSERT(khNameEntryCharClass, unk20, 32);
+OFFSET_ASSERT(khNameEntryCharClass, unk28, 40);
+OFFSET_ASSERT(khNameEntryCharClass, table, 48);
+OFFSET_ASSERT(khNameEntryCharClass, unk38, 56);
+OFFSET_ASSERT(khNameEntryCharClass, unk40, 64);
+OFFSET_ASSERT(khNameEntryCharClass, unk48, 72);
+OFFSET_ASSERT(khNameEntryCharClass, unk50, 80);
+OFFSET_ASSERT(khNameEntryCharClass, unk54, 84);
+
 /// Size 0x3190.
 typedef struct khNameEntryDrawWork_tag
 {
@@ -1877,6 +1931,18 @@ OFFSET_ASSERT(khNameEntryDrawWork, fadeTimer, 12372);
 OFFSET_ASSERT(khNameEntryDrawWork, unk3058, 12376);
 OFFSET_ASSERT(khNameEntryDrawWork, isOpen, 12681);
 OFFSET_ASSERT(khNameEntryDrawWork, unk318a, 12682);
+
+/// Size 0x18.
+typedef struct khNameEntryFullName_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} khNameEntryFullName;
+SIZE_ASSERT(khNameEntryFullName, 24);
+OFFSET_ASSERT(khNameEntryFullName, unk0, 0);
+OFFSET_ASSERT(khNameEntryFullName, unk8, 8);
+OFFSET_ASSERT(khNameEntryFullName, unk10, 16);
 
 extern "C" {
 void fclNameEntryInitInput(fclCmbMenuInput *a0);

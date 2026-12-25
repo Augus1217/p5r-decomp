@@ -38,6 +38,20 @@ OFFSET_ASSERT(cmmFormat_s, Category, 14);
 OFFSET_ASSERT(cmmFormat_s, Point, 16);
 OFFSET_ASSERT(cmmFormat_s, Member, 40);
 
+/// Size 0x18.
+typedef struct cmmMailOrderRecord_tag
+{
+    s64 pBook; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s32 unk10; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} cmmMailOrderRecord;
+SIZE_ASSERT(cmmMailOrderRecord, 24);
+OFFSET_ASSERT(cmmMailOrderRecord, pBook, 0);
+OFFSET_ASSERT(cmmMailOrderRecord, unk8, 8);
+OFFSET_ASSERT(cmmMailOrderRecord, unk10, 16);
+OFFSET_ASSERT(cmmMailOrderRecord, unk14, 20);
+
 /// Size 0x58.
 typedef struct cmmMiscCameraCopyParam_tag
 {
@@ -57,6 +71,16 @@ typedef struct cmmMiscCameraSetArg_tag
 SIZE_ASSERT(cmmMiscCameraSetArg, 88);
 OFFSET_ASSERT(cmmMiscCameraSetArg, unk0, 0);
 OFFSET_ASSERT(cmmMiscCameraSetArg, pList, 80);
+
+/// Size 0x10.
+typedef struct cmmMiscDraw_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} cmmMiscDraw;
+SIZE_ASSERT(cmmMiscDraw, 16);
+OFFSET_ASSERT(cmmMiscDraw, unk0, 0);
+OFFSET_ASSERT(cmmMiscDraw, unk8, 8);
 
 /// Size 0x328.
 typedef struct cmmMiscEffectSprite_tag

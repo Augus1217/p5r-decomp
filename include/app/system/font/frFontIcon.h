@@ -3,6 +3,26 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
+typedef struct cmpTitleMenuBindTargetRef_tag
+{
+    s64 pIconTable; ///< 0x0
+} cmpTitleMenuBindTargetRef;
+SIZE_ASSERT(cmpTitleMenuBindTargetRef, 8);
+OFFSET_ASSERT(cmpTitleMenuBindTargetRef, pIconTable, 0);
+
+/// Size 0x4.
+struct frFontIconData_t
+{
+    u16 code_; ///< 0x0
+    char u; ///< 0x2
+    char v; ///< 0x3
+};
+SIZE_ASSERT(frFontIconData_t, 4);
+OFFSET_ASSERT(frFontIconData_t, code_, 0);
+OFFSET_ASSERT(frFontIconData_t, u, 2);
+OFFSET_ASSERT(frFontIconData_t, v, 3);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -20,6 +40,7 @@ s32 frFontIconAltSlot(s64 a1);
 gfdTask *frFontIconReadTaskStart(gfdTask *a_ParentTaskID);
 void *frFontIconReadTaskUpdate(gfdTask *a_TaskID, f32 a_DeltaTime);
 void frFontIconReadTaskShutdown(gfdTask *a_TaskID);
+extern frFontIconData_t s_ICON_DATA[43] HIDDEN;
 extern u32 frFontIconSpriteIds[79] HIDDEN;
 extern u32 FR_FONT_SKILL_ICON_TABLE[21] HIDDEN;
 extern u32 frFontIconCodeMap[56] HIDDEN;

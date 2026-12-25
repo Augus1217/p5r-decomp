@@ -47,6 +47,48 @@ OFFSET_ASSERT(appResrcSwapHeader, word14, 60);
 OFFSET_ASSERT(appResrcSwapHeader, word15, 64);
 OFFSET_ASSERT(appResrcSwapHeader, word16, 68);
 
+/// Size 0xC.
+struct evtCmd_MODEL_ROTATE_Param_t
+{
+    s32 Angle; ///< 0x0
+    f32 Frame; ///< 0x4
+    f32 Speed; ///< 0x8
+};
+SIZE_ASSERT(evtCmd_MODEL_ROTATE_Param_t, 12);
+OFFSET_ASSERT(evtCmd_MODEL_ROTATE_Param_t, Angle, 0);
+OFFSET_ASSERT(evtCmd_MODEL_ROTATE_Param_t, Frame, 4);
+OFFSET_ASSERT(evtCmd_MODEL_ROTATE_Param_t, Speed, 8);
+
+/// Size 0x18.
+typedef struct evtFileLeadingEntry_tag
+{
+    s16 firstId; ///< 0x0
+    s16 leadA; ///< 0x2
+    s16 leadB; ///< 0x4
+    s16 leadC; ///< 0x6
+    s16 leadD; ///< 0x8
+    s16 leadE; ///< 0xA
+    s16 leadF; ///< 0xC
+    s16 leadG; ///< 0xE
+    s16 leadH; ///< 0x10
+    s16 leadI; ///< 0x12
+    s16 secondId; ///< 0x14
+    s16 leadJ; ///< 0x16
+} evtFileLeadingEntry;
+SIZE_ASSERT(evtFileLeadingEntry, 24);
+OFFSET_ASSERT(evtFileLeadingEntry, firstId, 0);
+OFFSET_ASSERT(evtFileLeadingEntry, leadA, 2);
+OFFSET_ASSERT(evtFileLeadingEntry, leadB, 4);
+OFFSET_ASSERT(evtFileLeadingEntry, leadC, 6);
+OFFSET_ASSERT(evtFileLeadingEntry, leadD, 8);
+OFFSET_ASSERT(evtFileLeadingEntry, leadE, 10);
+OFFSET_ASSERT(evtFileLeadingEntry, leadF, 12);
+OFFSET_ASSERT(evtFileLeadingEntry, leadG, 14);
+OFFSET_ASSERT(evtFileLeadingEntry, leadH, 16);
+OFFSET_ASSERT(evtFileLeadingEntry, leadI, 18);
+OFFSET_ASSERT(evtFileLeadingEntry, secondId, 20);
+OFFSET_ASSERT(evtFileLeadingEntry, leadJ, 22);
+
 /// Size 0x10.
 typedef struct evtFileLeadingPair_tag
 {
@@ -64,6 +106,30 @@ OFFSET_ASSERT(evtFileLeadingPair, keySub, 6);
 OFFSET_ASSERT(evtFileLeadingPair, altGroup, 8);
 OFFSET_ASSERT(evtFileLeadingPair, altSub, 10);
 OFFSET_ASSERT(evtFileLeadingPair, pairIdx, 12);
+
+/// Size 0x38.
+typedef struct evtLeadingHistory_tag
+{
+    s32 index; ///< 0x0
+    u8 pad_4[4]; ///< 0x4
+    s64 unk4; ///< 0x8
+    s64 unkc; ///< 0x10
+    s32 unk14; ///< 0x18
+    u8 pad_1c[4]; ///< 0x1C
+    s64 unk18; ///< 0x20
+    s64 unk20; ///< 0x28
+    s32 unk28; ///< 0x30
+    u8 unk2c[4]; ///< 0x34
+} evtLeadingHistory_t;
+SIZE_ASSERT(evtLeadingHistory_t, 56);
+OFFSET_ASSERT(evtLeadingHistory_t, index, 0);
+OFFSET_ASSERT(evtLeadingHistory_t, unk4, 8);
+OFFSET_ASSERT(evtLeadingHistory_t, unkc, 16);
+OFFSET_ASSERT(evtLeadingHistory_t, unk14, 24);
+OFFSET_ASSERT(evtLeadingHistory_t, unk18, 32);
+OFFSET_ASSERT(evtLeadingHistory_t, unk20, 40);
+OFFSET_ASSERT(evtLeadingHistory_t, unk28, 48);
+OFFSET_ASSERT(evtLeadingHistory_t, unk2c, 52);
 
 /// Size 0x40.
 typedef struct evtMiscMatrix4_tag
@@ -260,6 +326,7 @@ s64 evtLeadingFreeRemove(appResrcUnit *a0, u64 a1);
 s64 evtLeadingFreeUpdate(gfdTask *a1);
 s64 evtLeadingFreeDelete(gfdTask *a0);
 extern u32 evtGlobalFlagTypeBaseNums[12] HIDDEN;
+extern evtCmd_MODEL_ROTATE_Param_t s_TurnParam[15] HIDDEN;
 extern u32 s_MsgRootPosType HIDDEN;
 extern f32 evtMiscMsgRootPos[2] HIDDEN;
 extern evtLeadingHistory_t evtLeadingHistory HIDDEN;

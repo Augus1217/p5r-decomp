@@ -55,6 +55,20 @@ public:
 };
 SIZE_ASSERT(fclCmbGallList, 8);
 
+/// Size 0x20.
+typedef struct fclCmbIconDrawLayout_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+} fclCmbIconDrawLayout_t;
+SIZE_ASSERT(fclCmbIconDrawLayout_t, 32);
+OFFSET_ASSERT(fclCmbIconDrawLayout_t, unk0, 0);
+OFFSET_ASSERT(fclCmbIconDrawLayout_t, unk8, 8);
+OFFSET_ASSERT(fclCmbIconDrawLayout_t, unk10, 16);
+OFFSET_ASSERT(fclCmbIconDrawLayout_t, unk18, 24);
+
 /// Size 0x10.
 typedef struct fclCmbItemHelpTaskRef_tag
 {
@@ -254,6 +268,36 @@ OFFSET_ASSERT(fclCmbRootItemMenuWork, pVec, 440);
 OFFSET_ASSERT(fclCmbRootItemMenuWork, pScale, 448);
 OFFSET_ASSERT(fclCmbRootItemMenuWork, unk1c8, 456);
 OFFSET_ASSERT(fclCmbRootItemMenuWork, pPoints, 472);
+
+/// Size 0x60.
+typedef struct fclCmbRootMenuIconTable_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s64 unk50; ///< 0x50
+    s64 unk58; ///< 0x58
+} fclCmbRootMenuIconTable_t;
+SIZE_ASSERT(fclCmbRootMenuIconTable_t, 96);
+OFFSET_ASSERT(fclCmbRootMenuIconTable_t, unk0, 0);
+OFFSET_ASSERT(fclCmbRootMenuIconTable_t, unk8, 8);
+OFFSET_ASSERT(fclCmbRootMenuIconTable_t, unk10, 16);
+OFFSET_ASSERT(fclCmbRootMenuIconTable_t, unk18, 24);
+OFFSET_ASSERT(fclCmbRootMenuIconTable_t, unk20, 32);
+OFFSET_ASSERT(fclCmbRootMenuIconTable_t, unk28, 40);
+OFFSET_ASSERT(fclCmbRootMenuIconTable_t, unk30, 48);
+OFFSET_ASSERT(fclCmbRootMenuIconTable_t, unk38, 56);
+OFFSET_ASSERT(fclCmbRootMenuIconTable_t, unk40, 64);
+OFFSET_ASSERT(fclCmbRootMenuIconTable_t, unk48, 72);
+OFFSET_ASSERT(fclCmbRootMenuIconTable_t, unk50, 80);
+OFFSET_ASSERT(fclCmbRootMenuIconTable_t, unk58, 88);
 
 /// Size 0x6C.
 typedef struct fclCmbSlotLayout_tag
@@ -498,6 +542,28 @@ typedef struct fldCmbItemListParam_tag
 SIZE_ASSERT(fldCmbItemListParam, 36);
 OFFSET_ASSERT(fldCmbItemListParam, unk0, 0);
 OFFSET_ASSERT(fldCmbItemListParam, index, 32);
+
+/// Size 0x40.
+typedef struct fldCmbLayoutEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+} fldCmbLayoutEntry;
+SIZE_ASSERT(fldCmbLayoutEntry, 64);
+OFFSET_ASSERT(fldCmbLayoutEntry, unk0, 0);
+OFFSET_ASSERT(fldCmbLayoutEntry, unk8, 8);
+OFFSET_ASSERT(fldCmbLayoutEntry, unk10, 16);
+OFFSET_ASSERT(fldCmbLayoutEntry, unk18, 24);
+OFFSET_ASSERT(fldCmbLayoutEntry, unk20, 32);
+OFFSET_ASSERT(fldCmbLayoutEntry, unk28, 40);
+OFFSET_ASSERT(fldCmbLayoutEntry, unk30, 48);
+OFFSET_ASSERT(fldCmbLayoutEntry, unk38, 56);
 
 /// Size 0x48.
 typedef struct fldWipeSlideWork_tag

@@ -442,6 +442,20 @@ typedef struct sprCrossWordHandlePtr_tag
 SIZE_ASSERT(sprCrossWordHandlePtr, 8);
 OFFSET_ASSERT(sprCrossWordHandlePtr, pCell, 0);
 
+/// Size 0x10.
+typedef struct sprCrossWordSave_tag
+{
+    s32 decideMask; ///< 0x0
+    s32 resetMask; ///< 0x4
+    s32 cancelMask; ///< 0x8
+    s32 holdMask; ///< 0xC
+} sprCrossWordSave;
+SIZE_ASSERT(sprCrossWordSave, 16);
+OFFSET_ASSERT(sprCrossWordSave, decideMask, 0);
+OFFSET_ASSERT(sprCrossWordSave, resetMask, 4);
+OFFSET_ASSERT(sprCrossWordSave, cancelMask, 8);
+OFFSET_ASSERT(sprCrossWordSave, holdMask, 12);
+
 /// Size 0x3F8.
 typedef struct sprCrossWordSetup_tag
 {

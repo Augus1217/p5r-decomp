@@ -60,6 +60,16 @@ OFFSET_ASSERT(itfTweenWork, elapsed, 52);
 OFFSET_ASSERT(itfTweenWork, duration, 56);
 OFFSET_ASSERT(itfTweenWork, unk3c, 60);
 
+/// Size 0x8.
+typedef struct itfWaitAnim_tag
+{
+    s32 state; ///< 0x0
+    s32 frame; ///< 0x4
+} itfWaitAnim;
+SIZE_ASSERT(itfWaitAnim, 8);
+OFFSET_ASSERT(itfWaitAnim, state, 0);
+OFFSET_ASSERT(itfWaitAnim, frame, 4);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

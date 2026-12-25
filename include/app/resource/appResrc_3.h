@@ -3,6 +3,16 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
+typedef struct appWaitState_tag
+{
+    s32 loopIndex; ///< 0x0
+    f32 waitTime; ///< 0x4
+} appWaitState;
+SIZE_ASSERT(appWaitState, 8);
+OFFSET_ASSERT(appWaitState, loopIndex, 0);
+OFFSET_ASSERT(appWaitState, waitTime, 4);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

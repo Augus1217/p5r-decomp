@@ -68,6 +68,46 @@ OFFSET_ASSERT(fldPanelMemeWork, pFrameTable, 280);
 OFFSET_ASSERT(fldPanelMemeWork, pTimeTable, 288);
 OFFSET_ASSERT(fldPanelMemeWork, pColorTable, 296);
 
+/// Size 0x58.
+typedef struct fldPanelSearchDetail_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+    s64 pSelected; ///< 0x8
+    s64 pHovered; ///< 0x10
+    s64 pFocused; ///< 0x18
+    s32 index; ///< 0x20
+    u8 pad_24[4]; ///< 0x24
+    s64 pendingHead; ///< 0x28
+    s64 unk2c; ///< 0x30
+    s64 pendingTail; ///< 0x38
+    s64 unk3c; ///< 0x40
+    s64 pendingCount; ///< 0x48
+    s8 isReady; ///< 0x50
+    s8 mode; ///< 0x51
+    u8 unk52[2]; ///< 0x52
+    u8 pad_54[4]; ///< 0x54
+} fldPanelSearchDetail_t;
+SIZE_ASSERT(fldPanelSearchDetail_t, 88);
+OFFSET_ASSERT(fldPanelSearchDetail_t, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchDetail_t, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchDetail_t, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchDetail_t, unk4, 4);
+OFFSET_ASSERT(fldPanelSearchDetail_t, pSelected, 8);
+OFFSET_ASSERT(fldPanelSearchDetail_t, pHovered, 16);
+OFFSET_ASSERT(fldPanelSearchDetail_t, pFocused, 24);
+OFFSET_ASSERT(fldPanelSearchDetail_t, index, 32);
+OFFSET_ASSERT(fldPanelSearchDetail_t, pendingHead, 40);
+OFFSET_ASSERT(fldPanelSearchDetail_t, unk2c, 48);
+OFFSET_ASSERT(fldPanelSearchDetail_t, pendingTail, 56);
+OFFSET_ASSERT(fldPanelSearchDetail_t, unk3c, 64);
+OFFSET_ASSERT(fldPanelSearchDetail_t, pendingCount, 72);
+OFFSET_ASSERT(fldPanelSearchDetail_t, isReady, 80);
+OFFSET_ASSERT(fldPanelSearchDetail_t, mode, 81);
+OFFSET_ASSERT(fldPanelSearchDetail_t, unk52, 82);
+
 /// Size 0x138.
 typedef struct fldPanelSearchObjAnimGroup_tag
 {
@@ -97,6 +137,268 @@ OFFSET_ASSERT(fldPanelSearchObjAnimGroup, pAnimFrame, 280);
 OFFSET_ASSERT(fldPanelSearchObjAnimGroup, pAnimGlow, 288);
 OFFSET_ASSERT(fldPanelSearchObjAnimGroup, pAnimBack, 296);
 OFFSET_ASSERT(fldPanelSearchObjAnimGroup, pAnimTail, 304);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendAddA_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendAddA;
+SIZE_ASSERT(fldPanelSearchObjBlendAddA, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendAddA, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendAddA, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendAddA, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendAddA, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendAddB_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendAddB;
+SIZE_ASSERT(fldPanelSearchObjBlendAddB, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendAddB, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendAddB, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendAddB, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendAddB, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendAddC_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendAddC;
+SIZE_ASSERT(fldPanelSearchObjBlendAddC, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendAddC, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendAddC, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendAddC, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendAddC, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendAlphaA_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendAlphaA;
+SIZE_ASSERT(fldPanelSearchObjBlendAlphaA, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendAlphaA, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendAlphaA, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendAlphaA, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendAlphaA, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendAlphaB_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendAlphaB_t;
+SIZE_ASSERT(fldPanelSearchObjBlendAlphaB_t, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendAlphaB_t, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendAlphaB_t, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendAlphaB_t, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendAlphaB_t, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendFuncA_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendFuncA;
+SIZE_ASSERT(fldPanelSearchObjBlendFuncA, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendFuncA, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendFuncA, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendFuncA, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendFuncA, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendFuncB_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendFuncB;
+SIZE_ASSERT(fldPanelSearchObjBlendFuncB, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendFuncB, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendFuncB, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendFuncB, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendFuncB, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendLinearA_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendLinearA;
+SIZE_ASSERT(fldPanelSearchObjBlendLinearA, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendLinearA, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendLinearA, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendLinearA, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendLinearA, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendLinearB_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendLinearB;
+SIZE_ASSERT(fldPanelSearchObjBlendLinearB, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendLinearB, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendLinearB, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendLinearB, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendLinearB, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendLinearC_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendLinearC;
+SIZE_ASSERT(fldPanelSearchObjBlendLinearC, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendLinearC, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendLinearC, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendLinearC, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendLinearC, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendMaskA_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendMaskA;
+SIZE_ASSERT(fldPanelSearchObjBlendMaskA, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendMaskA, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendMaskA, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendMaskA, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendMaskA, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendMaskB_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendMaskB;
+SIZE_ASSERT(fldPanelSearchObjBlendMaskB, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendMaskB, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendMaskB, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendMaskB, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendMaskB, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendSubA_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendSubA;
+SIZE_ASSERT(fldPanelSearchObjBlendSubA, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubA, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubA, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubA, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubA, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendSubB_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendSubB;
+SIZE_ASSERT(fldPanelSearchObjBlendSubB, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubB, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubB, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubB, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubB, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendSubC_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendSubC;
+SIZE_ASSERT(fldPanelSearchObjBlendSubC, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubC, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubC, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubC, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubC, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendSubD_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendSubD_t;
+SIZE_ASSERT(fldPanelSearchObjBlendSubD_t, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubD_t, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubD_t, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubD_t, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubD_t, unk4, 4);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjBlendSubE_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjBlendSubE_t;
+SIZE_ASSERT(fldPanelSearchObjBlendSubE_t, 8);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubE_t, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubE_t, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubE_t, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjBlendSubE_t, unk4, 4);
+
+/// Size 0x28.
+typedef struct fldPanelSearchObjInit_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+    s64 pSpr; ///< 0x8
+    s64 pPlg; ///< 0x10
+    s64 pAnim; ///< 0x18
+    s32 count; ///< 0x20
+    s32 state; ///< 0x24
+} fldPanelSearchObjInit_t;
+SIZE_ASSERT(fldPanelSearchObjInit_t, 40);
+OFFSET_ASSERT(fldPanelSearchObjInit_t, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjInit_t, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjInit_t, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjInit_t, unk4, 4);
+OFFSET_ASSERT(fldPanelSearchObjInit_t, pSpr, 8);
+OFFSET_ASSERT(fldPanelSearchObjInit_t, pPlg, 16);
+OFFSET_ASSERT(fldPanelSearchObjInit_t, pAnim, 24);
+OFFSET_ASSERT(fldPanelSearchObjInit_t, count, 32);
+OFFSET_ASSERT(fldPanelSearchObjInit_t, state, 36);
 
 /// Size 0x198.
 typedef struct fldPanelSearchObjOtDrawParam_tag
@@ -194,6 +496,20 @@ OFFSET_ASSERT(fldPanelSearchObjPanel, offZ, 352);
 OFFSET_ASSERT(fldPanelSearchObjPanel, offW, 356);
 OFFSET_ASSERT(fldPanelSearchObjPanel, unk168, 360);
 OFFSET_ASSERT(fldPanelSearchObjPanel, ratio, 368);
+
+/// Size 0x8.
+typedef struct fldPanelSearchObjSlotMarker_tag
+{
+    u8 unk0[1]; ///< 0x0
+    u8 unk1; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s32 unk4; ///< 0x4
+} fldPanelSearchObjSlotMarker;
+SIZE_ASSERT(fldPanelSearchObjSlotMarker, 8);
+OFFSET_ASSERT(fldPanelSearchObjSlotMarker, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjSlotMarker, unk1, 1);
+OFFSET_ASSERT(fldPanelSearchObjSlotMarker, unk2, 2);
+OFFSET_ASSERT(fldPanelSearchObjSlotMarker, unk4, 4);
 
 /// Size 0x198.
 typedef struct fldPanelSearchObjState_tag

@@ -16,6 +16,24 @@ SIZE_ASSERT(fclBgRingPos, 8);
 OFFSET_ASSERT(fclBgRingPos, posX, 0);
 OFFSET_ASSERT(fclBgRingPos, posY, 4);
 
+/// Size 0x28.
+typedef struct fclCmbCellSet_tag
+{
+    s32 cellIndex; ///< 0x0
+    s32 subIndex; ///< 0x4
+    s64 pTopSet; ///< 0x8
+    s64 pBottomSet; ///< 0x10
+    s64 pLeftSet; ///< 0x18
+    s64 pRightSet; ///< 0x20
+} fclCmbCellSet;
+SIZE_ASSERT(fclCmbCellSet, 40);
+OFFSET_ASSERT(fclCmbCellSet, cellIndex, 0);
+OFFSET_ASSERT(fclCmbCellSet, subIndex, 4);
+OFFSET_ASSERT(fclCmbCellSet, pTopSet, 8);
+OFFSET_ASSERT(fclCmbCellSet, pBottomSet, 16);
+OFFSET_ASSERT(fclCmbCellSet, pLeftSet, 24);
+OFFSET_ASSERT(fclCmbCellSet, pRightSet, 32);
+
 /// Size 0x20.
 typedef struct fclDartsBoardSegment_tag
 {
@@ -1344,6 +1362,18 @@ OFFSET_ASSERT(fclDartsMembListState, unk188, 392);
 OFFSET_ASSERT(fclDartsMembListState, unk930, 2352);
 
 /// Size 0x18.
+typedef struct fclDartsMsgPath_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fclDartsMsgPath;
+SIZE_ASSERT(fclDartsMsgPath, 24);
+OFFSET_ASSERT(fclDartsMsgPath, unk0, 0);
+OFFSET_ASSERT(fclDartsMsgPath, unk8, 8);
+OFFSET_ASSERT(fclDartsMsgPath, unk10, 16);
+
+/// Size 0x18.
 typedef struct fclDartsObjectEntry_tag
 {
     u8 unk0[16]; ///< 0x0
@@ -1412,6 +1442,64 @@ typedef struct fclDartsView_tag
 SIZE_ASSERT(fclDartsView, 17);
 OFFSET_ASSERT(fclDartsView, unk0, 0);
 OFFSET_ASSERT(fclDartsView, unk10, 16);
+
+/// Size 0x8.
+typedef struct fclSubDartsActionCountsC_tag
+{
+    s32 tapCount; ///< 0x0
+    s32 holdCount; ///< 0x4
+} fclSubDartsActionCountsC;
+SIZE_ASSERT(fclSubDartsActionCountsC, 8);
+OFFSET_ASSERT(fclSubDartsActionCountsC, tapCount, 0);
+OFFSET_ASSERT(fclSubDartsActionCountsC, holdCount, 4);
+
+/// Size 0x10.
+typedef struct fclSubDartsActionCountsD_tag
+{
+    s32 tapCount; ///< 0x0
+    s32 holdCount; ///< 0x4
+    s32 flickCount; ///< 0x8
+    s32 swipeCount; ///< 0xC
+} fclSubDartsActionCountsD;
+SIZE_ASSERT(fclSubDartsActionCountsD, 16);
+OFFSET_ASSERT(fclSubDartsActionCountsD, tapCount, 0);
+OFFSET_ASSERT(fclSubDartsActionCountsD, holdCount, 4);
+OFFSET_ASSERT(fclSubDartsActionCountsD, flickCount, 8);
+OFFSET_ASSERT(fclSubDartsActionCountsD, swipeCount, 12);
+
+/// Size 0x10.
+typedef struct fclSubDartsCursor_tag
+{
+    s32 nameIdx; ///< 0x0
+    s32 numberIdx; ///< 0x4
+    s32 gameIdx; ///< 0x8
+    s32 modeIdx; ///< 0xC
+} fclSubDartsCursor;
+SIZE_ASSERT(fclSubDartsCursor, 16);
+OFFSET_ASSERT(fclSubDartsCursor, nameIdx, 0);
+OFFSET_ASSERT(fclSubDartsCursor, numberIdx, 4);
+OFFSET_ASSERT(fclSubDartsCursor, gameIdx, 8);
+OFFSET_ASSERT(fclSubDartsCursor, modeIdx, 12);
+
+/// Size 0x8.
+typedef struct fclWeaponFlagWord_tag
+{
+    u8 flags; ///< 0x0
+    s8 dartsState; ///< 0x1
+    u8 unk2[1]; ///< 0x2
+    u8 extraFlags; ///< 0x3
+    s8 isDartsReady; ///< 0x4
+    u8 unk5[2]; ///< 0x5
+    s8 isDartsSet; ///< 0x7
+} fclWeaponFlagWord;
+SIZE_ASSERT(fclWeaponFlagWord, 8);
+OFFSET_ASSERT(fclWeaponFlagWord, flags, 0);
+OFFSET_ASSERT(fclWeaponFlagWord, dartsState, 1);
+OFFSET_ASSERT(fclWeaponFlagWord, unk2, 2);
+OFFSET_ASSERT(fclWeaponFlagWord, extraFlags, 3);
+OFFSET_ASSERT(fclWeaponFlagWord, isDartsReady, 4);
+OFFSET_ASSERT(fclWeaponFlagWord, unk5, 5);
+OFFSET_ASSERT(fclWeaponFlagWord, isDartsSet, 7);
 
 /// Size 0x18.
 typedef struct fldDartsAllocNode_tag
@@ -1518,6 +1606,30 @@ typedef struct fldDartsObjectSlot_tag
 SIZE_ASSERT(fldDartsObjectSlot, 32);
 OFFSET_ASSERT(fldDartsObjectSlot, unk0, 0);
 OFFSET_ASSERT(fldDartsObjectSlot, fnGetObject, 24);
+
+/// Size 0x18.
+typedef struct fldSubTableParamsA_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldSubTableParamsA;
+SIZE_ASSERT(fldSubTableParamsA, 24);
+OFFSET_ASSERT(fldSubTableParamsA, unk0, 0);
+OFFSET_ASSERT(fldSubTableParamsA, unk8, 8);
+OFFSET_ASSERT(fldSubTableParamsA, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldSubTableParamsB_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldSubTableParamsB;
+SIZE_ASSERT(fldSubTableParamsB, 24);
+OFFSET_ASSERT(fldSubTableParamsB, unk0, 0);
+OFFSET_ASSERT(fldSubTableParamsB, unk8, 8);
+OFFSET_ASSERT(fldSubTableParamsB, unk10, 16);
 
 /// Size 0x447B0.
 typedef struct fldTableSet_tag
@@ -1776,6 +1888,24 @@ OFFSET_ASSERT(shdDartsCameraWork, unk1ccc, 7372);
 OFFSET_ASSERT(shdDartsCameraWork, fade, 7384);
 OFFSET_ASSERT(shdDartsCameraWork, unk1cdc, 7388);
 OFFSET_ASSERT(shdDartsCameraWork, isDone, 7727);
+
+/// Size 0x30.
+typedef struct shdMenuRect_tag
+{
+    s64 axisX; ///< 0x0
+    s64 pPairX; ///< 0x8
+    s64 axisY; ///< 0x10
+    s64 pPairY; ///< 0x18
+    s64 axisZ; ///< 0x20
+    s64 pPairZ; ///< 0x28
+} shdMenuRect;
+SIZE_ASSERT(shdMenuRect, 48);
+OFFSET_ASSERT(shdMenuRect, axisX, 0);
+OFFSET_ASSERT(shdMenuRect, pPairX, 8);
+OFFSET_ASSERT(shdMenuRect, axisY, 16);
+OFFSET_ASSERT(shdMenuRect, pPairY, 24);
+OFFSET_ASSERT(shdMenuRect, axisZ, 32);
+OFFSET_ASSERT(shdMenuRect, pPairZ, 40);
 
 /// Size 0x447B0.
 typedef struct sndPtrTableWork_tag

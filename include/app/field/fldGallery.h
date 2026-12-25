@@ -1141,6 +1141,16 @@ OFFSET_ASSERT(fclImageViewer, pSelectList, 208);
 OFFSET_ASSERT(fclImageViewer, mode, 216);
 
 /// Size 0x8.
+typedef struct fldAwardViewerFloatPair_tag
+{
+    f32 scale; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} fldAwardViewerFloatPair;
+SIZE_ASSERT(fldAwardViewerFloatPair, 8);
+OFFSET_ASSERT(fldAwardViewerFloatPair, scale, 0);
+OFFSET_ASSERT(fldAwardViewerFloatPair, unk4, 4);
+
+/// Size 0x8.
 typedef struct fldEntryArray_tag
 {
     s64 pItems; ///< 0x0
@@ -2892,6 +2902,16 @@ OFFSET_ASSERT(fldImageViewerListWork, unk2c20, 11296);
 OFFSET_ASSERT(fldImageViewerListWork, animTarget, 11300);
 OFFSET_ASSERT(fldImageViewerListWork, dragPos, 11304);
 OFFSET_ASSERT(fldImageViewerListWork, dragLimit, 11308);
+
+/// Size 0x10.
+typedef struct fldImageViewerParam_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldImageViewerParam_t;
+SIZE_ASSERT(fldImageViewerParam_t, 16);
+OFFSET_ASSERT(fldImageViewerParam_t, unk0, 0);
+OFFSET_ASSERT(fldImageViewerParam_t, unk8, 8);
 
 /// Size 0x7F8.
 typedef struct fldMenuCursorWork_tag

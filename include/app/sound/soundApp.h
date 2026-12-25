@@ -149,6 +149,16 @@ OFFSET_ASSERT(soundAppBgmLoopState, blendF, 32);
 OFFSET_ASSERT(soundAppBgmLoopState, blendG, 36);
 OFFSET_ASSERT(soundAppBgmLoopState, blendH, 40);
 
+/// Size 0x8.
+struct soundAppBgmQue
+{
+    s32 requestId; ///< 0x0
+    s32 queID; ///< 0x4
+};
+SIZE_ASSERT(soundAppBgmQue, 8);
+OFFSET_ASSERT(soundAppBgmQue, requestId, 0);
+OFFSET_ASSERT(soundAppBgmQue, queID, 4);
+
 /// Size 0x10.
 typedef struct soundAppBgmTable_tag
 {
@@ -229,6 +239,16 @@ SIZE_ASSERT(soundAppPlayerSource, 12);
 OFFSET_ASSERT(soundAppPlayerSource, sourceType, 0);
 OFFSET_ASSERT(soundAppPlayerSource, groupID, 4);
 OFFSET_ASSERT(soundAppPlayerSource, playerID, 8);
+
+/// Size 0x10.
+typedef struct soundAppTaskWork_tag
+{
+    s64 taskId; ///< 0x0
+    s64 taskArg; ///< 0x8
+} soundAppTaskWork;
+SIZE_ASSERT(soundAppTaskWork, 16);
+OFFSET_ASSERT(soundAppTaskWork, taskId, 0);
+OFFSET_ASSERT(soundAppTaskWork, taskArg, 8);
 
 /// Size 0x22.
 struct soundApp_EA8180_ret_t

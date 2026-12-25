@@ -67,6 +67,42 @@ OFFSET_ASSERT(fldHudDrawWork, posY, 80);
 OFFSET_ASSERT(fldHudDrawWork, unk54, 84);
 OFFSET_ASSERT(fldHudDrawWork, pSpriteList, 88);
 
+/// Size 0x18.
+typedef struct fldMinigameLayoutRecord_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldMinigameLayoutRecord;
+SIZE_ASSERT(fldMinigameLayoutRecord, 24);
+OFFSET_ASSERT(fldMinigameLayoutRecord, unk0, 0);
+OFFSET_ASSERT(fldMinigameLayoutRecord, unk8, 8);
+OFFSET_ASSERT(fldMinigameLayoutRecord, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldMinigameParamRecord_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldMinigameParamRecord;
+SIZE_ASSERT(fldMinigameParamRecord, 24);
+OFFSET_ASSERT(fldMinigameParamRecord, unk0, 0);
+OFFSET_ASSERT(fldMinigameParamRecord, unk8, 8);
+OFFSET_ASSERT(fldMinigameParamRecord, unk10, 16);
+
+/// Size 0x18.
+typedef struct fldMinigameResource_tag
+{
+    s64 unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldMinigameResource;
+SIZE_ASSERT(fldMinigameResource, 24);
+OFFSET_ASSERT(fldMinigameResource, unk0, 0);
+OFFSET_ASSERT(fldMinigameResource, unk8, 8);
+OFFSET_ASSERT(fldMinigameResource, unk10, 16);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

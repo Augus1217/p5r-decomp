@@ -219,6 +219,16 @@ OFFSET_ASSERT(needleTlsfTreeNode, pTreeChild, 24);
 OFFSET_ASSERT(needleTlsfTreeNode, unk20, 32);
 OFFSET_ASSERT(needleTlsfTreeNode, pTreeNext, 40);
 
+/// Size 0x10.
+typedef struct nxAssertHandlerState_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} nxAssertHandlerState_t;
+SIZE_ASSERT(nxAssertHandlerState_t, 16);
+OFFSET_ASSERT(nxAssertHandlerState_t, unk0, 0);
+OFFSET_ASSERT(nxAssertHandlerState_t, unk8, 8);
+
 /// Size 0x8.
 typedef struct nxOsAssertHandler_tag
 {

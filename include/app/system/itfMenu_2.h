@@ -31,6 +31,16 @@ OFFSET_ASSERT(cmpMenuCursorState, pTarget, 504);
 OFFSET_ASSERT(cmpMenuCursorState, stateMode, 512);
 OFFSET_ASSERT(cmpMenuCursorState, unk204, 516);
 
+/// Size 0x10.
+typedef struct cmpMenuRecord_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} cmpMenuRecord;
+SIZE_ASSERT(cmpMenuRecord, 16);
+OFFSET_ASSERT(cmpMenuRecord, unk0, 0);
+OFFSET_ASSERT(cmpMenuRecord, unk8, 8);
+
 /// Size 0x269428.
 typedef struct cmpMenuState_tag
 {
@@ -968,6 +978,20 @@ typedef struct fldMenuPanelWork_tag
 SIZE_ASSERT(fldMenuPanelWork, 40);
 OFFSET_ASSERT(fldMenuPanelWork, unk0, 0);
 OFFSET_ASSERT(fldMenuPanelWork, pPanelState, 32);
+
+/// Size 0x10.
+typedef struct fldMenuQuadShadowIndexes_tag
+{
+    s32 idxTopLeft; ///< 0x0
+    s32 idxTopRight; ///< 0x4
+    s32 idxBottomLeft; ///< 0x8
+    s32 idxBottomRight; ///< 0xC
+} fldMenuQuadShadowIndexes;
+SIZE_ASSERT(fldMenuQuadShadowIndexes, 16);
+OFFSET_ASSERT(fldMenuQuadShadowIndexes, idxTopLeft, 0);
+OFFSET_ASSERT(fldMenuQuadShadowIndexes, idxTopRight, 4);
+OFFSET_ASSERT(fldMenuQuadShadowIndexes, idxBottomLeft, 8);
+OFFSET_ASSERT(fldMenuQuadShadowIndexes, idxBottomRight, 12);
 
 /// Size 0x5F8.
 typedef struct fldMenuTaskContext_tag
@@ -2065,6 +2089,26 @@ OFFSET_ASSERT(itfButtonIconWork, pSprite, 416);
 OFFSET_ASSERT(itfButtonIconWork, unk1a8, 424);
 OFFSET_ASSERT(itfButtonIconWork, pLayout, 456);
 
+/// Size 0x10.
+typedef struct itfCharaCameraParam_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} itfCharaCameraParam_t;
+SIZE_ASSERT(itfCharaCameraParam_t, 16);
+OFFSET_ASSERT(itfCharaCameraParam_t, unk0, 0);
+OFFSET_ASSERT(itfCharaCameraParam_t, unk8, 8);
+
+/// Size 0x10.
+typedef struct itfCharaModelParam_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} itfCharaModelParam_t;
+SIZE_ASSERT(itfCharaModelParam_t, 16);
+OFFSET_ASSERT(itfCharaModelParam_t, unk0, 0);
+OFFSET_ASSERT(itfCharaModelParam_t, unk8, 8);
+
 /// Size 0x550.
 typedef struct itfCharaPanelState_tag
 {
@@ -2205,6 +2249,52 @@ SIZE_ASSERT(itfCutInWork, 316072);
 OFFSET_ASSERT(itfCutInWork, unk0, 0);
 OFFSET_ASSERT(itfCutInWork, cutInId, 316064);
 OFFSET_ASSERT(itfCutInWork, unk4d2a4, 316068);
+
+/// Size 0x80.
+typedef struct itfDaihugoCharaResrc_tag
+{
+    s64 unk0; ///< 0x0
+    s32 unk8; ///< 0x8
+    u8 pad_c[4]; ///< 0xC
+    s64 unkc; ///< 0x10
+    s32 unk14; ///< 0x18
+    u8 pad_1c[4]; ///< 0x1C
+    s64 unk18; ///< 0x20
+    s32 unk20; ///< 0x28
+    u8 pad_2c[4]; ///< 0x2C
+    s64 unk24; ///< 0x30
+    s32 unk2c; ///< 0x38
+    u8 pad_3c[4]; ///< 0x3C
+    s64 unk30; ///< 0x40
+    s32 unk38; ///< 0x48
+    u8 pad_4c[4]; ///< 0x4C
+    s64 unk3c; ///< 0x50
+    s32 unk44; ///< 0x58
+    u8 pad_5c[4]; ///< 0x5C
+    s64 charaEntries; ///< 0x60
+    s32 unk50; ///< 0x68
+    u8 pad_6c[4]; ///< 0x6C
+    s64 unk54; ///< 0x70
+    s32 unk5c; ///< 0x78
+    u8 pad_7c[4]; ///< 0x7C
+} itfDaihugoCharaResrc;
+SIZE_ASSERT(itfDaihugoCharaResrc, 128);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk0, 0);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk8, 8);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unkc, 16);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk14, 24);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk18, 32);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk20, 40);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk24, 48);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk2c, 56);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk30, 64);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk38, 72);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk3c, 80);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk44, 88);
+OFFSET_ASSERT(itfDaihugoCharaResrc, charaEntries, 96);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk50, 104);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk54, 112);
+OFFSET_ASSERT(itfDaihugoCharaResrc, unk5c, 120);
 
 /// Size 0x4CAB8.
 typedef struct itfEffectParamWork_tag
@@ -2561,6 +2651,16 @@ OFFSET_ASSERT(itfMenuCursorFrameWork, pTexture, 720);
 OFFSET_ASSERT(itfMenuCursorFrameWork, unk2d8, 728);
 OFFSET_ASSERT(itfMenuCursorFrameWork, mode, 315988);
 
+/// Size 0x10.
+typedef struct itfMenuCursorLayout_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} itfMenuCursorLayout_t;
+SIZE_ASSERT(itfMenuCursorLayout_t, 16);
+OFFSET_ASSERT(itfMenuCursorLayout_t, unk0, 0);
+OFFSET_ASSERT(itfMenuCursorLayout_t, unk8, 8);
+
 /// Size 0x28.
 typedef struct itfMenuCursorMoveEntry_tag
 {
@@ -2865,6 +2965,16 @@ SIZE_ASSERT(itfMenuGaugeFlagWork, 40);
 OFFSET_ASSERT(itfMenuGaugeFlagWork, unk0, 0);
 OFFSET_ASSERT(itfMenuGaugeFlagWork, pButtonState, 32);
 
+/// Size 0x10.
+typedef struct itfMenuGaugeLogTable_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} itfMenuGaugeLogTable_t;
+SIZE_ASSERT(itfMenuGaugeLogTable_t, 16);
+OFFSET_ASSERT(itfMenuGaugeLogTable_t, unk0, 0);
+OFFSET_ASSERT(itfMenuGaugeLogTable_t, unk8, 8);
+
 /// Size 0xC4.
 typedef struct itfMenuGaugePosButtonState_tag
 {
@@ -2972,6 +3082,16 @@ SIZE_ASSERT(itfMenuIconFlagWork, 310496);
 OFFSET_ASSERT(itfMenuIconFlagWork, unk0, 0);
 OFFSET_ASSERT(itfMenuIconFlagWork, isHidden, 310488);
 OFFSET_ASSERT(itfMenuIconFlagWork, unk4bcd9, 310489);
+
+/// Size 0x10.
+typedef struct itfMenuIconLayout_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} itfMenuIconLayout_t;
+SIZE_ASSERT(itfMenuIconLayout_t, 16);
+OFFSET_ASSERT(itfMenuIconLayout_t, unk0, 0);
+OFFSET_ASSERT(itfMenuIconLayout_t, unk8, 8);
 
 /// Size 0x10C8.
 typedef struct itfMenuIconSlotList_tag
@@ -3296,6 +3416,18 @@ OFFSET_ASSERT(itfMenuIconTableWork, iconNum, 310352);
 OFFSET_ASSERT(itfMenuIconTableWork, unk4bc54, 310356);
 OFFSET_ASSERT(itfMenuIconTableWork, iconMode, 310360);
 OFFSET_ASSERT(itfMenuIconTableWork, unk4bc5c, 310364);
+
+/// Size 0x10.
+typedef struct itfMenuIconTimerParams_tag
+{
+    s64 unk0; ///< 0x0
+    s32 unk8; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} itfMenuIconTimerParams_t;
+SIZE_ASSERT(itfMenuIconTimerParams_t, 16);
+OFFSET_ASSERT(itfMenuIconTimerParams_t, unk0, 0);
+OFFSET_ASSERT(itfMenuIconTimerParams_t, unk8, 8);
+OFFSET_ASSERT(itfMenuIconTimerParams_t, unkc, 12);
 
 /// Size 0x20.
 typedef struct itfMenuInputList_tag
@@ -4075,6 +4207,18 @@ OFFSET_ASSERT(itfMenuPanelCountWork, isActive, 352);
 OFFSET_ASSERT(itfMenuPanelCountWork, unk161, 353);
 OFFSET_ASSERT(itfMenuPanelCountWork, pTarget, 456);
 
+/// Size 0x10.
+typedef struct itfMenuPanelFlagParamA_tag
+{
+    s64 unk0; ///< 0x0
+    s32 unk8; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} itfMenuPanelFlagParamA_t;
+SIZE_ASSERT(itfMenuPanelFlagParamA_t, 16);
+OFFSET_ASSERT(itfMenuPanelFlagParamA_t, unk0, 0);
+OFFSET_ASSERT(itfMenuPanelFlagParamA_t, unk8, 8);
+OFFSET_ASSERT(itfMenuPanelFlagParamA_t, unkc, 12);
+
 /// Size 0x4D588.
 typedef struct itfMenuPanelFlagWork_tag
 {
@@ -4088,6 +4232,16 @@ OFFSET_ASSERT(itfMenuPanelFlagWork, unk0, 0);
 OFFSET_ASSERT(itfMenuPanelFlagWork, active, 316800);
 OFFSET_ASSERT(itfMenuPanelFlagWork, unk4d581, 316801);
 OFFSET_ASSERT(itfMenuPanelFlagWork, scale, 316804);
+
+/// Size 0x10.
+typedef struct itfMenuPanelLayoutPair_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} itfMenuPanelLayoutPair;
+SIZE_ASSERT(itfMenuPanelLayoutPair, 16);
+OFFSET_ASSERT(itfMenuPanelLayoutPair, unk0, 0);
+OFFSET_ASSERT(itfMenuPanelLayoutPair, unk8, 8);
 
 /// Size 0x4D5C8.
 typedef struct itfMenuPanelPosWork_tag

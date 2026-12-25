@@ -13,6 +13,48 @@ SIZE_ASSERT(fclBankManagerPos, 8);
 OFFSET_ASSERT(fclBankManagerPos, x, 0);
 OFFSET_ASSERT(fclBankManagerPos, y, 4);
 
+/// Size 0x40.
+typedef struct fldBustupParamData_tag
+{
+    s64 pBustupParamPak; ///< 0x0
+    s64 pEyePlayParamPak; ///< 0x8
+    s64 pKeyTable; ///< 0x10
+    s32 paramNum; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    void *pEyePlayEntries; ///< 0x20
+    s32 keyNum; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    void *pKeyEntries; ///< 0x30
+    s32 playNum; ///< 0x38
+    u8 isLoaded; ///< 0x3C
+    u8 unk3d[3]; ///< 0x3D
+} fldBustupParamData;
+SIZE_ASSERT(fldBustupParamData, 64);
+OFFSET_ASSERT(fldBustupParamData, pBustupParamPak, 0);
+OFFSET_ASSERT(fldBustupParamData, pEyePlayParamPak, 8);
+OFFSET_ASSERT(fldBustupParamData, pKeyTable, 16);
+OFFSET_ASSERT(fldBustupParamData, paramNum, 24);
+OFFSET_ASSERT(fldBustupParamData, unk1c, 28);
+OFFSET_ASSERT(fldBustupParamData, pEyePlayEntries, 32);
+OFFSET_ASSERT(fldBustupParamData, keyNum, 40);
+OFFSET_ASSERT(fldBustupParamData, unk2c, 44);
+OFFSET_ASSERT(fldBustupParamData, pKeyEntries, 48);
+OFFSET_ASSERT(fldBustupParamData, playNum, 56);
+OFFSET_ASSERT(fldBustupParamData, isLoaded, 60);
+OFFSET_ASSERT(fldBustupParamData, unk3d, 61);
+
+/// Size 0x8.
+typedef struct itfBustupEffectParam_tag
+{
+    s32 unk0; ///< 0x0
+    s16 kind; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+} itfBustupEffectParam_t;
+SIZE_ASSERT(itfBustupEffectParam_t, 8);
+OFFSET_ASSERT(itfBustupEffectParam_t, unk0, 0);
+OFFSET_ASSERT(itfBustupEffectParam_t, kind, 4);
+OFFSET_ASSERT(itfBustupEffectParam_t, unk6, 6);
+
 /// Size 0x450.
 typedef struct itfBustupEffect_tag
 {

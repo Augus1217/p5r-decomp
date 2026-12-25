@@ -38,6 +38,18 @@ OFFSET_ASSERT(fldSpriteCell, offsetX, 164);
 OFFSET_ASSERT(fldSpriteCell, offsetY, 168);
 OFFSET_ASSERT(fldSpriteCell, visible, 172);
 
+/// Size 0x10.
+typedef struct fldSubSpriteCode_tag
+{
+    s64 unk0; ///< 0x0
+    s32 unk8; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fldSubSpriteCode;
+SIZE_ASSERT(fldSubSpriteCode, 16);
+OFFSET_ASSERT(fldSubSpriteCode, unk0, 0);
+OFFSET_ASSERT(fldSubSpriteCode, unk8, 8);
+OFFSET_ASSERT(fldSubSpriteCode, unkc, 12);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

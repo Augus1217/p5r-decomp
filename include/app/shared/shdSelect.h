@@ -177,6 +177,24 @@ OFFSET_ASSERT(shdSelectMenu, isEnabled, 40);
 OFFSET_ASSERT(shdSelectMenu, unk29, 41);
 OFFSET_ASSERT(shdSelectMenu, pRefItem, 48);
 
+/// Size 0x30.
+typedef struct shdSelectRectGuard_tag
+{
+    u8 guardState; ///< 0x0
+    u8 unk1[15]; ///< 0x1
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+} shdSelectRectGuard;
+SIZE_ASSERT(shdSelectRectGuard, 48);
+OFFSET_ASSERT(shdSelectRectGuard, guardState, 0);
+OFFSET_ASSERT(shdSelectRectGuard, unk1, 1);
+OFFSET_ASSERT(shdSelectRectGuard, unk10, 16);
+OFFSET_ASSERT(shdSelectRectGuard, unk18, 24);
+OFFSET_ASSERT(shdSelectRectGuard, unk20, 32);
+OFFSET_ASSERT(shdSelectRectGuard, unk28, 40);
+
 /// Size 0x20.
 typedef struct shdSelectUvQuad_tag
 {

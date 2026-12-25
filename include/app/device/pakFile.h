@@ -22,6 +22,16 @@ OFFSET_ASSERT(PAK_FILE, pMesh, 72);
 OFFSET_ASSERT(PAK_FILE, unk50, 80);
 OFFSET_ASSERT(PAK_FILE, refCount, 142);
 
+/// Size 0x10.
+typedef struct appBinderConfig_tag
+{
+    s64 pBinder; ///< 0x0
+    s64 pBindDir; ///< 0x8
+} appBinderConfig_t;
+SIZE_ASSERT(appBinderConfig_t, 16);
+OFFSET_ASSERT(appBinderConfig_t, pBinder, 0);
+OFFSET_ASSERT(appBinderConfig_t, pBindDir, 8);
+
 /// Size 0xB0.
 typedef struct appPakAsyncRead_tag
 {
@@ -325,6 +335,44 @@ struct cnvPostoPtrPakFile_ret_t_3E8_t
 SIZE_ASSERT(cnvPostoPtrPakFile_ret_t_3E8_t, 17);
 OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t_3E8_t, unk0, 0);
 OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t_3E8_t, unk10, 16);
+
+/// Size 0x8.
+typedef struct pakFileEntryTailLink_tag
+{
+    s64 pHead; ///< 0x0
+} pakFileEntryTailLink;
+SIZE_ASSERT(pakFileEntryTailLink, 8);
+OFFSET_ASSERT(pakFileEntryTailLink, pHead, 0);
+
+/// Size 0x100.
+typedef struct pakFileEntry_tag
+{
+    s32 flags; ///< 0x0
+    u8 state[132]; ///< 0x4
+    s32 dataSize; ///< 0x88
+    u8 unk8c[4]; ///< 0x8C
+    s16 refCount; ///< 0x90
+    u8 unk92[6]; ///< 0x92
+    s64 pData; ///< 0x98
+    u8 unka0[28]; ///< 0xA0
+    s32 nameHash; ///< 0xBC
+    u8 unkc0[48]; ///< 0xC0
+    s64 pPrev; ///< 0xF0
+    s64 pNext; ///< 0xF8
+} pakFileEntry;
+SIZE_ASSERT(pakFileEntry, 256);
+OFFSET_ASSERT(pakFileEntry, flags, 0);
+OFFSET_ASSERT(pakFileEntry, state, 4);
+OFFSET_ASSERT(pakFileEntry, dataSize, 136);
+OFFSET_ASSERT(pakFileEntry, unk8c, 140);
+OFFSET_ASSERT(pakFileEntry, refCount, 144);
+OFFSET_ASSERT(pakFileEntry, unk92, 146);
+OFFSET_ASSERT(pakFileEntry, pData, 152);
+OFFSET_ASSERT(pakFileEntry, unka0, 160);
+OFFSET_ASSERT(pakFileEntry, nameHash, 188);
+OFFSET_ASSERT(pakFileEntry, unkc0, 192);
+OFFSET_ASSERT(pakFileEntry, pPrev, 240);
+OFFSET_ASSERT(pakFileEntry, pNext, 248);
 
 /// Size 0xA0.
 typedef struct soundRoyalCardPakFile_tag

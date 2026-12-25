@@ -3,6 +3,22 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
+typedef struct fldBankManagerConfig_tag
+{
+    u8 mode; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 slotNum; ///< 0x4
+    s32 level; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fldBankManagerConfig;
+SIZE_ASSERT(fldBankManagerConfig, 16);
+OFFSET_ASSERT(fldBankManagerConfig, mode, 0);
+OFFSET_ASSERT(fldBankManagerConfig, unk1, 1);
+OFFSET_ASSERT(fldBankManagerConfig, slotNum, 4);
+OFFSET_ASSERT(fldBankManagerConfig, level, 8);
+OFFSET_ASSERT(fldBankManagerConfig, unkc, 12);
+
 /// Size 0x8.
 typedef struct itfBankManagerObjState_tag
 {

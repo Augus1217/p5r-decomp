@@ -260,6 +260,14 @@ OFFSET_ASSERT(needleFrameCommandQueue, headIndex, 384);
 OFFSET_ASSERT(needleFrameCommandQueue, count, 388);
 
 /// Size 0x8.
+typedef struct needleFreeList_tag
+{
+    s64 unk0; ///< 0x0
+} needleFreeList;
+SIZE_ASSERT(needleFreeList, 8);
+OFFSET_ASSERT(needleFreeList, unk0, 0);
+
+/// Size 0x8.
 typedef struct needleHashBytes_tag
 {
     u8 firstByte[1]; ///< 0x0

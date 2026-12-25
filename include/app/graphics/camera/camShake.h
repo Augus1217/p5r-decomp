@@ -3,6 +3,90 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0xC.
+typedef struct camShakeParam_tag
+{
+    s16 flags; ///< 0x0
+    s16 shakeCnt; ///< 0x2
+    f32 amplitude; ///< 0x4
+    s8 shakeKind; ///< 0x8
+    s8 shakeMode; ///< 0x9
+    u8 unka[2]; ///< 0xA
+} camShakeParam;
+SIZE_ASSERT(camShakeParam, 12);
+OFFSET_ASSERT(camShakeParam, flags, 0);
+OFFSET_ASSERT(camShakeParam, shakeCnt, 2);
+OFFSET_ASSERT(camShakeParam, amplitude, 4);
+OFFSET_ASSERT(camShakeParam, shakeKind, 8);
+OFFSET_ASSERT(camShakeParam, shakeMode, 9);
+OFFSET_ASSERT(camShakeParam, unka, 10);
+
+/// Size 0x70.
+typedef struct camShakeSlot_tag
+{
+    u32 flags; ///< 0x0
+    f32 time; ///< 0x4
+    f32 amplitude; ///< 0x8
+    f32 blend; ///< 0xC
+    f32 speed; ///< 0x10
+    f32 fadeElapsed; ///< 0x14
+    f32 fadeDuration; ///< 0x18
+    f32 fadeFrom; ///< 0x1C
+    f32 fadeTo; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    s32 mode; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 invView[16]; ///< 0x30
+} camShakeSlot;
+SIZE_ASSERT(camShakeSlot, 112);
+OFFSET_ASSERT(camShakeSlot, flags, 0);
+OFFSET_ASSERT(camShakeSlot, time, 4);
+OFFSET_ASSERT(camShakeSlot, amplitude, 8);
+OFFSET_ASSERT(camShakeSlot, blend, 12);
+OFFSET_ASSERT(camShakeSlot, speed, 16);
+OFFSET_ASSERT(camShakeSlot, fadeElapsed, 20);
+OFFSET_ASSERT(camShakeSlot, fadeDuration, 24);
+OFFSET_ASSERT(camShakeSlot, fadeFrom, 28);
+OFFSET_ASSERT(camShakeSlot, fadeTo, 32);
+OFFSET_ASSERT(camShakeSlot, unk24, 36);
+OFFSET_ASSERT(camShakeSlot, mode, 40);
+OFFSET_ASSERT(camShakeSlot, unk2c, 44);
+OFFSET_ASSERT(camShakeSlot, invView, 48);
+
+/// Size 0x3E0.
+typedef struct camShakeWork_tag
+{
+    s32 stackDepth; ///< 0x0
+    u8 unk4[12]; ///< 0x4
+    f32 smoothX; ///< 0x10
+    u8 unk14[12]; ///< 0x14
+    f32 smoothY; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    f32 smoothZ; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    camShakeParam *pAnimCtrl; ///< 0x30
+    appResrcUnit *pAnimUnit; ///< 0x38
+    gfdNode *pNode; ///< 0x40
+    u8 unk48[24]; ///< 0x48
+    camShakeSlot state; ///< 0x60
+    camShakeSlot stack[7]; ///< 0xD0
+} camShakeWork_t;
+SIZE_ASSERT(camShakeWork_t, 992);
+OFFSET_ASSERT(camShakeWork_t, stackDepth, 0);
+OFFSET_ASSERT(camShakeWork_t, unk4, 4);
+OFFSET_ASSERT(camShakeWork_t, smoothX, 16);
+OFFSET_ASSERT(camShakeWork_t, unk14, 20);
+OFFSET_ASSERT(camShakeWork_t, smoothY, 32);
+OFFSET_ASSERT(camShakeWork_t, unk24, 36);
+OFFSET_ASSERT(camShakeWork_t, smoothZ, 40);
+OFFSET_ASSERT(camShakeWork_t, unk2c, 44);
+OFFSET_ASSERT(camShakeWork_t, pAnimCtrl, 48);
+OFFSET_ASSERT(camShakeWork_t, pAnimUnit, 56);
+OFFSET_ASSERT(camShakeWork_t, pNode, 64);
+OFFSET_ASSERT(camShakeWork_t, unk48, 72);
+OFFSET_ASSERT(camShakeWork_t, state, 96);
+OFFSET_ASSERT(camShakeWork_t, stack, 208);
+
 /// Size 0x18.
 typedef struct gameMovieArg_tag
 {
@@ -102,13 +186,7 @@ void gameMovieArgFree(gameMovieArg_t *a0);
 s32 fadeLoadTextures(sprTexLoad *a0);
 sub_CCB3B0_ret_t *fadeGetTextureSlot(s64 a1, s64 a2);
 void fadeDrawTexture(s32 a0, gameMovieArg_t *a1, s32 a2, u32 a3, f32 a4, f32 a5, f32 a6);
-extern s32 camShakeStateStack[0] HIDDEN;
-extern f32 camShakeSmoothX HIDDEN;
-extern f32 camShakeSmoothY HIDDEN;
-extern f32 camShakeSmoothZ HIDDEN;
-extern camShakeParam *camShakeAnimCtrl HIDDEN;
-extern gfdNode *camShakeNode HIDDEN;
-extern u32 camShakeFlags HIDDEN;
+extern camShakeWork_t camShakeWork HIDDEN;
 #ifdef __cplusplus
 }
 #endif

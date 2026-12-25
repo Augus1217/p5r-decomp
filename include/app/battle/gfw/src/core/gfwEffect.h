@@ -188,6 +188,16 @@ OFFSET_ASSERT(gfw::Effect::Fade, m_StartAlpha, 12);
 OFFSET_ASSERT(gfw::Effect::Fade, m_TargetAlpha, 13);
 OFFSET_ASSERT(gfw::Effect::Fade, m_unke, 14);
 
+/// Size 0x10.
+typedef struct gfwEffectNameListEntry_tag
+{
+    u8 *pName; ///< 0x0
+    s64 pNext; ///< 0x8
+} gfwEffectNameListEntry;
+SIZE_ASSERT(gfwEffectNameListEntry, 16);
+OFFSET_ASSERT(gfwEffectNameListEntry, pName, 0);
+OFFSET_ASSERT(gfwEffectNameListEntry, pNext, 8);
+
 extern "C" {
 gfw::Effect *gfwEffectCreate(const char *pName, bool bLoad);
 gfw::Effect *gfwEffectClone(gfw::Effect *a1, bool a2);

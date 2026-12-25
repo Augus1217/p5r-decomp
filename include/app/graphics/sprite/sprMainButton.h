@@ -78,6 +78,14 @@ SIZE_ASSERT(fldMouseWorkRect, 29);
 OFFSET_ASSERT(fldMouseWorkRect, unk0, 0);
 OFFSET_ASSERT(fldMouseWorkRect, mode, 28);
 
+/// Size 0x8.
+typedef struct gameSubButtonTableRef_tag
+{
+    s64 pDefaultInfo; ///< 0x0
+} gameSubButtonTableRef;
+SIZE_ASSERT(gameSubButtonTableRef, 8);
+OFFSET_ASSERT(gameSubButtonTableRef, pDefaultInfo, 0);
+
 /// Size 0x20.
 typedef struct sprButtonDraw_tag
 {

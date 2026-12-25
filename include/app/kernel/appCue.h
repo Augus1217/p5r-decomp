@@ -29,6 +29,50 @@ public:
 SIZE_ASSERT(gameNotifier, 16);
 OFFSET_ASSERT(gameNotifier, m_pOwner, 8);
 
+/// Size 0x18.
+typedef struct itfMesNotifyItems_tag
+{
+    s32 mode; ///< 0x0
+    s32 num; ///< 0x4
+    s32 first; ///< 0x8
+    s32 step; ///< 0xC
+    s32 last; ///< 0x10
+    s32 total; ///< 0x14
+} itfMesNotifyItems;
+SIZE_ASSERT(itfMesNotifyItems, 24);
+OFFSET_ASSERT(itfMesNotifyItems, mode, 0);
+OFFSET_ASSERT(itfMesNotifyItems, num, 4);
+OFFSET_ASSERT(itfMesNotifyItems, first, 8);
+OFFSET_ASSERT(itfMesNotifyItems, step, 12);
+OFFSET_ASSERT(itfMesNotifyItems, last, 16);
+OFFSET_ASSERT(itfMesNotifyItems, total, 20);
+
+/// Size 0x10.
+typedef struct itfMesNotifySingle_tag
+{
+    s64 enabled; ///< 0x0
+    s32 value; ///< 0x8
+    s32 unkc; ///< 0xC
+} itfMesNotifySingle;
+SIZE_ASSERT(itfMesNotifySingle, 16);
+OFFSET_ASSERT(itfMesNotifySingle, enabled, 0);
+OFFSET_ASSERT(itfMesNotifySingle, value, 8);
+OFFSET_ASSERT(itfMesNotifySingle, unkc, 12);
+
+/// Size 0x8.
+typedef struct itfMesNotifyState_tag
+{
+    s8 isEnabled; ///< 0x0
+    s8 isReady; ///< 0x1
+    u8 unk2; ///< 0x2
+    u8 unk3[5]; ///< 0x3
+} itfMesNotifyState;
+SIZE_ASSERT(itfMesNotifyState, 8);
+OFFSET_ASSERT(itfMesNotifyState, isEnabled, 0);
+OFFSET_ASSERT(itfMesNotifyState, isReady, 1);
+OFFSET_ASSERT(itfMesNotifyState, unk2, 2);
+OFFSET_ASSERT(itfMesNotifyState, unk3, 3);
+
 extern "C" {
 s64 datGlobalGameDataCreate(void);
 s64 datGlobalGameDataDestroy(void);

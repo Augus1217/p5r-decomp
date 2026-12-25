@@ -155,6 +155,14 @@ SIZE_ASSERT(shdNetScrAnimPair, 16);
 OFFSET_ASSERT(shdNetScrAnimPair, pObjMain, 0);
 OFFSET_ASSERT(shdNetScrAnimPair, pObjSub, 8);
 
+/// Size 0x8.
+typedef struct shdNetworkHandleSlot_tag
+{
+    s64 pHandle; ///< 0x0
+} shdNetworkHandleSlot;
+SIZE_ASSERT(shdNetworkHandleSlot, 8);
+OFFSET_ASSERT(shdNetworkHandleSlot, pHandle, 0);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

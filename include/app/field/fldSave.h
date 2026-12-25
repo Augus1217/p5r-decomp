@@ -3,6 +3,210 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x30.
+typedef struct cmpFlagSnapshot_tag
+{
+    u8 flagA; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    u8 flagB; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+    u8 flagC; ///< 0x8
+    u8 unk9[3]; ///< 0x9
+    u8 flagD; ///< 0xC
+    u8 unkd[3]; ///< 0xD
+    u8 flagE; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    u8 flagF; ///< 0x14
+    u8 unk15[3]; ///< 0x15
+    u8 flagG; ///< 0x18
+    u8 unk19[3]; ///< 0x19
+    u8 flagH; ///< 0x1C
+    u8 unk1d[3]; ///< 0x1D
+    u8 flagI; ///< 0x20
+    u8 unk21[3]; ///< 0x21
+    u8 flagJ; ///< 0x24
+    u8 unk25[3]; ///< 0x25
+    u8 flagK; ///< 0x28
+    u8 unk29[3]; ///< 0x29
+    u8 flagL; ///< 0x2C
+    u8 unk2d[3]; ///< 0x2D
+} cmpFlagSnapshot_t;
+SIZE_ASSERT(cmpFlagSnapshot_t, 48);
+OFFSET_ASSERT(cmpFlagSnapshot_t, flagA, 0);
+OFFSET_ASSERT(cmpFlagSnapshot_t, unk1, 1);
+OFFSET_ASSERT(cmpFlagSnapshot_t, flagB, 4);
+OFFSET_ASSERT(cmpFlagSnapshot_t, unk5, 5);
+OFFSET_ASSERT(cmpFlagSnapshot_t, flagC, 8);
+OFFSET_ASSERT(cmpFlagSnapshot_t, unk9, 9);
+OFFSET_ASSERT(cmpFlagSnapshot_t, flagD, 12);
+OFFSET_ASSERT(cmpFlagSnapshot_t, unkd, 13);
+OFFSET_ASSERT(cmpFlagSnapshot_t, flagE, 16);
+OFFSET_ASSERT(cmpFlagSnapshot_t, unk11, 17);
+OFFSET_ASSERT(cmpFlagSnapshot_t, flagF, 20);
+OFFSET_ASSERT(cmpFlagSnapshot_t, unk15, 21);
+OFFSET_ASSERT(cmpFlagSnapshot_t, flagG, 24);
+OFFSET_ASSERT(cmpFlagSnapshot_t, unk19, 25);
+OFFSET_ASSERT(cmpFlagSnapshot_t, flagH, 28);
+OFFSET_ASSERT(cmpFlagSnapshot_t, unk1d, 29);
+OFFSET_ASSERT(cmpFlagSnapshot_t, flagI, 32);
+OFFSET_ASSERT(cmpFlagSnapshot_t, unk21, 33);
+OFFSET_ASSERT(cmpFlagSnapshot_t, flagJ, 36);
+OFFSET_ASSERT(cmpFlagSnapshot_t, unk25, 37);
+OFFSET_ASSERT(cmpFlagSnapshot_t, flagK, 40);
+OFFSET_ASSERT(cmpFlagSnapshot_t, unk29, 41);
+OFFSET_ASSERT(cmpFlagSnapshot_t, flagL, 44);
+OFFSET_ASSERT(cmpFlagSnapshot_t, unk2d, 45);
+
+/// Size 0xC0.
+typedef struct cmpInheritCmpEntry_tag
+{
+    s32 flagIdA; ///< 0x0
+    u8 flagValA; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+    s32 flagIdB; ///< 0x8
+    u8 flagValB; ///< 0xC
+    u8 unkd[3]; ///< 0xD
+    s32 flagIdC; ///< 0x10
+    u8 flagValC; ///< 0x14
+    u8 unk15[3]; ///< 0x15
+    s32 flagIdD; ///< 0x18
+    u8 flagValD; ///< 0x1C
+    u8 unk1d[3]; ///< 0x1D
+    s32 flagIdE; ///< 0x20
+    u8 flagValE; ///< 0x24
+    u8 unk25[3]; ///< 0x25
+    s32 flagIdF; ///< 0x28
+    u8 flagValF; ///< 0x2C
+    u8 unk2d[3]; ///< 0x2D
+    s32 flagIdG; ///< 0x30
+    u8 flagValG; ///< 0x34
+    u8 unk35[3]; ///< 0x35
+    s32 flagIdH; ///< 0x38
+    u8 flagValH; ///< 0x3C
+    u8 unk3d[3]; ///< 0x3D
+    s32 flagIdI; ///< 0x40
+    u8 flagValI; ///< 0x44
+    u8 unk45[3]; ///< 0x45
+    s32 flagIdJ; ///< 0x48
+    u8 flagValJ; ///< 0x4C
+    u8 unk4d[3]; ///< 0x4D
+    s32 flagIdK; ///< 0x50
+    u8 flagValK; ///< 0x54
+    u8 unk55[3]; ///< 0x55
+    s32 flagIdL; ///< 0x58
+    u8 flagValL; ///< 0x5C
+    u8 unk5d[3]; ///< 0x5D
+    s32 flagIdM; ///< 0x60
+    u8 flagValM; ///< 0x64
+    u8 unk65[3]; ///< 0x65
+    s32 flagIdN; ///< 0x68
+    u8 flagValN; ///< 0x6C
+    u8 unk6d[3]; ///< 0x6D
+    s32 flagIdO; ///< 0x70
+    u8 flagValO; ///< 0x74
+    u8 unk75[3]; ///< 0x75
+    s32 flagIdP; ///< 0x78
+    u8 flagValP; ///< 0x7C
+    u8 unk7d[3]; ///< 0x7D
+    s32 flagIdQ; ///< 0x80
+    u8 flagValQ; ///< 0x84
+    u8 unk85[3]; ///< 0x85
+    s32 flagIdR; ///< 0x88
+    u8 flagValR; ///< 0x8C
+    u8 unk8d[3]; ///< 0x8D
+    s32 flagIdS; ///< 0x90
+    u8 flagValS; ///< 0x94
+    u8 unk95[3]; ///< 0x95
+    s32 flagIdT; ///< 0x98
+    u8 flagValT; ///< 0x9C
+    u8 unk9d[3]; ///< 0x9D
+    s32 flagIdU; ///< 0xA0
+    u8 flagValU; ///< 0xA4
+    u8 unka5[3]; ///< 0xA5
+    s32 flagIdV; ///< 0xA8
+    u8 flagValV; ///< 0xAC
+    u8 unkad[3]; ///< 0xAD
+    s32 flagIdW; ///< 0xB0
+    u8 flagValW; ///< 0xB4
+    u8 unkb5[3]; ///< 0xB5
+    s32 flagIdX; ///< 0xB8
+    u8 flagValX; ///< 0xBC
+    u8 unkbd[3]; ///< 0xBD
+} cmpInheritCmpEntry;
+SIZE_ASSERT(cmpInheritCmpEntry, 192);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdA, 0);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValA, 4);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk5, 5);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdB, 8);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValB, 12);
+OFFSET_ASSERT(cmpInheritCmpEntry, unkd, 13);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdC, 16);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValC, 20);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk15, 21);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdD, 24);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValD, 28);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk1d, 29);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdE, 32);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValE, 36);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk25, 37);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdF, 40);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValF, 44);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk2d, 45);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdG, 48);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValG, 52);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk35, 53);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdH, 56);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValH, 60);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk3d, 61);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdI, 64);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValI, 68);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk45, 69);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdJ, 72);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValJ, 76);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk4d, 77);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdK, 80);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValK, 84);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk55, 85);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdL, 88);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValL, 92);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk5d, 93);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdM, 96);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValM, 100);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk65, 101);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdN, 104);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValN, 108);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk6d, 109);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdO, 112);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValO, 116);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk75, 117);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdP, 120);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValP, 124);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk7d, 125);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdQ, 128);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValQ, 132);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk85, 133);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdR, 136);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValR, 140);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk8d, 141);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdS, 144);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValS, 148);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk95, 149);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdT, 152);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValT, 156);
+OFFSET_ASSERT(cmpInheritCmpEntry, unk9d, 157);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdU, 160);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValU, 164);
+OFFSET_ASSERT(cmpInheritCmpEntry, unka5, 165);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdV, 168);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValV, 172);
+OFFSET_ASSERT(cmpInheritCmpEntry, unkad, 173);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdW, 176);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValW, 180);
+OFFSET_ASSERT(cmpInheritCmpEntry, unkb5, 181);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagIdX, 184);
+OFFSET_ASSERT(cmpInheritCmpEntry, flagValX, 188);
+OFFSET_ASSERT(cmpInheritCmpEntry, unkbd, 189);
+
 /// Size 0xC0.
 typedef struct fldBurst_tag
 {
@@ -197,6 +401,26 @@ public:
     virtual ~fldGameMode();
 };
 SIZE_ASSERT(fldGameMode, 8);
+
+/// Size 0x30.
+typedef struct fldHudFrame_tag
+{
+    s64 pHeapMagic; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s32 unk28; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+} fldHudFrame;
+SIZE_ASSERT(fldHudFrame, 48);
+OFFSET_ASSERT(fldHudFrame, pHeapMagic, 0);
+OFFSET_ASSERT(fldHudFrame, unk8, 8);
+OFFSET_ASSERT(fldHudFrame, unk10, 16);
+OFFSET_ASSERT(fldHudFrame, unk18, 24);
+OFFSET_ASSERT(fldHudFrame, unk20, 32);
+OFFSET_ASSERT(fldHudFrame, unk28, 40);
+OFFSET_ASSERT(fldHudFrame, unk2c, 44);
 
 /// Size 0xB4.
 typedef struct fldRotSpriteDrawParam_tag

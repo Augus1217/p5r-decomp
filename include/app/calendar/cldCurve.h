@@ -3,6 +3,20 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
+typedef struct cldCalendarTableEntry_tag
+{
+    s32 colorR; ///< 0x0
+    s32 colorG; ///< 0x4
+    s32 alpha; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} cldCalendarTableEntry;
+SIZE_ASSERT(cldCalendarTableEntry, 16);
+OFFSET_ASSERT(cldCalendarTableEntry, colorR, 0);
+OFFSET_ASSERT(cldCalendarTableEntry, colorG, 4);
+OFFSET_ASSERT(cldCalendarTableEntry, alpha, 8);
+OFFSET_ASSERT(cldCalendarTableEntry, unkc, 12);
+
 /// Size 0x14.
 typedef struct cldCurvePos_tag
 {

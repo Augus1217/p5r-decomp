@@ -15,6 +15,54 @@ OFFSET_ASSERT(gfdEPLPartsCall, funcIndex, 0);
 OFFSET_ASSERT(gfdEPLPartsCall, unk4, 4);
 OFFSET_ASSERT(gfdEPLPartsCall, pData, 8);
 
+/// Size 0xA8.
+typedef struct gfdEPLPartsFunctionTable_tag
+{
+    char *partsname; ///< 0x0
+    void *create; ///< 0x8
+    void(*release)(void *); ///< 0x10
+    void *(*clone)(void *); ///< 0x18
+    void(*update)(void *, f32); ///< 0x20
+    void *render; ///< 0x28
+    void *transform; ///< 0x30
+    void *scale; ///< 0x38
+    void *color; ///< 0x40
+    void *reset; ///< 0x48
+    void *getTypeMax; ///< 0x50
+    void *name; ///< 0x58
+    void *assetSet; ///< 0x60
+    void *assetGet; ///< 0x68
+    void *(*streamRead)(gfdStream *); ///< 0x70
+    s32(*streamWrite)(gfdStream *, void *); ///< 0x78
+    void *parameterSet; ///< 0x80
+    void *parameterGet; ///< 0x88
+    void *keyApply; ///< 0x90
+    void *setDirty; ///< 0x98
+    void(*setVisible)(void *, char); ///< 0xA0
+} gfdEPLPartsFunctionTable;
+SIZE_ASSERT(gfdEPLPartsFunctionTable, 168);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, partsname, 0);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, create, 8);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, release, 16);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, clone, 24);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, update, 32);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, render, 40);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, transform, 48);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, scale, 56);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, color, 64);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, reset, 72);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, getTypeMax, 80);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, name, 88);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, assetSet, 96);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, assetGet, 104);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, streamRead, 112);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, streamWrite, 120);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, parameterSet, 128);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, parameterGet, 136);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, keyApply, 144);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, setDirty, 152);
+OFFSET_ASSERT(gfdEPLPartsFunctionTable, setVisible, 160);
+
 /// Size 0x10.
 typedef struct gfdEPLPartsRef_tag
 {
@@ -84,6 +132,7 @@ void gfdEPLPartsNopReset(s64 a0);
 s64 gfdEPLPartsNopGetTypeMax(void);
 void gfdEPLPartsStreamReadFloat(gfdStream *a1, gfdEPLPartsStreamRead_t *a2);
 s64 gfdEPLPartsStreamWriteFloat(gfdStream *a1, gfdEPLPartsStreamWrite_t *a2);
+extern gfdEPLPartsFunctionTable gfdEPLPartsCategoryFuncTable[18];
 extern gfdEPLPartsFunctionTable *gfdEPLPartsFuncTablePtr HIDDEN;
 #ifdef __cplusplus
 }

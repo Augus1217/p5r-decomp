@@ -93,6 +93,34 @@ OFFSET_ASSERT(fldSelectColorSet, colorRight, 56);
 OFFSET_ASSERT(fldSelectColorSet, colorFill, 64);
 OFFSET_ASSERT(fldSelectColorSet, colorLine, 72);
 
+/// Size 0x18.
+typedef struct msnRecordTableHeader_tag
+{
+    s64 pData; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s32 unk10; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} msnRecordTableHeader;
+SIZE_ASSERT(msnRecordTableHeader, 24);
+OFFSET_ASSERT(msnRecordTableHeader, pData, 0);
+OFFSET_ASSERT(msnRecordTableHeader, unk8, 8);
+OFFSET_ASSERT(msnRecordTableHeader, unk10, 16);
+OFFSET_ASSERT(msnRecordTableHeader, unk14, 20);
+
+/// Size 0x18.
+typedef struct msnRoyalMypalaceTableHeader_tag
+{
+    s64 pData; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s32 unk10; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} msnRoyalMypalaceTableHeader;
+SIZE_ASSERT(msnRoyalMypalaceTableHeader, 24);
+OFFSET_ASSERT(msnRoyalMypalaceTableHeader, pData, 0);
+OFFSET_ASSERT(msnRoyalMypalaceTableHeader, unk8, 8);
+OFFSET_ASSERT(msnRoyalMypalaceTableHeader, unk10, 16);
+OFFSET_ASSERT(msnRoyalMypalaceTableHeader, unk14, 20);
+
 /// Size 0x8.
 class royalMypalaceRefCell
 {
@@ -110,6 +138,20 @@ typedef struct scrVideoTableEntry_tag
 SIZE_ASSERT(scrVideoTableEntry, 8);
 OFFSET_ASSERT(scrVideoTableEntry, state, 0);
 OFFSET_ASSERT(scrVideoTableEntry, unk2, 2);
+
+/// Size 0x18.
+typedef struct subMypListTableHeader_tag
+{
+    s64 pData; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s32 unk10; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} subMypListTableHeader;
+SIZE_ASSERT(subMypListTableHeader, 24);
+OFFSET_ASSERT(subMypListTableHeader, pData, 0);
+OFFSET_ASSERT(subMypListTableHeader, unk8, 8);
+OFFSET_ASSERT(subMypListTableHeader, unk10, 16);
+OFFSET_ASSERT(subMypListTableHeader, unk14, 20);
 
 /// Size 0x60.
 typedef struct subViewerPanelWork_tag

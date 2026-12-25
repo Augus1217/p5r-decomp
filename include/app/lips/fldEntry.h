@@ -99,6 +99,64 @@ SIZE_ASSERT(fldEntryPosition, 8);
 OFFSET_ASSERT(fldEntryPosition, posX, 0);
 OFFSET_ASSERT(fldEntryPosition, posY, 4);
 
+/// Size 0x8.
+typedef struct fldLoadingIconPos_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+} fldLoadingIconPos_t;
+SIZE_ASSERT(fldLoadingIconPos_t, 8);
+OFFSET_ASSERT(fldLoadingIconPos_t, posX, 0);
+OFFSET_ASSERT(fldLoadingIconPos_t, posY, 4);
+
+/// Size 0x20.
+typedef struct lpsFadeAnim_tag
+{
+    f32 elapsed; ///< 0x0
+    f32 startTime; ///< 0x4
+    f32 duration; ///< 0x8
+    u8 alpha; ///< 0xC
+    u8 pad_d[3]; ///< 0xD
+    f64 pSprWork; ///< 0x10
+    u8 loaded; ///< 0x18
+    u8 unkf[1]; ///< 0x19
+    u8 pad_1a[6]; ///< 0x1A
+} lpsFadeAnim;
+SIZE_ASSERT(lpsFadeAnim, 32);
+OFFSET_ASSERT(lpsFadeAnim, elapsed, 0);
+OFFSET_ASSERT(lpsFadeAnim, startTime, 4);
+OFFSET_ASSERT(lpsFadeAnim, duration, 8);
+OFFSET_ASSERT(lpsFadeAnim, alpha, 12);
+OFFSET_ASSERT(lpsFadeAnim, pSprWork, 16);
+OFFSET_ASSERT(lpsFadeAnim, loaded, 24);
+OFFSET_ASSERT(lpsFadeAnim, unkf, 25);
+
+/// Size 0x30.
+typedef struct lpsLoadingTrailAnim_tag
+{
+    s64 elapsed; ///< 0x0
+    s64 duration; ///< 0x8
+    s32 startX; ///< 0x10
+    s32 startY; ///< 0x14
+    s32 posX; ///< 0x18
+    s32 posY; ///< 0x1C
+    s64 size; ///< 0x20
+    s32 scale; ///< 0x28
+    u8 alpha; ///< 0x2C
+    u8 unk2d[3]; ///< 0x2D
+} lpsLoadingTrailAnim;
+SIZE_ASSERT(lpsLoadingTrailAnim, 48);
+OFFSET_ASSERT(lpsLoadingTrailAnim, elapsed, 0);
+OFFSET_ASSERT(lpsLoadingTrailAnim, duration, 8);
+OFFSET_ASSERT(lpsLoadingTrailAnim, startX, 16);
+OFFSET_ASSERT(lpsLoadingTrailAnim, startY, 20);
+OFFSET_ASSERT(lpsLoadingTrailAnim, posX, 24);
+OFFSET_ASSERT(lpsLoadingTrailAnim, posY, 28);
+OFFSET_ASSERT(lpsLoadingTrailAnim, size, 32);
+OFFSET_ASSERT(lpsLoadingTrailAnim, scale, 40);
+OFFSET_ASSERT(lpsLoadingTrailAnim, alpha, 44);
+OFFSET_ASSERT(lpsLoadingTrailAnim, unk2d, 45);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -728,6 +728,26 @@ OFFSET_ASSERT(fldSceneState, pResrcSub, 1360);
 OFFSET_ASSERT(fldSceneState, unk558, 1368);
 OFFSET_ASSERT(fldSceneState, pResrcCur, 1472);
 
+/// Size 0x38.
+typedef struct gameRoyalAssistPanel_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+} gameRoyalAssistPanel;
+SIZE_ASSERT(gameRoyalAssistPanel, 56);
+OFFSET_ASSERT(gameRoyalAssistPanel, unk0, 0);
+OFFSET_ASSERT(gameRoyalAssistPanel, unk8, 8);
+OFFSET_ASSERT(gameRoyalAssistPanel, unk10, 16);
+OFFSET_ASSERT(gameRoyalAssistPanel, unk18, 24);
+OFFSET_ASSERT(gameRoyalAssistPanel, unk20, 32);
+OFFSET_ASSERT(gameRoyalAssistPanel, unk28, 40);
+OFFSET_ASSERT(gameRoyalAssistPanel, unk30, 48);
+
 /// Size 0x8.
 typedef struct royalAssistSlotRef_tag
 {

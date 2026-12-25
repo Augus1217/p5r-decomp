@@ -105,6 +105,110 @@ OFFSET_ASSERT(appSaveBlockData, totalTalk, 308);
 OFFSET_ASSERT(appSaveBlockData, totalPlay, 312);
 OFFSET_ASSERT(appSaveBlockData, unk13c, 316);
 
+/// Size 0x50.
+typedef struct fldGameSaveHeader_tag
+{
+    s32 magic; ///< 0x0
+    s32 version; ///< 0x4
+    s32 size; ///< 0x8
+    s32 checksum; ///< 0xC
+    s32 flags; ///< 0x10
+    s32 saveCount; ///< 0x14
+    s32 playTime; ///< 0x18
+    s32 stepCount; ///< 0x1C
+    s32 gameId; ///< 0x20
+    s32 slotId; ///< 0x24
+    s32 dateYear; ///< 0x28
+    s32 dateMonth; ///< 0x2C
+    s32 dateDay; ///< 0x30
+    s32 dateHour; ///< 0x34
+    s32 dateMinute; ///< 0x38
+    s32 dateSecond; ///< 0x3C
+    s32 level; ///< 0x40
+    s32 money; ///< 0x44
+    s32 rank; ///< 0x48
+    s32 unlockFlags; ///< 0x4C
+} fldGameSaveHeader;
+SIZE_ASSERT(fldGameSaveHeader, 80);
+OFFSET_ASSERT(fldGameSaveHeader, magic, 0);
+OFFSET_ASSERT(fldGameSaveHeader, version, 4);
+OFFSET_ASSERT(fldGameSaveHeader, size, 8);
+OFFSET_ASSERT(fldGameSaveHeader, checksum, 12);
+OFFSET_ASSERT(fldGameSaveHeader, flags, 16);
+OFFSET_ASSERT(fldGameSaveHeader, saveCount, 20);
+OFFSET_ASSERT(fldGameSaveHeader, playTime, 24);
+OFFSET_ASSERT(fldGameSaveHeader, stepCount, 28);
+OFFSET_ASSERT(fldGameSaveHeader, gameId, 32);
+OFFSET_ASSERT(fldGameSaveHeader, slotId, 36);
+OFFSET_ASSERT(fldGameSaveHeader, dateYear, 40);
+OFFSET_ASSERT(fldGameSaveHeader, dateMonth, 44);
+OFFSET_ASSERT(fldGameSaveHeader, dateDay, 48);
+OFFSET_ASSERT(fldGameSaveHeader, dateHour, 52);
+OFFSET_ASSERT(fldGameSaveHeader, dateMinute, 56);
+OFFSET_ASSERT(fldGameSaveHeader, dateSecond, 60);
+OFFSET_ASSERT(fldGameSaveHeader, level, 64);
+OFFSET_ASSERT(fldGameSaveHeader, money, 68);
+OFFSET_ASSERT(fldGameSaveHeader, rank, 72);
+OFFSET_ASSERT(fldGameSaveHeader, unlockFlags, 76);
+
+/// Size 0x68.
+typedef struct fldGameSaveSystem_tag
+{
+    s32 magic; ///< 0x0
+    s32 version; ///< 0x4
+    s32 saveSize; ///< 0x8
+    s32 checksum; ///< 0xC
+    s32 slotId; ///< 0x10
+    s32 playTime; ///< 0x14
+    s32 saveCount; ///< 0x18
+    s32 flags; ///< 0x1C
+    s32 gameDate; ///< 0x20
+    s32 money; ///< 0x24
+    s32 stepCount; ///< 0x28
+    s32 battleCount; ///< 0x2C
+    s32 dungeonId; ///< 0x30
+    s32 lastFloor; ///< 0x34
+    s32 clearRate; ///< 0x38
+    s32 tutorialFlags; ///< 0x3C
+    s32 partyNum; ///< 0x40
+    s32 itemNum; ///< 0x44
+    s32 skillNum; ///< 0x48
+    s32 personaNum; ///< 0x4C
+    s32 expPoints; ///< 0x50
+    s32 hpMax; ///< 0x54
+    s32 spMax; ///< 0x58
+    s32 lastSaveTime; ///< 0x5C
+    s32 bootCount; ///< 0x60
+    u32 extData; ///< 0x64
+} fldGameSaveSystem;
+SIZE_ASSERT(fldGameSaveSystem, 104);
+OFFSET_ASSERT(fldGameSaveSystem, magic, 0);
+OFFSET_ASSERT(fldGameSaveSystem, version, 4);
+OFFSET_ASSERT(fldGameSaveSystem, saveSize, 8);
+OFFSET_ASSERT(fldGameSaveSystem, checksum, 12);
+OFFSET_ASSERT(fldGameSaveSystem, slotId, 16);
+OFFSET_ASSERT(fldGameSaveSystem, playTime, 20);
+OFFSET_ASSERT(fldGameSaveSystem, saveCount, 24);
+OFFSET_ASSERT(fldGameSaveSystem, flags, 28);
+OFFSET_ASSERT(fldGameSaveSystem, gameDate, 32);
+OFFSET_ASSERT(fldGameSaveSystem, money, 36);
+OFFSET_ASSERT(fldGameSaveSystem, stepCount, 40);
+OFFSET_ASSERT(fldGameSaveSystem, battleCount, 44);
+OFFSET_ASSERT(fldGameSaveSystem, dungeonId, 48);
+OFFSET_ASSERT(fldGameSaveSystem, lastFloor, 52);
+OFFSET_ASSERT(fldGameSaveSystem, clearRate, 56);
+OFFSET_ASSERT(fldGameSaveSystem, tutorialFlags, 60);
+OFFSET_ASSERT(fldGameSaveSystem, partyNum, 64);
+OFFSET_ASSERT(fldGameSaveSystem, itemNum, 68);
+OFFSET_ASSERT(fldGameSaveSystem, skillNum, 72);
+OFFSET_ASSERT(fldGameSaveSystem, personaNum, 76);
+OFFSET_ASSERT(fldGameSaveSystem, expPoints, 80);
+OFFSET_ASSERT(fldGameSaveSystem, hpMax, 84);
+OFFSET_ASSERT(fldGameSaveSystem, spMax, 88);
+OFFSET_ASSERT(fldGameSaveSystem, lastSaveTime, 92);
+OFFSET_ASSERT(fldGameSaveSystem, bootCount, 96);
+OFFSET_ASSERT(fldGameSaveSystem, extData, 100);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

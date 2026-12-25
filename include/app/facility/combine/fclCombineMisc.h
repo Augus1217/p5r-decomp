@@ -100,6 +100,18 @@ OFFSET_ASSERT(fclCmbMiscIdSource, flags, 0);
 OFFSET_ASSERT(fclCmbMiscIdSource, unk1, 1);
 OFFSET_ASSERT(fclCmbMiscIdSource, pIdTable, 8);
 
+/// Size 0x8.
+typedef struct fclCmbMiscPersonaFlagEntry_tag
+{
+    s32 flagNo; ///< 0x0
+    s16 personaId; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+} fclCmbMiscPersonaFlagEntry;
+SIZE_ASSERT(fclCmbMiscPersonaFlagEntry, 8);
+OFFSET_ASSERT(fclCmbMiscPersonaFlagEntry, flagNo, 0);
+OFFSET_ASSERT(fclCmbMiscPersonaFlagEntry, personaId, 4);
+OFFSET_ASSERT(fclCmbMiscPersonaFlagEntry, unk6, 6);
+
 /// Size 0x68.
 typedef struct fclCmbMiscPersonaSlot_tag
 {
@@ -114,6 +126,18 @@ OFFSET_ASSERT(fclCmbMiscPersonaSlot, personaWork, 4);
 OFFSET_ASSERT(fclCmbMiscPersonaSlot, unk34, 52);
 OFFSET_ASSERT(fclCmbMiscPersonaSlot, slotIdx, 100);
 
+/// Size 0x10.
+typedef struct fclCmbMiscRange_tag
+{
+    s64 pRangeTable; ///< 0x0
+    s16 rangeNum; ///< 0x8
+    u8 unka[6]; ///< 0xA
+} fclCmbMiscRange;
+SIZE_ASSERT(fclCmbMiscRange, 16);
+OFFSET_ASSERT(fclCmbMiscRange, pRangeTable, 0);
+OFFSET_ASSERT(fclCmbMiscRange, rangeNum, 8);
+OFFSET_ASSERT(fclCmbMiscRange, unka, 10);
+
 /// Size 0x4.
 typedef struct fclCmbMiscRate_tag
 {
@@ -121,6 +145,18 @@ typedef struct fclCmbMiscRate_tag
 } fclCmbMiscRate;
 SIZE_ASSERT(fclCmbMiscRate, 4);
 OFFSET_ASSERT(fclCmbMiscRate, weight, 0);
+
+/// Size 0x10.
+typedef struct fclCmbMiscSkillLimit_tag
+{
+    s64 pLimitEntries; ///< 0x0
+    s32 limitIndex; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fclCmbMiscSkillLimit;
+SIZE_ASSERT(fclCmbMiscSkillLimit, 16);
+OFFSET_ASSERT(fclCmbMiscSkillLimit, pLimitEntries, 0);
+OFFSET_ASSERT(fclCmbMiscSkillLimit, limitIndex, 8);
+OFFSET_ASSERT(fclCmbMiscSkillLimit, unkc, 12);
 
 /// Size 0x10.
 typedef struct fclCmbMiscSpreadRef_tag

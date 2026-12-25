@@ -129,6 +129,16 @@ typedef struct appDataOwner_tag
 SIZE_ASSERT(appDataOwner, 8);
 OFFSET_ASSERT(appDataOwner, pSlot, 0);
 
+#ifdef __cplusplus
+/// Size 0x8.
+class appMenuTaskObject_tag
+{
+public:
+    virtual ~appMenuTaskObject_tag();
+};
+SIZE_ASSERT(appMenuTaskObject, 8);
+#endif
+
 /// Size 0x78.
 typedef struct appPadDisconnectedState_tag
 {
@@ -406,7 +416,11 @@ s64 fldPanelStampEntryInit(fldModelSlotLink *a0);
 extern u32 itfButtonGuideMaskIconOffsets[16] HIDDEN;
 extern u8 sprInputPadMaskToButtonIdJumpTable HIDDEN;
 extern void ***gameDialogVtblPtr HIDDEN;
+#ifdef __cplusplus
 extern appMenuTaskObject **appMenuTaskPtr HIDDEN;
+#else
+extern void **appMenuTaskPtr HIDDEN;
+#endif
 extern s64(*appTaskCallbackFunc)(s64, char **, void *) HIDDEN;
 extern void(*padDisconnectedDialogEvent)(void) HIDDEN;
 extern void(*appRenderFlagSetCallback)(void) HIDDEN;

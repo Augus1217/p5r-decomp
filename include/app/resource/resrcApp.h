@@ -1922,6 +1922,20 @@ OFFSET_ASSERT(appResrcModelWork, resId, 0);
 OFFSET_ASSERT(appResrcModelWork, unk8, 8);
 OFFSET_ASSERT(appResrcModelWork, pTask, 30896);
 
+/// Size 0x20.
+typedef struct appResrcMotionSERecord_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+} appResrcMotionSERecord;
+SIZE_ASSERT(appResrcMotionSERecord, 32);
+OFFSET_ASSERT(appResrcMotionSERecord, unk0, 0);
+OFFSET_ASSERT(appResrcMotionSERecord, unk8, 8);
+OFFSET_ASSERT(appResrcMotionSERecord, unk10, 16);
+OFFSET_ASSERT(appResrcMotionSERecord, unk18, 24);
+
 /// Size 0x378.
 typedef struct appResrcMovieSeek_tag
 {

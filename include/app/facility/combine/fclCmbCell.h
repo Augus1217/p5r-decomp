@@ -109,6 +109,16 @@ OFFSET_ASSERT(_fclCombineLowSpreadWork_t, seqWork, 16);
 OFFSET_ASSERT(_fclCombineLowSpreadWork_t, drawWork, 1336);
 OFFSET_ASSERT(_fclCombineLowSpreadWork_t, unk552, 1362);
 
+/// Size 0x10.
+typedef struct fclCmbCellAnimEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} fclCmbCellAnimEntry;
+SIZE_ASSERT(fclCmbCellAnimEntry, 16);
+OFFSET_ASSERT(fclCmbCellAnimEntry, unk0, 0);
+OFFSET_ASSERT(fclCmbCellAnimEntry, unk8, 8);
+
 /// Size 0x2F8.
 typedef struct fclCmbCellCounterWork_tag
 {
@@ -162,6 +172,16 @@ OFFSET_ASSERT(fclCmbCellDrawWork, unk18, 24);
 OFFSET_ASSERT(fclCmbCellDrawWork, pTexture, 488);
 OFFSET_ASSERT(fclCmbCellDrawWork, unk1f0, 496);
 OFFSET_ASSERT(fclCmbCellDrawWork, pDrawColor, 760);
+
+/// Size 0x10.
+typedef struct fclCmbCellLayoutEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} fclCmbCellLayoutEntry;
+SIZE_ASSERT(fclCmbCellLayoutEntry, 16);
+OFFSET_ASSERT(fclCmbCellLayoutEntry, unk0, 0);
+OFFSET_ASSERT(fclCmbCellLayoutEntry, unk8, 8);
 
 /// Size 0x18.
 typedef struct fclCmbCellListAllocSlot_tag
@@ -304,6 +324,44 @@ OFFSET_ASSERT(fclCmbCellMaxLevelWork, unk10, 16);
 OFFSET_ASSERT(fclCmbCellMaxLevelWork, pEntry, 368);
 OFFSET_ASSERT(fclCmbCellMaxLevelWork, unk178, 376);
 OFFSET_ASSERT(fclCmbCellMaxLevelWork, pDigits, 744);
+
+/// Size 0x80.
+typedef struct fclCmbCellPosTable_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s64 unk50; ///< 0x50
+    s64 unk58; ///< 0x58
+    s64 unk60; ///< 0x60
+    s64 unk68; ///< 0x68
+    s64 unk70; ///< 0x70
+    s64 unk78; ///< 0x78
+} fclCmbCellPosTable;
+SIZE_ASSERT(fclCmbCellPosTable, 128);
+OFFSET_ASSERT(fclCmbCellPosTable, unk0, 0);
+OFFSET_ASSERT(fclCmbCellPosTable, unk8, 8);
+OFFSET_ASSERT(fclCmbCellPosTable, unk10, 16);
+OFFSET_ASSERT(fclCmbCellPosTable, unk18, 24);
+OFFSET_ASSERT(fclCmbCellPosTable, unk20, 32);
+OFFSET_ASSERT(fclCmbCellPosTable, unk28, 40);
+OFFSET_ASSERT(fclCmbCellPosTable, unk30, 48);
+OFFSET_ASSERT(fclCmbCellPosTable, unk38, 56);
+OFFSET_ASSERT(fclCmbCellPosTable, unk40, 64);
+OFFSET_ASSERT(fclCmbCellPosTable, unk48, 72);
+OFFSET_ASSERT(fclCmbCellPosTable, unk50, 80);
+OFFSET_ASSERT(fclCmbCellPosTable, unk58, 88);
+OFFSET_ASSERT(fclCmbCellPosTable, unk60, 96);
+OFFSET_ASSERT(fclCmbCellPosTable, unk68, 104);
+OFFSET_ASSERT(fclCmbCellPosTable, unk70, 112);
+OFFSET_ASSERT(fclCmbCellPosTable, unk78, 120);
 
 /// Size 0x24.
 typedef struct fclCmbCellSlotDrawList_tag

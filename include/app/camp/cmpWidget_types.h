@@ -6,6 +6,36 @@
 #include "app/camp/cmpUi.h"
 #include "app/field/panel/fldPanelWipe.h"
 
+/// Size 0x58.
+typedef struct cmpDrawWidgetQuad_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s32 unk50; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+} cmpDrawWidgetQuad;
+SIZE_ASSERT(cmpDrawWidgetQuad, 88);
+OFFSET_ASSERT(cmpDrawWidgetQuad, unk0, 0);
+OFFSET_ASSERT(cmpDrawWidgetQuad, unk8, 8);
+OFFSET_ASSERT(cmpDrawWidgetQuad, unk10, 16);
+OFFSET_ASSERT(cmpDrawWidgetQuad, unk18, 24);
+OFFSET_ASSERT(cmpDrawWidgetQuad, unk20, 32);
+OFFSET_ASSERT(cmpDrawWidgetQuad, unk28, 40);
+OFFSET_ASSERT(cmpDrawWidgetQuad, unk30, 48);
+OFFSET_ASSERT(cmpDrawWidgetQuad, unk38, 56);
+OFFSET_ASSERT(cmpDrawWidgetQuad, unk40, 64);
+OFFSET_ASSERT(cmpDrawWidgetQuad, unk48, 72);
+OFFSET_ASSERT(cmpDrawWidgetQuad, unk50, 80);
+OFFSET_ASSERT(cmpDrawWidgetQuad, unk54, 84);
+
 /// Size 0x1CA0.
 typedef struct cmpEffectSlotWork_tag
 {
@@ -2212,6 +2242,24 @@ OFFSET_ASSERT(fldWipeState, spriteData, 16);
 OFFSET_ASSERT(fldWipeState, progressEnd, 16368);
 OFFSET_ASSERT(fldWipeState, progressStart, 16372);
 
+/// Size 0x18.
+typedef struct fldWipeTableHeader_tag
+{
+    s32 version; ///< 0x0
+    s32 magic; ///< 0x4
+    s32 listOfs; ///< 0x8
+    s32 entryCount; ///< 0xC
+    s32 dataOfs; ///< 0x10
+    s32 fileSize; ///< 0x14
+} fldWipeTableHeader;
+SIZE_ASSERT(fldWipeTableHeader, 24);
+OFFSET_ASSERT(fldWipeTableHeader, version, 0);
+OFFSET_ASSERT(fldWipeTableHeader, magic, 4);
+OFFSET_ASSERT(fldWipeTableHeader, listOfs, 8);
+OFFSET_ASSERT(fldWipeTableHeader, entryCount, 12);
+OFFSET_ASSERT(fldWipeTableHeader, dataOfs, 16);
+OFFSET_ASSERT(fldWipeTableHeader, fileSize, 20);
+
 /// Size 0x20.
 typedef struct fldWipeTileSrc_tag
 {
@@ -2223,6 +2271,24 @@ SIZE_ASSERT(fldWipeTileSrc, 32);
 OFFSET_ASSERT(fldWipeTileSrc, flags, 0);
 OFFSET_ASSERT(fldWipeTileSrc, unk1, 1);
 OFFSET_ASSERT(fldWipeTileSrc, pSprite, 24);
+
+/// Size 0x30.
+typedef struct fldWipeTrainData_tag
+{
+    u8 flags[16]; ///< 0x0
+    s64 pSprite; ///< 0x10
+    s64 pBuf; ///< 0x18
+    fldWipeTableHeader *pHeader; ///< 0x20
+    s16 seqNum; ///< 0x28
+    u8 unk2a[6]; ///< 0x2A
+} fldWipeTrainData_t;
+SIZE_ASSERT(fldWipeTrainData_t, 48);
+OFFSET_ASSERT(fldWipeTrainData_t, flags, 0);
+OFFSET_ASSERT(fldWipeTrainData_t, pSprite, 16);
+OFFSET_ASSERT(fldWipeTrainData_t, pBuf, 24);
+OFFSET_ASSERT(fldWipeTrainData_t, pHeader, 32);
+OFFSET_ASSERT(fldWipeTrainData_t, seqNum, 40);
+OFFSET_ASSERT(fldWipeTrainData_t, unk2a, 42);
 
 /// Size 0x4018.
 typedef struct fldWipeWork_tag

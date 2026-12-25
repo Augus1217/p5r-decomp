@@ -526,6 +526,36 @@ OFFSET_ASSERT(fldLocalMenuListWork, dirScale, 180);
 OFFSET_ASSERT(fldLocalMenuListWork, unkb8, 184);
 OFFSET_ASSERT(fldLocalMenuListWork, sway, 188);
 
+/// Size 0x58.
+typedef struct fldOutlineEntry_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s32 unk50; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+} fldOutlineEntry;
+SIZE_ASSERT(fldOutlineEntry, 88);
+OFFSET_ASSERT(fldOutlineEntry, unk0, 0);
+OFFSET_ASSERT(fldOutlineEntry, unk8, 8);
+OFFSET_ASSERT(fldOutlineEntry, unk10, 16);
+OFFSET_ASSERT(fldOutlineEntry, unk18, 24);
+OFFSET_ASSERT(fldOutlineEntry, unk20, 32);
+OFFSET_ASSERT(fldOutlineEntry, unk28, 40);
+OFFSET_ASSERT(fldOutlineEntry, unk30, 48);
+OFFSET_ASSERT(fldOutlineEntry, unk38, 56);
+OFFSET_ASSERT(fldOutlineEntry, unk40, 64);
+OFFSET_ASSERT(fldOutlineEntry, unk48, 72);
+OFFSET_ASSERT(fldOutlineEntry, unk50, 80);
+OFFSET_ASSERT(fldOutlineEntry, unk54, 84);
+
 /// Size 0xBC.
 typedef struct fldPanelGlow_tag
 {

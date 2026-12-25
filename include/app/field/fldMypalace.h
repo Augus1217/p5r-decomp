@@ -522,6 +522,20 @@ OFFSET_ASSERT(fldMypalaceSoundViewer, pOwner, 8);
 OFFSET_ASSERT(fldMypalaceSoundViewer, soundId, 16);
 OFFSET_ASSERT(fldMypalaceSoundViewer, pPlayer, 24);
 
+/// Size 0x8.
+typedef struct fldMypalaceViewValue_tag
+{
+    s16 flagIndex; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    s16 stateIndex; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+} fldMypalaceViewValue;
+SIZE_ASSERT(fldMypalaceViewValue, 8);
+OFFSET_ASSERT(fldMypalaceViewValue, flagIndex, 0);
+OFFSET_ASSERT(fldMypalaceViewValue, unk2, 2);
+OFFSET_ASSERT(fldMypalaceViewValue, stateIndex, 4);
+OFFSET_ASSERT(fldMypalaceViewValue, unk6, 6);
+
 /// Size 0x6B0.
 typedef struct fldMypalaceView_tag
 {

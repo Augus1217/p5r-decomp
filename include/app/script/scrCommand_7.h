@@ -3,6 +3,22 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x18.
+typedef struct scrBankManagerScriptState_tag
+{
+    u32 bankId; ///< 0x0
+    s32 bankIndex; ///< 0x4
+    s64 unk8; ///< 0x8
+    s32 unk10; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} scrBankManagerScriptState;
+SIZE_ASSERT(scrBankManagerScriptState, 24);
+OFFSET_ASSERT(scrBankManagerScriptState, bankId, 0);
+OFFSET_ASSERT(scrBankManagerScriptState, bankIndex, 4);
+OFFSET_ASSERT(scrBankManagerScriptState, unk8, 8);
+OFFSET_ASSERT(scrBankManagerScriptState, unk10, 16);
+OFFSET_ASSERT(scrBankManagerScriptState, unk14, 20);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

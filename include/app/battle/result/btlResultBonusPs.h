@@ -59,6 +59,16 @@ SIZE_ASSERT(btlResultExitContext, 80);
 OFFSET_ASSERT(btlResultExitContext, header, 0);
 OFFSET_ASSERT(btlResultExitContext, pState, 72);
 
+/// Size 0x10.
+typedef struct btlResultRenderRect_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlResultRenderRect_t;
+SIZE_ASSERT(btlResultRenderRect_t, 16);
+OFFSET_ASSERT(btlResultRenderRect_t, unk0, 0);
+OFFSET_ASSERT(btlResultRenderRect_t, unk8, 8);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

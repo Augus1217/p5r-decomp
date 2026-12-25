@@ -3,6 +3,18 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x18.
+typedef struct fldScriptDungeonHitRecord_tag
+{
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+} fldScriptDungeonHitRecord;
+SIZE_ASSERT(fldScriptDungeonHitRecord, 24);
+OFFSET_ASSERT(fldScriptDungeonHitRecord, unk0, 0);
+OFFSET_ASSERT(fldScriptDungeonHitRecord, unk8, 8);
+OFFSET_ASSERT(fldScriptDungeonHitRecord, unk10, 16);
+
 /// Size 0xC.
 typedef struct fldScriptEnemyUnitInfo_tag
 {
