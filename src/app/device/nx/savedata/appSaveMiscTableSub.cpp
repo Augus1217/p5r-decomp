@@ -6,13 +6,12 @@ INCLUDE_ASM(_ZN19appSaveMiscTableSub9SetBufferElm);
 INCLUDE_ASM(_ZN19appSaveMiscTableSub7GetSizeEv);
 INCLUDE_ASM(_ZN19appSaveMiscTableSub5StoreEv);
 INCLUDE_ASM(_ZN19appSaveMiscTableSub4LoadEv);
-u16 *appSaveMiscTableSub::Finish()
+bool appSaveMiscTableSub::Finish()
 {
-    appSaveMiscRecord *data = reinterpret_cast<appSaveMiscRecord *>(m_pData);
-    if (data != nullptr)
+    if (m_pData != nullptr)
     {
-        appSaveSwapHalfWordRecords(data);
-        return reinterpret_cast<u16 *>(1);
+        appSaveSwapHalfWordRecords(m_pData);
+        return true;
     }
-    return nullptr;
+    return false;
 }

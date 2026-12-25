@@ -6,11 +6,11 @@ INCLUDE_ASM(_ZN20appSavePanelTableSub9SetBufferElm);
 INCLUDE_ASM(_ZN20appSavePanelTableSub7GetSizeEv);
 INCLUDE_ASM(_ZN20appSavePanelTableSub5StoreEv);
 INCLUDE_ASM(_ZN20appSavePanelTableSub4LoadEv);
-u32 *appSavePanelTableSub::Finish()
+bool appSavePanelTableSub::Finish()
 {
     if (m_pData) {
-        appSaveSwapWordPairs((u32 *)m_pData);
-        return (u32 *)1;
+        appSaveSwapWordPairs(m_pData);
+        return true;
     }
-    return (u32 *)m_pData;
+    return false;
 }
