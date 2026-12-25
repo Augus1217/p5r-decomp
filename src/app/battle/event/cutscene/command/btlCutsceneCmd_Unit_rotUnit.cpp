@@ -105,14 +105,14 @@ void btl::event::CutsceneCmd_Unit_rotUnit::Reset(btl::event::CutsceneCmdPackage 
     list.m_Count = 0;
     list.m_pHead = nullptr;
     GetProcessUnitFromArea(a0, m_spArea, &list);
-    gfw::ListItem<gfw::SmartPointer<btl::Action> > *pItem = reinterpret_cast<gfw::ListItem<gfw::SmartPointer<btl::Action> > *>(list.m_pHead);
+    gfw::ListItem<gfw::SmartPointer<btl::Action> > *pItem = list.m_pHead;
     while (pItem != nullptr)
     {
         {
             gfw::SmartPointer<btl::Action> spAction = pItem->m_Element;
             gfw::SmartPointer<btl::Unit> spUnit = spAction->m_spUnit;
             gfw::SmartPointer<btl::Control> spControl = spUnit->m_spControl;
-            gfw::ListItem<gfw::Quat> *pQuat = reinterpret_cast<gfw::ListItem<gfw::Quat> *>(m_listQuat.m_pHead);
+            gfw::ListItem<gfw::Quat> *pQuat = m_listQuat.m_pHead;
             gfw::Quat *pRot = nullptr;
             if (pQuat != nullptr)
             {
@@ -120,8 +120,8 @@ void btl::event::CutsceneCmd_Unit_rotUnit::Reset(btl::event::CutsceneCmdPackage 
             }
             spControl->SetRotationUnlessLooking(pRot, 0);
         }
-        gfw::ListItem<gfw::Quat> *pHead = reinterpret_cast<gfw::ListItem<gfw::Quat> *>(m_listQuat.m_pHead);
-        m_listQuat.m_pHead = reinterpret_cast<gfw::ListItem<> *>(pHead->m_pNext);
+        gfw::ListItem<gfw::Quat> *pHead = m_listQuat.m_pHead;
+        m_listQuat.m_pHead = pHead->m_pNext;
         if (pHead->m_pNext != nullptr)
         {
             pHead->m_pNext->m_pPrev = nullptr;

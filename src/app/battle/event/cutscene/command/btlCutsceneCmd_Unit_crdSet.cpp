@@ -114,15 +114,15 @@ void btl::event::CutsceneCmd_Unit_crdSet::Reset(btl::event::CutsceneCmdPackage *
     }
     gfw::PointerList<gfw::SmartPointer<btl::Action> > list{};
     GetProcessUnitFromArea(a0, m_spArea, &list);
-    gfw::ListItem<gfw::SmartPointer<btl::Action> > *pItem = reinterpret_cast<gfw::ListItem<gfw::SmartPointer<btl::Action> > *>(list.m_pHead);
+    gfw::ListItem<gfw::SmartPointer<btl::Action> > *pItem = list.m_pHead;
     while (pItem != nullptr)
     {
         gfw::SmartPointer<btl::Action> spAction = pItem->m_Element;
         {
             gfw::SmartPointer<btl::Unit> spUnit = spAction->m_spUnit;
             gfw::SmartPointer<btl::Control> spControl = spUnit->m_spControl;
-            gfw::ListItem<gfw::Point3> *pBefore = reinterpret_cast<gfw::ListItem<gfw::Point3> *>(m_listBefore.m_pHead);
-            gfw::ListItem<gfw::Quat> *pQuat = reinterpret_cast<gfw::ListItem<gfw::Quat> *>(m_listQuat.m_pHead);
+            gfw::ListItem<gfw::Point3> *pBefore = m_listBefore.m_pHead;
+            gfw::ListItem<gfw::Quat> *pQuat = m_listQuat.m_pHead;
             gfw::Point3 *pPos = nullptr;
             gfw::Quat *pRot = nullptr;
             if (pBefore != nullptr)
@@ -135,8 +135,8 @@ void btl::event::CutsceneCmd_Unit_crdSet::Reset(btl::event::CutsceneCmdPackage *
             }
             spControl->SetPose(pPos, pRot, 0);
         }
-        gfw::ListItem<gfw::Point3> *pBeforeHead = reinterpret_cast<gfw::ListItem<gfw::Point3> *>(m_listBefore.m_pHead);
-        m_listBefore.m_pHead = reinterpret_cast<gfw::ListItem<> *>(pBeforeHead->m_pNext);
+        gfw::ListItem<gfw::Point3> *pBeforeHead = m_listBefore.m_pHead;
+        m_listBefore.m_pHead = pBeforeHead->m_pNext;
         if (pBeforeHead->m_pNext != nullptr)
         {
             pBeforeHead->m_pNext->m_pPrev = nullptr;
@@ -147,8 +147,8 @@ void btl::event::CutsceneCmd_Unit_crdSet::Reset(btl::event::CutsceneCmdPackage *
         }
         m_listBefore.DeleteItem(pBeforeHead);
         m_listBefore.m_Count--;
-        gfw::ListItem<gfw::Quat> *pQuatHead = reinterpret_cast<gfw::ListItem<gfw::Quat> *>(m_listQuat.m_pHead);
-        m_listQuat.m_pHead = reinterpret_cast<gfw::ListItem<> *>(pQuatHead->m_pNext);
+        gfw::ListItem<gfw::Quat> *pQuatHead = m_listQuat.m_pHead;
+        m_listQuat.m_pHead = pQuatHead->m_pNext;
         if (pQuatHead->m_pNext != nullptr)
         {
             pQuatHead->m_pNext->m_pPrev = nullptr;
