@@ -5,7 +5,19 @@
 #include <new>
 
 INCLUDE_ASM(utlFrameTimerCreate);
+#ifdef NON_MATCHING
+// 2/14 words differ
+void utlFrameTimerDestroy(void)
+{
+    utlFrameTimerOwnedObject **timer = gfdPS3FrameTimer;
+
+    delete *timer;
+    *timer = nullptr;
+}
+#else
 INCLUDE_ASM(utlFrameTimerDestroy);
+#endif
+
 INCLUDE_ASM(utlFrameTimerSetFps);
 void HeapNotifierDefault::Reset()
 {

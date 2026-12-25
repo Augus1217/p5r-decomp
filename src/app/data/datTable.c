@@ -1,14 +1,73 @@
 #include "include_asm.h"
 #include "app/data/datTable.h"
 #include "app/battle/btlAction_types.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(gameSaveTableSwap);
 INCLUDE_ASM(gameSaveTableRead);
-INCLUDE_ASM(gameSaveTableHeadWrite);
-INCLUDE_ASM(gameSaveTableHeadRead);
+u8 *gameSaveTableHeadWrite(u32 version, s16 flags, void *pBuf)
+{
+    fldGameSaveTable head;
+
+    gfdDevMemCopy(pBuf, &gameSaveTableHead, 20);
+    if (version <= 2) {
+        gfdDevMemCopy(&head, pBuf, 20);
+        head.saveId = __builtin_bswap32(head.saveId);
+        head.isUsed = __builtin_bswap32(head.isUsed);
+        head.isHidden = __builtin_bswap32(head.isHidden);
+        head.isLocked = __builtin_bswap32(head.isLocked);
+        head.isBroken = __builtin_bswap32(head.isBroken);
+        gfdDevMemCopy(pBuf, &head, 20);
+    }
+    return (u8 *)pBuf + 20;
+}
+
+u8 *gameSaveTableHeadRead(u32 version, s16 flags, void *pBuf)
+{
+    gfdDevMemCopy(&gameSaveTableHead, pBuf, 20);
+    if (version <= 2) {
+        gameSaveTableHead.saveId = __builtin_bswap32(gameSaveTableHead.saveId);
+        gameSaveTableHead.isUsed = __builtin_bswap32(gameSaveTableHead.isUsed);
+        gameSaveTableHead.isHidden = __builtin_bswap32(gameSaveTableHead.isHidden);
+        gameSaveTableHead.isLocked = __builtin_bswap32(gameSaveTableHead.isLocked);
+        gameSaveTableHead.isBroken = __builtin_bswap32(gameSaveTableHead.isBroken);
+    }
+    return (u8 *)pBuf + 20;
+}
+
 INCLUDE_ASM(gameSaveSlotWrite);
 INCLUDE_ASM(gameSaveSlotArraySwap);
-INCLUDE_ASM(gameSaveSlotRead);
+u8 *gameSaveSlotRead(u32 version, s16 flags, void *pBuf)
+{
+    u8 *pSlots;
+
+    gfdDevMemCopy(&gameSaveSlotHead, pBuf, 48);
+    if (version <= 2) {
+        gameSaveSlotHead.slotIndex = __builtin_bswap32(gameSaveSlotHead.slotIndex);
+        gameSaveSlotHead.slotVersion = __builtin_bswap32(gameSaveSlotHead.slotVersion);
+        gameSaveSlotHead.slotSize = __builtin_bswap32(gameSaveSlotHead.slotSize);
+        gameSaveSlotHead.slotCrc = __builtin_bswap32(gameSaveSlotHead.slotCrc);
+        gameSaveSlotHead.slotFlags = __builtin_bswap32(gameSaveSlotHead.slotFlags);
+        gameSaveSlotHead.slotPlayTime = __builtin_bswap32(gameSaveSlotHead.slotPlayTime);
+        gameSaveSlotHead.slotLevel = __builtin_bswap32(gameSaveSlotHead.slotLevel);
+        gameSaveSlotHead.slotMoney = __builtin_bswap32(gameSaveSlotHead.slotMoney);
+        gameSaveSlotHead.slotRank = __builtin_bswap32(gameSaveSlotHead.slotRank);
+        gameSaveSlotHead.slotYear = __builtin_bswap32(gameSaveSlotHead.slotYear);
+        gameSaveSlotHead.slotMonth = __builtin_bswap32(gameSaveSlotHead.slotMonth);
+        gameSaveSlotHead.slotDay = __builtin_bswap32(gameSaveSlotHead.slotDay);
+        pSlots = (u8 *)pBuf + 48;
+        if (version != 2) {
+            gfdDevMemSetZero(gameSaveSlotWords, 272);
+            return pSlots;
+        }
+        gfdDevMemCopy(gameSaveSlotWords, pSlots, 272);
+        gameSaveSlotArraySwap(gameSaveSlotWords);
+    } else {
+        gfdDevMemCopy(gameSaveSlotWords, (u8 *)pBuf + 48, 272);
+    }
+    return (u8 *)pBuf + 320;
+}
+
 INCLUDE_ASM(gameFlagCheckA);
 INCLUDE_ASM(gameFlagCheckB);
 INCLUDE_ASM(gameSaveAppDataWrite);
@@ -117,8 +176,21 @@ u16 datTableGetLoadedCount(void)
     }
     return count;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u16 datTableGetLoadedCount(void)
+{
+    if (datTableLoaded == 0) {
+        return 0;
+    }
+    return 17;
+}
 #else
 INCLUDE_ASM(datTableGetLoadedCount);
+#endif
+
 #endif
 
 datPersonaTraitTable *datTableGetPersonaTrait(u16 a0)
@@ -179,8 +251,23 @@ u32 datTableGetEntryCount(void)
 {
     return datTableIsLoaded ? 90 : 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/8 words differ
+u32 datTableGetEntryCount(void)
+{
+    u32 count = 0;
+
+    if (datTableIsLoaded != 0) {
+        count = 90;
+    }
+    return count;
+}
 #else
 INCLUDE_ASM(datTableGetEntryCount);
+#endif
+
 #endif
 
 datItemTable *datItemGetWeaponTable(u16 a0)
@@ -287,8 +374,18 @@ datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 a0)
 {
     return tblAIXlsSub + (a0 - 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/8 words differ
+datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 a0)
+{
+    return &tblAIXlsSub[a0 - 1];
+}
 #else
 INCLUDE_ASM(datEnemyAIXlsSubGetTable);
+#endif
+
 #endif
 
 INCLUDE_ASM(datTableFileLoadCreateTask);

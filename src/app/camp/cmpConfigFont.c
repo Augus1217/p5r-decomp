@@ -3,7 +3,16 @@
 
 INCLUDE_ASM(cmpConfigTaskDestroy);
 INCLUDE_ASM(cmpConfigIsRunning);
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 cmpConfigGetSequenceValue(void)
+{
+    return btlNetLoginState.isLoggedIn ? 0 : btlNetLoginState.status;
+}
+#else
 INCLUDE_ASM(cmpConfigGetSequenceValue);
+#endif
+
 INCLUDE_ASM(appDisconnectDispTaskStart);
 INCLUDE_ASM(cmpConfigTaskUpdate);
 INCLUDE_ASM(khFontTestFreeTaskWork);

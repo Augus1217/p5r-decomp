@@ -332,6 +332,7 @@ void cmmSetBrokenON(u16 id)
         shdBitON(bit);
     }
 }
+
 #else
 INCLUDE_ASM(cmmSetBrokenON);
 #endif
@@ -494,6 +495,7 @@ void cmmKillActive(void)
         cmmActiveWork = NULL;
     }
 }
+
 #else
 INCLUDE_ASM(cmmKillActive);
 #endif

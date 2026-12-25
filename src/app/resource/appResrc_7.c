@@ -3,7 +3,12 @@
 #include "app/calendar/calendar.h"
 #include "app/field/fldMain.h"
 
-INCLUDE_ASM(appResrcCalendarUpdate);
+void appResrcCalendarUpdate(void)
+{
+    appResrcCalendar.calDay = cldGetCalDay();
+    appResrcCalendar.calTime = cldGetCalTime();
+}
+
 INCLUDE_ASM(appResrcGetCalDay);
 INCLUDE_ASM(appResrcGetMode);
 s32 appResrcTestTimeFlag(u32 *a1)
@@ -21,6 +26,7 @@ bool appResrcTestWeatherFlag(u32 *a1)
 
     return (mask & *a1) != 0;
 }
+
 #else
 INCLUDE_ASM(appResrcTestWeatherFlag);
 #endif

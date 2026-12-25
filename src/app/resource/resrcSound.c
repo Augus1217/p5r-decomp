@@ -7,7 +7,17 @@
 #include "app/sound/soundApp.h"
 #include "target/core/src/utility/gfdItemArray.h"
 
-INCLUDE_ASM(resrcSoundGetPartyMotionSeBankID);
+s32 resrcSoundGetPartyMotionSeBankID(s32 searchid)
+{
+    if (searchid > 0) {
+        partyBankID[searchid * 2 - 36].refCount++;
+        return 0;
+    }
+    partyBankID[0].id = 18;
+    partyBankID[0].refCount++;
+    return 18;
+}
+
 INCLUDE_ASM(resrcSoundFreePartyMotionSeBankID);
 INCLUDE_ASM(resrcSoundGetEnemyMotionSeBankID);
 INCLUDE_ASM(resrcSoundSlotAddRef);
@@ -31,6 +41,7 @@ s32 resrcSoundFreeEnemyMotionSeBankId(s32 bankId)
     pEntry[3] = 0;
     return 1;
 }
+
 #else
 INCLUDE_ASM(resrcSoundFreeEnemyMotionSeBankId);
 #endif
@@ -85,6 +96,7 @@ gfdItemArray *resrcSoundRemoveAllPlayer(appResrcUnit *a0)
     }
     return pPlayers;
 }
+
 #else
 INCLUDE_ASM(resrcSoundRemoveAllPlayer);
 #endif
@@ -301,6 +313,7 @@ void resrcSoundPlayerSetSelectorLabel(appResrcUnit *a0, s32 a1, char *a2, char *
         soundAppPlayerSetSelectorLabel(pPlayer, a2, a3);
     }
 }
+
 #else
 INCLUDE_ASM(resrcSoundPlayerSetSelectorLabel);
 #endif

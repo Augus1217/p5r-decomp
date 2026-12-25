@@ -7,6 +7,7 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/shared/shdPersona.h"
 #include "app/resource/resrcApp.h"
+#include "app/battle/gui/btlGuiAuthenticCommand.h"
 
 INCLUDE_ASM(fldScrPuzzleSetCount);
 u32 *fldDngWorkRelease(fldDngWork *work)
@@ -83,7 +84,22 @@ INCLUDE_ASM(fldDngWorkFinish);
 INCLUDE_ASM(fldScrPuzzleTaskFind);
 INCLUDE_ASM(fldScrPuzzleParamCmd);
 INCLUDE_ASM(fldObjGetTypeKey);
+#ifdef NON_MATCHING
+// 12/13 words differ
+void fldGameStateCapture(void)
+{
+    u16 confirm = *btlGuiAuthenticCommandConfirmKeyTable;
+    u16 cancel = *btlInputCancelMask;
+
+    fldScrKeyHelpCodes.keyMask = 0x400;
+    fldScrKeyHelpCodes.altMask = 0x800;
+    fldScrKeyHelpCodes.holdMask = confirm;
+    fldScrKeyHelpCodes.holdCode = cancel;
+}
+#else
 INCLUDE_ASM(fldGameStateCapture);
+#endif
+
 INCLUDE_ASM(_ZN20fldScrPasscodeObjectD1Ev);
 #ifdef NON_MATCHING
 // 6/44 words differ
@@ -159,8 +175,45 @@ INCLUDE_ASM(fldInputHandlesRelease);
 INCLUDE_ASM(fldScrPasscodeTaskStart);
 INCLUDE_ASM(fldPasscodeUpdate);
 INCLUDE_ASM(fldPasscodeFree);
+#ifdef NON_MATCHING
+// 2/20 words differ
+s32 fldScrPasscodeGetResult(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field script passcode");
+
+    if (pTask == NULL)
+    {
+        return 1;
+    }
+    void *pWork = pTask->workData;
+    if (reinterpret_cast<u8 *>(pWork)[4] & 2)
+    {
+        return reinterpret_cast<s32 *>(pWork)[329];
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldScrPasscodeGetResult);
+#endif
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+gfdTask *fldScrPasscodeSetDone(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field script passcode");
+
+    if (pTask != NULL)
+    {
+        void *pWork = pTask->workData;
+        u32 *pFlags = reinterpret_cast<u32 *>(pWork);
+        pFlags[1] |= 0x80000;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(fldScrPasscodeSetDone);
+#endif
+
 INCLUDE_ASM(fldTenkeyCtrl);
 INCLUDE_ASM(fldRefObjGetTypeKey);
 INCLUDE_ASM(fldGameStateCaptureLite);

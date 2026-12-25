@@ -27,12 +27,31 @@ s32 frFontIconGetSkillIconIndex(s32 a_SkillID)
     }
     return 12;
 }
+
 #else
 INCLUDE_ASM(frFontIconGetSkillIconIndex);
 #endif
 
-INCLUDE_ASM(frFontIconGetIndex);
-INCLUDE_ASM(frFontIconGetCode);
+s32 frFontIconGetIndex(u16 a_Code)
+{
+    s32 i;
+
+    for (i = 0; i < 160; i++) {
+        if (s_ICON_DATA[i].code_ == a_Code) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+u16 frFontIconGetCode(s32 a_IconIndex)
+{
+    if ((u32)a_IconIndex > 159) {
+        return 0xFFFF;
+    }
+    return s_ICON_DATA[a_IconIndex].code_;
+}
+
 INCLUDE_ASM(frFontIconGetTexParam);
 INCLUDE_ASM(frFontIconGetSprite);
 INCLUDE_ASM(frFontIconGetWidth);

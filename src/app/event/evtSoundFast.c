@@ -34,6 +34,7 @@ gfdTask *fldMainSetEvtSkipFastProc(u64 a0)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldMainSetEvtSkipFastProc);
 #endif
@@ -60,6 +61,7 @@ gfdTask *evtSoundSkipFastCancel(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(evtSoundSkipFastCancel);
 #endif
@@ -69,7 +71,17 @@ s32 fldGetSceneFrequency(void)
     return 4;
 }
 
+#ifdef NON_MATCHING
+// 3/4 words differ
+void fldScriptResetGameData(void)
+{
+    fldScriptGameData.isPressed = 0;
+    fldScriptGameData.isSkip = 0;
+}
+#else
 INCLUDE_ASM(fldScriptResetGameData);
+#endif
+
 #ifdef NON_MATCHING
 // 3/16 words differ
 bool fldCheckSkipFastProc(void)
@@ -90,6 +102,7 @@ bool fldCheckSkipFastProc(void)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldCheckSkipFastProc);
 #endif
@@ -173,6 +186,7 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
         gfdEPLSetSpeed((gfdEPL *)workData->pTexture, 1.0f);
     }
 }
+
 #else
 INCLUDE_ASM(fldScriptSetEplState);
 #endif
@@ -196,6 +210,7 @@ s32 evtSoundGetEplFlag(void)
     }
     return flag;
 }
+
 #else
 INCLUDE_ASM(evtSoundGetEplFlag);
 #endif

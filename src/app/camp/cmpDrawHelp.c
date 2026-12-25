@@ -11,7 +11,22 @@ INCLUDE_ASM(cmpDrawWorkSetSelect);
 INCLUDE_ASM(cmpDrawStateSetSkillMask);
 INCLUDE_ASM(cmpKeyHelpUpdate);
 INCLUDE_ASM(cmpSetKeyHelp);
+#ifdef NON_MATCHING
+// 8/12 words differ
+s32 cmpIsKeyHelpAllowed(void)
+{
+    if (cmpDrawStateSub.subState & 3) {
+        return 0;
+    }
+    if (cmpDrawStateSub.stateFlags & 3) {
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(cmpIsKeyHelpAllowed);
+#endif
+
 INCLUDE_ASM(cmpKeyHelpInit);
 INCLUDE_ASM(cmpCopySlotRefs);
 u32 *cmpListTaskReleaseRefs(cmpKeyHelpObject *a0)

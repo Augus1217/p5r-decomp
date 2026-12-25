@@ -3,6 +3,7 @@
 #include "app/field/fldProcOption.h"
 #include "app/kernel/appResrc.h"
 #include "app/data/datTable.h"
+#include "app/kernel/initRead.h"
 
 INCLUDE_ASM(fldOptionInitDefaults);
 #ifdef NON_MATCHING
@@ -35,8 +36,32 @@ void fldOptionInitLanguage(fldOptionLanguage *options)
     options->langId = lang;
     options->setting = 0x200000064LL;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/19 words differ
+void fldOptionInitLanguage(fldOptionLanguage *options)
+{
+    s32 langId = 6614;
+
+    if (!(appResrcSysGetMovieFlag() & 1)) {
+        switch (appGetLangId()) {
+        case 8:
+        case 9:
+        case 10:
+            break;
+        default:
+            langId = 6598;
+            break;
+        }
+    }
+    options->langId = langId;
+    options->setting = 0x200000064LL;
+}
 #else
 INCLUDE_ASM(fldOptionInitLanguage);
+#endif
+
 #endif
 
 #endif

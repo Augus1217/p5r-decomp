@@ -10,6 +10,8 @@
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/ps3/src/device/gfdDeviceRenderScreen.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
+#include "app/device/pakFile.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 fldEffectState *fldEffectStateInit(fldEffectState *a0)
 {
@@ -83,6 +85,7 @@ void fldEffectDraw(fldEffectSprite *a0)
     rect.h = (f32)gfdDeviceRenderGetScreenHeight();
     shdPrimSprite2D(&color, &rect, &uv, 0.0f, (gfdTexture *)a0->pTexture, 0);
 }
+
 #else
 INCLUDE_ASM(fldEffectDraw);
 #endif
@@ -92,7 +95,21 @@ s64 fldEffectWorkSize(void)
     return 5688;
 }
 
+#ifdef NON_MATCHING
+// 2/24 words differ
+void fldWipeCrowdInit(void)
+{
+    if (fldWipeLoadState == NULL)
+    {
+        fldWipeLoad_t *pLoad = (fldWipeLoad_t *)gfdMemCalloc(1, sizeof(fldWipeLoad_t));
+        fldWipeLoadState = pLoad;
+        pLoad->pPak = (void *)readReqPakFile((s64) "field/panel/wipe/crowd/crowd__resident.pac", 1);
+    }
+}
+#else
 INCLUDE_ASM(fldWipeCrowdInit);
+#endif
+
 INCLUDE_ASM(fldWipeCrowdLoadUpdate);
 void fldCaptureScreen(fldCapture *a0, long double a1)
 {

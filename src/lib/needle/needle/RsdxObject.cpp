@@ -85,6 +85,7 @@ u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
     __atomic_thread_fence(__ATOMIC_SEQ_CST);
     return old;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16AtomicExchange64EPmm);
 #endif
@@ -127,6 +128,7 @@ s32 hh::needle::AtomicExchange(u32 *pValue, s32 a1)
     } while (__builtin_arm_strex(static_cast<u32>(a1), pValue) != 0);
     return old;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle14AtomicExchangeEPji);
 #endif

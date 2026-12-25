@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/system/font/mesMisc.h"
 #include "app/system/font/itfMsg.h"
+#include "app/system/font/msgClipper.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(mesMiscInit);
 #ifdef NON_MATCHING
@@ -47,8 +49,33 @@ void mesMsgStatusReset(mesMsgStatus_s *pStatus)
         pStatus[1].unk6[1] = 0;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void mesMsgStatusReset(mesMsgStatus_s *pStatus)
+{
+    if (pStatus != NULL)
+    {
+        pStatus[0].gMsgFlag = 0;
+        pStatus[0].gMsgInvFlag = 0;
+        pStatus[0].gMsgID = -1;
+        pStatus[0].gSelMsgNo = -1;
+        pStatus[0].gSelMsgPos = 1;
+        pStatus[0].gLastSelMsgPos = 0;
+        pStatus[0].unke[0] = 0;
+        pStatus[0].unke[1] = 0;
+        pStatus[1].gMsgID = 1;
+        pStatus[1].gMsgFlag = 1;
+        pStatus[1].gMsgInvFlag = 0;
+        pStatus[1].unk6[0] = 0;
+        pStatus[1].unk6[1] = 0;
+    }
+}
 #else
 INCLUDE_ASM(mesMsgStatusReset);
+#endif
+
 #endif
 
 #endif
@@ -66,11 +93,101 @@ INCLUDE_ASM(mesMiscStartSlotMessageSelect);
 INCLUDE_ASM(mesMiscCreateSlotRequest);
 INCLUDE_ASM(mesMiscSetSlotValue);
 INCLUDE_ASM(mesGetSelMessagePosSetId);
-INCLUDE_ASM(mesGetLastSelMessagePosSetId);
-INCLUDE_ASM(mesGetSelectMessageResult);
+s32 mesGetLastSelMessagePosSetId(char Id)
+{
+    if ((u8)Id <= 7)
+    {
+        mesMessageSetInfo *pInfo = mesMiscWork.pSetInfo[(u8)Id];
+        if (pInfo != NULL)
+        {
+            return pInfo->altMask;
+        }
+    }
+    return -1;
+}
+
+s32 mesGetSelectMessageResult(char Id)
+{
+    if ((u8)Id > 7)
+    {
+        return -1;
+    }
+    return mesMiscWork.selectNo[(u8)Id];
+}
+
+#ifdef NON_MATCHING
+// 10/12 words differ
+s32 mesMiscGetSlotValue(s64 slot)
+{
+    if ((u8)slot > 7)
+    {
+        return -1;
+    }
+    return mesMiscWork.selectState[(u8)slot];
+}
+#else
 INCLUDE_ASM(mesMiscGetSlotValue);
-INCLUDE_ASM(mesMiscRequestSelect);
-INCLUDE_ASM(mesMiscRequestSelectState);
+#endif
+
+s32 mesMiscRequestSelect(u8 slot, s32 selectArg)
+{
+    if (slot > 7)
+    {
+        return 0;
+    }
+    mesMessageUpdateState *pState = (mesMessageUpdateState *)mesMiscWork.pSetInfo[slot];
+    if (pState == NULL)
+    {
+        return 0;
+    }
+    if ((pState->msgId | selectArg) < 0)
+    {
+        return 0;
+    }
+    pState->selectArg = selectArg;
+    pState->selectNo = itfMesMngGetSelectNo(pState->msgId);
+    if (pState->msgId < 0)
+    {
+        pState->phase = -1;
+    }
+    else
+    {
+        pState->phase = itfMesManagerGetSelectState(pState->msgId);
+    }
+    mesMiscWork.cancelFlag = 0;
+    return 1;
+}
+
+s32 mesMiscRequestSelectState(u8 slot, s32 selectArg)
+{
+    if (slot > 7)
+    {
+        return 0;
+    }
+    mesMessageUpdateState *pState = (mesMessageUpdateState *)mesMiscWork.pSetInfo[slot];
+    if (pState == NULL)
+    {
+        return 0;
+    }
+    if (pState->msgId < 0)
+    {
+        return 0;
+    }
+    pState->state = 2;
+    pState->selectArg = selectArg;
+    pState->selectNo = itfMesMngGetSelectNo(pState->msgId);
+    if (pState->msgId < 0)
+    {
+        pState->phase = -1;
+    }
+    else
+    {
+        pState->phase = itfMesManagerGetSelectState(pState->msgId);
+    }
+    mesMiscWork.cancelFlag = 0;
+    return 1;
+}
+
 INCLUDE_ASM(mesMiscRequestSelectAndStart);
 #ifdef NON_MATCHING
 // 7/8 words differ
@@ -78,8 +195,18 @@ s32 mesStartSelMessage(s32 SelMsgNo)
 {
     return mesSetMessageInvalid(&mesMiscWork.activeIndex, SelMsgNo);
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/8 words differ
+s32 mesStartSelMessage(s32 SelMsgNo)
+{
+    return (s32)mesSetMessageInvalid(&mesMiscWork.activeIndex, SelMsgNo);
+}
 #else
 INCLUDE_ASM(mesStartSelMessage);
+#endif
+
 #endif
 
 INCLUDE_ASM(mesSetMessageInvalid);
@@ -100,15 +227,48 @@ void mesSetMessageVar(s32 Index, char *pStr)
     itfMesMngSetVarImmediate(mesMiscWork.activeIndex, Index, pStr);
 }
 
-INCLUDE_ASM(mesSetMessageVarSetId);
-INCLUDE_ASM(mesSetMessageSetVarSetId);
+void mesSetMessageVarSetId(char Id, s32 Index, char *pStr)
+{
+    if ((u8)Id <= 7)
+    {
+        mesMessageSetInfo *pInfo = mesMiscWork.pSetInfo[(u8)Id];
+        if (pInfo != NULL)
+        {
+            itfMesMngSetVarImmediate(pInfo->id, Index, pStr);
+        }
+    }
+}
+
+void mesSetMessageSetVarSetId(char Id, s32 Index, s32 num, s32 type)
+{
+    if ((u8)Id <= 7)
+    {
+        mesMessageSetInfo *pInfo = mesMiscWork.pSetInfo[(u8)Id];
+        if (pInfo != NULL)
+        {
+            itfMesMngSetVar(pInfo->id, Index, num, type);
+        }
+    }
+}
+
 void mesSetSelCancell(void)
 {
     mesMiscWork.cancelFlag = 1;
 }
 
 INCLUDE_ASM(mesSetSelDefKeySetID);
-INCLUDE_ASM(mesMiscSetSelectNo);
+void mesMiscSetSelectNo(u8 slot, s32 a1)
+{
+    if (slot <= 7)
+    {
+        mesMessageSetInfo *pInfo = mesMiscWork.pSetInfo[slot];
+        if (pInfo != NULL)
+        {
+            itfMesManagerSetSelectNo(pInfo->id, a1);
+        }
+    }
+}
+
 INCLUDE_ASM(mesMiscIsSelectReady);
 INCLUDE_ASM(mesMiscGetMessageId);
 INCLUDE_ASM(mesMiscGetMsgNoByLabel);

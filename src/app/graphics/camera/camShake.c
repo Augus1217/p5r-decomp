@@ -6,10 +6,15 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/graphics/gfdTexture.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/gfd.h"
 
 INCLUDE_ASM(camShakeRequest);
 INCLUDE_ASM(camShakeBegin);
-INCLUDE_ASM(camShakeGetPhase);
+f32 camShakeGetPhase(void)
+{
+    return camShakeWork.state.blend;
+}
+
 void camShakeStart(s32 a1)
 {
     camShakeBegin(a1, 0, -1.0f);
@@ -168,25 +173,75 @@ INCLUDE_ASM(gfdMatrix4Inverse_3);
 
 INCLUDE_ASM(camShakeStartEx);
 INCLUDE_ASM(camShakeStop);
-INCLUDE_ASM(camShakeSetAmplitude);
-INCLUDE_ASM(camShakeGetType);
+void camShakeSetAmplitude(f32 value)
+{
+    camShakeSlot *pState = &camShakeWork.state;
+    if ((pState->flags & 0x10) == 0)
+    {
+        f32 blend = pState->blend;
+        pState->fadeElapsed = 0.0f;
+        pState->fadeDuration = value;
+        pState->flags |= 0x10;
+        pState->fadeFrom = blend;
+        pState->fadeTo = 0.0f;
+    }
+}
+
+s32 camShakeGetType(void)
+{
+    return camShakeWork.state.mode;
+}
+
 char camShakeIsPlay(void)
 {
     return (camShakeWork.state.flags & 3) == 1;
 }
 
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 camShakeIsPause(void)
+{
+    return ((u8)camShakeWork.state.flags >> 1) & 1;
+}
+#else
 INCLUDE_ASM(camShakeIsPause);
-INCLUDE_ASM(camShakeSetScale);
-INCLUDE_ASM(camShakeSetSpeed);
-INCLUDE_ASM(camShakeGetScale);
+#endif
+
+void camShakeSetScale(f32 scale)
+{
+    camShakeWork.state.blend = scale;
+}
+
+void camShakeSetSpeed(f32 speed)
+{
+    camShakeWork.state.speed = speed;
+    appResrcAnimationSetSpeed(camShakeWork.pAnimUnit, 0, speed);
+}
+
+f32 camShakeGetScale(void)
+{
+    return camShakeWork.state.speed;
+}
+
 INCLUDE_ASM(camShakeSetSaveDisabled);
-INCLUDE_ASM(camShakeVictoryEnter);
-INCLUDE_ASM(camShakeVictoryExit);
+void camShakeVictoryEnter(void)
+{
+}
+
+void camShakeVictoryExit(void)
+{
+}
+
 INCLUDE_ASM(camShakeUpdate);
 INCLUDE_ASM(camShakeWaitMeshClean);
 INCLUDE_ASM(camShakeRegidentResourceRequest);
 INCLUDE_ASM(camShakeRegidentResourceSync);
-INCLUDE_ASM(camShakeSceneViewCallback);
+void camShakeSceneViewCallback(void *scene, _VmathMatrix4 *pViewMatrix, void *userdata)
+{
+    f32 deltaTime = gfdGetDeltaTime();
+    camShakeUpdate(pViewMatrix, deltaTime);
+}
+
 #ifdef NON_MATCHING
 // 1/33 words differ
 void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTime, f32 fadeoutTime)
@@ -222,6 +277,7 @@ void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTim
         gfdQuakeStart(pQuake, &params);
     }
 }
+
 #else
 INCLUDE_ASM(camShakeStartQuake);
 #endif
@@ -241,10 +297,27 @@ void camShakeStopQuake(f32 fadeoutTime)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/16 words differ
+void camShakeStopQuake(f32 fadeoutTime)
+{
+    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
+    if (pQuake != NULL)
+    {
+        gfdQuakeStop(pQuake, fadeoutTime);
+    }
+}
+#else
 INCLUDE_ASM(camShakeStopQuake);
 #endif
 
-INCLUDE_ASM(camShakeGetStackDepth);
+#endif
+
+s32 camShakeGetStackDepth(void)
+{
+    return camShakeWork.stackDepth;
+}
+
 INCLUDE_ASM(camShakeTaskUpdate);
 INCLUDE_ASM(gameMovieArgCreate);
 void gameMovieArgFree(gameMovieArg_t *a0)

@@ -1,10 +1,25 @@
 #include "include_asm.h"
 #include "app/system/font/mesAssist.h"
 #include "app/system/font/itfMsgProcWindow.h"
+#include "app/system/shared/shdList.h"
 
 INCLUDE_ASM(mesAssistProcessStart);
 INCLUDE_ASM(mesAssistMessageCalc);
-INCLUDE_ASM(mesAssistGetSpriteWork);
+void *mesAssistGetSpriteWork(s32 slotId)
+{
+    mesAssist_F11130_ret_t *pSlot = mesAssistFindSlot((mesAssistList_t *)mesAssistList, slotId);
+
+    if (pSlot)
+    {
+        if (pSlot->flags & 2)
+        {
+            return ((iitem_s *)pSlot)->pWork;
+        }
+        return NULL;
+    }
+    return pSlot;
+}
+
 #ifdef NON_MATCHING
 // 64/79 words differ
 mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *a0, s32 a1)
@@ -40,6 +55,7 @@ mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *a0, s32 a1)
     }
     return pSlot;
 }
+
 #else
 INCLUDE_ASM(mesAssistFindSlot);
 #endif
@@ -47,13 +63,34 @@ INCLUDE_ASM(mesAssistFindSlot);
 INCLUDE_ASM(mesAssistGetSpriteFirst);
 INCLUDE_ASM(mesAssistGetSpriteSecond);
 INCLUDE_ASM(mesAssistGetEntry);
-INCLUDE_ASM(mesSyncSpriteMessageAssist);
-INCLUDE_ASM(mesSetDataMessageAssist);
+s32 mesSyncSpriteMessageAssist(void)
+{
+    return list_getHead((ilist_s *)mesAssistList->pQueue) == NULL;
+}
+
+void mesSetDataMessageAssist(void *pData)
+{
+    mesAssistList->pData = (s64)pData;
+}
+
 INCLUDE_ASM(mesAssistRequest);
 INCLUDE_ASM(mesAssistRequestSimple);
+#ifdef NON_MATCHING
+// 9/40 words differ
+s32 mesChkStateMessageAssist(void)
+{
+    return list_getItemNum((ilist_s *)mesAssistList->pList);
+}
+#else
 INCLUDE_ASM(mesChkStateMessageAssist);
+#endif
+
 INCLUDE_ASM(mesChkStateMessageAssistEx);
-INCLUDE_ASM(mesResetMessageAssist);
+void mesResetMessageAssist(void)
+{
+    mesAssistList->flags |= 2;
+}
+
 INCLUDE_ASM(mesAssistListResetSprite_NOTACTIVE);
 INCLUDE_ASM(mesStopMessageAssist);
 INCLUDE_ASM(itfMsgFindAssistIndex);

@@ -52,6 +52,7 @@ s32 itfSparkUpdate(itfSparkWork *a0, f32 a1)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(itfSparkUpdate);
 #endif
@@ -71,12 +72,37 @@ void itfMsgRepeatScaleSet(u32 flags)
     }
     itfMsgRepeatScale = scale;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void itfMsgRepeatScaleSet(u32 flags)
+{
+    if ((flags & 1) == 0) {
+        itfMsgRepeatScale = 1.0f;
+    } else {
+        itfMsgRepeatScale = 3.0f;
+    }
+}
 #else
 INCLUDE_ASM(itfMsgRepeatScaleSet);
 #endif
 
-INCLUDE_ASM(itfWaitAnimShow);
-INCLUDE_ASM(itfWaitAnimHide);
+#endif
+
+void itfWaitAnimShow(s32 value)
+{
+    itfWaitAnimState.state = value;
+    itfWaitAnimState.frame = value + 1;
+}
+
+void itfWaitAnimHide(void)
+{
+    itfWaitAnim hidden = { 76, 77 };
+
+    itfWaitAnimState = hidden;
+}
+
 INCLUDE_ASM(itfMsgSelectReset);
 INCLUDE_ASM(shdPrimSprite2DOT);
 INCLUDE_ASM(itfMsgDestroy);

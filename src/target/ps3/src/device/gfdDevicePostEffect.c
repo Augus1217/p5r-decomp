@@ -9,7 +9,27 @@ INCLUDE_ASM(gfdDevicePostEffectEndFiltering);
 INCLUDE_ASM(gfdDeviceDrawCopyToFrameBuffer);
 INCLUDE_ASM(gfdDevicePostEffectInitialize);
 INCLUDE_ASM(gfdDeviceHDRInitialize);
+#ifdef NON_MATCHING
+// 4/12 words differ
+void gfdDeviceHDREnable(char enable)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    u32 flags = pGlobal->flags.word;
+    u32 bit;
+    if (enable & 1)
+    {
+        bit = 2;
+    }
+    else
+    {
+        bit = 0;
+    }
+    pGlobal->flags.word = (flags & 0xFFFFFFFD) | bit;
+}
+#else
 INCLUDE_ASM(gfdDeviceHDREnable);
+#endif
+
 INCLUDE_ASM(gfdDeviceDOFInitialize);
 INCLUDE_ASM(gfdDeviceDOFEnable);
 INCLUDE_ASM(gfdShaderRelease);
@@ -61,8 +81,23 @@ void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *a0)
     a0->farBlur = pDof->farBlur;
     a0->blurScale = pDof->blurScale;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/16 words differ
+void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *a0)
+{
+    a0->focusDist = appResrcSysBase->gfdDofParams.focusDist;
+    a0->focusNear = appResrcSysBase->gfdDofParams.focusNear;
+    a0->focusFar = appResrcSysBase->gfdDofParams.focusFar;
+    a0->nearBlur = appResrcSysBase->gfdDofParams.nearBlur;
+    a0->farBlur = appResrcSysBase->gfdDofParams.farBlur;
+    a0->blurScale = appResrcSysBase->gfdDofParams.blurScale;
+}
 #else
 INCLUDE_ASM(gfdDeviceDOFGetParams);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdDeviceOUTLINEFiltering);

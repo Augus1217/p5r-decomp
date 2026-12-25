@@ -49,4 +49,8 @@ s32 fclCmbTargetGetSlotValue(fclTargetRef *a0, s32 a1)
 INCLUDE_ASM(fclCmbRootTargetAdvance);
 INCLUDE_ASM(fclCmbInputCheckButton);
 INCLUDE_ASM(fclMenuGetInputEnable);
-INCLUDE_ASM(fclMenuInputEnableTableClear);
+void fclMenuInputEnableTableClear(void)
+{
+    fclMenuInputEnableTable.enableFlags = 0;
+    *(u64 *)fclMenuInputEnableTable.unk0 = 0;
+}

@@ -2,6 +2,7 @@
 #include "target/core/src/btlDungeon.h"
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(gfdAudienceSlotGet);
 INCLUDE_ASM(gfdNoop);
@@ -25,6 +26,7 @@ s32 gfdPlayGOResultGet(u32 *a1)
     *a1 = gfdPlayGOResult;
     return 1;
 }
+
 #else
 INCLUDE_ASM(gfdPlayGOResultGet);
 #endif
@@ -32,15 +34,57 @@ INCLUDE_ASM(gfdPlayGOResultGet);
 INCLUDE_ASM(gfdDungeonMatchStart);
 INCLUDE_ASM(gfdDungeonMatchProc);
 INCLUDE_ASM(gfdDungeonMatchFree);
-INCLUDE_ASM(gfdGameTryEnter);
+bool gfdGameTryEnter(void)
+{
+    gfdStateData *state = gameState;
+
+    if (state->ready) {
+        return true;
+    }
+    if (state->state != 3 && state->state != 0) {
+        return false;
+    }
+    state->state = 4;
+    return true;
+}
+
 INCLUDE_ASM(gfdGameIsRunning);
-INCLUDE_ASM(gfdGameTryPause);
+bool gfdGameTryPause(void)
+{
+    gfdStateData *state = gameState;
+
+    if (state->state != 3) {
+        return false;
+    }
+    state->state = 10;
+    state->isDirty = 0;
+    state->retryNum++;
+    return true;
+}
+
 INCLUDE_ASM(gfdGameIsPlaying);
-INCLUDE_ASM(gameIsSaveEnabled);
+bool gameIsSaveEnabled(void)
+{
+    gfdStateData *state = gameState;
+
+    return datGetFlag(0x40000001) && state->ready;
+}
+
 INCLUDE_ASM(btlDungeonMatchCheckReady);
 INCLUDE_ASM(btlDungeonMatchStartRequest);
 INCLUDE_ASM(btlDungeonMatchUpdate);
-INCLUDE_ASM(btlDungeonMatchAdvance);
+bool btlDungeonMatchAdvance(void)
+{
+    gfdStateData *state = gameState;
+
+    if (state->state != 3 && state->state != 0) {
+        return false;
+    }
+    state->isDirty = 0;
+    state->counter++;
+    return true;
+}
+
 s32 btlPackageGetCapacity(void)
 {
     return 33;

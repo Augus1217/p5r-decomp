@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/camp/cmpDrawPanel.h"
+#include "app/field/fldProcOption.h"
 
 INCLUDE_ASM(cmpDrawStampPanelGlobal);
 INCLUDE_ASM(cmpDrawStampPanel);
@@ -20,20 +21,48 @@ INCLUDE_ASM(subViewerPanelTaskUpdate);
 INCLUDE_ASM(mypalaceListTaskFree);
 INCLUDE_ASM(_ZN20royalMypalaceRefCellD1Ev);
 INCLUDE_ASM(_ZN20royalMypalaceRefCellD0Ev);
-INCLUDE_ASM(_ZN19royalMypalaceOption8GetValueEv);
-INCLUDE_ASM(msnDataGetVideoTable);
+s32 royalMypalaceOption::GetValue()
+{
+    u8 *data = (u8 *)royalMypalaceMsnData.pData;
+    void *p = data + ((u32 *)data)[4];
+
+    return ((u32 *)p)[2];
+}
+
+sub_D860D0_ret_t *msnDataGetVideoTable(void)
+{
+    u8 *data = (u8 *)royalMypalaceMsnData.pData;
+    void *table = data + ((u32 *)data)[4] + 16;
+
+    return (sub_D860D0_ret_t *)table;
+}
+
 INCLUDE_ASM(msnDataGetVideoInfo);
 INCLUDE_ASM(_ZN14gameProcOption8GetEntryEv);
 INCLUDE_ASM(msnDataGetVideoTrackCount);
 INCLUDE_ASM(subVideoViewerGetListCount);
 INCLUDE_ASM(subVideoViewerGetListEntries);
-INCLUDE_ASM(msnSoundTrackGetCount);
+s32 msnSoundTrackGetCount(void)
+{
+    u8 *data = (u8 *)subMypListData.pData;
+    void *p = data + ((u32 *)data)[4];
+
+    return ((u32 *)p)[2];
+}
+
 INCLUDE_ASM(msnDataGetSoundTable);
 INCLUDE_ASM(subMypGetEntryData);
 INCLUDE_ASM(subMypGetEntryLimit);
 INCLUDE_ASM(subMypGetListCount);
 INCLUDE_ASM(subMypGetListEntries);
-INCLUDE_ASM(msnImageGetCount);
+s32 msnImageGetCount(void)
+{
+    u8 *data = (u8 *)msnRecordTableData.pData;
+    void *p = data + ((u32 *)data)[4];
+
+    return ((u32 *)p)[2];
+}
+
 INCLUDE_ASM(subGalleryGetListData);
 INCLUDE_ASM(msnItemTableGetEntry);
 INCLUDE_ASM(msnRecordTableGetRecord);

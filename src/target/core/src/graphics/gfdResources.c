@@ -5,6 +5,7 @@
 #include "target/core/src/utility/gfdDelayedProc.h"
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceCommand.h"
+#include "target/core/src/graphics/gfdRenderOt.h"
 
 INCLUDE_ASM(tlsf_free);
 INCLUDE_ASM(gfdResourcesFreeBlock);

@@ -13,10 +13,52 @@
 #include "target/ps3/src/device/gfdDeviceRenderScreen.h"
 #include "app/camp/cmpPress.h"
 #include "target/core/src/graphics/gfdTexture.h"
+#include "app/utility/utlTableInfo.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(itfBacklogGetSpriteHandle);
 INCLUDE_ASM(itfBacklogCreateInput);
-INCLUDE_ASM(itfBacklogReleaseInput);
+u32 *itfBacklogReleaseInput(itfBacklogLayoutWork *a0)
+{
+    s64 count = a0->pCache;
+    utlRefCounted2 *pRef;
+
+    if (count != 0) {
+        utlRefCounted2 **ppRefs = (utlRefCounted2 **)a0->pHeader;
+
+        do {
+            pRef = ppRefs[count - 1];
+            count--;
+            if (pRef) {
+                utlRefCountedRelease(pRef);
+            }
+        } while (count != 0);
+    }
+    pRef = (utlRefCounted2 *)a0->pRefA;
+    a0->pCache = 0;
+    a0->pRefA = 0;
+    if (pRef) {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)a0->pRefB;
+    a0->pRefB = 0;
+    if (pRef) {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)a0->pRefC;
+    a0->state = 0;
+    a0->pRefC = 0;
+    if (pRef) {
+        utlRefCountedRelease(pRef);
+    }
+    pRef = (utlRefCounted2 *)a0->pResult;
+    a0->pResult = 0;
+    if (pRef) {
+        return utlRefCountedRelease(pRef);
+    }
+    return nullptr;
+}
+
 INCLUDE_ASM(itfKeyhelpSlotUpdate);
 INCLUDE_ASM(itfBacklogProc);
 INCLUDE_ASM(itfBacklogCreate);
@@ -47,6 +89,7 @@ char itfBacklogDrawCheck(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(itfBacklogDrawCheck);
 #endif
@@ -60,7 +103,44 @@ INCLUDE_ASM(itfBacklogInitFromRear);
 INCLUDE_ASM(itfBacklogUpdate);
 INCLUDE_ASM(itfBacklogCheckAddEntry);
 INCLUDE_ASM(itfBacklogClear);
+#ifdef NON_MATCHING
+// 4/40 words differ
+s32 itfBacklogDrawEVENT(u32 event)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
+
+    if (!pTask) {
+        return 0;
+    }
+    itfBacklogDrawTaskState *pState = (itfBacklogDrawTaskState *)pTask->workData;
+
+    switch (event) {
+    case 0:
+        if (pState->stateFlags >= 0) {
+            pState->stateFlags |= 4;
+        }
+        break;
+    case 1:
+        if (pState->stateFlags & 4) {
+            pState->stateFlags |= 0x10000;
+        }
+        break;
+    case 2:
+        pState->stateFlags = 0;
+        break;
+    case 3:
+        pState->stateFlags |= 0x80000000;
+        break;
+    case 4:
+        pState->stateFlags &= 0x7FFFFFFF;
+        break;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(itfBacklogDrawEVENT);
+#endif
+
 INCLUDE_ASM(itfBacklogSetDrawActive);
 INCLUDE_ASM(itfBacklogInitStart);
 INCLUDE_ASM(itfBacklogInitProc);
@@ -137,14 +217,67 @@ void itfBacklogDrawBackground(u32 a0, f32 a1)
         gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/68 words differ
+void itfBacklogDrawBackground(u32 a0, f32 a1)
+{
+    if (itfBacklogTexture) {
+        static const gfdRect fullUv = {0.0f, 0.0f, 1.0f, 1.0f};
+        gfdRect rect;
+        gfdRect uv;
+        gfdRGBA color;
+
+        color.r = 255;
+        color.g = 255;
+        color.b = 255;
+        color.a = 255;
+        uv = fullUv;
+        rect.x = 0.0f;
+        rect.y = 0.0f;
+        color.a = (s32)(a1 * 255.0f);
+        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
+        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
+        gfdRenderSetBlendOp(a0, 0, 0);
+        gfdRenderSetBlendFunc(a0, 0, 1, 1, 0);
+        gfdPrimRectangle2D(a0, &color, &rect, 0.0f);
+        gfdRenderSetBlendFunc(a0, 8, 9, 0, 1);
+        gfdPrimSprite2D(a0, &color, &rect, &uv, 0.0f, itfBacklogTexture);
+        gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
+    }
+}
 #else
 INCLUDE_ASM(itfBacklogDrawBackground);
 #endif
 
 #endif
 
+#endif
+
 INCLUDE_ASM(itfBacklogDrawEntry);
-INCLUDE_ASM(itfBacklogCreateRowRequest);
+_FRQ *itfBacklogCreateRowRequest(itfBacklogRowWork *a0, u32 a1)
+{
+    s32 stepY = frFontGetMessageStepY();
+    s32 size;
+    u8 work[16];
+    _FRQ *pReq;
+
+    if (a0->flags & 4) {
+        a0->state = 1;
+        size = 29;
+    } else {
+        a0->state = 11;
+        size = frFontGetSizeWidthScaled(11);
+    }
+    frSetMessageStepY(size);
+    gfdDevMemSetZero(work, sizeof(work));
+    j_itfMesManagerSetFontGameData((s64)&a0->unk15[3]);
+    pReq = itfMesManagerCreateFrameTagSearch(a1, a0->state, 0, 4, a0->posY, a0->posX, a0->layer, (s64)work, 0.0f, 0.0f, 0.0f);
+    frSetMessageStepY(stepY);
+    return pReq;
+}
+
 INCLUDE_ASM(itfBacklogSetDrawFlag);
 void itfBacklogVoiceSetBank(itfBacklogOwner *a0, s32 a1)
 {
@@ -185,7 +318,28 @@ INCLUDE_ASM(itfBacklogScrollUpdate);
 INCLUDE_ASM(itfBacklogDrawTaskCreate);
 INCLUDE_ASM(itfBacklogAddMessage);
 INCLUDE_ASM(itfBacklogMessageCheckRepeat);
-INCLUDE_ASM(itfBacklogCreateMessageRequest);
+_FRQ *itfBacklogCreateMessageRequest(itfBacklogMessageWork *a0)
+{
+    s32 stepY = frFontGetMessageStepY();
+    s32 size;
+    u8 work[16];
+    _FRQ *pReq;
+
+    if (a0->flags & 4) {
+        a0->mode = 1;
+        size = 29;
+    } else {
+        a0->mode = 11;
+        size = frFontGetSizeWidthScaled(11);
+    }
+    frSetMessageStepY(size);
+    gfdDevMemSetZero(work, sizeof(work));
+    j_itfMesManagerSetFontGameData((s64)&a0->unk15[3]);
+    pReq = itfMesManagerCreateFrameTagSearch(0, a0->mode, 0, 2, a0->msgId, a0->textStart, a0->textEnd, (s64)work, 0.0f, 0.0f, 0.0f);
+    frSetMessageStepY(stepY);
+    return pReq;
+}
+
 INCLUDE_ASM(itfChatReadTagParam);
 INCLUDE_ASM(itfBacklogRebuildLast);
 INCLUDE_ASM(itfBacklogAddEntry);

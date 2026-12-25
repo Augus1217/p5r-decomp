@@ -10,7 +10,11 @@ utlMoverWork_s *evtMoverCreateHandle(void)
 }
 
 
-INCLUDE_ASM(evtMoverUpdate);
+s32 evtMoverUpdate(utlMoverWork_s *pMover)
+{
+    return utlMoverUpdate(pMover, evtCtrlTimeData.timer);
+}
+
 #ifdef NON_MATCHING
 // 16/20 words differ
 s64 evtFileStartMover(utlMoverWork_s *a1, f32 a2, s64 a3, s64 a4, evtFileWork_s *a5)
