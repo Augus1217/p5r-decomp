@@ -178,15 +178,10 @@ INCLUDE_ASM(datPersonaWorkReplaceSkill);
 INCLUDE_ASM(datPersonaWorkSearchSkill);
 INCLUDE_ASM(datPersonaSkillSlotsSwap);
 INCLUDE_ASM(shdPersonaWorkSetSkillId);
-#ifdef NON_MATCHING
-// 2/8 words differ
 s32 datPersonaCheckTableFlagHigh(datPersonaWork *a0)
 {
     return datPersonaGetTable(a0->id)->flagHi & 1;
 }
-#else
-INCLUDE_ASM(datPersonaCheckTableFlagHigh);
-#endif
 
 INCLUDE_ASM(fclCmbMiscCheckPersonaTableFlag);
 INCLUDE_ASM(fclCmbPersonaIsFlagged);
@@ -195,8 +190,6 @@ char fclDrawVelvetBGSync(_fclDrawVelvetBGWork_t *pBGWork)
     return (pBGWork->flags >> 1) & 1;
 }
 
-#ifdef NON_MATCHING
-// 2/8 words differ
 s32 datPersonaIsAwakened(datPersonaWork *a1)
 {
     if (a1->id == 200) {
@@ -204,17 +197,9 @@ s32 datPersonaIsAwakened(datPersonaWork *a1)
     }
     return (a1->flagsHi >> 4) & 1;
 }
-#else
-INCLUDE_ASM(datPersonaIsAwakened);
-#endif
 
 INCLUDE_ASM(fclPersonaChkRegistFlag);
-#ifdef NON_MATCHING
-// 2/7 words differ
 s32 fclCmbPersonaIsBookRated(s64 personaId)
 {
     return (datPersonaGetTable(personaId)->flagHi >> 2) & 1;
 }
-#else
-INCLUDE_ASM(fclCmbPersonaIsBookRated);
-#endif

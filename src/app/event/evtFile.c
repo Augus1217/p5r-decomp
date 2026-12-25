@@ -109,8 +109,6 @@ INCLUDE_ASM(evtFileCheckHeaderFlag);
 INCLUDE_ASM(evtFileGetTotalFrame);
 INCLUDE_ASM(evtFileGetFrameRate);
 INCLUDE_ASM(evtFileGetBaseFps);
-#ifdef NON_MATCHING
-// 1/8 words differ
 s32 evtFileGetStartFrame(evtFileWork_s *a0)
 {
     if (a0) {
@@ -121,12 +119,7 @@ s32 evtFileGetStartFrame(evtFileWork_s *a0)
     }
     return 0;
 }
-#else
-INCLUDE_ASM(evtFileGetStartFrame);
-#endif
 
-#ifdef NON_MATCHING
-// 1/8 words differ
 s32 evtFileGetLetterBoxInFrame(evtFileWork_s *result)
 {
     if (result) {
@@ -137,9 +130,6 @@ s32 evtFileGetLetterBoxInFrame(evtFileWork_s *result)
     }
     return 0;
 }
-#else
-INCLUDE_ASM(evtFileGetLetterBoxInFrame);
-#endif
 
 INCLUDE_ASM(evtFileEnvironmentApplySceneInit);
 gfdEnvironment *evtFileGetInitEnv(evtFileWork_s *a_hFile)

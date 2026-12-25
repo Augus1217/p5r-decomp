@@ -36,15 +36,10 @@ INCLUDE_ASM(fclCmbMiscSetAccidentPersona);
 INCLUDE_ASM(fclCmbMiscListAccidentPersona);
 INCLUDE_ASM(fclCmdMisc_SetSpreadCombine_Accident);
 INCLUDE_ASM(fclCmbMiscChkPersonaRate);
-#ifdef NON_MATCHING
-// 2/3 words differ
 s32 fclCmbMiscCheckPersonaFlagTop(datPersonaWork *a0)
 {
     return a0->flagsLo >> 7;
 }
-#else
-INCLUDE_ASM(fclCmbMiscCheckPersonaFlagTop);
-#endif
 
 INCLUDE_ASM(fclCmbMisc_GetFormat_0);
 INCLUDE_ASM(fclCmbMiscChkSpreadRate);
