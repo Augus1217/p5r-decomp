@@ -3,6 +3,8 @@
 #include "app/data/datGlobal.h"
 #include "app/data/datTable.h"
 #include "app/data/datUnit.h"
+#include "app/data/datTable.h"
+#include "app/data/datUnit.h"
 
 INCLUDE_ASM(_ZN3btl4UnitD1Ev);
 INCLUDE_ASM(btlUnitReleaseActor);
@@ -123,8 +125,26 @@ bool btl::Unit::IsReady() const
     }
     return bReady;
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/24 words differ
+bool btl::Unit::IsReady() const
+{
+    if (m_spActor.m_p->IsReady())
+    {
+        btl::Skill *skill = m_spGunSkill.m_p;
+        if (skill == nullptr || skill->IsReady())
+        {
+            return true;
+        }
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(_ZNK3btl4Unit7IsReadyEv);
+#endif
+
 #endif
 
 #endif
@@ -183,6 +203,20 @@ gfdVec3 btl::Unit::GetCollisionCenter() const
     result.z = mtx.m_Mat.col3.z + (cx * mtx.m_Mat.col0.z + cy * mtx.m_Mat.col1.z + cz * mtx.m_Mat.col2.z);
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 27/36 words differ
+gfdVec3 btl::Unit::GetCollisionCenter() const
+{
+    gfw::Matrix4 mtx = m_spActor.m_p->m_pTransform->GetLocalTransform();
+    const gfw::Point3 &c = m_Collision.m_Center;
+    gfdVec3 result;
+    result.z = mtx.m_Mat.col3.z + (c.m_Pnt.x * mtx.m_Mat.col0.z + c.m_Pnt.y * mtx.m_Mat.col1.z + c.m_Pnt.z * mtx.m_Mat.col2.z);
+    result.y = mtx.m_Mat.col3.y + (c.m_Pnt.x * mtx.m_Mat.col0.y + c.m_Pnt.y * mtx.m_Mat.col1.y + c.m_Pnt.z * mtx.m_Mat.col2.y);
+    result.x = mtx.m_Mat.col3.x + (c.m_Pnt.x * mtx.m_Mat.col0.x + c.m_Pnt.y * mtx.m_Mat.col1.x + c.m_Pnt.z * mtx.m_Mat.col2.x);
+    return result;
+}
 #else
 INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionCenterEv);
 #endif
@@ -191,6 +225,8 @@ INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionCenterEv);
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 1/54 words differ
 gfdVec3 btl::Unit::GetCollisionBottomCenter() const
@@ -231,8 +267,31 @@ gfdVec3 btl::Unit::GetCollisionBottomCenter() const
     result.z = z;
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/54 words differ
+gfdVec3 btl::Unit::GetCollisionBottomCenter() const
+{
+    gfw::Matrix4 mtx = m_spActor.m_p->m_pTransform->GetLocalTransform();
+    f32 cx = m_Collision.m_Center.m_Pnt.x;
+    f32 cy = m_Collision.m_Center.m_Pnt.y;
+    f32 cz = m_Collision.m_Center.m_Pnt.z;
+    f32 height = m_Collision.m_Height;
+    f32 x = mtx.m_Mat.col3.x + (cx * mtx.m_Mat.col0.x + cy * mtx.m_Mat.col1.x + cz * mtx.m_Mat.col2.x);
+    f32 y = mtx.m_Mat.col3.y + (cx * mtx.m_Mat.col0.y + cy * mtx.m_Mat.col1.y + cz * mtx.m_Mat.col2.y);
+    f32 z = mtx.m_Mat.col3.z + (cx * mtx.m_Mat.col0.z + cy * mtx.m_Mat.col1.z + cz * mtx.m_Mat.col2.z);
+    f32 scale = m_spActor.m_p->GetAverageScale();
+    gfdVec3 result;
+    result.x = x;
+    result.y = y + height * scale * -0.5f;
+    result.z = z;
+    return result;
+}
 #else
 INCLUDE_ASM(_ZNK3btl4Unit24GetCollisionBottomCenterEv);
+#endif
+
 #endif
 
 #endif
@@ -297,8 +356,18 @@ f32 btl::Unit::GetCollisionHeight() const
 {
     return m_Collision.m_Height * reinterpret_cast<gfw::Node *>(m_spActor.m_p)->GetAverageScale();
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/10 words differ
+f32 btl::Unit::GetCollisionHeight() const
+{
+    return m_Collision.m_Height * m_spActor.m_p->GetAverageScale();
+}
 #else
 INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionHeightEv);
+#endif
+
 #endif
 
 #endif
@@ -348,8 +417,18 @@ f32 btl::Unit::GetCollisionRadius() const
 {
     return m_Collision.m_Radius * reinterpret_cast<gfw::Node *>(m_spActor.m_p)->GetAverageScale();
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/10 words differ
+f32 btl::Unit::GetCollisionRadius() const
+{
+    return m_Collision.m_Radius * m_spActor.m_p->GetAverageScale();
+}
 #else
 INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionRadiusEv);
+#endif
+
 #endif
 
 #endif
@@ -408,8 +487,22 @@ gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
     result.z = a0->m_OffsetZ + a0->m_HomePosition.m_Pnt.z;
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/8 words differ
+gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
+{
+    f32 y = a0->m_OffsetY + a0->m_HomePosition.m_Pnt.y;
+    f32 x = a0->m_OffsetX + a0->m_HomePosition.m_Pnt.x;
+    f32 z = a0->m_OffsetZ + a0->m_HomePosition.m_Pnt.z;
+    gfdVec3 result = {x, y, z};
+    return result;
+}
 #else
 INCLUDE_ASM(btlUnitGetHomeX);
+#endif
+
 #endif
 
 #endif
@@ -597,8 +690,30 @@ void btl::Unit::UpdateEndTurnGauge(btlPackageEndTurn *pPackage, bool bEnable)
         m_StateBits &= ~2;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/33 words differ
+void btl::Unit::UpdateEndTurnGauge(btlPackageEndTurn *pPackage, bool bEnable)
+{
+    if (bEnable)
+    {
+        datEncountTable *table = datEncountGetTable(pPackage->encountId);
+        s32 penalty = -3 * (5 - table->extraData27);
+        m_StateBits |= 2;
+        s32 hp = m_Hp - 20 + penalty;
+        m_Hp = hp > 30 ? hp : 30;
+        m_Count++;
+    }
+    else
+    {
+        m_StateBits &= ~2;
+    }
+}
 #else
 INCLUDE_ASM(_ZN3btl4Unit18UpdateEndTurnGaugeEP21btlPackageEndTurn_tagb);
+#endif
+
 #endif
 
 #endif
@@ -765,8 +880,47 @@ s32 btl::Unit::IsGaugeReady(btlPackageGauge *pGauge, char bCheck)
     }
     return (m_StateBits >> 2) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 40/46 words differ
+s32 btl::Unit::IsGaugeReady(btlPackageGauge *a0, char a1)
+{
+    if (a1 & 1)
+    {
+        datEncountTable *table = datEncountGetTable(a0->encountId);
+        if (m_Step == 0)
+        {
+            return 1;
+        }
+        s32 need;
+        if (a0->encountId == 833 || (datCheckBadStatus(m_pWork, 0x200) & 1))
+        {
+            need = 1;
+        }
+        else
+        {
+            u32 extra = table->extraData27;
+            if (extra - 1 < 3)
+            {
+                need = (u8)(extra - 1) + 1;
+            }
+            else
+            {
+                need = extra > 3 ? 4 : 1;
+            }
+        }
+        if (need <= m_Count)
+        {
+            return 1;
+        }
+    }
+    return (m_StateBits >> 2) & 1;
+}
 #else
 INCLUDE_ASM(_ZN3btl4Unit12IsGaugeReadyEP19btlPackageGauge_tagc);
+#endif
+
 #endif
 
 #endif

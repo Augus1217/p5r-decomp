@@ -6,6 +6,7 @@
 #include "app/battle/gfw/src/core/gfwStage.h"
 #include "app/battle/gfw/src/core/gfwCamera.h"
 #include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/graphics/effect/epl/gfdEPL.h"
 
 INCLUDE_ASM(_ZN3gfw5SceneD1Ev);
 INCLUDE_ASM(_ZN3gfw5SceneD0Ev);
@@ -16,8 +17,13 @@ gfw::Node *gfw::Scene::GetRootNode() const
 {
     return m_pEntity->m_pNode - 1;
 }
+
 #else
-INCLUDE_ASM(_ZNK3gfw5Scene11GetRootNodeEv);
+gfw::Node *gfw::Scene::GetRootNode() const
+{
+    return reinterpret_cast<gfw::Node *>(reinterpret_cast<u8 *>(m_pEntity->m_pNode) - 16);
+}
+
 #endif
 
 void gfw::Scene::SetCamera(gfw::Camera const &camera)
@@ -31,9 +37,29 @@ void gfw::Scene::Remove(gfw::Actor const &actor)
     gfdSceneRemoveDelayed(reinterpret_cast<gfdScene *>(m_pEntity), &actor.m_pMesh->object);
 }
 
+#ifdef NON_MATCHING
+// 1/4 words differ
+void gfw::Scene::Add(gfw::Effect const &effect, char const *pName)
+{
+    gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(effect.m_pEPL), reinterpret_cast<u64>(pName), 0);
+}
+#else
 INCLUDE_ASM(_ZN3gfw5Scene3AddERKNS_6EffectEPKc);
-INCLUDE_ASM(_ZN3gfw5Scene6RemoveERKNS_6EffectE);
-INCLUDE_ASM(_ZN3gfw5Scene13SetSyncObjectERKNS_6EffectERKNS_5ActorE);
+#endif
+
+void gfw::Scene::Remove(gfw::Effect const &effect)
+{
+    gfdSceneRemoveDelayed(reinterpret_cast<gfdScene *>(m_pEntity), &effect.m_pEPL->object);
+}
+
+void gfw::Scene::SetSyncObject(gfw::Effect const &effect, gfw::Actor const &actor)
+{
+    gfdSceneField *pField = gfdSceneFieldFindByObject(reinterpret_cast<gfdScene *>(m_pEntity), &effect.m_pEPL->object);
+    if (pField != nullptr) {
+        gfdSceneFieldSetSyncObject(pField, reinterpret_cast<u64>(actor.m_pMesh));
+    }
+}
+
 char gfw::Scene::IsAdded(gfw::Actor const &actor) const
 {
     return gfdSceneFieldFindByObject(reinterpret_cast<gfdScene *>(m_pEntity), &actor.m_pMesh->object) != nullptr;
@@ -46,8 +72,19 @@ void gfw::Scene::LoadStage(u16 major, u16 minor)
     gfw::SmartPointer<gfw::Stage> spStage(gfw::Stage::Create(major, minor));
     gfwSceneSpliceTask(reinterpret_cast<gfwSceneTask *>(&m_spStage), reinterpret_cast<gfwSceneTask *>(&spStage));
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/64 words differ
+void gfw::Scene::LoadStage(u16 major, u16 minor)
+{
+    gfw::SmartPointer<gfw::Stage> spStage(gfw::Stage::Create(major, minor));
+    gfwSceneSpliceTask(reinterpret_cast<gfwSceneTask *>(&m_spStage), reinterpret_cast<gfwSceneTask *>(&spStage));
+}
 #else
 INCLUDE_ASM(_ZN3gfw5Scene9LoadStageEtt);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfwSceneSpliceTask);

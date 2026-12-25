@@ -2,13 +2,126 @@
 #include "app/battle/gfw/src/core/gfwEffect.h"
 #include "app/resource/resrcApp.h"
 #include "target/core/src/graphics/effect/epl/gfdEPL.h"
+#include "app/resource/resrcApp.h"
 
+#ifdef NON_MATCHING
+// 12/25 words differ
+gfw::Effect::~Effect()
+{
+    if (m_pEPL)
+    {
+        gfdEPLSetNode(m_pEPL, nullptr);
+        if (m_AsyncRelease)
+        {
+            gfdEPLReleaseDelayedAsync(m_pEPL);
+        }
+        else
+        {
+            gfdEPLReleaseDelayed(reinterpret_cast<s64>(m_pEPL));
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN3gfw6EffectD1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// 11/24 words differ
+// D0 is emitted with the D1 definition above
+#else
 INCLUDE_ASM(_ZN3gfw6EffectD0Ev);
+#endif
+
 INCLUDE_ASM(gfwEffectCreate);
+#ifdef NON_MATCHING
+// 26/46 words differ
+gfw::Effect *gfw::Effect::Create(void *pData, u32 size, char waitForEnd)
+{
+    gfw::Effect *pEffect = new gfw::Effect;
+    pEffect->m_pEPL = nullptr;
+    pEffect->m_FadeDelay = 0.0f;
+    pEffect->m_Fade.m_Type = 0;
+    pEffect->m_Fade.m_CurrentTime = 0.0f;
+    pEffect->m_Fade.m_TargetTime = 0.0f;
+    pEffect->m_Fade.m_StartAlpha = 0;
+    pEffect->m_Fade.m_TargetAlpha = 0;
+    pEffect->m_AsyncRelease = 1;
+    pEffect->m_IsStarted = 0;
+    pEffect->m_Color.r = 255;
+    pEffect->m_Color.g = 255;
+    pEffect->m_Color.b = 255;
+    pEffect->m_Color.a = 255;
+    if (waitForEnd & 1)
+    {
+        pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLLoadAsyncJob(reinterpret_cast<s64>(pData), size));
+        gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
+        pEffect->m_IsStarted = 1;
+    }
+    else
+    {
+        pEffect->m_pEPL = gfdEPLLoadAsync(pData, size);
+        pEffect->m_IsStarted = 0;
+    }
+    return pEffect;
+}
+#else
 INCLUDE_ASM(_ZN3gfw6Effect6CreateEPvjc);
+#endif
+
+#ifdef NON_MATCHING
+// 20/45 words differ
+gfw::Effect *gfwEffectClone(gfw::Effect *pSrc, bool async)
+{
+    gfw::Effect *pEffect = new gfw::Effect;
+    pEffect->m_pEPL = nullptr;
+    pEffect->m_FadeDelay = 0.0f;
+    pEffect->m_Fade.m_StartAlpha = 0;
+    pEffect->m_Fade.m_TargetAlpha = 0;
+    pEffect->m_Fade.m_TargetTime = 0.0f;
+    pEffect->m_Fade.m_Type = 0;
+    pEffect->m_Fade.m_CurrentTime = 0.0f;
+    pEffect->m_AsyncRelease = 1;
+    pEffect->m_IsStarted = 0;
+    pEffect->m_Color.r = 255;
+    pEffect->m_Color.g = 255;
+    pEffect->m_Color.b = 255;
+    pEffect->m_Color.a = 255;
+    if (async)
+    {
+        pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLClone(reinterpret_cast<s64>(pSrc->m_pEPL), 0, nullptr, 0));
+        gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
+        pEffect->m_IsStarted = 1;
+    }
+    else
+    {
+        pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLCreate(reinterpret_cast<gfdMesh *>(pSrc->m_pEPL)));
+        pEffect->m_IsStarted = 0;
+    }
+    return pEffect;
+}
+#else
 INCLUDE_ASM(gfwEffectClone);
+#endif
+
+#ifdef NON_MATCHING
+// 16/26 words differ
+bool gfwEffectIsReady(gfw::Effect *pEffect)
+{
+    if (!pEffect->m_IsStarted)
+    {
+        if (!(gfdEPLCheckPrepared(pEffect->m_pEPL) & 1))
+        {
+            return false;
+        }
+        gfdEPLSetNode(pEffect->m_pEPL, &pEffect->base);
+        pEffect->m_IsStarted = 1;
+    }
+    return gfdEPLGetNode(pEffect->m_pEPL) == &pEffect->base;
+}
+#else
 INCLUDE_ASM(gfwEffectIsReady);
+#endif
+
 char gfw::Effect::IsAnimationEnd() const
 {
     return gfdEPLCheckEnd(m_pEPL);
@@ -20,7 +133,16 @@ f32 gfw::Effect::SetSize(gfw::Vec3 const &scale)
 }
 
 INCLUDE_ASM(_ZNK3gfw6Effect9IsVisibleEv);
-INCLUDE_ASM(_ZN3gfw6Effect6FadeInEff);
+void gfw::Effect::FadeIn(f32 time, f32 delay)
+{
+    m_Fade.m_Type = 1;
+    m_Fade.m_CurrentTime = 0.0f;
+    m_Fade.m_StartAlpha = m_Color.a;
+    m_Fade.m_TargetTime = time;
+    m_Fade.m_TargetAlpha = 255;
+    m_FadeDelay = delay;
+}
+
 INCLUDE_ASM(_ZN3gfw6Effect7FadeOutEf);
 void gfw::Effect::SetCulled(char cull)
 {
@@ -39,8 +161,40 @@ void gfw::Effect::Reset()
 }
 
 INCLUDE_ASM(_ZN3gfw6Effect6UpdateEf);
-INCLUDE_ASM(_ZN3gfw6Effect10StreamReadEP13gfdStream_tag);
+gfw::Effect *gfw::Effect::StreamRead(gfdStream *pStream)
+{
+    gfw::Effect *pEffect = new gfw::Effect;
+    pEffect->m_pEPL = nullptr;
+    pEffect->m_FadeDelay = 0.0f;
+    pEffect->m_Fade.m_Type = 0;
+    pEffect->m_Fade.m_CurrentTime = 0.0f;
+    pEffect->m_Fade.m_TargetTime = 0.0f;
+    pEffect->m_Fade.m_StartAlpha = 0;
+    pEffect->m_Fade.m_TargetAlpha = 0;
+    pEffect->m_AsyncRelease = 1;
+    pEffect->m_IsStarted = 0;
+    pEffect->m_Color.r = 255;
+    pEffect->m_Color.g = 255;
+    pEffect->m_Color.b = 255;
+    pEffect->m_Color.a = 255;
+    pEffect->m_pEPL = reinterpret_cast<gfdEPL *>(gfdEPLStreamRead(pStream));
+    gfdEPLSetNode(pEffect->m_pEPL, pEffect ? &pEffect->base : nullptr);
+    return pEffect;
+}
+
+#ifdef NON_MATCHING
+// 0/8 words differ
+btlResrcHolder::~btlResrcHolder()
+{
+    if (m_pResrcUnit)
+    {
+        appResrcRemove(m_pResrcUnit);
+    }
+}
+#else
 INCLUDE_ASM(_ZN14btlResrcHolderD1Ev);
+#endif
+
 INCLUDE_ASM(_ZN14btlResrcHolderD0Ev);
 INCLUDE_ASM(btlResrcUnitCreate);
 INCLUDE_ASM(btlBattleStatusSet);

@@ -3,7 +3,22 @@
 #include "target/core/src/graphics/gfdCamera.h"
 #include "target/core/src/graphics/gfdRender.h"
 
-INCLUDE_ASM(_ZN3gfw6CameraC1Ev);
+gfw::Camera::Camera()
+{
+    m_pEntity = gfdCameraCreate();
+    gfdCameraSetNode(m_pEntity, &base);
+}
+
+#ifdef NON_MATCHING
+// 4/19 words differ
+gfw::Camera::~Camera()
+{
+    gfdCameraSetNode(m_pEntity, nullptr);
+    gfdCameraRelease(m_pEntity);
+    Finalize();
+}
+
+#else
 #ifdef NON_MATCHING
 // 4/19 words differ
 gfw::Camera::~Camera()
@@ -14,6 +29,8 @@ gfw::Camera::~Camera()
 }
 #else
 INCLUDE_ASM(_ZN3gfw6CameraD1Ev);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -51,8 +68,35 @@ gfw::Matrix4 gfw::Camera::GetViewTransform() const
     result.m_Mat = m_pEntity->view;
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/6 words differ
+gfw::Matrix4 gfw::Camera::GetViewTransform() const
+{
+    gfw::Matrix4 result;
+    result.m_Mat.col0.x = m_pEntity->view.col0.x;
+    result.m_Mat.col0.y = m_pEntity->view.col0.y;
+    result.m_Mat.col0.z = m_pEntity->view.col0.z;
+    result.m_Mat.col0.w = m_pEntity->view.col0.w;
+    result.m_Mat.col1.x = m_pEntity->view.col1.x;
+    result.m_Mat.col1.y = m_pEntity->view.col1.y;
+    result.m_Mat.col1.z = m_pEntity->view.col1.z;
+    result.m_Mat.col1.w = m_pEntity->view.col1.w;
+    result.m_Mat.col2.x = m_pEntity->view.col2.x;
+    result.m_Mat.col2.y = m_pEntity->view.col2.y;
+    result.m_Mat.col2.z = m_pEntity->view.col2.z;
+    result.m_Mat.col2.w = m_pEntity->view.col2.w;
+    result.m_Mat.col3.x = m_pEntity->view.col3.x;
+    result.m_Mat.col3.y = m_pEntity->view.col3.y;
+    result.m_Mat.col3.z = m_pEntity->view.col3.z;
+    result.m_Mat.col3.w = m_pEntity->view.col3.w;
+    return result;
+}
 #else
 INCLUDE_ASM(_ZNK3gfw6Camera16GetViewTransformEv);
+#endif
+
 #endif
 
 void gfw::Camera::SetNearClipPlane(f32 fClip)

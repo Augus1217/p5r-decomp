@@ -16,7 +16,35 @@ INCLUDE_ASM(_ZNK3gfw5Actor18IsReadySynchroMeshEv);
 INCLUDE_ASM(_ZN3gfw5Actor12SetAnimationEjfc);
 INCLUDE_ASM(_ZN3gfw5Actor21UpdateSynchroMeshNodeEv);
 INCLUDE_ASM(_ZN3gfw5Actor22SetAdditionalAnimationEjjffc);
+#ifdef NON_MATCHING
+// 1/42 words differ
+void gfw::Actor::SetAdditionalAnimationCurrentTime(u32 track, f32 value)
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
+    if (controller) {
+        gfdAnimControllerClearAnimation(controller, track, value);
+    }
+    if (m_pSynchroMesh) {
+        if (IsReadySynchroMesh() & 1) {
+            controller = gfdMeshGetAnimController(static_cast<gfdMesh *>(m_pSynchroMesh));
+            if (controller) {
+                gfdAnimControllerClearAnimation(controller, track, value);
+            }
+        }
+    }
+    if (m_pMeshData) {
+        if (UpdateSynchroMeshNode() & 1) {
+            controller = gfdMeshGetAnimController(m_pMeshData);
+            if (controller) {
+                gfdAnimControllerClearAnimation(controller, track, value);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN3gfw5Actor33SetAdditionalAnimationCurrentTimeEjf);
+#endif
+
 char gfw::Actor::ExistsAnimationTranslate() const
 {
     gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
@@ -50,7 +78,15 @@ u32 gfw::Actor::GetAdditionalAnimationCount()
 }
 
 #else
-INCLUDE_ASM(_ZN3gfw5Actor27GetAdditionalAnimationCountEv);
+u32 gfw::Actor::GetAdditionalAnimationCount()
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
+    if (controller) {
+        return gfdAnimControllerGetAdditionalAnimationCount(controller);
+    }
+    return 0;
+}
+
 #endif
 
 INCLUDE_ASM(_ZN3gfw5Actor23SetAnimationCurrentTimeEf);
@@ -65,22 +101,106 @@ f32 gfw::Actor::GetAdditionalAnimationCurrentTime(u32 track) const
     return 0.0f;
 }
 
+#ifdef NON_MATCHING
+// 1/43 words differ
+void gfw::Actor::SetAdditionalAnimationSpeed(u32 track, f32 value)
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
+    if (controller) {
+        gfdAnimControllerSetCurrentTime(controller, track, value);
+    }
+    if (m_pSynchroMesh) {
+        if (IsReadySynchroMesh() & 1) {
+            controller = gfdMeshGetAnimController(static_cast<gfdMesh *>(m_pSynchroMesh));
+            if (controller) {
+                gfdAnimControllerSetCurrentTime(controller, track, m_AnimTime + value);
+            }
+        }
+    }
+    if (m_pMeshData) {
+        if (UpdateSynchroMeshNode() & 1) {
+            controller = gfdMeshGetAnimController(m_pMeshData);
+            if (controller) {
+                gfdAnimControllerSetCurrentTime(controller, track, value);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN3gfw5Actor27SetAdditionalAnimationSpeedEjf);
-INCLUDE_ASM(_ZNK3gfw5Actor30GetAdditionalAnimationDurationEj);
-INCLUDE_ASM(_ZN3gfw5Actor27GetAdditionalAnimationSpeedEj);
+#endif
+
+f32 gfw::Actor::GetAdditionalAnimationDuration(u32 track) const
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
+    if (controller) {
+        return gfdAnimControllerRefreshTrack(controller, track);
+    }
+    return 0.0f;
+}
+
+f32 gfw::Actor::GetAdditionalAnimationSpeed(u32 track)
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
+    if (controller) {
+        return gfdAnimControllerGetDuration(controller, track);
+    }
+    return 0.0f;
+}
+
 INCLUDE_ASM(_ZN3gfw5Actor16SetAnimationLoopEc);
-INCLUDE_ASM(_ZN3gfw5Actor17GetAnimationSpeedEv);
+f32 gfw::Actor::GetAnimationSpeed()
+{
+    return *reinterpret_cast<f32 *>(&m_bSynchroNodeSubmitted[4]);
+}
+
 INCLUDE_ASM(_ZN3gfw5Actor17SetAnimationSpeedEf);
-INCLUDE_ASM(_ZN3gfw5Actor21GetAnimationBlendRateEv);
+f32 gfw::Actor::GetAnimationBlendRate()
+{
+    return *reinterpret_cast<f32 *>(&m_bSynchroNodeSubmitted[8]);
+}
+
 INCLUDE_ASM(_ZN3gfw5Actor28SetAdditionalAnimationWeightEjf);
+#ifdef NON_MATCHING
+// 1/42 words differ
+void gfw::Actor::ClearAnimation(u32 track, f32 value)
+{
+    gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);
+    if (controller) {
+        gfdAnimControllerSetSpeed(controller, track, value);
+    }
+    if (m_pSynchroMesh) {
+        if (IsReadySynchroMesh() & 1) {
+            controller = gfdMeshGetAnimController(static_cast<gfdMesh *>(m_pSynchroMesh));
+            if (controller) {
+                gfdAnimControllerSetSpeed(controller, track, value);
+            }
+        }
+    }
+    if (m_pMeshData) {
+        if (UpdateSynchroMeshNode() & 1) {
+            controller = gfdMeshGetAnimController(m_pMeshData);
+            if (controller) {
+                gfdAnimControllerSetSpeed(controller, track, value);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(_ZN3gfw5Actor14ClearAnimationEjf);
+#endif
+
 INCLUDE_ASM(_ZN3gfw5Actor17GetAnimControllerEj);
 INCLUDE_ASM(_ZNK3gfw5Actor14IsAnimationEndEv);
 INCLUDE_ASM(_ZNK3gfw5Actor15IsAnimationLoopEv);
 INCLUDE_ASM(_ZNK3gfw5Actor19IsAnimationBlendingEv);
 INCLUDE_ASM(_ZN3gfw5Actor15ExistsAnimationEj);
 INCLUDE_ASM(_ZN3gfw5Actor25ExistsAdditionalAnimationEj);
-INCLUDE_ASM(_ZNK3gfw5Actor17GetAnimControllerEv);
+gfdAnimController *gfw::Actor::GetAnimController() const
+{
+    return gfdMeshGetAnimController(m_pMesh);
+}
+
 INCLUDE_ASM(_ZNK3gfw5Actor8IsCulledEv);
 INCLUDE_ASM(_ZN3gfw5Actor18IsSynchroMeshReadyEv);
 INCLUDE_ASM(_ZN3gfw5Actor12SetGunCulledEc);
@@ -95,7 +215,10 @@ s32 gfw::Actor::IsGunCulled()
     return m_GunCulled;
 }
 
-INCLUDE_ASM(gfwActorNoop);
+void gfwActorNoop()
+{
+}
+
 INCLUDE_ASM(_ZN3gfw5Actor9SetCulledEc);
 INCLUDE_ASM(_ZN3gfw5Actor10IsRealTimeEv);
 INCLUDE_ASM(_ZN3gfw5Actor9SetLookAtERKNS_6Point3E);
@@ -139,7 +262,11 @@ INCLUDE_ASM(_ZN3gfw5Actor12ResetEffectsEv);
 INCLUDE_ASM(_ZN3gfw5Actor16ApplyEffectSpeedEv);
 INCLUDE_ASM(_ZN3gfw5Actor16DetachAllEffectsEv);
 INCLUDE_ASM(_ZN3gfw5Actor23EntrySyncObjectCallbackEPFvPS0_PvES2_jj);
-INCLUDE_ASM(gfwActorInvokeCallback);
+s64 gfwActorInvokeCallback(void *unused, gfwActorCallback *callback)
+{
+    return reinterpret_cast<s64 (*)(s64, s64)>(callback[1].userPtr)(callback->userPtr, callback->userValue);
+}
+
 INCLUDE_ASM(gfwActorSetConcertedPursuitGunFlag);
 INCLUDE_ASM(gfwActorSetConcertedPursuitFlag);
 INCLUDE_ASM(gfwActorSetMeshVisible);
