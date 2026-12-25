@@ -957,7 +957,7 @@ void cldDateSetShow(s64 a0);
 s32 cldDateIsDispOn(gfdTask *a0);
 char cldDateGetDrawDispIm(void);
 void cldDateDrawSetDayTime(void);
-void cldDateSetVisible(s64 a1);
+void cldDateSetVisible(s32 visible);
 s32 cldDateIsChanged(void);
 s32 cldDateIsTypeChanging(void);
 void cldSetDateDrawShow(s64 a1);

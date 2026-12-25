@@ -188,7 +188,7 @@ OFFSET_ASSERT(gfw::Effect::Fade, m_TargetAlpha, 13);
 OFFSET_ASSERT(gfw::Effect::Fade, m_unke, 14);
 
 extern "C" {
-gfw::Effect *gfwEffectCreate(u64 a0, u64 a1);
+gfw::Effect *gfwEffectCreate(const char *pName, bool bLoad);
 gfw::Effect *gfwEffectClone(gfw::Effect *a1, bool a2);
 bool gfwEffectIsReady(gfw::Effect *a1);
 s64 btlResrcUnitCreate(u32 a1, s16 a2, u8 a3);

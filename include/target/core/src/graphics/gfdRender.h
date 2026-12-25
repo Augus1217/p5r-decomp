@@ -65,7 +65,7 @@ OFFSET_ASSERT(gfdRenderState, pViewData, 416);
 extern "C" {
 #endif
 s64 gfdRenderSetScene(s64 a0, gfdScene *a1);
-gfdRenderState *gfdRenderGetState(s64 index);
+gfdRenderState *gfdRenderGetState(u32 index);
 gfdCamera *gfdRenderGetSceneCamera(u32 no);
 gfdLight *gfdRenderGetSceneLight(u32 type, u32 index);
 void gfdRenderStateSet(u32 prio, u32 state, s64 value);
