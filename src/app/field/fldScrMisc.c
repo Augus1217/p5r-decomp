@@ -71,17 +71,12 @@ u32 fldScrMotionIdGet(u32 index)
 
 INCLUDE_ASM(fldScrModelCloneAddMotionGetResrc);
 INCLUDE_ASM(fldScrModelLoadSync);
-#ifdef NON_MATCHING
-// 2/8 words differ
 bool fldScrModelAnimBlendDone(appResrcUnit *model)
 {
     u32 blending = appResrcAnimationCheckBlend(model, 0);
 
     return (~blending & 1) != 0;
 }
-#else
-INCLUDE_ASM(fldScrModelAnimBlendDone);
-#endif
 
 INCLUDE_ASM(fldScrModelEndAnimStart);
 INCLUDE_ASM(fldScrResAnimTaskUpdate);

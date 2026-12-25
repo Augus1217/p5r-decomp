@@ -56,16 +56,11 @@ INCLUDE_ASM(cmmMiscSetEventFlag);
 INCLUDE_ASM(cmmCnvID);
 INCLUDE_ASM(cmmMoGetDayIndex);
 INCLUDE_ASM(cmmMoGetDayWork);
-#ifdef NON_MATCHING
-// 1/2 words differ
 s64 cmmMoGetDayWorkReceive(void)
 {
     return 0;
 }
 
-#else
-INCLUDE_ASM(cmmMoGetDayWorkReceive);
-#endif
 
 INCLUDE_ASM(cmmMoChkDay);
 INCLUDE_ASM(cmmMoChkDayReceive);

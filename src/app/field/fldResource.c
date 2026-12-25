@@ -11,8 +11,6 @@ s64 fldResourceSync(gfdTask *a0)
 }
 
 INCLUDE_ASM(fldResourceLoadUpdate);
-#ifdef NON_MATCHING
-// 1/12 words differ
 s64 fldResourceSyncRelease(gfdTask *a0, u64 a1)
 {
     gfdTask *pTask = (gfdTask *)a0->workData;
@@ -20,9 +18,6 @@ s64 fldResourceSyncRelease(gfdTask *a0, u64 a1)
     return fldResourceRelease(pTask, a1);
 }
 
-#else
-INCLUDE_ASM(fldResourceSyncRelease);
-#endif
 
 INCLUDE_ASM(fldResourceRelease);
 INCLUDE_ASM(bfldResrcUpdate);

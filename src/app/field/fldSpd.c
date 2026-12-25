@@ -30,8 +30,6 @@ INCLUDE_ASM(fldSpdLoadUpdate);
 INCLUDE_ASM(fldSpdInitObject);
 INCLUDE_ASM(fldSpdStartAll);
 INCLUDE_ASM(padResetTargetTaskID);
-#ifdef NON_MATCHING
-// 1/9 words differ
 bool fldSpdRequestStart(fldSpdPlayerState *player)
 {
     if (player->state != 1)
@@ -41,9 +39,6 @@ bool fldSpdRequestStart(fldSpdPlayerState *player)
     player->state = 2;
     return true;
 }
-#else
-INCLUDE_ASM(fldSpdRequestStart);
-#endif
 
 bool fldObjIsMultiple(fldCtx *ctx)
 {

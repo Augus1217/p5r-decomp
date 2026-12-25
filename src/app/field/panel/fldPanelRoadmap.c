@@ -99,8 +99,6 @@ INCLUDE_ASM(fldPanelRoadmapCheckPoint);
 INCLUDE_ASM(mapPartsDrawOT_callback);
 INCLUDE_ASM(quick_primitiveDrawOT_callback);
 INCLUDE_ASM(texdisp_primitiveDrawOT_callback);
-#ifdef NON_MATCHING
-// 5/37 words differ
 u32 *fldPanelRoadmapReleaseRefs(fldPanelRoadmapRefs *refs)
 {
     utlRefCounted2 *pRef;
@@ -157,6 +155,3 @@ u32 *fldPanelRoadmapReleaseRefs(fldPanelRoadmapRefs *refs)
     }
     return NULL;
 }
-#else
-INCLUDE_ASM(fldPanelRoadmapReleaseRefs);
-#endif

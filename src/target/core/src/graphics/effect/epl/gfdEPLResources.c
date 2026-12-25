@@ -5,8 +5,6 @@
 #include "target/core/src/kernel/gfdAsset.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
-#ifdef NON_MATCHING
-// 15/22 words differ
 gfdAsset **gfdEPLMaterialCreate(gfdAsset *pAsset)
 {
     gfdAsset **pMaterial = (gfdAsset **)gfdChipAllocCore(16);
@@ -17,9 +15,6 @@ gfdAsset **gfdEPLMaterialCreate(gfdAsset *pAsset)
     return pMaterial;
 }
 
-#else
-INCLUDE_ASM(gfdEPLMaterialCreate);
-#endif
 
 void gfdEPLMaterialRelease(gfdAsset **a1)
 {

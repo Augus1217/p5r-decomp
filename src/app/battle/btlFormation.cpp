@@ -7,8 +7,6 @@
 #include "target/ps3/src/job/gfdThreadJob.h"
 #include "target/ps3/src/device/gfdDeviceJob.h"
 
-#ifdef NON_MATCHING
-// 2/25 words differ
 btl::Formation::Formation()
 {
     *reinterpret_cast<u16 *>(m_unk9) = 256;
@@ -18,9 +16,6 @@ btl::Formation::Formation()
     field_15c10.slotId = 0xFFFFFFFF;
     field_15c10.isActive = 0;
 }
-#else
-INCLUDE_ASM(_ZN3btl9FormationC1Ev);
-#endif
 
 INCLUDE_ASM(_ZN3btl9FormationD1Ev);
 INCLUDE_ASM(_ZN3btl9FormationD0Ev);

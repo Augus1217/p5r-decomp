@@ -164,16 +164,11 @@ INCLUDE_ASM(fldLocalCheckUmbrellaFlag);
 INCLUDE_ASM(fclCmbMisc_SetAccidentUp);
 INCLUDE_ASM(fldLocalCheckLockFlag_0);
 INCLUDE_ASM(fldLocalSetSixSenseUsing);
-#ifdef NON_MATCHING
-// 7/7 words differ
 bool fldLocalCheckResChgFlag(void)
 {
     return datGetFlag(171);
 }
 
-#else
-INCLUDE_ASM(fldLocalCheckResChgFlag);
-#endif
 
 INCLUDE_ASM(fldLocalCheckStateHitEnable);
 INCLUDE_ASM(fldLocalCheckStateHitBlock);
@@ -258,16 +253,11 @@ INCLUDE_ASM(fldLocalSetFlag_0);
 INCLUDE_ASM(fldLocalClearGlobalFlags);
 INCLUDE_ASM(fldLocalCheckLocalSaveFlag);
 INCLUDE_ASM(fldLocalSetCount);
-#ifdef NON_MATCHING
-// 1/6 words differ
 s32 fldLocalGetSaveCount(void)
 {
     return datGlobalGetLocalSave()->count;
 }
 
-#else
-INCLUDE_ASM(fldLocalGetSaveCount);
-#endif
 
 INCLUDE_ASM(fldLocalSetPercent);
 s32 fldLocalGetSavePercent(void)

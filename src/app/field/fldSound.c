@@ -32,8 +32,6 @@ INCLUDE_ASM(fldSoundPlayCue);
 INCLUDE_ASM(fldSoundStop_0);
 INCLUDE_ASM(fldSoundSetPause);
 INCLUDE_ASM(fldSoundPlayVoiceIfIdle);
-#ifdef NON_MATCHING
-// 8/15 words differ
 void fldSoundPlaySubVoiceIfIdle(u32 a0)
 {
     if (soundAppPlayerGetTime(2) & 1)
@@ -42,9 +40,6 @@ void fldSoundPlaySubVoiceIfIdle(u32 a0)
     }
     soundAppPlayerPlayVoice(2, a0);
 }
-#else
-INCLUDE_ASM(fldSoundPlaySubVoiceIfIdle);
-#endif
 
 INCLUDE_ASM(fldIdGetLookupValue);
 INCLUDE_ASM(fldSoundNoop);

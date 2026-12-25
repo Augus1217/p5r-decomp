@@ -9,8 +9,6 @@
 
 INCLUDE_ASM(evtCtrlFadeUpdateTask);
 INCLUDE_ASM(evtCtrlRenderFadeOT_func);
-#ifdef NON_MATCHING
-// 39/43 words differ
 void evtCtrlRenderScnShotOT_func(void *a_pData, void *a_pUserData)
 {
     u32 prio;
@@ -28,8 +26,5 @@ void evtCtrlRenderScnShotOT_func(void *a_pData, void *a_pUserData)
     gfdPrimRectangle2D(prio, (gfdRGBA *)a_pUserData, &rect, 0.0f);
     gfdMemFree(a_pUserData);
 }
-#else
-INCLUDE_ASM(evtCtrlRenderScnShotOT_func);
-#endif
 
 INCLUDE_ASM(evtCtrlPfxUpdateTask);

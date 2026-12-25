@@ -139,14 +139,9 @@ bool gfdCullTestFrustumBox(gfdCullFrustumPlanes *a0, s64 a1)
 INCLUDE_ASM(gfdCullTestFrustumBox);
 #endif
 
-#ifdef NON_MATCHING
-// 1/13 words differ
 s64 gfdCmbCellAllocate(void)
 {
     gfdMemAllocCore_ret_t *pCell = gfdMemAllocCore(1120);
     gfdDevMemSetZero(pCell, 1120);
     return (s64)pCell;
 }
-#else
-INCLUDE_ASM(gfdCmbCellAllocate);
-#endif

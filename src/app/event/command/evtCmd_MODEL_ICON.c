@@ -7,8 +7,6 @@ INCLUDE_ASM(evtCommandUpdate_MODEL_ICON);
 INCLUDE_ASM(evtNoOpHook);
 INCLUDE_ASM(evtStateClear);
 
-#ifdef NON_MATCHING
-// 4/27 words differ
 u32 evtParamLoadIds(evtLoadIdsCtx *a0, void *a1, u8 a2)
 {
     u32 *pRec = a0->pRec;
@@ -20,9 +18,6 @@ u32 evtParamLoadIds(evtLoadIdsCtx *a0, void *a1, u8 a2)
     return mode;
 }
 
-#else
-INCLUDE_ASM(evtParamLoadIds);
-#endif
 
 void evtLocalOutputUInt32(void *a0, evtOutputCommand *a1, u8 a2)
 {

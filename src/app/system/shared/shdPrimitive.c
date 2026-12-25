@@ -27,8 +27,6 @@ INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveOT_func);
 INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4_native);
 INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4);
 INCLUDE_ASM(shdIm2DRenderIndexedPrimitiveG4OT_func);
-#ifdef NON_MATCHING
-// 15/18 words differ
 void shdAlphaMask_BeforeClear(void)
 {
     gfdRenderStateSet(drawTaskCurrentPrio(), 9, 1);
@@ -36,9 +34,6 @@ void shdAlphaMask_BeforeClear(void)
     gfdRenderSetBlendFunc(drawTaskCurrentPrio(), 0, 1, 1, 0);
 }
 
-#else
-INCLUDE_ASM(shdAlphaMask_BeforeClear);
-#endif
 
 INCLUDE_ASM(shdAlphaMask_BeforeMask);
 void shdAlphaMask_DrawTexAlpha(void)
@@ -53,8 +48,6 @@ void shdAlphaMask_BeforeMain(void)
     gfdRenderSetBlendFunc(drawTaskCurrentPrio(), 8, 9, 0, 1);
 }
 
-#ifdef NON_MATCHING
-// 15/18 words differ
 void shdAlphaMask_AfterMain(void)
 {
     gfdRenderStateSet(drawTaskCurrentPrio(), 32, 15);
@@ -62,12 +55,7 @@ void shdAlphaMask_AfterMain(void)
     gfdRenderSetBlendFunc(drawTaskCurrentPrio(), 4, 5, 4, 5);
 }
 
-#else
-INCLUDE_ASM(shdAlphaMask_AfterMain);
-#endif
 
-#ifdef NON_MATCHING
-// 15/18 words differ
 void shdZMask_BeforeMask(void)
 {
     gfdRenderStateSet(drawTaskCurrentPrio(), 3, 1);
@@ -75,13 +63,8 @@ void shdZMask_BeforeMask(void)
     gfdRenderStateSet(drawTaskCurrentPrio(), 6, 7);
 }
 
-#else
-INCLUDE_ASM(shdZMask_BeforeMask);
-#endif
 
 INCLUDE_ASM(shdZMask_BeforeMain);
-#ifdef NON_MATCHING
-// 14/18 words differ
 void shdZMask_AfterMain(void)
 {
     gfdRenderStateSet(drawTaskCurrentPrio(), 1, 1);
@@ -89,12 +72,7 @@ void shdZMask_AfterMain(void)
     gfdRenderStateSet(drawTaskCurrentPrio(), 6, 2);
 }
 
-#else
-INCLUDE_ASM(shdZMask_AfterMain);
-#endif
 
-#ifdef NON_MATCHING
-// 16/18 words differ
 void shdPrimitiveResetRenderState(void)
 {
     gfdRenderStateSet(drawTaskCurrentPrio(), 1, 1);
@@ -102,9 +80,6 @@ void shdPrimitiveResetRenderState(void)
     gfdRenderStateSet(drawTaskCurrentPrio(), 6, 7);
 }
 
-#else
-INCLUDE_ASM(shdPrimitiveResetRenderState);
-#endif
 
 INCLUDE_ASM(shdStencilTest_BeforeTest);
 void shdStencilTest_BeforeMain(void)

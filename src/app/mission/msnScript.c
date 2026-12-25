@@ -51,8 +51,6 @@ s32 msnScript_MISSION_COMPLETE_EFFECT()
 INCLUDE_ASM(msnScript_MISSION_COMPLETE_EFFECT);
 #endif
 
-#ifdef NON_MATCHING
-// 1/25 words differ
 s32 fldScript_FLD_MISSION_WINDOW(void)
 {
     s32 a = scrGetIntPara(0);
@@ -71,6 +69,3 @@ s32 fldScript_FLD_MISSION_WINDOW(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldScript_FLD_MISSION_WINDOW);
-#endif

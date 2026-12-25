@@ -52,8 +52,6 @@ s32 gfdEPLPolygonCircleHoopStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleHo
 
 INCLUDE_ASM(gfdEPLPolygonCircleCreate);
 INCLUDE_ASM(gfdEPLPolygonCircleAlloc);
-#ifdef NON_MATCHING
-// 3/22 words differ
 void gfdEPLPolygonCircleRelease(gfdEPLPolygonCircle *pPolyCircle)
 {
     if (pPolyCircle->jobData != NULL) {
@@ -70,9 +68,6 @@ void gfdEPLPolygonCircleRelease(gfdEPLPolygonCircle *pPolyCircle)
     gfdMemFree(pPolyCircle);
 }
 
-#else
-INCLUDE_ASM(gfdEPLPolygonCircleRelease);
-#endif
 
 INCLUDE_ASM(gfdEPLPolygonCircleClone);
 INCLUDE_ASM(gfdEPLPolygonCircleUpdate);

@@ -46,8 +46,6 @@ s64 cmmCommand_CHAT_SET_SEL(void)
 INCLUDE_ASM(cmmCommand_CHAT_SET_SEL);
 #endif
 
-#ifdef NON_MATCHING
-// 26/37 words differ
 s64 cmmCommand_CHAT_GET_SEL(void)
 {
     u32 id;
@@ -82,9 +80,6 @@ s64 cmmCommand_CHAT_GET_SEL(void)
     scrSetIntReturnValue(result);
     return 1;
 }
-#else
-INCLUDE_ASM(cmmCommand_CHAT_GET_SEL);
-#endif
 
 INCLUDE_ASM(cmmCommand_CHAT_WAIT_PAD);
 s64 cmmCommand_CHAT_SEL_LINE(void)

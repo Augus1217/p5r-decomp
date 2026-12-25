@@ -51,8 +51,6 @@ INCLUDE_ASM(killSplashUpdate);
 INCLUDE_ASM(killOutUpdate);
 INCLUDE_ASM(killSyncUpdate);
 INCLUDE_ASM(fldEnemyEncountCreatePanel);
-#ifdef NON_MATCHING
-// 8/15 words differ
 char fldEnemyEncountWaitUpdate(fldEnemyEncountWait *a0)
 {
     char result = fldLocalCheckTaskRun((gfdTask *)a0->pTask, a0->taskId);
@@ -60,9 +58,6 @@ char fldEnemyEncountWaitUpdate(fldEnemyEncountWait *a0)
         a0->state = 36;
     return result;
 }
-#else
-INCLUDE_ASM(fldEnemyEncountWaitUpdate);
-#endif
 
 INCLUDE_ASM(fldEnemyEncountStartBattleCamera);
 INCLUDE_ASM(fldEnemyEncountBattleSyncUpdate);

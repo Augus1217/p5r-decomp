@@ -47,8 +47,6 @@ bool appSaveDataCalendar::Load()
     return false;
 }
 
-#ifdef NON_MATCHING
-// 1/14 words differ
 bool appSaveDataCalendar::Process()
 {
     datGlobalCalendarBlob *blob = (datGlobalCalendarBlob *)m_pBuffer;
@@ -61,6 +59,3 @@ bool appSaveDataCalendar::Process()
     return 1;
 }
 
-#else
-INCLUDE_ASM(_ZN19appSaveDataCalendar7ProcessEv);
-#endif

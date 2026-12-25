@@ -36,8 +36,6 @@ INCLUDE_ASM(gfdEPLRender);
 INCLUDE_ASM(gfdEPLReset);
 INCLUDE_ASM(gfdEPLSetVisible);
 INCLUDE_ASM(gfdEPLIsVisible);
-#ifdef NON_MATCHING
-// 3/4 words differ
 void gfdEPLSetCulled(gfdEPLCullFlags *a0, bool a1)
 {
     if (a1 & 1) {
@@ -47,9 +45,6 @@ void gfdEPLSetCulled(gfdEPLCullFlags *a0, bool a1)
     }
 }
 
-#else
-INCLUDE_ASM(gfdEPLSetCulled);
-#endif
 
 INCLUDE_ASM(gfdEPLSetRealTime);
 s32 gfdEPLIsRealTime(gfdEPLParam *a0)

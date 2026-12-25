@@ -113,22 +113,10 @@ btl::event::CutsceneCmd_Fld_objLoad::CutsceneCmd_Fld_objLoad()
 
 #endif
 
-#ifdef NON_MATCHING
-// 33/49 words differ
 btl::event::CutsceneCmd_Fld_objLoad::~CutsceneCmd_Fld_objLoad()
 {
 }
 
-#else
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoadD1Ev);
-#endif
-
-#ifdef NON_MATCHING
-// 1/1 words differ
-// D0 is emitted with the D1 definition
-#else
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoadD0Ev);
-#endif
 
 void btl::event::CutsceneCmd_Fld_objLoad::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
@@ -152,8 +140,6 @@ s64 btl::event::CutsceneCmd_Fld_objLoad::Load()
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad4LoadEv);
 #endif
 
-#ifdef NON_MATCHING
-// 2/40 words differ
 bool btl::event::CutsceneCmd_Fld_objLoad::IsReady() const
 {
     appResrcUnit *pRes = m_pPackage->m_pResrcUnit;
@@ -172,31 +158,6 @@ bool btl::event::CutsceneCmd_Fld_objLoad::IsReady() const
     return true;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/40 words differ
-bool btl::event::CutsceneCmd_Fld_objLoad::IsReady() const
-{
-    appResrcUnit *pRes = m_pPackage->m_pResrcUnit;
-    if ((pRes->stat & 1) == 0)
-    {
-        return false;
-    }
-    gfdMesh *pMesh = appResrcGetMesh(pRes);
-    if (pMesh)
-    {
-        gfdMeshClearGeometryFlags(pMesh, 0x2000000);
-        gfdMeshSetStencilTestEnable(pMesh, true);
-        gfdMeshSetStencilOp(pMesh, 0, 0, 2);
-        gfdMeshSetStencilFunc(pMesh, 7, 102, 255);
-    }
-    return true;
-}
-#else
-INCLUDE_ASM(_ZNK3btl5event23CutsceneCmd_Fld_objLoad7IsReadyEv);
-#endif
-
-#endif
 
 void btl::event::CutsceneCmd_Fld_objLoad::Reset(btl::event::CutsceneCmdPackage *a0)
 {
@@ -233,25 +194,11 @@ btl::event::CutsceneCmd_Env_fadeOut::CutsceneCmd_Env_fadeOut()
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutC1Ev);
 #endif
 
-#ifdef NON_MATCHING
-// 33/49 words differ
 btl::event::CutsceneCmd_Env_fadeOut::~CutsceneCmd_Env_fadeOut()
 {
 }
 
-#else
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutD1Ev);
-#endif
 
-#ifdef NON_MATCHING
-// 1/1 words differ
-// D0 is emitted with the D1 definition
-#else
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutD0Ev);
-#endif
-
-#ifdef NON_MATCHING
-// 4/31 words differ
 void btl::event::CutsceneCmd_Env_fadeOut::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     u8 flag;
@@ -262,9 +209,6 @@ void btl::event::CutsceneCmd_Env_fadeOut::Read(void *&a_pData, const btl::event:
     btl::event::CutsceneDataReader::Read8BitData(a_pData, &flag, 1, 1);
     m_FadeFlag = flag;
 }
-#else
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOut4ReadERPvPKNS0_18CutsceneDataHeaderE);
-#endif
 
 void btl::event::CutsceneCmd_Env_fadeOut::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
 {

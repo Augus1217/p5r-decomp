@@ -32,17 +32,12 @@ INCLUDE_ASM(fldLocalLoadResrc);
 INCLUDE_ASM(fldLocalSetEnvIndex);
 INCLUDE_ASM(fldLocalUpdateDarkZoneLight);
 INCLUDE_ASM(fldLocalSyncBGSetup);
-#ifdef NON_MATCHING
-// 4/5 words differ
 void fldLocalSetFlag(fldFlagObj *a0, bool a1)
 {
     bool enable = a1 & 1;
 
     a0->flags = (a0->flags & ~0x2000000000LL) | (enable ? 0x2000000000LL : 0);
 }
-#else
-INCLUDE_ASM(fldLocalSetFlag);
-#endif
 
 INCLUDE_ASM(fldLocalCheckStateFlag_0);
 INCLUDE_ASM(fldLocalGetTaskState);

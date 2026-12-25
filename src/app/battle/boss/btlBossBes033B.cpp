@@ -38,8 +38,6 @@ INCLUDE_ASM(_ZN14btlBossBes033B14CreateCutsceneEP22btlBossCutsceneArg_tag);
 INCLUDE_ASM(_ZN14btlBossBes033B11ApplyDamageEP20btlBossDamageArg_taglP20btlBossActionArg_tag);
 INCLUDE_ASM(_ZN14btlBossBes033B13IsTargetEnemyElP20btlBossActionArg_tag);
 INCLUDE_ASM(_ZN14btlBossBes033B15AreTargetsValidEP26btlBossTargetsValidArg_tag);
-#ifdef NON_MATCHING
-// 36/51 words differ
 __attribute__((gnu_inline)) inline btl::Boss::~Boss()
 {
 }
@@ -48,9 +46,6 @@ btlBossBes033B::~btlBossBes033B()
 {
 }
 
-#else
-INCLUDE_ASM(_ZN14btlBossBes033BD0Ev);
-#endif
 
 INCLUDE_ASM(_ZN14btlBossBes033B7GetFlagEv);
 INCLUDE_ASM(_ZN14btlBossBes033B8GetStateEv);

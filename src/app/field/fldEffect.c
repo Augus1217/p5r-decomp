@@ -8,20 +8,13 @@ INCLUDE_ASM(fldEPLCreateClone);
 INCLUDE_ASM(fldEPLCreateRefer);
 INCLUDE_ASM(fldEPLStart);
 INCLUDE_ASM(fldEPLTaskStopUpdate);
-#ifdef NON_MATCHING
-// 2/5 words differ
 s64 fldEPLRelease(gfdTask *result)
 {
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)result->workData;
     pWork->flags |= 4;
     return (s64)result;
 }
-#else
-INCLUDE_ASM(fldEPLRelease);
-#endif
 
-#ifdef NON_MATCHING
-// 2/8 words differ
 s64 fldEPLFadeIn(gfdTask *result, f32 a1)
 {
     fldEPLUpdateWork *pWork = (fldEPLUpdateWork *)result->workData;
@@ -33,9 +26,6 @@ s64 fldEPLFadeIn(gfdTask *result, f32 a1)
     }
     return (s64)result;
 }
-#else
-INCLUDE_ASM(fldEPLFadeIn);
-#endif
 
 INCLUDE_ASM(fldEPLEnd);
 #ifdef NON_MATCHING

@@ -51,8 +51,6 @@ u32 *cmpDrawSceneReleaseAll(u32 **a1)
 INCLUDE_ASM(cmpDrawSceneReleaseAll);
 #endif
 
-#ifdef NON_MATCHING
-// 42/45 words differ
 s64 cmpDrawObjectReleaseRefs(cmpStatusMenuObject *a0)
 {
     a0->pVtable = (s64)&cmpDrawVtablePtr[2];
@@ -78,8 +76,5 @@ s64 cmpDrawObjectReleaseRefs(cmpStatusMenuObject *a0)
     return ((s64 (*)(cmpStatusMenuAllocator *, cmpStatusMenuObject *))(&a0->pAllocator->pVtable->pFunc)[0])(a0->pAllocator, a0);
 }
 
-#else
-INCLUDE_ASM(cmpDrawObjectReleaseRefs);
-#endif
 
 INCLUDE_ASM(cmpDrawGetClassInfo);

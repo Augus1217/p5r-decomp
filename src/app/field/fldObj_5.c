@@ -3,8 +3,6 @@
 
 INCLUDE_ASM(fldObjUpdateVisibility);
 INCLUDE_ASM(fldObjSetFlagById);
-#ifdef NON_MATCHING
-// 6/7 words differ
 void fldCtxSetDrawEnabled(fldCtxDrawFlags *a0, bool a1)
 {
     s32 flags = a0->drawFlags & ~8;
@@ -15,12 +13,7 @@ void fldCtxSetDrawEnabled(fldCtxDrawFlags *a0, bool a1)
         a0->drawFlags = flags | 8;
     }
 }
-#else
-INCLUDE_ASM(fldCtxSetDrawEnabled);
-#endif
 
-#ifdef NON_MATCHING
-// 3/4 words differ
 void fldCtxSetBit40(fldCtxFlags *a0, bool a1)
 {
     s32 flags = a0->flags;
@@ -28,15 +21,10 @@ void fldCtxSetBit40(fldCtxFlags *a0, bool a1)
 
     a0->flags = (flags & ~0x40) | bit;
 }
-#else
-INCLUDE_ASM(fldCtxSetBit40);
-#endif
 
 INCLUDE_ASM(fldSpdInitRandomOffsetAll);
 INCLUDE_ASM(fldSpdInitRandomOffset);
 INCLUDE_ASM(fldObjSetBit8);
-#ifdef NON_MATCHING
-// 7/8 words differ
 void fldObjSetShown(u32 *a0, bool a1)
 {
     if (a0 != NULL) {
@@ -46,9 +34,6 @@ void fldObjSetShown(u32 *a0, bool a1)
         *a0 = (flags & ~4) | bit;
     }
 }
-#else
-INCLUDE_ASM(fldObjSetShown);
-#endif
 
 #ifdef NON_MATCHING
 // 3/5 words differ

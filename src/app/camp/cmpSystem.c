@@ -6,8 +6,6 @@
 #include "app/utility/utlTableInfo.h"
 #include "target/core/src/kernel/gfdTask.h"
 
-#ifdef NON_MATCHING
-// 6/21 words differ
 s32 cmpUpdateForceCampSystem(_cmpSeqBase_t *a1)
 {
     cmpMiscChgToTop();
@@ -15,9 +13,6 @@ s32 cmpUpdateForceCampSystem(_cmpSeqBase_t *a1)
     cmpSeqBaseUpdateRate(&a1[3], a1[3].sTime - a1[3].timer);
     return cmpSeqBaseUpdateRate(&a1[4], a1[4].sTime - a1[4].timer);
 }
-#else
-INCLUDE_ASM(cmpUpdateForceCampSystem);
-#endif
 
 #ifdef NON_MATCHING
 // 8/18 words differ

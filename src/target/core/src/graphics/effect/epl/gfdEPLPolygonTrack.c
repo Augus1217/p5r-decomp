@@ -17,8 +17,6 @@ gfdEPLPolygonTrack *gfdEPLPolygonTrackCreate(u32 type, void *pParams)
 }
 
 INCLUDE_ASM(gfdEPLPolygonTrackAlloc);
-#ifdef NON_MATCHING
-// 3/26 words differ
 void gfdEPLPolygonTrackRelease(gfdEPLPolygonTrack *pPolyTrack)
 {
     if (pPolyTrack->jobData != NULL)
@@ -37,9 +35,6 @@ void gfdEPLPolygonTrackRelease(gfdEPLPolygonTrack *pPolyTrack)
     gfdEPLParameterRelease(pPolyTrack->params);
     gfdMemFree(pPolyTrack);
 }
-#else
-INCLUDE_ASM(gfdEPLPolygonTrackRelease);
-#endif
 
 INCLUDE_ASM(gfdEPLPolygonTrackClone);
 INCLUDE_ASM(gfdEPLPolygonTrackUpdate);

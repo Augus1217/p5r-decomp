@@ -61,8 +61,6 @@ s64 cldFadeDraw(s64 a0, cldFadeDrawState *a1)
 INCLUDE_ASM(cldFadeDraw);
 #endif
 
-#ifdef NON_MATCHING
-// 34/39 words differ
 void cldSetDrawRenderState(void)
 {
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 1, 0);
@@ -75,6 +73,3 @@ void cldSetDrawRenderState(void)
     gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
 }
 
-#else
-INCLUDE_ASM(cldSetDrawRenderState);
-#endif

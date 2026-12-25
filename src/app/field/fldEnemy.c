@@ -31,8 +31,6 @@ INCLUDE_ASM(fldEnemySetInOutState);
 INCLUDE_ASM(fldEnemyCheckSummon);
 INCLUDE_ASM(fldEnemyResetState);
 INCLUDE_ASM(fldEnemySetInOut);
-#ifdef NON_MATCHING
-// 5/6 words differ
 void fldEnemySetOrnament(fldEnemyObj *a0, bool a1)
 {
     u32 flags = (u16)a0->flags & 0xFDFF;
@@ -43,19 +41,11 @@ void fldEnemySetOrnament(fldEnemyObj *a0, bool a1)
     }
     a0->flags = flags | bit;
 }
-#else
-INCLUDE_ASM(fldEnemySetOrnament);
-#endif
 
-#ifdef NON_MATCHING
-// 1/3 words differ
 bool fldEnemyCheckKillFlag(fldEnemyFlagUnit *a0)
 {
     return (a0->flags >> 1) & 1;
 }
-#else
-INCLUDE_ASM(fldEnemyCheckKillFlag);
-#endif
 
 INCLUDE_ASM(fldEnemyHideNearSymbol);
 INCLUDE_ASM(fldEnemyCheckSight);

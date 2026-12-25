@@ -9,8 +9,6 @@
 INCLUDE_ASM(mdlSelectCreateTask);
 INCLUDE_ASM(mdlSelectJobUpdate);
 INCLUDE_ASM(itfTaskFreeWork);
-#ifdef NON_MATCHING
-// 1/124 words differ
 void itfObjectsRelease(itfSceneObjects *pObjects)
 {
     gfdScene *pScene = (gfdScene *)gfdRenderGetState(0);
@@ -117,9 +115,6 @@ void itfObjectsRelease(itfSceneObjects *pObjects)
         pObjects->pTexture = 0;
     }
 }
-#else
-INCLUDE_ASM(itfObjectsRelease);
-#endif
 
 INCLUDE_ASM(itfSelectTaskSetFlag);
 INCLUDE_ASM(itfSelectTaskIsReady);

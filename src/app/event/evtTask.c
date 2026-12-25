@@ -33,16 +33,11 @@ s64 cmmCommand_CALL_EVENT_TEST()
 INCLUDE_ASM(cmmCommand_CALL_EVENT_PREPARE);
 INCLUDE_ASM(evtTaskCheckEventInTable);
 INCLUDE_ASM(evtTaskIsActive);
-#ifdef NON_MATCHING
-// 9/9 words differ
 bool evtTaskGetFlag(void)
 {
     return datGetFlag(0x5000010E);
 }
 
-#else
-INCLUDE_ASM(evtTaskGetFlag);
-#endif
 
 INCLUDE_ASM(evtTaskSetViewerIds);
 INCLUDE_ASM(evtTaskGetViewerIds);

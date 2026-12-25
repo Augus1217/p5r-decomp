@@ -11,16 +11,11 @@ utlListNodeWork_s *utlListGetNodeTail(utlListWork_s *a0)
     return a0->m_pTail;
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
 s32 utlListGetNodeNum(utlListWork_s *a0)
 {
     return a0->m_NodeNum;
 }
 
-#else
-INCLUDE_ASM(utlListGetNodeNum);
-#endif
 
 utlListNodeWork_s *utlListNodeGetPrev(utlListNodeWork_s *a_pNode)
 {

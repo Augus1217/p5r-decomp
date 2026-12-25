@@ -143,8 +143,6 @@ s32 avoidExit(fldPartyUnitAttach *a0)
 INCLUDE_ASM(avoidTrans);
 INCLUDE_ASM(fldPartyFadeOutStart);
 INCLUDE_ASM(fldPartyFadeOutUpdate);
-#ifdef NON_MATCHING
-// 1/21 words differ
 s32 fldPartyColorShow(fldPartyColorUnit *a0)
 {
     gfdRGBA rgba;
@@ -157,9 +155,6 @@ s32 fldPartyColorShow(fldPartyColorUnit *a0)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldPartyColorShow);
-#endif
 
 INCLUDE_ASM(fldPartyStopTrans);
 INCLUDE_ASM(hideEntry);
@@ -168,8 +163,6 @@ INCLUDE_ASM(fldPartyRepopEntry);
 INCLUDE_ASM(fldPartyGetState);
 INCLUDE_ASM(fldPartyFadeInStart);
 INCLUDE_ASM(fldPartyFadeInUpdate);
-#ifdef NON_MATCHING
-// 1/21 words differ
 s32 fldPartyFadeInEnd(fldPartyFadeInUnit *a0)
 {
     gfdRGBA rgba;
@@ -182,9 +175,6 @@ s32 fldPartyFadeInEnd(fldPartyFadeInUnit *a0)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldPartyFadeInEnd);
-#endif
 
 INCLUDE_ASM(fldPartyCheckThreshold);
 INCLUDE_ASM(fldPartySetupSearchBC);

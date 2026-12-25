@@ -103,8 +103,6 @@ s64 fclScript_DARTS_WIPE_TIMER_CHECK(void)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 1/20 words differ
 s32 fclScript_DARTS_WIPE_START_FADE_IN(void)
 {
     s32 mode = scrGetIntPara(0);
@@ -123,9 +121,6 @@ s32 fclScript_DARTS_WIPE_START_FADE_IN(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fclScript_DARTS_WIPE_START_FADE_IN);
-#endif
 
 #ifdef NON_MATCHING
 // 17/17 words differ

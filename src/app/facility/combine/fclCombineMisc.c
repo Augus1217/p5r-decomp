@@ -90,15 +90,10 @@ INCLUDE_ASM(fclCmbMiscGetSuggestId);
 INCLUDE_ASM(fclCmbMiscGetPersonaIdCount);
 INCLUDE_ASM(fclCmbMiscGetPersonaId);
 INCLUDE_ASM(fclCmbMiscFindReadyPersona);
-#ifdef NON_MATCHING
-// 1/3 words differ
 void fclCmbMiscSetCounter(s32 value)
 {
     datSetCounter(247, value);
 }
-#else
-INCLUDE_ASM(fclCmbMiscSetCounter);
-#endif
 
 INCLUDE_ASM(fclCmbMiscGetCombineGlobal);
 INCLUDE_ASM(fclCmbMiscGetPersonaCreateValue);

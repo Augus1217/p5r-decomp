@@ -5,8 +5,6 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(datGlobalChallengeInit);
-#ifdef NON_MATCHING
-// 4/16 words differ
 void datGlobalSetChallengeMax(u32 a1, u32 a2)
 {
     if (a1 <= 15)
@@ -20,9 +18,6 @@ void datGlobalSetChallengeMax(u32 a1, u32 a2)
         }
     }
 }
-#else
-INCLUDE_ASM(datGlobalSetChallengeMax);
-#endif
 
 u32 datGlobalGetChallengeValue(u32 id)
 {

@@ -12,25 +12,15 @@ INCLUDE_ASM(cmpDrawStatusPanel);
 INCLUDE_ASM(cmpApplyStatusParamsByMode);
 INCLUDE_ASM(cmpStatusPanelUpdate);
 INCLUDE_ASM(cmpStatusPanelDrawSubmit);
-#ifdef NON_MATCHING
-// 1/3 words differ
 u32 cmpStructGetFlagBit1(cmpConfigKeyMenuWork *a0)
 {
     return (a0->flags >> 1) & 1;
 }
-#else
-INCLUDE_ASM(cmpStructGetFlagBit1);
-#endif
 
-#ifdef NON_MATCHING
-// 1/3 words differ
 u32 cmpStructGetFlagBit2(cmpConfigKeyMenuWork *a0)
 {
     return (a0->flags >> 2) & 1;
 }
-#else
-INCLUDE_ASM(cmpStructGetFlagBit2);
-#endif
 
 s64 cmpDrawStatusPanelEntry(void *a1, cmpStatusPanel *a2)
 {

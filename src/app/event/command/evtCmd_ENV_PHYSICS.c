@@ -32,8 +32,6 @@ s64 evtEnvPhysicsSyncActive(s64 a0, evtEnvSyncTarget *a1)
     return result;
 }
 
-#ifdef NON_MATCHING
-// 3/14 words differ
 void evtParamReadUInt32(evtParamReadTarget *a0, void *a1, u8 a2)
 {
     u32 *pTarget = a0->pTarget;
@@ -42,9 +40,6 @@ void evtParamReadUInt32(evtParamReadTarget *a0, void *a1, u8 a2)
     *pTarget = value;
 }
 
-#else
-INCLUDE_ASM(evtParamReadUInt32);
-#endif
 
 void evtParamWriteUInt32(void *a0, evtParamWriteUInt32Target *a1, u8 a2)
 {

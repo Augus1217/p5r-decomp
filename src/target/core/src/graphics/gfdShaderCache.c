@@ -114,13 +114,8 @@ void gfdShaderCachePrefetchVertex(gfdShaderVertex *pShaderVp)
 }
 
 INCLUDE_ASM(gfdShaderFragmentPrefetch);
-#ifdef NON_MATCHING
-// 10/10 words differ
 s32 gfdShaderCacheEntryPrefetch(gfdShaderCacheEntry *a0)
 {
     a0->flags |= 1;
     return gfdAtomicIncrement(&a0->refCount);
 }
-#else
-INCLUDE_ASM(gfdShaderCacheEntryPrefetch);
-#endif

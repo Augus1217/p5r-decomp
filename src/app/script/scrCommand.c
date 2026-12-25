@@ -11,8 +11,6 @@ INCLUDE_ASM(scrCommand_BGENV_SE_FADEOUT);
 INCLUDE_ASM(scrCommand_BGENV_SE_STOP);
 INCLUDE_ASM(scrCommand_BGENV_SE_CHECK);
 
-#ifdef NON_MATCHING
-// 2/18 words differ
 s64 scrCommand_BGENV_LINE_SE_PLAY(void)
 {
     s32 id = scrGetIntPara(0);
@@ -27,9 +25,6 @@ s64 scrCommand_BGENV_LINE_SE_PLAY(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(scrCommand_BGENV_LINE_SE_PLAY);
-#endif
 
 INCLUDE_ASM(scrCommand_BGENV_LINE_SE_FADEOUT);
 INCLUDE_ASM(scrCommand_BGENV_LINE_SE_STOP);

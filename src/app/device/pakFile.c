@@ -10,16 +10,11 @@ INCLUDE_ASM(freePakFile);
 INCLUDE_ASM(pakFileBattleLoadFlagSet);
 INCLUDE_ASM(pakFileBattleLoadFlagClear);
 INCLUDE_ASM(readReqPakFile);
-#ifdef NON_MATCHING
-// 1/3 words differ
 s64 pakFileRequestOpenDefault(s64 a1, s64 a2)
 {
     return pakFileRequestOpen(a1, a2, 0xFFFFFFFF, 0xFFFFFFFF);
 }
 
-#else
-INCLUDE_ASM(pakFileRequestOpenDefault);
-#endif
 
 INCLUDE_ASM(pakFileRequestOpen);
 s32 readCheckPakFile(soundWidgetPakFile *a0)

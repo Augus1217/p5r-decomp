@@ -89,16 +89,11 @@ void gfdStreamReadScalar(gfdStream *a1, f32 *a2)
     *a2 = gfdStreamReadFloat(a1);
 }
 
-#ifdef NON_MATCHING
-// 4/7 words differ
 s32 gfdStreamWriteScalar(gfdStream *a1, f32 *a2)
 {
     return gfdStreamWriteFloat(a1, *a2);
 }
 
-#else
-INCLUDE_ASM(gfdStreamWriteScalar);
-#endif
 
 f32 gfdFloatAbsDiff(f32 *a, f32 *b)
 {
@@ -123,16 +118,11 @@ void gfdStreamReadFloatOut(gfdStream *a1, f32 *a2)
     *a2 = gfdStreamReadFloat(a1);
 }
 
-#ifdef NON_MATCHING
-// 4/7 words differ
 s32 gfdStreamWriteFloatOut(gfdStream *a1, f32 *a2)
 {
     return gfdStreamWriteFloat(a1, *a2);
 }
 
-#else
-INCLUDE_ASM(gfdStreamWriteFloatOut);
-#endif
 
 f32 gfdFloatAbsDelta(f32 *a, f32 *b)
 {
@@ -156,8 +146,6 @@ f32 gfdVec3EqualDist(gfdVec3Key *a, gfdVec3Key *b)
 }
 
 INCLUDE_ASM(gfdEaseUpdate);
-#ifdef NON_MATCHING
-// 5/15 words differ
 s32 gfdStreamReadFlaggedFloat(gfdStream *a1, gfdAnimationShape *a2)
 {
     a2->weight = gfdStreamReadFloat(a1);
@@ -166,9 +154,6 @@ s32 gfdStreamReadFlaggedFloat(gfdStream *a1, gfdAnimationShape *a2)
     return flags;
 }
 
-#else
-INCLUDE_ASM(gfdStreamReadFlaggedFloat);
-#endif
 
 INCLUDE_ASM(gfdStreamWriteFlaggedFloat);
 INCLUDE_ASM(gfdFloatDist);
@@ -184,16 +169,11 @@ s64 gfdStreamWriteFloats(gfdStream *a1, f32 *a2)
     return sum;
 }
 
-#ifdef NON_MATCHING
-// 4/5 words differ
 f32 gfdGetFloatMax(void)
 {
     return 3.4028231e38f;
 }
 
-#else
-INCLUDE_ASM(gfdGetFloatMax);
-#endif
 
 s64 gfdMemCopyRecord(s64 a1, s64 a2)
 {

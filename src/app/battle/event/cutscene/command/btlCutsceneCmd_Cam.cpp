@@ -10,45 +10,10 @@ btl::event::CutsceneCmd_Cam::CutsceneCmd_Cam()
     m_type = 9;
 }
 
-#ifdef NON_MATCHING
-// 1/1 words differ
 btl::event::CutsceneCmd_Cam::~CutsceneCmd_Cam()
 {
 }
 
-#else
-#ifdef NON_MATCHING
-// 33/49 words differ
-btl::event::CutsceneCmd_Cam::~CutsceneCmd_Cam()
-{
-}
-
-#else
-#ifdef NON_MATCHING
-// 0/57 words differ
-btl::event::CutsceneCmd_Cam::~CutsceneCmd_Cam()
-{
-}
-#else
-INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamD1Ev);
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 1/1 words differ
-// emitted with the D1 definition
-#else
-#ifdef NON_MATCHING
-// 1/1 words differ
-// emitted with the D1 definition
-#else
-INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamD0Ev);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 19/71 words differ

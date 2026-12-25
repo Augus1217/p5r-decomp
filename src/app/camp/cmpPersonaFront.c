@@ -20,30 +20,20 @@ INCLUDE_ASM(cmpSetPersonaSlotInfo);
 INCLUDE_ASM(j_gfdMemFree_1);
 INCLUDE_ASM(cmpFrontPageReset);
 INCLUDE_ASM(cmpFrontSlotSetActive);
-#ifdef NON_MATCHING
-// 6/6 words differ
 void cmpFrontSlotSetHidden(u16 *flags, bool hidden)
 {
     u16 bit = hidden ? 2 : 0;
 
     *flags = (*flags & 0xFFFD) | bit;
 }
-#else
-INCLUDE_ASM(cmpFrontSlotSetHidden);
-#endif
 
 INCLUDE_ASM(cmpFrontPageSetIndex);
-#ifdef NON_MATCHING
-// 6/6 words differ
 void cmpFrontSlotSetLocked(u16 *flags, bool locked)
 {
     u16 bit = locked ? 4 : 0;
 
     *flags = (*flags & 0xFFFB) | bit;
 }
-#else
-INCLUDE_ASM(cmpFrontSlotSetLocked);
-#endif
 
 INCLUDE_ASM(cmpInitPersonaSlot);
 INCLUDE_ASM(cmpFrontSlotSetCode);
@@ -61,17 +51,12 @@ INCLUDE_ASM(btlCreateSway);
 INCLUDE_ASM(stCombineSetPersonaEntry);
 INCLUDE_ASM(btlInitRoster);
 INCLUDE_ASM(cmpCombineCursorSetIndex);
-#ifdef NON_MATCHING
-// 6/6 words differ
 void btlSetLockFlag(u16 *flags, bool locked)
 {
     u16 bit = locked ? 4 : 0;
 
     *flags = (*flags & 0xFFFB) | bit;
 }
-#else
-INCLUDE_ASM(btlSetLockFlag);
-#endif
 
 INCLUDE_ASM(btlGetLockFlag);
 INCLUDE_ASM(btlSetCurrentSlot);

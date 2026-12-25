@@ -10,8 +10,6 @@ INCLUDE_ASM(gfdResourcesFreeBlock);
 INCLUDE_ASM(gfdResourcesCreate);
 INCLUDE_ASM(gfdResourcesRelease);
 INCLUDE_ASM(gfdResourcesAllocEx);
-#ifdef NON_MATCHING
-// 1/29 words differ
 void gfdResourcesEntryFree(gfdResourcesEntry *entry)
 {
     if (entry == NULL) {
@@ -27,9 +25,6 @@ void gfdResourcesEntryFree(gfdResourcesEntry *entry)
     }
 }
 
-#else
-INCLUDE_ASM(gfdResourcesEntryFree);
-#endif
 
 #ifdef NON_MATCHING
 // 7/39 words differ

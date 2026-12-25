@@ -4,8 +4,6 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
-#ifdef NON_MATCHING
-// 1/16 words differ
 gfdQuake *gfdQuakeCreate(void)
 {
     gfdQuake *pQuake = (gfdQuake *)gfdMemAllocCore(80);
@@ -14,9 +12,6 @@ gfdQuake *gfdQuakeCreate(void)
     gfdAtomicIncrement(&pQuake->ref.count);
     return pQuake;
 }
-#else
-INCLUDE_ASM(gfdQuakeCreate);
-#endif
 
 #ifdef NON_MATCHING
 // 11/18 words differ

@@ -14,22 +14,10 @@ btl::event::CutsceneCmd_Cam_fovy::CutsceneCmd_Cam_fovy()
     m_interpolationType = 3;
 }
 
-#ifdef NON_MATCHING
-// 33/49 words differ
 btl::event::CutsceneCmd_Cam_fovy::~CutsceneCmd_Cam_fovy()
 {
 }
 
-#else
-INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_fovyD1Ev);
-#endif
-
-#ifdef NON_MATCHING
-// 1/1 words differ
-// emitted with the D1 definition
-#else
-INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Cam_fovyD0Ev);
-#endif
 
 void btl::event::CutsceneCmd_Cam_fovy::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {

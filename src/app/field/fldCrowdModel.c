@@ -34,8 +34,6 @@ gfdTask *fldMenuEnd(fldSpdPlayerFlag *a0, bool a1)
 INCLUDE_ASM(fldMenuEnd);
 #endif
 
-#ifdef NON_MATCHING
-// 25/30 words differ
 s32 fldSpdUpdateMessage(fldSpdPlayerMessage *a0, u32 a1)
 {
     u32 msgId = a0->msgId;
@@ -52,9 +50,6 @@ s32 fldSpdUpdateMessage(fldSpdPlayerMessage *a0, u32 a1)
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldSpdUpdateMessage);
-#endif
 
 #ifdef NON_MATCHING
 // 3/28 words differ

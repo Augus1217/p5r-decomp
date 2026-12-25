@@ -4,8 +4,6 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 
 INCLUDE_ASM(ResrcCamInfoCreate);
-#ifdef NON_MATCHING
-// 5/9 words differ
 void *ResrcCamInfoUpdate(gfdTask *id, f32 deltaTime)
 {
     ResrcCamInfoWork *pWork = (ResrcCamInfoWork *)id->workData;
@@ -16,9 +14,6 @@ void *ResrcCamInfoUpdate(gfdTask *id, f32 deltaTime)
     return NULL;
 }
 
-#else
-INCLUDE_ASM(ResrcCamInfoUpdate);
-#endif
 
 INCLUDE_ASM(ResrcCamInfoShutdown);
 INCLUDE_ASM(ResrcCamInfoUpdateCallback);

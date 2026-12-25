@@ -5,8 +5,6 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLPostEffect.h"
 
 INCLUDE_ASM(gfdEPLSpriteInit);
-#ifdef NON_MATCHING
-// 3/32 words differ
 s32 gfdEPLPolygonRangeStreamRead(gfdStream *pStream, gfdEPLPolygonRangeParams *pParams)
 {
     pParams->numKeys = gfdStreamReadUInt32(pStream);
@@ -19,9 +17,6 @@ s32 gfdEPLPolygonRangeStreamRead(gfdStream *pStream, gfdEPLPolygonRangeParams *p
     pParams->priority = gfdStreamReadUInt32(pStream);
     return pParams->priority;
 }
-#else
-INCLUDE_ASM(gfdEPLPolygonRangeStreamRead);
-#endif
 
 s64 gfdEPLPolygonRangeStreamWrite(gfdStream *pStream, gfdEPLPolygonRangeParams *pParams)
 {

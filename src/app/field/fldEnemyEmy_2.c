@@ -9,29 +9,19 @@ INCLUDE_ASM(findTrans_1);
 INCLUDE_ASM(fldEmyBaseExitCheck);
 INCLUDE_ASM(fldEmyAltExitCheck);
 INCLUDE_ASM(apprTrans_1);
-#ifdef NON_MATCHING
-// 1/6 words differ
 s32 fldNoticeEntry(fldEmyBaseInitUnit *a1)
 {
     fldEmyBaseNtcEntry(a1);
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldNoticeEntry);
-#endif
 
-#ifdef NON_MATCHING
-// 1/6 words differ
 s32 fldNoticeExit(fldEmyBaseUnit *a1)
 {
     fldEmyBaseNtcExit(a1);
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldNoticeExit);
-#endif
 
 INCLUDE_ASM(noticeEntry_1);
 INCLUDE_ASM(fldEmyBaseClearHideFlagB);

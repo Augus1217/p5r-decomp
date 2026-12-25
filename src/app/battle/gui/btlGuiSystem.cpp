@@ -1,8 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/gui/btlGuiSystem.h"
 
-#ifdef NON_MATCHING
-// 2/7 words differ
 btl::guiSystem::guiSystem(u32 type)
 {
     m_Type = type;
@@ -10,9 +8,6 @@ btl::guiSystem::guiSystem(u32 type)
     m_Init = 0;
 }
 
-#else
-INCLUDE_ASM(_ZN3btl9guiSystemC1Ej);
-#endif
 
 INCLUDE_ASM(_ZN3btl9guiSystemD2Ev);
 INCLUDE_ASM(_ZN3btl9guiSystemD0Ev);

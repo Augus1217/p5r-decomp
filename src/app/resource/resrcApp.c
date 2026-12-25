@@ -569,15 +569,10 @@ INCLUDE_ASM(appResrcStoreLookAtTranslate);
 INCLUDE_ASM(appResrcApplyLookAtTranslate);
 INCLUDE_ASM(appResrcReleaseMeshAnim);
 INCLUDE_ASM(appMatrix4InvertCofactor);
-#ifdef NON_MATCHING
-// 3/6 words differ
 s32 appResrcGetFrameDiff(appResrcFrameSrcA *a0, appResrcFrameSrcB *a1)
 {
     return (s32)(a0->sortKey - a1->sortKey);
 }
-#else
-INCLUDE_ASM(appResrcGetFrameDiff);
-#endif
 
 INCLUDE_ASM(appResrcFieldObjectCreate);
 INCLUDE_ASM(request_obj_init);

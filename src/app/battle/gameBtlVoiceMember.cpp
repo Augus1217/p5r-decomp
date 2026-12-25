@@ -70,15 +70,10 @@ void gameBtlVoiceMember::PlayHitVoice(btl::Package *a0)
 }
 
 INCLUDE_ASM(_ZN18gameBtlVoiceMember13PlayPainVoiceEv);
-#ifdef NON_MATCHING
-// 1/3 words differ
 void gameBtlVoiceMember::PlayDownVoice(btl::Package *a0)
 {
     btlUnitVoicePlay((btlVoiceObject *)this, a0, 20, 1);
 }
-#else
-INCLUDE_ASM(_ZN18gameBtlVoiceMember13PlayDownVoiceEPN3btl7PackageE);
-#endif
 
 void gameBtlVoiceMember::OnVoiceEnd()
 {

@@ -14,30 +14,10 @@ btl::event::CutsceneCmd_Fld_objRot::CutsceneCmd_Fld_objRot()
     m_flg |= 8;
 }
 
-#ifdef NON_MATCHING
-// 1/1 words differ
 btl::event::CutsceneCmd_Fld_objRot::~CutsceneCmd_Fld_objRot()
 {
 }
 
-#else
-#ifdef NON_MATCHING
-// 33/49 words differ
-btl::event::CutsceneCmd_Fld_objRot::~CutsceneCmd_Fld_objRot()
-{
-}
-#else
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objRotD1Ev);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 1/1 words differ
-// D0 is emitted with the D1 definition
-#else
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objRotD0Ev);
-#endif
 
 void btl::event::CutsceneCmd_Fld_objRot::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {

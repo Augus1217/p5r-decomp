@@ -4,8 +4,6 @@
 INCLUDE_ASM(fldMissionListIsFinished);
 INCLUDE_ASM(fldMissionListGetEntryCount);
 INCLUDE_ASM(fldMissionListIsVisible);
-#ifdef NON_MATCHING
-// 1/5 words differ
 u32 fldMissionListPanelIsVisible(fldPanelMissionList *a0)
 {
     if (a0 != NULL)
@@ -14,9 +12,6 @@ u32 fldMissionListPanelIsVisible(fldPanelMissionList *a0)
     }
     return 0;
 }
-#else
-INCLUDE_ASM(fldMissionListPanelIsVisible);
-#endif
 
 INCLUDE_ASM(fldMissionListSetVisible);
 INCLUDE_ASM(fldMissionListPanelSetVisible);
@@ -25,8 +20,6 @@ INCLUDE_ASM(fldMissionListPanelOpen);
 INCLUDE_ASM(fldMissionListPanelSetActive);
 INCLUDE_ASM(fldMissionListEntryStartEnter);
 INCLUDE_ASM(fldMissionListEntryStartExit);
-#ifdef NON_MATCHING
-// 3/18 words differ
 bool fldMissionListEntryAddEnter(fldPanelMissionList *pPanel, s32 entryId)
 {
     bool added = fldMissionListEntryAdd((fldMissionListAddView *)pPanel->pWork, entryId);
@@ -34,9 +27,6 @@ bool fldMissionListEntryAddEnter(fldPanelMissionList *pPanel, s32 entryId)
     fldMissionListEntryStartEnter(pPanel, entryId, 0.0f);
     return added;
 }
-#else
-INCLUDE_ASM(fldMissionListEntryAddEnter);
-#endif
 
 INCLUDE_ASM(fldMissionListEntryAdd);
 INCLUDE_ASM(fldMissionListEntryRemove);

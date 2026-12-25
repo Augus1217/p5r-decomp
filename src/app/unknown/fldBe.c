@@ -74,8 +74,6 @@ INCLUDE_ASM(fldBe16QuadSwapAlt);
 #endif
 
 INCLUDE_ASM(fldMapPosByteSwapLink);
-#ifdef NON_MATCHING
-// 1/15 words differ
 s32 fldSwapLeadRecordCompare(fldSwapLeadRecord_t *a0, fldSwapLeadRecord_t *a1)
 {
     u32 keyA = a0->sortKey;
@@ -90,8 +88,5 @@ s32 fldSwapLeadRecordCompare(fldSwapLeadRecord_t *a0, fldSwapLeadRecord_t *a1)
     }
     return -1;
 }
-#else
-INCLUDE_ASM(fldSwapLeadRecordCompare);
-#endif
 
 INCLUDE_ASM(fldPersonaStatusViewSwitchPersona);

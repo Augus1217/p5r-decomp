@@ -141,8 +141,6 @@ void btl::event::CutsceneCmd_EPL_Object_helper::Reset(btl::event::CutsceneCmdPac
     }
 }
 
-#ifdef NON_MATCHING
-// 54/67 words differ
 void btl::event::CutsceneCmd_EPL_Object_helper::Load()
 {
     if (m_sFileName == nullptr)
@@ -156,46 +154,6 @@ void btl::event::CutsceneCmd_EPL_Object_helper::Load()
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/72 words differ
-void btl::event::CutsceneCmd_EPL_Object_helper::Load()
-{
-    if (m_sFileName == nullptr)
-    {
-        m_flg |= 1;
-        return;
-    }
-    if (m_spEffect.m_p == nullptr)
-    {
-        gfw::SmartPointer<gfw::Effect> spNew(gfwEffectCreate(m_sFileName, false));
-        m_spEffect = spNew;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/72 words differ
-void btl::event::CutsceneCmd_EPL_Object_helper::Load()
-{
-    if (m_sFileName == nullptr)
-    {
-        m_flg |= 1;
-        return;
-    }
-    if (m_spEffect.m_p == nullptr)
-    {
-        gfw::SmartPointer<gfw::Effect> spNew(gfwEffectCreate(m_sFileName, false));
-        m_spEffect = spNew;
-    }
-}
-#else
-INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helper4LoadEv);
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 8/8 words differ

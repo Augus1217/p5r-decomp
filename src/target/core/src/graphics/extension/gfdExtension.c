@@ -130,8 +130,6 @@ INCLUDE_ASM(gfdExtensionDescWrite);
 
 INCLUDE_ASM(j_gfdChipFree_1);
 INCLUDE_ASM(gfdExtensionPairCreate);
-#ifdef NON_MATCHING
-// 19/25 words differ
 s64 gfdExtensionValueRead(gfdStream *a1)
 {
     gfdExtensionValue *pValue;
@@ -143,9 +141,6 @@ s64 gfdExtensionValueRead(gfdStream *a1)
     return (s64)pValue;
 }
 
-#else
-INCLUDE_ASM(gfdExtensionValueRead);
-#endif
 
 #ifdef NON_MATCHING
 // 4/18 words differ

@@ -7,8 +7,6 @@
 
 INCLUDE_ASM(cmmCommand_CMM_OPEN);
 INCLUDE_ASM(cmmCommand_CMM_EXIST);
-#ifdef NON_MATCHING
-// 8/15 words differ
 s32 cmmCommand_CMM_GET_LV(void)
 {
     s32 id = scrGetIntPara(0);
@@ -20,9 +18,6 @@ s32 cmmCommand_CMM_GET_LV(void)
     return 1;
 }
 
-#else
-INCLUDE_ASM(cmmCommand_CMM_GET_LV);
-#endif
 
 INCLUDE_ASM(cmmCommand_CMM_SET_LV);
 INCLUDE_ASM(cmmCommand_CMM_LVUP);

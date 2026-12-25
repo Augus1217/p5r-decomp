@@ -54,27 +54,17 @@ INCLUDE_ASM(soundAppComEnvStop);
 INCLUDE_ASM(soundAppPlayerUserCreate);
 INCLUDE_ASM(soundAppPlayerPlayVoice);
 INCLUDE_ASM(soundAppPlayerPlayEnvVoice);
-#ifdef NON_MATCHING
-// 8/8 words differ
 bool soundAppIsPlayingById(u32 id)
 {
     return soundAppPlayerIsPlayingCore(2, id);
 }
 
-#else
-INCLUDE_ASM(soundAppIsPlayingById);
-#endif
 
-#ifdef NON_MATCHING
-// 5/8 words differ
 s32 soundAppResumeById(u32 id)
 {
     return soundAppPlayerResumeCore(2, id);
 }
 
-#else
-INCLUDE_ASM(soundAppResumeById);
-#endif
 
 void soundAppPlayerStopVoice(s32 groupId, u32 cueId)
 {

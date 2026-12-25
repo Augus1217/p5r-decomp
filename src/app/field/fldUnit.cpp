@@ -208,16 +208,11 @@ INCLUDE_ASM(unitReqRippleFlareScale);
 INCLUDE_ASM(fldUnitReqRippleFlare_0);
 INCLUDE_ASM(fldUnitReqRippleFlare);
 INCLUDE_ASM(fldUnitSetRainFootEnable);
-#ifdef NON_MATCHING
-// 1/3 words differ
 s32 fldUnitGetPoseFlag(fldUnitPoseFlags *a0)
 {
     return (a0->flags >> 3) & 1;
 }
 
-#else
-INCLUDE_ASM(fldUnitGetPoseFlag);
-#endif
 
 INCLUDE_ASM(fldUnitFlareSetup);
 INCLUDE_ASM(fldUnitReleaseFlareEffects);

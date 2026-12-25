@@ -30,16 +30,11 @@ void btl::animation::Enemy::VictoryWait()
 }
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy9DownLargeEfPKN3gfw4Vec3Ebf);
-#ifdef NON_MATCHING
-// 9/9 words differ
 f32 btl::animation::Enemy::GetDownLargeDistance()
 {
     return GetDistance(23);
 }
 
-#else
-INCLUDE_ASM(_ZN3btl9animation5Enemy20GetDownLargeDistanceEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy8DownWaitEffcfc);
 INCLUDE_ASM(_ZN3btl9animation5Enemy9DownSmallEbff);
@@ -383,8 +378,6 @@ INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C912UpdateMotionEv);
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0C922UpdateMotionControllerEv);
 INCLUDE_ASM(_ZN3btl9animation5Enemy9IsStandbyEv);
 INCLUDE_ASM(_ZN3btl9animation5EnemyD0Ev_0);
-#ifdef NON_MATCHING
-// 8/44 words differ
 bool btl::animation::Enemy::IsActionFinished()
 {
     if (!(u32)AnimationGetFirstValue() || (u32)AnimationGetFirstValue() == 24 || (u32)AnimationGetFirstValue() == 2 ||
@@ -394,25 +387,17 @@ bool btl::animation::Enemy::IsActionFinished()
     return IsProvoke();
 }
 
-#else
-INCLUDE_ASM(_ZN3btl9animation5Enemy16IsActionFinishedEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy13IsStateInMaskEv);
 INCLUDE_ASM(_ZN3btl9animation5Enemy8PlayIdleEccefe);
 INCLUDE_ASM(_ZN3btl9animation5Enemy6IsIdleEv_0);
 INCLUDE_ASM(_ZN3btl9animation5Enemy14PlayIdleSimpleEccfff);
 INCLUDE_ASM(_ZN3btl9animation5Enemy11IsIdleReadyEv);
-#ifdef NON_MATCHING
-// 9/9 words differ
 char btl::animation::Enemy::IsAltIdle()
 {
     return ExistsAnimation(24);
 }
 
-#else
-INCLUDE_ASM(_ZN3btl9animation5Enemy9IsAltIdleEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy8PlayDownEbbfff);
 bool btlAnimationUnit::IsDown()
@@ -433,16 +418,11 @@ bool btl::animation::Enemy::IsReady()
 }
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy11PlayRecoverElce);
-#ifdef NON_MATCHING
-// 9/9 words differ
 f32 btl::animation::Enemy::IsRecovering()
 {
     return GetDistance(19);
 }
 
-#else
-INCLUDE_ASM(_ZN3btl9animation5Enemy12IsRecoveringEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy7ProvokeEfcfc);
 bool btl::animation::Enemy::IsProvoke()

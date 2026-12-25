@@ -2,17 +2,12 @@
 #include "app/system/font/frFontIcon.h"
 
 INCLUDE_ASM(frFontIconGetItemIconIndex);
-#ifdef NON_MATCHING
-// 12/14 words differ
 char frFontIconCheckItemEquip(s32 a_ItemID)
 {
     s32 iconIndex = frFontIconGetItemIconIndex(a_ItemID, 0);
 
     return (u32)(iconIndex - 15) < 0x13 || (u32)(iconIndex - 65) < 0xB;
 }
-#else
-INCLUDE_ASM(frFontIconCheckItemEquip);
-#endif
 
 INCLUDE_ASM(frFontIconGetSkillIconIndex);
 INCLUDE_ASM(frFontIconGetIndex);

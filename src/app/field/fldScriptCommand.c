@@ -119,17 +119,12 @@ INCLUDE_ASM(fldScript_FLD_SETBANK_BGENV_VOICE);
 INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_LIFE);
 INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_LOOP);
 INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_END_REQ);
-#ifdef NON_MATCHING
-// 1/7 words differ
 s64 fldScript_FLD_PANEL_EXTRA_END_REQ_RAPID(void)
 {
     fldExtraPanelEndReq(0);
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_END_REQ_RAPID);
-#endif
 
 INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_CHK_VISIBLE);
 INCLUDE_ASM(fldScript_CALL_ALERT_SPECIAL);
@@ -154,17 +149,12 @@ INCLUDE_ASM(fldScript_FLD_MAP_SEARCH);
 INCLUDE_ASM(fldScript_FLD_START_MMT_MAP_EFF);
 INCLUDE_ASM(fldScript_FLD_END_MMT_MAP_EFF);
 INCLUDE_ASM(fldScript_FLD_CRAFT_ITEM_TROPHY);
-#ifdef NON_MATCHING
-// 7/11 words differ
 s64 fldScript_FLD_CHECK_USE_PARAMUP_FUNC(void)
 {
     scrSetIntReturnValue(fldAstFacilCheckAvailableById(scrGetIntPara(0)) & 1);
     return 1;
 }
 
-#else
-INCLUDE_ASM(fldScript_FLD_CHECK_USE_PARAMUP_FUNC);
-#endif
 
 INCLUDE_ASM(fldScript_FLD_GET_REWARD_NUM_PARAMUP_FUNC);
 INCLUDE_ASM(fldScript_FLD_GET_REWARD_ID_PARAMUP_FUNC);

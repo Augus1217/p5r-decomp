@@ -6,8 +6,6 @@ INCLUDE_ASM(_ZN17appSaveFclShopBuy11GetSaveSizeEv);
 INCLUDE_ASM(_ZN17appSaveFclShopBuy5StoreEv);
 INCLUDE_ASM(_ZN17appSaveFclShopBuy4LoadEv);
 
-#ifdef NON_MATCHING
-// 1/24 words differ
 bool appSaveFclShopBuy::SwapEndian()
 {
     u32 *words = m_pBuffer;
@@ -26,6 +24,3 @@ bool appSaveFclShopBuy::SwapEndian()
     return 1;
 }
 
-#else
-INCLUDE_ASM(_ZN17appSaveFclShopBuy10SwapEndianEv);
-#endif

@@ -14,25 +14,15 @@ s64 cmpListMenuGetTaskStatePtr(s64 a1)
 INCLUDE_ASM(cmpSystemSeqStartStoryProc);
 INCLUDE_ASM(cmpListMenuTaskUpdate);
 INCLUDE_ASM(cmpSystemSeqStoryFinish);
-#ifdef NON_MATCHING
-// 1/4 words differ
 u32 cmpSystemSeqGetFlagBit0(cmpSystemSeqFlagSource *a0)
 {
     return *a0->pFlag & 1;
 }
-#else
-INCLUDE_ASM(cmpSystemSeqGetFlagBit0);
-#endif
 
-#ifdef NON_MATCHING
-// 1/4 words differ
 u32 cmpSystemSeqGetFlagBit1(cmpSystemSeqFlagPair *a0)
 {
     return (*a0->pFlag >> 1) & 1;
 }
-#else
-INCLUDE_ASM(cmpSystemSeqGetFlagBit1);
-#endif
 
 INCLUDE_ASM(cmpSystemSeqHasFlaggedSlot);
 INCLUDE_ASM(cmpListMenuItemsInit);

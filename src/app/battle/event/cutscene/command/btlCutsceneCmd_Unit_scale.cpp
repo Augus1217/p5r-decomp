@@ -11,21 +11,9 @@ btl::event::CutsceneCmd_Unit_scale::CutsceneCmd_Unit_scale()
     m_type = 49;
 }
 
-#ifdef NON_MATCHING
-// 33/49 words differ
 btl::event::CutsceneCmd_Unit_scale::~CutsceneCmd_Unit_scale()
 {
 }
-#else
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_scaleD1Ev);
-#endif
-
-#ifdef NON_MATCHING
-// 1/1 words differ
-// emitted with the D1 definition
-#else
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Unit_scaleD0Ev);
-#endif
 
 void btl::event::CutsceneCmd_Unit_scale::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {

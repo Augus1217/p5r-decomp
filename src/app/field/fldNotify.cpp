@@ -4,8 +4,6 @@
 #include "app/field/fldSave.h"
 #include "app/shared/shdPersona.h"
 
-#ifdef NON_MATCHING
-// 1/8 words differ
 s32 fldNotifyWindowRequestClose(fldNotifyWindow *pWindow)
 {
     fldNotifyWindowWork *pWork = pWindow->pWork;
@@ -16,9 +14,6 @@ s32 fldNotifyWindowRequestClose(fldNotifyWindow *pWindow)
     pWork->state = 14;
     return 1;
 }
-#else
-INCLUDE_ASM(fldNotifyWindowRequestClose);
-#endif
 
 s32 fldNotifyWindowGetState(fldNotifyWindow *a0)
 {

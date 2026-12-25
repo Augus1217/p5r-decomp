@@ -82,8 +82,6 @@ f32 fldAnimCtrlGetCondScale(fldAnimCtrlCondParam *a0)
     return 0.0f;
 }
 
-#ifdef NON_MATCHING
-// 1/3 words differ
 s32 fldAnimCtrlGetMoveKind(fldAnimCtrl_t *a0)
 {
     if (a0) {
@@ -91,12 +89,7 @@ s32 fldAnimCtrlGetMoveKind(fldAnimCtrl_t *a0)
     }
     return 0;
 }
-#else
-INCLUDE_ASM(fldAnimCtrlGetMoveKind);
-#endif
 
-#ifdef NON_MATCHING
-// 1/3 words differ
 s32 fldAnimCtrlGetRotKind(fldAnimCtrl_t *a0)
 {
     if (a0) {
@@ -104,9 +97,6 @@ s32 fldAnimCtrlGetRotKind(fldAnimCtrl_t *a0)
     }
     return 0;
 }
-#else
-INCLUDE_ASM(fldAnimCtrlGetRotKind);
-#endif
 
 INCLUDE_ASM(fldAnimCtrlSetMulSpeed);
 f32 fldAnimCtrlGetSpeed(fldAnimCtrlSpeed *a0)

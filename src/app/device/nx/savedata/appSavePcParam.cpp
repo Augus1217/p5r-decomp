@@ -6,8 +6,6 @@ INCLUDE_ASM(_ZN14appSavePcParam7GetSizeEv);
 INCLUDE_ASM(_ZN14appSavePcParam5StoreEv);
 INCLUDE_ASM(_ZN14appSavePcParam4LoadEv);
 
-#ifdef NON_MATCHING
-// 1/26 words differ
 bool appSavePcParam::SwapBytes()
 {
     u16 *halves = m_pData;
@@ -23,6 +21,3 @@ bool appSavePcParam::SwapBytes()
     return 1;
 }
 
-#else
-INCLUDE_ASM(_ZN14appSavePcParam9SwapBytesEv);
-#endif

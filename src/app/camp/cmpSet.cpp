@@ -5,15 +5,10 @@
 #include "app/field/fldObj_4.h"
 
 INCLUDE_ASM(cmpGetUnitAccessorySkill);
-#ifdef NON_MATCHING
-// 4/7 words differ
 u16 datGetPlayerOperation(u16 playerId)
 {
     return datGetOperation(datGetPlayerUnit(playerId));
 }
-#else
-INCLUDE_ASM(datGetPlayerOperation);
-#endif
 
 INCLUDE_ASM(datSetPlayerOperation);
 u16 cmpGetUnitObservation(s64 a1)

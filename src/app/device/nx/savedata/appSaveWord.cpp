@@ -51,8 +51,6 @@ bool appSaveWord::Load()
     return false;
 }
 
-#ifdef NON_MATCHING
-// 1/9 words differ
 bool appSaveWord::SwapEndian()
 {
     u32 *pData = (u32 *)m_pBuffer;
@@ -64,6 +62,3 @@ bool appSaveWord::SwapEndian()
     *pData = __builtin_bswap32(*pData);
     return 1;
 }
-#else
-INCLUDE_ASM(_ZN11appSaveWord10SwapEndianEv);
-#endif

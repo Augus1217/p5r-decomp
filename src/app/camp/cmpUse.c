@@ -15,16 +15,11 @@ char cmpUseCheckUseCampSkill(u16 skillID)
     return datSkillIsCanUseCamp(skillID);
 }
 
-#ifdef NON_MATCHING
-// 6/11 words differ
 u16 cmpUseGetSkillCostType(u16 a1, u16 a2)
 {
     return datGetSkillCostType(datGetPlayerUnit(a1), a2);
 }
 
-#else
-INCLUDE_ASM(cmpUseGetSkillCostType);
-#endif
 
 INCLUDE_ASM(cmpUseGetSkillCost);
 #ifdef NON_MATCHING
@@ -65,8 +60,6 @@ INCLUDE_ASM(cmpSetArbeitFlag);
 #endif
 
 INCLUDE_ASM(datArbeitCheckFlag);
-#ifdef NON_MATCHING
-// 4/14 words differ
 void datArbeitSetValue(u16 a1, u8 a2)
 {
     if (a1 <= 9) {
@@ -74,9 +67,6 @@ void datArbeitSetValue(u16 a1, u8 a2)
     }
 }
 
-#else
-INCLUDE_ASM(datArbeitSetValue);
-#endif
 
 s32 datGetArbeitValue(u16 id)
 {
@@ -86,8 +76,6 @@ s32 datGetArbeitValue(u16 id)
     return datGetArbeit()->arbeit[id].value;
 }
 
-#ifdef NON_MATCHING
-// 4/14 words differ
 void datArbeitSetStep(u16 a1, u8 a2)
 {
     u16 id = a1;
@@ -97,12 +85,7 @@ void datArbeitSetStep(u16 a1, u8 a2)
     }
 }
 
-#else
-INCLUDE_ASM(datArbeitSetStep);
-#endif
 
-#ifdef NON_MATCHING
-// 3/15 words differ
 s32 datArbeitGetStep(u16 a1)
 {
     if (a1 > 9) {
@@ -111,8 +94,5 @@ s32 datArbeitGetStep(u16 a1)
     return datGetArbeit()->arbeit[a1].level;
 }
 
-#else
-INCLUDE_ASM(datArbeitGetStep);
-#endif
 
 INCLUDE_ASM(datClearChatEntries);

@@ -3,8 +3,6 @@
 #include "app/community/fclBilliards.h"
 #include "app/script/scrTraceCode.h"
 
-#ifdef NON_MATCHING
-// 1/13 words differ
 s32 fclScript_CALL_TEC_RANK_START(void)
 {
     if (scrGetScriptTimer())
@@ -21,12 +19,7 @@ s32 fclScript_CALL_TEC_RANK_START(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fclScript_CALL_TEC_RANK_START);
-#endif
 
-#ifdef NON_MATCHING
-// 1/14 words differ
 s32 fclScript_CALL_TEC_RANK_START_EX(void)
 {
     if (scrGetScriptTimer())
@@ -43,8 +36,5 @@ s32 fclScript_CALL_TEC_RANK_START_EX(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fclScript_CALL_TEC_RANK_START_EX);
-#endif
 
 INCLUDE_ASM(fclScript_CALL_BILLIARDS_RESULT_START);

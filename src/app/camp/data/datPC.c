@@ -111,8 +111,6 @@ s32 datPCSet_PlayerSP(u16 pcID, s32 sp)
 
 #endif
 
-#ifdef NON_MATCHING
-// 6/39 words differ
 void datPCAdjust_PlayerHPSP(u32 a1)
 {
     u16 maxHP;
@@ -128,9 +126,6 @@ void datPCAdjust_PlayerHPSP(u32 a1)
     }
 }
 
-#else
-INCLUDE_ASM(datPCAdjust_PlayerHPSP);
-#endif
 
 #ifdef NON_MATCHING
 // 2/5 words differ

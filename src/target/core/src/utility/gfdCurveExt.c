@@ -9,8 +9,6 @@ INCLUDE_ASM(gfdCurveSetRelease);
 INCLUDE_ASM(gfdCurveSetReleaseForced);
 INCLUDE_ASM(gfdCurveSetClone);
 INCLUDE_ASM(gfdEPLFadeRectUpdate);
-#ifdef NON_MATCHING
-// 13/23 words differ
 gfdCurveSetLoaded *gfdCurveSetLoad(s64 source, u32 size)
 {
     u32 params[4];
@@ -22,9 +20,6 @@ gfdCurveSetLoaded *gfdCurveSetLoad(s64 source, u32 size)
     gfdStreamClose(stream);
     return loaded;
 }
-#else
-INCLUDE_ASM(gfdCurveSetLoad);
-#endif
 
 INCLUDE_ASM(gfdCurveSetStreamRead);
 void gfdAssetOwnerDestroy(gfdCurveSet *owner)

@@ -51,8 +51,6 @@ INCLUDE_ASM(fldLocalSetMessageSkip);
 INCLUDE_ASM(fldLocalCheckFastProcStart);
 INCLUDE_ASM(evtSoundGetEplFlag);
 INCLUDE_ASM(fldScriptSetSkipFastProc);
-#ifdef NON_MATCHING
-// 15/20 words differ
 bool fldScriptCheckFastProcEnable(void)
 {
     if (datGetFlag(153) & 1)
@@ -65,9 +63,6 @@ bool fldScriptCheckFastProcEnable(void)
     }
     return datGetFlag(150);
 }
-#else
-INCLUDE_ASM(fldScriptCheckFastProcEnable);
-#endif
 
 INCLUDE_ASM(evtSkipInputUpdate);
 INCLUDE_ASM(evtSoundGetEplTask);

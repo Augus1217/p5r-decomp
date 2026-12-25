@@ -37,15 +37,10 @@ INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Unit_homePosD0Ev);
 
 #endif
 
-#ifdef NON_MATCHING
-// 5/5 words differ
 void btl::event::CutsceneCmd_Unit_homePos::Read(void *&a_pData, const btl::event::CutsceneDataHeader *a_pHeader)
 {
     ReadBaseData(a_pData);
 }
-#else
-INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Unit_homePos4ReadERPvPKNS0_18CutsceneDataHeaderE);
-#endif
 
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Unit_homePos3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Unit_homePos5ResetEPNS0_18CutsceneCmdPackageE);

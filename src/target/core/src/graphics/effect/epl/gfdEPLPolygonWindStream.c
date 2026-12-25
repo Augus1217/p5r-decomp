@@ -4,8 +4,6 @@
 #include "target/core/src/utility/gfdStream.h"
 
 INCLUDE_ASM(gfdEPLPolygonWindSparkEmit);
-#ifdef NON_MATCHING
-// 1/34 words differ
 void gfdEPLPolygonWindSparkStreamRead(gfdStream *a0, gfdEPLPolygonWindSpark *a1)
 {
     gfdEPLCurveStreamRead(a0, &a1->sparkCurve);
@@ -20,9 +18,6 @@ void gfdEPLPolygonWindSparkStreamRead(gfdStream *a0, gfdEPLPolygonWindSpark *a1)
         a1->curveType = 3;
     }
 }
-#else
-INCLUDE_ASM(gfdEPLPolygonWindSparkStreamRead);
-#endif
 
 INCLUDE_ASM(gfdEPLPolygonWindSparkStreamWrite);
 INCLUDE_ASM(gfdEPLBoardAnimInit);

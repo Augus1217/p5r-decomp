@@ -100,8 +100,6 @@ u32 cmpMiscGetQuestFlag(s32 num)
 INCLUDE_ASM(cmpMiscGetQuestFlag);
 #endif
 
-#ifdef NON_MATCHING
-// 5/17 words differ
 void cmpMissionSetQuestParam(u32 a1, u32 a2)
 {
     if (a1 > 0x63)
@@ -115,12 +113,7 @@ void cmpMissionSetQuestParam(u32 a1, u32 a2)
     datGlobalGetQuestWork()->entry[a1].param = a2;
 }
 
-#else
-INCLUDE_ASM(cmpMissionSetQuestParam);
-#endif
 
-#ifdef NON_MATCHING
-// 16/16 words differ
 s32 cmpCommuGetQuestParam(u32 a1)
 {
     if (a1 > 0x63)
@@ -130,8 +123,5 @@ s32 cmpCommuGetQuestParam(u32 a1)
     return datGlobalGetQuestWork()->entry[a1].param;
 }
 
-#else
-INCLUDE_ASM(cmpCommuGetQuestParam);
-#endif
 
 INCLUDE_ASM(cmpCommuGetQuestOrder);

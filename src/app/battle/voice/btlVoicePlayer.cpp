@@ -139,15 +139,10 @@ void btlVoicePlayer::PlayAbsorb()
 {
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
 s32 btlVoicePlayer::PlayBadStatus(btl::Package *a0)
 {
     return 0;
 }
-#else
-INCLUDE_ASM(_ZN14btlVoicePlayer13PlayBadStatusEPN3btl7PackageE);
-#endif
 
 void btlVoicePlayer::PlayCutIn()
 {

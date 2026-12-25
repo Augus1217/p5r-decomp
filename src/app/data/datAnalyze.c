@@ -57,8 +57,6 @@ char datAnalyzeIsOpenAttribute(u16 id, s16 attr)
 
 INCLUDE_ASM(datAnalyzeIsOpenAttributeWeakAll);
 INCLUDE_ASM(datAnalyzeGetRank);
-#ifdef NON_MATCHING
-// 3/24 words differ
 void datAnalyzeSetFlag(u16 id, bool on)
 {
     datAnalyze *analyze = datGetAnalyze();
@@ -70,9 +68,6 @@ void datAnalyzeSetFlag(u16 id, bool on)
         analyze->flagBits[id >> 5] &= ~mask;
     }
 }
-#else
-INCLUDE_ASM(datAnalyzeSetFlag);
-#endif
 
 INCLUDE_ASM(datAnalyzeCheckBit);
 INCLUDE_ASM(datAnalyzeCheckAll);

@@ -30,8 +30,6 @@ void btl::event::CutsceneCmd_Cam_upshot::Read(void *&a_pData, btl::event::Cutsce
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_upshot15GetTargetActionEPNS0_18CutsceneCmdPackageE);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_upshot3RunEPNS0_18CutsceneCmdPackageEf);
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_upshot13SetCameraDataEPNS0_18CutsceneCmdPackageEPKN3gfw6Point3ES7_);
-#ifdef NON_MATCHING
-// 1/17 words differ
 void btl::event::CutsceneCmd_Cam_upshot::Reset(btl::event::CutsceneCmdPackage *a0)
 {
     if ((m_flg & 4) != 0)
@@ -42,20 +40,3 @@ void btl::event::CutsceneCmd_Cam_upshot::Reset(btl::event::CutsceneCmdPackage *a
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/17 words differ
-void btl::event::CutsceneCmd_Cam_upshot::Reset(btl::event::CutsceneCmdPackage *a_pPackage)
-{
-    if ((m_flg & 4) != 0)
-    {
-        gfdRenderState *pState = gfdRenderGetState(0);
-        gfdCamera *pCamera = gfdSceneGetCamera(reinterpret_cast<gfdScene *>(pState));
-        m_spAnimator.m_p->BackupCurrentCamera(pCamera);
-    }
-}
-#else
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_upshot5ResetEPNS0_18CutsceneCmdPackageE);
-#endif
-
-#endif

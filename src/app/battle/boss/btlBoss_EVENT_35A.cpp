@@ -28,8 +28,6 @@ void btl::boss::EVENT_35A::CreateFormationFilename(btl::Package *pkg)
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35A23CreateFormationFilenameEPNS_7PackageE);
 #endif
 
-#ifdef NON_MATCHING
-// 71/90 words differ
 __attribute__((gnu_inline)) inline btl::Boss::~Boss()
 {
 }
@@ -38,10 +36,6 @@ btl::boss::EVENT_35A::~EVENT_35A()
 {
 }
 
-#else
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35AD1Ev);
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35AD0Ev);
-#endif
 
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35A13ActionPrepareElP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35A9SortOrderElP19btlBossUnitList_tag);

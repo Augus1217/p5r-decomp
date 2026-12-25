@@ -75,15 +75,10 @@ void fldDrawScreenRect(s64 a0, fldFadeScreen *a1)
 INCLUDE_ASM(fldDrawScreenRect);
 #endif
 
-#ifdef NON_MATCHING
-// 1/2 words differ
 s64 fldGetTaskSize(void)
 {
     return 216;
 }
-#else
-INCLUDE_ASM(fldGetTaskSize);
-#endif
 
 #ifdef NON_MATCHING
 // 4/41 words differ

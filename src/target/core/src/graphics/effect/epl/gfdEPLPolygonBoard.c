@@ -7,8 +7,6 @@
 #include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(gfdEPLPolygonBoardCreate);
-#ifdef NON_MATCHING
-// 3/22 words differ
 void gfdEPLPolygonBoardRelease(gfdEPLPolygonBoard *pPolyBoard)
 {
     if (pPolyBoard->jobData != NULL) {
@@ -25,9 +23,6 @@ void gfdEPLPolygonBoardRelease(gfdEPLPolygonBoard *pPolyBoard)
     gfdMemFree(pPolyBoard);
 }
 
-#else
-INCLUDE_ASM(gfdEPLPolygonBoardRelease);
-#endif
 
 INCLUDE_ASM(gfdEPLPolygonBoardClone);
 INCLUDE_ASM(gfdEPLPolygonBoardCreateResource);
