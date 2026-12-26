@@ -115,7 +115,7 @@ gfdResourceRef *gfdResourceCopy(gfdResourceRef *pSrc)
     gfdDevMemCopy(&pTex->header, &pSrcTex->header, sizeof(gfdEPLTextureHeader));
     gfdAsset *pAsset = pSrcTex->asset;
     if (pTex->asset != NULL) {
-        gfdAssetRelease((gfdAsset *)pTex->asset);
+        gfdAssetRelease(pTex->asset);
     }
     if (pAsset != NULL) {
         pTex->asset = pAsset;

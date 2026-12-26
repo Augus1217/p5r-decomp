@@ -390,46 +390,7 @@ s32 gfdObjectIsCloneable(u32 *object)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 12/12 words differ
-char gfdObjectCheckDirtied(gfdObject *pObject, u32 mask)
-{
-    if (pObject->id != 2) {
-        return 0;
-    }
-    return gfdMeshCheckDirtied(pObject, mask);
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/68 words differ
-char gfdObjectCheckDirtied(gfdObject *pObject, u32 mask)
-{
-    if (pObject->id == 2)
-    {
-        return gfdMeshCheckDirtied(pObject, mask);
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/68 words differ
-char gfdObjectCheckDirtied(gfdObject *pObject, u32 mask)
-{
-    if (pObject->id == 2)
-    {
-        return gfdMeshCheckDirtied(pObject, mask);
-    }
-    return 0;
-}
-#else
 INCLUDE_ASM(gfdObjectCheckDirtied);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(gfdObjectEntrySyncCallback);
 bool gfdJobIsQueued(gfdJobHeader *pJob)
