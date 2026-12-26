@@ -98,15 +98,13 @@ struct _fclPsSkillData_t
     _fclPsSkillList_t sklList[96]; ///< 0x0
     s16 listNum; ///< 0x180
     s16 scNum; ///< 0x182
-    u8 flag; ///< 0x184
-    u8 reserve[3]; ///< 0x185
+    u32 arbeitPay; ///< 0x184
 };
 SIZE_ASSERT(_fclPsSkillData_t, 392);
 OFFSET_ASSERT(_fclPsSkillData_t, sklList, 0);
 OFFSET_ASSERT(_fclPsSkillData_t, listNum, 384);
 OFFSET_ASSERT(_fclPsSkillData_t, scNum, 386);
-OFFSET_ASSERT(_fclPsSkillData_t, flag, 388);
-OFFSET_ASSERT(_fclPsSkillData_t, reserve, 389);
+OFFSET_ASSERT(_fclPsSkillData_t, arbeitPay, 388);
 
 /// Size 0x188.
 typedef struct fclCmbCombineInfo_tag

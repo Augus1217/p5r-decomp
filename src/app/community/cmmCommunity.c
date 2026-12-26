@@ -583,19 +583,17 @@ u16 cmmGetPromise(void)
 INCLUDE_ASM(cmmCommunityFriendUpdate);
 void cmmCommunityAddArbeitPay(s32 money)
 {
-    u32 *pPay = (u32 *)&cmmCommunitySkillData->flag;
-
-    *pPay += money;
+    cmmCommunitySkillData->arbeitPay += money;
 }
 
 s32 cmmCommunityGetArbeitPay(void)
 {
-    return *(u32 *)&cmmCommunitySkillData->flag;
+    return cmmCommunitySkillData->arbeitPay;
 }
 
 void cmmCommunityResetArbeitPay(void)
 {
-    *(u32 *)&cmmCommunitySkillData->flag = 0;
+    cmmCommunitySkillData->arbeitPay = 0;
 }
 
 INCLUDE_ASM(cmmArbeitGetMoney);

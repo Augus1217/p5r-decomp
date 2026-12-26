@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/field/fldMisc.h"
 #include "target/core/src/graphics/gfdObject.h"
 #include "target/core/src/utility/gfdName.h"
 

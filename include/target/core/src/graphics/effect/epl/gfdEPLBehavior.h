@@ -408,9 +408,9 @@ OFFSET_ASSERT(gfdEPLBehaviorSpawner, lifeRange, 412);
 typedef struct gfdEPLBehaviorSubParticleSlot_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pSlots; ///< 0x8
-    s64 pParticles; ///< 0x10
-    s64 pSubSpawner; ///< 0x18
+    f32(*pSlots)[4]; ///< 0x8
+    gfdEPLBehaviorSubParticle *pParticles; ///< 0x10
+    gfdEPLBehaviorSubSpawner *pSubSpawner; ///< 0x18
 } gfdEPLBehaviorSubParticleSlot;
 SIZE_ASSERT(gfdEPLBehaviorSubParticleSlot, 32);
 OFFSET_ASSERT(gfdEPLBehaviorSubParticleSlot, unk0, 0);
@@ -572,9 +572,9 @@ OFFSET_ASSERT(gfdEPLBehavior, jobData, 72);
 typedef struct gfdEmitterBatchRot_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 baseIndex; ///< 0x8
-    s64 pParticles; ///< 0x10
-    s64 pParams; ///< 0x18
+    f32(*baseIndex)[4]; ///< 0x8
+    gfdParticleRot *pParticles; ///< 0x10
+    gfdEmitterParamsRot *pParams; ///< 0x18
 } gfdEmitterBatchRot;
 SIZE_ASSERT(gfdEmitterBatchRot, 32);
 OFFSET_ASSERT(gfdEmitterBatchRot, unk0, 0);
