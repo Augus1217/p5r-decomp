@@ -47,13 +47,13 @@ bool appSaveBlock::Load()
     return false;
 }
 
-u16 *appSaveBlock::SwapEndian()
+bool appSaveBlock::SwapEndian()
 {
     appSaveBlockData *data = reinterpret_cast<appSaveBlockData *>(m_pBuffer);
     if (data != nullptr)
     {
         fldProcOptionTableSwapEndian(data);
-        return reinterpret_cast<u16 *>(1);
+        return true;
     }
-    return nullptr;
+    return false;
 }

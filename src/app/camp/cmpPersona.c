@@ -189,10 +189,10 @@ INCLUDE_ASM(cmpDestroyCampPersona);
 #endif
 
 INCLUDE_ASM(cmpPersonaPanelSet);
-void cmpPersonaPanelOpen(cmpPersonaPanelState *pState, char a1, char a2)
+void cmpPersonaPanelOpen(cmpPersonaPanelState *pState, s32 index, s32 mode)
 {
     cmpPersonaStatusPanelSetShow((fldPersonaStatusPanelView *)pState->pPanel, 1);
-    fldPanelEntryInit((fldPersonaStatusPanelView *)pState->pPanel, a1, a2);
+    fldPanelEntryInit((fldPersonaStatusPanelView *)pState->pPanel, index, mode);
     fldPanelEntryReset((fldPersonaStatusPanelView *)pState->pPanel, 3);
     pState->isOpen = 1;
 }

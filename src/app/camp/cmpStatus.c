@@ -375,30 +375,12 @@ s32 cmpStatusWaitTaskEnd(cmpStatusTaskWait *pWait)
 }
 
 INCLUDE_ASM(cmpStatusPanelAct);
-#ifdef NON_MATCHING
-// 11/17 words differ
-void cmpStatusPanelSelect(cmpStatusPanelCtx *pCtx, char a1, char a2)
+void cmpStatusPanelSelect(cmpStatusPanelCtx *pCtx, s32 index, s32 mode)
 {
-    fldPanelEntryInit((fldPersonaStatusPanelView *)pCtx->pPanelView, a1, a2);
+    fldPanelEntryInit((fldPersonaStatusPanelView *)pCtx->pPanelView, index, mode);
     fldPanelEntryReset((fldPersonaStatusPanelView *)pCtx->pPanelView, 3);
     pCtx->flags |= 1;
 }
-
-#else
-#ifdef NON_MATCHING
-// 12/32 words differ
-void cmpStatusPanelSelect(cmpStatusPanelCtx *pCtx, char a1, char a2)
-{
-    fldPanelEntryInit((fldPersonaStatusPanelView *)pCtx->pPanelView, a1, a2);
-    fldPanelEntryReset((fldPersonaStatusPanelView *)pCtx->pPanelView, 3);
-    pCtx->flags |= 1;
-}
-
-#else
-INCLUDE_ASM(cmpStatusPanelSelect);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 5/15 words differ

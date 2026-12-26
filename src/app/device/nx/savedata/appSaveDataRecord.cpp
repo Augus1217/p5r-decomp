@@ -6,13 +6,13 @@ INCLUDE_ASM(_ZN17appSaveDataRecord9SetBufferElm);
 INCLUDE_ASM(_ZN17appSaveDataRecord7GetSizeEv);
 INCLUDE_ASM(_ZN17appSaveDataRecord9CheckReadEv);
 INCLUDE_ASM(_ZN17appSaveDataRecord10CheckWriteEv);
-u32 *appSaveDataRecord::Finish()
+bool appSaveDataRecord::Finish()
 {
-    u32 *data = reinterpret_cast<u32 *>(m_pBuffer);
+    u32 *data = m_pBuffer;
     if (data != nullptr)
     {
         gameSaveSystemExtSwap(data);
-        return reinterpret_cast<u32 *>(1);
+        return true;
     }
-    return data;
+    return false;
 }

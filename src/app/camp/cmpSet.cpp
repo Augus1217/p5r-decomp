@@ -105,11 +105,11 @@ void cmpFreeAllBuffers(cmpMsgPanelWork *pWork)
 
 INCLUDE_ASM(cmpMsgPanelTaskStartDefault);
 INCLUDE_ASM(j_gfdTaskKill_0);
-void fldPanelEntryInit(fldPersonaStatusPanelView *pView, char a1, char a2)
+void fldPanelEntryInit(fldPersonaStatusPanelView *pView, s32 index, s32 mode)
 {
     fldPanelEntryRecord *pRecord = pView->pEntryRecord;
-    pRecord->unka[2] = a1;
-    pRecord->unka[1] = a2;
+    pRecord->unka[2] = index;
+    pRecord->unka[1] = mode;
 }
 
 INCLUDE_ASM(cmpMsgPanelSetString);
@@ -120,44 +120,13 @@ void cmpPersonaStatusPanelSetShow(fldPersonaStatusPanelView *pView, s16 a1)
     record->isVisible = (u16)a1 == 0;
 }
 
-#ifdef NON_MATCHING
-// 3/7 words differ
-void fldPanelEntryReset(fldPersonaStatusPanelView *pView, char a1)
-{
-    fldPanelEntryRecord *record = pView->pEntryRecord;
-
-    record->unk1[1] = a1;
-    record->flags = (record->flags & 0xFFFC) | 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
 void fldPanelEntryReset(fldPersonaStatusPanelView *pView, char state)
 {
     fldPanelEntryRecord *record = pView->pEntryRecord;
 
-    record->unk1[1] = state;
+    record->state = state;
     record->flags = (record->flags & 0xFFFC) | 1;
 }
-
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
-void fldPanelEntryReset(fldPersonaStatusPanelView *pView, char state)
-{
-    fldPanelEntryRecord *pRecord = pView->pEntryRecord;
-
-    pRecord->unk1[1] = state;
-    pRecord->flags = (pRecord->flags & ~3) | 1;
-}
-#else
-INCLUDE_ASM(fldPanelEntryReset);
-#endif
-
-#endif
-
-#endif
 
 bool fldPanelEntryUpdate(fldPersonaStatusPanelView *pView)
 {

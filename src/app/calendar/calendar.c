@@ -20,7 +20,7 @@ u8 cldGetCalTime(void)
 
 INCLUDE_ASM(cldSetCalTime_0);
 INCLUDE_ASM(cldCnvTotalToYoubi);
-char cldGetYasumi(s32 totalDay)
+bool cldGetYasumi(s32 totalDay)
 {
     return cldResrcGetCalendarData(totalDay)->isHoliday != 0;
 }

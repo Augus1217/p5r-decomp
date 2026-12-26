@@ -121,9 +121,9 @@ INCLUDE_ASM(cmpItemNoop);
 INCLUDE_ASM(cmpUpdateForceCampItem);
 INCLUDE_ASM(cmpAnimSyncCampConfig);
 INCLUDE_ASM(cmpPersonaWorkEnd);
-void cmpItemPanelStart(cmpItemPanelWait *pWait, char a1, char a2)
+void cmpItemPanelStart(cmpItemPanelWait *pWait, s32 index, s32 mode)
 {
-    fldPanelEntryInit(pWait->pView, a1, a2);
+    fldPanelEntryInit(pWait->pView, index, mode);
     fldPanelEntryReset(pWait->pView, 3);
     pWait->waitFlags |= 1;
 }

@@ -163,10 +163,10 @@ void cmpRootPanelFree(cmpRootPanelWork *pWork, cmpRootPanelRef *pRef)
     }
 }
 
-void cmpRootStatusShow(cmpRootStatusHost *pHost, char a1, char a2)
+void cmpRootStatusShow(cmpRootStatusHost *pHost, s32 index, s32 mode)
 {
     cmpPersonaStatusPanelSetShow(pHost->pPanel, 1);
-    fldPanelEntryInit(pHost->pPanel, a1, a2);
+    fldPanelEntryInit(pHost->pPanel, index, mode);
     fldPanelEntryReset(pHost->pPanel, 3);
     pHost->isPending = 1;
 }
