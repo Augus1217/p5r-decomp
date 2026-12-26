@@ -611,7 +611,7 @@ OFFSET_ASSERT(gfdRenderUpdateJob, pSortNode, 40);
 typedef struct gfdThJobDesc_tag
 {
     s64 pRunFunc; ///< 0x0
-    s64 pData; ///< 0x8
+    void *pData; ///< 0x8
     s64 param; ///< 0x10
     s64 state; ///< 0x18
     s64 mode; ///< 0x20

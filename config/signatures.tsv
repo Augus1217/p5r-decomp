@@ -19502,7 +19502,7 @@ BB0400	fldPanelAssistBindButtons	unsigned int *fldPanelAssistBindButtons(fldPane
 BB080C	fldPanelAssistLoadSwitches	__int64 fldPanelAssistLoadSwitches(fldPanelAssist_tag *pAssist)
 BB0A80	fldPanelAssistTaskStart	__int64 fldPanelAssistTaskStart(gfdTask_tag *a1)
 BB0C50	fldPanelAssistUpdate	__int64 fldPanelAssistUpdate(gfdTask_tag *a1)
-BB3F70	fldTaskDestroy	_UNKNOWN **fldTaskDestroy(gfdTask_tag *)
+BB3F70	fldTaskDestroy	void fldTaskDestroy(gfdTask_tag *pTask)
 BB40C0	fldObjSetFlag	void fldObjSetFlag(fldObjFlag_tag *)
 BB40E0	fldPanelAssistApplyState	__int64 fldPanelAssistApplyState(fldMoveSet_tag *, __int64)
 BB4B60	fldScript_FLD_ASSIST_GET_DISTINATION	__int64 fldScript_FLD_ASSIST_GET_DISTINATION()

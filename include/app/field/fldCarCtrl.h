@@ -109,7 +109,7 @@ OFFSET_ASSERT(fldCarCtrlSlotList, unk74, 116);
 typedef struct fldCarCtrlSlotRef_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pUnit; ///< 0x8
+    appResrcUnit *pUnit; ///< 0x8
 } fldCarCtrlSlotRef;
 SIZE_ASSERT(fldCarCtrlSlotRef, 16);
 OFFSET_ASSERT(fldCarCtrlSlotRef, unk0, 0);
@@ -171,7 +171,7 @@ void fldCarCtrlRemove(fldCarCtrlWork *pWork);
 void fldCarCtrlSetTimeScale(fldCarCtrlOwner *pOwner, f32 timeScale);
 void freePathCarResrc(fldCarCtrlResrcUnit *a0, fldCarCtrlRequest *a1, fldCarCtrlSlotList *a2);
 f32 fldPlaneSetFromPoints(fldPCDPosQuery *pPlane, fldPCDPosQuery *p0, fldPCDPosQuery *p1, fldPCDPosQuery *p2);
-extern f32 fldCarCtrlParamTable[56] HIDDEN;
+extern s32 fldCarCtrlParamTable[14][4] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

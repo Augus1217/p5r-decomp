@@ -90,6 +90,7 @@ extern u32 datCollectionTable[285] HIDDEN;
 extern u32 subFlagIdTable[153] HIDDEN;
 extern u64 datCollectionNameTable[1] HIDDEN;
 extern itfMesNotifyState subAudienceState HIDDEN;
+extern u8 gfdAudienceInitReady HIDDEN;
 extern itfMesNotifyItems subMesNotifyItems HIDDEN;
 extern itfMesNotifySingle subMesNotifySingle HIDDEN;
 }

@@ -20,7 +20,7 @@ typedef struct btlResultDetailDrawParam_tag
     u8 unk0[184]; ///< 0x0
     u32 flags; ///< 0xB8
     u8 unkbc[3932]; ///< 0xBC
-    s64 pFadeTexture; ///< 0x1018
+    gfdTexture *pFadeTexture; ///< 0x1018
 } btlResultDetailDrawParam;
 SIZE_ASSERT(btlResultDetailDrawParam, 4128);
 OFFSET_ASSERT(btlResultDetailDrawParam, unk0, 0);

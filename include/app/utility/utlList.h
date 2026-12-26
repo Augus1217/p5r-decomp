@@ -267,7 +267,7 @@ OFFSET_ASSERT(utlListNodeGetData_ret_t_30_t, unk2d8, 728);
 struct utlListNodeGetData_ret_t_48_t
 {
     u8 unk0[64]; ///< 0x0
-    s64 pListHandle; ///< 0x40
+    utlListWork_s *pListHandle; ///< 0x40
 };
 SIZE_ASSERT(utlListNodeGetData_ret_t_48_t, 72);
 OFFSET_ASSERT(utlListNodeGetData_ret_t_48_t, unk0, 0);

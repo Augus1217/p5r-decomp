@@ -47,7 +47,7 @@ typedef struct appKeyboardButton_tag
     u8 unk8[8]; ///< 0x8
     s32 flags; ///< 0x10
     u8 unk14[4]; ///< 0x14
-    s64 pNext; ///< 0x18
+    void *pNext; ///< 0x18
 } appKeyboardButton;
 SIZE_ASSERT(appKeyboardButton, 32);
 OFFSET_ASSERT(appKeyboardButton, pObject, 0);

@@ -701,6 +701,7 @@ extern u32 FLD_PANEL_SEARCH_OBJ_SOUND_IDS[5] HIDDEN;
 extern s16 fldPanelStampParams[14] HIDDEN;
 extern s16 fldPanelSearchObjPieceIds[8] HIDDEN;
 extern u32 fldPanelSearchObjPieceColors[5] HIDDEN;
+extern void *fldPanelSearchObjGameData HIDDEN;
 extern fldPanelSearchObjInit_t fldPanelSearchObjInit46 HIDDEN;
 extern fldPanelSearchObjInit_t fldPanelSearchObjInit60 HIDDEN;
 extern fldPanelSearchObjInit_t fldPanelSearchObjInit68 HIDDEN;

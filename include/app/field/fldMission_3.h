@@ -128,7 +128,7 @@ typedef struct fldMissionAcceSlide_tag
     u8 unk14[12]; ///< 0x14
     f32 slidePos; ///< 0x20
     u8 unk24[12]; ///< 0x24
-    s64 pOrder; ///< 0x30
+    fldMissionAcceOrder *pOrder; ///< 0x30
 } fldMissionAcceSlide;
 SIZE_ASSERT(fldMissionAcceSlide, 56);
 OFFSET_ASSERT(fldMissionAcceSlide, mode, 0);

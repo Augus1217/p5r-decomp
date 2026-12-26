@@ -171,5 +171,6 @@ extern const char *fclDartsRankLabelsLeft[11] HIDDEN;
 extern const char *fclDartsRankLabelsRight[11] HIDDEN;
 extern u32 fclDartsRankTweenTo[2] HIDDEN;
 extern u32 fclDartsRankTweenFrom[2] HIDDEN;
+extern void *fclDartsRankState HIDDEN;
 extern void *fclDartsBatonTouchTaskHandle HIDDEN;
 }

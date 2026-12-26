@@ -58,7 +58,7 @@ typedef struct gfdAudienceNetworkState_tag
 {
     s64 pVtable; ///< 0x0
     gfdAudienceAllocator *pAllocator; ///< 0x8
-    s64 pRefObject; ///< 0x10
+    utlRefObject *pRefObject; ///< 0x10
 } gfdAudienceNetworkState;
 SIZE_ASSERT(gfdAudienceNetworkState, 24);
 OFFSET_ASSERT(gfdAudienceNetworkState, pVtable, 0);
@@ -208,6 +208,9 @@ extern const char *gfdAudienceClassName;
 extern const char *gfdAudienceRoleName;
 extern const char *GFD_DEBUG_INFO_LABELS[11] HIDDEN;
 extern const char *GFD_DEBUG_INFO_TITLES[11] HIDDEN;
+extern void **gfdAudienceReceptionVtable HIDDEN;
+extern void *gfdAudienceRoleObject HIDDEN;
+extern u8 gfdAudienceReceptionStarted HIDDEN;
 extern void *gfdAudienceState HIDDEN;
 extern void *gfdAudienceDrawState HIDDEN;
 extern void *gfdAudienceNetworkEntry HIDDEN;

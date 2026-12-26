@@ -635,7 +635,7 @@ typedef struct fldSelectHolder_tag
 {
     s64 pVtable; ///< 0x0
     fldProcOkMenuFactory *pFactory; ///< 0x8
-    s64 pRef; ///< 0x10
+    utlRefObject *pRef; ///< 0x10
 } fldSelectHolder;
 SIZE_ASSERT(fldSelectHolder, 24);
 OFFSET_ASSERT(fldSelectHolder, pVtable, 0);

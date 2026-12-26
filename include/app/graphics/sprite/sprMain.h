@@ -114,8 +114,8 @@ typedef struct sprHandleFiles_tag
 {
     u8 flags; ///< 0x0
     u8 unk1[15]; ///< 0x1
-    s64 pFileInfo; ///< 0x10
-    s64 pFileEntries; ///< 0x18
+    sprFileInfo *pFileInfo; ///< 0x10
+    fldIconEntry **pFileEntries; ///< 0x18
     s32 entryCount; ///< 0x20
     u8 unk24[4]; ///< 0x24
 } sprHandleFiles;
@@ -396,9 +396,9 @@ typedef struct sprMainSpriteBufferSet_tag
 {
     s32 flags; ///< 0x0
     u8 unk4[4]; ///< 0x4
-    s64 pBuffer; ///< 0x8
-    s64 pBufferAlt; ///< 0x10
-    s64 pBufferBackup; ///< 0x18
+    void *pBuffer; ///< 0x8
+    void *pBufferAlt; ///< 0x10
+    void *pBufferBackup; ///< 0x18
     u8 unk20[32]; ///< 0x20
     sprMainSpriteBufferWide *pWide; ///< 0x40
     sprMainSpriteBufferNarrow *pNarrow; ///< 0x48
@@ -827,9 +827,9 @@ typedef struct sprPanelSearchObjSpriteSet_tag
 {
     s32 flags; ///< 0x0
     u8 unk4[4]; ///< 0x4
-    s64 pVertexBuf; ///< 0x8
-    s64 pVertexMem; ///< 0x10
-    s64 pIndexBuf; ///< 0x18
+    void *pVertexBuf; ///< 0x8
+    void *pVertexMem; ///< 0x10
+    void *pIndexBuf; ///< 0x18
     s32 num; ///< 0x20
     u8 unk24[4]; ///< 0x24
     s64 pSprites; ///< 0x28

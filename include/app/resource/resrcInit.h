@@ -9,6 +9,7 @@ extern "C" {
 gfdTask *resrcInitReadTask(gfdTask *parent);
 s32 resrcInitUpdate_0(gfdTask *pTask) HIDDEN;
 s64 resrcInitShutdown(gfdTask *a0) HIDDEN;
+extern soundWidgetPakFile *appResrcKfEventPak HIDDEN;
 #ifdef __cplusplus
 }
 #endif

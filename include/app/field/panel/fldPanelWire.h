@@ -250,17 +250,43 @@ OFFSET_ASSERT(fldMenu_t, pSelect, 88);
 typedef struct fldPanelCoin_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pVisibleState; ///< 0x48
+    fldPanelVisibleState *pVisibleState; ///< 0x48
 } fldPanelCoin;
 SIZE_ASSERT(fldPanelCoin, 80);
 OFFSET_ASSERT(fldPanelCoin, unk0, 0);
 OFFSET_ASSERT(fldPanelCoin, pVisibleState, 72);
 
+/// Size 0x68.
+typedef struct fldPanelEnableState_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s32 state; ///< 0x10
+    u8 unk14[44]; ///< 0x14
+    u8 isEnabled; ///< 0x40
+    u8 unk41[3]; ///< 0x41
+    u8 isVisible; ///< 0x44
+    u8 unk45[15]; ///< 0x45
+    s32 alpha; ///< 0x54
+    u8 unk58[12]; ///< 0x58
+    s32 scale; ///< 0x64
+} fldPanelEnableState;
+SIZE_ASSERT(fldPanelEnableState, 104);
+OFFSET_ASSERT(fldPanelEnableState, unk0, 0);
+OFFSET_ASSERT(fldPanelEnableState, state, 16);
+OFFSET_ASSERT(fldPanelEnableState, unk14, 20);
+OFFSET_ASSERT(fldPanelEnableState, isEnabled, 64);
+OFFSET_ASSERT(fldPanelEnableState, unk41, 65);
+OFFSET_ASSERT(fldPanelEnableState, isVisible, 68);
+OFFSET_ASSERT(fldPanelEnableState, unk45, 69);
+OFFSET_ASSERT(fldPanelEnableState, alpha, 84);
+OFFSET_ASSERT(fldPanelEnableState, unk58, 88);
+OFFSET_ASSERT(fldPanelEnableState, scale, 100);
+
 /// Size 0x50.
 typedef struct fldPanelEnable_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pState; ///< 0x48
+    fldPanelEnableState *pState; ///< 0x48
 } fldPanelEnable;
 SIZE_ASSERT(fldPanelEnable, 80);
 OFFSET_ASSERT(fldPanelEnable, unk0, 0);
@@ -786,6 +812,32 @@ OFFSET_ASSERT(fldPanelToolWinMain, tweenC, 4352);
 OFFSET_ASSERT(fldPanelToolWinMain, unk1190, 4496);
 OFFSET_ASSERT(fldPanelToolWinMain, msgSetId, 6984);
 OFFSET_ASSERT(fldPanelToolWinMain, unk1b48, 6988);
+
+/// Size 0x68.
+typedef struct fldPanelVisibleState_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s32 state; ///< 0x10
+    u8 unk14[44]; ///< 0x14
+    u8 isShown; ///< 0x40
+    u8 unk41[3]; ///< 0x41
+    u8 isActive; ///< 0x44
+    u8 unk45[15]; ///< 0x45
+    s32 alpha; ///< 0x54
+    u8 unk58[12]; ///< 0x58
+    s32 scale; ///< 0x64
+} fldPanelVisibleState;
+SIZE_ASSERT(fldPanelVisibleState, 104);
+OFFSET_ASSERT(fldPanelVisibleState, unk0, 0);
+OFFSET_ASSERT(fldPanelVisibleState, state, 16);
+OFFSET_ASSERT(fldPanelVisibleState, unk14, 20);
+OFFSET_ASSERT(fldPanelVisibleState, isShown, 64);
+OFFSET_ASSERT(fldPanelVisibleState, unk41, 65);
+OFFSET_ASSERT(fldPanelVisibleState, isActive, 68);
+OFFSET_ASSERT(fldPanelVisibleState, unk45, 69);
+OFFSET_ASSERT(fldPanelVisibleState, alpha, 84);
+OFFSET_ASSERT(fldPanelVisibleState, unk58, 88);
+OFFSET_ASSERT(fldPanelVisibleState, scale, 100);
 
 #ifdef __cplusplus
 /// Size 0x60.

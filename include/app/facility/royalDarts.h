@@ -2180,6 +2180,7 @@ extern s16 *subDartsMembListResult HIDDEN;
 extern subDartsMembListDrawParam_t *subDartsMembListDrawParam HIDDEN;
 extern char subDartsPlayStarted[0] HIDDEN;
 extern fclWeaponFlagWord subDartsState HIDDEN;
+extern s32 subDartsPlayKind HIDDEN;
 extern fclSubDartsCursor subDartsCursor HIDDEN;
 extern void *subDartsFullscreenEntry HIDDEN;
 extern void *subDartsTurnsEntry HIDDEN;

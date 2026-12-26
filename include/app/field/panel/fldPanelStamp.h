@@ -303,7 +303,11 @@ SIZE_ASSERT(resrcMeshCmdSlot, 8);
 typedef struct utlDecodeJob_tag
 {
     hidControllerSupportResult *pSrc; ///< 0x0
-    s64 pThreadCtx; ///< 0x8
+#ifdef __cplusplus
+    nn::hid::ControllerSupportResultInfo *pThreadCtx; ///< 0x8
+#else
+    void *pThreadCtx; ///< 0x8
+#endif
     u8 ppDst[8]; ///< 0x10
     s32 decodeResult; ///< 0x18
     u8 isDone; ///< 0x1C

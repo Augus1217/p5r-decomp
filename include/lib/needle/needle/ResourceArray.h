@@ -1211,8 +1211,10 @@ extern gamePostPassParam needleUseGlobalPriorityParam HIDDEN;
 extern gamePostPassParam needleUseExtendAabbParam HIDDEN;
 extern gamePostPassParam needleOtherAttributeParam HIDDEN;
 extern gamePostPassParam needleRenderPassParam HIDDEN;
+extern u32 needleSmallFreeBlockCount HIDDEN;
 extern needleFreeList needleSmallFreeList HIDDEN;
 extern needleFreeList needleLargeFreeList HIDDEN;
+extern s32 needleCountedBufferCount HIDDEN;
 extern u64 needleBlobBuckets[64] HIDDEN;
 extern u64 needleNameBuckets[64] HIDDEN;
 }

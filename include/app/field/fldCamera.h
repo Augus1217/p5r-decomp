@@ -187,7 +187,7 @@ typedef struct fldCameraFollowWork_tag
     f32 baseRate; ///< 0x48
     u8 unk4c[4]; ///< 0x4C
     s64 pTarget; ///< 0x50
-    s64 pNode; ///< 0x58
+    gfdNode *pNode; ///< 0x58
     f32 posX; ///< 0x60
     f32 posY; ///< 0x64
     f32 posZ; ///< 0x68

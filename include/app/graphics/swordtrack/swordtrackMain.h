@@ -13,6 +13,20 @@ SIZE_ASSERT(sprState, 80);
 OFFSET_ASSERT(sprState, unk0, 0);
 OFFSET_ASSERT(sprState, pState, 72);
 
+/// Size 0x18.
+typedef struct swordtrackDataSource_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pSrc; ///< 0x8
+    s32 size; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} swordtrackDataSource;
+SIZE_ASSERT(swordtrackDataSource, 24);
+OFFSET_ASSERT(swordtrackDataSource, unk0, 0);
+OFFSET_ASSERT(swordtrackDataSource, pSrc, 8);
+OFFSET_ASSERT(swordtrackDataSource, size, 16);
+OFFSET_ASSERT(swordtrackDataSource, unk14, 20);
+
 /// Size 0x39.
 typedef struct swordtrackHandleEntry_tag
 {
@@ -67,7 +81,7 @@ OFFSET_ASSERT(swordtrackMainSnapshot, pSource, 72);
 typedef struct swordtrackMainWork2_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pSource; ///< 0x48
+    swordtrackDataSource *pSource; ///< 0x48
 } swordtrackMainWork2;
 SIZE_ASSERT(swordtrackMainWork2, 80);
 OFFSET_ASSERT(swordtrackMainWork2, unk0, 0);

@@ -977,6 +977,7 @@ u32 *fldPanelAssistBindButtons(fldPanelAssist *a0);
 s64 fldPanelAssistLoadSwitches(fldPanelAssist *pAssist);
 s64 fldPanelAssistTaskStart(gfdTask *a1);
 s64 fldPanelAssistUpdate(gfdTask *a1) HIDDEN;
+void fldTaskDestroy(gfdTask *pTask) HIDDEN;
 void fldObjSetFlag(fldObjFlag_t *a0);
 s64 fldPanelAssistApplyState(fldMoveSet *a0, s64 a1);
 extern f32 fldPanelLockOnRingScales[2] HIDDEN;

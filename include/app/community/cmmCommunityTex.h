@@ -80,7 +80,7 @@ typedef struct cmmPcIconRes_tag
 {
     PAK_FILE *pPak; ///< 0x0
     s64 pPlg; ///< 0x8
-    s64 pSprWork; ///< 0x10
+    sprWork_s *pSprWork; ///< 0x10
 } cmmPcIconRes;
 SIZE_ASSERT(cmmPcIconRes, 24);
 OFFSET_ASSERT(cmmPcIconRes, pPak, 0);

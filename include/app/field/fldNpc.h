@@ -1055,11 +1055,25 @@ OFFSET_ASSERT(fldNpcSlot, unk284, 644);
 typedef struct fldNpcSpeedTask_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pWork; ///< 0x48
+    fldNpcSpeedWork *pWork; ///< 0x48
 } fldNpcSpeedTask;
 SIZE_ASSERT(fldNpcSpeedTask, 80);
 OFFSET_ASSERT(fldNpcSpeedTask, unk0, 0);
 OFFSET_ASSERT(fldNpcSpeedTask, pWork, 72);
+
+/// Size 0x228.
+typedef struct fldNpcSpeedWork_tag
+{
+    u8 unk0[276]; ///< 0x0
+    f32 speedCur; ///< 0x114
+    u8 unk118[264]; ///< 0x118
+    s64 pTask; ///< 0x220
+} fldNpcSpeedWork;
+SIZE_ASSERT(fldNpcSpeedWork, 552);
+OFFSET_ASSERT(fldNpcSpeedWork, unk0, 0);
+OFFSET_ASSERT(fldNpcSpeedWork, speedCur, 276);
+OFFSET_ASSERT(fldNpcSpeedWork, unk118, 280);
+OFFSET_ASSERT(fldNpcSpeedWork, pTask, 544);
 
 /// Size 0x2B0.
 typedef struct fldNpcTask_tag

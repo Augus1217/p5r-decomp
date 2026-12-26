@@ -10,7 +10,7 @@ namespace hh { namespace needle {
 class Rsdx11RenderTargetView : public RsdxObject
 {
 public:
-    hh::needle::Resource *m_pResource; ///< 0x10
+    needleResource *m_pResource; ///< 0x10
     u8 unk18[8]; ///< 0x18
     nn::gfx::detail::ColorTargetViewImpl<> m_View; ///< 0x20
     u8 unk68[24]; ///< 0x68

@@ -160,8 +160,16 @@ typedef struct evtSwitchSet_tag
     s64 pVtable; ///< 0x0
     evtSwitchAllocator *allocator; ///< 0x8
     u8 unk10[8]; ///< 0x10
-    s64 skipObj; ///< 0x18
-    s64 logObj; ///< 0x20
+#ifdef __cplusplus
+    gameSelectMenu *skipObj; ///< 0x18
+#else
+    void *skipObj; ///< 0x18
+#endif
+#ifdef __cplusplus
+    gameSelectMenu *logObj; ///< 0x20
+#else
+    void *logObj; ///< 0x20
+#endif
     s64 autoObj; ///< 0x28
     s64 skipBinding; ///< 0x30
     s64 logBinding; ///< 0x38

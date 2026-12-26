@@ -187,6 +187,7 @@ extern u8 scnStartPnlTextSleep[7] HIDDEN;
 extern u8 scnStartPnlTextFullwidthLabel[13] HIDDEN;
 extern u8 scnStartPnlTextHomeVeranda[19] HIDDEN;
 extern u8 scnStartPnlTextGoOut[13] HIDDEN;
+extern s32 scnStartPnlResult HIDDEN;
 extern gfdTask *sTask HIDDEN;
 #ifdef __cplusplus
 }

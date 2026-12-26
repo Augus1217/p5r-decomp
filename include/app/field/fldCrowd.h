@@ -55,7 +55,7 @@ typedef struct fldCrowdObjAnim_tag
     u8 unk5[67]; ///< 0x5
     s32 partCount; ///< 0x48
     u8 unk4c[68]; ///< 0x4C
-    s64 pParts; ///< 0x90
+    fldCrowdObjPart *pParts; ///< 0x90
 } fldCrowdObjAnim;
 SIZE_ASSERT(fldCrowdObjAnim, 152);
 OFFSET_ASSERT(fldCrowdObjAnim, state, 0);
@@ -71,7 +71,7 @@ typedef struct fldCrowdObjFade_tag
     u8 unk0[72]; ///< 0x0
     s32 partCount; ///< 0x48
     u8 unk4c[68]; ///< 0x4C
-    s64 pParts; ///< 0x90
+    fldCrowdObjPart *pParts; ///< 0x90
 } fldCrowdObjFade;
 SIZE_ASSERT(fldCrowdObjFade, 152);
 OFFSET_ASSERT(fldCrowdObjFade, unk0, 0);
@@ -83,7 +83,7 @@ OFFSET_ASSERT(fldCrowdObjFade, pParts, 144);
 typedef struct fldCrowdObjFlags_tag
 {
     u8 unk0[144]; ///< 0x0
-    s64 pParts; ///< 0x90
+    fldCrowdObjPart *pParts; ///< 0x90
 } fldCrowdObjFlags;
 SIZE_ASSERT(fldCrowdObjFlags, 152);
 OFFSET_ASSERT(fldCrowdObjFlags, unk0, 0);
@@ -97,7 +97,7 @@ typedef struct fldCrowdObjLoad_tag
     u8 unk8[64]; ///< 0x8
     s32 partCount; ///< 0x48
     u8 unk4c[68]; ///< 0x4C
-    s64 pParts; ///< 0x90
+    fldCrowdObjPart *pParts; ///< 0x90
 } fldCrowdObjLoad;
 SIZE_ASSERT(fldCrowdObjLoad, 152);
 OFFSET_ASSERT(fldCrowdObjLoad, index, 0);
@@ -151,6 +151,20 @@ typedef struct fldCrowdObjPartList_tag
 SIZE_ASSERT(fldCrowdObjPartList, 16);
 OFFSET_ASSERT(fldCrowdObjPartList, unk0, 0);
 OFFSET_ASSERT(fldCrowdObjPartList, pEntries, 8);
+
+/// Size 0x18.
+typedef struct fldCrowdObjPart_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pResrc; ///< 0x8
+    s32 animId; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} fldCrowdObjPart;
+SIZE_ASSERT(fldCrowdObjPart, 24);
+OFFSET_ASSERT(fldCrowdObjPart, unk0, 0);
+OFFSET_ASSERT(fldCrowdObjPart, pResrc, 8);
+OFFSET_ASSERT(fldCrowdObjPart, animId, 16);
+OFFSET_ASSERT(fldCrowdObjPart, unk14, 20);
 
 /// Size 0x10.
 typedef struct fldCrowdObjResrc_tag
@@ -356,7 +370,7 @@ typedef struct fldModelNode_tag
     u8 unk4c[4]; ///< 0x4C
     gfdNode *pNode; ///< 0x50
     u8 unk58[56]; ///< 0x58
-    s64 pResrcs; ///< 0x90
+    fldCrowdObjPart *pResrcs; ///< 0x90
 } fldModelNode;
 SIZE_ASSERT(fldModelNode, 152);
 OFFSET_ASSERT(fldModelNode, unk0, 0);

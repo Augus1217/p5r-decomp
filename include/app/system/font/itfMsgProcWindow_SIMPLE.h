@@ -1111,12 +1111,15 @@ void itfOverlayPosSet(itfPosition *pPos);
 s64 frFontItfNoop(void);
 itfMsgProcedureGetData_ret_t *itfMsgProcedureClose(s32 id);
 extern u8 ITF_MSG_WINDOW_ANIM_PARAMS[160] HIDDEN;
+extern s16 itfMesManagerDrawMode HIDDEN;
 extern itfMesManagerBaseYValue itfMesManagerBaseY HIDDEN;
 extern itfMesManagerBaseXValue itfMesManagerBaseX HIDDEN;
 extern itfMesManagerOffsetYValue itfMesManagerOffsetY HIDDEN;
 extern itfMesScaleX itfMesManagerScaleX HIDDEN;
 extern itfMesScaleY itfMesManagerScaleY HIDDEN;
+extern u8 itfMesManagerVisible2 HIDDEN;
 extern itfMesCursorPos itfMesManagerCursor HIDDEN;
+extern u8 itfMesManagerVisible1 HIDDEN;
 extern itfMesBaseOffset itfMesManagerScaleFactor HIDDEN;
 extern char itfMesManagerEntries[7052] HIDDEN;
 #ifdef __cplusplus

@@ -282,7 +282,7 @@ typedef struct gfdEPLPolygonWind_tag
     void *command[2]; ///< 0x80
     void *jobData; ///< 0x90
     void *parts; ///< 0x98
-    gfdEPLPolygonWind_tag_A0_t *params; ///< 0xA0
+    gfdEPLParameter *params; ///< 0xA0
     u8 unka8[8]; ///< 0xA8
 } gfdEPLPolygonWind;
 SIZE_ASSERT(gfdEPLPolygonWind, 176);
@@ -313,14 +313,6 @@ struct gfdEPLPolygonWind_tag_70_t
 SIZE_ASSERT(gfdEPLPolygonWind_tag_70_t, 16);
 OFFSET_ASSERT(gfdEPLPolygonWind_tag_70_t, pAsset, 0);
 OFFSET_ASSERT(gfdEPLPolygonWind_tag_70_t, pTexture, 8);
-
-/// Size 0x8.
-struct gfdEPLPolygonWind_tag_A0_t
-{
-    void *pParams; ///< 0x0
-};
-SIZE_ASSERT(gfdEPLPolygonWind_tag_A0_t, 8);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag_A0_t, pParams, 0);
 
 /// Size 0xA0.
 typedef struct gfdEPLTrailEmitter_tag

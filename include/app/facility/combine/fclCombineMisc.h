@@ -160,7 +160,7 @@ OFFSET_ASSERT(fclCmbMiscSkillLimit, unkc, 12);
 typedef struct fclCmbMiscSpreadRef_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pSpreadId; ///< 0x8
+    u16 *pSpreadId; ///< 0x8
 } fclCmbMiscSpreadRef;
 SIZE_ASSERT(fclCmbMiscSpreadRef, 16);
 OFFSET_ASSERT(fclCmbMiscSpreadRef, unk0, 0);
@@ -393,6 +393,7 @@ void fclCmbMiscSetStockFlag(s64 a0, char a1);
 extern s32 num_Table[7] HIDDEN;
 extern u32 fclCmbMiscParamGlobals[5] HIDDEN;
 extern u32 fclCmbMiscAffinityTable[63] HIDDEN;
+extern u32 fclCmbMiscPersonaCondNum HIDDEN;
 extern fclCmbMiscPersonaFlagEntry *fclCmbMiscPersonaFlagTable HIDDEN;
 extern s32 fclCmbMiscPersonaFlagTableNum HIDDEN;
 extern fclCmbMiscSkillLimit fclCmbMiscSkillLimitTable HIDDEN;

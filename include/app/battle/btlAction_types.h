@@ -12385,7 +12385,7 @@ public:
         s64 m_spSkillTimeline; ///< 0x8
         s64 m_pListNode; ///< 0x10
         btl::Skill::Timeline_18_t *m_pCutLink; ///< 0x18
-        btl::Skill::Timeline_20_t *m_pCut; ///< 0x20
+        btl::Skill::Cut *m_pCut; ///< 0x20
         s64 m_spAction; ///< 0x28
         s64 m_pLink; ///< 0x30
         s64 m_pState; ///< 0x38
@@ -12957,7 +12957,7 @@ public:
     u8 m_unk7d8[232]; ///< 0x7D8
     s8 field_8c0; ///< 0x8C0
     u8 m_unk8c1[7]; ///< 0x8C1
-    void *m_pScript; ///< 0x8C8
+    btl::event::Script *m_pScript; ///< 0x8C8
     s64 m_spSceneAction; ///< 0x8D0
     btlEventLink *m_pSceneLink; ///< 0x8D8
     btlSlotRef *m_pSceneSlot; ///< 0x8E0
@@ -30114,22 +30114,22 @@ typedef struct fldPanelRoadmapBinding_tag
 {
     u8 kindA; ///< 0x0
     u8 unk1[7]; ///< 0x1
-    s64 pRefA; ///< 0x8
+    fldPanelRoadmapBindingRef *pRefA; ///< 0x8
     u8 kindB; ///< 0x10
     u8 unk11[7]; ///< 0x11
-    s64 pRefB; ///< 0x18
+    fldPanelRoadmapBindingRef *pRefB; ///< 0x18
     u8 kindC; ///< 0x20
     u8 unk21[7]; ///< 0x21
-    s64 pRefC; ///< 0x28
+    fldPanelRoadmapBindingRef *pRefC; ///< 0x28
     u8 kindD; ///< 0x30
     u8 unk31[7]; ///< 0x31
-    s64 pRefD; ///< 0x38
+    fldPanelRoadmapBindingRef *pRefD; ///< 0x38
     u8 kindE; ///< 0x40
     u8 unk41[7]; ///< 0x41
-    s64 pRefE; ///< 0x48
+    fldPanelRoadmapBindingRef *pRefE; ///< 0x48
     u8 kindF; ///< 0x50
     u8 unk51[7]; ///< 0x51
-    s64 pRefF; ///< 0x58
+    fldPanelRoadmapBindingRef *pRefF; ///< 0x58
 } fldPanelRoadmapBinding;
 SIZE_ASSERT(fldPanelRoadmapBinding, 96);
 OFFSET_ASSERT(fldPanelRoadmapBinding, kindA, 0);
