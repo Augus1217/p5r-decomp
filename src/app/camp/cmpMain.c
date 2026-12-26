@@ -132,65 +132,17 @@ void cmpMainFreeWorkData(gfdTask *id)
     gfdMemFree(id->workData);
 }
 
-#ifdef NON_MATCHING
-// 8/10 words differ
 char cmpCheckDrawDisable(void)
 {
     return cmpMainLocal.s_CmpMainActive == 0 || cmpMainLocal.cmpMainPaused != 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-char cmpCheckDrawDisable(void)
-{
-    return cmpMainLocal.s_CmpMainActive == 0 || cmpMainLocal.cmpMainPaused != 0;
-}
 
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-char cmpCheckDrawDisable(void)
-{
-    return cmpMainLocal.s_CmpMainActive == 0 || cmpMainLocal.cmpMainPaused != 0;
-}
-#else
-INCLUDE_ASM(cmpCheckDrawDisable);
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 8/10 words differ
 s32 cmpMainIsActive(void)
 {
     return (cmpMainLocal.s_CmpMainActive != 0) & (cmpMainLocal.s_CmpGameReady != 0);
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-s32 cmpMainIsActive(void)
-{
-    return (cmpMainLocal.s_CmpMainActive != 0) & (cmpMainLocal.s_CmpGameReady != 0);
-}
-
-#else
-#ifdef NON_MATCHING
-// 8/12 words differ
-s32 cmpMainIsActive(void)
-{
-    return (cmpMainLocal.s_CmpMainActive != 0) & (cmpMainLocal.s_CmpGameReady != 0);
-}
-#else
-INCLUDE_ASM(cmpMainIsActive);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(cmpMainGetMlrEntry);
 INCLUDE_ASM(cmpMainGetMlrEntryAlt);
