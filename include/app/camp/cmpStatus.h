@@ -1098,7 +1098,7 @@ char cmpChgActionCampStatus(_cmp_status_draw_type *cmpStatusDraw, char Action);
 s32 cmpStatusSyncOnce(cmpStatusSync *pSync);
 s32 cmpStatusSetCursorIndex(cmpStatusCursorWork *a0, s32 a1, u32 a2);
 void cmpStatusBgSetup(cmpStatusWork *a0, char a1);
-s64 cmpStatusIsFlagSet(void);
+bool cmpStatusIsFlagSet(void);
 #ifdef __cplusplus
 void cmpPersonaStatusMouseUpdate(cmpPersonaMouseWork *a1, u64 a2);
 #else

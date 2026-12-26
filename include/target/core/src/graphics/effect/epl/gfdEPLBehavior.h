@@ -106,24 +106,6 @@ OFFSET_ASSERT(gfdEPLBehaviorBasicParams, life, 352);
 OFFSET_ASSERT(gfdEPLBehaviorBasicParams, seed, 356);
 OFFSET_ASSERT(gfdEPLBehaviorBasicParams, unk168, 360);
 
-/// Size 0x168.
-typedef struct gfdEPLBehaviorCreateParams_tag
-{
-    u8 unk0[332]; ///< 0x0
-    s32 stride; ///< 0x14C
-    u8 unk150[12]; ///< 0x150
-    u8 flags; ///< 0x15C
-    u8 unk15d[7]; ///< 0x15D
-    s32 mode; ///< 0x164
-} gfdEPLBehaviorCreateParams;
-SIZE_ASSERT(gfdEPLBehaviorCreateParams, 360);
-OFFSET_ASSERT(gfdEPLBehaviorCreateParams, unk0, 0);
-OFFSET_ASSERT(gfdEPLBehaviorCreateParams, stride, 332);
-OFFSET_ASSERT(gfdEPLBehaviorCreateParams, unk150, 336);
-OFFSET_ASSERT(gfdEPLBehaviorCreateParams, flags, 348);
-OFFSET_ASSERT(gfdEPLBehaviorCreateParams, unk15d, 349);
-OFFSET_ASSERT(gfdEPLBehaviorCreateParams, mode, 356);
-
 /// Size 0x40.
 typedef struct gfdEPLBehaviorEmitter_tag
 {
@@ -779,24 +761,24 @@ OFFSET_ASSERT(gfdParticleRot, rangeB, 60);
 #ifdef __cplusplus
 extern "C" {
 #endif
-f32 gfdEPLBehaviorScaleState(gfdEmitterScale *a0, f32 a1);
+f32 gfdEPLBehaviorScaleState(gfdEmitterScale *pScale, f32 factor);
 void gfdEmitterBatchRotSpawn(gfdEmitterBatchRot *a1, u32 a2, f32 a3);
 void gfdParticleRotInit(gfdParticleRot *a0, gfdEmitterParamsRot *a1, u32 *a2, f32 a3);
 void gfdEPLBehaviorReadRangeParams(gfdStream *a0, gfdEPLBehaviorRangeParams *a1);
 s64 gfdEPLBehaviorWriteRangeParams(gfdStream *pStream, gfdEPLBehaviorRangeSaveParams *pParams);
 void gfdEPLBehaviorUpdateEmitter(gfdEmitterState *a0, f32 a1);
-f32 gfdEPLBehaviorScaleStateWide(gfdEmitterScale *a0, f32 a1);
+f32 gfdEPLBehaviorScaleStateWide(gfdEmitterScale *pScale, f32 factor);
 s64 gfdEPLBehaviorSpawnParticleSlot(gfdEmitterSpawnState *a0, s64 a1, f32 a3);
 void gfdEPLBehaviorSpawnParticle(gfdEPLBehaviorParticle *pParticle, gfdEPLBehaviorSpawner *pSpawner, u32 *pSeed);
 void gfdEPLBehaviorReadPairParams(gfdStream *a0, gfdEPLBehaviorPairParams *a1);
 s64 gfdEPLBehaviorWritePairParams(gfdStream *pStream, gfdEPLBehaviorPairSaveParams *pParams);
 void gfdEPLBehaviorUpdateSubEmitter(gfdEmitterState *a0, f32 a1);
-f32 gfdEPLBehaviorScaleStateAlt(gfdEmitterScale *a0, f32 a1);
+f32 gfdEPLBehaviorScaleStateAlt(gfdEmitterScale *pScale, f32 factor);
 void gfdEPLBehaviorSpawnSubParticleSlot(gfdEPLBehaviorSubParticleSlot *a0, u32 a1, f32 a2);
 void gfdEPLBehaviorSpawnSubParticle(gfdEPLBehaviorSubParticle *a0, gfdEPLBehaviorSubSpawner *a1, u32 *a2, f32 a3);
 void gfdEPLBehaviorReadFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeParams *pParams);
 s64 gfdEPLBehaviorWriteFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeSaveParams *pParams);
-gfdEPLBehavior *gfdEPLBehaviorCreate(u32 type, u32 number, gfdEPLBehaviorCreateParams *a2);
+gfdEPLBehavior *gfdEPLBehaviorCreate(u32 type, u32 number, gfdEPLBehaviorBasicParams *pParams);
 void gfdEPLBehaviorRelease(gfdEPLBehavior *pBehavior);
 void gfdEPLBehaviorUpdate(gfdEPLBehavior *pBehavior, f32 deltaTime, char async);
 void gfdEPLBehaviorSetWholeScale(gfdEPLBehavior *pBehavior, f32 scale);

@@ -16,7 +16,7 @@ bool appSaveEntryBuffer::CheckRead()
         u32 count = m_Count;
         if (count != 0)
         {
-            u8 *pEnd = reinterpret_cast<u8 *>(gameSaveSystemExtWrite(4, count, reinterpret_cast<s64>(pBuffer)));
+            u8 *pEnd = gameSaveSystemExtWrite(4, count, pBuffer);
             if (pEnd != nullptr)
             {
                 if (static_cast<u64>(pEnd - reinterpret_cast<u8 *>(pBuffer)) <= GetSize())
@@ -37,7 +37,7 @@ bool appSaveEntryBuffer::CheckWrite()
         u32 count = m_Count;
         if (count != 0)
         {
-            u8 *pEnd = reinterpret_cast<u8 *>(gameSaveSystemExtRead(4, count, reinterpret_cast<s64>(pBuffer)));
+            u8 *pEnd = gameSaveSystemExtRead(4, count, pBuffer);
             if (pEnd != nullptr)
             {
                 if (static_cast<u64>(pEnd - reinterpret_cast<u8 *>(pBuffer)) <= GetSize())

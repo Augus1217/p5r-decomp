@@ -95,7 +95,7 @@ void gfdEPLTexturePrepare(gfdEPLTexture *pEPT);
 s32 gfdGridGetCellPos(gfdEPLBoardGridParam *a0, gfdEPLBoardTiming *a1, f32 a2);
 s64 gfdResourceLoad(s64 path, u32 arg);
 gfdResource *gfdResourceStreamRead(gfdStream *pStream);
-void gfdResourceFree(void *pResource) HIDDEN;
+void gfdResourceFree(gfdResource *pResource) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

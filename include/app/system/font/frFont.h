@@ -1244,7 +1244,7 @@ s64 frGetStrWidth2(frFontQueueItem *a0);
 s32 frFontGetStrWidthEx(const char *text, u8 a1, char a2);
 s32 frFontGetTextWidth(void *a0, u8 a1, char a2);
 s64 frPreCalcStrWidth(void *a1, s64 a2, s64 a3, s64 a4);
-s64 frFontCalcStrWidth(s64 a1, s64 a2, s64 a3);
+s64 frFontCalcStrWidth(const char *pStr, s32 a1, s32 a3);
 s32 frFontGetStrWidth(char *str, s32 a1, s32 size);
 void frSetMessageDefStepY(void);
 void frSetMessageStepY(s32 StepY);

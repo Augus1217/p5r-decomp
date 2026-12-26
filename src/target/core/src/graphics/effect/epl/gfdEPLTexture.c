@@ -38,13 +38,11 @@ s64 gfdResourceLoad(s64 path, u32 arg)
 }
 
 INCLUDE_ASM(gfdResourceStreamRead);
-void gfdResourceFree(void *pResource)
+void gfdResourceFree(gfdResource *pResource)
 {
-    gfdResource *pRes = (gfdResource *)pResource;
-
-    if (pRes->pAsset)
+    if (pResource->pAsset)
     {
-        gfdAssetRelease((gfdAsset *)pRes->pAsset);
+        gfdAssetRelease((gfdAsset *)pResource->pAsset);
     }
-    gfdChipFree(pRes);
+    gfdChipFree(pResource);
 }

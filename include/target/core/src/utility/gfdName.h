@@ -44,7 +44,7 @@ s32 gfdNameCompare(gfdName *p0, gfdName *p1);
 s32 gfdNameCompareString(gfdName *p0, char *p1);
 gfdName *gfdNameReplaceChar(gfdName *result, char a1, u8 to);
 bool gfdNameEqual(gfdNameEntry *a0, gfdNameEntry *pLeft);
-char gfdNameEqualStringHash(gfdName *p0, char *p1, u32 hash);
+bool gfdNameEqualStringHash(gfdName *pName, char *pStr, u32 hash);
 s64 gfdNameStreamRead(gfdStream *a0, gfdName *a1);
 s32 gfdNameStreamWrite(gfdStream *pStream, gfdName *pName);
 #ifdef __cplusplus

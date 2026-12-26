@@ -43,28 +43,6 @@ OFFSET_ASSERT(cslibKeyHelpArrays, index, 208);
 OFFSET_ASSERT(cslibKeyHelpArrays, unkd4, 212);
 OFFSET_ASSERT(cslibKeyHelpArrays, pNext, 216);
 
-/// Size 0x128.
-struct gfdFreeListAllocCore_ret_t
-{
-    u8 unk0[216]; ///< 0x0
-    s64 unkd8; ///< 0xD8
-    u8 unke0[24]; ///< 0xE0
-    s64 unkf8; ///< 0xF8
-    u8 unk100[8]; ///< 0x100
-    s32 unk108; ///< 0x108
-    u8 unk10c[20]; ///< 0x10C
-    s64 unk120; ///< 0x120
-};
-SIZE_ASSERT(gfdFreeListAllocCore_ret_t, 296);
-OFFSET_ASSERT(gfdFreeListAllocCore_ret_t, unk0, 0);
-OFFSET_ASSERT(gfdFreeListAllocCore_ret_t, unkd8, 216);
-OFFSET_ASSERT(gfdFreeListAllocCore_ret_t, unke0, 224);
-OFFSET_ASSERT(gfdFreeListAllocCore_ret_t, unkf8, 248);
-OFFSET_ASSERT(gfdFreeListAllocCore_ret_t, unk100, 256);
-OFFSET_ASSERT(gfdFreeListAllocCore_ret_t, unk108, 264);
-OFFSET_ASSERT(gfdFreeListAllocCore_ret_t, unk10c, 268);
-OFFSET_ASSERT(gfdFreeListAllocCore_ret_t, unk120, 288);
-
 /// Size 0x20.
 typedef struct gfdFreeListNode_tag
 {
@@ -156,7 +134,7 @@ extern "C" {
 #endif
 gfdFreeList *gfdFreeListCreate(u32 entrySize, u32 entriesPerBlock, u32 alignment, u32 preallocBlocks, gfdFreeList *placeSpaceForHandle, u32 hint);
 void gfdFreeListRelease(gfdFreeList *pFreeList);
-gfdFreeListAllocCore_ret_t *gfdFreeListAllocCore(gfdFreeList *pFreeList);
+void *gfdFreeListAllocCore(gfdFreeList *pFreeList);
 void gfdFreeListFree(gfdFreeList *pFreeList, void *pEntry);
 s32 gfdFreeListReleaseCompleted(gfdFreeListNode *a0);
 u32 gfdFreeListReleaseAllCompleted(void);

@@ -6,18 +6,15 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLParticle.h"
 
-void gfdThJobEPLBehaviorUpdateSetup(void **pJob, gfdEPLBehavior *pBehavior, f32 time)
+void gfdThJobEPLBehaviorUpdateSetup(gfdJob *pJob, gfdEPLBehavior *pBehavior, f32 time)
 {
-    gfdJob *pTask = (gfdJob *)pJob;
-
-    pTask->func = (void *)gfdThJobEPLBehaviorUpdate;
-    pTask->work.userData[0] = (s64)pBehavior;
-    pTask->work.userData[1] = __builtin_bit_cast(s32, time);
+    pJob->func = (void *)gfdThJobEPLBehaviorUpdate;
+    pJob->work.userData[0] = (s64)pBehavior;
+    pJob->work.userData[1] = __builtin_bit_cast(s32, time);
 }
 
-void gfdThJobEPLBehaviorUpdate(void **pJob)
+void gfdThJobEPLBehaviorUpdate(gfdJobWork *pWork)
 {
-    gfdJobWork *pWork = (gfdJobWork *)pJob;
     gfdEPLBehavior *pBehavior = ((gfdEPLBehavior **)pWork->userData)[0];
 
     gfdEPLBehaviorGetTypeValue(pBehavior, __builtin_bit_cast(f32, (s32)pWork->userData[1]));

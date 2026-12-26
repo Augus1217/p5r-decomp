@@ -180,12 +180,12 @@ void gfdEPLBehaviorGetEmitterTransform(gfdEPLBehaviorEmitter *pEmitter, u32 *pOu
 
 void gfdEPLBehaviorReset(gfdEPLBehavior *pBehavior)
 {
-    gfdEPLBehaviorCreateParams *pParams = (gfdEPLBehaviorCreateParams *)pBehavior->params;
+    gfdEPLBehaviorBasicParams *pParams = (gfdEPLBehaviorBasicParams *)pBehavior->params;
     s32 mode;
     if (pParams->flags & 4) {
         mode = gfdRand();
     } else {
-        mode = pParams->mode;
+        mode = pParams->seed;
     }
     pBehavior->seed = mode;
     pBehavior->base = mode;

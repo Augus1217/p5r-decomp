@@ -175,7 +175,7 @@ void gfdEPLParticleApplyKey(gfdEPLParticle *pParticle, gfdKeyTrack *pKey);
 void gfdEPLParticleSetDirty(gfdEPLParticle *pParticle);
 void gfdEPLEmitterUpdateSpawn(gfdEmitterState *a0, f32 a1);
 f32 gfdEmitterScaleParams(gfdEmitterScale *pScale, f32 scale);
-void gfdEPLBehaviorInitParticle(gfdEPLBehaviorState *a1, u32 index, f32 life);
+void gfdEPLBehaviorInitParticle(gfdEPLBehaviorState *pState, u32 index, f32 life);
 void gfdEPLParticleInit(gfdEplMatrixIn *a0, gfdEPLParticleParams *a1, u32 *a2, f32 a3);
 extern void(*gfdEPLVertexBufferRelease)(void *) HIDDEN;
 extern void(*gfdEPLParticleJobRelease)(void) HIDDEN;

@@ -792,7 +792,7 @@ extern "C" {
 u32 *cmpPersonaPnlOpen(cmpPersonaPnl *a0, s16 a1);
 u32 *cmpPersonaPnlRelease(cmpPersonaPnl *a0);
 s64 cmpPersonaEffectCreate(s64 a1, s64 a2);
-void cmpSetPersonaSlotInfo(cmpPersonaSlotTable *table, u16 a1, u16 a2, char a3, bool a4, bool a5);
+void cmpSetPersonaSlotInfo(cmpPersonaSlotTable *table, u16 slot, u16 personaId, char slotNum, bool bNew, bool bFav);
 s64 j_gfdMemFree_1(s64 a1);
 void cmpFrontPageReset(cmpFrontPage *a0);
 void cmpFrontSlotSetActive(u16 *pSlot, char bActive);

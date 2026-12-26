@@ -79,7 +79,7 @@ gfdEPLParticle *gfdEPLParticleClone(gfdEPLParticle *pSrc)
         number = 500;
     }
     pParticle->number = number;
-    pParticle->behavior = gfdEPLBehaviorCreate(type, number, (gfdEPLBehaviorCreateParams *)pParams);
+    pParticle->behavior = gfdEPLBehaviorCreate(type, number, pParams);
     pParameter = pSrc->params;
     pParticle->params = pParameter;
     gfdAtomicIncrement(&pParameter->ref.count);
@@ -180,7 +180,7 @@ gfdEPLParticle *gfdEPLParticleStreamRead(gfdStream *pStream)
         number = 500;
     }
     pParticle->number = number;
-    pParticle->behavior = gfdEPLBehaviorCreate(type, number, (gfdEPLBehaviorCreateParams *)pParams);
+    pParticle->behavior = gfdEPLBehaviorCreate(type, number, pParams);
     pParticle->params = gfdEPLParameterCreate(pData, gfdEPLBehaviorTypeGetParamsSize(type) + 16);
     gfdChipFree(pData);
     pAsset = gfdAssetStreamRead(pStream);

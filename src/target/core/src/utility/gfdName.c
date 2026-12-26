@@ -170,11 +170,11 @@ bool gfdNameEqual(gfdNameEntry *pLeft, gfdNameEntry *pRight)
     return pLeft->hash == pRight->hash && j_strcmp_got(pLeft->pName, pRight->pName) == 0;
 }
 
-char gfdNameEqualStringHash(gfdName *p0, char *p1, u32 hash)
+bool gfdNameEqualStringHash(gfdName *pName, char *pStr, u32 hash)
 {
-    if (p0->string == 0)
-        return 0;
-    return p0->hash == hash || (p0->flags & 1) == 0 ? j_strcmp_got((const char *)p0->string, p1) == 0 : 0;
+    if (pName->string == 0)
+        return false;
+    return pName->hash == hash || (pName->flags & 1) == 0 ? j_strcmp_got((const char *)pName->string, pStr) == 0 : false;
 }
 
 INCLUDE_ASM(gfdNameStreamRead);

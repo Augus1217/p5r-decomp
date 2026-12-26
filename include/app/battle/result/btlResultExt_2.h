@@ -65,7 +65,7 @@ OFFSET_ASSERT(btlCutsceneListData, unk18, 24);
 
 extern "C" {
 bool btlResultIsState5(btlResultContext *pContext);
-void btlResultSetState3(btlResultContext *a0);
+void btlResultSetState3(btlResultContext *pContext);
 void btlResultSetState6(btlResultContext *pContext);
 bool btlResultIsNotState6(btlResultContext *pContext);
 s64 btlResultGetSeq(void) HIDDEN;

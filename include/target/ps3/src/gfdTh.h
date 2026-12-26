@@ -200,8 +200,8 @@ OFFSET_ASSERT(gfdThJobTailArg, pData, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdThJobEPLBehaviorUpdateSetup(void **pJob, gfdEPLBehavior *pBehavior, f32 time);
-void gfdThJobEPLBehaviorUpdate(void **pJob) HIDDEN;
+void gfdThJobEPLBehaviorUpdateSetup(gfdJob *pJob, gfdEPLBehavior *pBehavior, f32 time);
+void gfdThJobEPLBehaviorUpdate(gfdJobWork *pWork) HIDDEN;
 s64 gfdThJobEPLBehaviorCreateJobData(void);
 void gfdThJobEPLBehaviorReleaseJobData(void);
 void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *pSetup, gfdEPLParticle *pParticle);

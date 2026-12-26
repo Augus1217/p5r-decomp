@@ -42,7 +42,7 @@ INCLUDE_ASM(cmpStatusSyncOnce);
 
 INCLUDE_ASM(cmpStatusSetCursorIndex);
 INCLUDE_ASM(cmpStatusBgSetup);
-s64 cmpStatusIsFlagSet(void)
+bool cmpStatusIsFlagSet(void)
 {
     return j_datGetFlag(0x40000004);
 }

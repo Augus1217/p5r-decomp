@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 void gfdNodeInitialize(gfdNode *pNode);
-gfdProperty *gfdNodeFinalize(gfdNode *a0);
+void gfdNodeFinalize(gfdNode *pNode);
 gfdNode *gfdNodeGetParent(gfdNode *pNode);
 s64 gfdNodeDetachChild(gfdNode *a0);
 gfdNode *gfdNodeCreate(void);
@@ -47,15 +47,15 @@ j_gfdNode_FA9D70_ret_t *j_gfdNodeEvaluateTransformHierarchy(gfdNode *pNode);
 s64 gfdNodeStreamReadHierarchy(gfdStream *a0);
 s32 gfdNodeStreamWriteHierarchy(gfdStream *pStream, gfdNode *pRoot);
 gfdNode *gfdNodeFindHierarchyByName(gfdNode *pRoot, char *pName);
-gfdNode *gfdNodeFindHierarchyByNameRecursive(gfdNode *pNode, char *pName, u32 hash, char root);
+gfdNode *gfdNodeFindHierarchyByNameRecursive(gfdNode *pNode, char *pName, u32 hash, bool root);
 gfdNode *gfdNodeFindByHelperID(gfdNodeHierarchy *pRoot, u32 helperId);
-gfdNode *gfdNodeFindByHelperIDRecursive(gfdNodeHierarchy *pHierarchy, u32 helperId, char ignoreTerminate);
+gfdNode *gfdNodeFindByHelperIDRecursive(gfdNodeHierarchy *pHierarchy, u32 helperId, bool ignoreTerminate);
 u32 gfdNodeGetCount(gfdNode *pNode);
 u32 gfdNodeGetCountRecursive(gfdNode *pNode, bool ignoreTerminate);
 u32 gfdNodeCollect(gfdNode *pNode, gfdItemArray *pArray);
-u32 gfdNodeCollectRecursive(gfdNode *pNode, gfdItemArray *pArray, char ignoreTerminate);
+u32 gfdNodeCollectRecursive(gfdNode *pNode, gfdItemArray *pArray, bool ignoreTerminate);
 u32 gfdNodeGetObjectCount(gfdNode *pNode, u32 type);
-u32 gfdNodeGetObjectCountRecursive(gfdNode *pNode, u32 type, char ignoreTerminate);
+u32 gfdNodeGetObjectCountRecursive(gfdNode *pNode, u32 type, bool ignoreTerminate);
 u32 gfdNodeCollectObject(gfdNode *pNode, u32 type, gfdItemArray *pArray);
 u32 gfdNodeCollectObjectRecursive(gfdNode *a1, u32 a2, gfdItemArray *a3, char a4);
 u32 gfdNodeCollectHelper(gfdNodeHierarchy *node, gfdItemArray *pArray);
