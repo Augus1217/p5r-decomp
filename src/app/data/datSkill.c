@@ -374,7 +374,7 @@ bool datSkillIsSupport(u16 skillId)
 
 #ifdef NON_MATCHING
 // 1/34 words differ
-s32 datUnitCanReceiveTechnical(datUnit *pUnit, u64 matchArg)
+s32 datUnitCanReceiveTechnical(datUnit *pUnit, u32 matchArg)
 {
     u32 id = matchArg;
     datTechnicalTable *pTable = datSkillGetTechnicalTable();
@@ -396,7 +396,7 @@ s32 datUnitCanReceiveTechnical(datUnit *pUnit, u64 matchArg)
 #else
 #ifdef NON_MATCHING
 // 1/36 words differ
-s32 datUnitCanReceiveTechnical(datUnit *pUnit, u64 matchArg)
+s32 datUnitCanReceiveTechnical(datUnit *pUnit, u32 matchArg)
 {
     u32 id = (u32)matchArg;
     datTechnicalTable *pTable = datSkillGetTechnicalTable();

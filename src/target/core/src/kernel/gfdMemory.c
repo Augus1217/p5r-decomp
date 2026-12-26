@@ -6,14 +6,14 @@
 
 void *gfdMemAllocCore(u64 size)
 {
-    return (void *)gfdRsdxHeapAlloc(size);
+    return gfdRsdxHeapAlloc(size);
 }
 
 INCLUDE_ASM(j_gfdRsdxHeapAllocAlign);
 INCLUDE_ASM(gfdMemRealloc);
 void *gfdMemCalloc(u64 count, u64 size)
 {
-    return (void *)gfdRsdxHeapCalloc(count, size);
+    return gfdRsdxHeapCalloc(count, size);
 }
 
 void gfdMemFree(void *p)

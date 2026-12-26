@@ -158,7 +158,7 @@ INCLUDE_ASM(cmpAnimSyncCampStatus);
 // 7/24 words differ
 gfdTask *cmpStatusPersonaReset(cmpStatusPersona *pPersona)
 {
-    gfdTask *pTask = (gfdTask *)pPersona->pTask;
+    gfdTask *pTask = pPersona->pTask;
 
     if (!pTask)
     {
@@ -167,8 +167,8 @@ gfdTask *cmpStatusPersonaReset(cmpStatusPersona *pPersona)
     shdPersonaShadowHandle *pHandle = (shdPersonaShadowHandle *)shdPersonaStatusGetDispCtlProc(pTask);
     shdPersonaModelResetParam(pHandle);
     shdPersonaStatusSetShadowFlag(pHandle, 0);
-    shdPersonaStatusUpdate((gfdTask *)pPersona->pTask, 0);
-    return (gfdTask *)shdPersonaStatusFlagOff((gfdTask *)pPersona->pTask, 2);
+    shdPersonaStatusUpdate(pPersona->pTask, 0);
+    return shdPersonaStatusFlagOff(pPersona->pTask, 2);
 }
 
 #else
@@ -211,7 +211,7 @@ void cmpDestroyCampItem(cmpCampItemWork *pItem)
     }
     if (pItem->handle)
     {
-        j_gfdTaskKill_0((gfdTask *)pItem->handle);
+        j_gfdTaskKill_0(pItem->handle);
         pItem->handle = 0;
     }
     if (pItem->pSlotA)
@@ -364,7 +364,7 @@ INCLUDE_ASM(cmpStatusSetSlot);
 INCLUDE_ASM(cmpStatusBeforeEndProc);
 s32 cmpStatusWaitTaskEnd(cmpStatusTaskWait *pWait)
 {
-    gfdTask *pTask = (gfdTask *)pWait->pTask;
+    gfdTask *pTask = pWait->pTask;
 
     if (pTask && (gfdTaskExist(pTask) & 1))
     {

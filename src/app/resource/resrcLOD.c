@@ -30,15 +30,15 @@ void resrcLODSetHierarchyAlpha(resrcLODHierarchy *pHierarchy, f32 alpha)
     resrcLODHierarchy *pChild;
     resrcLODMaterial *pMaterial;
 
-    for (pLink = pHierarchy->pMaterialLink; pLink; pLink = (resrcLODMaterialLink *)pLink->pNext)
+    for (pLink = pHierarchy->pMaterialLink; pLink; pLink = pLink->pNext)
     {
         if (pLink->type == 4)
         {
-            pMaterial = (resrcLODMaterial *)pLink->pMaterial;
+            pMaterial = pLink->pMaterial;
             gfdMaterialSetLodAlpha(pMaterial, pMaterial->colorR, pMaterial->colorG, pMaterial->colorB, alpha);
         }
     }
-    for (pChild = pHierarchy->pChild; pChild; pChild = *(resrcLODHierarchy **)pChild->unke0)
+    for (pChild = pHierarchy->pChild; pChild; pChild = pChild->pNextSibling)
     {
         resrcLODSetHierarchyAlpha(pChild, alpha);
     }

@@ -76,7 +76,7 @@ void saveRelease(gfdTask *id)
     gfdTask_tag_50_t *pWork = id->pWork;
     if (pWork != nullptr)
     {
-        void **pType = ((void **(*)(gfdTask_tag_50_t *))pWork->pVtbl->pGet)(pWork);
+        void **pType = pWork->pVtbl->pGet(pWork);
         if (pType != nullptr)
         {
             while (pType != (void **)appDeviceKeyMenuTitle)
@@ -87,7 +87,7 @@ void saveRelease(gfdTask *id)
                     return;
                 }
             }
-            ((void (*)(gfdTask_tag_50_t *))pWork->pVtbl->pRun)(pWork);
+            pWork->pVtbl->pRun(pWork);
         }
     }
 }

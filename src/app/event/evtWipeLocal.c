@@ -37,7 +37,7 @@ s64 evtWipeUpdateFrame(evtWipeFrameParam *pWipeFrameParam)
     s32 *pIds = (s32 *)pCommon->pParam;
     u32 frame;
 
-    evtWipeSetTime((evtWipe_s *)pWipeFrameParam, (f32)*pFrames);
+    evtWipeSetTime((f32)*pFrames);
     evtWipeSetPrimaryId(pIds[2]);
     evtWipeSetSecondaryId(pIds[3]);
     frame = *pFrames + 1;
@@ -106,7 +106,7 @@ s64 evtWipeUpdateInterp(evtWipeFrameParam *pWipeFrameParam)
 
     offsetX = (pParam[4] - pParam[2]) * frame / pCommon->frameCount + pParam[2];
     offsetY = (pParam[5] - pParam[3]) * frame / pCommon->frameCount + pParam[3];
-    evtWipeSetTime((evtWipe_s *)pWipeFrameParam, (f32)frame);
+    evtWipeSetTime((f32)frame);
     evtWipeSetOffset(offsetX, offsetY);
     evtWipeSetAlpha(((f32 *)pParam)[6]);
     evtWipeSetPrimaryId(pParam[7]);

@@ -21,7 +21,7 @@ INCLUDE_ASM(cmmMiscDrawEffectSprite);
 void cmmMiscSetCamera(cmmMiscCameraSetArg *pArg)
 {
     gfdCamera *pScene = gfdRenderGetSceneCamera(1);
-    gfdMesh_tag_50_t *pCameraArray = (gfdMesh_tag_50_t *)pArg->pList;
+    gfdMesh_tag_50_t *pCameraArray = pArg->pList;
     gfdCamera *pCamera;
     gfdNode *pNode;
     _VmathMatrix4 *pWorld;
@@ -30,7 +30,7 @@ void cmmMiscSetCamera(cmmMiscCameraSetArg *pArg)
     if (pCameraArray->numCameras < 1) {
         return;
     }
-    pCamera = ((gfdCamera **)pCameraArray->pCameras)[0];
+    pCamera = pCameraArray->pCameras[0];
     if (pCamera == nullptr) {
         return;
     }

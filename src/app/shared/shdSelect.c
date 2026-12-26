@@ -191,7 +191,7 @@ void shdSelectMenuTaskDestroy(gfdTask *pTask)
         {
             if (pType == shdSelectMenuData)
             {
-                ((void (*)(gfdTask_tag_50_t *))pWork->pVtbl->pRun)(pWork);
+                pWork->pVtbl->pRun(pWork);
                 return;
             }
             pType = *(void **)pType;

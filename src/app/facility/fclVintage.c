@@ -25,7 +25,7 @@ void fclVintageShopEnd(gfdTask *pTask)
     cldDateDrawDisp(0);
     gfdMemFree(workData);
     if (pTask->pWork) {
-        ((void (*)(gfdTask_tag_50_t *))pTask->pWork->pVtbl->pRun)(pTask->pWork);
+        pTask->pWork->pVtbl->pRun(pTask->pWork);
     }
 }
 

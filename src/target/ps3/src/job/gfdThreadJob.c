@@ -1127,7 +1127,7 @@ gfdThJobPruneNode *gfdThJobListPrune(gfdThJobPruneHead **ppHead)
         pPrev = NULL;
         do
         {
-            pInfo = (gfdRenderSortItem *)pNode->pInfo;
+            pInfo = pNode->pInfo;
             pKeep = pNode;
             if (pInfo != NULL && pInfo->flags == 0 && pInfo->refCount == 0)
             {
@@ -1139,10 +1139,10 @@ gfdThJobPruneNode *gfdThJobListPrune(gfdThJobPruneHead **ppHead)
                 else
                 {
                     pKeep = NULL;
-                    pHead->pNode = (gfdThJobPruneNode *)pNode->pNext;
+                    pHead->pNode = pNode->pNext;
                 }
             }
-            pNode = (gfdThJobPruneNode *)pNode->pNext;
+            pNode = pNode->pNext;
             pPrev = pKeep;
         } while (pNode != NULL);
     }

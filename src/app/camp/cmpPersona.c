@@ -153,7 +153,7 @@ gfdTask *cmpPersonaResetStatus(cmpPersonaStatusTaskOwner *pOwner)
         shdPersonaModelResetParam(handle);
         shdPersonaStatusSetShadowFlag(handle, 0);
         shdPersonaStatusUpdate((gfdTask *)pOwner->pTask, 0);
-        return (gfdTask *)shdPersonaStatusFlagOff((gfdTask *)pOwner->pTask, 2);
+        return shdPersonaStatusFlagOff(pOwner->pTask, 2);
     }
     return task;
 }

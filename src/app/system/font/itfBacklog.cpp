@@ -683,7 +683,7 @@ void itfBacklogTaskDestroy(gfdTask *pTask)
     if (!pWork) {
         return;
     }
-    void **pType = ((void **(*)(gfdTask_tag_50_t *))pWork->pVtbl->pGet)(pWork);
+    void **pType = pWork->pVtbl->pGet(pWork);
     while (pType) {
         if (pType == (void **)itfBacklogTypeInfo) {
             ((void **(*)(gfdTask_tag_50_t *))pWork->pVtbl->pRun)(pWork);

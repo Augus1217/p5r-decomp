@@ -87,7 +87,7 @@ INCLUDE_ASM(gfdStreamRead);
 
 #ifdef NON_MATCHING
 // 32/34 words differ
-s32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType)
+u32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType)
 {
     s32 type = (u16)pStream->type;
     u32 pos;
@@ -125,7 +125,7 @@ s32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType)
 #else
 #ifdef NON_MATCHING
 // 25/40 words differ
-s32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType)
+u32 gfdStreamSeek(gfdStream *pStream, s32 offset, u32 seekType)
 {
     u32 pos;
     u32 size;
