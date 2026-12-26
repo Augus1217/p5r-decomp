@@ -139,7 +139,7 @@ void fldWipeRelease(fldWipeScene *pScene)
         }
         pScene->pWipe = 0;
     }
-    gfdName *pName = (gfdName *)pScene->pName;
+    gfdName *pName = pScene->pName;
     if (pName != NULL)
     {
         gfdTextureReleaseInside(pName);
@@ -256,7 +256,7 @@ INCLUDE_ASM(fldWipeMeshLoad);
 INCLUDE_ASM(fldWipeMeshPrepare);
 #ifdef NON_MATCHING
 // 2/52 words differ
-void fldCaptureCreate(fldCaptureBuffers *pBuffers, long double unused)
+void fldCaptureCreate(fldCaptureBuffers *pBuffers)
 {
     if (pBuffers->pCaptureTexture == NULL)
     {

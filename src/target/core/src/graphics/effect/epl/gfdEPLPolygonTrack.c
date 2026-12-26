@@ -10,7 +10,7 @@
 
 gfdEPLPolygonTrack *gfdEPLPolygonTrackCreate(u32 type, void *pParams)
 {
-    gfdEPLPolygonTrack *pTrack = (gfdEPLPolygonTrack *)gfdEPLPolygonTrackAlloc(type, (gfdEPLPolygonTrackSetup *)pParams);
+    gfdEPLPolygonTrack *pTrack = gfdEPLPolygonTrackAlloc(type, (gfdEPLPolygonTrackSetup *)pParams);
     u32 size = gfdEPLBehaviorTypeGetParamsSize(type);
 
     pTrack->params = gfdEPLParameterCreate(pParams, size + 320);
@@ -39,7 +39,7 @@ void gfdEPLPolygonTrackRelease(gfdEPLPolygonTrack *pPolyTrack)
 
 gfdEPLPolygonTrack *gfdEPLPolygonTrackClone(gfdEPLPolygonTrack *pSrc)
 {
-    gfdEPLPolygonTrack *pClone = (gfdEPLPolygonTrack *)gfdEPLPolygonTrackAlloc(pSrc->type, (gfdEPLPolygonTrackSetup *)pSrc->params->data);
+    gfdEPLPolygonTrack *pClone = gfdEPLPolygonTrackAlloc(pSrc->type, (gfdEPLPolygonTrackSetup *)pSrc->params->data);
     gfdEPLParameter *pParams = pSrc->params;
 
     pClone->params = pParams;

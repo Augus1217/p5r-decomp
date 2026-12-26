@@ -111,13 +111,14 @@ INCLUDE_ASM(btlEnemyAnalyzeClose);
 
 #ifdef NON_MATCHING
 // 5/12 words differ
-void btlPersonaStatusDestroy(gfdTask *taskID)
+s32 btlPersonaStatusDestroy(gfdTask *taskID)
 {
     gfdTask *pTask = gfdTaskFindByName("BTL_ENEMY_ANALYZE");
     if (pTask)
     {
         gfdTaskKill(pTask);
     }
+    return 1;
 }
 
 #else

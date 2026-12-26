@@ -656,7 +656,7 @@ void gameDataLoadSetup(void)
         return;
     }
     cldDateRefreshState(nullptr);
-    appNoOp();
+    appNoOp(0);
 }
 
 #else
@@ -665,7 +665,7 @@ void gameDataLoadSetup(void)
 void gameDataLoadSetup(void)
 {
     appCaptureLockUpdate();
-    campGetLoadStatus();
+    campGetLoadStatus(0);
     cmpConfigInitFlagSet();
     cldGameLoadFlag = 1;
     cldWantedSetAlertValue(j_fldLocalGetAlertValue_1());
@@ -680,7 +680,7 @@ void gameDataLoadSetup(void)
         return;
     }
     cldDateRefreshState(nullptr);
-    appNoOp();
+    appNoOp(0);
 }
 
 #else
@@ -689,7 +689,7 @@ void gameDataLoadSetup(void)
 void gameDataLoadSetup(void)
 {
     appCaptureLockUpdate();
-    campGetLoadStatus();
+    campGetLoadStatus(0);
     cmpConfigInitFlagSet();
     cldGameLoadFlag = 1;
     cldWantedSetAlertValue(j_fldLocalGetAlertValue_1());
@@ -700,7 +700,7 @@ void gameDataLoadSetup(void)
     if (fldLocalFieldResume() & 1)
     {
         cldDateRefreshState(nullptr);
-        appNoOp();
+        appNoOp(0);
     }
     else
     {
@@ -715,7 +715,7 @@ void gameDataLoadSetup(void)
 void gameDataLoadSetup(void)
 {
     appCaptureLockUpdate();
-    campGetLoadStatus();
+    campGetLoadStatus(0);
     cmpConfigInitFlagSet();
     cldGameLoadFlag = 1;
     cldWantedSetAlertValue(j_fldLocalGetAlertValue_1());
@@ -731,7 +731,7 @@ void gameDataLoadSetup(void)
     else
     {
         cldDateRefreshState(nullptr);
-        appNoOp();
+        appNoOp(0);
     }
 }
 

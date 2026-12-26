@@ -244,7 +244,7 @@ s32 frFontGetParamByte(frFontScriptReader *pReader, s32 offset, char bAdjust)
 s32 frMsgInfoGetParamWORD(itfFontMsgInfo *pInfo, s32 index)
 {
     u32 pos = pInfo->offset + 2 * index;
-    u8 *pText = (u8 *)pInfo->pText;
+    u8 *pText = pInfo->pText;
     s8 lo = pText[pos];
     s32 hi = pText[pos + 1];
     s32 high;
@@ -275,11 +275,11 @@ INCLUDE_ASM(frGetMessageTagLevel);
 INCLUDE_ASM(frGetMessageResult);
 #ifdef NON_MATCHING
 // 11/24 words differ
-void frFontSetSpeakerName(const char *name, s64 len)
+void frFontSetSpeakerName(const char *name, s32 len)
 {
-    if ((s32)len <= 127)
+    if (len <= 127)
     {
-        s32 size = (s32)len;
+        s32 size = len;
 
         gfdDevMemSetZero(frFontSpeakerName, 128);
         gfdDevMemCopy(frFontSpeakerName, name, size);
@@ -339,7 +339,7 @@ INCLUDE_ASM(frFontCreateHandle_0);
 INCLUDE_ASM(frSetFontStyle);
 void frSetDrawSpeed(_FRQ *pFRQ, u8 Speed)
 {
-    for (; pFRQ; pFRQ = (_FRQ *)pFRQ->pNext) {
+    for (; pFRQ; pFRQ = pFRQ->pNext) {
         ((u8 *)&pFRQ->speed)[2] = Speed;
     }
 }
@@ -357,7 +357,7 @@ INCLUDE_ASM(frFontGetLineWidth);
 INCLUDE_ASM(frFontSetPos);
 void frSetFontColorNo(_FRQ *pFRQ, u8 ColorNo)
 {
-    for (; pFRQ != NULL; pFRQ = (_FRQ *)pFRQ->pNext)
+    for (; pFRQ != NULL; pFRQ = pFRQ->pNext)
     {
         for (frFontGlyphFade *pRun = (frFontGlyphFade *)pFRQ->pNodeHead; pRun != NULL; pRun = (frFontGlyphFade *)pRun->pNext)
         {
@@ -369,7 +369,7 @@ void frSetFontColorNo(_FRQ *pFRQ, u8 ColorNo)
 INCLUDE_ASM(frSetFontColorNo_Replace);
 void frSetFontColor(_FRQ *pFRQ, u32 Color)
 {
-    for (; pFRQ != NULL; pFRQ = (_FRQ *)pFRQ->pNext)
+    for (; pFRQ != NULL; pFRQ = pFRQ->pNext)
     {
         for (frFontGlyphFade *pRun = (frFontGlyphFade *)pFRQ->pNodeHead; pRun != NULL; pRun = (frFontGlyphFade *)pRun->pNext)
         {
@@ -391,7 +391,7 @@ void frSetFontColorAll(frFontQueueItem *pQueue, s32 fade)
 
 void frSetFontColor_Replace(_FRQ *pFRQ, u32 ColorSrc, u32 Color)
 {
-    for (; pFRQ != NULL; pFRQ = (_FRQ *)pFRQ->pNext)
+    for (; pFRQ != NULL; pFRQ = pFRQ->pNext)
     {
         for (frFontGlyphFade *pRun = (frFontGlyphFade *)pFRQ->pNodeHead; pRun != NULL; pRun = (frFontGlyphFade *)pRun->pNext)
         {
@@ -575,7 +575,7 @@ INCLUDE_ASM(frFontGetBaseWidth);
 INCLUDE_ASM(frFontRunTagArg);
 void frSetDepth(_FRQ *pFRQ, f32 Depth)
 {
-    for (; pFRQ; pFRQ = (_FRQ *)pFRQ->pNext) {
+    for (; pFRQ; pFRQ = pFRQ->pNext) {
         pFRQ->depth = Depth;
     }
 }

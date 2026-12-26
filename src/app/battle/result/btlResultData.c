@@ -77,7 +77,7 @@ apply:
     if (pData->minorArcanaNum[1] != 0 && pData->minorArcanaVal != 0)
     {
         u32 count = (u16)pData->minorArcanaVal + datGetItemTableValue((u16)pData->minorArcanaNum[1]);
-        return datSetItemTableValue((u16)pData->minorArcanaNum[1], count >= 99 ? 99 : count, 1);
+        datSetItemTableValue((u16)pData->minorArcanaNum[1], count >= 99 ? 99 : count, 1);
     }
     return (u16)pData->minorArcanaNum[1];
 }

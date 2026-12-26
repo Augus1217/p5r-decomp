@@ -8,7 +8,7 @@ INCLUDE_ASM(_ZN17appSaveBlockKind54LoadEv);
 INCLUDE_ASM(_ZN17appSaveBlockKind55StoreEv);
 u16 *appSaveBlockKind5::Finalize()
 {
-    appSaveBlockData *data = (appSaveBlockData *)m_pBuffer;
+    appSaveBlockData *data = m_pBuffer;
     if (data != nullptr)
     {
         fldProcOptionTableSwapEndian(data);

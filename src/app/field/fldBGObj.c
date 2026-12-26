@@ -217,7 +217,7 @@ INCLUDE_ASM(fldBGObjGetSchObjCoin);
 INCLUDE_ASM(fldBGObjGetSchFixItem);
 #ifdef NON_MATCHING
 // 24/36 words differ
-void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u16 itemId, s32 count, char itemKind)
+void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u32 itemId, s32 count, char itemKind)
 {
     scrGetMessageID();
     datSetItemTableValue(itemId, datGetItemTableValue(itemId) + count, 1);

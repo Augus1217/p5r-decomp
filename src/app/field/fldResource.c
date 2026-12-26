@@ -202,7 +202,7 @@ s32 fldResourceIsEPLBankPrepared(gfdTask *pTask, u32 bankIndex)
 
 #ifdef NON_MATCHING
 // 9/20 words differ
-gfdEPL *fldResourceReleaseEPLBank(gfdTask *pTask, u32 bankIndex)
+void fldResourceReleaseEPLBank(gfdTask *pTask, u32 bankIndex)
 {
     fldResourceEplBank *banks = ((fldResourceLoadWork *)pTask->workData)->eplBanks;
     if (banks[bankIndex].pEpl != NULL)
@@ -275,7 +275,7 @@ void resrcSafeRemove(appResrcUnit *pRes)
     }
     if ((pRes->resId >> 58) == 11)
     {
-        pFilter = (gfdTask *)appResrcFieldGetDngFilterTaskID(pRes);
+        pFilter = appResrcFieldGetDngFilterTaskID(pRes);
         if (pFilter != NULL)
         {
             fldMainSetStatus(pFilter, 255, 255, 255);

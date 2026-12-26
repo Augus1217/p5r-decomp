@@ -12,15 +12,15 @@
 INCLUDE_ASM(fldPartyInfoInit);
 void fldPartyInfoRelease(fldPtyInfo_t *pPtyInfo)
 {
-    if (fldLocalCheckTaskRun((gfdTask *)pPtyInfo->pTask, pPtyInfo->taskId) & 1)
+    if (fldLocalCheckTaskRun(pPtyInfo->pTask, pPtyInfo->taskId) & 1)
     {
-        gfdTaskKill((gfdTask *)pPtyInfo->pTask);
+        gfdTaskKill(pPtyInfo->pTask);
         pPtyInfo->taskId = 0;
         pPtyInfo->pTask = 0;
     }
     if (pPtyInfo->pCoverTarget)
     {
-        gfdMemFree((void *)pPtyInfo->pCoverTarget);
+        gfdMemFree(pPtyInfo->pCoverTarget);
         pPtyInfo->pCoverTarget = 0;
     }
     fldUnitRelease((fldUnit_t *)pPtyInfo);
@@ -102,7 +102,7 @@ INCLUDE_ASM(fldPartyUpdateNearBGHit);
 INCLUDE_ASM(fldPartyAdvanceBGObj);
 #ifdef NON_MATCHING
 // 7/24 words differ
-void fldPartySetUnitAttach(fldPartyUnitAttach *pUnit, char bAttach)
+void fldPartySetUnitAttach(fldPartyUnitAttach *pUnit, bool bAttach)
 {
     if (bAttach & 1)
     {
@@ -178,12 +178,11 @@ INCLUDE_ASM(fldMaskCheckOBB);
 INCLUDE_ASM(fldPartyTimerReset);
 #ifdef NON_MATCHING
 // 4/5 words differ
-f32 fldPartyTimerAdd(fldPartyTimedObj *pObj, f32 dt)
+s32 fldPartyTimerAdd(fldPartyTimedObj *pObj, f32 dt)
 {
     fldPartyTimer *pTimer = pObj->pTimer;
-    f32 result = pTimer->timer + dt;
-    pTimer->timer = result;
-    return result;
+    pTimer->timer = pTimer->timer + dt;
+    return 0;
 }
 
 #else
@@ -300,9 +299,9 @@ INCLUDE_ASM(accessEntry);
 INCLUDE_ASM(accessRun);
 s32 accessExit(fldPartyTaskWork *pWork)
 {
-    if (fldLocalCheckTaskRun((gfdTask *)pWork->pTask, pWork->taskUid) & 1)
+    if (fldLocalCheckTaskRun(pWork->pTask, pWork->taskUid) & 1)
     {
-        gfdTaskKill((gfdTask *)pWork->pTask);
+        gfdTaskKill(pWork->pTask);
     }
     fldUnitClearFlag((fldUnit_t *)pWork, 0x4000);
     fldUnitResetLookAt((fldUnit_t *)pWork);

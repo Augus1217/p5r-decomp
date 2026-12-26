@@ -443,7 +443,7 @@ s32 datPersonaCheckTableFlagHigh(datPersonaWork *pPersonaWork)
 INCLUDE_ASM(fclCmbMiscCheckPersonaTableFlag);
 #ifdef NON_MATCHING
 // 1/20 words differ
-s32 fclCmbPersonaIsFlagged(s64 playerIndex, s16 slotIndex)
+s32 fclCmbPersonaIsFlagged(u16 playerIndex, s16 slotIndex)
 {
     return datPersonaGetTable(datPersonaStockGetWorkFromIndex(playerIndex, slotIndex)->id)->flagHi & 1;
 }

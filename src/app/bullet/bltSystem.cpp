@@ -18,28 +18,28 @@ void bltSystemDynamicsInitialize(void *)
 
 void bltSystemDelete(resrcBltSystem *pSys)
 {
-    bltFieldManage *pFieldManage = (bltFieldManage *)pSys->pFieldManage;
+    bltFieldManage *pFieldManage = pSys->pFieldManage;
     if (pFieldManage)
     {
         bltFieldManageDestroy(pFieldManage);
         j__ZdlPv_got(pFieldManage);
         pSys->pFieldManage = 0;
     }
-    utlListDestroyHandle__((utlListWork_s *)pSys->pListHandle);
+    utlListDestroyHandle__(pSys->pListHandle);
     pSys->pListHandle = 0;
     if (pSys->pSystem)
     {
-        delete (bltCollisionWorld *)pSys->pSystem;
+        delete pSys->pSystem;
         pSys->pSystem = 0;
     }
     if (pSys->pRefMain)
     {
-        delete (bltObjectWorld *)pSys->pRefMain;
+        delete pSys->pRefMain;
         pSys->pRefMain = 0;
     }
     if (pSys->pRefSub)
     {
-        delete (bltCollisionWorld *)pSys->pRefSub;
+        delete pSys->pRefSub;
         pSys->pRefSub = 0;
     }
     gfdMemFree(pSys);

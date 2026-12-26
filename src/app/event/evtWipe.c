@@ -20,11 +20,11 @@ void evtWipeTaskShutdown(gfdTask *ID)
     evtWipeDrawArg *pArg = (evtWipeDrawArg *)pWorkData->pWorkPart;
     if ((pArg->unk18[0] & 1) == 0)
     {
-        gfdTextureRelease((gfdTexture *)pArg->pTexture);
+        gfdTextureRelease(pArg->pTexture);
     }
     if (pArg->pMover != 0)
     {
-        utlMoverDestroyHandle__((utlMoverWork_s *)pArg->pMover);
+        utlMoverDestroyHandle__(pArg->pMover);
         pArg->pMover = 0;
     }
     gfdMemFree(pArg);
