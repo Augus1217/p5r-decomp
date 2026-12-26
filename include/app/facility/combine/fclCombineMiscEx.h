@@ -3,30 +3,61 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/data/datPersona.h"
 #include "app/facility/combine/fclCombineMisc.h"
+
+/// Size 0x38.
+typedef struct fclPsSourceList_tag
+{
+    datPersonaWork psWork; ///< 0x0
+    u32 money; ///< 0x30
+    u16 flag; ///< 0x34
+    s16 reserve; ///< 0x36
+} fclPsSourceList;
+SIZE_ASSERT(fclPsSourceList, 56);
+OFFSET_ASSERT(fclPsSourceList, psWork, 0);
+OFFSET_ASSERT(fclPsSourceList, money, 48);
+OFFSET_ASSERT(fclPsSourceList, flag, 52);
+OFFSET_ASSERT(fclPsSourceList, reserve, 54);
+
+/// Size 0xC.
+struct _fclSearchQuery_t
+{
+    u8 minLv; ///< 0x0
+    u8 maxLv; ///< 0x1
+    u8 raceID; ///< 0x2
+    u8 flag; ///< 0x3
+    s16 attr; ///< 0x4
+    s16 affinity; ///< 0x6
+    s16 skillCat; ///< 0x8
+    s16 skillID; ///< 0xA
+};
+SIZE_ASSERT(_fclSearchQuery_t, 12);
+OFFSET_ASSERT(_fclSearchQuery_t, minLv, 0);
+OFFSET_ASSERT(_fclSearchQuery_t, maxLv, 1);
+OFFSET_ASSERT(_fclSearchQuery_t, raceID, 2);
+OFFSET_ASSERT(_fclSearchQuery_t, flag, 3);
+OFFSET_ASSERT(_fclSearchQuery_t, attr, 4);
+OFFSET_ASSERT(_fclSearchQuery_t, affinity, 6);
+OFFSET_ASSERT(_fclSearchQuery_t, skillCat, 8);
+OFFSET_ASSERT(_fclSearchQuery_t, skillID, 10);
 
 /// Size 0xCB18.
 struct _fclCmbSearchWork_t
 {
-    u8 unk0[52]; ///< 0x0
-    s16 flags; ///< 0x34
-    u8 unk36[25982]; ///< 0x36
-    u8 spreadRules[25935]; ///< 0x65B4
-    u8 searchState; ///< 0xCB03
-    u8 unkcb04[8]; ///< 0xCB04
-    s16 spreadIdA; ///< 0xCB0C
-    s16 spreadIdB; ///< 0xCB0E
+    fclPsSourceList stockList[464]; ///< 0x0
+    fclPsSourceList sourceList[464]; ///< 0x6580
+    _fclSearchQuery_t query; ///< 0xCB00
+    s16 stockNum; ///< 0xCB0C
+    s16 sourceNum; ///< 0xCB0E
     u8 unkcb10[8]; ///< 0xCB10
 };
 SIZE_ASSERT(_fclCmbSearchWork_t, 51992);
-OFFSET_ASSERT(_fclCmbSearchWork_t, unk0, 0);
-OFFSET_ASSERT(_fclCmbSearchWork_t, flags, 52);
-OFFSET_ASSERT(_fclCmbSearchWork_t, unk36, 54);
-OFFSET_ASSERT(_fclCmbSearchWork_t, spreadRules, 26036);
-OFFSET_ASSERT(_fclCmbSearchWork_t, searchState, 51971);
-OFFSET_ASSERT(_fclCmbSearchWork_t, unkcb04, 51972);
-OFFSET_ASSERT(_fclCmbSearchWork_t, spreadIdA, 51980);
-OFFSET_ASSERT(_fclCmbSearchWork_t, spreadIdB, 51982);
+OFFSET_ASSERT(_fclCmbSearchWork_t, stockList, 0);
+OFFSET_ASSERT(_fclCmbSearchWork_t, sourceList, 25984);
+OFFSET_ASSERT(_fclCmbSearchWork_t, query, 51968);
+OFFSET_ASSERT(_fclCmbSearchWork_t, stockNum, 51980);
+OFFSET_ASSERT(_fclCmbSearchWork_t, sourceNum, 51982);
 OFFSET_ASSERT(_fclCmbSearchWork_t, unkcb10, 51984);
 
 /// Size 0x14.
@@ -76,28 +107,6 @@ OFFSET_ASSERT(_fclPsSkillData_t, listNum, 384);
 OFFSET_ASSERT(_fclPsSkillData_t, scNum, 386);
 OFFSET_ASSERT(_fclPsSkillData_t, flag, 388);
 OFFSET_ASSERT(_fclPsSkillData_t, reserve, 389);
-
-/// Size 0xC.
-struct _fclSearchQuery_t
-{
-    u8 minLv; ///< 0x0
-    u8 maxLv; ///< 0x1
-    u8 raceID; ///< 0x2
-    u8 flag; ///< 0x3
-    s16 attr; ///< 0x4
-    s16 affinity; ///< 0x6
-    s16 skillCat; ///< 0x8
-    s16 skillID; ///< 0xA
-};
-SIZE_ASSERT(_fclSearchQuery_t, 12);
-OFFSET_ASSERT(_fclSearchQuery_t, minLv, 0);
-OFFSET_ASSERT(_fclSearchQuery_t, maxLv, 1);
-OFFSET_ASSERT(_fclSearchQuery_t, raceID, 2);
-OFFSET_ASSERT(_fclSearchQuery_t, flag, 3);
-OFFSET_ASSERT(_fclSearchQuery_t, attr, 4);
-OFFSET_ASSERT(_fclSearchQuery_t, affinity, 6);
-OFFSET_ASSERT(_fclSearchQuery_t, skillCat, 8);
-OFFSET_ASSERT(_fclSearchQuery_t, skillID, 10);
 
 /// Size 0x188.
 typedef struct fclCmbCombineInfo_tag

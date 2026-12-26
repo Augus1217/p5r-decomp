@@ -58,7 +58,7 @@ typedef struct gfdJobQueueCtx_tag
     void *pEntries; ///< 0x90
     s32 entryCount; ///< 0x98
     u8 unk9c[4]; ///< 0x9C
-    s64 pWorker; ///< 0xA0
+    gfdJobQueueWorker *pWorker; ///< 0xA0
     s32 running; ///< 0xA8
     u8 unkac[4]; ///< 0xAC
 } gfdJobQueueCtx;
@@ -81,6 +81,16 @@ OFFSET_ASSERT(gfdJobQueueCtx, unk9c, 156);
 OFFSET_ASSERT(gfdJobQueueCtx, pWorker, 160);
 OFFSET_ASSERT(gfdJobQueueCtx, running, 168);
 OFFSET_ASSERT(gfdJobQueueCtx, unkac, 172);
+
+/// Size 0x10.
+typedef struct gfdJobQueueWorker_tag
+{
+    gfdThreadState *pThread; ///< 0x0
+    gfdJobQueueCtx *pQueue; ///< 0x8
+} gfdJobQueueWorker;
+SIZE_ASSERT(gfdJobQueueWorker, 16);
+OFFSET_ASSERT(gfdJobQueueWorker, pThread, 0);
+OFFSET_ASSERT(gfdJobQueueWorker, pQueue, 8);
 
 /// Size 0xA0.
 typedef struct gfdJobQueue_tag

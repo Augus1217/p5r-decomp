@@ -31,20 +31,18 @@ INCLUDE_ASM(itfMesManagerGetOffsetPtr);
 #endif
 
 INCLUDE_ASM(itfMesManagerCreateWindowInput);
-void itfMesManagerSetRef(u32 *pWork, s64 *ppRef)
+void itfMesManagerSetRef(itfMesManagerWork *pWork, utlRefCounted2 **ppRef)
 {
     utlRefCounted2 *pRef;
     utlRefCounted2 *pOld;
-    itfMesManagerWork *pMgr;
 
-    pMgr = (itfMesManagerWork *)pWork;
-    pRef = *(utlRefCounted2 **)ppRef;
+    pRef = *ppRef;
     if (pRef && pRef->isAttached)
     {
         __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
     }
-    pOld = (utlRefCounted2 *)pMgr->pRef;
-    pMgr->pRef = (s64)pRef;
+    pOld = pWork->pRef;
+    pWork->pRef = pRef;
     if (pOld)
     {
         utlRefCountedRelease(pOld);
@@ -55,8 +53,8 @@ u32 *itfMesManagerReleaseRef(itfMesManagerWork *pWork)
 {
     utlRefCounted2 *pRef;
 
-    pRef = (utlRefCounted2 *)pWork->pRef;
-    pWork->pRef = 0;
+    pRef = pWork->pRef;
+    pWork->pRef = NULL;
     if (pRef) {
         return utlRefCountedRelease(pRef);
     }

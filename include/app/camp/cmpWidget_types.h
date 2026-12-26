@@ -142,33 +142,32 @@ OFFSET_ASSERT(cmpMenuListItemData, index, 4);
 OFFSET_ASSERT(cmpMenuListItemData, unk6, 6);
 OFFSET_ASSERT(cmpMenuListItemData, state, 8);
 
-/// Size 0x1CE0.
+/// Size 0x1CF8.
 typedef struct cmpPersonaMouseInput_tag
 {
     u8 unk0[640]; ///< 0x0
-    s16 cursorX; ///< 0x280
-    s16 cursorY; ///< 0x282
-    u8 unk284[2]; ///< 0x284
-    s16 slotX; ///< 0x286
-    s16 slotY; ///< 0x288
-    u8 unk28a[1750]; ///< 0x28A
-    s16 count; ///< 0x960
-    s16 slotGrid[2487]; ///< 0x962
-    s64 pTask; ///< 0x1CD0
-    s64 pTaskSub; ///< 0x1CD8
+    s16 slot[5]; ///< 0x280
+    s16 slot_2[5]; ///< 0x28A
+    s16 prevSlot[5]; ///< 0x294
+    s16 prevSlot_2[5]; ///< 0x29E
+    u8 unk294[1740]; ///< 0x2A8
+    s16 count; ///< 0x974
+    s16 slotGrid[2487]; ///< 0x976
+    u8 pad_1ce4[4]; ///< 0x1CE4
+    s64 pTask; ///< 0x1CE8
+    s64 pTaskSub; ///< 0x1CF0
 } cmpPersonaMouseInput;
-SIZE_ASSERT(cmpPersonaMouseInput, 7392);
+SIZE_ASSERT(cmpPersonaMouseInput, 7416);
 OFFSET_ASSERT(cmpPersonaMouseInput, unk0, 0);
-OFFSET_ASSERT(cmpPersonaMouseInput, cursorX, 640);
-OFFSET_ASSERT(cmpPersonaMouseInput, cursorY, 642);
-OFFSET_ASSERT(cmpPersonaMouseInput, unk284, 644);
-OFFSET_ASSERT(cmpPersonaMouseInput, slotX, 646);
-OFFSET_ASSERT(cmpPersonaMouseInput, slotY, 648);
-OFFSET_ASSERT(cmpPersonaMouseInput, unk28a, 650);
-OFFSET_ASSERT(cmpPersonaMouseInput, count, 2400);
-OFFSET_ASSERT(cmpPersonaMouseInput, slotGrid, 2402);
-OFFSET_ASSERT(cmpPersonaMouseInput, pTask, 7376);
-OFFSET_ASSERT(cmpPersonaMouseInput, pTaskSub, 7384);
+OFFSET_ASSERT(cmpPersonaMouseInput, slot, 640);
+OFFSET_ASSERT(cmpPersonaMouseInput, slot_2, 650);
+OFFSET_ASSERT(cmpPersonaMouseInput, prevSlot, 660);
+OFFSET_ASSERT(cmpPersonaMouseInput, prevSlot_2, 670);
+OFFSET_ASSERT(cmpPersonaMouseInput, unk294, 680);
+OFFSET_ASSERT(cmpPersonaMouseInput, count, 2420);
+OFFSET_ASSERT(cmpPersonaMouseInput, slotGrid, 2422);
+OFFSET_ASSERT(cmpPersonaMouseInput, pTask, 7400);
+OFFSET_ASSERT(cmpPersonaMouseInput, pTaskSub, 7408);
 
 /// Size 0x1CE0.
 typedef struct cmpPersonaMouseMenuWork_tag

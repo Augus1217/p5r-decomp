@@ -728,7 +728,7 @@ OFFSET_ASSERT(itfMesManagerTextWork, inputFlags, 1492);
 typedef struct itfMesManagerWork_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pRef; ///< 0x48
+    utlRefCounted2 *pRef; ///< 0x48
 } itfMesManagerWork;
 SIZE_ASSERT(itfMesManagerWork, 80);
 OFFSET_ASSERT(itfMesManagerWork, unk0, 0);
@@ -831,7 +831,7 @@ void itfBacklogDrawWindow(s64 a0, itfBacklogDrawWork *a1) HIDDEN;
 void itfChatDrawWindow(s64 a0, itfChatDrawState *a1) HIDDEN;
 char *itfMesManagerGetOffsetPtr(u32 *pOffset);
 s64 itfMesManagerCreateWindowInput(itfMesManagerFlagWork *a0);
-void itfMesManagerSetRef(u32 *a0, s64 *a1);
+void itfMesManagerSetRef(itfMesManagerWork *pWork, utlRefCounted2 **ppRef);
 u32 *itfMesManagerReleaseRef(itfMesManagerWork *pWork);
 s64 itfMesManagerGetListPtr(s64 base);
 u32 *itfMesManagerReleaseRefs(itfMesManagerRefList *a0);

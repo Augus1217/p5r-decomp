@@ -25343,7 +25343,7 @@ EDACE0	itfBacklogDrawWindow	void itfBacklogDrawWindow(__int64, itfBacklogDrawWor
 EDB330	itfChatDrawWindow	void itfChatDrawWindow(__int64, itfChatDrawState_tag *)
 EDBD10	itfMesManagerGetOffsetPtr	char *itfMesManagerGetOffsetPtr(unsigned int *pOffset)
 EDBD58	itfMesManagerCreateWindowInput	__int64 itfMesManagerCreateWindowInput(itfMesManagerFlagWork_tag *)
-EDBEC8	itfMesManagerSetRef	void itfMesManagerSetRef(unsigned int *, __int64 *)
+EDBEC8	itfMesManagerSetRef	void itfMesManagerSetRef(itfMesManagerWork_tag *pWork, utlRefCounted2_tag **ppRef)
 EDBF04	itfMesManagerReleaseRef	unsigned int *itfMesManagerReleaseRef(itfMesManagerWork_tag *pWork)
 EDBF1C	itfMesManagerGetListPtr	__int64 itfMesManagerGetListPtr(__int64 base)
 EDBF24	itfMesManagerReleaseRefs	unsigned int *itfMesManagerReleaseRefs(itfMesManagerRefList_tag *)
