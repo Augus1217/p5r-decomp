@@ -5,8 +5,6 @@
 #include "lib/needle/needle/RsdxObject.h"
 #include "lib/needle/Rsdx/source/HeapMemory/Allocator/hhRsdxMemoryMain.h"
 
-#ifdef NON_MATCHING
-// 6/25 words differ
 void *hh::needle::SystemMemoryAlloc(u64 size, u64 align)
 {
     void *p = aligned_alloc(align, size);
@@ -19,9 +17,6 @@ void *hh::needle::SystemMemoryAlloc(u64 size, u64 align)
     return p;
 }
 
-#else
-INCLUDE_ASM(_ZN2hh6needle17SystemMemoryAllocEmm);
-#endif
 
 void hh::needle::SystemMemoryFree(void *p)
 {

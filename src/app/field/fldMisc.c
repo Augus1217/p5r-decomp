@@ -202,8 +202,6 @@ INCLUDE_ASM(fldMiscObjectHierarchySet);
 
 #endif
 
-#ifdef NON_MATCHING
-// 2/14 words differ
 gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting)
 {
     gfdNode *pNode = NULL;
@@ -212,47 +210,6 @@ gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting)
     return pNode;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting)
-{
-    gfdNode *pNode = NULL;
-
-    meshHierarchyCollisionSetting(pMesh->hierarchy, setting & 1, (u64 *)&pNode, (s64)"fldCollisObj");
-    return pNode;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting)
-{
-    gfdNode *pNode = NULL;
-
-    meshHierarchyCollisionSetting(pMesh->hierarchy, setting & 1, (u64 *)&pNode, (s64)"fldCollisObj");
-    return pNode;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting)
-{
-    gfdNode *pCollision = NULL;
-
-    meshHierarchyCollisionSetting(pMesh->hierarchy, setting & 1, &pCollision, "fldCollisObj");
-    return pCollision;
-}
-#else
-INCLUDE_ASM(fldMiscSetMeshCollision);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(meshHierarchyCollisionSetting);
 INCLUDE_ASM(fldMiscGetCameraCollisObj);

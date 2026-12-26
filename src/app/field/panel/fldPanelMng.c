@@ -142,8 +142,6 @@ INCLUDE_ASM(fldPnlMngIsReady);
 #endif
 
 INCLUDE_ASM(fldPanelMngStepBack);
-#ifdef NON_MATCHING
-// 2/16 words differ
 gfdTask *fldPanelMngOpen(void)
 {
     gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
@@ -156,97 +154,13 @@ gfdTask *fldPanelMngOpen(void)
     return pTask;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *fldPanelMngOpen(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
-
-    if (pTask)
-    {
-        *(u16 *)&pTask->workData->pNode |= 0x81;
-        return fldSelectPendingSet(true);
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *fldPanelMngOpen(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
-
-    if (pTask)
-    {
-        *(u16 *)&pTask->workData->pNode |= 0x81;
-        return fldSelectPendingSet(true);
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *fldPanelMngOpen(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
-
-    if (pTask)
-    {
-        *(u16 *)&pTask->workData->pNode |= 0x81;
-        return fldSelectPendingSet(true);
-    }
-    return pTask;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *fldPanelMngOpen(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
-
-    if (pTask != NULL) {
-        *(u16 *)&pTask->workData->pNode |= 0x81;
-        return fldSelectPendingSet(true);
-    }
-    return pTask;
-}
-
-#else
-INCLUDE_ASM(fldPanelMngOpen);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldPnlMngCanOpenMenu);
-#ifdef NON_MATCHING
-// 2/12 words differ
 s32 fldPanelMngCheckNotExist(void)
 {
     return gfdTaskFindByName("field_pnl_mng") == NULL;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-s32 fldPanelMngCheckNotExist(void)
-{
-    return gfdTaskFindByName("field_pnl_mng") == NULL;
-}
-#else
-INCLUDE_ASM(fldPanelMngCheckNotExist);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 14/44 words differ
@@ -338,61 +252,19 @@ INCLUDE_ASM(fldPanelIsIdle);
 
 #endif
 
-#ifdef NON_MATCHING
-// 2/12 words differ
 s32 fldPnlMngExists(void)
 {
     return gfdTaskFindByName("field_pnl_mng") != NULL;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-s32 fldPnlMngExists(void)
-{
-    return gfdTaskFindByName("field_pnl_mng") != NULL;
-}
-#else
-INCLUDE_ASM(fldPnlMngExists);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldPnlMngIsTransitioning);
 INCLUDE_ASM(j_fldSelectSlotPendingCheck);
-#ifdef NON_MATCHING
-// 2/11 words differ
 bool fldPanelMngIsActive(void)
 {
     return gfdTaskFindByName("field_pnl_mng") || fldSelectIsActive();
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-bool fldPanelMngIsActive(void)
-{
-    return gfdTaskFindByName("field_pnl_mng") != NULL || fldSelectIsActive();
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-bool fldPanelMngIsActive(void)
-{
-    if (gfdTaskFindByName("field_pnl_mng"))
-    {
-        return true;
-    }
-    return fldSelectIsActive();
-}
-#else
-INCLUDE_ASM(fldPanelMngIsActive);
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 6/16 words differ
@@ -556,8 +428,6 @@ INCLUDE_ASM(fldPanelWindowSetHidden);
 
 #endif
 
-#ifdef NON_MATCHING
-// 2/12 words differ
 bool fldPanelWindowIsVisible(void)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
@@ -568,9 +438,6 @@ bool fldPanelWindowIsVisible(void)
     return (*(u8 *)&pTask->workData->pRes & 0x20) == 0;
 }
 
-#else
-INCLUDE_ASM(fldPanelWindowIsVisible);
-#endif
 
 INCLUDE_ASM(fldDrawRotatedNumber);
 #ifdef NON_MATCHING

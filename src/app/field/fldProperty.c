@@ -167,8 +167,6 @@ gfdItemArray *fldPropertyGetBoxPropList(gfdNode *pNode)
     return NULL;
 }
 
-#ifdef NON_MATCHING
-// 2/26 words differ
 void collectBoxHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
 {
     gfdNode *pChild;
@@ -186,29 +184,6 @@ void collectBoxHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char roo
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 28/60 words differ
-void collectBoxHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
-{
-    gfdProperty *pProperty = (gfdProperty *)pNode->property;
-    if (pProperty && gfdPropertyFind(pProperty, "fldRoofVolumeBoundingBox"))
-    {
-        gfdItemArrayNewEntry(pArray, 0)->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
-    }
-    else
-    {
-        for (gfdNode *pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
-        {
-            collectBoxHierarchyRecursive(pChild, pArray, root);
-        }
-    }
-}
-#else
-INCLUDE_ASM(collectBoxHierarchyRecursive);
-#endif
-
-#endif
 
 gfdItemArray *fldPropertyGetEncountPropList(gfdNode *pNode)
 {
@@ -225,8 +200,6 @@ gfdItemArray *fldPropertyGetEncountPropList(gfdNode *pNode)
     return NULL;
 }
 
-#ifdef NON_MATCHING
-// 2/35 words differ
 void collectEncHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
 {
     gfdPropertyChunk *pChunk;
@@ -253,40 +226,6 @@ void collectEncHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char roo
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/36 words differ
-void collectEncHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
-{
-    gfdPropertyChunk *pChunk;
-    gfdItemArrayNewEntry_ret_t *pEntry;
-    gfdNode *pChild;
-
-    if (pNode->property)
-    {
-        pChunk = gfdPropertyFind((gfdProperty *)pNode->property, "fldLookatPoint");
-        if (pChunk)
-        {
-            pEntry = gfdItemArrayNewEntry(pArray, 0);
-            pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
-            *(s32 *)pEntry->unk8 = 1137180672;
-            if (pChunk->kind == 2)
-            {
-                *(s32 *)pEntry->unk8 = pChunk->value;
-            }
-        }
-    }
-    for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
-    {
-        collectEncHierarchyRecursive(pChild, pArray, 0);
-    }
-}
-
-#else
-INCLUDE_ASM(collectEncHierarchyRecursive);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldPropertyGetHitObjectPropList);
 INCLUDE_ASM(collectHitObjectHierarchyRecursive);

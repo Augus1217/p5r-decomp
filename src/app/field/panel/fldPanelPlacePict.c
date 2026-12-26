@@ -8,36 +8,11 @@
 INCLUDE_ASM(fldPanelPlacePictCreate);
 INCLUDE_ASM(drawUpdate);
 INCLUDE_ASM(drawShutdown_0);
-#ifdef NON_MATCHING
-// 2/9 words differ
 s32 fldPanelPlacePictIsActive(void)
 {
     return gfdTaskFindByName("place pict draw") != NULL;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/9 words differ
-s32 fldPanelPlacePictIsActive(void)
-{
-    return gfdTaskFindByName("place pict draw") != NULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-s32 fldPanelPlacePictIsActive(void)
-{
-    return gfdTaskFindByName("place pict draw") != NULL;
-}
-
-#else
-INCLUDE_ASM(fldPanelPlacePictIsActive);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldPanelPlacePictRequestExit);
 INCLUDE_ASM(fldPanelPlacePictSetMode);

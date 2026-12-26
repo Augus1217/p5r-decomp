@@ -130,8 +130,6 @@ INCLUDE_ASM(frFontTagPresetName);
 INCLUDE_ASM(frFontTagForeignerWord);
 INCLUDE_ASM(frTagFunc_FOREIGNER_WORD_SET);
 INCLUDE_ASM(frTagFunc_CLUB);
-#ifdef NON_MATCHING
-// 2/32 words differ
 s32 frTagFunc_MONTH(s32 Code, frMsgInfo_t *pMsgInfo)
 {
     char buf[8];
@@ -148,32 +146,7 @@ s32 frTagFunc_MONTH(s32 Code, frMsgInfo_t *pMsgInfo)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/32 words differ
-s32 frTagFunc_MONTH(s32 Code, frMsgInfo_t *pMsgInfo)
-{
-    char buf[8];
-    s32 mon = 0;
-    s32 day = 0;
 
-    if (frFontMode == 5 || frFontMode == 0)
-    {
-        cldCnvTotalToDayMon(cldGetCalDay(), &mon, &day);
-        j_sprintf_got(buf, "%d", mon);
-        frFontStateFlush((frFontDrawState *)pMsgInfo);
-        frFontAppendString((s64 *)buf, (frFontOutput *)pMsgInfo);
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM(frTagFunc_MONTH);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 2/32 words differ
 s32 frTagFunc_DAY(s32 Code, frMsgInfo_t *pMsgInfo)
 {
     char buf[8];
@@ -190,29 +163,6 @@ s32 frTagFunc_DAY(s32 Code, frMsgInfo_t *pMsgInfo)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/32 words differ
-s32 frTagFunc_DAY(s32 Code, frMsgInfo_t *pMsgInfo)
-{
-    char buf[8];
-    s32 mon = 0;
-    s32 day = 0;
-
-    if (frFontMode == 5 || frFontMode == 0)
-    {
-        cldCnvTotalToDayMon(cldGetCalDay(), &mon, &day);
-        j_sprintf_got(buf, "%d", day);
-        frFontStateFlush((frFontDrawState *)pMsgInfo);
-        frFontAppendString((s64 *)buf, (frFontOutput *)pMsgInfo);
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM(frTagFunc_DAY);
-#endif
-
-#endif
 
 INCLUDE_ASM(frTagFunc_WEEK);
 INCLUDE_ASM(frTagFunc_CMM_NAME);

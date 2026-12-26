@@ -42,8 +42,6 @@ void appResrcMeshSetPriority(appResrcObjSetPriority *pObj, char priority)
 INCLUDE_ASM(appResrcMeshSetType);
 INCLUDE_ASM(appResrcGetTypeGroup);
 INCLUDE_ASM(appResrcCalcSlotIndex);
-#ifdef NON_MATCHING
-// 2/32 words differ
 gfdTask *fldPauseLoopStart(gfdTask *pParent)
 {
     gfdTask **pWork = (gfdTask **)gfdMemCalloc(1, 24);
@@ -52,9 +50,6 @@ gfdTask *fldPauseLoopStart(gfdTask *pParent)
     *pWork = pParent;
     return pTask;
 }
-#else
-INCLUDE_ASM(fldPauseLoopStart);
-#endif
 
 INCLUDE_ASM(fldScreenCaptureTaskUpdate);
 INCLUDE_ASM(fldScreenCaptureTaskDestroy);

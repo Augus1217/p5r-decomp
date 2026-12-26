@@ -50,8 +50,6 @@ void gfdSleep(s32 us)
     j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got((s64)us * 1000);
 }
 
-#ifdef NON_MATCHING
-// 7/15 words differ
 void gfdYield(void)
 {
     if (!j__ZN2nn2os15GetCurrentFiberEv_got() || (s64)gfdThreadMainThread != j__ZN2nn2os16GetCurrentThreadEv_got()) {
@@ -62,23 +60,6 @@ void gfdYield(void)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 8/20 words differ
-void gfdYield(void)
-{
-    if (!j__ZN2nn2os15GetCurrentFiberEv_got() || (s64)gfdThreadMainThread != j__ZN2nn2os16GetCurrentThreadEv_got()) {
-        j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got(30000);
-        return;
-    }
-    gfdFiberYield();
-    j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got(30000);
-}
-#else
-INCLUDE_ASM(gfdYield);
-#endif
-
-#endif
 
 s32 gfdIsMainThread(void)
 {

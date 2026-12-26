@@ -61,15 +61,10 @@ INCLUDE_ASM(fclCmbElectStart);
 INCLUDE_ASM(fclCmbRandomListSetCreate);
 INCLUDE_ASM(fclCmbMiscDrawEquipPersonaList);
 INCLUDE_ASM(fclCmbTaskDestroy);
-#ifdef NON_MATCHING
-// 2/9 words differ
 s32 fclCmbElectCheckEnd(void)
 {
     return gfdTaskFindByName("FCL_CMB_ELECT_TASK") == nullptr;
 }
-#else
-INCLUDE_ASM(fclCmbElectCheckEnd);
-#endif
 
 INCLUDE_ASM(_ZN13gameRefHolder7GetInfoEv);
 INCLUDE_ASM(fclCombineDrawItem);

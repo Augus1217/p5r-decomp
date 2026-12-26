@@ -49,8 +49,6 @@ INCLUDE_ASM(fldPresentUpdate);
 INCLUDE_ASM(fldObjGetSize);
 INCLUDE_ASM(fldTextureCapture);
 INCLUDE_ASM(fldFadeDraw_2);
-#ifdef NON_MATCHING
-// 12/52 words differ
 gfdName *fldWipeParallelShortLoad(gfdName **ppWork, long double arg)
 {
     gfdName *pName = ppWork[0];
@@ -76,9 +74,6 @@ gfdName *fldWipeParallelShortLoad(gfdName **ppWork, long double arg)
     ppWork[14] = (gfdName *)gfdNodeCreate();
     return ppWork[14];
 }
-#else
-INCLUDE_ASM(fldWipeParallelShortLoad);
-#endif
 
 INCLUDE_ASM(fldObjSetPrepare);
 INCLUDE_ASM(fldObjSetParam);

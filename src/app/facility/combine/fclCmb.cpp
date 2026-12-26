@@ -27,8 +27,6 @@ bool evtTaskIsDone(gfdTask *task)
 INCLUDE_ASM(evtTaskStartCombineAct);
 INCLUDE_ASM(evtTaskUpdateCombine);
 INCLUDE_ASM(fclCmbTaskFree);
-#ifdef NON_MATCHING
-// 15/30 words differ
 gfdTask *fclCmbPrepareStart(u32 id)
 {
     u32 *pWork = static_cast<u32 *>(gfdMemAllocCore(24));
@@ -37,50 +35,6 @@ gfdTask *fclCmbPrepareStart(u32 id)
     return gfdTaskStartCore(nullptr, "fclCmbActPrepare", 14, 0, 0, 0, (s32 (*)(gfdTask *, f32))fclCmbPrepareUpdate, nullptr, (void (*)(gfdTask *))fclCmbPrepareFree, pWork, nullptr);
 }
 
-#else
-#ifdef NON_MATCHING
-// 15/30 words differ
-gfdTask *fclCmbPrepareStart(u32 id)
-{
-    u32 *pWork = static_cast<u32 *>(gfdMemAllocCore(24));
-
-    gfdDevMemSetZero(pWork, 24);
-    *pWork = id;
-    return gfdTaskStartCore(nullptr, "fclCmbActPrepare", 14, 0, 0, 0, (s32 (*)(gfdTask *, f32))fclCmbPrepareUpdate, nullptr, (void (*)(gfdTask *))fclCmbPrepareFree, pWork, nullptr);
-}
-
-#else
-#ifdef NON_MATCHING
-// 15/30 words differ
-gfdTask *fclCmbPrepareStart(u32 id)
-{
-    u32 *pWork = static_cast<u32 *>(gfdMemAllocCore(24));
-
-    gfdDevMemSetZero(pWork, 24);
-    *pWork = id;
-    return gfdTaskStartCore(nullptr, "fclCmbActPrepare", 14, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(fclCmbPrepareUpdate), nullptr, reinterpret_cast<void (*)(gfdTask *)>(fclCmbPrepareFree), pWork, nullptr);
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/32 words differ
-gfdTask *fclCmbPrepareStart(u32 id)
-{
-    u32 *pWork = static_cast<u32 *>(gfdMemAllocCore(24));
-
-    gfdDevMemSetZero(pWork, 24);
-    *pWork = id;
-    return gfdTaskStartCore(nullptr, "fclCmbActPrepare", 14, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(fclCmbPrepareUpdate), nullptr, reinterpret_cast<void (*)(gfdTask *)>(fclCmbPrepareFree), pWork, nullptr);
-}
-#else
-INCLUDE_ASM(fclCmbPrepareStart);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fclCmbPrepareUpdate);
 INCLUDE_ASM(fclCmbPrepareFree);
@@ -131,26 +85,11 @@ gfdTask *fclCombineTaskSetReadyFlag(gfdTask *result)
 INCLUDE_ASM(fclCombineTaskSetReadyFlag);
 #endif
 
-#ifdef NON_MATCHING
-// 2/3 words differ
 gfdTask *fclCmbPrepareTaskFind(void)
 {
     return gfdTaskFindByName("fclCmbActPrepare");
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/3 words differ
-gfdTask *fclCmbPrepareTaskFind(void)
-{
-    return gfdTaskFindByName("fclCmbActPrepare");
-}
-
-#else
-INCLUDE_ASM(fclCmbPrepareTaskFind);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 12/15 words differ

@@ -32,15 +32,10 @@ s64 fclNameEntryStartCheck(void)
     return fclNameEntryStart(1);
 }
 
-#ifdef NON_MATCHING
-// 2/9 words differ
 char existNameEntry(void)
 {
     return gfdTaskFindByName((char *)"name_entry") != nullptr;
 }
-#else
-INCLUDE_ASM(existNameEntry);
-#endif
 
 INCLUDE_ASM(_ZN15fclNameEntryRefD1Ev);
 INCLUDE_ASM(_ZN15fclNameEntryRefD0Ev);

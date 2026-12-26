@@ -84,8 +84,6 @@ INCLUDE_ASM(fldMmtMapEnd);
 INCLUDE_ASM(fldPanelMementosMapGetTask);
 INCLUDE_ASM(fldPanelMementosExists);
 INCLUDE_ASM(fldPanelMmapWhole);
-#ifdef NON_MATCHING
-// 2/28 words differ
 s32 fldPanelMmapWholeIsDone(void)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_panel_mementos_map");
@@ -113,9 +111,6 @@ s32 fldPanelMmapWholeIsDone(void)
     }
     return (status >> 2) & 1;
 }
-#else
-INCLUDE_ASM(fldPanelMmapWholeIsDone);
-#endif
 
 INCLUDE_ASM(fldPanelMementosClose);
 INCLUDE_ASM(fldPanelMmapNewStage);
@@ -176,8 +171,6 @@ INCLUDE_ASM(fldPanelMmtMapCheckReady);
 #endif
 
 INCLUDE_ASM(fldMmtMapEndByName);
-#ifdef NON_MATCHING
-// 2/24 words differ
 s32 fldPanelMmapStageExitIsDone(void)
 {
     fldMmtMapWorkHead *pWork = (fldMmtMapWorkHead *)gfdTaskFindByName("fld_panel_mementos_map")->workData;
@@ -200,9 +193,6 @@ s32 fldPanelMmapStageExitIsDone(void)
     }
     return (status >> 2) & 1;
 }
-#else
-INCLUDE_ASM(fldPanelMmapStageExitIsDone);
-#endif
 
 #ifdef NON_MATCHING
 // 4/10 words differ

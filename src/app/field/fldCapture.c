@@ -10,8 +10,6 @@ s64 fldCaptureGetWorkSize(void)
     return 480;
 }
 
-#ifdef NON_MATCHING
-// 4/31 words differ
 gfdTexture *fldWipeMorganaLoad(gfdTexture **ppTexture, long double arg)
 {
     gfdMesh **ppMesh = (gfdMesh **)ppTexture;
@@ -28,9 +26,6 @@ gfdTexture *fldWipeMorganaLoad(gfdTexture **ppTexture, long double arg)
     ppMesh[4] = mesh;
     return (gfdTexture *)mesh;
 }
-#else
-INCLUDE_ASM(fldWipeMorganaLoad);
-#endif
 
 #ifdef NON_MATCHING
 // 19/28 words differ

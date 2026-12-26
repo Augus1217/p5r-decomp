@@ -90,8 +90,6 @@ btl::event::CutsceneCmd_BCDPlay::~CutsceneCmd_BCDPlay()
 // D0 is emitted with the D1 definition above
 #endif
 
-#ifdef NON_MATCHING
-// 34/71 words differ
 void btl::event::CutsceneCmd_BCDPlay::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
 {
     s8 length;
@@ -117,99 +115,6 @@ void btl::event::CutsceneCmd_BCDPlay::Read(void *&a_pData, btl::event::CutsceneD
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 34/71 words differ
-void btl::event::CutsceneCmd_BCDPlay::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
-{
-    s8 length;
-
-    ReadBaseData(a_pData);
-    btl::event::CutsceneDataReader::Read8BitData(a_pData, &length, 1, 1);
-    if (length >= 1)
-    {
-        char *pName = reinterpret_cast<char *>(gfdMemAllocCore(static_cast<u8>(length) + 1));
-        btl::event::CutsceneDataReader::Read8BitData(a_pData, pName, length, 1);
-        pName[length] = 0;
-        if ((static_cast<u32>(a_pHeader->version) >> 24) >= 9)
-        {
-            s64 size = static_cast<s32>(j_strlen_got(m_sFilePath != nullptr ? m_sFilePath : "")) + length + 1;
-            m_sFileName = reinterpret_cast<char *>(gfdMemAllocCore(size));
-            gfdDevMemSetZero(m_sFileName, size);
-            j_strcpy_got(m_sFileName, m_sFilePath != nullptr ? m_sFilePath : "");
-            j_strcat_got(m_sFileName, pName);
-            btlEventStringStripTimestamp(&m_sFileName);
-        }
-        m_hFile = gfdDevFileReadAsyncCore(m_sFileName, nullptr, 0, 0);
-        gfdMemFree(pName);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 34/71 words differ
-void btl::event::CutsceneCmd_BCDPlay::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
-{
-    s8 length;
-
-    ReadBaseData(a_pData);
-    btl::event::CutsceneDataReader::Read8BitData(a_pData, &length, 1, 1);
-    if (length >= 1)
-    {
-        char *pName = reinterpret_cast<char *>(gfdMemAllocCore(static_cast<u8>(length) + 1));
-        btl::event::CutsceneDataReader::Read8BitData(a_pData, pName, length, 1);
-        pName[length] = 0;
-        if ((static_cast<u32>(a_pHeader->version) >> 24) >= 9)
-        {
-            const char *pPath = m_sFilePath != nullptr ? m_sFilePath : "";
-            s64 size = static_cast<s32>(j_strlen_got(pPath)) + length + 1;
-            m_sFileName = reinterpret_cast<char *>(gfdMemAllocCore(size));
-            gfdDevMemSetZero(m_sFileName, size);
-            j_strcpy_got(m_sFileName, m_sFilePath != nullptr ? m_sFilePath : "");
-            j_strcat_got(m_sFileName, pName);
-            btlEventStringStripTimestamp(&m_sFileName);
-        }
-        m_hFile = gfdDevFileReadAsyncCore(m_sFileName, nullptr, 0, 0);
-        gfdMemFree(pName);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/72 words differ
-void btl::event::CutsceneCmd_BCDPlay::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
-{
-    s8 length;
-
-    ReadBaseData(a_pData);
-    btl::event::CutsceneDataReader::Read8BitData(a_pData, &length, 1, 1);
-    if (length >= 1)
-    {
-        char *pName = reinterpret_cast<char *>(gfdMemAllocCore(static_cast<u8>(length) + 1LL));
-        btl::event::CutsceneDataReader::Read8BitData(a_pData, pName, length, 1);
-        pName[length] = 0;
-        if ((static_cast<u32>(a_pHeader->version) >> 24) >= 9)
-        {
-            s64 size = static_cast<s32>(j_strlen_got(m_sFilePath ? m_sFilePath : "")) + length + 1;
-            m_sFileName = reinterpret_cast<char *>(gfdMemAllocCore(size));
-            gfdDevMemSetZero(m_sFileName, size);
-            j_strcpy_got(m_sFileName, m_sFilePath ? m_sFilePath : "");
-            j_strcat_got(m_sFileName, pName);
-            btlEventStringStripTimestamp(&m_sFileName);
-        }
-        m_hFile = gfdDevFileReadAsyncCore(m_sFileName, nullptr, 0, 0);
-        gfdMemFree(pName);
-    }
-}
-#else
-INCLUDE_ASM(_ZN3btl5event19CutsceneCmd_BCDPlay4ReadERPvPKNS0_18CutsceneDataHeaderE);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 8/54 words differ

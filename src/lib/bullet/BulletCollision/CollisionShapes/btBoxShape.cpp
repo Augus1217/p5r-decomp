@@ -38,16 +38,11 @@ INCLUDE_ASM(_ZNK10btBoxShape21calculateLocalInertiaEfR9btVector3);
 
 INCLUDE_ASM(_ZN10btBoxShapeD0Ev);
 INCLUDE_ASM(_ZN10btBoxShape15setLocalScalingERK9btVector3);
-#ifdef NON_MATCHING
-// 2/3 words differ
 const char *btBoxShape::getName() const
 {
     return "Box";
 }
 
-#else
-INCLUDE_ASM(_ZNK10btBoxShape7getNameEv);
-#endif
 
 #ifdef NON_MATCHING
 // 1/53 words differ
@@ -103,8 +98,6 @@ s32 btBoxShape::getNumPreferredPenetrationDirections() const
     return 6;
 }
 
-#ifdef NON_MATCHING
-// 6/15 words differ
 void btBoxShape::getPreferredPenetrationDirection(s32 a0, btVector3 &a1) const
 {
     switch (a0)
@@ -148,9 +141,6 @@ void btBoxShape::getPreferredPenetrationDirection(s32 a0, btVector3 &a1) const
     }
 }
 
-#else
-INCLUDE_ASM(_ZNK10btBoxShape32getPreferredPenetrationDirectionEiR9btVector3);
-#endif
 
 s32 btBoxShape::getNumVertices() const
 {

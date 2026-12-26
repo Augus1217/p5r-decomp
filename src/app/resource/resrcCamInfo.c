@@ -6,8 +6,6 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/kernel/gfdTask.h"
 
-#ifdef NON_MATCHING
-// 15/39 words differ
 gfdTask *ResrcCamInfoCreate(gfdTask *parent)
 {
     ResrcCamInfoWork *pWork = (ResrcCamInfoWork *)gfdMemCalloc(1, 496);
@@ -19,9 +17,6 @@ gfdTask *ResrcCamInfoCreate(gfdTask *parent)
     pWork->hizHandle = gfdDevHizCreate();
     return pTask;
 }
-#else
-INCLUDE_ASM(ResrcCamInfoCreate);
-#endif
 
 void *ResrcCamInfoUpdate(gfdTask *id, f32 deltaTime)
 {

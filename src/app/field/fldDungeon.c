@@ -15,15 +15,10 @@ s32 fldDungeonResultIsIdle(void)
     return fldDungeonResultTask == NULL;
 }
 
-#ifdef NON_MATCHING
-// 2/12 words differ
 s32 itfDungeonResultCheckActive(void)
 {
     return gfdTaskFindByName("dungeon result") != NULL;
 }
-#else
-INCLUDE_ASM(itfDungeonResultCheckActive);
-#endif
 
 char *fldDungeonResultStartScript(fldModelInfo *pInfo)
 {

@@ -585,15 +585,10 @@ INCLUDE_ASM(cmmCommand_EVT_MONOTONE_START);
 INCLUDE_ASM(cmmCommand_EVT_MONOTONE_END);
 INCLUDE_ASM(itfMonotoneEffectTaskUpdate);
 INCLUDE_ASM(evtMiscEplTaskEnd);
-#ifdef NON_MATCHING
-// 2/4 words differ
 gfdTask *evtMiscFindMypalaceTask(void)
 {
     return gfdTaskFindByName("evt leading main mypalace");
 }
-#else
-INCLUDE_ASM(evtMiscFindMypalaceTask);
-#endif
 
 INCLUDE_ASM(evtFileLeadingAdd);
 INCLUDE_ASM(evtFileHasLeadingPair);
@@ -601,8 +596,6 @@ INCLUDE_ASM(evtFileLeadingAddPair);
 INCLUDE_ASM(evtMiscStartLeadingMainTask);
 INCLUDE_ASM(evtTaskLeadingUpdate);
 INCLUDE_ASM(evtMiscLeadingMainTaskEnd);
-#ifdef NON_MATCHING
-// 2/28 words differ
 s32 evtMiscLeadingMainIsEmpty(void)
 {
     gfdTask *pTask;
@@ -621,40 +614,6 @@ s32 evtMiscLeadingMainIsEmpty(void)
     return 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/28 words differ
-s32 evtMiscLeadingMainIsEmpty(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("evt leading main");
-    if (!pTask)
-    {
-        return 1;
-    }
-    if (!pTask->workData)
-    {
-        return 1;
-    }
-    iitem_s *pItem = list_getHead((ilist_s *)pTask->workData->pWorkPart->pList);
-    if (!pItem)
-    {
-        return 1;
-    }
-    while (!list_getParentList(pItem))
-    {
-        pItem = pItem->pNext;
-        if (!pItem)
-        {
-            return 1;
-        }
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM(evtMiscLeadingMainIsEmpty);
-#endif
-
-#endif
 
 INCLUDE_ASM(evtMiscLeadingMainFlagSetByKey);
 INCLUDE_ASM(evtMiscDataReset);

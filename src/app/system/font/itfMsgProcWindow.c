@@ -85,8 +85,6 @@ INCLUDE_ASM(itfMsgDrawWindow);
 
 #endif
 
-#ifdef NON_MATCHING
-// 14/30 words differ
 gfdTask *mesInitReadTaskStart(gfdTask *a_ParentTaskID)
 {
     void *work = gfdMemAllocCore(4);
@@ -98,42 +96,6 @@ gfdTask *mesInitReadTaskStart(gfdTask *a_ParentTaskID)
     return gfdTaskStartCore(a_ParentTaskID, "MES_DATA_READ", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))itfMsgFontLoadUpdate, NULL, (void(*)(gfdTask *))itfMesManagerInitFinish, work, NULL);
 }
 
-#else
-#ifdef NON_MATCHING
-// 14/32 words differ
-gfdTask *mesInitReadTaskStart(gfdTask *a_ParentTaskID)
-{
-    void *work = gfdMemAllocCore(4);
-
-    if (work == NULL) {
-        return NULL;
-    }
-    gfdDevMemSetZero(work, 4);
-    return gfdTaskStartCore(a_ParentTaskID, "MES_DATA_READ", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))itfMsgFontLoadUpdate, NULL, (void (*)(gfdTask *))itfMesManagerInitFinish, work, NULL);
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/32 words differ
-gfdTask *mesInitReadTaskStart(gfdTask *a_ParentTaskID)
-{
-    void *work = gfdMemAllocCore(4);
-
-    if (work == NULL)
-    {
-        return NULL;
-    }
-    gfdDevMemSetZero(work, 4);
-    return gfdTaskStartCore(a_ParentTaskID, "MES_DATA_READ", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))itfMsgFontLoadUpdate, NULL, (void (*)(gfdTask *))itfMesManagerInitFinish, work, NULL);
-}
-
-#else
-INCLUDE_ASM(mesInitReadTaskStart);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(itfMsgFontLoadUpdate);
 INCLUDE_ASM(itfMesManagerInitFinish);

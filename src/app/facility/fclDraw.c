@@ -56,8 +56,6 @@ INCLUDE_ASM(cmpDrawBlendedSprite);
 
 INCLUDE_ASM(fclDrawSprRenderColored);
 INCLUDE_ASM(fclDrawSprRenderColoredFlip);
-#ifdef NON_MATCHING
-// 10/30 words differ
 void fclDrawFileDelete(void *pFile)
 {
     if (pFile != NULL)
@@ -72,9 +70,6 @@ void fclDrawFileDelete(void *pFile)
         }
     }
 }
-#else
-INCLUDE_ASM(fclDrawFileDelete);
-#endif
 
 s64 fclDrawFileDeleteTask(gfdTask *pTask)
 {

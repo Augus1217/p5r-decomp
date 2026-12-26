@@ -14,8 +14,6 @@ void sceneStartPanelDell(gfdTask *id)
     sTask = NULL;
 }
 
-#ifdef NON_MATCHING
-// 13/34 words differ
 gfdTask *startSceneStartPanel2(void)
 {
     _scene_start_panel_type *pWork = (_scene_start_panel_type *)gfdMemCalloc(260, 1);
@@ -31,9 +29,6 @@ gfdTask *startSceneStartPanel2(void)
     return pTask;
 }
 
-#else
-INCLUDE_ASM(startSceneStartPanel2);
-#endif
 
 INCLUDE_ASM(syncSceneStartPanel);
 #ifdef NON_MATCHING
@@ -209,8 +204,6 @@ void scrLifesimMouseAnimEnableNop(s32 s64, bool)
 {
 }
 
-#ifdef NON_MATCHING
-// 13/30 words differ
 s64 itfStartTutorialLoad(gfdTask *pParent)
 {
     itfMesManagerLoadWork *pWork = (itfMesManagerLoadWork *)gfdMemCalloc(1, 16);
@@ -223,9 +216,6 @@ s64 itfStartTutorialLoad(gfdTask *pParent)
     return (s64)pTask;
 }
 
-#else
-INCLUDE_ASM(itfStartTutorialLoad);
-#endif
 
 INCLUDE_ASM(itfMesManagerLoadTable);
 INCLUDE_ASM(fldTaskWorkFree);

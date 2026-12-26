@@ -19,8 +19,6 @@ s64 evtCAberrationDestroy(gfdTask *pTask)
     gfdMemFree(work);
 }
 
-#ifdef NON_MATCHING
-// 2/15 words differ
 void evtCAberrationRequestEnd(void)
 {
     gfdTask *task = gfdTaskFindByName("evtCAbberration");
@@ -31,12 +29,7 @@ void evtCAberrationRequestEnd(void)
         }
     }
 }
-#else
-INCLUDE_ASM(evtCAberrationRequestEnd);
-#endif
 
-#ifdef NON_MATCHING
-// 2/13 words differ
 gfdTask *fldCaFilterTaskRequestUpdate(void)
 {
     gfdTask *task = gfdTaskFindByName("evtCAbberration");
@@ -48,9 +41,6 @@ gfdTask *fldCaFilterTaskRequestUpdate(void)
     }
     return task;
 }
-#else
-INCLUDE_ASM(fldCaFilterTaskRequestUpdate);
-#endif
 
 #ifdef NON_MATCHING
 // 3/14 words differ

@@ -35,8 +35,6 @@ bool fldStepPanelIsPast(fldStepPanel *pPanel)
     return !pPanel || pPanel->pEntry->state > 21;
 }
 
-#ifdef NON_MATCHING
-// 2/41 words differ
 void fldEnemyEncountUpdateCapture(fldEnemyCaptureLink *pLink)
 {
     if (pLink) {
@@ -56,9 +54,6 @@ void fldEnemyEncountUpdateCapture(fldEnemyCaptureLink *pLink)
         }
     }
 }
-#else
-INCLUDE_ASM(fldEnemyEncountUpdateCapture);
-#endif
 
 void fldStepPanelSetState(fldStepPanel *pPanel)
 {

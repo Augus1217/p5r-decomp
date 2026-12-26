@@ -7,8 +7,6 @@
 
 INCLUDE_ASM(fldRainBoundsCollect);
 INCLUDE_ASM(fldRainGetCameraMatrix);
-#ifdef NON_MATCHING
-// 2/32 words differ
 void fldRainTextureGet(void *a0)
 {
     void **pArgs = (void **)a0;
@@ -25,9 +23,6 @@ void fldRainTextureGet(void *a0)
         *ppTexture = pTexture;
     }
 }
-#else
-INCLUDE_ASM(fldRainTextureGet);
-#endif
 
 INCLUDE_ASM(fldNodeBoundsExpand);
 void fldStateRelease(void *a0)

@@ -11,8 +11,6 @@
 #include "target/core/src/graphics/gfdNode.h"
 #include "target/core/src/graphics/gfdMesh.h"
 
-#ifdef NON_MATCHING
-// 16/44 words differ
 s64 cmmCommunityStartPcIcon(gfdTask *a0, u64 a1)
 {
     fldCommunityTexBuffer *pWork = (fldCommunityTexBuffer *)gfdMemCalloc(1, 5168);
@@ -25,9 +23,6 @@ s64 cmmCommunityStartPcIcon(gfdTask *a0, u64 a1)
     return (s64)pTask;
 }
 
-#else
-INCLUDE_ASM(cmmCommunityStartPcIcon);
-#endif
 
 INCLUDE_ASM(cmmPcIconUpdate);
 INCLUDE_ASM(cmmPcIconFree);

@@ -170,15 +170,10 @@ INCLUDE_ASM(cldDateIsOverrideOff);
 
 INCLUDE_ASM(cldDateStartTimeChange);
 INCLUDE_ASM(cldDateTaskCanRun);
-#ifdef NON_MATCHING
-// 2/9 words differ
 s32 cldDateIsTimeChangeActive(void)
 {
     return gfdTaskFindByName("Time Change Effect") != NULL;
 }
-#else
-INCLUDE_ASM(cldDateIsTimeChangeActive);
-#endif
 
 #ifdef NON_MATCHING
 // 1/5 words differ

@@ -28,16 +28,11 @@ gfdTask *btlSequenceStart(datEncount *encount)
     return btlStart(nullptr, encount);
 }
 
-#ifdef NON_MATCHING
-// 2/9 words differ
 char checkBattle(void)
 {
     return gfdTaskFindByName("battle") != nullptr;
 }
 
-#else
-INCLUDE_ASM(checkBattle);
-#endif
 
 #ifdef NON_MATCHING
 // 2/7 words differ
@@ -93,8 +88,6 @@ s32 btlIsFieldResourceReleasable(gfdTask *pTask)
 
 INCLUDE_ASM(btlSetFieldHold);
 INCLUDE_ASM(btlIsFieldBattleFlag);
-#ifdef NON_MATCHING
-// 2/23 words differ
 void btlCreateEventWipeTexture(void)
 {
     u32 width = j_gfdDeviceGetWidthA();
@@ -102,9 +95,6 @@ void btlCreateEventWipeTexture(void)
     gfdNameSet(&gBtlEventEncountTexture->name, "btl_e_wipe.dds");
     gfdRenderCaptureEx(68, gBtlEventEncountTexture, 0);
 }
-#else
-INCLUDE_ASM(btlCreateEventWipeTexture);
-#endif
 
 void btlEndEventEncountSteup(void)
 {
@@ -122,8 +112,6 @@ s32 btlGetEnemyModelIndex(s32 unitId)
 }
 
 INCLUDE_ASM(btlGetEnemyModelIndexForRes);
-#ifdef NON_MATCHING
-// 2/76 words differ
 void btlRestoreBattleCamera(void)
 {
     gfdTask *pTask = gfdTaskFindByName("battle");
@@ -134,9 +122,6 @@ void btlRestoreBattleCamera(void)
         btlSceneRestoreCamera((btlCameraRestore *)spScene.m_p);
     }
 }
-#else
-INCLUDE_ASM(btlRestoreBattleCamera);
-#endif
 
 void btlClearUnitWork(s32 *pWork)
 {

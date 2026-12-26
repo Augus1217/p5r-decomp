@@ -51,8 +51,6 @@ void gfdDevFileUpdate(void)
     }
 }
 
-#ifdef NON_MATCHING
-// 2/19 words differ
 void gfdFiberSchedulerInitialize(void)
 {
     u64 cacheSize;
@@ -62,9 +60,6 @@ void gfdFiberSchedulerInitialize(void)
     gfdDevFileRomCache = (void *)j_gfdRsdxHeapAllocAlign(16, cacheSize);
     j__ZN2nn2fs8MountRomEPKcPvm_got("app0", gfdDevFileRomCache, cacheSize);
 }
-#else
-INCLUDE_ASM(gfdFiberSchedulerInitialize);
-#endif
 
 INCLUDE_ASM(gfdDevFileSystemRelease);
 INCLUDE_ASM(gfdDevFileDefaultRelease);

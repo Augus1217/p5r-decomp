@@ -461,35 +461,11 @@ s32 cmmCommunityIsActive(void)
 }
 
 INCLUDE_ASM(cmmCommunityAddPointIdSt);
-#ifdef NON_MATCHING
-// 2/9 words differ
 s32 cmmCommunityHasEffectTask(void)
 {
     return gfdTaskFindByName("cmmAddPointEffect") != NULL;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-s32 cmmCommunityHasEffectTask(void)
-{
-    return gfdTaskFindByName("cmmAddPointEffect") != NULL;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-s32 cmmCommunityHasEffectTask(void)
-{
-    return gfdTaskFindByName("cmmAddPointEffect") != NULL;
-}
-#else
-INCLUDE_ASM(cmmCommunityHasEffectTask);
-#endif
-
-#endif
-
-#endif
 
 bool cmmCommunityFindTask(gfdTask *pTask)
 {
@@ -527,8 +503,6 @@ INCLUDE_ASM(cmmChkLvUP);
 INCLUDE_ASM(cmmCommunityLevelUp);
 INCLUDE_ASM(cmmCommunitySetLevel);
 INCLUDE_ASM(cmmCommunityGetNextPoint);
-#ifdef NON_MATCHING
-// 14/36 words differ
 void cmmStartActive(u16 cmmID)
 {
     gfdTask *task = gfdTaskFindByName("cmmActive");
@@ -544,51 +518,7 @@ void cmmStartActive(u16 cmmID)
     cmmActiveWork = gfdTaskStartCore(NULL, "cmmActive", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmmCommunityGetActiveProcess, NULL, cmmCommunityFreeWork, work, NULL);
 }
 
-#else
-#ifdef NON_MATCHING
-// 14/36 words differ
-void cmmStartActive(u16 cmmID)
-{
-    gfdTask *task = gfdTaskFindByName("cmmActive");
-    cmmActive_s *work;
 
-    if (task != NULL)
-    {
-        gfdTaskKill(task);
-        cmmActiveWork = NULL;
-    }
-    work = (cmmActive_s *)gfdMemCalloc(1, 40);
-    work->mapId = cmmID;
-    cmmActiveWork = gfdTaskStartCore(NULL, "cmmActive", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmmCommunityGetActiveProcess, NULL, cmmCommunityFreeWork, work, NULL);
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/36 words differ
-void cmmStartActive(u16 cmmID)
-{
-    gfdTask *pTask = gfdTaskFindByName("cmmActive");
-    sub_FB7E00_ret_t *pWork;
-
-    if (pTask != NULL)
-    {
-        gfdTaskKill(pTask);
-        cmmActiveWork = NULL;
-    }
-    pWork = (sub_FB7E00_ret_t *)gfdMemCalloc(1, 40);
-    *(u16 *)&pWork->pCmrData = cmmID;
-    cmmActiveWork = gfdTaskStartCore(NULL, "cmmActive", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmmCommunityGetActiveProcess, NULL, cmmCommunityFreeWork, pWork, NULL);
-}
-#else
-INCLUDE_ASM(cmmStartActive);
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 2/11 words differ
 void cmmKillActive(void)
 {
     gfdTask *task = gfdTaskFindByName("cmmActive");
@@ -600,71 +530,6 @@ void cmmKillActive(void)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/11 words differ
-void cmmKillActive(void)
-{
-    gfdTask *task = gfdTaskFindByName("cmmActive");
-
-    if (task != NULL)
-    {
-        gfdTaskKill(task);
-        cmmActiveWork = NULL;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-void cmmKillActive(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("cmmActive");
-    if (pTask != NULL)
-    {
-        gfdTaskKill(pTask);
-        cmmActiveWork = NULL;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-void cmmKillActive(void)
-{
-    gfdTask *task = gfdTaskFindByName("cmmActive");
-
-    if (task != NULL)
-    {
-        gfdTaskKill(task);
-        cmmActiveWork = NULL;
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-void cmmKillActive(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("cmmActive");
-
-    if (pTask != NULL)
-    {
-        gfdTaskKill(pTask);
-        cmmActiveWork = NULL;
-    }
-}
-#else
-INCLUDE_ASM(cmmKillActive);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(cmmCommunityGetActiveProcess);
 void cmmCommunityFreeWork(gfdTask * pTask)

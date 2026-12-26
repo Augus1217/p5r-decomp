@@ -176,8 +176,6 @@ INCLUDE_ASM(fldInputHandlesRelease);
 INCLUDE_ASM(fldScrPasscodeTaskStart);
 INCLUDE_ASM(fldPasscodeUpdate);
 INCLUDE_ASM(fldPasscodeFree);
-#ifdef NON_MATCHING
-// 2/20 words differ
 s32 fldScrPasscodeGetResult(void)
 {
     gfdTask *pTask = gfdTaskFindByName("field script passcode");
@@ -194,12 +192,7 @@ s32 fldScrPasscodeGetResult(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldScrPasscodeGetResult);
-#endif
 
-#ifdef NON_MATCHING
-// 2/12 words differ
 gfdTask *fldScrPasscodeSetDone(void)
 {
     gfdTask *pTask = gfdTaskFindByName("field script passcode");
@@ -213,9 +206,6 @@ gfdTask *fldScrPasscodeSetDone(void)
     return pTask;
 }
 
-#else
-INCLUDE_ASM(fldScrPasscodeSetDone);
-#endif
 
 INCLUDE_ASM(fldTenkeyCtrl);
 INCLUDE_ASM(fldRefObjGetTypeKey);

@@ -125,26 +125,11 @@ INCLUDE_ASM(_ZNK15btCylinderShape37localGetSupportingVertexWithoutMarginERK9btVe
 INCLUDE_ASM(_ZNK15btCylinderShape49batchedUnitVectorGetSupportingVertexWithoutMarginEPK9btVector3PS0_i);
 INCLUDE_ASM(_ZN15btCylinderShapeD0Ev);
 INCLUDE_ASM(_ZN15btCylinderShape15setLocalScalingERK9btVector3);
-#ifdef NON_MATCHING
-// 2/3 words differ
 const char *btCylinderShape::getName() const
 {
     return "CylinderY";
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/3 words differ
-const char *btCylinderShape::getName() const
-{
-    return "CylinderY";
-}
-
-#else
-INCLUDE_ASM(_ZNK15btCylinderShape7getNameEv);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 1/53 words differ

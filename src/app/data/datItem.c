@@ -166,8 +166,6 @@ INCLUDE_ASM(datItemGetMaterialFlag);
 INCLUDE_ASM(datItemGetSkillcardFlag);
 INCLUDE_ASM(datItemGetCostumeFlag);
 INCLUDE_ASM(datItemGetGunAttack);
-#ifdef NON_MATCHING
-// 2/20 words differ
 u16 datItemGetEquipmentType(u16 id)
 {
     switch (id >> 12) {
@@ -185,9 +183,6 @@ u16 datItemGetEquipmentType(u16 id)
         return 0xFFFF;
     }
 }
-#else
-INCLUDE_ASM(datItemGetEquipmentType);
-#endif
 
 INCLUDE_ASM(datItemGetKindData);
 u16 datItemGetConsumableArea(u16 itemId)

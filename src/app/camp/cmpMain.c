@@ -90,8 +90,6 @@ INCLUDE_ASM(cmpMainCheckFieldSave);
 
 INCLUDE_ASM(cmpCmnGetSpr);
 INCLUDE_ASM(cmpMainReturnZero);
-#ifdef NON_MATCHING
-// 13/32 words differ
 gfdTask *cmpCommonInitRead(gfdTask *id)
 {
     gfdTask *pTask;
@@ -105,26 +103,6 @@ gfdTask *cmpCommonInitRead(gfdTask *id)
     return pTask;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/32 words differ
-gfdTask *cmpCommonInitRead(gfdTask *id)
-{
-    gfdTask *pTask;
-    s16 *pWork = (s16 *)gfdMemCalloc(1, 64);
-
-    if (pWork != NULL) {
-        pTask = gfdTaskStartCore(id, "CAMP DATA READ", 16, 0, 0, 0, cmpCommonInitReadProc, NULL, cmpMainFreeWorkData, pWork, NULL);
-        *pWork = 0;
-        return pTask;
-    }
-    return NULL;
-}
-#else
-INCLUDE_ASM(cmpCommonInitRead);
-#endif
-
-#endif
 
 INCLUDE_ASM(cmpCommonInitReadProc);
 void cmpMainFreeWorkData(gfdTask *id)

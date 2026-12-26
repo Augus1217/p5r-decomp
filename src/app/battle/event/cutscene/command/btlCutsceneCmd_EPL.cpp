@@ -66,8 +66,6 @@ INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPLD1Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPLD0Ev);
 #endif
 
-#ifdef NON_MATCHING
-// 51/89 words differ
 void btl::event::CutsceneCmd_EPL::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
 {
     s8 length;
@@ -114,9 +112,6 @@ void btl::event::CutsceneCmd_EPL::Read(void *&a_pData, btl::event::CutsceneDataH
     gfdMemFree(pName);
 }
 
-#else
-INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL4ReadERPvPKNS0_18CutsceneDataHeaderE);
-#endif
 
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL4LoadEv);
 bool btl::event::CutsceneCmd_EPL::IsReady() const

@@ -44,25 +44,11 @@ s32 fclCmbRootGetBlinkColor(gfdTask *pTask)
 INCLUDE_ASM(fclCmbRootGetBlinkColor);
 #endif
 
-#ifdef NON_MATCHING
-// 2/9 words differ
 char fclCmbRootCheckEnd(void)
 {
     return gfdTaskFindByName("fclCmbRoot") == NULL;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-char fclCmbRootCheckEnd(void)
-{
-    return gfdTaskFindByName("fclCmbRoot") == NULL;
-}
-#else
-INCLUDE_ASM(fclCmbRootCheckEnd);
-#endif
-
-#endif
 
 fclTargetRef *fclCmbRootGetDrawTarget(void)
 {

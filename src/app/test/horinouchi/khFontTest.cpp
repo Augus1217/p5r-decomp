@@ -12,8 +12,6 @@ INCLUDE_ASM(subMypalaceMedalSetCount);
 INCLUDE_ASM(fldMyPalaceMedalSetDelta);
 INCLUDE_ASM(itfMedalTaskStartCount);
 INCLUDE_ASM(subMypalaceMedalResetAnim);
-#ifdef NON_MATCHING
-// 2/16 words differ
 void fldMedalTaskRequestEnd(void)
 {
     gfdTask *task = gfdTaskFindByName("myp_medal");
@@ -21,28 +19,9 @@ void fldMedalTaskRequestEnd(void)
         ((fldMyPalaceMedalTask *)task->workData)->isFinished = 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-void fldMedalTaskRequestEnd(void)
-{
-    gfdTask *task = gfdTaskFindByName("myp_medal");
-    if (task) {
-        if (gfdTaskExist(task) & 1) {
-            ((fldMyPalaceMedalTask *)task->workData)->isFinished = 1;
-        }
-    }
-}
-#else
-INCLUDE_ASM(fldMedalTaskRequestEnd);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldMenuCalcDigitOffset);
 INCLUDE_ASM(fldMypNpcUnreadTaskStart);
-#ifdef NON_MATCHING
-// 8/11 words differ
 bool subFindUnreadTask(void)
 {
     gfdTask *task = gfdTaskFindByName("myp_npc_unread");
@@ -51,9 +30,6 @@ bool subFindUnreadTask(void)
     }
     return false;
 }
-#else
-INCLUDE_ASM(subFindUnreadTask);
-#endif
 
 INCLUDE_ASM(subNpcUnreadSetFlag);
 INCLUDE_ASM(fldNpcMypalaceUpdate);

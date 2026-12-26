@@ -30,15 +30,10 @@ INCLUDE_ASM(_ZN16gameAudienceDrawD0Ev);
 INCLUDE_ASM(subBackMenuCreate);
 INCLUDE_ASM(subAudienceUpdate);
 INCLUDE_ASM(gfdAudienceRoleTaskDestroy);
-#ifdef NON_MATCHING
-// 2/12 words differ
 s32 itfAudienceUiIsActive(void)
 {
     return gfdTaskFindByName("AudienceUI") != nullptr;
 }
-#else
-INCLUDE_ASM(itfAudienceUiIsActive);
-#endif
 
 #ifdef NON_MATCHING
 // 11/18 words differ
@@ -76,8 +71,6 @@ INCLUDE_ASM(itfAudienceUiIsBusyState);
 #endif
 
 INCLUDE_ASM(gfdAudienceRefreshState);
-#ifdef NON_MATCHING
-// 4/21 words differ
 void *itfAudienceUiSetText(const void *pSrc, u32 size)
 {
     itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
@@ -86,24 +79,7 @@ void *itfAudienceUiSetText(const void *pSrc, u32 size)
     return gfdDevMemCopy(pText, pSrc, size);
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/24 words differ
-void *itfAudienceUiSetText(const void *pSrc, u32 size)
-{
-    itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
-    u8 *pText = pWork->textBuf;
-    gfdDevMemSetZero(pText, 256);
-    return gfdDevMemCopy(pText, pSrc, size);
-}
-#else
-INCLUDE_ASM(itfAudienceUiSetText);
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 2/12 words differ
 gfdTask *gfdAudienceSetParam(s32 columnCount)
 {
     gfdTask *pTask = gfdTaskFindByName("AudienceUI");
@@ -111,23 +87,7 @@ gfdTask *gfdAudienceSetParam(s32 columnCount)
     return pTask;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-gfdTask *gfdAudienceSetParam(s32 columnCount)
-{
-    gfdTask *pTask = gfdTaskFindByName("AudienceUI");
-    ((itfAudienceWork *)pTask->workData)->columnNum = columnCount;
-    return pTask;
-}
-#else
-INCLUDE_ASM(gfdAudienceSetParam);
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 2/24 words differ
 s64 gfdAudienceCopySlot(s32 slot, void *src, u32 size)
 {
     itfAudienceWork *pWork = (itfAudienceWork *)gfdTaskFindByName("AudienceUI")->workData;
@@ -136,9 +96,6 @@ s64 gfdAudienceCopySlot(s32 slot, void *src, u32 size)
     return (s64)gfdDevMemCopy(pSlot, src, size);
 }
 
-#else
-INCLUDE_ASM(gfdAudienceCopySlot);
-#endif
 
 INCLUDE_ASM(gfdAudienceGetListHead);
 INCLUDE_ASM(gfdAudienceGetRoleObject);

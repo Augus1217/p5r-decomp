@@ -12,8 +12,6 @@
 INCLUDE_ASM(evtSoundTaskStep);
 INCLUDE_ASM(evtSoundSkipFastEnd);
 INCLUDE_ASM(evtSkipFastStartCmd);
-#ifdef NON_MATCHING
-// 2/14 words differ
 gfdTask *fldMainSetEvtSkipFastProc(void)
 {
     gfdTask *result = gfdTaskFindByName("evtSkipFastProc");
@@ -35,64 +33,7 @@ gfdTask *fldMainSetEvtSkipFastProc(void)
     return result;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *fldMainSetEvtSkipFastProc(void)
-{
-    gfdTask *result = gfdTaskFindByName("evtSkipFastProc");
 
-    if (result)
-    {
-        gfdTask_tag_48_t *workData = result->workData;
-
-        if (workData)
-        {
-            u32 *flags = (u32 *)&workData->flags + 1;
-
-            if (!(*flags & 4))
-            {
-                *flags |= 4;
-            }
-        }
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *fldMainSetEvtSkipFastProc(void)
-{
-    gfdTask *result = gfdTaskFindByName("evtSkipFastProc");
-
-    if (result)
-    {
-        gfdTask_tag_48_t *workData = result->workData;
-
-        if (workData)
-        {
-            u32 *flags = (u32 *)&workData->flags + 1;
-
-            if (!(*flags & 4))
-            {
-                *flags |= 4;
-            }
-        }
-    }
-    return result;
-}
-
-#else
-INCLUDE_ASM(fldMainSetEvtSkipFastProc);
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 2/14 words differ
 gfdTask *evtSoundSkipFastCancel(void)
 {
     gfdTask *result = gfdTaskFindByName("evtSkipFastProc");
@@ -114,61 +55,6 @@ gfdTask *evtSoundSkipFastCancel(void)
     return result;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *evtSoundSkipFastCancel(void)
-{
-    gfdTask *result = gfdTaskFindByName("evtSkipFastProc");
-
-    if (result)
-    {
-        gfdTask_tag_48_t *workData = result->workData;
-
-        if (workData)
-        {
-            u32 *flags = (u32 *)&workData->flags + 1;
-
-            if (*flags & 2)
-            {
-                *flags |= 0x20;
-            }
-        }
-    }
-    return result;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-gfdTask *evtSoundSkipFastCancel(void)
-{
-    gfdTask *result = gfdTaskFindByName("evtSkipFastProc");
-
-    if (result)
-    {
-        gfdTask_tag_48_t *workData = result->workData;
-
-        if (workData)
-        {
-            u32 *flags = (u32 *)&workData->flags + 1;
-
-            if (*flags & 2)
-            {
-                *flags |= 0x20;
-            }
-        }
-    }
-    return result;
-}
-
-#else
-INCLUDE_ASM(evtSoundSkipFastCancel);
-#endif
-
-#endif
-
-#endif
 
 s32 fldGetSceneFrequency(void)
 {
@@ -262,8 +148,6 @@ INCLUDE_ASM(fldCheckSkipFastProc);
 
 #endif
 
-#ifdef NON_MATCHING
-// 2/14 words differ
 s32 evtSoundIsSkipFastRunning(void)
 {
     gfdTask *pTask = gfdTaskFindByName("evtSkipFastProc");
@@ -275,27 +159,8 @@ s32 evtSoundIsSkipFastRunning(void)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/16 words differ
-s32 evtSoundIsSkipFastRunning(void)
-{
-    gfdTask *pTask = gfdTaskFindByName("evtSkipFastProc");
-
-    if (pTask != NULL && pTask->workData != NULL) {
-        return 1;
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM(evtSoundIsSkipFastRunning);
-#endif
-
-#endif
 
 INCLUDE_ASM(evtSoundSkipFastSync);
-#ifdef NON_MATCHING
-// 4/16 words differ
 s32 evtSoundCanStartSkipFast(void)
 {
     gfdTask *pSkip = gfdTaskFindByName("evtSkipFastProc");
@@ -304,21 +169,6 @@ s32 evtSoundCanStartSkipFast(void)
     return !pSkip && !pObs;
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/16 words differ
-s32 evtSoundCanStartSkipFast(void)
-{
-    gfdTask *pSkipTask = gfdTaskFindByName("evtSkipFastProc");
-    gfdTask *pObsTask = gfdTaskFindByName("evtSkipFastObsProc");
-
-    return pSkipTask == NULL && pObsTask == NULL;
-}
-#else
-INCLUDE_ASM(evtSoundCanStartSkipFast);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 24/56 words differ

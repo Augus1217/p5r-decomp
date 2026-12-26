@@ -88,8 +88,6 @@ INCLUDE_ASM(_ZNK3btl5event15CutsceneExecute16ComputeTotalTimeEv);
 
 INCLUDE_ASM(_ZN3btl5event18CutsceneCmdPackage13CallbackEntryEv);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute5IsEndEv);
-#ifdef NON_MATCHING
-// 2/14 words differ
 bool btl::event::CutsceneExecute::CheckStandstillCmd(btl::event::CutsceneCmd_Base const *pCmd)
 {
     switch (pCmd->m_type)
@@ -124,46 +122,6 @@ bool btl::event::CutsceneExecute::CheckStandstillCmd(btl::event::CutsceneCmd_Bas
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/14 words differ
-bool btl::event::CutsceneExecute::CheckStandstillCmd(const btl::event::CutsceneCmd_Base *pCmd)
-{
-    switch (pCmd->m_type) {
-    case 1:
-    case 9:
-    case 11:
-    case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 22:
-    case 23:
-    case 24:
-    case 25:
-    case 26:
-    case 28:
-    case 56:
-    case 57:
-    case 62:
-    case 73:
-    case 76:
-    case 77:
-    case 78:
-    case 79:
-    case 94:
-    case 95:
-    case 96:
-        return true;
-    default:
-        return false;
-    }
-}
-#else
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute18CheckStandstillCmdEPKNS0_16CutsceneCmd_BaseE);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 2/29 words differ

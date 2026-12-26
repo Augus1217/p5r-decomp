@@ -17,8 +17,6 @@ INCLUDE_ASM(cmmMiscSetCameraCopy);
 INCLUDE_ASM(_ZN12cmmRefHolderD1Ev);
 INCLUDE_ASM(_ZN12cmmRefHolderD0Ev);
 INCLUDE_ASM(cmmMiscLoadCommonData);
-#ifdef NON_MATCHING
-// 14/28 words differ
 gfdTask *cmmLoadCommonDataStart(gfdTask *id)
 {
     void *work = gfdMemCalloc(1, 16);
@@ -29,39 +27,6 @@ gfdTask *cmmLoadCommonDataStart(gfdTask *id)
     return static_cast<gfdTask *>(work);
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/28 words differ
-gfdTask *cmmLoadCommonDataStart(gfdTask *id)
-{
-    void *work = gfdMemCalloc(1, 16);
-    if (work == nullptr)
-    {
-        return static_cast<gfdTask *>(work);
-    }
-    return gfdTaskStartCore(id, "CMM_DATA_LOAD", 8, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(cmmLoadCommonDataProc), nullptr, reinterpret_cast<void (*)(gfdTask *)>(cmmMiscFreeWorkData), work, nullptr);
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/28 words differ
-gfdTask *cmmLoadCommonDataStart(gfdTask *id)
-{
-    void *pWork = gfdMemCalloc(1, 16);
-
-    if (pWork == nullptr)
-    {
-        return static_cast<gfdTask *>(pWork);
-    }
-    return gfdTaskStartCore(id, "CMM_DATA_LOAD", 8, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(cmmLoadCommonDataProc), nullptr, reinterpret_cast<void (*)(gfdTask *)>(cmmMiscFreeWorkData), pWork, nullptr);
-}
-#else
-INCLUDE_ASM(cmmLoadCommonDataStart);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(cmmLoadCommonDataProc);
 INCLUDE_ASM(cmmMiscFreeWorkData);
@@ -322,8 +287,6 @@ u32 cmmGetDataCount(void)
 }
 
 INCLUDE_ASM(cmmGetPairEntry);
-#ifdef NON_MATCHING
-// 2/48 words differ
 char *cmmGetNameEx(s16 id)
 {
     u8 *pBase = (u8 *)cmmNameTable + ((u32 *)cmmNameTable)[4] + 16;
@@ -345,9 +308,6 @@ char *cmmGetNameEx(s16 id)
     return (char *)cmmNameBuffer;
 }
 
-#else
-INCLUDE_ASM(cmmGetNameEx);
-#endif
 
 INCLUDE_ASM(cmmMiscGetFunctionHelpBmd);
 s32 cmmFlagTableGetCount(void)

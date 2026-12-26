@@ -105,8 +105,6 @@ appResrcUnit *fldLocalGetPosBGResrc(fldMainWork_t *pWork, _VmathVector3 *pPos)
 INCLUDE_ASM(fldLocalSearchNearBGResrc);
 INCLUDE_ASM(fldLocalNop);
 INCLUDE_ASM(fldLocalReleaseTextureList);
-#ifdef NON_MATCHING
-// 17/44 words differ
 void fldLocalStartBGSetup(fldMainWork_t *pWork)
 {
     gfdTask **pData;
@@ -119,32 +117,6 @@ void fldLocalStartBGSetup(fldMainWork_t *pWork)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 17/44 words differ
-void fldLocalStartBGSetup(fldMainWork_t *pWork)
-{
-    gfdTask **pData;
-    fldLocalLightWork *pLight = (fldLocalLightWork *)pWork;
-
-    if ((fldLocalCheckBgSetupFlag((fldMainWorkView1E8B *)pWork) & 1) != 0) {
-        return;
-    }
-    if ((pWork->resource.b[233] & 2) != 0) {
-        return;
-    }
-    if (gfdTaskFindByName("fld_bg_setup") != NULL) {
-        return;
-    }
-    pData = (gfdTask **)gfdMemCalloc(1, 16);
-    gfdTaskStartCore((gfdTask *)pLight->pTask, "fld_bg_setup", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldLocalBGSetupUpdate, NULL, fldLocalBGSetupShutdown, pData, NULL);
-    pData[0] = (gfdTask *)pLight->pTask;
-}
-#else
-INCLUDE_ASM(fldLocalStartBGSetup);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldLocalBGSetupUpdate);
 INCLUDE_ASM(fldLocalBGSetupShutdown);

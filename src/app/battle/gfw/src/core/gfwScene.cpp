@@ -31,8 +31,6 @@ void gfw::Scene::SetCamera(gfw::Camera const &camera)
     gfdSceneSetCamera(reinterpret_cast<gfdScene *>(m_pEntity), camera.m_pEntity);
 }
 
-#ifdef NON_MATCHING
-// 2/54 words differ
 void gfw::Scene::Add(gfw::Actor const &actor, char const *pName)
 {
     gfdSceneField *pField = gfdSceneAdd(reinterpret_cast<gfdRenderScene *>(m_pEntity), reinterpret_cast<gfdSceneMeshObject *>(actor.m_pMesh), pName, 0);
@@ -65,9 +63,6 @@ void gfw::Scene::Add(gfw::Actor const &actor, char const *pName)
         break;
     }
 }
-#else
-INCLUDE_ASM(_ZN3gfw5Scene3AddERKNS_5ActorEPKc);
-#endif
 
 void gfw::Scene::Remove(gfw::Actor const &actor)
 {

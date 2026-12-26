@@ -100,25 +100,11 @@ INCLUDE_ASM(fldCameraReset);
 INCLUDE_ASM(fldCameraApplyCMRData);
 INCLUDE_ASM(fldCameraSetScale);
 INCLUDE_ASM(fldCameraSetLockState);
-#ifdef NON_MATCHING
-// 4/4 words differ
 void fldCameraControlUpdate(gfdTask *id)
 {
     fldCameraFollowControl((fldCameraFollowWork *)id->workData, 0.0L);
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/4 words differ
-void fldCameraControlUpdate(gfdTask *id)
-{
-    fldCameraFollowControl((fldCameraFollowWork *)id->workData, 0.0L);
-}
-#else
-INCLUDE_ASM(fldCameraControlUpdate);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldCameraLockDelay);
 #ifdef NON_MATCHING
@@ -706,15 +692,10 @@ void fldCameraSetCorrectEnable(gfdTask *id, bool flag)
 #endif
 
 INCLUDE_ASM(fldCameraMoveBehind);
-#ifdef NON_MATCHING
-// 12/44 words differ
 void fldCameraMoveDirection(gfdTask *id, _VmathVector3 *pDir, f32 duration)
 {
     moveDirection((fldCamera_t *)id->workData, pDir, duration);
 }
-#else
-INCLUDE_ASM(fldCameraMoveDirection);
-#endif
 
 INCLUDE_ASM(fldCameraSetBehind);
 INCLUDE_ASM(moveDirection);

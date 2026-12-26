@@ -34,25 +34,11 @@ void btTriangleMeshShape::calculateLocalInertia(f32 mass, btVector3 &inertia) co
 }
 
 INCLUDE_ASM(_ZNK19btTriangleMeshShape24localGetSupportingVertexERK9btVector3);
-#ifdef NON_MATCHING
-// 2/3 words differ
 const char *btTriangleMeshShape::getName() const
 {
     return "TRIANGLEMESH";
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/3 words differ
-const char *btTriangleMeshShape::getName() const
-{
-    return "TRIANGLEMESH";
-}
-#else
-INCLUDE_ASM(_ZNK19btTriangleMeshShape7getNameEv);
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZZNK19btTriangleMeshShape19processAllTrianglesEP18btTriangleCallbackRK9btVector3S4_EN16FilteredCallbackD0Ev);
 INCLUDE_ASM(_ZZNK19btTriangleMeshShape19processAllTrianglesEP18btTriangleCallbackRK9btVector3S4_EN16FilteredCallback28internalProcessTriangleIndexEPS2_ii);

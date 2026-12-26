@@ -95,8 +95,6 @@ s64 fldEffectWorkSize(void)
     return 5688;
 }
 
-#ifdef NON_MATCHING
-// 2/24 words differ
 void fldWipeCrowdInit(void)
 {
     if (fldWipeLoadState == NULL)
@@ -106,9 +104,6 @@ void fldWipeCrowdInit(void)
         pLoad->pPak = (void *)readReqPakFile((s64) "field/panel/wipe/crowd/crowd__resident.pac", 1);
     }
 }
-#else
-INCLUDE_ASM(fldWipeCrowdInit);
-#endif
 
 INCLUDE_ASM(fldWipeCrowdLoadUpdate);
 void fldCaptureScreen(fldCapture *pCapture, long double a1)

@@ -24,8 +24,6 @@
 
 INCLUDE_ASM(evtSoundEplSetPadEnable);
 INCLUDE_ASM(fldUpdateMovieFlag);
-#ifdef NON_MATCHING
-// 4/100 words differ
 void addMeshTexture(fldMeshMaterial *pMeshMaterial, gfdTexture *pNewTexture, gfdTexture **ppOldTexture)
 {
     s32 count;
@@ -73,9 +71,6 @@ void addMeshTexture(fldMeshMaterial *pMeshMaterial, gfdTexture *pNewTexture, gfd
     }
 }
 
-#else
-INCLUDE_ASM(addMeshTexture);
-#endif
 
 INCLUDE_ASM(fldEffectUpdate);
 #ifdef NON_MATCHING

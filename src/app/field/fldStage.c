@@ -9,8 +9,6 @@
 #include "app/camp/cmpPress.h"
 
 INCLUDE_ASM(fldStageGetWorkSize);
-#ifdef NON_MATCHING
-// 8/47 words differ
 gfdNode *fldWipeTimewarpLoad(fldWipeTimewarp *pWipe, long double a1)
 {
     u32 width = j_gfdDeviceGetWidthA();
@@ -30,9 +28,6 @@ gfdNode *fldWipeTimewarpLoad(fldWipeTimewarp *pWipe, long double a1)
     pWipe->effectBits &= ~3;
     return pNode;
 }
-#else
-INCLUDE_ASM(fldWipeTimewarpLoad);
-#endif
 
 #ifdef NON_MATCHING
 // 41/55 words differ

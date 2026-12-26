@@ -18,8 +18,6 @@ void fldScrWorkFreeShutdown(gfdTask *pTask)
     gfdMemFree(pTask->workData);
 }
 
-#ifdef NON_MATCHING
-// 2/36 words differ
 gfdTask *fldDialyTaskStart(void)
 {
     gfdTask *result = fldLocalGetFieldTask();
@@ -34,16 +32,11 @@ gfdTask *fldDialyTaskStart(void)
     }
     return result;
 }
-#else
-INCLUDE_ASM(fldDialyTaskStart);
-#endif
 
 INCLUDE_ASM(fldLocalUpdateHeldItem);
 INCLUDE_ASM(fldSummonCloneRelease);
 INCLUDE_ASM(fldDialySetFlag);
 INCLUDE_ASM(fldDialyCheckStatus);
-#ifdef NON_MATCHING
-// 12/32 words differ
 void fldSaveSeqStart(s32 slotId)
 {
     fldScrSaveSequence *pWork = (fldScrSaveSequence *)gfdMemCalloc(1, sizeof(fldScrSaveSequence));
@@ -53,49 +46,6 @@ void fldSaveSeqStart(s32 slotId)
     pWork->slotId = slotId;
 }
 
-#else
-#ifdef NON_MATCHING
-// 12/32 words differ
-void fldSaveSeqStart(s32 slotId)
-{
-    fldScrSaveSequence *pWork = (fldScrSaveSequence *)gfdMemCalloc(1, sizeof(fldScrSaveSequence));
-
-    gfdTaskStartCore(NULL, "fld_save_seq", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldScrSaveSequenceUpdate, NULL, (void (*)(gfdTask *))fldLoadTaskFree, pWork, NULL);
-    pWork->messageId = -1;
-    pWork->slotId = slotId;
-}
-
-#else
-#ifdef NON_MATCHING
-// 12/32 words differ
-void fldSaveSeqStart(s32 slotId)
-{
-    fldScrSaveSequence *pWork = (fldScrSaveSequence *)gfdMemCalloc(1, sizeof(fldScrSaveSequence));
-
-    gfdTaskStartCore(NULL, "fld_save_seq", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldScrSaveSequenceUpdate, NULL, (void (*)(gfdTask *))fldLoadTaskFree, pWork, NULL);
-    pWork->messageId = -1;
-    pWork->slotId = slotId;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/32 words differ
-void fldSaveSeqStart(s32 slotId)
-{
-    fldScrSaveSequence *work = (fldScrSaveSequence *)gfdMemCalloc(1, sizeof(fldScrSaveSequence));
-    gfdTaskStartCore(NULL, "fld_save_seq", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldScrSaveSequenceUpdate, NULL, (void (*)(gfdTask *))fldLoadTaskFree, work, NULL);
-    work->messageId = -1;
-    work->slotId = slotId;
-}
-#else
-INCLUDE_ASM(fldSaveSeqStart);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldScrSaveSequenceUpdate);
 s64 fldLoadTaskFree(gfdTask *pTask)
@@ -114,8 +64,6 @@ s64 fldLoadTaskFree(gfdTask *pTask)
     gfdMemFree(work);
 }
 
-#ifdef NON_MATCHING
-// 2/19 words differ
 s32 fldSaveSeqIsReady(void)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_save_seq");
@@ -132,12 +80,7 @@ s32 fldSaveSeqIsReady(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldSaveSeqIsReady);
-#endif
 
-#ifdef NON_MATCHING
-// 2/11 words differ
 s32 fldSaveSeqGetFlag(void)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_save_seq");
@@ -148,9 +91,6 @@ s32 fldSaveSeqGetFlag(void)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldSaveSeqGetFlag);
-#endif
 
 INCLUDE_ASM(fldSysMsgStart);
 INCLUDE_ASM(fldSysMsgUpdate);
@@ -242,17 +182,12 @@ s64 fldLocalSetFlag1(gfdTask *result)
     return (s64)result;
 }
 
-#ifdef NON_MATCHING
-// 14/24 words differ
 gfdTask *fldAtdngShopEffStart(void)
 {
     fldMementosShopEventWork *pWork = (fldMementosShopEventWork *)gfdMemCalloc(1, 72);
     return gfdTaskStartCore(NULL, "atdng_shop_eff", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldMementosShopEventTaskUpdate, NULL, (void (*)(gfdTask *))fldResrcTaskFree, pWork, NULL);
 }
 
-#else
-INCLUDE_ASM(fldAtdngShopEffStart);
-#endif
 
 INCLUDE_ASM(fldMementosShopEventTaskUpdate);
 s64 fldResrcTaskFree(gfdTask *pTask)
@@ -290,8 +225,6 @@ gfdTask *fldLocalSetFlag2(gfdTask *result)
     return result;
 }
 
-#ifdef NON_MATCHING
-// 14/44 words differ
 gfdTask *fldAtdngPitfallEnterStart(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
@@ -309,52 +242,5 @@ gfdTask *fldAtdngPitfallEnterStart(void)
     return gfdTaskStartCore(NULL, "atdng_pitfall_enter", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldLocalUpdateEplUnit, NULL, (void (*)(gfdTask *))fldCrowdTaskFreeWork, pEnterWork, NULL);
 }
 
-#else
-#ifdef NON_MATCHING
-// 14/44 words differ
-gfdTask *fldAtdngPitfallEnterStart(void)
-{
-    gfdTask *pTask = fldLocalGetFieldTask();
-
-    if (pTask == NULL)
-    {
-        return NULL;
-    }
-    fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
-    if (pWork == NULL || (fldLocalCheckDngSubRoute(pWork) & 1) == 0 || (fldLocalCheckDungeonFlag(pWork) & 1) != 0 || pWork->resource.h[130] != 100)
-    {
-        return NULL;
-    }
-    void *pEnterWork = gfdMemCalloc(1, 64);
-    return gfdTaskStartCore(NULL, "atdng_pitfall_enter", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldLocalUpdateEplUnit, NULL, (void (*)(gfdTask *))fldCrowdTaskFreeWork, pEnterWork, NULL);
-}
-
-#else
-#ifdef NON_MATCHING
-// 14/44 words differ
-gfdTask *fldAtdngPitfallEnterStart(void)
-{
-    gfdTask *pTask = fldLocalGetFieldTask();
-
-    if (pTask == NULL)
-    {
-        return NULL;
-    }
-    fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
-    if (pWork == NULL || (fldLocalCheckDngSubRoute(pWork) & 1) == 0 || (fldLocalCheckDungeonFlag(pWork) & 1) != 0 || pWork->resource.h[130] != 100)
-    {
-        return NULL;
-    }
-    void *pEnterWork = gfdMemCalloc(1, 64);
-    return gfdTaskStartCore(NULL, "atdng_pitfall_enter", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldLocalUpdateEplUnit, NULL, (void (*)(gfdTask *))fldCrowdTaskFreeWork, pEnterWork, NULL);
-}
-
-#else
-INCLUDE_ASM(fldAtdngPitfallEnterStart);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldLocalUpdateEplUnit);

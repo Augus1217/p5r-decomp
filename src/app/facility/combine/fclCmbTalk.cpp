@@ -8,15 +8,10 @@ INCLUDE_ASM(fclCmbTalkStart);
 INCLUDE_ASM(fclCmbTalkMain);
 INCLUDE_ASM(fclCmbTalkDell);
 INCLUDE_ASM(fclCmbTalkDrawMain);
-#ifdef NON_MATCHING
-// 2/12 words differ
 char fclCmbTalkCheckEnd(void)
 {
     return gfdTaskFindByName("fclCmbTalk") == nullptr;
 }
-#else
-INCLUDE_ASM(fclCmbTalkCheckEnd);
-#endif
 
 INCLUDE_ASM(fclCmbTalkSetCursor);
 INCLUDE_ASM(fclCmbTalkSetPos);

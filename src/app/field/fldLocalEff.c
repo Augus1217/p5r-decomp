@@ -105,8 +105,6 @@ s64 fldTextureTaskUpdate(gfdTask *pTask)
 INCLUDE_ASM(fldTextureTaskUpdate);
 #endif
 
-#ifdef NON_MATCHING
-// 10/44 words differ
 gfdTask *fldGhostFilterStart(gfdTask *pParent)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_ghost_filter");
@@ -124,9 +122,6 @@ gfdTask *fldGhostFilterStart(gfdTask *pParent)
     pWork->state = 100;
     return pTask;
 }
-#else
-INCLUDE_ASM(fldGhostFilterStart);
-#endif
 
 INCLUDE_ASM(fldVltFilterTaskUpdate);
 void fldGhostFilterFree(gfdTask *pTask)
@@ -141,26 +136,11 @@ void fldLocalEffHandleSetAlpha(fldEffHandle *pHandle, char alpha)
     pHandle->pState->state = alpha;
 }
 
-#ifdef NON_MATCHING
-// 2/3 words differ
 const char *fldFieldDataPath(void)
 {
     return (s64)"field/data/field.FGF";
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/3 words differ
-const char *fldFieldDataPath(void)
-{
-    return "field/data/field.FGF";
-}
-
-#else
-INCLUDE_ASM(fldFieldDataPath);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldFieldDataLoad);
 INCLUDE_ASM(j_gfdMemFree_15);

@@ -52,8 +52,6 @@ s32 soundAppRoyalCardGetEntry(s32 cardId, s32 index, soundRoyalCardEntry *pEntry
 INCLUDE_ASM(soundAppRoyalCardGetEntry);
 #endif
 
-#ifdef NON_MATCHING
-// 8/36 words differ
 void soundAppSetupVoiceStartFile(void)
 {
     soundManagerLoadRequest request;
@@ -66,12 +64,7 @@ void soundAppSetupVoiceStartFile(void)
     }
 }
 
-#else
-INCLUDE_ASM(soundAppSetupVoiceStartFile);
-#endif
 
-#ifdef NON_MATCHING
-// 12/44 words differ
 void soundAppSetupStartFile(void)
 {
     soundManagerLoadRequest voice;
@@ -87,9 +80,6 @@ void soundAppSetupStartFile(void)
     }
 }
 
-#else
-INCLUDE_ASM(soundAppSetupStartFile);
-#endif
 
 INCLUDE_ASM(soundAppSyncStartFile);
 sndAppPlayer *soundAppPlayerCreateDefault(u32 groupId, s32 soundId, s32 vol, s32 pan)

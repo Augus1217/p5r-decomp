@@ -56,13 +56,8 @@ INCLUDE_ASM(_ZN22btBvhTriangleMeshShape15setLocalScalingERK9btVector3);
 INCLUDE_ASM(_ZNK22btBvhTriangleMeshShape9serializeEPvP12btSerializer);
 INCLUDE_ASM(_ZNK22btBvhTriangleMeshShape18serializeSingleBvhEP12btSerializer);
 INCLUDE_ASM(_ZNK22btBvhTriangleMeshShape30serializeSingleTriangleInfoMapEP12btSerializer);
-#ifdef NON_MATCHING
-// 2/3 words differ
 const char *btBvhTriangleMeshShape::getName() const
 {
     return "BVHTRIANGLEMESH";
 }
 
-#else
-INCLUDE_ASM(_ZNK22btBvhTriangleMeshShape7getNameEv);
-#endif

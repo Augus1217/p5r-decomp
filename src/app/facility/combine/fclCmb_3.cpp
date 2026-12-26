@@ -144,25 +144,11 @@ INCLUDE_ASM(fclCmbPublicViewCreate);
 INCLUDE_ASM(fclCmbPublicStart);
 INCLUDE_ASM(fclCmbPersonaListDrawMain);
 INCLUDE_ASM(fclCmbCardTaskDestroy);
-#ifdef NON_MATCHING
-// 2/12 words differ
 s32 fclCmbPublicCheckEnd(void)
 {
     return gfdTaskFindByName("fclCmbPublic") == nullptr;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-s32 fclCmbPublicCheckEnd(void)
-{
-    return gfdTaskFindByName("fclCmbPublic") == nullptr;
-}
-#else
-INCLUDE_ASM(fclCmbPublicCheckEnd);
-#endif
-
-#endif
 
 INCLUDE_ASM(fclCmbResetState);
 INCLUDE_ASM(_ZN15fclCardTypeList7GetInfoEv);

@@ -374,8 +374,6 @@ INCLUDE_ASM(fldClearDataCheckStart);
 INCLUDE_ASM(fldSaveMessageTaskUpdate);
 INCLUDE_ASM(fldSaveMessageTaskDestroy);
 INCLUDE_ASM(fldClearDataCheckFinish);
-#ifdef NON_MATCHING
-// 2/18 words differ
 s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *pQuery)
 {
     s32 *pData;
@@ -399,64 +397,6 @@ s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *pQuery)
     return 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/18 words differ
-s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *pQuery)
-{
-    s32 *pData;
-
-    if (pQuery != nullptr)
-    {
-        pData = (s32 *)pQuery->pData;
-        if (pData != nullptr)
-        {
-            return *pData == 13;
-        }
-    }
-    else
-    {
-        pData = (s32 *)gfdTaskFindByName("clearDataCheckSequencer")->workData;
-        if (pData != nullptr)
-        {
-            return *pData == 13;
-        }
-    }
-    return 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/18 words differ
-s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *pQuery)
-{
-    s32 *pData;
-
-    if (pQuery != nullptr)
-    {
-        pData = (s32 *)pQuery->pData;
-        if (pData != nullptr)
-        {
-            return *pData == 13;
-        }
-    }
-    else
-    {
-        pData = (s32 *)gfdTaskFindByName("clearDataCheckSequencer")->workData;
-        if (pData != nullptr)
-        {
-            return *pData == 13;
-        }
-    }
-    return true;
-}
-#else
-INCLUDE_ASM(fldClearDataCheckIsReady);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldSwitchKeysSetup);
 INCLUDE_ASM(fldFictionSelectCreate);

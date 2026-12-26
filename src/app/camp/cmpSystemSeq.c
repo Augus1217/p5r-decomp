@@ -146,8 +146,6 @@ u32 *cmpSystemMenuTaskDestroy(cmpSystemMenuTaskBase *pTask)
 INCLUDE_ASM(cmpSystemMenuTaskFree);
 INCLUDE_ASM(cmpMainMenuMouseWorkSetState);
 INCLUDE_ASM(cmpSelectSetup);
-#ifdef NON_MATCHING
-// 2/18 words differ
 gfdTask *cmpCampTaskGet(cmpCampTaskOwner *pOwner)
 {
     gfdTask *task = (gfdTask *)pOwner->pTask;
@@ -166,35 +164,6 @@ gfdTask *cmpCampTaskGet(cmpCampTaskOwner *pOwner)
     return task;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/18 words differ
-gfdTask *cmpCampTaskGet(cmpCampTaskOwner *pOwner)
-{
-    gfdTask *pTask = (gfdTask *)pOwner->pTask;
-
-    if (pTask == NULL)
-    {
-        pTask = gfdTaskFindByName("CAMP_MAIN");
-        if (pTask != NULL)
-        {
-            gfdTask_tag_50_t *pWork = pTask->pWork;
-
-            if (pWork == NULL)
-            {
-                return NULL;
-            }
-            return (gfdTask *)pWork->pTaskContext;
-        }
-    }
-    return pTask;
-}
-
-#else
-INCLUDE_ASM(cmpCampTaskGet);
-#endif
-
-#endif
 
 INCLUDE_ASM(cmpButtonBindingInit);
 INCLUDE_ASM(cmpSystemMenuStart);

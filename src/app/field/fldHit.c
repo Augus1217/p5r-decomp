@@ -73,47 +73,27 @@ INCLUDE_ASM(fldPosSerchHitTbl);
 INCLUDE_ASM(fldPosTransform);
 INCLUDE_ASM(fldHitMerge);
 INCLUDE_ASM(fldHitMergeUnflagged);
-#ifdef NON_MATCHING
-// 2/8 words differ
 void fldHitTableGetFileName(s32 major, s32 minor, s32 index, char *filename)
 {
     j_sprintf_got(filename, "field/hit/f%03d_%03d_%02d.HTB", major, minor, index);
 }
 
-#else
-INCLUDE_ASM(fldHitTableGetFileName);
-#endif
 
-#ifdef NON_MATCHING
-// 2/8 words differ
 s32 fldHitMakeVoiceHitPath(s32 mapId, s32 subId, s32 index, char *pPath)
 {
     return j_sprintf_got(pPath, "field/voice_hit/f%03d_%03d_%02d.HTB", mapId, subId, index);
 }
 
-#else
-INCLUDE_ASM(fldHitMakeVoiceHitPath);
-#endif
 
-#ifdef NON_MATCHING
-// 2/8 words differ
 s32 fldHitMakeKfEventHitPath(s32 mapId, s32 subId, s32 index, char *pPath)
 {
     return j_sprintf_got(pPath, "field/kf_event/hit/e%03d_%03d_%02d.HTB", mapId, subId, index);
 }
-#else
-INCLUDE_ASM(fldHitMakeKfEventHitPath);
-#endif
 
-#ifdef NON_MATCHING
-// 2/8 words differ
 void fldObjHitTableGetFileName(s32 major, s32 minor, char *filename)
 {
     j_sprintf_got(filename, "field/object_hit/f%03d_%03d.HTB", major, minor);
 }
-#else
-INCLUDE_ASM(fldObjHitTableGetFileName);
-#endif
 
 #ifdef NON_MATCHING
 // 6/8 words differ

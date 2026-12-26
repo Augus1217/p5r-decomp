@@ -2,8 +2,6 @@
 #include "app/utility/utlMenu.h"
 #include "app/utility/utlSlot.h"
 
-#ifdef NON_MATCHING
-// 2/60 words differ
 void utlMenuStateInit(utlMenuStateInitWork *pWork, s32 mode, s32 duration, s32 delay, u32 *pUvOffset, u32 *pUvSize, f32 posX, f32 posY, f32 angle, f32 alphaTo)
 {
     f32 start = (f32)(delay) / 30.0f;
@@ -48,9 +46,6 @@ void utlMenuStateInit(utlMenuStateInitWork *pWork, s32 mode, s32 duration, s32 d
     pWork->uvOffX = pUvOffset[0];
     pWork->uvOffY = pUvOffset[1];
 }
-#else
-INCLUDE_ASM(utlMenuStateInit);
-#endif
 
 INCLUDE_ASM(utlMenuListBuildSlots);
 INCLUDE_ASM(utlMenuListUpdateCursor);

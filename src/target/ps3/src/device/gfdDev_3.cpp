@@ -22,16 +22,11 @@ void gfdDevCsNop3(void)
 {
 }
 
-#ifdef NON_MATCHING
-// 2/3 words differ
 const char *gfdDevCsGetEmptyString(void)
 {
     return "";
 }
 
-#else
-INCLUDE_ASM(gfdDevCsGetEmptyString);
-#endif
 
 s32 gfdDevCsReturnZero1()
 {

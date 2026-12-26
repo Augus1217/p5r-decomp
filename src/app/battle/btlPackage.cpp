@@ -716,8 +716,6 @@ INCLUDE_ASM(_ZN3btl7Package9CanHoldUpEv);
 INCLUDE_ASM(_ZN3btl7Package18TryDisasterEncountEi);
 INCLUDE_ASM(_ZN3btl7Package15TryReplaceEnemyEi);
 INCLUDE_ASM(_ZN3btl7Package22ApplyCameraEnvironmentEe);
-#ifdef NON_MATCHING
-// 2/21 words differ
 s32 btlEventIsSpecial(btlPackageSpCameraView *pView)
 {
     s32 result = 0;
@@ -759,54 +757,6 @@ s32 btlEventIsSpecial(btlPackageSpCameraView *pView)
     return result;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/21 words differ
-s32 btlEventIsSpecial(btlPackageSpCameraView *pView)
-{
-    s32 result = 0;
-    switch (pView->mode)
-    {
-    case 0x304:
-    case 0x305:
-    case 0x306:
-    case 0x30A:
-    case 0x30E:
-    case 0x30F:
-    case 0x311:
-    case 0x312:
-    case 0x313:
-    case 0x314:
-    case 0x315:
-    case 0x33A:
-    case 0x348:
-    case 0x349:
-    case 0x34A:
-    case 0x34B:
-    case 0x34F:
-    case 0x351:
-    case 0x352:
-    case 0x358:
-    case 0x359:
-    case 0x35A:
-    case 0x367:
-        result = 1;
-        break;
-    default:
-        break;
-    }
-    if (pView->kind == 260)
-    {
-        return result | (pView->isOn == 1);
-    }
-    return result;
-}
-
-#else
-INCLUDE_ASM(btlEventIsSpecial);
-#endif
-
-#endif
 
 INCLUDE_ASM(btlPartyChooseFusion);
 INCLUDE_ASM(btlPhaseLoadUnit);

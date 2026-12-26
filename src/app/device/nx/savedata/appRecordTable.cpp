@@ -34,15 +34,10 @@ void nxUserInitDataDevice(void)
 INCLUDE_ASM(nxUserInitDataDevice);
 #endif
 
-#ifdef NON_MATCHING
-// 2/3 words differ
 void nxDataDeviceSetApp0(void)
 {
     gfdSetDataDevice("app0:");
 }
-#else
-INCLUDE_ASM(nxDataDeviceSetApp0);
-#endif
 
 INCLUDE_ASM(appOperatorDeleteThunk);
 INCLUDE_ASM(appSaveDataSerialize);

@@ -20,8 +20,6 @@ INCLUDE_ASM(frFontRasterLoad);
 INCLUDE_ASM(frFontRasterFind);
 INCLUDE_ASM(frFontFindByName);
 INCLUDE_ASM(itfMsgFindSpeakerAltId);
-#ifdef NON_MATCHING
-// 15/31 words differ
 s64 itfSpeakerVoiceReadStart(gfdTask *pParent)
 {
     itfBankManagerLineHead *head = (itfBankManagerLineHead *)gfdMemAllocCore(16);
@@ -33,9 +31,6 @@ s64 itfSpeakerVoiceReadStart(gfdTask *pParent)
     }
     return 0;
 }
-#else
-INCLUDE_ASM(itfSpeakerVoiceReadStart);
-#endif
 
 INCLUDE_ASM(itfSpeakerLoadProc);
 s64 itfSpeakerLoadDestroy(gfdTask *pTask)

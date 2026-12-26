@@ -394,8 +394,6 @@ u32 gfdNodeCollectHelper(gfdNodeHierarchy *node, gfdItemArray *pArray)
     return gfdNodeCollectHelperRecursive(node, pArray, true);
 }
 
-#ifdef NON_MATCHING
-// 2/40 words differ
 u32 gfdNodeCollectHelperRecursive(gfdNodeHierarchy *pHierarchy, gfdItemArray *pArray, bool ignoreTerminate)
 {
     gfdNode *pNode = (gfdNode *)pHierarchy;
@@ -418,8 +416,5 @@ u32 gfdNodeCollectHelperRecursive(gfdNodeHierarchy *pHierarchy, gfdItemArray *pA
     }
     return count;
 }
-#else
-INCLUDE_ASM(gfdNodeCollectHelperRecursive);
-#endif
 
 INCLUDE_ASM(gfdNodeStreamWriteHierarchyInsideRecursive);

@@ -41,8 +41,6 @@ s64 fclItemCheckTrue()
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 6/28 words differ
 s32 fclItemLoadStart(fclItemLoadWork *pItemLoadWork)
 {
     gfdTexture **pSet = (gfdTexture **)(pItemLoadWork->pTextureSet + 56768);
@@ -51,9 +49,6 @@ s32 fclItemLoadStart(fclItemLoadWork *pItemLoadWork)
     pSet[2] = gfdTextureCreateAsyncFromFile("facility/bg_dds/item_buy_2d_acce.dds", 1, 0);
     return 0;
 }
-#else
-INCLUDE_ASM(fclItemLoadStart);
-#endif
 
 INCLUDE_ASM(fclItemTextureSetCheckPrepared);
 INCLUDE_ASM(fclItemMain);

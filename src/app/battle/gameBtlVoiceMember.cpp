@@ -23,8 +23,6 @@ void gameBtlVoiceMember::PlayBattleStartVoice(btl::Package *pPackage)
     btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
 }
 
-#ifdef NON_MATCHING
-// 2/45 words differ
 void gameBtlVoiceMember::PlaySkillVoice(btl::Package *pPackage, s16 skillId)
 {
     s16 phase;
@@ -62,9 +60,6 @@ void gameBtlVoiceMember::PlaySkillVoice(btl::Package *pPackage, s16 skillId)
         break;
     }
 }
-#else
-INCLUDE_ASM(_ZN18gameBtlVoiceMember14PlaySkillVoiceEPN3btl7PackageEs);
-#endif
 
 INCLUDE_ASM(_ZN18gameBtlVoiceMember20PlaySkillVoiceByFlagEllc);
 void gameBtlVoiceMember::PlayAttackVoice(btl::Package *pPackage)

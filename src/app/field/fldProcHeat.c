@@ -52,8 +52,6 @@ INCLUDE_ASM(fldSnowUpdate);
 INCLUDE_ASM(fldHeatIslandTaskCreate);
 INCLUDE_ASM(fldWeatherEffectTaskUpdate);
 INCLUDE_ASM(fldHeatIslandTaskDestroy);
-#ifdef NON_MATCHING
-// 2/21 words differ
 bool fldProcCheckNotHeatIsland(fldAreaWork *a0)
 {
     if (!a0)
@@ -67,80 +65,6 @@ bool fldProcCheckNotHeatIsland(fldAreaWork *a0)
     return ((u32 *)a0->pCtrl)[16] > 1u;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/24 words differ
-bool fldProcCheckNotHeatIsland(fldAreaWork *a0)
-{
-    if (!a0)
-    {
-        return true;
-    }
-    if (gfdNameCompareString((gfdName *)&a0->unk0[16], "FLD HEAT-ISLAND"))
-    {
-        return true;
-    }
-    return *(u32 *)(a0->pCtrl + 64) > 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/24 words differ
-bool fldProcCheckNotHeatIsland(fldAreaWork *a0)
-{
-    if (a0 == NULL)
-    {
-        return true;
-    }
-    if (gfdNameCompareString((gfdName *)&a0->unk0[16], "FLD HEAT-ISLAND") != 0)
-    {
-        return true;
-    }
-    return ((u32 *)a0->pCtrl)[16] > 1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/24 words differ
-bool fldProcCheckNotHeatIsland(fldAreaWork *a0)
-{
-    if (!a0)
-    {
-        return true;
-    }
-    if (gfdNameCompareString((gfdName *)&a0->unk0[16], "FLD HEAT-ISLAND"))
-    {
-        return true;
-    }
-    return ((u32 *)a0->pCtrl)[16] > 1u;
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/24 words differ
-bool fldProcCheckNotHeatIsland(fldAreaWork *pArea)
-{
-    if (pArea == NULL)
-    {
-        return true;
-    }
-    if (gfdNameCompareString((gfdName *)&pArea->unk0[16], "FLD HEAT-ISLAND") != 0)
-    {
-        return true;
-    }
-    return *(u32 *)(pArea->pCtrl + 64) > 1;
-}
-#else
-INCLUDE_ASM(fldProcCheckNotHeatIsland);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldStubReturnZero);
 INCLUDE_ASM(fldHeatIslandSetFlag);

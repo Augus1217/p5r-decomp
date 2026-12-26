@@ -234,8 +234,6 @@ void hh::needle::ResourceRetain(needleResource *resource)
     __atomic_add_fetch(reinterpret_cast<u32 *>(&resource->thread), 1, __ATOMIC_SEQ_CST);
 }
 
-#ifdef NON_MATCHING
-// 6/20 words differ
 void hh::needle::ResourceReleaseRefCheck(needleResource *resource)
 {
     u32 prev = __atomic_fetch_sub(reinterpret_cast<u32 *>(&resource->thread), 1, __ATOMIC_SEQ_CST);
@@ -249,27 +247,6 @@ void hh::needle::ResourceReleaseRefCheck(needleResource *resource)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 6/20 words differ
-void hh::needle::ResourceReleaseRefCheck(needleResource *resource)
-{
-    u32 *pRef = reinterpret_cast<u32 *>(&resource->thread);
-    s32 prevRef = static_cast<s32>(__atomic_fetch_sub(pRef, 1, __ATOMIC_SEQ_CST));
-    if (prevRef == -1)
-    {
-        AssertRaise("D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Core/Resource/hhRsdxResource.cpp", 0x97, "Release2", "prevref < (prevref+1u)");
-    }
-    else if ((prevRef & 0x3FFFFFFF) == 1)
-    {
-        ResourceReleaseRecursive(reinterpret_cast<needleHandle *>(resource), prevRef);
-    }
-}
-#else
-INCLUDE_ASM(_ZN2hh6needle23ResourceReleaseRefCheckEP18needleResource_tag);
-#endif
-
-#endif
 
 bool hh::needle::ObjectIsUnique(needleRefCounted *object)
 {

@@ -7,8 +7,6 @@
 #include "target/core/src/gfd.h"
 #include "app/shared/shdPersona.h"
 
-#ifdef NON_MATCHING
-// 2/15 words differ
 void startSceneChange(void)
 {
     gfdTask *pTask = gfdTaskFindByName("SceneChangeProcess");
@@ -23,9 +21,6 @@ void startSceneChange(void)
         }
     }
 }
-#else
-INCLUDE_ASM(startSceneChange);
-#endif
 
 INCLUDE_ASM(syncSceneChange);
 INCLUDE_ASM(cldSchedulerIsSceneChange);
@@ -33,8 +28,6 @@ INCLUDE_ASM(cldSchedulerInitialize);
 INCLUDE_ASM(cldSchedulerStartProcess);
 INCLUDE_ASM(sdlSchedulerCalc);
 INCLUDE_ASM(sdlSchedulerRelease);
-#ifdef NON_MATCHING
-// 2/12 words differ
 void cldSchedulerSetCalenderNotCall(void)
 {
     gfdTask *pTask = gfdTaskFindByName("sdlScheduler");
@@ -46,12 +39,7 @@ void cldSchedulerSetCalenderNotCall(void)
         *pFlags |= 1;
     }
 }
-#else
-INCLUDE_ASM(cldSchedulerSetCalenderNotCall);
-#endif
 
-#ifdef NON_MATCHING
-// 2/13 words differ
 void cldSchedulerKillProcess(void)
 {
     gfdTask *pTask = gfdTaskFindByName("sdlScheduler");
@@ -64,9 +52,6 @@ void cldSchedulerKillProcess(void)
         pWork->pWorkPart = NULL;
     }
 }
-#else
-INCLUDE_ASM(cldSchedulerKillProcess);
-#endif
 
 s16 cldSchedulerUpdateDay(void)
 {

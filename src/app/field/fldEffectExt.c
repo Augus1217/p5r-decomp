@@ -10,8 +10,6 @@ s64 fldEffectGetSize(void)
     return 1672;
 }
 
-#ifdef NON_MATCHING
-// 2/11 words differ
 sprWork_s *fldWipeFlightSprLoad(sprWork_s **ppSpr)
 {
     sprWork_s *spr = sprCreateHandleFromPath("field/panel/wipe/flight/Airplane_wipe.spd");
@@ -19,22 +17,6 @@ sprWork_s *fldWipeFlightSprLoad(sprWork_s **ppSpr)
     return spr;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/11 words differ
-sprWork_s *fldWipeFlightSprLoad(sprWork_s **ppSpr)
-{
-    sprWork_s *spr = sprCreateHandleFromPath("field/panel/wipe/flight/Airplane_wipe.spd");
-
-    *ppSpr = spr;
-    return spr;
-}
-
-#else
-INCLUDE_ASM(fldWipeFlightSprLoad);
-#endif
-
-#endif
 
 bool fldSpriteIsReady(sprWork_s **handle)
 {

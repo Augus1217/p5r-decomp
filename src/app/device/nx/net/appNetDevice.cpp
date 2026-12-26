@@ -68,16 +68,11 @@ s64 appNetDevice::GetVersion()
     return 0x2AE5A100;
 }
 
-#ifdef NON_MATCHING
-// 2/3 words differ
 const char *appNetDevice::GetKeyString()
 {
     return "daedd80e";
 }
 
-#else
-INCLUDE_ASM(_ZN12appNetDevice12GetKeyStringEv);
-#endif
 
 INCLUDE_ASM(_ZN12appNetDevice10SetEnabledEc);
 INCLUDE_ASM(_ZN12appNetDevice9GetStatusEv);

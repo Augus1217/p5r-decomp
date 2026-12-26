@@ -21,8 +21,6 @@
 #include "app/utility/utlTableInfo.h"
 #include "app/camp/cmpLogo.h"
 
-#ifdef NON_MATCHING
-// 2/10 words differ
 void cmpGameSequenceTaskKill(void)
 {
     gfdTask *task = gfdTaskFindByName("GAME_SEQUENCE_NEWTORK");
@@ -33,38 +31,6 @@ void cmpGameSequenceTaskKill(void)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/10 words differ
-void cmpGameSequenceTaskKill(void)
-{
-    gfdTask *task = gfdTaskFindByName("GAME_SEQUENCE_NEWTORK");
-
-    if (task != nullptr)
-    {
-        gfdTaskKill(task);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-void cmpGameSequenceTaskKill(void)
-{
-    gfdTask *task = gfdTaskFindByName("GAME_SEQUENCE_NEWTORK");
-
-    if (task != nullptr)
-    {
-        gfdTaskKill(task);
-    }
-}
-#else
-INCLUDE_ASM(cmpGameSequenceTaskKill);
-#endif
-
-#endif
-
-#endif
 
 void cmpSetFlag(bool enable)
 {
@@ -235,8 +201,6 @@ void cmpFreeWorkDataA(gfdTask * pTask)
     gfdMemFree(pTask->workData);
 }
 
-#ifdef NON_MATCHING
-// 4/19 words differ
 void cmpLoadTitleSound(void)
 {
     soundManagerLoadRequest request;
@@ -245,21 +209,6 @@ void cmpLoadTitleSound(void)
     reqSndMngReadFile(reinterpret_cast<soundManagerBank *>(&request));
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/20 words differ
-void cmpLoadTitleSound(void)
-{
-    soundManagerLoadRequest request;
-
-    setParamReadTypeAcbAwb(250, &request, "sound/title.acb", "sound/title.awb", -1, 0);
-    reqSndMngReadFile(reinterpret_cast<soundManagerBank *>(&request));
-}
-#else
-INCLUDE_ASM(cmpLoadTitleSound);
-#endif
-
-#endif
 
 bool cmpCheckTitleSound(void)
 {

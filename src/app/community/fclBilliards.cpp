@@ -25,25 +25,11 @@ void royalBilliardsUpdate(s32)
 {
 }
 
-#ifdef NON_MATCHING
-// 2/9 words differ
 s32 fclBilliardsMainIsEnded(void)
 {
     return gfdTaskFindByName("BILLIARDS_MAIN_TASK") == NULL;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/12 words differ
-s32 fclBilliardsMainIsEnded(void)
-{
-    return gfdTaskFindByName("BILLIARDS_MAIN_TASK") == nullptr;
-}
-#else
-INCLUDE_ASM(fclBilliardsMainIsEnded);
-#endif
-
-#endif
 
 INCLUDE_ASM(royalBilliardsEnd);
 INCLUDE_ASM(_ZN14gameTecRankRefD1Ev);

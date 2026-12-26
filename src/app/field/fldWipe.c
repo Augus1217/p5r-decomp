@@ -802,8 +802,6 @@ void fldFadeEffectRender(void *arg, gfdTexture **pTexture)
 INCLUDE_ASM(fldFadeEffectRender);
 #endif
 
-#ifdef NON_MATCHING
-// 4/28 words differ
 gfdName *fldWipeClothLoad(gfdName **ppWork, long double arg)
 {
     u32 width;
@@ -823,74 +821,6 @@ gfdName *fldWipeClothLoad(gfdName **ppWork, long double arg)
     return ppWork[2];
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/28 words differ
-gfdName *fldWipeClothLoad(gfdName **ppWork, long double arg)
-{
-    gfdName *pName = *ppWork;
-
-    if (!pName)
-    {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-
-        pName = (gfdName *)gfdTextureCreateBlank(width, height, 4, 16);
-        *ppWork = pName;
-    }
-    gfdNameSet(pName + 1, "bes_re_cloth.dds");
-    ppWork[1] = (gfdName *)gfdMeshLoadAsyncFromFile("field/panel/wipe/cloth/bes_re_cloth.GMD");
-    ppWork[2] = (gfdName *)gfdNodeCreate();
-    return ppWork[2];
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/28 words differ
-gfdName *fldWipeClothLoad(gfdName **ppWork, long double arg)
-{
-    gfdName *pName = *ppWork;
-
-    if (!pName) {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-
-        pName = (gfdName *)gfdTextureCreateBlank(width, height, 4, 16);
-        *ppWork = pName;
-    }
-    gfdNameSet(pName + 1, "bes_re_cloth.dds");
-    ppWork[1] = (gfdName *)gfdMeshLoadAsyncFromFile("field/panel/wipe/cloth/bes_re_cloth.GMD");
-    ppWork[2] = (gfdName *)gfdNodeCreate();
-    return ppWork[2];
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/28 words differ
-gfdName *fldWipeClothLoad(gfdName **ppWork, long double arg)
-{
-    gfdName *pBlank = *ppWork;
-
-    if (!pBlank) {
-        u32 width = j_gfdDeviceGetWidthA();
-        u32 height = j_gfdDeviceGetHeight();
-        pBlank = (gfdName *)gfdTextureCreateBlank(width, height, 4, 16);
-        *ppWork = pBlank;
-    }
-    gfdNameSet(pBlank + 1, "bes_re_cloth.dds");
-    ppWork[1] = (gfdName *)gfdMeshLoadAsyncFromFile("field/panel/wipe/cloth/bes_re_cloth.GMD");
-    ppWork[2] = (gfdName *)gfdNodeCreate();
-    return ppWork[2];
-}
-#else
-INCLUDE_ASM(fldWipeClothLoad);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldLightEffectSetup);
 s64 fldColorEffectInit(fldColorEffect * a0)

@@ -54,15 +54,10 @@ s32 fldEnvCheckMonotone(gfdTask *pTask)
 }
 
 INCLUDE_ASM(fldBgLightGetFade);
-#ifdef NON_MATCHING
-// 12/19 words differ
 s64 fldEnemyStartEnvTask(gfdTask *pParent)
 {
     return (s64)gfdTaskStartCore(pParent, "fld_env_update", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldEnemyEnvUpdate, NULL, NULL, pParent->workData, NULL);
 }
 
-#else
-INCLUDE_ASM(fldEnemyStartEnvTask);
-#endif
 
 INCLUDE_ASM(fldEnemyEnvUpdate);

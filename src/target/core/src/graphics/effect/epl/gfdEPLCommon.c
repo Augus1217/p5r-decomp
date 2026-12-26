@@ -27,8 +27,6 @@ s32 gfdEPLFadeStreamWrite(gfdStream *pStream, gfdEPLFadeRange *pFade)
     return gfdStreamWriteFloat(pStream, pFade->fadeEnd) + n;
 }
 
-#ifdef NON_MATCHING
-// 2/60 words differ
 void gfdEPLCurveStreamRead(gfdStream *pStream, gfdCurve *pCurve)
 {
     u16 type = gfdStreamReadUInt16(pStream);
@@ -59,9 +57,6 @@ void gfdEPLCurveStreamRead(gfdStream *pStream, gfdCurve *pCurve)
     gfdStreamReadFloatArray(pStream, &pCurve->points, 16);
     gfdStreamReadInt16Array(pStream, (s16 *)(&pCurve->points + 4), 46);
 }
-#else
-INCLUDE_ASM(gfdEPLCurveStreamRead);
-#endif
 
 #ifdef NON_MATCHING
 // 3/70 words differ

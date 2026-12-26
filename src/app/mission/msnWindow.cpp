@@ -74,8 +74,6 @@ void subAwardAnnounceTaskExit(gfdTask *pTask)
 }
 
 INCLUDE_ASM(subAwardAnnounceCheckExist);
-#ifdef NON_MATCHING
-// 2/16 words differ
 void subAwardAnnounceSetPause(void)
 {
     gfdTask *task = gfdTaskFindByName("myp_award_announce");
@@ -85,9 +83,6 @@ void subAwardAnnounceSetPause(void)
     }
 }
 
-#else
-INCLUDE_ASM(subAwardAnnounceSetPause);
-#endif
 
 #ifdef NON_MATCHING
 // 1/7 words differ

@@ -172,26 +172,11 @@ gfdEPL *fldResourceReleaseEPLBank(gfdTask *pTask, u32 bankIndex)
 INCLUDE_ASM(fldResourceReleaseEPLBank);
 #endif
 
-#ifdef NON_MATCHING
-// 2/4 words differ
 s32 fldResourceFormatEPLBankName(char *buf, u32 bankId)
 {
     return j_sprintf_got(buf, "field/effect/bank/fb%03d.EPL", bankId);
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/4 words differ
-s32 fldResourceFormatEPLBankName(char *buf, u32 bankId)
-{
-    return j_sprintf_got(buf, "field/effect/bank/fb%03d.EPL", bankId);
-}
-
-#else
-INCLUDE_ASM(fldResourceFormatEPLBankName);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldResourceAddHandle);
 INCLUDE_ASM(fldResourceClearScrBank);

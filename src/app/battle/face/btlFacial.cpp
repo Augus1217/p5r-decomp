@@ -7,8 +7,6 @@
 #include "lib/nn/gfx/detail.h"
 #include "app/data/datPersona.h"
 
-#ifdef NON_MATCHING
-// 4/46 words differ
 void *btlFacialCreateFromID(u16 id)
 {
     void **pFace = static_cast<void **>(gfdMemAllocCore(48));
@@ -29,55 +27,6 @@ void *btlFacialCreateFromID(u16 id)
     return pFace;
 }
 
-#else
-#ifdef NON_MATCHING
-// 4/46 words differ
-void *btlFacialCreateFromID(u16 id)
-{
-    void **pFace = static_cast<void **>(static_cast<void *>(gfdMemAllocCore(48)));
-    char path[256];
-    gfdDevMemSetZero(pFace, 48);
-    if (id == 6 && datPersonaGetID(6) == 216)
-    {
-        j_sprintf_got(path, "battle/face/bb%04d_facial_Robo.dat", 6);
-    }
-    else
-    {
-        j_sprintf_got(path, "battle/face/bb%04d_facial.dat", id);
-    }
-    pFace[3] = gfdDevFileReadAsyncCore(path, nullptr, 0, 0);
-    u32 *pRefCount = static_cast<u32 *>(static_cast<void *>(gfdMemAllocCore(4)));
-    pFace[0] = pRefCount;
-    *pRefCount = 1;
-    return pFace;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/46 words differ
-void *btlFacialCreateFromID(u16 id)
-{
-    btlFacialState *pFace = reinterpret_cast<btlFacialState *>(gfdMemAllocCore(48));
-    char path[256];
-    gfdDevMemSetZero(pFace, 48);
-    if (id == 6 && (datPersonaGetID(6) & 0xffff) == 216) {
-        j_sprintf_got(path, "battle/face/bb%04d_facial_Robo.dat", 6);
-    } else {
-        j_sprintf_got(path, "battle/face/bb%04d_facial.dat", id);
-    }
-    pFace->unk18 = gfdDevFileReadAsyncCore(path, nullptr, 0, 0);
-    s32 *refCount = reinterpret_cast<s32 *>(gfdMemAllocCore(4));
-    *reinterpret_cast<s32 **>(pFace) = refCount;
-    *refCount = 1;
-    return pFace;
-}
-#else
-INCLUDE_ASM(btlFacialCreateFromID);
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 7/11 words differ

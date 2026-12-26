@@ -333,8 +333,6 @@ bool fldPersonaStatusCheckCancel(fldPersonaStatusPanelState *pState)
     return pState->panelState == 6;
 }
 
-#ifdef NON_MATCHING
-// 2/7 words differ
 void *gfdGetPointerOrDefault(gfdOptionalRef *pRef)
 {
     if (pRef->hasValue)
@@ -344,9 +342,6 @@ void *gfdGetPointerOrDefault(gfdOptionalRef *pRef)
     return (void *)"";
 }
 
-#else
-INCLUDE_ASM(gfdGetPointerOrDefault);
-#endif
 
 s32 gfdObjectGetFlags(utlRefObject *pObj)
 {

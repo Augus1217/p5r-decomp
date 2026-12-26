@@ -23,8 +23,6 @@ INCLUDE_ASM(_ZN2hh6needle26nxGfxFenceQueuePopSignaledEP24needleTimestampQueue_ta
 INCLUDE_ASM(_ZN2hh6needle17nxGfxFenceNodeNewEll);
 INCLUDE_ASM(_ZN2hh6needle19ReturnCommandBufferEP23needleIntrusiveList_tagP18netWrapperItemList);
 INCLUDE_ASM(_ZN2hh6needle15nxGfxDeviceInitEP15nxGfxDevice_tag);
-#ifdef NON_MATCHING
-// 7/25 words differ
 void *hh::needle::NVNGraphicsAllocate(u64 size, u64 align)
 {
     void *pResult = gfdMemAllocHeapChecked(0, size, align);
@@ -37,9 +35,6 @@ void *hh::needle::NVNGraphicsAllocate(u64 size, u64 align)
     return pResult;
 }
 
-#else
-INCLUDE_ASM(_ZN2hh6needle19NVNGraphicsAllocateEmm);
-#endif
 
 s64 hh::needle::NVNGraphicsFree(s64 result)
 {
@@ -238,8 +233,6 @@ INCLUDE_ASM(_ZN2hh6needle20SyncMemoryAllocIndexEP20needleSyncMemory_tag);
 INCLUDE_ASM(_ZN2hh6needle21SyncMemoryDeleteEntryEP29needleSyncMemoryAllocator_tagP25needleSyncMemoryEntry_tag);
 INCLUDE_ASM(_ZN2hh6needle20Rsdx11DescriptorPoolD1Ev);
 INCLUDE_ASM(_ZN2hh6needle20Rsdx11DescriptorPoolD0Ev);
-#ifdef NON_MATCHING
-// 6/20 words differ
 s64 hh::needle::SyncMemoryNodeGetMemorySize(needleSyncMemoryNode *node)
 {
     if ((u32)(u16)node->kind - 4 <= 2)
@@ -252,9 +245,6 @@ s64 hh::needle::SyncMemoryNodeGetMemorySize(needleSyncMemoryNode *node)
     return 0;
 }
 
-#else
-INCLUDE_ASM(_ZN2hh6needle27SyncMemoryNodeGetMemorySizeEP24needleSyncMemoryNode_tag);
-#endif
 
 INCLUDE_ASM(_ZN2hh6needle17RsdxResourceTableC1Ev);
 INCLUDE_ASM(_ZN2hh6needle16Rsdx11SyncMemoryD1Ev);
@@ -289,8 +279,6 @@ INCLUDE_ASM(_ZN2hh6needle31SyncMemoryDescriptorSetupSharedEP30needleSyncMemoryDe
 INCLUDE_ASM(_ZN2hh6needle28SyncMemoryDescriptorAddEntryEP30needleSyncMemoryDescriptor_tagPP24needleSyncMemoryList_tag);
 INCLUDE_ASM(_ZN2hh6needle31SyncMemoryDescriptorDeleteEntryEPNS0_8ImplDX1114ConstantBufferEPm);
 INCLUDE_ASM(_ZN2hh6needle26SyncMemoryEntryPoolDestroyEP25needleSyncMemoryEntry_tag);
-#ifdef NON_MATCHING
-// 6/21 words differ
 void hh::needle::SyncMemoryNodeAppend(u64 *node, u64 *listHead)
 {
     if (*node != 0)
@@ -303,9 +291,6 @@ void hh::needle::SyncMemoryNodeAppend(u64 *node, u64 *listHead)
     *listHead = (u64)node;
 }
 
-#else
-INCLUDE_ASM(_ZN2hh6needle20SyncMemoryNodeAppendEPmS1_);
-#endif
 
 s64 hh::needle::SyncMemoryNodeSetTimestamp(needleSyncMemoryFreeNode *node, s64 timestamp)
 {

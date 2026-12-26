@@ -41,20 +41,13 @@ s64 fldLmapStartWithFlag(s64 a1)
 INCLUDE_ASM(fldLmapStartWithFlag);
 #endif
 
-#ifdef NON_MATCHING
-// 2/4 words differ
 gfdTask *fldLmapGetTask(void)
 {
     return gfdTaskFindByName("fld_lmap");
 }
-#else
-INCLUDE_ASM(fldLmapGetTask);
-#endif
 
 INCLUDE_ASM(fldLmapIsFadeDone);
 INCLUDE_ASM(fldLmapEnd);
-#ifdef NON_MATCHING
-// 2/24 words differ
 s32 fldLmapGetEndState(void)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_lmap");
@@ -68,31 +61,21 @@ s32 fldLmapGetEndState(void)
         return -1;
     return 1;
 }
-#else
-INCLUDE_ASM(fldLmapGetEndState);
-#endif
 
 INCLUDE_ASM(fldLmapSetPos);
 INCLUDE_ASM(fldLmapGetRouteValue);
-#ifdef NON_MATCHING
-// 2/16 words differ
 s32 fldLmapIsBusy(void)
 {
     fldLmapWorkLayout *pWork = (fldLmapWorkLayout *)gfdTaskFindByName("fld_lmap")->workData;
 
     return (pWork->openFlags & 0x10) != 0 || pWork->fadeStep == 16;
 }
-#else
-INCLUDE_ASM(fldLmapIsBusy);
-#endif
 
 INCLUDE_ASM(fldLmapSetHold);
 INCLUDE_ASM(fldLmapIsInputOpen);
 INCLUDE_ASM(fldLmapSetRequest);
 INCLUDE_ASM(fldLmapReset);
 INCLUDE_ASM(fldLmapSpotInit);
-#ifdef NON_MATCHING
-// 2/12 words differ
 gfdTask *fldPanelLmapClearFlag(void)
 {
     gfdTask *pTask = gfdTaskFindByName("fld_lmap");
@@ -104,9 +87,6 @@ gfdTask *fldPanelLmapClearFlag(void)
     }
     return pTask;
 }
-#else
-INCLUDE_ASM(fldPanelLmapClearFlag);
-#endif
 
 INCLUDE_ASM(fldLmapGetSelectId);
 INCLUDE_ASM(fldLmapCheckSpotTrophy);

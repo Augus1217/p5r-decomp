@@ -44,8 +44,6 @@ void cldGoodGaugeLoadEx(s32 a0, s32 a1)
 INCLUDE_ASM(cldGoodGaugeLoadEx);
 #endif
 
-#ifdef NON_MATCHING
-// 2/14 words differ
 gfdTask *cldGoodGaugeRefresh(void)
 {
     gfdTask *pTask = gfdTaskFindByName("cldGoodGauge");
@@ -57,26 +55,16 @@ gfdTask *cldGoodGaugeRefresh(void)
     }
     return pTask;
 }
-#else
-INCLUDE_ASM(cldGoodGaugeRefresh);
-#endif
 
-#ifdef NON_MATCHING
-// 2/11 words differ
 s32 cldGoodGaugeIsDone(void)
 {
     gfdTask *pTask = gfdTaskFindByName("cldGoodGauge");
 
     return *(u8 *)&pTask->workData->particleFlags >> 7;
 }
-#else
-INCLUDE_ASM(cldGoodGaugeIsDone);
-#endif
 
 INCLUDE_ASM(cldGoodGaugeCheckReady);
 INCLUDE_ASM(cldGoodGaugeCalcKindAtDay);
-#ifdef NON_MATCHING
-// 2/13 words differ
 gfdTask *cldGoodGaugeSetActive(void)
 {
     gfdTask *pTask = gfdTaskFindByName("cldGoodGauge");
@@ -89,13 +77,8 @@ gfdTask *cldGoodGaugeSetActive(void)
     return pTask;
 }
 
-#else
-INCLUDE_ASM(cldGoodGaugeSetActive);
-#endif
 
 INCLUDE_ASM(cldGoodGaugeIsEnded);
-#ifdef NON_MATCHING
-// 2/13 words differ
 gfdTask *cldGoodGaugeTask(void)
 {
     gfdTask *pTask = gfdTaskFindByName("cldGoodGauge");
@@ -108,16 +91,11 @@ gfdTask *cldGoodGaugeTask(void)
     return pTask;
 }
 
-#else
-INCLUDE_ASM(cldGoodGaugeTask);
-#endif
 
 INCLUDE_ASM(cldGoodGaugeCheckEnd);
 INCLUDE_ASM(cldGoodGaugeKill);
 INCLUDE_ASM(cldGoodGaugeIsShown);
 INCLUDE_ASM(cldGoodGaugeSetDisp);
-#ifdef NON_MATCHING
-// 2/17 words differ
 gfdTask *fldProcGoodGaugeSetFlag(s32 isOn)
 {
     gfdTask *pTask = gfdTaskFindByName("cldGoodGauge");
@@ -130,9 +108,6 @@ gfdTask *fldProcGoodGaugeSetFlag(s32 isOn)
     }
     return pTask;
 }
-#else
-INCLUDE_ASM(fldProcGoodGaugeSetFlag);
-#endif
 
 INCLUDE_ASM(cldSpriteTaskUpdateLoad);
 INCLUDE_ASM(cldGoodGaugeStartWobble);

@@ -14,12 +14,7 @@ void btlResultSimpleShutdown(gfdTask *pTask)
     gfdMemFree(workData);
 }
 
-#ifdef NON_MATCHING
-// 2/12 words differ
 char btlResultSimpleCheckExist(void)
 {
     return gfdTaskFindByName("btlResult personaGet task") != NULL;
 }
-#else
-INCLUDE_ASM(btlResultSimpleCheckExist);
-#endif
