@@ -86,8 +86,19 @@ void fldInputHandleSetEnable(fldInputHandle *a0, char a1)
     bool disabled = (a1 & 1) == 0;
     a0->flags = (a0->flags & ~1) | disabled;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/5 words differ
+void fldInputHandleSetEnable(fldInputHandle *a0, char a1)
+{
+    s32 disabled = (a1 & 1) == 0;
+    a0->flags = (a0->flags & ~1) | disabled;
+}
 #else
 INCLUDE_ASM(fldInputHandleSetEnable);
+#endif
+
 #endif
 
 #endif

@@ -52,7 +52,21 @@ void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/12 words differ
+void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1)
+{
+    s64 *pEntry = &gfdThJobGlitterFuncTable[2 * (u64)(u32)a1->resIndex];
+    gfdGlobal *pGlobal = appResrcSysBase;
+
+    a0->pFunc = pEntry[1];
+    a0->pParams = (s64)a1;
+    a0->resId = pGlobal->gfdRenderEffectFlags;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup);
+#endif
+
 #endif
 
 #endif
@@ -322,7 +336,21 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPL
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/12 words differ
+void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1)
+{
+    gfdGlobal *pGlobal = appResrcSysBase;
+    s64 *pEntry = &gfdThJobThunderFuncTable[2 * (u64)(u32)a1->resIndex];
+
+    a0->pFunc = pEntry[1];
+    a0->pParams = (s64)a1;
+    a0->resId = pGlobal->gfdRenderEffectFlags;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup);
+#endif
+
 #endif
 
 #endif
@@ -342,9 +370,29 @@ INCLUDE_ASM(gfdThJobEPLPolygonThunderBehaviorUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonThunderSegmentGeometryUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonThunderLightningBehaviorUpdate);
 INCLUDE_ASM(gfdThJobEPLPolygonThunderLightningGeometryUpdate);
-INCLUDE_ASM(gfdThJobEPLPolygonTrackBehaviorUpdateSetup);
+void gfdThJobEPLPolygonTrackBehaviorUpdateSetup(void *pJob[8], gfdEPLPolygonTrack *pTrack, f32 deltaTime)
+{
+    s64 *pSlots = (s64 *)pJob;
+
+    pSlots[0] = (s64)gfdThJobEPLPolygonTrackBehaviorUpdate;
+    pSlots[1] = (s64)pTrack;
+    pSlots[2] = __builtin_bit_cast(s32, deltaTime);
+}
+
 INCLUDE_ASM(gfdThJobEPLPolygonTrackBehaviorUpdate);
-INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdateSetup);
+void (**gfdThJobEPLPolygonTrackGeometryUpdateSetup(void (**result)(gfdEffectRenderJob *), void (*a1)(gfdEffectRenderJob *)))(gfdEffectRenderJob *)
+{
+    s64 *pSlots = (s64 *)result;
+    gfdGlobal *pGlobal;
+
+    result[0] = gfdThJobEPLPolygonTrackGeometryUpdate;
+    result[1] = a1;
+    pGlobal = appResrcSysBase;
+    pSlots[2] = pGlobal->gfdRenderEffectFlags;
+    pSlots[3] = pGlobal->gfdJobDefaultId;
+    return result;
+}
+
 INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdate);
 s64 gfdThJobEPLPolygonTrackCreateJobData()
 {
@@ -410,8 +458,30 @@ void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEP
     a0->pPolyWind = (s64)pPolyWind;
     a0->windSize = pGlobal->gfdRenderEffectFlags;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/28 words differ
+void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEPLPolygonWind *pPolyWind)
+{
+    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pPolyWind->material);
+    u64 *pEntry = &gfdThJobWindFuncTable[3 * (u64)(u32)pPolyWind->type];
+    u64 *pFunc = pEntry + 2;
+    gfdGlobal *pGlobal;
+
+    if (assetType == 1)
+    {
+        pFunc = pEntry + 1;
+    }
+    pGlobal = appResrcSysBase;
+    a0->windData = *pFunc;
+    a0->pPolyWind = (s64)pPolyWind;
+    a0->windSize = pGlobal->gfdRenderEffectFlags;
+}
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdateSetup);
+#endif
+
 #endif
 
 #endif
@@ -508,6 +578,7 @@ void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
     }
     a0->mode = pGlobal->gfdJobDefaultId;
 }
+
 #else
 INCLUDE_ASM(gfdThJobInit_0);
 #endif
@@ -613,6 +684,7 @@ void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc)
     }
     gfdMemFree(desc);
 }
+
 #else
 INCLUDE_ASM(gfdThJobGeometryReleaseJobData);
 #endif
@@ -633,7 +705,18 @@ s64 j_gfdMemFree_27(s64 a1)
     gfdMemFree((void *)a1);
 }
 
-INCLUDE_ASM(gfdThJobInit);
+void gfdThJobInit(s64 *pJob, s64 pParams, f32 scale)
+{
+    gfdGlobal *pGlobal;
+
+    pJob[0] = (s64)gfdThJobMeshNodeUpdate;
+    pJob[1] = pParams;
+    pJob[2] = __builtin_bit_cast(s32, scale);
+    pGlobal = appResrcSysBase;
+    pJob[4] = pGlobal->gfdRenderEffectFlags;
+    pJob[5] = pGlobal->gfdJobDefaultId;
+}
+
 INCLUDE_ASM(gfdThJobMeshNodeUpdate);
 INCLUDE_ASM(gfdMeshRenderJobInit);
 INCLUDE_ASM(gfdThJobMeshGeometryUpdate);
@@ -677,7 +760,18 @@ void gfdMeshLightBuffersDestroy(gfdMeshLightSet *set)
     gfdMemFree(set);
 }
 
-INCLUDE_ASM(gfdRenderFrameJobInit);
+void (**gfdRenderFrameJobInit(void (**result)(gfdRenderFrameData *)))(gfdRenderFrameData *)
+{
+    s64 *pSlots = (s64 *)result;
+    gfdGlobal *pGlobal;
+
+    result[0] = gfdDeviceRenderFrame;
+    pGlobal = appResrcSysBase;
+    pSlots[1] = pGlobal->gfdRenderEffectFlags;
+    pSlots[2] = pGlobal->flags.word;
+    return result;
+}
+
 INCLUDE_ASM(gfdDeviceRenderFrame);
 INCLUDE_ASM(gfdRenderUpdateJobInit);
 INCLUDE_ASM(gfdRenderUpdateJobRun);

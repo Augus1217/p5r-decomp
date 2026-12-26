@@ -90,8 +90,30 @@ s32 fldPnlMngIsReady(void)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 fldPnlMngIsReady(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+    u16 flags;
+
+    if (!pTask)
+    {
+        return 1;
+    }
+    flags = *(u16 *)&pTask->workData->pNode;
+    if (flags & 2)
+    {
+        return 1;
+    }
+    return (flags >> 8) & 1;
+}
 #else
 INCLUDE_ASM(fldPnlMngIsReady);
+#endif
+
 #endif
 
 #endif
@@ -142,8 +164,25 @@ gfdTask *fldPanelMngOpen(void)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdTask *fldPanelMngOpen(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
+
+    if (pTask)
+    {
+        *(u16 *)&pTask->workData->pNode |= 0x81;
+        return fldSelectPendingSet(true);
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelMngOpen);
+#endif
+
 #endif
 
 #endif
@@ -291,8 +330,32 @@ gfdTask *fldPanelWindowSetHidden(bool a1)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/20 words differ
+gfdTask *fldPanelWindowSetHidden(bool a1)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+
+    if (pTask)
+    {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+        u32 flags = *(u32 *)&pWork->pRes;
+
+        *(u32 *)&pWork->pRes = flags | 0x20;
+        if (!a1)
+        {
+            return pTask;
+        }
+        *(u32 *)&pWork->pRes = flags & ~0x20;
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelWindowSetHidden);
+#endif
+
 #endif
 
 #endif
@@ -382,8 +445,39 @@ gfdTask *fldPanelWindowSetFlag_0(bool on)
     }
     return pTask;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/20 words differ
+gfdTask *fldPanelWindowSetFlag_0(bool on)
+{
+    gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
+
+    if (pTask)
+    {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+
+        if (pWork)
+        {
+            u32 flags = *(u32 *)&pWork->pRes;
+
+            if (on)
+            {
+                flags |= 0x80000;
+            }
+            else
+            {
+                flags &= ~0x80000;
+            }
+            *(u32 *)&pWork->pRes = flags;
+        }
+    }
+    return pTask;
+}
 #else
 INCLUDE_ASM(fldPanelWindowSetFlag_0);
+#endif
+
 #endif
 
 #endif

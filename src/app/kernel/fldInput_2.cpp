@@ -28,7 +28,10 @@ INCLUDE_ASM(_ZN12appRefHolderD0Ev);
 INCLUDE_ASM(_ZN13gameInputHoldD1Ev);
 INCLUDE_ASM(_ZN13gameInputHoldD0Ev);
 INCLUDE_ASM(_ZN13gameInputHold10SetKeyListEPj);
-INCLUDE_ASM(_ZN13gameInputHold7OnResetEv);
+void gameInputHold::OnReset()
+{
+}
+
 INCLUDE_ASM(_ZN13gameInputHold10UpdateHoldEP18gameInputEvent_tag);
 INCLUDE_ASM(_ZN14gameObjectListD1Ev);
 INCLUDE_ASM(_ZN14gameObjectListD0Ev);
@@ -221,6 +224,7 @@ s32 cmpListTaskPageUp(cmpListTaskState *a0)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(cmpListTaskPageUp);
 #endif
@@ -268,10 +272,19 @@ INCLUDE_ASM(fldIsFlagSetNotBlocked);
 #endif
 
 INCLUDE_ASM(_ZN13gameOwnerBaseC1El);
-INCLUDE_ASM(_ZN13gameOwnerBase9OnReleaseEv);
+void gameOwnerBase::OnRelease()
+{
+}
+
 INCLUDE_ASM(_ZN13gameOwnerBase11NotifyOwnerEv);
-INCLUDE_ASM(_ZN13gameOwnerBase7OnResetEv);
-INCLUDE_ASM(_ZN13gameOwnerBase5OnEndEv);
+void gameOwnerBase::OnReset()
+{
+}
+
+void gameOwnerBase::OnEnd()
+{
+}
+
 s32 fldButtonQueryGetIndex(fldButtonQueryState *state)
 {
     if (state->pHandle != nullptr) {
@@ -315,13 +328,31 @@ void *gfdGetPointerOrDefault(gfdOptionalRef *a0)
     }
     return (void *)"";
 }
+
 #else
 INCLUDE_ASM(gfdGetPointerOrDefault);
 #endif
 
-INCLUDE_ASM(gfdObjectGetFlags);
+s32 gfdObjectGetFlags(utlRefObject *a0)
+{
+    return a0->handle;
+}
+
 INCLUDE_ASM(gfdTaskInputProc);
+#ifdef NON_MATCHING
+// 4/8 words differ
+void gfdNodeItemSetFlag(gfdNodeItem *a0, char a1)
+{
+    if (a1 & 1) {
+        a0->flags |= 2;
+    } else {
+        a0->flags &= ~2;
+    }
+}
+#else
 INCLUDE_ASM(gfdNodeItemSetFlag);
+#endif
+
 INCLUDE_ASM(gfdNodeItemUpdate);
 INCLUDE_ASM(gfdTaskCollectInputs);
 INCLUDE_ASM(gfdTaskDispatch);

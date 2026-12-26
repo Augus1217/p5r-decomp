@@ -102,8 +102,15 @@ void fldPanelSetShowFlag(gfdTask *id, bool flag)
 
     pWork->flags = (pWork->flags & ~4) | (flag ? 0 : 4);
 }
+
 #else
-INCLUDE_ASM(fldPanelSetShowFlag);
+void fldPanelSetShowFlag(gfdTask *id, bool flag)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
+
+    *(u32 *)&pWork->flags = (*(u32 *)&pWork->flags & ~4) | (flag ? 0 : 4);
+}
+
 #endif
 
 #endif
@@ -227,8 +234,38 @@ bool fldPanelCheckIdle(gfdTask *a1)
     }
     return !notReady;
 }
+
+#else
+#ifdef NON_MATCHING
+// 13/32 words differ
+bool fldPanelCheckIdle(gfdTask *a1)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
+
+    switch (pWork->phase)
+    {
+    case 0:
+    case 3:
+        if (fldLocalCheckPanelFlagOff())
+        {
+            return !fldPanelRoadmapIsReady((fldPanelMap *)pWork->pChildTask);
+        }
+        break;
+    case 1:
+        if (fldLocalCheckPanelFlagOff())
+        {
+            return !fldPanelRoadmapIsReady((fldPanelMap *)pWork->pChildTask);
+        }
+        break;
+    case 2:
+        return !fldPanelMapIsIdle((fldPanelMap *)pWork->pChildTask);
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(fldPanelCheckIdle);
+#endif
+
 #endif
 
 #endif
@@ -432,7 +469,28 @@ gfdTask *fldPanelSetVisibleFlag(gfdTask *result, char a1, char a3)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/12 words differ
+gfdTask *fldPanelSetVisibleFlag(gfdTask *result, char a1, char a3)
+{
+    gfdTask_tag_48_t *pWork = result->workData;
+    u16 cur = pWork->cellY;
+    s32 mask = 1 << a1;
+
+    if (a3 & 1)
+    {
+        pWork->cellY = cur | mask;
+    }
+    else
+    {
+        pWork->cellY = cur & ~mask;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(fldPanelSetVisibleFlag);
+#endif
+
 #endif
 
 #endif
@@ -620,8 +678,28 @@ void fldPanelSetLockOnEnable(gfdTask *a1, char a2)
     }
     cldPanelDisable((cldPanelDisableState *)&pWork->initState);
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void fldPanelSetLockOnEnable(gfdTask *a1, char a2)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
+    bool enable = a2 & 1;
+
+    if (enable)
+    {
+        cldPanelEnable((cldPanelEnableState *)&pWork->initState);
+    }
+    else
+    {
+        cldPanelDisable((cldPanelDisableState *)&pWork->initState);
+    }
+}
 #else
 INCLUDE_ASM(fldPanelSetLockOnEnable);
+#endif
+
 #endif
 
 #endif
@@ -743,6 +821,30 @@ void fldPanelSetMissionListVisible(gfdTask *id, char flag)
         pWork->flags |= 2;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/28 words differ
+void fldPanelSetMissionListVisible(gfdTask *id, char flag)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)id->workData;
+    u32 isVisible = fldMissionListPanelIsVisible((fldPanelMissionList *)pWork->pMissionList);
+
+    if (flag & 1)
+    {
+        if (!(isVisible & 1))
+        {
+            fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, true);
+        }
+        *(u32 *)&pWork->flags |= 2;
+        return;
+    }
+    if (isVisible & 1)
+    {
+        fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, false);
+    }
+    *(u32 *)&pWork->flags &= ~2;
+}
 #else
 INCLUDE_ASM(fldPanelSetMissionListVisible);
 #endif
@@ -753,6 +855,8 @@ INCLUDE_ASM(fldPanelSetMissionListVisible);
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 4/28 words differ
 void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
@@ -855,8 +959,26 @@ void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
         pWork->flags &= ~2;
     }
 }
+
 #else
-INCLUDE_ASM(fldPanelSetMissionListHidden);
+void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)a1->workData;
+
+    fldMissionListPanelSetVisible((fldPanelMissionList *)pWork->pMissionList, a2 & 1);
+    if (a2 & 1)
+    {
+        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+        fldMissionListPanelOpen((fldPanelMissionList *)pWork->pMissionList);
+        *(u32 *)&pWork->flags |= 2;
+    }
+    else
+    {
+        fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+        *(u32 *)&pWork->flags &= ~2;
+    }
+}
+
 #endif
 
 #endif
@@ -968,8 +1090,33 @@ void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden)
         fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/24 words differ
+void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+    s64 isSet = fldIsStateFlagSet((fldPanelMissionList *)pWork->pMissionList);
+
+    if (hidden)
+    {
+        if (isSet & 1)
+        {
+            fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, false);
+        }
+        return;
+    }
+    if (isSet & 1)
+    {
+        return;
+    }
+    fldMissionListPanelSetActive((fldPanelMissionList *)pWork->pMissionList, true);
+}
 #else
 INCLUDE_ASM(fldPanelUpdateMissionListHidden);
+#endif
+
 #endif
 
 #endif
@@ -1226,6 +1373,7 @@ void fldPanelIconInitAngles(fldPanelIcon *a1)
         l++;
     } while (l < (u32)a1->count);
 }
+
 #else
 INCLUDE_ASM(fldPanelIconInitAngles);
 #endif

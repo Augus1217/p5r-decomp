@@ -1,11 +1,25 @@
 #include "include_asm.h"
 #include "app/field/fldSky.h"
 #include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(fldSkyUpdate);
 INCLUDE_ASM(fldSkyShutdown);
-INCLUDE_ASM(fldSkyGetVisible);
-INCLUDE_ASM(fldSkySetVisible);
+s32 fldSkyGetVisible(void)
+{
+    return fldSkyData != NULL && ((fldSkyGrid *)fldSkyData->workData)->visible != 0;
+}
+
+void fldSkySetVisible(s32 visible)
+{
+    if (fldSkyData != NULL)
+    {
+        ((fldSkyGrid *)fldSkyData->workData)->visible = visible & 1;
+    }
+}
+
 u32 fldSkyGetIndex(void)
 {
     if (fldSkyData != NULL) {
@@ -44,7 +58,48 @@ u32 fldSkyGetBlendType(void)
     return 0;
 }
 
-INCLUDE_ASM(fldSkySetBlendType);
+void fldSkySetBlendType(s32 type)
+{
+    if (fldSkyData != NULL)
+    {
+        fldSkyGrid *grid = (fldSkyGrid *)fldSkyData->workData;
+        s32 clamped;
+        if (type < 0)
+        {
+            clamped = 0;
+        }
+        else
+        {
+            clamped = *(s32 *)grid->unk1c;
+            if (clamped >= type)
+            {
+                clamped = type;
+            }
+        }
+        grid->curIndex = clamped;
+    }
+}
+
+#ifdef NON_MATCHING
+// 35/56 words differ
+gfdTask *fldSkyFilterInitRead(gfdTask *parent)
+{
+    if (fldSkyData == NULL)
+    {
+        fldSkyGrid *grid = (fldSkyGrid *)gfdMemAllocCore(48);
+        gfdDevMemSetZero(grid, 48);
+        grid->visible = 0;
+        grid->blendMode = 2;
+        grid->alpha = 1.0f;
+        grid->curIndex = -1;
+        *(s32 *)grid->unk1c = -1;
+        fldSkyData = gfdTaskStartCore(NULL, "field sky filter", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyUpdate, NULL, (void (*)(gfdTask *))fldSkyShutdown, grid, NULL);
+    }
+    return gfdTaskStartCore(parent, "fldSky Init Read", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyCheckReady, NULL, NULL, NULL, NULL);
+}
+#else
 INCLUDE_ASM(fldSkyFilterInitRead);
+#endif
+
 INCLUDE_ASM(fldSkyCheckReady);
 INCLUDE_ASM(filterDrawOT_callback);

@@ -4,6 +4,11 @@
 #include "app/shared/shdPersona.h"
 #include "app/camp/cmpSet.h"
 #include "app/camp/cmpDraw.h"
+#include "app/camp/cmpMain.h"
+#include "app/camp/cmpMisc.h"
+#include "app/camp/cmpDrawHelp.h"
+#include "app/camp/cmpItemSeq.h"
+#include "app/camp/cmpPersona.h"
 
 INCLUDE_ASM(cmpRootTaskRun);
 INCLUDE_ASM(cmpKeyHelpMouseWorkInit);
@@ -101,8 +106,27 @@ gfdTask *cmpMainGetWork(cmpMainTask_t *a0)
     }
     return (gfdTask *)a0->pWork;
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/16 words differ
+gfdTask *cmpMainGetWork(cmpMainTask_t *a0)
+{
+    if (!a0)
+    {
+        gfdTask *pTask = gfdTaskFindByName("CAMP_MAIN");
+        if (!pTask)
+        {
+            return NULL;
+        }
+        return (gfdTask *)pTask->pWork;
+    }
+    return (gfdTask *)a0->pWork;
+}
 #else
 INCLUDE_ASM(cmpMainGetWork);
+#endif
+
 #endif
 
 #endif
@@ -135,6 +159,26 @@ void cmpRootSetRect(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5)
 #else
 #ifdef NON_MATCHING
 // 26/240 words differ
+void cmpRootSetRect(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5)
+{
+    f32 posX = shdScreenScaleApply(a1);
+    f32 posY = shdScreenScaleApplyY(a2);
+
+    cmpRootRect.ratioXStart = a3;
+    cmpRootRect.ratioX = a3;
+    cmpRootRect.ratioYStart = a4;
+    cmpRootRect.ratioY = a4;
+    cmpRootRect.angleStart = a5;
+    cmpRootRect.angle = a5;
+    cmpRootRect.posXStart = posX;
+    cmpRootRect.posX = posX;
+    cmpRootRect.posYStart = posY;
+    cmpRootRect.posY = posY;
+}
+
+#else
+#ifdef NON_MATCHING
+// 1/32 words differ
 void cmpRootSetRect(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5)
 {
     f32 posX = shdScreenScaleApply(a1);
@@ -157,10 +201,29 @@ INCLUDE_ASM(cmpRootSetRect);
 
 #endif
 
+#endif
+
 INCLUDE_ASM(cmpRootInit);
 INCLUDE_ASM(cmpRootSetAlphaThunk);
 INCLUDE_ASM(cmpRootDrawBackPages);
 INCLUDE_ASM(cmpRootDrawPages);
 INCLUDE_ASM(cmpPersonaPageDraw);
+#ifdef NON_MATCHING
+// 23/40 words differ
+void cmpMainDrawKeyHelpFlag(void)
+{
+    if (cmpMainLocal.cmpMainPaused || !cmpMainLocal.s_CmpMainActive)
+    {
+        return;
+    }
+    cmpKeyHelpUpdate(0);
+    if (cmpMainActiveTexture && cmpMainActiveTexLoaded)
+    {
+        cmpFlagDraw(&cmpMainActiveParamBlock, cmpMainActiveTexture);
+    }
+}
+#else
 INCLUDE_ASM(cmpMainDrawKeyHelpFlag);
+#endif
+
 INCLUDE_ASM(cmpRootUpdateFade);

@@ -46,6 +46,7 @@ bool fldPanelMapIsIdle(fldPanelMap *a0)
     s32 flags = a0->pRecord->flags;
     return (bool)(~flags & 1);
 }
+
 #else
 INCLUDE_ASM(fldPanelMapIsIdle);
 #endif
@@ -77,6 +78,7 @@ s32 fldPanelMapGetPartsInfo(gfdTask *a1)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(fldPanelMapGetPartsInfo);
 #endif
@@ -158,6 +160,7 @@ void zMask_beforeMask(f32 a_fX, f32 a_fY, f32 a_fW, f32 a_fH)
     pVtx[3].y = a_fY + 0.0f;
     shdIm2DRenderPrimitiveG4(4, pVtx, 4, 1);
 }
+
 #else
 INCLUDE_ASM(zMask_beforeMask);
 #endif

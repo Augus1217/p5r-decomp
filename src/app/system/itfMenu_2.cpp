@@ -8,6 +8,7 @@
 #include "app/sound/soundApp.h"
 #include "app/system/font/mesMisc.h"
 #include "app/system/itfMenu.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(fguBustupSetBaseParam);
 INCLUDE_ASM(fguBustupSetSlotState);
@@ -86,6 +87,7 @@ s32 itfGaugeSourceCheckLevelOrder(itfGaugeSource *a0, u32 *a1)
     }
     return 1;
 }
+
 #else
 INCLUDE_ASM(itfGaugeSourceCheckLevelOrder);
 #endif
@@ -115,6 +117,7 @@ s32 itfStateIsInRange(itfCharaState *a0)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(itfStateIsInRange);
 #endif
@@ -131,6 +134,7 @@ bool itfStateIsWaiting(itfCharaState *a0)
     }
     return a0->entryId == 0;
 }
+
 #else
 INCLUDE_ASM(itfStateIsWaiting);
 #endif
@@ -252,6 +256,7 @@ void itfMenuHelpFlagStart(itfMenuHelpFlagWork *a0)
     a0->alpha = 0x3E4CCCCD;
     a0->scale = 1065353216;
 }
+
 #else
 INCLUDE_ASM(itfMenuHelpFlagStart);
 #endif
@@ -296,7 +301,9 @@ s32 itfMenuScrollIsDone(itfMenuScrollPosWork *a0)
 }
 
 INCLUDE_ASM(itfMenuDetailPageStart);
-INCLUDE_ASM(itfMenuUpdateNop);
+void itfMenuUpdateNop()
+{
+}
 
 s32 itfMenuReturnTrue()
 {
@@ -400,6 +407,7 @@ s32 itfMenuFadeMessageSetUpdate(itfMenuFadeWork *a0)
     }
     return result != 5;
 }
+
 #else
 INCLUDE_ASM(itfMenuFadeMessageSetUpdate);
 #endif
@@ -438,6 +446,7 @@ s32 subSoundSlotsIdle(itfSoundSlots *a0)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(subSoundSlotsIdle);
 #endif
@@ -468,6 +477,7 @@ bool sndRoyalCardCheckBankRead(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(sndRoyalCardCheckBankRead);
 #endif
@@ -481,13 +491,63 @@ INCLUDE_ASM(itfSoundQueueMenuSe);
 INCLUDE_ASM(_ZN17gameFugouCardMenuC1EP16utlAllocator_tag);
 INCLUDE_ASM(itfMenuCallbackTableSetInputActive);
 INCLUDE_ASM(_ZN17gameFugouCardMenuD1Ev);
-INCLUDE_ASM(subRefsRelease);
+u32 *subRefsRelease(u32 **pRefs)
+{
+    if (pRefs[13] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[13]);
+    }
+    if (pRefs[12] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[12]);
+    }
+    if (pRefs[11] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[11]);
+    }
+    if (pRefs[10] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[10]);
+    }
+    if (pRefs[9] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[9]);
+    }
+    if (pRefs[8] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[8]);
+    }
+    if (pRefs[7] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[7]);
+    }
+    if (pRefs[6] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[6]);
+    }
+    if (pRefs[5] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[5]);
+    }
+    if (pRefs[4] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[4]);
+    }
+    if (pRefs[3] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[3]);
+    }
+    if (pRefs[2] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[2]);
+    }
+    if (pRefs[1] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[1]);
+    }
+    if (pRefs[0] != NULL) {
+        return utlRefCountedRelease((utlRefCounted2 *)pRefs[0]);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(_ZN15itfMenuCallbackD0Ev);
 INCLUDE_ASM(itfMenuGaugeSetHandleCount);
 INCLUDE_ASM(subSlotInvoke);
 INCLUDE_ASM(itfMenuGaugeGetButtonIndex);
 INCLUDE_ASM(itfMenuGaugeCheckButtonState);
-INCLUDE_ASM(itfMenuGaugeColorCheckPanel);
+bool itfMenuGaugeColorCheckPanel(itfMenuGaugeColorWork *a0)
+{
+    return fldPersonaStatusCheckCancel((fldPersonaStatusPanelState *)a0->pPanelState);
+}
+
 INCLUDE_ASM(_ZN15itfMenuItemListC1El);
 INCLUDE_ASM(_ZN15itfMenuItemListD1Ev);
 INCLUDE_ASM(_ZN15itfMenuItemListD0Ev);
@@ -495,7 +555,16 @@ INCLUDE_ASM(itfMenuKeyHelpSetType);
 INCLUDE_ASM(itfInputEntryListApplyByType);
 INCLUDE_ASM(itfInputEntryListSetEnableByType);
 INCLUDE_ASM(itfMenuWidgetCheckPersonaStatusInput);
-INCLUDE_ASM(itfMenuPanelCheckPersonaStatus);
+bool itfMenuPanelCheckPersonaStatus(fldMenuPanelWork *a0)
+{
+    fldPersonaStatusPanelState *pPanelState = (fldPersonaStatusPanelState *)a0->pPanelState;
+
+    if (pPanelState != NULL && fldPersonaStatusCheckCancel(pPanelState)) {
+        return true;
+    }
+    return false;
+}
+
 INCLUDE_ASM(fldFugouQuestionWorkInit);
 INCLUDE_ASM(itfMenuMemberDrawParamClearInput);
 INCLUDE_ASM(_ZN11gameRefListD1Ev);
@@ -509,8 +578,46 @@ bool itfMenuWindowCheckDrawState(itfMenuWindowFlagWork *a0, s32 a1)
 
 INCLUDE_ASM(fldFugouMouseWorkInit);
 INCLUDE_ASM(itfMenuFrameSetInputActive);
-INCLUDE_ASM(_ZN17gameDaifugouTableD1Ev);
+gameDaifugouTable::~gameDaifugouTable()
+{
+    gameDaifugouCallback *pCallback;
+
+    if (m_pRefThird != 0) {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefThird);
+    }
+    if (m_pRefSecond != 0) {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefSecond);
+    }
+    pCallback = m_pCallback;
+    m_pCallback = NULL;
+    if (pCallback != NULL) {
+        ((void (*)(gameDaifugouCallback *))pCallback->pSlot->fnCallback)(pCallback);
+    }
+    if (m_pRefFirst != 0) {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefFirst);
+    }
+    if (m_pState != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)m_pState);
+    }
+    if (m_pBuffer != 0) {
+        utlRefCountedRelease((utlRefCounted2 *)m_pBuffer);
+    }
+}
+
+#ifdef NON_MATCHING
+// 4/21 words differ
+u32 *gameDaifugouTable::Destroy()
+{
+    this->~gameDaifugouTable();
+    if (this != NULL) {
+        return ((u32 *(*)(gameDaifugouTableOwner *, gameDaifugouTable *))m_pOwner->pSlot->fnGetTable)(m_pOwner, this);
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(_ZN17gameDaifugouTable7DestroyEv);
+#endif
+
 #ifdef NON_MATCHING
 // 3/5 words differ
 bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *a0)
@@ -524,7 +631,11 @@ bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *a0)
 INCLUDE_ASM(itfMenuFrameCheckDrawState);
 #endif
 
-INCLUDE_ASM(_ZN17gameDaifugouTable7GetDataEv);
+void *gameDaifugouTable::GetData()
+{
+    return &s_sndTaskName;
+}
+
 #ifdef NON_MATCHING
 // 8/10 words differ
 void gameScreenSizeStore(void)
@@ -543,5 +654,24 @@ INCLUDE_ASM(fldFugouKeyWorkInit);
 INCLUDE_ASM(_ZN22royalMypalaceRefHolderD1Ev);
 INCLUDE_ASM(_ZN22royalMypalaceRefHolderD0Ev);
 INCLUDE_ASM(subSelectMenuBuild);
-INCLUDE_ASM(itfRefHandlePairRelease);
-INCLUDE_ASM(_ZN22royalMypalaceRefHolder7GetDataEv);
+u32 *itfRefHandlePairRelease(itfRefHandlePair *a0)
+{
+    utlRefCounted2 *pRefHandleB = (utlRefCounted2 *)a0->pRefHandleB;
+    utlRefCounted2 *pRefHandleA;
+
+    a0->pRefHandleB = 0;
+    if (pRefHandleB != NULL) {
+        utlRefCountedRelease(pRefHandleB);
+    }
+    pRefHandleA = (utlRefCounted2 *)a0->pRefHandleA;
+    a0->pRefHandleA = 0;
+    if (pRefHandleA != NULL) {
+        return utlRefCountedRelease(pRefHandleA);
+    }
+    return NULL;
+}
+
+void *royalMypalaceRefHolder::GetData()
+{
+    return &royalMypalaceRefName;
+}

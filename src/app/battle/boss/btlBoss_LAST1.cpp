@@ -71,6 +71,7 @@ datEnemyCylinder *btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *a0)
     }
     return nullptr;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss5LAST15StartEP33btlBossLast1CollisionCylinder_tag);
 #endif
@@ -87,9 +88,17 @@ INCLUDE_ASM(_ZN3btl4boss5LAST117UnitUpdateControlEP34btlBossLast1UnitControlPack
 INCLUDE_ASM(_ZN3btl4boss5LAST114UpdateLocationEP29btlBossLast1LocationPoint_taglP31btlBossLast1LocationPackage_tagP28btlBossLast1LocationUnit_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST13HitElP35btlBossLast1AttackMovableAction_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST116IsPlayerUnitPairEP21btlBossActionData_tagS3_);
-INCLUDE_ASM(_ZN3btl4boss5LAST121IsPlayerAssistAllowedEv);
+bool btl::boss::LAST1::IsPlayerAssistAllowed()
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl4boss5LAST112GetBlendTimeEP25btlBossLast1BlendUnit_tagPf);
-INCLUDE_ASM(_ZN3btl4boss5LAST119IsAutoTargetAllowedEv);
+bool btl::boss::LAST1::IsAutoTargetAllowed()
+{
+    return false;
+}
+
 bool btl::boss::LAST1::IsRecoveryDown(btlBossLast1RecoveryPackage *a0)
 {
     return a0->battleId == 785;
@@ -97,8 +106,16 @@ bool btl::boss::LAST1::IsRecoveryDown(btlBossLast1RecoveryPackage *a0)
 
 INCLUDE_ASM(_ZN3btl4boss5LAST113GetDeadActionEP27btlBossLast1DeadPackage_tagP26btlBossLast1DeadAction_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST122PlayInfoSupportCommandEP25btlPackageInfoSupport_tagP33btlBossLast1InfoSupportAction_tag);
-INCLUDE_ASM(_ZN3btl4boss5LAST114IsCutinAllowedEv);
-INCLUDE_ASM(_ZN3btl4boss5LAST111IsFlagUnsetEP12btlActor_tag);
+bool btl::boss::LAST1::IsCutinAllowed()
+{
+    return false;
+}
+
+bool btl::boss::LAST1::IsFlagUnset(btlActor_tag*)
+{
+    return false;
+}
+
 INCLUDE_ASM(_ZN3btl4boss5LAST116GetFormationDataEP29btlBossLast1FormationData_taglst);
 INCLUDE_ASM(_ZN3btl4boss5LAST113GetProgressIdEP31btlBossLast1ProgressPackage_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST114CreateCutsceneEP31btlBossLast1CutscenePackage_tag);
@@ -140,8 +157,25 @@ bool btl::boss::LAST1::CreateSkillBEDEffectAndSEFilename(char *pBEDFname, char *
     j_sprintf_got(pAcbFname, fmt, 181);
     return true;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/30 words differ
+bool btl::boss::LAST1::CreateSkillBEDEffectAndSEFilename(char *pBEDFname, char *pAcbFname, btl::Package *pPackage, void *a5, u16 skillID)
+{
+    if (skillID != 181)
+    {
+        return false;
+    }
+    u32 result = j_sprintf_got(pBEDFname, "battle/skill/%04d_788.BED", 181);
+    const char *pFormat = (shdBitCHK(result) & 1) == 0 ? "sound/skillse/%04d.acb" : "sound_ja/skillse/%04d.acb";
+    j_sprintf_got(pAcbFname, pFormat, 181);
+    return true;
+}
 #else
 INCLUDE_ASM(_ZN3btl4boss5LAST133CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEPvt);
+#endif
+
 #endif
 
 #endif

@@ -64,8 +64,19 @@ void *fldMdtClone(fldMmtMapPosition *pArg)
     gfdDevMemCopy(pClone, pArg, size);
     return pClone;
 }
+
 #else
-INCLUDE_ASM(fldMdtClone);
+void *fldMdtClone(fldMmtMapPosition *pArg)
+{
+    u32 size;
+    void *pClone;
+
+    size = (pArg ? *(s32 *)&pArg->posX * 176 + 16 : 16) + (pArg ? pArg->flags << 7 : 0);
+    pClone = gfdMemAllocCore(size);
+    gfdDevMemCopy(pClone, pArg, size);
+    return pClone;
+}
+
 #endif
 
 #endif

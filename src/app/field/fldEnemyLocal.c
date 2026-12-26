@@ -41,6 +41,7 @@ s32 fldLocalCheckSkipFlag(gfdTask *a1)
 
     return (pData[1].field_7cc0 & 8) != 0;
 }
+
 #else
 INCLUDE_ASM(fldLocalCheckSkipFlag);
 #endif
@@ -68,8 +69,18 @@ s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
+{
+    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) ? ((a0->flags >> 4) & 1) : 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckLostFlag);
+#endif
+
 #endif
 
 #endif
@@ -105,8 +116,18 @@ s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *a0)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *a0)
+{
+    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) ? ((a0->flags >> 6) & 1) : 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckLockFlag);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -127,12 +148,22 @@ s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
+{
+    return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) ? (a0->flags & 1) : 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckMoveHold);
 #endif
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 7/16 words differ
 s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
@@ -155,8 +186,22 @@ s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
+{
+    if ((fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) == 0)
+    {
+        return 0;
+    }
+    return (a0->flags >> 1) & 1;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckFindHold);
+#endif
+
 #endif
 
 #endif
@@ -197,8 +242,24 @@ s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
+{
+    bool enabled = fldLocalCheckEnemyEnabled() & 1;
+
+    if (enabled)
+    {
+        return (a0->flags >> 2) & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckSearchFlag);
+#endif
+
 #endif
 
 #endif
@@ -266,7 +327,59 @@ s32 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *a2)
 }
 
 #else
+#ifdef NON_MATCHING
+// 36/60 words differ
+s32 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *a2)
+{
+    gfdTask_tag_48_t *pWork;
+    u32 limit;
+    s32 noneId;
+    s16 chance;
+
+    if (a2->flags & 0x10)
+    {
+        return 0;
+    }
+    pWork = a1->workData;
+    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pWork) & 1))
+    {
+        return 0;
+    }
+    limit = (fldLocalCheckAlertMax() & 1) ? 99 : 100;
+    if ((u32)fldLocalGetAlertValue_1() >= limit)
+    {
+        return 0;
+    }
+    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pWork) & 1))
+    {
+        return 0;
+    }
+    if (fldLocalCheckAnyEnemyFlag((fldEnemyTable *)pWork) & 1)
+    {
+        return 0;
+    }
+    if (fldEnemyCheckPathValid((gfdTask *)pWork->field_108))
+    {
+        return 0;
+    }
+    a2->flags |= 0x10;
+    noneId = (s16)fldEmyMiscGetNoneId();
+    if (noneId < 1)
+    {
+        return 0;
+    }
+    chance = noneId + (u8)pWork[2].entryIconId;
+    if ((u8)fldMiscGetRandom(100) >= chance)
+    {
+        return 0;
+    }
+    a2->flags |= 8;
+    return 1;
+}
+#else
 INCLUDE_ASM(fldEmyMiscCheckSurprise);
+#endif
+
 #endif
 
 void fldEmyClearStateFlag(s64 a0, fldEmyState *a1)
@@ -296,8 +409,18 @@ s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
+{
+    return (fldLocalCheckEnemyEnabled() & 1) ? ((a0->flags >> 3) & 1) : 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckAlertFlag);
+#endif
+
 #endif
 
 #endif
@@ -349,8 +472,35 @@ void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
         a0->flags = flags | 0x2000;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/24 words differ
+void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
+{
+    s16 flags = a0->flags;
+    gfdItemArray *pItemArray;
+
+    if (a1 & 1)
+    {
+        a0->flags = flags | 0x2000;
+    }
+    else
+    {
+        pItemArray = a0->pItemArray;
+        a0->flags = flags & 0xDFFF;
+        if (pItemArray != NULL)
+        {
+            fldEmyResrcRelease(a0->pResrc, pItemArray);
+            gfdItemArrayRelease(a0->pItemArray);
+            a0->pItemArray = NULL;
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldEmySetEffectTarget);
+#endif
+
 #endif
 
 #endif

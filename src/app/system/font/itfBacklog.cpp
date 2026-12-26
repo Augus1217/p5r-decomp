@@ -120,7 +120,22 @@ char itfBacklogDrawCheck(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+char itfBacklogDrawCheck(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
+
+    if (pTask) {
+        itfBacklogDrawTaskState *pState = (itfBacklogDrawTaskState *)pTask->workData;
+        return (pState->stateFlags >> 3) & 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(itfBacklogDrawCheck);
+#endif
+
 #endif
 
 #endif
@@ -132,9 +147,70 @@ INCLUDE_ASM(itfBacklogDrawCheck);
 INCLUDE_ASM(itfBacklogRemoveRepeat);
 INCLUDE_ASM(itfBacklogReadTagParam);
 INCLUDE_ASM(itfBacklogTrimOverflow);
-INCLUDE_ASM(itfBacklogInitFromRear);
+void itfBacklogInitFromRear(itfBacklogInitParam *a0)
+{
+    iitem_s *pRear = list_getRear(a0->pItemList);
+
+    if (pRear) {
+        itfBacklogInitLayout *pLast = (itfBacklogInitLayout *)list_getParentList(pRear);
+
+        itfBacklogInit((itfBacklogInitWork *)a0, *(s32 *)pLast->unk0, pLast->lineId, pLast->lineType + 1, *(s32 *)&pLast->lineFlags, &pLast->unk15[3]);
+    }
+}
+
 INCLUDE_ASM(itfBacklogUpdate);
+#ifdef NON_MATCHING
+// 15/56 words differ
+itfBacklogEntryHead *itfBacklogCheckAddEntry(itfBacklogInitParam *a0, s32 a1)
+{
+    iitem_s *pRear;
+    iitem_s *pRepeat;
+    iitem_s *pItem;
+    iitem_s *pPrev;
+    itfBacklogEntryHead *pHead;
+    itfBacklogDrawTaskState *pState;
+
+    if (itfBacklogActive) {
+        return nullptr;
+    }
+    pRear = list_getRear(a0->pItemList);
+    if (!pRear) {
+        return nullptr;
+    }
+    pHead = (itfBacklogEntryHead *)list_getParentList(pRear);
+    if (pHead->flags & 1) {
+        pHead->entryId = a1;
+    }
+    pRepeat = itfBacklogRemoveRepeat(a0);
+    if (!pRepeat) {
+        return pHead;
+    }
+    pState = (itfBacklogDrawTaskState *)a0->pSlot->pState;
+    f32 *pPos = (f32 *)&pState->unk20[20];
+    if (pRepeat->pPrev) {
+        itfBacklogInitLayout *pLayout = (itfBacklogInitLayout *)list_getParentList(pRepeat->pPrev);
+
+        pPos[1] = pLayout->posY;
+        pPos[0] = pLayout->posY + pLayout->moveSpd + 58.0f;
+    } else {
+        pPos[1] = 0.0f;
+        pPos[0] = 0.0f;
+    }
+    pItem = list_getRear(a0->pItemList);
+    for (;;) {
+        pPrev = pItem->pPrev;
+        list_deleteItem(pItem);
+        if (pItem == pRepeat) {
+            break;
+        }
+        pItem = pPrev;
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(itfBacklogCheckAddEntry);
+#endif
+
 void itfBacklogClear(itfBacklog_s *pBacklog)
 {
     list_deleteAll_0((ilist_s *)pBacklog->pItemList);
@@ -214,6 +290,7 @@ s32 itfBacklogDrawEVENT(u32 event)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(itfBacklogDrawEVENT);
 #endif
@@ -241,6 +318,7 @@ gfdTask *itfBacklogSetDrawActive(s32 active)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(itfBacklogSetDrawActive);
 #endif
@@ -416,7 +494,36 @@ void itfBacklogDrawBackground(u32 a0, f32 a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/68 words differ
+void itfBacklogDrawBackground(u32 a0, f32 a1)
+{
+    if (itfBacklogTexture) {
+        gfdRGBA color;
+        gfdRect rect;
+        gfdRect uv = {0.0f, 0.0f, 1.0f, 1.0f};
+
+        color.r = 255;
+        color.g = 255;
+        color.b = 255;
+        color.a = 255;
+        rect.x = 0.0f;
+        rect.y = 0.0f;
+        color.a = (s32)(a1 * 255.0f);
+        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
+        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
+        gfdRenderSetBlendOp(a0, 0, 0);
+        gfdRenderSetBlendFunc(a0, 0, 1, 1, 0);
+        gfdPrimRectangle2D(a0, &color, &rect, 0.0f);
+        gfdRenderSetBlendFunc(a0, 8, 9, 0, 1);
+        gfdPrimSprite2D(a0, &color, &rect, &uv, 0.0f, itfBacklogTexture);
+        gfdRenderSetBlendFunc(a0, 4, 5, 4, 5);
+    }
+}
+#else
 INCLUDE_ASM(itfBacklogDrawBackground);
+#endif
+
 #endif
 
 #endif
@@ -560,7 +667,33 @@ void **itfBacklogTaskDestroy(gfdTask *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/2172 words differ
+void **itfBacklogTaskDestroy(gfdTask *a0)
+{
+    gfdTask_tag_48_t *pWorkData = a0->workData;
+
+    if (pWorkData->userData) {
+        soundAppPlayerUserDestroy((sndAppPlayer *)pWorkData->userData);
+    }
+    gfdMemFree(pWorkData);
+    gfdTask_tag_50_t *pWork = a0->pWork;
+    if (!pWork) {
+        return nullptr;
+    }
+    void **pType = ((void **(*)(gfdTask_tag_50_t *))pWork->pVtbl->pGet)(pWork);
+    while (pType) {
+        if (pType == (void **)itfBacklogTypeInfo) {
+            return ((void **(*)(gfdTask_tag_50_t *))pWork->pVtbl->pRun)(pWork);
+        }
+        pType = (void **)*pType;
+    }
+    return pType;
+}
+#else
 INCLUDE_ASM(itfBacklogTaskDestroy);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfBacklogDrawList);
@@ -596,7 +729,17 @@ _FRQ *itfBacklogCreateMessageRequest(itfBacklogMessageWork *a0)
 }
 
 INCLUDE_ASM(itfChatReadTagParam);
-INCLUDE_ASM(itfBacklogRebuildLast);
+void itfBacklogRebuildLast(itfBacklogCreateWork *a0)
+{
+    iitem_s *pRear = list_getRear(a0->pList);
+
+    if (pRear) {
+        itfBacklogInitLayout *pLast = (itfBacklogInitLayout *)list_getParentList(pRear);
+
+        itfBacklogAddMessage((itfMenuListParam *)a0, *(s32 *)pLast->unk0, pLast->lineId, pLast->lineType + 1, *(s32 *)&pLast->lineFlags, (s64)&pLast->unk15[3]);
+    }
+}
+
 INCLUDE_ASM(itfBacklogAddEntry);
 INCLUDE_ASM(itfBacklogTrimRepeat);
 INCLUDE_ASM(itfOverlayDraw);
