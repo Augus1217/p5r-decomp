@@ -2441,8 +2441,8 @@ typedef struct gfdGlobal_tag
     u8 pad2BB4[4]; ///< 0x2BB4
     f32 gfdShadowPostFlag; ///< 0x2BB8
     u8 pad2BBC[4]; ///< 0x2BBC
-    u32 cmpGraphicsTarget; ///< 0x2BC0
-    f32 unk2BC4; ///< 0x2BC4
+    f32 cmpGraphicsTarget; ///< 0x2BC0
+    f32 renderScale; ///< 0x2BC4
     u8 pad2BC8[8]; ///< 0x2BC8
     void *gfdPhysicsGravityXY; ///< 0x2BD0
     u32 gfdPhysicsGravityZ; ///< 0x2BD8
@@ -2936,7 +2936,7 @@ OFFSET_ASSERT(gfdGlobal, pad2BB4, 11188);
 OFFSET_ASSERT(gfdGlobal, gfdShadowPostFlag, 11192);
 OFFSET_ASSERT(gfdGlobal, pad2BBC, 11196);
 OFFSET_ASSERT(gfdGlobal, cmpGraphicsTarget, 11200);
-OFFSET_ASSERT(gfdGlobal, unk2BC4, 11204);
+OFFSET_ASSERT(gfdGlobal, renderScale, 11204);
 OFFSET_ASSERT(gfdGlobal, pad2BC8, 11208);
 OFFSET_ASSERT(gfdGlobal, gfdPhysicsGravityXY, 11216);
 OFFSET_ASSERT(gfdGlobal, gfdPhysicsGravityZ, 11224);

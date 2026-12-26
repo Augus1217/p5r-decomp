@@ -8,7 +8,8 @@ namespace nn { namespace gfx { namespace detail {
 template <class T0>
 struct BufferImpl
 {
-    s64 m_flags; ///< 0x0
+    u8 m_flags; ///< 0x0
+    u8 m_unk1[7]; ///< 0x1
     s64 m_pBuffer; ///< 0x8
     s64 m_bufferData; ///< 0x10
     s64 m_size; ///< 0x18
@@ -21,6 +22,7 @@ struct BufferImpl
 } } }
 SIZE_ASSERT(nn::gfx::detail::BufferImpl<>, 72);
 OFFSET_ASSERT(nn::gfx::detail::BufferImpl<>, m_flags, 0);
+OFFSET_ASSERT(nn::gfx::detail::BufferImpl<>, m_unk1, 1);
 OFFSET_ASSERT(nn::gfx::detail::BufferImpl<>, m_pBuffer, 8);
 OFFSET_ASSERT(nn::gfx::detail::BufferImpl<>, m_bufferData, 16);
 OFFSET_ASSERT(nn::gfx::detail::BufferImpl<>, m_size, 24);

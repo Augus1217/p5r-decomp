@@ -154,7 +154,7 @@ u32 *cmpMenuTaskDestroy(void *a1);
 #endif
 extern u32 gfdShadowMapSizeTable[3] HIDDEN;
 extern u32 gfdAntiAliasModeTable[3] HIDDEN;
-extern s32 cmpDofLevelTable[3] HIDDEN;
+extern f32 cmpDofLevelTable[3] HIDDEN;
 extern s64 cmpListMenuVtblInfo[2];
 #ifdef __cplusplus
 }

@@ -3,16 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x8.
-typedef struct fldSelectButtonWork_tag
-{
-    u8 unk0[4]; ///< 0x0
-    s32 buttonVal; ///< 0x4
-} fldSelectButtonWork;
-SIZE_ASSERT(fldSelectButtonWork, 8);
-OFFSET_ASSERT(fldSelectButtonWork, unk0, 0);
-OFFSET_ASSERT(fldSelectButtonWork, buttonVal, 4);
-
 /// Size 0x34.
 typedef struct itfGreetingSprite_tag
 {
@@ -43,11 +33,35 @@ SIZE_ASSERT(itfSelectButtonFlags, 80);
 OFFSET_ASSERT(itfSelectButtonFlags, unk0, 0);
 OFFSET_ASSERT(itfSelectButtonFlags, pFlags, 72);
 
+/// Size 0x470.
+typedef struct itfSelectButtonFrame_tag
+{
+    u16 flags; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    s32 buttonVal; ///< 0x4
+    u8 unk8[1108]; ///< 0x8
+    f32 frameX; ///< 0x45C
+    f32 frameY; ///< 0x460
+    f32 frameW; ///< 0x464
+    f32 frameH; ///< 0x468
+    u8 unk46c[4]; ///< 0x46C
+} itfSelectButtonFrame;
+SIZE_ASSERT(itfSelectButtonFrame, 1136);
+OFFSET_ASSERT(itfSelectButtonFrame, flags, 0);
+OFFSET_ASSERT(itfSelectButtonFrame, unk2, 2);
+OFFSET_ASSERT(itfSelectButtonFrame, buttonVal, 4);
+OFFSET_ASSERT(itfSelectButtonFrame, unk8, 8);
+OFFSET_ASSERT(itfSelectButtonFrame, frameX, 1116);
+OFFSET_ASSERT(itfSelectButtonFrame, frameY, 1120);
+OFFSET_ASSERT(itfSelectButtonFrame, frameW, 1124);
+OFFSET_ASSERT(itfSelectButtonFrame, frameH, 1128);
+OFFSET_ASSERT(itfSelectButtonFrame, unk46c, 1132);
+
 /// Size 0x50.
 typedef struct itfSelectButtonTask_tag
 {
     u8 unk0[72]; ///< 0x0
-    fldSelectButtonWork *pFrame; ///< 0x48
+    itfSelectButtonFrame *pFrame; ///< 0x48
 } itfSelectButtonTask;
 SIZE_ASSERT(itfSelectButtonTask, 80);
 OFFSET_ASSERT(itfSelectButtonTask, unk0, 0);
@@ -59,7 +73,7 @@ typedef struct itfSelectEffect_tag
     s32 flags; ///< 0x0
     f32 elapsed; ///< 0x4
     f32 delay; ///< 0x8
-    s32 timer; ///< 0xC
+    f32 timer; ///< 0xC
     f32 duration; ///< 0x10
     f32 curX; ///< 0x14
     f32 curY; ///< 0x18
@@ -68,7 +82,7 @@ typedef struct itfSelectEffect_tag
     f32 endX; ///< 0x24
     f32 endY; ///< 0x28
     f32 scale; ///< 0x2C
-    s32 alpha; ///< 0x30
+    f32 alpha; ///< 0x30
 } itfSelectEffect;
 SIZE_ASSERT(itfSelectEffect, 52);
 OFFSET_ASSERT(itfSelectEffect, flags, 0);
@@ -114,7 +128,7 @@ s64 itfTaskFree(gfdTask *a0) HIDDEN;
 void itfSelectButtonTaskRequestClose(itfSelectButtonTask *pTask);
 void itfSelectButtonSetFrame(itfSelectButtonTask *a0, f32 a1, f32 a2, f32 a3, f32 a4);
 void itfSelectButtonSetSelect(itfSelectButtonTask *pTask, s32 selectNo);
-void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, char bEnable);
+void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, bool bEnable);
 extern s32 frFontItfData HIDDEN;
 extern u32 itfValues[64] HIDDEN;
 #ifdef __cplusplus

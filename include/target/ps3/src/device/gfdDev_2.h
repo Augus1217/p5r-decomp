@@ -3,18 +3,10 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x2.
-typedef struct gfdDevFileCancelReq_tag
-{
-    s16 flags; ///< 0x0
-} gfdDevFileCancelReq;
-SIZE_ASSERT(gfdDevFileCancelReq, 2);
-OFFSET_ASSERT(gfdDevFileCancelReq, flags, 0);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdDevFileCancelDefault(gfdDevFileCancelReq *pReq) HIDDEN;
+void gfdDevFileCancelDefault(gfdDevFileEntry *pEntry) HIDDEN;
 s64 gfdDevFileExistDefault(void) HIDDEN;
 void gfdDevFontInitialize(void);
 void gfdDevNop0(void);

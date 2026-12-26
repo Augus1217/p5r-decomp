@@ -464,20 +464,6 @@ OFFSET_ASSERT(cmpItemFrontPageScale, scale, 0);
 OFFSET_ASSERT(cmpItemFrontPageScale, index, 4);
 OFFSET_ASSERT(cmpItemFrontPageScale, unk6, 6);
 
-/// Size 0x3C.
-typedef struct cmpItemHelpResetArg_tag
-{
-    u8 unk0[48]; ///< 0x0
-    s16 posX; ///< 0x30
-    u8 unk32[8]; ///< 0x32
-    s16 posY; ///< 0x3A
-} cmpItemHelpResetArg;
-SIZE_ASSERT(cmpItemHelpResetArg, 60);
-OFFSET_ASSERT(cmpItemHelpResetArg, unk0, 0);
-OFFSET_ASSERT(cmpItemHelpResetArg, posX, 48);
-OFFSET_ASSERT(cmpItemHelpResetArg, unk32, 50);
-OFFSET_ASSERT(cmpItemHelpResetArg, posY, 58);
-
 /// Size 0x20.
 typedef struct cmpItemLatchRecord_tag
 {
@@ -814,24 +800,6 @@ SIZE_ASSERT(cmpItemPanelRecord, 40);
 OFFSET_ASSERT(cmpItemPanelRecord, unk0, 0);
 OFFSET_ASSERT(cmpItemPanelRecord, pTaskState, 32);
 
-/// Size 0x3E.
-typedef struct PACKED cmpItemPanelResetRange_tag
-{
-    u8 unk0[24]; ///< 0x0
-    _cmpStateBase_t resetState; ///< 0x18
-    u8 unk30[2]; ///< 0x30
-    s16 minIndex; ///< 0x32
-    u8 unk34[8]; ///< 0x34
-    s16 maxIndex; ///< 0x3C
-} cmpItemPanelResetRange;
-SIZE_ASSERT(cmpItemPanelResetRange, 62);
-OFFSET_ASSERT(cmpItemPanelResetRange, unk0, 0);
-OFFSET_ASSERT(cmpItemPanelResetRange, resetState, 24);
-OFFSET_ASSERT(cmpItemPanelResetRange, unk30, 48);
-OFFSET_ASSERT(cmpItemPanelResetRange, minIndex, 50);
-OFFSET_ASSERT(cmpItemPanelResetRange, unk34, 52);
-OFFSET_ASSERT(cmpItemPanelResetRange, maxIndex, 60);
-
 /// Size 0x30.
 typedef struct cmpItemPanelWait_tag
 {
@@ -1041,11 +1009,11 @@ void cmpItemListDraw(cmpItemListWork *a0);
 void cmpItemDrawFrontPage(cmpItemListDrawContext *a0, cmpItemListFrontPageDraw *a1);
 char cmpChgCursorCampItem(_cmp_item_draw_type *cmpItemDraw, s32 type, s32 num);
 char cmpSyncCampItem(_cmp_item_draw_type *cmpItemDraw);
-void cmpItemResetPanels(cmpItemPanelResetRange *a0);
-void cmpItemResetHelp(cmpItemHelpResetArg *a0);
+void cmpItemResetPanels(_cmp_item_draw_type *cmpItemDraw);
+void cmpItemResetHelp(_cmp_item_draw_type *cmpItemDraw);
 s64 cmpItemInitRandomOrder(_cmp_item_draw_type *a1, char a2);
 void cmpItemSetEffectLevel(cmpItemState *pState, s32 level);
-bool cmpItemEffectDone(cmpItemState *a0);
+bool cmpItemEffectDone(cmpItemState *pState);
 void cmpItemNoop(void);
 void cmpUpdateForceCampItem(cmpForceCampItemWork *a0);
 char cmpAnimSyncCampConfig(_cmp_config_draw_type *cmpConfigDraw);

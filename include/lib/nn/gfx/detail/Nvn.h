@@ -179,7 +179,8 @@ namespace nn { namespace gfx { namespace detail {
 template <class T0>
 struct ColorTargetViewImpl
 {
-    s64 m_flags; ///< 0x0
+    u8 m_flags; ///< 0x0
+    u8 m_unk1[7]; ///< 0x1
     s64 m_pTexture; ///< 0x8
     s64 m_pDescriptor; ///< 0x10
     s64 m_descriptor; ///< 0x18
@@ -192,6 +193,7 @@ struct ColorTargetViewImpl
 } } }
 SIZE_ASSERT(nn::gfx::detail::ColorTargetViewImpl<>, 72);
 OFFSET_ASSERT(nn::gfx::detail::ColorTargetViewImpl<>, m_flags, 0);
+OFFSET_ASSERT(nn::gfx::detail::ColorTargetViewImpl<>, m_unk1, 1);
 OFFSET_ASSERT(nn::gfx::detail::ColorTargetViewImpl<>, m_pTexture, 8);
 OFFSET_ASSERT(nn::gfx::detail::ColorTargetViewImpl<>, m_pDescriptor, 16);
 OFFSET_ASSERT(nn::gfx::detail::ColorTargetViewImpl<>, m_descriptor, 24);

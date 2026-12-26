@@ -17,7 +17,7 @@ f32 gameHidGetTouchScreenWidth(s64 a1);
 f32 gameHidGetTouchScreenHeight(s64 a1);
 bool gfdPadIsInput(s32 padIndex);
 s64 gameHidGetPadStyle(s64 a1);
-s64 j_gfdDevReturnZero0(void);
+u8 j_gfdDevReturnZero0(void);
 void gfdSetRootData(s64 a0);
 s32 gfdGetCameraState(void);
 s32 gfdIsSkipOverride(void);

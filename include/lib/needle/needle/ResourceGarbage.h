@@ -2,19 +2,20 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nn/gfx/detail/BufferImpl.h"
 
 /// Size 0x60.
 typedef struct gfdGfxHandle_tag
 {
-    u8 state; ///< 0x0
-    u8 unk1[87]; ///< 0x1
-    s32 valid; ///< 0x58
+    nn::gfx::detail::BufferImpl<> buffer; ///< 0x0
+    u8 unk48[16]; ///< 0x48
+    s32 lockCount; ///< 0x58
     u8 unk5c[4]; ///< 0x5C
 } gfdGfxHandle;
 SIZE_ASSERT(gfdGfxHandle, 96);
-OFFSET_ASSERT(gfdGfxHandle, state, 0);
-OFFSET_ASSERT(gfdGfxHandle, unk1, 1);
-OFFSET_ASSERT(gfdGfxHandle, valid, 88);
+OFFSET_ASSERT(gfdGfxHandle, buffer, 0);
+OFFSET_ASSERT(gfdGfxHandle, unk48, 72);
+OFFSET_ASSERT(gfdGfxHandle, lockCount, 88);
 OFFSET_ASSERT(gfdGfxHandle, unk5c, 92);
 
 namespace hh { namespace needle { 
@@ -174,6 +175,6 @@ namespace hh { namespace needle { s64 HeapProxySetUnkValue(needleGpuDeviceSet_t 
 namespace hh { namespace needle { s64 HeapProxySetupRange(needleHeapProxyRender *a0, s32 a1, s64 a2, char a3, char a4); } }
 namespace hh { namespace needle { s32 CreateContext(needleHandlePool *a0, s64 a1, needleResource **a2); } }
 namespace hh { namespace needle { s64 InitContext(netWrapperItemList *a0, u32 *a1); } }
-namespace hh { namespace needle { s64 nxGfxBufferDestroy(gfdGfxHandle *a0); } }
-namespace hh { namespace needle { void nxGfxBufferFinalize(gfdGfxHandle *a0); } }
+namespace hh { namespace needle { void nxGfxBufferDestroy(gfdGfxHandle *pHandle); } }
+namespace hh { namespace needle { void nxGfxBufferFinalize(gfdGfxHandle *pHandle); } }
 namespace hh { namespace needle { void *BufferMap(needleResourceView *pBuffer); } }

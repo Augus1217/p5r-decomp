@@ -1707,7 +1707,7 @@ public:
     s64 m_pRefNinth; ///< 0x78
 
     virtual u32 *dtor();
-    virtual u32 *Destroy();
+    virtual void Destroy();
     virtual s64 GetData();
     ~gameDartsObject();
 };

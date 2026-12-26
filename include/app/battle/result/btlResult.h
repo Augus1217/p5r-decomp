@@ -18,14 +18,14 @@ OFFSET_ASSERT(btlResultDetailArg, pState, 72);
 typedef struct btlResultDetailDrawParam_tag
 {
     u8 unk0[184]; ///< 0x0
-    u8 flags; ///< 0xB8
-    u8 unkb9[3935]; ///< 0xB9
+    u32 flags; ///< 0xB8
+    u8 unkbc[3932]; ///< 0xBC
     s64 pFadeTexture; ///< 0x1018
 } btlResultDetailDrawParam;
 SIZE_ASSERT(btlResultDetailDrawParam, 4128);
 OFFSET_ASSERT(btlResultDetailDrawParam, unk0, 0);
 OFFSET_ASSERT(btlResultDetailDrawParam, flags, 184);
-OFFSET_ASSERT(btlResultDetailDrawParam, unkb9, 185);
+OFFSET_ASSERT(btlResultDetailDrawParam, unkbc, 188);
 OFFSET_ASSERT(btlResultDetailDrawParam, pFadeTexture, 4120);
 
 /// Size 0x43.
@@ -91,7 +91,15 @@ OFFSET_ASSERT(btlResultTaskContext, pWork, 72);
 /// Size 0x1018.
 typedef struct btlResultWork_tag
 {
-    u8 unk0[80]; ///< 0x0
+    u8 unk0[67]; ///< 0x0
+    u8 detailIndex; ///< 0x43
+    u8 hasDetailA; ///< 0x44
+    u8 hasMsgDataA; ///< 0x45
+    u8 msgState; ///< 0x46
+    u8 hasMsgDataB; ///< 0x47
+    u8 hasDetailB; ///< 0x48
+    u8 hasMsgDataC; ///< 0x49
+    u8 unk4a[6]; ///< 0x4A
     s64 pTaskRoot; ///< 0x50
     u8 unk58[8]; ///< 0x58
     s64 pPersonaTask; ///< 0x60
@@ -110,7 +118,7 @@ typedef struct btlResultWork_tag
     s32 scoreSecond; ///< 0xD4
     s32 scoreThird; ///< 0xD8
     s32 scoreFourth; ///< 0xDC
-    s64 pMsgWork; ///< 0xE0
+    void **pMsgWork; ///< 0xE0
     u8 msgId; ///< 0xE8
     u8 bFinished; ///< 0xE9
     u8 unkea[6]; ///< 0xEA
@@ -139,6 +147,14 @@ typedef struct btlResultWork_tag
 } btlResultWork_t;
 SIZE_ASSERT(btlResultWork_t, 4120);
 OFFSET_ASSERT(btlResultWork_t, unk0, 0);
+OFFSET_ASSERT(btlResultWork_t, detailIndex, 67);
+OFFSET_ASSERT(btlResultWork_t, hasDetailA, 68);
+OFFSET_ASSERT(btlResultWork_t, hasMsgDataA, 69);
+OFFSET_ASSERT(btlResultWork_t, msgState, 70);
+OFFSET_ASSERT(btlResultWork_t, hasMsgDataB, 71);
+OFFSET_ASSERT(btlResultWork_t, hasDetailB, 72);
+OFFSET_ASSERT(btlResultWork_t, hasMsgDataC, 73);
+OFFSET_ASSERT(btlResultWork_t, unk4a, 74);
 OFFSET_ASSERT(btlResultWork_t, pTaskRoot, 80);
 OFFSET_ASSERT(btlResultWork_t, unk58, 88);
 OFFSET_ASSERT(btlResultWork_t, pPersonaTask, 96);
@@ -265,14 +281,14 @@ void btlResultSetupNextSeq(btlResultWork_t *a_pWork);
 s32 btlResultIsReleased(btlResultReleasedQuery *pQuery);
 void btlResultRelease(btlResultReleasedQuery *a0);
 s32 btlResultGetDetailState(btlResultDetailArg *a0);
-s32 btlResultGetDetailIndex(gfdTask *a1);
-bool btlResultHasDetail(gfdTask *a1);
-bool btlResultHasMsgData(gfdTask *a1);
-s32 btlResultGetMsgState(gfdTask *a1);
+s32 btlResultGetDetailIndex(gfdTask *pTask);
+bool btlResultHasDetail(gfdTask *pTask);
+bool btlResultHasMsgData(gfdTask *pTask);
+s32 btlResultGetMsgState(gfdTask *pTask);
 sub_677A50_ret_t *btlResultGetLvUpState(gfdTask *a1);
 btlResultData_t *btlResultGetData(gfdTask *a_taskID);
 datPersonaWork *btlResultGetPersonaWork(gfdTask *pTask);
-char btlResultGetMsgID(gfdTask *a_taskID);
+char btlResultGetMsgID(gfdTask *pTask);
 s64 btlResultTaskStart(gfdTask *a1);
 bool btlResultTaskIsBusy(gfdTask *a1);
 sub_677AF0_ret_t *btlResultGetPlayerMesh(gfdTask *pTask, u32 index);
@@ -297,7 +313,7 @@ s64 btlResultGetPrimHandleB(gfdTask *a1);
 sub_677C20_ret_t *btlResultGetModel(gfdTask *a1, u32 a2);
 gfdNode *btlResultGetModelNode(gfdTask *a1, u32 a2);
 s64 btlResultLvUpSetFlag(gfdTask *result);
-s32 btlResultLvUpGetFlag(gfdTask *a1);
+s32 btlResultLvUpGetFlag(gfdTask *pTask);
 void btlResultExitFadeStart(void);
 void *btlResultExitFadeProc(gfdTask *id, f32 deltaTime) HIDDEN;
 s64 btlResultExitFadeShutdown(gfdTask *a0) HIDDEN;

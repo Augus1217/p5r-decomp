@@ -122,7 +122,7 @@ s64 nxHidGetMotionValue1(void *a0);
 void nxHidGetSixAxisQuaternion(s32 a1);
 s64 nxHidResetMotion(gfdPreviewRef *a0);
 s64 nxHidGetPadStyle(s64 a1);
-s64 gfdDevReturnZero0(void);
+u8 gfdDevReturnZero0(void);
 s64 nxHidUpdate(void);
 s64 nxHidGetTouchCount(s64 a1);
 s64 nxHidGetTouchValue(s64 a1, s64 a2);

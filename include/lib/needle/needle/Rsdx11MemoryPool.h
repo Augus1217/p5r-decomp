@@ -946,7 +946,7 @@ extern void *nxGfxVertexSemanticTable;
 
 namespace hh { namespace needle { void nxGfxDeviceAcquire(); } }
 namespace hh { namespace needle { void nxGfxDeviceRelease(); } }
-namespace hh { namespace needle { void **GetRsdxGfxDevice(); } }
+namespace hh { namespace needle { nn::gfx::detail::DeviceImpl<> *GetRsdxGfxDevice(); } }
 namespace hh { namespace needle { s64 RsdxDispatchAsyncCommand(s64 a1, u32 a2, s64 a3, u32 a4, u32 a5, char a6); } }
 namespace hh { namespace needle { needleResource *nxGfxGpuBufferMemoryInit(nxGpuBufferMemory *a0, s64 a1, u64 a2, s32 a3); } }
 namespace hh { namespace needle { nxGfx_1024E74_ret_t *nxGfxGpuBufferMemoryNew(s64 a0, u64 a1, s32 a2); } }

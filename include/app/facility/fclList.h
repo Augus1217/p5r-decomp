@@ -31,9 +31,9 @@ typedef struct fclCmbWipeWork_tag
     s32 alpha; ///< 0x80
     u8 unk84[4]; ///< 0x84
     s64 pMoverAlpha; ///< 0x88
-    s32 fadeScale; ///< 0x90
+    f32 fadeScale; ///< 0x90
     u8 unk94[4]; ///< 0x94
-    s32 fadeSpeed; ///< 0x98
+    f32 fadeSpeed; ///< 0x98
     u8 unk9c[4]; ///< 0x9C
     s64 kind; ///< 0xA0
     f32 timer; ///< 0xA8
@@ -199,8 +199,8 @@ bool fclWipeListIsEmpty(utlListWork_s **ppListWork);
 void fclWipeCreateMove(s32 a0, s32 a1, bool a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void *evtWipeCreate(utlListWork_s **list, u32 kind, s32 a, s32 b, bool c, f32 x, f32 y);
 void fclCmbWipeCreateMove(s32 a0, s32 a1, bool a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-void fclWipeCreateScale(s32 a0, s32 a1, bool a2, utlListWork_s **ppListWork, f32 a4, f32 a5, f32 a6, f32 a7);
-void fclWipeCreateAlpha(s32 a0, s32 a1, bool a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7);
+void fclWipeCreateScale(s32 x, s32 y, bool bFlag, utlListWork_s **ppListWork, f32 start, f32 end, f32 posX, f32 posY);
+void fclWipeCreateAlpha(s32 x, s32 y, bool bFlag, utlListWork_s **ppListWork, f32 start, f32 end, f32 posX, f32 posY);
 void fclCmbWipeFadeCreate(s32 a0, s32 a1, bool a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7);
 f32 fclCmbDrawRotatedRect(s64 a0, s32 a1, u32 a2, u32 a3, f32 a4, f32 a5, long double a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 s64 fclCmbParticleWorkCreate(void);

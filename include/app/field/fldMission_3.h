@@ -262,34 +262,33 @@ OFFSET_ASSERT(fldTweenRecord, param, 64);
 typedef struct gameTweenValue_tag
 {
     s32 kind; ///< 0x0
-    u8 pad_4[4]; ///< 0x4
-    s64 flags; ///< 0x8
-    s16 count; ///< 0x10
-    u8 unke[2]; ///< 0x12
-    u8 pad_14[4]; ///< 0x14
-    s64 pTarget; ///< 0x18
-    s64 valueXY; ///< 0x20
+    u8 unk4[8]; ///< 0x4
+    s16 count; ///< 0xC
+    u8 unke[2]; ///< 0xE
+    s64 pTarget; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    f32 valueXY[2]; ///< 0x20
     f32 value; ///< 0x28
     u8 unk2c[4]; ///< 0x2C
     s64 pCallback; ///< 0x30
     s64 timeLeft; ///< 0x38
-    s64 easeId; ///< 0x40
-    s32 unk40; ///< 0x48
-    u8 pad_4c[4]; ///< 0x4C
+    s32 easeId; ///< 0x40
+    u8 unk44[12]; ///< 0x44
 } gameTweenValue;
 SIZE_ASSERT(gameTweenValue, 80);
 OFFSET_ASSERT(gameTweenValue, kind, 0);
-OFFSET_ASSERT(gameTweenValue, flags, 8);
-OFFSET_ASSERT(gameTweenValue, count, 16);
-OFFSET_ASSERT(gameTweenValue, unke, 18);
-OFFSET_ASSERT(gameTweenValue, pTarget, 24);
+OFFSET_ASSERT(gameTweenValue, unk4, 4);
+OFFSET_ASSERT(gameTweenValue, count, 12);
+OFFSET_ASSERT(gameTweenValue, unke, 14);
+OFFSET_ASSERT(gameTweenValue, pTarget, 16);
+OFFSET_ASSERT(gameTweenValue, unk18, 24);
 OFFSET_ASSERT(gameTweenValue, valueXY, 32);
 OFFSET_ASSERT(gameTweenValue, value, 40);
 OFFSET_ASSERT(gameTweenValue, unk2c, 44);
 OFFSET_ASSERT(gameTweenValue, pCallback, 48);
 OFFSET_ASSERT(gameTweenValue, timeLeft, 56);
 OFFSET_ASSERT(gameTweenValue, easeId, 64);
-OFFSET_ASSERT(gameTweenValue, unk40, 72);
+OFFSET_ASSERT(gameTweenValue, unk44, 68);
 
 #ifdef __cplusplus
 extern "C" {

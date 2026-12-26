@@ -404,7 +404,7 @@ s64 fldCameraInputCtxCallDefault(void);
 bool padCheckInputBit(void *pad, s32 bit);
 s64 padDataCheckHold(s64 a0, s32 a1);
 bool padDataCheckTrigger(void *pad, s32 bit);
-s64 fldGameDataGetMonotoneLevel(fldGameData_t *pData);
+u8 fldGameDataGetMonotoneLevel(fldGameData_t *pData);
 s64 fldGameDataGetMonotoneFade(fldGameData_t *pData);
 s64 padDataGetAxisX(fldGameData_t *pData);
 s64 padDataGetAxisY(fldGameData_t *pData);

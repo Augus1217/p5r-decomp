@@ -6530,8 +6530,8 @@ public:
     virtual s64 StubVoidA();
     virtual s64 StubFalseD();
     virtual s64 SetRate(btlBossProsecutorRateCtx *a0, f32 a1);
-    virtual s64 SetMode(s64 modeArg);
-    virtual s64 SetSubMode(s64 modeArg);
+    virtual bool SetMode(s64 modeArg);
+    virtual s32 SetSubMode(s64 modeArg);
     virtual s32 Summon(btl::Package *pPackage, btl::AI *pAI);
 };
 }
@@ -6782,12 +6782,12 @@ public:
     virtual s64 GetBlendTime(btlBossBANKPackageQuery *query, f32 *blendTime);
     virtual s32 GetEnemyId(btlBossBANKPackageState *pState);
     virtual s64 IsEnd();
-    virtual s64 SetMode(s64 modeArg);
-    virtual s64 SetSubMode(s64 modeArg);
+    virtual bool SetMode(s64 modeArg);
+    virtual s32 SetSubMode(s64 modeArg);
     void CreateCutscene(btlBoss_BANKCutsceneArg *a0);
     bool IsOwnEnemy(btlBoss_BANKEnemyArg *pEnemy);
     s64 PlayInfoSupportCommand(btl::Package *a0, gfw::SmartPointer_btl::Action_ a1);
-    s64 GetCommandId(btlBoss_BANKCommandArg *pCommand);
+    s32 GetCommandId(btlBoss_BANKCommandArg *pCommand);
     s64 *Destruct();
     void DestructAndFree();
     s64 SortOrder(btlBossBANKSortOrderPackage *a0, btlBossUnitList *a1);

@@ -16,7 +16,7 @@ s64 padGetStickAxis(s64 a1);
 s64 scrScriptProcessGetPadPress(s64 a1, s64 a2);
 s64 padGetStickXFromCtx(void);
 s64 padGetStickYFromCtx(void);
-s32 fldGetMonotoneLevel(s32 a0);
+s32 fldGetMonotoneLevel(s32 mode);
 s64 fldGetMonotoneFade(void);
 extern fldGameData_t **fldCameraInputCtx HIDDEN;
 extern void *fldCameraCtxPtr;
