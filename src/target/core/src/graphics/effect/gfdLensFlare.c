@@ -75,7 +75,7 @@ void gfdLensFlareSetParam(gfdLensFlareCreateWork *a0, s32 paramValue)
     a0->param = paramValue;
 }
 
-void gfdLensFlarePartsSetEnable(gfdLensFlareParts * pLight, char enable)
+void gfdLensFlarePartsSetEnable(gfdLensFlareParts * pLight, s32 enable)
 {
     pLight->flags = (pLight->flags & ~1) | (enable & 1);
 }

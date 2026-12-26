@@ -100,9 +100,9 @@ s32 datPersonaGetSkillCount(datPersonaWork *pWork)
 }
 
 INCLUDE_ASM(datPersonaGetPlayerWork);
-void datPersonaSetStatusFlags(datPersonaStatusFlags *pStatus, s16 flags)
+void datPersonaSetStatusFlags(datPersonaWork *pWork, s16 index)
 {
-    pStatus->flags = flags;
+    pWork->stateBits = index;
 }
 
 bool datPersonaCheckSkillFlag(void)
@@ -451,9 +451,9 @@ s32 fclCmbPersonaIsFlagged(s64 playerIndex, s16 slotIndex)
 INCLUDE_ASM(fclCmbPersonaIsFlagged);
 #endif
 
-char fclDrawVelvetBGSync(_fclDrawVelvetBGWork_t *pBGWork)
+bool fclDrawVelvetBGSync(datPersonaWork *pPersonaWork)
 {
-    return (pBGWork->flags >> 1) & 1;
+    return (pPersonaWork->flagsHi >> 1) & 1;
 }
 
 s32 datPersonaIsAwakened(datPersonaWork *pPersonaWork)

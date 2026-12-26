@@ -123,7 +123,7 @@ s32 fclCmbMisc_SpreadTrial(fclPersonaWork_s *fclWork, void **pWork, s32 num)
 
 INCLUDE_ASM(fclCmbMiscMatchMask);
 INCLUDE_ASM(fclCmbMiscGetHighSpreadValue);
-s32 fclCmbMiscGetHighSpreadId(fclCmbMiscSpreadRef *pRef)
+u16 fclCmbMiscGetHighSpreadId(fclCmbMiscSpreadRef *pRef)
 {
     return *(u16 *)pRef->pSpreadId;
 }
@@ -228,9 +228,8 @@ INCLUDE_ASM(fclCmbMiscResetCounters);
 INCLUDE_ASM(fclCmbMiscGetParamCount);
 INCLUDE_ASM(fclCmbMiscGetParamTotal);
 INCLUDE_ASM(fclCmbMiscUpdateEveryMorning);
-void fclCmbMiscFlushParamBonus(u8 *pData)
+void fclCmbMiscFlushParamBonus(datPersonaWork *pWork)
 {
-    datPersonaWork *pWork = (datPersonaWork *)pData;
     s32 i;
     for (i = 0; i < 5; i++)
     {

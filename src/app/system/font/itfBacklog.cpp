@@ -63,7 +63,7 @@ INCLUDE_ASM(itfKeyhelpSlotUpdate);
 INCLUDE_ASM(itfBacklogProc);
 INCLUDE_ASM(itfBacklogCreate);
 INCLUDE_ASM(itfBacklogInit);
-char itfBacklogDrawCheck(void)
+bool itfBacklogDrawCheck(void)
 {
     gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
 
@@ -71,7 +71,7 @@ char itfBacklogDrawCheck(void)
         itfBacklogDrawTaskState *pState = (itfBacklogDrawTaskState *)pTask->workData;
         return (pState->stateFlags >> 3) & 1;
     }
-    return 0;
+    return false;
 }
 
 

@@ -51,7 +51,7 @@ s64 gameHidGetPadStyle(s64 a1)
     return nxHidGetPadStyle(a1);
 }
 
-u8 j_gfdDevReturnZero0(void)
+u8 j_gfdDevReturnZero0(s32 mode)
 {
     return gfdDevReturnZero0();
 }

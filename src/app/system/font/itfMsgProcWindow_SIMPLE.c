@@ -10,12 +10,12 @@ INCLUDE_ASM(itfMsgWindowClear);
 INCLUDE_ASM(itfMsgDrawEffect);
 INCLUDE_ASM(itfOverlayPosSet);
 INCLUDE_ASM(frFontItfNoop);
-itfMsgRequest *itfMsgProcedureClose(s64 msgId)
+itfMsgProcedureGetData_ret_t *itfMsgProcedureClose(s32 id)
 {
-    itfMsgRequest *pReq = (itfMsgRequest *)itfMsgProcedureGetData(msgId);
+    itfMsgProcedureGetData_ret_t *pReq = itfMsgProcedureGetData(id);
 
     if (pReq != NULL) {
-        pReq->state = 2;
+        pReq->unk10 = 2;
     }
     return pReq;
 }

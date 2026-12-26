@@ -45,6 +45,7 @@ s64 appCaptureLockClear(void)
     return appDeviceShareEnable();
 }
 
-void cmpNopReturn(void)
+s32 cmpNopReturn(s32 value)
 {
+    return value;
 }

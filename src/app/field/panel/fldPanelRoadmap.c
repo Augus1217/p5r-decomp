@@ -123,7 +123,7 @@ s32 fldPanelRoadmapSyncSetupAll(gfdTask *pTask)
     return 0;
 }
 
-bool fldPanelRoadmapIsReady(fldPanelMap *pMap)
+s32 fldPanelRoadmapIsReady(fldPanelMap *pMap)
 {
     return pMap->pRecord->kind == 8;
 }

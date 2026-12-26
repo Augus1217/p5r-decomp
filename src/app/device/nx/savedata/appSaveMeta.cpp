@@ -6,13 +6,13 @@ INCLUDE_ASM(_ZN11appSaveMeta9SetBufferElm);
 INCLUDE_ASM(_ZN11appSaveMeta10GetMaxSizeEv);
 INCLUDE_ASM(_ZN11appSaveMeta4LoadEv);
 INCLUDE_ASM(_ZN11appSaveMeta4SaveEv);
-u32 *appSaveMeta::SwapEndian()
+bool appSaveMeta::SwapEndian()
 {
     u32 *data = reinterpret_cast<u32 *>(m_pBuffer);
     if (data != nullptr)
     {
         gameSaveSystemExtSwap(data);
-        return reinterpret_cast<u32 *>(1);
+        return true;
     }
-    return data;
+    return false;
 }

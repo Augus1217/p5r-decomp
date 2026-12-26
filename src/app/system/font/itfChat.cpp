@@ -16,7 +16,7 @@ INCLUDE_ASM(itfChatProc);
 INCLUDE_ASM(itfChatListItemCallback);
 INCLUDE_ASM(itfChatBubbleUpdate);
 INCLUDE_ASM(itfChatMessageCheckRepeat);
-char itfChatDrawCheck(void)
+bool itfChatDrawCheck(void)
 {
     gfdTask *pTask = gfdTaskFindByName("itfChatDraw");
 
@@ -24,7 +24,7 @@ char itfChatDrawCheck(void)
         itfChatDrawState *pState = (itfChatDrawState *)pTask->workData;
         return (pState->flags >> 3) & 1;
     }
-    return 0;
+    return false;
 }
 
 INCLUDE_ASM(itfChatEffectInit);
@@ -119,7 +119,7 @@ u32 itfChatDrawGetState(void)
 
 #ifdef NON_MATCHING
 // 1/20 words differ
-gfdTask *itfChatDrawConsumeFlag(gfdTask *pTask)
+bool itfChatDrawConsumeFlag(void)
 {
     gfdTask *pDraw = gfdTaskFindByName("itfChatDraw");
 
@@ -127,11 +127,11 @@ gfdTask *itfChatDrawConsumeFlag(gfdTask *pTask)
         itfChatDrawState *pState = (itfChatDrawState *)pDraw->workData;
         if (pState->flags & 8) {
             pState->flags &= ~0x20;
-            return (gfdTask *)1;
+            return true;
         }
-        return NULL;
+        return false;
     }
-    return pDraw;
+    return false;
 }
 #else
 INCLUDE_ASM(itfChatDrawConsumeFlag);
@@ -161,7 +161,7 @@ INCLUDE_ASM(itfChatIsIdle);
 
 #ifdef NON_MATCHING
 // 28/32 words differ
-gfdTask *itfChatDrawPolyRender(u32 alpha, f32 depth)
+void itfChatDrawPolyRender(u32 alpha, f32 depth)
 {
     gfdTask *pTask = gfdTaskFindByName("itfChatDraw");
 
@@ -171,7 +171,6 @@ gfdTask *itfChatDrawPolyRender(u32 alpha, f32 depth)
             cmpDrawPolyRenderVecOffsetEx(pState->posX, pState->posY, depth, (gfdCommonVec2 *)itfChatPolyOffset, 0, 0, 0, (u8)alpha, 1.0f, pState->rotDeg);
         }
     }
-    return pTask;
 }
 #else
 INCLUDE_ASM(itfChatDrawPolyRender);

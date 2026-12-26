@@ -220,7 +220,7 @@ s32 itfMesManagerIsChatVisible(void)
 INCLUDE_ASM(itfMesManagerIsChatVisible);
 #endif
 
-char itfMesMngChatDrawCheck(void)
+bool itfMesMngChatDrawCheck(void)
 {
     return itfChatDrawCheck();
 }
