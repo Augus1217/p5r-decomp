@@ -61,8 +61,8 @@ extern "C" {
 s64 btlResultBonusPsStart(gfdTask *a0);
 s64 btlResultBonusPs_run_update(btlResultBonusPsUpdateArg *a0, f32 a1, s64 a3, char *a4, s64 a5) HIDDEN;
 void btlResultBonusPsFreeWork(gfdTask *pTask) HIDDEN;
-void btlResultBonusSetPhase(btlResultBonusStateArg *a0);
-s32 btlResultBonusIsHidden(btlResultBonusStateArg *a0);
+void btlResultBonusSetPhase(btlResultBonusStateArg *pArg);
+s32 btlResultBonusIsHidden(btlResultBonusStateArg *pArg);
 void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *pRender) HIDDEN;
 u32 *btlResultAddEvent(btlResultData_t *pData, s32 event);
 extern gfdRect btlResultRenderRect HIDDEN;

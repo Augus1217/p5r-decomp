@@ -6,9 +6,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void btlResultRenderStringEx(f32 a_fX, f32 a_fY, f32 a_fZ, u32 a_nColor, char a_style, s32 a_flag, char *a_str);
+void btlResultRenderStringEx(f32 x, f32 y, f32 z, u32 color, char style, s32 flag, char *pStr);
 void btlResultRenderStringFrEx(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5, f32 a6, f64 a7);
-void btlResultRenderColorBoxEx(gfdRect *a_pRect, f32 a_fZ, s32 a_nColor);
+void btlResultRenderColorBoxEx(gfdRect *pRect, f32 z, u32 color);
 #ifdef __cplusplus
 }
 #endif

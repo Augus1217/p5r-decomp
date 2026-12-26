@@ -38,7 +38,7 @@ OFFSET_ASSERT(fldMmtMapPosition, flags, 4);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldMdtGetFileName(char *filename, s32 major, s32 minor);
+void fldMdtGetFileName(char *pFileName, s32 major, s32 minor);
 void *fldMdtClone(fldMmtMapPosition *pArg);
 void *fldTableLoad(void *src);
 s32 fldTableFind(s32 key0, s32 key1, s32 key2, s32 key3, fldLookupResult *out);

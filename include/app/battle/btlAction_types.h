@@ -29991,7 +29991,8 @@ typedef struct fldPanelMapView_tag
     u8 unk4d[3]; ///< 0x4D
     _C3AD596546F8B2B617B3DDAC6587CCD2 zoom; ///< 0x50
     f32 radius; ///< 0x54
-    u8 unk58[8]; ///< 0x58
+    f32 scaleY; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
     f32 margin; ///< 0x60
     u8 unk64[8]; ///< 0x64
     f32 posX; ///< 0x6C
@@ -30034,7 +30035,9 @@ typedef struct fldPanelMapView_tag
     s64 pList; ///< 0x128
     u8 unk130[8]; ///< 0x130
     s32 ready; ///< 0x138
-    u8 unk13c[310]; ///< 0x13C
+    u8 unk13c[40]; ///< 0x13C
+    s16 state; ///< 0x164
+    u8 gap166[268]; ///< 0x166
     u8 listOffset; ///< 0x272
     u8 iconOff; ///< 0x273
     f32 uvX; ///< 0x274
@@ -30054,7 +30057,8 @@ OFFSET_ASSERT(fldPanelMapView, mode, 76);
 OFFSET_ASSERT(fldPanelMapView, unk4d, 77);
 OFFSET_ASSERT(fldPanelMapView, zoom, 80);
 OFFSET_ASSERT(fldPanelMapView, radius, 84);
-OFFSET_ASSERT(fldPanelMapView, unk58, 88);
+OFFSET_ASSERT(fldPanelMapView, scaleY, 88);
+OFFSET_ASSERT(fldPanelMapView, unk5c, 92);
 OFFSET_ASSERT(fldPanelMapView, margin, 96);
 OFFSET_ASSERT(fldPanelMapView, unk64, 100);
 OFFSET_ASSERT(fldPanelMapView, posX, 108);
@@ -30098,6 +30102,8 @@ OFFSET_ASSERT(fldPanelMapView, pList, 296);
 OFFSET_ASSERT(fldPanelMapView, unk130, 304);
 OFFSET_ASSERT(fldPanelMapView, ready, 312);
 OFFSET_ASSERT(fldPanelMapView, unk13c, 316);
+OFFSET_ASSERT(fldPanelMapView, state, 356);
+OFFSET_ASSERT(fldPanelMapView, gap166, 358);
 OFFSET_ASSERT(fldPanelMapView, listOffset, 626);
 OFFSET_ASSERT(fldPanelMapView, iconOff, 627);
 OFFSET_ASSERT(fldPanelMapView, uvX, 628);

@@ -165,7 +165,7 @@ OFFSET_ASSERT(sub_86B330_ret_t, entryId, 0);
 extern "C" {
 void cmmMiscDrawEffectSprites(s64 a0, cmmMiscEffectSprite *a1) HIDDEN;
 void cmmMiscDrawEffectSprite(cmmMiscEffectSprite *a0, u32 a1, s32 a2, u8 a3, f32 a4, f32 a5);
-void cmmMiscSetCamera(cmmMiscCameraSetArg *a0) HIDDEN;
+void cmmMiscSetCamera(cmmMiscCameraSetArg *pArg) HIDDEN;
 void cmmMiscSetCameraCopy(cmmMiscCameraCopyParam *a0) HIDDEN;
 s64 cmmMiscLoadCommonData(void);
 gfdTask *cmmLoadCommonDataStart(gfdTask *id);

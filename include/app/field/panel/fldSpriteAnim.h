@@ -488,7 +488,7 @@ extern "C" {
 #endif
 void fldSpriteInit(fldSprite *a0);
 void fldSpriteFxStart(fldSpriteFx *pFx, f32 scale);
-bool fldSpriteIsIdle(fldSprite *a0);
+bool fldSpriteIsIdle(fldSprite *pSprite);
 void fldSceneInit(s64 a0, fldSceneTask *a1);
 void fldRectUpdate(gfdTexture **result);
 void fldRectDraw(f32 alpha);
@@ -498,7 +498,7 @@ void fldRectCalc(void);
 s64 fldEffectInit_1(s64 a1);
 void fldEffectUpdate_1(fldSceneTask *a0);
 u64 *fldSpriteUpdate(fldSprite *a0, s16 a1, f32 a2, char *a3, u32 a4);
-void fldSpriteReset(fldSprite *a0);
+void fldSpriteReset(fldSprite *pSprite);
 void fldParticleUpdate(fldSprite *a0);
 void fldSpriteResRelease(gfdName **res);
 bool fldCheckSceneFlag(fldSceneFlagState *pState);

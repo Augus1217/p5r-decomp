@@ -55,7 +55,7 @@ typedef struct gfdJobQueueCtx_tag
     u8 unk6c[28]; ///< 0x6C
     s32 state; ///< 0x88
     u8 unk8c[4]; ///< 0x8C
-    s64 pEntries; ///< 0x90
+    void *pEntries; ///< 0x90
     s32 entryCount; ///< 0x98
     u8 unk9c[4]; ///< 0x9C
     s64 pWorker; ///< 0xA0
@@ -118,7 +118,7 @@ extern "C" {
 s64 gfdJobQueueRunOne(gfdJobQueue *a0);
 s64 gfdJobQueueRunOneById(s64 a1);
 s64 gfdJobQueueInitialize(void);
-gfdJobQueueCtx *gfdJobQueueCreate(const char *a1, u32 a2, s32 a3, u32 *a4);
+gfdJobQueueCtx *gfdJobQueueCreate(const char *pName, u32 queueSize, s32 priority, u32 *pCoreMask);
 void gfdNavGenerateShutdownTask(gfdTask *id);
 void gfdDeviceJobSyncPort(u32 port);
 s64 gfdDeviceJobSyncPortAll(void);

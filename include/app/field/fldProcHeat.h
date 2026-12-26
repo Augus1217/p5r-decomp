@@ -216,7 +216,7 @@ s64 fldEnvTaskUpdate(gfdTask *a1, f32 a2) HIDDEN;
 s64 fldRainDrawBatch(fldLightContext *a0) HIDDEN;
 s64 fldProcFreeWork(gfdTask *a0) HIDDEN;
 void fldProcSetSyncSlot(gfdTask *a0, s32 a1, fldSyncData *a2);
-bool fldWeatherCheckSkip(fldWeatherCheckTask *a0);
+bool fldWeatherCheckSkip(fldWeatherCheckTask *pTask);
 s64 fldProcSetSaveHold(fldSaveHoldWork *a0, bool a1);
 s64 fldProcSetMenuFlag(fldMenuSubWork *a0, bool a1);
 void fldSnowUpdateTask(fldSnowTask *a0);

@@ -10,7 +10,7 @@ void gfdMouseInitialize(void);
 void gfdNop(void);
 void gfdMouseUpdate(void);
 s32 gfdGetExtraFlag(void);
-s32 gfdIsSkipCheckActive(void);
+bool gfdIsSkipCheckActive(void);
 void gfdDataResetMode(void);
 s32 gfdGetDataFlag(void);
 void gfdDataSetMode(s32 mode);

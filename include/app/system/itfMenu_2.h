@@ -6204,7 +6204,7 @@ s64 subSelectItemApply(itfMenuWindowWork *a0, s64 a1, s64 a3);
 bool itfMenuWindowCheckDrawState(itfMenuWindowFlagWork *a0, s32 a1);
 s64 fldFugouMouseWorkInit(gameDaifugouTable_t *a0, fldDaifugouCard *a1);
 s64 itfMenuFrameSetInputActive(itfMenuFrameWork *a0, char a1);
-bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *a0);
+bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *pWork);
 void gameScreenSizeStore(void);
 void fldFugouKeyWorkInit(royalMypalaceRefHolder *a0, s64 a1);
 s64 subSelectMenuBuild(itfSelectMenu *a0, gfdTask *a1);

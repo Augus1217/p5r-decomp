@@ -582,11 +582,37 @@ OFFSET_ASSERT(fldNpcPack_t, unk74, 116);
 typedef struct fldNpcPosOwner_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pPosState; ///< 0x48
+    fldNpcPosState *pPosState; ///< 0x48
 } fldNpcPosOwner;
 SIZE_ASSERT(fldNpcPosOwner, 80);
 OFFSET_ASSERT(fldNpcPosOwner, unk0, 0);
 OFFSET_ASSERT(fldNpcPosOwner, pPosState, 72);
+
+/// Size 0x110.
+typedef struct fldNpcPosState_tag
+{
+    s32 flags; ///< 0x0
+    u8 unk4[236]; ///< 0x4
+    s32 srcX; ///< 0xF0
+    s32 srcY; ///< 0xF4
+    s32 srcZ; ///< 0xF8
+    u8 unkfc[4]; ///< 0xFC
+    s32 dstX; ///< 0x100
+    s32 dstY; ///< 0x104
+    s32 dstZ; ///< 0x108
+    u8 unk10c[4]; ///< 0x10C
+} fldNpcPosState;
+SIZE_ASSERT(fldNpcPosState, 272);
+OFFSET_ASSERT(fldNpcPosState, flags, 0);
+OFFSET_ASSERT(fldNpcPosState, unk4, 4);
+OFFSET_ASSERT(fldNpcPosState, srcX, 240);
+OFFSET_ASSERT(fldNpcPosState, srcY, 244);
+OFFSET_ASSERT(fldNpcPosState, srcZ, 248);
+OFFSET_ASSERT(fldNpcPosState, unkfc, 252);
+OFFSET_ASSERT(fldNpcPosState, dstX, 256);
+OFFSET_ASSERT(fldNpcPosState, dstY, 260);
+OFFSET_ASSERT(fldNpcPosState, dstZ, 264);
+OFFSET_ASSERT(fldNpcPosState, unk10c, 268);
 
 /// Size 0x50.
 typedef struct fldNpcRequest_tag

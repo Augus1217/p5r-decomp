@@ -582,14 +582,16 @@ typedef struct gfdRenderSortItem_tag
 {
     u8 unk0[8]; ///< 0x0
     s32 flags; ///< 0x8
-    u8 unkc[12]; ///< 0xC
+    s32 refCount; ///< 0xC
+    u8 unk10[8]; ///< 0x10
     f32 depth; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
 } gfdRenderSortItem;
 SIZE_ASSERT(gfdRenderSortItem, 32);
 OFFSET_ASSERT(gfdRenderSortItem, unk0, 0);
 OFFSET_ASSERT(gfdRenderSortItem, flags, 8);
-OFFSET_ASSERT(gfdRenderSortItem, unkc, 12);
+OFFSET_ASSERT(gfdRenderSortItem, refCount, 12);
+OFFSET_ASSERT(gfdRenderSortItem, unk10, 16);
 OFFSET_ASSERT(gfdRenderSortItem, depth, 24);
 OFFSET_ASSERT(gfdRenderSortItem, unk1c, 28);
 
@@ -598,7 +600,7 @@ typedef struct gfdRenderUpdateJob_tag
 {
     s32 flags; ///< 0x0
     u8 unk4[36]; ///< 0x4
-    s64 pSortNode; ///< 0x28
+    gfdThJobSortNode *pSortNode; ///< 0x28
 } gfdRenderUpdateJob;
 SIZE_ASSERT(gfdRenderUpdateJob, 48);
 OFFSET_ASSERT(gfdRenderUpdateJob, flags, 0);
@@ -977,7 +979,7 @@ OFFSET_ASSERT(gfdThJob, num, 32);
 extern "C" {
 #endif
 void gfdThJobEPLPolygonGlitterBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2);
-void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1);
+void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon);
 s64 gfdThJobEPLPolygonGlitterCreateJobData(void);
 void gfdThJobEPLPolygonGlitterReleaseJobData(void);
 s64 gfdThJobEPLPolygonWindBehaviorUpdate(gfdEplWindBehaviorTask *a0);
@@ -993,7 +995,7 @@ void gfdEPLParticleUpdateBehaviorA(gfdEPLBehaviorStateA *a0, f32 *a1, f32 a2, f3
 void gfdEPLParticleUpdateBehaviorB(gfdEPLBehaviorStateB *a0, gfdEPLBehaviorResource *a1, f32 a2, f32 a3);
 void gfdEPLParticleUpdateBehaviorC(gfdEPLBehaviorStateC *a0, gfdEPLBehaviorResource *a1, f32 a2, f32 a3);
 void gfdThJobEPLPolygonThunderBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2);
-void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1);
+void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon);
 s64 gfdThJobEPLPolygonThunderCreateJobData(void);
 void gfdThJobEPLPolygonThunderReleaseJobData(void);
 s64 gfdThJobEPLPolygonThunderBehaviorUpdate(gfdEplThunderBehaviorTask *a0);
@@ -1009,7 +1011,7 @@ void gfdThJobEPLPolygonTrackReleaseJobData(void *pJobData);
 void gfdEPLTrackCalcVerticesSquare(gfdEplMatrixIn *a0, gfdEPLTrackBasis *a1, gfdEPLTrackSquareParam *a2, gfdEPLVector3 *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 void gfdEPLTrackCalcVerticesOblong(gfdEplMatrixIn *a0, gfdEPLTrackBasis *a1, gfdEPLTrackOblongParam *a2, gfdEPLVector3 *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 s64 gfdThJobEPLPolygonWindBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygonWind *a1, long double a2);
-void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEPLPolygonWind *pPolyWind);
+void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *pJob, gfdEPLPolygonWind *pPolyWind);
 s64 gfdThJobEPLPolygonWindCreateJobData(void);
 void gfdThJobEPLPolygonWindReleaseJobData(void);
 void gfdThJobEPLPolygonBoardSquareBehaviorUpdate(gfdThJobEmitterTick *a1);
@@ -1023,7 +1025,7 @@ s64 gfdThJobEPLPolygonBoardOblongGeometryEPTUpdate(gfdThJobEplBoardGeometryRef *
 s64 gfdThJobEPLPolygonBoardSquareGeometryEPTUpdate(gfdThJobEplBoardGeometryRef *a0) HIDDEN;
 s32 gfdThJobEPLParticleInitVelocity(gfdThJobEplParticleVelocityState *a0, s32 a1, s32 a2, f32 a3, f32 a4);
 void gfdThJobMaterialUpdate(gfdJobWork *pWork, gfdGeometry *pGeometry);
-void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1);
+void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource);
 void *gfdThJobGeometryCreateJobData(gfdGeometry *pGeometry);
 void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc);
 s64 *gfdThJobMaterialPacketMake(s64 *a0);

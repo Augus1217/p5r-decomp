@@ -110,7 +110,8 @@ typedef struct btlResultWork_tag
     s32 scoreSecond; ///< 0xD4
     s32 scoreThird; ///< 0xD8
     s32 scoreFourth; ///< 0xDC
-    u8 unke0[9]; ///< 0xE0
+    s64 pMsgWork; ///< 0xE0
+    u8 msgId; ///< 0xE8
     u8 bFinished; ///< 0xE9
     u8 unkea[6]; ///< 0xEA
     s32 resultCount; ///< 0xF0
@@ -156,7 +157,8 @@ OFFSET_ASSERT(btlResultWork_t, scoreFirst, 208);
 OFFSET_ASSERT(btlResultWork_t, scoreSecond, 212);
 OFFSET_ASSERT(btlResultWork_t, scoreThird, 216);
 OFFSET_ASSERT(btlResultWork_t, scoreFourth, 220);
-OFFSET_ASSERT(btlResultWork_t, unke0, 224);
+OFFSET_ASSERT(btlResultWork_t, pMsgWork, 224);
+OFFSET_ASSERT(btlResultWork_t, msgId, 232);
 OFFSET_ASSERT(btlResultWork_t, bFinished, 233);
 OFFSET_ASSERT(btlResultWork_t, unkea, 234);
 OFFSET_ASSERT(btlResultWork_t, resultCount, 240);

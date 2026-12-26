@@ -297,7 +297,7 @@ s32 fclCmbModelCheckReady(fclStateRef *pStateRef);
 s64 fclCmbFlagResultGet(fclMeshRef *a0);
 s32 fclCmbModelGetParam(fclPersonaRef *pPersonaRef);
 s64 fclCmbModelPlay(fclTargetRef *a0, u64 a1, _VmathVector3 *a2, _VmathVector3 *a3, _VmathQuat *a4);
-void fclCmbModelAttach(fclCmbModelTaskRef *a0, u32 a1);
+void fclCmbModelAttach(fclCmbModelTaskRef *pTaskRef, u32 renderStateId);
 s64 fclCmbModelDetach(gfdTask *a0);
 s64 fclCmbModelUpdate(gfdTask *a1, f32 a2) HIDDEN;
 s64 fclCmbModelDestroy(gfdTask *a0) HIDDEN;

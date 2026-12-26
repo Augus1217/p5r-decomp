@@ -4353,13 +4353,13 @@ OFFSET_ASSERT(fldPanelMmtMapWork, unk2f18, 12064);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 fldPanelMmtMapUpdate(gfdTask *a0);
+s32 fldPanelMmtMapUpdate(gfdTask *pTask);
 void fldPanelMmtMapInit(fldPanelMmtMapWork *a0);
 s64 fldPanelMmtMapUpdateInit(gfdTask *a0);
-s32 fldLocalCheckMapReady(gfdTask *a1);
+s32 fldLocalCheckMapReady(gfdTask *pTask);
 s64 fldLocalEndMapEffect(gfdTask *a0);
 void fldMmtMapInitEndEffect(fldLocalMapEndWork *a0);
-s32 fldMmtMapCheckEndReady(gfdTask *a0);
+s32 fldMmtMapCheckEndReady(gfdTask *pTask);
 s64 fldMmtMapEnd(gfdTask *a0);
 gfdTask *fldPanelMementosMapGetTask(u64 a0);
 s32 fldPanelMementosExists(void);
@@ -4385,7 +4385,7 @@ void fldPanelMmtMapUpdateEnvFade(fldPanelMmtMapMain *a0);
 s32 fldPanelIconGetSpriteNo(s64 a1);
 void fldPanelMmtMapSelectCameraPreset(fldPanelMmtMapMain *a0, char a1);
 s32 fldPanelMmtMapCheckRangeQuestDone(void);
-void fldPanelMmtMapStartCameraDrift(fldPanelMmtMapMain *a0, char a1);
+void fldPanelMmtMapStartCameraDrift(fldPanelMmtMapMain *pMain, char bRandom);
 s32 fldATDngCheckAreaOpen(s64 a1);
 void fldPanelMmtMapSpriteInitParticles(fldPanelMmtMapSprite *a0);
 void fldPanelMmtMapSetFloorCellsLow(s64 a1, s64 a2, s64 a3);

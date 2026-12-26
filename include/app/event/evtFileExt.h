@@ -48,7 +48,7 @@ OFFSET_ASSERT(evtModelRotateCommonWork, pParam, 56);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtFileParamInit_MODEL_ROTATE(evtFileWork_s *a_hFile, evtModelRotateCommonWork *a1);
+void evtFileParamInit_MODEL_ROTATE(evtFileWork_s *a_hFile, evtModelRotateCommonWork *pWork);
 #ifdef __cplusplus
 }
 #endif

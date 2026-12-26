@@ -4870,7 +4870,7 @@ struct gfdTask_tag_48_t_410_t
     u8 unk10[8]; ///< 0x10
     s16 auxFlags; ///< 0x18
     u8 unk1a[38]; ///< 0x1A
-    s64 unk40; ///< 0x40
+    fldPCDHandle_t *unk40; ///< 0x40
 };
 SIZE_ASSERT(gfdTask_tag_48_t_410_t, 72);
 OFFSET_ASSERT(gfdTask_tag_48_t_410_t, unk0, 0);

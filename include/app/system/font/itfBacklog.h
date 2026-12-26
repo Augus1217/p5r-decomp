@@ -119,7 +119,7 @@ OFFSET_ASSERT(itfBacklogArrowEntry, unk30, 48);
 typedef struct itfBacklogCreateExtra_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pOffset; ///< 0x48
+    itfBacklogDrawTaskState *pOffset; ///< 0x48
 } itfBacklogCreateExtra;
 SIZE_ASSERT(itfBacklogCreateExtra, 80);
 OFFSET_ASSERT(itfBacklogCreateExtra, unk0, 0);
@@ -180,7 +180,8 @@ typedef struct itfBacklogDrawTaskState_tag
     f32 timer; ///< 0x10
     u8 unk14[8]; ///< 0x14
     s32 itemIdx; ///< 0x1C
-    u8 unk20[24]; ///< 0x20
+    u8 unk20[20]; ///< 0x20
+    f32 posX; ///< 0x34
     f32 posY; ///< 0x38
     u8 unk3c[4]; ///< 0x3C
     f32 scrollY; ///< 0x40
@@ -213,6 +214,7 @@ OFFSET_ASSERT(itfBacklogDrawTaskState, timer, 16);
 OFFSET_ASSERT(itfBacklogDrawTaskState, unk14, 20);
 OFFSET_ASSERT(itfBacklogDrawTaskState, itemIdx, 28);
 OFFSET_ASSERT(itfBacklogDrawTaskState, unk20, 32);
+OFFSET_ASSERT(itfBacklogDrawTaskState, posX, 52);
 OFFSET_ASSERT(itfBacklogDrawTaskState, posY, 56);
 OFFSET_ASSERT(itfBacklogDrawTaskState, unk3c, 60);
 OFFSET_ASSERT(itfBacklogDrawTaskState, scrollY, 64);
@@ -520,7 +522,9 @@ typedef struct itfBacklogListParam_tag
     u8 unk134[4]; ///< 0x134
     f32 scale; ///< 0x138
     f32 maxValue; ///< 0x13C
-    u8 unk140[12]; ///< 0x140
+    u8 unk140[4]; ///< 0x140
+    s32 active; ///< 0x144
+    u8 unk148[4]; ///< 0x148
     f32 progress; ///< 0x14C
     u8 unk150[8]; ///< 0x150
     s32 modeFlags; ///< 0x158
@@ -558,6 +562,8 @@ OFFSET_ASSERT(itfBacklogListParam, unk134, 308);
 OFFSET_ASSERT(itfBacklogListParam, scale, 312);
 OFFSET_ASSERT(itfBacklogListParam, maxValue, 316);
 OFFSET_ASSERT(itfBacklogListParam, unk140, 320);
+OFFSET_ASSERT(itfBacklogListParam, active, 324);
+OFFSET_ASSERT(itfBacklogListParam, unk148, 328);
 OFFSET_ASSERT(itfBacklogListParam, progress, 332);
 OFFSET_ASSERT(itfBacklogListParam, unk150, 336);
 OFFSET_ASSERT(itfBacklogListParam, modeFlags, 344);

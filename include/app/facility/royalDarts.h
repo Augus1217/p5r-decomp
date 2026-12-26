@@ -456,10 +456,10 @@ OFFSET_ASSERT(fclDartsMainState, unk1fe8, 8168);
 OFFSET_ASSERT(fclDartsMainState, hudRot, 8184);
 OFFSET_ASSERT(fclDartsMainState, unk1ffc, 8188);
 
-/// Size 0x2000.
-typedef struct fclDartsMain_tag
+/// Size 0x1FFC.
+typedef struct PACKED fclDartsMain_tag
 {
-    s32 unk0; ///< 0x0
+    s32 state; ///< 0x0
     s32 phase; ///< 0x4
     u8 unk8[36]; ///< 0x8
     s32 unk2c; ///< 0x2C
@@ -851,10 +851,9 @@ typedef struct fclDartsMain_tag
     f32 unk1fe4; ///< 0x1FE4
     u8 unk1fe8[16]; ///< 0x1FE8
     f32 unk1ff8; ///< 0x1FF8
-    u8 pad_1ffc[4]; ///< 0x1FFC
 } fclDartsMain;
-SIZE_ASSERT(fclDartsMain, 8192);
-OFFSET_ASSERT(fclDartsMain, unk0, 0);
+SIZE_ASSERT(fclDartsMain, 8188);
+OFFSET_ASSERT(fclDartsMain, state, 0);
 OFFSET_ASSERT(fclDartsMain, phase, 4);
 OFFSET_ASSERT(fclDartsMain, unk8, 8);
 OFFSET_ASSERT(fclDartsMain, unk2c, 44);
@@ -1917,19 +1916,18 @@ SIZE_ASSERT(sndPtrTableWork, 280496);
 OFFSET_ASSERT(sndPtrTableWork, unk0, 0);
 OFFSET_ASSERT(sndPtrTableWork, pSet, 280488);
 
-/// Size 0x18.
-typedef struct subDartsIrisView_tag
+/// Size 0x15.
+typedef struct PACKED subDartsIrisView_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 state; ///< 0x0
     s32 mode; ///< 0x4
     u8 unk8[4]; ///< 0x8
     f32 progress; ///< 0xC
     f32 timer; ///< 0x10
     u8 alpha; ///< 0x14
-    u8 pad_15[3]; ///< 0x15
 } subDartsIrisView;
-SIZE_ASSERT(subDartsIrisView, 24);
-OFFSET_ASSERT(subDartsIrisView, unk0, 0);
+SIZE_ASSERT(subDartsIrisView, 21);
+OFFSET_ASSERT(subDartsIrisView, state, 0);
 OFFSET_ASSERT(subDartsIrisView, mode, 4);
 OFFSET_ASSERT(subDartsIrisView, unk8, 8);
 OFFSET_ASSERT(subDartsIrisView, progress, 12);
@@ -2119,8 +2117,8 @@ s64 subDartsWipeStartTaskUpdate(gfdTask *a0) HIDDEN;
 s64 subDartsIrisTaskDestroy(gfdTask *a0) HIDDEN;
 s64 subDartsIrisTaskUpdate(gfdTask *a1) HIDDEN;
 s64 subDartsWorkFree(gfdTask *a0) HIDDEN;
-void subDartsWipeStartTaskCreate(s32 a0);
-gfdTask *subDartsWipeSetMode(s32 a0);
+void subDartsWipeStartTaskCreate(s32 mode);
+gfdTask *subDartsWipeSetMode(s32 mode);
 s32 subDartsWipeFinished(void);
 gfdTask *subDartsWipeRequestEnd(void);
 s32 subDartsWipeIsFinished(void);

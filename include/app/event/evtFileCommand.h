@@ -341,7 +341,7 @@ OFFSET_ASSERT(evtParamStoreValues, index, 12);
 extern "C" {
 #endif
 s64 evtFileCommandReadSlotParam(evtCmdWork *a0, void *a1, s64 a2);
-void evtMiscWriteMoveTarget(void *a0, evtMiscMoveTargetParam *a1, u8 a2);
+void evtMiscWriteMoveTarget(void *pBuffer, evtMiscMoveTargetParam *pParam, u8 endianType);
 gfdTask *evtFileCreateModelTask(evtFileModelTaskArg *a0);
 bool evtFileCheckModelTaskExist(evtFileCheckModelArg *pFileCheckModelArg);
 s64 evtFileResetModelTask(evtFileModelTaskArg *a0);
@@ -355,7 +355,7 @@ void evtFileCommandWriteFloatParam(void *pBuffer, evtFloatWriteParam *pFloatWrit
 s64 evtFileAlertEffUpdate(evtFileTaskContext *a0);
 void evtFileCommandResetFlagParam(s64 a0, evtCmdWork *a1);
 s64 evtFileCommandReadFlagParam(evtCmdWork *a0, void *a1, s64 a2);
-void evtMiscWriteGameRecord(void *a0, evtMiscGameRecordParam *a1, u8 a2);
+void evtMiscWriteGameRecord(void *pBuffer, evtMiscGameRecordParam *pParam, u8 endianType);
 s64 evtFileUpdateSlotList(evtFileModelTaskArg *a0);
 void evtFileCommandResetIdParam(s64 a0, evtCmdWork *pWork);
 s64 evtFileCommandReadIdParam(evtCmdWork *a0, void *a1, s64 a2);

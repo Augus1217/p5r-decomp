@@ -175,7 +175,7 @@ typedef struct fldCameraFollowWork_tag
     s32 preset; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
     s32 frameCount; ///< 0x20
-    u8 unk24[4]; ///< 0x24
+    s32 lockDelay; ///< 0x24
     f32 rateScale; ///< 0x28
     u8 unk2c[4]; ///< 0x2C
     f32 baseDist; ///< 0x30
@@ -273,7 +273,8 @@ typedef struct fldCameraFollowWork_tag
     f32 speedLimit; ///< 0x1BC
     f32 slideSpeed; ///< 0x1C0
     _C3AD596546F8B2B617B3DDAC6587CCD2 yawDelta; ///< 0x1C4
-    u8 unk1c8[8]; ///< 0x1C8
+    u8 unk1c8[4]; ///< 0x1C8
+    f32 ctrlRate; ///< 0x1CC
     s32 setId; ///< 0x1D0
     u8 unk1d4[4]; ///< 0x1D4
     f32 fovSpeed; ///< 0x1D8
@@ -287,7 +288,10 @@ typedef struct fldCameraFollowWork_tag
     f32 shakeAmp; ///< 0x1FC
     f32 shakeTgt; ///< 0x200
     f32 shakeCur; ///< 0x204
-    u8 unk208[16]; ///< 0x208
+    s32 swingIdx; ///< 0x208
+    f32 swingDuration; ///< 0x20C
+    s32 swingFrameBegin; ///< 0x210
+    s32 swingFrameEnd; ///< 0x214
     f32 vertTgt; ///< 0x218
     f32 vertCur; ///< 0x21C
     f32 vertBase; ///< 0x220
@@ -429,7 +433,7 @@ OFFSET_ASSERT(fldCameraFollowWork, prevMode, 20);
 OFFSET_ASSERT(fldCameraFollowWork, preset, 24);
 OFFSET_ASSERT(fldCameraFollowWork, unk1c, 28);
 OFFSET_ASSERT(fldCameraFollowWork, frameCount, 32);
-OFFSET_ASSERT(fldCameraFollowWork, unk24, 36);
+OFFSET_ASSERT(fldCameraFollowWork, lockDelay, 36);
 OFFSET_ASSERT(fldCameraFollowWork, rateScale, 40);
 OFFSET_ASSERT(fldCameraFollowWork, unk2c, 44);
 OFFSET_ASSERT(fldCameraFollowWork, baseDist, 48);
@@ -528,6 +532,7 @@ OFFSET_ASSERT(fldCameraFollowWork, speedLimit, 444);
 OFFSET_ASSERT(fldCameraFollowWork, slideSpeed, 448);
 OFFSET_ASSERT(fldCameraFollowWork, yawDelta, 452);
 OFFSET_ASSERT(fldCameraFollowWork, unk1c8, 456);
+OFFSET_ASSERT(fldCameraFollowWork, ctrlRate, 460);
 OFFSET_ASSERT(fldCameraFollowWork, setId, 464);
 OFFSET_ASSERT(fldCameraFollowWork, unk1d4, 468);
 OFFSET_ASSERT(fldCameraFollowWork, fovSpeed, 472);
@@ -541,7 +546,10 @@ OFFSET_ASSERT(fldCameraFollowWork, shakeDur, 504);
 OFFSET_ASSERT(fldCameraFollowWork, shakeAmp, 508);
 OFFSET_ASSERT(fldCameraFollowWork, shakeTgt, 512);
 OFFSET_ASSERT(fldCameraFollowWork, shakeCur, 516);
-OFFSET_ASSERT(fldCameraFollowWork, unk208, 520);
+OFFSET_ASSERT(fldCameraFollowWork, swingIdx, 520);
+OFFSET_ASSERT(fldCameraFollowWork, swingDuration, 524);
+OFFSET_ASSERT(fldCameraFollowWork, swingFrameBegin, 528);
+OFFSET_ASSERT(fldCameraFollowWork, swingFrameEnd, 532);
 OFFSET_ASSERT(fldCameraFollowWork, vertTgt, 536);
 OFFSET_ASSERT(fldCameraFollowWork, vertCur, 540);
 OFFSET_ASSERT(fldCameraFollowWork, vertBase, 544);

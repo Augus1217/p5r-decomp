@@ -10706,6 +10706,7 @@ typedef struct fldNpcLoadRequest_tag fldNpcLoadRequest;
 typedef struct fldNpcMoveState_tag fldNpcMoveState;
 typedef struct fldNpcPack_tag fldNpcPack_t;
 typedef struct fldNpcPosOwner_tag fldNpcPosOwner;
+typedef struct fldNpcPosState_tag fldNpcPosState;
 typedef struct fldNpcPos_tag fldNpcPos;
 typedef struct fldNpcRef_tag fldNpcRef;
 typedef struct fldNpcRequest_tag fldNpcRequest;

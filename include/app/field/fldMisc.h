@@ -507,7 +507,7 @@ f32 fldCalcRateDec(f32 prog, f32 start, f32 end);
 f32 fldCalcRateSigmoid(f32 prog, f32 start, f32 end);
 f32 fldCalcRateWave(f32 prog, f32 start, f32 end);
 f32 fldCalcRateQuintic(f32 prog, f32 start, f32 end);
-f32 fldMiscNop(f32 a0, f32 a1);
+f32 fldMiscNop(f32 rate, f32 deltaTime);
 fldVec2Out *fldVec2Normalize(fldVec2Out *pOut, fldVec2 *pIn);
 long double fldVec3Normalize(_VmathVector3 *a0, _VmathVector3 *a1);
 void fldQuatMakeRotationArc(_VmathQuat *pQuat, _VmathVector3 *pVecA, _VmathVector3 *pVecB);

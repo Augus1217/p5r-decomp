@@ -103,8 +103,7 @@ public:
     u8 m_unk8[33]; ///< 0x8
     u8 m_bDirty; ///< 0x29
     u8 m_unk2a[6]; ///< 0x2A
-    s64 m_pHead; ///< 0x30
-    s64 m_pTail; ///< 0x38
+    needleResource *m_pBackBuffer[2]; ///< 0x30
     s64 m_pFree; ///< 0x40
     s64 m_pUsed; ///< 0x48
     u8 m_unk50[8]; ///< 0x50
@@ -115,8 +114,7 @@ public:
     u8 m_unk690[16]; ///< 0x690
     nn::gfx::detail::SemaphoreImpl<> m_Semaphore; ///< 0x6A0
     u8 m_unk6f8[88]; ///< 0x6F8
-    s64 m_pPending; ///< 0x750
-    s64 m_pGarbage; ///< 0x758
+    needleResource *m_pScanBuffer[2]; ///< 0x750
 
     virtual void DeviceEnd();
     virtual s64 DeviceIsEnabled();
@@ -128,8 +126,7 @@ SIZE_ASSERT(hh::needle::Rsdx11SwapChain, 1888);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_unk8, 8);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_bDirty, 41);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_unk2a, 42);
-OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pHead, 48);
-OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pTail, 56);
+OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pBackBuffer, 48);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pFree, 64);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pUsed, 72);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_unk50, 80);
@@ -140,8 +137,7 @@ OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pLayer, 1672);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_unk690, 1680);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_Semaphore, 1696);
 OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_unk6f8, 1784);
-OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pPending, 1872);
-OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pGarbage, 1880);
+OFFSET_ASSERT(hh::needle::Rsdx11SwapChain, m_pScanBuffer, 1872);
 
 namespace hh { namespace needle { 
 /// Size 0x8.
