@@ -235,12 +235,13 @@ INCLUDE_ASM(fldPanelRoadMapMask);
 
 #endif
 
-gfdTask *fldPanelRoadmapMaskSetClipRadius(gfdTask *result, f32 a1)
+gfdTask *fldPanelRoadmapMaskSetClipRadius(gfdTask *pTask, f32 radius)
 {
-    if (result != NULL) {
-        *(f32 *)&result->workData->lifeTime = a1;
+    if (pTask != NULL) {
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        *(f32 *)&pWorkData->lifeTime = radius;
     }
-    return result;
+    return pTask;
 }
 
 gfdTask *fldPanelRoadmapMaskSetClipCenter(gfdTask *result, u32 *pClipCenter)

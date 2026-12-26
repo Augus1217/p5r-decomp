@@ -262,7 +262,8 @@ s32 fldBGObjFridgeCheckOpenEnd(gfdTask *pTask)
 
     if (fldLocalCheckTaskRun((gfdTask *)workData->pWindow, (u64)workData->pSound) & 1)
     {
-        return (((gfdTask *)workData->pWindow)->workData->unk650[2] >> 4) & 1;
+        gfdTask_tag_48_t *pWindowData = ((gfdTask *)workData->pWindow)->workData;
+        return (pWindowData->unk650[2] >> 4) & 1;
     }
     else
     {
