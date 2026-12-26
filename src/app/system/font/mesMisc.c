@@ -201,26 +201,11 @@ s32 mesMiscRequestSelectState(u8 slot, s32 selectArg)
 }
 
 INCLUDE_ASM(mesMiscRequestSelectAndStart);
-#ifdef NON_MATCHING
-// 7/8 words differ
 s32 mesStartSelMessage(s32 SelMsgNo)
 {
     return mesSetMessageInvalid(&mesMiscWork.activeIndex, SelMsgNo);
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/8 words differ
-s32 mesStartSelMessage(s32 SelMsgNo)
-{
-    return (s32)mesSetMessageInvalid(&mesMiscWork.activeIndex, SelMsgNo);
-}
-
-#else
-INCLUDE_ASM(mesStartSelMessage);
-#endif
-
-#endif
 
 INCLUDE_ASM(mesSetMessageInvalid);
 INCLUDE_ASM(mesEndMessageExSetId);

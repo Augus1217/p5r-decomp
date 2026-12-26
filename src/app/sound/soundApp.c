@@ -226,15 +226,10 @@ bool soundAppPlayerGetTime(s32 groupId)
 INCLUDE_ASM(soundAppPlayerGetTime);
 #endif
 
-#ifdef NON_MATCHING
-// 1/4 words differ
 void soundAppPlayerStartPrepare(s32 playerNum)
 {
     startPrepareSndMng(2, playerNum);
 }
-#else
-INCLUDE_ASM(soundAppPlayerStartPrepare);
-#endif
 
 void soundAppSetSelectorLabel(s32 a1, s32 a2)
 {

@@ -480,8 +480,6 @@ INCLUDE_ASM(fldPCReqLookAround);
 #endif
 
 INCLUDE_ASM(fldPCClearWalkLookAt);
-#ifdef NON_MATCHING
-// 5/6 words differ
 void fldPCSetGlimpse(fldPCGlimpse *a0, bool a1)
 {
     s32 flags = a0->flags & 0xFFFBFFFF;
@@ -492,9 +490,6 @@ void fldPCSetGlimpse(fldPCGlimpse *a0, bool a1)
     a0->flags = flags;
 }
 
-#else
-INCLUDE_ASM(fldPCSetGlimpse);
-#endif
 
 INCLUDE_ASM(fldPCSetCoverEnable);
 s32 fldPCIsFloating(fldPCFloatingState *a0)

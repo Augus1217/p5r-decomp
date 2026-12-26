@@ -103,8 +103,6 @@ void cmpPoolCopyEntries(cmpPool *a0, s64 a1, u32 a2, u32 a3)
     }
 }
 
-#ifdef NON_MATCHING
-// 1/20 words differ
 cmpBuffers *cmpBuffersCreate(s32 count)
 {
     cmpEntry *pEntry = (cmpEntry *)gfdMemAllocCore(sizeof(cmpEntry));
@@ -113,9 +111,6 @@ cmpBuffers *cmpBuffersCreate(s32 count)
     pEntry->count = count * 4;
     return (cmpBuffers *)pEntry;
 }
-#else
-INCLUDE_ASM(cmpBuffersCreate);
-#endif
 
 void cmpBuffersDestroy(cmpBuffers *buffers)
 {

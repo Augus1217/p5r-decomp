@@ -10,8 +10,6 @@
 INCLUDE_ASM(fldPanelRoadmapWindowIsFadeDone);
 INCLUDE_ASM(fldPanelRoadmapWindowIsReady);
 INCLUDE_ASM(fldPanelWindowReset);
-#ifdef NON_MATCHING
-// 22/48 words differ
 void fldPanelRoadmapWindowInit(gfdTask *task)
 {
     u8 envNow[864];
@@ -36,37 +34,6 @@ void fldPanelRoadmapWindowInit(gfdTask *task)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 22/48 words differ
-void fldPanelRoadmapWindowInit(gfdTask *task)
-{
-    u8 envNow[864];
-    u8 envSrc[864];
-    gfdTask_tag_48_t *work;
-
-    if (task->name.flags & 0x100) {
-        return;
-    }
-    if (task->name.flags & 0x4000) {
-        task->name.flags &= ~0x4000;
-    }
-    if (fldLocalGetFieldTask()) {
-        work = fldLocalGetFieldTask()->workData;
-        fldLocalCopyEnvParam((gfdTask *)work->pCallback, envSrc);
-        fldEnvGetNowParam((gfdTask *)work->pCallback, envNow);
-        gfdDevMemCopy(envNow + 748, envSrc + 748, 28);
-        fldEnvReqChange((gfdTask *)work->pCallback, (u64)envNow, 0, 0.0f);
-        appResrcFieldMngSetNpcFrequency((appResrcUnit *)work, 1.0f);
-    }
-    fldMainSceneVisible(1);
-    task->name.flags |= 0x100;
-}
-#else
-INCLUDE_ASM(fldPanelRoadmapWindowInit);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldPanelRoadmapWindowIsAnimDone);
 INCLUDE_ASM(fldPanelRoadmapDrawWindowPanel);

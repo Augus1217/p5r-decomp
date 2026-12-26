@@ -27,8 +27,6 @@ void fldLocalCopyEnvParam(gfdTask *pTask, void *pOut)
     gfdDevMemCopy(pOut, &pTask->workData[2].party.unk130[96], 864);
 }
 
-#ifdef NON_MATCHING
-// 6/11 words differ
 void fldEnvSetMonotone(gfdTask *id, bool flag)
 {
     fldEnvStateSlot *slot = &id->workData[2].envTween;
@@ -48,34 +46,6 @@ void fldEnvSetMonotone(gfdTask *id, bool flag)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/16 words differ
-void fldEnvSetMonotone(gfdTask *id, bool flag)
-{
-    fldEnvStateSlot *slot = &id->workData[2].envTween;
-    s16 flags = slot->flags;
-
-    if ((flags & 0x10) == 0)
-    {
-        s16 bit;
-
-        if (flag & 1)
-        {
-            bit = 2;
-        }
-        else
-        {
-            bit = 0;
-        }
-        slot->flags = (flags & ~2) | bit;
-    }
-}
-#else
-INCLUDE_ASM(fldEnvSetMonotone);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldMainSetSearchEffect);
 s32 fldEnvCheckMonotone(gfdTask *a1)
