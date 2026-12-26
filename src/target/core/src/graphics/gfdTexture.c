@@ -39,7 +39,7 @@ gfdTexture *gfdTextureClone(gfdTexture *pSrc)
     return pSrc;
 }
 
-char gfdTextureCheckPrepared(gfdTexture *pTexture)
+bool gfdTextureCheckPrepared(gfdTexture *pTexture)
 {
     return pTexture->dirty >= 0;
 }

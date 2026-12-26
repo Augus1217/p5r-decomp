@@ -51,7 +51,7 @@ s32 gfdThreadJoin(nn::os::ThreadType *thread);
 #else
 s32 gfdThreadJoin(void *thread);
 #endif
-s64 gfdThreadSetProcessor(s64 a1, s64 a2);
+void gfdThreadSetProcessor(gfdThreadState *pThread, u32 coreMask);
 void gfdSleep(s32 us);
 void gfdYield(void);
 s32 gfdIsMainThread(void);

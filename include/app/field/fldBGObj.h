@@ -635,7 +635,7 @@ s32 fldBGObjSchRollItems(gfdTask *a1, s64 a2, u32 a3, u32 a4, u32 a5);
 s64 fldBGObjGetSchObjEnemy(gfdTask *a1, fldBGObjSchResult *a2);
 void fldBGObjSetSchParam(s64 a0, fldBGObjSchSetupArg *a1, s16 a2, s32 a3, u32 *a4);
 s64 fldBGObjGetSchObjCoin(gfdTask *a1, u32 *a2);
-u16 *fldBGObjGetSchFixItem(fldBGObjFixItem *a0, u32 a1);
+void fldBGObjGetSchFixItem(fldBGObjFixItem *pFixItem, u32 fieldId);
 void fldBGObjSetFixItem(fldBGObjFixItem *pFixItem, u32 itemId, s32 count, char itemKind);
 bool fldBGObjIsTBox(u64 *obj);
 s32 fldBGObjCalcDoorPose(gfdTask *a0, appResrcUnit *a1, _VmathVector3 *a2, f32 *a3, char a4);

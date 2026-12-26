@@ -13,7 +13,7 @@ public:
 
     virtual ~Texture();
     static gfw::Texture *Create(u32 width, u32 height, u32 format);
-    char IsReady() const;
+    bool IsReady() const;
     void SetFilter(u8 min, u8 mag);
     void SetWrap(u8 s, u8 t);
 };

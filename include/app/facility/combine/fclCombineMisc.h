@@ -291,7 +291,7 @@ datPersonaTable *fclCmbMisc_GetFormat(s16 id);
 s32 fclCmbMisc_GetHighSpread(fclHighSpread_s *pHighSpread, s32 type, s32 index, fclCmbPersonaRefTable *a3);
 s32 fclCmbMisc_ChkCombineLift(u16 PersonaID);
 void fclCmbMiscSetHighSpreadArg(fclCmbHighSpreadList *a0, s64 a1);
-s32 cmmCreate(s64 a1, s64 a2);
+u16 cmmCreate(u32 a, u32 b);
 s32 fclCmbMiscGetBonusExp(void);
 s32 fclCmbMiscGetCombineExp(s32 a1, u32 a2, u32 *a3);
 s32 fclCmbMiscGetExpRate(s64 a1, s64 a2);

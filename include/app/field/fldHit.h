@@ -126,14 +126,6 @@ OFFSET_ASSERT(fldCPosObj_t, transExtra, 44);
 OFFSET_ASSERT(fldCPosObj_t, unk30, 48);
 OFFSET_ASSERT(fldCPosObj_t, pNodeHolder, 56);
 
-/// Size 0x4.
-typedef struct fldEditObjId_tag
-{
-    s32 id; ///< 0x0
-} fldEditObjId;
-SIZE_ASSERT(fldEditObjId, 4);
-OFFSET_ASSERT(fldEditObjId, id, 0);
-
 /// Size 0x40.
 typedef struct fldEditObj_tag
 {
@@ -742,42 +734,6 @@ OFFSET_ASSERT(fldHitList, num, 0);
 OFFSET_ASSERT(fldHitList, unk4, 4);
 OFFSET_ASSERT(fldHitList, pEntries, 8);
 
-/// Size 0x3C.
-typedef struct fldHitMatrix_tag
-{
-    f32 xAxisX; ///< 0x0
-    f32 xAxisY; ///< 0x4
-    f32 xAxisZ; ///< 0x8
-    u8 unkc[4]; ///< 0xC
-    f32 yAxisX; ///< 0x10
-    f32 yAxisY; ///< 0x14
-    f32 yAxisZ; ///< 0x18
-    u8 unk1c[4]; ///< 0x1C
-    f32 zAxisX; ///< 0x20
-    f32 zAxisY; ///< 0x24
-    f32 zAxisZ; ///< 0x28
-    u8 unk2c[4]; ///< 0x2C
-    f32 transX; ///< 0x30
-    f32 transY; ///< 0x34
-    f32 transZ; ///< 0x38
-} fldHitMatrix;
-SIZE_ASSERT(fldHitMatrix, 60);
-OFFSET_ASSERT(fldHitMatrix, xAxisX, 0);
-OFFSET_ASSERT(fldHitMatrix, xAxisY, 4);
-OFFSET_ASSERT(fldHitMatrix, xAxisZ, 8);
-OFFSET_ASSERT(fldHitMatrix, unkc, 12);
-OFFSET_ASSERT(fldHitMatrix, yAxisX, 16);
-OFFSET_ASSERT(fldHitMatrix, yAxisY, 20);
-OFFSET_ASSERT(fldHitMatrix, yAxisZ, 24);
-OFFSET_ASSERT(fldHitMatrix, unk1c, 28);
-OFFSET_ASSERT(fldHitMatrix, zAxisX, 32);
-OFFSET_ASSERT(fldHitMatrix, zAxisY, 36);
-OFFSET_ASSERT(fldHitMatrix, zAxisZ, 40);
-OFFSET_ASSERT(fldHitMatrix, unk2c, 44);
-OFFSET_ASSERT(fldHitMatrix, transX, 48);
-OFFSET_ASSERT(fldHitMatrix, transY, 52);
-OFFSET_ASSERT(fldHitMatrix, transZ, 56);
-
 /// Size 0x138.
 typedef struct fldHitObject_tag
 {
@@ -1250,11 +1206,11 @@ fldEnmySpawn_t *fldEnmySpawnGet(void *pSpawn, u32 index);
 void fldEnmySpawnTransform(fldHitPosList *a0, _VmathMatrix4 *pTm);
 u32 fldEditObjectGetDataNum(u32 *pTable);
 fldEditObj_t *fldEditObjectGet(void *pObj, u32 index);
-void fldEditObjTransform(fldEditObjId *a0, _VmathMatrix4 *pTm);
+void fldEditObjTransform(u32 *pTable, _VmathMatrix4 *pTm);
 u32 fldCPosGetDataNum(u32 *pTable);
 fldCPos_t *fldCPosGet(void *pPos, u32 index);
 s32 fldHitFlagGet(s64 table, s64 index);
-bool fldHitCheckAttrFlag(s64 pAttrTbl, u32 index);
+bool fldHitCheckAttrFlag(void *pAttrTbl, u32 index);
 void fldCPosTransform(u32 *pTable, fldCPosMatrix *pMatrix);
 s32 fldHitGetFlagNumber(u32 *pTable, u8 flag, s32 *pNumber);
 u32 fldCPosObjectGetDataNum(u32 *pTable);
@@ -1284,7 +1240,7 @@ void fldLightPathTransform(void *pPath, _VmathMatrix4 *pTm);
 u32 fldHitGetDataHead(u32 *pTable);
 fldHitInfo_t *fldHitGetObjInfo(u32 *pList, u32 index);
 void fldGimmickObjectSetupCollis(fldGimmickObj_t *pObj);
-void fldHitVertexSetTransform(u32 *a0, fldHitMatrix *a1);
+void fldHitVertexSetTransform(u32 *pTable, _VmathMatrix4 *pTm);
 s64 fldHitTableEntryCheckFlag(s64 a1);
 char hitTableCheckFlag(fldHitTable_t *pTbl);
 fldHitCheck_point_ret_t *fldHitCheckPointList(u32 *a1, s64 a2, _VmathVector3 *a3, s64 a4, long double a5);
@@ -1313,10 +1269,10 @@ void fldHitSetCtrlClearIds(fldHitSetCtrl *a0);
 s64 fldHitSetCtrlKillTasks(fldHitSetCtrl *a0);
 s32 fldHitObjectAnimGetDefaultAnim(ResrcField_t *pRes, s32 mesh_idx, s32 major, s32 minor, s32 uid);
 s32 fldHitFloorCheck_point(fldHitField *a0, _VmathVector3 *a1);
-s32 fldHitFloorCheckPart_point(fldHitSet *a0, _VmathVector3 *a1);
+s32 fldHitFloorCheckPart_point(fldHitSet *pSet, _VmathVector3 *pPos);
 char fldHitActionCheckPart_point(fldHitSet *a0, _VmathVector3 *pPos, _VmathVector3 *pVec, fldHitRayResult *a3);
 u16 *fldHitVertexSetAdd(fldHitVertexSet *pSet, fldHitVertex *pSlots);
-s32 fldHitStateCheckPart_point(fldHitSet *a0, _VmathVector3 *a1);
+s32 fldHitStateCheckPart_point(fldHitSet *pSet, _VmathVector3 *pPos);
 char fldHitSwingObjCheckPart_point(fldHitSwingCtx *a0, _VmathVector3 *pPos, _VmathVector3 *pVec, fldHitSwingPart *a3);
 bool fldHitAnimCheckEnd(appResrcUnit **pUnit);
 s32 fldHitCheckLine(fldHitWork *a0, f32 *a1, f32 *a2, fldHitLineResult *a3, f32 a4);

@@ -133,7 +133,7 @@ gfdTexture *gfdTextureCreateBlank(u32 width, u32 height, u32 format, u32 flags);
 void gfdTextureReleaseInside(gfdName *texture);
 void gfdTextureRelease(gfdTexture *pTexture);
 gfdTexture *gfdTextureClone(gfdTexture *pSrc);
-char gfdTextureCheckPrepared(gfdTexture *pTexture);
+bool gfdTextureCheckPrepared(gfdTexture *pTexture);
 void gfdTextureSetFilter(gfdTexture *pTexture, u8 min, u8 mag);
 void gfdTextureGetFilter(gfdTextureSampler *pSampler, u8 *pMinFilter, u8 *pMagFilter);
 s64 gfdTextureGetFormatCode(gfdTextureRef *a0);

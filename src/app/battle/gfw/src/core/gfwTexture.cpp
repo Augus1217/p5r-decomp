@@ -58,7 +58,7 @@ gfw::Texture *gfw::Texture::Create(u32 width, u32 height, u32 format)
     return tex;
 }
 
-char gfw::Texture::IsReady() const
+bool gfw::Texture::IsReady() const
 {
     return gfdTextureCheckPrepared(*(gfdTexture **)m_unk8);
 }

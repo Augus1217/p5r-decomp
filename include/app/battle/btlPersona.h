@@ -263,7 +263,7 @@ extern "C" {
 s64 btlPersonaDeleteCreate(btlPersonaDeleteWork *a0, s32 a1);
 s64 btlResultPsOverflowStart2(gfdTask *a1, u32 a2);
 s64 stCombineTogetherMain(gfdTask *a1) HIDDEN;
-s32 btlPersonaDeleteIsDone(void);
+bool btlPersonaDeleteIsDone(void);
 s64 btlPersonaDeleteLoad(gfdTask *a1) HIDDEN;
 s64 btlSpriteTaskDestroy(gfdTask *a0) HIDDEN;
 s32 btlPersonaDeleteUpdate(btlPersonaDeleteUpdateWork *pWork);

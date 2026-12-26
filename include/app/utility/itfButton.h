@@ -87,6 +87,36 @@ OFFSET_ASSERT(appButtonResources, pPakSystem, 21840);
 OFFSET_ASSERT(appButtonResources, pPakTemp, 21848);
 OFFSET_ASSERT(appButtonResources, pPakExtra, 21856);
 
+/// Size 0x10.
+typedef struct fldIconEntryTail_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} fldIconEntryTail;
+SIZE_ASSERT(fldIconEntryTail, 16);
+OFFSET_ASSERT(fldIconEntryTail, unk0, 0);
+OFFSET_ASSERT(fldIconEntryTail, pNext, 8);
+
+/// Size 0x20.
+typedef struct fldIconEntry_tag
+{
+    fldIconEntryTail *pTail; ///< 0x0
+    f32 width; ///< 0x8
+    f32 height; ///< 0xC
+    u32 fileId; ///< 0x10
+    s32 spriteId; ///< 0x14
+    f32 pivotX; ///< 0x18
+    f32 pivotY; ///< 0x1C
+} fldIconEntry;
+SIZE_ASSERT(fldIconEntry, 32);
+OFFSET_ASSERT(fldIconEntry, pTail, 0);
+OFFSET_ASSERT(fldIconEntry, width, 8);
+OFFSET_ASSERT(fldIconEntry, height, 12);
+OFFSET_ASSERT(fldIconEntry, fileId, 16);
+OFFSET_ASSERT(fldIconEntry, spriteId, 20);
+OFFSET_ASSERT(fldIconEntry, pivotX, 24);
+OFFSET_ASSERT(fldIconEntry, pivotY, 28);
+
 /// Size 0xC8.
 typedef struct fldIconTextureRow_tag
 {

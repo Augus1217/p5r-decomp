@@ -314,7 +314,7 @@ fldCmnGetDngPack_ret_t *fldCmnGetDngPack(u16 major, u16 minor);
 u32 fldCmnGetTBoxFlag(u16 major, u16 minor, u16 index);
 s32 fldCmnGetTBoxNo(u16 major, u16 minor, u16 index, u16 no);
 u8 fldCmnGetTBoxType(u16 major, u16 minor, u16 index);
-fldFieldInfo *fldDataGetFieldInfo(s64 a0);
+fldFieldInfo *fldDataGetFieldInfo(u32 fieldId);
 void *fldGetSchObjTable(void);
 void *fldTBoxItemSlotGetEntry(u32 index);
 s64 fldNpcRefGetRandomEntry(void);
