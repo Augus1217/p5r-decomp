@@ -63,7 +63,7 @@ INCLUDE_ASM(fldOptionUpdateUnlockFlags);
 INCLUDE_ASM(royalMypalaceInfoUpdate);
 void subAwardAnnounceTaskExit(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *pWork = pTask->workData;
+    gfdTask_tag_48_t *pWork = static_cast<gfdTask_tag_48_t *>(pTask->workData);
     sprWork_s *pSprite = (sprWork_s *)pWork->pRes;
 
     if (pSprite) {
@@ -79,7 +79,8 @@ void subAwardAnnounceSetPause(void)
     gfdTask *task = gfdTaskFindByName("myp_award_announce");
 
     if (task && (gfdTaskExist(task) & 1)) {
-        *((u8 *)&task->workData->pLink + 4) = 1;
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(task->workData);
+        *((u8 *)&pWorkData->pLink + 4) = 1;
     }
 }
 
@@ -113,7 +114,8 @@ void subSetPausedFlag(void)
     if (subFieldTask) {
         found = gfdTaskExist(subFieldTask);
         if (found) {
-            subFieldTask->workData->unk134[2] = 1;
+            gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(subFieldTask->workData);
+            pWorkData->unk134[2] = 1;
         }
     }
 }
@@ -123,7 +125,8 @@ void subMarkTaskDone(void)
     gfdTask_tag_48_t *workData;
 
     if (subFieldTask && (gfdTaskExist(subFieldTask) & 1)) {
-        workData = subFieldTask->workData;
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(subFieldTask->workData);
+        workData = pWorkData;
         if (*(s32 *)&workData->flags == 5) {
             workData->unk134[1] = 1;
         }

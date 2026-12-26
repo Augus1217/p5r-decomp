@@ -487,7 +487,8 @@ s32 fldClearDataCheckIsReady(fldClearDataCheckQuery *pQuery)
     }
     else
     {
-        pData = (s32 *)&gfdTaskFindByName("clearDataCheckSequencer")->workData->flags;
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(gfdTaskFindByName("clearDataCheckSequencer")->workData);
+        pData = (s32 *)&pWorkData->flags;
         if (pData)
         {
             return *pData == 13;

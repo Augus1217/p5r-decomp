@@ -553,7 +553,8 @@ s32 fldPCCheckAttackEff(gfdTask *pTask)
 INCLUDE_ASM(fldPCSetAttackPreEff);
 s32 fldPCCheckAttackPreEff(gfdTask *pTask)
 {
-    return (pTask->workData->pcFlags >> 1) & 1;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return (pWorkData->pcFlags >> 1) & 1;
 }
 
 INCLUDE_ASM(fldPCSetMeshAttach);
@@ -625,17 +626,20 @@ INCLUDE_ASM(fldPCChangeAttachMesh);
 INCLUDE_ASM(fldPCCheckApproachEnemy);
 f32 fldPCGetRateLinear(gfdTask *pTask)
 {
-    return fldCalcRateLinear(pTask->workData->rateFrom, 0.0f, pTask->workData->rateTo);
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return fldCalcRateLinear(pWorkData->rateFrom, 0.0f, pWorkData->rateTo);
 }
 
 s32 fldPCCheckLockFlag(gfdTask *pTask)
 {
-    return pTask->workData->sizePivot & 1;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return pWorkData->sizePivot & 1;
 }
 
 s32 fldPCCheckPauseFlag(gfdTask *pTask)
 {
-    return (pTask->workData->uiFlags >> 2) & 1;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return (pWorkData->uiFlags >> 2) & 1;
 }
 
 INCLUDE_ASM(fldPCClearPauseFlag);

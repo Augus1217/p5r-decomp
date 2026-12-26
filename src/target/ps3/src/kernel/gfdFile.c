@@ -4,6 +4,5 @@
 INCLUDE_ASM(gfdFileRead);
 INCLUDE_ASM(gfdFileWrite);
 INCLUDE_ASM(gfdFileGetSize);
-
 INCLUDE_ASM(gfdFileSeek);
 INCLUDE_ASM(gfdFileExistsPath);

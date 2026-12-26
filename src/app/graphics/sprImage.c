@@ -71,7 +71,8 @@ INCLUDE_ASM(sprImageJobRelease);
 
 utlListNodeWork_s *sprImageManagerGetNode(u32 id)
 {
-    utlListWork_s *list = (utlListWork_s *)gfdTaskFindByUID(sprImageManagerUid)->workData->flags;
+    gfdTask_tag_48_t *pWorkData = gfdTaskFindByUID(sprImageManagerUid)->workData;
+    utlListWork_s *list = (utlListWork_s *)pWorkData->flags;
     utlListNodeWork_s *node;
 
     if (id) {
@@ -95,7 +96,8 @@ utlListNodeWork_s *sprImageManagerGetNode(u32 id)
 
 utlListNodeWork_s *sprImageManagerGetTailNode(u32 id)
 {
-    utlListWork_s *list = (utlListWork_s *)gfdTaskFindByUID(sprImageManagerUid)->workData->flags;
+    gfdTask_tag_48_t *pWorkData = gfdTaskFindByUID(sprImageManagerUid)->workData;
+    utlListWork_s *list = (utlListWork_s *)pWorkData->flags;
     utlListNodeWork_s *node;
 
     if (id) {

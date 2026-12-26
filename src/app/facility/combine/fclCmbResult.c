@@ -78,7 +78,8 @@ INCLUDE_ASM(fclCmbRootCreateInputDokubou);
 INCLUDE_ASM(fclCmbRootCreateInputList);
 sub_96CE30_ret_t *fclCmbGetTaskWork(gfdTask *pTask)
 {
-    return (sub_96CE30_ret_t *)&pTask->workData->pNext;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return (sub_96CE30_ret_t *)&pWorkData->pNext;
 }
 
 INCLUDE_ASM(fclCombineSetWorkArgs);

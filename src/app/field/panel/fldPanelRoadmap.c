@@ -89,7 +89,8 @@ void fldPanelRoadmapDestroy(gfdTask *id)
 
 bool fldPanelRoadmapIsSyncDone(gfdTask *pTask)
 {
-    return (u32)(s64)pTask->workData->pRes > 4;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return (u32)(s64)pWorkData->pRes > 4;
 }
 
 s32 fldPanelRoadmapSyncSetupAll(gfdTask *pTask)

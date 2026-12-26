@@ -34,7 +34,8 @@ s64 fclScript_IMG_DELETE(void)
         }
         return 1;
     }
-    list = (utlListWork_s *)gfdTaskFindByUID(sprImageManagerUid)->workData->flags;
+    gfdTask_tag_48_t *pWorkData = gfdTaskFindByUID(sprImageManagerUid)->workData;
+    list = (utlListWork_s *)pWorkData->flags;
     if (id != 0) {
         node = (utlListNodeGetData_ret_t *)utlListGetNodeDataFromID(list, id);
         if (node == NULL) {
@@ -57,7 +58,8 @@ s64 fclScript_IMG_DELETE(void)
 s64 fclScript_IMG_LOAD_CALL(void)
 {
     s32 id = scrGetIntPara(0);
-    utlListWork_s *list = (utlListWork_s *)gfdTaskFindByUID(sprImageManagerUid)->workData->flags;
+    gfdTask_tag_48_t *pWorkData = gfdTaskFindByUID(sprImageManagerUid)->workData;
+    utlListWork_s *list = (utlListWork_s *)pWorkData->flags;
     utlListNodeGetData_ret_t *node;
 
     if (id != 0) {

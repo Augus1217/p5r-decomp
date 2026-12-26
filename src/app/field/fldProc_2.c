@@ -13,19 +13,22 @@
 INCLUDE_ASM(procSetPause);
 bool fldCheckExec(gfdTask *pTask)
 {
-    return pTask->workData[2].statusBits != 0;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return pWorkData[2].statusBits != 0;
 }
 
 INCLUDE_ASM(fldProcCheckEnd);
 INCLUDE_ASM(fldPanelDisableHide);
 bool fldCheckScnChangeReq(gfdTask *pTask)
 {
-    return pTask->workData[2].statusBits == 16;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return pWorkData[2].statusBits == 16;
 }
 
 s32 fldPCCheckSearchMode(gfdTask *pTask)
 {
-    u16 mode = pTask->workData[2].statusBits;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    u16 mode = pWorkData[2].statusBits;
 
     return mode != 0 && ((0x818000ULL >> mode) & 1);
 }

@@ -36,7 +36,8 @@ INCLUDE_ASM(fldEnemyClearEncountDisable);
 INCLUDE_ASM(fldEnemyClearEncountCheck);
 bool fldLocalCheckSkipFlag(gfdTask *a1)
 {
-    return (a1->workData[1].field_7cc0 >> 3) & 1;
+    gfdTask_tag_48_t *pWorkData = a1->workData;
+    return (pWorkData[1].field_7cc0 >> 3) & 1;
 }
 
 

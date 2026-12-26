@@ -7,7 +7,8 @@ INCLUDE_ASM(evtCharaCameraRequestSync);
 gfdTask *evtCharaCameraRequestInvalidSync(void)
 {
     gfdTask *task = gfdTaskFindByUID(s_TaskUID__evtCharaCamera);
-    task->workData->lineNum &= ~0x20000;
+    gfdTask_tag_48_t *pWorkData = task->workData;
+    pWorkData->lineNum &= ~0x20000;
     return task;
 }
 

@@ -116,12 +116,14 @@ INCLUDE_ASM(fldSetReportValue);
 INCLUDE_ASM(fldLatchUpdate);
 s32 fldTaskGetHighFlags(gfdTask *pTask)
 {
-    return ((u16 *)&pTask->workData->pList)[3];
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return ((u16 *)&pWorkData->pList)[3];
 }
 
 s32 fldTaskGetLastValue(gfdTask *pTask)
 {
-    return ((u16 *)&pTask->workData->pAnim)[0];
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return ((u16 *)&pWorkData->pAnim)[0];
 }
 
 #ifdef NON_MATCHING

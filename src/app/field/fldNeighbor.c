@@ -9,7 +9,8 @@ INCLUDE_ASM(setDestination);
 INCLUDE_ASM(fldNeighborMoveUpdate);
 void fldNeighborAnimUpdate(gfdTask *id, f32 deltaTime)
 {
-    fldUnitAnimUpdate((fldUnit_t *)&id->workData[1].unk7ccc[4], deltaTime);
+    gfdTask_tag_48_t *pWorkData = id->workData;
+    fldUnitAnimUpdate((fldUnit_t *)&pWorkData[1].unk7ccc[4], deltaTime);
 }
 
 INCLUDE_ASM(fldNeighborSetResrc);

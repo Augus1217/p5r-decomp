@@ -84,12 +84,14 @@ sub_677A50_ret_t *btlResultGetLvUpState(gfdTask *pTask)
 
 btlResultData_t *btlResultGetData(gfdTask *a_taskID)
 {
-    return &a_taskID->workData->field_e3c;
+    gfdTask_tag_48_t *pWorkData = a_taskID->workData;
+    return &pWorkData->field_e3c;
 }
 
 datPersonaWork *btlResultGetPersonaWork(gfdTask *pTask)
 {
-    return (datPersonaWork *)pTask->workData->pInfo->persona;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return (datPersonaWork *)pWorkData->pInfo->persona;
 }
 
 char btlResultGetMsgID(gfdTask *pTask)
@@ -114,13 +116,15 @@ sub_677AF0_ret_t *btlResultGetPlayerMesh(gfdTask *pTask, u32 index)
 INCLUDE_ASM(btlResultGetPartyMesh);
 gfdNode *btlResultGetPlayerNode(gfdTask *pTask, u32 index)
 {
-    sub_677AF0_ret_t **ppSlots = &pTask->workData->paramSlots[4];
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    sub_677AF0_ret_t **ppSlots = &pWorkData->paramSlots[4];
     return (gfdNode *)ppSlots[index];
 }
 
 gfdNode *btlResultGetPartyNode(gfdTask *pTask, u32 index)
 {
-    return pTask->workData->pTexNodes[index];
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return pWorkData->pTexNodes[index];
 }
 
 s64 btlResultGetBannerMesh(gfdTask *pTask)
@@ -195,20 +199,23 @@ INCLUDE_ASM(btlResultGetPrimHandleA);
 INCLUDE_ASM(btlResultGetPrimHandleB);
 sub_677C20_ret_t *btlResultGetModel(gfdTask *pTask, u32 index)
 {
-    sub_677C20_ret_t **ppModels = (sub_677C20_ret_t **)&pTask->workData->valueSlots[20];
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    sub_677C20_ret_t **ppModels = (sub_677C20_ret_t **)&pWorkData->valueSlots[20];
     return ppModels[index];
 }
 
 gfdNode *btlResultGetModelNode(gfdTask *pTask, u32 index)
 {
-    gfdNode **ppNodes = (gfdNode **)&pTask->workData->valueSlots[24];
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    gfdNode **ppNodes = (gfdNode **)&pWorkData->valueSlots[24];
     return ppNodes[index];
 }
 
 INCLUDE_ASM(btlResultLvUpSetFlag);
 s32 btlResultLvUpGetFlag(gfdTask *pTask)
 {
-    return *(u8 *)&pTask->workData->pAssistHandle;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return *(u8 *)&pWorkData->pAssistHandle;
 }
 
 #ifdef NON_MATCHING

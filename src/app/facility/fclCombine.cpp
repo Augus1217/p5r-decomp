@@ -47,7 +47,8 @@ u32 fclCmbMiscTestResultFlag(gfdTask *result, u32 mask)
 {
     if (result)
     {
-        return (u32)(u64)result->workData->pList & mask;
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(result->workData);
+        return (u32)(u64)pWorkData->pList & mask;
     }
     return 0;
 }

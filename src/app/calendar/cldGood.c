@@ -60,7 +60,8 @@ s32 cldGoodGaugeIsDone(void)
 {
     gfdTask *pTask = gfdTaskFindByName("cldGoodGauge");
 
-    return *(u8 *)&pTask->workData->particleFlags >> 7;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return *(u8 *)&pWorkData->particleFlags >> 7;
 }
 
 INCLUDE_ASM(cldGoodGaugeCheckReady);

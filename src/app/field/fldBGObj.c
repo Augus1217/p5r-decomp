@@ -279,7 +279,8 @@ INCLUDE_ASM(fldBGObjSirenEnvAnimUpdate);
 INCLUDE_ASM(fldBGObjSirenEnvAnimRelease);
 void fldMainSetResrcFlagBit(gfdTask *task, bool flag)
 {
-    u32 *pFlags = (u32 *)&task->workData->pRes;
+    gfdTask_tag_48_t *pWorkData = task->workData;
+    u32 *pFlags = (u32 *)&pWorkData->pRes;
 
     *pFlags = (*pFlags & ~1u) | flag;
 }

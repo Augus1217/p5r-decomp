@@ -89,7 +89,8 @@ INCLUDE_ASM(fldLocalDashFilterSetVisible);
 
 s64 fldLocalDashFilterSetCenter(gfdTask *result, f32 x, f32 y)
 {
-    f32 *center = (f32 *)&result->workData->pRes;
+    gfdTask_tag_48_t *pWorkData = result->workData;
+    f32 *center = (f32 *)&pWorkData->pRes;
     center[0] = x;
     center[1] = y;
     return (s64)result;
@@ -102,7 +103,8 @@ s64 fldTaskSetRatio(gfdTask *result, f32 ratioArg)
     {
         ratio = ratioArg > 1.0f ? 1.0f : ratioArg;
     }
-    *(f32 *)&result->workData->pNode = ratio;
+    gfdTask_tag_48_t *pWorkData = result->workData;
+    *(f32 *)&pWorkData->pNode = ratio;
     return (s64)result;
 }
 
@@ -113,7 +115,8 @@ s64 fldTaskSetRatioNext(gfdTask *result, f32 ratioArg)
     {
         ratio = ratioArg > 1.0f ? 1.0f : ratioArg;
     }
-    *((f32 *)&result->workData->pNode + 1) = ratio;
+    gfdTask_tag_48_t *pWorkData = result->workData;
+    *((f32 *)&pWorkData->pNode + 1) = ratio;
     return (s64)result;
 }
 

@@ -103,7 +103,8 @@ INCLUDE_ASM(fldPartyGetFoundEnemyType);
 INCLUDE_ASM(fldPartySetActive);
 bool fldPartyIsActive(gfdTask *pTask)
 {
-    return (pTask->workData->partySlot5.unk130[280] & 1) == 0;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return (pWorkData->partySlot5.unk130[280] & 1) == 0;
 }
 
 INCLUDE_ASM(fldPartyCheckTalk);

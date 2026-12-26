@@ -576,7 +576,8 @@ gfdTask *fldCameraSetTarget(gfdTask *result, gfdTask_tag_48_t_58_t *target)
 
 gfdTask_tag_48_t_58_t *fldCameraGetTarget(gfdTask *pTask)
 {
-    return pTask->workData->pLight;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return pWorkData->pLight;
 }
 
 fldCameraVec2 *fldCameraGetVec2(gfdTask *a1)
@@ -1010,7 +1011,8 @@ INCLUDE_ASM(fldCameraSolveRotate);
 
 s32 fldCameraGetMode(gfdTask *pTask)
 {
-    return (s32)(s64)pTask->workData->pNode;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return (s32)(s64)pWorkData->pNode;
 }
 
 INCLUDE_ASM(fldCameraPresetLoad);
@@ -1168,7 +1170,8 @@ INCLUDE_ASM(fldCameraSetLerp);
 INCLUDE_ASM(modeInitialize);
 s32 fldCameraModeGet(gfdTask *pTask)
 {
-    return (s32)(s64)pTask->workData->pRes;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return (s32)(s64)pWorkData->pRes;
 }
 
 #ifdef NON_MATCHING
@@ -1267,13 +1270,15 @@ void fldCameraCancelLerp(gfdTask *id)
 
 gfdTask *fldCameraFollowSpeedSet(gfdTask *pTask, f32 rate)
 {
-    pTask->workData->blendRate = rate;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    pWorkData->blendRate = rate;
     return pTask;
 }
 
 gfdTask *fldCameraLerpDelaySet(gfdTask *pTask, f32 rate)
 {
-    pTask->workData->fadeRate = rate;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    pWorkData->fadeRate = rate;
     return pTask;
 }
 
@@ -1628,7 +1633,8 @@ INCLUDE_ASM(fldCameraCheckEndDoorControl);
 INCLUDE_ASM(fldCameraSetPosAndTarget);
 s32 fldCameraGetChanceState(gfdTask *pTask)
 {
-    return pTask->workData->endIndex;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return pWorkData->endIndex;
 }
 
 f32 fldCameraGetShakeSpeed(gfdTask *pTask)

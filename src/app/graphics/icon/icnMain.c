@@ -120,7 +120,8 @@ u32 icnJobRequestStartPos(u32 iconType, u32 speedIdx, f32 x, f32 y, f32 z)
 s32 icnJobCheckExist(u32 id)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
-    utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    utlListWork_s *pList = *(utlListWork_s **)pWorkData->unk1a0;
 
     return utlListGetNodeDataFromID(pList, id) != NULL;
 }
@@ -128,7 +129,8 @@ s32 icnJobCheckExist(u32 id)
 u32 *icnJobRequestEnd(u32 jobId)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
-    utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    utlListWork_s *pList = *(utlListWork_s **)pWorkData->unk1a0;
     void *pNode = utlListGetNodeDataFromID(pList, jobId);
     u32 *pFlags = (u32 *)pNode;
 
@@ -142,7 +144,8 @@ u32 *icnJobRequestEnd(u32 jobId)
 s32 icnJobCheckReady(u32 id)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
-    utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    utlListWork_s *pList = *(utlListWork_s **)pWorkData->unk1a0;
     utlListGetNodeDataFromID_ret_t *pNode = utlListGetNodeDataFromID(pList, id);
 
     if (pNode != NULL) {
@@ -258,7 +261,8 @@ INCLUDE_ASM(icnJobSetScale);
 u32 *icnMainSetTaskParam(u32 id, u32 *pValue)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
-    utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    utlListWork_s *pList = *(utlListWork_s **)pWorkData->unk1a0;
     utlListGetNodeDataFromID_ret_t *pNode = utlListGetNodeDataFromID(pList, id);
     u32 *pFlags = (u32 *)(void *)pNode;
 
@@ -274,7 +278,8 @@ INCLUDE_ASM(icnMainSetTaskSpeed);
 void icnJobRequestEndAll(void)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
-    utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    utlListWork_s *pList = *(utlListWork_s **)pWorkData->unk1a0;
     utlListNodeWork_s *pNode = utlListGetNodeHead(pList);
 
     if (pNode != NULL) {

@@ -15,7 +15,8 @@ INCLUDE_ASM(fldEnemyIsEnvSynced);
 INCLUDE_ASM(CreateClipParam);
 void fldEnvGetNowParam(gfdTask *pTask, void *pOut)
 {
-    gfdDevMemCopy(pOut, &pTask->workData[2].partySlot0.unk130[160], 864);
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    gfdDevMemCopy(pOut, &pWorkData[2].partySlot0.unk130[160], 864);
 }
 
 INCLUDE_ASM(fldBgLightUpdate);
@@ -24,12 +25,14 @@ INCLUDE_ASM(setHDRCore);
 INCLUDE_ASM(fldLocalCheckWorkFlagBit);
 void fldLocalCopyEnvParam(gfdTask *pTask, void *pOut)
 {
-    gfdDevMemCopy(pOut, &pTask->workData[2].party.unk130[96], 864);
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    gfdDevMemCopy(pOut, &pWorkData[2].party.unk130[96], 864);
 }
 
 void fldEnvSetMonotone(gfdTask *id, bool flag)
 {
-    fldEnvStateSlot *slot = &id->workData[2].envTween;
+    gfdTask_tag_48_t *pWorkData = id->workData;
+    fldEnvStateSlot *slot = &pWorkData[2].envTween;
     s32 flags = slot->flags;
 
     if ((flags & 0x10) == 0)
@@ -50,7 +53,8 @@ void fldEnvSetMonotone(gfdTask *id, bool flag)
 INCLUDE_ASM(fldMainSetSearchEffect);
 s32 fldEnvCheckMonotone(gfdTask *pTask)
 {
-    return pTask->workData[2].envTween.flags & 1;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return pWorkData[2].envTween.flags & 1;
 }
 
 INCLUDE_ASM(fldBgLightGetFade);

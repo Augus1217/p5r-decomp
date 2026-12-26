@@ -10,7 +10,8 @@ bool gameMovieTaskIsFinished(gfdTask *pTask)
     {
         return true;
     }
-    u16 *pFlags = (u16 *)&pTask->workData->flags;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+    u16 *pFlags = (u16 *)&pWorkData->flags;
     return pFlags[1] > 1;
 }
 

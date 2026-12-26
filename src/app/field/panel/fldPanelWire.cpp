@@ -155,7 +155,8 @@ INCLUDE_ASM(fldPanelWireDraw);
 INCLUDE_ASM(fldPanelWireDestroy);
 bool fldPanelWireIsActive(gfdTask *pTask)
 {
-    s16 *flags = (s16 *)&pTask->workData->flags;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+    s16 *flags = (s16 *)&pWorkData->flags;
 
     return flags[1] > 0;
 }
@@ -214,7 +215,7 @@ INCLUDE_ASM(fldPtyPanelTaskCreate);
 INCLUDE_ASM(fldPtyPanelTaskUpdate);
 void fldPartyPanelDestroy(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *work = pTask->workData;
+    gfdTask_tag_48_t *work = static_cast<gfdTask_tag_48_t *>(pTask->workData);
 
     if (work->pNode)
     {

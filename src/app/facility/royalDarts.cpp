@@ -133,7 +133,8 @@ void subDartsLoopCountAdd(void)
     gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
 
     if (pTask != nullptr) {
-        pTask->workData->rowNum++;
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+        pWorkData->rowNum++;
     }
 }
 
@@ -146,7 +147,8 @@ s32 subDartsLoopCountGet(void)
     {
         return 0;
     }
-    return pTask->workData->rowNum;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+    return pWorkData->rowNum;
 }
 
 

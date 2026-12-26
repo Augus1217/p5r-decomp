@@ -28,7 +28,8 @@ void btlTalkAdvanceTalkState(btlTalkStateRef *pRef)
 
 bool btlTalkIsPreemptive(btlTalkStateRef *pRef)
 {
-    return ((btl::Talk *)((gfdTask *)pRef)->workData->pMesh)->m_Mode != 0;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(((gfdTask *)pRef)->workData);
+    return ((btl::Talk *)pWorkData->pMesh)->m_Mode != 0;
 }
 
 INCLUDE_ASM(btlTalkGetPreemptFlag);
@@ -43,19 +44,22 @@ INCLUDE_ASM(btlTalkRequestIconEffect);
 INCLUDE_ASM(btlTalkPlayIconEffect);
 u32 btlTalkGetState(gfdTask *pTask)
 {
-    return ((btl::Talk *)pTask->workData->pMesh)->m_Variant;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+    return ((btl::Talk *)pWorkData->pMesh)->m_Variant;
 }
 
 void btlTalkSetState(gfdTask *pTask, u32 state)
 {
-    btl::Talk *talk = (btl::Talk *)pTask->workData->pMesh;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+    btl::Talk *talk = (btl::Talk *)pWorkData->pMesh;
     talk->SetState((btl::Package *)talk->m_pInfo, state);
 }
 
 INCLUDE_ASM(_ZN3btl4Talk8SetStateEPNS_7PackageEj);
 u32 btlTalkGetDataId(gfdTask *pTask)
 {
-    return ((btl::Talk *)pTask->workData->pMesh)->m_IsBusy;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+    return ((btl::Talk *)pWorkData->pMesh)->m_IsBusy;
 }
 
 char btl::Talk::IsTutorialTalk()

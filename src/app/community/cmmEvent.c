@@ -42,7 +42,8 @@ gfdTask *cmmEventPoemRequestFadeOut(void)
     if (cmmEventPoemTaskUid) {
         task = gfdTaskFindByUID(cmmEventPoemTaskUid);
         if (task && task->workData) {
-            task->workData->result |= 0x10000;
+            gfdTask_tag_48_t *pWorkData = task->workData;
+            pWorkData->result |= 0x10000;
         }
     }
     return task;
@@ -55,7 +56,8 @@ gfdTask *cmmEventPoemRequestStart(void)
     if (cmmEventPoemTaskUid) {
         task = gfdTaskFindByUID(cmmEventPoemTaskUid);
         if (task && task->workData) {
-            task->workData->result |= 0x20000;
+            gfdTask_tag_48_t *pWorkData = task->workData;
+            pWorkData->result |= 0x20000;
         }
     }
     return task;
@@ -68,7 +70,8 @@ gfdTask *btlMainTaskSetFlag(void)
     if (cmmEventPoemTaskUid) {
         task = gfdTaskFindByUID(cmmEventPoemTaskUid);
         if (task && task->workData) {
-            task->workData->result |= 0x40000;
+            gfdTask_tag_48_t *pWorkData = task->workData;
+            pWorkData->result |= 0x40000;
         }
     }
     return task;

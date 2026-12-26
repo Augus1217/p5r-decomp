@@ -45,7 +45,8 @@ INCLUDE_ASM(searchObjShutdown);
 void fldPanelSearchObjectDestroy(void)
 {
     if (pSearchObj) {
-        u32 *pFlags = (u32 *)&pSearchObj->workData->flags;
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pSearchObj->workData);
+        u32 *pFlags = (u32 *)&pWorkData->flags;
 
         *pFlags = 5;
     }
@@ -69,7 +70,8 @@ INCLUDE_ASM(fldPanelSearchObjTaskDestroy);
 void fldPanelSearchObjTBoxSetFlag1(void)
 {
     if (fldPanelStampTask) {
-        u32 *pFlags = (u32 *)&fldPanelStampTask->workData->flags;
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(fldPanelStampTask->workData);
+        u32 *pFlags = (u32 *)&pWorkData->flags;
 
         *pFlags |= 1;
     }
@@ -79,7 +81,8 @@ INCLUDE_ASM(fldPanelSearchObjTBoxCountOver5);
 void fldPanelSearchObjTBoxSetFlag2(void)
 {
     if (fldPanelStampTask) {
-        u32 *pFlags = (u32 *)&fldPanelStampTask->workData->flags;
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(fldPanelStampTask->workData);
+        u32 *pFlags = (u32 *)&pWorkData->flags;
 
         *pFlags |= 2;
     }

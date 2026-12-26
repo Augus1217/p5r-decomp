@@ -70,7 +70,7 @@ INCLUDE_ASM(appSaveDataUiSaveStart);
 INCLUDE_ASM(appSaveDataUiSaveUpdate);
 void saveRelease(gfdTask *id)
 {
-    gfdTask_tag_48_t *workData = id->workData;
+    gfdTask_tag_48_t *workData = static_cast<gfdTask_tag_48_t *>(id->workData);
     padResetTargetTaskID((gfdTask *)&workData->field_e3c.nExpBonus);
     gfdMemFree(workData);
     gfdTask_tag_50_t *pWork = id->pWork;

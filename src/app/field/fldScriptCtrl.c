@@ -131,7 +131,8 @@ void fldEventSkipStart(void)
         if (task) {
             workData = task->workData;
             if (workData) {
-                *((u8 *)&gfdTaskFindByUID(fldScriptEplTaskUid)->workData->pList + 4) = 1;
+                gfdTask_tag_48_t *pWorkData = gfdTaskFindByUID(fldScriptEplTaskUid)->workData;
+                *((u8 *)&pWorkData->pList + 4) = 1;
                 *(u32 *)&workData->pAnim |= 0x8000000;
                 itfMesManagerSetFlags(8);
             }

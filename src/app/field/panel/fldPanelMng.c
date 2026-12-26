@@ -147,7 +147,8 @@ gfdTask *fldPanelMngOpen(void)
     gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
     if (pTask)
     {
-        u16 *pFlags = (u16 *)&pTask->workData->pNode;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        u16 *pFlags = (u16 *)&pWorkData->pNode;
         *pFlags |= 0x81;
         return fldSelectPendingSet(true);
     }
@@ -435,7 +436,8 @@ bool fldPanelWindowIsVisible(void)
     if (pTask == NULL) {
         return false;
     }
-    return (*(u8 *)&pTask->workData->pRes & 0x20) == 0;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return (*(u8 *)&pWorkData->pRes & 0x20) == 0;
 }
 
 

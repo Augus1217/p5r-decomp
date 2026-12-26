@@ -673,7 +673,7 @@ INCLUDE_ASM(_ZN14itfBacklogTask11GetTypeInfoEv);
 INCLUDE_ASM(itfBacklogTaskUpdate);
 void itfBacklogTaskDestroy(gfdTask *pTask)
 {
-    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
 
     if (pWorkData->userData) {
         soundAppPlayerUserDestroy((sndAppPlayer *)pWorkData->userData);

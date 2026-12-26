@@ -13,7 +13,8 @@ void startSceneChange(void)
 
     if (pTask)
     {
-        u32 *pFlags = (u32 *)&pTask->workData->flags;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        u32 *pFlags = (u32 *)&pWorkData->flags;
 
         if (*pFlags == 0)
         {
@@ -34,7 +35,8 @@ void cldSchedulerSetCalenderNotCall(void)
 
     if (pTask)
     {
-        u32 *pFlags = (u32 *)&pTask->workData->pRes;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        u32 *pFlags = (u32 *)&pWorkData->pRes;
 
         *pFlags |= 1;
     }

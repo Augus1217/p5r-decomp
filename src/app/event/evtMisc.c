@@ -603,7 +603,8 @@ s32 evtMiscLeadingMainIsEmpty(void)
 
     pTask = gfdTaskFindByName("evt leading main");
     if (pTask && pTask->workData) {
-        pItem = list_getHead((ilist_s *)pTask->workData->pWorkPart->pList);
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        pItem = list_getHead((ilist_s *)pWorkData->pWorkPart->pList);
         while (pItem) {
             if (list_getParentList(pItem)) {
                 return 0;
@@ -629,7 +630,8 @@ s32 evtMiscMypalaceFlagIsSet(gfdTask *pTask)
     list_getParentList_ret_t *pParent;
 
     if (gfdTaskExist(pTask) && pTask->workData) {
-        pItem = list_getHead((ilist_s *)pTask->workData->pRes->pList);
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        pItem = list_getHead((ilist_s *)pWorkData->pRes->pList);
         while (pItem) {
             pParent = list_getParentList(pItem);
             if (!pParent) {
@@ -649,7 +651,8 @@ bool evtMiscMypalaceIsEmpty(gfdTask *pTask)
 {
     if ((gfdTaskExist(pTask) & 1) && pTask->workData)
     {
-        if (!(s32)list_getItemNum((ilist_s *)pTask->workData->pRes->pList))
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        if (!(s32)list_getItemNum((ilist_s *)pWorkData->pRes->pList))
         {
             return true;
         }

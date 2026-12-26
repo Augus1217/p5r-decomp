@@ -112,7 +112,8 @@ INCLUDE_ASM(itfBustupSetMoveParam);
 gfdTask *itfBustupSlotFlagClear(s32 slot)
 {
     gfdTask *pTask = gfdTaskFindByName("fguBustupTask");
-    itfBustupSlotFlags *pFlags = &pTask->workData->slotFlags;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    itfBustupSlotFlags *pFlags = &pWorkData->slotFlags;
     if (slot == -1)
     {
         pFlags->isActive = 0;

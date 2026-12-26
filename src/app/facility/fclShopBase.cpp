@@ -277,7 +277,8 @@ INCLUDE_ASM(fclShopBaseBgModelMotionSync);
 
 void fclShopBaseBgModelSetVisible(gfdTask *id, char visible)
 {
-    modelUISetVisible((shdModelUIHandle *)id->workData->pTexture, visible & 1);
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(id->workData);
+    modelUISetVisible((shdModelUIHandle *)pWorkData->pTexture, visible & 1);
 }
 
 #ifdef NON_MATCHING

@@ -371,7 +371,8 @@ INCLUDE_ASM(soundAppSetListenerRequest);
 soundApp_EA8180_ret_t *soundAppGetListenerRequest(void)
 {
     if (pListenerTask) {
-        return (soundApp_EA8180_ret_t *)pListenerTask->workData->pWorkPart;
+        gfdTask_tag_48_t *pWorkData = pListenerTask->workData;
+        return (soundApp_EA8180_ret_t *)pWorkData->pWorkPart;
     }
     return NULL;
 }

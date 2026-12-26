@@ -111,7 +111,8 @@ u32 itfChatDrawGetState(void)
     gfdTask *pTask = gfdTaskFindByName("itfChatDraw");
 
     if (pTask) {
-        return (u32)(u64)pTask->workData->pRes;
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+        return (u32)(u64)pWorkData->pRes;
     }
     return 0;
 }

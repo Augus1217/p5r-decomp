@@ -4,7 +4,8 @@
 
 bool fldLocalCheckCoverEnable(gfdTask *pTask)
 {
-    return (pTask->workData[1].field_7cc0 & 3) == 1;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return (pWorkData[1].field_7cc0 & 3) == 1;
 }
 
 INCLUDE_ASM(fldLocalSearchUnit);

@@ -117,23 +117,27 @@ INCLUDE_ASM(btlSetTaskFlag);
 
 void btlSetEncountStart(gfdTask *task)
 {
-    *(u16 *)&task->workData->taskFlags |= 2;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(task->workData);
+    *(u16 *)&pWorkData->taskFlags |= 2;
 }
 
 s32 btlIsEncountSynced(gfdTask *pTask)
 {
-    return (*(u16 *)&pTask->workData->taskFlags >> 2) & 1;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+    return (*(u16 *)&pWorkData->taskFlags >> 2) & 1;
 }
 
 INCLUDE_ASM(btlSetEncountFadeIn);
 s32 btlIsEncountFadeInDone(gfdTask *pTask)
 {
-    return (*(u16 *)&pTask->workData->taskFlags >> 4) & 1;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+    return (*(u16 *)&pWorkData->taskFlags >> 4) & 1;
 }
 
 s32 btlIsFieldResourceReleasable(gfdTask *pTask)
 {
-    return (*(u16 *)&pTask->workData->taskFlags >> 7) & 1;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+    return (*(u16 *)&pWorkData->taskFlags >> 7) & 1;
 }
 
 INCLUDE_ASM(btlSetFieldHold);

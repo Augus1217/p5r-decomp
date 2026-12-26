@@ -28,7 +28,8 @@ INCLUDE_ASM(appResrcSoundSetPause);
 appResrcBgObj *appResrcTaskGetBgObj(gfdTask *pTask)
 {
     if (pTask) {
-        return (appResrcBgObj *)pTask->workData->pSprite;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        return (appResrcBgObj *)pWorkData->pSprite;
     }
     return NULL;
 }
@@ -37,7 +38,8 @@ INCLUDE_ASM(appResrcTaskGetBgObjIndex);
 appResrcBgObjAnim *appResrcTaskGetBgObjAnim(gfdTask *pTask)
 {
     if (pTask) {
-        return (appResrcBgObjAnim *)pTask->workData->pCamera;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        return (appResrcBgObjAnim *)pWorkData->pCamera;
     }
     return NULL;
 }

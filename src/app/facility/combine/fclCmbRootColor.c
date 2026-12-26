@@ -57,13 +57,15 @@ fclTargetRef *fclCmbRootGetDrawTarget(void)
 
 gfdTask *fclCmbGetTaskChild(gfdTask *pTask, s32 index)
 {
-    return ((gfdTask **)&pTask->workData->pNode)[index];
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return ((gfdTask **)&pWorkData->pNode)[index];
 }
 
 INCLUDE_ASM(fclCmbTaskGetHandle);
 fclCmbRootCombineData *fclCmbRootGetCombineData(gfdTask *pTask)
 {
-    return (fclCmbRootCombineData *)pTask->workData->pEffect;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return (fclCmbRootCombineData *)pWorkData->pEffect;
 }
 
 void fclWorkSetFlag(fclFlagSetHost *pFlagSetHost)

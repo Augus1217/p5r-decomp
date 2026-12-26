@@ -63,7 +63,8 @@ void fldPanelCloseWindow(void)
 
     if (pTask)
     {
-        u16 *pState = (u16 *)&pTask->workData->flags;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        u16 *pState = (u16 *)&pWorkData->flags;
 
         pState[2] = 4;
     }
@@ -91,7 +92,8 @@ bool fldPanelSearchObjTaskIsState1(gfdTask *result)
 {
     if (result)
     {
-        u32 *pFlags = (u32 *)&result->workData->flags;
+        gfdTask_tag_48_t *pWorkData = result->workData;
+        u32 *pFlags = (u32 *)&pWorkData->flags;
 
         return pFlags[1] == 1;
     }
@@ -149,7 +151,8 @@ gfdTask *fldPanelTaskMarkEnd(gfdTask *result)
 {
     if (result)
     {
-        u32 *pFlags = (u32 *)&result->workData->flags;
+        gfdTask_tag_48_t *pWorkData = result->workData;
+        u32 *pFlags = (u32 *)&pWorkData->flags;
 
         pFlags[1] |= 2;
     }

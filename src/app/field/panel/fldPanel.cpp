@@ -522,7 +522,7 @@ INCLUDE_ASM(fldPanelSetPlaceNo);
 INCLUDE_ASM(fldPanelGetPlaceNo);
 void fldPanelInitSubState(gfdTask *a0)
 {
-    gfdTask_tag_48_t *pWork = a0->workData;
+    gfdTask_tag_48_t *pWork = static_cast<gfdTask_tag_48_t *>(a0->workData);
 
     fldPanelInitParticles((fldPanelEffect *)&pWork->pShader);
     *(s16 *)&pWork->pShader = 2;
@@ -731,14 +731,16 @@ INCLUDE_ASM(fldPanelSetVisibleFlag);
 
 s32 fldPanelCheckVisibleFlag(gfdTask *a1, char a2)
 {
-    return ((u16)a1->workData->cellY >> a2) & 1;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(a1->workData);
+    return ((u16)pWorkData->cellY >> a2) & 1;
 }
 
 INCLUDE_ASM(fldPanelCheckCoinVisible);
 void fldPanelCoinSetVisible(gfdTask *pTask, bool visible)
 {
     if (pTask != NULL) {
-        gfdTask_tag_48_t_80_t *pCoin = pTask->workData->pLink;
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+        gfdTask_tag_48_t_80_t *pCoin = pWorkData->pLink;
         if (pCoin != NULL) {
             fldPanelSetVisibleFlag_0(pCoin, visible);
         }
