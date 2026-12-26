@@ -33,13 +33,13 @@ bool appSaveItemBag::Load()
     return false;
 }
 
-u32 *appSaveItemBag::ByteSwap()
+bool appSaveItemBag::ByteSwap()
 {
     u32 *data = m_pBuffer;
     if (data != nullptr)
     {
         appSaveSwapTailWords(data);
-        return reinterpret_cast<u32 *>(1);
+        return true;
     }
-    return data;
+    return false;
 }

@@ -346,7 +346,7 @@ INCLUDE_ASM(setOrientation3DListenerSndMng);
 INCLUDE_ASM(setDistanceFactor3DListenerSndMng);
 #ifdef NON_MATCHING
 // 25/48 words differ
-char chkCueIDSndMng(s32 playerGrp, s32 playerNum, s32 Num)
+bool chkCueIDSndMng(s32 playerGrp, s32 playerNum, s32 Num)
 {
     soundManagerPlayerSlot *slot = soundAppPlayerSlots;
     s64 i;

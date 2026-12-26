@@ -6,13 +6,13 @@ INCLUDE_ASM(_ZN15appSaveFlagMain9SetBufferElm);
 INCLUDE_ASM(_ZN15appSaveFlagMain7GetSizeEv);
 INCLUDE_ASM(_ZN15appSaveFlagMain5StoreEv);
 INCLUDE_ASM(_ZN15appSaveFlagMain4LoadEv);
-u32 *appSaveFlagMain::ByteSwap()
+bool appSaveFlagMain::ByteSwap()
 {
-    u32 *data = reinterpret_cast<u32 *>(m_pBuffer);
+    u32 *data = m_pBuffer;
     if (data != nullptr)
     {
         datGlobalByteSwapFlag(data);
-        return reinterpret_cast<u32 *>(1);
+        return true;
     }
-    return data;
+    return false;
 }

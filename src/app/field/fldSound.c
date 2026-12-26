@@ -206,12 +206,11 @@ void fldSoundPlayCue(s32 cueId)
 INCLUDE_ASM(fldSoundPlayCue);
 #endif
 
-sndAppPlayer *fldSoundStop_0(void)
+void fldSoundStop_0(void)
 {
     if (fldSoundPlayer != NULL) {
-        return soundAppPlayerStop(fldSoundPlayer);
+        soundAppPlayerStop(fldSoundPlayer);
     }
-    return fldSoundPlayer;
 }
 
 #ifdef NON_MATCHING

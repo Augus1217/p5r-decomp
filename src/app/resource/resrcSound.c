@@ -165,7 +165,7 @@ void resrcSoundPlayerFadeOut(appResrcUnit *pRes, s32 playerID, s32 fadeoutTime)
     soundAppPlayerFadeOut(pPlayer, fadeoutTime);
 }
 
-s64 resrcSoundPayerStop(appResrcUnit *pRes, s32 playerID)
+void resrcSoundPayerStop(appResrcUnit *pRes, s32 playerID)
 {
     gfdItemArray *pPlayers = pRes->pSndPlayer;
     u64 count = (u32)pPlayers->count;
@@ -190,7 +190,7 @@ s64 resrcSoundPayerStop(appResrcUnit *pRes, s32 playerID)
             }
         }
     }
-    return (s64)soundAppPlayerStop(pPlayer);
+    soundAppPlayerStop(pPlayer);
 }
 
 s64 resrcSoundPayerCheckPlay(appResrcUnit *pRes, s32 playerID)
@@ -343,7 +343,7 @@ s32 resrcSoundPlayerSetAisac(appResrcUnit *pRes, s32 playerID, u32 a2, f32 a3)
             }
         }
     }
-    return soundAppPlayerSetAisac(pPlayer, a2);
+    return soundAppPlayerSetAisac(pPlayer, a2, a3);
 }
 
 INCLUDE_ASM(resrcSoundMeshLinkSe);

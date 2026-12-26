@@ -6,14 +6,14 @@ INCLUDE_ASM(_ZN24appSaveItemBagTableExtra9SetBufferEPvm);
 INCLUDE_ASM(_ZN24appSaveItemBagTableExtra11GetDataSizeEv);
 INCLUDE_ASM(_ZN24appSaveItemBagTableExtra5StoreEv);
 INCLUDE_ASM(_ZN24appSaveItemBagTableExtra4LoadEv);
-u32 *appSaveItemBagTableExtra::ByteSwap()
+bool appSaveItemBagTableExtra::ByteSwap()
 {
-    u32 *pBuffer = (u32 *)m_pBuffer;
+    u32 *pBuffer = m_pBuffer;
 
     if (pBuffer)
     {
         appSaveSwapTailWords(pBuffer);
-        return (u32 *)1;
+        return true;
     }
-    return pBuffer;
+    return false;
 }
