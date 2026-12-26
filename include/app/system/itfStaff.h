@@ -57,27 +57,25 @@ typedef struct itfStaffRollResources_tag
     s32 flags; ///< 0x0
     s16 state; ///< 0x4
     s16 mode; ///< 0x6
-    s64 unk8; ///< 0x8
-    u8 unk10[48]; ///< 0x10
-    sub_CBBD80_ret_t *unk40; ///< 0x40
-    s64 unk48; ///< 0x48
-    s64 unk50; ///< 0x50
-    s64 unk58; ///< 0x58
-    s64 unk60; ///< 0x60
-    s64 unk68; ///< 0x68
+    PAK_FILE *pPak[7]; ///< 0x8
+    gfdName *pCache; ///< 0x40
+    plgHandle_t *pPlg; ///< 0x48
+    void *pBuf; ///< 0x50
+    gfdName *pNameMain; ///< 0x58
+    gfdName *pNameSub; ///< 0x60
+    void *pExtra; ///< 0x68
 } itfStaffRollResources_t;
 SIZE_ASSERT(itfStaffRollResources_t, 112);
 OFFSET_ASSERT(itfStaffRollResources_t, flags, 0);
 OFFSET_ASSERT(itfStaffRollResources_t, state, 4);
 OFFSET_ASSERT(itfStaffRollResources_t, mode, 6);
-OFFSET_ASSERT(itfStaffRollResources_t, unk8, 8);
-OFFSET_ASSERT(itfStaffRollResources_t, unk10, 16);
-OFFSET_ASSERT(itfStaffRollResources_t, unk40, 64);
-OFFSET_ASSERT(itfStaffRollResources_t, unk48, 72);
-OFFSET_ASSERT(itfStaffRollResources_t, unk50, 80);
-OFFSET_ASSERT(itfStaffRollResources_t, unk58, 88);
-OFFSET_ASSERT(itfStaffRollResources_t, unk60, 96);
-OFFSET_ASSERT(itfStaffRollResources_t, unk68, 104);
+OFFSET_ASSERT(itfStaffRollResources_t, pPak, 8);
+OFFSET_ASSERT(itfStaffRollResources_t, pCache, 64);
+OFFSET_ASSERT(itfStaffRollResources_t, pPlg, 72);
+OFFSET_ASSERT(itfStaffRollResources_t, pBuf, 80);
+OFFSET_ASSERT(itfStaffRollResources_t, pNameMain, 88);
+OFFSET_ASSERT(itfStaffRollResources_t, pNameSub, 96);
+OFFSET_ASSERT(itfStaffRollResources_t, pExtra, 104);
 
 /// Size 0x18.
 typedef struct itfStaffRollStringTable_tag
@@ -88,16 +86,6 @@ typedef struct itfStaffRollStringTable_tag
 SIZE_ASSERT(itfStaffRollStringTable, 24);
 OFFSET_ASSERT(itfStaffRollStringTable, unk0, 0);
 OFFSET_ASSERT(itfStaffRollStringTable, pStrings, 16);
-
-/// Size 0x10.
-struct sub_CBBD80_ret_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pTexture; ///< 0x8
-};
-SIZE_ASSERT(sub_CBBD80_ret_t, 16);
-OFFSET_ASSERT(sub_CBBD80_ret_t, unk0, 0);
-OFFSET_ASSERT(sub_CBBD80_ret_t, pTexture, 8);
 
 #ifdef __cplusplus
 extern "C" {
@@ -112,10 +100,10 @@ s32 itfStaffRollResourcesIsDone(void);
 void itfStaffRollResourcesFree(void);
 s64 itfStaffRollLoadUpdate(void);
 s64 itfStaffRollGetTable(void);
-sub_CBBD80_ret_t *itfStaffRollResourcesGetTexture(void);
-s64 itfStaffRollResourcesGetSubTexture(void);
-s64 itfStaffRollResourcesGetExtraTexture(void);
-s64 itfStaffRollGetRectColor(void);
+gfdName *itfStaffRollResourcesGetTexture(void);
+gfdName *itfStaffRollResourcesGetSubTexture(void);
+gfdName *itfStaffRollResourcesGetExtraTexture(void);
+plgHandle_t *itfStaffRollGetRectColor(void);
 s64 itfStaffRollEffectInit(itfStaffRollEffect *a0, s16 a1);
 void itfFreeStaffRollBuffers(void);
 void itfStaffRollInitScroll(f32 a1, f32 a2);
@@ -139,7 +127,7 @@ s32 subFlagsRestore(void);
 extern u32 itfStaffRollCodeStepTable[4] HIDDEN;
 extern u32 itfStaffRollEffectColors[6] HIDDEN;
 extern const char *itfStaffRollEndcutPaths[4] HIDDEN;
-extern void *itfStaffRollResources HIDDEN;
+extern itfStaffRollResources_t *itfStaffRollResources HIDDEN;
 extern void *itfStaffRollEffectWork HIDDEN;
 extern itfFlagSnapshot subFlagSnapshot HIDDEN;
 #ifdef __cplusplus

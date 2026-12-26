@@ -61,7 +61,7 @@ extern "C" {
 void cmpMenuDrawBackgroundTextureA(s64 a0, cmpMenuBackgroundA *a1) HIDDEN;
 s64 cmpMenuDrawSetColorWhiteA(void) HIDDEN;
 void cmpMenuDrawResetUnlessType4(s64 a0, cmpMenuResetState *a1) HIDDEN;
-_FRQ *fldMessageDrawCentered(fldMessageDrawParam *a0, s32 a1, u32 a2, u8 a3, long double a4, long double a5, long double a6) HIDDEN;
+_FRQ *fldMessageDrawCentered(fldMessageDrawParam *pParam, s32 index, u32 color, u8 alpha, f32 x, f32 y, f32 scale) HIDDEN;
 void cmpMenuDrawBackgroundTextureB(s64 a0, cmpMenuBackgroundB *a1) HIDDEN;
 s64 cmpMenuDrawSetColorWhiteB(void) HIDDEN;
 s64 cmpDrawTaskUpdate(gfdTask *a1) HIDDEN;

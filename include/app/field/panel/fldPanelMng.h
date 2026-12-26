@@ -55,7 +55,7 @@ typedef struct fldCaptureWork_tag
     u8 unk0[16]; ///< 0x0
     s32 workFlags; ///< 0x10
     u8 unk14[164]; ///< 0x14
-    s64 pTexture; ///< 0xB8
+    gfdTexture *pTexture; ///< 0xB8
 } fldCaptureWork;
 SIZE_ASSERT(fldCaptureWork, 192);
 OFFSET_ASSERT(fldCaptureWork, unk0, 0);
@@ -86,7 +86,7 @@ bool fldPanelMngIsActive(void);
 s32 fldPanelMngCanDraw(void);
 gfdTask *fldPanelWindowSetPos(fldModelInfo *a0);
 gfdTask *fldPanelWindowSetHidden(bool a1);
-gfdTask *fldPanelWindowIsVisible(void);
+bool fldPanelWindowIsVisible(void);
 s64 fldDrawRotatedNumber(u32 a0, u32 a1, u8 a2, s16 a3, s16 a4, sprWork_s *a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 gfdTask *fldPanelWindowSetFlag_0(bool on);
 s64 fldGetPanelIndex(s64 index);

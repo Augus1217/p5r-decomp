@@ -4,15 +4,17 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
-/// Size 0x8.
+/// Size 0x10.
 struct bank_t
 {
     s32 id; ///< 0x0
     s32 refCount; ///< 0x4
+    s64 param; ///< 0x8
 };
-SIZE_ASSERT(bank_t, 8);
+SIZE_ASSERT(bank_t, 16);
 OFFSET_ASSERT(bank_t, id, 0);
 OFFSET_ASSERT(bank_t, refCount, 4);
+OFFSET_ASSERT(bank_t, param, 8);
 
 /// Size 0x16F0.
 typedef struct resrcSoundActor_tag
@@ -108,20 +110,6 @@ OFFSET_ASSERT(resrcSoundBgEnvPoint, unk34, 52);
 OFFSET_ASSERT(resrcSoundBgEnvPoint, pPlayer, 56);
 OFFSET_ASSERT(resrcSoundBgEnvPoint, unk40, 64);
 OFFSET_ASSERT(resrcSoundBgEnvPoint, isPlaying, 68);
-
-/// Size 0x10.
-typedef struct resrcSoundEnemySlot_tag
-{
-    s32 active; ///< 0x0
-    u8 unk4[4]; ///< 0x4
-    s32 cueId; ///< 0x8
-    u8 enemyBankID[4]; ///< 0xC
-} resrcSoundEnemySlot;
-SIZE_ASSERT(resrcSoundEnemySlot, 16);
-OFFSET_ASSERT(resrcSoundEnemySlot, active, 0);
-OFFSET_ASSERT(resrcSoundEnemySlot, unk4, 4);
-OFFSET_ASSERT(resrcSoundEnemySlot, cueId, 8);
-OFFSET_ASSERT(resrcSoundEnemySlot, enemyBankID, 12);
 
 /// Size 0x50.
 typedef struct resrcSoundEnv2_tag
@@ -354,14 +342,14 @@ OFFSET_ASSERT(resrcSoundPlayerRef, unk4, 4);
 /// Size 0x10.
 typedef struct resrcSoundSlotEntry_tag
 {
-    s32 active; ///< 0x0
-    u8 unk4[4]; ///< 0x4
+    s32 bankId; ///< 0x0
+    s32 refCount; ///< 0x4
     s32 soundId; ///< 0x8
     u8 unkc[4]; ///< 0xC
 } resrcSoundSlotEntry;
 SIZE_ASSERT(resrcSoundSlotEntry, 16);
-OFFSET_ASSERT(resrcSoundSlotEntry, active, 0);
-OFFSET_ASSERT(resrcSoundSlotEntry, unk4, 4);
+OFFSET_ASSERT(resrcSoundSlotEntry, bankId, 0);
+OFFSET_ASSERT(resrcSoundSlotEntry, refCount, 4);
 OFFSET_ASSERT(resrcSoundSlotEntry, soundId, 8);
 OFFSET_ASSERT(resrcSoundSlotEntry, unkc, 12);
 
@@ -375,7 +363,7 @@ s64 resrcSoundSlotAddRef(s64 a1);
 s32 resrcSoundFreeEnemyMotionSeBankId(s32 bankId);
 void resrcSoundCreatePlayer(appResrcUnit *pRes, s32 playerID, s32 type, s32 bank);
 sndAppPlayer *resrcSoundGetPlayer(appResrcUnit *pRes, s32 playerID);
-u64 *resrcSoundRemovePlayer(appResrcUnit *result, s32 a1);
+bool resrcSoundRemovePlayer(appResrcUnit *pRes, s32 playerID);
 gfdItemArray *resrcSoundRemoveAllPlayer(appResrcUnit *a0);
 s64 resrcSoundUpdatePlayer(appResrcUnit *result);
 bool resrcSoundPlayerSetupNode(appResrcUnit *a0, s64 a1);
@@ -405,38 +393,7 @@ s64 resrcSndBgenvTaskCreate(gfdTask *a0, resrcSoundPlayerRef *a1);
 s64 bgenvUpdate(gfdTask *a0, f32 a1) HIDDEN;
 void bgenvShutdown(gfdTask *id) HIDDEN;
 extern bank_t partyBankID[10] HIDDEN;
-extern s32 resrcSoundMotionSeBankTable[0] HIDDEN;
-extern s32 resrcSoundSlot0Count HIDDEN;
-extern s32 resrcSoundSlot0Id HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot1 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot2 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot3 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot4 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot5 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot6 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot7 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot8 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot9 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot10 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot11 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot12 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot13 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot14 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot15 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot16 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot17 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot18 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot19 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot20 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot21 HIDDEN;
-extern resrcSoundEnemySlot resrcSoundSlot22 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot23 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot24 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot25 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot26 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot27 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot28 HIDDEN;
-extern resrcSoundSlotEntry resrcSoundSlot29 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundMotionSeBankTable[30] HIDDEN;
 extern char resrcSoundPlayerCounts[0] HIDDEN;
 #ifdef __cplusplus
 }

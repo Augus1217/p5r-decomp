@@ -145,7 +145,7 @@ f32 fldButtonQueryGetAxisScaled(fldButtonQueryState *a0);
 f32 fldPanelMapGetPosRatio(fldPanelMapPosition *a0);
 f32 fldButtonStateGetAnalog(fldButtonQueryState *a0);
 void utlKeyHelpSetSwitchQuery(utlSwitchQuery *a0, s64 *a1, s32 a2, s32 a3, s32 a4);
-f32 *fldSelectRectSetFromSprite(void **a1, void **a2);
+f32 *fldSelectRectSetFromSprite(void **a1, void **a2, s32 a3);
 #ifdef __cplusplus
 f32 *fldSelectRectSetFromList(s64 *a0, gameRainTexture_t *a1);
 #else

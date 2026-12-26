@@ -113,7 +113,7 @@ OFFSET_ASSERT(sprMovieAllocSlot, allocFn, 16);
 typedef struct sprMovieAllocator_tag
 {
     sprMovieAllocSlot *pSlot; ///< 0x0
-    s64 pTextureInfo; ///< 0x8
+    gfdDeviceRenderTextureInfo *pTextureInfo; ///< 0x8
 } sprMovieAllocator;
 SIZE_ASSERT(sprMovieAllocator, 16);
 OFFSET_ASSERT(sprMovieAllocator, pSlot, 0);
@@ -124,12 +124,12 @@ typedef struct sprTexLoad_tag
 {
     u8 unk0[4]; ///< 0x0
     s32 flags; ///< 0x4
-    s64 loadFn; ///< 0x8
-    s64 pTexture; ///< 0x10
-    s64 pFileTable; ///< 0x18
+    gfdTexture *loadFn; ///< 0x8
+    gfdTexture *pTexture; ///< 0x10
+    u32 *pFileTable; ///< 0x18
     s32 fileSize; ///< 0x20
     u8 unk24[4]; ///< 0x24
-    s64 pPakFile; ///< 0x28
+    PAK_FILE *pPakFile; ///< 0x28
 } sprTexLoad;
 SIZE_ASSERT(sprTexLoad, 48);
 OFFSET_ASSERT(sprTexLoad, unk0, 0);
@@ -154,7 +154,7 @@ OFFSET_ASSERT(sub_CCB3B0_ret_t, pTexture, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void camShakeRequest(gfdAnimController *result, long double a1, f32 a3);
+void camShakeRequest(s32 mode, f32 index, f32 duration);
 s64 camShakeBegin(s32 mode, bool resetTime, f32 amplitude);
 f32 camShakeGetPhase(void);
 void camShakeStart(s32 a1);

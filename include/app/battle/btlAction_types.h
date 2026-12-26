@@ -21736,22 +21736,14 @@ OFFSET_ASSERT(fldCollisFloatMatrix, angleDeg, 52);
 /// Size 0x1C.
 typedef struct fldCollisHit_tag
 {
-    f32 posX; ///< 0x0
-    f32 posY; ///< 0x4
-    f32 posZ; ///< 0x8
+    f32 pos[3]; ///< 0x0
     u8 unkc[4]; ///< 0xC
-    f32 dirX; ///< 0x10
-    f32 dirY; ///< 0x14
-    f32 dirZ; ///< 0x18
+    f32 dir[3]; ///< 0x10
 } fldCollisHit;
 SIZE_ASSERT(fldCollisHit, 28);
-OFFSET_ASSERT(fldCollisHit, posX, 0);
-OFFSET_ASSERT(fldCollisHit, posY, 4);
-OFFSET_ASSERT(fldCollisHit, posZ, 8);
+OFFSET_ASSERT(fldCollisHit, pos, 0);
 OFFSET_ASSERT(fldCollisHit, unkc, 12);
-OFFSET_ASSERT(fldCollisHit, dirX, 16);
-OFFSET_ASSERT(fldCollisHit, dirY, 20);
-OFFSET_ASSERT(fldCollisHit, dirZ, 24);
+OFFSET_ASSERT(fldCollisHit, dir, 16);
 
 /// Size 0x10.
 typedef struct fldCollisObjectArray_tag
@@ -21880,16 +21872,12 @@ OFFSET_ASSERT(fldCollisRequest, pCellList, 8);
 /// Size 0x14.
 typedef struct fldCollisResult_tag
 {
-    f32 x; ///< 0x0
-    f32 y; ///< 0x4
-    f32 z; ///< 0x8
+    f32 n[3]; ///< 0x0
     u8 unkc[4]; ///< 0xC
     f32 dist; ///< 0x10
 } fldCollisResult;
 SIZE_ASSERT(fldCollisResult, 20);
-OFFSET_ASSERT(fldCollisResult, x, 0);
-OFFSET_ASSERT(fldCollisResult, y, 4);
-OFFSET_ASSERT(fldCollisResult, z, 8);
+OFFSET_ASSERT(fldCollisResult, n, 0);
 OFFSET_ASSERT(fldCollisResult, unkc, 12);
 OFFSET_ASSERT(fldCollisResult, dist, 16);
 
@@ -22098,7 +22086,7 @@ OFFSET_ASSERT(gfdCommonVec2, y, 4);
 /// Size 0x10.
 typedef struct resrcCollisPointVec_tag
 {
-    u8 x[4]; ///< 0x0
+    f32 x; ///< 0x0
     f32 y; ///< 0x4
     f32 z; ///< 0x8
     u8 unkc[4]; ///< 0xC

@@ -7,7 +7,7 @@
 class appSavePanelTableExtra
 {
 public:
-    s64 m_pData; ///< 0x8
+    u32 *m_pData; ///< 0x8
     s32 m_Size; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 

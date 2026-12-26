@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/facility/combine/fclCmbRootHelp.h"
 
 /// Size 0x90.
 struct PAK_FILE
@@ -275,68 +274,6 @@ OFFSET_ASSERT(appResrcPakData, unk98, 152);
 OFFSET_ASSERT(appResrcPakData, unk9c, 156);
 
 /// Size 0x8.
-typedef struct resrcWeaponFileRecord_tag
-{
-    s8 srcId; ///< 0x0
-    u8 enabled; ///< 0x1
-    u8 loop; ///< 0x2
-    u8 animId; ///< 0x3
-    u8 unk4[4]; ///< 0x4
-} resrcWeaponFileRecord;
-SIZE_ASSERT(resrcWeaponFileRecord, 8);
-OFFSET_ASSERT(resrcWeaponFileRecord, srcId, 0);
-OFFSET_ASSERT(resrcWeaponFileRecord, enabled, 1);
-OFFSET_ASSERT(resrcWeaponFileRecord, loop, 2);
-OFFSET_ASSERT(resrcWeaponFileRecord, animId, 3);
-OFFSET_ASSERT(resrcWeaponFileRecord, unk4, 4);
-
-/// Size 0x3F0.
-struct cnvPostoPtrPakFile_ret_t
-{
-    u8 textureHeader; ///< 0x0
-    resrcWeaponFileRecord weaponRecord; ///< 0x1
-    u8 unk9[3]; ///< 0x9
-    fclResrcTranslate resrcTranslate; ///< 0xC
-    u8 unk1c[8]; ///< 0x1C
-    s32 unk24; ///< 0x24
-    u8 unk28[776]; ///< 0x28
-    cnvPostoPtrPakFile_ret_t_330_t *unk330; ///< 0x330
-    u8 unk338[176]; ///< 0x338
-    cnvPostoPtrPakFile_ret_t_3E8_t *unk3e8; ///< 0x3E8
-};
-SIZE_ASSERT(cnvPostoPtrPakFile_ret_t, 1008);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, textureHeader, 0);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, weaponRecord, 1);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, unk9, 9);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, resrcTranslate, 12);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, unk1c, 28);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, unk24, 36);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, unk28, 40);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, unk330, 816);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, unk338, 824);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, unk3e8, 1000);
-
-/// Size 0x10.
-struct cnvPostoPtrPakFile_ret_t_330_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-};
-SIZE_ASSERT(cnvPostoPtrPakFile_ret_t_330_t, 16);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t_330_t, unk0, 0);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t_330_t, unk8, 8);
-
-/// Size 0x11.
-struct cnvPostoPtrPakFile_ret_t_3E8_t
-{
-    u8 unk0[16]; ///< 0x0
-    u8 unk10; ///< 0x10
-};
-SIZE_ASSERT(cnvPostoPtrPakFile_ret_t_3E8_t, 17);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t_3E8_t, unk0, 0);
-OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t_3E8_t, unk10, 16);
-
-/// Size 0x8.
 typedef struct pakFileEntryTailLink_tag
 {
     s64 pHead; ///< 0x0
@@ -423,7 +360,7 @@ s64 pakFileRequestOpen(s64 a1, s64 a2, s32 a3, s32 a4);
 s32 readCheckPakFile(soundWidgetPakFile *a0);
 void pakFileInitFlagSet(void);
 s64 readEndPakFile(soundWidgetPakFile *a0);
-cnvPostoPtrPakFile_ret_t *cnvPostoPtrPakFile(soundRoyalCardPakFile *a0, s64 a1, s64 a3);
+void *cnvPostoPtrPakFile(soundRoyalCardPakFile *pPak, s32 index, s32 *pSize);
 appResrcPakData *cnvFileNameToPtrPakFile(const char *a0, s32 *a1);
 void appPathNormalize(void *a0, void *a1);
 s64 appPakFileListFind(appPakFileList *a0, s64 a1, char *a2);

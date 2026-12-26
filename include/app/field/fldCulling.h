@@ -31,16 +31,6 @@ OFFSET_ASSERT(fldCullingLightPlane, unkc, 12);
 OFFSET_ASSERT(fldCullingLightPlane, distance, 16);
 OFFSET_ASSERT(fldCullingLightPlane, unk14, 20);
 
-/// Size 0x14.
-typedef struct fldCullingMeshItem_tag
-{
-    u8 unk0[16]; ///< 0x0
-    s32 flags; ///< 0x10
-} fldCullingMeshItem;
-SIZE_ASSERT(fldCullingMeshItem, 20);
-OFFSET_ASSERT(fldCullingMeshItem, unk0, 0);
-OFFSET_ASSERT(fldCullingMeshItem, flags, 16);
-
 /// Size 0x10.
 typedef struct fldCullingMeshTarget_tag
 {
@@ -141,7 +131,7 @@ void resrcSetVisible(appResrcUnit *pRes, char flag, s32 index);
 char fldCullingCharaFlag102(appResrcUnit *pRes);
 char charaResrcCulling(appResrcUnit *pRes, u16 flag);
 char fldCullingCharaFlag208(appResrcUnit *pRes);
-void fldCullingMeshSubmit(fldCullingMeshItem *a0);
+void fldCullingMeshSubmit(appResrcUnit *pRes);
 void fldCullingSyncCallback(void) HIDDEN;
 s64 fldCullingMeshEffect(fldCullingMeshTarget *a0) HIDDEN;
 s64 fldCullingFieldCheck(s64 a1);

@@ -38,7 +38,7 @@ OFFSET_ASSERT(fldBGObjBase, pWork, 72);
 typedef struct fldBGObjCtx_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pWork; ///< 0x48
+    gfdTask_tag_48_t *pWork; ///< 0x48
 } fldBGObjCtx;
 SIZE_ASSERT(fldBGObjCtx, 80);
 OFFSET_ASSERT(fldBGObjCtx, unk0, 0);
@@ -699,7 +699,7 @@ long double fldBGObjGetSearchRatio_0(fldBGObjMainWorkView *a0, appResrcUnit *a1)
 void fldBGObjCalcCameraView(s64 a1, s64 a2);
 s64 gfdMatrix4Inverse_0(_VmathMatrix4 *a0, _VmathMatrix4 *a1);
 void fldBGObjInsertSearchPath(fldMainWork_t *a0, fldBGObjSearchPathList *a1, fldBGObjIntVec3 *a2, fldBGObjIntVec3 *a3, s32 a4, f32 a5);
-appResrcUnit *fldBGObjUpdateSoundPos(appResrcUnit *sound);
+void fldBGObjUpdateSoundPos(fldBGObjSound *sound);
 void fldBGObjUpdateSearchColor(gfdNode *a0, fldCollisHitPoint *a1, fldBGObjSearchArea *a2, u32 a3, long double a4);
 s32 fldBGObjDoorOpenUpdate(gfdTask *id, long double deltaTime) HIDDEN;
 void fldBGObjDoorOpenShutdown(gfdTask *id) HIDDEN;

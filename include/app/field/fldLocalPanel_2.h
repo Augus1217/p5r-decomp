@@ -640,6 +640,7 @@ s64 fldLocalMenuCursorUpdateMatch(fldLocalMenuCursorWork *a0);
 gfdTask *fldPanelMsgSelStart(s32 msgId, s32 arg1, s32 arg2, s32 arg3);
 void fldFlagsClear(void);
 s64 fldPanelRoadmapDrawUpdate(gfdTask *a1, f32 a2) HIDDEN;
+void fldPanelMsgSelFree(gfdTask *a_pTask) HIDDEN;
 void fldLocalEffectUpdate(fldLocalEffectWork *a0);
 f32 fldLocalMenuListInit(fldLocalMenuListState *a0, void *a1);
 s32 fldPanelMsgSelIsDone(void);

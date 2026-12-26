@@ -993,7 +993,8 @@ struct gfdTask_tag_48_t
     s32 maxCount; ///< 0x19C
     u8 unk1a0[4]; ///< 0x1A0
     f32 stepScale; ///< 0x1A4
-    gfdTask_tag_48_t_1A8_t *pCursor; ///< 0x1A8
+    u32 pCursor; ///< 0x1A8
+    u8 pad_1ac[4]; ///< 0x1AC
     gfdTask_tag_48_t_1B0_t *pLayer; ///< 0x1B0
     gfdTask_tag_48_t_1B8_t *pScene; ///< 0x1B8
     fldNpcFlagByte field_1c0; ///< 0x1C0
@@ -4261,20 +4262,6 @@ struct gfdTask_tag_48_t_18_t_50_t_0_t
 SIZE_ASSERT(gfdTask_tag_48_t_18_t_50_t_0_t, 24);
 OFFSET_ASSERT(gfdTask_tag_48_t_18_t_50_t_0_t, unk0, 0);
 OFFSET_ASSERT(gfdTask_tag_48_t_18_t_50_t_0_t, unk10, 16);
-
-/// Size 0x50.
-struct gfdTask_tag_48_t_1A8_t
-{
-    u8 unk0[2]; ///< 0x0
-    u8 unk2; ///< 0x2
-    u8 unk3[69]; ///< 0x3
-    s64 unk48; ///< 0x48
-};
-SIZE_ASSERT(gfdTask_tag_48_t_1A8_t, 80);
-OFFSET_ASSERT(gfdTask_tag_48_t_1A8_t, unk0, 0);
-OFFSET_ASSERT(gfdTask_tag_48_t_1A8_t, unk2, 2);
-OFFSET_ASSERT(gfdTask_tag_48_t_1A8_t, unk3, 3);
-OFFSET_ASSERT(gfdTask_tag_48_t_1A8_t, unk48, 72);
 
 /// Size 0xA0.
 struct gfdTask_tag_48_t_1B0_t

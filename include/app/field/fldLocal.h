@@ -1549,7 +1549,7 @@ gfdTask *fldLocalFieldTaskGetOrCreate(u64 a0);
 void fldLocalFieldTaskKill(void);
 s64 fldLocalTaskSet(gfdTask *a0);
 s64 fldLocalDataClear(void);
-void fldLocalBgmNoSet(s64 a0);
+void fldLocalBgmNoSet(u32 bgmNo);
 char fldLocalCheckTaskRun(gfdTask *id, u64 uid);
 u8 fldLocalAnimHitFlagGet(void);
 void fldLocalSetStartMode(s64 a0);

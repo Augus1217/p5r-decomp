@@ -479,10 +479,14 @@ OFFSET_ASSERT(soundManagerPlaySimpleView, startTime, 24);
 typedef struct soundManagerPlayerSlot_tag
 {
     u8 active; ///< 0x0
-    u8 pad01[7]; ///< 0x1
+    u8 pad01[3]; ///< 0x1
+    s32 releaseState; ///< 0x4
     s32 playerGrp; ///< 0x8
     s32 playerNum; ///< 0xC
-    u8 pad10[20]; ///< 0x10
+    s32 playerType; ///< 0x10
+    u8 pad14[4]; ///< 0x14
+    s64 playTime; ///< 0x18
+    u8 pad20[4]; ///< 0x20
     s32 state; ///< 0x24
     s32 fadeoutTime; ///< 0x28
     s32 fadeTimer; ///< 0x2C
@@ -490,17 +494,23 @@ typedef struct soundManagerPlayerSlot_tag
     u8 pause; ///< 0x44
     u8 pad45[3]; ///< 0x45
     s32 pauseFade; ///< 0x48
-    u8 pad4C[8]; ///< 0x4C
+    u8 isPrepared; ///< 0x4C
+    u8 pad4D[7]; ///< 0x4D
     u8 resumed; ///< 0x54
-    u8 pad55[7]; ///< 0x55
+    u8 pad55[3]; ///< 0x55
+    f32 scale; ///< 0x58
     s32 asrRack; ///< 0x5C
 } soundManagerPlayerSlot;
 SIZE_ASSERT(soundManagerPlayerSlot, 96);
 OFFSET_ASSERT(soundManagerPlayerSlot, active, 0);
 OFFSET_ASSERT(soundManagerPlayerSlot, pad01, 1);
+OFFSET_ASSERT(soundManagerPlayerSlot, releaseState, 4);
 OFFSET_ASSERT(soundManagerPlayerSlot, playerGrp, 8);
 OFFSET_ASSERT(soundManagerPlayerSlot, playerNum, 12);
-OFFSET_ASSERT(soundManagerPlayerSlot, pad10, 16);
+OFFSET_ASSERT(soundManagerPlayerSlot, playerType, 16);
+OFFSET_ASSERT(soundManagerPlayerSlot, pad14, 20);
+OFFSET_ASSERT(soundManagerPlayerSlot, playTime, 24);
+OFFSET_ASSERT(soundManagerPlayerSlot, pad20, 32);
 OFFSET_ASSERT(soundManagerPlayerSlot, state, 36);
 OFFSET_ASSERT(soundManagerPlayerSlot, fadeoutTime, 40);
 OFFSET_ASSERT(soundManagerPlayerSlot, fadeTimer, 44);
@@ -508,9 +518,11 @@ OFFSET_ASSERT(soundManagerPlayerSlot, pad30, 48);
 OFFSET_ASSERT(soundManagerPlayerSlot, pause, 68);
 OFFSET_ASSERT(soundManagerPlayerSlot, pad45, 69);
 OFFSET_ASSERT(soundManagerPlayerSlot, pauseFade, 72);
-OFFSET_ASSERT(soundManagerPlayerSlot, pad4C, 76);
+OFFSET_ASSERT(soundManagerPlayerSlot, isPrepared, 76);
+OFFSET_ASSERT(soundManagerPlayerSlot, pad4D, 77);
 OFFSET_ASSERT(soundManagerPlayerSlot, resumed, 84);
 OFFSET_ASSERT(soundManagerPlayerSlot, pad55, 85);
+OFFSET_ASSERT(soundManagerPlayerSlot, scale, 88);
 OFFSET_ASSERT(soundManagerPlayerSlot, asrRack, 92);
 
 /// Size 0x50.
@@ -519,13 +531,19 @@ typedef struct soundManagerSource3D_tag
     u8 active; ///< 0x0
     u8 pad01[3]; ///< 0x1
     s32 sourceId; ///< 0x4
-    u8 pad08[72]; ///< 0x8
+    f32 pos[3]; ///< 0x8
+    u8 pad14[12]; ///< 0x14
+    f32 coneDir[3]; ///< 0x20
+    u8 pad2C[36]; ///< 0x2C
 } soundManagerSource3D;
 SIZE_ASSERT(soundManagerSource3D, 80);
 OFFSET_ASSERT(soundManagerSource3D, active, 0);
 OFFSET_ASSERT(soundManagerSource3D, pad01, 1);
 OFFSET_ASSERT(soundManagerSource3D, sourceId, 4);
-OFFSET_ASSERT(soundManagerSource3D, pad08, 8);
+OFFSET_ASSERT(soundManagerSource3D, pos, 8);
+OFFSET_ASSERT(soundManagerSource3D, pad14, 20);
+OFFSET_ASSERT(soundManagerSource3D, coneDir, 32);
+OFFSET_ASSERT(soundManagerSource3D, pad2C, 44);
 
 /// Size 0x58.
 typedef struct soundManagerStartRequestView_tag

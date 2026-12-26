@@ -32,7 +32,7 @@ OFFSET_ASSERT(utlListGetNodeDataFromID_ret_t, unk38, 56);
 struct utlListGetNodeDataFromID_ret_t_10_t
 {
     u8 unk0[768]; ///< 0x0
-    s64 unk300; ///< 0x300
+    gfdEPL *unk300; ///< 0x300
 };
 SIZE_ASSERT(utlListGetNodeDataFromID_ret_t_10_t, 776);
 OFFSET_ASSERT(utlListGetNodeDataFromID_ret_t_10_t, unk0, 0);

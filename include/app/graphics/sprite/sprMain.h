@@ -308,22 +308,7 @@ typedef struct sprMainQuad_tag
     f32 uvGy; ///< 0x74
     f32 uvHx; ///< 0x78
     u8 unk7c[4]; ///< 0x7C
-    s32 cornerPosX0; ///< 0x80
-    s32 cornerPosY0; ///< 0x84
-    s32 cornerPosZ0; ///< 0x88
-    u8 unk8c[4]; ///< 0x8C
-    s32 cornerPosX1; ///< 0x90
-    s32 cornerPosY1; ///< 0x94
-    s32 cornerPosZ1; ///< 0x98
-    u8 unk9c[4]; ///< 0x9C
-    s32 cornerPosX2; ///< 0xA0
-    s32 cornerPosY2; ///< 0xA4
-    s32 cornerPosZ2; ///< 0xA8
-    u8 unkac[4]; ///< 0xAC
-    s32 cornerPosX3; ///< 0xB0
-    s32 cornerPosY3; ///< 0xB4
-    s32 cornerPosZ3; ///< 0xB8
-    u8 unkbc[4]; ///< 0xBC
+    f32 vertexPos[16]; ///< 0x80
     s32 texLeft; ///< 0xC0
     s32 texTop; ///< 0xC4
     s32 texRight; ///< 0xC8
@@ -363,22 +348,7 @@ OFFSET_ASSERT(sprMainQuad, uvGx, 112);
 OFFSET_ASSERT(sprMainQuad, uvGy, 116);
 OFFSET_ASSERT(sprMainQuad, uvHx, 120);
 OFFSET_ASSERT(sprMainQuad, unk7c, 124);
-OFFSET_ASSERT(sprMainQuad, cornerPosX0, 128);
-OFFSET_ASSERT(sprMainQuad, cornerPosY0, 132);
-OFFSET_ASSERT(sprMainQuad, cornerPosZ0, 136);
-OFFSET_ASSERT(sprMainQuad, unk8c, 140);
-OFFSET_ASSERT(sprMainQuad, cornerPosX1, 144);
-OFFSET_ASSERT(sprMainQuad, cornerPosY1, 148);
-OFFSET_ASSERT(sprMainQuad, cornerPosZ1, 152);
-OFFSET_ASSERT(sprMainQuad, unk9c, 156);
-OFFSET_ASSERT(sprMainQuad, cornerPosX2, 160);
-OFFSET_ASSERT(sprMainQuad, cornerPosY2, 164);
-OFFSET_ASSERT(sprMainQuad, cornerPosZ2, 168);
-OFFSET_ASSERT(sprMainQuad, unkac, 172);
-OFFSET_ASSERT(sprMainQuad, cornerPosX3, 176);
-OFFSET_ASSERT(sprMainQuad, cornerPosY3, 180);
-OFFSET_ASSERT(sprMainQuad, cornerPosZ3, 184);
-OFFSET_ASSERT(sprMainQuad, unkbc, 188);
+OFFSET_ASSERT(sprMainQuad, vertexPos, 128);
 OFFSET_ASSERT(sprMainQuad, texLeft, 192);
 OFFSET_ASSERT(sprMainQuad, texTop, 196);
 OFFSET_ASSERT(sprMainQuad, texRight, 200);
@@ -836,7 +806,7 @@ typedef struct PACKED sprPanelSearchObjSpriteBatch_tag
     s32 stride; ///< 0x24
     s32 bufId; ///< 0x28
     s32 bufSize; ///< 0x2C
-    s64 pUserData; ///< 0x30
+    gfdTexture *pUserData; ///< 0x30
     s32 batchId; ///< 0x38
 } sprPanelSearchObjSpriteBatch;
 SIZE_ASSERT(sprPanelSearchObjSpriteBatch, 60);
@@ -1009,10 +979,10 @@ u32 sprGetSpriteID(sprWork_s *a_hSprite);
 f32 sprGetResourceTexPosX(sprMainSpriteInstance *a0);
 f32 sprGetResourceTexPosY(sprMainSpriteInstance *a0);
 f32 sprGetResourceTexWidth(sprWork_s *a_hSprite);
-long double sprMainGetResourceWidth(sprWork_s *a0, s32 a1);
+f32 sprMainGetResourceWidth(sprWork_s *a0, s32 a1);
 fldIconEntry *sprMainGetSpriteInfo(fldIconEntry *result, sprMainSpriteInfo *a1);
 f32 sprMainGetResourceTexPosZ(sprPanelQuickRoadmapSprA *a0);
-long double sprMainGetPanelResourceWidth(sprPanelQuickRoadmapSprB *a0, s32 a1);
+f32 sprMainGetPanelResourceWidth(sprPanelQuickRoadmapSprB *a0, s32 a1);
 f32 sprMainNoop(void);
 f32 sprMainSelectSpriteNoResult(sprSpriteList *a0, s32 a1);
 f32 sprGetResourceTexHeight(sprWork_s *a_hSprite);
@@ -1063,8 +1033,8 @@ void sprMainSetSpriteParams(sprSpriteList *a0, s32 a1, s32 a2, s32 a3, f32 a4, f
 void j_sprMainSetSpriteParams(void *a1, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
 s32 sprMainCheckRender3D(sprMainSpriteInstance *a0);
 s32 sprMainGetHandleStretchLength(sprMainSpriteInstance *a0);
-long double sprMainGetSpriteListResourceWidth(sprSpriteList *a0, s32 a1);
-long double sprMainGetSpriteListResourceHeight(sprSpriteList *a0, s32 a1);
+f32 sprMainGetSpriteListResourceWidth(sprSpriteList *a0, s32 a1);
+f32 sprMainGetSpriteListResourceHeight(sprSpriteList *a0, s32 a1);
 s64 sprMainSetSpriteBlendMode(sprWork_s *a0, s32 a1, s32 a2);
 s64 sprMainSetSpriteFilterMode(sprSpriteList *a0, s32 a1, s32 a2);
 s64 sprMainSetSpriteOverlayColor(sprPanelQuickRoadmapSprB *a0, s32 a1, u32 a2);
@@ -1083,8 +1053,8 @@ s64 sprMainDrawSpriteThunk(void);
 s64 sprMainDrawSpriteBasicThunk(void);
 void sprMainWorkDestroy(sprHandleFiles *a1);
 void j_sprMainSetSpriteParams_0(void *a1, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
-long double sprMainGetSpriteIdResourceWidth(sprMainScreenInfo *a0, s32 a1);
-long double sprMainGetSpriteIdResourceHeight(sprMainScreenInfo *a0, s32 a1);
+f32 sprMainGetSpriteIdResourceWidth(sprMainScreenInfo *a0, s32 a1);
+f32 sprMainGetSpriteIdResourceHeight(sprMainScreenInfo *a0, s32 a1);
 sprWork_s *sprCreateHandleRef(sprWork_s *a_hSpriteRef);
 void sprMainInitHandleSprites(sprMainHandleSet *a0);
 void sprMainCopySpriteParams(f32 *a0, sprMainSpriteCopySource *a1);

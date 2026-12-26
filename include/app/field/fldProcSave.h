@@ -215,8 +215,8 @@ extern "C" {
 s64 fldProcOptionTableSave(s64 a1, s64 a2, s64 a3);
 u16 *fldProcOptionTableSwapEndian(appSaveBlockData *a0);
 s64 fldProcOptionTableLoad(s64 a1, s64 a2, s64 a3);
-s64 fldProcOptionPointSave(s64 a1, s64 a2, s64 a3);
-s64 fldProcOptionPointLoad(s64 a1, s64 a2, s64 a3);
+u32 *fldProcOptionPointSave(u32 version, u32 size, u32 *pBuf);
+u32 *fldProcOptionPointLoad(u32 version, u32 size, u32 *pBuf);
 s64 gameSaveHeaderWrite(s64 a1, s64 a2, s64 a3);
 s64 gameSaveHeaderRead(s64 a1, s64 a2, s64 a3);
 s64 gameSaveSystemWrite(s64 a1, s64 a2, s64 a3);

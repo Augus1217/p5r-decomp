@@ -686,9 +686,9 @@ void shdCampEntryGetLayout(shdSelectDrawState *a0, s32 a1, char a2, shdSelectWor
 void shdCampEntryDrawAll(shdSelectDrawState *a0, f32 a1, f32 a2);
 s64 fldSelectGenericTaskUpdate(gfdTask *a0) HIDDEN;
 s64 fldBankMaskGetNthClearBit(s64 a1, s64 a2, s64 a3);
-void fldBankLabelDraw(fldBankLabelDrawParam *a0, s32 a1, s32 a2, u8 a3, f32 a4, f32 a5, long double a6) HIDDEN;
+void fldBankLabelDraw(fldBankLabelDrawParam *pParam, s32 index, s32 color, u8 alpha, f32 scaleX, f32 scaleY, f32 rotAngle) HIDDEN;
 void fclBankManagerDrawLabel(itfBankManagerLabel *a0, s32 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6) HIDDEN;
-void fldBankMessageDraw(fldBankMessageDrawParam *a0, u32 a1, u8 a2, f32 a3, f32 a4, f64 a5, long double a6) HIDDEN;
+void fldBankMessageDraw(fldBankMessageDrawParam *pParam, u32 color, u8 alpha, f32 scaleX, f32 scaleY, f32 depth, f32 rotAngle) HIDDEN;
 s64 gameSelectGenericUpdate(gfdTask *a0) HIDDEN;
 s64 fldTaskFreeWorkAndBuffer(gfdTask *a0) HIDDEN;
 s64 cmpItemSelectProc(gfdTask *a0) HIDDEN;

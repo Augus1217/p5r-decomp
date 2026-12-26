@@ -300,7 +300,7 @@ OFFSET_ASSERT(fldSoundHolderOwner, player, 72);
 typedef struct fldSoundHolder_tag
 {
     u8 unk0[72]; ///< 0x0
-    fldSoundPlayer_t *player; ///< 0x48
+    fldSoundPlayer *player; ///< 0x48
 } fldSoundHolder;
 SIZE_ASSERT(fldSoundHolder, 80);
 OFFSET_ASSERT(fldSoundHolder, unk0, 0);
@@ -321,10 +321,10 @@ typedef struct fldSoundPlayer_tag
 {
     u8 unk0[8]; ///< 0x0
     sndAppPlayer *pPlayer; ///< 0x8
-} fldSoundPlayer_t;
-SIZE_ASSERT(fldSoundPlayer_t, 16);
-OFFSET_ASSERT(fldSoundPlayer_t, unk0, 0);
-OFFSET_ASSERT(fldSoundPlayer_t, pPlayer, 8);
+} fldSoundPlayer;
+SIZE_ASSERT(fldSoundPlayer, 16);
+OFFSET_ASSERT(fldSoundPlayer, unk0, 0);
+OFFSET_ASSERT(fldSoundPlayer, pPlayer, 8);
 
 /// Size 0xC1.
 typedef struct fldTaskActiveState_tag

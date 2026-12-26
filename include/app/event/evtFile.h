@@ -62,7 +62,7 @@ s32 evtFileGetHeaderType(evtFileWork_s *a0);
 char evtFileCheckHeaderFlag(evtFileWork_s *a_hFile, u32 a_FlagBit);
 s32 evtFileGetTotalFrame(evtFileWork_s *a0);
 f32 evtFileGetFrameRate(evtFileWork_s *a0);
-s64 evtFileGetBaseFps(evtFileWork_s *a0);
+f32 evtFileGetBaseFps(evtFileWork_s *a_hFile);
 s32 evtFileGetStartFrame(evtFileWork_s *a0);
 s32 evtFileGetLetterBoxInFrame(evtFileWork_s *result);
 char evtFileEnvironmentApplySceneInit(evtFileWork_s *a_hFile);

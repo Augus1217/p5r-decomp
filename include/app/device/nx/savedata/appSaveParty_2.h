@@ -7,7 +7,7 @@
 class gameDeviceSlot
 {
 public:
-    s64 m_pBuffer; ///< 0x8
+    u16 *m_pBuffer; ///< 0x8
     s32 m_Index; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 

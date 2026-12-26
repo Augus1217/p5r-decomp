@@ -282,7 +282,7 @@ s64 evtMiscSearchCustomRes(void);
 s32 evtCmd_MODEL_ROTATE_UpdateAnimDataTemplate(s32 *a1, u32 *a2, f32 *a3, f32 a4);
 s64 evtPathInitialize(evtPathData_t *a0, _VmathVector3 *a1, _VmathQuat *a2);
 f32 evtPathGetLength(evtPathData_t *a_pData, f32 a_PosX, f32 a_PosY, f32 a_PosZ);
-s64 evtPathGetCoord(_VmathVector3 *a1, u32 *a2, f32 a3, f32 a4, f32 a5);
+void evtPathGetCoord(_VmathVector3 *pOut, evtPathData_t *pData, f32 x, f32 y, f32 z);
 void evtPathInput(s32 *a1, s64 a2, u32 *a3, char a4);
 void evtPathOutput(void *a_pBuffer, u32 *a_pIndex, evtPathData_t *a_pData, u8 a_EndianType);
 s64 evtMsgRootGetPos(u32 *a1, u32 *a2, u32 a3);

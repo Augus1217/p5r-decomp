@@ -749,18 +749,6 @@ SIZE_ASSERT(datNameLoadSize, 8);
 OFFSET_ASSERT(datNameLoadSize, size, 0);
 
 /// Size 0x18.
-typedef struct datNameOffsetE_tag
-{
-    s64 pOffsets; ///< 0x0
-    void *pBuf; ///< 0x8
-    s64 pOffsetsAux; ///< 0x10
-} datNameOffsetE;
-SIZE_ASSERT(datNameOffsetE, 24);
-OFFSET_ASSERT(datNameOffsetE, pOffsets, 0);
-OFFSET_ASSERT(datNameOffsetE, pBuf, 8);
-OFFSET_ASSERT(datNameOffsetE, pOffsetsAux, 16);
-
-/// Size 0x18.
 typedef struct datNameOffsetQ_tag
 {
     s64 pOffsets; ///< 0x0
@@ -771,6 +759,30 @@ SIZE_ASSERT(datNameOffsetQ, 24);
 OFFSET_ASSERT(datNameOffsetQ, pOffsets, 0);
 OFFSET_ASSERT(datNameOffsetQ, pBuf, 8);
 OFFSET_ASSERT(datNameOffsetQ, pOffsetsAux, 16);
+
+/// Size 0x20.
+typedef struct datNameTableE_tag
+{
+    char *pText; ///< 0x0
+    u16 *pOffsets; ///< 0x8
+    void *pBuf; ///< 0x10
+    s64 pOffsetsAux; ///< 0x18
+} datNameTableE;
+SIZE_ASSERT(datNameTableE, 32);
+OFFSET_ASSERT(datNameTableE, pText, 0);
+OFFSET_ASSERT(datNameTableE, pOffsets, 8);
+OFFSET_ASSERT(datNameTableE, pBuf, 16);
+OFFSET_ASSERT(datNameTableE, pOffsetsAux, 24);
+
+/// Size 0x10.
+typedef struct datNameTable_tag
+{
+    char *pText; ///< 0x0
+    u16 *pOffsets; ///< 0x8
+} datNameTable;
+SIZE_ASSERT(datNameTable, 16);
+OFFSET_ASSERT(datNameTable, pText, 0);
+OFFSET_ASSERT(datNameTable, pOffsets, 8);
 
 /// Size 0x28.
 typedef struct datNameTextEntry_tag
@@ -2073,8 +2085,7 @@ extern u16 datNameCountR HIDDEN;
 extern u16 datNameCountS[3] HIDDEN;
 extern datPlayerVisualTable *tblPlayerVisual HIDDEN;
 extern datPlayerCameraTable *tblPlayerCamera HIDDEN;
-extern char *datTableSkillTexts HIDDEN;
-extern u16 *datNameOffsetsF HIDDEN;
+extern datNameTable datTableSkillTexts HIDDEN;
 extern datPersonaModel *tblPersonaVisual HIDDEN;
 extern datPersonaCamera *tblPersonaCamera HIDDEN;
 extern datEnemyCylinder *tblEnemyVisual HIDDEN;
@@ -2094,20 +2105,16 @@ extern u8 *datTableBase HIDDEN;
 extern datEncountTable *tblEncount HIDDEN;
 extern datEncountForcedPartyTable *tblEncountForcedParty HIDDEN;
 extern datChallenge *tblEncountChallenge HIDDEN;
-extern char *datNameTextA HIDDEN;
-extern u16 *datNameOffsetsA HIDDEN;
-extern char *datNameTextB HIDDEN;
-extern u16 *datNameOffsetsB HIDDEN;
-extern char *datTableEnemyNames HIDDEN;
-extern u16 *datNameOffsetsD HIDDEN;
-extern char *datNameTextE HIDDEN;
-extern datNameOffsetE datNameOffsetsE HIDDEN;
+extern datNameTable datNameTextA HIDDEN;
+extern datNameTable datNameTextB HIDDEN;
+extern datNameTable datTableEnemyNames HIDDEN;
+extern datNameTableE datNameTextE HIDDEN;
 extern datNameTextEntry datNameTextP HIDDEN;
 extern void *datNameOffsetsP HIDDEN;
 extern void *datNameTextR HIDDEN;
 extern datNameOffsetQ datNameOffsetsQ HIDDEN;
-extern char *datTableFieldTexts HIDDEN;
-extern u16 *datNameOffsetsL HIDDEN;
+extern datNameTable datTableFieldTexts HIDDEN;
+extern datNameTable datTableFieldLabels HIDDEN;
 extern datTableDataPair datTableData HIDDEN;
 extern datAIXls_Sub_t *tblAIXlsSub HIDDEN;
 #ifdef __cplusplus

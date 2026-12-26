@@ -972,7 +972,7 @@ s64 fldTypedObjectGetType(void);
 void royalMypalaceMovieUpdate(fldMypalaceMovieWork *a0, u16 a1);
 bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *a0);
 void fldVideoViewerRequestImage(fldVideoViewerImageWork *a0);
-void fldVideoViewerDrawFill(__n128 a0, void *a1, fldVideoViewerDrawParam *a2) HIDDEN;
+void fldVideoViewerDrawFill(void *pTask, fldVideoViewerDrawParam *pParam) HIDDEN;
 void subVideoViewerDraw(s64 a0, fclVideoViewerDrawState *a1) HIDDEN;
 sprWork_s *fldDrawWipeSprite(s64 a0, fldWipeSpriteWork *a1) HIDDEN;
 void fldDrawWipeEffect(s64 a0, fldWipeEffectWork *a1) HIDDEN;

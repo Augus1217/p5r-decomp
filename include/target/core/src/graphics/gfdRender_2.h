@@ -160,7 +160,7 @@ OFFSET_ASSERT(gfdRenderTransform, matP, 60);
 extern "C" {
 #endif
 s64 gfdRenderCommitState(s64 unused, s32 slot) HIDDEN;
-void gfdRenderSetAlphaFunc(s64 a1, s64 a2, s64 a3);
+void gfdRenderSetAlphaFunc(u32 prio, s32 func, gfdTexture *pTexture);
 void gfdRenderSetBlendFunc(u32 prio, u16 srcColor, u16 dstColor, u16 srcAlpha, u16 dstAlpha);
 void gfdRenderSetBlendOp(u32 prio, u16 color, u16 alpha);
 void gfdRenderSetBlendMode(u32 prio, u32 type);

@@ -3,6 +3,18 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
+typedef struct fldSoundState_tag
+{
+    u16 flags; ///< 0x0
+    u8 pad2[6]; ///< 0x2
+    sndAppPlayer *pPlayer; ///< 0x8
+} fldSoundState_t;
+SIZE_ASSERT(fldSoundState_t, 16);
+OFFSET_ASSERT(fldSoundState_t, flags, 0);
+OFFSET_ASSERT(fldSoundState_t, pad2, 2);
+OFFSET_ASSERT(fldSoundState_t, pPlayer, 8);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -15,7 +27,7 @@ void fldSoundApplySelectorLabels(void);
 void fldSoundReleasePlayers(void);
 void fldSoundRelease(void);
 void fldSoundNop(void);
-void fldSoundReqBGM(char no);
+void fldSoundReqBGM(s16 no);
 void fldSoundStopBGM(void);
 s32 fldSoundGetFieldBGMNo(u16 major, u16 minor, u8 divIndex);
 void fldSoundStoreBGMPlayTime(void);
@@ -24,12 +36,11 @@ s64 fldSoundReqComSE(s64 a1);
 void fldSoundPlayCue(s32 cueId);
 void fldSoundStop_0(void);
 void fldSoundSetPause(bool pause);
-void fldSoundPlayVoiceIfIdle(u32 a0);
+void fldSoundPlayVoiceIfIdle(u32 cueId);
 void fldSoundPlaySubVoiceIfIdle(u32 a0);
 s64 fldIdGetLookupValue(s64 id);
 void fldSoundNoop(void);
-extern u8 fldSndFlag HIDDEN;
-extern sndAppPlayer *fldSoundPlayer HIDDEN;
+extern fldSoundState_t fldSoundState HIDDEN;
 #ifdef __cplusplus
 }
 #endif

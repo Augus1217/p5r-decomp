@@ -352,7 +352,7 @@ typedef struct cmpCommuCursorEffectWork_tag
     f32 scale; ///< 0xCD0
     f32 speed; ///< 0xCD4
     f32 timer; ///< 0xCD8
-    s32 fadeSpd; ///< 0xCDC
+    f32 fadeSpd; ///< 0xCDC
 } cmpCommuCursorEffectWork;
 SIZE_ASSERT(cmpCommuCursorEffectWork, 3296);
 OFFSET_ASSERT(cmpCommuCursorEffectWork, unk0, 0);
@@ -2477,6 +2477,7 @@ void cmpMiscInitRandomPanel(cmpCommuMenuState *a0);
 s32 cmpCommuSeqBaseSyncAll(s64 a1);
 s64 cmpCommuBustupTaskStart(s64 a1, s64 a2, s64 a3);
 s64 cmpCommuBustupTaskUpdate(gfdTask *a1) HIDDEN;
+void fclCommonAllFree(gfdTask *task) HIDDEN;
 s64 fclScript_CALL_CONF_COOPERATION(void);
 u32 *cmpCommuBustupObjectReleaseRefs(cmpListObjectWork *a0);
 #ifdef __cplusplus
