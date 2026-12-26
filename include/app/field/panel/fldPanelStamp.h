@@ -405,7 +405,7 @@ s64 padDataGetAxisY(fldGameData_t *pData);
 s64 itfButtonGuideIconsLoad(itfButtonGuideIconSet *a0);
 s32 fldModelSlotGetId(s64 a1, s64 a2);
 s32 fldModelSlotLinkGetResId(fldModelSlotLink *pLink, s64 slot);
-appInputSlotEntry *gfdGetAppObject(gfdAppCtx *pCtx, s64 slot);
+sub_CDE5CC_ret_t *gfdGetAppObject(gfdAppCtx *pCtx, s64 slot);
 s64 fldPanelStampEntryInit(fldModelSlotLink *pLink);
 extern u32 itfButtonGuideMaskIconOffsets[16] HIDDEN;
 extern u8 sprInputPadMaskToButtonIdJumpTable HIDDEN;
