@@ -27,7 +27,7 @@ void btl::Damage::SetHit(_VmathPoint3 *pPos, s32 damage, bool bActive, bool bSki
     }
     m_DigitCount = digits;
     m_PosX = pPos->x;
-    *(f32 *)&m_PosY = pPos->y;
+    m_PosY = pPos->y;
     *(f32 *)&m_PosZ = pPos->z;
     m_bHold = 0;
     m_Threshold = 1065353216;
@@ -70,7 +70,7 @@ void btl::Damage::SetHit(_VmathPoint3 *pPos, s32 damage, bool bActive, bool bSki
     f32 y = pPos->y;
     f32 z = pPos->z;
     m_PosX = x;
-    reinterpret_cast<f32 &>(m_PosY) = y;
+    m_PosY = y;
     m_bHold = 0;
     reinterpret_cast<f32 *>(m_PosZ)[0] = z;
     m_Threshold = 0x3F800000;
@@ -114,7 +114,7 @@ void btl::Damage::SetHit(_VmathPoint3 *pPos, s32 damage, bool bActive, bool bSki
     }
     m_DigitCount = digits;
     m_PosX = pPos->x;
-    reinterpret_cast<f32 &>(m_PosY) = pPos->y;
+    m_PosY = pPos->y;
     reinterpret_cast<f32 *>(m_PosZ)[0] = pPos->z;
     m_bHold = 0;
     m_Threshold = 0x3F800000;
@@ -215,7 +215,7 @@ void btl::Damage::SetWeak(_VmathPoint3 *pPos)
 
     m_State = 2;
     m_PosX = pPos->x;
-    m_PosY = *(s32 *)&pPos->y;
+    m_PosY = pPos->y;
     z = pPos->z;
     m_DigitCount = 5;
     m_Threshold = 1066192077;
@@ -232,7 +232,7 @@ void btl::Damage::SetWeak(_VmathPoint3 *pPos)
 {
     m_State = 2;
     m_PosX = pPos->x;
-    reinterpret_cast<f32 &>(m_PosY) = pPos->y;
+    m_PosY = pPos->y;
     f32 z = pPos->z;
     m_DigitCount = 5;
     m_Threshold = 1066192077;
@@ -249,7 +249,7 @@ void btl::Damage::SetWeak(_VmathPoint3 *pPos)
 {
     m_State = 2;
     m_PosX = pPos->x;
-    reinterpret_cast<f32 &>(m_PosY) = pPos->y;
+    m_PosY = pPos->y;
     f32 posZ = pPos->z;
     m_DigitCount = 5;
     m_Threshold = 0x3F8CCCCD;
@@ -273,7 +273,7 @@ void btl::Damage::SetBlock(_VmathPoint3 *pPos)
     m_State = 3;
     m_PosX = pPos->x;
     m_DigitCount = 5;
-    reinterpret_cast<f32 &>(m_PosY) = pPos->y;
+    m_PosY = pPos->y;
     m_Threshold = 0x3FCCCCCD;
     m_ScaleX = 1.5625f;
     reinterpret_cast<f32 *>(&m_ScaleY)[0] = 1.5625f;
@@ -288,7 +288,7 @@ void btl::Damage::SetBlock(_VmathPoint3 *pPos)
 {
     m_State = 3;
     m_PosX = pPos->x;
-    reinterpret_cast<f32 &>(m_PosY) = pPos->y;
+    m_PosY = pPos->y;
     f32 posZ = pPos->z;
     m_DigitCount = 5;
     m_Threshold = 0x3FCCCCCD;
@@ -309,7 +309,7 @@ void btl::Damage::SetCritical(_VmathPoint3 *pPos)
 {
     m_State = 4;
     m_PosX = pPos->x;
-    reinterpret_cast<f32 &>(m_PosY) = pPos->y;
+    m_PosY = pPos->y;
     f32 z = pPos->z;
     m_DigitCount = 5;
     m_Threshold = 0x3F4CCCCD;
@@ -326,7 +326,7 @@ void btl::Damage::SetCritical(_VmathPoint3 *pPos)
 {
     m_State = 4;
     m_PosX = pPos->x;
-    reinterpret_cast<f32 &>(m_PosY) = pPos->y;
+    m_PosY = pPos->y;
     f32 posZ = pPos->z;
     m_DigitCount = 5;
     m_Threshold = 0x3F4CCCCD;
