@@ -50,6 +50,18 @@ public:
 SIZE_ASSERT(itfChatDraw, 8);
 #endif
 
+/// Size 0x1F0.
+typedef struct itfChatDrawWork_tag
+{
+    u8 unk0[480]; ///< 0x0
+    void *pListHead; ///< 0x1E0
+    void *pListTail; ///< 0x1E8
+} itfChatDrawWork;
+SIZE_ASSERT(itfChatDrawWork, 496);
+OFFSET_ASSERT(itfChatDrawWork, unk0, 0);
+OFFSET_ASSERT(itfChatDrawWork, pListHead, 480);
+OFFSET_ASSERT(itfChatDrawWork, pListTail, 488);
+
 /// Size 0x4.
 typedef struct itfChatEffectStateView_tag
 {
@@ -578,7 +590,7 @@ struct itfChat_s
     u8 unk4[4]; ///< 0x4
     void *plist; ///< 0x8
     void *pResourceList; ///< 0x10
-    gfdTask *drawProcess; ///< 0x18
+    itfChat_s_18_t *drawProcess; ///< 0x18
 };
 SIZE_ASSERT(itfChat_s, 32);
 OFFSET_ASSERT(itfChat_s, index, 0);
@@ -586,6 +598,16 @@ OFFSET_ASSERT(itfChat_s, unk4, 4);
 OFFSET_ASSERT(itfChat_s, plist, 8);
 OFFSET_ASSERT(itfChat_s, pResourceList, 16);
 OFFSET_ASSERT(itfChat_s, drawProcess, 24);
+
+/// Size 0x50.
+struct itfChat_s_18_t
+{
+    u8 unk0[72]; ///< 0x0
+    itfChatDrawWork *pLayout; ///< 0x48
+};
+SIZE_ASSERT(itfChat_s_18_t, 80);
+OFFSET_ASSERT(itfChat_s_18_t, unk0, 0);
+OFFSET_ASSERT(itfChat_s_18_t, pLayout, 72);
 
 /// Size 0x8.
 struct sub_ED0D2C_ret_t
