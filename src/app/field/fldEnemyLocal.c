@@ -52,7 +52,16 @@ s32 fldLocalCheckSkipFlag(gfdTask *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/8 words differ
+s32 fldLocalCheckSkipFlag(gfdTask *pTask)
+{
+    return ((u8)pTask->workData[1].field_7cc0 >> 3) & 1;
+}
+#else
 INCLUDE_ASM(fldLocalCheckSkipFlag);
+#endif
+
 #endif
 
 #endif
@@ -98,8 +107,22 @@ s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *pEnemy)
+{
+    if (!(fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy) & 1))
+    {
+        return 0;
+    }
+    return (pEnemy->flags >> 4) & 1;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckLostFlag);
+#endif
+
 #endif
 
 #endif
@@ -159,6 +182,18 @@ s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *pEnemy)
+{
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy) & 1)
+    {
+        return (pEnemy->flags >> 6) & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckLockFlag);
 #endif
@@ -167,6 +202,8 @@ INCLUDE_ASM(fldEnemyCheckLockFlag);
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 7/16 words differ
 s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
@@ -202,11 +239,25 @@ s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
     if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
     {
         return a0->flags & 1;
+    }
+    return 0;
+}
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *pEnemy)
+{
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy) & 1)
+    {
+        return pEnemy->flags & 1;
     }
     return 0;
 }
 #else
 INCLUDE_ASM(fldEnemyCheckMoveHold);
+#endif
+
 #endif
 
 #endif
@@ -261,8 +312,22 @@ s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *pEnemy)
+{
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)pEnemy) & 1)
+    {
+        return (pEnemy->flags >> 1) & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckFindHold);
+#endif
+
 #endif
 
 #endif
@@ -305,6 +370,7 @@ bool fldEnemyCheckInFindCone(s16 *a0, fldEnemyInActor *a1, _VmathVector3 *a2, f3
     fldVec3Normalize(&dir, &dir);
     return !(dir.x * face.x + dir.y * face.y + dir.z * face.z < a3);
 }
+
 #else
 INCLUDE_ASM(fldEnemyCheckInFindCone);
 #endif
@@ -369,8 +435,22 @@ s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckSearchFlag(fldEnemyStatus *pEnemy)
+{
+    if (fldLocalCheckEnemyEnabled() & 1)
+    {
+        return (pEnemy->flags >> 2) & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckSearchFlag);
+#endif
+
 #endif
 
 #endif
@@ -540,8 +620,59 @@ s32 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *a2)
     a2->flags |= 8;
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 16/60 words differ
+s32 fldEmyMiscCheckSurprise(gfdTask *pTask, fldEmyMiscActor *pActor)
+{
+    gfdTask_tag_48_t *pData;
+    u32 limit;
+    s16 noneId;
+
+    if (pActor->flags & 0x10)
+    {
+        return 0;
+    }
+    pData = pTask->workData;
+    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pData) & 1))
+    {
+        return 0;
+    }
+    limit = (fldLocalCheckAlertMax() & 1) ? 99 : 100;
+    if ((u32)fldLocalGetAlertValue_1() >= limit)
+    {
+        return 0;
+    }
+    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pData) & 1))
+    {
+        return 0;
+    }
+    if (fldLocalCheckAnyEnemyFlag((fldEnemyTable *)pData) & 1)
+    {
+        return 0;
+    }
+    if (fldEnemyCheckPathValid((gfdTask *)pData->field_108))
+    {
+        return 0;
+    }
+    pActor->flags |= 0x10;
+    noneId = fldEmyMiscGetNoneId();
+    if (noneId < 1)
+    {
+        return 0;
+    }
+    if ((u8)fldMiscGetRandom(100) >= (s16)(noneId + (u8)pData[2].entryIconId))
+    {
+        return 0;
+    }
+    pActor->flags |= 8;
+    return 1;
+}
 #else
 INCLUDE_ASM(fldEmyMiscCheckSurprise);
+#endif
+
 #endif
 
 #endif
@@ -595,8 +726,22 @@ s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckAlertFlag(fldEnemyStatus *pEnemy)
+{
+    if (fldLocalCheckEnemyEnabled() & 1)
+    {
+        return (pEnemy->flags >> 3) & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckAlertFlag);
+#endif
+
 #endif
 
 #endif
@@ -698,8 +843,31 @@ void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/24 words differ
+void fldEmySetEffectTarget(fldEmyEffectTarget *pEnemy, char bEnable)
+{
+    if (bEnable & 1)
+    {
+        pEnemy->flags |= 0x2000;
+    }
+    else
+    {
+        pEnemy->flags &= ~0x2000;
+        if (pEnemy->pItemArray != NULL)
+        {
+            fldEmyResrcRelease(pEnemy->pResrc, pEnemy->pItemArray);
+            gfdItemArrayRelease(pEnemy->pItemArray);
+            pEnemy->pItemArray = NULL;
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldEmySetEffectTarget);
+#endif
+
 #endif
 
 #endif
@@ -716,7 +884,31 @@ void fldEmyBaseShutdownDebugViewer(fldEmyBaseOwner *a0)
     }
 }
 
+#ifdef NON_MATCHING
+// 18/20 words differ
+s32 fldLocalGetLookupValue(fldLocalEnemyInfo *pEnemy)
+{
+    fldLocalEnemyState *pState = pEnemy->pState;
+
+    if (pState == NULL)
+    {
+        return -1;
+    }
+    switch ((u16)pState->stateNo)
+    {
+    case 0:
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+        return fldIdGetLookupValue((u16)pState->lookupId);
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM(fldLocalGetLookupValue);
+#endif
+
 gfdTask *j_fldEmyFootStepCreate(gfdTask *a0)
 {
     return (gfdTask *)fldEmyFootStepCreate(a0);

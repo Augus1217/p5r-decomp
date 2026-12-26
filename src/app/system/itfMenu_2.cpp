@@ -622,7 +622,18 @@ bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/5 words differ
+bool itfMenuFrameCheckDrawState(itfMenuFrameFlagWork *pWork)
+{
+    u16 key = *btlGuiAuthenticCommandConfirmKeyTable;
+
+    return fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)pWork->pDrawState, key);
+}
+#else
 INCLUDE_ASM(itfMenuFrameCheckDrawState);
+#endif
+
 #endif
 
 void *gameDaifugouTable::GetData()
@@ -641,7 +652,20 @@ void gameScreenSizeStore(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/10 words differ
+void gameScreenSizeStore(void)
+{
+    u16 confirmKey = *btlGuiAuthenticCommandConfirmKeyTable;
+    u16 cancelKey = *btlInputCancelMask;
+
+    fldFugouPassKeyCode[0] = confirmKey;
+    fldFugouPassKeyCode[1] = cancelKey;
+}
+#else
 INCLUDE_ASM(gameScreenSizeStore);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldFugouKeyWorkInit);

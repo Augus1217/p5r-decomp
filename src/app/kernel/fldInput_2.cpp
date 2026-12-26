@@ -257,7 +257,18 @@ s32 fldStateFlagCheckBit1(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/12 words differ
+s32 fldStateFlagCheckBit1(void)
+{
+    s32 bActive = gfdIsSkipCheckActive() & 1;
+
+    return (bActive ^ 1) & ((*fldStateFlags & 2) >> 1);
+}
+#else
 INCLUDE_ASM(fldStateFlagCheckBit1);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -268,7 +279,11 @@ s32 fldIsFlagSetNotBlocked(void)
 }
 
 #else
-INCLUDE_ASM(fldIsFlagSetNotBlocked);
+s32 fldIsFlagSetNotBlocked(void)
+{
+    return ~gfdIsSkipCheckActive() & *fldStateFlags & 1;
+}
+
 #endif
 
 INCLUDE_ASM(_ZN13gameOwnerBaseC1El);
@@ -349,8 +364,22 @@ void gfdNodeItemSetFlag(gfdNodeItem *pItem, char bSet)
         pItem->flags &= ~2;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/8 words differ
+void gfdNodeItemSetFlag(gfdNodeItem *pItem, char bEnable)
+{
+    if (bEnable & 1) {
+        pItem->flags = (pItem->flags & 0xFFFFFFFD) | 2;
+    } else {
+        pItem->flags = pItem->flags & 0xFFFFFFFD;
+    }
+}
 #else
 INCLUDE_ASM(gfdNodeItemSetFlag);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdNodeItemUpdate);

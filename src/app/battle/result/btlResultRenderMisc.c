@@ -1,6 +1,9 @@
 #include "include_asm.h"
 #include "app/battle/result/btlResultRenderMisc.h"
 #include "app/system/font/frFont.h"
+#include "app/system/shared/shdPrimitive.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdRender_2.h"
 
 INCLUDE_ASM(btlResultRenderStringEx);
 #ifdef NON_MATCHING
@@ -34,5 +37,19 @@ void btlResultRenderColorBoxEx(gfdRect *pRect, f32 fZ, s32 nColor)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/28 words differ
+void btlResultRenderColorBoxEx(gfdRect *pRect, f32 fZ, s32 nColor)
+{
+    u32 color = __builtin_bswap32(nColor);
+    u32 prio = shdPrimCurrentRenderPrio();
+
+    gfdRenderStateSet(prio, 9, 1);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+    shdPrimRectangle2DCurrentPrio((gfdRGBA *)&color, pRect, 0, fZ);
+}
+#else
 INCLUDE_ASM(btlResultRenderColorBoxEx);
+#endif
+
 #endif

@@ -134,7 +134,22 @@ char itfBacklogDrawCheck(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+char itfBacklogDrawCheck(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
+
+    if (pTask == nullptr)
+    {
+        return 0;
+    }
+    return (((itfBacklogDrawTaskState *)pTask->workData)->stateFlags >> 3) & 1;
+}
+#else
 INCLUDE_ASM(itfBacklogDrawCheck);
+#endif
+
 #endif
 
 #endif
@@ -294,7 +309,48 @@ s32 itfBacklogDrawEVENT(u32 event)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/40 words differ
+s32 itfBacklogDrawEVENT(u32 event)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
+    itfBacklogDrawTaskState *pState;
+
+    if (pTask == nullptr)
+    {
+        return 0;
+    }
+    pState = (itfBacklogDrawTaskState *)pTask->workData;
+    switch (event)
+    {
+    case 0:
+        if (!(pState->stateFlags & 0x80000000))
+        {
+            pState->stateFlags |= 4;
+        }
+        break;
+    case 1:
+        if (pState->stateFlags & 4)
+        {
+            pState->stateFlags |= 0x10000;
+        }
+        break;
+    case 2:
+        pState->stateFlags = 0;
+        break;
+    case 3:
+        pState->stateFlags |= 0x80000000;
+        break;
+    case 4:
+        pState->stateFlags &= 0x7FFFFFFF;
+        break;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(itfBacklogDrawEVENT);
+#endif
+
 #endif
 
 #endif
@@ -581,6 +637,7 @@ gfdTask *itfBacklogSetDrawFlag(char enable)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(itfBacklogSetDrawFlag);
 #endif

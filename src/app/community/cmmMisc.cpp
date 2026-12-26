@@ -43,7 +43,22 @@ gfdTask *cmmLoadCommonDataStart(gfdTask *id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/28 words differ
+gfdTask *cmmLoadCommonDataStart(gfdTask *id)
+{
+    void *pWork = gfdMemCalloc(1, 16);
+
+    if (pWork == nullptr)
+    {
+        return static_cast<gfdTask *>(pWork);
+    }
+    return gfdTaskStartCore(id, "CMM_DATA_LOAD", 8, 0, 0, 0, reinterpret_cast<s32 (*)(gfdTask *, f32)>(cmmLoadCommonDataProc), nullptr, reinterpret_cast<void (*)(gfdTask *)>(cmmMiscFreeWorkData), pWork, nullptr);
+}
+#else
 INCLUDE_ASM(cmmLoadCommonDataStart);
+#endif
+
 #endif
 
 #endif
@@ -160,7 +175,24 @@ s32 cmmChkPromise(s32 day)
 }
 
 #else
+#ifdef NON_MATCHING
+// 10/20 words differ
+s32 cmmChkPromise(s32 day)
+{
+    s32 mon;
+    s32 dayOfMonth;
+
+    if ((cldGetYasumi(day) & 1) == 0)
+    {
+        return 0;
+    }
+    cldCnvTotalToDayMon(day, &mon, &dayOfMonth);
+    return 1;
+}
+#else
 INCLUDE_ASM(cmmChkPromise);
+#endif
+
 #endif
 
 #endif

@@ -65,7 +65,21 @@ void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/12 words differ
+void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
+{
+    s64 *pEntry = &gfdThJobGlitterFuncTable[2 * (u64)(u32)pPolygon->resIndex];
+    gfdGlobal *pGlobal = appResrcSysBase;
+
+    pJob->pFunc = pEntry[1];
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = pGlobal->gfdRenderEffectFlags;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup);
+#endif
+
 #endif
 
 #endif
@@ -350,7 +364,21 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/12 words differ
+void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *pJob, gfdEPLPolygon *pPolygon)
+{
+    s64 *pEntry = &gfdThJobThunderFuncTable[2 * (u64)(u32)pPolygon->resIndex];
+    gfdGlobal *pGlobal = appResrcSysBase;
+
+    pJob->pFunc = pEntry[1];
+    pJob->pParams = (s64)pPolygon;
+    pJob->resId = pGlobal->gfdRenderEffectFlags;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup);
+#endif
+
 #endif
 
 #endif
@@ -482,7 +510,23 @@ void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEP
 }
 
 #else
+#ifdef NON_MATCHING
+// 8/28 words differ
+void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *pJob, gfdEPLPolygonWind *pPolyWind)
+{
+    s32 assetType = gfdEPLMaterialGetAssetType((u32 **)pPolyWind->material);
+    u64 *pEntry = &gfdThJobWindFuncTable[3 * (u64)(u32)pPolyWind->type];
+    u64 *pFunc = (assetType == 1) ? &pEntry[1] : &pEntry[2];
+    gfdGlobal *pGlobal = appResrcSysBase;
+
+    pJob->windData = *pFunc;
+    pJob->pPolyWind = (s64)pPolyWind;
+    pJob->windSize = pGlobal->gfdRenderEffectFlags;
+}
+#else
 INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdateSetup);
+#endif
+
 #endif
 
 #endif
@@ -608,8 +652,41 @@ void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
     }
     a0->mode = pGlobal->gfdJobDefaultId;
 }
+
+#else
+#ifdef NON_MATCHING
+// 31/32 words differ
+void gfdThJobInit_0(gfdThJobDesc *pDesc, gfdThJobSource *pSource)
+{
+    gfdGlobal *pGlobal;
+    gfdThJobSourceExt *pExt;
+    s64 state;
+
+    pDesc->pData = (s64)pSource;
+    pGlobal = appResrcSysBase;
+    pDesc->pRunFunc = (s64)gfdThJobRunFunc;
+    pDesc->param = pGlobal->gfdRenderEffectFlags;
+    pDesc->state = 8;
+    pExt = pSource->pExt;
+    if (pExt != NULL && (pGlobal->flags.byte[0] & 1) && (pSource->kind == 1 || (pExt->flags & 0x80)))
+    {
+        pDesc->state = 9;
+        state = 11;
+    }
+    else
+    {
+        state = 10;
+    }
+    if (pSource->flags & 0x80)
+    {
+        pDesc->state = state;
+    }
+    pDesc->mode = pGlobal->gfdJobDefaultId;
+}
 #else
 INCLUDE_ASM(gfdThJobInit_0);
+#endif
+
 #endif
 
 #endif
@@ -1011,7 +1088,81 @@ gfdThJobSortNode *gfdThJobListSortAsc(gfdThJobSortNode *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/60 words differ
+gfdThJobSortNode *gfdThJobListSortAsc(gfdThJobSortNode *pList)
+{
+    gfdThJobSortNode **pLink;
+    gfdThJobSortNode *pSecond;
+    gfdThJobSortNode *pFast;
+    gfdThJobSortNode *pLeft;
+    gfdThJobSortNode *pRight;
+    gfdThJobSortNode *pTail;
+    gfdThJobSortNode head;
+
+    if (pList == NULL)
+    {
+        return pList;
+    }
+    pLink = &pList->pNext;
+    pSecond = pList->pNext;
+    if (pSecond == NULL)
+    {
+        return pList;
+    }
+    pFast = pSecond->pNext;
+    if (pFast != NULL)
+    {
+        for (;;)
+        {
+            gfdThJobSortNode *pStep = pFast->pNext;
+            gfdThJobSortNode *pPrev = pSecond;
+
+            if (pStep == NULL)
+            {
+                pLink = &pSecond->pNext;
+                pSecond = pSecond->pNext;
+                break;
+            }
+            pFast = pStep->pNext;
+            pSecond = pSecond->pNext;
+            if (pFast == NULL)
+            {
+                pLink = &pPrev->pNext;
+                break;
+            }
+        }
+    }
+    *pLink = NULL;
+    pLeft = gfdThJobListSortAsc(pList);
+    pRight = gfdThJobListSortAsc(pSecond);
+    pTail = &head;
+    while (pLeft != NULL && pRight != NULL)
+    {
+        if (pLeft->pItem->depth <= pRight->pItem->depth)
+        {
+            pTail->pNext = pLeft;
+            pLeft = pLeft->pNext;
+            pTail = pTail->pNext;
+        }
+        else
+        {
+            pTail->pNext = pRight;
+            pRight = pRight->pNext;
+            pTail = pTail->pNext;
+        }
+    }
+    if (pLeft == NULL)
+    {
+        pLeft = pRight;
+    }
+    pTail->pNext = pLeft;
+    return head.pNext;
+}
+#else
 INCLUDE_ASM(gfdThJobListSortAsc);
+#endif
+
 #endif
 
 #endif
@@ -1219,7 +1370,81 @@ gfdThJobSortNode *gfdThJobListSortDesc(gfdThJobSortNode *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/60 words differ
+gfdThJobSortNode *gfdThJobListSortDesc(gfdThJobSortNode *pList)
+{
+    gfdThJobSortNode **pLink;
+    gfdThJobSortNode *pSecond;
+    gfdThJobSortNode *pFast;
+    gfdThJobSortNode *pLeft;
+    gfdThJobSortNode *pRight;
+    gfdThJobSortNode *pTail;
+    gfdThJobSortNode head;
+
+    if (pList == NULL)
+    {
+        return pList;
+    }
+    pLink = &pList->pNext;
+    pSecond = pList->pNext;
+    if (pSecond == NULL)
+    {
+        return pList;
+    }
+    pFast = pSecond->pNext;
+    if (pFast != NULL)
+    {
+        for (;;)
+        {
+            gfdThJobSortNode *pStep = pFast->pNext;
+            gfdThJobSortNode *pPrev = pSecond;
+
+            if (pStep == NULL)
+            {
+                pLink = &pSecond->pNext;
+                pSecond = pSecond->pNext;
+                break;
+            }
+            pFast = pStep->pNext;
+            pSecond = pSecond->pNext;
+            if (pFast == NULL)
+            {
+                pLink = &pPrev->pNext;
+                break;
+            }
+        }
+    }
+    *pLink = NULL;
+    pLeft = gfdThJobListSortDesc(pList);
+    pRight = gfdThJobListSortDesc(pSecond);
+    pTail = &head;
+    while (pLeft != NULL && pRight != NULL)
+    {
+        if (pLeft->pItem->depth >= pRight->pItem->depth)
+        {
+            pTail->pNext = pLeft;
+            pLeft = pLeft->pNext;
+            pTail = pTail->pNext;
+        }
+        else
+        {
+            pTail->pNext = pRight;
+            pRight = pRight->pNext;
+            pTail = pTail->pNext;
+        }
+    }
+    if (pLeft == NULL)
+    {
+        pLeft = pRight;
+    }
+    pTail->pNext = pLeft;
+    return head.pNext;
+}
+#else
 INCLUDE_ASM(gfdThJobListSortDesc);
+#endif
+
 #endif
 
 #endif

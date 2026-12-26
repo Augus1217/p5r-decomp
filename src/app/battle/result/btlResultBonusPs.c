@@ -15,8 +15,23 @@ void btlResultBonusPsFreeWork(gfdTask *pTask)
     gfdMemFree(workData);
 }
 
-INCLUDE_ASM(btlResultBonusSetPhase);
+void btlResultBonusSetPhase(btlResultBonusStateArg *pArg)
+{
+    btlResultBonusStateBlock *pState = pArg->pState;
+
+    pState->phase = (pState->flags & 0x40) ? 12 : 13;
+}
+
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 btlResultBonusIsHidden(btlResultBonusStateArg *pArg)
+{
+    return ((u32)pArg->pState->flags >> 4) & 1;
+}
+#else
 INCLUDE_ASM(btlResultBonusIsHidden);
+#endif
+
 #ifdef NON_MATCHING
 // 11/23 words differ
 void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *pRender)
@@ -47,8 +62,24 @@ void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *pRender)
         btlResultRenderColorBoxEx(&rect, 0.0f, 0x500AC8FF);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/24 words differ
+void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *pRender)
+{
+    static const gfdRect s_screenRect = { 0.0f, 0.0f, 1280.0f, 720.0f };
+
+    if ((~pRender->flags & 0x14) == 0 && pRender->pDrawWork != 0 && shdResultChkReady()) {
+        gfdRect rect = s_screenRect;
+
+        btlResultRenderColorBoxEx(&rect, 0.0f, 0x500AC8FF);
+    }
+}
 #else
 INCLUDE_ASM(btlResultBonusPsRender);
+#endif
+
 #endif
 
 #endif

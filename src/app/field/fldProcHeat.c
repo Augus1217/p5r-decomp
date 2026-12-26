@@ -20,7 +20,24 @@ INCLUDE_ASM(fldEnvTaskUpdate);
 INCLUDE_ASM(fldRainDrawBatch);
 INCLUDE_ASM(fldProcFreeWork);
 INCLUDE_ASM(fldProcSetSyncSlot);
+#ifdef NON_MATCHING
+// 19/32 words differ
+bool fldWeatherCheckSkip(fldWeatherCheckTask *pTask)
+{
+    fldWeatherCheckState *pState;
+    u8 weather;
+
+    return pTask == NULL
+        || (pState = pTask->pState,
+            weather = fldLocalGetWeather_0(),
+            (fldMainCheckFieldTable(pState->fieldX, pState->fieldY) & 1) == 0)
+        || ((weather > 12 || ((1 << weather) & 0x10CA) == 0) && !pState->skipFlag)
+        || (u32)pState->mode > 2;
+}
+#else
 INCLUDE_ASM(fldWeatherCheckSkip);
+#endif
+
 INCLUDE_ASM(fldProcSetSaveHold);
 INCLUDE_ASM(fldProcSetMenuFlag);
 void fldSnowUpdateTask(fldSnowTask *a0)
@@ -97,8 +114,26 @@ bool fldProcCheckNotHeatIsland(fldAreaWork *a0)
     }
     return ((u32 *)a0->pCtrl)[16] > 1u;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/24 words differ
+bool fldProcCheckNotHeatIsland(fldAreaWork *pArea)
+{
+    if (pArea == NULL)
+    {
+        return true;
+    }
+    if (gfdNameCompareString((gfdName *)&pArea->unk0[16], "FLD HEAT-ISLAND") != 0)
+    {
+        return true;
+    }
+    return *(u32 *)(pArea->pCtrl + 64) > 1;
+}
 #else
 INCLUDE_ASM(fldProcCheckNotHeatIsland);
+#endif
+
 #endif
 
 #endif

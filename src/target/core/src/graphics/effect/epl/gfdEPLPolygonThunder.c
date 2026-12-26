@@ -22,8 +22,25 @@ void gfdEPLPolygonThunderRelease(gfdEPLPolygonThunder *pPolyThunder)
     gfdEPLParameterRelease((gfdEPLParameter *)pPolyThunder->params);
     gfdMemFree(pPolyThunder);
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/20 words differ
+void gfdEPLPolygonThunderRelease(gfdEPLPolygonThunder *pPolyThunder)
+{
+    if (pPolyThunder->jobData != NULL) {
+        gfdThJobEPLPolygonThunderReleaseJobData();
+    }
+    gfdResourcesFree(pPolyThunder->command[0]);
+    gfdResourcesFree(pPolyThunder->command[1]);
+    gfdDeviceRenderReleaseVertexBuffer(pPolyThunder->vertexBuffer);
+    gfdEPLParameterRelease((gfdEPLParameter *)pPolyThunder->params);
+    gfdMemFree(pPolyThunder);
+}
 #else
 INCLUDE_ASM(gfdEPLPolygonThunderRelease);
+#endif
+
 #endif
 
 gfdEPLPolygonThunder *gfdEPLPolygonThunderClone(gfdEPLPolygonThunder *pSrc)
@@ -35,10 +52,36 @@ gfdEPLPolygonThunder *gfdEPLPolygonThunderClone(gfdEPLPolygonThunder *pSrc)
     return pClone;
 }
 
-INCLUDE_ASM(gfdEPLPolygonThunderUpdate);
+void gfdEPLPolygonThunderUpdate(gfdEPLPolygonThunder *pPolyThunder, f32 deltaTime)
+{
+    gfdEPLPolygonThunderUpdateParams *pParams = pPolyThunder->params->pParams;
+    u64 job[8];
+    f32 limit = pParams->speed * pParams->timeScale;
+    f32 step = pParams->lifeTime * deltaTime;
+    s32 dirty = pPolyThunder->dirty & 0x7FFFFFFE;
+    if (step < limit) {
+        limit = step;
+    }
+    pPolyThunder->time = pPolyThunder->time + deltaTime;
+    pPolyThunder->dirty = dirty | 1;
+    gfdThJobEPLPolygonThunderBehaviorUpdateSetup((gfdEPLPolygonJob *)job, (gfdEPLPolygon *)pPolyThunder, limit);
+    gfdDeviceJobSubmit(1, job);
+}
+
 INCLUDE_ASM(gfdEPLPolygonThunderRender);
 INCLUDE_ASM(gfdEPLPolygonThunderSetTransform);
+#ifdef NON_MATCHING
+// 6/8 words differ
+void gfdEPLPolygonThunderSetScale(gfdEPLPolygonThunder *pPolyThunder, _VmathVector3 *pScl)
+{
+    pPolyThunder->scale.x = pScl->x;
+    pPolyThunder->scale.y = pScl->y;
+    pPolyThunder->scale.z = pScl->z;
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonThunderSetScale);
+#endif
+
 void gfdEPLPolygonThunderSetColor(gfdEPLPolygonThunder * pPolyFlash, u32 color)
 {
     pPolyFlash->rgba = color;
@@ -58,7 +101,16 @@ char *gfdEPLPolygonThunderGetName(u32 type)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/8 words differ
+char *gfdEPLPolygonThunderGetName(u32 type)
+{
+    return (char *)gfdEPLPolygonThunderTypeTable[5 * type];
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonThunderGetName);
+#endif
+
 #endif
 
 void gfdEPLPolygonThunderSetAsset(gfdEPLPolygonThunder *pPolyThunder, gfdAsset *pAsset, u32 slot)

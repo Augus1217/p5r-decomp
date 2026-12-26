@@ -64,7 +64,14 @@ INCLUDE_ASM(saveRelease);
 INCLUDE_ASM(appMenuDialogIsDone);
 INCLUDE_ASM(appMenuDialogGetResult);
 INCLUDE_ASM(appMenuDialogSetConsumed);
-INCLUDE_ASM(appMemoryCardSetCursor);
+void appMemoryCardSetCursor(appMemoryCardCursorOwner *pOwner, s32 cursor)
+{
+    appMemoryCardCursorState *pState = pOwner->pState;
+
+    pState->page = cursor;
+    pState->cursor = cursor;
+}
+
 INCLUDE_ASM(appMemoryCardSetPage);
 INCLUDE_ASM(appSaveDataUiLoadStart);
 INCLUDE_ASM(appSaveDataUiLoadUpdate);
@@ -72,7 +79,14 @@ INCLUDE_ASM(loadRelease);
 INCLUDE_ASM(appTitleLoadIsDone);
 INCLUDE_ASM(appTitleLoadGetResult);
 INCLUDE_ASM(appTitleLoadSetConsumed);
-INCLUDE_ASM(appMemoryCardSetTitleCursor);
+void appMemoryCardSetTitleCursor(appMemoryCardTitleCursorOwner *pOwner, s32 cursor)
+{
+    appMemoryCardTitleCursorState *pState = pOwner->pState;
+
+    pState->page = cursor;
+    pState->cursor = cursor;
+}
+
 INCLUDE_ASM(appMemoryCardSetTitlePage);
 s32 appStorageGetSaveSlotSize(void)
 {

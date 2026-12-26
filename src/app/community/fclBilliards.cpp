@@ -66,8 +66,29 @@ s32 fclTecRankCheckEnd(void)
     cldDateDrawDisp(0);
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/26 words differ
+s32 fclTecRankCheckEnd(void)
+{
+    if (gfdTaskFindByName("BILLIARDS_TECRANK_TASK") != nullptr)
+    {
+        return 0;
+    }
+    datSetFlag(153, 0);
+    if ((evtFileIsGameTaskReady() & 1) != 0)
+    {
+        datSetFlag(0x500000E3, 0);
+        return 1;
+    }
+    cldDateDrawDisp(0);
+    return 1;
+}
 #else
 INCLUDE_ASM(fclTecRankCheckEnd);
+#endif
+
 #endif
 
 #endif

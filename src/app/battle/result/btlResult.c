@@ -40,8 +40,18 @@ s32 btlResultIsReleased(btlResultReleasedQuery *pQuery)
 {
     return ((btlResultDetailDrawParam *)pQuery->pWork)->flags & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 btlResultIsReleased(btlResultReleasedQuery *pQuery)
+{
+    return ((btlResultDetailDrawParam *)pQuery->pWork)->flags & 1;
+}
 #else
 INCLUDE_ASM(btlResultIsReleased);
+#endif
+
 #endif
 
 #endif
@@ -213,8 +223,26 @@ void btlResultExitFadeStart(void)
     gfdDevMemSetZero(work, 16);
     gfdTaskStartCore(NULL, "btlR_exitfade", 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlResultExitFadeProc, NULL, (void (*)(gfdTask *))btlResultExitFadeShutdown, work, NULL);
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/36 words differ
+void btlResultExitFadeStart(void)
+{
+    void *pWork;
+
+    if (gfdTaskFindByName("btlR_exitfade") != NULL)
+    {
+        return;
+    }
+    pWork = gfdMemAllocCore(16);
+    gfdDevMemSetZero(pWork, 16);
+    gfdTaskStartCore(NULL, "btlR_exitfade", 3, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlResultExitFadeProc, NULL, (void (*)(gfdTask *))btlResultExitFadeShutdown, pWork, NULL);
+}
 #else
 INCLUDE_ASM(btlResultExitFadeStart);
+#endif
+
 #endif
 
 #endif

@@ -150,8 +150,18 @@ s32 fclCmbPublicCheckEnd(void)
 {
     return gfdTaskFindByName("fclCmbPublic") == nullptr;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 fclCmbPublicCheckEnd(void)
+{
+    return gfdTaskFindByName("fclCmbPublic") == nullptr;
+}
 #else
 INCLUDE_ASM(fclCmbPublicCheckEnd);
+#endif
+
 #endif
 
 INCLUDE_ASM(fclCmbResetState);

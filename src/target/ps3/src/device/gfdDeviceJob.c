@@ -8,7 +8,10 @@ INCLUDE_ASM(gfdJobQueueCreate);
 INCLUDE_ASM(gfdNavGenerateShutdownTask);
 INCLUDE_ASM(gfdDeviceJobSyncPort);
 INCLUDE_ASM(gfdDeviceJobSyncPortAll);
-INCLUDE_ASM(gfdDeviceJobFlush);
+void gfdDeviceJobFlush()
+{
+}
+
 INCLUDE_ASM(gfdDeviceJobSubmit);
 INCLUDE_ASM(gfdJobQueueWaitJob);
 INCLUDE_ASM(gfdDeviceEffectGetVertexIndexBuffer);
