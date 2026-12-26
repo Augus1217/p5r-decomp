@@ -2637,7 +2637,8 @@ typedef struct appResrcUnit_tag
     s8 isLoaded; ///< 0xE
     s8 fileKind; ///< 0xF
     u64 stat; ///< 0x10
-    u8 unk18[10]; ///< 0x18
+    u8 unk18[8]; ///< 0x18
+    u16 refNum; ///< 0x20
     u8 state; ///< 0x22
     u8 unk23[1]; ///< 0x23
     s32 sceneId; ///< 0x24
@@ -2772,6 +2773,7 @@ OFFSET_ASSERT(appResrcUnit, isLoaded, 14);
 OFFSET_ASSERT(appResrcUnit, fileKind, 15);
 OFFSET_ASSERT(appResrcUnit, stat, 16);
 OFFSET_ASSERT(appResrcUnit, unk18, 24);
+OFFSET_ASSERT(appResrcUnit, refNum, 32);
 OFFSET_ASSERT(appResrcUnit, state, 34);
 OFFSET_ASSERT(appResrcUnit, unk23, 35);
 OFFSET_ASSERT(appResrcUnit, sceneId, 36);
