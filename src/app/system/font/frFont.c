@@ -273,8 +273,6 @@ INCLUDE_ASM(frFontStateFlush);
 INCLUDE_ASM(frFontAppendString);
 INCLUDE_ASM(frGetMessageTagLevel);
 INCLUDE_ASM(frGetMessageResult);
-#ifdef NON_MATCHING
-// 11/24 words differ
 void frFontSetSpeakerName(const char *name, s32 len)
 {
     if (len <= 127)
@@ -286,9 +284,6 @@ void frFontSetSpeakerName(const char *name, s32 len)
         frFontSpeakerName[size] = 0;
     }
 }
-#else
-INCLUDE_ASM(frFontSetSpeakerName);
-#endif
 
 INCLUDE_ASM(frFontString_UTF8toDIC);
 INCLUDE_ASM(frCreateVariableRequest);

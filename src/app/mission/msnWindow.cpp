@@ -96,8 +96,6 @@ void subAwardAnnounceSetPause(void)
 }
 
 
-#ifdef NON_MATCHING
-// 1/7 words differ
 void mypAwardAnnounceStop(void)
 {
     mypAwardScheduleUpdate();
@@ -105,20 +103,6 @@ void mypAwardAnnounceStop(void)
     fldOptionSetFlagBit2(0);
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/8 words differ
-void mypAwardAnnounceStop(void)
-{
-    mypAwardScheduleUpdate();
-    fldOptionUpdateUnlockFlags();
-    fldOptionSetFlagBit2(false);
-}
-#else
-INCLUDE_ASM(mypAwardAnnounceStop);
-#endif
-
-#endif
 
 INCLUDE_ASM(subMypCheckIdNotListed);
 INCLUDE_ASM(subAwardAnnounceDraw);

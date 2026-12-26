@@ -100,8 +100,6 @@ void fldPartySetCrouchOnly(fldPartyUnitCrouch *pUnit)
 
 INCLUDE_ASM(fldPartyUpdateNearBGHit);
 INCLUDE_ASM(fldPartyAdvanceBGObj);
-#ifdef NON_MATCHING
-// 7/24 words differ
 void fldPartySetUnitAttach(fldPartyUnitAttach *pUnit, bool bAttach)
 {
     if (bAttach & 1)
@@ -115,9 +113,6 @@ void fldPartySetUnitAttach(fldPartyUnitAttach *pUnit, bool bAttach)
     fldUnitDetachPhysics((fldUnit_t *)pUnit);
     pUnit->flags |= 0x80;
 }
-#else
-INCLUDE_ASM(fldPartySetUnitAttach);
-#endif
 
 #ifdef NON_MATCHING
 // 3/4 words differ
@@ -176,8 +171,6 @@ INCLUDE_ASM(fldPartyInfoSetRes);
 INCLUDE_ASM(fldPartyDungeonMaskSet);
 INCLUDE_ASM(fldMaskCheckOBB);
 INCLUDE_ASM(fldPartyTimerReset);
-#ifdef NON_MATCHING
-// 4/5 words differ
 s32 fldPartyTimerAdd(fldPartyTimedObj *pObj, f32 dt)
 {
     fldPartyTimer *pTimer = pObj->pTimer;
@@ -185,9 +178,6 @@ s32 fldPartyTimerAdd(fldPartyTimedObj *pObj, f32 dt)
     return 0;
 }
 
-#else
-INCLUDE_ASM(fldPartyTimerAdd);
-#endif
 
 #ifdef NON_MATCHING
 // 1/5 words differ
