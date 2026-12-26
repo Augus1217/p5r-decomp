@@ -52,7 +52,7 @@ void hh::needle::Rsdx11RenderTargetView::Reset()
 {
     if (m_pResource)
     {
-        hh::needle::ResourceReleaseRefCheck((needleResource *)m_pResource);
+        hh::needle::ResourceReleaseRefCheck(m_pResource);
     }
     m_pResource = nullptr;
 }
