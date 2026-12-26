@@ -509,7 +509,7 @@ typedef struct gameMenuTaskBase_tag
     u8 unk14[4]; ///< 0x14
     s32 posY; ///< 0x18
     u8 unk1c[132]; ///< 0x1C
-    s64 pThread; ///< 0xA0
+    gfdThreadState *pThread; ///< 0xA0
     u8 unka8[2]; ///< 0xA8
     u8 unkaa; ///< 0xAA
     u8 unkab[5]; ///< 0xAB
@@ -550,6 +550,7 @@ OFFSET_ASSERT(gameMenuTaskBase, unke8, 232);
 OFFSET_ASSERT(gameMenuTaskBase, unke9, 233);
 OFFSET_ASSERT(gameMenuTaskBase, unkf0, 240);
 OFFSET_ASSERT(gameMenuTaskBase, unkf1, 241);
+OFFSET_ASSERT(gameMenuTaskBase, pad_10c, 268);
 
 /// Size 0x48.
 typedef struct nxSaveDataCipherContext_tag

@@ -744,7 +744,7 @@ typedef struct gfdIm2DVertex_tag
     f32 y; ///< 0x4
     f32 z; ///< 0x8
     s32 rgba; ///< 0xC
-    u32 u; ///< 0x10
+    f32 u; ///< 0x10
     f32 v; ///< 0x14
 } gfdIm2DVertex;
 SIZE_ASSERT(gfdIm2DVertex, 24);

@@ -30,7 +30,7 @@ OFFSET_ASSERT(needleAllocBlock, hash, 32);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *gfdMemAllocHeapChecked(s32 heap, u64 size, u64 align);
+needleResource *gfdMemAllocHeapChecked(s32 heap, u64 size, u64 align);
 s64 gfdMemAllocSimpleChecked(s64 a1);
 s64 needleHeapFreeForward(s32 heap, void *p);
 s64 j_needleHeapGetStat(s64 a1, s64 a2, s64 a3, s64 a4);
