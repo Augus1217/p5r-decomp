@@ -14,7 +14,7 @@ bool btl::boss::BANK::IsOwnEnemy(btlBoss_BANKEnemyArg *pEnemy)
 INCLUDE_ASM(_ZN3btl4boss4BANK22PlayInfoSupportCommandEPNS_7PackageEN3gfw16SmartPointer_btl7Action_E);
 #ifdef NON_MATCHING
 // 6/10 words differ
-s64 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
+s32 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
 {
     s32 index = ((btlBossBANKCommand *)pCommand)->commandId - 779;
     if ((u32)index <= 2) {
@@ -26,7 +26,7 @@ s64 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
 #else
 #ifdef NON_MATCHING
 // 4/10 words differ
-s64 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
+s32 btl::boss::BANK::GetCommandId(btlBoss_BANKCommandArg *pCommand)
 {
     u32 index = ((btlBossBANKCommand *)pCommand)->commandId - 779;
     if (index > 2)
@@ -265,7 +265,7 @@ INCLUDE_ASM(_ZN3btl4boss4BANK5ResetEv);
 
 #ifdef NON_MATCHING
 // 10/15 words differ
-s64 btl::boss::BANK::SetMode(s64 modeArg)
+bool btl::boss::BANK::SetMode(s64 modeArg)
 {
     u16 mode = (u16)modeArg;
     if (mode == 474 || mode == 213) {
@@ -277,7 +277,7 @@ s64 btl::boss::BANK::SetMode(s64 modeArg)
 #else
 #ifdef NON_MATCHING
 // 11/26 words differ
-s64 btl::boss::BANK::SetMode(s64 modeArg)
+bool btl::boss::BANK::SetMode(s64 modeArg)
 {
     u16 mode = (u16)modeArg;
     if (mode == 474 || mode == 213)
@@ -294,7 +294,7 @@ INCLUDE_ASM(_ZN3btl4boss4BANK7SetModeEl);
 
 #ifdef NON_MATCHING
 // 7/18 words differ
-s64 btl::boss::BANK::SetSubMode(s64 modeArg)
+s32 btl::boss::BANK::SetSubMode(s64 modeArg)
 {
     u16 mode = (u16)modeArg;
     if (mode == 474 || mode == 213) {
@@ -306,7 +306,7 @@ s64 btl::boss::BANK::SetSubMode(s64 modeArg)
 #else
 #ifdef NON_MATCHING
 // 8/383 words differ
-s64 btl::boss::BANK::SetSubMode(s64 modeArg)
+s32 btl::boss::BANK::SetSubMode(s64 modeArg)
 {
     u16 mode = (u16)modeArg;
     if (mode == 474 || mode == 213)

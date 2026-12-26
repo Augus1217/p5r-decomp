@@ -65,7 +65,7 @@ INCLUDE_ASM(gfdDeviceGetTimeScale);
 INCLUDE_ASM(gfdPostEffectFiltering);
 s32 gfdDevicePostEffectIsBloomEnabled(void)
 {
-    return (appResrcSysBase->flags.byte[0] >> 4) & (*(f32 *)&appResrcSysBase->cmpGraphicsTarget > 0.0f);
+    return (appResrcSysBase->flags.byte[0] >> 4) & (appResrcSysBase->cmpGraphicsTarget > 0.0f);
 }
 
 INCLUDE_ASM(gfdDeviceDOFSetParams);

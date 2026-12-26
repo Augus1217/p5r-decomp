@@ -16,13 +16,13 @@ INCLUDE_ASM(gfdEPLPolygonGlitterRelease);
 // 10/24 words differ
 gfdEPLPolygonGlitter *gfdEPLPolygonGlitterClone(gfdEPLPolygonGlitter *pSrc)
 {
-    gfdEPLPolygonGlitter *pClone = gfdEPLPolygonGlitterAlloc(pSrc->type, ((gfdEPLParameter *)pSrc->params)->data);
-    gfdEPLParameter *pParams = (gfdEPLParameter *)pSrc->params;
+    gfdEPLPolygonGlitter *pClone = gfdEPLPolygonGlitterAlloc(pSrc->type, pSrc->params->data);
+    gfdEPLParameter *pParams = pSrc->params;
 
-    pClone->params = (gfdEPLPolygonGlitter_tag_A0_t *)pParams;
+    pClone->params = pParams;
     gfdAtomicIncrement(&pParams->ref.count);
     if (pSrc->material) {
-        pClone->material = (gfdEPLPolygonGlitter_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material, 0, NULL, 0);
+        pClone->material = (gfdEPLPolygonGlitter_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
     }
     return pClone;
 }
@@ -32,13 +32,13 @@ gfdEPLPolygonGlitter *gfdEPLPolygonGlitterClone(gfdEPLPolygonGlitter *pSrc)
 // 10/24 words differ
 gfdEPLPolygonGlitter *gfdEPLPolygonGlitterClone(gfdEPLPolygonGlitter *pSrc)
 {
-    gfdEPLPolygonGlitter *pClone = gfdEPLPolygonGlitterAlloc(pSrc->type, ((gfdEPLParameter *)pSrc->params)->data);
-    gfdEPLParameter *pParams = (gfdEPLParameter *)pSrc->params;
+    gfdEPLPolygonGlitter *pClone = gfdEPLPolygonGlitterAlloc(pSrc->type, pSrc->params->data);
+    gfdEPLParameter *pParams = pSrc->params;
 
-    pClone->params = (gfdEPLPolygonGlitter_tag_A0_t *)pParams;
+    pClone->params = pParams;
     gfdAtomicIncrement(&pParams->ref.count);
     if (pSrc->material) {
-        pClone->material = (gfdEPLPolygonGlitter_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material, 0, NULL, 0);
+        pClone->material = (gfdEPLPolygonGlitter_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
     }
     return pClone;
 }
@@ -48,14 +48,14 @@ gfdEPLPolygonGlitter *gfdEPLPolygonGlitterClone(gfdEPLPolygonGlitter *pSrc)
 // 10/24 words differ
 gfdEPLPolygonGlitter *gfdEPLPolygonGlitterClone(gfdEPLPolygonGlitter *pSrc)
 {
-    gfdEPLPolygonGlitter *pClone = gfdEPLPolygonGlitterAlloc(pSrc->type, ((gfdEPLParameter *)pSrc->params)->data);
-    gfdEPLParameter *pParams = (gfdEPLParameter *)pSrc->params;
+    gfdEPLPolygonGlitter *pClone = gfdEPLPolygonGlitterAlloc(pSrc->type, pSrc->params->data);
+    gfdEPLParameter *pParams = pSrc->params;
 
-    pClone->params = (gfdEPLPolygonGlitter_tag_A0_t *)pParams;
+    pClone->params = pParams;
     gfdAtomicIncrement(&pParams->ref.count);
     if (pSrc->material)
     {
-        pClone->material = (gfdEPLPolygonGlitter_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material, 0, NULL, 0);
+        pClone->material = (gfdEPLPolygonGlitter_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
     }
     return pClone;
 }
@@ -70,7 +70,7 @@ INCLUDE_ASM(gfdEPLPolygonGlitterClone);
 void gfdEPLPolygonGlitterUpdate(gfdEPLPolygonGlitter *pPolyGlitter, f32 deltaTime)
 {
     u64 job[8];
-    gfdEPLBoardParam *pBoard = (gfdEPLBoardParam *)((gfdEPLParameter *)pPolyGlitter->params)->data;
+    gfdEPLBoardParam *pBoard = (gfdEPLBoardParam *)pPolyGlitter->params->data;
     f32 step = pBoard->rotRand * deltaTime;
 
     pPolyGlitter->time = pPolyGlitter->time + deltaTime;

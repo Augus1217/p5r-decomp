@@ -118,7 +118,7 @@ bool padDataCheckTrigger(void *pad, s32 bit)
 INCLUDE_ASM(padDataCheckTrigger);
 #endif
 
-s64 fldGameDataGetMonotoneLevel(fldGameData_t *pData)
+u8 fldGameDataGetMonotoneLevel(fldGameData_t *pData)
 {
     if (pData->isEnabled) {
         return (pData->pFlags)[109];

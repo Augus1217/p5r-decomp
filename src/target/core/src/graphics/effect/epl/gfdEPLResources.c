@@ -23,7 +23,7 @@ void gfdEPLMaterialRelease(gfdAsset **pMaterial)
     gfdChipFree(pMaterial);
 }
 
-gfdAsset **gfdEPLMaterialClone(gfdAsset **pSrcMaterial, u32 a2, char *a3, u32 a4)
+gfdAsset **gfdEPLMaterialClone(gfdAsset **pSrcMaterial)
 {
     gfdAsset *pAsset = *pSrcMaterial;
     gfdAsset **pMaterial = (gfdAsset **)gfdChipAllocCore(16);

@@ -87,36 +87,36 @@ s32 btlResultGetDetailIndex(gfdTask *pTask)
 {
     btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
 
-    return pWork->unk0[67];
+    return pWork->detailIndex;
 }
 
 bool btlResultHasDetail(gfdTask *pTask)
 {
     btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
 
-    return pWork->unk0[68] || pWork->unk0[72] != 0;
+    return pWork->hasDetailA || pWork->hasDetailB != 0;
 }
 
 bool btlResultHasMsgData(gfdTask *pTask)
 {
     btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
 
-    if (pWork->unk0[69])
+    if (pWork->hasMsgDataA)
     {
         return true;
     }
-    if (pWork->unk0[71])
+    if (pWork->hasMsgDataB)
     {
         return true;
     }
-    return pWork->unk0[73] != 0;
+    return pWork->hasMsgDataC != 0;
 }
 
 s32 btlResultGetMsgState(gfdTask *pTask)
 {
     btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
 
-    return pWork->unk0[70];
+    return pWork->msgState;
 }
 
 INCLUDE_ASM(btlResultGetLvUpState);
@@ -130,13 +130,13 @@ datPersonaWork *btlResultGetPersonaWork(gfdTask *pTask)
     return (datPersonaWork *)pTask->workData->pInfo->persona;
 }
 
-char btlResultGetMsgID(gfdTask *a_taskID)
+char btlResultGetMsgID(gfdTask *pTask)
 {
-    btlResultWork_t *pWork = (btlResultWork_t *)a_taskID->workData;
+    btlResultWork_t *pWork = (btlResultWork_t *)pTask->workData;
 
     if (pWork->msgId == 255)
     {
-        pWork->msgId = mesInitMessageGetId(((void **)pWork->pMsgWork)[19]);
+        pWork->msgId = mesInitMessageGetId(pWork->pMsgWork[19]);
     }
     return pWork->msgId;
 }

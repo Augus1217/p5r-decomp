@@ -111,11 +111,11 @@ s32 itfSelectEffectUpdate(itfSelectEffect *pEffect)
     {
         return result;
     }
-    f32 *pTimer = (f32 *)&pEffect->timer;
+    f32 *pTimer = &pEffect->timer;
     f32 rate = cmpDrawCalcRate(*pTimer, 0.0f, pEffect->duration, 2);
     pEffect->curX = cmpDrawCalcBlend(pEffect->startX, pEffect->endX, rate);
     pEffect->curY = cmpDrawCalcBlend(pEffect->startY, pEffect->endY, rate);
-    *(f32 *)&pEffect->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
+    pEffect->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
     if (cmpAdvanceByFrameTime(pTimer, pEffect->duration, 1.0f))
     {
         itfSelectEffectReset(pEffect);
@@ -159,11 +159,11 @@ s32 itfSelectEffectUpdate(itfSelectEffect *pEffect)
     {
         return result;
     }
-    f32 *pTimer = (f32 *)&pEffect->timer;
+    f32 *pTimer = &pEffect->timer;
     f32 rate = cmpDrawCalcRate(*pTimer, 0.0f, pEffect->duration, 2);
     pEffect->curX = cmpDrawCalcBlend(pEffect->startX, pEffect->endX, rate);
     pEffect->curY = cmpDrawCalcBlend(pEffect->startY, pEffect->endY, rate);
-    *(f32 *)&pEffect->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
+    pEffect->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
     if (cmpAdvanceByFrameTime(pTimer, pEffect->duration, 1.0f))
     {
         itfSelectEffectReset(pEffect);
@@ -209,11 +209,11 @@ s32 itfSelectEffectUpdate(itfSelectEffect *pEffect)
     {
         return result;
     }
-    pTimer = (f32 *)&pEffect->timer;
+    pTimer = &pEffect->timer;
     rate = cmpDrawCalcRate(*pTimer, 0.0f, pEffect->duration, 2);
     pEffect->curX = cmpDrawCalcBlend(pEffect->startX, pEffect->endX, rate);
     pEffect->curY = cmpDrawCalcBlend(pEffect->startY, pEffect->endY, rate);
-    *(f32 *)&pEffect->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
+    pEffect->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
     if (cmpAdvanceByFrameTime(pTimer, pEffect->duration, 1.0f))
     {
         itfSelectEffectReset(pEffect);
@@ -259,11 +259,11 @@ s32 itfSelectEffectUpdate(itfSelectEffect *pEffect)
     {
         return result;
     }
-    pTimer = (f32 *)&pEffect->timer;
+    pTimer = &pEffect->timer;
     rate = cmpDrawCalcRate(*pTimer, 0.0f, pEffect->duration, 2);
     pEffect->curX = cmpDrawCalcBlend(pEffect->startX, pEffect->endX, rate);
     pEffect->curY = cmpDrawCalcBlend(pEffect->startY, pEffect->endY, rate);
-    *(f32 *)&pEffect->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
+    pEffect->alpha = cmpDrawCalcBlend(1.0f, 0.7f, rate);
     if (cmpAdvanceByFrameTime(pTimer, pEffect->duration, 1.0f))
     {
         itfSelectEffectReset(pEffect);
@@ -733,7 +733,7 @@ INCLUDE_ASM(itfSelectButtonTaskUpdate);
 INCLUDE_ASM(itfTaskFree);
 void itfSelectButtonTaskRequestClose(itfSelectButtonTask *pTask)
 {
-    *(u16 *)pTask->pFrame->unk0 |= 2;
+    pTask->pFrame->flags |= 2;
 }
 
 INCLUDE_ASM(itfSelectButtonSetFrame);
@@ -744,7 +744,7 @@ void itfSelectButtonSetSelect(itfSelectButtonTask *pTask, s32 selectNo)
 
 #ifdef NON_MATCHING
 // 7/8 words differ
-void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, char bEnable)
+void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, bool bEnable)
 {
     u16 *flags = pFlags->pFlags;
     u16 value = *flags & 0xFFEF;
@@ -759,7 +759,7 @@ void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, char bEnable)
 #else
 #ifdef NON_MATCHING
 // 8/12 words differ
-void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, char bEnable)
+void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, bool bEnable)
 {
     s16 bits;
 
@@ -777,7 +777,7 @@ void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, char bEnable)
 #else
 #ifdef NON_MATCHING
 // 8/12 words differ
-void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, char bEnable)
+void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, bool bEnable)
 {
     u16 *pFlags = pFlags->pFlags;
     bool enable = bEnable & 1;
@@ -792,7 +792,7 @@ void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, char bEnable)
 #else
 #ifdef NON_MATCHING
 // 8/12 words differ
-void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, char bEnable)
+void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *pFlags, bool bEnable)
 {
     u16 *pBits = pFlags->pFlags;
     u16 bit = 16;

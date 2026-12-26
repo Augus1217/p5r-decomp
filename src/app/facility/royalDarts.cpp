@@ -279,65 +279,7 @@ gameDartsObject::~gameDartsObject()
     }
 }
 
-#ifdef NON_MATCHING
-// 4/22 words differ
-u32 *gameDartsObject::Destroy()
-{
-    this->~gameDartsObject();
-    if (this != nullptr)
-    {
-        return ((u32 * (*)(gameDartsObjectOwner *, gameDartsObject *)) m_pOwner->pSlot->fnGetObject)(m_pOwner, this);
-    }
-    return nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/22 words differ
-u32 *gameDartsObject::Destroy()
-{
-    this->~gameDartsObject();
-    if (this != nullptr)
-    {
-        return ((u32 *(*)(gameDartsObjectOwner *, gameDartsObject *))m_pOwner->pSlot->fnGetObject)(m_pOwner, this);
-    }
-    return nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/22 words differ
-u32 *gameDartsObject::Destroy()
-{
-    this->~gameDartsObject();
-    if (this != nullptr)
-    {
-        return ((u32 * (*)(gameDartsObjectOwner *, gameDartsObject *)) m_pOwner->pSlot->fnGetObject)(m_pOwner, this);
-    }
-    return nullptr;
-}
-
-#else
-#ifdef NON_MATCHING
-// 4/22 words differ
-u32 *gameDartsObject::Destroy()
-{
-    this->~gameDartsObject();
-    if (this != nullptr)
-    {
-        return ((u32 *(*)(gameDartsObjectOwner *, gameDartsObject *))m_pOwner->pSlot->fnGetObject)(m_pOwner, this);
-    }
-    return nullptr;
-}
-#else
 INCLUDE_ASM(_ZN15gameDartsObject7DestroyEv);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN15gameDartsObject7GetDataEv);
 INCLUDE_ASM(subDartsModeMenuDraw);

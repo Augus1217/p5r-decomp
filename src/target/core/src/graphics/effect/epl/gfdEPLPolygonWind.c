@@ -91,7 +91,7 @@ gfdEPLPolygonWind *gfdEPLPolygonWindClone(gfdEPLPolygonWind *pSrc)
 
     pClone->params = (gfdEPLPolygonWind_tag_A0_t *)pParams;
     gfdAtomicIncrement(&pParams->ref.count);
-    pClone->material = (gfdEPLPolygonWind_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material, 0, NULL, 0);
+    pClone->material = (gfdEPLPolygonWind_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
     return pClone;
 }
 
@@ -107,7 +107,7 @@ gfdEPLPolygonWind *gfdEPLPolygonWindClone(gfdEPLPolygonWind *pSrc)
     pParams = pSrc->params;
     pClone->params = pParams;
     gfdAtomicIncrement((s32 *)&pParams[1].pParams + 1);
-    pClone->material = (gfdEPLPolygonWind_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material, 0, NULL, 0);
+    pClone->material = (gfdEPLPolygonWind_tag_70_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
     return pClone;
 }
 #else

@@ -212,16 +212,10 @@ INCLUDE_ASM(fldTweenResetAll);
 void royalAwardUpdate(gameTweenValue *pTween, f32 initValue)
 {
     pTween->kind = 2;
-    pTween->flags = 0;
     pTween->count = 0;
     pTween->easeId = 0;
-    pTween->valueXY = 0;
-    pTween->unk2c[0] = 0;
-    pTween->unk2c[1] = 0;
-    pTween->unk2c[2] = 0;
-    pTween->unk2c[3] = 0;
-    ((f32 *)&pTween->valueXY)[0] = initValue;
-    ((f32 *)&pTween->valueXY)[1] = initValue;
+    pTween->valueXY[0] = initValue;
+    pTween->valueXY[1] = initValue;
     pTween->value = initValue;
     pTween->pTarget = 0;
     pTween->pCallback = 0;

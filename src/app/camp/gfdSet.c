@@ -7,7 +7,7 @@
 // 8/12 words differ
 void gfdSetRenderScale(s32 scale)
 {
-    appResrcSysBase->unk2BC4 = (f32)scale * 0.01f;
+    appResrcSysBase->renderScale = (f32)scale * 0.01f;
     appResrcSysBase->pad2BBC[0] = 1;
 }
 
@@ -18,7 +18,7 @@ void gfdSetRenderScale(s32 scale)
 {
     gfdGlobal *g = appResrcSysBase;
 
-    g->unk2BC4 = (f32)scale * 0.01f;
+    g->renderScale = (f32)scale * 0.01f;
     g->pad2BBC[0] = 1;
 }
 
@@ -30,7 +30,7 @@ void gfdSetRenderScale(s32 scale)
     f32 renderScale = (f32)scale * 0.01f;
     gfdGlobal *g = appResrcSysBase;
 
-    g->unk2BC4 = renderScale;
+    g->renderScale = renderScale;
     g->pad2BBC[0] = 1;
 }
 #else

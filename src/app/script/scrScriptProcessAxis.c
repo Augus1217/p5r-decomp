@@ -17,13 +17,13 @@ INCLUDE_ASM(padGetStickYFromCtx);
 // 42/48 words differ
 s32 fldGetMonotoneLevel(s32 mode)
 {
-    u8 level = (u8)fldGameDataGetMonotoneLevel(*fldCameraInputCtx);
+    u8 level = fldGameDataGetMonotoneLevel(*fldCameraInputCtx);
     if (level == 128)
     {
         return 128;
     }
     s8 signedLevel = (s8)level;
-    u8 fadeLevel = (u8)j_gfdDevReturnZero0();
+    u8 fadeLevel = j_gfdDevReturnZero0();
     f32 scaled = ((f32)(u8)signedLevel / 255.0f - 0.5f) * 2.0f;
     f32 fade = (f32)fadeLevel / 255.0f;
     f32 base = scaled * (1.0f - fade);
