@@ -20,7 +20,8 @@ void evtWipeSetAlpha(f32 alpha)
 {
     if (gWipeTaskID[0])
     {
-        evtWipeDrawArg *pArg = (evtWipeDrawArg *)gWipeTaskID[0]->workData->pWorkPart;
+        gfdTask_tag_48_t *pWorkData = gWipeTaskID[0]->workData;
+        evtWipeDrawArg *pArg = (evtWipeDrawArg *)pWorkData->pWorkPart;
         pArg->ratio = alpha;
     }
 }

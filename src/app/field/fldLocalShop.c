@@ -40,10 +40,11 @@ s32 fldDialyCheckStatus(void)
 {
     gfdTask *pField = fldLocalGetFieldTask();
     if (pField != NULL) {
-        fldDialyWork *pWork = (fldDialyWork *)pField->workData;
+        fldDialyWork *pWork = pField->workData;
         if (pWork != NULL) {
             if (fldLocalCheckTaskRun(pWork->pTask, pWork->taskId) & 1) {
-                u16 status = pWork->pTask->workData->endTime;
+                gfdTask_tag_48_t *pTaskData = pWork->pTask->workData;
+                u16 status = pTaskData->endTime;
                 if (status == 4 || status == 7) {
                     return 1;
                 }
