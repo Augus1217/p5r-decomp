@@ -603,8 +603,6 @@ INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_FOV_E);
 
 INCLUDE_ASM(btlAIScript_AI_GET_ID_TALKCHARA);
 INCLUDE_ASM(btlAIScript_AI_GET_IDLV);
-#ifdef NON_MATCHING
-// 1/28 words differ
 s32 btlAIScript_AI_SET_CAMERA_SHAKE_S(void)
 {
     btl::AI *ai = (btl::AI *)scrGetActiveUserData();
@@ -615,9 +613,6 @@ s32 btlAIScript_AI_SET_CAMERA_SHAKE_S(void)
     ai->m_pPackage->ShakeCameraStart((camShakeType)type, a, b, c);
     return 1;
 }
-#else
-INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_SHAKE_S);
-#endif
 
 s32 btlAIScript_AI_SET_CAMERA_SHAKE_E(void)
 {

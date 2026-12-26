@@ -12,8 +12,6 @@ INCLUDE_ASM(fldRiskMeterDrawComponent);
 INCLUDE_ASM(fldRiskMeterDrawGlyph);
 INCLUDE_ASM(fldRiskMeterDrawFade);
 INCLUDE_ASM(fldRiskMeterDrawIcon);
-#ifdef NON_MATCHING
-// 3/44 words differ
 void fldRiskMeterDrawFullScreen(void)
 {
     gfdRect rect;
@@ -37,6 +35,3 @@ void fldRiskMeterDrawFullScreen(void)
     color.a = 0;
     shdPrimRectangle2DCurrentPrio(&color, &rect, 0, 0.0f);
 }
-#else
-INCLUDE_ASM(fldRiskMeterDrawFullScreen);
-#endif

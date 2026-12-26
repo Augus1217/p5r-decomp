@@ -47,8 +47,6 @@ INCLUDE_ASM(fldAnimCtrlGetStateFlag);
 #endif
 
 INCLUDE_ASM(setAnimation);
-#ifdef NON_MATCHING
-// 1/44 words differ
 char fldAnimCtrlCalcParamRatio(fldAnimCtrl_t *pAnimCtrl, f32 deltaTime)
 {
     if (!pAnimCtrl) {
@@ -67,9 +65,6 @@ char fldAnimCtrlCalcParamRatio(fldAnimCtrl_t *pAnimCtrl, f32 deltaTime)
     }
     return 1;
 }
-#else
-INCLUDE_ASM(fldAnimCtrlCalcParamRatio);
-#endif
 
 s64 fldAnimCtrlSetMoveRatio(fldAnimCtrl_t *pAnimCtrl, f32 ratio)
 {

@@ -64,8 +64,6 @@ void itfButtonDrawStateReset(fldButtonDrawState *pState)
 }
 
 INCLUDE_ASM(appMouseListUpdate);
-#ifdef NON_MATCHING
-// 15/78 words differ
 void appScaleSourceDrawSprite(appScaleSource *pSource, u32 prio, sprWork_s *pSprite, s32 spriteNo, s32 colorArg, f32 x, f32 y, f32 angle)
 {
     f32 scaleBase;
@@ -94,6 +92,3 @@ void appScaleSourceDrawSprite(appScaleSource *pSource, u32 prio, sprWork_s *pSpr
         sprInitSprite(pSprite);
     }
 }
-#else
-INCLUDE_ASM(appScaleSourceDrawSprite);
-#endif

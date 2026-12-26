@@ -66,8 +66,6 @@ INCLUDE_ASM(fldEnemyCheckActionHit);
 
 #endif
 
-#ifdef NON_MATCHING
-// 1/39 words differ
 void fldEnemyUpdateAlertTimer(fldEnemySearchWork *pSearch, fldEnemySearchUnit *pUnit, f32 dt)
 {
     if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pSearch) & 1))
@@ -96,76 +94,6 @@ void fldEnemyUpdateAlertTimer(fldEnemySearchWork *pSearch, fldEnemySearchUnit *p
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/40 words differ
-void fldEnemyUpdateAlertTimer(fldEnemySearchWork *pSearch, fldEnemySearchUnit *pUnit, f32 dt)
-{
-    f32 delay;
-    f32 timer;
-
-    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pSearch) & 1)) {
-        return;
-    }
-    if (fldEnemyCheckSearchFlag((fldEnemyStatus *)pUnit) & 1) {
-        return;
-    }
-    delay = pUnit->alertDelay;
-    if (delay == 0.0f) {
-        return;
-    }
-    timer = pUnit->alertTimer;
-    if (timer < delay) {
-        timer += dt;
-        pUnit->alertTimer = timer;
-    }
-    if (timer >= delay && !fldEnemyCheckPathValid((gfdTask *)pSearch->pPathTask) &&
-        !fldEmyBaseGreetActive((fldEmyBaseGreeter *)pSearch->pGreeter, pUnit->pTask)) {
-        fldEnemyRollNoticeFlag((fldEnemyAlertMapTask *)pSearch->pAlertTask, (fldEmyState *)pUnit);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/40 words differ
-void fldEnemyUpdateAlertTimer(fldEnemySearchWork *pSearch, fldEnemySearchUnit *pUnit, f32 dt)
-{
-    f32 delay;
-    f32 timer;
-
-    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pSearch) & 1)) {
-        return;
-    }
-    if (fldEnemyCheckSearchFlag((fldEnemyStatus *)pUnit) & 1) {
-        return;
-    }
-    delay = pUnit->alertDelay;
-    if (delay == 0.0f) {
-        return;
-    }
-    timer = pUnit->alertTimer;
-    if (timer < delay) {
-        timer += dt;
-        pUnit->alertTimer = timer;
-    }
-    if (!(timer >= delay)) {
-        return;
-    }
-    if (fldEnemyCheckPathValid((gfdTask *)pSearch->pPathTask) & 1) {
-        return;
-    }
-    if (fldEmyBaseGreetActive((fldEmyBaseGreeter *)pSearch->pGreeter, pUnit->pTask) & 1) {
-        return;
-    }
-    fldEnemyRollNoticeFlag((fldEnemyAlertMapTask *)pSearch->pAlertTask, (fldEmyState *)pUnit);
-}
-#else
-INCLUDE_ASM(fldEnemyUpdateAlertTimer);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldEnemyGetTransState);
 INCLUDE_ASM(fldEnemyCheckPlayerIgnored);

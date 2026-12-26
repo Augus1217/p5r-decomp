@@ -92,8 +92,6 @@ void shdNewsPaperHandleClose(void)
     }
 }
 
-#ifdef NON_MATCHING
-// 1/84 words differ
 utlListNodeWork_s *shdNetScrShowResultAnim(char msgId, shdNetScrAnimPair *pAnimPair, bool a2)
 {
     cmpUiAnimObjectState *pObjSub;
@@ -111,12 +109,7 @@ utlListNodeWork_s *shdNetScrShowResultAnim(char msgId, shdNetScrAnimPair *pAnimP
     return cmpUiAnimSyncEndPos(pObjSub);
 }
 
-#else
-INCLUDE_ASM(shdNetScrShowResultAnim);
-#endif
 
-#ifdef NON_MATCHING
-// 1/53 words differ
 utlListNodeWork_s *shdNetScrHideWaitAnim(char msgId, utlListWork_s ***pObjs, bool skipMsg)
 {
     cmpUiAnimObjectState *pObjMain;
@@ -138,12 +131,7 @@ utlListNodeWork_s *shdNetScrHideWaitAnim(char msgId, utlListWork_s ***pObjs, boo
     return cmpUiAnimSyncEndPos(pObjSub);
 }
 
-#else
-INCLUDE_ASM(shdNetScrHideWaitAnim);
-#endif
 
-#ifdef NON_MATCHING
-// 1/96 words differ
 utlListNodeWork_s *shdNetScrShowWaitAnim(s64 msgId, utlListWork_s ***pObjs, char skipMsg)
 {
     cmpUiAnimObjectState *pObjMain;
@@ -167,9 +155,6 @@ utlListNodeWork_s *shdNetScrShowWaitAnim(s64 msgId, utlListWork_s ***pObjs, char
     cmpUiAnimSetBlendRate(1, 0, pObjSub, 0.0f, 1.0f, cmpConvertFrameToSeconds(0), cmpConvertFrameToSeconds(3));
     return cmpUiAnimSyncEndPos(pObjSub);
 }
-#else
-INCLUDE_ASM(shdNetScrShowWaitAnim);
-#endif
 
 s64 shdFadeOverlayDraw(s64 a0, shdFadeOverlayDrawParam1 *pDraw)
 {

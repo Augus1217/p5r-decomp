@@ -131,8 +131,6 @@ const char *btCylinderShape::getName() const
 }
 
 
-#ifdef NON_MATCHING
-// 1/53 words differ
 f32 btCylinderShape::setMargin(f32 margin)
 {
     f32 mx = getMargin();
@@ -153,34 +151,6 @@ f32 btCylinderShape::setMargin(f32 margin)
     return result;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/53 words differ
-f32 btCylinderShape::setMargin(f32 margin)
-{
-    f32 mx = getMargin();
-    f32 my = getMargin();
-    f32 mz = getMargin();
-    f32 x = mx + m_implicitShapeDimensions.m_floats[0];
-    f32 y = my + m_implicitShapeDimensions.m_floats[1];
-    f32 z = mz + m_implicitShapeDimensions.m_floats[2];
-    m_collisionMargin = margin;
-    f32 nx = getMargin();
-    f32 ny = getMargin();
-    f32 nz = getMargin();
-    m_implicitShapeDimensions.m_floats[0] = x - nx;
-    m_implicitShapeDimensions.m_floats[1] = y - ny;
-    f32 result = z - nz;
-    m_implicitShapeDimensions.m_floats[2] = result;
-    m_implicitShapeDimensions.m_floats[3] = 0.0f;
-    return result;
-}
-
-#else
-INCLUDE_ASM(_ZN15btCylinderShape9setMarginEf);
-#endif
-
-#endif
 
 s32 btCylinderShape::calculateSerializeBufferSize() const
 {
@@ -189,8 +159,6 @@ s32 btCylinderShape::calculateSerializeBufferSize() const
 
 INCLUDE_ASM(_ZNK15btCylinderShape9serializeEPvP12btSerializer);
 INCLUDE_ASM(_ZNK15btCylinderShape24localGetSupportingVertexERK9btVector3);
-#ifdef NON_MATCHING
-// 1/23 words differ
 f32 btCylinderShape::getRadius() const
 {
     btCylinderShape *self = const_cast<btCylinderShape *>(this);
@@ -201,23 +169,5 @@ f32 btCylinderShape::getRadius() const
     return x + mx;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/23 words differ
-f32 btCylinderShape::getRadius() const
-{
-    btCylinderShape *self = const_cast<btCylinderShape *>(this);
-    f32 x = m_implicitShapeDimensions.m_floats[0];
-    f32 mx = self->getMargin();
-    self->getMargin();
-    self->getMargin();
-    return x + mx;
-}
-
-#else
-INCLUDE_ASM(_ZNK15btCylinderShape9getRadiusEv);
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN22btBvhTriangleMeshShape17buildOptimizedBvhEv);

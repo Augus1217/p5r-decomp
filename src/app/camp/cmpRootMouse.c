@@ -160,8 +160,6 @@ INCLUDE_ASM(cmpMainGetWork);
 
 #endif
 
-#ifdef NON_MATCHING
-// 26/240 words differ
 void cmpRootSetRect(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5)
 {
     f32 posX = shdScreenScaleApply(a1);
@@ -179,73 +177,6 @@ void cmpRootSetRect(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5)
     cmpRootRect.posY = posY;
 }
 
-#else
-#ifdef NON_MATCHING
-// 26/240 words differ
-void cmpRootSetRect(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5)
-{
-    f32 posX = shdScreenScaleApply(a1);
-    f32 posY = shdScreenScaleApplyY(a2);
-
-    cmpRootRect.ratioXStart = a3;
-    cmpRootRect.ratioX = a3;
-    cmpRootRect.ratioYStart = a4;
-    cmpRootRect.ratioY = a4;
-    cmpRootRect.angleStart = a5;
-    cmpRootRect.angle = a5;
-    cmpRootRect.posXStart = posX;
-    cmpRootRect.posX = posX;
-    cmpRootRect.posYStart = posY;
-    cmpRootRect.posY = posY;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/32 words differ
-void cmpRootSetRect(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5)
-{
-    f32 posX = shdScreenScaleApply(a1);
-    f32 posY = shdScreenScaleApplyY(a2);
-
-    cmpRootRect.ratioXStart = a3;
-    cmpRootRect.ratioX = a3;
-    cmpRootRect.ratioYStart = a4;
-    cmpRootRect.ratioY = a4;
-    cmpRootRect.angleStart = a5;
-    cmpRootRect.angle = a5;
-    cmpRootRect.posXStart = posX;
-    cmpRootRect.posX = posX;
-    cmpRootRect.posYStart = posY;
-    cmpRootRect.posY = posY;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/32 words differ
-void cmpRootSetRect(f32 a1, f32 a2, f32 a3, f32 a4, f32 a5)
-{
-    f32 x = shdScreenScaleApply(a1);
-    f32 y = shdScreenScaleApplyY(a2);
-    cmpRootRect.ratioXStart = a3;
-    cmpRootRect.ratioX = a3;
-    cmpRootRect.ratioYStart = a4;
-    cmpRootRect.ratioY = a4;
-    cmpRootRect.angleStart = a5;
-    cmpRootRect.angle = a5;
-    cmpRootRect.posXStart = x;
-    cmpRootRect.posX = x;
-    cmpRootRect.posYStart = y;
-    cmpRootRect.posY = y;
-}
-#else
-INCLUDE_ASM(cmpRootSetRect);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(cmpRootInit);
 INCLUDE_ASM(cmpRootSetAlphaThunk);

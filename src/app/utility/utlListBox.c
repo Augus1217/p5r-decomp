@@ -21,8 +21,6 @@ INCLUDE_ASM(utlListBoxSetItemDataInt);
 INCLUDE_ASM(utlListBoxSetItemDataFloat);
 INCLUDE_ASM(utlListBoxGetItemDataValueInt);
 INCLUDE_ASM(utlListBoxSetItemUserData);
-#ifdef NON_MATCHING
-// 1/71 words differ
 void gfdWidgetComboBoxRender(gfdRect *prio, void *pComboBox, gfdRect *pOwnerRect, gfdRect *pOwnRect)
 {
     gfdRenderStateSet(89, 9, 1);
@@ -37,8 +35,5 @@ void gfdWidgetComboBoxRender(gfdRect *prio, void *pComboBox, gfdRect *pOwnerRect
     gfdPrimLine2D(89, (gfdRGBA *)pOwnerRect, right + -1.0f, y, right + -1.0f, bottom, 0.0f);
     gfdPrimLine2D(89, (gfdRGBA *)pOwnerRect, x, bottom, right, bottom, 0.0f);
 }
-#else
-INCLUDE_ASM(gfdWidgetComboBoxRender);
-#endif
 
 INCLUDE_ASM(utlListBoxGetItemDataString);

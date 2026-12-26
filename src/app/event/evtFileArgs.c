@@ -46,8 +46,6 @@ void evtFileWriteUInt32Args(void *pBuffer, evtFileU32WriteParam *pFileU32WritePa
 }
 
 INCLUDE_ASM(evtCommandRequestSkyFade);
-#ifdef NON_MATCHING
-// 1/48 words differ
 bool evtCommandUpdateSkyFade(evtCommandArgSky *pCommandArgSky)
 {
     evtCommandWorkSky *pWork = pCommandArgSky->pWork;
@@ -70,9 +68,6 @@ bool evtCommandUpdateSkyFade(evtCommandArgSky *pCommandArgSky)
     }
     return (u32)pWork->count >= (u32)pCommandArgSky->pData->stepNum;
 }
-#else
-INCLUDE_ASM(evtCommandUpdateSkyFade);
-#endif
 
 void evtFileSkipEnd(s64)
 {

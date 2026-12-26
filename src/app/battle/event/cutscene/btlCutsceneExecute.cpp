@@ -59,8 +59,6 @@ char btl::event::CutsceneExecute::IsReady()
 }
 
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute6UpdateEPNS_7PackageEf);
-#ifdef NON_MATCHING
-// 1/35 words differ
 f32 btl::event::CutsceneExecute::ComputeTotalTime() const
 {
     f32 fTotal = 0.0f;
@@ -82,9 +80,6 @@ f32 btl::event::CutsceneExecute::ComputeTotalTime() const
     return fTotal + m_pData->m_fWaitTime;
 }
 
-#else
-INCLUDE_ASM(_ZNK3btl5event15CutsceneExecute16ComputeTotalTimeEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl5event18CutsceneCmdPackage13CallbackEntryEv);
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute5IsEndEv);

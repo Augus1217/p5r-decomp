@@ -227,8 +227,6 @@ INCLUDE_ASM(btlFacialSetData);
 
 #endif
 
-#ifdef NON_MATCHING
-// 3/81 words differ
 void btlFacialStart(btlFacialBuffer *pBuffer, gfdAnimController *pAnimCtrl)
 {
     if (pBuffer)
@@ -251,90 +249,7 @@ void btlFacialStart(btlFacialBuffer *pBuffer, gfdAnimController *pAnimCtrl)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/81 words differ
-void btlFacialStart(btlFacialBuffer *pBuffer, gfdAnimController *pAnimCtrl)
-{
-    if (pBuffer)
-    {
-        gfdDevMemSetZero((void *)pBuffer->pBuffer, 40 * (u64)(u32)pBuffer->entryCount);
-    }
-    if (gfdAnimControllerGetAdditionalAnimationCount(pAnimCtrl) >= 1)
-    {
-        gfdAnimControllerClearAnimation(pAnimCtrl, 1, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 2, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 3, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 4, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 5, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 6, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 7, 0.0f);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 1, 0, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 2, 5, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 5, 0x19, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 6, 0x3B, 0.0f, 0.0f, 0);
-    }
-}
 
-#else
-#ifdef NON_MATCHING
-// 1/81 words differ
-void btlFacialStart(btlFacialBuffer *pBuffer, gfdAnimController *pAnimCtrl)
-{
-    if (pBuffer)
-    {
-        gfdDevMemSetZero(reinterpret_cast<void *>(pBuffer->pBuffer), 40 * static_cast<u64>(static_cast<u32>(pBuffer->entryCount)));
-    }
-    if (gfdAnimControllerGetAdditionalAnimationCount(pAnimCtrl) >= 1)
-    {
-        gfdAnimControllerClearAnimation(pAnimCtrl, 1, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 2, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 3, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 4, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 5, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 6, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 7, 0.0f);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 1, 0, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 2, 5, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 5, 0x19, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 6, 0x3B, 0.0f, 0.0f, 0);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/81 words differ
-void btlFacialStart(btlFacialBuffer *pBuffer, gfdAnimController *pAnimCtrl)
-{
-    if (pBuffer) {
-        gfdDevMemSetZero(reinterpret_cast<void *>(pBuffer->pBuffer), 40 * static_cast<u64>(pBuffer->entryCount));
-    }
-    if (gfdAnimControllerGetAdditionalAnimationCount(pAnimCtrl) >= 1) {
-        gfdAnimControllerClearAnimation(pAnimCtrl, 1, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 2, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 3, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 4, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 5, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 6, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 7, 0.0f);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 1, 0, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 2, 5, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 5, 25, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 6, 59, 0.0f, 0.0f, 0);
-    }
-}
-#else
-INCLUDE_ASM(btlFacialStart);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 1/74 words differ
 void btlFacialReset(void *pFace, gfdAnimController *pAnimCtrl)
 {
     if (gfdAnimControllerGetAdditionalAnimationCount(pAnimCtrl) >= 1)
@@ -353,76 +268,6 @@ void btlFacialReset(void *pFace, gfdAnimController *pAnimCtrl)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/74 words differ
-void btlFacialReset(void *pFace, gfdAnimController *pAnimCtrl)
-{
-    if (gfdAnimControllerGetAdditionalAnimationCount(pAnimCtrl) >= 1)
-    {
-        gfdAnimControllerClearAnimation(pAnimCtrl, 1, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 2, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 3, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 4, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 5, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 6, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 7, 0.0f);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 1, 0, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 2, 5, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 5, 0x19, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 6, 0x3B, 0.0f, 0.0f, 0);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/74 words differ
-void btlFacialReset(void *pFace, gfdAnimController *pAnimCtrl)
-{
-    if (gfdAnimControllerGetAdditionalAnimationCount(pAnimCtrl) >= 1)
-    {
-        gfdAnimControllerClearAnimation(pAnimCtrl, 1, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 2, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 3, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 4, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 5, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 6, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 7, 0.0f);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 1, 0, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 2, 5, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 5, 0x19, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 6, 0x3B, 0.0f, 0.0f, 0);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/74 words differ
-void btlFacialReset(void *pFace, gfdAnimController *pAnimCtrl)
-{
-    if (gfdAnimControllerGetAdditionalAnimationCount(pAnimCtrl) >= 1) {
-        gfdAnimControllerClearAnimation(pAnimCtrl, 1, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 2, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 3, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 4, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 5, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 6, 0.0f);
-        gfdAnimControllerClearAnimation(pAnimCtrl, 7, 0.0f);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 1, 0, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 2, 5, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 5, 25, 0.0f, 0.0f, 0);
-        gfdAnimControllerSetAdditionalAnimation(pAnimCtrl, 6, 59, 0.0f, 0.0f, 0);
-    }
-}
-#else
-INCLUDE_ASM(btlFacialReset);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(btlFacialUpdate);
 #ifdef NON_MATCHING

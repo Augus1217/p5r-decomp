@@ -91,8 +91,6 @@ void cmmCommunityTexTaskSetFlag8(cmmCommunityTexTask *a0)
 
 INCLUDE_ASM(fldProcNodeTransformGet);
 INCLUDE_ASM(cmpIconEffectUpdate);
-#ifdef NON_MATCHING
-// 1/87 words differ
 void cmmParticleInit(cmmParticle *a0, f32 a1, f32 a2)
 {
     gfdDevMemSetZero(a0, 56);
@@ -119,6 +117,3 @@ void cmmParticleInit(cmmParticle *a0, f32 a1, f32 a2)
     a0->flags |= 1;
 }
 
-#else
-INCLUDE_ASM(cmmParticleInit);
-#endif

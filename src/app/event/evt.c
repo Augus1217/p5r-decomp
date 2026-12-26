@@ -42,8 +42,6 @@ gfdTask *fldCaFilterTaskRequestUpdate(void)
     return task;
 }
 
-#ifdef NON_MATCHING
-// 3/14 words differ
 gfdTask *fldCaFilterTaskSetStrength(f32 strength)
 {
     gfdTask *task = gfdTaskFindByName("evtCAbberration");
@@ -55,9 +53,6 @@ gfdTask *fldCaFilterTaskSetStrength(f32 strength)
     }
     return task;
 }
-#else
-INCLUDE_ASM(fldCaFilterTaskSetStrength);
-#endif
 
 #ifdef NON_MATCHING
 // 8/21 words differ

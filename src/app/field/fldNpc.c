@@ -48,8 +48,6 @@ INCLUDE_ASM(fldNpcSetDefMotion);
 INCLUDE_ASM(fldNpcFindById);
 INCLUDE_ASM(fldNpcSetEmoteAnim);
 INCLUDE_ASM(fldNpcCancelEngulf);
-#ifdef NON_MATCHING
-// 1/10 words differ
 fldNpcSlot *fldNpcSetRadius(f32 radius, gfdTask *task, s64 id)
 {
     fldNpcSlot *result = fldNpcFindById(task, id);
@@ -59,9 +57,6 @@ fldNpcSlot *fldNpcSetRadius(f32 radius, gfdTask *task, s64 id)
     return result;
 }
 
-#else
-INCLUDE_ASM(fldNpcSetRadius);
-#endif
 
 bool fldNpcIsFieldRes(fldNpcRotateRef *a0)
 {

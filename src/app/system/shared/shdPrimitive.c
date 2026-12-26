@@ -62,8 +62,6 @@ INCLUDE_ASM(shdPrimRectangle2DOT);
 
 #endif
 
-#ifdef NON_MATCHING
-// 1/21 words differ
 void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *pData)
 {
     f32 z = pData->z;
@@ -73,40 +71,7 @@ void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *pData)
     gfdMemFree(pData);
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/21 words differ
-void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *pData)
-{
-    f32 z = pData->z;
-    gfdRect *pRect = (gfdRect *)pData->unk4;
-    u8 stateOn = pData->stateOn;
-    shdPrimRectangle2D(drawTaskCurrentPrio(), &pData->rgba, pRect, stateOn, z);
-    gfdMemFree(pData);
-}
 
-#else
-#ifdef NON_MATCHING
-// 1/24 words differ
-void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *pData)
-{
-    f32 z = pData->z;
-    gfdRect *pRect = (gfdRect *)pData->unk4;
-    char stateOn = pData->stateOn;
-
-    shdPrimRectangle2D(drawTaskCurrentPrio(), (u32 *)&pData->rgba, pRect, stateOn, z);
-    gfdMemFree(pData);
-}
-#else
-INCLUDE_ASM(shdPrimRectangle2DOT_func);
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 1/48 words differ
 void shdPrimSprite2D_native(u32 prio, gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on)
 {
     if (state_on & 1) {
@@ -120,57 +85,12 @@ void shdPrimSprite2D_native(u32 prio, gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *p
     gfdPrimSprite2D(prio, pRGBA, pRect, pUV, z, pTexture);
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/48 words differ
-void shdPrimSprite2D_native(u32 prio, gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on)
-{
-    if (state_on & 1)
-    {
-        gfdRenderStateSet(prio, 1, 1);
-        gfdRenderStateSet(prio, 3, 1);
-        gfdRenderStateSet(prio, 4, 0);
-        gfdRenderStateSet(prio, 9, 1);
-        gfdRenderStateSet(prio, 5, 1);
-        gfdRenderSetBlendMode(prio, 1);
-    }
-    gfdPrimSprite2D(prio, pRGBA, pRect, pUV, z, pTexture);
-}
-#else
-INCLUDE_ASM(shdPrimSprite2D_native);
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 1/25 words differ
 void shdPrimSprite2D(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on)
 {
     shdPrimSprite2D_native(drawTaskCurrentPrio(), pRGBA, pRect, pUV, z, pTexture, state_on & 1);
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/25 words differ
-void shdPrimSprite2D(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on)
-{
-    shdPrimSprite2D_native(drawTaskCurrentPrio(), pRGBA, pRect, pUV, z, pTexture, state_on & 1);
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/28 words differ
-void shdPrimSprite2D(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on)
-{
-    shdPrimSprite2D_native(drawTaskCurrentPrio(), pRGBA, pRect, pUV, z, pTexture, state_on & 1);
-}
-#else
-INCLUDE_ASM(shdPrimSprite2D);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(shdIm2DRenderPrimitive_native);
 #ifdef NON_MATCHING

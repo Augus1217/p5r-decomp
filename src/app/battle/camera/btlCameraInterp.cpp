@@ -36,17 +36,12 @@ INCLUDE_ASM(btlCameraSave);
 INCLUDE_ASM(_ZNK3btl15CameraAnimation19BackupCurrentCameraEP13gfdCamera_tag);
 INCLUDE_ASM(_ZN15btlCameraInterpD1Ev);
 INCLUDE_ASM(_ZN15btlCameraInterpD0Ev);
-#ifdef NON_MATCHING
-// 1/12 words differ
 s64 btlCameraInterp::IsFinished()
 {
     f32 time = m_Time;
     return time >= GetDuration();
 }
 
-#else
-INCLUDE_ASM(_ZN15btlCameraInterp10IsFinishedEv);
-#endif
 
 f32 btlCameraInterp::GetElapsed()
 {

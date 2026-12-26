@@ -16,8 +16,6 @@
 #include "target/core/src/graphics/gfdIm2D.h"
 #include "app/camp/cmpPersonaFront.h"
 
-#ifdef NON_MATCHING
-// 1/24 words differ
 void camShakeRequest(s32 mode, f32 index, f32 duration)
 {
     if (!(camShakeWork.state.flags & 8)) {
@@ -29,9 +27,6 @@ void camShakeRequest(s32 mode, f32 index, f32 duration)
         camShakeWork.state.flags |= 8;
     }
 }
-#else
-INCLUDE_ASM(camShakeRequest);
-#endif
 
 INCLUDE_ASM(camShakeBegin);
 f32 camShakeGetPhase(void)
@@ -438,8 +433,6 @@ void camShakeSceneViewCallback(void *scene, _VmathMatrix4 *pViewMatrix, void *us
     camShakeUpdate(pViewMatrix, deltaTime);
 }
 
-#ifdef NON_MATCHING
-// 1/33 words differ
 void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTime, f32 fadeoutTime)
 {
     gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
@@ -455,77 +448,7 @@ void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTim
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/33 words differ
-void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTime, f32 fadeoutTime)
-{
-    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
-    if (pQuake)
-    {
-        gfdQuakeParams params;
-        gfdDevMemSetZero(&params, sizeof(params));
-        params.power = power;
-        params.pitchWeight = pitchWeight;
-        params.totalTime = totalTime;
-        params.fadeInTime = fadeinTime;
-        params.fadeOutTime = fadeoutTime;
-        gfdQuakeStart(pQuake, &params);
-    }
-}
 
-#else
-#ifdef NON_MATCHING
-// 1/36 words differ
-void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTime, f32 fadeoutTime)
-{
-    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
-
-    if (pQuake)
-    {
-        gfdQuakeParams params;
-
-        gfdDevMemSetZero(&params, sizeof(params));
-        params.power = power;
-        params.pitchWeight = pitchWeight;
-        params.totalTime = totalTime;
-        params.fadeInTime = fadeinTime;
-        params.fadeOutTime = fadeoutTime;
-        gfdQuakeStart(pQuake, &params);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/36 words differ
-void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTime, f32 fadeoutTime)
-{
-    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
-
-    if (pQuake) {
-        gfdQuakeParams params;
-
-        gfdDevMemSetZero(&params, sizeof(params));
-        params.power = power;
-        params.pitchWeight = pitchWeight;
-        params.totalTime = totalTime;
-        params.fadeInTime = fadeinTime;
-        params.fadeOutTime = fadeoutTime;
-        gfdQuakeStart(pQuake, &params);
-    }
-}
-#else
-INCLUDE_ASM(camShakeStartQuake);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 2/15 words differ
 void camShakeStopQuake(f32 fadeoutTime)
 {
     gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
@@ -536,51 +459,6 @@ void camShakeStopQuake(f32 fadeoutTime)
     gfdQuakeStop(pQuake, fadeoutTime);
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-void camShakeStopQuake(f32 fadeoutTime)
-{
-    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
-    if (pQuake != NULL)
-    {
-        gfdQuakeStop(pQuake, fadeoutTime);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-void camShakeStopQuake(f32 fadeoutTime)
-{
-    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
-
-    if (pQuake)
-    {
-        gfdQuakeStop(pQuake, fadeoutTime);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-void camShakeStopQuake(f32 fadeoutTime)
-{
-    gfdQuake *pQuake = gfdSceneGetQuake((gfdScene *)gfdRenderGetState(0));
-
-    if (pQuake) {
-        gfdQuakeStop(pQuake, fadeoutTime);
-    }
-}
-#else
-INCLUDE_ASM(camShakeStopQuake);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 s32 camShakeGetStackDepth(void)
 {

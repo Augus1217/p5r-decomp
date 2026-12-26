@@ -12,8 +12,6 @@
 #include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(itfMsgProcedure_MOB);
-#ifdef NON_MATCHING
-// 1/86 words differ
 void itfMsgProcSettingMessage_MOB(s32 id, itfMsgProcMsgMobWork_t *pWork)
 {
     f32 posX = pWork->MsgRootPosX;
@@ -48,9 +46,6 @@ void itfMsgProcSettingMessage_MOB(s32 id, itfMsgProcMsgMobWork_t *pWork)
         frSetFontColorNo(pSpeakerFont, 0);
     }
 }
-#else
-INCLUDE_ASM(itfMsgProcSettingMessage_MOB);
-#endif
 
 INCLUDE_ASM(j_gfdMemFree_21);
 void drawMsgWindowCallback_MOB(void *pData, void *pUserData)

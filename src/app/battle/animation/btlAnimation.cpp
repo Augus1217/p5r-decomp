@@ -16,27 +16,17 @@ INCLUDE_ASM(btlAnimationUpdateActor);
 INCLUDE_ASM(btlAnimationGetFirstValue);
 INCLUDE_ASM(btlAnimationGetNo);
 INCLUDE_ASM(_ZN3btl9Animation15GetAdditionalNoEt);
-#ifdef NON_MATCHING
-// 1/73 words differ
 f32 btl::Animation::GetCurrentTime()
 {
     gfw::SmartPointer<gfw::Actor> actor(m_spUnit.m_p->m_spActor);
     return actor.m_p->GetAnimationCurrentTime();
 }
-#else
-INCLUDE_ASM(_ZN3btl9Animation14GetCurrentTimeEv);
-#endif
 
-#ifdef NON_MATCHING
-// 1/73 words differ
 f32 btl::Animation::GetDuration()
 {
     gfw::SmartPointer<gfw::Actor> actor(m_spUnit.m_p->m_spActor);
     return actor.m_p->GetAnimationDuration();
 }
-#else
-INCLUDE_ASM(_ZN3btl9Animation11GetDurationEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl9Animation33GetAdditionalAnimationCurrentTimeEv);
 INCLUDE_ASM(btlAnimationGetAdditionalDuration);

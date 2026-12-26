@@ -27,8 +27,6 @@ f32 btSphereShape::getAabb(btTransform const &a0, btVector3 &a1, btVector3 &a2) 
 INCLUDE_ASM(_ZNK13btSphereShape7getAabbERK11btTransformR9btVector3S4_);
 #endif
 
-#ifdef NON_MATCHING
-// 1/26 words differ
 void btSphereShape::calculateLocalInertia(f32 a0, btVector3 &a1) const
 {
     bulletConvexInternalShape *shape = const_cast<btSphereShape *>(this);
@@ -38,9 +36,6 @@ void btSphereShape::calculateLocalInertia(f32 a0, btVector3 &a1) const
     a1.m_floats[2] = inertia;
     a1.m_floats[3] = 0.0f;
 }
-#else
-INCLUDE_ASM(_ZNK13btSphereShape21calculateLocalInertiaEfR9btVector3);
-#endif
 
 INCLUDE_ASM(_ZN13btSphereShapeD0Ev);
 INCLUDE_ASM(_ZNK13btSphereShape7getNameEv);

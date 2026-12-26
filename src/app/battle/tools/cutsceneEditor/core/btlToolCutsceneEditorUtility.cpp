@@ -8,8 +8,6 @@ f32 btl::tools::utility::FrameToTime(s32 a_nFrame)
     return (f32)a_nFrame / 30.0f;
 }
 
-#ifdef NON_MATCHING
-// 1/31 words differ
 void fldPointRotate(f32 *pOutX, f32 *pOutY, f32 x, f32 y, f32 angle)
 {
     f32 rad = angle * 0.017453292f;
@@ -19,9 +17,6 @@ void fldPointRotate(f32 *pOutX, f32 *pOutY, f32 x, f32 y, f32 angle)
     *pOutY = s * x + c * y;
 }
 
-#else
-INCLUDE_ASM(fldPointRotate);
-#endif
 
 #ifdef NON_MATCHING
 // 8/29 words differ

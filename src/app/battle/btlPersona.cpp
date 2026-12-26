@@ -107,8 +107,6 @@ s32 btlPersonaDeleteUpdate(btlPersonaDeleteUpdateWork *pWork)
 INCLUDE_ASM(btlPersonaDeleteUpdate);
 #endif
 
-#ifdef NON_MATCHING
-// 1/72 words differ
 void cmpDrawFadeOverlay(s64 a0, cmpFadeOverlayWork *pWork)
 {
     j_cmpDrawResetStateCurrentPrio(a0);
@@ -123,9 +121,6 @@ void cmpDrawFadeOverlay(s64 a0, cmpFadeOverlayWork *pWork)
     }
 }
 
-#else
-INCLUDE_ASM(cmpDrawFadeOverlay);
-#endif
 
 INCLUDE_ASM(cmpCampFrameDraw);
 s64 subChatEnd(s64 a1)

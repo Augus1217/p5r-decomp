@@ -14,8 +14,6 @@
 #include "app/system/drawTask/drawTask.h"
 #include "target/core/src/kernel/gfdTask.h"
 
-#ifdef NON_MATCHING
-// 17/62 words differ
 gfdTask *fldCrossFadeStartEx(gfdTask *parent, f32 wait, f32 duration, u32 cptPrio, char bFrame)
 {
     fldCrossFadeState *state;
@@ -38,9 +36,6 @@ gfdTask *fldCrossFadeStartEx(gfdTask *parent, f32 wait, f32 duration, u32 cptPri
     state->duration = duration;
     return task;
 }
-#else
-INCLUDE_ASM(fldCrossFadeStartEx);
-#endif
 
 #ifdef NON_MATCHING
 // 19/44 words differ

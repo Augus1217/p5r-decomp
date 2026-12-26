@@ -44,8 +44,6 @@ const char *btBoxShape::getName() const
 }
 
 
-#ifdef NON_MATCHING
-// 1/53 words differ
 f32 btBoxShape::setMargin(f32 margin)
 {
     f32 mx = getMargin();
@@ -65,9 +63,6 @@ f32 btBoxShape::setMargin(f32 margin)
     return m_implicitShapeDimensions.m_floats[2];
 }
 
-#else
-INCLUDE_ASM(_ZN10btBoxShape9setMarginEf);
-#endif
 
 INCLUDE_ASM(_ZNK10btBoxShape24localGetSupportingVertexERK9btVector3);
 INCLUDE_ASM(_ZNK10btBoxShape37localGetSupportingVertexWithoutMarginERK9btVector3);

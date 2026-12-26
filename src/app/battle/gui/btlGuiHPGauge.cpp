@@ -58,93 +58,33 @@ INCLUDE_ASM(_ZN3btl10guiHPGaugeC1EP11datUnit_tag);
 
 INCLUDE_ASM(_ZN3btl10guiHPGaugeD1Ev);
 INCLUDE_ASM(_ZN3btl10guiHPGaugeD0Ev);
-#ifdef NON_MATCHING
-// 1/11 words differ
 f32 btlGuiHpGaugeGetHpRate(btlGuiHpGauge *pGauge)
 {
     f32 rate = pGauge->rate28;
     return rate / (f32)datGetMaxHP(pGauge->pUnit);
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/11 words differ
-f32 btlGuiHpGaugeGetHpRate(btlGuiHpGauge *pGauge)
-{
-    f32 rate = pGauge->rate28;
-    return rate / (f32)datGetMaxHP(pGauge->pUnit);
-}
-#else
-INCLUDE_ASM(btlGuiHpGaugeGetHpRate);
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 1/11 words differ
 f32 btlGuiHpGaugeGetHpTrailRate(btlGuiHpGauge *pGauge)
 {
     f32 rate = pGauge->rate20;
     return rate / (f32)datGetMaxHP(pGauge->pUnit);
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/11 words differ
-f32 btlGuiHpGaugeGetHpTrailRate(btlGuiHpGauge *pGauge)
-{
-    f32 rate = pGauge->rate20;
-    return rate / (f32)datGetMaxHP(pGauge->pUnit);
-}
-#else
-INCLUDE_ASM(btlGuiHpGaugeGetHpTrailRate);
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 1/11 words differ
 f32 btlGuiHpGaugeGetSpRate(btlGuiHpGauge *pGauge)
 {
     f32 rate = pGauge->rate38;
     return rate / (f32)datGetMaxSP(pGauge->pUnit);
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/11 words differ
-f32 btlGuiHpGaugeGetSpRate(btlGuiHpGauge *pGauge)
-{
-    f32 rate = pGauge->rate38;
-    return rate / (f32)datGetMaxSP(pGauge->pUnit);
-}
-#else
-INCLUDE_ASM(btlGuiHpGaugeGetSpRate);
-#endif
 
-#endif
-
-#ifdef NON_MATCHING
-// 1/11 words differ
 f32 btlGuiHpGaugeGetSpTrailRate(btlGuiHpGauge *pGauge)
 {
     f32 rate = pGauge->rate30;
     return rate / (f32)datGetMaxSP(pGauge->pUnit);
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/11 words differ
-f32 btlGuiHpGaugeGetSpTrailRate(btlGuiHpGauge *pGauge)
-{
-    f32 rate = pGauge->rate30;
-    return rate / (f32)datGetMaxSP(pGauge->pUnit);
-}
-#else
-INCLUDE_ASM(btlGuiHpGaugeGetSpTrailRate);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 79/104 words differ

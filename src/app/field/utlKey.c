@@ -6,8 +6,6 @@
 #include "app/kernel/fldInput_2.h"
 
 INCLUDE_ASM(utlScrollBarCreate);
-#ifdef NON_MATCHING
-// 1/55 words differ
 f32 utlKeyHelpCalcSlotRect(utlKeyHelpSlotRef *pRect, s64 *ppSprite, f32 offsetX)
 {
     sprMainSpriteInstance **pSprite = (sprMainSpriteInstance **)ppSprite;
@@ -33,38 +31,6 @@ f32 utlKeyHelpCalcSlotRect(utlKeyHelpSlotRef *pRect, s64 *ppSprite, f32 offsetX)
     return y;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/56 words differ
-f32 utlKeyHelpCalcSlotRect(utlKeyHelpSlotRef *pRect, s64 *ppSprite, f32 offsetX)
-{
-    sprMainSpriteInstance **pSprite = (sprMainSpriteInstance **)ppSprite;
-    f32 x;
-    f32 y;
-
-    x = (sprMainGetVertexPosX(*pSprite, 0) - offsetX) / 1920.0f;
-    y = sprMainGetVertexPosY(*pSprite, 0);
-    pRect->left = x;
-    pRect->top = y / 1080.0f;
-    x = sprMainGetVertexPosX(*pSprite, 2) / 1920.0f;
-    y = sprMainGetVertexPosY(*pSprite, 2);
-    pRect->right = x;
-    pRect->bottom = y / 1080.0f;
-    x = sprMainGetVertexPosX(*pSprite, 3) / 1920.0f;
-    y = sprMainGetVertexPosY(*pSprite, 3);
-    pRect->dispLeft = x;
-    pRect->dispTop = y / 1080.0f;
-    x = (sprMainGetVertexPosX(*pSprite, 1) - offsetX) / 1920.0f;
-    y = sprMainGetVertexPosY(*pSprite, 1) / 1080.0f;
-    pRect->dispRight = x;
-    pRect->dispBottom = y;
-    return y;
-}
-#else
-INCLUDE_ASM(utlKeyHelpCalcSlotRect);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldSpriteQuadPosAppend);
 f32 fldButtonQueryGetAxisScaled(fldButtonQueryState *pState)
@@ -74,8 +40,6 @@ f32 fldButtonQueryGetAxisScaled(fldButtonQueryState *pState)
 
 INCLUDE_ASM(fldPanelMapGetPosRatio);
 INCLUDE_ASM(fldButtonStateGetAnalog);
-#ifdef NON_MATCHING
-// 2/26 words differ
 void utlKeyHelpSetSwitchQuery(utlSwitchQuery *pQuery, s64 *ppSprite, s32 kind, s32 index, s32 bEnabled)
 {
     utlKeyHelpCalcSlotRect((utlKeyHelpSlotRef *)utlKeyHelpSlotRect, ppSprite, 0.0f);
@@ -87,24 +51,6 @@ void utlKeyHelpSetSwitchQuery(utlSwitchQuery *pQuery, s64 *ppSprite, s32 kind, s
     pQuery->isEnabled = bEnabled;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/28 words differ
-void utlKeyHelpSetSwitchQuery(utlSwitchQuery *pQuery, s64 *ppSprite, s32 kind, s32 index, s32 bEnabled)
-{
-    utlKeyHelpCalcSlotRect((utlKeyHelpSlotRef *)utlKeyHelpSlotRect, ppSprite, 0.0f);
-    pQuery->pName = (s64)"KeyHelpButton";
-    pQuery->pSlotRectFn = (s64)utlKeyHelpSlotRect;
-    pQuery->maxNum = 4;
-    pQuery->kind = kind;
-    pQuery->index = index;
-    pQuery->isEnabled = bEnabled;
-}
-#else
-INCLUDE_ASM(utlKeyHelpSetSwitchQuery);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 7/59 words differ

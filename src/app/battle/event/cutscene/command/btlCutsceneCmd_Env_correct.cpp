@@ -95,8 +95,6 @@ btl::event::CutsceneCmd_Env_correct::~CutsceneCmd_Env_correct()
 // emitted with the D1 definition
 #endif
 
-#ifdef NON_MATCHING
-// 11/89 words differ
 void btl::event::CutsceneCmd_Env_correct::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
 {
     f32 fValue;
@@ -124,72 +122,6 @@ void btl::event::CutsceneCmd_Env_correct::Read(void *&a_pData, btl::event::Cutsc
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 11/89 words differ
-void btl::event::CutsceneCmd_Env_correct::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
-{
-    f32 fValue;
-    ReadBaseData(a_pData);
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
-    f32 fMin = fValue > 1.0f ? 1.0f : fValue;
-    m_correct.cyan = fValue < -1.0f ? -1.0f : fMin;
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
-    fMin = fValue > 1.0f ? 1.0f : fValue;
-    m_correct.magenta = fValue < -1.0f ? -1.0f : fMin;
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
-    fMin = fValue > 1.0f ? 1.0f : fValue;
-    m_correct.yellow = fValue < -1.0f ? -1.0f : fMin;
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
-    fMin = fValue > 1.0f ? 1.0f : fValue;
-    m_correct.dodge = fValue < 0.0f ? 0.0f : fMin;
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
-    fMin = fValue > 1.0f ? 1.0f : fValue;
-    m_correct.burn = fValue < 0.0f ? 0.0f : fMin;
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fFadeInTime, 4, 1);
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fFadeOutTime, 4, 1);
-    if ((u32)a_pHeader->version >= 0x9040100u)
-    {
-        CutsceneDataReader::Read8BitData(a_pData, &m_bDefaultEnable, 1, 1);
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 16/89 words differ
-void btl::event::CutsceneCmd_Env_correct::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
-{
-    f32 fValue;
-    ReadBaseData(a_pData);
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
-    f32 fMin = (fValue > 1.0f ? 1.0f : fValue);
-    m_correct.cyan = fValue >= -1.0f ? fMin : -1.0f;
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
-    fMin = (fValue > 1.0f ? 1.0f : fValue);
-    m_correct.magenta = fValue >= -1.0f ? fMin : -1.0f;
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
-    fMin = (fValue > 1.0f ? 1.0f : fValue);
-    m_correct.yellow = fValue >= -1.0f ? fMin : -1.0f;
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
-    fMin = (fValue > 1.0f ? 1.0f : fValue);
-    m_correct.dodge = fValue >= 0.0f ? fMin : 0.0f;
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &fValue, 4, 1);
-    fMin = (fValue > 1.0f ? 1.0f : fValue);
-    m_correct.burn = fValue >= 0.0f ? fMin : 0.0f;
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fFadeInTime, 4, 1);
-    CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_fFadeOutTime, 4, 1);
-    if (a_pHeader->version >= 0x9040100u)
-    {
-        CutsceneDataReader::Read8BitData(a_pData, &m_bDefaultEnable, 1, 1);
-    }
-}
-#else
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_correct4ReadERPvPKNS0_18CutsceneDataHeaderE);
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 22/34 words differ

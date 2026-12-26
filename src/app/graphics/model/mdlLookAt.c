@@ -54,8 +54,6 @@ void mdlLookAtUpdate(mdlLookAtWork_s *a_hLookAt)
 INCLUDE_ASM(mdlLookAtSyncCallback);
 INCLUDE_ASM(mdlLookAtReset);
 INCLUDE_ASM(mdlLookAtRequestStart);
-#ifdef NON_MATCHING
-// 1/27 words differ
 void mdlLookAtRequestStartAngle(mdlLookAtWork_s *a_hLookAt, u32 a_Flags, u32 a_SpeedType, f32 a_PitchAngleDeg, f32 a_YawAngleDeg)
 {
     mdlLookAtParam_t param;
@@ -69,9 +67,6 @@ void mdlLookAtRequestStartAngle(mdlLookAtWork_s *a_hLookAt, u32 a_Flags, u32 a_S
     param.YawAngleDeg = a_YawAngleDeg;
     mdlLookAtRequestStart(a_hLookAt, &param);
 }
-#else
-INCLUDE_ASM(mdlLookAtRequestStartAngle);
-#endif
 
 void appResrcModelLookAtReset(appResrcLookAtState *state, s32 mask, s32 param, u32 index)
 {

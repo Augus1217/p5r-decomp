@@ -35,8 +35,6 @@ INCLUDE_ASM(cmpPressAnyMenuBindingSet);
 INCLUDE_ASM(fldForwardCall);
 INCLUDE_ASM(cmpUiAnimDrawQuads);
 INCLUDE_ASM(cmpSelectObjectRefReset);
-#ifdef NON_MATCHING
-// 1/107 words differ
 s64 cmpPressAnyPanelShow(fldPressAnyPanelSet *pPanelSet)
 {
     cmpUiAnimObjectState *animA;
@@ -74,13 +72,8 @@ s64 cmpPressAnyPanelShow(fldPressAnyPanelSet *pPanelSet)
     return (s64)cmpUiAnimSyncEndPos(animF);
 }
 
-#else
-INCLUDE_ASM(cmpPressAnyPanelShow);
-#endif
 
 INCLUDE_ASM(cmpPressAnyPanelHide);
-#ifdef NON_MATCHING
-// 1/69 words differ
 void cmpPressAnyObjectHide(s64 a1)
 {
     cmpUiAnimObjectState *state = (cmpUiAnimObjectState *)a1;
@@ -95,9 +88,6 @@ void cmpPressAnyObjectHide(s64 a1)
     }
 }
 
-#else
-INCLUDE_ASM(cmpPressAnyObjectHide);
-#endif
 
 #ifdef NON_MATCHING
 // 14/57 words differ

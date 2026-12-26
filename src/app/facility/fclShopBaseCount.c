@@ -6,35 +6,11 @@
 
 INCLUDE_ASM(fclShopBaseResetFlags);
 INCLUDE_ASM(fclShopBaseResetFlagsOnce);
-#ifdef NON_MATCHING
-// 1/13 words differ
 f32 gfdScaleByFrameTime(f32 scale)
 {
     return (gfdGetDeltaTime() / (1.0f / 30.0f)) * scale;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/13 words differ
-f32 gfdScaleByFrameTime(f32 scale)
-{
-    return (gfdGetDeltaTime() / (1.0f / 30.0f)) * scale;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-f32 gfdScaleByFrameTime(f32 scale)
-{
-    return gfdGetDeltaTime() / (1.0f / 30.0f) * scale;
-}
-#else
-INCLUDE_ASM(gfdScaleByFrameTime);
-#endif
-
-#endif
-
-#endif
 
 s32 fldGetLayerCount(void)
 {

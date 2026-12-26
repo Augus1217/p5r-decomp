@@ -169,8 +169,6 @@ INCLUDE_ASM(cmpPersonaListEntryReset);
 INCLUDE_ASM(cmpItemSetPageOffset);
 INCLUDE_ASM(cmpStatusPageLocalUpdate);
 INCLUDE_ASM(cmpDrawEffectUpdate);
-#ifdef NON_MATCHING
-// 3/53 words differ
 void cmpParticleEffectUpdate(cmpParticleEffectState *state, char flag, __n128 a2)
 {
     f32 rate;
@@ -189,9 +187,6 @@ void cmpParticleEffectUpdate(cmpParticleEffectState *state, char flag, __n128 a2
     cmpDrawParticleUpdate((cmpParticleParam *)(state + 1), &rate, flag & 1, 1.0f);
 }
 
-#else
-INCLUDE_ASM(cmpParticleEffectUpdate);
-#endif
 
 INCLUDE_ASM(cmpPersonaListFrameDraw);
 INCLUDE_ASM(cmpPersonaListDrawName);

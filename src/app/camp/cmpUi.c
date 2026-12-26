@@ -91,8 +91,6 @@ INCLUDE_ASM(cmpUiAnimSetRot);
 INCLUDE_ASM(cmpUiAnimSetBlendRate);
 INCLUDE_ASM(cmpUiAnimSetAlpha);
 INCLUDE_ASM(cmpUiAnimSetOffset);
-#ifdef NON_MATCHING
-// 1/26 words differ
 void cmpUiAnimObjectSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime)
 {
     utlListNodeWork_s *pNode = utlListGetNodeTail((utlListWork_s *)pState->pendingList);
@@ -108,32 +106,7 @@ void cmpUiAnimObjectSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/26 words differ
-void cmpUiAnimObjectSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime)
-{
-    utlListNodeWork_s *pNode = utlListGetNodeTail((utlListWork_s *)pState->pendingList);
-    if (pNode) {
-        utlListNodeGetData_ret_t *pData = utlListNodeGetData(pNode);
-        if (nowTime > 0.0f) {
-            if (pData) {
-                utlMoverWork_s *pMover = *(utlMoverWork_s **)pData->unk18;
-                utlMoverSetNowTime(pMover, nowTime);
-                utlMoverSetTimeAdd(pMover, 1.0f);
-            }
-        }
-    }
-}
 
-#else
-INCLUDE_ASM(cmpUiAnimObjectSetMoverTime);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 1/26 words differ
 void cmpUiAnimArgSetMoverTime(cmpUiAnimObject *pObject, f32 nowTime)
 {
     utlListNodeWork_s *pNode = utlListGetNodeTail(pObject->pList);
@@ -149,32 +122,7 @@ void cmpUiAnimArgSetMoverTime(cmpUiAnimObject *pObject, f32 nowTime)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/26 words differ
-void cmpUiAnimArgSetMoverTime(cmpUiAnimObject *pObject, f32 nowTime)
-{
-    utlListNodeWork_s *pNode = utlListGetNodeTail(pObject->pList);
-    if (pNode) {
-        utlListNodeGetData_ret_t *pData = utlListNodeGetData(pNode);
-        if (nowTime > 0.0f) {
-            if (pData) {
-                utlMoverWork_s *pMover = *(utlMoverWork_s **)pData->unk18;
-                utlMoverSetNowTime(pMover, nowTime);
-                utlMoverSetTimeAdd(pMover, 1.0f);
-            }
-        }
-    }
-}
 
-#else
-INCLUDE_ASM(cmpUiAnimArgSetMoverTime);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 1/26 words differ
 void cmpUiAnimPanelSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime)
 {
     utlListNodeWork_s *pNode = utlListGetNodeTail((utlListWork_s *)pState->doneList);
@@ -190,32 +138,7 @@ void cmpUiAnimPanelSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/26 words differ
-void cmpUiAnimPanelSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime)
-{
-    utlListNodeWork_s *pNode = utlListGetNodeTail((utlListWork_s *)pState->doneList);
-    if (pNode) {
-        utlListNodeGetData_ret_t *pData = utlListNodeGetData(pNode);
-        if (nowTime > 0.0f) {
-            if (pData) {
-                utlMoverWork_s *pMover = *(utlMoverWork_s **)pData->unk18;
-                utlMoverSetNowTime(pMover, nowTime);
-                utlMoverSetTimeAdd(pMover, 1.0f);
-            }
-        }
-    }
-}
 
-#else
-INCLUDE_ASM(cmpUiAnimPanelSetMoverTime);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 1/26 words differ
 void cmpUiAnimStampSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime)
 {
     utlListNodeWork_s *pNode = utlListGetNodeTail((utlListWork_s *)pState->waitList);
@@ -231,32 +154,7 @@ void cmpUiAnimStampSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/26 words differ
-void cmpUiAnimStampSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime)
-{
-    utlListNodeWork_s *pNode = utlListGetNodeTail((utlListWork_s *)pState->waitList);
-    if (pNode) {
-        utlListNodeGetData_ret_t *pData = utlListNodeGetData(pNode);
-        if (nowTime > 0.0f) {
-            if (pData) {
-                utlMoverWork_s *pMover = *(utlMoverWork_s **)pData->unk18;
-                utlMoverSetNowTime(pMover, nowTime);
-                utlMoverSetTimeAdd(pMover, 1.0f);
-            }
-        }
-    }
-}
 
-#else
-INCLUDE_ASM(cmpUiAnimStampSetMoverTime);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 1/26 words differ
 void cmpUiAnimTextSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime)
 {
     utlListNodeWork_s *pNode = utlListGetNodeTail((utlListWork_s *)pState->idleList);
@@ -272,29 +170,6 @@ void cmpUiAnimTextSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/26 words differ
-void cmpUiAnimTextSetMoverTime(cmpUiAnimObjectState *pState, f32 nowTime)
-{
-    utlListNodeWork_s *pNode = utlListGetNodeTail((utlListWork_s *)pState->idleList);
-    if (pNode) {
-        utlListNodeGetData_ret_t *pData = utlListNodeGetData(pNode);
-        if (nowTime > 0.0f) {
-            if (pData) {
-                utlMoverWork_s *pMover = *(utlMoverWork_s **)pData->unk18;
-                utlMoverSetNowTime(pMover, nowTime);
-                utlMoverSetTimeAdd(pMover, 1.0f);
-            }
-        }
-    }
-}
-
-#else
-INCLUDE_ASM(cmpUiAnimTextSetMoverTime);
-#endif
-
-#endif
 
 INCLUDE_ASM(cmpParticleParamLoad);
 INCLUDE_ASM(cmpParticleParamSetScrollDir);

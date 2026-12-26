@@ -278,8 +278,6 @@ s64 fldWipeClearFill(fldWipeFill *a0)
     return (s64)a0;
 }
 
-#ifdef NON_MATCHING
-// 1/60 words differ
 void fldWipeStartIn(fldWipe *a0, f32 a1)
 {
     f32 angle;
@@ -309,116 +307,6 @@ void fldWipeStartIn(fldWipe *a0, f32 a1)
     fldWipeInitStrokes(a0, &a0->unk14[4], 1);
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/60 words differ
-void fldWipeStartIn(fldWipe *a0, f32 a1)
-{
-    u16 flags;
-    f32 angle;
-    f32 sinVal;
-    f32 cosVal;
-
-    a0->alpha = 0x3EAAAAAB;
-    a0->phase = 1;
-    flags = *(u16 *)a0->flags;
-    a0->duration = a1;
-    *(u16 *)a0->flags = flags | 2;
-    if (!(flags & 0x10))
-    {
-        gfdRenderCaptureEx(87, (gfdTexture *)a0->pTexture, 0);
-        *(u16 *)a0->flags |= 0x10;
-    }
-    angle = ((f32)(gfdRand() & 3) / 3.0f) * 0.104719758f + -0.0436332300f;
-    sinVal = j_sinf_got(angle);
-    cosVal = j_cosf_got(angle);
-    a0->axisY = sinVal;
-    a0->waveMode = 0;
-    a0->axisX = cosVal;
-    a0->offsetY = cosVal;
-    a0->offsetX = -sinVal;
-    a0->state = 0;
-    a0->angleCur = 0.0f;
-    a0->angleTo = 0.0f;
-    a0->maxAlpha = 0x3F800000;
-    fldWipeInitStrokes(a0, &a0->unk14[4], 1);
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/60 words differ
-void fldWipeStartIn(fldWipe *a0, f32 a1)
-{
-    u16 flags;
-    f32 angle;
-    f32 sinVal;
-    f32 cosVal;
-
-    a0->alpha = 0x3EAAAAAB;
-    a0->phase = 1;
-    flags = *(u16 *)a0->flags;
-    a0->duration = a1;
-    *(u16 *)a0->flags = flags | 2;
-    if (!(flags & 0x10)) {
-        gfdRenderCaptureEx(87, (gfdTexture *)a0->pTexture, 0);
-        *(u16 *)a0->flags |= 0x10;
-    }
-    angle = ((f32)(gfdRand() & 3) / 3.0f) * 0.104719758f + -0.0436332300f;
-    sinVal = j_sinf_got(angle);
-    cosVal = j_cosf_got(angle);
-    a0->axisY = sinVal;
-    a0->waveMode = 0;
-    a0->axisX = cosVal;
-    a0->offsetY = cosVal;
-    a0->offsetX = -sinVal;
-    a0->state = 0;
-    a0->angleCur = 0.0f;
-    a0->angleTo = 0.0f;
-    a0->maxAlpha = 0x3F800000;
-    fldWipeInitStrokes(a0, &a0->unk14[4], 1);
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/60 words differ
-void fldWipeStartIn(fldWipe *a0, f32 a1)
-{
-    f32 angle;
-    f32 sinVal;
-    f32 cosVal;
-
-    a0->alpha = 0x3EAAAAAB;
-    a0->phase = 1;
-    u16 flags = *(u16 *)a0->flags;
-    a0->duration = a1;
-    *(u16 *)a0->flags = flags | 2;
-    if (!(flags & 0x10)) {
-        gfdRenderCaptureEx(87, (gfdTexture *)a0->pTexture, 0);
-        *(u16 *)a0->flags |= 0x10;
-    }
-    angle = ((f32)(gfdRand() & 3) / 3.0f) * 0.104719758f + -0.0436332300f;
-    sinVal = j_sinf_got(angle);
-    cosVal = j_cosf_got(angle);
-    a0->axisY = sinVal;
-    a0->waveMode = 0;
-    a0->axisX = cosVal;
-    a0->offsetY = cosVal;
-    a0->offsetX = -sinVal;
-    a0->state = 0;
-    a0->angleCur = 0.0f;
-    a0->angleTo = 0.0f;
-    a0->maxAlpha = 0x3F800000;
-    fldWipeInitStrokes(a0, &a0->unk14[4], 1);
-}
-#else
-INCLUDE_ASM(fldWipeStartIn);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 8/56 words differ
@@ -590,8 +478,6 @@ INCLUDE_ASM(fldTextureEffectRelease);
 INCLUDE_ASM(fldWipeInitStrokes);
 INCLUDE_ASM(fldWipeStrokeUpdate);
 INCLUDE_ASM(fldWipeStrokeDraw);
-#ifdef NON_MATCHING
-// 3/40 words differ
 void fldWipeFillScreen(void)
 {
     gfdRGBA color;
@@ -616,92 +502,6 @@ void fldWipeFillScreen(void)
     shdPrimRectangle2DCurrentPrio(&color, &rect, 0, 0.0f);
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/40 words differ
-void fldWipeFillScreen(void)
-{
-    u32 color;
-    gfdRect rect;
-    f32 width;
-    f32 height;
-
-    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
-    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
-    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 0, 1, 1, 0);
-    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 8);
-    width = (f32)gfdDeviceRenderGetScreenWidth();
-    height = (f32)gfdDeviceRenderGetScreenHeight();
-    rect.w = width;
-    rect.h = height;
-    rect.x = 0.0f;
-    rect.y = 0.0f;
-    color = 0xFFFF;
-    shdPrimRectangle2DCurrentPrio(&color, &rect, 0, 0.0f);
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/40 words differ
-void fldWipeFillScreen(void)
-{
-    gfdRect rect;
-    gfdRGBA color;
-    f32 width;
-    f32 height;
-
-    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
-    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
-    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 0, 1, 1, 0);
-    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 8);
-    width = (f32)gfdDeviceRenderGetScreenWidth();
-    height = (f32)gfdDeviceRenderGetScreenHeight();
-    rect.x = 0.0f;
-    rect.y = 0.0f;
-    rect.w = width;
-    rect.h = height;
-    color.r = 0xFF;
-    color.g = 0xFF;
-    color.b = 0;
-    color.a = 0;
-    shdPrimRectangle2DCurrentPrio(&color, &rect, 0, 0.0f);
-}
-
-#else
-#ifdef NON_MATCHING
-// 3/40 words differ
-void fldWipeFillScreen(void)
-{
-    gfdRect rect;
-    gfdRGBA color;
-    f32 width;
-    f32 height;
-
-    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
-    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
-    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 0, 1, 1, 0);
-    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 8);
-    width = (f32)gfdDeviceRenderGetScreenWidth();
-    height = (f32)gfdDeviceRenderGetScreenHeight();
-    rect.x = 0.0f;
-    rect.y = 0.0f;
-    rect.w = width;
-    rect.h = height;
-    color.r = 0xFF;
-    color.g = 0xFF;
-    color.b = 0;
-    color.a = 0;
-    shdPrimRectangle2DCurrentPrio(&color, &rect, 0, 0.0f);
-}
-#else
-INCLUDE_ASM(fldWipeFillScreen);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 s64 fldGetRecordSize(void)
 {

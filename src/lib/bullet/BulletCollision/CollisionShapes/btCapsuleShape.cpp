@@ -82,8 +82,6 @@ INCLUDE_ASM(_ZN14btCapsuleShape15setLocalScalingERK9btVector3);
 #endif
 
 INCLUDE_ASM(_ZN14btCapsuleShape7getNameE2a2);
-#ifdef NON_MATCHING
-// 1/53 words differ
 f32 btCapsuleShape::setMargin(f32 margin)
 {
     f32 mx = getMargin();
@@ -104,9 +102,6 @@ f32 btCapsuleShape::setMargin(f32 margin)
     return result;
 }
 
-#else
-INCLUDE_ASM(_ZN14btCapsuleShape9setMarginEf);
-#endif
 
 s32 btCapsuleShape::calculateSerializeBufferSize() const
 {

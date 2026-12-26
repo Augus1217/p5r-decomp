@@ -42,8 +42,6 @@ INCLUDE_ASM(gfdEPLObjectParticleUpdate);
 INCLUDE_ASM(gfdEPLObjectParticleCalcColor);
 INCLUDE_ASM(gfdEPLObjectParticleRender);
 INCLUDE_ASM(gfdEPLObjectParticleSetTransform);
-#ifdef NON_MATCHING
-// 1/19 words differ
 void gfdEPLObjectParticleSetScale(gfdEPLObjectParticle *pObjParticle, _VmathVector3 *pScl)
 {
     f32 *v = &pScl->x;
@@ -52,9 +50,6 @@ void gfdEPLObjectParticleSetScale(gfdEPLObjectParticle *pObjParticle, _VmathVect
     gfdEPLBehaviorSetWholeScale((gfdEPLBehavior *)pObjParticle->behavior, scale);
     pObjParticle->scale = scale;
 }
-#else
-INCLUDE_ASM(gfdEPLObjectParticleSetScale);
-#endif
 
 void gfdEPLObjectParticleSetColor(gfdEPLObjectParticle * pParticle, u32 color)
 {

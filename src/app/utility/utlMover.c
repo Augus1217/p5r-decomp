@@ -4,8 +4,6 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
-#ifdef NON_MATCHING
-// 1/28 words differ
 utlMoverWork_s *utlMoverCreateHandle(f32 frameRate)
 {
     utlMoverWork_s *pMover = (utlMoverWork_s *)gfdMemAllocCore(48);
@@ -23,9 +21,6 @@ utlMoverWork_s *utlMoverCreateHandle(f32 frameRate)
     return pMover;
 }
 
-#else
-INCLUDE_ASM(utlMoverCreateHandle);
-#endif
 
 INCLUDE_ASM(utlMoverIsValidHandle);
 void utlMoverDestroyHandle__(utlMoverWork_s *a_hMover)
@@ -275,8 +270,6 @@ INCLUDE_ASM(utlMoverSetLoop);
 #endif
 
 INCLUDE_ASM(utlMoverAddItem);
-#ifdef NON_MATCHING
-// 1/24 words differ
 f32 utlMoverGetItemResult(utlMoverWork_s *a_hMover, u32 a_ItemID)
 {
     utlListNodeWork_s *pNode;
@@ -298,9 +291,6 @@ f32 utlMoverGetItemResult(utlMoverWork_s *a_hMover, u32 a_ItemID)
     return result;
 }
 
-#else
-INCLUDE_ASM(utlMoverGetItemResult);
-#endif
 
 void utlMoverSetNowTime(utlMoverWork_s *Mover, f32 NowTime)
 {

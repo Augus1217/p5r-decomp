@@ -12,25 +12,11 @@ void itfMsgProcedureSetParam(s32 id, s32 index, s32 param)
     *(s32 *)&itfMesMngGetProcedure(id)->unk18[4 * index] = param;
 }
 
-#ifdef NON_MATCHING
-// 1/9 words differ
 void itfMsgProcSetMesAngle(s32 id, f32 angle)
 {
     itfMesMngGetProcedure(id)->angleX = angle;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/9 words differ
-void itfMsgProcSetMesAngle(s32 id, f32 angle)
-{
-    itfMesMngGetProcedure(id)->angleX = angle;
-}
-#else
-INCLUDE_ASM(itfMsgProcSetMesAngle);
-#endif
-
-#endif
 
 f32 itfMsgProcGetMesAngle(s32 id)
 {
@@ -42,50 +28,22 @@ void itfMsgProcedureSetStepY(s64 unused, s64 value)
     frSetMessageStepY((s32)((f32)(s32)value * 1.5f));
 }
 
-#ifdef NON_MATCHING
-// 1/9 words differ
 void itfMsgProcSetSpeakerAngle(s32 id, f32 angle)
 {
     itfMesMngGetProcedure(id)->angleY = angle;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/9 words differ
-void itfMsgProcSetSpeakerAngle(s32 id, f32 angle)
-{
-    itfMesMngGetProcedure(id)->angleY = angle;
-}
-#else
-INCLUDE_ASM(itfMsgProcSetSpeakerAngle);
-#endif
-
-#endif
 
 f32 itfMsgProcGetSpeakerAngle(s32 id)
 {
     return itfMesMngGetProcedure(id)->angleY;
 }
 
-#ifdef NON_MATCHING
-// 1/9 words differ
 void itfMsgProcSetSelectAngle(s32 id, f32 angle)
 {
     itfMesMngGetProcedure(id)->angleZ = angle;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/9 words differ
-void itfMsgProcSetSelectAngle(s32 id, f32 angle)
-{
-    itfMesMngGetProcedure(id)->angleZ = angle;
-}
-#else
-INCLUDE_ASM(itfMsgProcSetSelectAngle);
-#endif
-
-#endif
 
 INCLUDE_ASM(itfMsgProcGetSelectAngle);
 s32 itfMsgProcedureCALL_CREATE(s32 id)

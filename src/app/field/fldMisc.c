@@ -271,8 +271,6 @@ void fldMiscRemoveCoverMesh(gfdMesh *pMesh)
 
 INCLUDE_ASM(fldMiscMeshResetEffect);
 INCLUDE_ASM(fldMiscMeshClearAnimEffect);
-#ifdef NON_MATCHING
-// 1/32 words differ
 void fldMiscSetMeshEffectSpeed(gfdMesh *a1, f32 a2)
 {
     gfdAnimController *pCtrl;
@@ -299,40 +297,6 @@ void fldMiscSetMeshEffectSpeed(gfdMesh *a1, f32 a2)
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/32 words differ
-void fldMiscSetMeshEffectSpeed(gfdMesh *a1, f32 a2)
-{
-    gfdAnimController *pCtrl;
-    gfdAnimEffector *pEffector;
-
-    if (a1->animEffector != NULL)
-    {
-        for (gfdMesh_tag_78_t_0_t *pNode = a1->animEffector->pHead; pNode != NULL; pNode = (gfdMesh_tag_78_t_0_t *)pNode->pNext)
-        {
-            gfdEPLSetSpeed((gfdEPL *)pNode->pScene, a2);
-        }
-    }
-    pCtrl = gfdMeshGetAnimController(a1);
-    if (pCtrl != NULL)
-    {
-        pEffector = gfdAnimControllerGetEffector(pCtrl);
-        if (pEffector != NULL)
-        {
-            for (gfdAnimEffector_tag_0_t *pEffect = pEffector->effect; pEffect != NULL; pEffect = (gfdAnimEffector_tag_0_t *)pEffect->pNext)
-            {
-                gfdEPLSetSpeed((gfdEPL *)pEffect->pEpl, a2);
-            }
-        }
-    }
-}
-
-#else
-INCLUDE_ASM(fldMiscSetMeshEffectSpeed);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldMiscMeshEffectExecFunc);
 INCLUDE_ASM(fldMiscMeshSetLight);
@@ -1489,97 +1453,12 @@ s32 fldMiscGetRandom(s32 range)
     return range < 0 ? -value : value;
 }
 
-#ifdef NON_MATCHING
-// 1/14 words differ
 f32 fldMiscRandFloat(f32 a1)
 {
     u32 bits = (gfdRand() >> 9) | 0x3F800000;
     return (*(f32 *)&bits - 1.0f) * a1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-f32 fldMiscRandFloat(f32 a1)
-{
-    union
-    {
-        u32 bits;
-        f32 value;
-    } rate;
-
-    rate.bits = (gfdRand() >> 9) | 0x3F800000;
-    return (rate.value - 1.0f) * a1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-f32 fldMiscRandFloat(f32 a1)
-{
-    union
-    {
-        u32 bits;
-        f32 value;
-    } rate;
-
-    rate.bits = (gfdRand() >> 9) | 0x3F800000;
-    return (rate.value - 1.0f) * a1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-f32 fldMiscRandFloat(f32 a1)
-{
-    u32 bits = (gfdRand() >> 9) | 0x3F800000;
-    f32 value;
-
-    __builtin_memcpy(&value, &bits, sizeof(value));
-    return (value - 1.0f) * a1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-f32 fldMiscRandFloat(f32 a1)
-{
-    union {
-        u32 bits;
-        f32 value;
-    } rate;
-
-    rate.bits = (gfdRand() >> 9) | 0x3F800000;
-    return (rate.value - 1.0f) * a1;
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-f32 fldMiscRandFloat(f32 range)
-{
-    union
-    {
-        u32 bits;
-        f32 value;
-    } rate;
-
-    rate.bits = (gfdRand() >> 9) | 0x3F800000;
-    return (rate.value - 1.0f) * range;
-}
-#else
-INCLUDE_ASM(fldMiscRandFloat);
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldAlertEffStart);
 INCLUDE_ASM(fldAlertEffUpdate);

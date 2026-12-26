@@ -91,17 +91,12 @@ void btl::Control::SetValid(char b)
     m_Valid = b & 1;
 }
 
-#ifdef NON_MATCHING
-// 1/21 words differ
 void btl::Control::SetSpeed(f32 dash, f32 walk)
 {
     f32 scale = (f32)gfdGetBaseFPS() * 0.033333335f;
     m_Speed.m_Dash = scale * dash;
     m_Speed.m_Walk = scale * walk;
 }
-#else
-INCLUDE_ASM(_ZN3btl7Control8SetSpeedEff);
-#endif
 
 INCLUDE_ASM(_ZN3btl7control9RoutePath5ShakeEf);
 f32 btl::control::RoutePath::GetSpeed()
