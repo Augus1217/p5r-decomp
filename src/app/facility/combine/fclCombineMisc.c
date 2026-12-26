@@ -125,7 +125,7 @@ INCLUDE_ASM(fclCmbMiscMatchMask);
 INCLUDE_ASM(fclCmbMiscGetHighSpreadValue);
 u16 fclCmbMiscGetHighSpreadId(fclCmbMiscSpreadRef *pRef)
 {
-    return *(u16 *)pRef->pSpreadId;
+    return *pRef->pSpreadId;
 }
 
 INCLUDE_ASM(fclCmbMiscCollectIds);

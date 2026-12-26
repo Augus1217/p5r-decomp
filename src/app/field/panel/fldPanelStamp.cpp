@@ -202,9 +202,9 @@ INCLUDE_ASM(fldModelSlotLinkGetResId);
 
 #ifdef NON_MATCHING
 // 3/4 words differ
-sub_CE159C_ret_t *gfdGetAppObject(gfdAppCtx *pCtx, s32 slot)
+sub_CDE5CC_ret_t *gfdGetAppObject(gfdAppCtx *pCtx, s64 slot)
 {
-    return (sub_CE159C_ret_t *)appInputGetSlot(pCtx->pInput, slot);
+    return appInputGetSlot(pCtx->pInput, slot);
 }
 #else
 INCLUDE_ASM(gfdGetAppObject);

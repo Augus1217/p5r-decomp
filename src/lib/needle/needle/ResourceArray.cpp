@@ -202,7 +202,7 @@ s64 hh::needle::GetParamBufferSize()
 INCLUDE_ASM(_ZN2hh6needle9InitArenaEP19needleBumpArena_tagc);
 #ifdef NON_MATCHING
 // 17/20 words differ
-needleResourceArena *hh::needle::RenderStateCopy(needleResourceArena *pArena, needleArenaParent *pParent, bool bForce)
+needleResourceArena *hh::needle::RenderStateCopy(needleResourceArena *pArena, needleArenaParent *pParent, char bForce)
 {
     pArena->pVtable = pParent->pBase;
     pArena->pMesh = pParent->pCursor;
@@ -212,7 +212,7 @@ needleResourceArena *hh::needle::RenderStateCopy(needleResourceArena *pArena, ne
     pArena->pUserData = (s64)pParent;
     pArena->scale = (bForce & 1) ? 1 : (pParent->flags & 1);
     pParent->flags |= 2;
-    return (s64)pArena;
+    return pArena;
 }
 #else
 INCLUDE_ASM(_ZN2hh6needle15RenderStateCopyEP23needleResourceArena_tagP21needleArenaParent_tagc);

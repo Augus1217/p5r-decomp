@@ -178,25 +178,25 @@ INCLUDE_ASM(itfChatDrawPolyRender);
 
 #ifdef NON_MATCHING
 // 1/28 words differ
-gfdTask *itfChatDrawGetPolyParam(itfChatPos *a0, u32 *a1)
+bool itfChatDrawGetPolyParam(itfChatPos *pPos, f32 *pRotDeg)
 {
     gfdTask *pTask = gfdTaskFindByName("itfChatDraw");
 
     if (pTask) {
         itfChatDrawState *pState = (itfChatDrawState *)pTask->workData;
         if ((pState->flags & 0x200) != 0) {
-            if (a0 != NULL) {
-                *(f32 *)&a0->x = pState->posX;
-                *(f32 *)&a0->y = pState->posY;
+            if (pPos != NULL) {
+                *(f32 *)&pPos->x = pState->posX;
+                *(f32 *)&pPos->y = pState->posY;
             }
-            if (a1 != NULL) {
-                *(f32 *)a1 = pState->rotDeg;
+            if (pRotDeg != NULL) {
+                *pRotDeg = pState->rotDeg;
             }
-            return (gfdTask *)1;
+            return true;
         }
-        return NULL;
+        return false;
     }
-    return pTask;
+    return false;
 }
 #else
 INCLUDE_ASM(itfChatDrawGetPolyParam);
