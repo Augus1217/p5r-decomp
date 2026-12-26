@@ -89,6 +89,7 @@ f32 btlResultEaseValue(s64 mode, f32 t, f32 start, f32 end)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(btlResultEaseValue);
 #endif

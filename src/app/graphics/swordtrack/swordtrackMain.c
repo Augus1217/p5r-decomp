@@ -5,10 +5,23 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/utility/utlList.h"
 #include "app/graphics/swordtrack/swordtrack.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/utility/utlList.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(swordtrackMainCreate);
 INCLUDE_ASM(LocalSwordtrackCreate);
-INCLUDE_ASM(MainSwordtrackShutdownTask);
+void MainSwordtrackShutdownTask(gfdTask *id)
+{
+    gfdTask_tag_48_t *workData = id->workData;
+
+    gfdMemFree(workData->pWorkPart);
+    utlListDestroyHandle__((utlListWork_s *)workData->pTexture);
+    workData->pTexture = NULL;
+    gfdMemFree(workData);
+}
+
 INCLUDE_ASM(SwordtrackUpdateTask_0);
 INCLUDE_ASM(SwordtrackShutdownTask_0);
 INCLUDE_ASM(swordtrackMainGetDataClone);

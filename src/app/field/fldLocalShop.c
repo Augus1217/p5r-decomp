@@ -141,7 +141,35 @@ gfdTask *fldSubjectModeSet(char bSubject)
 }
 
 #else
+#ifdef NON_MATCHING
+// 27/44 words differ
+gfdTask *fldSubjectModeSet(char bSubject)
+{
+    gfdTask *pResult = NULL;
+    gfdTask *pTask = fldLocalGetFieldTask();
+    if (pTask != NULL)
+    {
+        gfdTask_tag_48_t *pWork = pTask->workData;
+        if (pWork != NULL)
+        {
+            fldEnemyResetStateAll((gfdTask *)pWork->pCallback);
+            if (fldLocalGetStatusBit3() & 1)
+            {
+                fldLocalAnimHitUpdate((fldMainWork_t *)pWork, false);
+                pResult = gfdTaskStartCore((gfdTask *)pWork->pCallback, "fld_subject_mode", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSubjectModeUpdate, NULL, NULL, NULL, NULL);
+            }
+            else
+            {
+                fldPCSetSubjectMode((gfdTask *)pWork->pCallback, bSubject & 1);
+            }
+        }
+    }
+    return pResult;
+}
+#else
 INCLUDE_ASM(fldSubjectModeSet);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldSubjectModeUpdate);

@@ -140,7 +140,66 @@ itfBacklogEntryHead *itfBacklogCheckAddEntry(itfBacklogInitParam *pParam, s32 en
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/56 words differ
+itfBacklogEntryHead *itfBacklogCheckAddEntry(itfBacklogInitParam *pParam, s32 entryId)
+{
+    iitem_s *pRear;
+    itfBacklogEntryHead *pLast;
+    iitem_s *pRepeat;
+    iitem_s *pItem;
+    iitem_s *pPrev;
+    itfBacklogDrawTaskState *pState;
+
+    if (itfBacklogActive)
+    {
+        return NULL;
+    }
+    pRear = list_getRear(pParam->pItemList);
+    if (pRear == NULL)
+    {
+        return NULL;
+    }
+    pLast = (itfBacklogEntryHead *)list_getParentList(pRear);
+    if (pLast->flags & 1)
+    {
+        pLast->entryId = entryId;
+    }
+    pRepeat = itfBacklogRemoveRepeat(pParam);
+    if (pRepeat == NULL)
+    {
+        return pLast;
+    }
+    pState = pParam->pSlot->pState;
+    if (pRepeat->pPrev)
+    {
+        list_getParentList_ret_t *pParent = list_getParentList(pRepeat->pPrev);
+
+        pState->posY = pParent->posY;
+        pState->posX = pParent->posY + pParent->height + 58.0f;
+    }
+    else
+    {
+        pState->posY = 0.0f;
+        pState->posX = 0.0f;
+    }
+    pItem = list_getRear(pParam->pItemList);
+    do
+    {
+        pPrev = pItem->pPrev;
+        list_deleteItem(pItem);
+        if (pItem == pRepeat)
+        {
+            break;
+        }
+        pItem = pPrev;
+    } while (true);
+    return NULL;
+}
+#else
 INCLUDE_ASM(itfBacklogCheckAddEntry);
+#endif
+
 #endif
 
 void itfBacklogClear(itfBacklog_s *pBacklog)
@@ -207,7 +266,37 @@ gfdTask *itfBacklogSetDrawActive(s32 active)
 }
 
 #else
+#ifdef NON_MATCHING
+// 11/24 words differ
+gfdTask *itfBacklogSetDrawActive(s32 active)
+{
+    gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
+    itfBacklogListParam *pParam;
+
+    if (pTask == NULL)
+    {
+        return pTask;
+    }
+    pParam = (itfBacklogListParam *)pTask->workData;
+    if (pParam == NULL)
+    {
+        return pTask;
+    }
+    if (active == 1)
+    {
+        pParam->active = 1;
+        return pTask;
+    }
+    if (active == 0)
+    {
+        pParam->active = 0;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(itfBacklogSetDrawActive);
+#endif
+
 #endif
 
 INCLUDE_ASM(itfBacklogInitStart);
@@ -409,7 +498,38 @@ void itfBacklogDrawBackground(u32 a0, f32 a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 12/68 words differ
+void itfBacklogDrawBackground(u32 prio, f32 alpha)
+{
+    gfdRGBA rgba;
+    gfdRect rect;
+
+    if (itfBacklogTexture)
+    {
+        gfdRect uv = { 0.0f, 0.0f, 1.0f, 1.0f };
+
+        rgba.r = 0xFF;
+        rgba.g = 0xFF;
+        rgba.b = 0xFF;
+        rgba.a = 0xFF;
+        rect.x = 0.0f;
+        rect.y = 0.0f;
+        rgba.a = (s32)(alpha * 255.0f);
+        rect.w = (f32)gfdDeviceRenderGetScreenWidth();
+        rect.h = (f32)gfdDeviceRenderGetScreenHeight();
+        gfdRenderSetBlendOp(prio, 0, 0);
+        gfdRenderSetBlendFunc(prio, 0, 1, 1, 0);
+        gfdPrimRectangle2D(prio, &rgba, &rect, 0.0f);
+        gfdRenderSetBlendFunc(prio, 8, 9, 0, 1);
+        gfdPrimSprite2D(prio, &rgba, &rect, &uv, 0.0f, itfBacklogTexture);
+        gfdRenderSetBlendFunc(prio, 4, 5, 4, 5);
+    }
+}
+#else
 INCLUDE_ASM(itfBacklogDrawBackground);
+#endif
+
 #endif
 
 #endif
@@ -619,7 +739,61 @@ void itfBacklogRebuildLast(itfBacklogCreateWork *a0)
 }
 
 INCLUDE_ASM(itfBacklogAddEntry);
+#ifdef NON_MATCHING
+// 6/52 words differ
+itfBacklogRepeatItem *itfBacklogTrimRepeat(itfBacklogCreateWork *pWork, s32 count)
+{
+    iitem_s *pRear = list_getRear(pWork->pList);
+    itfBacklogRepeatItem *pLast;
+    iitem_s *pRepeat;
+    iitem_s *pItem;
+    iitem_s *pPrev;
+    itfBacklogDrawTaskState *pState;
+
+    if (pRear == NULL)
+    {
+        return NULL;
+    }
+    pLast = (itfBacklogRepeatItem *)list_getParentList(pRear);
+    if (pLast->repeatFlags & 1)
+    {
+        pLast->repeatCount = count;
+    }
+    pRepeat = itfBacklogMessageCheckRepeat(pWork);
+    if (pRepeat == NULL)
+    {
+        return pLast;
+    }
+    pState = pWork->pExtra->pOffset;
+    if (pRepeat->pPrev)
+    {
+        list_getParentList_ret_t *pParent = list_getParentList(pRepeat->pPrev);
+
+        pState->posY = pParent->posY;
+        pState->posX = pParent->posY + pParent->height + 58.0f;
+    }
+    else
+    {
+        pState->posY = 0.0f;
+        pState->posX = 0.0f;
+    }
+    pItem = list_getRear(pWork->pList);
+    do
+    {
+        pPrev = pItem->pPrev;
+        list_deleteItem(pItem);
+        if (pItem == pRepeat)
+        {
+            break;
+        }
+        pItem = pPrev;
+    } while (true);
+    return NULL;
+}
+#else
 INCLUDE_ASM(itfBacklogTrimRepeat);
+#endif
+
 INCLUDE_ASM(itfOverlayDraw);
 INCLUDE_ASM(itfBacklogSelectionUpdate);
 INCLUDE_ASM(itfBacklogDestroy);

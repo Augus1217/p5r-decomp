@@ -38,6 +38,7 @@ btOptimizedBvh::btOptimizedBvh()
     m_bvhAabbMax[1] = 3.4028235e+38f;
     m_bvhAabbMax[2] = 3.4028235e+38f;
 }
+
 #else
 INCLUDE_ASM(_ZN14btOptimizedBvhC1Ev);
 #endif
@@ -105,8 +106,37 @@ f32 bulletHitRecordSetBounds(bulletHitRecord *pRecord, gameVec3Ref *min, gameVec
     pRecord->scaleZ = 65533.0f / (maxZ - minZ);
     return pRecord->scaleZ;
 }
+
+#else
+#ifdef NON_MATCHING
+// 29/31 words differ
+f32 bulletHitRecordSetBounds(bulletHitRecord *pRecord, gameVec3Ref *min, gameVec3Ref *max, f32 margin)
+{
+    f32 minX = *(f32 *)min->unk0 - margin;
+    f32 minY = min->x - margin;
+    f32 minZ = min->y - margin;
+    pRecord->countA = 0;
+    pRecord->posX = minX;
+    pRecord->posY = minY;
+    pRecord->posZ = minZ;
+    f32 maxX = *(f32 *)max->unk0 + margin;
+    f32 maxY = max->x + margin;
+    f32 maxZ = max->y + margin;
+    pRecord->countB = 0;
+    pRecord->countC = 0;
+    pRecord->dirX = maxX;
+    pRecord->dirY = maxY;
+    pRecord->hit = 1;
+    pRecord->dirZ = maxZ;
+    pRecord->scaleX = 65533.0f / (maxX - minX);
+    pRecord->scaleY = 65533.0f / (maxY - minY);
+    pRecord->scaleZ = 65533.0f / (maxZ - minZ);
+    return pRecord->scaleZ;
+}
 #else
 INCLUDE_ASM(bulletHitRecordSetBounds);
+#endif
+
 #endif
 
 #endif

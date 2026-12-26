@@ -34,8 +34,37 @@ void cmpCalendarCursorDraw(cmpCalendarCursorWork *pWork, u8 a1, f32 a2, f32 a3, 
     }
     cmpDrawFontDraw(color | a1, 0, 0, (char *)&pWork[1], 8, 0, a2, a3, 0.0f, angle);
 }
+
+#else
+#ifdef NON_MATCHING
+// 70/76 words differ
+void cmpCalendarCursorDraw(cmpCalendarCursorWork *pWork, u8 a1, f32 a2, f32 a3, f32 baseAngle, f32 angleOffset)
+{
+    sprWork_s *pSpr = cmpCmnGetSpr(0);
+    s32 color;
+    f32 angle;
+
+    if (pWork->isVisible) {
+        color = 0;
+        angle = baseAngle + angleOffset;
+    } else {
+        f32 rad = baseAngle * 0.017453292f;
+        f32 s = j_sinf_got(rad);
+        f32 c = j_cosf_got(rad);
+        angle = baseAngle + angleOffset;
+        cmpDrawSprBlendRender(pSpr, 831, 231, 0, 0, a1, (c * 3.0f + a2) - s * 51.0f, (s * 3.0f + a3) + c * 51.0f, 0.0f, 1.0f, 1.0f, angle);
+        if (pWork->isVisible) {
+            color = 0;
+        } else {
+            color = -419430400;
+        }
+    }
+    cmpDrawFontDraw(color | a1, 0, 0, (char *)&pWork[1], 8, 0, a2, a3, 0.0f, angle);
+}
 #else
 INCLUDE_ASM(cmpCalendarCursorDraw);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -46,8 +75,20 @@ void cmpCampQuestDrawCallback(void *pData, void *pUserData)
         cmpQuestDraw((cmpCampQuestDrawWork *)pUserData);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/15 words differ
+void cmpCampQuestDrawCallback(void *pData, void *pUserData)
+{
+    if (gfdTaskFindByName("CMP_CALENDAR_PROC")) {
+        cmpQuestDraw((cmpCampQuestDrawWork *)pUserData);
+    }
+}
 #else
 INCLUDE_ASM(cmpCampQuestDrawCallback);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpDrawReleaseLayoutRefs);
@@ -71,8 +112,28 @@ u32 *cmpDrawMenuReleaseRows(cmpDrawMenu *pMenu)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/28 words differ
+u32 *cmpDrawMenuReleaseRows(cmpDrawMenu *pMenu)
+{
+    u32 *pResult = (u32 *)pMenu->pRow;
+    if (pResult) {
+        pMenu->pRow = NULL;
+        utlRefCountedRelease((utlRefCounted2 *)pResult);
+        pResult = (u32 *)pMenu->pMiscRef;
+        pMenu->pMiscRef = NULL;
+        if (pResult) {
+            return utlRefCountedRelease((utlRefCounted2 *)pResult);
+        }
+    }
+    return pResult;
+}
 #else
 INCLUDE_ASM(cmpDrawMenuReleaseRows);
+#endif
+
 #endif
 
 INCLUDE_ASM(cmpDrawMenuGetRow);

@@ -35,7 +35,37 @@ INCLUDE_ASM(fldEmyMiscGetWalkSpeed);
 #endif
 
 INCLUDE_ASM(fldEmyMiscSelectRangeTable);
+#ifdef NON_MATCHING
+// 22/44 words differ
+f32 fldEmyMiscCheckPCtoEnemyRay_0(fldEmyMiscUnitData *a0)
+{
+    u64 mode = *(s16 *)(a0->pState + 8);
+    f32 rate;
+    f32 scale;
+    if (mode > 6)
+    {
+        rate = 0.0f;
+    }
+    else
+    {
+        u64 offset = fldEmyMiscRangeIndex[mode];
+        rate = (f32)fldEmyMiscSelectRangeTable((fldEmyMiscWork *)a0)->unk0[offset] / 100.0f;
+    }
+    if (fldUnitCheckValid((u64 *)&a0->pData) && (u32)(u16)(*(u64 *)a0->pData >> 20) - 500 < 400)
+    {
+        scale = 1.5f;
+    }
+    else
+    {
+        scale = 1.0f;
+    }
+    rate *= scale;
+    return fldUnitGetRunSpeed((fldUnit_t *)a0) * rate;
+}
+#else
 INCLUDE_ASM(fldEmyMiscCheckPCtoEnemyRay_0);
+#endif
+
 INCLUDE_ASM(fldEmyMiscGetAlertSpeedRate);
 INCLUDE_ASM(fldEmyMiscCheckModeUnitValid);
 INCLUDE_ASM(fldEmyMiscGetAttackRange);
@@ -179,6 +209,7 @@ void fldEmyMiscGetScaledViewAngle(u16 *pOut, fldEmyMiscScaleWork *pWork)
     }
     pOut[1] = height;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetScaledViewAngle);
 #endif
@@ -296,6 +327,7 @@ void fldEmyMiscGetHearRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
     }
     pOut[1] = height;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetHearRange);
 #endif
@@ -408,7 +440,37 @@ void fldEmyMiscGetBaseRange(void *range, fldEmyMiscModeUnit *enemy)
 }
 
 #else
-INCLUDE_ASM(fldEmyMiscGetBaseRange);
+void fldEmyMiscGetBaseRange(void *range, fldEmyMiscModeUnit *enemy)
+{
+    switch (*(u16 *)(enemy->pState + 8))
+    {
+    case 0:
+        gfdDevMemCopy(range, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)enemy)[1], 8);
+        break;
+    case 1:
+        gfdDevMemCopy(range, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)enemy)[1], 8);
+        break;
+    case 2:
+        gfdDevMemCopy(range, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)enemy)[1], 8);
+        break;
+    case 3:
+        gfdDevMemSetZero(range, 8);
+        break;
+    case 4:
+        gfdDevMemCopy(range, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)enemy)[1], 8);
+        break;
+    case 5:
+        gfdDevMemSetZero(range, 8);
+        break;
+    case 6:
+        gfdDevMemCopy(range, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)enemy)[1], 8);
+        break;
+    default:
+        gfdDevMemSetZero(range, 8);
+        break;
+    }
+}
+
 #endif
 
 #endif
@@ -520,6 +582,7 @@ void fldEmyMiscGetDetectRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
     }
     pOut[1] = height;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetDetectRange);
 #endif
@@ -623,6 +686,7 @@ void fldEmyMiscGetMainView(u16 *pOut, fldEmyMiscScaleWork *pWork)
     }
     pOut[1] = height;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetMainView);
 #endif
@@ -736,6 +800,7 @@ void fldEmyMiscGetRunRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
     }
     pOut[1] = height;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetRunRange);
 #endif
@@ -851,7 +916,37 @@ void fldEmyMiscGetRangeVec(void *pOut, fldEmyMiscModeUnit *pEmyMiscModeUnit)
 }
 
 #else
-INCLUDE_ASM(fldEmyMiscGetRangeVec);
+void fldEmyMiscGetRangeVec(void *pOut, fldEmyMiscModeUnit *pEnemy)
+{
+    switch (*(u16 *)(pEnemy->pState + 8))
+    {
+    case 0:
+        gfdDevMemCopy(pOut, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEnemy)[3].unk0[8], 8);
+        break;
+    case 1:
+        gfdDevMemCopy(pOut, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEnemy)[3].unk0[8], 8);
+        break;
+    case 2:
+        gfdDevMemCopy(pOut, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEnemy)[3].unk0[8], 8);
+        break;
+    case 3:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    case 4:
+        gfdDevMemCopy(pOut, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEnemy)[3].unk0[8], 8);
+        break;
+    case 5:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    case 6:
+        gfdDevMemCopy(pOut, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEnemy)[3].unk0[8], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+}
+
 #endif
 
 #endif
@@ -963,6 +1058,7 @@ void fldEmyMiscGetSearchRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
     }
     pOut[1] = height;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetSearchRange);
 #endif
@@ -1076,6 +1172,7 @@ void fldEmyMiscGetSideRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
     }
     pOut[1] = height;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetSideRange);
 #endif
@@ -1189,6 +1286,7 @@ void fldEmyMiscGetSubView(u16 *pOut, fldEmyMiscScaleWork *pWork)
     }
     pOut[1] = height;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetSubView);
 #endif
@@ -1302,6 +1400,7 @@ void fldEmyMiscGetWalkRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
     }
     pOut[1] = height;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetWalkRange);
 #endif
@@ -1411,7 +1510,37 @@ void fldEmyMiscGetEncountVec(void *pOut, fldEmyMiscModeUnit *pEmyMiscModeUnit)
 }
 
 #else
-INCLUDE_ASM(fldEmyMiscGetEncountVec);
+void fldEmyMiscGetEncountVec(void *pOut, fldEmyMiscModeUnit *pEnemy)
+{
+    switch (*(u16 *)(pEnemy->pState + 8))
+    {
+    case 0:
+        gfdDevMemCopy(pOut, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEnemy)[5], 8);
+        break;
+    case 1:
+        gfdDevMemCopy(pOut, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEnemy)[5], 8);
+        break;
+    case 2:
+        gfdDevMemCopy(pOut, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEnemy)[5], 8);
+        break;
+    case 3:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    case 4:
+        gfdDevMemCopy(pOut, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEnemy)[5], 8);
+        break;
+    case 5:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    case 6:
+        gfdDevMemCopy(pOut, &fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEnemy)[5], 8);
+        break;
+    default:
+        gfdDevMemSetZero(pOut, 8);
+        break;
+    }
+}
+
 #endif
 
 #endif
@@ -1523,6 +1652,7 @@ void fldEmyMiscGetAlertRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
     }
     pOut[1] = height;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetAlertRange);
 #endif
@@ -1636,6 +1766,7 @@ void fldEmyMiscGetLookRange(u16 *pOut, fldEmyMiscScaleWork *pWork)
     }
     pOut[1] = height;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetLookRange);
 #endif
@@ -1718,6 +1849,7 @@ void fldEmyMiscGetAlertView(u16 *pOut, fldEmyMiscScaleWork *pWork)
     }
     pOut[1] = height;
 }
+
 #else
 INCLUDE_ASM(fldEmyMiscGetAlertView);
 #endif
@@ -1798,7 +1930,23 @@ f32 fldEmyMiscGetRangeTimeSec(fldEmyMiscModeUnit *pEmyMiscModeUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 15/24 words differ
+f32 fldEmyMiscGetRangeTimeSec(fldEmyMiscModeUnit *pEmyMiscModeUnit)
+{
+    u32 mode = *(u16 *)(pEmyMiscModeUnit->pState + 8);
+    bool outside = mode > 6;
+    u32 bit = (1u << mode) & 0x55u;
+    if (outside || bit == 0)
+    {
+        return 0.0f;
+    }
+    return (f32)(u16)fldEmyMiscSelectRangeTable((fldEmyMiscWork *)pEmyMiscModeUnit)[5].rate / 30.0f;
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetRangeTimeSec);
+#endif
+
 #endif
 
 #endif
@@ -1896,7 +2044,30 @@ s32 fldEmyMiscCheckLinePath_0(fldMainWork_t *work, _VmathVector3 *pStart, _Vmath
 }
 
 #else
+#ifdef NON_MATCHING
+// 13/28 words differ
+s32 fldEmyMiscCheckLinePath_0(fldMainWork_t *work, _VmathVector3 *pStart, _VmathVector3 *pEnd)
+{
+    _VmathVector3 pSPos;
+    _VmathVector3 pEPos;
+    f32 sy = pStart->y + 55.0f;
+    f32 sx = pStart->x;
+    f32 sz = pStart->z;
+    pSPos.x = sx;
+    pSPos.y = sy;
+    pSPos.z = sz;
+    f32 ey = pEnd->y + 55.0f;
+    f32 ex = pEnd->x;
+    f32 ez = pEnd->z;
+    pEPos.x = ex;
+    pEPos.y = ey;
+    pEPos.z = ez;
+    return fldLocalCheckRayHitEx(work, &pSPos, &pEPos, NULL, NULL) & 1;
+}
+#else
 INCLUDE_ASM(fldEmyMiscCheckLinePath_0);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -1921,7 +2092,25 @@ char fldEmyMiscCheckCapsulePath(fldMainWork_t *pWork, _VmathVector3 *pSPos, _Vma
 }
 
 #else
-INCLUDE_ASM(fldEmyMiscCheckCapsulePath);
+char fldEmyMiscCheckCapsulePath(fldMainWork_t *pWork, _VmathVector3 *pSPos, _VmathVector3 *pEPos, f32 radius)
+{
+    _VmathVector3 start;
+    _VmathVector3 end;
+    f32 sx = pSPos->x;
+    f32 sy = pSPos->y + 55.0f + radius;
+    f32 sz = pSPos->z;
+    start.x = sx;
+    start.y = sy;
+    start.z = sz;
+    f32 ex = pEPos->x;
+    f32 ey = pEPos->y + 55.0f + radius;
+    f32 ez = pEPos->z;
+    end.x = ex;
+    end.y = ey;
+    end.z = ez;
+    return fldLocalCheckCapsuleHitEx(pWork, &start, &end, radius, NULL, NULL) & 1;
+}
+
 #endif
 
 INCLUDE_ASM(fldEmyMiscCheckArea);
@@ -1941,7 +2130,24 @@ s32 fldEmyMiscCheckDisable(fldEmyMiscModeUnit *pEmyMiscModeUnit)
 }
 
 #else
+#ifdef NON_MATCHING
+// 22/68 words differ
+s32 fldEmyMiscCheckDisable(fldEmyMiscModeUnit *pEmyMiscModeUnit)
+{
+    if (!pEmyMiscModeUnit->pState)
+    {
+        return 0;
+    }
+    if (*(s32 *)(pEmyMiscModeUnit->pState + 36) == 3 || *(u16 *)(pEmyMiscModeUnit->pState + 8) == 6)
+    {
+        return 1;
+    }
+    return fldEnemyCheckKillFlag((fldEnemyFlagUnit *)pEmyMiscModeUnit);
+}
+#else
 INCLUDE_ASM(fldEmyMiscCheckDisable);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -2083,7 +2289,42 @@ INCLUDE_ASM(fldEmyMiscGetViewRangeNarrow);
 
 #endif
 
+#ifdef NON_MATCHING
+// 10/48 words differ
+void fldEmyMiscGetViewRangeHalf(u16 *range, fldEmyMiscViewRangeHalf *view, fldEmyMiscScaleWork *enemy)
+{
+    fldLocalMapArea *pArea = (fldLocalMapArea *)range;
+    u16 *pOut = (u16 *)&view->halfX;
+    if (fldLocalCheckAlertArea(pArea) & 1)
+    {
+        if (fldLocalCheckAlertOver80(pArea) & 1)
+        {
+            fldEmyMiscGetSideRange(pOut, enemy);
+        }
+        else if (fldLocalCheckAlertZero(pArea) & 1)
+        {
+            fldEmyMiscGetLookRange(pOut, enemy);
+        }
+        else
+        {
+            fldEmyMiscGetDetectRange(pOut, enemy);
+        }
+    }
+    else
+    {
+        fldEmyMiscGetDetectRange(pOut, enemy);
+    }
+    fldEmyMiscScaleByLevel((fldMainWork_t *)range, pOut, (fldEnemyUnit *)enemy);
+    if (fldLocalCheckPlayerBadStatus() & 1)
+    {
+        view->halfX = (u16)view->halfX * 0.5f;
+        view->range = (u16)view->range * 0.5f;
+    }
+}
+#else
 INCLUDE_ASM(fldEmyMiscGetViewRangeHalf);
+#endif
+
 INCLUDE_ASM(fldEmyMiscCheckViewArea);
 INCLUDE_ASM(fldEmyMiscCheckLinePath);
 INCLUDE_ASM(fldEmyMiscCheckRangeHit);

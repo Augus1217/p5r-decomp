@@ -5,7 +5,40 @@
 #include "app/data/datUnit.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
+#ifdef NON_MATCHING
+// 5/28 words differ
+void datSkillClearConfiguration(datSkillConfiguration *pConfiguration)
+{
+    datSkillEfficacy *pEfficacy = &pConfiguration->efficacy;
+    gfdDevMemSetZero(pEfficacy, 700);
+    pEfficacy->supportFlags = 0;
+    pEfficacy->flags = 0;
+    pEfficacy->hit = 0;
+    pEfficacy->damage = 0;
+    pEfficacy->count = 0;
+    pEfficacy->more = 0;
+    pEfficacy->drainHp = 0;
+    pEfficacy->drainSp = 0;
+    pEfficacy->endureID = 0;
+    pEfficacy->program = 0;
+    pEfficacy = &pConfiguration->reflection;
+    gfdDevMemSetZero(pEfficacy, 700);
+    pEfficacy->supportFlags = 0;
+    pEfficacy->flags = 0;
+    pEfficacy->hit = 0;
+    pEfficacy->damage = 0;
+    pEfficacy->count = 0;
+    pEfficacy->more = 0;
+    pEfficacy->drainHp = 0;
+    pEfficacy->drainSp = 0;
+    pEfficacy->endureID = 0;
+    pEfficacy->program = 0;
+    pConfiguration->pUnit = NULL;
+}
+#else
 INCLUDE_ASM(datSkillClearConfiguration);
+#endif
+
 #ifdef NON_MATCHING
 // 9/17 words differ
 void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam)
@@ -23,8 +56,31 @@ void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam)
     pEfficacy->program = 0;
     pEfficacy->supportFlags = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/16 words differ
+void datSkillClearEfficacy(btlEventCutsceneParam *pBtlEventCutsceneParam)
+{
+    datSkillEfficacy *pEfficacy = (datSkillEfficacy *)pBtlEventCutsceneParam;
+    gfdDevMemSetZero(pEfficacy, 700);
+    pEfficacy->flags = 0;
+    pEfficacy->hit = 0;
+    pEfficacy->damage = 0;
+    pEfficacy->count = 0;
+    pEfficacy->more = 0;
+    pEfficacy->unk2ab[0] = 0;
+    pEfficacy->drainHp = 0;
+    pEfficacy->drainSp = 0;
+    pEfficacy->endureID = 0;
+    pEfficacy->program = 0;
+    pEfficacy->unk2b7[0] = 0;
+    pEfficacy->supportFlags = 0;
+}
 #else
 INCLUDE_ASM(datSkillClearEfficacy);
+#endif
+
 #endif
 
 void datSkillClearMultipleConfiguration(datSkillMultipleConfiguration *pConfiguration)
@@ -42,7 +98,35 @@ char datSkillIsValid(datSkillEfficacy *pEfficacy)
     return result;
 }
 
+#ifdef NON_MATCHING
+// 36/48 words differ
+u32 datSkillCheckSupportEffectiveness(datUnit *pUnit, u32 support)
+{
+    u32 result = 0;
+    if ((support & 0xFE7FFFFF) != 0 && (support & 0x1800000) == 0) {
+        u32 bit = 1;
+        do {
+            if ((bit & support) != 0) {
+                if ((datUnitCheckSupportEffect(pUnit, bit, 0) & 1) == 0) {
+                    return 0;
+                }
+                if ((datUnitCheckSupportTurnTable(pUnit, bit, 0) & 1) != 0) {
+                    return 0;
+                }
+            }
+            bit *= 2;
+        } while (bit);
+        if ((support & 0xC00) != 0) {
+            return 7;
+        }
+        return 3;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(datSkillCheckSupportEffectiveness);
+#endif
+
 INCLUDE_ASM(datSkillCalcEfficacyMultiple);
 char datSkillIsNormalAttack(u32 skillID)
 {
@@ -133,8 +217,34 @@ char datSkillIsDamage(u32 skillID, u8 type)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 21/32 words differ
+char datSkillIsDamage(u32 skillID, u8 type)
+{
+    datNormalSkillTable *pTable = datNormalSkillGetTable(skillID);
+    u32 idx;
+    char result = 0;
+    if (type == 2) {
+        u8 *pKind = &pTable->sptype;
+        idx = *pKind - 1;
+        if (idx <= 0xF) {
+            result = (0xBAA9u >> idx) & 1;
+        }
+    } else if (type == 1) {
+        u8 *pKind = &pTable->hptype;
+        idx = *pKind - 1;
+        if (idx <= 0xF) {
+            result = (0xBAA9u >> idx) & 1;
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(datSkillIsDamage);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -164,8 +274,35 @@ char datSkillIsFixDamage(u16 skillID, u8 type)
     }
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 20/32 words differ
+char datSkillIsFixDamage(u16 skillID, u8 type)
+{
+    datNormalSkillTable *pTable = datNormalSkillGetTable(skillID);
+    if (type == 2) {
+        u8 *pKind = &pTable->sptype;
+        u32 kind = *pKind;
+        if (kind > 0x10) {
+            return 1;
+        }
+        return (0xF00u >> kind) & 1;
+    }
+    if (type != 1) {
+        return 0;
+    }
+    u8 *pKind = &pTable->hptype;
+    u32 kind = *pKind;
+    if (kind > 0x10) {
+        return 1;
+    }
+    return (0xF00u >> kind) & 1;
+}
 #else
 INCLUDE_ASM(datSkillIsFixDamage);
+#endif
+
 #endif
 
 bool datSkillIsBadStatus(u16 skillId)
@@ -255,11 +392,78 @@ s32 datUnitCanReceiveTechnical(datUnit *pUnit, u64 matchArg)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/36 words differ
+s32 datUnitCanReceiveTechnical(datUnit *pUnit, u64 matchArg)
+{
+    u32 id = (u32)matchArg;
+    datTechnicalTable *pTable = datSkillGetTechnicalTable();
+    u16 count = datTableGetLoadedCount();
+    if (!count) {
+        return 0;
+    }
+    s64 remaining = count;
+    while (!datCheckBadStatus(pUnit, pTable->applicableAilments) || !datSkillMatchArg((datSkillMatchCondition *)pTable, id)) {
+        pTable++;
+        if (!--remaining) {
+            return 0;
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(datUnitCanReceiveTechnical);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 66/103 words differ
+bool datSkillMatchArg(datSkillMatchCondition *pCondition, u16 skillId)
+{
+    if (!pCondition) {
+        return false;
+    }
+    if (pCondition->reqExtra) {
+        if ((datGetFlag(pCondition->reqExtra) & 1) == 0) {
+            return false;
+        }
+    }
+    if (pCondition->reqId != 1) {
+        if (pCondition->reqId == 0) {
+            datSkillTable *pTable = datSkillGetTable(skillId);
+            if (pCondition->reqValue >= 0 && pCondition->reqValue == (s8)pTable->attr) {
+                return true;
+            }
+            if (pCondition->reqMin >= 0 && pCondition->reqMin == (s8)pTable->attr) {
+                return true;
+            }
+            if (pCondition->reqMax >= 0 && pCondition->reqMax == (s8)pTable->attr) {
+                return true;
+            }
+            if (pCondition->reqFlags >= 0 && pCondition->reqFlags == (s8)pTable->attr) {
+                return true;
+            }
+            if (pCondition->reqKind >= 0 && pCondition->reqKind == (s8)pTable->attr) {
+                return true;
+            }
+        }
+        return false;
+    }
+    u32 hptype = datNormalSkillGetTable(skillId)->hptype;
+    if (hptype <= 0x10 && ((1 << hptype) & 0x17552) != 0) {
+        if ((datNormalSkillGetTable(skillId)->hptype & 0xFE) != 0xC) {
+            return true;
+        }
+    }
+    return false;
+}
+#else
 INCLUDE_ASM(datSkillMatchArg);
+#endif
+
 u32 *datUnitFindTechnicalAilment(datUnit *pUnit, u32 matchArg)
 {
     u16 id = matchArg;

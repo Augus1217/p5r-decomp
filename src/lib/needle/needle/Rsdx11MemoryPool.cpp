@@ -152,8 +152,43 @@ s32 hh::needle::GetImagePitch(s32 format)
     }
     return 4;
 }
+
 #else
-INCLUDE_ASM(_ZN2hh6needle13GetImagePitchEi);
+s32 hh::needle::GetImagePitch(s32 format)
+{
+    switch (format) {
+    case 39:
+        return 16;
+    case 40:
+        return 8;
+    case 41:
+        return 16;
+    case 42:
+    case 43:
+        return 8;
+    case 46:
+    case 47:
+        return 5;
+    case 48:
+    case 49:
+        return 6;
+    case 50:
+    case 51:
+    case 52:
+        return 8;
+    case 53:
+    case 54:
+    case 55:
+    case 56:
+        return 10;
+    case 57:
+    case 58:
+        return 12;
+    default:
+        return 4;
+    }
+}
+
 #endif
 
 #endif
@@ -182,8 +217,43 @@ s32 hh::needle::GetImageTall(s32 format)
     }
     return 4;
 }
+
 #else
-INCLUDE_ASM(_ZN2hh6needle12GetImageTallEi);
+s32 hh::needle::GetImageTall(s32 format)
+{
+    switch (format) {
+    case 39:
+    case 40:
+    case 41:
+    case 42:
+        return 8;
+    case 47:
+    case 48:
+        return 5;
+    case 49:
+        return 6;
+    case 50:
+        return 5;
+    case 51:
+        return 6;
+    case 52:
+        return 8;
+    case 53:
+        return 5;
+    case 54:
+        return 6;
+    case 55:
+        return 8;
+    case 56:
+    case 57:
+        return 10;
+    case 58:
+        return 12;
+    default:
+        return 4;
+    }
+}
+
 #endif
 
 #endif

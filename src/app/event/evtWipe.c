@@ -67,6 +67,7 @@ void WipeDraw(f32 X, f32 Y, s32 W, s32 H, gfdTexture *pTex, gfdRect *pUV, s32 Fi
     gfdTextureSetFilter(pTex, 1, Filter);
     gfdPrimSprite2D(prio, &rgba, &rect, &uv, 1.0f, pTex);
 }
+
 #else
 INCLUDE_ASM(WipeDraw);
 #endif

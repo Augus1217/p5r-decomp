@@ -87,6 +87,7 @@ void gfdRenderOtLink(u32 prio, gfdRenderOt *pOt)
         pQueue->tail = (s64)pOt;
     }
 }
+
 #else
 INCLUDE_ASM(gfdRenderOtLink);
 #endif
@@ -151,6 +152,7 @@ void gfdRenderOtSkip(u32 ot, u32 start, s32 end)
         while (i != count);
     }
 }
+
 #else
 INCLUDE_ASM(gfdRenderOtSkip);
 #endif
@@ -181,6 +183,7 @@ void gfdRenderSetEntryHead(u32 index, void *pHead)
     ((gfdRenderOt *)((u8 *)pGlobal->gfdRenderEntryBufferCur + offset))->preCBData = pHead;
     ((gfdRenderOt *)((u8 *)pGlobal->gfdRenderEntryBufferNext + offset))->preCBData = pHead;
 }
+
 #else
 INCLUDE_ASM(gfdRenderSetEntryHead);
 #endif
@@ -276,6 +279,7 @@ char gfdRenderOtInitialize(u32 prioMax)
     *(u32 *)&pGlobal->padB80[0] = prioMax;
     return 1;
 }
+
 #else
 INCLUDE_ASM(gfdRenderOtInitialize);
 #endif

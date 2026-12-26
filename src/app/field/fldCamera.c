@@ -8,6 +8,7 @@
 #include "app/graphics/camera/camShake.h"
 #include "target/core/src/kernel/gfdMouse.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/field/fldCurve.h"
 
 INCLUDE_ASM(fldCameraCreate);
 INCLUDE_ASM(gfdMatrix4Inverse_1);
@@ -80,7 +81,45 @@ void fldCameraSetRotate(gfdTask *id, f32 pitch, f32 yaw)
 }
 
 #else
+#ifdef NON_MATCHING
+// 63/76 words differ
+void fldCameraSetRotate(gfdTask *id, f32 pitch, f32 yaw)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+
+    pWork->pitchCur = pitch;
+    f32 pitchRad = pitch * 0.017453292f;
+    f32 yawRad = yaw * 0.017453292f;
+    f32 halfPitch = pitchRad * 0.5f;
+    pWork->yawDeg = yaw;
+    pWork->yaw = yawRad * 57.29578f;
+    pWork->pitch = pitchRad * 57.29578f;
+    f32 sinPitch = j_sinf_got(halfPitch);
+    f32 cosPitch = j_cosf_got(halfPitch);
+    pWork->quatX = sinPitch;
+    pWork->quatY = 0.0f;
+    pWork->quatZ = 0.0f;
+    pWork->quatW = cosPitch;
+    f32 halfYaw = yawRad * 0.5f;
+    f32 sinYaw = j_sinf_got(halfYaw);
+    f32 cosYaw = j_cosf_got(halfYaw);
+    f32 x = pWork->quatX;
+    f32 w = pWork->quatW;
+    f32 z = pWork->quatZ;
+    f32 y = pWork->quatY;
+    f32 wz = w * 0.0f;
+    f32 yz = y * 0.0f;
+    f32 xz = x * 0.0f;
+    f32 zz = z * 0.0f;
+    pWork->quatZ = ((wz + cosYaw * z) + yz) - sinYaw * x;
+    pWork->quatX = ((cosYaw * x + wz) + sinYaw * z) - yz;
+    pWork->quatY = (xz + (sinYaw * w + cosYaw * y)) - zz;
+    pWork->quatW = ((cosYaw * w - xz) - sinYaw * y) - zz;
+}
+#else
 INCLUDE_ASM(fldCameraSetRotate);
+#endif
+
 #endif
 
 void fldCameraSetMode(gfdTask *id, s32 mode)
@@ -106,7 +145,13 @@ void fldCameraControlUpdate(gfdTask *id)
 }
 
 
-INCLUDE_ASM(fldCameraLockDelay);
+void fldCameraLockDelay(gfdTask *id, u32 count)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+
+    pWork->lockDelay = count;
+}
+
 #ifdef NON_MATCHING
 // 9/10 words differ
 void fldCameraClearLockStore(gfdTask *id)
@@ -123,7 +168,25 @@ void fldCameraClearLockStore(gfdTask *id)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/12 words differ
+void fldCameraClearLockStore(gfdTask *id)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+
+    pWork->slopeGain = 0.0f;
+    s32 flags = pWork->flags.i32[0] & 0xFFFEFFFF;
+    pWork->slopeOffset = 0.0f;
+    pWork->slopeBase = 0.0f;
+    pWork->rollVal = 0.0f;
+    pWork->rollAdd = 0.0f;
+    pWork->rollSaved = 0.0f;
+    pWork->flags.i32[0] = flags;
+}
+#else
 INCLUDE_ASM(fldCameraClearLockStore);
+#endif
+
 #endif
 
 s32 fldCameraCheckLock(gfdTask *pTask)
@@ -547,6 +610,7 @@ gfdTask *fldCameraSetLockFlag(gfdTask *result, bool flag)
     pWork->flags.i32[0] = (pWork->flags.i32[0] & 0xFDFFFFFF) | bit;
     return result;
 }
+
 #else
 INCLUDE_ASM(fldCameraSetLockFlag);
 #endif
@@ -767,7 +831,42 @@ void fldCameraResetPitchSwing(gfdTask *id, f32 duration)
 }
 
 #else
+#ifdef NON_MATCHING
+// 14/24 words differ
+void fldCameraResetPitchSwing(gfdTask *id, f32 duration)
+{
+    fldCamera_t *pWork = (fldCamera_t *)id->workData;
+    s32 state = pWork->field_c;
+
+    if (!(state & 0x80))
+    {
+        u32 mode = pWork->mode;
+        if (mode - 6 < 5 || mode == 0)
+        {
+            if (duration == 0.0f)
+            {
+                pWork->rollDeg = 0.0f;
+                state &= 0xFFFFFF7F;
+            }
+            else
+            {
+                pWork->sigmoidVal = 0.0f;
+                pWork->returnVal = 0.0f;
+                f32 roll = pWork->rollDeg;
+                state |= 0x80;
+                pWork->fadeTime = 0.0f;
+                pWork->fadeDur = duration;
+                pWork->fadeVal = roll;
+                pWork->fadePrev = roll;
+            }
+            pWork->field_c = state;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCameraResetPitchSwing);
+#endif
+
 #endif
 
 #endif
@@ -855,7 +954,35 @@ gfdTask *fldCameraSmoothStart(gfdTask *result, bool a1)
 }
 
 #else
-INCLUDE_ASM(fldCameraSmoothStart);
+gfdTask *fldCameraSmoothStart(gfdTask *id, bool bSmooth)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+    s32 flags = pWork->flags.i32[0];
+
+    if ((flags & 1) == 0)
+    {
+        pWork->slopeGain = 0.0f;
+        f32 vel;
+        if (bSmooth)
+        {
+            vel = pWork->tiltMax * 3.0f;
+        }
+        else
+        {
+            vel = 0.0f;
+        }
+        pWork->slopeSpeed = 1.0f;
+        f32 base = pWork->slopeOffset;
+        flags |= 1;
+        pWork->tiltMin = vel;
+        pWork->tiltBase = 0.0f;
+        pWork->slopeBase = base;
+        pWork->flags.i32[0] = flags;
+    }
+    pWork->flags.i32[0] = (flags & 0xFBFFFFFF) | (bSmooth ? 0x4000000 : 0);
+    return id;
+}
+
 #endif
 
 #endif
@@ -930,8 +1057,22 @@ void fldCameraResetCollisParam(gfdTask *id)
     pWork->limitPos.i64[0] = 0;
     pWork->dampPos.i64[0] = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/8 words differ
+void fldCameraResetCollisParam(gfdTask *id)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+
+    pWork->smoothVal.i64[0] = 0;
+    pWork->limitPos.i64[0] = 0;
+    pWork->dampPos.i64[0] = 0;
+}
 #else
 INCLUDE_ASM(fldCameraResetCollisParam);
+#endif
+
 #endif
 
 #endif
@@ -1006,7 +1147,31 @@ INCLUDE_ASM(fldCameraSetPointData);
 INCLUDE_ASM(pointCtrlCreate);
 INCLUDE_ASM(fldCameraSetFixedData);
 INCLUDE_ASM(pointCtrlInit);
+#ifdef NON_MATCHING
+// 32/44 words differ
+void pathCtrlInit(pathCtrl_t *pPathCtrl, _VmathVector3 *pPos, _VmathVector3 *pTgt)
+{
+    _VmathVector3 query;
+
+    pPathCtrl->diffLen = 0.0f;
+    _VmathVector3 *pOrigin = (_VmathVector3 *)fldPCDGetPosQuery((fldPCDHandle_t *)pPathCtrl->pHandle);
+    query.x = pPos->x + pOrigin->x;
+    query.y = pPos->y + pOrigin->y;
+    query.z = pPos->z + pOrigin->z;
+    fldCurve_t *pCurve = fldPCDGetTgtCurveData((fldPCDHandle_t *)pPathCtrl->pHandle);
+    if (!pCurve)
+    {
+        pCurve = fldPCDGetCurveData((fldPCDHandle_t *)pPathCtrl->pHandle);
+    }
+    f32 ratio = fldCurveClosestPointPathIterative(pCurve, &query, &pPathCtrl->curvePos, 0.0001f);
+    pPathCtrl->ratio = ratio;
+    pPathCtrl->dstRatio = ratio;
+    pathCtrlUpdate(pPathCtrl, pPos, pTgt, 0.0f, ratio);
+}
+#else
 INCLUDE_ASM(pathCtrlInit);
+#endif
+
 void fldCameraSetPathData(gfdTask *id, void *pPathData)
 {
     gfdTask_tag_48_t *pWork = id->workData;
@@ -1109,8 +1274,21 @@ void fldCameraSetLookAtPos(gfdTask *id, _VmathVector3 *pPos)
     pWork->prevYaw = pPos->w;
     pWork->ctrlFlags.i32[0] = (flags & 0xFFFFFFFC) | 1;
 }
+
 #else
-INCLUDE_ASM(fldCameraSetLookAtPos);
+void fldCameraSetLookAtPos(gfdTask *id, _VmathVector3 *pPos)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+    f32 *pDst = &pWork->offsetX;
+
+    pDst[0] = pPos->x;
+    pDst[1] = pPos->y;
+    pDst[2] = pPos->z;
+    s32 flags = pWork->ctrlFlags.i32[0];
+    pDst[3] = pPos->w;
+    pWork->ctrlFlags.i32[0] = (flags & 0xFFFFFFFC) | 1;
+}
+
 #endif
 
 #endif
@@ -1179,7 +1357,34 @@ void fldCameraSetDoorFlagBit1(fldCameraDoorFlagBit1Owner *pOwner, bool flag)
 
 #endif
 
+#ifdef NON_MATCHING
+// 57/80 words differ
+char fldCameraCheckEndDoorControl(gfdTask *id)
+{
+    fldCameraFollowWork *pWork = (fldCameraFollowWork *)id->workData;
+
+    if (pWork->mode != 6)
+    {
+        return 1;
+    }
+    f32 dx = pWork->camTgtXY.f32_[0] - pWork->offsetVec.x;
+    f32 dy = pWork->camTgtXY.f32_[1] - pWork->offsetVec.y;
+    f32 dz = pWork->camTgtZ.f32_[0] - pWork->offsetVec.z;
+    f32 dist = __builtin_sqrtf(__builtin_fmaxf(dx * dx + dy * dy + dz * dz, 0.0f));
+    if (dist < 80.0f || dist >= pWork->yawLimit)
+    {
+        return 1;
+    }
+    _VmathVector3 curDir;
+    _VmathVector3 tgtDir;
+    fldVec3MakeOrientation(&tgtDir, (_VmathQuat *)&pWork->shakeState);
+    fldVec3MakeOrientation(&curDir, (_VmathQuat *)&pWork->quatX);
+    return tgtDir.x * curDir.x + tgtDir.y * curDir.y + tgtDir.z * curDir.z < 0.5f;
+}
+#else
 INCLUDE_ASM(fldCameraCheckEndDoorControl);
+#endif
+
 INCLUDE_ASM(fldCameraSetPosAndTarget);
 s32 fldCameraGetChanceState(gfdTask *pTask)
 {
