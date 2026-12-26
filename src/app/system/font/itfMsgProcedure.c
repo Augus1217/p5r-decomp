@@ -86,8 +86,20 @@ s32 itfMesMngChangeWindowType(s32 id, s32 type, s32 alpha)
         pCallback(id, 1);
     }
 }
+
 #else
-INCLUDE_ASM(itfMesMngChangeWindowType);
+s32 itfMesMngChangeWindowType(s32 id, s32 type, s32 alpha)
+{
+    s32 (*pCallback)(s32, s32);
+
+    itfMesMngGetProcedure(id)->procMode = 1;
+    pCallback = itfMesMngGetProcedure(id)->pCallback;
+    if (pCallback != NULL) {
+        return pCallback(id, 1);
+    }
+    return 1;
+}
+
 #endif
 
 #endif
@@ -433,8 +445,29 @@ s32 itfMsgProcedureChkDraw(s32 id)
     }
     return (stat & 0x80000) ? 0 : ret;
 }
+
+#else
+#ifdef NON_MATCHING
+// 8/16 words differ
+s32 itfMsgProcedureChkDraw(s32 id)
+{
+    u32 stat = itfMesMngGetStat(id);
+    s32 bDraw;
+
+    if (stat & 0x7300) {
+        bDraw = 1;
+    } else {
+        bDraw = (stat & 0xC00) != 0;
+    }
+    if (stat & 0x80000) {
+        return 0;
+    }
+    return bDraw;
+}
 #else
 INCLUDE_ASM(itfMsgProcedureChkDraw);
+#endif
+
 #endif
 
 #endif

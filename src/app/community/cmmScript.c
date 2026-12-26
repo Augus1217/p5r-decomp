@@ -312,7 +312,14 @@ s32 cmmCommand_CMM_ACTIVE(void)
     return 1;
 }
 
-INCLUDE_ASM(cmmCommand_CMM_GET_LOVER_HIGH);
+s32 cmmCommand_CMM_GET_LOVER_HIGH(void)
+{
+    u16 id = cmmMiscConvertId(cmmGetLoverHigh());
+
+    scrSetIntReturnValue(id);
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 3/14 words differ
 s32 cmmCommand_CMM_CHK_ARCANA_PSSTOCK(void)
@@ -329,8 +336,22 @@ s32 cmmCommand_CMM_CHK_ARCANA_PSSTOCK(void)
 INCLUDE_ASM(cmmCommand_CMM_CHK_ARCANA_PSSTOCK);
 #endif
 
-INCLUDE_ASM(cmmCommand_CMM_CHK_INVITE);
-INCLUDE_ASM(cmmCommand_CMM_CHK_FIX_INVITE);
+s32 cmmCommand_CMM_CHK_INVITE(void)
+{
+    u16 id = cmmMiscConvertId(cmmGetInviteID());
+
+    scrSetIntReturnValue(id);
+    return 1;
+}
+
+s32 cmmCommand_CMM_CHK_FIX_INVITE(void)
+{
+    u16 id = cmmMiscConvertId(cmmGetFixInviteID());
+
+    scrSetIntReturnValue(id);
+    return 1;
+}
+
 s32 cmmCommand_CMM_SET_INVITE(void)
 {
     s32 id = scrGetIntPara(0);
@@ -342,7 +363,14 @@ s32 cmmCommand_CMM_SET_INVITE(void)
     return 1;
 }
 
-INCLUDE_ASM(cmmCommand_CMM_CNV_ID);
+s32 cmmCommand_CMM_CNV_ID(void)
+{
+    u16 result = cmmMiscConvertId(cmmCnvID(scrGetIntPara(0)));
+
+    scrSetIntReturnValue(result);
+    return 1;
+}
+
 INCLUDE_ASM(cmmCommand_CMM_GET_CLUB);
 s32 cmmCommand_CMM_ARBEIT_PAY(void)
 {
@@ -365,9 +393,30 @@ s32 cmmCommand_CMM_ARBEIT_GET_MONEY(void)
     return 1;
 }
 
-INCLUDE_ASM(cmmCommand_CMM_MO_GET_INDEX);
-INCLUDE_ASM(cmmCommand_CMM_MO_CHK_DAY);
-INCLUDE_ASM(cmmCommand_CMM_MO_CHK_DAY_RECEIVE);
+s32 cmmCommand_CMM_MO_GET_INDEX(void)
+{
+    s32 index = cmmMoGetDayIndex(cldGetCalDay());
+
+    scrSetIntReturnValue(index);
+    return 1;
+}
+
+s32 cmmCommand_CMM_MO_CHK_DAY(void)
+{
+    bool bResult = cmmMoChkDay(cldGetCalDay()) != 0;
+
+    scrSetIntReturnValue(bResult);
+    return 1;
+}
+
+s32 cmmCommand_CMM_MO_CHK_DAY_RECEIVE(void)
+{
+    bool bResult = cmmMoChkDayReceive(cldGetCalDay()) != 0;
+
+    scrSetIntReturnValue(bResult);
+    return 1;
+}
+
 INCLUDE_ASM(cmmCommand_CMM_MO_GET_MONEY);
 INCLUDE_ASM(cmmCommand_CMM_MO_SET_ITEM);
 INCLUDE_ASM(cmmCommand_CMM_MO_VSET);

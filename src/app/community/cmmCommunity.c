@@ -373,8 +373,32 @@ void cmmSetBrokenON(u16 id)
         shdBitON(bit);
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 14/28 words differ
+void cmmSetBrokenON(u16 id)
+{
+    sub_857990_ret_t *pEntry = cmmCommunityFindEntry(id);
+
+    if (pEntry != NULL)
+    {
+        u64 idx = id;
+        u32 *pGameBit = &cmmCommunityGameBits[idx];
+        u32 *pReverseBit = &cmmCommunityReverseBits[idx];
+        s16 flags = pEntry->flags;
+
+        pEntry->flags = (flags & 0xFFFC) | 2;
+        shdBitOFF(*pGameBit);
+        u32 bit = *pReverseBit;
+        shdBitOFF(bit);
+        shdBitON(bit);
+    }
+}
 #else
 INCLUDE_ASM(cmmSetBrokenON);
+#endif
+
 #endif
 
 #endif
@@ -557,7 +581,13 @@ u16 cmmGetPromise(void)
 }
 
 INCLUDE_ASM(cmmCommunityFriendUpdate);
-INCLUDE_ASM(cmmCommunityAddArbeitPay);
+void cmmCommunityAddArbeitPay(s32 money)
+{
+    u32 *pPay = (u32 *)&cmmCommunitySkillData->flag;
+
+    *pPay += money;
+}
+
 s32 cmmCommunityGetArbeitPay(void)
 {
     return *(u32 *)&cmmCommunitySkillData->flag;
@@ -651,8 +681,52 @@ s32 cmmRemapIdByFlag(u16 id)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 34/52 words differ
+s32 cmmRemapIdByFlag(u16 id)
+{
+    s64 idx;
+    s32 result = id;
+
+    switch ((s16)id)
+    {
+    case 33:
+        if (!datGetFlag(268437632))
+        {
+            return result;
+        }
+        idx = 0;
+        break;
+    case 34:
+        if (!datGetFlag(268437632))
+        {
+            return result;
+        }
+        idx = 1;
+        break;
+    case 36:
+        if (datGetFlag(268437632))
+        {
+            return result;
+        }
+        return 33;
+    case 37:
+        if (datGetFlag(268437632))
+        {
+            return result;
+        }
+        return 34;
+    default:
+        return result;
+    }
+    return (u16)cmmCommunityFlagTable[4 * idx + 1];
+}
 #else
 INCLUDE_ASM(cmmRemapIdByFlag);
+#endif
+
 #endif
 
 #endif
@@ -743,8 +817,32 @@ u16 cmmMiscConvertId(u16 id)
     }
     return (u16)cmmCommunityFlagTable[4 * idx];
 }
+
+#else
+#ifdef NON_MATCHING
+// 5/16 words differ
+u16 cmmMiscConvertId(u16 id)
+{
+    s64 idx;
+
+    if (id == 36)
+    {
+        idx = 0;
+    }
+    else
+    {
+        if (id != 37)
+        {
+            return id;
+        }
+        idx = 1;
+    }
+    return cmmCommunityFlagTable[4 * idx];
+}
 #else
 INCLUDE_ASM(cmmMiscConvertId);
+#endif
+
 #endif
 
 #endif

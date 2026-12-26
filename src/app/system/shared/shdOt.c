@@ -15,7 +15,19 @@ void shdOtRelease(void)
     otFreeList = NULL;
 }
 
+#ifdef NON_MATCHING
+// 3/12 words differ
+shdOtAllocatePacket_ret_t *shdOtAllocatePacket(void)
+{
+    shdOtAllocatePacket_ret_t *pPacket = (shdOtAllocatePacket_ret_t *)gfdFreeListAllocCore(otFreeList);
+
+    memset(pPacket, 0, sizeof(*pPacket));
+    return pPacket;
+}
+#else
 INCLUDE_ASM(shdOtAllocatePacket);
+#endif
+
 void shdOtClear(shdOt_t *ot, s32 n)
 {
     gfdFreeListFreeAllBlocks(otFreeList);
@@ -80,8 +92,30 @@ f32 *itfVec2Normalize(fldVec2Dir *out, fldVec2Dir *in)
     }
     return &out->x;
 }
+
+#else
+#ifdef NON_MATCHING
+// 23/36 words differ
+f32 *itfVec2Normalize(fldVec2Dir *out, fldVec2Dir *in)
+{
+    f32 len = sqrtf(fmaxf(in->x * in->x + in->y * in->y, 0.0f));
+
+    if (len > 0.0f)
+    {
+        out->x = in->x / len;
+        out->y = in->y / len;
+    }
+    else
+    {
+        out->x = 0.0f;
+        out->y = 0.0f;
+    }
+    return &out->x;
+}
 #else
 INCLUDE_ASM(itfVec2Normalize);
+#endif
+
 #endif
 
 #endif
@@ -107,6 +141,33 @@ f32 *itfVec3Normalize(_VmathVector3 *pOut, itfVec3 *pIn)
     }
     return &pDst->x;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/48 words differ
+f32 *itfVec3Normalize(_VmathVector3 *pOut, itfVec3 *pIn)
+{
+    f32 x = pIn->x;
+    f32 y = pIn->y;
+    f32 z = pIn->z;
+    f32 len = sqrtf(fmaxf(x * x + y * y + z * z, 0.0f));
+
+    if (len > 0.0f)
+    {
+        pOut->x = pIn->x / len;
+        pOut->y = pIn->y / len;
+        pOut->z = pIn->z / len;
+    }
+    else
+    {
+        pOut->x = fldDefaultPcPoint->x;
+        pOut->y = fldDefaultPcPoint->y;
+        pOut->z = fldDefaultPcPoint->z;
+    }
+    return &pOut->x;
+}
 #else
 INCLUDE_ASM(itfVec3Normalize);
+#endif
+
 #endif

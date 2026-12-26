@@ -116,7 +116,14 @@ s64 fldCrossFadeSetHold(gfdTask *result)
 }
 
 
-INCLUDE_ASM(fldCrossFadeSetFrame);
+void fldCrossFadeSetFrame(gfdTask *pTask, s32 frame)
+{
+    fldCrossFadeState *pState = (fldCrossFadeState *)pTask->workData;
+
+    pState->frame = frame;
+    pState->flags |= 2;
+}
+
 #ifdef NON_MATCHING
 // 3/7 words differ
 void fldCrossFadeSetMode(gfdTask *result, u8 stencilRef, u8 stencilMask)
@@ -160,8 +167,17 @@ void fldCrossFadeSetMode(gfdTask *result, char stencilRef, char stencilMask)
     state->flags |= 4;
     state->stencilMask = stencilMask;
 }
+
 #else
-INCLUDE_ASM(fldCrossFadeSetMode);
+void fldCrossFadeSetMode(gfdTask *pTask, u8 stencilRef, u8 stencilMask)
+{
+    fldCrossFadeState *pState = (fldCrossFadeState *)pTask->workData;
+
+    pState->stencilRef = stencilRef;
+    pState->stencilMask = stencilMask;
+    pState->flags |= 4;
+}
+
 #endif
 
 #endif

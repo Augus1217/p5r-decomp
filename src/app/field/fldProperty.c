@@ -72,7 +72,36 @@ void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/36 words differ
+void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+{
+    gfdPropertyChunk *pChunk;
+    gfdItemArrayNewEntry_ret_t *pEntry;
+    gfdNode *pChild;
+
+    if (pNode->link.terminate == 0 || (root & 1) != 0)
+    {
+        if (pNode->property)
+        {
+            pChunk = gfdPropertyFind(pNode->property, "fldLODCameraDist");
+            if (pChunk)
+            {
+                pEntry = gfdItemArrayNewEntry(pArray, 0);
+                pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
+                *(s32 *)pEntry->unk8 = pChunk->value;
+            }
+        }
+        for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+        {
+            collectLodCameraDistHierarchyRecursive(pChild, pArray, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM(collectLodCameraDistHierarchyRecursive);
+#endif
+
 #endif
 
 gfdItemArray *fldPropertyGetDoorPropList(gfdNode *pNode)
@@ -147,7 +176,35 @@ void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char ro
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/36 words differ
+void collectDoorHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+{
+    gfdPropertyChunk *pChunk;
+    gfdItemArrayNewEntry_ret_t *pEntry;
+    gfdNode *pChild;
+
+    if (pNode->link.terminate == 0 || (root & 1) != 0)
+    {
+        if (pNode->property)
+        {
+            pChunk = gfdPropertyFind(pNode->property, "fldDoorObject");
+            if (pChunk)
+            {
+                pEntry = gfdItemArrayNewEntry(pArray, 0);
+                *(s32 *)&pEntry->pEntry = pChunk->value;
+            }
+        }
+        for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+        {
+            collectDoorHierarchyRecursive(pChild, pArray, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM(collectDoorHierarchyRecursive);
+#endif
+
 #endif
 
 #endif
@@ -273,7 +330,36 @@ void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/36 words differ
+void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root)
+{
+    gfdPropertyChunk *pChunk;
+    gfdItemArrayNewEntry_ret_t *pEntry;
+    gfdNode *pChild;
+
+    if (pNode->link.terminate == 0 || (root & 1) != 0)
+    {
+        if (pNode->property)
+        {
+            pChunk = gfdPropertyFind(pNode->property, "fldGimmick_HitObject");
+            if (pChunk)
+            {
+                pEntry = gfdItemArrayNewEntry(pArray, 0);
+                pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
+                *(s32 *)pEntry->unk8 = pChunk->value;
+            }
+        }
+        for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = (gfdNode *)pChild->link.next)
+        {
+            collectGimmickHierarchyRecursive(pChild, pArray, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM(collectGimmickHierarchyRecursive);
+#endif
+
 #endif
 
 gfdItemArray *fldPropertyCreateMementosItems(gfdNode *pNode)
@@ -318,7 +404,32 @@ void fldPropertyAddMementosItems(fldPropertyObj *pObj, gfdItemArray *pArray, boo
 }
 
 #else
-INCLUDE_ASM(fldPropertyAddMementosItems);
+void fldPropertyAddMementosItems(fldPropertyObj *pObj, gfdItemArray *pArray, bool root)
+{
+    gfdPropertyChunk *pChunk;
+    gfdItemArrayNewEntry_ret_t *pEntry;
+    fldPropertyObj *pChild;
+
+    if (pObj->active && !root)
+    {
+        return;
+    }
+    if (pObj->pProperty)
+    {
+        pChunk = gfdPropertyFind(pObj->pProperty, "fldMementosIcon");
+        if (pChunk)
+        {
+            pEntry = gfdItemArrayNewEntry(pArray, 0);
+            pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pObj;
+            *(s32 *)pEntry->unk8 = pChunk->value;
+        }
+    }
+    for (pChild = pObj->pFirstChild; pChild; pChild = pChild->unke0)
+    {
+        fldPropertyAddMementosItems(pChild, pArray, false);
+    }
+}
+
 #endif
 
 char fldPropertyGetPhysicsPropList(gfdNode *pNode, fldPropPhysics_t *pProp)

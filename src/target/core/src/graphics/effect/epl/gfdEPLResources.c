@@ -155,8 +155,37 @@ gfdResourceRef *gfdResourceCopy(gfdResourceRef *pSrc)
     }
     return (gfdResourceRef *)pTex;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/36 words differ
+gfdResourceRef *gfdResourceCopy(gfdResourceRef *pSrc)
+{
+    gfdEPLTexture *pSrcTex = (gfdEPLTexture *)pSrc;
+    gfdEPLTexture *pTex = (gfdEPLTexture *)gfdChipAllocCore(sizeof(gfdEPLTexture));
+
+    gfdDevMemSetZero(pTex, sizeof(gfdEPLTexture));
+    pTex->header.fps = 60;
+    pTex->header.intervalH = 32;
+    pTex->header.intervalW = 32;
+    gfdAtomicIncrement(&pTex->ref.count);
+    gfdDevMemCopy(&pTex->header, &pSrcTex->header, sizeof(gfdEPLTextureHeader));
+    gfdAsset *pAsset = pSrcTex->asset;
+    if (pTex->asset != NULL) {
+        gfdAssetRelease(pTex->asset);
+    }
+    if (pAsset != NULL) {
+        pTex->asset = pAsset;
+        gfdAtomicIncrement(&pAsset->ref.count);
+    } else {
+        pTex->asset = NULL;
+    }
+    return (gfdResourceRef *)pTex;
+}
 #else
 INCLUDE_ASM(gfdResourceCopy);
+#endif
+
 #endif
 
 #endif

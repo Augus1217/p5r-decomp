@@ -38,8 +38,21 @@ void gfdObjectInitialize(gfdObject *pObject, u32 id)
     pObject->next = NULL;
     pObject->id = id;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/4 words differ
+void gfdObjectInitialize(gfdObject *pObject, u32 id)
+{
+    pObject->id = id;
+    pObject->next = NULL;
+    pObject->parent = NULL;
+    pObject->prev = NULL;
+}
 #else
 INCLUDE_ASM(gfdObjectInitialize);
+#endif
+
 #endif
 
 #endif
@@ -280,8 +293,72 @@ void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
         pNode->objectHead = (gfdNode_tag_110_t *)pObject;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 26/28 words differ
+void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
+{
+    gfdNode *pParent = pObject->parent;
+
+    if (pParent != NULL)
+    {
+        gfdObject *pPrev = pObject->prev;
+        gfdObject *pNext = pObject->next;
+        if (pNext != NULL)
+        {
+            pNext->prev = pPrev;
+        }
+        else
+        {
+            pParent->objectTail = pPrev;
+        }
+        gfdObject *pPrev2 = pObject->prev;
+        gfdObject *pNext2 = pObject->next;
+        if (pPrev2 == NULL)
+        {
+            pParent->objectHead = pNext2;
+            pObject->parent = pNode;
+            if (pNode == NULL)
+            {
+                return;
+            }
+        }
+        else
+        {
+            pPrev2->next = pNext2;
+            pObject->parent = pNode;
+            if (pNode == NULL)
+            {
+                return;
+            }
+        }
+    }
+    else
+    {
+        pObject->parent = pNode;
+        if (pNode == NULL)
+        {
+            return;
+        }
+    }
+    pObject->prev = NULL;
+    if (pNode->objectHead != NULL)
+    {
+        pObject->next = pNode->objectHead;
+        pNode->objectHead->prev = pObject;
+    }
+    else
+    {
+        pNode->objectTail = pObject;
+        pObject->next = NULL;
+    }
+    pNode->objectHead = pObject;
+}
 #else
 INCLUDE_ASM(gfdObjectSetNode);
+#endif
+
 #endif
 
 #endif
@@ -390,7 +467,14 @@ s32 gfdObjectIsCloneable(u32 *object)
     return 1;
 }
 
-INCLUDE_ASM(gfdObjectCheckDirtied);
+bool gfdObjectCheckDirtied(gfdObject *pObject, u32 mask)
+{
+    if (pObject->id == 2)
+    {
+        return gfdMeshCheckDirtied(pObject, mask);
+    }
+    return false;
+}
 
 INCLUDE_ASM(gfdObjectEntrySyncCallback);
 bool gfdJobIsQueued(gfdJobHeader *pJob)
@@ -559,8 +643,43 @@ void gfdFadeRectDraw(u32 layer, u32 *color, gfdFadeRect *rect, s32 flags, f32 z)
     pVtx[3].rgba = rgba;
     gfdIm2DRenderPrimitiveG4(layer, 4, pVtx, 4, flags | 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/48 words differ
+void gfdFadeRectDraw(u32 layer, u32 *color, gfdFadeRect *rect, s32 flags, f32 z)
+{
+    gfdIm2DVertexG4 *pVerts = (gfdIm2DVertexG4 *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 64);
+    f32 posX = rect->posX;
+    f32 posY = rect->posY;
+    f32 width = rect->width;
+    f32 bottom = posY + rect->height;
+    u32 c = *color;
+
+    pVerts[0].z = z;
+    pVerts[1].z = z;
+    pVerts[2].z = z;
+    pVerts[0].x = posX;
+    pVerts[1].x = posX;
+    f32 right = posX + width;
+    s32 rgba = __builtin_bswap32(c);
+    pVerts[0].y = posY;
+    pVerts[2].y = posY;
+    pVerts[0].rgba = rgba;
+    pVerts[1].y = bottom;
+    pVerts[2].x = right;
+    pVerts[3].x = right;
+    pVerts[3].y = bottom;
+    pVerts[3].z = z;
+    pVerts[1].rgba = rgba;
+    pVerts[2].rgba = rgba;
+    pVerts[3].rgba = rgba;
+    gfdIm2DRenderPrimitiveG4(layer, 4, pVerts, 4, flags | 1);
+}
 #else
 INCLUDE_ASM(gfdFadeRectDraw);
+#endif
+
 #endif
 
 #endif

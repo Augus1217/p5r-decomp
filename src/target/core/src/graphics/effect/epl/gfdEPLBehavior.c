@@ -5,9 +5,44 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/ps3/src/gfdTh.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLParticle.h"
+#include "lib/nn/gfx/detail.h"
 
+#ifdef NON_MATCHING
+// 11/20 words differ
+f32 gfdEPLBehaviorScaleState(gfdEmitterScale *pScale, f32 factor)
+{
+    gfdEmitterParam *pDst = pScale->pDst;
+    gfdEmitterParamBase *pSrc = pScale->pSrc;
+
+    pDst->posX = pSrc->posX * factor;
+    pDst->posY = pSrc->posY * factor;
+    pDst->posZ = pSrc->posZ * factor;
+    pDst->velX = pSrc->velX * factor;
+    pDst->accelY = pSrc->accelY * factor;
+    pDst->accelZ = pSrc->accelZ * factor;
+    return pDst->accelZ;
+}
+#else
 INCLUDE_ASM(gfdEPLBehaviorScaleState);
+#endif
+
+#ifdef NON_MATCHING
+// 8/20 words differ
+void gfdEmitterBatchRotSpawn(gfdEmitterBatchRot *pBatch, u32 index, f32 life)
+{
+    gfdEmitterBatchRot *pNext = pBatch + 1;
+    gfdParticleRot *pParticles = (gfdParticleRot *)pNext->pParticles;
+    gfdEmitterParamsRot *pParams = (gfdEmitterParamsRot *)pNext->pParams;
+    f32 (*pSlots)[4];
+
+    gfdParticleRotInit(&pParticles[index], pParams, (u32 *)&pBatch->pParams + 1, pParams->timeScale);
+    pSlots = (f32 (*)[4])pNext->baseIndex;
+    pSlots[index][3] = life;
+}
+#else
 INCLUDE_ASM(gfdEmitterBatchRotSpawn);
+#endif
+
 INCLUDE_ASM(gfdParticleRotInit);
 void gfdEPLBehaviorReadRangeParams(gfdStream *pStream, gfdEPLBehaviorRangeParams *pParams)
 {
@@ -47,8 +82,45 @@ void gfdEPLBehaviorReadPairParams(gfdStream *pStream, gfdEPLBehaviorPairParams *
 
 INCLUDE_ASM(gfdEPLBehaviorWritePairParams);
 INCLUDE_ASM(gfdEPLBehaviorUpdateSubEmitter);
+#ifdef NON_MATCHING
+// 11/32 words differ
+f32 gfdEPLBehaviorScaleStateAlt(gfdEmitterScale *pScale, f32 factor)
+{
+    gfdEmitterParam *pDst = pScale->pDst;
+    gfdEmitterParamBase *pSrc = pScale->pSrc;
+
+    pDst->posX = pSrc->posX * factor;
+    pDst->posY = pSrc->posY * factor;
+    pDst->posZ = pSrc->posZ * factor;
+    pDst->velX = pSrc->velX * factor;
+    pDst->velY = pSrc->velY * factor;
+    pDst->velZ = pSrc->velZ * factor;
+    pDst->accelX = pSrc->accelX * factor;
+    pDst->accelY = pSrc->accelY * factor;
+    pDst->accelZ = pSrc->accelZ * factor;
+    return pDst->accelZ;
+}
+#else
 INCLUDE_ASM(gfdEPLBehaviorScaleStateAlt);
+#endif
+
+#ifdef NON_MATCHING
+// 8/20 words differ
+void gfdEPLBehaviorSpawnSubParticleSlot(gfdEPLBehaviorSubParticleSlot *pSlot, u32 index, f32 life)
+{
+    gfdEPLBehaviorSubParticleSlot *pNext = pSlot + 1;
+    gfdEPLBehaviorSubParticle *pParticles = (gfdEPLBehaviorSubParticle *)pNext->pParticles;
+    gfdEPLBehaviorSubSpawner *pSpawner = (gfdEPLBehaviorSubSpawner *)pNext->pSubSpawner;
+    f32 (*pSlots)[4];
+
+    gfdEPLBehaviorSpawnSubParticle(&pParticles[index], pSpawner, (u32 *)&pSlot->pSubSpawner + 1, pSpawner->spawnRadius);
+    pSlots = (f32 (*)[4])pNext->pSlots;
+    pSlots[index][3] = life;
+}
+#else
 INCLUDE_ASM(gfdEPLBehaviorSpawnSubParticleSlot);
+#endif
+
 INCLUDE_ASM(gfdEPLBehaviorSpawnSubParticle);
 void gfdEPLBehaviorReadFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeParams *pParams)
 {
@@ -71,10 +143,31 @@ s64 gfdEPLBehaviorWriteFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeS
 }
 
 INCLUDE_ASM(gfdEPLBehaviorCreate);
+#ifdef NON_MATCHING
+// 3/12 words differ
+void gfdEPLBehaviorRelease(gfdEPLBehavior *pBehavior)
+{
+    void *pJobData = pBehavior->jobData;
+
+    if (pJobData != NULL)
+    {
+        gfdThJobEPLBehaviorReleaseJobData();
+    }
+    gfdMemFree(pBehavior);
+}
+#else
 INCLUDE_ASM(gfdEPLBehaviorRelease);
+#endif
+
 INCLUDE_ASM(gfdEPLBehaviorUpdate);
 INCLUDE_ASM(gfdEPLBehaviorSetWholeScale);
-INCLUDE_ASM(gfdEPLBehaviorGetTypeValue);
+void gfdEPLBehaviorGetTypeValue(gfdEPLBehavior *pBehavior, f32 time)
+{
+    u32 type = pBehavior->type;
+
+    gfdEPLBehaviorTypeTable[(u64)type * 7 + 1](pBehavior, time);
+}
+
 INCLUDE_ASM(gfdEPLBehaviorSetEmitterTransform);
 void gfdEPLBehaviorGetEmitterTransform(gfdEPLBehaviorEmitter *pEmitter, u32 *pOut)
 {
@@ -104,13 +197,21 @@ u32 gfdEPLBehaviorGetTypeMax(void)
     return 7;
 }
 
-INCLUDE_ASM(gfdEPLBehaviorGetName);
+char *gfdEPLBehaviorGetName(u32 type)
+{
+    return (char *)gfdEPLBehaviorTypeTable[(u64)type * 7];
+}
+
 void gfdEPLBehaviorSetDirty(gfdEPLBehavior * pPolyFlash)
 {
     pPolyFlash->dirty |= 0x80000000;
 }
 
-INCLUDE_ASM(gfdEPLBehaviorTypeGetParamsSize);
+u32 gfdEPLBehaviorTypeGetParamsSize(u32 type)
+{
+    return ((u32 *)gfdEPLBehaviorTypeTable)[(u64)type * 14 + 13];
+}
+
 #ifdef NON_MATCHING
 // 9/12 words differ
 u32 gfdEPLBehaviorGetMaxGenerateCount(gfdEPLBehaviorBasicParams *pParams)
@@ -123,14 +224,103 @@ u32 gfdEPLBehaviorGetMaxGenerateCount(gfdEPLBehaviorBasicParams *pParams)
     }
     return (s32)__builtin_ceilf(count * life * 60.0f);
 }
+
+#else
+#ifdef NON_MATCHING
+// 10/12 words differ
+u32 gfdEPLBehaviorGetMaxGenerateCount(gfdEPLBehaviorBasicParams *pParams)
+{
+    f32 life = pParams->emitter.life;
+    f32 total;
+
+    if (life == 0.0f)
+    {
+        life = pParams->life;
+    }
+    total = (pParams->emitter.count.datums + pParams->emitter.count.range) * life;
+    return (s32)ceilf(total * 60.0f);
+}
 #else
 INCLUDE_ASM(gfdEPLBehaviorGetMaxGenerateCount);
 #endif
 
+#endif
+
 INCLUDE_ASM(gfdEPLBehaviorParamsStreamRead);
 INCLUDE_ASM(gfdEPLBehaviorParamsStreamWrite);
+#ifdef NON_MATCHING
+// 56/84 words differ
+void gfdEPLParticlePosition(f32 *a0, f32 *a1, gfdEPLParticleParams *a2, f32 a3, f32 a4)
+{
+    f32 t = a3 + a4;
+    f32 radius = a0[11] + t * a0[12];
+    f32 s = radius * j_sinf_got(a0[14] + t * a0[13]);
+    f32 drift = t * a0[15] - t * (t * a0[7]);
+    f32 x = a0[0] + (a0[8] * s + a0[4] * drift);
+    f32 y = s * a0[9] + a0[5] * drift;
+    f32 z = s * a0[10] + a0[6] * drift;
+    f32 w;
+
+    if (a2->isActive & 1)
+    {
+        f32 zz = z + a0[2];
+        f32 yy = y + a0[1];
+        f32 outX = a2->basePosX + ((x * a2->vecAx + yy * a2->vecAy) + zz * a2->vecAz);
+        f32 outY = a2->basePosY + ((x * a2->vecBx + yy * a2->vecBy) + zz * a2->vecBz);
+
+        w = (x * a2->vecCx + yy * a2->vecCy) + zz * a2->vecCz;
+        z = a2->basePosZ;
+        a1[0] = outX;
+        a1[1] = outY;
+    }
+    else
+    {
+        a1[0] = x;
+        a1[1] = y + a0[1];
+        w = a0[2];
+    }
+    a1[2] = z + w;
+}
+#else
 INCLUDE_ASM(gfdEPLParticlePosition);
+#endif
+
 INCLUDE_ASM(gfdParticleUpdatePose);
 INCLUDE_ASM(gfdParticleRotUpdatePose);
 INCLUDE_ASM(gfdEPLBehaviorCalcPosition);
+#ifdef NON_MATCHING
+// 56/84 words differ
+void gfdEPLBehaviorCalcSubPosition(f32 *a0, f32 *a1, gfdEPLBehaviorSubSpawner *a2, f32 a3, f32 a4)
+{
+    f32 t = a3 + a4;
+    f32 radius = a0[11] + t * a0[12];
+    f32 s = radius * j_sinf_got(a0[14] + t * a0[13]);
+    f32 drift = t * a0[15] - t * (t * a0[7]);
+    f32 x = a0[0] + (a0[8] * s + a0[4] * drift);
+    f32 y = s * a0[9] + a0[5] * drift;
+    f32 z = s * a0[10] + a0[6] * drift;
+    f32 w;
+
+    if (a2->flags & 1)
+    {
+        f32 zz = z + a0[2];
+        f32 yy = y + a0[1];
+        f32 outX = a2->originX + ((x * a2->axisXx + yy * a2->axisYx) + zz * a2->axisZx);
+        f32 outY = a2->originY + ((x * a2->axisXy + yy * a2->axisYy) + zz * a2->axisZy);
+
+        w = (x * a2->axisXz + yy * a2->axisYz) + zz * a2->axisZz;
+        z = a2->resourceId;
+        a1[0] = outX;
+        a1[1] = outY;
+    }
+    else
+    {
+        a1[0] = x;
+        a1[1] = y + a0[1];
+        w = a0[2];
+    }
+    a1[2] = z + w;
+}
+#else
 INCLUDE_ASM(gfdEPLBehaviorCalcSubPosition);
+#endif

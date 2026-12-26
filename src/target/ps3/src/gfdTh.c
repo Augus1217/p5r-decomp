@@ -6,8 +6,24 @@
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLParticle.h"
 
-INCLUDE_ASM(gfdThJobEPLBehaviorUpdateSetup);
-INCLUDE_ASM(gfdThJobEPLBehaviorUpdate);
+void gfdThJobEPLBehaviorUpdateSetup(void **pJob, gfdEPLBehavior *pBehavior, f32 time)
+{
+    gfdJob *pTask = (gfdJob *)pJob;
+
+    pTask->func = (void *)gfdThJobEPLBehaviorUpdate;
+    pTask->work.userData[0] = (s64)pBehavior;
+    pTask->work.userData[1] = __builtin_bit_cast(s32, time);
+}
+
+void gfdThJobEPLBehaviorUpdate(void **pJob)
+{
+    gfdJobWork *pWork = (gfdJobWork *)pJob;
+    gfdEPLBehavior *pBehavior = ((gfdEPLBehavior **)pWork->userData)[0];
+
+    gfdEPLBehaviorGetTypeValue(pBehavior, __builtin_bit_cast(f32, (s32)pWork->userData[1]));
+    pBehavior->dirty &= ~1;
+}
+
 s64 gfdThJobEPLBehaviorCreateJobData()
 {
     return 0;

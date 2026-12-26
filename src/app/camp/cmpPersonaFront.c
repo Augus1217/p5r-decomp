@@ -5,6 +5,11 @@
 #include "app/camp/cmpDrawRate.h"
 #include "app/camp/cmpDraw.h"
 #include "target/core/src/animation/gfdAnimationKey.h"
+#include "app/data/datTable.h"
+#include "app/system/itfButton.h"
+#include "app/data/datPersona.h"
+#include "app/system/font/frFont.h"
+#include "lib/nn/gfx/detail.h"
 
 INCLUDE_ASM(cmpPersonaPnlOpen);
 u32 *cmpPersonaPnlRelease(cmpPersonaPnl *pnl)
@@ -20,7 +25,36 @@ u32 *cmpPersonaPnlRelease(cmpPersonaPnl *pnl)
 }
 
 INCLUDE_ASM(cmpPersonaEffectCreate);
+#ifdef NON_MATCHING
+// 1/44 words differ
+void cmpSetPersonaSlotInfo(cmpPersonaSlotTable *table, u16 slot, u16 personaId, char slotNum, bool bNew, bool bFav)
+{
+    cmpPersonaListSlot *pSlot = &table->slots[slot];
+    char *pName;
+    u32 language;
+    s32 width;
+
+    pSlot->isNew = bNew & 1;
+    pSlot->slotNum = slotNum;
+    pSlot->isFav = bFav & 1;
+    pSlot->personaId = personaId;
+    pSlot->raceId = datPersonaGetRaceID(personaId);
+    language = appGetLanguage();
+    pName = datPersonaGetName(personaId);
+    if (language != 0)
+    {
+        width = ((s32)frFontCalcStrWidth((s64)pName, 0, 1) + 12) / 24;
+    }
+    else
+    {
+        width = j_strlen_got(pName) >> 1;
+    }
+    table->slots[slot].nameWidth = width;
+}
+#else
 INCLUDE_ASM(cmpSetPersonaSlotInfo);
+#endif
+
 INCLUDE_ASM(j_gfdMemFree_1);
 INCLUDE_ASM(cmpFrontPageReset);
 void cmpFrontSlotSetActive(u16 *pSlot, char bActive)
@@ -200,8 +234,65 @@ void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
         pPage->effectState &= 0xFFFE;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 53/76 words differ
+void cmpFrontPageSetIndex(cmpFrontPage *pPage, u16 newIndex)
+{
+    if ((u16)pPage->index != newIndex)
+    {
+        f32 swayVel = pPage->swayVel;
+        f32 ratio;
+        f32 vel;
+        f32 spread;
+        f32 init;
+        s32 pageId;
+        s32 index;
+        s16 flags;
+
+        pPage->index = newIndex;
+        ratio = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+        vel = 3.0f;
+        if (ratio < 1.0f)
+        {
+            vel = (ratio + ratio) + 1.0f;
+        }
+        pageId = (u16)pPage->pageId;
+        index = (u16)pPage->index;
+        pPage->offsetZ = 0;
+        if (swayVel > 0.0f)
+        {
+            vel = -vel;
+        }
+        pPage->swayVel = vel;
+        pPage->scale = 0x3F800000;
+        if (index == pageId)
+        {
+            pPage->rate = 0x3F8A3D713F99999ALL;
+            ratio = (f32)(gfdRand() & 0x7FFFFFFF) * 4.6566129e-10f;
+            spread = 31.0f;
+            if (ratio < 1.0f)
+            {
+                spread = ratio * 31.0f;
+            }
+            init = (f32)(s32)((u32)spread - 15);
+            flags = pPage->effectState | 1;
+            pPage->initScale = init;
+            pPage->timer = 0;
+            pPage->speedY = init * 0.6f;
+        }
+        else
+        {
+            flags = pPage->effectState & 0xFFFE;
+        }
+        pPage->effectState = flags;
+    }
+}
 #else
 INCLUDE_ASM(cmpFrontPageSetIndex);
+#endif
+
 #endif
 
 #endif
@@ -278,7 +369,16 @@ INCLUDE_ASM(cmpPersonaListDrawEntryName);
 INCLUDE_ASM(cmpDrawFrontPagePersonaRowAlt);
 INCLUDE_ASM(cmpCameraTargetFrameFill);
 INCLUDE_ASM(cmpCameraTargetFrameDraw);
-INCLUDE_ASM(cmpCameraTargetIconDraw);
+void cmpCameraTargetIconDraw(cmpPersonaSlotTable *pTable, u8 alpha, f32 x, f32 y, f32 scale)
+{
+    fldCameraTarget *pTarget = (fldCameraTarget *)pTable;
+
+    if (pTarget->idx >= 0)
+    {
+        cmpIconDrawRotated(pTable, 0, alpha, x, y, scale);
+    }
+}
+
 INCLUDE_ASM(cmpIconDrawRotated);
 INCLUDE_ASM(cmpFrameListDraw);
 INCLUDE_ASM(cmpFrameOutlineVertexSet);

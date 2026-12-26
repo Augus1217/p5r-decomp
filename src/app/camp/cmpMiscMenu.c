@@ -19,6 +19,7 @@ void cmpMiscGetRetained(cmpDrawMenu *pMenu, u64 *pOut)
         __atomic_fetch_add(&pRef->refCount, 1, __ATOMIC_SEQ_CST);
     }
 }
+
 #else
 INCLUDE_ASM(cmpMiscGetRetained);
 #endif
@@ -141,8 +142,27 @@ s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
     pWork->flags = 1;
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/12 words differ
+s32 cmpMiscTryAcquireFlag(cmpCalendarFlagWork *pWork)
+{
+    switch (pWork->flags)
+    {
+    case 1:
+        return 1;
+    case 0:
+        pWork->flags = 1;
+        return 1;
+    default:
+        return 0;
+    }
+}
 #else
 INCLUDE_ASM(cmpMiscTryAcquireFlag);
+#endif
+
 #endif
 
 #endif

@@ -134,6 +134,7 @@ void btl::Damage::SetHit(_VmathPoint3 *pPos, s32 damage, bool bActive, bool bSki
         m_bGaugeAlt = 1;
     }
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6Damage6SetHitEP12_VmathPoint3ibb);
 #endif
@@ -258,8 +259,26 @@ void btl::Damage::SetWeak(_VmathPoint3 *pPos)
     reinterpret_cast<f32 *>(m_PosZ)[0] = posZ;
     m_bActive = 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/18 words differ
+void btl::Damage::SetWeak(_VmathPoint3 *pPos)
+{
+    m_State = 2;
+    m_PosX = pPos->x;
+    m_PosY = pPos->y;
+    m_DigitCount = 5;
+    m_Threshold = 0x3F8CCCCD;
+    m_ScaleX = 3.125f;
+    m_ScaleY = 0x40480000;
+    reinterpret_cast<f32 &>(m_PosZ[0]) = pPos->z;
+    m_bActive = 0;
+}
 #else
 INCLUDE_ASM(_ZN3btl6Damage7SetWeakEP12_VmathPoint3);
+#endif
+
 #endif
 
 #endif
@@ -297,6 +316,7 @@ void btl::Damage::SetBlock(_VmathPoint3 *pPos)
     reinterpret_cast<f32 &>(m_PosZ) = posZ;
     m_bActive = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6Damage8SetBlockEP12_VmathPoint3);
 #endif
@@ -335,6 +355,7 @@ void btl::Damage::SetCritical(_VmathPoint3 *pPos)
     reinterpret_cast<f32 &>(m_PosZ) = posZ;
     m_bActive = 0;
 }
+
 #else
 INCLUDE_ASM(_ZN3btl6Damage11SetCriticalEP12_VmathPoint3);
 #endif

@@ -6,6 +6,10 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/graphics/gfdResources.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/core/src/utility/gfdStream.h"
+#include "target/core/src/kernel/gfdAsset.h"
 
 #ifdef NON_MATCHING
 // 3/28 words differ
@@ -28,11 +32,62 @@ void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
     gfdEPLParameterRelease(pParticle->params);
     gfdChipFree(pParticle);
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/28 words differ
+void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
+{
+    if (pParticle->jobData != NULL) {
+        gfdEPLParticleReleaseNull();
+    }
+    if (pParticle->command[0] != NULL) {
+        gfdResourcesFree(pParticle->command[0]);
+    }
+    if (pParticle->command[1] != NULL) {
+        gfdResourcesFree(pParticle->command[1]);
+    }
+    if (pParticle->vertexBuffer != NULL) {
+        gfdDeviceRenderReleaseVertexBuffer(pParticle->vertexBuffer);
+    }
+    gfdEPLMaterialRelease((gfdAsset **)pParticle->material);
+    gfdEPLBehaviorRelease(pParticle->behavior);
+    gfdEPLParameterRelease(pParticle->params);
+    gfdChipFree(pParticle);
+}
 #else
 INCLUDE_ASM(gfdEPLParticleRelease);
 #endif
 
-INCLUDE_ASM(gfdEPLParticleClone);
+#endif
+
+gfdEPLParticle *gfdEPLParticleClone(gfdEPLParticle *pSrc)
+{
+    u32 type = pSrc->type;
+    gfdEPLBehaviorBasicParams *pParams = (gfdEPLBehaviorBasicParams *)((u32 *)pSrc->params->data + 4);
+    gfdEPLParticle *pParticle = (gfdEPLParticle *)gfdChipAllocCore(sizeof(gfdEPLParticle));
+    gfdEPLParameter *pParameter;
+    u32 count;
+    u32 number;
+
+    gfdDevMemSetZero(pParticle, sizeof(gfdEPLParticle));
+    pParticle->type = type;
+    pParticle->rgba = -1;
+    count = gfdEPLBehaviorGetMaxGenerateCount(pParams);
+    number = count != 0 ? count : 1;
+    if (count > 500) {
+        number = 500;
+    }
+    pParticle->number = number;
+    pParticle->behavior = gfdEPLBehaviorCreate(type, number, (gfdEPLBehaviorCreateParams *)pParams);
+    pParameter = pSrc->params;
+    pParticle->params = pParameter;
+    gfdAtomicIncrement(&pParameter->ref.count);
+    pParticle->material = (gfdEPLParticle_tag_18_t *)gfdEPLMaterialClone((gfdAsset **)pSrc->material);
+    gfdEPLParticleCreateResource(pParticle);
+    return pParticle;
+}
+
 INCLUDE_ASM(gfdEPLParticleCreateResource);
 void gfdEPLParticleUpdate(gfdEPLParticle *pParticle, f32 deltaTime)
 {
@@ -94,8 +149,57 @@ gfdAsset *gfdEPLParticleGetAsset(gfdEPLParticle * pPostEffect, u32 slot)
     return NULL;
 }
 
-INCLUDE_ASM(gfdEPLParticleStreamRead);
-INCLUDE_ASM(gfdEPLParticleStreamWrite);
+gfdEPLParticle *gfdEPLParticleStreamRead(gfdStream *pStream)
+{
+    u32 type = gfdStreamReadUInt32(pStream);
+    u32 *pData;
+    gfdEPLBehaviorBasicParams *pParams;
+    gfdEPLParticle *pParticle;
+    gfdAsset *pAsset;
+    u32 count;
+    u32 number;
+
+    if (pStream->header.version < 0x1104171) {
+        gfdStreamSkip(pStream, 4);
+    }
+    pData = (u32 *)gfdChipAllocCore((s32)(gfdEPLBehaviorTypeGetParamsSize(type) + 16));
+    if (pStream->header.version > 0x1104180) {
+        pData[0] = gfdStreamReadUInt32(pStream);
+    } else {
+        pData[0] = 1;
+    }
+    pParams = (gfdEPLBehaviorBasicParams *)(pData + 4);
+    gfdEPLBehaviorParamsStreamRead(pStream, type, pParams);
+    pParticle = (gfdEPLParticle *)gfdChipAllocCore(sizeof(gfdEPLParticle));
+    gfdDevMemSetZero(pParticle, sizeof(gfdEPLParticle));
+    pParticle->type = type;
+    pParticle->rgba = -1;
+    count = gfdEPLBehaviorGetMaxGenerateCount(pParams);
+    number = count != 0 ? count : 1;
+    if (count > 500) {
+        number = 500;
+    }
+    pParticle->number = number;
+    pParticle->behavior = gfdEPLBehaviorCreate(type, number, (gfdEPLBehaviorCreateParams *)pParams);
+    pParticle->params = gfdEPLParameterCreate(pData, gfdEPLBehaviorTypeGetParamsSize(type) + 16);
+    gfdChipFree(pData);
+    pAsset = gfdAssetStreamRead(pStream);
+    pParticle->material = (gfdEPLParticle_tag_18_t *)gfdEPLMaterialCreate(pAsset);
+    gfdAssetRelease(pAsset);
+    gfdEPLParticleCreateResource(pParticle);
+    return pParticle;
+}
+
+s32 gfdEPLParticleStreamWrite(gfdStream *pStream, gfdEPLParticle *pParticle)
+{
+    s32 size = gfdStreamWriteUInt32(pStream, pParticle->type);
+    u32 *pData = (u32 *)pParticle->params->data;
+
+    size += gfdStreamWriteUInt32(pStream, pData[0]);
+    size += gfdEPLBehaviorParamsStreamWrite(pStream, pParticle->type, (gfdEPLBehaviorParamsStream *)(pData + 4));
+    return size + gfdAssetStreamWrite(pStream, *(gfdAsset **)pParticle->material);
+}
+
 void gfdEPLParticleSetParameter(gfdEPLParticle *pParticle, void *pParams)
 {
     s32 size = gfdEPLParameterGetSize(pParticle->params);
@@ -137,8 +241,30 @@ f32 gfdEmitterScaleParams(gfdEmitterScale *a0, f32 a1)
     pDst->accelZ = pSrc->accelZ * a1;
     return pDst->accelZ;
 }
+
+#else
+#ifdef NON_MATCHING
+// 11/32 words differ
+f32 gfdEmitterScaleParams(gfdEmitterScale *pScale, f32 scale)
+{
+    gfdEmitterParam *pDst = pScale->pDst;
+    gfdEmitterParamBase *pSrc = pScale->pSrc;
+
+    pDst->posX = pSrc->posX * scale;
+    pDst->posY = pSrc->posY * scale;
+    pDst->posZ = pSrc->posZ * scale;
+    pDst->velX = pSrc->velX * scale;
+    pDst->velY = pSrc->velY * scale;
+    pDst->velZ = pSrc->velZ * scale;
+    pDst->accelX = pSrc->accelX * scale;
+    pDst->accelY = pSrc->accelY * scale;
+    pDst->accelZ = pSrc->accelZ * scale;
+    return pDst->accelZ;
+}
 #else
 INCLUDE_ASM(gfdEmitterScaleParams);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -153,8 +279,24 @@ void gfdEPLBehaviorInitParticle(gfdEPLBehaviorState *pState, u32 index, f32 life
     gfdEPLParticleInit(&pMatrices[index], pParams, (u32 *)&pState->pParticleParams + 1, pParams->startSpeed);
     pSlots[index][3] = life;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/20 words differ
+void gfdEPLBehaviorInitParticle(gfdEPLBehaviorState *pState, u32 index, f32 life)
+{
+    gfdEPLBehaviorState *pNext = pState + 1;
+    gfdEPLParticleParams *pParams = pNext->pParticleParams;
+    gfdEplMatrixIn *pMatrices = pNext->pMatrices;
+    f32 (*pSlots)[4] = (f32 (*)[4])pNext->pSlots;
+
+    gfdEPLParticleInit(&pMatrices[index], pParams, (u32 *)&pState->pParticleParams + 1, pParams->startSpeed);
+    pSlots[index][3] = life;
+}
 #else
 INCLUDE_ASM(gfdEPLBehaviorInitParticle);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdEPLParticleInit);
