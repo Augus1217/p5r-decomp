@@ -33,16 +33,41 @@ SIZE_ASSERT(fldCarObjectExtra, 16);
 OFFSET_ASSERT(fldCarObjectExtra, unk0, 0);
 OFFSET_ASSERT(fldCarObjectExtra, level, 12);
 
+/// Size 0x28.
+typedef struct fldDrawPacket_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s32 flags; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 callback; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 pArg; ///< 0x20
+} fldDrawPacket;
+SIZE_ASSERT(fldDrawPacket, 40);
+OFFSET_ASSERT(fldDrawPacket, unk0, 0);
+OFFSET_ASSERT(fldDrawPacket, flags, 8);
+OFFSET_ASSERT(fldDrawPacket, unkc, 12);
+OFFSET_ASSERT(fldDrawPacket, callback, 16);
+OFFSET_ASSERT(fldDrawPacket, unk18, 24);
+OFFSET_ASSERT(fldDrawPacket, pArg, 32);
+
 /// Size 0x1A0.
 typedef struct fldUnitParam_tag
 {
-    u8 unk0[16]; ///< 0x0
+    u8 unk0[12]; ///< 0x0
+    s32 state; ///< 0xC
     s32 flags; ///< 0x10
     u8 unk14[8]; ///< 0x14
     s32 count; ///< 0x1C
     u8 unk20[8]; ///< 0x20
-    s32 mode; ///< 0x28
-    u8 unk2c[84]; ///< 0x2C
+    s32 savedState; ///< 0x28
+    u8 unk2c[20]; ///< 0x2C
+    u8 isActive; ///< 0x40
+    u8 unk41[3]; ///< 0x41
+    s32 refNum; ///< 0x44
+    u8 unk48[32]; ///< 0x48
+    s32 groupCount; ///< 0x68
+    u8 unk6c[20]; ///< 0x6C
     s64 pItemsA; ///< 0x80
     s64 pItemsB; ///< 0x88
     s64 pListA; ///< 0x90
@@ -100,16 +125,25 @@ typedef struct fldUnitParam_tag
     s32 limit; ///< 0x170
     s32 limitB; ///< 0x174
     f32 timeScale; ///< 0x178
-    u8 unk17c[36]; ///< 0x17C
+    u8 unk17c[4]; ///< 0x17C
+    fldDrawPacket **pPackets; ///< 0x180
+    u8 unk188[24]; ///< 0x188
 } fldUnitParam;
 SIZE_ASSERT(fldUnitParam, 416);
 OFFSET_ASSERT(fldUnitParam, unk0, 0);
+OFFSET_ASSERT(fldUnitParam, state, 12);
 OFFSET_ASSERT(fldUnitParam, flags, 16);
 OFFSET_ASSERT(fldUnitParam, unk14, 20);
 OFFSET_ASSERT(fldUnitParam, count, 28);
 OFFSET_ASSERT(fldUnitParam, unk20, 32);
-OFFSET_ASSERT(fldUnitParam, mode, 40);
+OFFSET_ASSERT(fldUnitParam, savedState, 40);
 OFFSET_ASSERT(fldUnitParam, unk2c, 44);
+OFFSET_ASSERT(fldUnitParam, isActive, 64);
+OFFSET_ASSERT(fldUnitParam, unk41, 65);
+OFFSET_ASSERT(fldUnitParam, refNum, 68);
+OFFSET_ASSERT(fldUnitParam, unk48, 72);
+OFFSET_ASSERT(fldUnitParam, groupCount, 104);
+OFFSET_ASSERT(fldUnitParam, unk6c, 108);
 OFFSET_ASSERT(fldUnitParam, pItemsA, 128);
 OFFSET_ASSERT(fldUnitParam, pItemsB, 136);
 OFFSET_ASSERT(fldUnitParam, pListA, 144);
@@ -168,6 +202,8 @@ OFFSET_ASSERT(fldUnitParam, limit, 368);
 OFFSET_ASSERT(fldUnitParam, limitB, 372);
 OFFSET_ASSERT(fldUnitParam, timeScale, 376);
 OFFSET_ASSERT(fldUnitParam, unk17c, 380);
+OFFSET_ASSERT(fldUnitParam, pPackets, 384);
+OFFSET_ASSERT(fldUnitParam, unk188, 392);
 
 /// Size 0x50.
 struct sub_A3B650_ret_t_48_t
@@ -191,10 +227,10 @@ fldAnimalHandle *fldUnitAnimalCreate(gfdTask *a0, u64 a1, u64 a2, u64 a3, u64 a4
 void fldUnitParamInit(fldUnitParam *a0);
 s64 fldUnitAnimalUpdate(gfdTask *a1, f32 a2) HIDDEN;
 s64 fldUnitAnimalTaskDestroy(gfdTask *a0) HIDDEN;
-void fldUnitAnimalSetPause(fldCarObjectBase *a0, bool a1);
+void fldUnitAnimalSetPause(fldCarObjectBase *pObj, bool bPause);
 bool fldCarObjectIsActive(fldCarObjectBase *a0);
-void fldUnitAnimalSetEnable(fldCarObjectBase *a0, bool a1);
-void fldCrowdUnitPlayReset(fldCarObjectBase *a0);
+void fldUnitAnimalSetEnable(fldCarObjectBase *pObj, bool bEnable);
+void fldCrowdUnitPlayReset(fldCarObjectBase *pObj);
 void appResrcNpcLocalSetTimeScale(fldCarObjectBase *pObj, f32 scale);
 extern u32 fldUnitAnimalData[7] HIDDEN;
 extern s32 fldUnitAnimalNextID HIDDEN;

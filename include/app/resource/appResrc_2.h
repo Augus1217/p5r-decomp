@@ -42,9 +42,9 @@ s32 appResrcGetPlaceY(appPCDObjDefTable *pObjDef, u16 index);
 s32 appResrcGetPlaceZ(appPCDObjDefTable *pObjDef, u16 index);
 s32 appResrcGetPlaceRotX(appPCDObjDefTable *pObjDef, u16 index);
 s32 appResrcGetPlaceRotY(appPCDObjDefTable *pObjDef, u16 a1);
-s32 appResrcGetPlaceRotZ(appPCDObjDefTable *pObjDef, u16 a1);
+s32 appResrcGetPlaceRotZ(appPCDObjDefTable *pObjDef, u16 index);
 u16 appResrcFieldObjGetFullId(appPCDObjDefTable *pObjDef, u16 index);
-f32 appResrcGetPlaceScale(appPCDObjDefTable *a0, u16 a1, f32 a2);
+f32 appResrcGetPlaceScale(appPCDObjDefTable *pObjDef, u16 index);
 s32 fldEnemyCheckEncountSkip(void);
 #ifdef __cplusplus
 }

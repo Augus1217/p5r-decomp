@@ -186,7 +186,7 @@ s64 evtCldWaitStep(evtTask *a0);
 void evtNoopState(s64 a0);
 void evtArgResetZero(s64 a0, evtCmdWork *a1);
 s64 evtArgReadStatusU16s(evtCmdWork *a0, void *a1, s64 a2);
-void evtMiscWriteWaitRecord(void *a0, evtMiscWaitRecordTarget *a1, char a2);
+void evtMiscWriteWaitRecord(void *pBuffer, evtMiscWaitRecordTarget *pTarget, char bBigEndian);
 s64 evtNoopZero(void);
 s64 evtCommunityStep(evtTask *a0);
 gfdTask *evtTaskRelease(evtTask *pTask);

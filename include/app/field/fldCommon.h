@@ -100,10 +100,12 @@ typedef struct fldCmnParam_tag
     s8 hideVal; ///< 0x40
     u8 unk41[2]; ///< 0x41
     s8 kind; ///< 0x43
-    u8 unk44[6]; ///< 0x44
+    u16 routeRange; ///< 0x44
+    u8 unk46[4]; ///< 0x46
     u8 baseSave; ///< 0x4A
     u8 bonusSave; ///< 0x4B
-    u8 unk4c[16]; ///< 0x4C
+    u8 unk4c[14]; ///< 0x4C
+    u16 subRouteRange; ///< 0x5A
     s8 chance; ///< 0x5C
     s8 chanceSub; ///< 0x5D
     u8 unk5e[1]; ///< 0x5E
@@ -137,10 +139,12 @@ OFFSET_ASSERT(fldCmnParam, unk3e, 62);
 OFFSET_ASSERT(fldCmnParam, hideVal, 64);
 OFFSET_ASSERT(fldCmnParam, unk41, 65);
 OFFSET_ASSERT(fldCmnParam, kind, 67);
-OFFSET_ASSERT(fldCmnParam, unk44, 68);
+OFFSET_ASSERT(fldCmnParam, routeRange, 68);
+OFFSET_ASSERT(fldCmnParam, unk46, 70);
 OFFSET_ASSERT(fldCmnParam, baseSave, 74);
 OFFSET_ASSERT(fldCmnParam, bonusSave, 75);
 OFFSET_ASSERT(fldCmnParam, unk4c, 76);
+OFFSET_ASSERT(fldCmnParam, subRouteRange, 90);
 OFFSET_ASSERT(fldCmnParam, chance, 92);
 OFFSET_ASSERT(fldCmnParam, chanceSub, 93);
 OFFSET_ASSERT(fldCmnParam, unk5e, 94);
@@ -207,7 +211,7 @@ typedef struct fldLocalAlertParam_tag
     u8 levelMin; ///< 0x3C
     u8 levelTable[2]; ///< 0x3D
     u8 alertTime; ///< 0x3F
-    u8 alertDecTable[24]; ///< 0x40
+    u16 alertDecTable[12]; ///< 0x40
     u8 enabled; ///< 0x58
     u8 unk59[7]; ///< 0x59
 } fldLocalAlertParam;

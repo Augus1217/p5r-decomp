@@ -81,14 +81,14 @@ s64 evtLetterBoxCheckState(evtTask *a0);
 void evtLetterBoxNoop(s64 a0);
 s64 evtLetterBoxInitUpdateUser(s64 a0, evtCmdWork *a1);
 s64 evtLetterBoxParseUserArgs(evtCmdWork *a0, void *a1, s64 a2);
-void evtMiscWriteTimedRecord(void *pBuffer, evtMiscTimedRecordTarget *pTarget, char endian);
+void evtMiscWriteTimedRecord(void *pBuffer, evtMiscTimedRecordTarget *pTarget, char bBigEndian);
 s64 evtMiscUpdateFade(evtCommandArgEnv *a0);
 s64 evtMiscCheckFadeEnd(evtTask *a0);
 void evtLetterBoxNoopEnd(s64 a0);
 s32 evtMiscGetFadeType(s32 *a1, char a2);
 void evtLetterBoxInitFade(evtFileWork_s *pFile, evtLetterBoxInitParam *pParam);
 s64 evtLetterBoxParseFadeArgs(evtCmdWork *a0, void *a1, s64 a2);
-void evtMiscWriteFadeRecord(void *pBuffer, evtMiscFadeRecordTarget *pTarget, char endian);
+void evtMiscWriteFadeRecord(void *pBuffer, evtMiscFadeRecordTarget *pTarget, char bBigEndian);
 #ifdef __cplusplus
 }
 #endif

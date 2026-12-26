@@ -191,6 +191,16 @@ OFFSET_ASSERT(fldEnemyNormalWork, pBase, 1640);
 OFFSET_ASSERT(fldEnemyNormalWork, unk670, 1648);
 OFFSET_ASSERT(fldEnemyNormalWork, pLayout, 1688);
 
+/// Size 0x5E8.
+typedef struct fldPCHideUnit_tag
+{
+    u8 unk0[1511]; ///< 0x0
+    u8 flags; ///< 0x5E7
+} fldPCHideUnit;
+SIZE_ASSERT(fldPCHideUnit, 1512);
+OFFSET_ASSERT(fldPCHideUnit, unk0, 0);
+OFFSET_ASSERT(fldPCHideUnit, flags, 1511);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -228,7 +238,7 @@ s32 fldEmyMiscGetWalkState(fldEnemyNormalWork *pWork);
 char fldEmyMiscCheckLeaveMode(fldEmyInfo_t *pEmyInfo);
 s64 fldEmyMiscCheckSearchFsmState(s64 a1);
 s64 fldEmyMiscCheckPCVisible(fldMainWork_t *a0, fldUnit_t *a1, fldUnit_t *a2);
-s64 fldEmyMiscCheckPCtoEnemyRay(s64 a1, s64 a2, s64 a3, f32 a4, f32 a5);
+bool fldEmyMiscCheckPCtoEnemyRay(fldMainWork_t *pWork, fldPCHideUnit *pPC, fldEnemyUnit *pEnemy, f32 rangeH, f32 rangeV);
 s32 fldEmyMiscCheckLinePath_0(fldMainWork_t *work, _VmathVector3 *pStart, _VmathVector3 *pEnd);
 char fldEmyMiscCheckCapsulePath(fldMainWork_t *pWork, _VmathVector3 *pSPos, _VmathVector3 *pEPos, f32 radius);
 s32 fldEmyMiscCheckArea(s16 *a1, fldUnit_t *a2, fldUnit_t *a3, s32 flags);

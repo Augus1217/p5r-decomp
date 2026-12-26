@@ -918,7 +918,7 @@ s64 j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got(nn::TimeSpan *a0);
 #else
 s64 j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got(void *a0);
 #endif
-s64 j__ZN2nn2os16GetCurrentThreadEv_got(void);
+void *j__ZN2nn2os16GetCurrentThreadEv_got(void);
 s32 j_isalpha_got(s32 a0);
 s32 j_isspace_got(s32 a0);
 char *j_strrchr_got(const char *a0, s32 a1);

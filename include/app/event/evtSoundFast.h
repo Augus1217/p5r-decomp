@@ -26,6 +26,7 @@ bool fldScriptCheckFastProcEnable(void);
 s32 evtSkipInputUpdate(void);
 gfdTask *evtSoundGetEplTask(void);
 gfdTask *evtSoundEplSetHold(void);
+extern s32 evtSoundSkipFastCount HIDDEN;
 #ifdef __cplusplus
 }
 #endif

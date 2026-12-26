@@ -383,7 +383,7 @@ public:
     utlRefCounted2 *m_pRefLast; ///< 0x3F0
 
     virtual u32 *dtor();
-    virtual u32 *Destroy();
+    virtual void Destroy();
     virtual s64 GetData();
     ~gameCrossWord();
 };
@@ -844,11 +844,14 @@ s64 cmmMinigameUpdate(gfdTask *a1, f32 a2) HIDDEN;
 s64 cmmMinigameTaskFree(gfdTask *a0) HIDDEN;
 s32 cmmCommandButtonGetResult(void);
 void cmmMinigameHudDraw(s64 a0, cmmMinigameHud *a1) HIDDEN;
-u32 *fldRefCountedArrayRelease(u32 **a1);
+u32 *fldRefCountedArrayRelease(utlRefCounted2 **ppRefs);
 u32 *subCrossWordArgSetup(sprCrossWordSetup *a0);
 u32 *sprObjectReleaseRefs(sprObject *a0);
 extern const char *gameTecRankTextName;
+extern void *gameTecRankData HIDDEN;
 extern void *fclTecRankInputName HIDDEN;
+extern u8 cmmMinigameDone HIDDEN;
+extern s32 cmmMinigameResult HIDDEN;
 extern gfdTask *cmmCommandButtonTask HIDDEN;
 extern sprCrossWordSave sprCrossWordSaveData HIDDEN;
 #ifdef __cplusplus

@@ -1658,7 +1658,7 @@ public:
     s64 m_pRefLast; ///< 0x50
 
     virtual u32 *dtor();
-    virtual u32 *Destroy();
+    virtual void Destroy();
     virtual s64 GetData();
     ~gameDartsMembList();
 };
@@ -2176,6 +2176,8 @@ extern const char *royalDartsMemberNames[11] HIDDEN;
 extern const char *royalDartsMemberNamesAlt[11] HIDDEN;
 extern f32 subDartsMembListFloats[32] HIDDEN;
 extern shdMenuRect shdModelUIDartsState;
+extern s16 *subDartsMembListResult HIDDEN;
+extern subDartsMembListDrawParam_t *subDartsMembListDrawParam HIDDEN;
 extern char subDartsPlayStarted[0] HIDDEN;
 extern fclWeaponFlagWord subDartsState HIDDEN;
 extern fclSubDartsCursor subDartsCursor HIDDEN;

@@ -138,6 +138,46 @@ SIZE_ASSERT(gfdDevCmdCullStream, 16);
 OFFSET_ASSERT(gfdDevCmdCullStream, unk0, 0);
 OFFSET_ASSERT(gfdDevCmdCullStream, pEntry, 8);
 
+/// Size 0x68.
+typedef struct gfdDevCmdDrawJob_tag
+{
+    s64 pExec; ///< 0x0
+    s16 flags; ///< 0x8
+    u8 unka[6]; ///< 0xA
+    s64 pExecVertexBuffers; ///< 0x10
+    s64 pCmd; ///< 0x18
+    s64 stateData; ///< 0x20
+    s64 pExecDraw; ///< 0x28
+    s64 argData; ///< 0x30
+    s64 pDebugName; ///< 0x38
+    u8 resType; ///< 0x40
+    u8 unk41[3]; ///< 0x41
+    s32 indexCount; ///< 0x44
+    s64 dims; ///< 0x48
+    s64 pNext; ///< 0x50
+    s32 baseVertex; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
+    s64 pExecResetCull; ///< 0x60
+} gfdDevCmdDrawJob;
+SIZE_ASSERT(gfdDevCmdDrawJob, 104);
+OFFSET_ASSERT(gfdDevCmdDrawJob, pExec, 0);
+OFFSET_ASSERT(gfdDevCmdDrawJob, flags, 8);
+OFFSET_ASSERT(gfdDevCmdDrawJob, unka, 10);
+OFFSET_ASSERT(gfdDevCmdDrawJob, pExecVertexBuffers, 16);
+OFFSET_ASSERT(gfdDevCmdDrawJob, pCmd, 24);
+OFFSET_ASSERT(gfdDevCmdDrawJob, stateData, 32);
+OFFSET_ASSERT(gfdDevCmdDrawJob, pExecDraw, 40);
+OFFSET_ASSERT(gfdDevCmdDrawJob, argData, 48);
+OFFSET_ASSERT(gfdDevCmdDrawJob, pDebugName, 56);
+OFFSET_ASSERT(gfdDevCmdDrawJob, resType, 64);
+OFFSET_ASSERT(gfdDevCmdDrawJob, unk41, 65);
+OFFSET_ASSERT(gfdDevCmdDrawJob, indexCount, 68);
+OFFSET_ASSERT(gfdDevCmdDrawJob, dims, 72);
+OFFSET_ASSERT(gfdDevCmdDrawJob, pNext, 80);
+OFFSET_ASSERT(gfdDevCmdDrawJob, baseVertex, 88);
+OFFSET_ASSERT(gfdDevCmdDrawJob, unk5c, 92);
+OFFSET_ASSERT(gfdDevCmdDrawJob, pExecResetCull, 96);
+
 /// Size 0x10.
 typedef struct gfdDevCmdMaterialArgs_tag
 {
@@ -505,8 +545,8 @@ OFFSET_ASSERT(gfdVertexFormatCmd, pParam, 8);
 extern "C" {
 #endif
 s64 gfdDevCmdAllocCrowdRes(void);
-void gfdDevCmdUpdateCrowdRes(s64 *a0, gfdThJobListEntry *a1, u64 a2, u32 a3);
-s64(*(*gfdDevCmdExecute(s64(*(*result))(u64))))(u64);
+void gfdDevCmdUpdateCrowdRes(gfdDevCmdDrawJob **ppJob, gfdThJobListEntry *pEntry, u64 vertexAddr, u32 vertexNum);
+void gfdDevCmdExecute(void *pStream);
 s64 gfdDevCmdExecSetMorphGeometry(gfdDevCmdMorphArgs *a0, long double a1) HIDDEN;
 s64 gfdDevCmdExecSetSkinnedGeometry(gfdDevCmdSkinnedArgs *a0) HIDDEN;
 s64 gfdDevCmdExecSetWorldMatrix(gfdDevCmdWorldArgs *a0) HIDDEN;

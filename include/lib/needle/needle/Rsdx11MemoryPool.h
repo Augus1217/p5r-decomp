@@ -503,7 +503,7 @@ OFFSET_ASSERT(needleSyncMemoryDescriptor, unk34, 52);
 /// Size 0x30.
 typedef struct needleSyncMemoryEntry_tag
 {
-    void *pResource; ///< 0x0
+    hh::needle::Resource *pResource; ///< 0x0
     u8 unk8[32]; ///< 0x8
     s32 poolId; ///< 0x28
     s32 entryID; ///< 0x2C
@@ -931,6 +931,7 @@ extern s64(*nxNvnFreeFnPtr)(s64) HIDDEN;
 extern s64(*nxNvnReallocateFnPtr)(s64, s64) HIDDEN;
 extern void *needleRsdxResourceTableVtable HIDDEN;
 extern s64(*nxOsThreadEntryFunc)(s64) HIDDEN;
+extern void *needleRsdxGfxDeviceInfo HIDDEN;
 extern void *nxNvnDeviceSetWindowOriginModeSlot;
 extern void *nxNvnDeviceSetDepthModeSlot;
 extern void *nxNvnDeviceGetInfoSlot;
@@ -985,13 +986,13 @@ namespace hh { namespace needle { s64 SyncMemoryAllocPageMemoryHeader(s64 a1, u3
 namespace hh { namespace needle { void SyncMemoryFree(needleSyncMemory *memory, needleSyncMemoryNodeEntry *node); } }
 namespace hh { namespace needle { void nxGfxSyncMemoryInit(nxSyncMemory *a0, s64 a1, needleGpuBufferSlice *a2); } }
 namespace hh { namespace needle { s64 SyncMemorySlotInit(needleTextureGfxDesc *pDesc); } }
-namespace hh { namespace needle { needleSyncMemoryAllocator *SyncMemoryEntryPoolFree(needleSyncMemoryEntry *a1); } }
+namespace hh { namespace needle { void SyncMemoryEntryPoolFree(needleSyncMemoryEntry *pEntry); } }
 namespace hh { namespace needle { s64 SyncMemoryDescriptorSetup(needleSyncMemoryDescriptor *a0, s64 a1, s64 a2); } }
 namespace hh { namespace needle { s64 SyncMemoryDescriptorSetupMapped(needleSyncMemoryDescriptorMapped *a0, s64 a1, s64 a2); } }
 namespace hh { namespace needle { s64 SyncMemoryDescriptorSetupShared(needleSyncMemoryDescriptor *a0, s64 a1, s64 a2); } }
 namespace hh { namespace needle { void SyncMemoryDescriptorAddEntry(needleSyncMemoryDescriptor *pEntry, needleSyncMemoryList **ppHead); } }
 namespace hh { namespace needle { void SyncMemoryDescriptorDeleteEntry(hh::needle::ImplDX11::ConstantBuffer *a0, u64 *a1); } }
-namespace hh { namespace needle { needleSyncMemoryAllocator *SyncMemoryEntryPoolDestroy(needleSyncMemoryEntry *a1); } }
+namespace hh { namespace needle { void SyncMemoryEntryPoolDestroy(needleSyncMemoryEntry *pEntry); } }
 namespace hh { namespace needle { void SyncMemoryNodeAppend(u64 *node, u64 *listHead); } }
 namespace hh { namespace needle { s64 SyncMemoryNodeSetTimestamp(needleSyncMemoryFreeNode *node, s64 timestamp); } }
 namespace hh { namespace needle { needleResource *CommandNodeCreate(); } }

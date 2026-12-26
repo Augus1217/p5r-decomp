@@ -23704,16 +23704,6 @@ OFFSET_ASSERT(fldPCHiddenWork, state, 1504);
 OFFSET_ASSERT(fldPCHiddenWork, unk5e2, 1506);
 OFFSET_ASSERT(fldPCHiddenWork, mode, 1608);
 
-/// Size 0x5E8.
-typedef struct fldPCHideUnit_tag
-{
-    u8 unk0[1511]; ///< 0x0
-    u8 flags; ///< 0x5E7
-} fldPCHideUnit;
-SIZE_ASSERT(fldPCHideUnit, 1512);
-OFFSET_ASSERT(fldPCHideUnit, unk0, 0);
-OFFSET_ASSERT(fldPCHideUnit, flags, 1511);
-
 /// Size 0x3358.
 typedef struct fldPCHitObjectWork_tag
 {

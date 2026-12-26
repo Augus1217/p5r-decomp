@@ -1110,6 +1110,7 @@ extern const char *saveDataIO2MenuTextL HIDDEN;
 extern const char *saveDataIO2MenuTextM HIDDEN;
 extern const char *saveDataIO2MenuTextN HIDDEN;
 extern const char *saveDataIO2MenuTextO HIDDEN;
+extern void *appDeviceKeyMenuTitle HIDDEN;
 extern void *evtHelpOkText HIDDEN;
 extern void *evtHelpOkIcon HIDDEN;
 extern void *evtHelpCancelText HIDDEN;
