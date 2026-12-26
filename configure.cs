@@ -461,8 +461,9 @@ static partial class Configure
         configureInputs.AddRange(GetDotnetTools().Select(GetRelativePath));
         Directory.CreateDirectory(Path.Combine(Root, "build", "pch"));
         WriteIfChanged(Path.Combine(Root, "build", "pch", "pch.h"), "#include \"include_asm.h\"\n#include \"forward.h\"\n");
-        n.Build(["build/pch/c.pch"], "pch", ["build/pch/pch.h"], variables: [("lang", "c-header")]);
-        n.Build(["build/pch/cpp.pch"], "pch", ["build/pch/pch.h"], variables: [("lang", "c++-header")]);
+        // A PCH only loads into the clang that wrote it.
+        n.Build(["build/pch/c.pch"], "pch", ["build/pch/pch.h"], implicitInputs: [clang], variables: [("lang", "c-header")]);
+        n.Build(["build/pch/cpp.pch"], "pch", ["build/pch/pch.h"], implicitInputs: [clang], variables: [("lang", "c++-header")]);
         var objs = new List<string>();
         var targets = new List<string>();
         var lints = new List<string>();
