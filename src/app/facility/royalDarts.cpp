@@ -49,9 +49,9 @@ s32 subDartsFinishRequest(void)
         return 1;
     }
     pMain = (fclDartsMain *)pTask->workData;
-    if ((subDartsWipeFinished() & 1) && pMain->unk0 <= 10)
+    if ((subDartsWipeFinished() & 1) && pMain->state <= 10)
     {
-        pMain->unk0 = 10;
+        pMain->state = 10;
     }
     return 0;
 }
@@ -68,9 +68,9 @@ s32 subDartsFinishRequest(void)
         return 1;
     }
     fclDartsMain *pMain = (fclDartsMain *)pTask->workData;
-    if ((subDartsWipeFinished() & 1) && pMain->unk0 <= 10)
+    if ((subDartsWipeFinished() & 1) && pMain->state <= 10)
     {
-        pMain->unk0 = 10;
+        pMain->state = 10;
         return 0;
     }
     return 0;
@@ -88,9 +88,9 @@ s32 subDartsFinishRequest(void)
         return 1;
     }
     fclDartsMain *pMain = (fclDartsMain *)pTask->workData;
-    if ((subDartsWipeFinished() & 1) && pMain->unk0 <= 10)
+    if ((subDartsWipeFinished() & 1) && pMain->state <= 10)
     {
-        pMain->unk0 = 10;
+        pMain->state = 10;
     }
     return 0;
 }
@@ -126,7 +126,7 @@ s32 subDartsStateIsDone(void)
 {
     gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
 
-    return pTask == nullptr || ((fclDartsMain *)pTask->workData)->unk0 == 9;
+    return pTask == nullptr || ((fclDartsMain *)pTask->workData)->state == 9;
 }
 
 #else
@@ -136,7 +136,7 @@ s32 subDartsStateIsDone(void)
 {
     gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
 
-    return pTask == nullptr || ((fclDartsMain *)pTask->workData)->unk0 == 9;
+    return pTask == nullptr || ((fclDartsMain *)pTask->workData)->state == 9;
 }
 
 #else
@@ -146,7 +146,7 @@ s32 subDartsStateIsDone(void)
 {
     gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
 
-    return pTask == nullptr || ((fclDartsMain *)pTask->workData)->unk0 == 9;
+    return pTask == nullptr || ((fclDartsMain *)pTask->workData)->state == 9;
 }
 
 #else
@@ -156,7 +156,7 @@ s32 subDartsStateIsDone(void)
 {
     gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
 
-    return pTask == nullptr || ((fclDartsMain *)pTask->workData)->unk0 == 9;
+    return pTask == nullptr || ((fclDartsMain *)pTask->workData)->state == 9;
 }
 
 #else
@@ -166,7 +166,7 @@ s32 subDartsStateIsDone(void)
 {
     gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
 
-    return pTask == nullptr || ((fclDartsMain *)pTask->workData)->unk0 == 9;
+    return pTask == nullptr || ((fclDartsMain *)pTask->workData)->state == 9;
 }
 #else
 INCLUDE_ASM(subDartsStateIsDone);
@@ -443,7 +443,7 @@ s32 royalDartsEnd(void)
 {
     gfdTask *pTask = (gfdTask *)subDartsAddMembTask;
 
-    return pTask != nullptr && ((fclDartsMain *)pTask->workData)->unk0 == 1;
+    return pTask != nullptr && ((fclDartsMain *)pTask->workData)->state == 1;
 }
 
 void subDartsRequestRelease(void)
@@ -452,7 +452,7 @@ void subDartsRequestRelease(void)
 
     if (pTask != nullptr)
     {
-        ((fclDartsMain *)pTask->workData)->unk0 = 2;
+        ((fclDartsMain *)pTask->workData)->state = 2;
     }
 }
 
@@ -704,7 +704,7 @@ gfdTask *subDartsWipeRequestEnd(void)
 
     if (pTask != nullptr)
     {
-        ((fclDartsMain *)pTask->workData)->unk0 = 4;
+        ((fclDartsMain *)pTask->workData)->state = 4;
     }
     return pTask;
 }
@@ -718,7 +718,7 @@ gfdTask *subDartsWipeRequestEnd(void)
 
     if (pTask != nullptr)
     {
-        ((fclDartsMain *)pTask->workData)->unk0 = 4;
+        ((fclDartsMain *)pTask->workData)->state = 4;
     }
     return pTask;
 }

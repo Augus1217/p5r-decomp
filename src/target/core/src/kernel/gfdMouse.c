@@ -16,7 +16,7 @@ s32 gfdGetExtraFlag(void)
     return fldExtraFlagEnabled;
 }
 
-s32 gfdIsSkipCheckActive(void)
+bool gfdIsSkipCheckActive(void)
 {
     return gfdIsSkipOverride() & (fldSkipCheckFlag != 0);
 }
