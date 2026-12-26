@@ -280,15 +280,10 @@ s64 btl::boss::BANK::GetCameraBounds(btlBossBANKPackageReset *out)
 INCLUDE_ASM(_ZN3btl4boss4BANK15GetCameraBoundsEP27btlBossBANKPackageReset_tag);
 #endif
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 btl::boss::BANK::Clear()
+s32 btl::boss::BANK::Clear()
 {
     return 0;
 }
-#else
-INCLUDE_ASM(_ZN3btl4boss4BANK5ClearEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK13GetEnemyScaleEP27btlBossBANKPackageParam_tagP24btlBossBANKParamUnit_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK5StartEP31btlBossBANKPackageUnitSetup_tagi);
@@ -377,14 +372,9 @@ s64 btl::boss::BANK::ApplyStage()
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 1/2 words differ
-s64 btl::boss::BANK::IsEnd()
+bool btl::boss::BANK::IsEnd()
 {
-    return 0;
+    return false;
 }
-#else
-INCLUDE_ASM(_ZN3btl4boss4BANK5IsEndEv);
-#endif
 
 INCLUDE_ASM(btlSmartPointerAssign);
