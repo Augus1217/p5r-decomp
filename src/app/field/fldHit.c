@@ -39,16 +39,16 @@ fldPos_t *fldPosGet(fldHitPosList *pList, u32 index)
 INCLUDE_ASM(fldPosGet);
 #endif
 
-fldHitRec *fldHitGetDataPtr(s64 pTable, s32 index)
+fldHitRec *fldHitGetDataPtr(void *pTable, u32 index)
 {
     fldHitRec *pRecords;
 
-    if (pTable == 0)
+    if (pTable == NULL)
     {
         return NULL;
     }
     pRecords = (fldHitRec *)((u32 *)pTable + 4);
-    return &pRecords[(u32)index];
+    return &pRecords[index];
 }
 
 #ifdef NON_MATCHING

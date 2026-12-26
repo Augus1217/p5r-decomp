@@ -95,13 +95,13 @@ s32 fclCmbMiscSchedulerStub(void)
 
 #endif
 
-s64 fclCmbMiscGetBaseChance(void)
+s32 fclCmbMiscGetBaseChance(void)
 {
     return datGlobalGetValue(271);
 }
 
 INCLUDE_ASM(fclCombineAddSpecialGauge);
-s64 fclCmbMiscGetCount(void)
+s32 fclCmbMiscGetCount(void)
 {
     return datGlobalGetValue(383);
 }

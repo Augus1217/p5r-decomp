@@ -12,7 +12,7 @@ bool appSaveBlockKind5::Load()
         s32 id = m_Id;
         if (id != 0)
         {
-            u8 *pEnd = (u8 *)fldProcOptionTableSave(5, (u32)id, (s64)pBuf);
+            u8 *pEnd = (u8 *)fldProcOptionTableSave(5, (u32)id, pBuf);
             if (pEnd != nullptr)
             {
                 u8 *pStart = (u8 *)pBuf;
@@ -34,7 +34,7 @@ bool appSaveBlockKind5::Store()
         s32 id = m_Id;
         if (id != 0)
         {
-            u8 *pEnd = (u8 *)fldProcOptionTableLoad(5, (u32)id, (s64)pBuf);
+            u8 *pEnd = (u8 *)fldProcOptionTableLoad(5, (u32)id, pBuf);
             if (pEnd != nullptr)
             {
                 u8 *pStart = (u8 *)pBuf;

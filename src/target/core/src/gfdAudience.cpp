@@ -17,7 +17,7 @@ void gfdAudienceMarkReady(void)
 INCLUDE_ASM(_ZN21gameAudienceReceptionD1Ev);
 INCLUDE_ASM(_ZN21gameAudienceReceptionD0Ev);
 INCLUDE_ASM(gfdAudienceNetworkEnsure);
-u32 *gfdAudienceReceptionStart(gfdTask *pParent)
+gfdTask *gfdAudienceReceptionStart(gfdTask *pParent)
 {
     u32 *pState = (u32 *)gfdMemCalloc(1, 8);
     if (pState == nullptr)
@@ -36,7 +36,7 @@ u32 *gfdAudienceReceptionStart(gfdTask *pParent)
     }
     gfdTask *pTask = gfdTaskStartCore(pParent, "receptionAudienceProc", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))gfdAudienceDrawProc, nullptr, (void (*)(gfdTask *))gfdAudienceTaskDestroy, pState, pNetwork);
     gfdAudienceReceptionStarted = 1;
-    return (u32 *)(void *)pTask;
+    return pTask;
 }
 
 INCLUDE_ASM(gfdAudienceDrawProc);

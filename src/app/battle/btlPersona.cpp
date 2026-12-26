@@ -116,7 +116,7 @@ void cmpDrawFadeOverlay(s64 a0, cmpFadeOverlayWork *pWork)
         gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 0, 1, 1, 0);
         cmpDrawFillRect(255, 255, 255, 255, false, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 0.0f, 0.0f, 0.0f);
         gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 8, 9, 0, 1);
-        cmpDrawTextureRotated(0xFFFFFFFF, pWork->pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
+        cmpDrawTextureRotated(0xFFFFFFFFu, pWork->pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
         gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
     }
 }

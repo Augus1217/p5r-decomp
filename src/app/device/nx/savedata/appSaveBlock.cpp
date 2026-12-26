@@ -7,16 +7,16 @@ INCLUDE_ASM(_ZN12appSaveBlock7GetSizeEv);
 
 bool appSaveBlock::Save()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    appSaveBlockData *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         u32 id = m_Id;
         if (id != 0)
         {
-            s64 end = fldProcOptionTableSave(7, id, buf);
-            if (end != 0)
+            u8 *end = fldProcOptionTableSave(7, id, buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= (u64)GetSize())
+                if ((u64)(end - (u8 *)buf) <= (u64)GetSize())
                 {
                     return true;
                 }
@@ -28,16 +28,16 @@ bool appSaveBlock::Save()
 
 bool appSaveBlock::Load()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    appSaveBlockData *buf = m_pBuffer;
+    if (buf != nullptr)
     {
         u32 id = m_Id;
         if (id != 0)
         {
-            s64 end = fldProcOptionTableLoad(7, id, buf);
-            if (end != 0)
+            u8 *end = fldProcOptionTableLoad(7, id, buf);
+            if (end != nullptr)
             {
-                if ((u64)(end - buf) <= (u64)GetSize())
+                if ((u64)(end - (u8 *)buf) <= (u64)GetSize())
                 {
                     return true;
                 }
@@ -49,7 +49,7 @@ bool appSaveBlock::Load()
 
 bool appSaveBlock::SwapEndian()
 {
-    appSaveBlockData *data = reinterpret_cast<appSaveBlockData *>(m_pBuffer);
+    appSaveBlockData *data = m_pBuffer;
     if (data != nullptr)
     {
         fldProcOptionTableSwapEndian(data);

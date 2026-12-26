@@ -70,9 +70,9 @@ bool appLocalVisitSave::ByteSwap()
 s64 appSaveBlock::Init(s64 bufferAddr, u64 size)
 {
     if (size < 64 || bufferAddr == 0)
-        m_pBuffer = 0;
+        m_pBuffer = nullptr;
     else
-        m_pBuffer = bufferAddr;
+        m_pBuffer = reinterpret_cast<appSaveBlockData *>(bufferAddr);
     return (s64)this;
 }
 
