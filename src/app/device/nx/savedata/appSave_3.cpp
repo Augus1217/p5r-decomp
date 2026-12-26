@@ -53,7 +53,7 @@ void appSaveDataThreadFree(appKeyboardRawHeapRef *pKeyboardRawHeapRef)
 // 11/15 words differ
 void nxSaveTaskThreadCreate(gameMenuTaskBase *pGameMenuTaskBase)
 {
-    pGameMenuTaskBase->pThread = gfdThreadCreateEx((s64)nxSaveTaskThreadFunc, (s64)pGameMenuTaskBase, pGameMenuTaskBase->posX, pGameMenuTaskBase->posY, 2);
+    pGameMenuTaskBase->pThread = gfdThreadCreateEx((void *)nxSaveTaskThreadFunc, pGameMenuTaskBase, pGameMenuTaskBase->posX, pGameMenuTaskBase->posY, 2, (const char *)&pGameMenuTaskBase->unk1c[4]);
 }
 
 #else

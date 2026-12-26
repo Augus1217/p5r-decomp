@@ -5,52 +5,52 @@
 u32 *appSaveDataUiFreeRefs(appDeviceKeyMenuRefs *pRefs)
 {
     if (pRefs->pKeyRefP) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefP);
+        utlRefCountedRelease(pRefs->pKeyRefP);
     }
     if (pRefs->pKeyRefO) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefO);
+        utlRefCountedRelease(pRefs->pKeyRefO);
     }
     if (pRefs->pKeyRefN) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefN);
+        utlRefCountedRelease(pRefs->pKeyRefN);
     }
     if (pRefs->pKeyRefM) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefM);
+        utlRefCountedRelease(pRefs->pKeyRefM);
     }
     if (pRefs->pKeyRefL) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefL);
+        utlRefCountedRelease(pRefs->pKeyRefL);
     }
     if (pRefs->pKeyRefK) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefK);
+        utlRefCountedRelease(pRefs->pKeyRefK);
     }
     if (pRefs->pKeyRefJ) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefJ);
+        utlRefCountedRelease(pRefs->pKeyRefJ);
     }
     if (pRefs->pKeyRefI) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefI);
+        utlRefCountedRelease(pRefs->pKeyRefI);
     }
     if (pRefs->pKeyRefH) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefH);
+        utlRefCountedRelease(pRefs->pKeyRefH);
     }
     if (pRefs->pKeyRefG) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefG);
+        utlRefCountedRelease(pRefs->pKeyRefG);
     }
     if (pRefs->pKeyRefF) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefF);
+        utlRefCountedRelease(pRefs->pKeyRefF);
     }
     if (pRefs->pKeyRefE) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefE);
+        utlRefCountedRelease(pRefs->pKeyRefE);
     }
     if (pRefs->pKeyRefD) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefD);
+        utlRefCountedRelease(pRefs->pKeyRefD);
     }
     if (pRefs->pKeyRefC) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefC);
+        utlRefCountedRelease(pRefs->pKeyRefC);
     }
     if (pRefs->pKeyRefB) {
-        utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefB);
+        utlRefCountedRelease(pRefs->pKeyRefB);
     }
     if (pRefs->pKeyRefA) {
-        return utlRefCountedRelease((utlRefCounted2 *)pRefs->pKeyRefA);
+        return utlRefCountedRelease(pRefs->pKeyRefA);
     }
     return nullptr;
 }

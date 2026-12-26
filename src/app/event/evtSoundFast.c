@@ -14,7 +14,7 @@ INCLUDE_ASM(evtSoundSkipFastEnd);
 INCLUDE_ASM(evtSkipFastStartCmd);
 #ifdef NON_MATCHING
 // 2/14 words differ
-gfdTask *fldMainSetEvtSkipFastProc(u64 a0)
+gfdTask *fldMainSetEvtSkipFastProc(void)
 {
     gfdTask *result = gfdTaskFindByName("evtSkipFastProc");
 
@@ -38,7 +38,7 @@ gfdTask *fldMainSetEvtSkipFastProc(u64 a0)
 #else
 #ifdef NON_MATCHING
 // 2/16 words differ
-gfdTask *fldMainSetEvtSkipFastProc(u64 a0)
+gfdTask *fldMainSetEvtSkipFastProc(void)
 {
     gfdTask *result = gfdTaskFindByName("evtSkipFastProc");
 
@@ -62,7 +62,7 @@ gfdTask *fldMainSetEvtSkipFastProc(u64 a0)
 #else
 #ifdef NON_MATCHING
 // 2/16 words differ
-gfdTask *fldMainSetEvtSkipFastProc(u64 a0)
+gfdTask *fldMainSetEvtSkipFastProc(void)
 {
     gfdTask *result = gfdTaskFindByName("evtSkipFastProc");
 

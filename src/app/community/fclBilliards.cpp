@@ -110,19 +110,19 @@ gameCrossWord::~gameCrossWord()
 
     if (m_pRefLast)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRefLast);
+        utlRefCountedRelease(m_pRefLast);
     }
     if (m_pRefThird)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRefThird);
+        utlRefCountedRelease(m_pRefThird);
     }
     if (m_pRefSecond)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRefSecond);
+        utlRefCountedRelease(m_pRefSecond);
     }
     if (m_pRefFirst)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRefFirst);
+        utlRefCountedRelease(m_pRefFirst);
     }
     fldRefCountedArrayRelease((u32 **)&pSlots[100]);
     for (s32 i = 99; i >= 0; i--)
@@ -134,7 +134,7 @@ gameCrossWord::~gameCrossWord()
     }
     if (m_pBuffer)
     {
-        utlRefCountedRelease((utlRefCounted2 *)m_pBuffer);
+        utlRefCountedRelease(m_pBuffer);
     }
 }
 

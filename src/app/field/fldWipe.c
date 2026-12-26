@@ -954,7 +954,7 @@ void fldCameraNodeTick(fldCameraActivateNode *a0, s16 a1, f32 a2)
             pScene = gfdRenderGetState(1);
             if (a0->flags[0] & 2) {
                 gfdSceneRemoveDelayed(pScene, (gfdObject *)a0->pMesh);
-                gfdNodeDetachChild((gfdNode *)a0->pNode);
+                gfdNodeDetachChild(a0->pNode);
                 *(u32 *)a0->flags &= ~2;
             }
             a0->attrs &= ~2;

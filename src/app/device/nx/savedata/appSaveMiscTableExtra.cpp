@@ -34,7 +34,7 @@ bool appSaveMiscTableExtra::Load()
         s32 id = m_Id;
         if (id != 0)
         {
-            u8 *pEnd = (u8 *)datGlobalMiscSaveLoad(46, id, pBuf);
+            u8 *pEnd = datGlobalMiscSaveLoad(46, id, pBuf);
             if (pEnd != nullptr)
             {
                 if ((u64)(pEnd - (u8 *)pBuf) <= (u64)GetSize())

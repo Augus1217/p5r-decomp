@@ -65,7 +65,7 @@ void gfdEPLLightRelease(gfdEPLLight *pLight)
     gfdEPLLight_tag_88_t *material = pLight->material;
 
     if (material != NULL) {
-        gfdMesh *pMesh = (gfdMesh *)material->pInfo;
+        gfdMesh *pMesh = material->pInfo;
         gfdSceneLightState *pScene = (gfdSceneLightState *)gfdRenderGetState(0);
 
         if (pScene != NULL) {
@@ -97,7 +97,7 @@ void gfdEPLLightRender(u32 prioGrp, gfdEPLLightRenderContext *pContext)
     gfdEPLLight_tag_88_t *pMeshRef = pContext->pMeshRef;
 
     if (pMeshRef != NULL) {
-        gfdMeshRender(prioGrp, (gfdMesh *)pMeshRef->pInfo);
+        gfdMeshRender(prioGrp, pMeshRef->pInfo);
     }
 }
 
@@ -118,7 +118,7 @@ void gfdEPLLightReset(gfdEPLLight *pLight)
     pLight->dirty = 5;
     material = pLight->material;
     if (material != NULL) {
-        gfdMesh *pMesh = (gfdMesh *)material->pInfo;
+        gfdMesh *pMesh = material->pInfo;
         gfdSceneLightState *pScene = (gfdSceneLightState *)gfdRenderGetState(0);
 
         if (pScene != NULL) {
@@ -186,7 +186,7 @@ void gfdEPLLightApplyKey(gfdEPLLight *pLight, gfdKeyTrack *pKey)
     if (pKey->type != 22 || pLight->material == NULL) {
         return;
     }
-    pAnimCtrl = gfdMeshGetAnimController((gfdMesh *)pLight->material->pInfo);
+    pAnimCtrl = gfdMeshGetAnimController(pLight->material->pInfo);
     if (pAnimCtrl == NULL) {
         return;
     }
@@ -234,7 +234,7 @@ void gfdEPLLightSetVisible(gfdEPLLight *pLight, bool visible)
     }
     material = pLight->material;
     if (material != NULL) {
-        gfdMesh *pMesh = (gfdMesh *)material->pInfo;
+        gfdMesh *pMesh = material->pInfo;
         gfdSceneLightState *pScene = (gfdSceneLightState *)gfdRenderGetState(0);
 
         if (pScene != NULL) {

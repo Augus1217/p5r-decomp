@@ -39,7 +39,7 @@ s64 fclScript_DARTS_LOOP_COUNT_ADD(void)
 
 s64 fclScript_DARTS_LOOP_COUNT_CHK(void)
 {
-    scrSetIntReturnValue((s32)subDartsLoopCountGet());
+    scrSetIntReturnValue(subDartsLoopCountGet());
     return 1;
 }
 

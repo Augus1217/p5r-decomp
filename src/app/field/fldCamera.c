@@ -93,7 +93,7 @@ void fldCameraSetMode(gfdTask *id, s32 mode)
     if (prev != mode) {
         pWork->mode = mode;
         pWork->prevMode = prev;
-        modeInitialize((s64)pWork, 0.0L);
+        modeInitialize(pWork);
     }
 }
 
@@ -109,7 +109,7 @@ void fldCameraSetMode(gfdTask *id, s32 mode)
     {
         pWork->mode = mode;
         pWork->prevMode = prev;
-        modeInitialize((s64)pWork, 0.0L);
+        modeInitialize(pWork);
     }
 }
 
@@ -794,7 +794,7 @@ INCLUDE_ASM(fldCameraStateSave);
 INCLUDE_ASM(fldCameraStateRestore);
 #ifdef NON_MATCHING
 // 24/28 words differ
-gfdTask *fldCameraSmoothStart(gfdTask *result, char a1)
+gfdTask *fldCameraSmoothStart(gfdTask *result, bool a1)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)result->workData;
     s32 flags = pWork->flags.i32[0];
@@ -836,7 +836,7 @@ gfdTask *fldCameraSmoothStart(gfdTask *result, char a1)
 #else
 #ifdef NON_MATCHING
 // 24/28 words differ
-gfdTask *fldCameraSmoothStart(gfdTask *result, char a1)
+gfdTask *fldCameraSmoothStart(gfdTask *result, bool a1)
 {
     fldCameraFollowWork *pWork = (fldCameraFollowWork *)result->workData;
     s32 flags = pWork->flags.i32[0];
@@ -875,7 +875,7 @@ void fldCameraSetModeLerp(gfdTask *id, s32 mode)
     if (prev != mode) {
         pWork->mode = mode;
         pWork->prevMode = prev;
-        modeInitialize((s64)pWork, 0.0L);
+        modeInitialize(pWork);
     }
 }
 

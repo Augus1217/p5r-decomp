@@ -36,7 +36,7 @@ INCLUDE_ASM(fldEnemyClearEncountDisable);
 INCLUDE_ASM(fldEnemyClearEncountCheck);
 #ifdef NON_MATCHING
 // 1/5 words differ
-s32 fldLocalCheckSkipFlag(gfdTask *a1)
+bool fldLocalCheckSkipFlag(gfdTask *a1)
 {
     return (a1->workData[1].field_7cc0 >> 3) & 1;
 }
@@ -44,7 +44,7 @@ s32 fldLocalCheckSkipFlag(gfdTask *a1)
 #else
 #ifdef NON_MATCHING
 // 1/8 words differ
-s32 fldLocalCheckSkipFlag(gfdTask *a1)
+bool fldLocalCheckSkipFlag(gfdTask *a1)
 {
     gfdTask_tag_48_t *pData = a1->workData;
 
@@ -54,7 +54,7 @@ s32 fldLocalCheckSkipFlag(gfdTask *a1)
 #else
 #ifdef NON_MATCHING
 // 1/8 words differ
-s32 fldLocalCheckSkipFlag(gfdTask *pTask)
+bool fldLocalCheckSkipFlag(gfdTask *pTask)
 {
     return ((u8)pTask->workData[1].field_7cc0 >> 3) & 1;
 }
@@ -341,7 +341,7 @@ INCLUDE_ASM(fldEnemyCheckFindTarget);
 // 60/80 words differ
 bool fldEnemyCheckInFindCone(s16 *a0, fldEnemyInActor *a1, _VmathVector3 *a2, f32 a3)
 {
-    fldEnemyCheckParam *pParam = (fldEnemyCheckParam *)a1->pParam;
+    fldEnemyCheckParam *pParam = a1->pParam;
     _VmathVector3 face;
     _VmathVector3 dir;
 
@@ -361,7 +361,7 @@ bool fldEnemyCheckInFindCone(s16 *a0, fldEnemyInActor *a1, _VmathVector3 *a2, f3
         return false;
     }
     if ((fldLocalCheckDngSubRoute((fldMainWork_t *)a0) & 1) && !(a1->flags & 1) &&
-        !(((s32(*)(fldEnemyInActor *))fldEnemyCheckFuncTable[(u16)((fldEnemyCheckParam *)a1->pParam)->funcIndex])(a1) & 1))
+        !(((s32(*)(fldEnemyInActor *))fldEnemyCheckFuncTable[(u16)a1->pParam->funcIndex])(a1) & 1))
     {
         return false;
     }
@@ -507,7 +507,7 @@ s32 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *a2)
         return 0;
     }
     a2->flags |= 0x10;
-    noneId = (s16)fldEmyMiscGetNoneId();
+    noneId = fldEmyMiscGetNoneId();
     if (noneId < 1)
     {
         return 0;
@@ -558,7 +558,7 @@ s32 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *a2)
         return 0;
     }
     a2->flags |= 0x10;
-    noneId = (s16)fldEmyMiscGetNoneId();
+    noneId = fldEmyMiscGetNoneId();
     if (noneId < 1)
     {
         return 0;
@@ -753,7 +753,7 @@ INCLUDE_ASM(fldEnemyCheckAlertFlag);
 INCLUDE_ASM(fldEnemySetPauseAll);
 #ifdef NON_MATCHING
 // 15/24 words differ
-void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
+void fldEmySetEffectTarget(fldEmyEffectTarget *a0, bool a1)
 {
     s16 flags = a0->flags;
     gfdItemArray *pItemArray;
@@ -776,7 +776,7 @@ void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
 #else
 #ifdef NON_MATCHING
 // 15/24 words differ
-void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
+void fldEmySetEffectTarget(fldEmyEffectTarget *a0, bool a1)
 {
     s16 flags = a0->flags;
 
@@ -801,7 +801,7 @@ void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
 #else
 #ifdef NON_MATCHING
 // 15/24 words differ
-void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
+void fldEmySetEffectTarget(fldEmyEffectTarget *a0, bool a1)
 {
     s16 flags = a0->flags;
     gfdItemArray *pItemArray;
@@ -826,7 +826,7 @@ void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
 #else
 #ifdef NON_MATCHING
 // 15/24 words differ
-void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
+void fldEmySetEffectTarget(fldEmyEffectTarget *a0, bool a1)
 {
     if (a1 & 1)
     {
