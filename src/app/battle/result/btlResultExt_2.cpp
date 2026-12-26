@@ -8,6 +8,8 @@ bool btlResultIsState5(btlResultContext *pContext)
 }
 
 INCLUDE_ASM(btlResultSetState3);
+INCLUDE_ASM(btlResultSetState6);
+INCLUDE_ASM(btlResultIsNotState6);
 INCLUDE_ASM(btlResultGetSeq);
 #ifdef NON_MATCHING
 // 9/11 words differ

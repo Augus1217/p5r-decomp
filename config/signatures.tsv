@@ -6094,6 +6094,8 @@ E9D70	_ZN3btl6action11Participate11AttackSkillEPNS_7PackageE	__int64 btl::action
 688040	btlResultSimpleCheckExist	char btlResultSimpleCheckExist()
 688070	btlResultIsState5	bool btlResultIsState5(btlResultContext_tag *pContext)
 688090	btlResultSetState3	void btlResultSetState3(btlResultContext_tag *a0)
+6880A0	btlResultSetState6	void btlResultSetState6(btlResultContext_tag *pContext)
+6880C0	btlResultIsNotState6	bool btlResultIsNotState6(btlResultContext_tag *pContext)
 6880E0	btlResultGetSeq	__int64 btlResultGetSeq()
 6880E4	_ZN16btlCutsceneGroupC1Ev	void btlCutsceneGroup::btlCutsceneGroup(btlCutsceneGroup *this)
 68810C	_ZN16btlCutsceneGroupD1Ev	void btlCutsceneGroup::~btlCutsceneGroup(btlCutsceneGroup *this)
