@@ -16,7 +16,8 @@ INCLUDE_ASM(cmpBGStart);
 gfdTask *cmpBGSetBaseValue(void)
 {
     gfdTask *pTask = gfdTaskFindByName("CMP_BG");
-    *(s32 *)&pTask->workData->pTexture = 0xD0D0D000;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    *(s32 *)&pWorkData->pTexture = 0xD0D0D000;
     return pTask;
 }
 #else
@@ -81,7 +82,8 @@ INCLUDE_ASM(cmpBGResetRange);
 gfdTask *cmpBGSetColorState(s32 state)
 {
     gfdTask *pTask = gfdTaskFindByName("CMP_BG");
-    *(s32 *)&pTask->workData->pTexture = state;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    *(s32 *)&pWorkData->pTexture = state;
     return pTask;
 }
 #else
@@ -158,7 +160,8 @@ s64 cmpBGSetVisibleKamen(gfdMesh *mesh, bool visible)
 gfdTask *cmpBGSetScreenTextureIfReady(gfdTask *pPersonaTask)
 {
     gfdTask *pTask = gfdTaskFindByName("CMP_BG");
-    if (pTask->workData->pExtra != 0)
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    if (pWorkData->pExtra != 0)
     {
         return (gfdTask *)shdPersonaTaskSetScreenTexture(pPersonaTask);
     }

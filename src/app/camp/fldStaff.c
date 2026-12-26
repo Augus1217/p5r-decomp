@@ -10,7 +10,8 @@ gfdTask *fldStaffRollRequestScroll(gfdTask *result)
 {
     if (result != NULL || (result = gfdTaskFindByName("fldStaffRollProc")) != NULL)
     {
-        u32 *pFlags = (u32 *)&result->workData->flags;
+        gfdTask_tag_48_t *pWorkData = result->workData;
+        u32 *pFlags = (u32 *)&pWorkData->flags;
         u32 flags = *pFlags;
 
         if ((flags & 8) != 0)
@@ -33,7 +34,8 @@ gfdTask *fldStaffRollRequestStop(gfdTask *result)
 {
     if (result != NULL || (result = gfdTaskFindByName("fldStaffRollProc")) != NULL)
     {
-        u32 *pFlags = (u32 *)&result->workData->flags;
+        gfdTask_tag_48_t *pWorkData = result->workData;
+        u32 *pFlags = (u32 *)&pWorkData->flags;
         u32 flags = *pFlags;
 
         if ((flags & 4) != 0)
@@ -57,7 +59,8 @@ gfdTask *fldStaffRollRequestEnd(gfdTask *result)
 {
     if (result != NULL || (result = gfdTaskFindByName("fldStaffRollProc")) != NULL)
     {
-        u32 *pFlags = (u32 *)&result->workData->flags;
+        gfdTask_tag_48_t *pWorkData = result->workData;
+        u32 *pFlags = (u32 *)&pWorkData->flags;
 
         if ((*pFlags & 0x10) == 0)
         {

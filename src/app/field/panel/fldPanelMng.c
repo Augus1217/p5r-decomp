@@ -45,7 +45,8 @@ s32 fldPnlMngIsReady(void)
     {
         return 1;
     }
-    u16 flags = *(u16 *)&pTask->workData->pNode;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    u16 flags = *(u16 *)&pWorkData->pNode;
     if (flags & 2)
     {
         return 1;
@@ -170,7 +171,8 @@ bool fldPanelMngCanSync(void)
     gfdTask *pTask = gfdTaskFindByName("field_pnl_mng");
     if (pTask)
     {
-        s32 state = (s32)(s64)pTask->workData->pWorkPart;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        s32 state = (s32)(s64)pWorkData->pWorkPart;
         if (state < 4 || (state & ~1) == 10)
         {
             return false;
@@ -221,7 +223,8 @@ s32 fldPanelIsIdle(void)
     {
         return 1;
     }
-    if (!(s32)(s64)pTask->workData->pWorkPart)
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    if (!(s32)(s64)pWorkData->pWorkPart)
     {
         if (!fldLmapGetEndState())
         {
@@ -323,7 +326,8 @@ gfdTask *fldPanelWindowSetHidden(bool bShow)
     gfdTask *pTask = gfdTaskFindByName("fld_panel_window");
     if (pTask)
     {
-        u32 *pFlags = (u32 *)&pTask->workData->pRes;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        u32 *pFlags = (u32 *)&pWorkData->pRes;
         u32 flags = *pFlags;
         *pFlags = flags | 0x20;
         if (bShow)

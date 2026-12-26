@@ -538,7 +538,7 @@ INCLUDE_ASM(fldPanelGuideSetState);
 // 7/10 words differ
 gfdTask *fldPanelSetVisibleFlag(gfdTask *result, char a1, char a3)
 {
-    gfdTask_tag_48_t *pWork = result->workData;
+    gfdTask_tag_48_t *pWork = static_cast<gfdTask_tag_48_t *>(result->workData);
     s32 cellY = (u16)pWork->cellY;
     s32 val = cellY | (1 << a1);
 

@@ -20,7 +20,8 @@ gfdTask *fclScript_DEL_GLOBAL_MONEY_PANEL(void)
     pTask = gfdTaskFindByName("CMP_DRAW_MONEY_PANEL");
     if (pTask != NULL)
     {
-        u16 *pFlags = (u16 *)&pTask->workData->flags;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        u16 *pFlags = (u16 *)&pWorkData->flags;
 
         *pFlags = (*pFlags & 0xFFFC) | 1;
         pTask = NULL;
@@ -88,7 +89,8 @@ gfdTask *fclScript_DEL_GLOBAL_ITEM_PANEL(void)
     pTask = gfdTaskFindByName("CMP_DRAW_MONEY_PANEL");
     if (pTask != NULL)
     {
-        u16 *pFlags = (u16 *)&pTask->workData->flags;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        u16 *pFlags = (u16 *)&pWorkData->flags;
 
         *pFlags = (*pFlags & 0xFFFC) | 1;
         pTask = NULL;

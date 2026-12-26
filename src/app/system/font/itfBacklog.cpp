@@ -572,7 +572,7 @@ gfdTask *itfBacklogSetDrawFlag(char enable)
     gfdTask *pTask = gfdTaskFindByName("itfBacklogDraw");
 
     if (pTask) {
-        gfdTask_tag_48_t *pWork = pTask->workData;
+        gfdTask_tag_48_t *pWork = static_cast<gfdTask_tag_48_t *>(pTask->workData);
 
         if (pWork) {
             u32 *pFlags = (u32 *)&pWork->pMenu;

@@ -51,7 +51,8 @@ void icnManagerShutdownTask(gfdTask *a_TaskID)
 gfdTask *icnInitReadStartTask(gfdTask *a_ParentTaskID)
 {
     gfdTaskFindByUID(s_ManagerUID__icnMain);
-    gfdTaskFindByUID(s_ManagerUID__icnMain)->workData->pCursor |= 1;
+    gfdTask_tag_48_t *pWorkData = gfdTaskFindByUID(s_ManagerUID__icnMain)->workData;
+    pWorkData->pCursor |= 1;
     return gfdTaskStartCore(a_ParentTaskID, "ICON_DATA_READ", 8, 0, 0, 0, icnInitReadUpdateTask, NULL, NULL, NULL, NULL);
 }
 
@@ -79,7 +80,8 @@ s32 icnInitReadUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
 
-    return (pTask->workData->pCursor & 2) != 0 ? -1 : 0;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return (pWorkData->pCursor & 2) != 0 ? -1 : 0;
 }
 
 #else
@@ -162,7 +164,8 @@ s32 icnJobCheckReady(u32 id)
 bool icnJobCheckLoop(u32 id)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
-    utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    utlListWork_s *pList = *(utlListWork_s **)pWorkData->unk1a0;
     utlListGetNodeDataFromID_ret_t *pNode = utlListGetNodeDataFromID(pList, id);
     u32 *pFlags = (u32 *)(void *)pNode;
 
@@ -191,7 +194,8 @@ INCLUDE_ASM(icnJobSetLoop);
 u32 *icnJobSetVisible(u32 jobId, bool bVisible)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
-    utlListWork_s *pList = *(utlListWork_s **)pTask->workData->unk1a0;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    utlListWork_s *pList = *(utlListWork_s **)pWorkData->unk1a0;
     void *pNode = utlListGetNodeDataFromID(pList, jobId);
     u32 *pFlags = (u32 *)pNode;
 

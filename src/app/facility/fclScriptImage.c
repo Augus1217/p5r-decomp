@@ -86,7 +86,8 @@ s64 fclScript_IMG_LOAD_CALL(void)
 s64 fclScript_IMG_LOAD_SYNC(void)
 {
     s32 id = scrGetIntPara(0);
-    utlListWork_s *list = (utlListWork_s *)gfdTaskFindByUID(sprImageManagerUid)->workData->flags;
+    gfdTask_tag_48_t *pWorkData = gfdTaskFindByUID(sprImageManagerUid)->workData;
+    utlListWork_s *list = (utlListWork_s *)pWorkData->flags;
     utlListNodeGetData_ret_t *node;
 
     if (id != 0) {

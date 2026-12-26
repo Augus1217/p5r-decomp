@@ -185,7 +185,8 @@ void fldPanelRoadMapMask(gfdTask *id, char visible)
         if (!(visible & 1))
         {
             pView->flags &= ~0x80;
-            id->workData->lifeTime = 0;
+            gfdTask_tag_48_t *pWorkData = id->workData;
+            pWorkData->lifeTime = 0;
         }
         else
         {
@@ -271,7 +272,8 @@ gfdTask *fldPanelRoadmapClearTarget(void)
     result = gfdTaskFindByName("road map(FLD)");
     if (result != NULL)
     {
-        result->workData->pMotion = NULL;
+        gfdTask_tag_48_t *pWorkData = result->workData;
+        pWorkData->pMotion = NULL;
     }
     return result;
 }

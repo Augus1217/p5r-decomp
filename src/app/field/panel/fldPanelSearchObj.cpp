@@ -29,7 +29,8 @@ void fldPanelSearchObjOpenItemWindow(s16 itemId, char flag, s32 count)
     if (!pSearchObj) {
         return;
     }
-    *(u32 *)&pSearchObj->workData->pWorkPart = count > 9 ? 63 : 31;
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pSearchObj->workData);
+    *(u32 *)&pWorkData->pWorkPart = count > 9 ? 63 : 31;
 }
 
 #else
@@ -168,7 +169,8 @@ s32 fldPanelSearchObjStampClear(void)
     gfdTaskFindByName("fldPanelStampB");
     pTask = gfdTaskFindByName("fldPanelStampB");
     if (pTask) {
-        *(u8 *)&pTask->workData->pRes = 0;
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+        *(u8 *)&pWorkData->pRes = 0;
     }
     return 1;
 }

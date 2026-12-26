@@ -16,7 +16,8 @@ s32 btlEnemyAnalyzeRequestAuto(void)
     gfdTask *pTask = gfdTaskFindByName("BTL_ENEMY_ANALYZE");
     if (pTask)
     {
-        u16 *pFlags = reinterpret_cast<u16 *>(&pTask->workData->flags);
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+        u16 *pFlags = reinterpret_cast<u16 *>(&pWorkData->flags);
         *pFlags |= 1;
     }
     return 1;
@@ -48,7 +49,8 @@ char btlEnemyAnalyzeClose(gfdTask *a_taskID)
     gfdTask *pTask = gfdTaskFindByName("BTL_ENEMY_ANALYZE");
     if (pTask)
     {
-        u16 *pFlags = reinterpret_cast<u16 *>(&pTask->workData->flags);
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+        u16 *pFlags = reinterpret_cast<u16 *>(&pWorkData->flags);
         *pFlags |= 2;
     }
     return 1;
@@ -94,7 +96,8 @@ char btlEnemyAnalyzeIsExitOK(gfdTask *a_taskID)
     gfdTask *pTask = gfdTaskFindByName("BTL_ENEMY_ANALYZE");
     if (pTask)
     {
-        u16 *pFlags = reinterpret_cast<u16 *>(&pTask->workData->flags);
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+        u16 *pFlags = reinterpret_cast<u16 *>(&pWorkData->flags);
         return pFlags[1] == 4;
     }
     return 1;
@@ -161,7 +164,7 @@ gfdTask *btlEnemyAnalyzeGetUnitByIndex(void)
     gfdTask *pTask = gfdTaskFindByName("BTL_ENEMY_ANALYZE");
     if (pTask)
     {
-        gfdTask_tag_48_t *pWork = pTask->workData;
+        gfdTask_tag_48_t *pWork = static_cast<gfdTask_tag_48_t *>(pTask->workData);
         s32 index = reinterpret_cast<s32 *>(&pWork->flags)[1];
         return reinterpret_cast<gfdTask *>((&pWork->pRes)[index]);
     }
@@ -195,7 +198,8 @@ gfdTask *btlEnemyAnalyzeGetStatusPanel(void)
     gfdTask *pTask = gfdTaskFindByName("BTL_ENEMY_ANALYZE");
     if (pTask)
     {
-        return reinterpret_cast<gfdTask *>(pTask->workData->pEffect);
+        gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(pTask->workData);
+        return reinterpret_cast<gfdTask *>(pWorkData->pEffect);
     }
     return pTask;
 }

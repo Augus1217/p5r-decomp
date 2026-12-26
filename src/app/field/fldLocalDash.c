@@ -76,7 +76,8 @@ s64 fldLocalDashFilterRequestEnd(gfdTask *result)
 // 7/8 words differ
 s64 fldLocalDashFilterSetVisible(gfdTask *result, char bVisible)
 {
-    u16 *flags = (u16 *)&result->workData->pMesh;
+    gfdTask_tag_48_t *pWorkData = result->workData;
+    u16 *flags = (u16 *)&pWorkData->pMesh;
     bool visible = (bVisible & 1) != 0;
     u16 hidden = visible ? 0 : 8;
     u16 current = *flags & 0xFFF7;

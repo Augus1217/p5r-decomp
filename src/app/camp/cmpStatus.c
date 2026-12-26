@@ -315,7 +315,8 @@ s32 cmpStatusHeroParaCheckEnd(void)
     {
         return 1;
     }
-    return *(s32 *)&pTask->workData->pWorkPart > 3;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return *(s32 *)&pWorkData->pWorkPart > 3;
 }
 
 #else
@@ -346,7 +347,8 @@ gfdTask *fldStatusHeroParaSetFlag(void)
 
     if (pTask != NULL)
     {
-        u32 *pFlags = (u32 *)&pTask->workData->flags;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        u32 *pFlags = (u32 *)&pWorkData->flags;
 
         *pFlags |= 2;
     }
@@ -420,7 +422,8 @@ gfdTask *cmpStatusHeroParaSetBit4(void)
 
     if (pTask != NULL)
     {
-        u32 *pFlags = (u32 *)&pTask->workData->flags;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        u32 *pFlags = (u32 *)&pWorkData->flags;
 
         *pFlags |= 0x10;
     }
@@ -529,7 +532,8 @@ gfdTask *cmpStatusHeroParaSetModeA(void)
 
     if (pTask != NULL)
     {
-        u32 *pFlags = (u32 *)&pTask->workData->flags;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        u32 *pFlags = (u32 *)&pWorkData->flags;
 
         *pFlags = (*pFlags & ~0x180u) | 0x80;
     }
@@ -600,7 +604,8 @@ gfdTask *cmpStatusHeroParaSetModeB(void)
 
     if (pTask != NULL)
     {
-        u32 *pFlags = (u32 *)&pTask->workData->flags;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        u32 *pFlags = (u32 *)&pWorkData->flags;
 
         *pFlags = (*pFlags & ~0x180u) | 0x100;
     }
@@ -671,7 +676,8 @@ gfdTask *cmpStatusHeroParaSetBit10(void)
 
     if (pTask != NULL)
     {
-        u32 *pFlags = (u32 *)&pTask->workData->flags;
+        gfdTask_tag_48_t *pWorkData = pTask->workData;
+        u32 *pFlags = (u32 *)&pWorkData->flags;
 
         *pFlags |= 0x400;
     }

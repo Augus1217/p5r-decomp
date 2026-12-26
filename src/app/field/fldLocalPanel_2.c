@@ -23,7 +23,8 @@ INCLUDE_ASM(fldLocalMenuListInit);
 s32 fldPanelMsgSelIsDone(void)
 {
     gfdTask *task = gfdTaskFindByName((char *)*fldPanelMsgSelTaskName);
-    u32 flags = *(u32 *)&task->workData->pTexture;
+    gfdTask_tag_48_t *pWorkData = task->workData;
+    u32 flags = *(u32 *)&pWorkData->pTexture;
     if (flags & 0x80)
     {
         return 1;

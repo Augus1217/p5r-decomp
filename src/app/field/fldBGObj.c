@@ -235,7 +235,8 @@ fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask *pTask)
 
     if (fldLocalCheckTaskRun((gfdTask *)workData->pWindow, (u64)workData->pSound) & 1)
     {
-        pRet = (fldBGObj_A71F80_ret_t *)((gfdTask *)workData->pWindow)->workData->pNode;
+        gfdTask_tag_48_t *pWorkData = ((gfdTask *)workData->pWindow)->workData;
+        pRet = (fldBGObj_A71F80_ret_t *)pWorkData->pNode;
     }
     return pRet;
 }
@@ -317,7 +318,8 @@ s32 fldBGObjIsActive(fldBGObjCtx *pCtx)
 // 7/16 words differ
 void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag)
 {
-    u16 *work = (u16 *)&id->workData[2].unk10a8[256];
+    gfdTask_tag_48_t *pWorkData = id->workData;
+    u16 *work = (u16 *)&pWorkData[2].unk10a8[256];
     u16 cur = work[0];
 
     work[0] = (flag & 1) ? (cur | 16) : (cur & 0xFFEF);

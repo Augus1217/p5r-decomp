@@ -269,7 +269,8 @@ INCLUDE_ASM(fclShopBaseBgModelAnimeAdvance);
 // 5/8 words differ
 char fclShopBaseBgModelMotionSync(gfdTask *id)
 {
-    return shdModelUICheckMotionEnd((shdModelUIHandle *)id->workData->pTexture);
+    gfdTask_tag_48_t *pWorkData = static_cast<gfdTask_tag_48_t *>(id->workData);
+    return shdModelUICheckMotionEnd((shdModelUIHandle *)pWorkData->pTexture);
 }
 #else
 INCLUDE_ASM(fclShopBaseBgModelMotionSync);

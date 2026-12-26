@@ -127,7 +127,8 @@ s32 evtTaskCheckEplFlag(void)
 {
     if (evtTaskUid != 0) {
         gfdTask *task = gfdTaskFindByUID(evtTaskUid);
-        if (task->workData != NULL && task->workData->pageNum == 2) {
+        gfdTask_tag_48_t *pWorkData = task->workData;
+        if (pWorkData != NULL && pWorkData->pageNum == 2) {
             return datGetFlag(0x500000E1);
         }
     }

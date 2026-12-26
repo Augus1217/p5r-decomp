@@ -407,7 +407,8 @@ s32 evtSoundGetEplFlag(void)
 
         if (pTask && pTask->workData)
         {
-            flag = (*((u8 *)&pTask->workData->pAnim + 3) >> 6) & 1;
+            gfdTask_tag_48_t *pWorkData = pTask->workData;
+            flag = (*((u8 *)&pWorkData->pAnim + 3) >> 6) & 1;
         }
     }
     return flag;

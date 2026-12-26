@@ -64,7 +64,8 @@ s32 btlWantedProcIsOver(void)
     if (pTask == NULL) {
         return 1;
     }
-    return ((s16 *)&pTask->workData->flags)[1] > 11;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    return ((s16 *)&pWorkData->flags)[1] > 11;
 }
 #else
 INCLUDE_ASM(btlWantedProcIsOver);

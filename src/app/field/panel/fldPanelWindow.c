@@ -14,7 +14,8 @@ s32 fldPanelRoadmapWindowIsOpen(void)
 
     if (task)
     {
-        return (u8)(s64)task->workData->pRes & 1;
+        gfdTask_tag_48_t *pWorkData = task->workData;
+        return (u8)(s64)pWorkData->pRes & 1;
     }
     return 1;
 }

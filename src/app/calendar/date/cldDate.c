@@ -179,7 +179,8 @@ s32 cldDateIsTimeChangeActive(void)
 // 1/5 words differ
 s32 cldDateGetTime(void)
 {
-    return pDateDrawTask->workData->field_2a8;
+    gfdTask_tag_48_t *pWorkData = pDateDrawTask->workData;
+    return pWorkData->field_2a8;
 }
 #else
 INCLUDE_ASM(cldDateGetTime);

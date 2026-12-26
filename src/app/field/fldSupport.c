@@ -100,7 +100,8 @@ INCLUDE_ASM(fldSupportMsgRequest);
 // 8/12 words differ
 bool fldEnemyCheckPathValid(gfdTask *pTask)
 {
-    s16 *ids = (s16 *)&pTask->workData->pList;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    s16 *ids = (s16 *)&pWorkData->pList;
     bool valid = true;
     if (ids[1] == -1 && ids[0] == -1)
     {

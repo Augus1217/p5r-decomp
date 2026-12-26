@@ -31,7 +31,8 @@ s32 fclCmbRootGetBlinkColor(gfdTask *pTask)
     {
         return -256;
     }
-    f32 baseAlpha = pTask->workData->baseAlpha;
+    gfdTask_tag_48_t *pWorkData = pTask->workData;
+    f32 baseAlpha = pWorkData->baseAlpha;
     f32 t0 = cmpConvertFrameToSeconds(20);
     f32 t1 = cmpConvertFrameToSeconds(60);
     f32 e = cmpDrawSineEase(0, baseAlpha, t0, t1);
@@ -85,7 +86,8 @@ s32 fclTaskGetBlendColor(gfdTask *result)
     {
         return 0;
     }
-    f32 baseAlpha = result->workData->baseAlpha;
+    gfdTask_tag_48_t *pWorkData = result->workData;
+    f32 baseAlpha = pWorkData->baseAlpha;
     f32 t0 = cmpConvertFrameToSeconds(20);
     f32 t1 = cmpConvertFrameToSeconds(60);
     f32 e = cmpDrawSineEase(0, baseAlpha, t0, t1);
