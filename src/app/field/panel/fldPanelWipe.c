@@ -86,10 +86,10 @@ s32 fldWipeTexPairUpdate(fldWipeTexPair *a0)
     }
     result = readCheckPakFile((soundWidgetPakFile *)a0->pPakFile);
     if (result) {
-        cnvPostoPtrPakFile_ret_t *pData = cnvPostoPtrPakFile((soundRoyalCardPakFile *)a0->pPakFile, 0, (s64)&texSize);
-        a0->pTexture = (s64)gfdTextureCreateAsyncFromMemory((u8 *)pData, texSize, 1, 0);
-        pData = cnvPostoPtrPakFile((soundRoyalCardPakFile *)a0->pPakFile, 1, (s64)&texSize);
-        gfdTexture *pTex2 = gfdTextureCreateAsyncFromMemory((u8 *)pData, texSize, 1, 0);
+        void *pData = cnvPostoPtrPakFile((soundRoyalCardPakFile *)a0->pPakFile, 0, &texSize);
+        a0->pTexture = (s64)gfdTextureCreateAsyncFromMemory(pData, texSize, 1, 0);
+        pData = cnvPostoPtrPakFile((soundRoyalCardPakFile *)a0->pPakFile, 1, &texSize);
+        gfdTexture *pTex2 = gfdTextureCreateAsyncFromMemory(pData, texSize, 1, 0);
         result = 0;
         a0->pAsyncJob = (s64)pTex2;
         a0->flags |= 1;

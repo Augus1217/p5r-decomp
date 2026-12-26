@@ -10,7 +10,7 @@
 s32 resrcSoundGetPartyMotionSeBankID(s32 searchid)
 {
     if (searchid > 0) {
-        partyBankID[searchid * 2 - 36].refCount++;
+        partyBankID[searchid - 18].refCount++;
         return 0;
     }
     partyBankID[0].id = 18;
@@ -18,29 +18,22 @@ s32 resrcSoundGetPartyMotionSeBankID(s32 searchid)
     return 18;
 }
 
-#ifdef NON_MATCHING
-// 9/20 words differ
 char resrcSoundFreePartyMotionSeBankID(s32 bankid)
 {
     u32 index = bankid - 18;
     bank_t *pEntry;
 
     if (index <= 9) {
-        pEntry = &partyBankID[index * 2];
+        pEntry = &partyBankID[index];
         if (--pEntry->refCount <= 0) {
-            pEntry = &partyBankID[index * 2];
-            pEntry[0].id = 0;
-            pEntry[0].refCount = 0;
-            pEntry[1].id = 0;
-            pEntry[1].refCount = 0;
+            pEntry->id = 0;
+            pEntry->refCount = 0;
+            pEntry->param = 0;
             return 1;
         }
     }
     return 0;
 }
-#else
-INCLUDE_ASM(resrcSoundFreePartyMotionSeBankID);
-#endif
 
 INCLUDE_ASM(resrcSoundGetEnemyMotionSeBankID);
 INCLUDE_ASM(resrcSoundSlotAddRef);

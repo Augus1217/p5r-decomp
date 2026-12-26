@@ -64,7 +64,7 @@ INCLUDE_ASM(utlKeyHelpSetSwitchQuery);
 
 #ifdef NON_MATCHING
 // 7/59 words differ
-f32 *fldSelectRectSetFromSprite(void **a1, void **a2)
+f32 *fldSelectRectSetFromSprite(void **a1, void **a2, s32 a3)
 {
     f32 v[8];
     f32 x;

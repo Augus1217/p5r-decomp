@@ -6,10 +6,10 @@ INCLUDE_ASM(_ZN15appSaveWordView9SetBufferEPvm);
 INCLUDE_ASM(_ZN15appSaveWordView7GetSizeEv);
 bool appSaveWordView::IsLoaded()
 {
-    s64 data = (s64)m_pData;
-    if (data != 0 && m_Size != 0) {
-        s64 end = fldProcOptionPointSave(2, (u32)m_Size, data);
-        if (end != 0 && (u64)(end - data) <= (u64)GetSize()) {
+    u32 *data = m_pData;
+    if (data != nullptr && m_Size != 0) {
+        u32 *end = fldProcOptionPointSave(2, m_Size, data);
+        if (end != nullptr && (u64)end - (u64)data <= (u64)GetSize()) {
             return true;
         }
     }
@@ -18,10 +18,10 @@ bool appSaveWordView::IsLoaded()
 
 bool appSaveWordView::IsValid()
 {
-    s64 data = (s64)m_pData;
-    if (data != 0 && m_Size != 0) {
-        s64 end = fldProcOptionPointLoad(2, (u32)m_Size, data);
-        if (end != 0 && (u64)(end - data) <= (u64)GetSize()) {
+    u32 *data = m_pData;
+    if (data != nullptr && m_Size != 0) {
+        u32 *end = fldProcOptionPointLoad(2, m_Size, data);
+        if (end != nullptr && (u64)end - (u64)data <= (u64)GetSize()) {
             return true;
         }
     }

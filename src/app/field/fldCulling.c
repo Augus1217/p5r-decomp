@@ -31,19 +31,19 @@ char fldCullingCharaFlag208(appResrcUnit *pRes)
 
 #ifdef NON_MATCHING
 // 37/44 words differ
-void fldCullingMeshSubmit(fldCullingMeshItem *a0)
+void fldCullingMeshSubmit(appResrcUnit *pRes)
 {
     gfdMesh *pMesh;
     u64 job[8];
 
-    if ((fldCullingFlags & 1) && (~a0->flags & 0x80001) == 0) {
-        pMesh = appResrcGetMesh((appResrcUnit *)a0);
+    if ((fldCullingFlags & 1) && (~pRes->stat & 0x80001) == 0) {
+        pMesh = appResrcGetMesh(pRes);
         if (pMesh != NULL) {
             if (gfdMeshCheckPrepared(pMesh) & 1) {
                 gfdObjectEntrySyncCallback(2, (s64)fldCullingSyncCallback, pMesh, (s64)pMesh, 0, pMesh, NULL, 2);
                 gfdAtomicOr(&pMesh->refCount.w[1], 0x20000000);
                 job[0] = (u64)fldCullingMeshEffect;
-                job[1] = (u64)a0;
+                job[1] = (u64)pRes;
                 job[2] = 64;
                 gfdDeviceJobSubmit(1, job);
             }
@@ -52,9 +52,8 @@ void fldCullingMeshSubmit(fldCullingMeshItem *a0)
 }
 
 #else
-void fldCullingMeshSubmit(fldCullingMeshItem *a0)
+void fldCullingMeshSubmit(appResrcUnit *pRes)
 {
-    appResrcUnit *pRes = (appResrcUnit *)a0;
     gfdMesh *pMesh;
     u64 job[8];
 

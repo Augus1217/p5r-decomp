@@ -4,7 +4,7 @@
 
 appSaveWord *appSaveWord::SetBuffer(void *a0, u64 a1)
 {
-    void *buffer = a0;
+    u32 *buffer = static_cast<u32 *>(a0);
 
     if (a1 < 4 || buffer == nullptr)
     {
@@ -21,13 +21,13 @@ s64 appSaveWord::GetSize()
 
 bool appSaveWord::Save()
 {
-    s64 pBuffer = (s64)m_pBuffer;
+    u32 *pBuffer = m_pBuffer;
 
-    if (pBuffer != 0 && m_Id != 0)
+    if (pBuffer != nullptr && m_Id != 0)
     {
-        s64 end = fldProcOptionPointSave(7, (u32)m_Id, pBuffer);
+        u32 *end = fldProcOptionPointSave(7, (u32)m_Id, pBuffer);
 
-        if (end != 0 && (u64)(end - pBuffer) <= (u64)GetSize())
+        if (end != nullptr && (u64)end - (u64)pBuffer <= (u64)GetSize())
         {
             return true;
         }
@@ -37,13 +37,13 @@ bool appSaveWord::Save()
 
 bool appSaveWord::Load()
 {
-    s64 pBuffer = (s64)m_pBuffer;
+    u32 *pBuffer = m_pBuffer;
 
-    if (pBuffer != 0 && m_Id != 0)
+    if (pBuffer != nullptr && m_Id != 0)
     {
-        s64 end = fldProcOptionPointLoad(7, (u32)m_Id, pBuffer);
+        u32 *end = fldProcOptionPointLoad(7, (u32)m_Id, pBuffer);
 
-        if (end != 0 && (u64)(end - pBuffer) <= (u64)GetSize())
+        if (end != nullptr && (u64)end - (u64)pBuffer <= (u64)GetSize())
         {
             return true;
         }
@@ -53,7 +53,7 @@ bool appSaveWord::Load()
 
 bool appSaveWord::SwapEndian()
 {
-    u32 *pData = (u32 *)m_pBuffer;
+    u32 *pData = m_pBuffer;
 
     if (pData == nullptr)
     {

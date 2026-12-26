@@ -361,7 +361,7 @@ INCLUDE_ASM(fldBGObjNoticeCheck);
 INCLUDE_ASM(fldBGObjReqSearchObject);
 s32 fldBGObjIsActive(fldBGObjCtx *a0)
 {
-    gfdTask_tag_48_t *workData = (gfdTask_tag_48_t *)a0->pWork;
+    gfdTask_tag_48_t *workData = a0->pWork;
 
     return *(u16 *)&workData[2].unk10a8[256] & 1;
 }

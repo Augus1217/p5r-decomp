@@ -5,4 +5,4 @@ INCLUDE_ASM(_ZN14gameDeviceSlot9SetBufferElm);
 INCLUDE_ASM(_ZN14gameDeviceSlot7GetSizeEv);
 INCLUDE_ASM(_ZN14gameDeviceSlot8ValidateEv);
 INCLUDE_ASM(_ZN12appSaveParty4LoadEv_1);
-INCLUDE_ASM(_ZN12appSaveParty10SwapEndianEv_0);
+INCLUDE_ASM(_ZN14gameDeviceSlot10SwapEndianEv);

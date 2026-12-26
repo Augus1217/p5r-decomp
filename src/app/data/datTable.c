@@ -231,15 +231,10 @@ datPersonaTraitTable *datTableGetPersonaTrait(u16 a0)
 
 INCLUDE_ASM(datTableFindByUnit);
 INCLUDE_ASM(datTableFindByPersona);
-#ifdef NON_MATCHING
-// 7/8 words differ
 void *datTableGetSkillName(u16 id)
 {
-    return datTableSkillTexts + datNameOffsetsF[id];
+    return datTableSkillTexts.pText + datTableSkillTexts.pOffsets[id];
 }
-#else
-INCLUDE_ASM(datTableGetSkillName);
-#endif
 
 datPersonaTable *datPersonaGetTable(u16 id)
 {
@@ -504,70 +499,48 @@ datChallenge *datEncountGetChallengeTable(u32 a0)
     return &tblEncountChallenge[a0];
 }
 
-#ifdef NON_MATCHING
-// 7/8 words differ
 char *datRaceGetName(u16 index)
 {
-    return datNameTextA + datNameOffsetsA[index];
+    return datNameTextA.pText + datNameTextA.pOffsets[index];
 }
-#else
-INCLUDE_ASM(datRaceGetName);
-#endif
 
-#ifdef NON_MATCHING
-// 7/8 words differ
 char *datSkillGetName(u16 index)
 {
-    return datNameTextB + datNameOffsetsB[index];
+    return datNameTextB.pText + datNameTextB.pOffsets[index];
 }
-#else
-INCLUDE_ASM(datSkillGetName);
-#endif
 
-#ifdef NON_MATCHING
-// 7/8 words differ
 void *datTableGetSkillInfo(u16 id)
 {
-    return datTableSkillTexts + datNameOffsetsF[id];
+    return datTableSkillTexts.pText + datTableSkillTexts.pOffsets[id];
 }
-#else
-INCLUDE_ASM(datTableGetSkillInfo);
-#endif
 
-#ifdef NON_MATCHING
-// 7/8 words differ
 void *datTableGetEnemyName(u16 id)
 {
-    return datTableEnemyNames + datNameOffsetsD[id];
+    return datTableEnemyNames.pText + datTableEnemyNames.pOffsets[id];
 }
 
-#else
-INCLUDE_ASM(datTableGetEnemyName);
-#endif
 
 #ifdef NON_MATCHING
-// 8/32 words differ
+// IDB function covers the following datPlayerGetLastName; split pending
 char *datPersonaGetName(u16 index)
 {
-    return datNameTextE + ((u16 *)datNameOffsetsE.pOffsets)[index];
+    return datNameTextE.pText + datNameTextE.pOffsets[index];
 }
-
 #else
 INCLUDE_ASM(datPersonaGetName);
 #endif
 
-#ifdef NON_MATCHING
-// 7/8 words differ
+
 void *datTableGetFieldText(u16 id)
 {
-    return datTableFieldTexts + datNameOffsetsL[id];
+    return datTableFieldTexts.pText + datTableFieldTexts.pOffsets[id];
 }
 
-#else
-INCLUDE_ASM(datTableGetFieldText);
-#endif
 
-INCLUDE_ASM(datTableGetFieldLabel);
+void *datTableGetFieldLabel(u16 id)
+{
+    return datTableFieldLabels.pText + datTableFieldLabels.pOffsets[id];
+}
 INCLUDE_ASM(datNameGetTextG);
 INCLUDE_ASM(datNameGetTextI);
 INCLUDE_ASM(datNameGetTextJ);

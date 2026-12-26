@@ -11,8 +11,8 @@ INCLUDE_ASM(_ZN17btlResourceLoaderD0Ev);
 // 1/23 words differ
 void btlEventScriptLoad(btlEventScript *a0)
 {
-    u32 size;
-    cnvPostoPtrPakFile_ret_t *pData = cnvPostoPtrPakFile(reinterpret_cast<soundRoyalCardPakFile *>(a0->pPakFile), 0, reinterpret_cast<s64>(&size));
+    s32 size;
+    void *pData = cnvPostoPtrPakFile(reinterpret_cast<soundRoyalCardPakFile *>(a0->pPakFile), 0, &size);
     void *pCopy = gfdMemAllocCore(size);
     a0->pScriptData = reinterpret_cast<s64>(pCopy);
     gfdDevMemCopy(pCopy, pData, size);

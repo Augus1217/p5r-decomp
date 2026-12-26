@@ -273,6 +273,6 @@ s64 fclScript_DARTS_CMD_GET_CHALLENGE_POINT(void)
 INCLUDE_ASM(fclScript_DARTS_CMD_COMPARISON);
 s64 fclScript_DARTS_CMD_GET_CHALLENGE_HIGH_RANK(void)
 {
-    scrSetIntReturnValue((s32)subDartsGetChallengeHighRank());
+    scrSetIntReturnValue(subDartsGetChallengeHighRank());
     return 1;
 }

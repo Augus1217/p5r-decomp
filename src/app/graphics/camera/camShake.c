@@ -473,21 +473,21 @@ s32 fadeLoadTextures(sprTexLoad *a0)
     if (!a0->loadFn)
     {
         texSize = 0;
-        a0->loadFn = (s64)gfdTextureCreateAsyncFromMemory((u8 *)itfFileTableGetEntry((u32 *)a0->pFileTable, 0, (u32 *)&texSize), texSize, 1, 0);
+        a0->loadFn = gfdTextureCreateAsyncFromMemory((u8 *)itfFileTableGetEntry(a0->pFileTable, 0, (u32 *)&texSize), texSize, 1, 0);
     }
-    prepared = gfdTextureCheckPrepared((gfdTexture *)a0->loadFn);
+    prepared = gfdTextureCheckPrepared(a0->loadFn);
     if (!a0->pTexture)
     {
         texSize = 0;
-        a0->pTexture = (s64)gfdTextureCreateAsyncFromMemory((u8 *)itfFileTableGetEntry((u32 *)a0->pFileTable, 1, (u32 *)&texSize), texSize, 1, 0);
+        a0->pTexture = gfdTextureCreateAsyncFromMemory((u8 *)itfFileTableGetEntry(a0->pFileTable, 1, (u32 *)&texSize), texSize, 1, 0);
     }
-    if (!(prepared & gfdTextureCheckPrepared((gfdTexture *)a0->pTexture) & 1))
+    if (!(prepared & gfdTextureCheckPrepared(a0->pTexture) & 1))
     {
         return 0;
     }
     if (a0->pPakFile)
     {
-        freePakFile((PAK_FILE *)a0->pPakFile);
+        freePakFile(a0->pPakFile);
         a0->pPakFile = 0;
     }
     a0->flags |= 1;
@@ -510,7 +510,7 @@ void fadeDrawTexture(s32 a0, gameMovieArg_t *a1, s32 a2, u32 a3, f32 a4, f32 a5,
     if (a2)
     {
         pTex = a1->pInputRegistry;
-        width = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTex->pTextureInfo);
+        width = (f32)gfdDeviceRenderGetTextureWidth(pTex->pTextureInfo);
         height = gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTex->pTextureInfo);
         verts[1].u = 1.0f;
         verts[1].v = 0.0f;

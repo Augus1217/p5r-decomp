@@ -45,7 +45,7 @@ void itfStaffRollResourcesInit(itfStaffRollResources_t *a0, s16 a1)
 // 1/8 words differ
 s32 itfStaffRollResourcesIsDone(void)
 {
-    itfStaffRollResources_t *pResources = (itfStaffRollResources_t *)itfStaffRollResources;
+    itfStaffRollResources_t *pResources = itfStaffRollResources;
 
     if (pResources)
     {
@@ -59,7 +59,7 @@ s32 itfStaffRollResourcesIsDone(void)
 // 1/8 words differ
 s32 itfStaffRollResourcesIsDone(void)
 {
-    itfStaffRollResources_t *pResources = (itfStaffRollResources_t *)itfStaffRollResources;
+    itfStaffRollResources_t *pResources = itfStaffRollResources;
 
     if (pResources)
     {
@@ -71,7 +71,7 @@ s32 itfStaffRollResourcesIsDone(void)
 #else
 s32 itfStaffRollResourcesIsDone(void)
 {
-    itfStaffRollResources_t *pResources = (itfStaffRollResources_t *)itfStaffRollResources;
+    itfStaffRollResources_t *pResources = itfStaffRollResources;
 
     if (pResources == NULL)
     {
@@ -87,48 +87,48 @@ s32 itfStaffRollResourcesIsDone(void)
 INCLUDE_ASM(itfStaffRollResourcesFree);
 INCLUDE_ASM(itfStaffRollLoadUpdate);
 INCLUDE_ASM(itfStaffRollGetTable);
-sub_CBBD80_ret_t *itfStaffRollResourcesGetTexture(void)
+gfdName *itfStaffRollResourcesGetTexture(void)
 {
     itfStaffRollResources_t *pResources = itfStaffRollResources;
 
     if (pResources)
     {
-        return pResources->unk40;
+        return pResources->pCache;
     }
     return NULL;
 }
 
-s64 itfStaffRollResourcesGetSubTexture(void)
+gfdName *itfStaffRollResourcesGetSubTexture(void)
 {
     itfStaffRollResources_t *pResources = itfStaffRollResources;
 
     if (pResources)
     {
-        return pResources->unk58;
+        return pResources->pNameMain;
     }
-    return 0;
+    return NULL;
 }
 
-s64 itfStaffRollResourcesGetExtraTexture(void)
+gfdName *itfStaffRollResourcesGetExtraTexture(void)
 {
     itfStaffRollResources_t *pResources = itfStaffRollResources;
 
     if (pResources)
     {
-        return pResources->unk60;
+        return pResources->pNameSub;
     }
-    return 0;
+    return NULL;
 }
 
-s64 itfStaffRollGetRectColor(void)
+plgHandle_t *itfStaffRollGetRectColor(void)
 {
     itfStaffRollResources_t *pResources = itfStaffRollResources;
 
     if (pResources)
     {
-        return pResources->unk48;
+        return pResources->pPlg;
     }
-    return 0;
+    return NULL;
 }
 
 INCLUDE_ASM(itfStaffRollEffectInit);

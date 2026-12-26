@@ -238,7 +238,7 @@ void soundAppPlayerRelease(u32 a0)
 
 #ifdef NON_MATCHING
 // 9/9 words differ
-s64 soundAppCheckCueGroup2(s32 groupId, u32 cueId)
+bool soundAppCheckCueGroup2(s32 groupId, u32 cueId)
 {
     return chkCueIDSndMng(2, groupId, cueId);
 }

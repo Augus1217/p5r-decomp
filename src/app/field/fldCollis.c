@@ -125,10 +125,10 @@ INCLUDE_ASM(collisClosestPtPointLine);
 // 20/48 words differ
 bool fldCollisIntersectPlane(fldCollisSrc *pOut, f32 *pT, fldCollisHit *pSeg, fldCollisResult *pPlane)
 {
-    f32 dx = pSeg->dirX - pSeg->posX;
-    f32 dy = pSeg->dirY - pSeg->posY;
-    f32 dz = pSeg->dirZ - pSeg->posZ;
-    f32 denom = dx * pPlane->x + dy * pPlane->y + dz * pPlane->z;
+    f32 dx = pSeg->dir[0] - pSeg->pos[0];
+    f32 dy = pSeg->dir[1] - pSeg->pos[1];
+    f32 dz = pSeg->dir[2] - pSeg->pos[2];
+    f32 denom = dx * pPlane->n[0] + dy * pPlane->n[1] + dz * pPlane->n[2];
     f32 t;
     f32 ox;
     f32 oy;
@@ -138,7 +138,7 @@ bool fldCollisIntersectPlane(fldCollisSrc *pOut, f32 *pT, fldCollisHit *pSeg, fl
     {
         return false;
     }
-    t = (pPlane->dist - (pSeg->posZ * pPlane->z + (pSeg->posY * pPlane->y + pSeg->posX * pPlane->x))) / denom;
+    t = (pPlane->dist - (pSeg->pos[2] * pPlane->n[2] + (pSeg->pos[1] * pPlane->n[1] + pSeg->pos[0] * pPlane->n[0]))) / denom;
     *pT = t;
     if (!(t >= 0.0f && t <= 1.0f))
     {
@@ -147,9 +147,9 @@ bool fldCollisIntersectPlane(fldCollisSrc *pOut, f32 *pT, fldCollisHit *pSeg, fl
     ox = dx * t;
     oy = dy * t;
     oz = dz * t;
-    pOut->x = ox + pSeg->posX;
-    pOut->y = oy + pSeg->posY;
-    pOut->z = oz + pSeg->posZ;
+    pOut->x = ox + pSeg->pos[0];
+    pOut->y = oy + pSeg->pos[1];
+    pOut->z = oz + pSeg->pos[2];
     return true;
 }
 
@@ -158,25 +158,25 @@ bool fldCollisIntersectPlane(fldCollisSrc *pOut, f32 *pT, fldCollisHit *pSeg, fl
 // 30/48 words differ
 bool fldCollisIntersectPlane(fldCollisSrc *pOut, f32 *pT, fldCollisHit *pSeg, fldCollisResult *pPlane)
 {
-    f32 posZ = pSeg->posZ;
-    f32 posY = pSeg->posY;
-    f32 dx = pSeg->dirX - pSeg->posX;
-    f32 dy = pSeg->dirY - posY;
-    f32 dz = pSeg->dirZ - posZ;
-    f32 py = pPlane->y;
-    f32 pz = pPlane->z;
-    f32 denom = dx * pPlane->x + dy * py + dz * pz;
+    f32 posZ = pSeg->pos[2];
+    f32 posY = pSeg->pos[1];
+    f32 dx = pSeg->dir[0] - pSeg->pos[0];
+    f32 dy = pSeg->dir[1] - posY;
+    f32 dz = pSeg->dir[2] - posZ;
+    f32 py = pPlane->n[1];
+    f32 pz = pPlane->n[2];
+    f32 denom = dx * pPlane->n[0] + dy * py + dz * pz;
     if (denom == 0.0f)
     {
         return false;
     }
-    f32 t = (pPlane->dist - (pz * posZ + (py * posY + pPlane->x * pSeg->posX))) / denom;
+    f32 t = (pPlane->dist - (pz * posZ + (py * posY + pPlane->n[0] * pSeg->pos[0]))) / denom;
     *pT = t;
     if (t >= 0.0f && t <= 1.0f)
     {
-        pOut->x = dx * t + pSeg->posX;
-        pOut->y = dy * t + pSeg->posY;
-        pOut->z = dz * t + pSeg->posZ;
+        pOut->x = dx * t + pSeg->pos[0];
+        pOut->y = dy * t + pSeg->pos[1];
+        pOut->z = dz * t + pSeg->pos[2];
         return true;
     }
     return false;
@@ -191,7 +191,7 @@ INCLUDE_ASM(fldCollisIntersectPlane);
 // 45/52 words differ
 s32 collisIntercectSegmentPlane(fldCollisSrc *a0, f32 *a1, fldCollisHit *a2, fldCollisResult *a3)
 {
-    f32 denom = a3->x * a2->dirX + a3->y * a2->dirY + a3->z * a2->dirZ;
+    f32 denom = a3->n[0] * a2->dir[0] + a3->n[1] * a2->dir[1] + a3->n[2] * a2->dir[2];
     f32 t;
 
     *a1 = 0.0f;
@@ -199,15 +199,15 @@ s32 collisIntercectSegmentPlane(fldCollisSrc *a0, f32 *a1, fldCollisHit *a2, fld
     {
         return 0;
     }
-    t = (a3->dist - (a2->posX * a3->x + a2->posY * a3->y + a2->posZ * a3->z)) / denom;
+    t = (a3->dist - (a2->pos[0] * a3->n[0] + a2->pos[1] * a3->n[1] + a2->pos[2] * a3->n[2])) / denom;
     *a1 = t;
     if (t < 0.0f)
     {
         return 0;
     }
-    a0->x = t * a2->dirX + a2->posX;
-    a0->y = t * a2->dirY + a2->posY;
-    a0->z = t * a2->dirZ + a2->posZ;
+    a0->x = t * a2->dir[0] + a2->pos[0];
+    a0->y = t * a2->dir[1] + a2->pos[1];
+    a0->z = t * a2->dir[2] + a2->pos[2];
     return 1;
 }
 
@@ -216,29 +216,29 @@ s32 collisIntercectSegmentPlane(fldCollisSrc *a0, f32 *a1, fldCollisHit *a2, fld
 // 31/52 words differ
 s32 collisIntercectSegmentPlane(fldCollisSrc *a0, f32 *a1, fldCollisHit *a2, fldCollisResult *a3)
 {
-    f32 posZ = a2->posZ;
-    f32 dotXY = a3->x * a2->dirX + a3->y * a2->dirY;
-    f32 dotZ = a3->z * a2->dirZ;
-    f32 posX = a2->posX;
-    f32 posY = a2->posY;
+    f32 posZ = a2->pos[2];
+    f32 dotXY = a3->n[0] * a2->dir[0] + a3->n[1] * a2->dir[1];
+    f32 dotZ = a3->n[2] * a2->dir[2];
+    f32 posX = a2->pos[0];
+    f32 posY = a2->pos[1];
     *a1 = 0.0f;
     f32 denom = dotXY + dotZ;
     if (denom == 0.0f)
     {
         return 0;
     }
-    f32 t = (a3->dist - (posX * a3->x + posY * a3->y + posZ * a3->z)) / denom;
+    f32 t = (a3->dist - (posX * a3->n[0] + posY * a3->n[1] + posZ * a3->n[2])) / denom;
     *a1 = t;
     if (t < 0.0f)
     {
         return 0;
     }
-    f32 oy = t * a2->dirY;
-    f32 ox = t * a2->dirX;
-    f32 oz = t * a2->dirZ;
-    a0->x = ox + a2->posX;
-    a0->y = oy + a2->posY;
-    a0->z = oz + a2->posZ;
+    f32 oy = t * a2->dir[1];
+    f32 ox = t * a2->dir[0];
+    f32 oz = t * a2->dir[2];
+    a0->x = ox + a2->pos[0];
+    a0->y = oy + a2->pos[1];
+    a0->z = oz + a2->pos[2];
     return 1;
 }
 #else
@@ -255,7 +255,7 @@ INCLUDE_ASM(fldCollisClampToBox);
 // 48/164 words differ
 s32 fldCollisPointInOBB(resrcCollisPointVec *a0, collisOBB_t *a1)
 {
-    f32 dx = *(f32 *)a0->x - a1->center.x;
+    f32 dx = a0->x - a1->center.x;
     f32 dy = a0->y - a1->center.y;
     f32 dz = a0->z - a1->center.z;
     f32 d = dx * a1->vec[0].x + dy * a1->vec[0].y + dz * a1->vec[0].z;

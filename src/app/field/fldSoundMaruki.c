@@ -20,7 +20,7 @@
 // 11/20 words differ
 s64 fldSoundPoll(fldSoundHolder *a0)
 {
-    fldSoundPlayer_t *player = a0->player;
+    fldSoundPlayer *player = a0->player;
     s64 result = -1;
     if (player->pPlayer)
     {

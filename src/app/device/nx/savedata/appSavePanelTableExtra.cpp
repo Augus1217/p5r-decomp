@@ -8,7 +8,7 @@ INCLUDE_ASM(_ZN22appSavePanelTableExtra5StoreEv);
 INCLUDE_ASM(_ZN22appSavePanelTableExtra4LoadEv);
 u32 *appSavePanelTableExtra::SwapEndian()
 {
-    u32 *data = (u32 *)m_pData;
+    u32 *data = m_pData;
     if (data != nullptr)
     {
         appSaveSwapWordPairs(data);
