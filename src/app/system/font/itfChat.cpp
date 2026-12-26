@@ -117,8 +117,6 @@ u32 itfChatDrawGetState(void)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 1/20 words differ
 bool itfChatDrawConsumeFlag(void)
 {
     gfdTask *pDraw = gfdTaskFindByName("itfChatDraw");
@@ -133,9 +131,6 @@ bool itfChatDrawConsumeFlag(void)
     }
     return false;
 }
-#else
-INCLUDE_ASM(itfChatDrawConsumeFlag);
-#endif
 
 INCLUDE_ASM(itfChatDrawClearParticles);
 INCLUDE_ASM(itfChatDrawAddParticle);
@@ -159,8 +154,6 @@ s32 itfChatIsIdle(gfdTask *pTask)
 INCLUDE_ASM(itfChatIsIdle);
 #endif
 
-#ifdef NON_MATCHING
-// 28/32 words differ
 void itfChatDrawPolyRender(u32 alpha, f32 depth)
 {
     gfdTask *pTask = gfdTaskFindByName("itfChatDraw");
@@ -172,12 +165,7 @@ void itfChatDrawPolyRender(u32 alpha, f32 depth)
         }
     }
 }
-#else
-INCLUDE_ASM(itfChatDrawPolyRender);
-#endif
 
-#ifdef NON_MATCHING
-// 1/28 words differ
 bool itfChatDrawGetPolyParam(itfChatPos *pPos, f32 *pRotDeg)
 {
     gfdTask *pTask = gfdTaskFindByName("itfChatDraw");
@@ -198,9 +186,6 @@ bool itfChatDrawGetPolyParam(itfChatPos *pPos, f32 *pRotDeg)
     }
     return false;
 }
-#else
-INCLUDE_ASM(itfChatDrawGetPolyParam);
-#endif
 
 void itfChatEffectSetState(itfChatEffectStateView *pState, char mode)
 {

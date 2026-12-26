@@ -255,8 +255,6 @@ INCLUDE_ASM(gfdEPLPostEffectLensFlareTm);
 
 #endif
 
-#ifdef NON_MATCHING
-// 3/40 words differ
 void gfdEPLPostEffectLensFlarePartsInitialize(gfdEPLPostEffectLensFlareParts *pParts, gfdEPLPostEffectLensFlareParams *pParams)
 {
     if (pParts->pState != 0)
@@ -272,46 +270,6 @@ void gfdEPLPostEffectLensFlarePartsInitialize(gfdEPLPostEffectLensFlareParts *pP
     gfdLensFlarePartsRenderSetActive((gfdLensFlarePartsRender *)pParts->pState, (pParams->flags & 8) != 0);
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/40 words differ
-void gfdEPLPostEffectLensFlarePartsInitialize(gfdEPLPostEffectLensFlareParts *pParts, gfdEPLPostEffectLensFlareParams *pParams)
-{
-    if (pParts->pState)
-    {
-        return;
-    }
-    pParts->pState = gfdLensFlareCreate(pParams->templ);
-    gfdLensFlareSetParam((gfdLensFlareCreateWork *)pParts->pState, pParams->filter + 26);
-    gfdLensFlareSetBrightness((gfdLensFlareState *)pParts->pState, pParams->brightness);
-    gfdLensFlarePartsSetEnable((gfdLensFlareParts *)pParts->pState, pParams->flags & 1);
-    gfdLensFlarePartsSetBit1((gfdLensFlareParts *)pParts->pState, (pParams->flags >> 1) & 1);
-    gfdLensFlarePartsSetBit2((gfdLensFlareParts *)pParts->pState, (pParams->flags >> 2) & 1);
-    gfdLensFlarePartsRenderSetActive((gfdLensFlarePartsRender *)pParts->pState, (pParams->flags >> 3) & 1);
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/40 words differ
-void gfdEPLPostEffectLensFlarePartsInitialize(gfdEPLPostEffectLensFlareParts *pParts, gfdEPLPostEffectLensFlareParams *pParams)
-{
-    if (!pParts->pState) {
-        pParts->pState = gfdLensFlareCreate(pParams->templ);
-        gfdLensFlareSetParam((gfdLensFlareCreateWork *)pParts->pState, pParams->filter + 26);
-        gfdLensFlareSetBrightness((gfdLensFlareState *)pParts->pState, pParams->brightness);
-        gfdLensFlarePartsSetEnable((gfdLensFlareParts *)pParts->pState, (pParams->flags >> 0) & 1);
-        gfdLensFlarePartsSetBit1((gfdLensFlareParts *)pParts->pState, (pParams->flags & 2) != 0);
-        gfdLensFlarePartsSetBit2((gfdLensFlareParts *)pParts->pState, (pParams->flags >> 2) & 1);
-        gfdLensFlarePartsRenderSetActive((gfdLensFlarePartsRender *)pParts->pState, (pParams->flags >> 3) & 1);
-    }
-}
-#else
-INCLUDE_ASM(gfdEPLPostEffectLensFlarePartsInitialize);
-#endif
-
-#endif
-
-#endif
 
 void gfdEPLPostEffectLensFlarePartsFinalize(gfdLensFlareReleaseWork **ppLensFlare)
 {

@@ -99,8 +99,6 @@ INCLUDE_ASM(cmpGameSequenceStart);
 
 #endif
 
-#ifdef NON_MATCHING
-// 1/16 words differ
 gfdTaskHandle *cmpResrcSetup(void)
 {
     appResrcNop_0(1);
@@ -111,53 +109,6 @@ gfdTaskHandle *cmpResrcSetup(void)
     return appMemoryCardStartCore(1, 0, 2, 51);
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-gfdTaskHandle *cmpResrcSetup(void)
-{
-    appResrcNop_0(1);
-    appResrcSetEnable(1);
-    fldResrcCacheSetHold(true);
-    appResrcCacheLoadResidentStart();
-    evtEnableFileCache();
-    return appMemoryCardStartCore(1, 0, 2, 51);
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-gfdTaskHandle *cmpResrcSetup(void)
-{
-    appResrcNop_0(1);
-    appResrcSetEnable(1);
-    fldResrcCacheSetHold(true);
-    appResrcCacheLoadResidentStart();
-    evtEnableFileCache();
-    return appMemoryCardStartCore(1, 0, 2, 51);
-}
-
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-gfdTaskHandle *cmpResrcSetup(void)
-{
-    appResrcNop_0(1);
-    appResrcSetEnable(1);
-    fldResrcCacheSetHold(true);
-    appResrcCacheLoadResidentStart();
-    evtEnableFileCache();
-    return appMemoryCardStartCore(1, 0, 2, 51);
-}
-#else
-INCLUDE_ASM(cmpResrcSetup);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 6/12 words differ
@@ -205,35 +156,11 @@ bool cmpCheckMemoryCardReady(gfdTask *task)
 
 #endif
 
-#ifdef NON_MATCHING
-// 6/6 words differ
 s32 cmpNop(void)
 {
     return cmpNopReturn(0);
 }
 
-#else
-#ifdef NON_MATCHING
-// 7/28 words differ
-s32 cmpNop(void)
-{
-    return cmpNopReturn(0);
-}
-
-#else
-#ifdef NON_MATCHING
-// 7/28 words differ
-s32 cmpNop(void)
-{
-    return cmpNopReturn(0);
-}
-#else
-INCLUDE_ASM(cmpNop);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(campSequenceExit);
 INCLUDE_ASM(cmpDrawFadeQuad);

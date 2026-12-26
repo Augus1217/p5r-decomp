@@ -50,8 +50,6 @@ INCLUDE_ASM(fldFbnLoadLightPath);
 INCLUDE_ASM(fldFbnGetPosList);
 INCLUDE_ASM(fldFbnGetHitList);
 INCLUDE_ASM(fldFbnCloneData);
-#ifdef NON_MATCHING
-// 5/71 words differ
 void fldFbnRemovePickupData(s64 pPickup, s64 type)
 {
     void *pData = (void *)pPickup;
@@ -93,6 +91,3 @@ void fldFbnRemovePickupData(s64 pPickup, s64 type)
     }
     gfdMemFree(pData);
 }
-#else
-INCLUDE_ASM(fldFbnRemovePickupData);
-#endif

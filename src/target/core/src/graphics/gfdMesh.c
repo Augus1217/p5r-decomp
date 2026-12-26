@@ -545,8 +545,6 @@ void gfdMeshSetMaterialColorOp(gfdMesh *pMesh, u8 op)
     }
 }
 
-#ifdef NON_MATCHING
-// 1/36 words differ
 gfdMesh *gfdMeshLoad(void *pData, u32 size)
 {
     u32 params[4];
@@ -565,12 +563,7 @@ gfdMesh *gfdMeshLoad(void *pData, u32 size)
     gfdStreamClose(pStream);
     return pMesh;
 }
-#else
-INCLUDE_ASM(gfdMeshLoad);
-#endif
 
-#ifdef NON_MATCHING
-// 1/25 words differ
 gfdMesh *gfdMeshStreamRead(gfdStream *pStream)
 {
     gfdMesh *pMesh = (gfdMesh *)gfdMemAllocCore(sizeof(gfdMesh));
@@ -581,9 +574,6 @@ gfdMesh *gfdMeshStreamRead(gfdStream *pStream)
     return pMesh;
 }
 
-#else
-INCLUDE_ASM(gfdMeshStreamRead);
-#endif
 
 INCLUDE_ASM(gfdMeshLoadFromFile);
 gfdMesh *gfdMeshLoadAsync(void *pData, u32 size)
@@ -603,8 +593,6 @@ gfdMesh *gfdMeshLoadAsync(void *pData, u32 size)
     return pMesh;
 }
 
-#ifdef NON_MATCHING
-// 3/25 words differ
 void gfdMeshLoadAsyncJob(gfdJobWork *pWork)
 {
     gfdMesh *pMesh = ((gfdMesh **)pWork->userData)[0];
@@ -627,9 +615,6 @@ void gfdMeshLoadAsyncJob(gfdJobWork *pWork)
     pMesh->refCount.w[1] &= 0x7FFFFFFF;
 }
 
-#else
-INCLUDE_ASM(gfdMeshLoadAsyncJob);
-#endif
 
 gfdMesh *gfdMeshLoadAsyncFromFile(const char *pPath)
 {

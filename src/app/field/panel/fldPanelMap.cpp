@@ -31,41 +31,12 @@ s32 fldPanelMapReadSync(gfdTask *pTask)
 }
 
 INCLUDE_ASM(fldPanelMapMaskFadeStartEx);
-#ifdef NON_MATCHING
-// 3/5 words differ
 u32 fldPanelMapIsIdle(fldPanelMap *pMap)
 {
     return (pMap->pRecord->flags & 1) ^ 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
-u32 fldPanelMapIsIdle(fldPanelMap *pMap)
-{
-    s32 flags = pMap->pRecord->flags;
-    return (bool)(~flags & 1);
-}
 
-#else
-#ifdef NON_MATCHING
-// 3/8 words differ
-u32 fldPanelMapIsIdle(fldPanelMap *pMap)
-{
-    s32 flags = pMap->pRecord->flags;
-    return !(flags & 1);
-}
-
-#else
-INCLUDE_ASM(fldPanelMapIsIdle);
-#endif
-
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 12/12 words differ
 s32 fldPanelMapGetPartsInfo(gfdTask *pTask)
 {
     fldPanelMapView *pView = (fldPanelMapView *)pTask->workData;
@@ -77,54 +48,6 @@ s32 fldPanelMapGetPartsInfo(gfdTask *pTask)
     return 0;
 }
 
-#else
-#ifdef NON_MATCHING
-// 13/104 words differ
-s32 fldPanelMapGetPartsInfo(gfdTask *pTask)
-{
-    fldPanelMapView *pView = (fldPanelMapView *)pTask->workData;
-    if (pView->flags.b[0] & 1)
-    {
-        return fldListGetMaxByte((fldListNode *)pView->pList);
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/104 words differ
-s32 fldPanelMapGetPartsInfo(gfdTask *pTask)
-{
-    fldPanelMapView *pView = (fldPanelMapView *)pTask->workData;
-    if (pView->flags.b[0] & 1)
-    {
-        return fldListGetMaxByte((fldListNode *)pView->pList);
-    }
-    return 0;
-}
-
-#else
-#ifdef NON_MATCHING
-// 13/104 words differ
-s32 fldPanelMapGetPartsInfo(gfdTask *pTask)
-{
-    fldPanelMapView *pView = (fldPanelMapView *)pTask->workData;
-
-    if (!(pView->flags.b[0] & 1))
-    {
-        return 0;
-    }
-    return fldListGetMaxByte((fldListNode *)pView->pList);
-}
-#else
-INCLUDE_ASM(fldPanelMapGetPartsInfo);
-#endif
-
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(fldPanelMapInitRoadmapState);
 INCLUDE_ASM(fldPanelMapReset);

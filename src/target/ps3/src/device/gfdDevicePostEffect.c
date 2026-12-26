@@ -199,15 +199,10 @@ f32 gfdDeviceGetFade(void)
     return appResrcSysBase->hdrState.fade;
 }
 
-#ifdef NON_MATCHING
-// 2/4 words differ
 f32 gfdDeviceGetTimeScale(void)
 {
     return fldDeviceTimeScale;
 }
-#else
-INCLUDE_ASM(gfdDeviceGetTimeScale);
-#endif
 
 INCLUDE_ASM(gfdPostEffectFiltering);
 s32 gfdDevicePostEffectIsBloomEnabled(void)

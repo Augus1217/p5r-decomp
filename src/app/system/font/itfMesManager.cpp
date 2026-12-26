@@ -321,8 +321,6 @@ void itfMesManagerNoop(void)
     }
 }
 
-#ifdef NON_MATCHING
-// 7/12 words differ
 void itfMesManagerDrawBacklog(void)
 {
     if (itfBacklogDrawCheck())
@@ -332,12 +330,7 @@ void itfMesManagerDrawBacklog(void)
     itfBacklogDrawEVENT(0);
 }
 
-#else
-INCLUDE_ASM(itfMesManagerDrawBacklog);
-#endif
 
-#ifdef NON_MATCHING
-// 7/12 words differ
 void itfMesMngBacklogDrawStart(void)
 {
     if (!(itfBacklogDrawCheck() & 1))
@@ -346,9 +339,6 @@ void itfMesMngBacklogDrawStart(void)
         itfBacklogSetDrawActive(1);
     }
 }
-#else
-INCLUDE_ASM(itfMesMngBacklogDrawStart);
-#endif
 
 void itfMesMngBacklogDrawEnd(void)
 {
@@ -396,8 +386,6 @@ void itfMesMngChatClear(void)
 }
 
 INCLUDE_ASM(itfMesManagerSetHoldFlag);
-#ifdef NON_MATCHING
-// 7/12 words differ
 void itfMesMngChatDrawStart(void)
 {
     if (!(itfChatDrawCheck() & 1))
@@ -406,9 +394,6 @@ void itfMesMngChatDrawStart(void)
         itfChatDrawCallEvent(0);
     }
 }
-#else
-INCLUDE_ASM(itfMesMngChatDrawStart);
-#endif
 
 void itfMesMngChatDrawEnd(void)
 {
