@@ -78,8 +78,6 @@ INCLUDE_ASM(fldLocalPosEnvMatchCheck);
 
 #endif
 
-#ifdef NON_MATCHING
-// 22/60 words differ
 bool fldLocalSavedFieldStart(void)
 {
     fldMainParam_t param;
@@ -118,51 +116,6 @@ bool fldLocalSavedFieldStart(void)
     return true;
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/60 words differ
-bool fldLocalSavedFieldStart(void)
-{
-    fldMainParam_t param;
-    fldEnvParam_t env;
-    fldSaveCallParam_t *pSave = fldLocalGetSaveCallParam();
-
-    if (pSave->major == 0 && pSave->minor == 0)
-    {
-        return false;
-    }
-    if (pSave->padding & 1)
-    {
-        fclNameEntryInitWork(0, pSave->major, pSave->minor, pSave->divIndex, 0xFFFF);
-    }
-    else
-    {
-        fldLocalInitATDng();
-        gfdDevMemSetZero(&param, sizeof(param));
-        if (pSave->padding & 2)
-        {
-            fldLocalMakeATDngParam(&param, pSave->dngIds & 0xFFFF, pSave->dngIds >> 16);
-        }
-        else
-        {
-            fldMainEnvParamGet(&env, pSave->major, pSave->minor, pSave->divIndex);
-            param.major = pSave->major;
-            param.minor = pSave->minor;
-            param.divIndex = pSave->divIndex;
-            param.envMajor = env.major;
-            param.envMinor = env.minor;
-            param.envSub = env.sub;
-        }
-        param.posIndex = -1;
-        fldLocalCallField(&param);
-    }
-    return true;
-}
-#else
-INCLUDE_ASM(fldLocalSavedFieldStart);
-#endif
-
-#endif
 
 bool fldLocalFieldResume(void)
 {

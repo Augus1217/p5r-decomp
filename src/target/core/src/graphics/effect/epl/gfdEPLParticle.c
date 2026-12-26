@@ -62,15 +62,10 @@ void gfdEPLParticleReset(gfdEPLParticle *pParticle)
     gfdEPLBehaviorReset(pParticle->behavior);
 }
 
-#ifdef NON_MATCHING
-// 4/8 words differ
 u32 gfdEPLParticleGetTypeMax(void)
 {
     return gfdEPLBehaviorGetTypeMax();
 }
-#else
-INCLUDE_ASM(gfdEPLParticleGetTypeMax);
-#endif
 
 char *gfdEPLParticleGetName(u32 type)
 {

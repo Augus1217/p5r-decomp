@@ -335,8 +335,6 @@ s64 itfMsgProcedureCALL_SELECT_WAIT(s64 idArg)
 INCLUDE_ASM(itfMsgProcedureCALL_SELECT_WAIT);
 #endif
 
-#ifdef NON_MATCHING
-// 1/16 words differ
 s32 itfMsgProcedureCALL_SELECT_CLOSE(s32 idArg)
 {
     u32 id = idArg;
@@ -349,27 +347,7 @@ s32 itfMsgProcedureCALL_SELECT_CLOSE(s32 idArg)
     return 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-s32 itfMsgProcedureCALL_SELECT_CLOSE(s32 idArg)
-{
-    s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure((s32)idArg)->pCallback;
 
-    if (pCallback)
-    {
-        return pCallback((s32)idArg, 14);
-    }
-    return 1;
-}
-#else
-INCLUDE_ASM(itfMsgProcedureCALL_SELECT_CLOSE);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 1/16 words differ
 s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s32 id)
 {
     s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure(id)->pCallback;
@@ -381,24 +359,6 @@ s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s32 id)
     return 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-s32 itfMsgProcedureCALL_PARAGRAPH_OPEN(s32 id)
-{
-    s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure((s32)id)->pCallback;
-
-    if (pCallback)
-    {
-        return pCallback((s32)id, 17);
-    }
-    return 1;
-}
-#else
-INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_OPEN);
-#endif
-
-#endif
 
 #ifdef NON_MATCHING
 // 1/16 words differ
@@ -417,8 +377,6 @@ s64 itfMsgProcedureCALL_PARAGRAPH_WAIT(s64 id)
 INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_WAIT);
 #endif
 
-#ifdef NON_MATCHING
-// 1/16 words differ
 s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s32 id)
 {
     s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure(id)->pCallback;
@@ -430,24 +388,6 @@ s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s32 id)
     return 1;
 }
 
-#else
-#ifdef NON_MATCHING
-// 1/16 words differ
-s32 itfMsgProcedureCALL_PARAGRAPH_CLOSE(s32 id)
-{
-    s32 (*pCallback)(s32, s32) = itfMesMngGetProcedure((s32)id)->pCallback;
-
-    if (pCallback)
-    {
-        return pCallback((s32)id, 19);
-    }
-    return 1;
-}
-#else
-INCLUDE_ASM(itfMsgProcedureCALL_PARAGRAPH_CLOSE);
-#endif
-
-#endif
 
 INCLUDE_ASM(itfMsgProcedureCALL_SET_FONT_SELECT_EXPARAM);
 itfMsgProcedureGetData_ret_t *itfMsgProcedureGetData(s32 id)

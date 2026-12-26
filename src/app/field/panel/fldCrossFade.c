@@ -84,8 +84,6 @@ void fldCrossFadeShutdown(gfdTask *id)
     gfdMemFree(state);
 }
 
-#ifdef NON_MATCHING
-// 2/5 words differ
 s64 fldCrossFadeEnable(gfdTask *result)
 {
     fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
@@ -93,24 +91,7 @@ s64 fldCrossFadeEnable(gfdTask *result)
     return (s64)result;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/5 words differ
-s64 fldCrossFadeEnable(gfdTask *result)
-{
-    fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
-    state->flags |= 1;
-    return (s64)result;
-}
 
-#else
-INCLUDE_ASM(fldCrossFadeEnable);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 3/5 words differ
 s64 fldCrossFadeDisable(gfdTask *result)
 {
     fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
@@ -118,24 +99,7 @@ s64 fldCrossFadeDisable(gfdTask *result)
     return (s64)result;
 }
 
-#else
-#ifdef NON_MATCHING
-// 3/5 words differ
-s64 fldCrossFadeDisable(gfdTask *result)
-{
-    fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
-    state->flags &= ~1;
-    return (s64)result;
-}
 
-#else
-INCLUDE_ASM(fldCrossFadeDisable);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 2/5 words differ
 s64 fldCrossFadeClearHold(gfdTask *result)
 {
     fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
@@ -143,24 +107,7 @@ s64 fldCrossFadeClearHold(gfdTask *result)
     return (s64)result;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/5 words differ
-s64 fldCrossFadeClearHold(gfdTask *result)
-{
-    fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
-    state->flags &= ~8;
-    return (s64)result;
-}
 
-#else
-INCLUDE_ASM(fldCrossFadeClearHold);
-#endif
-
-#endif
-
-#ifdef NON_MATCHING
-// 2/5 words differ
 s64 fldCrossFadeSetHold(gfdTask *result)
 {
     fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
@@ -168,21 +115,6 @@ s64 fldCrossFadeSetHold(gfdTask *result)
     return (s64)result;
 }
 
-#else
-#ifdef NON_MATCHING
-// 2/5 words differ
-s64 fldCrossFadeSetHold(gfdTask *result)
-{
-    fldCrossFadeState *state = (fldCrossFadeState *)result->workData;
-    state->flags |= 8;
-    return (s64)result;
-}
-
-#else
-INCLUDE_ASM(fldCrossFadeSetHold);
-#endif
-
-#endif
 
 INCLUDE_ASM(fldCrossFadeSetFrame);
 #ifdef NON_MATCHING

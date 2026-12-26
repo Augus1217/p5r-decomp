@@ -53,8 +53,6 @@ void btlBossBattle::OnDefeated()
     m_State = 1;
 }
 
-#ifdef NON_MATCHING
-// 10/25 words differ
 void btlBossBattle::HideModel()
 {
     if (m_State >= 1)
@@ -71,44 +69,6 @@ void btlBossBattle::HideModel()
     }
 }
 
-#else
-#ifdef NON_MATCHING
-// 10/25 words differ
-void btlBossBattle::HideModel()
-{
-    if (m_State >= 1)
-    {
-        appResrcUnit *pUnit = appResrcSearchCustom(13, -1, 62, 78, -1, -1);
-        if (pUnit != nullptr)
-        {
-            if (appResrcGetVisible_1(pUnit) & 1)
-            {
-                appResrcSetVisible(pUnit, 0);
-            }
-        }
-    }
-}
-
-#else
-#ifdef NON_MATCHING
-// 10/25 words differ
-void btlBossBattle::HideModel()
-{
-    appResrcUnit *pUnit;
-
-    if (m_State >= 1 && (pUnit = appResrcSearchCustom(13, -1, 62, 78, -1, -1)) != nullptr &&
-        (appResrcGetVisible_1(pUnit) & 1))
-    {
-        appResrcSetVisible(pUnit, 0);
-    }
-}
-#else
-INCLUDE_ASM(_ZN13btlBossBattle9HideModelEv);
-#endif
-
-#endif
-
-#endif
 
 INCLUDE_ASM(_ZN13btlBossBattle11MatchTargetEP19btlBossMatchArg_tag);
 INCLUDE_ASM(_ZN13btlBossBattleD0Ev);
