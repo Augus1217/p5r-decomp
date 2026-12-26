@@ -84,8 +84,22 @@ s32 appResrcGetPlaceRotX(appPCDObjDefTable *pObjDef, u16 index)
     return pField[124 / 4];
 }
 
-INCLUDE_ASM(appResrcGetPlaceRotY);
-INCLUDE_ASM(appResrcGetPlaceRotZ);
+s32 appResrcGetPlaceRotY(appPCDObjDefTable *pObjDef, u16 index)
+{
+    u8 *pEntry = (u8 *)pObjDef->pObjDef + 140 * index;
+    s32 *pField = (s32 *)pEntry;
+
+    return pField[128 / 4];
+}
+
+s32 appResrcGetPlaceRotZ(appPCDObjDefTable *pObjDef, u16 index)
+{
+    u8 *pEntry = (u8 *)pObjDef->pObjDef + 140 * index;
+    s32 *pField = (s32 *)pEntry;
+
+    return pField[132 / 4];
+}
+
 u16 appResrcFieldObjGetFullId(appPCDObjDefTable *pObjDef, u16 index)
 {
     u8 *pEntry = (u8 *)pObjDef->pObjDef + 140 * index;
@@ -94,7 +108,14 @@ u16 appResrcFieldObjGetFullId(appPCDObjDefTable *pObjDef, u16 index)
     return pField[104 / 2];
 }
 
-INCLUDE_ASM(appResrcGetPlaceScale);
+f32 appResrcGetPlaceScale(appPCDObjDefTable *pObjDef, u16 index, f32 a2)
+{
+    u8 *pEntry = (u8 *)pObjDef->pObjDef + 140 * index;
+    u16 *pField = (u16 *)pEntry;
+
+    return (f32)pField[136 / 2] / 100.0f;
+}
+
 s32 fldEnemyCheckEncountSkip()
 {
     return 0;

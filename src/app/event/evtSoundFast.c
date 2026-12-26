@@ -82,6 +82,7 @@ gfdTask *fldMainSetEvtSkipFastProc(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(fldMainSetEvtSkipFastProc);
 #endif
@@ -160,6 +161,7 @@ gfdTask *evtSoundSkipFastCancel(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(evtSoundSkipFastCancel);
 #endif
@@ -182,7 +184,17 @@ void fldScriptResetGameData(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/4 words differ
+void fldScriptResetGameData(void)
+{
+    fldScriptGameData.isPressed = 0;
+    fldScriptGameData.isSkip = 0;
+}
+#else
 INCLUDE_ASM(fldScriptResetGameData);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -241,6 +253,7 @@ bool fldCheckSkipFastProc(void)
     }
     return false;
 }
+
 #else
 INCLUDE_ASM(fldCheckSkipFastProc);
 #endif
@@ -263,7 +276,21 @@ s32 evtSoundIsSkipFastRunning(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 evtSoundIsSkipFastRunning(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("evtSkipFastProc");
+
+    if (pTask != NULL && pTask->workData != NULL) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(evtSoundIsSkipFastRunning);
+#endif
+
 #endif
 
 INCLUDE_ASM(evtSoundSkipFastSync);
@@ -278,7 +305,19 @@ s32 evtSoundCanStartSkipFast(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/16 words differ
+s32 evtSoundCanStartSkipFast(void)
+{
+    gfdTask *pSkipTask = gfdTaskFindByName("evtSkipFastProc");
+    gfdTask *pObsTask = gfdTaskFindByName("evtSkipFastObsProc");
+
+    return pSkipTask == NULL && pObsTask == NULL;
+}
+#else
 INCLUDE_ASM(evtSoundCanStartSkipFast);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -420,8 +459,51 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 18/56 words differ
+void fldScriptSetEplState(bool isSlow, bool useScene)
+{
+    gfdTask *pTask;
+    gfdTask_tag_48_t *pWork;
+    gfdEPL *pEpl;
+
+    if (fldScriptEplTaskUid == 0) {
+        return;
+    }
+    pTask = gfdTaskFindByUID(fldScriptEplTaskUid);
+    if (pTask == NULL) {
+        return;
+    }
+    pWork = pTask->workData;
+    if (pWork == NULL) {
+        return;
+    }
+    pEpl = (gfdEPL *)pWork->pTexture;
+    if (pEpl == NULL || !(gfdEPLCheckPrepared(pEpl) & 1)) {
+        return;
+    }
+    if (!isSlow) {
+        if (useScene) {
+            gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(0), (gfdObject *)pWork->pTexture);
+        } else {
+            gfdEPLSetVisible((gfdEPL *)pWork->pTexture, 0);
+            gfdEPLSetSpeed((gfdEPL *)pWork->pTexture, 1.0f);
+        }
+        return;
+    }
+    if (useScene) {
+        gfdSceneAdd((gfdRenderScene *)gfdRenderGetState(0), (gfdSceneMeshObject *)pWork->pTexture, NULL, 0);
+    } else {
+        gfdEPLSetVisible((gfdEPL *)pWork->pTexture, 1);
+    }
+    gfdEPLSetSpeed((gfdEPL *)pWork->pTexture, 0.25f);
+}
 #else
 INCLUDE_ASM(fldScriptSetEplState);
+#endif
+
 #endif
 
 #endif
@@ -485,6 +567,7 @@ s32 evtSoundGetEplFlag(void)
     }
     return result;
 }
+
 #else
 INCLUDE_ASM(evtSoundGetEplFlag);
 #endif

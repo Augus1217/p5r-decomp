@@ -36,6 +36,7 @@ void *hh::needle::NVNGraphicsAllocate(u64 size, u64 align)
     }
     return pResult;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle19NVNGraphicsAllocateEmm);
 #endif
@@ -78,6 +79,7 @@ s64 hh::needle::GetScanBufferRtv(s64 display, u32 index, u64 *out)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16GetScanBufferRtvEljPm);
 #endif
@@ -105,6 +107,7 @@ s64 hh::needle::GetBackBuffer(s64 display, u32 type, u64 *out)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle13GetBackBufferEljPm);
 #endif
@@ -143,7 +146,21 @@ s32 hh::needle::GetImagePitch(s32 format)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/12 words differ
+s32 hh::needle::GetImagePitch(s32 format)
+{
+    s32 index = format - 39;
+    if ((u32)index <= 19)
+    {
+        return needleImagePitchTable[index];
+    }
+    return 4;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle13GetImagePitchEi);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -159,7 +176,21 @@ s32 hh::needle::GetImageTall(s32 format)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/12 words differ
+s32 hh::needle::GetImageTall(s32 format)
+{
+    s32 index = format - 39;
+    if ((u32)index <= 19)
+    {
+        return needleImageTallTable[index];
+    }
+    return 4;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle12GetImageTallEi);
+#endif
+
 #endif
 
 s32 hh::needle::IsTiledFormat(s32 format)
@@ -194,6 +225,7 @@ s32 hh::needle::GetImageBlockSize(s32 format)
     }
     return format == 24 ? 12 : 16;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle17GetImageBlockSizeEi);
 #endif
@@ -219,6 +251,7 @@ s64 hh::needle::SyncMemoryNodeGetMemorySize(needleSyncMemoryNode *node)
         190, "GetMemorySize", "RSDX_HALT");
     return 0;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle27SyncMemoryNodeGetMemorySizeEP24needleSyncMemoryNode_tag);
 #endif
@@ -269,6 +302,7 @@ void hh::needle::SyncMemoryNodeAppend(u64 *node, u64 *listHead)
     *node = *listHead;
     *listHead = (u64)node;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle20SyncMemoryNodeAppendEPmS1_);
 #endif
@@ -309,6 +343,7 @@ needleResource *hh::needle::CommandNodeCreate()
     needleGfxBufferInit((needleGfxBuffer *)&pNode->gfxBuffer);
     return pNode;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle17CommandNodeCreateEv);
 #endif
@@ -316,7 +351,11 @@ INCLUDE_ASM(_ZN2hh6needle17CommandNodeCreateEv);
 INCLUDE_ASM(_ZN2hh6needle21nxGfxBufferInitializeEllmiP21nxGfxPoolLocation_tag);
 INCLUDE_ASM(_ZN2hh6needle30SyncMemoryNodeInitializeBufferEP30needleFrameGpuBufferHeader_tagi);
 INCLUDE_ASM(_ZN2hh6needle23nxGfxMemoryNodeFinalizeEP26needleSyncMemoryHeader_tag);
-INCLUDE_ASM(_ZN2hh6needle22SyncMemoryNodeIsMappedEP25needleSyncMemoryFlags_tag);
+s32 hh::needle::SyncMemoryNodeIsMapped(needleSyncMemoryFlags_tag* pEPL)
+{
+    return (pEPL->flags >> 2) & 1;
+}
+
 INCLUDE_ASM(_ZN2hh6needle20nxGfxMemoryNodeUnmapEP30needleSyncMemoryMappedNode_tag);
 INCLUDE_ASM(_ZN2hh6needle18nxGfxMemoryNodeMapEP30needleSyncMemoryBufferNode_tag);
 INCLUDE_ASM(_ZN2hh6needle21SyncMemoryNodeReleaseEP26needleSyncMemoryHeader_tag);
@@ -348,6 +387,7 @@ void *hh::needle::RsdxThreadCreate(s32 id, void *pFn, void *pArg, bool bDetached
     }
     return pResult;
 }
+
 #else
 INCLUDE_ASM(_ZN2hh6needle16RsdxThreadCreateEiPvS1_bPS1_iPKc);
 #endif

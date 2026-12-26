@@ -51,4 +51,11 @@ bool fldCarObjectIsActive(fldCarObjectBase *a0)
 
 INCLUDE_ASM(fldUnitAnimalSetEnable);
 INCLUDE_ASM(fldCrowdUnitPlayReset);
-INCLUDE_ASM(appResrcNpcLocalSetTimeScale);
+void appResrcNpcLocalSetTimeScale(fldCarObjectBase *pObj, f32 scale)
+{
+    if (pObj != NULL)
+    {
+        fldUnitParam *pParam = (fldUnitParam *)pObj->pParam;
+        pParam->timeScale = scale < 0.0f ? 0.0f : (10.0f < scale ? 10.0f : scale);
+    }
+}

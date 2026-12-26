@@ -15,9 +15,19 @@ void gfdEPLLightMeshSeek(gfdEPLLight * s64, void *, u32, f32)
 {
 }
 
-INCLUDE_ASM(gfdEPLLightMeshStreamRead);
-INCLUDE_ASM(gfdEPLLightMeshStreamWrite);
-INCLUDE_ASM(gfdEPLLightSceneSeek);
+void gfdEPLLightMeshStreamRead(gfdStream * s64, void *)
+{
+}
+
+s32 gfdEPLLightMeshStreamWrite(gfdStream *, void *)
+{
+    return 0;
+}
+
+void gfdEPLLightSceneSeek(gfdEPLLight * s64, void * , u32 u32, f32 f32)
+{
+}
+
 #ifdef NON_MATCHING
 // 1/42 words differ
 void gfdEPLLightSceneStreamRead(gfdStream *pStream, void *p)
@@ -41,7 +51,34 @@ void gfdEPLLightSceneStreamRead(gfdStream *pStream, void *p)
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/44 words differ
+void gfdEPLLightSceneStreamRead(gfdStream *pStream, void *p)
+{
+    gfdEPLLightSceneParams *pParams = (gfdEPLLightSceneParams *)p;
+
+    pParams->range = gfdStreamReadFloat(pStream);
+    gfdEPLFadeStreamRead(pStream, &pParams->fadeRange);
+    pParams->colorA = gfdStreamReadUInt32(pStream);
+    pParams->colorB = gfdStreamReadUInt32(pStream);
+    pParams->colorC = gfdStreamReadUInt32(pStream);
+    if (pStream->header.version >= 0x1104911u)
+    {
+        pParams->angleX = gfdStreamReadFloat(pStream);
+        pParams->angleY = gfdStreamReadFloat(pStream);
+        pParams->angleZ = gfdStreamReadFloat(pStream);
+    }
+    else
+    {
+        pParams->angleX = 0.0f;
+        pParams->angleY = 0.0f;
+        pParams->angleZ = 0.0f;
+    }
+}
+#else
 INCLUDE_ASM(gfdEPLLightSceneStreamRead);
+#endif
+
 #endif
 
 s32 gfdEPLLightSceneStreamWrite(gfdStream *pStream, gfdEPLLightSceneParams *pParams)
@@ -144,7 +181,11 @@ u32 gfdEPLLightGetTypeMax()
     return 3;
 }
 
-INCLUDE_ASM(gfdEPLLightGetName);
+char *gfdEPLLightGetName(u32 type)
+{
+    return (char *)gfdEPLLightTypeTable[(u64)type * 5];
+}
+
 void gfdEPLLightSetAsset(gfdEPLLightAssetSlot *pSlot, gfdAsset *pAsset, u32 slot)
 {
     gfdAsset **pMaterial;
@@ -160,7 +201,16 @@ void gfdEPLLightSetAsset(gfdEPLLightAssetSlot *pSlot, gfdAsset *pAsset, u32 slot
     }
 }
 
-INCLUDE_ASM(gfdEPLLightGetAsset);
+gfdAsset *gfdEPLLightGetAsset(gfdEPLLight * pPostEffect, u32 slot)
+{
+    gfdAsset **pMaterial = (gfdAsset **)pPostEffect->material;
+
+    if (pMaterial != NULL) {
+        return *pMaterial;
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(gfdEPLLightStreamRead);
 INCLUDE_ASM(gfdEPLLightStreamWrite);
 void gfdEPLLightSetParameter(gfdEPLLight *pLight, void *pParams)

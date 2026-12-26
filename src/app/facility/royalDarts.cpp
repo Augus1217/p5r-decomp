@@ -32,7 +32,16 @@ s32 subDartsStartFinished(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 subDartsStartFinished(void)
+{
+    return gfdTaskFindByName("DARTS_SATRT_TASK") == nullptr;
+}
+#else
 INCLUDE_ASM(subDartsStartFinished);
+#endif
+
 #endif
 
 #endif
@@ -94,6 +103,7 @@ s32 subDartsFinishRequest(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(subDartsFinishRequest);
 #endif
@@ -116,10 +126,39 @@ void subDartsLoopCountAdd(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+void subDartsLoopCountAdd(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
+
+    if (pTask != nullptr)
+    {
+        pTask->workData->rowNum++;
+    }
+}
+#else
 INCLUDE_ASM(subDartsLoopCountAdd);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 subDartsLoopCountGet(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
+
+    if (pTask == nullptr)
+    {
+        return 0;
+    }
+    return pTask->workData->rowNum;
+}
+#else
 INCLUDE_ASM(subDartsLoopCountGet);
+#endif
+
 #ifdef NON_MATCHING
 // 2/15 words differ
 s32 subDartsStateIsDone(void)
@@ -168,6 +207,16 @@ s32 subDartsStateIsDone(void)
 
     return pTask == nullptr || ((fclDartsMain *)pTask->workData)->state == 9;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 subDartsStateIsDone(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
+
+    return pTask == nullptr || ((fclDartsMain *)pTask->workData)->unk0 == 9;
+}
 #else
 INCLUDE_ASM(subDartsStateIsDone);
 #endif
@@ -180,7 +229,24 @@ INCLUDE_ASM(subDartsStateIsDone);
 
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 subDartsRoundGet(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
+
+    if (pTask == nullptr)
+    {
+        return 0;
+    }
+    return ((fclDartsMain *)pTask->workData)->polyParts;
+}
+#else
 INCLUDE_ASM(subDartsRoundGet);
+#endif
+
 INCLUDE_ASM(royalBilliardsGetState);
 #ifdef NON_MATCHING
 // 2/20 words differ
@@ -222,6 +288,7 @@ s32 subDartsCheckBust(void)
     }
     return subDartsState.extraFlags != 0;
 }
+
 #else
 INCLUDE_ASM(subDartsCheckBust);
 #endif
@@ -272,7 +339,22 @@ gfdTask *subDartsSetFinishMode(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+gfdTask *subDartsSetFinishMode(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_MAIN_TASK");
+
+    if (pTask != nullptr)
+    {
+        ((fclDartsMain *)pTask->workData)->unk1d68[4] = 1;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(subDartsSetFinishMode);
+#endif
+
 #endif
 
 #endif
@@ -311,6 +393,7 @@ s32 subDartsGetChallengeHighRank(void)
     }
     return rank;
 }
+
 #else
 INCLUDE_ASM(subDartsGetChallengeHighRank);
 #endif
@@ -396,7 +479,21 @@ u32 *gameDartsObject::Destroy()
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/22 words differ
+u32 *gameDartsObject::Destroy()
+{
+    this->~gameDartsObject();
+    if (this != nullptr)
+    {
+        return ((u32 *(*)(gameDartsObjectOwner *, gameDartsObject *))m_pOwner->pSlot->fnGetObject)(m_pOwner, this);
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(_ZN15gameDartsObject7DestroyEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN15gameDartsObject7GetDataEv);
@@ -517,7 +614,21 @@ u32 *gameDartsMembList::Destroy()
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/21 words differ
+u32 *gameDartsMembList::Destroy()
+{
+    this->~gameDartsMembList();
+    if (this != nullptr)
+    {
+        return ((u32 *(*)(gameDartsMembListOwner *, gameDartsMembList *))m_pOwner->pSlot->fnGetList)(m_pOwner, this);
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(_ZN17gameDartsMembList7DestroyEv);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN17gameDartsMembList7GetDataEv);
@@ -565,6 +676,7 @@ void subDartsWipeStartTaskCreate(s32 mode)
     pView->mode = mode;
     gfdTaskStartCore(nullptr, "DARTS_WIPE_START_TASK", 2, 0, 0, 0, (s32 (*)(gfdTask *, f32))subDartsWipeStartTaskUpdate, nullptr, (void (*)(gfdTask *))subDartsIrisTaskDestroy, pView, nullptr);
 }
+
 #else
 INCLUDE_ASM(subDartsWipeStartTaskCreate);
 #endif
@@ -667,6 +779,7 @@ gfdTask *subDartsWipeSetMode(s32 mode)
     }
     return pTask;
 }
+
 #else
 INCLUDE_ASM(subDartsWipeSetMode);
 #endif
@@ -691,7 +804,16 @@ s32 subDartsWipeFinished(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 subDartsWipeFinished(void)
+{
+    return gfdTaskFindByName("DARTS_WIPE_START") == nullptr;
+}
+#else
 INCLUDE_ASM(subDartsWipeFinished);
+#endif
+
 #endif
 
 #endif
@@ -724,11 +846,26 @@ gfdTask *subDartsWipeRequestEnd(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/12 words differ
+gfdTask *subDartsWipeRequestEnd(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("DARTS_WIPE_START");
+
+    if (pTask != nullptr)
+    {
+        ((subDartsIrisView *)pTask->workData)->unk0[0] = 4;
+    }
+    return pTask;
+}
+#else
 INCLUDE_ASM(subDartsWipeRequestEnd);
 #endif
 
 #endif
 
+#endif
+
 #ifdef NON_MATCHING
 // 2/16 words differ
 s32 subDartsWipeIsFinished(void)
@@ -767,6 +904,7 @@ s32 subDartsWipeIsFinished(void)
 
     return pTask == nullptr || ((subDartsIrisView *)pTask->workData)->timer >= 13.0f;
 }
+
 #else
 INCLUDE_ASM(subDartsWipeIsFinished);
 #endif

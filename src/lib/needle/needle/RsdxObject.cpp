@@ -87,7 +87,19 @@ u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/8 words differ
+u64 hh::needle::AtomicExchange64(u64 *target, u64 value)
+{
+    __builtin_arm_dmb(11);
+    u64 old = __atomic_exchange_n(target, value, __ATOMIC_RELAXED);
+    __builtin_arm_dmb(11);
+    return old;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle16AtomicExchange64EPmm);
+#endif
+
 #endif
 
 #endif
@@ -130,7 +142,16 @@ s32 hh::needle::AtomicExchange(u32 *pValue, s32 newValue)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/8 words differ
+s32 hh::needle::AtomicExchange(u32 *pValue, s32 newValue)
+{
+    return __atomic_exchange_n(pValue, static_cast<u32>(newValue), __ATOMIC_RELAXED);
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle14AtomicExchangeEPji);
+#endif
+
 #endif
 
 #endif
@@ -229,7 +250,25 @@ void hh::needle::ResourceReleaseRefCheck(needleResource *resource)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/20 words differ
+void hh::needle::ResourceReleaseRefCheck(needleResource *resource)
+{
+    u32 *pRef = reinterpret_cast<u32 *>(&resource->thread);
+    s32 prevRef = static_cast<s32>(__atomic_fetch_sub(pRef, 1, __ATOMIC_SEQ_CST));
+    if (prevRef == -1)
+    {
+        AssertRaise("D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Core/Resource/hhRsdxResource.cpp", 0x97, "Release2", "prevref < (prevref+1u)");
+    }
+    else if ((prevRef & 0x3FFFFFFF) == 1)
+    {
+        ResourceReleaseRecursive(reinterpret_cast<needleHandle *>(resource), prevRef);
+    }
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle23ResourceReleaseRefCheckEP18needleResource_tag);
+#endif
+
 #endif
 
 bool hh::needle::ObjectIsUnique(needleRefCounted *object)
@@ -248,7 +287,21 @@ u32 *hh::needle::TestAndSetFlagAt8(hh::needle::RsdxMemoryBlock *pBlock)
 }
 
 #else
+#ifdef NON_MATCHING
+// 7/11 words differ
+u32 *hh::needle::TestAndSetFlagAt8(hh::needle::RsdxMemoryBlock *pBlock)
+{
+    u32 *pFlags = &pBlock->m_Flags;
+    if ((*pFlags & 0x80000000) == 0)
+    {
+        return reinterpret_cast<u32 *>(AtomicOrMask(pFlags, 0x80000000));
+    }
+    return pFlags;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle17TestAndSetFlagAt8EPNS0_15RsdxMemoryBlockE);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -262,7 +315,20 @@ s64 hh::needle::TestAndSetFlagAt0(needleAtomicFlag *pFlag)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/12 words differ
+s64 hh::needle::TestAndSetFlagAt0(needleAtomicFlag *pFlag)
+{
+    if ((pFlag->flags & 0x40) == 0)
+    {
+        return AtomicOrMask(reinterpret_cast<u32 *>(&pFlag->unk0[8]), 0x40000000);
+    }
+    return reinterpret_cast<s64>(pFlag);
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle17TestAndSetFlagAt0EP20needleAtomicFlag_tag);
+#endif
+
 #endif
 
 s64 hh::needle::ResourceAddRef(needleResource *resource)

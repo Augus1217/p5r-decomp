@@ -4,6 +4,8 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "app/community/cmmCommunity.h"
 #include "app/event/evtCommand_2.h"
+#include "app/event/evtLetterBoxFade.h"
+#include "app/event/evtMisc.h"
 
 INCLUDE_ASM(evtArgReadInt16s);
 INCLUDE_ASM(evtArgWriteInt16s);
@@ -48,7 +50,19 @@ void evtNoopState(s64 arg)
 
 INCLUDE_ASM(evtArgResetZero);
 INCLUDE_ASM(evtArgReadStatusU16s);
-INCLUDE_ASM(evtMiscWriteWaitRecord);
+void evtMiscWriteWaitRecord(void *pBuffer, evtMiscWaitRecordTarget *pTarget, char bBigEndian)
+{
+    evtMiscTimedRecord *pRecord = (evtMiscTimedRecord *)pTarget->pRecord;
+    u32 index = 0;
+
+    evtMiscSetUInt32(pBuffer, &index, pRecord->timedId, bBigEndian);
+    evtMiscSetInt8(pBuffer, &index, pRecord->timedType);
+    evtMiscSetInt8(pBuffer, &index, pRecord->timedFlags);
+    evtMiscWriteInt16Swap(pBuffer, &index, pRecord->timedStart, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, (u16)pRecord->timedEnd, bBigEndian);
+    evtMiscSetUInt32(pBuffer, &index, (u16)pRecord->timedStep, bBigEndian);
+}
+
 INCLUDE_ASM(evtNoopZero);
 INCLUDE_ASM(evtCommunityStep);
 #ifdef NON_MATCHING

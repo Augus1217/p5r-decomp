@@ -4,8 +4,16 @@
 #include "app/system/shared/shdPrimitive.h"
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdRender_2.h"
+#include "target/core/src/graphics/gfdPrimitive.h"
 
-INCLUDE_ASM(btlResultRenderStringEx);
+void btlResultRenderStringEx(f32 a_fX, f32 a_fY, f32 a_fZ, u32 a_nColor, char a_style, s32 a_flag, char *a_str)
+{
+    if (a_str != NULL)
+    {
+        frFontDraw_SJIS(a_fX, a_fY, a_fZ, a_nColor, 0, a_style, a_str, a_flag, 0);
+    }
+}
+
 #ifdef NON_MATCHING
 // 31/38 words differ
 void btlResultRenderStringFrEx(s64 rgba, s64 style, s64 pstr, s64 flag, f32 x, f32 y, f64 z)
@@ -48,8 +56,24 @@ void btlResultRenderColorBoxEx(gfdRect *pRect, f32 fZ, u32 nColor)
     gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
     shdPrimRectangle2DCurrentPrio((gfdRGBA *)&color, pRect, 0, fZ);
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/28 words differ
+void btlResultRenderColorBoxEx(gfdRect *a_pRect, f32 a_fZ, s32 a_nColor)
+{
+    u32 color[2];
+    gfdRGBA *pColor = (gfdRGBA *)color;
+
+    color[0] = __builtin_bswap32(a_nColor);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
+    shdPrimRectangle2DCurrentPrio(pColor, a_pRect, 0, a_fZ);
+}
 #else
 INCLUDE_ASM(btlResultRenderColorBoxEx);
+#endif
+
 #endif
 
 #endif

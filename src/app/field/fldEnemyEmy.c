@@ -30,7 +30,23 @@ s32 fldEnemyCheckActionHit(fldMainWork_t *pWork, fldEnemyUnit *pEnemy)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/28 words differ
+s32 fldEnemyCheckActionHit(fldMainWork_t *pWork, fldEnemyUnit *pEnemy)
+{
+    if (!fldEmyMiscCheckActionHit(pWork, pEnemy, NULL)) {
+        return 0;
+    }
+    if (fldEmyMiscCheckPCtoEnemyRay((s64)pWork, (s64)&pWork->emyInfo.q[18], (s64)pEnemy, 55.0f, 55.0f) & 1) {
+        fldUnitResetMotionWork((fldUnitMotionWork *)pEnemy);
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldEnemyCheckActionHit);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -64,7 +80,37 @@ void fldEnemyUpdateAlertTimer(fldEnemySearchWork *pSearch, fldEnemySearchUnit *p
 }
 
 #else
+#ifdef NON_MATCHING
+// 1/40 words differ
+void fldEnemyUpdateAlertTimer(fldEnemySearchWork *pSearch, fldEnemySearchUnit *pUnit, f32 dt)
+{
+    f32 delay;
+    f32 timer;
+
+    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pSearch) & 1)) {
+        return;
+    }
+    if (fldEnemyCheckSearchFlag((fldEnemyStatus *)pUnit) & 1) {
+        return;
+    }
+    delay = pUnit->alertDelay;
+    if (delay == 0.0f) {
+        return;
+    }
+    timer = pUnit->alertTimer;
+    if (timer < delay) {
+        timer += dt;
+        pUnit->alertTimer = timer;
+    }
+    if (timer >= delay && !fldEnemyCheckPathValid((gfdTask *)pSearch->pPathTask) &&
+        !fldEmyBaseGreetActive((fldEmyBaseGreeter *)pSearch->pGreeter, pUnit->pTask)) {
+        fldEnemyRollNoticeFlag((fldEnemyAlertMapTask *)pSearch->pAlertTask, (fldEmyState *)pUnit);
+    }
+}
+#else
 INCLUDE_ASM(fldEnemyUpdateAlertTimer);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEnemyGetTransState);
@@ -117,7 +163,28 @@ s32 fldEnemyGetMotionId(fldEnemyMotionParam *pParam)
 }
 
 #else
+#ifdef NON_MATCHING
+// 21/44 words differ
+s32 fldEnemyGetMotionId(fldEnemyMotionParam *pParam)
+{
+    if (fldEnemyCheckStateIdle((fldEnemyStateOwner *)pParam) || fldEnemyCheckLinkState((fldEnemyStateOwner *)pParam)) {
+        if ((u32)((u16)pParam->motionId - 2) % 10 == 0) {
+            return -1;
+        }
+        return 1060;
+    }
+    if (fldEnemyCheckStateActive((fldEnemyStateOwner *)pParam)) {
+        return 2060;
+    }
+    if (!fldEnemyCheckStateHold((fldEnemyStateOwner *)pParam)) {
+        return -1;
+    }
+    return 2060;
+}
+#else
 INCLUDE_ASM(fldEnemyGetMotionId);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -132,6 +199,7 @@ f32 fldEnemyGetRouteRange(fldMainWork_t *pWork)
     }
     return (f32)*(u16 *)&pParam->unk0[offset];
 }
+
 #else
 INCLUDE_ASM(fldEnemyGetRouteRange);
 #endif
@@ -151,7 +219,30 @@ s32 fldEmyBaseCheckAlertState(s32 state)
 }
 
 #else
+#ifdef NON_MATCHING
+// 3/12 words differ
+s32 fldEmyBaseCheckAlertState(s32 state)
+{
+    bool bAlert;
+
+    switch (state) {
+    case 1:
+    case 2:
+    case 3:
+    case 8:
+    case 9:
+        bAlert = true;
+        break;
+    default:
+        bAlert = false;
+        break;
+    }
+    return bAlert;
+}
+#else
 INCLUDE_ASM(fldEmyBaseCheckAlertState);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -182,7 +273,36 @@ s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *pSelf, fldPCDPosQuery
 }
 
 #else
+#ifdef NON_MATCHING
+// 26/48 words differ
+s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *pSelf, fldPCDPosQuery *pQuery)
+{
+    fldUnit_t *pUnit = (fldUnit_t *)&pWork->emyInfo.q[2172];
+    u32 count;
+
+    for (count = 20; count != 0; count--, pUnit++) {
+        _VmathVector3 *pPos;
+        f32 dx;
+        f32 dy;
+        f32 dz;
+
+        if (pSelf == pUnit || !(fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit) & 1)) {
+            continue;
+        }
+        pPos = fldUnitGetSavePosition(pUnit);
+        dx = pPos->x - pQuery->posX;
+        dy = pPos->y - pQuery->posY;
+        dz = pPos->z - pQuery->posZ;
+        if (dx * dx + dy * dy + dz * dz < 6400.0f) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldEnemyCheckUnitNear);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldEmyMiscScaleByLevel);

@@ -6,9 +6,23 @@
 #include "app/event/evtWork.h"
 #include "app/event/evtArg.h"
 #include "app/event/evtCommand_2.h"
+#include "app/event/evtCommandAnim.h"
 
 INCLUDE_ASM(evtFileCommandReadSlotParam);
-INCLUDE_ASM(evtMiscWriteMoveTarget);
+void evtMiscWriteMoveTarget(void *pBuffer, evtMiscMoveTargetParam *pParam, u8 endianType)
+{
+    evtMiscMoveRecord *pRecord = pParam->pRecord;
+    u32 index = 0;
+
+    evtMiscSetUInt32(pBuffer, &index, pRecord->moveId, endianType);
+    evtMiscSetInt8(pBuffer, &index, pRecord->moveMode);
+    evtMiscSetInt8(pBuffer, &index, pRecord->moveSub);
+    evtMiscSetInt8(pBuffer, &index, pRecord->moveCount);
+    evtMiscSetInt8(pBuffer, &index, pRecord->moveFlags);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->moveTime, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->moveValue, endianType);
+}
+
 INCLUDE_ASM(evtFileCreateModelTask);
 #ifdef NON_MATCHING
 // 2/14 words differ
@@ -19,7 +33,16 @@ bool evtFileCheckModelTaskExist(evtFileCheckModelArg *pFileCheckModelArg)
 }
 
 #else
-INCLUDE_ASM(evtFileCheckModelTaskExist);
+bool evtFileCheckModelTaskExist(evtFileCheckModelArg *pArg)
+{
+    gfdTask *task = gfdTaskFindByUID(pArg->pState->taskUid);
+
+    if (task != NULL && gfdTaskExist(task)) {
+        return false;
+    }
+    return true;
+}
+
 #endif
 
 INCLUDE_ASM(evtFileResetModelTask);
@@ -55,7 +78,20 @@ void evtFileCommandWriteFloatParam(void *pBuffer, evtFloatWriteParam *pFloatWrit
 INCLUDE_ASM(evtFileAlertEffUpdate);
 INCLUDE_ASM(evtFileCommandResetFlagParam);
 INCLUDE_ASM(evtFileCommandReadFlagParam);
-INCLUDE_ASM(evtMiscWriteGameRecord);
+void evtMiscWriteGameRecord(void *pBuffer, evtMiscGameRecordParam *pParam, u8 endianType)
+{
+    evtMiscMoveRecord *pRecord = pParam->pRecord;
+    u32 index = 0;
+
+    evtMiscSetUInt32(pBuffer, &index, pRecord->moveId, endianType);
+    evtMiscSetInt8(pBuffer, &index, pRecord->moveMode);
+    evtMiscSetInt8(pBuffer, &index, pRecord->moveSub);
+    evtMiscSetInt8(pBuffer, &index, pRecord->moveCount);
+    evtMiscSetInt8(pBuffer, &index, pRecord->moveFlags);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->moveTime, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pRecord->moveValue, endianType);
+}
+
 INCLUDE_ASM(evtFileUpdateSlotList);
 void evtFileCommandResetIdParam(s64 a0, evtCmdWork * pWork)
 {

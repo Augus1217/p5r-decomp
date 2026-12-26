@@ -28,7 +28,24 @@ void fldCrowdUnitSetMoveSpd(fldCrowdUnitNpc *pNpc, f32 speed)
 }
 
 #else
+#ifdef NON_MATCHING
+// 9/16 words differ
+void fldCrowdUnitSetMoveSpd(fldCrowdUnitNpc *pNpc, f32 speed)
+{
+    if (pNpc != NULL)
+    {
+        f32 scale = 0.0f;
+        if (speed >= 0.0f)
+        {
+            scale = (10.0f < speed ? 10.0f : speed) * 1.2f;
+        }
+        pNpc->pExtra->npcScale = scale;
+    }
+}
+#else
 INCLUDE_ASM(fldCrowdUnitSetMoveSpd);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldCrowdUnitSetElemValue);
@@ -58,7 +75,21 @@ void fldCrowdUnitSetBbEffectVisible(fldResrcRecord_t *pRecord, bool visible)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/12 words differ
+void fldCrowdUnitSetBbEffectVisible(fldResrcRecord_t *pRecord, bool bVisible)
+{
+    if (pRecord != NULL)
+    {
+        fldResrcEntry *pEntry = pRecord->pEntry;
+        u32 flag = bVisible ? 0 : 0x800;
+        pEntry->flags = (u32)pEntry->flags & 0xFFFFF7FF | flag;
+    }
+}
+#else
 INCLUDE_ASM(fldCrowdUnitSetBbEffectVisible);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -78,7 +109,20 @@ void fldSetFilterEnable(fldDngFilter *pFilter, bool enable)
 }
 
 #else
+#ifdef NON_MATCHING
+// 5/12 words differ
+void fldSetFilterEnable(fldDngFilter *pFilter, bool bEnable)
+{
+    if (pFilter != NULL)
+    {
+        u32 flag = bEnable ? 0 : 0x1000;
+        pFilter->pEntry->flags = (u32)pFilter->pEntry->flags & 0xFFFFEFFF | flag;
+    }
+}
+#else
 INCLUDE_ASM(fldSetFilterEnable);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldCrowdUnitSetPathWait);
@@ -115,4 +159,6 @@ void sub_AA2600(fldResrcRecord_t *record)
     record->pEntry->flags |= 0x20;
 }
 
-INCLUDE_ASM(fldCrowdUnitSetMessage);
+void fldCrowdUnitSetMessage()
+{
+}

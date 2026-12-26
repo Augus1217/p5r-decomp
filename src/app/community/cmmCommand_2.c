@@ -90,4 +90,7 @@ s64 fldScript_EVT_FAST_PROC_END_SYNC(void)
     return (evtSoundSkipFastSync() & 1) == 0;
 }
 
-INCLUDE_ASM(evtFileIsAsyncDisabled);
+s32 evtFileIsAsyncDisabled()
+{
+    return 0;
+}

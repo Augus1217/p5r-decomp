@@ -61,9 +61,32 @@ INCLUDE_ASM(appSaveDataUiSetSlotQuad);
 INCLUDE_ASM(appSaveDataUiSaveStart);
 INCLUDE_ASM(appSaveDataUiSaveUpdate);
 INCLUDE_ASM(saveRelease);
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 appMenuDialogIsDone(appMenuDialog *pDialog)
+{
+    return (pDialog->pState->flags & 2) != 0;
+}
+#else
 INCLUDE_ASM(appMenuDialogIsDone);
-INCLUDE_ASM(appMenuDialogGetResult);
-INCLUDE_ASM(appMenuDialogSetConsumed);
+#endif
+
+s32 appMenuDialogGetResult(appMenuDialog *pDialog)
+{
+    appMenuDialogData *pState = pDialog->pState;
+
+    if (pState->flags & 2)
+    {
+        return pState->result;
+    }
+    return 0;
+}
+
+void appMenuDialogSetConsumed(appMenuDialog *pDialog)
+{
+    pDialog->pState->flags |= 0x100;
+}
+
 void appMemoryCardSetCursor(appMemoryCardCursorOwner *pOwner, s32 cursor)
 {
     appMemoryCardCursorState *pState = pOwner->pState;
@@ -76,9 +99,32 @@ INCLUDE_ASM(appMemoryCardSetPage);
 INCLUDE_ASM(appSaveDataUiLoadStart);
 INCLUDE_ASM(appSaveDataUiLoadUpdate);
 INCLUDE_ASM(loadRelease);
+#ifdef NON_MATCHING
+// 1/4 words differ
+s32 appTitleLoadIsDone(appTitleLoad *pLoad)
+{
+    return (pLoad->pState->flags & 2) != 0;
+}
+#else
 INCLUDE_ASM(appTitleLoadIsDone);
-INCLUDE_ASM(appTitleLoadGetResult);
-INCLUDE_ASM(appTitleLoadSetConsumed);
+#endif
+
+s32 appTitleLoadGetResult(appTitleLoad *pLoad)
+{
+    appTitleLoadData *pState = pLoad->pState;
+
+    if (pState->flags & 2)
+    {
+        return pState->result;
+    }
+    return 0;
+}
+
+void appTitleLoadSetConsumed(appTitleLoad *pLoad)
+{
+    pLoad->pState->flags |= 0x100;
+}
+
 void appMemoryCardSetTitleCursor(appMemoryCardTitleCursorOwner *pOwner, s32 cursor)
 {
     appMemoryCardTitleCursorState *pState = pOwner->pState;

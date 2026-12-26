@@ -7,9 +7,24 @@
 #include "app/field/fldMain.h"
 #include "app/utility/utlTableInfo.h"
 
-INCLUDE_ASM(royalBilliardsInit);
+void royalBilliardsInit(s32, s32)
+{
+}
+
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 fclBilliardsResultIsEnded(void)
+{
+    return gfdTaskFindByName("BILLIARDS_EVALUATION_START") == nullptr;
+}
+#else
 INCLUDE_ASM(fclBilliardsResultIsEnded);
-INCLUDE_ASM(royalBilliardsUpdate);
+#endif
+
+void royalBilliardsUpdate(s32)
+{
+}
+
 #ifdef NON_MATCHING
 // 2/9 words differ
 s32 fclBilliardsMainIsEnded(void)
@@ -18,7 +33,16 @@ s32 fclBilliardsMainIsEnded(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 2/12 words differ
+s32 fclBilliardsMainIsEnded(void)
+{
+    return gfdTaskFindByName("BILLIARDS_MAIN_TASK") == nullptr;
+}
+#else
 INCLUDE_ASM(fclBilliardsMainIsEnded);
+#endif
+
 #endif
 
 INCLUDE_ASM(royalBilliardsEnd);
@@ -85,8 +109,31 @@ s32 fclTecRankCheckEnd(void)
     cldDateDrawDisp(0);
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/26 words differ
+s32 fclTecRankCheckEnd(void)
+{
+    if (gfdTaskFindByName("BILLIARDS_TEC_RANK_START") != nullptr)
+    {
+        return 0;
+    }
+    datSetFlag(153, 0);
+    if (!(evtFileIsGameTaskReady() & 1))
+    {
+        cldDateDrawDisp(0);
+    }
+    else
+    {
+        datSetFlag(0x500000E3, 0);
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM(fclTecRankCheckEnd);
+#endif
+
 #endif
 
 #endif
@@ -138,7 +185,38 @@ gameCrossWord::~gameCrossWord()
     }
 }
 
-INCLUDE_ASM(fldRefCountedArrayRelease);
+u32 *fldRefCountedArrayRelease(u32 **ppRefs)
+{
+    utlRefCounted2 **ppSlots = (utlRefCounted2 **)ppRefs;
+
+    for (s32 i = 19; i > 0; i--)
+    {
+        if (ppSlots[i] != nullptr)
+        {
+            utlRefCountedRelease(ppSlots[i]);
+        }
+    }
+    if (ppSlots[0] != nullptr)
+    {
+        return utlRefCountedRelease(ppSlots[0]);
+    }
+    return nullptr;
+}
+
+#ifdef NON_MATCHING
+// 4/428 words differ
+u32 *gameCrossWord::Destroy()
+{
+    this->~gameCrossWord();
+    if (this != nullptr)
+    {
+        return ((u32 * (*)(gameCrossWordOwner *, gameCrossWord *)) m_pOwner->pSlot->pOwner)(m_pOwner, this);
+    }
+    return nullptr;
+}
+#else
 INCLUDE_ASM(_ZN13gameCrossWord7DestroyEv);
+#endif
+
 INCLUDE_ASM(subCrossWordArgSetup);
 INCLUDE_ASM(sprObjectReleaseRefs);

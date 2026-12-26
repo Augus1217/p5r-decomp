@@ -29,8 +29,21 @@ void gfdDevCmdExecSetBlendFunc(gfdBlendFuncCmd *pCmd)
     gfdDevRenderStateSetBlendFunc(pState, pEntry->srcRgb, pEntry->dstRgb, pEntry->srcAlpha, pEntry->dstAlpha);
     pCmd->pEntry++;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/20 words differ
+void gfdDevCmdExecSetBlendFunc(gfdBlendFuncCmd *pCmd)
+{
+    gfdBlendFuncEntry *pEntry = pCmd->pEntry;
+    gfdDevBlendFuncState *pState = (gfdDevBlendFuncState *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB;
+    gfdDevRenderStateSetBlendFunc(pState, pEntry->srcRgb, pEntry->dstRgb, pEntry->srcAlpha, pEntry->dstAlpha);
+    pCmd->pEntry++;
+}
 #else
 INCLUDE_ASM(gfdDevCmdExecSetBlendFunc);
+#endif
+
 #endif
 
 #ifdef NON_MATCHING
@@ -42,8 +55,20 @@ void gfdDevCmdExecSetBlendOp(gfdBlendOpCmd *pCmd)
     gfdDevRenderStateSetBlendOp(pState, pEntry->src, pEntry->dst);
     pCmd->pEntry++;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/20 words differ
+void gfdDevCmdExecSetBlendOp(gfdBlendOpCmd *pCmd)
+{
+    gfdBlendOpEntry *pEntry = pCmd->pEntry;
+    gfdDevRenderStateSetBlendOp((gfdDevBlendOpState *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB, pEntry->src, pEntry->dst);
+    pCmd->pEntry++;
+}
 #else
 INCLUDE_ASM(gfdDevCmdExecSetBlendOp);
+#endif
+
 #endif
 
 void gfdDevCmdExecSetBlendMode(gfdBlendModeCmd *pCmd)
@@ -75,8 +100,23 @@ void gfdDevCmdExecSetStencilFunc(gfdStencilFuncCmd *pCmd)
     gfdDevRenderStateSetStencilRef((gfdDevStencilRefState *)pState, pParam->ref, pParam->readMask, pParam->writeMask, 1);
     pCmd->pParam++;
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/28 words differ
+void gfdDevCmdExecSetStencilFunc(gfdStencilFuncCmd *pCmd)
+{
+    gfdDevStencilFuncState *pState = (gfdDevStencilFuncState *)gfdDevCmdDeviceTable->gfdDevicePostEffectWorkBufferB;
+    gfdStencilFuncParam *pParam = pCmd->pParam;
+    s32 func = pParam->func;
+    gfdDevRenderStateSetStencilFunc(pState, func, func);
+    gfdDevRenderStateSetStencilRef((gfdDevStencilRefState *)pState, pParam->ref, pParam->readMask, pParam->writeMask, 1);
+    pCmd->pParam++;
+}
 #else
 INCLUDE_ASM(gfdDevCmdExecSetStencilFunc);
+#endif
+
 #endif
 
 INCLUDE_ASM(gfdDevCmdExecSetCullMode);
