@@ -14,8 +14,6 @@ s32 shdSyncFileRead(SHDFILE *a0)
 
 INCLUDE_ASM(shdFileFree);
 INCLUDE_ASM(itfMesManagerGetFileData);
-#ifdef NON_MATCHING
-// 1/19 words differ
 s32 itfMesManagerGetFileSize(SHDFILE *a0)
 {
     s32 size;
@@ -27,6 +25,3 @@ s32 itfMesManagerGetFileSize(SHDFILE *a0)
     cnvPostoPtrPakFile((soundRoyalCardPakFile *)a0->pFile, 0, (s64)&size);
     return size;
 }
-#else
-INCLUDE_ASM(itfMesManagerGetFileSize);
-#endif

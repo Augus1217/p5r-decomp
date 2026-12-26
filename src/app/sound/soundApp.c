@@ -236,16 +236,11 @@ void soundAppPlayerRelease(u32 a0)
     }
 }
 
-#ifdef NON_MATCHING
-// 9/9 words differ
 bool soundAppCheckCueGroup2(s32 groupId, u32 cueId)
 {
     return chkCueIDSndMng(2, groupId, cueId);
 }
 
-#else
-INCLUDE_ASM(soundAppCheckCueGroup2);
-#endif
 
 INCLUDE_ASM(soundAppPlayerPlaySingle);
 INCLUDE_ASM(soundAppPlayerPlay);

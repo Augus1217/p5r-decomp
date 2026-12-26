@@ -448,8 +448,6 @@ void gameMovieArgFree(gameMovieArg_t *a0)
     gfdMemFree(a0);
 }
 
-#ifdef NON_MATCHING
-// 1/76 words differ
 s32 fadeLoadTextures(sprTexLoad *a0)
 {
     s32 prepared;
@@ -493,9 +491,6 @@ s32 fadeLoadTextures(sprTexLoad *a0)
     a0->flags |= 1;
     return 1;
 }
-#else
-INCLUDE_ASM(fadeLoadTextures);
-#endif
 
 INCLUDE_ASM(fadeGetTextureSlot);
 #ifdef NON_MATCHING
