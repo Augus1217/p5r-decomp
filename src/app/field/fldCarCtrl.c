@@ -77,13 +77,13 @@ void freePathCarResrc(fldCarCtrlResrcUnit *pUnit, fldCarCtrlRequest *pRequest, f
     }
     fldCarCtrlSlotRef *pRef = pSlot->pRef;
     if (pRef) {
-        gfdMesh *pMesh = appResrcGetMesh((appResrcUnit *)pRef->pUnit);
+        gfdMesh *pMesh = appResrcGetMesh(pRef->pUnit);
         if (pMesh) {
             fldCarCtrlSetBodyColor(pMesh);
         }
         fldCarCtrlSlotRef *pLink = pSlot->pRef;
         pLink->unk0[1] = 0;
-        gfdMeshSetVisible(appResrcGetMesh((appResrcUnit *)pLink->pUnit), 0);
+        gfdMeshSetVisible(appResrcGetMesh(pLink->pUnit), 0);
         appResrcLightSetEnable((appResrcLightOwner *)pLink->pUnit, 0);
     }
     fldCarCtrlSlotEntry *pEntry = pSlot->pEntry;

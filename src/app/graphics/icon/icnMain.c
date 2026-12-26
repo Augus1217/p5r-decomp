@@ -76,7 +76,7 @@ INCLUDE_ASM(icnInitReadStartTask);
 
 #ifdef NON_MATCHING
 // 5/12 words differ
-s32 icnInitReadUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime)
+s64 icnInitReadUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime)
 {
     gfdTask *pTask = gfdTaskFindByUID(s_ManagerUID__icnMain);
 

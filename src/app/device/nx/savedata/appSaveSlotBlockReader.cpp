@@ -8,7 +8,7 @@ INCLUDE_ASM(_ZN22appSaveSlotBlockReader9ReadBlockEv);
 INCLUDE_ASM(_ZN22appSaveSlotBlockReader9LoadBlockEv);
 bool appSaveSlotBlockReader::Finish()
 {
-    appSaveBlockData *pData = (appSaveBlockData *)m_pBuffer;
+    appSaveBlockData *pData = m_pBuffer;
     if (pData == nullptr)
     {
         return false;

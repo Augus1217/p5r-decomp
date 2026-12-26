@@ -209,8 +209,7 @@ bool cmpCheckMemoryCardReady(gfdTask *task)
 // 6/6 words differ
 s32 cmpNop(void)
 {
-    cmpNopReturn();
-    return 0;
+    return cmpNopReturn(0);
 }
 
 #else
@@ -218,8 +217,7 @@ s32 cmpNop(void)
 // 7/28 words differ
 s32 cmpNop(void)
 {
-    cmpNopReturn();
-    return 0;
+    return cmpNopReturn(0);
 }
 
 #else
@@ -227,8 +225,7 @@ s32 cmpNop(void)
 // 7/28 words differ
 s32 cmpNop(void)
 {
-    cmpNopReturn();
-    return 0;
+    return cmpNopReturn(0);
 }
 #else
 INCLUDE_ASM(cmpNop);

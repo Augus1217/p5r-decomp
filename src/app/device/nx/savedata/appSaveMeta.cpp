@@ -8,7 +8,7 @@ INCLUDE_ASM(_ZN11appSaveMeta4LoadEv);
 INCLUDE_ASM(_ZN11appSaveMeta4SaveEv);
 bool appSaveMeta::SwapEndian()
 {
-    u32 *data = reinterpret_cast<u32 *>(m_pBuffer);
+    u32 *data = m_pBuffer;
     if (data != nullptr)
     {
         gameSaveSystemExtSwap(data);

@@ -2083,7 +2083,7 @@ INCLUDE_ASM(fldEmyMiscCheckPCVisible);
 INCLUDE_ASM(fldEmyMiscCheckPCtoEnemyRay);
 #ifdef NON_MATCHING
 // 2/28 words differ
-s32 fldEmyMiscCheckLinePath_0(fldMainWork_t *work, _VmathVector3 *pStart, _VmathVector3 *pEnd)
+bool fldEmyMiscCheckLinePath_0(fldMainWork_t *work, _VmathVector3 *pStart, _VmathVector3 *pEnd)
 {
     _VmathVector3 pSPos;
     _VmathVector3 pEPos;

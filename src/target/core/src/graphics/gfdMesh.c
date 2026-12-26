@@ -818,9 +818,9 @@ void gfdMeshAnimationLoadInside(gfdMesh *pMesh, void *pData, u32 size, u32 mode)
     params[1] = size;
     pStream = gfdStreamOpen(3, 1, (u64 *)params);
     gfdStreamReadChunkHeader(pStream, header);
-    pController = (gfdAnimController *)gfdMeshCreateAnimInterpolator((s64)pStream);
+    pController = gfdMeshCreateAnimInterpolator(pStream);
     gfdStreamClose(pStream);
-    gfdMeshLinkAnimations((s64)pMesh, pController);
+    gfdMeshLinkAnimations(pMesh, pController);
     gfdMeshUpdateAnimController((gfdMeshAnimWork *)pMesh, pController, mode);
     gfdAnimControllerRelease(pController);
 }
@@ -843,7 +843,7 @@ void gfdMeshAnimationApplyStream(gfdMeshAnimationStreamArgs *pArgs)
     params[1] = size;
     pStream = gfdStreamOpen(3, 1, (u64 *)params);
     gfdStreamReadChunkHeader(pStream, header);
-    pController = (gfdAnimController *)gfdMeshCreateAnimInterpolator((s64)pStream);
+    pController = gfdMeshCreateAnimInterpolator(pStream);
     gfdStreamClose(pStream);
     gfdMeshLinkAnimations((s64)pTarget, pController);
     gfdMeshUpdateAnimController((gfdMeshAnimWork *)pTarget, pController, mode);

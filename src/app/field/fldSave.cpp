@@ -625,7 +625,7 @@ void cldSetGameLoadFlag(bool flag)
 void gameDataLoadSetup(void)
 {
     appCaptureLockUpdate();
-    campGetLoadStatus();
+    campGetLoadStatus(0);
     cmpConfigInitFlagSet();
     cldGameLoadFlag = 1;
     cldWantedSetAlertValue(j_fldLocalGetAlertValue_1());

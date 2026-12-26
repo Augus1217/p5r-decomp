@@ -33,7 +33,7 @@ s32 fldPanelMapReadSync(gfdTask *pTask)
 INCLUDE_ASM(fldPanelMapMaskFadeStartEx);
 #ifdef NON_MATCHING
 // 3/5 words differ
-bool fldPanelMapIsIdle(fldPanelMap *pMap)
+u32 fldPanelMapIsIdle(fldPanelMap *pMap)
 {
     return (pMap->pRecord->flags & 1) ^ 1;
 }
@@ -41,7 +41,7 @@ bool fldPanelMapIsIdle(fldPanelMap *pMap)
 #else
 #ifdef NON_MATCHING
 // 3/8 words differ
-bool fldPanelMapIsIdle(fldPanelMap *pMap)
+u32 fldPanelMapIsIdle(fldPanelMap *pMap)
 {
     s32 flags = pMap->pRecord->flags;
     return (bool)(~flags & 1);
@@ -50,7 +50,7 @@ bool fldPanelMapIsIdle(fldPanelMap *pMap)
 #else
 #ifdef NON_MATCHING
 // 3/8 words differ
-bool fldPanelMapIsIdle(fldPanelMap *pMap)
+u32 fldPanelMapIsIdle(fldPanelMap *pMap)
 {
     s32 flags = pMap->pRecord->flags;
     return !(flags & 1);

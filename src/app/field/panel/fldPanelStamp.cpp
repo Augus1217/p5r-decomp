@@ -84,14 +84,13 @@ appData::~appData()
 
 #ifdef NON_MATCHING
 // 4/27 words differ
-u32 *appData::Delete()
+void appData::Delete()
 {
     this->~appData();
     if (this != nullptr)
     {
-        return ((u32 *(*)(appDataOwner *, appData *))m_pOwner->pSlot->pCallback)(m_pOwner, this);
+        ((void (*)(appDataOwner *, appData *))m_pOwner->pSlot->pCallback)(m_pOwner, this);
     }
-    return nullptr;
 }
 #else
 INCLUDE_ASM(_ZN7appData6DeleteEv);

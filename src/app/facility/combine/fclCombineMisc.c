@@ -181,7 +181,7 @@ datPersonaWork *fclCmbMiscFindReadyPersona(void)
     do
     {
         pWork = datPersonaStockGetWorkFromIndex(1, i);
-        if (fclDrawVelvetBGSync((_fclDrawVelvetBGWork_t *)pWork))
+        if (fclDrawVelvetBGSync(pWork))
         {
             return pWork;
         }

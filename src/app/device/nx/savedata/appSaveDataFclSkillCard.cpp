@@ -13,7 +13,7 @@ bool appSaveDataFclSkillCard::Store()
         s32 id = m_Id;
         if (id != 0)
         {
-            u8 *end = (u8 *)datGlobalFclSkillCardStore(45, id, buf);
+            u8 *end = datGlobalFclSkillCardStore(45, id, buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= (u64)GetSize())
@@ -34,7 +34,7 @@ bool appSaveDataFclSkillCard::Load()
         s32 id = m_Id;
         if (id != 0)
         {
-            u8 *end = (u8 *)datGlobalFclSkillCardLoad(45, id, buf);
+            u8 *end = datGlobalFclSkillCardLoad(45, id, buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= (u64)GetSize())

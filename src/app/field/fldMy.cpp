@@ -159,40 +159,37 @@ fldScrPuzzleObject::~fldScrPuzzleObject()
 
 #ifdef NON_MATCHING
 // 3/17 words differ
-u32 *fldObjDelete(fldScrPuzzleObject *pObj)
+void fldObjDelete(fldScrPuzzleObject *pObj)
 {
     pObj->~fldScrPuzzleObject();
     if (pObj)
     {
-        return ((u32 * (*)(fldObjFieldsHandle *, fldScrPuzzleObject *)) pObj->m_pHandle->pSlot->pCallback)(pObj->m_pHandle, pObj);
+        ((void (*)(fldObjFieldsHandle *, fldScrPuzzleObject *)) pObj->m_pHandle->pSlot->pCallback)(pObj->m_pHandle, pObj);
     }
-    return nullptr;
 }
 
 #else
 #ifdef NON_MATCHING
 // 4/596 words differ
-u32 *fldObjDelete(fldScrPuzzleObject *pObj)
+void fldObjDelete(fldScrPuzzleObject *pObj)
 {
     pObj->~fldScrPuzzleObject();
     if (pObj)
     {
-        return ((u32 * (*)(fldObjFieldsHandle *, fldScrPuzzleObject *)) pObj->m_pHandle->pSlot->pCallback)(pObj->m_pHandle, pObj);
+        ((void (*)(fldObjFieldsHandle *, fldScrPuzzleObject *)) pObj->m_pHandle->pSlot->pCallback)(pObj->m_pHandle, pObj);
     }
-    return nullptr;
 }
 
 #else
 #ifdef NON_MATCHING
 // 4/596 words differ
-u32 *fldObjDelete(fldScrPuzzleObject *pObj)
+void fldObjDelete(fldScrPuzzleObject *pObj)
 {
     pObj->~fldScrPuzzleObject();
     if (pObj)
     {
-        return ((u32 * (*)(fldObjFieldsHandle *, fldScrPuzzleObject *)) pObj->m_pHandle->pSlot->pCallback)(pObj->m_pHandle, pObj);
+        ((void (*)(fldObjFieldsHandle *, fldScrPuzzleObject *)) pObj->m_pHandle->pSlot->pCallback)(pObj->m_pHandle, pObj);
     }
-    return nullptr;
 }
 #else
 INCLUDE_ASM(fldObjDelete);

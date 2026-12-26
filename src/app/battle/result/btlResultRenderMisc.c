@@ -16,16 +16,16 @@ void btlResultRenderStringEx(f32 a_fX, f32 a_fY, f32 a_fZ, u32 a_nColor, char a_
 
 #ifdef NON_MATCHING
 // 31/38 words differ
-void btlResultRenderStringFrEx(s64 rgba, s64 style, s64 pstr, s64 flag, f32 x, f32 y, f64 z)
+void btlResultRenderStringFrEx(u32 color, char style, s32 flag, char *pStr, f32 x, f32 y, f32 z)
 {
     f32 scale;
 
-    if (pstr == 0)
+    if (pStr == NULL)
     {
         return;
     }
     scale = btlResultGetStringScale();
-    frFontDrawEx(x * scale, y * btlResultGetStringScale(), (f32)z, (u32)rgba, 0, (char)style, (char *)pstr, (s32)flag, 0);
+    frFontDrawEx(x * scale, y * btlResultGetStringScale(), z, color, 0, style, pStr, flag, 0);
 }
 
 #else

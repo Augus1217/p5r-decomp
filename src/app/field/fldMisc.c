@@ -1886,14 +1886,6 @@ INCLUDE_ASM(fldSetSlotActive);
 
 #endif
 
-typedef struct fldMiscAlertEffParam_tag
-{
-    u8 unk0[44];
-    s32 field_2c;
-    u8 unk30[24];
-    s16 flags;
-} fldMiscAlertEffParam;
-
 void fldAlertEffEnd(gfdTask *id)
 {
     fldMiscAlertEffParam *pParam = id->workData;
@@ -1901,7 +1893,7 @@ void fldAlertEffEnd(gfdTask *id)
 
     if ((flags & 1) == 0)
     {
-        pParam->field_2c = 0;
+        *(s32 *)&pParam->unk0[44] = 0;
         pParam->flags = flags | 1;
     }
 }

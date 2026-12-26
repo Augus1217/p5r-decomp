@@ -201,7 +201,7 @@ f32 gfdDeviceGetFade(void)
 
 #ifdef NON_MATCHING
 // 2/4 words differ
-f64 gfdDeviceGetTimeScale(void)
+f32 gfdDeviceGetTimeScale(void)
 {
     return fldDeviceTimeScale;
 }

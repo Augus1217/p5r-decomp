@@ -91,13 +91,6 @@ INCLUDE_ASM(itfChatBubbleUpdateRear);
 INCLUDE_ASM(itfChatUpdateBubbles);
 INCLUDE_ASM(itfChatMessageUpdate);
 INCLUDE_ASM(itfChatMessageCreate);
-struct itfChatDrawWork_tag
-{
-    u8 unk0[480];
-    s64 pListHead;
-    s64 pListTail;
-};
-
 void itfChatClear(itfChat_s *pChat)
 {
     itfChatDrawWork *pLayout;
@@ -105,7 +98,7 @@ void itfChatClear(itfChat_s *pChat)
     list_deleteAll_0((ilist_s *)pChat->plist);
     list_deleteAll_0((ilist_s *)pChat->pResourceList);
     if (gfdTaskExist((gfdTask *)pChat->drawProcess)) {
-        pLayout = static_cast<itfChatDrawWork *>(pChat->drawProcess->workData);
+        pLayout = pChat->drawProcess->pLayout;
         pLayout->pListHead = 0;
         pLayout->pListTail = 0;
     }

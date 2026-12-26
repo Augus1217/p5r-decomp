@@ -1029,8 +1029,8 @@ void fldCameraResetTargetPos(gfdTask *id)
 
     if (pWork->pNode != 0)
     {
-        j_gfdNodeEvaluateTransformHierarchy((gfdNode *)pWork->pNode);
-        fldMatrix4GetPos((_VmathVector3 *)&pWork->worldPosX, gfdNodeGetWorldTransform((gfdNode *)pWork->pNode));
+        j_gfdNodeEvaluateTransformHierarchy(pWork->pNode);
+        fldMatrix4GetPos((_VmathVector3 *)&pWork->worldPosX, gfdNodeGetWorldTransform(pWork->pNode));
         s32 posX = pWork->worldPosX;
         s32 posY = (s32)pWork->worldPosY;
         s32 posZ = pWork->worldPosZ;

@@ -56,7 +56,7 @@ void fldMissionAcceSlideUpdate(fldMissionAcceSlide *pSlide, f32 dt)
             goto advance;
         }
     } else {
-        pSlide->slidePos = fldMissionAcceOrderFindKey((fldMissionAcceOrder *)pSlide->pOrder, frame, found);
+        pSlide->slidePos = fldMissionAcceOrderFindKey(pSlide->pOrder, frame, found);
         if (found[0] == 0) {
             goto advance;
         }

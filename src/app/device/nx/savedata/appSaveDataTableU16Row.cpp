@@ -8,7 +8,7 @@ INCLUDE_ASM(_ZN22appSaveDataTableU16Row9CheckReadEv);
 INCLUDE_ASM(_ZN22appSaveDataTableU16Row10CheckWriteEv);
 bool appSaveDataTableU16Row::Finish()
 {
-    datTableU16Row *pRow = reinterpret_cast<datTableU16Row *>(m_pBuffer);
+    datTableU16Row *pRow = m_pBuffer;
     if (pRow != nullptr)
     {
         gameSaveTableSwap(pRow);
