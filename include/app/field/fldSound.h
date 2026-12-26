@@ -38,7 +38,7 @@ void fldSoundStop_0(void);
 void fldSoundSetPause(bool pause);
 void fldSoundPlayVoiceIfIdle(u32 cueId);
 void fldSoundPlaySubVoiceIfIdle(u32 cueId);
-s64 fldIdGetLookupValue(s64 id);
+s32 fldIdGetLookupValue(s32 id);
 void fldSoundNoop(void);
 extern fldSoundState_t fldSoundState HIDDEN;
 #ifdef __cplusplus

@@ -135,7 +135,7 @@ typedef struct fldMiscAlertEffParam_tag
     u8 unk0[52]; ///< 0x0
     f32 scaleX; ///< 0x34
     f32 field_38; ///< 0x38
-    s32 scale; ///< 0x3C
+    f32 scale; ///< 0x3C
     u8 unk40[8]; ///< 0x40
     s16 flags; ///< 0x48
     u8 unk4a[6]; ///< 0x4A
@@ -499,7 +499,7 @@ long double fldMiscGetEulerPitch(_VmathVector3 *a0);
 f32 fldMiscGetEulerY(_VmathQuat *pQuat);
 long double fldMiscGetEulerYaw(_VmathVector3 *a0, long double a1);
 f32 fldMiscGetEulerZ(_VmathQuat *pQuat);
-s64 fldMiscGetEulerRoll(_VmathVector3 *a0, _VmathVector3 *a1);
+f32 fldMiscGetEulerRoll(_VmathVector3 *pAxis, _VmathVector3 *pFwd);
 f32 fldMiscAdjustDeg180(f32 a1);
 f32 fldCalcRateLinear(f32 prog, f32 start, f32 end);
 f32 fldCalcRateAcc(f32 prog, f32 start, f32 end);
@@ -546,7 +546,7 @@ void *fldReqExistFileRead(char *pFileName);
 f32 fldCalcSplineScalar(fldSplineCtrl *ctrl, f32 t);
 f32 *fldCalcSplineVec(fldPoint3 *a0, fldMiscPointResult *a1, fldMiscTransform *a2, f32 a3);
 s32 fldGetBitONCount(u32 x);
-s64 fldMiscGetRandom(s64 a1);
+s32 fldMiscGetRandom(s32 range);
 f32 fldMiscRandFloat(f32 a1);
 gfdTask *fldAlertEffStart(gfdTask *parent);
 s64 fldAlertEffUpdate(gfdTask *id, f32 deltaTime) HIDDEN;

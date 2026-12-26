@@ -866,7 +866,7 @@ extern "C" {
 #endif
 void fldPanelInitSelectButton(void);
 gfdTask *fldPanelCreate(gfdTask *parent);
-s64 fldPanelUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+s32 fldPanelUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
 void fldPanelShutdown(gfdTask *id) HIDDEN;
 s64 fldPanelSetLock(gfdTask *a1);
 s64 fldPanelKillTasks(fldPanelTaskSet *a0);
@@ -924,7 +924,7 @@ void fldPanelClearLockOnTarget(gfdTask *id);
 s64 fldPanelReqClose(void);
 void fldPanelSetMissionListVisible(gfdTask *id, char flag);
 void fldPanelSetMissionListHidden(gfdTask *a1, char a2);
-void fldPanelUpdateMissionListHidden(gfdTask *pTask, bool hidden);
+s32 fldPanelUpdateMissionListHidden(gfdTask *pTask, bool bHidden);
 gfdTask *fldPanelHideAllMissionList(gfdTask *a1);
 s32 fldPanelGetMissionFlag(s32 unused, s32 kind, s32 index);
 s32 fldPanelSetMissionFlag(s32 unused, s32 kind, s32 index, s32 on);

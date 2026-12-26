@@ -98,21 +98,11 @@ OFFSET_ASSERT(gfdEPLLight, unka8, 168);
 struct gfdEPLLight_tag_88_t
 {
     u8 unk0[8]; ///< 0x0
-    gfdEPLLight_tag_88_t_8_t *pInfo; ///< 0x8
+    gfdMesh *pInfo; ///< 0x8
 };
 SIZE_ASSERT(gfdEPLLight_tag_88_t, 16);
 OFFSET_ASSERT(gfdEPLLight_tag_88_t, unk0, 0);
 OFFSET_ASSERT(gfdEPLLight_tag_88_t, pInfo, 8);
-
-/// Size 0x60.
-struct gfdEPLLight_tag_88_t_8_t
-{
-    u8 unk0[88]; ///< 0x0
-    s64 pItemList; ///< 0x58
-};
-SIZE_ASSERT(gfdEPLLight_tag_88_t_8_t, 96);
-OFFSET_ASSERT(gfdEPLLight_tag_88_t_8_t, unk0, 0);
-OFFSET_ASSERT(gfdEPLLight_tag_88_t_8_t, pItemList, 88);
 
 /// Size 0x8.
 struct gfdEPLLight_tag_A0_t
@@ -150,7 +140,7 @@ void gfdEPLLightSetParameter(gfdEPLLight *pLight, void *pParams);
 s64 gfdEPLLightGetParameter(gfdEPLLightInstance *pLight);
 void gfdEPLLightApplyKey(gfdEPLLight *pLight, gfdKeyTrack *pKey);
 void gfdEPLLightSetDirty(gfdEPLLight *pLight);
-void gfdEPLLightSetVisible(gfdEPLLight *pLight, char visible);
+void gfdEPLLightSetVisible(gfdEPLLight *pLight, bool visible);
 extern s64(*gfdEPLLightTypeTable[5])(u64, u64) HIDDEN;
 #ifdef __cplusplus
 }

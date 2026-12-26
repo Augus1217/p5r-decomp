@@ -1659,7 +1659,7 @@ char fldLocalGetNowWeather(void);
 u8 fldLocalGetWeather_0(void);
 s32 fldLocalCheckSpecialType(s64 a1);
 s32 fldLocalCheckBGMTimeOver(void);
-s64 fldLocalGetAlertValue_1(void);
+s32 fldLocalGetAlertValue_1(void);
 s64 fldLocalUpdateAlertEff(fldLocalAlert *a0);
 void fldLocalSetAlertColor(fldLocalResChgUser *a0, fldLocalAlertColor *a1);
 gfdTask *fldLocalReleaseTasks(fldLocalTaskPair *arg);

@@ -124,7 +124,7 @@ typedef struct fldEnemyInActor_tag
     u8 unk0[1533]; ///< 0x0
     u8 flags; ///< 0x5FD
     u8 unk5fe[154]; ///< 0x5FE
-    fldEnemyParamAlert *pParam; ///< 0x698
+    fldEnemyCheckParam *pParam; ///< 0x698
 } fldEnemyInActor;
 SIZE_ASSERT(fldEnemyInActor, 1696);
 OFFSET_ASSERT(fldEnemyInActor, unk0, 0);
@@ -151,22 +151,6 @@ typedef struct fldEnemyMoveEntry_tag
 SIZE_ASSERT(fldEnemyMoveEntry, 1536);
 OFFSET_ASSERT(fldEnemyMoveEntry, unk0, 0);
 OFFSET_ASSERT(fldEnemyMoveEntry, flags, 1535);
-
-/// Size 0x10.
-typedef struct fldEnemyParamAlert_tag
-{
-    u8 unk0[4]; ///< 0x0
-    u8 flags; ///< 0x4
-    u8 unk5[3]; ///< 0x5
-    s16 checkFuncId; ///< 0x8
-    u8 unka[6]; ///< 0xA
-} fldEnemyParamAlert;
-SIZE_ASSERT(fldEnemyParamAlert, 16);
-OFFSET_ASSERT(fldEnemyParamAlert, unk0, 0);
-OFFSET_ASSERT(fldEnemyParamAlert, flags, 4);
-OFFSET_ASSERT(fldEnemyParamAlert, unk5, 5);
-OFFSET_ASSERT(fldEnemyParamAlert, checkFuncId, 8);
-OFFSET_ASSERT(fldEnemyParamAlert, unka, 10);
 
 /// Size 0x600.
 typedef struct fldEnemyStatus_tag
@@ -433,7 +417,7 @@ s64 fldEnemyEncountStart(gfdTask *a0, u64 a1);
 gfdTask *fldEnemyEncountCommandStart(gfdTask *id, void *pEmyInfo);
 s64 fldEnemyClearEncountDisable(gfdTask *result);
 s64 fldEnemyClearEncountCheck(gfdTask *result);
-s32 fldLocalCheckSkipFlag(gfdTask *a1);
+bool fldLocalCheckSkipFlag(gfdTask *pTask);
 s64 fldLocalSetSkipFlag(gfdTask *result, char a1);
 s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0);
 bool fldEnemyCheckAwareState(fldEnemyAwareState *a0);
@@ -462,7 +446,7 @@ s32 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *a2);
 void fldEmyClearStateFlag(s64 a0, fldEmyState *a1);
 s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0);
 s64 fldEnemySetPauseAll(gfdTask *a1, char a2);
-void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1);
+void fldEmySetEffectTarget(fldEmyEffectTarget *pEnemy, bool bEnable);
 void fldEmyBaseShutdownDebugViewer(fldEmyBaseOwner *a0);
 s32 fldLocalGetLookupValue(fldLocalEnemyInfo *a0);
 gfdTask *j_fldEmyFootStepCreate(gfdTask *a0);

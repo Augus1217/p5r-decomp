@@ -9,7 +9,7 @@ extern "C" {
 s64 evtSoundTaskStep(gfdTask *a1) HIDDEN;
 s64 evtSoundSkipFastEnd(gfdTask *a0) HIDDEN;
 s64 evtSkipFastStartCmd(gfdTask *a1);
-gfdTask *fldMainSetEvtSkipFastProc(u64 a0);
+gfdTask *fldMainSetEvtSkipFastProc(void);
 gfdTask *evtSoundSkipFastCancel(void);
 s32 fldGetSceneFrequency(void);
 void fldScriptResetGameData(void);

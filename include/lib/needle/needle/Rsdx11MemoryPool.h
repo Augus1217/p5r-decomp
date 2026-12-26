@@ -949,7 +949,7 @@ extern void *nxGfxVertexSemanticTable;
 
 namespace hh { namespace needle { void nxGfxDeviceAcquire(); } }
 namespace hh { namespace needle { void nxGfxDeviceRelease(); } }
-namespace hh { namespace needle { s64 GetRsdxGfxDevice(); } }
+namespace hh { namespace needle { void **GetRsdxGfxDevice(); } }
 namespace hh { namespace needle { s64 RsdxDispatchAsyncCommand(s64 a1, u32 a2, s64 a3, u32 a4, u32 a5, char a6); } }
 namespace hh { namespace needle { needleResource *nxGfxGpuBufferMemoryInit(nxGpuBufferMemory *a0, s64 a1, u64 a2, s32 a3); } }
 namespace hh { namespace needle { nxGfx_1024E74_ret_t *nxGfxGpuBufferMemoryNew(s64 a0, u64 a1, s32 a2); } }
@@ -1006,8 +1006,8 @@ namespace hh { namespace needle { s32 SyncMemoryNodeIsMapped(needleSyncMemoryFla
 namespace hh { namespace needle { s64 nxGfxMemoryNodeUnmap(needleSyncMemoryMappedNode *a0); } }
 namespace hh { namespace needle { s64 nxGfxMemoryNodeMap(needleSyncMemoryBufferNode *a0); } }
 namespace hh { namespace needle { s64 SyncMemoryNodeRelease(needleSyncMemoryHeader *a1); } }
-namespace hh { namespace needle { s64 nxOsThreadCreate(needleThreadDesc *a0); } }
-namespace hh { namespace needle { void *RsdxThreadCreate(s32 id, void *pFn, void *pArg, bool bValue, void **ppOut, s32 priority, char const*pName); } }
+namespace hh { namespace needle { needleThreadHandle *nxOsThreadCreate(needleThreadDesc *pDesc); } }
+namespace hh { namespace needle { void *RsdxThreadCreate(s32 id, void *pFn, void *pArg, bool bDetached, void **ppOut, s32 priority, char const*pName); } }
 namespace hh { namespace needle { s64 StartThread(needleThreadHandle *pThread); } }
 namespace hh { namespace needle { s64 SetThreadName(s64 thread, char *pName); } }
 namespace hh { namespace needle { s64 SleepThread(u32 milliseconds); } }

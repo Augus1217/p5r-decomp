@@ -223,7 +223,7 @@ f32 fldEmyMiscGetRunSpeed(fldEmyMiscModeUnit *pEmyMiscModeUnit);
 f32 fldEmyMiscGetRangeTimeSec(fldEmyMiscModeUnit *pEmyMiscModeUnit);
 f32 fldEmyMiscGetRangeByLevel(fldEmyMiscModeUnit *pEmyMiscModeUnit);
 s32 fldEmyMiscGetNoneMode(void);
-s32 fldEmyMiscGetNoneId(void);
+s16 fldEmyMiscGetNoneId(void);
 s32 fldEmyMiscGetWalkState(fldEnemyNormalWork *pWork);
 char fldEmyMiscCheckLeaveMode(fldEmyInfo_t *pEmyInfo);
 s64 fldEmyMiscCheckSearchFsmState(s64 a1);

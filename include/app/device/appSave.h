@@ -18,37 +18,37 @@ SIZE_ASSERT(appDeviceKeyMenu, 8);
 typedef struct appDeviceKeyMenuRefs_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pKeyRefA; ///< 0x8
+    utlRefCounted2 *pKeyRefA; ///< 0x8
     u8 unk10[8]; ///< 0x10
-    s64 pKeyRefB; ///< 0x18
+    utlRefCounted2 *pKeyRefB; ///< 0x18
     u8 unk20[8]; ///< 0x20
-    s64 pKeyRefC; ///< 0x28
+    utlRefCounted2 *pKeyRefC; ///< 0x28
     u8 unk30[8]; ///< 0x30
-    s64 pKeyRefD; ///< 0x38
+    utlRefCounted2 *pKeyRefD; ///< 0x38
     u8 unk40[8]; ///< 0x40
-    s64 pKeyRefE; ///< 0x48
+    utlRefCounted2 *pKeyRefE; ///< 0x48
     u8 unk50[8]; ///< 0x50
-    s64 pKeyRefF; ///< 0x58
+    utlRefCounted2 *pKeyRefF; ///< 0x58
     u8 unk60[8]; ///< 0x60
-    s64 pKeyRefG; ///< 0x68
+    utlRefCounted2 *pKeyRefG; ///< 0x68
     u8 unk70[8]; ///< 0x70
-    s64 pKeyRefH; ///< 0x78
+    utlRefCounted2 *pKeyRefH; ///< 0x78
     u8 unk80[8]; ///< 0x80
-    s64 pKeyRefI; ///< 0x88
+    utlRefCounted2 *pKeyRefI; ///< 0x88
     u8 unk90[8]; ///< 0x90
-    s64 pKeyRefJ; ///< 0x98
+    utlRefCounted2 *pKeyRefJ; ///< 0x98
     u8 unka0[8]; ///< 0xA0
-    s64 pKeyRefK; ///< 0xA8
+    utlRefCounted2 *pKeyRefK; ///< 0xA8
     u8 unkb0[8]; ///< 0xB0
-    s64 pKeyRefL; ///< 0xB8
+    utlRefCounted2 *pKeyRefL; ///< 0xB8
     u8 unkc0[8]; ///< 0xC0
-    s64 pKeyRefM; ///< 0xC8
+    utlRefCounted2 *pKeyRefM; ///< 0xC8
     u8 unkd0[8]; ///< 0xD0
-    s64 pKeyRefN; ///< 0xD8
+    utlRefCounted2 *pKeyRefN; ///< 0xD8
     u8 unke0[8]; ///< 0xE0
-    s64 pKeyRefO; ///< 0xE8
+    utlRefCounted2 *pKeyRefO; ///< 0xE8
     u8 unkf0[8]; ///< 0xF0
-    s64 pKeyRefP; ///< 0xF8
+    utlRefCounted2 *pKeyRefP; ///< 0xF8
 } appDeviceKeyMenuRefs;
 SIZE_ASSERT(appDeviceKeyMenuRefs, 256);
 OFFSET_ASSERT(appDeviceKeyMenuRefs, unk0, 0);
@@ -166,9 +166,21 @@ OFFSET_ASSERT(appMemoryCardTitleCursorState, unk1c1c, 7196);
 OFFSET_ASSERT(appMemoryCardTitleCursorState, page, 7232);
 OFFSET_ASSERT(appMemoryCardTitleCursorState, unk1c44, 7236);
 
+/// Size 0x30.
 typedef struct appMenuDialogData_tag
 {
+    u8 unk0[24]; ///< 0x0
+    u32 flags; ///< 0x18
+    u8 unk1c[12]; ///< 0x1C
+    s32 result; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
 } appMenuDialogData;
+SIZE_ASSERT(appMenuDialogData, 48);
+OFFSET_ASSERT(appMenuDialogData, unk0, 0);
+OFFSET_ASSERT(appMenuDialogData, flags, 24);
+OFFSET_ASSERT(appMenuDialogData, unk1c, 28);
+OFFSET_ASSERT(appMenuDialogData, result, 40);
+OFFSET_ASSERT(appMenuDialogData, unk2c, 44);
 
 /// Size 0x50.
 typedef struct appMenuDialog_tag
@@ -839,9 +851,21 @@ SIZE_ASSERT(appSaveUiDrawOwner, 88);
 OFFSET_ASSERT(appSaveUiDrawOwner, unk0, 0);
 OFFSET_ASSERT(appSaveUiDrawOwner, pOwnerList, 80);
 
+/// Size 0x30.
 typedef struct appTitleLoadData_tag
 {
+    u8 unk0[24]; ///< 0x0
+    u32 flags; ///< 0x18
+    u8 unk1c[12]; ///< 0x1C
+    s32 result; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
 } appTitleLoadData;
+SIZE_ASSERT(appTitleLoadData, 48);
+OFFSET_ASSERT(appTitleLoadData, unk0, 0);
+OFFSET_ASSERT(appTitleLoadData, flags, 24);
+OFFSET_ASSERT(appTitleLoadData, unk1c, 28);
+OFFSET_ASSERT(appTitleLoadData, result, 40);
+OFFSET_ASSERT(appTitleLoadData, unk2c, 44);
 
 /// Size 0x50.
 typedef struct appTitleLoad_tag

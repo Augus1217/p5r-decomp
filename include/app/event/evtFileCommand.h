@@ -249,7 +249,7 @@ OFFSET_ASSERT(evtFloatWriteParam, pParam, 56);
 typedef struct evtMiscGameRecordParam_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pRecord; ///< 0x38
+    evtMiscMoveRecord *pRecord; ///< 0x38
 } evtMiscGameRecordParam;
 SIZE_ASSERT(evtMiscGameRecordParam, 64);
 OFFSET_ASSERT(evtMiscGameRecordParam, unk0, 0);
@@ -259,7 +259,7 @@ OFFSET_ASSERT(evtMiscGameRecordParam, pRecord, 56);
 typedef struct evtMiscMoveTargetParam_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pRecord; ///< 0x38
+    evtMiscMoveRecord *pRecord; ///< 0x38
 } evtMiscMoveTargetParam;
 SIZE_ASSERT(evtMiscMoveTargetParam, 64);
 OFFSET_ASSERT(evtMiscMoveTargetParam, unk0, 0);

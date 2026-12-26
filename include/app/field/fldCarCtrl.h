@@ -39,7 +39,7 @@ typedef struct fldCarCtrlRequest_tag
     u8 unk0[4]; ///< 0x0
     s32 count; ///< 0x4
     u8 unk8[2744]; ///< 0x8
-    s64 pSlotList; ///< 0xAC0
+    fldCarCtrlSlotList *pSlotList; ///< 0xAC0
 } fldCarCtrlRequest;
 SIZE_ASSERT(fldCarCtrlRequest, 2760);
 OFFSET_ASSERT(fldCarCtrlRequest, unk0, 0);
@@ -51,7 +51,7 @@ OFFSET_ASSERT(fldCarCtrlRequest, pSlotList, 2752);
 typedef struct fldCarCtrlResrcUnit_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pHold; ///< 0x8
+    resrcSoundHoldStop *pHold; ///< 0x8
 } fldCarCtrlResrcUnit;
 SIZE_ASSERT(fldCarCtrlResrcUnit, 16);
 OFFSET_ASSERT(fldCarCtrlResrcUnit, unk0, 0);
@@ -61,11 +61,23 @@ OFFSET_ASSERT(fldCarCtrlResrcUnit, pHold, 8);
 typedef struct fldCarCtrlSlotEntry_tag
 {
     u8 unk0[32]; ///< 0x0
-    s64 pRef; ///< 0x20
+    void *pRef; ///< 0x20
 } fldCarCtrlSlotEntry;
 SIZE_ASSERT(fldCarCtrlSlotEntry, 40);
 OFFSET_ASSERT(fldCarCtrlSlotEntry, unk0, 0);
 OFFSET_ASSERT(fldCarCtrlSlotEntry, pRef, 32);
+
+/// Size 0x20.
+typedef struct fldCarCtrlSlotFlags_tag
+{
+    u8 flags; ///< 0x0
+    u8 unk1[23]; ///< 0x1
+    s64 pOwner; ///< 0x18
+} fldCarCtrlSlotFlags;
+SIZE_ASSERT(fldCarCtrlSlotFlags, 32);
+OFFSET_ASSERT(fldCarCtrlSlotFlags, flags, 0);
+OFFSET_ASSERT(fldCarCtrlSlotFlags, unk1, 1);
+OFFSET_ASSERT(fldCarCtrlSlotFlags, pOwner, 24);
 
 /// Size 0x110.
 typedef struct fldCarCtrlSlotList_tag
@@ -76,7 +88,7 @@ typedef struct fldCarCtrlSlotList_tag
     fldCarCtrlSlotRef *pRef; ///< 0x8
     u8 unk10[8]; ///< 0x10
     fldCarCtrlSlotEntry *pEntry; ///< 0x18
-    s64 pFlags; ///< 0x20
+    fldCarCtrlSlotFlags *pFlags; ///< 0x20
     u8 unk28[72]; ///< 0x28
     s32 paramIdx; ///< 0x70
     u8 unk74[156]; ///< 0x74

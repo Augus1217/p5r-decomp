@@ -7,7 +7,7 @@
 typedef struct cmmCommunityTexState_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pRes; ///< 0x48
+    cmmPcIconRes *pRes; ///< 0x48
 } cmmCommunityTexState;
 SIZE_ASSERT(cmmCommunityTexState, 80);
 OFFSET_ASSERT(cmmCommunityTexState, unk0, 0);
@@ -74,6 +74,18 @@ OFFSET_ASSERT(cmmParticle, unkd8, 216);
 OFFSET_ASSERT(cmmParticle, unkd9, 217);
 OFFSET_ASSERT(cmmParticle, unkdc, 220);
 OFFSET_ASSERT(cmmParticle, unkdd, 221);
+
+/// Size 0x18.
+typedef struct cmmPcIconRes_tag
+{
+    PAK_FILE *pPak; ///< 0x0
+    s64 pPlg; ///< 0x8
+    s64 pSprWork; ///< 0x10
+} cmmPcIconRes;
+SIZE_ASSERT(cmmPcIconRes, 24);
+OFFSET_ASSERT(cmmPcIconRes, pPak, 0);
+OFFSET_ASSERT(cmmPcIconRes, pPlg, 8);
+OFFSET_ASSERT(cmmPcIconRes, pSprWork, 16);
 
 /// Size 0x1428.
 typedef struct cmpIconEffectWork_tag

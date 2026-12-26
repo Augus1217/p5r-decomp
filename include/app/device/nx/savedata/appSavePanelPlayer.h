@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Store();
     virtual bool Load();
-    virtual u32 *SwapByteOrder();
+    virtual bool SwapByteOrder();
 };
 SIZE_ASSERT(appSavePanelPlayer, 24);
 OFFSET_ASSERT(appSavePanelPlayer, m_pBuffer, 8);

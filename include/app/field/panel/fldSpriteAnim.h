@@ -243,28 +243,28 @@ OFFSET_ASSERT(fldSpriteFx, seqIdx, 396);
 OFFSET_ASSERT(fldSpriteFx, unk190, 400);
 OFFSET_ASSERT(fldSpriteFx, drawFlags, 560);
 
-/// Size 0x258.
-typedef struct fldSprite_tag
+/// Size 0x255.
+typedef struct PACKED fldSprite_tag
 {
     s64 pTexture; ///< 0x0
     s64 pTexWrap; ///< 0x8
     u8 unk10[8]; ///< 0x10
     s64 pSpriteWork; ///< 0x18
     f32 trackProgress; ///< 0x20
-    u8 pad_24[4]; ///< 0x24
+    u8 gap24[4]; ///< 0x24
     s64 unk24; ///< 0x28
     s32 drawFlags; ///< 0x30
     u8 unk34_[4]; ///< 0x34
     f32 unk34; ///< 0x38
-    u8 pad_3c[4]; ///< 0x3C
+    u8 gap3C[4]; ///< 0x3C
     s64 unk38; ///< 0x40
     u8 unk40[12]; ///< 0x48
-    u8 pad_54[4]; ///< 0x54
+    u8 gap54[4]; ///< 0x54
     s64 timeline; ///< 0x58
     u8 unk54[4]; ///< 0x60
     s32 unk58; ///< 0x64
     u8 unk5c[4]; ///< 0x68
-    u8 pad_6c[4]; ///< 0x6C
+    u8 gap6C[4]; ///< 0x6C
     s64 timelineB; ///< 0x70
     s32 timeScale; ///< 0x78
     s32 unk6c; ///< 0x7C
@@ -277,17 +277,17 @@ typedef struct fldSprite_tag
     u8 unk98[12]; ///< 0x98
     s32 unk94; ///< 0xA4
     f32 curSpeed; ///< 0xA8
-    u8 pad_ac[4]; ///< 0xAC
+    u8 gapAC[4]; ///< 0xAC
     s64 pOwner; ///< 0xB0
     u8 unka4[4]; ///< 0xB8
     s32 viewFlags; ///< 0xBC
     u8 unkc0_[4]; ///< 0xC0
-    u8 pad_c4[4]; ///< 0xC4
+    u8 gapC4[4]; ///< 0xC4
     s64 unkb0; ///< 0xC8
     s32 matFlags; ///< 0xD0
     s32 unkbc; ///< 0xD4
     u8 unkc0[4]; ///< 0xD8
-    u8 pad_dc[4]; ///< 0xDC
+    u8 gapDC[4]; ///< 0xDC
     s64 unkc4; ///< 0xE0
     f32 scrollA; ///< 0xE8
     s32 unkd0; ///< 0xEC
@@ -336,7 +336,7 @@ typedef struct fldSprite_tag
     s64 pAnim; ///< 0x1D0
     s64 offset; ///< 0x1D8
     s32 frameIdx; ///< 0x1E0
-    u8 pad_1e4[4]; ///< 0x1E4
+    u8 gap1E4[4]; ///< 0x1E4
     s64 rotVec; ///< 0x1E8
     s64 posVec; ///< 0x1F0
     s64 sizeVec; ///< 0x1F8
@@ -350,7 +350,8 @@ typedef struct fldSprite_tag
     f32 offY; ///< 0x224
     f32 offZ; ///< 0x228
     s32 offW; ///< 0x22C
-    f32 flags; ///< 0x230
+    u16 flags; ///< 0x230
+    u8 gap232[2]; ///< 0x232
     f32 mode; ///< 0x234
     f32 unk218; ///< 0x238
     s32 unk21c; ///< 0x23C
@@ -362,24 +363,27 @@ typedef struct fldSprite_tag
     u8 unk231; ///< 0x251
     s16 unk232; ///< 0x252
     u8 state; ///< 0x254
-    u8 pad_255[3]; ///< 0x255
 } fldSprite;
-SIZE_ASSERT(fldSprite, 600);
+SIZE_ASSERT(fldSprite, 597);
 OFFSET_ASSERT(fldSprite, pTexture, 0);
 OFFSET_ASSERT(fldSprite, pTexWrap, 8);
 OFFSET_ASSERT(fldSprite, unk10, 16);
 OFFSET_ASSERT(fldSprite, pSpriteWork, 24);
 OFFSET_ASSERT(fldSprite, trackProgress, 32);
+OFFSET_ASSERT(fldSprite, gap24, 36);
 OFFSET_ASSERT(fldSprite, unk24, 40);
 OFFSET_ASSERT(fldSprite, drawFlags, 48);
 OFFSET_ASSERT(fldSprite, unk34_, 52);
 OFFSET_ASSERT(fldSprite, unk34, 56);
+OFFSET_ASSERT(fldSprite, gap3C, 60);
 OFFSET_ASSERT(fldSprite, unk38, 64);
 OFFSET_ASSERT(fldSprite, unk40, 72);
+OFFSET_ASSERT(fldSprite, gap54, 84);
 OFFSET_ASSERT(fldSprite, timeline, 88);
 OFFSET_ASSERT(fldSprite, unk54, 96);
 OFFSET_ASSERT(fldSprite, unk58, 100);
 OFFSET_ASSERT(fldSprite, unk5c, 104);
+OFFSET_ASSERT(fldSprite, gap6C, 108);
 OFFSET_ASSERT(fldSprite, timelineB, 112);
 OFFSET_ASSERT(fldSprite, timeScale, 120);
 OFFSET_ASSERT(fldSprite, unk6c, 124);
@@ -392,14 +396,17 @@ OFFSET_ASSERT(fldSprite, animFlags, 148);
 OFFSET_ASSERT(fldSprite, unk98, 152);
 OFFSET_ASSERT(fldSprite, unk94, 164);
 OFFSET_ASSERT(fldSprite, curSpeed, 168);
+OFFSET_ASSERT(fldSprite, gapAC, 172);
 OFFSET_ASSERT(fldSprite, pOwner, 176);
 OFFSET_ASSERT(fldSprite, unka4, 184);
 OFFSET_ASSERT(fldSprite, viewFlags, 188);
 OFFSET_ASSERT(fldSprite, unkc0_, 192);
+OFFSET_ASSERT(fldSprite, gapC4, 196);
 OFFSET_ASSERT(fldSprite, unkb0, 200);
 OFFSET_ASSERT(fldSprite, matFlags, 208);
 OFFSET_ASSERT(fldSprite, unkbc, 212);
 OFFSET_ASSERT(fldSprite, unkc0, 216);
+OFFSET_ASSERT(fldSprite, gapDC, 220);
 OFFSET_ASSERT(fldSprite, unkc4, 224);
 OFFSET_ASSERT(fldSprite, scrollA, 232);
 OFFSET_ASSERT(fldSprite, unkd0, 236);
@@ -448,6 +455,7 @@ OFFSET_ASSERT(fldSprite, unk1b0, 460);
 OFFSET_ASSERT(fldSprite, pAnim, 464);
 OFFSET_ASSERT(fldSprite, offset, 472);
 OFFSET_ASSERT(fldSprite, frameIdx, 480);
+OFFSET_ASSERT(fldSprite, gap1E4, 484);
 OFFSET_ASSERT(fldSprite, rotVec, 488);
 OFFSET_ASSERT(fldSprite, posVec, 496);
 OFFSET_ASSERT(fldSprite, sizeVec, 504);
@@ -462,6 +470,7 @@ OFFSET_ASSERT(fldSprite, offY, 548);
 OFFSET_ASSERT(fldSprite, offZ, 552);
 OFFSET_ASSERT(fldSprite, offW, 556);
 OFFSET_ASSERT(fldSprite, flags, 560);
+OFFSET_ASSERT(fldSprite, gap232, 562);
 OFFSET_ASSERT(fldSprite, mode, 564);
 OFFSET_ASSERT(fldSprite, unk218, 568);
 OFFSET_ASSERT(fldSprite, unk21c, 572);

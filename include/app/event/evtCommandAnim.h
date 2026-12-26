@@ -27,21 +27,61 @@ OFFSET_ASSERT(evtEplAlphaArg, pParam, 56);
 typedef struct evtMiscEventRecordParam_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pRecord; ///< 0x38
+    evtMiscEventRecord *pRecord; ///< 0x38
 } evtMiscEventRecordParam;
 SIZE_ASSERT(evtMiscEventRecordParam, 64);
 OFFSET_ASSERT(evtMiscEventRecordParam, unk0, 0);
 OFFSET_ASSERT(evtMiscEventRecordParam, pRecord, 56);
 
+/// Size 0x10.
+typedef struct evtMiscEventRecord_tag
+{
+    s32 eventId; ///< 0x0
+    s32 param; ///< 0x4
+    u8 type; ///< 0x8
+    u8 group; ///< 0x9
+    u8 slot; ///< 0xA
+    u8 flags; ///< 0xB
+    s32 duration; ///< 0xC
+} evtMiscEventRecord;
+SIZE_ASSERT(evtMiscEventRecord, 16);
+OFFSET_ASSERT(evtMiscEventRecord, eventId, 0);
+OFFSET_ASSERT(evtMiscEventRecord, param, 4);
+OFFSET_ASSERT(evtMiscEventRecord, type, 8);
+OFFSET_ASSERT(evtMiscEventRecord, group, 9);
+OFFSET_ASSERT(evtMiscEventRecord, slot, 10);
+OFFSET_ASSERT(evtMiscEventRecord, flags, 11);
+OFFSET_ASSERT(evtMiscEventRecord, duration, 12);
+
 /// Size 0x40.
 typedef struct evtMiscMoveRecordParam_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pRecord; ///< 0x38
+    evtMiscMoveRecord *pRecord; ///< 0x38
 } evtMiscMoveRecordParam;
 SIZE_ASSERT(evtMiscMoveRecordParam, 64);
 OFFSET_ASSERT(evtMiscMoveRecordParam, unk0, 0);
 OFFSET_ASSERT(evtMiscMoveRecordParam, pRecord, 56);
+
+/// Size 0x10.
+typedef struct evtMiscMoveRecord_tag
+{
+    s32 moveId; ///< 0x0
+    u8 moveMode; ///< 0x4
+    u8 moveSub; ///< 0x5
+    u8 moveCount; ///< 0x6
+    u8 moveFlags; ///< 0x7
+    s32 moveTime; ///< 0x8
+    s32 moveValue; ///< 0xC
+} evtMiscMoveRecord;
+SIZE_ASSERT(evtMiscMoveRecord, 16);
+OFFSET_ASSERT(evtMiscMoveRecord, moveId, 0);
+OFFSET_ASSERT(evtMiscMoveRecord, moveMode, 4);
+OFFSET_ASSERT(evtMiscMoveRecord, moveSub, 5);
+OFFSET_ASSERT(evtMiscMoveRecord, moveCount, 6);
+OFFSET_ASSERT(evtMiscMoveRecord, moveFlags, 7);
+OFFSET_ASSERT(evtMiscMoveRecord, moveTime, 8);
+OFFSET_ASSERT(evtMiscMoveRecord, moveValue, 12);
 
 /// Size 0x40.
 typedef struct evtMoverCmd_tag

@@ -86,7 +86,7 @@ char fldLocalCheckClimbFallEnable(void);
 s32 fldLocalCheckCoverEnable_0(void);
 s32 fldLocalCheckCoverRunEnable(void);
 s32 fldLocalCheckCPosTargetEnable(void);
-s32 fldLocalCheckEnemyEnabled(void);
+bool fldLocalCheckEnemyEnabled(void);
 s32 fldLocalCheckAlertMax(void);
 s64 fldLocalCheckSafeRoomFlag(void);
 s32 fldLocalCheckMoveEnable(void);

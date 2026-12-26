@@ -32,7 +32,7 @@ typedef struct PACKED fldCameraActivateNode_tag
 {
     s64 pTexture; ///< 0x0
     gfdMesh *pMesh; ///< 0x8
-    s64 pNode; ///< 0x10
+    gfdNode *pNode; ///< 0x10
     u8 flags[8]; ///< 0x18
     f32 timeStep; ///< 0x20
     s32 timeElapsed; ///< 0x24

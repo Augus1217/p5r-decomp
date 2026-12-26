@@ -99,7 +99,7 @@ typedef struct fldUnitParam_tag
     u8 unk16c[4]; ///< 0x16C
     s32 limit; ///< 0x170
     s32 limitB; ///< 0x174
-    s32 scale; ///< 0x178
+    f32 timeScale; ///< 0x178
     u8 unk17c[36]; ///< 0x17C
 } fldUnitParam;
 SIZE_ASSERT(fldUnitParam, 416);
@@ -166,7 +166,7 @@ OFFSET_ASSERT(fldUnitParam, resL, 360);
 OFFSET_ASSERT(fldUnitParam, unk16c, 364);
 OFFSET_ASSERT(fldUnitParam, limit, 368);
 OFFSET_ASSERT(fldUnitParam, limitB, 372);
-OFFSET_ASSERT(fldUnitParam, scale, 376);
+OFFSET_ASSERT(fldUnitParam, timeScale, 376);
 OFFSET_ASSERT(fldUnitParam, unk17c, 380);
 
 /// Size 0x50.

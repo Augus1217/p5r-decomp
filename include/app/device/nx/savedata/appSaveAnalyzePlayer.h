@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Store();
     virtual bool Load();
-    virtual u32 *SwapEndian();
+    virtual bool SwapEndian();
 };
 SIZE_ASSERT(appSaveAnalyzePlayer, 24);
 OFFSET_ASSERT(appSaveAnalyzePlayer, m_pData, 8);

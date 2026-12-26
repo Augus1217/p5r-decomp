@@ -107,6 +107,54 @@ SIZE_ASSERT(fldCrowdUnitNpc, 80);
 OFFSET_ASSERT(fldCrowdUnitNpc, unk0, 0);
 OFFSET_ASSERT(fldCrowdUnitNpc, pExtra, 72);
 
+/// Size 0x130.
+typedef struct fldCrowdUnitSlot_tag
+{
+    u32 flags; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    appResrcUnit *pResrcA; ///< 0x8
+    appResrcUnit *pResrcB; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    gfdNode *pNode; ///< 0x20
+    u8 unk28[16]; ///< 0x28
+    gfdNode *pNode2; ///< 0x38
+    u8 unk40[40]; ///< 0x40
+    u32 color; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+    f32 pos[3]; ///< 0x70
+    u8 unk7c[48]; ///< 0x7C
+    f32 alphaOut; ///< 0xAC
+    u8 unkb0[20]; ///< 0xB0
+    f32 alpha; ///< 0xC4
+    u8 unkc8[12]; ///< 0xC8
+    f32 alphaScale; ///< 0xD4
+    u8 unkd8[8]; ///< 0xD8
+    f32 alphaFade; ///< 0xE0
+    u8 unke4[76]; ///< 0xE4
+} fldCrowdUnitSlot;
+SIZE_ASSERT(fldCrowdUnitSlot, 304);
+OFFSET_ASSERT(fldCrowdUnitSlot, flags, 0);
+OFFSET_ASSERT(fldCrowdUnitSlot, unk4, 4);
+OFFSET_ASSERT(fldCrowdUnitSlot, pResrcA, 8);
+OFFSET_ASSERT(fldCrowdUnitSlot, pResrcB, 16);
+OFFSET_ASSERT(fldCrowdUnitSlot, unk18, 24);
+OFFSET_ASSERT(fldCrowdUnitSlot, pNode, 32);
+OFFSET_ASSERT(fldCrowdUnitSlot, unk28, 40);
+OFFSET_ASSERT(fldCrowdUnitSlot, pNode2, 56);
+OFFSET_ASSERT(fldCrowdUnitSlot, unk40, 64);
+OFFSET_ASSERT(fldCrowdUnitSlot, color, 104);
+OFFSET_ASSERT(fldCrowdUnitSlot, unk6c, 108);
+OFFSET_ASSERT(fldCrowdUnitSlot, pos, 112);
+OFFSET_ASSERT(fldCrowdUnitSlot, unk7c, 124);
+OFFSET_ASSERT(fldCrowdUnitSlot, alphaOut, 172);
+OFFSET_ASSERT(fldCrowdUnitSlot, unkb0, 176);
+OFFSET_ASSERT(fldCrowdUnitSlot, alpha, 196);
+OFFSET_ASSERT(fldCrowdUnitSlot, unkc8, 200);
+OFFSET_ASSERT(fldCrowdUnitSlot, alphaScale, 212);
+OFFSET_ASSERT(fldCrowdUnitSlot, unkd8, 216);
+OFFSET_ASSERT(fldCrowdUnitSlot, alphaFade, 224);
+OFFSET_ASSERT(fldCrowdUnitSlot, unke4, 228);
+
 /// Size 0x68.
 typedef struct fldCrowdUnitVisible_tag
 {
@@ -119,7 +167,7 @@ typedef struct fldCrowdUnitVisible_tag
     u8 unk18[48]; ///< 0x18
     void *pWork; ///< 0x48
     u8 unk50[16]; ///< 0x50
-    s64 pUnits; ///< 0x60
+    fldCrowdUnitSlot *pUnits; ///< 0x60
 } fldCrowdUnitVisible;
 SIZE_ASSERT(fldCrowdUnitVisible, 104);
 OFFSET_ASSERT(fldCrowdUnitVisible, flags, 0);

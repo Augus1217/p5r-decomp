@@ -147,7 +147,7 @@ typedef struct fldCrowdUnitAlpha_tag
     s32 flags; ///< 0x0
     s32 num; ///< 0x4
     u8 unk8[88]; ///< 0x8
-    s64 pData; ///< 0x60
+    fldCrowdUnitSlot *pData; ///< 0x60
 } fldCrowdUnitAlpha;
 SIZE_ASSERT(fldCrowdUnitAlpha, 104);
 OFFSET_ASSERT(fldCrowdUnitAlpha, flags, 0);
@@ -311,7 +311,7 @@ OFFSET_ASSERT(fldCrowdUnitGroup, pItems, 96);
 typedef struct fldCrowdUnitList_tag
 {
     u8 unk0[96]; ///< 0x0
-    s64 pUnits; ///< 0x60
+    fldCrowdUnitSlot *pUnits; ///< 0x60
 } fldCrowdUnitList;
 SIZE_ASSERT(fldCrowdUnitList, 104);
 OFFSET_ASSERT(fldCrowdUnitList, unk0, 0);
@@ -438,7 +438,7 @@ typedef struct fldCrowdUnit_tag
     u8 unk1[3]; ///< 0x1
     s32 objectCount; ///< 0x4
     u8 unk8[88]; ///< 0x8
-    s64 pObjects; ///< 0x60
+    fldCrowdUnitSlot *pObjects; ///< 0x60
 } fldCrowdUnit_t;
 SIZE_ASSERT(fldCrowdUnit_t, 104);
 OFFSET_ASSERT(fldCrowdUnit_t, flags, 0);
@@ -491,8 +491,8 @@ void fldCrowdUnitObjectDetachScene(fldCrowdObject_t *pObject);
 u8 *fldCrowdUnitAttachSceneNode(fldCrowdObject_t *result);
 void fldCrowdUnitUpdateAnim(s32 *a1, fldCrowdUnitUpdateParam *param, long double t0, long double t1);
 fldCrowdUnitVisibility *fldCrowdUnitObjectVisibleState(fldCrowdUnitVisibility *result, char a1);
-void fldCrowdUnitElemSetFlag200(fldCrowdUnitFlagSet *a0, s32 a1, char a2);
-void fldCrowdUnitElemSetVisible(fldCrowdUnitVisible *a0, s32 a1, char a2);
+void fldCrowdUnitElemSetFlag200(fldCrowdUnitFlagSet *pSet, s32 index, bool set);
+void fldCrowdUnitElemSetVisible(fldCrowdUnitVisible *pUnits, s32 index, bool visible);
 s32 fldCrowdUnitElemGetFlag40(fldCrowdUnitQuery *a0, s32 a1);
 void fldCrowdUnitSetWait(u32 *a0, bool a1);
 s32 fldCrowdUnitGetActive(fldCrowdUnitActive *a0);
@@ -512,7 +512,7 @@ void fldCrowdUnitObjectSetRotate(fldCrowdObject_t *pObject, _VmathQuat *pDir);
 void fldCrowdUnitObjectSetAnimation(fldCrowdObject_t *pObject, u32 anim, f32 blend, f32 weight, u32 flags);
 void fldCrowdUnitSetAnimTrack(fldCrowdUnitAnimState *a0, s32 a1, u32 a2, long double a3);
 void fldCrowdUnitSetAllAlpha(fldCrowdUnitAlpha *a0, char a1);
-void fldCrowdUnitSetFlag2000(u32 *a0, char a1);
+void fldCrowdUnitSetFlag2000(u32 *pFlags, bool set);
 void fldCrowdUnitObjectSetMaterialRGB(fldCrowdObject_t *pObject, s32 index, u32 rgb);
 s64 fldEPLTaskUpdate(gfdTask *a1) HIDDEN;
 void fldLocalBufFree(fldLocalBufHolder *a0) HIDDEN;

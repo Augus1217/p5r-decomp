@@ -3209,7 +3209,7 @@ f32 appResrcAnimationGetCurrentTime(appResrcUnit *a0, u32 a1);
 f32 appResrcAnimationGetDuration(appResrcUnit *a0, u32 a1);
 void appResrcAnimationSetLoop(appResrcUnit *a0, u32 a1, char a2);
 s64 appResrcAnimationCheckLoop(appResrcUnit *a0, u32 a1);
-void appResrcAnimationPause(s64 a1, s64 a2);
+void appResrcAnimationPause(appResrcUnit *pUnit, u32 pause);
 s32 appResrcAnimationCheckPause(appResrcUnit *a0);
 bool appResrcAnimationCheckBlend(appResrcUnit *a0, u32 a1);
 s32 appResrcAnimationCheckSame(s64 pResrc, u32 animId, s64 id, f32 frame);

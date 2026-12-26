@@ -1382,7 +1382,7 @@ struct gfdTask_tag_48_t
     f32 animTimer; ///< 0x9BC
     f32 baseAlpha; ///< 0x9C0
     u8 unk9c4[300]; ///< 0x9C4
-    s64 userParam; ///< 0xAF0
+    u64 *userParam; ///< 0xAF0
     btlResultData_t btlResult; ///< 0xAF8
     u8 unkb50[4]; ///< 0xB50
     s32 a2aMode; ///< 0xB54
@@ -11621,7 +11621,7 @@ bool shdResultChkReady(void);
 gfdTask *shdPersonaStatusTaskStart(gfdTask *a0, u64 a1, u64 a2, u64 a3, u64 a4);
 s64 shdPersonaStatusTaskUpdate(gfdTask *a0) HIDDEN;
 s64 shdPersonaStatusTaskDestroy(gfdTask *a0) HIDDEN;
-s64 shdPersonaStatusEnd(gfdTask *result);
+void shdPersonaStatusEnd(gfdTask *pTask);
 s64 shdPersonaStatusUpdate(gfdTask *a0, u64 a1);
 s32 shdPersonaStatusChkEnd(gfdTask *a0);
 s64 shdPersonaStatusSetOtPriority(gfdTask *a0, u64 a1, datPersonaWork *a2, u64 a3);

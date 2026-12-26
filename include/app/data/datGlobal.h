@@ -1096,7 +1096,7 @@ s64 datStoreChallengeExt(s64 a1, s64 a2, s64 a3);
 s64 datLoadChallengeExt(s64 a1, s64 a2, s64 a3);
 s64 datGlobalMiscSaveStore(u32 saveVersion, s16 flags, void *pBuf);
 void datGlobalMiscSaveSwap(s64 a0);
-s64 datGlobalMiscSaveLoad(u32 a0, s16 a1, void *a2);
+u8 *datGlobalMiscSaveLoad(u32 saveVersion, s16 id, void *pBuf);
 s64 datGlobalCasinoStore(u32 saveVersion, s16 flags, void *pBuf);
 s64 datGlobalCasinoLoad(u32 saveVersion, s16 flags, void *pBuf);
 u8 *datGlobalSoundAppStore(u32 version, u32 flags, u8 *buf);

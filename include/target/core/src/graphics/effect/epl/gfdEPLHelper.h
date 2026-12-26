@@ -140,7 +140,7 @@ void gfdEPLHelperSetParameter(gfdEPLHelper *pHelper, void *pParams);
 void *gfdEPLHelperGetParameter(gfdEPLHelper *pHelper);
 void gfdEPLHelperApplyKey(gfdEPLHelper *pHelper, void *pKey);
 void gfdEPLHelperSetDirty(gfdEPLHelper *pHelper);
-gfdEPLDirectionalParticle *gfdEPLDirectionalParticleAlloc(u32 type, void *pParams, char *file, s64 line);
+gfdEPLDirectionalParticle *gfdEPLDirectionalParticleAlloc(u32 type, void *pParams);
 extern char *gfdEPLHelperTypeTable[1] HIDDEN;
 #ifdef __cplusplus
 }

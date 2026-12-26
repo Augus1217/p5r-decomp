@@ -375,12 +375,12 @@ class gameCrossWord
 {
 public:
     gameCrossWordOwner *m_pOwner; ///< 0x8
-    s64 m_pBuffer; ///< 0x10
+    utlRefCounted2 *m_pBuffer; ///< 0x10
     u8 m_unk18[960]; ///< 0x18
     s64 m_pRefFirst; ///< 0x3D8
-    s64 m_pRefSecond; ///< 0x3E0
-    s64 m_pRefThird; ///< 0x3E8
-    s64 m_pRefLast; ///< 0x3F0
+    utlRefCounted2 *m_pRefSecond; ///< 0x3E0
+    utlRefCounted2 *m_pRefThird; ///< 0x3E8
+    utlRefCounted2 *m_pRefLast; ///< 0x3F0
 
     virtual u32 *dtor();
     virtual u32 *Destroy();
