@@ -1656,7 +1656,7 @@ void fldLocalSetParamWord(s64 a0);
 s64 fldLocalCheckCld(s64 a1, s64 a2);
 s64 fldLocalGetWeather(s64 a1, s64 a2);
 char fldLocalGetNowWeather(void);
-s64 fldLocalGetWeather_0(void);
+u8 fldLocalGetWeather_0(void);
 s32 fldLocalCheckSpecialType(s64 a1);
 s32 fldLocalCheckBGMTimeOver(void);
 s64 fldLocalGetAlertValue_1(void);

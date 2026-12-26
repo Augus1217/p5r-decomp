@@ -499,7 +499,7 @@ OFFSET_ASSERT(fldBustupPos, posY, 12);
 typedef struct fldDaifugouCallbackSlot_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 fnCallback; ///< 0x8
+    void(*fnCallback)(gameDaifugouCallback *); ///< 0x8
 } fldDaifugouCallbackSlot;
 SIZE_ASSERT(fldDaifugouCallbackSlot, 16);
 OFFSET_ASSERT(fldDaifugouCallbackSlot, unk0, 0);
@@ -517,7 +517,7 @@ SIZE_ASSERT(fldDaifugouCard, 8);
 typedef struct fldDaifugouTableOwnerSlot_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 fnGetTable; ///< 0x18
+    void(*fnGetTable)(gameDaifugouTableOwner *, gameDaifugouTable *); ///< 0x18
 } fldDaifugouTableOwnerSlot;
 SIZE_ASSERT(fldDaifugouTableOwnerSlot, 32);
 OFFSET_ASSERT(fldDaifugouTableOwnerSlot, unk0, 0);
@@ -974,7 +974,7 @@ OFFSET_ASSERT(fldMenuLabelWork, clipFlags, 15196);
 typedef struct fldMenuPanelWork_tag
 {
     u8 unk0[32]; ///< 0x0
-    s64 pPanelState; ///< 0x20
+    fldPersonaStatusPanelState *pPanelState; ///< 0x20
 } fldMenuPanelWork;
 SIZE_ASSERT(fldMenuPanelWork, 40);
 OFFSET_ASSERT(fldMenuPanelWork, unk0, 0);
@@ -1339,15 +1339,15 @@ class gameDaifugouTable
 {
 public:
     gameDaifugouTableOwner *m_pOwner; ///< 0x8
-    s64 m_pBuffer; ///< 0x10
+    utlRefCounted2 *m_pBuffer; ///< 0x10
     gameDaifugouState *m_pState; ///< 0x18
-    s64 m_pRefFirst; ///< 0x20
+    utlRefCounted2 *m_pRefFirst; ///< 0x20
     gameDaifugouCallback *m_pCallback; ///< 0x28
-    s64 m_pRefSecond; ///< 0x30
-    s64 m_pRefThird; ///< 0x38
+    utlRefCounted2 *m_pRefSecond; ///< 0x30
+    utlRefCounted2 *m_pRefThird; ///< 0x38
 
     virtual u32 *dtor();
-    virtual u32 *Destroy();
+    virtual void Destroy();
     virtual void *GetData();
     ~gameDaifugouTable();
 };
@@ -2950,7 +2950,7 @@ OFFSET_ASSERT(itfMenuGaugeButtonState, state, 192);
 typedef struct itfMenuGaugeColorWork_tag
 {
     u8 unk0[32]; ///< 0x0
-    s64 pPanelState; ///< 0x20
+    fldPersonaStatusPanelState *pPanelState; ///< 0x20
 } itfMenuGaugeColorWork;
 SIZE_ASSERT(itfMenuGaugeColorWork, 40);
 OFFSET_ASSERT(itfMenuGaugeColorWork, unk0, 0);
@@ -5244,8 +5244,8 @@ OFFSET_ASSERT(itfPopupWork, fadeAlpha, 316868);
 typedef struct itfRefHandlePair_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pRefHandleA; ///< 0x10
-    s64 pRefHandleB; ///< 0x18
+    utlRefCounted2 *pRefHandleA; ///< 0x10
+    utlRefCounted2 *pRefHandleB; ///< 0x18
 } itfRefHandlePair;
 SIZE_ASSERT(itfRefHandlePair, 32);
 OFFSET_ASSERT(itfRefHandlePair, unk0, 0);

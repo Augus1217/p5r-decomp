@@ -9,7 +9,7 @@ typedef struct evtLetterBoxInitParam_tag
     u8 unk0[8]; ///< 0x0
     s16 mode; ///< 0x8
     u8 unka[14]; ///< 0xA
-    s32 frameRate; ///< 0x18
+    u32 frameRate; ///< 0x18
     u8 unk1c[28]; ///< 0x1C
     s64 pState; ///< 0x38
 } evtLetterBoxInitParam;

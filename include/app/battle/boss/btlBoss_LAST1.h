@@ -62,7 +62,7 @@ public:
     s64 IsSwitchToChantSkillExtensionAnimation(s64 a0, btlAISelectAnchor *a1);
     void ChangeSkillExtensionAnimation(btlPackageHeadSkillAnim *a0, btlActionRefChange *a1, void *a2);
     void GetSkillShotTiming(btl::Package *a0, btlBossLast1ShotTimingAction *a1, u16 a2);
-    datEnemyCylinder *Start(btlBossLast1CollisionCylinder *a0);
+    bool Start(btlBossLast1CollisionCylinder *pCylinder);
     virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
     void UnitUpdateControl(btlBossLast1UnitControlPackage *a0, btlBossLast1UnitControlHandle *a1, f32 a2);
     void UpdateLocation(btlBossLast1LocationPoint *point, s64 vec, btlBossLast1LocationPackage *package, btlBossLast1LocationUnit *unit);
@@ -247,7 +247,7 @@ OFFSET_ASSERT(btlBossLast1BlendUnit, pBlendTarget, 224);
 typedef struct btlBossLast1CollisionCylinder_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pUnit; ///< 0x8
+    datUnit *pUnit; ///< 0x8
     u8 unk10[128]; ///< 0x10
     s32 centerX; ///< 0x90
     s32 centerY; ///< 0x94

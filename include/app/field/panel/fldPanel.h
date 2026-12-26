@@ -29,10 +29,14 @@ OFFSET_ASSERT(fldObjFlag_t, pExtra, 72);
 typedef struct fldPanelAssist_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pInput; ///< 0x8
+#ifdef __cplusplus
+    utlAllocator *pInput; ///< 0x8
+#else
+    void *pInput; ///< 0x8
+#endif
     s32 state; ///< 0x10
     u8 unk14[4]; ///< 0x14
-    s64 pPanel; ///< 0x18
+    utlRefCounted2 *pPanel; ///< 0x18
     u8 unk20[96]; ///< 0x20
     s64 pOkButton; ///< 0x80
     s64 pCancelButton; ///< 0x88
@@ -968,7 +972,7 @@ void fldUiObjDelete(fldUiObject *pObj);
 void fldUiObjDelete(void *pObj);
 #endif
 s64 fldPanelAssistClear(fldPanelAssist *pAssist);
-void fldPanelAssistSetState(u32 *a0, u32 a1);
+void fldPanelAssistSetState(fldPanelAssist *pAssist, u32 state);
 u32 *fldPanelAssistBindButtons(fldPanelAssist *a0);
 s64 fldPanelAssistLoadSwitches(fldPanelAssist *pAssist);
 s64 fldPanelAssistTaskStart(gfdTask *a1);

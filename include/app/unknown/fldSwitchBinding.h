@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 
+#ifdef __cplusplus
 /// Size 0x8.
 class fldSwitchBinding
 {
@@ -14,3 +15,4 @@ public:
     fldSwitchBinding(s64 a0);
 };
 SIZE_ASSERT(fldSwitchBinding, 8);
+#endif

@@ -39,25 +39,21 @@ SIZE_ASSERT(btlResultBonusStateArg, 80);
 OFFSET_ASSERT(btlResultBonusStateArg, header, 0);
 OFFSET_ASSERT(btlResultBonusStateArg, pState, 72);
 
-/// Size 0x41.
+/// Size 0x48.
 typedef struct btlResultBonusStateBlock_tag
 {
-    u8 unk0[64]; ///< 0x0
-    u8 flags; ///< 0x40
+    u8 unk0[40]; ///< 0x0
+    s32 phase; ///< 0x28
+    u8 unk2c[20]; ///< 0x2C
+    s32 flags; ///< 0x40
+    u8 unk44[4]; ///< 0x44
 } btlResultBonusStateBlock;
-SIZE_ASSERT(btlResultBonusStateBlock, 65);
+SIZE_ASSERT(btlResultBonusStateBlock, 72);
 OFFSET_ASSERT(btlResultBonusStateBlock, unk0, 0);
+OFFSET_ASSERT(btlResultBonusStateBlock, phase, 40);
+OFFSET_ASSERT(btlResultBonusStateBlock, unk2c, 44);
 OFFSET_ASSERT(btlResultBonusStateBlock, flags, 64);
-
-/// Size 0x10.
-typedef struct btlResultRenderRect_tag
-{
-    s64 unk0; ///< 0x0
-    s64 unk8; ///< 0x8
-} btlResultRenderRect_t;
-SIZE_ASSERT(btlResultRenderRect_t, 16);
-OFFSET_ASSERT(btlResultRenderRect_t, unk0, 0);
-OFFSET_ASSERT(btlResultRenderRect_t, unk8, 8);
+OFFSET_ASSERT(btlResultBonusStateBlock, unk44, 68);
 
 #ifdef __cplusplus
 extern "C" {
@@ -69,7 +65,7 @@ void btlResultBonusSetPhase(btlResultBonusStateArg *a0);
 s32 btlResultBonusIsHidden(btlResultBonusStateArg *a0);
 void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *a1) HIDDEN;
 u32 *btlResultAddEvent(btlResultData_t *a0, s32 a1);
-extern btlResultRenderRect_t btlResultRenderRect HIDDEN;
+extern gfdRect btlResultRenderRect HIDDEN;
 #ifdef __cplusplus
 }
 #endif

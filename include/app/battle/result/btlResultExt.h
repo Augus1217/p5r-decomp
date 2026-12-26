@@ -56,7 +56,7 @@ OFFSET_ASSERT(btlResultFadeUpdateParam, pResultArg, 40);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask *btlResultExitBegin(btlResultExitContext *a0);
+void btlResultExitBegin(btlResultExitContext *pCtx);
 s32 btlResultIsAnimDone(btlResultAnimTask *a0);
 s64 btlResultFadeUpdate(s64 mode, btlResultFadeUpdateParam *arg) HIDDEN;
 #ifdef __cplusplus

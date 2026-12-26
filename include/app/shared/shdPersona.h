@@ -978,7 +978,8 @@ struct gfdTask_tag_48_t
     s32 state; ///< 0x150
     u8 unk154[12]; ///< 0x154
     gfdTask_tag_48_t_160_t *pWindow; ///< 0x160
-    fldNpcFlagByte field_168; ///< 0x168
+    s32 field_168; ///< 0x168
+    u8 pad_16c[4]; ///< 0x16C
     s64 userData; ///< 0x170
     gfdTask_tag_48_t_178_t *pMenu; ///< 0x178
     gfdTask_tag_48_t_180_t *pItem; ///< 0x180
@@ -11616,7 +11617,7 @@ OFFSET_ASSERT(shdTexturePulse, timer, 204);
 extern "C" {
 #endif
 void shdPersonaStatusNoop(void);
-s32 shdResultChkReady(void);
+bool shdResultChkReady(void);
 gfdTask *shdPersonaStatusTaskStart(gfdTask *a0, u64 a1, u64 a2, u64 a3, u64 a4);
 s64 shdPersonaStatusTaskUpdate(gfdTask *a0) HIDDEN;
 s64 shdPersonaStatusTaskDestroy(gfdTask *a0) HIDDEN;

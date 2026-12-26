@@ -32,6 +32,24 @@ OFFSET_ASSERT(gfdEPLPolygonThunderSetup, unk24, 36);
 OFFSET_ASSERT(gfdEPLPolygonThunderSetup, seed, 96);
 OFFSET_ASSERT(gfdEPLPolygonThunderSetup, unk64, 100);
 
+/// Size 0x60.
+typedef struct gfdEPLPolygonThunderUpdateParams_tag
+{
+    u8 unk0[4]; ///< 0x0
+    f32 speed; ///< 0x4
+    u8 unk8[16]; ///< 0x8
+    f32 timeScale; ///< 0x18
+    u8 unk1c[64]; ///< 0x1C
+    f32 lifeTime; ///< 0x5C
+} gfdEPLPolygonThunderUpdateParams;
+SIZE_ASSERT(gfdEPLPolygonThunderUpdateParams, 96);
+OFFSET_ASSERT(gfdEPLPolygonThunderUpdateParams, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonThunderUpdateParams, speed, 4);
+OFFSET_ASSERT(gfdEPLPolygonThunderUpdateParams, unk8, 8);
+OFFSET_ASSERT(gfdEPLPolygonThunderUpdateParams, timeScale, 24);
+OFFSET_ASSERT(gfdEPLPolygonThunderUpdateParams, unk1c, 28);
+OFFSET_ASSERT(gfdEPLPolygonThunderUpdateParams, lifeTime, 92);
+
 /// Size 0xB0.
 typedef struct gfdEPLPolygonThunder_tag
 {
@@ -75,7 +93,7 @@ OFFSET_ASSERT(gfdEPLPolygonThunder, unka8, 168);
 /// Size 0x8.
 struct gfdEPLPolygonThunder_tag_A0_t
 {
-    s64 pParams; ///< 0x0
+    gfdEPLPolygonThunderUpdateParams *pParams; ///< 0x0
 };
 SIZE_ASSERT(gfdEPLPolygonThunder_tag_A0_t, 8);
 OFFSET_ASSERT(gfdEPLPolygonThunder_tag_A0_t, pParams, 0);

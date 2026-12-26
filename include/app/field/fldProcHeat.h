@@ -175,11 +175,29 @@ OFFSET_ASSERT(fldSyncData, paramE, 192);
 OFFSET_ASSERT(fldSyncData, paramF, 196);
 OFFSET_ASSERT(fldSyncData, paramG, 200);
 
+/// Size 0x20.
+typedef struct fldWeatherCheckState_tag
+{
+    s32 mode; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    u8 skipFlag; ///< 0x8
+    u8 unk9[15]; ///< 0x9
+    s32 fieldX; ///< 0x18
+    s32 fieldY; ///< 0x1C
+} fldWeatherCheckState;
+SIZE_ASSERT(fldWeatherCheckState, 32);
+OFFSET_ASSERT(fldWeatherCheckState, mode, 0);
+OFFSET_ASSERT(fldWeatherCheckState, unk4, 4);
+OFFSET_ASSERT(fldWeatherCheckState, skipFlag, 8);
+OFFSET_ASSERT(fldWeatherCheckState, unk9, 9);
+OFFSET_ASSERT(fldWeatherCheckState, fieldX, 24);
+OFFSET_ASSERT(fldWeatherCheckState, fieldY, 28);
+
 /// Size 0x50.
 typedef struct fldWeatherCheckTask_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pState; ///< 0x48
+    fldWeatherCheckState *pState; ///< 0x48
 } fldWeatherCheckTask;
 SIZE_ASSERT(fldWeatherCheckTask, 80);
 OFFSET_ASSERT(fldWeatherCheckTask, unk0, 0);
@@ -206,7 +224,7 @@ s64 fldSnowUpdate(s64 a1);
 s64 fldHeatIslandTaskCreate(gfdTask *a1, fldNpcList_t *a2);
 s64 fldWeatherEffectTaskUpdate(gfdTask *a1) HIDDEN;
 s64 fldHeatIslandTaskDestroy(gfdTask *a0) HIDDEN;
-bool fldProcCheckNotHeatIsland(fldAreaWork *a0);
+bool fldProcCheckNotHeatIsland(fldAreaWork *pArea);
 s64 fldStubReturnZero(void);
 s64 fldHeatIslandSetFlag(fldLightContext *pArg, char a1);
 s64 fldHeatIslandSetColor(gfdTask *result, f32 a1, f32 a2, f32 a3, f32 a4);

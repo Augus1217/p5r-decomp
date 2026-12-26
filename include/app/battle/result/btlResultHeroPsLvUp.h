@@ -47,7 +47,7 @@ extern "C" {
 s64 btlResultHeroPsLvUpStart(gfdTask *a0);
 void *btlResultHeroPsLvUpProc(gfdTask *id, f32 deltaTime) HIDDEN;
 void btlResultHeroPsLvUpShutdown(gfdTask *id) HIDDEN;
-gfdTask *btlResultExitItemBegin(btlResultExitItemContext *a0);
+void btlResultExitItemBegin(btlResultExitItemContext *pCtx);
 s32 btlResultIsFadeDone(btlResultFadeTask *a0);
 s64 j_j_cmpDrawResetStateCurrentPrio(s64 a1) HIDDEN;
 #ifdef __cplusplus

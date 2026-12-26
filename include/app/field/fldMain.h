@@ -407,7 +407,7 @@ s64 fldMainGetEnvParamNow(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 fldMainGetEnvParamDiv(fldMainEnvParam *a0, u16 a1, u16 a2, u8 a3, s16 a4, u8 a5);
 void fldMainGetSphereNumber(u16 *pMajor, u16 *pMinor);
 char fldMainCheckOutdoor(u16 major, u16 minor);
-s64 fldMainCheckFieldTable(s64 a1, s64 a2);
+s64 fldMainCheckFieldTable(s32 x, s32 y);
 s32 fldMainCheckSubTable16Enable(s64 a1, s64 a2);
 s64 fldMainDngMapIdCheck(s64 a1);
 s32 fldMainCheckPlaceIdRange(s64 a1);

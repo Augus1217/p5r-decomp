@@ -54,9 +54,7 @@ public:
     s32 m_State; ///< 0xB4
     u8 unkb8[8]; ///< 0xB8
     gfw::Point3 m_HomePosition; ///< 0xC0
-    f32 m_OffsetX; ///< 0xD0
-    f32 m_OffsetY; ///< 0xD4
-    f32 m_OffsetZ; ///< 0xD8
+    f32 m_Offset[3]; ///< 0xD0
     u8 unkdc[4]; ///< 0xDC
     s32 m_RotX; ///< 0xE0
     s32 m_RotY; ///< 0xE4
@@ -137,8 +135,8 @@ public:
     gfdVec3 GetCollisionCenter() const;
     gfdVec3 GetCollisionBottomCenter() const;
     f32 GetCollisionHeight() const;
-    void GetCollisionOffset() const;
-    void GetCollisionBottomOffset() const;
+    gfdVec3 GetCollisionOffset() const;
+    gfdVec3 GetCollisionBottomOffset() const;
     f32 GetCollisionRadius() const;
     char IsCollision(btl::Unit *trgUnit, gfw::Point3 const&trgCenter, f32 space) const;
     char IsCollision(gfw::Point3 const&ownCenter, btl::Unit *trgUnit, gfw::Point3 const&trgCenter, f32 space) const;
@@ -173,9 +171,7 @@ OFFSET_ASSERT(btl::Unit, m_Type, 176);
 OFFSET_ASSERT(btl::Unit, m_State, 180);
 OFFSET_ASSERT(btl::Unit, unkb8, 184);
 OFFSET_ASSERT(btl::Unit, m_HomePosition, 192);
-OFFSET_ASSERT(btl::Unit, m_OffsetX, 208);
-OFFSET_ASSERT(btl::Unit, m_OffsetY, 212);
-OFFSET_ASSERT(btl::Unit, m_OffsetZ, 216);
+OFFSET_ASSERT(btl::Unit, m_Offset, 208);
 OFFSET_ASSERT(btl::Unit, unkdc, 220);
 OFFSET_ASSERT(btl::Unit, m_RotX, 224);
 OFFSET_ASSERT(btl::Unit, m_RotY, 228);

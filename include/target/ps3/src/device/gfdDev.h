@@ -54,11 +54,25 @@ OFFSET_ASSERT(gfdBlendFuncEntry, dstAlpha, 14);
 typedef struct gfdBlendModeCmd_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pParam; ///< 0x8
+    gfdBlendModeParam *pParam; ///< 0x8
 } gfdBlendModeCmd;
 SIZE_ASSERT(gfdBlendModeCmd, 16);
 OFFSET_ASSERT(gfdBlendModeCmd, unk0, 0);
 OFFSET_ASSERT(gfdBlendModeCmd, pParam, 8);
+
+/// Size 0x10.
+typedef struct gfdBlendModeParam_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s32 mode; ///< 0x8
+    u8 enabled; ///< 0xC
+    u8 unkd[3]; ///< 0xD
+} gfdBlendModeParam;
+SIZE_ASSERT(gfdBlendModeParam, 16);
+OFFSET_ASSERT(gfdBlendModeParam, unk0, 0);
+OFFSET_ASSERT(gfdBlendModeParam, mode, 8);
+OFFSET_ASSERT(gfdBlendModeParam, enabled, 12);
+OFFSET_ASSERT(gfdBlendModeParam, unkd, 13);
 
 /// Size 0x10.
 typedef struct gfdBlendOpCmd_tag
@@ -379,11 +393,29 @@ OFFSET_ASSERT(gfdSkinnedStateCounter, unk12, 18);
 typedef struct gfdStencilFuncCmd_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pParam; ///< 0x8
+    gfdStencilFuncParam *pParam; ///< 0x8
 } gfdStencilFuncCmd;
 SIZE_ASSERT(gfdStencilFuncCmd, 16);
 OFFSET_ASSERT(gfdStencilFuncCmd, unk0, 0);
 OFFSET_ASSERT(gfdStencilFuncCmd, pParam, 8);
+
+/// Size 0x10.
+typedef struct gfdStencilFuncParam_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s32 func; ///< 0x8
+    u8 ref; ///< 0xC
+    u8 readMask; ///< 0xD
+    u8 writeMask; ///< 0xE
+    u8 unkf[1]; ///< 0xF
+} gfdStencilFuncParam;
+SIZE_ASSERT(gfdStencilFuncParam, 16);
+OFFSET_ASSERT(gfdStencilFuncParam, unk0, 0);
+OFFSET_ASSERT(gfdStencilFuncParam, func, 8);
+OFFSET_ASSERT(gfdStencilFuncParam, ref, 12);
+OFFSET_ASSERT(gfdStencilFuncParam, readMask, 13);
+OFFSET_ASSERT(gfdStencilFuncParam, writeMask, 14);
+OFFSET_ASSERT(gfdStencilFuncParam, unkf, 15);
 
 /// Size 0x10.
 typedef struct gfdStencilOpCmd_tag

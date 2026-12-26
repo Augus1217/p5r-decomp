@@ -7,7 +7,7 @@
 class appSaveMiscTableExtra
 {
 public:
-    s64 m_pBuffer; ///< 0x8
+    appSaveMiscRecord *m_pBuffer; ///< 0x8
     s32 m_Id; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Store();
     virtual bool Load();
-    virtual u16 *SwapEndian();
+    virtual bool SwapEndian();
 };
 SIZE_ASSERT(appSaveMiscTableExtra, 24);
 OFFSET_ASSERT(appSaveMiscTableExtra, m_pBuffer, 8);

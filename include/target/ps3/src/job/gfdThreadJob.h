@@ -577,6 +577,22 @@ SIZE_ASSERT(gfdRenderCallbackState, 336);
 OFFSET_ASSERT(gfdRenderCallbackState, unk0, 0);
 OFFSET_ASSERT(gfdRenderCallbackState, flags, 332);
 
+/// Size 0x20.
+typedef struct gfdRenderSortItem_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s32 flags; ///< 0x8
+    u8 unkc[12]; ///< 0xC
+    f32 depth; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} gfdRenderSortItem;
+SIZE_ASSERT(gfdRenderSortItem, 32);
+OFFSET_ASSERT(gfdRenderSortItem, unk0, 0);
+OFFSET_ASSERT(gfdRenderSortItem, flags, 8);
+OFFSET_ASSERT(gfdRenderSortItem, unkc, 12);
+OFFSET_ASSERT(gfdRenderSortItem, depth, 24);
+OFFSET_ASSERT(gfdRenderSortItem, unk1c, 28);
+
 /// Size 0x30.
 typedef struct gfdRenderUpdateJob_tag
 {
@@ -682,16 +698,6 @@ OFFSET_ASSERT(gfdThJobEplParticleVelocityState, velMin, 124);
 OFFSET_ASSERT(gfdThJobEplParticleVelocityState, velMax, 128);
 OFFSET_ASSERT(gfdThJobEplParticleVelocityState, speed, 132);
 
-/// Size 0x38.
-typedef struct gfdThJobListLink_tag
-{
-    u8 unk0[48]; ///< 0x0
-    gfdThJobListLink *pNext; ///< 0x30
-} gfdThJobListLink;
-SIZE_ASSERT(gfdThJobListLink, 56);
-OFFSET_ASSERT(gfdThJobListLink, unk0, 0);
-OFFSET_ASSERT(gfdThJobListLink, pNext, 48);
-
 /// Size 0xC0.
 typedef struct gfdThJobMeshNode_tag
 {
@@ -783,12 +789,26 @@ typedef struct gfdThJobPruneHead_tag
 {
     s32 state; ///< 0x0
     u8 unk4[20]; ///< 0x4
-    s64 pNode; ///< 0x18
+    gfdThJobPruneNode *pNode; ///< 0x18
 } gfdThJobPruneHead;
 SIZE_ASSERT(gfdThJobPruneHead, 32);
 OFFSET_ASSERT(gfdThJobPruneHead, state, 0);
 OFFSET_ASSERT(gfdThJobPruneHead, unk4, 4);
 OFFSET_ASSERT(gfdThJobPruneHead, pNode, 24);
+
+/// Size 0x48.
+typedef struct gfdThJobPruneNode_tag
+{
+    u8 unk0[40]; ///< 0x0
+    s64 pNext; ///< 0x28
+    u8 unk30[16]; ///< 0x30
+    s64 pInfo; ///< 0x40
+} gfdThJobPruneNode;
+SIZE_ASSERT(gfdThJobPruneNode, 72);
+OFFSET_ASSERT(gfdThJobPruneNode, unk0, 0);
+OFFSET_ASSERT(gfdThJobPruneNode, pNext, 40);
+OFFSET_ASSERT(gfdThJobPruneNode, unk30, 48);
+OFFSET_ASSERT(gfdThJobPruneNode, pInfo, 64);
 
 /// Size 0x10.
 typedef struct gfdThJobReleaseBuf_tag
@@ -863,6 +883,20 @@ OFFSET_ASSERT(gfdThJobSkinSrc, unk0, 0);
 OFFSET_ASSERT(gfdThJobSkinSrc, vertexNum, 8);
 OFFSET_ASSERT(gfdThJobSkinSrc, unkc, 12);
 OFFSET_ASSERT(gfdThJobSkinSrc, pVertex, 16);
+
+/// Size 0x48.
+typedef struct gfdThJobSortNode_tag
+{
+    u8 unk0[48]; ///< 0x0
+    gfdThJobSortNode *pNext; ///< 0x30
+    u8 unk38[8]; ///< 0x38
+    gfdRenderSortItem *pItem; ///< 0x40
+} gfdThJobSortNode;
+SIZE_ASSERT(gfdThJobSortNode, 72);
+OFFSET_ASSERT(gfdThJobSortNode, unk0, 0);
+OFFSET_ASSERT(gfdThJobSortNode, pNext, 48);
+OFFSET_ASSERT(gfdThJobSortNode, unk38, 56);
+OFFSET_ASSERT(gfdThJobSortNode, pItem, 64);
 
 /// Size 0x56.
 typedef struct gfdThJobSourceExt_tag
@@ -939,54 +973,6 @@ OFFSET_ASSERT(gfdThJob, flags, 24);
 OFFSET_ASSERT(gfdThJob, unk1c, 28);
 OFFSET_ASSERT(gfdThJob, num, 32);
 
-/// Size 0x48.
-struct sub_1003A60_ret_t
-{
-    u8 unk0[48]; ///< 0x0
-    s64 unk30; ///< 0x30
-    u8 unk38[8]; ///< 0x38
-    sub_1003A60_ret_t_40_t *unk40; ///< 0x40
-};
-SIZE_ASSERT(sub_1003A60_ret_t, 72);
-OFFSET_ASSERT(sub_1003A60_ret_t, unk0, 0);
-OFFSET_ASSERT(sub_1003A60_ret_t, unk30, 48);
-OFFSET_ASSERT(sub_1003A60_ret_t, unk38, 56);
-OFFSET_ASSERT(sub_1003A60_ret_t, unk40, 64);
-
-/// Size 0x1C.
-struct sub_1003A60_ret_t_40_t
-{
-    u8 unk0[24]; ///< 0x0
-    f32 unk18; ///< 0x18
-};
-SIZE_ASSERT(sub_1003A60_ret_t_40_t, 28);
-OFFSET_ASSERT(sub_1003A60_ret_t_40_t, unk0, 0);
-OFFSET_ASSERT(sub_1003A60_ret_t_40_t, unk18, 24);
-
-/// Size 0x48.
-struct sub_1003B50_ret_t
-{
-    u8 unk0[48]; ///< 0x0
-    s64 unk30; ///< 0x30
-    u8 unk38[8]; ///< 0x38
-    sub_1003B50_ret_t_40_t *unk40; ///< 0x40
-};
-SIZE_ASSERT(sub_1003B50_ret_t, 72);
-OFFSET_ASSERT(sub_1003B50_ret_t, unk0, 0);
-OFFSET_ASSERT(sub_1003B50_ret_t, unk30, 48);
-OFFSET_ASSERT(sub_1003B50_ret_t, unk38, 56);
-OFFSET_ASSERT(sub_1003B50_ret_t, unk40, 64);
-
-/// Size 0x1C.
-struct sub_1003B50_ret_t_40_t
-{
-    u8 unk0[24]; ///< 0x0
-    f32 unk18; ///< 0x18
-};
-SIZE_ASSERT(sub_1003B50_ret_t_40_t, 28);
-OFFSET_ASSERT(sub_1003B50_ret_t_40_t, unk0, 0);
-OFFSET_ASSERT(sub_1003B50_ret_t_40_t, unk18, 24);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -1061,9 +1047,9 @@ gfdRenderUpdateJob **gfdRenderUpdateJobRun(gfdRenderUpdateJob **result, long dou
 void gfdArg0SetGame(gfdGameCallback *pCallback, u32 *pFlags);
 gfdRenderUpdateJob **gfdThJobListUpdate(gfdRenderUpdateJob **list) HIDDEN;
 void gfdArg0SetGameOther(gfdGameCallback *pCallback, u32 *pFlags);
-gfdThJobPruneHead **gfdThJobListPrune(gfdThJobPruneHead **head) HIDDEN;
-sub_1003A60_ret_t *gfdThJobListSortAsc(gfdThJobListLink *a0);
-sub_1003B50_ret_t *gfdThJobListSortDesc(gfdThJobListLink *a0);
+gfdThJobPruneNode *gfdThJobListPrune(gfdThJobPruneHead **ppHead) HIDDEN;
+gfdThJobSortNode *gfdThJobListSortAsc(gfdThJobSortNode *pList);
+gfdThJobSortNode *gfdThJobListSortDesc(gfdThJobSortNode *pList);
 extern _VmathVector3 gfdEPLVec3AxisY;
 extern gfdParamsVec3 gfdDefaultParams;
 extern s64 gfdThJobGlitterFuncTable[2] HIDDEN;

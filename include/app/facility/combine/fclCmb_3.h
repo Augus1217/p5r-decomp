@@ -8,16 +8,16 @@ class fclCardTypeList
 {
 public:
     fclCardTypeListTarget *m_pTarget; ///< 0x8
-    s64 m_unk10; ///< 0x10
-    s64 m_unk18; ///< 0x18
-    s64 m_unk20; ///< 0x20
-    s64 m_unk28; ///< 0x28
+    utlRefCounted2 *m_unk10; ///< 0x10
+    utlRefCounted2 *m_unk18; ///< 0x18
+    utlRefCounted2 *m_unk20; ///< 0x20
+    utlRefCounted2 **m_unk28; ///< 0x28
     s64 m_unk30; ///< 0x30
     u8 m_unk38[8]; ///< 0x38
     fclCardTypeListOwner *m_unk40; ///< 0x40
 
     virtual u32 *dtor();
-    virtual u32 *Destroy();
+    virtual void Destroy();
     virtual s64 GetInfo();
     ~fclCardTypeList();
 };
@@ -193,10 +193,10 @@ typedef struct fclCmbModelAttachWork_tag
 {
     s32 flags; ///< 0x0
     u8 unk4[4]; ///< 0x4
-    s64 pResUnit; ///< 0x8
-    s64 pMesh; ///< 0x10
+    appResrcUnit *pResUnit; ///< 0x8
+    gfdMesh *pMesh; ///< 0x10
     u8 unk18[256]; ///< 0x18
-    s64 pNode; ///< 0x118
+    gfdNode *pNode; ///< 0x118
     s32 renderStateId; ///< 0x120
     u8 unk124[4]; ///< 0x124
 } fclCmbModelAttachWork;

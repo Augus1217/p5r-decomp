@@ -98,11 +98,27 @@ OFFSET_ASSERT(appKeysDialog, pState, 72);
 typedef struct appMemoryCardCursorOwner_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pState; ///< 0x48
+    appMemoryCardCursorState *pState; ///< 0x48
 } appMemoryCardCursorOwner;
 SIZE_ASSERT(appMemoryCardCursorOwner, 80);
 OFFSET_ASSERT(appMemoryCardCursorOwner, unk0, 0);
 OFFSET_ASSERT(appMemoryCardCursorOwner, pState, 72);
+
+/// Size 0x1C48.
+typedef struct appMemoryCardCursorState_tag
+{
+    u8 unk0[7192]; ///< 0x0
+    s32 cursor; ///< 0x1C18
+    u8 unk1c1c[36]; ///< 0x1C1C
+    s32 page; ///< 0x1C40
+    u8 unk1c44[4]; ///< 0x1C44
+} appMemoryCardCursorState;
+SIZE_ASSERT(appMemoryCardCursorState, 7240);
+OFFSET_ASSERT(appMemoryCardCursorState, unk0, 0);
+OFFSET_ASSERT(appMemoryCardCursorState, cursor, 7192);
+OFFSET_ASSERT(appMemoryCardCursorState, unk1c1c, 7196);
+OFFSET_ASSERT(appMemoryCardCursorState, page, 7232);
+OFFSET_ASSERT(appMemoryCardCursorState, unk1c44, 7236);
 
 /// Size 0x50.
 typedef struct appMemoryCardPageOwner_tag
@@ -128,11 +144,27 @@ OFFSET_ASSERT(appMemoryCardPageState, page, 7236);
 typedef struct appMemoryCardTitleCursorOwner_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pState; ///< 0x48
+    appMemoryCardTitleCursorState *pState; ///< 0x48
 } appMemoryCardTitleCursorOwner;
 SIZE_ASSERT(appMemoryCardTitleCursorOwner, 80);
 OFFSET_ASSERT(appMemoryCardTitleCursorOwner, unk0, 0);
 OFFSET_ASSERT(appMemoryCardTitleCursorOwner, pState, 72);
+
+/// Size 0x1C48.
+typedef struct appMemoryCardTitleCursorState_tag
+{
+    u8 unk0[7192]; ///< 0x0
+    s32 cursor; ///< 0x1C18
+    u8 unk1c1c[36]; ///< 0x1C1C
+    s32 page; ///< 0x1C40
+    u8 unk1c44[4]; ///< 0x1C44
+} appMemoryCardTitleCursorState;
+SIZE_ASSERT(appMemoryCardTitleCursorState, 7240);
+OFFSET_ASSERT(appMemoryCardTitleCursorState, unk0, 0);
+OFFSET_ASSERT(appMemoryCardTitleCursorState, cursor, 7192);
+OFFSET_ASSERT(appMemoryCardTitleCursorState, unk1c1c, 7196);
+OFFSET_ASSERT(appMemoryCardTitleCursorState, page, 7232);
+OFFSET_ASSERT(appMemoryCardTitleCursorState, unk1c44, 7236);
 
 typedef struct appMenuDialogData_tag
 {

@@ -123,7 +123,7 @@ void gfdNavGenerateShutdownTask(gfdTask *id);
 void gfdDeviceJobSyncPort(s32 a0);
 s64 gfdDeviceJobSyncPortAll(void);
 void gfdDeviceJobFlush(void);
-void gfdDeviceJobSubmit(s64 a0, u64 *a1);
+void gfdDeviceJobSubmit(s64 port, u64 *pJob);
 s64 gfdJobQueueWaitJob(gfdJobQueueCore *a0, gfdJobHandle *a1);
 s64 gfdDeviceEffectGetVertexIndexBuffer(s64 a0, gfdEffectRenderJob *a1);
 s64 gfdJobQueueThreadMain(utlDecodeJob *a0) HIDDEN;

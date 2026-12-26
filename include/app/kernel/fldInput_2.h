@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlStruct.h"
+#include "app/unknown/fldSwitchBinding.h"
 #include "app/utility/utlCallback.h"
 
 #ifdef __cplusplus
@@ -904,12 +905,13 @@ OFFSET_ASSERT(fldSelectViewItems, indexVersion, 176);
 OFFSET_ASSERT(fldSelectViewItems, pAllocator, 184);
 
 #ifdef __cplusplus
-class fldSwitchBindingHolder
+/// Size 0x8.
+class fldSwitchBindingHolder : public fldSwitchBinding
 {
 public:
-    // layout unknown: no IDB struct
     ~fldSwitchBindingHolder();
 };
+SIZE_ASSERT(fldSwitchBindingHolder, 8);
 #endif
 
 /// Size 0x8.

@@ -389,7 +389,7 @@ OFFSET_ASSERT(itfBacklogInitParam, pSlot, 24);
 typedef struct itfBacklogInitSlot_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pState; ///< 0x48
+    itfBacklogDrawTaskState *pState; ///< 0x48
 } itfBacklogInitSlot;
 SIZE_ASSERT(itfBacklogInitSlot, 80);
 OFFSET_ASSERT(itfBacklogInitSlot, unk0, 0);
@@ -933,7 +933,7 @@ void itfBacklogVoiceSetBank(itfBacklogOwner *a0, s32 a1);
 void itfBacklogVoiceDestroy(itfMesOwner *a0);
 void itfBacklogSetStopFlag(s64 a0);
 s64 itfBacklogTaskUpdate(itfBacklogTask_t *a0, f32 a1) HIDDEN;
-void **itfBacklogTaskDestroy(gfdTask *a0) HIDDEN;
+void itfBacklogTaskDestroy(gfdTask *a0) HIDDEN;
 s64 itfBacklogDrawList(s64 a0, itfBacklogListParam *a1) HIDDEN;
 s64 itfBacklogDrawOutlinePoly(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8, f32 a9, f32 a10);
 s64 itfBacklogSetSpriteCentered(sprWork_s *a1, s32 a2, u32 a3, u32 a4, f32 a5, f32 a6, f32 a7);

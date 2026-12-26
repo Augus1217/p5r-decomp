@@ -33,16 +33,16 @@ OFFSET_ASSERT(fldEmyEffectTarget, unk5f8, 1528);
 OFFSET_ASSERT(fldEmyEffectTarget, flags, 1532);
 
 /// Size 0x5FF.
-typedef struct fldEmyMiscActor_tag
+typedef struct PACKED fldEmyMiscActor_tag
 {
     u8 unk0[1532]; ///< 0x0
-    u8 flags; ///< 0x5FC
-    u8 unk5fe[2]; ///< 0x5FD
+    u16 flags; ///< 0x5FC
+    u8 unk5fe; ///< 0x5FE
 } fldEmyMiscActor;
 SIZE_ASSERT(fldEmyMiscActor, 1535);
 OFFSET_ASSERT(fldEmyMiscActor, unk0, 0);
 OFFSET_ASSERT(fldEmyMiscActor, flags, 1532);
-OFFSET_ASSERT(fldEmyMiscActor, unk5fe, 1533);
+OFFSET_ASSERT(fldEmyMiscActor, unk5fe, 1534);
 
 /// Size 0x600.
 typedef struct fldEmyState_tag
@@ -124,7 +124,7 @@ typedef struct fldEnemyInActor_tag
     u8 unk0[1533]; ///< 0x0
     u8 flags; ///< 0x5FD
     u8 unk5fe[154]; ///< 0x5FE
-    s64 pParam; ///< 0x698
+    fldEnemyParamAlert *pParam; ///< 0x698
 } fldEnemyInActor;
 SIZE_ASSERT(fldEnemyInActor, 1696);
 OFFSET_ASSERT(fldEnemyInActor, unk0, 0);
@@ -151,6 +151,22 @@ typedef struct fldEnemyMoveEntry_tag
 SIZE_ASSERT(fldEnemyMoveEntry, 1536);
 OFFSET_ASSERT(fldEnemyMoveEntry, unk0, 0);
 OFFSET_ASSERT(fldEnemyMoveEntry, flags, 1535);
+
+/// Size 0x10.
+typedef struct fldEnemyParamAlert_tag
+{
+    u8 unk0[4]; ///< 0x0
+    u8 flags; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+    s16 checkFuncId; ///< 0x8
+    u8 unka[6]; ///< 0xA
+} fldEnemyParamAlert;
+SIZE_ASSERT(fldEnemyParamAlert, 16);
+OFFSET_ASSERT(fldEnemyParamAlert, unk0, 0);
+OFFSET_ASSERT(fldEnemyParamAlert, flags, 4);
+OFFSET_ASSERT(fldEnemyParamAlert, unk5, 5);
+OFFSET_ASSERT(fldEnemyParamAlert, checkFuncId, 8);
+OFFSET_ASSERT(fldEnemyParamAlert, unka, 10);
 
 /// Size 0x600.
 typedef struct fldEnemyStatus_tag
@@ -338,11 +354,25 @@ OFFSET_ASSERT(fldListLocalNode, pNext, 0);
 typedef struct fldLocalEnemyInfo_tag
 {
     u8 unk0[1688]; ///< 0x0
-    s64 pState; ///< 0x698
+    fldLocalEnemyState *pState; ///< 0x698
 } fldLocalEnemyInfo;
 SIZE_ASSERT(fldLocalEnemyInfo, 1696);
 OFFSET_ASSERT(fldLocalEnemyInfo, unk0, 0);
 OFFSET_ASSERT(fldLocalEnemyInfo, pState, 1688);
+
+/// Size 0x10.
+typedef struct fldLocalEnemyState_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s16 stateNo; ///< 0x8
+    s16 lookupId; ///< 0xA
+    u8 unkc[4]; ///< 0xC
+} fldLocalEnemyState;
+SIZE_ASSERT(fldLocalEnemyState, 16);
+OFFSET_ASSERT(fldLocalEnemyState, unk0, 0);
+OFFSET_ASSERT(fldLocalEnemyState, stateNo, 8);
+OFFSET_ASSERT(fldLocalEnemyState, lookupId, 10);
+OFFSET_ASSERT(fldLocalEnemyState, unkc, 12);
 
 /// Size 0x50.
 typedef struct fldNearEnemyOwner_tag

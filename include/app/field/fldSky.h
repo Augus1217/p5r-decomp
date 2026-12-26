@@ -9,7 +9,7 @@ typedef struct fldSkyGrid_tag
     u8 unk0[16]; ///< 0x0
     s64 pColors; ///< 0x10
     s32 curIndex; ///< 0x18
-    u8 unk1c[4]; ///< 0x1C
+    s32 blendTypeMax; ///< 0x1C
     s32 blendMode; ///< 0x20
     f32 alpha; ///< 0x24
     u8 visible; ///< 0x28
@@ -19,7 +19,7 @@ SIZE_ASSERT(fldSkyGrid, 48);
 OFFSET_ASSERT(fldSkyGrid, unk0, 0);
 OFFSET_ASSERT(fldSkyGrid, pColors, 16);
 OFFSET_ASSERT(fldSkyGrid, curIndex, 24);
-OFFSET_ASSERT(fldSkyGrid, unk1c, 28);
+OFFSET_ASSERT(fldSkyGrid, blendTypeMax, 28);
 OFFSET_ASSERT(fldSkyGrid, blendMode, 32);
 OFFSET_ASSERT(fldSkyGrid, alpha, 36);
 OFFSET_ASSERT(fldSkyGrid, visible, 40);
