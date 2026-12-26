@@ -8,9 +8,9 @@
 
 INCLUDE_ASM(shdPersonaStatusNoop);
 
-s32 shdResultChkReady()
+bool shdResultChkReady(void)
 {
-    return 1;
+    return true;
 }
 
 INCLUDE_ASM(shdPersonaStatusTaskStart);

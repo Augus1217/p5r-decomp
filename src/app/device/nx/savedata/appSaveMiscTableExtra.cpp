@@ -6,13 +6,12 @@ INCLUDE_ASM(_ZN21appSaveMiscTableExtra9SetBufferElm);
 INCLUDE_ASM(_ZN21appSaveMiscTableExtra7GetSizeEv);
 INCLUDE_ASM(_ZN21appSaveMiscTableExtra5StoreEv);
 INCLUDE_ASM(_ZN21appSaveMiscTableExtra4LoadEv);
-u16 *appSaveMiscTableExtra::SwapEndian()
+bool appSaveMiscTableExtra::SwapEndian()
 {
-    appSaveMiscRecord *data = reinterpret_cast<appSaveMiscRecord *>(m_pBuffer);
-    if (data != nullptr)
+    if (m_pBuffer != nullptr)
     {
-        appSaveSwapHalfWordRecords(data);
-        return reinterpret_cast<u16 *>(1);
+        appSaveSwapHalfWordRecords(m_pBuffer);
+        return true;
     }
-    return nullptr;
+    return false;
 }

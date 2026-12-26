@@ -27,31 +27,31 @@ INCLUDE_ASM(_ZN3btl4boss5LAST115GetCameraBoundsEP22btlBossLast0Bounds_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST113GetEnemyScaleEP28btlBossLast0TargetSphere_tagP27btlBossLast0TargetQuery_tag);
 #ifdef NON_MATCHING
 // 2/33 words differ
-datEnemyCylinder *btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *pCylinder)
+bool btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *pCylinder)
 {
-    if (datIsEnemy((datUnit *)pCylinder->pUnit))
+    if (datIsEnemy(pCylinder->pUnit))
     {
-        s32 idx = datGetID((datUnit *)pCylinder->pUnit) - 240;
+        s32 idx = datGetID(pCylinder->pUnit) - 240;
         if ((u32)idx <= 3)
         {
-            if (datEnemyGetVisualTable(datGetID((datUnit *)pCylinder->pUnit)))
+            if (datEnemyGetVisualTable(datGetID(pCylinder->pUnit)))
             {
                 pCylinder->centerX = 0;
                 pCylinder->centerY = BTL_BOSS_LAST1_CYLINDER_CENTER_Y[idx];
                 pCylinder->centerZ = 0;
                 pCylinder->radiusHeight = 0x4448000044898000LL;
-                return (datEnemyCylinder *)1;
+                return true;
             }
-            return nullptr;
+            return false;
         }
     }
-    return nullptr;
+    return false;
 }
 
 #else
 #ifdef NON_MATCHING
 // 25/35 words differ
-datEnemyCylinder *btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *pCylinder)
+bool btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *pCylinder)
 {
     if (datIsEnemy((datUnit *)pCylinder->pUnit))
     {
@@ -64,12 +64,12 @@ datEnemyCylinder *btl::boss::LAST1::Start(btlBossLast1CollisionCylinder *pCylind
                 pCylinder->centerY = BTL_BOSS_LAST1_CYLINDER_CENTER_Y[idx];
                 pCylinder->centerZ = 0;
                 pCylinder->radiusHeight = 0x4448000044898000LL;
-                return (datEnemyCylinder *)1;
+                return true;
             }
-            return nullptr;
+            return false;
         }
     }
-    return nullptr;
+    return false;
 }
 
 #else

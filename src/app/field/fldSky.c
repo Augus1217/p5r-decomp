@@ -70,7 +70,7 @@ void fldSkySetBlendType(s32 type)
         }
         else
         {
-            clamped = *(s32 *)grid->unk1c;
+            clamped = grid->blendTypeMax;
             if (clamped >= type)
             {
                 clamped = type;
@@ -92,7 +92,7 @@ gfdTask *fldSkyFilterInitRead(gfdTask *parent)
         grid->blendMode = 2;
         grid->alpha = 1.0f;
         grid->curIndex = -1;
-        *(s32 *)grid->unk1c = -1;
+        grid->blendTypeMax = -1;
         fldSkyData = gfdTaskStartCore(NULL, "field sky filter", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyUpdate, NULL, (void (*)(gfdTask *))fldSkyShutdown, grid, NULL);
     }
     return gfdTaskStartCore(parent, "fldSky Init Read", 1, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldSkyCheckReady, NULL, NULL, NULL, NULL);

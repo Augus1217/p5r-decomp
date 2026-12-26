@@ -7,7 +7,7 @@ INCLUDE_ASM(btlResultHeroPsLvUpProc);
 INCLUDE_ASM(btlResultHeroPsLvUpShutdown);
 #ifdef NON_MATCHING
 // 16/20 words differ
-gfdTask *btlResultExitItemBegin(btlResultExitItemContext *a0)
+void btlResultExitItemBegin(btlResultExitItemContext *a0)
 {
     btlResultExitItemState *pState = a0->pState;
 
@@ -18,7 +18,6 @@ gfdTask *btlResultExitItemBegin(btlResultExitItemContext *a0)
     } else {
         pState->state = 7;
     }
-    return (gfdTask *)a0;
 }
 #else
 INCLUDE_ASM(btlResultExitItemBegin);

@@ -673,9 +673,9 @@ gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 {
     const f32 *home = &a0->m_HomePosition.m_Pnt.x;
     gfdVec3 result;
-    result.x = a0->m_OffsetX + home[0];
-    result.y = a0->m_OffsetY + home[1];
-    result.z = home[2] + a0->m_OffsetZ;
+    result.x = a0->m_Offset[0] + home[0];
+    result.y = a0->m_Offset[1] + home[1];
+    result.z = home[2] + a0->m_Offset[2];
     return result;
 }
 
@@ -686,9 +686,9 @@ gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 {
     const f32 *home = &a0->m_HomePosition.m_Pnt.x;
     gfdVec3 result;
-    result.z = a0->m_OffsetZ + home[2];
-    result.y = a0->m_OffsetY + home[1];
-    result.x = a0->m_OffsetX + home[0];
+    result.z = a0->m_Offset[2] + home[2];
+    result.y = a0->m_Offset[1] + home[1];
+    result.x = a0->m_Offset[0] + home[0];
     return result;
 }
 
@@ -698,9 +698,9 @@ gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 {
     gfdVec3 result;
-    result.y = a0->m_OffsetY + a0->m_HomePosition.m_Pnt.y;
-    result.x = a0->m_OffsetX + a0->m_HomePosition.m_Pnt.x;
-    result.z = a0->m_OffsetZ + a0->m_HomePosition.m_Pnt.z;
+    result.y = a0->m_Offset[1] + a0->m_HomePosition.m_Pnt.y;
+    result.x = a0->m_Offset[0] + a0->m_HomePosition.m_Pnt.x;
+    result.z = a0->m_Offset[2] + a0->m_HomePosition.m_Pnt.z;
     return result;
 }
 
@@ -710,9 +710,9 @@ gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 {
     gfdVec3 result;
-    result.y = a0->m_OffsetY + a0->m_HomePosition.m_Pnt.y;
-    result.x = a0->m_OffsetX + a0->m_HomePosition.m_Pnt.x;
-    result.z = a0->m_OffsetZ + a0->m_HomePosition.m_Pnt.z;
+    result.y = a0->m_Offset[1] + a0->m_HomePosition.m_Pnt.y;
+    result.x = a0->m_Offset[0] + a0->m_HomePosition.m_Pnt.x;
+    result.z = a0->m_Offset[2] + a0->m_HomePosition.m_Pnt.z;
     return result;
 }
 
@@ -721,9 +721,9 @@ gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 // 7/8 words differ
 gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 {
-    f32 y = a0->m_OffsetY + a0->m_HomePosition.m_Pnt.y;
-    f32 x = a0->m_OffsetX + a0->m_HomePosition.m_Pnt.x;
-    f32 z = a0->m_OffsetZ + a0->m_HomePosition.m_Pnt.z;
+    f32 y = a0->m_Offset[1] + a0->m_HomePosition.m_Pnt.y;
+    f32 x = a0->m_Offset[0] + a0->m_HomePosition.m_Pnt.x;
+    f32 z = a0->m_Offset[2] + a0->m_HomePosition.m_Pnt.z;
     gfdVec3 result = {x, y, z};
     return result;
 }
@@ -734,9 +734,9 @@ gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 {
     gfdVec3 result;
-    result.x = a0->m_OffsetX + a0->m_HomePosition.m_Pnt.x;
-    result.y = a0->m_OffsetY + a0->m_HomePosition.m_Pnt.y;
-    result.z = a0->m_OffsetZ + a0->m_HomePosition.m_Pnt.z;
+    result.x = a0->m_Offset[0] + a0->m_HomePosition.m_Pnt.x;
+    result.y = a0->m_Offset[1] + a0->m_HomePosition.m_Pnt.y;
+    result.z = a0->m_Offset[2] + a0->m_HomePosition.m_Pnt.z;
     return result;
 }
 
@@ -746,9 +746,9 @@ gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 {
     gfdVec3 result;
-    result.x = a0->m_OffsetX + a0->m_HomePosition.m_Pnt.x;
-    result.y = a0->m_OffsetY + a0->m_HomePosition.m_Pnt.y;
-    result.z = a0->m_OffsetZ + a0->m_HomePosition.m_Pnt.z;
+    result.x = a0->m_Offset[0] + a0->m_HomePosition.m_Pnt.x;
+    result.y = a0->m_Offset[1] + a0->m_HomePosition.m_Pnt.y;
+    result.z = a0->m_Offset[2] + a0->m_HomePosition.m_Pnt.z;
     return result;
 }
 
@@ -758,9 +758,9 @@ gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 gfdVec3 btlUnitGetHomeX(btl::Unit *a0)
 {
     gfdVec3 result;
-    result.z = a0->m_OffsetZ + a0->m_HomePosition.m_Pnt.z;
-    result.y = a0->m_OffsetY + a0->m_HomePosition.m_Pnt.y;
-    result.x = a0->m_OffsetX + a0->m_HomePosition.m_Pnt.x;
+    result.z = a0->m_Offset[2] + a0->m_HomePosition.m_Pnt.z;
+    result.y = a0->m_Offset[1] + a0->m_HomePosition.m_Pnt.y;
+    result.x = a0->m_Offset[0] + a0->m_HomePosition.m_Pnt.x;
     return result;
 }
 #else

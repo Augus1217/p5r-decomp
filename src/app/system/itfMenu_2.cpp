@@ -545,7 +545,7 @@ INCLUDE_ASM(itfMenuGaugeGetButtonIndex);
 INCLUDE_ASM(itfMenuGaugeCheckButtonState);
 bool itfMenuGaugeColorCheckPanel(itfMenuGaugeColorWork *a0)
 {
-    return fldPersonaStatusCheckCancel((fldPersonaStatusPanelState *)a0->pPanelState);
+    return fldPersonaStatusCheckCancel(a0->pPanelState);
 }
 
 INCLUDE_ASM(_ZN15itfMenuItemListC1El);
@@ -557,7 +557,7 @@ INCLUDE_ASM(itfInputEntryListSetEnableByType);
 INCLUDE_ASM(itfMenuWidgetCheckPersonaStatusInput);
 bool itfMenuPanelCheckPersonaStatus(fldMenuPanelWork *a0)
 {
-    fldPersonaStatusPanelState *pPanelState = (fldPersonaStatusPanelState *)a0->pPanelState;
+    fldPersonaStatusPanelState *pPanelState = a0->pPanelState;
 
     if (pPanelState != NULL && fldPersonaStatusCheckCancel(pPanelState)) {
         return true;
@@ -583,36 +583,35 @@ gameDaifugouTable::~gameDaifugouTable()
     gameDaifugouCallback *pCallback;
 
     if (m_pRefThird != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRefThird);
+        utlRefCountedRelease(m_pRefThird);
     }
     if (m_pRefSecond != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRefSecond);
+        utlRefCountedRelease(m_pRefSecond);
     }
     pCallback = m_pCallback;
     m_pCallback = NULL;
     if (pCallback != NULL) {
-        ((void (*)(gameDaifugouCallback *))pCallback->pSlot->fnCallback)(pCallback);
+        pCallback->pSlot->fnCallback(pCallback);
     }
     if (m_pRefFirst != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pRefFirst);
+        utlRefCountedRelease(m_pRefFirst);
     }
     if (m_pState != NULL) {
         utlRefCountedRelease((utlRefCounted2 *)m_pState);
     }
     if (m_pBuffer != 0) {
-        utlRefCountedRelease((utlRefCounted2 *)m_pBuffer);
+        utlRefCountedRelease(m_pBuffer);
     }
 }
 
 #ifdef NON_MATCHING
 // 4/21 words differ
-u32 *gameDaifugouTable::Destroy()
+void gameDaifugouTable::Destroy()
 {
     this->~gameDaifugouTable();
     if (this != NULL) {
-        return ((u32 *(*)(gameDaifugouTableOwner *, gameDaifugouTable *))m_pOwner->pSlot->fnGetTable)(m_pOwner, this);
+        m_pOwner->pSlot->fnGetTable(m_pOwner, this);
     }
-    return NULL;
 }
 #else
 INCLUDE_ASM(_ZN17gameDaifugouTable7DestroyEv);
@@ -656,14 +655,14 @@ INCLUDE_ASM(_ZN22royalMypalaceRefHolderD0Ev);
 INCLUDE_ASM(subSelectMenuBuild);
 u32 *itfRefHandlePairRelease(itfRefHandlePair *a0)
 {
-    utlRefCounted2 *pRefHandleB = (utlRefCounted2 *)a0->pRefHandleB;
+    utlRefCounted2 *pRefHandleB = a0->pRefHandleB;
     utlRefCounted2 *pRefHandleA;
 
     a0->pRefHandleB = 0;
     if (pRefHandleB != NULL) {
         utlRefCountedRelease(pRefHandleB);
     }
-    pRefHandleA = (utlRefCounted2 *)a0->pRefHandleA;
+    pRefHandleA = a0->pRefHandleA;
     a0->pRefHandleA = 0;
     if (pRefHandleA != NULL) {
         return utlRefCountedRelease(pRefHandleA);

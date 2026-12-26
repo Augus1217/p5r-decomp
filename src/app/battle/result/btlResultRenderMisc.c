@@ -23,14 +23,14 @@ INCLUDE_ASM(btlResultRenderStringFrEx);
 
 #ifdef NON_MATCHING
 // 24/26 words differ
-void btlResultRenderColorBoxEx(gfdRect *pRect, long double fZ, s32 nColor)
+void btlResultRenderColorBoxEx(gfdRect *pRect, f32 fZ, s32 nColor)
 {
     u32 color;
 
     color = __builtin_bswap32(nColor);
     gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
     gfdRenderSetBlendMode(shdPrimCurrentRenderPrio(), 1);
-    shdPrimRectangle2DCurrentPrio(&color, pRect, 0, (f32)fZ);
+    shdPrimRectangle2DCurrentPrio(&color, pRect, 0, fZ);
 }
 
 #else
