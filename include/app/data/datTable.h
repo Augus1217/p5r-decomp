@@ -1500,17 +1500,23 @@ OFFSET_ASSERT(datTableSlotDefault, unke8, 232);
 OFFSET_ASSERT(datTableSlotDefault, unkec, 236);
 OFFSET_ASSERT(datTableSlotDefault, unkee, 238);
 
-/// Size 0x8.
+/// Size 0x10.
 typedef struct datTableTalkInfo_tag
 {
     s16 talkId; ///< 0x0
     u8 unk2[2]; ///< 0x2
-    s32 flags; ///< 0x4
+    s32 flagA; ///< 0x4
+    s32 flagB; ///< 0x8
+    u16 itemId; ///< 0xC
+    u8 unkE[2]; ///< 0xE
 } datTableTalkInfo;
-SIZE_ASSERT(datTableTalkInfo, 8);
+SIZE_ASSERT(datTableTalkInfo, 16);
 OFFSET_ASSERT(datTableTalkInfo, talkId, 0);
 OFFSET_ASSERT(datTableTalkInfo, unk2, 2);
-OFFSET_ASSERT(datTableTalkInfo, flags, 4);
+OFFSET_ASSERT(datTableTalkInfo, flagA, 4);
+OFFSET_ASSERT(datTableTalkInfo, flagB, 8);
+OFFSET_ASSERT(datTableTalkInfo, itemId, 12);
+OFFSET_ASSERT(datTableTalkInfo, unkE, 14);
 
 /// Size 0x64.
 typedef struct datTableU16Row_tag

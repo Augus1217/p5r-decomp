@@ -487,17 +487,25 @@ OFFSET_ASSERT(btlFormationSetup, pVtbl, 0);
 OFFSET_ASSERT(btlFormationSetup, unk8, 8);
 OFFSET_ASSERT(btlFormationSetup, formationState, 89108);
 
-/// Size 0x8.
+/// Size 0x1C.
 typedef struct btlFormationUnit_tag
 {
     u8 isActive; ///< 0x0
     u8 unk1[3]; ///< 0x1
-    f32 radius; ///< 0x4
+    f32 posX; ///< 0x4
+    f32 posZ; ///< 0x8
+    u8 unkC[12]; ///< 0xC
+    u8 flags; ///< 0x18
+    u8 unk19[3]; ///< 0x19
 } btlFormationUnit;
-SIZE_ASSERT(btlFormationUnit, 8);
+SIZE_ASSERT(btlFormationUnit, 28);
 OFFSET_ASSERT(btlFormationUnit, isActive, 0);
 OFFSET_ASSERT(btlFormationUnit, unk1, 1);
-OFFSET_ASSERT(btlFormationUnit, radius, 4);
+OFFSET_ASSERT(btlFormationUnit, posX, 4);
+OFFSET_ASSERT(btlFormationUnit, posZ, 8);
+OFFSET_ASSERT(btlFormationUnit, unkC, 12);
+OFFSET_ASSERT(btlFormationUnit, flags, 24);
+OFFSET_ASSERT(btlFormationUnit, unk19, 25);
 
 extern "C" {
 void btlFormationInit(void *a0, char *a1);
