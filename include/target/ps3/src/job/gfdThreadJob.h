@@ -1058,9 +1058,9 @@ void(*(*gfdRenderFrameJobInit(void(*(*result))(gfdRenderFrameData *))))(gfdRende
 void gfdDeviceRenderFrame(gfdRenderFrameData *a0) HIDDEN;
 void gfdRenderUpdateJobInit(gfdGameCallback *a0);
 gfdRenderUpdateJob **gfdRenderUpdateJobRun(gfdRenderUpdateJob **result, long double a1, long double a3) HIDDEN;
-void gfdArg0SetGame(gfdGameCallback *a1);
+void gfdArg0SetGame(gfdGameCallback *pCallback, u32 *pFlags);
 gfdRenderUpdateJob **gfdThJobListUpdate(gfdRenderUpdateJob **list) HIDDEN;
-void gfdArg0SetGameOther(gfdGameCallback *a1);
+void gfdArg0SetGameOther(gfdGameCallback *pCallback, u32 *pFlags);
 gfdThJobPruneHead **gfdThJobListPrune(gfdThJobPruneHead **head) HIDDEN;
 sub_1003A60_ret_t *gfdThJobListSortAsc(gfdThJobListLink *a0);
 sub_1003B50_ret_t *gfdThJobListSortDesc(gfdThJobListLink *a0);

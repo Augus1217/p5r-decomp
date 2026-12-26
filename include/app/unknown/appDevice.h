@@ -7,7 +7,11 @@
 typedef struct needleScannerCheck_tag
 {
     u8 unk0[48]; ///< 0x0
-    s64 pScanner; ///< 0x30
+#ifdef __cplusplus
+    hh::needle::Scanner *pScanner; ///< 0x30
+#else
+    void *pScanner; ///< 0x30
+#endif
 } needleScannerCheck;
 SIZE_ASSERT(needleScannerCheck, 56);
 OFFSET_ASSERT(needleScannerCheck, unk0, 0);

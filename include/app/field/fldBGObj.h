@@ -353,7 +353,7 @@ OFFSET_ASSERT(fldBGObjSoundCtx, unk123ac, 74668);
 /// Size 0x10.
 typedef struct fldBGObjSound_tag
 {
-    s64 pPlayer; ///< 0x0
+    sndAppPlayer *pPlayer; ///< 0x0
     s16 resType; ///< 0x8
     s16 soundId; ///< 0xA
     s16 slot; ///< 0xC

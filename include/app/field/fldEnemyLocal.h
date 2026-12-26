@@ -16,17 +16,16 @@ OFFSET_ASSERT(fldBgLightRes, resHeader, 0);
 OFFSET_ASSERT(fldBgLightRes, unk8, 8);
 OFFSET_ASSERT(fldBgLightRes, pLightData, 728);
 
-/// Size 0x600.
-typedef struct fldEmyEffectTarget_tag
+/// Size 0x5FE.
+typedef struct PACKED fldEmyEffectTarget_tag
 {
-    s64 pResrc; ///< 0x0
+    appResrcUnit *pResrc; ///< 0x0
     u8 unk8[1512]; ///< 0x8
-    s64 pItemArray; ///< 0x5F0
+    gfdItemArray *pItemArray; ///< 0x5F0
     u8 unk5f8[4]; ///< 0x5F8
     s16 flags; ///< 0x5FC
-    u8 pad_5fe[2]; ///< 0x5FE
 } fldEmyEffectTarget;
-SIZE_ASSERT(fldEmyEffectTarget, 1536);
+SIZE_ASSERT(fldEmyEffectTarget, 1534);
 OFFSET_ASSERT(fldEmyEffectTarget, pResrc, 0);
 OFFSET_ASSERT(fldEmyEffectTarget, unk8, 8);
 OFFSET_ASSERT(fldEmyEffectTarget, pItemArray, 1520);
@@ -95,7 +94,7 @@ typedef struct fldEnemyFindUnit_tag
     u8 unk5fe[1]; ///< 0x5FE
     u8 checkFlags; ///< 0x5FF
     u8 unk600[152]; ///< 0x600
-    s64 pTypeInfo; ///< 0x698
+    fldEnemyCheckParam *pTypeInfo; ///< 0x698
 } fldEnemyFindUnit;
 SIZE_ASSERT(fldEnemyFindUnit, 1696);
 OFFSET_ASSERT(fldEnemyFindUnit, unk0, 0);

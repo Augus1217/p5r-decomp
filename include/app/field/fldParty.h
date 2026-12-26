@@ -91,11 +91,11 @@ OFFSET_ASSERT(alyPosData_t, unk9c, 156);
 typedef struct fldBGObjTaskWork_tag
 {
     u8 unk0[248]; ///< 0x0
-    s64 pTask; ///< 0xF8
+    gfdTask *pTask; ///< 0xF8
     u8 unk100[64]; ///< 0x100
     s64 unit; ///< 0x140
     u8 unk148[344]; ///< 0x148
-    s64 pResrc; ///< 0x2A0
+    appResrcFieldMng *pResrc; ///< 0x2A0
 } fldBGObjTaskWork;
 SIZE_ASSERT(fldBGObjTaskWork, 680);
 OFFSET_ASSERT(fldBGObjTaskWork, unk0, 0);

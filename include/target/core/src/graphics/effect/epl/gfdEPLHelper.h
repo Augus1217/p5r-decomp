@@ -12,9 +12,9 @@ typedef struct gfdEPLDirectionalParticle_tag
     s32 particleCount; ///< 0x4
     s32 curIndex; ///< 0x8
     u8 unkc[4]; ///< 0xC
-    s64 pBehavior; ///< 0x10
+    gfdEPLBehavior *pBehavior; ///< 0x10
     u8 unk18[40]; ///< 0x18
-    s64 pParams; ///< 0x40
+    gfdEPLParameter *pParams; ///< 0x40
 } gfdEPLDirectionalParticle;
 SIZE_ASSERT(gfdEPLDirectionalParticle, 72);
 OFFSET_ASSERT(gfdEPLDirectionalParticle, type, 0);

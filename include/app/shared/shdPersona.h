@@ -11904,7 +11904,11 @@ s32 shdPersonaMouseWorkInit(fldPersonaStatusSkillPanel *a0);
 s32 shdPersonaMouseWorkInit(void *a0);
 #endif
 u32 *shdPersonaMouseOwnerReleaseAll(shdPersonaMouseOwner *a0);
-void shdPersonaStatusAnim_LEFT(gfdTask *id, u16 playerID, datPersonaWork *pPersongfdork, char NewSkillFlag);
+#ifdef __cplusplus
+void shdPersonaStatusAnim_LEFT(fldPersonaStatusSkillPanel *pPanel, u16 dir);
+#else
+void shdPersonaStatusAnim_LEFT(void *pPanel, u16 dir);
+#endif
 s64 fclCmbRootSetSlotEnable(s64 a1, s64 a2, s64 a3);
 s64 fldPersonaStatusArgCheckFlag(fldPersonaStatusDrawOwner *a0, s32 a1);
 s32 fclPersonaPanelCheckInput(fclPersonaPanel *a0);

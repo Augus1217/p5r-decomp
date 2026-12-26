@@ -67,7 +67,7 @@ OFFSET_ASSERT(fclCmbTalkCtx, pWait, 72);
 typedef struct fclCmbTalkSprCtx_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pSprite; ///< 0x48
+    fldCmbSprite *pSprite; ///< 0x48
 } fclCmbTalkSprCtx;
 SIZE_ASSERT(fclCmbTalkSprCtx, 80);
 OFFSET_ASSERT(fclCmbTalkSprCtx, unk0, 0);

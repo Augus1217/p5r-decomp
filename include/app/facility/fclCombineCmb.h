@@ -771,7 +771,7 @@ class fclLowSpreadTask
 {
 public:
     fclLowSpreadTaskTarget *m_pTarget; ///< 0x8
-    s64 pRefA; ///< 0x10
+    utlRefCounted2 *pRefA; ///< 0x10
     s64 pRefB; ///< 0x18
 
     virtual ~fclLowSpreadTask();

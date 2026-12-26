@@ -834,12 +834,12 @@ class fldUiObject
 public:
     fldUiHandler *m_pHandler; ///< 0x8
     u8 m_unk10[8]; ///< 0x10
-    s64 m_pTarget; ///< 0x18
+    utlRefCounted2 *m_pTarget; ///< 0x18
     u8 m_unk20[96]; ///< 0x20
-    s64 m_pRefA; ///< 0x80
-    s64 m_pRefB; ///< 0x88
-    s64 m_pRefC; ///< 0x90
-    s64 m_pRefD; ///< 0x98
+    utlRefCounted2 *m_pRefA; ///< 0x80
+    utlRefCounted2 *m_pRefB; ///< 0x88
+    utlRefCounted2 *m_pRefC; ///< 0x90
+    utlRefCounted2 *m_pRefD; ///< 0x98
 
     virtual u32 *dtor();
     virtual u32 *UiObjDelete();
@@ -938,7 +938,7 @@ s64 fldPanelSetMessageSe(gfdTask *a0, u64 a1, u64 a2, fldPanelMessage *a3, u64 a
 s64 fldPanelSearchObjectClear(gfdTask *result);
 s32 fldPanelGetState(fldPanelHandle *a0);
 s64 fldPanelSetWirePos(fldPanelCtx *a0, u64 a1, _VmathVector3 *a2);
-gfdTask *fldPanelReleaseWire(fldPanelRef *a0, u16 a1);
+void fldPanelReleaseWire(fldPanelRef *pRef, u16 id);
 s64 fldPanelLocalTaskStart(gfdTask *a0);
 s64 fldPanelLocalTaskSetFlag(gfdTask *a0, u64 a1);
 s64 fldPanelWireTaskSetValue(gfdTask *a0, f32 a1);
@@ -963,9 +963,9 @@ void fldRiskMeterDrawArc(char side, f32 *state, f32 level, f32 x, f32 y, f32 ang
 void fldRiskMeterDrawStrip(fldRiskMeterPoint *points, u32 count, u16 *shape, u32 shapeCount, f32 x, f32 y, f32 scaleX, f32 scaleY, f32 angle);
 u32 *fldPanelReleaseRefs(u32 **a1);
 #ifdef __cplusplus
-u32 *fldUiObjDelete(fldUiObject *a0);
+void fldUiObjDelete(fldUiObject *pObj);
 #else
-u32 *fldUiObjDelete(void *a0);
+void fldUiObjDelete(void *pObj);
 #endif
 s64 fldPanelAssistClear(fldPanelAssist *pAssist);
 void fldPanelAssistSetState(u32 *a0, u32 a1);

@@ -16327,15 +16327,14 @@ public:
     struct ListNode;
     struct LocalVtbl;
     struct ListHead;
-    /// Size 0x100.
-    struct LookAtArg
+    /// Size 0xFC.
+    struct PACKED LookAtArg
     {
-        btl::event::CutsceneCmd_Cam_Chara::CameraOwner *m_pOwner; ///< 0x0
+        btl::Package *m_pOwner; ///< 0x0
         u8 unk8[232]; ///< 0x8
         s32 m_UpX; ///< 0xF0
         s32 m_UpY; ///< 0xF4
         s32 m_UpZ; ///< 0xF8
-        u8 pad_fc[4]; ///< 0xFC
     };
     /// Size 0x7C.
     struct Arg
@@ -16471,7 +16470,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_nCount, 196);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_fElapsedRate, 200);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_fInterpRate, 204);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_bFirstCallback, 208);
-SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LookAtArg, 256);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LookAtArg, 252);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LookAtArg, m_pOwner, 0);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LookAtArg, unk8, 8);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LookAtArg, m_UpX, 240);

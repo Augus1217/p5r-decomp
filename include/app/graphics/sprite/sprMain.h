@@ -1005,7 +1005,7 @@ long double sprMainGetResourceWidth(sprWork_s *a0, s32 a1);
 fldIconEntry *sprMainGetSpriteInfo(fldIconEntry *result, sprMainSpriteInfo *a1);
 f32 sprMainGetResourceTexPosZ(sprPanelQuickRoadmapSprA *a0);
 long double sprMainGetPanelResourceWidth(sprPanelQuickRoadmapSprB *a0, s32 a1);
-void sprMainNoop(void);
+f32 sprMainNoop(void);
 f32 sprMainSelectSpriteNoResult(sprSpriteList *a0, s32 a1);
 f32 sprGetResourceTexHeight(sprWork_s *a_hSprite);
 f32 sprGetResourceScrPosX(sprMainSpriteInstance *a0);

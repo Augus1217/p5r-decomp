@@ -1980,17 +1980,17 @@ class fldProc
 public:
     fldGameClassFields *m_pTaskOps; ///< 0x8
     u8 m_unk10[288]; ///< 0x10
-    s64 m_pRef130; ///< 0x130
-    s64 m_pRef138; ///< 0x138
-    s64 m_pRef140; ///< 0x140
-    s64 m_pRef148; ///< 0x148
+    utlRefCounted2 *m_pRef130; ///< 0x130
+    utlRefCounted2 *m_pRef138; ///< 0x138
+    utlRefCounted2 *m_pRef140; ///< 0x140
+    utlRefCounted2 *m_pRef148; ///< 0x148
     u8 m_pRef150[8]; ///< 0x150
-    s64 m_pRef158; ///< 0x158
+    utlRefCounted2 *m_pRef158; ///< 0x158
     u8 m_pRef160[8]; ///< 0x160
-    s64 m_pRef168; ///< 0x168
+    utlRefCounted2 *m_pRef168; ///< 0x168
     u8 m_pRef170[8]; ///< 0x170
-    s64 m_pRef178; ///< 0x178
-    s64 m_pRef180; ///< 0x180
+    utlRefCounted2 *m_pRef178; ///< 0x178
+    utlRefCounted2 *m_pRef180; ///< 0x180
 
     virtual u32 *dtor();
     virtual u32 *GameClassDelete();

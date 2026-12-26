@@ -97,7 +97,7 @@ s64 fclCmbRootStart(gfdTask *a0);
 s64 fclCmbRootMain(gfdTask *a1, f32 a2) HIDDEN;
 s32 fclCmbRootGetBlinkColor(gfdTask *a0);
 char fclCmbRootCheckEnd(void);
-s64 fclCmbRootGetDrawTarget(void);
+fclTargetRef *fclCmbRootGetDrawTarget(void);
 gfdTask *fclCmbGetTaskChild(gfdTask *a1, s32 a2);
 s64 fclCmbTaskGetHandle(gfdTask *a1, s32 a2);
 fclCmbRootCombineData *fclCmbRootGetCombineData(gfdTask *a1);

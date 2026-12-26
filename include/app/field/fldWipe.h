@@ -27,11 +27,11 @@ OFFSET_ASSERT(fldAnimEffect, flags, 44);
 OFFSET_ASSERT(fldAnimEffect, unk2e, 46);
 OFFSET_ASSERT(fldAnimEffect, state, 48);
 
-/// Size 0x38.
-typedef struct fldCameraActivateNode_tag
+/// Size 0x31.
+typedef struct PACKED fldCameraActivateNode_tag
 {
     s64 pTexture; ///< 0x0
-    s64 pMesh; ///< 0x8
+    gfdMesh *pMesh; ///< 0x8
     s64 pNode; ///< 0x10
     u8 flags[8]; ///< 0x18
     f32 timeStep; ///< 0x20
@@ -40,9 +40,8 @@ typedef struct fldCameraActivateNode_tag
     s16 attrs; ///< 0x2C
     s16 step; ///< 0x2E
     u8 state; ///< 0x30
-    u8 pad_31[7]; ///< 0x31
 } fldCameraActivateNode;
-SIZE_ASSERT(fldCameraActivateNode, 56);
+SIZE_ASSERT(fldCameraActivateNode, 49);
 OFFSET_ASSERT(fldCameraActivateNode, pTexture, 0);
 OFFSET_ASSERT(fldCameraActivateNode, pMesh, 8);
 OFFSET_ASSERT(fldCameraActivateNode, pNode, 16);

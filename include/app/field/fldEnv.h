@@ -683,7 +683,7 @@ extern "C" {
 s64 fldEnvCtrlRelease(gfdTask *a0);
 void monotoneUpdate(gfdTask *task, f32 delta);
 void fldEnvSceneApply(fldEnvScene *a0, char a1, f32 a2);
-s64 fldEnvReqChange(gfdTask *a0, u64 a1, u64 a2, long double a3);
+s64 fldEnvReqChange(gfdTask *pTask, void *pParam, s32 mode, f32 time);
 bool fldEnemyIsEnvSynced(gfdTask *a1);
 void CreateClipParam(gfdTask *a1, s64 a2, long double a3);
 void fldEnvGetNowParam(gfdTask *pTask, void *pOut);
@@ -692,7 +692,7 @@ __n128 fldLocalCopyAlertColor(gfdTask *a1, s64 a2);
 s64 setHDRCore(gfdTask *a1, s64 a2);
 s32 fldLocalCheckWorkFlagBit(gfdTask *a1, u32 a2);
 void fldLocalCopyEnvParam(gfdTask *pTask, void *pOut);
-void fldEnvSetMonotone(gfdTask *id, char flag);
+void fldEnvSetMonotone(gfdTask *id, bool flag);
 s64 fldMainSetSearchEffect(gfdTask *result, bool a1);
 s32 fldEnvCheckMonotone(gfdTask *a1);
 f32 fldBgLightGetFade(gfdTask *a1);

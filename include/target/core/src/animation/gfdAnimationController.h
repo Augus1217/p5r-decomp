@@ -159,10 +159,10 @@ OFFSET_ASSERT(gfdAnimController_tag_2A0_t, pReleaseCallback, 32);
 /// Size 0x30.
 struct gfdAnimController_tag_2A8_t
 {
-    s64 pAnimHead; ///< 0x0
-    s64 pAnimMid; ///< 0x8
-    s64 pAnimNeck; ///< 0x10
-    s64 pAnimTail; ///< 0x18
+    gfdAnimation *pAnimHead; ///< 0x0
+    gfdAnimation *pAnimMid; ///< 0x8
+    gfdAnimation *pAnimNeck; ///< 0x10
+    gfdAnimation *pAnimTail; ///< 0x18
     s32 poseX; ///< 0x20
     s32 poseY; ///< 0x24
     s32 poseZ; ///< 0x28

@@ -93,7 +93,7 @@ OFFSET_ASSERT(evtCommandHeader, pParam, 56);
 typedef struct evtCommandRunContext_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pFileWork; ///< 0x10
+    evtFileWork_s *pFileWork; ///< 0x10
     u8 unk18[8]; ///< 0x18
     evtCommandHeader *pHeader; ///< 0x20
     u8 unk28[16]; ///< 0x28

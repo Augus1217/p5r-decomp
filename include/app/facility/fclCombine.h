@@ -5,28 +5,6 @@
 #include "app/data/datPersona.h"
 #include "app/facility/combine/fclCmbQuery.h"
 
-/// Size 0x90.
-struct fclCmbFileData_t
-{
-    u8 Cache; ///< 0x0
-    u8 msgID[2]; ///< 0x1
-    u8 unk3[5]; ///< 0x3
-    void *pMsgData[2]; ///< 0x8
-    void *pSprM[5]; ///< 0x18
-    void *pPlg[1]; ///< 0x40
-    void *pFile[8]; ///< 0x48
-    void *pHCFile; ///< 0x88
-};
-SIZE_ASSERT(fclCmbFileData_t, 144);
-OFFSET_ASSERT(fclCmbFileData_t, Cache, 0);
-OFFSET_ASSERT(fclCmbFileData_t, msgID, 1);
-OFFSET_ASSERT(fclCmbFileData_t, unk3, 3);
-OFFSET_ASSERT(fclCmbFileData_t, pMsgData, 8);
-OFFSET_ASSERT(fclCmbFileData_t, pSprM, 24);
-OFFSET_ASSERT(fclCmbFileData_t, pPlg, 64);
-OFFSET_ASSERT(fclCmbFileData_t, pFile, 72);
-OFFSET_ASSERT(fclCmbFileData_t, pHCFile, 136);
-
 /// Size 0x18.
 typedef struct fclCmbMenuAllocSlot_tag
 {
@@ -315,29 +293,15 @@ OFFSET_ASSERT(fclCombineSkillAddTask, pStatusTask, 24);
 OFFSET_ASSERT(fclCombineSkillAddTask, unk20, 32);
 OFFSET_ASSERT(fclCombineSkillAddTask, pSkillWork, 40);
 
-/// Size 0x18.
-typedef struct fclPersonaStatusSkillEntry_tag
-{
-    u8 unk0[16]; ///< 0x0
-    s64 pEnableFn; ///< 0x10
-} fclPersonaStatusSkillEntry;
-SIZE_ASSERT(fclPersonaStatusSkillEntry, 24);
-OFFSET_ASSERT(fclPersonaStatusSkillEntry, unk0, 0);
-OFFSET_ASSERT(fclPersonaStatusSkillEntry, pEnableFn, 16);
-
-/// Size 0x8.
-typedef struct fclPersonaStatusSkillPanel_tag
-{
-    fclPersonaStatusSkillEntry *pEntry; ///< 0x0
-} fclPersonaStatusSkillPanel;
-SIZE_ASSERT(fclPersonaStatusSkillPanel, 8);
-OFFSET_ASSERT(fclPersonaStatusSkillPanel, pEntry, 0);
-
 /// Size 0x58.
 typedef struct fclPersonaStatusTask_tag
 {
     u8 unk0[80]; ///< 0x0
-    fclPersonaStatusSkillPanel *pPanel; ///< 0x50
+#ifdef __cplusplus
+    fldPersonaStatusSkillPanel *pPanel; ///< 0x50
+#else
+    void *pPanel; ///< 0x50
+#endif
 } fclPersonaStatusTask;
 SIZE_ASSERT(fclPersonaStatusTask, 88);
 OFFSET_ASSERT(fclPersonaStatusTask, unk0, 0);
@@ -376,7 +340,7 @@ bool fclCmbSkillEffectCheckActive(fclCmbSkillEffectTask *a0);
 s64 fclCmbMiscSetResultFlag(gfdTask *result, s32 a1);
 u32 fclCmbMiscTestResultFlag(gfdTask *result, u32 a1);
 s64 fclCmbMiscClearResultFlag(gfdTask *result, s32 a1);
-s32 fclCombineGetMsgID(gfdTask *ParentTaskID, fclCmbFileData_t *pFileData);
+void fclCombineGetMsgID(gfdTask *pTask, s32 state);
 s64 fclCombineSetStateTask(gfdTask *a1, s32 a2, u32 a3, u32 a4);
 void fclCombineSetState(fclCombineMainWork *a0, s32 a1, u32 a2, s32 a3);
 s64 fclCombineHomeEnd(gfdTask *a0);

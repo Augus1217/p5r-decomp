@@ -175,7 +175,7 @@ bool cmmCommunityTexTaskCheckReady(cmmCommunityTexTask *a0);
 bool cmmCommunityTexTaskCheckSlotReady(cmmCommunityTexTask *a0);
 __n128 cmmCommunityTexTaskSetTransform(cmmCommunityTexTask *a0, s64 a1);
 void cmmCommunityTexTaskSetFlag8(cmmCommunityTexTask *a0);
-gfdNode *fldProcNodeTransformGet(fldProcNodeTransform *a0, appResrcUnit *a1);
+bool fldProcNodeTransformGet(fldProcNodeTransform *pOut, appResrcUnit *pUnit);
 s64 cmpIconEffectUpdate(s64 a1, cmpIconEffectWork *a2) HIDDEN;
 void cmmParticleInit(cmmParticle *a0, f32 a1, f32 a2);
 extern char CMM_PC_ICON_ROW_INDEX[4] HIDDEN;

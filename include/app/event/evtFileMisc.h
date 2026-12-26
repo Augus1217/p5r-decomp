@@ -35,6 +35,22 @@ OFFSET_ASSERT(evtCopyTarget, unk138, 312);
 OFFSET_ASSERT(evtCopyTarget, taskUid, 480);
 OFFSET_ASSERT(evtCopyTarget, effectUid, 488);
 
+/// Size 0x10.
+typedef struct evtFileArgValue_tag
+{
+    s32 uintValue; ///< 0x0
+    s32 intValue; ///< 0x4
+    s16 shortX; ///< 0x8
+    s16 shortY; ///< 0xA
+    s32 uintExtra; ///< 0xC
+} evtFileArgValue;
+SIZE_ASSERT(evtFileArgValue, 16);
+OFFSET_ASSERT(evtFileArgValue, uintValue, 0);
+OFFSET_ASSERT(evtFileArgValue, intValue, 4);
+OFFSET_ASSERT(evtFileArgValue, shortX, 8);
+OFFSET_ASSERT(evtFileArgValue, shortY, 10);
+OFFSET_ASSERT(evtFileArgValue, uintExtra, 12);
+
 /// Size 0x48.
 typedef struct evtFileCommand_tag
 {
@@ -160,7 +176,7 @@ OFFSET_ASSERT(evtFileReadyContext, pFlags, 40);
 typedef struct evtFileSetArgValuesCmd_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pArgValue; ///< 0x38
+    evtFileArgValue *pArgValue; ///< 0x38
 } evtFileSetArgValuesCmd;
 SIZE_ASSERT(evtFileSetArgValuesCmd, 64);
 OFFSET_ASSERT(evtFileSetArgValuesCmd, unk0, 0);
@@ -190,7 +206,7 @@ OFFSET_ASSERT(evtFileTaskFindContext, pFindInfo, 40);
 typedef struct evtFileUInt32WriteCmd_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pArgValues; ///< 0x38
+    u32 *pArgValues; ///< 0x38
 } evtFileUInt32WriteCmd;
 SIZE_ASSERT(evtFileUInt32WriteCmd, 64);
 OFFSET_ASSERT(evtFileUInt32WriteCmd, unk0, 0);
@@ -210,11 +226,39 @@ OFFSET_ASSERT(evtMiscEnvRecordCmd, pRecord, 56);
 typedef struct evtMiscLightRecordCmd_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pRecord; ///< 0x38
+    evtMiscLightRecord *pRecord; ///< 0x38
 } evtMiscLightRecordCmd;
 SIZE_ASSERT(evtMiscLightRecordCmd, 64);
 OFFSET_ASSERT(evtMiscLightRecordCmd, unk0, 0);
 OFFSET_ASSERT(evtMiscLightRecordCmd, pRecord, 56);
+
+/// Size 0x28.
+typedef struct evtMiscLightRecord_tag
+{
+    s32 lightId; ///< 0x0
+    s16 layer; ///< 0x4
+    s16 order; ///< 0x6
+    s32 texId; ///< 0x8
+    s32 flags; ///< 0xC
+    f32 colorR; ///< 0x10
+    f32 colorG; ///< 0x14
+    f32 colorB; ///< 0x18
+    f32 intensity; ///< 0x1C
+    f32 range; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} evtMiscLightRecord;
+SIZE_ASSERT(evtMiscLightRecord, 40);
+OFFSET_ASSERT(evtMiscLightRecord, lightId, 0);
+OFFSET_ASSERT(evtMiscLightRecord, layer, 4);
+OFFSET_ASSERT(evtMiscLightRecord, order, 6);
+OFFSET_ASSERT(evtMiscLightRecord, texId, 8);
+OFFSET_ASSERT(evtMiscLightRecord, flags, 12);
+OFFSET_ASSERT(evtMiscLightRecord, colorR, 16);
+OFFSET_ASSERT(evtMiscLightRecord, colorG, 20);
+OFFSET_ASSERT(evtMiscLightRecord, colorB, 24);
+OFFSET_ASSERT(evtMiscLightRecord, intensity, 28);
+OFFSET_ASSERT(evtMiscLightRecord, range, 32);
+OFFSET_ASSERT(evtMiscLightRecord, unk24, 36);
 
 /// Size 0x40.
 typedef struct evtMiscListRecordWriteContext_tag

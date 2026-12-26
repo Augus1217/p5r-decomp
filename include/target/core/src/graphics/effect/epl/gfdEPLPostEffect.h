@@ -28,9 +28,9 @@ typedef struct gfdEPLPostEffectAssetHolder_tag
     u8 unk0[64]; ///< 0x0
     s32 numAsset; ///< 0x40
     u8 unk44[12]; ///< 0x44
-    s64 ppAsset; ///< 0x50
+    gfdAsset **ppAsset; ///< 0x50
     u8 unk58[8]; ///< 0x58
-    s64 ppHost; ///< 0x60
+    gfdEPLPostEffectHost **ppHost; ///< 0x60
 } gfdEPLPostEffectAssetHolder;
 SIZE_ASSERT(gfdEPLPostEffectAssetHolder, 104);
 OFFSET_ASSERT(gfdEPLPostEffectAssetHolder, unk0, 0);
@@ -271,7 +271,7 @@ OFFSET_ASSERT(gfdEPLPostEffectLensFlareParams, unk84, 132);
 /// Size 0x8.
 typedef struct gfdEPLPostEffectLensFlareParts_tag
 {
-    s64 pState; ///< 0x0
+    gfdLensFlare *pState; ///< 0x0
 } gfdEPLPostEffectLensFlareParts;
 SIZE_ASSERT(gfdEPLPostEffectLensFlareParts, 8);
 OFFSET_ASSERT(gfdEPLPostEffectLensFlareParts, pState, 0);

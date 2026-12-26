@@ -6,7 +6,7 @@
 /// Size 0x18.
 typedef struct gameScanner_tag
 {
-    s64 pVtable; ///< 0x0
+    void **pVtable; ///< 0x0
     s64 pOwner; ///< 0x8
     s64 pCur; ///< 0x10
 } gameScanner;

@@ -8,7 +8,7 @@ namespace hh { namespace needle {
 class Scanner
 {
 public:
-    s64 m_pContext; ///< 0x8
+    needleScanner *m_pContext; ///< 0x8
     s64 m_pPending; ///< 0x10
     s32 m_Flags; ///< 0x18
     u8 m_unk1c[4]; ///< 0x1C

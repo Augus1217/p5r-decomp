@@ -348,7 +348,7 @@ typedef struct fldProcMainWorkView_tag
     u8 unk0[184]; ///< 0x0
     s64 pView; ///< 0xB8
     u8 unkc0[56]; ///< 0xC0
-    s64 localValue; ///< 0xF8
+    fldPCLocalRef *localValue; ///< 0xF8
 } fldProcMainWorkView;
 SIZE_ASSERT(fldProcMainWorkView, 256);
 OFFSET_ASSERT(fldProcMainWorkView, unk0, 0);
@@ -409,7 +409,7 @@ typedef struct fldProcSixSenseWork_tag
 {
     u8 unk0[240]; ///< 0x0
     s64 pRef; ///< 0xF0
-    s64 pTask; ///< 0xF8
+    gfdTask *pTask; ///< 0xF8
 } fldProcSixSenseWork;
 SIZE_ASSERT(fldProcSixSenseWork, 256);
 OFFSET_ASSERT(fldProcSixSenseWork, unk0, 0);

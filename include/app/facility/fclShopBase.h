@@ -850,7 +850,7 @@ OFFSET_ASSERT(fclShopSelectHelpWork, pSaved, 392);
 typedef struct fclShopSelectMoneyWork_tag
 {
     u8 unk0[288]; ///< 0x0
-    s64 pText; ///< 0x120
+    fclModelPair *pText; ///< 0x120
 } fclShopSelectMoneyWork;
 SIZE_ASSERT(fclShopSelectMoneyWork, 296);
 OFFSET_ASSERT(fclShopSelectMoneyWork, unk0, 0);

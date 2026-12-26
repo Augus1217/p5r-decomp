@@ -600,7 +600,7 @@ public:
 SIZE_ASSERT(gameTaskTypeHolder, 8);
 
 extern "C" {
-void fclCmbRootDrawIconPanel(fclIconInfo *a0, u32 a1, s64 a2, f32 a3, f32 a4);
+void fclCmbRootDrawIconPanel(fclIconInfo *pIcon, u32 id, fclTargetRef *pTarget, f32 x, f32 y);
 s64 fclCombineHomeWipeStart(s64 a1);
 void fclFadeRectDraw(fclFadeWork *a0, u8 *a1, u32 a2);
 void fclCmbRootSetMaskStencil(s64 a1, s64 a2, s64 a3);

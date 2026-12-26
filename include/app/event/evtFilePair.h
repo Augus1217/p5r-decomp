@@ -61,11 +61,29 @@ OFFSET_ASSERT(evtFileWriteMixedPair_t, fourth, 12);
 typedef struct evtMiscFlagRecordCmd_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pRecord; ///< 0x38
+    evtMiscFlagRecord *pRecord; ///< 0x38
 } evtMiscFlagRecordCmd;
 SIZE_ASSERT(evtMiscFlagRecordCmd, 64);
 OFFSET_ASSERT(evtMiscFlagRecordCmd, unk0, 0);
 OFFSET_ASSERT(evtMiscFlagRecordCmd, pRecord, 56);
+
+/// Size 0x10.
+typedef struct evtMiscFlagRecord_tag
+{
+    s32 flagId; ///< 0x0
+    s32 mask; ///< 0x4
+    u8 op; ///< 0x8
+    u8 state; ///< 0x9
+    s16 index; ///< 0xA
+    s32 count; ///< 0xC
+} evtMiscFlagRecord;
+SIZE_ASSERT(evtMiscFlagRecord, 16);
+OFFSET_ASSERT(evtMiscFlagRecord, flagId, 0);
+OFFSET_ASSERT(evtMiscFlagRecord, mask, 4);
+OFFSET_ASSERT(evtMiscFlagRecord, op, 8);
+OFFSET_ASSERT(evtMiscFlagRecord, state, 9);
+OFFSET_ASSERT(evtMiscFlagRecord, index, 10);
+OFFSET_ASSERT(evtMiscFlagRecord, count, 12);
 
 #ifdef __cplusplus
 extern "C" {

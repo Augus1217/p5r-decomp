@@ -295,8 +295,16 @@ typedef struct gfdDevCmdDevice_tag
     gfdDeviceRenderDepthSurface *gfdDeviceDepthSurface; ///< 0x4158
     u64 gfdRenderStateCurrent; ///< 0x4160
     u8 pad4168[8]; ///< 0x4168
+#ifdef __cplusplus
+    gfdDeviceShaderVertex *gfdShaderStateVertex; ///< 0x4170
+#else
     void *gfdShaderStateVertex; ///< 0x4170
+#endif
+#ifdef __cplusplus
+    gfdDeviceShaderFragment *gfdShaderStateFragment; ///< 0x4178
+#else
     void *gfdShaderStateFragment; ///< 0x4178
+#endif
     void *gfdGeometryBufferCurrent; ///< 0x4180
     u8 pad4188[8]; ///< 0x4188
     void *gfdDeviceRenderSetting68; ///< 0x4190

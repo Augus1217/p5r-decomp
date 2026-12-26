@@ -62,6 +62,7 @@ void cmpMainDrawKeyHelpFlag(void) HIDDEN;
 s32 cmpRootUpdateFade(u32 *a1);
 extern s64 cmpKeyHelpMouseVtblInfo[2];
 extern u8 cmpMainPaused HIDDEN;
+extern f32 cmpRootPosX HIDDEN;
 extern f32 cmpRootPosY HIDDEN;
 extern f32 cmpRootPosXStart HIDDEN;
 extern f32 cmpRootPosYStart HIDDEN;

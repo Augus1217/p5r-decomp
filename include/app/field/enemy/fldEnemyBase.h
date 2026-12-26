@@ -136,7 +136,7 @@ OFFSET_ASSERT(fldEmyBaseEntity, pState, 1640);
 typedef struct fldEmyBaseExitUnit_tag
 {
     u8 unk0[1496]; ///< 0x0
-    s64 pWork; ///< 0x5D8
+    fldLocalPCWork *pWork; ///< 0x5D8
 } fldEmyBaseExitUnit;
 SIZE_ASSERT(fldEmyBaseExitUnit, 1504);
 OFFSET_ASSERT(fldEmyBaseExitUnit, unk0, 0);
@@ -517,7 +517,7 @@ void fldEmyBaseUpdateStopTimer(fldEmyBaseStopState *a0, f32 a1);
 void fldEmyBaseGreetUpdate(fldEmyBaseEntity *entity, f32 dt);
 s32 fldEmyBasePathExit(fldUnit_t *pData);
 s64 fldEmyBasePathTrans(fldUnit_t *a1);
-s32 fldEmyBaseIsSighted(fldEmyBaseSight *a0);
+bool fldEmyBaseIsSighted(fldEmyBaseSight *pSight);
 s32 fldEmyBaseCheckTrans(fldMainWork_t *a0, fldUnit_t *a1, fldEmyBaseUnit *a2);
 s32 fldEmyBaseAreaEntry(fldEnemyBaseObj *a0);
 s32 fldEmyBaseAreaRun(fldEmyBaseAreaCtx *a0, long double deltaTime);

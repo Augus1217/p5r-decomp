@@ -16,8 +16,8 @@ OFFSET_ASSERT(fclBankManagerPos, y, 4);
 /// Size 0x40.
 typedef struct fldBustupParamData_tag
 {
-    s64 pBustupParamPak; ///< 0x0
-    s64 pEyePlayParamPak; ///< 0x8
+    soundWidgetPakFile *pBustupParamPak; ///< 0x0
+    soundWidgetPakFile *pEyePlayParamPak; ///< 0x8
     s64 pKeyTable; ///< 0x10
     s32 paramNum; ///< 0x18
     u8 unk1c[4]; ///< 0x1C

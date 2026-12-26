@@ -1880,6 +1880,7 @@ extern u16 datItemMaterialTableCount HIDDEN;
 extern u16 datItemCostumeTableCount HIDDEN;
 extern u16 datItemSkillcardTableCount HIDDEN;
 extern u16 datTableTitleCount HIDDEN;
+extern u16 datTableFieldCount HIDDEN;
 extern u16 datNameCountA HIDDEN;
 extern u16 datNameCountB HIDDEN;
 extern u16 datNameCountC HIDDEN;

@@ -50,6 +50,18 @@ public:
 SIZE_ASSERT(itfChatDraw, 8);
 #endif
 
+/// Size 0x1F0.
+typedef struct itfChatDrawWork_tag
+{
+    u8 unk0[480]; ///< 0x0
+    s64 pListHead; ///< 0x1E0
+    s64 pListTail; ///< 0x1E8
+} itfChatDrawWork;
+SIZE_ASSERT(itfChatDrawWork, 496);
+OFFSET_ASSERT(itfChatDrawWork, unk0, 0);
+OFFSET_ASSERT(itfChatDrawWork, pListHead, 480);
+OFFSET_ASSERT(itfChatDrawWork, pListTail, 488);
+
 /// Size 0x4.
 typedef struct itfChatEffectStateView_tag
 {
@@ -591,7 +603,7 @@ OFFSET_ASSERT(itfChat_s, drawProcess, 24);
 struct itfChat_s_18_t
 {
     u8 unk0[72]; ///< 0x0
-    s64 pLayout; ///< 0x48
+    itfChatDrawWork *pLayout; ///< 0x48
 };
 SIZE_ASSERT(itfChat_s_18_t, 80);
 OFFSET_ASSERT(itfChat_s_18_t, unk0, 0);

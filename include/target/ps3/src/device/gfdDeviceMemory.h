@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdDevMemSet(void *p, s32 c, u32 size);
+void gfdDevMemSet(void *p, s32 c, u64 size);
 void gfdDevMemSetZero(void *p, u64 size);
 void *gfdDevMemCopy(void *pDst, const void *pSrc, u64 size);
 void gfdDevMemMove(void *d, const void *s, u32 size);

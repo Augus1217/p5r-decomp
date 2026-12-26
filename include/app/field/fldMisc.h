@@ -530,7 +530,7 @@ void fldQuatSquad(f32 *a0, f32 *a1, f32 *a2, f32 *a3, f32 *a4, f32 a5, long doub
 void fldMiscQuatSlerp(fldSplineCtrl *a0, fldQuatRaw *a1, fldSplineCtrl *a2, f32 a3);
 s32 fldMiscColorLerp(s64 from, s64 to, f32 t);
 void fldMiscRGBAFloatLerpHSL(gfdRGBAFloat *a0, gfdRGBAFloat *a1, gfdRGBAFloat *a2, f32 a3);
-__n128 fldMiscRGBAFloatToHSL(gfdRGBAFloat *a1, gfdHSL *a2);
+void fldMiscRGBAFloatToHSL(gfdRGBAFloat *pRGBAFloat, gfdHSL *pHSL);
 s64 fldMiscHSLToRGBAFloat(u64 a0, gfdRGBAFloat *a1);
 fldRingBuf_t *fldRingBufCreate(u32 size, u32 count);
 void j_gfdMemFree_14(void *p);

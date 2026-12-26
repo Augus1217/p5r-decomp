@@ -316,7 +316,7 @@ s32 soundAppResumeById(u32 id);
 void soundAppPlayerStopVoice(s32 groupId, u32 cueId);
 s64 soundAppStopGroup2(s32 groupId);
 bool soundAppPlayerGetTime(s32 groupId);
-void soundAppPlayerStartPrepare(sndAppPlayer *pPlayer);
+void soundAppPlayerStartPrepare(s32 playerNum);
 void soundAppSetSelectorLabel(s32 a1, s32 a2);
 void soundAppPlayerRelease(u32 a0);
 s64 soundAppCheckCueGroup2(s32 groupId, u32 cueId);
@@ -382,7 +382,7 @@ extern soundAppTaskWork s_soundAppTaskState HIDDEN;
 extern s32 s_royalCardPakState HIDDEN;
 extern char s_royalCardPakPath[260] HIDDEN;
 extern appStorageDevice_s *s_royalCardPakFile HIDDEN;
-extern s32 playComSeId HIDDEN;
+extern soundAppPlayerInfo *playComSeId HIDDEN;
 extern gfdTask *pListenerTask HIDDEN;
 extern s32 s_soundAppBgmId[0] HIDDEN;
 #ifdef __cplusplus

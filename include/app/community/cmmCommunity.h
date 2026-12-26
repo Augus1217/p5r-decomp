@@ -78,7 +78,7 @@ s32 cmmCommunityAddPointId(s64 a1, s64 a2, s64 a3, s64 a4);
 s32 cmmCommunityIsActive(void);
 s64 cmmCommunityAddPointIdSt(s64 a1, s64 a2, s64 a3, s64 a4);
 s32 cmmCommunityHasEffectTask(void);
-gfdTask *cmmCommunityFindTask(gfdTask *result);
+bool cmmCommunityFindTask(gfdTask *pTask);
 gfdTask *cmmCommunitySetTaskFlag(gfdTask *result);
 bool cmmCommunityGetTaskFlag(gfdTask *pTask);
 u16 cmmChkLvUP(u16 id);

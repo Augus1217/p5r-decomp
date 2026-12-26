@@ -9,7 +9,7 @@ typedef struct appResrcItemB_tag
     u8 unk0[2]; ///< 0x0
     u8 itemNum; ///< 0x2
     u8 unk3[13]; ///< 0x3
-    s64 pItems; ///< 0x10
+    void *pItems; ///< 0x10
 } appResrcItemB;
 SIZE_ASSERT(appResrcItemB, 24);
 OFFSET_ASSERT(appResrcItemB, unk0, 0);
@@ -395,7 +395,7 @@ typedef struct fldCrowdUnitTable_tag
     u8 unk0[4]; ///< 0x0
     s32 unitNum; ///< 0x4
     u8 unk8[8]; ///< 0x8
-    s64 pUnits; ///< 0x10
+    appResrcItemB *pUnits; ///< 0x10
 } fldCrowdUnitTable;
 SIZE_ASSERT(fldCrowdUnitTable, 24);
 OFFSET_ASSERT(fldCrowdUnitTable, unk0, 0);

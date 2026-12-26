@@ -231,7 +231,7 @@ s64 fldEmyMiscCheckPCVisible(fldMainWork_t *a0, fldUnit_t *a1, fldUnit_t *a2);
 s64 fldEmyMiscCheckPCtoEnemyRay(s64 a1, s64 a2, s64 a3, f32 a4, f32 a5);
 s32 fldEmyMiscCheckLinePath_0(fldMainWork_t *work, _VmathVector3 *a1, _VmathVector3 *a2);
 char fldEmyMiscCheckCapsulePath(fldMainWork_t *pWork, _VmathVector3 *pSPos, _VmathVector3 *pEPos, f32 radius);
-s32 fldEmyMiscCheckArea(s16 *a1, fldUnit_t *a2, fldUnit_t *a3, s8 a4);
+s32 fldEmyMiscCheckArea(s16 *a1, fldUnit_t *a2, fldUnit_t *a3, s32 flags);
 s32 fldEmyMiscCheckDisable(fldEmyMiscModeUnit *a0);
 void fldEmyMiscGetViewRange(u16 *range, fldEmyMiscViewRange *view, fldEmyMiscScaleWork *enemy);
 void fldEmyMiscGetViewRangeNarrow(u16 *range, fldEmyMiscViewRangeNarrow *view, u64 *work);

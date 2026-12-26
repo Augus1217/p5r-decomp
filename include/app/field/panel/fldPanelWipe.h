@@ -28,7 +28,7 @@ OFFSET_ASSERT(fldCalendarPak, pLast, 5648);
 typedef struct fldCaptureBuffer_tag
 {
     u8 flags[96]; ///< 0x0
-    s64 pTexture; ///< 0x60
+    gfdTexture *pTexture; ///< 0x60
 } fldCaptureBuffer;
 SIZE_ASSERT(fldCaptureBuffer, 104);
 OFFSET_ASSERT(fldCaptureBuffer, flags, 0);
@@ -54,16 +54,15 @@ SIZE_ASSERT(fldDrawSubmitTask, 188);
 OFFSET_ASSERT(fldDrawSubmitTask, unk0, 0);
 OFFSET_ASSERT(fldDrawSubmitTask, time, 184);
 
-/// Size 0xD0.
-typedef struct fldMenuCapture_tag
+/// Size 0xCA.
+typedef struct PACKED fldMenuCapture_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pTexture; ///< 0x10
+    gfdTexture *pTexture; ///< 0x10
     u8 unk18[176]; ///< 0x18
     s16 flags; ///< 0xC8
-    u8 pad_ca[6]; ///< 0xCA
 } fldMenuCapture;
-SIZE_ASSERT(fldMenuCapture, 208);
+SIZE_ASSERT(fldMenuCapture, 202);
 OFFSET_ASSERT(fldMenuCapture, unk0, 0);
 OFFSET_ASSERT(fldMenuCapture, pTexture, 16);
 OFFSET_ASSERT(fldMenuCapture, unk18, 24);
@@ -203,7 +202,7 @@ typedef struct fldPanelMeshTextureSet_tag
     u8 unk38[8]; ///< 0x38
     fldPanelMeshSlot slotB; ///< 0x40
     u8 unk58[8]; ///< 0x58
-    s64 pTexture; ///< 0x60
+    gfdTexture *pTexture; ///< 0x60
 } fldPanelMeshTextureSet;
 SIZE_ASSERT(fldPanelMeshTextureSet, 104);
 OFFSET_ASSERT(fldPanelMeshTextureSet, unk0, 0);
@@ -257,10 +256,10 @@ OFFSET_ASSERT(fldPanelWipeWork, pMaskMesh, 72);
 OFFSET_ASSERT(fldPanelWipeWork, unk50, 80);
 OFFSET_ASSERT(fldPanelWipeWork, pTexture, 96);
 
-/// Size 0xD0.
-typedef struct fldPanelWipe_tag
+/// Size 0xCA.
+typedef struct PACKED fldPanelWipe_tag
 {
-    s64 pWipeTexture; ///< 0x0
+    fldWipeTexture *pWipeTexture; ///< 0x0
     u8 unk8[8]; ///< 0x8
     s64 pBlankTexture; ///< 0x10
     u8 unk18[88]; ///< 0x18
@@ -270,9 +269,8 @@ typedef struct fldPanelWipe_tag
     s64 pWipeAux; ///< 0xA0
     u8 unka8[32]; ///< 0xA8
     s16 flags; ///< 0xC8
-    u8 pad_ca[6]; ///< 0xCA
 } fldPanelWipe;
-SIZE_ASSERT(fldPanelWipe, 208);
+SIZE_ASSERT(fldPanelWipe, 202);
 OFFSET_ASSERT(fldPanelWipe, pWipeTexture, 0);
 OFFSET_ASSERT(fldPanelWipe, unk8, 8);
 OFFSET_ASSERT(fldPanelWipe, pBlankTexture, 16);

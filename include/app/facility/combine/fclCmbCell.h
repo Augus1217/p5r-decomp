@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 #include "app/facility/combine/fclCmbRootSprite.h"
-#include "app/facility/fclCombine.h"
 
 /// Size 0xA.
 struct _fclCombineListHelpWork_t
@@ -480,6 +479,28 @@ OFFSET_ASSERT(fclCmbCellState, unk184, 388);
 OFFSET_ASSERT(fclCmbCellState, randomSkill, 592);
 OFFSET_ASSERT(fclCmbCellState, unk254, 596);
 OFFSET_ASSERT(fclCmbCellState, pExtra, 760);
+
+/// Size 0x90.
+struct fclCmbFileData_t
+{
+    u8 Cache; ///< 0x0
+    u8 msgID[2]; ///< 0x1
+    u8 unk3[5]; ///< 0x3
+    void *pMsgData[2]; ///< 0x8
+    void *pSprM[5]; ///< 0x18
+    void *pPlg[1]; ///< 0x40
+    void *pFile[8]; ///< 0x48
+    void *pHCFile; ///< 0x88
+};
+SIZE_ASSERT(fclCmbFileData_t, 144);
+OFFSET_ASSERT(fclCmbFileData_t, Cache, 0);
+OFFSET_ASSERT(fclCmbFileData_t, msgID, 1);
+OFFSET_ASSERT(fclCmbFileData_t, unk3, 3);
+OFFSET_ASSERT(fclCmbFileData_t, pMsgData, 8);
+OFFSET_ASSERT(fclCmbFileData_t, pSprM, 24);
+OFFSET_ASSERT(fclCmbFileData_t, pPlg, 64);
+OFFSET_ASSERT(fclCmbFileData_t, pFile, 72);
+OFFSET_ASSERT(fclCmbFileData_t, pHCFile, 136);
 
 /// Size 0x630.
 struct fclCmbCellWork_t

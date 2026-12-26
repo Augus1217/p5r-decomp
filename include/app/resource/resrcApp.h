@@ -407,7 +407,7 @@ typedef struct appResrcEffect_tag
     u8 body[712]; ///< 0x28
     s64 pBuf; ///< 0x2F0
     u8 unk2f8[8]; ///< 0x2F8
-    s64 pEpl; ///< 0x300
+    gfdEPL *pEpl; ///< 0x300
     s64 pNode; ///< 0x308
 } appResrcEffect;
 SIZE_ASSERT(appResrcEffect, 784);
