@@ -18,11 +18,20 @@
 #include "app/field/fldFSM.h"
 #include "app/field/fldEmy_2.h"
 #include "app/field/fldSound.h"
+#include "app/field/fldEnemyEmy.h"
 
 INCLUDE_ASM(fldEnemyCheckEncount);
 INCLUDE_ASM(fldEnemyGetEncountTarget);
 INCLUDE_ASM(fldEnemyEncountStart);
-INCLUDE_ASM(fldEnemyEncountCommandStart);
+gfdTask *fldEnemyEncountCommandStart(gfdTask *id, void *pEmyInfo)
+{
+    gfdTask_tag_48_t *pData = id->workData;
+
+    pData[1].field_7cc0 |= 2;
+    pData->rectX = -2;
+    return fldEmyEncountCommandStart(id, (fldEmyInfo_t *)pEmyInfo);
+}
+
 INCLUDE_ASM(fldEnemyClearEncountDisable);
 INCLUDE_ASM(fldEnemyClearEncountCheck);
 #ifdef NON_MATCHING
@@ -77,8 +86,22 @@ s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
 {
     return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) ? ((a0->flags >> 4) & 1) : 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckLostFlag(fldEnemyLostStatus *a0)
+{
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    {
+        return (a0->flags >> 4) & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckLostFlag);
+#endif
+
 #endif
 
 #endif
@@ -124,8 +147,22 @@ s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *a0)
 {
     return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) ? ((a0->flags >> 6) & 1) : 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckLockFlag(fldPCEnemyUnit *a0)
+{
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    {
+        return (a0->flags >> 6) & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckLockFlag);
+#endif
+
 #endif
 
 #endif
@@ -156,8 +193,22 @@ s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
 {
     return (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1) ? (a0->flags & 1) : 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckMoveHold(fldEnemyMoveEntry *a0)
+{
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    {
+        return a0->flags & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckMoveHold);
+#endif
+
 #endif
 
 #endif
@@ -198,6 +249,18 @@ s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
     }
     return (a0->flags >> 1) & 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckFindHold(fldEnemyEntryInfo *a0)
+{
+    if (fldUnitCheckValidAndFlagged((fldPartySlot *)a0) & 1)
+    {
+        return (a0->flags >> 1) & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckFindHold);
 #endif
@@ -206,8 +269,46 @@ INCLUDE_ASM(fldEnemyCheckFindHold);
 
 #endif
 
+#endif
+
 INCLUDE_ASM(fldEnemyCheckFindTarget);
+#ifdef NON_MATCHING
+// 60/80 words differ
+bool fldEnemyCheckInFindCone(s16 *a0, fldEnemyInActor *a1, _VmathVector3 *a2, f32 a3)
+{
+    fldEnemyCheckParam *pParam = (fldEnemyCheckParam *)a1->pParam;
+    _VmathVector3 face;
+    _VmathVector3 dir;
+
+    if (pParam->unk4[0] & 2)
+    {
+        return false;
+    }
+    if (!(a1->flags & 1) &&
+        !(((s32(*)(fldEnemyInActor *))fldEnemyCheckFuncTable[(u16)pParam->funcIndex])(a1) & 1) &&
+        ((fldLocalCheckAlertZero((fldLocalMapArea *)a0) & 1) ||
+         ((fldLocalCheckDungeonArea((fldLocalMapArea *)a0) & 1) && (fldLocalCheckGameFlag() & 1))))
+    {
+        return false;
+    }
+    if (fldEnemyCheckPlayerIgnored((fldMainWork_t *)a0, (fldEnemyUnit *)a1))
+    {
+        return false;
+    }
+    if ((fldLocalCheckDngSubRoute((fldMainWork_t *)a0) & 1) && !(a1->flags & 1) &&
+        !(((s32(*)(fldEnemyInActor *))fldEnemyCheckFuncTable[(u16)((fldEnemyCheckParam *)a1->pParam)->funcIndex])(a1) & 1))
+    {
+        return false;
+    }
+    fldUnitGetOrientation((fldUnit_t *)a1, &face);
+    fldVec3SubXZPlane(&dir, a2, (_VmathVector3 *)fldUnitGetRotation((fldUnit_t *)a1));
+    fldVec3Normalize(&dir, &dir);
+    return !(dir.x * face.x + dir.y * face.y + dir.z * face.z < a3);
+}
+#else
 INCLUDE_ASM(fldEnemyCheckInFindCone);
+#endif
+
 INCLUDE_ASM(fldAnyUnitFlagSet);
 INCLUDE_ASM(fldAnyUnitFlagPairSet);
 INCLUDE_ASM(fldEnemyCheckPCAttackActionArea);
@@ -256,8 +357,22 @@ s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckSearchFlag(fldEnemyStatus *a0)
+{
+    if (fldLocalCheckEnemyEnabled() & 1)
+    {
+        return (a0->flags >> 2) & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckSearchFlag);
+#endif
+
 #endif
 
 #endif
@@ -376,8 +491,59 @@ s32 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *a2)
     a2->flags |= 8;
     return 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 19/60 words differ
+s32 fldEmyMiscCheckSurprise(gfdTask *a1, fldEmyMiscActor *a2)
+{
+    gfdTask_tag_48_t *pData;
+    u32 limit;
+    s16 noneId;
+
+    if (a2->flags & 0x10)
+    {
+        return 0;
+    }
+    pData = a1->workData;
+    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pData) & 1))
+    {
+        return 0;
+    }
+    limit = (fldLocalCheckAlertMax() & 1) ? 99 : 100;
+    if ((u32)fldLocalGetAlertValue_1() >= limit)
+    {
+        return 0;
+    }
+    if (!(fldLocalCheckAlertEnable((fldLocalMapArea *)pData) & 1))
+    {
+        return 0;
+    }
+    if (fldLocalCheckAnyEnemyFlag((fldEnemyTable *)pData) & 1)
+    {
+        return 0;
+    }
+    if (fldEnemyCheckPathValid((gfdTask *)pData->field_108))
+    {
+        return 0;
+    }
+    a2->flags |= 0x10;
+    noneId = fldEmyMiscGetNoneId();
+    if (noneId < 1)
+    {
+        return 0;
+    }
+    if ((u8)fldMiscGetRandom(100) >= (s16)(noneId + (u8)pData[2].entryIconId))
+    {
+        return 0;
+    }
+    a2->flags |= 8;
+    return 1;
+}
 #else
 INCLUDE_ASM(fldEmyMiscCheckSurprise);
+#endif
+
 #endif
 
 #endif
@@ -417,8 +583,22 @@ s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
 {
     return (fldLocalCheckEnemyEnabled() & 1) ? ((a0->flags >> 3) & 1) : 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 7/16 words differ
+s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
+{
+    if (fldLocalCheckEnemyEnabled() & 1)
+    {
+        return (a0->flags >> 3) & 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM(fldEnemyCheckAlertFlag);
+#endif
+
 #endif
 
 #endif
@@ -497,8 +677,31 @@ void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 15/24 words differ
+void fldEmySetEffectTarget(fldEmyEffectTarget *a0, char a1)
+{
+    if (a1 & 1)
+    {
+        a0->flags |= 0x2000;
+    }
+    else
+    {
+        a0->flags &= ~0x2000;
+        if (a0->pItemArray != NULL)
+        {
+            fldEmyResrcRelease(a0->pResrc, a0->pItemArray);
+            gfdItemArrayRelease(a0->pItemArray);
+            a0->pItemArray = NULL;
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldEmySetEffectTarget);
+#endif
+
 #endif
 
 #endif

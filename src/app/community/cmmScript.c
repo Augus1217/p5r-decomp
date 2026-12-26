@@ -22,6 +22,7 @@ s32 cmmCommand_CMM_OPEN(void)
     cmmCommunityActivateSkill(cmmRemapIdByFlag(id));
     return 1;
 }
+
 #else
 INCLUDE_ASM(cmmCommand_CMM_OPEN);
 #endif
@@ -89,6 +90,7 @@ s32 cmmCommand_CMM_ADD_POINT(void)
     cmmAddPointAlt(cmmRemapIdByFlag(id), point);
     return 1;
 }
+
 #else
 INCLUDE_ASM(cmmCommand_CMM_ADD_POINT);
 #endif
@@ -111,6 +113,7 @@ s32 cmmCommand_CMM_ADD_POINT_ID(void)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(cmmCommand_CMM_ADD_POINT_ID);
 #endif

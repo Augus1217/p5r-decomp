@@ -5,6 +5,7 @@
 #include "app/data/datGlobal.h"
 #include "app/event/evtTask.h"
 #include "app/field/fldMain.h"
+#include "app/utility/utlTableInfo.h"
 
 INCLUDE_ASM(royalBilliardsInit);
 INCLUDE_ASM(fclBilliardsResultIsEnded);
@@ -46,8 +47,29 @@ s32 fclTecRankCheckEnd(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 12/26 words differ
+s32 fclTecRankCheckEnd(void)
+{
+    if (gfdTaskFindByName("BILLIARDS_TECRANK_TASK"))
+    {
+        return 0;
+    }
+    datSetFlag(153, 0);
+    if (evtFileIsGameTaskReady() & 1)
+    {
+        datSetFlag(0x500000E3, 0);
+        return 1;
+    }
+    cldDateDrawDisp(0);
+    return 1;
+}
 #else
 INCLUDE_ASM(fclTecRankCheckEnd);
+#endif
+
 #endif
 
 INCLUDE_ASM(_ZN14gameTecRankRef7GetDataEv);
@@ -61,7 +83,40 @@ INCLUDE_ASM(cmmMinigameUpdate);
 INCLUDE_ASM(cmmMinigameTaskFree);
 INCLUDE_ASM(cmmCommandButtonGetResult);
 INCLUDE_ASM(cmmMinigameHudDraw);
-INCLUDE_ASM(_ZN13gameCrossWordD1Ev);
+gameCrossWord::~gameCrossWord()
+{
+    utlRefCounted2 **pSlots = (utlRefCounted2 **)m_unk18;
+
+    if (m_pRefLast)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefLast);
+    }
+    if (m_pRefThird)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefThird);
+    }
+    if (m_pRefSecond)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefSecond);
+    }
+    if (m_pRefFirst)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pRefFirst);
+    }
+    fldRefCountedArrayRelease((u32 **)&pSlots[100]);
+    for (s32 i = 99; i >= 0; i--)
+    {
+        if (pSlots[i])
+        {
+            utlRefCountedRelease(pSlots[i]);
+        }
+    }
+    if (m_pBuffer)
+    {
+        utlRefCountedRelease((utlRefCounted2 *)m_pBuffer);
+    }
+}
+
 INCLUDE_ASM(fldRefCountedArrayRelease);
 INCLUDE_ASM(_ZN13gameCrossWord7DestroyEv);
 INCLUDE_ASM(subCrossWordArgSetup);

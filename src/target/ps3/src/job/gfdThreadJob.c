@@ -63,6 +63,7 @@ void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
     a0->pParams = (s64)a1;
     a0->resId = pGlobal->gfdRenderEffectFlags;
 }
+
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup);
 #endif
@@ -347,6 +348,7 @@ void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPo
     a0->pParams = (s64)a1;
     a0->resId = pGlobal->gfdRenderEffectFlags;
 }
+
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup);
 #endif
@@ -478,6 +480,7 @@ void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEP
     a0->pPolyWind = (s64)pPolyWind;
     a0->windSize = pGlobal->gfdRenderEffectFlags;
 }
+
 #else
 INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdateSetup);
 #endif
@@ -580,7 +583,35 @@ void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
 }
 
 #else
+#ifdef NON_MATCHING
+// 31/32 words differ
+void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1)
+{
+    gfdGlobal *pGlobal;
+    gfdThJobSourceExt *pExt;
+    s64 state;
+
+    a0->pData = (s64)a1;
+    pGlobal = appResrcSysBase;
+    a0->pRunFunc = (s64)gfdThJobRunFunc;
+    a0->param = pGlobal->gfdRenderEffectFlags;
+    a0->state = 8;
+    pExt = a1->pExt;
+    if (pExt != NULL && (pGlobal->flags.byte[0] & 1) != 0 && (a1->kind == 1 || (pExt->flags >> 7) != 0)) {
+        a0->state = 9;
+        state = 11;
+    } else {
+        state = 10;
+    }
+    if ((a1->flags >> 7) != 0) {
+        a0->state = state;
+    }
+    a0->mode = pGlobal->gfdJobDefaultId;
+}
+#else
 INCLUDE_ASM(gfdThJobInit_0);
+#endif
+
 #endif
 
 #endif
@@ -686,7 +717,54 @@ void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc)
 }
 
 #else
-INCLUDE_ASM(gfdThJobGeometryReleaseJobData);
+void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc)
+{
+    gfdThJobReleaseCache **ppCache;
+    gfdThJobReleaseTemp **ppTemp;
+
+    if (desc->pBuf != NULL) {
+        gfdGpuBufferRelease(desc->pBuf->pBuffer);
+        if (desc->pBuf != NULL) {
+            gfdMemFree(desc->pBuf);
+            desc->pBuf = NULL;
+        }
+    }
+    if (desc->pVb != NULL) {
+        gfdGpuBufferRelease(desc->pVb->pBuffer);
+        if (desc->pVb != NULL) {
+            gfdMemFree(desc->pVb);
+            desc->pVb = NULL;
+        }
+    }
+    ppCache = &desc->pCache;
+    if (*ppCache != NULL) {
+        if ((*ppCache)[1].pBuffer != NULL) {
+            gfdGpuBufferRelease((gfdGpuBuffer *)(*ppCache)[1].pBuffer);
+        } else if ((*ppCache)->pData != NULL) {
+            gfdMemFree((*ppCache)->pData);
+            (*ppCache)->pData = NULL;
+        }
+        if (*ppCache != NULL) {
+            gfdMemFree(*ppCache);
+            *ppCache = NULL;
+        }
+    }
+    ppTemp = &desc->pTemp;
+    if (*ppTemp != NULL) {
+        if ((*ppTemp)[1].pBuffer != NULL) {
+            gfdGpuBufferRelease((gfdGpuBuffer *)(*ppTemp)[1].pBuffer);
+        } else if ((*ppTemp)->pData != NULL) {
+            gfdMemFree((*ppTemp)->pData);
+            (*ppTemp)->pData = NULL;
+        }
+        if (*ppTemp != NULL) {
+            gfdMemFree(*ppTemp);
+            *ppTemp = NULL;
+        }
+    }
+    gfdMemFree(desc);
+}
+
 #endif
 
 #endif

@@ -46,9 +46,48 @@ bool cmmCommunityTexTaskCheckFlag2Clear(cmmCommunityTexTask *a0)
     return (a0->pWork->flags & 2) == 0;
 }
 
-INCLUDE_ASM(cmmMiscTaskIsDone);
-INCLUDE_ASM(cmmCommunityTexTaskCheckReady);
+s32 cmmMiscTaskIsDone(cmmCommunityTexTask *a0)
+{
+    cmpIconEffectWork *pWork = (cmpIconEffectWork *)a0->pWork;
+    if ((pWork->flags & 2) != 0)
+    {
+        return 1;
+    }
+    return (pWork->unk43[192 * pWork->particleNum - 144] >> 5) & 1;
+}
+
+bool cmmCommunityTexTaskCheckReady(cmmCommunityTexTask *a0)
+{
+    cmpIconEffectWork *pWork = (cmpIconEffectWork *)a0->pWork;
+    if ((pWork->flags & 2) == 0)
+    {
+        return true;
+    }
+    u8 state = pWork->unk43[47];
+    if (state == 1 && (pWork->unk43[48] & 4) != 0)
+    {
+        return true;
+    }
+    return state > 1;
+}
+
+#ifdef NON_MATCHING
+// 18/20 words differ
+bool cmmCommunityTexTaskCheckSlotReady(cmmCommunityTexTask *a0)
+{
+    cmpIconEffectWork *pWork = (cmpIconEffectWork *)a0->pWork;
+    u8 *pSlots;
+    s64 slot;
+    u32 state;
+    return (pWork->flags & 2) == 0
+        || (pSlots = pWork->unk43 + 13, slot = pWork->particleNum - 1LL, state = pSlots[192 * slot + 34], state == 1)
+            && (pSlots[192 * slot + 35] & 4) != 0
+        || state > 1;
+}
+#else
 INCLUDE_ASM(cmmCommunityTexTaskCheckSlotReady);
+#endif
+
 INCLUDE_ASM(cmmCommunityTexTaskSetTransform);
 void cmmCommunityTexTaskSetFlag8(cmmCommunityTexTask *a0)
 {

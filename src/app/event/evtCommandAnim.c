@@ -22,6 +22,7 @@ char evtCommandRequest_FIELD_OBJ_DISP(evtCommandWork_s *work)
     }
     return 0;
 }
+
 #else
 INCLUDE_ASM(evtCommandRequest_FIELD_OBJ_DISP);
 #endif

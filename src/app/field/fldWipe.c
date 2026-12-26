@@ -70,6 +70,7 @@ u64 *fldWipeQueueDraw(fldWipeOt *a0, f32 a1, u32 a2, char *a3, u32 a4)
     pPacket->pCallback = (s64)fldWipeDrawCallback;
     return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
 }
+
 #else
 INCLUDE_ASM(fldWipeQueueDraw);
 #endif
@@ -127,8 +128,25 @@ gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg)
     ppTexture[1] = result;
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/24 words differ
+gfdTexture *fldWipeBrushLoad(gfdTexture **ppTexture, long double arg)
+{
+    if (!*ppTexture) {
+        u32 width = j_gfdDeviceGetWidthA();
+        u32 height = j_gfdDeviceGetHeight();
+        *ppTexture = gfdTextureCreateBlank(width, height, 4, 16);
+    }
+    gfdTexture *pFile = (gfdTexture *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
+    ppTexture[1] = pFile;
+    return pFile;
+}
 #else
 INCLUDE_ASM(fldWipeBrushLoad);
+#endif
+
 #endif
 
 #endif
@@ -169,8 +187,27 @@ s32 *fldWipeBrushLoadA(fldWipeBrush *a0, long double a1)
     a0->flags |= 0x8;
     return pFile;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/28 words differ
+s32 *fldWipeBrushLoadA(fldWipeBrush *a0, long double a1)
+{
+    if (!a0->pTex) {
+        u32 width = j_gfdDeviceGetWidthA();
+        u32 height = j_gfdDeviceGetHeight();
+        a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
+    }
+    s32 *pFile = (s32 *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
+    s16 flags = a0->flags | 8;
+    a0->pTexSub = (s64)pFile;
+    a0->flags = flags;
+    return pFile;
+}
 #else
 INCLUDE_ASM(fldWipeBrushLoadA);
+#endif
+
 #endif
 
 #endif
@@ -209,8 +246,27 @@ s32 *fldWipeBrushLoadB(fldWipeBrush *a0, long double a1)
     a0->flags |= 0x20;
     return pFile;
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/28 words differ
+s32 *fldWipeBrushLoadB(fldWipeBrush *a0, long double a1)
+{
+    if (!a0->pTex) {
+        u32 width = j_gfdDeviceGetWidthA();
+        u32 height = j_gfdDeviceGetHeight();
+        a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
+    }
+    s32 *pFile = (s32 *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
+    s16 flags = a0->flags | 0x20;
+    a0->pTexSub = (s64)pFile;
+    a0->flags = flags;
+    return pFile;
+}
 #else
 INCLUDE_ASM(fldWipeBrushLoadB);
+#endif
+
 #endif
 
 #endif
@@ -321,8 +377,43 @@ void fldWipeStartIn(fldWipe *a0, f32 a1)
     a0->maxAlpha = 0x3F800000;
     fldWipeInitStrokes(a0, &a0->unk14[4], 1);
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/60 words differ
+void fldWipeStartIn(fldWipe *a0, f32 a1)
+{
+    f32 angle;
+    f32 sinVal;
+    f32 cosVal;
+
+    a0->alpha = 0x3EAAAAAB;
+    a0->phase = 1;
+    u16 flags = *(u16 *)a0->flags;
+    a0->duration = a1;
+    *(u16 *)a0->flags = flags | 2;
+    if (!(flags & 0x10)) {
+        gfdRenderCaptureEx(87, (gfdTexture *)a0->pTexture, 0);
+        *(u16 *)a0->flags |= 0x10;
+    }
+    angle = ((f32)(gfdRand() & 3) / 3.0f) * 0.104719758f + -0.0436332300f;
+    sinVal = j_sinf_got(angle);
+    cosVal = j_cosf_got(angle);
+    a0->axisY = sinVal;
+    a0->waveMode = 0;
+    a0->axisX = cosVal;
+    a0->offsetY = cosVal;
+    a0->offsetX = -sinVal;
+    a0->state = 0;
+    a0->angleCur = 0.0f;
+    a0->angleTo = 0.0f;
+    a0->maxAlpha = 0x3F800000;
+    fldWipeInitStrokes(a0, &a0->unk14[4], 1);
+}
 #else
 INCLUDE_ASM(fldWipeStartIn);
+#endif
+
 #endif
 
 #endif
@@ -424,8 +515,47 @@ void fldWipeStartOut(fldWipe *a0, f32 a1)
     fldWipeInitStrokes(a0, a0->unka8, 0);
     *(u16 *)a0->flags |= 4;
 }
+
+#else
+#ifdef NON_MATCHING
+// 9/56 words differ
+void fldWipeStartOut(fldWipe *a0, f32 a1)
+{
+    s16 phase;
+    f32 angle;
+    f32 sinVal;
+    f32 cosVal;
+
+    s16 flags = *(s16 *)a0->flags;
+    *(s16 *)a0->flags = flags | 2;
+    s32 waveFlags = a0->waveFlags;
+    if (flags & 0x20) {
+        phase = 4;
+    } else {
+        phase = 5;
+    }
+    a0->duration = a1;
+    a0->phase = phase;
+    a0->pScreenTexture = waveFlags;
+    angle = ((f32)(gfdRand() & 3) / 3.0f) * 0.104719758f + -0.0436332300f;
+    sinVal = j_sinf_got(angle);
+    cosVal = j_cosf_got(angle);
+    a0->axisY = sinVal;
+    a0->waveMode = 0;
+    a0->axisX = cosVal;
+    a0->offsetY = cosVal;
+    a0->offsetX = -sinVal;
+    a0->state = 0;
+    a0->angleCur = 0.0f;
+    a0->angleTo = 0.0f;
+    a0->maxAlpha = 0x3F800000;
+    fldWipeInitStrokes(a0, a0->unka8, 0);
+    *(u16 *)a0->flags |= 4;
+}
 #else
 INCLUDE_ASM(fldWipeStartOut);
+#endif
+
 #endif
 
 #endif
@@ -438,7 +568,24 @@ bool fldEffectIsIdle(fldEffectIdle *a0)
 }
 
 INCLUDE_ASM(fldWipeDraw);
+#ifdef NON_MATCHING
+// 14/24 words differ
+u64 *fldTimedEffectDraw(fldTimedEffect *a0, char a1, f32 a2, char *a3, u32 a4)
+{
+    a0->timeTotal = a0->timeTotal + a2;
+    f32 timeLeft = a0->timeLeft;
+    a0->timeStep = a2;
+    a0->mode = a1;
+    a0->timeLeft = timeLeft - a2;
+    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
+    pPacket->pData = (s64)a0;
+    pPacket->pCallback = (s64)fldDrawCallback;
+    return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
+}
+#else
 INCLUDE_ASM(fldTimedEffectDraw);
+#endif
+
 INCLUDE_ASM(fldTextureEffectRelease);
 INCLUDE_ASM(fldWipeInitStrokes);
 INCLUDE_ASM(fldWipeStrokeUpdate);
@@ -519,8 +666,37 @@ void fldWipeFillScreen(void)
     color.a = 0;
     shdPrimRectangle2DCurrentPrio(&color, &rect, 0, 0.0f);
 }
+
+#else
+#ifdef NON_MATCHING
+// 3/40 words differ
+void fldWipeFillScreen(void)
+{
+    gfdRect rect;
+    gfdRGBA color;
+    f32 width;
+    f32 height;
+
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 9, 1);
+    gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
+    gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 0, 1, 1, 0);
+    gfdRenderStateSet(shdPrimCurrentRenderPrio(), 32, 8);
+    width = (f32)gfdDeviceRenderGetScreenWidth();
+    height = (f32)gfdDeviceRenderGetScreenHeight();
+    rect.x = 0.0f;
+    rect.y = 0.0f;
+    rect.w = width;
+    rect.h = height;
+    color.r = 0xFF;
+    color.g = 0xFF;
+    color.b = 0;
+    color.a = 0;
+    shdPrimRectangle2DCurrentPrio(&color, &rect, 0, 0.0f);
+}
 #else
 INCLUDE_ASM(fldWipeFillScreen);
+#endif
+
 #endif
 
 #endif
@@ -577,6 +753,7 @@ u64 *fldFadeEffectDraw(fldFadeEffect *a0, f32 a1, u32 a2, char *a3, u32 a4)
     pPacket->pData = (s64)a0;
     return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
 }
+
 #else
 INCLUDE_ASM(fldFadeEffectDraw);
 #endif
@@ -686,8 +863,29 @@ gfdName *fldWipeClothLoad(gfdName **ppWork, long double arg)
     ppWork[2] = (gfdName *)gfdNodeCreate();
     return ppWork[2];
 }
+
+#else
+#ifdef NON_MATCHING
+// 4/28 words differ
+gfdName *fldWipeClothLoad(gfdName **ppWork, long double arg)
+{
+    gfdName *pBlank = *ppWork;
+
+    if (!pBlank) {
+        u32 width = j_gfdDeviceGetWidthA();
+        u32 height = j_gfdDeviceGetHeight();
+        pBlank = (gfdName *)gfdTextureCreateBlank(width, height, 4, 16);
+        *ppWork = pBlank;
+    }
+    gfdNameSet(pBlank + 1, "bes_re_cloth.dds");
+    ppWork[1] = (gfdName *)gfdMeshLoadAsyncFromFile("field/panel/wipe/cloth/bes_re_cloth.GMD");
+    ppWork[2] = (gfdName *)gfdNodeCreate();
+    return ppWork[2];
+}
 #else
 INCLUDE_ASM(fldWipeClothLoad);
+#endif
+
 #endif
 
 #endif
@@ -719,7 +917,54 @@ bool fldSceneEffectIsIdle(fldSceneEffect * a0)
     return (a0->flags & 2) == 0;
 }
 
+#ifdef NON_MATCHING
+// 73/92 words differ
+void fldCameraNodeTick(fldCameraActivateNode *a0, s16 a1, f32 a2)
+{
+    gfdAnimController *pController;
+    f32 duration;
+    gfdScene *pScene;
+
+    a0->timeStep = a2;
+    a0->step = a1;
+    *(f32 *)&a0->timeElapsed = *(f32 *)&a0->timeElapsed + a2;
+    gfdRenderClearSurface(71, 6);
+    if (a0->step == 2) {
+        if (a0->state == 2) {
+            a0->attrs &= ~2;
+            a0->state = 3;
+        } else if (a0->state == 1) {
+            shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
+            pPacket->pCallback = (s64)fldFadeEffectRender;
+            pPacket->pData = (s64)a0;
+            shdOtLink(drawTaskOT(53), pPacket);
+            fldCameraNodeUpdate(a0);
+            a0->state++;
+        }
+    } else if (a0->step == 1) {
+        if (a0->state != 5) {
+            if (a0->state != 4) {
+                return;
+            }
+            a0->state = 5;
+        }
+        pController = gfdMeshGetAnimController(a0->pMesh);
+        duration = gfdAnimControllerGetDuration(pController, 0);
+        if (gfdAnimControllerRefreshTrack(pController, 0) / duration >= 1.0f) {
+            pScene = gfdRenderGetState(1);
+            if (a0->flags[0] & 2) {
+                gfdSceneRemoveDelayed(pScene, (gfdObject *)a0->pMesh);
+                gfdNodeDetachChild((gfdNode *)a0->pNode);
+                *(u32 *)a0->flags &= ~2;
+            }
+            a0->attrs &= ~2;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldCameraNodeTick);
+#endif
+
 void fldMeshEffectRelease(fldMeshEffect *a0)
 {
     gfdRenderState *pState;
@@ -771,7 +1016,23 @@ void fldWipeLoad(void)
 }
 
 #else
+#ifdef NON_MATCHING
+// 6/28 words differ
+void fldWipeLoad(void)
+{
+    fldWipeData_t *pData;
+
+    if (!fldWipeData) {
+        pData = (fldWipeData_t *)gfdMemCalloc(1, 40);
+        fldWipeData = pData;
+        pData->pSpdFile = readReqPakFile((s64)"field/panel/wipe/combine/w_velvet.spd", 0);
+        pData->pPlgFile = readReqPakFile((s64)"field/panel/wipe/combine/wipe_hake.plg", 0);
+    }
+}
+#else
 INCLUDE_ASM(fldWipeLoad);
+#endif
+
 #endif
 
 INCLUDE_ASM(fldWipeLoadCheck);

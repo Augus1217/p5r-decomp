@@ -81,8 +81,26 @@ bool fldProcCheckNotHeatIsland(fldAreaWork *a0)
     }
     return ((u32 *)a0->pCtrl)[16] > 1;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/24 words differ
+bool fldProcCheckNotHeatIsland(fldAreaWork *a0)
+{
+    if (!a0)
+    {
+        return true;
+    }
+    if (gfdNameCompareString((gfdName *)&a0->unk0[16], "FLD HEAT-ISLAND"))
+    {
+        return true;
+    }
+    return ((u32 *)a0->pCtrl)[16] > 1u;
+}
 #else
 INCLUDE_ASM(fldProcCheckNotHeatIsland);
+#endif
+
 #endif
 
 #endif

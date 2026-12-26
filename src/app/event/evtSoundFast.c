@@ -58,8 +58,34 @@ gfdTask *fldMainSetEvtSkipFastProc(u64 a0)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdTask *fldMainSetEvtSkipFastProc(u64 a0)
+{
+    gfdTask *result = gfdTaskFindByName("evtSkipFastProc");
+
+    if (result)
+    {
+        gfdTask_tag_48_t *workData = result->workData;
+
+        if (workData)
+        {
+            u32 *flags = (u32 *)&workData->flags + 1;
+
+            if (!(*flags & 4))
+            {
+                *flags |= 4;
+            }
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(fldMainSetEvtSkipFastProc);
+#endif
+
 #endif
 
 #endif
@@ -110,8 +136,34 @@ gfdTask *evtSoundSkipFastCancel(void)
     }
     return result;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+gfdTask *evtSoundSkipFastCancel(void)
+{
+    gfdTask *result = gfdTaskFindByName("evtSkipFastProc");
+
+    if (result)
+    {
+        gfdTask_tag_48_t *workData = result->workData;
+
+        if (workData)
+        {
+            u32 *flags = (u32 *)&workData->flags + 1;
+
+            if (*flags & 2)
+            {
+                *flags |= 0x20;
+            }
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(evtSoundSkipFastCancel);
+#endif
+
 #endif
 
 #endif
@@ -175,8 +227,24 @@ bool fldCheckSkipFastProc(void)
     }
     return false;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+bool fldCheckSkipFastProc(void)
+{
+    gfdTask *pTask = gfdTaskFindByName("evtSkipFastProc");
+
+    if (pTask && pTask->workData && (((u8 *)&pTask->workData->flags)[4] & 2))
+    {
+        return true;
+    }
+    return false;
+}
 #else
 INCLUDE_ASM(fldCheckSkipFastProc);
+#endif
+
 #endif
 
 #endif
@@ -301,8 +369,61 @@ void fldScriptSetEplState(bool isSlow, bool useScene)
         }
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 24/56 words differ
+void fldScriptSetEplState(bool isSlow, bool useScene)
+{
+    if (fldScriptEplTaskUid)
+    {
+        gfdTask *pTask = gfdTaskFindByUID(fldScriptEplTaskUid);
+
+        if (pTask)
+        {
+            gfdTask_tag_48_t *workData = pTask->workData;
+
+            if (workData)
+            {
+                if (workData->pTexture)
+                {
+                    if (gfdEPLCheckPrepared((gfdEPL *)workData->pTexture) & 1)
+                    {
+                        if (isSlow & 1)
+                        {
+                            if (useScene & 1)
+                            {
+                                gfdRenderScene *pScene = (gfdRenderScene *)gfdRenderGetState(0);
+
+                                gfdSceneAdd(pScene, (gfdSceneMeshObject *)workData->pTexture, NULL, 0);
+                            }
+                            else
+                            {
+                                gfdEPLSetVisible((gfdEPL *)workData->pTexture, 1);
+                            }
+                            gfdEPLSetSpeed((gfdEPL *)workData->pTexture, 0.25f);
+                        }
+                        else if (useScene & 1)
+                        {
+                            gfdScene *pScene = (gfdScene *)gfdRenderGetState(0);
+
+                            gfdSceneRemoveDelayed(pScene, (gfdObject *)workData->pTexture);
+                        }
+                        else
+                        {
+                            gfdEPLSetVisible((gfdEPL *)workData->pTexture, 0);
+                            gfdEPLSetSpeed((gfdEPL *)workData->pTexture, 1.0f);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 #else
 INCLUDE_ASM(fldScriptSetEplState);
+#endif
+
 #endif
 
 #endif
@@ -340,8 +461,34 @@ s32 evtSoundGetEplFlag(void)
     }
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 2/16 words differ
+s32 evtSoundGetEplFlag(void)
+{
+    s32 result = 0;
+
+    if (fldScriptEplTaskUid)
+    {
+        gfdTask *pTask = gfdTaskFindByUID(fldScriptEplTaskUid);
+
+        if (pTask)
+        {
+            gfdTask_tag_48_t *workData = pTask->workData;
+
+            if (workData)
+            {
+                result = (((u8 *)&workData->pAnim)[3] >> 6) & 1;
+            }
+        }
+    }
+    return result;
+}
 #else
 INCLUDE_ASM(evtSoundGetEplFlag);
+#endif
+
 #endif
 
 #endif

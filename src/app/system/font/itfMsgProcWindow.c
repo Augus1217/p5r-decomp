@@ -76,6 +76,7 @@ void itfMsgDrawWindow(f32 time)
         itfMsgDrawEffect(time);
     }
 }
+
 #else
 INCLUDE_ASM(itfMsgDrawWindow);
 #endif
@@ -125,6 +126,7 @@ gfdTask *mesInitReadTaskStart(gfdTask *a_ParentTaskID)
     gfdDevMemSetZero(work, 4);
     return gfdTaskStartCore(a_ParentTaskID, "MES_DATA_READ", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))itfMsgFontLoadUpdate, NULL, (void (*)(gfdTask *))itfMesManagerInitFinish, work, NULL);
 }
+
 #else
 INCLUDE_ASM(mesInitReadTaskStart);
 #endif
@@ -191,8 +193,36 @@ void itfMsgDrawEffectEnable(char flag)
         itfMsgProcWinFlag |= 1;
     }
 }
+
+#else
+#ifdef NON_MATCHING
+// 6/20 words differ
+void itfMsgDrawEffectEnable(char flag)
+{
+    u32 value;
+
+    if (flag & 1)
+    {
+        if (itfMsgProcWinFlag & 1)
+        {
+            return;
+        }
+        value = itfMsgProcWinFlag | 1;
+    }
+    else
+    {
+        if (!(itfMsgProcWinFlag & 1))
+        {
+            return;
+        }
+        value = itfMsgProcWinFlag & 0xFFFFFFFE;
+    }
+    itfMsgProcWinFlag = value;
+}
 #else
 INCLUDE_ASM(itfMsgDrawEffectEnable);
+#endif
+
 #endif
 
 #endif

@@ -2,6 +2,9 @@
 #include "app/camp/cmpMenu_2.h"
 #include "app/camp/cmpDraw.h"
 #include "app/camp/cmpDrawHelp.h"
+#include "app/system/font/itfMesManager.h"
+#include "app/system/font/frFont.h"
+#include "app/camp/cmpDrawMoney.h"
 
 void cmpMenuDrawBackgroundTextureA(s64 a0, cmpMenuBackgroundA *a1)
 {
