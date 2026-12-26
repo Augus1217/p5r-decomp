@@ -113,7 +113,7 @@ gfdResourceRef *gfdResourceCopy(gfdResourceRef *pSrc)
     pTex->header = defaultHeader;
     gfdAtomicIncrement(&pTex->ref.count);
     gfdDevMemCopy(&pTex->header, &pSrcTex->header, sizeof(gfdEPLTextureHeader));
-    gfdAsset *pAsset = (gfdAsset *)pSrcTex->asset;
+    gfdAsset *pAsset = pSrcTex->asset;
     if (pTex->asset != NULL) {
         gfdAssetRelease((gfdAsset *)pTex->asset);
     }

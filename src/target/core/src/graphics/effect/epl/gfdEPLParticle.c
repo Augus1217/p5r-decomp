@@ -42,7 +42,7 @@ void gfdEPLParticleUpdate(gfdEPLParticle *pParticle, f32 deltaTime)
 INCLUDE_ASM(gfdEPLParticleRender);
 void gfdEPLParticleSetTransform(gfdEPLParticle * pPolyTrack, _VmathMatrix4 * pMat)
 {
-    gfdEPLBehaviorSetEmitterTransform((gfdEPLBehavior *)pPolyTrack->behavior, pMat);
+    gfdEPLBehaviorSetEmitterTransform(pPolyTrack->behavior, pMat);
 }
 
 void gfdEPLParticleSetScale(gfdEPLParticle *pParticle, _VmathVector3 *pScl)
@@ -66,7 +66,7 @@ void gfdEPLParticleReset(gfdEPLParticle *pParticle)
 // 4/8 words differ
 u32 gfdEPLParticleGetTypeMax(void)
 {
-    return (u32)gfdEPLBehaviorGetTypeMax();
+    return gfdEPLBehaviorGetTypeMax();
 }
 #else
 INCLUDE_ASM(gfdEPLParticleGetTypeMax);

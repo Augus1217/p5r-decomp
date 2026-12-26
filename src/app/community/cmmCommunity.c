@@ -663,13 +663,13 @@ u16 cmmMiscConvertId(u16 id)
 {
     s64 idx;
 
-    if ((u16)id == 36)
+    if (id == 36)
     {
         idx = 0;
     }
     else
     {
-        if ((u16)id != 37)
+        if (id != 37)
         {
             return id;
         }

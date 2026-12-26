@@ -71,13 +71,13 @@ void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
             pParent->objectHead = pObject->next;
         }
     }
-    pObject->parent = (gfdObject_tag_8_t *)pNode;
+    pObject->parent = pNode;
     if (pNode != NULL)
     {
         pObject->prev = NULL;
         if (pNode->objectHead != NULL)
         {
-            pObject->next = (gfdObject_tag_18_t *)pNode->objectHead;
+            pObject->next = pNode->objectHead;
             ((gfdObject *)pNode->objectHead)->prev = pObject;
         }
         else
@@ -108,26 +108,26 @@ void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
         gfdObject *pNext2 = (gfdObject *)pObject->next;
         if (pPrev2 == NULL) {
             pParent->objectHead = pNext2;
-            pObject->parent = (gfdObject_tag_8_t *)pNode;
+            pObject->parent = pNode;
             if (pNode == NULL) {
                 return;
             }
         } else {
-            pPrev2->next = (gfdObject_tag_18_t *)pNext2;
-            pObject->parent = (gfdObject_tag_8_t *)pNode;
+            pPrev2->next = pNext2;
+            pObject->parent = pNode;
             if (pNode == NULL) {
                 return;
             }
         }
     } else {
-        pObject->parent = (gfdObject_tag_8_t *)pNode;
+        pObject->parent = pNode;
         if (pNode == NULL) {
             return;
         }
     }
     pObject->prev = NULL;
     if (pNode->objectHead != NULL) {
-        pObject->next = (gfdObject_tag_18_t *)pNode->objectHead;
+        pObject->next = pNode->objectHead;
         ((gfdObject *)pNode->objectHead)->prev = pObject;
     } else {
         pNode->objectTail = pObject;
@@ -155,26 +155,26 @@ void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
         gfdObject *pNext2 = (gfdObject *)pObject->next;
         if (pPrev2 == NULL) {
             pParent->objectHead = pNext2;
-            pObject->parent = (gfdObject_tag_8_t *)pNode;
+            pObject->parent = pNode;
             if (pNode == NULL) {
                 return;
             }
         } else {
-            pPrev2->next = (gfdObject_tag_18_t *)pNext2;
-            pObject->parent = (gfdObject_tag_8_t *)pNode;
+            pPrev2->next = pNext2;
+            pObject->parent = pNode;
             if (pNode == NULL) {
                 return;
             }
         }
     } else {
-        pObject->parent = (gfdObject_tag_8_t *)pNode;
+        pObject->parent = pNode;
         if (pNode == NULL) {
             return;
         }
     }
     pObject->prev = NULL;
     if (pNode->objectHead != NULL) {
-        pObject->next = (gfdObject_tag_18_t *)pNode->objectHead;
+        pObject->next = pNode->objectHead;
         ((gfdObject *)pNode->objectHead)->prev = pObject;
     } else {
         pNode->objectTail = pObject;
@@ -207,20 +207,20 @@ void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode)
         pNext = (gfdObject *)pObject->next;
         if (pPrev != NULL)
         {
-            pPrev->next = (gfdObject_tag_18_t *)pNext;
+            pPrev->next = pNext;
         }
         else
         {
             pParent->objectHead = pNext;
         }
     }
-    pObject->parent = (gfdObject_tag_8_t *)pNode;
+    pObject->parent = pNode;
     if (pNode != NULL)
     {
         pObject->prev = NULL;
         if (pNode->objectHead != NULL)
         {
-            pObject->next = (gfdObject_tag_18_t *)pNode->objectHead;
+            pObject->next = pNode->objectHead;
             ((gfdObject *)pNode->objectHead)->prev = pObject;
         }
         else
